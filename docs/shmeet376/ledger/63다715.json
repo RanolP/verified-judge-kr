@@ -68,23 +68,11 @@
      "src": "s6",
      "quote": "임시주주총회의 결의에 의하여 상무취체역에 선임되어 상무취체역으로서의 임무에 종사하였고",
      "prop": "w.office = some .director"
-    },
-    {
-     "name": "f2",
-     "src": "s6",
-     "quote": "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다",
-     "prop": "w.charterPay = some .absent"
-    },
-    {
-     "name": "f3",
-     "src": "s6",
-     "quote": "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다",
-     "prop": "w.meetingPay = some .absent"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent",
+   "model": "office := some .director",
    "note": "상법 시행(1963. 1. 1.) 전인 1958~1959년의 보수다. 법원은 취체역회의 결정으로 두 차례 보수를 준 점에서 묵시의 특약을 인정함이 상당하다고 했다. 이사회가 준 보수는 정관·총회 근거가 아니므로 지금의 제388조 규칙은 오히려 청구를 막는 쪽이다(주주 전원 동의 여부는 판결문에 없어 PayBarred도 증명되지 않는다).",
    "status": "unproved",
    "unproved_kind": "court_undetermined",

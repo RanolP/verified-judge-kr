@@ -135,24 +135,26 @@
      "src": "s11",
      "quote": "위 소외 1의 의사에 기하여 소외 2를 피고 회사의 이사로 선임하기로 결의하였다는 내용의 1989.12.20.자 주주총회 의사록이 작성된 이상",
      "prop": "w.soleDecided = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "실질적으로 소외 1이 그 주식 전부를 소유하고 있는",
+     "prop": "w.soleShareholder = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "one_person"
    ],
-   "model": "meetingDate := some 19891220\nmatter := some .directorElection\nsoleDecided := some true",
-   "note": "1인회사라는 것을 가정하면 결의가 있었던 것으로 본다는 부분만 증명했다. '적법한 소집절차를 거쳐 개최된 바 없다 하더라도'는 양보절이고 총회 자체가 없었는지 분명하지 않아 held로 옮기지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 피고 회사가 1인회사인지(원고가 주주인지 명의수탁자인지)가 상고이유로 다투어졌고, soleShareholder를 말하는 구절은 그 점에 대한 법원의 결론(s8)뿐이다. 주식 수나 인수 경위 같은 더 낮은 단계의 인정사실은 적혀 있지 않다.",
-   "partial": {
-    "goal": "w.soleShareholder = some true → Cured w",
-    "proof": "intro h\nexact Or.inr ⟨h, hf.f3⟩"
-   },
+   "model": "meetingDate := some 19891220\nmatter := some .directorElection\nsoleDecided := some true\nsoleShareholder := some true",
+   "note": "1인회사라는 것을 가정하면 결의가 있었던 것으로 본다는 부분만 증명했다. '적법한 소집절차를 거쳐 개최된 바 없다 하더라도'는 양보절이고 총회 자체가 없었는지 분명하지 않아 held로 옮기지 않았다. 주식 전부를 소유한다는 사실인정은 상고이유로 다투어졌으나 대법원이 수긍했다. 1인회사라는 결론은 옮기지 않았다.",
+   "status": "proved",
    "same_case_doctrine": [
     "one_person"
-   ]
+   ],
+   "goal": "Cured w",
+   "proof": "exact Or.inr ⟨hf.f4, hf.f3⟩"
   },
   {
    "id": "93다8702-2",

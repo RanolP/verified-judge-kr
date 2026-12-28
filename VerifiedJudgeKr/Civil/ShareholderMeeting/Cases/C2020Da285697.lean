@@ -21,33 +21,31 @@ namespace I1
 
 법원의 결론: 제385조 제1항 단서의 손해배상 책임이 없다
 [s21] 원문: "상법 제385조 제1항 단서에 따른 손해배상을 청구할 수 없다"
+
+**미증명** (rule_gap): 임기가 정해졌는지가 다툰 점이다. 대표이사의 임기를 겸직한 상임이사의 임기로 볼 수 있는지에 관한 규칙이 없고, 법원의 결론("임기를 정하지 않았다")을 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "피고는 정관 또는 주주총회의 결의를 통해 상임이사의 임기를 정한 바 없다" -/
-  f1 : w.term = some .unspecified
   /-- [s15] 원문: "피고의 2019. 1. 24. 자 주주총회의 결의를 통하여 피고의 상임이사 및 대표이사직에서 해임되었다" -/
   f2 : w.removedByMeeting = some true
   /-- [s15] 원문: "피고의 상임이사 및 대표이사직에서 해임되었다" -/
   f3 : w.removedFrom = some .board
 
-theorem holding (w : World) (hf : Findings w) : NoRemovalDamages w := by
-  have _ := hf.f2
-  have _ := hf.f3
-  exact Or.inr (Or.inl hf.f1)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.term = some .unspecified → NoRemovalDamages w := by
+  exact fun h => Or.inr (Or.inl h)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    term := some .unspecified
     removedByMeeting := some true
     removedFrom := some .board }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

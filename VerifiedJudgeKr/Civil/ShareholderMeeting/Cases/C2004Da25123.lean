@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 보수 청구(보유)가 제388조로 막히지 않는다
 [s12] 원문: "원고는 피고 회사에 대하여 위 퇴직금규정에 따른 임원퇴직금청구권을 행사할 수 있다"
 
-**미증명** (no_facts): 순환: 피고 회사가 소외 1의 사실상 1인회사이고 그 결재·승인이 주주총회 결의에 갈음한다는 것이 다투어진 점의 결론이다. 원자 사실은 소외 1의 자녀들과 △△△ 주식회사 명의로 약 98%를 가졌고 나머지 약 2%는 다른 법인주주가 가졌다는 것이어서 주주 전원의 동의(allConsentPay)를 끌어낼 수 없다.
+**미증명** (other): 순환: 피고 회사가 소외 1의 사실상 1인회사이고 그 결재·승인이 주주총회 결의에 갈음한다는 것이 다투어진 점의 결론이다. 원자 사실은 소외 1의 자녀들과 △△△ 주식회사 명의로 약 98%를 가졌고 나머지 약 2%는 다른 법인주주가 가졌다는 것이어서 1인회사라는 것을 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -52,6 +52,8 @@ namespace I2
 
 법원의 결론: 제385조 제1항 단서의 손해배상 책임이 없다
 [s21] 원문: "이를 이사회가 대표이사를 해임한 경우에도 유추 적용할 것은 아니고"
+
+이 판결이 스스로 세운 법리로 증명함: rep_only
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -61,8 +63,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "그 임기는 3년으로 한다고 규정되어 있는데" -/
   f2 : w.term = some .fixed
 
-theorem holding (w : World) (hf : Findings w) : ¬ RemovedInTerm w := by
-  simp [RemovedInTerm, hf.f1]
+theorem holding (w : World) (hf : Findings w) : NoRemovalDamages w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))
 
 #assert_no_extra_axioms holding
 

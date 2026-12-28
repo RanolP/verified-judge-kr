@@ -170,7 +170,7 @@
    "status": "proved",
    "goal": "Nonexistent w",
    "proof": "exact nonexistent_of_not_held w hf.f1 (not_cured w hf.f2 hf.f3)",
-   "note": "2009. 12. 29.자와 2010. 12. 29.자 두 총회에 같은 사실이 적혀 있어 날짜는 옮기지 않았다. f1·f2는 같은 구절이다: 총회가 실제로 열리지 않고 의사록만 작성되었으므로 전원이 출석해 결의한 일도 없다. f3은 \"실질적으로 분산\" 평가(s19)가 아니라 주주 구성 사실에서 옮겼다.",
+   "note": "2009. 12. 29.자와 2010. 12. 29.자 두 총회에 같은 사실이 적혀 있어 날짜는 옮기지 않았다. f1·f2는 같은 구절이다: 총회가 실제로 열리지 않고 의사록만 작성되었으므로 전원이 출석해 결의한 일도 없다. f3은 \"실질적으로 분산\" 평가(s19)가 아니라 주주 구성 사실에서 옮겼다. 판결의 표현은 \"작성된 것으로 보이는\"이고 결과는 파기환송이다.",
    "findings": [
     {
      "name": "f1",
@@ -198,7 +198,9 @@
    ],
    "assessments": [],
    "model": "held := some false\nallAgreed := some false\nsoleShareholder := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "one_person"
+   ]
   },
   {
    "id": "2024다271931-2",

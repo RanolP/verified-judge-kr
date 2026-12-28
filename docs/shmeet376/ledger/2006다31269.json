@@ -171,23 +171,22 @@
      "src": "s13",
      "quote": "소외 2 주식회사의 총 발행주식 1,090,000주",
      "prop": "w.crossTotal = some 1090000"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s13",
-     "quote": "피고 회사는 소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한 상법상 모회사인 사실",
-     "prop": "w.isSub"
+     "quote": "소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한",
+     "prop": "w.parentShare = some (92, 100)"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "cross_actual"
    ],
-   "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nisSub := True",
+   "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nparentShare := some (92, 100)",
    "status": "proved",
-   "goal": "VoteBlocked w",
-   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, ha.a1⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)",
+   "goal": "VoteBarred w",
+   "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)",
    "note": "다툼은 기준일 뒤에 취득했고 명의개서를 하지 않은 주식도 세는지였다. 규칙은 이 판결의 법리(총회일의 실제 소유)를 쓴다. 자회사라는 것(92%)은 다투지 않았다. 총회일(3. 18.)까지 계속 가졌다는 것은 s14가 1. 26.경 양수로 소유하게 되었다고 하고 총회의 의결권을 부정한 데서 읽었다. 이해관계(tie)를 말하는 구절이 없어 ¬ BlockWaived는 증명하지 않았다.",
    "same_case_doctrine": [
     "cross_actual"
@@ -227,31 +226,32 @@
      "src": "s13",
      "quote": "소외 2 주식회사의 총 발행주식 1,090,000주",
      "prop": "w.crossTotal = some 1090000"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s13",
-     "quote": "피고 회사는 소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한 상법상 모회사인 사실",
-     "prop": "w.isSub"
+     "quote": "소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한",
+     "prop": "w.parentShare = some (92, 100)"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "의결권이 없는 상호주에 대하여 의결권을 인정한 위법한 결의",
+     "prop": "w.limitedVoted = some true"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "cross_actual"
    ],
-   "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nisSub := True",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 취소사유를 내려면 ineligibleVoted(의결권 없는 사람이 행사했다)가 필요한데 그 주식에 의결권이 없다는 것이 바로 다툼이고 이를 말하는 구절은 결론 문장(s15)뿐이다. VoteBlocked인 주식으로 의결권을 행사했으면 결의방법의 하자가 된다는 연결이 규칙에 없다.",
-   "partial": {
-    "goal": "VoteBlocked w ∧ CrossHeld w",
-    "proof": "have h : CrossHeld w := ⟨Or.inr ⟨hf.f2, ha.a1⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩\nexact ⟨Or.inr (Or.inl h), h⟩"
-   },
-   "note": "소를 낸 날과 원고의 지위를 말하는 구절도 없어 Cancelable은 어차피 낼 수 없다. 재량기각(제379조)은 이 영역 밖이다.",
+   "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nparentShare := some (92, 100)\nlimitedVoted := some true",
+   "status": "proved",
+   "note": "구절에서 옮긴 것은 그 주식의 의결권이 인정되어 행사되었다는 사실뿐이다. 의결권이 없다는 것은 주식 수에서 끌어냈다. 재량기각을 하지 않은 판단은 규칙 밖이다.",
    "same_case_doctrine": [
     "cross_actual"
-   ]
+   ],
+   "goal": "CancelGround w",
+   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f6, Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)⟩))))"
   }
  ]
 }

@@ -55,37 +55,37 @@ namespace I2
 
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s37] 원문: "이 사건 연봉인상계약에 따라 인상된 보수에 관하여 주주총회의 결의가 있다고 볼 수 없어 그 효력이 없다"
+
+**미증명** (vocab_gap): 총회는 2010년 보수를 전년과 같게 정했다. 총회가 정한 액을 넘는 부분을 적을 필드가 없고, "인상된 연봉에 관한 결의가 없다"는 다툰 점의 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "당시 이사인 원고 2의 경우 연봉 4,800만 원에서 연봉 8,000만 원으로 인상되어" -/
   f1 : w.office = some .director
   /-- [s20] 원문: "“이사의 급여, 상여금 기타 보수 및 퇴직금의 결정은 주주총회에 출석한 주주의 의결권의 과반수와 발행주식총수의 4분의 1 이상의 찬성으로 의결한다.”고 규정하고 있다" -/
   f2 : w.charterPay = some .absent
-  /-- [s34] 원문: "위 정기주주총회에서 이사들의 2010년 보수를 전년도인 2009년 말과 동일하게 결정한 사실이 인정되므로 위 인상된 연봉에 관한 주주총회결의가 있다고 볼 수 없다" -/
-  f3 : w.meetingPay = some .absent
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s34] 원문: "이 사건 연봉인상계약에 따른 원고들의 보수청구를 배척하였다" -/
+  /-- [s37] 원문: "이 사건 연봉인상계약에 따라 인상된 보수" -/
   a1 : w.payForOffice
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Covered w ∧ NoStatutoryBasis w := by
-  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2, Or.inl hf.f3⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Covered w ∧ NotSetBy w w.charterPay := by
+  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     office := some .director
     charterPay := some .absent
-    meetingPay := some .absent
     payForOffice := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

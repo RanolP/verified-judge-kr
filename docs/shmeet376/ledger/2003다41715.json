@@ -102,13 +102,17 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
+   "status": "unproved",
    "model": "holding := some 1872\ntotal := some 10000",
    "note": "주식 수는 없고 비율만 있어 18.72%를 비율의 부등식으로 옮겼다. 반올림한 수일 수 있어 18.71% 이상으로 낮추어 적었다. 청구일이 없으므로 100분의 5 기준으로 증명했다. 증권거래법의 6월 보유기간을 채우지 못한 사실은 어휘에 없다. 그 법이 제366조를 배제하지 않는다는 것이 이 판결의 핵심이지만, 규칙은 제366조만 옮겼으므로 이 점을 증명한 것은 아니다. 서면 청구와 회사의 불이행을 말하는 구절이 없어 약한 목표에 그친다.",
-   "consistent_proof": "exact ⟨⟨1872, 10000, rfl, rfl, by decide, by decide⟩⟩",
-   "goal": "MinorityShare w",
-   "proof": "obtain ⟨h, t, hh, ht, h0, hr⟩ := hf.f1\nexact ⟨h, t, hh, ht, h0, Or.inl (by omega)⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "지분율은 다투지 않았다. 다툰 점은 구 증권거래법의 6월 보유 요건이 제366조의 소집청구를 배제하는지인데 규칙에 없다.",
+   "partial": {
+    "goal": "∃ h t, w.holding = some h ∧ w.total = some t ∧ 3 * t ≤ 100 * h",
+    "proof": "obtain ⟨h, t, hh, ht, _, hr⟩ := hf.f1\nexact ⟨h, t, hh, ht, by omega⟩"
+   },
+   "consistent_proof": "refine ⟨⟨1872, 10000, rfl, rfl, by decide, by decide⟩⟩"
   },
   {
    "id": "2003다41715-2",

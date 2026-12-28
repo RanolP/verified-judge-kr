@@ -372,8 +372,8 @@
    "model": "total := some 10000\nheld := some true\nmeetingDate := some 20141203",
    "note": "별지 제1항 결의(2014. 12. 3.)로 사실을 적었다. 제2항·제3항·제5항 결의도 이유가 같다. 원고는 설립 때 주주명부에 7,000주(70%)의 주주로 적혀 있었고, 그 뒤의 주주명부에는 다른 사람이 적혀 있었다.",
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 원고가 회사에 대해 7,000주의 주주권을 행사할 수 있는지가 다툰 점이다. 당시 주주명부에 적힌 사람들은 모두 총회에 참석했으므로, noticeScope = mostOmitted는 원고가 주주권을 행사할 수 있는 주주라는 법원의 결론을 받아야만 선다. 주주명부 기재의 적법성에 관한 법리는 규칙에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원고가 회사에 대해 7,000주의 주주권을 행사할 수 있는지가 다툰 점이다. 당시 주주명부에 적힌 사람들은 모두 총회에 참석했으므로, noticeScope = mostOmitted는 원고가 주주권을 행사할 수 있는 주주라는 법원의 결론을 받아야만 선다. 주주명부 기재의 적법성에 관한 법리는 규칙에 없다.",
    "same_case_doctrine": []
   },
   {

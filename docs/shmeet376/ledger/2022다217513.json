@@ -172,14 +172,17 @@
     }
    ],
    "doctrines_used": [
+    "pay_sole_owner",
     "pay_scope"
    ],
    "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent\nsoleShareholder := some false\npayForOffice := True",
    "status": "proved",
-   "goal": "Covered w ∧ NoStatutoryBasis w",
-   "proof": "exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2, Or.inl hf.f3⟩",
-   "note": "파기환송이지만 주주들의 동의를 총회 결의로 볼 수 없다는 판단은 했으므로 pay_barred로 두고 약한 목표만 증명했다. PayBarred에 필요한 allConsentPay = some false는 말하는 구절이 없다. 거꾸로 원심은 나머지 주주 소외 1·2가 모두 명시적·묵시적으로 동의한 것으로 보인다고 했는데(s10), 피고까지 합치면 주주 전원이어서 이를 allConsentPay = some true로 옮기면 규칙(pay_all_consent)은 PayFixed를 내어 이 판결과 충돌한다. 이 법원은 그 판단을 파기하면서 \"의결정족수를 충족하는 주식을 가진 주주들이 동의\"한 것으로만 말했으므로(s17) 전제로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "goal": "PayBarred w",
+   "proof": "refine ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨?_, ?_⟩, Or.inl hf.f4⟩\n· exact Or.inl hf.f2\n· exact Or.inl hf.f3",
+   "note": "파기환송이지만 주주들의 동의를 총회 결의로 볼 수 없다는 판단은 했으므로 pay_barred로 두었다. 원심은 다른 주주 두 사람도 동의한 것으로 보았으나(s10), 1인회사가 아니므로(지분 50·25·25%) 동의로 총회 결의를 갈음하지 못한다는 것이 이 판결의 법리다. 처음 규칙은 주주 전원의 동의를 근거로 보아 이 판결과 어긋났고, 규칙을 고친 뒤의 증명이다.",
+   "same_case_doctrine": [
+    "pay_sole_owner"
+   ]
   }
  ]
 }

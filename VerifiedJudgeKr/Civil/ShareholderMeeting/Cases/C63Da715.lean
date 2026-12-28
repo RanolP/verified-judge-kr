@@ -25,24 +25,18 @@ namespace I1
 **미증명** (court_undetermined): 보수 특약이 없었다고 단정할 수 없다며 채증법칙 위배·이유불비로 파기환송했고, 보수 청구가 되는지 결론을 내지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "임시주주총회의 결의에 의하여 상무취체역에 선임되어 상무취체역으로서의 임무에 종사하였고" -/
   f1 : w.office = some .director
-  /-- [s6] 원문: "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다" -/
-  f2 : w.charterPay = some .absent
-  /-- [s6] 원문: "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다" -/
-  f3 : w.meetingPay = some .absent
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    office := some .director
-    charterPay := some .absent
-    meetingPay := some .absent }
+    office := some .director }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

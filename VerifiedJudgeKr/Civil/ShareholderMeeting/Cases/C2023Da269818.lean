@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s26] 원문: "원고가 이른바 1인회사에 해당하지 아니함은 앞서 본 바와 같으므로 원심의 이러한 판단에는 이사의 보수청구권 및 주주총회 결의에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
 
-**미증명** (rule_conflict): 원심은 주주 3명 전원의 의사나 동의에 따라 지급되었다고 보았고, 대법원은 그 사실을 부정하지 않은 채 1인회사가 아니므로 총회 결의가 있었던 것과 같이 볼 수 없다고 했다. 규칙(PayFixed)은 1인회사가 아니어도 주주 전원의 동의를 총회 결의로 보므로, 그 사실을 넣으면 보수의 근거가 있다는 반대 결론이 난다.
+**미증명** (no_facts): 지급금이 직무집행의 대가라는 구절이 파기된 원심 판단을 소개하는 문장뿐이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,16 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 주식 3,300주(지분율 33%)를 보유한 주주이자 사내이사, 소외 1은 원고의 주식 3,400주(지분율 34%)" -/
   f4 : w.soleShareholder = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "이사인 피고에게 지급된 보수" -/
-  a1 : w.payForOffice
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : NoStatutoryBasis w := by
-  have _ := hf.f1
-  have _ := ha.a1
-  exact ⟨Or.inl hf.f2, Or.inl hf.f3⟩
+theorem partial_holding (w : World) (hf : Findings w) : NoStatutoryBasis w ∧ w.soleShareholder = some false := by
+  exact ⟨⟨Or.inl hf.f2, Or.inl hf.f3⟩, hf.f4⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -55,11 +48,10 @@ def model : World :=
     office := some .director
     charterPay := some .absent
     meetingPay := some .absent
-    soleShareholder := some false
-    payForOffice := True }
+    soleShareholder := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

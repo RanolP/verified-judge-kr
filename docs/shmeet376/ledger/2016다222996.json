@@ -143,8 +143,8 @@
     },
     {
      "name": "f4",
-     "src": "s14",
-     "quote": "원고, 소외 1, 소외 2가 참석하여 개최된 피고 회사의 임시주주총회",
+     "src": "s15",
+     "quote": "의결권이 있는 발행주식총수는 90주",
      "prop": "w.present = some 90"
     },
     {
@@ -166,7 +166,7 @@
     "goal": "∀ d, w.meetingDate = some d → QuorumMet w",
     "proof": "intro d hd\nrefine ⟨d, .auditorElection, 1000, 90, 60, hd, hf.f1, hf.f2, hf.f4, hf.f5, ?_⟩\nsimp only [base, hf.f3, Meets, level, Option.getD]\nsplit <;> constructor <;> omega"
    },
-   "note": "auditorExcess 910 = 1,000 - 90 (= 310 + 300 + 300). present 90 = 참석한 세 주주 각 30주(s15의 \"의결권이 있는 발행주식총수는 90주\"). 3% 초과분을 총수에서 빼는지가 다툼이었고 규칙은 이 판결의 법리(auditor_cap_total)로 뺀다.",
+   "note": "auditorExcess 910 = 1,000 - 90 (= 310 + 300 + 300). present 90 = 참석한 세 주주 각 30주(s15의 \"의결권이 있는 발행주식총수는 90주\"). 3% 초과분을 총수에서 빼는지가 다툼이었고 규칙은 이 판결의 법리(auditor_cap_total)로 뺀다. 참석한 사람이 세 주주 전원이라는 것은 s14다.",
    "same_case_doctrine": [
     "auditor_cap_total"
    ]

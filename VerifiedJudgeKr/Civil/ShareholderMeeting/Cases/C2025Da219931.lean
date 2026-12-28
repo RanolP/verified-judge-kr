@@ -58,24 +58,34 @@ namespace I2
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s11] 원문: "이 사건 주주총회 결의는 위법하여 취소되어야 한다"
 
-**미증명** (other): 순환: 취소사유(ineligibleVoted)는 의결권이 제한되는 사람이 행사했다는 것인데, 제한되는지가 바로 다툼이다. 규칙에는 tie와 의결권 행사 사실에서 결의방법의 하자로 가는 길이 없다. 행사했다는 사실만 적을 필드도 없다.
+**미증명** (no_facts): 의결권을 제한하지 않는 특별한 사정(이해관계 있는 주주를 빼면 행사할 주주가 없는 등)이 없다는 구절이 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고 대표이사인 소외인은 이사 보수한도액을 정하는 이 사건 주주총회 결의에 대하여" -/
   f1 : w.tie = some .ownPay
   /-- [s11] 원문: "이사 보수한도액을 정하는 이 사건 주주총회 결의" -/
   f2 : w.matter = some .officerPay
+  /-- [s11] 원문: "자신의 주식에 대한 의결권을 행사하였으므로" -/
+  f3 : w.limitedVoted = some true
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.noOtherVoter = some false → CancelGround w := by
+  intro h
+  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f1⟩, fun b => by simp [BlockWaived, h] at b⟩))⟩))))
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     tie := some .ownPay
-    matter := some .officerPay }
+    matter := some .officerPay
+    limitedVoted := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -319,12 +319,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s28",
-     "quote": "피고의 정당한 이유 없는 이사 해임으로 인한 손해배상책임의 범위를 원고가 해임된 2007. 4. 20.부터",
-     "prop": "w.removedFrom = some .board"
-    },
-    {
      "name": "f2",
      "src": "s23",
      "quote": "임기만료 전 해임",
@@ -333,10 +327,10 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "removedFrom := some .board\nbeforeTermEnd := some true",
+   "model": "beforeTermEnd := some true",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 정당한 이유가 없다는 것이 바로 다툼인데 이를 말하는 구절은 결론(s22)뿐이고, 불화 등 주관적 사정뿐이었다는(discordOnly) 구체적 사실이 없다. 총회 결의로 해임했다는 구절과 임기를 정한 정관·결의의 구절도 없어 RemovedInTerm도 낼 수 없다.",
+   "unproved_reason": "정당한 이유가 없다는 것이 바로 다툼인데 이를 말하는 구절은 결론(s22)뿐이고, 불화 등 주관적 사정뿐이었다는(discordOnly) 구체적 사실이 없다. 총회 결의로 해임했다는 구절과 임기를 정한 정관·결의의 구절도 없어 RemovedInTerm도 낼 수 없다.",
    "note": "손해배상의 범위(상호저축은행법의 임원 결격)는 파기환송되었으나 이 영역 밖이어서 쟁점으로 두지 않았다. 사임의 효력도 같다.",
    "same_case_doctrine": []
   }

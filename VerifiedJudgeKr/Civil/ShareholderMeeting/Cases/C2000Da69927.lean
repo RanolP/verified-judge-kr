@@ -55,9 +55,11 @@ namespace I2
 
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s18] 원문: "1996. 11. 21. 자 임시주주총회의 소집절차에 관한 앞서의 하자가 치유되어 그것이 유효하게 된다고 볼 수는 없다"
+
+**미증명** (other): 순환: 주식양도 약정이 해제된 뒤에도 명부상 주주를 기준으로 전원출석을 가리는지, 소집한 사람에게 권한이 있는지가 다툰 점이다. 이사회 결의가 없었다는 사실만으로는 취소사유에 그치고, 법원의 결론은 부존재다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이사회의 소집결의도 없이 단독으로 임시주주총회를 소집하여" -/
   f1 : w.boardDecided = some false
@@ -65,15 +67,14 @@ structure Findings (w : World) : Prop where
   f2 : w.meetingDate = some 19961121
   /-- [s18] 원문: "피고 회사의 발행주식은 원고 1과 소외 1이 각 1,750주, 원고 1의 처인 소외 4가 1,500주를 소유하게 되었고" -/
   f3 : w.soleShareholder = some false
-  /-- [s18] 원문: "피고 회사의 발행주식은 원고 1과 소외 1이 각 1,750주, 원고 1의 처인 소외 4가 1,500주를 소유하게 되었고, 이는 1996. 6. 27. 당시 피고 회사의 주주명부에도 등재되었는데, 그 이후 소외 1은 1996. 11. 21. 단지 원고 1이 위 약정에 따른 투자이행을 하지 않아 위 공동운영 약정 및 원고 1을 대표이사로 선임한 위 이사회의 결의가 무효가 되었다는 이유로, 원고 1에 대하여 위 사유를 이유로 한 약정 해제 혹은 취소의 의사표시를 발송한 후, 피고 회사의 주주명부상 주주 명의를 복구하거나 혹은 피고 회사에 대하여 그 명의의 복구를 요청함이 없이 곧바로 종전 주주이던 소외 2와 함께 위 임시주주총회를 개최한 사실" -/
-  f4 : w.allAgreed = some false
   /-- [s15] 원문: "원고 1을 피고 회사의 대표이사 겸 이사에서 해임하는 등의 결의를 한 사실" -/
   f5 : w.matter = some .directorRemoval
 
-theorem holding (w : World) (hf : Findings w) : CancelGround w ∧ ¬ Cured w := by
-  exact ⟨Or.inl (Or.inl hf.f1), not_cured w hf.f4 hf.f3⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ConveningDefect w := by
+  exact Or.inl hf.f1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -81,11 +82,10 @@ def model : World :=
     boardDecided := some false
     meetingDate := some 19961121
     soleShareholder := some false
-    allAgreed := some false
     matter := some .directorRemoval }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

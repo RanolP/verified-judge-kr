@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.charterAttend = some (1, 2)
   /-- [s19] 원문: "2014. 8. 18. 이사 4명 선임안건 등을 결의하기 위하여 원고들을 비롯한 주주 7인 전원이 참석한 가운데 이 사건 주주총회가 개최되었는데" -/
   f2 : ∀ t e p, w.total = some t → w.nonvoting = some e → w.present = some p → t - e ≤ p ∧ 0 < p
-  /-- [s21] 원문: "원고들과 소외 2 등 주주 6인은 회의장 안에 머무르면서 안건 상정을 거부하는 의사를 표시한 채 투표를 하지 아니하였고" -/
+  /-- [s22] 원문: "이사로 선임하는 결의가 이루어졌다" -/
   f3 : w.matter = some .directorElection
   /-- [s19] 원문: "2014. 8. 18. 이사 4명 선임안건 등을 결의하기 위하여" -/
   f4 : w.meetingDate = some 20140818

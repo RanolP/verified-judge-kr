@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s24] 원문: "원고는 피고를 상대로 위 금원 상당의 보수청구권을 행사할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: pay_allocation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 2015. 3. 16.경 피고의 사내이사 및 대표이사로 취임하였고" -/
   f1 : w.office = some .director
@@ -31,14 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.charterPay = some .blanket
   /-- [s27] 원문: "원고의 급여를 월 20,000,000원 또는 월 25,000,000원으로 결정한 주주총회 결의가 있었다고 보기도 어려우므로" -/
   f3 : w.meetingPay = some .absent
+  /-- [s12] 원문: "피고의 발행주식 총수 중 67.85%를 보유한 최대 주주" -/
+  f4 : w.soleShareholder = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "원고가 각 정관, 임원급여지급규정 및 임원보수지급규정 제3조에 따라 자신의 급여를" -/
   a1 : w.payForOffice
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Covered w ∧ NoStatutoryBasis w := by
-  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inr hf.f2, Or.inl hf.f3⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
+  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inl hf.f2), Or.inl hf.f3⟩, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +52,11 @@ def model : World :=
     office := some .director
     charterPay := some .blanket
     meetingPay := some .absent
+    soleShareholder := some false
     payForOffice := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -65,33 +70,44 @@ namespace I2
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s24] 원문: "원고는 피고를 상대로 위 금원 상당의 보수청구권을 행사할 수 없다"
 
-**미증명** (rule_conflict): 2020. 2. 20. 개정된 정관은 이사의 보수를 연간 10억 원 한도로 정했으므로 규칙대로면 charterPay = .fixed여서 PayFixed가 되고 PayBarred가 부정된다. 법원은 총액·한도를 정했어도 개별 이사의 보수를 대표이사가 정하도록 맡기는 것은 허용되지 않는다고 보았다. 규칙에 배분을 누가 정하는지가 없다.
+이 판결이 스스로 세운 법리로 증명함: pay_allocation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 2015. 3. 16.경 피고의 사내이사 및 대표이사로 취임하였고" -/
   f1 : w.office = some .director
-  /-- [s15] 원문: "연간 10억 원을 한도로 하여 주주총회가 정하는 별도의 임원보수지급규정에 의한다" -/
-  f2 : w.charterPay = some .fixed
   /-- [s27] 원문: "원고의 급여를 월 20,000,000원 또는 월 25,000,000원으로 결정한 주주총회 결의가 있었다고 보기도 어려우므로" -/
   f3 : w.meetingPay = some .absent
+  /-- [s15] 원문: "연간 10억 원을 한도로 하여" -/
+  f4 : w.charterPay = some .cap
+  /-- [s15] 원문: "임원보수지급규정 제3조는 위 임원급여지급규정 제3조와 동일하게 규정하고 있다" -/
+  f5 : w.allocator = some .notBoard
+  /-- [s12] 원문: "피고의 발행주식 총수 중 67.85%를 보유한 최대 주주" -/
+  f6 : w.soleShareholder = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "원고가 각 정관, 임원급여지급규정 및 임원보수지급규정 제3조에 따라 자신의 급여를" -/
   a1 : w.payForOffice
 
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
+  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inr ⟨hf.f4, hf.f5⟩), Or.inl hf.f3⟩, Or.inl hf.f6⟩
+
+#assert_no_extra_axioms holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     office := some .director
-    charterPay := some .fixed
     meetingPay := some .absent
+    charterPay := some .cap
+    allocator := some .notBoard
+    soleShareholder := some false
     payForOffice := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

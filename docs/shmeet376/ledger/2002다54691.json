@@ -155,12 +155,16 @@
    "doctrines_used": [
     "one_person"
    ],
-   "goal": "Cured w",
-   "status": "proved",
-   "proof": "exact Or.inr ⟨hf.f1, hf.f2⟩",
+   "status": "unproved",
    "model": "soleShareholder := some true\nsoleDecided := some true",
-   "note": "1인회사인 것은 원심이 인정했고 다투어지지 않았다. 다툰 점은 1인 주주가 7년간 주주권을 포기하고 의결권을 위임하기로 약정해 직접 의결할 수 없는지였다. 법원은 약정만으로 의결권 행사가 제한되지 않는다고 했다. 규칙에는 이 약정을 적을 자리가 없어 증명은 그 점을 말하지 않는다. 회의가 열리지 않았다는 것은 \"하더라도\"라는 가정으로만 나와 옮기지 않았다.",
-   "same_case_doctrine": []
+   "note": "1인회사인 것은 원심이 인정했고 다투어지지 않았다. 다툰 점은 1인 주주가 7년간 주주권을 포기하고 의결권을 위임하기로 약정해 직접 의결할 수 없는지였다. 법원은 약정만으로 의결권 행사가 제한되지 않는다고 했다. 규칙에는 이 약정을 적을 자리가 없어 증명은 그 점을 말하지 않는다. 회의가 열리지 않았다는 것은 \"하더라도\"라는 가정으로만 나와 옮기지 않았다. 법원은 부존재라는 판단이 잘못이라고 했을 뿐 결의가 유효하다고 선언하지는 않았다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 1인 주주가 주주권을 포기하고 의결권을 위임하기로 약정한 뒤에도 직접 의결할 수 있는지인데, 규칙은 \"특별한 사정\"을 옮기지 않았다.",
+   "partial": {
+    "goal": "w.soleShareholder = some true ∧ Cured w",
+    "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f1, hf.f2⟩⟩"
+   }
   }
  ]
 }

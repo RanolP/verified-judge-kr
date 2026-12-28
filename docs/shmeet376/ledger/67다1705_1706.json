@@ -181,7 +181,7 @@
    "model": "held := some true\nmeetingDate := some 19650625",
    "note": "다툰 부존재사유 가운데 총회를 열지 않고 의사록만 만들었다는 것은 총회를 개최했다는 인정으로 배척된다. 그 부분만 증명했다. 날짜는 두 피고 회사의 1965. 6. 25.자 총회이고, 9. 25. 이후 총회들은 따로 옮기지 않았다.",
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 소집권 없는 사람이 소집했는지가 다투어졌고, 소집자의 권한을 말하는 구절은 '적법한 소집권자에 의하여 소집되어'(s10)라는 결론뿐이어서 convenor로 받지 않았다. 이사회의 소집 결의와 소집통지의 범위를 말하는 구절도 없어 ¬ NonexistGround가 나오지 않는다.",
    "partial": {
     "goal": "w.held ≠ some false",

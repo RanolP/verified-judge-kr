@@ -311,7 +311,7 @@
    "model": "crossHolder := some .subsidiary\ncrossHeld := some 191576\ncrossTotal := some 1910845\nmeetingDate := some 20250328",
    "note": "총회일(2025. 3. 28.)에 10분의 1을 넘었다는 것(기준일 쟁점)은 원자 사실에서 나온다. crossHolder는 채무자가 지분 100%를 가진 회사가 주식을 가졌다는 것만 말하고 자회사라는 평가는 isSub에 남겼다. 채권자가 기준일에는 채무자 주식을 가졌으나 총회 전에 현물출자한 사정(의결권이 제한되는 주식의 귀속은 기준일로 본다)을 옮길 필드가 없다. 권리남용 주장 배척도 같은 결론의 일부로 보아 따로 세우지 않았다.",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 외국회사인 소외 1 회사가 제369조 제3항의 자회사인지가 다투어졌고(제3 재항고이유), 자회사라는 평가(isSub)는 법원의 결론에서만 받을 수 있다. 지분 100%라는 사실에서 자회사를 끌어내는 규칙과 외국회사도 포함한다는 법리가 규칙에 없다.",
+   "unproved_reason": "순환: 외국회사인 소외 1 회사가 제369조 제3항의 자회사인지가 다투어졌고(제3 재항고이유), 자회사라는 평가(isSub)는 법원의 결론에서만 받을 수 있다. 지분율에서 자회사를 끌어내는 규칙(Subsidiary)은 외국회사도 드는지를 말하지 않는다.",
    "partial": {
     "goal": "(∃ h t, w.crossHeld = some h ∧ w.crossTotal = some t ∧ t < 10 * h) ∧ (∃ d, w.meetingDate = some d ∧ 19840901 ≤ d)",
     "proof": "have _ := hf.f1\nexact ⟨⟨191576, 1910845, hf.f2, hf.f3, by decide⟩, 20250328, hf.f4, by decide⟩"

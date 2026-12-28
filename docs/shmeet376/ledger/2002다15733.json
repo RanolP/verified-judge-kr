@@ -139,12 +139,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s17",
-     "quote": "총회 소집권한이 없는 이사 소외 3이",
-     "prop": "w.convenor = some .noAuthority"
-    },
-    {
      "name": "f2",
      "src": "s17",
      "quote": "이사회의 결의도 없이 단독으로 소집한 것",
@@ -167,7 +161,7 @@
    "doctrines_used": [
     "whole_meeting"
    ],
-   "model": "convenor := some .noAuthority\nboardDecided := some false\nallAgreed := some true\nmeetingDate := some 20000413",
+   "model": "boardDecided := some false\nallAgreed := some true\nmeetingDate := some 20000413",
    "note": "f1·f2는 결론과 반대로 작용하는 사실(부존재사유)이다. 원고가 주주인지(주식양도가 가장인지)는 원심이 허위의 계약서 작성 사실을 인정해 물리쳤고 s14가 수긍했다. 전원출석으로 하자가 치유되어 유효하다.",
    "status": "proved",
    "goal": "Cured w",

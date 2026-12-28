@@ -141,8 +141,8 @@
     "quote": "이 사건 주주총회 결의는 위법하여 취소되어야 한다"
    },
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 취소사유(ineligibleVoted)는 의결권이 제한되는 사람이 행사했다는 것인데, 제한되는지가 바로 다툼이다. 규칙에는 tie와 의결권 행사 사실에서 결의방법의 하자로 가는 길이 없다. 행사했다는 사실만 적을 필드도 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "의결권을 제한하지 않는 특별한 사정(이해관계 있는 주주를 빼면 행사할 주주가 없는 등)이 없다는 구절이 판결문에 없다.",
    "note": "제소기간·원고의 지위도 판결문에 없다.",
    "findings": [
     {
@@ -156,12 +156,26 @@
      "src": "s11",
      "quote": "이사 보수한도액을 정하는 이 사건 주주총회 결의",
      "prop": "w.matter = some .officerPay"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "자신의 주식에 대한 의결권을 행사하였으므로",
+     "prop": "w.limitedVoted = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "tie := some .ownPay\nmatter := some .officerPay",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "own_pay"
+   ],
+   "model": "tie := some .ownPay\nmatter := some .officerPay\nlimitedVoted := some true",
+   "same_case_doctrine": [
+    "own_pay"
+   ],
+   "partial": {
+    "goal": "w.noOtherVoter = some false → CancelGround w",
+    "proof": "intro h\nexact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f1⟩, fun b => by simp [BlockWaived, h] at b⟩))⟩))))"
+   }
   }
  ]
 }

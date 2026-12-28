@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s11] 원문: "위 결의 자체가 존재하지 않는 경우에 해당한다고 볼 수 없다고 판단한 조치도 역시 옳고"
 
-**미증명** (no_facts): 순환: 피고 회사가 1인회사인지(원고가 주주인지 명의수탁자인지)가 상고이유로 다투어졌고, soleShareholder를 말하는 구절은 그 점에 대한 법원의 결론(s8)뿐이다. 주식 수나 인수 경위 같은 더 낮은 단계의 인정사실은 적혀 있지 않다.
+이 판결이 스스로 세운 법리로 증명함: one_person
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1989.12.20.자 주주총회 의사록이 작성된 이상" -/
   f1 : w.meetingDate = some 19891220
@@ -33,23 +33,24 @@ structure Findings (w : World) : Prop where
   f2 : w.matter = some .directorElection
   /-- [s11] 원문: "위 소외 1의 의사에 기하여 소외 2를 피고 회사의 이사로 선임하기로 결의하였다는 내용의 1989.12.20.자 주주총회 의사록이 작성된 이상" -/
   f3 : w.soleDecided = some true
+  /-- [s8] 원문: "실질적으로 소외 1이 그 주식 전부를 소유하고 있는" -/
+  f4 : w.soleShareholder = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.soleShareholder = some true → Cured w := by
-  intro h
-  exact Or.inr ⟨h, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : Cured w := by
+  exact Or.inr ⟨hf.f4, hf.f3⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     meetingDate := some 19891220
     matter := some .directorElection
-    soleDecided := some true }
+    soleDecided := some true
+    soleShareholder := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

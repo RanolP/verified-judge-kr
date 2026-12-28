@@ -20,20 +20,20 @@ example : monthsAfter 2 20230228 = 20230430 := by decide
 example : monthsAfter 2 20221230 = 20230228 := by decide
 example : monthsAfter 2 20231230 = 20240229 := by decide
 example : monthsAfter 2 20231115 = 20240115 := by decide
-/-- 토요일은 2007. 12. 21.부터 늦춰진다. -/
-example : weekendShift 20071215 = 0 ∧ weekendShift 20071222 = 2 := by decide
+/-- 토요일은 2008. 3. 22.부터 늦춰진다. -/
+example : weekendShift 20080315 = 0 ∧ weekendShift 20080322 = 2 ∧ weekendShift 20071222 = 0 := by decide
 
 def suit (f : Date) : World :=
-  { World.base with meetingDate := some 20240115, suitFiled := some f }
+  { World.base with meetingDate := some 20240115, suitFiled := some f, suitKind := some .cancel }
 
 /-- 마지막 날(금요일)에 낸 소는 기간 안이고 다음 날 낸 소는 (공휴일이 아니면) 늦었다. -/
 example : Timely (suit 20240315) :=
   ⟨20240115, rfl, Or.inl ⟨20240315, rfl, Or.inl (by decide)⟩⟩
 example : FiledLate (suit 20240316) := by
-  refine ⟨20240115, 20240316, rfl, rfl, ?_⟩
-  rintro (h | ⟨h, _⟩)
+  refine ⟨rfl, 20240115, 20240316, rfl, rfl, ?_⟩
+  rintro (h | ⟨e, h, _⟩)
   · exact absurd h (by decide)
-  · exact h
+  · cases h
 
 /-! ## 소집통지 -/
 
@@ -73,7 +73,7 @@ example : ¬ QuorumFail { World.base with
     total := some 100
     present := some 30
     votesFor := some 20 } := by
-  rintro (⟨_, _, _, _, _, _, _, _, _, h, _⟩ | ⟨_, _, _, _, h, _⟩) <;> cases h
+  rintro (⟨_, _, _, _, _, _, _, _, _, h, _⟩ | ⟨h, _⟩) <;> cases h
 
 /-! ## 상호주 -/
 
@@ -110,22 +110,47 @@ example : ¬ CancelGround World.base ∧ ¬ NonexistGround World.base ∧ ¬ Cur
     ¬ ConveneRefused World.base ∧ ¬ VoteBlocked World.base := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [CancelGround, ConveningDefect, NoticeLate, VotingDefect, QuorumFail, NonexistGround, Cured, PayBarred,
-      Covered, NoRemovalDamages, JustCause, StandingBad, ConveneRefused, VoteBlocked, CrossHeld, SpecialInterest,
-      OverAuditorCap, World.base]
+      Covered, NoRemovalDamages, JustCause, StandingBad, ConveneRefused, VoteBlocked, VoteBarred, CrossHeld,
+      SpecialInterest, OverAuditorCap, World.base]
 
-/-- 정관·총회 결의의 근거가 없다는 것만으로는 막히지 않는다: 주주 전원의 승인을 모르는 세계에서 반례. -/
+/-- 정관·총회 결의의 근거가 없다는 것만으로는 막히지 않는다: 1인 주주가 승인한 세계가 반례다. -/
 example : ∃ w : World, Covered w ∧ NoStatutoryBasis w ∧ ¬ PayBarred w :=
   ⟨{ World.base with
       office := some .director
       payForOffice := True
       charterPay := some .absent
       meetingPay := some .absent
-      allConsentPay := some true },
-    ⟨Or.inl rfl, trivial⟩, ⟨Or.inl rfl, Or.inl rfl⟩, by rintro ⟨_, _, h⟩; cases h⟩
+      soleShareholder := some true
+      soleApproved := some true },
+    ⟨Or.inl rfl, trivial⟩, ⟨Or.inl rfl, Or.inl rfl⟩, by rintro ⟨_, _, h | h⟩ <;> cases h⟩
 
 /-- 총회를 열지 않았어도 1인회사면 부존재가 아닐 수 있다. -/
 example : ∃ w : World, NonexistGround w ∧ ¬ Nonexistent w :=
   ⟨{ World.base with held := some false, soleShareholder := some true, soleDecided := some true },
     Or.inl rfl, fun h => h.2 (Or.inr ⟨rfl, rfl⟩)⟩
+
+/-! ## 소의 종류와 보수의 한도 -/
+
+/-- 채권자가 낸 것이 부존재확인의 소이면 제소권자의 제한에 걸리지 않는다. -/
+example : ¬ StandingBad { World.base with plaintiff := some .creditor, suitKind := some .declare } := by
+  rintro ⟨h, _⟩; cases h
+
+/-- 총회가 한도만 정했을 때: 이사회가 나누면 근거가 있고, 대표이사가 정하면 없다. 누가 정했는지 모르면 어느 쪽도 아니다. -/
+example (a : Option Allocator) : let w := { World.base with meetingPay := some .cap, allocator := a }
+    (PayFixed w ↔ a = some .board) ∧ (NotSetBy w w.meetingPay ↔ a = some .notBoard) := by
+  simp [PayFixed, SetBy, NotSetBy, World.base]
+
+/-- 자회사의 경계: 100분의 50은 넘어야 하고, 2001. 7. 24. 전에는 100분의 40을 넘으면 된다. -/
+example : ¬ Subsidiary { World.base with parentShare := some (50, 100), meetingDate := some 20010724 } ∧
+    Subsidiary { World.base with parentShare := some (41, 100), meetingDate := some 20010723 } := by
+  constructor
+  · rintro (h | ⟨p, q, h, h'⟩)
+    · exact h
+    · simp only [Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      rcases h' with h' | ⟨_, d, hd, h'⟩
+      · omega
+      · simp only [Option.some.injEq] at hd; subst hd; exact absurd h' (by decide)
+  · exact Or.inr ⟨41, 100, rfl, Or.inr ⟨by decide, _, rfl, by decide⟩⟩
 
 end VJK.Civil.ShareholderMeeting.Boundary

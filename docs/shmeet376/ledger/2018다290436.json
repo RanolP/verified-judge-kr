@@ -153,9 +153,9 @@
     "quote": "피고에게 지급된 이 사건 특별성과급은 모두 법률상 원인 없이 이루어진 부당이득에 해당한다"
    },
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "주주총회가 이사의 보수한도액을 정한 사실(s15)을 규칙대로 옮기면 meetingPay = .fixed여서 PayFixed가 되고 PayBarred가 부정된다. 법원은 특별성과급의 일부가 한도액 안에 있어도 그 지급에 관한 결의가 없으면 무효라고 보았다. 규칙은 한도를 정한 것과 그 지급을 정한 것을 가르지 않는다.",
-   "note": "특별성과급이 직무수행의 대가인지(payForOffice)도 다투어진 점이라 전제로 받지 않았다. f4는 \"…의사결정만 있었다면\"의 꼴이나 이 사건에 대한 판단 문장이다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "한도 안의 개별 지급을 누가 정했는지에 관한 구절이 \"대주주에 불과한 사내이사의 의사결정만 있었다면\"이라는 가정형뿐이다.",
+   "note": "처음 규칙은 총회가 한도만 정해도 근거로 보아 이 판결과 충돌했다. 규칙을 고쳤다.",
    "findings": [
     {
      "name": "f1",
@@ -172,20 +172,20 @@
     {
      "name": "f3",
      "src": "s15",
-     "quote": "주주총회에서 정한 이사의 보수한도액 내에 있다는 사정",
-     "prop": "w.meetingPay = some .fixed"
-    },
-    {
-     "name": "f4",
-     "src": "s14",
-     "quote": "주주총회의 결의 없이 회사의 대주주에 불과한 사내이사인 소외인의 의사결정만 있었다면",
-     "prop": "w.allConsentPay = some false"
+     "quote": "주주총회에서 정한 이사의 보수한도액 내에 있다는 사정만으로",
+     "prop": "w.meetingPay = some .cap"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .fixed\nallConsentPay := some false",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "pay_allocation"
+   ],
+   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .cap",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "w.allocator = some .notBoard → NoStatutoryBasis w",
+    "proof": "exact fun h => ⟨Or.inl hf.f2, Or.inr (Or.inr ⟨hf.f3, h⟩)⟩"
+   }
   }
  ]
 }

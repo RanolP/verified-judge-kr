@@ -149,12 +149,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s19",
-     "quote": "피고는 정관 또는 주주총회의 결의를 통해 상임이사의 임기를 정한 바 없다",
-     "prop": "w.term = some .unspecified"
-    },
-    {
      "name": "f2",
      "src": "s15",
      "quote": "피고의 2019. 1. 24. 자 주주총회의 결의를 통하여 피고의 상임이사 및 대표이사직에서 해임되었다",
@@ -171,12 +165,16 @@
    "doctrines_used": [
     "term_fixed"
    ],
-   "model": "term := some .unspecified\nremovedByMeeting := some true\nremovedFrom := some .board",
+   "model": "removedByMeeting := some true\nremovedFrom := some .board",
    "note": "f1: 임기가 정해졌는지가 다투어졌으나, 그 점은 정관이 상임이사를 제외한 임원의 임기만 정했다는 사실(s13)과 총회가 상임이사의 임기를 정하는 결의를 한 바 없다는 사실(s14)로 풀린다. s19는 이 두 사실을 한 문장에 모은 것이라 출처로 삼았다. 대표이사 임기 3년(s13)을 상임이사의 임기로 볼 수 없다는 판단(s20)은 규칙이 다루지 않는다. f2·f3은 결론과 반대로 작용하는 사실이다.",
-   "status": "proved",
-   "goal": "NoRemovalDamages w",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nexact Or.inr (Or.inl hf.f1)",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "임기가 정해졌는지가 다툰 점이다. 대표이사의 임기를 겸직한 상임이사의 임기로 볼 수 있는지에 관한 규칙이 없고, 법원의 결론(\"임기를 정하지 않았다\")을 전제로 받으면 순환이다.",
+   "partial": {
+    "goal": "w.term = some .unspecified → NoRemovalDamages w",
+    "proof": "exact fun h => Or.inr (Or.inl h)"
+   }
   }
  ]
 }

@@ -59,7 +59,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: lost_shares
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "원고들이 이 사건 주주총회결의 당시부터 피고의 주주였으나" -/
   f1 : w.plaintiff = some .shareholder
@@ -67,9 +67,11 @@ structure Findings (w : World) : Prop where
   f2 : w.lostShares = some true
   /-- [s11] 원문: "피고는 2011. 3. 31. 이 사건 주주총회를 개최하여" -/
   f3 : w.meetingDate = some 20110331
+  /-- [s23] 원문: "이 사건 주주총회결의 취소의 소를 제기할 원고적격이 인정되지 않는다" -/
+  f4 : w.suitKind = some .cancel
 
 theorem holding (w : World) (hf : Findings w) : StandingBad w := by
-  exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)
+  exact ⟨hf.f4, Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -78,10 +80,11 @@ def model : World :=
   { World.base with
     plaintiff := some .shareholder
     lostShares := some true
-    meetingDate := some 20110331 }
+    meetingDate := some 20110331
+    suitKind := some .cancel }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

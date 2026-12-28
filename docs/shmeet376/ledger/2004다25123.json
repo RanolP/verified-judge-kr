@@ -173,15 +173,15 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "pay_all_consent"
+    "pay_sole_owner"
    ],
    "status": "unproved",
    "model": "office := some .director\nmeetingPay := some .absent",
-   "note": "f2는 실제로 열린 총회의 결의가 없었다는 사실이고 결론과 반대로 작용한다. 정관은 이사의 보수를 주주총회의 결의로, 퇴직금을 별도 규정으로 정한다고 했는데 PayBasis에 맞는 값이 없어 charterPay는 적지 않았다. 규칙은 2005다73020에 따라 98%를 가진 주주가 있어도 1인회사가 아니라고 하므로 이 판결의 사실상 1인회사 인정과 긴장이 있다.",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 피고 회사가 소외 1의 사실상 1인회사이고 그 결재·승인이 주주총회 결의에 갈음한다는 것이 다투어진 점의 결론이다. 원자 사실은 소외 1의 자녀들과 △△△ 주식회사 명의로 약 98%를 가졌고 나머지 약 2%는 다른 법인주주가 가졌다는 것이어서 주주 전원의 동의(allConsentPay)를 끌어낼 수 없다.",
+   "note": "f2는 실제로 열린 총회의 결의가 없었다는 사실이고 결론과 반대로 작용한다. 정관은 이사의 보수를 주주총회의 결의로, 퇴직금을 별도 규정으로 정한다고 했는데 PayBasis에 맞는 값이 없어 charterPay는 적지 않았다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 피고 회사가 소외 1의 사실상 1인회사이고 그 결재·승인이 주주총회 결의에 갈음한다는 것이 다투어진 점의 결론이다. 원자 사실은 소외 1의 자녀들과 △△△ 주식회사 명의로 약 98%를 가졌고 나머지 약 2%는 다른 법인주주가 가졌다는 것이어서 1인회사라는 것을 끌어낼 수 없다.",
    "same_case_doctrine": [
-    "pay_all_consent"
+    "pay_sole_owner"
    ]
   },
   {
@@ -209,13 +209,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "rep_only"
+   ],
    "status": "proved",
    "model": "removedFrom := some .repOnly\nterm := some .fixed",
    "note": "대표이사 지위만 잃고 이사 지위는 남았으므로 제385조 제1항 단서의 요건을 채우지 않는다. 다투어진 것은 유추적용할 수 있는지이고 원심은 긍정했으나 대법원이 부정했다. 규칙은 제385조를 이사 지위의 해임에만 적용하게 옮겨 이 법리를 이미 담고 있다. f2는 반대로 작용하는 사실이다(이사의 임기).",
-   "goal": "¬ RemovedInTerm w",
-   "proof": "simp [RemovedInTerm, hf.f1]",
-   "same_case_doctrine": []
+   "goal": "NoRemovalDamages w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))",
+   "same_case_doctrine": [
+    "rep_only"
+   ]
   }
  ]
 }

@@ -211,17 +211,23 @@
      "src": "s10",
      "quote": "위 임시주주총회에서 이루어진 정관변경결의",
      "prop": "w.matter = some .charterAmend"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "원고는 2006. 11. 1. 위 각 결의에 대한 주주총회결의 무효확인의 소를 주주총회결의 취소의 소로 변경하면서",
+     "prop": "w.suitKind = some .cancel"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "prior_suit"
    ],
-   "model": "meetingDate := some 20050429\npriorSuitFiled := some 20060517\nsuitFiled := some 20061101\nmatter := some .charterAmend",
-   "note": "정관변경결의와 감사선임결의의 병합일이 각각 2006. 5. 17.과 2006. 7. 19.이다. 한 세계에 하나만 적을 수 있어 정관변경결의(더 이른 날)로 적었고, 더 늦은 감사선임결의도 같은 계산으로 기간이 지났다. 2개월의 말일은 2005. 6. 29.이다. 공휴일 연장을 가정해도 기간 밖이다.",
+   "model": "meetingDate := some 20050429\npriorSuitFiled := some 20060517\nsuitFiled := some 20061101\nmatter := some .charterAmend\nsuitKind := some .cancel",
+   "note": "정관변경결의와 감사선임결의의 병합일이 각각 2006. 5. 17.과 2006. 7. 19.이다. 한 세계에 하나만 적을 수 있어 정관변경결의(더 이른 날)로 적었고, 더 늦은 감사선임결의도 같은 계산으로 기간이 지났다. 2개월의 말일은 2005. 6. 29.이다. 공휴일 연장을 가정해도 기간 밖이다. 기간 안인 2005. 6. 29.에 낸 소는 이사선임결의만 다투었다. priorSuitFiled는 같은 결의에 대한 소만 적으므로 넣지 않았다. 제소기간은 안건별로 따진다(s9).",
    "status": "proved",
-   "goal": "¬ Timely w",
-   "proof": "rintro ⟨d, hd, h⟩\nrw [hf.f1] at hd\ncases hd\nrcases h with ⟨f, h1, h⟩ | ⟨f, h1, h⟩\n· rw [hf.f3] at h1\n  cases h1\n  rcases h with h | ⟨_, h⟩ <;> revert h <;> decide\n· rw [hf.f2] at h1\n  cases h1\n  rcases h with h | ⟨_, h⟩ <;> revert h <;> decide",
+   "goal": "TimeBarred w",
+   "proof": "refine ⟨hf.f5, 20050429, 20061101, 20060517, hf.f1, hf.f3, hf.f2, ?_, ?_⟩ <;>\n· rintro (h | ⟨_, _, _, h⟩) <;> exact absurd h (by decide)",
    "same_case_doctrine": []
   },
   {
@@ -259,8 +265,8 @@
    "model": "meetingDate := some 20050429\npriorSuitFiled := some 20050629\nmatter := some .directorElection",
    "note": "이사선임결의에 대한 원고적격(원고가 형식주주에 불과한가)의 쟁점이다. 옮긴 날짜로 Timely는 서지만 이 부분의 제소기간은 다투어진 점이 아니어서 결론으로 세지 않았다.",
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.",
    "same_case_doctrine": []
   },
   {

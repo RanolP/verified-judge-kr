@@ -160,15 +160,18 @@
    "assessments": [],
    "doctrines_used": [
     "whole_meeting",
-    "one_person",
-    "minor_defects"
+    "one_person"
    ],
    "model": "boardDecided := some false\nallAgreed := some false\nsoleShareholder := some false",
-   "status": "proved",
-   "goal": "CancelGround w ∧ ¬ Cured w",
-   "proof": "exact ⟨Or.inl (Or.inl hf.f1), not_cured w hf.f2 hf.f3⟩",
+   "status": "unproved",
    "note": "법원의 결론은 부존재다. 소외 1의 임기가 끝나 소집권한이 없는지가 바로 다툼(상고이유 제1점)이어서 convenor = noAuthority를 결론 문장에서 받으면 순환이다. 그래서 이사회의 소집결정이 없었다는 사실만으로 나오는 약한 목표를 증명했다. 이사회의 소집결정은 \"있었다고 볼 아무런 증거도 없\"다고 한 뒤 \"이사회의 소집결정 없이 소집한\" 것으로 인정했다. 출석자는 소외 1·2·3뿐이고 주주명부의 주주인 원고와 소외 5가 빠져 전원출석이 아니다. 취임일과 임기 3년에서 임기만료를 계산할 어휘가 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 소집한 사람의 이사 임기가 끝나 소집권한이 없는지가 다툰 점이다. 이사회의 소집결정이 없었다는 사실만으로는 취소사유에 그치고, 법원의 결론은 부존재다.",
+   "partial": {
+    "goal": "ConveningDefect w ∧ ¬ Cured w",
+    "proof": "exact ⟨Or.inl hf.f1, not_cured w hf.f2 hf.f3⟩"
+   }
   }
  ]
 }

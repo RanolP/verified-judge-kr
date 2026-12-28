@@ -360,7 +360,7 @@
    "model": "defendantCompany := some true",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 원고들이 이사도 주주도 아니라는 것이 바로 다툼이어서 plaintiff = stranger로 받지 않았다. 그 근거가 된 주주명부 기재와 명의개서, 앞 선임결의와 신주발행의 효력은 어휘에 없다. 부존재·무효확인의 소의 일반적인 확인의 이익도 규칙에 없다(StandingBad는 취소의 소의 원고적격이다).",
+   "unproved_reason": "원고들이 이사도 주주도 아니라는 것이 바로 다툼이어서 plaintiff = stranger로 받지 않았다. 그 근거가 된 주주명부 기재와 명의개서, 앞 선임결의와 신주발행의 효력은 어휘에 없다. 부존재·무효확인의 소의 일반적인 확인의 이익도 규칙에 없다(StandingBad는 취소의 소의 원고적격이다).",
    "note": "NoInterest(임원이 물러나고 후임이 선임됨)는 이 판결의 이유가 아니다.",
    "same_case_doctrine": []
   },
@@ -392,8 +392,8 @@
    "doctrines_used": [],
    "model": "meetingDate := some 20220211\ntotal := some 100",
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 서면결의를 한 소외 11·12가 의결권을 행사할 주주인지가 바로 다툼이어서 ineligibleVoted를 법원의 판단에서 받지 않았다. 적법한 주주명부의 기재, 명의개서청구의 부당한 거절, 주주 전원의 서면결의(제363조 제4항·제5항)를 옮길 어휘가 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "서면결의를 한 소외 11·12가 의결권을 행사할 주주인지가 바로 다툼이어서 ineligibleVoted를 법원의 판단에서 받지 않았다. 적법한 주주명부의 기재, 명의개서청구의 부당한 거절, 주주 전원의 서면결의(제363조 제4항·제5항)를 옮길 어휘가 없다.",
    "note": "World는 원고 2·3을 이사로 선임한 제2 결의다. 소외 3·5의 제1 결의와 2022. 1. 26. 결의, 원고 1을 선임한 제3 결의도 같은 이유(주주명부)로 유효하지 않다고 했고, 제3 결의에는 소집권한 없는 원고 2가 소집한 하자도 들었다. 따로 쟁점으로 두지 않았다.",
    "same_case_doctrine": []
   }

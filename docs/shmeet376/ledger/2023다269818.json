@@ -198,28 +198,22 @@
      "prop": "w.soleShareholder = some false"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s25",
-     "quote": "이사인 피고에게 지급된 보수",
-     "prop": "w.payForOffice"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "pay_scope",
-    "pay_all_consent"
+    "pay_sole_owner"
    ],
    "status": "unproved",
-   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent\nsoleShareholder := some false\npayForOffice := True",
+   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent\nsoleShareholder := some false",
    "note": "전원 동의는 파기된 판단 부분(s18, s25)에만 나와 전제로 넣지 않았다. 예비적 청구 부분은 파기환송이지만 다툰 점(전원 동의로 결의를 갈음하는지)의 판단은 했으므로 pay_barred로 적었다. 직무집행의 대가라는 점은 예비적 청구에서 다투어진 흔적이 없어 평가로 받았다(주위적 청구의 중개보수 주장은 배척되었다). 정관은 금액을 정하지 않고 총회 결의로 미루므로 absent로 옮겼다.",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "원심은 주주 3명 전원의 의사나 동의에 따라 지급되었다고 보았고, 대법원은 그 사실을 부정하지 않은 채 1인회사가 아니므로 총회 결의가 있었던 것과 같이 볼 수 없다고 했다. 규칙(PayFixed)은 1인회사가 아니어도 주주 전원의 동의를 총회 결의로 보므로, 그 사실을 넣으면 보수의 근거가 있다는 반대 결론이 난다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "지급금이 직무집행의 대가라는 구절이 파기된 원심 판단을 소개하는 문장뿐이다.",
+   "same_case_doctrine": [
+    "pay_sole_owner"
+   ],
    "partial": {
-    "goal": "NoStatutoryBasis w",
-    "proof": "have _ := hf.f1\nhave _ := ha.a1\nexact ⟨Or.inl hf.f2, Or.inl hf.f3⟩"
-   },
-   "same_case_doctrine": []
+    "goal": "NoStatutoryBasis w ∧ w.soleShareholder = some false",
+    "proof": "exact ⟨⟨Or.inl hf.f2, Or.inl hf.f3⟩, hf.f4⟩"
+   }
   }
  ]
 }

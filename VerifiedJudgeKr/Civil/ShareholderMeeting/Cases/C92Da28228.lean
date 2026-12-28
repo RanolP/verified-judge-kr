@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s9] 원문: "주주총회의 결의가 이행되었음을 인정할 증거가 없다 하여 이를 기각한 원심의 조치는 그대로 수긍이 되고"
+
+**미증명** (no_facts): 퇴직금이 직무집행의 대가라는 구절이 원고의 청구를 소개하는 말뿐이고, 퇴직금의 법적 성질은 상고이유로 다투어졌다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,26 +34,21 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "주주총회의 결의가 이행되었음을 인정할 증거가 없다" -/
   f3 : w.meetingPay = some .absent
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "피고 회사의 감사, 대표이사 등으로 재직한 기간에 상응한 퇴직금 내지 퇴직위로금" -/
-  a1 : w.payForOffice
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : NoStatutoryBasis w := by
+  exact ⟨Or.inl hf.f2, Or.inl hf.f3⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Covered w ∧ NoStatutoryBasis w := by
-  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2, Or.inl hf.f3⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     office := some .director
     charterPay := some .absent
-    meetingPay := some .absent
-    payForOffice := True }
+    meetingPay := some .absent }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

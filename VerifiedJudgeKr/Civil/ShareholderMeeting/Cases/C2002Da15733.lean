@@ -23,10 +23,8 @@ namespace I1
 [s17] 원문: "그 총회 결의는 유효하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "총회 소집권한이 없는 이사 소외 3이" -/
-  f1 : w.convenor = some .noAuthority
   /-- [s17] 원문: "이사회의 결의도 없이 단독으로 소집한 것" -/
   f2 : w.boardDecided = some false
   /-- [s17] 원문: "피고의 주주 전원이 참석하여 아무런 이의 없이 일치된 의견으로 총회 개최에 동의하고 이사 선임결의를 하였으므로" -/
@@ -42,13 +40,12 @@ theorem holding (w : World) (hf : Findings w) : Cured w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    convenor := some .noAuthority
     boardDecided := some false
     allAgreed := some true
     meetingDate := some 20000413 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -157,8 +157,8 @@
     "quote": "이 사건 결의는 결의방법에 법령에 위반한 하자가 있는 경우에 해당한다고 보아"
    },
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 취소사유(eligibleRefused)는 의결권을 행사할 수 있는 주주를 막았다는 것인데, 행사할 수 있는지(정관조항의 효력)가 바로 다툼이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "취소사유(eligibleRefused)는 의결권을 행사할 수 있는 주주를 막았다는 것인데, 행사할 수 있는지(정관조항의 효력)가 바로 다툼이다.",
    "note": "회사가 정관조항에 따라 의결권을 제한했다는 사실만 적을 필드가 없다.",
    "findings": [
     {

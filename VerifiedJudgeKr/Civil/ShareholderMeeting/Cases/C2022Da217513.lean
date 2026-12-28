@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s18] 원문: "이러한 원심의 판단에는 상법 제388조 및 이사의 보수청구권에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: pay_sole_owner
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -39,8 +41,10 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고 회사로부터 총 4억 1,700만 원을 보수 명목으로 지급받았다" -/
   a1 : w.payForOffice
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Covered w ∧ NoStatutoryBasis w := by
-  exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2, Or.inl hf.f3⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
+  refine ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨?_, ?_⟩, Or.inl hf.f4⟩
+  · exact Or.inl hf.f2
+  · exact Or.inl hf.f3
 
 #assert_no_extra_axioms holding
 

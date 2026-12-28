@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: cross_actual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고 회사는 2005. 3. 18. 정기주주총회(이하 ‘이 사건 주주총회’라 한다)를 개최하였는데" -/
   f1 : w.meetingDate = some 20050318
@@ -35,14 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.crossHeld = some 297172
   /-- [s13] 원문: "소외 2 주식회사의 총 발행주식 1,090,000주" -/
   f4 : w.crossTotal = some 1090000
+  /-- [s13] 원문: "소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한" -/
+  f5 : w.parentShare = some (92, 100)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "피고 회사는 소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한 상법상 모회사인 사실" -/
-  a1 : w.isSub
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : VoteBlocked w := by
-  exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, ha.a1⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)
+theorem holding (w : World) (hf : Findings w) : VoteBarred w := by
+  exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +50,10 @@ def model : World :=
     crossHolder := some .subsidiary
     crossHeld := some 297172
     crossTotal := some 1090000
-    isSub := True }
+    parentShare := some (92, 100) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -70,10 +67,10 @@ namespace I2
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s15] 원문: "의결권이 없는 상호주에 대하여 의결권을 인정한 위법한 결의로서 그 결의방법이 법령에 위반되어 취소되어야 한다고 판단한 것은 정당하다"
 
-**미증명** (rule_gap): 순환: 취소사유를 내려면 ineligibleVoted(의결권 없는 사람이 행사했다)가 필요한데 그 주식에 의결권이 없다는 것이 바로 다툼이고 이를 말하는 구절은 결론 문장(s15)뿐이다. VoteBlocked인 주식으로 의결권을 행사했으면 결의방법의 하자가 된다는 연결이 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: cross_actual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고 회사는 2005. 3. 18. 정기주주총회(이하 ‘이 사건 주주총회’라 한다)를 개최하였는데" -/
   f1 : w.meetingDate = some 20050318
@@ -83,18 +80,15 @@ structure Findings (w : World) : Prop where
   f3 : w.crossHeld = some 297172
   /-- [s13] 원문: "소외 2 주식회사의 총 발행주식 1,090,000주" -/
   f4 : w.crossTotal = some 1090000
+  /-- [s13] 원문: "소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한" -/
+  f5 : w.parentShare = some (92, 100)
+  /-- [s15] 원문: "의결권이 없는 상호주에 대하여 의결권을 인정한 위법한 결의" -/
+  f6 : w.limitedVoted = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "피고 회사는 소외 1 주식회사의 총 발행주식의 92%의 주식을 소유한 상법상 모회사인 사실" -/
-  a1 : w.isSub
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f6, Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)⟩))))
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : VoteBlocked w ∧ CrossHeld w := by
-  have h : CrossHeld w := ⟨Or.inr ⟨hf.f2, ha.a1⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩
-  exact ⟨Or.inr (Or.inl h), h⟩
-
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -103,10 +97,11 @@ def model : World :=
     crossHolder := some .subsidiary
     crossHeld := some 297172
     crossTotal := some 1090000
-    isSub := True }
+    parentShare := some (92, 100)
+    limitedVoted := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

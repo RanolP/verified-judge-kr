@@ -198,9 +198,9 @@
     "quote": "원고는 피고를 상대로 위 금원 상당의 보수청구권을 행사할 수 없다"
    },
    "status": "proved",
-   "goal": "Covered w ∧ NoStatutoryBasis w",
-   "proof": "exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inr hf.f2, Or.inl hf.f3⟩",
-   "note": "2020. 2. 20. 개정 전 정관이 적용되는 급여(월 20,000,000원, 월 25,000,000원의 앞부분). 정관이 붙인 규정은 한도를 총회 결의에 미루고 대표이사가 정하게 하므로 .blanket이다. 총회 결의가 없다는 것은 원심 인정을 s28에서 수긍했다. 급여가 직무의 대가라는 점은 다투어지지 않았다. 1인회사가 아니라는 인정과 최대주주 67.85%만으로는 주주 전원의 동의가 없었다고 할 수 없어 allConsentPay를 적지 않았고, 그래서 약한 목표다.",
+   "goal": "PayBarred w",
+   "proof": "exact ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inl hf.f2), Or.inl hf.f3⟩, Or.inl hf.f4⟩",
+   "note": "2020. 2. 20. 개정 전 정관이 적용되는 급여만 말한다. 정관이 붙인 규정은 한도를 총회 결의에 미루고 대표이사가 정하게 하므로 .blanket이다. 총회 결의가 없다는 것은 원심 인정을 s28에서 수긍했다. 급여가 직무의 대가라는 점은 다투어지지 않았다. 1인회사가 아니라는 것은 법원의 결론(s27)이 아니라 지분율(s12)에서 옮겼다.",
    "findings": [
     {
      "name": "f1",
@@ -219,6 +219,12 @@
      "src": "s27",
      "quote": "원고의 급여를 월 20,000,000원 또는 월 25,000,000원으로 결정한 주주총회 결의가 있었다고 보기도 어려우므로",
      "prop": "w.meetingPay = some .absent"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "피고의 발행주식 총수 중 67.85%를 보유한 최대 주주",
+     "prop": "w.soleShareholder = some false"
     }
    ],
    "assessments": [
@@ -230,10 +236,14 @@
     }
    ],
    "doctrines_used": [
+    "pay_allocation",
+    "pay_sole_owner",
     "pay_scope"
    ],
-   "model": "office := some .director\ncharterPay := some .blanket\nmeetingPay := some .absent\npayForOffice := True",
-   "same_case_doctrine": []
+   "model": "office := some .director\ncharterPay := some .blanket\nmeetingPay := some .absent\nsoleShareholder := some false\npayForOffice := True",
+   "same_case_doctrine": [
+    "pay_allocation"
+   ]
   },
   {
    "id": "2025다214605-2",
@@ -245,10 +255,8 @@
     "src": "s24",
     "quote": "원고는 피고를 상대로 위 금원 상당의 보수청구권을 행사할 수 없다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "2020. 2. 20. 개정된 정관은 이사의 보수를 연간 10억 원 한도로 정했으므로 규칙대로면 charterPay = .fixed여서 PayFixed가 되고 PayBarred가 부정된다. 법원은 총액·한도를 정했어도 개별 이사의 보수를 대표이사가 정하도록 맡기는 것은 허용되지 않는다고 보았다. 규칙에 배분을 누가 정하는지가 없다.",
-   "note": "개정 뒤의 급여(월 25,000,000원). 법원은 개정 전후를 함께 판단했으나 정관의 내용이 달라 쟁점을 나누었다.",
+   "status": "proved",
+   "note": "개정 뒤의 급여(월 25,000,000원). 법원은 개정 전후를 함께 판단했으나 정관의 내용이 달라 쟁점을 나누었다. 위 제3조는 급여를 대표이사가 정할 수 있다는 규정이다(s14). 처음 규칙은 한도만 정해도 근거로 보아 이 판결과 충돌했고, 규칙을 고친 뒤의 증명이다.",
    "findings": [
     {
      "name": "f1",
@@ -257,16 +265,28 @@
      "prop": "w.office = some .director"
     },
     {
-     "name": "f2",
-     "src": "s15",
-     "quote": "연간 10억 원을 한도로 하여 주주총회가 정하는 별도의 임원보수지급규정에 의한다",
-     "prop": "w.charterPay = some .fixed"
-    },
-    {
      "name": "f3",
      "src": "s27",
      "quote": "원고의 급여를 월 20,000,000원 또는 월 25,000,000원으로 결정한 주주총회 결의가 있었다고 보기도 어려우므로",
      "prop": "w.meetingPay = some .absent"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "연간 10억 원을 한도로 하여",
+     "prop": "w.charterPay = some .cap"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "임원보수지급규정 제3조는 위 임원급여지급규정 제3조와 동일하게 규정하고 있다",
+     "prop": "w.allocator = some .notBoard"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "피고의 발행주식 총수 중 67.85%를 보유한 최대 주주",
+     "prop": "w.soleShareholder = some false"
     }
    ],
    "assessments": [
@@ -277,9 +297,17 @@
      "prop": "w.payForOffice"
     }
    ],
-   "doctrines_used": [],
-   "model": "office := some .director\ncharterPay := some .fixed\nmeetingPay := some .absent\npayForOffice := True",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "pay_allocation",
+    "pay_sole_owner",
+    "pay_scope"
+   ],
+   "model": "office := some .director\nmeetingPay := some .absent\ncharterPay := some .cap\nallocator := some .notBoard\nsoleShareholder := some false\npayForOffice := True",
+   "same_case_doctrine": [
+    "pay_allocation"
+   ],
+   "goal": "PayBarred w",
+   "proof": "exact ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inr ⟨hf.f4, hf.f5⟩), Or.inl hf.f3⟩, Or.inl hf.f6⟩"
   }
  ]
 }

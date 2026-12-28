@@ -23,7 +23,7 @@ namespace I1
 [s11] 원문: "위 추가적 병합 당시 이미 2개월의 제소기간이 도과되었음이 역수상 명백하므로 부적법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2005. 4. 29. 개최된 피고 회사의 임시주주총회" -/
   f1 : w.meetingDate = some 20050429
@@ -33,18 +33,12 @@ structure Findings (w : World) : Prop where
   f3 : w.suitFiled = some 20061101
   /-- [s10] 원문: "위 임시주주총회에서 이루어진 정관변경결의" -/
   f4 : w.matter = some .charterAmend
+  /-- [s10] 원문: "원고는 2006. 11. 1. 위 각 결의에 대한 주주총회결의 무효확인의 소를 주주총회결의 취소의 소로 변경하면서" -/
+  f5 : w.suitKind = some .cancel
 
-theorem holding (w : World) (hf : Findings w) : ¬ Timely w := by
-  rintro ⟨d, hd, h⟩
-  rw [hf.f1] at hd
-  cases hd
-  rcases h with ⟨f, h1, h⟩ | ⟨f, h1, h⟩
-  · rw [hf.f3] at h1
-    cases h1
-    rcases h with h | ⟨_, h⟩ <;> revert h <;> decide
-  · rw [hf.f2] at h1
-    cases h1
-    rcases h with h | ⟨_, h⟩ <;> revert h <;> decide
+theorem holding (w : World) (hf : Findings w) : TimeBarred w := by
+  refine ⟨hf.f5, 20050429, 20061101, 20060517, hf.f1, hf.f3, hf.f2, ?_, ?_⟩ <;>
+  · rintro (h | ⟨_, _, _, h⟩) <;> exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +48,11 @@ def model : World :=
     meetingDate := some 20050429
     priorSuitFiled := some 20060517
     suitFiled := some 20061101
-    matter := some .charterAmend }
+    matter := some .charterAmend
+    suitKind := some .cancel }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -71,7 +66,7 @@ namespace I2
 법원의 결론: 결의를 다투는 소가 적법하다(기간·적격·이익)
 [s18] 원문: "위와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (other): 순환: 원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.
+**미증명** (rule_gap): 원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s18] 원문: "이 사건 주주총회에서의 결의는 소집권한 없는 소외 1이 이사회의 소집결정 없이 소집한 주주총회에서 이루어진 것으로서 그 하자가 중대하여 법률상 존재하지 않는다고 보아야 할 것이다"
+
+**미증명** (other): 순환: 소집한 사람의 이사 임기가 끝나 소집권한이 없는지가 다툰 점이다. 이사회의 소집결정이 없었다는 사실만으로는 취소사유에 그치고, 법원의 결론은 부존재다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,10 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고와 소외 1이 6,000주씩을, 소외 2가 4,000주를, 소외 5와 소외 3이 2,000주씩을 각각 소유하는 것으로 등재되어 있으나" -/
   f3 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) : CancelGround w ∧ ¬ Cured w := by
-  exact ⟨Or.inl (Or.inl hf.f1), not_cured w hf.f2 hf.f3⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ConveningDefect w ∧ ¬ Cured w := by
+  exact ⟨Or.inl hf.f1, not_cured w hf.f2 hf.f3⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

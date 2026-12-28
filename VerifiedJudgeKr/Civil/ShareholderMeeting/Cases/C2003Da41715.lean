@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 소수주주의 총회 소집청구가 적법하다(허가)
 [s11] 원문: "상법 제366조에 기하여 주주총회의 소집을 청구할 수 있고"
+
+**미증명** (rule_gap): 지분율은 다투지 않았다. 다툰 점은 구 증권거래법의 6월 보유 요건이 제366조의 소집청구를 배제하는지인데 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,11 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 주주총회의 소집을 청구할 당시 상법 소정의 주식보유비율인 3% 이상(18.72%)의 피고 회사 발행주식을 보유하고 있던 그래닛창업투자 주식회사" -/
   f1 : ∃ h t, w.holding = some h ∧ w.total = some t ∧ 0 < h ∧ 1871 * t ≤ 10000 * h
 
-theorem holding (w : World) (hf : Findings w) : MinorityShare w := by
-  obtain ⟨h, t, hh, ht, h0, hr⟩ := hf.f1
-  exact ⟨h, t, hh, ht, h0, Or.inl (by omega)⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ h t, w.holding = some h ∧ w.total = some t ∧ 3 * t ≤ 100 * h := by
+  obtain ⟨h, t, hh, ht, _, hr⟩ := hf.f1
+  exact ⟨h, t, hh, ht, by omega⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -41,7 +44,7 @@ def model : World :=
     total := some 10000 }
 
 theorem consistent : Findings model := by
-  exact ⟨⟨1872, 10000, rfl, rfl, by decide, by decide⟩⟩
+  refine ⟨⟨1872, 10000, rfl, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -108,18 +108,11 @@
     "quote": "상법 388조의 법리를 오해하고 주식회사에 있어서의 이사의 보수청구권 및 피고회사의 임원퇴직위로금규정 2조의 해석을 그릇친 위법사유가 있다"
    },
    "findings": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이사의 퇴직위로금은 이사의 직에서 퇴임한 자에 대하여 그 재직중에 있어서의 직무집행의 대가로써 지급되는 보수의 일종",
-     "prop": "w.payForOffice"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "pay_scope"
    ],
-   "model": "payForOffice := True",
+   "model": "",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "총회의 부지급 결의가 적법하다는 원심의 이유만 파기하고 환송했다. 퇴직위로금의 액이 정관이나 총회 결의로 정해졌는지는 \"결정되었다면\"이라는 가정으로만 말해 결론을 내지 않았다. 또 이미 정해진 보수청구권을 뒤의 총회 결의로 박탈·감액할 수 없다는 법리는 규칙에 없다.",

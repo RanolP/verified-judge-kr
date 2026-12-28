@@ -174,7 +174,7 @@
    ],
    "model": "meetingDate := some 19880407\nheld := some false\nofficersLeft := some true\nsuccessorsElected := some true",
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 후임을 선임한 제2차결의에 부존재·무효 사유가 있는지가 바로 다툼(상고이유 제3점)이어서 ¬ successorDefective를 법원의 판단에서 받지 않았다. 제2차결의의 하자를 원자 사실로 풀어(쟁점 2) 여기에 이을 규칙이 없다.",
    "partial": {
     "goal": "¬ w.successorDefective → NoInterest w",
@@ -260,7 +260,7 @@
    ],
    "model": "held := some true\nnoticeScope := some .someOmitted",
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 제3차총회를 소집한 소외 1과 제4차총회를 소집한 소외 15가 대표이사인지는 제2차결의의 효력에 달려 있고 원고가 그것을 다투었다. 그래서 convenor = authorized를 받지 않았다. 앞 결의의 효력에서 소집권자의 지위를 끌어내는 규칙이 없다.",
    "partial": {
     "goal": "w.convenor ≠ some .noAuthority → ¬ NonexistGround w",
