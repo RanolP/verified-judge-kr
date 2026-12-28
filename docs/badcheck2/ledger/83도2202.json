@@ -1,0 +1,122 @@
+{
+ "case": "83도2202",
+ "area": "badcheck2",
+ "module": "C83Do2202",
+ "source": "형사/대법원/대법원_1983-10-25_83도2202.md",
+ "source_sha256": "08113145353d95e9aacbbf38481bda4dbe216b23897a7b811451b0d660cc2efb",
+ "court": "대법원",
+ "date": "1983-10-25",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산지방법원 1983.7.15 선고 83노954 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "피고인이 발행한 이 사건 수표가 예금부족으로 제시기일에 지급되지 아니한 이상 그 후에 피고인이 그 수표금액을 입금하여 변제하였다 하더라도 부정수표발행인의 형사책임을 면할 수 없고, 또 벌금이 선고된 이 사건에 있어서 양형부당은 적법한 상고이유로 삼을 수 없는 것이므로 논지는 어느 것이나 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "이에 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "대법관 오성환(재판장) 정태균 윤일영 김덕주",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "83도2202-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "부도 뒤 수표금액을 입금해 변제한 경우의 형사책임",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s8",
+    "quote": "그 수표금액을 입금하여 변제하였다 하더라도 부정수표발행인의 형사책임을 면할 수 없고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제2조",
+     "prop": "w.charge = .illegal ∨ w.charge = .dishonor ∨ w.charge = .negligent"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 발행한 이 사건 수표",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인이 발행한 이 사건 수표",
+     "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "예금부족으로 제시기일에 지급되지 아니한",
+     "prop": "w.refusal = some .shortFunds"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "complete_at_issue"
+   ],
+   "status": "unproved",
+   "model": "role := some .issuer\nact := some .delivered\nrefusal := some .shortFunds",
+   "note": "제2조 제4항이 신설되기 전의 판결이다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "부도의 예견과 제시기간 안의 제시를 법원이 인정한 구절이 없다. 부도 뒤의 변제는 규칙의 성립 요건에 들어 있지 않아 결론과 어긋나지는 않는다.",
+   "partial": {
+    "goal": "Drawer w ∧ Issued w ∧ RefusedForListedCause w",
+    "proof": "exact ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, Or.inl hf.f4⟩"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
