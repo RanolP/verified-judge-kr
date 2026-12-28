@@ -1,0 +1,142 @@
+{
+ "case": "70도128",
+ "area": "mil88",
+ "module": "C70Do128",
+ "source": "형사/대법원/대법원_1970-03-10_70도128.md",
+ "source_sha256": "7a65c0b9ec7f31d1b955a9f14ce4bcf6f26288b8ca7ea4c55311bbbda818781b",
+ "court": "대법원",
+ "date": "1970-03-10",
+ "title": "병역법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "병역법 제104조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "제1심 인천지원, 제2심",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울형사지방 1969. 12. 12. 선고 69노1456 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  검사의 상고이유에 대하여 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "기록을 자세히 조사하여보아도 원판결이 피고인에 대한 본건 공소사실에 관하여 피고인이",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "1968.3.16 경 그해 5.19에 제33사단에서 실시하는 근무소집의 영장을 수령하였다는 사실과 그 소집당일 영장에 지정된 장소에 출두치 않았던 사실은 인정하면서 기록에 편철된 인천시 북구청장의 사실조회 회신중의 응소불능 신고서와 진단서의 기재내용에 의하여 피고인은 위 소집영장을 수령한 당일 인천북구청장에게 원판시와 같은 내용의 폐결핵에 관한 의사의 진단서를 첨부하여",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "병역법 시행령 제225조에 해당하는 사유로 인하여 응소할 수 없다는 취지의 신고서를 제출한 사실이 있었음을 인정함으로써 그가 소집당일 지정된 장소에 출두치 않았음은",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "병역법 제104조에서 말하는 정당한 사유가 있는때에 해당되는 것이었다고 단정하고 피고인에게 무죄를 선고한 조치에 소론이 지적하는 바와 같은 법리의 오해가 있었다고는 인정되지 않는바이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "(",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "당원 1967.6.13. 선고 67도677 판결 참조) 원판결의 위와같은 조치를 논난하는 소론의 논지를 이유없다하여 관여법관 전원의 일치한 의견으로",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "형사소송법 제390조,",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "제364조 제4항에 의하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법원판사 방순원(재판장) 손동욱 나항윤 유재방 한봉세",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "70도128-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쟁점: 폐결핵 진단서를 붙인 응소불능신고",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "피고인에게 무죄를 선고한 조치에 소론이 지적하는 바와 같은 법리의 오해가 있었다고는 인정되지 않는바이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "폐결핵에 관한 의사의 진단서를 첨부하여",
+     "prop": "w.illness = some .certified"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "응소할 수 없다는 취지의 신고서를 제출한 사실이 있었음",
+     "prop": "w.illnessReported = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "illness"
+   ],
+   "model": "illness := some .certified\nillnessReported := some true",
+   "status": "proved",
+   "goal": "¬ Evasion w",
+   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inr hf.f1, hf.f2⟩)",
+   "same_case_doctrine": [
+    "illness"
+   ]
+  }
+ ]
+}

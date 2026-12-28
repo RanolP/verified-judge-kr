@@ -1,0 +1,92 @@
+{
+ "case": "71도1242",
+ "area": "mil88",
+ "module": "C71Do1242",
+ "source": "형사/대법원/대법원_1971-12-28_71도1242.md",
+ "source_sha256": "7e60e98c4ebb61d8c2a005de6dbe5c05eab8ce0d43e29e24a546cc331d497a2d",
+ "court": "대법원",
+ "date": "1971-12-28",
+ "title": "병역법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 병역법 제104조, 구 병역법시행령 제225조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심판결】 제1심 천안지원, 제2심 대전지방 1971. 6. 11. 선고 70노529 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【이 유】  피고인의 상고 이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "원판결 이유에 의하면 피고인이 소정 응소기일 새벽에 복통이 일어나 피고인 집에서 약물치료를 받은 사실은 인정되나, 피고인이 위 질병을 이유로 병역법 시행령 제225조 소정의 절차에 의하여 관계당국에 응소 불능 신고서, 또는 응소기일 연기원서를 제출한 바도 없는 본건에 있어서 위 사유만으로 병역법 제104조에서 말하는 소집에 응하지 아니한 점에 관하여 정당한 사유가 있는 경우에 해당된다고는 볼수 없다하여 병역법위반 법행사실을 인정 하였음은 정당하고 거기에 법리 오해등의 위법이 있었음을 찾아 볼수 없으므로, 소론의 논지를 이유없다하여 관여법관의 일치한 의견에 따라 상고를 기각하기로 하여, 형사소송법 제390조, 제364조 제4항에 의하여 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s7",
+   "text": "대법원판사 손동욱(재판장) 방순원 나항윤 유재방 한봉세",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "71도1242-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쟁점: 신고 없는 당일 새벽 복통",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s6",
+    "quote": "정당한 사유가 있는 경우에 해당된다고는 볼수 없다하여 병역법위반 법행사실을 인정 하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s6",
+     "quote": "소정 응소기일 새벽에 복통이 일어나 피고인 집에서 약물치료를 받은 사실",
+     "prop": "w.illness = some .dayPain"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "관계당국에 응소 불능 신고서, 또는 응소기일 연기원서를 제출한 바도 없는",
+     "prop": "w.illnessReported = some false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "day_pain"
+   ],
+   "model": "illness := some .dayPain\nillnessReported := some false",
+   "status": "proved",
+   "goal": "NotCause w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)))",
+   "same_case_doctrine": [
+    "day_pain"
+   ]
+  }
+ ]
+}
