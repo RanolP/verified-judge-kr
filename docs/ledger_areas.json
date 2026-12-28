@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "plan48"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "plan48": {
+   "lean_dir": "VerifiedJudgeKr/Admin/UrbanPlan",
+   "rules_module": "VerifiedJudgeKr.Admin.UrbanPlan.Rules",
+   "lean_ns": "VJK.Admin.UrbanPlan",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/plan48",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
