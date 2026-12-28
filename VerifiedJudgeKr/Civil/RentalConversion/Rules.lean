@@ -629,6 +629,13 @@ example : ¬ Eligible (defaultTenant false) := by
 example : Eligible (defaultTenant true) :=
   ⟨rfl, Or.inl ⟨rfl, rfl, by simp [defaultTenant], by simp [TenancyOk, defaultTenant], Or.inl rfl⟩⟩
 
+/-- 등기부에는 양수인이 주택을 소유한 것으로 적혀 있으나 그 등기가 원인무효인 경우: 소유로 적지 않으므로(`some false`) 양도가 허용될 수
+있다. 예전 필드 설명("등기부 기준")대로 `some true`로 적으면 아래 두 번째 결론이 섰다(반례). -/
+def voidRegistry (owned : Bool) : World :=
+  { World.base with route := some .assigned, assignCauseMet := True, assignConsent := some true, assigneeOwned := some owned }
+example : AssignmentOk (voidRegistry false) := ⟨trivial, rfl, rfl⟩
+example : ¬ AssignmentOk (voidRegistry true) := not_assignment_of_owned _ rfl
+
 /-- 아무 사실도 없으면 임대의무기간 안의 매각도, 가격 초과도, 자격도 서지 않는다. -/
 example : ¬ DutySaleVoid World.base := by simp [DutySaleVoid, WithinDuty, World.base]
 example : ¬ ExcessVoid World.base := by simp [ExcessVoid, CapApplies, World.base]
