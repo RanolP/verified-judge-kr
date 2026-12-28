@@ -190,25 +190,16 @@
      "src": "s10",
      "quote": "수뢰자인 피고인 1",
      "prop": "w.side = some .taker"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "피고인 1이 증뢰자인 공소외 1 등에게 라우싱에 대한 실질적인 사용 및 처분 권한을 반환하여",
-     "prop": "w.flow = some .returnedSame",
-     "note": "라우싱 자체의 사용·처분 권한을 준 사람에게 돌려주었다는 원심 인정이다. 이 법원은 s11에서 자유심증주의의 한계를 벗어난 잘못이 없다고 했다. \"보관하다가\"라는 말은 없다."
     }
    ],
    "assessments": [],
-   "goal": "¬ Collectible w",
-   "doctrines_used": [
-    "returned_same"
-   ],
-   "status": "proved",
-   "proof": "simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]",
-   "model": "basis := .bribe134\nside := some .taker\nflow := some .returnedSame",
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "basis := .bribe134\nside := some .taker",
    "note": "World의 재산은 라우싱 몫이다. 특별검사가 반환 사실 자체를 다투었는지는 판결문에 적혀 있지 않다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "원심은 \"실질적인 사용 및 처분 권한을 반환\"했다고만 했고(s10), 받은 말(라우싱)을 그대로 보관하다가 돌려주었다(.returnedSame)는 말은 없다. 특별검사가 이 부분의 사실인정과 추징의 상대방을 함께 다투었으므로(s11) 권한의 반환을 물건 자체의 반환으로 옮기면 다툰 평가를 전제로 받는 것이 된다."
   },
   {
    "id": "2020도2883-2",

@@ -232,8 +232,8 @@
     },
     {
      "name": "f6",
-     "src": "s26",
-     "quote": "이 사건 음란사이트의 운영과 관련한 범죄행위에 의하여 취득한 것이므로",
+     "src": "s19",
+     "quote": "비트코인을 대가로 지급받아",
      "prop": "w.link = some .acquired",
      "note": "이 법원이 s28에서 수긍했다. 이 쟁점에서 다툰 것은 무형의 비트코인을 몰수할 수 있는지다(s9)."
     },
@@ -266,7 +266,7 @@
    "goal": "Confiscable w",
    "proof": "simp [Confiscable, InForce, ObjectOk, PocaObject, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,\n  hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]",
    "model": "basis := .poca\nasset := some .virtual\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .other\nowner := some .defendant\nstate := some .present",
-   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다.",
+   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다. 무형이라는 다툼은 규칙이 재산의 종류를 묻지 않는다는 것으로만 들어 있다. 범행일이 판결문에 없어 시행일은 확인하지 못했다.",
    "same_case_doctrine": [
     "intangible"
    ]

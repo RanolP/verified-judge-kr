@@ -49,17 +49,14 @@ namespace I2
 
 법원의 결론: 몰수·추징이 임의적이다(법원의 재량)
 [s6] 원문: "법 제10조 소정의 추징은 임의적인 것이므로"
+
+**미증명** (other): 재량이라는 말은 법리 문장(s6)에만 있고, 실제로 다투고 판단한 것은 금액을 특정할 수 있는지다(s7, s8). 근거 조항 하나로 나오는 Discretionary를 이 쟁점의 증명으로 세지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "범죄수익은닉의 규제 및 처벌 등에 관한 법률 제2조 제1호 [별표] 제1호, 제8조, 제10조" -/
   f1 : w.basis = .poca
-
-theorem holding (w : World) (hf : Findings w) : Discretionary w := by
-  exact Or.inr hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

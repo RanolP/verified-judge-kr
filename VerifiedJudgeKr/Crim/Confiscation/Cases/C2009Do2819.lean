@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
   apply not_collectible_of_state
-  simp [CannotConfiscate, hf.f2]
+  simp [CannotConfiscate, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

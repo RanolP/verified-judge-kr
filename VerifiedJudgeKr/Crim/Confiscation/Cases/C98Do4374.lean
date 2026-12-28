@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 98도4374-1 — 보정용
 
 법원의 결론: 명한 추징액이 틀렸다
-[s14] 원문: "이와 같은 위법은 판결에 영향을 미쳤음이 명백하므로"
+[s14] 원문: "추징에 관한 법리를 오해한 위법이 있다"
 
 이 판결이 스스로 세운 법리로 증명함: share_only
 -/
@@ -37,10 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.total = some 10590000
 
 theorem holding (w : World) (hf : Findings w) : ¬ AmountRight w := by
-  rintro ⟨a, ho, t, ht, hd⟩
-  simp only [hf.f3, Option.some.injEq] at ho
-  subst ho
-  simp [hf.f1, hf.f2] at hd
+  apply not_right_of_mismatch
+  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 

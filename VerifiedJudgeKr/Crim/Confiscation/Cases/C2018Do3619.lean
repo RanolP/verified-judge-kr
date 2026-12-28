@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.crimeFact = some .convicted
   /-- [s15] 원문: "범죄수익은닉규제법에 정한 중대범죄에 해당한다" -/
   f5 : w.predicate = some .listed
-  /-- [s26] 원문: "이 사건 음란사이트의 운영과 관련한 범죄행위에 의하여 취득한 것이므로" -/
+  /-- [s19] 원문: "비트코인을 대가로 지급받아" -/
   f6 : w.link = some .acquired
   /-- [s16] 원문: "정보통신망법 위반(음란물유포)죄와 도박개장방조죄에 의하여 취득한 비트코인" -/
   f7 : w.sourceCrime = some .other

@@ -114,12 +114,12 @@
     }
    ],
    "assessments": [],
-   "goal": "Discretionary w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact Or.inr hf.f1",
+   "status": "unproved",
    "model": "basis := .poca",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "재량이라는 말은 법리 문장(s6)에만 있고, 실제로 다투고 판단한 것은 금액을 특정할 수 있는지다(s7, s8). 근거 조항 하나로 나오는 Discretionary를 이 쟁점의 증명으로 세지 않는다."
   }
  ]
 }

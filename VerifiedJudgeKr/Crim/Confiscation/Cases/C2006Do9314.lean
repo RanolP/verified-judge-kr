@@ -35,12 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.ordered = some 861500
 
 theorem holding (w : World) (hf : Findings w) : ¬ AmountRight w := by
-  rintro ⟨a, ho, t, ht, hd⟩
-  rw [hf.f3] at ho
-  rw [hf.f2] at ht
-  cases ho
-  cases ht
-  simp [hf.f1] at hd
+  apply not_right_of_mismatch
+  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

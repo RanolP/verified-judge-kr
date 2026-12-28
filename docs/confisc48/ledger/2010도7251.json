@@ -84,8 +84,8 @@
    "old_note": "매도 대금의 필요적 몰수·추징 여부",
    "court_conclusion": "mandatory",
    "conclusion": {
-    "src": "s8",
-    "quote": "필요적으로 몰수하여야 하고 몰수가 불가능할 때에는 그 가액을 추징하여야 한다"
+    "src": "s9",
+    "quote": "원심의 위와 같은 판단은 앞서 본 법리 및 기록에 비추어 정당하고"
    },
    "findings": [
     {
@@ -94,16 +94,27 @@
      "quote": "마약류관리에 관한 법률 제67조",
      "prop": "w.basis = .drug67",
      "note": "적용 법조를 말하는 사실 문장이 없어 참조조문(편집자 표기)에서 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "그로 인한 수익금 전액인 3,600,000원",
+     "prop": "w.link = some .drugProceeds",
+     "note": "메스암페타민 매도로 받은 돈이다."
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "model": "basis := .drug67",
-   "goal": "Mandatory w",
-   "proof": "simp [Mandatory, hf.f1]",
-   "note": "결론은 법리 문장(s8)에 있고 s9가 이를 이 사건에 적용했다. 증명된 것은 근거 조항이 마약류관리법 제67조이면 필요적이라는 것이다. 매도 대금이 그 조항의 수익금인지는 이 목표에 들어 있지 않다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "basis := .drug67\nlink := some .drugProceeds",
+   "note": "본문 s8의 법리(매도 대금은 수익금으로 필요적 몰수·추징)를 s9가 이 사건에 적용했다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툼은 매도 대금 추징의 당부인데, 근거 조항이 필요적이고 매도 대금이 그 대상이라는 데까지만 증명된다. 몰수할 수 없는 사정과 이 돈이 피고인에게 귀속된 경위를 말하는 구절이 없다.",
+   "partial": {
+    "goal": "Mandatory w ∧ ObjectOk w",
+    "proof": "exact ⟨Or.inr (Or.inl hf.f1), by simp [ObjectOk, hf.f1, hf.f2]⟩"
+   }
   },
   {
    "id": "2010도7251-2",

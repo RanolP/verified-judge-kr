@@ -226,26 +226,16 @@
      "quote": "승용차대금 명목으로 금 14,000,000원을 뇌물로 제공하기로 약속하였고",
      "prop": "w.link = some .bribeOffered",
      "note": "원심이 유죄로 인정했고(s24) 이 법원이 범행 인정을 수긍했다(s14)."
-    },
-    {
-     "name": "f3",
-     "src": "s25",
-     "quote": "뇌물로 약속된 위 승용차대금 명목의 금품은 특정되지 않아",
-     "prop": "w.specified = some false"
     }
    ],
    "assessments": [],
-   "goal": "¬ Confiscable w ∧ ¬ Collectible w",
-   "doctrines_used": [
-    "offered_specified"
-   ],
-   "status": "proved",
-   "proof": "have h : ¬ ObjectOk w := by simp [ObjectOk, hf.f1, hf.f2, hf.f3]\nexact ⟨not_confiscable_of_object w h, not_collectible_of_object w h⟩",
-   "model": "basis := .bribe134\nlink := some .bribeOffered\nspecified := some false",
-   "note": "World의 재산은 약속에 그친 승용차대금 1,400만 원이다. 특정되었는지를 피고인이 따로 다투었다는 말은 판결문에 없다. 다툼이 특정 여부 자체였다면 f3은 순환이 되므로 검토가 필요하다. 공여 의사표시를 한 자기앞수표 10장은 특정되었다고 보아 균분한 250만 원의 추징을 유지했다(s25). s24는 승용차대금의 균분액을 700만 원으로, s25는 750만 원으로 적어 서로 다르다.",
-   "same_case_doctrine": [
-    "offered_specified"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "basis := .bribe134\nlink := some .bribeOffered",
+   "note": "World의 재산은 약속에 그친 승용차대금 1,400만 원이다. 공여 의사표시를 한 자기앞수표 10장은 특정되었다고 보아 균분한 250만 원의 추징을 유지했다(s25). s24는 승용차대금의 균분액을 700만 원으로, s25는 750만 원으로 적어 서로 다르다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "약속한 승용차대금이 특정되지 않았다는 것(s25)은 원심이 간과했다고 이 법원이 처음 한 판단이고 결론의 유일한 이유라, 전제로 받으면 순환이다. 인정사실은 \"승용차대금 명목으로 금 14,000,000원을 약속\"(s21)뿐이고 거기서 불특정을 끌어내는 규칙은 없다."
   }
  ]
 }

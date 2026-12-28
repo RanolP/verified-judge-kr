@@ -116,8 +116,14 @@ inductive CrimeFact
   | suspended
   /-- 공소시효 완성, 확정판결 등으로 면소했다. -/
   | menso
+  /-- 면소했으나 실체를 심리해 범죄사실은 인정했다. -/
+  | mensoFactFound
+  /-- 범죄사실은 인정되나 책임이 없는 등의 이유로 무죄다. -/
+  | notGuiltyFactFound
   /-- 공소사실이 인정되지 않는다. -/
   | notProven
+  /-- 이 재판에서 유죄로 인정한 범죄사실에 들어 있지 않다(공소가 제기되었는지는 말하지 않았다). -/
+  | notInFindings
   /-- 공소가 제기되지 않은 별개의 범죄사실이다. -/
   | uncharged
   deriving Repr, DecidableEq
@@ -132,7 +138,7 @@ inductive Flow
   | passedAsIntended
   /-- 피고인이 독자적인 판단으로 사용하거나 다른 사람에게 주었다. -/
   | spentOwn
-  /-- 취득하는 과정에서 비용·세금 등으로 썼다. -/
+  /-- 취득하는 데 비용으로 썼다. -/
   | cost
   /-- 받은 그것을 그대로 보관하다가 준 사람에게 돌려주었다. -/
   | returnedSame
@@ -140,13 +146,15 @@ inductive Flow
   | returnedEquivalent
   /-- 피고인을 거치지 않고 처음부터 제3자에게 직접 건네졌다. -/
   | neverReceived
-  /-- 주범이 직원에게 급여로 주었다. -/
-  | wage
+  /-- 직원인 피고인이 주범에게서 급여로 받았다. -/
+  | wageReceived
+  /-- 주범인 피고인이 직원에게 급여로 주었다. -/
+  | wagePaid
   deriving Repr, DecidableEq
 
 /-- 그 재산이 지금 몰수할 수 있는 상태인지(사실). -/
 inductive State
-  /-- 피고인이나 공범 쪽에 현존하거나 압수되어 있다. -/
+  /-- 피고인이나 공범 쪽에 현존하거나 압수되어 있다(압수물을 환가한 대가를 보관하는 경우 포함). -/
   | present
   /-- 소비·처분·예금·분실 등으로 그 재산 자체가 없다. -/
   | gone
@@ -180,6 +188,9 @@ inductive SourceCrime
   | property
   /-- 범죄단체 조직·활동의 죄. -/
   | organization
+  /-- 재산에 관한 죄는 아니나 범죄수익은닉규제법 제8조 제3항이 이름을 든 죄
+  (특정범죄가중법 제5조의2 제1항 제1호·제2항 제1호, 채무자회생법 제650조·제652조·제654조). -/
+  | listedVictim
   /-- 그 밖의 죄. -/
   | other
   deriving Repr, DecidableEq
@@ -198,13 +209,15 @@ inductive Split
 inductive ValueTime
   /-- 재판(판결) 선고시. -/
   | ruling
-  /-- 범행·취득 당시. -/
+  /-- 시가가 변하는 물건을 범행·취득 당시로 매겼다. -/
   | crime
   /-- 재판 선고일에 가까운 날. -/
   | nearRuling
+  /-- 이미 처분한 물건의 실제 처분가액으로 매겼다. -/
+  | salePrice
   /-- 처분했으나 처분가액을 알 수 없어, 시가가 가장 낮았던 때. -/
   | lowestUnknownSale
-  /-- 그 밖의 때(재판 선고 전의 다른 시점). -/
+  /-- 시가가 변하는 물건을 재판 선고 전의 다른 시점으로 매겼다. -/
   | otherTime
   deriving Repr, DecidableEq
 
@@ -220,12 +233,14 @@ inductive Special
 structure World where
   /-- 근거 조항. -/
   basis : Basis
-  /-- 범죄행위의 날(여러 날이면 문제된 재산을 얻은 행위의 날). 판결문에 없으면 `none`. -/
+  /-- 범죄행위의 날(여러 날이면 문제된 재산을 얻은 행위의 날). `link`가 `concealed`이면 은닉·수수 행위의 날이다
+  (법률 제6517호 부칙 제2항: 시행 전에 생긴 범죄수익이라도 시행 후의 은닉·수수에 적용). 판결문에 없으면 `none`. -/
   crimeDate : Option Date
   asset : Option Asset
   link : Option Link
-  /-- 뇌물로 제공하려 한 금품이 특정되었는지. -/
+  /-- 뇌물로 제공하려 한 금품이나 몰수할 물건이 특정되었는지. -/
   specified : Option Bool
+  /-- 소유자. 이미 처분했으면 처분하기 전의 소유자다. -/
   owner : Option Owner
   /-- 제3자가 범죄 후 사정을 알면서 취득했는지. -/
   thirdKnew : Option Bool
@@ -241,7 +256,7 @@ structure World where
   quantifiable : Option Bool
   predicate : Option Predicate
   sourceCrime : Option SourceCrime
-  /-- 범죄의 피해자로부터 취득한 재산인지. -/
+  /-- 범죄의 피해자로부터 취득한 재산이거나 그 재산의 보유·처분으로 얻은 재산인지. -/
   fromVictim : Option Bool
   special : Option Special
   /-- 받은 금액 전체(공범이 함께 받은 것 포함). -/
@@ -265,8 +280,18 @@ structure World where
   wageIsProceeds : Prop
   /-- [평가] 제3자 소유의 마약류·자금 등도 마약류관리법 제67조로 몰수한다. -/
   third67 : Prop
-  /-- [평가] 뇌물이 아닌 금품을 받은 그대로 돌려준 사람으로부터도 추징한다. 뇌물 밖에서 어느 쪽인지 조문에 없다. -/
+  /-- [평가] 범죄수익은닉규제법에서, 받은 그대로 돌려준 사람으로부터도 추징한다. 어느 쪽인지 조문에 없다. -/
   returnedStill : Prop
+  /-- [평가] 재산의 성질·사용 상황 등에 비추어 몰수하는 것이 적절하지 않다(범죄수익은닉규제법 제10조 제1항). -/
+  inappropriate : Prop
+  /-- [평가] 유죄는 아니지만 형법 제49조 단서에 따라 몰수·추징만 선고할 수 있는 경우다. -/
+  standaloneFits : Prop
+  /-- [평가] 제3자의 취득이 범죄수익은닉규제법 제4조 단서(법령상 의무 이행 등)에 해당한다. -/
+  section4Proviso : Prop
+  /-- [평가] 처분가액으로 매긴 것이 옳다. -/
+  salePriceFits : Prop
+  /-- [평가] 받은 취지에 따라 다른 사람에게 넘긴 것이 없다. -/
+  nothingPassed : Prop
   /-- [평가] 마약류 범죄의 수익금을 공범이 나누었어도 각자에게서 전액을 추징한다. -/
   proceedsWhole : Prop
   /-- [평가] 행위일을 판결문이 적지 않았으나 장기 3년 이상 기준이 적용되는 범죄다. -/
@@ -322,9 +347,11 @@ def IsThing (w : World) : Prop :=
 def Provided (w : World) : Prop :=
   w.link = some .usedDuring ∨ (w.link = some .usedAround ∧ w.contributed) ∨ w.link = some .prepared
 
-/-- 형법 제48조 제1항 제2호·제3호: 범죄행위로 생겼거나 취득한 물건, 제1호·제2호의 대가로 취득한 물건. -/
+/-- 형법 제48조 제1항 제2호·제3호: 범죄행위로 생겼거나 취득한 물건, 제1호·제2호의 대가로 취득한 물건.
+보수·뇌물·청탁 금품·마약 수익금으로 받은 물건도 범죄행위로 취득한 물건이다. -/
 def Obtained (w : World) : Prop :=
-  w.link = some .generated ∨ w.link = some .acquired ∨ w.link = some .exchanged
+  w.link = some .generated ∨ w.link = some .acquired ∨ w.link = some .exchanged ∨ w.link = some .reward ∨
+  w.link = some .bribeTaken ∨ w.link = some .fee ∨ w.link = some .drugProceeds
 
 /-- 별표의 죄이거나, 2022. 1. 4. 이후의 행위로 법정형이 장기 3년 이상이다.
 범죄수익은닉규제법 제2조 제1호. 장기 3년 기준은 2022. 1. 4. 시행 법률 제18672호가 넣었고 부칙 제2조에 따라
@@ -346,7 +373,8 @@ def MajorCrime (w : World) : Prop :=
 제2조 제1호의 "재산상의 부정한 이익을 취득할 목적"은 따로 요건으로 두지 않았다(한계). -/
 def PocaObject (w : World) : Prop :=
   (MajorCrime w ∧ (w.link = some .generated ∨ w.link = some .acquired ∨ w.link = some .reward ∨
-    w.link = some .derived)) ∨ w.link = some .listedFund ∨ w.link = some .concealed
+    w.link = some .derived ∨ w.link = some .exchanged ∨ w.link = some .bribeTaken ∨ w.link = some .fee ∨
+    w.link = some .drugProceeds)) ∨ w.link = some .listedFund ∨ w.link = some .concealed
 
 /-- 빌려 받은 돈의 원금이 아니다.
 [법리] 금품을 무상으로 빌려 받은 것이 이익이면 몰수·추징의 대상은 원금이 아니라 금융이익 상당액이다
@@ -355,10 +383,11 @@ def NotPrincipal (w : World) : Prop :=
   ∃ a, w.asset = some a ∧ a ≠ .loanPrincipal
 
 /-- 근거 조항이 정한 몰수·추징의 대상이다.
-[법리] 뇌물로 제공하려 한 금품은 특정된 것이어야 한다(96도221). -/
+[법리] 뇌물로 제공하려 한 금품은 특정된 것이어야 한다(96도221). 형법 제48조의 물건도 특정되지 않으면 몰수도
+추징도 할 수 없다(2025도4876). -/
 def ObjectOk (w : World) : Prop :=
   match w.basis with
-  | .code48 => IsThing w ∧ (Provided w ∨ Obtained w)
+  | .code48 => IsThing w ∧ w.specified = some true ∧ (Provided w ∨ Obtained w)
   | .bribe134 => NotPrincipal w ∧
       (w.link = some .bribeTaken ∨ (w.link = some .bribeOffered ∧ w.specified = some true))
   | .drug67 => w.link = some .drugItem ∨ w.link = some .drugProceeds
@@ -371,7 +400,7 @@ def ObjectOk (w : World) : Prop :=
 [법리] 범인에는 공범자가 들고, 그 공범자가 기소되었거나 유죄여야 하는 것은 아니다(2006도5586). -/
 def OwnerOk (w : World) : Prop :=
   w.owner = some .defendant ∨ w.owner = some .accomplice ∨ w.owner = some .nobody ∨
-  (w.owner = some .third ∧ (w.thirdKnew = some true ∨ (w.basis = .drug67 ∧ w.third67)))
+  (w.owner = some .third ∧ ((w.thirdKnew = some true ∧ (w.basis = .poca → ¬ w.section4Proviso)) ∨ (w.basis = .drug67 ∧ w.third67)))
 
 /-! ## 부가성: 형법 제49조 -/
 
@@ -379,10 +408,12 @@ def OwnerOk (w : World) : Prop :=
 본문: 유죄의 형에 붙인다. 단서: 유죄의 재판을 하지 않을 때에도 요건이 있으면 몰수만 할 수 있다(추징도 같다: 92도700).
 * [법리] 주형의 선고를 유예하는 경우가 단서에 든다(73도1133).
 * [법리] 공소시효가 완성되어 유죄를 선고할 수 없으면 할 수 없다(92도700). 면소도 "원칙적으로" 같다(2007도4556).
-  그 판결의 "원칙적으로"에 드는 예외는 옮기지 않았다. 공소사실이 인정되지 않는 경우(`notProven`)도 막는다.
+  실체를 심리해 범죄사실을 인정한 면소와 책임이 없는 무죄는 `standaloneFits`로 받는다. 공소사실이 인정되지 않는 경우(`notProven`)도 막는다.
+* [법리] 법원이 범죄사실에서 인정하지 않은 사실로는 할 수 없다(2016도16170).
 * [법리] 공소가 제기되지 않은 별개의 범죄사실로는 할 수 없다(92도700, 2009도11732). -/
 def NexusOk (w : World) : Prop :=
-  w.crimeFact = some .convicted ∨ w.crimeFact = some .suspended
+  w.crimeFact = some .convicted ∨ w.crimeFact = some .suspended ∨
+  ((w.crimeFact = some .mensoFactFound ∨ w.crimeFact = some .notGuiltyFactFound) ∧ w.standaloneFits)
 
 /-! ## 범죄피해재산: 범죄수익은닉규제법 제8조 제3항, 제10조 제2항 -/
 
@@ -390,7 +421,8 @@ def NexusOk (w : World) : Prop :=
 [법리] 재산에 관한 죄와 별개의 법익을 침해하는 범죄(범죄단체 조직·활동, 정보훼손 등)로도 생긴 재산이면, 피해자로부터
 취득했더라도 막히지 않는다(2017도8600, 2025도6485, 2024도4234). 그런 재산은 `sourceCrime`에 그 별개의 죄를 적는다. -/
 def VictimBar (w : World) : Prop :=
-  w.basis = .poca ∧ w.fromVictim = some true ∧ w.sourceCrime = some .property
+  w.basis = .poca ∧ w.fromVictim = some true ∧
+  (w.sourceCrime = some .property ∨ w.sourceCrime = some .listedVictim)
 
 /-! ## 형법 제48조와 특별법 -/
 
@@ -411,12 +443,13 @@ def ProportionBar (w : World) : Prop := Discretionary w ∧ w.disproportionate
 
 /-! ## 추징 -/
 
-/-- 몰수할 수 없다: 그 재산 자체가 없거나 처음부터 물건이 아니다.
+/-- 몰수할 수 없다: 그 재산 자체가 없거나 처음부터 물건이 아니다. 범죄수익은닉규제법 제10조 제1항은 몰수하는 것이
+적절하지 않은 때도 든다.
 [법리] 받은 돈을 예금하거나 소비한 뒤 같은 금액을 돌려준 것은 그것을 돌려준 것이 아니므로 몰수할 수 없는 때다(69도2461).
 다른 취급자로부터 이미 몰수되었거나 수사기관이 압수해 폐기한 것은 추징할 "몰수할 수 없는 때"가 아니다
 ([법리] 2009도2819, 2025도6739). -/
 def CannotConfiscate (w : World) : Prop :=
-  w.state = some .gone ∨ w.state = some .neverThing
+  w.state = some .gone ∨ w.state = some .neverThing ∨ (w.basis = .poca ∧ w.inappropriate)
 
 /-- 추징의 성질이 징벌적이다. [법리] 마약류관리법 제67조의 추징은 이익을 빼앗는 데 그치지 않는 징벌적 처분이라
 이득이 없어도 취급한 범위에서 가액 전부를 추징한다(2006도9314). -/
@@ -428,11 +461,13 @@ def Recovery (w : World) : Prop :=
   w.basis = .bribe134 ∨ w.basis = .attorney116 ∨ w.basis = .poca
 
 /-- 받은 쪽에게 그 몫이 귀속되었다.
-* 비용으로 쓴 몫도 귀속된다. [법리] 취득 과정의 비용은 범죄수익을 쓰는 방법일 뿐이라 빼지 않는다(99도1638).
+* 비용으로 쓴 몫도 귀속된다. [법리] 받는 데 지출한 부수적 비용은 빼지 않는다(99도1638, 뇌물 사건).
 * 독자적인 판단으로 쓴 몫도 귀속된다. [법리] (99도963)
 * 받은 취지에 따라 그대로 건넨 몫은 귀속되지 않는다. [법리] (2002도1283)
 * 그대로 돌려준 뇌물은 받은 쪽에 귀속되지 않는다. [법리] 준 사람으로부터 몰수·추징한다(83도2783).
-  뇌물 사건의 법리라 다른 조항에서는 `returnedStill`로 받는다(변호사법에 관한 87도1051은 반대 취지로 읽힌다).
+  뇌물 사건의 법리다. 변호사법에서는 의뢰인에게 돌려주었어도 추징한다([법리] 87도1051, 원물 반환인지는 구분하지 않았다).
+  범죄수익은닉규제법은 정한 것이 없어 `returnedStill`로 받는다.
+* 급여는 직원에게 귀속된 범죄수익이면(`wageIsProceeds`) 직원의 몫이고, 단순한 비용이면 주범의 몫에서 빼지 않는다.
 * 피고인을 거치지 않고 제3자가 직접 받은 몫은 귀속되지 않는다. [법리] (98도4313) -/
 def TakerKeeps (w : World) : Prop :=
   match w.flow with
@@ -440,62 +475,80 @@ def TakerKeeps (w : World) : Prop :=
   | some .spentOwn => True
   | some .cost => True
   | some .returnedEquivalent => True
-  | some .wage => w.wageIsProceeds
+  | some .wageReceived => w.wageIsProceeds
+  | some .wagePaid => ¬ w.wageIsProceeds
   | some .toAccomplice => False
   | some .passedAsIntended => False
-  | some .returnedSame => w.basis ≠ .bribe134 ∧ w.returnedStill
+  | some .returnedSame => w.basis = .attorney116 ∨ (w.basis = .poca ∧ w.returnedStill)
   | some .neverReceived => False
   | none => False
 
-/-- 그 몫을 이 피고인으로부터 추징할 근거가 있다. -/
+/-- 그 몫을 이 피고인으로부터 추징할 근거가 있다.
+준 사람은 형법 제134조에서만 대상이다: 제공하려 한 금품이거나, 준 것을 그대로 돌려받았을 때. -/
 def Attributed (w : World) : Prop :=
   match w.basis with
-  | .drug67 => w.handled = some true ∨ (w.link = some .drugProceeds ∧ w.flow = some .toDefendant)
+  | .drug67 => (w.link = some .drugItem ∧ w.handled = some true) ∨
+      (w.link = some .drugProceeds ∧ (w.flow = some .toDefendant ∨ w.flow = some .spentOwn ∨ w.flow = some .cost ∨
+        w.flow = some .returnedEquivalent ∨ w.proceedsWhole))
   | .code48 => w.flow = some .toDefendant ∨ w.attributed48
   | _ =>
     (match w.side with
      | some .taker => TakerKeeps w
-     | some .giver => w.flow = some .returnedSame ∧ (w.basis = .bribe134 ∨ ¬ w.returnedStill)
+     | some .giver => w.basis = .bribe134 ∧ (w.flow = some .returnedSame ∨ w.link = some .bribeOffered)
      | none => False)
 
 /-- 추징할 수 있다(필요적이면 추징해야 한다).
+* 형법 제48조의 추징은 몰수할 수 있었던 물건에 갈음하므로 처분 전의 소유도 본다(`OwnerOk`).
 * [법리] 추징할 범죄수익을 특정할 수 없으면 추징할 수 없다(2007도2451).
 * [법리] 같은 마약류를 거듭 취급했어도 가액은 한 번만 추징한다(2000도546은 구 향정신성의약품관리법).
   `sameItemAgain`은 마약류관리법에서 마약류 자체에만 묻는다. 마약류의 가액과 수익금은 각각 추징할 수 있다
   ([법리] 2025도6739). -/
 def Collectible (w : World) : Prop :=
-  InForce w ∧ ObjectOk w ∧ NexusOk w ∧ CannotConfiscate w ∧ Attributed w ∧
+  InForce w ∧ (ObjectOk w ∧ (w.basis = .code48 → OwnerOk w)) ∧ NexusOk w ∧ CannotConfiscate w ∧ Attributed w ∧
   w.quantifiable = some true ∧ (w.basis = .drug67 → w.link = some .drugProceeds ∨ w.sameItemAgain = some false) ∧
   ¬ VictimBar w ∧ ¬ SpecialExcludes w
 
 /-! ## 추징액 -/
 
+/-- 받은 금액 `t`에서 받은 취지에 따라 건넨 금액을 뺀 것이 `x`다. 건넨 금액을 말하지 않았으면 0으로 보지 않고
+`nothingPassed` 판단이 있어야 한다. -/
+def Net (w : World) (t x : Won) : Prop :=
+  (∃ p, w.passed = some p ∧ x = t - p) ∨ (w.passed = none ∧ w.nothingPassed ∧ x = t)
+
 /-- 이 피고인으로부터 추징할 금액이 `a`다. `total`에서 받은 취지에 따라 건넨 금액을 빼고 나눈다.
 * 징벌적 추징은 나누지 않고 가액 전부를 각자에게서 추징한다. [법리] (2006도9314) 그 법리는 마약류의 가액에 관한
   것이라, 공범이 나눈 수익금에는 `proceedsWhole`을 받는다.
 * 이익을 빼앗는 추징은 혼자 받았으면 전부, 나누었으면 분배받은 금액이다. [법리] (93도2056)
-* [법리] 각자의 몫을 알 수 없으면 똑같이 나눈다(73도1963, 2007도170). 나누어떨어지는 경우만 적는다. -/
+* [법리] 각자의 몫을 알 수 없으면 똑같이 나눈다(73도1963, 2007도170). 원 미만은 버린다. -/
 def DueAmount (w : World) (a : Won) : Prop :=
   ∃ t, w.total = some t ∧
   (match w.basis, w.split with
    | .drug67, _ => a = t ∧ (w.link = some .drugProceeds → w.split = some .sole ∨ w.proceedsWhole)
-   | _, some .sole => a = t - w.passed.getD 0
+   | _, some .sole => Net w t a
    | .code48, _ => w.share48 a
    | _, some (.known own) => a = own
-   | _, some (.unknown n) => 0 < n ∧ a * (n : Int) = t - w.passed.getD 0
+   | _, some (.unknown n) => 0 < n ∧ ∃ x, Net w t x ∧ a * (n : Int) ≤ x ∧ x < (a + 1) * (n : Int)
    | _, none => False)
 
-/-- 명한 추징액이 규칙이 정한 금액과 같다. -/
-def AmountRight (w : World) : Prop := ∃ a, w.ordered = some a ∧ DueAmount w a
+/-- 명한 추징액이 규칙이 정한 금액과 맞는다. 필요적 추징이면 같아야 하고, 임의적 추징이면 넘지 않으면 된다
+(형법 제48조 제1항 "전부 또는 일부", 범죄수익은닉규제법 제10조 "추징할 수 있다"에서 끌어낸 해석이다). -/
+def AmountMatches (w : World) : Prop :=
+  ∃ a d, w.ordered = some a ∧ DueAmount w d ∧ (a = d ∨ (Discretionary w ∧ 0 ≤ a ∧ a ≤ d))
+
+/-- 명한 추징이 옳다: 추징의 요건을 갖췄고 금액도 맞는다. -/
+def AmountRight (w : World) : Prop := Collectible w ∧ AmountMatches w
+
+theorem not_right_of_mismatch (w : World) (h : ¬ AmountMatches w) : ¬ AmountRight w := fun c => h c.2
 
 /-! ## 가액 산정의 시점 -/
 
 /-- 가액을 옳은 시점으로 매겼다.
 [법리] 추징은 몰수에 갈음하므로 범인이 그 물건을 가지고 있다가 몰수의 선고를 받았더라면 잃었을 이득, 곧
-재판 선고시의 가격이 기준이다(91도352). [법리] 선고일에 가까운 날의 가격(환율)도 된다(2020도2883). [법리] 이미 처분했고 처분가액을 정확히 알 수 없으면 가장 낮은 때의
+재판 선고시의 가격이 기준이다(91도352). [법리] 선고일에 가까운 날의 가격(환율)도 된다(91도352, 2020도2883). [법리] 이미 처분했고 처분가액을 정확히 알 수 없으면 가장 낮은 때의
 시가로 해도 된다(2003도4293). -/
 def TimeRight (w : World) : Prop :=
-  w.valuedAt = some .ruling ∨ w.valuedAt = some .nearRuling ∨ w.valuedAt = some .lowestUnknownSale
+  w.valuedAt = some .ruling ∨ w.valuedAt = some .nearRuling ∨ w.valuedAt = some .lowestUnknownSale ∨
+  (w.valuedAt = some .salePrice ∧ w.salePriceFits)
 
 /-! ## 선고유예 -/
 
@@ -518,7 +571,7 @@ theorem not_collectible_of_nexus (w : World) (h : ¬ NexusOk w) : ¬ Collectible
   fun c => h c.2.2.1
 
 theorem not_collectible_of_object (w : World) (h : ¬ ObjectOk w) : ¬ Collectible w :=
-  fun c => h c.2.1
+  fun c => h c.2.1.1
 
 theorem not_collectible_of_state (w : World) (h : ¬ CannotConfiscate w) : ¬ Collectible w :=
   fun c => h c.2.2.2.1
@@ -540,6 +593,9 @@ theorem not_object48_of_asset (w : World) {a : Asset} (hb : w.basis = .code48) (
   · exact h1 rfl
   · exact h2 rfl
 
+theorem net_unique {w : World} {t x y : Won} (hx : Net w t x) (hy : Net w t y) : x = y := by
+  rcases hx with ⟨p, hp, rfl⟩ | ⟨hp, _, rfl⟩ <;> rcases hy with ⟨q, hq, rfl⟩ | ⟨hq, _, rfl⟩ <;> simp_all
+
 /-- 추징할 금액은 하나뿐이다(형법 제48조에서 공범이 나눈 경우는 빼고). -/
 theorem due_unique (w : World) {a b : Won} (hb : w.basis ≠ .code48) (ha : DueAmount w a) (hc : DueAmount w b) :
     a = b := by
@@ -550,17 +606,25 @@ theorem due_unique (w : World) {a b : Won} (hb : w.basis ≠ .code48) (ha : DueA
   | none => simp_all
   | some s =>
     cases s with
-    | sole => simp_all
+    | sole =>
+      simp only [hB, hS] at ha hc
+      first
+        | exact absurd hB hb
+        | exact ha.1.trans hc.1.symm
+        | exact net_unique ha hc
     | known own => simp_all
     | unknown n =>
       simp only [hB, hS] at ha hc
       first
         | exact absurd hB hb
-        | (exact ha.trans hc.symm)
-        | (exact ha.1.trans hc.1.symm)
-        | (obtain ⟨hn, ha⟩ := ha
-           have hn' : (n : Int) ≠ 0 := by omega
-           exact Int.eq_of_mul_eq_mul_right hn' (ha.trans hc.2.symm))
+        | exact ha.1.trans hc.1.symm
+        | (obtain ⟨hn, x, hx, h1, h2⟩ := ha
+           obtain ⟨_, y, hy, h3, h4⟩ := hc
+           cases net_unique hx hy
+           have hn' : (0 : Int) ≤ (n : Int) := by omega
+           have e1 : a < b + 1 := Int.lt_of_mul_lt_mul_right (Int.lt_of_le_of_lt h1 h4) hn'
+           have e2 : b < a + 1 := Int.lt_of_mul_lt_mul_right (Int.lt_of_le_of_lt h3 h2) hn'
+           exact Int.le_antisymm (Int.lt_add_one_iff.mp e1) (Int.lt_add_one_iff.mp e2))
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -594,6 +658,11 @@ def World.base : World where
   wageIsProceeds := False
   third67 := False
   returnedStill := False
+  inappropriate := False
+  standaloneFits := False
+  section4Proviso := False
+  salePriceFits := False
+  nothingPassed := False
   proceedsWhole := False
   heavyApplies := False
   disproportionate := False
@@ -655,25 +724,38 @@ example : ObjectOk { World.base with
       link := some .acquired } := by
   simp [ObjectOk, PocaObject, MajorCrime]
 
-/-- 세 사람이 함께 900만 원을 받고 몫을 모르면 300만 원씩이다. 마약류 추징은 나누지 않는다. -/
-example : AmountRight { World.base with
-      basis := .attorney116
-      total := some 9000000
+/-- 세 사람이 함께 100만 원을 받고 몫을 모르면 333,333원씩이다(원 미만 버림). 마약류의 가액은 나누지 않는다. -/
+private def three (b : Basis) (o : Won) : World :=
+  { World.base with
+      basis := b
+      total := some 1000000
+      passed := some 0
       split := some (.unknown 3)
-      ordered := some 3000000 } :=
-  ⟨3000000, rfl, 9000000, rfl, by simp [World.base]⟩
-example : ¬ AmountRight { World.base with
-      basis := .drug67
-      total := some 9000000
-      split := some (.unknown 3)
-      ordered := some 3000000 } := by
-  simp [AmountRight, DueAmount, World.base]
+      ordered := some o }
+example : AmountMatches (three .attorney116 333333) :=
+  ⟨333333, 333333, rfl, ⟨1000000, rfl, by decide, 1000000, Or.inl ⟨0, rfl, by decide⟩, by decide, by decide⟩, Or.inl rfl⟩
+example : ¬ AmountMatches (three .drug67 333333) := by
+  simp [AmountMatches, DueAmount, three, World.base, Discretionary]
+
+/-- 임의적 추징은 일부만 명해도 되고, 필요적 추징은 안 된다. -/
+private def soleGot (b : Basis) (o : Won) : World :=
+  { World.base with
+      basis := b
+      total := some 100
+      passed := some 0
+      split := some .sole
+      ordered := some o }
+example : AmountMatches (soleGot .poca 60) :=
+  ⟨60, 100, rfl, ⟨100, rfl, Or.inl ⟨0, rfl, by decide⟩⟩, Or.inr ⟨Or.inr rfl, by decide, by decide⟩⟩
+example : ¬ AmountMatches (soleGot .bribe134 60) := by
+  simp [AmountMatches, DueAmount, Net, soleGot, World.base, Discretionary]
 
 /-- 몰수 대상이 아니라는 결론은 "모른다"에서 나오지 않는다: 같은 사실(근거 조항과 물건이라는 것)을 갖고도
 몰수할 수 있는 세계와 없는 세계가 모두 있다. -/
 example : ∃ w v : World, w.basis = v.basis ∧ w.asset = v.asset ∧ Confiscable w ∧ ¬ Confiscable v :=
   ⟨{ World.base with
       asset := some .tangible
+      specified := some true
       link := some .usedDuring
       owner := some .defendant
       crimeFact := some .convicted

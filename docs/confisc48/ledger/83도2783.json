@@ -135,7 +135,7 @@
    "court_conclusion": "deny",
    "conclusion": {
     "src": "s13",
-    "quote": "증뢰자로부터 몰수 또는 추징을 할 것이지 피고인으로부터 추징할 수 없다 할 것인바"
+    "quote": "이 점을 간과한 채 추징을 명한 제1심판결을 그대로 유지한 원심판결은"
    },
    "findings": [
     {
@@ -167,7 +167,7 @@
    "status": "proved",
    "proof": "simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]",
    "model": "basis := .bribe134\nside := some .taker\nflow := some .returnedSame",
-   "note": "s13은 \"반환하였다면\"이라는 조건문이라 전제로 쓰지 않고 s20의 인정을 썼다. 이 법원은 직접 판결하면서 추징을 명하지 않았다(s6-s8).",
+   "note": "s13은 \"반환하였다면\"이라는 조건문이라 전제로 쓰지 않고 s20의 인정을 썼다. 이 법원은 직접 판결하면서 추징을 명하지 않았다(s6-s8). s20에는 \"그대로\"라는 말이 없다. 소비했다고 볼 자료가 없다는 s12와 함께 읽어 원물의 반환으로 옮겼다.",
    "same_case_doctrine": [
     "returned_same"
    ]

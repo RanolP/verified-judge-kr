@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s29] 원문: "이를 피고인으로부터 몰수 또는 추징할 수는 없다고 할 것이다"
-
-이 판결이 스스로 세운 법리로 증명함: adjunct_uncharged
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,7 +28,7 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "변호사법 제116조를 적용하여" -/
   f1 : w.basis = .attorney116
   /-- [s28] 원문: "피고인이 위 소송대리의 대가로 금품 등을 받은 사실은 적시되어 있지 않다" -/
-  f2 : w.crimeFact = some .uncharged
+  f2 : w.crimeFact = some .notInFindings
 
 theorem holding (w : World) (hf : Findings w) : ¬ Confiscable w ∧ ¬ Collectible w := by
   have h : ¬ NexusOk w := by simp [NexusOk, hf.f2]
@@ -42,7 +40,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Confiscable w ∧ ¬ Collecti
 def model : World :=
   { World.base with
     basis := .attorney116
-    crimeFact := some .uncharged }
+    crimeFact := some .notInFindings }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

@@ -172,13 +172,13 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "수수료를 몰수할 수 없는 때(소비·예금 등)라는 구절, 피고인마다 얼마를 취득했고 그 액수가 특정된다는 구절이 없다. 대상에 들고 범죄피해재산이라는 이유로 막히지 않는다는 부분만 증명한다.",
+   "unproved_reason": "수수료를 몰수할 수 없는 때(소비·예금 등)라는 구절, 피고인마다 얼마를 취득했고 그 액수가 특정된다는 구절이 없다. 대상에 들고 유죄 범죄사실에 관한 것이라는 부분만 증명한다.",
    "partial": {
-    "goal": "ObjectOk w ∧ NexusOk w ∧ ¬ VictimBar w",
-    "proof": "refine ⟨?_, Or.inl hf.f2, ?_⟩\n· simp [ObjectOk, hf.f1, PocaObject, hf.f3]\n· simp [VictimBar, hf.f4]"
+    "goal": "ObjectOk w ∧ NexusOk w",
+    "proof": "refine ⟨?_, Or.inl hf.f2⟩\nsimp [ObjectOk, hf.f1, PocaObject, hf.f3]"
    },
    "model": "basis := .poca\ncrimeFact := some .convicted\nlink := some .concealed\nsourceCrime := some .other",
-   "note": "결론은 원심 판단을 소개한 문장이고 이 법원이 s17에서 수긍했다. 판결은 범죄단체에서 비롯된 수익에 관한 은닉·수수 범죄이면 피고인이 범죄단체 범죄에 가담하지 않았어도 추징할 수 있다고 했다(s14). 규칙은 이를 sourceCrime ≠ .property로만 담는다.",
+   "note": "결론은 원심 판단을 소개한 문장이고 이 법원이 s17에서 수긍했다. 판결은 범죄단체에서 비롯된 수익에 관한 은닉·수수 범죄이면 피고인이 범죄단체 범죄에 가담하지 않았어도 추징할 수 있다고 했다(s14). 규칙은 이를 sourceCrime ≠ .property로만 담는다. 범죄피해재산이 아니라는 것은 다툰 점이고 법원의 이유(원천이 범죄단체 범죄)와 다르게 나오므로 부분 증명에서 뺐다.",
    "same_case_doctrine": []
   }
  ]

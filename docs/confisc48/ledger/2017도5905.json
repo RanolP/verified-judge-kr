@@ -119,6 +119,12 @@
      "quote": "압수된 휴대전화기(증 제2호",
      "prop": "w.state = some .present",
      "note": "동영상은 압수된 이 휴대전화기에 저장되어 있다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "강간범행 장면을 촬영하여 저장(이하 ‘이 사건 동영상’이라고 한다)",
+     "prop": "w.specified = some true"
     }
    ],
    "assessments": [],
@@ -130,9 +136,9 @@
    "unproved_reason": "동영상의 소유·귀속(OwnerOk)과 유죄 판결이 있었다는 것(NexusOk)을 말하는 구절이 없다. 전자기록이 형법 제48조의 몰수 대상이라는 부분만 증명한다.",
    "partial": {
     "goal": "ObjectOk w",
-    "proof": "simp [ObjectOk, IsThing, Obtained, hf.f1, hf.f2, hf.f3]"
+    "proof": "simp [ObjectOk, IsThing, Obtained, hf.f1, hf.f2, hf.f3, hf.f5]"
    },
-   "model": "basis := .code48\nasset := some .record\nlink := some .generated\nstate := some .present",
+   "model": "basis := .code48\nasset := some .record\nlink := some .generated\nstate := some .present\nspecified := some true",
    "same_case_doctrine": [
     "record_thing"
    ]

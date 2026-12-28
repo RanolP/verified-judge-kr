@@ -120,27 +120,16 @@
      "src": "s12",
      "quote": "각 자기앞수표 또는 현금인 사실을 알 수 있고",
      "prop": "w.asset = some .tangible"
-    },
-    {
-     "name": "f3",
-     "src": "s12",
-     "quote": "위 각 외국환거래법위반의 범행과 같은 방법으로 중국 교통은행의 계좌로 송금하려고 하였으나 미처 송금하지 못하고 소지하고 있던",
-     "prop": "w.link = some .preparedOther",
-     "note": "유죄로 인정된 것은 이미 송금을 마친 46회이고(s12), 이 압수물은 아직 하지 못한 송금에 쓰려던 것이라는 사실이다. \"별개의 범죄이므로 … 제공하려고 한 물건이라고는 볼 수 없다\"는 판단은 받지 않았다."
     }
    ],
    "assessments": [],
-   "goal": "¬ Confiscable w",
-   "doctrines_used": [
-    "intended_same_crime"
-   ],
-   "status": "proved",
-   "proof": "apply not_confiscable_of_object\nsimp [ObjectOk, Provided, Obtained, hf.f1, hf.f3]",
-   "model": "basis := .code48\nasset := some .tangible\nlink := some .preparedOther",
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "basis := .code48\nasset := some .tangible",
    "note": "재산은 증 제8호 내지 제15호다. 증 제1호 내지 제7호는 몰수되었다.",
-   "same_case_doctrine": [
-    "intended_same_crime"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환을 피해 미증명으로 둔다. 다툰 점은 압수된 수표·현금이 유죄로 인정된 범행에 제공하려고 한 물건인지 하나다. 이 물건을 \"유죄로 인정된 범죄가 아닌 다른 범죄에 쓰려고 준비했다\"(.preparedOther)로 옮기면 s12의 판단을 되풀이한다. 유죄 범행이 이미 송금한 것들이고 이 물건은 송금하지 못한 것이라는 원자 사실에서 이를 끌어내는 어휘와 규칙이 없다."
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s19] 원문: "추징의 대상이 되는 것은 무상으로 대여받은 금품 그 자체가 아니라 위 금융이익 상당액이라고 봄이 상당하다"
 
-이 판결이 스스로 세운 법리로 증명함: loan_interest
+**미증명** (court_undetermined): 원심은 원금을 추징하지 않았고 상고는 금융이익을 추징하지 않은 것만 다투었다. 원금이 대상이 아니라는 것은 법리 문장(s19)의 전제로만 나와 이 사건의 판단이 아니다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .bribe134
   /-- [s10] 원문: "차용금 1억 8,000만 원" -/
   f2 : w.asset = some .loanPrincipal
-
-theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
-  simp [Collectible, ObjectOk, NotPrincipal, hf.f1, hf.f2]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

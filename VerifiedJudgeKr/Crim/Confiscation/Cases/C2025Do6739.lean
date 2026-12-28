@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 있다(필요적이면 해야 한다)
 [s21] 원문: "필로폰 매도의 대가로 받은 매매대금에 대하여도 함께 추징을 명한 것은 정당하고"
 
-**미증명** (no_facts): 이 몫은 필로폰 매도의 대가로 받은 매매대금이다. 추징 요건 가운데 그 매매대금을 몰수할 수 없는 상태(state), 취급 범위(handled), 가액을 특정할 수 있다는 것(quantifiable), 이미 가액을 추징한 마약류를 다시 취급한 몫이 아니라는 것(sameItemAgain)을 말하는 구절이 없다. 마약류 가액과 수익금을 각기 추징해도 이중처분이 아니라는 법리(s19)는 규칙에 따로 적혀 있지 않고, 수익금이 독립한 대상이라는 점만 ObjectOk에 들어 있다.
+**미증명** (no_facts): 수익금이 현존하는지(state)와 금액의 특정(quantifiable)을 말하는 구절이 모자란다. 다툼은 마약류의 가액과 수익금을 함께 추징할 수 있는지이고, 이 판결의 법리는 rules.json의 drug_and_proceeds에 있다. 부분 증명은 수익금이 대상이고 유죄 범죄사실에 관한 것이라는 데까지다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -76,7 +76,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
   apply not_collectible_of_state
-  simp [CannotConfiscate, hf.f2]
+  simp [CannotConfiscate, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

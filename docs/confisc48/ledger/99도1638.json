@@ -133,31 +133,16 @@
      "quote": "피고인이 공소외 회사로부터 받은 뇌물",
      "prop": "w.side = some .taker",
      "note": "뇌물을 받은 쪽이 피고인이라는 점만 옮겼다."
-    },
-    {
-     "name": "f5",
-     "src": "s13",
-     "quote": "상대방인 공소외 회사에게 약간의 금원을 비용으로 지출하거나 경제적 이익을 일부 제공한 사실은 있으나",
-     "prop": "w.flow = some .cost",
-     "note": "World의 몫을 토지 가액 가운데 피고인이 취득 비용으로 지출한 액수에 상당하는 부분으로 본다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "cost_included"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "받은 뇌물이 토지 자체인지 비용을 뺀 이익인지가 다툼이어서 \"받은 뇌물은 이 사건 부동산이라고 보아야\"(s13)에서 토지에 관한 link = bribeTaken을 받으면 순환이다. 토지가 지금 누구의 소유이고 현존하는지(owner, state)를 말하는 사실 구절도 없다.",
-   "partial": {
-    "goal": "NexusOk w ∧ Attributed w",
-    "proof": "refine ⟨Or.inl hf.f3, ?_⟩\nsimp [Attributed, TakerKeeps, hf.f1, hf.f4, hf.f5]"
-   },
-   "model": "basis := .bribe134\nasset := some .tangible\ncrimeFact := some .convicted\nside := some .taker\nflow := some .cost",
-   "note": "옛 질문은 추징이라고 했으나 이 사건에서 실제로 선고된 것은 토지의 몰수다. 부분 증명은 비용으로 지출한 액수에 상당하는 몫도 피고인에게 귀속된다는 것(추징 요건인 Attributed)이고, 몰수 요건 전체가 아니다.",
-   "same_case_doctrine": [
-    "cost_included"
-   ]
+   "model": "basis := .bribe134\nasset := some .tangible\ncrimeFact := some .convicted\nside := some .taker",
+   "note": "옛 질문은 추징이라고 했으나 실제로 선고된 것은 토지의 몰수다. 피고인이 지출한 돈은 받은 토지에서 나간 것이 아니라 자기 돈이라 .cost로 옮기지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

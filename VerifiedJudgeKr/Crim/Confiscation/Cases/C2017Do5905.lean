@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 동영상의 소유·귀속(OwnerOk)과 유죄 판결이 있었다는 것(NexusOk)을 말하는 구절이 없다. 전자기록이 형법 제48조의 몰수 대상이라는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "형법 제48조 제1항 제2호가 정하는" -/
   f1 : w.basis = .code48
@@ -35,10 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.link = some .generated
   /-- [s9] 원문: "압수된 휴대전화기(증 제2호" -/
   f4 : w.state = some .present
+  /-- [s9] 원문: "강간범행 장면을 촬영하여 저장(이하 ‘이 사건 동영상’이라고 한다)" -/
+  f5 : w.specified = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w := by
-  simp [ObjectOk, IsThing, Obtained, hf.f1, hf.f2, hf.f3]
+  simp [ObjectOk, IsThing, Obtained, hf.f1, hf.f2, hf.f3, hf.f5]
 
 #assert_no_extra_axioms partial_holding
 
@@ -48,10 +50,11 @@ def model : World :=
     basis := .code48
     asset := some .record
     link := some .generated
-    state := some .present }
+    state := some .present
+    specified := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

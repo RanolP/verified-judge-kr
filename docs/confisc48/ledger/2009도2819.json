@@ -167,7 +167,7 @@
    "status": "proved",
    "model": "basis := .drug67\nstate := some .takenFromOther",
    "goal": "¬ Collectible w",
-   "proof": "apply not_collectible_of_state\nsimp [CannotConfiscate, hf.f2]",
+   "proof": "apply not_collectible_of_state\nsimp [CannotConfiscate, hf.f1, hf.f2]",
    "note": "World는 피고인 1과 원심공동피고인 3에게서 몰수된 1.55g이다. 피고인 1에게서 몰수된 0.12g과 추징된 0.03g은 다른 몫이다.",
    "same_case_doctrine": [
     "drug_taken_from_other"

@@ -155,7 +155,7 @@
    "model": "crimeFact := some .suspended\nmainSuspended := some true\nasset := some .tangible\nlink := some .acquired\nstate := some .present",
    "partial": {
     "goal": "NexusOk w",
-    "proof": "exact Or.inr hf.f1"
+    "proof": "exact Or.inr (Or.inl hf.f1)"
    },
    "same_case_doctrine": [
     "adjunct_suspended"

@@ -189,7 +189,7 @@
     "share_only"
    ],
    "status": "proved",
-   "proof": "simp [AmountRight, DueAmount, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "basis := .bribe134\ntotal := some 7000000\nsplit := some (.known 2000000)\nordered := some 7000000",
    "note": "원심이 유지한 700만 원 추징에 대한 결론이다. 이 법원은 직접 200만 원을 추징했다(s7).",
    "same_case_doctrine": [

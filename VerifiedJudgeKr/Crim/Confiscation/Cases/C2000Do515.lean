@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "형법 제48조 제1항 제1호, 제2항에 의한 몰수 또는 추징의 대상이 되는 것으로 보아야 할 것이다" -/
+  /-- [s9] 원문: "형법 제48조 제1항 제1호, 제2항에 의한 추징은 임의적인 것이므로" -/
   f1 : w.basis = .code48
   /-- [s7] 원문: "그 소유의 토지개발채권을" -/
   f2 : w.asset = some .tangible
@@ -73,7 +73,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "형법 제48조 제1항 제1호, 제2항에 의한 몰수 또는 추징의 대상이 되는 것으로 보아야 할 것이다" -/
+  /-- [s9] 원문: "형법 제48조 제1항 제1호, 제2항에 의한 추징은 임의적인 것이므로" -/
   f1 : w.basis = .code48
 
 theorem holding (w : World) (hf : Findings w) : Discretionary w := by

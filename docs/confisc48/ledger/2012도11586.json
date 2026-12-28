@@ -110,7 +110,7 @@
      "name": "f3",
      "src": "s11",
      "quote": "공소외인은 처음부터 성매매알선 등 행위를 하기 위하여 원심 판시 이 사건 부동산(이하 ‘이 사건 부동산’이라 한다)을 취득하여 피고인에게 명의신탁한 후",
-     "prop": "w.owner = some .accomplice",
+     "prop": "w.owner = some .defendant ∨ w.owner = some .accomplice",
      "note": "공소외인은 피고인의 공동정범이다(s11 ‘공동정범 공소외인’)."
     }
    ],
@@ -120,10 +120,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "판결은 형법 제48조 제1항 제1호와 범죄수익은닉규제법 제8조 제1항을 함께 들었고, 이 부동산에 어느 조항을 적용했는지 말하지 않았다. 성매매에 제공되는 사실을 알면서 건물 등을 제공한 죄에 관계된 자금 또는 재산(같은 법 제2조 제2호 나목 1), s8)은 규칙의 대상(PocaObject)에 없다. 형법 제48조로 보더라도 특별법과의 관계(w.special)를 말한 구절이 없다. 근거 조항과 무관하게 성립하는 물건·제공·공범자 소유의 요건만 증명한다.",
+   "unproved_reason": "판결은 형법 제48조 제1항 제1호와 범죄수익은닉규제법 제8조 제1항을 함께 들었고, 이 부동산에 어느 조항을 적용했는지 말하지 않았다. 성매매에 제공되는 사실을 알면서 건물 등을 제공한 죄에 관계된 자금 또는 재산(같은 법 제2조 제2호 나목 1), s8)에 해당한다는 것은 법리 문장(s8)으로만 나온다(규칙에는 .listedFund로 있다). 형법 제48조로 보더라도 특별법과의 관계(w.special)를 말한 구절이 없다. 근거 조항과 무관하게 성립하는 물건·제공·공범자 소유의 요건만 증명한다.",
    "partial": {
     "goal": "IsThing w ∧ Provided w ∧ OwnerOk w",
-    "proof": "exact ⟨Or.inl hf.f1, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩"
+    "proof": "exact ⟨Or.inl hf.f1, Or.inl hf.f2, hf.f3.elim Or.inl (fun h => Or.inr (Or.inl h))⟩"
    },
    "model": "asset := some .tangible\nlink := some .usedDuring\nowner := some .accomplice",
    "note": "상고이유가 다툰 것은 비례의 원칙이고 이 법원은 재량권 남용이 아니라고 했다(s11). 비례 판단은 전제로 받지 않았다.",

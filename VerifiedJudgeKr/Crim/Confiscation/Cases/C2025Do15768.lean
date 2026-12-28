@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 있다(필요적이면 해야 한다)
 [s16] 원문: "같은 법 제10조, 제8조 제1항에 의한 추징 대상이 된다고 판단하였다"
 
-**미증명** (no_facts): 수수료를 몰수할 수 없는 때(소비·예금 등)라는 구절, 피고인마다 얼마를 취득했고 그 액수가 특정된다는 구절이 없다. 대상에 들고 범죄피해재산이라는 이유로 막히지 않는다는 부분만 증명한다.
+**미증명** (no_facts): 수수료를 몰수할 수 없는 때(소비·예금 등)라는 구절, 피고인마다 얼마를 취득했고 그 액수가 특정된다는 구절이 없다. 대상에 들고 유죄 범죄사실에 관한 것이라는 부분만 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -37,10 +37,9 @@ structure Findings (w : World) : Prop where
   f4 : w.sourceCrime = some .other
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ NexusOk w ∧ ¬ VictimBar w := by
-  refine ⟨?_, Or.inl hf.f2, ?_⟩
-  · simp [ObjectOk, hf.f1, PocaObject, hf.f3]
-  · simp [VictimBar, hf.f4]
+theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ NexusOk w := by
+  refine ⟨?_, Or.inl hf.f2⟩
+  simp [ObjectOk, hf.f1, PocaObject, hf.f3]
 
 #assert_no_extra_axioms partial_holding
 

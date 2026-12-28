@@ -19,11 +19,13 @@ namespace I1
 /-!
 ## 쟁점 2012도13999-1 — 검증용(사후 검증)
 
-법원의 결론: 명한 추징액이 옳다
+법원의 결론: 명한 추징이 옳다(요건과 금액)
 [s18] 원문: "원심의 위와 같은 조치는 정당한 것으로 수긍이 되고"
+
+**미증명** (no_facts): 판결은 두 업주에게 총액을 똑같이 나눈 추징을 옳다고 했다. 전제에서 나오는 것은 명한 금액이 총액의 절반이라는 것(f3)까지다. 추징의 다른 요건(대상, 귀속, 몰수할 수 없는 사정)과 다른 사람에게 넘긴 금액이 없다는 구절이 없고, 말하지 않은 것을 0으로 보지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "범죄수익은닉의 규제 및 처벌 등에 관한 법률 제2조, 제8조, 제9조, 제10조" -/
   f1 : w.basis = .poca
@@ -31,14 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.split = some (.unknown 2)
   /-- [s17] 원문: "위 6억여 원을 평등하게 나눈 금액을 피고인 1에게 추징하였다" -/
   f3 : ∃ a t : Won, w.total = some t ∧ w.ordered = some a ∧ a * 2 = t
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f4 : w.passed = none
-
-theorem holding (w : World) (hf : Findings w) : AmountRight w := by
-  obtain ⟨a, t, ht, ho, he⟩ := hf.f3
-  exact ⟨a, ho, t, ht, by simp [hf.f1, hf.f2, hf.f4, he]⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -49,7 +43,7 @@ def model : World :=
     ordered := some 300000000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

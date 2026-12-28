@@ -178,17 +178,17 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Collectible w",
    "doctrines_used": [
     "loan_interest"
    ],
-   "status": "proved",
-   "proof": "simp [Collectible, ObjectOk, NotPrincipal, hf.f1, hf.f2]",
+   "status": "unproved",
    "model": "basis := .bribe134\nasset := some .loanPrincipal",
    "note": "World의 재산은 빌린 원금 1억 8,000만 원이다. 원심은 원금을 추징하지 않았다. 이 법원은 원금이 추징의 대상이 아니라는 것을 금융이익을 추징해야 한다는 판단의 전제로 말했다.",
    "same_case_doctrine": [
     "loan_interest"
-   ]
+   ],
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "원심은 원금을 추징하지 않았고 상고는 금융이익을 추징하지 않은 것만 다투었다. 원금이 대상이 아니라는 것은 법리 문장(s19)의 전제로만 나와 이 사건의 판단이 아니다."
   },
   {
    "id": "2014도1547-2",

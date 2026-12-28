@@ -119,8 +119,8 @@
    "old_note": "실질적으로 귀속된 이익이 없는 공범에 대한 추징",
    "court_conclusion": "deny",
    "conclusion": {
-    "src": "s16",
-    "quote": "본사 몫의 환전수수료와 판돈의 1.5%에 해당하는 본사 몫의 딜러비를 합산한 총 본사 수익금에서"
+    "src": "s17",
+    "quote": "피고인에게 그 전액이 실질적으로 귀속되었다고 볼 수 없는"
    },
    "findings": [
     {
@@ -146,7 +146,7 @@
    "status": "proved",
    "proof": "intro c\nhave h := c.2.2.2.2.1\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s => cases s <;> simp [Attributed, TakerKeeps, hf.f1, hf.f2, hs] at h",
    "model": "basis := .poca\nflow := some .toAccomplice",
-   "note": "World의 몫은 가맹점에 분배된 환전수수료다. 질문은 \"귀속된 이익이 없는 공범\"이라고 했으나 그것은 s14의 일반 법리이고, 이 피고인은 이익을 얻었다. 판결이 적용한 것은 피고인에게 귀속되지 않은 몫을 빼라는 것이다. 이 법원은 분배 비율의 정확성은 환송 후 심리하라고 했으므로 비율과 금액은 옮기지 않는다.",
+   "note": "World의 몫은 가맹점에 분배된 환전수수료다. 질문은 \"귀속된 이익이 없는 공범\"이라고 했으나 그것은 s14의 일반 법리이고, 이 피고인은 이익을 얻었다. 판결이 적용한 것은 피고인에게 귀속되지 않은 몫을 빼라는 것이다. 이 법원은 분배 비율의 정확성은 환송 후 심리하라고 했으므로 비율과 금액은 옮기지 않는다. 실제 판단은 원심의 산정 기준이 잘못되었다는 것 하나이고(파기환송), 두 쟁점은 거기서 빠져야 할 몫을 나눈 것이다.",
    "same_case_doctrine": []
   },
   {
@@ -156,8 +156,8 @@
    "old_note": "프로그램 개발자 등에게 준 비용을 빼는지",
    "court_conclusion": "deny",
    "conclusion": {
-    "src": "s16",
-    "quote": "총 본사 수익금에서 공소외 2의 몫을 제외한 나머지 금액이라 할 것이다"
+    "src": "s17",
+    "quote": "피고인에게 그 전액이 실질적으로 귀속되었다고 볼 수 없는"
    },
    "findings": [
     {
@@ -183,7 +183,7 @@
    "status": "proved",
    "proof": "intro c\nhave h := c.2.2.2.2.1\ncases hs : w.side with\n| none => simp [Attributed, hf.f1, hs] at h\n| some s => cases s <;> simp [Attributed, TakerKeeps, hf.f1, hf.f2, hs] at h",
    "model": "basis := .poca\nflow := some .toAccomplice",
-   "note": "World의 몫은 공소외 2에게 분배된 본사 수익이다. 질문은 개발자에게 준 \"비용\"이라고 했으나 판결은 비용이 아니라 공범의 분배 몫으로 보아 뺐다. 이 법원은 분배 비율의 정확성은 환송 후 심리하라고 했으므로 비율과 금액은 옮기지 않는다.",
+   "note": "World의 몫은 공소외 2에게 분배된 본사 수익이다. 질문은 개발자에게 준 \"비용\"이라고 했으나 판결은 비용이 아니라 공범의 분배 몫으로 보아 뺐다. 이 법원은 분배 비율의 정확성은 환송 후 심리하라고 했으므로 비율과 금액은 옮기지 않는다. 실제 판단은 원심의 산정 기준이 잘못되었다는 것 하나이고(파기환송), 두 쟁점은 거기서 빠져야 할 몫을 나눈 것이다.",
    "same_case_doctrine": []
   }
  ]

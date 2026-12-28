@@ -230,7 +230,7 @@
    "status": "proved",
    "model": "basis := .drug67\ntotal := some 4000000\nordered := some 861500",
    "goal": "¬ AmountRight w",
-   "proof": "rintro ⟨a, ho, t, ht, hd⟩\nrw [hf.f3] at ho\nrw [hf.f2] at ht\ncases ho\ncases ht\nsimp [hf.f1] at hd",
+   "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3]",
    "note": "이 몫은 매매를 알선한 필로폰(400만 원 상당)이다. 861,500원은 원심이 피고인에게 명한 추징 전액이므로 이 몫에 대한 금액은 그보다 많을 수 없다. 원심의 금액이 틀렸다고 보면서도 피고인만 상고해 불이익하게 바꿀 수 없다는 이유로 상고를 기각했다. 불이익변경금지는 규칙이 다루지 않는다.",
    "same_case_doctrine": [
     "punitive_drug"

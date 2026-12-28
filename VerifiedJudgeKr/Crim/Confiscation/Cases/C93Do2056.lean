@@ -37,7 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.ordered = some 7000000
 
 theorem holding (w : World) (hf : Findings w) : ¬ AmountRight w := by
-  simp [AmountRight, DueAmount, hf.f1, hf.f2, hf.f3, hf.f4]
+  apply not_right_of_mismatch
+  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 

@@ -193,7 +193,7 @@
    "status": "unproved",
    "model": "basis := .drug67\nlink := some .drugProceeds\ncrimeFact := some .convicted",
    "unproved_kind": "no_facts",
-   "unproved_reason": "이 몫은 필로폰 매도의 대가로 받은 매매대금이다. 추징 요건 가운데 그 매매대금을 몰수할 수 없는 상태(state), 취급 범위(handled), 가액을 특정할 수 있다는 것(quantifiable), 이미 가액을 추징한 마약류를 다시 취급한 몫이 아니라는 것(sameItemAgain)을 말하는 구절이 없다. 마약류 가액과 수익금을 각기 추징해도 이중처분이 아니라는 법리(s19)는 규칙에 따로 적혀 있지 않고, 수익금이 독립한 대상이라는 점만 ObjectOk에 들어 있다.",
+   "unproved_reason": "수익금이 현존하는지(state)와 금액의 특정(quantifiable)을 말하는 구절이 모자란다. 다툼은 마약류의 가액과 수익금을 함께 추징할 수 있는지이고, 이 판결의 법리는 rules.json의 drug_and_proceeds에 있다. 부분 증명은 수익금이 대상이고 유죄 범죄사실에 관한 것이라는 데까지다.",
    "partial": {
     "goal": "ObjectOk w ∧ NexusOk w",
     "proof": "refine ⟨?_, ?_⟩\n· simp [ObjectOk, hf.f1, hf.f2]\n· simp [NexusOk, hf.f3]"
@@ -231,7 +231,7 @@
    "status": "proved",
    "model": "basis := .drug67\nstate := some .destroyedByAuthority",
    "goal": "¬ Collectible w",
-   "proof": "apply not_collectible_of_state\nsimp [CannotConfiscate, hf.f2]",
+   "proof": "apply not_collectible_of_state\nsimp [CannotConfiscate, hf.f1, hf.f2]",
    "note": "이 몫은 압수·감정 후 폐기된 필로폰 0.49g이다. 나머지 필로폰 가액과 매매대금의 추징은 유지되었다.",
    "same_case_doctrine": [
     "drug_destroyed"

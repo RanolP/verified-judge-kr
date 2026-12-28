@@ -35,10 +35,8 @@ structure Findings (w : World) : Prop where
   f4 : w.total = some 2000000
 
 theorem holding (w : World) (hf : Findings w) : ¬ AmountRight w := by
-  rintro ⟨a, ho, t, ht, hd⟩
-  simp only [hf.f3, Option.some.injEq] at ho
-  subst ho
-  simp [hf.f1, hf.f2] at hd
+  apply not_right_of_mismatch
+  simp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 

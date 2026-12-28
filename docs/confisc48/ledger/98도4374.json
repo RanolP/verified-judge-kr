@@ -105,7 +105,7 @@
    "court_conclusion": "amount_wrong",
    "conclusion": {
     "src": "s14",
-    "quote": "이와 같은 위법은 판결에 영향을 미쳤음이 명백하므로"
+    "quote": "추징에 관한 법리를 오해한 위법이 있다"
    },
    "findings": [
     {
@@ -140,7 +140,7 @@
     "share_only"
    ],
    "status": "proved",
-   "proof": "rintro ⟨a, ho, t, ht, hd⟩\nsimp only [hf.f3, Option.some.injEq] at ho\nsubst ho\nsimp [hf.f1, hf.f2] at hd",
+   "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "basis := .attorney116\nsplit := some (.known 4236000)\nordered := some 10590000\ntotal := some 10590000",
    "note": "원심이 유지한 추징액을 `ordered`로 두었다. 이 법원은 파기하고 직접 4,236,000원을 추징했다.",
    "same_case_doctrine": [

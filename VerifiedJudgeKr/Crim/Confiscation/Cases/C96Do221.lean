@@ -22,33 +22,24 @@ namespace I1
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s25] 원문: "특정되지 않아 이를 몰수할 수 없었으므로 그 가액을 추징할 수 없는 것임에도"
 
-이 판결이 스스로 세운 법리로 증명함: offered_specified
+**미증명** (no_facts): 약속한 승용차대금이 특정되지 않았다는 것(s25)은 원심이 간과했다고 이 법원이 처음 한 판단이고 결론의 유일한 이유라, 전제로 받으면 순환이다. 인정사실은 "승용차대금 명목으로 금 14,000,000원을 약속"(s21)뿐이고 거기서 불특정을 끌어내는 규칙은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "위 형법 조항에 의하여 위 피고인으로부터 위 각 금품의 가액을" -/
   f1 : w.basis = .bribe134
   /-- [s21] 원문: "승용차대금 명목으로 금 14,000,000원을 뇌물로 제공하기로 약속하였고" -/
   f2 : w.link = some .bribeOffered
-  /-- [s25] 원문: "뇌물로 약속된 위 승용차대금 명목의 금품은 특정되지 않아" -/
-  f3 : w.specified = some false
-
-theorem holding (w : World) (hf : Findings w) : ¬ Confiscable w ∧ ¬ Collectible w := by
-  have h : ¬ ObjectOk w := by simp [ObjectOk, hf.f1, hf.f2, hf.f3]
-  exact ⟨not_confiscable_of_object w h, not_collectible_of_object w h⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := .bribe134
-    link := some .bribeOffered
-    specified := some false }
+    link := some .bribeOffered }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

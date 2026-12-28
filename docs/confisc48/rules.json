@@ -45,15 +45,14 @@
   "deny": "이 피고인에게 이 몫의 몰수·추징을 할 수 없다",
   "mandatory": "몰수·추징이 필요적이다",
   "discretionary": "몰수·추징이 임의적이다(법원의 재량)",
-  "amount_right": "명한 추징액이 옳다",
+  "amount_right": "명한 추징이 옳다(요건과 금액)",
   "amount_wrong": "명한 추징액이 틀렸다",
   "time_right": "가액 산정의 시점이 옳다",
   "time_wrong": "가액 산정의 시점이 틀렸다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "crimeDate",
-  "passed"
+  "crimeDate"
  ],
  "evaluative": [
   "contributed",
@@ -63,6 +62,11 @@
   "third67",
   "returnedStill",
   "proceedsWhole",
+  "inappropriate",
+  "standaloneFits",
+  "section4Proviso",
+  "salePriceFits",
+  "nothingPassed",
   "heavyApplies",
   "disproportionate"
  ],
@@ -90,7 +94,9 @@
   "TakerKeeps",
   "Attributed",
   "Collectible",
+  "Net",
   "DueAmount",
+  "AmountMatches",
   "AmountRight",
   "TimeRight",
   "SuspensionOk"
@@ -158,6 +164,12 @@
     "2009도11732"
    ]
   },
+  "adjunct_not_found": {
+   "text": "법원이 범죄사실에서 인정하지 않은 사실에 관해서는 몰수·추징할 수 없다",
+   "sources": [
+    "2016도16170"
+   ]
+  },
   "suspend_with_main": {
    "text": "주형의 선고를 유예하지 않으면서 몰수·추징만 유예할 수 없다",
    "sources": [
@@ -165,7 +177,7 @@
    ]
   },
   "special_law": {
-   "text": "특별법이 몰수·추징의 성격·범위를 달리 정하면 형법 제48조를 적용하지 않는다. 특별법의 요건이 구비되지 않고 형법 제48조의 요건이 있으면 형법으로 할 수 있다",
+   "text": "특별법이 몰수·추징의 성격·범위를 달리 정하면 그 규정이 적용되는 한도에서 형법 제48조를 적용하지 않는다. 특별법의 요건이 구비되지 않고 형법 제48조의 요건이 있으면 형법으로 할 수 있다",
    "sources": [
     "2018도8194"
    ]
@@ -201,14 +213,26 @@
     "83도2783"
    ]
   },
+  "attorney_returned": {
+   "text": "(구 변호사법) 받은 금품을 의뢰인에게 돌려주었어도 추징을 면하지 못한다",
+   "sources": [
+    "87도1051"
+   ]
+  },
+  "thing_specified": {
+   "text": "형법 제48조의 물건이 특정되지 않으면 몰수도 추징도 할 수 없다",
+   "sources": [
+    "2025도4876"
+   ]
+  },
   "cost_included": {
-   "text": "취득하는 과정에서 쓴 비용은 추징액에서 빼지 않는다",
+   "text": "(뇌물) 뇌물을 받는 데 지출한 부수적 비용은 몰수·추징에서 빼지 않는다",
    "sources": [
     "99도1638"
    ]
   },
   "spent_own": {
-   "text": "받은 취지에 따른 것이 아니라 독자적인 판단으로 쓴 금액도 추징한다",
+   "text": "받은 취지에 따른 것이 아니라 독자적인 판단으로 쓴 금액도 추징한다(특정범죄가중법 제13조 사건이라 다른 조항에는 유추다)",
    "sources": [
     "99도963"
    ]
@@ -273,11 +297,12 @@
   "value_near_ruling": {
    "text": "재판 선고일에 가까운 날의 가격(환율)으로 산정해도 위법하지 않다",
    "sources": [
+    "91도352",
     "2020도2883"
    ]
   },
   "never_received": {
-   "text": "피고인을 거치지 않고 제3자에게 직접 건네진 금품은 피고인으로부터 추징할 수 없다",
+   "text": "(구 변호사법) 피고인을 거치지 않고 제3자에게 직접 건네진 금품은, 피고인이 그 제3자로부터 건네받아 보유한 때를 빼고는 피고인으로부터 추징할 수 없다",
    "sources": [
     "98도4313"
    ]

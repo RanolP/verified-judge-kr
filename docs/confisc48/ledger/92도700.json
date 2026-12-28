@@ -240,24 +240,22 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s26",
-     "quote": "공소가 제기된 바 없는 위 1983. 1. 30.자 바이올린 밀반입의 사실",
-     "prop": "w.crimeFact = some .uncharged",
-     "note": "공소사실은 1987. 3. 25.자 밀반입이었고(s20) 추징의 원인은 1983. 1. 30.자 밀반입이다. 공소가 없는 사실로 추징할 수 있는가라는 쟁점의 결론은 규칙이 낸다."
+     "src": "s20",
+     "quote": "이 점에 대하여는 무죄를 선고하면서도(이 부분에 대하여는 검사가 상고를 제기하지 아니하여 이미 확정되었다) 피고인이 위 바이올린을 1983. 1. 30. 밀반입한 것은 인정된다 하여 유죄판결이 선고된 밀반입된 다른 악기 등",
+     "prop": "w.crimeFact = some .notInFindings",
+     "note": "추징의 원인으로 삼은 1983. 1. 30.자 밀반입은 유죄판결이 선고된 범죄사실(다른 악기 등)에 들어 있지 않다. 공소의 효력이 미치지 않는다는 평가(s26)는 받지 않았다."
     }
    ],
    "assessments": [],
    "status": "proved",
    "doctrines_used": [
-    "adjunct_uncharged"
+    "adjunct_not_found"
    ],
    "goal": "¬ Collectible w",
    "proof": "apply not_collectible_of_nexus\nsimp [NexusOk, hf.f1]",
-   "model": "crimeFact := some .uncharged",
-   "note": "이 몫은 1983. 1. 30.자로 인정된 바이올린의 시가 상당액이다. 근거 조항은 판결문에 없다. 관세법의 추징이라면 Basis에 없지만 정리는 근거 조항을 가리지 않는다. 법원은 공소시효 완성도 별도 이유로 들었다(s27-s29).",
-   "same_case_doctrine": [
-    "adjunct_uncharged"
-   ]
+   "model": "crimeFact := some .notInFindings",
+   "note": "이 몫은 1983. 1. 30.자로 인정된 바이올린의 시가 상당액이다. 근거 조항은 판결문에 없다. 관세법의 추징이라면 Basis에 없지만 정리는 근거 조항을 가리지 않는다. 법원은 공소시효 완성도 별도 이유로 들었다(s27-s29). 법원이 든 이유는 불고불리와 공소시효다. 기대는 법리의 출처(2016도16170)는 이 판결보다 뒤다.",
+   "same_case_doctrine": []
   }
  ]
 }

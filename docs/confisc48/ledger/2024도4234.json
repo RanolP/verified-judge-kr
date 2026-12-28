@@ -137,31 +137,16 @@
      "quote": "피고인이 이 사건 각 범행으로 취득한 게임 아이템",
      "prop": "w.link = some .acquired",
      "note": "몫은 게임 아이템이다. 판매 수익금은 다른 몫이다."
-    },
-    {
-     "name": "f4",
-     "src": "s13",
-     "quote": "(정보통신망침해등)죄 및 업무방해죄에 의하여 생긴 재산",
-     "prop": "w.sourceCrime = some .other",
-     "note": "같은 재산이 특정경제범죄법 위반(사기)죄의 피해자로부터 취득한 재산이기도 하다(s13). World의 sourceCrime은 값을 하나만 가져 법원이 범죄수익의 원인으로 든 죄를 적었다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "organization_not_barred"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "정보통신망침해등죄와 업무방해죄가 중대범죄에 드는 근거(별표, 또는 법정형과 행위일)를 말하는 구절이 없고, 몰수할 수 없는 때와 금액 특정의 구절도 없다. 범죄피해재산이라는 이유로 막히지 않는다는 부분만 증명한다.",
-   "partial": {
-    "goal": "NexusOk w ∧ ¬ VictimBar w",
-    "proof": "exact ⟨Or.inl hf.f2, by simp [VictimBar, hf.f4]⟩"
-   },
-   "model": "basis := .poca\ncrimeFact := some .convicted\nlink := some .acquired\nsourceCrime := some .other",
-   "note": "재산에 관한 죄와 별개의 죄로도 생긴 재산이면 막히지 않는다는 법리를 범죄단체가 아닌 죄에 적용한 판결이다. rules.json의 organization_not_barred는 범죄단체만 적는다.",
-   "same_case_doctrine": [
-    "organization_not_barred"
-   ]
+   "unproved_reason": "정보통신망침해등죄와 업무방해죄가 중대범죄에 드는 근거(별표, 또는 법정형과 행위일)를 말하는 구절이 없고, 몰수할 수 없는 때와 금액 특정의 구절도 없다.",
+   "model": "basis := .poca\ncrimeFact := some .convicted\nlink := some .acquired",
+   "note": "재산에 관한 죄와 별개의 죄로도 생긴 재산이면 막히지 않는다는 법리를 범죄단체가 아닌 죄에 적용한 판결이다. rules.json의 organization_not_barred는 범죄단체만 적는다. 별개의 죄로 생긴 재산이라는 것은 다툰 점이라 sourceCrime을 받지 않았다. 결론은 추징의 대상이 될 수 있다는 것까지다(파기환송).",
+   "same_case_doctrine": []
   }
  ]
 }

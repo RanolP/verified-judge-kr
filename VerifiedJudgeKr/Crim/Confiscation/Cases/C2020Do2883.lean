@@ -21,31 +21,25 @@ namespace I1
 
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s10] 원문: "수뢰자인 피고인 1로부터 라우싱의 대금 상당액을 추징할 수는 없다고 판단하였고"
+
+**미증명** (no_facts): 원심은 "실질적인 사용 및 처분 권한을 반환"했다고만 했고(s10), 받은 말(라우싱)을 그대로 보관하다가 돌려주었다(.returnedSame)는 말은 없다. 특별검사가 이 부분의 사실인정과 추징의 상대방을 함께 다투었으므로(s11) 권한의 반환을 물건 자체의 반환으로 옮기면 다툰 평가를 전제로 받는 것이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "형법 제134조" -/
   f1 : w.basis = .bribe134
   /-- [s10] 원문: "수뢰자인 피고인 1" -/
   f2 : w.side = some .taker
-  /-- [s10] 원문: "피고인 1이 증뢰자인 공소외 1 등에게 라우싱에 대한 실질적인 사용 및 처분 권한을 반환하여" -/
-  f3 : w.flow = some .returnedSame
-
-theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
-  simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := .bribe134
-    side := some .taker
-    flow := some .returnedSame }
+    side := some .taker }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

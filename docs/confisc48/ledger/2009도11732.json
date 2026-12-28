@@ -308,22 +308,20 @@
      "name": "f2",
      "src": "s28",
      "quote": "피고인이 위 소송대리의 대가로 금품 등을 받은 사실은 적시되어 있지 않다",
-     "prop": "w.crimeFact = some .uncharged",
-     "note": "유죄로 인정된 범죄사실은 금품을 받기로 약속하고 소송을 대리했다는 것이고(s25~s28), 받은 사실은 거기에 없다. 법원은 s17의 \"공소가 제기되지 아니한 별개의 범죄사실\" 법리를 바로 이 사실에 적용했다."
+     "prop": "w.crimeFact = some .notInFindings",
+     "note": "s28은 유죄로 인정한 범죄사실에 금품 수령이 적혀 있지 않다는 것이다. 공소가 제기되었는지는 말하지 않는다."
     }
    ],
    "assessments": [],
    "goal": "¬ Confiscable w ∧ ¬ Collectible w",
    "doctrines_used": [
-    "adjunct_uncharged"
+    "adjunct_not_found"
    ],
    "status": "proved",
    "proof": "have h : ¬ NexusOk w := by simp [NexusOk, hf.f2]\nexact ⟨not_confiscable_of_nexus w h, not_collectible_of_nexus w h⟩",
-   "model": "basis := .attorney116\ncrimeFact := some .uncharged",
-   "note": "World의 몫은 원심이 추징한 615만 원이다. s28의 글자는 범죄사실에 적시되어 있지 않다는 것이고, 공소장의 기재를 직접 인용한 구절은 없다.",
-   "same_case_doctrine": [
-    "adjunct_uncharged"
-   ]
+   "model": "basis := .attorney116\ncrimeFact := some .notInFindings",
+   "note": "World의 몫은 원심이 추징한 615만 원이다. 법원은 공소제기되지 않은 사실이라는 이유(s17)를 들었으나 이 사건에 관한 사실 구절은 범죄사실에 없다는 것뿐이라 그것만 썼다. 기대는 법리의 출처(2016도16170)는 이 판결보다 뒤다.",
+   "same_case_doctrine": []
   }
  ]
 }
