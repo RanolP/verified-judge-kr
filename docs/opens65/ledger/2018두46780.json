@@ -319,13 +319,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "소외 3은 국방부장관의 유족연금 지급결정을 거쳐 1992. 10.경부터 2016. 6.경까지 매월 유족연금을 지급받았다",
-     "prop": "w.right = some .basic",
-     "note": "지급결정이 있었다는 사실에서 구체적 수급권으로 적었다. 소외 3과 소외 4가 수급권을 잃어(s13) 원고와 소외 2에게 이전된 권리이고, 이전된 것도 `basic`에 든다는 것은 규칙의 정의다."
-    },
-    {
      "name": "f2",
      "src": "s14",
      "quote": "2016. 7.경 피고에게 유족연금수급권 이전 청구를 하였다",
@@ -333,16 +326,13 @@
      "note": "\"7.경\"을 그 달 안으로 적었다."
     }
    ],
-   "goal": "¬ Expired w",
-   "doctrines_used": [
-    "basic_right_no_prescription"
-   ],
-   "status": "proved",
-   "proof": "exact not_expired_basic w hf.f1",
-   "model": "right := some .basic\nacts := some [.claim 20160715]",
-   "same_case_doctrine": [
-    "basic_right_no_prescription"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "acts := some [.claim 20160715]",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 이전받은 유족연금수급권이 추상적 청구권으로 돌아가지 않고 구체적 수급권(기본권)으로 남아 독립해 시효에 걸리지 않는지가 다툰 점이다(s16, s28, s51). 규칙의 `basic`을 고르면 `AccruedOn`이 정의로 거짓이 되어 다른 사실 없이 결론이 나온다. 이전된 권리를 `basic`으로 적는 것은 그 점에 대한 법원의 판단(s49-s51)을 사실로 받는 것이어서 전제로 쓰지 않았다. 지급결정을 받은 사람은 소외 3이고(s12) 원고와 소외 2가 아니다.",
+   "note": "97누6032-1·2004두14748-1과 같은 꼴(분류값 하나로 정의를 펼침)로 보아 내렸다. 청구한 날(f2)은 예전 증명에 쓰이지 않았다."
   },
   {
    "id": "2018두46780-2",

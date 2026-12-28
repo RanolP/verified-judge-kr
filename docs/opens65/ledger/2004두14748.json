@@ -541,17 +541,13 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "cadet"
-   ],
+   "doctrines_used": [],
    "model": "service := some .cadet",
-   "note": "명예퇴직수당 사건이지만 근속연수를 공무원연금법상 재직기간으로 계산하므로 쟁점은 교육기간의 산입 여부다. 이 판결이 세운 법리로 증명된다. 공제 규정이 모법이나 헌법에 어긋나는지(s12, s14, s15)는 규칙이 다루지 않는다.",
-   "goal": "¬ Counted w",
-   "status": "proved",
-   "proof": "simp [Counted, hf.f1]",
-   "same_case_doctrine": [
-    "cadet"
-   ]
+   "note": "명예퇴직수당 사건이지만 근속연수를 공무원연금법상 재직기간으로 계산하므로 쟁점은 교육기간의 산입 여부다.",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 무관후보생 교육기간을 빼는 구 군인연금법 시행규칙 제10조 제3호가 모법과 헌법 제37조 제2항에 어긋나 무효인지(s12), 그 기간을 넣지 않은 것이 헌법 제39조 제2항·제11조 제1항에 어긋나는지(s14, s15)다. 규칙에는 그 법리가 없다. `cadet`이라는 분류값 하나로 `¬ Counted w`가 나오는 것은 정의를 펼친 것뿐이고, 그 정의는 다툼에 답한 이 판결의 해석(s10)을 그대로 적은 것이어서 증명으로 세지 않는다."
   }
  ],
  "lower_sources": [

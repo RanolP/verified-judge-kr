@@ -22,29 +22,21 @@ namespace I1
 법원의 결론: 급여를 받을 권리가 시효로 소멸했다고 할 수 없다
 [s51] 원문: "구체적 유족연금수급권 자체가 독립하여 시효로 소멸하는 것은 아니다"
 
-이 판결이 스스로 세운 법리로 증명함: basic_right_no_prescription
+**미증명** (other): 순환: 이전받은 유족연금수급권이 추상적 청구권으로 돌아가지 않고 구체적 수급권(기본권)으로 남아 독립해 시효에 걸리지 않는지가 다툰 점이다(s16, s28, s51). 규칙의 `basic`을 고르면 `AccruedOn`이 정의로 거짓이 되어 다른 사실 없이 결론이 나온다. 이전된 권리를 `basic`으로 적는 것은 그 점에 대한 법원의 판단(s49-s51)을 사실로 받는 것이어서 전제로 쓰지 않았다. 지급결정을 받은 사람은 소외 3이고(s12) 원고와 소외 2가 아니다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "소외 3은 국방부장관의 유족연금 지급결정을 거쳐 1992. 10.경부터 2016. 6.경까지 매월 유족연금을 지급받았다" -/
-  f1 : w.right = some .basic
   /-- [s14] 원문: "2016. 7.경 피고에게 유족연금수급권 이전 청구를 하였다" -/
   f2 : ∃ d, w.acts = some [.claim d] ∧ 20160701 ≤ d ∧ d ≤ 20160731
-
-theorem holding (w : World) (hf : Findings w) : ¬ Expired w := by
-  exact not_expired_basic w hf.f1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    right := some .basic
     acts := some [.claim 20160715] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
