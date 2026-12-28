@@ -37,7 +37,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f2
-  refine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
+  refine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
   intro x hx e he
   simp at hx
   subst hx

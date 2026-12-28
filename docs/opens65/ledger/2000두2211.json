@@ -131,7 +131,7 @@
    ],
    "status": "proved",
    "goal": "¬ Counted w",
-   "proof": "obtain ⟨r, hr, hle⟩ := hf.f4\nsimp only [Counted, hf.f1]\nrintro ⟨⟨_, _, a, ha, h⟩, _⟩\nrw [hf.f2] at ha\ncases ha\nsimp [hr] at h\nexact absurd (Nat.le_trans h.1 hle) (by decide)",
+   "proof": "obtain ⟨r, hr, hle⟩ := hf.f4\nsimp only [Counted, hf.f1]\nrintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩\n· rw [hf.f2] at ha\n  cases ha\n  simp [hr] at h\n  exact absurd (Nat.le_trans h.1 hle) (by decide)\n· rw [hf.f2] at ha\n  cases ha\n  exact absurd h (by decide)",
    "model": "service := some .prior\nappliedOn := some 19981121\ninOffice19951231 := some true\nrehiredOn := some 19900101",
    "note": "다툰 점은 기한을 알지 못한 사람에게도 기한이 적용되는지였고, 그 답은 이 판결이 세운 법리다.",
    "same_case_doctrine": [

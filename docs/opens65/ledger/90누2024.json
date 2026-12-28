@@ -131,7 +131,7 @@
     "nullity_suit"
    ],
    "status": "proved",
-   "proof": "refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩\nsimp [Act.exerciseDate, Late, fiveYearsAfter]",
+   "proof": "refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩\nsimp [Act.exerciseDate, Late, fiveYearsAfter]",
    "model": "exit := some (.actual 19831115)\nacts := some [.expulsionNullitySuit 19870325, .claim 19890522]\nright := some (.abstract .onExit)",
    "note": "다툰 점은 파면처분무효확인의 소가 시효를 중단시키는지이고, 이 판결이 세운 법리로 증명했다.",
    "same_case_doctrine": [

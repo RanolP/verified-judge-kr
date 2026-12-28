@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2000두2211-1 — 보정용
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s11] 원문: "재직기간 합산처리를 거부한 이 사건 처분을 적법하다고 본 원심의 판단은 정당하고"
 
 이 판결이 스스로 세운 법리로 증명함: deadline_unknown_irrelevant
@@ -39,11 +39,14 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   obtain ⟨r, hr, hle⟩ := hf.f4
   simp only [Counted, hf.f1]
-  rintro ⟨⟨_, _, a, ha, h⟩, _⟩
-  rw [hf.f2] at ha
-  cases ha
-  simp [hr] at h
-  exact absurd (Nat.le_trans h.1 hle) (by decide)
+  rintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩
+  · rw [hf.f2] at ha
+    cases ha
+    simp [hr] at h
+    exact absurd (Nat.le_trans h.1 hle) (by decide)
+  · rw [hf.f2] at ha
+    cases ha
+    exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 

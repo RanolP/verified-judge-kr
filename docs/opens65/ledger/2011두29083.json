@@ -566,7 +566,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 재량의 폭이 커서 상관의 명령에 따르다가 한 과실로 볼 수 없다는 평가가 바로 다툰 점이고, 규칙에는 이를 사실(s17-s20)에서 끌어내는 길이 없다. 그 평가를 뺀 나머지 요건이 모두 갖추어졌다는 것만 부분증명했다.",
+   "unproved_reason": "순환: 재량의 폭이 커서 상관의 명령에 따르다가 한 과실로 볼 수 없다는 평가가 바로 다툰 점이고, 규칙에는 이를 사실(s17-s20)에서 끌어내는 길이 없다.",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ⟨_, rfl, ?_⟩⟩ <;> simp [model, World.base]\nexact ⟨_, _, ⟨rfl, rfl⟩, by decide, by decide⟩",
    "model": "scheme := some .civil\nreason := some .sentence\nhiredOn := some 19710815\nexit := some (.byLaw 20061026)\nfinalOn := some 20061026\npenalty := some .imprisonment\ncrimes := some [⟨.dated 20051003 20051003, .negligentOnDuty, false⟩]",
    "same_case_doctrine": []

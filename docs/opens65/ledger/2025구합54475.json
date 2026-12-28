@@ -325,8 +325,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s16",
-     "quote": "2028년 7월부터 지급 개시되는 퇴직연금액은 월 1,963,150원이다",
+     "src": "s34",
+     "quote": "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다",
      "prop": "w.right = some (.abstract .pension)",
      "note": "지급 개시 시기가 따로 있는 퇴직연금이고, 지급결정은 없었다(s15)."
     },
@@ -354,7 +354,8 @@
    "model": "right := some (.abstract .pension)\npensionStartsOn := some 20280715\nacts := some [.claim 20240502]",
    "same_case_doctrine": [
     "accrual_pension_start"
-   ]
+   ],
+   "note": "급여가 개시연령이 있는 퇴직연금이라는 것까지가 사실이고, 그 급여사유가 지급개시 때 생긴다는 것은 이 판결의 법리다."
   },
   {
    "id": "2025구합54475-2",

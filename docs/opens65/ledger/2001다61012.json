@@ -116,7 +116,7 @@
    "goal": "¬ Counted w",
    "proof": "simp only [Counted, hf.f1]\nexact fun h => h.1 (Or.inr (Or.inl hf.f2))",
    "model": "service := some .own\nafterForfeiture := some true",
-   "note": "당연퇴직 뒤의 사실상 근무기간만 증명했다. 당연퇴직 전 기간은 원심이 피고의 합산 결정에 따른 신청을 하지 않았다는 다른 이유(s10)로 배척했고 여기에 들어 있지 않다.",
+   "note": "당연퇴직 뒤의 사실상 근무기간만 증명했다. 당연퇴직 전 기간은 원심이 피고의 합산 결정에 따른 신청을 하지 않았다는 다른 이유(s10)로 배척했고 여기에 들어 있지 않다. 특례법·신의칙 주장에 대한 배척(s10)은 들어 있지 않다.",
    "same_case_doctrine": [
     "no_status"
    ]

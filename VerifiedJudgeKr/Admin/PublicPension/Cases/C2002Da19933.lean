@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.leftBySentence = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Ground w .old := by
-  simp [Ground, SentenceGround, RoleOk, hf.f1, hf.f2, hf.f3, hf.f4, hf.f7]
+  simp [Ground, SentenceGround, RoleOk, Governs, hf.f1, hf.f2, hf.f3, hf.f4, hf.f7]
 
 #assert_no_extra_axioms holding
 

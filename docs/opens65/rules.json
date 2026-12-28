@@ -59,8 +59,8 @@
   "not_withheld": "급여 전액을 지급하지 않는 사유에 해당하지 않는다",
   "barred": "급여를 받을 권리가 시효로 소멸했다",
   "not_barred": "급여를 받을 권리가 시효로 소멸했다고 할 수 없다",
-  "counted": "재직기간에 합산·산입된다",
-  "not_counted": "재직기간에 합산·산입되지 않는다",
+  "counted": "문제된 기간 전부가 재직기간에 합산·산입된다",
+  "not_counted": "문제된 기간 전부를 재직기간에 합산·산입할 수는 없다",
   "repay": "합산반납금(이자)을 낼 의무가 있다",
   "no_repay": "합산반납금(이자)을 낼 의무가 없다",
   "undetermined": "결론을 내지 않았다"
@@ -75,10 +75,10 @@
   "stabilityPrevails",
   "abuse",
   "militaryReduction",
-  "removalClauseInForce",
   "oldTextSurvives",
   "deadlineMet",
-  "otherSocialService"
+  "otherSocialService",
+  "lateApplicant"
  ],
  "rule_predicates": [
   "InService",
@@ -121,13 +121,15 @@
   "SocialServiceCounted",
   "Counted",
   "VoidDismissal",
-  "RepaymentDuty"
+  "RepaymentDuty",
+  "DisciplineReached"
  ],
  "doctrines": {
   "service_related_or_not": {
    "text": "재직 중의 사유는 재직 중에 생긴 사유를 말하고 직무와 관련이 있는지는 묻지 않는다",
    "sources": [
-    "95누14046"
+    "95누14046",
+    "94구20503"
    ]
   },
   "annulled_removal_period": {
@@ -239,13 +241,13 @@
    ]
   },
   "basic_right_no_prescription": {
-   "text": "구체적 유족연금수급권은 독립해 시효에 걸리지 않고 월별 수급권만 연금지급일부터 5년의 시효에 걸린다",
+   "text": "구체적 유족연금수급권은 독립해 시효에 걸리지 않고 월별 수급권만 연금지급일부터 5년의 시효에 걸린다. 다른 유족에게 이전된 경우도 같다",
    "sources": [
     "2018두46780"
    ]
   },
   "no_status": {
-   "text": "당연퇴직 뒤의 사실상 근무기간, 신분을 잃고 다시 임용될 때까지의 기간, 공무원 신분이 아닌 기간은 재직기간이 아니다",
+   "text": "당연퇴직 뒤의 사실상 근무기간, 신분을 잃고 다시 임용될 때까지의 기간, 공무원 신분이 아닌 기간은 재직기간이 아니다. 뒤에 면소로 간주되어도 당연퇴직의 효력은 그대로다",
    "sources": [
     "95누6496",
     "2001두205",
@@ -258,7 +260,8 @@
    "text": "재직기간 합산신청은 재직 중인 공무원만 할 수 있다",
    "sources": [
     "2014두43264",
-    "2015두35789"
+    "2015두35789",
+    "89구8837"
    ]
   },
   "deadline_unknown_irrelevant": {
@@ -320,6 +323,24 @@
    "text": "군인연금법 제2조는 병에게 복무기간 계산 규정을 적용하지 않으므로 병의 전투종사기간을 3배로 계산해 더한 부분은 재직기간에 들어가지 않는다",
    "sources": [
     "97누6032"
+   ]
+  },
+  "private_money": {
+   "text": "금품 수수는 직무와 직접 관련되거나 공무원의 지위를 이용해 청렴의무를 저버린 경우를 말하고 사적 관계의 수수는 들지 않는다",
+   "sources": [
+    "2011두28981"
+   ]
+  },
+  "old_text_until_2008": {
+   "text": "헌법불합치로 정한 시한(2008. 12. 31.)까지는 시한이 지날 때 법원에 계속 중이던 사건에도 구법 조항을 그대로 적용한다",
+   "sources": [
+    "2013두6435"
+   ]
+  },
+  "refund_after_final": {
+   "text": "퇴직급여를 지급한 뒤에 금고 이상의 형이 확정되어도 감액사유가 되고 초과 지급분을 환수한다. 지급 전에 수사나 재판이 시작되었을 것을 요구하지 않는다",
+   "sources": [
+    "94구20503"
    ]
   }
  },

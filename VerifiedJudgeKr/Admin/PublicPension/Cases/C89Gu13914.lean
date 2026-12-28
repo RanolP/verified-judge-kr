@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 89구13914-1 — 검증용(사후 검증)
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s36] 원문: "원고가 지원에 의하지 아니하고 임용된 하사관으로 복무하였음을 전제로 한 원고의 이 사건 청구는 이유없으므로"
 
 **미증명** (no_facts): 원고가 재직 중에 합산신청을 하지 않았다는 사실을 법원이 인정한 구절이 없다. 그 내용은 피고의 처분사유로만 나온다(s9). neverApplied나 inOfficeAtApplication을 전제로 둘 수 없어 결론 전체는 끌어내지 못한다.
@@ -35,14 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.periodTo = some 19690215
   /-- [s8] 원문: "1989.4.11. 의원면직되면서" -/
   f4 : w.exit = some (.actual 19890411)
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Counted w → w.neverApplied = some false ∧ w.inOfficeAtApplication = some true := by
-  intro h
-  simp only [Counted, hf.f1] at h
-  exact ⟨h.1.1, h.1.2.1⟩
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

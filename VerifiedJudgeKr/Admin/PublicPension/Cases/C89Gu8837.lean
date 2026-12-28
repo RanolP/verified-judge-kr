@@ -19,8 +19,10 @@ namespace I1
 /-!
 ## 쟁점 89구8837-1 — 검증용(사후 검증)
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s25] 원문: "원고가 정년퇴직하여 신청당시 공무원의 지위에 있지 아니함에도 불구하고 이 사건 재직기간의 합산 및 소급재직기간통산신청을 하였음을 이유로 그 각 신청을 반려(거부)한 피고의 처분은 적법하다"
+
+이 판결이 스스로 세운 법리로 증명함: apply_in_office
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -37,7 +39,11 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   intro h
   simp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h
-  cases h.1.2.1
+  rcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩
+  · cases h
+  · rw [hf.f4] at ha
+    cases ha
+    exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 

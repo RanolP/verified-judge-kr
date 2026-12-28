@@ -120,11 +120,12 @@
     "accrual_disability"
    ],
    "status": "proved",
-   "proof": "obtain ⟨a, haa, h1, h2⟩ := hf.f2\nrefine ⟨a, by simp [AccruedOn, hf.f1, haa], _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_le_of_lt (Nat.add_le_add_right h2 50000) (by decide)",
+   "proof": "obtain ⟨a, haa, h1, h2⟩ := hf.f2\nrefine ⟨a, by simp [AccruedOn, hf.f1, haa], _, hf.f3, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_le_of_lt (Nat.add_le_add_right h2 50000) (by decide)",
    "model": "right := some (.abstract .disability)\ndisabledOn := some 19851114\nacts := some [.claim 19911002]",
    "same_case_doctrine": [
     "accrual_disability"
-   ]
+   ],
+   "note": "장해연금 청구로 보아야 한다거나 매달 생긴다는 주장(s10)에 대한 판단은 들어 있지 않다."
   }
  ]
 }

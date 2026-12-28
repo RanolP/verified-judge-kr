@@ -418,5 +418,19 @@
   "set": "validation",
   "old_expect": "no_repay",
   "old_note": "위헌 규정에 의한 면직"
+ },
+ {
+  "id": "2011두28981-1",
+  "case": "2011두28981",
+  "set": "validation",
+  "old_expect": "no_ground",
+  "old_note": "차용금 명목 편취로 해임"
+ },
+ {
+  "id": "2013두6435-1",
+  "case": "2013두6435",
+  "set": "validation",
+  "old_expect": "reduce",
+  "old_note": "헌법불합치 시한이 지날 때 계속 중이던 사건"
  }
 ]

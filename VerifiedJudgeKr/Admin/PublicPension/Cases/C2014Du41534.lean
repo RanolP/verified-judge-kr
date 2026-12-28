@@ -21,8 +21,8 @@ namespace I1
 /-!
 ## 쟁점 2014두41534-1 — 보정용
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
-[s9] 원문: "특별한 사정이 없는 한 상이연금을 받는 퇴직군인은 이에 포함되지 아니한다고 봄이 타당하다"
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
+[s17] 원문: "상이연금 수급자인 원고에 대하여도 공무원연금법 제23조 제2항이 적용된다고 보아 이를 전제로 이 사건 처분이 위법하다고 판단하였으니, 이러한 원심의 판단에는 공무원연금법 제23조 제2항의 적용범위에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
 
 이 판결이 스스로 세운 법리로 증명함: injury_pensioner
 -/
@@ -41,7 +41,9 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   intro h
   simp only [Counted, hf.f1, PriorCounted, hf.f2] at h
-  rcases h.2 with h | h <;> cases h
+  obtain ⟨_, b, hb, hn⟩ := h
+  cases hb
+  exact hn rfl
 
 #assert_no_extra_axioms holding
 

@@ -117,7 +117,7 @@
     {
      "name": "f4",
      "src": "s10",
-     "quote": "소외인과 동행하여 다녀오면서 이를 출장으로 처리하여 출장비 176,000원을 수령하고",
+     "quote": "출장비 176,000원 등을 유용하였다",
      "prop": "∃ ms, w.misconducts = some ms ∧ .publicFunds ∈ ms",
      "note": "원심도 \"출장비 176,000원 등을 유용하였다\"고 보았고 유용인지는 다투지 않았다. 학교 전화 사용까지 유용인지는 분명하지 않아 목록 전부를 적지 않았다."
     }
@@ -127,7 +127,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 출장비 유용이 해임의 주된 사유가 아니고 그것만으로 해임할 정도도 아니라는 점이 바로 다툰 평가여서, 이를 전제로 받아야만 결론이 나온다. 공금 외의 징계사유가 있으므로 그 둘 가운데 하나가 있어야 감액사유가 된다는 것만 부분증명했다.",
+   "unproved_reason": "순환: 출장비 유용이 해임의 주된 사유가 아니고 그것만으로 해임할 정도도 아니라는 점이 바로 다툰 평가여서, 이를 전제로 받아야만 결론이 나온다.",
    "model": "reason := some .removal\nremovedOn := some 20090101\nmisconducts := some [.other, .publicFunds]",
    "same_case_doctrine": [
     "mixed_removal_grounds"

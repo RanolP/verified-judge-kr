@@ -523,6 +523,17 @@
       "note": "원심이 제1심 이유를 그대로 인용했다(a11). 원고들이 퇴직한 뒤 신청했다는 사실은 다투지 않았고, 퇴직자도 신청할 수 있는지만 다투었다. 대법원도 퇴직 후의 신청임을 전제로 판단했다(s18)."
      },
      "note": "신청일과 퇴직일은 별지에 있고 별지는 생략되어 날짜로 옮기지 못했다."
+    },
+    {
+     "name": "f3",
+     "src": "b45",
+     "quote": "나머지 원고들은 2010. 12. 31.까지 재직기간 합산신청을 하지 아니하였으므로",
+     "prop": "∀ a, w.appliedOn = some a → 20101231 < a",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 제1심 이유를 그대로 인용했고(a11) 상고심에서 다투어지지 않았다."
+     },
+     "note": "퇴직자에게 2010년까지 신청을 허용한 부칙의 예외에 들지 않는다는 근거 사실이다."
     }
    ],
    "assessments": [],
@@ -530,13 +541,14 @@
     "apply_in_office"
    ],
    "model": "service := some .prior\ninOfficeAtApplication := some false",
-   "note": "취소청구가 본안에서 기각된 나머지 원고들에 관한 결론이다. 원고 3, 원고 11의 취소청구는 제1심에서 각하되었고 이에 대한 상고이유 기재가 없었다. 이 판결이 세운 법리로 증명된다.",
+   "note": "취소청구가 본안에서 기각된 나머지 원고들에 관한 결론이다. 원고 3, 원고 11의 취소청구는 제1심에서 각하되었고 이에 대한 상고이유 기재가 없었다. 이 판결이 세운 법리로 증명된다. 재직기간 정정 취지의 신청이라도 같다는 판단(s18)과 신의칙·평등 판단(s20)은 규칙에 없다.",
    "goal": "¬ Counted w",
    "status": "proved",
-   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h\ncases h.1.2.1",
+   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h\nrcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, _, h⟩\n· cases h\n· exact absurd (Nat.lt_of_lt_of_le (hf.f3 a ha) h) (Nat.lt_irrefl _)",
    "same_case_doctrine": [
     "apply_in_office"
-   ]
+   ],
+   "consistent_proof": "refine ⟨rfl, rfl, ?_⟩\nintro a h\nsimp [model, World.base] at h"
   }
  ],
  "lower_sources": [

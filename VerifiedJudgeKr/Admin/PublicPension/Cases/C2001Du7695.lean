@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2001두7695-1 — 보정용
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s18] 원문: "원고의 재직기간 합산신청은 그 신청기간을 도과한 것으로서 받아들일 수 없고"
 -/
 
@@ -34,10 +34,13 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   simp only [Counted, hf.f1]
-  rintro ⟨⟨_, _, a, ha, h⟩, _⟩
-  rw [hf.f2] at ha
-  cases ha
-  simp [hf.f3] at h
+  rintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩
+  · rw [hf.f2] at ha
+    cases ha
+    simp [hf.f3] at h
+  · rw [hf.f2] at ha
+    cases ha
+    exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -60,7 +63,7 @@ namespace I2
 /-!
 ## 쟁점 2001두7695-2 — 보정용
 
-법원의 결론: 재직기간에 합산·산입되지 않는다
+법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s24] 원문: "그 기간이 도과된 이후에 사병복무기간만을 따로 떼어내어 재직기간 합산신청을 할 수는 없다고 판단하였는바, 이러한 원심의 판단은 위에서 설시한 법리에 따른 것으로 옳고"
 
 이 판결이 스스로 세운 법리로 증명함: conscript_in_prior
@@ -79,10 +82,13 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   simp only [Counted, ConscriptCounted, hf.f1, hf.f4, if_true]
-  rintro ⟨⟨_, _, a, ha, h⟩, _⟩
-  rw [hf.f2] at ha
-  cases ha
-  simp [hf.f3] at h
+  rintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩
+  · rw [hf.f2] at ha
+    cases ha
+    simp [hf.f3] at h
+  · rw [hf.f2] at ha
+    cases ha
+    exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 

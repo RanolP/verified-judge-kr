@@ -326,7 +326,7 @@
     }
    ],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 해임사유인 업무상 배임이 공금의 유용에 해당하는지가 이 사건의 쟁점이고(s11), 규칙은 이를 평가 술어 breachIsMisuse로만 받는다. 법원의 그 평가(s49, s50)를 전제로 받으면 결론을 가정하는 셈이다. 신축공사비를 허위로 늘려 사적인 보수공사비를 지급하게 한 사실(s24, s26, s49)은 있으나 이를 옮길 원자 어휘가 없다.",
    "model": "scheme := some .civil\nreason := some .removal\nremovedOn := some 20160427\nmisconducts := some [.breach]",
    "same_case_doctrine": []

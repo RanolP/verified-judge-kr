@@ -113,7 +113,8 @@
    "model": "service := some .own\nafterForfeiture := some true",
    "same_case_doctrine": [
     "no_status"
-   ]
+   ],
+   "note": "면소 간주가 당연퇴직의 효력에 영향이 없다는 것이 다툰 점이고 s7의 법리다. 규칙은 이를 따로 묻지 않고 `no_status`에 담았다."
   }
  ]
 }

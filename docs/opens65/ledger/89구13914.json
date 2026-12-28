@@ -268,10 +268,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "원고가 재직 중에 합산신청을 하지 않았다는 사실을 법원이 인정한 구절이 없다. 그 내용은 피고의 처분사유로만 나온다(s9). neverApplied나 inOfficeAtApplication을 전제로 둘 수 없어 결론 전체는 끌어내지 못한다.",
-   "partial": {
-    "goal": "Counted w → w.neverApplied = some false ∧ w.inOfficeAtApplication = some true",
-    "proof": "intro h\nsimp only [Counted, hf.f1] at h\nexact ⟨h.1.1, h.1.2.1⟩"
-   },
    "same_case_doctrine": []
   }
  ]

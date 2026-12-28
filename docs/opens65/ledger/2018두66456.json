@@ -209,7 +209,7 @@
    ],
    "goal": "Expired w",
    "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nrefine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nrefine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
    "model": "exit := some (.actual 19920930)\nacts := some [.claim 20150615]\nright := some (.abstract .onExit)",
    "note": "시효기간 경과는 원심의 판단이고 대법원은 이를 전제로 권리남용만 판단했다(s19, s24).",
    "same_case_doctrine": []

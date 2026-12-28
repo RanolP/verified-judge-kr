@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Expired w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f3
-  refine ⟨19760708, by simp [AccruedOn, hf.f1, hf.f2], _, hd, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
+  refine ⟨19760708, by simp [AccruedOn, hf.f1, hf.f2], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
   intro x hx e he
   simp at hx
   subst hx

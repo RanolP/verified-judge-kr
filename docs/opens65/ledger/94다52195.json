@@ -210,16 +210,16 @@
      "name": "f4",
      "src": "s22",
      "quote": "면직 당시 수령한 퇴직급여액",
-     "prop": "w.priorBenefit = some .paid"
+     "prop": "w.priorBenefit = some .paidLump"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "unproved_reason": "순환: 위헌결정 뒤에 제소한 일반사건이라 규칙은 소급효가 제한되지 않는다는 판단(¬ stabilityPrevails)을 요구한다. 판결은 위헌결정의 효력이 이 사건에도 미친다고만 했고, 공단의 상고이유 제2점의 내용이 적혀 있지 않아 다투지 않은 점이라고 확인할 수 없다. 제한이 없다는 조건 아래의 결론만 부분 증명했다.",
+   "unproved_reason": "순환: 위헌결정 뒤에 제소한 일반사건이라 규칙은 소급효가 제한되지 않는다는 판단(¬ stabilityPrevails)을 요구한다. 판결은 위헌결정의 효력이 이 사건에도 미친다고만 했고, 공단의 상고이유 제2점의 내용이 적혀 있지 않아 다투지 않은 점이라고 확인할 수 없다.",
    "note": "이자 반납을 다툰 원고 15 등과 피고 공단 사이의 쟁점이다. 대한민국에 대한 임금·손해배상의 시효는 이 쟁점이 아니다.",
    "status": "unproved",
    "unproved_kind": "other",
-   "model": "dismissedUnderVoidLaw := some true\nsuitStage := some .later\nmerged := some true\npriorBenefit := some .paid",
+   "model": "dismissedUnderVoidLaw := some true\nsuitStage := some .later\nmerged := some true\npriorBenefit := some .paidLump",
    "same_case_doctrine": []
   }
  ]

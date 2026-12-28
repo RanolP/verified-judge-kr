@@ -188,9 +188,9 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "¬ Counted w",
-   "proof": "simp only [Counted, hf.f1]\nrintro ⟨⟨_, _, a, ha, h⟩, _⟩\nrw [hf.f2] at ha\ncases ha\nsimp [hf.f3] at h",
+   "proof": "simp only [Counted, hf.f1]\nrintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩\n· rw [hf.f2] at ha\n  cases ha\n  simp [hf.f3] at h\n· rw [hf.f2] at ha\n  cases ha\n  exact absurd h (by decide)",
    "model": "service := some .prior\nappliedOn := some 20000314\nrehiredOn := some 19880701",
-   "note": "s20이 원심의 사실인정과 판단을 수긍했다.",
+   "note": "s20이 원심의 사실인정과 판단을 수긍했다. 다툰 점은 1999. 11. 30. 통지로 재임용일이나 기산점이 달라지는지였고 법원은 이를 배척했다(s16-s18). 이 증명은 인정된 재임용일로 기한만 계산한다.",
    "same_case_doctrine": []
   },
   {
@@ -238,7 +238,7 @@
    ],
    "status": "proved",
    "goal": "¬ Counted w",
-   "proof": "simp only [Counted, ConscriptCounted, hf.f1, hf.f4, if_true]\nrintro ⟨⟨_, _, a, ha, h⟩, _⟩\nrw [hf.f2] at ha\ncases ha\nsimp [hf.f3] at h",
+   "proof": "simp only [Counted, ConscriptCounted, hf.f1, hf.f4, if_true]\nrintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩\n· rw [hf.f2] at ha\n  cases ha\n  simp [hf.f3] at h\n· rw [hf.f2] at ha\n  cases ha\n  exact absurd h (by decide)",
    "model": "service := some .conscript\nappliedOn := some 20000314\nrehiredOn := some 19880701\nconscriptInPrior := some true",
    "same_case_doctrine": [
     "conscript_in_prior"

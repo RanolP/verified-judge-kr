@@ -129,7 +129,7 @@
     "accrual_survivor"
    ],
    "status": "proved",
-   "proof": "have hd := hf.f3\nrefine ⟨19900407, by simp [AccruedOn, hf.f1, hf.f2], _, hd, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nsimp [Late, fiveYearsAfter]",
+   "proof": "have hd := hf.f3\nrefine ⟨19900407, by simp [AccruedOn, hf.f1, hf.f2], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nsimp [Late, fiveYearsAfter]",
    "model": "right := some (.abstract .survivor)\ndiedOn := some 19900407\nacts := some [.claim 20060519]",
    "same_case_doctrine": [
     "accrual_survivor"

@@ -179,7 +179,7 @@
     "school_clerk"
    ],
    "status": "proved",
-   "proof": "simp [Ground, SentenceGround, RoleOk, hf.f1, hf.f2, hf.f3, hf.f4, hf.f7]",
+   "proof": "simp [Ground, SentenceGround, RoleOk, Governs, hf.f1, hf.f2, hf.f3, hf.f4, hf.f7]",
    "model": "scheme := some .school\nschoolRole := some .clerk\npart := some .whole\nreason := some .sentence\npenalty := some .imprisonment\nfinal := some true\nleftBySentence := some false",
    "same_case_doctrine": [
     "school_clerk"

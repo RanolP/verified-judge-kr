@@ -441,7 +441,8 @@
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ⟨20031001, 20040630, by simp [model, World.base]⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
    "unproved_reason": "규칙은 2008. 12.까지의 급여분에 구법을 계속 적용하고 직무와 관련 없는 범죄도 재직 중의 사유로 보므로, 인정사실에서 감액할 수 있다는 반대 결론이 나온다. 법원은 개선입법 없이 시한이 지나 2009. 1. 1. 효력을 잃은 효과가 계속 중인 이 사건에도 미친다고 보고, 직무·신분과 관련된 범죄로 축소해석하기도 했다.",
    "model": "scheme := some .civil\nhiredOn := some 19820301\nexit := some (.byLaw 20071229)\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20071229\ncrimes := some [⟨.dated 20031001 20040630, .intent, false⟩]\npay := some .lump\npart := some .whole\ndueFrom := some 200802\ndueTo := some (.until_ 200802)\nsuitStage := some .pending",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "대법원 2013두6435는 시한이 지날 때 계속 중이던 사건에도 구법을 적용한다고 하여 규칙과 같다. 그 판결이 이 사건의 상고심인지는 확인하지 못했다."
   }
  ]
 }

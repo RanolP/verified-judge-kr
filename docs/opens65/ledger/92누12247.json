@@ -115,16 +115,16 @@
      "name": "f4",
      "src": "s7",
      "quote": "퇴직급여를 수령하였으나",
-     "prop": "w.priorBenefit = some .paid"
+     "prop": "w.priorBenefit = some .paidLump"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "unproved_reason": "순환: 위헌결정 뒤에 제소한 일반사건이라 규칙은 소급효가 제한되지 않는다는 판단(¬ stabilityPrevails)을 요구한다. 그러나 이 판결은 일반사건에도 미친다고만 했고, 미치는지가 바로 다툰 점이어서 그 평가를 전제로 받을 수 없다. 제한이 없다는 조건 아래의 결론만 부분 증명했다.",
+   "unproved_reason": "순환: 위헌결정 뒤에 제소한 일반사건이라 규칙은 소급효가 제한되지 않는다는 판단(¬ stabilityPrevails)을 요구한다. 그러나 이 판결은 일반사건에도 미친다고만 했고, 미치는지가 바로 다툰 점이어서 그 평가를 전제로 받을 수 없다.",
    "note": "파기환송이지만 제23조 제2항·제24조가 적용되지 않는다는 결론은 냈다.",
    "status": "unproved",
    "unproved_kind": "other",
-   "model": "dismissedUnderVoidLaw := some true\nsuitStage := some .later\nmerged := some true\npriorBenefit := some .paid",
+   "model": "dismissedUnderVoidLaw := some true\nsuitStage := some .later\nmerged := some true\npriorBenefit := some .paidLump",
    "same_case_doctrine": []
   }
  ]

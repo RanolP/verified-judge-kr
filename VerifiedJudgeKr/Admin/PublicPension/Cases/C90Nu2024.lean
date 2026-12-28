@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.right = some (.abstract .onExit)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
-  refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩
+  refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩
   simp [Act.exerciseDate, Late, fiveYearsAfter]
 
 #assert_no_extra_axioms holding

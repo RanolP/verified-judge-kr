@@ -203,8 +203,10 @@
    "note": "옮긴 것은 제23조 제2항의 합산 부분이다. 부칙 제7조 제2항의 소급통산(1948. 8. 15.~1959. 12. 31.) 부분은 어휘에 없어 옮기지 못했으나 법원은 같은 이유로 판단했다.",
    "goal": "¬ Counted w",
    "status": "proved",
-   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h\ncases h.1.2.1",
-   "same_case_doctrine": []
+   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h\nrcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩\n· cases h\n· rw [hf.f4] at ha\n  cases ha\n  exact absurd h (by decide)",
+   "same_case_doctrine": [
+    "apply_in_office"
+   ]
   }
  ]
 }

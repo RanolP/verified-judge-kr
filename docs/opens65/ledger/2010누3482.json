@@ -320,7 +320,7 @@
     "accrual_survivor"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nrefine ⟨19760708, by simp [AccruedOn, hf.f1, hf.f2], _, hd, ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nrefine ⟨19760708, by simp [AccruedOn, hf.f1, hf.f2], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
    "model": "right := some (.abstract .survivor)\ndiedOn := some 19760708\nacts := some [.claim 20090215]",
    "note": "시효의 완성(s45)만 증명했다. 권리남용이 아니라는 판단(s49)은 다툰 점에 대한 평가여서 이 증명에 들어 있지 않다.",
    "same_case_doctrine": []

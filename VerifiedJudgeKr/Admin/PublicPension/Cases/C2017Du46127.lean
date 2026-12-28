@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 급여 감액사유에 해당한다
 [s23] 원문: "이 사건 조항의 ‘금품 수수로 인하여 징계 해임된 경우’에 해당한다"
 
-**미증명** (no_facts): 규칙은 해임일이 제3호 시행(2005. 5. 31. 신설) 뒤일 것을 요구하는데 판결문에 해임일이 없다. 다툰 점(승진 청탁으로 준 금품도 제3호의 수수인지)을 포함해, 해임일이 2006. 1. 1. 이후이면 감액사유라는 것까지 부분증명했다.
+**미증명** (no_facts): 해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없다. 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -35,10 +35,10 @@ structure Findings (w : World) : Prop where
   f3 : w.misconducts = some [.gave .dutyOrPost]
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.removedOn = some d → 20060101 ≤ d) → Ground w .amended := by
+theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended := by
   intro h
   obtain ⟨d, hd⟩ := hf.f2
-  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl (h d hd)⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
+  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, h d hd⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
 
 #assert_no_extra_axioms partial_holding
 

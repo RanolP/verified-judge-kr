@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "2028년 7월부터 지급 개시되는 퇴직연금액은 월 1,963,150원이다" -/
+  /-- [s34] 원문: "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다" -/
   f1 : w.right = some (.abstract .pension)
   /-- [s34] 원문: "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다" -/
   f2 : w.pensionStartsOn = some 20280715
