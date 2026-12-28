@@ -140,7 +140,7 @@ structure World where
   /-- 처분의 효력정지(집행정지·가처분) 신청이 받아들여졌는지. -/
   stayGranted : Option Bool
   illness : Option Illness
-  /-- 연기신청이 받아들여지지 않았다는 통지를 받았다. 판결문 전체에 그런 표기가 없으면 `none`(`whole_text_fields`)이다. -/
+  /-- 연기신청이 받아들여지지 않았다는 통지를 받았는지. 판결문이 말하지 않으면 `none`이고, 받지 않았다는 뜻이 아니다. -/
   postponeDenied : Option Bool
   /-- 그 입영·소집에 관하여 기일까지 질병을 당국에 신고하거나 연기원을 냈다. -/
   illnessReported : Option Bool
@@ -183,8 +183,10 @@ structure World where
   tolled : Option Bool
   /-- 같은 종류의 이탈에 관한 앞선 유죄판결의 선고일(사실심). -/
   priorRuledOn : Option Date
-  /-- 그 판결의 확정일. 판결문 전체에 앞선 확정판결의 표기가 없으면 `none`(`whole_text_fields`)이고 없는 것으로 본다. -/
+  /-- 그 판결의 확정일. 판결문이 말하지 않으면 `none`이고, 확정판결이 없다는 뜻이 아니다. -/
   priorFinalOn : Option Date
+  /-- 같은 종류의 이탈에 관한 앞선 확정판결이 있는지. 없다고 법원이 인정했을 때만 `some false`다. -/
+  priorFinalExists : Option Bool
   /-- 다툰 날에, 소속기관장의 명령으로 실시된 교육에 참석했거나 근무시간의 일부라도 근무했다. -/
   servedPartOfDay : Option Bool
   /-- 방위소집된 사람의 이탈이 시작된 날. 그 뒤 복귀하지 않은 하나의 이탈일 때만 적는다. -/
@@ -408,13 +410,17 @@ def totalDays (l : List (Date × Date × Nat)) : Nat := l.foldl (fun n p => n + 
 
 /-- 통산 8일 이상 이탈했다.
 [법리] 계속되었든 띄엄띄엄이든 전체가 하나의 죄다(2005도7032). 중간에 같은 종류의 확정판결이 있으면 그 전후로 나뉜다(2010도9317).
-빼는 것은 앞선 판결의 사실심 선고일까지 끝난 구간뿐이다. 선고와 확정 사이의 이탈이나 확정일에 걸친 이탈이 있으면 정하지 않는다. -/
+빼는 것은 앞선 판결의 사실심 선고일까지 끝난 구간뿐이다. 선고와 확정 사이의 이탈이나 확정일에 걸친 이탈이 있으면 정하지 않는다.
+앞선 확정판결이 있는지를 판결문이 말하지 않으면 8일 이상이라도 정하지 않는다. 합계가 8일이 안 되면 확정판결이 있든 없든 8일이 아니다. -/
 def EightDays (w : World) : Prop :=
   match w.absences with
   | none => w.undeterminedAbsence
   | some l =>
     match w.priorFinalOn with
-    | none => 8 ≤ totalDays l
+    | none =>
+      if totalDays l < 8 then False
+      else if w.priorFinalExists = some false then True
+      else w.undeterminedAbsence
     | some f =>
       if l.all (fun p => decide (f < p.1) ||
           (match w.priorRuledOn with | some r => decide (p.2.1 ≤ r) && decide (r ≤ f) | none => false)) then
@@ -618,6 +624,7 @@ def World.base : World where
   tolled := none
   priorRuledOn := none
   priorFinalOn := none
+  priorFinalExists := none
   servedPartOfDay := none
   guardAbsentFrom := none
   guardAbsentEnded := none
@@ -700,8 +707,13 @@ theorem conscience_free (p : Prop) :
 
 /-- 7일은 이탈죄가 아니고 8일은 요건을 채운다. 확정판결이 사이에 있으면 뒤의 것만 센다. -/
 example : ¬ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200114, 2)] }
-    ∧ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200115, 3)] }
+    ∧ EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200115, 3)], priorFinalExists := some false }
     ∧ ¬ EightDays { World.base with absences := some [(20200106, 20200108, 5), (20200113, 20200115, 3)], priorRuledOn := some 20200108, priorFinalOn := some 20200110 } := by
+  simp [EightDays, World.base, totalDays]
+
+/-- 앞선 확정판결이 있는지 판결문이 말하지 않으면 8일을 채웠다고 하지 않는다(세 번째 검토의 반례: 침묵을 "없음"으로 읽던 규칙). -/
+theorem prior_silent_free (p : Prop) :
+    (EightDays { World.base with absences := some [(20200106, 20200110, 5), (20200113, 20200115, 3)], undeterminedAbsence := p } ↔ p) := by
   simp [EightDays, World.base, totalDays]
 
 /-- 확정일에 걸친 긴 이탈은 정하지 않고, 앞선 판결의 효력이 미치지도 않는다(독립 검토의 반례). -/

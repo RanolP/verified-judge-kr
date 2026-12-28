@@ -125,25 +125,15 @@
      "src": "s11",
      "quote": "병사담당면직원의 위와 같은 말을 믿고 원을 낸것만으로 당국의 연기처분을 아니받은 채",
      "prop": "w.toldPostponed = some true"
-    },
-    {
-     "name": "f4",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.postponeDenied = none"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "mistake"
-   ],
-   "model": "postponeGround := some true\npostponeFiled := some true\ntoldPostponed := some true\npostponeDenied := none",
-   "status": "proved",
-   "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_mistake w ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
-   "same_case_doctrine": [
-    "mistake"
-   ]
+   "doctrines_used": [],
+   "model": "postponeGround := some true\npostponeFiled := some true\ntoldPostponed := some true",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법정 연기사유, 연기원 제출, 담당 직원의 말을 믿은 사정은 인정되어 있으나, 연기가 거절되었다는 통지를 받지 않았다는 인정이 판결문에 없다. 판결문은 \"당국의 연기처분을 아니받은 채\"라고만 말하고, 이는 거절 통지가 없었다는 말이 아니다."
   }
  ]
 }

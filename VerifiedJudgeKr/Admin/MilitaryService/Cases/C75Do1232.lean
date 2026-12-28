@@ -21,31 +21,25 @@ namespace I1
 
 법원의 결론: (그 부분) 죄가 성립하지 않거나 처벌할 수 없다
 [s9] 원문: "그 사실에 기초한 법률판단은 정당한 것으로 보여진다"
+
+**미증명** (no_facts): 안정과 가료를 요하는 상태와 입영연기원 제출은 인정되어 있으나, 연기원이 거절되었다는 통지를 받지 않았다는 인정이 판결문에 없다. 판결문이 말하지 않는 것을 거절이 없었다는 사실로 읽지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "폐결핵으로 인하여 전신쇠약, 해소, 객담등 증세로 (3개월간의)안정과 가료를 요하는 상태에 있어" -/
   f1 : w.illness = some .needsRest
   /-- [s8] 원문: "같은해 11.29 당국에 입영연기원을 제출했었다는 사실" -/
   f2 : w.illnessReported = some true
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.postponeDenied = none
-
-theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     illness := some .needsRest
-    illnessReported := some true
-    postponeDenied := none }
+    illnessReported := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -44,10 +44,7 @@
   "unlawful": "처분이 위법하다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": [
-  "priorFinalOn",
-  "postponeDenied"
- ],
+ "whole_text_fields": [],
  "evaluative": [
   "undeterminedReceipt",
   "undeterminedMissed",

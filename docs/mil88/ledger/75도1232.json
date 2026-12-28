@@ -94,23 +94,15 @@
      "src": "s8",
      "quote": "같은해 11.29 당국에 입영연기원을 제출했었다는 사실",
      "prop": "w.illnessReported = some true"
-    },
-    {
-     "name": "f3",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.postponeDenied = none"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "illness"
-   ],
-   "model": "illness := some .needsRest\nillnessReported := some true\npostponeDenied := none",
-   "status": "proved",
-   "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "model": "illness := some .needsRest\nillnessReported := some true",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "안정과 가료를 요하는 상태와 입영연기원 제출은 인정되어 있으나, 연기원이 거절되었다는 통지를 받지 않았다는 인정이 판결문에 없다. 판결문이 말하지 않는 것을 거절이 없었다는 사실로 읽지 않는다."
   }
  ]
 }

@@ -127,28 +127,18 @@
     },
     {
      "name": "f3",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.postponeDenied = none"
-    },
-    {
-     "name": "f4",
      "src": "s10",
      "quote": "1968.3.16 경 그해 5.19에 제33사단에서 실시하는 근무소집의 영장을 수령하였다는 사실",
      "prop": "w.noticeOn = some 19680316"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "illness_report"
-   ],
-   "model": "illness := some .certified\nillnessReported := some true\npostponeDenied := none\nnoticeOn := some 19680316",
-   "status": "proved",
-   "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inr ⟨hf.f1, 19680316, hf.f4, by decide⟩, hf.f2, hf.f3⟩)",
-   "same_case_doctrine": [
-    "illness_report"
-   ]
+   "doctrines_used": [],
+   "model": "illness := some .certified\nillnessReported := some true\nnoticeOn := some 19680316",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "진단서를 붙인 응소불능 신고는 인정되어 있으나, 그 신고가 거절되었다는 통지를 받지 않았다는 인정이 판결문에 없다. 판결문이 말하지 않는 것을 거절이 없었다는 사실로 읽지 않는다."
   }
  ]
 }

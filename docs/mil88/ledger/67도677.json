@@ -129,25 +129,15 @@
      "src": "s10",
      "quote": "1966.1.5 진단서를 첨부하여 입영불능신고서를 포천군 이동면에 제출하였던 사실이 인정된다",
      "prop": "w.illnessReported = some true"
-    },
-    {
-     "name": "f3",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.postponeDenied = none"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "illness"
-   ],
-   "model": "illness := some .needsRest\nillnessReported := some true\npostponeDenied := none",
-   "status": "proved",
-   "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_cause w (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩)",
-   "same_case_doctrine": [
-    "illness"
-   ]
+   "doctrines_used": [],
+   "model": "illness := some .needsRest\nillnessReported := some true",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "안정가료를 요하는 상태와 입영불능신고는 인정되어 있으나, 연기신청이 거절되었다는 통지를 받지 않았다는 인정이 판결문에 없다. 판결문은 \"미리 병무당국으로 부터 입영연기 결정을 받지 아니하였다\"고만 말한다. 판결문이 말하지 않는 것을 거절이 없었다는 사실로 읽지 않는다."
   }
  ]
 }
