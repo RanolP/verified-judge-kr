@@ -206,6 +206,8 @@ structure World where
   auctionFiled : Option Bool
   paid : Option Paid
   paidBy : Option Payer
+  /-- (평가) 말소를 구하는 후순위 저당권자나 그 밖의 채권자가 스스로 전액을 갚은 것이 저당권 소멸의 사유가 된다. -/
+  otherPayerDischarges : Prop
   /-- 제3취득자가 피담보채무를 인수했는지. -/
   debtAssumed : Option Bool
   /-- 채무액이 채권최고액을 넘는지(금액이 없을 때). -/
@@ -379,11 +381,18 @@ def PaidMax (w : World) : Prop :=
   w.paid = some .maxOnly ∨
     ∃ p m c, w.paid = some (.amount p) ∧ w.maxAmount = some m ∧ CostIs w c ∧ m + c ≤ p
 
+/-- 스스로 갚고 말소를 구할 수 있는 사람인가. 후순위 저당권자는 확정된 채무를 다 갚아도 제364조로 소멸을 청구하지 못하고([법리],
+2005다17341), 제469조의 변제로서 어떤 효력이 있는지는 그 판결이 정하지 않았다. 그래서 후순위 저당권자와 그 밖의 채권자는
+`otherPayerDischarges`로 열어 둔다. 누가 구하는지 모르면 서지 않는다. -/
+def PayerMayClaim (w : World) : Prop :=
+  ∃ p, w.party = some p ∧ (p = .junior ∨ p = .creditor → w.otherPayerDischarges)
+
 /-- 변제로 저당권의 소멸(말소)을 구할 수 있다. 근저당권이면 피담보채권이 확정되어야 한다.
 다른 물상보증인의 부담으로 갚았으면 저당권은 변제자대위로 그에게 옮겨 가 말소되지 않는다([법리]). 그에게 구상권이 없으면 그렇지 않다.
 최고액만 갚아도 되는 것은 물상보증인·제3취득자가 스스로 갚은 때다. 채무자의 일부 변제는 나머지 채무를 최고액까지 그대로 남긴다. -/
 def Discharged (w : World) : Prop :=
-  (w.kind = some .ordinary ∨ Fixed w) ∧ (∃ q, w.paidBy = some q ∧ (q = .otherSurety → w.noRecourse)) ∧
+  (w.kind = some .ordinary ∨ Fixed w) ∧
+    (∃ q, w.paidBy = some q ∧ (q = .otherSurety → w.noRecourse) ∧ (q = .claimant → PayerMayClaim w)) ∧
     (PaidWhole w ∨ (w.kind = some .keun ∧ w.paidBy = some .claimant ∧ LimitedToMax w ∧ PaidMax w))
 
 /-- 제364조로 소멸을 청구할 수 있는 지위: 압류 뒤에 소유권 등을 얻은 사람도 들고, 후순위 저당권자는 들지 않는다([법리]). -/
@@ -617,6 +626,7 @@ def World.base : World where
   auctionFiled := none
   paid := none
   paidBy := none
+  otherPayerDischarges := False
   debtAssumed := none
   overMax := none
   rivals := none
@@ -694,7 +704,7 @@ theorem not_discharged_of_maxOnly {w : World} (hl : ¬ LimitedToMax w) (hs : w.p
 /-- 구상권이 있는 다른 물상보증인의 부담으로 갚았으면 말소를 구하지 못한다. -/
 theorem not_discharged_of_otherSurety {w : World} (h : w.paidBy = some .otherSurety) :
     ¬ w.noRecourse → ¬ Discharged w := by
-  rintro hn ⟨_, ⟨q, hq, hne⟩, _⟩
+  rintro hn ⟨_, ⟨q, hq, hne, _⟩, _⟩
   rw [h] at hq; cases hq; exact hn (hne rfl)
 
 /-- 채무자 소유가 먼저 팔리고 나머지가 물상보증인 소유이면 후순위자는 대위하지 못한다. -/
@@ -784,7 +794,8 @@ private def pay (p : Party) : World :=
     kind := some .keun, party := some p, happened := fun c => if c = .termEnd then some true else none,
     maxAmount := some 100, debt := some 130, auctionFiled := some false, paid := some (.amount 100), paidBy := some .claimant }
 example : Discharged (pay .surety) :=
-  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩, Or.inr ⟨rfl, rfl, Or.inl rfl,
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by simp, fun _ => ⟨.surety, rfl, by simp⟩⟩,
+    Or.inr ⟨rfl, rfl, Or.inl rfl,
     Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
 example : ¬ Discharged (pay .debtorSettlor) :=
   not_discharged_of_short (p := 100) (d := 130) (by simp [LimitedToMax, pay]) rfl rfl (by decide)
@@ -792,7 +803,7 @@ example : ¬ Discharged (pay .debtorSettlor) :=
 /-- 채무 130, 최고액 100인데 100만 갚은 제3취득자: 피담보채무를 인수하지 않았으면 말소를 구할 수 있고, 인수했거나 인수했는지 모르면
 구한다고 하지 않는다. 고치기 전에는 인수한 때에도 `Discharged`가 서면서 `AcquirerStanding`은 서지 않았다. -/
 example : Discharged { pay .acquirer with debtAssumed := some false } :=
-  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩,
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by simp, fun _ => ⟨.acquirer, rfl, by simp⟩⟩,
     Or.inr ⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩, Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
 example : ¬ Discharged { pay .acquirer with debtAssumed := some true } ∧
     ¬ AcquirerStanding { pay .acquirer with debtAssumed := some true } :=
@@ -800,6 +811,24 @@ example : ¬ Discharged { pay .acquirer with debtAssumed := some true } ∧
     by simp [AcquirerStanding]⟩
 example : ¬ Discharged (pay .acquirer) :=
   not_discharged_of_short (p := 100) (d := 130) (by simp [LimitedToMax, pay, World.base]) rfl rfl (by decide)
+
+/-- 전액을 스스로 갚은 후순위 저당권자나 그 밖의 채권자가 말소를 구할 수 있는지는 정하지 않는다. 고치기 전에는 `Discharged`가 섰다. -/
+private def payWhole (p : Party) : World := { pay p with paid := some .whole }
+example : ¬ Discharged (payWhole .junior) ∧ ¬ Discharged (payWhole .creditor) := by
+  constructor <;> rintro ⟨_, ⟨q, hq, _, h⟩, _⟩ <;>
+    (simp [payWhole, pay] at hq; subst hq; obtain ⟨p, hp, ho⟩ := h rfl; simp [payWhole, pay] at hp; subst hp
+     simp [payWhole, pay, World.base] at ho)
+/-- 막은 것이 아니라 열어 둔 것이다: 그 변제가 소멸의 사유가 된다는 평가가 있으면 선다. -/
+example : Discharged { payWhole .junior with otherPayerDischarges := True } :=
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [payWhole, pay])⟩),
+    ⟨.claimant, rfl, by simp, fun _ => ⟨.junior, rfl, fun _ => trivial⟩⟩, Or.inl (Or.inl rfl)⟩
+/-- 채무자 겸 설정자가 전액을 스스로 갚았으면 말소를 구할 수 있다. 말소를 구하는 사람이 누구인지 모르면 서지 않는다. -/
+example : Discharged (payWhole .debtorSettlor) :=
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [payWhole, pay])⟩),
+    ⟨.claimant, rfl, by simp, fun _ => ⟨.debtorSettlor, rfl, by simp⟩⟩, Or.inl (Or.inl rfl)⟩
+example : ¬ Discharged { payWhole .junior with party := none } := by
+  rintro ⟨_, ⟨q, hq, _, h⟩, _⟩
+  simp [payWhole, pay] at hq; subst hq; obtain ⟨p, hp, _⟩ := h rfl; simp at hp
 
 /-- 비례 분담의 계산: 대가 300·100, 채권 200이면 150·50이다. 채권이 대가의 합을 넘으면 대가 전부다. -/
 example : proRataShare 200 300 100 = 150 ∧ proRataShare 200 100 300 = 50 := by decide

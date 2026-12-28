@@ -200,7 +200,8 @@
   "otherSaleReduces",
   "overShare",
   "noRecourse",
-  "otherFundCovered"
+  "otherFundCovered",
+  "otherPayerDischarges"
  ],
  "rule_predicates": [
   "dayNum",
@@ -223,6 +224,7 @@
   "CostIs",
   "PaidWhole",
   "PaidMax",
+  "PayerMayClaim",
   "Discharged",
   "AcquirerStanding",
   "OverMax",
@@ -359,7 +361,7 @@
    ]
   },
   "acquirer": {
-   "text": "압류 뒤에 소유권을 얻은 사람도 제3취득자이고, 후순위근저당권자는 제3취득자가 아니다",
+   "text": "압류 뒤에 소유권을 얻은 사람도 제3취득자이고, 후순위근저당권자는 제3취득자가 아니다. 후순위근저당권자가 확정된 채무를 갚아도 제364조의 소멸청구 사유가 되지 않는다",
    "sources": [
     "74마440",
     "2005다17341"

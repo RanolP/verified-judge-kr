@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.debtAssumed = some false → Discharged w := by
   intro h
-  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, hf.f8, Or.inr ⟨hf.f5, h⟩, ?_⟩⟩
+  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by simp, fun _ => ⟨.acquirer, hf.f5, by simp⟩⟩, Or.inr ⟨hf.f1, hf.f8, Or.inr ⟨hf.f5, h⟩, ?_⟩⟩
   exact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩
 
 #assert_no_extra_axioms partial_holding

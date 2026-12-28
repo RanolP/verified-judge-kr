@@ -137,7 +137,7 @@
     }
    ],
    "assessments": [],
-   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, hf.f8, Or.inl hf.f3, ?_⟩⟩\nexact Or.inr ⟨1035120, 1000000, 35120, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
+   "proof": "refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inr hf.f4, hf.f5⟩), ⟨.claimant, hf.f8, by simp, fun _ => ⟨.surety, hf.f3, by simp⟩⟩, Or.inr ⟨hf.f1, hf.f8, Or.inl hf.f3, ?_⟩⟩\nexact Or.inr ⟨1035120, 1000000, 35120, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩",
    "model": "kind := some .keun\nmaxAmount := some 1000000\nparty := some .surety\nhappened := fun c => if c = .ownAuction then some true else none\ncommenced := some true\ncosts := some 35120\npaid := some (.amount 1035120)\npaidBy := some .claimant",
    "doctrines_used": [
     "pay_max",
