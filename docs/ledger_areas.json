@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "mort360"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "mort360": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Mortgage",
+   "rules_module": "VerifiedJudgeKr.Civil.Mortgage.Rules",
+   "lean_ns": "VJK.Civil.Mortgage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/mort360",
+   "rows": 85,
+   "tsv": []
   }
  }
 }

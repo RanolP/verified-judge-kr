@@ -121,3 +121,5 @@ import VerifiedJudgeKr.Copyright.Rules
 import VerifiedJudgeKr.Copyright.Cases
 import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
+import VerifiedJudgeKr.Civil.Mortgage.Rules
+import VerifiedJudgeKr.Civil.Mortgage.Cases

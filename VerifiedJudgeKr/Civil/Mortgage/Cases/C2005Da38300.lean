@@ -1,0 +1,96 @@
+import VerifiedJudgeKr.Civil.Mortgage.Rules
+
+/-!
+# 대법원 2007-04-26 선고 2005다38300 (청구이의)
+
+원문: precedent-kr `민사/대법원/대법원_2007-04-26_2005다38300.md` (sha256 `fee8adfacb883b59…`).
+문장 대장: `docs/mort360/ledger/2005다38300.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.Mortgage.Cases.C2005Da38300
+
+namespace I1
+
+/-!
+## 쟁점 2005다38300-1 — 보정용
+
+법원의 결론: 그 채권은 근저당권으로 담보된다
+[s11] 원문: "위 원본채권뿐만 아니라 그에 대한 이자 및 지연손해금 채권까지 담보한다고 판단하였는바, 앞서 본 법리에 비추어 보면, 위와 같은 원심의 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: accessory, fix_reorg
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "동양정밀에 대한 회사정리절차가 개시되어" -/
+  f1 : w.happened .reorganization = some true
+  /-- [s11] 원문: "회사정리절차가 개시되어 그 원본채권이 확정되었더라도" -/
+  f2 : w.arisenAfter .reorganization = some false
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "위 회사채지급보증계약에 따른 채무 등 동양정밀과 피고 사이의 계속적 거래관계에서 발생하는 채무를 담보하기 위하여" -/
+  a1 : w.covered
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SecuredAt w .reorganization := by
+  exact ⟨ha.a1, Or.inr hf.f1, Or.inl hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    happened := fun c => if c = .reorganization then some true else none
+    arisenAfter := fun c => if c = .reorganization then some false else none
+    covered := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2005다38300-2 — 보정용
+
+법원의 결론: 근저당권의 소멸(말소)을 구할 수 없다
+[s13] 원문: "위 배당으로 인하여 원고의 피고에 대한 정리계획에 따른 채무가 소멸되었다고는 볼 수 없다고 판단하였는바"
+
+**미증명** (rule_gap): 채무자 재산의 배당으로 채무 일부가 소멸해도 잔존 채권이 책임한도를 넘는 한 제3취득자의 책임은 줄지 않는다는 법리와, 정리계획으로 감축된 책임한도(원금 35억 원과 이자)를 담는 규칙이 없다. 배당액과 잔존 채권액도 적혀 있지 않다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "원고가 그 중 일부 부동산(이하 ‘이 사건 부동산’이라고 한다)을 양수하였는바" -/
+  f1 : w.party = some .acquirer
+  /-- [s13] 원문: "종래 근저당권의 채권최고액인 100억 원" -/
+  f2 : w.maxAmount = some 10000000000
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ p, w.party = some p ∧ LimitedToMax p := by
+  exact ⟨.acquirer, hf.f1, trivial⟩
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    party := some .acquirer
+    maxAmount := some 10000000000 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+end VJK.Civil.Mortgage.Cases.C2005Da38300

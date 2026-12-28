@@ -35,9 +35,10 @@ structure Findings (w : World) : Prop where
   f3 : w.receipt = some .voluntary
 
 theorem holding (w : World) (hf : Findings w) : ¬ ReducesMax w := by
-  rintro ⟨_, _, h⟩
+  rintro ⟨_, _, r, h, hp⟩
   rw [hf.f3] at h
   cases h
+  exact hp
 
 #assert_no_extra_axioms holding
 

@@ -81,10 +81,14 @@ inductive Paid
   | maxOnly
   deriving Repr, DecidableEq
 
-/-- 공동근저당권자가 다른 목적물 쪽에서 받은 돈의 성질. -/
+/-- 공동근저당권자가 다른 목적물 쪽에서 돈을 받은 절차. -/
 inductive Receipt
-  /-- 경매·공매·수용보상금 배당·회생절차 등에서 우선변제권을 행사해 받음. -/
-  | priority
+  /-- 경매·공매에서 다른 목적물의 매각대금을 배당받음. -/
+  | auctionDividend
+  /-- 다른 목적물의 수용보상금 배당절차에서 배당받음. -/
+  | compensationDividend
+  /-- 회생절차에서 회생담보권으로 인정받아 다른 목적물의 환가대금에서 받음. -/
+  | reorganizationPlan
   /-- 채무자가 목적물을 임의로 팔아 갚는 등의 임의변제. -/
   | voluntary
   deriving Repr, DecidableEq
@@ -219,7 +223,7 @@ structure World where
   jointClaim : Option Won
   /-- 선순위 공동저당권자가 다른 목적물의 저당권을 포기(말소)했는지. -/
   released : Option Bool
-  /-- 공동근저당권자가 다른 목적물 쪽에서 먼저 받은 금액과 그 성질. -/
+  /-- 공동근저당권자가 다른 목적물 쪽에서 먼저 받은 금액과 그 절차. -/
   received : Option Won
   receipt : Option Receipt
   /-- (평가) 먼저 팔린 물상보증인이 자기 책임분담액을 넘어 부담했다. -/
@@ -457,9 +461,14 @@ def JuniorReachesOther (w : World) : Prop := JuniorSubrogates w ∨ ViaSurety w
 def PriorityLostByRelease (w : World) : Prop :=
   w.released = some true ∧ JuniorReachesOther w
 
+/-- [법리] 우선변제권을 행사해 받은 것으로 보는 절차. 임의변제만 아니다. -/
+def ByPriority : Receipt → Prop
+  | .voluntary => False
+  | _ => True
+
 /-- [법리] 다른 목적물에서 받은 돈이 나머지 목적물의 최고액을 줄인다: 우선변제권을 행사해 받은 경우만이고 임의변제는 아니다. -/
 def ReducesMax (w : World) : Prop :=
-  w.kind = some .keun ∧ w.jointLien = some true ∧ w.receipt = some .priority
+  w.kind = some .keun ∧ w.jointLien = some true ∧ ∃ r, w.receipt = some r ∧ ByPriority r
 
 /-- 나머지 목적물에서 우선변제받을 수 있는 최고액의 잔액. -/
 def RemainingMax (w : World) (m : Won) : Prop :=

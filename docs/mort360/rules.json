@@ -230,6 +230,7 @@
   "ViaSuretyBarred",
   "JuniorReachesOther",
   "PriorityLostByRelease",
+  "ByPriority",
   "ReducesMax",
   "RemainingMax",
   "FundCovered",
