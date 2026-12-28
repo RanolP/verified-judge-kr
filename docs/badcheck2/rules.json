@@ -1,0 +1,330 @@
+{
+ "area": "badcheck2",
+ "title": "부정수표 단속법 제2조~제5조",
+ "lean_ns": "VJK.Crim.BadCheck",
+ "lean_dir": "VerifiedJudgeKr/Crim/BadCheck",
+ "rules_module": "VerifiedJudgeKr.Crim.BadCheck.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "guilty": [
+   "Offense w"
+  ],
+  "not_guilty": [
+   "¬ Offense w"
+  ],
+  "barred": [
+   "Barred w"
+  ],
+  "not_barred": [
+   "¬ Barred w"
+  ],
+  "before_final": [
+   "BeforePriorFinal w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "guilty": "그 조항의 죄가 성립한다(제2조 제4항의 소추조건은 따로 본다)",
+  "not_guilty": "그 조항의 죄가 성립하지 않는다",
+  "barred": "제2조 제4항에 따라 공소를 제기할 수 없다",
+  "not_barred": "제2조 제4항의 공소기각 사유가 없다",
+  "before_final": "그 죄는 다른 죄의 판결이 확정되기 전에 성립했다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "partial_goals_note": "요건 하나만 보인 것은 증명됨으로 세지 않고 미증명 쟁점의 partial에 적는다. 예: Drawer w, ¬ Drawer w, Issued w, PresentedInTime w, ¬ FillExpired w, ¬ OverAuthority w, Mens w, RefusedForListedCause w, Recovered w, ¬ Recovered w, HolderWish w, ¬ HolderWish w, BarApplies w, ReportSubject w, ForgedCheck w",
+ "whole_text_fields": [
+  "actDate",
+  "faceDate",
+  "amountBlank",
+  "filledOn",
+  "trustedNoPresent"
+ ],
+ "evaluative": [
+  "conspired",
+  "foresaw",
+  "trustJustified",
+  "careless",
+  "knewIllegal",
+  "overPart",
+  "corpCare",
+  "evadePurpose",
+  "knewFalse",
+  "forgeIntent",
+  "fillableFrom"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "sixMonthsAfter",
+  "ActSince",
+  "InForce",
+  "Drawer",
+  "Issued",
+  "CareProviso",
+  "CorpExcused",
+  "PresentedInTime",
+  "RefusedForListedCause",
+  "OverAuthority",
+  "FillExpired",
+  "TrustExcuse",
+  "Mens",
+  "UnpaidCheck",
+  "IllegalGround",
+  "ReportSubject",
+  "ForgedCheck",
+  "Offense",
+  "BarApplies",
+  "InTime",
+  "Recovered",
+  "HolderWish",
+  "Barred",
+  "BeforePriorFinal",
+  "World"
+ ],
+ "doctrines": {
+  "issue_is_delivery": {
+   "text": "발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이고, 이미 발행된 수표의 정정이나 백지보충은 발행이 아니다",
+   "sources": [
+    "2000도2840",
+    "2002도4464",
+    "2003도6631"
+   ]
+  },
+  "date_needed": {
+   "text": "문언으로 발행일을 확정할 수 없으면 제시기간 준수를 확정할 수 없어 제2조 제2항의 적법한 제시가 아니다",
+   "sources": [
+    "98도3013",
+    "2003도3099"
+   ]
+  },
+  "blank_within_authority": {
+   "text": "백지수표가 부당보충되어도 발행인은 보충권의 범위 안에서 책임을 지고, 넘는 금액에는 책임을 지지 않는다",
+   "sources": [
+    "94도2464",
+    "98도180",
+    "99도1201"
+   ]
+  },
+  "fill_right_6months": {
+   "text": "발행일 백지 수표의 보충권은 행사할 수 있는 때부터 6개월이 지나면 시효로 소멸하고, 그 뒤의 보충·제시로는 죄가 되지 않는다",
+   "sources": [
+    "2001도206"
+   ]
+  },
+  "foresight": {
+   "text": "제2조 제2항의 죄는 지급되지 않으리라는 결과를 인식·예견하고(미필적이라도) 발행해야 성립하는 고의범이다",
+   "sources": [
+    "94도1799",
+    "2000도2190"
+   ]
+  },
+  "trust_excuse": {
+   "text": "제시되지 않으리라고 믿은 데 정당한 이유가 있으면 책임을 지지 않는다. 미제시 특약이나 발행 경위만으로는 면하지 못한다",
+   "sources": [
+    "2000도2190"
+   ]
+  },
+  "complete_at_issue": {
+   "text": "제2조 제2항의 죄는 발행한 때 성립하고 지급되지 않은 때 성립하지 않는다",
+   "sources": [
+    "95도2114",
+    "96도800",
+    "97도249",
+    "2003도3394"
+   ]
+  },
+  "bar_before_first_judgment": {
+   "text": "회수와 처벌불원 의사표시는 제1심판결 선고 전까지 해야 한다",
+   "sources": [
+    "94도475",
+    "94도1832",
+    "94도3122",
+    "95도1367",
+    "2000도3172"
+   ]
+  },
+  "bar_retrial": {
+   "text": "소송촉진법 제23조의2의 재심이 개시되면 재심의 제1심판결 선고 전까지 하면 된다",
+   "sources": [
+    "2002도1228"
+   ]
+  },
+  "bar_pending": {
+   "text": "제2조 제4항은 신설 전의 행위라도 판결할 때 적용한다",
+   "sources": [
+    "93도2642",
+    "94도113",
+    "93도3473"
+   ]
+  },
+  "recovery_needs_paper": {
+   "text": "변제공탁이나 제권판결은 회수에 해당하지 않고 처벌불원 의사에도 해당하지 않는다",
+   "sources": [
+    "94도789",
+    "95도1971"
+   ]
+  },
+  "recovery_by_accomplice": {
+   "text": "공범이 회수해도 회수의 효력이 있다. 발행인·작성자와 그 공범은 의사를 표시할 소지인이 아니다",
+   "sources": [
+    "99도900"
+   ]
+  },
+  "holder_at_wish": {
+   "text": "처벌불원 의사는 표시할 당시의 소지인이 한다. 환수받은 뒤 분실했으면 분실 당시의 소지인이 한다",
+   "sources": [
+    "95도1836",
+    "98도3013",
+    "2000도123",
+    "2000도3172"
+   ]
+  },
+  "false_report_subject": {
+   "text": "허위신고죄의 주체는 발행명의인에 한하고, 그 밖의 사람은 간접정범으로도 범할 수 없다",
+   "sources": [
+    "2002도5939"
+   ]
+  },
+  "false_report_no_valid_presentment": {
+   "text": "허위신고죄는 신고한 때 기수가 되고 적법한 지급제시를 전제하지 않는다",
+   "sources": [
+    "2004도1168"
+   ]
+  },
+  "overfill_is_forgery": {
+   "text": "보충권을 남용한 부당보충은 위조에 해당한다",
+   "sources": [
+    "94도2464",
+    "99도1201"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/부정수표단속법/법률/제2조/index.tsv",
+   "article": "제2조",
+   "note": "법률",
+   "versions": [
+    {
+     "promulgation": "00645",
+     "effective": "1961-09-01",
+     "sha256": "5524d5348bcb3a64946972b7489385238c19c4388bae49b19965688933c2074f"
+    },
+    {
+     "promulgation": "01747",
+     "effective": "1966-03-29",
+     "sha256": "4ad9431d07d6dc333f96f83f097ed7e5134e693af681c40df944cae3bae326ba"
+    },
+    {
+     "promulgation": "04587",
+     "effective": "1993-12-10",
+     "sha256": "3718f5a8be37f7da1f0ed337f88f7b8ab3b73158b39537f28e63110c8e469c9c"
+    },
+    {
+     "promulgation": "10185",
+     "effective": "2010-03-24",
+     "sha256": "945937269a66750ca535b49d0de43dc0b689b9a2d37c85269a76990a0bd759be"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/부정수표단속법/법률/제3조/index.tsv",
+   "article": "제3조",
+   "note": "법률",
+   "versions": [
+    {
+     "promulgation": "00645",
+     "effective": "1961-09-01",
+     "sha256": "14c9fb3ea3e8fffda8efb2c0266608f19ee6dcc4c689838f386f3b533d69552d"
+    },
+    {
+     "promulgation": "01747",
+     "effective": "1966-03-29",
+     "sha256": "075cf6efdcc9f956cd344e322f7fe22d1ba414908b6fd46bb0de99189a9020b3"
+    },
+    {
+     "promulgation": "10185",
+     "effective": "2010-03-24",
+     "sha256": "1285ee511d4688ca360ab2f5f05bf6049ccf85cacc8d0f3d915b1a91f81799ad"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/부정수표단속법/법률/제4조/index.tsv",
+   "article": "제4조",
+   "note": "법률",
+   "versions": [
+    {
+     "promulgation": "00645",
+     "effective": "1961-09-01",
+     "sha256": "46540155a0e75326ccf174d36871d2c4036007affac11e31bf0e48f398eff74e"
+    },
+    {
+     "promulgation": "01747",
+     "effective": "1966-03-29",
+     "sha256": "fa0780053be76c528548c8db973ebd4a72da3838df54d3e30c23026134cc745b"
+    },
+    {
+     "promulgation": "04587",
+     "effective": "1993-12-10",
+     "sha256": "dc35f3b002f3d63ec719175fda170e7ec1b161166440fca0fde5149485fe236a"
+    },
+    {
+     "promulgation": "10185",
+     "effective": "2010-03-24",
+     "sha256": "57e0408c5df7222195bddeaf75cae8b2f39b2f6df1a158fde5e51ccba7850ef2"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/부정수표단속법/법률/제5조/index.tsv",
+   "article": "제5조",
+   "note": "법률",
+   "versions": [
+    {
+     "promulgation": "00645",
+     "effective": "1961-09-01",
+     "sha256": "179fad7301fddfa554e3546305a765742553be24f55d9ce1887b42c5778fbdf1"
+    },
+    {
+     "promulgation": "04587",
+     "effective": "1993-12-10",
+     "sha256": "fd0a78f7e3d307d5ab4932d69dae332a896b937bc55bf71b095a0254d45f837e"
+    },
+    {
+     "promulgation": "10185",
+     "effective": "2010-03-24",
+     "sha256": "2f8a7e268e071ad9d70b21bdb8f4510daa4c568a6e77f7dd38c27bdaf86c7461"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/부정수표단속법/시행령/제2조/index.tsv",
+   "article": "제2조",
+   "note": "시행령",
+   "versions": [
+    {
+     "promulgation": "00106",
+     "effective": "1961-09-01",
+     "sha256": "58d1d57ae6fd0281f8df9b3b35fe6dabd9bd7699a5c16fe96c2d1ea8ff00b576"
+    },
+    {
+     "promulgation": "02491",
+     "effective": "1966-03-29",
+     "sha256": "1accea76cb3a1caa7472186ab9971eda46ff18418bb94706e435c526f9bb0101"
+    },
+    {
+     "promulgation": "04627",
+     "effective": "1970-02-16",
+     "sha256": "2b4ba201ceb01ac1add83fc9722940c95d85e8166ef900456b15022de72676b0"
+    },
+    {
+     "promulgation": "23365",
+     "effective": "2011-12-13",
+     "sha256": "24d88dc5bec407c207a38a2c4a75175eeb39e0fb923009beeb63d5c7ca20965c"
+    }
+   ]
+  }
+ ]
+}

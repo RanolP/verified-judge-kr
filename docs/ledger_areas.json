@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "badcheck2"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "badcheck2": {
+   "lean_dir": "VerifiedJudgeKr/Crim/BadCheck",
+   "rules_module": "VerifiedJudgeKr.Crim.BadCheck.Rules",
+   "lean_ns": "VJK.Crim.BadCheck",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/badcheck2",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
