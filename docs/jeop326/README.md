@@ -10,6 +10,7 @@
 | `docs/jeop326/rules.json` | 허용 목표, 평가적 술어 목록, 법리와 출처, 조문 참조 |
 | `docs/jeop326/rules_notes.md` | 규칙을 정한 까닭, 고친 것, 확신이 낮은 해석 |
 | `docs/jeop326/versions.md` | 조문 버전. 확인한 것과 확인하지 못한 것 |
+| `docs/jeop326/followup.md` | 독립 검토 지적별 처리, 남은 것 |
 | `docs/jeop326/issues.json` | 판결 목록. 판결마다 쟁점 하나 |
 
 ## 다루지 않는 것
