@@ -102,13 +102,19 @@
      "name": "f1",
      "src": "s9",
      "quote": "이어 1977. 6. 28 채권압류 및 전부명령을 얻은 사실 및 다른 한편으로는 소외 이윤호 역시 소외 장기환의 피고에 대한 위 채권에 대하여 채권압류 및 전부명령을 신청한 바 있고 위 법원은 그 신청에 의하여 1977. 6. 27 위 채권을 압류함과 아울러 압류된 채권은 지급에 갈음하여 위 소외 이윤호에게 전부한다는 내용의 채권압류 및 전부명령을 발하였으며, 위 명령은 그날로 제3채무자인 피고에게 송달된 사실",
-     "prop": "w.rivals = [{ kind := .attachment, whole := true, timing := some .before, date := some 19770627 }]"
+     "prop": "w.rivals = [{ kind := .attachment, whole := some true, timing := some .before, date := some 19770627 }]"
     },
     {
      "name": "f2",
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "1977. 6. 28 채권압류 및 전부명령을 얻은 사실",
+     "prop": "w.order = some .transfer"
     },
     {
      "name": "f3",
@@ -120,8 +126,8 @@
    "goal": "OverlapVoid w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f3\nrefine ⟨by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
-   "model": "rivals := [{ kind := .attachment, whole := true, timing := some .before, date := some 19770627 }]\nordered := some 19770628",
+   "proof": "have _ := hf.f3\nrefine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
+   "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before, date := some 19770627 }]\nordered := some 19770628",
    "note": "대상은 피고가 변제한 상대인 이석일의 전부명령(1977. 6. 28.)이다. 원심의 판단을 대법원이 s10에서 수긍했다. 경합한 집행은 이윤호의 압류·전부명령으로 1977. 6. 27. 피고에게 송달되었다. 이석일의 명령은 그 다음 날 나왔으므로 송달은 그보다 뒤다(timing = before). \"위 채권을 압류함\"은 액수를 한정하지 않아 whole로 옮겼다. 원고의 압류명령(1977. 7. 22.)은 이 명령의 무효 사유로 들지 않아 목록에 넣지 않았다. 이윤호의 전부명령도 이석일의 가압류 때문에 무효라고 했다.",
    "assessments": [],
    "same_case_doctrine": []

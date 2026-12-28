@@ -266,20 +266,20 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "소외 1의 피고에 대한 임대차보증금반환채권",
-     "prop": "w.kind = some .ordinary"
-    },
-    {
-     "name": "f2",
-     "src": "s18",
      "quote": "임대차보증금반환채권 중 43,404,524원에 관하여 압류 및 전부명령",
      "prop": "w.seized = some 43404524"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s18",
      "quote": "받아 그대로 확정되었다",
      "prop": "w.final = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -293,11 +293,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툰 것은 불가분채권자 한 사람을 집행채무자로 한 전부명령의 효력이 다른 불가분채권자에게 미치는지다. 규칙은 한 채권자의 전부명령과 한 피압류채권만 보고, 집행채무자가 아닌 사람에 대한 효력 범위를 담고 있지 않다.",
    "partial": {
-    "goal": "Settled w",
-    "proof": "exact Or.inl hf.f3"
+    "goal": "w.order = some .transfer ∧ Settled w",
+    "proof": "exact ⟨hf.f3, Or.inl hf.f2⟩"
    },
-   "model": "kind := some .ordinary\nseized := some 43404524\nfinal := some true",
-   "note": "전부명령의 효력 범위이므로 영역 안이지만 rules.json의 결론에 맞는 것이 없어 undetermined로 두었다. 대법원은 집행채무자인 소외 1의 채권이 전부채권자에게 이전된다고도 했으나(s41) 그 점은 다툰 쟁점이 아니고, 제3채무자 송달을 말하는 구절도 없다. 식당 건물의 임대차보증금이고 압류금지 여부는 다투어지지 않아 kind를 ordinary로 옮겼다.",
+   "model": "order := some .transfer\nseized := some 43404524\nfinal := some true",
+   "note": "전부명령의 효력 범위이므로 영역 안이지만 rules.json의 결론에 맞는 것이 없어 undetermined로 두었다. 대법원은 집행채무자인 소외 1의 채권이 전부채권자에게 이전된다고도 했으나(s41) 그 점은 다툰 쟁점이 아니고, 제3채무자 송달을 말하는 구절도 없다. 식당 건물의 임대차보증금이라 주택 보증금(leaseDeposit)이 아니며, 압류금지 여부를 말하는 구절이 없어 kind는 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]

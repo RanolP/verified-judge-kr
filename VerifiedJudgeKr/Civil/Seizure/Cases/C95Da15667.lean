@@ -19,13 +19,13 @@ namespace I1
 /-!
 ## 쟁점 95다15667-1 — 보정용
 
-법원의 결론: 전부명령은 효력이 있다
+법원의 결론: 전부명령은 효력이 있다(판결이 판단한 무효 사유가 서지 않는다)
 [s16] 원문: "같은 날 이 사건 매매대금 반환청구채권은 원고에게 적법하게 이전되었다고 할 것이다"
 
-**미증명** (rule_conflict): 규칙 serviceDate는 사망자인 제3채무자를 상속인으로 고친 경정(deadToHeir)도 경정결정이 송달된 때(1993. 5. 12.) 효력이 생긴다고 하고 이 판결을 출처로 든다. 그러나 이 판결은 반대로, 경정결정이 확정되면 당초 명령이 송달된 때(1993. 4. 1.)로 소급한다고 했다(s10, s13, s16). 경정결정 송달 때라는 것은 이 판결이 파기한 원심의 판단이다(s8, s17). 규칙대로면 1993. 4. 26. 송달된 가압류가 앞서게 되어 OverlapVoid가 서고 법원과 반대 결론이 난다.
+이 판결이 스스로 세운 법리로 증명함: rectified_retro
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1993. 3. 30. 제3채무자가 위 망인으로 표시된 이 사건 압류 및 전부명령을 받고" -/
   f1 : w.ordered = some 19930330
@@ -43,16 +43,29 @@ structure Findings (w : World) : Prop where
   f7 : w.seizedWhole = some true
   /-- [s8] 원문: "1993. 4. 9. 서울민사지방법원 93카합2906호로 위 소외 1의 피고에 대한 이 사건 매매대금 반환청구채권에 관하여 가압류결정을 받아 같은 달 26. 위 가압류결정 정본이 피고에게 송달된 사실" -/
   f8 : w.rivals = [{ kind := .provisional, date := some 19930426 }]
+  /-- [s8] 원문: "결국 이 사건 전부명령은 압류의 경합으로 무효라고 판단하였다" -/
+  f9 : w.objections = [.overlap]
+  /-- [s15] 원문: "이 사건 압류 및 전부명령을 받고" -/
+  f10 : w.order = some .transfer
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Settled w ∧ ClaimFit w := by
-  exact ⟨Or.inl hf.f5, Or.inl hf.f6⟩
+theorem holding (w : World) (hf : Findings w) : Stands w := by
+  have hs : serviceDate w = some 19930401 := by simp only [serviceDate, hf.f3, hf.f2]
+  refine ⟨⟨hf.f10, Or.inl ⟨_, hs⟩, Or.inl hf.f5, Or.inl hf.f6⟩, by simp [hf.f9], ?_⟩
+  intro o ho
+  rw [hf.f9] at ho
+  cases List.mem_singleton.mp ho
+  refine ⟨by simp [hf.f8], Or.inr (Or.inl ?_)⟩
+  intro r hr
+  rw [hf.f8] at hr
+  cases List.mem_singleton.mp hr
+  simp [Rival.live, Rival.arrived, Rival.lapsed, hs, precedes]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     ordered := some 19930330
     servedOn := some 19930401
     rectified := some .deadToHeir
@@ -60,10 +73,11 @@ def model : World :=
     final := some true
     claim := some .present
     seizedWhole := some true
-    rivals := [{ kind := .provisional, date := some 19930426 }] }
+    rivals := [{ kind := .provisional, date := some 19930426 }]
+    objections := [.overlap] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

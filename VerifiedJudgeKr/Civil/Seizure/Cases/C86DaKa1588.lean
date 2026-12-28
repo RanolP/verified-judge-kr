@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: exempt_void
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "금 168,254,641원이 당해공사의 노무자에게 지급할 노임에 해당하는 채권" -/
   f1 : w.kind = some .builderWages
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.banInForce = some true
   /-- [s8] 원문: "판시 각 압류 및 전부명령이 발하여져 그 명령들이 각 그무렵 피고에게 송달된 사실들" -/
   f3 : w.thirdServed = some true
+  /-- [s25] 원문: "위 김광아, 강신현의 이 사건 압류 및 전부명령" -/
+  f4 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : Ineffective w := by
   exact Or.inr (Or.inl (.special hf.f1 (by simp) hf.f2))
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     kind := some .builderWages
     banInForce := some true
-    thirdServed := some true }
+    thirdServed := some true
+    order := some .transfer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

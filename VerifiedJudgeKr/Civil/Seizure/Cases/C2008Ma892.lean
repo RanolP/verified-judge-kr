@@ -19,13 +19,13 @@ namespace I1
 /-!
 ## 쟁점 2008마892-1 — 검증용(사후 검증)
 
-법원의 결론: 적법한 항고사유다
+법원의 결론: 명령을 취소해야 하는 항고사유다
 [s9] 원문: "집행법원으로서는 재항고인의 이의신청을 받아들여 사법보좌관의 채권압류 및 전부명령 결정을 취소하고 채권압류 및 전부명령 신청을 기각하였어야 한다"
 
-**미증명** (vocab_gap): 법원이 본 사유는 전부명령 신청 전에 이미 집행권원에 기한 강제집행이 정지되어 있었다는 집행개시 요건의 흠이다. Ground.stayDocument는 전부명령 뒤에 서류를 제출한 경우이고, 신청 당시 이미 집행이 정지된 경우를 말하는 Ground 값이 없다.
+이 판결이 스스로 세운 법리로 증명함: stayed_before
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "상대방은 2007. 7. 2. 같은 지원에 위 제1심판결정본에 의하여 재항고인이 대한민국에 대하여 가지는 위 25,000,000원의 공탁금회수청구채권에 대한 압류 및 전부명령을 신청하였고" -/
   f1 : w.filed = some 20070702
@@ -33,16 +33,27 @@ structure Findings (w : World) : Prop where
   f2 : w.ordered = some 20070703
   /-- [s8] 원문: "재항고인이 위 인가결정에 대하여 항고하였으나 원심법원은 항고를 기각한 사실" -/
   f3 : w.final = some false
+  /-- [s8] 원문: "2007. 7. 3. 같은 지원 2007타채1722호로 사법보좌관의 채권압류 및 전부명령이 발령된 사실" -/
+  f4 : w.order = some .transfer
+  /-- [s8] 원문: "위와 같이 위 제1심판결정본에 기한 강제집행이 일시적으로나마 정지되었음에도 불구하고 상대방은 2007. 7. 2. 같은 지원에 위 제1심판결정본에 의하여" -/
+  f5 : w.ground = some .stayedBefore
+
+theorem holding (w : World) (hf : Findings w) : ProperGround w := by
+  exact Or.inr (Or.inr hf.f5)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     filed := some 20070702
     ordered := some 20070703
-    final := some false }
+    final := some false
+    order := some .transfer
+    ground := some .stayedBefore }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

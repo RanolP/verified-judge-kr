@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: priority
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "주식회사 경남은행은 2001. 2. 21. 위 저당권에 기하여 전세금반환채권 전부에 대하여 채권압류 및 전부명령을 받았는데" -/
   f1 : w.priority = some true
@@ -33,21 +33,24 @@ structure Findings (w : World) : Prop where
   f2 : w.seizedWhole = some true
   /-- [s15] 원문: "피고는 위 각 전세금부채권에 관하여 2001. 2. 20.자 가압류결정을 받아" -/
   f3 : w.rivals = [{ kind := .provisional }]
+  /-- [s15] 원문: "채권압류 및 전부명령을 받았는데" -/
+  f4 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
-  exact Or.inl hf.f1
+  exact ⟨by simp [hf.f3], Or.inl ⟨hf.f1, by simp [hf.f3]⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     priority := some true
     seizedWhole := some true
     rivals := [{ kind := .provisional }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,6 +25,21 @@ namespace I1
 **미증명** (rule_gap): 순환: 국회의원의 직무활동 비용을 담을 kind 값이 없다. 보조금(subsidy)으로 옮기면 구절보다 더 말하게 된다. 고유한 목적에만 써야 한다는 말은 성질상 압류금지라는 다툰 결론의 이유로 한 법원의 평가다. 직무수행 비용은 성질상 압류하지 못한다는 법리가 규칙에 없다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "채권압류 및 추심명령을 한 사법보좌관의 처분" -/
+  f1 : w.order = some .collect
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    order := some .collect }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 namespace I2
@@ -35,8 +50,23 @@ namespace I2
 법원의 결론: 2분의 1이 압류금지채권이다
 [s17] 원문: "그 2분의 1에 해당하는 금액 또는 같은 호 단서에 따른 금액에 대하여는 압류하지 못한다고 보는 것이 타당하다"
 
-**미증명** (rule_gap): 순환: 국회의원의 수당이 제246조 제1항 제4호의 급여채권인지가 다툼이고, kind = wage는 그 결론에서만 나온다. 계속적 역무의 보수라는 등의 사정에서 급여채권을 끌어내는 규칙이 없다. 또 HalfExempt는 2005. 7. 28. 전 신청의 급여에만 서는데, 신청일이 판결문에 없고 법원은 단서의 금액도 함께 말했다.
+**미증명** (rule_gap): 순환: 국회의원의 수당이 제246조 제1항 제4호의 급여채권인지가 다툼이고, kind = wage는 그 결론에서만 나온다. 계속적 역무의 보수라는 등의 사정에서 급여채권을 끌어내는 규칙이 없다. 또 HalfExempt는 명령이나 송달이 2005. 7. 28. 전인 급여에만 서는데, 그 날짜가 판결문에 없고 법원은 단서의 금액도 함께 말했다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "채권압류 및 추심명령을 한 사법보좌관의 처분" -/
+  f1 : w.order = some .collect
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    order := some .collect }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

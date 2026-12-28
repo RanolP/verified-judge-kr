@@ -82,7 +82,14 @@
     "src": "s8",
     "quote": "이 사건 예금채권이 사립학교법 제28조 제3항의 압류금지채권에 해당하는지를 판단하기 위하여 필요한 심리를 다하지 아니하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s6",
+     "quote": "이 사건 예금채권에 대한 채권압류 및 추심명령에 관하여 즉시항고를 하였음",
+     "prop": "w.order = some .collect"
+    }
+   ],
    "assessments": [
     {
      "name": "a1",
@@ -99,7 +106,7 @@
     "goal": "w.kind = some .schoolFeeAccount → Exempt w",
     "proof": "intro h\nexact .special h (by simp) ha.a1"
    },
-   "model": "banInForce := some true",
+   "model": "banInForce := some true\norder := some .collect",
    "note": "부분 증명은 별도 계좌의 예금이면 압류금지채권이라는 조건부 명제다. 압류금지 조항이 이 사건에 적용된다는 것은 법원의 판단이라 판단 전제로 받았다. 육성회비·보충수업비 등도 납부금에 든다는 판단(s7)은 어휘에 없다. 압류금지채권의 돈이 예금이 되면 금지가 풀린다는 원심의 이유는 이 예금채권 자체를 금지한 조항이 있어 받아들여지지 않았다.",
    "same_case_doctrine": []
   }

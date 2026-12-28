@@ -25,28 +25,30 @@ namespace I1
 **미증명** (rule_gap): 영역 밖: 다툰 것은 담보공탁금 회수청구권에 대한 전부명령에서 담보되는 손해배상채권이 공동 공탁자별 집행채권에 얼마씩 드는지와 그 배당 순위다. 규칙에는 집행채권의 확정·배분에 관한 법리가 없다. 우선변제권(priority)을 1,200만 원 부분에 대한 결론에서 가져오면 순환이기도 하다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "채권압류 및 전부명령을 신청하여 이를 인용하는 결정이 2016. 5. 10. 확정되었다" -/
   f1 : w.final = some true
-  /-- [s13] 원문: "피고가 먼저 압류한 소외 1의 공탁금" -/
-  f2 : w.rivals = [{ kind := .attachment, timing := some .before }]
+  /-- [s12] 원문: "원고의 위 채권압류 및 전부명령에 앞서 소외인 중 소외 1 1인에 대한 집행력 있는 공정증서 정본을 기초로 소외 1의 제3채무자 대한민국에 대한 이 사건 공탁금회수청구권에 대하여 채권압류 및 전부명령을 신청하여 이를 인용하는 결정이 2015. 8. 1. 확정되었다" -/
+  f2 : w.rivals = [{ kind := .attachment, lapse := some .transferred }]
+  /-- [s11] 원문: "채권압류 및 전부명령을 신청하여" -/
+  f3 : w.order = some .transfer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ r, r ∈ w.rivals ∧ r.live w = some true := by
-  refine ⟨_, by rw [hf.f2]; exact List.mem_cons_self _ _, ?_⟩
-  simp [Rival.live, Rival.arrived, Rival.lapsed]
+theorem partial_holding (w : World) (hf : Findings w) : w.order = some .transfer ∧ Settled w := by
+  exact ⟨hf.f3, Or.inl hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     final := some true
-    rivals := [{ kind := .attachment, timing := some .before }] }
+    rivals := [{ kind := .attachment, lapse := some .transferred }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

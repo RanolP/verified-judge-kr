@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "원고가 무효인 이 사건 전부명령의 채권자인 피고에게 위 금원을 지급한 데에 과실이 없다고 할 수는 없을 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "합계 금 516,027,634원에 관하여 채권가압류 또는 압류 및 추심명령을 받아 그 결정이 제3채무자인 원고에게 그 무렵 송달되고, 피고가 같은 해 7월 30일" -/
   f1 : ∀ r, r ∈ w.rivals → (r.kind = .provisional ∨ r.kind = .attachment) ∧ r.timing = some .before ∧ r.lapse = none
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.claimAmount = some 7600154558
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.priority = none
+  /-- [s8] 원문: "금 7,500,130,780원에 관하여 채권압류 및 전부명령(이하 '이 사건 전부명령'이라 한다)을 받아" -/
+  f8 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
   have hs : ∀ rs : List Rival, (∀ r, r ∈ rs → r.live w = some true) →
@@ -56,7 +58,9 @@ theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
     obtain ⟨_, ht, hp⟩ := hf.f1 r hr
     simp [Rival.live, Rival.arrived, Rival.lapsed, ht, hp]
   obtain ⟨r, hr⟩ := List.exists_mem_of_ne_nil _ hf.f3
-  refine ⟨by simp [hf.f7], Or.inr ⟨⟨r, hr, hl r hr⟩, _, _, hf.f6, hf.f4, ?_⟩⟩
+  refine ⟨hf.f8, by simp [hf.f7], Or.inr ⟨⟨r, hr, hl r hr⟩, ?_, _, _, hf.f6, hf.f4, ?_⟩⟩
+  · intro x hx hp
+    rcases (hf.f1 x hx).1 with hk | hk <;> simp [Rival.PartTax, hk] at hp
   rw [hs _ hl, hf.f2]
   decide
 
@@ -65,13 +69,14 @@ theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     servedOn := some 19980803
     seized := some 7500130780
     claimAmount := some 7600154558
     rivals := [{ kind := .provisional, amount := some 516027634, timing := some .before }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

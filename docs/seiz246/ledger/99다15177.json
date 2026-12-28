@@ -95,6 +95,12 @@
      "quote": "위 피압류채권 중 그 금액을 초과하는 부분은 부존재하는 것으로 확정된 사실",
      "prop": "w.laterAbsent = some true",
      "note": "그 금액은 배당금 11,587,293원이다. 채권의 일부가 없는 것으로 확정되었다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이 사건 압류 및 전부명령을 받고",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -109,7 +115,7 @@
    "goal": "Undischarged w",
    "status": "proved",
    "proof": "exact Or.inr hf.f2",
-   "model": "final := some true\nlaterAbsent := some true",
+   "model": "order := some .transfer\nfinal := some true\nlaterAbsent := some true",
    "note": "원심의 인정과 판단(s8)을 이 법원이 받아들였다. 원심 판단은 배당금 11,587,293원을 넘는 부분에서 집행채권이 소멸하지 않았다는 것이다.",
    "same_case_doctrine": [
     "later_absent"

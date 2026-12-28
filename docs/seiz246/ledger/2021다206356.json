@@ -200,6 +200,12 @@
      "src": "s9",
      "quote": "현재 및 장래 예금채권 중 1,800,000원에 관하여",
      "prop": "w.seized = some 1800000"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "채권압류 및 추심명령",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -212,7 +218,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 압류금지채권에 해당한다는 사실의 증명책임이 예금주에게 있다고 하면서, 다른 계좌의 입출금 내역이 없어 해당 여부를 알기 어렵다고 보고 심리 미진으로 파기환송했다. 개인별 잔액의 합계도 신청일도 판결문에 없다.",
-   "model": "kind := some .deposit\nordered := some 20120919\nseized := some 1800000",
+   "model": "order := some .collect\nkind := some .deposit\nordered := some 20120919\nseized := some 1800000",
    "note": "1,556,799원은 이 사건 계좌 하나의 잔액이어서 개인별 잔액(balance)으로 옮기지 않았다. 신청일은 판결문에 없다(사건번호의 연도로 짐작하지 않았다). 증명책임 법리는 규칙에 없다.",
    "same_case_doctrine": []
   }

@@ -142,7 +142,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "이어 1981.9.29 채권전부명령을 득하였고 한편 소외 김용백은 위 회사에 대하여 금 5,180,000원의 약속어음금채권의 집행으로 1979.12.12 위 소외 회사의 피고에 대한 위 공사금채권에 대한 압류 및 전부명령을 받아",
-     "prop": "w.rivals = [{ kind := .attachment, whole := true, timing := some .before }]"
+     "prop": "w.rivals.map (fun r => (r.kind, r.whole, r.timing)) = [(.attachment, some true, some .before)]"
     },
     {
      "name": "f2",
@@ -152,19 +152,21 @@
     },
     {
      "name": "f3",
-     "src": "s12",
-     "quote": "기록상 이런 절차를 밟았다고 볼 자료가 없는",
-     "prop": "∀ r, r ∈ w.rivals → r.lapse = none"
+     "src": "s8",
+     "quote": "1981.9.29 채권전부명령을 득하였고",
+     "prop": "w.order = some .transfer"
     }
    ],
-   "goal": "OverlapVoid w",
-   "doctrines_used": [
-    "withdrawal_notice"
-   ],
-   "status": "proved",
-   "proof": "have _ := hf.f3\nrefine ⟨by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
-   "model": "rivals := [{ kind := .attachment, whole := true, timing := some .before }]",
-   "note": "대상은 원고의 전부명령(1981. 9. 29.)이다. 다툰 점은 김용백의 압류(1979. 12. 12.)가 추심금 청구 감축으로 일부 실효되었는가다. \"실효되지 않았다\"는 결론은 전제로 받지 않았고, 포기 신고·송달 절차를 밟았다고 볼 자료가 없다는 사실(s12)을 lapse = none으로 옮겼다. 신고와 통지의 송달이 없으면 압류의 효력이 이어진다는 것은 규칙(Rival.lapsed)이 맡는다. 그 규칙의 출처(2000다19373)는 가압류 신청 취하에 관한 것이고 여기서는 추심권 포기라는 차이가 있다. 원심이 실효되었다고 본 판단은 파기되어 쓰지 않았다. 원심이 확정한 두 명령의 날짜와 내용은 파기 사유와 무관하고 s9가 압류 사실을 다시 확인한다. 송달일은 적혀 있지 않아 명령의 날짜(1979. 12. 12.과 1981. 9. 29.)와 그 사이에 김용백이 피고를 상대로 전부금·추심금 소송을 한 경과에서 선후를 옮겼다. 집행채권 518만 원이 피압류채권 350만 원보다 커 전부에 대한 압류다(s9).",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 다툰 점은 김용백의 압류가 추심금 청구 감축으로 일부 실효되었는가다. 압류의 효력이 이어진다는 것(lapse = none)을 전제로 받으면 다툰 결론을 그대로 받는 것이 된다. 청구 감축은 소의 일부취하일 뿐 추심권의 포기가 아니고, 포기에는 법원에 대한 신고와 등본 송달이 필요하다는 이 판결의 법리(s11·s12)는 규칙에 없다.",
+   "partial": {
+    "goal": "(∀ r, r ∈ w.rivals → r.lapse = none) → OverlapVoid w",
+    "proof": "intro hl\nhave hm : ((RivalKind.attachment, some true, some Timing.before) : RivalKind × Option Bool × Option Timing) ∈\n    w.rivals.map (fun r => (r.kind, r.whole, r.timing)) := by rw [hf.f1]; exact List.mem_cons_self _ _\nobtain ⟨r, hr, he⟩ := List.mem_map.mp hm\nsimp only [Prod.mk.injEq] at he\nobtain ⟨_, hw, ht⟩ := he\nrefine ⟨hf.f3, by simp [hf.f2], Or.inl ⟨r, hr, ?_, Or.inl hw⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed, ht, hl r hr]"
+   },
+   "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before }]",
+   "note": "대상은 원고의 전부명령(1981. 9. 29.)이다. 김용백의 압류는 1979. 12. 12.의 것이고 집행채권 518만 원이 피압류채권 350만 원보다 커 전부에 대한 압류다(s9). 그 압류의 실효 여부는 전제에 적지 않으려고 rivals 전체가 아니라 종류·범위·선후만 옮겼다. 송달일은 적혀 있지 않아 선후는 두 명령의 날짜에서 옮겼다. 부분 증명은 \"압류의 효력이 이어지면 전부명령 전체가 무효\"라는 조건부 명제다. 원심이 확정한 명령의 날짜와 내용은 파기 사유와 무관하고, 실효되었다는 원심 판단은 쓰지 않았다.",
    "assessments": [],
    "same_case_doctrine": []
   }

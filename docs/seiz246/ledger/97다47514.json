@@ -142,13 +142,6 @@
      "prop": "w.final = some true"
     },
     {
-     "name": "f4",
-     "src": "s9",
-     "quote": "그 후 중앙토지수용위원회에서 1996. 2. 13. 이 사건 토지수용보상금을 금 199,701,000원으로 재결한 사실",
-     "prop": "w.claim = some .prospective",
-     "note": "송달일(1995. 7. 11.) 뒤에 재결이 있었다. 손실보상금 채권은 재결로 비로소 발생한다(s8). 기초가 계약이 아니어서 conditional로 적지 않았다."
-    },
-    {
      "name": "f5",
      "src": "s9",
      "quote": "위 전부명령의 청구금액인 금 10,048,700원",
@@ -159,12 +152,16 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "1995. 7. 7. 자 95타기2017, 2018호 채권압류 및 전부명령에 기하여",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "future_claim"
-   ],
+   "doctrines_used": [],
    "court_conclusion": "stands",
    "conclusion": {
     "src": "s10",
@@ -172,13 +169,13 @@
    },
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 다툰 점은 수용재결 전의 손실보상금 채권에 피전부적격이 있는지이고, hasBasis(발생의 기초·특정)와 expected(지급이 확실시됨)는 그에 대한 법원의 결론 구절에만 나온다. 사업인정 고시가 있으면 피전부적격이 있다는 이 판결의 법리는 규칙에 없다.",
+   "unproved_reason": "순환: 다툰 점은 수용재결 전의 손실보상금 채권에 피전부적격이 있는지이고, hasBasis(발생의 기초·특정), hasFaceValue(권면액), expected(지급이 확실시됨)는 그에 대한 법원의 결론 구절에서만 나온다. 사업인정 고시가 있으면 피전부적격이 있다는 이 판결의 법리는 규칙에 없다.",
    "partial": {
-    "goal": "ServedThird w ∧ Settled w ∧ (w.hasBasis = some true → w.expected → ClaimFit w)",
-    "proof": "exact ⟨Or.inl ⟨19950711, by simp [serviceDate, hf.f6, hf.f2]⟩, Or.inl hf.f3, fun h e => Or.inr (Or.inr ⟨hf.f4, h, e⟩)⟩"
+    "goal": "w.order = some .transfer ∧ ServedThird w ∧ Settled w",
+    "proof": "exact ⟨hf.f7, Or.inl ⟨19950711, by simp [serviceDate, hf.f6, hf.f2]⟩, Or.inl hf.f3⟩"
    },
-   "model": "ordered := some 19950707\nservedOn := some 19950711\nfinal := some true\nclaim := some .prospective\nseized := some 10048700",
-   "note": "파기 사유는 제2점(변제 합의의 대리권)이고 이 쟁점(제1점)은 원심이 유지되었다. 제2점은 영역 밖이다.",
+   "model": "order := some .transfer\nordered := some 19950707\nservedOn := some 19950711\nfinal := some true\nseized := some 10048700",
+   "note": "파기 사유는 제2점(변제 합의의 대리권)이고 이 쟁점(제1점)은 원심이 유지되었다. 제2점은 영역 밖이다. 수용재결(1996. 2. 13.)이 송달 뒤라는 날짜는 있으나 그 전의 채권을 장래 채권으로 보는 것은 s8 법리에 기대므로 claim을 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]

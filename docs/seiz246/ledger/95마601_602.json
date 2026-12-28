@@ -128,6 +128,12 @@
      "src": "s8",
      "quote": "재항고인이 이 사건 집행채권에 대하여 압류명령 및 전부명령을 얻은 신청외 1과 신청외 2에게 이를 변제함으로써 이 사건 집행채권이 소멸되었다는 사유",
      "prop": "w.ground = some .execClaimGone"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "이 사건 압류명령 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -137,7 +143,7 @@
    ],
    "status": "proved",
    "proof": "exact Or.inl hf.f1",
-   "model": "ground := some .execClaimGone",
+   "model": "ground := some .execClaimGone\norder := some .transfer",
    "note": "항고사유가 무엇이었는지만 옮겼고 실제로 소멸했다고 받지 않았다. 제2점(가집행면제 선고가 아니라 강제집행정지결정이 있었을 뿐이어서 추심명령만 해야 하는 경우가 아니라는 판단)은 어휘·목표가 없어 옮기지 않았다.",
    "same_case_doctrine": [
     "substantive_ground"

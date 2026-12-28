@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: absent_ground
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "채무자가 제3채무자에게 이 사건 채권압류 및 전부명령의 대상이 되는 채권을 가지고 있지 아니하다는 이유만으로 제1심법원의 이 사건 채권압류 및 전부명령을 취소하고" -/
-  f1 : w.ground = some .claimAbsent
+  f1 : w.ground = some .claimAbsentByDebtor
+  /-- [s8] 원문: "이 사건 채권압류 및 전부명령" -/
+  f2 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
   exact Or.inr (Or.inl hf.f1)
@@ -38,10 +40,11 @@ theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .claimAbsent }
+    ground := some .claimAbsentByDebtor
+    order := some .transfer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

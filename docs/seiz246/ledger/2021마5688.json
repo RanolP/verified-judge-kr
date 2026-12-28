@@ -99,14 +99,20 @@
      "src": "s10",
      "quote": "이 사건 채권압류 및 전부명령에 대해서도 즉시항고 및 재항고를 통하여 다투어 온 사실",
      "prop": "w.final = some false"
+    },
+    {
+     "src": "s10",
+     "quote": "이행권고결정에 기초하여 이 사건 채권압류 및 전부명령을 받은 사실",
+     "prop": "w.order = some .transfer",
+     "name": "f3"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "ordered := some 20200813\nfinal := some false",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 결론은 재항고 인용(명령 취소·신청 기각)이므로 가장 가까운 ground_proper로 적었다. 청구이의의 이유가 채권의 부존재라고 해서 ground를 execClaimGone으로 옮기면 규칙이 반대 결론(ground_improper)을 낸다. 법원이 본 사유는 채권의 부존재가 아니라 집행불허 확정판결 정본의 제출이다.",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "집행불허 확정판결(청구이의 인용)의 정본이 제출된 것은 적법한 취소사유라는 결론이다. Ground.titleCancelled는 집행권원인 재판 자체가 취소된 경우이고, 재판은 그대로인데 그에 기한 집행만 불허된 경우를 말하는 Ground 값이 없다.",
+   "model": "ordered := some 20200813\nfinal := some false\norder := some .transfer",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 정본 제출을 인정하는 구절이 있으면 ProperGround w가 바로 선다. 청구이의의 이유가 채권의 부존재라고 해서 ground를 execClaimGone으로 옮기지 않았다. 법원이 본 사유는 채권의 부존재가 아니라 집행불허 확정판결이다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "Ground.execBarred는 집행을 불허하는 재판의 정본을 제출했다는 사실을 요구한다. 판결문은 강제집행을 불허하는 취지의 판결이 선고되어 확정된 사실만 인정했고(s10), 그 정본이 제출되었다는 말은 일반 법리(s9)에만 있다. 이 사건에서 제출되었다는 것은 법원이 그 법리를 적용했다는 데서 나오는 추론이다.",
    "status": "unproved",
    "same_case_doctrine": []
   }

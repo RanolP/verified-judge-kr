@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: deposit_converted
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "당시 이 사건 예금은 금 162,117,401원이 남아 있었다" -/
   f1 : w.kind = some .deposit
@@ -35,9 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.ordered = some 19990329
   /-- [s14] 원문: "위 채권압류 및 전부명령은 같은 달 31. 제3채무자에게 송달되었는데" -/
   f4 : w.servedOn = some 19990331
+  /-- [s14] 원문: "위 채권압류 및 전부명령은 같은 달 31. 제3채무자에게 송달되었는데" -/
+  f5 : w.order = some .transfer
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.basicProperty = none
 
 theorem holding (w : World) (hf : Findings w) : NotExempt w := by
-  exact .depositOld hf.f1 (Or.inl ⟨_, hf.f2, by decide⟩)
+  exact .depositOld hf.f1 (by simp [hf.f6]) (Or.inl ⟨_, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +51,11 @@ def model : World :=
     kind := some .deposit
     filed := some 19990326
     ordered := some 19990329
-    servedOn := some 19990331 }
+    servedOn := some 19990331
+    order := some .transfer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

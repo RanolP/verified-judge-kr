@@ -141,10 +141,18 @@
      "quote": "공사금 채권 금 47,224,000원 전액은 이미 1977.12.26 위 소외 조합에 적법히 양도된 후여서",
      "prop": "w.claim = some .absent",
      "note": "송달(1978. 5. 11.) 전에 채권 전액이 제3자에게 이전했다. absent의 정의에 \"이미 이전했다\"가 든다."
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "위 압류 및 전부명령을 받아",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "absent_at_service"
+   ],
    "court_conclusion": "fails",
    "conclusion": {
     "src": "s13",
@@ -153,9 +161,11 @@
    "goal": "Ineffective w",
    "status": "proved",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f3))",
-   "model": "ordered := some 19780508\nservedOn := some 19780511\nclaim := some .absent",
+   "model": "order := some .transfer\nordered := some 19780508\nservedOn := some 19780511\nclaim := some .absent",
    "note": "다툰 점은 송달 뒤 양도계약이 해제되어 돌아온 채권에 효력이 미치는지이다. 양도 사실은 다툼이 없고 원심도 인정했다. 해제로 효력이 되살아나지 않는다는 부분은 규칙이 송달 당시의 상태만 보는 데 담겨 있다. 전부명령 뒤의 추가·증액 공사금에는 효력이 미치지 않는다는 판단(s16)은 피전부채권의 범위 문제라 따로 쟁점으로 세우지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "absent_at_service"
+   ]
   }
  ]
 }

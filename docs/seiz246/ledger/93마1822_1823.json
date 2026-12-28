@@ -83,6 +83,12 @@
      "src": "s7",
      "quote": "사용자의 임금채권에 관한 압류 및 전부명령이 허용되지 않는다고 풀이할 수도 없다",
      "prop": "w.objections = [.selfDebtor]"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "사용자의 임금채권에 관한 압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -96,7 +102,7 @@
     "goal": "w.objections ≠ [] ∧ ∀ o, o ∈ w.objections → Rebutted w o",
     "proof": "refine ⟨by simp [hf.f1], ?_⟩\nintro o ho\nsimp [hf.f1] at ho\nsubst ho\ntrivial"
    },
-   "model": "objections := [.selfDebtor]",
+   "model": "objections := [.selfDebtor]\norder := some .transfer",
    "note": "상계 금지(근로기준법 제36조 제1항·제25조)의 취지에 어긋난다는 사유도 판단했으나 Objection에 따로 없다. 집행채권자가 곧 제3채무자라는 사유와 한데 다루었다. 판결문이 \"급료나 퇴직금 등 임금채권\"이라고만 해 kind는 정하지 않았다.",
    "same_case_doctrine": [
     "self_debtor"

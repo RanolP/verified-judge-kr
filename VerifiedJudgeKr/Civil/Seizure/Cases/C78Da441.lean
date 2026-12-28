@@ -25,10 +25,12 @@ namespace I1
 **미증명** (rule_gap): 법원은 정지조건부 채권의 전부명령은 조건이 성취할 때 효력이 생기므로 집행채권이 아직 소멸하지 않았다고 보았다. 규칙의 Undischarged는 채권이 없거나 나중에 없는 것으로 확정된 경우만 담고, 조건 성취 전이라는 이유는 담지 않는다. 규칙은 송달 때 변제의 효과가 생긴다는 뒤의 판례(99다70716)를 따르므로 방향이 반대다. 다만 이 판결문에는 송달을 직접 말하는 구절이 없어 규칙이 반대 결론(FromService)까지 내지는 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1977.8.17 신청인이 신청외 서울사법서사 제2합동사무소의 구성원으로서 동사무소로 부터 매월받은 배당금청구채권에 관한 압류 및 전부명령을 받아 집행하였으나" -/
   f1 : w.ordered = some 19770817
+  /-- [s8] 원문: "압류 및 전부명령을 받아 집행하였으나" -/
+  f2 : w.order = some .transfer
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,11 +40,12 @@ structure Assessments (w : World) : Prop where
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     ordered := some 19770817
     claim := some .conditional }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

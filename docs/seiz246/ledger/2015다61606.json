@@ -283,6 +283,12 @@
      "src": "s34",
      "quote": "위 추심명령은 2014. 1. 15. 피고에게 송달되었다",
      "prop": "w.servedOn = some 20140115"
+    },
+    {
+     "name": "f6",
+     "src": "s33",
+     "quote": "압류 및 추심명령을 하였다",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -295,7 +301,7 @@
     "src": "s40",
     "quote": "압류가 금지되는 ‘보장성보험’에 해당하지 않는다"
    },
-   "model": "kind := some .insurance\nordered := some 20140113\nseized := some 24000000\ncreditorSurrender := some true\nservedOn := some 20140115",
+   "model": "kind := some .insurance\nordered := some 20140113\nseized := some 24000000\ncreditorSurrender := some true\nservedOn := some 20140115\norder := some .collect",
    "same_case_doctrine": []
   }
  ]

@@ -119,6 +119,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "채권압류 및 전부명령을 받아",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -132,8 +138,8 @@
    },
    "goal": "FromService w",
    "status": "proved",
-   "proof": "have hs : serviceDate w = some 19980527 := by simp [serviceDate, hf.f5, hf.f1]\nexact ⟨19980527, ⟨Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩",
-   "model": "servedOn := some 19980527\nfinal := some true\nclaim := some .conditional\nkind := some .wage",
+   "proof": "have hs : serviceDate w = some 19980527 := by simp [serviceDate, hf.f5, hf.f1]\nexact ⟨19980527, ⟨hf.f6, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩",
+   "model": "order := some .transfer\nservedOn := some 19980527\nfinal := some true\nclaim := some .conditional\nkind := some .wage",
    "note": "급여의 2분의 1 압류금지는 판결이 다루지 않았다.",
    "same_case_doctrine": []
   }

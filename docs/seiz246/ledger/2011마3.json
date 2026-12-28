@@ -199,12 +199,18 @@
      "src": "s17",
      "quote": "재항고인은 위 항고기각 결정에 대하여 재항고를 제기하는 한편",
      "prop": "w.final = some false"
+    },
+    {
+     "src": "s17",
+     "quote": "이 사건 채권압류 및 전부명령을 신청하였고, 제1심법원의 사법보좌관은 2010. 10. 6. 위 신청을 인용하였는데",
+     "prop": "w.order = some .transfer",
+     "name": "f3"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "ordered := some 20101006\nfinal := some false",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 재항고심에서 받은 것은 채무자회생법 제593조의 중지명령이고 개인회생절차가 개시되었다는 구절은 없어 ground를 rehabOpened로 옮기지 않았다. 중지명령을 말하는 Ground 값은 없다.",
+   "model": "ordered := some 20101006\nfinal := some false\norder := some .transfer",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 청구채권이 채권자목록에 기재된 개인회생채권인지는 법원이 심리하라고 남긴 점이므로 rehabListed를 옮기지 않았다. 그래서 규칙에서도 정지나 취소의 결론이 서지 않는다. 재항고심에서 받은 것은 채무자회생법 제593조의 중지명령이고 개인회생절차가 개시되었다는 구절은 없어 ground를 rehabOpened로 옮기지 않았다. 중지명령을 말하는 Ground 값은 없다.",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "정지의 요건인 \"집행채권이 채권자목록에 기재된 개인회생채권인지\"를 심리하라며 파기환송했고, 정지·취소해야 하는지의 결론은 내지 않았다.",
    "status": "unproved",

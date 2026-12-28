@@ -136,14 +136,22 @@
     },
     {
      "name": "f2",
-     "src": "s16",
-     "quote": "원심이 인정한 바와 같이 위 전부명령 당시 피전부채권이 이미 채무자인 피고 예음으로부터 제3자에게 양도되어 대항요건까지 갖추었다면",
+     "src": "s15",
+     "quote": "1998. 4. 1. 당시 피전부채권인 전세금반환채권이 이미 타에 양도되어 존재하지 아니하므로",
      "prop": "w.claim = some .absent",
-     "note": "송달 전에 채권이 제3자에게 이전했다. absent의 정의에 \"이미 이전했다\"가 든다. s15도 송달일 당시 이미 양도되었다고 한다."
+     "note": "원심이 인정한 사실이고 이 법원이 s16에서 \"원심이 인정한 바와 같이\" 이미 양도되어 대항요건까지 갖추었다고 전제했다."
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "이 사건 전부명령은",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "absent_at_service"
+   ],
    "court_conclusion": "fails",
    "conclusion": {
     "src": "s16",
@@ -152,9 +160,11 @@
    "goal": "Ineffective w",
    "status": "proved",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f2))",
-   "model": "servedOn := some 19980401\nclaim := some .absent",
+   "model": "order := some .transfer\nservedOn := some 19980401\nclaim := some .absent",
    "note": "파기한 것은 사해행위취소로 전부명령이 소급하여 유효하게 되었다는 원심 판단이다. 송달일과 양도 사실은 파기 사유가 아니고 이 법원이 그대로 전제했다. 취소판결로 되살아나지 않는다는 부분은 규칙이 송달 당시의 상태만 보는 데 담겨 있다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "absent_at_service"
+   ]
   }
  ]
 }

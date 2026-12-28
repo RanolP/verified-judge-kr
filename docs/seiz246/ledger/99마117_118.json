@@ -79,19 +79,19 @@
    },
    "findings": [
     {
-     "name": "f1",
      "src": "s8",
-     "quote": "당심에 이르러 위 채무명의에 기한 위 부동산가압류해방공탁금의 회수채권에 대한 강제집행을 정지한다는 결정 정본 및 위 강제집행을 불허한다는 확정판결 정본이 순차로 제출되었으므로",
-     "prop": "w.ground = some .stayDocument"
+     "quote": "위 강제집행을 불허한다는 확정판결 정본이 순차로 제출되었으므로",
+     "prop": "w.ground = some .execBarred",
+     "name": "f1"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "ground := some .stayDocument",
-   "note": "결론은 항고 인용(명령 취소·신청 기각)이므로 가장 가까운 ground_proper로 적었다. s7의 \"재판을 정지하여야 한다\"는 일반 법리이고, 이 사건은 정지 서류 뒤에 불허 확정판결까지 제출되어 곧바로 취소했으므로 suspend로 적지 않았다. World의 ground는 하나뿐이라 두 서류 가운데 어휘가 있는 정지결정 정본만 옮겼다.",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "집행불허 확정판결(청구이의 인용)의 정본이 제출된 것은 적법한 취소사유라는 결론이다. Ground.titleCancelled는 집행권원인 재판 자체가 취소된 경우이고, 재판은 그대로인데 그에 기한 집행만 불허된 경우를 말하는 Ground 값이 없다.",
-   "status": "unproved",
+   "model": "ground := some .execBarred",
+   "note": "재항고심에 집행정지결정 정본과 집행불허 확정판결 정본이 순차로 제출되었다. ground는 하나뿐이고 법원이 정지가 아니라 곧바로 취소한 근거는 뒤의 것이므로 execBarred로 옮겼다. s7의 \"재판을 정지하여야 한다\"는 정지 서류만 제출된 때의 법리다. 서류가 재항고심에서 제출되어도 된다는 법리는 규칙에 없다.",
+   "status": "proved",
+   "goal": "ProperGround w",
+   "proof": "exact Or.inr (Or.inl hf.f1)",
    "same_case_doctrine": []
   }
  ]

@@ -124,14 +124,20 @@
      "src": "s13",
      "quote": "원심에서 위 집행권원에 기한 강제집행을 정지한다는 결정 정본이 제출되었음",
      "prop": "w.ground = some .stayDocument"
+    },
+    {
+     "src": "s13",
+     "quote": "이 사건 채권압류 및 전부명령을 발하였는데",
+     "prop": "w.order = some .transfer",
+     "name": "f3"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "final := some false\nground := some .stayDocument",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 제출된 시점은 항고심(원심) 계속 중이다.",
+   "model": "final := some false\nground := some .stayDocument\norder := some .transfer",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 정지결정 정본은 항고심(원심) 계속 중에 제출되었고 원심이 항고를 기각하자 재항고했다.",
    "goal": "MustSuspend w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
+   "proof": "exact ⟨hf.f3, hf.f1, Or.inl hf.f2⟩",
    "status": "proved",
    "same_case_doctrine": []
   }

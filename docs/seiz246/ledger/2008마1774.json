@@ -160,6 +160,12 @@
      "src": "s16",
      "quote": "집행법원은 2008. 9. 3. 이를 받아들여 이 사건 채권압류 및 추심명령을 발령한 사실",
      "prop": "w.ordered = some 20080903"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "이 사건 채권압류 및 추심명령을 발령한 사실",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -167,12 +173,12 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "중심 쟁점은 압류금지채권의 돈이 들어온 예금을 압류당한 채무자의 이의신청서를 제246조 제2항의 압류명령 취소 신청으로 보아 판단해야 하는지다. 규칙은 제246조 제2항(압류금지 범위의 변경)과 신청서의 해석을 담지 않고, 허용된 목표에도 이 결론이 없다.",
-   "note": "예금이 압류금지채권이 아니라는 말은 일반 법리(s9)로만 나오고, 이 사건 예금에 대한 결론으로 적히지 않아 not_exempt로 두지 않았다. 보훈연금이 입금되었다는 것은 채무자의 신청 내용이다. 부분 증명은 규칙 depositOld의 두 요건이 사실에서 선다는 것이다.",
+   "note": "예금이 압류금지채권이 아니라는 말은 일반 법리(s9)로만 나오고, 이 사건 예금에 대한 결론으로 적히지 않아 not_exempt로 두지 않았다. 보훈연금이 입금되었다는 것은 채무자의 신청 내용이다. 부분 증명은 규칙 depositOld의 요건 가운데 예금이라는 것과 시기가 사실에서 선다는 것이다.",
    "conclusion": {
     "src": "s20",
     "quote": "압류명령의 취소 신청으로 보고 채권자와 채무자의 생활형편, 그 밖의 사정을 고려하여 압류명령의 전부 또는 일부의 취소 여부를 판단하였어야 함에도"
    },
-   "model": "kind := some .deposit\nordered := some 20080903",
+   "model": "kind := some .deposit\nordered := some 20080903\norder := some .collect",
    "partial": {
     "goal": "w.kind = some .deposit ∧ FiledBefore w 20110706",
     "proof": "exact ⟨hf.f1, Or.inr (Or.inl ⟨_, hf.f2, by decide⟩)⟩"

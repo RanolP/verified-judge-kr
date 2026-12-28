@@ -118,7 +118,9 @@
    "old_expect": null,
    "old_note": "",
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "rectified_retro"
+   ],
    "court_conclusion": "stands",
    "conclusion": {
     "src": "s16",
@@ -172,18 +174,28 @@
      "src": "s8",
      "quote": "1993. 4. 9. 서울민사지방법원 93카합2906호로 위 소외 1의 피고에 대한 이 사건 매매대금 반환청구채권에 관하여 가압류결정을 받아 같은 달 26. 위 가압류결정 정본이 피고에게 송달된 사실",
      "prop": "w.rivals = [{ kind := .provisional, date := some 19930426 }]"
+    },
+    {
+     "name": "f9",
+     "src": "s8",
+     "quote": "결국 이 사건 전부명령은 압류의 경합으로 무효라고 판단하였다",
+     "prop": "w.objections = [.overlap]"
+    },
+    {
+     "name": "f10",
+     "src": "s15",
+     "quote": "이 사건 압류 및 전부명령을 받고",
+     "prop": "w.order = some .transfer"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "규칙 serviceDate는 사망자인 제3채무자를 상속인으로 고친 경정(deadToHeir)도 경정결정이 송달된 때(1993. 5. 12.) 효력이 생긴다고 하고 이 판결을 출처로 든다. 그러나 이 판결은 반대로, 경정결정이 확정되면 당초 명령이 송달된 때(1993. 4. 1.)로 소급한다고 했다(s10, s13, s16). 경정결정 송달 때라는 것은 이 판결이 파기한 원심의 판단이다(s8, s17). 규칙대로면 1993. 4. 26. 송달된 가압류가 앞서게 되어 OverlapVoid가 서고 법원과 반대 결론이 난다.",
-   "partial": {
-    "goal": "Settled w ∧ ClaimFit w",
-    "proof": "exact ⟨Or.inl hf.f5, Or.inl hf.f6⟩"
-   },
-   "model": "ordered := some 19930330\nservedOn := some 19930401\nrectified := some .deadToHeir\nrectServedOn := some 19930512\nfinal := some true\nclaim := some .present\nseizedWhole := some true\nrivals := [{ kind := .provisional, date := some 19930426 }]",
-   "note": "경정결정 송달일은 판결문에 \"같은 해 5. 12.경\"으로 적혀 있어 1993. 5. 12.로 옮겼고, 가압류 송달일 \"같은 달 26.\"은 앞의 \"1993. 4. 9.\"에서 1993. 4. 26.로 풀었다. 가압류는 채권자 세 사람이 한 결정으로 받아 집행 하나로 옮겼다. s8의 사실은 s15가 \"원심이 적법히 확정한 사실관계\"로 받아들인 것이고, 원심의 경합·무효 판단은 쓰지 않았다. rules.json의 rectified_service 출처와 문구도 이 판결과 맞지 않는다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "goal": "Stands w",
+   "proof": "have hs : serviceDate w = some 19930401 := by simp only [serviceDate, hf.f3, hf.f2]\nrefine ⟨⟨hf.f10, Or.inl ⟨_, hs⟩, Or.inl hf.f5, Or.inl hf.f6⟩, by simp [hf.f9], ?_⟩\nintro o ho\nrw [hf.f9] at ho\ncases List.mem_singleton.mp ho\nrefine ⟨by simp [hf.f8], Or.inr (Or.inl ?_)⟩\nintro r hr\nrw [hf.f8] at hr\ncases List.mem_singleton.mp hr\nsimp [Rival.live, Rival.arrived, Rival.lapsed, hs, precedes]",
+   "model": "order := some .transfer\nordered := some 19930330\nservedOn := some 19930401\nrectified := some .deadToHeir\nrectServedOn := some 19930512\nfinal := some true\nclaim := some .present\nseizedWhole := some true\nrivals := [{ kind := .provisional, date := some 19930426 }]\nobjections := [.overlap]",
+   "note": "이 판결 자신의 법리(경정의 소급)로 증명했다. 경합이 서지 않는다는 것은 전제로 받지 않고 송달일의 선후(1993. 4. 1.과 4. 26.)에서 끌어냈다. objections의 구절은 원심이 든 무효 사유가 무엇인지 보이는 데만 썼고, 그 무효 판단은 s17에서 파기되었다. 사망자를 제3채무자로 한 명령이 무효이고 경정이 허용되지 않는다는 원심의 사유도 대법원이 배척했으나(s11~s13) objections 어휘에 없다. 경정결정 송달일은 \"같은 해 5. 12.경\"으로 적혀 있고, 가압류 송달일 \"같은 달 26.\"은 앞의 \"1993. 4. 9.\"에서 1993. 4. 26.로 풀었다. 가압류는 채권자 세 사람이 한 결정으로 받아 집행 하나로 옮겼고, 압류 범위의 전부 여부는 none으로 두었다. s8의 사실은 s15가 \"원심이 적법히 확정한 사실관계\"로 받아들였다.",
+   "same_case_doctrine": [
+    "rectified_retro"
+   ]
   }
  ]
 }

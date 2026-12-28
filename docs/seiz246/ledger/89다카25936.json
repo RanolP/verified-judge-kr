@@ -95,7 +95,7 @@
      "name": "f2",
      "src": "s7",
      "quote": "1987.2.5. 위 소외인의 설시 조세채납을 이유로 관할세무서장이 국세징수법에 따라 같은 임차인의 피고에 대한 임대차보증금 반환채권(위에서 본 피전부채권)중 설시 체납조세채권상당금액의 압류와 피고에 대한 통지가 행해졌고 또 같은 해 5.11. 같은 체납자의 별도 체납조세채권 징수를 위하여 같은 목적물 가운데 설시 조세채권 상당금액의 압류와 그 날짜의 피고에 대한 압류통지가 행해졌다는 사실",
-     "prop": "w.rivals = [{ kind := .tax, date := some 19870205 }, { kind := .tax, date := some 19870511 }]"
+     "prop": "w.rivals = [{ kind := .tax, whole := some false, date := some 19870205 }, { kind := .tax, whole := some false, date := some 19870511 }]"
     },
     {
      "name": "f3",
@@ -108,12 +108,18 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "원고의 이 사건 채권압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "status": "proved",
    "goal": "NoOverlap w",
-   "proof": "refine Or.inr (Or.inl ?_)\nintro r hr\nsimp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr\nrcases hr with h | h <;> subst h <;>\n  simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f4, hf.f1]",
-   "model": "servedOn := some 19861013\nrivals := [{ kind := .tax, date := some 19870205 }, { kind := .tax, date := some 19870511 }]\nclaim := some .conditional",
+   "proof": "refine ⟨by simp [hf.f2], Or.inr (Or.inl ?_)⟩\nintro r hr\nsimp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr\nrcases hr with h | h <;> subst h <;>\n  simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f4, hf.f1]",
+   "model": "order := some .transfer\nservedOn := some 19861013\nrivals := [{ kind := .tax, whole := some false, date := some 19870205 }, { kind := .tax, whole := some false, date := some 19870511 }]\nclaim := some .conditional",
    "note": "s7의 송달·압류 사실은 원심이 확정한 것이고 대법원은 그 법적 평가만 파기했다. 둘째 압류의 \"같은 해 5.11.\"은 1987. 5. 11.로 풀었다. 1987. 2. 5.에 임대차가 존속 중이었으므로 그 전인 송달 때도 종료 전이다. 판결은 \"경합\"이라는 말을 쓰지 않고 전부명령 뒤의 체납처분 압류는 효력이 없다고 했는데, 뒤의 압류가 전부명령을 막지 못한다는 뜻이어서 no_overlap으로 옮겼다. 전부명령이 유효하다는 결론(Stands)까지는 채무자에 대한 송달 구절이 없어 가지 못한다. 임대인의 채권 공제(s7, s8)는 영역 밖이다.",
    "same_case_doctrine": []
   }

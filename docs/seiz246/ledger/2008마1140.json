@@ -95,17 +95,23 @@
      "src": "s7",
      "quote": "재항고인은 2008. 5. 15. 사법보좌관의 위 처분에 대하여 즉시항고를 한 후",
      "prop": "w.final = some false"
+    },
+    {
+     "src": "s7",
+     "quote": "2008. 4. 25. 같은 법원 2008타채6383호로 채권압류 및 전부명령이 발령된 사실",
+     "prop": "w.order = some .transfer",
+     "name": "f4"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "filed := some 20080423\nordered := some 20080425\nfinal := some false",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 부분 증명은 새 법이 적용되고 확정되지 않았다는 것까지다.",
+   "model": "filed := some 20080423\nordered := some 20080425\nfinal := some false\norder := some .transfer",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 부분 증명은 새 법이 적용되는 전부명령이고 확정되지 않았다는 것까지다. 재항고인이 정지 사유를 항고사유로 삼지 않았어도 결론은 같다고 했다(s7).",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "채무자가 낸 것은 강제집행정지결정의 사본이다(\"강제집행정지결정의 사본을 제출한 사실\"). 법원은 제49조 제2호의 서류에 해당하는 것은 정본이라 하고, 정본을 제출하게 한 뒤 재판을 정지하라고 했다. Ground.stayDocument(제2호 서류를 제출했다)로 옮기면 사본 제출이라는 구절보다 더 말하게 된다. 사본만 제출된 상태를 말하는 어휘가 없다.",
    "partial": {
-    "goal": "NewProcedure w ∧ w.final = some false",
-    "proof": "exact ⟨Or.inl ⟨_, Or.inl hf.f1, by decide⟩, hf.f3⟩"
+    "goal": "w.order = some .transfer ∧ NewProcedure w ∧ w.final = some false",
+    "proof": "exact ⟨hf.f4, Or.inl ⟨_, Or.inl hf.f1, by decide⟩, hf.f3⟩"
    },
    "status": "unproved",
    "same_case_doctrine": []

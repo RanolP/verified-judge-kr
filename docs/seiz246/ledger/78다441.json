@@ -88,6 +88,12 @@
      "src": "s8",
      "quote": "1977.8.17 신청인이 신청외 서울사법서사 제2합동사무소의 구성원으로서 동사무소로 부터 매월받은 배당금청구채권에 관한 압류 및 전부명령을 받아 집행하였으나",
      "prop": "w.ordered = some 19770817"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "압류 및 전부명령을 받아 집행하였으나",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [
@@ -107,8 +113,8 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 정지조건부 채권의 전부명령은 조건이 성취할 때 효력이 생기므로 집행채권이 아직 소멸하지 않았다고 보았다. 규칙의 Undischarged는 채권이 없거나 나중에 없는 것으로 확정된 경우만 담고, 조건 성취 전이라는 이유는 담지 않는다. 규칙은 송달 때 변제의 효과가 생긴다는 뒤의 판례(99다70716)를 따르므로 방향이 반대다. 다만 이 판결문에는 송달을 직접 말하는 구절이 없어 규칙이 반대 결론(FromService)까지 내지는 않는다.",
-   "model": "ordered := some 19770817\nclaim := some .conditional",
-   "note": "결론 undischarged는 가장 가까운 것을 골랐다. 이 판결은 채권의 부존재가 아니라 조건 미성취를 이유로 삼았다.",
+   "model": "order := some .transfer\nordered := some 19770817\nclaim := some .conditional",
+   "note": "규칙과 어긋남: 정지조건부 채권의 전부명령은 조건이 성취할 때 효력이 생긴다는 이 판결의 말은 conditional_claim(84마13)과 FromService의 방향과 반대다. 결론 undischarged는 가장 가까운 것을 골랐다. 이 판결은 채권의 부존재가 아니라 조건 미성취를 이유로 삼았다.",
    "same_case_doctrine": []
   }
  ]

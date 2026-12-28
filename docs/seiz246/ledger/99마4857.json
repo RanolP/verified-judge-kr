@@ -166,6 +166,18 @@
      "src": "s14",
      "quote": "위 채권압류 및 전부명령은 같은 달 31. 제3채무자에게 송달되었는데",
      "prop": "w.servedOn = some 19990331"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "위 채권압류 및 전부명령은 같은 달 31. 제3채무자에게 송달되었는데",
+     "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.basicProperty = none"
     }
    ],
    "assessments": [],
@@ -174,8 +186,8 @@
    ],
    "goal": "NotExempt w",
    "status": "proved",
-   "proof": "exact .depositOld hf.f1 (Or.inl ⟨_, hf.f2, by decide⟩)",
-   "model": "kind := some .deposit\nfiled := some 19990326\nordered := some 19990329\nservedOn := some 19990331",
+   "proof": "exact .depositOld hf.f1 (by simp [hf.f6]) (Or.inl ⟨_, hf.f2, by decide⟩)",
+   "model": "kind := some .deposit\nfiled := some 19990326\nordered := some 19990329\nservedOn := some 19990331\norder := some .transfer",
    "note": "\"같은 달\"은 앞의 \"1999. 3. 26.\"에서 1999년 3월이다. 원심결정 일부를 파기했으나 사유는 채무자의 신청 없이 압류명령을 취소했다는 것이고 인정사실은 다투지 않았다.",
    "same_case_doctrine": [
     "deposit_converted"

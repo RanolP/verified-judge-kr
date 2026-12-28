@@ -111,6 +111,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "본건 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -118,16 +124,16 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "구법 적용(OldProcedure)을 보일 신청일·발령일·송달일을 전부명령의 날짜로 말하는 구절이 없다. 당사자 표시 부분의 원심 결정일(1983.12.13.)이 전부명령일로 보이나 판결문이 그렇게 말하지 않아 넣지 않았다. 양쪽에 대한 송달은 증명했다.",
-   "note": "날짜 하나만 있으면 이 판결 자신의 법리(old_closed)로 AppealClosed가 선다.",
+   "note": "날짜 하나만 있으면 이 판결 자신의 법리(old_closed)로 AppealClosed가 선다. 1990년 개정 전의 결정이라 종전 규정을 적용한다고 따로 말한 구절이 없으므로 oldLaw도 넣지 않았다.",
    "conclusion": {
     "src": "s12",
     "quote": "강제집행은 종료되었다고 할 것이니 그 기본이 되는 채무명의에 위법이 있다는 점을 들고 강제집행상의 불복방법으로 본건 전부명령에 대하여만 본건 특별항고는 이유없다고 할 것이다"
    },
    "partial": {
     "goal": "ServedThird w ∧ w.debtorServed = some true",
-    "proof": "exact ⟨Or.inr ⟨hf.f3, hf.f1⟩, hf.f2⟩"
+    "proof": "exact ⟨Or.inr ⟨by simp [hf.f3], hf.f1⟩, hf.f2⟩"
    },
-   "model": "thirdServed := some true\ndebtorServed := some true",
+   "model": "thirdServed := some true\ndebtorServed := some true\norder := some .transfer",
    "same_case_doctrine": []
   }
  ]

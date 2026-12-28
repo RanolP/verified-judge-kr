@@ -23,6 +23,13 @@ namespace VJK.Civil.Seizure
 
 /-! ## 원자 사실의 어휘 -/
 
+/-- 다투어진 명령의 종류(사실). 확정과 경합의 규칙(제229조 제5항·제7항·제8항)은 전부명령에만 적용된다. -/
+inductive OrderKind
+  | transfer
+  | collect
+  | attachOnly
+  deriving Repr, DecidableEq
+
 /-- 압류된 채권의 종류(사실). -/
 inductive Kind
   /-- 법령에 규정된 부양료·유족부조료(제246조 제1항 제1호). -/
@@ -55,7 +62,9 @@ inductive Kind
   | retirementPension
   /-- 국가·지방자치단체 등에 대한 보조금·지원금 청구권. -/
   | subsidy
-  /-- 위 어디에도 들지 않는 채권(임대차보증금, 공사대금, 매매대금 등). -/
+  /-- 주택 임대차보증금 반환채권. 소액보증금인지에 따라 갈리므로 이것만으로는 압류금지 여부가 정해지지 않는다. -/
+  | leaseDeposit
+  /-- 위 어디에도 들지 않는 채권(공사대금, 매매대금 등). 압류금지 여부가 다투어진 채권을 여기에 넣으면 순환이다. -/
   | ordinary
   deriving Repr, DecidableEq
 
@@ -96,18 +105,21 @@ inductive Lapse
   | after
   /-- 그 날짜. -/
   | on (d : Date)
+  /-- 앞선 전부명령이 확정되어 그 부분의 채권이 이미 그 채권자에게 옮겨 갔다. -/
+  | transferred
   deriving Repr, DecidableEq
 
 /-- 판결이 압류 경합과 관련해 든 다른 채권자의 집행 하나. -/
 structure Rival where
   kind : RivalKind
-  /-- 피압류채권의 전부를 압류했다. -/
-  whole : Bool := false
+  /-- 피압류채권의 전부를 압류했는지. 판결문이 액수를 한정하지 않고 "그 채권을 압류"라고 하면 `some true`,
+  일부만 압류했으면 `some false`, 알 수 없으면 `none`. -/
+  whole : Option Bool := none
   /-- 압류액. 판결문에 없으면 `none`. -/
   amount : Option Won := none
   /-- 전부명령 송달과의 선후. 판결문이 날짜만 말하면 `none`으로 두고 `date`에 적는다. -/
   timing : Option Timing := none
-  /-- 제3채무자에게 송달된 날. -/
+  /-- 제3채무자에게 송달된 날. 배당요구는 배당요구를 한 날이다. -/
   date : Option Date := none
   /-- 효력을 잃은 때. 판결문에 실효를 말하는 구절이 없으면 `none`(효력이 이어진다). -/
   lapse : Option Lapse := none
@@ -139,14 +151,18 @@ inductive Objection
 inductive Ground
   /-- 집행채권의 소멸·부존재·이전 같은 실체상의 사유. -/
   | execClaimGone
-  /-- 피압류채권이 존재하지 않는다. -/
-  | claimAbsent
+  /-- 채무자가 피압류채권이 존재하지 않는다고 항고했다. 제3채무자의 항고는 다루지 않는다. -/
+  | claimAbsentByDebtor
   /-- 면책결정이 확정되었다. -/
   | dischargeFinal
   /-- 집행증서가 무권대리인의 촉탁으로 작성되었다. -/
   | deedUnauthorized
   /-- 집행권원이 된 (가집행선고부) 재판이 취소되어 집행력을 잃었다. -/
   | titleCancelled
+  /-- 집행을 허가하지 않는 취지의 집행력 있는 재판의 정본을 제출했다(제49조 제1호). -/
+  | execBarred
+  /-- 신청 전에 이미 그 집행권원에 기한 강제집행이 정지되어 있었다. -/
+  | stayedBefore
   /-- 전부명령 뒤에 제49조 제2호·제4호의 서류를 제출했다. -/
   | stayDocument
   /-- 전부명령 확정 전에 채무자에 대한 개인회생절차가 개시되었다. -/
@@ -156,6 +172,10 @@ inductive Ground
 /-- 한 쟁점의 세계. -/
 structure World where
   -- 명령과 송달
+  /-- 다투어진 명령의 종류. -/
+  order : Option OrderKind
+  /-- 판결이 1990. 9. 1. 전의 구 민사소송법(종전 규정)을 이 사건에 적용한다고 말했다. -/
+  oldLaw : Option Bool
   /-- 압류·전부명령 신청이 접수된 날. -/
   filed : Option Date
   /-- 명령이 발령된 날. -/
@@ -181,9 +201,11 @@ structure World where
   claim : Option ClaimState
   /-- 장래 채권의 발생 기초인 법률관계가 이미 있어 채권을 특정할 수 있다. -/
   hasBasis : Option Bool
+  /-- 장래 채권에 권면액이 있다. -/
+  hasFaceValue : Option Bool
   /-- [평가] 장래 채권이 가까운 장래에 발생할 것이 상당한 정도로 기대된다. -/
   expected : Prop
-  /-- 전부명령 송달 당시의 (계약상) 채권액. 나중에 확정된 액수가 아니다. -/
+  /-- 전부명령 송달 당시의 (계약상) 채권액 가운데 압류할 수 있는 부분. 나중에 확정된 액수가 아니다. -/
   claimAmount : Option Won
   /-- 이 채권자의 압류액. -/
   seized : Option Won
@@ -194,7 +216,8 @@ structure World where
   -- 경합
   /-- 판결이 든 다른 채권자의 집행 목록. -/
   rivals : List Rival
-  /-- 이 채권자가 저당권의 물상대위 등 우선변제권에 기해 전부명령을 받았다. 판결문에 표기가 없으면 `none`. -/
+  /-- 이 채권자가 저당권의 물상대위 등 담보권 실행의 방법으로 전부명령을 받았다. 우선변제권자라도 집행권원에 기한
+  강제집행으로 받았으면 `some true`가 아니다(90다카24816). 판결문에 표기가 없으면 `none`. -/
   priority : Option Bool
   -- 압류금지
   /-- 다른 법률의 압류금지 조항이 당시 시행되고 있었다. -/
@@ -203,6 +226,12 @@ structure World where
   useRestricted : Option Bool
   /-- 채무자의 예금 등 개인별 잔액의 합계. -/
   balance : Option Won
+  /-- 제195조 제3호로 압류하지 못한 금전과 생계비계좌 예금의 합계(시행령 제7조 단서의 공제). -/
+  otherExempt : Option Won
+  /-- 채무자가 자연인이다. -/
+  naturalPerson : Option Bool
+  /-- 예금이 사립학교 기본재산이다. 판결문에 기본재산이라는 표기가 없으면 `none`. -/
+  basicProperty : Option Bool
   /-- 판결이 적용한 제246조(또는 시행령) 개정규정의 시행일. 신청일이 판결문에 없을 때 쓴다.
   개정규정은 시행 뒤에 접수된 신청부터 적용되므로 신청일은 이 날 이후다. -/
   version246 : Option Date
@@ -215,6 +244,14 @@ structure World where
   -- 그 밖의 실체 사유
   /-- 집행채무자로 적힌 상속인이 적법하게 상속을 포기했다. -/
   renounced : Option Bool
+  /-- 집행권원 자체가 무효다(집행증서가 무권대리인의 촉탁으로 작성된 경우 등). -/
+  titleVoid : Option Bool
+  /-- 집행채권이 개인회생채권자목록에 적힌 개인회생채권이다. -/
+  rehabListed : Option Bool
+  /-- 변제계획이 인가되었다. 판결문에 표기가 없으면 `none`. -/
+  planApproved : Option Bool
+  /-- 면책결정이 확정된 뒤에 이 명령이 신청되어 발령되었다. -/
+  afterDischarge : Option Bool
   /-- 판결이 판단한 무효 사유 목록. -/
   objections : List Objection
   /-- 즉시항고의 사유. -/
@@ -234,13 +271,13 @@ def FiledBefore (w : World) (c : Date) : Prop :=
   Before w.filed c ∨ Before w.ordered c ∨ Before w.servedOn c
 
 /-- 어느 버전의 규정을 적용할지 정하는 날이다: 신청일 또는 판결이 적용한 개정규정의 시행일. -/
-def AsOf (w : World) (d : Date) : Prop := w.filed = some d ∨ w.version246 = some d
+def AsOf (w : World) (d : Date) : Prop := w.filed = some d ∨ (w.filed = none ∧ w.version246 = some d)
 
 /-- 신청이 `c` 이후에 접수되었다. 명령일만으로는 서지 않는다. -/
 def FiledFrom (w : World) (c : Date) : Prop := ∃ d, AsOf w d ∧ c ≤ d
 
 /-- 확정이 필요 없던 구 민사소송법이 적용된다. -/
-def OldProcedure (w : World) : Prop := FiledBefore w 19900901
+def OldProcedure (w : World) : Prop := FiledBefore w 19900901 ∨ w.oldLaw = some true
 
 /-- 확정되어야 효력이 생기는 법이 적용된다. -/
 def NewProcedure (w : World) : Prop := FiledFrom w 19900901 ∨ w.execAct = some true
@@ -248,17 +285,19 @@ def NewProcedure (w : World) : Prop := FiledFrom w 19900901 ∨ w.execAct = some
 /-! ## 압류와 전부명령의 성립: 제227조 제2항·제3항, 제229조 제3항·제4항·제7항 -/
 
 /-- 효력이 문제되는 송달일.
-[법리] 추심명령을 전부명령으로 고친 경정결정이나 사망자인 제3채무자를 상속인으로 고친 경정결정은
-당초 명령의 송달 때로 거슬러 올라가지 않고 경정결정이 제3채무자에게 송달된 때 효력이 생긴다
-(2000다72589, 95다15667). -/
+[법리] 경정결정이 확정되면 원칙으로 당초 명령이 제3채무자에게 송달된 때로 거슬러 올라가 효력이 생긴다.
+사망자인 제3채무자를 상속인으로 고친 경우도 그렇다(95다15667: 이때 `servedOn`은 상속인이 원본을 실제로 받은 날).
+[법리] 추심명령을 전부명령으로 고친 것처럼 내용을 실질적으로 바꾼 경정은 거슬러 올라가지 않고 경정결정이
+송달된 때 효력이 생긴다(2000다72589). -/
 def serviceDate (w : World) : Option Date :=
   match w.rectified with
-  | some _ => w.rectServedOn
+  | some .collectToTransfer => w.rectServedOn
+  | some .deadToHeir => w.servedOn
   | none => w.servedOn
 
 /-- 제3채무자에게 송달되었다. -/
 def ServedThird (w : World) : Prop :=
-  (∃ d, serviceDate w = some d) ∨ (w.rectified = none ∧ w.thirdServed = some true)
+  (∃ d, serviceDate w = some d) ∨ (w.rectified ≠ some .collectToTransfer ∧ w.thirdServed = some true)
 
 /-- 전부명령이 더 다툴 수 없게 되어 효력이 생길 수 있다. 구법에서는 채무자와 제3채무자에 대한 송달로 족하다. -/
 def Settled (w : World) : Prop :=
@@ -266,14 +305,14 @@ def Settled (w : World) : Prop :=
 
 /-- 피압류채권이 전부될 수 있는 상태다.
 [법리] 존부나 액수가 불확실해도 기초 계약이 있으면 된다(84마13). 그 밖의 장래 채권은 기초인 법률관계가 있어
-특정할 수 있고 가까운 장래에 발생할 것이 상당한 정도로 기대되어야 한다(2002다7527). -/
+특정할 수 있고 권면액이 있으며 가까운 장래에 발생할 것이 상당한 정도로 기대되어야 한다(2002다7527). -/
 def ClaimFit (w : World) : Prop :=
   w.claim = some .present ∨ w.claim = some .conditional ∨
-  (w.claim = some .prospective ∧ w.hasBasis = some true ∧ w.expected)
+  (w.claim = some .prospective ∧ w.hasBasis = some true ∧ w.hasFaceValue = some true ∧ w.expected)
 
 /-- 전부명령의 본문 요건을 갖췄다: 제3채무자 송달, 확정, 피압류채권의 존재.
 막는 사유(경합·압류금지 등)가 없다는 것까지 말하지는 않는다. -/
-def Perfected (w : World) : Prop := ServedThird w ∧ Settled w ∧ ClaimFit w
+def Perfected (w : World) : Prop := w.order = some .transfer ∧ ServedThird w ∧ Settled w ∧ ClaimFit w
 
 /-! ## 압류의 경합: 제229조 제5항, 제235조 (구 민사소송법 제563조 제5항, 제568조의2) -/
 
@@ -293,11 +332,13 @@ def Rival.arrived (w : World) (r : Rival) : Option Bool :=
     | _, _ => none
 
 /-- 전부명령 송달 전에 효력을 잃었는지.
-[법리] 신청을 취하해도 취하 통지가 제3채무자에게 송달되어야 효력이 없어진다(2000다19373). -/
+[법리] 신청을 취하해도 취하 통지가 제3채무자에게 송달되어야 효력이 없어진다(2000다19373).
+[법리] 앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다(2004다29354). -/
 def Rival.lapsed (w : World) (r : Rival) : Option Bool :=
   match r.lapse with
   | none => some false
   | some .before => some true
+  | some .transferred => some true
   | some .after => some false
   | some (.on d) =>
     match serviceDate w with
@@ -317,32 +358,52 @@ def liveSum (w : World) : List Rival → Won
   | [] => 0
   | r :: rs => (if r.live w = some true then r.amount.getD 0 else 0) + liveSum w rs
 
-/-- 압류가 경합되어 전부명령이 효력이 없다.
+/-- 채권의 일부만 특정해 한 체납처분 압류다. -/
+def Rival.PartTax (r : Rival) : Prop := r.kind = .tax ∧ r.whole ≠ some true
+
+instance (r : Rival) : Decidable r.PartTax := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- 압류가 경합되어 전부명령 전체가 효력이 없다.
 * 송달 때까지 살아 있는 다른 집행이 있고,
 * 그것이 채권 전부에 대한 것이거나 배당요구이거나, 이 채권자가 채권 전부를 압류했거나(제235조 제2항),
   압류액의 합이 송달 당시의 채권액을 넘는다(제235조 제1항).
 * [법리] 합이 채권액을 넘지 않으면 경합이 아니다(2001다68839). 장래의 불확정채권도 송달 당시의 계약상
   채권액으로 견준다(95다4681, 98다15439).
-* [법리] 체납처분 압류도 다른 채권자의 압류다(2013다203833).
-* [법리] 저당권 등 우선변제권에 기한 전부명령에는 적용하지 않는다(2008다65396). 판결문에 그런 표기가 없어야 이 명제가 선다. -/
+* [법리] 체납처분 압류도 제229조 제5항의 다른 채권자의 압류다(2013다203833). 다만 채권의 일부에 대한 체납처분
+  압류는 전부로 확장되지 않으므로(91다12233) 전체를 무효로 만들지 않는다(`PartOverlap`).
+* 담보권 실행의 방법으로 받은 전부명령에는 적용하지 않는다. 판결문에 그런 표기가 없어야 이 명제가 선다. -/
 def OverlapVoid (w : World) : Prop :=
-  w.priority ≠ some true ∧
+  w.order = some .transfer ∧ w.priority ≠ some true ∧
   ((∃ r, r ∈ w.rivals ∧ r.live w = some true ∧
-      (r.whole = true ∨ r.kind = .demand ∨ w.seizedWhole = some true)) ∨
-   ((∃ r, r ∈ w.rivals ∧ r.live w = some true) ∧
+      (r.whole = some true ∨ r.kind = .demand ∨ (w.seizedWhole = some true ∧ r.kind ≠ .tax))) ∨
+   ((∃ r, r ∈ w.rivals ∧ r.live w = some true) ∧ (∀ r, r ∈ w.rivals → ¬ r.PartTax) ∧
      ∃ c s, w.claimAmount = some c ∧ w.seized = some s ∧ c < s + liveSum w w.rivals))
 
+/-- 전부명령이 앞선 체납처분 압류액 `n`만큼만 효력이 없고 나머지에서는 효력이 있다.
+[법리] 91다12233. 다른 집행이 모두 채권의 일부에 대한 체납처분 압류이고 액수를 모두 알 때만 선다. -/
+def PartOverlapBy (w : World) (n : Won) : Prop :=
+  w.order = some .transfer ∧ w.rivals ≠ [] ∧
+  (∀ r, r ∈ w.rivals → r.live w = some true ∧ r.kind = .tax ∧ r.whole = some false ∧ ∃ a, r.amount = some a) ∧
+  n = liveSum w w.rivals ∧ 0 < n ∧
+  ∃ c, w.claimAmount = some c ∧ n < c ∧
+    (w.seizedWhole = some true ∨ ∃ s, w.seized = some s ∧ c < s + n)
+
+/-- 전부명령이 일부에서만 효력이 없다. -/
+def PartOverlap (w : World) : Prop := ∃ n, PartOverlapBy w n
+
 /-- 판결이 든 다른 집행으로는 전부명령이 무효가 되지 않는다. 필요한 사실이 모두 알려져야 선다.
-* 우선변제권에 기한 전부명령이거나,
+판결이 든 집행이 없으면 서지 않는다.
+* [법리] 담보권 실행의 방법으로 받은 전부명령이고 다른 집행이 모두 일반채권자의 압류·가압류이거나(2008다65396),
 * 다른 집행이 모두 송달 뒤에 왔거나 송달 전에 효력을 잃었거나,
 * 압류액을 모두 알고 그 합이 송달 당시의 채권액을 넘지 않는다. -/
 def NoOverlap (w : World) : Prop :=
-  w.priority = some true ∨
+  w.rivals ≠ [] ∧
+  ((w.priority = some true ∧ ∀ r, r ∈ w.rivals → r.kind = .attachment ∨ r.kind = .provisional) ∨
   (∀ r, r ∈ w.rivals → r.live w = some false) ∨
   ((∀ r, r ∈ w.rivals → r.live w = some false ∨
-      (r.live w = some true ∧ r.whole = false ∧ r.kind ≠ .demand ∧ ∃ a, r.amount = some a)) ∧
+      (r.live w = some true ∧ r.whole = some false ∧ r.kind ≠ .demand ∧ ∃ a, r.amount = some a)) ∧
     w.seizedWhole ≠ some true ∧
-    ∃ c s, w.claimAmount = some c ∧ w.seized = some s ∧ s + liveSum w w.rivals ≤ c)
+    ∃ c s, w.claimAmount = some c ∧ w.seized = some s ∧ s + liveSum w w.rivals ≤ c))
 
 /-! ## 압류금지채권: 제246조 (구 민사소송법 제579조) -/
 
@@ -381,23 +442,26 @@ inductive ExemptScope (w : World) : Scope → Prop
   | alimony : w.kind = some .alimony → ExemptScope w .whole
   | aid : w.kind = some .aid → ExemptScope w .whole
   | soldier : w.kind = some .soldier → ExemptScope w .whole
-  /-- 하한·상한이 없던 때의 급여는 2분의 1이다. -/
-  | wageOld : w.kind = some .wage → FiledBefore w 20050728 → ExemptScope w .half
+  /-- 하한·상한이 없던 때의 급여는 2분의 1이다. 부칙에 압류명령의 적용례가 없어 명령이나 송달이 시행 전인 경우만 옮겼다. -/
+  | wageOld : w.kind = some .wage → (Before w.ordered 20050728 ∨ Before w.servedOn 20050728) → ExemptScope w .half
   /-- 퇴직금은 시기와 관계없이 2분의 1이다. -/
   | severance : w.kind = some .severance → ExemptScope w .half
   /-- 제6호는 2010. 7. 23. 법률 제10376호 공포일부터다. -/
   | smallDeposit : w.kind = some .smallDeposit → FiledFrom w 20100723 → ExemptScope w .whole
   /-- 제246조의2의 생계비계좌는 2026. 2. 1. 이후 신청부터다(법률 제20733호 부칙 제2조). -/
   | livingAccount : w.kind = some .livingAccount → FiledFrom w 20260201 → ExemptScope w .whole
-  /-- 생계비 예금: 잔액이 기준액 이하면 전부를 압류하지 못한다(법률 제10539호 부칙 ②, 2011. 7. 6.). -/
-  | depositSmall {d : Date} {f b : Won} : w.kind = some .deposit → AsOf w d →
-      livingFloor d = some f → w.balance = some b → b ≤ f → ExemptScope w .whole
-  /-- 잔액이 기준액을 넘으면 기준액까지 압류하지 못한다. -/
-  | depositLarge {d : Date} {f b : Won} : w.kind = some .deposit → AsOf w d →
-      livingFloor d = some f → w.balance = some b → f < b → ExemptScope w (.upTo f)
+  /-- 생계비 예금: 자연인의 잔액이 기준액에서 공제액을 뺀 금액 이하면 전부를 압류하지 못한다
+  (법률 제10539호 부칙 ②, 2011. 7. 6.; 시행령 제7조와 그 단서). -/
+  | depositSmall {d : Date} {f b o : Won} : w.kind = some .deposit → w.naturalPerson = some true → AsOf w d →
+      livingFloor d = some f → w.balance = some b → w.otherExempt = some o → b ≤ f - o → ExemptScope w .whole
+  /-- 잔액이 그 금액을 넘으면 그 금액까지 압류하지 못한다. -/
+  | depositLarge {d : Date} {f b o : Won} : w.kind = some .deposit → w.naturalPerson = some true → AsOf w d →
+      livingFloor d = some f → w.balance = some b → w.otherExempt = some o → 0 < f - o → f - o < b →
+      ExemptScope w (.upTo (f - o))
   /-- [법리] 압류금지채권의 돈이 예금계좌에 들어가면 그 예금은 압류금지채권이 아니다(96마1302, 99마4857).
-  생계비 예금 조항이 생기기 전의 신청이면 금지되는 부분이 없다. -/
-  | depositOld : w.kind = some .deposit → FiledBefore w 20110706 → ExemptScope w .nothing
+  생계비 예금 조항이 생기기 전의 신청이면 금지되는 부분이 없다. 사립학교 기본재산인 예금은 따로 제한되므로
+  뺀다(2002마2209). -/
+  | depositOld : w.kind = some .deposit → w.basicProperty ≠ some true → FiledBefore w 20110706 → ExemptScope w .nothing
   /-- 시행령 제6조 제1항 제3호 가목: 채권자가 해지해 생기는 보장성보험의 해약환급금(2011. 7. 6. 이후 신청).
   [법리] 만기환급금이 납입보험료 총액을 넘지 않으면 보장성보험이다(2015다50286). 넘어도 보장성보험일 수 있는
   예외와 제6조 제1항의 나머지 호는 옮기지 않았다. -/
@@ -425,14 +489,17 @@ def NotExempt (w : World) : Prop := ExemptScope w .nothing
 /-- 전부명령이 실체상 효력이 없다.
 * 압류의 경합(제229조 제5항), 확정되지 않음(제229조 제7항), 피압류채권의 부존재(제231조 단서).
 * [법리] 압류금지채권에 대한 압류·전부명령은 실체상 효력이 없다(86다카1588).
-* [법리] 적법하게 상속을 포기한 사람을 집행채무자로 한 전부명령은 실체상 효력이 없다(2002다41602). -/
+* [법리] 적법하게 상속을 포기한 사람을 집행채무자로 한 전부명령은 실체상 효력이 없다(2002다41602).
+* [법리] 무권대리인의 촉탁으로 작성된 집행증서처럼 집행권원이 무효면 전부명령이 확정되어도 같다(2016다22837). -/
 def Ineffective (w : World) : Prop :=
   OverlapVoid w ∨ Exempt w ∨ w.claim = some .absent ∨
-  (NewProcedure w ∧ w.final = some false) ∨ w.renounced = some true
+  (w.order = some .transfer ∧ NewProcedure w ∧ w.final = some false) ∨ w.renounced = some true ∨
+  w.titleVoid = some true
 
 /-- 무효 사유가 서지 않는다. 사유마다 따로 세운다.
 [법리] 집행채권의 소멸(95다45460), 양도금지 특약(2001다71699), 집행채권자와 제3채무자가 같다는 것(93마1822)은
-전부명령의 효력을 막지 않는다. -/
+전부명령의 효력을 막지 않는다. 집행권원 자체의 무효는 여기에 들지 않는다. 반사회적 법률행위의 수단으로 쓰인
+경우 등 "특별한 사정"의 예외(2004다70024)는 옮기지 않았다. -/
 def Rebutted (w : World) : Objection → Prop
   | .overlap => NoOverlap w
   | .exemption => NotExempt w
@@ -440,11 +507,13 @@ def Rebutted (w : World) : Objection → Prop
   | .noAssignClause => True
   | .selfDebtor => True
 
-/-- 전부명령이 본문 요건을 갖췄고 판결이 판단한 무효 사유가 모두 서지 않는다. -/
+/-- 전부명령이 본문 요건을 갖췄고 판결이 판단한 무효 사유가 모두 서지 않는다.
+판결이 판단하지 않은 다른 무효 사유까지 없다고 말하지는 않는다. -/
 def Stands (w : World) : Prop :=
   Perfected w ∧ w.objections ≠ [] ∧ ∀ o, o ∈ w.objections → Rebutted w o
 
-/-- 채무 변제의 효과가 `d`에 생긴다(제231조 본문: 확정되면 제3채무자에게 송달된 때로 거슬러 올라간다). -/
+/-- 채무 변제의 효과가 `d`에 생긴다(제231조 본문: 확정되면 제3채무자에게 송달된 때로 거슬러 올라간다).
+본문 요건과 시점만 말한다. 다른 무효 사유가 없다고 말하지는 않는다. -/
 def DischargedOn (w : World) (d : Date) : Prop := Perfected w ∧ serviceDate w = some d
 
 /-- 변제의 효과가 확정된 때나 채권액이 정해진 때가 아니라 송달된 때 생긴다. -/
@@ -456,19 +525,32 @@ def Undischarged (w : World) : Prop := w.claim = some .absent ∨ w.laterAbsent 
 
 /-! ## 불복: 제227조 제4항, 제229조 제6항·제8항 -/
 
-/-- [법리] 적법한 항고사유가 아니다. 실체상의 사유(95마601), 피압류채권의 부존재(92마213, 2003마1667),
-면책결정의 확정(2013마1438), 집행증서의 무권대리 촉탁(98마1535). -/
+/-- [법리] 특별한 사정이 없으면 적법한 항고사유가 아니다. 실체상의 사유(95마601), 채무자가 말하는 피압류채권의
+부존재(92마213, 2003마1667), 면책결정이 확정된 뒤 신청되어 발령된 명령에 대한 면책의 확정(2013마1438),
+집행증서의 무권대리 촉탁(98마1535). -/
 def ImproperGround (w : World) : Prop :=
-  w.ground = some .execClaimGone ∨ w.ground = some .claimAbsent ∨
-  w.ground = some .dischargeFinal ∨ w.ground = some .deedUnauthorized
+  w.ground = some .execClaimGone ∨ w.ground = some .claimAbsentByDebtor ∨
+  (w.ground = some .dischargeFinal ∧ w.afterDischarge = some true) ∨ w.ground = some .deedUnauthorized
 
-/-- [법리] 집행권원인 재판이 취소된 것은 적법한 항고사유다(2006마75). -/
-def ProperGround (w : World) : Prop := w.ground = some .titleCancelled
+/-- 명령을 취소해야 하는 항고사유다.
+* [법리] 집행권원인 재판이 취소되었다(2006마75).
+* 집행을 허가하지 않는 재판의 정본이 제출되었다(제49조 제1호, 제50조).
+* [법리] 신청 전에 이미 강제집행이 정지되어 있었다(2008마892). -/
+def ProperGround (w : World) : Prop :=
+  w.ground = some .titleCancelled ∨ w.ground = some .execBarred ∨ w.ground = some .stayedBefore
 
-/-- 항고법원은 다른 이유로 취소하는 경우가 아니면 항고에 관한 재판을 정지해야 한다(제229조 제8항).
-[법리] 확정 전에 개인회생절차가 개시된 경우도 같다(2007마1679). -/
+/-- 항고법원은 다른 이유로 취소하는 경우가 아니면 항고에 관한 재판을 정지해야 한다(제229조 제8항). 전부명령에만 있다.
+[법리] 확정 전에 개인회생절차가 개시되고 집행채권이 채권자목록에 적힌 개인회생채권이면 변제계획이 인가될 때까지
+같다(2007마1679). -/
 def MustSuspend (w : World) : Prop :=
-  w.final = some false ∧ (w.ground = some .stayDocument ∨ w.ground = some .rehabOpened)
+  w.order = some .transfer ∧ w.final = some false ∧
+  (w.ground = some .stayDocument ∨
+   (w.ground = some .rehabOpened ∧ w.rehabListed = some true ∧ w.planApproved ≠ some true))
+
+/-- [법리] 위의 경우에 변제계획이 인가되면 전부명령을 취소하고 신청을 기각해야 한다(2007마1679). -/
+def MustCancel (w : World) : Prop :=
+  w.order = some .transfer ∧ w.final = some false ∧ w.ground = some .rehabOpened ∧
+  w.rehabListed = some true ∧ w.planApproved = some true
 
 /-- [법리] 구법에서는 채무자와 제3채무자에게 송달되면 집행이 끝나 더 불복할 수 없다(84그4, 86그139). -/
 def AppealClosed (w : World) : Prop :=
@@ -486,21 +568,41 @@ theorem liveSum_dead (w : World) : ∀ rs : List Rival,
 
 /-- 경합으로 무효라는 결론과 경합이 아니라는 결론은 함께 서지 않는다. -/
 theorem not_overlapVoid_of_noOverlap (w : World) (h : NoOverlap w) : ¬ OverlapVoid w := by
-  intro ⟨hp, hv⟩
-  rcases h with h | h | ⟨h, hs, c, s, hc, hss, hle⟩
-  · exact hp h
+  intro ⟨_, hp, hv⟩
+  rcases h with ⟨_, h | h | ⟨h, hs, c, s, hc, hss, hle⟩⟩
+  · exact hp h.1
   · rcases hv with ⟨r, hr, hl, _⟩ | ⟨⟨r, hr, hl⟩, _⟩
     · rw [h r hr] at hl; cases hl
     · rw [h r hr] at hl; cases hl
-  · rcases hv with ⟨r, hr, hl, hk⟩ | ⟨_, c', s', hc', hs', hlt⟩
+  · rcases hv with ⟨r, hr, hl, hk⟩ | ⟨_, _, c', s', hc', hs', hlt⟩
     · rcases h r hr with h' | ⟨_, hw, hd, _⟩
       · rw [h'] at hl; cases hl
       · rcases hk with hk | hk | hk
         · rw [hw] at hk; cases hk
         · exact hd hk
-        · exact hs hk
+        · exact hs hk.1
     · rw [hc] at hc'; rw [hss] at hs'; cases hc'; cases hs'
       exact Int.not_lt.mpr hle hlt
+
+/-- 일부만 무효라는 결론과 전체가 무효라는 결론은 함께 서지 않는다. -/
+theorem not_overlapVoid_of_part (w : World) (h : PartOverlap w) : ¬ OverlapVoid w := by
+  intro ⟨_, _, hv⟩
+  rcases h with ⟨_, _, _, h, _⟩
+  rcases hv with ⟨r, hr, _, hk⟩ | ⟨⟨r, hr, _⟩, ht, _⟩
+  · have ⟨_, hk', hw, _⟩ := h r hr
+    rcases hk with hk | hk | hk
+    · rw [hw] at hk; cases hk
+    · rw [hk'] at hk; cases hk
+    · exact hk.2 hk'
+  · have ⟨_, hk', hw, _⟩ := h r hr
+    exact ht r hr ⟨hk', by rw [hw]; decide⟩
+
+/-- 정지해야 한다는 결론과 취소해야 한다는 결론은 함께 서지 않는다. -/
+theorem not_suspend_of_cancel (w : World) (h : MustCancel w) : ¬ MustSuspend w := by
+  intro ⟨_, _, hs⟩
+  rcases hs with hs | hs
+  · rw [h.2.2.1] at hs; cases hs
+  · exact hs.2.2 h.2.2.2.2
 
 /-- 전부 압류금지라는 결론과 금지되는 부분이 없다는 결론은 함께 서지 않는다.
 `hc`는 신청일과 명령일·송달일의 순서가 어긋나지 않는다는 조건이다. -/
@@ -510,9 +612,9 @@ theorem not_exempt_of_notExempt (w : World)
   unfold Exempt at e
   unfold NotExempt at h
   cases h with
-  | depositOld hk hb =>
+  | depositOld hk _ hb =>
     cases e with
-    | depositSmall _ hd hf _ _ =>
+    | depositSmall _ _ hd hf _ _ _ =>
       have := hc _ _ hd hb
       simp [livingFloor, this] at hf
     | special hk' hm _ => rw [hk] at hk'; cases hk'; simp at hm
@@ -526,6 +628,8 @@ theorem not_exempt_of_notExempt (w : World)
 
 /-- 아무 사실도 모르는 세계. 판례의 모델은 여기서 필드를 바꿔 만든다. -/
 def World.base : World where
+  order := none
+  oldLaw := none
   filed := none
   ordered := none
   servedOn := none
@@ -538,6 +642,7 @@ def World.base : World where
   kind := none
   claim := none
   hasBasis := none
+  hasFaceValue := none
   expected := False
   claimAmount := none
   seized := none
@@ -548,36 +653,48 @@ def World.base : World where
   banInForce := none
   useRestricted := none
   balance := none
+  otherExempt := none
+  naturalPerson := none
+  basicProperty := none
   version246 := none
   maturity := none
   premiums := none
   creditorSurrender := none
   renounced := none
+  titleVoid := none
+  rehabListed := none
+  planApproved := none
+  afterDischarge := none
   objections := []
   ground := none
 
 /-! ## 경계와 반례 -/
 
-/-- 아무것도 모르면 확정·압류금지·항고사유에 관한 어떤 결론도 서지 않는다. -/
-theorem base_silent : ¬ Perfected World.base ∧ ¬ Ineffective World.base ∧ ¬ Exempt World.base ∧
-    ¬ NotExempt World.base ∧ ¬ ImproperGround World.base ∧ ¬ MustSuspend World.base ∧ ¬ Stands World.base := by
+/-- 아무것도 모르면 어떤 결론도 서지 않는다. -/
+theorem base_silent : ¬ Perfected World.base ∧ ¬ Ineffective World.base ∧ ¬ NoOverlap World.base ∧
+    ¬ PartOverlap World.base ∧ ¬ Exempt World.base ∧ ¬ NotExempt World.base ∧ ¬ ImproperGround World.base ∧
+    ¬ ProperGround World.base ∧ ¬ MustSuspend World.base ∧ ¬ MustCancel World.base ∧ ¬ Undischarged World.base ∧
+    ¬ Stands World.base := by
   have e : ¬ Exempt World.base := by intro h; cases h <;> simp_all [World.base]
   have n : ¬ NotExempt World.base := by intro h; cases h <;> simp_all [World.base]
-  refine ⟨?_, ?_, e, n, ?_, ?_, ?_⟩
-  · simp [Perfected, ClaimFit, World.base]
+  refine ⟨?_, ?_, ?_, ?_, e, n, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [Perfected, World.base]
   · intro h
-    rcases h with h | h | h | h | h
+    rcases h with h | h | h
     · simp [OverlapVoid, World.base] at h
     · exact e h
     · simp [World.base] at h
-    · simp [World.base] at h
-    · simp [World.base] at h
+  · simp [NoOverlap, World.base]
+  · simp [PartOverlap, PartOverlapBy, World.base]
   · simp [ImproperGround, World.base]
+  · simp [ProperGround, World.base]
   · simp [MustSuspend, World.base]
+  · simp [MustCancel, World.base]
+  · simp [Undischarged, World.base]
   · simp [Stands, World.base]
 
 /-- 1990. 8. 31. 신청은 구법, 1990. 9. 1. 신청은 새 법이다. -/
-example : OldProcedure { World.base with filed := some 19900831 } := Or.inl ⟨_, rfl, by decide⟩
+example : OldProcedure { World.base with filed := some 19900831 } := Or.inl (Or.inl ⟨_, rfl, by decide⟩)
 example : ¬ OldProcedure { World.base with filed := some 19900901 } := by
   simp [OldProcedure, FiledBefore, Before, World.base]
 example : NewProcedure { World.base with filed := some 19900901 } := Or.inl ⟨_, Or.inl rfl, by decide⟩
@@ -586,35 +703,82 @@ example : ¬ OldProcedure { World.base with servedOn := some 19900901 } ∧
     ¬ NewProcedure { World.base with servedOn := some 19900901 } := by
   simp [OldProcedure, NewProcedure, FiledBefore, FiledFrom, AsOf, Before, World.base]
 
+/-- 95다15667: 사망자를 상속인으로 고친 경정은 당초 송달일로, 2000다72589: 추심명령을 전부명령으로 고친 경정은
+경정결정 송달일로 본다. -/
+example : serviceDate { World.base with
+    rectified := some .deadToHeir, servedOn := some 19930401, rectServedOn := some 19930512 } = some 19930401 := rfl
+example : serviceDate { World.base with
+    rectified := some .collectToTransfer, servedOn := some 19990526, rectServedOn := some 19990612 } =
+    some 19990612 := rfl
+
+/-- 확정되지 않은 추심명령은 확정 전이라는 이유로 무효가 되지 않고, 전부명령은 무효다. -/
+example : ¬ Ineffective { World.base with order := some .collect, execAct := some true, final := some false } := by
+  intro h
+  rcases h with h | h | h
+  · simp [OverlapVoid, World.base] at h
+  · cases h <;> simp_all [World.base]
+  · simp [World.base] at h
+example : Ineffective { World.base with order := some .transfer, execAct := some true, final := some false } :=
+  Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, Or.inr rfl, rfl⟩)))
+
+/-- 체납처분의 일부 압류는 전체를 무효로 만들지 않고 그 액수만큼만 막는다. 같은 액수의 일반 압류는 전체를 무효로 만든다. -/
+def partSeizure (k : RivalKind) : World :=
+  { World.base with
+    order := some .transfer, claimAmount := some 100, seizedWhole := some true
+    rivals := [{ kind := k, whole := some false, amount := some 30, timing := some .before }] }
+example : PartOverlapBy (partSeizure .tax) 30 := by
+  refine ⟨rfl, by simp [partSeizure], ?_, by decide, by decide, 100, rfl, by decide, Or.inl rfl⟩
+  intro r hr
+  simp [partSeizure] at hr
+  subst hr
+  exact ⟨by decide, rfl, rfl, 30, rfl⟩
+example : OverlapVoid (partSeizure .attachment) :=
+  ⟨rfl, by simp [partSeizure, World.base], Or.inl ⟨_, List.mem_singleton.mpr rfl, by decide, Or.inr (Or.inr ⟨rfl, by decide⟩)⟩⟩
+
 /-- 새 법에서는 송달만 되고 확정되지 않은 전부명령이 효력을 내지 못한다. -/
 example : ¬ Perfected { World.base with
-    filed := some 19950101, servedOn := some 19950110, debtorServed := some true, claim := some .present } := by
+    order := some .transfer, filed := some 19950101, servedOn := some 19950110, debtorServed := some true, claim := some .present } := by
   simp [Perfected, Settled, OldProcedure, FiledBefore, Before, World.base]
 
 /-- 채권액 100에 60과 40의 압류는 경합이 아니고, 60과 41의 압류는 경합이다. -/
 def twoSeizures (a : Won) : World :=
   { World.base with
-    servedOn := some 20050310, claimAmount := some 100, seized := some 60
-    rivals := [{ kind := .attachment, amount := some a, date := some 20050309 }] }
+    order := some .transfer, servedOn := some 20050310, claimAmount := some 100, seized := some 60
+    rivals := [{ kind := .attachment, whole := some false, amount := some a, date := some 20050309 }] }
 
 example : NoOverlap (twoSeizures 40) := by
-  refine Or.inr (Or.inr ⟨?_, by simp [twoSeizures, World.base], 100, 60, rfl, rfl, by decide⟩)
+  refine ⟨by simp [twoSeizures], Or.inr (Or.inr ⟨?_, by simp [twoSeizures, World.base], 100, 60, rfl, rfl, by decide⟩)⟩
   intro r hr
   simp [twoSeizures] at hr
   subst hr
   exact Or.inr ⟨by decide, rfl, by decide, 40, rfl⟩
 example : OverlapVoid (twoSeizures 41) :=
-  ⟨by simp [twoSeizures, World.base], Or.inr ⟨⟨_, List.mem_singleton.mpr rfl, by decide⟩, 100, 60, rfl, rfl, by decide⟩⟩
+  ⟨rfl, by simp [twoSeizures, World.base], Or.inr ⟨⟨_, List.mem_singleton.mpr rfl, by decide⟩,
+    by intro r hr; simp [twoSeizures] at hr; subst hr; decide, 100, 60, rfl, rfl, by decide⟩⟩
 
 /-- 송달 다음 날 온 압류는 액수와 관계없이 영향이 없다. 같은 날이면 선후를 모르므로 정해지지 않는다. -/
-example : Rival.live (twoSeizures 0) { kind := .attachment, whole := true, date := some 20050311 } = some false := by decide
-example : Rival.live (twoSeizures 0) { kind := .attachment, whole := true, date := some 20050310 } = none := by decide
-example : Rival.live (twoSeizures 0) { kind := .attachment, whole := true, timing := some .same } = some true := by decide
+example : Rival.live (twoSeizures 0) { kind := .attachment, whole := some true, date := some 20050311 } = some false := by decide
+example : Rival.live (twoSeizures 0) { kind := .attachment, whole := some true, date := some 20050310 } = none := by decide
+example : Rival.live (twoSeizures 0) { kind := .attachment, whole := some true, timing := some .same } = some true := by decide
 /-- 취하 통지가 송달 전날 닿으면 경합이 아니고 다음 날 닿으면 경합이다. -/
 example : Rival.live (twoSeizures 0)
     { kind := .provisional, date := some 20050301, lapse := some (.on 20050309) } = some false := by decide
 example : Rival.live (twoSeizures 0)
     { kind := .provisional, date := some 20050301, lapse := some (.on 20050311) } = some true := by decide
+
+/-- 생계비계좌 예금 250만 원을 공제하면 남는 기준액이 없어 다른 예금이 보호되지 않는다. 법인의 예금도 보호되지 않는다. -/
+example : ¬ Exempt { World.base with
+    kind := some .deposit, naturalPerson := some true, filed := some 20260301, balance := some 2000000, otherExempt := some 2500000 } := by
+  intro h
+  cases h with
+  | depositSmall _ _ hd hf hb ho hle =>
+    simp [AsOf] at hd; subst hd
+    simp [livingFloor] at hf hb ho; subst hf hb ho
+    exact absurd hle (by decide)
+  | _ => simp_all [World.base]
+example : ¬ Exempt { World.base with
+    kind := some .deposit, naturalPerson := some false, filed := some 20200101, balance := some 1000000, otherExempt := some 0 } := by
+  intro h; cases h <;> simp_all [World.base]
 
 /-- 생계비 예금 기준액의 경계. -/
 example : livingFloor 20110705 = none ∧ livingFloor 20110706 = some 1500000 ∧

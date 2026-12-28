@@ -20,30 +20,10 @@ namespace I1
 ## 쟁점 98마1535_1536-1 — 보정용
 
 법원의 결론: 적법한 항고사유가 아니다
-[s6] 원문: "적법한 항고사유는 될 수 없다고 할 것인바"
+[s6] 원문: "같은 취지로 보이는 원심결정은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: deed_ground
+**미증명** (no_facts): 이 사건에서 낸 항고사유가 집행증서의 무권대리 촉탁이라고 말하는 사실 구절이 없다. 무권대리 촉탁은 s6 앞부분의 일반 법리에만 나오고, 이 사건을 말하는 부분은 "소론과 같은 집행증서의 형식적 하자"라고만 한다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s6] 원문: "그 채무명의인 집행증서가 무권대리인의 촉탁에 의하여 작성되어 당연무효라고 할지라도 그러한 사유" -/
-  f1 : w.ground = some .deedUnauthorized
-
-theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
-  exact Or.inr (Or.inr (Or.inr hf.f1))
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    ground := some .deedUnauthorized }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

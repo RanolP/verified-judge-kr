@@ -107,6 +107,12 @@
      "quote": "소외 회사의 피고에 대한 채권은 공사금 1,470,000환 차액 보증금 1,530,000환이 남은바",
      "prop": "w.claim = some .present",
      "note": "1959. 9. 25. 양도 뒤에 남은 채권이고 전부명령은 그 뒤인 1959. 12. 2.이다. 공제할 금액 때문에 확정액은 결산으로 정해진다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "채권압류와 전부명령을 받았으나",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -120,10 +126,10 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "전부명령이 제3채무자와 채무자에게 송달되었다는 인정사실 구절이 없다(ServedThird, 구법의 Settled를 세울 수 없음). 명령을 받은 날만 나온다.",
    "partial": {
-    "goal": "OldProcedure w ∧ ClaimFit w",
-    "proof": "exact ⟨Or.inr (Or.inl ⟨_, hf.f1, by decide⟩), Or.inl hf.f3⟩"
+    "goal": "w.order = some .transfer ∧ OldProcedure w ∧ ClaimFit w",
+    "proof": "exact ⟨hf.f4, Or.inl (Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)), Or.inl hf.f3⟩"
    },
-   "model": "ordered := some 19591202\nseized := some 2438100\nclaim := some .present",
+   "model": "order := some .transfer\nordered := some 19591202\nseized := some 2438100\nclaim := some .present",
    "note": "결론은 \"결산하고 남은 채권에 한하여\" 효력이 있다는 것이다. 범위를 한정하는 부분은 규칙에 없다. 원고가 다툰 것은 남은 금액의 산정이다.",
    "same_case_doctrine": []
   }

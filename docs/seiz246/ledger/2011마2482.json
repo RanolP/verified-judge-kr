@@ -138,7 +138,14 @@
    "old_expect": null,
    "old_note": "",
    "court_conclusion": "exempt",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "채권압류 및 추심명령을 한 사법보좌관의 처분",
+     "prop": "w.order = some .collect"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
@@ -149,6 +156,7 @@
     "src": "s11",
     "quote": "입법활동비, 특별활동비, 입법 및 정책개발비, 여비는 위 법률에서 정한 고유한 목적에 사용되어야 하며 이러한 성질상 압류가 금지된다고 봄이 타당하다"
    },
+   "model": "order := some .collect",
    "same_case_doctrine": []
   },
   {
@@ -157,17 +165,25 @@
    "old_expect": null,
    "old_note": "",
    "court_conclusion": "half_exempt",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s18",
+     "quote": "채권압류 및 추심명령을 한 사법보좌관의 처분",
+     "prop": "w.order = some .collect"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 국회의원의 수당이 제246조 제1항 제4호의 급여채권인지가 다툼이고, kind = wage는 그 결론에서만 나온다. 계속적 역무의 보수라는 등의 사정에서 급여채권을 끌어내는 규칙이 없다. 또 HalfExempt는 2005. 7. 28. 전 신청의 급여에만 서는데, 신청일이 판결문에 없고 법원은 단서의 금액도 함께 말했다.",
+   "unproved_reason": "순환: 국회의원의 수당이 제246조 제1항 제4호의 급여채권인지가 다툼이고, kind = wage는 그 결론에서만 나온다. 계속적 역무의 보수라는 등의 사정에서 급여채권을 끌어내는 규칙이 없다. 또 HalfExempt는 명령이나 송달이 2005. 7. 28. 전인 급여에만 서는데, 그 날짜가 판결문에 없고 법원은 단서의 금액도 함께 말했다.",
    "note": "수당(일반수당, 관리업무수당 등)에 관한 쟁점. 법원의 결론은 \"2분의 1 또는 단서에 따른 금액\"이라 half_exempt가 가장 가까운 값이다.",
    "conclusion": {
     "src": "s17",
     "quote": "그 2분의 1에 해당하는 금액 또는 같은 호 단서에 따른 금액에 대하여는 압류하지 못한다고 보는 것이 타당하다"
    },
+   "model": "order := some .collect",
    "same_case_doctrine": []
   }
  ]

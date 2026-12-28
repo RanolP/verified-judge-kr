@@ -72,7 +72,14 @@
     "src": "s7",
     "quote": "이 사건 예금채권이 개정된 사립학교법이 정한 압류금지 대상이 되는 채권에 해당하는지 여부를 심리한 다음, 이 사건 채권압류 및 추심명령의 적법 여부를 판단하여야 할 것인바"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s6",
+     "quote": "아직 확정되지 아니한 이 사건 채권압류 및 추심명령",
+     "prop": "w.order = some .collect"
+    }
+   ],
    "assessments": [
     {
      "name": "a1",
@@ -89,7 +96,7 @@
     "goal": "w.kind = some .schoolFeeAccount → Exempt w",
     "proof": "intro h\nexact .special h (by simp) ha.a1"
    },
-   "model": "banInForce := some true",
+   "model": "banInForce := some true\norder := some .collect",
    "note": "부분 증명은 별도 계좌의 예금이면 압류금지채권이라는 조건부 명제다. 개정규정은 원심결정 뒤에 시행되었으나 확정 전 사건에 적용된다고 했다. 이것은 적용 법조에 대한 판단이라 인정사실이 아니라 판단 전제로 받았다. 수업료 등을 예치했다는 원심 설시(s5)는 파기된 판단의 일부라 옮기지 않았다.",
    "same_case_doctrine": []
   }

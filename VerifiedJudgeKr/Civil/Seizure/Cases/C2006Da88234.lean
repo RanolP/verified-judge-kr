@@ -21,34 +21,39 @@ namespace I1
 
 법원의 결론: 변제의 효과는 제3채무자에게 송달된 때 생긴다
 [s10] 원문: "위 전부명령이 제3채무자에게 송달된 때에 소급하여 피전부채권이 채권자에게 이전하고"
+
+**미증명** (no_facts): 송달일이 분명하지 않다. s9는 2004. 8. 13.을 "제3채무자인 소외인에게 송달된 날"이라고도 "전부명령 확정일"이라고도 적어 어느 날인지 판결문만으로 가릴 수 없다. 또 상고이유로 다툰 것은 송달 시점이 아니라 집행채권(약속어음금)의 소멸로 원인채권인 대여금채권도 소멸하는지이고, 그 법리는 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "전부명령이 제3채무자인 소외인에게 송달된 날인 2004. 8. 13." -/
-  f1 : w.servedOn = some 20040813
+  /-- [s9] 원문: "전부명령이 제3채무자인 소외인에게 송달된" -/
+  f1 : w.thirdServed = some true
   /-- [s9] 원문: "이 사건 전부명령이 확정됨에 따라" -/
   f2 : w.final = some true
   /-- [s9] 원문: "피전부채권인 피고의 소외인에 대한 근저당권부채권" -/
   f3 : w.claim = some .present
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.rectified = none
+  /-- [s9] 원문: "이 사건 전부명령" -/
+  f5 : w.order = some .transfer
 
-theorem holding (w : World) (hf : Findings w) : FromService w := by
-  have hs : serviceDate w = some 20040813 := by simp [serviceDate, hf.f4, hf.f1]
-  exact ⟨20040813, ⟨Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inl hf.f3⟩, hs⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Perfected w := by
+  exact ⟨hf.f5, Or.inr ⟨by simp [hf.f4], hf.f1⟩, Or.inl hf.f2, Or.inl hf.f3⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    servedOn := some 20040813
+    order := some .transfer
+    thirdServed := some true
     final := some true
     claim := some .present }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

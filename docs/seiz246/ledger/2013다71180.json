@@ -109,6 +109,12 @@
      "src": "s11",
      "quote": "위 퇴직연금제도에 따른 소외인의 퇴직연금채권 중 1/2에 해당하는 금액에 관하여 이 사건 채권압류 및 추심명령을 받았고",
      "prop": "w.kind = some .retirementPension"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "이 사건 채권압류 및 추심명령을 받았고",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -121,7 +127,7 @@
     "src": "s12",
     "quote": "소외인의 퇴직연금채권은 강행법규인 퇴직급여법에 의하여 피압류 적격이 부정되므로"
    },
-   "model": "kind := some .retirementPension",
+   "model": "kind := some .retirementPension\norder := some .collect",
    "partial": {
     "goal": "w.banInForce = some true → Exempt w",
     "proof": "intro h\nexact ExemptScope.special hf.f1 (by simp) h"

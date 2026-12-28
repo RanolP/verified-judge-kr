@@ -152,10 +152,10 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "fails",
+   "court_conclusion": "cancel",
    "conclusion": {
-    "src": "s22",
-    "quote": "이 사건 채권압류 및 전부명령은 변제계획인가결정으로 효력을 상실하였다"
+    "src": "s25",
+    "quote": "제1심결정을 취소하고 채권자의 이 사건 채권압류 및 전부명령 신청을 기각하며"
    },
    "findings": [
     {
@@ -187,19 +187,35 @@
      "src": "s20",
      "quote": "2024. 7. 26. 개인회생절차개시결정을 하고",
      "prop": "w.ground = some .rehabOpened"
+    },
+    {
+     "src": "s16",
+     "quote": "이 사건 채권압류 및 전부명령을 하였다",
+     "prop": "w.order = some .transfer",
+     "name": "f6"
+    },
+    {
+     "src": "s21",
+     "quote": "채권자목록에 이 사건 집행채권이 포함되어 있고",
+     "prop": "w.rehabListed = some true",
+     "name": "f7"
+    },
+    {
+     "src": "s20",
+     "quote": "2025. 1. 21. 변제계획인가결정을 하였다",
+     "prop": "w.planApproved = some true",
+     "name": "f8"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "execAct := some true\nordered := some 20240607\nkind := some .wage\nfinal := some false\nground := some .rehabOpened",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 제출한 중지명령 정본(s18)은 ground 칸이 하나라 옮기지 않았다. 부분 증명은 새 법이 적용되고 확정되지 않았다는 것까지다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 변제계획인가결정으로 압류·전부명령이 효력을 잃었다고 했다(채무자회생법 제615조 제3항). 규칙 Ineffective에는 변제계획 인가에 따른 실효가 없다. 확정되지 않았다는 갈래로 Ineffective w가 서기는 하지만, 법원이 든 이유가 아니고 압류명령까지 실효되었다는 결론을 뒷받침하지 못하므로 증명으로 세지 않는다.",
-   "partial": {
-    "goal": "NewProcedure w ∧ w.final = some false",
-    "proof": "exact ⟨Or.inr hf.f1, hf.f4⟩"
-   },
-   "status": "unproved",
+   "doctrines_used": [
+    "rehab_suspend"
+   ],
+   "model": "execAct := some true\nordered := some 20240607\nkind := some .wage\nfinal := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 채무자는 즉시항고(s18)에 이어 재항고했다(s21). 2022개회 사건이 아니라 2024개회113466 사건의 개시·인가를 옮겼다. 피압류채권이 개인회생재단에 속하고 인가결정이 달리 정하지 않았다는 사실(s21)은 World에 칸이 없다. 인가로 압류명령까지 효력을 잃었다는 부분(s22)은 목표에 들어 있지 않다.",
+   "status": "proved",
+   "goal": "MustCancel w",
+   "proof": "exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f8⟩",
    "same_case_doctrine": []
   }
  ]

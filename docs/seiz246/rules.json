@@ -8,8 +8,7 @@
  "base": "World.base",
  "goals": {
   "stands": [
-   "Stands w",
-   "Perfected w"
+   "Stands w"
   ],
   "fails": [
    "Ineffective w"
@@ -19,6 +18,9 @@
   ],
   "no_overlap": [
    "NoOverlap w"
+  ],
+  "part_void": [
+   "PartOverlap w"
   ],
   "exempt": [
    "Exempt w"
@@ -47,19 +49,21 @@
   "suspend": [
    "MustSuspend w"
   ],
+  "cancel": [
+   "MustCancel w"
+  ],
   "appeal_closed": [
    "AppealClosed w"
   ],
   "undetermined": []
  },
- "weak_goals": [
-  "Perfected w"
- ],
+ "weak_goals": [],
  "conclusion_ko": {
-  "stands": "전부명령은 효력이 있다",
+  "stands": "전부명령은 효력이 있다(판결이 판단한 무효 사유가 서지 않는다)",
   "fails": "압류·전부명령은 실체상 효력이 없다",
   "overlap": "압류가 경합되어 전부명령이 무효다",
   "no_overlap": "압류 경합으로 무효가 되지 않는다",
+  "part_void": "전부명령이 체납처분 압류액만큼만 효력이 없고 나머지에서는 효력이 있다",
   "exempt": "채권 전부가 압류금지채권이다",
   "half_exempt": "2분의 1이 압류금지채권이다",
   "part_exempt": "일정 금액까지 압류가 금지된다",
@@ -67,14 +71,17 @@
   "from_service": "변제의 효과는 제3채무자에게 송달된 때 생긴다",
   "undischarged": "존재하지 않는 채권(부분)에서는 집행채권이 소멸하지 않는다",
   "ground_improper": "적법한 항고사유가 아니다",
-  "ground_proper": "적법한 항고사유다",
+  "ground_proper": "명령을 취소해야 하는 항고사유다",
   "suspend": "항고법원은 항고에 관한 재판을 정지해야 한다",
+  "cancel": "전부명령을 취소하고 신청을 기각해야 한다",
   "appeal_closed": "송달로 집행이 끝나 더 불복할 수 없다",
   "undetermined": "결론을 내지 않았거나 이 영역의 결론이 아니다"
  },
  "whole_text_fields": [
   "priority",
-  "rectified"
+  "rectified",
+  "planApproved",
+  "basicProperty"
  ],
  "evaluative": [
   "expected"
@@ -96,7 +103,10 @@
   "lapsed",
   "live",
   "liveSum",
+  "PartTax",
   "OverlapVoid",
+  "PartOverlapBy",
+  "PartOverlap",
   "NoOverlap",
   "livingFloor",
   "wageExempt",
@@ -114,6 +124,7 @@
   "ImproperGround",
   "ProperGround",
   "MustSuspend",
+  "MustCancel",
   "AppealClosed"
  ],
  "doctrines": {
@@ -143,8 +154,39 @@
     "2013다203833"
    ]
   },
+  "tax_partial": {
+   "text": "채권의 일부에 대한 체납처분 압류는 채권 전부로 확장되지 않아 그 부분에서만 전부명령이 효력이 없다",
+   "sources": [
+    "91다12233"
+   ]
+  },
+  "prior_transfer": {
+   "text": "앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다",
+   "sources": [
+    "2004다29354"
+   ]
+  },
+  "void_title": {
+   "text": "집행권원이 무효면 전부명령이 확정되어도 실체상 효력이 없다",
+   "sources": [
+    "2016다22837"
+   ]
+  },
+  "absent_at_service": {
+   "text": "송달 전에 양도된 채권에 대한 전부명령은 나중에 양도가 풀려도 효력이 생기지 않는다",
+   "sources": [
+    "80누484",
+    "2005다1407"
+   ]
+  },
+  "stayed_before": {
+   "text": "신청 전에 이미 강제집행이 정지되어 있었으면 명령을 취소해야 한다",
+   "sources": [
+    "2008마892"
+   ]
+  },
   "priority": {
-   "text": "우선변제권에 기한 전부명령은 형식상 압류가 경합해도 유효하다",
+   "text": "담보권 실행의 방법으로 받은 전부명령은 일반채권자의 압류와 형식상 경합해도 유효하다",
    "sources": [
     "2008다65396"
    ]
@@ -156,16 +198,21 @@
    ]
   },
   "future_claim": {
-   "text": "기초인 법률관계가 있어 특정할 수 있고 가까운 장래에 발생할 것이 상당한 정도로 기대되면 장래 채권도 압류·전부할 수 있다",
+   "text": "기초인 법률관계가 있어 특정할 수 있고 권면액이 있으며 가까운 장래에 발생할 것이 상당한 정도로 기대되면 장래 채권도 압류·전부할 수 있다",
    "sources": [
     "2002다7527"
    ]
   },
-  "rectified_service": {
-   "text": "추심명령을 전부명령으로, 또는 사망자인 제3채무자를 상속인으로 고친 경정결정은 그 결정이 제3채무자에게 송달된 때 효력이 생긴다",
+  "rectified_retro": {
+   "text": "경정결정이 확정되면 당초 명령이 제3채무자에게 송달된 때로 거슬러 올라가 효력이 생긴다. 사망자인 제3채무자를 상속인으로 고친 경우도 같다",
    "sources": [
-    "2000다72589",
     "95다15667"
+   ]
+  },
+  "rectified_substantive": {
+   "text": "추심명령을 전부명령으로 고친 경정은 거슬러 올라가지 않고 경정결정이 제3채무자에게 송달된 때 효력이 생긴다",
+   "sources": [
+    "2000다72589"
    ]
   },
   "exempt_void": {
@@ -239,7 +286,7 @@
    ]
   },
   "discharge_ground": {
-   "text": "면책결정의 확정은 적법한 항고사유가 아니다",
+   "text": "면책결정이 확정된 뒤 신청되어 발령된 명령에 대해 면책의 확정은 적법한 항고사유가 아니다",
    "sources": [
     "2013마1438"
    ]
@@ -257,7 +304,7 @@
    ]
   },
   "rehab_suspend": {
-   "text": "전부명령 확정 전에 개인회생절차가 개시되면 항고법원은 항고에 관한 재판을 정지해야 한다",
+   "text": "전부명령 확정 전에 개인회생절차가 개시되고 집행채권이 채권자목록에 적혔으면 변제계획 인가 때까지 항고에 관한 재판을 정지하고, 인가되면 전부명령을 취소한다",
    "sources": [
     "2007마1679"
    ]

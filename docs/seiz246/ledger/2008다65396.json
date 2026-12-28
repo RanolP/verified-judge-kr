@@ -200,6 +200,12 @@
      "src": "s15",
      "quote": "피고는 위 각 전세금부채권에 관하여 2001. 2. 20.자 가압류결정을 받아",
      "prop": "w.rivals = [{ kind := .provisional }]"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "채권압류 및 전부명령을 받았는데",
+     "prop": "w.order = some .transfer"
     }
    ],
    "goal": "NoOverlap w",
@@ -207,9 +213,9 @@
     "priority"
    ],
    "status": "proved",
-   "proof": "exact Or.inl hf.f1",
-   "model": "priority := some true\nseizedWhole := some true\nrivals := [{ kind := .provisional }]",
-   "note": "판결은 전부명령이 \"유효하다\"고까지 말했으나 제3채무자 송달일과 확정을 말하는 인정사실이 없어 Stands의 본문 요건(Perfected)을 세울 수 없다. 그래서 경합으로 무효가 되지 않는다는 결론(NoOverlap)을 목표로 했다. priority는 전세권부 저당권에 기해 전부명령을 받았다는 사실 구절에서 옮겼고, 유효하다는 결론은 법리(priority)에서 나온다. 가압류결정과 전부명령 가운데 어느 것이 먼저 송달되었는지는 판결문에서 확정되지 않아 비웠다.",
+   "proof": "exact ⟨by simp [hf.f3], Or.inl ⟨hf.f1, by simp [hf.f3]⟩⟩",
+   "model": "order := some .transfer\npriority := some true\nseizedWhole := some true\nrivals := [{ kind := .provisional }]",
+   "note": "판결은 전부명령이 \"유효하다\"고까지 말했으나 제3채무자 송달일과 확정을 말하는 인정사실이 없어 Stands의 본문 요건(Perfected)을 세울 수 없다. 그래서 경합으로 무효가 되지 않는다는 결론(NoOverlap)을 목표로 했다. priority는 전세권부 저당권에 기해(담보권 실행의 방법으로) 전부명령을 받았다는, 다투어지지 않은 원심 인정사실 구절에서 옮겼고, 유효하다는 결론은 법리(priority)에서 나온다. 가압류결정과 전부명령 가운데 어느 것이 먼저 송달되었는지는 판결문에서 확정되지 않아 비웠다.",
    "assessments": [],
    "same_case_doctrine": [
     "priority"

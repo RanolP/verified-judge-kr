@@ -21,22 +21,19 @@ namespace I1
 
 법원의 결론: 압류금지채권이 아니다
 [s17] 원문: "자동차손해배상보장법 제19조 등에 의하여 압류가 금지된 채권에 해당된다 할 수는 없는 것이다"
+
+**미증명** (vocab_gap): 순환: 다툰 점이 피해자의 가해차량 소유자에 대한 손해배상청구권이 압류금지채권에 드는가이고, kind = ordinary는 들지 않는다는 결론을 되풀이한다. 가해자에 대한 손해배상청구권을 사실 그대로 적을 어휘가 없고, 자동차손해배상보장법 제19조의 금지가 직접청구권·가불금청구권에 한정된다는 법리도 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "원고(피해자)의 소외 박성식(가해차량 소유자)에 대한교통사고로 인한 손해배상청구권" -/
-  f1 : w.kind = some .ordinary
-
-theorem holding (w : World) (hf : Findings w) : NotExempt w := by
-  exact .ordinary hf.f1
-
-#assert_no_extra_axioms holding
+  /-- [s16] 원문: "위 약속어음금상당액 부분의 채권압류 및 전부명령을 받았다는 것인바" -/
+  f1 : w.order = some .transfer
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .ordinary }
+    order := some .transfer }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

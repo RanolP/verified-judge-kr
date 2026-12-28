@@ -200,14 +200,7 @@
      "prop": "w.kind = some .insurance"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s25",
-     "quote": "원고가 채무자회생법상의 관리·처분권의 행사로서 이 사건 보험계약의 해지권을 행사하는 것을 민사집행법 시행령 제6조 제1항 제3호 (가)목에서 정한 추심명령을 받은 채권자의 해지권 행사와 유사하다고 보기 어렵다",
-     "prop": "w.creditorSurrender = some false"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
    "court_conclusion": "part_exempt",
    "conclusion": {
@@ -216,13 +209,9 @@
    },
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 시행령 제6조 제1항 제3호 (가)목만 담고 있다. 그 밖의 사유로 생긴 해약환급금은 150만 원까지 압류가 금지된다는 (나)목이 없어 일정 금액까지의 압류금지를 끌어낼 수 없다.",
-   "partial": {
-    "goal": "¬ Exempt w",
-    "proof": "intro e\nhave h1 := hf.f1\nhave h2 := ha.a1\nunfold Exempt at e\ncases e with\n| special hk hm _ => rw [h1] at hk; cases hk; simp at hm\n| _ => simp_all"
-   },
-   "model": "kind := some .insurance\ncreditorSurrender := some false",
-   "note": "부분 증명은 규칙이 담은 어느 조항으로도 전액 압류금지가 서지 않는다는 것이다. a1은 상고이유 제1, 2점에서 다툰 판단을 전제로 받은 것이고(s26에서 정당하다고 함) 부분 증명에만 쓴다. 150만 원을 공제할 것이 아니라는 원심 판단(s28)은 파기되어 쓰지 않았다. 신청일·만기환급금·납입보험료는 판결문에 없다.",
+   "unproved_reason": "규칙은 시행령 제6조 제1항 제3호 (가)목만 담고 있다. 그 밖의 사유로 생긴 해약환급금은 150만 원까지 압류가 금지된다는 (나)목이 없어 일정 금액까지의 압류금지를 끌어낼 수 없다. 순환: 파산관재인의 해지가 (가)목의 채권자 해지에 들지 않는다는 점(creditorSurrender)은 상고이유에서 다툰 핵심이어서 전제로 받지 않았다.",
+   "model": "kind := some .insurance",
+   "note": "150만 원을 공제할 것이 아니라는 원심 판단(s28)은 파기되어 쓰지 않았다. 신청일·만기환급금·납입보험료는 판결문에 없다. 보장성보험의 해약환급금이라는 점은 다투어지지 않았다.",
    "same_case_doctrine": []
   }
  ]

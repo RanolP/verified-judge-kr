@@ -84,7 +84,7 @@
    "old_note": "",
    "assessments": [],
    "doctrines_used": [
-    "rectified_service"
+    "rectified_substantive"
    ],
    "court_conclusion": "from_service",
    "conclusion": {
@@ -103,6 +103,12 @@
      "src": "s9",
      "quote": "주문의 '위 압류된 채권은 채권자가 추심할 수 있다'를 '위 압류된 채권은 지급에 갈음하여 채권자에게 전부한다'로 경정",
      "prop": "w.rectified = some .collectToTransfer"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "'99타기1612 채권압류 및 전부명령'으로",
+     "prop": "w.order = some .transfer"
     }
    ],
    "status": "unproved",
@@ -112,10 +118,10 @@
     "goal": "serviceDate w = w.rectServedOn",
     "proof": "simp only [serviceDate, hf.f2]"
    },
-   "model": "ordered := some 19990524\nrectified := some .collectToTransfer",
+   "model": "order := some .transfer\nordered := some 19990524\nrectified := some .collectToTransfer",
    "note": "법원의 결론은 경정결정의 소급효를 인정할 수 없다는 것이다(효력은 경정결정이 제3채무자에게 송달된 때 생긴다는 원심 판단을 수긍). 목표 어휘 가운데 가장 가까운 from_service를 골랐다. 부분 증명은 이 판결 자신의 법리에 기댄다. 경정결정일(1999. 6. 10.)은 옮길 필드가 없다.",
    "same_case_doctrine": [
-    "rectified_service"
+    "rectified_substantive"
    ]
   }
  ]

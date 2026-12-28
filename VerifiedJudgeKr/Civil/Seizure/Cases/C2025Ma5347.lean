@@ -19,13 +19,11 @@ namespace I1
 /-!
 ## 쟁점 2025마5347-1 — 검증용(사후 검증)
 
-법원의 결론: 압류·전부명령은 실체상 효력이 없다
-[s22] 원문: "이 사건 채권압류 및 전부명령은 변제계획인가결정으로 효력을 상실하였다"
-
-**미증명** (rule_gap): 법원은 변제계획인가결정으로 압류·전부명령이 효력을 잃었다고 했다(채무자회생법 제615조 제3항). 규칙 Ineffective에는 변제계획 인가에 따른 실효가 없다. 확정되지 않았다는 갈래로 Ineffective w가 서기는 하지만, 법원이 든 이유가 아니고 압류명령까지 실효되었다는 결론을 뒷받침하지 못하므로 증명으로 세지 않는다.
+법원의 결론: 전부명령을 취소하고 신청을 기각해야 한다
+[s25] 원문: "제1심결정을 취소하고 채권자의 이 사건 채권압류 및 전부명령 신청을 기각하며"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "민사집행법 제49조 제2호, 제229조 제7항, 제8항" -/
   f1 : w.execAct = some true
@@ -37,12 +35,17 @@ structure Findings (w : World) : Prop where
   f4 : w.final = some false
   /-- [s20] 원문: "2024. 7. 26. 개인회생절차개시결정을 하고" -/
   f5 : w.ground = some .rehabOpened
+  /-- [s16] 원문: "이 사건 채권압류 및 전부명령을 하였다" -/
+  f6 : w.order = some .transfer
+  /-- [s21] 원문: "채권자목록에 이 사건 집행채권이 포함되어 있고" -/
+  f7 : w.rehabListed = some true
+  /-- [s20] 원문: "2025. 1. 21. 변제계획인가결정을 하였다" -/
+  f8 : w.planApproved = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NewProcedure w ∧ w.final = some false := by
-  exact ⟨Or.inr hf.f1, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : MustCancel w := by
+  exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f8⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +54,13 @@ def model : World :=
     ordered := some 20240607
     kind := some .wage
     final := some false
-    ground := some .rehabOpened }
+    ground := some .rehabOpened
+    order := some .transfer
+    rehabListed := some true
+    planApproved := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -73,6 +73,12 @@
      "src": "s6",
      "quote": "이 사건 집행채권의 대부분이 채권자의 상계로 소멸되었으므로 그 전액을 구하는 이 사건 전부명령은 부당하다는 취지의 주장",
      "prop": "w.ground = some .execClaimGone"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "이 사건 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -82,7 +88,7 @@
    ],
    "status": "proved",
    "proof": "exact Or.inl hf.f1",
-   "model": "ground := some .execClaimGone",
+   "model": "ground := some .execClaimGone\norder := some .transfer",
    "note": "주장과 판단이 한 문장(s6)에 있어 judgment로 분류했다. 항고사유가 무엇이었는지만 옮겼고 실제로 상계로 소멸했다고 받지 않았다. 주장은 집행채권의 \"대부분\"이 소멸했다는 것이다.",
    "same_case_doctrine": []
   },

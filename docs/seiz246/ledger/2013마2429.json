@@ -119,6 +119,18 @@
      "src": "s12",
      "quote": "2013. 9. 10. 수원지방법원 성남지원 사법보좌관으로부터 채무자가 제3채무자들에 대하여 가지는 채권에 관하여 이 사건 채권압류 및 추심명령을 받은사실",
      "prop": "w.ordered = some 20130910"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "위 각 면책결정 확정 후 비로소 신청되어 발령된 이 사건 채권압류 및 추심명령",
+     "prop": "w.afterDischarge = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "이 사건 채권압류 및 추심명령",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -127,9 +139,9 @@
     "discharge_ground"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
-   "model": "ground := some .dischargeFinal\nordered := some 20130910",
-   "note": "파기환송이나 항고이유가 되지 않는다는 점은 대법원이 확정했다. 문제된 항고사유의 종류만 옮겼고 비면책채권이 아니라는 원심 판단은 받지 않았다. 발령일(2013. 9. 10.)은 다투지 않은 원심 인정사실이다. 이 법리는 면책결정 확정(2013. 8. 27.) 뒤에 신청된 강제집행에 한한 것인데 규칙은 그 선후를 요건으로 두지 않고 확정일을 담을 필드도 없다.",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f3⟩))",
+   "model": "ground := some .dischargeFinal\nordered := some 20130910\nafterDischarge := some true\norder := some .collect",
+   "note": "파기환송이나 항고이유가 되지 않는다는 점은 대법원이 확정했다. 문제된 항고사유의 종류만 옮겼고 비면책채권이 아니라는 원심 판단은 받지 않았다. 발령일(2013. 9. 10.)은 다투지 않은 원심 인정사실이다. 면책결정 확정(2013. 8. 27.)은 발령(2013. 9. 10.)보다 앞서고(날짜는 s12), 확정 뒤에 신청되었다는 것은 s13이 직접 말한다.",
    "same_case_doctrine": []
   }
  ]

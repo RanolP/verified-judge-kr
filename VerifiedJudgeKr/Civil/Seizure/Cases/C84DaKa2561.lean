@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 전부명령의 효력과 송달 뒤에 한 변제의 효력을 더 심리하라고 파기환송했다. 피전부채권이 조건부인지, 전부명령이 유효한지에 대한 결론이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1982.1.8 같은 법원 82타179, 180호로" -/
   f1 : w.ordered = some 19820108
@@ -33,16 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.seized = some 1300000
   /-- [s14] 원문: "이미 이 사건 채권압류 및 전부명령이 피고에게 송달된 이후에야" -/
   f3 : w.thirdServed = some true
+  /-- [s9] 원문: "채권압류 및 전부명령을 받고" -/
+  f4 : w.order = some .transfer
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     ordered := some 19820108
     seized := some 1300000
     thirdServed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

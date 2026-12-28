@@ -68,30 +68,18 @@
    "old_expect": null,
    "old_note": "",
    "court_conclusion": "ground_improper",
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 사건에서 낸 항고사유가 집행증서의 무권대리 촉탁이라고 말하는 사실 구절이 없다. 무권대리 촉탁은 s6 앞부분의 일반 법리에만 나오고, 이 사건을 말하는 부분은 \"소론과 같은 집행증서의 형식적 하자\"라고만 한다.",
+   "note": "압류·추심명령 사건이다. 문맥으로는 그 사유가 항고사유였던 것으로 보이나 추론이어서 옮기지 않았다(94마1681_94마1682와 같은 기준). 그 사실만 있으면 이 판결 자신의 법리(deed_ground)로 ImproperGround가 선다.",
    "conclusion": {
     "src": "s6",
-    "quote": "적법한 항고사유는 될 수 없다고 할 것인바"
+    "quote": "같은 취지로 보이는 원심결정은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s6",
-     "quote": "그 채무명의인 집행증서가 무권대리인의 촉탁에 의하여 작성되어 당연무효라고 할지라도 그러한 사유",
-     "prop": "w.ground = some .deedUnauthorized"
-    }
-   ],
-   "assessments": [],
-   "goal": "ImproperGround w",
-   "doctrines_used": [
-    "deed_ground"
-   ],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr hf.f1))",
-   "model": "ground := some .deedUnauthorized",
-   "note": "압류·추심명령 사건이다. 항고사유는 판단 문장에서 가져왔고, 같은 문장 끝의 \"소론과 같은 집행증서의 형식적 하자\"가 재항고인이 이 사유를 들었음을 보여 준다. 무권대리 촉탁이 사실로 인정되었다는 뜻이 아니라 항고사유가 그것이었다는 뜻으로만 옮겼다. 법리와 적용이 한 문장(s6)에 있어 judgment로 분류했다.",
-   "same_case_doctrine": [
-    "deed_ground"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

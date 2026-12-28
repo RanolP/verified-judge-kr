@@ -105,26 +105,26 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "당시 소외 6 회사는 소외 거제시에 대한 이 사건 공사대금채권 외에 별다른 재산이 없었던 사실",
-     "prop": "w.claim = some .present ∨ w.claim = some .conditional"
+     "src": "s10",
+     "quote": "피고가 위와 같이 무효인 약속어음 발행행위에 의하여 작성된 집행증서에 터잡아",
+     "prop": "w.objections = [.execClaimGone]"
     },
     {
      "name": "f3",
      "src": "s10",
-     "quote": "피고가 위와 같이 무효인 약속어음 발행행위에 의하여 작성된 집행증서에 터잡아",
-     "prop": "w.objections = [.execClaimGone]"
+     "quote": "채권압류 및 전부명령을 받아",
+     "prop": "w.order = some .transfer"
     }
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "전부명령이 제3채무자(거제시)에게 송달되었다는 구절이 없어 ServedThird가 서지 않는다. 확정되었다는 구절만 있다.",
+   "unproved_reason": "전부명령이 제3채무자(거제시)에게 송달되었다는 구절이 없어 ServedThird가 서지 않는다. 송달 당시 공사대금채권의 상태를 말하는 구절도 없다(s9의 \"당시\"는 약속어음 발행 때다).",
    "partial": {
-    "goal": "Settled w ∧ ClaimFit w ∧ (∀ o, o ∈ w.objections → Rebutted w o)",
-    "proof": "refine ⟨Or.inl hf.f1, hf.f2.elim Or.inl (fun h => Or.inr (Or.inl h)), ?_⟩\nintro o ho\nrw [hf.f3] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
+    "goal": "Settled w ∧ (∀ o, o ∈ w.objections → Rebutted w o)",
+    "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nintro o ho\nrw [hf.f2] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
    },
-   "model": "final := some true\nclaim := some .present\nobjections := [.execClaimGone]",
-   "note": "원심(s9·s10)의 인정과 판단을 대법원이 s11에서 모두 수긍했다. 집행증서의 기초인 약속어음 발행이 통정허위표시로 무효라는 사유는 집행채권이 처음부터 없었다는 사유(execClaimGone)로 옮겼다. 판결의 직접 쟁점은 전부명령이 유효함을 전제로 한 부당이득 반환과 채권자대위이고, 이 부분은 영역 밖이다. 공사대금채권의 상태는 자세히 적혀 있지 않아 \"있었거나 기초 계약이 있었다\"로 약하게 옮겼고, 구절의 \"당시\"는 약속어음 발행 때다. 다른 채권자들의 압류·가압류가 전부명령 뒤에 있었다는 사실(s9)은 경합 사유로 다투지 않아 옮기지 않았다.",
+   "model": "order := some .transfer\nfinal := some true\nobjections := [.execClaimGone]",
+   "note": "원심(s9·s10)의 인정과 판단을 대법원이 s11에서 모두 수긍했다. 집행증서의 기초인 약속어음 발행이 통정허위표시로 무효라는 사유는 집행채권이 처음부터 없었다는 사유(execClaimGone)로 옮겼다. 판결의 직접 쟁점은 전부명령이 유효함을 전제로 한 부당이득 반환과 채권자대위이고, 이 부분은 영역 밖이다. 판결이 유보한 예외(강제집행절차가 반사회적 법률행위의 수단으로 이용된 경우 등)는 규칙에 없다. 다른 채권자들의 압류·가압류가 전부명령 뒤에 있었다는 사실(s9)은 경합 사유로 다투지 않아 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]

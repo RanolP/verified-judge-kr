@@ -209,6 +209,12 @@
      "src": "s21",
      "quote": "2014. 12. 4. 그 압류 및 추심명령을 받았다",
      "prop": "w.ordered = some 20141204"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "그 압류 및 추심명령을 받았다",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
@@ -221,7 +227,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "영역 밖: 다툰 것은 물상대위권을 행사한 저당권자가 배당기일까지의 부대채권을 우선배당받을 수 있는지다. 규칙은 배당을 다루지 않는다.",
-   "model": "filed := some 20141118\nordered := some 20141204",
+   "model": "order := some .collect\nfiled := some 20141118\nordered := some 20141204",
    "note": "원고의 두 명령 가운데 제2순위 근저당권에 기한 것을 옮겼다(제1순위는 2014. 12. 11. 신청, 2014. 12. 15. 명령). 추심명령 사건이어서, 전부명령을 받았다는 뜻이 든 priority는 옮기지 않았다.",
    "same_case_doctrine": []
   }

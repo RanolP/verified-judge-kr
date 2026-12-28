@@ -23,19 +23,21 @@ namespace I1
 [s8] 원문: "전부명령이 있은 후에 당해 피전부채권을 목적으로 한 세무서장의 국세징수법제41조에 의한 압류는 비록 그것이 임차인의 건물명도전에 행해진 것이었다 해도 효력이 없는 것으로 보아야 한다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "원고의 이 사건 채권압류 및 전부명령이 1986.10.13. 제3채무자이며 임대인인 피고에게 송달된 사실" -/
   f1 : w.servedOn = some 19861013
   /-- [s7] 원문: "1987.2.5. 위 소외인의 설시 조세채납을 이유로 관할세무서장이 국세징수법에 따라 같은 임차인의 피고에 대한 임대차보증금 반환채권(위에서 본 피전부채권)중 설시 체납조세채권상당금액의 압류와 피고에 대한 통지가 행해졌고 또 같은 해 5.11. 같은 체납자의 별도 체납조세채권 징수를 위하여 같은 목적물 가운데 설시 조세채권 상당금액의 압류와 그 날짜의 피고에 대한 압류통지가 행해졌다는 사실" -/
-  f2 : w.rivals = [{ kind := .tax, date := some 19870205 }, { kind := .tax, date := some 19870511 }]
+  f2 : w.rivals = [{ kind := .tax, whole := some false, date := some 19870205 }, { kind := .tax, whole := some false, date := some 19870511 }]
   /-- [s7] 원문: "소외인과 임대인인 피고간의 임대차 관계가 존속중인 1987.2.5." -/
   f3 : w.claim = some .conditional
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.rectified = none
+  /-- [s7] 원문: "원고의 이 사건 채권압류 및 전부명령" -/
+  f5 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
-  refine Or.inr (Or.inl ?_)
+  refine ⟨by simp [hf.f2], Or.inr (Or.inl ?_)⟩
   intro r hr
   simp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr
   rcases hr with h | h <;> subst h <;>
@@ -46,12 +48,13 @@ theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     servedOn := some 19861013
-    rivals := [{ kind := .tax, date := some 19870205 }, { kind := .tax, date := some 19870511 }]
+    rivals := [{ kind := .tax, whole := some false, date := some 19870205 }, { kind := .tax, whole := some false, date := some 19870511 }]
     claim := some .conditional }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

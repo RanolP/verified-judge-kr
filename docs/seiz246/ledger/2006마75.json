@@ -128,16 +128,22 @@
      "src": "s13",
      "quote": "가집행선고부 판결 정본에 기하여 발령되었는데, 그 후 재항고인의 항소를 받아들여 위 판결을 취소하고 채권자의 청구를 기각한다는 내용의 항소심판결이 선고되었으므로",
      "prop": "w.ground = some .titleCancelled"
+    },
+    {
+     "src": "s12",
+     "quote": "이 사건 채권압류 및 추심명령은",
+     "prop": "w.order = some .collect",
+     "name": "f2"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "title_cancelled"
    ],
-   "model": "ground := some .titleCancelled",
-   "note": "전부명령이 아니라 추심명령 사건이다. 항고사유에 관한 규칙은 둘을 가르지 않는다. \"적법한 항고이유가 될 수 있다\"는 말은 법리 문장 s11에 있고, s14가 그 재항고이유를 받아들였다.",
+   "model": "ground := some .titleCancelled\norder := some .collect",
+   "note": "전부명령이 아니라 추심명령 사건이다. \"적법한 항고이유가 될 수 있다\"는 말은 법리 문장 s11에 있고, s14가 그 재항고이유를 받아들였다.",
    "goal": "ProperGround w",
-   "proof": "exact hf.f1",
+   "proof": "exact Or.inl hf.f1",
    "status": "proved",
    "same_case_doctrine": [
     "title_cancelled"

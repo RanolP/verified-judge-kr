@@ -82,7 +82,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "suspend",
+   "court_conclusion": "cancel",
    "conclusion": {
     "src": "s10",
     "quote": "원심이 채무자에 대하여 개인회생절차가 개시되었음을 이유로 미확정 상태의 전부명령이 포함된 이 사건 결정에 대한 항고에 관한 재판을 정지하였다가 채무자에 대한 변제계획이 인가된 후 이 사건 결정을 취소하고 채권압류 및 전부명령신청을 기각한 것은 앞서 본 법리와 법령에 따른 것으로서 정당하고"
@@ -99,16 +99,34 @@
      "src": "s10",
      "quote": "2006. 4. 13. 채무자에 대하여 개인회생절차가 서울중앙지방법원 2006개회20545호로 개시되자 채무자는 이를 이유로",
      "prop": "w.ground = some .rehabOpened"
+    },
+    {
+     "src": "s10",
+     "quote": "압류 및 전부명령을 신청하고 제1심법원의 사법보좌관이 2006. 4. 12. 이를 인용하는 결정",
+     "prop": "w.order = some .transfer",
+     "name": "f3"
+    },
+    {
+     "src": "s10",
+     "quote": "변제계획인가결정의 채권자목록에는 이 사건 전부채권이 기재되어 있는 사실",
+     "prop": "w.rehabListed = some true",
+     "name": "f4"
+    },
+    {
+     "src": "s10",
+     "quote": "위 개인회생절차에서 2007. 7. 4. 변제계획 인가결정을 받은 사실",
+     "prop": "w.planApproved = some true",
+     "name": "f5"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "rehab_suspend"
    ],
-   "model": "final := some false\nground := some .rehabOpened",
-   "note": "이 판결의 법리는 집행채권이 채권자목록에 기재된 개인회생채권이고 피압류채권이 개인회생재단에 속할 것을 요건으로 한다. s10이 두 사실을 모두 인정했으나 World에 그 칸이 없어 옮기지 못했고 규칙(MustSuspend)도 요구하지 않는다. 인가 뒤 명령을 취소하고 신청을 기각해야 한다는 부분은 목표에 들어 있지 않다.",
-   "goal": "MustSuspend w",
-   "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
+   "model": "final := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true",
+   "note": "원심이 인가 전에 재판을 정지했다가 인가 뒤 취소·기각한 것을 정당하다고 했다. 다툰 최종 처분이 취소·기각이므로 cancel로 적었다. World의 planApproved는 한 시점만 담으므로 인가 전의 정지 부분은 목표에 들어 있지 않다. 피압류채권(급료채권)이 개인회생재단에 속한다는 것도 법원이 인정했으나 World에 칸이 없다.",
+   "goal": "MustCancel w",
+   "proof": "exact ⟨hf.f3, hf.f1, hf.f2, hf.f4, hf.f5⟩",
    "status": "proved",
    "same_case_doctrine": [
     "rehab_suspend"

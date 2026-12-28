@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 압류·전부명령은 실체상 효력이 없다
 [s13] 원문: "위 전부명령은 이미 위 양도된 채권에는 그 효력이 미친다고는 할 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: absent_at_service
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "1978.5.8 위 압류 및 전부명령을 받아" -/
   f1 : w.ordered = some 19780508
@@ -31,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.servedOn = some 19780511
   /-- [s13] 원문: "공사금 채권 금 47,224,000원 전액은 이미 1977.12.26 위 소외 조합에 적법히 양도된 후여서" -/
   f3 : w.claim = some .absent
+  /-- [s13] 원문: "위 압류 및 전부명령을 받아" -/
+  f4 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : Ineffective w := by
   exact Or.inr (Or.inr (Or.inl hf.f3))
@@ -40,12 +44,13 @@ theorem holding (w : World) (hf : Findings w) : Ineffective w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     ordered := some 19780508
     servedOn := some 19780511
     claim := some .absent }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

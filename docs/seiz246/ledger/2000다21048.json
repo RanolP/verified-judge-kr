@@ -122,28 +122,25 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "위 구 건설산업기본법 제88조 소정의 압류금지 채권에 해당하는지 여부를 밝혀 보아야 할 것",
-     "prop": "w.banInForce = some true"
+     "name": "f6",
+     "src": "s7",
+     "quote": "위 채권압류 및 전부명령은 1998. 1. 30. 피고에게 송달되어",
+     "prop": "w.order = some .transfer"
     }
    ],
-   "doctrines_used": [
-    "exempt_void"
-   ],
+   "assessments": [],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "도급금액 중 노임에 상당하는 금액이 있는지, 그것이 압류금지채권에 해당하는지 석명·심리하라고 파기환송했다. 전부명령의 효력에 관한 결론이 없다.",
    "partial": {
-    "goal": "ServedThird w ∧ Settled w ∧ (w.kind = some .builderWages → Ineffective w)",
-    "proof": "refine ⟨Or.inl ⟨19980130, by simp [serviceDate, hf.f5, hf.f2]⟩, Or.inl hf.f3, ?_⟩\nintro h\nexact Or.inr (Or.inl (.special h (by simp) ha.a1))"
+    "goal": "ServedThird w ∧ Settled w",
+    "proof": "exact ⟨Or.inl ⟨19980130, by simp [serviceDate, hf.f5, hf.f2]⟩, Or.inl hf.f3⟩"
    },
-   "model": "ordered := some 19980126\nservedOn := some 19980130\nfinal := some true\nseized := some 800000000\nbanInForce := some true",
-   "note": "부분 증명은 송달·확정과, 노임 상당 부분이면 확정된 전부명령도 그 부분에서 실체상 효력이 없다는 조건부 명제다. 명령·송달·확정 사실은 원심 인정사실로 파기 사유(판단유탈·석명 불이행)와 무관하고 다투지 않았다. 원심이 계산한 공사잔대금 108,954,345원과 유효 판단은 파기된 부분이라 옮기지 않았다. a1은 구 건설산업기본법 제88조가 이 사건에 적용된다는 뜻으로 받은 것이다.",
+   "model": "order := some .transfer\nordered := some 19980126\nservedOn := some 19980130\nfinal := some true\nseized := some 800000000",
+   "note": "부분 증명은 송달과 확정까지다. 명령·송달·확정 사실은 원심 인정사실로 파기 사유(판단유탈·석명 불이행)와 무관하고 다투지 않았다. 원심이 계산한 공사잔대금 108,954,345원과 유효 판단은 파기된 부분이라 옮기지 않았다. 법원은 압류가 금지된 노임채권에 대한 전부명령은 실체법상 무효라는 법리(exempt_void)를 s9~s10에서 다시 밝혔으나 노임 해당 여부가 정해지지 않아 적용하지 않았다.",
    "same_case_doctrine": []
   }
  ]

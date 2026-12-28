@@ -117,82 +117,75 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "no_overlap",
+   "court_conclusion": "stands",
    "conclusion": {
     "src": "s16",
-    "quote": "나머지 금 6,782,814원 부분에 관하여 소외 3, 소외 4, 원고의 각 압류가 경합되었다고 할 수 없고, 이 부분은 이미 소외 3에게 이전된 것이므로"
+    "quote": "소외 3, 소외 4, 원고의 각 압류가 경합되었다고 할 수 없고, 이 부분은 이미 소외 3에게 이전된 것이므로"
    },
    "findings": [
     {
      "name": "f1",
      "src": "s9",
+     "quote": "압류 및 전부명령을 받아 그 결정정본이 1997. 11. 24. 피고에게 송달되어",
+     "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
      "quote": "그 결정정본이 1997. 11. 24. 피고에게 송달되어",
      "prop": "w.servedOn = some 19971124"
     },
     {
-     "name": "f2",
+     "name": "f3",
      "src": "s9",
      "quote": "1997. 11. 24. 피고에게 송달되어 그 무렵 확정되었으며",
      "prop": "w.final = some true"
     },
     {
-     "name": "f3",
+     "name": "f4",
      "src": "s11",
      "quote": "소외 1은 1982. 4.경 피고 회사에 입사하여 근무하다가 2000. 12. 31. 정년퇴직하였는데",
      "prop": "w.claim = some .conditional"
     },
     {
-     "name": "f4",
-     "src": "s9",
-     "quote": "청구금액을 금 33,106,480원으로 하여",
-     "prop": "w.seized = some 33106480"
-    },
-    {
      "name": "f5",
      "src": "s9",
-     "quote": "청구금액을 금 28,097,680원으로 하여 소외 1이 피고에 대하여 가지는 1997. 11월분부터의 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대하여 압류 및 전부명령을 받아 그 결정정본이 1997. 10. 28. 피고에게 송달되어",
-     "prop": "({ kind := .attachment, amount := some 28097680, date := some 19971028 } : Rival) ∈ w.rivals"
+     "quote": "① 소외 2는 1997. 10. 24. 창원지방법원 97타기5463, 5464호로 소외 1에 대한 □□공증인합동사무소 작성 97년증서제5505호 집행력 있는 공정증서정본에 기하여 청구금액을 금 28,097,680원으로 하여 소외 1이 피고에 대하여 가지는 1997. 11월분부터의 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대하여 압류 및 전부명령을 받아 그 결정정본이 1997. 10. 28. 피고에게 송달되어 그 무렵 확정되었고, ② 소외 3은 1997. 11. 21. 창원지방법원 97타기6080, 6081호로 소외 1에 대한 □□공증인합동사무소 작성 97년증서제5937호 집행력 있는 공정증서정본에 기하여 청구금액을 금 33,106,480원으로 하여 소외 1이 피고에 대하여 가지는 1997. 11월분부터의 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대하여 압류 및 전부명령을 받아 그 결정정본이 1997. 11. 24. 피고에게 송달되어 그 무렵 확정되었으며, ③ 소외 4는 1999. 5. 1. 창원지방법원 99타기25375호로 소외 1에 대한 □□법무법인 작성 99년증서제1588호 집행력 있는 공정증서정본에 기하여 청구금액을 금 16,608,900원으로 하여 소외 1이 피고에 대하여 가지는 1999. 4월분부터의 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대한 압류 및 전부명령을 받아 그 결정정본이 1999. 5. 6. 피고에게 송달되어 그 무렵 확정되었다",
+     "prop": "w.rivals.take 2 = [{ kind := .attachment, whole := some false, amount := some 28097680, date := some 19971028, lapse := some .transferred }, { kind := .attachment, whole := some false, amount := some 16608900, date := some 19990506 }]"
     },
     {
      "name": "f6",
-     "src": "s9",
-     "quote": "청구금액을 금 16,608,900원으로 하여 소외 1이 피고에 대하여 가지는 1999. 4월분부터의 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대한 압류 및 전부명령을 받아 그 결정정본이 1999. 5. 6. 피고에게 송달되어",
-     "prop": "({ kind := .attachment, amount := some 16608900, date := some 19990506 } : Rival) ∈ w.rivals"
+     "src": "s8",
+     "quote": "① 1999. 12. 3. 창원지방법원 99카단20582호로 청구금액을 금 21,879,188원으로 하여 채무자 소외 1이 제3채무자인 피고에 대하여 가지는 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대한 가압류결정을 받아 그 결정정본이 그 무렵 피고에게 송달되었고, 2000. 2. 16. 창원지방법원 2000타기637호로 소외 1에 대한 창원지방법원 마산시법원 99차7981호 집행력 있는 지급명령정본에 기하여 청구금액을 금 24,779,636원으로 하여 소외 1이 피고에 대하여 가지는 임금 및 퇴직금채권의 2분의 1 중 위 가압류된 금 21,879,188원에 대하여는 이를 본압류로 전이하고, 나머지 금 2,900,448원에 달할 때까지의 부분은 이를 압류하는 내용의 가압류를 본압류로 전이하는 채권압류 및 추심명령을 받아 그 결정정본이 2000. 2. 18. 피고에게 송달되었으며, ② 1999. 5. 21. 창원지방법원 99카단8491호로 청구금액을 금 22,000,000원으로 하여 소외 1이 피고에 대하여 가지는 임금 및 퇴직금채권의 2분의 1 중 위 청구금액에 달할 때까지의 부분에 대한 가압류결정을 받아 그 결정정본이 그 무렵 피고에게 송달되었고, 2000. 12. 26. 창원지방법원 2000타기6036호로 소외 1에 대한 창원지방법원 2000가단10133호 집행력 있는 판결정본에 기하여 청구금액을 금 28,090,444원으로 하여 소외 1이 피고에 대하여 가지는 임금 및 퇴직금 채권의 2분의 1 중 위 가압류된 금 22,000,000원에 대하여는 이를 본압류로 전이하고, 나머지 금 6,090,444원에 달할 때까지의 부분은 이를 압류하는 내용의 가압류를 본압류로 전이하는 채권압류 및 추심명령을 받아 그 결정정본이 2000. 12. 28. 피고에게 송달되었다",
+     "prop": "w.rivals.drop 2 = [{ kind := .provisional, whole := some false, amount := some 21879188, timing := some .after }, { kind := .attachment, whole := some false, amount := some 24779636, timing := some .after, date := some 20000218 }, { kind := .provisional, whole := some false, amount := some 22000000, timing := some .after }, { kind := .attachment, whole := some false, amount := some 28090444, timing := some .after, date := some 20001228 }]"
     },
     {
      "name": "f7",
-     "src": "s8",
-     "quote": "청구금액을 금 24,779,636원으로 하여 소외 1이 피고에 대하여 가지는 임금 및 퇴직금채권의 2분의 1 중 위 가압류된 금 21,879,188원에 대하여는 이를 본압류로 전이하고, 나머지 금 2,900,448원에 달할 때까지의 부분은 이를 압류하는 내용의 가압류를 본압류로 전이하는 채권압류 및 추심명령을 받아 그 결정정본이 2000. 2. 18. 피고에게 송달되었으며",
-     "prop": "({ kind := .attachment, amount := some 24779636, date := some 20000218 } : Rival) ∈ w.rivals"
+     "src": "s16",
+     "quote": "소외 3, 소외 4, 원고의 각 압류가 경합되었다고 할 수 없고",
+     "prop": "w.objections = [.overlap]"
     },
     {
      "name": "f8",
-     "src": "s8",
-     "quote": "청구금액을 금 28,090,444원으로 하여 소외 1이 피고에 대하여 가지는 임금 및 퇴직금 채권의 2분의 1 중 위 가압류된 금 22,000,000원에 대하여는 이를 본압류로 전이하고, 나머지 금 6,090,444원에 달할 때까지의 부분은 이를 압류하는 내용의 가압류를 본압류로 전이하는 채권압류 및 추심명령을 받아 그 결정정본이 2000. 12. 28. 피고에게 송달되었다",
-     "prop": "({ kind := .attachment, amount := some 28090444, date := some 20001228 } : Rival) ∈ w.rivals"
-    },
-    {
-     "name": "f9",
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
     }
    ],
+   "goal": "Stands w",
    "doctrines_used": [
+    "prior_transfer",
     "conditional_claim",
     "overlap_at_service"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙에 이 판결의 중심 법리가 없다: 장래 채권에 관한 앞선 전부명령이 확정되면 그 부분은 이미 앞선 전부채권자에게 이전되어 뒤의 전부명령과 압류 경합이 생기지 않는다(s15). 소외 2의 압류는 소외 3의 전부명령보다 먼저 송달되었고 규칙의 실효 사유(취하·취소 통지)가 없어 규칙에서는 살아 있는 다른 압류로 남는다. 소외 2의 압류를 목록에서 빼면 증명되지만 사실을 규칙에 맞추는 것이 되므로 하지 않았다. 소외 3의 전부명령의 본문 요건과, 뒤에 송달된 소외 4·원고의 압류가 송달 당시 살아 있는 압류가 아니라는 것만 부분 증명했다.",
-   "partial": {
-    "goal": "(ServedThird w ∧ Settled w ∧ ClaimFit w) ∧ ∀ r, r ∈ [({ kind := .attachment, amount := some 16608900, date := some 19990506 } : Rival), { kind := .attachment, amount := some 24779636, date := some 20000218 }, { kind := .attachment, amount := some 28090444, date := some 20001228 }] → r ∈ w.rivals ∧ r.live w = some false",
-    "proof": "refine ⟨⟨Or.inl ⟨19971124, by simp [serviceDate, hf.f9, hf.f1]⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, ?_⟩\nintro r hr\nsimp at hr\nrcases hr with h | h | h <;> subst h\n· exact ⟨hf.f6, by simp [Rival.live, Rival.arrived, serviceDate, hf.f1, hf.f9, precedes]⟩\n· exact ⟨hf.f7, by simp [Rival.live, Rival.arrived, serviceDate, hf.f1, hf.f9, precedes]⟩\n· exact ⟨hf.f8, by simp [Rival.live, Rival.arrived, serviceDate, hf.f1, hf.f9, precedes]⟩"
-   },
-   "model": "servedOn := some 19971124\nfinal := some true\nclaim := some .conditional\nseized := some 33106480\nrivals := [{ kind := .attachment, amount := some 28097680, date := some 19971028 }, { kind := .attachment, amount := some 16608900, date := some 19990506 }, { kind := .attachment, amount := some 24779636, date := some 20000218 }, { kind := .attachment, amount := some 28090444, date := some 20001228 }]",
-   "note": "세계의 전부명령은 결론을 가른 소외 3의 것(1997. 11. 24. 송달)이다. 사실인정(s8~s12)은 원심의 것이지만 다투어지지 않았고 대법원이 그 위에서 법리만 달리 적용했다. 퇴직 전 임금·퇴직금은 근로관계라는 기초가 이미 있고 발생·액수가 정해지지 않은 채권이라 conditional로 두었다(판결은 \"장래의 채권\"이라 부른다). 34,880,494원은 2000. 12. 31.까지 나중에 확정된 액수라 송달 당시의 채권액(claimAmount)으로 옮기지 않았다. 만일 이 액수를 넣으면 28,097,680 + 33,106,480 > 34,880,494가 되어 규칙은 경합 무효라는 반대 결론을 낸다. 원고의 선행 가압류 둘(1999. 5. 21.과 1999. 12. 3. 결정)은 본압류로 전이되었고 모두 1997. 11. 24.보다 뒤라 따로 적지 않았다. 다른 집행마다 출처 문장이 달라 목록 전체의 등식 대신 원소로 옮겼다.",
+   "status": "proved",
+   "proof": "refine ⟨⟨hf.f1, Or.inl ⟨19971124, by simp [serviceDate, hf.f8, hf.f2]⟩, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, by simp [hf.f7], ?_⟩\nintro o ho\nsimp [hf.f7] at ho\nsubst ho\nhave hl := (List.take_append_drop 2 w.rivals).symm\nrw [hf.f5, hf.f6] at hl\nrefine ⟨by simp [hl], Or.inr (Or.inl ?_)⟩\nintro r hr\nrw [hl] at hr\nsimp at hr\nrcases hr with h | h | h | h | h | h <;> subst h <;>\n  simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, hf.f2, hf.f8, precedes]",
+   "model": "order := some .transfer\nservedOn := some 19971124\nfinal := some true\nclaim := some .conditional\nrivals := [{ kind := .attachment, whole := some false, amount := some 28097680, date := some 19971028, lapse := some .transferred }, { kind := .attachment, whole := some false, amount := some 16608900, date := some 19990506 }, { kind := .provisional, whole := some false, amount := some 21879188, timing := some .after }, { kind := .attachment, whole := some false, amount := some 24779636, timing := some .after, date := some 20000218 }, { kind := .provisional, whole := some false, amount := some 22000000, timing := some .after }, { kind := .attachment, whole := some false, amount := some 28090444, timing := some .after, date := some 20001228 }]\nobjections := [.overlap]",
+   "note": "세계의 전부명령은 결론을 가른 소외 3의 것(1997. 11. 24. 송달)이다. 사실인정(s8~s12)은 원심의 것이지만 다투어지지 않았고 대법원이 그 위에서 법리만 달리 적용했다. 소외 2의 전부명령이 1997. 10. 28. 송달되어 \"그 무렵 확정\"되었다는 사실을 lapse = transferred로 옮겼고, 그래서 경합이 아니라는 것은 이 판결의 법리(prior_transfer)에서 나온다. 다른 집행의 출처 문장이 둘이라 목록을 앞 2개(소외 2, 소외 4: s9)와 나머지(원고의 가압류 둘과 본압류 둘: s8)로 나누어 옮겼다. 원고의 집행이 소외 3의 전부명령 송달 뒤라는 것은 s9의 \"원고의 위 각 가압류, 각 압류 및 추심명령이 피고에게 송달되기 이전에\"가 직접 말한다. 모든 집행은 \"청구금액에 달할 때까지의 부분\"이라 일부 압류다. 임금·퇴직금은 1982년부터의 근로관계라는 기초가 이미 있고 존부·범위가 정해지지 않은 채권이라 conditional로 두었다(판결은 \"장래의 채권\"이라 부른다). 34,880,494원은 나중에 확정된 액수라 송달 당시의 채권액으로 옮기지 않았다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "prior_transfer"
+   ]
   }
  ]
 }

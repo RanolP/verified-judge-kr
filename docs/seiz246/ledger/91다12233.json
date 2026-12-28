@@ -127,23 +127,23 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "no_overlap",
+   "court_conclusion": "part_void",
    "conclusion": {
     "src": "s18",
-    "quote": "나머지 금 7,701,160원 부분에 대하여서는 유효하다"
+    "quote": "금 6,798,840원 부분에 대하여서는 효력이 없다 할 것이나 나머지 금 7,701,160원 부분에 대하여서는 유효하다"
    },
    "findings": [
     {
      "name": "f1",
      "src": "s9",
      "quote": "동부산세무서장이 1988.11.25. 위 소외인에 대한 금 5,250,740원의 체납부가가치세와 동 가산금채권에 기하여 위 임차보증금반환채권 중 체납세액상당액을 압류하였고, 부산 제3지구 의료보험조합이 같은 해 12.21. 위 소외인에 대한 금 1,548,100원의 체납의료보험료채권에 기하여 위 임차보증금반환채권 중 체납의료보험료 상당액을 압류하였으며, 그 후 1989.1.4. 원고의 위 소외인에 대한 금 14,500,000원 대여금채권의 집행력 있는 공정증서정본에 기하여 부산지방법원 88타기12944, 12945호로 위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고 1.9. 위 결정정본이 피고에게 송달된",
-     "prop": "w.rivals = [{ kind := .tax, amount := some 5250740, timing := some .before }, { kind := .tax, amount := some 1548100, timing := some .before }]"
+     "prop": "w.rivals = [{ kind := .tax, whole := some false, amount := some 5250740, timing := some .before }, { kind := .tax, whole := some false, amount := some 1548100, timing := some .before }]"
     },
     {
      "name": "f2",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.priority = none"
+     "src": "s9",
+     "quote": "위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고",
+     "prop": "w.order = some .transfer"
     },
     {
      "name": "f3",
@@ -156,28 +156,21 @@
      "src": "s9",
      "quote": "위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고",
      "prop": "w.seizedWhole = some true"
-    },
-    {
-     "name": "f5",
-     "src": "s9",
-     "quote": "1989.1.4. 원고의 위 소외인에 대한 금 14,500,000원 대여금채권의 집행력 있는 공정증서정본에 기하여 부산지방법원 88타기12944, 12945호로 위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고 1.9. 위 결정정본이 피고에게 송달된",
-     "prop": "w.servedOn = some 19890109"
     }
    ],
+   "goal": "PartOverlap w",
    "doctrines_used": [
+    "tax_partial",
     "tax_seizure"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "체납처분 압류 두 건이 먼저 있고 원고가 채권 전액을 압류했으므로 규칙은 제235조 제2항에 따라 전부명령 전체가 무효라고 한다(OverlapVoid). 법원은 일부에 대한 체납처분 압류의 효력은 채권 전액으로 확장되지 않아 6,798,840원 부분만 효력이 없고 나머지 7,701,160원 부분의 전부명령은 유효하다고 했다. 규칙에는 체납처분 압류의 효력이 확장되지 않는다는 법리도, 전부명령이 일부만 유효하다는 결론도 없다.",
-   "partial": {
-    "goal": "liveSum w w.rivals = 6798840 ∧ ∃ c, w.claimAmount = some c ∧ c - liveSum w w.rivals = 7701160",
-    "proof": "have h : liveSum w w.rivals = 6798840 := by\n  simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]\n  try decide\nrefine ⟨h, 14500000, hf.f3, ?_⟩\nrw [h]\ndecide"
-   },
-   "model": "rivals := [{ kind := .tax, amount := some 5250740, timing := some .before }, { kind := .tax, amount := some 1548100, timing := some .before }]\nclaimAmount := some 14500000\nseizedWhole := some true\nservedOn := some 19890109",
-   "note": "결론 가운데 유효한 부분(7,701,160원)을 기준으로 no_overlap으로 적었다. 6,798,840원 부분에서는 전부명령이 효력이 없다. 의료보험조합의 압류는 국세체납처분의 예에 따른 것이라(s14) tax로 옮겼다. 제3채무자에 대한 압류 통지일은 없고 \"그 후 1989.1.4.\"에서 선후를 옮겼다. 1.9.는 앞 문맥에서 1989. 1. 9.이다. 원심의 사실인정은 파기 사유(압류의 효력 범위에 관한 법리)와 무관하다. 부분 증명은 압류된 부분의 합과 나머지 금액이 법원의 숫자와 같다는 것뿐이다.",
+   "status": "proved",
+   "proof": "have h : liveSum w w.rivals = 6798840 := by\n  simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]\n  try decide\nrefine ⟨6798840, hf.f2, by simp [hf.f1], ?_, h.symm, by decide, 14500000, hf.f3, by decide, Or.inl hf.f4⟩\nintro r hr\nrw [hf.f1] at hr\nsimp only [List.mem_cons, List.not_mem_nil, or_false] at hr\nrcases hr with rfl | rfl\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 5250740, rfl⟩\n· exact ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, rfl, 1548100, rfl⟩",
+   "model": "order := some .transfer\nrivals := [{ kind := .tax, whole := some false, amount := some 5250740, timing := some .before }, { kind := .tax, whole := some false, amount := some 1548100, timing := some .before }]\nclaimAmount := some 14500000\nseizedWhole := some true",
+   "note": "다툰 점은 일부에 대한 체납처분 압류의 효력이 채권 전액으로 확장되는가다. whole = some false는 \"임차보증금반환채권 중 체납세액상당액\"·\"체납의료보험료 상당액\"을 압류했다는 사실에서 옮겼고 확장되지 않는다는 결론은 규칙(tax_partial)이 맡는다. 증명된 무효 액수는 6,798,840원이고 14,500,000원에서 뺀 7,701,160원이 법원의 숫자와 같다. 의료보험조합의 압류는 국세체납처분의 예에 따른 것이라(s14) tax로 옮겼다. 제3채무자에 대한 압류 통지일은 없고 \"그 후 1989.1.4.\"에서 선후를 옮겼다. 원심의 사실인정은 파기 사유(압류의 효력 범위에 관한 법리)와 무관하다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "tax_partial"
+   ]
   }
  ]
 }

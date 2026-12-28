@@ -92,13 +92,19 @@
      "name": "f1",
      "src": "s8",
      "quote": "판시 건물임차보증금 35,200,000원(제1심판결의 금 32,500,000원은 오기로 보인다)의 반환채권에 관하여 원고가 1992.1.28. 이를 가압류하였고, 이어 소외인이 1992.10.14. 이를 다시 가압류한 후 1992.12.9. 그 압류 및 전부명령을 받았으며",
-     "prop": "w.rivals = [{ kind := .provisional, whole := true, timing := some .before }]"
+     "prop": "w.rivals = [{ kind := .provisional, whole := some true, timing := some .before }]"
     },
     {
      "name": "f2",
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f9",
+     "src": "s8",
+     "quote": "1992.12.9. 그 압류 및 전부명령을 받았으며",
+     "prop": "w.order = some .transfer"
     },
     {
      "name": "f3",
@@ -110,8 +116,8 @@
    "goal": "OverlapVoid w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f3\nrefine ⟨by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
-   "model": "rivals := [{ kind := .provisional, whole := true, timing := some .before }]",
+   "proof": "have _ := hf.f3\nrefine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
+   "model": "order := some .transfer\nrivals := [{ kind := .provisional, whole := some true, timing := some .before }]",
    "note": "대상은 소외인(전평규)의 전부명령(1992. 12. 9.)이다. 경합한 집행은 원고의 가압류(1992. 1. 28.)다. 파기 사유는 변제자의 과실(영역 밖)이고 압류·전부의 경과는 다투어지지 않았다. 임차보증금반환채권을 \"이를 가압류하였고\"라고만 해 whole로 옮겼다. 원고가 나중에 받은 압류·전부명령(1993. 4. 14.)과 압류·추심명령(1993. 6. 15.)은 소외인의 명령이 무효인 사유로 들지 않아 목록에 넣지 않았다.",
    "assessments": [],
    "same_case_doctrine": []

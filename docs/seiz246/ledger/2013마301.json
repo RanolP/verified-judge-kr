@@ -114,14 +114,26 @@
      "src": "s9",
      "quote": "위 법원으로부터 개인회생절차개시결정은 물론 변제계획인가결정까지 받았으나",
      "prop": "w.ground = some .rehabOpened"
+    },
+    {
+     "src": "s9",
+     "quote": "이 사건 채권압류 및 전부명령에 대한 중지명령을 받은 사실",
+     "prop": "w.order = some .transfer",
+     "name": "f3"
+    },
+    {
+     "src": "s9",
+     "quote": "변제계획인가결정까지 받았으나",
+     "prop": "w.planApproved = some true",
+     "name": "f4"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "rehab_suspend"
    ],
-   "model": "final := some false\nground := some .rehabOpened",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 규칙 MustSuspend는 이 요건을 묻지 않으므로 옮긴 사실만으로도 정지 의무가 서는데, 법원은 이를 미정으로 두었다. 규칙이 법리보다 넓다. 법원은 개인회생채권으로 \"볼 여지가 많다\"(s10)고만 했다. 파기된 원심의 판단(집행채권과 목록의 채권이 같지 않다, s8)은 옮기지 않았다.",
+   "model": "final := some false\nground := some .rehabOpened\norder := some .transfer\nplanApproved := some true",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 청구채권이 채권자목록에 기재된 개인회생채권인지는 법원이 심리하라고 남긴 점이므로 rehabListed를 옮기지 않았다. 그래서 규칙에서도 정지나 취소의 결론이 서지 않는다. 법원은 개인회생채권으로 \"볼 여지가 많다\"(s10)고만 했다. 파기된 원심의 판단(집행채권과 목록의 채권이 같지 않다, s8)은 옮기지 않았다.",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "정지의 요건인 \"집행채권이 채권자목록에 기재된 개인회생채권인지\"를 심리하라며 파기환송했고, 정지·취소해야 하는지의 결론은 내지 않았다.",
    "status": "unproved",

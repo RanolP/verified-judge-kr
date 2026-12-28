@@ -23,15 +23,19 @@ namespace I1
 [s13] 원문: "이 사건 채권압류 및 추심명령에 대한 적법한 항고이유가 되지 아니한다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "위 각 면책결정의 확정으로 채무자들의 이 사건 집행채권에 관한 책임이 면제되었다고 하더라도, 그러한 사유" -/
   f1 : w.ground = some .dischargeFinal
   /-- [s12] 원문: "2013. 9. 10. 수원지방법원 성남지원 사법보좌관으로부터 채무자가 제3채무자들에 대하여 가지는 채권에 관하여 이 사건 채권압류 및 추심명령을 받은사실" -/
   f2 : w.ordered = some 20130910
+  /-- [s13] 원문: "위 각 면책결정 확정 후 비로소 신청되어 발령된 이 사건 채권압류 및 추심명령" -/
+  f3 : w.afterDischarge = some true
+  /-- [s13] 원문: "이 사건 채권압류 및 추심명령" -/
+  f4 : w.order = some .collect
 
 theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
-  exact Or.inr (Or.inr (Or.inl hf.f1))
+  exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f3⟩))
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +43,12 @@ theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
 def model : World :=
   { World.base with
     ground := some .dischargeFinal
-    ordered := some 20130910 }
+    ordered := some 20130910
+    afterDischarge := some true
+    order := some .collect }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

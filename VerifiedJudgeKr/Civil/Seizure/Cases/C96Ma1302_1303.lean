@@ -22,30 +22,33 @@ namespace I1
 법원의 결론: 압류금지채권이 아니다
 [s10] 원문: "이 사건 예금채권 중 위 보조금이 입금된 부분은 압류가 금지된 것으로 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: deposit_converted
+**미증명** (no_facts): 신청일·명령일·송달일을 말하는 구절이 없다. 규칙은 신청이 2011. 7. 6. 전이어야 예금에 금지되는 부분이 없다고 하는데, 판결문에는 신청을 기각한 제1심 결정의 날짜(1995. 12. 21.)만 있다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 피압류채권은 위 보조금교부채권 그 자체가 아니라 채무자의 제3채무자 해제농업협동조합에 대한 예금채권이고" -/
   f1 : w.kind = some .deposit
-  /-- [s6] 원문: "이 사건 압류 및 추심명령 신청을 기각한 제1심의 1995. 12. 21.자 경정결정" -/
-  f2 : ∃ d, w.filed = some d ∧ d ≤ 19951221
+  /-- [s6] 원문: "제1심법원에 채권압류 및 추심명령을 신청하였음을 알 수 있는바" -/
+  f2 : w.order = some .collect
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.basicProperty = none
 
-theorem holding (w : World) (hf : Findings w) : NotExempt w := by
-  obtain ⟨d, hd, hle⟩ := hf.f2
-  exact .depositOld hf.f1 (Or.inl ⟨d, hd, Nat.lt_of_le_of_lt hle (by decide)⟩)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : FiledBefore w 20110706 → NotExempt w := by
+  intro h
+  exact .depositOld hf.f1 (by simp [hf.f3]) h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     kind := some .deposit
-    filed := some 19951221 }
+    order := some .collect }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

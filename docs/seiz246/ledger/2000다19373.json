@@ -101,6 +101,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "원고가 채권자인 채권압류 및 전부명령정본",
+     "prop": "w.order = some .transfer"
     }
    ],
    "doctrines_used": [
@@ -113,7 +119,7 @@
     "goal": "w.rivals ≠ [] ∧ ∀ r, r ∈ w.rivals → r.lapsed w = some false",
     "proof": "refine ⟨by simp [hf.f1], ?_⟩\nintro r hr\nsimp [hf.f1] at hr\nsubst hr\nsimp [Rival.lapsed, serviceDate, hf.f2, hf.f3, precedes]\n"
    },
-   "model": "servedOn := some 19980728\nrivals := [{ kind := .provisional, lapse := some (.on 19980731) }, { kind := .provisional, lapse := some (.on 19980731) }]",
+   "model": "order := some .transfer\nservedOn := some 19980728\nrivals := [{ kind := .provisional, lapse := some (.on 19980731) }, { kind := .provisional, lapse := some (.on 19980731) }]",
    "note": "원심의 사실인정과 판단을 대법원이 s8에서 \"위와 같은 사실인정과 판단은 옳고\"라고 하여 수긍했다. \"같은 달 28일\"은 앞 구절의 1998. 7.에서 풀어 1998. 7. 28.이다. 두 가압류의 취하통지서 송달일은 판결문이 하나(1998. 7. 31.)로 적었다.",
    "assessments": [],
    "same_case_doctrine": [

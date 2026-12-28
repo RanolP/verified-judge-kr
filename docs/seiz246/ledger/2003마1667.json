@@ -82,7 +82,13 @@
      "name": "f1",
      "src": "s8",
      "quote": "채무자가 제3채무자에게 이 사건 채권압류 및 전부명령의 대상이 되는 채권을 가지고 있지 아니하다는 이유만으로 제1심법원의 이 사건 채권압류 및 전부명령을 취소하고",
-     "prop": "w.ground = some .claimAbsent"
+     "prop": "w.ground = some .claimAbsentByDebtor"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "이 사건 채권압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -92,8 +98,8 @@
    ],
    "status": "proved",
    "proof": "exact Or.inr (Or.inl hf.f1)",
-   "model": "ground := some .claimAbsent",
-   "note": "파기자판. 문제된 항고사유의 종류만 옮겼다. 구절은 원심이 항고를 받아들인 이유를 대법원이 정리한 것이고, 채무자의 항고이유를 따로 적은 문장은 없으나 대법원이 같은 이유로 채무자의 항고를 이유 없다고 했다(s9). 채무자에게 채권이 없다는 원심 판단은 전제로 받지 않았다. 법리는 \"특별한 사정이 없는 한\"이라는 유보를 달았다.",
+   "model": "ground := some .claimAbsentByDebtor\norder := some .transfer",
+   "note": "파기자판. 문제된 항고사유의 종류만 옮겼다. 구절은 원심이 항고를 받아들인 이유를 대법원이 정리한 것이고, 항고한 사람이 채무자라는 것은 s9(\"채무자의 항고는 앞서 본 바와 같이 이유 없으므로\")에 있고, \"앞서 본 바\"는 채무자가 자기에게 채권이 없다는 것을 불복사유로 삼을 수 없다는 s7이다. 채무자에게 채권이 없다는 원심 판단은 전제로 받지 않았다. 법리는 \"특별한 사정이 없는 한\"이라는 유보를 달았다.",
    "same_case_doctrine": [
     "absent_ground"
    ]

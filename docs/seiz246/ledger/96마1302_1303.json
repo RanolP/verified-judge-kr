@@ -137,19 +137,29 @@
     {
      "name": "f2",
      "src": "s6",
-     "quote": "이 사건 압류 및 추심명령 신청을 기각한 제1심의 1995. 12. 21.자 경정결정",
-     "prop": "∃ d, w.filed = some d ∧ d ≤ 19951221"
+     "quote": "제1심법원에 채권압류 및 추심명령을 신청하였음을 알 수 있는바",
+     "prop": "w.order = some .collect"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.basicProperty = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "deposit_converted"
    ],
-   "goal": "NotExempt w",
-   "status": "proved",
-   "proof": "obtain ⟨d, hd, hle⟩ := hf.f2\nexact .depositOld hf.f1 (Or.inl ⟨d, hd, Nat.lt_of_le_of_lt hle (by decide)⟩)",
-   "model": "kind := some .deposit\nfiled := some 19951221",
-   "note": "신청일 자체는 판결문에 없다. 1995. 12. 21.자 결정으로 기각된 신청이므로 신청일이 그날 이전이라는 것만 f2에 적었다(모델의 날짜는 그 상한을 보기로 쓴 것이다). 보조금 이외의 돈이 입금된 부분도 s17에서 압류할 수 있다고 했고 같은 예금채권이라 함께 다룬다. 그 부분의 법원 이유(사립학교법 제29조는 단속규정)는 규칙에 없다. 보조금교부채권 자체는 압류할 수 없다는 s7의 설시는 피압류채권이 아니므로 쓰지 않았다.",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "신청일·명령일·송달일을 말하는 구절이 없다. 규칙은 신청이 2011. 7. 6. 전이어야 예금에 금지되는 부분이 없다고 하는데, 판결문에는 신청을 기각한 제1심 결정의 날짜(1995. 12. 21.)만 있다.",
+   "partial": {
+    "goal": "FiledBefore w 20110706 → NotExempt w",
+    "proof": "intro h\nexact .depositOld hf.f1 (by simp [hf.f3]) h"
+   },
+   "model": "kind := some .deposit\norder := some .collect",
+   "note": "부분 증명은 신청이 2011. 7. 6. 전이면 금지되는 부분이 없다는 조건부 명제다. 보조금 이외의 돈이 입금된 부분도 s17에서 압류할 수 있다고 했고 같은 예금채권이라 함께 다룬다. 그 부분의 법원 이유(사립학교법 제29조는 단속규정)는 규칙에 없다. 보조금교부채권 자체는 압류할 수 없다는 s7의 설시는 피압류채권이 아니므로 쓰지 않았다.",
    "same_case_doctrine": [
     "deposit_converted"
    ]

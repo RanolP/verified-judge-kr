@@ -130,6 +130,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "채권압류 및 전부명령(이하 ‘이 사건 각 전부명령’이라 한다)을 받아",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -143,10 +149,10 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "영역 밖: 다툰 것은 보험금 채권이 전부된 뒤에도 해약환급금 채권의 추심채권자가 보험계약을 해지할 수 있는지다. 규칙에는 압류가 기본 계약관계의 처분까지 구속하지 않는다는 법리와 추심채권자의 해지권 행사에 관한 법리가 없다.",
    "partial": {
-    "goal": "ServedThird w",
-    "proof": "exact Or.inr ⟨hf.f3, hf.f2⟩"
+    "goal": "w.order = some .transfer ∧ ServedThird w",
+    "proof": "exact ⟨hf.f4, Or.inr ⟨by simp [hf.f3], hf.f2⟩⟩"
    },
-   "model": "kind := some .insurance\nthirdServed := some true",
+   "model": "order := some .transfer\nkind := some .insurance\nthirdServed := some true",
    "note": "원고의 전부명령을 이 세계의 명령으로 보았다. s7은 원심의 사실인정이고 대법원이 s12에서 \"원심이 인정한 사실\"을 그대로 바탕으로 삼았다. 추심명령에 효력이 없다는 원심 판단(s8)은 파기되어 쓰지 않았다. 해약환급금 채권이 구법에서 압류금지재산이 아니라는 부분(s11)은 다툰 점이 아니라 법리의 전제다. 전부명령이 둘(2008. 4. 21., 2008. 10. 27.)이어서 날짜는 옮기지 않았다.",
    "same_case_doctrine": []
   }

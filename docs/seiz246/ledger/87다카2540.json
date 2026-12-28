@@ -151,17 +151,17 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "원고(피해자)의 소외 박성식(가해차량 소유자)에 대한교통사고로 인한 손해배상청구권",
-     "prop": "w.kind = some .ordinary"
+     "quote": "위 약속어음금상당액 부분의 채권압류 및 전부명령을 받았다는 것인바",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "goal": "NotExempt w",
-   "status": "proved",
-   "proof": "exact .ordinary hf.f1",
-   "model": "kind := some .ordinary",
-   "note": "kind는 결론이 아니라 채권의 당사자와 발생원인(피해자가 가해차량 소유자에게 가지는 손해배상청구권)에서 정했다. 보험회사에 대한 직접청구권·가불금청구권이 아니므로 autoDirectClaim이 아니다. 전부명령이 유효하다는 결론(s18)은 송달·확정을 말하는 구절이 없어 Stands로 세우지 못한다.",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 다툰 점이 피해자의 가해차량 소유자에 대한 손해배상청구권이 압류금지채권에 드는가이고, kind = ordinary는 들지 않는다는 결론을 되풀이한다. 가해자에 대한 손해배상청구권을 사실 그대로 적을 어휘가 없고, 자동차손해배상보장법 제19조의 금지가 직접청구권·가불금청구권에 한정된다는 법리도 규칙에 없다.",
+   "model": "order := some .transfer",
+   "note": "법원은 원심이 전부명령을 유효하다고 본 결과도 정당하다고 했으나(s18) 송달·확정을 말하는 구절이 없다.",
    "same_case_doctrine": []
   }
  ]

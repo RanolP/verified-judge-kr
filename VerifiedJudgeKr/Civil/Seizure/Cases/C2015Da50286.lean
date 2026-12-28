@@ -25,21 +25,6 @@ namespace I1
 **미증명** (court_undetermined): 만기환급금이 납입보험료 총액을 넘는지, 하나의 보험계약인지를 심리하지 않았다는 이유로 파기환송했다. 이 사건 보험이 보장성보험인지는 정하지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s24] 원문: "이 사건 보험에는 보장성보험과 저축성보험의 특성이 함께 있으므로" -/
-  f1 : w.kind = some .insurance
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    kind := some .insurance }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 end VJK.Civil.Seizure.Cases.C2015Da50286

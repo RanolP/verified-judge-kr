@@ -19,13 +19,13 @@ namespace I1
 /-!
 ## 쟁점 2001다71699-1 — 보정용
 
-법원의 결론: 전부명령은 효력이 있다
+법원의 결론: 전부명령은 효력이 있다(판결이 판단한 무효 사유가 서지 않는다)
 [s10] 원문: "양도금지의 특약이 있는 채권이라도 압류 및 전부명령에 따라 이전될 수 있고"
 
 **미증명** (no_facts): 전부명령이 확정되었다는 구절이 없다(제3채무자인 피고에게 송달된 사실만 있다). 송달 당시 임대차가 끝났는지 등 채권의 상태를 말하는 구절도 없다. 그래서 Perfected의 Settled와 ClaimFit이 서지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "채권압류및전부명령을 받아 그 명령이 피고에게 송달되었는 데" -/
   f1 : w.thirdServed = some true
@@ -37,10 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.objections = [.noAssignClause]
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.rectified = none
+  /-- [s8] 원문: "채권압류및전부명령을 받아" -/
+  f6 : w.order = some .transfer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ServedThird w ∧ (∀ o, o ∈ w.objections → Rebutted w o) := by
-  refine ⟨Or.inr ⟨hf.f5, hf.f1⟩, ?_⟩
+  refine ⟨Or.inr ⟨by simp [hf.f5], hf.f1⟩, ?_⟩
   intro o ho
   rw [hf.f4] at ho
   cases List.mem_singleton.mp ho
@@ -51,13 +53,14 @@ theorem partial_holding (w : World) (hf : Findings w) : ServedThird w ∧ (∀ o
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     thirdServed := some true
     hasBasis := some true
     seized := some 200000000
     objections := [.noAssignClause] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

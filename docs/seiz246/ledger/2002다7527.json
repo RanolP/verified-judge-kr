@@ -218,6 +218,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "채권압류 및 전부명령을 받았고",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -231,12 +237,12 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 다툰 점은 계약 체결 전의 공사대금채권에 피전부적격이 있는지이고, hasBasis(발생의 기초·특정)와 expected(가까운 장래의 발생 기대)는 그에 대한 법원의 결론 구절에만 나온다. 또 전부명령이 확정되었다는 인정사실 구절이 없어 Settled도 세울 수 없다.",
+   "unproved_reason": "순환: 다툰 점은 계약 체결 전의 공사대금채권에 피전부적격이 있는지이고, hasBasis(발생의 기초·특정), hasFaceValue(권면액), expected(가까운 장래의 발생 기대)는 그에 대한 법원의 결론 구절에만 나온다. 또 전부명령이 확정되었다는 인정사실 구절이 없어 Settled도 세울 수 없다.",
    "partial": {
-    "goal": "ServedThird w ∧ (w.hasBasis = some true → w.expected → ClaimFit w)",
-    "proof": "exact ⟨Or.inl ⟨19990625, by simp [serviceDate, hf.f5, hf.f2]⟩, fun h e => Or.inr (Or.inr ⟨hf.f3, h, e⟩)⟩"
+    "goal": "w.order = some .transfer ∧ ServedThird w ∧ (w.hasBasis = some true → w.hasFaceValue = some true → w.expected → ClaimFit w)",
+    "proof": "exact ⟨hf.f6, Or.inl ⟨19990625, by simp [serviceDate, hf.f5, hf.f2]⟩, fun h v e => Or.inr (Or.inr ⟨hf.f3, h, v, e⟩)⟩"
    },
-   "model": "ordered := some 19990624\nservedOn := some 19990625\nclaim := some .prospective\nseized := some 2500000000",
+   "model": "order := some .transfer\nordered := some 19990624\nservedOn := some 19990625\nclaim := some .prospective\nseized := some 2500000000",
    "note": "파기환송이지만 이 쟁점은 대법원이 유효하다고 확정했다. 1999. 6. 17. 낙찰자로 결정된 사실은 있으나 그것만으로 \"기초가 있어 특정할 수 있다\"를 말하면 구절보다 넓어 옮기지 않았다. 원고들의 전부명령은 1999. 6. 29.과 7. 8.에 송달되었고 경합은 판단되지 않아 rivals를 적지 않았다.",
    "same_case_doctrine": [
     "future_claim"

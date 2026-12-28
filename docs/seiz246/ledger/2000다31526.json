@@ -91,26 +91,26 @@
     {
      "name": "f1",
      "src": "s10",
+     "quote": "압류 및 전부명령을 받아, 그 결정이 1995. 1. 23. 피고에게 송달되고",
+     "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
      "quote": "그 결정이 1995. 1. 23. 피고에게 송달되고",
      "prop": "w.servedOn = some 19950123"
     },
     {
-     "name": "f2",
+     "name": "f3",
      "src": "s10",
      "quote": "그 무렵 확정되었으며",
      "prop": "w.final = some true"
     },
     {
-     "name": "f3",
+     "name": "f4",
      "src": "s10",
      "quote": "위 매매계약이 해제되는 경우 소외 회사가 피고에 대하여 가지는 매매대금 반환청구권 중 청구금액 금 250,000,000원 상당에 관하여 압류 및 전부명령을 받아",
      "prop": "w.claim = some .conditional"
-    },
-    {
-     "name": "f4",
-     "src": "s10",
-     "quote": "설사 이 사건 전부명령 효력 발생 이후 매매계약 해제 이전에 다른 채권가압류 등이 있었다고 하여도",
-     "prop": "∀ r, r ∈ w.rivals → r.timing = some .after"
     },
     {
      "name": "f5",
@@ -125,15 +125,19 @@
      "prop": "w.rectified = none"
     }
    ],
-   "goal": "Stands w",
    "doctrines_used": [
     "conditional_claim",
     "overlap_at_service"
    ],
-   "status": "proved",
-   "proof": "refine ⟨⟨Or.inl ⟨19950123, by simp [serviceDate, hf.f6, hf.f1]⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, by simp [hf.f5], ?_⟩\nintro o ho\nsimp [hf.f5] at ho\nsubst ho\nrefine Or.inr (Or.inl ?_)\nintro r hr\nsimp [Rival.live, Rival.arrived, hf.f4 r hr]",
-   "model": "servedOn := some 19950123\nfinal := some true\nclaim := some .conditional\nrivals := [{ kind := .provisional, timing := some .after }]\nobjections := [.overlap]",
-   "note": "원심의 사실인정을 대법원이 같은 문장에서 수긍했다. 매매계약은 1990. 4. 18. 체결되고 1996. 12. 10.경 해제되었으므로 1995. 1. 23. 송달 당시 기초 계약은 있고 반환채권의 존부는 정해지지 않은 상태(conditional)다. 존부 미확정이어서 무효라는 주장은 이 칸과 conditional_claim 법리로 다루며 무효 사유 어휘에는 없다. 다른 가압류는 피고 주장이고 법원은 그 존재를 인정하지 않은 채 \"설사 … 있었다고 하여도\"라고 가정해 판단했다. 그래서 목록을 만들지 않고 \"문제된 다른 집행은 모두 전부명령 송달 뒤의 것\"이라고만 옮겼다(목록이 비어도 성립한다). \"효력 발생 이후\"는 법리(s9)상 송달 때 이후다.",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원은 다른 채권가압류의 존재를 인정하지 않고 \"설사 … 있었다고 하여도\" 전부명령의 효력에 영향이 없다고 가정해 판단했다. 다른 집행에 관한 인정사실이 없어 NoOverlap이 요구하는 집행 목록을 옮길 수 없고, 그래서 Stands가 서지 않는다. 본문 요건과, 송달 뒤의 집행은 어떤 것이든 송달 당시 살아 있는 압류가 아니라는 것(법원의 가정 판단)은 부분 증명했다.",
+   "partial": {
+    "goal": "Perfected w ∧ ∀ r : Rival, r.timing = some .after → r.live w = some false",
+    "proof": "refine ⟨⟨hf.f1, Or.inl ⟨19950123, by simp [serviceDate, hf.f6, hf.f2]⟩, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, ?_⟩\nintro r hr\nsimp [Rival.live, Rival.arrived, hr]"
+   },
+   "model": "order := some .transfer\nservedOn := some 19950123\nfinal := some true\nclaim := some .conditional\nobjections := [.overlap]",
+   "note": "원심의 사실인정을 대법원이 같은 문장에서 수긍했다. 매매계약은 1990. 4. 18. 체결되고 1996. 12. 10.경 해제되었으므로 1995. 1. 23. 송달 당시 기초 계약은 있고 반환채권의 존부는 정해지지 않은 상태(conditional)다. 존부 미확정이어서 무효라는 주장은 이 칸과 conditional_claim 법리로 다루며 무효 사유 어휘에는 없다. 부분 증명의 둘째 부분은 전제가 아니라 규칙만으로 서는 일반 명제이며, 실제로 그런 가압류가 있었다고 말하지 않는다.",
    "assessments": [],
    "same_case_doctrine": []
   }

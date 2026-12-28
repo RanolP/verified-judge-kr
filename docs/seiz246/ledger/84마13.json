@@ -142,34 +142,40 @@
     },
     {
      "name": "f3",
-     "src": "s10",
-     "quote": "항고외 이순분이 1983.4.15 위와 같은 채권에 대한 채권압류 및 전부명령을 받아 같은 4.16 제 3채무자에 대하여 송달한 바",
-     "prop": "w.rivals = [{ kind := .attachment, date := some 19830416 }]"
-    },
-    {
-     "name": "f4",
      "src": "s15",
      "quote": "재항고인 및 위 이순분의 채권압류는 경합되어 각 전부명령은 무효의 것이고",
      "prop": "w.objections = [.overlap]"
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "src": "s10",
+     "quote": "재항고인이 1982.12.10 위 최용화의 공탁금회수청구 채권에 대하여 설시와 같은 채권압류 및 전부명령을 받아",
+     "prop": "w.order = some .transfer",
+     "name": "f5"
+    },
+    {
+     "src": "s10",
+     "quote": "항고외 이순분이 1983.4.15 위와 같은 채권에 대한 채권압류 및 전부명령을 받아 같은 4.16 제 3채무자에 대하여 송달한 바",
+     "prop": "w.rivals = [{ kind := .attachment, whole := some true, date := some 19830416 }]",
+     "name": "f6"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "conditional_claim"
    ],
-   "model": "servedOn := some 19821211\nclaim := some .conditional\nrivals := [{ kind := .attachment, date := some 19830416 }]\nobjections := [.overlap]",
+   "model": "servedOn := some 19821211\nclaim := some .conditional\nobjections := [.overlap]\norder := some .transfer\nrivals := [{ kind := .attachment, whole := some true, date := some 19830416 }]",
    "note": "\"같은 4.16\"은 앞의 1983.4.15에서 1983. 4. 16.로 풀었다. claim = conditional은 항고 담보로 이미 공탁했고 담보취소결정은 뒤(1983.4.20)에 나왔다는 s10의 사실에서 옮겼다. 채권이 전부될 수 있다는 법원의 결론을 옮긴 것이 아니다. f4는 원심이 든 무효 사유의 종류만 옮긴 것이고 원심의 경합 판단을 받은 것이 아니다. 부분 증명은 채무자 송달만 빼고 본문 요건과 경합 사유의 배척까지다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "구법에서 전부명령의 효력에 필요한 채무자에 대한 송달(debtorServed)이나 확정을 말하는 구절이 없다. 판결문은 제3채무자에 대한 송달만 적었다. \"적법한 압류 및 전부명령\"은 법원의 결론이어서 이 요건의 출처로 쓰면 순환이다.",
    "partial": {
-    "goal": "OldProcedure w ∧ ServedThird w ∧ ClaimFit w ∧ NoOverlap w",
-    "proof": "refine ⟨Or.inr (Or.inr ⟨_, hf.f1, by decide⟩), Or.inl ⟨19821211, by simp [serviceDate, hf.f5, hf.f1]⟩, Or.inr (Or.inl hf.f2), Or.inr (Or.inl ?_)⟩\nintro r hr\nrw [hf.f3] at hr\nsimp at hr\nsubst hr\nsimp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f5, hf.f1]"
+    "goal": "w.order = some .transfer ∧ OldProcedure w ∧ ServedThird w ∧ ClaimFit w ∧ NoOverlap w",
+    "proof": "refine ⟨hf.f5, ?_, Or.inl ⟨19821211, by simp [serviceDate, hf.f4, hf.f1]⟩, Or.inr (Or.inl hf.f2), by simp [hf.f6], Or.inr (Or.inl ?_)⟩\n· simp [OldProcedure, FiledBefore, Before, hf.f1]\nintro r hr\nrw [hf.f6] at hr\nsimp at hr\nsubst hr\nsimp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f4, hf.f1]"
    },
    "status": "unproved",
    "same_case_doctrine": [

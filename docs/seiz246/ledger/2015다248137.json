@@ -142,6 +142,12 @@
      "src": "s15",
      "quote": "설령 이 사건 공정증서에 표시된 청구권의 기초가 되는 법률행위에 무효사유가 있다고 하더라도",
      "prop": "w.objections = [.execClaimGone]"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "각 채권압류 및 전부명령을 받았고",
+     "prop": "w.order = some .transfer"
     }
    ],
    "status": "unproved",
@@ -151,8 +157,8 @@
     "goal": "∀ o, o ∈ w.objections → Rebutted w o",
     "proof": "intro o ho\nrw [hf.f1] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
    },
-   "model": "objections := [.execClaimGone]",
-   "note": "파기환송이지만 전부명령의 효력은 대법원이 법리로 확정했다. 기초 법률행위의 무효는 집행채권이 처음부터 없었다는 사유(execClaimGone)로 옮겼고, 법원이 가정해 판단한 것이다. 2009타채11515호와 2010타채16856호의 두 명령을 함께 본다. 배당이의의 나머지 부분은 영역 밖이다.",
+   "model": "order := some .transfer\nobjections := [.execClaimGone]",
+   "note": "파기환송이지만 전부명령의 효력은 대법원이 법리로 확정했다. 기초 법률행위의 무효는 집행채권이 처음부터 없었다는 사유(execClaimGone)로 옮겼고, 법원이 가정해 판단한 것이다. 판결이 유보한 예외(강제집행절차가 반사회적 법률행위의 수단으로 이용된 경우 등)는 규칙에 없다. 2009타채11515호와 2010타채16856호의 두 명령을 함께 본다. 배당이의의 나머지 부분은 영역 밖이다.",
    "same_case_doctrine": []
   }
  ]

@@ -23,10 +23,12 @@ namespace I1
 [s7] 원문: "적법한 항고이유가 될 수 없다고 판단한 원심의 결론 부분은 당원의 위 견해에 부합하는 것으로서 정당하다 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 집행채권이 소멸하였다는 항고인의 주장" -/
   f1 : w.ground = some .execClaimGone
+  /-- [s7] 원문: "이 사건 채권압류 및 전부명령" -/
+  f2 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
   exact Or.inl hf.f1
@@ -36,10 +38,11 @@ theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .execClaimGone }
+    ground := some .execClaimGone
+    order := some .transfer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

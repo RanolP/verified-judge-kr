@@ -203,25 +203,17 @@
    "old_expect": null,
    "old_note": "",
    "court_conclusion": "undetermined",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s24",
-     "quote": "이 사건 보험에는 보장성보험과 저축성보험의 특성이 함께 있으므로",
-     "prop": "w.kind = some .insurance"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "만기환급금이 납입보험료 총액을 넘는지, 하나의 보험계약인지를 심리하지 않았다는 이유로 파기환송했다. 이 사건 보험이 보장성보험인지는 정하지 않았다.",
-   "note": "만기환급금이 납입보험료 총액을 넘지 않는다는 원심 인정(s31)은 파기 사유가 된 부분이라 쓰지 않았다. 규칙의 protective_insurance 법리는 이 판결 s21에서 나온 것이다.",
+   "note": "압류된 채권이 보험금·환급금 채권이라고 직접 말하는 인정사실 구절이 없어 kind를 옮기지 않았다. 만기환급금이 납입보험료 총액을 넘지 않는다는 원심 인정(s31)은 파기 사유가 된 부분이라 쓰지 않았다. 규칙의 protective_insurance 법리는 이 판결 s21에서 나온 것이다.",
    "conclusion": {
     "src": "s32",
     "quote": "법리를 오해하여 필요한 심리를 다하지 아니함으로써 판결에 영향을 미친 잘못이 있다"
    },
-   "model": "kind := some .insurance",
    "same_case_doctrine": []
   }
  ]

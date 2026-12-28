@@ -134,6 +134,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "금 7,500,130,780원에 관하여 채권압류 및 전부명령(이하 '이 사건 전부명령'이라 한다)을 받아",
+     "prop": "w.order = some .transfer"
     }
    ],
    "goal": "OverlapVoid w",
@@ -142,8 +148,8 @@
     "overlap_at_service"
    ],
    "status": "proved",
-   "proof": "have hs : ∀ rs : List Rival, (∀ r, r ∈ rs → r.live w = some true) →\n    liveSum w rs = (rs.map (fun r => r.amount.getD 0)).sum := by\n  intro rs\n  induction rs with\n  | nil => intro _; rfl\n  | cons r rs ih =>\n    intro h\n    have h1 := h r (List.mem_cons_self r rs)\n    have h2 := ih (fun x hx => h x (List.mem_cons_of_mem r hx))\n    simp [liveSum, h1, h2]\nhave hl : ∀ r, r ∈ w.rivals → r.live w = some true := by\n  intro r hr\n  obtain ⟨_, ht, hp⟩ := hf.f1 r hr\n  simp [Rival.live, Rival.arrived, Rival.lapsed, ht, hp]\nobtain ⟨r, hr⟩ := List.exists_mem_of_ne_nil _ hf.f3\nrefine ⟨by simp [hf.f7], Or.inr ⟨⟨r, hr, hl r hr⟩, _, _, hf.f6, hf.f4, ?_⟩⟩\nrw [hs _ hl, hf.f2]\ndecide",
-   "model": "servedOn := some 19980803\nseized := some 7500130780\nclaimAmount := some 7600154558\nrivals := [{ kind := .provisional, amount := some 516027634, timing := some .before }]",
+   "proof": "have hs : ∀ rs : List Rival, (∀ r, r ∈ rs → r.live w = some true) →\n    liveSum w rs = (rs.map (fun r => r.amount.getD 0)).sum := by\n  intro rs\n  induction rs with\n  | nil => intro _; rfl\n  | cons r rs ih =>\n    intro h\n    have h1 := h r (List.mem_cons_self r rs)\n    have h2 := ih (fun x hx => h x (List.mem_cons_of_mem r hx))\n    simp [liveSum, h1, h2]\nhave hl : ∀ r, r ∈ w.rivals → r.live w = some true := by\n  intro r hr\n  obtain ⟨_, ht, hp⟩ := hf.f1 r hr\n  simp [Rival.live, Rival.arrived, Rival.lapsed, ht, hp]\nobtain ⟨r, hr⟩ := List.exists_mem_of_ne_nil _ hf.f3\nrefine ⟨hf.f8, by simp [hf.f7], Or.inr ⟨⟨r, hr, hl r hr⟩, ?_, _, _, hf.f6, hf.f4, ?_⟩⟩\n· intro x hx hp\n  rcases (hf.f1 x hx).1 with hk | hk <;> simp [Rival.PartTax, hk] at hp\nrw [hs _ hl, hf.f2]\ndecide",
+   "model": "order := some .transfer\nservedOn := some 19980803\nseized := some 7500130780\nclaimAmount := some 7600154558\nrivals := [{ kind := .provisional, amount := some 516027634, timing := some .before }]",
    "note": "파기 사유는 원고의 변제에 과실이 있는지(채권의 준점유자에 대한 변제)이고 이 영역 밖이다. 압류 경합으로 전부명령이 무효라는 원심 판단은 파기되지 않았고, 대법원도 s9에서 \"무효인 이 사건 전부명령\"이라고 그 무효를 전제로 판단했다(경합 여부를 직접 심사한 것은 아니며 나머지 상고이유는 판단을 생략). 다른 집행의 개별 액수·종류는 판결문에 없고 합계만 있으므로 목록을 특정하지 않고 \"모두 전부명령 송달 전에 송달되었고 액수의 합이 516,027,634원\"으로만 옮겼다. 송달의 선후: 1998. 6. 15.부터 7. 4.까지의 결정이 \"그 무렵\" 송달되었고 전부명령은 7. 30. 발령, 8. 3. 송달되었다. \"같은 해\"는 1998년이다. 516,027,634 + 7,500,130,780 = 8,016,158,414 > 7,600,154,558. 하도급업체 직접지급·노임은 영역 밖이라 옮기지 않았다.",
    "assessments": [],
    "same_case_doctrine": []

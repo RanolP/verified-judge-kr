@@ -210,6 +210,12 @@
      "src": "s8",
      "quote": "판시 각 압류 및 전부명령이 발하여져 그 명령들이 각 그무렵 피고에게 송달된 사실들",
      "prop": "w.thirdServed = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s25",
+     "quote": "위 김광아, 강신현의 이 사건 압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -219,7 +225,7 @@
    "goal": "Ineffective w",
    "status": "proved",
    "proof": "exact Or.inr (Or.inl (.special hf.f1 (by simp) hf.f2))",
-   "model": "kind := some .builderWages\nbanInForce := some true\nthirdServed := some true",
+   "model": "kind := some .builderWages\nbanInForce := some true\nthirdServed := some true\norder := some .transfer",
    "note": "이 세계의 피압류채권은 공사대금 452,833,000원 가운데 노임 상당 부분(168,254,641원)이고 명령은 김광아·강신현의 압류·전부명령이다. 결론은 그 부분에만 미친다. 원고의 전부명령은 그 전부금채권을 다시 전부받은 것이어서 법원이 \"또한 위와 같다\"고 했고 따로 옮기지 않았다. 원심을 파기했으나 노임 해당 사실은 \"원심인정과 같은 이상\"이라고 받아들였다. f2의 구절은 s17의 구 건설업법 제36조의8로 이어진다.",
    "same_case_doctrine": [
     "exempt_void"

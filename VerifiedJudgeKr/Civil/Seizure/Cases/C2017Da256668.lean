@@ -25,21 +25,24 @@ namespace I1
 **미증명** (rule_gap): 영역 밖: 다툰 것은 물상대위권을 행사한 저당권자가 배당기일까지의 부대채권을 우선배당받을 수 있는지다. 규칙은 배당을 다루지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원고는 2014. 11. 18. 이 사건 제2순위 근저당권에 기한 물상대위권을 행사하여" -/
   f1 : w.filed = some 20141118
   /-- [s21] 원문: "2014. 12. 4. 그 압류 및 추심명령을 받았다" -/
   f2 : w.ordered = some 20141204
+  /-- [s21] 원문: "그 압류 및 추심명령을 받았다" -/
+  f3 : w.order = some .collect
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .collect
     filed := some 20141118
     ordered := some 20141204 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

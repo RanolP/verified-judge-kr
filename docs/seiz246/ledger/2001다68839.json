@@ -187,7 +187,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "채권자를 소외 1로 하고, 채무자, 제3채무자, 피압류 및 전부채권이 모두 위와 동일한 채권압류 및 전부명령 정본이 1998. 4. 2. 동시에 피고에게 송달되었고",
-     "prop": "w.rivals = [{ kind := .attachment, amount := some 150000000, timing := some .same }]"
+     "prop": "w.rivals = [{ kind := .attachment, whole := some false, amount := some 150000000, timing := some .same }]"
     },
     {
      "name": "f2",
@@ -224,6 +224,12 @@
      "src": "s13",
      "quote": "원고의 전부명령이 채권의 압류가 경합된 상태에서 발령된 것으로서 무효라는 피고의 주장",
      "prop": "Objection.overlap ∈ w.objections"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "1억 5,000만 원의 부분으로 한 채권압류 및 전부명령",
+     "prop": "w.order = some .transfer"
     }
    ],
    "goal": "NoOverlap w",
@@ -232,8 +238,8 @@
     "overlap_at_service"
    ],
    "status": "proved",
-   "proof": "refine Or.inr (Or.inr ⟨?_, by simp [hf.f3], _, _, hf.f4, hf.f2, ?_⟩)\n· intro r hr\n  simp [hf.f1] at hr\n  subst hr\n  exact Or.inr ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, by simp, _, rfl⟩\n· simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]",
-   "model": "servedOn := some 19980402\nseized := some 150000000\nseizedWhole := some false\nclaimAmount := some 330000000\nrivals := [{ kind := .attachment, amount := some 150000000, timing := some .same }]\nobjections := [.overlap, .execClaimGone]",
+   "proof": "refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f3], _, _, hf.f4, hf.f2, ?_⟩)⟩\n· intro r hr\n  simp [hf.f1] at hr\n  subst hr\n  exact Or.inr ⟨by simp [Rival.live, Rival.arrived, Rival.lapsed], rfl, by simp, _, rfl⟩\n· simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]",
+   "model": "order := some .transfer\nservedOn := some 19980402\nseized := some 150000000\nseizedWhole := some false\nclaimAmount := some 330000000\nrivals := [{ kind := .attachment, whole := some false, amount := some 150000000, timing := some .same }]\nobjections := [.overlap, .execClaimGone]",
    "note": "소외 1의 압류액은 \"피압류 및 전부채권이 모두 위와 동일한\"에서 풀었다(1억 5,000만 원의 부분). 150,000,000 + 150,000,000 = 300,000,000 ≤ 330,000,000. 전부명령의 확정을 말하는 구절이 없고 1998년 사건이라 확정이 필요하므로 Stands가 아니라 NoOverlap을 목표로 했다. 같은 날 송달된 확정일자 있는 채권양도(1억 원)는 압류액에 합산하지도 채권액에서 빼지도 않는다는 것이 이 판결의 법리(s12)인데, 규칙의 어휘에 채권양도가 없어 옮기지 못했다. 채권액을 양도액을 빼지 않은 3억 3,000만 원으로 둔 것은 s11·s12의 방법을 따른 것이다. 청구채권 부존재 주장(s15)은 증거 부족으로 배척되었고 무효 사유 목록에만 적었다. 동시이행·보증금 공제 주장은 영역 밖이다.",
    "assessments": [],
    "same_case_doctrine": [

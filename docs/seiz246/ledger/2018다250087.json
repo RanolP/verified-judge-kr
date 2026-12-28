@@ -201,9 +201,15 @@
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "피고가 먼저 압류한 소외 1의 공탁금",
-     "prop": "w.rivals = [{ kind := .attachment, timing := some .before }]"
+     "src": "s12",
+     "quote": "원고의 위 채권압류 및 전부명령에 앞서 소외인 중 소외 1 1인에 대한 집행력 있는 공정증서 정본을 기초로 소외 1의 제3채무자 대한민국에 대한 이 사건 공탁금회수청구권에 대하여 채권압류 및 전부명령을 신청하여 이를 인용하는 결정이 2015. 8. 1. 확정되었다",
+     "prop": "w.rivals = [{ kind := .attachment, lapse := some .transferred }]"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "채권압류 및 전부명령을 신청하여",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -217,11 +223,11 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "영역 밖: 다툰 것은 담보공탁금 회수청구권에 대한 전부명령에서 담보되는 손해배상채권이 공동 공탁자별 집행채권에 얼마씩 드는지와 그 배당 순위다. 규칙에는 집행채권의 확정·배분에 관한 법리가 없다. 우선변제권(priority)을 1,200만 원 부분에 대한 결론에서 가져오면 순환이기도 하다.",
    "partial": {
-    "goal": "∃ r, r ∈ w.rivals ∧ r.live w = some true",
-    "proof": "refine ⟨_, by rw [hf.f2]; exact List.mem_cons_self _ _, ?_⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]"
+    "goal": "w.order = some .transfer ∧ Settled w",
+    "proof": "exact ⟨hf.f3, Or.inl hf.f1⟩"
    },
-   "model": "final := some true\nrivals := [{ kind := .attachment, timing := some .before }]",
-   "note": "원고의 전부명령을 이 세계의 명령으로 보았다. 부분 증명은 피고의 압류가 앞서 있었다는 것뿐이고, 경합으로 무효인지는 말하지 않는다. 판결문은 압류의 선후만 말하고 제3채무자 송달일은 적지 않았다. 원심 판단 가운데 ②와 ③(s16~s18)은 대법원이 잘못이라고 하여 쓰지 않았다.",
+   "model": "order := some .transfer\nfinal := some true\nrivals := [{ kind := .attachment, lapse := some .transferred }]",
+   "note": "원고의 전부명령을 이 세계의 명령으로 보았다. 피고의 전부명령이 앞서 확정되었으므로 규칙으로는 경합이 아니라는 명제(NoOverlap)가 서지만, 법원이 다룬 쟁점도 결론도 아니어서 쓰지 않았다. 법원은 담보권 실행이면 앞선 일반채권자의 전부명령으로 대항할 수 없다고 했다(s26). 제3채무자 송달일과 피고의 압류액은 판결문에 없다. 원심 판단 가운데 ②와 ③(s16~s18)은 대법원이 잘못이라고 하여 쓰지 않았다.",
    "same_case_doctrine": []
   }
  ]

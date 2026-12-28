@@ -142,17 +142,29 @@
      "src": "s10",
      "quote": "이 사건 공정증서상의 채권이 소멸하였다고 하더라도 그 후에 이 사건 공정증서에 기초하여 발하여진 이 사건 채권압류 및 전부명령이 무효로 되는 것은 아니라는 이유로 이에 관한 피고의 주장을 배척한 것은 정당하고",
      "prop": "w.objections = [.execClaimGone]"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 채권압류 및 전부명령",
+     "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 민사소송법(1990. 1. 13. 법률 제4201호로 개정되기 전의 것) 제563조, 제564조",
+     "prop": "w.oldLaw = some true"
     }
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "채무자·제3채무자에 대한 송달, 확정, 신청일·명령일, 피압류채권의 상태를 말하는 사실 구절이 없다. 1990. 1. 13. 개정 전의 민사소송법을 적용했다는 말(s9)은 있으나 날짜가 없어 OldProcedure로 옮길 수 없다.",
+   "unproved_reason": "채무자·제3채무자에 대한 송달과 피압류채권의 상태를 말하는 사실 구절이 없다. 구법이 적용되어 확정은 필요 없지만 두 송달은 있어야 한다.",
    "partial": {
-    "goal": "∀ o, o ∈ w.objections → Rebutted w o",
-    "proof": "intro o ho\nrw [hf.f1] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
+    "goal": "OldProcedure w ∧ (∀ o, o ∈ w.objections → Rebutted w o)",
+    "proof": "refine ⟨Or.inr hf.f3, ?_⟩\nintro o ho\nrw [hf.f1] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
    },
-   "model": "objections := [.execClaimGone]",
-   "note": "집행채권 소멸이 무효 사유가 아니라는 점은 이 판결 자신의 법리로 부분 증명했다. 준점유자 변제(s13)와 상계(s18)는 영역 밖이다.",
+   "model": "order := some .transfer\noldLaw := some true\nobjections := [.execClaimGone]",
+   "note": "구법 적용은 참조조문 표기(m1)에서 옮겼고, 판결 이유 s9도 개정 전 민사소송법 제563조를 적용한다. 집행채권 소멸이 무효 사유가 아니라는 점은 이 판결 자신의 법리로 부분 증명했다. 준점유자 변제(s13)와 상계(s18)는 영역 밖이다.",
    "same_case_doctrine": [
     "exec_claim_irrelevant"
    ]

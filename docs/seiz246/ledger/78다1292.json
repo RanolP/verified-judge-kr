@@ -157,13 +157,19 @@
      "name": "f1",
      "src": "s18",
      "quote": "소외 정성순은 동인의 위 전준근에 대한 금 1,000만원의 집행력 있는 공정증서 정본에 의한 채권으로서 1976.9.25 채무자인위 전준근의 제3채무자인 위 소외 은행에 대한 위 별단예금 반환채권을 압류하였는데 그 후 피고는 1976.9.28 위 전준근을 상대로 한 위 약속어음금 지급의 확정판결을 받고 동 확정판결에 기하여 1976.10.23 위 전준근의 위 소외은행에 대한 위 별단예금 반환채권을 압류함과 동시에 전부명령을 받은 후, 위 소외 은행에 대하여 위 전부금의 지급을 구하자, 동 소외 은행의 당좌계대리였던 원고는 먼저 송달받은 위 정성순의 채권압류 명령",
-     "prop": "w.rivals = [{ kind := .attachment, whole := true, timing := some .before }]"
+     "prop": "w.rivals = [{ kind := .attachment, whole := some true, timing := some .before }]"
     },
     {
      "name": "f2",
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f9",
+     "src": "s18",
+     "quote": "위 별단예금 반환채권을 압류함과 동시에 전부명령을 받은",
+     "prop": "w.order = some .transfer"
     },
     {
      "name": "f3",
@@ -175,8 +181,8 @@
    "goal": "OverlapVoid w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f3\nrefine ⟨by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
-   "model": "rivals := [{ kind := .attachment, whole := true, timing := some .before }]\nseizedWhole := some true",
+   "proof": "have _ := hf.f3\nrefine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
+   "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before }]\nseizedWhole := some true",
    "note": "대상은 피고의 전부명령(1976. 10. 23.)이다. 정성순은 집행채권 1,000만 원으로 별단예금 반환채권 185만 원을 압류했고 액수를 한정했다는 말이 없어 whole로 옮겼다. 1976. 9. 25.이 송달일인지는 적혀 있지 않아 date에 넣지 않고 \"먼저 송달받은\"에서 선후만 옮겼다. 부당이득·변제자대위에 관한 판단은 영역 밖이다.",
    "assessments": [],
    "same_case_doctrine": []

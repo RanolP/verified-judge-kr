@@ -118,6 +118,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "채권전부명령은 유효하고",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
@@ -131,10 +137,10 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "전부명령이 채무자(삼양개발 주식회사)에게 송달되었다는 인정사실 구절이 없다. 구법의 Settled는 채무자 송달도 요구한다. 이 판결은 제3채무자에게 송달되어 효력이 생긴다고만 말했다.",
    "partial": {
-    "goal": "OldProcedure w ∧ ServedThird w ∧ ClaimFit w",
-    "proof": "exact ⟨Or.inr (Or.inl ⟨_, hf.f1, by decide⟩), Or.inl ⟨19730513, by simp [serviceDate, hf.f5, hf.f2]⟩, Or.inl hf.f3⟩"
+    "goal": "w.order = some .transfer ∧ OldProcedure w ∧ ServedThird w ∧ ClaimFit w",
+    "proof": "exact ⟨hf.f6, Or.inl (Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)), Or.inl ⟨19730513, by simp [serviceDate, hf.f5, hf.f2]⟩, Or.inl hf.f3⟩"
    },
-   "model": "ordered := some 19730510\nservedOn := some 19730513\nclaim := some .present\nclaimAmount := some 47320000",
+   "model": "order := some .transfer\nordered := some 19730510\nservedOn := some 19730513\nclaim := some .present\nclaimAmount := some 47320000",
    "note": "쟁점은 피전부채권이 발부 당시에 있어야 하는지, 송달 당시에 있으면 되는지이다. 채권 발생 사실은 원심이 확정했고 이 법원이 받아들였다.",
    "same_case_doctrine": []
   }

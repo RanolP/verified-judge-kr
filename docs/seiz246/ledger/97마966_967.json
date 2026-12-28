@@ -105,17 +105,27 @@
      "src": "s6",
      "quote": "위 법원이 1997. 2. 1. 자 97타기307, 308호로 위 예금채권에 대한 채권압류 및 추심명령을 발한 사실",
      "prop": "w.ordered = some 19970201"
+    },
+    {
+     "name": "f4",
+     "src": "s6",
+     "quote": "위 예금채권에 대한 채권압류 및 추심명령을 발한 사실",
+     "prop": "w.order = some .collect"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "deposit_converted"
    ],
-   "goal": "NotExempt w",
-   "status": "proved",
-   "proof": "exact .depositOld hf.f1 (Or.inl ⟨_, hf.f2, by decide⟩)",
-   "model": "kind := some .deposit\nfiled := some 19970131\nordered := some 19970201",
-   "note": "법원의 이유는 사립학교법 제29조 등이 단속규정이고 예금이 기본재산에 해당하지 않는다는 것이다. 규칙은 이 이유가 아니라 예금채권에 금지되는 부분이 없다는 규칙(depositOld)으로 같은 결론을 낸다. 별도 계좌 예금의 압류를 금지한 사립학교법 제28조 제3항은 1999. 1. 21. 개정으로 생긴 것이어서 이 사건에는 문제되지 않는다(99마2815 결정 참조).",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 예금채권이 학교법인의 기본재산이어서 압류가 금지되는가가 다툼의 핵심이다. 기본재산이 아니라는 값을 전제로 받으면 다툰 점의 결론을 받는 것이 된다. 법원의 다른 이유(사립학교법 제29조 등은 내부관계를 규율하는 단속규정이라 교비회계 예금의 압류를 막지 않는다)는 규칙에 없다.",
+   "partial": {
+    "goal": "w.basicProperty ≠ some true → NotExempt w",
+    "proof": "intro h\nexact .depositOld hf.f1 h (Or.inl ⟨_, hf.f2, by decide⟩)"
+   },
+   "model": "kind := some .deposit\nfiled := some 19970131\nordered := some 19970201\norder := some .collect",
+   "note": "부분 증명은 기본재산이 아니면 금지되는 부분이 없다는 조건부 명제다. 법원은 원심이 기본재산에 해당하지 않는다고 적법하게 확정했다고 했다(s9).",
    "same_case_doctrine": []
   }
  ]

@@ -109,7 +109,7 @@
    "status": "proved",
    "proof": "exact ExemptScope.subsidy hf.f1 hf.f2",
    "model": "kind := some .subsidy\nuseRestricted := some true",
-   "note": "s8은 정당보조금이라는 이 사건 채권의 종류에 대한 이 법원의 판단이라 judgment로 분류했다. s9의 원심 판단은 s10이 수긍했다. 추심명령 신청 사건이다. 판결은 위반 때의 형사처벌도 함께 들었다.",
+   "note": "용도 제한은 정치자금법 제28조 제1항의 내용이고 재항고이유가 다툰 점으로 나오지 않는다. s8은 정당보조금이라는 이 사건 채권의 종류에 대한 이 법원의 판단이라 judgment로 분류했다. s9의 원심 판단은 s10이 수긍했다. 추심명령 신청 사건이다. 판결은 위반 때의 형사처벌도 함께 들었다.",
    "same_case_doctrine": []
   }
  ]

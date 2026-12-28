@@ -104,23 +104,20 @@
      "prop": "w.final = some true"
     },
     {
-     "name": "f4",
-     "src": "s8",
-     "quote": "피고의 소외인에 대한 임차보증금 8,500만 원의 반환채권에 대하여",
-     "prop": "w.claim = some .present ∨ w.claim = some .conditional",
-     "note": "임대차가 끝났는지는 판결문에 없어 둘 가운데 하나로만 적는다."
-    },
-    {
      "name": "f5",
      "src": "whole",
      "quote": "",
      "prop": "w.rectified = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "채권압류 및 전부명령을 받았는데",
+     "prop": "w.order = some .transfer"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "conditional_claim"
-   ],
+   "doctrines_used": [],
    "court_conclusion": "from_service",
    "conclusion": {
     "src": "s9",
@@ -128,13 +125,13 @@
    },
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "전부명령이 제3채무자에게 송달된 날짜가 판결문에 없다. FromService는 송달일 d를 요구한다. 송달·확정·채권의 상태는 모두 증명된다.",
+   "unproved_reason": "전부명령이 제3채무자에게 송달된 날짜가 판결문에 없다. FromService는 송달일을 요구한다. 임대차가 끝났는지 등 송달 당시 임차보증금 반환채권의 상태를 말하는 인정사실 구절도 없다.",
    "partial": {
-    "goal": "ServedThird w ∧ Settled w ∧ ClaimFit w",
-    "proof": "refine ⟨Or.inr ⟨hf.f5, hf.f2⟩, Or.inl hf.f3, ?_⟩\nrcases hf.f4 with h | h\n· exact Or.inl h\n· exact Or.inr (Or.inl h)"
+    "goal": "w.order = some .transfer ∧ ServedThird w ∧ Settled w",
+    "proof": "exact ⟨hf.f6, Or.inr ⟨by simp [hf.f5], hf.f2⟩, Or.inl hf.f3⟩"
    },
-   "model": "ordered := some 19941008\nthirdServed := some true\nfinal := some true\nclaim := some .conditional",
-   "note": "본문 요건(Perfected의 세 부분)은 부분 증명했다.",
+   "model": "order := some .transfer\nordered := some 19941008\nthirdServed := some true\nfinal := some true",
+   "note": "명령의 종류·송달·확정만 부분 증명했다. 채권의 상태는 추론해야 해서 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]

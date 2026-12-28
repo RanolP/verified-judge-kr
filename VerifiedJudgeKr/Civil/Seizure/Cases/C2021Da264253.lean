@@ -27,23 +27,23 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "소외 1의 피고에 대한 임대차보증금반환채권" -/
-  f1 : w.kind = some .ordinary
   /-- [s18] 원문: "임대차보증금반환채권 중 43,404,524원에 관하여 압류 및 전부명령" -/
-  f2 : w.seized = some 43404524
+  f1 : w.seized = some 43404524
   /-- [s18] 원문: "받아 그대로 확정되었다" -/
-  f3 : w.final = some true
+  f2 : w.final = some true
+  /-- [s18] 원문: "압류 및 전부명령" -/
+  f3 : w.order = some .transfer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Settled w := by
-  exact Or.inl hf.f3
+theorem partial_holding (w : World) (hf : Findings w) : w.order = some .transfer ∧ Settled w := by
+  exact ⟨hf.f3, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .ordinary
+    order := some .transfer
     seized := some 43404524
     final := some true }
 

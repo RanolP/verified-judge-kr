@@ -25,12 +25,14 @@ namespace I1
 **미증명** (rule_gap): 중심 쟁점은 압류금지채권의 돈이 들어온 예금을 압류당한 채무자의 이의신청서를 제246조 제2항의 압류명령 취소 신청으로 보아 판단해야 하는지다. 규칙은 제246조 제2항(압류금지 범위의 변경)과 신청서의 해석을 담지 않고, 허용된 목표에도 이 결론이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "재항고인이 제3채무자들에 대하여 보유하는 이 사건 예금채권" -/
   f1 : w.kind = some .deposit
   /-- [s16] 원문: "집행법원은 2008. 9. 3. 이를 받아들여 이 사건 채권압류 및 추심명령을 발령한 사실" -/
   f2 : w.ordered = some 20080903
+  /-- [s16] 원문: "이 사건 채권압류 및 추심명령을 발령한 사실" -/
+  f3 : w.order = some .collect
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.kind = some .deposit ∧ FiledBefore w 20110706 := by
@@ -42,10 +44,11 @@ theorem partial_holding (w : World) (hf : Findings w) : w.kind = some .deposit �
 def model : World :=
   { World.base with
     kind := some .deposit
-    ordered := some 20080903 }
+    ordered := some 20080903
+    order := some .collect }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

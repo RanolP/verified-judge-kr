@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: substantive_ground
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "재항고인이 이 사건 집행채권에 대하여 압류명령 및 전부명령을 얻은 신청외 1과 신청외 2에게 이를 변제함으로써 이 사건 집행채권이 소멸되었다는 사유" -/
   f1 : w.ground = some .execClaimGone
+  /-- [s8] 원문: "이 사건 압류명령 및 전부명령" -/
+  f2 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
   exact Or.inl hf.f1
@@ -38,10 +40,11 @@ theorem holding (w : World) (hf : Findings w) : ImproperGround w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .execClaimGone }
+    ground := some .execClaimGone
+    order := some .transfer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

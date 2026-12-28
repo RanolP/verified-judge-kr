@@ -25,18 +25,21 @@ namespace I1
 **미증명** (rule_gap): 영역 밖: 제3채무자(도급인)가 송달 전에 한 임금 직접지급 약정을 항변으로 전부채권자에게 대항할 수 있는지가 쟁점이다. 규칙은 제3채무자의 항변을 담지 않고, 전부명령의 효력 자체는 다투지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 채권압류 및 전부명령이 피고에게 송달된 1998. 4. 11." -/
   f1 : w.servedOn = some 19980411
+  /-- [s9] 원문: "원고의 채권압류 및 전부명령" -/
+  f2 : w.order = some .transfer
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     servedOn := some 19980411 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

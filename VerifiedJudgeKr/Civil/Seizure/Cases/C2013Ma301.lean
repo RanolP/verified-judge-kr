@@ -25,21 +25,27 @@ namespace I1
 **미증명** (court_undetermined): 정지의 요건인 "집행채권이 채권자목록에 기재된 개인회생채권인지"를 심리하라며 파기환송했고, 정지·취소해야 하는지의 결론은 내지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "재항고인의 항고를 기각하였으니" -/
   f1 : w.final = some false
   /-- [s9] 원문: "위 법원으로부터 개인회생절차개시결정은 물론 변제계획인가결정까지 받았으나" -/
   f2 : w.ground = some .rehabOpened
+  /-- [s9] 원문: "이 사건 채권압류 및 전부명령에 대한 중지명령을 받은 사실" -/
+  f3 : w.order = some .transfer
+  /-- [s9] 원문: "변제계획인가결정까지 받았으나" -/
+  f4 : w.planApproved = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     final := some false
-    ground := some .rehabOpened }
+    ground := some .rehabOpened
+    order := some .transfer
+    planApproved := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

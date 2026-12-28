@@ -25,10 +25,10 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: overlap_sum
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권자를 소외 1로 하고, 채무자, 제3채무자, 피압류 및 전부채권이 모두 위와 동일한 채권압류 및 전부명령 정본이 1998. 4. 2. 동시에 피고에게 송달되었고" -/
-  f1 : w.rivals = [{ kind := .attachment, amount := some 150000000, timing := some .same }]
+  f1 : w.rivals = [{ kind := .attachment, whole := some false, amount := some 150000000, timing := some .same }]
   /-- [s9] 원문: "이 사건 임차보증금반환채권 중 1억 5,000만 원의 부분으로 한 채권압류 및 전부명령" -/
   f2 : w.seized = some 150000000
   /-- [s9] 원문: "이 사건 임차보증금반환채권 중 1억 5,000만 원의 부분으로 한 채권압류 및 전부명령" -/
@@ -41,9 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : Objection.execClaimGone ∈ w.objections
   /-- [s13] 원문: "원고의 전부명령이 채권의 압류가 경합된 상태에서 발령된 것으로서 무효라는 피고의 주장" -/
   f7 : Objection.overlap ∈ w.objections
+  /-- [s9] 원문: "1억 5,000만 원의 부분으로 한 채권압류 및 전부명령" -/
+  f8 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
-  refine Or.inr (Or.inr ⟨?_, by simp [hf.f3], _, _, hf.f4, hf.f2, ?_⟩)
+  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f3], _, _, hf.f4, hf.f2, ?_⟩)⟩
   · intro r hr
     simp [hf.f1] at hr
     subst hr
@@ -55,15 +57,16 @@ theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     servedOn := some 19980402
     seized := some 150000000
     seizedWhole := some false
     claimAmount := some 330000000
-    rivals := [{ kind := .attachment, amount := some 150000000, timing := some .same }]
+    rivals := [{ kind := .attachment, whole := some false, amount := some 150000000, timing := some .same }]
     objections := [.overlap, .execClaimGone] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

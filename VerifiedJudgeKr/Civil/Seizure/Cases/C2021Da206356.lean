@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 대법원은 압류금지채권에 해당한다는 사실의 증명책임이 예금주에게 있다고 하면서, 다른 계좌의 입출금 내역이 없어 해당 여부를 알기 어렵다고 보고 심리 미진으로 파기환송했다. 개인별 잔액의 합계도 신청일도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 계좌에는 1,556,799원이 남아 있었다" -/
   f1 : w.kind = some .deposit
@@ -33,16 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.ordered = some 20120919
   /-- [s9] 원문: "현재 및 장래 예금채권 중 1,800,000원에 관하여" -/
   f3 : w.seized = some 1800000
+  /-- [s9] 원문: "채권압류 및 추심명령" -/
+  f4 : w.order = some .collect
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .collect
     kind := some .deposit
     ordered := some 20120919
     seized := some 1800000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

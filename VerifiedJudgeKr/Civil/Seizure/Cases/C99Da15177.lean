@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: later_absent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 압류 및 전부명령을 받고 그 명령이 확정되었으나" -/
   f1 : w.final = some true
   /-- [s8] 원문: "위 피압류채권 중 그 금액을 초과하는 부분은 부존재하는 것으로 확정된 사실" -/
   f2 : w.laterAbsent = some true
+  /-- [s8] 원문: "이 사건 압류 및 전부명령을 받고" -/
+  f3 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : Undischarged w := by
   exact Or.inr hf.f2
@@ -40,11 +42,12 @@ theorem holding (w : World) (hf : Findings w) : Undischarged w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    order := some .transfer
     final := some true
     laterAbsent := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

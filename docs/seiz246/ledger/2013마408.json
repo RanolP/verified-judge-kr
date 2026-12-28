@@ -105,14 +105,20 @@
      "src": "s9",
      "quote": "2013. 3. 11. 10:00 개인회생절차개시 결정을 받은 사실",
      "prop": "w.ground = some .rehabOpened"
+    },
+    {
+     "src": "s9",
+     "quote": "이 사건 채권압류 및 전부명령을 신청하였고, 제1심법원의 사법보좌관은 2013. 1. 8. 위 신청을 인용하였는데",
+     "prop": "w.order = some .transfer",
+     "name": "f4"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "rehab_suspend"
    ],
-   "model": "ordered := some 20130108\nfinal := some false\nground := some .rehabOpened",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 규칙 MustSuspend는 이 요건을 묻지 않으므로 옮긴 사실만으로도 정지 의무가 서는데, 법원은 이를 미정으로 두었다. 규칙이 법리보다 넓다.",
+   "model": "ordered := some 20130108\nfinal := some false\nground := some .rehabOpened\norder := some .transfer",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 청구채권이 채권자목록에 기재된 개인회생채권인지는 법원이 심리하라고 남긴 점이므로 rehabListed를 옮기지 않았다. 그래서 규칙에서도 정지나 취소의 결론이 서지 않는다. 채권자목록 사본에 채권자의 채권이 적혀 있으나 이 사건 집행채권과 같은지와 액수에 다툼이 있다고 적혀 있다(s9).",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "정지의 요건인 \"집행채권이 채권자목록에 기재된 개인회생채권인지\"를 심리하라며 파기환송했고, 정지·취소해야 하는지의 결론은 내지 않았다.",
    "status": "unproved",

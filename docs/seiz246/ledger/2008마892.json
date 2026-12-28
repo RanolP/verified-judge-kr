@@ -105,16 +105,32 @@
      "src": "s8",
      "quote": "재항고인이 위 인가결정에 대하여 항고하였으나 원심법원은 항고를 기각한 사실",
      "prop": "w.final = some false"
+    },
+    {
+     "src": "s8",
+     "quote": "2007. 7. 3. 같은 지원 2007타채1722호로 사법보좌관의 채권압류 및 전부명령이 발령된 사실",
+     "prop": "w.order = some .transfer",
+     "name": "f4"
+    },
+    {
+     "src": "s8",
+     "quote": "위와 같이 위 제1심판결정본에 기한 강제집행이 일시적으로나마 정지되었음에도 불구하고 상대방은 2007. 7. 2. 같은 지원에 위 제1심판결정본에 의하여",
+     "prop": "w.ground = some .stayedBefore",
+     "name": "f5"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "filed := some 20070702\nordered := some 20070703\nfinal := some false",
-   "note": "final = some false는 판결문이 \"확정되지 않았다\"고 직접 적은 구절이 아니라, 이 명령에 대한 항고·재항고가 계속 중이었다는 절차 사실에서 옮겼다(즉시항고로 다투는 동안은 확정되지 않는다). 결론은 불복을 받아들여 명령을 취소해야 한다는 것이므로 가장 가까운 ground_proper로 적었다. 정지결정(2007. 6. 25.)이 신청·발령보다 앞서므로 ground를 stayDocument로 옮기지 않았다. 옮기면 규칙은 재판 정지(MustSuspend)를 내지만 법원은 정지가 아니라 취소·기각이라고 했다.",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "법원이 본 사유는 전부명령 신청 전에 이미 집행권원에 기한 강제집행이 정지되어 있었다는 집행개시 요건의 흠이다. Ground.stayDocument는 전부명령 뒤에 서류를 제출한 경우이고, 신청 당시 이미 집행이 정지된 경우를 말하는 Ground 값이 없다.",
-   "status": "unproved",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "stayed_before"
+   ],
+   "model": "filed := some 20070702\nordered := some 20070703\nfinal := some false\norder := some .transfer\nground := some .stayedBefore",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 정지결정은 2007. 6. 25., 신청은 2007. 7. 2.이므로 신청 전에 이미 정지되어 있었다. 법원은 재판의 정지가 아니라 명령의 취소와 신청 기각을 명했어야 한다고 했다.",
+   "status": "proved",
+   "goal": "ProperGround w",
+   "proof": "exact Or.inr (Or.inr hf.f5)",
+   "same_case_doctrine": [
+    "stayed_before"
+   ]
   }
  ]
 }

@@ -23,18 +23,20 @@ namespace I1
 [s9] 원문: "위 전평규의 전부명령 또한 원고의 가압류와 경합된 상태에서 발하여진 것으로서 무효"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "판시 건물임차보증금 35,200,000원(제1심판결의 금 32,500,000원은 오기로 보인다)의 반환채권에 관하여 원고가 1992.1.28. 이를 가압류하였고, 이어 소외인이 1992.10.14. 이를 다시 가압류한 후 1992.12.9. 그 압류 및 전부명령을 받았으며" -/
-  f1 : w.rivals = [{ kind := .provisional, whole := true, timing := some .before }]
+  f1 : w.rivals = [{ kind := .provisional, whole := some true, timing := some .before }]
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.priority = none
+  /-- [s8] 원문: "1992.12.9. 그 압류 및 전부명령을 받았으며" -/
+  f9 : w.order = some .transfer
   /-- [s9] 원문: "피고는 위 전평규의 전부명령을 송달받기 이전에 이미 원고의 가압류결정을 송달받았을" -/
   f3 : ∀ r, r ∈ w.rivals → r.timing = some .before
 
 theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
   have _ := hf.f3
-  refine ⟨by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩
+  refine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩
   simp [Rival.live, Rival.arrived, Rival.lapsed]
 
 #assert_no_extra_axioms holding
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rivals := [{ kind := .provisional, whole := true, timing := some .before }] }
+    order := some .transfer
+    rivals := [{ kind := .provisional, whole := some true, timing := some .before }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
