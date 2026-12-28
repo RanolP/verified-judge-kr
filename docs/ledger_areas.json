@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "mil88"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "mil88": {
+   "lean_dir": "VerifiedJudgeKr/Admin/MilitaryService",
+   "rules_module": "VerifiedJudgeKr.Admin.MilitaryService.Rules",
+   "lean_ns": "VJK.Admin.MilitaryService",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/mil88",
+   "rows": 62,
+   "tsv": []
   }
  }
 }

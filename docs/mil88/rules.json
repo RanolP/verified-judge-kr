@@ -1,0 +1,348 @@
+{
+ "area": "mil88",
+ "title": "병역 소집·이탈·면제 연령 (병역법 제6조·제41조·제71조·제85조·제88조·제89조의2)",
+ "lean_ns": "VJK.Admin.MilitaryService",
+ "lean_dir": "VerifiedJudgeKr/Admin/MilitaryService",
+ "rules_module": "VerifiedJudgeKr.Admin.MilitaryService.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "guilty": [
+   "NotCause w",
+   "EightDays w ∧ ¬ TimeBarred w"
+  ],
+  "not_guilty": [
+   "¬ Evasion w",
+   "¬ Absence w",
+   "¬ GuardAbsence w",
+   "CoveredByFinal w",
+   "¬ DayAbsent w"
+  ],
+  "lawful": [
+   "BasisMet w",
+   "exemptAge w = some 36",
+   "exemptAge w = some 36 ∧ ¬ AgeExempt w"
+  ],
+  "unlawful": [
+   "¬ CancelLawful w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "NotCause w",
+  "EightDays w ∧ ¬ TimeBarred w",
+  "¬ DayAbsent w",
+  "BasisMet w"
+ ],
+ "conclusion_ko": {
+  "guilty": "죄가 성립한다고 보았거나 내세운 사정을 정당한 사유로 받아들이지 않았다",
+  "not_guilty": "(그 부분) 죄가 성립하지 않거나 처벌할 수 없다",
+  "lawful": "처분의 사유나 면제 연령에 관한 행정청의 판단이 맞다",
+  "unlawful": "처분이 위법하다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "priorFinalOn"
+ ],
+ "evaluative": [
+  "undeterminedReceipt",
+  "undeterminedMissed",
+  "undeterminedCause",
+  "undeterminedAbsence",
+  "undeterminedCancel",
+  "undeterminedAge"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "weekday",
+  "graceDays",
+  "lastDay",
+  "Missed",
+  "Received",
+  "RefusedReceipt",
+  "VoidOrder",
+  "IllnessCause",
+  "BlockedCause",
+  "MisledCause",
+  "ClericalCause",
+  "PolicyCause",
+  "CauseGround",
+  "JustCause",
+  "NotCause",
+  "ExcusedMistake",
+  "Evasion",
+  "totalDays",
+  "EightDays",
+  "CoveredByFinal",
+  "TimeBarred",
+  "Absence",
+  "DayAbsent",
+  "GuardDone",
+  "GuardAbsence",
+  "DeemedPermit",
+  "BasisMet",
+  "CancelLawful",
+  "exemptAges",
+  "extended",
+  "exemptAge",
+  "AgeExempt",
+  "World"
+ ],
+ "doctrines": {
+  "actual_receipt": {
+   "text": "송달은 본인의 현실적인 수령을 전제로 하므로 수령을 거절했을 뿐이면 통지서를 받은 사람이 아니다",
+   "sources": [
+    "2009도3387"
+   ]
+  },
+  "civil_period": {
+   "text": "제88조 제1항의 기간은 민법에 따라 초일을 빼고 말일이 토요일·공휴일이면 그다음 날 끝난다",
+   "sources": [
+    "2012도13215"
+   ]
+  },
+  "blocked": {
+   "text": "유예 기간 안에 입영 의사를 밝힌 사람을 당국이 잘못된 안내로 입영하지 못하게 했으면 정당한 사유가 있다",
+   "sources": [
+    "2012도13215"
+   ]
+  },
+  "blocked_arrived": {
+   "text": "외관상 입영 실무를 맡은 사람의 지시에 따라 돌아갔으면 정당한 사유가 있다",
+   "sources": [
+    "69도998"
+   ]
+  },
+  "misled": {
+   "text": "통지가 늦어 연기신청을 준비할 수 없었고 지연입영 마지막 날을 이르게 잘못 안내받았으면 정당한 사유가 있다",
+   "sources": [
+    "2016도21545"
+   ]
+  },
+  "litigation": {
+   "text": "처분이나 해고를 다투는 소송을 냈다는 것만으로는 정당한 사유가 아니다",
+   "sources": [
+    "89도2399"
+   ]
+  },
+  "dismissal_arrival": {
+   "text": "해고통지가 닿기 전에 송달된 특례보충역 입영통지는 당연무효다",
+   "sources": [
+    "90도966"
+   ]
+  },
+  "illness": {
+   "text": "질병을 진단서와 함께 신고했으면 연기 결정을 받지 않았어도 정당한 사유가 된다(신고서만 인정된 경우 포함)",
+   "sources": [
+    "67도677",
+    "70도128"
+   ]
+  },
+  "illness67": {
+   "text": "안정을 요하는 질병을 입영일까지 신고했으면 연기 결정을 받지 않았어도 정당한 사유가 된다",
+   "sources": [
+    "67도677"
+   ]
+  },
+  "day_pain": {
+   "text": "당일의 복통을 집에서 치료하고 신고도 연기원도 내지 않았으면 정당한 사유가 아니다",
+   "sources": [
+    "71도1242"
+   ]
+  },
+  "clerical": {
+   "text": "방침상 반드시 연기되는 사람이 신청을 마쳤는데 담당자의 착오로 연기되지 않았으면 정당한 사유가 있다",
+   "sources": [
+    "72도1964"
+   ]
+  },
+  "mistake": {
+   "text": "담당 직원에게서 당연히 연기된다는 말을 듣고 믿은 데 정당한 이유가 있으면 벌할 수 없다",
+   "sources": [
+    "77도1680"
+   ]
+  },
+  "policy": {
+   "text": "소집 방침상 제외된 사람은 법령에 근거가 없어도 정당한 사유가 있다",
+   "sources": [
+    "77도3846"
+   ]
+  },
+  "cancelled": {
+   "text": "입영일 전에 편입처분이 취소되면 입영명령이 없는 것이 된다",
+   "sources": [
+    "71도1521"
+   ]
+  },
+  "volunteer": {
+   "text": "지원자는 병적에 편입된 뒤의 입영명령에 응하지 않아야 처벌된다",
+   "sources": [
+    "71도2379"
+   ]
+  },
+  "guard_complete": {
+   "text": "방위 복무이탈은 3일이 되는 때 완성되고 그 뒤의 계속은 새 이탈이 아니다",
+   "sources": [
+    "72도42"
+   ]
+  },
+  "guard_complete72": {
+   "text": "위와 같다(72도42의 법리를 73도331에 적용)",
+   "sources": [
+    "72도42"
+   ]
+  },
+  "inquiry": {
+   "text": "면제 여부를 알아보겠다는 답을 들은 것만으로는 정당한 사유가 아니다",
+   "sources": [
+    "91도2344"
+   ]
+  },
+  "conscience_2004": {
+   "text": "양심상의 결정에 따른 현역입영 거부는 정당한 사유가 아니다(2018. 11. 1. 변경됨)",
+   "sources": [
+    "2004도2965"
+   ]
+  },
+  "conscience_2018": {
+   "text": "진정한 양심에 따른 병역거부는 정당한 사유다. 진정한지는 규칙이 정하지 않는다",
+   "sources": [
+    "2016도10912"
+   ]
+  },
+  "social_conscience": {
+   "text": "집총이나 군사훈련을 수반하지 않는 사회복무요원의 복무는 종교적 신념을 이유로 거부해도 특별한 사정이 없으면 정당한 사유가 아니다",
+   "sources": [
+    "2020도15554"
+   ]
+  },
+  "day_unit": {
+   "text": "그날 근무시간의 일부라도 근무했으면 이탈일이 아니고, 소속기관장이 실시한 교육에 참석한 것도 복무다",
+   "sources": [
+    "99도3523"
+   ]
+  },
+  "one_crime": {
+   "text": "통산 8일 이상의 이탈 전체가 하나의 죄이고 공소시효는 마지막 이탈부터 센다",
+   "sources": [
+    "2005도7032"
+   ]
+  },
+  "split_final": {
+   "text": "이탈 중간에 같은 종류의 확정판결이 있으면 그 전후로 나뉜다",
+   "sources": [
+    "2010도9317"
+   ]
+  },
+  "hearing": {
+   "text": "산업기능요원 편입취소는 행정절차법의 사전통지·의견제출 절차를 거쳐야 한다",
+   "sources": [
+    "2002두554"
+   ]
+  },
+  "actual_manager": {
+   "text": "제38조의2의 대표이사에는 실질적 경영자도 든다",
+   "sources": [
+    "2020두40846"
+   ]
+  },
+  "deemed_permit": {
+   "text": "영주권을 얻은 사람의 국외여행허가 간주 규정은 의무종사를 시작하기 전의 특례보충역에도 적용된다",
+   "sources": [
+    "95누16066"
+   ]
+  },
+  "void_dismissal": {
+   "text": "해고가 무효로 확정되면 의무종사기간 중 퇴직한 사람이 아니다",
+   "sources": [
+    "90누1342"
+   ]
+  },
+  "union": {
+   "text": "단체협약에 따른 노동조합 전임은 해당 전문분야 미종사가 아니다",
+   "sources": [
+    "92누18306"
+   ]
+  },
+  "postponed_history": {
+   "text": "제71조 제1항 제6호는 31세가 되기 전에 국외 체재로 연기된 일이 있는 사람을 말한다",
+   "sources": [
+    "2002두1786"
+   ]
+  },
+  "law_at_removal": {
+   "text": "병적에서 제적된 사람의 면제 연령은 제적된 때의 법에 따른다",
+   "sources": [
+    "2001두5125"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제6조",
+   "note": "통지서의 송달. 현행 법률 제21857호. 제5항~제8항은 2025. 7. 8. 시행 법률 제20643호",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제40조·제41조",
+   "note": "신상변동 통보와 편입취소. 옛 조문은 판결의 인용으로만 확인",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제71조",
+   "note": "면제 연령. 부칙: 제5757호 제2조 제2항, 제9946호 제1조 단서·제6조",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제85조",
+   "note": "통지서 수령 거부. 2025. 7. 8. 전에는 전달의무 위반도 들어 있었다(옛 문언은 못 봄)",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제88조",
+   "note": "입영의 기피. 부칙: 제7272호 제1조·제5조",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제89조의2",
+   "note": "복무이탈. 옛 문언은 판결의 인용으로 확인",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/병역법/법률.md",
+   "article": "제2조 제2항",
+   "note": "연령 표시의 뜻",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제157조, 제161조",
+   "note": "기간의 기산점과 말일",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/형법/법률.md",
+   "article": "제16조, 제76조 제1항",
+   "note": "법률의 착오, 가석방의 효과",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/형사소송법/법률.md",
+   "article": "제66조, 제249조 제1항, 제326조 제1호",
+   "note": "공소시효와 면소",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/행정절차법/법률.md",
+   "article": "제21조, 제22조",
+   "note": "사전통지와 의견제출",
+   "versions": []
+  }
+ ]
+}
