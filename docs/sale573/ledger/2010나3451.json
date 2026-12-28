@@ -590,25 +590,26 @@
      "prop": "w.basis = some .saleDefect"
     },
     {
-     "name": "f2",
-     "src": "s34",
-     "quote": "2006. 8. 초순경 이 사건 부동산 지하에 폐콘크리트 9.221t과 건설폐토석 1.680t(이하 ‘이 사건 폐기물’이라 한다)이 매립되어 있는 것을 발견하고, 2006. 8. 7.경 원고에게 그 사실을 통지하였다",
-     "prop": "w.knew.notBefore = some 20060801"
-    },
-    {
      "name": "f3",
      "src": "s64",
      "quote": "원고가 2006. 8. 17.과 2006. 8. 23. 및 2006. 8. 31. 총 3회에 걸쳐 소외 회사 및 망인에게 내용증명우편으로 이 사건 부동산의 하자와 관련한 통지를 한 사실, 위 내용증명우편에는 원고가 소외 회사 및 망인에게 이 사건 부동산에 매립되어 있는 폐기물을 제거해 줄 것을 요청하고",
      "prop": "w.demanded.by_ = some 20060831"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s34",
+     "quote": "2006. 8. 초순경 이 사건 부동산 지하에 폐콘크리트 9.221t과 건설폐토석 1.680t(이하 ‘이 사건 폐기물’이라 한다)이 매립되어 있는 것을 발견하고, 2006. 8. 7.경 원고에게 그 사실을 통지하였다",
+     "prop": "w.knew.notBefore = some 20060801"
+    }
+   ],
    "doctrines_used": [
     "extrajudicial"
    ],
    "goal": "Timely w",
    "status": "proved",
-   "proof": "refine ⟨20060801, 20060831, 6, ?_, by decide, Or.inl hf.f3, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2]\n· simp [AtLeast, hf.f1]",
+   "proof": "refine ⟨by simp [NoRuin, hf.f1], 20060801, 20060831, 6, ?_, by decide, Or.inl hf.f3, ?_, by decide⟩\n· simp [StartFrom, hf.f1, ha.a1]\n· simp [AtLeast, hf.f1]",
    "model": "basis := some .saleDefect\nknew := ⟨some 20060801, none⟩\ndemanded := ⟨none, some 20060831⟩",
    "note": "상고심은 2011다10266이다(상고기각). 제582조 6월의 쟁점이다. 안 날(2006. 8. 7.경 통지)은 다툼이 없었고 다툼은 내용증명이 권리행사인지와 망인에게 도달했는지였다. 삼성테스코가 2006. 8. 초순경 처음 발견하여 알려 준 것이므로 원고가 2006. 8. 1. 전에는 몰랐다고만 적었다. 법원이 도달을 추정했으므로 마지막 발송일을 늦은 쪽 한계로 적었다. 시효로 청구가 기각된 것은 -3이다. 상고심을 규칙을 쓸 때 보았으므로 보정용으로 두었다.",
    "same_case_doctrine": []

@@ -186,7 +186,7 @@
    "unproved_reason": "하자를 안 날의 인정이 없다. 주된 이유는 1994. 12. 29.에 알았다는 피고 주장의 증명 부족이고, 그날 알았더라도 6월 안에 청구했다는 부분은 \"설사\"로 시작하는 가정적 판단이라 안 날을 전제로 쓸 수 없다.",
    "partial": {
     "goal": "ExercisedBy w 19950517 ∧ (StartFrom w 19941229 → Timely w)",
-    "proof": "refine ⟨Or.inl hf.f2, fun hs => ⟨19941229, 19950517, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩\nexact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)"
+    "proof": "refine ⟨Or.inl hf.f2, fun hs => ⟨by simp [NoRuin, hf.f1], 19941229, 19950517, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩\nexact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)"
    },
    "note": "부분 증명의 둘째 부분은 법원의 가정적 판단(1994. 12. 29.에 알았다고 해도 기간 안)을 조건부 명제로 옮긴 것이다. 청구한 사실 자체는 가정이 아니라 증거로 인정했다.",
    "same_case_doctrine": []

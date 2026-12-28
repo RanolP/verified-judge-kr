@@ -38,10 +38,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.demanded.by_ = some 20060807
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ExercisedBy w 20060807 ∧ (StartFrom w 20060319 → Timely w) := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : StartFrom w 20060319 → Timely w := by
   have _ := hf.f2
-  refine ⟨Or.inl ha.a1, fun hs => ⟨20060319, 20060807, 6, hs, by decide, Or.inl ha.a1, ?_, by decide⟩⟩
-  exact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)
+  exact fun hs => ⟨by simp [NoRuin, hf.f1], 20060319, 20060807, 6, hs, by decide, Or.inl ha.a1, Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩), by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

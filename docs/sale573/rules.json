@@ -16,8 +16,8 @@
   ],
   "kept": [
    "Timely w",
+   "TimelyRuin w",
    "¬ Lapsed w",
-   "NotStarted w",
    "SetOffOk w",
    "¬ Cut w",
    "NoticeKept w",
@@ -36,21 +36,30 @@
   "¬ ClauseLapsed w",
   "AtLeast w 60",
   "AtLeast w 120",
-  "Prescribed w"
+  "Prescribed w",
+  "¬ Cut w",
+  "Exempt69 w",
+  "NoticeKept w"
  ],
  "conclusion_ko": {
   "barred": "담보책임을 물을 권리가 기간의 도과나 검사·통지의 해태로 막힌다",
   "kept": "기간의 도과나 검사·통지의 해태로 막히지 않는다(기간 안의 행사, 기간 규정의 부적용, 상계 허용 포함)",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": [],
+ "whole_text_fields": [
+  "destroyed",
+  "clause"
+ ],
  "evaluative": [
   "certain",
   "similarMaterial",
   "sellerMerchant",
   "buyerMerchant",
   "promptNotice",
-  "noticeAtOnce"
+  "noticeAtOnce",
+  "knew",
+  "hidden",
+  "offsettable"
  ],
  "rule_predicates": [
   "limit",
@@ -79,7 +88,10 @@
   "NoticeFailed",
   "Cut",
   "Exempt69",
-  "NoticeKept"
+  "NoticeKept",
+  "NoRuin",
+  "TimelyRuin",
+  "OnlyLegal"
  ],
  "doctrines": {
   "certain_knowledge": {
@@ -151,10 +163,9 @@
    ]
   },
   "prescription_parallel": {
-   "text": "담보책임의 손해배상청구권에는 제척기간과 따로 소멸시효가 적용되고 인도받은 때부터 진행한다",
+   "text": "하자담보책임의 손해배상청구권에는 제척기간과 따로 소멸시효가 적용되고, 매도인의 책임은 인도받은 때부터 진행한다(수급인의 책임에도 시효가 적용된다는 점은 2011다56491)",
    "sources": [
-    "2011다10266",
-    "2011다56491"
+    "2011다10266"
    ]
   },
   "supervision_not_work": {
@@ -197,6 +208,12 @@
    "text": "상법 제69조 제1항은 임의규정이다",
    "sources": [
     "2008다3671"
+   ]
+  },
+  "knew_cause": {
+   "text": "제582조의 '안 날'은 이상한 현상이 아니라 그것이 목적물의 하자 때문임을 안 날이다",
+   "sources": [
+    "2003다20190"
    ]
   }
  }

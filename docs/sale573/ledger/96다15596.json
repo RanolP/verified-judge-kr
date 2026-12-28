@@ -107,25 +107,22 @@
      "prop": "w.sued = onDay 19940120"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "1993. 3. 11. 원고 앞으로 소유권이전등기가 경료되었을 때에 비로소 피고가 이를 취득하여 원고에게 이전할 수 없게 되었음이 확실하게 된 사실을 알게 되었다고 봄이 상당하여",
-     "prop": "w.certain = onDay 19930311"
-    }
-   ],
-   "goal": "Timely w",
+   "assessments": [],
    "doctrines_used": [
     "certain_knowledge"
    ],
-   "status": "proved",
-   "proof": "refine ⟨19930311, 19940120, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2, ha.a1, onDay]\n· simp [hf.f3, onDay]\n· simp [AtLeast, hf.f1]",
+   "status": "unproved",
    "model": "basis := some .partialRight\ngoodFaith := some true\nsued := onDay 19940120\ncertain := onDay 19930311",
    "note": "확실하게 안 날은 다툼이 있었고, 대법원이 지분이전등기일을 근거로 그 날을 정했다. 그래서 판단 전제(assessments)로 받고 1년 계산은 규칙에서 끌어냈다. 선의(f2)는 \"알고 있었다고 볼 만한 자료가 없는\"이라는 소극적 표현인데, 법원은 이를 바탕으로 선의 매수인의 기산점(사실을 안 날)을 적용했다. 제척기간 주장은 상고심의 새로운 주장이라 부적법하다고도 했으나, 법원은 나란히 본안 판단도 했다. 원심은 1993. 10. 28.경부터 여러 차례 반환을 청구했다고 인정했지만 증명에는 쓰지 않았다.",
    "same_case_doctrine": [
     "certain_knowledge"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환. 다툰 점이 1년의 기산점이고, 이전할 수 없음이 확실하게 된 사실을 안 날이 1993. 3. 11.이라는 전제는 그에 대한 법원의 결론이다. 그 날을 받으면 기간 안의 행사가 나온다는 것만 증명했다.",
+   "partial": {
+    "goal": "w.certain = onDay 19930311 → Timely w",
+    "proof": "intro h\nrefine ⟨by simp [NoRuin, hf.f1], 19930311, 19940120, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2, h, onDay]\n· simp [hf.f3, onDay]\n· simp [AtLeast, hf.f1]"
+   }
   }
  ]
 }

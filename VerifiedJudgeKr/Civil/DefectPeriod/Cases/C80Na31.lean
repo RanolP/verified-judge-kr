@@ -29,16 +29,21 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이를 이유로 한 피고와의 매매계약의 해제는 원고가 그 흠을 안날로부터 6개월이내에 하여야 하는바" -/
   f1 : w.basis = some .saleDefect
-  /-- [s23] 원문: "1977. 10. 초순경 위험물취급 허가용량이 7,300리터에 불과하다는 것을 알게 된 사실" -/
-  f2 : w.knew.by_ = some 19771010
   /-- [s24] 원문: "이사건 소제기일임이 기록상 명백한 1979. 2. 8." -/
   f3 : w.sued = onDay 19790208
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.clause = none
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "1977. 10. 초순경 위험물취급 허가용량이 7,300리터에 불과하다는 것을 알게 된 사실" -/
+  a1 : w.knew.by_ = some 19771010
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.demanded.notBefore = some 19790208 → Lapsed w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.demanded.notBefore = some 19790208 → Lapsed w := by
   intro h
-  refine Or.inl ⟨19771010, 19790208, 6, ?_, by decide, ⟨19790208, 19790208, h, by simp [hf.f3, onDay], by decide, by decide⟩, ?_, by decide⟩
-  · simp [StartBy, hf.f1, hf.f2]
+  refine Or.inl ⟨19771010, 19790208, 6, ?_, by decide, ⟨19790208, 19790208, h, by simp [hf.f3, onDay], by decide, by decide, Or.inl rfl⟩, ?_, by decide, by simp [NoRuin, hf.f1], by simp [hf.f1], Or.inl hf.f4⟩
+  · simp [StartBy, hf.f1, ha.a1]
   · simp [AtMost, hf.f1]
 
 #assert_no_extra_axioms partial_holding
@@ -50,8 +55,8 @@ def model : World :=
     knew := ⟨none, some 19771010⟩
     sued := onDay 19790208 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

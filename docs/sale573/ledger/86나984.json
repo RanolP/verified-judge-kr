@@ -122,7 +122,7 @@
    "unproved_reason": "하자를 안 날의 인정이 없다. 1985. 4. 14.에 알았다는 말은 피고의 주장 부분에만 있다. 법원은 \"안날로부터 6개월이 경과되기전인 1985.4.14.\"라고만 했는데 이를 전제로 받으면 결론을 그대로 받는 순환이다. 매수일(1984. 9. 23. 등)부터 세어도 6월을 넘어 매수일로 대신할 수 없다.",
    "partial": {
     "goal": "ExercisedBy w 19850414 ∧ (StartFrom w 19850414 → Timely w)",
-    "proof": "refine ⟨Or.inl hf.f2, fun hs => ⟨19850414, 19850414, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩\nexact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)"
+    "proof": "refine ⟨Or.inl hf.f2, fun hs => ⟨by simp [NoRuin, hf.f1], 19850414, 19850414, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩\nexact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)"
    },
    "note": "부분 증명은 재판 외 행사일과, 피고가 주장한 안 날(1985. 4. 14.)이 기산점이라면 기간 안이라는 조건부 명제다. 원고 3인의 매수일은 다르지만 기간에 관한 판단은 하나다.",
    "same_case_doctrine": []

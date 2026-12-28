@@ -123,19 +123,20 @@
      "prop": "w.finished = onDay 19890305"
     },
     {
-     "name": "f5",
-     "src": "s10",
-     "quote": "위와 같은 시공상의 하자는 외부에서 쉽게 발견할 수 없는 것이고",
-     "prop": "w.hidden = some true"
-    },
-    {
      "name": "f6",
      "src": "s10",
      "quote": "하자로 인한 손해가 약정담보책임기간이 경과한 후에 발생하였다는 점",
      "prop": "w.lossAfterClause = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "위와 같은 시공상의 하자는 외부에서 쉽게 발견할 수 없는 것이고",
+     "prop": "w.hidden = some true"
+    }
+   ],
    "doctrines_used": [
     "clause_concealed"
    ],
@@ -144,7 +145,7 @@
    "unproved_reason": "파기환송. 피고가 하자를 알고 고지하지 않았다는 점은 원고의 주장(s8)과 \"알고 … 고지하지 않은 이상\"이라는 조건(s10)으로만 나오고 인정사실이 없으며, 대법원은 담보책임 면제가 신의칙에 \"위배된다고 볼 여지가 있다\"고 하고 심리미진을 함께 들었다. 그래서 w.concealed를 전제로 받지 않았다.",
    "partial": {
     "goal": "w.concealed = some true → ¬ ClauseLapsed w",
-    "proof": "intro h\nexact not_clauseLapsed_of_barred w ⟨h, hf.f5, hf.f6⟩"
+    "proof": "intro h\nexact not_clauseLapsed_of_barred w ⟨h, ha.a1, hf.f6⟩"
    },
    "model": "basis := some .work\nworkKind := some .structure_\nclause := some (.liability 24)\nfinished := onDay 19890305\nhidden := some true\nlossAfterClause := some true",
    "note": "부분 증명은 대법원이 말한 조건문(\"알고 고지하지 않은 이상 … 면하지 못한다\")만 옮긴 것이다. 하자보수를 요구한 때는 \"1997. 6.경 … 그 무렵\"이어서 옮기지 않았다. 준공검사원의 문구로 기간이 새로 정해졌다는 주장은 원심·대법원이 모두 배척했다(s6).",

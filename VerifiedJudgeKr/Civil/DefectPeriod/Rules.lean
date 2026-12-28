@@ -21,6 +21,7 @@ import VerifiedJudgeKr.Basic
 * 집합건물법 제9조의 하자담보, 건설산업기본법 제28조·주택법령의 하자담보책임기간은 다루지 않는다.
 * 소멸시효는 담보책임의 손해배상청구권에 제척기간과 나란히 적용된다는 점과 그 기산일만 다룬다(`Prescribed`).
   시효의 중단·정지·포기·원용은 다루지 않는다.
+* 법정기간을 늘린 약정의 효력과, 약정이 따로 정한 기산점은 다루지 않는다.
 * 1960. 1. 1. 전에 기간이 시작된 권리(의용민법)와 1963. 1. 1. 전의 상인 사이 매매(의용상법)는 다루지 않는다.
 -/
 
@@ -100,7 +101,8 @@ structure World where
   contracted : Span
   /-- 매수인이 계약 당시 권리의 흠·부족을 몰랐다(`some true`) / 알았다(`some false`). -/
   goodFaith : Option Bool
-  /-- 매수인이 권리의 흠·부족·제한 또는 목적물의 하자를 안 때. 제573조의 "확실하게 된 사실"은 `certain`이 따로 본다. -/
+  /-- [평가][법리] 매수인이 권리의 흠·부족·제한 또는 목적물의 하자를 안 때. 이상한 현상만 안 것으로는 모자라고
+  그것이 목적물의 하자 때문임을 알아야 한다(2003다20190). 제573조의 "확실하게 된 사실"은 `certain`이 따로 본다. -/
   knew : Span
   /-- [평가][법리] 매도인이 그 부분을 취득하여 이전할 수 없음이 확실하게 된 사실을 매수인이 안 때(89다카17676). -/
   certain : Span
@@ -111,33 +113,34 @@ structure World where
   material : Option Material
   /-- [평가] 재료가 석조·석회조·연와조·금속과 유사하다(민법 제671조 제1항 단서). `material`로 정해지지 않을 때만 쓴다. -/
   similarMaterial : Prop
-  /-- 목적물을 인도받은 때(매매의 목적물이면 수령한 때). -/
+  /-- 목적물을 인도받은 때(매매의 목적물이면 수령한 때). 도급이면 **완성된** 목적물의 인도만 적는다. 완성 전의 반입·설치·
+  일부 인도는 적지 않고, 시운전·성능검사를 약정했으면 그 검사가 끝난 뒤의 인도만 적는다. -/
   delivered : Span
   /-- 목적물의 인도를 요하는 일인지. -/
   deliveryNeeded : Option Bool
-  /-- 일이 끝난 때. -/
+  /-- 일이 끝난 때. 시운전·성능검사를 약정했으면 그 검사가 끝난 때다. -/
   finished : Span
   /-- 설치 뒤 시운전·성능검사까지 마쳐야 일이 끝나는 것으로 약정했다. -/
   trialAgreed : Option Bool
   /-- 그 시운전·성능검사를 마쳤다(`some true`) / 마치지 못했다(`some false`). -/
   trialDone : Option Bool
-  /-- 공작물이 하자로 멸실·훼손된 때(민법 제671조 제2항). -/
-  destroyed : Span
+  /-- 공작물이 하자로 멸실·훼손된 때(민법 제671조 제2항). 판결문 전체에 멸실·훼손에 관한 표기가 없으면 `none`. -/
+  destroyed : Option Span
   -- 권리 행사
-  /-- 재판 외에서 하자(흠)를 들어 보수·감액·손해배상·해제 가운데 하나를 요구한 때. 채권양도의 통지는 넣지 않는다. -/
+  /-- 재판 외에서 하자(흠)를 들어 보수·감액·손해배상·해제·완전물급부 가운데 하나를 처음 요구한 때. 채권양도의 통지는 넣지 않는다. -/
   demanded : Span
-  /-- 재판상 청구한 때(소 제기, 반소, 항변의 제출). -/
+  /-- 처음 재판상 청구한 때(소 제기, 반소, 항변의 제출). -/
   sued : Span
   -- 약정과 상계
-  /-- 담보책임기간에 관한 약정. -/
+  /-- 담보책임기간에 관한 약정. 판결문 전체에 그런 약정의 표기가 없으면 `none`. -/
   clause : Option Clause
   /-- 상대방이 하자를 알고 고지하지 않았다. -/
   concealed : Option Bool
-  /-- 밖에서 쉽게(즉시) 발견할 수 없는 하자다. -/
+  /-- [평가] 밖에서 쉽게(즉시) 발견할 수 없는 하자다. -/
   hidden : Option Bool
   /-- 약정한 기간이 지난 뒤에 하자로 인한 손해가 드러났다. -/
   lossAfterClause : Option Bool
-  /-- 담보책임의 손해배상채권이 상대방의 채권과 상계할 수 있는 상태에 있게 된 때. -/
+  /-- [평가] 담보책임의 손해배상채권이 상대방의 채권과 상계할 수 있는 상태에 있게 된 때. -/
   offsettable : Span
   -- 상인 사이의 매매
   /-- [평가] 매도인이 상인이다(상법 제4조·제5조). -/
@@ -150,11 +153,12 @@ structure World where
   found : Span
   /-- [평가] (즉시 발견할 수 없는 하자를) 발견한 즉시 통지를 발송했다. -/
   noticeAtOnce : Prop
-  /-- 수령한 때부터 6월 안에 발견하여 통지했는지. `some false`는 그 안에 발견·통지한 일이 없다고 인정한 것이다. -/
+  /-- 수령한 때부터 6월 안에 하자를 발견하여 지체 없이 통지했는지. `some false`는 그 안에 발견한 일이 없거나,
+  발견하고도 지체 없이 통지하지 않았다고 인정한 것이다. -/
   noticedIn6 : Option Bool
   /-- 매도인이 하자·부족을 알고 있었다(악의, 상법 제69조 제2항). -/
   sellerKnew : Option Bool
-  /-- 하자로 판명되면 어떠한 경우라도 매도인이 대체·배상하고 일정한 기간 품질을 보증한다고 계약에서 정했다. -/
+  /-- 계약 조항이 다음 둘을 모두 적었다: 하자로 판명되면 어떠한 경우라도 매도인이 대체·배상한다, 일정한 기간 품질을 보증한다. -/
   absoluteWarranty : Option Bool
 
 /-! ## 기간 계산
@@ -279,19 +283,36 @@ def ExercisedBy (w : World) (e : Date) : Prop := w.demanded.by_ = some e ∨ w.s
 def NotExercisedBefore (w : World) (e : Date) : Prop :=
   ∃ a b, w.demanded.notBefore = some a ∧ w.sued.notBefore = some b ∧ e ≤ a ∧ e ≤ b ∧ (e = a ∨ e = b)
 
-/-- 법정기간 안에 권리를 행사했다. 제671조 제2항(멸실·훼손된 날부터 1년)은 판결문이 멸실·훼손을 말한 때에만
-문제되므로 여기서 묻지 않는다(그 도과는 `LapsedDestroyed`). -/
+/-- 제671조 제2항의 멸실·훼손이 문제되지 않는다(도급이 아니거나, 공작물이 아니거나, 판결문에 그런 표기가 없다). -/
+def NoRuin (w : World) : Prop := w.basis = some .work → w.workKind = some .other ∨ w.destroyed = none
+
+/-- 법정기간 안에 권리를 행사했다. 공작물이 멸실·훼손된 사건은 `TimelyRuin`이 본다.
+약정으로 줄인 기간(`ClauseLapsed`)이나 상법 제69조(`Cut`)로 막히지 않는다는 것까지 말하지는 않는다. -/
 def Timely (w : World) : Prop :=
-  ∃ s e n, StartFrom w s ∧ 19600101 ≤ s ∧ ExercisedBy w e ∧ AtLeast w n ∧ Within s e n
+  NoRuin w ∧ ∃ s e n, StartFrom w s ∧ 19600101 ≤ s ∧ ExercisedBy w e ∧ AtLeast w n ∧ Within s e n
 
 /-- 제671조 제2항: 공작물이 하자로 멸실·훼손된 날부터 1년 안에 행사하지 않았다. -/
 def LapsedDestroyed (w : World) : Prop :=
   w.basis = some .work ∧ w.workKind = some .structure_ ∧
-  ∃ s e, w.destroyed.by_ = some s ∧ 19600101 ≤ s ∧ NotExercisedBefore w e ∧ Past s e 12
+  ∃ r s e, w.destroyed = some r ∧ r.by_ = some s ∧ 19600101 ≤ s ∧ NotExercisedBefore w e ∧ Past s e 12
 
-/-- 법정기간이 지나도록 행사하지 않아 권리가 소멸했다. -/
+/-- 제671조 제2항: 담보책임기간 안에 멸실·훼손되었고 그 날부터 1년 안에 행사했다. 이때 5년·10년은 다시 묻지 않는다. -/
+def TimelyRuin (w : World) : Prop :=
+  w.basis = some .work ∧ w.workKind = some .structure_ ∧
+  ∃ r s u e d n, w.destroyed = some r ∧ r.notBefore = some s ∧ r.by_ = some u ∧ ExercisedBy w e ∧ Within s e 12 ∧
+    StartFrom w d ∧ 19600101 ≤ d ∧ AtLeast w n ∧ Within d u n
+
+/-- 법정기간만으로 도과를 말할 수 있다: 멸실·훼손이 문제되지 않고, 마치지 않은 시운전 약정이 없으며,
+법정기간(`n`월)보다 긴 담보책임기간의 약정이 없다. 약정이 판결문에 없으면 `clause = none`을 전제로 적어야 한다. -/
+def OnlyLegal (w : World) (n : Nat) : Prop :=
+  NoRuin w ∧ (w.basis = some .work → w.trialAgreed = none ∨ w.trialDone = some true) ∧
+  (w.clause = none ∨ ∃ c, w.clause = some c ∧ ∀ m, c = .liability m → m ≤ n)
+
+/-- 법정기간이 지나도록 행사하지 않아 권리가 소멸했다. 법정기간을 늘린 약정의 효력은 다루지 않으므로 그런 약정이 있으면
+끌어내지 않는다. -/
 def Lapsed (w : World) : Prop :=
-  (∃ s e n, StartBy w s ∧ 19600101 ≤ s ∧ NotExercisedBefore w e ∧ AtMost w n ∧ Past s e n) ∨ LapsedDestroyed w
+  (∃ s e n, StartBy w s ∧ 19600101 ≤ s ∧ NotExercisedBefore w e ∧ AtMost w n ∧ Past s e n ∧ OnlyLegal w n) ∨
+    LapsedDestroyed w
 
 /-! ## 약정 기간 -/
 
@@ -310,19 +331,20 @@ def ClauseLapsed (w : World) : Prop :=
 /-! ## 상계 -/
 
 /-- [법리] 기간이 지난 담보책임의 손해배상채권도 기간이 지나기 전에 상대방의 채권과 상계할 수 있었으면
-제495조를 유추하여 상계할 수 있다(2018다255648, 88나2298). -/
+제495조를 유추하여 상계할 수 있다(2018다255648, 88나2298). 약정기간의 도과와 상법 제69조의 실권은 보지 않는다. -/
 def SetOffOk (w : World) : Prop :=
   ∃ s o n, StartFrom w s ∧ w.offsettable.by_ = some o ∧ AtLeast w n ∧ Within s o n
 
 /-! ## 소멸시효와의 관계 -/
 
-/-- [법리] 담보책임의 손해배상청구권에는 제척기간과 따로 민법 제162조 제1항의 10년 시효가 적용되고,
-특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266, 2011다56491).
+/-- [법리] 매도인의 하자담보책임의 손해배상청구권에는 제척기간과 따로 민법 제162조 제1항의 10년 시효가 적용되고,
+특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266). 해제권·보수청구권에는 쓰지 않는다.
+수급인의 책임에도 시효가 적용되나(2011다56491) 기산점을 그 판결이 말하지 않아 옮기지 않았다.
 재판 외의 요구는 제척기간을 지키지만 시효에는 최고일 뿐이어서 6월 안에 소를 내야 중단의 효력이 있다(민법 제174조).
 그래서 소 제기가 10년에서 6월이 더 지난 뒤면 재판 외 요구가 있었는지 묻지 않고, 그 전이면 재판 외 요구도 없어야 한다.
 승인·압류 등 다른 중단 사유와 정지는 보지 않는다. -/
 def Prescribed (w : World) : Prop :=
-  (w.basis = some .saleDefect ∨ w.basis = some .kindDefect ∨ w.basis = some .work) ∧
+  (w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧
   ∃ s, w.delivered.by_ = some s ∧ 19600101 ≤ s ∧
     ((∃ e, w.sued.notBefore = some e ∧ Past s e 126) ∨ (∃ e, NotExercisedBefore w e ∧ Past s e 120))
 
@@ -355,16 +377,29 @@ def Cut (w : World) : Prop := MerchantSale w ∧ NoticeFailed w
 [법리] 제69조 제1항은 임의규정이라 약정으로 달리 정할 수 있다(2008다3671). -/
 def Exempt69 (w : World) : Prop := w.sellerKnew = some true ∨ w.absoluteWarranty = some true
 
-/-- 검사·통지 의무를 다했다. -/
+/-- 검사·통지 의무를 다했다. 지체 없이 검사했어도 숨은 하자를 6월 안에 발견하지 못했으면 다한 것이 아니다(98다1584). -/
 def NoticeKept (w : World) : Prop :=
-  w.promptNotice ∨
+  (w.hidden = some false ∧ w.promptNotice) ∨
+  (w.hidden = some true ∧ w.noticedIn6 = some true ∧ w.noticeAtOnce) ∨
   (w.hidden = some true ∧ w.noticeAtOnce ∧ ∃ r f, w.delivered.notBefore = some r ∧ w.found.by_ = some f ∧ Within r f 6)
 
 /-! ## 규칙에 관한 일반 정리 -/
 
+/-- 매매 등 도급이 아닌 권리에는 멸실·훼손의 특칙이 없다. -/
+theorem noRuin_of_basis (w : World) (h : w.basis ≠ some .work) : NoRuin w := fun hb => absurd hb h
+
+/-- 시운전을 마치지 못했으면 법정기간의 도과가 나오지 않는다. -/
+theorem not_lapsed_of_notStarted (w : World) (h : NotStarted w) : ¬ Lapsed w := by
+  obtain ⟨hb, hk, ha, hd⟩ := h
+  rintro (⟨s, e, n, _, _, _, _, _, _, ht, _⟩ | ⟨_, hs, _⟩)
+  · rcases ht hb with h | h
+    · simp [ha] at h
+    · simp [hd] at h
+  · simp [hk] at hs
+
 /-- 기간 규정이 없는 권리는 기간의 도과로 소멸하지 않는다. -/
 theorem not_lapsed_of_noPeriod (w : World) (h : NoPeriod w) : ¬ Lapsed w := by
-  rintro (⟨s, e, n, _, _, _, hn, _⟩ | ⟨hb, _⟩)
+  rintro (⟨s, e, n, _, _, _, hn, _, _⟩ | ⟨hb, _⟩)
   · rcases h with h | h | h <;> simp [AtMost, h] at hn
   · rcases h with h | h | h <;> simp [h] at hb
 
@@ -412,7 +447,7 @@ def World.base : World where
   finished := .none
   trialAgreed := none
   trialDone := none
-  destroyed := .none
+  destroyed := none
   demanded := .none
   sued := .none
   clause := none
@@ -460,6 +495,18 @@ example : ¬ NotExercisedBefore { World.base with
   simp [onDay] at ha hb
   subst ha hb
   exact absurd he (by decide)
+
+/-- 반례: 5년이 지났어도 멸실된 날부터 1년 안에 행사했으면 도과가 아니라 준수다(목조, 제671조 제2항). -/
+example : let w := { World.base with
+    basis := some .work, workKind := some .structure_, material := some .wood, delivered := onDay 20100101,
+    destroyed := some (onDay 20141201), demanded := onDay 20150601, sued := onDay 20150601 }
+    TimelyRuin w ∧ ¬ Timely w := by
+  refine ⟨⟨rfl, rfl, onDay 20141201, 20141201, 20141201, 20150601, 20100101, 60, rfl, rfl, rfl, Or.inl rfl, by decide,
+    ?_, by decide, ?_, by decide⟩, ?_⟩
+  · exact Or.inr (Or.inr (Or.inr ⟨rfl, Or.inl rfl⟩))
+  · exact atLeast60_of_structure _ rfl rfl
+  · rintro ⟨h, _⟩
+    simp [NoRuin] at h
 
 /-- 반례: 소를 늦게 냈어도 재판 외의 요구에 관한 인정이 없으면 도과가 나오지 않는다. -/
 example : ¬ Lapsed { World.base with

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 기간의 도과나 검사·통지의 해태로 막히지 않는다(기간 안의 행사, 기간 규정의 부적용, 상계 허용 포함)
 [s10] 원문: "1994. 1. 20.에 제기한 이 사건 소는 제척기간을 도과하지 않았다고 할 것이므로"
 
-이 판결이 스스로 세운 법리로 증명함: certain_knowledge
+**미증명** (other): 순환. 다툰 점이 1년의 기산점이고, 이전할 수 없음이 확실하게 된 사실을 안 날이 1993. 3. 11.이라는 전제는 그에 대한 법원의 결론이다. 그 날을 받으면 기간 안의 행사가 나온다는 것만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,18 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1994. 1. 20.에 제기한 이 사건 소" -/
   f3 : w.sued = onDay 19940120
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "1993. 3. 11. 원고 앞으로 소유권이전등기가 경료되었을 때에 비로소 피고가 이를 취득하여 원고에게 이전할 수 없게 되었음이 확실하게 된 사실을 알게 되었다고 봄이 상당하여" -/
-  a1 : w.certain = onDay 19930311
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Timely w := by
-  refine ⟨19930311, 19940120, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩
-  · simp [StartFrom, hf.f1, hf.f2, ha.a1, onDay]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.certain = onDay 19930311 → Timely w := by
+  intro h
+  refine ⟨by simp [NoRuin, hf.f1], 19930311, 19940120, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩
+  · simp [StartFrom, hf.f1, hf.f2, h, onDay]
   · simp [hf.f3, onDay]
   · simp [AtLeast, hf.f1]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -55,8 +52,8 @@ def model : World :=
     sued := onDay 19940120
     certain := onDay 19930311 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 파기환송. 피고가 하자를 알고 고지하지 않았다는 점은 원고의 주장(s8)과 "알고 … 고지하지 않은 이상"이라는 조건(s10)으로만 나오고 인정사실이 없으며, 대법원은 담보책임 면제가 신의칙에 "위배된다고 볼 여지가 있다"고 하고 심리미진을 함께 들었다. 그래서 w.concealed를 전제로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "이 사건 아파트 300세대의 건축공사를 피고에게 도급주어 시공케하는 도급계약을 체결" -/
   f1 : w.basis = some .work
@@ -35,15 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : w.clause = some (.liability 24)
   /-- [s6] 원문: "피고는 1989. 3. 5. 위 아파트의 건축공사를 완공하고 준공검사를 마쳤는데" -/
   f4 : w.finished = onDay 19890305
-  /-- [s10] 원문: "위와 같은 시공상의 하자는 외부에서 쉽게 발견할 수 없는 것이고" -/
-  f5 : w.hidden = some true
   /-- [s10] 원문: "하자로 인한 손해가 약정담보책임기간이 경과한 후에 발생하였다는 점" -/
   f6 : w.lossAfterClause = some true
 
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "위와 같은 시공상의 하자는 외부에서 쉽게 발견할 수 없는 것이고" -/
+  a1 : w.hidden = some true
+
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.concealed = some true → ¬ ClauseLapsed w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.concealed = some true → ¬ ClauseLapsed w := by
   intro h
-  exact not_clauseLapsed_of_barred w ⟨h, hf.f5, hf.f6⟩
+  exact not_clauseLapsed_of_barred w ⟨h, ha.a1, hf.f6⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -57,8 +60,8 @@ def model : World :=
     hidden := some true
     lossAfterClause := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -283,7 +283,8 @@
      "name": "f2",
      "src": "s16",
      "quote": "피고는 2015. 3. 20.경 이 사건 공사를 완성하였고, 원고는 이 사건 건물을 인도받아",
-     "prop": "w.delivered.notBefore = some 20150320"
+     "prop": "w.delivered.notBefore = some 20150301",
+     "note": "\"2015. 3. 20.경\"이라 그 달 첫날로 넓게 적었다."
     },
     {
      "name": "f3",
@@ -296,6 +297,12 @@
      "src": "s19",
      "quote": "원고는 2018. 4. 5. 이 사건 소를 제기하였다",
      "prop": "w.sued = onDay 20180405"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.destroyed = none"
     }
    ],
    "assessments": [],
@@ -305,8 +312,8 @@
     "repair_keeps_damages"
    ],
    "status": "proved",
-   "proof": "refine ⟨20150320, 20151022, 12, ?_, by decide, Or.inl hf.f3, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2]\n· simp [AtLeast, hf.f1]",
-   "model": "basis := some .work\ndelivered := ⟨some 20150320, none⟩\ndemanded := ⟨none, some 20151022⟩\nsued := onDay 20180405",
+   "proof": "refine ⟨fun _ => Or.inr hf.f5, 20150301, 20151022, 12, ?_, by decide, Or.inl hf.f3, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2]\n· simp [AtLeast, hf.f1]",
+   "model": "basis := some .work\ndelivered := ⟨some 20150301, none⟩\ndemanded := ⟨none, some 20151022⟩\nsued := onDay 20180405",
    "note": "피고가 내세운 제670조의 1년으로 보아도 기간 안이다. 완성일이 \"2015. 3. 20.경\"이고 인도는 완성 뒤로 적혀 있어 인도의 notBefore로 옮겼다. 처음 보수를 요구한 날이 \"2015. 4. 15.경\"이라 정확하지 않으므로 여러 차례 요구가 있었던 기간의 끝(2015. 10. 22.경)을 by_로 적었다. 계약일(2014. 11. 25.)부터 세어도 그 날까지 1년이 안 된다. 법원은 공사가 완료된 때부터 세었다. 건설산업기본법의 3년 주장(s30-s32)은 이 영역 밖이다.",
    "same_case_doctrine": []
   }

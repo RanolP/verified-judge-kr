@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ExercisedBy w 19850414 ∧ (StartFrom w 19850414 → Timely w) := by
-  refine ⟨Or.inl hf.f2, fun hs => ⟨19850414, 19850414, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩
+  refine ⟨Or.inl hf.f2, fun hs => ⟨by simp [NoRuin, hf.f1], 19850414, 19850414, 6, hs, by decide, Or.inl hf.f2, ?_, by decide⟩⟩
   exact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)
 
 #assert_no_extra_axioms partial_holding

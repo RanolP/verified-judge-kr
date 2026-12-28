@@ -105,7 +105,7 @@
    "court_conclusion": "kept",
    "conclusion": {
     "src": "s11",
-    "quote": "피고는 특단의 사정이 없는 한 위와 같은 정원수의 고사에 대하여 위 정원조성공사의 수급인으로서 하자담보 책임을 면할 수 없다 할 것이다"
+    "quote": "위 공사가 종료된 1979. 11.초부터 1년내임이 역수상 명백한"
    },
    "findings": [
     {
@@ -132,16 +132,26 @@
      "src": "s11",
      "quote": "1980. 6. 20. 원고가 피고의 하자담보책임을 전제로 한 이 사건 소를 제기하였음이 기록상 명백",
      "prop": "w.sued = onDay 19800620"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.destroyed = none"
     }
    ],
    "assessments": [],
-   "goal": "Timely w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f2\nrefine ⟨19791101, 19800620, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩\n· exact Or.inr (Or.inr (Or.inr ⟨hf.f1, Or.inr hf.f3⟩))\n· simp [hf.f4, onDay]\n· exact Or.inr (Or.inr ⟨hf.f1, Or.inl (Nat.le_refl _)⟩)",
+   "status": "unproved",
    "model": "basis := some .work\nclause := some (.liability 12)\nfinished := ⟨some 19791101, none⟩\nsued := onDay 19800620",
    "note": "완성된 목적물의 인도는 완성보다 이를 수 없으므로 인도를 요하는지와 관계없이 1979. 11. 1. 전에는 기산점이 오지 않는다. 약정 기간도 1년이나 약정기간 도과의 부정까지는 증명하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법정기간 안의 행사(Timely)는 증명되나, 계약이 담보기간도 1년으로 정했다. 그 약정기간의 도과를 배제하려면 필요한 인도일의 관계, 하자를 숨겼는지 등의 인정이 없어 법원의 결론 전체(책임을 면할 수 없다)까지는 나오지 않는다.",
+   "partial": {
+    "goal": "NoRuin w ∧ StartFrom w 19791101 ∧ ExercisedBy w 19800620 ∧ Within 19791101 19800620 12",
+    "proof": "have _ := hf.f2\nexact ⟨fun _ => Or.inr hf.f5, Or.inr (Or.inr (Or.inr ⟨hf.f1, Or.inr hf.f3⟩)), Or.inr (by simp [hf.f4, onDay]), by decide⟩"
+   }
   }
  ]
 }

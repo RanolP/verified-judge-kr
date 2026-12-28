@@ -123,21 +123,15 @@
      "quote": "피고는 비료생산 및 판매업을 각 경영하는 회사인데",
      "prop": "w.buyerMerchant",
      "note": "위와 같다."
-    },
-    {
-     "name": "a3",
-     "src": "s10",
-     "quote": "비료포대를 납품받는 즉시 검사하여 그 하자를 통보하지 아니한 피고",
-     "prop": "¬ w.promptNotice"
     }
    ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "하자가 즉시 발견할 수 있는 것인지 숨은 것인지 말하는 구절이 없고, 6월 안에 통지가 없었다거나 발견한 즉시 통지하지 않았다는 인정도 없어 통지 요건의 불비(NoticeFailed)를 끌어낼 수 없다. 납품과 통지의 해가 s9(1984년)와 s10(1985년·1986년)에서 서로 달라 통지까지의 기간도 셀 수 없다. 제69조의 적용 대상인 매매이고 즉시 검사·통지하지 않았다는 것만 부분 증명한다.",
+   "unproved_reason": "하자가 즉시 발견할 수 있는 것인지 숨은 것인지 말하는 구절이 없고, 6월 안에 통지가 없었다거나 발견한 즉시 통지하지 않았다는 인정도 없어 통지 요건의 불비(NoticeFailed)를 끌어낼 수 없다. 납품과 통지의 해가 s9(1984년)와 s10(1985년·1986년)에서 서로 달라 통지까지의 기간도 셀 수 없다. 제69조의 적용 대상인 매매이고 즉시 검사·통지하지 않았다는 것만 부분 증명한다. 통지를 하지 않았다는 부분은 \"가사 하자가 있었다 하더라도\"에 이어지는 가정적 판단이라 전제로 받지 않았다.",
    "partial": {
-    "goal": "MerchantSale w ∧ ¬ w.promptNotice",
-    "proof": "refine ⟨⟨ha.a1, ha.a2, ?_, 19841201, Or.inl ?_, by decide⟩, ha.a3⟩\n· exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))\n· simp [hf.f2, onDay]"
+    "goal": "MerchantSale w",
+    "proof": "refine ⟨ha.a1, ha.a2, ?_, 19841201, Or.inl ?_, by decide⟩\n· exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))\n· simp [hf.f2, onDay]"
    },
    "model": "basis := some .kindDefect\ncontracted := onDay 19841201\ndelivered := ⟨some 19841216, some 19841231⟩\nsellerMerchant := True\nbuyerMerchant := True",
    "note": "법원은 먼저 계약 목적을 달성할 수 없는 하자가 있었다는 증거가 없다고 했고, 제69조 판단은 \"가사 일부 하자가 있었다 하더라도\"에 이어진다. 매도인의 악의는 \"알았다고 볼 아무런 증거가 없을 뿐만 아니라\"라고만 하여 사실로 옮기지 않았다. 1주일 안에 반품하면 새 포대를 준다는 약정은 어휘가 없다.",

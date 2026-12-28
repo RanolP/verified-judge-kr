@@ -215,19 +215,26 @@
      "prop": "w.basis = some .saleDefect"
     },
     {
-     "name": "f2",
-     "src": "s23",
-     "quote": "1977. 10. 초순경 위험물취급 허가용량이 7,300리터에 불과하다는 것을 알게 된 사실",
-     "prop": "w.knew.by_ = some 19771010"
-    },
-    {
      "name": "f3",
      "src": "s24",
      "quote": "이사건 소제기일임이 기록상 명백한 1979. 2. 8.",
      "prop": "w.sued = onDay 19790208"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.clause = none"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "1977. 10. 초순경 위험물취급 허가용량이 7,300리터에 불과하다는 것을 알게 된 사실",
+     "prop": "w.knew.by_ = some 19771010"
+    }
+   ],
    "doctrines_used": [],
    "model": "basis := some .saleDefect\nknew := ⟨none, some 19771010⟩\nsued := onDay 19790208",
    "status": "unproved",
@@ -235,7 +242,7 @@
    "unproved_reason": "1979. 2. 8. 전에 재판 외에서 보수·손해배상·해제를 요구한 일이 없다는 인정이 없다. 판결은 원고가 해제일이라고 주장하는 날이 소 제기일이라고만 했다.",
    "partial": {
     "goal": "w.demanded.notBefore = some 19790208 → Lapsed w",
-    "proof": "intro h\nrefine Or.inl ⟨19771010, 19790208, 6, ?_, by decide, ⟨19790208, 19790208, h, by simp [hf.f3, onDay], by decide, by decide⟩, ?_, by decide⟩\n· simp [StartBy, hf.f1, hf.f2]\n· simp [AtMost, hf.f1]"
+    "proof": "intro h\nrefine Or.inl ⟨19771010, 19790208, 6, ?_, by decide, ⟨19790208, 19790208, h, by simp [hf.f3, onDay], by decide, by decide, Or.inl rfl⟩, ?_, by decide, by simp [NoRuin, hf.f1], by simp [hf.f1], Or.inl hf.f4⟩\n· simp [StartBy, hf.f1, ha.a1]\n· simp [AtMost, hf.f1]"
    },
    "note": "\"초순경\"은 늦어도 10일로 적었다. 부분 증명은 그 전에 재판 외 행사가 없었다면 도과했다는 조건부 명제다. 손해배상청구권의 도과는 \"설사\" 이하의 가정적 판단에서 같은 이유로 인정했으므로 따로 쟁점을 두지 않았다.",
    "same_case_doctrine": []

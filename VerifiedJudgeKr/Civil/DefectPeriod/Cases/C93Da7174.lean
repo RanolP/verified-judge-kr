@@ -25,17 +25,17 @@ namespace I1
 **미증명** (other): 순환. 이 쟁점은 매도인인 피고가 상인인지이고, 과수원 경영과 위탁판매의 사실에서 상인이 아니라는 것을 끌어내는 규칙(상법 제4조·제5조·제46조)이 없다. 법원의 결론(a1)을 전제로 받아야만 ¬ Cut w가 나오므로 증명하지 않는다. 6개월 안의 통지(f2)로도 ¬ Cut w는 나오지 않는다(발견한 즉시 통지했다는 구절이 없다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "위 사과를 쪼개어 보지 않으면 발견하기 어려운 성질의 숨은 하자라고 판단한 데에 소론과 같은 위법이 없으므로" -/
-  f1 : w.hidden = some true
   /-- [s14] 원문: "원고는 위 사과에 있는 숨은 하자를 발견하고 위 법조에서 정한 6개월 이내에 피고에게 위 하자를 통지하였음을 알 수 있으므로" -/
   f2 : w.noticedIn6 = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "피고는 상인이 아니라고 할 것이고" -/
   a1 : ¬ w.sellerMerchant
+  /-- [s11] 원문: "위 사과를 쪼개어 보지 않으면 발견하기 어려운 성질의 숨은 하자라고 판단한 데에 소론과 같은 위법이 없으므로" -/
+  a2 : w.hidden = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -44,7 +44,7 @@ def model : World :=
     noticedIn6 := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

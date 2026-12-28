@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 담보책임을 물을 권리가 기간의 도과나 검사·통지의 해태로 막힌다
 [s10] 원문: "비료포대를 납품받는 즉시 검사하여 그 하자를 통보하지 아니한 피고로서는 위 하자를 이유로 원·피고간의 위 매매계약을 해제할 수 없다 할 것이니"
 
-**미증명** (no_facts): 하자가 즉시 발견할 수 있는 것인지 숨은 것인지 말하는 구절이 없고, 6월 안에 통지가 없었다거나 발견한 즉시 통지하지 않았다는 인정도 없어 통지 요건의 불비(NoticeFailed)를 끌어낼 수 없다. 납품과 통지의 해가 s9(1984년)와 s10(1985년·1986년)에서 서로 달라 통지까지의 기간도 셀 수 없다. 제69조의 적용 대상인 매매이고 즉시 검사·통지하지 않았다는 것만 부분 증명한다.
+**미증명** (no_facts): 하자가 즉시 발견할 수 있는 것인지 숨은 것인지 말하는 구절이 없고, 6월 안에 통지가 없었다거나 발견한 즉시 통지하지 않았다는 인정도 없어 통지 요건의 불비(NoticeFailed)를 끌어낼 수 없다. 납품과 통지의 해가 s9(1984년)와 s10(1985년·1986년)에서 서로 달라 통지까지의 기간도 셀 수 없다. 제69조의 적용 대상인 매매이고 즉시 검사·통지하지 않았다는 것만 부분 증명한다. 통지를 하지 않았다는 부분은 "가사 하자가 있었다 하더라도"에 이어지는 가정적 판단이라 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,18 +34,16 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "같은 해 12.16.부터 같은 해 12.31.까지 사이에 위 비료포대를 모두 납품하고" -/
   f3 : w.delivered = ⟨some 19841216, some 19841231⟩
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고는 합성수지의 가공 및 판매업을" -/
   a1 : w.sellerMerchant
   /-- [s9] 원문: "피고는 비료생산 및 판매업을 각 경영하는 회사인데" -/
   a2 : w.buyerMerchant
-  /-- [s10] 원문: "비료포대를 납품받는 즉시 검사하여 그 하자를 통보하지 아니한 피고" -/
-  a3 : ¬ w.promptNotice
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : MerchantSale w ∧ ¬ w.promptNotice := by
-  refine ⟨⟨ha.a1, ha.a2, ?_, 19841201, Or.inl ?_, by decide⟩, ha.a3⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : MerchantSale w := by
+  refine ⟨ha.a1, ha.a2, ?_, 19841201, Or.inl ?_, by decide⟩
   · exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))
   · simp [hf.f2, onDay]
 
@@ -61,7 +59,7 @@ def model : World :=
     buyerMerchant := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "시운전결과 이 사건 기계가 계약에 정해진 성능을 발휘하지 못하여 같은 해 7.14.부터 계속하여 하자보수 및 시운전을 시도하였으나 끝내 그 문제점이 개선되지 아니하여" -/
   f4 : w.trialDone = some false
 
-theorem holding (w : World) (hf : Findings w) : NotStarted w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Lapsed w := by
+  exact not_lapsed_of_notStarted w ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 

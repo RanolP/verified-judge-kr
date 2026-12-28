@@ -174,12 +174,12 @@
     }
    ],
    "assessments": [],
-   "goal": "NotStarted w",
+   "goal": "¬ Lapsed w",
    "doctrines_used": [
     "trial_run"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "exact not_lapsed_of_notStarted w ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
    "model": "basis := some .work\nworkKind := some .other\ntrialAgreed := some true\ntrialDone := some false",
    "note": "f3의 구절은 성능검사가 끝난 때에 잔금을 주기로 한 약정이다. 시운전이 도급계약에서 정한 일이라는 점은 s18(\"이 사건 도급계약에서 정한 시운전\")과 s15에도 나온다. f4는 결론(\"시운전을 마치지 못하였다고 할 것\")이 아니라 그 바탕이 된 사실 구절에서 옮겼다. 해제 사유는 채무불이행이라고 되어 있으나(s18, s21) 법원이 제668조·제670조를 적용해 판단하므로 근거를 도급으로 적었다.",
    "same_case_doctrine": [

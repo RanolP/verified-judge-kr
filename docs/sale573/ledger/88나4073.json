@@ -138,13 +138,6 @@
      "note": "같은 해는 1987년이다. 같은 문장이 이 날을 \"애초의 납품일\"이라고도 적었다."
     },
     {
-     "name": "f3",
-     "src": "s15",
-     "quote": "피고로부터 위 부타놀을 수령한 후 지체없이 이를 검사하였더라면 그것이 원고가 애초에 주문한 노말부타놀이 아님을 쉽게 발견할 수 있고",
-     "prop": "w.hidden = some false",
-     "note": "겉으로는 구별이 쉽지 않지만 원고가 가진 분석기와 화학전문가로 쉽게 구별할 수 있었다고 인정했다."
-    },
-    {
      "name": "f4",
      "src": "s17",
      "quote": "화공약품상인 피고 모두 위 거래당시 도대체 부타놀에 앞에서 본 바와 같이 여러종류가 있다는 사실을 알지 못한 것으로 보인다",
@@ -166,20 +159,24 @@
      "prop": "w.buyerMerchant"
     },
     {
-     "name": "a3",
+     "name": "a4",
      "src": "s15",
-     "quote": "위 부타놀을 수령한 후 아무런 검사를 하지 아니한 채 막바로 이를 부타원제의 제조에 사용하였기 때문에",
-     "prop": "¬ w.promptNotice",
-     "note": "\"의무를 게을리 하였다\"는 결론이 아니라 검사를 아예 하지 않았다는 인정사실을 집었다."
+     "quote": "피고로부터 위 부타놀을 수령한 후 지체없이 이를 검사하였더라면 그것이 원고가 애초에 주문한 노말부타놀이 아님을 쉽게 발견할 수 있고",
+     "prop": "w.hidden = some false",
+     "note": "겉으로는 구별이 쉽지 않지만 원고가 가진 분석기와 화학전문가로 쉽게 구별할 수 있었다고 인정했다."
     }
    ],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "Cut w",
-   "proof": "refine ⟨⟨ha.a1, ha.a2, ?_, 19870528, Or.inr ?_, by decide⟩, Or.inl ⟨hf.f3, ha.a3⟩⟩\n· exact hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h))\n· simp [hf.f2, onDay]",
+   "status": "unproved",
    "model": "basis := some .kindDefect\ndelivered := onDay 19870528\nhidden := some false\nsellerKnew := some false\nsellerMerchant := True\nbuyerMerchant := True",
    "note": "목표는 약한 Cut w다. 매도인의 악의는 법원이 부정했지만(f4), 달리 정한 약정이 없다는 말은 판결문에 없어 ¬ Exempt69 w까지는 나오지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환. 지체 없는 검사와 즉시 통지가 없었다는 것(promptNotice의 부정)은 다툰 점에 대한 법원의 평가다. 받지 않으면 상인 사이의 매매이고 바로 발견할 수 있는 하자라는 데까지만 나온다.",
+   "partial": {
+    "goal": "MerchantSale w ∧ w.hidden = some false",
+    "proof": "exact ⟨⟨ha.a1, ha.a2, hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h)), 19870528, Or.inr (by simp [hf.f2, onDay]), by decide⟩, ha.a4⟩"
+   }
   }
  ]
 }

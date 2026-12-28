@@ -330,15 +330,16 @@
      "src": "s9",
      "quote": "1984.2.10. 까지 사이에 계속하여 피고로부터 위 제품을 공급받아온 사실",
      "prop": "w.delivered.by_ = some 19840210"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f4",
+     "name": "a1",
      "src": "s28",
      "quote": "이 사건 하자가 육안으로도 쉽게 확인될 수 있는 정도의 간단한 것도 아니고 엑스선을 투시하거나, 제품을 해체하여 보지 않으면 발견하기 어려운 성질의 것",
      "prop": "w.hidden = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",

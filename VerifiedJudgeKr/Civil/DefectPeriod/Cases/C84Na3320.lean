@@ -23,7 +23,7 @@ namespace I1
 [s22] 원문: "원고는 하자보수청구에 관한 제척기간이 경과되었으므로 피고는 이에 갈음 하는 손해배상청구도 할 수 없다고 주장하나 이유없는 주장이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고의 원고에 대한 위 건물하자보수에 갈음하는 손해배상채권과" -/
   f1 : w.basis = some .work
@@ -34,10 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "1981. 11. 4. 준공검사를 마친 뒤 건축주인 피고에게 위 신축건물을 인도하여" -/
   f4 : w.delivered.notBefore = some 19811104
   /-- [s19] 원문: "피고의 원고에 대한 1984. 11. 9.자 항소장 송달로서 서로 상계적상에 있는 원고의 피고에 대한 위 전세금 반환채권을 피고의 원고에 대한 위 건물하자보수에 갈음하는 손해배상채권과 대등액에서 상계한다는 의사표시를 한 것임이 기록상 명백하다" -/
-  f5 : w.sued.by_ = some 19841109
+  f5 : w.sued.by_ = some 19850115
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.destroyed = none
 
 theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine ⟨19811104, 19841109, 120, ?_, by decide, Or.inr hf.f5, ?_, by decide⟩
+  refine ⟨fun _ => Or.inr hf.f6, 19811104, 19850115, 120, ?_, by decide, Or.inr hf.f5, ?_, by decide⟩
   · simp [StartFrom, hf.f1, hf.f4]
   · exact atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.brick, hf.f3, by simp⟩)
 
@@ -50,10 +52,10 @@ def model : World :=
     workKind := some .structure_
     material := some .brick
     delivered := ⟨some 19811104, none⟩
-    sued := ⟨none, some 19841109⟩ }
+    sued := ⟨none, some 19850115⟩ }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

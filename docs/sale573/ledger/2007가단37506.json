@@ -348,10 +348,10 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "원고가 하자를 안 날의 인정이 없다. 2006. 3. 19.경 통보받았다는 말은 피고의 주장에만 있고, 2006. 3. 13.은 뒤의 매수인이 폐기물을 발견한 날이다. \"안 날로부터 6개월 내에 … 행사하였다\"는 문장은 결론이라 전제로 받으면 순환이다.",
    "partial": {
-    "goal": "ExercisedBy w 20060807 ∧ (StartFrom w 20060319 → Timely w)",
-    "proof": "have _ := hf.f2\nrefine ⟨Or.inl ha.a1, fun hs => ⟨20060319, 20060807, 6, hs, by decide, Or.inl ha.a1, ?_, by decide⟩⟩\nexact Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩)"
+    "goal": "StartFrom w 20060319 → Timely w",
+    "proof": "have _ := hf.f2\nexact fun hs => ⟨by simp [NoRuin, hf.f1], 20060319, 20060807, 6, hs, by decide, Or.inl ha.a1, Or.inr (Or.inl ⟨Or.inl hf.f1, by decide⟩), by decide⟩"
    },
-   "note": "소송고지를 권리행사로 본 것은 법원의 해석이라 assessments에 두었다. 고지한 날은 s46의 \"2006. 8. 7.경 피고에 대하여 소송고지를 한 사실은 당사자 사이에 다툼이 없고\"에서 왔다. 부분 증명은 피고가 주장한 안 날(2006. 3. 19.경)이 기산점이라면 기간 안이라는 조건부 명제다.",
+   "note": "소송고지를 권리행사로 본 것은 법원의 해석이라 assessments에 두었다. 고지한 날은 s46의 \"2006. 8. 7.경 피고에 대하여 소송고지를 한 사실은 당사자 사이에 다툼이 없고\"에서 왔다. 부분 증명은 피고가 주장한 안 날(2006. 3. 19.경)이 기산점이라면 기간 안이라는 조건부 명제다. 부분 증명은 소송고지를 권리행사로 본 법원의 판단(a1)에 기댄다. 그 날은 s46에 있다.",
    "same_case_doctrine": []
   }
  ]

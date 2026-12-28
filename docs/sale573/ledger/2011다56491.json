@@ -140,9 +140,7 @@
    "unproved_reason": "담보책임의 손해배상청구권에 제척기간과 따로 소멸시효가 적용된다는 법리만 밝히고, 시효로 소멸하였는지를 심리하도록 파기환송했다. 인도일·행사일도 판결문에 없다.",
    "model": "basis := some .work\nworkKind := some .structure_",
    "note": "원심은 제척기간이 지나기 전에 하자보수를 청구했다고 판단했으나, 대법원은 시효 판단의 누락을 이유로 원고 패소 부분을 파기했으므로 원심의 그 판단을 전제로 옮기지 않았다.",
-   "same_case_doctrine": [
-    "prescription_parallel"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

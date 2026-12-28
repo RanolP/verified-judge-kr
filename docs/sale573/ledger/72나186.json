@@ -602,23 +602,20 @@
      "prop": "w.sued = onDay 19710924"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s70",
-     "quote": "에서 국가승소판결이 확정된 날이 위에서 본 바와 같이 1971.6.8.이고",
-     "prop": "w.certain.notBefore = some 19710608"
-    }
-   ],
-   "goal": "Timely w",
+   "assessments": [],
    "doctrines_used": [
     "certain_knowledge"
    ],
-   "status": "proved",
-   "proof": "refine ⟨19710608, 19710924, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2, ha.a1]\n· simp [hf.f3, onDay]\n· simp [AtLeast, hf.f1]",
+   "status": "unproved",
    "model": "basis := some .partialRight\ngoodFaith := some true\nsued := onDay 19710924\ncertain := ⟨some 19710608, none⟩",
    "note": "기간 도과를 주장한 피고는 김치혁뿐이다(지분 일부가 국유). 나머지 피고들과의 매매는 권리 전부가 타인에게 속한 경우이고 기간이 다투어지지 않아 쟁점을 더하지 않았다. f1의 앞줄은 \"피고 김치혁으로부터\", 뒷줄은 \"모두 농지분배에서 누락된 귀속농지인데\"로 이어진다. a1: 법원은 기간이 \"권리를 이전할 수 없게된 사실을 안때\"부터 진행한다고 하고 그 기준으로 국가 승소판결이 확정된 1971. 6. 8.을 들었다. 원고가 안 날을 따로 인정하지 않았으므로 그 날 전에는 알지 못했다는 만큼만 받았다. f2의 노창환은 매수를 위임받은 학교장이고, s80도 \"매매당시 선의였던 원고\"라고 한다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환. 다툰 점이 1년의 기산점이고, 국가 승소판결의 확정(1971. 6. 8.) 전에는 확실하게 안 것이 아니라는 전제는 그에 대한 법원의 결론이다. 구절은 확정일만 말한다.",
+   "partial": {
+    "goal": "w.certain.notBefore = some 19710608 → Timely w",
+    "proof": "intro h\nrefine ⟨by simp [NoRuin, hf.f1], 19710608, 19710924, 12, ?_, by decide, Or.inr ?_, ?_, by decide⟩\n· simp [StartFrom, hf.f1, hf.f2, h]\n· simp [hf.f3, onDay]\n· simp [AtLeast, hf.f1]"
+   }
   }
  ]
 }
