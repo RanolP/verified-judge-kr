@@ -155,6 +155,8 @@ structure World where
   birthKnownBy : Option Date
   /-- 원고가 성년이 된 날. -/
   adultOn : Option Date
+  /-- 원고가 살아 있었다고 인정된 어느 날. -/
+  aliveOn : Option Date
   /-- 원고가 (성년 전에) 신분행위를 할 의사능력을 갖춘 날. -/
   capableOn : Option Date
   /-- 원고가 미성년인 동안 법정대리인이 그 소를 냈다/내지 않았다. -/
@@ -350,14 +352,15 @@ def StartNotBefore (w : World) (d : Date) : Prop :=
 
 /-- 기산점이 `d`보다 늦지 않다.
 사망을 안 날부터 세는 소에서는 원고가 성년이 된 날이 더 늦으면 그날까지 본다. 성년이 된 날을 모르면
-안 날부터 20년 뒤로 본다(그때 살아 있던 사람은 그 안에 성년이 된다). 말하지 않은 미성년 사정을 원고에게 불리하게
+안 날(또는 그 전에 살아 있던 것이 인정된 날)부터 20년 뒤로 본다(그때 살아 있던 사람은 그 안에 성년이 된다). 말하지 않은 미성년 사정을 원고에게 불리하게
 단정하지 않으려는 것이다. 성년이 된 뒤에도 의사능력이 없던 사람은 다루지 않는다.
 제847조에서는 출생 전에 사유를 알았어도 출생일부터 센다(출생 전에는 소를 낼 수 없다. 해석).
 [법리] `안 날`은 사망이라는 객관적 사실을 안 날이고, 친생자관계가 있음을 알았는지는 묻지 않는다(2014므4871). -/
 def StartNotAfter (w : World) (c : Clock) (d : Date) : Prop :=
   ∃ u, w.knownBy = some u ∧
     (if c = .death ∨ c = .objection ∨ c = .patriot then
-      (d = u + 200000 ∨ ∃ a, w.adultOn = some a ∧ d = max u a)
+      (d = u + 200000 ∨ (∃ a, w.adultOn = some a ∧ d = max u a) ∨
+        ∃ a, w.aliveOn = some a ∧ d = max u (a + 200000))
      else if c = .ground847 then ∃ b, w.childBorn = some b ∧ d = max u b
      else d = u)
 
@@ -534,6 +537,7 @@ def World.base : World where
   birthKnownFrom := none
   birthKnownBy := none
   adultOn := none
+  aliveOn := none
   capableOn := none
   repSued := none
   spouseDiedInTime := none

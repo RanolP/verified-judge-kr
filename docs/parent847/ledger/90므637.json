@@ -175,7 +175,7 @@
    "goal": "Presumed w",
    "proof": "exact presumed_of w hf.f1 (Or.inr (Or.inl hf.f2))",
    "model": "conception := some .inMarriage\nliving := some .apartMeeting",
-   "note": "별거 사실은 s14(\"별거하고 있었으나\")에 있다. 원심 인정사실을 대법원이 받아들여 판단했다. WrongAction w를 쓰지 않은 것은 친생부인의 판결이 확정되지 않았다는 사실(denialFinal = some false)을 적은 구절이 없어서다.",
+   "note": "별거 사실은 s14(\"별거하고 있었으나\")에 있다. 원심 인정사실을 대법원이 받아들여 판단했다. WrongAction w를 쓰지 않은 것은 친생부인의 판결이 확정되지 않았다는 사실(broken = some false)을 적은 구절이 없어서다.",
    "same_case_doctrine": [
     "separation_not_enough"
    ]

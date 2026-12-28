@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: burden_apart, denial_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "친생자관계부존재확인을 구하는 이 사건 소" -/
   f1 : w.suit = some .nonParentage
@@ -35,8 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.living = some .noneShown
   /-- [s10] 원문: "달리 친생추정을 깨뜨릴 아무런 사정도 없음을 알 수 있다" -/
   f4 : w.broken = some false
-  /-- [s11] 원문: "피고 1의 딸로서 제3자인 원고" -/
-  f5 : w.plaintiff = some .third
   /-- [s10] 원문: "1953. 8. 25. 혼인신고를 마친" -/
   f6 : w.marriedOn = some 19530825
   /-- [s10] 원문: "1957. 7. 21. 출생한 자" -/
@@ -54,12 +52,11 @@ def model : World :=
     conception := some .inMarriage
     living := some .noneShown
     broken := some false
-    plaintiff := some .third
     marriedOn := some 19530825
     childBorn := some 19570721 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

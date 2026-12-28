@@ -164,7 +164,9 @@
     }
    ],
    "goal": "Presumed w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "presumption_scope"
+   ],
    "status": "proved",
    "proof": "exact presumed_of w hf.f2 (Or.inl hf.f3)",
    "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .together",

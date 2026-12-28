@@ -2849,8 +2849,8 @@
    "old_note": "인공수정으로 낳은 첫째 자의 친생추정",
    "court_conclusion": "barred",
    "conclusion": {
-    "src": "s114",
-    "quote": "피고 1은 친생추정 규정에 따라 원고의 친생자로 추정된다고 보아야 한다"
+    "src": "s126",
+    "quote": "친생자관계의 부존재확인을 구하는 것은 부적법하다는 원심판단은 위에서 본 법리에 기초한 것으로 정당하다"
    },
    "findings": [
     {
@@ -2880,10 +2880,10 @@
     },
     {
      "name": "f5",
-     "src": "s114",
-     "quote": "소외인이 원고와 혼인 중 인공수정으로 출생한 자녀인 피고 1",
+     "src": "s117",
+     "quote": "제3자의 정자를 제공받아 피고 1을 임신·출산하는 데에 동의하였다",
      "prop": "w.conception = some .inMarriage",
-     "note": "s103의 \"결혼 후인 1992년경 … 인공수정 방법으로 임신한 다음 … 출산하였다\"는 인정과 함께 읽었다."
+     "note": "s102·s103도 혼인 뒤의 임신을 적었다."
     },
     {
      "name": "f6",
@@ -2908,14 +2908,16 @@
    "assessments": [],
    "goal": "Presumed w",
    "doctrines_used": [
-    "presumption_scope",
-    "genetics_irrelevant"
+    "donor_insemination",
+    "genetics_irrelevant",
+    "presumption_scope"
    ],
    "status": "proved",
    "proof": "exact presumed_of w hf.f5 (Or.inl hf.f7)",
    "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
    "note": "피고 1에 대한 친생부인 판결이 없다는 구절이 없어 WrongAction w까지 가지 않고 Presumed w로 두었다. 동의·승인으로 친생부인을 구할 수 없다는 판단(s115)은 규칙에 없어 옮기지 않았다.",
    "same_case_doctrine": [
+    "donor_insemination",
     "genetics_irrelevant",
     "presumption_scope"
    ]

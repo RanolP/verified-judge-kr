@@ -30,12 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [s150] 원문: "1이 자신의 이름, 나이를 속였다는 것" -/
   f2 : w.ground = some .fraud
   /-- [s145] 원문: "늦어도 2003. 12. 3.경 피고" -/
-  f3 : w.knownBy = some 20031203
+  f3 : w.knownBy = some 20031231
   /-- [s149] 원문: "2005. 3. 19.임이 기록상 명백하므로" -/
   f4 : w.filedFrom = some 20050319 ∧ w.filedBy = some 20050319
 
 theorem holding (w : World) (hf : Findings w) : Untimely w := by
-  refine Or.inr (Or.inl ⟨.fraud, 20031203, 20050319, _, ?_, ⟨20031203, hf.f3, ?_⟩, hf.f4.1, rfl, ?_⟩)
+  refine Or.inr (Or.inl ⟨.fraud, 20031231, 20050319, _, ?_, ⟨20031231, hf.f3, ?_⟩, hf.f4.1, rfl, ?_⟩)
   · simp [clockOf, hf.f1, hf.f2]
   · simp
   · split <;> decide
@@ -47,7 +47,7 @@ def model : World :=
   { World.base with
     suit := some .marriageCancel
     ground := some .fraud
-    knownBy := some 20031203
+    knownBy := some 20031231
     filedFrom := some 20050319
     filedBy := some 20050319 }
 

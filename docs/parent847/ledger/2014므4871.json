@@ -115,7 +115,7 @@
      "name": "f4",
      "src": "s10",
      "quote": "원고가 1970. 6. 25. 망 소외 2가 사망한 것을 알았던 사실",
-     "prop": "∃ a, w.adultOn = some a ∧ a ≤ 19900625"
+     "prop": "w.aliveOn = some 19700625"
     },
     {
      "name": "f5",
@@ -129,9 +129,9 @@
     "death_known"
    ],
    "status": "proved",
-   "proof": "obtain ⟨a, ha, hle⟩ := hf.f4\nrefine Or.inr (Or.inl ⟨.death, 19991231, 20130801, _, ?_, ⟨19991231, hf.f3.2, ?_⟩, hf.f5.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· rw [if_pos (Or.inl rfl)]\n  exact Or.inr ⟨a, ha, (Nat.max_eq_left (Nat.le_trans hle (by decide))).symm⟩\n· split <;> decide",
-   "model": "suit := some .nonParentage\ndefendant := some .prosecutor\neventOn := some 19990713\nknownBy := some 19991231\nadultOn := some 19900625\nfiledFrom := some 20130801\nfiledBy := some 20130801",
-   "note": "f3: \"그 무렵\"은 흐린 말이라 안 날의 상한을 그해 말일(1999. 12. 31.)로 넉넉히 잡았다. f4: 1970. 6. 25.에 다른 사람의 사망을 알았으므로 그때 이미 태어나 있었고, 늦어도 20년 뒤인 1990. 6. 25.에는 성년(만 20세)이다(1970+20). 정확한 성년일은 판결문에 없어 상한만 적었다.",
+   "proof": "refine Or.inr (Or.inl ⟨.death, 19991231, 20130801, _, ?_, ⟨19991231, hf.f3.2, ?_⟩, hf.f5.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp only [true_or, if_true]\n  exact Or.inr (Or.inr ⟨19700625, hf.f4, by decide⟩)\n· split <;> decide",
+   "model": "suit := some .nonParentage\ndefendant := some .prosecutor\neventOn := some 19990713\nknownBy := some 19991231\naliveOn := some 19700625\nfiledFrom := some 20130801\nfiledBy := some 20130801",
+   "note": "f3: \"그 무렵\"은 흐린 말이라 안 날의 상한을 그해 말일로 잡았다. f4: 1970. 6. 25. 다른 사람의 사망을 알았다는 사실에서 그날 살아 있었다는 것만 옮겼다. 그날부터 20년 안에 성년(당시 만 20세)이 된다는 것은 규칙이 정한다.",
    "same_case_doctrine": [
     "death_known"
    ]

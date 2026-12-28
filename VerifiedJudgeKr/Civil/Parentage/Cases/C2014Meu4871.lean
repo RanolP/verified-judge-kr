@@ -34,16 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "망 소외 1이 1999. 7. 13. 사망한 사실, 원고가 그 무렵 망 소외 1이 사망한 것을 알았던 사실" -/
   f3 : w.eventOn = some 19990713 ∧ w.knownBy = some 19991231
   /-- [s10] 원문: "원고가 1970. 6. 25. 망 소외 2가 사망한 것을 알았던 사실" -/
-  f4 : ∃ a, w.adultOn = some a ∧ a ≤ 19900625
+  f4 : w.aliveOn = some 19700625
   /-- [s10] 원문: "원고가 망 소외 1의 사망을 안 날부터 2년이 경과한 2013. 8. 1. 제기된 사실" -/
   f5 : w.filedFrom = some 20130801 ∧ w.filedBy = some 20130801
 
 theorem holding (w : World) (hf : Findings w) : Untimely w := by
-  obtain ⟨a, ha, hle⟩ := hf.f4
   refine Or.inr (Or.inl ⟨.death, 19991231, 20130801, _, ?_, ⟨19991231, hf.f3.2, ?_⟩, hf.f5.1, rfl, ?_⟩)
   · simp [clockOf, hf.f1, hf.f2]
-  · rw [if_pos (Or.inl rfl)]
-    exact Or.inr ⟨a, ha, (Nat.max_eq_left (Nat.le_trans hle (by decide))).symm⟩
+  · simp only [true_or, if_true]
+    exact Or.inr (Or.inr ⟨19700625, hf.f4, by decide⟩)
   · split <;> decide
 
 #assert_no_extra_axioms holding
@@ -55,7 +54,7 @@ def model : World :=
     defendant := some .prosecutor
     eventOn := some 19990713
     knownBy := some 19991231
-    adultOn := some 19900625
+    aliveOn := some 19700625
     filedFrom := some 20130801
     filedBy := some 20130801 }
 

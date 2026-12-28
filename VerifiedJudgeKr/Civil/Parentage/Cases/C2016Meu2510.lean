@@ -20,9 +20,9 @@ namespace I1
 ## 쟁점 2016므2510-1 — hold-out(사후 검증)
 
 법원의 결론: 그 소(청구)는 허용되지 않는다
-[s114] 원문: "피고 1은 친생추정 규정에 따라 원고의 친생자로 추정된다고 보아야 한다"
+[s126] 원문: "친생자관계의 부존재확인을 구하는 것은 부적법하다는 원심판단은 위에서 본 법리에 기초한 것으로 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: genetics_irrelevant, presumption_scope
+이 판결이 스스로 세운 법리로 증명함: donor_insemination, genetics_irrelevant, presumption_scope
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.defendant = some .livingParty
   /-- [s101] 원문: "1985. 8. 2. 혼인신고를 마친" -/
   f4 : w.marriedOn = some 19850802
-  /-- [s114] 원문: "소외인이 원고와 혼인 중 인공수정으로 출생한 자녀인 피고 1" -/
+  /-- [s117] 원문: "제3자의 정자를 제공받아 피고 1을 임신·출산하는 데에 동의하였다" -/
   f5 : w.conception = some .inMarriage
   /-- [s103] 원문: "위 병원에서 피고 1을 출산하였다" -/
   f6 : w.bornByWife = true

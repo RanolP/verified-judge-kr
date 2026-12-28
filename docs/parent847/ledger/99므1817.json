@@ -134,7 +134,7 @@
    "goal": "OpenAction w",
    "proof": "exact ⟨Or.inr hf.f1, Or.inl hf.f2⟩",
    "model": "suit := some .recognition\nconception := some .notByWife",
-   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 법원은 생부모가 호적상 부모와 다른 사실이 객관적으로 명백하면 추정이 미치지 않는다고 했고, 이 증명은 호적상 처가 낳은 자가 아니라는 사실만 쓴다. 이 법리는 rules.json의 법리 목록에 따로 없다.",
+   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 법원은 생부모가 호적상 부모와 다른 사실이 객관적으로 명백하면 추정이 미치지 않는다고 했고, 이 증명은 호적상 처가 낳은 자가 아니라는 사실만 쓴다.",
    "same_case_doctrine": [
     "not_by_wife"
    ]

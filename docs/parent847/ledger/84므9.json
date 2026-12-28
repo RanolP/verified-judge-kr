@@ -157,7 +157,9 @@
    "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
    "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
    "note": "1971. 8. 5. 혼인, 1980. 8. 12. 협의이혼(s11)이 기망을 이유로 한 이혼취소심판의 확정으로 취소되었다(s12). 이혼심판이 아니라 협의이혼이 취소된 사안이나 전혼이 이어진 것으로 된다는 점은 같다. suit는 판단 문장에 결론과 떨어진 구절이 없어 참조조문 제816조(혼인취소의 사유)에서 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "bigamy_revived"
+   ]
   }
  ]
 }

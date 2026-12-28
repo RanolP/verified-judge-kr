@@ -377,13 +377,13 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "presumption_scope",
-    "genetics_irrelevant"
+    "genetics_irrelevant",
+    "presumption_scope"
    ],
    "status": "proved",
    "goal": "Presumed w",
    "proof": "exact presumed_of w hf.f3 (Or.inl hf.f4)",
-   "note": "두 피고에게 똑같이 맞는 사실만 옮겼다. denialFinal = some false는 원고가 친생부인의 소를 거치지 않고 이 소를 냈다는 구절에서 옮겼다(친생부인 판결이 없다고 직접 적은 문장은 없다). 무정자증 진단만으로는 외관상 명백한 사정이 되지 않는다는 판단(s54)은 전제로 쓰지 않았다. 친생부인의 소로 보더라도 안 날부터 2년이 지났다는 예비적 판단(s58)은 이 증명이 다루지 않는다. [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다.",
+   "note": "두 피고에게 똑같이 맞는 사실만 옮겼다. 무정자증 진단만으로는 외관상 명백한 사정이 되지 않는다는 판단(s54)은 전제로 쓰지 않았다. 친생부인의 소로 보더라도 안 날부터 2년이 지났다는 예비적 판단(s58)은 이 증명이 다루지 않는다. [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다.",
    "model": "suit := some .nonParentage\nplaintiff := some .husband\nmarriedOn := some 19850802\nconception := some .inMarriage\nliving := some .together\nfiledFrom := some 20130926\nfiledBy := some 20130926\ngeneticallyUnrelated := true",
    "same_case_doctrine": []
   }

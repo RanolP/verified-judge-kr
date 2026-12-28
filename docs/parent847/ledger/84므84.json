@@ -132,12 +132,16 @@
      "note": "피청구인은 존부가 다투어진 친생자관계의 당사자이다."
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "denial_only"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "판결문은 친생자로 추정되는 경우 부존재확인의 소를 낼 수 없다는 법리와 원심의 각하가 정당하다는 판단만 적었다. 혼인 중 포태(또는 혼인일·출생일), 포태 무렵의 동거, 친생부인 판결의 유무를 인정한 구절이 없어 Presumed도 WrongAction도 끌어낼 수 없다.",
    "model": "suit := some .nonParentage\ndefendant := some .livingParty",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "denial_only"
+   ]
   }
  ]
 }

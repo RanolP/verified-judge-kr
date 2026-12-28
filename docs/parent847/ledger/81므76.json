@@ -125,12 +125,6 @@
      "prop": "w.suit = some .deFactoMarriage"
     },
     {
-     "name": "f2",
-     "src": "s10",
-     "quote": "사실혼관계에 있던 당사자 일방이 사망하고 난 후 과거의 사실혼관계 존부확인청구를 하는 경우",
-     "prop": "w.defendant = some .prosecutor"
-    },
-    {
      "name": "f3",
      "src": "s15",
      "quote": "망 소외 2가 사망한 1975.2.3",
@@ -150,12 +144,12 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "사망일(1975. 2. 3.)과 전소 제기일(1979. 1. 24.)은 있으나 청구인이 사망을 안 날을 인정한 구절이 없다(동거하고 있었다는 말만 있다). 안 날을 사망일로 보더라도 규칙은 청구인이 성년이 된 날을 요구하고 모르면 20년을 더하는데, 판결문에 성년에 관한 구절이 없다.",
-   "model": "suit := some .deFactoMarriage\ndefendant := some .prosecutor\neventOn := some 19750203\nfiledFrom := some 19790124\nfiledBy := some 19790124",
+   "model": "suit := some .deFactoMarriage\neventOn := some 19750203\nfiledFrom := some 19790124\nfiledBy := some 19790124",
    "partial": {
-    "goal": "clockOf w = some .death ∧ ∃ e f, w.eventOn = some e ∧ w.filedFrom = some f ∧ dayNum (deathLimit e f) + 14 ≤ dayNum f",
-    "proof": "exact ⟨by simp [clockOf, hf.f1, hf.f2], 19750203, 19790124, hf.f3, hf.f4.1, by decide⟩"
+    "goal": "∃ e f, w.eventOn = some e ∧ w.filedFrom = some f ∧ dayNum (deathLimit e f) + 14 ≤ dayNum f",
+    "proof": "exact ⟨19750203, 19790124, hf.f3, hf.f4.1, by decide⟩"
    },
-   "note": "피고가 검사라는 것은 당사자 표시(s2 \"재심청구인, 피상고인 검사\")에서 확인된다. s2는 절차 문장이라 출처로 쓸 수 없어 상대방 당사자가 사망한 뒤의 청구임을 말하는 구절을 달았다. 부분 증명은 제865조 제2항의 기간이 유추적용되고, 사망일부터 세면 1년이 지났다는 데까지다.",
+   "note": "피고가 검사라는 것은 당사자 표시(절차 문장)에만 있어 옮기지 않았다. 부분 증명은 사망일부터 세면 1년이 지났다는 것까지다.",
    "same_case_doctrine": [
     "analogy"
    ]

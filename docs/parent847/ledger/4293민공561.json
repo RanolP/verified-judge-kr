@@ -234,17 +234,10 @@
    "old_note": "별거 중 포태와 친생부인의 기간",
    "court_conclusion": "allowed",
    "conclusion": {
-    "src": "s17",
-    "quote": "제소기간의 제한이 적용되지 아니한다고 할 것이므로"
+    "src": "s16",
+    "quote": "친생자관계 부존재확인의 소라고 보아야 할 것이고"
    },
    "findings": [
-    {
-     "name": "f1",
-     "src": "s16",
-     "quote": "친생자관계 부존재확인의 소라고 보아야 할 것이고",
-     "prop": "w.suit = some .nonParentage",
-     "note": "법원이 소의 종류를 정한 구절이다. 주문(s7)도 확인의 형식이다."
-    },
     {
      "name": "f2",
      "src": "s20",
@@ -288,14 +281,14 @@
     }
    ],
    "assessments": [],
-   "goal": "OpenAction w",
+   "goal": "PresumptionOff w",
    "doctrines_used": [
     "presumption_scope"
    ],
-   "note": "법원은 친생추정이 미치지 않아 친생부인의 소가 아니라 친생자관계부존재확인의 소이고 제847조의 기간이 걸리지 않는다고 했다.",
+   "note": "법원은 친생추정이 미치지 않아 친생부인의 소가 아니라 친생자관계부존재확인의 소이고 제847조의 기간이 걸리지 않는다고 했다. 어느 소인지는 다툰 점에 대한 법원의 결론이라 전제에서 뺐다.",
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))⟩",
-   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19350629,\nmarriageEnded := some 19520801,\nchildBorn := some 19510221,\nmarriedAtBirth := true,\nliving := some .apartNoContact",
+   "proof": "exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))",
+   "model": "plaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19350629,\nmarriageEnded := some 19520801,\nchildBorn := some 19510221,\nmarriedAtBirth := true,\nliving := some .apartNoContact",
    "same_case_doctrine": []
   }
  ]

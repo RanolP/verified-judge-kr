@@ -39,8 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : w.living = some .deFactoDivorced
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ConceivedInMarriage w ∧ Apart w := by
-  refine ⟨Or.inr ⟨hf.f3.2, 19440331, 19631022, hf.f2, hf.f3.1, by decide, Or.inl hf.f4.2⟩, Or.inr (Or.inl hf.f5)⟩
+theorem partial_holding (w : World) (hf : Findings w) : ConceivedInMarriage w ∧ OpenAction w := by
+  refine ⟨Or.inr ⟨hf.f3.2, 19440331, 19631022, hf.f2, hf.f3.1, by decide, Or.inl hf.f4.2⟩, Or.inr hf.f1.1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl hf.f5))))⟩
 
 #assert_no_extra_axioms partial_holding
 

@@ -1142,7 +1142,7 @@
     "src": "s150",
     "quote": "1이 자신의 이름, 나이를 속였다는 것은 취소사유가 될 수 없다."
    },
-   "note": "쟁점은 이름·나이 기망 부분뿐이다. 학력·혼인경력·출산경력 기망 부분은 법원이 취소를 받아들였다(s141-s143).",
+   "note": "쟁점은 이름·나이 기망 부분뿐이다. 학력·혼인경력·출산경력 기망 부분은 법원이 취소를 받아들였다(s141-s143). \"경\"이 붙은 날이라 그달 말일을 상한으로 했다.",
    "findings": [
     {
      "name": "f1",
@@ -1161,7 +1161,7 @@
      "name": "f3",
      "src": "s145",
      "quote": "늦어도 2003. 12. 3.경 피고",
-     "prop": "w.knownBy = some 20031203",
+     "prop": "w.knownBy = some 20031231",
      "note": "문장이 s146 '1의 실제 나이를 알았다고 보인다'로 이어진다. 이름은 그보다 앞선 2001년경 알았다(s144-s145). '경'이 붙었으나 '늦어도'라고 했으므로 상한으로 옮겼다. 며칠 차이는 결론에 영향이 없다."
     },
     {
@@ -1175,8 +1175,8 @@
    "goal": "Untimely w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine Or.inr (Or.inl ⟨.fraud, 20031203, 20050319, _, ?_, ⟨20031203, hf.f3, ?_⟩, hf.f4.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp\n· split <;> decide",
-   "model": "suit := some .marriageCancel\nground := some .fraud\nknownBy := some 20031203\nfiledFrom := some 20050319\nfiledBy := some 20050319",
+   "proof": "refine Or.inr (Or.inl ⟨.fraud, 20031231, 20050319, _, ?_, ⟨20031231, hf.f3, ?_⟩, hf.f4.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp\n· split <;> decide",
+   "model": "suit := some .marriageCancel\nground := some .fraud\nknownBy := some 20031231\nfiledFrom := some 20050319\nfiledBy := some 20050319",
    "same_case_doctrine": []
   }
  ]

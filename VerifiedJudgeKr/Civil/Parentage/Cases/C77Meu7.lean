@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 제소기간을 지켰거나 기간 제한이 없다
 [s10] 원문: "청구인 3, 4의 이건 청구의 소가 민법 제864조의 제척기간 도과 후에 제기 된 것이 아님은 동인 등의 연령으로 판단되는 능력의 정도로 보아 분명하다"
+
+**미증명** (rule_gap): 법원은 청구인 3·4가 소를 낸 때에도 신분행위를 할 의사능력이 없어 기간이 지나지 않았다고 했다. 그 능력의 유무는 다툰 점에 대한 평가이고, 규칙에도 소를 낼 때까지 능력이 없으면 기간이 흐르지 않는다는 길이 없다. 사망을 1975년 9월에야 알렸다는 사실은 법원이 청구인 1·2에 관해 든 것이라 여기서는 결론의 근거로 쓰지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이건 인지청구의 소제기 당시인 1976.1.30" -/
   f1 : w.suit = some .recognition
@@ -31,21 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.defendant = some .prosecutor
   /-- [s9] 원문: "소제기 당시인 1976.1.30" -/
   f3 : w.filedFrom = some 19760130 ∧ w.filedBy = some 19760130
-  /-- [s10] 원문: "1975.9월에야 청구인들에게 그 사망사실을 알렸다" -/
-  f4 : w.knownFrom = some 19750901
   /-- [s7] 원문: "망 청구외 1은 1974.3.30에 사망하였고" -/
   f5 : w.eventOn = some 19740330
   /-- [s9] 원문: "청구인 3, 4는 이건 인지청구의 소제기 당시인 1976.1.30 당시에도 위 신분행위를 할 수 있는 의사능력이 있었다고 볼 수 없다" -/
   f6 : ∀ d, w.capableOn = some d → 19760130 < d
 
-theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)
-  · simp [clockOf, hf.f1, hf.f2]
-  · decide
-  · intro h; cases h
-  · intro h; simp [hf.f1] at h
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : clockOf w = some .death := by
+  simp [clockOf, hf.f1, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,11 +51,10 @@ def model : World :=
     defendant := some .prosecutor
     filedFrom := some 19760130
     filedBy := some 19760130
-    knownFrom := some 19750901
     eventOn := some 19740330 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

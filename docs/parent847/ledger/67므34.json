@@ -208,10 +208,10 @@
    ],
    "model": "suit := some .recognition\nplaintiff := some .child\nmarriedOn := some 19440331\nchildBorn := some 19631022\nbornByWife := true\nmarriageEnded := some 19660616\nmarriedAtBirth := true\nliving := some .deFactoDivorced",
    "partial": {
-    "goal": "ConceivedInMarriage w ∧ Apart w",
-    "proof": "refine ⟨Or.inr ⟨hf.f3.2, 19440331, 19631022, hf.f2, hf.f3.1, by decide, Or.inl hf.f4.2⟩, Or.inr (Or.inl hf.f5)⟩"
+    "goal": "ConceivedInMarriage w ∧ OpenAction w",
+    "proof": "refine ⟨Or.inr ⟨hf.f3.2, 19440331, 19631022, hf.f2, hf.f3.1, by decide, Or.inl hf.f4.2⟩, Or.inr hf.f1.1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl hf.f5))))⟩"
    },
-   "note": "파기환송이지만 추정이 번복되지 않고 조정으로는 친생부인의 효력이 생기지 않는다는 쟁점의 판단은 분명히 했으므로 barred로 적었다. 부분 증명은 혼인 중 포태로 추정되는 자라는 것(법원과 같다)과 규칙이 추정을 배제하는 별거에 해당한다는 것(법원과 갈리는 점)이다. marriageEnded는 호적상 이혼절차가 완료된 날이다(s15, s16). 이름이 줄을 넘어 잘려 quote가 \"청구외\"에서 끝난다. s17과 s19는 인정사실·법령 설명과 판단이 이어진 문장이라 중심인 판단으로 분류했다. 조정조서가 작성되었다는 것(s17)만으로 denialFinal을 false로 옮기지 않았다.",
+   "note": "파기환송이지만 추정이 번복되지 않고 조정으로는 친생부인의 효력이 생기지 않는다는 쟁점의 판단은 분명히 했으므로 barred로 적었다. 부분 증명은 혼인 중 포태로 추정되는 자라는 것(법원과 같다)과 규칙이 추정을 배제하는 별거에 해당한다는 것(법원과 갈리는 점)이다. marriageEnded는 호적상 이혼절차가 완료된 날이다(s15, s16). 이름이 줄을 넘어 잘려 quote가 \"청구외\"에서 끝난다. s17과 s19는 인정사실·법령 설명과 판단이 이어진 문장이라 중심인 판단으로 분류했다. 조정조서가 작성되었다는 것(s17)만으로 broken을 false로 옮기지 않았다.",
    "same_case_doctrine": []
   }
  ]

@@ -23,14 +23,12 @@ namespace I1
 [s51] 원문: "검사는 이 사건 소송의 피고로 될 수 없어 제척기간의 제한을 받지 않는다고 할 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s49] 원문: "이 사건 친생자부존재확인 소송은" -/
   f1 : w.suit = some .nonParentage
   /-- [s51] 원문: "생존자인 피고 사이에 각 친생자관계가 존재하지 아니함을 확인하기 위하여 제기한 것" -/
   f2 : w.defendant = some .livingParty
-  /-- [s49] 원문: "제3자인 원고" -/
-  f3 : w.plaintiff = some .third
 
 theorem holding (w : World) (hf : Findings w) : NoPeriod w := by
   exact Or.inl ⟨Or.inr (Or.inl hf.f1), hf.f2⟩
@@ -41,11 +39,10 @@ theorem holding (w : World) (hf : Findings w) : NoPeriod w := by
 def model : World :=
   { World.base with
     suit := some .nonParentage
-    defendant := some .livingParty
-    plaintiff := some .third }
+    defendant := some .livingParty }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

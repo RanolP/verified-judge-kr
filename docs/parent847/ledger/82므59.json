@@ -364,12 +364,16 @@
      "note": "재판상 이혼은 확정된 날 효력이 생기므로 확정일을 적었다. 이혼신고일은 1980. 3. 11.이다."
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "presumption_scope"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "가출·별거와 출생일(1944. 1. 15.)은 '청구인의 주장에 의하면'이라고 한 주장일 뿐 법원이 인정한 사실이 아니다(s12, s28-s30). 법원은 주장 자체를 기준으로 추정이 미치지 않는다고 보고 본안 심리를 위해 제1심에 환송했다. 포태 무렵의 생활(living)을 인정한 구절이 없어 PresumptionOff를 끌어낼 수 없다.",
    "model": "suit := some .nonParentage\nmarriedOn := some 19310530\nmarriageEnded := some 19800229",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "presumption_scope"
+   ]
   }
  ]
 }

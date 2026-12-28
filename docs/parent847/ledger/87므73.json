@@ -174,7 +174,7 @@
    "goal": "Presumed w",
    "proof": "exact presumed_of w hf.f1 (Or.inl hf.f2)",
    "model": "conception := some .inMarriage\nliving := some .together",
-   "note": "WrongAction w를 쓰지 않은 것은 친생부인의 판결이 확정되지 않았다는 사실(denialFinal = some false)을 적은 구절이 없어서다.",
+   "note": "WrongAction w를 쓰지 않은 것은 친생부인의 판결이 확정되지 않았다는 사실(broken = some false)을 적은 구절이 없어서다.",
    "same_case_doctrine": [
     "presumption_scope"
    ]

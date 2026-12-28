@@ -267,7 +267,7 @@
     "src": "s43",
     "quote": "이 사건 인지청구부분은 부적법하여 이를 각하하고"
    },
-   "note": "이 판결은 대법원 91므566으로 파기되었다. 파기 이유는 확정된 부존재확인 심판의 기판력이고, 여기 옮긴 혼인·동거·포태 사실은 배척되지 않았다.",
+   "note": "추정의 요건은 갖추었으나 확정심판으로 깨졌다는 것이 규칙의 결론이다.",
    "findings": [
     {
      "name": "f1",
@@ -293,15 +293,27 @@
      "src": "s22",
      "quote": "그 혼인중에 동거하면서 청구인들을 각 포태하여",
      "prop": "w.living = some .together"
+    },
+    {
+     "name": "f5",
+     "src": "s34",
+     "quote": "사이에 친생자관계가 존재하지 아니함을 확인한다는 내용의 심판을 선고받고, 위 심판은 1989.5.21.경 확정된 사실은 인정할 수 있으나",
+     "prop": "w.broken = some true"
     }
    ],
-   "goal": "Presumed w",
-   "doctrines_used": [],
-   "status": "proved",
-   "goal_note": "WrongAction에는 친생부인 판결이 없다는 사실이 필요한데 이를 말한 구절은 피청구인의 주장(s19)뿐이고, 법원은 추정이 번복되지 않았다는 평가만 적었다(s43). 그래서 Presumed까지만 증명한다.",
-   "proof": "exact presumed_of w hf.f3 (Or.inl hf.f4)",
-   "model": "suit := some .recognition\nmarriedOn := some 19720424\nconception := some .inMarriage\nliving := some .together",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "presumption_scope",
+    "final_judgment_breaks"
+   ],
+   "status": "unproved",
+   "model": "suit := some .recognition\nmarriedOn := some 19720424\nconception := some .inMarriage\nliving := some .together\nbroken := some true",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_conflict",
+   "unproved_reason": "법원은 확정된 친생자관계부존재확인 심판으로는 친생추정이 번복되지 않는다며 인지청구를 각하했다. 규칙은 이 판결을 파기한 91므566에 따라 그 심판이 확정되면 추정의 효력이 사라진다고 보므로 반대 결론이 나온다.",
+   "partial": {
+    "goal": "Presumed w ∧ OpenAction w",
+    "proof": "exact ⟨presumed_of w hf.f3 (Or.inl hf.f4), Or.inr hf.f1, Or.inr (Or.inr (Or.inr (Or.inl hf.f5)))⟩"
+   }
   }
  ]
 }

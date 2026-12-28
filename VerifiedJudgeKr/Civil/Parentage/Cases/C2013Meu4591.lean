@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "이러한 원심판결에는 친생부인의 소에 있어서의 원고적격에 관한 법리를 오해한 위법이 있다" -/
   f1 : w.suit = some .denial
   /-- [원심 수원지방법원 2013-09-05 선고 2013르916 · a19] 원문: "망인은 1955. 6. 5. 소외 2와 협의이혼 신고를, 1956. 6. 7. 원고 1과 혼인신고를 각 마쳤다."
-  상급심에서 파기·배척되지 않음: 혼인·이혼 일자는 상고이유로 다투어지지 않았다. 대법원은 재혼한 처에게 원고적격이 있다는 법률 판단만 파기했다. -/
+  상급심에서 파기·배척되지 않음: 혼인·이혼 일자는 상고이유로 다투어지지 않았다. 대법원은 재혼한 처에게 원고적격이 있다는 법률 판단만 파기했다. 원고 1이 생모가 아니라는 것은 피고의 모가 소외 2이고(a17) 1953. 11. 12. 태어났다는 인정과 함께 읽었다. -/
   f2 : w.plaintiff = some .laterWife
 
 theorem holding (w : World) (hf : Findings w) : NoStanding w := by
@@ -63,16 +63,22 @@ namespace I2
 **미증명** (no_facts): 원고 2가 망인의 사망을 안 날을 인정한 구절이 대법원과 원심 판결문에 없다. 원심에는 사망일(2006. 10. 19.)과 제소일(2012. 10. 22.)만 있다. "2년이 경과한 후에 제기되었다"는 다툰 점에 대한 결론이라 전제로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "거기에 친생부인의 소의 제척기간에 관한 법리오해의 위법이 없다" -/
   f1 : w.suit = some .denial
   /-- [s13] 원문: "망인의 직계비속인 원고 2의 이 사건 소" -/
   f2 : w.plaintiff = some .lineal
+  /-- [원심 수원지방법원 2013-09-05 선고 2013르916 · a20] 원문: "망인은 2006. 10. 19. 사망하였다"
+  상급심에서 파기·배척되지 않음: 사망일·제소일은 상고이유로 다투어지지 않았고, 대법원은 원고 2에 관한 원심 판단을 수긍했다. -/
+  f3 : w.eventOn = some 20061019
+  /-- [원심 수원지방법원 2013-09-05 선고 2013르916 · a24] 원문: "2012. 10. 22. 다시 이 사건 소송을 제기하였다"
+  상급심에서 파기·배척되지 않음: 사망일·제소일은 상고이유로 다투어지지 않았고, 대법원은 원고 2에 관한 원심 판단을 수긍했다. -/
+  f4 : w.filedFrom = some 20121022 ∧ w.filedBy = some 20121022
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : clockOf w = some .death := by
-  simp [clockOf, hf.f1, hf.f2]
+theorem partial_holding (w : World) (hf : Findings w) : clockOf w = some .death ∧ ∃ e f, w.eventOn = some e ∧ w.filedFrom = some f ∧ dayNum (deathLimit e f) + 14 ≤ dayNum f := by
+  exact ⟨by simp [clockOf, hf.f1, hf.f2], 20061019, 20121022, hf.f3, hf.f4.1, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -80,10 +86,13 @@ theorem partial_holding (w : World) (hf : Findings w) : clockOf w = some .death 
 def model : World :=
   { World.base with
     suit := some .denial
-    plaintiff := some .lineal }
+    plaintiff := some .lineal
+    eventOn := some 20061019
+    filedFrom := some 20121022
+    filedBy := some 20121022 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
