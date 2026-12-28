@@ -102,7 +102,6 @@
   "taxiFrom",
   "TaxiRule",
   "NoTaxiRule",
-  "era",
   "excludedPercent",
   "countedPart",
   "Treat",
@@ -118,7 +117,6 @@
   "hourlySum",
   "hourlyLump",
   "minRate",
-  "rate",
   "hourly",
   "BelowMin",
   "MeetsMin",
@@ -133,7 +131,9 @@
   "WaiverVoid",
   "ContractorLiable",
   "NoIntent",
-  "Offense"
+  "Offense",
+  "EraIs",
+  "RateIs"
  ],
  "doctrines": {
   "tenure_counts": {

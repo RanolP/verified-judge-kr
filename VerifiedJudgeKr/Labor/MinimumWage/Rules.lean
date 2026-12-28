@@ -107,6 +107,14 @@ structure LumpSum where
   weightedOverMin : Nat
   deriving Repr, DecidableEq
 
+/-- 지급된 임금의 모양(사실). -/
+inductive Wage
+  /-- 비교대상 임금의 전부. 빈 목록은 비교대상 임금이 전혀 없다고 인정한 것이다. -/
+  | parts (cs : List Counted)
+  /-- 정액급 포괄임금(다른 비교대상 임금 항목이 없다). -/
+  | lump (l : LumpSum)
+  deriving Repr, DecidableEq
+
 /-- 어떤 시간이 문제 되는지(사실). 최저임금액 이상을 지급해야 하는 시간인지는 규칙이 정한다. -/
 inductive HourKind
   /-- 1일 8시간·1주 40시간 안에서 노사가 정한 근로시간. -/
@@ -140,8 +148,8 @@ structure World where
   workFrom : Option Date
   /-- 문제 된 근로 기간의 마지막 날. -/
   workTo : Option Date
-  /-- 판결문이 적용한 산입·환산 규정이 2019. 1. 1. 전 것인지 그 뒤 것인지(판결문이 "구 최저임금법(…개정 전)"이라고 적은 것).
-  근로 기간의 날짜가 있으면 날짜가 앞선다. -/
+  /-- 판결문이 문제 된 기간 전부에 적용한 산입·환산 규정이 2019. 1. 1. 전 것인지 그 뒤 것인지
+  (판결문이 "구 최저임금법(…개정되기 전의 것)"이라고 적고 적용한 것). -/
   statedEra : Option Era
   /-- 일반택시운송사업에서 운전업무에 종사하는 근로자다. -/
   taxi : Option Bool
@@ -151,14 +159,10 @@ structure World where
   /-- 산입 여부가 문제 된 임금 항목. -/
   item : Option Pay
   -- 금액 비교
-  /-- 비교대상 임금 전부. `some []`는 비교대상 임금이 전혀 없다고 인정한 것이다. 일부만 알면 `none`. -/
-  counted : Option (List Counted)
-  /-- 정액급 포괄임금. -/
-  lump : Option LumpSum
-  /-- 판결문이 적은 시간급 최저임금액. -/
+  /-- 비교에 쓰는 임금. 일부만 알면 `none`이다. -/
+  wage : Option Wage
+  /-- 문제 된 기간에 그 근로자에게 적용할 시간급 최저임금액으로 판결문이 적은 금액(감액이 있으면 감액한 뒤의 금액). -/
   statedRate : Option Nat
-  /-- 수습 중인 근로자다(1년 이상 계약, 수습 시작 3개월 이내)라고 인정했는지. -/
-  probation : Option Bool
   -- 소정근로시간 합의
   /-- 정액사납금제(운송수입금 중 일정액만 회사에 내고 나머지를 근로자가 갖는 방식)다. -/
   fixedQuota : Option Bool
@@ -212,14 +216,12 @@ def TaxiRule (w : World) : Prop :=
 def NoTaxiRule (w : World) : Prop :=
   w.taxi = some false ∨ ∃ r t, w.region = some r ∧ w.workTo = some t ∧ t < taxiFrom r
 
-/-- 산입·환산 규정의 시기. 근로 기간의 날짜로 정하고, 날짜가 모자랄 때만 판결문이 적은 적용 법령을 쓴다.
-2019. 1. 1.을 걸치는 기간은 하나로 정해지지 않으므로 `none`이다(쟁점을 나누어야 한다). -/
-def era (w : World) : Option Era :=
-  match w.workFrom, w.workTo with
-  | some f, some t => if 20190101 ≤ f then some .new else if t < 20190101 then some .old else none
-  | some f, none => if 20190101 ≤ f then some .new else w.statedEra
-  | none, some t => if t < 20190101 then some .old else w.statedEra
-  | none, none => w.statedEra
+/-- 문제 된 근로 기간 전부에 `e` 시기의 산입·환산 규정이 적용된다. 근로 기간의 날짜로 정하거나 판결문이 적은 적용 법령을 쓴다.
+2019. 1. 1.을 걸치는 기간은 날짜로는 어느 쪽도 서지 않는다(쟁점을 나누어야 한다). -/
+def EraIs (w : World) (e : Era) : Prop :=
+  match e with
+  | .old => (∃ t, w.workTo = some t ∧ t < 20190101) ∨ w.statedEra = some .old
+  | .new => (∃ f, w.workFrom = some f ∧ 20190101 ≤ f) ∨ w.statedEra = some .new
 
 /-! ## 산입 범위: 제6조 제4항·제5항 -/
 
@@ -287,7 +289,7 @@ def treatTaxi (p : Pay) : Treat :=
 /-- 문제 된 항목의 산입 여부가 `t`다. -/
 def ItemTreated (w : World) (t : Treat) : Prop :=
   ∃ p, w.item = some p ∧
-    ((TaxiRule w ∧ treatTaxi p = t) ∨ (NoTaxiRule w ∧ ∃ e, era w = some e ∧ treatGeneral e p = t))
+    ((TaxiRule w ∧ treatTaxi p = t) ∨ (NoTaxiRule w ∧ ∃ e, EraIs w e ∧ treatGeneral e p = t))
 
 /-- 문제 된 항목은 비교대상 임금에 전부 산입된다. -/
 def ItemCounts (w : World) : Prop := ItemTreated w .full
@@ -333,10 +335,16 @@ def hourlyLump (e : Era) (l : LumpSum) : Frac :=
     (match e with | .old => l.schedMin | .new => l.schedMin + l.holidayMin)⟩
 
 /-- 연도별 시간급 최저임금액. 고시 원문은 자료에 없다. 판결문에 적힌 금액으로 확인한 해만 넣었다
-(출처는 `docs/minwage6/versions.md`). 2007년부터 효력 기간이 1. 1.~12. 31.이다.
+(출처는 `docs/minwage6/versions.md`). 2007년부터 효력 기간이 1. 1.~12. 31.이고, 2005. 8. 31.까지는 9. 1.~다음 해 8. 31.이다.
 2005. 9. 1.~2006. 12. 31.의 금액은 법률 제7563호 부칙 제2항에 따라 하나다. -/
 def minRate (d : Date) : Option Nat :=
-  if d < 20050901 then none
+  if d < 19990901 then none
+  else if d < 20000901 then some 1600
+  else if d < 20010901 then some 1865
+  else if d < 20020901 then some 2100
+  else if d < 20030901 then some 2275
+  else if d < 20040901 then some 2510
+  else if d < 20050901 then some 2840
   else if d < 20070101 then some 3100
   else match d.year with
     | 2007 => some 3480 | 2008 => some 3770 | 2009 => some 4000 | 2010 => some 4110
@@ -345,31 +353,26 @@ def minRate (d : Date) : Option Nat :=
     | 2019 => some 8350 | 2020 => some 8590 | 2021 => some 8720 | 2022 => some 9160
     | _ => none
 
-/-- 적용할 시간급 최저임금액. 근로 기간의 첫날과 마지막 날의 금액이 같으면 그 금액, 아니면 판결문이 적은 금액.
-수습 감액(제5조 제2항, 시행령 제3조: 100분의 10)은 수습이라고 인정한 때만 한다(10원 미만 단수는 다루지 않는다). -/
-def rate (w : World) : Option Nat :=
-  let full := match w.workFrom, w.workTo with
-    | some f, some t => if minRate f = minRate t ∧ f.year = t.year ∧ (minRate f).isSome then minRate f else w.statedRate
-    | _, _ => w.statedRate
-  if w.probation = some true then full.map (fun r => r * 9 / 10) else full
+/-- 적용할 시간급 최저임금액이 `r`이다. 근로 기간이 한 해 안에 있으면(2006. 12. 31.까지는 같은 고시 기간 안에)
+고시 금액, 아니면 판결문이 적은 금액. 수습·감시단속 감액은 계산하지 않고 판결문이 감액한 금액을 적은 때만 `statedRate`로 받는다. -/
+def RateIs (w : World) (r : Nat) : Prop :=
+  (∃ f t, w.workFrom = some f ∧ w.workTo = some t ∧ f ≤ t ∧
+    (f.year = t.year ∨ t < 20070101) ∧ minRate f = some r ∧ minRate t = some r) ∨ w.statedRate = some r
 
-/-- 비교대상 임금의 시간급. 포괄임금이면 역산, 아니면 항목의 합. -/
-def hourly (w : World) : Option Frac :=
-  match era w with
-  | none => none
-  | some e => match w.lump with
-    | some l => some (hourlyLump e l)
-    | none => w.counted.map (hourlySum e)
+/-- 임금의 시간급. -/
+def hourly (e : Era) : Wage → Frac
+  | .parts cs => hourlySum e cs
+  | .lump l => hourlyLump e l
 
 /-- 비교대상 임금이 최저임금액에 미달한다(제6조 제1항). 비교대상 임금이 전혀 없으면 금액·시기를 몰라도 미달한다. -/
 def BelowMin (w : World) : Prop :=
-  (w.counted = some [] ∧ w.lump = none) ∨
-  ∃ h r, hourly w = some h ∧ rate w = some r ∧ 0 < h.den ∧ h.num < r * h.den
+  w.wage = some (.parts []) ∨
+  ∃ g e r, w.wage = some g ∧ EraIs w e ∧ RateIs w r ∧ 0 < (hourly e g).den ∧ (hourly e g).num < r * (hourly e g).den
 
 /-- 비교대상 임금이 최저임금액 이상이다. -/
 def MeetsMin (w : World) : Prop :=
-  ¬ (w.counted = some [] ∧ w.lump = none) ∧
-  ∃ h r, hourly w = some h ∧ rate w = some r ∧ 0 < h.den ∧ r * h.den ≤ h.num
+  w.wage ≠ some (.parts []) ∧
+  ∃ g e r, w.wage = some g ∧ EraIs w e ∧ RateIs w r ∧ 0 < (hourly e g).den ∧ r * (hourly e g).den ≤ (hourly e g).num
 
 /-- 사용자는 최저임금액과의 차액을 지급할 의무가 있다: 제6조 제1항·제3항. 근로자이고 미달하면 선다.
 제3조·제7조의 적용 제외와 제6조 제6항(근로하지 않은 시간)은 판결문이 말하지 않으면 전제할 수 없어 요건에 넣지 않았다.
@@ -449,10 +452,8 @@ def World.base : World where
   taxi := none
   region := none
   item := none
-  counted := none
-  lump := none
+  wage := none
   statedRate := none
-  probation := none
   fixedQuota := none
   shortened := none
   noRealChange := none
@@ -472,13 +473,15 @@ def World.base : World where
 
 /-! ## 규칙에 관한 일반 정리 -/
 
-/-- 미달과 충족은 함께 서지 않는다. -/
-theorem not_below_and_meets (w : World) : ¬ (BelowMin w ∧ MeetsMin w) := by
-  rintro ⟨hb, hn, h, r, hh, hr, _, hle⟩
-  rcases hb with hb | ⟨h', r', hh', hr', _, hlt⟩
+/-- 시기와 금액이 하나로 정해지면 미달과 충족은 함께 서지 않는다. -/
+theorem not_below_and_meets (w : World)
+    (he : ∀ e e', EraIs w e → EraIs w e' → e = e') (hr : ∀ r r', RateIs w r → RateIs w r' → r = r') :
+    ¬ (BelowMin w ∧ MeetsMin w) := by
+  rintro ⟨hb, hn, g, e, r, hg, h1, h2, _, hle⟩
+  rcases hb with hb | ⟨g', e', r', hg', h1', h2', _, hlt⟩
   · exact hn hb
-  · rw [hh] at hh'; rw [hr] at hr'
-    cases hh'; cases hr'
+  · rw [hg] at hg'; cases hg'
+    cases he _ _ h1 h1'; cases hr _ _ h2 h2'
     exact absurd hlt (Nat.not_lt.mpr hle)
 
 /-- 특례조항이 적용되는 것과 적용되지 않는 것은 함께 서지 않는다(기간의 첫날이 마지막 날보다 늦지 않을 때). -/
@@ -497,7 +500,7 @@ theorem base_silent :
     ¬ OwesGap World.base ∧ ¬ HourPayable World.base ∧ ¬ HourNotPayable World.base ∧ ¬ HoursConfirmed World.base ∧
     ¬ HoursWrong World.base ∧ ¬ WaiverVoid World.base ∧ ¬ DeemedEnded World.base ∧ ¬ Offense World.base := by
   simp [BelowMin, MeetsMin, ItemCounts, ItemExcluded, ItemTreated, OwesGap, HourPayable, HourNotPayable,
-    HoursConfirmed, HoursWrong, WaiverVoid, DeemedEnded, Offense, ClauseVoid, hourly, era, World.base]
+    HoursConfirmed, HoursWrong, WaiverVoid, DeemedEnded, Offense, ClauseVoid, World.base]
 
 /-! ## 경계와 반례의 시험 -/
 
@@ -513,7 +516,7 @@ example : ItemExcluded (cityTaxi 20100701 20101231 .output) :=
 
 /-- 시행일 전날까지는 산입한다. -/
 example : ItemCounts (cityTaxi 20100101 20100630 .output) :=
-  ⟨_, rfl, Or.inr ⟨Or.inr ⟨_, _, rfl, rfl, by decide⟩, _, rfl, rfl⟩⟩
+  ⟨_, rfl, Or.inr ⟨Or.inr ⟨_, _, rfl, rfl, by decide⟩, .old, Or.inl ⟨_, rfl, by decide⟩, rfl⟩⟩
 
 /-- 시행일을 하루라도 걸치면 어느 쪽도 서지 않는다. -/
 example : ¬ TaxiRule (cityTaxi 20100630 20101231 .output) ∧ ¬ NoTaxiRule (cityTaxi 20100630 20101231 .output) := by
@@ -527,33 +530,38 @@ example : ¬ TaxiRule (cityTaxi 20100630 20101231 .output) ∧ ¬ NoTaxiRule (ci
 /-- 택시가 아닌 근로자의 생산고 임금은 특례조항과 관계없이 산입한다. -/
 example : ItemCounts { World.base with taxi := some false, statedEra := some .old,
                                        item := some ⟨.output, some true, none⟩ } :=
-  ⟨_, rfl, Or.inr ⟨Or.inl rfl, _, rfl, rfl⟩⟩
+  ⟨_, rfl, Or.inr ⟨Or.inl rfl, .old, Or.inr rfl, rfl⟩⟩
 
 private def monthly (d amount : Nat) : World :=
   { World.base with workFrom := some d, workTo := some d,
-                    counted := some [⟨.month, amount, 174 * 60, 35 * 60⟩] }
+                    wage := some (.parts [⟨.month, amount, 174 * 60, 35 * 60⟩]) }
 
 /-- 같은 월급(174시간 × 7,530원)이 2018. 12. 31.에는 충족이고(주휴시간을 더하지 않는다), -/
 example : MeetsMin (monthly 20181231 (174 * 7530)) :=
-  ⟨by simp [monthly], _, _, rfl, rfl, by decide, by decide⟩
+  ⟨by simp [monthly], _, .old, _, rfl, Or.inl ⟨_, rfl, by decide⟩,
+    Or.inl ⟨_, _, rfl, rfl, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
 
 /-- 1원이 모자라면 미달이다. -/
 example : BelowMin (monthly 20181231 (174 * 7530 - 1)) :=
-  Or.inr ⟨_, _, rfl, rfl, by decide, by decide⟩
+  Or.inr ⟨_, .old, _, rfl, Or.inl ⟨_, rfl, by decide⟩,
+    Or.inl ⟨_, _, rfl, rfl, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
 
 /-- 2019. 1. 1.에는 209시간 × 8,350원이 경계다. -/
 example : MeetsMin (monthly 20190101 (209 * 8350)) :=
-  ⟨by simp [monthly], _, _, rfl, rfl, by decide, by decide⟩
+  ⟨by simp [monthly], _, .new, _, rfl, Or.inl ⟨_, rfl, by decide⟩,
+    Or.inl ⟨_, _, rfl, rfl, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
 example : BelowMin (monthly 20190101 (209 * 8350 - 1)) :=
-  Or.inr ⟨_, _, rfl, rfl, by decide, by decide⟩
+  Or.inr ⟨_, .new, _, rfl, Or.inl ⟨_, rfl, by decide⟩,
+    Or.inl ⟨_, _, rfl, rfl, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
 
 /-- 2018년 방식(174시간)으로 8,350원을 채운 월급은 2019. 1. 1.에는 미달이다. -/
 example : BelowMin (monthly 20190101 (174 * 8350)) :=
-  Or.inr ⟨_, _, rfl, rfl, by decide, by decide⟩
+  Or.inr ⟨_, .new, _, rfl, Or.inl ⟨_, rfl, by decide⟩,
+    Or.inl ⟨_, _, rfl, rfl, by decide, by decide, rfl, rfl⟩, by decide, by decide⟩
 
 /-- 금액의 경계: 2017. 12. 31.과 2018. 1. 1. -/
 example : minRate 20171231 = some 6470 ∧ minRate 20180101 = some 7530 := by decide
-example : minRate 20050831 = none ∧ minRate 20050901 = some 3100 ∧ minRate 20061231 = some 3100 := by decide
+example : minRate 19990831 = none ∧ minRate 20040831 = some 2510 ∧ minRate 20050831 = some 2840 ∧ minRate 20050901 = some 3100 ∧ minRate 20061231 = some 3100 := by decide
 
 /-- 산입하지 않는 비율의 경계: 2018년에는 규정이 없고, 2024년부터 0이다. -/
 example : excludedPercent 2018 = none ∧ excludedPercent 2019 = some (25, 7) ∧
@@ -561,6 +569,15 @@ example : excludedPercent 2018 = none ∧ excludedPercent 2019 = some (25, 7) �
 
 /-- 2019년 식대 10만 원: 월 환산액 1,745,150원의 7%를 넘지 않아 산입액이 0이고, 13만 원이면 7,840원이다. -/
 example : countedPart 7 8350 (209 * 60) 100000 = 0 ∧ countedPart 7 8350 (209 * 60) 130000 = 7840 := by decide
+
+/-- 2020다300299의 계산식: 월 290만 원, 174·35·237.5시간이면 시간급 7,801원이고 2018년 7,530원에 미달하지 않는다. -/
+example : let h := hourlyLump .old ⟨2900000, 174 * 60, 35 * 60, 14250⟩
+    h.num / h.den = 7801 ∧ 7530 * h.den ≤ h.num := by decide
+
+/-- 비교대상 임금이 전혀 없으면 금액·시기를 몰라도 미달하고, 임금을 모르면(`none`) 미달도 충족도 서지 않는다. -/
+example : BelowMin { World.base with wage := some (.parts []) } := Or.inl rfl
+example : ¬ BelowMin { World.base with statedRate := some 7530, statedEra := some .old } := by
+  simp [BelowMin, World.base]
 
 /-- 종전 시간이 16시간이어도 8시간으로 제한되고, 7시간 20분이면 그대로다. 종전 정함이 없으면 값이 없다. -/
 example : fallbackDayMin { World.base with priorDayMin := some 960 } = some 480 ∧
