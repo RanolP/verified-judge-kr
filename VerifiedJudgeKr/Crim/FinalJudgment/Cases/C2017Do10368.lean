@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 다툰 공소기각 사유(제327조·제328조·제329조)가 있다(공소기각)
 [s9] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (no_facts): 이중기소(제327조)는 두 공소가 같은 법원에 제기된 때의 사유인데, 즉결심판이 청구된 법원과 검사가 약식명령을 청구한 법원이 같다는 구절이 판결문에 없다. 원심은 "절차는 법률의 규정에 위반하여 무효인 때에 해당하거나 공소가 제기된 사건에 대하여 다시 공소가 제기되었을 때에 해당한다"고만 했고(s8), 이 결론에서 같은 법원이라는 사실을 거꾸로 끌어내면 순환이다. 앞의 사유(정식재판이 청구된 즉결심판 사건의 기록을 송부하지 않고 따로 기소한 절차의 무효)는 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "즉결심판이 청구된 위반 내용과 동일성 있는 범죄사실에 대하여" -/
   a1 : w.relation = some .sameFact
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
-  exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], Or.inl ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

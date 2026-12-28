@@ -150,7 +150,7 @@
     "separate_indictment"
    ],
    "status": "proved",
-   "proof": "intro h\nexact h.2.1 hf.f1",
+   "proof": "intro h\nexact h.2.2.1 hf.f1",
    "model": "sameIndictment := some true",
    "note": "원심의 공소기각은 위법하나 판결 결과에 영향이 없다며 상고는 기각했다. 결론은 이중기소가 아니라는 판단을 적었다.",
    "assessments": [],

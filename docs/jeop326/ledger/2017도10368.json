@@ -107,15 +107,15 @@
      "note": "상고이유는 사건기록 송부와 하자의 치유에 관한 것이고(s9) 동일성은 다투지 않았다."
     }
    ],
-   "goal": "Dismiss327 w",
    "doctrines_used": [
     "separate_indictment"
    ],
-   "status": "proved",
-   "proof": "exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], Or.inl ha.a1⟩",
+   "status": "unproved",
    "model": "earlierPending := some true\nsameIndictment := some false\nrelation := some .sameFact\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "note": "원심은 제327조 제2호(절차 무효) \"또는\" 제3호(이중기소)라고 했다. 제3호 쪽으로 증명했다. 정식재판이 청구된 즉결심판 사건이 계속 중인 공소라는 것은 s7의 법리(즉결심판청구는 공소제기와 같은 소송행위다)에 기댄다.",
-   "same_case_doctrine": []
+   "note": "원심은 제327조 제2호(절차 무효) \"또는\" 제3호(이중기소)라고 했다. 정식재판이 청구된 즉결심판 사건이 계속 중인 공소라는 것은 s7의 법리(즉결심판청구는 공소제기와 같은 소송행위다)에 기댄다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이중기소(제327조)는 두 공소가 같은 법원에 제기된 때의 사유인데, 즉결심판이 청구된 법원과 검사가 약식명령을 청구한 법원이 같다는 구절이 판결문에 없다. 원심은 \"절차는 법률의 규정에 위반하여 무효인 때에 해당하거나 공소가 제기된 사건에 대하여 다시 공소가 제기되었을 때에 해당한다\"고만 했고(s8), 이 결론에서 같은 법원이라는 사실을 거꾸로 끌어내면 순환이다. 앞의 사유(정식재판이 청구된 즉결심판 사건의 기록을 송부하지 않고 따로 기소한 절차의 무효)는 규칙에 없다."
   }
  ]
 }

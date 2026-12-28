@@ -232,6 +232,8 @@ structure World where
   -- 이중기소
   /-- 이 공소제기 때 먼저 제기된 공소(정식재판이 청구된 즉결심판 사건 포함)가 계속 중이었는지. -/
   earlierPending : Option Bool
+  /-- 두 공소가 같은 법원에 제기되었는지. 제12조·제13조가 말하는 여러 개의 법원에 나뉘어 있으면 `some false`다. -/
+  sameCourt : Option Bool
   /-- 두 공소사실이 하나의 공소장에 적힌 것인지. -/
   sameIndictment : Option Bool
   /-- 나중 공소장이 먼저 기소된 사실까지 합쳐 전부를 포괄일죄로 심판해 달라는 것이거나, 먼저 기소한
@@ -414,13 +416,15 @@ def Unfiled (w : World) : Prop := w.indictmentFiled = some false
 def Entrapment (w : World) : Prop :=
   w.inducerIsAgent = some true ∧ w.inducedIntent
 
-/-- 공소가 제기된 사건에 다시 공소가 제기되었다.
+/-- 공소가 제기된 사건에 같은 법원에 다시 공소가 제기되었다.
 * [법리] 별개의 공소장으로 다시 기소한 경우만 말한다(82도1199).
 * [법리] 먼저 기소된 사실까지 합쳐 전부를 포괄일죄로 심판해 달라는 추가기소는 공소장변경과 같이 보아
   실체판단을 한다(96도1698, 93도2178, 상상적 경합은 2012도2087). 그런 취지가 아니라고 인정된 때에만 사유로 본다.
-* 법원이 다르면 제12조·제13조, 제328조 제1항 제3호의 공소기각결정이다. 여기서는 나누지 않는다. -/
+* 같은 사건이 여러 개의 법원에 계속되면 제12조·제13조에 따라 심판할 법원이 정해지고, 재판할 수 없게 된 법원은
+  제328조 제1항 제3호의 공소기각결정을 한다. 그래서 같은 법원이라는 사실(`sameCourt = some true`)이 있어야 이 사유로 본다.
+  모르면 결론이 나오지 않는다. 제328조 제1항 제3호는 `Dismiss328`에 넣지 않았다. -/
 def DoubleCharge (w : World) : Prop :=
-  w.earlierPending = some true ∧ w.sameIndictment ≠ some true ∧
+  w.earlierPending = some true ∧ w.sameCourt = some true ∧ w.sameIndictment ≠ some true ∧
   (w.relation = some .sameFact ∨
     (w.laterCoversAll = some false ∧
       (w.relation = some .oneAct ∨
@@ -546,6 +550,7 @@ def World.base : World where
   signatureCured := none
   inducerIsAgent := none
   earlierPending := none
+  sameCourt := none
   sameIndictment := none
   laterCoversAll := none
   withdrawalFinal := none
@@ -636,7 +641,7 @@ example : ¬ (∀ u, FinalBar { World.base with
   exact ⟨False, id⟩
 /-- 상상적 경합의 추가기소가 어떤 취지인지 모르면 이중기소가 아니다. 취소되어 송치된 보호처분 사건의 기소는 막히지 않는다. -/
 example : ¬ DoubleCharge { World.base with
-    earlierPending := some true, sameIndictment := some false, relation := some .oneAct,
+    earlierPending := some true, sameCourt := some true, sameIndictment := some false, relation := some .oneAct,
     coherent := by simp [AfterCutoffOf, World.base] } := by
   simp [DoubleCharge, World.base]
 example : ¬ ProtectionBar { World.base with
@@ -646,6 +651,24 @@ example : ¬ ProtectionBar { World.base with
 /-- 납부기간이 지나 즉결심판 청구를 거쳐 공판에 온 사건은 막히지 않는다. -/
 example : ¬ NoticeBar { notice false with prosecutorIndicted := some false } := by
   simp [NoticeBar]
+/-- 고치기 전의 `DoubleCharge`. 법원이 같은지 묻지 않아 아래 반례에서 잘못된 결론이 섰다. -/
+private def oldDoubleCharge (w : World) : Prop :=
+  w.earlierPending = some true ∧ w.sameIndictment ≠ some true ∧
+  (w.relation = some .sameFact ∨
+    (w.laterCoversAll = some false ∧
+      (w.relation = some .oneAct ∨
+        ((w.relation = some .continuing ∨ w.relation = some .habitual) ∧ BeforeCutoff w))))
+/-- 같은 사실로 별개의 공소장이 둘 있다. `c`는 두 공소가 같은 법원에 제기되었는지다. -/
+private def twice (c : Option Bool) : World :=
+  { World.base with
+    earlierPending := some true, sameCourt := c, sameIndictment := some false, relation := some .sameFact,
+    coherent := by simp [AfterCutoffOf, World.base] }
+/-- 반례: 두 공소가 서로 다른 법원에 제기되었다. 고치기 전에는 제327조의 이중기소가 섰다. 이제 서지 않는다. -/
+example : oldDoubleCharge (twice (some false)) ∧ ¬ DoubleCharge (twice (some false)) := by
+  simp [oldDoubleCharge, DoubleCharge, twice]
+/-- 같은 법원이면 그대로 선다. 같은 법원인지 모르면 서지 않는다. -/
+example : DoubleCharge (twice (some true)) ∧ ¬ DoubleCharge (twice none) := by
+  simp [DoubleCharge, twice]
 /-- 고치기 전의 `Dismiss328`. 재심을 가르지 않아 아래 반례에서 잘못된 결론이 섰다. -/
 private def oldDismiss328 (w : World) : Prop :=
   w.withdrawnNow = some true ∨ w.defendantDied = some true ∨ CorpGone w ∨ w.noCrimeOnFace
