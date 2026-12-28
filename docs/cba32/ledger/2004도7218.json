@@ -545,7 +545,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 부분파업 통지 뒤에도 직장폐쇄를 유지한 것이 정당한지(w.defensive)가 검사의 상고이유로 다툰 점이다. 법원은 경영위기, 노조의 요구사항, 재파업 개연성, 파업종료확인서 거부 등을 종합해 평가했고, 이 사정에서 w.defensive를 끌어내는 규칙은 없다. 쟁의행위 뒤의 직장폐쇄라는 점(StrikeFirst)과, 상당성이 있다고 할 때의 임금 면책만 증명했다.",
+   "unproved_reason": "순환: 부분파업 통지 뒤에도 직장폐쇄를 유지한 것이 정당한지(w.defensive)가 검사의 상고이유로 다툰 점이다. 법원은 경영위기, 노조의 요구사항, 재파업 개연성, 파업종료확인서 거부 등을 종합해 평가했고, 이 사정에서 w.defensive를 끌어내는 규칙은 없다. 쟁의행위 뒤의 직장폐쇄라는 점(StrikeFirst)만 부분 증명했다.",
    "partial": {
     "goal": "StrikeFirst w",
     "proof": "exact Or.inl hf.f2"

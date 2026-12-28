@@ -270,7 +270,8 @@
    "goal": "FormDefect w",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f4))",
    "model": "concludedOn := some 19901231\nunionSign := some .nameSeal\nunionSigner := some .representative\nemployerSign := some .missing",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "missing은 협약 당사자인 학교법인 명의의 서명·날인이 없다는 뜻이다. 총장의 기명날인은 있었다(s27)."
   }
  ]
 }

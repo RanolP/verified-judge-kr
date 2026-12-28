@@ -207,7 +207,6 @@
   "TalksKept",
   "RepStatus",
   "NoRepStatus",
-  "OfficeDenied",
   "FairBreach",
   "FairKept",
   "RatificationOnly",
@@ -368,12 +367,6 @@
   },
   "fair_burden": {
    "text": "차별에 합리적 이유가 있다는 점의 증명책임은 사용자·교섭대표노동조합에 있고, 공정대표의무는 협약의 이행과정에도 미친다",
-   "sources": [
-    "2017다218642"
-   ]
-  },
-  "office_equal": {
-   "text": "교섭대표노동조합에만 사무실을 주는 것은 물리적 한계·비용 부담·일시적 이용 기회로 정당화되지 않는다",
    "sources": [
     "2017다218642"
    ]

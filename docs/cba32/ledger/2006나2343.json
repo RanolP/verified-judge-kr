@@ -280,7 +280,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(¬ defensive)가 당사자가 다툰 점 자체다. 교섭 태도, 쟁의행위의 태양, 수신액 변동 등 사실에서 상당성 결여를 끌어내는 규칙은 없다. 법원은 복귀 의사 뒤의 변질이 아니라 개시부터 정당성이 없다고 보았고, 쟁의행위 개시 뒤의 직장폐쇄여서 Preemptive로도 가지 못한다.",
+   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(defensive = some false)가 당사자가 다툰 점 자체다. 교섭 태도, 쟁의행위의 태양, 수신액 변동 등 사실에서 상당성 결여를 끌어내는 규칙은 없다. 법원은 복귀 의사 뒤의 변질이 아니라 개시부터 정당성이 없다고 보았고, 쟁의행위 개시 뒤의 직장폐쇄여서 Preemptive로도 가지 못한다.",
    "model": "lockoutOn := some 20041220\nlockoutWage := some true\nreturnDeclared := some true\nlockoutKept := some true",
    "note": "쟁의행위는 \"그 무렵부터\" 돌입했다고만 되어 있어 actionStart를 옮기지 않았다.",
    "same_case_doctrine": []

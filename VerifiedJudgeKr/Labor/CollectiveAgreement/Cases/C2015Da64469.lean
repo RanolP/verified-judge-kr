@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 직장폐쇄가 정당하지 않다
 [s13] 원문: "이와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (other): 순환: 영동공장 직장폐쇄가 방어수단으로 상당한지(¬ defensive)가 상고이유로 다툰 점 자체다. 영동공장에 쟁의행위를 하는 조합원이 없었고 결품 우려가 크지 않았다는 사정에서 상당성 결여를 끌어내는 규칙은 없고, 쟁의행위 개시 전의 직장폐쇄라는 인정도 없어 Preemptive로도 갈 수 없다.
+**미증명** (other): 순환: 영동공장 직장폐쇄가 방어수단으로 상당한지(defensive = some false)가 상고이유로 다툰 점 자체다. 영동공장에 쟁의행위를 하는 조합원이 없었고 결품 우려가 크지 않았다는 사정에서 상당성 결여를 끌어내는 규칙은 없고, 쟁의행위 개시 전의 직장폐쇄라는 인정도 없어 Preemptive로도 갈 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -50,13 +50,11 @@ namespace I2
 법원의 결론: 직장폐쇄가 정당하지 않다
 [s22] 원문: "이와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (other): 순환: 복귀 의사의 진정성(genuineReturn)과 2011. 7. 12. 이후의 유지가 공격적 직장폐쇄(aggressive)인지가 상고이유로 다툰 점 자체다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.
+**미증명** (other): 순환: 복귀 의사의 진정성(genuineReturn)과 2011. 7. 12. 이후의 유지가 방어수단으로서 상당성을 잃은 공격적 직장폐쇄인지(defensive = some false)가 상고이유로 다툰 점 자체다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "원고들 노조가 쟁의행위를 중단하고 업무 복귀를 결정하기에 이른 상황" -/
-  f1 : w.strikeStopped = some true
   /-- [s20] 원문: "원고들 노조가 2011. 7. 12.자로 표시한 2차 업무 복귀 의사표시" -/
   f2 : w.returnDeclared = some true
   /-- [s20] 원문: "피고 회사가 이 무렵에도 계속하여 아산공장에 대한 직장폐쇄를 유지한 것" -/
@@ -65,21 +63,20 @@ structure Findings (w : World) : Prop where
   f4 : w.lockoutWage = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.strikeStopped = some true ∧ w.returnDeclared = some true ∧ w.lockoutKept = some true := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.returnDeclared = some true ∧ w.lockoutKept = some true := by
+  exact ⟨hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    strikeStopped := some true
     returnDeclared := some true
     lockoutKept := some true
     lockoutWage := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

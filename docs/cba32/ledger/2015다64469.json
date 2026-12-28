@@ -171,7 +171,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 영동공장 직장폐쇄가 방어수단으로 상당한지(¬ defensive)가 상고이유로 다툰 점 자체다. 영동공장에 쟁의행위를 하는 조합원이 없었고 결품 우려가 크지 않았다는 사정에서 상당성 결여를 끌어내는 규칙은 없고, 쟁의행위 개시 전의 직장폐쇄라는 인정도 없어 Preemptive로도 갈 수 없다.",
+   "unproved_reason": "순환: 영동공장 직장폐쇄가 방어수단으로 상당한지(defensive = some false)가 상고이유로 다툰 점 자체다. 영동공장에 쟁의행위를 하는 조합원이 없었고 결품 우려가 크지 않았다는 사정에서 상당성 결여를 끌어내는 규칙은 없고, 쟁의행위 개시 전의 직장폐쇄라는 인정도 없어 Preemptive로도 갈 수 없다.",
    "model": "lockoutWage := some true",
    "note": "영동공장 직장폐쇄에 관한 쟁점이다. 이 판결은 영동공장의 직장폐쇄일을 직접 적지 않는다.",
    "same_case_doctrine": []
@@ -187,13 +187,6 @@
     "quote": "이와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
    },
    "findings": [
-    {
-     "name": "f1",
-     "src": "s20",
-     "quote": "원고들 노조가 쟁의행위를 중단하고 업무 복귀를 결정하기에 이른 상황",
-     "prop": "w.strikeStopped = some true",
-     "note": "원심이 상황을 판단하며 한 말이고 대법원이 수긍했다."
-    },
     {
      "name": "f2",
      "src": "s20",
@@ -221,11 +214,11 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 복귀 의사의 진정성(genuineReturn)과 2011. 7. 12. 이후의 유지가 공격적 직장폐쇄(aggressive)인지가 상고이유로 다툰 점 자체다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.",
-   "model": "strikeStopped := some true\nreturnDeclared := some true\nlockoutKept := some true\nlockoutWage := some true",
+   "unproved_reason": "순환: 복귀 의사의 진정성(genuineReturn)과 2011. 7. 12. 이후의 유지가 방어수단으로서 상당성을 잃은 공격적 직장폐쇄인지(defensive = some false)가 상고이유로 다툰 점 자체다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.",
+   "model": "returnDeclared := some true\nlockoutKept := some true\nlockoutWage := some true",
    "partial": {
-    "goal": "w.strikeStopped = some true ∧ w.returnDeclared = some true ∧ w.lockoutKept = some true",
-    "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
+    "goal": "w.returnDeclared = some true ∧ w.lockoutKept = some true",
+    "proof": "exact ⟨hf.f2, hf.f3⟩"
    },
    "note": "아산공장 직장폐쇄의 유지에 관한 쟁점이다.",
    "same_case_doctrine": []

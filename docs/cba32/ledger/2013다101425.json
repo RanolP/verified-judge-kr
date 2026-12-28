@@ -270,7 +270,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 2010. 9. 28. 이후 유지의 상당성(¬ defensive)과 복귀 의사의 진정성(genuineReturn)이 쌍방 상고이유로 다툰 점 자체다. 판결문은 상당성이 없어 위법하다고 할 뿐 이 사건에 관해 공격적 직장폐쇄라고 명시하지도 않는다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.",
+   "unproved_reason": "순환: 2010. 9. 28. 이후 유지의 상당성(defensive = some false)과 복귀 의사의 진정성(genuineReturn)이 쌍방 상고이유로 다툰 점 자체다. 판결문은 상당성이 없어 위법하다고 할 뿐 이 사건에 관해 공격적 직장폐쇄라고 명시하지도 않는다. 변질(Turned)의 사실 요건인 쟁의행위 중단, 복귀 의사 표시, 직장폐쇄 계속만 증명했다.",
    "model": "strikeStopped := some true\nreturnDeclared := some true\nlockoutKept := some true\nlockoutWage := some true",
    "partial": {
     "goal": "w.strikeStopped = some true ∧ w.returnDeclared = some true ∧ w.lockoutKept = some true",

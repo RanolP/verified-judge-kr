@@ -25,10 +25,8 @@ namespace I1
 **미증명** (rule_gap): 다툰 점은 2008년에 한 조정신청과 찬반투표로 2009. 9.의 파업까지 할 수 있는지, 다시 거쳐야 하는지이다. 법원은 종전 근로조건에 관한 주장의 불일치가 해소되지 않아 다시 거칠 필요가 없다고 했다. 규칙은 종전 절차의 효력이 이어지는 범위를 다루지 않으므로, 2008년 절차로 VoteOk나 MediationDone을 세우면 다툰 점을 건너뛴다. 그래서 2008년에 조정이 종료된 사실(s50)도 이 파업의 mediationClosed로 옮기지 않았다. 일부 직종만의 파업이라 쟁의단위를 정하는 어휘도 없다. 2008년 투표의 찬성이 조합원 과반수였다는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s98] 원문: "2009. 9. 8.과 16.자 파업의 동기" -/
-  f1 : w.strikeOn = some 20090908
   /-- [s99] 원문: "2008. 10. 17. 노동위원회 조정신청을 하였으나 조정이 이루어지지 않았다" -/
   f2 : w.mediationOn = some 20081017
   /-- [s100] 원문: "2008. 10. 29.부터 2008. 10. 31.까지 쟁의행위 찬반투표를 거쳐" -/
@@ -47,14 +45,13 @@ theorem partial_holding (w : World) (hf : Findings w) : MajorityYes w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    strikeOn := some 20090908
     mediationOn := some 20081017
     voteHeld := some true
     members := some 25170
     yes := some 15268 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

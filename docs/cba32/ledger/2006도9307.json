@@ -325,7 +325,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(w.defensive)가 검사의 상고이유로 다툰 점이고, 법원은 제반 사정을 종합해 정당성이 없다고 평가했다. 이 평가를 전제로 받으면 결론을 받는 것과 같다. 쟁의행위의 목적·수단, 매출액 감소 정도, 회사의 교섭태도는 판결문에 내용 없이 항목만 나온다. 정당성이 없다고 할 때 퇴거불응이 죄가 되지 않는다는 효과만 조건부로 증명했다.",
+   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(w.defensive)가 검사의 상고이유로 다툰 점이고, 법원은 제반 사정을 종합해 정당성이 없다고 평가했다. 이 평가를 전제로 받으면 결론을 받는 것과 같다. 쟁의행위의 목적·수단, 매출액 감소 정도, 회사의 교섭태도는 판결문에 내용 없이 항목만 나온다. 평소 출입이 통제되지 않은 로비를 점거하던 중 퇴거 요구에 응하지 않았다는 사실만 옮겼다.",
    "model": "entryLawful := some true\nevictionAsked := some true\nstayed := some true\nplace := some .workplace",
    "same_case_doctrine": [
     "may_stay"

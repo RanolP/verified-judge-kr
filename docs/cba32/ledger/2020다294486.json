@@ -393,6 +393,13 @@
      "src": "s15",
      "quote": "단체협약에 의하면, 2급 이상인 근로자는 노동조합에 가입할 수 없다",
      "prop": "w.eligible = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "원고 2 내지 원고 24, 원고 112, 원고 113은 인사노무직 또는 2급 이상(이하 ‘2급 이상’이라 한다)의 근로자",
+     "prop": "w.eligible = some false",
+     "note": "f1의 조항이 이 원고들에게 걸린다는 뜻이다."
     }
    ],
    "assessments": [],

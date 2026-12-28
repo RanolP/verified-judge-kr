@@ -9,8 +9,8 @@
 3. 전제(`findings`)는 법원이 인정한 사실 구절만. 구절이 말하지 않은 것은 적지 않는다. `= none`은 쓰지 않는다. 날짜·수는 구절 그대로.
    "단체협약은 유효하게 존속 중이었다", "동종의 근로자이다", "직장폐쇄는 정당하다"처럼 결론을 말하는 구절을 원자 사실로 옮기지 않는다.
    `termExpired`, `halfFound`, `majorityFound`, `mediationClosed`, `lapseUndisputed`, `lockoutAfterStrike`, `eligible`은 법원이 사실로 인정했고 그 점이 다툰 쟁점이 아닐 때만 쓴다.
-4. **순환 금지**: 평가적 술어(`defensive`, `aggressive`, `genuineReturn`, `justified`, `undueHarm`, `unavoidable`, `occupationRisk`)가 바로 그 쟁점에서 다툰 점이면
-   전제로 받지 말고 `unproved`(`other`)로 두고 이유를 "순환: …"으로 시작해 적는다. 이때 옮길 수 있는 `findings`는 옮기고, 되는 부분은 `partial`로 증명한다.
+4. **순환 금지**: 평가적 술어(`defensive`, `genuineReturn`, `justified`, `undueHarm`, `unavoidable`, `occupationRisk`)가 바로 그 쟁점에서 다툰 점이면
+   (`some true`/`some false`) 전제로 받지 말고 `unproved`(`other`)로 두고 이유를 "순환: …"으로 시작해 적는다. 이때 옮길 수 있는 `findings`는 옮기고, 되는 부분은 `partial`로 증명한다.
    그 평가가 다툼 없이 전제되었고 다툰 점은 그 효과(임금, 퇴거불응 등)이면 `assessments`로 받을 수 있다.
 5. 규칙을 적용하면 법원과 반대가 되면 `rule_conflict`로 두고 그대로 적는다. 규칙에 맞추려고 사실을 고치지 않는다.
 6. 파기환송에서 대법원이 결론을 낸 부분은 그 결론을 쓴다. 원심이 틀렸다고만 하고 결론을 미룬 것은 `undetermined`.

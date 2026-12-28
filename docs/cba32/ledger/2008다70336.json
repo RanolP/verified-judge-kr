@@ -212,10 +212,6 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "실효에 관한 s17은 '해지통보 및 소정 기간의 경과로 실효되었다고 하더라도'라는 양보 표현이고 실효를 인정한 사실 문장이 따로 없다. 또 '신 단체협약이 체결되기까지는'이라고만 하여 그때까지 새 취업규칙이나 개별 근로자의 동의가 없었다고 인정한 구절이 없다(after = unchanged 없음). 조항이 개별적인 노동조건이라는 부분만 법원의 판단을 받아 증명했다.",
    "model": "clause := some .otherIndividual",
-   "partial": {
-    "goal": "∃ c, w.clause = some c ∧ Individual c",
-    "proof": "exact ⟨_, ha.a1, by simp [Individual]⟩"
-   },
    "note": "징계재심에 의한 하자 치유와 면책합의는 이 영역 밖이라 쟁점으로 만들지 않았다.",
    "same_case_doctrine": []
   }

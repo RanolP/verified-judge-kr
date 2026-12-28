@@ -130,13 +130,6 @@
      "prop": "w.agreedEnd = some 19940705"
     },
     {
-     "name": "f2",
-     "src": "s11",
-     "quote": "노조대표의 전임규정은 새로운 단체협약 체결시까지 효력을 지속시키기로 약정한 규범적 부분도 아니어서",
-     "prop": "w.ext = some .noClause",
-     "note": "문제 된 전임규정에 관하여 연장 약정이 없다는 뜻으로 읽었다. 규범적 부분에 관한 연장 약정이 따로 있었을 수는 있다."
-    },
-    {
      "name": "f3",
      "src": "s10",
      "quote": "참가인은 1995. 1. 18. 원고에게 정식으로 원직 복귀명령을 하자",
@@ -150,17 +143,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "collective_clause_ends"
-   ],
-   "model": "agreedEnd := some 19940705\next := some .noClause\natDate := some 19950118\nclause := some .unionOfficer",
-   "goal": "NotPersists w",
+   "doctrines_used": [],
+   "model": "agreedEnd := some 19940705\natDate := some 19950118\nclause := some .unionOfficer",
    "note": "원심의 판단이고 s12가 수긍했다. 구두 복귀 요구(1994. 10. 중순경)는 날이 특정되지 않아 정식 복귀명령일로 묻는다.",
-   "status": "proved",
-   "proof": "exact Or.inl ⟨Or.inl ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)⟩⟩, hf.f4⟩",
-   "same_case_doctrine": [
-    "collective_clause_ends"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: s11은 전임규정이 새 협약 체결 때까지 효력을 지속시키기로 약정한 규범적 부분이 아니라고 한다. 연장 약정이 없었다는 사실이 아니라 전임규정이 그 약정의 대상이 아니라는 평가이고, 만료 뒤의 효력은 상고이유로 다툰 점이다(s13). 별도 약정이 없다는 전제(ext = noClause)로 받지 않아 Lapsed가 서지 않는다.",
+   "partial": {
+    "goal": "TermOver w 19950118 ∧ w.clause = some .unionOfficer",
+    "proof": "exact ⟨Or.inl ⟨_, hf.f1, by decide⟩, hf.f4⟩"
+   }
   }
  ]
 }

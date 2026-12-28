@@ -423,7 +423,7 @@
      "name": "f2",
      "src": "s33",
      "quote": "본 협약의 유효기간이 만료되었어도 갱신 체결을 위한 교섭이 진행 중일 때에는 본 협약의 효력은 새로운 협약이 체결될 때까지 지속된다",
-     "prop": "w.ext = some .openEnded"
+     "prop": "w.ext = some .whileTalks"
     },
     {
      "name": "f3",
@@ -450,10 +450,10 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 단체협약이 실효되어도 사무실 사용관계(사용대차 또는 그와 비슷한 무명계약)는 그 사유만으로 끝나지 않고 제공의무가 남는다고 보았다(s29, s49-s51). 조항의 효력이 아니라 그에 따라 생긴 사용관계가 남는다는 것이어서, 이를 가르는 어휘와 규칙이 없다. 2022. 11. 21. 단체협약이 이미 실효되어 있었고 편의제공 조항이라는 부분은 증명했다.",
-   "model": "agreedEnd := some 20170630\next := some .openEnded\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility",
+   "model": "agreedEnd := some 20170630\next := some .whileTalks\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility",
    "partial": {
     "goal": "Lapsed w ∧ w.clause = some .unionFacility",
-    "proof": "exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) hf.f2 hf.f3 (by decide) (by decide), hf.f5⟩"
+    "proof": "exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide), hf.f5⟩"
    },
    "note": "단체협약의 실효는 다툼 없는 사실로 인정되어(s35, s39) 따로 쟁점을 만들지 않았다. 부당노동행위 해당 여부는 이 영역 밖이다. persists는 '사무실 사용관계가 남는다'는 뜻으로 골랐다.",
    "same_case_doctrine": []

@@ -130,7 +130,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(¬ defensive)가 상고이유로 다툰 점 자체다. 준법투쟁 3일 만의 단행, 수입 감소의 정도 등 사실에서 상당성 결여를 끌어내는 규칙은 없다. 쟁의행위 개시 뒤의 직장폐쇄여서 Preemptive로도 가지 못하고, 복귀 의사 뒤의 변질(Turned)은 이 판결의 이유가 아니다.",
+   "unproved_reason": "순환: 직장폐쇄가 방어수단으로 상당한지(defensive = some false)가 상고이유로 다툰 점 자체다. 준법투쟁 3일 만의 단행, 수입 감소의 정도 등 사실에서 상당성 결여를 끌어내는 규칙은 없다. 쟁의행위 개시 뒤의 직장폐쇄여서 Preemptive로도 가지 못하고, 복귀 의사 뒤의 변질(Turned)은 이 판결의 이유가 아니다.",
    "model": "actionStart := some 19950817\nlockoutOn := some 19950820\nlockoutWage := some true",
    "note": "쟁의행위 개시 뒤라는 순서(StrikeFirst)는 사실에서 나오지만 정당성을 부정하는 결론의 부분이 아니므로 partial로 적지 않았다. 구 노동쟁의조정법 사건이다.",
    "same_case_doctrine": [

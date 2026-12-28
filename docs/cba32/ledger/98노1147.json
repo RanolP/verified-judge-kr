@@ -1330,12 +1330,6 @@
      "src": "s116",
      "quote": "조정(調停)절차를 거치지 아니한 채 이루어졌으나",
      "prop": "w.mediationClosed = some false"
-    },
-    {
-     "name": "f3",
-     "src": "s126",
-     "quote": "노동조합원들의 비밀·무기명 투표 절차를 거쳐",
-     "prop": "w.voteHeld = some true"
     }
    ],
    "assessments": [],
@@ -1344,7 +1338,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "model": "strikeOn := some 19980115\nmediationClosed := some false\nvoteHeld := some true",
+   "model": "strikeOn := some 19980115\nmediationClosed := some false",
    "unproved_reason": "순환: 조정신청 전의 쟁의행위(순위 2 내지 6, 8)가 부당한 결과를 초래할 우려가 있는지(undueHarm)가 바로 다툰 점이다. 법원도 그 우려가 없다고 따로 말하지 않고 제반사정을 종합해 정당성이 상실되지 않는다고 했다. 투표에서 조합원 과반수가 찬성했다는 구절과 투표 단위도 없어 VoteOk도 서지 않는다. 조정절차를 거치지 않은 쟁의행위라는 점만 부분 증명했다.",
    "partial": {
     "goal": "MediationMissing w",
@@ -1378,12 +1372,6 @@
      "quote": "자주적인 교섭을 충분히 가질 것을 권고하면서 조정종결결정을 하였다",
      "prop": "w.mediationClosed = some true",
      "note": "쟁의행위 때 이미 끝나 있었다는 순서는 s120이 말한다."
-    },
-    {
-     "name": "f3",
-     "src": "s126",
-     "quote": "노동조합원들의 비밀·무기명 투표 절차를 거쳐",
-     "prop": "w.voteHeld = some true"
     }
    ],
    "assessments": [],
@@ -1393,7 +1381,7 @@
    ],
    "status": "proved",
    "proof": "obtain ⟨s, hs, hd⟩ := hf.f1\nexact ⟨s, hs, Or.inl ⟨Nat.le_trans (by decide) hd, Or.inl hf.f2⟩⟩",
-   "model": "strikeOn := some 19980515\nmediationClosed := some true\nvoteHeld := some true",
+   "model": "strikeOn := some 19980515\nmediationClosed := some true",
    "note": "약한 목표. 조합원 과반수 찬성을 말하는 구절이 없어 ProcedureOk는 쓰지 않는다. 모델의 쟁의행위 날짜는 가정이 모순되지 않음을 보이는 예일 뿐이다.",
    "same_case_doctrine": []
   }

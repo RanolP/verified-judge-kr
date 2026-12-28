@@ -102,8 +102,8 @@
      "name": "f1",
      "src": "s9",
      "quote": "○○지회는 2007. 7. 20.경부터 같은 해 9. 20.경 사이에 ‘고품질운동’ 방식으로 태업 내지 부분파업을 하였고",
-     "prop": "w.actionStart = some 20070720",
-     "note": "판결문은 '7. 20.경'이다. 9. 21.보다 앞이라는 비교에만 쓴다."
+     "prop": "∃ s, w.actionStart = some s ∧ s < 20070921",
+     "note": "판결문은 '7. 20.경'이라 폐쇄일보다 앞이라는 것만 옮겼다."
     },
     {
      "name": "f2",
@@ -124,10 +124,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 노조사무실 출입을 제한할 합리적 이유(w.occupationRisk)가 있는지가 바로 다툰 점이고, 법원은 점거 자료가 없고 대체장소를 고려하지 않은 점을 들어 이유가 없다고 평가했다. 또 OfficeOpen은 정당한 직장폐쇄(LockoutLawful)를 요구하는데, 판결문에는 이 직장폐쇄가 방어수단으로 상당했다고 말하는 구절이 없다(정당한 경우에도 허용해야 한다는 법리로 결론을 냈다). 쟁의행위 뒤의 직장폐쇄라는 점과 두 평가를 조건으로 한 결론만 증명했다.",
+   "unproved_reason": "순환: 노조사무실 출입을 제한할 합리적 이유(w.occupationRisk)가 있는지가 바로 다툰 점이고, 법원은 점거 자료가 없고 대체장소를 고려하지 않은 점을 들어 이유가 없다고 평가했다. 쟁의행위 뒤의 직장폐쇄라는 점(StrikeFirst)만 부분 증명했다.",
    "partial": {
     "goal": "StrikeFirst w",
-    "proof": "exact Or.inr ⟨_, _, hf.f1, hf.f2, by decide⟩"
+    "proof": "obtain ⟨s, hs, h⟩ := hf.f1\nexact Or.inr ⟨s, _, hs, hf.f2, h⟩"
    },
    "model": "actionStart := some 20070720\nlockoutOn := some 20070921\nplace := some .unionOffice",
    "same_case_doctrine": [

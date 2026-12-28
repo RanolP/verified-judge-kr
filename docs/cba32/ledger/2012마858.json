@@ -131,31 +131,23 @@
      "note": "'2010. 3.경'은 날이 없어 해(2010년)까지만 옮겼다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "채권자는 2011. 7. 1. 당시 단체교섭 중인 노동조합으로서",
-     "prop": "∃ b, w.talksThrough = some b ∧ 20110701 ≤ b",
-     "note": "파업·직장폐쇄로 중단되었다가 2010. 11. 3. 재개에 합의한 경과를 법원이 2011. 7. 1. 당시 교섭 중이었다고 본 판단이라 사실이 아니라 판단 전제로 받았다."
-    }
-   ],
-   "doctrines_used": [
-    "transition_talks"
-   ],
+   "assessments": [],
+   "doctrines_used": [],
    "court_conclusion": "talksKept",
    "conclusion": {
     "src": "s16",
     "quote": "법 부칙 제4조에 따라 2011. 7. 1. 이후에도 교섭당사자로서의 지위가 계속 유지된다고 보아야 할 것이다"
    },
-   "goal": "TalksKept w",
-   "status": "proved",
-   "proof": "obtain ⟨a, ha1, ha2⟩ := hf.f1\nobtain ⟨b, hb1, hb2⟩ := ha.a1\nhave h : ∀ n : Nat, n / 10000 = 2010 → n ≤ 20110701 := by omega\nexact ⟨a, b, ha1, hb1, h a ha2, hb2⟩",
-   "model": "talksFrom := some 20100301\ntalksThrough := some 20110701",
+   "status": "unproved",
+   "model": "talksFrom := some 20100301",
    "note": "다툰 점은 부칙 제4조의 시행일이 언제이고 그 효과가 무엇인가이다. 2011. 7. 1. 설립된 케이이씨 노동조합이 있으나 노동조합 수를 말하는 구절은 없어 unions는 옮기지 않았다. 원심결정은 파기환송되었으나 지위 유지는 대법원이 직접 판단했다.",
-   "same_case_doctrine": [
-    "transition_talks"
-   ]
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 2011. 7. 1. 당시 단체교섭 중이었다는 말(s16)은 결론과 같은 문장에 있는 적용 판단이다. 사실문(s15)은 파업·직장폐쇄로 중단된 뒤 2010. 11. 3. 재개에 합의했고 사용자가 응하지 않았다는 데까지만 말한다. 그날 교섭 중이었는지를 다투지 않았다는 구절도 없어 전제로 받지 않았다.",
+   "partial": {
+    "goal": "∃ a, w.talksFrom = some a ∧ a ≤ 20110701",
+    "proof": "obtain ⟨a, h1, h2⟩ := hf.f1\nhave h : ∀ n : Nat, n / 10000 = 2010 → n ≤ 20110701 := by omega\nexact ⟨a, h1, h a h2⟩"
+   }
   }
  ]
 }

@@ -334,7 +334,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 영동공장 직장폐쇄 개시의 적법성(¬ defensive)이 피고의 상고이유로 다툰 점 자체다. 점거될 우려가 있다는 이유로 개시된 것에 불과하다는 사정에서 상당성 결여를 끌어내는 규칙은 없다. 쟁의행위 개시 전의 직장폐쇄라는 인정도 없다.",
+   "unproved_reason": "순환: 영동공장 직장폐쇄 개시의 적법성(defensive = some false)이 피고의 상고이유로 다툰 점 자체다. 점거될 우려가 있다는 이유로 개시된 것에 불과하다는 사정에서 상당성 결여를 끌어내는 규칙은 없다. 쟁의행위 개시 전의 직장폐쇄라는 인정도 없다.",
    "note": "영동공장 직장폐쇄에 관한 쟁점이다. 직장폐쇄기간(2011. 5. 23.부터 8. 22.까지)은 제목 문장(s40)에만 있어 전제로 옮기지 않았다. 이 판결의 청구는 연월차휴가수당과 격려금이어서 WageDue는 목표에 넣지 않았다. 직장폐쇄기간과 노조전임기간을 출근율 산정에서 어떻게 다룰지는 규칙이 다루지 않고 결론 어휘도 없어 쟁점으로 만들지 않았다.",
    "same_case_doctrine": []
   },
@@ -369,7 +369,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 2011. 7. 12. 이후의 유지가 공격적 직장폐쇄(aggressive)인지가 피고의 상고이유로 다툰 점 자체다. 쟁의행위를 중단했다고 말하는 구절도 없다. 변질(Turned)의 사실 요건 가운데 복귀 의사 표시와 직장폐쇄 계속만 증명했다.",
+   "unproved_reason": "순환: 2011. 7. 12. 이후의 유지가 방어수단으로서 상당성을 잃은 공격적 직장폐쇄인지(defensive = some false)가 피고의 상고이유로 다툰 점 자체다. 쟁의행위를 중단했다고 말하는 구절도 없다. 변질(Turned)의 사실 요건 가운데 복귀 의사 표시와 직장폐쇄 계속만 증명했다.",
    "model": "returnDeclared := some true\nlockoutKept := some true",
    "partial": {
     "goal": "w.returnDeclared = some true ∧ w.lockoutKept = some true",

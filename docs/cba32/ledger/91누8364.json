@@ -132,7 +132,7 @@
      "name": "f5",
      "src": "s9",
      "quote": "위 유효기간이 만료되더라도 갱신체결을 위한 교섭이 진행중일 때에는 위 단체협약의 효력은 지속된다고 규정하고 있는 사실",
-     "prop": "w.ext = some .openEnded"
+     "prop": "w.ext = some .whileTalks"
     },
     {
      "name": "f6",
@@ -152,14 +152,14 @@
    "doctrines_used": [
     "ext_not_3m"
    ],
-   "model": "concludedOn := some 19890126\ntermStart := some 19890126\nagreedEnd := some 19900125\natDate := some 19900727\next := some .openEnded\ntalksOngoing := some true\nnewAgreement := some false",
+   "model": "concludedOn := some 19890126\ntermStart := some 19890126\nagreedEnd := some 19900125\natDate := some 19900727\next := some .whileTalks\ntalksOngoing := some true\nnewAgreement := some false",
    "status": "proved",
    "same_case_doctrine": [
     "ext_not_3m"
    ],
    "goal": "InForce w",
-   "proof": "exact ⟨hf.f7, Or.inr ⟨_, hf.f4, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr (Or.inl ⟨hf.f5, Or.inr (Or.inr ⟨by decide, hf.f6⟩)⟩)⟩⟩",
-   "note": "규칙을 처음 쓸 때는 1997. 3. 13. 전에도 해지 통고 여부를 요구해 미증명이었다. 구 노동조합법 제35조 제3항에 그 단서가 없다는 것을 판결 인용으로 확인해 규칙을 고친 뒤 증명되었다(판결을 본 뒤의 수정)."
+   "proof": "exact ⟨hf.f7, Or.inr ⟨_, hf.f4, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6, Or.inl (by decide)⟩))⟩⟩",
+   "note": "규칙을 처음 쓸 때는 1997. 3. 13. 전에도 해지 통고 여부를 요구해 미증명이었다. 구 노동조합법 제35조 제3항에 그 단서가 없다는 것을 판결 인용으로 확인해 규칙을 고친 뒤 증명되었다(판결을 본 뒤의 수정). 대법원은 해고가 체결일부터 2년 안이라는 점도 들었다(s12). 상한을 넘어서도 효력이 있다는 것까지 말한 판결은 아니다."
   }
  ]
 }

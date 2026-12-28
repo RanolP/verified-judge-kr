@@ -36,14 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 참가인을 해고한 1990. 7. 27." -/
   f4 : w.atDate = some 19900727
   /-- [s9] 원문: "위 유효기간이 만료되더라도 갱신체결을 위한 교섭이 진행중일 때에는 위 단체협약의 효력은 지속된다고 규정하고 있는 사실" -/
-  f5 : w.ext = some .openEnded
+  f5 : w.ext = some .whileTalks
   /-- [s9] 원문: "위 해고 무렵에도 단체교섭이 계속되고 있던 사실" -/
   f6 : w.talksOngoing = some true
   /-- [s9] 원문: "그 무렵에는 원고와 노동조합이 단체협약의 갱신을 위한 단체교섭을 계속함으로써" -/
   f7 : w.newAgreement = some false
 
 theorem holding (w : World) (hf : Findings w) : InForce w := by
-  exact ⟨hf.f7, Or.inr ⟨_, hf.f4, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr (Or.inl ⟨hf.f5, Or.inr (Or.inr ⟨by decide, hf.f6⟩)⟩)⟩⟩
+  exact ⟨hf.f7, Or.inr ⟨_, hf.f4, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6, Or.inl (by decide)⟩))⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,7 +54,7 @@ def model : World :=
     termStart := some 19890126
     agreedEnd := some 19900125
     atDate := some 19900727
-    ext := some .openEnded
+    ext := some .whileTalks
     talksOngoing := some true
     newAgreement := some false }
 

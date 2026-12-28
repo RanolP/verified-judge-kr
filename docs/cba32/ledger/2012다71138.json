@@ -188,7 +188,7 @@
    "note": "본래 유효기간이 지난 뒤 다시 2년으로 제한되는지가 다툰 점이다. 판결문이 적은 날 가운데 2009. 3. 31.을 문제 된 날로 삼았다. 원심의 판단이고 s17이 수긍했다.",
    "goal": "InForce w",
    "status": "proved",
-   "proof": "exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,\n  Or.inr (Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, 6, hf.f4, by decide, by decide⟩)⟩)⟩⟩",
+   "proof": "exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,\n  Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨_, 6, hf.f4, by decide, by decide⟩⟩)⟩⟩",
    "same_case_doctrine": [
     "ext_not_2y"
    ]

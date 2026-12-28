@@ -21,29 +21,22 @@ namespace I1
 
 법원의 결론: 쟁의행위가 찬반투표·조정 절차에서 정당성을 잃지 않는다
 [s24] 원문: "위 각 쟁의행위는 그 절차에 있어서 정당하다고 판단한 것은 옳은 것으로 수긍이 가고"
+
+**미증명** (no_facts): s24가 인정한 사실은 조정을 신청하고 15일이 지난 뒤 쟁의행위를 했다는 것이다. 조정기간은 합의로 연장할 수 있는데(제54조 제2항) 연장이 없었다는 구절이 없고, 공익사업인지와 쟁의행위의 날짜도 적혀 있지 않다. 찬반투표에 관한 판단도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "2000. 5. 15.경 각 지방노동위원회에 쟁의조정신청을 하고 그로부터 15일이 지난 후에 이 사건 각 쟁의행위가 이루어진 사실" -/
   f1 : ∃ s, w.strikeOn = some s ∧ 20000515 ≤ s
-  /-- [s24] 원문: "쟁의조정신청을 하고 그로부터 15일이 지난 후에 이 사건 각 쟁의행위가 이루어진 사실" -/
-  f2 : w.mediationClosed = some true
-
-theorem holding (w : World) (hf : Findings w) : MediationDone w := by
-  obtain ⟨s, hs, h⟩ := hf.f1
-  exact ⟨s, hs, Or.inl ⟨Nat.le_trans (by decide) h, Or.inl hf.f2⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    strikeOn := some 20000531
-    mediationClosed := some true }
+    strikeOn := some 20000531 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 단일화 절차 없이 기존의 단체교섭을 계속할 수 있다
 [s16] 원문: "법 부칙 제4조에 따라 2011. 7. 1. 이후에도 교섭당사자로서의 지위가 계속 유지된다고 보아야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: transition_talks
+**미증명** (other): 순환: 2011. 7. 1. 당시 단체교섭 중이었다는 말(s16)은 결론과 같은 문장에 있는 적용 판단이다. 사실문(s15)은 파업·직장폐쇄로 중단된 뒤 2010. 11. 3. 재개에 합의했고 사용자가 응하지 않았다는 데까지만 말한다. 그날 교섭 중이었는지를 다투지 않았다는 구절도 없어 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,27 +30,21 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "채권자는 2010. 3.경부터 채무자를 상대로 단체교섭을 진행하였으나" -/
   f1 : ∃ a, w.talksFrom = some a ∧ a / 10000 = 2010
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "채권자는 2011. 7. 1. 당시 단체교섭 중인 노동조합으로서" -/
-  a1 : ∃ b, w.talksThrough = some b ∧ 20110701 ≤ b
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TalksKept w := by
-  obtain ⟨a, ha1, ha2⟩ := hf.f1
-  obtain ⟨b, hb1, hb2⟩ := ha.a1
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ a, w.talksFrom = some a ∧ a ≤ 20110701 := by
+  obtain ⟨a, h1, h2⟩ := hf.f1
   have h : ∀ n : Nat, n / 10000 = 2010 → n ≤ 20110701 := by omega
-  exact ⟨a, b, ha1, hb1, h a ha2, hb2⟩
+  exact ⟨a, h1, h a h2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    talksFrom := some 20100301
-    talksThrough := some 20110701 }
+    talksFrom := some 20100301 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

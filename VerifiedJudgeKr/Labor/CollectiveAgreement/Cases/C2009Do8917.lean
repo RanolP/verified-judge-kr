@@ -36,12 +36,6 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2007. 11. 20. 조합원을 대상으로 총파업을 위한 쟁의행위 찬반투표를 실시하여" -/
   f4 : w.voteHeld = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : MediationDone w ∧ w.voteHeld = some true := by
-  exact ⟨⟨_, hf.f1, Or.inl ⟨by decide, Or.inl hf.f3⟩⟩, hf.f4⟩
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

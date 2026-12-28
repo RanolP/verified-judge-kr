@@ -25,10 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: same_kind
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "단체협약 제5조 제1호에서 일반직 사원은 조합원의 범위에서 제외하도록 규정되어 있고" -/
   f1 : w.eligible = some false
+  /-- [s12] 원문: "일반직 사원인 위 23 내지 37 원고들은 피고 회사의 단체협약에 의하여 조합원가입자격이 없어" -/
+  f2 : w.eligible = some false
 
 theorem holding (w : World) (hf : Findings w) : NotExtended w := by
   exact Or.inr hf.f1
@@ -41,7 +43,7 @@ def model : World :=
     eligible := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

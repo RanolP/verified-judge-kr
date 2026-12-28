@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "단체협약상 노동조합 가입 자격이 없는 원고에게도" -/
+  /-- [s10] 원문: "단체협약 제3조 제1항 제2호에서는 ‘2급 이상인 자’를 노동조합에 가입할 수 없는 것으로 정하였다" -/
   f1 : w.eligible = some false
 
 theorem holding (w : World) (hf : Findings w) : NotExtended w := by

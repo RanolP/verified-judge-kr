@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f3 : w.atDate = some 19900825
 
 theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  exact ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr ⟨_, hf.f2, by decide⟩)⟩
+  exact ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, by decide⟩))⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +59,7 @@ namespace I2
 법원의 결론: 그 조항이 더는 근로관계를 규율하지 않는다
 [s31] 원문: "근로조건에 관한 규정이 아닌 징계절차에 관한 위 단체협약상의 규정은 더 이상 적용이 없게 되었으므로"
 
-**미증명** (rule_gap): 법원은 징계절차 조항이 근로조건에 관한 규정이 아니어서 실효 뒤 적용되지 않는다고 보았다. 규칙은 해고절차 조항(.dismissal)을 개별적 노동조건(Individual)으로 분류해 실효 뒤에도 남는 쪽으로 보므로 조항의 성격에서 법원과 반대다. 새 규범·동의로 바뀌었거나 기한이 찼다는 사정도 없어 NotPersists가 서지 않는다. 다만 개별 동의가 없었다는 인정이 없어 규칙에서 Persists가 끝까지 나오지는 않는다. 같은 쟁점에서 92가합3355는 규칙과 같은 쪽이다.
+**미증명** (rule_gap): 법원은 징계절차 조항이 근로조건에 관한 규정이 아니어서 실효 뒤 적용되지 않는다고 보았다. 규칙은 해고절차 조항(.dismissal)을 개별적 노동조건(Individual)으로 분류해 실효 뒤에도 남는 쪽으로 보므로 조항의 성격에서 법원과 반대다. 새 규범·동의로 바뀌었거나 기한이 찼다는 사정도 없어 NotPersists가 서지 않는다. 새 단체협약이 체결되지 않은 사실은 인정되었으나(s31), 새 취업규칙과 개별 동의가 없었다는 인정은 없어 after = unchanged를 옮기지 않았고, 그래서 규칙에서 Persists가 끝까지 나오지는 않는다. 같은 쟁점에서 92가합3355는 규칙과 같은 쪽이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -74,9 +74,8 @@ structure Findings (w : World) : Prop where
   f4 : w.clause = some .dismissal
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : AfterLapse w ∧ ∃ c, w.clause = some c ∧ Individual c := by
-  exact ⟨Or.inl ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr ⟨_, hf.f2, by decide⟩)⟩,
-    _, hf.f4, Or.inr (Or.inr (Or.inr (Or.inl rfl)))⟩
+theorem partial_holding (w : World) (hf : Findings w) : AfterLapse w := by
+  exact Or.inl ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, by decide⟩))⟩
 
 #assert_no_extra_axioms partial_holding
 

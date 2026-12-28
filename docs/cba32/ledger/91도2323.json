@@ -119,13 +119,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s9",
-     "quote": "조합원의 직접, 비밀, 무기명투표에 의한 과반수의 찬성없이 1990. 5. 23.",
-     "prop": "w.strikeOn = some 19900523",
-     "note": "월차휴가를 실시하게 한 날. 이 집단 월차휴가가 쟁의행위라는 점은 s14의 판단이다."
-    },
-    {
      "name": "f2",
      "src": "s9",
      "quote": "조합원의 직접, 비밀, 무기명투표에 의한 과반수의 찬성없이",
@@ -133,13 +126,16 @@
     }
    ],
    "assessments": [],
-   "goal": "VoteDefect w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inl (Or.inl hf.f2))",
-   "model": "strikeOn := some 19900523\nmajorityFound := some false",
-   "note": "약한 목표. 법원은 찬반투표 조항 위반만 판단했고 투표를 할 수 없는 객관적 사정은 말하지 않아 ProcedureBad는 쓰지 않는다. 상고심에서 다툰 점(집단 월차휴가가 쟁의행위인지)은 규칙의 어휘에 없어 증명에 드러나지 않는다.",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "majorityFound := some false",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 집단 월차휴가가 쟁의행위에 해당하는지이다(s14). 규칙은 쟁의행위 해당성을 담고 있지 않다. 과반수 찬성이 없었다는 흠만 부분 증명했다.",
+   "partial": {
+    "goal": "MajorityNo w",
+    "proof": "exact Or.inl hf.f2"
+   }
   }
  ]
 }

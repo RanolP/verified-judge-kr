@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s31] 원문: "유효기간을 2015. 7. 1.부터 2017. 6. 30.까지로 하는 단체협약" -/
   f1 : w.agreedEnd = some 20170630
   /-- [s33] 원문: "본 협약의 유효기간이 만료되었어도 갱신 체결을 위한 교섭이 진행 중일 때에는 본 협약의 효력은 새로운 협약이 체결될 때까지 지속된다" -/
-  f2 : w.ext = some .openEnded
+  f2 : w.ext = some .whileTalks
   /-- [s35] 원문: "원고는 2021. 3. 24. 참가인에게 이 사건 단체협약의 해지를 통보하였고" -/
   f3 : w.noticeOn = some 20210324
   /-- [s37] 원문: "신사옥으로 이전한 날인 2022. 11. 21.부터 2023. 10. 30.까지 참가인에게 사무실을 제공하지 않았다" -/
@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Lapsed w ∧ w.clause = some .unionFacility := by
-  exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) hf.f2 hf.f3 (by decide) (by decide), hf.f5⟩
+  exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide), hf.f5⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -48,7 +48,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Lapsed w ∧ w.clause = 
 def model : World :=
   { World.base with
     agreedEnd := some 20170630
-    ext := some .openEnded
+    ext := some .whileTalks
     noticeOn := some 20210324
     atDate := some 20221121
     clause := some .unionFacility }

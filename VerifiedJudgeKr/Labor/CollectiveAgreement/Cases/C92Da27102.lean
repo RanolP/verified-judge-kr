@@ -36,14 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "같은 달 29. 징계해고 하였다는 것" -/
   f4 : w.atDate = some 19900929
   /-- [s25] 원문: "유효기간이 만료된 이후에도 갱신체결을 위한 교섭이 진행중일 때에는 단체협약의 효력은 지속하고" -/
-  f5 : w.ext = some .openEnded
+  f5 : w.ext = some .whileTalks
   /-- [s25] 원문: "5차에 걸쳐 단체협약개정을 위한 교섭이 진행되던 중" -/
   f6 : w.bargaining = some true
   /-- [s28] 원문: "더 이상 단체협약개정을 위한 협상이 진행되지 아니하였다는 것이고" -/
   f7 : w.newAgreement = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : TermOver w 19900929 ∧ w.ext = some .openEnded ∧ w.newAgreement = some false := by
+theorem partial_holding (w : World) (hf : Findings w) : TermOver w 19900929 ∧ w.ext = some .whileTalks ∧ w.newAgreement = some false := by
   exact ⟨Or.inr (Or.inl ⟨_, _, 24, hf.f2, hf.f1, by simp [capMonths, hf.f3], Or.inr (Or.inl hf.f3), by decide⟩), hf.f5, hf.f7⟩
 
 #assert_no_extra_axioms partial_holding
@@ -55,7 +55,7 @@ def model : World :=
     termStart := some 19880621
     wageAgreement := some false
     atDate := some 19900929
-    ext := some .openEnded
+    ext := some .whileTalks
     bargaining := some true
     newAgreement := some false }
 

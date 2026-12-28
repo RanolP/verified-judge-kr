@@ -21,28 +21,28 @@ namespace I1
 
 법원의 결론: 쟁의행위가 찬반투표·조정 절차의 흠으로 정당성을 잃는다
 [s15] 원문: "노동쟁의조정법 제12조제1항에 위배된다고 아니할 수 없다"
+
+**미증명** (rule_gap): 다툰 점은 집단 월차휴가가 쟁의행위에 해당하는지이다(s14). 규칙은 쟁의행위 해당성을 담고 있지 않다. 과반수 찬성이 없었다는 흠만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "조합원의 직접, 비밀, 무기명투표에 의한 과반수의 찬성없이 1990. 5. 23." -/
-  f1 : w.strikeOn = some 19900523
   /-- [s9] 원문: "조합원의 직접, 비밀, 무기명투표에 의한 과반수의 찬성없이" -/
   f2 : w.majorityFound = some false
 
-theorem holding (w : World) (hf : Findings w) : VoteDefect w := by
-  exact Or.inr (Or.inl (Or.inl hf.f2))
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : MajorityNo w := by
+  exact Or.inl hf.f2
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    strikeOn := some 19900523
     majorityFound := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

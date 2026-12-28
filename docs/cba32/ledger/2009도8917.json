@@ -264,10 +264,6 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툰 점은 2008. 1. 23. 파업에 따로 조정과 찬반투표가 필요한지다. 법원은 정당하게 개시한 쟁의행위에 밀접하게 관련된 새 쟁의사항이 부가된 경우 별도의 절차가 필요 없다는 법리(s23)로 답했는데 규칙에 이 법리가 없다. 앞선 투표·조정을 1. 23. 파업의 것으로 적으면 다툰 점을 전제하게 된다. 본래 쟁의행위(2007. 11. 22.)에 대해서도 '95.5%의 찬성'이 조합원 전체에 대한 비율인지, 투표자에 대한 비율인지 판결문에 없어 MajorityYes를 옮기지 않았다.",
-   "partial": {
-    "goal": "MediationDone w ∧ w.voteHeld = some true",
-    "proof": "exact ⟨⟨_, hf.f1, Or.inl ⟨by decide, Or.inl hf.f3⟩⟩, hf.f4⟩"
-   },
    "model": "strikeOn := some 20071122\nmediationOn := some 20070423\nmediationClosed := some true\nvoteHeld := some true",
    "note": "findings와 partial은 모두 본래의 쟁의행위(2007. 11. 22.)에 관한 것이다. 2008. 1. 23. 파업의 절차가 갖춰졌다는 증명이 아니다. 이 판결은 직장폐쇄를 다루지 않는다.",
    "same_case_doctrine": []

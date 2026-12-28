@@ -22,28 +22,8 @@ namespace I1
 법원의 결론: 단체협약이 비조합원에게 적용되지 않는다
 [s34] 원문: "위 원고들은 노동조합법 제37조에 의하여 위 각 단체협약의 적용을 받게 되는 동종의 근로자라고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: same_kind
+**미증명** (other): 순환: s34는 청원경찰이 조합원 자격이 없다는 것과 작업 내용·임금 결정 방식의 차이를 합쳐 협약의 적용이 예상되지 않는다고 판단했다. 조합원 자격이 없다는 말의 근거는 청원경찰운영규정에 의한 단체행동 제한이고(s18), 단체협약이 조합원 범위에서 제외했다는 인정은 없다. eligible = false로 받으면 다툰 결론을 그대로 받는 것이 된다. 작업 내용의 차이로 동종을 부정하는 규칙도 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s34] 원문: "조합원 자격이 없을 뿐만 아니라" -/
-  f1 : w.eligible = some false
-
-theorem holding (w : World) (hf : Findings w) : NotExtended w := by
-  exact Or.inr hf.f1
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    eligible := some false }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

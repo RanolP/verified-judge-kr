@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : InForce w := by
   exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,
-    Or.inr (Or.inl ⟨hf.f2, Or.inr (Or.inl ⟨_, 6, hf.f4, by decide, by decide⟩)⟩)⟩⟩
+    Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨_, 6, hf.f4, by decide, by decide⟩⟩)⟩⟩
 
 #assert_no_extra_axioms holding
 

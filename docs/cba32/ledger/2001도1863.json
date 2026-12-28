@@ -164,25 +164,15 @@
      "quote": "2000. 5. 15.경 각 지방노동위원회에 쟁의조정신청을 하고 그로부터 15일이 지난 후에 이 사건 각 쟁의행위가 이루어진 사실",
      "prop": "∃ s, w.strikeOn = some s ∧ 20000515 ≤ s",
      "note": "시작일이 적혀 있지 않아 신청일(2000. 5. 15.경) 이후라고만 옮겼다. 15일이 지난 뒤이므로 '경'의 폭을 보아도 구절보다 약하다"
-    },
-    {
-     "name": "f2",
-     "src": "s24",
-     "quote": "쟁의조정신청을 하고 그로부터 15일이 지난 후에 이 사건 각 쟁의행위가 이루어진 사실",
-     "prop": "w.mediationClosed = some true",
-     "note": "조정기간은 길어도 15일(공익사업)이므로 신청 뒤 15일이 지났으면 조정기간이 지난 것이다. 필드의 뜻은 조정 종료 또는 조정기간 경과다"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "mediation_no_decision"
-   ],
-   "model": "strikeOn := some 20000531\nmediationClosed := some true",
-   "note": "약한 목표다(조정전치만). 찬반투표에 관한 판단은 판결문에 없다. 다툰 점은 조정결정 없이 기간이 지난 것으로 충분한지이고, 15일이 지났다는 것은 원심이 인정하고 대법원이 수긍한 사실이다. 모델의 시작일(20000531)은 모순이 없음을 보이려고 고른 값이다.",
-   "status": "proved",
-   "goal": "MediationDone w",
-   "proof": "obtain ⟨s, hs, h⟩ := hf.f1\nexact ⟨s, hs, Or.inl ⟨Nat.le_trans (by decide) h, Or.inl hf.f2⟩⟩",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "model": "strikeOn := some 20000531",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "s24가 인정한 사실은 조정을 신청하고 15일이 지난 뒤 쟁의행위를 했다는 것이다. 조정기간은 합의로 연장할 수 있는데(제54조 제2항) 연장이 없었다는 구절이 없고, 공익사업인지와 쟁의행위의 날짜도 적혀 있지 않다. 찬반투표에 관한 판단도 없다."
   },
   {
    "id": "2001도1863-2",

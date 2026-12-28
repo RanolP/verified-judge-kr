@@ -238,8 +238,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 쟁의책임 면제 약정이 뒤에 유사한 불법집단행동이 있으면 당연히 실효되기로 한 것이라고 해석하고, 그런 행동이 있어 효력을 잃었다고 했다. 규칙의 Lapsed는 유효기간 만료·해지만 다루고 NotPersists는 단체협약의 실효를 따로 요구해, 해제조건의 성취로 약정 자체가 효력을 잃는 경우를 담지 못한다. 쟁의책임 면제 조항에 맞는 Clause 값도 없다. after = expiredByTerms는 약정에 그런 조건이 있었는지가 바로 다툰 점이라 순환이 되어 받지 않았다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 쟁의책임 면제 약정이 해제조건의 성취로 실효되었는지, 곧 약정에 그런 조건이 있었는지가 바로 다툰 점이다. NotPersists는 노사가 정한 조건이 찼다는 사실(after = expiredByTerms)이 있으면 서지만 이를 전제로 받지 않았다. Lapsed는 유효기간 만료와 해지만 다룬다. 쟁의책임 면제 조항에 맞는 Clause 값도 없다.",
    "model": "concludedOn := some 19870605",
    "note": "징계규정의 효력, 징계위원회 구성, 징계재량은 이 영역 밖이다.",
    "same_case_doctrine": []

@@ -30,12 +30,6 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "구 단체협약 제111조는 개별적인 노동조건에 관한 부분이므로" -/
   a1 : w.clause = some .otherIndividual
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (ha : Assessments w) : ∃ c, w.clause = some c ∧ Individual c := by
-  exact ⟨_, ha.a1, by simp [Individual]⟩
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

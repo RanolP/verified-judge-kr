@@ -16,6 +16,7 @@ import VerifiedJudgeKr.Basic
 
 **말하지 않은 사실에서 부정 결론이 나오지 않게**, 긍정 결론과 부정 결론을 따로 정의한다(`FormMet`/`FormDefect`,
 `InForce`/`Lapsed` 등). 어느 쪽도 `some …` 사실이나 명시된 평가가 있어야 서고, `none`에서는 둘 다 서지 않는다.
+같은 일에 관한 필드들이 서로 어긋나게 적히면(예: 반수라고 인정했다면서 수는 반에 못 미침) 양쪽이 함께 설 수 있으므로, 대장은 그렇게 적지 않는다.
 따라서 판례 파일의 목표는 `¬ FormMet w` 같은 부정이 아니라 `FormDefect w`다.
 
 ## 다루지 않는 것
@@ -40,7 +41,7 @@ inductive Sign
   | signOnly
   /-- 날인만 했다. -/
   | sealOnly
-  /-- 서명도 날인도 없다고 법원이 인정했다. -/
+  /-- 협약 당사자 명의의 서명도 날인도 없다고 법원이 인정했다. -/
   | missing
   deriving Repr, DecidableEq
 
@@ -58,8 +59,10 @@ inductive Signer
 inductive Ext
   /-- 그런 약정이 없다고 법원이 인정했다. -/
   | noClause
-  /-- 새 협약이 체결될 때까지(갱신 교섭이 진행 중인 동안) 종전 협약의 효력이 이어진다는 약정(불확정기한부 자동연장). -/
+  /-- 새 협약이 체결될 때까지 종전 협약의 효력이 이어진다는 약정(불확정기한부 자동연장). -/
   | openEnded
+  /-- 갱신 교섭이 진행 중인 동안 종전 협약의 효력이 이어진다는 약정. 교섭이 끝나면 효력도 끝난다. -/
+  | whileTalks
   /-- 정해진 날까지 효력이 이어진다는 약정. -/
   | fixedUntil (d : Date)
   deriving Repr, DecidableEq
@@ -95,7 +98,7 @@ inductive Unit'
   | whole
   /-- 지역별·산업별·업종별 노동조합의 한 지부·분회·지회. -/
   | branch
-  /-- 교섭창구 단일화 절차에 참여한 모든 노동조합(교섭대표노동조합이 결정된 경우). -/
+  /-- 교섭창구 단일화 절차에 참여한 모든 노동조합. 교섭대표노동조합이 결정된 뒤 그 노동조합이 하는 쟁의행위는 `whole`이 아니라 이것으로 적는다. -/
   | joint
   deriving Repr, DecidableEq
 
@@ -120,16 +123,6 @@ inductive Treatment
   /-- 교섭 과정의 정보제공·의견수렴. -/
   | information
   | other
-  deriving Repr, DecidableEq
-
-/-- 다른 노동조합에 사무실을 주지 않은 까닭으로 사용자 쪽이 든 사정. -/
-inductive OfficeExcuse
-  /-- 공간 등 물리적 한계. -/
-  | space
-  /-- 비용 부담. -/
-  | cost
-  /-- 회의실 등 회사 시설을 일시적으로 쓸 기회를 주었다. -/
-  | temporaryUse
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 필드는 원자 사실이고(판결이 말하지 않으면 `none`), `[평가]`는 평가적 원시 술어다. -/
@@ -186,7 +179,7 @@ structure World where
   covered : Option Nat
   /-- 적용받는 근로자가 반수 이상인지. 수가 없고 법원이 다툼 없는 사실로 직접 인정한 경우에만 쓴다. -/
   halfFound : Option Bool
-  /-- 그 근로자가 그 단체협약이 적용을 예정한 사람(단체협약상 조합원 자격이 있는 사람)인지. 규약상 자격과 다르면 단체협약을 따른다. -/
+  /-- 그 근로자가 단체협약의 조합원 범위 조항에 드는지. `some false`는 그 조항이 제외한 사람이라는 사실이다. 규약상 자격과 다르면 단체협약을 따른다. -/
   eligible : Option Bool
   -- 찬반투표와 조정
   /-- 쟁의행위를 시작한 날. -/
@@ -275,12 +268,6 @@ structure World where
   treatment : Option Treatment
   /-- 그 일에서 교섭대표노동조합과 다르게 대했는지. -/
   differed : Option Bool
-  /-- 교섭대표노동조합에 상시로 쓰는 사무실을 주었는지. -/
-  officeToRep : Option Bool
-  /-- 다른 노동조합에 상시로 쓰는 사무실을 주었는지. -/
-  officeToOther : Option Bool
-  /-- 주지 않은 까닭으로 든 사정. -/
-  officeExcuse : Option OfficeExcuse
   /-- 차별 행위가 있은 날(단체협약의 내용이 문제이면 협약 체결일). -/
   discrimOn : Option Date
   /-- 노동위원회에 시정을 요청한 날. -/
@@ -405,13 +392,9 @@ def NoticeDone (w : World) (t : Date) : Prop :=
   ∃ n m, w.noticeOn = some n ∧ noticeMonths n = some m ∧
     ((n % 100 < 28 ∧ addMonths n m ≤ t) ∨ endAfterMonths n m < t)
 
-/-- 해지로 실효되지 않았다.
-* 해지 통고가 없었거나, 통고한 때부터 6월이 지나지 않았다.
-* 1997. 3. 13. 전: 구 노동조합법 제35조 제3항에는 해지 통고의 단서가 없었다(92다27102가 인용한 조문). 그때는 약정대로 갱신 교섭이
-  진행 중인지만 본다. -/
+/-- 해지로 실효되지 않았다: 해지 통고가 없었거나, 통고한 때부터 6월이 지나지 않았다. -/
 def NoticePending (w : World) (t : Date) : Prop :=
-  w.noticeGiven = some false ∨ (∃ n m, w.noticeOn = some n ∧ noticeMonths n = some m ∧ t < addMonths n m) ∨
-  (t < 19970313 ∧ w.talksOngoing = some true)
+  w.noticeGiven = some false ∨ ∃ n m, w.noticeOn = some n ∧ noticeMonths n = some m ∧ t < addMonths n m
 
 /-- 효력만료일부터 3월이 지났다(제3항 본문). -/
 def ThreeMonthsOver (w : World) (t : Date) : Prop :=
@@ -426,12 +409,15 @@ def ThreeMonthsLeft (w : World) (t : Date) : Prop :=
 * 제3항 본문: 별도 약정이 없고 교섭을 계속했으나 새 협약이 없으면 만료일부터 3월까지.
 * 제3항 단서: 새 협약이 체결될 때까지 이어진다는 약정이 있으면 해지로 실효될 때까지.
   [법리] 이때 3월(91누8364, 92다27102)이나 상한(2012다71138)으로 제한되지 않는다.
+* 갱신 교섭이 진행 중인 동안 이어진다는 약정: 교섭이 진행 중일 때까지. 1997. 3. 13. 전의 구 노동조합법 제35조 제3항에는 해지 통고의 단서가
+  없었으므로(92다27102가 인용한 조문) 그때는 해지 통고를 묻지 않는다.
 * 정해진 날까지의 연장 약정: [법리] 3월로 제한되지 않는다(91누8364). 상한을 넘는 연장은 판결을 보지 못해 정하지 않는다. -/
 def InForce (w : World) : Prop :=
   w.newAgreement = some false ∧
   (InTerm w ∨ ∃ t, w.atDate = some t ∧ TermOver w t ∧
     ((w.ext = some .noClause ∧ w.bargaining = some true ∧ ThreeMonthsLeft w t) ∨
      (w.ext = some .openEnded ∧ NoticePending w t) ∨
+     (w.ext = some .whileTalks ∧ w.talksOngoing = some true ∧ (t < 19970313 ∨ NoticePending w t)) ∨
      (∃ u, w.ext = some (.fixedUntil u) ∧ t ≤ u ∧ InCap w t)))
 
 /-- 문제 된 날에 단체협약이 실효되어 있다. 별도 약정의 유무를 판결문이 말하지 않으면 서지 않는다. -/
@@ -439,14 +425,16 @@ def Lapsed (w : World) : Prop :=
   ∃ t, w.atDate = some t ∧ TermOver w t ∧
     ((w.ext = some .noClause ∧ (w.bargaining = some false ∨ ThreeMonthsOver w t)) ∨
      (w.ext = some .openEnded ∧ (NoticeDone w t ∨ w.newAgreement = some true)) ∨
+     (w.ext = some .whileTalks ∧ (NoticeDone w t ∨ w.newAgreement = some true ∨ w.talksOngoing = some false)) ∨
      (∃ u, w.ext = some (.fixedUntil u) ∧ u < t))
 
 /-- [법리] 해지권을 배제하는 노사 합의는 제32조 제3항 단서(강행규정)에 어긋나 효력이 없다(2013두3160).
 그래서 `Lapsed`·`InForce`에는 해지권을 제한한 약정이 조건으로 들어 있지 않다. -/
 theorem lapsed_of_notice (w : World) (t n : Date) (ht : w.atDate = some t) (ho : TermOver w t)
-    (he : w.ext = some .openEnded) (hn : w.noticeOn = some n) (hd : 19980501 ≤ n) (h6 : endAfterMonths n 6 < t) :
+    (he : w.ext = some .openEnded ∨ w.ext = some .whileTalks) (hn : w.noticeOn = some n) (hd : 19980501 ≤ n) (h6 : endAfterMonths n 6 < t) :
     Lapsed w :=
-  ⟨t, ht, ho, Or.inr (Or.inl ⟨he, Or.inl ⟨n, 6, hn, by simp [noticeMonths, hd], Or.inr h6⟩⟩)⟩
+  have h : NoticeDone w t := ⟨n, 6, hn, by simp [noticeMonths, hd], Or.inr h6⟩
+  ⟨t, ht, ho, Or.inr (he.elim (fun e => Or.inl ⟨e, Or.inl h⟩) (fun e => Or.inr (Or.inl ⟨e, Or.inl h⟩)))⟩
 
 /-! ## 제33조와 실효 뒤의 근로조건 -/
 
@@ -605,13 +593,14 @@ def OfficeOpen (w : World) : Prop := LockoutLawful w ∧ w.place = some .unionOf
 def BaseDay (w : World) (b : Date) : Prop :=
   w.decisionServedOn = some b ∨ (w.objected = some false ∧ w.noticeEndOn = some b)
 
-/-- 사용자의 개별교섭 동의가 기한(기산일부터 14일이 되는 날) 안에 있어 단일화 절차 없이 교섭한다(제1항 단서). -/
+/-- 사용자의 개별교섭 동의가 기한(기산일부터 14일이 되는 날) 안에 있어 단일화 절차 없이 교섭한다(제1항 단서).
+2009. 12. 31. 노동조합이 둘 이상이던 곳은 2012. 7. 1.부터 적용되나(부칙 제6조) 가를 사실이 없어 여기서 보지 않는다. -/
 def IndividualTalks (w : World) : Prop :=
-  (∃ n, w.unions = some n ∧ 2 ≤ n) ∧ ∃ b c, BaseDay w b ∧ w.consentOn = some c ∧ dayNum c ≤ dayNum b + 14
+  (∃ n, w.unions = some n ∧ 2 ≤ n) ∧ ∃ b c, BaseDay w b ∧ w.consentOn = some c ∧ dayNum c ≤ dayNum b + 14 ∧ 20110701 ≤ c
 
 /-- 개별교섭 동의가 기한을 넘겼다. 말일이 토요일·공휴일이면 늦춰지므로 그렇지 않다는 사실이 있어야 한다. -/
 def ConsentLate (w : World) : Prop :=
-  ∃ b c, BaseDay w b ∧ w.consentOn = some c ∧ dayNum b + 14 < dayNum c ∧ w.deadlineOff = some false
+  ∃ b c, BaseDay w b ∧ w.consentOn = some c ∧ dayNum b + 14 < dayNum c ∧ w.deadlineOff = some false ∧ 20110701 ≤ c
 
 /-- [법리] 부칙 제4조: 단일화 규정의 시행일(2010. 1. 1.이 아니라 2011. 7. 1.) 당시 단체교섭 중이던 노동조합은
 교섭당사자의 지위를 유지해 단일화 절차 없이 교섭을 계속할 수 있다(2012마858).
@@ -631,32 +620,23 @@ def NoRepStatus (w : World) : Prop := w.unions = some 1 ∨ w.repChosen = some f
 제29조의3 제2항(교섭단위 분리)의 "분리할 필요"는 근로조건의 차이·고용형태·교섭 관행을 종합한 평가이고 그것이 곧 결론이라
 규칙으로 옮기지 않았다. 그 쟁점은 미증명으로 둔다. -/
 
-/-- [법리] 교섭대표노동조합에 상시 사무실을 주면서 다른 노동조합에는 물리적 한계·비용 부담을 이유로, 또는 일시적 시설 이용 기회만
-주고, 사무실을 주지 않은 것에는 합리적 이유가 없다(2017다218642). -/
-def OfficeDenied (w : World) : Prop :=
-  w.treatment = some .office ∧ w.officeToRep = some true ∧ w.officeToOther = some false ∧ ∃ e, w.officeExcuse = some e
-
 /-- 단일화 절차에 참여한 다른 노동조합(조합원)을 합리적 이유 없이 차별했다. 합리적 이유가 없다는 것은 법원이 그렇게 평가한 경우에만 받는다. -/
 def FairBreach (w : World) : Prop :=
   w.participated = some true ∧
-  ((w.differed = some true ∧ w.justified = some false ∧ ∃ k, w.treatment = some k ∧ k ≠ .ratificationVote) ∨ OfficeDenied w)
+  w.differed = some true ∧ w.justified = some false ∧ ∃ k, w.treatment = some k ∧ k ≠ .ratificationVote
 
-/-- 문제 된 그 일이 공정대표의무 위반이 아니다: 다르게 대하지 않았거나 합리적 이유가 있다. 사무실은 위 법리가 따로 있어 넣지 않는다. -/
+/-- 문제 된 그 일이 공정대표의무 위반이 아니다: 다르게 대하지 않았거나 합리적 이유가 있다. -/
 def FairKept (w : World) : Prop :=
-  (∃ k, w.treatment = some k ∧ k ≠ .office) ∧
-  (w.differed = some false ∨ (w.differed = some true ∧ w.justified = some true))
+  w.differed = some false ∨ (w.differed = some true ∧ w.justified = some true)
 
 /-- [법리] 다르게 대한 일이 잠정합의안에 대한 교섭대표노동조합의 찬반투표뿐이다. 그것만으로는 위반이 아니다(2017다263192).
 정보제공·의견수렴을 빠뜨렸는지는 따로 보아야 하므로 약한 목표다. -/
 def RatificationOnly (w : World) : Prop := w.treatment = some .ratificationVote ∧ w.differed = some true
 
 theorem fair_exclusive (w : World) : ¬ (FairBreach w ∧ FairKept w) := by
-  rintro ⟨⟨_, h⟩, ⟨k, hk, ho⟩, h'⟩
-  rcases h with ⟨hd, hj, _⟩ | ⟨h, _⟩
-  · rcases h' with h' | ⟨_, h'⟩
-    · simp [hd] at h'
-    · simp [hj] at h'
-  · rw [hk] at h; cases h; exact ho rfl
+  rintro ⟨⟨_, hd, hj, _⟩, h | ⟨_, h⟩⟩
+  · simp [hd] at h
+  · simp [hj] at h
 
 /-- 시정 요청이 차별 행위가 있은 날부터 3개월 이내다(제29조의4 제2항). -/
 def RemedyTimely (w : World) : Prop :=
@@ -733,9 +713,6 @@ def World.base : World where
   participated := none
   treatment := none
   differed := none
-  officeToRep := none
-  officeToOther := none
-  officeExcuse := none
   discrimOn := none
   remedyOn := none
   deadlineOff := none
@@ -767,7 +744,7 @@ def noticeWorld (t : Date) : World :=
   { World.base with termExpired := some true, ext := some .openEnded, newAgreement := some false,
                     noticeOn := some 20100201, atDate := some t }
 example : InForce (noticeWorld 20100731) :=
-  ⟨rfl, Or.inr ⟨_, rfl, Or.inr (Or.inr rfl), Or.inr (Or.inl ⟨rfl, Or.inr (Or.inl ⟨_, 6, rfl, by decide, by decide⟩)⟩)⟩⟩
+  ⟨rfl, Or.inr ⟨_, rfl, Or.inr (Or.inr rfl), Or.inr (Or.inl ⟨rfl, Or.inr ⟨_, 6, rfl, by decide, by decide⟩⟩)⟩⟩
 example : Lapsed (noticeWorld 20100801) :=
   ⟨_, rfl, Or.inr (Or.inr rfl), Or.inr (Or.inl ⟨rfl, Or.inl ⟨_, 6, rfl, by decide, Or.inl (by decide)⟩⟩)⟩
 
@@ -806,6 +783,9 @@ example : ¬ ProcedureOk { World.base with strikeOn := some 20200301, mediationC
 /-- 조정기간을 연장했으면 10일이 지났어도 조정을 거친 것이 아니다. -/
 example : ¬ MediationDone { World.base with strikeOn := some 20200320, mediationOn := some 20200301, publicService := some false, mediationExtended := some true, mediationClosed := some false } := by
   simp [MediationDone, World.base]
+/-- 교섭이 진행 중인 동안만 이어지는 약정에서 교섭이 끝났으면 효력이 있다고 하지 않는다. -/
+example : ¬ InForce { World.base with termExpired := some true, ext := some .whileTalks, newAgreement := some false, noticeGiven := some false, talksOngoing := some false, atDate := some 19900929 } := by
+  simp [InForce, InTerm, World.base]
 /-- 시작 전의 날은 유효기간 안이 아니다. -/
 example : ¬ InTerm { World.base with concludedOn := some 20200101, termStart := some 20200101, agreedEnd := some 20211231, atDate := some 20191231 } := by
   simp [InTerm, InCap, World.base]

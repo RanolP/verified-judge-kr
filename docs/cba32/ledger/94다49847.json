@@ -163,7 +163,7 @@
    "goal": "FormDefect w",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f2))",
    "model": "concludedOn := some 19890901\nemployerSign := some .missing",
-   "note": "쟁점은 피고 사하구를 사용자로 하는 단체협약의 성립이다. 부산직할시가 자치구들의 사용자단체인지는 어휘에 없고 증명에 쓰지 않았다.",
+   "note": "쟁점은 피고 사하구를 사용자로 하는 단체협약의 성립이다. 부산직할시가 자치구들의 사용자단체인지는 어휘에 없고 증명에 쓰지 않았다. 부산시장과의 협약은 있었다. 결론은 사하구를 당사자로 한 협약으로는 성립하지 않는다는 것이다.",
    "same_case_doctrine": []
   }
  ]

@@ -198,6 +198,12 @@
      "src": "s12",
      "quote": "단체협약 제5조 제1호에서 일반직 사원은 조합원의 범위에서 제외하도록 규정되어 있고",
      "prop": "w.eligible = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "일반직 사원인 위 23 내지 37 원고들은 피고 회사의 단체협약에 의하여 조합원가입자격이 없어",
+     "prop": "w.eligible = some false"
     }
    ],
    "assessments": [],
