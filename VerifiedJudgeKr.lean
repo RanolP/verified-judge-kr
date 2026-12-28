@@ -123,3 +123,4 @@ import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Rules
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Boundary
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases

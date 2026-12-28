@@ -1,0 +1,95 @@
+{
+ "case": "63다715",
+ "area": "shmeet376",
+ "module": "C63Da715",
+ "source": "민사/대법원/대법원_1964-03-31_63다715.md",
+ "source_sha256": "f94c8e743702ac82baf7ac54babec399890ec1cedac526971915630673d8d090",
+ "court": "대법원",
+ "date": "1964-03-31",
+ "title": "보수금",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "상법 제388조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 한국화물자동차주식회사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 제1심 서울민사지법, 제2심 서울고법 1963. 5. 20. 선고 62나1381 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원 판결을 파기하고 사건을 서울고등법원에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】원고대리인의 상고이유에 대하여 원판결이 확정한 사실에 의하면 원고는 1958.7.22자 피고회사 임시주주총회의 결의에 의하여 상무취체역에 선임되어 상무취체역으로서의 임무에 종사하였고 또한 원고는 1958년과 1959년 두차례에 걸쳐 보수가 불금명목으로 취체역회의 결정에 의하여 10만환(구화)씩을 받았는바 이러한 경우에는 특단의사유 없는 한 명시이든 묵시이던 보수지급의 특약이 있었다고 인정함이 상당할 것으로서 정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다 하여 그것만으로 보수지급의특약이 전연없었다고 단정하기는 곤란할 것임에도 불구하고 이와 견해를 달리한 원판결에는 채증법칙의 위배가 아니면 이유불비의 위법이 있다할 것으로서 이점에 관한 상고논지는 이유있고 다른 논점에 대한 판단을 필요로 할것없이 원판결은 파기를 면치못할것인바 원심으로 하여금 다시 심리판단케 함이 상당하다 인정하고 민사소송법 제400조, 제406조에 의하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s7",
+   "text": "대법원판사 양회경(재판장) 방준경 홍순엽 이영섭",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "63다715-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s6",
+    "quote": "그것만으로 보수지급의특약이 전연없었다고 단정하기는 곤란할 것임에도 불구하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s6",
+     "quote": "임시주주총회의 결의에 의하여 상무취체역에 선임되어 상무취체역으로서의 임무에 종사하였고",
+     "prop": "w.office = some .director"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다",
+     "prop": "w.charterPay = some .absent"
+    },
+    {
+     "name": "f3",
+     "src": "s6",
+     "quote": "정관이나 주주총회의 결의 또는 주무부장관의 승인에 의한 보수액의 정함이 없었다",
+     "prop": "w.meetingPay = some .absent"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent",
+   "note": "상법 시행(1963. 1. 1.) 전인 1958~1959년의 보수다. 법원은 취체역회의 결정으로 두 차례 보수를 준 점에서 묵시의 특약을 인정함이 상당하다고 했다. 이사회가 준 보수는 정관·총회 근거가 아니므로 지금의 제388조 규칙은 오히려 청구를 막는 쪽이다(주주 전원 동의 여부는 판결문에 없어 PayBarred도 증명되지 않는다).",
+   "status": "unproved",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "보수 특약이 없었다고 단정할 수 없다며 채증법칙 위배·이유불비로 파기환송했고, 보수 청구가 되는지 결론을 내지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

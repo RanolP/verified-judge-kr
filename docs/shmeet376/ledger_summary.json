@@ -1,5 +1,40 @@
 {
  "area": "shmeet376",
  "pending_cases": [],
- "sets": {}
+ "sets": {
+  "calibration": {
+   "issues": 2,
+   "sentences_used": 6,
+   "lower_court_premises": 0,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "unproved": 1,
+   "unproved:rule_gap": 1
+  },
+  "validation": {
+   "issues": 3,
+   "sentences_used": 4,
+   "lower_court_premises": 0,
+   "unproved": 2,
+   "unproved:rule_gap": 1,
+   "unproved:vocab_gap": 1,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1
+  },
+  "holdout": {
+   "issues": 5,
+   "sentences_used": 7,
+   "lower_court_premises": 0,
+   "unproved": 4,
+   "unproved:court_undetermined": 1,
+   "unproved:rule_gap": 2,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "unproved:other": 1,
+   "partial": 1
+  }
+ }
 }
