@@ -1,0 +1,475 @@
+{
+ "area": "mort360",
+ "title": "근저당 확정과 피담보채권의 범위 (민법 제357조·제360조·제361조·제364조·제368조·제370조)",
+ "lean_ns": "VJK.Civil.Mortgage",
+ "lean_dir": "VerifiedJudgeKr/Civil/Mortgage",
+ "rules_module": "VerifiedJudgeKr.Civil.Mortgage.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "secured": [
+   "SecuredAt w .ownAuction",
+   "SecuredAt w .otherAuctionPaid",
+   "SecuredAt w .publicSalePaid",
+   "SecuredAt w .termEnd",
+   "SecuredAt w .termination",
+   "SecuredAt w .reorganization",
+   "SecuredAt w .bankruptcy",
+   "SecuredAt w .dealingsEnd",
+   "ScopeChanged w"
+  ],
+  "not_secured": [
+   "ExcludedByFixing w"
+  ],
+  "fixed": [
+   "Fixed w",
+   "FixedOn w 19991217"
+  ],
+  "not_fixed": [
+   "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled",
+   "Occurred w .coPropertySale ∧ ¬ Fixes w .coPropertySale"
+  ],
+  "discharged": [
+   "Discharged w"
+  ],
+  "not_discharged": [
+   "¬ Discharged w"
+  ],
+  "standing": [
+   "AcquirerStanding w"
+  ],
+  "no_standing": [
+   "¬ AcquirerStanding w"
+  ],
+  "max_reduced": [
+   "RemainingMax w 0",
+   "ReducesMax w",
+   "RemainingMax w 122498031",
+   "RemainingMax w 3040727520"
+  ],
+  "max_not_reduced": [
+   "¬ ReducesMax w"
+  ],
+  "capped": [
+   "CappedAtMax w"
+  ],
+  "excess": [
+   "ExcessToMortgagee w"
+  ],
+  "year_cap": [
+   "YearCap w"
+  ],
+  "no_year_cap": [
+   "¬ YearCap w"
+  ],
+  "transferred": [
+   "MortgageTransferred w"
+  ],
+  "survives": [
+   "MortgageSurvives w"
+  ],
+  "split_void": [
+   "SplitTransfer w"
+  ],
+  "assignor_lost": [
+   "AssignorLostShare w"
+  ],
+  "must_prove_notice": [
+   "AssigneeMustProveNotice w"
+  ],
+  "pro_rata": [
+   "ProRata w"
+  ],
+  "debtor_first": [
+   "DebtorFirst w ∧ ¬ ProRata w"
+  ],
+  "subrogates": [
+   "JuniorSubrogates w",
+   "ViaSurety w",
+   "SubrogationLimit w 386850152",
+   "SubrogationLimit w 163149847"
+  ],
+  "no_subrogation": [
+   "¬ JuniorReachesOther w",
+   "¬ JuniorSubrogates w",
+   "ViaSuretyBarred w",
+   "SubrogationCutOff w"
+  ],
+  "priority_lost": [
+   "PriorityLostByRelease w"
+  ],
+  "fund_covered": [
+   "FundCovered w"
+  ],
+  "fund_not_covered": [
+   "¬ FundCovered w"
+  ],
+  "priority": [
+   "SubrogationPriority w"
+  ],
+  "no_priority": [
+   "SubrogationLost w"
+  ],
+  "restitution": [
+   "Restitution w"
+  ],
+  "no_restitution": [
+   "NoRestitution w"
+  ],
+  "jeonse_ended": [
+   "JeonseLienEnded w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "SecuredAt w .ownAuction",
+  "SecuredAt w .otherAuctionPaid",
+  "SecuredAt w .publicSalePaid",
+  "SecuredAt w .termEnd",
+  "SecuredAt w .termination",
+  "SecuredAt w .reorganization",
+  "SecuredAt w .bankruptcy",
+  "SecuredAt w .dealingsEnd",
+  "ScopeChanged w",
+  "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled",
+  "Occurred w .coPropertySale ∧ ¬ Fixes w .coPropertySale",
+  "AcquirerStanding w",
+  "¬ AcquirerStanding w",
+  "ReducesMax w",
+  "¬ ReducesMax w",
+  "¬ YearCap w",
+  "MortgageSurvives w",
+  "AssigneeMustProveNotice w",
+  "ViaSurety w",
+  "JeonseLienEnded w",
+  "FundCovered w"
+ ],
+ "conclusion_ko": {
+  "secured": "그 채권은 근저당권으로 담보된다",
+  "not_secured": "그 채권은 근저당권으로 담보되지 않는다",
+  "fixed": "피담보채권이 확정되었다",
+  "not_fixed": "그 사건으로는 피담보채권이 확정되지 않는다",
+  "discharged": "근저당권의 소멸(말소)을 구할 수 있다",
+  "not_discharged": "근저당권의 소멸(말소)을 구할 수 없다",
+  "standing": "제364조의 제3취득자로서 소멸을 청구할 지위가 있다",
+  "no_standing": "제364조의 제3취득자가 아니다",
+  "max_reduced": "먼저 우선변제받은 만큼 나머지 목적물의 최고액이 준다",
+  "max_not_reduced": "받은 돈이 최고액에서 공제되지 않는다",
+  "capped": "우선변제가 최고액에서 막힌다",
+  "excess": "최고액을 넘는 채권도 근저당권자가 배당받는다",
+  "year_cap": "지연배상은 1년분으로 제한된다",
+  "no_year_cap": "지연배상 1년분 제한을 주장할 수 없다",
+  "transferred": "근저당권이 채권과 함께 이전되었다",
+  "survives": "근저당권이 소멸하지 않는다",
+  "split_void": "채권과 분리한 저당권 양도는 효력이 없다",
+  "assignor_lost": "채권을 양도한 근저당권 명의인은 배당받을 수 없다",
+  "must_prove_notice": "양수인이 대항요건을 증명해야 한다",
+  "pro_rata": "경매대가에 비례해 분담한다",
+  "debtor_first": "채무자 소유 부동산의 대가에서 먼저 배당한다",
+  "subrogates": "후순위저당권자가 다른 부동산의 저당권에서 변제받을 수 있다",
+  "no_subrogation": "후순위저당권자가 다른 부동산의 저당권을 대위할 수 없다",
+  "priority_lost": "포기한 한도에서 후순위자에게 우선하지 못한다",
+  "fund_covered": "물상대위의 대상이다",
+  "fund_not_covered": "물상대위의 대상이 아니다",
+  "priority": "물상대위로 우선변제를 받는다",
+  "no_priority": "물상대위로 우선변제를 받지 못한다",
+  "restitution": "소유자에게 부당이득을 구할 수 있다",
+  "no_restitution": "배당받은 다른 채권자에게 부당이득을 구할 수 없다",
+  "jeonse_ended": "전세권 자체에는 저당권을 실행할 수 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "covered",
+  "settleNoticeValid",
+  "dealingsOver",
+  "otherOwnersApply",
+  "overShare",
+  "noRecourse",
+  "otherFundCovered"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "Occurred",
+  "MayTerminate",
+  "Fixes",
+  "SettledOn",
+  "Fixed",
+  "FixedOn",
+  "AroseAfter",
+  "AroseBefore",
+  "ExcludedByFixing",
+  "SecuredAt",
+  "ScopeChanged",
+  "LimitedToMax",
+  "CostIs",
+  "PaidWhole",
+  "PaidMax",
+  "Discharged",
+  "AcquirerStanding",
+  "OverMax",
+  "CappedAtMax",
+  "ExcessToMortgagee",
+  "ThirdParty",
+  "YearCap",
+  "DelayUnsecured",
+  "MortgageTransferred",
+  "SplitTransfer",
+  "AssignorLostShare",
+  "MortgageSurvives",
+  "AssigneeMustProveNotice",
+  "SameSide",
+  "ProRata",
+  "DebtorFirst",
+  "proRataShare",
+  "Shares",
+  "JuniorSubrogates",
+  "SubrogationLimit",
+  "SubrogationCutOff",
+  "ViaSurety",
+  "ViaSuretyBarred",
+  "JuniorReachesOther",
+  "PriorityLostByRelease",
+  "ReducesMax",
+  "RemainingMax",
+  "FundCovered",
+  "BeforePayout",
+  "ByDeadline",
+  "Exercised",
+  "SubrogationPriority",
+  "SubrogationLost",
+  "Restitution",
+  "NoRestitution",
+  "JeonseLienEnded"
+ ],
+ "doctrines": {
+  "fix_own": {
+   "text": "근저당권자가 스스로 경매를 신청하면 신청 때 확정된다. 개시결정 뒤에 신청을 취하해도 확정은 유지된다",
+   "sources": [
+    "89다카15601",
+    "91다17979",
+    "97다26104"
+   ]
+  },
+  "fix_paid": {
+   "text": "다른 사람이 신청한 경매·공매에서는 매각대금 완납 때 확정된다. 신청만으로는 확정되지 않는다",
+   "sources": [
+    "99다26085",
+    "2001두7329"
+   ]
+  },
+  "fix_reorg": {
+   "text": "회사정리·회생절차 개시결정으로 확정된다",
+   "sources": [
+    "99다66649",
+    "2005다38300"
+   ]
+  },
+  "fix_settle": {
+   "text": "존속기간·결산기를 정하지 않은 근저당은 언제든 해지할 수 있고, 약정에 따른 결산기 지정으로 확정된다. 제3취득자도 원용할 수 있다",
+   "sources": [
+    "2001다47528",
+    "2002다7176"
+   ]
+  },
+  "fix_dealings_end": {
+   "text": "계속적 거래가 끝나 원본이 더 생기지 않게 되면 확정된다",
+   "sources": [
+    "2001다77888"
+   ]
+  },
+  "fix_per_property": {
+   "text": "공동근저당에서 일부 목적물이 다른 사람의 신청으로 팔려도 나머지 목적물의 피담보채권은 다른 확정사유가 없으면 확정되지 않는다",
+   "sources": [
+    "2015다50637"
+   ]
+  },
+  "accessory": {
+   "text": "확정 전에 생긴 원본의 이자·지연손해금은 확정 뒤에 생긴 것도 최고액 안에서 담보된다",
+   "sources": [
+    "2005다38300",
+    "2023다202532"
+   ]
+  },
+  "scope_change": {
+   "text": "확정 전에는 당사자 합의로 채무의 범위나 채무자를 바꿀 수 있고 이해관계인의 승낙은 필요 없다",
+   "sources": [
+    "2021다255648",
+    "2021다264161"
+   ]
+  },
+  "pay_all": {
+   "text": "채무자 겸 설정자(연대보증인 겸 설정자)는 최고액이 아니라 채무 전액을 갚아야 말소를 구할 수 있다",
+   "sources": [
+    "80다2712",
+    "2000다59081",
+    "72다485"
+   ]
+  },
+  "pay_max": {
+   "text": "물상보증인·제3취득자는 최고액과 실행비용만 갚으면 소멸을 구할 수 있다",
+   "sources": [
+    "74다998",
+    "71마251"
+   ]
+  },
+  "acquirer": {
+   "text": "압류 뒤에 소유권을 얻은 사람도 제3취득자이고, 후순위근저당권자는 제3취득자가 아니다",
+   "sources": [
+    "74마440",
+    "2005다17341"
+   ]
+  },
+  "year_third": {
+   "text": "지연배상 1년분 제한은 제3자를 위한 것이고 채무자·설정자는 주장할 수 없다",
+   "sources": [
+    "90다8855"
+   ]
+  },
+  "transfer": {
+   "text": "저당권 양도의 물권적 합의는 양도인과 양수인 사이에 있으면 되고 채무자·물상보증인의 합의는 필요 없다",
+   "sources": [
+    "2002다15412"
+   ]
+  },
+  "assignor": {
+   "text": "채권을 양도한 근저당권 명의인은 배당받을 지위가 없고, 이전등기가 늦어도 근저당권은 소멸하지 않는다",
+   "sources": [
+    "2001다77888"
+   ]
+  },
+  "notice_burden": {
+   "text": "채무자가 대항요건의 흠을 다투면 양수인이 증명해야 한다",
+   "sources": [
+    "2024마6339"
+   ]
+  },
+  "mixed_owner": {
+   "text": "채무자 소유와 물상보증인 소유가 섞이면 제368조가 적용되지 않고 채무자 소유의 대가에서 먼저 배당한다. 채무자 소유의 후순위자는 물상보증인 소유에 대위하지 못한다",
+   "sources": [
+    "95마500",
+    "2008다41475",
+    "2013다207996",
+    "2014다231965"
+   ]
+  },
+  "same_surety": {
+   "text": "공동저당물이 모두 같은 물상보증인 소유이면 제368조 제2항이 적용되고, 소유자의 지위는 후순위권 설정 당시로 본다",
+   "sources": [
+    "2021다247258"
+   ]
+  },
+  "via_surety": {
+   "text": "물상보증인이 변제자대위로 얻은 저당권에서 그의 후순위저당권자가 물상대위처럼 우선변제를 받는다",
+   "sources": [
+    "93다25417",
+    "2001다21854"
+   ]
+  },
+  "no_recourse": {
+   "text": "구상권 없는 물상보증인의 후순위저당권자는 물상대위하지 못한다",
+   "sources": [
+    "2013다41097"
+   ]
+  },
+  "release": {
+   "text": "선순위자가 다른 목적물의 저당권을 포기하면 후순위자가 대위할 수 있었던 한도에서 우선하지 못한다",
+   "sources": [
+    "2009다41250",
+    "2010다99132"
+   ]
+  },
+  "cut_off": {
+   "text": "대위등기 없이 말소된 뒤 권리를 얻은 제3자에게는 대위를 주장하지 못한다",
+   "sources": [
+    "2012다99341"
+   ]
+  },
+  "max_deduct": {
+   "text": "공동근저당권자가 우선변제권을 행사해 받은 만큼 나머지 목적물의 최고액이 준다. 임의변제는 공제하지 않는다",
+   "sources": [
+    "2013다16992",
+    "2015다50637",
+    "2011다68012",
+    "2005다14502",
+    "2010다3681"
+   ]
+  },
+  "fund_kinds": {
+   "text": "화재보험금·전세금반환채권은 물상대위의 대상이고 협의취득 대금은 아니다",
+   "sources": [
+    "80다2109",
+    "2004다52798",
+    "95마684",
+    "2013다91672"
+   ]
+  },
+  "subro_deadline": {
+   "text": "물상대위는 저당권자가 스스로 늦어도 배당요구의 종기(공탁사유신고 때)까지 행사해야 한다. 압류명령은 송달로 효력이 생긴다",
+   "sources": [
+    "94다25728",
+    "98다62688",
+    "2000다4272",
+    "2002다13539",
+    "2017다276631"
+   ]
+  },
+  "no_restitution": {
+   "text": "물상대위를 행사하지 않은 저당권자는 배당받은 다른 채권자에게 부당이득을 구하지 못한다",
+   "sources": [
+    "94다25728",
+    "2002다33137",
+    "2010다46756"
+   ]
+  },
+  "owner_restitution": {
+   "text": "소유자가 대위물을 받으면 저당권자에게 부당이득을 반환해야 한다",
+   "sources": [
+    "2008다17656"
+   ]
+  },
+  "jeonse": {
+   "text": "존속기간이 끝난 전세권 자체에는 저당권을 실행할 수 없다",
+   "sources": [
+    "95마684"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/민법/법률/제357조/index.tsv",
+   "article": "제357조",
+   "note": "근저당"
+  },
+  {
+   "path": "data/statutes/민법/법률/제360조/index.tsv",
+   "article": "제360조",
+   "note": "피담보채권의 범위"
+  },
+  {
+   "path": "data/statutes/민법/법률/제361조/index.tsv",
+   "article": "제361조",
+   "note": "저당권의 처분제한"
+  },
+  {
+   "path": "data/statutes/민법/법률/제364조/index.tsv",
+   "article": "제364조",
+   "note": "제삼취득자의 변제"
+  },
+  {
+   "path": "data/statutes/민법/법률/제368조/index.tsv",
+   "article": "제368조",
+   "note": "공동저당과 대가의 배당, 차순위자의 대위"
+  },
+  {
+   "path": "data/statutes/민법/법률/제370조/index.tsv",
+   "article": "제370조",
+   "note": "준용규정"
+  },
+  {
+   "path": "data/statutes/민법/법률/제342조/index.tsv",
+   "article": "제342조",
+   "note": "물상대위(제370조가 준용)"
+  }
+ ]
+}

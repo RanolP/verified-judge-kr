@@ -1,0 +1,682 @@
+[
+ {
+  "id": "2000다4272-1",
+  "case": "2000다4272",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "가압류만 한 저당권자가 배당요구 종기 뒤 배당기일 전에 물상대위 압류·전부명령을 받은 경우 우선변제를 받는가"
+ },
+ {
+  "id": "2000다59081-1",
+  "case": "2000다59081",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 겸 근저당권설정자는 채권최고액만 변제하면 말소를 구할 수 있는가, 최고액을 넘는 채권 전액을 변제해야 하는가"
+ },
+ {
+  "id": "2001다21854-1",
+  "case": "2001다21854",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "먼저 경매된 물상보증인 소유 부동산의 후순위근저당권자가 다른 물상보증인 부동산의 1순위 근저당권에 물상대위할 수 있는가"
+ },
+ {
+  "id": "2001다21854-2",
+  "case": "2001다21854",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "피담보채무 소멸을 이유로 한 1순위 근저당권 말소등기가 유효한가(회복등기 청구 가부)"
+ },
+ {
+  "id": "2001다47528-1",
+  "case": "2001다47528",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3취득자의 해지 의사표시로 피담보채무가 약정에 따라 확정되었는가, 그 시점은 언제인가"
+ },
+ {
+  "id": "2001다47528-2",
+  "case": "2001다47528",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3취득자는 최고액에서 이미 대위변제한 금액을 뺀 1,000만 원 범위에서 변제하고 소멸을 청구할 수 있는가"
+ },
+ {
+  "id": "2001다77888-1",
+  "case": "2001다77888",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "기본거래가 끝난 뒤 채권양도 무렵 피담보채권이 확정되어 보통의 저당권으로 되었는가"
+ },
+ {
+  "id": "2001다77888-2",
+  "case": "2001다77888",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "피담보채권만 먼저 양도되고 저당권이전등기가 없어 귀속이 달라지면 근저당권이 소멸·무효로 되는가"
+ },
+ {
+  "id": "2001다77888-3",
+  "case": "2001다77888",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "피담보채권을 양도하고 등기명의만 남은 근저당권자가 피담보채권의 변제(배당)를 받을 수 있는가"
+ },
+ {
+  "id": "2001두7329-1",
+  "case": "2001두7329",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "조세채권자의 체납처분(공매)에서 압류일 이후 매수대금 완납 전에 한 선순위 근저당권자의 대출금이 담보되는가"
+ },
+ {
+  "id": "2002다13539-1",
+  "case": "2002다13539",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "물상대위 압류·전부명령이 배당요구 종기 뒤에 제3채무자에게 송달된 경우(신청은 종기 전이라도) 우선변제를 받는가"
+ },
+ {
+  "id": "2002다15412-1",
+  "case": "2002다15412",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권부 채권 양도에 물상보증인의 동의가 필요한가, 동의 없이도 근저당권 양도가 유효한가"
+ },
+ {
+  "id": "2002다15412-2",
+  "case": "2002다15412",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "포괄적으로 정한 피담보채권에 구상금채권도 포함되어, 공사대금채권이 소멸하였다 해도 피담보채권 소멸을 인정할 수 없는가"
+ },
+ {
+  "id": "2002다33137-1",
+  "case": "2002다33137",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "물상대위권을 행사하지 않은 저당권자가 공탁금을 출급받은 다른 채권자에게 부당이득반환을 구할 수 있는가"
+ },
+ {
+  "id": "2002다7176-1",
+  "case": "2002다7176",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3취득자가 최고액을 넘는 금액을 대위변제하였다는 사실만으로 근저당권 말소를 청구할 수 있는가"
+ },
+ {
+  "id": "2002다7176-2",
+  "case": "2002다7176",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "매매대금에서 채권최고액을 공제하였다는 사정만으로 매수인이 채무를 인수하여 제3취득자 지위를 잃는가"
+ },
+ {
+  "id": "2004다52798-1",
+  "case": "2004다52798",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "저당목적물이 소실된 경우 저당권자가 저당권설정자의 화재보험금청구권에 물상대위할 수 있는가"
+ },
+ {
+  "id": "2005다14502-1",
+  "case": "2005다14502",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동담보 일부의 수용보상금 배당절차에서 최고액 전액을 배당받은 공동근저당권자가 나머지 부동산 경매에서 다시 우선변제권을 행사할 수 있는가"
+ },
+ {
+  "id": "2005다17341-1",
+  "case": "2005다17341",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위근저당권자가 선순위근저당권의 채권최고액과 경매비용을 변제공탁하고 민법 364조로 소멸을 청구할 수 있는가"
+ },
+ {
+  "id": "2005다38300-1",
+  "case": "2005다38300",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 회사의 정리절차 개시로 원본채권이 확정된 뒤 발생한 이자·지연손해금도 근저당권으로 담보되는가"
+ },
+ {
+  "id": "2005다38300-2",
+  "case": "2005다38300",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 재산의 배당으로 원본 대부분이 변제되면 제3취득자(원고)의 책임이 소멸·감축되는가"
+ },
+ {
+  "id": "2005다74108-1",
+  "case": "2005다74108",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권의 피담보채무가 확정되었는지와 확정 피담보채무액(소멸청구에 드는 비용)이 채권최고액인지"
+ },
+ {
+  "id": "2008다17656-1",
+  "case": "2008다17656",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "저당권자의 압류 전에 수용보상금을 수령한 저당물 소유자가 채권최고액 한도의 피담보채권액을 부당이득으로 반환할 의무가 있는가"
+ },
+ {
+  "id": "2008다41475-1",
+  "case": "2008다41475",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유와 물상보증인 소유 부동산이 동시배당될 때 368조 1항의 비례안분이 적용되는가"
+ },
+ {
+  "id": "2008다72318-1",
+  "case": "2008다72318",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동근저당 목적물의 순차 경매로 배당받은 원본·지연이자 합산액이 채권최고액을 초과했다는 것만으로 피담보채권이 모두 소멸하는가"
+ },
+ {
+  "id": "2008다72318-2",
+  "case": "2008다72318",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위저당권자가 선순위 공동저당권자의 변제 전에도 368조 2항 대위에 관한 보호받을 기대를 가지는가(물권법정주의 위반 여부)"
+ },
+ {
+  "id": "2009다41250-1",
+  "case": "2009다41250",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "선순위 공동근저당권자가 피담보채권 변제 전 일부 부동산(20세대)의 근저당권을 포기한 경우 후순위자가 대위할 수 있었던 한도에서 후순위자에 우선하여 배당받을 수 있는가"
+ },
+ {
+  "id": "2010다3681-1",
+  "case": "2010다3681",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 겸 근저당권설정자가 공동저당물을 임의매각해 피담보채권 일부를 임의변제한 경우 공동근저당권자의 우선변제권 한도(최고액)에서 그 변제액이 공제되는가"
+ },
+ {
+  "id": "2010다46756-1",
+  "case": "2010다46756",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "저당권자가 물상대위권을 행사하기 전에 세무서장이 보상금청구권을 압류·추심하여 보상금을 지급받은 경우 부당이득반환을 구할 수 있는가"
+ },
+ {
+  "id": "2010다46756-2",
+  "case": "2010다46756",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "물상대위권을 행사하지 않은 저당권의 피담보채권이 국세징수법 제81조 제1항 제3호의 배분 대상 채권인가"
+ },
+ {
+  "id": "2010다99132-1",
+  "case": "2010다99132",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "선순위 공동근저당권자가 배당 전 다른 공유지분의 근저당권을 포기한 경우 후순위자가 대위할 수 있었던 한도에서 우선배당받을 수 있는가"
+ },
+ {
+  "id": "2010다99132-2",
+  "case": "2010다99132",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위자의 대위 기대가 발생한 뒤 다른 공동저당 지분이 제3자에게 양도되면 그 지위가 영향을 받는가"
+ },
+ {
+  "id": "2011다68012-1",
+  "case": "2011다68012",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동근저당권자가 선행 경매에서 채권최고액 전액을 배당받은 뒤 나머지 목적 부동산의 공동근저당권이 존속하는가"
+ },
+ {
+  "id": "2012다5643-1",
+  "case": "2012다5643",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자·물상보증인 공유 부동산의 채무자 지분이 부담하는 피담보채권액이 전액인가 지분 비율액인가(증여의 사해행위 판단 전제)"
+ },
+ {
+  "id": "2012다99341-1",
+  "case": "2012다99341",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "먼저 경매된 ①부동산의 후순위근저당권자가 ③부동산의 선순위 공동근저당권을 대위할 수 있는가(이시배당)"
+ },
+ {
+  "id": "2012다99341-2",
+  "case": "2012다99341",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "대위등기 없이 저당권등기가 말소된 뒤 ③부동산을 취득한 제3취득자에게 후순위저당권자가 대위를 주장할 수 있는가"
+ },
+ {
+  "id": "2013다16992-1",
+  "case": "2013다16992",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동근저당권자가 선행 회생절차에서 우선변제받은 금액에 관하여 나머지 목적 부동산의 공매절차에서 다시 우선변제권을 행사할 수 있는가(최고액 공제)"
+ },
+ {
+  "id": "2013다207996-1",
+  "case": "2013다207996",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유 부동산이 먼저 경매된 경우 그 후순위근저당권자가 물상보증인 소유 부동산의 공동근저당권을 대위할 수 있는가"
+ },
+ {
+  "id": "2013다41097-1",
+  "case": "2013다41097",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "실질적 채무자인 물상보증인 소유 지분의 후순위저당권자가 등기상 채무자 소유 지분의 선순위 공동근저당권에 물상대위할 수 있는가"
+ },
+ {
+  "id": "2013다91672-1",
+  "case": "2013다91672",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "전세권설정자가 전세권자에 대한 대여금채권과의 상계로, 물상대위권을 행사한 전세권저당권자에게 대항할 수 있는가"
+ },
+ {
+  "id": "2014다231965-1",
+  "case": "2014다231965",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 지분과 물상보증인(연대보증인 겸임) 지분의 동시배당에서 채무자 지분 대가부터 배당하고 부족분만 물상보증인 지분에서 배당해야 하는가"
+ },
+ {
+  "id": "2015다50637-1",
+  "case": "2015다50637",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3자 신청 경매에 소극적으로 참가해 우선배당받은 경우 나머지 목적 부동산에 관한 피담보채권도 확정되는가"
+ },
+ {
+  "id": "2015다50637-2",
+  "case": "2015다50637",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "선행 경매에서 최고액에 못 미치는 금액을 우선배당받은 뒤 나머지 부동산의 근저당권은 어느 범위에서 존속하는가"
+ },
+ {
+  "id": "2015다50637-3",
+  "case": "2015다50637",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "선행 경매 배당 뒤의 추가 대출금채권이 나머지 부동산 근저당권의 피담보채권이 되는가"
+ },
+ {
+  "id": "2017다256668-1",
+  "case": "2017다256668",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "물상대위 압류신청서에 부대채권을 신청일 무렵까지로 적은 근저당권자가 배당기일까지의 부대채권도 우선배당받을 수 있는가"
+ },
+ {
+  "id": "2017다276631-1",
+  "case": "2017다276631",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공탁사유 신고 뒤에 배당요구한 근저당권부 채권의 압류·추심권자가 수용보상금에서 물상대위로 우선변제를 받을 수 있는가"
+ },
+ {
+  "id": "2018다286994-1",
+  "case": "2018다286994",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권설정자에 대한 회생절차개시결정 이후 새로 발생한 물품대금 원본채권이 배당금 3억 원에 포함되어 있는가(근저당권자가 전액 수령할 수 있는가)"
+ },
+ {
+  "id": "2020다258893-1",
+  "case": "2020다258893",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동근저당권과 동순위 가압류채권이 있는 경우 동시배당의 경매대가에서 동순위채권 안분액도 공제하는가"
+ },
+ {
+  "id": "2020다258893-2",
+  "case": "2020다258893",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "안분된 경매대가 합계가 최고액에 못 미칠 때 근저당권자의 배당액은 얼마인가"
+ },
+ {
+  "id": "2021다247258-1",
+  "case": "2021다247258",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "변제자대위로 근저당권을 이전받은 제3취득자(피고)가 후순위 전세권자(원고)의 대위 가능 범위 2억 3,000만 원에서 우선배당받을 수 있는가"
+ },
+ {
+  "id": "2021다247258-2",
+  "case": "2021다247258",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위 전세권자가 전세금 2억 3,000만 원 전액에 관하여 368조 2항 대위 지위를 가지는가"
+ },
+ {
+  "id": "2021다247258-3",
+  "case": "2021다247258",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위 전세권 설정 뒤 공동저당 부동산이 제3자(피고)나 채무자(소외 2)에게 양도되면 후순위자의 대위 지위가 영향을 받는가"
+ },
+ {
+  "id": "2021다255648-1",
+  "case": "2021다255648",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "설정 뒤 당사자 합의만으로(후순위권리자 승낙·변경등기 없이) 추가된 중소기업자금 대출채무가 근저당권으로 담보되는가"
+ },
+ {
+  "id": "2021다255648-2",
+  "case": "2021다255648",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "피고가 추가된 채무까지 포함한 채권액을 초과하여 토지 매각대금을 배당받았는가"
+ },
+ {
+  "id": "2021다264161-1",
+  "case": "2021다264161",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "설정 뒤 전용신청(합의)으로 추가된 3차 대출채무가 근저당권으로 담보되는가"
+ },
+ {
+  "id": "2022다279788-1",
+  "case": "2022다279788",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "자동차등록이 적법하게 직권말소된 뒤에도 저당권자가 차체에 물상대위권을 보유하는가"
+ },
+ {
+  "id": "2022다279788-2",
+  "case": "2022다279788",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3자 명의 신규등록으로 저당권자가 저당권(물상대위권)을 상실하는가"
+ },
+ {
+  "id": "2022다300248-1",
+  "case": "2022다300248",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권자의 경매신청 후 배당기일까지 발생한 경비용역비 채권이 근저당권으로 담보되는가"
+ },
+ {
+  "id": "2022다300248-2",
+  "case": "2022다300248",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "경매신청 후의 경비용역비가 민법 제360조의 근저당권 실행비용 등에 해당하는가"
+ },
+ {
+  "id": "2022다300248-3",
+  "case": "2022다300248",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "경매신청 전(2020. 2. 7.~3. 6. 이전)에 발생한 경비용역비가 피담보채권액에 포함되는가"
+ },
+ {
+  "id": "2023다202532-1",
+  "case": "2023다202532",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "확정(경매신청) 후 지급명령으로 소송촉진법 이율이 적용되어 증가한 지연손해금이 근저당권으로 담보되는가"
+ },
+ {
+  "id": "2024마6339-1",
+  "case": "2024마6339",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자가 채권양도 대항요건 흠결을 이유로 매각허가결정에 즉시항고한 경우 근저당권부 채권의 양수인인 신청채권자가 대항요건을 증명하여야 하는가"
+ },
+ {
+  "id": "2024마6339-2",
+  "case": "2024마6339",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "양수인인 △△△공사가 피담보채권 양도의 대항요건을 갖추었는가"
+ },
+ {
+  "id": "71마251-1",
+  "case": "71마251",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "경매개시결정 기입등기 후 소유권을 취득한 제3취득자가 채권최고액과 경매비용만 변제공탁하고 근저당권 소멸을 청구할 수 있는가(최고액 초과 담보 특약 있음)"
+ },
+ {
+  "id": "72다485-1",
+  "case": "72다485",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무 총액이 최고액을 넘는데 연대보증인 겸 근저당권설정자가 최고액과 경매비용만 변제공탁하면 근저당권이 소멸하는가"
+ },
+ {
+  "id": "74다998-1",
+  "case": "74다998",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 아닌 근저당권설정자(물상보증인)가 채권최고액과 경매비용만 변제공탁하고 근저당권설정등기 말소를 구할 수 있는가"
+ },
+ {
+  "id": "74마440-1",
+  "case": "74마440",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "경매개시결정으로 압류 효력이 생긴 뒤 소유권을 취득한 자도 민법 364조의 제3취득자로서 피담보채권을 변제하고 저당권 소멸을 청구할 수 있는가"
+ },
+ {
+  "id": "80다2109-1",
+  "case": "80다2109",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "특례법상 협의취득으로 토지 소유권이 넘어간 경우 저당권자가 보상금에 물상대위할 수 있는가"
+ },
+ {
+  "id": "80다2712-1",
+  "case": "80다2712",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 겸 근저당권설정자가 채권최고액과 지연손해금만 변제공탁하면 피담보채권이 소멸하는가"
+ },
+ {
+  "id": "89다카15601-1",
+  "case": "89다카15601",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권자가 스스로 경매신청을 한 뒤 취하된 경우, 신청 후 새로 대여한 채권(설정자의 연대보증)이 그 근저당권으로 담보되는가"
+ },
+ {
+  "id": "90다8855-1",
+  "case": "90다8855",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자(양도담보설정자)가 양도담보권자에게 민법 360조 단서(지연배상 1년분)에 의한 피담보채권 제한을 주장할 수 있는가"
+ },
+ {
+  "id": "91다17979-1",
+  "case": "91다17979",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "대위변제 구상금채권을 담보하는 근저당권의 피담보채무가 대위변제액 변제공탁으로 소멸하여 등기를 말소할 것인가"
+ },
+ {
+  "id": "91다17979-2",
+  "case": "91다17979",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "(가정적 판단) 경매신청 이후 발생한 원금채권이 근저당권에 의하여 담보되는가"
+ },
+ {
+  "id": "93다25417-1",
+  "case": "93다25417",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미경매 물상보증인(원고)이 피담보채무 소멸만으로 공동근저당권설정등기의 말소를 구할 수 있는가"
+ },
+ {
+  "id": "93다25417-2",
+  "case": "93다25417",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "먼저 경매된 물상보증인 소유 부동산의 후순위저당권자가 물상보증인이 대위취득한 1번저당권에 물상대위할 수 있는가"
+ },
+ {
+  "id": "93다25417-3",
+  "case": "93다25417",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유 제3부동산의 후순위저당권에 368조 2항 대위가 인정되는가"
+ },
+ {
+  "id": "94다25728-1",
+  "case": "94다25728",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "배당요구 종기(공탁사유신고) 뒤에 물상대위 압류·전부명령을 받은 저당권자가 배당절차에서 우선변제를 받는가"
+ },
+ {
+  "id": "94다25728-2",
+  "case": "94다25728",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "우선변제를 못 받은 저당권자가 배당받은 다른 채권자(피고)에게 부당이득반환을 구할 수 있는가"
+ },
+ {
+  "id": "95마500-1",
+  "case": "95마500",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "채무자 소유 부동산이 먼저 경매된 경우 그 후순위저당권자가 368조 2항 후단으로 물상보증인 소유 부동산의 1번 공동저당권을 대위할 수 있는가"
+ },
+ {
+  "id": "95마684-1",
+  "case": "95마684",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "존속기간이 만료된 전세권 자체에 대하여 전세권저당권자가 경매를 신청할 수 있는가"
+ },
+ {
+  "id": "96다21058-1",
+  "case": "96다21058",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3자가 이미 압류하여 변형물이 특정된 경우 저당권자가 스스로 압류하지 않고도 물상대위권을 행사할 수 있는가"
+ },
+ {
+  "id": "97다26104-1",
+  "case": "97다26104",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근저당권자의 경매신청 후 대출금이 완제되면 근저당권이 소멸하는가(확정 후 부종성)"
+ },
+ {
+  "id": "98다62688-1",
+  "case": "98다62688",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제3채무자가 저당권자를 피공탁자로 적고 저당권 증명서류까지 냈으나 저당권자 자신이 배당요구를 하지 않은 경우 우선배당을 받는가"
+ },
+ {
+  "id": "99다26085-1",
+  "case": "99다26085",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "후순위 근저당권자가 경매신청한 경우 선순위 근저당권의 피담보채권이 경매절차 개시를 안 날의 다음날 확정되는가(아니면 경락대금 완납 시인가)"
+ },
+ {
+  "id": "99다66649-1",
+  "case": "99다66649",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "회사정리절차개시결정 이후 취득한 채권이 근저당권에 의하여 담보되어 배당받을 수 있는가"
+ }
+]
