@@ -146,16 +146,12 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "served_sentence"
-   ],
+   "doctrines_used": [],
    "model": "sentenceMonths := some 36\nparoleCompleted := some true\nparoledOn := some 19700620\nmonthsLeft := some 3\nnoticeOn := some 19740530\nservice := some .active",
-   "status": "proved",
-   "goal": "¬ Evasion w",
-   "proof": "refine not_evasion_of_void w (Or.inr (Or.inr ⟨hf.f6, 36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))",
-   "same_case_doctrine": [
-    "served_sentence"
-   ]
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "옛 병역법 제33조 단서는 형이 감면되어 3년 미만이 되면 징집 제외에서 뺀다. 그 형이 감면되지 않았다는 인정이 판결문에 없다. 감면이라는 말은 검사의 상고이유(s9·s10)에만 나오고, 그 내용도 가석방이 감면에 해당한다는 법률 주장이다. \"장기 3년의 징역형의 복역을 완료한 것으로 간주된다\"(s13)는 가석방의 효과에 관한 법적 판단이라 감면이 없었다는 사실로 읽지 않았다."
   }
  ]
 }

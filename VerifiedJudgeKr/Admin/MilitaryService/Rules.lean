@@ -115,6 +115,8 @@ structure World where
   examCallOnly : Option Bool
   /-- 선고받은 징역의 (장기) 개월 수. -/
   sentenceMonths : Option Nat
+  /-- 그 형이 감면되어 3년 미만이 되었는지. 그렇지 않다고 인정됐을 때만 `some false`다. -/
+  commutedBelow3 : Option Bool
   /-- 가석방된 날. -/
   paroledOn : Option Date
   /-- 가석방 때 남은 형기(개월). -/
@@ -334,13 +336,15 @@ def RefusedReceipt (w : World) : Prop := w.receiver = some .refused
 * [법리] 입영일 전에 전제인 편입처분이 취소되면 입영명령이 없는 것이 된다(71도1521).
 * [법리] 지원자가 병적에 편입되기 전에 받은 선발시험 응시 통지에 응하지 않은 것은 입영 기피가 아니다(71도2379).
 * 3년 이상의 징역을 받은 사람은 현역병 징집에서 제외된다(1971. 1. 1. 시행 법률 제2259호 제33조. 75도3434의 인용으로만 확인).
+  같은 조 단서에 따라 그 형이 감면되어 3년 미만이 되면 제외되지 않는다. 감면되지 않았다고 인정되어야 서고, 모르면 서지 않는다.
   [법리] 가석방된 사람도 그 처분이 실효·취소되지 않고 남은 형기가 지나면 형의 집행을 마친 것으로 보아
   제외된다(75도3434, 형법 제76조 제1항). 남은 형기가 통지 전에 지났어야 하고(한 달을 31일로 넉넉히 셈),
   그 법이 시행된 때의 통지로 제한한다. -/
 def VoidOrder (w : World) : Prop :=
   (∃ c e, w.orderCancelledOn = some c ∧ w.enlistOn = some e ∧ c < e) ∨
   (w.volunteerNotEnrolled = some true ∧ w.examCallOnly = some true) ∨
-  (w.service = some .active ∧ ∃ m p k n, w.sentenceMonths = some m ∧ 36 ≤ m ∧ w.paroleCompleted = some true ∧
+  (w.service = some .active ∧ ∃ m p k n, w.sentenceMonths = some m ∧ 36 ≤ m ∧
+    w.commutedBelow3 = some false ∧ w.paroleCompleted = some true ∧
     w.paroledOn = some p ∧ w.monthsLeft = some k ∧ w.noticeOn = some n ∧
     dayNum p + 31 * k < dayNum n ∧ 19710101 ≤ n ∧ n < 19840101)
 
@@ -607,6 +611,7 @@ def World.base : World where
   volunteerNotEnrolled := none
   examCallOnly := none
   sentenceMonths := none
+  commutedBelow3 := none
   paroledOn := none
   monthsLeft := none
   paroleCompleted := none
@@ -751,7 +756,7 @@ theorem between_free (p : Prop) :
 /-- 병력동원소집에는 면제 연령도 3년 징역의 징집 제외도 적용하지 않는다(두 번째 검토의 반례). -/
 theorem mobilization_free (p : Prop) :
     (AgeExempt { World.base with service := some .mobilization, birthOn := some 19800101, asOf := some 20190101, undeterminedAge := p } ↔ p) ∧
-    ¬ VoidOrder { World.base with service := some .mobilization, sentenceMonths := some 36, paroleCompleted := some true, paroledOn := some 19700620, monthsLeft := some 3, noticeOn := some 19740530 } := by
+    ¬ VoidOrder { World.base with service := some .mobilization, sentenceMonths := some 36, commutedBelow3 := some false, paroleCompleted := some true, paroledOn := some 19700620, monthsLeft := some 3, noticeOn := some 19740530 } := by
   simp [AgeExempt, VoidOrder, World.base]
 
 /-- 공소시효: 3년이 되는 날의 전날까지는 완성되지 않고, 지난 뒤에도 정지 사유를 모르면 정하지 않는다. -/
@@ -763,7 +768,7 @@ theorem time_free (p : Prop) :
   simp [TimeBarred, World.base]
 
 /-- 통지 뒤에 형을 받은 사람, 모집병, 연기가 거절된 사람, 입영할 뜻을 모르는 사람에게는 면책 사유가 서지 않는다(독립 검토의 반례). -/
-example : ¬ VoidOrder { World.base with service := some .active, sentenceMonths := some 48, paroleCompleted := some true, paroledOn := some 19780101, monthsLeft := some 3, noticeOn := some 19720501 }
+example : ¬ VoidOrder { World.base with service := some .active, sentenceMonths := some 48, commutedBelow3 := some false, paroleCompleted := some true, paroledOn := some 19780101, monthsLeft := some 3, noticeOn := some 19720501 }
     ∧ ¬ VoidOrder { World.base with volunteerNotEnrolled := some true, noticeOn := some 20200301 }
     ∧ ¬ IllnessCause { World.base with illness := some .needsRest, illnessReported := some true, postponeDenied := some true }
     ∧ ¬ BlockedCause { World.base with service := some .social, enlistOn := some 20110804, offeredOn := some 20110808, blocked := some true } := by
@@ -779,6 +784,12 @@ example : IllnessCause { World.base with illness := some .needsRest, illnessRepo
 /-- 늦은 통지와 잘못된 안내가 있어도, 그 때문에 포기했다는 판단이 없으면 정당한 사유가 서지 않는다. -/
 example : ¬ MisledCause { World.base with service := some .social, enlistOn := some 20140113, toldLastDay := some 20140115, postponeImpossible := some true } := by
   simp [MisledCause, World.base]
+
+/-- 형이 감면되어 3년 미만이 되었거나 감면되었는지 모르면 징집에서 제외되지 않는다(세 번째 검토의 반례). -/
+example :
+    let w : World := { World.base with service := some .active, sentenceMonths := some 36, paroleCompleted := some true, paroledOn := some 19700620, monthsLeft := some 3, noticeOn := some 19740530 }
+    ¬ VoidOrder { w with commutedBelow3 := some true } ∧ ¬ VoidOrder w ∧ VoidOrder { w with commutedBelow3 := some false } := by
+  simp [VoidOrder, World.base, dayNum]
 
 /-- 소집처분이거나 1998년 전의 처분이거나 예외를 모르면 절차 누락만으로 위법이 되지 않는다. -/
 example : ¬ HearingMissing { World.base with priorHearing := some false, isCancellation := some false, hearingException := some false, disposedOn := some 20010101 }

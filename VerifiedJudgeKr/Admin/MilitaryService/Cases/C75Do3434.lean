@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: (그 부분) 죄가 성립하지 않거나 처벌할 수 없다
 [s14] 원문: "피고인에게 무죄를 선고한 1심판결을 유지하였음은 정당하며"
 
-이 판결이 스스로 세운 법리로 증명함: served_sentence
+**미증명** (no_facts): 옛 병역법 제33조 단서는 형이 감면되어 3년 미만이 되면 징집 제외에서 뺀다. 그 형이 감면되지 않았다는 인정이 판결문에 없다. 감면이라는 말은 검사의 상고이유(s9·s10)에만 나오고, 그 내용도 가석방이 감면에 해당한다는 법률 주장이다. "장기 3년의 징역형의 복역을 완료한 것으로 간주된다"(s13)는 가석방의 효과에 관한 법적 판단이라 감면이 없었다는 사실로 읽지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -39,11 +39,6 @@ structure Findings (w : World) : Prop where
   f5 : w.noticeOn = some 19740530
   /-- [s12] 원문: "현역병입영명령서를 받았으나" -/
   f6 : w.service = some .active
-
-theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  refine not_evasion_of_void w (Or.inr (Or.inr ⟨hf.f6, 36, 19700620, 3, 19740530, hf.f1, by decide, hf.f2, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
