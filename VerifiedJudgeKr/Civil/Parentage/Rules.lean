@@ -32,6 +32,9 @@ inductive Suit
   | denial
   /-- 인지청구의 소(제863조·제864조). -/
   | recognition
+  /-- 구 호적 없이 사망한 독립유공자의 가족관계 등록 창설을 이유로 한 인지청구
+  (독립유공자예우에 관한 법률 제4조의2). 기산 사실은 등록 창설이다. -/
+  | recognitionPatriot
   /-- 인지에 대한 이의의 소(제862조). -/
   | recogObjection
   /-- 친생자관계부존재확인의 소(제865조). -/
@@ -152,9 +155,6 @@ structure World where
   endNotHoliday : Bool
   /-- 법원이 개정 전 제847조 제1항(출생을 안 날부터 1년)을 시행 중인 법으로 적용했다. -/
   old847Applied : Bool
-  /-- 구 호적 없이 사망한 독립유공자의 가족관계 등록 창설을 이유로 한 인지청구다
-  (독립유공자예우에 관한 법률 제4조의2). 이때 기산 사실은 등록 창설이다. -/
-  patriot : Bool
   -- 친생추정
   marriedOn : Option Date
   /-- 혼인관계가 끝난 날(이혼·사망). -/
@@ -303,9 +303,8 @@ def clockOf (w : World) : Option Clock :=
     | some .husband | some .motherWife => some .ground847
     | some .lineal => some .death
     | _ => none
-  | some .recognition =>
-    if w.patriot then some .patriot
-    else if w.defendant = some .prosecutor then some .death else none
+  | some .recognition => if w.defendant = some .prosecutor then some .death else none
+  | some .recognitionPatriot => some .patriot
   | some .recogObjection =>
     if w.defendant = some .prosecutor then some .death
     else if w.defendant = some .livingParty then some .objection else none
@@ -337,16 +336,14 @@ def StartNotBefore (w : World) (d : Date) : Prop :=
     (w.capableOn = some d ∨ (w.repSued = some false ∧ w.adultOn = some d)))
 
 /-- 기산점이 `d`보다 늦지 않다.
-사망을 안 날부터 세는 소에서는 원고가 성년이 된 날이 더 늦으면 그날까지 본다. 판결문에 성년이 된 날이 없으면
+사망을 안 날부터 세는 소에서는 원고가 성년이 된 날이 더 늦으면 그날까지 본다. 성년이 된 날을 모르면
 안 날부터 20년 뒤로 본다(그때 살아 있던 사람은 그 안에 성년이 된다). 말하지 않은 미성년 사정을 원고에게 불리하게
 단정하지 않으려는 것이다.
 [법리] `안 날`은 사망이라는 객관적 사실을 안 날이고, 친생자관계가 있음을 알았는지는 묻지 않는다(2014므4871). -/
 def StartNotAfter (w : World) (c : Clock) (d : Date) : Prop :=
   ∃ u, w.knownBy = some u ∧
     (if c = .death ∨ c = .objection ∨ c = .patriot then
-      match w.adultOn with
-      | some a => d = max u a
-      | none => d = u + 200000
+      (d = u + 200000 ∨ ∃ a, w.adultOn = some a ∧ d = max u a)
      else d = u)
 
 /-! ## 기간을 지켰는지 -/
@@ -372,7 +369,7 @@ def OldDenialUntimely (w : World) : Prop :=
 * [법리] 중혼에는 취소권의 소멸을 정한 조문이 없다(92므907). 권리남용은 다루지 않는다. -/
 def NoPeriod (w : World) : Prop :=
   ((w.suit = some .recognition ∨ w.suit = some .nonParentage ∨ w.suit = some .parentage) ∧
-    w.defendant = some .livingParty ∧ w.patriot = false) ∨
+    w.defendant = some .livingParty) ∨
   (w.suit = some .marriageCancel ∧ w.ground = some .bigamy)
 
 /-- 제소기간(제척기간) 안에 소를 냈다. 기간의 제한이 없는 소도 여기에 든다. -/
@@ -404,7 +401,7 @@ def BornInWindow (w : World) : Prop :=
 
 /-- 처가 혼인 중에 포태한 자다(제844조 제1항). 직접 인정된 사실이거나 출생일로 추정된다(제2항·제3항). -/
 def ConceivedInMarriage (w : World) : Prop :=
-  w.conception = some .inMarriage ∨ (w.conception = none ∧ BornInWindow w)
+  w.conception = some .inMarriage ∨ BornInWindow w
 
 /-- [법리] 동거의 결여로 처가 부의 자를 포태할 수 없음이 외관상 명백하다: 장기간 해외 체류, 사실상 이혼에 따른 별거,
 왕래 없는 별거(82므59 전원합의체, 88므85, 2016므2510 전원합의체, 2021므13293).
@@ -489,7 +486,7 @@ def Cancellable (w : World) : Prop :=
 def LostByPregnancy (w : World) : Prop :=
   w.suit = some .marriageCancel ∧ w.ground = some .kinship ∧
     ((w.old820Applied = true ∧ w.bornInMarriage = some true) ∨
-     (w.old820Applied = false ∧ w.pregnantInMarriage = some true))
+     (w.pregnantInMarriage = some true ∧ ∃ f, w.filedFrom = some f ∧ 20050331 ≤ f))
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -523,7 +520,6 @@ def World.base : World where
   repSued := none
   endNotHoliday := false
   old847Applied := false
-  patriot := false
   marriedOn := none
   marriageEnded := none
   marriedAtBirth := false
@@ -591,17 +587,14 @@ example : ¬ Untimely { World.base with
   · simp [OldDenialUntimely, World.base] at h
   · simp [clockOf, World.base] at hc hu hf hd
     subst hc; subst hu; subst hf
-    simp at hd; subst hd
-    simp [limitDay] at hL; subst hL
-    revert h; decide
+    rcases hd with hd | hd <;> subst hd <;> simp [limitDay] at hL <;> subst hL <;> revert h <;> decide
   · simp [clockOf, World.base] at hc
 
 /-- 살아 있는 부를 상대로 한 인지청구에는 기간 경과가 서지 않는다. -/
-theorem not_untimely_living (w : World) (hs : w.suit = some .recognition) (hd : w.defendant = some .livingParty)
-    (hp : w.patriot = false) : ¬ Untimely w := by
+theorem not_untimely_living (w : World) (hs : w.suit = some .recognition) (hd : w.defendant = some .livingParty) : ¬ Untimely w := by
   rintro (h | ⟨c, d, f, L, hc, _⟩ | ⟨e, f, hc, _⟩)
   · simp [OldDenialUntimely, hs] at h
-  · simp [clockOf, hs, hd, hp] at hc
-  · simp [clockOf, hs, hd, hp] at hc
+  · simp [clockOf, hs, hd] at hc
+  · simp [clockOf, hs, hd] at hc
 
 end VJK.Civil.Parentage
