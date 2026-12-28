@@ -205,6 +205,12 @@
      "src": "s17",
      "quote": "원고는 개업공인중개사인 피고보조참가인(이하 ‘참가인’이라고 한다)의 중개로 2021. 3. 3. 소외인으로부터 총 15가구로 구성된 이 사건 다가구주택 중 303호를 임대차보증금 6,500만 원에 임차하는",
      "prop": "w.clientSide = some .acquirer"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "총 15가구로 구성된 이 사건 다가구주택 중 303호를",
+     "prop": "w.multiHousehold = some true"
     }
    ],
    "assessments": [],
@@ -212,7 +218,7 @@
     "other_tenancies",
     "refusal_not_enough"
    ],
-   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false",
+   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false\nmultiHousehold := some true",
    "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "status": "unproved",
    "unproved_kind": "vocab_gap",

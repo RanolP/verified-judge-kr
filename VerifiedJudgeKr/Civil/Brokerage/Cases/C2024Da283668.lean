@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: refusal_not_enough
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
   f1 : w.item = some .otherTenancies
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.toldOnlyRefusal = some true
   /-- [s27] 원문: "위와 같이 기재하였을 뿐 선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
   f9 : w.toldOnlyRefusal = some true
+  /-- [s18] 원문: "총 8개 호실로 이루어진 이 사건 다가구주택 중 (호수 생략)을" -/
+  f4 : w.multiHousehold = some true
 
 theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f3⟩)⟩
+  exact Or.inl ⟨by simp [DutyItem, hf.f1, hf.f4], hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f4, hf.f3⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +48,11 @@ def model : World :=
   { World.base with
     item := some .otherTenancies
     clientSide := some .acquirer
-    toldOnlyRefusal := some true }
+    toldOnlyRefusal := some true
+    multiHousehold := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -66,7 +69,7 @@ namespace I2
 **미증명** (court_undetermined): 인과관계가 없다고 본 원심에 법리오해와 심리미진이 있다고만 했고, 손해와 인과관계를 갖춘 공제금 책임의 결론은 내지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
   f1 : w.item = some .otherTenancies
@@ -86,12 +89,14 @@ structure Findings (w : World) : Prop where
   f8 : w.victim = some .party
   /-- [s29] 원문: "참가인의 공제사업자인 피고를 상대로 손해배상을 구하는 원고의 청구" -/
   f9 : w.defendant = some .association
+  /-- [s18] 원문: "총 8개 호실로 이루어진 이 사건 다가구주택 중 (호수 생략)을" -/
+  f10 : w.multiHousehold = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.defendant = some .association ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party := by
   exact ⟨hf.f9, Or.inl hf.f4,
     Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f6 hf.f7),
-    Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩)), hf.f8⟩
+    Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f1, hf.f10], hf.f2, Or.inl hf.f3⟩)), hf.f8⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -106,10 +111,11 @@ def model : World :=
     dealRole := some .intermediary
     stage := some .forming
     victim := some .party
-    defendant := some .association }
+    defendant := some .association
+    multiHousehold := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

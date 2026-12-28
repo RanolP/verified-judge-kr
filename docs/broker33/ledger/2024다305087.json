@@ -262,20 +262,44 @@
      "quote": "원고 2에게 이 사건 건물 5층 (호수 2 생략)을 각 임대차보증금 60,000,000원에 임대하였다",
      "prop": "w.clientSide = some .acquirer",
      "note": "원고들은 임차인이다"
+    },
+    {
+     "name": "f5",
+     "src": "s37",
+     "quote": "구분건물별로 임차인의 존부, 임대차보증금, 임대차의 시기와 종기 등에 관한 자료",
+     "prop": "w.item = some .otherTenancies",
+     "note": "문제 된 사항이 무엇인지만 옮겼다"
+    },
+    {
+     "name": "f6",
+     "src": "s35",
+     "quote": "중개대상물이 공동주택(다세대주택)임에도",
+     "prop": "w.multiplex = some true",
+     "note": "임대인(소외인) 소유의 세대라는 사실은 f7이 인용한다"
+    },
+    {
+     "name": "f7",
+     "src": "s36",
+     "quote": "중개대상물을 포함하여 임대의뢰인 소외인 소유의 위 구분건물 23개에 이 사건 공동근저당권이 설정되어 있어",
+     "prop": "w.jointMortgage = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "object := some .building\ndealRole := some .intermediary\nstage := some .forming\nclientSide := some .acquirer",
-   "note": "파기환송이고 \"볼 여지가 크다\"고 했으나, 의무를 모두 이행했다는 원심의 결론이 법리오해라고 분명히 말해 위반으로 적었다. 설명하였다는 사정이 \"발견되지 않는다\"는 구절은 사실인정으로 단정하지 않아 옮기지 않았다.",
+   "doctrines_used": [
+    "joint_mortgage_units"
+   ],
+   "model": "object := some .building\ndealRole := some .intermediary\nstage := some .forming\nclientSide := some .acquirer\nitem := some .otherTenancies\nmultiplex := some true\njointMortgage := some true",
+   "note": "파기환송이고 \"볼 여지가 크다\"고 했으나, 의무를 모두 이행했다는 원심의 결론이 법리오해라고 분명히 말해 위반으로 적었다. 설명하였다는 사정이 \"발견되지 않는다\"는 구절은 사실인정으로 단정하지 않아 옮기지 않았다. 부분 증명은 이 판결이 세운 법리를 규칙에 적은 뒤의 것이라 새로 맞힌 것이 아니다.",
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 다른 임차인의 보증금 등을 다가구주택에서만 확인·설명할 사항으로 둔다. 다세대주택에서 임대인 소유의 다른 세대에 공동저당권이 있을 때 그 세대의 선순위권리와 임대차 현황까지 설명하여야 한다는 이 판결의 법리는 규칙에 없다. 그 사항이 설명할 사항인지가 바로 다투어진 점이어서 dutyItem을 전제로 받으면 순환이다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원은 다른 세대의 임차인에 관한 자료를 요구해 확인한 다음 설명하였다는 \"사정은 발견되지 않는다\"(s37)고만 했고, 설명하지 않았다거나 조사하지 않았다고 인정하지는 않았다. 결론도 의무를 위반하였다고 \"볼 여지가 크다\"이고 파기환송했다(s38). explained = some false나 investigated = some false는 구절보다 더 말하는 것이다. 다세대주택에서 임대인 소유의 다른 세대에 공동저당권이 있을 때 그 세대의 임대차 현황이 설명할 사항이라는, 원심이 부정하고 이 판결이 인정한 점(s18·s28·s30)만 부분 증명한다. 다른 세대의 등기부상 선순위권리도 설명할 사항이라는 점(s29)은 규칙에 없다.",
    "partial": {
-    "goal": "BrokerageAct w ∧ w.clientSide = some .acquirer",
-    "proof": "exact ⟨brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3, hf.f4⟩"
+    "goal": "DutyItem w",
+    "proof": "simp [DutyItem, hf.f5, hf.f6, hf.f7]"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "joint_mortgage_units"
+   ]
   }
  ]
 }

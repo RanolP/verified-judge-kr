@@ -150,17 +150,23 @@
      "src": "s14",
      "quote": "다른 임차인의 임대차보증금 액수, 임대차계약의 시기와 종기 등에 관한 사항을 확인하여 원고에게 설명하지 않았고",
      "prop": "w.explained = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "이 사건 다가구주택 중 301호에 관하여",
+     "prop": "w.multiHousehold = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "other_tenancies"
    ],
-   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false",
+   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false\nmultiHousehold := some true",
    "note": "상고이유 제1점. 다른 임차인의 보증금 등이 확인·설명의무의 범위에 드는지가 쟁점이다.",
    "status": "proved",
    "goal": "ExplanationBreach w",
-   "proof": "exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩",
+   "proof": "exact ⟨by simp only [DutyItem, hf.f1]; exact Or.inl hf.f4, hf.f2, Or.inl hf.f3⟩",
    "same_case_doctrine": [
     "other_tenancies"
    ]
@@ -229,6 +235,12 @@
      "src": "s14",
      "quote": "원고는 2009. 1. 6. 소외인과 이 사건 다가구주택 중 301호에 관하여",
      "prop": "w.victim = some .party"
+    },
+    {
+     "name": "f10",
+     "src": "s14",
+     "quote": "이 사건 다가구주택 중 301호에 관하여",
+     "prop": "w.multiHousehold = some true"
     }
    ],
    "assessments": [
@@ -243,14 +255,14 @@
    "doctrines_used": [
     "other_tenancies"
    ],
-   "model": "object := some .building\ndealRole := some .intermediary\nstage := some .forming\nitem := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false\ndefendant := some .broker\nactor := some .broker\nvictim := some .party\ndamage := True",
+   "model": "object := some .building\ndealRole := some .intermediary\nstage := some .forming\nitem := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false\ndefendant := some .broker\nactor := some .broker\nvictim := some .party\ndamage := True\nmultiHousehold := some true",
    "note": "피고 1(중개업자)의 책임으로 옮겼다. 공제조합인 피고 협회의 책임도 같은 문장에서 함께 인정되었다.",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 인과관계가 상고이유 제3점에서 다투어진 바로 그 점인데, 경매 배당의 경과 등 사실에서 인과관계를 끌어낼 규칙이 없어 causation을 법원의 판단으로 받아야만 한다.",
    "partial": {
     "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
-    "proof": "exact ⟨hf.f7, Or.inl hf.f8, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f4], hf.f5, Or.inl hf.f6⟩)), hf.f9, ha.a1⟩"
+    "proof": "exact ⟨hf.f7, Or.inl hf.f8, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f4]; exact Or.inl hf.f10, hf.f5, Or.inl hf.f6⟩)), hf.f9, ha.a1⟩"
    },
    "same_case_doctrine": [
     "other_tenancies"

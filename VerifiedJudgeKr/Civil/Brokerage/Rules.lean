@@ -121,7 +121,8 @@ inductive Item
   근저당권의 실제 피담보채무액은 여기가 아니라 `actualDebt`다. 상대방의 이행능력도 여기가 아니다.
   소송 관계인의 도움 없이는 쉽게 확인할 수 없는 소송자료의 내용은 여기가 아니라 `other`다([법리] 2007다44156). -/
   | rights
-  /-- 다가구주택에 이미 살고 있는 다른 임차인의 보증금과 임대차의 시기·종기. -/
+  /-- 같은 건물에 이미 살고 있는 다른 임차인의 보증금과 임대차의 시기·종기. 다가구주택인지, 공동저당권이 설정된 다세대주택인지는
+  `multiHousehold`·`multiplex`·`jointMortgage`에 적는다. -/
   | otherTenancies
   /-- 토지이용계획, 공법상 거래규제·이용제한. -/
   | restriction
@@ -236,6 +237,12 @@ structure World where
   -- 확인·설명
   /-- 문제 된 사항. -/
   item : Option Item
+  /-- 임대차 목적물이 다가구주택(의 일부)인지. -/
+  multiHousehold : Option Bool
+  /-- 임대차 목적물이 다세대주택 건물 가운데 임대의뢰인이 소유한 한 세대인지. -/
+  multiplex : Option Bool
+  /-- 그 목적물과, 같은 건물 안 임대의뢰인 소유의 다른 세대에 공동저당권(공동근저당권 포함)이 설정되어 있는지. -/
+  jointMortgage : Option Bool
   /-- 의뢰인의 쪽. -/
   clientSide : Option Side
   /-- 그 사항을 설명했는지. -/
@@ -472,6 +479,10 @@ def Reducible (w : World) : Prop := ¬ AgreementVoid w ∧ w.unfairFee
 * 상태·입지·권리관계, 법령에 따른 거래·이용제한은 법률이 직접 든다(제25조 제1항 제1호·제2호, 옛 제17조 제1항).
   [법리] 권리관계에는 처분하려는 사람이 진정한 권리자인지도 든다(92다55350, 2007다44156).
 * [법리] 다가구주택의 일부를 임차할 때 다른 임차인의 보증금과 임대차의 시기·종기도 든다(2011다63857).
+  [법리] 다세대주택 가운데 임대의뢰인 소유의 한 세대를 임차할 때도, 그 세대와 같은 건물 안 임대의뢰인 소유의 다른 세대에
+  공동저당권이 설정되어 있으면 그 다른 세대의 임차인의 보증금과 임대차의 시기·종기가 든다(2024다305087). 이 판결은 다른 세대의
+  등기부에 표시된 선순위권리도 확인·설명하라고 하는데, 그것을 가리키는 `Item`은 두지 않았다.
+  그 밖의 건물에서 드는지를 말한 판결은 확인하지 못해, 들지 않는다고 끌어내지 않고 `dutyItem` 판단을 받는다.
 * 관리비, 정보 제시 의무 등은 주택 임대차에만, 2024. 7. 10. 이후 의뢰받은 것부터 든다(대통령령 제34401호 부칙 제1조·제2조).
 * 민간임대주택의 임대보증금 보증도 같은 날부터 든다(영 제21조 제1항 제12호).
 * [법리] 근저당권은 채권최고액을 설명하면 되고 실제 피담보채무액까지 설명할 의무는 없다(98다30667).
@@ -479,7 +490,9 @@ def Reducible (w : World) : Prop := ¬ AgreementVoid w ∧ w.unfairFee
 * 그 밖의 사항과 목적이 적히지 않은 사항은 `dutyItem` 판단을 받는다. -/
 def DutyItem (w : World) : Prop :=
   match w.item with
-  | some .condition | some .location | some .rights | some .otherTenancies | some .restriction => True
+  | some .condition | some .location | some .rights | some .restriction => True
+  | some .otherTenancies =>
+      w.multiHousehold = some true ∨ (w.multiplex = some true ∧ w.jointMortgage = some true) ∨ w.dutyItem
   | some .leaseInfo2024 => w.housingLease = some true ∧ ∃ d, w.requestDate = some d ∧ 20240710 ≤ d
   | some .depositGuarantee =>
       w.housingLease = some true ∧ w.privateRental = some true ∧ ∃ d, w.requestDate = some d ∧ 20240710 ≤ d
@@ -489,13 +502,13 @@ def DutyItem (w : World) : Prop :=
 /-- 확인·설명의무를 위반했다: 권리를 취득하려는 의뢰인에 대해 그 사항을 조사·확인하지 않았거나 설명하지 않았다
 (제25조 제1항은 "확인하여 … 설명"하게 한다).
 [법리] 다가구주택에서 임대인이 자료 요구에 불응했다는 것이나 선순위 임차인이 있다는 것만 알리고, 세대 수나 주변 시세 등으로
-보증금의 규모를 조사해 설명하지 않은 것도 위반이다(2024다281297, 2024다283668).
+보증금의 규모를 조사해 설명하지 않은 것도 위반이다(2024다281297, 2024다283668). 다가구주택이 아닌 건물에는 넓히지 않는다.
 현행법은 권리를 취득하려는 의뢰인에게 설명하게 한다. 옛 제17조를 인용한 판결은 "중개의뢰인에게"라고도 적으므로(92다55350),
 옛 사건에서 의뢰인의 쪽만으로 위반이 아니라고 끌어내지 않는다. -/
 def ExplanationBreach (w : World) : Prop :=
   DutyItem w ∧ w.clientSide = some .acquirer ∧
     (w.explained = some false ∨ w.investigated = some false ∨
-      (w.item = some .otherTenancies ∧ w.toldOnlyRefusal = some true))
+      (w.item = some .otherTenancies ∧ w.multiHousehold = some true ∧ w.toldOnlyRefusal = some true))
 
 /-- [법리] 설명할 의무가 없는 사항이라도 계약체결 여부를 정하는 데 중요하면, 그릇된 정보를 제대로 확인하지 않은 채 진실인 것처럼 전달해 의뢰인이 믿고 계약했으면
 선량한 관리자의 주의의무 위반이다(98다30667, 2008다42836). -/
@@ -807,6 +820,9 @@ def World.base : World where
   deposit := none
   monthlyRent := none
   item := none
+  multiHousehold := none
+  multiplex := none
+  jointMortgage := none
   clientSide := none
   explained := none
   investigated := none

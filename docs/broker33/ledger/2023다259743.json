@@ -170,13 +170,19 @@
      "quote": "원고는 2018. 4. 27. 위 다가구주택 중 (호수 생략)을 임대차보증금 90,000,000원에 임차하였다",
      "prop": "w.clientSide = some .acquirer",
      "note": "s14에 피고 1이 이 임대차계약을 중개한 사실이 있음"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "위 다가구주택 중 (호수 생략)을 임대차보증금 90,000,000원에 임차하였다",
+     "prop": "w.multiHousehold = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "other_tenancies"
    ],
-   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false",
+   "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false\nmultiHousehold := some true",
    "status": "unproved",
    "note": "최종 검토에서 증명을 미증명으로 내렸다.",
    "unproved_kind": "vocab_gap",

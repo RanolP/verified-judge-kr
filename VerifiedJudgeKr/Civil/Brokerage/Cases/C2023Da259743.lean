@@ -25,22 +25,25 @@ namespace I1
 **미증명** (vocab_gap): 순환: 임대인이 말한 보증금 총액을 확인·설명서에 적어 알린 것으로 충분한지가 다툼이다. 구체적으로 확인해 설명하지 않았다는 구절은 그 다툼에 대한 판단이고, 총액만 전하고 개별 내역과 정확성은 확인하지 않았다는 사실을 적을 어휘가 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "위 주택에 거주하던 다른 임차인의 임대차보증금 액수, 임대차의 시기와 종기 등에 관한 사항" -/
   f1 : w.item = some .otherTenancies
   /-- [s13] 원문: "원고는 2018. 4. 27. 위 다가구주택 중 (호수 생략)을 임대차보증금 90,000,000원에 임차하였다" -/
   f2 : w.clientSide = some .acquirer
+  /-- [s13] 원문: "위 다가구주택 중 (호수 생략)을 임대차보증금 90,000,000원에 임차하였다" -/
+  f3 : w.multiHousehold = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     item := some .otherTenancies
     clientSide := some .acquirer
-    explained := some false }
+    explained := some false
+    multiHousehold := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

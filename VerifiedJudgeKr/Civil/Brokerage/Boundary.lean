@@ -151,4 +151,28 @@ example : ¬ Violation (selfDeal (some false) (some false)) := by simp [Violatio
 example : ¬ ∀ w : World, w.charge = some .selfDeal → w.requested = some false → ¬ Violation w :=
   fun h => h (selfDeal (some false) (some true)) rfl rfl ⟨rfl, Or.inr rfl, rfl⟩
 
+/-- 다른 임차인의 보증금을 설명하지 않은 임대차 중개: 건물의 종류와 공동저당만 바꾼 세계. -/
+def tenancies (house plex joint : Option Bool) : World :=
+  { World.base with
+    item := some .otherTenancies, clientSide := some .acquirer, explained := some false, toldOnlyRefusal := some true
+    multiHousehold := house, multiplex := plex, jointMortgage := joint }
+
+example : ExplanationBreach (tenancies (some true) none none) := ⟨Or.inl rfl, rfl, Or.inl rfl⟩
+example : ExplanationBreach (tenancies (some false) (some true) (some true)) :=
+  ⟨Or.inr (Or.inl ⟨rfl, rfl⟩), rfl, Or.inl rfl⟩
+/-- 다가구주택도 아니고 공동저당도 없으면 설명하지 않은 것만으로 위반이 되지 않는다. 고치기 전 규칙은 건물을 묻지 않고 위반이라고 했다. -/
+example : ¬ ExplanationBreach (tenancies (some false) (some true) (some false)) := by
+  simp [ExplanationBreach, DutyItem, tenancies, World.base]
+example : ¬ ExplanationBreach (tenancies none none none) := by
+  simp [ExplanationBreach, DutyItem, tenancies, World.base]
+/-- 그 경우에도 의무가 없다고 끌어내지는 않는다. -/
+example : ExplanationBreach { tenancies (some false) (some true) (some false) with dutyItem := True } :=
+  ⟨Or.inr (Or.inr trivial), rfl, Or.inl rfl⟩
+/-- 자료 요구에 불응했다는 것만 알린 잘못(보증금의 규모까지 조사할 의무)은 다가구주택에만 쓴다.
+고치기 전 규칙은 공동저당이 있는 다세대주택에도 넓혔다. -/
+example : ¬ ExplanationBreach { tenancies (some false) (some true) (some true) with explained := none } := by
+  simp [ExplanationBreach, tenancies, World.base]
+example : ExplanationBreach { tenancies (some true) none none with explained := none } :=
+  ⟨Or.inl rfl, rfl, Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)⟩
+
 end VJK.Civil.Brokerage.Boundary

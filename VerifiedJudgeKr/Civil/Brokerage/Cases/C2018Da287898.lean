@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 순환: 확인·설명의무 위반과 손해 사이의 상당인과관계가 바로 쟁점이라 ¬ causation을 전제로 받을 수 없고, 매각가·선순위 채권액 등 여러 사정에서 인과관계를 끌어내는 규칙이 없다. 중개행위라는 점과, 인과관계가 없으면 공제금 지급책임이 없다는 점은 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "중개업자인 소외 1의 중개로" -/
   f1 : w.actor = some .broker
@@ -41,6 +41,8 @@ structure Findings (w : World) : Prop where
   f6 : w.deposit = some 90000000
   /-- [s18] 원문: "잔여 세대수와 먼저 체결된 임대차계약의 보증금을 제대로 고지하지 않아" -/
   f7 : w.item = some .otherTenancies
+  /-- [s9] 원문: "총 11가구로 구성된 다가구주택인 이 사건 건물 중" -/
+  f8 : w.multiHousehold = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : BrokerageAct w ∧ (¬ w.causation → ¬ PoolLiable w) := by
@@ -60,10 +62,11 @@ def model : World :=
     stage := some .forming
     actDate := some 20120905
     deposit := some 90000000
-    item := some .otherTenancies }
+    item := some .otherTenancies
+    multiHousehold := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
