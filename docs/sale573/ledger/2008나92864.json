@@ -572,7 +572,7 @@
    "goal": "Lapsed w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine Or.inl ⟨20050531, 20060127, 6, ?_, by decide, ⟨20060127, 20060127, hf.f4, ?_, by decide, by decide⟩, ?_, by decide⟩\n· simp [StartBy, hf.f1, hf.f2]\n· simp [hf.f3, onDay]\n· simp [AtMost, hf.f1]",
+   "proof": "refine Or.inl ⟨20050531, 20060127, 6, ?_, by decide, ⟨20060127, 20060127, hf.f4, ?_, by decide, by decide, Or.inl rfl⟩, ?_, by decide⟩\n· simp [StartBy, hf.f1, hf.f2]\n· simp [hf.f3, onDay]\n· simp [AtMost, hf.f1]",
    "model": "basis := some .saleDefect\nknew := ⟨none, some 20050531⟩\nsued := onDay 20060127\ndemanded := ⟨some 20060127, none⟩",
    "note": "제1심은 서울중앙지방법원 2006가합7988(2008. 9. 3.)이다. 민법 제582조의 도과는 제1심에 없던 판단으로 항소심이 상법 제69조와 나란히 덧붙인 독립된 이유다(가정적 판단이 아니다). \"2005. 5.경\"은 그 달 말일을 by_로 적었다. 재판 외 행사는 다툼이 있었다: 원고는 2005. 5. 26. 내용증명으로 행사했다고 주장했으나, 법원은 그 내용이 피고 세아베스틸에 대한 손해배상책임을 통지한 사실을 알린 것이라고 인정하고 피고 기아자동차에 대한 권리행사가 아니라고 배척했다. 그래서 \"이르러서야\"를 재판 외 행사도 그 전에 없었다는 인정으로 읽었다(f4).",
    "same_case_doctrine": []

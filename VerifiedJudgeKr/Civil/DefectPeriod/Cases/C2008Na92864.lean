@@ -83,7 +83,7 @@ structure Findings (w : World) : Prop where
   f4 : w.demanded.notBefore = some 20060127
 
 theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  refine Or.inl ⟨20050531, 20060127, 6, ?_, by decide, ⟨20060127, 20060127, hf.f4, ?_, by decide, by decide⟩, ?_, by decide⟩
+  refine Or.inl ⟨20050531, 20060127, 6, ?_, by decide, ⟨20060127, 20060127, hf.f4, ?_, by decide, by decide, Or.inl rfl⟩, ?_, by decide⟩
   · simp [StartBy, hf.f1, hf.f2]
   · simp [hf.f3, onDay]
   · simp [AtMost, hf.f1]

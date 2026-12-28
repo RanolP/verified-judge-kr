@@ -35,7 +35,8 @@
   "¬ Lapsed w",
   "¬ ClauseLapsed w",
   "AtLeast w 60",
-  "AtLeast w 120"
+  "AtLeast w 120",
+  "Prescribed w"
  ],
  "conclusion_ko": {
   "barred": "담보책임을 물을 권리가 기간의 도과나 검사·통지의 해태로 막힌다",

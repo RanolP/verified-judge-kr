@@ -274,9 +274,10 @@ def NoPeriod (w : World) : Prop :=
 /-- 늦어도 `e`에는 권리를 행사했다. -/
 def ExercisedBy (w : World) (e : Date) : Prop := w.demanded.by_ = some e ∨ w.sued.by_ = some e
 
-/-- `e` 전에는 재판상으로도 재판 외에서도 행사하지 않았다. -/
+/-- `e` 전에는 재판상으로도 재판 외에서도 행사하지 않았다. `e`는 두 날 가운데 이른 날이다(달력에 없는 수가
+증인으로 들어오지 않도록 판결문이 적은 날로만 둔다). -/
 def NotExercisedBefore (w : World) (e : Date) : Prop :=
-  ∃ a b, w.demanded.notBefore = some a ∧ w.sued.notBefore = some b ∧ e ≤ a ∧ e ≤ b
+  ∃ a b, w.demanded.notBefore = some a ∧ w.sued.notBefore = some b ∧ e ≤ a ∧ e ≤ b ∧ (e = a ∨ e = b)
 
 /-- 법정기간 안에 권리를 행사했다. 제671조 제2항(멸실·훼손된 날부터 1년)은 판결문이 멸실·훼손을 말한 때에만
 문제되므로 여기서 묻지 않는다(그 도과는 `LapsedDestroyed`). -/
@@ -316,10 +317,14 @@ def SetOffOk (w : World) : Prop :=
 /-! ## 소멸시효와의 관계 -/
 
 /-- [법리] 담보책임의 손해배상청구권에는 제척기간과 따로 민법 제162조 제1항의 10년 시효가 적용되고,
-특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266, 2011다56491). 중단 사유는 보지 않는다. -/
+특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266, 2011다56491).
+재판 외의 요구는 제척기간을 지키지만 시효에는 최고일 뿐이어서 6월 안에 소를 내야 중단의 효력이 있다(민법 제174조).
+그래서 소 제기가 10년에서 6월이 더 지난 뒤면 재판 외 요구가 있었는지 묻지 않고, 그 전이면 재판 외 요구도 없어야 한다.
+승인·압류 등 다른 중단 사유와 정지는 보지 않는다. -/
 def Prescribed (w : World) : Prop :=
   (w.basis = some .saleDefect ∨ w.basis = some .kindDefect ∨ w.basis = some .work) ∧
-  ∃ s e, w.delivered.by_ = some s ∧ 19600101 ≤ s ∧ NotExercisedBefore w e ∧ Past s e 120
+  ∃ s, w.delivered.by_ = some s ∧ 19600101 ≤ s ∧
+    ((∃ e, w.sued.notBefore = some e ∧ Past s e 126) ∨ (∃ e, NotExercisedBefore w e ∧ Past s e 120))
 
 /-! ## 상인 사이의 매매: 상법 제69조 -/
 
@@ -446,6 +451,15 @@ example : ¬ Lapsed { World.base with
   rintro (⟨s, e, n, hs, _⟩ | ⟨hb, _⟩)
   · simp [StartBy, World.base, Span.none] at hs
   · simp at hb
+
+/-- 반례: 달력에 없는 수(5월 99일)를 "행사하지 않은 날"의 증인으로 쓰지 못한다. -/
+example : ¬ NotExercisedBefore { World.base with
+    demanded := onDay 20200601, sued := onDay 20200601 } 20200599 ∧ ¬ Past 20200110 20200601 6 := by
+  refine ⟨?_, by decide⟩
+  rintro ⟨a, b, ha, hb, _, _, he⟩
+  simp [onDay] at ha hb
+  subst ha hb
+  exact absurd he (by decide)
 
 /-- 반례: 소를 늦게 냈어도 재판 외의 요구에 관한 인정이 없으면 도과가 나오지 않는다. -/
 example : ¬ Lapsed { World.base with
