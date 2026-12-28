@@ -1,0 +1,9 @@
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2000Da42786
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da50776
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2008Da65860
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2010Da49380
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2018Da289542
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2021Da201054
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2021Da205650
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C2022Da282746
+import VerifiedJudgeKr.Civil.CorpNullity.Cases.C94Da34579
