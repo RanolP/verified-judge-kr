@@ -1,0 +1,156 @@
+{
+ "case": "93도3473",
+ "area": "badcheck2",
+ "module": "C93Do3473",
+ "source": "형사/대법원/대법원_1994-03-22_93도3473.md",
+ "source_sha256": "4ac17dae07b7f58a38b22f23b874075e4c07ebdf7d9c083d0edc8da4b4a5c1f6",
+ "court": "대법원",
+ "date": "1994-03-22",
+ "title": "부정수표단속법위반,사기",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제4항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 광주지방법원 1993.11.26. 선고 93노1019 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심판결을 파기한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "사건을 광주지방법원 합의부에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  1. 피고인의 상고이유 제2점에 대하여 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심이 채용한 증거들을 기록과 대조하여 검토하면 피고인의 이 사건 사기 범죄사실을 충분히 인정할 수 있고, 원심판결에 소론과 같이 채증법칙을 위반하여 사실을 잘못 인정한 위법이 있다고 볼 수 없으므로 논지는 이유가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "2. 직권으로 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "이 사건 원심판결 선고 후인 1993.12.10. 신설되어 그날부터 시행된",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "부정수표단속법(법률 제4587호) 제2조 제4항은",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "동조 제2항 및",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "제3항의 죄는 수표를 발행하거나 작성한 자가 수표를 회수하거나, 수표를 회수하지 못하였을 경우라도 수표소지인의 명시한 의사에 반하여는 각 공소를 제기할 수 없다고 규정하고 있고,",
+   "class": "law"
+  },
+  {
+   "id": "s14",
+   "text": "기록에 의하면, 피고인이 발행하여 무거래 등으로 지급되지 아니하게 하였다는 이 사건 각 수표 중에서 제1심판결 첨부 [별지 1]. 범죄일람표 중 순번 4, 11, 13의 각 수표(수표번호 마가 00289026, 마가 00289029, 마가 02745601)는 이 사건 공소제기 후 제1심판결 선고 전에 회수된 것으로 보이는 바 그렇다면 위 회수된 각 수표에 관한 각 부정수표단속법위반의 점에 대하여는 공소기각의 선고를 하여야 할 것이므로 위 회수된 각 수표에 관한 부정수표단속법위반의 점을 유죄로 인정한 원심판결은 유지될 수 없게 되었다 할 것이고, 원심은 이 사건 각 부정수표단속법위반의 죄와 원심이 유죄로 인정한 판시 사기죄가",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "형법 제37조 전단의 경합범 관계에 있는 것으로 보아 그에 대하여 하나의 형을 선고하였으므로 원심판결은 전부 파기될 수밖에 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "3. 그러므로 원심판결을 파기하고 사건을 원심법원에 환송하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 김용준(재판장) 안우만 천경송 안용득(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93도3473-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "제1심판결 선고 전에 회수된 수표 3장에 관하여 공소기각 사유가 있는지",
+   "court_conclusion": "barred",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "피고인이 발행하여 무거래 등으로 지급되지 아니하게 하였다는 이 사건 각 수표",
+     "prop": "w.charge = .dishonor ∨ w.charge = .negligent"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "1993.12.10. 신설되어 그날부터 시행된",
+     "prop": "w.barInForceAtRuling = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "회수된 것으로 보이는 바",
+     "prop": "w.recovery = some .byDrawer ∨ w.recovery = some .byAccomplice"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "이 사건 공소제기 후 제1심판결 선고 전에",
+     "prop": "w.recoveryTiming = some .beforeFirstJudgment"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "bar_pending",
+    "bar_before_first_judgment"
+   ],
+   "model": "barInForceAtRuling := some true\nrecovery := some .byDrawer\nrecoveryTiming := some .beforeFirstJudgment",
+   "conclusion": {
+    "src": "s14",
+    "quote": "공소기각의 선고를 하여야 할 것이므로"
+   },
+   "status": "proved",
+   "goal": "Barred w",
+   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f3, by simp [InTime, hf.f4]⟩⟩",
+   "note": "범죄일람표 순번 4, 11, 13의 수표 3장을 본다. 회수는 \"회수된 것으로 보이는 바\"라고 했으나 법원이 이를 전제로 공소기각을 선고해야 한다고 단정했다. 누가 회수했는지는 적혀 있지 않지만 법원이 제2조 제4항의 \"회수\"(발행인·작성자 쪽의 회수)로 다루었으므로 발행인 또는 공범의 회수라고만 옮겼다. 제2조 제4항은 제2항·제3항의 죄에만 적용되고 판결문은 둘 중 어느 것인지 적지 않아 선언(∨)으로 옮겼다.",
+   "same_case_doctrine": [
+    "bar_pending"
+   ]
+  }
+ ]
+}

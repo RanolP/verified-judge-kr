@@ -1,0 +1,118 @@
+{
+ "case": "73도3445",
+ "area": "badcheck2",
+ "module": "C73Do3445",
+ "source": "형사/대법원/대법원_1974-02-12_73도3445.md",
+ "source_sha256": "c9c88743d5ec9e7b7e509eed13c777cdc9f5a2a46f9b0a547c01eb2e241d9b8e",
+ "court": "대법원",
+ "date": "1974-02-12",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심판결】 대전지방법원 1973.11.21. 선고 73노329 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "이 상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【이 유】  피고인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "선일자수표를 소지인이 특약에 반하여 그 수표상의 발행일자 도래전에 지급을 위한 제시를 한 경우에 예금부족으로 그 지급이 되지 아니하면 이러한 수표도 부정수표단속법상의 부정수표로 보아야 된다(당원 1967.5.2 선고 67도117 판결 참조) 그리고 수표의 발행일부터 10일이 지난 뒤에 지급을 위한 제시를 한 것으로 되어 있는 일련번호(이 사건 제1심판결서 첨부목록 참조) 제 24, 25, 26의 수표 3매는 원심이 인용하고 있는 증거에 의하면 무거래상태가 된 뒤에 발행된 수표인 것이 인정된다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s7",
+   "text": "그렇다면 논지는 이유없으므로 형사소송법 제390조에 의하여 이 상고를 기각하기로 한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "이 판결에는 관여법관들의 견해가 일치되다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "대법관 한환진(재판장) 이영섭 양병호 김윤행",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "73도3445-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "선일자수표를 특약에 반하여 발행일자 전에 제시해 예금부족으로 지급되지 않은 경우 부정수표인지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s6",
+    "quote": "예금부족으로 그 지급이 되지 아니하면 이러한 수표도 부정수표단속법상의 부정수표로 보아야 된다"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "note": "발행일자 전에 제시된 선일자수표들을 본다. 이 판결은 일반적인 법리로만 답했다.",
+   "model": "",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "발행자, 발행일, 제시일, 지급거절 사유, 예견에 관한 인정사실이 판결문에 없다. 발행일자 전의 제시도 적법한 제시라는 법리는 규칙에 있다.",
+   "same_case_doctrine": []
+  },
+  {
+   "id": "73도3445-2",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "발행일부터 10일이 지나 제시된 수표 3매가 무거래 상태가 된 뒤 발행된 것이어서 부정수표인지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s6",
+    "quote": "무거래상태가 된 뒤에 발행된 수표인 것이 인정된다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s6",
+     "prop": "w.illegalKind = some .afterSuspension",
+     "quote": "무거래상태가 된 뒤에 발행된 수표",
+     "note": "무거래를 거래정지처분으로 읽었다(규칙의 지급거절 사유 설명과 같다)"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "note": "일련번호 24, 25, 26의 수표 세 장을 본다. 적용 항은 판결문에 적혀 있지 않다.",
+   "model": "illegalKind := some .afterSuspension",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "발행 주체와 거래정지 사정을 알면서 발행했다는 점, 적용 항(제2조 제1항)을 말하는 구절이 없다.",
+   "partial": {
+    "goal": "IllegalGround w",
+    "proof": "exact Or.inl ⟨_, hf.f1⟩"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
