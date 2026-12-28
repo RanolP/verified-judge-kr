@@ -30,7 +30,9 @@
   "time_barred": [
    "TimeBarred w"
   ],
-  "discretion_ok": [],
+  "discretion_ok": [
+   "NoDiscretion w"
+  ],
   "discretion_abuse": [],
   "other_issue": [],
   "undetermined": []
@@ -85,7 +87,8 @@
   "MayRevoke",
   "RevokeGround",
   "MustClose",
-  "ClinicBarred"
+  "ClinicBarred",
+  "NoDiscretion"
  ],
  "doctrines": {
   "own_exam": {
@@ -214,6 +217,18 @@
    "text": "다른 의료기관이 의료법인 명의이면 지배·관리만으로는 안 되고, 외형만 갖춘 의료법인을 탈법 수단으로 악용한 사정이 더 있어야 중복 운영이다",
    "sources": [
     "2020도949"
+   ]
+  },
+  "must_close": {
+   "text": "거짓 진료비 청구로 금고 이상의 형이 확정되면 개설 허가 취소·폐쇄는 기속행위다",
+   "sources": [
+    "2019두57831"
+   ]
+  },
+  "no_discretion": {
+   "text": "필요적 취소사유이면 재량판단을 할 것이 아니라 반드시 취소하여야 한다",
+   "sources": [
+    "2001두274"
    ]
   }
  },

@@ -77,8 +77,12 @@ def rev (d f : Date) (m : Bool) (s : Sentence) : World :=
   { World.base with dispDate := some d, sentenceFinal := some f, medLawCrime := some m, sentence := some s }
 
 /-- 2000. 1. 12. 전에는 일반범죄도 결격이지만 취소는 재량이다. 그날부터는 의료 관련 범죄만, 기속이다. -/
-example : MayRevoke (rev 20000111 19990101 false .suspended) :=
-  ⟨_, rfl, Or.inl ⟨by decide, Or.inl ⟨⟨_, rfl, by decide⟩, Or.inl ⟨by decide, Or.inl rfl⟩⟩⟩⟩
+example : MayRevoke { rev 20000111 19990101 false .suspended with disqEnded := some false } :=
+  Or.inl ⟨_, rfl, Or.inl ⟨by decide, Or.inl ⟨⟨_, rfl, by decide⟩, Or.inl ⟨by decide, Or.inl rfl, Or.inr rfl⟩⟩⟩⟩
+/-- 그때 일반범죄의 집행이 끝났는지 모르거나 끝났으면 취소 사유가 서지 않는다. -/
+example : ¬ RevokeGround { rev 20000111 19990101 false .suspended with disqEnded := some true } := by
+  simp [RevokeGround, MustRevoke, MayRevoke, Disqualified, DisqByCrime, DisqByBankruptcy, ImprisonmentGiven, Known,
+    FinalBy, rev, World.base]
 example : ¬ MustRevoke (rev 20000111 19990101 false .suspended) := by
   rintro ⟨_, ⟨⟩, ⟨h, _⟩ | ⟨h, _⟩⟩ <;> revert h <;> decide
 example : ¬ RevokeGround (rev 20000112 19990101 false .suspended) := by
@@ -108,7 +112,7 @@ example : ¬ RevokeGround (newCrime 20231120 true) := by
 example : ¬ RevokeGround { World.base with dispDate := some 20180101, suspensionCount := some 2 } := by
   simp [RevokeGround, MustRevoke, MayRevoke, Disqualified, DisqByCrime, DisqByBankruptcy, Known, FinalBy, World.base]
 example : MayRevoke { World.base with dispDate := some 20180101, suspensionCount := some 3 } :=
-  ⟨_, rfl, Or.inr (Or.inr (Or.inl ⟨_, rfl, by decide⟩))⟩
+  Or.inr (Or.inr (Or.inl ⟨_, rfl, by decide⟩))
 
 /-! ## 직접 진찰 -/
 
@@ -128,7 +132,7 @@ def dom (d : Date) : World :=
   { World.base with clinicDate := some d, ownClinic := some true, secondClinic := some true, secondCorp := some false,
                     practicedSecond := some false, laySecond := some false, dominates := True }
 example : ¬ DupClinic (dom 20120801) := not_dup_before2012 _ rfl (by decide) rfl rfl
-example : DupClinic (dom 20120802) := Or.inr ⟨⟨_, rfl, by decide⟩, rfl, rfl, trivial, Or.inl rfl⟩
+example : DupClinic (dom 20120802) := Or.inr ⟨⟨_, rfl, by decide⟩, trivial, Or.inl rfl⟩
 /-- 의료법인 명의면 지배·관리만으로는 안 된다. -/
 example : ¬ DupClinic { dom 20200101 with secondCorp := some true } := by
   simp [DupClinic, DupOpen, DupOperate, dom, World.base]
@@ -146,7 +150,7 @@ example : ¬ ClinicBarred (bar 20181101) := by
 /-! ## 아무것도 말하지 않은 세계에서는 어떤 제재 사유도 나오지 않는다 -/
 
 example : ¬ SuspGroundMet World.base := by simp [SuspGroundMet, World.base]
-example : ¬ RevokeGround World.base := by simp [RevokeGround, MustRevoke, MayRevoke, World.base]
+example : ¬ RevokeGround World.base := by simp [RevokeGround, MustRevoke, MayRevoke, Known, World.base]
 example : ¬ TimeBarred World.base := by simp [TimeBarred, World.base]
 example : ¬ WithinLimit World.base := by simp [WithinLimit, World.base]
 example : ¬ MustClose World.base := by simp [MustClose, World.base]

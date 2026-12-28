@@ -18,7 +18,7 @@ import VerifiedJudgeKr.Basic
 
 ## 다루지 않는 것
 
-재량권 일탈·남용(판례가 제반 사정의 종합이라고 한다), 절차 하자, 벌칙의 형량·고의, 면허 재교부 기간,
+재량처분의 일탈·남용(판례가 제반 사정의 종합이라고 한다), 절차 하자, 벌칙의 형량·고의, 면허 재교부 기간,
 건강보험 부당이득 환수(nhi57), 의료과실 손해배상. 사람 검토 전이다.
 -/
 
@@ -135,8 +135,12 @@ structure World where
   /-- 작성해 내준 문서의 종류. -/
   docKind : Option DocKind
   /-- 문서를 내준 의사가 대상자로 적힌 환자를 (대면이든 통화든) 진찰했는지. `some false`는 진찰한 일이 전혀 없다는 인정이다.
-  대상자가 존재하지 않는 사람인 경우와, 다른 사람을 진찰하고 그 환자 이름을 적은 경우도 `some false`다. -/
+  남의 이름이나 허무인 이름을 적은 경우는 아래 두 필드에 적는다. -/
   examined : Option Bool
+  /-- 진찰한 사람이 아닌 다른 사람의 이름을 대상 환자로 적었다. -/
+  otherName : Option Bool
+  /-- 대상 환자로 적힌 사람이 실제로 존재하지 않는다(허무인). -/
+  fictitious : Option Bool
   /-- 그 문서를 내줄 때의 진찰이 전화 통화만으로 이루어졌다. -/
   phoneOnly : Option Bool
   /-- 그 전에 그 의사가 환자를 대면하여 진찰한 적이 있다. -/
@@ -181,7 +185,8 @@ structure World where
   ownClinic : Option Bool
   /-- 같은 의료인이 다른 사람 이름으로 또 다른 의료기관을 열게 하거나 그 경영에 관여했다. -/
   secondClinic : Option Bool
-  /-- 그 다른 의료기관이 의료법인 등 법인 이름으로 개설되었다. `some false`는 다른 의료인 이름이다. -/
+  /-- 지배·관리했다는 의료기관 가운데 의료법인 이름으로 개설된 것이 있다. `some false`는 모두 자기나 다른 의료인 이름이라는
+  것이다. 사단법인 등 다른 법인 이름이면 적지 않는다(판례가 말하지 않았다). -/
   secondCorp : Option Bool
   /-- 그 다른 의료기관에서 자신이 직접 의료행위를 했다. -/
   practicedSecond : Option Bool
@@ -226,6 +231,8 @@ def World.base : World where
   fetalSex := none
   docKind := none
   examined := none
+  otherName := none
+  fictitious := none
   phoneOnly := none
   seenBefore := none
   signerTrue := none
@@ -317,11 +324,13 @@ def WithinLimit (w : World) : Prop :=
 /-! ## 직접 진찰: 제17조 제1항, 제17조의2 제1항 (2007. 4. 28. 전 제18조 제1항 "자신이 진찰") -/
 
 /-- 문서를 내준 의사가 환자를 스스로 진찰하지 않았다.
-* 진찰한 일이 없다. 다른 사람 이름이나 허무인 이름의 문서도 같다([법리] 2011도14690, 2020도13899).
+* 진찰한 일이 없다.
+* [법리] 진찰하지 않은 사람을 대상자로 적었다: 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899).
 * [법리] 전화 통화만으로 진찰했고 그 전에 대면하여 진찰한 적이 없다(2014도9607). 전화라는 사정만으로는 진찰하지 않은
   것이 아니다(2010도1388). -/
 def NotExamined (w : World) : Prop :=
-  w.examined = some false ∨ (w.phoneOnly = some true ∧ w.seenBefore = some false)
+  w.examined = some false ∨ w.otherName = some true ∨ w.fictitious = some true ∨
+    (w.phoneOnly = some true ∧ w.seenBefore = some false)
 
 /-- 제17조 제1항 단서. 진단서·검안서·증명서에만 있다. 처방전에는 없다. -/
 def Proviso17 (w : World) : Prop :=
@@ -346,9 +355,9 @@ def DupOpen (w : World) : Prop :=
 
 /-- [법리] 중복 운영: 둘 이상의 의료기관의 운영을 실질적으로 지배·관리했다(2016도11407, 2018도3672). 2012. 8. 2.부터.
 다른 의료기관이 의료법인 이름이면 그 법인을 탈법 수단으로 악용했다는 사정이 더 있어야 한다(2020도949).
-누구 이름인지 모르면 서지 않는다. -/
+누구 이름인지 모르면 서지 않는다. 자기 이름의 의료기관이 있을 것은 요건이 아니다. -/
 def DupOperate (w : World) : Prop :=
-  Known w.clinicDate (20120802 ≤ ·) ∧ w.ownClinic = some true ∧ w.secondClinic = some true ∧ w.dominates ∧
+  Known w.clinicDate (20120802 ≤ ·) ∧ w.dominates ∧
     (w.secondCorp = some false ∨ (w.secondCorp = some true ∧ w.corpAbused))
 
 /-- 제33조 제8항(구 제30조 제2항) 위반. -/
@@ -398,7 +407,7 @@ def SuspGroundMet (w : World) : Prop := OwnAct w ∧ ∃ g, w.ground = some g �
 
 | 처분일 | 형에 의한 결격 | 파산 | 취소 |
 |---|---|---|---|
-| 2000. 1. 12. 전 | 모든 죄, 금고 이상(집행유예 포함) | 결격 | 할 수 있다 |
+| 2000. 1. 12. 전 | 의료 관련 범죄로 금고 이상, 또는 모든 죄로 금고 이상이고 집행이 안 끝난 동안 | 결격 | 할 수 있다 |
 | 2000. 1. 12.부터 | 의료 관련 법령 위반죄로 금고 이상 | 결격 | 하여야 한다 |
 | 2023. 11. 20.부터(범행도 그 뒤) | 모든 죄(의료행위 중 업무상과실치사상 제외), 선고유예 포함 | 결격 아님 | 하여야 한다 |
 
@@ -412,10 +421,11 @@ def ImprisonmentGiven (w : World) : Prop := w.sentence = some .suspended ∨ w.s
 def FinalBy (w : World) (d : Date) : Prop := Known w.sentenceFinal (· ≤ d)
 
 /-- 형의 선고에 의한 결격사유가 생겼다(처분일 `d`의 법). [법리] 비의료범죄와 경합범·상상적 경합으로 하나의 형을 받아도
-같다(2007두10051, 2020두32364). 그래서 `medLawCrime`은 유죄로 인정된 죄 가운데 하나라도 있으면 된다. -/
+같다(2007두10051, 2020두32364). 2000. 1. 12. 전에는 일반범죄이면 형의 집행이 끝나지 않은 동안에만 취소할 수 있었고,
+의료 관련 범죄이면 끝났는지를 묻지 않았다(97누18042가 인용한 구 제52조 제1항 제1호·제2호). 그래서 `medLawCrime`은 유죄로 인정된 죄 가운데 하나라도 있으면 된다. -/
 def DisqByCrime (w : World) (d : Date) : Prop :=
   FinalBy w d ∧
-  ((d < 20000112 ∧ ImprisonmentGiven w) ∨
+  ((d < 20000112 ∧ ImprisonmentGiven w ∧ (w.medLawCrime = some true ∨ w.disqEnded = some false)) ∨
    (20000112 ≤ d ∧ w.medLawCrime = some true ∧ ImprisonmentGiven w) ∨
    (20231120 ≤ d ∧ Known w.crimeDate (20231120 ≤ ·) ∧ w.medNegligence = some false ∧
      (ImprisonmentGiven w ∨ w.sentence = some .deferred)))
@@ -440,9 +450,10 @@ def MustRevoke (w : World) : Prop :=
 * 태아 성감별(구 제52조 제1항 제5호): 2009. 12. 31. 법률 제9906호로 자격정지 사유로 옮겨졌다.
 * [법리] 응시자격을 부정하게 인정받아 얻은 면허는 하자 있는 처분이어서 취소할 수 있다(75누123). -/
 def MayRevoke (w : World) : Prop :=
-  ∃ d, w.dispDate = some d ∧
-    ((d < 20000112 ∧ Disqualified w d) ∨ w.practicedSuspended = some true ∨ Known w.suspensionCount (3 ≤ ·) ∨
-     w.lentLicense = some true ∨ (d < 20091231 ∧ w.fetalSex = some true) ∨ w.examFraud = some true)
+  (∃ d, w.dispDate = some d ∧
+    ((d < 20000112 ∧ Disqualified w d) ∨ (d < 20091231 ∧ w.fetalSex = some true))) ∨
+  w.practicedSuspended = some true ∨ Known w.suspensionCount (3 ≤ ·) ∨ w.lentLicense = some true ∨
+  w.examFraud = some true
 
 /-- 면허취소 사유가 있다. -/
 def RevokeGround (w : World) : Prop := MustRevoke w ∨ MayRevoke w
@@ -454,8 +465,12 @@ def RevokeGround (w : World) : Prop := MustRevoke w ∨ MayRevoke w
 def MustClose (w : World) : Prop :=
   (∃ c, w.convicted = some c) ∧ ImprisonmentGiven w ∧ ∃ d, w.dispDate = some d ∧ FinalBy w d
 
+/-- 처분청에 재량이 없다: 법이 "하여야 한다"고 한 처분이다(제65조 제1항 단서, 제64조 제1항 단서).
+[법리] 그러면 재량권 일탈·남용은 문제되지 않는다(2001두274, 2019두57831). -/
+def NoDiscretion (w : World) : Prop := MustRevoke w ∨ MustClose w
+
 /-- 제66조 제3항: 개설자가 제7호로 자격정지를 받은 기간에는 의료기관이 의료업을 할 수 없다.
-[법리] 공동개설자 한 사람이 받아도 같다(2021두58202). 그날 그 사람이 개설자여야 한다. -/
+[법리] 공동개설자 한 사람이 받아도 같다(2021두58202. 거짓 청구를 한 옛 의료기관을 닫고 새로 연 의료기관이었다). 그날 그 사람이 개설자여야 한다. -/
 def ClinicBarred (w : World) : Prop :=
   ∃ a b c, w.openerSuspFrom = some a ∧ w.openerSuspTo = some b ∧ w.clinicDate = some c ∧ a ≤ c ∧ c ≤ b ∧
     w.stillOpener = some true
@@ -468,16 +483,16 @@ theorem breach17_of_prescription (w : World) (hk : w.docKind = some .prescriptio
   ⟨⟨⟨_, hk⟩, h⟩, fun p => by simp [Proviso17, hk] at p⟩
 
 /-- 대면하여 진찰했으면(통화만이 아니면) 위반이 아니다. -/
-theorem not_breach17_of_examined (w : World) (he : w.examined = some true) (hp : w.phoneOnly = some false) :
-    ¬ Breach17 w := by
+theorem not_breach17_of_examined (w : World) (he : w.examined = some true) (hp : w.phoneOnly = some false)
+    (ho : w.otherName = some false) (hf : w.fictitious = some false) : ¬ Breach17 w := by
   rintro ⟨⟨_, h⟩, _⟩
-  simp [NotExamined, he, hp] at h
+  simp [NotExamined, he, hp, ho, hf] at h
 
 /-- 전에 대면하여 진찰한 환자를 전화로 진찰했으면 위반이 아니다(2010도1388, 2014도9607). -/
-theorem not_breach17_of_seen (w : World) (he : w.examined = some true) (hs : w.seenBefore = some true) :
-    ¬ Breach17 w := by
+theorem not_breach17_of_seen (w : World) (he : w.examined = some true) (hs : w.seenBefore = some true)
+    (ho : w.otherName = some false) (hf : w.fictitious = some false) : ¬ Breach17 w := by
   rintro ⟨⟨_, h⟩, _⟩
-  simp [NotExamined, he, hs] at h
+  simp [NotExamined, he, hs, ho, hf] at h
 
 /-- 다른 사람의 행위이고 시킨 일도 없으면 자격정지 사유가 없다(2004두824). -/
 theorem no_ground_of_employee (w : World) (ha : w.actor = some .employee) (ho : w.ordered = some false) :
