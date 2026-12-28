@@ -1,0 +1,118 @@
+{
+ "case": "2019후10746",
+ "area": "design33",
+ "module": "C2019Hu10746",
+ "source": "특허/대법원/대법원_2019-09-09_2019후10746.md",
+ "source_sha256": "4a947a415aafeda52221389c879c8224b75891d5ba9da1602a8c40f2920dc548",
+ "court": "대법원",
+ "date": "2019-09-09",
+ "title": "권리범위확인(디)",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "디자인보호법 제122조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고 (소송대리인 변호사 오환희 외 1인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 주식회사 에이치와이 (소송대리인 법무법인 대구 담당변호사 이재동)",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 특허법원 2019. 5. 2. 선고 2019허1407 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심판결을 파기하고, 이 사건 소를 각하한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "소송총비용은 원고가 부담한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  직권으로 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "디자인권의 권리범위확인심판의 청구는 현존하는 디자인권의 범위를 확정하려는 데 그 목적이 있으므로, 일단 적법하게 발생한 디자인권이라 할지라도 그 권리가 소멸된 이후에는 그에 대한 권리범위확인을 구할 이익이 없어진다(대법원 2002. 2. 22. 선고 2001후2474 판결, 대법원 2009. 8. 20. 선고 2009후1552 판결 등 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "기록에 의하면, 이 사건 소가 상고심에 계속 중이던 2019. 5. 6. 이 사건 등록디자인(디자인 등록번호 생략)의 존속기간이 만료되어 소멸하였으므로, 존속하지 않는 디자인권을 대상으로 판단한 이 사건 심결은 위법이라 하겠으나, 한편 이 사건 등록디자인권이 소멸된 결과 이 사건 심결의 취소를 구하는 이 사건 소는 법률상 이익이 없어 부적법하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 원심판결을 파기하되, 이 사건은 대법원이 직접 재판하기에 충분하므로 자판하기로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "이 사건 소를 각하하고, 소송총비용은 원고가 부담하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 김상환(재판장) 박상옥 안철상(주심) 노정희",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2019후10746-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "상고심 계속 중 존속기간이 끝나 디자인권이 소멸했다. 심결 취소를 구할 법률상 이익이 없어 소를 각하했다.",
+   "court_conclusion": "suit_bad",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "디자인보호법 제122조",
+     "prop": "w.scopeKind.isSome = true",
+     "note": "이 사건 심결이 권리범위확인심판의 심결임을 참조조문으로 옮겼다. 본문은 권리범위확인심판의 법리(s8)를 이 사건 심결에 바로 적용할 뿐 종류(적극·소극)는 적지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "이 사건 소가 상고심에 계속 중이던 2019. 5. 6. 이 사건 등록디자인(디자인 등록번호 생략)의 존속기간이 만료되어 소멸하였으므로",
+     "prop": "w.endedDuringSuit = true"
+    }
+   ],
+   "assessments": [],
+   "status": "proved",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이 사건 심결의 취소를 구하는 이 사건 소는 법률상 이익이 없어 부적법하다"
+   },
+   "goal": "SuitInadmissible w",
+   "doctrines_used": [
+    "scope_alive"
+   ],
+   "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)",
+   "model": "scopeKind := some .positive\nendedDuringSuit := true",
+   "same_case_doctrine": [
+    "scope_alive"
+   ]
+  }
+ ]
+}
