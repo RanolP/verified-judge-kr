@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "overt56"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "overt56": {
+   "lean_dir": "VerifiedJudgeKr/Labor/OvertimeLeave",
+   "rules_module": "VerifiedJudgeKr.Labor.OvertimeLeave.Rules",
+   "lean_ns": "VJK.Labor.OvertimeLeave",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/overt56",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
