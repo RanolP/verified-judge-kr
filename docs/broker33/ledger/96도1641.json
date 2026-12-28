@@ -1,0 +1,126 @@
+{
+ "case": "96도1641",
+ "area": "broker33",
+ "module": "C96Do1641",
+ "source": "형사/대법원/대법원_1996-09-24_96도1641.md",
+ "source_sha256": "5c067320b94f954288f4a5337bffe0566432c76e15dc97493ec4111d939f9da3",
+ "court": "대법원",
+ "date": "1996-09-24",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제2조 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제2호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상고인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울지법  1996. 6. 14. 선고 95노8216 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이유】  피고인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "부동산중개업법 제2조 제1호에서 말하는 '기타 권리'에는 저당권 등 담보물권도 포함되고, 따라서 타인의 의뢰에 의하여 일정한 수수료를 받고 저당권의 설정에 관한 행위의 알선을 업으로 하는 경우에는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "같은 법 제2조 제2호가 정의하는 중개업에 해당한다 할 것이고",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "(",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "당원 1991. 6. 25. 선고 91도485 판결 참조),",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "그와 같은 저당권 설정에 관한 행위의 알선이 금전소비대차의 알선에 부수하여 이루어졌다 하여 달리 볼 것도 아니다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "이와 같은 취지의 원심의 판단은 정당하고, 여기에 논하는 바와 같은 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "논지는 이유가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 정귀호(재판장) 김석수 이돈희 이임수(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96도1641-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "이와 같은 취지의 원심의 판단은 정당하고"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문이 일반 법리만 말하고 피고인이 한 행위, 등록 여부, 의뢰와 수수료를 받은 사실을 말하는 구절이 없다.",
+   "note": "저당권 설정의 알선을 업으로 하면 금전소비대차에 딸려 있어도 중개업이라는 법리만 나온다. 유죄라는 결론은 피고인의 상고를 기각한 데서 읽었다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
