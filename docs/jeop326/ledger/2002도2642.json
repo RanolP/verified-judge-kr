@@ -101,13 +101,9 @@
    "assessments": [],
    "doctrines_used": [],
    "unproved_kind": "other",
-   "unproved_reason": "순환: 소란행위(범칙행위)와 상해 공소사실의 기본적 사실관계가 동일한지가 검사의 상고로 다툰 바로 그 점이라 \"동일한 것\"이라는 판단을 전제로 받지 않았다. 범칙금 납부에 확정판결에 준하는 효력이 있다는 데까지만 증명했다.",
+   "unproved_reason": "순환: 소란행위(범칙행위)와 상해 공소사실의 기본적 사실관계가 동일한지가 검사의 상고로 다툰 바로 그 점이라 \"동일한 것\"이라는 판단을 전제로 받지 않았다.",
    "status": "unproved",
    "model": "prior := some .minorNotice\nnoticeIssued := some true\nnoticePaid := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f3]"
-   },
    "same_case_doctrine": []
   }
  ]

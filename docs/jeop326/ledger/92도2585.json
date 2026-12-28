@@ -132,10 +132,6 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 상고이유가 다툰 점이 두 범행이 폭력 습벽에서 나온 상습범의 포괄일죄인가이고, 면소에는 그 관계가 필요하다. 그 밖에도 이 사건 범행을 '확정약식명령 이전'이라고만 해 발령 전인지 알 수 없고, 약식명령이 상습범으로 처벌한 것인지도 적혀 있지 않다(2001도3206 전원합의체 전의 판결이다).",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "model": "prior := some .summaryOrder\npriorFinal := some true\nref := some (.orderServed 19920305)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "same_case_doctrine": []
   }

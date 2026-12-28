@@ -207,12 +207,8 @@
    "status": "unproved",
    "model": "prior := some .quickTrial\npriorFinal := some true\nref := some (.quickRuling 19840823)\nconvictedAsHabitual := some false\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "rule_conflict",
-   "unproved_reason": "법원의 포괄일죄 판단(s16·s21: 폭력의 습벽에서 이루어진 포괄1죄)을 받더라도, 확정된 재판이 경범죄처벌법위반 즉결심판이라 상습범으로 처단된 것이 아니므로 2001도3206 전원합의체(2004. 9. 16.)의 법리를 담은 규칙은 효력이 미치지 않는다고 하여 이 판결과 반대로 간다. 또 포괄1죄인지는 상고이유로 다툰 점이라 전제로 받으면 순환이므로 관계는 받지 않았다. 증명한 것은 확정된 즉결심판이 있다는 점과 그것이 상습범 처단이 아니라는 점까지다.",
+   "unproved_reason": "법원의 포괄일죄 판단(s16·s21: 폭력의 습벽에서 이루어진 포괄1죄)을 받더라도, 확정된 재판이 경범죄처벌법위반 즉결심판이라 상습범으로 처단된 것이 아니므로 2001도3206 전원합의체(2004. 9. 16.)의 법리를 담은 규칙은 효력이 미치지 않는다고 하여 이 판결과 반대로 간다. 또 포괄1죄인지는 상고이유로 다툰 점이라 전제로 받으면 순환이므로 관계는 받지 않았다.",
    "note": "쟁점은 폭력행위등처벌에관한법률위반(상습) 부분을 골랐다. 업무방해 부분은 단일한 범의의 포괄일죄(상습범 아님)라고 하여 규칙과 충돌하지는 않지만, 그 관계도 다툰 점이라 받으면 순환이다. 범행 기간(1984.7.23.~8.18.)은 공소사실의 요지에만 있어 옮기지 않았다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

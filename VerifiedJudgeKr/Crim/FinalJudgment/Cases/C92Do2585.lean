@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고인이 1992.3.5. 벌금 10만 원의 약식명령을 고지받고" -/
   f3 : w.ref = some (.orderServed 19920305)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : HasFinalForce w := by
-  simp [HasFinalForce, hf.f1, hf.f2]
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

@@ -235,12 +235,8 @@
    "status": "unproved",
    "model": "prior := some .quickTrial\npriorFinal := some true\nref := some (.quickRuling 19940829)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s25~s26)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다. 확정판결의 효력이 있는 처분이 먼저 있었다는 점까지만 증명했다.",
+   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s25~s26)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다.",
    "note": "상고이유 제1점(즉결심판 범죄사실의 일시·장소 인정)은 사실인정의 문제이고, 중심 쟁점은 제2점(기판력이 미치는 범위)이다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

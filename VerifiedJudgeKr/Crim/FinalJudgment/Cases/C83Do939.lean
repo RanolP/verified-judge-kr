@@ -36,12 +36,6 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1의 이 사건 의료행위는 1982.1.30부터 동년 6.17 사이에 걸쳐서 이루어졌고" -/
   f4 : w.act = some (.dates 19820130 19820617)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : HasFinalForce w := by
-  simp [HasFinalForce, hf.f1, hf.f2]
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

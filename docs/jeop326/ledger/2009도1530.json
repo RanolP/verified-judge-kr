@@ -166,12 +166,8 @@
    "status": "unproved",
    "model": "prior := some .summaryOrder\npriorFinal := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 한꺼번에 양도한 여러 접근매체에 관한 죄들이 상상적 경합인지가 이 판결에서 다툰 바로 그 점이다(s10, s11). \"모두 동일하거나 … 상상적 경합관계에 있다\"는 판단을 전제로 받으면 결론을 되풀이하게 된다. 확정된 약식명령이 있다는 점까지만 증명했다.",
+   "unproved_reason": "순환: 한꺼번에 양도한 여러 접근매체에 관한 죄들이 상상적 경합인지가 이 판결에서 다툰 바로 그 점이다(s10, s11). \"모두 동일하거나 … 상상적 경합관계에 있다\"는 판단을 전제로 받으면 결론을 되풀이하게 된다.",
    "note": "접근매체마다 1죄이고 한꺼번에 양도하면 상상적 경합이라는 법리(s10)는 전자금융거래법의 죄수 법리로 규칙에 없다. \"동일한 일시, 장소에서 양도한\"(s11)을 옮길 어휘도 없다. 공소사실은 확정된 사실과 동일한 것과 상상적 경합인 것이 섞여 있다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

@@ -98,12 +98,8 @@
    "status": "unproved",
    "model": "prior := some .summaryOrder\npriorFinal := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 산업안전보건법위반죄와 업무상과실치사죄가 1개의 행위로 한 상상적 경합인지가 상고이유로 다툰 바로 그 점이다(s8). 원심의 상상적 경합 판단(s7)을 전제로 받으면 결론을 되풀이하게 된다. 확정된 약식명령이 있다는 점까지만 증명했다.",
+   "unproved_reason": "순환: 산업안전보건법위반죄와 업무상과실치사죄가 1개의 행위로 한 상상적 경합인지가 상고이유로 다툰 바로 그 점이다(s8). 원심의 상상적 경합 판단(s7)을 전제로 받으면 결론을 되풀이하게 된다.",
    "note": "약식명령의 발령일은 판결문에 없다. 면소의 결론은 원심 판단(s7)을 s8이 수긍한 것이다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

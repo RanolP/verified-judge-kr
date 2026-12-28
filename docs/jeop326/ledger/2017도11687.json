@@ -176,12 +176,8 @@
    "status": "unproved",
    "model": "prior := some .judgment\npriorFinal := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 두 업무방해가 1개의 행위로 한 상상적 경합인지가 이 판결이 원심을 뒤집은 바로 그 점이다(s15, s16, s18). 이를 전제로 받으면 결론을 되풀이하게 된다. 유죄의 확정판결이 있다는 점까지만 증명했다.",
+   "unproved_reason": "순환: 두 업무방해가 1개의 행위로 한 상상적 경합인지가 이 판결이 원심을 뒤집은 바로 그 점이다(s15, s16, s18). 이를 전제로 받으면 결론을 되풀이하게 된다.",
    "note": "피고인 1의 업무방해 부분이 쟁점이다. 파기환송이지만 기판력이 미친다는 결론을 냈으므로 barred로 적었다. 피고인 2 부분은 이 영역의 쟁점이 아니다. 2015. 11. 20.이 사실심 최종 선고일인지 적혀 있지 않아 기준일로 옮기지 않았다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

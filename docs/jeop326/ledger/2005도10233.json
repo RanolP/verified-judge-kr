@@ -183,12 +183,8 @@
    "status": "unproved",
    "model": "prior := some .judgment\npriorFinal := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s12; s13이 수긍)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다. 확정판결의 효력이 있는 처분이 먼저 있었다는 점까지만 증명했다.",
+   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s12; s13이 수긍)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다.",
    "note": "쟁점이 둘이다: 공소사실 1(공동공갈미수·공동감금·2003. 5. 23.자 업무방해)은 확정된 폭행죄와의 사실관계 동일성, 공소사실 2(명예훼손)는 확정된 업무방해죄와의 상상적 경합(s21, s22). 앞의 것을 골랐다. 뒤의 것도 상상적 경합 여부가 다툰 점이라 순환이다. 2004. 11. 10.이 사실심 최종 선고일인지 적혀 있지 않아 기준일로 옮기지 않았다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

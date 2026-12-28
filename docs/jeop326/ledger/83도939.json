@@ -158,10 +158,6 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 상고이유가 다툰 점이 무면허의료행위가 포괄일죄인가 경합범인가이고, 면소에는 그 포괄일죄 관계가 필요하다. 법원의 그 결론을 전제로 받지 않았다. 또 판결문은 약식명령의 고지일만 적어 발령 전의 범행이라는 것도 규칙으로 나오지 않는다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "model": "prior := some .summaryOrder\npriorFinal := some true\nref := some (.orderServed 19820707)\nact := some (.dates 19820130 19820617)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "피고인이 둘이다. 피고인 1의 공소사실로 적었다.",
    "same_case_doctrine": []
