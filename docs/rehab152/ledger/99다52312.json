@@ -200,16 +200,20 @@
    ],
    "assessments": [],
    "model": "act := .cra\ncommence := some 19970519\nsuitPending := some true\nobjected := some true\nexamEnd := some 19970716\nrouteOn := some 19970829\ncause := some .contract\ncauseBefore := some true\ncauseOn := none\ntax := false\nfiled := some true",
-   "status": "proved",
-   "goal": "RouteBad w",
-   "proof": "refine ⟨Or.inl hf.f11, by simp [Rehab118, CauseBefore, hf.f7, hf.f8, hf.f9], hf.f10, ?_⟩\nhave hI : ¬ InWindow w := by\n  simp only [InWindow, hf.f5, hf.f6, WithinMonth]\n  rintro ⟨_, h | ⟨h, _⟩⟩ <;> revert h <;> decide\nhave hC : ¬ Cured w := by\n  simp only [Cured, hf.f5, hf.f6]\n  rintro ⟨h, _⟩\n  revert h\n  decide\nrintro ⟨_, h⟩\ncases hr : w.route with\n| none => simp [hr] at h\n| some r => cases r <;> simp [hr, hf.f1, hI, hC] at h",
+   "status": "unproved",
    "doctrines_used": [
     "late_takeover_bad"
    ],
    "note": "피고경정신청을 수계신청으로 볼지(route)는 사실로 적지 않고, 옛 회사정리법의 어느 절차로 보아도 부적법함을 보였다. 개시 전 1996. 10. 7. 보전관리인을 상대로 한 수계신청은 이의자인 관리인에 대한 적법한 수계신청이 아니라는 판단(s17)이 전제이며, 이 판단은 어휘가 없어 옮기지 못했다.",
    "same_case_doctrine": [
     "late_takeover_bad"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환을 피하려고 미증명으로 두었다. 상고이유는 개시 전인 1996. 10. 7. 보전관리인을 상대로 한 수계신청을 적법한 수계신청으로 볼지였고(s17), routeOn을 1997. 8. 29.로 적는 것은 그 신청을 버린다는 판단을 이미 받는 것이다. 수계의 상대방 자격을 나타낼 어휘가 없다. 1997. 8. 29. 신청만 보면 조사기일부터 1월이 지났고 치유도 되지 않는다는 것은 부분 증명했다.",
+   "partial": {
+    "goal": "¬ InWindow w ∧ ¬ Cured w",
+    "proof": "refine ⟨?_, ?_⟩\n· simp only [InWindow, hf.f5, hf.f6, WithinMonth]\n  rintro ⟨_, h | ⟨h, _⟩⟩ <;> revert h <;> decide\n· simp only [Cured, hf.f5, hf.f6]\n  rintro ⟨h, _⟩\n  revert h\n  decide"
+   }
   }
  ]
 }

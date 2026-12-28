@@ -123,8 +123,10 @@ structure World where
   /-- [평가] 그 밖의 원인(`.other`)이 채권의 주요한 발생 원인이고 채권이 재산상의 청구권이다. -/
   mainCause : Prop
   -- 공익채권의 재료
-  /-- 채무자의 근로자의 임금·퇴직금·재해보상금 채권(이를 분할지급하기로 한 약정금 포함)이다. -/
+  /-- 채무자의 근로자의 임금·퇴직금·재해보상금 채권이다. -/
   wage : Bool
+  /-- 미지급 임금·퇴직금을 분할지급하기로 하거나 차용금으로 바꾼 약정금 채권이다. -/
+  wageConverted : Option Bool
   /-- 임금·퇴직금의 지연손해금일 때, 그것이 생기기 시작한 날. -/
   wageDelayFrom : Option Date
   /-- 관리인이 채무자의 업무·재산에 관하여 한 행위의 날. -/
@@ -145,9 +147,10 @@ structure World where
   noAnswer : Option Bool
   /-- 채권이 그 쌍무계약상 의무의 이행지체로 개시 뒤에 생긴 손해배상청구권이다. -/
   delayOfContract : Option Bool
-  /-- 관리인이 개시 당시 계속 중이던 (회생채권과 관계없는) 소송을 수계한 경우 상대방의 소송비용청구권이다
-  (제59조 제2항). [법리] 수계 전에 채무자가 수행한 때의 비용도 포함한다(2016마5762). -/
-  takenOverCosts : Option Bool
+  /-- 채무자의 재산에 관한 소송(회생채권과 관계없는 것)이 개시로 중단되어 관리인이 수계했다. -/
+  suitTakenOver : Option Bool
+  /-- 채권이 그 소송의 상대방이 승소하여 갖는 소송비용 상환청구권이다. -/
+  opponentCosts : Option Bool
   /-- 관리인이 쌍방미이행을 이유로 계약을 해제·해지했다. -/
   trusteeRescinded : Option Bool
   /-- 채권이 채무자가 받은 반대급부의 반환 또는 가액 상환 청구권이다. -/
@@ -372,8 +375,9 @@ def ListedTax (w : World) : Prop :=
 /-- 제9호: 개시 당시 납부기한이 도래하지 않은 원천징수 조세·부가가치세 등. -/
 def TaxCommon (w : World) : Prop := ListedTax w ∧ NotDue w
 
-/-- 제10호: 근로자의 임금·퇴직금·재해보상금. 발생 시기를 묻지 않는다. -/
-def WageCommon (w : World) : Prop := w.wage = true
+/-- 제10호: 근로자의 임금·퇴직금·재해보상금. 발생 시기를 묻지 않는다.
+[법리] 분할지급 약정금이나 차용금으로 바꾸었어도 임금·퇴직금의 성질을 가진다(2026마6750). -/
+def WageCommon (w : World) : Prop := w.wage = true ∨ w.wageConverted = some true
 
 /-- 제5호: 관리인이 개시 후에 임금·퇴직금 지급을 지체하여 생긴 손해배상청구권.
 [법리] 2026마6750(2013다64908 전원합의체를 인용). 개시 당일부터 생긴 지연손해금을 포함한다. -/
@@ -382,12 +386,16 @@ def WageDelayCommon (w : World) : Prop :=
   | some f, some s => s ≤ f
   | _, _ => False
 
+/-- 제59조 제2항: 관리인이 수계한 소송의 상대방이 갖는 소송비용청구권.
+[법리] 수계 전에 채무자가 수행한 때의 비용도 포함하므로 비용이 생긴 시기를 묻지 않는다(2016마5762). -/
+def TakenOverCosts (w : World) : Prop := w.suitTakenOver = some true ∧ w.opponentCosts = some true
+
 /-- 공익채권이다(제179조 제1항, 제121조 제2항, 제59조 제2항의 소송비용청구권). 
 `otherCommon`은 옮기지 않은 호를 담아, 공익채권이 아니라는 결론이 침묵에서 나오지 않게 한다. -/
 def CommonClaim (w : World) : Prop :=
   WageCommon w ∨ WageDelayCommon w ∨ TaxCommon w ∨ Bilateral w ∨ Restitution w ∨ UnjustAfter w ∨
   TrusteeAct w ∨ SupplyGap w ∨ Supply20 w ∨ (w.permitted = some true ∧ w.indispensable) ∨ w.adminCost ∨
-  ContractDelay w ∨ w.takenOverCosts = some true ∨ w.otherCommon
+  ContractDelay w ∨ TakenOverCosts w ∨ w.otherCommon
 
 /-- 회생채권이고 공익채권이 아니다. -/
 def RehabClaim (w : World) : Prop := Rehab118 w ∧ ¬ CommonClaim w
@@ -532,7 +540,7 @@ def RouteOK (w : World) : Prop := Participating w ∧ RouteBase w ∧ w.titled =
 
 /-! ## 일반 정리 -/
 
-theorem common_of_wage (w : World) (h : w.wage = true) : CommonClaim w := Or.inl h
+theorem common_of_wage (w : World) (h : WageCommon w) : CommonClaim w := Or.inl h
 theorem common_of_wageDelay (w : World) (h : WageDelayCommon w) : CommonClaim w := Or.inr (Or.inl h)
 theorem common_of_tax (w : World) (h : TaxCommon w) : CommonClaim w := Or.inr (Or.inr (Or.inl h))
 theorem common_of_bilateral (w : World) (h : Bilateral w) : CommonClaim w :=
@@ -553,7 +561,7 @@ theorem common_of_adminCost (w : World) (h : w.adminCost) : CommonClaim w :=
   Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))))
 theorem common_of_contractDelay (w : World) (h : ContractDelay w) : CommonClaim w := by
   simp [CommonClaim, h]
-theorem common_of_takenOverCosts (w : World) (h : w.takenOverCosts = some true) : CommonClaim w := by
+theorem common_of_takenOverCosts (w : World) (h : TakenOverCosts w) : CommonClaim w := by
   simp [CommonClaim, h]
 
 /-- 인가 없이 절차가 폐지되면 실권되지 않는다(98다20202). -/
@@ -595,6 +603,7 @@ def World.base : World where
   causeBefore := none
   mainCause := False
   wage := false
+  wageConverted := none
   wageDelayFrom := none
   trusteeActOn := none
   trusteeActAfter := none
@@ -605,7 +614,8 @@ def World.base : World where
   noRescission := none
   noAnswer := none
   delayOfContract := none
-  takenOverCosts := none
+  suitTakenOver := none
+  opponentCosts := none
   trusteeRescinded := none
   counterReturn := none
   unjustOn := none
@@ -704,7 +714,7 @@ example : ∃ w : World, Forfeited w :=
       filed := some false },
     by simp [Forfeited, ForfeitBase, Rehab118, CauseBefore, Absent, NotFiled, CommonClaim, WageCommon,
       WageDelayCommon, TaxCommon, ListedTax, Bilateral, Restitution, UnjustAfter, TrusteeAct, SupplyGap, Supply20,
-      LateSettled, ContractDelay, DueProcess, Contingent, World.base]⟩
+      TakenOverCosts, LateSettled, ContractDelay, DueProcess, Contingent, World.base]⟩
 
 /-- 반례: 하자나 채무불이행 손해가 개시 뒤에 생겼다는 것만으로는 회생채권이 아니라는 결론이 나오지 않는다. -/
 example : ∃ w : World, w.cause = some .defect ∧ w.causeOn = some 20090925 ∧ w.commence = some 20090506 ∧ Rehab118 w :=

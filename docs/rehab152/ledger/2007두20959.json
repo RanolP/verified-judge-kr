@@ -164,8 +164,8 @@
      "name": "f3",
      "src": "s14",
      "quote": "2005. 4. 4. 소외 8 회사에게 소득금액변동통지(이하 ‘이 사건 소득금액변동통지’라 한다)를 하였으므로",
-     "prop": "w.causeOn = some 20050404",
-     "note": "원천징수하는 조세의 날짜는 소득금액을 지급한 것으로 보는 날이고, 상여로 소득처분된 금액은 소득금액변동통지서를 받은 날에 지급한 것으로 본다(s13, s17). 그래서 통지한 날을 적었다. 송달일을 따로 적은 구절은 없다."
+     "prop": "∃ d, w.causeOn = some d ∧ 20050404 ≤ d",
+     "note": "구절은 통지한 날만 말한다. 조세의 성립일은 통지서를 받은 날(s13, s17)이고 받은 날은 통지한 날보다 앞설 수 없어 하한만 적었다."
     }
    ],
    "assessments": [],
@@ -174,7 +174,7 @@
     "tax_accrual"
    ],
    "status": "proved",
-   "proof": "intro h1\nsimp only [Rehab118, hf.f1, CauseBefore, hf.f2, hf.f3, Before] at h1\nrcases h1 with h1 | ⟨h1, _⟩ <;> revert h1 <;> decide",
+   "proof": "obtain ⟨d, hd, hge⟩ := hf.f3\nintro h1\nsimp only [Rehab118, hf.f1, CauseBefore, hf.f2, hd, Before] at h1\nrcases h1 with h | ⟨h, _⟩\n· exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)\n· subst h; exact absurd hge (by decide)",
    "model": "cause := some .taxWithheld\ncommence := some 19990108\ncauseOn := some 20050404",
    "note": "이 법원이 s15에서 원심의 사실인정과 판단을 정당하다고 하였다. 파기환송은 부과제척기간에 관한 다른 상고이유 때문이다.",
    "same_case_doctrine": []

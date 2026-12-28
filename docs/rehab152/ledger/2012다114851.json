@@ -115,8 +115,8 @@
      "name": "f3",
      "src": "s10",
      "quote": "2011. 6. 29. 및 2011. 7. 1. 소외 회사에 가지급금 합계 5,265,277,506원을 지급한 사실",
-     "prop": "w.causeOn = some 20110701",
-     "note": "두 지급일 가운데 늦은 날을 적었다. 앞선 날로 해도 결과는 같다."
+     "prop": "∃ d, w.causeOn = some d ∧ (d = 20110629 ∨ d = 20110701)",
+     "note": "지급일이 둘이고 이 채권이 어느 지급분인지 적혀 있지 않다."
     }
    ],
    "goal": "Rehab118 w",
@@ -124,7 +124,7 @@
     "provisional_payment"
    ],
    "status": "proved",
-   "proof": "simp only [Rehab118, hf.f2, CauseBefore, hf.f3, hf.f1.2]\nexact Or.inl (by decide)",
+   "proof": "obtain ⟨d, hd, h⟩ := hf.f3\nsimp only [Rehab118, hf.f2, CauseBefore, hd, hf.f1.2, Before]\nrcases h with rfl | rfl <;> exact Or.inl (by decide)",
    "model": "commence := some 20120510\ncause := some .provisional\ncauseOn := some 20110701",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. 이 판결은 그래서 새로 낸 가지급물반환신청이 부적법하다고 했으나([s11]) 이 쟁점은 채권의 성질만 묻는다.",
    "same_case_doctrine": [

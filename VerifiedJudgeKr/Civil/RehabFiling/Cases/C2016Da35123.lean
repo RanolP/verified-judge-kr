@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고의 피고에 대한 위 보증채권" -/
   f1 : w.cause = some .contract
-  /-- [s25] 원문: "이 사건 채권은 회생절차개시 전의 원인으로 생긴 재산상의 청구권으로" -/
+  /-- [s14] 원문: "2014. 8. 8. 부산지방법원 2014차11073호로 지급명령을 받았다" -/
   f2 : w.causeBefore = some true
   /-- [s15] 원문: "2014. 12. 20. 피고에 대하여 회생절차개시결정이 내려졌고" -/
   f3 : w.commence = some 20141220

@@ -108,6 +108,7 @@
   "TaxCommon",
   "WageCommon",
   "WageDelayCommon",
+  "TakenOverCosts",
   "CommonClaim",
   "RehabClaim",
   "FiledBeforeHearing",
@@ -194,7 +195,8 @@
   "late_examined": {
    "text": "법원이 추완신고를 받아들여 특별조사기일에서 조사했으면 확정 절차에서 추완 요건을 다툴 수 없다",
    "sources": [
-    "90다카19906"
+    "90다카19906",
+    "2015다56789"
    ]
   },
   "no_fault_broad": {

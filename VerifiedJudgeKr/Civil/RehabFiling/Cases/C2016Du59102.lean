@@ -21,30 +21,22 @@ namespace I1
 
 법원의 결론: 회생채권(정리채권)이다
 [s14] 원문: "이 사건 공동행위 중 원고에 대한 회생절차개시결정 전까지 부분에 대한 피고의 과징금 청구권은 채무자회생법 제118조 제1호에 따른 회생채권임에도"
+
+**미증명** (rule_gap): 순환을 피하려고 미증명으로 두었다. 다툰 점은 개시 전후에 걸친 공동행위에서 개시 전 합의의 과징금을 따로 떼어 회생채권으로 볼 수 있는지(s11)이고, "개시결정 전까지 부분"(s14)을 causeBefore로 받으면 그 답을 받는 것이 된다. 이 법리는 규칙에 없고 개시 전에 합의가 있었다는 날짜도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 공동행위 중 원고에 대한 회생절차개시결정 전까지 부분에 대한 피고의 과징금 청구권" -/
   f1 : w.cause = some .violation
-  /-- [s14] 원문: "원고에 대한 회생절차개시결정 전까지 부분" -/
-  f2 : w.causeBefore = some true
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f9 : w.causeOn = none
-
-theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  simp [Rehab118, CauseBefore, hf.f1, hf.f2, hf.f9]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    cause := some .violation
-    causeBefore := some true }
+    cause := some .violation }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

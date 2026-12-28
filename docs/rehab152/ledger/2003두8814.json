@@ -206,7 +206,7 @@
     {
      "name": "f1",
      "src": "s19",
-     "quote": "회사정리법 제208조 제9호 소정의 공익채권에도 해당하지 않는다",
+     "quote": "회사정리법 제208조 제9호 소정의",
      "prop": "w.act = .cra",
      "note": "적용한 법만 옮겼다. 공익채권이 아니라는 판단은 전제로 받지 않았다."
     },
@@ -249,13 +249,9 @@
     {
      "name": "f8",
      "src": "s18",
-     "quote": "정리절차개시 당시 이미 납부기한이 경과한 것이어서",
-     "prop": "w.duePassed = some true"
-    },
-    {
-     "name": "f9",
-     "src": "whole",
-     "prop": "w.dueOn = none"
+     "quote": "납부기한은 특별징수의무자가 특별징수세액을 소득세와 동시에 징수하였거나 징수할 날이 속하는 달의 다음달 10일이라고 해석되므로",
+     "prop": "∃ d, w.dueOn = some d ∧ d ≤ 19980110",
+     "note": "계산: 지급한 때가 1995.에서 1997. 사이(s14)이고 납부기한은 다음달 10일이므로 늦어도 1998. 1. 10.이다. \"이미 납부기한이 경과한 것\"이라는 판단은 전제로 받지 않았다."
     }
    ],
    "assessments": [],
@@ -266,8 +262,8 @@
     "statutory_due"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, _, hle⟩ := hf.f3\nrefine ⟨⟨hf.f7, ?_, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩\n· simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f4]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [NotFiled, hf.f6, hf.f5]\n· rintro ⟨_, hn⟩\n  simp [NotDue, hf.f9, hf.f8] at hn",
-   "model": "act := .cra\ncause := some .taxWithheld\ncauseOn := some 19970630\ncommence := some 19980218\nfiled := some false\nconfirmed := some true\nduePassed := some true",
+   "proof": "obtain ⟨d, hd, _, hle⟩ := hf.f3\nrefine ⟨⟨hf.f7, ?_, Or.inl hf.f1, Or.inl ?_⟩, ?_⟩\n· simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f4]\n  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))\n· simp only [NotFiled, hf.f6, hf.f5]\n· rintro ⟨_, hn⟩\n  obtain ⟨e, he, hle2⟩ := hf.f8\n  simp only [NotDue, he, hf.f4] at hn\n  rcases hn with h | ⟨h, _⟩\n  · exact absurd (Nat.lt_of_lt_of_le h hle2) (by decide)\n  · subst h; exact absurd hle2 (by decide)",
+   "model": "act := .cra\ncause := some .taxWithheld\ncauseOn := some 19970630\ncommence := some 19980218\nfiled := some false\nconfirmed := some true\ndueOn := some 19970710",
    "note": "약한 목표. 제208조 제9호가 아니라는 것까지 증명했다. Forfeited w는 다른 공익채권 사유 등 예외가 없다는 것까지 필요한데 판결문이 말하지 않는다. 원심 인정사실(s14)은 s15가 수긍했다. 신의칙 주장(s21, s22)은 옮기지 않았다.",
    "same_case_doctrine": []
   }

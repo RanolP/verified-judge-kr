@@ -27,18 +27,18 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "재항고인이 채무자로부터 지급받지 못한 미사용 연차수당, 퇴직금에 해당하는 약정금인 사실이 인정되므로" -/
-  f1 : w.wage = true
+  /-- [s7] 원문: "미사용 연차수당, 퇴직금 합계 14,828,075원을 지급받지 못함에 따라 2023. 7.경 채무자와 14,828,075원을 5회에 걸쳐 분할 변제받기로 합의하였다" -/
+  f1 : w.wageConverted = some true
 
 theorem holding (w : World) (hf : Findings w) : CommonClaim w := by
-  exact common_of_wage w hf.f1
+  exact common_of_wage w (Or.inr hf.f1)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    wage := true }
+    wageConverted := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

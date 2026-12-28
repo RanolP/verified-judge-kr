@@ -32,21 +32,22 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위 각 도급계약의 해제 및 이행 여부에 관하여 확답을 최고하였으나, 위 관리인은 위 최고에 대하여 30일 내에 확답하지 아니한 사실" -/
   f2 : w.noAnswer = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "도급계약은 수급인의 일의 완성의무와 도급인의 대금지급의무가 상호 대등한 대가관계에 있는 채무를 부담하는 계약" -/
-  a1 : w.reciprocal
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.reciprocal → w.bothOpen = some true → CommonClaim w := by
+  intro ha hb
+  exact common_of_bilateral w ⟨ha, hb, Or.inr (Or.inr hf.f2)⟩
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := .cra
     commence := some 19980706
-    noAnswer := some true
-    reciprocal := True }
+    noAnswer := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

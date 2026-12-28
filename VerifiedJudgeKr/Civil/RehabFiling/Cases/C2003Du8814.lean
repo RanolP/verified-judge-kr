@@ -23,9 +23,9 @@ namespace I1
 [s14] 원문: "회사정리계획 인가결정시에 실권되어 소멸하였다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "회사정리법 제208조 제9호 소정의 공익채권에도 해당하지 않는다" -/
+  /-- [s19] 원문: "회사정리법 제208조 제9호 소정의" -/
   f1 : w.act = .cra
   /-- [s14] 원문: "근로소득세할 또는 이자소득세할 주민세는 원천징수의무자인 주식회사 세모가" -/
   f2 : w.cause = some .taxWithheld
@@ -39,10 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.filedOn = none
   /-- [s14] 원문: "같은 해 9. 15.의 회사정리계획 인가결정시에" -/
   f7 : w.confirmed = some true
-  /-- [s18] 원문: "정리절차개시 당시 이미 납부기한이 경과한 것이어서" -/
-  f8 : w.duePassed = some true
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f9 : w.dueOn = none
+  /-- [s18] 원문: "납부기한은 특별징수의무자가 특별징수세액을 소득세와 동시에 징수하였거나 징수할 날이 속하는 달의 다음달 10일이라고 해석되므로" -/
+  f8 : ∃ d, w.dueOn = some d ∧ d ≤ 19980110
 
 theorem holding (w : World) (hf : Findings w) : ForfeitBase w ∧ ¬ TaxCommon w := by
   obtain ⟨d, hd, _, hle⟩ := hf.f3
@@ -51,7 +49,11 @@ theorem holding (w : World) (hf : Findings w) : ForfeitBase w ∧ ¬ TaxCommon w
     exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))
   · simp only [NotFiled, hf.f6, hf.f5]
   · rintro ⟨_, hn⟩
-    simp [NotDue, hf.f9, hf.f8] at hn
+    obtain ⟨e, he, hle2⟩ := hf.f8
+    simp only [NotDue, he, hf.f4] at hn
+    rcases hn with h | ⟨h, _⟩
+    · exact absurd (Nat.lt_of_lt_of_le h hle2) (by decide)
+    · subst h; exact absurd hle2 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -64,10 +66,10 @@ def model : World :=
     commence := some 19980218
     filed := some false
     confirmed := some true
-    duePassed := some true }
+    dueOn := some 19970710 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

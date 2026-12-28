@@ -32,11 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고가 이 사건 가집행선고부 제1심판결에 따라 2011. 6. 29. 및 2011. 7. 1. 소외 회사에 가지급금 합계 5,265,277,506원을 지급한 사실" -/
   f2 : w.cause = some .provisional
   /-- [s10] 원문: "2011. 6. 29. 및 2011. 7. 1. 소외 회사에 가지급금 합계 5,265,277,506원을 지급한 사실" -/
-  f3 : w.causeOn = some 20110701
+  f3 : ∃ d, w.causeOn = some d ∧ (d = 20110629 ∨ d = 20110701)
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  simp only [Rehab118, hf.f2, CauseBefore, hf.f3, hf.f1.2]
-  exact Or.inl (by decide)
+  obtain ⟨d, hd, h⟩ := hf.f3
+  simp only [Rehab118, hf.f2, CauseBefore, hd, hf.f1.2, Before]
+  rcases h with rfl | rfl <;> exact Or.inl (by decide)
 
 #assert_no_extra_axioms holding
 

@@ -150,9 +150,9 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s18",
-     "quote": "재항고인이 채무자로부터 지급받지 못한 미사용 연차수당, 퇴직금에 해당하는 약정금인 사실이 인정되므로",
-     "prop": "w.wage = true"
+     "src": "s7",
+     "quote": "미사용 연차수당, 퇴직금 합계 14,828,075원을 지급받지 못함에 따라 2023. 7.경 채무자와 14,828,075원을 5회에 걸쳐 분할 변제받기로 합의하였다",
+     "prop": "w.wageConverted = some true"
     }
    ],
    "assessments": [],
@@ -161,9 +161,9 @@
    ],
    "goal": "CommonClaim w",
    "status": "proved",
-   "proof": "exact common_of_wage w hf.f1",
-   "model": "wage := true",
-   "note": "재항고인이 채무자에서 근무하다 퇴직한 근로자라는 사실은 s7에 있다. 분할지급 약정금도 임금·퇴직금의 성질을 가진다는 점은 이 판결 자신의 법리이고 wage 필드의 정의에 들어 있다.",
+   "proof": "exact common_of_wage w (Or.inr hf.f1)",
+   "model": "wageConverted := some true",
+   "note": "분할지급 약정금도 임금·퇴직금의 성질을 가진다는 점은 이 판결 자신의 법리이고 규칙(WageCommon)에 적혀 있다. 전제는 근로자의 미지급 수당·퇴직금을 나누어 갚기로 했다는 사실만이다.",
    "same_case_doctrine": [
     "wage_converted"
    ]
@@ -201,7 +201,7 @@
    "status": "proved",
    "proof": "apply common_of_wageDelay\nsimp only [WageDelayCommon, hf.f1, hf.f2]\ndecide",
    "model": "commence := some 20240524\nwageDelayFrom := some 20240524",
-   "note": "f2는 판단 문장에서 채권의 범위(개시 당일부터 생긴 지연손해금)를 말하는 구절만 집었다. 원금이 미지급 연차수당·퇴직금이라는 사실은 s18에 있다.",
+   "note": "f2는 판단 문장에서 채권의 범위(개시 당일부터 생긴 지연손해금)를 말하는 구절만 집었다. 원금이 미지급 연차수당·퇴직금이라는 사실은 s18에 있다. 날마다 생기는 지연손해금 가운데 쟁점이 정한 범위(개시 당일부터)를 옮긴 것이고, 처음 생긴 날이라는 뜻이 아니다.",
    "same_case_doctrine": [
     "wage_delay",
     "wage_delay_same_day"

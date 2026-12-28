@@ -30,12 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "1999. 1. 8. 정리회사 소외 8 회사(소외 2 회사가 2002. 7. 23. 소외 8 회사로 상호가 변경되었다)에 대한 회사정리절차가 개시되었는데" -/
   f2 : w.commence = some 19990108
   /-- [s14] 원문: "2005. 4. 4. 소외 8 회사에게 소득금액변동통지(이하 ‘이 사건 소득금액변동통지’라 한다)를 하였으므로" -/
-  f3 : w.causeOn = some 20050404
+  f3 : ∃ d, w.causeOn = some d ∧ 20050404 ≤ d
 
 theorem holding (w : World) (hf : Findings w) : ¬ Rehab118 w := by
+  obtain ⟨d, hd, hge⟩ := hf.f3
   intro h1
-  simp only [Rehab118, hf.f1, CauseBefore, hf.f2, hf.f3, Before] at h1
-  rcases h1 with h1 | ⟨h1, _⟩ <;> revert h1 <;> decide
+  simp only [Rehab118, hf.f1, CauseBefore, hf.f2, hd, Before] at h1
+  rcases h1 with h | ⟨h, _⟩
+  · exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)
+  · subst h; exact absurd hge (by decide)
 
 #assert_no_extra_axioms holding
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 채권 확정 절차(소·수계)가 부적법하거나 이익이 없다
 [s15] 원문: "원심의 그와 같은 처리는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: late_takeover_bad
+**미증명** (vocab_gap): 순환을 피하려고 미증명으로 두었다. 상고이유는 개시 전인 1996. 10. 7. 보전관리인을 상대로 한 수계신청을 적법한 수계신청으로 볼지였고(s17), routeOn을 1997. 8. 29.로 적는 것은 그 신청을 버린다는 판단을 이미 받는 것이다. 수계의 상대방 자격을 나타낼 어휘가 없다. 1997. 8. 29. 신청만 보면 조사기일부터 1월이 지났고 치유도 되지 않는다는 것은 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
@@ -50,22 +50,17 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 정리채권으로 신고한 이 사건 공사잔대금채권" -/
   f11 : w.filed = some true
 
-theorem holding (w : World) (hf : Findings w) : RouteBad w := by
-  refine ⟨Or.inl hf.f11, by simp [Rehab118, CauseBefore, hf.f7, hf.f8, hf.f9], hf.f10, ?_⟩
-  have hI : ¬ InWindow w := by
-    simp only [InWindow, hf.f5, hf.f6, WithinMonth]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ InWindow w ∧ ¬ Cured w := by
+  refine ⟨?_, ?_⟩
+  · simp only [InWindow, hf.f5, hf.f6, WithinMonth]
     rintro ⟨_, h | ⟨h, _⟩⟩ <;> revert h <;> decide
-  have hC : ¬ Cured w := by
-    simp only [Cured, hf.f5, hf.f6]
+  · simp only [Cured, hf.f5, hf.f6]
     rintro ⟨h, _⟩
     revert h
     decide
-  rintro ⟨_, h⟩
-  cases hr : w.route with
-  | none => simp [hr] at h
-  | some r => cases r <;> simp [hr, hf.f1, hI, hC] at h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

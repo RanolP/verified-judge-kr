@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "회생회사는 2009. 5. 6. 회생절차가 개시되었는데" -/
   f1 : w.act = .drba ∧ w.commence = some 20090506
-  /-- [s23] 원문: "이 사건 하자는 설계·감리의 잘못과 함께 회생회사의 시공 과정에서의 잘못으로 인하여 발생한 점" -/
+  /-- [s23] 원문: "위 구조물은 2004. 8. 30. 준공이 완료된 점" -/
   f2 : w.cause = some .finishedWork
   /-- [s23] 원문: "위 구조물은 2004. 8. 30. 준공이 완료된 점" -/
   f3 : w.causeOn = some 20040830

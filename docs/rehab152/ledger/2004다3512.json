@@ -161,19 +161,16 @@
      "prop": "w.noAnswer = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "도급계약은 수급인의 일의 완성의무와 도급인의 대금지급의무가 상호 대등한 대가관계에 있는 채무를 부담하는 계약",
-     "prop": "w.reciprocal"
-    }
-   ],
+   "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "대가관계(a1)와 최고 뒤 30일 무확답(f2)은 있으나 bothOpen이 남는다. 매월 기성고에 따라 지급하기로 했어도 개시 당시 원고의 채무가 이행 완료되지 않았다는 판단([s15])이 이 사건에서 다툰 쟁점이라 그대로 받으면 순환이다. 이를 끌어낼 법리(공사는 원칙적으로 불가분이어서 전체 공사가 끝나지 않았으면 기성부분만 이행 완료되었다고 할 수 없다, [s14])가 규칙에 없다.",
-   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true\nreciprocal := True",
-   "same_case_doctrine": []
+   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "w.reciprocal → w.bothOpen = some true → CommonClaim w",
+    "proof": "intro ha hb\nexact common_of_bilateral w ⟨ha, hb, Or.inr (Or.inr hf.f2)⟩"
+   }
   }
  ]
 }
