@@ -1,0 +1,57 @@
+import VerifiedJudgeKr.Civil.Guarantee.Rules
+
+/-!
+# 대구지방법원 2005-12-28 선고 2005가단4779 (청구이의)
+
+원문: precedent-kr `민사/하급심/대구지방법원_2005-12-28_2005가단4779.md` (sha256 `0e1988b89e065512…`).
+문장 대장: `docs/guar428/ledger/2005가단4779.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Civil.Guarantee.Cases.C2005GaDan4779
+
+namespace I1
+
+/-!
+## 쟁점 2005가단4779-1 — hold-out(사후 검증)
+
+법원의 결론: 주채무의 감소가 보증채무에도 미친다
+[s32] 원문: "부종성의 법리상 주채무의 감축으로 인하여 연대보증채무의 범위도 그와 동일하게 감축된다 할 것이고"
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s17] 원문: "원고들은 연대하여 피고에게 5,000만 원 및 이에 대한 지연손해금을 지급하라" -/
+  f1 : 50000000 ≤ w.burden
+  /-- [s20] 원문: "원고 전순화는 피고에게 48,500,000원을 지급하되" -/
+  f2 : w.principal = 48500000
+  /-- [s22] 원문: "강제조정결정(이하 ‘이 사건 강제조정결정’이라고만 한다)을 하였고, 그 결정은 그 무렵 확정되었다" -/
+  f3 : w.cut = .agreement
+
+theorem holding (w : World) (hf : Findings w) : Reduced w := by
+  refine ⟨w.principal, Or.inr ⟨not_planException w (by rw [hf.f3]; decide) (by rw [hf.f3]; decide), rfl⟩, ?_⟩
+  have h1 := hf.f1
+  have h2 := hf.f2
+  exact Int.lt_of_lt_of_le (by rw [h2]; decide) h1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    burden := 50000000
+    principal := 48500000
+    cut := .agreement }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Civil.Guarantee.Cases.C2005GaDan4779
