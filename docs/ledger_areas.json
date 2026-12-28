@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "rent21"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "rent21": {
+   "lean_dir": "VerifiedJudgeKr/Civil/RentalConversion",
+   "rules_module": "VerifiedJudgeKr.Civil.RentalConversion.Rules",
+   "lean_ns": "VJK.Civil.RentalConversion",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/rent21",
+   "rows": 0,
+   "tsv": []
   }
  }
 }

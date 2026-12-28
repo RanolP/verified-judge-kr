@@ -1,0 +1,232 @@
+{
+ "area": "rent21",
+ "title": "임대주택 분양전환 (옛 임대주택법 제15조·제16조·제19조·제21조, 공공주택 특별법 제49조의4·제50조의2·제50조의3)",
+ "lean_ns": "VJK.Civil.RentalConversion",
+ "lean_dir": "VerifiedJudgeKr/Civil/RentalConversion",
+ "rules_module": "VerifiedJudgeKr.Civil.RentalConversion.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "eligible": [
+   "Eligible w",
+   "HomelessTrack w",
+   "DefaultTrack w"
+  ],
+  "not_eligible": [
+   "¬ Eligible w",
+   "¬ HomelessTrack w"
+  ],
+  "assign_ok": [
+   "AssignmentOk w"
+  ],
+  "assign_void": [
+   "¬ AssignmentOk w"
+  ],
+  "sale_void": [
+   "DutySaleVoid w",
+   "BreachVoid w",
+   "WithinDuty w"
+  ],
+  "sale_valid": [
+   "¬ DutySaleVoid w",
+   "¬ BreachVoid w"
+  ],
+  "lapsed": [
+   "Lapsed w"
+  ],
+  "not_lapsed": [
+   "Governs w .act2008 ∧ ¬ Lapsed w"
+  ],
+  "sell_claim": [
+   "SellClaim w"
+  ],
+  "no_sell_claim": [
+   "¬ SellClaim w"
+  ],
+  "price_void": [
+   "ExcessVoid w",
+   "PriceRegulated w"
+  ],
+  "price_free": [
+   "¬ PriceRegulated w",
+   "¬ ExcessVoid w"
+  ],
+  "cost_ok": [
+   "CostOk w"
+  ],
+  "cost_bad": [
+   "¬ CostOk w"
+  ],
+  "law": [
+   "Governs w .act1994",
+   "Governs w .act2005",
+   "Governs w .act2008",
+   "Governs w .pub2015",
+   "Governs w .pub2021"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "HomelessTrack w",
+  "DefaultTrack w",
+  "¬ HomelessTrack w",
+  "WithinDuty w",
+  "PriceRegulated w"
+ ],
+ "conclusion_ko": {
+  "eligible": "우선 분양전환 대상자다",
+  "not_eligible": "우선 분양전환 대상자가 아니다",
+  "assign_ok": "임차권 양도가 적법하다",
+  "assign_void": "임차권 양도가 효력이 없다",
+  "sale_void": "매각(분양전환) 계약이 무효다",
+  "sale_valid": "매각(분양전환) 계약이 무효가 아니다",
+  "lapsed": "우선 분양전환권이 소멸했다",
+  "not_lapsed": "우선 분양전환권이 소멸하지 않았다",
+  "sell_claim": "매도청구권이 있다",
+  "no_sell_claim": "매도청구권이 없다",
+  "price_void": "산정기준을 넘는 범위에서 분양계약이 무효다(초과분 반환)",
+  "price_free": "산정기준 초과를 이유로 무효가 되지 않는다",
+  "cost_ok": "건축비 산정이 기준에 맞는다",
+  "cost_bad": "건축비 산정이 기준에 어긋난다",
+  "law": "그 법이 적용된다",
+  "undetermined": "결론을 내지 않았거나 규칙이 다루지 않는 결론이다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "assignCauseMet",
+  "entryStandardOther",
+  "exceedsJudged",
+  "boundaryElapsed",
+  "unseenOldClause",
+  "unseenOldDefault",
+  "breachVoidOther"
+ ],
+ "rule_predicates": [
+  "addMonths",
+  "addYears",
+  "lawAt",
+  "Governs",
+  "AssignmentOk",
+  "TenancyOk",
+  "HomelessThroughout",
+  "HouseholderReq",
+  "Continuous",
+  "Disposed",
+  "EntryStandardMet",
+  "FirstComeOk",
+  "HomelessTrack",
+  "DefaultTrack",
+  "OtherTrack",
+  "Eligible",
+  "WithinDuty",
+  "DutyException",
+  "DutySaleVoid",
+  "declineMonths",
+  "Lapsed",
+  "BreachVoid",
+  "SellClaim",
+  "CapApplies",
+  "ThirdPriceRule",
+  "PriceRegulated",
+  "Over",
+  "Exceeds",
+  "ExcessVoid",
+  "CostOk"
+ ],
+ "doctrines": {
+  "owner_household": {
+   "text": "무주택자인 임차인은 세대주를 포함한 세대원 전원이 주택을 소유하지 않은 임차인이다",
+   "sources": [
+    "2014다75462"
+   ]
+  },
+  "first_come_scope": {
+   "text": "선착순의 방법으로 입주자로 선정된 경우는 주택공급에 관한 규칙 옛 제10조 제6항에 따라 모집하고 남은 주택에 선정된 경우다. 부적격 당첨이 취소된 주택에 새로 선정된 사람은 아니다",
+   "sources": [
+    "2014다75462",
+    "2021다271909"
+   ]
+  },
+  "first_come_householder": {
+   "text": "1994년 법에서는 선착순 입주자도 무주택세대주여야 한다",
+   "sources": [
+    "2007다61496"
+   ]
+  },
+  "law_by_due_date": {
+   "text": "새 법은 시행 뒤에 분양전환 시기가 도래하는 임대차에 적용한다",
+   "sources": [
+    "2007다61496"
+   ]
+  },
+  "vacated_from_contract": {
+   "text": "명도세대 임차인은 임대차계약을 체결한 날부터 무주택이어야 하고 나중에 소유를 잃어도 자격이 회복되지 않는다",
+   "sources": [
+    "2025다220178"
+   ]
+  },
+  "assign_mandatory": {
+   "text": "임차권 양도 규정은 강행법규다. 양수인은 양도 당시 등기부상 세대원 전원이 무주택이어야 하고, 요건을 어긴 양수인은 동의나 거주와 관계없이 우선 분양전환 자격이 없다",
+   "sources": [
+    "2020다266535"
+   ]
+  },
+  "entry_standard": {
+   "text": "2021. 3. 23. 뒤 라목의 주택소유기준은 입주 당시 모집공고나 임대차계약이 우선 분양전환 자격으로 정한 기준이다",
+   "sources": [
+    "2023다300146"
+   ]
+  },
+  "default_survives": {
+   "text": "공공주택사업자가 아닌 임대사업자의 주택에는 2021. 3. 23. 뒤에도 옛 제21조 제2항(부도 등)의 제도가 남는다",
+   "sources": [
+    "2025두31007"
+   ]
+  },
+  "duty_sale_void": {
+   "text": "임대의무기간 안의 매각은 사법상 효력이 없다",
+   "sources": [
+    "2005다11046"
+   ]
+  },
+  "lapse_from_notice": {
+   "text": "6개월은 승인일 이후 적법하게 안내·통보받은 날부터 센다",
+   "sources": [
+    "2014다4880",
+    "2016다252560"
+   ]
+  },
+  "breach_void": {
+   "text": "우선 분양전환권이 있는 임차인을 두고 제3자에게 분양전환한 계약은 무효다(옛 제21조)",
+   "sources": [
+    "2016다252560"
+   ]
+  },
+  "breach_valid_1994": {
+   "text": "1994년 법에서는 우선 매각 규정을 어겼다는 사정만으로 제3자 매각이 무효가 되지 않는다",
+   "sources": [
+    "97다3606"
+   ]
+  },
+  "price_mandatory": {
+   "text": "분양전환가격 산정기준은 강행법규여서 초과한 범위에서 계약이 무효다",
+   "sources": [
+    "2009다97079"
+   ]
+  },
+  "price_priority_only": {
+   "text": "우선 분양전환권 없는 매수인은 산정기준을 들어 초과분의 반환을 구하지 못한다",
+   "sources": [
+    "2010다92919",
+    "2017다221150"
+   ]
+  },
+  "actual_cost": {
+   "text": "건축비는 표준건축비의 범위 안에서 실제로 투입한 건축비다",
+   "sources": [
+    "2009다97079"
+   ]
+  }
+ },
+ "statutes": []
+}
