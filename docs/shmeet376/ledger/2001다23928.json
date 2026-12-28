@@ -109,7 +109,7 @@
    ],
    "status": "proved",
    "model": "term := some .capOnly\nremovedByMeeting := some true\nremovedFrom := some .board",
-   "note": "임기를 정했는지가 다투어졌다. 결론(\"임기를 정하지 않은 채 선임\")이 아니라 정관 문구(3년을 초과하지 못한다)를 사실로 받고, 상한은 임기를 정한 것이 아니라는 법리(이 판결)를 적용했다.",
+   "note": "임기를 정했는지가 다투어졌다. 결론(\"임기를 정하지 않은 채 선임\")이 아니라 정관 문구(3년을 초과하지 못한다)를 사실로 받고, 상한은 임기를 정한 것이 아니라는 법리(이 판결)를 적용했다. 선임할 때 임기를 정하지 않았다는 것은 같은 s8에 있다.",
    "proof": "exact Or.inl hf.f1",
    "same_case_doctrine": [
     "term_fixed"

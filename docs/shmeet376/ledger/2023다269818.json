@@ -204,7 +204,7 @@
    ],
    "status": "unproved",
    "model": "office := some .director\ncharterPay := some .absent\nmeetingPay := some .absent\nsoleShareholder := some false",
-   "note": "전원 동의는 파기된 판단 부분(s18, s25)에만 나와 전제로 넣지 않았다. 예비적 청구 부분은 파기환송이지만 다툰 점(전원 동의로 결의를 갈음하는지)의 판단은 했으므로 pay_barred로 적었다. 직무집행의 대가라는 점은 예비적 청구에서 다투어진 흔적이 없어 평가로 받았다(주위적 청구의 중개보수 주장은 배척되었다). 정관은 금액을 정하지 않고 총회 결의로 미루므로 absent로 옮겼다.",
+   "note": "파기환송이지만 다툰 점(주주 전원의 동의가 총회 결의를 갈음하는지)의 판단은 했으므로 pay_barred로 두었다. 1인회사가 아니라는 것은 지분(s9)에서 옮겼다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "지급금이 직무집행의 대가라는 구절이 파기된 원심 판단을 소개하는 문장뿐이다.",
    "same_case_doctrine": [

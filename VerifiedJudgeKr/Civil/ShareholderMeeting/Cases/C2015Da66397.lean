@@ -67,7 +67,7 @@ structure Findings (w : World) : Prop where
   f2 : w.lostShares = some true
   /-- [s11] 원문: "피고는 2011. 3. 31. 이 사건 주주총회를 개최하여" -/
   f3 : w.meetingDate = some 20110331
-  /-- [s23] 원문: "이 사건 주주총회결의 취소의 소를 제기할 원고적격이 인정되지 않는다" -/
+  /-- [s23] 원문: "이 사건 주주총회결의 취소의 소" -/
   f4 : w.suitKind = some .cancel
 
 theorem holding (w : World) (hf : Findings w) : StandingBad w := by

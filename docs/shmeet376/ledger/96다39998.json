@@ -125,8 +125,8 @@
    "findings": [
     {
      "name": "f2",
-     "src": "s15",
-     "quote": "위 제2호 안건에 대한 원고의 의결권 행사의 기회를 봉쇄한 채 위 안건을 표결하여 가결처리하였으니",
+     "src": "s14",
+     "quote": "원고나 원고의 대리인이 참석하지 아니한 가운데",
      "prop": "w.allAgreed = some false"
     },
     {
@@ -143,13 +143,13 @@
    ],
    "status": "unproved",
    "model": "allAgreed := some false\nsoleShareholder := some false",
-   "note": "제2호 안건(정관 변경)의 결의다. 현저하게 불공정하다는 평가(unfair)는 다툰 결론이라 받지 않았다. 회사가 대리인의 입장을 늦춰 의결권 행사를 막았는지는 다툰 사실이고, 대법원이 원심의 인정을 물리치고 기록에서 직접 인정했다. 법원은 신의칙에 반하는 의사진행을 종합해 결의방법이 현저하게 불공정하다고 한 것이고, 증명은 의결권 행사 방해라는 결의방법의 위법으로 취소사유를 세운다. 결의일과 제소일은 없다.",
+   "note": "전원출석도 1인회사도 아니라는 것만 부분 증명했다.",
    "same_case_doctrine": [],
    "unproved_kind": "other",
    "unproved_reason": "순환: 입장 지체와 안건 진행이 현저하게 불공정했는지가 다툰 점이고, \"의결권 행사를 불가능하게 하였다\"는 구절은 원심을 뒤집은 법원의 평가다.",
    "partial": {
-    "goal": "w.unfair → CancelGround w ∧ ¬ Cured w",
-    "proof": "intro h\nexact ⟨Or.inr (Or.inr (Or.inl h)), not_cured w hf.f2 hf.f3⟩"
+    "goal": "¬ Cured w ∧ w.allAgreed = some false",
+    "proof": "exact ⟨not_cured w hf.f2 hf.f3, hf.f2⟩"
    }
   }
  ]

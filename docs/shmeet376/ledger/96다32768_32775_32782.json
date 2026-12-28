@@ -188,12 +188,6 @@
      "prop": "w.held = some true"
     },
     {
-     "name": "f2",
-     "src": "s19",
-     "quote": "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상",
-     "prop": "w.convenor = some .authorized"
-    },
-    {
      "name": "f3",
      "src": "s13",
      "quote": "피고 회사의 총발행주식 40,000주",
@@ -202,14 +196,14 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "held := some true\nconvenor := some .authorized\ntotal := some 40000",
-   "note": "법원은 정족수 미달은 결의취소의 사유에 불과하다고 했다. 여기서 no_defect는 부존재·무효 사유가 없다는 뜻이고 취소사유가 없다는 뜻이 아니다. 총회가 실제로 열리지 않았다는 원고의 주장은 배척되었다(s10).",
+   "model": "held := some true\ntotal := some 40000",
+   "note": "법원은 정족수 미달은 결의취소의 사유에 불과하다고 했다. 여기서 no_defect는 부존재·무효 사유가 없다는 뜻이고 취소사유가 없다는 뜻이 아니다. 총회가 실제로 열리지 않았다는 원고의 주장은 배척되었다(s10). \"소집권자에 의하여 소집되어\"는 결론에 가까운 말이라 옮기지 않았다.",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "부존재사유가 없다고 하려면 대부분의 주주에게 통지를 빠뜨리지 않았다는 사실이 있어야 하는데, 통지 범위는 가정(\"하였다고 하더라도\")으로만 나온다. 실제로 열렸고 소집권자가 소집했다는 부분만 증명한다.",
    "partial": {
-    "goal": "¬ (w.held = some false ∨ (w.convenor = some .noAuthority ∧ w.boardDecided = some false))",
-    "proof": "simp [hf.f1, hf.f2]"
+    "goal": "w.held ≠ some false",
+    "proof": "simp [hf.f1]"
    },
    "same_case_doctrine": []
   }

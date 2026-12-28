@@ -69,6 +69,7 @@ inductive Party
   | shareholder
   | director
   | auditor
+  /-- 주주·이사·감사가 아닌 채권자. -/
   | creditor
   /-- 주주·이사·감사 어느 것도 아니고 채권자도 아닌 제3자. -/
   | stranger
@@ -97,7 +98,7 @@ inductive Tie
 inductive CrossHolder
   /-- 총회를 연 회사 자신. -/
   | company
-  /-- 그 회사의 자회사, 또는 회사와 자회사가 함께. 자회사인지는 `isSub`. -/
+  /-- 그 회사의 자회사, 또는 회사와 자회사가 함께. 자회사인지는 `Subsidiary`가 정한다. -/
   | subsidiary
   deriving Repr, DecidableEq
 
@@ -107,7 +108,7 @@ inductive PayBasis
   | fixed
   /-- 이사 전체의 총액이나 한도만 정했다. -/
   | cap
-  /-- 액이나 한도 없이 이사회·대표이사에게 전부 맡겼다. -/
+  /-- 스스로는 액도 한도도 정하지 않고 개별 액을 이사회·대표이사에게 맡겼다(정관이 한도를 총회에 미룬 것 포함). -/
   | blanket
   /-- 정한 것이 없다(그런 정관 규정·결의가 있다고 인정되지 않았다는 것 포함). -/
   | absent
@@ -131,7 +132,7 @@ inductive Office
 /-- 임기에 관한 정관·선임결의의 내용(사실). -/
 inductive Term
   | fixed
-  /-- "3년을 초과하지 못한다"처럼 상한만 있다. -/
+  /-- 선임할 때 임기를 따로 정하지 않았고 정관에 "3년을 초과하지 못한다"처럼 상한만 있다. -/
   | capOnly
   | unspecified
   deriving Repr, DecidableEq
@@ -198,10 +199,11 @@ structure World where
   /-- 의결권을 행사할 수 있는 주주나 대리인의 행사를 회사가 막았다. -/
   eligibleRefused : Option Bool
   /-- 법정 정족수가 그대로 적용된다: 정관의 다른 정함, 결손보전을 위한 감자(제438조 제2항), 전자투표를 허용한 회사의
-  감사 선임(제409조 제3항)처럼 요건을 낮추는 사정이 없다. -/
+  감사 선임(제409조 제3항), 집중투표(제382조의2)처럼 요건을 낮추는 사정이 없다. -/
   statutoryQuorum : Option Bool
   -- 의결권의 제한
-  /-- 문제된 주식의 의결권이 그 결의에서 실제로 행사되었다(회사가 그 행사를 인정했다). 행사할 수 있었는지는 규칙이 정한다. -/
+  /-- 문제된 주식의 의결권이 그 결의에서 실제로 행사되었다(회사가 그 행사를 인정했다). 행사할 수 있었는지는 규칙이 정한다.
+  감사 선임이면 초과분까지 행사되었다는 것이다. -/
   limitedVoted : Option Bool
   /-- 특별한 이해관계 있는 주주가 가진 주식의 수. [법리] 제368조 제1항의 발행주식총수에도 넣지 않는다(2025다219931). -/
   interestExcess : Option Nat
@@ -222,7 +224,7 @@ structure World where
   -- 결의를 다투는 소
   suitKind : Option SuitKind
   plaintiff : Option Party
-  /-- 소송 중(변론종결 전)에 주주의 지위를 잃었다. -/
+  /-- 주주의 자격으로만 소를 낸 원고가 소송 중(변론종결 전)에 그 지위를 잃었다. -/
   lostShares : Option Bool
   /-- 피고가 그 회사다. -/
   defendantCompany : Option Bool
@@ -400,7 +402,8 @@ instance (d : Date) (l : Level) (t p f : Nat) : Decidable (Meets d l t p f) := b
 def CharterAttendMet (w : World) (t p : Nat) : Prop :=
   ∀ a b, w.charterAttend = some (a, b) → a * t < b * p
 
-/-- 정족수 계산의 기초가 되는 발행주식총수(제371조 제1항, 감사 선임이면 3% 초과분, 특별이해관계가 있으면
+/-- 정족수 계산의 기초가 되는 발행주식총수. 뺄 것은 현행 제368조 제1항의 판례를 따랐고 1996. 10. 1. 전의
+출석 요건에도 같이 뺀 것은 해석이다(제371조 제1항, 감사 선임이면 3% 초과분, 특별이해관계가 있으면
 그 주식도 뺀다). -/
 def base (w : World) (t : Nat) : Nat := 
   t - w.nonvoting.getD 0 - w.auditorExcess.getD 0 - w.interestExcess.getD 0
@@ -497,8 +500,9 @@ def StandingBad (w : World) : Prop :=
   w.suitKind = some .cancel ∧ (w.plaintiff = some .creditor ∨ w.plaintiff = some .stranger ∨
     (w.plaintiff = some .shareholder ∧ w.lostShares = some true))
 
-/-- 결의취소의 소의 요건을 갖추었다. 재량기각(제379조)은 따로다. -/
+/-- 결의취소의 소의 요건을 갖추었다. 재량기각(제379조)과 소의 이익(`NoInterest`)은 보지 않으므로 약한 목표다. -/
 def Cancelable (w : World) : Prop :=
+  w.suitKind = some .cancel ∧ (∃ f, w.suitFiled = some f) ∧
   ((ConveningDefect w ∧ ¬ Cured w) ∨ VotingDefect w ∨ w.unfair ∨
     (w.contentCharter ∧ ∃ d, w.meetingDate = some d ∧ 19961001 ≤ d)) ∧
   Timely w ∧ StandingOk w ∧ ¬ (w.plaintiff = some .shareholder ∧ w.lostShares = some true)

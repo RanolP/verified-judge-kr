@@ -32,12 +32,6 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고의 상임이사 및 대표이사직에서 해임되었다" -/
   f3 : w.removedFrom = some .board
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.term = some .unspecified → NoRemovalDamages w := by
-  exact fun h => Or.inr (Or.inl h)
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

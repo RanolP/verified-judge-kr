@@ -148,7 +148,7 @@
     "one_person"
    ],
    "model": "meetingDate := some 19891220\nmatter := some .directorElection\nsoleDecided := some true\nsoleShareholder := some true",
-   "note": "1인회사라는 것을 가정하면 결의가 있었던 것으로 본다는 부분만 증명했다. '적법한 소집절차를 거쳐 개최된 바 없다 하더라도'는 양보절이고 총회 자체가 없었는지 분명하지 않아 held로 옮기지 않았다. 주식 전부를 소유한다는 사실인정은 상고이유로 다투어졌으나 대법원이 수긍했다. 1인회사라는 결론은 옮기지 않았다.",
+   "note": "주식 전부를 한 사람이 가졌다는 사실인정(s8)과 그 사람의 의사로 의사록이 작성되었다는 사실(s11)에서 치유를 끌어냈다. 앞의 사실인정은 상고이유로 다투어졌으나 대법원이 수긍했다.",
    "status": "proved",
    "same_case_doctrine": [
     "one_person"

@@ -56,18 +56,16 @@ namespace I2
 **미증명** (no_facts): 부존재사유가 없다고 하려면 대부분의 주주에게 통지를 빠뜨리지 않았다는 사실이 있어야 하는데, 통지 범위는 가정("하였다고 하더라도")으로만 나온다. 실제로 열렸고 소집권자가 소집했다는 부분만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상" -/
   f1 : w.held = some true
-  /-- [s19] 원문: "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상" -/
-  f2 : w.convenor = some .authorized
   /-- [s13] 원문: "피고 회사의 총발행주식 40,000주" -/
   f3 : w.total = some 40000
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ (w.held = some false ∨ (w.convenor = some .noAuthority ∧ w.boardDecided = some false)) := by
-  simp [hf.f1, hf.f2]
+theorem partial_holding (w : World) (hf : Findings w) : w.held ≠ some false := by
+  simp [hf.f1]
 
 #assert_no_extra_axioms partial_holding
 
@@ -75,11 +73,10 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ (w.held = some false 
 def model : World :=
   { World.base with
     held := some true
-    convenor := some .authorized
     total := some 40000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

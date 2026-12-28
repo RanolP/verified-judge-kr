@@ -121,7 +121,10 @@
   "¬ MinorityShare w",
   "¬ ConveneRequisites w",
   "¬ RemovalSuit w",
-  "¬ RemovedInTerm w"
+  "¬ RemovedInTerm w",
+  "Cancelable w",
+  "¬ PayBarred w",
+  "¬ VoteBarred w"
  ],
  "conclusion_ko": {
   "defect": "결의에 하자(취소·부존재·무효 사유)가 있다",

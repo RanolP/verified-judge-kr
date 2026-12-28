@@ -214,7 +214,7 @@
    ],
    "status": "proved",
    "model": "removedFrom := some .repOnly\nterm := some .fixed",
-   "note": "대표이사 지위만 잃고 이사 지위는 남았으므로 제385조 제1항 단서의 요건을 채우지 않는다. 다투어진 것은 유추적용할 수 있는지이고 원심은 긍정했으나 대법원이 부정했다. 규칙은 제385조를 이사 지위의 해임에만 적용하게 옮겨 이 법리를 이미 담고 있다. f2는 반대로 작용하는 사실이다(이사의 임기).",
+   "note": "다툰 점은 제385조 제1항 단서를 대표이사 해임에 유추적용하는지다. 원자 사실은 대표이사 지위만 잃고 비상근이사로 남았다는 것(s9)이고, 결론은 이 판결 자신의 법리(rep_only)에서 나온다.",
    "goal": "NoRemovalDamages w",
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))",
    "same_case_doctrine": [

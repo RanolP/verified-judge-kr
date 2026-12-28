@@ -292,7 +292,7 @@
     "pay_scope"
    ],
    "model": "office := some .director\ncharterPay := some .absent\npayForOffice := True",
-   "note": "보수총액 27억 원의 한도를 정한 결의가 있었다는 것은 원고들의 주장이고, 총회가 2009년 말과 같은 보수를 정했다는 사실 인정으로 배척되었다(s35가 수긍). meetingPay는 문제된 인상분에 관한 것이다. 연봉이 이사의 보수라는 점은 다투어지지 않았다. 주주 전원의 동의가 없었다는 구절이 없어 약한 목표로 증명한다.",
+   "note": "정관에 근거가 없고 제388조가 미치는 돈이라는 부분만 증명했다.",
    "status": "unproved",
    "same_case_doctrine": [],
    "unproved_kind": "vocab_gap",

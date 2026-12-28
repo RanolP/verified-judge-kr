@@ -25,12 +25,6 @@ namespace I1
 **미증명** (no_facts): 전원 출석·만장일치를 말하는 구절이 "…이루어졌다면"이라는 가정형이고, 그 사실을 인정한 문장이 판결문에 없다.
 -/
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World)  : w.allAgreed = some true → Cured w := by
-  exact fun h => Or.inl h
-
-#assert_no_extra_axioms partial_holding
-
 end I1
 
 end VJK.Civil.ShareholderMeeting.Cases.C92Da48727

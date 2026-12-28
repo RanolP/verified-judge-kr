@@ -27,15 +27,14 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "위 제2호 안건에 대한 원고의 의결권 행사의 기회를 봉쇄한 채 위 안건을 표결하여 가결처리하였으니" -/
+  /-- [s14] 원문: "원고나 원고의 대리인이 참석하지 아니한 가운데" -/
   f2 : w.allAgreed = some false
   /-- [s10] 원문: "실제 피고 회사의 주주는 실제 발행주식의 57%를 소유하는 위 소외 1과 발행주식의 43%를 소유하는 원고뿐이며" -/
   f3 : w.soleShareholder = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.unfair → CancelGround w ∧ ¬ Cured w := by
-  intro h
-  exact ⟨Or.inr (Or.inr (Or.inl h)), not_cured w hf.f2 hf.f3⟩
+theorem partial_holding (w : World) (hf : Findings w) : ¬ Cured w ∧ w.allAgreed = some false := by
+  exact ⟨not_cured w hf.f2 hf.f3, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
