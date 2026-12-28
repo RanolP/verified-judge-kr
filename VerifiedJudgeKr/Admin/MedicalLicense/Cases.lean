@@ -36,5 +36,15 @@ import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2018GuHap250
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2018GuHap82144
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2018Nu12136
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2019Do1839
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2019Du50014
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2019Du57831
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2019GuHap54382
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2019Nu53565
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2020Do13899
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2020Do949
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2020Du32364
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2020GuHap73594
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2021Du58202
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2021Du62171
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2021GuHap63495
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C2021Nu47136
