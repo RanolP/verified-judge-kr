@@ -117,6 +117,22 @@ inductive Levier
   | riverAuthority
   deriving Repr, DecidableEq
 
+/-- 부과·징수 권한을 위임한 자(사실). -/
+inductive Delegator
+  /-- 시·도지사(그 시·도를 관할구역으로 하는 지방자치단체의 장). -/
+  | governor
+  /-- 중앙행정기관의 장(그 소속기관의 장 포함). -/
+  | nationalAgency
+  deriving Repr, DecidableEq
+
+/-- 위임의 형식(사실). -/
+inductive DelegationForm
+  /-- 그 지방자치단체의 조례·규칙으로 관할구역 안의 시장·군수·구청장에게 위임했다. -/
+  | localRule
+  /-- 법률·대통령령·부령이 직접 위임했다. -/
+  | statute
+  deriving Repr, DecidableEq
+
 /-- 재산가액을 평가할 때 바탕으로 삼은 땅의 상태(사실). -/
 inductive Condition
   /-- 점유를 시작할 당시의 이용 상태. -/
@@ -246,6 +262,10 @@ structure World where
   permitAfterNotice : Option Bool
   /-- 부과한 자. -/
   levier : Option Levier
+  /-- 부과한 자가 위임받은 행정청일 때(`levier = some .delegated`), 위임한 자. -/
+  delegator : Option Delegator
+  /-- 그 위임의 형식. -/
+  delegatedBy : Option DelegationForm
   /-- 부과한 날. -/
   levyDate : Option Date
   /-- 납부고지서나 사전통지서에 산출 근거를 적었는지. -/
@@ -431,11 +451,25 @@ def Excluded (w : World) : Prop :=
 
 /-! ## 부과권자와 절차 -/
 
+/-- 부과·징수가 위임한 지방자치단체 자체의 사무(자치사무)다. 사무의 성격은 판결문이 적은 값으로 받지 않고 법령에서 끌어낸다.
+하천(1999. 8. 9. 전부개정 시행 전): 옛 하천법 제33조 제2항은 직할하천에서도 유지·관리하는 도지사를 점용료 등을 징수하는
+관리청으로 보고, 제64조 제2항은 그 돈을 도의 수입으로 한다. [법리] 그래서 도지사의 징수는 국가기관의 지위에서 하는 사무가
+아니라 지방자치단체의 사무다(2004두947). 그 밖의 법과 시기는 보지 않아 정하지 않는다. -/
+def OwnAffair (w : World) : Prop :=
+  w.regime = .river ∧ w.delegator = some .governor ∧ ∃ d, w.levyDate = some d ∧ d < 19990809
+
+/-- 위임받은 행정청의 권한이 법으로 정해진다: 자치사무를 조례·규칙으로 관할 시장·군수에게 위임했다(옛 지방자치법 제95조 제2항,
+현행 제117조 제2항, [법리] 2004두947). 국가에서 위임받은 사무(기관위임사무)를 다시 위임할 때는 조례·규칙만으로 되지 않고 위임한
+기관의 장의 승인이 있어야 하므로(옛 제95조 제4항) 여기에 들지 않는다. -/
+def DelegationValid (w : World) : Prop :=
+  w.levier = some .delegated ∧ w.delegatedBy = some .localRule ∧ OwnAffair w
+
 /-- 부과한 자에게 그 법의 부과 권한이 있다.
 * 국유: 중앙관서의 장과 일반재산의 사무를 위임·위탁받은 자(제2조 제11호, 제42조 제1항).
 * 공유: 지방자치단체의 장. 일반재산의 사무를 위탁받은 자는 법률 제18086호(부칙 제1조: 2021. 4. 20. 공포 뒤 1년이 지난 날 시행,
   제8조: 그 뒤 위탁받은 자가 징수하는 경우부터)로 들어왔다.
-* 위임받은 행정청은 위임한 관리청과 같다([법리] 하천의 조례·규칙 위임: 2004두947).
+* 위임받은 행정청: 위임이 유효해야 한다(`DelegationValid`). 위임받았다는 사실만으로 권한을 인정하지 않는다. 사무의 성격이나
+  위임의 형식이 그 규칙에 들지 않으면(국유재산 사무의 위임, 기관위임사무 등) `levierEmpowered`로 받는다.
 * [법리] 도로의 변상금은 도로 관리의 권한이라 부지의 소유와 무관하다(2003두7194).
 * 행정재산의 관리수탁자 등 조문이 정하지 않은 경우는 `levierEmpowered`로 받는다. -/
 def Authorized (w : World) : Prop :=
@@ -446,7 +480,7 @@ def Authorized (w : World) : Prop :=
   | .localGov, some .entrusted => (∃ d, w.levyDate = some d ∧ 20220421 ≤ d) ∨ w.levierEmpowered
   | .road, some .roadAuthority => True
   | .river, some .riverAuthority => True
-  | _, some .delegated => True
+  | _, some .delegated => DelegationValid w ∨ w.levierEmpowered
   | _, _ => w.levierEmpowered
 
 /-- 산출 근거를 적지 않은 변상금 고지. 국유: 옛 시행령 제56조 제4항·제31조 제2항, 현행 시행령 제71조 제5항·제36조 제3항.
@@ -707,6 +741,8 @@ def World.base : World where
   roadNotice := none
   permitAfterNotice := none
   levier := none
+  delegator := none
+  delegatedBy := none
   levyDate := none
   basisShown := none
   properFee := none
@@ -813,6 +849,14 @@ example (k : InterruptKind) : ¬ Extinct { World.base with claim := some .surcha
 /-- 국유재산법에서 사실상 도로라는 사정만으로 대상이 아니라고 하지 않는다. -/
 example : Covered { World.base with property := some .factualRoad, otherwiseCovered := True } := by
   simp [Covered, World.base]
+
+/-- 위임받았다는 사실만으로, 또는 중앙행정기관의 사무를 조례·규칙으로 넘겨받았다는 사실로는 부과 권한이 나오지 않는다
+(고치기 전에는 둘 다 권한이 있었다). 도지사가 자치사무를 조례·규칙으로 위임했으면 권한이 있다. -/
+example :
+    ¬ Authorized { World.base with regime := .river, levier := some .delegated, levyDate := some 19990206 } ∧
+    ¬ Authorized { World.base with regime := .river, levier := some .delegated, delegator := some .nationalAgency, delegatedBy := some .localRule, levyDate := some 19990206 } ∧
+    Authorized { World.base with regime := .river, levier := some .delegated, delegator := some .governor, delegatedBy := some .localRule, levyDate := some 19990206 } := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [Authorized, DelegationValid, OwnAffair, World.base]
 
 /-- 100원의 사용료에는 120원까지다. -/
 example : AmountWithin { World.base with properFee := some 100, levied := some 120 } ∧

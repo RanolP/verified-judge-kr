@@ -153,6 +153,8 @@
   "LetForDisaster",
   "RoadNoFault",
   "Excluded",
+  "OwnAffair",
+  "DelegationValid",
   "Authorized",
   "NoticeDefect",
   "AmountWithin",
@@ -409,7 +411,7 @@
    ]
   },
   "delegated_levy": {
-   "text": "점용료·부당이득금의 부과·징수는 조례·규칙으로 시장·군수에게 위임할 수 있다",
+   "text": "옛 하천법(1999. 8. 9. 전)의 점용료·부당이득금 징수는 도의 자치사무여서, 도지사가 조례·규칙으로 시장·군수에게 위임할 수 있다",
    "sources": [
     "2004두947"
    ]

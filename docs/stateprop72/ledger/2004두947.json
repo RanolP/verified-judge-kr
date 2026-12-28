@@ -235,11 +235,23 @@
      "src": "s11",
      "quote": "피고가 1999. 2. 6. 원고에게",
      "prop": "w.levyDate = some 19990206"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "\"도지사는 점용료 등의 징수에 관한 업무를 시장 또는 군수에게 위임할 수 있다.\"고 규정하고 있고, 이에 터잡은 위 징수조례 시행규칙 제2조에서 이를 시장 또는 군수에게 위임하고 있으므로",
+     "prop": "w.delegator = some .governor"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "이 사건 부당이득금 부과처분 당시의 경기도 하천·공유수면 점용료 및 사용료 징수조례(2000. 8. 7. 조례 제3035호로 개정되기 전의 것, 이하 ‘이 사건 징수조례’라 한다) 제7조 제1항은 \"도지사는 점용료 등의 징수에 관한 업무를 시장 또는 군수에게 위임할 수 있다.\"고 규정하고 있고, 이에 터잡은 위 징수조례 시행규칙 제2조에서 이를 시장 또는 군수에게 위임하고 있으므로",
+     "prop": "w.delegatedBy = some .localRule"
     }
    ],
    "assessments": [],
-   "model": "regime := .river\nlevier := some .delegated\nlevyDate := some 19990206",
-   "note": "징수조례 제7조 제1항과 그 시행규칙 제2조가 시장·군수에게 위임했다는 사실을 받았다. 그 위임이 허용된다는 것은 이 판결이 세운 법리다. 피고가 시장이라는 것은 당사자 표시(s2)에 있다.",
+   "model": "regime := .river\nlevier := some .delegated\ndelegator := some .governor\ndelegatedBy := some .localRule\nlevyDate := some 19990206",
+   "note": "다툰 점은 도지사의 징수권이 국가 사무인지 자치사무인지, 그래서 조례·규칙으로 시장·군수에게 위임할 수 있는지다. 예전에는 위임받았다는 값만으로 증명이 끝나 이 점을 비껴갔다. 지금은 위임한 자(도지사), 위임의 형식(징수조례 제7조 제1항과 시행규칙 제2조), 부과한 날만 사실로 받는다. 자치사무라는 것은 옛 하천법 제33조 제2항(도지사를 관리청으로 봄)·제64조 제2항(도의 수입)에서, 위임이 유효하다는 것은 옛 지방자치법 제95조 제2항에서 규칙(OwnAffair, DelegationValid)이 끌어낸다. 이 연결은 이 판결이 스스로 세운 법리다. '적법하게 권한을 위임받아'(s15), '적법히 위임받았다'(s16)는 판단은 전제로 받지 않았다. 피고가 하남시장이라는 것은 당사자 표시(s2)에 있다.",
    "status": "proved",
    "doctrines_used": [
     "delegated_levy"
@@ -248,7 +260,7 @@
     "delegated_levy"
    ],
    "goal": "Authorized w",
-   "proof": "simp [Authorized, hf.f1, hf.f2]"
+   "proof": "have hv : DelegationValid w := ⟨hf.f2, hf.f5, hf.f1, hf.f4, 19990206, hf.f3, by decide⟩\nsimp [Authorized, hf.f1, hf.f2, hv]"
   }
  ]
 }
