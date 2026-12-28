@@ -305,7 +305,9 @@
    "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, hf.f4])",
    "model": "prior := some .minorNotice\nnoticeIssued := some true\nnoticePaid := some true\nact := some (.stated false)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "통고처분 때까지의 행위에만 효력이 미친다는 법리는 이 판결 자신도 s16에서 말한다. 동일성이 없다는 s29의 판단은 쓰지 않고 통고 뒤의 행위라는 사실로 증명했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "penalty_after"
+   ]
   }
  ]
 }

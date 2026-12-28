@@ -232,27 +232,18 @@
     "src": "s26",
     "quote": "형사소송법상법인의 당사자능력도 그대로 존속한다고 해석함이 상당하다 할 것이므로"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s26",
-     "quote": "그 피고사건의 법원공판계속 중에 비록 피고인법인의 청산결료의 등기가 경료되었다고 하더라도",
-     "prop": "w.corp = some .liquidationRegistered",
-     "note": "등기와 사건 계속이라는 사실만 옮겼다. 그래도 법인이 존속한다는 결론은 규칙(CorpGone)이 낸다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "corp_liquidation"
    ],
-   "status": "proved",
-   "goal": "¬ CorpGone w",
-   "proof": "simp [CorpGone, hf.f1]",
-   "model": "corp := some .liquidationRegistered",
+   "status": "unproved",
    "note": "피고인 2 재단법인의 상고이유 제2점을 쟁점으로 골랐다.",
    "same_case_doctrine": [
     "corp_liquidation"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "청산종결등기는 \"비록 … 경료되었다고 하더라도\"(s26)라는 양보 구절로만 나온다. 이 영역에서는 가정·양보 구절을 인정사실로 받지 않는다(과태료·징벌·외국판결 사건과 같은 기준). 등기를 사실로 받으면 규칙(CorpGone)으로 바로 증명된다."
   }
  ]
 }

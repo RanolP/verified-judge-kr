@@ -115,7 +115,9 @@
    "proof": "simp [CorpGone, hf.f1]",
    "model": "corp := some .liquidationRegistered",
    "note": "84도693과 달리 청산종결등기가 약식명령 전에 된 사안이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "corp_liquidation"
+   ]
   }
  ]
 }

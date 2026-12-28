@@ -161,19 +161,32 @@
      "quote": "2012. 11. 10.과 2013. 3. 16. 2회에 걸쳐",
      "prop": "w.act = some (.dates 20121110 20130316)",
      "note": "2회의 범행일을 처음과 끝으로 적었다."
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "2013. 5. 17. 그 판결이 확정되었다(이하 ‘이 사건 재심대상판결’이라 한다)",
+     "prop": "w.splitByOther = some true",
+     "note": "2013. 5. 9. 선고되어 확정된 상습절도 유죄판결이 앞의 범행(2012. 11.~2013. 3.)과 뒤의 범행(2014. 12.~2015. 1., s13) 사이에 있다."
     }
    ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 이유는 두 범행 사이에 확정된 재심대상판결(2013. 5. 9. 선고, 2013. 5. 17. 확정)이 있어 동일한 습벽의 범행이라도 뒤의 확정판결의 효력이 앞의 범행에 미치지 않는다는 것이다(s10, s15). 규칙에는 중간의 확정판결이 일죄성을 분단한다는 법리가 없고 World에 그 판결을 적을 자리도 없다. relation을 separate로 받으면 다툰 결론을 전제로 받는 순환이 되고, habitual로 두면 규칙은 법원과 반대로 면소라고 한다.",
-   "model": "prior := some .judgment\npriorFinal := some true\nref := some (.factRuling 20150515)\nconvictedAsHabitual := some true\nact := some (.dates 20121110 20130316)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원은 \"동일한 습벽에 기한 범행이라 하더라도\"(s15)라고 가정하고 관계를 인정하지 않았다. 관계를 모르면 규칙은 결론을 내지 않는다. separate로 받으면 순환이다. 상습범의 포괄일죄라고 가정한 경우의 결론만 부분 증명한다.",
+   "model": "splitByOther := some true\nprior := some .judgment\npriorFinal := some true\nref := some (.factRuling 20150515)\nconvictedAsHabitual := some true\nact := some (.dates 20121110 20130316)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "split"
+   ],
    "conclusion": {
     "src": "s15",
     "quote": "이 사건 후행범죄에 대한 확정판결의 기판력은 이 사건 범죄에 미치지 않는다"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "w.relation = some .habitual → ¬ FinalBar w",
+    "proof": "intro hr\nsimp [FinalBar, Covered, Split, hf.f1, hf.f6, hr]"
+   }
   }
  ]
 }

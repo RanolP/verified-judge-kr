@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: protection_dismissal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소년원 송치의 보호처분결정을 받은 사실" -/
   f1 : w.prior = some .juvenileProtection
   /-- [s12] 원문: "본건 공소사실은 피고인이 1983.2. 초순부터 같은해 11. 중순까지 7회에 걸쳐 절도범행을 반복수행한 사실" -/
   f2 : ∃ b e, w.act = some (.dates b e) ∧ 19830201 ≤ b ∧ b ≤ 19830210 ∧ 19831111 ≤ e ∧ e ≤ 19831120
+  /-- [s11] 원문: "1984.2.21 부산지방법원 소년부지원" -/
+  f3 : w.ref = some (.protection 19840221)
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,22 +40,25 @@ structure Assessments (w : World) : Prop where
   a1 : w.relation = some .habitual ∨ w.relation = some .continuing
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
-  obtain ⟨b, e, hact, _⟩ := hf.f2
-  exact dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1,
-    by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hact]⟩⟩
+  obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2
+  refine dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩
+  simp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]
+  exact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),
+    Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    ref := some (.protection 19840221)
     prior := some .juvenileProtection
     act := some (.dates 19830201 19831120)
     relation := some .habitual
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, 19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, ⟨Or.inl rfl⟩⟩
+  exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl⟩, ⟨Or.inl rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

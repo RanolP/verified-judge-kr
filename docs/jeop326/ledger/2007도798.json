@@ -115,18 +115,24 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s10",
-     "quote": "위 약식명령에 대하여는 피고인이 2006. 6. 27.",
-     "prop": "w.prior = some .summaryOrder"
+     "src": "s11",
+     "quote": "정식재판청구권회복결정이 확정되어",
+     "prop": "w.prior = some .reopenedOrder",
+     "note": "대상이 약식명령임은 s10 '위 약식명령에 대하여는'."
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "법원이 인정한 사실은 정식재판청구권회복결정이 확정되어 정식재판절차가 개시되었다는 것(s11, s12)인데 어휘에 그 필드가 없고, 회복결정으로 약식명령의 확정력이 없어진다는 규칙도 없다. '확정력은 원심판결 선고 후 소멸하였다'(s12)는 상고이유가 다툰 바로 그 점의 법적 결론이라 priorFinal = false로 받으면 순환이다.",
-   "model": "prior := some .summaryOrder\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "doctrines_used": [
+    "reopened_order"
+   ],
+   "status": "proved",
+   "model": "prior := some .reopenedOrder\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "이 법원은 면소가 위법하다고 했고, 이중기소로 공소기각할 것인지는 환송 뒤 심리하라고 했다(s13 괄호). 중심 쟁점을 면소로 골랐다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "reopened_order"
+   ],
+   "assessments": [],
+   "goal": "¬ FinalBar w",
+   "proof": "exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1])"
   }
  ]
 }

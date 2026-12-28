@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 다툰 면소 사유가 없다(확정판결의 효력이 미치지 않는다 등)
 [s15] 원문: "이 사건 후행범죄에 대한 확정판결의 기판력은 이 사건 범죄에 미치지 않는다"
 
-**미증명** (rule_gap): 법원의 이유는 두 범행 사이에 확정된 재심대상판결(2013. 5. 9. 선고, 2013. 5. 17. 확정)이 있어 동일한 습벽의 범행이라도 뒤의 확정판결의 효력이 앞의 범행에 미치지 않는다는 것이다(s10, s15). 규칙에는 중간의 확정판결이 일죄성을 분단한다는 법리가 없고 World에 그 판결을 적을 자리도 없다. relation을 separate로 받으면 다툰 결론을 전제로 받는 순환이 되고, habitual로 두면 규칙은 법원과 반대로 면소라고 한다.
+**미증명** (no_facts): 법원은 "동일한 습벽에 기한 범행이라 하더라도"(s15)라고 가정하고 관계를 인정하지 않았다. 관계를 모르면 규칙은 결론을 내지 않는다. separate로 받으면 순환이다. 상습범의 포괄일죄라고 가정한 경우의 결론만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "상습절도죄로 징역 1년 2개월을 선고받아" -/
   f1 : w.prior = some .judgment
@@ -37,10 +37,20 @@ structure Findings (w : World) : Prop where
   f4 : w.convictedAsHabitual = some true
   /-- [s12] 원문: "2012. 11. 10.과 2013. 3. 16. 2회에 걸쳐" -/
   f5 : w.act = some (.dates 20121110 20130316)
+  /-- [s12] 원문: "2013. 5. 17. 그 판결이 확정되었다(이하 ‘이 사건 재심대상판결’이라 한다)" -/
+  f6 : w.splitByOther = some true
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.relation = some .habitual → ¬ FinalBar w := by
+  intro hr
+  simp [FinalBar, Covered, Split, hf.f1, hf.f6, hr]
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    splitByOther := some true
     prior := some .judgment
     priorFinal := some true
     ref := some (.factRuling 20150515)
@@ -49,7 +59,7 @@ def model : World :=
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

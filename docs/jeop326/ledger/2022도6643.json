@@ -82,7 +82,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "outside",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 판단에 형법 제1조 제2항의 적용 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"

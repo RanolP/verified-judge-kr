@@ -22,28 +22,8 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s26] 원문: "형사소송법상법인의 당사자능력도 그대로 존속한다고 해석함이 상당하다 할 것이므로"
 
-이 판결이 스스로 세운 법리로 증명함: corp_liquidation
+**미증명** (no_facts): 청산종결등기는 "비록 … 경료되었다고 하더라도"(s26)라는 양보 구절로만 나온다. 이 영역에서는 가정·양보 구절을 인정사실로 받지 않는다(과태료·징벌·외국판결 사건과 같은 기준). 등기를 사실로 받으면 규칙(CorpGone)으로 바로 증명된다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "그 피고사건의 법원공판계속 중에 비록 피고인법인의 청산결료의 등기가 경료되었다고 하더라도" -/
-  f1 : w.corp = some .liquidationRegistered
-
-theorem holding (w : World) (hf : Findings w) : ¬ CorpGone w := by
-  simp [CorpGone, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    corp := some .liquidationRegistered }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

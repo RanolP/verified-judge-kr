@@ -32,6 +32,8 @@ inductive Prior
   | retrial
   /-- 약식명령. -/
   | summaryOrder
+  /-- 확정된 뒤 정식재판청구권 회복결정이 확정된 약식명령. -/
+  | reopenedOrder
   /-- 즉결심판. -/
   | quickTrial
   /-- 도로교통법의 통고처분(범칙금). -/
@@ -80,7 +82,7 @@ inductive LawChange
 inductive Corp
   /-- 합병으로 소멸했다. -/
   | merged
-  /-- 해산하고 청산종결등기가 되었으나 청산사무인 그 형사사건이 끝나지 않았다. -/
+  /-- 청산종결등기가 되었고 그 형사사건이 끝나지 않았다. -/
   | liquidationRegistered
   deriving Repr, DecidableEq
 
@@ -106,6 +108,8 @@ inductive RefDate
   | orderServed (d : Date)
   /-- 즉결심판의 선고일. -/
   | quickRuling (d : Date)
+  /-- 소년 보호처분의 결정일. -/
+  | protection (d : Date)
   /-- 확정일. -/
   | finality (d : Date)
   deriving Repr, DecidableEq
@@ -131,12 +135,14 @@ inductive Relation
 * 판결: [법리] 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(82도2829: 항소심이 열렸으면 항소심 판결 선고시).
 * 재심판결: [법리] 재심대상판결 뒤의 후행범죄에는 미치지 않는다(2018도20698).
 * 약식명령: [법리] 고지일이 아니라 발령시(84도1129).
-* 즉결심판: 선고시. 이를 말한 판결을 찾지 못했다. 판결·약식명령의 법리(심리할 수 있었던 최후의 때)를 옮긴 해석이다. -/
+* 즉결심판: 선고시. 이를 말한 판결을 찾지 못했다. 판결·약식명령의 법리(심리할 수 있었던 최후의 때)를 옮긴 해석이다.
+* 소년 보호처분: 결정일. 역시 같은 법리를 옮긴 해석이다. -/
 def cutoff : Option Prior → Option RefDate → Option Date
   | some .judgment, some (.factRuling d) => some d
   | some .retrial, some (.originalRuling d) => some d
   | some .summaryOrder, some (.orderIssued d) => some d
   | some .quickTrial, some (.quickRuling d) => some d
+  | some .juvenileProtection, some (.protection d) => some d
   | _, _ => none
 
 /-- 이날 뒤의 범행이면 기준시 뒤의 범행이라고 할 수 있는 날: 기준일이거나, 기준시보다 앞설 수 없는 고지일·확정일.
@@ -171,6 +177,8 @@ structure World where
   /-- 확정된 재판이 상습범의 구성요건으로 처벌한 것인지. -/
   convictedAsHabitual : Option Bool
   -- 이 공소사실
+  /-- 두 범행 사이에 같은 습벽의 범행에 대한 다른 유죄판결이 선고되어 확정되었는지. -/
+  splitByOther : Option Bool
   /-- 공소사실 범행의 때. -/
   act : Option ActTime
   /-- [평가] 두 범죄사실의 관계. 그 판결에서 다툰 점이면 전제로 받지 않는다. -/
@@ -211,7 +219,8 @@ structure World where
   earlierPending : Option Bool
   /-- 두 공소사실이 하나의 공소장에 적힌 것인지. -/
   sameIndictment : Option Bool
-  /-- 나중 공소장이 먼저 기소된 사실까지 합쳐 전부를 포괄일죄로 심판해 달라는 것인지. -/
+  /-- 나중 공소장이 먼저 기소된 사실까지 합쳐 전부를 포괄일죄로 심판해 달라는 것이거나, 먼저 기소한
+  포괄일죄에서 빠진 부분을 보태는 것인지. 다툰 점이면 사실로 적지 않는다. -/
   laterCoversAll : Option Bool
   -- 공소취소 뒤의 재기소
   /-- 공소취소에 의한 공소기각결정이 확정되었는지. -/
@@ -230,6 +239,8 @@ structure World where
   amnestyCovers : Prop
   /-- [평가] 다른 법령의 변경이 그 형벌법규에 따른 범죄의 성립·처벌과 직접 관련된 형사법적 관점의 변화다. -/
   penalRelevance : Prop
+  /-- [평가] 그 다른 법령의 변경으로 이 행위가 범죄를 구성하지 않게 되었다. -/
+  noLongerCrime : Prop
   /-- [평가] 유인자가 사술·계략 등으로 본래 범의가 없던 사람에게 범의를 일으켰다. -/
   inducedIntent : Prop
   /-- [평가] 새 증거를 더하면 충분히 유죄의 확신을 가질 정도다. -/
@@ -244,13 +255,14 @@ structure World where
 
 /-- 먼저 있은 처분이 확정판결이거나, 법률이 확정판결과 같은 효력(다시 벌 받지 않는 효력)을 준 것이다.
 * 판결·재심판결: 확정되어야 한다.
-* 약식명령: 형사소송법 제457조. 즉결심판: 즉결심판에 관한 절차법 제16조(1989. 6. 16. 법률 제4131호 전에는
-  즉결심판에 관한 절차법이 없던 때의 규정을 확인하지 못했다. `docs/jeop326/versions.md`).
+* 약식명령: 형사소송법 제457조. 즉결심판: 즉결심판에 관한 절차법 제16조(1989. 6. 16. 법률 제4131호.
+  그 전의 조문은 확인하지 못했다. `docs/jeop326/versions.md`).
 * 도로교통법의 범칙금 납부: 제164조 제3항(2006. 6. 1. 법률 제7545호 시행 전 제119조 제3항).
-* 경범죄 처벌법의 범칙금 납부: 제8조 제3항(2013. 3. 22. 법률 제11401호 시행 전 제7조 제3항).
+* 경범죄 처벌법의 범칙금 납부: 제8조 제3항(2013. 3. 22. 법률 제11401호 시행 전 제7조 제3항, 더 앞서는 제7조 제2항).
 * 조세범 처벌절차법의 통고 이행: 제15조 제3항(2012. 7. 1. 시행본). [법리] 고발한 뒤의 통고처분은 권한이 없어진 뒤의 것이라
   효력이 없고, 이행해도 일사부재리의 효력이 없다(2014도10748).
 * 그 밖의 처분은 확정판결이 아니다: 외국판결(83도2366), 과태료(91도2536), 교정시설의 징벌(2000도3874),
+  정식재판청구권 회복결정이 확정된 약식명령([법리] 확정력이 없어진다, 2007도798),
   소년·가정 보호처분(85도21. 공소기각 사유는 `ProtectionBar`), 가정폭력 불처분결정(2016도5423),
   불기소처분, 공소기각의 재판. -/
 def HasFinalForce (w : World) : Prop :=
@@ -281,12 +293,16 @@ def BeforeCutoff (w : World) : Prop :=
 반대 결론이 난 것은 `rule_conflict`로 둔다. -/
 def HabitualOk (w : World) : Prop := w.convictedAsHabitual = some true
 
+/-- [법리] 두 범행 사이에 같은 습벽의 범행에 대한 유죄판결이 확정되어 있으면 상습범의 일죄성이 그 앞뒤로 나뉜다
+(99도2744, 2018도20698 전원합의체, 2016도756). 나뉜 뒤의 재판의 효력은 앞의 범행에 미치지 않는다. -/
+def Split (w : World) : Prop := w.splitByOther = some true
+
 /-- 확정된 처분의 효력이 이 공소사실에 미친다.
 * 통고처분: [법리] 통고처분 때까지의 행위 가운데 통고 이유에 적힌 범칙행위 자체와 그와 동일성이 인정되는 행위에만
   미친다(2009도12249, 2022도10024). 같은 때와 곳의 행위라도 별개의 형사범죄행위에는 미치지 않는다(2006도4322).
   그래서 포괄일죄·상상적 경합으로는 넓히지 않았다(해석).
 * 재판: 기본적 사실관계가 같거나, [법리] 상상적 경합인 죄이거나(2017도11687), 포괄일죄이면서 기준시 전의 범행이다
-  (상습범이면 `HabitualOk`도). 별개의 범죄에는 미치지 않는다. -/
+  (상습범이면 `HabitualOk`이고 `Split`이 아니어야 한다). 별개의 범죄에는 미치지 않는다. -/
 def Covered (w : World) : Prop :=
   match w.prior with
   | some .trafficNotice | some .minorNotice | some .taxNotice => w.relation = some .sameFact
@@ -294,7 +310,7 @@ def Covered (w : World) : Prop :=
     match w.relation with
     | some .sameFact | some .oneAct => True
     | some .continuing => BeforeCutoff w
-    | some .habitual => HabitualOk w ∧ BeforeCutoff w
+    | some .habitual => HabitualOk w ∧ ¬ Split w ∧ BeforeCutoff w
     | some .separate | none => False
 
 /-! ## 면소: 형사소송법 제326조 -/
@@ -307,13 +323,13 @@ def AmnestyBar (w : World) : Prop := w.amnesty = some .general ∧ w.amnestyCove
 
 /-- 제4호: 범죄 후의 법령개폐로 형이 폐지되었다.
 [법리] 형벌법규 자체나 그 위임 법령이 바뀌었으면 반성적 고려인지 따지지 않는다. 처벌을 유지하는 경과규정이 있거나
-처음부터 정한 유효기간이 지난 것이면 아니다. 다른 법령의 변경은 형사법적 관점의 변화여야 한다
-(2020도16420 전원합의체, 2022. 12. 22.; 그 전의 동기설 판례를 바꿨다).
+처음부터 정한 유효기간이 지난 것이면 아니다. 다른 법령의 변경은 그 때문에 범죄가 되지 않게 되었고
+형사법적 관점의 변화여야 한다(2020도16420 전원합의체, 2022. 12. 22.; 그 전의 동기설 판례를 바꿨다).
 [법리] 처벌 법령이 위헌·무효이면 면소가 아니라 무죄다(2010도5986 전원합의체). -/
 def RepealBar (w : World) : Prop :=
   match w.lawChange with
   | some .abolished => w.savingClause ≠ some true
-  | some .otherLaw => w.penalRelevance ∧ w.savingClause ≠ some true
+  | some .otherLaw => w.noLongerCrime ∧ w.penalRelevance ∧ w.savingClause ≠ some true
   | _ => False
 
 /-! ## 공소기각의 판결: 형사소송법 제327조 (제329조 포함) -/
@@ -359,12 +375,16 @@ def ProtectionBar (w : World) : Prop :=
   (w.prior = some .juvenileProtection ∨ (w.prior = some .familyProtection ∧ w.priorFinal = some true)) ∧
   (w.relation = some .sameFact ∨
     (w.prior = some .juvenileProtection ∧ (w.relation = some .habitual ∨ w.relation = some .continuing) ∧
-      ¬ AfterCutoff w))
+      BeforeCutoff w))
 
 /-- [법리] 검사의 기명날인 또는 서명이 없는 공소장으로 한 공소제기는, 뒤에 보완하지 않으면 무효다
 (2019도17150, 2007도4961). 형사소송법 제57조 제1항, 제254조 제1항. -/
 def SignatureVoid (w : World) : Prop :=
   w.prosecutorSigned = some false ∧ w.signatureCured ≠ some true
+
+/-- 검사가 공소장을 끝내 내지 않아 공소제기가 성립하지 않았다. [법리] 공소장의 제출은 공소제기의 본질적 요소이고,
+뒤에 내면 그때 공소제기가 성립한다(2003도2735). 공소제기가 무효인 경우(제327조)와 다르므로 `Dismiss327`에 넣지 않는다. -/
+def Unfiled (w : World) : Prop := w.indictmentFiled = some false
 
 /-- [법리] 위법한 함정수사에 따른 공소제기는 무효다(2005도1247). 수사기관과 관련 없는 사람이 유인했으면 아니다. -/
 def Entrapment (w : World) : Prop :=
@@ -378,7 +398,7 @@ def Entrapment (w : World) : Prop :=
 def DoubleCharge (w : World) : Prop :=
   w.earlierPending = some true ∧ w.sameIndictment ≠ some true ∧ w.laterCoversAll ≠ some true ∧
   (w.relation = some .sameFact ∨ w.relation = some .oneAct ∨
-    ((w.relation = some .continuing ∨ w.relation = some .habitual) ∧ ¬ AfterCutoff w))
+    ((w.relation = some .continuing ∨ w.relation = some .habitual) ∧ BeforeCutoff w))
 
 /-- 공소취소로 공소기각결정이 확정된 범죄사실을 다른 중요한 증거의 발견 없이 다시 기소했다(제329조, 제327조).
 [법리] 범죄사실을 변경해 재기소해도 같다(2008도9634). "다른 중요한 증거"는 공소취소 전에 가지고 있던 증거 밖의
@@ -438,7 +458,7 @@ theorem not_finalBar_of_after (w : World) (h : AfterCutoff w) : ¬ FinalBar w :=
     · exact hs.1 (by assumption)
     · exact hs.2 (by assumption)
     · exact hb hc
-    · exact hb hc.2
+    · exact hb hc.2.2
     · exact hc
     · exact hc
 /-- 별개의 범죄에는 확정된 처분의 효력이 미치지 않는다. -/
@@ -470,6 +490,7 @@ def World.base : World where
   priorFinal := none
   ref := none
   convictedAsHabitual := none
+  splitByOther := none
   act := none
   relation := none
   coherent := by simp
@@ -496,6 +517,7 @@ def World.base : World where
   corp := none
   amnestyCovers := False
   penalRelevance := False
+  noLongerCrime := False
   inducedIntent := False
   convincing := False
   noCrimeOnFace := False
@@ -535,7 +557,11 @@ example : ¬ FinalBar { order (.orderIssued 19830818) 19830817 False with
   simp [order, FinalBar, Covered, HabitualOk]
 example : FinalBar { order (.orderIssued 19830818) 19830817 False with
     relation := some .habitual, convictedAsHabitual := some true, coherent := by simp } := by
-  simp [order, FinalBar, HasFinalForce, Covered, HabitualOk, BeforeCutoff, afterRef, cutoff]
+  simp [order, FinalBar, HasFinalForce, Covered, HabitualOk, Split, World.base, BeforeCutoff, afterRef, cutoff]
+/-- 상습범으로 처벌된 재판이라도 중간에 다른 확정판결이 있으면 앞의 범행에 미치지 않는다. -/
+example : ¬ FinalBar { order (.orderIssued 19830818) 19830817 False with
+    relation := some .habitual, convictedAsHabitual := some true, splitByOther := some true, coherent := by simp } := by
+  simp [order, FinalBar, Covered, Split]
 /-- 재심대상판결 뒤의 범행에는 재심판결의 효력이 미치지 않는다. -/
 example : ¬ FinalBar { order (.originalRuling 20150101) 20150601 False with
     prior := some .retrial, coherent := by simp [order] } :=

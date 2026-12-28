@@ -22,13 +22,18 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s17] 원문: "추후 제출된 공소장에 의한 적법한 공소제기에 기하여 실체심리를 진행하였으므로 이에 기하여 유·무죄의 실체판단을 하였어야 할 것임에도 불구하고"
 
-**미증명** (rule_gap): 다툰 사유는 공소장 제출 없이 기록만 송부된 공소제기의 불성립·무효와 뒤늦은 공소장 제출의 효력이다. 규칙은 indictmentFiled 필드만 두고 이를 쓰는 공소기각 사유 술어가 없으며, 목표 목록에도 이 사유가 없다.
+이 판결이 스스로 세운 법리로 증명함: filing
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "검사는 2003. 1. 21. 피고인에 대하여 벌금 50,000원의 형을 구하는 약식명령을 청구하는 공소장을 제출하였고" -/
   f1 : w.indictmentFiled = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Unfiled w := by
+  simp [Unfiled, hf.f1]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

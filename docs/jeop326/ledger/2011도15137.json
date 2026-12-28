@@ -177,7 +177,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "outside",
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "공소시효 완성(형사소송법 제326조 제3호)과 공범에 대한 시효정지(제253조)만 다룬 판결이어서 이 영역의 쟁점이 없다. 규칙은 공소시효를 다루지 않는다.",

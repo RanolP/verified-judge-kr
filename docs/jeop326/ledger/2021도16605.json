@@ -112,7 +112,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "outside",
    "conclusion": {
     "src": "s15",
     "quote": "그 결론은 정당한 것으로 받아들일 수 있고"

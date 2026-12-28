@@ -1382,7 +1382,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "outside",
    "conclusion": {
     "src": "s77",
     "quote": "구성요건을 규정한 형벌법규 자체의 개정에 따라 형이 가벼워진 경우에 해당함이 명백하므로"

@@ -191,6 +191,13 @@
      "prop": "∃ b e, w.act = some (.dates b e) ∧ 19830201 ≤ b ∧ b ≤ 19830210 ∧ 19831111 ≤ e ∧ e ≤ 19831120",
      "quote": "본건 공소사실은 피고인이 1983.2. 초순부터 같은해 11. 중순까지 7회에 걸쳐 절도범행을 반복수행한 사실",
      "note": "초순은 1일~10일, 중순은 11일~20일로 옮겼다. 날을 특정하지 않아 범위로 적었다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "1984.2.21 부산지방법원 소년부지원",
+     "prop": "w.ref = some (.protection 19840221)",
+     "note": "원심 인정. s12의 보호처분결정을 받은 날이다."
     }
    ],
    "assessments": [
@@ -207,9 +214,9 @@
     "protection_dismissal"
    ],
    "status": "proved",
-   "proof": "obtain ⟨b, e, hact, _⟩ := hf.f2\nexact dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1,\n  by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hact]⟩⟩",
-   "model": "prior := some .juvenileProtection\nact := some (.dates 19830201 19831120)\nrelation := some .habitual\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "consistent_proof": "exact ⟨⟨rfl, 19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, ⟨Or.inl rfl⟩⟩",
+   "proof": "obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2\nrefine dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩\nsimp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]\nexact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),\n  Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩",
+   "model": "ref := some (.protection 19840221)\nprior := some .juvenileProtection\nact := some (.dates 19830201 19831120)\nrelation := some .habitual\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "consistent_proof": "exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl⟩, ⟨Or.inl rfl⟩⟩",
    "note": "보호처분결정일은 1984.2.21(s11)로 범행 기간의 뒤다. RefDate에 보호처분일이 없어 ref로 옮기지 않았다.",
    "same_case_doctrine": [
     "protection_dismissal"

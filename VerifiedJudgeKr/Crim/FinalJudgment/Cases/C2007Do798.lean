@@ -22,18 +22,23 @@ namespace I1
 법원의 결론: 다툰 면소 사유가 없다(확정판결의 효력이 미치지 않는다 등)
 [s12] 원문: "확정된 약식명령이 있음을 이유로 이 부분 공소사실에 대하여 면소를 선고한 원심판결은 결과적으로 위법하게 되었다고 할 것이다"
 
-**미증명** (vocab_gap): 법원이 인정한 사실은 정식재판청구권회복결정이 확정되어 정식재판절차가 개시되었다는 것(s11, s12)인데 어휘에 그 필드가 없고, 회복결정으로 약식명령의 확정력이 없어진다는 규칙도 없다. '확정력은 원심판결 선고 후 소멸하였다'(s12)는 상고이유가 다툰 바로 그 점의 법적 결론이라 priorFinal = false로 받으면 순환이다.
+이 판결이 스스로 세운 법리로 증명함: reopened_order
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "위 약식명령에 대하여는 피고인이 2006. 6. 27." -/
-  f1 : w.prior = some .summaryOrder
+  /-- [s11] 원문: "정식재판청구권회복결정이 확정되어" -/
+  f1 : w.prior = some .reopenedOrder
+
+theorem holding (w : World) (hf : Findings w) : ¬ FinalBar w := by
+  exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    prior := some .summaryOrder
+    prior := some .reopenedOrder
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model := by
