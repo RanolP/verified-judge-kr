@@ -58,3 +58,7 @@ import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C91Nu5044
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C92Nu16010
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C92Nu2141
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C92Nu8972
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C95Nu16318
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C97Nu18042
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C98Du11779
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases.C98Gu21171
