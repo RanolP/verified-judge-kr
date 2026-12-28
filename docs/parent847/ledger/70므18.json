@@ -105,16 +105,11 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "그 혼인은 취소를 면치 못할 것이었다",
-     "prop": "w.suit = some .marriageCancel"
-    },
-    {
      "name": "f2",
-     "src": "s12",
-     "quote": "전시 혼인은 중혼으로 되었던 것이니",
-     "prop": "w.ground = some .bigamy"
+     "src": "s13",
+     "quote": "전시 혼인을 중혼이었다고 단정하였음이 위법이었다고 논란하는 것",
+     "prop": "w.ground = some .bigamy",
+     "note": "상고이유를 소개한 구절이다. 다투는 사유가 중혼이라는 것만 옮겼다."
     },
     {
      "name": "f3",
@@ -123,18 +118,21 @@
      "prop": "w.priorMarriageSubsisting = some true"
     }
    ],
-   "goal": "Cancellable w",
    "doctrines_used": [
-    "bigamy_no_period",
     "bigamy_revived"
    ],
-   "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
-   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
-   "note": "1957. 5. 5. 혼인, 1961. 4. 1.자 협의이혼신고, 1963. 3. 1. 새 혼인신고(s11)의 순서이고 협의이혼의 무효가 확정심판으로 확인되었다. 이혼의 취소가 아니라 무효확인이므로 전혼은 해소되지 않은 것이다. suit는 참조조문 제818조(중혼의 취소청구권자)에서 옮겼다. s12는 원심 판단의 소개와 상고이유 배척이 섞인 문장이라 판단으로 분류했다. ground는 다투어진 사유가 중혼이라는 것만 말하고, 중혼의 성립은 f3에서 끌어냈다. 취소권에 기간이 없다는 점은 이 판결이 다루지 않았고 92므907의 법리로 채웠다.",
+   "status": "unproved",
+   "model": "ground := some .bigamy\npriorMarriageSubsisting := some true",
+   "note": "1957. 5. 5. 혼인, 1961. 4. 1.자 협의이혼신고, 1963. 3. 1. 새 혼인신고(s11)의 순서이고 협의이혼의 무효가 확정심판으로 확인되었다. 이혼의 취소가 아니라 무효확인이므로 전혼은 해소되지 않은 것이다. s13은 상고이유의 소개와 그 배척이 섞인 문장이라 판단으로 분류했고, 그 가운데 상고이유를 말하는 구절만 인용했다.",
    "same_case_doctrine": [
     "bigamy_revived"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 소가 혼인취소의 소라는 것을 말하는 청구나 상고이유 구절이 없다. 당사자 표시와 이유 어디에도 청구 내용이 없고, 혼인의 취소는 결론 문장(s12 \"그 혼인은 취소를 면치 못할 것이었다\")과 참조조문·사건명에만 나온다. 중혼이 성립한다는 것까지는 다툰 사유(s13)와 이혼무효 확정심판의 사실(s11)에서 나온다(부분 증명).",
+   "partial": {
+    "goal": "GroundMet w",
+    "proof": "exact Or.inl ⟨hf.f2, hf.f3⟩"
+   }
   }
  ]
 }
