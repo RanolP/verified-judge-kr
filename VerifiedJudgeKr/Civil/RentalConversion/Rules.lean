@@ -110,7 +110,10 @@ structure World where
   householder : Option Bool
   /-- 입주일(양수인은 양도일) 무렵부터 분양전환 당시까지 임차인 본인이나 동거하던 세대원이 계속 거주했다. -/
   resided : Option Bool
-  /-- 분양전환 당시 그 주택에 거주했다. -/
+  /-- 분양전환 당시 그 주택에 거주하는 임차인이다: 분양전환 당시까지 임차인 본인이 직접 거주했거나, 당초 임차인과 동거하던 세대원 일부가
+  그 기간 동안 계속 거주했다(2016다252560 s30). 전대하고 나갔다가 분양전환 때만 돌아온 사람은 `some false`다.
+  판결문이 분양전환 때 거주했다고만 하고 계속 거주했는지 말하지 않으면 적지 않는다. 85제곱미터 초과 경로(공공주택 특별법)도 이 필드를
+  쓰는데, 이 해석이 그 조문에도 미치는지는 확인하지 못했다. 그 경로에서는 거주가 끊겼다는 이유만으로 `some false`를 적지 않는다. -/
   residesAtConv : Option Bool
   /-- 입주 당시(명도세대는 임대차계약 체결 당시, 양수인은 양도 당시) 임차인이나 세대원이 주택을 소유했다. -/
   ownedAtStart : Option Bool
@@ -309,9 +312,11 @@ def HomelessTrack (w : World) : Prop :=
   ∃ L, Governs w L ∧ TenancyOk w ∧ HouseholderReq w L ∧ (Continuous w ∨ Disposed w ∨ FirstComeOk w L)
 
 /-- 임대사업자의 부도 등: 분양전환 당시 거주하는 임차인이면 주택을 소유했어도 된다(옛 임대주택법 제21조 제2항).
+[법리] 거주하는 임차인은 분양전환 당시까지 본인이나 동거하던 세대원이 계속 거주한 임차인이다(2016다252560). 그래서 계속 거주하지
+않았다고 인정된 임차인(`resided = some false`)은 여기에 들지 않는다.
 [법리] 공공주택사업자가 아닌 자의 주택에는 2021. 3. 23. 뒤에도 이 제도가 남아 있다(2025두31007). -/
 def DefaultTrack (w : World) : Prop :=
-  w.landlordDefault = some true ∧ w.residesAtConv = some true ∧ TenancyOk w ∧
+  w.landlordDefault = some true ∧ w.residesAtConv = some true ∧ w.resided ≠ some false ∧ TenancyOk w ∧
   (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false) ∨
    ((Governs w .act1994 ∨ Governs w .act2005) ∧ w.unseenOldDefault))
 
@@ -606,6 +611,20 @@ example : ¬ HomelessTrack spouseOwns :=
 example : Eligible { spouseOwns with basis := some .pending2021, conversionPurpose := some true } :=
   ⟨rfl, Or.inr ⟨fun _ => rfl, Or.inl ⟨.pub2021, by simp [Governs, basisLaw], by simp [TenancyOk, spouseOwns], by simp [HouseholderReq],
     Or.inr (Or.inr ⟨rfl, rfl, Or.inl ⟨rfl, rfl⟩⟩)⟩⟩⟩
+
+/-- 부도 등이 난 뒤의 분양전환. 전대하고 나갔다가 분양전환 때만 돌아온 임차인은 자격이 없다. 예전 규칙은 분양전환 때 거주했다는 것만
+보아 자격이 있다고 했다(반례). 계속 거주한 유주택 임차인은 자격이 있다. -/
+def defaultTenant (r : Bool) : World :=
+  { World.base with
+    basis := some (.cited .act2008), publicBuilt := some true, route := some .recruited, landlordDefault := some true,
+    ownedAtConv := some true, resided := some r, residesAtConv := some true }
+example : ¬ Eligible (defaultTenant false) := by
+  rintro ⟨-, h | ⟨-, h | h⟩⟩
+  · exact h.2.2.1 rfl
+  · exact not_track_of_owned (defaultTenant false) (L := .act2008) (by simp [Governs, basisLaw, defaultTenant]) (by decide) rfl h
+  · simp [OtherTrack, Governs, basisLaw, defaultTenant, World.base] at h
+example : Eligible (defaultTenant true) :=
+  ⟨rfl, Or.inl ⟨rfl, rfl, by simp [defaultTenant], by simp [TenancyOk, defaultTenant], Or.inl rfl⟩⟩
 
 /-- 아무 사실도 없으면 임대의무기간 안의 매각도, 가격 초과도, 자격도 서지 않는다. -/
 example : ¬ DutySaleVoid World.base := by simp [DutySaleVoid, WithinDuty, World.base]

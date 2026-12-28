@@ -382,19 +382,13 @@
     },
     {
      "name": "f3",
-     "src": "s34",
-     "quote": "그 분양전환 당시 이 사건 아파트에 거주하는 임차인에 속하는 원고들은",
-     "prop": "w.residesAtConv = some true"
-    },
-    {
-     "name": "f4",
      "src": "s33",
      "quote": "일부 세대를 ‘주택공급에 관한 규칙’이 정한 선착순의 방법에 따라 유주택 임차인들로 충원한 사실",
      "prop": "w.route = some .firstCome",
      "note": "이 쟁점은 선착순으로 들어온 유주택 임차인을 본다. 입주 경로는 다투어지지 않았다."
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s33",
      "quote": "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실",
      "prop": "w.basis = some (.dated 20090130)",
@@ -402,17 +396,22 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)",
+   "status": "unproved",
+   "model": "publicBuilt := some true\nlandlordDefault := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)",
    "same_case_doctrine": [
     "default_owner_ok"
    ],
-   "goal": "Eligible w",
-   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]\nexact ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩",
-   "note": "부도·파산, 거주, 입주 경로는 원심 인정사실이고 매도청구일(2009. 1. 30.)로 적용 법을 정했다. 다툰 점은 주택을 소유한 임차인도 포함하는지다.",
+   "note": "부도·파산과 입주 경로는 원심 인정사실이고 매도청구일(2009. 1. 30.)로 적용 법을 정했다. 다툰 점은 주택을 소유한 임차인도 포함하는지다. 예전에는 s34의 거주 구절로 증명했으나 그 구절이 계속 거주를 말하지 않아 내렸다.",
    "doctrines_used": [
-    "default_owner_ok"
-   ]
+    "default_owner_ok",
+    "resides_continuously"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "계속 거주했다는 구절이 없다. 제21조 제2항의 거주하는 임차인은 분양전환 당시까지 본인이나 동거하던 세대원이 계속 거주한 임차인인데(2016다252560 s30), 이 판결은 '분양전환 당시 이 사건 아파트에 거주하는 임차인에 속하는'(s34)이라고만 했다. 계속 거주했다면 주택을 소유했어도 자격이 있다는 데까지 증명된다.",
+   "partial": {
+    "goal": "w.residesAtConv = some true → w.resided = some true → Eligible w",
+    "proof": "intro hr hc\nhave hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f4]\nexact ⟨hf.f1, Or.inl ⟨hf.f2, hr, by simp [hc], by simp [TenancyOk, hf.f3], Or.inl hg⟩⟩"
+   }
   },
   {
    "id": "2011다84335-2",
@@ -439,26 +438,20 @@
     },
     {
      "name": "f3",
-     "src": "s34",
-     "quote": "그 분양전환 당시 이 사건 아파트에 거주하는 임차인에 속하는 원고들은",
-     "prop": "w.residesAtConv = some true"
-    },
-    {
-     "name": "f4",
      "src": "s33",
      "quote": "일부 세대를 ‘주택공급에 관한 규칙’이 정한 선착순의 방법에 따라 유주택 임차인들로 충원한 사실",
      "prop": "w.route = some .firstCome",
      "note": "이 쟁점은 선착순으로 들어온 유주택 임차인을 본다. 입주 경로는 다투어지지 않았다."
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s33",
      "quote": "2009. 1. 30. 평창토건에 대하여 승인된 분양전환가격에 따라 해당 아파트를 매도할 것을 청구한 사실",
      "prop": "w.basis = some (.dated 20090130)",
      "note": "매도청구권 행사로 매매계약이 성립했다(s34, s40)."
     },
     {
-     "name": "f6",
+     "name": "f5",
      "src": "s33",
      "quote": "이 사건 아파트 임차인대표회의가 2008. 7. 4. 울산 북구청장으로부터 직접 분양전환승인을 받은 사실",
      "prop": "w.approvalByTenant = some true"
@@ -467,17 +460,18 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "승인 뒤 임대사업자가 정한 기간(이 판결이 인용한 제8항은 6개월, s23) 이상 응하지 않았다는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 그 사실이 있으면 매도청구권이 선다는 데까지 증명된다.",
+   "unproved_reason": "승인 뒤 임대사업자가 정한 기간(이 판결이 인용한 제8항은 6개월, s23) 이상 응하지 않았다는 구절이 없다. 분양전환 요구에 응하지 않았다는 구절(s33)은 승인 전의 일이다. 원고들이 계속 거주했다는 구절도 없다(쟁점 1). 그 사실들이 있으면 매도청구권이 선다는 데까지 증명된다.",
    "partial": {
-    "goal": "w.landlordDeclined = some true → SellClaim w",
-    "proof": "intro hd\nhave hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f5]\nexact ⟨Or.inl hg, ⟨hf.f1, Or.inl ⟨hf.f2, hf.f3, by simp [TenancyOk, hf.f4], Or.inl hg⟩⟩, hf.f6, hd⟩"
+    "goal": "w.residesAtConv = some true → w.resided = some true → w.landlordDeclined = some true → SellClaim w",
+    "proof": "intro hr hc hd\nhave hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f4]\nexact ⟨Or.inl hg, ⟨hf.f1, Or.inl ⟨hf.f2, hr, by simp [hc], by simp [TenancyOk, hf.f3], Or.inl hg⟩⟩, hf.f5, hd⟩"
    },
-   "model": "publicBuilt := some true\nlandlordDefault := some true\nresidesAtConv := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)\napprovalByTenant := some true",
+   "model": "publicBuilt := some true\nlandlordDefault := some true\nroute := some .firstCome\nbasis := some (.dated 20090130)\napprovalByTenant := some true",
    "same_case_doctrine": [
     "default_owner_ok"
    ],
    "doctrines_used": [
-    "default_owner_ok"
+    "default_owner_ok",
+    "resides_continuously"
    ]
   }
  ]
