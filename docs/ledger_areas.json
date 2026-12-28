@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "cba32"
  ],
  "areas": {
   "acq10": {
@@ -119,6 +120,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "cba32": {
+   "lean_dir": "VerifiedJudgeKr/Labor/CollectiveAgreement",
+   "rules_module": "VerifiedJudgeKr.Labor.CollectiveAgreement.Rules",
+   "lean_ns": "VJK.Labor.CollectiveAgreement",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/cba32",
+   "rows": 0,
+   "tsv": []
   },
   "cit19": {
    "lean_dir": "VerifiedJudgeKr/CIT/Deduction",
