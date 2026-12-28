@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.sixPassedLater = some true
 
 theorem holding (w : World) (hf : Findings w) : TransferOk w := by
-  exact Or.inl ⟨hf.f3, Or.inr (Or.inl hf.f4)⟩
+  exact Or.inl ⟨hf.f3, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr (Or.inl hf.f4)⟩
 
 #assert_no_extra_axioms holding
 

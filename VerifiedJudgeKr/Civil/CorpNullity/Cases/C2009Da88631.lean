@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 경합하는 양수인·압류채권자가 앞선다
 [s71] 원문: "소외 1보다 우선적 지위에 있음을 주장하지 못하는 것이어서"
 
-**미증명** (rule_conflict): World의 사람은 제2양수인(소외 4)이고 경합하는 사람은 제1양수인(소외 1)이다. 인정사실을 그대로 옮기면 소외 4는 2008. 9. 24. 확정일자 있는 통지를 갖추었고 소외 1은 갖추지 못했으므로 규칙은 Prior(소외 4가 앞선다)를 낸다. 법원은 임시주주총회일인 2007. 12. 24.을 기준으로 소외 4가 앞선다고 주장할 수 없고 뒤의 통지는 소급하지 않는다고 했다(s70~s72, s89~s90). 규칙에는 우열을 판단하는 시점이 없고, 둘 다 확정일자를 갖추지 못했을 때 먼저 통지·승낙과 명의개서를 갖춘 사람이 앞선다는 법리(s53~s54)도 없다.
+이 판결이 스스로 세운 법리로 증명함: order_at_time
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s59] 원문: "소외 4는 2007. 11. 28." -/
   f1 : w.transferOn = some 20071128
@@ -33,8 +33,20 @@ structure Findings (w : World) : Prop where
   f2 : w.transferMade = some true
   /-- [s65] 원문: "모두 확정일자 있는 증서에 의한 통지나 승낙의 요건을 갖추지 못하였고" -/
   f3 : w.rivalPerfected = some false
-  /-- [s87] 원문: "6은 이 사건 임시주주총회 결의 이후인 2008. 9. 24. 피고 회사에" -/
-  f4 : w.perfectedOn = some 20080924
+  /-- [s65] 원문: "모두 확정일자 있는 증서에 의한 통지나 승낙의 요건을 갖추지 못하였고" -/
+  f4 : w.perfected = some false
+  /-- [s58] 원문: "소외 1 앞으로 명의개서를 마쳐준 사실" -/
+  f5 : w.rivalRegisteredFirst = some true
+  /-- [s57] 원문: "외 3명으로부터 양수한 주식" -/
+  f6 : w.rivalIsTransferee = some true
+
+theorem holding (w : World) (hf : Findings w) : Loses w := by
+  have _ := hf.f1
+  have _ := hf.f2
+  have _ := hf.f6
+  exact Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +54,12 @@ def model : World :=
     transferOn := some 20071128
     transferMade := some true
     rivalPerfected := some false
-    perfectedOn := some 20080924 }
+    perfected := some false
+    rivalRegisteredFirst := some true
+    rivalIsTransferee := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -69,7 +83,7 @@ namespace I3
 /-!
 ## 쟁점 2009다88631-3 — 보정용
 
-법원의 결론: 주식 양수인이 주주다
+법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주다
 [s39] 원문: "소외 1을 이 사건 주식의 주주라고 판단하면서"
 
 **미증명** (no_facts): 회사 성립 후 6월이 지났다거나 양도 당시 주권이 발행되지 않았다는 인정 구절이 없다. 주권발행 전과 6월 경과는 제목과 법리 문장(s47~s53)에만 나온다.

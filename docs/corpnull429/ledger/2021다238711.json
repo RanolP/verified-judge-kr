@@ -234,7 +234,7 @@
    ],
    "status": "proved",
    "goal": "HoldsShares w",
-   "proof": "exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩",
+   "proof": "exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩",
    "model": "transferMade := some true\ncertIssued := some false\nbaseOn := some 19861227\ntransferOn := some 20170504",
    "note": "법원의 결론은 명의개서절차를 이행할 의무가 있다는 것이고, 그 바탕인 양수인의 지위를 HoldsShares로 옮겼다. 계약 체결은 사실관계(s11)로 인정된 것을 옮겼다. 상고이유인 통정허위표시 항변(s20, s21)과 가압류가 이행청구를 막는지(s31)는 규칙에 없는 점이어서 이 증명이 다루지 않는다.",
    "same_case_doctrine": []
@@ -300,7 +300,7 @@
    ],
    "status": "proved",
    "goal": "Loses w",
-   "proof": "exact ⟨_, _, hf.f1, hf.f2, by decide⟩",
+   "proof": "exact Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩",
    "model": "perfectedOn := some 20170814\nrivalOn := some 20170523",
    "note": "이 쟁점에서 다툰 것은 가압류의 효력 범위이고 두 송달일은 사실관계로 인정되었다(통지 권한의 위임은 다른 양수인과의 우열에 관한 상고이유에서만 다투었다). rivalOn은 압류명령의 송달일을 말하는 필드인데 가압류 결정의 송달일을 옮겼다. 내용증명우편은 확정일자 있는 증서로 보았다. 법원은 송달의 앞뒤를 직접 들지 않고 가압류의 효력이 목적물 전부에 미친다는 이유로 결론을 냈으며, 가압류가 있어도 명의개서 이행의 소는 배척되지 않는다(s31).",
    "same_case_doctrine": []

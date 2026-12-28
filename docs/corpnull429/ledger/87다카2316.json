@@ -266,16 +266,26 @@
      "src": "s9",
      "quote": "주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한",
      "prop": "w.certIssued = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고",
+     "prop": "w.era = some .issuedBefore"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "baseOn := some 19720307\ntransferOn := some 19730830\ntransferMade := some true\ncertIssued := some false",
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "규칙은 법원과 반대로 양수인이 주주라고 본다. 회사 설립등기일(1972. 3. 7.)부터 6월이 지난 1973. 8. 30.에 주권 없이 양도했으므로 AfterSix가 서고 TransferOk와 HoldsShares가 나온다. 법원은 1984. 9. 1. 개정규정의 시행 전에 이미 주권이 발행되어 양수인 아닌 사람들에게 교부된 경우에는 부칙 제6조를 적용할 수 없다고 했다. 규칙에는 부칙 제6조의 이 한계가 없고, 개정 전 규정(6월이 지나도 회사에 효력이 없다)도 없다.",
-   "note": "옮긴 네 사실만으로 규칙의 HoldsShares가 증명된다. 1980. 5. 6. 처음 주권을 발행해 원시주주들에게 교부했다는 사실(s16)은 World에 \"다른 사람에게 교부\"를 담는 필드가 없어 옮기지 못했다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "era_limit"
+   ],
+   "model": "baseOn := some 19720307\ntransferOn := some 19730830\ntransferMade := some true\ncertIssued := some false\nera := some .issuedBefore",
+   "status": "proved",
+   "note": "양도는 1973. 8. 30., 주권 발행은 1980. 5. 6.로 모두 1984. 9. 1. 전이다.",
+   "same_case_doctrine": [
+    "era_limit"
+   ],
+   "goal": "¬ HoldsShares w",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nexact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f2 (by decide) h.2"
   },
   {
    "id": "87다카2316-2",

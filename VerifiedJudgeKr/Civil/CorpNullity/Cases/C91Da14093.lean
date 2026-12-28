@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 주권발행 전 주식 양도가 회사에 효력이 있다
 [s11] 원문: "이 사건 주식을 최종적으로 양수한 원고는 피고 회사에 대하여 위 주식양도가 적법하게 이루어졌음을 주장할 수 있다"
+
+**미증명** (no_facts): 양도한 날을 말하는 구절이 없어, 6월 경과 단서의 시행(1984. 9. 1.) 뒤의 양도인지 또는 그때까지 주권이 발행되지 않았는지를 전제로 적을 수 없다(부칙 제6조의 한계, 87다카2316). 주권 미발행과 6월 경과 뒤의 양도라는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,10 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 주식양도가 피고 회사의 설립 후 6개월이 경과된 이후에 이루어진 이상" -/
   f2 : w.sixPassed = some true
 
-theorem holding (w : World) (hf : Findings w) : TransferOk w := by
-  exact Or.inl ⟨hf.f1, Or.inl (Or.inl hf.f2)⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.certIssued = some false ∧ AfterSix w := by
+  exact ⟨hf.f1, Or.inl hf.f2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -53,7 +56,7 @@ namespace I2
 /-!
 ## 쟁점 91다14093-2 — 검증용(사후 검증)
 
-법원의 결론: 주식 양수인이 주주다
+법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주다
 [s11] 원문: "원고는 피고 회사의 총주식 50,000주 중 25,210주를 보유하고 있는 주주라 할 것이므로"
 
 **미증명** (no_facts): 순환: 원고 앞으로 주식 양도가 실제로 있었는지가 상고이유(채증법칙 위반)로 다툰 점이고, 판결문은 양도가 모두 사실에 맞게 이루어졌다는 원심의 판단이 정당하다고만 했다(s8). transferMade를 전제로 받으면 다툰 결론을 받는 것이 된다. 양도가 있었다면 제335조의 제한에 걸리지 않는다는 부분만 증명했다.

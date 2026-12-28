@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : PreSplit w ∧ (Known w → ¬ NoticeOk w) := by
-  refine ⟨Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩, fun hk hn => ?_⟩
+  refine ⟨Or.inr (Or.inr (Or.inl ⟨_, _, hf.f2, hf.f3, by decide⟩)), fun hk hn => ?_⟩
   have h := hn.2 hk
   rw [hf.f7] at h
   cases h

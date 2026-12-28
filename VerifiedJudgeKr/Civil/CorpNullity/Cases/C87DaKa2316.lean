@@ -19,13 +19,13 @@ namespace I1
 /-!
 ## 쟁점 87다카2316-1 — 검증용(사후 검증)
 
-법원의 결론: 주식 양수인이 주주가 아니다
+법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주가 아니다
 [s26] 원문: "상법이 정하는 주식양도방법에 따라 주권을 교부받기 전까지는 양수주식의 주주가 될 수 없다고 할 것이어서"
 
-**미증명** (rule_conflict): 규칙은 법원과 반대로 양수인이 주주라고 본다. 회사 설립등기일(1972. 3. 7.)부터 6월이 지난 1973. 8. 30.에 주권 없이 양도했으므로 AfterSix가 서고 TransferOk와 HoldsShares가 나온다. 법원은 1984. 9. 1. 개정규정의 시행 전에 이미 주권이 발행되어 양수인 아닌 사람들에게 교부된 경우에는 부칙 제6조를 적용할 수 없다고 했다. 규칙에는 부칙 제6조의 이 한계가 없고, 개정 전 규정(6월이 지나도 회사에 효력이 없다)도 없다.
+이 판결이 스스로 세운 법리로 증명함: era_limit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고 회사는 1972.3.7 상호를 중앙내화공업주식회사(그 후 수차례 상호변경을 거쳐 현상호로 최종 변경되었다)로 하고 회사가 발행할 주식의 총수 및 설립시에 발행하는 주식의 총수를 각 20,000주(1주당 금액 금 500원)로 하여 그 설립등기를 마치고" -/
   f1 : w.baseOn = some 19720307
@@ -35,6 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.transferMade = some true
   /-- [s9] 원문: "주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한" -/
   f4 : w.certIssued = some false
+  /-- [s16] 원문: "기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고" -/
+  f5 : w.era = some .issuedBefore
+
+theorem holding (w : World) (hf : Findings w) : ¬ HoldsShares w := by
+  have _ := hf.f1
+  have _ := hf.f3
+  exact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f2 (by decide) h.2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +51,11 @@ def model : World :=
     baseOn := some 19720307
     transferOn := some 19730830
     transferMade := some true
-    certIssued := some false }
+    certIssued := some false
+    era := some .issuedBefore }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

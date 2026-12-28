@@ -182,7 +182,7 @@
    "unproved_reason": "순환: 원고가 알고 있는 채권자인지가 유일하게 다툰 점이고, 판결문은 이를 어음 배서의 경과 등을 종합한 평가로만 말한다. 예측하지 못한 손해의 우려가 없는 경우(noSurprise)가 아니라는 말도 없다. 분할 전 채무이고, 알고 있는 채권자라면 채권자보호절차를 지키지 못한 것이라는 조건부 명제만 부분 증명했다.",
    "partial": {
     "goal": "PreSplit w ∧ (Known w → ¬ NoticeOk w)",
-    "proof": "refine ⟨Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩, fun hk hn => ?_⟩\nhave h := hn.2 hk\nrw [hf.f7] at h\ncases h"
+    "proof": "refine ⟨Or.inr (Or.inr (Or.inl ⟨_, _, hf.f2, hf.f3, by decide⟩)), fun hk hn => ?_⟩\nhave h := hn.2 hk\nrw [hf.f7] at h\ncases h"
    },
    "same_case_doctrine": [
     "notice_required"

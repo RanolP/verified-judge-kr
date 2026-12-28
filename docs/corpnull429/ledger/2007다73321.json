@@ -105,22 +105,27 @@
      "src": "s9",
      "quote": "2005. 6. 22. 분할등기를 마친 사실",
      "prop": "w.splitOn = some 20050622"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "피고 회사는 2005. 3.경 원고 회사와 사이에",
+     "prop": "w.basisBefore = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "contract_before_split",
     "clause_required"
    ],
-   "model": "clause := some .absent\nrespondent := some .divided\nsplitOn := some 20050622",
-   "note": "s9 한 문장에 인정사실과 판단이 함께 있어 사실 구절만 골랐다. 분할계획이 연대책임을 지는 방식이었으므로 책임 제한이 적혀 있지 않은 것(absent)으로 옮겼다. 공급계약은 \"2005. 3.경\"으로 월만 있어 debtOn을 쓰지 않았고, 철근 공급은 2005. 3. 25.부터 2005. 10. 3.까지로 분할등기 뒤의 공급분도 있다. 규칙은 채무가 언제 성립했다고 볼지(분할 전 계약에 따라 분할 뒤에 공급·변제기가 온 대금)를 따로 정하지 않는다.",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 분할 뒤에 변제기가 온 물품대금채무가 분할 전 채무인지가 유일하게 다툰 점이라 debtBefore를 전제로 받을 수 없다. 계약 체결일도 월만 적혀 있어 날짜로 끌어낼 수 없다. 연대책임이 배제되지 않았다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ Limited w",
-    "proof": "exact not_limited_of_absent w hf.f1"
-   },
-   "same_case_doctrine": []
+   "model": "clause := some .absent\nrespondent := some .divided\nsplitOn := some 20050622\nbasisBefore := some true",
+   "note": "계약 체결은 월(2005. 3.경)만 적혀 있어 날짜로 적지 않고, 2005. 6. 22. 분할등기보다 앞선 달이라는 점만 basisBefore로 옮겼다. 다툰 것은 분할 뒤에 변제기가 온 대금이 분할 전 채무에 드는지라는 법리이고 체결 시기는 다투지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "contract_before_split"
+   ],
+   "goal": "SplitLiable w",
+   "proof": "have _ := hf.f3\nexact liable_of_not_limited w _ hf.f2 (Or.inr (Or.inl hf.f4)) (not_limited_of_absent w hf.f1)"
   }
  ]
 }

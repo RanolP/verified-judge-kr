@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 분할 전 채무를 갚을 책임이 있다
 [s120] 원문: "분할 전의 회사채무인 이 사건 공사잔대금 채무를 변제할 책임이 있고"
-
-**미증명** (vocab_gap): 분할로 받는 회사가 아무 채무도 승계하지 않는다는 조항을 나타내는 Clause 값이 없다. contributed(출자받은 재산에 관한 채무만 부담)도 absent(책임 제한이 적혀 있지 않음)도 아니고, designated(승계하기로 따로 정한 채무만 부담)로 옮기면 구절보다 더 말하게 된다. designated로 보더라도 그 조항이 상법 제530조의9 제2항·제3항의 정함에 들지 않는다(designatedOk의 부정)는 것은 당사자가 다툰 점에 대한 법원의 결론(s113~s117)이라 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s34] 원문: "소외 3 주식회사를 설립하기로 하고" -/
   f1 : w.respondent = some .recipient
@@ -37,12 +35,15 @@ structure Findings (w : World) : Prop where
   f4 : w.route = some .resolution
   /-- [s42] 원문: "이의를 제출하도록 공고한 다음" -/
   f5 : w.publicNotice = some true
+  /-- [s36] 원문: "승계하나, 의무는 승계하지 않고" -/
+  f6 : w.clause = some .nothing
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : PreSplit w := by
-  exact Or.inl hf.f2
+theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
+  have _ := hf.f4
+  have _ := hf.f5
+  exact liable_of_not_limited w _ hf.f1 (Or.inl hf.f2) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +52,11 @@ def model : World :=
     debtBefore := some true
     splitOn := some 20030501
     route := some .resolution
-    publicNotice := some true }
+    publicNotice := some true
+    clause := some .nothing }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -68,10 +70,10 @@ namespace I2
 법원의 결론: 분할 전 채무를 갚을 책임이 있다
 [s122] 원문: "분할합병 전의 회사채무인 이 사건 공사잔대금 채무를 변제할 책임이 있다"
 
-**미증명** (vocab_gap): 분할로 받는 회사가 아무 채무도 승계하지 않는다는 조항을 나타내는 Clause 값이 없다. contributed(출자받은 재산에 관한 채무만 부담)도 absent(책임 제한이 적혀 있지 않음)도 아니고, designated(승계하기로 따로 정한 채무만 부담)로 옮기면 구절보다 더 말하게 된다. designated로 보더라도 그 조항이 상법 제530조의9 제2항·제3항의 정함에 들지 않는다(designatedOk의 부정)는 것은 당사자가 다툰 점에 대한 법원의 결론(s113~s117)이라 전제로 받으면 순환이다.
+**미증명** (no_facts): 순환: 피고가 받은 전기공사업의 분할합병 전에 분할되는 회사가 이 채무를 부담했는지는 앞 분할의 연대책임(쟁점 1)이라는 다툰 결론에 기댄다. 책임 제한이 서지 않는다는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s49] 원문: "전기공사업 부분을 분할하여 피고가 이를 합병하기로 하고" -/
   f1 : w.respondent = some .recipient
@@ -81,6 +83,14 @@ structure Findings (w : World) : Prop where
   f3 : w.route = some .resolution
   /-- [s54] 원문: "이의를 제출하도록 각 공고한 다음" -/
   f4 : w.publicNotice = some true
+  /-- [s51] 원문: "의무는 승계하지 않고" -/
+  f5 : w.clause = some .nothing
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ Limited w := by
+  exact not_limited_of_nothing w hf.f5 hf.f2 (by decide)
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -88,10 +98,11 @@ def model : World :=
     respondent := some .recipient
     splitOn := some 20030711
     route := some .resolution
-    publicNotice := some true }
+    publicNotice := some true
+    clause := some .nothing }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

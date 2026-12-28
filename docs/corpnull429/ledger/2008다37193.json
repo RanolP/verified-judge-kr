@@ -204,14 +204,20 @@
      "src": "s20",
      "quote": "원고 1이 원고 세이브존에 이 사건 주식을 양도하여 더 이상 피고 이랜드의 주주가 아니므로",
      "prop": "w.plaintiff = some .formerShareholder"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "분할합병무효의 소를 제기할",
+     "prop": "w.form = some .nullity"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "act := some .split\nplaintiff := some .formerShareholder",
+   "model": "act := some .split\nplaintiff := some .formerShareholder\nform := some .nullity",
    "status": "proved",
-   "goal": "¬ Standing w",
-   "proof": "have _ := hf.f1\nexact not_standing_of_former w hf.f2",
+   "goal": "w.form = some .nullity ∧ ¬ Standing w",
+   "proof": "have _ := hf.f1\nexact ⟨hf.f3, not_standing_of_former w hf.f2⟩",
    "note": "원고 1이 보유 주식을 2006. 2. 7. 매도한 사실은 s16에 있다. 원고 1은 상고이유에서 본안만 주장하고 주식을 넘겨 주주가 아니라는 점은 다투지 않았다(s20). 매매가 반사회질서 행위라는 주장은 피고들이 했고 배척되었다(s23, s26).",
    "same_case_doctrine": []
   },

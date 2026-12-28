@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 무효의 소가 아닌 방법으로 다툴 수 없다
 [s12] 원문: "직접 전환사채발행무효의 소에 의하지 않고 그 발행 과정의 하나인 이사회결의의 무효 확인을 구하는 청구의 소는 부적법하다고 판단하였는바"
 
-이 판결이 스스로 세운 법리로 증명함: bond_analogy, exclusive_suit
+**미증명** (no_facts): 발행의 전제인 결의 등에 흠이 극히 중대하여 발행이 존재하지 않는 정도인지(graveDefect)는 원고가 부존재를 주장해 다툰 점이거나 판결문이 따로 말하지 않은 점이라 전제로 받지 않았다. 인수·납입·등기로 발행의 실체가 있다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -38,10 +38,11 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위와 같은 전환사채에 관하여 등기까지 마친 사실" -/
   f5 : w.registered = some true
 
-theorem holding (w : World) (hf : Findings w) : ImproperForm w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : IssuanceAct w ∧ w.form = some .indirect ∧ HasSubstance w := by
   exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -140,7 +141,7 @@ namespace I4
 법원의 결론: 발행의 실체가 있어 부존재가 아니다
 [s16] 원문: "이 사건 전환사채 발행의 실체는 존재한다고 보아야 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: bond_analogy
+**미증명** (no_facts): 순환: 발행의 전제인 결의 등에 흠이 극히 중대하여 발행이 존재하지 않는 정도인지(graveDefect)는 원고가 부존재를 주장해 다툰 점이거나 판결문이 따로 말하지 않은 점이라 전제로 받지 않았다. 인수·납입·등기로 발행의 실체가 있다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -156,10 +157,11 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위와 같은 전환사채에 관하여 등기까지 마친 사실" -/
   f5 : w.registered = some true
 
-theorem holding (w : World) (hf : Findings w) : ExistenceShown w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : IssuanceAct w ∧ w.form = some .nonexistence ∧ HasSubstance w := by
   exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

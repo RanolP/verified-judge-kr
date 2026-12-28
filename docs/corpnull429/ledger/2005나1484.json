@@ -752,20 +752,24 @@
      "src": "s42",
      "quote": "이의를 제출하도록 공고한 다음",
      "prop": "w.publicNotice = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s36",
+     "quote": "승계하나, 의무는 승계하지 않고",
+     "prop": "w.clause = some .nothing"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "분할로 받는 회사가 아무 채무도 승계하지 않는다는 조항을 나타내는 Clause 값이 없다. contributed(출자받은 재산에 관한 채무만 부담)도 absent(책임 제한이 적혀 있지 않음)도 아니고, designated(승계하기로 따로 정한 채무만 부담)로 옮기면 구절보다 더 말하게 된다. designated로 보더라도 그 조항이 상법 제530조의9 제2항·제3항의 정함에 들지 않는다(designatedOk의 부정)는 것은 당사자가 다툰 점에 대한 법원의 결론(s113~s117)이라 전제로 받으면 순환이다.",
-   "model": "respondent := some .recipient\ndebtBefore := some true\nsplitOn := some 20030501\nroute := some .resolution\npublicNotice := some true",
+   "doctrines_used": [
+    "no_assumption_void"
+   ],
+   "status": "proved",
+   "model": "respondent := some .recipient\ndebtBefore := some true\nsplitOn := some 20030501\nroute := some .resolution\npublicNotice := some true\nclause := some .nothing",
    "note": "책임이 문제 된 회사는 분할로 설립된 소외 3 회사다(피고 책임의 앞 단계). f3의 날짜 뒤에는 s43 \"설립등기를 마쳤다\"가 이어진다. 공사대금채무가 분할 전에 생긴 것(계약 2001. 7. 25., 공사 완료 2002. 5. 16.)은 다투어지지 않았고 다툼은 승계 여부에 있었다. 법원은 채권자보호절차를 취했는지를 묻지 않고(s116) 연대책임을 인정했다. 상고심 판결은 저장소에서 확인하지 못했다.",
-   "partial": {
-    "goal": "PreSplit w",
-    "proof": "exact Or.inl hf.f2"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "SplitLiable w",
+   "proof": "have _ := hf.f4\nhave _ := hf.f5\nexact liable_of_not_limited w _ hf.f1 (Or.inl hf.f2) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))"
   },
   {
    "id": "2005나1484-2",
@@ -801,16 +805,28 @@
      "src": "s54",
      "quote": "이의를 제출하도록 각 공고한 다음",
      "prop": "w.publicNotice = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s51",
+     "quote": "의무는 승계하지 않고",
+     "prop": "w.clause = some .nothing"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_assumption_void"
+   ],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "분할로 받는 회사가 아무 채무도 승계하지 않는다는 조항을 나타내는 Clause 값이 없다. contributed(출자받은 재산에 관한 채무만 부담)도 absent(책임 제한이 적혀 있지 않음)도 아니고, designated(승계하기로 따로 정한 채무만 부담)로 옮기면 구절보다 더 말하게 된다. designated로 보더라도 그 조항이 상법 제530조의9 제2항·제3항의 정함에 들지 않는다(designatedOk의 부정)는 것은 당사자가 다툰 점에 대한 법원의 결론(s113~s117)이라 전제로 받으면 순환이다.",
-   "model": "respondent := some .recipient\nsplitOn := some 20030711\nroute := some .resolution\npublicNotice := some true",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 피고가 받은 전기공사업의 분할합병 전에 분할되는 회사가 이 채무를 부담했는지는 앞 분할의 연대책임(쟁점 1)이라는 다툰 결론에 기댄다. 책임 제한이 서지 않는다는 점만 부분 증명했다.",
+   "model": "respondent := some .recipient\nsplitOn := some 20030711\nroute := some .resolution\npublicNotice := some true\nclause := some .nothing",
    "note": "분할합병으로 나뉜 회사(소외 3)의 채무는 앞선 분할의 연대책임(쟁점 1)에서 온다. 그 채무가 있는지가 다투어졌으므로 분할합병 전의 채무라는 구절(s122)을 전제로 받지 않았고 부분 증명도 두지 않았다. 상고심 판결은 저장소에서 확인하지 못했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "¬ Limited w",
+    "proof": "exact not_limited_of_nothing w hf.f5 hf.f2 (by decide)"
+   }
   }
  ]
 }

@@ -124,11 +124,15 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "sixPassed := some true\ncertIssued := some false",
-   "status": "proved",
-   "goal": "TransferOk w",
-   "proof": "exact Or.inl ⟨hf.f2, Or.inl (Or.inl hf.f1)⟩",
+   "status": "unproved",
    "note": "s9의 원심 인정·판단을 대법원이 s10에서 수긍했다. 양도가 6월 경과 뒤 주권발행 전에 있었다는 점은 판결문에서 다툰 흔적이 없다. 성립일과 양도일의 날짜는 판결문에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "양도한 날을 말하는 구절이 없어, 6월 경과 단서의 시행(1984. 9. 1.) 뒤의 양도인지 또는 그때까지 주권이 발행되지 않았는지를 전제로 적을 수 없다(부칙 제6조의 한계, 87다카2316). 주권 미발행과 6월 경과 뒤의 양도라는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "w.certIssued = some false ∧ AfterSix w",
+    "proof": "exact ⟨hf.f2, Or.inl hf.f1⟩"
+   }
   },
   {
    "id": "99다67529-2",
@@ -165,13 +169,17 @@
     "transfer_by_intent"
    ],
    "model": "sixPassed := some true\ncertIssued := some false\ntransferMade := some true",
-   "status": "proved",
-   "goal": "HoldsShares w",
-   "proof": "exact ⟨hf.f3, Or.inl ⟨hf.f2, Or.inl (Or.inl hf.f1)⟩⟩",
+   "status": "unproved",
    "note": "증명은 양도의 합의와 제335조 제3항만 본다. 피고들의 증여 해제 항변(민법 제555조·제556조·제558조)과, 뒤에 제3자 앞으로 한 명의개서·주권 작성이 원고의 주주권을 없애지 않는다는 판단은 규칙에 어휘가 없어 증명에 들어 있지 않다. 법원은 주주 지위의 귀속만 말했고, 명의개서 없이 회사에 주주권을 행사할 수 있는지는 따로 판단하지 않았다.",
    "same_case_doctrine": [
     "transfer_by_intent"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "양도한 날을 말하는 구절이 없어, 6월 경과 단서의 시행(1984. 9. 1.) 뒤의 양도인지 또는 그때까지 주권이 발행되지 않았는지를 전제로 적을 수 없다(부칙 제6조의 한계, 87다카2316). 양도의 합의, 주권 미발행, 6월 경과 뒤의 양도라는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "w.transferMade = some true ∧ w.certIssued = some false ∧ AfterSix w",
+    "proof": "exact ⟨hf.f3, hf.f2, Or.inl hf.f1⟩"
+   }
   }
  ]
 }

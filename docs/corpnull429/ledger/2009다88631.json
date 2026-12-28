@@ -598,19 +598,35 @@
     },
     {
      "name": "f4",
-     "src": "s87",
-     "quote": "6은 이 사건 임시주주총회 결의 이후인 2008. 9. 24. 피고 회사에",
-     "prop": "w.perfectedOn = some 20080924"
+     "src": "s65",
+     "quote": "모두 확정일자 있는 증서에 의한 통지나 승낙의 요건을 갖추지 못하였고",
+     "prop": "w.perfected = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s58",
+     "quote": "소외 1 앞으로 명의개서를 마쳐준 사실",
+     "prop": "w.rivalRegisteredFirst = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s57",
+     "quote": "외 3명으로부터 양수한 주식",
+     "prop": "w.rivalIsTransferee = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "transferOn := some 20071128\ntransferMade := some true\nrivalPerfected := some false\nperfectedOn := some 20080924",
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "World의 사람은 제2양수인(소외 4)이고 경합하는 사람은 제1양수인(소외 1)이다. 인정사실을 그대로 옮기면 소외 4는 2008. 9. 24. 확정일자 있는 통지를 갖추었고 소외 1은 갖추지 못했으므로 규칙은 Prior(소외 4가 앞선다)를 낸다. 법원은 임시주주총회일인 2007. 12. 24.을 기준으로 소외 4가 앞선다고 주장할 수 없고 뒤의 통지는 소급하지 않는다고 했다(s70~s72, s89~s90). 규칙에는 우열을 판단하는 시점이 없고, 둘 다 확정일자를 갖추지 못했을 때 먼저 통지·승낙과 명의개서를 갖춘 사람이 앞선다는 법리(s53~s54)도 없다.",
-   "note": "f3의 \"모두\"는 소외 1과 소외 4를 가리키고(s64~s65) 2007. 12. 24. 당시의 사실이다(s63). f4의 서술부는 s88(\"소외 4에 대한 주식양도사실을 내용증명우편으로 통지하였으므로\")에 있다. 문장 분리가 줄바꿈을 따라가 구절이 나뉘었다. 2008. 9. 24. 뒤의 우열은 법원이 판단하지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "order_at_time"
+   ],
+   "model": "transferOn := some 20071128\ntransferMade := some true\nrivalPerfected := some false\nperfected := some false\nrivalRegisteredFirst := some true\nrivalIsTransferee := some true",
+   "status": "proved",
+   "note": "우열을 따지는 때는 임시주주총회일(2007. 12. 24.)이다. 2008. 9. 24.의 확정일자 있는 통지는 그 뒤여서 perfectedOn에 적지 않았다.",
+   "same_case_doctrine": [
+    "order_at_time"
+   ],
+   "goal": "Loses w",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f6\nexact Or.inr ⟨hf.f4, Or.inr (Or.inr ⟨hf.f3, hf.f5⟩)⟩"
   },
   {
    "id": "2009다88631-2",

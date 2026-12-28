@@ -226,18 +226,22 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "bond_analogy",
-    "exclusive_suit"
+    "issuance_substance",
+    "bond_analogy"
    ],
    "model": "act := some .bond\nform := some .indirect\nsubscribed := some true\npaid := some true\nregistered := some true",
-   "status": "proved",
+   "status": "unproved",
    "note": "대금은 회사에 대한 대여금으로 납입에 갈음하기로 회사와 합의했다. World의 paid는 회사와 합의한 대체를 포함한다. 대법원은 같은 문장에서 원심의 사실인정과 판단을 수긍했다.",
-   "goal": "ImproperForm w",
-   "proof": "exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩",
    "same_case_doctrine": [
     "bond_analogy",
-    "exclusive_suit"
-   ]
+    "issuance_substance"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "발행의 전제인 결의 등에 흠이 극히 중대하여 발행이 존재하지 않는 정도인지(graveDefect)는 원고가 부존재를 주장해 다툰 점이거나 판결문이 따로 말하지 않은 점이라 전제로 받지 않았다. 인수·납입·등기로 발행의 실체가 있다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "IssuanceAct w ∧ w.form = some .indirect ∧ HasSubstance w",
+    "proof": "exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩"
+   }
   },
   {
    "id": "2003다9636-2",
@@ -358,16 +362,22 @@
    ],
    "assessments": [],
    "doctrines_used": [
+    "issuance_substance",
     "bond_analogy"
    ],
    "model": "act := some .bond\nform := some .nonexistence\nsubscribed := some true\npaid := some true\nregistered := some true",
-   "status": "proved",
-   "goal": "ExistenceShown w",
-   "proof": "exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩",
+   "status": "unproved",
    "note": "대금은 회사에 대한 대여금으로 납입에 갈음하기로 회사와 합의했다. World의 paid는 회사와 합의한 대체를 포함한다. 인수·납입·등기가 있으면 발행의 실체가 있다는 규칙(HasSubstance)은 이 판결에서 온 것이나 rules.json의 doctrines에 따로 키가 없다.",
    "same_case_doctrine": [
-    "bond_analogy"
-   ]
+    "bond_analogy",
+    "issuance_substance"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 발행의 전제인 결의 등에 흠이 극히 중대하여 발행이 존재하지 않는 정도인지(graveDefect)는 원고가 부존재를 주장해 다툰 점이거나 판결문이 따로 말하지 않은 점이라 전제로 받지 않았다. 인수·납입·등기로 발행의 실체가 있다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "IssuanceAct w ∧ w.form = some .nonexistence ∧ HasSubstance w",
+    "proof": "exact ⟨Or.inr (Or.inl hf.f1), hf.f2, hf.f3, hf.f4, hf.f5⟩"
+   }
   }
  ]
 }

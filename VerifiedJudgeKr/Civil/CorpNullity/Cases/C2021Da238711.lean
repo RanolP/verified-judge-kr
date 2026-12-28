@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2021다238711-1 — 검증용(사후 검증)
 
-법원의 결론: 주식 양수인이 주주다
+법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주다
 [s32] 원문: "피고가 원고에게 명의개서절차를 이행할 의무가 있다고 판단한 원심의 결론은 정당하고"
 -/
 
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.transferOn = some 20170504
 
 theorem holding (w : World) (hf : Findings w) : HoldsShares w := by
-  exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩
+  exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -106,7 +106,7 @@ structure Findings (w : World) : Prop where
   f2 : w.rivalOn = some 20170523
 
 theorem holding (w : World) (hf : Findings w) : Loses w := by
-  exact ⟨_, _, hf.f1, hf.f2, by decide⟩
+  exact Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 

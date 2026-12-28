@@ -17,7 +17,7 @@
    "Standing w"
   ],
   "no_standing": [
-   "¬ Standing w"
+   "w.form = some .nullity ∧ ¬ Standing w"
   ],
   "ground_barred": [
    "GroundBarred w"
@@ -87,8 +87,8 @@
   "ground_barred": "그 무효사유는 이 소에서 주장할 수 없다",
   "improper_form": "무효의 소가 아닌 방법으로 다툴 수 없다",
   "exists": "발행의 실체가 있어 부존재가 아니다",
-  "void": "무효다",
-  "valid": "무효가 아니다",
+  "void": "무효사유가 있다(본안)",
+  "valid": "무효사유가 없다(본안)",
   "infringed": "주주의 신주인수권을 침해했다",
   "not_infringed": "주주의 신주인수권을 침해하지 않았다",
   "liable": "분할 전 채무를 갚을 책임이 있다",
@@ -97,8 +97,8 @@
   "prescribed": "소멸시효가 완성되었다",
   "effective": "주권발행 전 주식 양도가 회사에 효력이 있다",
   "ineffective": "주권발행 전 주식 양도가 회사에 효력이 없다",
-  "holds": "주식 양수인이 주주다",
-  "not_holds": "주식 양수인이 주주가 아니다",
+  "holds": "회사에 대한 관계에서 주식 양수인이 주주다",
+  "not_holds": "회사에 대한 관계에서 주식 양수인이 주주가 아니다",
   "may_exercise": "회사에 대하여 주주권을 행사할 수 있다",
   "may_not_exercise": "회사에 대하여 주주권을 행사할 수 없다",
   "prior": "경합하는 양수인·압류채권자보다 앞선다",
@@ -109,6 +109,7 @@
  "evaluative": [
   "articlesBasis",
   "businessNeed",
+  "graveDefect",
   "otherBreach",
   "unfair",
   "gross",
@@ -128,9 +129,12 @@
   "PastPeriod",
   "IssuanceAct",
   "ReorgAct",
+  "ReorgSuit",
   "Timely",
   "Late",
   "Known",
+  "MayExercise",
+  "NoticeDue",
   "NotApproved",
   "Standing",
   "GroundLate",
@@ -153,13 +157,14 @@
   "RunsFrom",
   "NotPrescribed",
   "Prescribed",
+  "EraOk",
   "AfterSix",
   "Cured",
   "TransferOk",
   "HoldsShares",
-  "MayExercise",
   "Prior",
-  "Loses"
+  "Loses",
+  "Coherent"
  ],
  "doctrines": {
   "bond_analogy": {
@@ -287,6 +292,37 @@
    "text": "적법한 주주명부에 적힌 사람만 회사에 대하여 주주권을 행사할 수 있다. 명의개서 청구가 부당하게 거절·지연된 경우는 다르다",
    "sources": [
     "2015다248342"
+   ]
+  },
+  "issuance_substance": {
+   "text": "인수·납입·등기가 있으면 흠이 극히 중대하지 않은 한 발행의 실체가 있다",
+   "sources": [
+    "2003다9636",
+    "87다카2316"
+   ]
+  },
+  "no_assumption_void": {
+   "text": "받는 회사가 채무를 승계하지 않는다는 합의는 구 상법 제530조의9에 어긋나 채권자에게 효력이 없다",
+   "sources": [
+    "2008다96291_96307"
+   ]
+  },
+  "contract_before_split": {
+   "text": "분할 전에 체결된 계약에서 생긴 채무는 공급과 변제기가 분할 뒤여도 분할 전 채무다",
+   "sources": [
+    "2007다73321"
+   ]
+  },
+  "era_limit": {
+   "text": "1984. 9. 1. 전에 이미 주권이 발행되어 양수인이 아닌 사람에게 교부된 양도에는 6월 경과 단서를 적용하지 않는다",
+   "sources": [
+    "87다카2316"
+   ]
+  },
+  "order_at_time": {
+   "text": "확정일자의 대항력은 소급하지 않고, 둘 다 갖추지 못했으면 먼저 통지·승낙과 명의개서를 갖춘 양수인에게 앞선다고 주장할 수 없다",
+   "sources": [
+    "2009다88631"
    ]
   },
   "dated_certificate": {
