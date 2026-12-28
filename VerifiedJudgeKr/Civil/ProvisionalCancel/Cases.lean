@@ -2,6 +2,7 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2003Da18005
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2004Da53715
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2004Da54725
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2005Da14779
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2005Na4664
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2006Da24568
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2006KaHap44
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2007Ma340
@@ -9,6 +10,7 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2008Ma1608
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2008Ma950
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2008Ra271
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2009KaHap11
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2009KaHap5
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2010KaHap486
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2010Ma1987
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2010Ma818
@@ -27,10 +29,12 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2020KaDan50162
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2020Ma7039
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2020Ra10361
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C2022Ma5873
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C4288MinSang168
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C4294MinSang1430
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C4294MinSang648
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C62Da309
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C62Da575
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C63Da354
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C66Da2127
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C67Da267
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C71Da586
@@ -41,10 +45,14 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C80Da1334
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C82MaKa50
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C84DaKa2331
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C84DaKa935
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C85Ka367
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C86DaKa1547
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C87DaKa645
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C90DaKa25246
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C92Da33251
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C93KaGi120
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C93Ma1655
+import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C93Meu1259
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C94Da42211
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C96Da21188
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases.C97Da47637
