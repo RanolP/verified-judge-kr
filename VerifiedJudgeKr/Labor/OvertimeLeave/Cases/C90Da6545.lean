@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 휴일근로와 연장근로의 가산을 겹쳐 지급해야 한다
 [s11] 원문: "휴일 근로나 시간외 근로가 중복되는 경우에 있어서는 각각 소정의 가산임금이 지급되어야 하는 것은 소론과 같지만"
 
-**미증명** (no_facts): 제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 하루 8시간을 넘겼다는 값(f3)과 휴일의 종류(f1)도 원문 그대로가 아니라 추론이다. 적용 제외가 아니라면 겹쳐 가산해야 한다는 조건부로만 부분 증명한다.
+**미증명** (no_facts): 제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 상시 근로자 수도 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 하루 8시간을 넘겼다는 값(f3)과 휴일의 종류(f1)도 원문 그대로가 아니라 추론이다. 상시 5명 이상이고 적용 제외가 아니라면 겹쳐 가산해야 한다는 조건부로만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "그 판시와 같은 일수의 휴일 근로를 한 사실" -/
   f1 : w.dayKind = some .legalHoliday ∨ w.dayKind = some .agreedHoliday
@@ -36,15 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원심의 위와 같은 사실인정은 1987.7.까지의 기간에 있어서는 정당하나" -/
   f6 : w.workLast = some 19870731
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f4 : w.headcount = none
-  /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.substituteBasis = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NotExempt63 w → DoublePremium w := by
-  intro hn
-  refine ⟨⟨?_, hn, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩
-  · intro n h; rw [hf.f4] at h; cases h
+theorem partial_holding (w : World) (hf : Findings w) : Covered w → NotExempt63 w → DoublePremium w := by
+  intro hc hn
+  refine ⟨⟨hc, hn, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩
   · rcases hf.f1 with h | h <;> simp [h]
   · rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]
   · intro d h; rw [hf.f2] at h; cases h; decide
@@ -60,7 +57,7 @@ def model : World :=
     dayKind := some .legalHoliday }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

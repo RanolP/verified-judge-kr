@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s20] 원문: "경비원 소외 6은 1년간의 근로를 마친 다음 날인 2019. 9. 18. 근로기준법 제60조 제1항에 따라 15일의 연차휴가를 사용할 권리가 추가로 발생하였음에도"
 
-이 판결이 스스로 세운 법리로 증명함: first_two_years
+**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 원심이 이름을 든 경비원 여섯 명(s15~s17)은 상시 근로자 수를 인정한 것이 아니어서 쓰지 않았다. 출근율도 없어 그 근로자의 휴가권이 생겼다는 것(LeaveAccrued)은 원래 증명하지 않았다. 5명 이상이라면 최대 26일이라는 조건부로만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "근로기준법 제60조 제2항에 따라 11일의 연차휴가를 사용할 권리가 부여된다고" -/
   f1 : w.leaveLaw = some .act6974
@@ -36,14 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "근로기간이 약 1년 3개월인 경비원 소외 6" -/
   f4 : w.outlasted = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f5 : w.headcount = none
-  /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.earlierAccrual = none
 
-theorem holding (w : World) (hf : Findings w) : MaxFirstLeave w 26 := by
-  refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f6], Or.inr ⟨Or.inl hf.f4, _, hf.f3, Or.inl ⟨by decide, rfl⟩⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Covered w → MaxFirstLeave w 26 := by
+  exact fun hc => ⟨hc, hf.f1, hf.f2, by simp [hf.f6], Or.inr ⟨Or.inl hf.f4, _, hf.f3, Or.inl ⟨by decide, rfl⟩⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,7 +53,7 @@ def model : World :=
     outlasted := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -80,8 +79,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.earlierAccrual = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ LeaveAccrued w := by
-  exact not_accrued_of_ended w (Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩) (by simp [hf.f4])
+theorem holding (w : World) (hf : Findings w) : NoLeaveAccrued w := by
+  exact ⟨Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩, by simp [hf.f4]⟩
 
 #assert_no_extra_axioms holding
 
@@ -109,14 +108,12 @@ namespace I3
 **미증명** (no_facts): 소외 1의 근로 첫날과 마지막 날을 적은 구절이 없다. 날짜 없이 근로관계가 1년이 지난 뒤 이어지지 않았다고 인정한 구절도 없다. 1년 기간제라는 말은 계약의 기간이고 근로관계가 그때 끝났다는 인정이 아니어서 outlasted = some false로 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "근로기준법 제60조 제2항에 따른 11일" -/
   f1 : w.leaveLaw = some .act6974
   /-- [s17] 원문: "1년 기간제 근로자인 경비원 소외 1" -/
   f2 : w.yearNo = some 1
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.headcount = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.earlierAccrual = none
 
@@ -127,7 +124,7 @@ def model : World :=
     yearNo := some 1 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

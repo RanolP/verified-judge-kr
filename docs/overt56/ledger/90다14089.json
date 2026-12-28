@@ -113,11 +113,6 @@
      "note": "월까지만 적혀 첫날을 1일로 적었다."
     },
     {
-     "name": "f3",
-     "src": "whole",
-     "prop": "w.headcount = none"
-    },
-    {
      "name": "f4",
      "src": "whole",
      "prop": "w.substituteBasis = none"
@@ -134,10 +129,10 @@
     "agreed_holiday"
    ],
    "unproved_kind": "no_facts",
-   "unproved_reason": "제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 원고가 보일러공이라는 구절(s7)은 있으나 감시·단속적 근로가 아니라거나 인가가 없었다는 구절은 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 적용 제외가 아니라면 휴일근로 가산임금을 지급해야 한다는 조건부로만 부분 증명한다.",
+   "unproved_reason": "제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 원고가 보일러공이라는 구절(s7)은 있으나 감시·단속적 근로가 아니라거나 인가가 없었다는 구절은 없다. 상시 근로자 수도 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 상시 5명 이상이고 적용 제외가 아니라면 휴일근로 가산임금을 지급해야 한다는 조건부로만 부분 증명한다.",
    "partial": {
-    "goal": "NotExempt63 w → HolidayPremium w",
-    "proof": "intro hn\nrefine ⟨?_, hn, ⟨Or.inr (Or.inr (Or.inl hf.f1)), ?_⟩, ?_⟩\n· intro n h; rw [hf.f3] at h; cases h\n· simp [Substituted, hf.f1, hf.f4]\n· intro d h; rw [hf.f2] at h; cases h; decide"
+    "goal": "Covered w → NotExempt63 w → HolidayPremium w",
+    "proof": "intro hc hn\nrefine ⟨hc, hn, ⟨Or.inr (Or.inr (Or.inl hf.f1)), ?_⟩, ?_⟩\n· simp [Substituted, hf.f1, hf.f4]\n· intro d h; rw [hf.f2] at h; cases h; decide"
    }
   }
  ]

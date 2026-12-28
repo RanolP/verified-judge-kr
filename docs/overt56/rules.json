@@ -64,7 +64,7 @@
    "LeaveAccrued w"
   ],
   "no_leave": [
-   "¬ LeaveAccrued w"
+   "NoLeaveAccrued w"
   ],
   "max_leave": [
    "MaxFirstLeave w 11",
@@ -84,7 +84,7 @@
    "MustGrant w"
   ],
   "no_grant": [
-   "¬ MustGrant w"
+   "NoGrant w"
   ],
   "undetermined": []
  },
@@ -122,7 +122,6 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "headcount",
   "parallel",
   "condDays",
   "performance",
@@ -172,6 +171,8 @@
   "NewDoctrine",
   "NightPremium",
   "NoDouble",
+  "NoGrant",
+  "NoLeaveAccrued",
   "NoOvertime",
   "NotForWork",
   "NotExempt63",
@@ -203,6 +204,7 @@
   "baseDays",
   "daysAfter",
   "neededRate",
+  "not_accrued_of",
   "not_accrued_of_ended",
   "not_after_of_ended",
   "not_double_of",
@@ -210,6 +212,7 @@
   "none_of_exempt",
   "not_exempt_of",
   "not_holidayPremium_of_substituted",
+  "not_mustGrant_of",
   "not_mustGrant_of_no_request",
   "not_new_of_old",
   "not_ordinary_of",

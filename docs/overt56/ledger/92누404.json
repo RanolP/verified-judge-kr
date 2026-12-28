@@ -147,11 +147,6 @@
      "quote": "1990.4.13. 당시 참가인이 갖는 연차휴가일수는 17일인 사실"
     },
     {
-     "name": "f3",
-     "src": "whole",
-     "prop": "w.headcount = none"
-    },
-    {
      "name": "f4",
      "src": "s17",
      "prop": "w.timeChanged ≠ some true",
@@ -163,14 +158,18 @@
     "request_date",
     "time_not_changed"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "requested := some true\nleaveHeld := some true\ntimeChanged := some false",
-   "note": "약한 목표다. 법원의 결론은 그 기간에 출근하지 않은 것이 연차휴가권의 행사여서 무단결근이 아니라는 것이고(s17), 증명한 것은 청구한 시기에 휴가를 주어야 했다는 앞 단계뿐이다. 청구가 적법하다는 결론(s17)은 전제로 받지 않았다. 징계해고의 다른 사유(유죄판결)는 영역 밖이다.",
-   "goal": "MustGrant w",
-   "proof": "exact ⟨by simp [Covered, hf.f3], hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩",
+   "note": "법원의 결론은 그 기간에 출근하지 않은 것이 연차휴가권의 행사여서 무단결근이 아니라는 것이고(s17), 부분 증명은 청구한 시기에 휴가를 주어야 했다는 앞 단계만 말한다. MustGrant w는 약한 목표다. 청구가 적법하다는 결론(s17)은 전제로 받지 않았다. 징계해고의 다른 사유(유죄판결)는 영역 밖이다.",
    "same_case_doctrine": [
     "time_not_changed"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 5명 이상이라면 청구한 시기에 휴가를 주어야 했다는 조건부로만 부분 증명한다.",
+   "partial": {
+    "goal": "Covered w → MustGrant w",
+    "proof": "exact fun hc => ⟨hc, hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩"
+   }
   }
  ]
 }

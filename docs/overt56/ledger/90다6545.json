@@ -157,11 +157,6 @@
      "note": "원문은 월까지만 적었다. 마지막 날을 말일로 채웠다. 하루 1시간의 인정이 유지된 기간의 끝이다."
     },
     {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.headcount = none"
-    },
-    {
      "name": "f5",
      "src": "whole",
      "prop": "w.substituteBasis = none"
@@ -178,10 +173,10 @@
     "overlap_over8"
    ],
    "unproved_kind": "no_facts",
-   "unproved_reason": "제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 하루 8시간을 넘겼다는 값(f3)과 휴일의 종류(f1)도 원문 그대로가 아니라 추론이다. 적용 제외가 아니라면 겹쳐 가산해야 한다는 조건부로만 부분 증명한다.",
+   "unproved_reason": "제63조(당시 제49조)의 적용 제외가 아니라는 사실이 판결문에 없다. 상시 근로자 수도 없다. 규칙이 적용 제외를 보도록 고치면서 결론이 서지 않게 되어 내렸다. 하루 8시간을 넘겼다는 값(f3)과 휴일의 종류(f1)도 원문 그대로가 아니라 추론이다. 상시 5명 이상이고 적용 제외가 아니라면 겹쳐 가산해야 한다는 조건부로만 부분 증명한다.",
    "partial": {
-    "goal": "NotExempt63 w → DoublePremium w",
-    "proof": "intro hn\nrefine ⟨⟨?_, hn, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩\n· intro n h; rw [hf.f4] at h; cases h\n· rcases hf.f1 with h | h <;> simp [h]\n· rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]\n· intro d h; rw [hf.f2] at h; cases h; decide"
+    "goal": "Covered w → NotExempt63 w → DoublePremium w",
+    "proof": "intro hc hn\nrefine ⟨⟨hc, hn, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩\n· rcases hf.f1 with h | h <;> simp [h]\n· rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]\n· intro d h; rw [hf.f2] at h; cases h; decide"
    }
   },
   {

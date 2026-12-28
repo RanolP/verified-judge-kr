@@ -114,7 +114,7 @@ inductive Treatment
 /-- 한 쟁점(임금 항목 하나, 근로한 하루나 한 주, 한 근로자의 연차 한 해)의 세계. 쟁점과 관계없는 필드는 비워 둔다. -/
 structure World where
   -- 사업장
-  /-- 법원이 인정한 상시 사용 근로자 수. 판결문 전체에 표기가 없으면 `none`. -/
+  /-- 법원이 인정한 상시 사용 근로자 수. 모르면 `none`이고, 그때는 제11조의 적용 범위에 드는지 정하지 않는다. -/
   headcount : Option Nat
   /-- 규모와 관계없이 첫 시행일(2004. 7. 1., 2018. 7. 1.)이 적용되는 사업(공공기관·지방공사 등).
   금융·보험업은 2004. 7. 1.에만 해당하므로 `finance`에 적는다. -/
@@ -272,11 +272,12 @@ structure World where
 
 /-! ## 적용 범위: 제11조 -/
 
-/-- 상시 4명 이하 사업장이 아니다. 제11조와 시행령 별표 1에 따라 상시 4명 이하 사업장에는 제50조·제53조·제56조·제60조가
-적용되지 않는다(별표 본문은 보지 못했다). 판결문이 인원수를 적었으면 5명 이상이어야 한다.
+/-- 상시 5명 이상 사업장임이 드러났다. 제11조와 시행령 별표 1에 따라 상시 4명 이하 사업장에는 제50조·제53조·제56조·제60조가
+적용되지 않는다(별표 본문은 보지 못했다). 인원수를 모르면 서지 않는다. 그때 규정이 적용되지 않는다는 결론도 내지 않도록,
+부정 결론은 `NoLeaveAccrued`, `NoGrant`처럼 다른 배제 사유가 드러났음을 말하는 술어로만 증명한다.
 1989. 3. 29. 전에는 기준 인원이 더 많았으므로(상시 16명, 10명) 그 전의 근로에는 16명 이상일 때만 말한다. -/
 def Covered (w : World) : Prop :=
-  ∀ n, w.headcount = some n → 5 ≤ n ∧ (∀ d, w.workFirst = some d ∨ w.yearEnd = some d → 19890329 ≤ d ∨ 16 ≤ n)
+  ∃ n, w.headcount = some n ∧ 5 ≤ n ∧ (∀ d, w.workFirst = some d ∨ w.yearEnd = some d → 19890329 ≤ d ∨ 16 ≤ n)
 
 /-! ## 통상임금: 시행령 제6조 제1항 (1997. 3. 27. 전에는 제31조 제1항)
 
@@ -559,6 +560,10 @@ def EndedByYearEnd (w : World) : Prop :=
 def LeaveAccrued (w : World) : Prop :=
   Covered w ∧ RateMet w ∧ (RelationAfter w ∨ w.earlierAccrual = some true)
 
+/-- 1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았음이 드러났다: 1년의 근로를 마친 다음 날 근로관계가 없었고, 생기는 때를
+앞당겨 정하지도 않았다. 인원수나 출근율을 모른다는 이유로는 서지 않는다. -/
+def NoLeaveAccrued (w : World) : Prop := EndedByYearEnd w ∧ w.earlierAccrual ≠ some true
+
 /-- 1년 근로에 따른 휴가의 기본 일수(가산휴가 제외). 개근 여부는 `full`. 1989. 3. 29. 전의 일수는 원문을 보지 못해 `none`. -/
 def baseDays (l : LeaveLaw) (full : Bool) : Option Nat :=
   match l with
@@ -619,6 +624,12 @@ inductive Counted (w : World) : Treatment → Prop
 def MustGrant (w : World) : Prop :=
   Covered w ∧ w.leaveHeld = some true ∧ (w.requested = some true ∨ (w.demanded = some true ∧ w.precluded)) ∧
   ¬ (w.hindrance ∧ w.timeChanged = some true)
+
+/-- 청구한 시기에 휴가를 줄 의무가 없음이 드러났다: 남은 휴가가 없었거나, 시기를 특정해 청구하지 않았고 그 행사를 미리 막지도 않았거나,
+막대한 지장이 있어 사용자가 시기를 바꾸었다. 인원수를 모른다는 이유로는 서지 않는다. -/
+def NoGrant (w : World) : Prop :=
+  w.leaveHeld = some false ∨ (w.requested = some false ∧ (w.demanded = some false ∨ ¬ w.precluded)) ∨
+  (w.hindrance ∧ w.timeChanged = some true)
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -717,6 +728,21 @@ theorem not_accrued_of_ended (w : World) (h : EndedByYearEnd w) (hs : w.earlierA
   rintro ⟨_, _, h' | hs'⟩
   · exact not_after_of_ended w h h'
   · exact hs hs'
+
+/-- `NoLeaveAccrued`이면 `LeaveAccrued`가 아니다. -/
+theorem not_accrued_of (w : World) (h : NoLeaveAccrued w) : ¬ LeaveAccrued w := not_accrued_of_ended w h.1 h.2
+
+/-- `NoGrant`이면 `MustGrant`가 아니다. -/
+theorem not_mustGrant_of (w : World) (h : NoGrant w) : ¬ MustGrant w := by
+  rintro ⟨_, hl, hr, hn⟩
+  rcases h with h | ⟨h, hd⟩ | h
+  · simp [hl] at h
+  · rcases hr with hr | ⟨hr, hp⟩
+    · simp [hr] at h
+    · rcases hd with hd | hd
+      · simp [hr] at hd
+      · exact hd hp
+  · exact hn h
 
 /-- 시기를 특정해 청구하지 않았으면 그 시기에 휴가를 줄 의무가 없다. -/
 theorem not_mustGrant_of_no_request (w : World) (h : w.requested = some false) (hp : ¬ w.precluded) :
@@ -841,22 +867,22 @@ example : ¬ MonthlyHours { World.base with weeklyPaidHours := some 48 } 226 := 
 
 /-- 휴일 8시간은 겹쳐 가산하지 않고, 8시간을 넘으면 겹쳐 가산한다. -/
 example (w : World) (h : w.dayMin = some 480) : ¬ DoublePremium w := not_double_of_within8 w h (by decide)
-example : DoublePremium { World.base with industry := some .other, dayMin := some 481, dayKind := some .legalHoliday, workFirst := some 20180320 } :=
-  ⟨⟨by simp [Covered, World.base], ⟨rfl, Or.inl id, fun h => h.1, id⟩, ⟨Or.inl rfl, by simp [Substituted, World.base]⟩,
+example : DoublePremium { World.base with headcount := some 20, industry := some .other, dayMin := some 481, dayKind := some .legalHoliday, workFirst := some 20180320 } :=
+  ⟨⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, ⟨rfl, Or.inl id, fun h => h.1, id⟩, ⟨Or.inl rfl, by simp [Substituted, World.base]⟩,
     by intro d hd; cases hd; decide⟩, _, rfl, by decide⟩
 
 /-- 1주 52시간은 한도 안이고 1분이라도 넘으면 한도를 넘는다(2016년). -/
 example : WithinWeekLimit { World.base with workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3120 } :=
   ⟨by simp [World.base], _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩, .before _ rfl (Or.inl (by decide)),
     .before _ rfl (Or.inl (by decide)), Or.inl (by decide)⟩
-example : OverWeekLimit { World.base with industry := some .other, workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3121 } :=
-  ⟨by simp [Covered, World.base], ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
+example : OverWeekLimit { World.base with headcount := some 20, industry := some .other, workFirst := some 20160104, workLast := some 20160104, weekWorkdayMin := some 3121 } :=
+  ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _, ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
     .before _ rfl (Or.inl (by decide)), .before _ rfl (Or.inl (by decide)),
     Or.inr ⟨rfl, _, .after3 (Or.inl (by decide)), by decide⟩⟩
 
 /-- 특례업종이 아닌 300명 사업장은 2018. 7. 1.부터 휴일근로 8시간을 1주에 넣는다. 그 전날까지는 넣지 않는다. -/
 example : OverWeekLimit { World.base with industry := some .other, headcount := some 300, formerSpecial := some false, workFirst := some 20180701, workLast := some 20180701, weekWorkdayMin := some 3120, weekHolidayMin := some 480 } :=
-  ⟨by intro n h; cases h; exact ⟨by decide, fun _ _ => Or.inr (by decide)⟩, ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _,
+  ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, ⟨rfl, Or.inl id, fun h => h.1, id⟩, _, _, _, _,
     ⟨rfl, rfl, by decide, .h40all (by decide), .h40all (by decide)⟩,
     .after _ _ rfl rfl (Or.inr ⟨20180701, by decide, by decide⟩), .after _ _ rfl rfl (Or.inr ⟨20180701, by decide, by decide⟩),
     Or.inr ⟨rfl, _, .after3 (Or.inl (by decide)), by decide⟩⟩
@@ -869,8 +895,8 @@ example : startWeek7 { World.base with headcount := some 300, formerSpecial := s
 example : startWeek7 { World.base with headcount := some 300 } = none := by decide
 
 /-- 막대한 지장이 있어도 사용자가 시기를 바꾸지 않았으면 청구한 시기에 주어야 한다. -/
-example : MustGrant { World.base with leaveHeld := some true, requested := some true, timeChanged := some false, hindrance := True } :=
-  ⟨by simp [Covered, World.base], rfl, Or.inl rfl, by rintro ⟨_, h⟩; cases h⟩
+example : MustGrant { World.base with headcount := some 20, leaveHeld := some true, requested := some true, timeChanged := some false, hindrance := True } :=
+  ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, rfl, Or.inl rfl, by rintro ⟨_, h⟩; cases h⟩
 
 /-- 10명 사업장에서 2020년의 관공서 공휴일은 유급휴일이 아니고 2022. 1. 1.부터 유급휴일이다. -/
 example : startPublicHoliday { World.base with headcount := some 10 } = some 20220101 := by decide
@@ -882,11 +908,11 @@ example : overtimeRate 20060701 20090630 true = 25 := by decide
 example : overtimeRate 20060701 20090701 true = 50 := by decide
 
 /-- 1년을 마친 날 끝난 근로관계에는 15일이 생기지 않고 최대 11일, 하루 더 이어지면 26일이다. -/
-example : MaxFirstLeave { World.base with leaveLaw := some .act6974, yearNo := some 1, yearEnd := some 20180731, endDate := some 20180731 } 11 :=
-  ⟨by simp [Covered, World.base], rfl, rfl, by simp [World.base],
+example : MaxFirstLeave { World.base with leaveLaw := some .act6974, yearNo := some 1, yearEnd := some 20180731, endDate := some 20180731, headcount := some 20 } 11 :=
+  ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, rfl, rfl, by simp [World.base],
     Or.inl ⟨Or.inr ⟨by simp [World.base], _, rfl, rfl⟩, rfl⟩⟩
-example : MaxFirstLeave { World.base with leaveLaw := some .act6974, yearNo := some 1, yearEnd := some 20180731, endDate := some 20180801 } 26 :=
-  ⟨by simp [Covered, World.base], rfl, rfl, by simp [World.base],
+example : MaxFirstLeave { World.base with leaveLaw := some .act6974, yearNo := some 1, yearEnd := some 20180731, endDate := some 20180801, headcount := some 20 } 26 :=
+  ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, rfl, rfl, by simp [World.base],
     Or.inr ⟨Or.inr ⟨by simp [World.base], _, _, rfl, rfl, by decide⟩, _, rfl, Or.inl ⟨by decide, rfl⟩⟩⟩
 
 /-- 가산휴가: 만 1·2년 15일, 3년 16일, 21년부터 25일. -/
@@ -903,7 +929,7 @@ example : ¬ RateMet { World.base with leaveLaw := some .act6974, schedYear := s
 
 /-- 상시 4명 사업장에는 가산임금 규정이 적용되지 않는다. -/
 example (w : World) (h : w.headcount = some 4) : ¬ OvertimePremium w :=
-  fun p => absurd (p.1 4 h).1 (by decide)
+  fun ⟨⟨n, hn, h5, _⟩, _⟩ => by rw [h] at hn; cases hn; exact absurd h5 (by decide)
 
 /-- 그날의 근로로 채워지는 하루 조건은 고정성을 깨지 않고, 이틀 조건은 깬다. -/
 example : ¬ BreaksFixity { World.base with condDays := some 1, proRata := some false } := by
@@ -961,6 +987,16 @@ example : ¬ Exempt63 { World.base with dayMin := some 540 } ∧ ¬ NotExempt63 
 /-- 지적 4: 감시적 근로로 보이는데 승인 여부를 모르면 적용 제외가 아니라고 하지 않는다. -/
 example : ¬ NotExempt63 { World.base with industry := some .other, watchWork := True } := by
   simp [NotExempt63, World.base]
+
+/-- 지적 5(인원수): 인원수를 모르면 가산임금, 휴가권, 최대 일수, 시기 지정 어느 것도 서지 않는다. 고치기 전에는 5명 이상으로 보고 섰다. -/
+example (w : World) (h : w.headcount = none) :
+    ¬ OvertimePremium w ∧ ¬ NightPremium w ∧ ¬ LeaveAccrued w ∧ ¬ MaxFirstLeave w 26 ∧ ¬ MustGrant w := by
+  have c : ¬ Covered w := by rintro ⟨n, hn, _⟩; rw [h] at hn; cases hn
+  exact ⟨fun p => c p.1, fun p => c p.1, fun p => c p.1, fun p => c p.1, fun p => c p.1⟩
+
+/-- 지적 5: 인원수를 모른다는 것만으로는 휴가권이 없다거나 휴가를 줄 의무가 없다는 결론도 서지 않는다. -/
+example : ¬ NoLeaveAccrued World.base ∧ ¬ NoGrant World.base := by
+  simp [NoLeaveAccrued, EndedByYearEnd, NoGrant, World.base]
 
 end Tests
 

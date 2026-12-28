@@ -125,11 +125,6 @@
      "quote": "위 운전기사들이 피고인의 연차휴가 실시 금지에도 불구하고 연차휴가를 청구하면서 비록 시기지정권을 행사하지 아니하였다고 하더라도"
     },
     {
-     "name": "f2",
-     "src": "whole",
-     "prop": "w.headcount = none"
-    },
-    {
      "name": "f3",
      "src": "s10",
      "quote": "연차휴가를 청구하면서",
@@ -142,7 +137,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "model": "requested := some false\ndemanded := some true",
-   "unproved_reason": "근로자들에게 청구 당시 쓰지 않은 연차휴가가 남아 있었다(leaveHeld)거나 출근율을 채웠다는 인정 구절이 없다. 또 사용자의 실시 금지가 시기를 정하는 권리의 행사를 미리 막은 것이라는 평가(precluded, s10)는 다툰 점이어서 전제로 받지 않았다.",
+   "unproved_reason": "근로자들에게 청구 당시 쓰지 않은 연차휴가가 남아 있었다(leaveHeld)거나 출근율을 채웠다는 인정 구절이 없다. 또 사용자의 실시 금지가 시기를 정하는 권리의 행사를 미리 막은 것이라는 평가(precluded, s10)는 다툰 점이어서 전제로 받지 않았다. 상시 근로자 수도 판결문에 없다.",
    "note": "결론 값은 가장 가까운 must_grant로 적었다. 이 부분은 원심의 유죄 판단이 정당하다고 했고, 파기는 다른 공소사실의 공소시효 완성 때문이다. 공소시효와 대체근로자 채용은 영역 밖이라 쟁점으로 만들지 않았다.",
    "same_case_doctrine": [
     "request_date"
