@@ -492,13 +492,13 @@
     {
      "name": "f2",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는",
+     "quote": "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건",
      "prop": "w.applicant = some .priv"
     },
     {
      "name": "f3",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도",
+     "quote": "59.1%만을 소유하고 있는데도",
      "prop": "w.ownShare = some (591, 1000)"
     }
    ],
@@ -507,7 +507,7 @@
     "ownership_civil"
    ],
    "model": "law := some .land\napplicant := some .priv\nownShare := some (591, 1000)",
-   "note": "지정 처분이 성립한 날(홈페이지 게재일) 기준으로 소유 비율이 59.1%라 소유 요건을 갖추지 못했다. 59.1%를 591/1000으로 적었다. 신청인을 민간(priv)으로 옮긴 것은 법원이 제86조 제7항 각 호 외의 자에게만 묻는 소유 요건을 참가인에게 적용한 구절에 따른 것이다.",
+   "note": "지정 처분이 성립한 날(홈페이지 게재일) 기준으로 소유 비율이 59.1%라 소유 요건을 갖추지 못했다. 59.1%를 591/1000으로 적었다. 신청인을 민간(priv)으로 옮긴 것은 법원이 제86조 제7항 각 호 외의 자에게만 묻는 소유 요건을 참가인에게 적용한 구절에 따른 것이다. 비율의 기준시점(고시일이 아니라 처분이 성립한 날)은 다툰 점인데, 법원의 판단에 따른 값을 넣었을 뿐 증명하지 않았다.",
    "status": "proved",
    "goal": "DesignationDefect w",
    "proof": "exact ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩",
@@ -535,13 +535,13 @@
     {
      "name": "f2",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는",
+     "quote": "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건",
      "prop": "w.applicant = some .priv"
     },
     {
      "name": "f3",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도",
+     "quote": "59.1%만을 소유하고 있는데도",
      "prop": "w.ownShare = some (591, 1000)"
     }
    ],
@@ -556,8 +556,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 흠이 중대하고 명백한지가 다툰 점이다. `¬ desigSpecial`(s40)과 `desigClear`(s42·s44)는 그 결론 자체라 전제로 받지 않았고, 명백성을 사실에서 끌어내는 규칙이 없다. 소유 비율 미달만 증명했다.",
    "partial": {
-    "goal": "w.applicant = some .priv ∧ ShareShort w",
-    "proof": "exact ⟨hf.f2, 591, 1000, hf.f3, by decide⟩"
+    "goal": "¬ DesignationReqMet w",
+    "proof": "exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩"
    },
    "same_case_doctrine": [
     "ownership_civil",
@@ -584,13 +584,13 @@
     {
      "name": "f2",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는",
+     "quote": "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건",
      "prop": "w.applicant = some .priv"
     },
     {
      "name": "f3",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도",
+     "quote": "59.1%만을 소유하고 있는데도",
      "prop": "w.ownShare = some (591, 1000)"
     }
    ],
@@ -606,8 +606,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 규칙은 `DesignationVoid`에서 `PlanVoid`를 끌어내지만, 지정의 당연무효를 세우려면 이 사건에서 다툰 중대·명백 판단(s40·s44)을 전제로 받아야 한다. 소유 비율 미달만 증명했다.",
    "partial": {
-    "goal": "w.applicant = some .priv ∧ ShareShort w",
-    "proof": "exact ⟨hf.f2, 591, 1000, hf.f3, by decide⟩"
+    "goal": "¬ DesignationReqMet w",
+    "proof": "exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩"
    },
    "same_case_doctrine": [
     "ownership_civil",
@@ -628,14 +628,14 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s64",
-     "quote": "국토계획법상 허용되지 않는 내용",
+     "src": "s40",
+     "quote": "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건",
      "prop": "w.law = some .land"
     },
     {
      "name": "f2",
      "src": "s40",
-     "quote": "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는",
+     "quote": "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건",
      "prop": "w.applicant = some .priv"
     },
     {
@@ -653,7 +653,7 @@
    "note": "시행기간 중 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 실시계획의 인가: 위법하다. 다만 이 흠 자체는 명백하지 않다고 했다(s70). 신청인을 민간(priv)으로 옮긴 것은 법원이 제86조 제7항 각 호 외의 자에게만 묻는 소유 요건을 참가인에게 적용한 구절에 따른 것이다.",
    "status": "proved",
    "goal": "PlanUnlawful w",
-   "proof": "exact Or.inr ⟨hf.f1, hf.f2, hf.f3⟩",
+   "proof": "exact Or.inr (Or.inr ⟨hf.f1, Or.inl hf.f2, hf.f3⟩)",
    "same_case_doctrine": [
     "third_party_build"
    ]

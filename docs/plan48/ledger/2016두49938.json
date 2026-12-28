@@ -168,7 +168,7 @@
   {
    "id": "s31",
    "text": "이 사건에서 그와 같은 특별한 사정을 찾아볼 수 없다.",
-   "class": "judgment"
+   "class": "lower"
   },
   {
    "id": "s32",
@@ -276,9 +276,9 @@
    "doctrines_used": [],
    "status": "unproved",
    "model": "planApproved := some true\nplanOn := some 20121226\ndesignated := some true",
-   "note": "실시계획을 인가하는 행정청은 설치 기준에 맞는지만 보면 되고 공익성이나 이익형량을 다시 할 필요가 없다. 법원은 더 강하게 \"위법하지 않다\"고 했으나 그 결론에 맞는 목표가 없어 plan_not_void로 적었다.",
+   "note": "실시계획을 인가하는 행정청은 설치 기준에 맞는지만 보면 되고 공익성이나 이익형량을 다시 할 필요가 없다. \"위법하지 않다\"는 결론에는 허용 목표가 없다.",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "실시계획 인가 단계에서 심사할 범위(이익형량을 다시 하지 않는다)는 규칙에 없다. 시행자 지정의 흠이 없다는 판단 구절도 없다.",
+   "unproved_reason": "실시계획 인가 단계에서 심사할 범위(이익형량을 다시 하지 않는다)는 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

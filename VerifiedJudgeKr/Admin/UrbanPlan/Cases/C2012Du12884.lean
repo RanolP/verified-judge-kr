@@ -25,6 +25,21 @@ namespace I1
 **미증명** (no_facts): 동의자 수·소유자 총수나 동의 요건을 둘러싼 사정을 적은 구절이 없고 결론만 있다. 그 결론(중대·명백한 흠이 없다)을 전제로 받으면 순환이다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 도시계획시설사업 실시계획인가를 하였음" -/
+  f1 : w.planApproved = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    planApproved := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I1
 
 namespace I2
@@ -38,6 +53,21 @@ namespace I2
 **미증명** (rule_gap): 순환: 실시계획이 시설결정에 맞는지(`planFits`)가 다툰 점이고 s23·s24는 그 결론이다. 회원제로 운영한다는 사실(s20)을 옮길 어휘와, 일반인의 이용에 제공하는 체육시설이어야 한다는 규칙(s18·s19)이 없다.
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 도시계획시설사업 실시계획인가를 하였음" -/
+  f1 : w.planApproved = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    planApproved := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
 end I2
 
 namespace I3
@@ -50,6 +80,21 @@ namespace I3
 
 **미증명** (rule_gap): 순환: 흠이 명백한지가 다툰 점이고 `¬ planClear`(s28)는 그 결론이다. 법리가 제시된 적이 없다는 사정(s26)에서 명백성을 끌어내는 규칙이 없다. 시행자 지정과 시설결정이 당연무효가 아니라는 것도 따로 있어야 한다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 도시계획시설사업 실시계획인가를 하였음" -/
+  f1 : w.planApproved = some true
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    planApproved := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

@@ -178,19 +178,25 @@
      "prop": "w.law = some .old"
     },
     {
-     "name": "f2",
+     "name": "f3",
      "src": "s11",
      "quote": "1988.4.20. 인천직할시고시 제1302호로",
-     "prop": "w.planNoticedOn = some 19880420"
+     "prop": "w.reapprovedOn = some 19880420"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "1988.9.30.까지로 변경고시하였고",
+     "prop": "w.reapprovedEnd = some 19880930"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "law := some .old\nplanNoticedOn := some 19880420",
+   "model": "law := some .old\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930",
    "note": "시행기간이 지난 뒤의 변경인가도 요건을 갖추면 새 인가의 효력이 있고, 토지 명세 등의 고시를 생략한 흠은 취소사유일 뿐이다.",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 변경인가의 흠이 중대·명백한지가 다툰 점이라 ¬ planGrave·¬ planClear를 전제로 받지 않았다. 고시 사항을 빠뜨린 흠과 변경인가가 새 인가로서 갖는 효력도 규칙에 없다.",
+   "unproved_reason": "순환: 고시 사항을 빠뜨린 변경인가가 새 인가의 요건을 갖췄는지(reapprovalMeets), 그 흠이 중대·명백한지가 다툰 점이라 전제로 받지 않았다.",
    "same_case_doctrine": []
   },
   {
@@ -215,12 +221,30 @@
      "src": "s11",
      "quote": "수용재결신청은 1988.5.6.에 하였다",
      "prop": "w.appliedOn = some 19880506"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "1988.4.20. 인천직할시고시 제1302호로",
+     "prop": "w.reapprovedOn = some 19880420"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "1988.9.30.까지로 변경고시하였고",
+     "prop": "w.reapprovedEnd = some 19880930"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "1986.6.부터 1987.12.20.까지로 한 도시계획사업실시계획인가 고시",
+     "prop": "w.periodEnd = some 19871220"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "law := some .old\nappliedOn := some 19880506",
+   "model": "law := some .old\nappliedOn := some 19880506\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930\nperiodEnd := some 19871220",
    "note": "당연무효가 아닌 변경인가를 쟁송기간 안에 다투지 않았으므로 수용재결 단계에서 그 흠을 들어 재결의 취소를 구할 수 없다.",
    "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 기간이 끝난 뒤의 변경인가(1988. 4. 20.)가 새 인가로서 효력이 있는지가 원심과 갈린 점이라 reapprovalMeets를 전제로 받지 않았다. 불가쟁력이 생긴 인가의 흠은 재결 단계에서 다툴 수 없다는 법리도 규칙에 없다.",

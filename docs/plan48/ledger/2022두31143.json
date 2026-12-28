@@ -224,8 +224,8 @@
    "old_note": "우사를 지으려고 경사지를 수평으로 만든 성토·절토는 경미한 행위로 면제되지 않고 형질변경허가를 받아야 한다. 4m를 400cm로 옮겼다. 건축신고 수리처분의 적법 여부(건축법)는 범위 밖이다.",
    "court_conclusion": "permit_needed",
    "conclusion": {
-    "src": "s20",
-    "quote": "원심의 판단에 상고이유 주장과 같이 국토계획법상 개발행위허가의 대상에 관한 법리를 오해한 잘못이 없다"
+    "src": "s19",
+    "quote": "국토계획법상 토지형질변경허가를 받아야 한다고 판단하였다"
    },
    "findings": [
     {
@@ -251,20 +251,30 @@
      "src": "s19",
      "quote": "4m 깊이의 절토",
      "prop": "w.cutCm = some 400"
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "그 토지를 수평으로 조성하는 과정에서 최대 1,211mm 높이의 성토 및 4m 깊이의 절토",
+     "prop": "w.extraGrading = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "lot_excavation"
+   ],
    "status": "unproved",
-   "model": "law := some .land\nact := some .landform\nshapeChanged := some true\ncutCm := some 400",
-   "note": "우사를 지으려고 경사지를 수평으로 만든 성토·절토는 경미한 행위로 면제되지 않고 형질변경허가를 받아야 한다. 4m를 400cm로 옮겼다. 건축신고 수리처분의 적법 여부(건축법)는 범위 밖이다.",
+   "model": "law := some .land\nact := some .landform\nshapeChanged := some true\ncutCm := some 400\nextraGrading := some true",
+   "note": "우사를 지으려고 경사지를 수평으로 만든 성토·절토는 경미한 행위로 면제되지 않고 형질변경허가를 받아야 한다. 4m를 400cm로 옮겼다. 건축신고 수리처분의 적법 여부(건축법)는 범위 밖이다. 대법원은 s20에서 원심의 이 판단을 수긍했다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "원상회복이 어려운 상태라고 본 구절이 없다(hardToRestore). s17은 \"외형이 실질적으로 변경\"된다고만 한다. 다툰 점인 기존 대지 굴착 면제에 들지 않는다는 판단은 순환이라 받지 않았다. 50센티미터 이내의 절토·성토가 아니라는 것만 사실에서 증명된다.",
    "partial": {
-    "goal": "¬ MinorCut w",
-    "proof": "rintro ⟨_, _, ⟨h, h1, h2⟩, _⟩\nrw [hf.f4] at h1\ncases h1\nexact absurd h2 (by decide)"
+    "goal": "¬ LotExempt w ∧ ¬ MinorCut w",
+    "proof": "refine ⟨fun h => absurd (hf.f5.symm.trans h.2.2) (by decide), ?_⟩\nrintro ⟨_, _, ⟨h, h1, h2⟩, _⟩\nrw [hf.f4] at h1\ncases h1\nexact absurd h2 (by decide)"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "lot_excavation"
+   ]
   }
  ]
 }

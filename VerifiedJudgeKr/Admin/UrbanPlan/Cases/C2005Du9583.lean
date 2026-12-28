@@ -32,14 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이를 각 고시한 것" -/
   f2 : w.planNoticed = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "별도의 인가절차가 필요 없음은 명백하다" -/
-  a1 : w.approvalExempt = some true
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Implementer w ∧ PlanInPlace w := by
-  exact ⟨Or.inl hf.f1, Or.inr ha.a1, hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) : Implementer w ∧ w.planNoticed = some true := by
+  exact ⟨Or.inl hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,11 +42,10 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Imp
 def model : World :=
   { World.base with
     selfExecuting := some true
-    planNoticed := some true
-    approvalExempt := some true }
+    planNoticed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

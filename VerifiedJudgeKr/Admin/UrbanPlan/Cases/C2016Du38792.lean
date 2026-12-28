@@ -21,28 +21,28 @@ namespace I1
 
 법원의 결론: 시행자 지정의 소유·동의 요건을 갖췄다
 [s58] 원문: "도시·군계획시설사업 시행자로 지정하기 위하여 같은 조 제2항이 정한 별도의 소유 및 동의 요건을 갖출 필요가 없다"
+
+**미증명** (rule_gap): 순환: 참가인 등이 무상귀속 공공시설을 설치하는 자(시행령 제96조 제4항 제3호)인지가 다툰 점이고, 이를 applicant로 받으면 바로 결론이 된다. 설치 시설이 도로라는 사실에서 공공시설, 무상귀속(제65조·제99조), 제3호로 이어지는 규칙과 필드가 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s58] 원문: "국토계획법 시행령 제96조 제4항 제3호" -/
-  f1 : w.law = some .land
-  /-- [s58] 원문: "참가인 등이 도시·군계획시설사업의 시행자로서 설치하여 준공검사를 마치면 도로관리청에 무상으로 귀속된다" -/
-  f2 : w.applicant = some .freeReversion
-
-theorem holding (w : World) (hf : Findings w) : DesignationReqMet w := by
-  exact ⟨hf.f1, Or.inl ⟨.freeReversion, hf.f2, by decide⟩⟩
-
-#assert_no_extra_axioms holding
+  /-- [s56] 원문: "사업의 공동사업시행자로 지정함과 동시에" -/
+  f1 : w.designated = some true
+  /-- [s56] 원문: "그 실시계획을 인가하여" -/
+  f2 : w.planApproved = some true
+  /-- [s56] 원문: "이를 고시하였음" -/
+  f3 : w.planNoticed = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    law := some .land
-    applicant := some .freeReversion }
+    designated := some true
+    planApproved := some true
+    planNoticed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

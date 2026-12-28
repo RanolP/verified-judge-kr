@@ -67,6 +67,18 @@ inductive Act
   | stack
   deriving Repr, DecidableEq
 
+/-- 옛 도시계획법에서 확정판결에 따른 분할을 규율한 시기(사실: 판결문이 적은 적용 시행령 또는 신청일). -/
+inductive SplitRegime
+  /-- 1992. 7. 1. 개정 전 시행령 제5조 제3항 단서가 적용된다. -/
+  | before199207
+  /-- 그 단서가 없어진 뒤 1995. 4. 26. 개정 지적법시행규칙 시행 전. -/
+  | gap
+  /-- 1995. 4. 26.부터 2000. 6. 30.까지. -/
+  | from199504
+  /-- 2000. 7. 1. 전부개정 뒤. -/
+  | from200007
+  deriving Repr, DecidableEq
+
 /-- 용도지역. -/
 inductive Zone
   | residential | commercial | industrial | green
@@ -80,18 +92,23 @@ structure World where
   -- 도시계획시설결정과 실효
   /-- 도시계획시설결정의 (최초) 고시일. -/
   decidedOn : Option Date
-  /-- 판단 기준일: 실효 여부가 문제 되는 날(처분일 등). -/
+  /-- 판단 기준일: 실효 여부가 문제 되는 날(처분일, 수용이면 재결신청일 등). -/
   asOf : Option Date
+  /-- 옛 국토이용관리법에 따라 설치되거나 입지가 고시된 시설인지(부칙 제15조 제2항·제16조 제2항).
+  `some false`는 도시계획법이나 국토계획법에 따라 결정된 시설이라는 것이다. -/
+  underOldNulp : Option Bool
   /-- 실효일이 오기 전에 그 시설의 설치에 관한 사업이 시행됐는지(실시계획 인가 또는 그에 상당하는 절차 포함,
   제47조 제1항 괄호). `some false`는 법원이 시행되지 않았다고 인정한 것이다. -/
   startedInTime : Option Bool
-  /-- 고시일(기산일)부터 10년이 지나도록 사업이 시행되지 않았다고 법원이 인정했는지. -/
+  /-- 고시일(기산일)부터 10년이 지났고 청구일까지 사업 시행이나 실시계획 인가가 없었다고 법원이 인정했는지. -/
   tenYearsIdle : Option Bool
   -- 매수청구
   /-- 그 토지의 지목이 대(垈)인지. -/
   isDae : Option Bool
   /-- 청구인이 그 토지의 소유자인지. -/
   ownsLand : Option Bool
+  /-- 매수청구일 현재 그 시설결정이 효력이 있어 그 토지가 시설 부지인지. -/
+  facilityInForce : Option Bool
   /-- 매수청구일. -/
   requestedOn : Option Date
   /-- 청구 상대방이 특별시장·광역시장·시장·군수 등(그 권한을 위임받은 자 포함)인지. -/
@@ -99,6 +116,8 @@ structure World where
   /-- 시행자가 정해졌거나 설치·관리 의무자가 구체적으로 확정된 다른 사람이 있는지(제47조 제1항 단서).
   [법리] 의무자가 잠재적으로 있는 것만으로는 부족하고 구체적으로 확정돼야 한다(2006두4738). -/
   otherDutyFixed : Option Bool
+  /-- 그 확정된 시행자·의무자(설치의무자와 관리의무자가 다르면 설치의무자)에게 청구했는지. -/
+  toDutyHolder : Option Bool
   /-- 매수하지 않기로 결정했다고 법원이 인정했는지(제47조 제7항 제1호). -/
   purchaseRefused : Option Bool
   /-- 매수 결정을 알리고 2년이 지나도록 매수하지 않았는지. -/
@@ -138,7 +157,7 @@ structure World where
   target : Option Target
   /-- 실시계획에서 정한 사업시행기간의 끝 날(그 기간이 끝나기 전에 변경인가로 늘어났으면 늘어난 날). -/
   periodEnd : Option Date
-  /-- (협의취득하지 못한) 그 토지에 관하여 수용재결을 신청한 날. -/
+  /-- (협의취득하지 못한) 그 토지에 관하여 수용재결을 처음 신청한 날. -/
   appliedOn : Option Date
   /-- 그 토지에 관하여 시행기간 안에 재결신청을 했다/하지 않았다고 법원이 날짜 없이 인정했는지. -/
   appliedInPeriod : Option Bool
@@ -150,16 +169,14 @@ structure World where
   noApplication : Option Bool
   /-- 실시계획 고시일부터 5년이 지나기 전에 필요한 토지 면적의 3분의 2 이상을 소유하거나 권원을 확보했는지. -/
   securedTwoThirds : Option Bool
-  /-- 필요한 토지·건축물 등을 모두 소유하거나 권원을 확보했는지(제88조 제8항). -/
+  /-- 실시계획이 실효할 날 전에, 재결신청 없이 필요한 토지·건축물 등을 모두 확보했는지(제88조 제8항). -/
   securedAll : Option Bool
   -- 개발행위
   act : Option Act
   /-- 행위 토지가 도시계획구역 안인지(옛 도시계획법의 요건). -/
   inPlanArea : Option Bool
   zone : Option Zone
-  /-- 행위한 날. -/
-  actOn : Option Date
-  /-- 절토·성토·정지·포장 등으로 토지의 형상을 사실상 변경했는지. -/
+  /-- 절토·성토·정지·포장 등으로 토지의 형상을 사실상 변경했는지(공유수면 매립 포함). -/
   shapeChanged : Option Bool
   /-- 포장했는지. -/
   paved : Option Bool
@@ -191,6 +208,13 @@ structure World where
   belowMinLot : Option Bool
   /-- (분할) 법원의 확정판결에 따른 분할인지(조정조서는 넣지 않는다). -/
   byJudgment : Option Bool
+  /-- (옛 법의 분할) 확정판결 분할을 규율한 시기. -/
+  splitRegime : Option SplitRegime
+  /-- (분할) 너비 5미터 이하로 나누는지(시행령 제51조 제1항 제5호 다목). -/
+  narrowSplit : Option Bool
+  /-- 아래 `PermitExempt`가 따로 적지 않은 예외에 드는지: 제56조 제3항(임도·사방·산지관리법), 제4항 제2호(시설 부지의
+  신고 대상 개축 등), 시행령 제53조의 나머지 경미한 행위(조례 포함), 옛 법의 경미한 행위. -/
+  otherExempt : Option Bool
   /-- (적치) 물건을 1개월 이상 쌓아 놓는지. -/
   stackedMonth : Option Bool
   /-- (적치) 사용승인을 받은 건축물의 울타리 안(적법하게 조성된 대지)인지. -/
@@ -202,6 +226,16 @@ structure World where
   desigSpecial : Prop
   /-- [평가] 지정 처분 당시 관련 법령의 해석에 다툼의 여지가 없고 흠결이 객관적으로 드러난다. -/
   desigClear : Prop
+  /-- [평가] 소유·동의 요건 말고 다른 사유로 시행자 지정이 당연무효다(2020다280890: 시설이 유원지에 맞지 않음). -/
+  desigVoidOther : Prop
+  /-- [평가] 기준 부적합과 제3자 설치 말고 다른 위법 사유(권한, 절차, 형량 등)가 실시계획 인가에 있다. -/
+  planOtherDefect : Prop
+  /-- [평가] 시설결정의 흠이 당연무효가 아니어도 인가에 승계되는 특별한 사정이 있다. -/
+  carryException : Prop
+  /-- [해석 미정] 실효의 20년을 셀 때 고시일 당일을 넣는다(2000. 7. 2. 이후 고시분. 하루 차이). -/
+  countFirstDay : Prop
+  /-- [해석 미정] 부칙(2019. 8. 20.) 제2조의 "이 법 시행일"이 2019. 8. 20.이다(아니면 2020. 1. 1.). -/
+  transFrom2019 : Prop
   /-- [평가] 실시계획이 도시계획시설의 결정·구조·설치 기준과 도시계획시설결정에 맞다(제88조 제3항). -/
   planFits : Prop
   /-- [평가] 실시계획 인가의 흠이 법규의 중요한 부분을 위반한 중대한 것이다. -/
@@ -216,11 +250,13 @@ structure World where
   needed : Prop
   /-- [평가] 시행기간이 끝난 뒤의 변경인가가 새 인가로서의 요건을 갖췄다(취소사유가 있어도 당연무효가 아니면 된다). -/
   reapprovalMeets : Prop
-  /-- [평가] 옛 도시계획법 제4조·제46조와 그 시행령의 적치 기준에 든다(원문 미확인이라 규칙으로 풀지 않았다). -/
-  oldStackCovered : Prop
+  /-- [평가] 옛 도시계획법 제4조·제46조와 그 시행령이 정한 건축·공작물·토석채취·적치에 든다
+  (원문 미확인이라 규칙으로 풀지 않았다). -/
+  oldActCovered : Prop
   /-- [평가][법리] 형상의 변경으로 원상회복이 어려운 상태에 있다(93도403, 94도3209). -/
   hardToRestore : Prop
-  /-- [평가] 경작을 위한 형질변경의 범위 안에 있다(제56조 제1항 제2호 괄호, 시행령 제51조 제2항). -/
+  /-- [평가] 경작을 위한 형질변경의 범위 안에 있다(제56조 제1항 제2호 괄호, 2012. 4. 10.부터는 시행령 제51조 제2항
+  각 호에 해당하지 않는다는 것까지). 제2항은 여러 번 개정됐고 옛 문언을 보지 못해 사실로 풀지 않았다. -/
   farmingProper : Prop
 
 /-! ## 기간 계산: `YYYYMMDD`에 햇수를 더한다
@@ -242,28 +278,45 @@ def YearsPassed (d : Date) (n : Nat) (t : Date) : Prop := addYears d n < t
 def LapseDue (d t : Date) : Prop :=
   (d ≤ 20000701 ∧ 20200701 ≤ t) ∨ (20000701 < d ∧ YearsPassed d 20 t)
 
+/-- 이 시설결정의 실효일이 `t`이거나 그 전이다. 옛 국토이용관리법상 시설은 2003. 1. 1.부터 센다(부칙 제16조 제2항).
+2000. 7. 2. 이후 고시분의 초일 산입 여부가 정해지지 않은 하루는 `countFirstDay`에 달려 있다. -/
+def FacilityDue (w : World) (d t : Date) : Prop :=
+  (w.underOldNulp = some false ∧
+    (LapseDue d t ∨ (20000701 < d ∧ w.countFirstDay ∧ addYears d 20 = t))) ∨
+  (w.underOldNulp = some true ∧ (YearsPassed 20030101 20 t ∨ (w.countFirstDay ∧ addYears 20030101 20 = t)))
+
 /-- 제48조 제1항에 따라 `asOf` 현재 시설결정이 효력을 잃었다. -/
 def LapsedIdle (w : World) : Prop :=
-  ∃ d t, w.decidedOn = some d ∧ w.asOf = some t ∧ LapseDue d t ∧ w.startedInTime = some false
+  ∃ d t, w.decidedOn = some d ∧ w.asOf = some t ∧ FacilityDue w d t ∧ w.startedInTime = some false
 
-/-- 장기미집행 시설의 실시계획이 `t` 현재 효력을 잃었다: 제88조 제7항·제8항(2020. 1. 1. 시행, 법률 제16492호).
-* 시설결정 고시일부터 10년 뒤에 인가(작성)받은 실시계획만 해당한다. 다른 법률로 의제된 것은 제외한다.
-* 고시일부터 5년 안에 재결신청이 없으면 5년이 지난 다음 날 실효한다. 그 전에 토지 3분의 2 이상을 확보했으면 7년이다.
-* 부칙 제2조: 시행 당시 이미 인가받은 실시계획은 고시일 대신 시행일(2020. 1. 1.로 본다)부터 센다.
-* 모든 토지 등을 확보했으면 실효하지 않는다(제8항). -/
-def PlanLapsedAt (w : World) (t : Date) : Prop :=
-  ∃ d p n, w.decidedOn = some d ∧ w.planOn = some p ∧ w.planNoticedOn = some n ∧
-    addYears d 10 ≤ p ∧ w.planDeemed = some false ∧ w.noApplication = some true ∧
-    w.securedAll = some false ∧
-    (let base := if n < 20200101 then 20200101 else n
-     (w.securedTwoThirds = some false ∧ YearsPassed base 5 t) ∨ YearsPassed base 7 t)
+/-- 제88조 제7항의 기간을 세기 시작하는 날. 시행 당시 이미 작성·인가된 실시계획은 고시일 대신 "이 법 시행일"이다
+(법률 제16492호 부칙 제2조). 그날이 2019. 8. 20.인지 2020. 1. 1.인지는 `transFrom2019`로 남겼다. -/
+def PlanBase (w : World) (p n b : Date) : Prop :=
+  (w.transFrom2019 ∧ b = if p < 20190820 then 20190820 else n) ∨
+  (¬ w.transFrom2019 ∧ b = if p < 20200101 then 20200101 else n)
+
+/-- 장기미집행 시설의 실시계획이 `e`를 끝으로 다음 날 효력을 잃는다: 제88조 제7항·제8항(2020. 1. 1. 시행).
+* 시설결정 고시일부터 10년 이후에 인가(작성)받은 실시계획만 해당한다. 다른 법률로 의제된 것은 제외한다.
+* 5년 안에 재결신청이 없으면 실효한다. 5년이 지나기 전에 토지 3분의 2 이상을 확보했으면 7년이다.
+  기간이 지난 뒤의 늦은 신청은 실효를 막지 못한다.
+* 실효 전에 모든 토지 등을 확보했으면 효력을 유지한다(제8항). -/
+def PlanLastDay (w : World) (e : Date) : Prop :=
+  ∃ d p n b, w.decidedOn = some d ∧ w.planOn = some p ∧ w.planNoticedOn = some n ∧
+    addYears d 10 ≤ p ∧ w.planDeemed = some false ∧ w.securedAll = some false ∧ PlanBase w p n b ∧
+    e = addYears b (if w.securedTwoThirds = some false then 5 else 7) ∧
+    (w.noApplication = some true ∨ ∃ a, w.appliedOn = some a ∧ e < a)
+
+/-- `t` 현재 실시계획이 제88조 제7항에 따라 효력을 잃었다. -/
+def PlanLapsedAt (w : World) (t : Date) : Prop := ∃ e, PlanLastDay w e ∧ e < t
 
 /-- 실시계획이 폐지되거나 실효해 시설결정이 효력을 잃었다: 제88조 제9항(2020. 1. 1. 시행).
-20년이 되는 날의 다음 날 전에 폐지·실효하고 다른 사업이 없으면 그 다음 날, 뒤에 폐지·실효하면 그날 효력을 잃는다.
-어느 쪽이든 `asOf`가 실효일 이후이고 폐지·실효가 `asOf` 이전이면 효력을 잃은 상태다. -/
+* 제1호: 20년이 되는 날의 다음 날 전에 폐지·실효하고 다른 사업이 없으면 그 다음 날 효력을 잃는다.
+* 제2호: 그 다음 날 이후에 폐지·실효하면 그날 효력을 잃는다(다른 사업이 있는지는 묻지 않는다).
+`x`는 폐지일 또는 실효일(마지막 날의 다음 수)이다. 2020년 전의 폐지에도 제1호가 미친다고 보았다. -/
 def LapsedByPlan (w : World) : Prop :=
-  ∃ d t, w.decidedOn = some d ∧ w.asOf = some t ∧ LapseDue d t ∧ w.otherProject = some false ∧
-    ((∃ a, w.planAbolishedOn = some a ∧ 20200101 ≤ a ∧ a ≤ t) ∨ PlanLapsedAt w t)
+  ∃ d t x, w.decidedOn = some d ∧ w.asOf = some t ∧ x ≤ t ∧
+    (w.planAbolishedOn = some x ∨ ∃ e, PlanLastDay w e ∧ x = e + 1) ∧
+    (FacilityDue w d x ∨ (w.otherProject = some false ∧ FacilityDue w d t))
 
 /-- `asOf` 현재 도시계획시설결정이 효력을 잃었다. -/
 def Lapsed (w : World) : Prop := LapsedIdle w ∨ LapsedByPlan w
@@ -275,16 +328,18 @@ def Lapsed (w : World) : Prop := LapsedIdle w ∨ LapsedByPlan w
 제2항(국토이용관리법상 시설)에서만 함께 정한다. -/
 def TenYearsIdle (w : World) : Prop :=
   w.tenYearsIdle = some true ∨
-  (∃ d r, w.decidedOn = some d ∧ w.requestedOn = some r ∧ YearsPassed d 10 r ∧ w.startedInTime = some false)
+  (∃ d r, w.decidedOn = some d ∧ w.requestedOn = some r ∧ w.startedInTime = some false ∧
+    ((w.underOldNulp = some false ∧ YearsPassed d 10 r) ∨
+     (w.underOldNulp = some true ∧ YearsPassed 20030101 10 r)))
 
 /-- 청구 상대방이 맞다. 본문은 시장·군수 등이고, 단서의 의무자가 확정돼 있으면 그 사람이다. -/
 def RightAddressee (w : World) : Prop :=
   (w.toMayor = some true ∧ w.otherDutyFixed = some false) ∨
-  (w.toMayor = some false ∧ w.otherDutyFixed = some true)
+  (w.toDutyHolder = some true ∧ w.otherDutyFixed = some true)
 
-/-- 그 토지의 매수를 청구할 수 있다. -/
+/-- 그 토지의 매수를 청구할 수 있다. 시설결정이 이미 실효했으면 시설 부지가 아니어서 청구할 수 없다. -/
 def MayRequestPurchase (w : World) : Prop :=
-  TenYearsIdle w ∧ w.isDae = some true ∧ w.ownsLand = some true ∧ RightAddressee w
+  w.facilityInForce = some true ∧ TenYearsIdle w ∧ w.isDae = some true ∧ w.ownsLand = some true ∧ RightAddressee w
 
 /-- 매수 거부·지연으로 허가를 받아 건축물 등을 설치할 수 있는 상태다(제47조 제7항 각 호).
 설치할 수 있는 건축물의 종류(시행령 제41조 제5항)는 보지 않는다. -/
@@ -315,9 +370,10 @@ def DesignationDefect (w : World) : Prop :=
   w.law = some .land ∧ w.applicant = some .priv ∧ (ShareShort w ∨ ConsentShort w)
 
 /-- 시행자 지정 처분이 당연무효다.
-[법리] 소유·동의 요건의 흠결은 특별한 사정이 없으면 중대하다(2016두35120). 명백성은 `desigClear`로 받는다. -/
+[법리] 소유·동의 요건의 흠결은 특별한 사정이 없으면 중대하다(2016두35120). 명백성은 `desigClear`로 받는다.
+그 밖의 무효 사유는 `desigVoidOther`다. -/
 def DesignationVoid (w : World) : Prop :=
-  DesignationDefect w ∧ ¬ w.desigSpecial ∧ w.desigClear
+  (DesignationDefect w ∧ ¬ w.desigSpecial ∧ w.desigClear) ∨ w.desigVoidOther
 
 /-- 그 사람이 사업시행자다: 행정청이 스스로 시행하거나(제86조 제1항~제4항) 지정을 받았다(제5항).
 [법리] 지정이 당연무효면 시행자가 아니다(2020다280890). 사업 부지의 소유권을 넘겨받은 것만으로는 시행자 지위가 넘어오지 않는다(2024두49933). -/
@@ -331,19 +387,22 @@ def Designated (w : World) : Prop := w.selfExecuting = some true ∨ w.designate
 
 /-- 실시계획 인가에 위법이 있다.
 * 시설의 결정·구조·설치 기준에 맞지 않는다(제88조 제3항).
-* [법리] 시행기간 중 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 내용이 들어 있다(2016두35120). -/
+* [법리] 시행기간 중 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 내용이 들어 있다(2016두35120. 사인인 시행자).
+* 그 밖의 위법 사유는 `planOtherDefect`다. -/
 def PlanUnlawful (w : World) : Prop :=
-  ¬ w.planFits ∨ (w.law = some .land ∧ w.applicant = some .priv ∧ w.thirdPartyBuild = some true)
+  ¬ w.planFits ∨ w.planOtherDefect ∨
+  (w.law = some .land ∧ (w.applicant = some .priv ∨ w.applicant = some .freeReversion ∨ w.applicant = some .donation) ∧
+    w.thirdPartyBuild = some true)
 
 /-- 실시계획 인가가 당연무효다.
 [법리] 시행자 지정 또는 시설결정이 당연무효면 그것을 전제로 한 인가도 무효다(2016두35120, 2016두49938).
 그 밖에는 인가 자체의 흠이 중대하고 명백해야 한다(2012두12884). -/
 def PlanVoid (w : World) : Prop :=
-  DesignationVoid w ∨ w.decisionVoid ∨ (PlanUnlawful w ∧ w.planGrave ∧ w.planClear)
+  DesignationVoid w ∨ w.decisionVoid ∨ (w.planGrave ∧ w.planClear)
 
 /-- 시설결정의 흠을 실시계획 인가의 위법 사유로 주장할 수 있다.
-[법리] 두 처분은 독립된 처분이라 시설결정이 당연무효가 아니면 흠이 승계되지 않는다(2016두49938, 2025두33478). -/
-def DefectCarries (w : World) : Prop := w.decisionUnlawful ∧ w.decisionVoid
+[법리] 두 처분은 독립된 처분이라 시설결정이 당연무효가 아니면 원칙적으로 흠이 승계되지 않는다(2016두49938, 2025두33478). -/
+def DefectCarries (w : World) : Prop := w.decisionUnlawful ∧ (w.decisionVoid ∨ w.carryException)
 
 /-! ## 수용: 국토계획법 제95조·제96조, 옛 도시계획법 제29조·제30조 -/
 
@@ -371,11 +430,11 @@ def AppliedLate (w : World) : Prop := PlanExpired w ∧ ¬ Renewed w
 def AppliedInTime (w : World) : Prop :=
   (∃ e a, w.periodEnd = some e ∧ w.appliedOn = some a ∧ a ≤ e) ∨ w.appliedInPeriod = some true ∨ Renewed w
 
-/-- 수용할 수 없는 사유가 있다. -/
+/-- 수용할 수 없는 사유가 있다. `asOf`는 재결신청일이다. 시설결정이 실효했거나 실시계획이 폐지·실효했으면 수용할 수 없다. -/
 def TakingBarred (w : World) : Prop :=
   PlanVoid w ∨ AppliedLate w ∨ w.planNoticed = some false ∨
   (w.selfExecuting = some false ∧ w.designated = some false) ∨
-  (∃ t, w.asOf = some t ∧ PlanLapsedAt w t)
+  Lapsed w ∨ (∃ t, w.asOf = some t ∧ (PlanLapsedAt w t ∨ ∃ a, w.planAbolishedOn = some a ∧ a ≤ t))
 
 /-- 수용의 본문 요건을 갖췄다. 막는 사유(`TakingBarred`)가 없다는 것까지 말하지는 않는다.
 `Target`의 네 갈래는 모두 제95조 제1항 각 호에 있다. 건축물은 토지나 정착물과 따로 수용할 수 있다(2005두9583). -/
@@ -388,10 +447,11 @@ def TakingReqMet (w : World) : Prop :=
 (93도403, 94도3209. 국토계획법 시행령 제51조에 대해서도 같다: 2012두28926). -/
 def LandformChange (w : World) : Prop := w.shapeChanged = some true ∧ w.hardToRestore
 
-/-- 허가를 받아야 하는 토지분할이다(시행령 제51조 제1항 제5호 가목·나목). 다목(너비 5미터 이하)은 옮기지 않았다. -/
+/-- 허가를 받아야 하는 토지분할이다(시행령 제51조 제1항 제5호 각 목). -/
 def SplitInScope (w : World) : Prop :=
   (∃ z, w.zone = some z ∧ (z = .green ∨ z = .management ∨ z = .agriForest ∨ z = .natureReserve) ∧
-    w.otherPermit = some false) ∨ w.belowMinLot = some true
+    w.otherPermit = some false) ∨ w.belowMinLot = some true ∨
+  (w.narrowSplit = some true ∧ w.otherPermit = some false)
 
 /-- 허가를 받아야 하는 적치다(제56조 제1항 제5호, 시행령 제51조 제1항 제6호). -/
 def StackInScope (w : World) : Prop :=
@@ -399,25 +459,22 @@ def StackInScope (w : World) : Prop :=
     w.stackedMonth = some true ∧ w.insideFence = some false
 
 /-- 허가 대상 행위의 본문에 든다. 옛 도시계획법은 도시계획구역 안의 행위여야 한다.
-옛 법의 분할은 판결이 인용한 기준(92누7542, 92누15949, 96누7519)대로 건축법 등의 기준에 미달하는 분할이고,
-적치는 원문을 확인하지 못해 `oldStackCovered`로 받는다. 예외(`PermitExempt`)가 없다는 것까지 말하지는 않는다. -/
+옛 법의 분할은 판결이 인용한 기준(92누15949, 96누7519)대로 건축법 등의 기준에 미달하는 분할이고,
+건축·공작물·토석채취·적치는 원문을 확인하지 못해 `oldActCovered`로 받는다. 예외(`PermitExempt`)가 없다는 것까지 말하지는 않는다. -/
 def InPermitScope (w : World) : Prop :=
   (w.law = some .land ∨ (w.law = some .old ∧ w.inPlanArea = some true)) ∧
   (match w.act with
-   | some .build => True
-   | some .structure_ => True
+   | some .build => w.law = some .land ∨ w.oldActCovered
+   | some .structure_ => w.law = some .land ∨ w.oldActCovered
    | some .landform => LandformChange w
-   | some .quarry => True
+   | some .quarry => w.law = some .land ∨ w.oldActCovered
    | some .split => (w.law = some .land ∧ SplitInScope w) ∨ (w.law = some .old ∧ w.belowMinLot = some true)
-   | some .stack => (w.law = some .land ∧ StackInScope w) ∨ (w.law = some .old ∧ w.oldStackCovered)
+   | some .stack => (w.law = some .land ∧ StackInScope w) ∨ (w.law = some .old ∧ w.oldActCovered)
    | none => False)
 
-/-- 경작을 위한 형질변경으로 허가가 필요 없다. 2012. 4. 10. 이후 행위는 지목 변경을 수반하거나 2미터 이상
-절토·성토하면 해당하지 않는다(시행령 제51조 제2항 제3호·제4호. 전·답 사이 지목 변경, 조례는 보지 않는다). -/
+/-- 경작을 위한 형질변경으로 허가가 필요 없다. -/
 def FarmingExempt (w : World) : Prop :=
-  w.act = some .landform ∧ w.forFarming = some true ∧ w.farmingProper ∧
-  ¬ ((∃ a, w.actOn = some a ∧ 20120410 ≤ a) ∧
-     (w.categoryChange = some true ∨ ∃ h, w.cutCm = some h ∧ 200 ≤ h))
+  w.act = some .landform ∧ w.forFarming = some true ∧ w.farmingProper
 
 /-- 50센티미터 이내의 절토·성토·정지다(시행령 제53조 제3호 가목. 포장은 제외).
 주거·상업·공업지역 밖에서는 지목 변경을 수반하지 않아야 한다. -/
@@ -431,34 +488,40 @@ def LotExempt (w : World) : Prop :=
   w.act = some .landform ∧ w.onFinishedLot = some true ∧ w.extraGrading = some false
 
 /-- 부칙(2002. 2. 4.) 제18조 제1항: 시행 당시 옛 도시계획구역 밖에서 개발행위를 하고 있는 자에게는 제56조를 적용하지
-않는다. [법리] 이미 관계 법령의 인허가를 받은 사람도 포함한다(2012두28926). -/
+않는다. [법리] 형질변경에서는 이미 관계 법령의 인허가를 받은 사람도 포함한다(2012두28926). -/
 def Grandfathered (w : World) : Prop :=
   w.law = some .land ∧ w.outsideOldArea = some true ∧
-    (w.underwayIn2003 = some true ∨ w.licensedBy2003 = some true)
+    (w.underwayIn2003 = some true ∨ (w.act = some .landform ∧ w.licensedBy2003 = some true))
 
 /-- [법리] 옛 도시계획법에서는 확정판결에 따른 토지분할에 허가가 필요 없다(92누15949, 96누7519).
-국토계획법에서는 확정판결이 허가를 대신하지 못한다(2013두1621). -/
+두 판결이 말한 시기에만 둔다. 국토계획법에서는 확정판결이 허가를 대신하지 못한다(2013두1621). -/
 def JudgmentSplit (w : World) : Prop :=
-  w.law = some .old ∧ w.act = some .split ∧ w.byJudgment = some true
+  w.law = some .old ∧ w.act = some .split ∧ w.byJudgment = some true ∧
+    (w.splitRegime = some .before199207 ∨ w.splitRegime = some .from199504)
 
 /-- 허가를 받지 않아도 되는 사유가 있다: 도시계획사업에 의한 행위(제56조 제1항 단서), 경작, 응급조치(제4항 제1호),
 기존 대지의 굴착, 부칙 제18조, 옛 법의 확정판결 분할,
-50센티미터 이내의 절토·성토, 건축물이 있는 대지의 분할(제56조 제1항 제4호 괄호). 그 밖의 경미한 행위는 옮기지 않았다. -/
+50센티미터 이내의 절토·성토, 건축물이 있는 대지의 분할(제56조 제1항 제4호 괄호). 나머지 예외는 `otherExempt`로 받는다.
+따라서 `¬ PermitExempt w`는 나머지 예외에도 들지 않는다는 인정이 있어야 선다. -/
 def PermitExempt (w : World) : Prop :=
   w.byPlanProject = some true ∨ FarmingExempt w ∨ w.emergency = some true ∨
   LotExempt w ∨ MinorCut w ∨ Grandfathered w ∨ JudgmentSplit w ∨
-  (w.act = some .split ∧ w.lotWithBuilding = some true)
+  (w.law = some .land ∧ w.act = some .split ∧ w.lotWithBuilding = some true) ∨ w.otherExempt = some true
 
 /-- 허가가 필요한 행위를 허가 없이 했다. -/
 def Unpermitted (w : World) : Prop := InPermitScope w ∧ w.permitted = some false
 
 /-! ## 일반 정리 -/
 
-/-- 실효일이 오지 않았으면 효력을 잃지 않는다. -/
+/-- 실시계획이 폐지·실효한 적이 없고 20년의 실효일도 오지 않았으면 효력을 잃지 않는다. -/
 theorem not_lapsed_of_not_due (w : World) {d t : Date} (hd : w.decidedOn = some d) (ht : w.asOf = some t)
-    (h : ¬ LapseDue d t) : ¬ Lapsed w := by
-  rintro (⟨d', t', h1, h2, h3, _⟩ | ⟨d', t', h1, h2, h3, _⟩) <;>
-  · rw [hd] at h1; rw [ht] at h2; cases h1; cases h2; exact h h3
+    (h : ∀ x, x ≤ t → ¬ FacilityDue w d x) : ¬ Lapsed w := by
+  rintro (⟨d', t', h1, h2, h3, _⟩ | ⟨d', t', x, h1, h2, hx, _, h3⟩)
+  · rw [hd] at h1; rw [ht] at h2; cases h1; cases h2; exact h _ (Nat.le_refl _) h3
+  · rw [hd] at h1; rw [ht] at h2; cases h1; cases h2
+    rcases h3 with h3 | ⟨_, h3⟩
+    · exact h _ hx h3
+    · exact h _ (Nat.le_refl _) h3
 
 /-- 소유 요건을 갖춘 것과 못 갖춘 것은 함께 서지 않는다. -/
 theorem share_exclusive (w : World) : ¬ (ShareOk w ∧ ShareShort w) := by
@@ -498,13 +561,16 @@ def World.base : World where
   law := none
   decidedOn := none
   asOf := none
+  underOldNulp := none
   startedInTime := none
   tenYearsIdle := none
   isDae := none
   ownsLand := none
+  facilityInForce := none
   requestedOn := none
   toMayor := none
   otherDutyFixed := none
+  toDutyHolder := none
   purchaseRefused := none
   notBoughtIn2y := none
   applicant := none
@@ -533,7 +599,6 @@ def World.base : World where
   act := none
   inPlanArea := none
   zone := none
-  actOn := none
   shapeChanged := none
   paved := none
   cutCm := none
@@ -550,11 +615,19 @@ def World.base : World where
   otherPermit := none
   belowMinLot := none
   byJudgment := none
+  splitRegime := none
+  narrowSplit := none
+  otherExempt := none
   stackedMonth := none
   insideFence := none
   permitted := none
   desigSpecial := False
   desigClear := False
+  desigVoidOther := False
+  planOtherDefect := False
+  carryException := False
+  countFirstDay := False
+  transFrom2019 := False
   planFits := False
   planGrave := False
   planClear := False
@@ -562,7 +635,7 @@ def World.base : World where
   decisionUnlawful := False
   needed := False
   reapprovalMeets := False
-  oldStackCovered := False
+  oldActCovered := False
   hardToRestore := False
   farmingProper := False
 
@@ -587,10 +660,33 @@ example : ConsentShort { World.base with consent := some (5, 11) } := ⟨5, 11, 
 /- 반례: 사업이 시행됐는지 판결문에 없으면 실효도 불실효도 이 규칙에서 나오지 않는다. -/
 example : ∃ w v : World, w.decidedOn = some 19710407 ∧ w.asOf = some 20200701 ∧ Lapsed w ∧
     v.decidedOn = some 19710407 ∧ v.asOf = some 20200701 ∧ ¬ Lapsed v :=
-  ⟨{ World.base with decidedOn := some 19710407, asOf := some 20200701, startedInTime := some false },
-   { World.base with decidedOn := some 19710407, asOf := some 20200701, startedInTime := some true },
-   rfl, rfl, Or.inl ⟨_, _, rfl, rfl, by simp [LapseDue], rfl⟩, rfl, rfl,
-   by simp [Lapsed, LapsedIdle, LapsedByPlan, PlanLapsedAt, World.base]⟩
+  ⟨{ World.base with decidedOn := some 19710407, asOf := some 20200701, underOldNulp := some false,
+                     startedInTime := some false },
+   { World.base with decidedOn := some 19710407, asOf := some 20200701, underOldNulp := some false,
+                     startedInTime := some true },
+   rfl, rfl, Or.inl ⟨_, _, rfl, rfl, Or.inl ⟨rfl, Or.inl (by simp [LapseDue])⟩, rfl⟩, rfl, rfl,
+   by simp [Lapsed, LapsedIdle, LapsedByPlan, PlanLastDay, World.base]⟩
+/- 옛 국토이용관리법상 시설: 1995년에 고시됐어도 2020. 7. 1.에는 실효하지 않고 2023. 1. 2.에는 실효해 있다. -/
+example : ¬ FacilityDue { World.base with underOldNulp := some true } 19950101 20200701 := by
+  simp [FacilityDue, YearsPassed, addYears, World.base]
+example : FacilityDue { World.base with underOldNulp := some true } 19950101 20230102 :=
+  Or.inr ⟨rfl, Or.inl (by simp [YearsPassed, addYears])⟩
+/- 5년이 지난 뒤의 늦은 재결신청은 실시계획의 실효를 막지 못한다. -/
+example : PlanLapsedAt { World.base with
+    decidedOn := some 19900101, planOn := some 20190701, planNoticedOn := some 20190701,
+    planDeemed := some false, securedAll := some false, securedTwoThirds := some false,
+    appliedOn := some 20260101 } 20260601 :=
+  ⟨20250101, ⟨_, _, _, 20200101, rfl, rfl, rfl, by decide, rfl, rfl, Or.inr ⟨id, by decide⟩, by decide,
+    Or.inr ⟨_, rfl, by decide⟩⟩, by decide⟩
+/- 다른 사유로 무효인 지정을 받은 자는 시행자가 아니다. -/
+example (w : World) (h1 : w.selfExecuting = some false) (h2 : w.desigVoidOther) : ¬ Implementer w := by
+  simp [Implementer, DesignationVoid, h1, h2]
+/- 실효한 시설결정에 터 잡은 수용은 막힌다. -/
+example (w : World) (h : Lapsed w) : TakingBarred w := by simp [TakingBarred, h]
+/- 다른 예외에 드는지 모르면 `¬ PermitExempt`가 서지 않는다. -/
+example : ∃ w : World, w.byPlanProject = some false ∧ w.emergency = some false ∧ PermitExempt w :=
+  ⟨{ World.base with byPlanProject := some false, emergency := some false, otherExempt := some true },
+   rfl, rfl, by simp [PermitExempt]⟩
 /- 반례: 소유 비율만 알면 지정 요건 충족은 나오지 않는다. -/
 example : ∃ w : World, w.law = some .land ∧ w.applicant = some .priv ∧ ShareOk w ∧ ¬ DesignationReqMet w :=
   ⟨{ World.base with law := some .land, applicant := some .priv, ownShare := some (3, 4) },
@@ -608,7 +704,7 @@ example : YearsPassed 20200101 5 20250102 ∧ ¬ YearsPassed 20200101 5 20250101
 /- 반례: 옛 법의 적치는 기준에 드는지 모르면 허가 대상인지도 정해지지 않는다. -/
 example : ∃ w v : World, w.law = v.law ∧ w.act = v.act ∧ w.inPlanArea = v.inPlanArea ∧
     InPermitScope w ∧ ¬ InPermitScope v :=
-  ⟨{ World.base with law := some .old, act := some .stack, inPlanArea := some true, oldStackCovered := True },
+  ⟨{ World.base with law := some .old, act := some .stack, inPlanArea := some true, oldActCovered := True },
    { World.base with law := some .old, act := some .stack, inPlanArea := some true },
    rfl, rfl, rfl, by simp [InPermitScope], by simp [InPermitScope, World.base]⟩
 end Boundary

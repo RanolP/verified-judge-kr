@@ -129,8 +129,8 @@
    "old_note": "확정판결에 기한 토지분할은 건폐율 등 건축법 기준에 미달해도 시장·군수의 허가 없이 할 수 있다고 보아 원심을 파기했다.",
    "court_conclusion": "permit_not_needed",
    "conclusion": {
-    "src": "s10",
-    "quote": "시장,군수의 허가를 받을 필요없이 그 분할이 가능하다 할 것이다"
+    "src": "s11",
+    "quote": "확정판결에 기한 토지분할에 관한 법리를 오해한 위법이 있다고 아니할 수 없고"
    },
    "findings": [
     {
@@ -150,6 +150,18 @@
      "src": "s11",
      "quote": "그러한 분할신청은 비록 확정판결에 기한 것일지라도",
      "prop": "w.byJudgment = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "건축법상의 기준에 미달되게 되는 사실을 인정",
+     "prop": "w.belowMinLot = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "동법시행령 제5조 제3항 규정의 취지는 확정판결에 기한 토지분할의 경우에는",
+     "prop": "w.splitRegime = some .before199207"
     }
    ],
    "assessments": [],
@@ -157,13 +169,13 @@
     "judgment_split"
    ],
    "status": "proved",
-   "model": "law := some .old\nact := some .split\nbyJudgment := some true",
-   "note": "확정판결에 기한 토지분할은 건폐율 등 건축법 기준에 미달해도 시장·군수의 허가 없이 할 수 있다고 보아 원심을 파기했다.",
+   "model": "law := some .old\nact := some .split\nbyJudgment := some true\nbelowMinLot := some true\nsplitRegime := some .before199207",
+   "note": "확정판결에 기한 토지분할은 건폐율 등 건축법 기준에 미달해도 시장·군수의 허가 없이 할 수 있다고 보아 원심을 파기했다. 확정판결에 기한 신청이라는 구절은 배척된 원심 논리 안에 있으나 그 사실은 다투지 않았다. 기준 미달은 증명에 쓰지 않는 전제다. 적용 시행령이 1992. 7. 1. 개정 전의 것이라는 것은 s10에 적혀 있다.",
    "same_case_doctrine": [
     "judgment_split"
    ],
    "goal": "PermitExempt w",
-   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3]"
+   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3, hf.f5]"
   }
  ]
 }

@@ -152,14 +152,20 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "제36조에 의한 농지전용허가를 받은 사실",
+     "quote": "2002. 12. 31. 양주군수로부터 농업진흥지역 안에 있는 이 사건 토지에 관하여 구 농지법(2002. 12. 18. 법률 제6793호로 개정되어 2003. 1. 1. 시행되기 전의 것) 제36조에 의한 농지전용허가를 받은 사실",
      "prop": "w.licensedBy2003 = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "국토계획법 시행일(2003. 1. 1.) 후인 2003. 3. 19.",
+     "prop": "w.law = some .land"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "act := some .landform\nlicensedBy2003 := some true",
+   "model": "act := some .landform\nlicensedBy2003 := some true\nlaw := some .land",
    "note": "국토계획법 시행 전에 농지전용허가를 받은 사람은 부칙 제18조 제1항의 \"개발행위를 하고 있는 자\"에 들어 제56조가 적용되지 않는다고 보았다. 보상액 평가는 범위 밖이다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "이 토지가 2003. 1. 1. 당시 옛 도시계획구역 밖이었다는 구절이 없다(부칙 제18조 제1항의 요건). 농업진흥지역 안이라는 인정(s12)에서 미루어 짐작하지 않았다. 시행 전에 농지전용허가를 받은 사실만 옮겼다.",

@@ -23,7 +23,7 @@ namespace I1
 [s45] 원문: "이 사건 각 토지에 관한 도시계획시설결정은 2020. 7. 1.에 그 효력을 상실하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "이 사건 각 토지는 1972. 7. 6. 서울특별시장에 의하여 그 당시 시행되던 구 도시계획법 등에 근거하여 서울특별시 고시 제89호(이하 ‘이 사건 고시’라 한다)로 도시계획시설(도로) 결정 및 지형도면이 고시된 사실이 인정된다" -/
   f1 : w.decidedOn = some 19720706
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.asOf = some 20200701
   /-- [s44] 원문: "2020. 6. 30.까지 그 시설의 설치에 관한 도시계획시설사업이 시행되지 아니하였다" -/
   f3 : w.startedInTime = some false
+  /-- [s33] 원문: "그 당시 시행되던 구 도시계획법 등에 근거하여" -/
+  f4 : w.underOldNulp = some false
 
 theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  exact Or.inl ⟨19720706, 20200701, hf.f1, hf.f2, by simp [LapseDue], hf.f3⟩
+  exact Or.inl ⟨19720706, 20200701, hf.f1, hf.f2, Or.inl ⟨hf.f4, Or.inl (by simp [LapseDue])⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ def model : World :=
   { World.base with
     decidedOn := some 19720706
     asOf := some 20200701
-    startedInTime := some false }
+    startedInTime := some false
+    underOldNulp := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 개발행위(형질변경 등) 허가를 받아야 하는 행위다
 [s16] 원문: "원심이 이처럼 판단한 것은 정당하고"
 
-**미증명** (no_facts): 분할에 관하여 관계 법령에 따른 허가·인가를 받지 않았다고 인정한 구절이 없다(otherPermit). 다툰 점인 "확정판결이 허가를 대신하는가"(s12, s13)를 담는 어휘와 규칙도 없다.
+**미증명** (no_facts): 관계 법령의 인허가를 받지 않았다는 구절(otherPermit)이 없다. 확정판결이 있어도 국토계획법에서는 허가가 면제되지 않는다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고들의 국토계획법상 토지분할 허가신청" -/
   f1 : w.law = some .land
@@ -33,16 +33,26 @@ structure Findings (w : World) : Prop where
   f2 : w.act = some .split
   /-- [s15] 원문: "국토계획법상 농림지역 및 관리지역에 속한 이 사건 임야" -/
   f3 : w.zone = some .agriForest ∨ w.zone = some .management
+  /-- [s15] 원문: "공유물분할 판결을 받아 그 판결이 확정된 사정" -/
+  f4 : w.byJudgment = some true
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ JudgmentSplit w := by
+  intro h
+  exact absurd (hf.f1.symm.trans h.1) (by decide)
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .land
     act := some .split
-    zone := some .management }
+    zone := some .management
+    byJudgment := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

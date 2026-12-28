@@ -35,22 +35,8 @@ namespace I2
 법원의 결론: 실시계획 인가가 당연무효다
 [s20] 원문: "이 사건 인가처분은 그 하자가 중대·명백하여 당연무효이고"
 
-**미증명** (rule_gap): 순환: 흠이 중대하고 명백한지가 다툰 점이라 planGrave·planClear를 전제로 받지 않았다. 둘을 사실에서 끌어내는 규칙이 없다.
+**미증명** (rule_gap): 순환: 실시계획이 설치기준에 맞지 않는다는 것, 그 흠이 중대하고 명백하다는 것이 모두 다툰 점이라 planFits·planGrave·planClear를 전제로 받지 않았다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "도시계획시설규칙에 정한 유원지의 구조 및 설치기준에도 부합하지 아니하는" -/
-  a1 : ¬ w.planFits
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  World.base
-
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 
@@ -64,26 +50,6 @@ namespace I3
 
 **미증명** (rule_gap): 순환: 인가의 흠이 중대·명백한지는 이 판결이 다툰 점이다(-2). 그 판단을 전제로 받으면 규칙(무효인 인가에 기초한 수용은 할 수 없다)으로 바로 나오지만, 다툰 점의 결론을 받는 것이라 증명으로 세지 않는다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "도시계획시설규칙에 정한 유원지의 구조 및 설치기준에도 부합하지 아니하는" -/
-  a1 : ¬ w.planFits
-  /-- [s20] 원문: "이 사건 인가처분은 그 하자가 중대·명백하여" -/
-  a2 : w.planGrave
-  /-- [s18] 원문: "이러한 하자는 객관적으로 명백하다" -/
-  a3 : w.planClear
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    planGrave := True
-    planClear := True }
-
-theorem consistent : Assessments model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I3
 

@@ -91,7 +91,7 @@
  "conclusion_ko": {
   "lapse_yes": "도시계획시설결정이 효력을 잃었다",
   "lapse_no": "도시계획시설결정이 효력을 잃지 않았다",
-  "purchase_yes": "매수를 청구할 수 있다(또는 거부 뒤 건축할 수 있다)",
+  "purchase_yes": "매수를 청구할 수 있다(또는 거부 뒤 허가를 받아 건축할 수 있는 상태다)",
   "purchase_no": "매수를 청구할 수 없다",
   "desig_ok": "시행자 지정의 소유·동의 요건을 갖췄다",
   "desig_defect": "시행자 지정의 소유·동의 요건을 갖추지 못했다",
@@ -115,6 +115,11 @@
  "evaluative": [
   "desigSpecial",
   "desigClear",
+  "desigVoidOther",
+  "planOtherDefect",
+  "carryException",
+  "countFirstDay",
+  "transFrom2019",
   "planFits",
   "planGrave",
   "planClear",
@@ -122,7 +127,7 @@
   "decisionUnlawful",
   "needed",
   "reapprovalMeets",
-  "oldStackCovered",
+  "oldActCovered",
   "hardToRestore",
   "farmingProper"
  ],
@@ -130,7 +135,10 @@
   "addYears",
   "YearsPassed",
   "LapseDue",
+  "FacilityDue",
   "LapsedIdle",
+  "PlanBase",
+  "PlanLastDay",
   "PlanLapsedAt",
   "LapsedByPlan",
   "Lapsed",
@@ -180,7 +188,8 @@
   "ownership_civil": {
    "text": "시행자 지정의 소유 요건은 민법상 소유권 취득을 기준으로 한다",
    "sources": [
-    "2016두35120"
+    "2016두35120",
+    "2016두35144"
    ]
   },
   "consent_count": {
@@ -192,17 +201,19 @@
   "ratio_grave": {
    "text": "소유·동의 요건을 갖추지 못한 지정은 특별한 사정이 없으면 흠이 중대하다",
    "sources": [
-    "2016두35120"
+    "2016두35120",
+    "2016두35144"
    ]
   },
   "void_chain": {
    "text": "시행자 지정이 당연무효면 그것을 전제로 한 실시계획 인가도 무효다",
    "sources": [
-    "2016두35120"
+    "2016두35120",
+    "2016두35144"
    ]
   },
   "no_defect_transfer": {
-   "text": "시설결정과 실시계획 인가는 독립된 처분이라 시설결정이 당연무효가 아니면 그 흠이 승계되지 않는다",
+   "text": "시설결정과 실시계획 인가는 독립된 처분이라 시설결정이 당연무효가 아니면 원칙적으로 그 흠이 승계되지 않는다",
    "sources": [
     "2016두49938",
     "2025두33478"
@@ -211,7 +222,8 @@
   "third_party_build": {
    "text": "시행기간 중 대상 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 실시계획은 허용되지 않는다",
    "sources": [
-    "2016두35120"
+    "2016두35120",
+    "2016두35144"
    ]
   },
   "manifest_settled": {
@@ -258,7 +270,7 @@
    ]
   },
   "void_not_implementer": {
-   "text": "시행자 지정이 당연무효면 시행자가 아니다",
+   "text": "시행자 지정이 당연무효면(사유를 가리지 않는다) 시행자가 아니다",
    "sources": [
     "2020다280890"
    ]
@@ -277,7 +289,7 @@
    ]
   },
   "judgment_split": {
-   "text": "옛 도시계획법에서 확정판결에 따른 토지분할은 분할 기준에 미달해도 허가가 필요 없다",
+   "text": "옛 도시계획법에서 확정판결에 따른 토지분할은 분할 기준에 미달해도 허가가 필요 없다(1992. 7. 1. 개정 전 시행령, 1995. 4. 26. 이후 지적법령)",
    "sources": [
     "92누15949",
     "96누7519"

@@ -89,8 +89,8 @@
    "old_note": "확정판결에 따른 토지분할은 대지면적 최소한도 등 기준에 미달해도 별도의 허가가 필요 없으므로 분할신청 거부가 위법하다고 보았다.",
    "court_conclusion": "permit_not_needed",
    "conclusion": {
-    "src": "s8",
-    "quote": "시장·군수의 별도의 허가를 받을 필요 없이 그 분할이 가능하다고 할 것이다"
+    "src": "s10",
+    "quote": "확정판결에 따른 토지분할신청을 거부한 이 사건 처분이 위법하다고 판단한 결론은 정당하다"
    },
    "findings": [
     {
@@ -108,8 +108,14 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "위 확정판결에 따라 그 점유토지를 분할한",
+     "quote": "승소판결을 받아 그 판결이 확정되었고, 이에 원고는 위 확정판결에 따라 그 점유토지를 분할한",
      "prop": "w.byJudgment = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "1995. 8.경 피고에게 지적법에 따른 토지분할신청을 하였다",
+     "prop": "w.splitRegime = some .from199504"
     }
    ],
    "assessments": [],
@@ -117,13 +123,13 @@
     "judgment_split"
    ],
    "status": "proved",
-   "model": "law := some .old\nact := some .split\nbyJudgment := some true",
+   "model": "law := some .old\nact := some .split\nbyJudgment := some true\nsplitRegime := some .from199504",
    "note": "확정판결에 따른 토지분할은 대지면적 최소한도 등 기준에 미달해도 별도의 허가가 필요 없으므로 분할신청 거부가 위법하다고 보았다.",
    "same_case_doctrine": [
     "judgment_split"
    ],
    "goal": "PermitExempt w",
-   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3]"
+   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3, hf.f5]"
   }
  ]
 }

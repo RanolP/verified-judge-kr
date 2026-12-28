@@ -180,16 +180,26 @@
      "src": "s15",
      "quote": "국토계획법상 농림지역 및 관리지역에 속한 이 사건 임야",
      "prop": "w.zone = some .agriForest ∨ w.zone = some .management"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "공유물분할 판결을 받아 그 판결이 확정된 사정",
+     "prop": "w.byJudgment = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "law := some .land\nact := some .split\nzone := some .management",
+   "model": "law := some .land\nact := some .split\nzone := some .management\nbyJudgment := some true",
    "note": "공유물분할 확정판결이 있어도 농림지역·관리지역 임야의 분할은 개발행위허가 대상이라고 보았다. 허가 거부의 재량 판단은 범위 밖이다.",
    "unproved_kind": "no_facts",
-   "unproved_reason": "분할에 관하여 관계 법령에 따른 허가·인가를 받지 않았다고 인정한 구절이 없다(otherPermit). 다툰 점인 \"확정판결이 허가를 대신하는가\"(s12, s13)를 담는 어휘와 규칙도 없다.",
-   "same_case_doctrine": []
+   "unproved_reason": "관계 법령의 인허가를 받지 않았다는 구절(otherPermit)이 없다. 확정판결이 있어도 국토계획법에서는 허가가 면제되지 않는다는 것만 부분 증명한다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "¬ JudgmentSplit w",
+    "proof": "intro h\nexact absurd (hf.f1.symm.trans h.1) (by decide)"
+   }
   }
  ]
 }

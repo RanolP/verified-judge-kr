@@ -117,16 +117,30 @@
      "src": "s9",
      "quote": "별도의 형질변경허가를 받지 아니한 채 행한 절토·굴토 및 성토 등의 정지작업",
      "prop": "w.permitted = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "택지조성을 위하여 절토·굴착 및 성토 등 정지작업을 하고",
+     "prop": "w.extraGrading = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "lot_excavation"
+   ],
    "status": "unproved",
-   "model": "law := some .old\nzone := some .green\nact := some .landform\nshapeChanged := some true\npermitted := some false",
+   "model": "law := some .old\nzone := some .green\nact := some .landform\nshapeChanged := some true\npermitted := some false\nextraGrading := some true",
    "note": "지목이 대라도 야산 형태의 경사지를 정지해 택지로 만든 것은 기존 대지의 굴착이 아니어서 별도의 형질변경허가가 필요하다고 보았다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "도시계획구역 안이라는 구절(inPlanArea. 자연녹지지역·개발제한구역이라고만 한다)과 원상회복이 어려운 상태라는 구절(hardToRestore)이 없다. 다툰 점인 \"조성이 완료된 기존대지가 아니다\"는 판단은 순환이라 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "lot_excavation"
+   ],
+   "partial": {
+    "goal": "¬ LotExempt w",
+    "proof": "intro h\nexact absurd (hf.f6.symm.trans h.2.2) (by decide)"
+   }
   }
  ]
 }

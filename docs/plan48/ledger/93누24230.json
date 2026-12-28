@@ -175,7 +175,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "rule_gap",
    "model": "law := some .old\nselfExecuting := some true\nplanApproved := some true",
    "unproved_reason": "순환: 변경인가가 당연무효인지를 다투었고 법원은 무효로 할 사유가 아니라고만 했다. ¬ planGrave나 ¬ planClear를 받으면 순환이다. 흠이 중대하지 않은지 명백하지 않은지를 가르는 사실도, 시설결정이 당연무효가 아니라는 구절도 없다.",
    "note": "측량 잘못으로 필요 없는 토지를 편입했다는 사유는 실시계획변경인가의 무효 사유가 아니고, 그 흠을 수용재결의 위법 사유로 삼을 수도 없다.",

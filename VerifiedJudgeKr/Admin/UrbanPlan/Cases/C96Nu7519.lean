@@ -20,22 +20,24 @@ namespace I1
 ## 쟁점 96누7519-1 — 검증용(사후 검증)
 
 법원의 결론: 허가를 받아야 하는 행위가 아니다
-[s8] 원문: "시장·군수의 별도의 허가를 받을 필요 없이 그 분할이 가능하다고 할 것이다"
+[s10] 원문: "확정판결에 따른 토지분할신청을 거부한 이 사건 처분이 위법하다고 판단한 결론은 정당하다"
 
 이 판결이 스스로 세운 법리로 증명함: judgment_split
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "개정 전의 도시계획법시행령 제5조 제3항 단서가 위 개정으로 삭제되었다고 하더라도" -/
   f1 : w.law = some .old
   /-- [s9] 원문: "위 확정판결에 따라 그 점유토지를 분할한 다음 소유권이전등기를 경료하기 위하여" -/
   f2 : w.act = some .split
-  /-- [s9] 원문: "위 확정판결에 따라 그 점유토지를 분할한" -/
+  /-- [s9] 원문: "승소판결을 받아 그 판결이 확정되었고, 이에 원고는 위 확정판결에 따라 그 점유토지를 분할한" -/
   f3 : w.byJudgment = some true
+  /-- [s9] 원문: "1995. 8.경 피고에게 지적법에 따른 토지분할신청을 하였다" -/
+  f5 : w.splitRegime = some .from199504
 
 theorem holding (w : World) (hf : Findings w) : PermitExempt w := by
-  simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3]
+  simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     law := some .old
     act := some .split
-    byJudgment := some true }
+    byJudgment := some true
+    splitRegime := some .from199504 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

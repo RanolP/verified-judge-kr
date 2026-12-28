@@ -148,16 +148,26 @@
      "src": "s17",
      "quote": "이 사건 사업 실시계획인가가 취소되지 않고 있었던 이상",
      "prop": "w.planApproved = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "실시계획에서 정한 사업시행기간 내에 이 사건 토지에 대한 수용재결 신청을 하였다면",
+     "prop": "w.appliedInPeriod = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "model": "planApproved := some true",
-   "unproved_reason": "실시계획에서 정한 사업시행기간 안에 수용재결을 신청했다는 인정(s13)은 있으나 시행기간의 끝 날과 신청일이 적혀 있지 않다. 어휘는 두 날짜(periodEnd, appliedOn)로만 말할 수 있어 옮길 수 없다.",
-   "note": "시행기간 안에 재결을 신청했으면 그 뒤 기간이 지나도 신청은 유효하고 수용재결을 할 수 있다.",
-   "same_case_doctrine": []
+   "unproved_kind": "no_facts",
+   "model": "planApproved := some true\nappliedInPeriod := some true",
+   "unproved_reason": "법원의 결론은 재결 신청이 시행기간이 지난 뒤에도 유효해 소의 이익이 있다는 것이다. 수용의 나머지 요건과 필요성을 말하는 구절이 없어 기간 안의 신청만 부분 증명한다.",
+   "note": "시행기간 안에 재결을 신청했으면 그 뒤 기간이 지나도 신청은 유효하고 수용재결을 할 수 있다. s13은 \"원심이 적법하게 인정한 바와 같이\"로 그 사실을 받아들였다. 수용이 적법하다고까지 판단한 것은 아니다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "AppliedInTime w",
+    "proof": "exact Or.inr (Or.inl hf.f2)"
+   }
   },
   {
    "id": "2004두8538-2",
@@ -180,7 +190,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "rule_gap",
    "model": "planApproved := some true",
    "unproved_reason": "순환: 실시계획인가가 당연무효인지를 다투었고 법원은 중대하고 명백한 흠이 있다고 할 수 없다고만 했다. 이를 전제로 받으면 순환이다. 시행자 지정과 시설결정이 당연무효가 아니라는 구절도 없다.",
    "note": "여러 업체가 함께 시행함이 타당한데 원고만 시행자로 지정했다는 사정만으로 실시계획인가가 당연무효가 되지는 않는다(s19에서 원심 판단을 수긍).",

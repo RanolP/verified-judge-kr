@@ -17,19 +17,21 @@ namespace VJK.Admin.UrbanPlan.Cases.C2016Du35144
 namespace I1
 
 /-!
-## 쟁점 2016두35144-1 — 검증용(사후 검증)
+## 쟁점 2016두35144-1 — 보정용
 
 법원의 결론: 시행자 지정의 소유·동의 요건을 갖추지 못했다
 [s24] 원문: "면적의 3분의 2 이상을 소유할 것이라는 요건을 충족하지 못하였으므로 이 사건 사업시행자 지정 처분이 위법하다고 판단한 것은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: ownership_civil
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도" -/
+  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
   f3 : w.ownShare = some (591, 1000)
 
 theorem holding (w : World) (hf : Findings w) : DesignationDefect w := by
@@ -54,7 +56,7 @@ end I1
 namespace I2
 
 /-!
-## 쟁점 2016두35144-2 — 검증용(사후 검증)
+## 쟁점 2016두35144-2 — 보정용
 
 법원의 결론: 시행자 지정 처분이 당연무효다
 [s46] 원문: "이 사건 사업시행자 지정 처분의 하자가 중대·명백하여 무효라고 판단한 것은 정당하다"
@@ -66,14 +68,14 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도" -/
+  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
   f3 : w.ownShare = some (591, 1000)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.applicant = some .priv ∧ ShareShort w := by
-  exact ⟨hf.f2, 591, 1000, hf.f3, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : ¬ DesignationReqMet w := by
+  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -94,7 +96,7 @@ end I2
 namespace I3
 
 /-!
-## 쟁점 2016두35144-3 — 검증용(사후 검증)
+## 쟁점 2016두35144-3 — 보정용
 
 법원의 결론: 실시계획 인가가 당연무효다
 [s53] 원문: "이 사건 사업시행자 지정 처분이 당연무효인 이상 후행처분인 참가인이 작성한 실시계획에 대한 2013. 3. 14.자 인가처분(이하 ‘이 사건 실시계획 인가처분’이라 한다)도 무효라고 할 것이므로"
@@ -106,14 +108,14 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도" -/
+  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
   f3 : w.ownShare = some (591, 1000)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.applicant = some .priv ∧ ShareShort w := by
-  exact ⟨hf.f2, 591, 1000, hf.f3, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : ¬ DesignationReqMet w := by
+  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -134,23 +136,25 @@ end I3
 namespace I4
 
 /-!
-## 쟁점 2016두35144-4 — 검증용(사후 검증)
+## 쟁점 2016두35144-4 — 보정용
 
 법원의 결론: 실시계획 인가가 위법하다
 [s64] 원문: "이 사건 실시계획은 국토계획법상 허용되지 않는 내용을 담고 있어 이를 인가한 이 사건 실시계획 인가처분은 위법하다"
+
+이 판결이 스스로 세운 법리로 증명함: third_party_build
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s64] 원문: "국토계획법상 허용되지 않는 내용" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
   /-- [s63] 원문: "토목부대공사를 마친 후 일부 토지를 156억 원에 매각하여 사업비로 충당하고 그 부지 위에 건축공사비 283억 원이 들 것으로 예상되는 건축시설은 부지를 매수한 건설사가 조성한다는 내용이 포함되어 있는 사실" -/
   f3 : w.thirdPartyBuild = some true
 
 theorem holding (w : World) (hf : Findings w) : PlanUnlawful w := by
-  exact Or.inr ⟨hf.f1, hf.f2, hf.f3⟩
+  exact Or.inr (Or.inr ⟨hf.f1, Or.inl hf.f2, hf.f3⟩)
 
 #assert_no_extra_axioms holding
 
@@ -171,7 +175,7 @@ end I4
 namespace I5
 
 /-!
-## 쟁점 2016두35144-5 — 검증용(사후 검증)
+## 쟁점 2016두35144-5 — 보정용
 
 법원의 결론: 수용할 수 없다
 [s91] 원문: "이 사건 실시계획 인가처분이 당연무효임은 위에서 살펴본 바와 같으므로, 그에 기초한 이 사건 수용재결 역시 무효라고 할 것이다"
@@ -183,14 +187,14 @@ namespace I5
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는" -/
+  /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "참가인이 국토계획법령이 정한 사업시행자 지정을 위한 소유 요건에 미달하는 59.1%만을 소유하고 있는데도" -/
+  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
   f3 : w.ownShare = some (591, 1000)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.applicant = some .priv ∧ ShareShort w := by
-  exact ⟨hf.f2, 591, 1000, hf.f3, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : ¬ DesignationReqMet w := by
+  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

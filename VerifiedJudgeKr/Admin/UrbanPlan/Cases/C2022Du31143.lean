@@ -20,12 +20,12 @@ namespace I1
 ## 쟁점 2022두31143-1 — 검증용(사후 검증)
 
 법원의 결론: 개발행위(형질변경 등) 허가를 받아야 하는 행위다
-[s20] 원문: "원심의 판단에 상고이유 주장과 같이 국토계획법상 개발행위허가의 대상에 관한 법리를 오해한 잘못이 없다"
+[s19] 원문: "국토계획법상 토지형질변경허가를 받아야 한다고 판단하였다"
 
 **미증명** (no_facts): 원상회복이 어려운 상태라고 본 구절이 없다(hardToRestore). s17은 "외형이 실질적으로 변경"된다고만 한다. 다툰 점인 기존 대지 굴착 면제에 들지 않는다는 판단은 순환이라 받지 않았다. 50센티미터 이내의 절토·성토가 아니라는 것만 사실에서 증명된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "국토계획법상 토지형질변경허가" -/
   f1 : w.law = some .land
@@ -35,9 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.shapeChanged = some true
   /-- [s19] 원문: "4m 깊이의 절토" -/
   f4 : w.cutCm = some 400
+  /-- [s19] 원문: "그 토지를 수평으로 조성하는 과정에서 최대 1,211mm 높이의 성토 및 4m 깊이의 절토" -/
+  f5 : w.extraGrading = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ MinorCut w := by
+theorem partial_holding (w : World) (hf : Findings w) : ¬ LotExempt w ∧ ¬ MinorCut w := by
+  refine ⟨fun h => absurd (hf.f5.symm.trans h.2.2) (by decide), ?_⟩
   rintro ⟨_, _, ⟨h, h1, h2⟩, _⟩
   rw [hf.f4] at h1
   cases h1
@@ -51,10 +54,11 @@ def model : World :=
     law := some .land
     act := some .landform
     shapeChanged := some true
-    cutCm := some 400 }
+    cutCm := some 400
+    extraGrading := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

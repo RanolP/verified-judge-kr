@@ -342,9 +342,9 @@
    "doctrines_used": [],
    "status": "unproved",
    "model": "law := some .land\nplanOn := some 20051125\nplanApproved := some true\nplanNoticed := some true",
-   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. 법원은 더 강하게 \"위법하지 않다\"고 했으나 그 결론에 맞는 목표가 없어 plan_not_void로 적었다.",
+   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. \"위법하지 않다\"는 결론에는 허용 목표가 없다.",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "환경영향평가·사전환경성검토 협의 대상인지와 그 절차의 흠은 규칙에 없다. 시설결정이나 시행자 지정이 무효가 아니라는 판단 구절도 없다.",
+   "unproved_reason": "환경영향평가·사전환경성검토 협의 대상인지와 그 절차의 흠은 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

@@ -340,25 +340,31 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s58",
-     "quote": "국토계획법 시행령 제96조 제4항 제3호",
-     "prop": "w.law = some .land"
+     "src": "s56",
+     "quote": "사업의 공동사업시행자로 지정함과 동시에",
+     "prop": "w.designated = some true"
     },
     {
      "name": "f2",
-     "src": "s58",
-     "quote": "참가인 등이 도시·군계획시설사업의 시행자로서 설치하여 준공검사를 마치면 도로관리청에 무상으로 귀속된다",
-     "prop": "w.applicant = some .freeReversion"
+     "src": "s56",
+     "quote": "그 실시계획을 인가하여",
+     "prop": "w.planApproved = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s56",
+     "quote": "이를 고시하였음",
+     "prop": "w.planNoticed = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "law := some .land\napplicant := some .freeReversion",
+   "model": "designated := some true\nplanApproved := some true\nplanNoticed := some true",
    "note": "준공하면 관리청에 무상으로 귀속되는 도로를 설치하는 자를 시행자로 지정할 때 소유·동의 요건이 필요한지: 필요 없다.",
-   "status": "proved",
-   "goal": "DesignationReqMet w",
-   "proof": "exact ⟨hf.f1, Or.inl ⟨.freeReversion, hf.f2, by decide⟩⟩",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_reason": "순환: 참가인 등이 무상귀속 공공시설을 설치하는 자(시행령 제96조 제4항 제3호)인지가 다툰 점이고, 이를 applicant로 받으면 바로 결론이 된다. 설치 시설이 도로라는 사실에서 공공시설, 무상귀속(제65조·제99조), 제3호로 이어지는 규칙과 필드가 없다.",
+   "unproved_kind": "rule_gap"
   }
  ]
 }

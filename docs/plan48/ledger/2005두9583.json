@@ -141,23 +141,16 @@
      "prop": "w.planNoticed = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "별도의 인가절차가 필요 없음은 명백하다",
-     "prop": "w.approvalExempt = some true"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "selfExecuting := some true\nplanNoticed := some true\napprovalExempt := some true",
+   "model": "selfExecuting := some true\nplanNoticed := some true",
    "note": "건축물은 토지 정착물의 예시가 아니라 따로 정한 수용 대상이므로, 토지와 함께일 때만 수용할 수 있다는 주장은 받아들일 수 없다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "건축물을 수용했다는 사실과 그 건축물이 사업에 필요하다는 판단을 법원이 직접 말한 구절이 없다(건축물 수용은 배척된 주장 안에만 나온다).",
    "partial": {
-    "goal": "Implementer w ∧ PlanInPlace w",
-    "proof": "exact ⟨Or.inl hf.f1, Or.inr ha.a1, hf.f2⟩"
+    "goal": "Implementer w ∧ w.planNoticed = some true",
+    "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩"
    },
    "same_case_doctrine": []
   },

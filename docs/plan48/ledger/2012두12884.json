@@ -197,10 +197,17 @@
     "src": "s15",
     "quote": "토지소유자 동의 요건의 구비 여부에 관해 중대하고 객관적으로 명백한 하자가 있어 이로 인하여 이 사건 도시계획시설사업 실시계획인가가 당연무효가 된다고 보기는 어렵다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "이 사건 도시계획시설사업 실시계획인가를 하였음",
+     "prop": "w.planApproved = some true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "",
+   "model": "planApproved := some true",
    "note": "시행자 지정의 동의 요건 흠을 이유로 실시계획 인가가 당연무효인지: 아니라는 원심 판단을 수긍했다(s16).",
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -217,10 +224,17 @@
     "src": "s23",
     "quote": "이 사건 도시계획시설결정의 적법성이 인정되는 범주를 벗어나는 것이므로, 이는 위법하다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "이 사건 도시계획시설사업 실시계획인가를 하였음",
+     "prop": "w.planApproved = some true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "",
+   "model": "planApproved := some true",
    "note": "회원제 골프장을 설치하는 실시계획의 인가가 시설결정에 맞는지: 일반인의 이용에 제공하는 체육시설이 아니어서 위법하다.",
    "status": "unproved",
    "unproved_kind": "rule_gap",
@@ -237,12 +251,19 @@
     "src": "s29",
     "quote": "이 사건 도시계획시설사업 실시계획인가처분이 그 흠이 중대·명백하여 당연무효라고 볼 수는 없다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "이 사건 도시계획시설사업 실시계획인가를 하였음",
+     "prop": "w.planApproved = some true"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "manifest_settled"
    ],
-   "model": "",
+   "model": "planApproved := some true",
    "note": "회원제 골프장 실시계획 인가의 위법이 당연무효 사유인지: 당시 그 법리가 명백히 밝혀지지 않아 당연무효가 아니다.",
    "status": "unproved",
    "unproved_kind": "rule_gap",
