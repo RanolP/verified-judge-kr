@@ -2,6 +2,21 @@
  "area": "badcheck2",
  "pending_cases": [],
  "sets": {
+  "calibration": {
+   "issues": 12,
+   "sentences_used": 30,
+   "lower_court_premises": 0,
+   "unproved": 8,
+   "unproved:court_undetermined": 3,
+   "partial": 3,
+   "unproved:no_facts": 3,
+   "unproved:other": 2,
+   "proved": 4,
+   "assessments": 1,
+   "proved_pure": 3,
+   "same_case": 4,
+   "with_assess": 1
+  },
   "holdout": {
    "issues": 31,
    "sentences_used": 69,
