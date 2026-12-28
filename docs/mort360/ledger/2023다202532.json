@@ -169,9 +169,10 @@
     },
     {
      "name": "f2",
-     "src": "s14",
-     "quote": "이 사건 경매절차에서",
-     "prop": "w.commenced = some true"
+     "src": "s16",
+     "quote": "피고는 배당요구 종기를 지난 2020. 12. 22. 이 사건 지급명령을 근거로 배당기일인 2020. 12. 30.까지",
+     "prop": "w.commenced = some true",
+     "note": "약한 근거다. 개시결정이 있었다고 직접 말하는 문장은 없다. 배당요구 종기가 지나고 배당기일까지 잡혔다는 사실에서 개시결정이 있었다고 읽은 추론이다(배당요구 종기는 개시결정 뒤에 정해진다)."
     },
     {
      "name": "f3",
@@ -197,6 +198,32 @@
    "same_case_doctrine": [
     "accessory"
    ]
+  },
+  {
+   "id": "2023다202532-2",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "배당요구 종기가 지난 뒤 채권계산서를 내어 경매신청서에 없던 증가 지연손해금만큼 청구금액을 확장할 수 있는가(파기 이유)",
+   "conclusion": {
+    "src": "s21",
+    "quote": "청구금액을 확장하는 것은 배당요구 종기까지만 허용된다"
+   },
+   "court_conclusion": "no_extension",
+   "status": "unproved",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "중소기업은행은 2019. 11. 14. 이 사건 각 근저당권 실행을 위한 경매를 신청하면서",
+     "prop": "w.event .ownAuction = some 20191114"
+    }
+   ],
+   "assessments": [],
+   "model": "event := fun c => if c = .ownAuction then some 20191114 else none",
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 판결의 파기 이유다. 경매신청서에 적지 않은 증가 지연손해금을 채권계산서로 더해 청구금액을 확장하는 것은 배당요구 종기까지만 허용된다는 법리(s9, s21)가 규칙에 없다. 경매신청서의 청구금액, 채권계산서를 낸 날(2020. 12. 22.)과 경매절차의 배당요구 종기를 담는 필드도 없다. demandDeadline은 물상대위의 종기라 쓰지 않았다. 쟁점 1(담보되는 범위)의 결론만으로는 피고가 그만큼 배당받는다는 결론이 나오지 않는다.",
+   "same_case_doctrine": []
   }
  ]
 }

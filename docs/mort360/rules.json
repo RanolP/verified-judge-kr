@@ -22,6 +22,7 @@
   "not_secured": [
    "ExcludedByFixing w"
   ],
+  "no_extension": [],
   "fixed": [
    "Fixed w",
    "FixedOn w 19991217"
@@ -157,6 +158,7 @@
  "conclusion_ko": {
   "secured": "그 채권은 (판결이 든 확정 시점을 기준으로) 근저당권으로 담보된다",
   "not_secured": "그 채권은 근저당권으로 담보되지 않는다",
+  "no_extension": "배당요구 종기가 지난 뒤에는 청구금액을 확장할 수 없다",
   "fixed": "피담보채권이 확정되었다",
   "not_fixed": "그 사건으로는 피담보채권이 확정되지 않는다",
   "discharged": "근저당권의 소멸(말소)을 구할 수 있다",

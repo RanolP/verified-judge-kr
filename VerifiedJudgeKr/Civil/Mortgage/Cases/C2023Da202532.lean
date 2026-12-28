@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "중소기업은행은 2019. 11. 14. 이 사건 각 근저당권 실행을 위한 경매를 신청하면서" -/
   f1 : w.event .ownAuction = some 20191114
-  /-- [s14] 원문: "이 사건 경매절차에서" -/
+  /-- [s16] 원문: "피고는 배당요구 종기를 지난 2020. 12. 22. 이 사건 지급명령을 근거로 배당기일인 2020. 12. 30.까지" -/
   f2 : w.commenced = some true
   /-- [s13] 원문: "이 사건 경매신청서에 청구채권 중 부대채권을 ‘원금에 대한 2019. 11. 14.부터 다 갚는 날까지" -/
   f3 : w.arisenAfter .ownAuction = some false
@@ -58,5 +58,33 @@ theorem consistent : Findings model ∧ Assessments model := by
 #assert_no_extra_axioms consistent
 
 end I1
+
+namespace I2
+
+/-!
+## 쟁점 2023다202532-2 — 검증용(사후 검증)
+
+법원의 결론: 배당요구 종기가 지난 뒤에는 청구금액을 확장할 수 없다
+[s21] 원문: "청구금액을 확장하는 것은 배당요구 종기까지만 허용된다"
+
+**미증명** (rule_gap): 이 판결의 파기 이유다. 경매신청서에 적지 않은 증가 지연손해금을 채권계산서로 더해 청구금액을 확장하는 것은 배당요구 종기까지만 허용된다는 법리(s9, s21)가 규칙에 없다. 경매신청서의 청구금액, 채권계산서를 낸 날(2020. 12. 22.)과 경매절차의 배당요구 종기를 담는 필드도 없다. demandDeadline은 물상대위의 종기라 쓰지 않았다. 쟁점 1(담보되는 범위)의 결론만으로는 피고가 그만큼 배당받는다는 결론이 나오지 않는다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "중소기업은행은 2019. 11. 14. 이 사건 각 근저당권 실행을 위한 경매를 신청하면서" -/
+  f1 : w.event .ownAuction = some 20191114
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    event := fun c => if c = .ownAuction then some 20191114 else none }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
 
 end VJK.Civil.Mortgage.Cases.C2023Da202532
