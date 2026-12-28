@@ -124,11 +124,8 @@
    "model": "inducerIsAgent := some true",
    "unproved_kind": "other",
    "unproved_reason": "순환: 필요한 w.inducedIntent는 검사가 상고이유로 다툰 함정수사 여부의 결론이다. 본래 범의가 없었다는 인정도 판결문에 따로 적혀 있지 않다.",
-   "partial": {
-    "goal": "w.inducedIntent → Entrapment w",
-    "proof": "exact fun h => ⟨hf.f1, h⟩"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다."
   }
  ]
 }

@@ -25,27 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: signature
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "공소제기 검사인 공소외인의 성명이 인쇄되어 있었고, 그 옆에 공소제기 검사의 인장이 찍혀 있었으므로" -/
-  f1 : w.prosecutorSigned = some true
   /-- [s8] 원문: "기명날인이 된 공소장에 서명을 추가함으로써" -/
   f2 : w.signatureCured = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ SignatureVoid w := by
-  intro h
-  simpa [hf.f1] using h.1
+  simp [SignatureVoid, hf.f2]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    prosecutorSigned := some true
     signatureCured := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

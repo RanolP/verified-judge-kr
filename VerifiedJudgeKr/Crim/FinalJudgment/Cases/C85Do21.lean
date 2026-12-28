@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: protection_dismissal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소년원 송치의 보호처분결정을 받은 사실" -/
   f1 : w.prior = some .juvenileProtection
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : ∃ b e, w.act = some (.dates b e) ∧ 19830201 ≤ b ∧ b ≤ 19830210 ∧ 19831111 ≤ e ∧ e ≤ 19831120
   /-- [s11] 원문: "1984.2.21 부산지방법원 소년부지원" -/
   f3 : w.ref = some (.protection 19840221)
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.protectionRevoked = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -41,7 +43,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
   obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2
-  refine dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩
+  refine dismiss_of_protection w ⟨Or.inl hf.f1, by simp [hf.f4], Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩
   simp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]
   exact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),
     Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩
@@ -58,7 +60,7 @@ def model : World :=
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl⟩, ⟨Or.inl rfl⟩⟩
+  exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl, rfl⟩, ⟨Or.inl rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

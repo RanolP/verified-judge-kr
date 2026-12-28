@@ -181,10 +181,6 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "포괄일죄인지 실체적 경합범인지를 더 심리하라며 파기환송했고, 기판력이 미치는지의 결론을 내지 않았다. 원심의 포괄일죄 판단은 파기 사유이므로 옮기지 않았다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
    "model": "prior := some .summaryOrder\npriorFinal := some true\ncoherent := by simp [World.base]",
    "assessments": [],
    "doctrines_used": [],
@@ -192,7 +188,8 @@
     "src": "s23",
     "quote": "포괄일죄 관계에 있는지를 가려 그 확정판결의 기판력이 이 부분 공소사실에 미치는지를 판단하였어야 할 것이다"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다."
   }
  ]
 }

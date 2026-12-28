@@ -32,14 +32,6 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위 공소 취소가 있은 후에 위 매출처별세금계산서합계표에 기재된 내용 중 위 ‘△△△△△’ 부분을 포함한 나머지 11개 매출처에 대한 부분이 허위 기재되었다는 사실에 관한 증거가 새로 발견되었고" -/
   f2 : w.newEvidenceFound = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ReindictBar w → ¬ w.convincing := by
-  intro h
-  have h3 := h.2.2
-  simpa [hf.f2] using h3
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

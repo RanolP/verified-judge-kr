@@ -25,28 +25,18 @@ namespace I1
 **미증명** (no_facts): 순환: 두 범죄사실이 상습사기의 포괄일죄라는 관계(죄수)는 상고이유로 다툰 점이라(s12) 전제로 받지 않는다. 또 이 사건 약식기소(2002. 11. 28.) 때 먼저 발령된 약식명령은 2002. 11. 23. 형식상 확정되어 있다가 뒤에 정식재판청구권이 회복되었다. 이를 공소제기 때 계속 중(earlierPending)으로 보는 것도 상고이유로 다툰 점이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2002. 11. 28. 약식기소되어" -/
   f1 : w.sameIndictment = some false
-  /-- [s12] 원문: "제1범죄사실에 대한 공소에 대하여 판결이 선고되지 않은 상태에서 2004. 1. 20. 이 사건 공소사실에 대하여 제1심이 유죄의 판결을 선고하였는데" -/
-  f2 : w.act = some (.stated true)
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ AfterCutoff w := by
-  simp [AfterCutoff, AfterCutoffOf, hf.f2]
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    sameIndictment := some false
-    act := some (.stated true)
-    coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
+    sameIndictment := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

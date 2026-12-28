@@ -157,13 +157,10 @@
     "new_evidence"
    ],
    "unproved_reason": "순환: 새 증거가 \"다른 중요한 증거\"(더하면 충분히 유죄의 확신을 가질 정도)에 해당하는지가 상고이유로 다툰 점이고, 그 판단(s13)을 convincing의 전제로 받으면 결론을 되풀이한다. 판결문에는 증거가 새로 발견되었다는 사실만 있고 증거의 내용은 없다.",
-   "partial": {
-    "goal": "ReindictBar w → ¬ w.convincing",
-    "proof": "intro h\nhave h3 := h.2.2\nsimpa [hf.f2] using h3"
-   },
    "model": "withdrawalFinal := some true\nnewEvidenceFound := some true",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다."
   }
  ]
 }

@@ -105,13 +105,6 @@
      "src": "s10",
      "quote": "피고인이 범칙금의 통고처분을 받게 된 범칙행위는",
      "prop": "w.noticeIssued = some true"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "피고인의 위 범칙금 납부의 효력이",
-     "prop": "w.noticePaid = some true",
-     "note": "납부가 있었음을 전제로 그 효력의 범위를 판단한 구절이다. s10의 \"납부하였다 하더라도\"는 양보 구절이라 쓰지 않았다."
     }
    ],
    "assessments": [],
@@ -119,12 +112,9 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 신호위반(범칙행위)과 교통사고처리특례법위반죄가 동일성이 없는 별개의 행위인지가 피고인의 상고로 다툰 바로 그 점이라 그 판단을 전제로 받지 않았다. 범칙금 납부에 확정판결에 준하는 효력이 있다는 데까지만 증명했다.",
    "status": "unproved",
-   "model": "prior := some .trafficNotice\nnoticeIssued := some true\nnoticePaid := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f3]"
-   },
-   "same_case_doctrine": []
+   "model": "prior := some .trafficNotice\nnoticeIssued := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "same_case_doctrine": [],
+   "note": "납부는 \"납부하였다 하더라도\"(s10)라는 양보 구절에서만 나오므로 인정사실로 받지 않았다."
   }
  ]
 }

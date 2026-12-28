@@ -97,27 +97,18 @@
     "src": "s12",
     "quote": "형사소송법상 법인의 당사자능력에 관한 법리를 오해하거나 형사소송법 제328조 제1항 제2호를 위반한 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 약식명령 이전에 피고인 회사에 대한 청산종결 등기가 되었더라도",
-     "prop": "w.corp = some .liquidationRegistered",
-     "note": "원심의 인정이고 이 법원이 [s12]에서 수긍했다. 형사사건이 끝나지 않았다는 점은 이 사건이 상고심에 계속 중이라는 데서 나온다. 청산사무가 종결되지 않았다는 다툰 평가는 옮기지 않았다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [
     "corp_liquidation"
    ],
-   "status": "proved",
-   "goal": "¬ CorpGone w",
-   "proof": "simp [CorpGone, hf.f1]",
-   "model": "corp := some .liquidationRegistered",
+   "status": "unproved",
    "note": "84도693과 달리 청산종결등기가 약식명령 전에 된 사안이다.",
    "same_case_doctrine": [
     "corp_liquidation"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "청산종결등기는 \"청산종결 등기가 되었더라도\"(s10)라는 양보 구절로만 나온다. 84도693과 같은 기준으로 인정사실로 받지 않는다. 등기를 사실로 받으면 규칙(CorpGone)으로 바로 나온다."
   }
  ]
 }

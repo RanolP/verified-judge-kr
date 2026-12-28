@@ -37,8 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.convictedAsHabitual = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : HasFinalForce w ∧ ¬ HabitualOk w := by
-  exact ⟨by simp [HasFinalForce, hf.f1, hf.f2], by simp [HabitualOk, hf.f4]⟩
+theorem partial_holding (w : World) (hf : Findings w) : HasFinalForce w := by
+  simp [HasFinalForce, hf.f1, hf.f2]
 
 #assert_no_extra_axioms partial_holding
 

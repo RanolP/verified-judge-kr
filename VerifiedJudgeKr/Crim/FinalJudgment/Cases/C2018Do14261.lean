@@ -22,28 +22,8 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s12] 원문: "형사소송법상 법인의 당사자능력에 관한 법리를 오해하거나 형사소송법 제328조 제1항 제2호를 위반한 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: corp_liquidation
+**미증명** (no_facts): 청산종결등기는 "청산종결 등기가 되었더라도"(s10)라는 양보 구절로만 나온다. 84도693과 같은 기준으로 인정사실로 받지 않는다. 등기를 사실로 받으면 규칙(CorpGone)으로 바로 나온다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 약식명령 이전에 피고인 회사에 대한 청산종결 등기가 되었더라도" -/
-  f1 : w.corp = some .liquidationRegistered
-
-theorem holding (w : World) (hf : Findings w) : ¬ CorpGone w := by
-  simp [CorpGone, hf.f1]
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    corp := some .liquidationRegistered }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

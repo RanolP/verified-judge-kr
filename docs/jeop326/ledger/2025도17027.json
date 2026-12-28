@@ -303,11 +303,7 @@
    "model": "savingClause := some false",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "고시 개정이 법령의 변경에 해당한다고는 했으나, 그 결과 공소사실의 행위가 범죄를 구성하지 않게 되었는지는 심리하라며 파기환송했다([s42]·[s43]). 사기 부분의 형사법적 관점의 변화(w.penalRelevance)는 원심을 뒤집은 다툰 점이어서 전제로 받지 않았다.",
-   "partial": {
-    "goal": "w.lawChange = some .abolished → RepealBar w",
-    "proof": "intro h\nsimp [RepealBar, h, hf.f1]"
-   },
-   "note": "부분 명제는 국민기초생활보장법 위반 부분에 관한 [s39]·[s43]의 조건부 판시(범죄를 구성하지 않게 되었으면 면소)에 맞춘 것이다.",
+   "note": "부분 명제는 국민기초생활보장법 위반 부분에 관한 [s39]·[s43]의 조건부 판시(범죄를 구성하지 않게 되었으면 면소)에 맞춘 것이다. 정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다.",
    "same_case_doctrine": []
   }
  ]

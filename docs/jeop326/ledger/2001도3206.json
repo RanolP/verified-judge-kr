@@ -298,30 +298,26 @@
      "note": "증명에는 쓰지 않는다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s6",
-     "quote": "각 사기 범행은 모두 피고인의 사기 습벽의 발현에 의하여 저질러진 범행이라고 할 것이어서 다 같이 포괄일죄인 상습사기죄에 해당하므로",
-     "prop": "w.relation = some .habitual",
-     "note": "원심의 판단이다. 다수의견은 이 관계를 뒤집지 않고, 그렇다 하더라도 확정판결이 상습범으로 처단한 것이어야 한다는 이유로만 파기했다(s10, s14). 다툰 점은 상습범 처단 요건이지 이 관계가 아니다."
-    }
-   ],
-   "goal": "¬ FinalBar w",
+   "assessments": [],
    "doctrines_used": [
     "habitual_conviction"
    ],
-   "status": "proved",
-   "proof": "intro ⟨_, hc⟩\nsimp [Covered, HabitualOk, hf.f1, hf.f3, ha.a1] at hc",
-   "model": "prior := some .judgment\npriorFinal := some true\nconvictedAsHabitual := some false\nref := some (.factRuling 19980306)\nact := some (.dates 19961230 19980117)\nrelation := some .habitual\ncoherent := by simp",
-   "note": "다수의견만 법원의 판단으로 분류했다(반대의견·별개의견 s16-s47은 기타).",
+   "status": "unproved",
+   "model": "prior := some .judgment\npriorFinal := some true\nconvictedAsHabitual := some false\nref := some (.factRuling 19980306)\nact := some (.dates 19961230 19980117)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "note": "다수의견만 법원의 판단으로 분류했다(반대의견·별개의견 s16-s47은 기타). 부분 증명은 이 판결이 스스로 세운 법리(habitual_conviction)에 기댄다.",
    "conclusion": {
     "src": "s14",
     "quote": "원심판결 중 제1심판결의 면소부분에 대한 검사의 항소를 기각한 부분은 파기되어야 할 것인바"
    },
    "same_case_doctrine": [
     "habitual_conviction"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다수의견은 확정된 사기와 이 사건 사기가 상습사기의 포괄일죄라는 관계를 가정했을 뿐이고(s10 \"가사\"), 관계를 말한 것은 파기된 원심(s6)이다. 관계를 모르면 규칙은 결론을 내지 않는다. 상습범의 포괄일죄라고 가정한 경우의 결론과 상습범 처단 요건이 없다는 점만 부분 증명한다.",
+   "partial": {
+    "goal": "¬ HabitualOk w ∧ (w.relation = some .habitual → ¬ FinalBar w)",
+    "proof": "have hh : ¬ HabitualOk w := by simp [HabitualOk, hf.f3]\nrefine ⟨hh, fun h b => hh ?_⟩\nhave hc := b.2\nsimp only [Covered, hf.f1, h] at hc\nexact hc.1"
+   }
   }
  ]
 }

@@ -140,9 +140,7 @@
    "proof": "exact dismiss_of_signature w ⟨hf.f1, by simp [hf.f2]⟩",
    "model": "prosecutorSigned := some false",
    "assessments": [],
-   "same_case_doctrine": [
-    "signature"
-   ]
+   "same_case_doctrine": []
   }
  ]
 }

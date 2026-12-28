@@ -198,6 +198,11 @@
      "quote": "1984.2.21 부산지방법원 소년부지원",
      "prop": "w.ref = some (.protection 19840221)",
      "note": "원심 인정. s12의 보호처분결정을 받은 날이다."
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.protectionRevoked = none"
     }
    ],
    "assessments": [
@@ -214,10 +219,10 @@
     "protection_dismissal"
    ],
    "status": "proved",
-   "proof": "obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2\nrefine dismiss_of_protection w ⟨Or.inl hf.f1, Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩\nsimp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]\nexact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),\n  Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩",
+   "proof": "obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2\nrefine dismiss_of_protection w ⟨Or.inl hf.f1, by simp [hf.f4], Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩\nsimp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]\nexact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),\n  Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩",
    "model": "ref := some (.protection 19840221)\nprior := some .juvenileProtection\nact := some (.dates 19830201 19831120)\nrelation := some .habitual\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "consistent_proof": "exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl⟩, ⟨Or.inl rfl⟩⟩",
-   "note": "보호처분결정일은 1984.2.21(s11)로 범행 기간의 뒤다. RefDate에 보호처분일이 없어 ref로 옮기지 않았다.",
+   "consistent_proof": "exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl, rfl⟩, ⟨Or.inl rfl⟩⟩",
+   "note": "보호처분의 결정일은 f3으로 옮겼다. 관계(a1)는 파기된 원심의 판단에 나오지만 파기 이유는 법리오해뿐이고, 이 법원은 그 관계 위에서 직접 공소를 기각했다.",
    "same_case_doctrine": [
     "protection_dismissal"
    ]

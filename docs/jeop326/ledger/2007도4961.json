@@ -94,13 +94,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s8",
-     "prop": "w.prosecutorSigned = some true",
-     "quote": "공소제기 검사인 공소외인의 성명이 인쇄되어 있었고, 그 옆에 공소제기 검사의 인장이 찍혀 있었으므로",
-     "note": "이름이 인쇄되고 인장이 찍힌 사실이 기명날인의 말뜻이다. 이 법원이 사실인정을 수긍했다."
-    },
-    {
      "name": "f2",
      "src": "s8",
      "prop": "w.signatureCured = some true",
@@ -113,12 +106,13 @@
     "signature"
    ],
    "status": "proved",
-   "proof": "intro h\nsimpa [hf.f1] using h.1",
-   "model": "prosecutorSigned := some true\nsignatureCured := some true",
+   "proof": "simp [SignatureVoid, hf.f2]",
+   "model": "signatureCured := some true",
    "assessments": [],
    "same_case_doctrine": [
     "signature"
-   ]
+   ],
+   "note": "기명날인이 있었는지는 상고이유로 다투어 전제로 받지 않고, 뒤에 서명을 추가했다는 사실만으로 증명했다."
   }
  ]
 }

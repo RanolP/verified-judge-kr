@@ -34,9 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.noticePaid = none
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f4 : w.noticeObjected = none
-  /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.quickClaimRejected = none
+  /-- [s13] 원문: "검사는 위 사기 사건에 대하여 범칙금 납부기간이 지나기 전에 공소를 제기하였다" -/
+  f6 : w.prosecutorIndicted = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -44,13 +44,14 @@ structure Assessments (w : World) : Prop where
   a1 : w.relation = some .sameFact
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
-  exact dismiss_of_notice w ⟨Or.inr hf.f1, hf.f2, by simp [hf.f3], by simp [hf.f4], by simp [hf.f5], ha.a1⟩
+  exact dismiss_of_notice w ⟨Or.inr hf.f1, hf.f2, by simp [hf.f3], hf.f6, by simp [hf.f5], ha.a1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    prosecutorIndicted := some true
     prior := some .minorNotice
     noticeIssued := some true
     relation := some .sameFact

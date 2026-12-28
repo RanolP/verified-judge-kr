@@ -144,11 +144,7 @@
    "model": "prior := some .judgment\npriorFinal := some true\nref := some (.finality 20060629)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "unproved_kind": "other",
    "unproved_reason": "순환: 확정 범죄사실과 공소사실의 동일성, 1죄·상상적 경합 여부가 상고이유로 다툰 바로 그 점이다(s12, s14, s16). \"동일성이 있다고 할 수 없다\"는 판단을 전제로 받으면 결론을 되풀이하게 된다. 기준시 뒤의 범행이라는 등 다른 길도 없다. 증명한 것은 확정판결이 있다는 점뿐이고 \"미치지 않는다\"는 결론의 일부는 아니다.",
-   "note": "매매계약이 2005. 10. 6.과 10. 19.에 체결되었다는 인정(s12)은 계약일에 관한 것이라 범행일로 옮기지 않았다. 옮겨도 확정판결 전이어서 이 결론에 도움이 되지 않는다.",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f2]"
-   },
+   "note": "매매계약이 2005. 10. 6.과 10. 19.에 체결되었다는 인정(s12)은 계약일에 관한 것이라 범행일로 옮기지 않았다. 옮겨도 확정판결 전이어서 이 결론에 도움이 되지 않는다. 확정된 처분이 있다는 것은 결론(효력이 미치지 않는다)의 일부가 아니어서 부분 증명으로 두지 않았다.",
    "same_case_doctrine": []
   }
  ]

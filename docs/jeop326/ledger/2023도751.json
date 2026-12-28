@@ -143,11 +143,6 @@
      "prop": "w.noticePaid = none"
     },
     {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.noticeObjected = none"
-    },
-    {
      "name": "f5",
      "src": "whole",
      "prop": "w.quickClaimRejected = none"
@@ -160,13 +155,9 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 공소사실이 통고처분된 범칙행위와 동일하다는 원심 판단(s11)이 공소기각의 이유 자체이고 검사가 그 공소기각을 상고로 다투었으므로 전제로 받지 않았다. 통고 이유에 적힌 범칙행위와 공소사실의 내용, 다른 사람의 이름을 써서 통고처분을 받은 사정은 이 판결에 적혀 있지 않다. 동일성이 있으면 공소기각 사유가 있다는 것만 부분 증명했다.",
-   "partial": {
-    "goal": "w.relation = some .sameFact → Dismiss327 w",
-    "proof": "intro h\nexact dismiss_of_notice w ⟨Or.inr hf.f1, hf.f2, by simp [hf.f3], by simp [hf.f4], by simp [hf.f5], h⟩"
-   },
+   "unproved_reason": "순환: 공소사실이 통고처분된 범칙행위와 동일하다는 원심 판단(s11)이 공소기각의 이유 자체이고 검사가 그 공소기각을 상고로 다투었으므로 전제로 받지 않았다. 통고 이유에 적힌 범칙행위와 공소사실의 내용, 다른 사람의 이름을 써서 통고처분을 받은 사정은 이 판결에 적혀 있지 않다.",
    "model": "prior := some .minorNotice\nnoticeIssued := some true",
-   "note": "법리 문장 s10은 성명을 모용한 경우 통고처분의 효력이 모용자에게 미친다고 하나 그 사실관계는 이 판결문에 없다.",
+   "note": "법리 문장 s10은 성명을 모용한 경우 통고처분의 효력이 모용자에게 미친다고 하나 그 사실관계는 이 판결문에 없다. 정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다.",
    "same_case_doctrine": []
   }
  ]

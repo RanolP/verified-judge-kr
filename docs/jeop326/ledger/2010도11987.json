@@ -402,13 +402,9 @@
    "doctrines_used": [],
    "unproved_kind": "court_undetermined",
    "unproved_reason": "범칙행위의 일시 착오 기재 여부와 어느 공소사실에 관한 것인지를 더 심리하라며 파기환송했다. 동일성은 \"동일한 것이라고 볼 여지가 크다\", \"동일한 사건일 여지도 있다\"고만 했다. 범칙금 납부에 확정판결에 준하는 효력이 있다는 데까지만 증명했다.",
-   "note": "환송 뒤의 상고심은 2011도6858이다.",
+   "note": "환송 뒤의 상고심은 2011도6858이다. 정의를 되풀이하거나 결론에 닿지 않는 명제여서 부분 증명으로 두지 않았다.",
    "status": "unproved",
    "model": "prior := some .minorNotice\nnoticeIssued := some true\nnoticePaid := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f3]"
-   },
    "same_case_doctrine": []
   }
  ]

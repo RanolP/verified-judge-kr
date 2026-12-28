@@ -96,11 +96,6 @@
      "prop": "w.sameIndictment = some false",
      "quote": "즉결심판이 청구된 위반 내용과 동일성 있는 범죄사실에 대하여 약식명령을 청구하였다",
      "note": "경찰서장의 즉결심판청구와 별개인 검사의 약식명령 청구다."
-    },
-    {
-     "name": "f3",
-     "src": "whole",
-     "prop": "w.laterCoversAll = none"
     }
    ],
    "assessments": [
@@ -114,13 +109,12 @@
    ],
    "goal": "Dismiss327 w",
    "doctrines_used": [
-    "separate_indictment",
-    "addition_as_amendment"
+    "separate_indictment"
    ],
    "status": "proved",
-   "proof": "exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], by simp [hf.f3], Or.inl ha.a1⟩",
+   "proof": "exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], Or.inl ha.a1⟩",
    "model": "earlierPending := some true\nsameIndictment := some false\nrelation := some .sameFact\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "note": "원심은 제327조 제2호(절차 무효) \"또는\" 제3호(이중기소)라고 했다. 제3호 쪽으로 증명했다.",
+   "note": "원심은 제327조 제2호(절차 무효) \"또는\" 제3호(이중기소)라고 했다. 제3호 쪽으로 증명했다. 정식재판이 청구된 즉결심판 사건이 계속 중인 공소라는 것은 s7의 법리(즉결심판청구는 공소제기와 같은 소송행위다)에 기댄다.",
    "same_case_doctrine": []
   }
  ]

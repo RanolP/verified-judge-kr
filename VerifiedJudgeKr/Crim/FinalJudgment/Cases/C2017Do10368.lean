@@ -23,14 +23,12 @@ namespace I1
 [s9] 원문: "위와 같은 원심의 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "검사가 정식재판을 청구한 즉결심판 사건에 대하여 법원에 사건기록과 증거물을 그대로 송부하지 아니하고" -/
   f1 : w.earlierPending = some true
   /-- [s8] 원문: "즉결심판이 청구된 위반 내용과 동일성 있는 범죄사실에 대하여 약식명령을 청구하였다" -/
   f2 : w.sameIndictment = some false
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.laterCoversAll = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.relation = some .sameFact
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
-  exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], by simp [hf.f3], Or.inl ha.a1⟩
+  exact dismiss_of_double w ⟨hf.f1, by simp [hf.f2], Or.inl ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +49,7 @@ def model : World :=
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

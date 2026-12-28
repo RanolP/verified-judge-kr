@@ -159,13 +159,9 @@
    "doctrines_used": [],
    "unproved_kind": "other",
    "unproved_reason": "순환: 안전운전의무 불이행(범칙행위)과 교통사고처리특례법위반죄의 동일성이 다툰 바로 그 점이고 이 법원이 원심의 동일성 판단을 뒤집었으므로 \"별개의 행위\"라는 판단을 전제로 받지 않았다. 범칙금 납부에 확정판결에 준하는 효력이 있다는 데까지만 증명했다.",
-   "note": "주문은 파기환송이지만 이중처벌이 아니라는 결론이 분명해 not_barred로 적었다.",
+   "note": "주문은 파기환송이지만 이중처벌이 아니라는 결론이 분명해 not_barred로 적었다. 확정된 처분이 있다는 것은 결론(효력이 미치지 않는다)의 일부가 아니어서 부분 증명으로 두지 않았다.",
    "status": "unproved",
    "model": "prior := some .trafficNotice\nnoticeIssued := some true\nnoticePaid := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "partial": {
-    "goal": "HasFinalForce w",
-    "proof": "simp [HasFinalForce, hf.f1, hf.f3]"
-   },
    "same_case_doctrine": []
   }
  ]

@@ -28,8 +28,7 @@
    "¬ Entrapment w",
    "¬ DoubleCharge w",
    "¬ ReindictBar w",
-   "¬ CorpGone w",
-   "¬ Unfiled w"
+   "¬ CorpGone w"
   ],
   "undetermined": [],
   "outside": []
@@ -45,13 +44,13 @@
  },
  "whole_text_fields": [
   "noticePaid",
-  "noticeObjected",
   "quickClaimRejected",
   "noticeAfterAccusation",
   "savingClause",
   "signatureCured",
   "sameIndictment",
-  "laterCoversAll"
+  "protectionRevoked",
+  "splitByOther"
  ],
  "evaluative": [
   "relation",
@@ -92,13 +91,15 @@
   "Dismiss328",
   "itemNo",
   "Split",
-  "Unfiled"
+  "Unfiled",
+  "EndsAfterOf"
  ],
  "doctrines": {
   "cutoff_judgment": {
-   "text": "판결의 효력은 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(항소심이 열렸으면 항소심 선고시)까지의 행위에 미친다",
+   "text": "판결의 효력은 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(항소심이 열렸으면 항소심 선고시)까지의 행위에 미친다. 항소이유서 미제출로 항소가 결정 기각되었으면 그 결정시까지다",
    "sources": [
-    "82도2829"
+    "82도2829",
+    "93도836"
    ]
   },
   "cutoff_order": {
@@ -147,7 +148,7 @@
    ]
   },
   "notice_objection": {
-   "text": "범칙자가 이의를 신청했으면 통고처분에 따른 제한이 없다",
+   "text": "범칙자가 이의를 신청했으면 경찰서장은 납부기간 전에도 즉결심판을 청구할 수 있다",
    "sources": [
     "2021도15467"
    ]
@@ -216,16 +217,17 @@
    ]
   },
   "addition_as_amendment": {
-   "text": "먼저 기소된 사실까지 합쳐 포괄일죄로 심판을 구하는 추가기소는 공소장변경으로 보아 실체판단한다",
+   "text": "먼저 기소된 사실까지 합치거나 빠진 부분을 보태는 추가기소(포괄일죄·상상적 경합)는 공소장변경의 취지로 보아 실체판단한다",
    "sources": [
+    "2012도2087",
+    "93도2178",
     "96도1698"
    ]
   },
   "signature": {
    "text": "검사의 기명날인 또는 서명이 없는 공소장에 의한 공소제기는 보완하지 않으면 무효다",
    "sources": [
-    "2007도4961",
-    "2019도17150"
+    "2007도4961"
    ]
   },
   "entrapment": {
@@ -241,7 +243,7 @@
    ]
   },
   "new_evidence": {
-   "text": "다른 중요한 증거는 공소취소 전에 가지고 있던 증거 밖의 증거로서 더하면 충분히 유죄의 확신을 가질 정도의 것이다",
+   "text": "다른 중요한 증거는 공소취소 전에 가지고 있던 증거 밖의 증거로서 더하면 충분히 유죄의 확신을 가질 정도의 것이다. 공소취소 전에 충분히 수집·조사해 낼 수 있었던 증거는 들지 않는다",
    "sources": [
     "2020도16827",
     "77도1308"
@@ -262,8 +264,9 @@
    ]
   },
   "split": {
-   "text": "중간에 같은 습벽의 범행에 대한 확정판결이 있으면 상습범의 일죄성이 그 앞뒤로 나뉜다",
+   "text": "중간에 동종의 죄에 관한 확정판결이 있으면 포괄일죄가 그 앞뒤로 나뉜다",
    "sources": [
+    "2008도1857",
     "2018도20698",
     "99도2744"
    ]
