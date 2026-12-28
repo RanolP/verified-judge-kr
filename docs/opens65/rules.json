@@ -1,0 +1,430 @@
+{
+ "area": "opens65",
+ "title": "공무원연금 감액·재직기간 합산·급여 시효 (공무원연금법 제65조·제25조·제26조·제88조, 군인연금법 제38조·제5조·제52조)",
+ "lean_ns": "VJK.Admin.PublicPension",
+ "lean_dir": "VerifiedJudgeKr/Admin/PublicPension",
+ "rules_module": "VerifiedJudgeKr.Admin.PublicPension.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "ground": [
+   "Ground w .old",
+   "Ground w .amended"
+  ],
+  "no_ground": [
+   "¬ Ground w .old",
+   "¬ Ground w .amended"
+  ],
+  "reduce": [
+   "ReducedThroughout w"
+  ],
+  "no_reduce": [
+   "NowhereReduced w"
+  ],
+  "withheld": [
+   "Withheld w"
+  ],
+  "not_withheld": [
+   "¬ Withheld w"
+  ],
+  "barred": [
+   "Expired w",
+   "FinallyBarred w"
+  ],
+  "not_barred": [
+   "¬ Expired w",
+   "AbusivelyRaised w"
+  ],
+  "counted": [
+   "Counted w"
+  ],
+  "not_counted": [
+   "¬ Counted w"
+  ],
+  "repay": [
+   "RepaymentDuty w"
+  ],
+  "no_repay": [
+   "¬ RepaymentDuty w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "ground": "급여 감액사유에 해당한다",
+  "no_ground": "급여 감액사유에 해당하지 않는다",
+  "reduce": "문제된 급여분을 감액할 수 있다",
+  "no_reduce": "문제된 급여분을 감액할 수 없다",
+  "withheld": "급여 전액을 지급하지 않는 사유에 해당한다",
+  "not_withheld": "급여 전액을 지급하지 않는 사유에 해당하지 않는다",
+  "barred": "급여를 받을 권리가 시효로 소멸했다",
+  "not_barred": "급여를 받을 권리가 시효로 소멸했다고 할 수 없다",
+  "counted": "재직기간에 합산·산입된다",
+  "not_counted": "재직기간에 합산·산입되지 않는다",
+  "repay": "합산반납금(이자)을 낼 의무가 있다",
+  "no_repay": "합산반납금(이자)을 낼 의무가 없다",
+  "undetermined": "결론을 내지 않았다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "followingOrder",
+  "breachIsMisuse",
+  "privateMoneyCovered",
+  "mainReason",
+  "sufficientAlone",
+  "stabilityPrevails",
+  "abuse",
+  "militaryReduction",
+  "removalClauseInForce",
+  "oldTextSurvives",
+  "deadlineMet",
+  "otherSocialService"
+ ],
+ "rule_predicates": [
+  "InService",
+  "ExemptNegligence",
+  "Counts",
+  "Final",
+  "Governs",
+  "RoleOk",
+  "SentenceGround",
+  "ExpulsionGround",
+  "Covered",
+  "RemovalGround",
+  "Ground",
+  "StruckReaches",
+  "StruckLimited",
+  "PayReached",
+  "SentenceReduces",
+  "ReducedAt",
+  "InDue",
+  "ReducedThroughout",
+  "NowhereReduced",
+  "benefitCut",
+  "allowanceCut",
+  "reducedBenefit",
+  "TreasonClauseApplies",
+  "Withheld",
+  "AccruedOn",
+  "exerciseDate",
+  "fiveYearsAfter",
+  "Late",
+  "Expired",
+  "FinallyBarred",
+  "AbusivelyRaised",
+  "NoStatus",
+  "WithinTenure",
+  "AppliedInTime",
+  "ProperlyApplied",
+  "PriorCounted",
+  "ConscriptCounted",
+  "SocialServiceCounted",
+  "Counted",
+  "VoidDismissal",
+  "RepaymentDuty"
+ ],
+ "doctrines": {
+  "service_related_or_not": {
+   "text": "재직 중의 사유는 재직 중에 생긴 사유를 말하고 직무와 관련이 있는지는 묻지 않는다",
+   "sources": [
+    "95누14046"
+   ]
+  },
+  "annulled_removal_period": {
+   "text": "해임이 취소되어 복직했어도 해임되어 공무를 맡지 않던 기간의 범행은 재직 중의 사유가 아니다",
+   "sources": [
+    "2005두3646"
+   ]
+  },
+  "concurrent_crimes": {
+   "text": "재직 중의 죄와 퇴직 뒤의 죄에 하나의 금고 이상의 형이 선고되면 재직 중의 사유로 금고 이상의 형을 받은 것이다",
+   "sources": [
+    "2005두8740",
+    "2020두40693"
+   ]
+  },
+  "treason_in_service": {
+   "text": "전액 지급제한도 재직 중의 범행이어야 한다",
+   "sources": [
+    "2000두4514"
+   ]
+  },
+  "origin_scheme_governs": {
+   "text": "다른 연금법의 기간을 합산해도 그 기간에 대응하는 급여의 제한·환수는 종전 연금법에 따른다",
+   "sources": [
+    "99두7258",
+    "2014다234032"
+   ]
+  },
+  "merged_is_continuous": {
+   "text": "같은 연금법 안에서 합산한 기간은 연속해 재직한 것으로 보아 재임용 뒤의 사유로 전체 급여를 감액한다",
+   "sources": [
+    "2007다56876"
+   ]
+  },
+  "school_clerk": {
+   "text": "사립학교 사무직원은 금고 이상의 형으로 정관·취업규칙 등에 따라 퇴직한 경우에만 감액 규정을 준용한다",
+   "sources": [
+    "2002다19933"
+   ]
+  },
+  "mixed_removal_grounds": {
+   "text": "여러 징계사유가 겹칠 때 금품·공금 사유가 주된 사유가 아니고 그것만으로 해임할 정도도 아니면 제3호에 해당하지 않는다",
+   "sources": [
+    "2011두11488"
+   ]
+  },
+  "giving_counts": {
+   "text": "금품 수수는 주는 행위와 받는 행위를 모두 말하고, 자기 지위·직무에 관한 청탁으로 준 것도 든다",
+   "sources": [
+    "2017두46127"
+   ]
+  },
+  "installments_after_2010": {
+   "text": "급여사유가 개정법 시행 전에 생겼어도 시행 뒤 이행기가 오는 연금은 개정법에 따라 감액한다. 2009년에 이행기가 온 급여는 감액할 근거가 없다",
+   "sources": [
+    "2013두26552",
+    "2014다12270"
+   ]
+  },
+  "struck_reaches_pending": {
+   "text": "부칙에 대한 위헌결정은 그때 법원에 계속 중이던 사건에 미친다",
+   "sources": [
+    "2011두22273",
+    "2011두29083",
+    "2015다233982"
+   ]
+  },
+  "struck_limited": {
+   "text": "일반사건에서는 법적 안정성·신뢰보호를 위해 위헌결정의 소급효가 제한될 수 있다",
+   "sources": [
+    "2015다233982"
+   ]
+  },
+  "pardon_irrelevant": {
+   "text": "형 선고 뒤의 사면·복권은 감액사유 해당에 영향이 없다",
+   "sources": [
+    "2011두22273"
+   ]
+  },
+  "accrual_forfeiture": {
+   "text": "당연퇴직자의 퇴직급여청구권은 당연퇴직 때부터 시효가 진행하고, 몰랐다는 사정은 법률상 장애가 아니다",
+   "sources": [
+    "2011두242"
+   ]
+  },
+  "accrual_survivor": {
+   "text": "유족연금의 급여사유 발생일은 사망한 때다",
+   "sources": [
+    "2007두18314",
+    "2018두46780"
+   ]
+  },
+  "accrual_disability": {
+   "text": "장해보상금의 급여사유는 폐질상태가 확정된 때 생긴다",
+   "sources": [
+    "92누12629"
+   ]
+  },
+  "accrual_pension_start": {
+   "text": "개시연령이 정해진 퇴직연금의 급여사유는 지급이 시작되는 시점에 생긴다(하급심)",
+   "sources": [
+    "2025구합54475"
+   ]
+  },
+  "nullity_suit": {
+   "text": "파면처분 무효확인의 소는 퇴직급여청구권의 시효를 중단시키지 않는다",
+   "sources": [
+    "90누2024"
+   ]
+  },
+  "basic_right_no_prescription": {
+   "text": "구체적 유족연금수급권은 독립해 시효에 걸리지 않고 월별 수급권만 연금지급일부터 5년의 시효에 걸린다",
+   "sources": [
+    "2018두46780"
+   ]
+  },
+  "no_status": {
+   "text": "당연퇴직 뒤의 사실상 근무기간, 신분을 잃고 다시 임용될 때까지의 기간, 공무원 신분이 아닌 기간은 재직기간이 아니다",
+   "sources": [
+    "95누6496",
+    "2001두205",
+    "2001다61012",
+    "2009두416",
+    "96누6417"
+   ]
+  },
+  "apply_in_office": {
+   "text": "재직기간 합산신청은 재직 중인 공무원만 할 수 있다",
+   "sources": [
+    "2014두43264",
+    "2015두35789"
+   ]
+  },
+  "deadline_unknown_irrelevant": {
+   "text": "신청기한을 알지 못했다는 사정은 기한의 적용을 막지 않는다",
+   "sources": [
+    "2000두2211"
+   ]
+  },
+  "injury_pensioner": {
+   "text": "상이연금을 받는 퇴직군인은 합산할 수 있는 퇴직군인이 아니다",
+   "sources": [
+    "2014두41534"
+   ]
+  },
+  "conscript_automatic": {
+   "text": "2000. 12. 30. 개정 전에는 현역병 복무기간이 신청 없이 당연히 산입된다",
+   "sources": [
+    "86누142",
+    "2001두7695"
+   ]
+  },
+  "conscript_in_prior": {
+   "text": "종전 재직기간에 이미 산입된 현역병 복무기간만 따로 떼어 합산을 신청할 수 없다",
+   "sources": [
+    "2001두7695"
+   ]
+  },
+  "exit_at_midnight": {
+   "text": "면직일 0시에 신분을 잃으므로 그날 시행된 개정법의 적용을 받지 않는다",
+   "sources": [
+    "85누531"
+   ]
+  },
+  "cadet": {
+   "text": "무관후보생 교육기간은 군인연금법상 복무기간이 아니다",
+   "sources": [
+    "2004두14748"
+   ]
+  },
+  "temporary_by_decree": {
+   "text": "소급통산의 잡급직원·전문직원에 대통령령으로 정하는 임시직원은 들지 않는다",
+   "sources": [
+    "89누7870"
+   ]
+  },
+  "lapsed_no_repayment": {
+   "text": "시효로 소멸해 받지 못한 퇴직급여는 합산반납금의 대상이 아니다",
+   "sources": [
+    "2012두22133"
+   ]
+  },
+  "void_dismissal": {
+   "text": "위헌인 규정에 의한 면직은 무효여서 퇴직 뒤 재임용된 경우의 합산 규정을 적용하지 않는다",
+   "sources": [
+    "92누12247"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/공무원연금법/법률.md",
+   "article": "제65조",
+   "note": "형벌 등에 따른 급여의 제한. 2018. 9. 21. 전 제64조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "b0f28aaf50e88b395d97f02417f35dbd067bfb595ef7edb2685c63445f7e125f"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/공무원연금법/법률.md",
+   "article": "제25조",
+   "note": "재직기간의 계산. 전 제23조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "866e286b3e9a85cc905dab50142c28ea3eb07e2e2ba1b15d7c6144f046fedb5d"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/공무원연금법/법률.md",
+   "article": "제26조",
+   "note": "재직기간의 합산방법. 전 제24조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "97e6443146147855588d79b8c282373c85344115b475e3b0975474ecff6f24db"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/공무원연금법/법률.md",
+   "article": "제88조",
+   "note": "시효. 전 제81조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "1139585585dd8c2efa8b46da57ca7bd22e5fb56b2661853c7c2d19333a47c26c"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/공무원연금법/시행령.md",
+   "article": "제61조",
+   "note": "감액 비율과 시기. 전 제55조",
+   "versions": [
+    {
+     "promulgation": "",
+     "effective": "",
+     "sha256": "93f3990240cb9182a6eb64dd74943fbb4488de59b396afa07abca052e4687eee"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/군인연금법/법률.md",
+   "article": "제38조",
+   "note": "형벌 등에 의한 급여의 제한. 전 제33조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "73a6b4599ff367048f905fc464c931011596aec94304ea27c0af7e67425d4c7a"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/군인연금법/법률.md",
+   "article": "제5조",
+   "note": "복무기간의 계산",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "8f61dcaf52bb7de8c288d17736a24be411b6876089ae68a15ff3ce822fb5944f"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/군인연금법/법률.md",
+   "article": "제52조",
+   "note": "시효. 전 제8조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "aa5c44c6f9690f1fd09dac62001e79f3f77c83d56ba8d188bd2323b569d2c0da"
+    }
+   ]
+  },
+  {
+   "path": "legalize-kr kr/사립학교교직원연금법/법률.md",
+   "article": "제42조",
+   "note": "공무원연금법 준용",
+   "versions": [
+    {
+     "promulgation": "",
+     "effective": "",
+     "sha256": "686376df138aaababda064bd88edd09ff00a7eb1416f29f4097c5f65524609cf"
+    }
+   ]
+  }
+ ]
+}
