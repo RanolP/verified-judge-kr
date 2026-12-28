@@ -1,0 +1,220 @@
+{
+ "case": "86도2021",
+ "area": "confisc48",
+ "module": "C86Do2021",
+ "source": "형사/대법원/대법원_1986-12-23_86도2021.md",
+ "source_sha256": "531ce8020b9a7dbf921ebaf933db9b3895af196eb64fe1b5236367bf099696b6",
+ "court": "대법원",
+ "date": "1986-12-23",
+ "title": "특정범죄가중처벌등에관한법률위반·뇌물수수",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "형법 제129조 / 나.",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "형법 제134조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인들",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 동양종합법무법인 담당변호사 조헌발(피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "광주고등법원 1986.8.29 선고 86노83 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1. 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "1 본인의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "원심이 채택한 증거에 의하면, 피고인이 공소외",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "인으로부터 받은돈 200만원은 피고인이 직무에 관하여 그 판시와 같은 부정한 청탁을 받고 뇌물로 받은 것이라는 판시(다)의 범죄사실도 넉넉히 인정할 수 있고, 소론과 같이 대차관계로 빌렸던 것이라고 볼 수 없으며, 그 사실인정 및 증거취사의 과정에 아무런 위법이 없으므로 논지 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "2. 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "2의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "원심이 채택한 증거에 의하면, 피고인에 대한 판시수뢰 범죄사실이 모두 인정되고, 거기에 증거취사를 잘못하여 사실을 그릇 인정한 위법이 있음을 찾아볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "또",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "뇌물을 일단 영득의 의사로 수수한 것이라면 뒤에 이를 반환하였다 하더라도 뇌물죄의 성립에 영향이 없는 것이므로 피고인이 소론과 같이 받았던 돈을 모두 반환했다하여 피고인의 행위가 뇌물죄를 구성하지 않게 되는것은 아니며, 기록에 비추어 살펴보면, 피고인이 받은 뇌물 그 자체를 반환한 것이라고 보기 어려우니 피고인으로부터 수뢰액에 해당하는 900,000원을 추징한 원심의 조치에도 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "논지 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "3. 피고인이",
+   "class": "procedure"
+  },
+  {
+   "id": "s20",
+   "text": "1의 국선변호인의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "피고인이 공소외",
+   "class": "fact"
+  },
+  {
+   "id": "s22",
+   "text": "김복수로부터 1985.6.초에 교부받은 뇌물 200만 상당액을 1985.9.3에 이르러",
+   "class": "fact"
+  },
+  {
+   "id": "s23",
+   "text": "위 김복수의 거래은행구좌에 온라인으로 입금하여 반환한 사실은 기록에 나타난 관계증거에 비추어 명백하다.",
+   "class": "fact"
+  },
+  {
+   "id": "s24",
+   "text": "그러나 그 반환의 시기와 기록에 나타난 제반 반환경위에 비추어 보면 피고인이 반환하였다는 돈 200만원이 바로 뇌물로 교부받았던 돈이었다고 인정하기 어려우니 원심이 그 가액상당을 수뢰자인 피고인으로부터 추징한 조치는 적법하고, 거기에 소론과 같이 채증법칙위반의 사실오인이나 몰수, 추징에 관한법리오해의 위법이 있다고 볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s25",
+   "text": "논지도 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s26",
+   "text": "4. 결국 논지는 모두 이유없으므로 상고를 모두 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s27",
+   "text": "대법관 이준승(재판장) 오성환 이병후 윤관",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86도2021-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "석 달 뒤 같은 금액을 반환한 뇌물의 추징",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s24",
+    "quote": "원심이 그 가액상당을 수뢰자인 피고인으로부터 추징한 조치는 적법하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m3",
+     "quote": "형법 제134조",
+     "prop": "w.basis = .bribe134",
+     "note": "참조조문(편집자 표기)이다. 이유 문장에는 적용 법조를 사실로 말하는 구절이 따로 없다."
+    },
+    {
+     "name": "f2",
+     "src": "s22",
+     "quote": "1985.6.초에 교부받은 뇌물 200만 상당액",
+     "prop": "w.link = some .bribeTaken"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "1985.6.초에 교부받은 뇌물 200만 상당액",
+     "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "판시(다)의 범죄사실도 넉넉히 인정할 수 있고",
+     "prop": "w.crimeFact = some .convicted"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "뇌물 200만 상당액",
+     "prop": "w.quantifiable = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "returned_equivalent"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "인정된 사실은 석 달 뒤 200만 원을 증뢰자의 은행구좌에 온라인으로 입금해 반환했다는 것이다(s21~s23). 돌려준 돈이 받았던 바로 그 돈인지가 다툼이므로 \"바로 뇌물로 교부받았던 돈이었다고 인정하기 어려우니\"(s24)에서 flow = returnedEquivalent나 state = gone을 받으면 순환이다. 받은 돈을 소비하거나 예금했다는 인정 구절은 따로 없고, 온라인 입금으로 반환한 사실에서 그것을 끌어내는 규칙도 없다.",
+   "model": "basis := .bribe134\nlink := some .bribeTaken\nside := some .taker\ncrimeFact := some .convicted\nquantifiable := some true",
+   "note": "피고인 1의 200만 원에 관한 쟁점이다. 피고인 2의 90만 원도 받은 뇌물 그 자체를 반환한 것이라고 보기 어렵다고 하여 추징을 유지했다(s17).",
+   "same_case_doctrine": []
+  }
+ ]
+}
