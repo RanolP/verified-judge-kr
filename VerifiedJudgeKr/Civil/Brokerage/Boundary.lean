@@ -136,4 +136,19 @@ def onlyLicense : World :=
 example : Violation onlyLicense := Or.inr ⟨rfl, rfl⟩
 example : ¬ GroundMet onlyLicense := by simp [GroundMet, RegistrationLending, onlyLicense, World.base]
 
+/-- 직접 거래: 의뢰한 사람만 바꾼 세계. -/
+def selfDeal (owner agent : Option Bool) : World :=
+  { World.base with
+    charge := some .selfDeal, isBrokerEtc := some true, dealRole := some .principal
+    requested := owner, requestedByAgent := agent }
+
+/-- 소유자 본인이 아니라 그 대리인에게서 의뢰를 받았어도 직접 거래의 금지에 걸린다. 고치기 전 규칙은 의뢰인이 소유자 본인인지를
+구별하지 못했고, `requested`를 본인의 의뢰로 읽으면 이 세계에서 위반이 아니라는 잘못된 결론이 섰다. -/
+example : Violation (selfDeal (some false) (some true)) := ⟨rfl, Or.inr rfl, rfl⟩
+/-- 본인에게서도 대리인에게서도 의뢰를 받지 않았으면 위반이 아니다. -/
+example : ¬ Violation (selfDeal (some false) (some false)) := by simp [Violation, selfDeal]
+/-- 본인에게서 의뢰를 받지 않았다는 것만으로는 위반이 아니라고 끌어낼 수 없다. -/
+example : ¬ ∀ w : World, w.charge = some .selfDeal → w.requested = some false → ¬ Violation w :=
+  fun h => h (selfDeal (some false) (some true)) rfl rfl ⟨rfl, Or.inr rfl, rfl⟩
+
 end VJK.Civil.Brokerage.Boundary

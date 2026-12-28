@@ -25,20 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: agent_is_client
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "중개업의 허가를 받은 중개업자로서" -/
   f1 : w.isBrokerEtc = some true
-  /-- [s7] 원문: "공소외 김기원 소유의 부동산을 매도하여 달라는 의뢰를 받고" -/
-  f2 : w.requested = some true
+  /-- [s7] 원문: "공소외 엄준섭으로부터 공소외 김기원 소유의 부동산을 매도하여 달라는 의뢰를 받고" -/
+  f2 : w.requestedByAgent = some true
   /-- [s7] 원문: "공소외 안정희와 공동으로 (자신이 금 5,500,000원, 안정희가 금 6,000,000원을 출자하여) 매수한 사실" -/
   f3 : w.dealRole = some .principal
   /-- [s12] 원문: "부동산중개업법 제15조 제5호" -/
   f4 : w.charge = some .selfDeal
+  /-- [s11] 원문: "위 부동산의 소유자인 김기원을 대리한 엄준섭과 직접거래를 한 이상" -/
+  f5 : w.requestedByAgent = some true
 
 theorem holding (w : World) (hf : Findings w) : Violation w := by
   simp only [Violation, hf.f4]
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+  exact ⟨hf.f1, Or.inr hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,12 +48,12 @@ theorem holding (w : World) (hf : Findings w) : Violation w := by
 def model : World :=
   { World.base with
     isBrokerEtc := some true
-    requested := some true
+    requestedByAgent := some true
     dealRole := some .principal
     charge := some .selfDeal }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

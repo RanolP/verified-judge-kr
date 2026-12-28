@@ -198,8 +198,12 @@ structure World where
   dealRole : Option DealRole
   /-- 행위의 단계. -/
   stage : Option Stage
-  /-- 다른 사람의 의뢰를 받았는지. 직접 거래가 문제 된 사건에서는 그 거래의 상대방(그 대리인·수임인 포함)에게서 의뢰를 받았는지. -/
+  /-- 다른 사람의 의뢰를 받았는지. 직접 거래가 문제 된 사건에서는 그 거래의 상대방 본인(소유자 등)에게서 의뢰를 받았는지만 적고,
+  그 대리인·수임인에게서 받은 것은 `requestedByAgent`에 적는다. -/
   requested : Option Bool
+  /-- 직접 거래가 문제 된 사건에서, 그 거래의 상대방 본인에게서 대리권을 받은 대리인이나 사무의 처리를 위탁받은 수임인에게서
+  의뢰를 받았는지. 그 사람도 중개의뢰인인지는 `Violation`의 규칙이 정한다. -/
+  requestedByAgent : Option Bool
   /-- 거래를 알선한 횟수·모습. -/
   pattern : Option Pattern
   /-- 행위한 날(중개·계약·손해를 일으킨 행위). -/
@@ -633,7 +637,8 @@ def Lending (w : World) : Prop :=
 * 증서: 그 매매·교환을 중개하거나 매매를 업으로 했다. [법리] 분양권이나 당첨권 자체의 거래는
   증서의 거래가 아니다(89도1885, 89도1886, 2021도17722). 공급받을 지위를 나타내는 증서(이른바 딱지 등)는 `paperBanned`로 본다.
 * 초과 보수에서 중개행위의 대가가 아닌 돈은 보수가 아니다([법리] 2004도5271).
-* 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494). -/
+* 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494).
+  [법리] 중개의뢰인에는 소유자만이 아니라 그 대리인이나 거래 사무의 처리를 위탁받은 수임인도 든다(90도1872). -/
 def Violation (w : World) : Prop :=
   match w.charge with
   | some .unregistered =>
@@ -648,7 +653,8 @@ def Violation (w : World) : Prop :=
        | some .designatedUnit | some .assuredUnit | some .allotmentRight => False
        | _ => w.paperBanned)
   | some .selfDeal =>
-      w.isBrokerEtc = some true ∧ w.requested = some true ∧ w.dealRole = some .principal
+      w.isBrokerEtc = some true ∧ (w.requested = some true ∨ w.requestedByAgent = some true) ∧
+        w.dealRole = some .principal
   | some .dualAgency => w.isBrokerEtc = some true ∧ w.dualAgent = some true
   | some .lending => Lending w
   | some .secondOffice => SecondOffice w
@@ -786,6 +792,7 @@ def World.base : World where
   dealRole := none
   stage := none
   requested := none
+  requestedByAgent := none
   pattern := none
   actDate := none
   registered := none

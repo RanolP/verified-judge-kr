@@ -117,8 +117,9 @@
     {
      "name": "f2",
      "src": "s7",
-     "quote": "공소외 김기원 소유의 부동산을 매도하여 달라는 의뢰를 받고",
-     "prop": "w.requested = some true"
+     "quote": "공소외 엄준섭으로부터 공소외 김기원 소유의 부동산을 매도하여 달라는 의뢰를 받고",
+     "prop": "w.requestedByAgent = some true",
+     "note": "의뢰한 사람은 소유자(김기원)가 아니라 엄준섭이다. 엄준섭이 소유자의 대리인이라는 사실은 f5가 인용한다"
     },
     {
      "name": "f3",
@@ -132,6 +133,13 @@
      "quote": "부동산중개업법 제15조 제5호",
      "prop": "w.charge = some .selfDeal",
      "note": "문제 된 금지행위가 무엇인지만 옮긴다"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "위 부동산의 소유자인 김기원을 대리한 엄준섭과 직접거래를 한 이상",
+     "prop": "w.requestedByAgent = some true",
+     "note": "f2의 의뢰인 엄준섭이 소유자의 대리인이라는 사실을 인용한다. 그가 중개의뢰인에 드는지는 규칙(agent_is_client)이 정한다"
     }
    ],
    "goal": "Violation w",
@@ -140,9 +148,9 @@
     "agent_is_client"
    ],
    "status": "proved",
-   "proof": "simp only [Violation, hf.f4]\nexact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "isBrokerEtc := some true\nrequested := some true\ndealRole := some .principal\ncharge := some .selfDeal",
-   "note": "다투어진 점은 소유자의 대리인·수임인도 중개의뢰인인지다. 규칙은 이 판결의 법리에 따라 의뢰인을 소유자로 한정하지 않는다.",
+   "proof": "simp only [Violation, hf.f4]\nexact ⟨hf.f1, Or.inr hf.f2, hf.f3⟩",
+   "model": "isBrokerEtc := some true\nrequestedByAgent := some true\ndealRole := some .principal\ncharge := some .selfDeal",
+   "note": "다투어진 점은 소유자의 대리인·수임인도 중개의뢰인인지다. 대리인에게서 의뢰를 받았다는 사실만 전제로 받고(requestedByAgent), 그 사람도 의뢰인이라는 답은 이 판결의 법리(agent_is_client)를 적은 규칙에서 나온다.",
    "assessments": [],
    "same_case_doctrine": [
     "agent_is_client"

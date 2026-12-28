@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : Violation w ∧ w.dealRole = some .principal := by
   refine ⟨?_, hf.f4⟩
   simp only [Violation, hf.f1]
-  exact ⟨hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms partial_holding
 
