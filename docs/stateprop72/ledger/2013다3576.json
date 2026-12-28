@@ -143,7 +143,7 @@
      "name": "f2",
      "src": "s17",
      "quote": "원고가 2007. 2. 28.과 2007. 5. 18.에 피고에게 이 사건 각 부동산을 무단으로 점유·사용하고 있음을 이유로 국유재산법에 근거하여 변상금 부과처분을 하였더라도",
-     "prop": "w.interrupts = [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]"
+     "prop": "(⟨.paymentNotice, .surcharge, 20070228, none⟩ : Interrupt) ∈ w.interrupts ∧ (⟨.paymentNotice, .surcharge, 20070518, none⟩ : Interrupt) ∈ w.interrupts"
     }
    ],
    "assessments": [],
@@ -152,9 +152,9 @@
     "surcharge_no_interrupt_civil"
    ],
    "status": "proved",
-   "proof": "refine ⟨by simp [hf.f2], ?_⟩\nintro i hi\nrw [hf.f2] at hi\nsimp at hi\nrcases hi with rfl | rfl <;> simp [Interrupts, hf.f1]",
+   "proof": "refine ⟨⟨_, hf.f2.1, rfl⟩, fun i hr h => ?_⟩\nhave h1 := h.1\nrw [hf.f1, hr] at h1\nsimp at h1",
    "model": "claim := some .ownerUnjust\ninterrupts := [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]",
-   "note": "판결문이 다룬 중단 사유(두 번의 변상금 부과)만 적었다. 다시 진행한 날은 적혀 있지 않아 none이다.",
+   "note": "원고가 내세운 중단 사유(두 번의 변상금 부과)가 있었다는 것만 받는다. 전에는 중단 사유 목록이 이 두 건과 같다고 적어 \"다른 중단 사유는 없다\"까지 받았으나 그런 구절은 없다. 증명한 결론은 변상금 부과·징수권의 행사로는 시효가 끊기지 않는다는 것이고, 시효가 완성되었다는 것이 아니다. 다시 진행한 날은 적혀 있지 않아 none이다.",
    "same_case_doctrine": [
     "surcharge_no_interrupt_civil"
    ]

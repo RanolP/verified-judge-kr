@@ -579,9 +579,10 @@ def Extinct (w : World) : Prop :=
       i.restart.isSome ∧ i.kind ≠ .suit) ∧
     ∃ e, w.exercised = some e ∧ ∀ s, RunsFrom w s → fiveYearsAfter s < e
 
-/-- 중단 사유로 적힌 행위가 행사된 권리의 시효를 끊지 못한다. -/
+/-- 변상금의 부과·징수가 있었고, 변상금 부과·징수권의 행사는 (어느 것이든) 행사된 권리의 시효를 끊지 못한다.
+변상금 아닌 다른 중단 사유가 있는지는 말하지 않는다. 따라서 시효가 완성되었다는 뜻이 아니다. -/
 def NoInterruption (w : World) : Prop :=
-  w.interrupts ≠ [] ∧ ∀ i ∈ w.interrupts, ¬ Interrupts w i
+  (∃ i ∈ w.interrupts, i.right = .surcharge) ∧ ∀ i : Interrupt, i.right = .surcharge → ¬ Interrupts w i
 
 /-! ## 권리 실현의 길 -/
 
@@ -833,8 +834,18 @@ example :
 
 /-- 변상금 납입고지는 민사상 부당이득반환채권의 시효를 끊지 못한다. -/
 example : NoInterruption { World.base with claim := some .ownerUnjust, interrupts := [⟨.paymentNotice, .surcharge, 20000101, none⟩] } := by
-  refine ⟨by simp, ?_⟩
-  simp [Interrupts]
+  refine ⟨by simp, fun i hr h => ?_⟩
+  have h1 := h.1
+  simp [hr] at h1
+
+/-- 변상금 부과가 시효를 끊지 못한다는 결론은 다른 중단 사유가 없다는 뜻이 아니다. 소 제기로 끊긴 세계에서도 그 결론은 선다
+(고치기 전에는 중단 사유가 변상금 부과뿐이라고 받아야만 섰다). -/
+example :
+    let w : World := { World.base with claim := some .ownerUnjust, interrupts := [⟨.paymentNotice, .surcharge, 20000101, none⟩, ⟨.suit, .ownerUnjust, 20010101, none⟩] }
+    NoInterruption w ∧ ∃ i ∈ w.interrupts, Interrupts w i := by
+  refine ⟨⟨by simp, fun i hr h => ?_⟩, ⟨.suit, .ownerUnjust, 20010101, none⟩, by simp, by simp [Interrupts]⟩
+  have h1 := h.1
+  simp [hr] at h1
 
 /-- 국가가 민사채권 자체를 납입고지했으면 그 시효는 끊긴다. -/
 example : Interrupts { World.base with claim := some .ownerUnjust } ⟨.paymentNotice, .ownerUnjust, 20000101, none⟩ := by
