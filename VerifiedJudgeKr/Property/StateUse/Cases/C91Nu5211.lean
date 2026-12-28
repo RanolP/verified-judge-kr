@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.regime = .state
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact excluded_of_ground w hf.f1 (by decide) (Or.inl hf.f3)
+  exact excluded_of_ground w hf.f1 (Or.inr rfl) (Or.inl hf.f3)
 
 #assert_no_extra_axioms holding
 

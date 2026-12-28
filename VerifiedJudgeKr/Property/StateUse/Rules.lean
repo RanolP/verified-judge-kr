@@ -236,6 +236,10 @@ structure World where
   permit : Option Permit
   /-- 허가·대부 밖의 근거. -/
   ground : Option Ground
+  /-- 점유자가 사업시행인가(사업시행계획의 인가)를 받은 날. -/
+  approvedOn : Option Date
+  /-- 다른 법률의 인가·승인으로 그 땅의 점용·사용 허가가 의제된 날. -/
+  deemedOn : Option Date
   /-- 문제 된 점유 기간의 첫날. -/
   useFrom : Option Date
   /-- 문제 된 점유 기간의 끝날. -/
@@ -409,16 +413,21 @@ def Liable (w : World) : Prop := Covered w ∧ Occupies w ∧ Unpermitted w
 * 땅만 국가에 넘어간 건물의 소유자·양수인은 법정지상권의 부담 때문에 철거·명도를 청구받지 않는다(91누5211).
 * 특정건축물 정리에 관한 특별조치법의 준공검사필증을 받은 건물의 부지는 사용이 승낙된 것이지만, 그 승낙은 변상금을 처음
   부과한 때 철회된다(2005두8375). 그래서 처음 부과한 날까지의 기간만 빠진다.
-* 점용이 의제된 사업시행자의 지위는 용도가 폐지되어도 소유권을 취득할 때까지 유지된다(2007다51536).
-* 양도가 예정된 일반재산은 사업시행인가 때부터 취득에 상당한 기간 동안 사용할 지위가 있다(2023다210991).
-공유자·건물 소유자의 사정은 땅의 소유에 관한 것이라 국유·공유재산에만 둔다. 도로·하천의 점용허가를 대신한다는 근거가 없다. -/
+* 점용이 의제된 사업시행자의 지위는 용도가 폐지되어도 소유권을 취득할 때까지 유지된다(2007다51536). 의제된 날(`deemedOn`)
+  뒤에 시작한 기간만 빠진다.
+* 양도가 예정된 일반재산은 사업시행인가 때부터 취득에 상당한 기간 동안 사용할 지위가 있다(2023다210991). 인가일(`approvedOn`)
+  뒤에 시작한 기간만 빠진다. 일반재산에 관한 법리라 국유·공유재산에만 둔다.
+공유자·건물 소유자·특정건축물 부지의 사정은 땅의 소유에 관한 것이라 국유·공유재산에만 둔다. 도로·하천의 점용허가를 대신한다는
+근거가 없다. 인가일·의제일에 걸친 기간은 그 날 전후로 쟁점을 나눈다. -/
 def Justified (w : World) : Prop :=
   (match w.ground with
    | some .coOwner => w.regime = .state ∨ w.regime = .localGov
    | some .buildingSplit => w.regime = .state ∨ w.regime = .localGov
-   | some .permitDeemed => True
-   | some .plannedTransferee => True
-   | some .legalizedBuilding => ∃ z l, w.useTo = some z ∧ w.firstLevy = some l ∧ z ≤ l
+   | some .permitDeemed => ∃ a d, w.deemedOn = some a ∧ w.useFrom = some d ∧ a ≤ d
+   | some .plannedTransferee => (w.regime = .state ∨ w.regime = .localGov) ∧
+       ∃ a d, w.approvedOn = some a ∧ w.useFrom = some d ∧ a ≤ d
+   | some .legalizedBuilding => (w.regime = .state ∨ w.regime = .localGov) ∧
+       ∃ z l, w.useTo = some z ∧ w.firstLevy = some l ∧ z ≤ l
    | none => False) ∨ w.otherJustified
 
 /-- 공부의 명의인을 정당한 소유자로 믿고 상당한 대가로 권리를 취득했는데 뒤에 국·공유재산으로 밝혀졌다
@@ -692,10 +701,26 @@ theorem not_liable_of_factual_road (w : World) (hr : w.regime = .road)
     (h : w.property = some .factualRoad) : ¬ Liable w := by
   simp [Liable, Covered, hr, h]
 
-theorem excluded_of_ground (w : World) {g : Ground} (h : w.ground = some g) (hg : g ≠ .legalizedBuilding)
+/-- 땅의 소유에서 오는 사유(공유자, 땅만 넘어간 건물의 소유자)는 기간의 제한이 없다. -/
+theorem excluded_of_ground (w : World) {g : Ground} (h : w.ground = some g) (hg : g = .coOwner ∨ g = .buildingSplit)
     (hr : w.regime = .state ∨ w.regime = .localGov) : Excluded w := by
   refine Or.inl (Or.inl ?_)
-  cases g <;> simp_all
+  rcases hg with rfl | rfl <;> simp [h, hr]
+
+/-- 점용허가가 의제된 날 뒤의 점유는 대상에서 빠진다. -/
+theorem excluded_of_deemed (w : World) (h : w.ground = some .permitDeemed) {a d : Date}
+    (ha : w.deemedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Excluded w := by
+  refine Or.inl (Or.inl ?_)
+  simp only [h]
+  exact ⟨a, d, ha, hd, hle⟩
+
+/-- 양도가 예정된 일반재산을 사업시행인가 뒤에 점유한 것은 대상에서 빠진다. -/
+theorem excluded_of_planned (w : World) (h : w.ground = some .plannedTransferee)
+    (hr : w.regime = .state ∨ w.regime = .localGov) {a d : Date}
+    (ha : w.approvedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Excluded w := by
+  refine Or.inl (Or.inl ?_)
+  simp only [h]
+  exact ⟨hr, a, d, ha, hd, hle⟩
 
 /-- 명의인에게서 권리를 취득한 일이 없으면 제1호 예외가 아니다(2002두1465). -/
 theorem not_bonaFide_of_no_purchase (w : World) (h : w.boughtFromRegistered = some false) :
@@ -752,6 +777,8 @@ def World.base : World where
   use := none
   permit := none
   ground := none
+  approvedOn := none
+  deemedOn := none
   useFrom := none
   useTo := none
   expiryClause := none
@@ -862,6 +889,19 @@ example :
     Justified { World.base with ground := some .legalizedBuilding, useTo := some 19931120, firstLevy := some 19931120 } ∧
     ¬ Justified { World.base with ground := some .legalizedBuilding, useTo := some 19931121, firstLevy := some 19931120 } := by
   constructor <;> simp [Justified, World.base]
+
+/-- 사업시행인가나 허가 의제가 있기 전의 점유는 빠지지 않는다(고치기 전에는 빠졌다). 그날부터의 점유는 빠진다. -/
+example :
+    ¬ Justified { World.base with ground := some .plannedTransferee, approvedOn := some 20150601, useFrom := some 20140101, useTo := some 20141231 } ∧
+    Justified { World.base with ground := some .plannedTransferee, approvedOn := some 20150601, useFrom := some 20150601 } ∧
+    ¬ Justified { World.base with regime := .localGov, ground := some .permitDeemed, deemedOn := some 20030621, useFrom := some 20030101, useTo := some 20030620 } ∧
+    Justified { World.base with regime := .localGov, ground := some .permitDeemed, deemedOn := some 20030621, useFrom := some 20030621 } := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Justified, World.base]
+
+/-- 특정건축물의 부지라는 사유는 도로·하천의 점용에는 미치지 않는다(고치기 전에는 미쳤다). -/
+example (r : Regime) (h : r = .road ∨ r = .river) :
+    ¬ Justified { World.base with regime := r, ground := some .legalizedBuilding, useTo := some 19931120, firstLevy := some 19931120 } := by
+  rcases h with rfl | rfl <;> simp [Justified, World.base]
 
 /-- 5년째 되는 날의 행사는 기간 안이고 다음 날은 시효가 완성된 뒤다. -/
 example :

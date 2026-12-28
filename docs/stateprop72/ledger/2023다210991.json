@@ -207,14 +207,18 @@
     "planned_transferee",
     "justified_status"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "ground := some .plannedTransferee\nact := some .levySurcharge",
-   "note": "양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 인정사실만 받았다. 그 법적 효과는 이 판결이 스스로 세운 법리다. 규칙 검토에서 의제가 있는 경우와 나눈 뒤 증명했다. 당연무효 판단은 증명에 들어 있지 않다. 부과 대상 기간은 판결문에 날짜로 적혀 있지 않다. 사업시행인가 뒤의 점유인지는 법원의 판단을 따라 읽었다.",
+   "note": "양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 인정사실만 받았다. 그 법적 효과는 이 판결이 스스로 세운 법리다. 규칙 검토에서 의제가 있는 경우와 나눈 뒤 증명했으나, 규칙이 인가일 전의 점유까지 빼고 있었음이 뒤에 드러나 시점 조건을 넣고 부분 증명으로 내렸다. 당연무효 판단은 증명에 들어 있지 않다. 부과 대상 기간은 판결문에 날짜로 적혀 있지 않다. 사업시행인가 뒤의 점유인지를 말하는 구절도 없다.",
    "same_case_doctrine": [
     "planned_transferee"
    ],
-   "goal": "Excluded w",
-   "proof": "exact excluded_of_ground w hf.f3 (by decide) hf.f1"
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 판결의 법리는 사업시행인가가 이루어진 때부터의 점유에만 미친다(s14). 그런데 인가일도, 변상금을 부과한 점유 기간도, 그 기간이 인가 뒤라는 말도 판결문에 없다. 법원의 결론에서 거꾸로 읽으면 결론을 전제로 받는 것이 된다. 점유 기간이 인가일 뒤에 시작했다면 대상에서 빠진다는 조건부 명제까지만 증명했다.",
+   "partial": {
+    "goal": "∀ a d, w.approvedOn = some a → w.useFrom = some d → a ≤ d → Excluded w",
+    "proof": "intro a d ha hd hle\nexact excluded_of_planned w hf.f3 hf.f1 ha hd hle"
+   }
   }
  ]
 }

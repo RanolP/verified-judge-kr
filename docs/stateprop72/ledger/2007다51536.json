@@ -104,6 +104,24 @@
      "src": "s11",
      "quote": "구 지방재정법 제87조 제1항",
      "prop": "w.regime = .localGov"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "2003. 6. 21. 서초구청장으로부터 구 주택건설촉진법 제33조 제1항에 의한 사업계획승인을 받았고, 이로 인하여 원고는 구 주택건설촉진법 제33조 제4항 제3호에 따라 이 사건 도로부지에 대한 점용허가를 얻은 것으로 간주되게 된 점",
+     "prop": "w.deemedOn = some 20030621"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "위 사업계획승인에 의해 원고가 취득한 위 도로부지 부분의 토지에 관한 점유권원이 그 용도폐지로 인하여 지목이 변경되었다는 사정만으로",
+     "prop": "∃ c, w.converted = some c ∧ 20030621 ≤ c"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "이 사건 도로부지가 용도폐지된 후에도 원고에게 이를 점유할 권원이 있음에도 불구하고 변상금을 부과하였다면",
+     "prop": "∃ c d, w.converted = some c ∧ w.useFrom = some d ∧ c ≤ d"
     }
    ],
    "assessments": [],
@@ -113,13 +131,14 @@
     "justified_status"
    ],
    "status": "proved",
-   "proof": "exact excluded_of_ground w hf.f1 (by decide) (Or.inr hf.f2)",
-   "model": "ground := some .permitDeemed\nregime := .localGov",
-   "note": "점용허가 의제는 원심도 인정했고(s7) 다툰 것은 용도폐지로 그 권원이 없어지는지다. 부과처분의 하자가 명백해 당연무효라는 판단(s10)은 규칙에 없어 증명에 들어 있지 않다. 용도폐지 뒤에도 권원이 남는다는 이 판결의 법리가 규칙에 그대로 들어 있다. 용도폐지를 거쳤다는 사실은 명제에 나타나지 않는다.",
+   "proof": "obtain ⟨c, hc, h1⟩ := hf.f4\nobtain ⟨c', d, hc', hd, h2⟩ := hf.f5\nrw [hc] at hc'\ncases hc'\nexact excluded_of_deemed w hf.f1 hf.f3 hd (Nat.le_trans h1 h2)",
+   "model": "ground := some .permitDeemed\nregime := .localGov\ndeemedOn := some 20030621\nconverted := some 20030901\nuseFrom := some 20030901",
+   "note": "점용허가 의제는 원심도 인정했고(s7) 다툰 것은 용도폐지로 그 권원이 없어지는지다. 부과처분의 하자가 명백해 당연무효라는 판단(s10)은 규칙에 없어 증명에 들어 있지 않다. 용도폐지 뒤에도 권원이 남는다는 이 판결의 법리가 규칙에 그대로 들어 있다. 문제 된 기간은 용도폐지 뒤의 점유다(s10). 용도폐지일은 적혀 있지 않지만, 승인으로 얻은 권원이 그 뒤의 용도폐지로 없어지는지를 다투었으므로(s9) 의제일인 승인일보다 늦다. 이 순서만 받았다. 모델의 용도폐지일은 임의다.",
    "same_case_doctrine": [
     "justified_status",
     "project_acquirer"
-   ]
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨20030901, rfl, by decide⟩, ⟨20030901, 20030901, rfl, rfl, by decide⟩⟩"
   }
  ]
 }
