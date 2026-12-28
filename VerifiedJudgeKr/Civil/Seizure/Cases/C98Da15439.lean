@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f10 : w.order = some .transfer
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.rectified = none
-  /-- [s8] 원문: "임대차보증금반환채권 중 위 대출금 상당인 금 50,000,000원에 대하여는 위 상환기간 내에 위 소외 1이 위 대출금을 변제하고 위 근저당권을 말소하여 주는 것을 정지조건(원심판결의 "해제조건"은 오기임이 분명하다)으로 하여 이를 반환하여 주기로 한 것" -/
+  /-- [s11] 원문: "위 소외 1이 위 대출금을 변제하고 위 근저당권을 말소하여 줄 것을 정지조건으로 하여 이를 반환하기로 한 것으로 보거나" -/
   f8 : w.claim = some .conditional
   /-- [s20] 원문: "원고의 전부명령이 압류가 경합된 상태에서 이루어진 것으로서 무효라는 논지는 이유 없다" -/
   f9 : w.objections = [.overlap]
@@ -59,7 +59,7 @@ theorem holding (w : World) (hf : Findings w) : Stands w := by
   have hl : Rival.live w { kind := .provisional, whole := some false, amount := some 20000000, date := some 19941216 } = some true := by
     simp [Rival.live, Rival.arrived, Rival.lapsed, hs, precedes]
     try decide
-  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f4], 60000000, 27554794, hf.f2, hf.f3, ?_⟩)⟩
+  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f4], by simp [hf.f1], 60000000, 27554794, hf.f2, hf.f3, ?_⟩)⟩
   · intro r hr
     rw [hf.f1] at hr
     simp only [List.mem_singleton] at hr

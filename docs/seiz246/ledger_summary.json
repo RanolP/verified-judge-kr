@@ -4,7 +4,7 @@
  "sets": {
   "calibration": {
    "issues": 36,
-   "sentences_used": 133,
+   "sentences_used": 135,
    "lower_court_premises": 0,
    "unproved": 20,
    "unproved:no_facts": 11,
@@ -19,18 +19,18 @@
   },
   "validation": {
    "issues": 72,
-   "sentences_used": 230,
+   "sentences_used": 235,
    "lower_court_premises": 0,
-   "unproved": 47,
-   "unproved:court_undetermined": 8,
+   "unproved": 48,
+   "unproved:court_undetermined": 9,
    "partial": 20,
-   "proved": 25,
+   "proved": 24,
    "assessments": 0,
-   "proved_pure": 25,
+   "proved_pure": 24,
    "unproved:rule_gap": 21,
    "unproved:no_facts": 11,
    "unproved:vocab_gap": 6,
-   "same_case": 5,
+   "same_case": 6,
    "unproved:other": 1
   }
  }

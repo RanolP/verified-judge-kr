@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rehab_suspend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "위 전부명령이 확정되기 전인 2006. 4. 21. 이 사건 결정에 대하여 이의신청을 한 사실" -/
   f1 : w.final = some false
@@ -37,9 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.rehabListed = some true
   /-- [s10] 원문: "위 개인회생절차에서 2007. 7. 4. 변제계획 인가결정을 받은 사실" -/
   f5 : w.planApproved = some true
+  /-- [s10] 원문: "급료채권은 개인회생재단에 속하는 재산이므로" -/
+  f6 : w.inEstate = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.planOtherwise = none
 
 theorem holding (w : World) (hf : Findings w) : MustCancel w := by
-  exact ⟨hf.f3, hf.f1, hf.f2, hf.f4, hf.f5⟩
+  exact ⟨hf.f3, hf.f1, hf.f2, hf.f4, hf.f6, hf.f5, by simp [hf.f7]⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +54,11 @@ def model : World :=
     ground := some .rehabOpened
     order := some .transfer
     rehabListed := some true
-    planApproved := some true }
+    planApproved := some true
+    inEstate := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

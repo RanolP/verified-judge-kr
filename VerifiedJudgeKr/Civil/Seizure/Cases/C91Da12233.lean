@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: tax_partial
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "동부산세무서장이 1988.11.25. 위 소외인에 대한 금 5,250,740원의 체납부가가치세와 동 가산금채권에 기하여 위 임차보증금반환채권 중 체납세액상당액을 압류하였고, 부산 제3지구 의료보험조합이 같은 해 12.21. 위 소외인에 대한 금 1,548,100원의 체납의료보험료채권에 기하여 위 임차보증금반환채권 중 체납의료보험료 상당액을 압류하였으며, 그 후 1989.1.4. 원고의 위 소외인에 대한 금 14,500,000원 대여금채권의 집행력 있는 공정증서정본에 기하여 부산지방법원 88타기12944, 12945호로 위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고 1.9. 위 결정정본이 피고에게 송달된" -/
   f1 : w.rivals = [{ kind := .tax, whole := some false, amount := some 5250740, timing := some .before }, { kind := .tax, whole := some false, amount := some 1548100, timing := some .before }]
@@ -35,12 +35,14 @@ structure Findings (w : World) : Prop where
   f3 : w.claimAmount = some 14500000
   /-- [s9] 원문: "위 임차보증금반환채권 전액에 대하여 압류 및 전부명령이 발하여 지고" -/
   f4 : w.seizedWhole = some true
+  /-- [s9] 원문: "원고의 위 소외인에 대한 금 14,500,000원 대여금채권의 집행력 있는 공정증서정본에 기하여" -/
+  f5 : w.priority = some false
 
 theorem holding (w : World) (hf : Findings w) : PartOverlap w := by
   have h : liveSum w w.rivals = 6798840 := by
     simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]
     try decide
-  refine ⟨6798840, hf.f2, by simp [hf.f1], ?_, h.symm, by decide, 14500000, hf.f3, by decide, Or.inl hf.f4⟩
+  refine ⟨6798840, hf.f2, by simp [hf.f5], by simp [hf.f1], hf.f4, ?_, h.symm, by decide, 14500000, hf.f3, by decide⟩
   intro r hr
   rw [hf.f1] at hr
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
@@ -56,10 +58,11 @@ def model : World :=
     order := some .transfer
     rivals := [{ kind := .tax, whole := some false, amount := some 5250740, timing := some .before }, { kind := .tax, whole := some false, amount := some 1548100, timing := some .before }]
     claimAmount := some 14500000
-    seizedWhole := some true }
+    seizedWhole := some true
+    priority := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

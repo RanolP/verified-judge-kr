@@ -97,7 +97,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "half_exempt",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s12",
     "quote": "소외 이순태가 퇴직금중 500,000원을 압류한 것은 부당하나"
@@ -118,12 +118,12 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "goal": "HalfExempt w",
-   "status": "proved",
-   "proof": "exact .severance hf.f1",
+   "status": "unproved",
    "model": "kind := some .severance\nseized := some 500000",
    "note": "법원은 \"보수의 2분의1 밖에 압류를 할 수 없다고 하더라도\"라고 적은 뒤 퇴직금 571,230원 중 500,000원의 압류를 부당하다고 했다. 상고는 원고가 불복하지 않았고 50만 원 한도에서 퇴직금 등을 포기했다는 다른 이유로 기각되었다. 이 부분은 옮기지 않았다. 퇴직금 액수가 압류 송달 당시의 액수라는 구절이 없어 claimAmount는 넣지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "2분의 1 제한은 \"할 수 없다고 하더라도\"라는 양보절과 \"부당하나\"라는 방론에만 나온다. 상고는 불복하지 않은 것과 포기를 이유로 기각되어 압류금지 범위의 결론을 내지 않았다고 보았다. 독립 검토에서 내렸다."
   }
  ]
 }

@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.ground = some .stayedBefore
 
 theorem holding (w : World) (hf : Findings w) : ProperGround w := by
-  exact Or.inr (Or.inr hf.f5)
+  exact ⟨hf.f3, Or.inr (Or.inr hf.f5)⟩
 
 #assert_no_extra_axioms holding
 

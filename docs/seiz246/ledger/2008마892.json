@@ -127,7 +127,7 @@
    "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 정지결정은 2007. 6. 25., 신청은 2007. 7. 2.이므로 신청 전에 이미 정지되어 있었다. 법원은 재판의 정지가 아니라 명령의 취소와 신청 기각을 명했어야 한다고 했다.",
    "status": "proved",
    "goal": "ProperGround w",
-   "proof": "exact Or.inr (Or.inr hf.f5)",
+   "proof": "exact ⟨hf.f3, Or.inr (Or.inr hf.f5)⟩",
    "same_case_doctrine": [
     "stayed_before"
    ]

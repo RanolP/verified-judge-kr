@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 전부명령을 취소하고 신청을 기각해야 한다
 [s25] 원문: "제1심결정을 취소하고 채권자의 이 사건 채권압류 및 전부명령 신청을 기각하며"
+
+이 판결이 스스로 세운 법리로 증명함: rehab_suspend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "민사집행법 제49조 제2호, 제229조 제7항, 제8항" -/
   f1 : w.execAct = some true
@@ -41,9 +43,13 @@ structure Findings (w : World) : Prop where
   f7 : w.rehabListed = some true
   /-- [s20] 원문: "2025. 1. 21. 변제계획인가결정을 하였다" -/
   f8 : w.planApproved = some true
+  /-- [s21] 원문: "이 사건 피전부채권이 개인회생재단에 속한 재산으로 되어 있으며" -/
+  f9 : w.inEstate = some true
+  /-- [s21] 원문: "이 사건 채권압류 및 전부명령에 관하여 다르게 정하고 있는 내용은 없다" -/
+  f10 : w.planOtherwise = some false
 
 theorem holding (w : World) (hf : Findings w) : MustCancel w := by
-  exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f8⟩
+  exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f9, hf.f8, by simp [hf.f10]⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +63,12 @@ def model : World :=
     ground := some .rehabOpened
     order := some .transfer
     rehabListed := some true
-    planApproved := some true }
+    planApproved := some true
+    inEstate := some true
+    planOtherwise := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

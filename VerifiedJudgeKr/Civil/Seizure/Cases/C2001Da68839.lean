@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.seized = some 150000000
   /-- [s9] 원문: "이 사건 임차보증금반환채권 중 1억 5,000만 원의 부분으로 한 채권압류 및 전부명령" -/
   f3 : w.seizedWhole = some false
-  /-- [s11] 원문: "피압류채권인 소외 회사의 피고에 대한 3억 3,000만 원의 임차보증금반환채권액" -/
+  /-- [s9] 원문: "피고에게 임차보증금 3억 3,000만 원을 지급한 사실" -/
   f4 : w.claimAmount = some 330000000
   /-- [s9] 원문: "1998. 4. 2. 동시에 피고에게 송달되었고" -/
   f5 : w.servedOn = some 19980402
@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
   f8 : w.order = some .transfer
 
 theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
-  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f3], _, _, hf.f4, hf.f2, ?_⟩)⟩
+  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f3], by simp [hf.f1], _, _, hf.f4, hf.f2, ?_⟩)⟩
   · intro r hr
     simp [hf.f1] at hr
     subst hr

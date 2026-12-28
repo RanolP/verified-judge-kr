@@ -84,16 +84,22 @@
      "quote": "이 사건 채권압류 및 전부명령의 기초가 된 판시 가집행의 선고가 있는 판결",
      "prop": "w.order = some .transfer",
      "name": "f2"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "재항고인이 즉시항고를 제기한 후",
+     "prop": "w.final = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "title_cancelled"
    ],
-   "model": "ground := some .titleCancelled\norder := some .transfer",
-   "note": "그 판결이 이 사건 명령의 기초가 된 집행권원이라는 것은 같은 문장 \"이 사건 채권압류 및 전부명령의 기초가 된 판시 가집행의 선고가 있는 판결\"에 있다. 제출된 것은 사본이고 법원은 정본을 내게 한 뒤 취소하라고 했다. 규칙은 재판이 취소된 사실만 보므로 정본 제출 단계는 증명에 나타나지 않는다.",
+   "model": "ground := some .titleCancelled\norder := some .transfer\nfinal := some false",
+   "note": "그 판결이 이 사건 명령의 기초가 된 집행권원이라는 것은 같은 문장 \"이 사건 채권압류 및 전부명령의 기초가 된 판시 가집행의 선고가 있는 판결\"에 있다. 제출된 것은 사본이고 법원은 정본을 내게 한 뒤 취소하라고 했다. 규칙은 재판이 취소된 사실만 보므로 정본 제출 단계는 증명에 나타나지 않는다. 확정되지 않았다는 것은 즉시항고·재항고가 계속 중이라는 구절에서 옮겼다.",
    "goal": "ProperGround w",
-   "proof": "exact Or.inl hf.f1",
+   "proof": "exact ⟨hf.f3, Or.inl hf.f1⟩",
    "status": "proved",
    "same_case_doctrine": []
   }

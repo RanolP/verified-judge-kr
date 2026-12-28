@@ -23,15 +23,17 @@ namespace I1
 [s7] 원문: "즉시항고를 받아들여 이 사건 채권압류 및 전부명령을 취소하여야 할 것임에도"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "재항고인이 즉시항고를 제기한 후 원심법원에 판시 가집행의 선고가 있는 판결을 취소한 항소심 판결의 사본을 제출하였던 사실" -/
   f1 : w.ground = some .titleCancelled
   /-- [s7] 원문: "이 사건 채권압류 및 전부명령의 기초가 된 판시 가집행의 선고가 있는 판결" -/
   f2 : w.order = some .transfer
+  /-- [s7] 원문: "재항고인이 즉시항고를 제기한 후" -/
+  f3 : w.final = some false
 
 theorem holding (w : World) (hf : Findings w) : ProperGround w := by
-  exact Or.inl hf.f1
+  exact ⟨hf.f3, Or.inl hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : ProperGround w := by
 def model : World :=
   { World.base with
     ground := some .titleCancelled
-    order := some .transfer }
+    order := some .transfer
+    final := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

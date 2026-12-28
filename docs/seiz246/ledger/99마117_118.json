@@ -83,15 +83,21 @@
      "quote": "위 강제집행을 불허한다는 확정판결 정본이 순차로 제출되었으므로",
      "prop": "w.ground = some .execBarred",
      "name": "f1"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "당심에 이르러",
+     "prop": "w.final = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "ground := some .execBarred",
-   "note": "재항고심에 집행정지결정 정본과 집행불허 확정판결 정본이 순차로 제출되었다. ground는 하나뿐이고 법원이 정지가 아니라 곧바로 취소한 근거는 뒤의 것이므로 execBarred로 옮겼다. s7의 \"재판을 정지하여야 한다\"는 정지 서류만 제출된 때의 법리다. 서류가 재항고심에서 제출되어도 된다는 법리는 규칙에 없다.",
+   "model": "ground := some .execBarred\nfinal := some false",
+   "note": "재항고심에 집행정지결정 정본과 집행불허 확정판결 정본이 순차로 제출되었다. ground는 하나뿐이고 법원이 정지가 아니라 곧바로 취소한 근거는 뒤의 것이므로 execBarred로 옮겼다. s7의 \"재판을 정지하여야 한다\"는 정지 서류만 제출된 때의 법리다. 서류가 재항고심에서 제출되어도 된다는 법리는 규칙에 없다. 확정되지 않았다는 것은 재항고심이 계속 중이라는 구절에서 옮겼다.",
    "status": "proved",
    "goal": "ProperGround w",
-   "proof": "exact Or.inr (Or.inl hf.f1)",
+   "proof": "exact ⟨hf.f2, Or.inr (Or.inl hf.f1)⟩",
    "same_case_doctrine": []
   }
  ]

@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: title_cancelled
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "가집행선고부 판결 정본에 기하여 발령되었는데, 그 후 재항고인의 항소를 받아들여 위 판결을 취소하고 채권자의 청구를 기각한다는 내용의 항소심판결이 선고되었으므로" -/
   f1 : w.ground = some .titleCancelled
   /-- [s12] 원문: "이 사건 채권압류 및 추심명령은" -/
   f2 : w.order = some .collect
+  /-- [s14] 원문: "재항고이유의 주장은 이유 있다" -/
+  f3 : w.final = some false
 
 theorem holding (w : World) (hf : Findings w) : ProperGround w := by
-  exact Or.inl hf.f1
+  exact ⟨hf.f3, Or.inl hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : ProperGround w := by
 def model : World :=
   { World.base with
     ground := some .titleCancelled
-    order := some .collect }
+    order := some .collect
+    final := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

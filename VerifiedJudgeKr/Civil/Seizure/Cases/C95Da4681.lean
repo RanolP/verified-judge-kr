@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
   have _ := hf.f5
   have _ := hf.f6
   have _ := hf.f7
-  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f4], 1603544900, 1300000000, hf.f2, hf.f3, ?_⟩)⟩
+  refine ⟨by simp [hf.f1], Or.inr (Or.inr ⟨?_, by simp [hf.f4], by simp [hf.f1], 1603544900, 1300000000, hf.f2, hf.f3, ?_⟩)⟩
   · intro r hr
     rw [hf.f1] at hr
     simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hr

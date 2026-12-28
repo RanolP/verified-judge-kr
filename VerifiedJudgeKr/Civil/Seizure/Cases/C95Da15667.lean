@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rectified_retro
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1993. 3. 30. 제3채무자가 위 망인으로 표시된 이 사건 압류 및 전부명령을 받고" -/
   f1 : w.ordered = some 19930330
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.servedOn = some 19930401
   /-- [s15] 원문: "제3채무자의 표시를 위 망인에서 그 상속인인 피고로 경정하는 이 사건 경정결정을 받았으며" -/
   f3 : w.rectified = some .deadToHeir
-  /-- [s15] 원문: "그 상속인인 피고가 1993. 4. 1.과 같은 해 5. 12.경 위 각 결정정본을 현실적으로 수령하고도" -/
-  f4 : w.rectServedOn = some 19930512
   /-- [s15] 원문: "이들은 각 그 시경 확정되었음을 알 수 있다" -/
   f5 : w.final = some true
   /-- [s8] 원문: "금 150,000,000원의 반환청구채권(이하 이 사건 매매대금 반환청구채권이라 한다)을 가지게 된 사실" -/
@@ -69,7 +67,6 @@ def model : World :=
     ordered := some 19930330
     servedOn := some 19930401
     rectified := some .deadToHeir
-    rectServedOn := some 19930512
     final := some true
     claim := some .present
     seizedWhole := some true
@@ -77,7 +74,7 @@ def model : World :=
     objections := [.overlap] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

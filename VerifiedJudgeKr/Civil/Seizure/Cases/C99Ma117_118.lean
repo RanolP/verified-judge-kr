@@ -23,23 +23,26 @@ namespace I1
 [s8] 원문: "위 채권압류 및 전부명령을 그대로 유지한 원심결정은 나머지 재항고이유에 대하여 살펴볼 필요 없이 위법하게 되었다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "위 강제집행을 불허한다는 확정판결 정본이 순차로 제출되었으므로" -/
   f1 : w.ground = some .execBarred
+  /-- [s8] 원문: "당심에 이르러" -/
+  f2 : w.final = some false
 
 theorem holding (w : World) (hf : Findings w) : ProperGround w := by
-  exact Or.inr (Or.inl hf.f1)
+  exact ⟨hf.f2, Or.inr (Or.inl hf.f1)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .execBarred }
+    ground := some .execBarred
+    final := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

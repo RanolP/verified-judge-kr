@@ -134,16 +134,22 @@
      "quote": "이 사건 채권압류 및 추심명령은",
      "prop": "w.order = some .collect",
      "name": "f2"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "재항고이유의 주장은 이유 있다",
+     "prop": "w.final = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "title_cancelled"
    ],
-   "model": "ground := some .titleCancelled\norder := some .collect",
-   "note": "전부명령이 아니라 추심명령 사건이다. \"적법한 항고이유가 될 수 있다\"는 말은 법리 문장 s11에 있고, s14가 그 재항고이유를 받아들였다.",
+   "model": "ground := some .titleCancelled\norder := some .collect\nfinal := some false",
+   "note": "전부명령이 아니라 추심명령 사건이다. \"적법한 항고이유가 될 수 있다\"는 말은 법리 문장 s11에 있고, s14가 그 재항고이유를 받아들였다. 확정되지 않았다는 것은 재항고가 계속 중이라는 구절에서 옮겼다.",
    "goal": "ProperGround w",
-   "proof": "exact Or.inl hf.f1",
+   "proof": "exact ⟨hf.f3, Or.inl hf.f1⟩",
    "status": "proved",
    "same_case_doctrine": [
     "title_cancelled"

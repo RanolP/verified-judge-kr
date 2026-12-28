@@ -205,18 +205,32 @@
      "quote": "2025. 1. 21. 변제계획인가결정을 하였다",
      "prop": "w.planApproved = some true",
      "name": "f8"
+    },
+    {
+     "name": "f9",
+     "src": "s21",
+     "quote": "이 사건 피전부채권이 개인회생재단에 속한 재산으로 되어 있으며",
+     "prop": "w.inEstate = some true"
+    },
+    {
+     "name": "f10",
+     "src": "s21",
+     "quote": "이 사건 채권압류 및 전부명령에 관하여 다르게 정하고 있는 내용은 없다",
+     "prop": "w.planOtherwise = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "rehab_suspend"
    ],
-   "model": "execAct := some true\nordered := some 20240607\nkind := some .wage\nfinal := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true",
-   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 채무자는 즉시항고(s18)에 이어 재항고했다(s21). 2022개회 사건이 아니라 2024개회113466 사건의 개시·인가를 옮겼다. 피압류채권이 개인회생재단에 속하고 인가결정이 달리 정하지 않았다는 사실(s21)은 World에 칸이 없다. 인가로 압류명령까지 효력을 잃었다는 부분(s22)은 목표에 들어 있지 않다.",
+   "model": "execAct := some true\nordered := some 20240607\nkind := some .wage\nfinal := some false\nground := some .rehabOpened\norder := some .transfer\nrehabListed := some true\nplanApproved := some true\ninEstate := some true\nplanOtherwise := some false",
+   "note": "final = some false는 이 명령에 대한 항고·재항고가 계속 중이었다는 이 사건 구절에서 옮겼다. 채무자는 즉시항고(s18)에 이어 재항고했다(s21). 2022개회 사건이 아니라 2024개회113466 사건의 개시·인가를 옮겼다. 피압류채권이 개인회생재단에 속하고 인가결정이 달리 정하지 않았다는 사실(s21)은 World에 칸이 없다. 인가로 압류명령까지 효력을 잃었다는 부분(s22)은 목표에 들어 있지 않다. 불복사유가 개인회생절차 개시·인가라는 점은 s21의 \"채무자가 이 사건 재항고를 하면서 제출한 변제계획인가결정\"에서도 확인된다.",
    "status": "proved",
    "goal": "MustCancel w",
-   "proof": "exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f8⟩",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f6, hf.f4, hf.f5, hf.f7, hf.f9, hf.f8, by simp [hf.f10]⟩",
+   "same_case_doctrine": [
+    "rehab_suspend"
+   ]
   }
  ]
 }
