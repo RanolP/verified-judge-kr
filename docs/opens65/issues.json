@@ -345,14 +345,14 @@
  {
   "id": "2025구합54475-1",
   "case": "2025구합54475",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": "not_barred",
   "old_note": "퇴직연금"
  },
  {
   "id": "2025구합54475-2",
   "case": "2025구합54475",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": "not_barred",
   "old_note": "퇴직수당 권리남용"
  },
@@ -403,7 +403,14 @@
   "case": "2010누3482",
   "set": "validation",
   "old_expect": "barred",
-  "old_note": "사망의결된 유족연금"
+  "old_note": "사망의결된 유족연금: 시효기간 경과"
+ },
+ {
+  "id": "2010누3482-2",
+  "case": "2010누3482",
+  "set": "validation",
+  "old_expect": "barred",
+  "old_note": "권리남용이 아님"
  },
  {
   "id": "94다52195-1",
