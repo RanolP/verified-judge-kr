@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "동거의 결여로 피고 1의 자를 포태할 수 없다는 것이 외관상 명백한 사정이 있었다는 점에 관한 아무런 주장·입증이 없을 뿐 아니라" -/
   f3 : w.living = some .noneShown
   /-- [s10] 원문: "달리 친생추정을 깨뜨릴 아무런 사정도 없음을 알 수 있다" -/
-  f4 : w.denialFinal = some false
+  f4 : w.broken = some false
   /-- [s11] 원문: "피고 1의 딸로서 제3자인 원고" -/
   f5 : w.plaintiff = some .third
   /-- [s10] 원문: "1953. 8. 25. 혼인신고를 마친" -/
@@ -53,7 +53,7 @@ def model : World :=
     suit := some .nonParentage
     conception := some .inMarriage
     living := some .noneShown
-    denialFinal := some false
+    broken := some false
     plaintiff := some .third
     marriedOn := some 19530825
     childBorn := some 19570721 }

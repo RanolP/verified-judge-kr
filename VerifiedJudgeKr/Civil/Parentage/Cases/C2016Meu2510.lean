@@ -79,7 +79,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: genetics_irrelevant, presumption_scope
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s204] 원문: "친생자관계존부확인의 소로써 친생자관계의 부존재확인을 구하는 것" -/
   f1 : w.suit = some .nonParentage
@@ -99,11 +99,9 @@ structure Findings (w : World) : Prop where
   f8 : w.living = some .together
   /-- [s189] 원문: "소외인은 혼외 관계를 통해 피고 2를 임신하여" -/
   f9 : w.geneticallyUnrelated = true
-  /-- [s204] 원문: "친생부인의 소를 제기하여 친생자임을 부인하는 판결을 받지 않은 이상" -/
-  f10 : w.denialFinal = some false
 
-theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, presumed_of w hf.f6 (Or.inl hf.f8), hf.f10⟩
+theorem holding (w : World) (hf : Findings w) : Presumed w := by
+  exact presumed_of w hf.f6 (Or.inl hf.f8)
 
 #assert_no_extra_axioms holding
 
@@ -118,11 +116,10 @@ def model : World :=
     conception := some .inMarriage,
     bornByWife := true,
     living := some .together,
-    geneticallyUnrelated := true,
-    denialFinal := some false }
+    geneticallyUnrelated := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

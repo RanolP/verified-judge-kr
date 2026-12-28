@@ -43,10 +43,11 @@ structure Findings (w : World) : Prop where
   f7 : w.eventOn = some 20120205
 
 theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_⟩)
+  refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_, ?_⟩)
   · simp [clockOf, hf.f1, hf.f2]
   · decide
   · intro h; cases h
+  · intro h; simp [hf.f1] at h
 
 #assert_no_extra_axioms holding
 

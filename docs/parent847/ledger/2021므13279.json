@@ -201,7 +201,7 @@
     "adulthood"
    ],
    "status": "proved",
-   "proof": "refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h",
+   "proof": "refine Or.inr (Or.inr ⟨.death, 20171006, 20190805, _, ?_, Or.inr (Or.inr ⟨hf.f1, hf.f3, Or.inr ⟨hf.f4, hf.f5⟩⟩), hf.f6.2, rfl, ?_, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h\n· intro h; simp [hf.f1] at h",
    "model": "suit := some .recognition\ndefendant := some .prosecutor\nplaintiff := some .child\nrepSued := some false\nadultOn := some 20171006\nfiledFrom := some 20190805\nfiledBy := some 20190805\neventOn := some 20120205",
    "note": "f2: 제864조는 부 또는 모가 사망하여 검사를 상대로 하는 인지청구의 기간이다. 당사자 표시 s2의 피고도 수원지방검찰청 검사다. 원고가 2019년경 사망을 알았다는 것(s13)과 소외 1이 안 때(s15)는 주장이라 옮기지 않았다.",
    "same_case_doctrine": [

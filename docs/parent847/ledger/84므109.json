@@ -161,25 +161,15 @@
      "quote": "청구외인이 동서하였다는 것이므로",
      "prop": "w.living = some .together",
      "note": "s10 '피청구인을 포태할 수 있는 시기에 청구인과'에서 이어진다. '동서'를 포태할 무렵의 동거로 옮겼다."
-    },
-    {
-     "name": "f4",
-     "src": "s14",
-     "quote": "이러한 소에 의한 청구를 하지 아니하고",
-     "prop": "w.denialFinal = some false",
-     "note": "'이러한 소'는 바로 앞의 친생부인의 소이다. 그 소를 내지 않았으므로 확정된 친생부인 판결도 없다."
     }
    ],
-   "goal": "WrongAction w",
-   "doctrines_used": [
-    "denial_only"
-   ],
+   "goal": "Presumed w",
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inl hf.f3), hf.f4⟩",
-   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .together\ndenialFinal := some false",
-   "same_case_doctrine": [
-    "denial_only"
-   ]
+   "proof": "exact presumed_of w hf.f2 (Or.inl hf.f3)",
+   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .together",
+   "same_case_doctrine": [],
+   "note": " [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다."
   }
  ]
 }

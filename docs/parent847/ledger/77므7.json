@@ -124,7 +124,7 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "Timely w",
-   "proof": "refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h",
+   "proof": "refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h\n· intro h; simp [hf.f1] at h",
    "model": "suit := some .recognition\ndefendant := some .prosecutor\nfiledFrom := some 19760130\nfiledBy := some 19760130\nknownFrom := some 19750901\neventOn := some 19740330",
    "note": "피고가 검사라는 것은 당사자 표시(s2 \"대구고등검찰청검사\")에서 확인된다. s2는 절차 문장이라 출처로 쓸 수 없어 검사를 상대로 하는 소의 기간인 제864조를 적용한 구절을 달았다. 사망을 알린 때는 \"1975.9월\"로만 적혀 있어 그 달 첫날을 안 날의 하한으로만 썼다. 원심은 이 사실을 배척했으나 대법원이 증거를 종합해 달리 보고 원심의 배척을 채증법칙 위배로 파기했다. 법원은 의사능력이 없어 기간이 흐르지 않는다는 이유로 결론을 냈다. 규칙은 의사능력을 갖춘 날이 적혀 있어야 그 길로 가는데 판결문에는 소 제기 때까지 갖추지 못했다는 것만 있다(f6, 증명에는 쓰지 않음). 그래서 이 증명은 사망을 1975년 9월에야 알렸다는 사실로 같은 결론을 끌어냈고, 법원의 이유와 길이 다르다.",
    "same_case_doctrine": []
@@ -175,7 +175,7 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "Timely w",
-   "proof": "refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h",
+   "proof": "refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· decide\n· intro h; cases h\n· intro h; simp [hf.f1] at h",
    "model": "suit := some .recognition\ndefendant := some .prosecutor\nfiledFrom := some 19760130\nfiledBy := some 19760130\nknownFrom := some 19750901\neventOn := some 19740330",
    "note": "피고가 검사라는 것은 당사자 표시(s2 \"대구고등검찰청검사\")에서 확인된다. s2는 절차 문장이라 출처로 쓸 수 없어 검사를 상대로 하는 소의 기간인 제864조를 적용한 구절을 달았다. 사망을 알린 때는 \"1975.9월\"로만 적혀 있어 그 달 첫날을 안 날의 하한으로만 썼다. 원심은 이 사실을 배척했으나 대법원이 증거를 종합해 달리 보고 원심의 배척을 채증법칙 위배로 파기했다. 파기환송이지만 대법원이 1년 내에 제소되었음을 알 수 있다고 적었으므로 timely로 두었다.",
    "same_case_doctrine": []

@@ -63,6 +63,10 @@ inductive Plaintiff
   | lineal
   /-- 그 친자관계의 자. -/
   | child
+  /-- 부 또는 처의 성년후견인(제848조. 규칙은 다루지 않는다). -/
+  | guardian
+  /-- 유언집행자(제850조. 규칙은 다루지 않는다). -/
+  | executor
   /-- 그 밖의 제3자. -/
   | third
   deriving Repr, DecidableEq
@@ -83,7 +87,7 @@ inductive Conception
   | inMarriage
   /-- 호적·등록부상 처가 낳은 자가 아니다(다른 여자가 낳았다). -/
   | notByWife
-  /-- 모가 혼인하지 않은 때 포태했고 혼인 종료 뒤 300일 이내 출생도 아니다. -/
+  /-- 모가 혼인하지 않은 때 포태했고, 제844조 제2항(혼인 성립 200일 후)·제3항(종료 뒤 300일 이내)의 출생도 아니다. -/
   | outOfWedlock
   deriving Repr, DecidableEq
 
@@ -109,16 +113,20 @@ inductive Ground
   | bigamy
   /-- 혼인 당시 악질 기타 중대사유를 알지 못함(제816조 제2호). -/
   | grave
-  /-- 사기·강박에 의한 혼인(제816조 제3호). -/
+  /-- 사기에 의한 혼인(제816조 제3호). -/
   | fraud
+  /-- 강박에 의한 혼인(제816조 제3호). -/
+  | duress
   /-- 근친혼(제809조). -/
   | kinship
   /-- 입양: 동의·허가 위반 등 제894조가 드는 사유. -/
   | adoptConsent
   /-- 입양 당시 악질 기타 중대사유를 알지 못함(제884조 제1항 제2호). -/
   | adoptGrave
-  /-- 사기·강박에 의한 입양(제884조 제1항 제3호). -/
+  /-- 사기에 의한 입양(제884조 제1항 제3호). -/
   | adoptFraud
+  /-- 강박에 의한 입양(제884조 제1항 제3호). -/
+  | adoptDuress
   deriving Repr, DecidableEq
 
 /-- 한 쟁점(원고 한 사람의 한 청구)의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
@@ -137,7 +145,7 @@ structure World where
   /-- 기산 사실 자체가 생긴 날: 사망일(피고가 될 사람이 여럿이면 마지막 사망일), 취소사유가 생긴 날. -/
   eventOn : Option Date
   /-- 기산 사실을 안 날의 하한(이 날 전에는 몰랐다). 제847조에서는 부인할 사유, 제864조·제865조에서는 사망,
-  취소의 소에서는 취소사유(사기)를 안 날이다. -/
+  취소의 소에서는 취소사유(사기)를 안 날, 강박이면 강박을 면한 날이다. -/
   knownFrom : Option Date
   /-- 기산 사실을 안 날의 상한(늦어도 이 날에는 알았다). -/
   knownBy : Option Date
@@ -147,10 +155,12 @@ structure World where
   birthKnownBy : Option Date
   /-- 원고가 성년이 된 날. -/
   adultOn : Option Date
-  /-- 원고가 신분행위를 할 의사능력을 갖춘 날. -/
+  /-- 원고가 (성년 전에) 신분행위를 할 의사능력을 갖춘 날. -/
   capableOn : Option Date
   /-- 원고가 미성년인 동안 법정대리인이 그 소를 냈다/내지 않았다. -/
   repSued : Option Bool
+  /-- 제851조의 요건: 부가 자의 출생 전에 사망했거나, 부 또는 처가 제847조 제1항의 기간 안에 사망했다. -/
+  spouseDiedInTime : Option Bool
   /-- 기간의 말일이 토요일·공휴일이 아니었다고 판결문이 적었다. -/
   endNotHoliday : Bool
   /-- 법원이 개정 전 제847조 제1항(출생을 안 날부터 1년)을 시행 중인 법으로 적용했다. -/
@@ -168,8 +178,9 @@ structure World where
   living : Option Living
   /-- 부와 자 사이에 혈연관계가 없다고 인정되었다(추정의 요건이 아니다). -/
   geneticallyUnrelated : Bool
-  /-- 친생부인의 판결이 확정되었는지. -/
-  denialFinal : Option Bool
+  /-- 친생추정을 깨뜨린 것이 있는지: 친생부인의 확정판결, [법리] 잘못 받아들였더라도 확정된
+  친생자관계부존재확인 심판(91므566), 제854조의2·제855조의2의 허가. `some false`는 그런 것이 없다고 인정된 것이다. -/
+  broken : Option Bool
   /-- 제854조의2 친생부인 허가, 또는 제855조의2 인지 허가와 그에 따른 신고가 있은 날. -/
   permitOn : Option Date
   /-- 혼인 중의 자녀로 출생신고가 된 상태에서 위 허가를 청구했는지. -/
@@ -271,7 +282,8 @@ def deathLimit (k f : Date) : Date :=
 
 /-- 개정 제847조 제1항(사유를 안 날부터 2년)의 만료 다음 날의 일련번호.
 부칙 제3조 제2항: 1997. 3. 27.부터 2005. 3. 30.까지는 기간에 넣지 않는다.
-부칙 제3조 제1항: 시행일부터 30일 이내에 만료되면 시행일부터 30일 이내에 낼 수 있다.
+부칙 제3조 제1항: 시행일부터 30일 이내에 만료되면 시행일부터 30일 이내에 낼 수 있다. 시행일은 오전 0시에 시작하므로
+첫날을 넣어(제157조 단서) 2005. 4. 29.까지다.
 1997. 3. 27. 전에 흐른 기간은 일수로 셈해 남은 일수를 2005. 3. 31.부터 잇는다(해석, `docs/parent847/rules_notes.md`). -/
 def ground847Limit (k : Date) : Nat :=
   if 20050331 ≤ nextDay k then dayNum (limit k 24)
@@ -279,7 +291,7 @@ def ground847Limit (k : Date) : Nat :=
   else if limit k 24 ≤ 19970327 then dayNum (limit k 24)
   else
     let rest := dayNum (limit k 24) - dayNum 19970327
-    dayNum 20050331 + max rest 31
+    dayNum 20050331 + max rest 30
 
 /-- 기산 사실을 `k`에 알았고 소를 `f`에 냈을 때, 기간이 만료한 다음 날의 일련번호.
 제847조에서 2005. 3. 31. 전에 낸 소는 여기서 정하지 않는다(`OldDenialTimely`, `OldDenialUntimely`). -/
@@ -293,14 +305,15 @@ def limitDay (c : Clock) (k f : Date) : Option Nat :=
   | .fraud => some (dayNum (limit k 3))
 
 /-- 어느 기간이 걸리는 소인가.
-* 친생부인: 부 또는 처가 내면 제847조, 직계존·비속이 내면 제851조.
+* 친생부인: 부 또는 처가 살아 있는 상대방에게 내면 제847조 제1항, 직계존·비속이 내면 제851조.
+  상대방이 모두 사망해 검사에게 내는 소(제847조 제2항)는 첫 기간이 먼저 지난 경우의 처리가 조문에 없어 다루지 않는다.
 * 인지청구·인지이의·친생자관계존부확인: 부 또는 모(당사자)가 사망하여 검사를 상대로 할 때만 제864조·제865조 제2항.
 * [법리] 양친자관계·과거 사실혼관계의 존부확인도 검사를 상대로 하면 같은 기간을 유추적용한다(92므372, 81므76, 94므1447). -/
 def clockOf (w : World) : Option Clock :=
   match w.suit with
   | some .denial =>
     match w.plaintiff with
-    | some .husband | some .motherWife => some .ground847
+    | some .husband | some .motherWife => if w.defendant = some .livingParty then some .ground847 else none
     | some .lineal => some .death
     | _ => none
   | some .recognition => if w.defendant = some .prosecutor then some .death else none
@@ -313,13 +326,13 @@ def clockOf (w : World) : Option Clock :=
   | some .marriageCancel =>
     match w.ground with
     | some .grave => some .grave
-    | some .fraud => some .fraud
+    | some .fraud | some .duress => some .fraud
     | _ => none
   | some .adoptionCancel =>
     match w.ground with
     | some .adoptConsent => some .adoptConsent
     | some .adoptGrave => some .adoptGrave
-    | some .adoptFraud => some .fraud
+    | some .adoptFraud | some .adoptDuress => some .fraud
     | _ => none
   | none => none
 
@@ -333,17 +346,19 @@ def clockOf (w : World) : Option Clock :=
 def StartNotBefore (w : World) (d : Date) : Prop :=
   w.knownFrom = some d ∨ w.eventOn = some d ∨
   (w.suit = some .recognition ∧ w.plaintiff = some .child ∧
-    (w.capableOn = some d ∨ (w.repSued = some false ∧ w.adultOn = some d)))
+    ((w.capableOn = some d ∧ ∃ a, w.adultOn = some a ∧ d ≤ a) ∨ (w.repSued = some false ∧ w.adultOn = some d)))
 
 /-- 기산점이 `d`보다 늦지 않다.
 사망을 안 날부터 세는 소에서는 원고가 성년이 된 날이 더 늦으면 그날까지 본다. 성년이 된 날을 모르면
 안 날부터 20년 뒤로 본다(그때 살아 있던 사람은 그 안에 성년이 된다). 말하지 않은 미성년 사정을 원고에게 불리하게
-단정하지 않으려는 것이다.
+단정하지 않으려는 것이다. 성년이 된 뒤에도 의사능력이 없던 사람은 다루지 않는다.
+제847조에서는 출생 전에 사유를 알았어도 출생일부터 센다(출생 전에는 소를 낼 수 없다. 해석).
 [법리] `안 날`은 사망이라는 객관적 사실을 안 날이고, 친생자관계가 있음을 알았는지는 묻지 않는다(2014므4871). -/
 def StartNotAfter (w : World) (c : Clock) (d : Date) : Prop :=
   ∃ u, w.knownBy = some u ∧
     (if c = .death ∨ c = .objection ∨ c = .patriot then
       (d = u + 200000 ∨ ∃ a, w.adultOn = some a ∧ d = max u a)
+     else if c = .ground847 then ∃ b, w.childBorn = some b ∧ d = max u b
      else d = u)
 
 /-! ## 기간을 지켰는지 -/
@@ -372,12 +387,13 @@ def NoPeriod (w : World) : Prop :=
     w.defendant = some .livingParty) ∨
   (w.suit = some .marriageCancel ∧ w.ground = some .bigamy)
 
-/-- 제소기간(제척기간) 안에 소를 냈다. 기간의 제한이 없는 소도 여기에 든다. -/
+/-- 제소기간(제척기간) 안에 소를 냈다. 직계존·비속의 친생부인은 제851조의 요건도 갖추어야 한다. 기간의 제한이 없는 소도 여기에 든다. -/
 def Timely (w : World) : Prop :=
   NoPeriod w ∨ OldDenialTimely w ∨
   ∃ c d f L, clockOf w = some c ∧ StartNotBefore w d ∧ w.filedBy = some f ∧
     limitDay c d f = some L ∧ dayNum f < L ∧
-    (c = .adoptConsent → ∃ e, w.eventOn = some e ∧ dayNum f < dayNum (limit e 12))
+    (c = .adoptConsent → ∃ e, w.eventOn = some e ∧ dayNum f < dayNum (limit e 12)) ∧
+    (w.suit = some .denial → w.plaintiff = some .lineal → w.spouseDiedInTime = some true)
 
 /-- 제소기간(제척기간)이 지나 소를 냈다.
 말일이 토요일·공휴일이면 만료가 미뤄지므로(제161조), 판결문이 말일이 공휴일이 아니라고 적지 않은 한
@@ -393,7 +409,7 @@ def Untimely (w : World) : Prop :=
 
 /-- 혼인 성립일부터 200일 후(제844조 제2항) 출생이고, 혼인 중이거나 혼인 종료일부터 300일 이내(제3항) 출생이다.
 2018. 2. 1. 전에는 한 항(구 제2항)이었고 날수는 같다. 혼인 종료 뒤 300일 부분은 헌법재판소 2015. 4. 30. 2013헌마623
-헌법불합치 결정이 개정 때까지 계속 적용하게 했으므로 그 사이에도 추정은 미친다. -/
+헌법불합치 결정 뒤에도 개정 때까지 추정이 미치는 것으로 둔다(계속 적용 명령은 이 저장소의 자료로 확인하지 못했다). -/
 def BornInWindow (w : World) : Prop :=
   w.bornByWife = true ∧
   ∃ m b, w.marriedOn = some m ∧ w.childBorn = some b ∧ dayNum m + 200 < dayNum b ∧
@@ -427,14 +443,14 @@ def LiftedByPermit (w : World) : Prop :=
 /-- 친생추정이 미치지 않는다. -/
 def PresumptionOff (w : World) : Prop :=
   w.conception = some .notByWife ∨ w.conception = some .outOfWedlock ∨ Apart w ∨
-  w.denialFinal = some true ∨ LiftedByPermit w
+  w.broken = some true ∨ LiftedByPermit w
 
 /-! ## 소송요건 -/
 
-/-- [법리] 친생추정이 미치는데 친생부인의 판결 없이 친생자관계부존재확인이나 다른 사람을 상대로 한 인지청구를 했다.
-이런 소는 부적법하다(84므84, 84므109, 96므1663, 2000므292). -/
+/-- [법리] 친생추정이 미치고 이를 깨뜨린 것이 없는데 친생자관계부존재확인이나 다른 사람을 상대로 한 인지청구를 했다.
+이런 소는 부적법하다(부존재확인: 84므84, 84므109, 96므1663, 2000므292. 인지청구: 91므566, 99므1817). -/
 def WrongAction (w : World) : Prop :=
-  (w.suit = some .nonParentage ∨ w.suit = some .recognition) ∧ Presumed w ∧ w.denialFinal = some false
+  (w.suit = some .nonParentage ∨ w.suit = some .recognition) ∧ Presumed w ∧ w.broken = some false
 
 /-- 친생추정이 미치지 않아 친생부인의 소를 거치지 않고 다툴 수 있다. 다른 소송요건은 말하지 않는다. -/
 def OpenAction (w : World) : Prop :=
@@ -478,9 +494,11 @@ def NoInterest (w : World) : Prop :=
 def GroundMet (w : World) : Prop :=
   (w.ground = some .bigamy ∧ w.priorMarriageSubsisting = some true) ∨ w.groundMet
 
-/-- 취소사유가 있고 취소권이 기간 경과로 소멸하지 않았다. 권리남용은 말하지 않는다. -/
+/-- 취소사유가 있고 취소권이 기간 경과로 소멸하지 않았다. 권리남용과 취소청구권자는 말하지 않는다.
+동의·허가 위반 입양은 제889조·제891조·제893조의 소멸 사유를 옮기지 않아 뺐다. -/
 def Cancellable (w : World) : Prop :=
-  (w.suit = some .marriageCancel ∨ w.suit = some .adoptionCancel) ∧ GroundMet w ∧ Timely w
+  (w.suit = some .marriageCancel ∨ (w.suit = some .adoptionCancel ∧
+    (w.ground = some .adoptGrave ∨ w.ground = some .adoptFraud ∨ w.ground = some .adoptDuress))) ∧ GroundMet w ∧ Timely w
 
 /-- 근친혼의 취소권이 소멸했다(제820조). 2005. 3. 31. 전에는 혼인 중 자를 출생한 때, 그 뒤에는 혼인 중 포태한 때다. -/
 def LostByPregnancy (w : World) : Prop :=
@@ -518,6 +536,7 @@ def World.base : World where
   adultOn := none
   capableOn := none
   repSued := none
+  spouseDiedInTime := none
   endNotHoliday := false
   old847Applied := false
   marriedOn := none
@@ -528,7 +547,7 @@ def World.base : World where
   conception := none
   living := none
   geneticallyUnrelated := false
-  denialFinal := none
+  broken := none
   permitOn := none
   registeredAsMarital := none
   parentAlive := none
@@ -570,8 +589,8 @@ example : deathLimit 20040301 20050330 = 20050302 := by decide
 example : ground847Limit 20000101 = dayNum 20070331 := by decide
 /-- 제847조: 시행일 전날에 안 사람의 기산일은 시행일이다. -/
 example : ground847Limit 20050330 = dayNum 20070331 ∧ ground847Limit 20050331 = dayNum 20070401 := by decide
-/-- 부칙 제3조 제1항: 1997. 3. 27. 전에 2년이 거의 찼으면 시행일부터 30일(2005. 4. 30.)까지다. -/
-example : ground847Limit 19950401 = dayNum 20050501 := by decide
+/-- 부칙 제3조 제1항: 1997. 3. 27. 전에 2년이 거의 찼으면 시행일부터 30일(2005. 4. 29.)까지다. -/
+example : ground847Limit 19950401 = dayNum 20050430 := by decide
 /-- 1997. 3. 27. 전에 2년이 이미 찼으면 되살아나지 않는다. -/
 example : ground847Limit 19950326 = dayNum 19970327 := by decide
 /-- 200일·300일의 경계(혼인 2010. 1. 1.: 200일째 7. 20., 종료 2010. 1. 1.: 300일째 10. 28.). -/

@@ -23,7 +23,7 @@ namespace I1
 [s56] 원문: "친생추정을 받는 피고들에 대하여 친생부인의 소에 의하지 아니하고 친생자 관계 존부 확인을 구하는 이 사건 소는 부적법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s56] 원문: "친생자 관계 존부 확인을 구하는 이 사건 소" -/
   f1 : w.suit = some .nonParentage
@@ -33,15 +33,13 @@ structure Findings (w : World) : Prop where
   f3 : w.conception = some .inMarriage
   /-- [s20] 원문: "원고와 소외인은 혼인 이후 이 사건 소 제기 무렵까지 피고들과 함께 동거해 왔다" -/
   f4 : w.living = some .together
-  /-- [s56] 원문: "친생부인의 소에 의하지 아니하고 친생자 관계 존부 확인을 구하는 이 사건 소" -/
-  f5 : w.denialFinal = some false
   /-- [s22] 원문: "원고는 2013. 9. 26. 이 사건 소송을 제기하였다" -/
   f6 : w.filedFrom = some 20130926 ∧ w.filedBy = some 20130926
   /-- [s25] 원문: "원고와 피고 1은 유전학적으로 부녀관계에 있다고 볼 수 없고, 원고와 피고 2도 유전학적으로 부자관계에 있다고 볼 수 없다는 결과가 나왔다" -/
   f7 : w.geneticallyUnrelated = true
 
-theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, presumed_of w hf.f3 (Or.inl hf.f4), hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : Presumed w := by
+  exact presumed_of w hf.f3 (Or.inl hf.f4)
 
 #assert_no_extra_axioms holding
 
@@ -53,13 +51,12 @@ def model : World :=
     marriedOn := some 19850802
     conception := some .inMarriage
     living := some .together
-    denialFinal := some false
     filedFrom := some 20130926
     filedBy := some 20130926
     geneticallyUnrelated := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

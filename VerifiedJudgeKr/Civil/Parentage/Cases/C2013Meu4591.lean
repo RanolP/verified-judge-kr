@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Parentage.Rules
 # 대법원 2014-12-11 선고 2013므4591 (친생부인)
 
 원문: precedent-kr `가사/대법원/대법원_2014-12-11_2013므4591.md` (sha256 `0d2ba2b1d4dadd6c…`).
+원심: 수원지방법원 2013-09-05 선고 2013르916, precedent-kr `가사/하급심/수원지방법원_2013-09-05_2013르916.md` (sha256 `c97f32fb7a4f5b2d…`).
 문장 대장: `docs/parent847/ledger/2013므4591.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,21 +23,30 @@ namespace I1
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s31] 원문: "이 사건 소는 부적법하여 각하되어야 할 것으로서 이와 결론을 같이한 제1심판결은 타당하므로 원고 1의 항소를 기각하고"
 
-**미증명** (no_facts): 원고 1이 망인과 재혼한 처(생모가 아닌 처)라는 사실을 직접 인정한 구절이 없다. 재혼한 처는 원고적격이 없다는 법리와 원고 1의 소가 부적법하다는 결론에서 거꾸로 추론될 뿐이다. 그 사실(w.plaintiff = some .laterWife)이 있으면 NoStanding w가 바로 나온다.
+이 판결이 스스로 세운 법리로 증명함: mother_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "이러한 원심판결에는 친생부인의 소에 있어서의 원고적격에 관한 법리를 오해한 위법이 있다" -/
   f1 : w.suit = some .denial
+  /-- [원심 수원지방법원 2013-09-05 선고 2013르916 · a19] 원문: "망인은 1955. 6. 5. 소외 2와 협의이혼 신고를, 1956. 6. 7. 원고 1과 혼인신고를 각 마쳤다."
+  상급심에서 파기·배척되지 않음: 혼인·이혼 일자는 상고이유로 다투어지지 않았다. 대법원은 재혼한 처에게 원고적격이 있다는 법률 판단만 파기했다. -/
+  f2 : w.plaintiff = some .laterWife
+
+theorem holding (w : World) (hf : Findings w) : NoStanding w := by
+  exact ⟨hf.f1, Or.inl hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    suit := some .denial }
+    suit := some .denial
+    plaintiff := some .laterWife }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -50,7 +60,7 @@ namespace I2
 법원의 결론: 제소기간(제척기간)이 지났다
 [s13] 원문: "망인의 사망을 안 날부터 2년이 경과한 후에 제기되었으므로 제척기간이 도과하여 부적법하다고 판단하였는바, 앞서 본 법리와 기록에 비추어 살펴보면 이러한 원심판단은 옳고"
 
-**미증명** (no_facts): 망인이 사망한 날, 원고 2가 사망을 안 날, 소를 낸 날이 판결문에 하나도 적혀 있지 않다. "2년이 경과한 후에 제기되었다"는 다툰 점에 대한 결론이라 전제로 받지 않았다.
+**미증명** (no_facts): 원고 2가 망인의 사망을 안 날을 인정한 구절이 대법원과 원심 판결문에 없다. 원심에는 사망일(2006. 10. 19.)과 제소일(2012. 10. 22.)만 있다. "2년이 경과한 후에 제기되었다"는 다툰 점에 대한 결론이라 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

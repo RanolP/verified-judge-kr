@@ -257,7 +257,7 @@
     "src": "s34",
     "quote": "이 사건 인지청구는 위 친생추정과 서로 모순된다고 할 수 없게 된 것이다."
    },
-   "note": "파기환송이지만 추정의 효력이 사라져 인지청구가 막히지 않는다는 점은 결론을 냈다(본안은 미정).",
+   "note": "hold-out으로 읽은 뒤 이 판결을 보고 규칙에 예외(확정된 부존재확인 심판)를 넣어 증명했다. 규칙의 예측이 맞은 것이 아니다. 심판의 확정은 s28에서 옮겼다.",
    "findings": [
     {
      "name": "f1",
@@ -299,18 +299,21 @@
     },
     {
      "name": "f7",
-     "src": "s21",
-     "quote": "친생부인의 심판을 따로 받지 않은 상태에서 제기된 청구인들의 이 사건 인지청구",
-     "prop": "w.denialFinal = some false",
-     "note": "대법원도 이 사정은 다르게 보지 않았다. 파기 이유는 확정된 부존재확인 심판의 기판력이다."
+     "src": "s28",
+     "quote": "사이의 친생자관계가 존재하지 않는다는 확인의 심판을 선고하고 그 심판이 확정된 이상",
+     "prop": "w.broken = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "옮긴 사실에 규칙을 적용하면 추정이 미치고 친생부인 판결이 없어 WrongAction(부적법)이 나온다. 대법원은 친생자관계부존재확인 심판이 잘못 받아들여졌더라도 확정된 이상 그 기판력이 제3자에게 미쳐 친생추정의 효력이 사라진다고 보아 인지청구를 허용했다(s27-s34). 규칙의 PresumptionOff와 WrongAction에는 확정된 부존재확인 심판으로 추정이 사라지는 예외가 없고, World에도 그 심판의 확정을 담을 필드가 없다.",
-   "model": "suit := some .recognition\nplaintiff := some .child\ndefendant := some .livingParty\nmarriedOn := some 19720424\nconception := some .inMarriage\nliving := some .together\ndenialFinal := some false",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "final_judgment_breaks"
+   ],
+   "status": "proved",
+   "model": "suit := some .recognition\nplaintiff := some .child\ndefendant := some .livingParty\nmarriedOn := some 19720424\nconception := some .inMarriage\nliving := some .together\nbroken := some true",
+   "same_case_doctrine": [
+    "final_judgment_breaks"
+   ],
+   "goal": "OpenAction w",
+   "proof": "exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inr (Or.inl hf.f7)))⟩"
   }
  ]
 }

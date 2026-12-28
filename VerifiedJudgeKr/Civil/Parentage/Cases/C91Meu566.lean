@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 친생부인의 소를 거치지 않고 다툴 수 있다
 [s34] 원문: "이 사건 인지청구는 위 친생추정과 서로 모순된다고 할 수 없게 된 것이다."
 
-**미증명** (rule_conflict): 옮긴 사실에 규칙을 적용하면 추정이 미치고 친생부인 판결이 없어 WrongAction(부적법)이 나온다. 대법원은 친생자관계부존재확인 심판이 잘못 받아들여졌더라도 확정된 이상 그 기판력이 제3자에게 미쳐 친생추정의 효력이 사라진다고 보아 인지청구를 허용했다(s27-s34). 규칙의 PresumptionOff와 WrongAction에는 확정된 부존재확인 심판으로 추정이 사라지는 예외가 없고, World에도 그 심판의 확정을 담을 필드가 없다.
+이 판결이 스스로 세운 법리로 증명함: final_judgment_breaks
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -39,8 +39,13 @@ structure Findings (w : World) : Prop where
   f5 : w.conception = some .inMarriage
   /-- [s9] 원문: "그 혼인중에 동거하면서 청구인들을 각 포태하여" -/
   f6 : w.living = some .together
-  /-- [s21] 원문: "친생부인의 심판을 따로 받지 않은 상태에서 제기된 청구인들의 이 사건 인지청구" -/
-  f7 : w.denialFinal = some false
+  /-- [s28] 원문: "사이의 친생자관계가 존재하지 않는다는 확인의 심판을 선고하고 그 심판이 확정된 이상" -/
+  f7 : w.broken = some true
+
+theorem holding (w : World) (hf : Findings w) : OpenAction w := by
+  exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inr (Or.inl hf.f7)))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,7 +56,7 @@ def model : World :=
     marriedOn := some 19720424
     conception := some .inMarriage
     living := some .together
-    denialFinal := some false }
+    broken := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

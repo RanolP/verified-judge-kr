@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s15] 원문: "친생자관계부존재확인을 구한 이 사건 청구는 부적법하다"
-
-이 판결이 스스로 세운 법리로 증명함: denial_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "친생자관계부존재확인을 구한 이 사건 청구" -/
   f1 : w.suit = some .nonParentage
@@ -33,11 +31,9 @@ structure Findings (w : World) : Prop where
   f2 : w.conception = some .inMarriage
   /-- [s11] 원문: "청구외인이 동서하였다는 것이므로" -/
   f3 : w.living = some .together
-  /-- [s14] 원문: "이러한 소에 의한 청구를 하지 아니하고" -/
-  f4 : w.denialFinal = some false
 
-theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inl hf.f3), hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : Presumed w := by
+  exact presumed_of w hf.f2 (Or.inl hf.f3)
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +42,10 @@ def model : World :=
   { World.base with
     suit := some .nonParentage
     conception := some .inMarriage
-    living := some .together
-    denialFinal := some false }
+    living := some .together }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

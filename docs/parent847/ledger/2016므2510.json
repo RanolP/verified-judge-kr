@@ -2987,28 +2987,22 @@
      "quote": "소외인은 혼외 관계를 통해 피고 2를 임신하여",
      "prop": "w.geneticallyUnrelated = true",
      "note": "추정의 요건이 아니다. 증명에 쓰지 않는다."
-    },
-    {
-     "name": "f10",
-     "src": "s204",
-     "quote": "친생부인의 소를 제기하여 친생자임을 부인하는 판결을 받지 않은 이상",
-     "prop": "w.denialFinal = some false"
     }
    ],
    "assessments": [],
-   "goal": "WrongAction w",
+   "goal": "Presumed w",
    "doctrines_used": [
     "presumption_scope",
-    "genetics_irrelevant",
-    "denial_only"
+    "genetics_irrelevant"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, presumed_of w hf.f6 (Or.inl hf.f8), hf.f10⟩",
-   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nmarriageEnded := some 20151030,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true,\ndenialFinal := some false",
+   "proof": "exact presumed_of w hf.f6 (Or.inl hf.f8)",
+   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19850802,\nmarriageEnded := some 20151030,\nconception := some .inMarriage,\nbornByWife := true,\nliving := some .together,\ngeneticallyUnrelated := true",
    "same_case_doctrine": [
     "genetics_irrelevant",
     "presumption_scope"
-   ]
+   ],
+   "note": " [규칙 수정 뒤] 판결문은 친생부인의 소에 의하지 않았다고만 적어, 추정을 깨뜨린 다른 확정심판·허가까지 없다는 전제(broken = some false)는 두지 않고 약한 목표로 낮췄다."
   }
  ]
 }

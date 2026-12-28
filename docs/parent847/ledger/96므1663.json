@@ -235,7 +235,7 @@
      "name": "f4",
      "src": "s24",
      "quote": "그 밖에 달리 위 친생자의 추정을 깨뜨릴 아무런 사정도 없다는 것이다",
-     "prop": "w.denialFinal = some false"
+     "prop": "w.broken = some false"
     },
     {
      "name": "f5",
@@ -263,7 +263,7 @@
    ],
    "status": "proved",
    "proof": "exact ⟨Or.inl hf.f1, ⟨Or.inl hf.f2, Or.inr (Or.inr hf.f3)⟩, hf.f4⟩",
-   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .noneShown\ndenialFinal := some false\nmarriedOn := some 19831122\nmarriageEnded := some 19940620\nchildBorn := some 19901225",
+   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .noneShown\nbroken := some false\nmarriedOn := some 19831122\nmarriageEnded := some 19940620\nchildBorn := some 19901225",
    "note": "s16~s24는 원심이 적법하게 확정했다고 이 법원이 적은 사실이다. f3의 주어는 s23의 해외 체류·사실상 이혼 별거 등 동서의 결여다. f4: 친생부인 판결의 확정도 추정을 깨뜨리는 사정이므로 그런 사정이 없다는 인정에서 옮겼다(s27도 친생부인의 소에 의하지 아니한 소라고 적었다).",
    "same_case_doctrine": [
     "burden_apart",

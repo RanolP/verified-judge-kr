@@ -39,10 +39,11 @@ structure Findings (w : World) : Prop where
   f6 : ∀ d, w.capableOn = some d → 19760130 < d
 
 theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_⟩)
+  refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)
   · simp [clockOf, hf.f1, hf.f2]
   · decide
   · intro h; cases h
+  · intro h; simp [hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +87,11 @@ structure Findings (w : World) : Prop where
   f5 : w.eventOn = some 19740330
 
 theorem holding (w : World) (hf : Findings w) : Timely w := by
-  refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_⟩)
+  refine Or.inr (Or.inr ⟨.death, 19750901, 19760130, _, ?_, Or.inl hf.f4, hf.f3.2, rfl, ?_, ?_, ?_⟩)
   · simp [clockOf, hf.f1, hf.f2]
   · decide
   · intro h; cases h
+  · intro h; simp [hf.f1] at h
 
 #assert_no_extra_axioms holding
 
