@@ -35,29 +35,32 @@ def onTime : World := { World.base with
   thirdParty := some false, known := some (.actual 20200101), acted := some 20200101, filed := some 20200331 }
 
 example : Timely onTime :=
-  ⟨20200331, Or.inl rfl, Or.inr ⟨Or.inr (Or.inr (Or.inr ⟨Or.inl rfl, Or.inr
-    ⟨20200101, 90, rfl, baseDays_90 _ rfl (by decide) (by decide), within_of _ (by decide)⟩⟩)),
-    Or.inl ⟨20200101, rfl, within_of _ (by decide)⟩⟩⟩
+  ⟨20200331, Or.inl rfl, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl rfl, Or.inr
+    ⟨20200101, 90, rfl, baseDays_90 _ rfl (by decide) (by decide), within_of _ (by decide)⟩⟩))),
+    Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩⟩⟩
 
 /-- 91일째에 낸 청구는 기간을 지났다. -/
 def oneLate : World := { onTime with
   kind := some .revoke, filed := some 20200401, notice := some .proper }
 
 example : Late oneLate :=
-  ⟨20200401, rfl, by simp [NoPeriod, oneLate], Or.inl ⟨⟨20200101, 90, Or.inl rfl,
+  ⟨20200401, Or.inl rfl, by simp [NoPeriod, oneLate], by simp [NotRunning, oneLate, onTime, World.base], Or.inl ⟨⟨20200101, 90, Or.inl rfl,
     baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩,
-    by simp [Unnotified, oneLate], by simp [ToldLonger, oneLate], by simp [ForceExtended, oneLate, onTime, World.base]⟩⟩
+    by simp [Unnotified, oneLate], by simp [ToldLonger, oneLate], by simp [ForceExtended, oneLate, onTime, World.base],
+    by simp [AbroadExtended, oneLate]⟩⟩
 
 /-- 반례: 같은 날짜라도 불고지이면 기간 안이다. 그래서 `PastPeriod`만으로 부적법하다고 할 수 없다. -/
 def unnotified : World := { oneLate with notice := some .missing }
 
 example : PastPeriod unnotified ∧ Timely unnotified ∧ ¬ Late unnotified := by
-  refine ⟨⟨20200401, rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
+  refine ⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
       baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
-    timely_of_unnotified _ (f := 20200401) (Or.inl rfl) ⟨rfl, rfl⟩ (Or.inl ⟨20200101, rfl, within_of _ (by decide)⟩), ?_⟩
-  rintro ⟨f, hf, _, ⟨_, hu, _⟩ | ⟨⟨a, ha, hn⟩, _⟩⟩
+    timely_of_unnotified _ (f := 20200401) (Or.inl rfl) ⟨rfl, rfl⟩ (Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩), ?_⟩
+  rintro ⟨f, hf | ⟨hf, _⟩ | ⟨hf, _⟩, _, _, ⟨_, hu, _⟩ | ⟨⟨a, ha, ⟨_, hn⟩ | ⟨m, hm, _⟩⟩, _⟩⟩
   · exact hu ⟨rfl, rfl⟩
   · cases hf; cases ha; exact hn (within_of _ (by decide))
+  · cases hm
+  all_goals cases hf
 
 /-- 불고지라도 180일이 지나면 기간 안이 아니다. -/
 example : ¬ ActedOk { unnotified with filed := some 20200630 } 20200630 := by
@@ -90,7 +93,7 @@ example : ∃ w, Served w := ⟨{ World.base with delivery := some .paper, recei
 
 /-- 공고의 효력: 1일에 공고하면 15일까지는 생기지 않고 16일부터 생긴다. -/
 def posted (a : Date) : World := { World.base with
-  delivery := some .publicNotice, noticeOn := some 20200101, undeliverable := True, asOf := some a }
+  delivery := some .publicNotice, noticeOn := some 20200101, undeliverable := True, internet := some true, asOf := some a }
 
 example : EffectiveBy (posted 20200116) ∧ ¬ EffectiveBy (posted 20200115) := by
   simp [EffectiveBy, Served, PublicAllowed, posted, World.base, dayNum]
@@ -98,6 +101,32 @@ example : EffectiveBy (posted 20200116) ∧ ¬ EffectiveBy (posted 20200115) := 
 /-- 다른 주소를 알고 있었으면 공고 송달은 효력이 없다. -/
 example : ¬ Served { posted 20200201 with otherAddress := some true } := by
   simp [Served, PublicAllowed, posted]
+
+/-- 2003. 7. 1.부터는 인터넷 공고가 없으면 공고 송달이 아니다. -/
+example : ¬ Served { posted 20200201 with internet := none } := by
+  simp [Served, PublicAllowed, posted]
+
+/-- 개월 기간의 말일: 같은 날짜, 없으면 그 달의 말일. -/
+example : addMonths 19930115 3 = 19930415 ∧ addMonths 19931130 3 = 19940228 ∧ addMonths 19951130 3 = 19960229 ∧
+    addMonths 19931001 3 = 19940101 := by decide
+
+/-- 다른 법률이 있은 날부터 3개월로 정했으면 불고지여도 3개월이 지난 청구는 기간 안이 아니다. -/
+example : ¬ ActedOk { unnotified with actedMonths := some 3 } 20200402 ∧ ActedOk unnotified 20200402 := by
+  constructor
+  · simp [ActedOk, JustCause, unnotified, oneLate, onTime, World.base]
+    unfold Within; decide
+  · exact Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩
+
+/-- 부칙(제5000호 제2조): 1996. 2. 1.에 알았으면 60일의 말일이 4. 1.이라 90일로 늘고,
+1. 31.에 알았으면 3. 31.에 이미 지나 60일 그대로다. -/
+example : BaseDays World.base 19960201 19960425 90 ∧ ¬ BaseDays World.base 19960131 19960425 90 ∧
+    BaseDays World.base 19960131 19960425 60 := by
+  simp [BaseDays, Within, World.base, dayNum]
+
+/-- 1996. 4. 1. 전에는 재결을 거친 같은 처분에 대한 청구가 재청구 금지에 걸리지 않았다. -/
+example : ¬ Rebarred { World.base with priorRuling := some true, target := some .sameDisposition, filed := some 19960331 } ∧
+    Rebarred { World.base with priorRuling := some true, target := some .sameDisposition, filed := some 19960401 } := by
+  simp [Rebarred]
 
 /-- 새 처분에 대한 심판청구는 재청구가 아니다. -/
 example : ¬ Rebarred { World.base with priorRuling := some true, target := some .other } ∧

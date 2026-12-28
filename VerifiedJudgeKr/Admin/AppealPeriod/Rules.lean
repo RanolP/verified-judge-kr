@@ -11,11 +11,12 @@ import VerifiedJudgeKr.Basic
 3. **법령 규칙**: 이 파일의 `def`. 판례 법리는 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
 
 값 필드의 `none`은 "판결문이 말하지 않았다"이다. 규칙은 `none`에서 어느 쪽 결론도 끌어내지 않는다
-(따로 정한 기간 `special`만 예외다. 그 필드의 설명을 본다).
+(다른 법률이 따로 정한 기간 `special`·`actedMonths`만 예외다. 그 필드의 설명을 본다).
 
 ## 다루는 범위
 
 * 행정소송 제소기간, 국세·관세의 심판 전치는 다루지 않는다.
+* 구술로 한 처분의 고지 의무(2010. 7. 26. 전 제42조 제1항은 서면 처분에만 고지 의무를 두었다)는 따로 가르지 않는다.
 * 1985. 10. 1. 전의 소원법 체계는 다루지 않는다.
 * 심판청구가 부적법하다는 다른 사유(청구인 적격, 처분성)는 다루지 않는다.
 -/
@@ -123,6 +124,9 @@ structure World where
   /-- 다른 법률이 안 날부터의 청구기간을 따로 정한 일수. `none`은 판결문 전체에 그런 정함이 없다는 뜻이고,
   그때만 행정심판법의 60일·90일을 쓴다. -/
   special : Option Nat
+  /-- 다른 법률이 처분이 있은 날부터의 청구기간을 따로 정한 개월 수. `none`은 판결문 전체에 그런 정함이 없다는 뜻이고,
+  그때만 180일을 쓴다. -/
+  actedMonths : Option Nat
   /-- 기간의 말일부터 이어지는 공휴일(2007. 12. 21.부터는 토요일도)의 수. -/
   restDays : Nat
   /-- 기간의 고지. -/
@@ -153,6 +157,8 @@ structure World where
   eEntered : Option Bool
   /-- 공고한 날. -/
   noticeOn : Option Date
+  /-- 인터넷에도 공고했다. -/
+  internet : Option Bool
   /-- 행정청이 송달받을 자의 다른 주소·거소·영업소·사무소를 알고 있었거나 가진 기록에 그것이 있었는데 그곳으로 보내지 않았다. -/
   otherAddress : Option Bool
   /-- 효력이 생겼는지를 따지는 기준일. -/
@@ -168,8 +174,6 @@ structure World where
   rebutted : Prop
   /-- [평가] 불가항력 때문에 기간 안에 청구할 수 없었다(제27조 제2항). -/
   prevented : Prop
-  /-- [평가] 1996. 4. 1. 전에 처분을 알고 그 뒤에 청구한 경우에 90일을 적용한다(부칙을 보지 못했다). -/
-  straddle90 : Prop
   /-- [평가][법리] 문서가 상대방이 알 수 있는 객관적 상태에 놓였다. -/
   inSphere : Prop
   /-- [평가][법리] 받은 사람(경비원 등)이 문서를 받을 권한을 명시적·묵시적으로 위임받았다. -/
@@ -200,15 +204,29 @@ def dayNum (d : Date) : Nat :=
 def Within (w : World) (n : Nat) (s f : Date) : Prop :=
   dayNum f ≤ dayNum s + n + min w.restDays 10
 
+/-- `d`부터 `m`개월의 말일(민법 제160조: 기산일에 해당하는 날의 전날, 초일을 넣지 않으므로 같은 날짜).
+그 달에 같은 날짜가 없으면 그 달의 말일이다. -/
+def addMonths (d : Date) (m : Nat) : Date :=
+  let k := d / 10000 * 12 + (d / 100 % 100 - 1) + m
+  let y := k / 12
+  let mm := k % 12 + 1
+  let leap := y % 4 = 0 ∧ (y % 100 ≠ 0 ∨ y % 400 = 0)
+  let last := if mm = 2 then (if leap then 29 else 28)
+    else if mm = 4 ∨ mm = 6 ∨ mm = 9 ∨ mm = 11 then 30 else 31
+  y * 10000 + mm * 100 + min (d % 100) last
+
 /-- 안 날부터의 청구기간 일수: 다른 법률이 정한 일수, 없으면 행정심판법의 일수.
 * 1985. 10. 1. 시행 법률 제3755호: 60일. 1996. 4. 1. 시행 법률 제5000호: 90일. 2010. 7. 26. 시행 법률 제9968호: 90일.
-* 개정 전에 청구했으면 60일, 개정 뒤에 알았으면 90일이다. 걸치는 경우는 `straddle90`으로 받는다. -/
+* 제5000호 부칙 제2조: 시행 전에 청구했으면 60일(제1항). 시행 때 이미 60일이 지난 처분에는 새로 청구할 수 없고(제2항),
+  시행 때 60일이 남아 있었으면 90일이다.
+* 1996. 4. 1. 전에 국외에서 청구하는 경우의 90일은 `AbroadExtended`에 있다. -/
 def BaseDays (w : World) (k f : Date) (n : Nat) : Prop :=
   w.special = some n ∨
   (w.special = none ∧ 19851001 ≤ f ∧
     ((f < 19960401 ∧ n = 60) ∨
      (19960401 ≤ k ∧ 19960401 ≤ f ∧ n = 90) ∨
-     (k < 19960401 ∧ 19960401 ≤ f ∧ ((w.straddle90 ∧ n = 90) ∨ (¬ w.straddle90 ∧ n = 60)))))
+     (k < 19960401 ∧ 19960401 ≤ f ∧
+        ((Within w 60 k 19960401 ∧ n = 90) ∨ (¬ Within w 60 k 19960401 ∧ n = 60)))))
 
 /-! ## 처분이 있음을 안 날 -/
 
@@ -270,6 +288,10 @@ def ForceExtended (w : World) (f : Date) : Prop :=
   w.prevented ∧ ∃ e, w.forceEnded = some e ∧
     (Within w 14 e f ∨ (w.abroad = some true ∧ Within w 30 e f))
 
+/-- 1996. 4. 1. 전에 국외에서 청구했으면 안 날부터 90일이다(법률 제3755호 제18조 제1항 단서). -/
+def AbroadExtended (w : World) (f : Date) : Prop :=
+  f < 19960401 ∧ w.abroad = some true ∧ ∃ k, NotBefore w k ∧ Within w 90 k f
+
 /-- 180일이 지난 데 정당한 사유가 있다(제27조 제3항 단서, 구 제18조 제3항 단서).
 [법리] 처분의 상대방이 아닌 제3자는 처분이 있음을 바로 알 수 없는 처지이므로, 기간 안에 청구할 수 있었다는
 특별한 사정이 없는 한 정당한 사유가 있다. -/
@@ -293,16 +315,24 @@ def FiledOn (w : World) (f : Date) : Prop :=
 
 /-- 안 날부터의 기간(제27조 제1항·제2항·제5항·제6항)을 지켰다. -/
 def KnownOk (w : World) (f : Date) : Prop :=
-  Unnotified w ∨ ToldLonger w f ∨ ForceExtended w f ∨
+  Unnotified w ∨ ToldLonger w f ∨ ForceExtended w f ∨ AbroadExtended w f ∨
   (NoEarlierChance w ∧ (w.known = some .never ∨ ∃ k n, NotBefore w k ∧ BaseDays w k f n ∧ Within w n k f))
 
-/-- 있은 날부터의 기간(제27조 제3항)을 지켰거나 정당한 사유가 있다. -/
+/-- 있은 날부터의 기간(제27조 제3항)을 지켰거나 정당한 사유가 있다.
+[법리] 다른 법률이 있은 날부터의 기간을 따로 정했으면 불고지여도 180일이 아니라 그 기간이다(94누11934). -/
 def ActedOk (w : World) (f : Date) : Prop :=
-  (∃ a, w.acted = some a ∧ Within w 180 a f) ∨ JustCause w
+  (∃ a, w.acted = some a ∧
+    ((w.actedMonths = none ∧ Within w 180 a f) ∨ ∃ m, w.actedMonths = some m ∧ Within w 0 (addMonths a m) f)) ∨
+  JustCause w
+
+/-- 청구기간이 아직 진행하지 않았다.
+[법리] 처분의 상대방에게 처분서를 보내지 않았으면 다른 경로로 내용을 알았더라도 처분의 효력이 없고 기간도 진행하지 않는다
+(2019두38656). -/
+def NotRunning (w : World) : Prop := w.delivery = some .notSent ∧ w.thirdParty = some false
 
 /-- 심판청구가 청구기간 안에 있었다. 두 기간을 모두 지켜야 한다. -/
 def Timely (w : World) : Prop :=
-  ∃ f, FiledOn w f ∧ (NoPeriod w ∨ (KnownOk w f ∧ ActedOk w f))
+  ∃ f, FiledOn w f ∧ (NoPeriod w ∨ NotRunning w ∨ (KnownOk w f ∧ ActedOk w f))
 
 /-- 약한 목표: 안 날부터의 기간만 지켰다. -/
 def TimelyKnown (w : World) : Prop := ∃ f, FiledOn w f ∧ KnownOk w f
@@ -316,26 +346,31 @@ def TimelyActed (w : World) : Prop := ∃ f, FiledOn w f ∧ ActedOk w f
 def PastKnown (w : World) (f : Date) : Prop :=
   ∃ k n, Started w k ∧ BaseDays w k f n ∧ ¬ Within w n k f
 
-/-- `f`의 청구가 있은 날부터 180일을 지났다(정당한 사유는 보지 않는다). -/
+/-- `f`의 청구가 있은 날부터 180일(다른 법률이 정했으면 그 기간)을 지났다(정당한 사유는 보지 않는다). -/
 def PastActed (w : World) (f : Date) : Prop :=
-  ∃ a, w.acted = some a ∧ ¬ Within w 180 a f
+  ∃ a, w.acted = some a ∧
+    ((w.actedMonths = none ∧ ¬ Within w 180 a f) ∨
+     ∃ m, w.actedMonths = some m ∧ ¬ Within w 0 (addMonths a m) f)
 
-/-- 약한 목표: 심판청구서를 낸 날이 법정기간을 지났다. 불고지·오고지·불가항력·정당한 사유가 없다는 것까지는
+/-- 약한 목표: 심판을 청구한 날(다른 이름의 서면을 낸 날 포함)이 법정기간을 지났다. 불고지·오고지·불가항력·정당한 사유가 없다는 것까지는
 말하지 않는다(판결문이 말하지 않은 사실로 예외를 부정하지 않기 위해서다). -/
 def PastPeriod (w : World) : Prop :=
-  ∃ f, w.filed = some f ∧ (PastKnown w f ∨ PastActed w f)
+  ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f)
 
 /-- 심판청구가 청구기간을 지나 부적법하다: 기간이 지났고 그것을 구제하는 예외가 없다. -/
 def Late (w : World) : Prop :=
-  ∃ f, w.filed = some f ∧ ¬ NoPeriod w ∧
-    ((PastKnown w f ∧ ¬ Unnotified w ∧ ¬ ToldLonger w f ∧ ¬ ForceExtended w f) ∨
+  ∃ f, FiledOn w f ∧ ¬ NoPeriod w ∧ ¬ NotRunning w ∧
+    ((PastKnown w f ∧ ¬ Unnotified w ∧ ¬ ToldLonger w f ∧ ¬ ForceExtended w f ∧ ¬ AbroadExtended w f) ∨
      (PastActed w f ∧ ¬ JustCause w))
 
 /-! ## 재청구의 금지: 제51조(구 제39조) -/
 
-/-- 재결이 있은 뒤 그 재결이나 같은 처분·부작위에 대하여 다시 심판을 청구했다. -/
+/-- 재결이 있은 뒤 그 재결이나 같은 처분·부작위에 대하여 다시 심판을 청구했다.
+1996. 4. 1. 전의 제39조는 재결에 대한 청구만 금지했다. 같은 처분에 대한 청구는 그날부터 한 청구만 금지된다
+(법률 제5000호 부칙 제2조 제1항). -/
 def Rebarred (w : World) : Prop :=
-  w.priorRuling = some true ∧ (w.target = some .sameDisposition ∨ w.target = some .ruling)
+  w.priorRuling = some true ∧
+    (w.target = some .ruling ∨ (w.target = some .sameDisposition ∧ ∃ f, w.filed = some f ∧ 19960401 ≤ f))
 
 /-! ## 송달: 행정절차법 제14조·제15조 -/
 
@@ -352,12 +387,13 @@ def PublicAllowed (w : World) : Prop :=
   (w.addressUnknown ∨ w.undeliverable) ∧ w.otherAddress ≠ some true
 
 /-- 적법하게 송달되었다. 상대방이 다른 경로로 처분 내용을 알았다는 것은 송달이 아니다.
-공고는 행정절차법이 시행된 1998. 1. 1.부터 본다. -/
+공고는 행정절차법이 시행된 1998. 1. 1.부터 보고, 2003. 7. 1.(법률 제6839호)부터는 인터넷에도 공고해야 한다.
+정보통신망 송달의 동의 요건도 2003. 7. 1.부터이므로 그 전의 송달에는 `.electronic`을 쓰지 않는다. -/
 def Served (w : World) : Prop :=
   match w.delivery with
   | some .paper => Reached w
   | some .electronic => w.eConsent = some true ∧ w.eEntered = some true
-  | some .publicNotice => PublicAllowed w ∧ ∃ n, w.noticeOn = some n ∧ 19980101 ≤ n
+  | some .publicNotice => PublicAllowed w ∧ ∃ n, w.noticeOn = some n ∧ 19980101 ≤ n ∧ (n < 20030701 ∨ w.internet = some true)
   | some .notSent => False
   | none => False
 
@@ -395,7 +431,7 @@ theorem baseDays_special (w : World) {k f : Date} {n : Nat} (hs : w.special = so
 /-- 걸치는 경우에도 90일이 지났으면 어느 쪽 기간이든 지났다. -/
 theorem pastKnown_straddle (w : World) {k f : Date} (hk : Started w k) (hs : w.special = none)
     (h1 : k < 19960401) (h2 : 19960401 ≤ f) (h : dayNum k + 90 + 10 < dayNum f) : PastKnown w f := by
-  by_cases c : w.straddle90
+  by_cases c : Within w 60 k 19960401
   · exact ⟨k, 90, hk, Or.inr ⟨hs, Nat.le_trans (by decide) h2, Or.inr (Or.inr ⟨h1, h2, Or.inl ⟨c, rfl⟩⟩)⟩,
       not_within_of w h⟩
   · exact ⟨k, 60, hk, Or.inr ⟨hs, Nat.le_trans (by decide) h2, Or.inr (Or.inr ⟨h1, h2, Or.inr ⟨c, rfl⟩⟩)⟩,
@@ -403,7 +439,7 @@ theorem pastKnown_straddle (w : World) {k f : Date} (hk : Started w k) (hs : w.s
 
 /-- 기간이 지나 부적법한 청구는 법정기간을 지난 것이다. -/
 theorem past_of_late (w : World) (h : Late w) : PastPeriod w := by
-  obtain ⟨f, hf, _, h⟩ := h
+  obtain ⟨f, hf, _, _, h⟩ := h
   exact ⟨f, hf, h.elim (fun x => Or.inl x.1) (fun x => Or.inr x.1)⟩
 
 /-- 기간의 제한이 없는 심판은 언제 청구해도 기간 안이다. -/
@@ -412,7 +448,7 @@ theorem timely_of_noPeriod (w : World) {f : Date} (hf : FiledOn w f) (h : NoPeri
 
 /-- 불고지이면 안 날과 관계없이 있은 날부터 180일만 본다. -/
 theorem timely_of_unnotified (w : World) {f : Date} (hf : FiledOn w f) (hu : Unnotified w)
-    (ha : ActedOk w f) : Timely w := ⟨f, hf, Or.inr ⟨Or.inl hu, ha⟩⟩
+    (ha : ActedOk w f) : Timely w := ⟨f, hf, Or.inr <| Or.inr ⟨Or.inl hu, ha⟩⟩
 
 theorem not_rebarred_of_other (w : World) (h : w.target = some .other) : ¬ Rebarred w := by
   simp [Rebarred, h]
@@ -448,6 +484,7 @@ def World.base : World where
   known := none
   acted := none
   special := none
+  actedMonths := none
   restDays := 0
   notice := none
   forceEnded := none
@@ -462,6 +499,7 @@ def World.base : World where
   eConsent := none
   eEntered := none
   noticeOn := none
+  internet := none
   otherAddress := none
   asOf := none
   justCause := False
@@ -469,7 +507,6 @@ def World.base : World where
   couldKnow := fun _ => False
   rebutted := False
   prevented := False
-  straddle90 := False
   inSphere := False
   delegated := False
   mailRebutted := False
