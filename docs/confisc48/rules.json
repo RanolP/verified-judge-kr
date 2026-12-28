@@ -1,0 +1,316 @@
+{
+ "area": "confisc48",
+ "title": "몰수·추징 (형법 제48조·제49조·제134조, 마약류관리법 제67조, 범죄수익은닉규제법 제8조~제10조, 변호사법 제116조)",
+ "lean_ns": "VJK.Crim.Confiscation",
+ "lean_dir": "VerifiedJudgeKr/Crim/Confiscation",
+ "rules_module": "VerifiedJudgeKr.Crim.Confiscation.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "allow": [
+   "Confiscable w",
+   "Confiscable w ∧ ¬ ProportionBar w",
+   "Collectible w",
+   "SuspensionOk w"
+  ],
+  "deny": [
+   "¬ Confiscable w",
+   "¬ Collectible w",
+   "¬ Confiscable w ∧ ¬ Collectible w",
+   "¬ SuspensionOk w"
+  ],
+  "mandatory": [
+   "Mandatory w"
+  ],
+  "discretionary": [
+   "Discretionary w"
+  ],
+  "amount_right": [
+   "AmountRight w"
+  ],
+  "amount_wrong": [
+   "¬ AmountRight w"
+  ],
+  "time_right": [
+   "TimeRight w"
+  ],
+  "time_wrong": [
+   "¬ TimeRight w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "allow": "이 피고인에게 이 몫의 몰수·추징을 할 수 있다(필요적이면 해야 한다)",
+  "deny": "이 피고인에게 이 몫의 몰수·추징을 할 수 없다",
+  "mandatory": "몰수·추징이 필요적이다",
+  "discretionary": "몰수·추징이 임의적이다(법원의 재량)",
+  "amount_right": "명한 추징액이 옳다",
+  "amount_wrong": "명한 추징액이 틀렸다",
+  "time_right": "가액 산정의 시점이 옳다",
+  "time_wrong": "가액 산정의 시점이 틀렸다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "crimeDate",
+  "passed"
+ ],
+ "evaluative": [
+  "contributed",
+  "attributed48",
+  "share48",
+  "wageIsProceeds",
+  "third67",
+  "heavyApplies",
+  "disproportionate"
+ ],
+ "rule_predicates": [
+  "start",
+  "InForce",
+  "Mandatory",
+  "Discretionary",
+  "IsThing",
+  "Provided",
+  "Obtained",
+  "MajorCrime",
+  "PocaObject",
+  "NotPrincipal",
+  "ObjectOk",
+  "OwnerOk",
+  "NexusOk",
+  "VictimBar",
+  "SpecialExcludes",
+  "Confiscable",
+  "ProportionBar",
+  "CannotConfiscate",
+  "Punitive",
+  "Recovery",
+  "TakerKeeps",
+  "Attributed",
+  "Collectible",
+  "DueAmount",
+  "AmountRight",
+  "TimeRight",
+  "SuspensionOk"
+ ],
+ "doctrines": {
+  "48_2_discretion": {
+   "text": "형법 제48조 제2항의 추징도 제1항의 몰수처럼 법원의 재량이다",
+   "sources": [
+    "2000도515"
+   ]
+  },
+  "thing": {
+   "text": "형법 제48조의 물건은 유체물과 관리할 수 있는 자연력이다. 계좌로 받은 돈이나 무형의 이익은 물건이 아니다",
+   "sources": [
+    "2021도7168"
+   ]
+  },
+  "record_thing": {
+   "text": "저장매체에 든 전자기록은 물건으로 몰수할 수 있다",
+   "sources": [
+    "2017도5905"
+   ]
+  },
+  "provided_around": {
+   "text": "실행의 착수 전이나 종료 후의 행위에 쓴 물건도 범죄의 수행에 실질적으로 기여했으면 범죄행위에 제공한 물건이다",
+   "sources": [
+    "2006도4075"
+   ]
+  },
+  "intended_same_crime": {
+   "text": "범죄행위에 제공하려고 한 물건은 유죄로 인정되는 그 범죄에 쓰려던 것이어야 한다",
+   "sources": [
+    "2007도10034"
+   ]
+  },
+  "accomplice_owner": {
+   "text": "형법 제48조의 범인에는 공범자가 들고, 그 공범자가 유죄의 죄책을 져야 하는 것은 아니다",
+   "sources": [
+    "2006도5586"
+   ]
+  },
+  "adjunct_suspended": {
+   "text": "주형의 선고를 유예하는 경우에도 몰수만 선고할 수 있다",
+   "sources": [
+    "73도1133"
+   ]
+  },
+  "adjunct_no_guilt": {
+   "text": "공소사실이 인정되지 않거나 공소시효가 완성되어 유죄를 선고할 수 없으면 몰수만 선고할 수 없다",
+   "sources": [
+    "92도700",
+    "2007도4556"
+   ]
+  },
+  "adjunct_uncharged": {
+   "text": "공소가 제기되지 않은 별개의 범죄사실로는 몰수·추징할 수 없다",
+   "sources": [
+    "92도700",
+    "2009도11732"
+   ]
+  },
+  "suspend_with_main": {
+   "text": "주형의 선고를 유예하지 않으면서 몰수·추징만 유예할 수 없다",
+   "sources": [
+    "78도3098"
+   ]
+  },
+  "special_law": {
+   "text": "특별법이 몰수·추징의 성격·범위를 달리 정하면 형법 제48조를 적용하지 않는다. 특별법의 요건이 구비되지 않고 형법 제48조의 요건이 있으면 형법으로 할 수 있다",
+   "sources": [
+    "2018도8194"
+   ]
+  },
+  "proportion": {
+   "text": "임의적 몰수는 비례의 원칙에 따른 제한을 받는다",
+   "sources": [
+    "2021도5723"
+   ]
+  },
+  "offered_specified": {
+   "text": "뇌물로 제공하려 한 금품은 특정된 것이어야 몰수·추징할 수 있다",
+   "sources": [
+    "96도221"
+   ]
+  },
+  "loan_interest": {
+   "text": "금품을 무상으로 빌려 받은 경우 몰수·추징의 대상은 원금이 아니라 금융이익 상당액이다",
+   "sources": [
+    "2001도1570",
+    "2014도1547"
+   ]
+  },
+  "returned_equivalent": {
+   "text": "받은 돈을 예금하거나 소비한 뒤 같은 금액을 돌려주어도 받은 사람으로부터 추징한다",
+   "sources": [
+    "69도2461"
+   ]
+  },
+  "returned_same": {
+   "text": "받은 뇌물을 그대로 보관하다가 돌려주었으면 받은 사람이 아니라 준 사람으로부터 몰수·추징한다",
+   "sources": [
+    "83도2783"
+   ]
+  },
+  "cost_included": {
+   "text": "취득하는 과정에서 쓴 비용은 추징액에서 빼지 않는다",
+   "sources": [
+    "99도1638"
+   ]
+  },
+  "spent_own": {
+   "text": "받은 취지에 따른 것이 아니라 독자적인 판단으로 쓴 금액도 추징한다",
+   "sources": [
+    "99도963"
+   ]
+  },
+  "passed_as_intended": {
+   "text": "받은 취지에 따라 그대로 다른 사람에게 건넨 금액은 실질적으로 귀속된 것이 아니어서 추징하지 않는다",
+   "sources": [
+    "2002도1283"
+   ]
+  },
+  "share_only": {
+   "text": "이익을 빼앗는 추징은 공범이 나누어 가진 경우 각자가 실제로 분배받은 것만 추징한다",
+   "sources": [
+    "93도2056",
+    "98도4374",
+    "2007도635"
+   ]
+  },
+  "equal_split": {
+   "text": "공범 각자의 몫을 알 수 없으면 똑같이 나누어 추징한다",
+   "sources": [
+    "73도1963",
+    "2007도170"
+   ]
+  },
+  "punitive_drug": {
+   "text": "마약류관리법 제67조의 추징은 징벌적 처분이라 이득이 없어도 취급한 범위에서 가액 전부를 추징한다",
+   "sources": [
+    "2006도9314"
+   ]
+  },
+  "drug_taken_from_other": {
+   "text": "소유자나 최종소지인으로부터 몰수한 마약류의 가액은 다른 취급자로부터 추징하지 않는다",
+   "sources": [
+    "2009도2819"
+   ]
+  },
+  "drug_destroyed": {
+   "text": "수사기관이 압수해 감정에 쓰거나 폐기한 마약류의 가액은 추징하지 않는다",
+   "sources": [
+    "2025도6739"
+   ]
+  },
+  "drug_once": {
+   "text": "같은 마약류를 거듭 취급했어도 가액은 한 번만 추징한다",
+   "sources": [
+    "2000도546"
+   ]
+  },
+  "value_at_ruling": {
+   "text": "추징 가액은 재판 선고시의 가격을 기준으로 산정한다",
+   "sources": [
+    "91도352"
+   ]
+  },
+  "value_lowest": {
+   "text": "이미 처분했고 처분가액을 정확히 알 수 없으면 시가가 가장 낮은 때를 기준으로 해도 위법하지 않다",
+   "sources": [
+    "2003도4293"
+   ]
+  },
+  "unquantifiable": {
+   "text": "추징할 범죄수익을 특정할 수 없으면 추징할 수 없다",
+   "sources": [
+    "2007도2451"
+   ]
+  },
+  "acquired_included": {
+   "text": "범죄행위에 의하여 생긴 재산에는 범죄행위로 취득한 재산도 든다",
+   "sources": [
+    "2004도5652"
+   ]
+  },
+  "intangible": {
+   "text": "재산적 가치가 인정되는 무형재산도 범죄수익은닉규제법으로 몰수할 수 있다",
+   "sources": [
+    "2018도3619"
+   ]
+  },
+  "organization_not_barred": {
+   "text": "재산에 관한 죄와 별개의 법익을 침해하는 범죄단체 조직·활동으로 생긴 재산은 피해자로부터 취득했어도 범죄피해재산이라는 이유로 막히지 않는다",
+   "sources": [
+    "2017도8600"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/형법/법률.md",
+   "article": "제48조, 제49조, 제134조, 제59조 제2항",
+   "note": "현행 본문과 부칙(제293호, 제5057호, 제17571호)만 읽었다. 옛 본문은 보지 못했다. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/마약류관리에관한법률/법률.md",
+   "article": "제67조",
+   "note": "현행 본문. 법률 제6146호 부칙 제1조(2000. 7. 1. 시행), 제10786호 부칙 제1조(임시마약류 부분 공포 후 3개월)",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/범죄수익은닉의규제및처벌등에관한법률/법률.md",
+   "article": "제2조, 제8조, 제9조, 제10조",
+   "note": "현행 본문. 법률 제6517호 부칙, 제18672호 부칙 제2조(2022. 1. 4. 이후의 범죄행위부터)",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/변호사법/법률.md",
+   "article": "제116조",
+   "note": "현행 본문. 법률 제6207호 부칙 제1조·제4조. 구 제82조·제94조 본문은 보지 못했다",
+   "versions": []
+  }
+ ]
+}

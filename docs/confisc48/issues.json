@@ -1,0 +1,667 @@
+[
+ {
+  "id": "2025도4876-1",
+  "case": "2025도4876",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "수익금(계좌로 받은 돈)을 형법 제48조로 추징할 수 있는지"
+ },
+ {
+  "id": "2025도4876-2",
+  "case": "2025도4876",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄수익은닉규제법으로 추징할 수 있는지"
+ },
+ {
+  "id": "2021도7168-1",
+  "case": "2021도7168",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "계좌로 받은 돈을 형법 제48조로 추징할 수 있는지"
+ },
+ {
+  "id": "2020도2154-1",
+  "case": "2020도2154",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "계좌로 받은 돈을 형법 제48조로 추징할 수 있는지"
+ },
+ {
+  "id": "2022도8592-1",
+  "case": "2022도8592",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공소제기되지 않은 범죄사실로 몰수·추징할 수 있는지"
+ },
+ {
+  "id": "2022도8662-1",
+  "case": "2022도8662",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공소제기되지 않은 범죄사실로 몰수할 수 있는지"
+ },
+ {
+  "id": "2020도10970-1",
+  "case": "2020도10970",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "인수받은 폐기물 관련 물건이 범죄행위로 취득한 물건인지"
+ },
+ {
+  "id": "2018도8194-1",
+  "case": "2018도8194",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "특별법과 형법 제48조의 관계, 이 사건 몰수·추징의 당부"
+ },
+ {
+  "id": "2017도5905-1",
+  "case": "2017도5905",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "전자기록을 몰수할 수 있는지"
+ },
+ {
+  "id": "2017도5905-2",
+  "case": "2017도5905",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "형법 제48조 몰수가 재량인지"
+ },
+ {
+  "id": "2014도3263-1",
+  "case": "2014도3263",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "압수의 적법 여부와 몰수의 당부"
+ },
+ {
+  "id": "2003도705-1",
+  "case": "2003도705",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "압수되지 않은 물건의 몰수의 당부"
+ },
+ {
+  "id": "2007도10034-1",
+  "case": "2007도10034",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "송금하지 못한 수표·현금의 몰수"
+ },
+ {
+  "id": "2006도4075-1",
+  "case": "2006도4075",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "절취품을 싣고 간 승용차의 몰수"
+ },
+ {
+  "id": "2006도5586-1",
+  "case": "2006도5586",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공범자(죄책을 지지 않는 사람 포함) 소유물의 몰수"
+ },
+ {
+  "id": "2006도6400-1",
+  "case": "2006도6400",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "게임기 본체의 몰수"
+ },
+ {
+  "id": "2002도3589-1",
+  "case": "2002도3589",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "사기도박에서 보여 준 수표의 몰수"
+ },
+ {
+  "id": "2000도515-1",
+  "case": "2000도515",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "형법 제48조에 따른 몰수의 가부"
+ },
+ {
+  "id": "2000도515-2",
+  "case": "2000도515",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "형법 제48조 몰수·추징이 재량인지"
+ },
+ {
+  "id": "2007도7353-1",
+  "case": "2007도7353",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "미등기 전매로 받은 대금의 몰수·추징"
+ },
+ {
+  "id": "2006도3302-1",
+  "case": "2006도3302",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "환전소에 보관하던 현금 전부의 몰수"
+ },
+ {
+  "id": "2007도4556-1",
+  "case": "2007도4556",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "면소하면서 몰수만 선고할 수 있는지"
+ },
+ {
+  "id": "92도700-1",
+  "case": "92도700",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "유죄의 선고를 할 수 없는 사실로 몰수할 수 있는지"
+ },
+ {
+  "id": "78도3098-1",
+  "case": "78도3098",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "주형은 유예하지 않고 추징만 유예할 수 있는지"
+ },
+ {
+  "id": "73도1133-1",
+  "case": "73도1133",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "선고유예하면서 몰수만 선고할 수 있는지"
+ },
+ {
+  "id": "2021도5723-1",
+  "case": "2021도5723",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "휴대전화 몰수의 당부"
+ },
+ {
+  "id": "2020도2883-1",
+  "case": "2020도2883",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "그대로 돌려준 뇌물을 받은 사람으로부터 추징할 수 있는지"
+ },
+ {
+  "id": "2020도2883-2",
+  "case": "2020도2883",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "추징 가액의 산정 시점"
+ },
+ {
+  "id": "2014도1547-1",
+  "case": "2014도1547",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "무상대여를 받은 뇌물의 추징 대상(원금 추징의 당부)"
+ },
+ {
+  "id": "2014도1547-2",
+  "case": "2014도1547",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "금융이익 상당액 산정의 당부"
+ },
+ {
+  "id": "2009도4391-1",
+  "case": "2009도4391",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "뇌물 액수를 특정할 수 없는 경우의 추징"
+ },
+ {
+  "id": "96도2022-1",
+  "case": "96도2022",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "예금한 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "85도1350-1",
+  "case": "85도1350",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "예금한 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "86도1189-1",
+  "case": "86도1189",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "소비한 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "86도1083-1",
+  "case": "86도1083",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "소비한 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "83도2783-1",
+  "case": "83도2783",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "그대로 돌려준 뇌물을 받은 사람으로부터 추징할 수 있는지"
+ },
+ {
+  "id": "69도2461-1",
+  "case": "69도2461",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "예금한 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "93도2056-1",
+  "case": "93도2056",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공동으로 받아 나눈 뇌물의 추징액"
+ },
+ {
+  "id": "96도221-1",
+  "case": "96도221",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "제공하려 한 뇌물(특정되지 않은 금품)의 몰수·추징"
+ },
+ {
+  "id": "73도1963-1",
+  "case": "73도1963",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "여럿이 받은 뇌물의 추징 방법"
+ },
+ {
+  "id": "2015도12838-1",
+  "case": "2015도12838",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "제공하려 한 뇌물의 몰수·추징"
+ },
+ {
+  "id": "2002도1283-1",
+  "case": "2002도1283",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "받은 취지에 따라 건넨 금품을 추징에서 빼는지"
+ },
+ {
+  "id": "99도1638-1",
+  "case": "99도1638",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "취득을 위해 쓴 비용을 추징에서 빼는지"
+ },
+ {
+  "id": "99도963-1",
+  "case": "99도963",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "독자적 판단으로 경비로 쓴 금액의 추징"
+ },
+ {
+  "id": "92도1995-1",
+  "case": "92도1995",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "부도난 수표 대신 다시 준 금품의 추징"
+ },
+ {
+  "id": "86도2021-1",
+  "case": "86도2021",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "석 달 뒤 같은 금액을 반환한 뇌물의 추징"
+ },
+ {
+  "id": "86도1951-1",
+  "case": "86도1951",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "받은 뇌물을 다시 뇌물로 준 경우의 추징"
+ },
+ {
+  "id": "70도2250-1",
+  "case": "70도2250",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공무의 비용에 쓴 뇌물의 추징"
+ },
+ {
+  "id": "91도352-1",
+  "case": "91도352",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "추징 가액 산정의 시점"
+ },
+ {
+  "id": "2003도4293-1",
+  "case": "2003도4293",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "처분가액을 모르는 주식의 가액 산정"
+ },
+ {
+  "id": "2014도4708-1",
+  "case": "2014도4708",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄수익을 특정할 수 없는 경우의 추징"
+ },
+ {
+  "id": "2009도11732-1",
+  "case": "2009도11732",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공소제기되지 않은 사실로 추징할 수 있는지"
+ },
+ {
+  "id": "2007도7725-1",
+  "case": "2007도7725",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "추징 대상과 가액 산정의 당부"
+ },
+ {
+  "id": "2025도6739-1",
+  "case": "2025도6739",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "마약류 가액과 수익금을 각각 추징할 수 있는지"
+ },
+ {
+  "id": "2025도6739-2",
+  "case": "2025도6739",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "수사기관이 압수·폐기한 필로폰 가액의 추징"
+ },
+ {
+  "id": "2021도1946-1",
+  "case": "2021도1946",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "필로폰 가액 산정의 당부"
+ },
+ {
+  "id": "2016도16170-1",
+  "case": "2016도16170",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "유죄로 인정되지 않은 사실로 추징할 수 있는지"
+ },
+ {
+  "id": "2016도4927-1",
+  "case": "2016도4927",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "다른 사람에게서 몰수된 마약류 가액의 추징"
+ },
+ {
+  "id": "2010도7251-1",
+  "case": "2010도7251",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "매도 대금의 필요적 몰수·추징 여부"
+ },
+ {
+  "id": "2010도7251-2",
+  "case": "2010도7251",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "이 사건 추징의 당부"
+ },
+ {
+  "id": "2009도2819-1",
+  "case": "2009도2819",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "다른 사람에게서 몰수된 마약류 가액의 추징"
+ },
+ {
+  "id": "2006도9314-1",
+  "case": "2006도9314",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "취급한 필로폰 가액 추징의 당부"
+ },
+ {
+  "id": "2006도9314-2",
+  "case": "2006도9314",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "가액 산정의 시점"
+ },
+ {
+  "id": "2000도546-1",
+  "case": "2000도546",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "수수해 투약한 히로뽕 가액의 중복 추징"
+ },
+ {
+  "id": "2017도15538-1",
+  "case": "2017도15538",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공동으로 받은 돈의 피고인별 추징액"
+ },
+ {
+  "id": "2016도11514-1",
+  "case": "2016도11514",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "비용·세금으로 쓴 금액의 추징"
+ },
+ {
+  "id": "2008도6944-1",
+  "case": "2008도6944",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "추징 가액의 산정 시점"
+ },
+ {
+  "id": "2008도6944-2",
+  "case": "2008도6944",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "지출한 비용을 빼는지"
+ },
+ {
+  "id": "2007도170-1",
+  "case": "2007도170",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "분배액을 모르는 공범의 추징액"
+ },
+ {
+  "id": "2001도1570-1",
+  "case": "2001도1570",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "빌려 받은 돈의 추징 대상"
+ },
+ {
+  "id": "2026도7031-1",
+  "case": "2026도7031",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄행위의 보수로 받은 돈의 추징"
+ },
+ {
+  "id": "2025도15768-1",
+  "case": "2025도15768",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄단체 관련 은닉·수수 범죄의 범죄수익 추징"
+ },
+ {
+  "id": "2025도6485-1",
+  "case": "2025도6485",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄단체 활동으로 생긴 재산(피해자로부터 취득)의 추징"
+ },
+ {
+  "id": "2025도4689-1",
+  "case": "2025도4689",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "2022. 1. 4. 개정법의 중대범죄 기준 적용"
+ },
+ {
+  "id": "2024도14169-1",
+  "case": "2024도14169",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "핵프로그램 판매대금의 추징"
+ },
+ {
+  "id": "2023도10700-1",
+  "case": "2023도10700",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "범죄행위에 의하여 생긴 재산인지와 추징의 당부"
+ },
+ {
+  "id": "2023모176-1",
+  "case": "2023모176",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "2022. 1. 4. 개정법의 중대범죄 기준 적용"
+ },
+ {
+  "id": "2018도3619-1",
+  "case": "2018도3619",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "비트코인의 몰수"
+ },
+ {
+  "id": "2017도8600-1",
+  "case": "2017도8600",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "범죄단체 활동으로 생긴 재산(피해자로부터 취득)의 추징"
+ },
+ {
+  "id": "2012도11586-1",
+  "case": "2012도11586",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공범자 소유 재산의 몰수"
+ },
+ {
+  "id": "2024도4234-1",
+  "case": "2024도4234",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "정보훼손·업무방해로 생긴 재산의 추징"
+ },
+ {
+  "id": "2012도13999-1",
+  "case": "2012도13999",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "이익을 분배받지 않은 직원에 대한 추징"
+ },
+ {
+  "id": "2007도635-1",
+  "case": "2007도635",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공동으로 한 사행행위 영업의 피고인별 추징"
+ },
+ {
+  "id": "2007도6019-1",
+  "case": "2007도6019",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "실질적으로 귀속된 이익이 없는 공범에 대한 추징"
+ },
+ {
+  "id": "2007도6019-2",
+  "case": "2007도6019",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "프로그램 개발자 등에게 준 비용을 빼는지"
+ },
+ {
+  "id": "2007도2451-1",
+  "case": "2007도2451",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "범죄수익을 특정할 수 없는 경우의 추징"
+ },
+ {
+  "id": "2007도2451-2",
+  "case": "2007도2451",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "범죄수익은닉규제법 추징이 재량인지"
+ },
+ {
+  "id": "2004도5652-1",
+  "case": "2004도5652",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "범죄행위에 의하여 생긴 재산인지와 추징의 당부"
+ },
+ {
+  "id": "98도4374-1",
+  "case": "98도4374",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공동으로 받아 나눈 금품의 추징액"
+ },
+ {
+  "id": "93도1569-1",
+  "case": "93도1569",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공동으로 받아 나눈 금품의 추징액"
+ },
+ {
+  "id": "96도2490-1",
+  "case": "96도2490",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "공동으로 받아 나눈 금품의 추징액"
+ },
+ {
+  "id": "90도1770-1",
+  "case": "90도1770",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "받은 금품에 상당하는 돈을 주고 화해한 경우의 추징"
+ },
+ {
+  "id": "98도4313-1",
+  "case": "98도4313",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "제3자에게 공여하게 한 금품의 추징"
+ },
+ {
+  "id": "87도1051-1",
+  "case": "87도1051",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "의뢰인에게 돌려준 금품의 추징"
+ },
+ {
+  "id": "2016도18311-1",
+  "case": "2016도18311",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "부가가치세 명목 금액을 포함한 추징액"
+ }
+]
