@@ -48,7 +48,8 @@ inductive Basis
   | cited (L : Law)
   /-- 판단의 기준이 되는 날: 자격은 분양전환 시기가 도래한 날, 가격은 분양전환이 이루어진 날. 아래 두 사정이 있으면 이것을 쓰지 않는다. -/
   | dated (d : Date)
-  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 냈거나 허가를 신청한 임대사업자의 분양전환이다.
+  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 냈거나 허가를 신청했고, 시행 뒤 6개월 안에 그것을 취소하지 않은
+  임대사업자의 분양전환이다(부칙 제3조 본문과 단서). 취소했으면 이것이 아니라 `.dated`를 쓴다.
   2021. 3. 23.까지 완료되지 않았으면 `.pending2021`이 먼저다. -/
   | planFiled
   /-- 법률 제17734호 제50조의3 시행(2021. 3. 23.) 뒤에 판단하는데 그때까지 그 주택의 분양전환이 완료되지 않았다. -/
@@ -597,6 +598,12 @@ example : lawAt World.base 20151228 = some .act2008 ∧ lawAt World.base 2015122
 example : lawAt { World.base with publicOperator := some false } 20210322 = some .act2008 ∧
     lawAt { World.base with publicOperator := some true } 20210322 = some .pub2015 ∧
     lawAt { World.base with publicOperator := some false } 20210323 = some .pub2021 := by decide
+/-- 부칙 제3조 단서: 2006년에 낸 계획서를 2008. 9.에 취소하고 2009. 3. 1. 분양전환한 임대사업자에게는 새 법이 적용된다. 예전 설명대로
+"시행 당시 계획서를 냈다"는 것만으로 `.planFiled`를 적으면 2005년 법이 됐다(반례). 취소하지 않은 계획서는 2005년 법이다. -/
+example : Governs { World.base with basis := some (.dated 20090301) } .act2008 ∧
+    ¬ Governs { World.base with basis := some (.dated 20090301) } .act2005 := by
+  simp [Governs, basisLaw, lawAt]
+example : Governs { World.base with basis := some .planFiled } .act2005 := rfl
 /-- 달 계산: 연말을 넘는 경우와 6개월의 말일. -/
 example : addMonths 20111202 6 = 20120602 ∧ addMonths 20110831 6 = 20120231 ∧ addMonths 20111231 12 = 20121231 := by
   decide
