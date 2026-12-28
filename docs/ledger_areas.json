@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "guar428"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "guar428": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Guarantee",
+   "rules_module": "VerifiedJudgeKr.Civil.Guarantee.Rules",
+   "lean_ns": "VJK.Civil.Guarantee",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/guar428",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
