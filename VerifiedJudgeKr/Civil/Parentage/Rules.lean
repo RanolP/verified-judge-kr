@@ -201,10 +201,8 @@ structure World where
   recognizedByJudgment : Option Bool
   /-- 혼인 중 포태했는지(근친혼의 취소권 소멸, 개정 제820조). -/
   pregnantInMarriage : Option Bool
-  /-- 혼인 중 자를 출생했는지(개정 전 제820조). -/
+  /-- 혼인 중 자를 출생했는지(개정 전 제820조). 그 출생일은 `childBorn`에 적는다. -/
   bornInMarriage : Option Bool
-  /-- 법원이 개정 전 제820조(혼인 중 자를 출생한 때)를 시행 중인 법으로 적용했다. -/
-  old820Applied : Bool
   /-- 다투는 혼인을 신고할 때 당사자 한쪽의 전혼이 해소되지 않았거나, 전혼을 해소한 이혼이 뒤에 취소되어
   전혼이 이어진 것으로 되었다. -/
   priorMarriageSubsisting : Option Bool
@@ -513,10 +511,12 @@ def Cancellable (w : World) : Prop :=
   (w.suit = some .marriageCancel ∨ (w.suit = some .adoptionCancel ∧
     (w.ground = some .adoptGrave ∨ w.ground = some .adoptFraud ∨ w.ground = some .adoptDuress))) ∧ GroundMet w ∧ Timely w
 
-/-- 근친혼의 취소권이 소멸했다(제820조). 2005. 3. 31. 전에는 혼인 중 자를 출생한 때, 그 뒤에는 혼인 중 포태한 때다. -/
+/-- 근친혼의 취소권이 소멸했다(제820조). 2005. 3. 31. 전에는 혼인 중 자를 출생한 때, 그 뒤에는 혼인 중 포태한 때다.
+옛 조문은 출생일이 2005. 3. 31. 전일 때만 적용한다. 그때 이미 소멸한 취소권은 개정으로 되살아나지 않는다(부칙 제2조).
+법원이 어느 조문을 적용했는지는 묻지 않으므로, 출생일이 없으면 이 길로는 결론이 나오지 않는다. -/
 def LostByPregnancy (w : World) : Prop :=
   w.suit = some .marriageCancel ∧ w.ground = some .kinship ∧
-    ((w.old820Applied = true ∧ w.bornInMarriage = some true) ∨
+    ((w.bornInMarriage = some true ∧ ∃ b, w.childBorn = some b ∧ b < 20050331) ∨
      (w.pregnantInMarriage = some true ∧ ∃ f, w.filedFrom = some f ∧ 20050331 ≤ f))
 
 /-! ## 규칙에 관한 일반 정리 -/
@@ -592,7 +592,6 @@ def World.base : World where
   recognizedByJudgment := none
   pregnantInMarriage := none
   bornInMarriage := none
-  old820Applied := false
   priorMarriageSubsisting := none
   interested := False
   groundMet := False
@@ -671,6 +670,20 @@ example : ¬ WrongAction { World.base with
     ¬ WrongAction { World.base with
     suit := some .nonParentage, conception := some .inMarriage, living := some .together, broken := some false } := by
   simp [WrongAction, NotLifted, World.base]
+
+/-- 혼인 전에 포태한 자를 2010년에 출생했다. 출생이 개정 뒤라 옛 제820조로 소멸하지 않는다. 고치기 전에는 날짜를 보지 않고
+법원이 옛 조문을 적용했다는 표시만으로 소멸이 섰다. -/
+example : ¬ LostByPregnancy { World.base with
+    suit := some .marriageCancel, ground := some .kinship, bornInMarriage := some true, pregnantInMarriage := some false,
+    childBorn := some 20100601, filedFrom := some 20110101, filedBy := some 20110101 } := by
+  simp [LostByPregnancy]
+
+/-- 출생일이 적히지 않으면 옛 조문으로 소멸했다고 하지 않고, 2005. 3. 30. 출생이면 소멸한다. -/
+example : ¬ LostByPregnancy { World.base with
+    suit := some .marriageCancel, ground := some .kinship, bornInMarriage := some true } ∧
+    LostByPregnancy { World.base with
+    suit := some .marriageCancel, ground := some .kinship, bornInMarriage := some true, childBorn := some 20050330 } := by
+  simp [LostByPregnancy, World.base]
 
 /-- 살아 있는 부를 상대로 한 인지청구에는 기간 경과가 서지 않는다. -/
 theorem not_untimely_living (w : World) (hs : w.suit = some .recognition) (hd : w.defendant = some .livingParty) : ¬ Untimely w := by

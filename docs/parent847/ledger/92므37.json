@@ -137,21 +137,14 @@
      "src": "s11",
      "quote": "이미 피고들 사이에 혼인 중 자를 출생한 이상",
      "prop": "w.bornInMarriage = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "혼인 중 자를 출생한 이상 위 취소청구권은 소멸하였다고 하여 주위적 청구를 배척하였는 바, 이는 정당하고",
-     "prop": "w.old820Applied = true",
-     "note": "어느 조문을 적용했는지만 옮겼다. 법원은 s8-s10에서 '혼인 중 자를 출생한 때'라는 개정 전 제820조를 현행 규정으로 인용하고 이를 적용했다. s10은 법령 문장이라 출처로 쓰지 못한다."
     }
    ],
-   "goal": "LostByPregnancy w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl ⟨hf.f4, hf.f3⟩⟩",
-   "model": "suit := some .marriageCancel\nground := some .kinship\nbornInMarriage := some true\nold820Applied := true",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "suit := some .marriageCancel\nground := some .kinship\nbornInMarriage := some true",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "옛 제820조(혼인 중 자를 출생한 때)는 2005. 3. 31. 전에 출생한 때에만 적용되는데, 판결문에 자의 출생일이나 소를 낸 날이 없다. 옛 조문이 적용되었다는 것은 취소청구권이 소멸했다는 결론 문장(s11)에서만 알 수 있어 전제로 받으면 순환이다."
   }
  ]
 }

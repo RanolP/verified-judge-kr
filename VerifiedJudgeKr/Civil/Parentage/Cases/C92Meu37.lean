@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s11] 원문: "위 취소청구권은 소멸하였다고 하여 주위적 청구를 배척하였는 바, 이는 정당하고"
+
+**미증명** (no_facts): 옛 제820조(혼인 중 자를 출생한 때)는 2005. 3. 31. 전에 출생한 때에만 적용되는데, 판결문에 자의 출생일이나 소를 낸 날이 없다. 옛 조문이 적용되었다는 것은 취소청구권이 소멸했다는 결론 문장(s11)에서만 알 수 있어 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 위 혼인에 대한 취소청구권을 가진다고 할 것이지만" -/
   f1 : w.suit = some .marriageCancel
@@ -31,24 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.ground = some .kinship
   /-- [s11] 원문: "이미 피고들 사이에 혼인 중 자를 출생한 이상" -/
   f3 : w.bornInMarriage = some true
-  /-- [s11] 원문: "혼인 중 자를 출생한 이상 위 취소청구권은 소멸하였다고 하여 주위적 청구를 배척하였는 바, 이는 정당하고" -/
-  f4 : w.old820Applied = true
-
-theorem holding (w : World) (hf : Findings w) : LostByPregnancy w := by
-  exact ⟨hf.f1, hf.f2, Or.inl ⟨hf.f4, hf.f3⟩⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     suit := some .marriageCancel
     ground := some .kinship
-    bornInMarriage := some true
-    old820Applied := true }
+    bornInMarriage := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
