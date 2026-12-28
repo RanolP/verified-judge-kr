@@ -129,8 +129,10 @@
     },
     {
      "name": "f3",
-     "src": "whole",
-     "prop": "w.parallel = none"
+     "src": "s10",
+     "prop": "w.parallel = some false",
+     "quote": "원심의 위 사실인정과 판단은 정당하고",
+     "note": "1992. 5. 22. 선고된 이 판결이 이 수당을 다툰 원고의 상고를 기각했다(주문 s6). 파기환송된 것은 근속수당에 관한 피고 패소 부분뿐이다(s5, s13~s15). 대법원 판결은 선고로 확정되므로 2024. 12. 19.에 계속 중인 병행사건이 아니다. 구절은 이 임금에 관한 상고이유를 물리친 부분이다. 병행사건이 아니라는 말이 원문에 있는 것은 아니고 주문과 선고일에서 끌어낸 것이다."
     }
    ],
    "assessments": [],
@@ -141,8 +143,8 @@
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
-   "model": "variesWithActual := some true\nlowerRuling := some 19920124",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "model": "variesWithActual := some true\nlowerRuling := some 19920124\nparallel := some false",
    "same_case_doctrine": [
     "varies_actual"
    ]

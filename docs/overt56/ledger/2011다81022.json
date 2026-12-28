@@ -137,20 +137,22 @@
     },
     {
      "name": "f2",
-     "src": "whole",
-     "prop": "w.parallel = none"
+     "src": "s10",
+     "prop": "w.parallel = some false",
+     "quote": "통상임금에 포함되지 않는다고 판단한 것은 수긍할 수 있고",
+     "note": "2013. 1. 24. 선고된 이 판결이 상고를 모두 기각했다(주문 s5). 대법원 판결은 선고로 확정되므로 2024. 12. 19.에 계속 중인 병행사건이 아니다. 구절은 이 임금에 관한 상고이유를 물리친 부분이다. 병행사건이 아니라는 말이 원문에 있는 것은 아니고 주문과 선고일에서 끌어낸 것이다."
     }
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "대법원은 \"원심이 그 판시와 같은 이유로\"라고만 하고 각 수당의 지급 대상·주기·조건을 적지 않았다(s10). 결론 구절을 정기성·일률성·고정성의 부정으로 받으면 순환이다. 종래 법리가 적용된다는 것만 증명한다.",
-   "model": "lowerRuling := some 20110825",
+   "model": "lowerRuling := some 20110825\nparallel := some false",
    "doctrines_used": [
     "old_until_2024"
    ],
    "partial": {
     "goal": "OldDoctrine w",
-    "proof": "exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, by simp [hf.f2]⟩"
+    "proof": "exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, hf.f2⟩"
    },
    "same_case_doctrine": []
   }

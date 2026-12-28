@@ -59,10 +59,10 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s17] 원문: "그것이 고정적인 임금이라고 할 수 없으므로 통상임금에 속한다고 할 수 없다"
 
-**미증명** (rule_gap): 옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 일할 지급(s17)은 규칙에서 고정성을 깨는 사유가 아니어서 부정 결론이 서지 않는다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다. 기본급의 100%라는 정함(s17)은 있으나, basePayShare는 실제 근로의 양에 따라 달라지지 않는다는 뜻까지 담고 그 점이 다툼이어서 옮기지 않았다.
+**미증명** (rule_gap): 옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 일할 지급(s17)은 규칙에서 고정성을 깨는 사유가 아니어서 부정 결론이 서지 않는다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 기본급의 100%라는 정함(s17)은 있으나, basePayShare는 실제 근로의 양에 따라 달라지지 않는다는 뜻까지 담고 그 점이 다툼이어서 옮기지 않았다. 이 임금에 관한 부분이 파기환송되어 병행사건이 아니었는지 알 수 없으므로 종래 법리가 적용된다고 하지 않고, 근로가 2024. 12. 18.까지 제공되었다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "매년 3월, 6월, 9월, 12월의 보수지급일에 각각" -/
   f1 : w.schedule = some .periodic
@@ -70,12 +70,10 @@ structure Findings (w : World) : Prop where
   f2 : w.proRata = some true
   /-- [s4] 원문: "1994. 2. 4. 선고 92나4569 판결" -/
   f4 : w.lowerRuling = some 19940204
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f5 : w.parallel = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨Or.inr ⟨_, hf.f4, by decide⟩, by simp [hf.f5]⟩
+theorem partial_holding (w : World) (hf : Findings w) : WorkedBefore w := by
+  exact Or.inr ⟨_, hf.f4, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -87,7 +85,7 @@ def model : World :=
     lowerRuling := some 19940204 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

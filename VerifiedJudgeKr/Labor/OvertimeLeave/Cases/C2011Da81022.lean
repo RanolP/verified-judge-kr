@@ -29,19 +29,20 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s3] 원문: "의정부지법 2011. 8. 25. 선고" -/
   f1 : w.lowerRuling = some 20110825
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f2 : w.parallel = none
+  /-- [s10] 원문: "통상임금에 포함되지 않는다고 판단한 것은 수긍할 수 있고" -/
+  f2 : w.parallel = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, by simp [hf.f2]⟩
+  exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lowerRuling := some 20110825 }
+    lowerRuling := some 20110825
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

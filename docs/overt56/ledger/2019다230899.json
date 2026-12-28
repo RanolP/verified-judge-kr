@@ -182,27 +182,19 @@
      "src": "s3",
      "quote": "서울고법 2019. 4. 5. 선고",
      "prop": "w.lowerRuling = some 20190405"
-    },
-    {
-     "name": "f9",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.parallel = none"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "old_until_2024"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "명절 휴가비의 지급 조건을 말하는 구절이 없고 결론만 있다.",
+   "unproved_reason": "명절 휴가비의 지급 조건을 말하는 구절이 없고 결론만 있다. 이 임금에 관한 부분이 파기환송되어 병행사건이 아니었는지 알 수 없으므로 종래 법리가 적용된다고 하지 않고, 근로가 2024. 12. 18.까지 제공되었다는 것만 부분 증명한다.",
    "note": "원심 판단이고 s10에서 수긍했다.",
    "same_case_doctrine": [],
    "model": "lowerRuling := some 20190405",
    "partial": {
-    "goal": "OldDoctrine w",
-    "proof": "exact ⟨Or.inr ⟨_, hf.f8, by decide⟩, by simp [hf.f9]⟩"
+    "goal": "WorkedBefore w",
+    "proof": "exact Or.inr ⟨_, hf.f8, by decide⟩"
    }
   },
   {

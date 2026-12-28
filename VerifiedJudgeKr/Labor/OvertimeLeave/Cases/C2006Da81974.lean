@@ -31,12 +31,12 @@ structure Findings (w : World) : Prop where
   f1 : w.employedCond = some true
   /-- [s3] 원문: "서울고법 2006. 11. 10. 선고" -/
   f2 : w.lowerRuling = some 20061110
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s17] 원문: "상여금이 통상임금에 포함되지 아니한다고 판단한 것은 정당하고" -/
+  f3 : w.parallel = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩
+  exact ⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -44,7 +44,8 @@ theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
 def model : World :=
   { World.base with
     employedCond := some true
-    lowerRuling := some 20061110 }
+    lowerRuling := some 20061110
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -68,11 +69,11 @@ structure Findings (w : World) : Prop where
   f1 : w.variesWithActual = some true
   /-- [s3] 원문: "서울고법 2006. 11. 10. 선고" -/
   f2 : w.lowerRuling = some 20061110
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s18] 원문: "모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고" -/
+  f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -80,7 +81,8 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 def model : World :=
   { World.base with
     variesWithActual := some true
-    lowerRuling := some 20061110 }
+    lowerRuling := some 20061110
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -104,11 +106,11 @@ structure Findings (w : World) : Prop where
   f1 : w.variesWithActual = some true
   /-- [s3] 원문: "서울고법 2006. 11. 10. 선고" -/
   f2 : w.lowerRuling = some 20061110
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s18] 원문: "모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고" -/
+  f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -116,7 +118,8 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 def model : World :=
   { World.base with
     variesWithActual := some true
-    lowerRuling := some 20061110 }
+    lowerRuling := some 20061110
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

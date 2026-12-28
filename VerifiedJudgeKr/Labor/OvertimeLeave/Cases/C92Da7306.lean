@@ -31,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.variesWithActual = some true
   /-- [s3] 원문: "춘천지방법원 1992.1.24. 선고" -/
   f2 : w.lowerRuling = some 19920124
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s10] 원문: "원심의 위 사실인정과 판단은 정당하고" -/
+  f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +43,8 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 def model : World :=
   { World.base with
     variesWithActual := some true
-    lowerRuling := some 19920124 }
+    lowerRuling := some 19920124
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

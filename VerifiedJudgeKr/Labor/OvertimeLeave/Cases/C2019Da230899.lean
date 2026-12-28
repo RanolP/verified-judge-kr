@@ -35,19 +35,17 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s9] 원문: "명절 휴가비는 통상임금에 포함되지 않는다고 판단하였다"
 
-**미증명** (no_facts): 명절 휴가비의 지급 조건을 말하는 구절이 없고 결론만 있다.
+**미증명** (no_facts): 명절 휴가비의 지급 조건을 말하는 구절이 없고 결론만 있다. 이 임금에 관한 부분이 파기환송되어 병행사건이 아니었는지 알 수 없으므로 종래 법리가 적용된다고 하지 않고, 근로가 2024. 12. 18.까지 제공되었다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s3] 원문: "서울고법 2019. 4. 5. 선고" -/
   f8 : w.lowerRuling = some 20190405
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f9 : w.parallel = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨Or.inr ⟨_, hf.f8, by decide⟩, by simp [hf.f9]⟩
+theorem partial_holding (w : World) (hf : Findings w) : WorkedBefore w := by
+  exact Or.inr ⟨_, hf.f8, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -57,7 +55,7 @@ def model : World :=
     lowerRuling := some 20190405 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

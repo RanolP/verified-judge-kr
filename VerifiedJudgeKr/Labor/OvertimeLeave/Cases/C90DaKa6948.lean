@@ -31,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.variesWithActual = some true
   /-- [s3] 원문: "서울고등법원 1990.1.24. 선고" -/
   f2 : w.lowerRuling = some 19900124
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s12] 원문: "정당한 것이라고 할 수 있을 뿐만 아니라" -/
+  f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +43,8 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 def model : World :=
   { World.base with
     variesWithActual := some true
-    lowerRuling := some 19900124 }
+    lowerRuling := some 19900124
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -69,11 +70,11 @@ structure Findings (w : World) : Prop where
   f1 : w.variesWithActual = some true
   /-- [s3] 원문: "서울고등법원 1990.1.24. 선고" -/
   f2 : w.lowerRuling = some 19900124
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.parallel = none
+  /-- [s12] 원문: "정당한 것이라고 할 수 있을 뿐만 아니라" -/
+  f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -81,7 +82,8 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 def model : World :=
   { World.base with
     variesWithActual := some true
-    lowerRuling := some 19900124 }
+    lowerRuling := some 19900124
+    parallel := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

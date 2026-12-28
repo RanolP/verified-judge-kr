@@ -139,7 +139,8 @@ structure World where
   주기로 나누어 주면 적는다. 시간외근로의 보상으로 주는 수당에는 적지 않는다. -/
   basePayShare : Option Bool
   /-- 2024. 12. 19. 당시 그 임금이 통상임금인지(고정성의 요부가 재판의 전제가 되는 다툼) 다투어져 법원에 계속 중이었다(그 사건 자신과 병행사건).
-  2024. 12. 19. 전에 선고된 판결의 전체에 표기가 없으면 `none`으로 적는다. 그 뒤에 선고된 판결에는 `none`을 전제로 쓰지 않는다. -/
+  `some false`는 그날 계속 중이 아니었음이 드러난 경우다. 예를 들어 그 전에 대법원이 그 임금에 관한 상고를 기각해 재판이 끝났으면 적는다.
+  파기환송되어 그 뒤를 모르면 적지 않는다. 표기가 없다는 것은 병행사건이 아니라는 근거가 되지 않는다. -/
   parallel : Option Bool
   /-- 지급 대상. -/
   recipients : Option Recipients
@@ -355,9 +356,9 @@ def Fixed (w : World) : Prop :=
 def Ordinary (w : World) : Prop :=
   ForWork w ∧ Regular w ∧ Uniform w ∧ (NewDoctrine w ∨ Fixed w)
 
-/-- 종래 법리가 적용됨이 드러났다: 2024. 12. 18.까지 제공한 근로이고 병행사건이 아니다. -/
+/-- 종래 법리가 적용됨이 드러났다: 2024. 12. 18.까지 제공한 근로이고, 병행사건이 아님이 드러났다. 병행사건인지 모르면 서지 않는다. -/
 def OldDoctrine (w : World) : Prop :=
-  WorkedBefore w ∧ w.parallel ≠ some true
+  WorkedBefore w ∧ w.parallel = some false
 
 /-- 통상임금이 아님이 드러났다: 소정근로의 대가가 아니거나, 정한 주기가 없거나, 일률적이지 않거나,
 종래 법리가 적용되는데 고정성을 깨는 조건이 있다. -/
@@ -674,7 +675,7 @@ theorem not_ordinary_of (w : World) (h : NotOrdinary w) : ¬ Ordinary w := by
   · rcases hn with hn | hf
     · rcases hn with ⟨_, hn⟩ | hp
       · exact hn ho.1
-      · exact ho.2 hp
+      · simp [ho.2] at hp
     · exact hf.2 hb
 
 /-- 부양가족에 따라 주는 임금은 통상임금이 아니다. -/
@@ -689,7 +690,7 @@ theorem not_ordinary_of_irregular (w : World) (h : w.schedule = some .irregular)
 theorem not_new_of_old (w : World) (h : OldDoctrine w) : ¬ NewDoctrine w := by
   rintro (⟨_, hn⟩ | hpar)
   · exact hn h.1
-  · exact h.2 hpar
+  · simp [h.2] at hpar
 
 /-- 종래 법리에서 고정성을 깨는 조건이 있으면 통상임금이 아니다. -/
 theorem not_ordinary_of_old (w : World) (h : OldDoctrine w) (hb : BreaksFixity w) : ¬ Ordinary w := by
@@ -865,9 +866,9 @@ example : Ordinary { bonus with workFirst := some 20241219, workLast := some 202
   · simp [NotForWork, OverSchedDays, PurePerformance, bonus, World.base]
   · simp [WorkedBefore, bonus, World.base]
 
-/-- 2024. 12. 18.까지는 아니다. -/
-example : ¬ Ordinary { bonus with workFirst := some 20241218, workLast := some 20241218 } :=
-  not_ordinary_of_old _ ⟨Or.inl ⟨_, rfl, by decide⟩, by simp [bonus, World.base]⟩
+/-- 병행사건이 아니면 2024. 12. 18.까지는 아니다. -/
+example : ¬ Ordinary { bonus with workFirst := some 20241218, workLast := some 20241218, parallel := some false } :=
+  not_ordinary_of_old _ ⟨Or.inl ⟨_, rfl, by decide⟩, rfl⟩
     (Or.inl ⟨rfl, rfl⟩)
 
 /-- 병행사건이면 그 전의 근로에도 새 법리가 적용된다. -/
@@ -1063,6 +1064,15 @@ example (w : World) (h : w.absence = some .suspensionByRule) (hv : w.suspensionV
 /-- 지적 6: 이 구분을 모르면 결론이 서지 않는다. -/
 example : ¬ NoOvertime { World.base with dayMin := some 480, weekWorkdayMin := some 2400, workFirst := some 20160104, workLast := some 20160104 } := by
   simp [NoOvertime, World.base]
+
+/-- 지적 7(병행사건): 2020년에 제공한 근로이고 재직조건이 있지만 병행사건인지 모른다. 고치기 전에는 병행사건이 아니라고 보고 통상임금이
+아니라는 결론이 섰다. 같은 사실에서 병행사건이면 통상임금이므로 그 결론은 틀릴 수 있다. -/
+private def unknownParallel : World := { bonus with workFirst := some 20200101, workLast := some 20201231 }
+example : ¬ OldDoctrine unknownParallel ∧ ¬ NotOrdinary unknownParallel := by
+  simp [OldDoctrine, NotOrdinary, NotForWork, OverSchedDays, PurePerformance, unknownParallel, bonus, World.base]
+example : Ordinary { unknownParallel with parallel := some true } :=
+  ⟨⟨Or.inr trivial, by simp [NotForWork, OverSchedDays, PurePerformance, unknownParallel, bonus, World.base]⟩, rfl, Or.inl rfl,
+    Or.inl (Or.inr rfl)⟩
 
 end Tests
 

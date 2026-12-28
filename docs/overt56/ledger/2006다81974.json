@@ -164,11 +164,13 @@
     },
     {
      "name": "f3",
-     "src": "whole",
-     "prop": "w.parallel = none"
+     "src": "s17",
+     "prop": "w.parallel = some false",
+     "quote": "상여금이 통상임금에 포함되지 아니한다고 판단한 것은 정당하고",
+     "note": "2007. 4. 12. 선고된 이 판결이 상고를 모두 기각했다(주문 s5). 대법원 판결은 선고로 확정되므로 2024. 12. 19.에 계속 중인 병행사건이 아니다. 구절은 이 임금에 관한 상고이유를 물리친 부분이다. 병행사건이 아니라는 말이 원문에 있는 것은 아니고 주문과 선고일에서 끌어낸 것이다."
     }
    ],
-   "model": "employedCond := some true\nlowerRuling := some 20061110",
+   "model": "employedCond := some true\nlowerRuling := some 20061110\nparallel := some false",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "지급일 전 퇴직자에게 일할 지급을 하지 않는지(proRata)를 말하는 구절이 없어 재직조건만으로 고정성이 깨진다고 할 수 없다. \"실제 근무성적에 의하여 지급 여부와 지급액이 달라지는\"(s17)은 재직·근속 조건을 그렇게 평가한 결론이고 실제 근로의 양에 따른 변동을 말하지 않으므로 variesWithActual로 받지 않았다. 1년 근속 조건은 2012다89399(s68)에 따르면 고정성을 깨지 않는다. 종래 법리가 적용된다는 것만 증명한다.",
@@ -177,7 +179,7 @@
    ],
    "partial": {
     "goal": "OldDoctrine w",
-    "proof": "exact ⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩"
+    "proof": "exact ⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩"
    },
    "same_case_doctrine": []
   },
@@ -209,13 +211,15 @@
     },
     {
      "name": "f3",
-     "src": "whole",
-     "prop": "w.parallel = none"
+     "src": "s18",
+     "prop": "w.parallel = some false",
+     "quote": "모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고",
+     "note": "2007. 4. 12. 선고된 이 판결이 상고를 모두 기각했다(주문 s5). 대법원 판결은 선고로 확정되므로 2024. 12. 19.에 계속 중인 병행사건이 아니다. 구절은 이 임금에 관한 상고이유를 물리친 부분이다. 병행사건이 아니라는 말이 원문에 있는 것은 아니고 주문과 선고일에서 끌어낸 것이다."
     }
    ],
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
-   "model": "variesWithActual := some true\nlowerRuling := some 20061110",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "model": "variesWithActual := some true\nlowerRuling := some 20061110\nparallel := some false",
    "doctrines_used": [
     "varies_actual",
     "fixity_2013",
@@ -251,11 +255,13 @@
     },
     {
      "name": "f3",
-     "src": "whole",
-     "prop": "w.parallel = none"
+     "src": "s18",
+     "prop": "w.parallel = some false",
+     "quote": "모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고",
+     "note": "2007. 4. 12. 선고된 이 판결이 상고를 모두 기각했다(주문 s5). 대법원 판결은 선고로 확정되므로 2024. 12. 19.에 계속 중인 병행사건이 아니다. 구절은 이 임금에 관한 상고이유를 물리친 부분이다. 병행사건이 아니라는 말이 원문에 있는 것은 아니고 주문과 선고일에서 끌어낸 것이다."
     }
    ],
-   "model": "variesWithActual := some true\nlowerRuling := some 20061110",
+   "model": "variesWithActual := some true\nlowerRuling := some 20061110\nparallel := some false",
    "doctrines_used": [
     "varies_actual",
     "fixity_2013",
@@ -263,7 +269,7 @@
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
    "note": "월차수당은 statutoryAllowance의 정의가 드는 법정수당에 없어 그 필드로 옮기지 않았다. 월차휴가일에 실제로 근로했는지에 따라 지급 여부가 달라진다는 구절로 고정성이 없음을 보인다. 대법원의 이유와 같다.",
    "same_case_doctrine": []
   }

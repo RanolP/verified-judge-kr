@@ -35,19 +35,17 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s38] 원문: "이 사건 개인연금보험료와 설ㆍ추석 선물비 및 설ㆍ추석 귀성여비는 통상임금에 해당하지 않으므로"
 
-**미증명** (no_facts): 대법원은 "원심은 판시와 같은 이유로"라고만 하고 각 금품의 지급 대상·조건을 적지 않았다(s38, s39). 종래 법리가 적용된다는 것만 증명한다.
+**미증명** (no_facts): 대법원은 "원심은 판시와 같은 이유로"라고만 하고 각 금품의 지급 대상·조건을 적지 않았다(s38, s39). 이 임금에 관한 부분이 파기환송되어 병행사건이 아니었는지 알 수 없으므로 종래 법리가 적용된다고 하지 않고, 근로가 2024. 12. 18.까지 제공되었다는 것만 부분 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s3] 원문: "부산고법 2017. 11. 15. 선고" -/
   f1 : w.lowerRuling = some 20171115
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f2 : w.parallel = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, by simp [hf.f2]⟩
+theorem partial_holding (w : World) (hf : Findings w) : WorkedBefore w := by
+  exact Or.inr ⟨_, hf.f1, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -57,7 +55,7 @@ def model : World :=
     lowerRuling := some 20171115 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
