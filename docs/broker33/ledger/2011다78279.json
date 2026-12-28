@@ -152,7 +152,7 @@
      "src": "s11",
      "quote": "중개한 잘못이 있으며",
      "prop": "w.negligent",
-     "note": "이 쟁점은 중개보조원 자신도 책임을 지는지다"
+     "note": "소외 1 회사의 처분권한을 제대로 확인하지 않았다는 평가다. 법원의 판단을 그대로 받았고 과실을 증명한 것이 아니다"
     }
    ],
    "doctrines_used": [
@@ -160,7 +160,7 @@
    ],
    "model": "defendant := some .employee\nactor := some .employee\ndamage := True\ncausation := True\nnegligent := True",
    "status": "proved",
-   "note": "쟁점은 중개업자가 아니라 중개보조원 자신도 책임을 지는지로 한정한다. 조사의 정도는 법원의 평가라 과실을 판단 전제로 받았다.",
+   "note": "약한 증명: 사실에서 끌어낸 것은 피고가 중개보조원이고 스스로 행위했다는 것뿐이고, 과실·손해·인과관계는 모두 법원의 판단을 전제로 받았다. 중개보조원 자신도 책임을 진다는 법리는 2006다29945를 인용한 것이다. 상고이유로 다툰 사실인정과 중개행위에 관한 법리(s12)는 증명하지 않았다.",
    "goal": "EmployeeLiable w",
    "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inr ha.a3), ha.a1, ha.a2⟩",
    "same_case_doctrine": []

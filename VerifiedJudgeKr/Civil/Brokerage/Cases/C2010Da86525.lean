@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: casual_once
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "우연한 기회에 친구의 부탁으로 친구들 사이의 부동산중개를 한 차례 하게 된 것" -/
   f1 : w.pattern = some .casualOnce
@@ -33,6 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.registered = some false
   /-- [s11] 원문: "공인중개사 자격이 없는 피고" -/
   f3 : w.licensed = some false
+  /-- [s11] 원문: "원고가 2002. 12. 3.경 소외인으로부터 이 사건 각 부동산을 직접 매수하려고 하였으나 거절당하자 자신의 중학교 동기이자 소외인의 친구인 피고에게 도와달라고 요청한 사실" -/
+  f4 : w.requested = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ AgreementVoid w := by
   exact not_agreementVoid_of_once w hf.f1
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     pattern := some .casualOnce
     registered := some false
-    licensed := some false }
+    licensed := some false
+    requested := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
