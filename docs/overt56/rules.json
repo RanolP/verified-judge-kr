@@ -11,17 +11,14 @@
    "Ordinary w"
   ],
   "not_ordinary": [
-   "¬ Ordinary w"
+   "NotOrdinary w"
   ],
   "monthly_hours": [
    "MonthlyHours w 174",
-   "MonthlyHours w 183",
    "MonthlyHours w 191",
    "MonthlyHours w 209",
    "MonthlyHours w 226",
    "MonthlyHours w 230",
-   "MonthlyHours w 235",
-   "MonthlyHours w 240",
    "MonthlyHours w 243"
   ],
   "overtime": [
@@ -33,19 +30,20 @@
    "HolidayPremium w"
   ],
   "double": [
+   "DoublePremium w ∧ ¬ Exempt63 w",
    "DoublePremium w"
   ],
   "night": [
    "NightPremium w"
   ],
   "no_overtime": [
-   "¬ OvertimePremium w"
+   "NoOvertime w"
   ],
   "no_holiday": [
-   "¬ HolidayPremium w"
+   "NotHolidayWork w"
   ],
   "no_double": [
-   "¬ DoublePremium w"
+   "NoDouble w"
   ],
   "exempt": [
    "Exempt63 w"
@@ -55,6 +53,9 @@
    "¬ WatchExempt w",
    "¬ SupervisorExempt w"
   ],
+  "within_std": [
+   "WithinStdWeek w"
+  ],
   "within_limit": [
    "WithinWeekLimit w"
   ],
@@ -63,14 +64,15 @@
   ],
   "leave": [
    "LeavePay w",
-   "LeaveAccrued w",
-   "MaxFirstLeave w 26",
-   "MaxFirstLeave w 15"
+   "LeaveAccrued w"
   ],
   "no_leave": [
-   "¬ LeavePay w",
-   "¬ LeaveAccrued w",
-   "MaxFirstLeave w 11"
+   "¬ LeaveAccrued w"
+  ],
+  "max_leave": [
+   "MaxFirstLeave w 11",
+   "MaxFirstLeave w 15",
+   "MaxFirstLeave w 26"
   ],
   "counted_attended": [
    "Counted w .attended"
@@ -92,6 +94,7 @@
  "weak_goals": [
   "OvertimePremium w",
   "HolidayPremium w",
+  "DoublePremium w",
   "¬ WatchExempt w",
   "¬ SupervisorExempt w",
   "OverWeekLimit w"
@@ -109,10 +112,12 @@
   "no_double": "휴일근로와 연장근로의 가산을 겹쳐 지급하지 않는다",
   "exempt": "근로시간·휴게·휴일 규정의 적용에서 제외된다",
   "not_exempt": "근로시간·휴게·휴일 규정의 적용에서 제외되지 않는다",
+  "within_std": "1주의 근로시간이 기준근로시간을 넘지 않았다",
+  "max_leave": "입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다",
   "within_limit": "1주 연장근로 한도를 넘지 않았다",
   "over_limit": "1주 연장근로 한도를 넘었다",
-  "leave": "연차휴가권(또는 수당 청구권)이 생겼다",
-  "no_leave": "연차휴가권(또는 수당 청구권)이 생기지 않았다",
+  "leave": "1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다",
+  "no_leave": "1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았다",
   "counted_attended": "그 기간은 출근한 것으로 본다",
   "counted_excluded": "그 기간은 소정근로일수에서 뺀다",
   "counted_absent": "그 기간은 결근으로 본다",
@@ -129,6 +134,7 @@
   "statutoryAllowance",
   "variesWithActual",
   "employedCond",
+  "shorterLimit",
   "adopted40",
   "substituteBasis",
   "outlasted",
@@ -146,7 +152,10 @@
   "lockoutLawful",
   "strikeLawful",
   "dismissalVoid",
-  "hindrance"
+  "hindrance",
+  "wouldHaveStruck",
+  "precluded",
+  "acceptedOnLeaveDay"
  ],
  "rule_predicates": [
   "BreaksFixity",
@@ -166,7 +175,11 @@
   "MustGrant",
   "NewDoctrine",
   "NightPremium",
+  "NoDouble",
+  "NoOvertime",
   "NotForWork",
+  "NotHolidayWork",
+  "NotOrdinary",
   "OldDoctrine",
   "Ordinary",
   "OverDay",
@@ -177,7 +190,9 @@
   "PurePerformance",
   "RateMet",
   "Regular",
+  "RegularBonus",
   "RelationAfter",
+  "StdOver",
   "StdWeek",
   "Substituted",
   "SupervisorExempt",
@@ -185,15 +200,20 @@
   "WatchExempt",
   "WeekCap",
   "WeekMinutes",
+  "WithinStdWeek",
   "WithinWeekLimit",
+  "WorkedBefore",
   "baseDays",
   "daysAfter",
   "neededRate",
   "not_accrued_of_ended",
+  "not_after_of_ended",
+  "not_double_of",
   "not_double_of_within8",
   "not_holidayPremium_of_substituted",
   "not_mustGrant_of_no_request",
   "not_new_of_old",
+  "not_ordinary_of",
   "not_ordinary_of_family",
   "not_ordinary_of_irregular",
   "not_ordinary_of_notForWork",
@@ -201,7 +221,9 @@
   "not_watchExempt_of_no_approval",
   "overtimeRate",
   "start40",
-  "startWeek7"
+  "startPublicHoliday",
+  "startWeek7",
+  "statutory40"
  ],
  "doctrines": {
   "regular_any_interval": {
@@ -218,17 +240,35 @@
    ]
   },
   "fixity_2013": {
-   "text": "통상임금에는 고정성이 필요하고 재직조건·근무일수 조건·성과 조건이 있으면 고정성이 없다. 2024. 12. 18.까지 제공한 근로에만 적용",
+   "text": "통상임금에는 고정성이 필요하고 재직조건·근무일수 조건·성과 조건이 있으면 고정성이 없다",
    "sources": [
     "2012다89399",
     "2012다94643"
+   ]
+  },
+  "old_until_2024": {
+   "text": "고정성을 요구하는 종래 법리는 병행사건이 아니면 2024. 12. 18.까지 제공한 근로에 적용한다",
+   "sources": [
+    "2020다247190"
+   ]
+  },
+  "prorata_fixed": {
+   "text": "정해진 금액을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다",
+   "sources": [
+    "2012다89399"
+   ]
+  },
+  "regular_bonus": {
+   "text": "기준급여의 일정 비율로 정한 금액을 일정한 주기로 나누어 지급하는 상여금은 소정근로의 대가다",
+   "sources": [
+    "2020다247190",
+    "2023다302838"
    ]
   },
   "varies_actual": {
    "text": "실제 근무성적에 따라 지급 여부나 지급액이 달라지는 임금은 고정적 임금이 아니다",
    "sources": [
     "92다7306",
-    "95다56767",
     "95다36817"
    ]
   },
@@ -247,9 +287,8 @@
    ]
   },
   "pure_performance": {
-   "text": "최소 보장액이 없는 성과급은 통상임금이 아니다",
+   "text": "최소 보장액이 없는 순수한 성과급은 소정근로의 대가가 아니어서 통상임금이 아니다(2012다89399는 고정성이 없다는 이유로 같은 결론을 냈다)",
    "sources": [
-    "2012다89399",
     "2020다247190"
    ]
   },
@@ -297,6 +336,12 @@
     "2007다590"
    ]
   },
+  "lockout_joined": {
+   "text": "적법한 직장폐쇄 중 위법한 쟁의행위에 참가한 기간은 결근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
   "supervisor": {
    "text": "관리·감독 업무 종사자는 경영자와 일체를 이루는 입장에 있고 근무시간에 대한 자유재량권을 가진 자다",
    "sources": [
@@ -332,17 +377,35 @@
    ]
   },
   "lockout": {
-   "text": "적법한 직장폐쇄 기간은 소정근로일수에서 빼고 위법한 직장폐쇄 기간은 출근으로 본다",
+   "text": "적법한 직장폐쇄 기간은 소정근로일수에서 뺀다",
    "sources": [
     "2013도7896",
     "2015다66052"
    ]
   },
+  "lockout_unlawful": {
+   "text": "위법한 직장폐쇄 기간은 출근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
   "strike": {
-   "text": "정당한 쟁의행위 기간은 소정근로일수에서 빼고 위법한 쟁의행위 기간은 결근으로 본다",
+   "text": "정당한 쟁의행위 기간은 소정근로일수에서 뺀다",
    "sources": [
     "2011다4629",
     "2015다66052"
+   ]
+  },
+  "strike_unlawful": {
+   "text": "위법한 쟁의행위 기간은 결근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
+  "childcare_old": {
+   "text": "2018. 5. 29. 전에 신청한 육아휴직 기간은 소정근로일수에서 뺀다",
+   "sources": [
+    "2011다4629"
    ]
   },
   "union_officer": {
@@ -364,9 +427,21 @@
    ]
   },
   "request_date": {
-   "text": "휴가를 줄 의무는 근로자가 시기를 특정해 청구해야 생긴다",
+   "text": "휴가를 줄 의무는 근로자가 시기를 특정해 청구해야 생긴다. 사용자가 그 행사를 미리 막았으면 그렇지 않다",
    "sources": [
     "99도317"
+   ]
+  },
+  "time_not_changed": {
+   "text": "사용자가 시기변경권을 행사하지 않았으면 청구한 시기에 휴가를 주어야 한다",
+   "sources": [
+    "92누404"
+   ]
+  },
+  "labor_accepted": {
+   "text": "사용 촉진을 했어도 지정한 휴가일의 근로를 사용자가 받아들였으면 보상할 의무가 있다",
+   "sources": [
+    "2019다279283"
    ]
   }
  },
@@ -449,7 +524,7 @@
   {
    "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
    "article": "제60조",
-   "note": "연차 유급휴가. 1997. 3. 13. 전 제48조, 2007. 4. 11. 전 제59조",
+   "note": "연차 유급휴가. 1997. 3. 13. 전 제48조, 2007. 4. 11. 전 제59조. 현행 파일의 본문에는 2027. 6. 10. 시행될 제21784호의 개정이 이미 들어 있다",
    "versions": [
     {
      "promulgation": "04099",

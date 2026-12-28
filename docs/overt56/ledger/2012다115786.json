@@ -168,10 +168,6 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 지급일 전에 퇴직한 근로자가 지급 대상이 아니었다고 \"볼 여지가 충분히 있으며, 실제의 사정이 이러하다면\" 통상임금이 아닐 것이라고 조건부로만 말하고(s19) 심리미진으로 파기환송했다(s20, s21). 재직조건이 있었는지 정하지 않았으므로 employedCond·proRata는 옮기지 않았다.",
-   "partial": {
-    "goal": "Regular w",
-    "proof": "exact hf.f1"
-   },
    "same_case_doctrine": []
   }
  ]

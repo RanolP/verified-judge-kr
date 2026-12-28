@@ -429,13 +429,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s65",
-     "quote": "기본급 등에 연동하여 정해진 일정한 금액을 일정 주기로 분할하여 지급하는 이 사건 상여금",
-     "prop": "w.schedule = some .periodic",
-     "note": "결론 구절(\"정기적, 일률적으로\")이 아니라 지급 실태를 적은 앞부분이다."
-    },
-    {
      "name": "f2",
      "src": "s20",
      "quote": "환송 후 원심은 2021. 6. 17. 이 사건 상여금 전부가 통상임금에 해당한다는 이유로 원고의 청구를 전부 인용하여",
@@ -449,28 +442,14 @@
      "prop": "w.employedCond = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s65",
-     "quote": "소정근로일수에 미치지 못하는 근무일수의 출근을 요구하는 출근율 조건",
-     "prop": "∀ c s, w.condDays = some c → w.schedDays = some s → c < s",
-     "note": "일수의 수치는 판결문에 없다. 다툼은 출근율 조건 합의의 효력과 고정성이었고 조건과 소정근로일수의 대소가 아니었다."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "regular_any_interval",
-    "no_fixity_2024",
-    "over_sched_days"
+    "no_fixity_2024"
    ],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 정기성, 출근율 조건이 소정근로일수를 넘지 않는다는 점, 새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\nparallel := some true\nemployedCond := some true",
-   "partial": {
-    "goal": "Regular w ∧ ¬ OverSchedDays w ∧ NewDoctrine w",
-    "proof": "refine ⟨hf.f1, ?_, Or.inr hf.f2⟩\nrintro ⟨c, s, hc, hs, hlt⟩\nhave h := ha.a1 c s hc hs\nomega"
-   },
+   "unproved_kind": "no_facts",
+   "unproved_reason": "기본급 등에 연동한 금액을 일정 주기로 나누어 지급한다는 말이 이 사건에 관해서는 결론 문장(s65)에만 있어 지급 비율과 지급 주기를 옮기지 않았다(인정사실에 있는 같은 설명은 마포구 사건의 것이다). 지급 대상이 근로자 전부라는 구절이 없고, 출근율로 정한 조건은 일수로 옮길 수 없다. 새 법리가 적용되는 병행사건이라는 사실만 옮겼다.",
+   "model": "parallel := some true\nemployedCond := some true",
    "same_case_doctrine": []
   }
  ]

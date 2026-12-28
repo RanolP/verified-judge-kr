@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "text": "【원심판결】 서울고등법원 1989.5.17. 선고 88나24429 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
@@ -165,6 +165,13 @@
      "src": "s9",
      "quote": "매월 고정액 또는 감액조정액으로 지급키로 한 것으로서",
      "prop": "w.schedule = some .periodic"
+    },
+    {
+     "name": "f4",
+     "src": "s3",
+     "quote": "1989.5.17. 선고",
+     "prop": "w.lowerRuling = some 19890517",
+     "note": "이미 퇴직한 원고들의 수당 청구다(s21)."
     }
    ],
    "assessments": [],
@@ -174,7 +181,7 @@
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "시간외·야간·휴일근무의 수당조로 직급별 정액을 주는 수당을 담을 필드가 없다. statutoryAllowance는 '통상임금을 기초로 산정되는 법정수당'인데 이 수당은 통상임금이 아니라 직급별 정액으로 정해졌다. 제법정수당의 성질을 띤다는 것은 다툰 점에 대한 법원의 평가여서 인정사실로 받지 않았다. 근무일수에 미달해도 일할 지급하므로 고정성을 깨는 조건으로도 부정 결론이 나오지 않는다.",
-   "model": "condDays := some 20\nproRata := some true\nschedule := some .periodic",
+   "model": "condDays := some 20\nproRata := some true\nschedule := some .periodic\nlowerRuling := some 19890517",
    "same_case_doctrine": []
   },
   {
@@ -199,6 +206,13 @@
      "src": "s18",
      "quote": "연 2회 지급하도록 되어 있으므로",
      "prop": "w.schedule = some .periodic"
+    },
+    {
+     "name": "f3",
+     "src": "s3",
+     "quote": "1989.5.17. 선고",
+     "prop": "w.lowerRuling = some 19890517",
+     "note": "이미 퇴직한 원고들의 수당 청구다(s21)."
     }
    ],
    "assessments": [],
@@ -207,12 +221,8 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "근무성적과 관계없이 최소한 지급하는 금액이 있는지(guaranteed)를 말하는 구절이 없어 순수한 성과급이라고 할 수 없다. 최소 보장액이 없다면 통상임금이 아니라는 부분은 증명했다.",
-   "partial": {
-    "goal": "w.guaranteed = some false → ¬ Ordinary w",
-    "proof": "exact fun h => not_ordinary_of_notForWork w (Or.inr (Or.inl ⟨hf.f1, h⟩))"
-   },
-   "model": "performance := some true\nschedule := some .periodic",
+   "unproved_reason": "근무성적과 관계없이 최소한 지급하는 금액이 있는지(guaranteed)를 말하는 구절이 없어 순수한 성과급이라고 할 수 없다. 근무성적은 실제 근로의 양이 아니라 평가를 뜻하는 말로 읽혀 variesWithActual로도 옮기지 않았다.",
+   "model": "performance := some true\nschedule := some .periodic\nlowerRuling := some 19890517",
    "same_case_doctrine": []
   }
  ]

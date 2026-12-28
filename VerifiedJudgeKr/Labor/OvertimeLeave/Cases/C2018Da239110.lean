@@ -25,29 +25,6 @@ namespace I1
 **미증명** (rule_gap): 연차휴가일을 갈음해 근로일에 쉬게 하는 제62조와, 휴일은 대체휴가일로 정할 수 없다는 법리(s58)가 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s65] 원문: "근무 제외 날짜는 국가공휴일과 일요일 및 학원개원기념일이다" -/
-  f1 : w.dayKind = some .agreedHoliday
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f2 : w.substituteBasis = none
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Holiday w := by
-  exact ⟨Or.inr hf.f1, by simp [Substituted, hf.f2]⟩
-
-#assert_no_extra_axioms partial_holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    dayKind := some .agreedHoliday }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I1
 
 namespace I2
@@ -55,7 +32,7 @@ namespace I2
 /-!
 ## 쟁점 2018다239110-2 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생겼다
+법원의 결론: 1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다
 [s37] 원문: "피고가 원고들에게 지급할 연차휴가수당은 통상임금을 기초로 산정하여야 한다"
 
 **미증명** (rule_gap): 연차휴가수당의 산정 기초(취업규칙 등에 정함이 없으면 통상임금, s34·s35)를 정하는 규칙이 없다. 산정 기준을 정하지 않았다는 사실(s36)을 담는 필드도 없다.

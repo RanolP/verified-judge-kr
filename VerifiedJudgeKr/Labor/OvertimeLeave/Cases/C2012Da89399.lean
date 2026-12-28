@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s98] 원문: "정기적·일률적으로 지급되는 고정적인 임금인 통상임금에 해당한다"
 
-**미증명** (other): 순환: 상여금이 고정적인 임금으로서 통상임금인지가 다툼이었으므로 "소정근로를 제공하기만 하면 그 지급이 확정된 것"(s98)을 fixedInAdvance로 받지 않는다. 소정근로 대가성을 이 상여금에 관해 따로 말한 구절도 없다. 정기성과 일률성은 지급 실태에서 증명한다. 정기성은 이 판결도 출처인 법리(지급 간격이 1개월을 넘어도 된다)를 쓴다.
+이 판결이 스스로 세운 법리로 증명함: fixity_2013, prorata_fixed, regular_any_interval
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s126] 원문: "짝수달에 지급되는 상여금" -/
   f1 : w.schedule = some .periodic
@@ -33,22 +33,36 @@ structure Findings (w : World) : Prop where
   f2 : w.recipients = some .byJob
   /-- [s97] 원문: "상여금 지급 대상기간 중에 퇴직한 근로자에 대해서는 근무일수에 따라 일할계산하여 지급한" -/
   f3 : w.proRata = some true
+  /-- [s126] 원문: "짝수달에 지급되는 상여금은 위와 같은 통상임금의 산정 기초 임금에 20,000원과 연장근로 35시간분을 합산한 금액의 연 600%로 산정된다" -/
+  f4 : w.basePayShare = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.condDays = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.performance = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.extraQualification = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.statutoryAllowance = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.variesWithActual = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Regular w ∧ Uniform w := by
-  exact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩
+theorem holding (w : World) (hf : Findings w) : Ordinary w := by
+  refine ⟨⟨Or.inl ⟨hf.f4, hf.f1⟩, ?_⟩, hf.f1, Or.inr (Or.inl hf.f2), Or.inr ⟨Or.inr ⟨hf.f4, hf.f3, by simp [hf.f5]⟩, ?_⟩⟩
+  · simp [NotForWork, OverSchedDays, PurePerformance, hf.f5, hf.f6, hf.f7, hf.f8]
+  · simp [BreaksFixity, PurePerformance, hf.f3, hf.f5, hf.f6, hf.f9]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     schedule := some .periodic
     recipients := some .byJob
-    proRata := some true }
+    proRata := some true
+    basePayShare := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

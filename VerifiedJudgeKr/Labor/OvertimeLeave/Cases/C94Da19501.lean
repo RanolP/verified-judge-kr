@@ -59,7 +59,7 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s17] 원문: "그것이 고정적인 임금이라고 할 수 없으므로 통상임금에 속한다고 할 수 없다"
 
-**미증명** (rule_conflict): 옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(BreaksFixity)은 근무일수에 비례해 지급하면 조건이 있어도 고정성이 깨지지 않는 것으로 본다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다.
+**미증명** (rule_conflict): 옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 옮긴 사실에 규칙을 적용하면 소정근로 대가성, 정기성, 고정성이 모두 선다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -68,16 +68,16 @@ structure Findings (w : World) : Prop where
   f1 : w.schedule = some .periodic
   /-- [s17] 원문: "근무일수를 근거로 일할계산하여 지급하도록 규정되어 있는 점" -/
   f2 : w.proRata = some true
-  /-- [s18] 원문: "원고들의 1991년도 통상임금을 산정함에 있어서" -/
-  f3 : w.workFirst = some 19910101
-  /-- [s18] 원문: "원고들의 1991년도 통상임금을 산정함에 있어서" -/
-  f4 : w.workLast = some 19911231
+  /-- [s17] 원문: "상여금 지급일 현재 기본급의 100%를 지급하는 것이나" -/
+  f3 : w.basePayShare = some true
+  /-- [s4] 원문: "1994. 2. 4. 선고 92나4569 판결" -/
+  f4 : w.lowerRuling = some 19940204
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.parallel = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
-  exact ⟨⟨_, _, hf.f3, hf.f4, by decide, by decide⟩, by simp [hf.f5]⟩
+  exact ⟨Or.inr ⟨_, hf.f4, by decide⟩, by simp [hf.f5]⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -86,8 +86,8 @@ def model : World :=
   { World.base with
     schedule := some .periodic
     proRata := some true
-    workFirst := some 19910101
-    workLast := some 19911231 }
+    basePayShare := some true
+    lowerRuling := some 19940204 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

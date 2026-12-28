@@ -350,7 +350,7 @@
    "model": "absence := some .lockout\nlockoutLawful := True",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 원고들이 위법한 쟁의행위에 참가한 기간이 있는지 심리한 다음 뺄지 결근으로 볼지 정했어야 한다며 파기했다.",
-   "note": "규칙의 Counted.lockoutLawful은 위법한 쟁의행위 참가의 예외(s23)를 담지 않아, 위 두 전제만으로 파기된 원심의 결론(소정근로일수에서 뺀다)이 나온다. 규칙이 이 판결보다 넓다.",
+   "note": "위법한 쟁의행위에 참가하였을 가능성이 크다는 구절(s35)은 참가를 인정한 것이 아니어서 joinedStrike로 옮기지 않았다.",
    "status": "unproved",
    "same_case_doctrine": [
     "lockout"
@@ -376,19 +376,14 @@
     }
    ],
    "doctrines_used": [
-    "lockout"
+    "lockout_unlawful"
    ],
    "model": "absence := some .lockout",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 이 기간의 직장폐쇄가 적법한지를 피고가 상고이유로 다투었고(s13~s15) 위법하다는 것은 그에 대한 법원의 판단이다. 이를 전제로 받지 않았다. 적법성을 사실에서 끌어내는 규칙은 없다.",
-   "partial": {
-    "goal": "¬ w.lockoutLawful → Counted w .attended",
-    "proof": "exact fun h => .lockoutUnlawful hf.f1 h"
-   },
-   "note": "직장폐쇄가 위법하면 출근으로 본다는 부분만 부분 증명했다(이 판결이 스스로 세운 법리). 위법한 직장폐쇄가 없었어도 쟁의행위에 참가했을 것이 명백한 경우의 예외(s25)는 규칙에 없다.",
+   "unproved_reason": "순환: 이 기간의 직장폐쇄가 적법한지를 피고가 상고이유로 다투었고(s13~s15) 위법하다는 것은 그에 대한 법원의 판단이다. 이를 전제로 받지 않았다. 적법성을 사실에서 끌어내는 규칙은 없다. 직장폐쇄가 없었어도 쟁의행위에 참가했을 것이 명백한지(wouldHaveStruck)를 따로 판단한 구절도 없다.",
    "status": "unproved",
    "same_case_doctrine": [
-    "lockout"
+    "lockout_unlawful"
    ]
   },
   {

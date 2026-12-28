@@ -317,21 +317,53 @@
      "src": "s17",
      "quote": "정근수당 지급대상은 수당 지급월 1일 현재 임직원 신분을 보유하고",
      "prop": "w.employedCond = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "월본봉액의 일정 비율에 해당하는 금액을 정근수당으로 지급하도록",
+     "prop": "w.basePayShare = some true",
+     "note": "본봉의 일정 비율로 정해 해마다 두 번 나누어 주는 임금이다. 비율은 근무 연수로 미리 정해지고 실적과 관계없다."
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "quote": null,
+     "prop": "w.condDays = none",
+     "note": "정근수당에 일정 근무일수를 채워야 한다는 조건의 표기가 없다. \"지급월 1일전 6개월간 보수를 지급받은 자\"(s17)는 기간 요건이고 근무일수를 정한 것이 아니다. 법원도 재직조건부 정근수당으로만 다루었다(s16, s18)."
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "quote": null,
+     "prop": "w.performance = none",
+     "note": "정근수당이 근무실적에 따라 정해진다는 표기가 없다. 판결문의 성과급 설명은 일반 법리이거나 다른 항목에 관한 것이다."
+    },
+    {
+     "name": "f13",
+     "src": "whole",
+     "quote": null,
+     "prop": "w.extraQualification = none",
+     "note": "정근수당에 무사고 같은 추가 자격 조건의 표기가 없다. 판결문의 무사고수당 설명이 있더라도 일반 법리의 예다."
+    },
+    {
+     "name": "f14",
+     "src": "whole",
+     "quote": null,
+     "prop": "w.statutoryAllowance = none",
+     "note": "정근수당이 법정수당이라는 표기가 없다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
+    "regular_bonus",
     "no_fixity_2024"
    ],
-   "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 정기성·일률성·새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\nparallel := some true\nrecipients := some .all\nemployedCond := some true",
-   "partial": {
-    "goal": "Regular w ∧ Uniform w ∧ NewDoctrine w",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f3, Or.inr hf.f2⟩"
-   },
+   "status": "proved",
+   "model": "schedule := some .periodic\nparallel := some true\nrecipients := some .all\nemployedCond := some true\nbasePayShare := some true",
+   "goal": "Ordinary w",
+   "proof": "refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f3, Or.inl (Or.inr hf.f2)⟩\nsimp [NotForWork, OverSchedDays, PurePerformance, hf.f11, hf.f12, hf.f13, hf.f14]",
    "same_case_doctrine": []
   },
   {
@@ -363,29 +395,27 @@
      "src": "s25",
      "quote": "15일 미만 근무한 경우 지급하지 아니한다",
      "prop": "w.condDays = some 15"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s27",
-     "quote": "근무일수 15일은 소정근로를 온전하게 제공하는 근로자라면 충족할 근무일수에 해당한다",
-     "prop": "∀ s, w.schedDays = some s → 15 ≤ s",
-     "note": "소정근로일수의 수치는 판결문에 없다. 15일과 소정근로일수의 대소를 다투었다는 기재는 없다."
+     "name": "f6",
+     "src": "s23",
+     "quote": "기본급의 120%를 지급하되, 매년 4월과 10월에 각 60%씩 지급하는 것으로 규정하였다",
+     "prop": "w.basePayShare = some true"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
-    "no_fixity_2024",
-    "over_sched_days"
+    "regular_bonus",
+    "no_fixity_2024"
    ],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 피고가 소정근로의 대가의 의미를 상고이유로 다투었다(s29). 소정근로에 관하여 지급하기로 약정한 금품이라는 구절(s28)은 그 다툼에 대한 판단이어서 forWork로 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 정기성, 근무일수 조건이 소정근로일수를 넘지 않는다는 점, 새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nschedDays := some 100",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다. 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.",
+   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nbasePayShare := some true",
    "partial": {
-    "goal": "Regular w ∧ ¬ OverSchedDays w ∧ NewDoctrine w",
-    "proof": "refine ⟨hf.f1, ?_, Or.inr hf.f2⟩\nrintro ⟨c, s, hc, hs, hlt⟩\nhave h := ha.a1 s hs\nrw [hf.f3] at hc; cases hc; omega"
+    "goal": "RegularBonus w ∧ NewDoctrine w",
+    "proof": "exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f2⟩"
    },
    "same_case_doctrine": []
   },

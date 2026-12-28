@@ -155,13 +155,13 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 겹쳐 가산하려면 그날이 휴일이어야 하는데 그 점이 이 사건의 다툼이고(2022다203798-1) 결론 문장 말고는 휴일임을 말하는 사실이 없다. 근로한 때도 적혀 있지 않다. 휴일근로 가산 요건이 갖추어지면 8시간을 넘는 부분에 겹쳐 가산한다는 것만 부분 증명한다.",
+   "unproved_reason": "순환: 겹쳐 가산하려면 그날이 휴일이어야 하는데 그 점이 이 사건의 다툼이고(2022다203798-1) 결론 문장 말고는 휴일임을 말하는 사실이 없다. 근로한 때도 적혀 있지 않다. 1일 8시간을 넘는 연장근로라는 점만 부분 증명한다.",
    "doctrines_used": [
     "overlap_over8"
    ],
    "partial": {
-    "goal": "HolidayPremium w → DoublePremium w",
-    "proof": "intro h\nexact ⟨h, 960, hf.f1, by decide⟩"
+    "goal": "OverDay w",
+    "proof": "exact ⟨960, hf.f1, by decide⟩"
    },
    "model": "dayMin := some 960",
    "same_case_doctrine": []

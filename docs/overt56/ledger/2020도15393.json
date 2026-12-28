@@ -252,13 +252,19 @@
      "name": "f1",
      "src": "s33",
      "prop": "∃ m, w.weekWorkdayMin = some m ∧ m ≤ 2970",
-     "quote": "49시간 30분(= 4. 15. 12시간 + 4. 16. 11시간 30분 + 4. 17. 14시간 30분 + 4. 20. 11시간 30분)",
-     "note": "49시간 30분 = 2970분. 연장근로 중 휴게시간을 빼면 더 줄어든다고 했으므로(s34) 이하로 옮겼다. 휴일을 뺀 시간이다."
+     "quote": "4시간 이상의 연장근로에 대한 휴게시간을 고려하지 않을 경우, 49시간 30분(= 4. 15. 12시간 + 4. 16. 11시간 30분 + 4. 17. 14시간 30분 + 4. 20. 11시간 30분)",
+     "note": "49시간 30분 = 2970분. 대법원은 휴게시간을 고려하지 않은 값이라고 했고 휴게시간이 부여되었다면 48시간 30분으로 줄어든다고 했으므로(s34) 정확한 값이 아니라 상한으로 옮겼다. 휴일을 뺀 시간이다."
     },
     {
      "name": "f2",
      "src": "s33",
      "prop": "w.workFirst = some 20140414",
+     "quote": "2014. 4. 14.(월요일)부터 2014. 4. 20.(일요일)까지"
+    },
+    {
+     "name": "f3",
+     "src": "s33",
+     "prop": "w.workLast = some 20140420",
      "quote": "2014. 4. 14.(월요일)부터 2014. 4. 20.(일요일)까지"
     }
    ],
@@ -267,15 +273,11 @@
     "week_limit_by_week",
     "holiday_not_in_week"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "2014. 4. 14.은 규칙(WeekCap)이 한도를 정하려면 주 40시간제 시행일, 곧 상시 근로자 수를 알아야 하는 때다. 근로자 수(상시 500명)는 공소사실 요지(s10)에만 있어 인정사실로 받을 수 없다. 2014. 2. 17. 주는 시간 수가, 2016. 8. 29. 주는 시간 수와 휴게시간 부여 여부가 정해져 있지 않다. 1주 근로시간이 기준근로시간에 12시간을 더한 시간을 넘지 않는다는 부분만 증명했다.",
-   "model": "weekWorkdayMin := some 2970\nworkFirst := some 20140414",
-   "partial": {
-    "goal": "∃ d m s, w.workFirst = some d ∧ WeekMinutes w d m ∧ StdWeek w d s ∧ m ≤ s + 720",
-    "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨_, m, _, hf.f2, .before m hm (Or.inl (by decide)), .h40all (by decide), Nat.le_trans hle (by decide)⟩"
-   },
-   "note": "대법원은 원심을 파기했지만 이 주의 한도 초과 여부는 스스로 판단했다(s32, s33). 휴일근로는 1주간 연장근로시간에 들지 않는다는 판단(s39)은 같은 쟁점의 전제여서 따로 쟁점으로 두지 않았다.",
+   "status": "proved",
+   "model": "weekWorkdayMin := some 2970\nworkFirst := some 20140414\nworkLast := some 20140420",
+   "note": "대법원은 원심을 파기했지만 이 주의 한도 초과 여부는 스스로 판단했다(s32, s33). 증명은 파기된 3주 가운데 2014. 4. 셋째 주에 관한 것이다. 2014. 2. 17. 주는 시간 수가 없고, 2016. 8. 29. 주는 휴게시간이 부여되었다면이라는 가정이 붙어 있다(s35, s36). 휴일근로는 1주간 연장근로시간에 들지 않는다는 판단(s39)은 같은 쟁점의 전제여서 따로 쟁점으로 두지 않았다. 상시 500명은 공소사실(s10)에만 있어 쓰지 않았다.",
+   "goal": "WithinWeekLimit w",
+   "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨_, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
    "same_case_doctrine": [
     "week_limit_by_week"
    ]

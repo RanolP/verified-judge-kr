@@ -437,32 +437,12 @@
     "src": "s69",
     "quote": "공휴일을 대체휴가일로 정할 수 없고, 그 결과 원고들이 공휴일에 휴무하였다고 하여 이를 연차휴가 사용으로 평가할 수 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s65",
-     "prop": "w.dayKind = some .agreedHoliday",
-     "quote": "근무 제외 날짜는 국가공휴일과 일요일 및 학원개원기념일이다",
-     "note": "약정휴일이라는 결론(s67, s69)이 아니라 취업규칙의 정함에서 옮겼다. 일요일이 아닌 국가공휴일에 관한 세계다."
-    },
-    {
-     "name": "f2",
-     "src": "whole",
-     "prop": "w.substituteBasis = none"
-    }
-   ],
-   "doctrines_used": [
-    "agreed_holiday"
-   ],
+   "findings": [],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "model": "dayKind := some .agreedHoliday",
    "unproved_reason": "연차휴가일을 갈음해 근로일에 쉬게 하는 제62조와, 휴일은 대체휴가일로 정할 수 없다는 법리(s58)가 규칙에 없다.",
-   "partial": {
-    "goal": "Holiday w",
-    "proof": "exact ⟨Or.inr hf.f1, by simp [Substituted, hf.f2]⟩"
-   },
-   "note": "연차휴가 사용이 아니라는 점은 대법원이 판단했으나 결론 목록에 맞는 값이 없다. 원고 1·7·8의 미지급 수당은 심리 미진으로 파기환송되어(s71, s74) undetermined로 적었다. 판결의 휴가대체(제62조)는 휴일대체와 다르므로 substituteBasis의 표기로 보지 않았다.",
+   "note": "연차휴가 사용이 아니라는 점은 대법원이 판단했으나 결론 목록에 맞는 값이 없다. 원고 1·7·8의 미지급 수당은 심리 미진으로 파기환송되어(s71, s74) undetermined로 적었다. 공휴일이 약정휴일인지도 이 쟁점에서 다툰 점(s67, s69, s70)이어서 dayKind를 전제로 옮기지 않았다.",
    "same_case_doctrine": []
   },
   {

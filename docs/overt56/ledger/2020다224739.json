@@ -265,13 +265,9 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 다툼이 소정근로의 대가인지이고, 이를 부정한 구절(s24)이 곧 결론이다. ¬ forWork로 받지 않았다. 고정 연장근로의 대가라는 점은 법원이 가능성·여지로만 말했고(s28, s29), 이를 배제 사유로 삼는 규칙(NotForWork)도 없다.",
-   "partial": {
-    "goal": "Regular w",
-    "proof": "exact hf.f1"
-   },
+   "unproved_reason": "순환: 다툼이 소정근로의 대가인지이고, 이를 부정한 구절(s24)이 곧 결론이다. ¬ forWork로 받지 않았다. 고정 연장근로의 대가라는 점은 법원이 가능성·여지로만 말했고(s28, s29), 이를 배제 사유로 삼는 규칙(NotOrdinary)도 없다.",
    "model": "schedule := some .periodic\nproRata := some true",
-   "note": "심리 미진도 파기 이유로 들었지만(s32) \"보기 어렵다\"고 판단했고 s37에서 \"통상임금에 해당한다고 본 잘못\"이라고 했으므로 not_ordinary로 옮겼다. 부분 증명은 정기성뿐이고 결론을 뒷받침하는 것은 아니다. 원고 1 부분은 상고이유가 받아들여지지 않아 판단이 없다.",
+   "note": "심리 미진도 파기 이유로 들었지만(s32) \"보기 어렵다\"고 판단했고 s37에서 \"통상임금에 해당한다고 본 잘못\"이라고 했으므로 not_ordinary로 옮겼다. 기본급의 일정 비율로 정한 수당이지만 상여금이 아니고 시간외근로의 보상 명목이어서 basePayShare로 옮기지 않았다. 원고 1 부분은 상고이유가 받아들여지지 않아 판단이 없다.",
    "same_case_doctrine": []
   }
  ]

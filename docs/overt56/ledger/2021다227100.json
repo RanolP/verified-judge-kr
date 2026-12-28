@@ -242,7 +242,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "1년 기간제 근로자(2017. 8. 1.~2018. 7. 31.)에게 줄 연차휴가가 최대 며칠인지. 15일은 생기지 않고 최대 11일이다.",
-   "court_conclusion": "no_leave",
+   "court_conclusion": "max_leave",
    "conclusion": {
     "src": "s23",
     "quote": "1년 기간제 근로계약을 체결한 근로자에게는 최대 11일의 연차휴가가 부여된다고 보아야 한다"
@@ -299,7 +299,7 @@
    ],
    "model": "leaveLaw := some .act6974\nyearNo := some 1\nyearEnd := some 20180731\nendDate := some 20180731",
    "goal": "MaxFirstLeave w 11",
-   "proof": "refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨⟨by simp [hf.f6], _, _, hf.f3, hf.f4, by decide⟩, rfl⟩⟩",
+   "proof": "refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨Or.inr ⟨by simp [hf.f6], _, hf.f3, hf.f4⟩, rfl⟩⟩",
    "note": "다툼은 제60조 제1항의 15일이 더해지는지다. 이 판결이 스스로 세운 법리로 증명한다. 원심의 결론을 대법원이 수긍했다(s37).",
    "status": "proved",
    "same_case_doctrine": [

@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: overlap_over8
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "그 판시와 같은 일수의 휴일 근로를 한 사실" -/
   f1 : w.dayKind = some .legalHoliday ∨ w.dayKind = some .agreedHoliday
   /-- [s7] 원문: "법정제수당을 청구하고 있는 기간인 1985.4.부터 1988.1.까지" -/
   f2 : w.workFirst = some 19850401
-  /-- [s11] 원문: "휴일의 소정 근로 8시간에 대한 시간급 통상임금의 150%에다가 휴일 겸 시간외 근로시간" -/
-  f3 : ∃ m, w.dayMin = some m ∧ 480 < m
+  /-- [s7] 원문: "근무일 1일에 대해 1시간씩 시간외 근로를 하였다고 인정함이 상당하다" -/
+  f3 : w.dayMin = some 540
+  /-- [s9] 원문: "원심의 위와 같은 사실인정은 1987.7.까지의 기간에 있어서는 정당하나" -/
+  f6 : w.workLast = some 19870731
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.headcount = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.substituteBasis = none
 
 theorem holding (w : World) (hf : Findings w) : DoublePremium w := by
-  refine ⟨⟨?_, ⟨hf.f1, ?_⟩, ?_⟩, hf.f3⟩
+  refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, 540, hf.f3, by decide⟩
   · intro n h; rw [hf.f4] at h; cases h
-  · intro s; have h := s.1; rw [hf.f5] at h; cases h
+  · rcases hf.f1 with h | h <;> simp [h]
+  · rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]
   · intro d h; rw [hf.f2] at h; cases h; decide
 
 #assert_no_extra_axioms holding
@@ -50,11 +53,12 @@ theorem holding (w : World) (hf : Findings w) : DoublePremium w := by
 def model : World :=
   { World.base with
     workFirst := some 19850401
+    workLast := some 19870731
     dayMin := some 540
     dayKind := some .legalHoliday }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

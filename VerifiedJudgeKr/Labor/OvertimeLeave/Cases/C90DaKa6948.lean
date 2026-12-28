@@ -21,28 +21,30 @@ namespace I1
 
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s11] 원문: "위 수당들을 통상임금의 산정범위 내에 포함시킬 수 없다고 판단한 것이다"
-
-**미증명** (no_facts): 종래 법리가 적용됨(OldDoctrine)을 보일 근로 기간의 날짜(workFirst, workLast)가 판결문에 없다. 고정성을 깨는 조건만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "월 출근공수에 따라 차등을 둔 소정의 연탄 장수를 현금으로 환산한 액수의 연료수당" -/
   f1 : w.variesWithActual = some true
+  /-- [s3] 원문: "서울고등법원 1990.1.24. 선고" -/
+  f2 : w.lowerRuling = some 19900124
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.parallel = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BreaksFixity w := by
-  exact Or.inr (Or.inr (Or.inr hf.f1))
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    variesWithActual := some true }
+    variesWithActual := some true
+    lowerRuling := some 19900124 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -55,28 +57,30 @@ namespace I2
 
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s11] 원문: "위 수당들을 통상임금의 산정범위 내에 포함시킬 수 없다고 판단한 것이다"
-
-**미증명** (no_facts): 종래 법리가 적용됨(OldDoctrine)을 보일 근로 기간의 날짜(workFirst, workLast)가 판결문에 없다. 고정성을 깨는 조건만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "월 출근공수에 따라 차등을 둔 소정의 출근장려수당을 지급하되 월 14공수 이하 출근자에게는 위 수당을 지급치 아니하도록 정하고 있는 사실" -/
   f1 : w.variesWithActual = some true
+  /-- [s3] 원문: "서울고등법원 1990.1.24. 선고" -/
+  f2 : w.lowerRuling = some 19900124
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.parallel = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BreaksFixity w := by
-  exact Or.inr (Or.inr (Or.inr hf.f1))
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    variesWithActual := some true }
+    variesWithActual := some true
+    lowerRuling := some 19900124 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

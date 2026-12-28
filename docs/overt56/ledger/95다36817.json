@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "text": "【원심판결】 서울고법  1995. 7. 7. 선고 94나37976 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
@@ -103,20 +103,30 @@
      "src": "s10",
      "prop": "w.variesWithActual = some true",
      "quote": "일반승무원의 경우 월간 실제 승무시간이 최저 승무시간인 30시간 이상인 경우에 한하여 지급되고"
+    },
+    {
+     "name": "f2",
+     "src": "s3",
+     "prop": "w.lowerRuling = some 19950707",
+     "quote": "서울고법  1995. 7. 7. 선고",
+     "note": "이미 제공한 근로를 바탕으로 임금·퇴직금을 구하는 사건이다. 그 근로는 원심판결 선고일보다 앞선다."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.parallel = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "varies_actual"
+    "fixity_2013",
+    "varies_actual",
+    "old_until_2024"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "종래 법리가 적용됨(OldDoctrine)을 보일 근로 기간의 날짜(workFirst, workLast)가 판결문에 없다. 고정성을 깨는 조건만 부분 증명했다.",
-   "partial": {
-    "goal": "BreaksFixity w",
-    "proof": "exact Or.inr (Or.inr (Or.inr hf.f1))"
-   },
-   "model": "variesWithActual := some true",
+   "status": "proved",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "model": "variesWithActual := some true\nlowerRuling := some 19950707",
    "same_case_doctrine": [
     "varies_actual"
    ]

@@ -33,7 +33,7 @@
   {
    "id": "s4",
    "text": "【원심판결】  수원고법 2020. 9. 17. 선고 2019나11278 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s5",
@@ -296,8 +296,8 @@
     "extra_qualification"
    ],
    "status": "proved",
-   "goal": "¬ Ordinary w",
-   "proof": "exact not_ordinary_of_notForWork w (Or.inr (Or.inr (Or.inl hf.f1)))",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inl (Or.inr (Or.inr (Or.inl hf.f1)))",
    "model": "extraQualification := some true",
    "same_case_doctrine": []
   },
@@ -324,6 +324,13 @@
      "quote": "월 5일, 8일 또는 11일 이상 근무한 경우 근무수당, 근속수당, 자율수당, 성실수당",
      "prop": "w.condDays = some 5 ∨ w.condDays = some 8 ∨ w.condDays = some 11",
      "note": "①의 네 수당에 관한 것이다. 하계휴가비와 상여금의 기준기간 소정근로일수는 판결문에 없어 옮기지 않았다."
+    },
+    {
+     "name": "f3",
+     "src": "s4",
+     "quote": "2020. 9. 17. 선고",
+     "prop": "w.parallel = some true",
+     "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s26), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s18) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
     }
    ],
    "assessments": [],
@@ -333,7 +340,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 조건이 붙었다는 사정만으로 통상임금성이 부정되지 않는다고 했을 뿐이고, 소정근로 대가성·정기성·일률성은 환송 후 심리하게 했다.",
-   "model": "schedDays := some 13\ncondDays := some 5",
+   "model": "schedDays := some 13\ncondDays := some 5\nparallel := some true",
    "partial": {
     "goal": "¬ OverSchedDays w",
     "proof": "rintro ⟨c, s, hc, hs, hlt⟩\nrw [hf.f1] at hs; cases hs\nrcases hf.f2 with h | h | h <;> rw [h] at hc <;> cases hc <;> omega"

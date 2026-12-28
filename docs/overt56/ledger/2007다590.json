@@ -112,7 +112,8 @@
      "name": "f1",
      "src": "s11",
      "prop": "w.substituteBasis = some true",
-     "quote": "단체협약에 휴일대체에 관한 근거규정을 두고 있고"
+     "quote": "단체협약에 휴일대체에 관한 근거규정을 두고 있고",
+     "note": "규정이 있다는 사실이다. 다툼은 근로자의 동의가 있었는지(s13)였고, 필드는 규정이나 동의 가운데 하나를 말하므로 다툰 동의를 받지 않았다."
     },
     {
      "name": "f2",
@@ -120,20 +121,25 @@
      "prop": "w.dayKind = some .agreedHoliday",
      "quote": "단체협약상 공휴일로 정해진 날에도 일정수의 근로자가 근로할 수밖에 없었던 것",
      "note": "원심 인정이고 이 법원도 s12에서 같은 사실을 전제한다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "prop": "w.substituteNotice = some true",
+     "quote": "그 공휴일 대신 쉬는 날을 근로자 본인이 정하여 이를 스케줄 표에 표시하도록 하였다면",
+     "note": "그 이전 달에 미리 만드는 스케줄표에 근로자가 대신 쉴 날을 스스로 정해 적었다는 사실이고, 결론(\"모든 요건을 갖추었다\")은 받지 않았다. 원심은 스케줄표 작성 뒤 따로 쉴 날을 정한 경우도 있었다고 인정했으나(s7) 이 법원은 구분하지 않았다. 여기서는 스케줄표에 적은 경우를 옮겼다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "규칙의 substituteNotice는 \"사용자가 미리 바꿀 휴일을 특정해 근로자에게 알렸다\"는 사실이다. 판결문의 사실은 근로자가 대신 쉴 날을 스스로 정해 스케줄표에 표시했다는 것(일부는 스케줄표 작성 뒤 따로 정함, s7)이고 사용자가 알렸다는 구절은 없다. \"모든 요건을 갖추었다\"는 문장은 다툼의 결론이라 전제로 받지 않는다. 근거규정이 있다는 점까지 옮기고 고지가 있으면 휴일근로수당 의무가 없다는 것만 부분 증명한다.",
+   "goal": "NotHolidayWork w",
    "doctrines_used": [
-    "substitution"
+    "substitution",
+    "agreed_holiday"
    ],
-   "partial": {
-    "goal": "w.substituteNotice = some true → ¬ HolidayPremium w",
-    "proof": "intro h\nexact not_holidayPremium_of_substituted w ⟨hf.f1, h⟩"
-   },
-   "model": "substituteBasis := some true\ndayKind := some .agreedHoliday",
+   "status": "proved",
+   "proof": "exact Or.inr (Or.inr ⟨Or.inl ⟨Or.inr hf.f2, hf.f1⟩, hf.f3⟩)",
+   "model": "substituteBasis := some true\nsubstituteNotice := some true\ndayKind := some .agreedHoliday",
+   "note": "이 판결 자신이 휴일대체 법리(근로자가 스스로 정한 경우를 포함)의 출처다. 원심을 파기하면서 적법한 휴일대체라고 판단했으므로 undetermined가 아니다.",
    "same_case_doctrine": [
     "substitution"
    ]

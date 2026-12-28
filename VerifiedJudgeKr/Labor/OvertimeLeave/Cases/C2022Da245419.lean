@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2022다245419-1 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생겼다
+법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s20] 원문: "경비원 소외 6은 1년간의 근로를 마친 다음 날인 2019. 9. 18. 근로기준법 제60조 제1항에 따라 15일의 연차휴가를 사용할 권리가 추가로 발생하였음에도"
 
 이 판결이 스스로 세운 법리로 증명함: first_two_years
@@ -65,7 +65,7 @@ namespace I2
 /-!
 ## 쟁점 2022다245419-2 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생기지 않았다
+법원의 결론: 1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았다
 [s15] 원문: "2019년도 근로제공에 따라 근로기준법 제60조 제1항에서 정한 연차휴가가 발생하지 않았으므로, 이에 관한 연차휴가수당을 청구할 수 없다"
 -/
 
@@ -80,9 +80,8 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.earlierAccrual = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ LeavePay w := by
-  intro h
-  exact not_accrued_of_ended w ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩ (by simp [hf.f4]) h.1
+theorem holding (w : World) (hf : Findings w) : ¬ LeaveAccrued w := by
+  exact not_accrued_of_ended w (Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩) (by simp [hf.f4])
 
 #assert_no_extra_axioms holding
 
@@ -104,10 +103,10 @@ namespace I3
 /-!
 ## 쟁점 2022다245419-3 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생기지 않았다
+법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s17] 원문: "1년 기간제 근로자인 경비원 소외 1은 근로기준법 제60조 제2항에 따른 11일의 연차휴가가 발생하였고"
 
-**미증명** (no_facts): 소외 1의 근로 첫날과 마지막 날을 적은 구절이 없다. MaxFirstLeave w 11에는 1년의 마지막 날(yearEnd)과 근로관계의 마지막 날(endDate)이 필요하다.
+**미증명** (no_facts): 소외 1의 근로 첫날과 마지막 날을 적은 구절이 없다. 날짜 없이 근로관계가 1년이 지난 뒤 이어지지 않았다고 인정한 구절도 없다. 1년 기간제라는 말은 계약의 기간이고 근로관계가 그때 끝났다는 인정이 아니어서 outlasted = some false로 옮기지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/

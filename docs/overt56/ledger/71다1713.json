@@ -147,7 +147,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_conflict",
-   "unproved_reason": "옛 법리다. 이 판결은 1주 60시간의 합의가 있으면 1일 8시간을 넘어도 가산임금을 줄 연장근로가 아니라고 했으나, 규칙(OverDay)은 합의와 관계없이 1일 8시간을 넘으면 연장근로 가산임금의 요건을 갖춘 것으로 본다. 1주 60시간 합의를 담는 필드도 없다.",
+   "unproved_reason": "옛 법리다. 이 판결은 1주 60시간의 합의가 있으면 1일 8시간을 넘어도 가산임금을 줄 연장근로가 아니라고 했으나, 규칙(OverDay)은 합의와 관계없이 1일 8시간을 넘으면 연장근로 가산임금의 요건을 갖춘 것으로 본다. 규칙은 1일 8시간을 넘거나 1주 40시간을 넘는 연장근로에 모두 가산임금을 지급한다고 한 2020도15393을 따른다. 1주 60시간 합의를 담는 필드도 없다.",
    "model": "",
    "same_case_doctrine": []
   },
@@ -183,7 +183,7 @@
    "model": "atNight := some true",
    "partial": {
     "goal": "Covered w ∧ w.atNight = some true",
-    "proof": "exact ⟨by simp [Covered, hf.f2], hf.f1⟩"
+    "proof": "exact ⟨by intro n h; simp [hf.f2] at h, hf.f1⟩"
    },
    "same_case_doctrine": []
   },

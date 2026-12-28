@@ -252,10 +252,6 @@
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 다툼은 어학자격 등급이 소정근로의 가치 평가와 관련된 기준인지(basisTiedToWork)와 소정근로의 대가인지(forWork)이고, 이를 말하는 구절(s22~s24)은 그 다툼에 대한 법원의 평가다. 고정성을 따로 판단한 구절도 근로 기간의 날짜도 없다.",
-   "partial": {
-    "goal": "Regular w",
-    "proof": "exact hf.f1"
-   },
    "model": "schedule := some .periodic\nrecipients := some .byOther",
    "same_case_doctrine": []
   },

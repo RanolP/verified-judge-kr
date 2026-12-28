@@ -30,15 +30,6 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "피고는 본점과 분점을 합하여 직원이 12명에 불과한데" -/
   f1 : w.headcount = some 12
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w := by
-  intro n h
-  rw [hf.f1] at h
-  cases h
-  decide
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with

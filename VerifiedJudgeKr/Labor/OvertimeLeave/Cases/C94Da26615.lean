@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고 회사에서 지급하는 가족수당은 배우자, 자녀, 동거하는 부모가 있는 근로자에게만 지급되고 있는 것" -/
   f1 : w.recipients = some .byFamily
 
-theorem holding (w : World) (hf : Findings w) : ¬ Ordinary w := by
-  exact not_ordinary_of_family w hf.f1
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inr (Or.inr (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +53,7 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s8] 원문: "위 가족수당 및 근속수당은 통상임금의 범위에 포함시킬 수 없다고 할 것이다"
 
-**미증명** (rule_conflict): 옛 법리다. 이 판결은 근속수당이 장기근속자를 우대하는 은혜적 성격이어서 근로의 질과 관계없다고 했으나, 규칙(Recipients.byJob)은 근속기간을 근로와 관련된 기준으로 보아 일률성을 인정한다. 은혜적 성격이라는 부분은 다툰 점에 대한 법원의 평가여서 전제로 받지 않았다.
+**미증명** (rule_conflict): 옛 법리다. 이 판결은 근속수당이 장기근속자를 우대하는 은혜적 성격이어서 근로의 질과 관계없다고 했으나, 규칙(Recipients.byJob)은 근속기간을 근로와 관련된 기준으로 보아 일률성을 인정한 2012다89399를 따른다. 은혜적 성격이라는 부분은 다툰 점에 대한 법원의 평가여서 전제로 받지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/

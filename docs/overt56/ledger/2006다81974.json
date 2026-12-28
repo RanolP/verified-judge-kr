@@ -48,7 +48,7 @@
   {
    "id": "s3",
    "text": "【원심판결】 서울고법 2006. 11. 10. 선고 2006나4627 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
@@ -154,12 +154,31 @@
      "quote": "근로자들이 상여금 지급일까지 근무하였는지 여부",
      "prop": "w.employedCond = some true",
      "note": "지급일까지 근무했는지에 따라 지급 여부와 지급액이 달라진다는 원심 인정사실을 대법원이 받아들였다."
+    },
+    {
+     "name": "f2",
+     "src": "s3",
+     "quote": "서울고법 2006. 11. 10. 선고",
+     "prop": "w.lowerRuling = some 20061110",
+     "note": "이미 제공한 근로에 대한 임금을 구하는 사건(사건명 임금)의 원심판결 선고일."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.parallel = none"
     }
    ],
-   "model": "employedCond := some true",
+   "model": "employedCond := some true\nlowerRuling := some 20061110",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "지급일 전 퇴직자에게 일할 지급을 하지 않는지(proRata)와 근로를 제공한 기간의 날짜(workFirst, workLast)를 말하는 구절이 없다. \"실제 근무성적에 의하여 지급 여부와 지급액이 달라지는\"(s17)은 재직·근속 조건을 그렇게 평가한 결론이고 실제 근로의 양에 따른 변동을 말하지 않으므로 variesWithActual로 받지 않았다. 1년 근속 조건은 2012다89399(s68)에 따르면 고정성을 깨지 않는다.",
+   "unproved_reason": "지급일 전 퇴직자에게 일할 지급을 하지 않는지(proRata)를 말하는 구절이 없어 재직조건만으로 고정성이 깨진다고 할 수 없다. \"실제 근무성적에 의하여 지급 여부와 지급액이 달라지는\"(s17)은 재직·근속 조건을 그렇게 평가한 결론이고 실제 근로의 양에 따른 변동을 말하지 않으므로 variesWithActual로 받지 않았다. 1년 근속 조건은 2012다89399(s68)에 따르면 고정성을 깨지 않는다. 종래 법리가 적용된다는 것만 증명한다.",
+   "doctrines_used": [
+    "old_until_2024"
+   ],
+   "partial": {
+    "goal": "OldDoctrine w",
+    "proof": "exact ⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩"
+   },
    "same_case_doctrine": []
   },
   {
@@ -182,8 +201,8 @@
      "note": "statutoryAllowance의 정의가 주휴수당을 든다. 소정 근무일수 개근을 요건으로 하는 법정 주휴수당이다."
     }
    ],
-   "goal": "¬ Ordinary w",
-   "proof": "exact not_ordinary_of_notForWork w (Or.inr (Or.inr (Or.inr hf.f1)))",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inl (Or.inr (Or.inr (Or.inr hf.f1)))",
    "model": "statutoryAllowance := some true",
    "doctrines_used": [
     "statutory_allowance"
@@ -208,20 +227,30 @@
      "quote": "근로자가 월차휴가일에 근로를 할 것인지 여부를 선택함에 따라 그 지급 여부가 결정되는 월차수당",
      "prop": "w.variesWithActual = some true",
      "note": "월차휴가일에 실제로 근로했는지에 따라 지급 여부가 달라진다."
+    },
+    {
+     "name": "f2",
+     "src": "s3",
+     "quote": "서울고법 2006. 11. 10. 선고",
+     "prop": "w.lowerRuling = some 20061110",
+     "note": "이미 제공한 근로에 대한 임금을 구하는 사건(사건명 임금)의 원심판결 선고일."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.parallel = none"
     }
    ],
-   "model": "variesWithActual := some true",
+   "model": "variesWithActual := some true\nlowerRuling := some 20061110",
    "doctrines_used": [
     "varies_actual",
-    "fixity_2013"
+    "fixity_2013",
+    "old_until_2024"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "근로를 제공한 기간의 날짜(workFirst, workLast)가 판결문에 없어 종래 법리가 적용됨을 보일 수 없다. 월차수당은 statutoryAllowance의 정의가 드는 법정수당(연장·야간·휴일근로수당, 주휴수당, 연차휴가수당)에 없어 그 필드로 옮기지 않았다.",
-   "partial": {
-    "goal": "BreaksFixity w",
-    "proof": "exact Or.inr (Or.inr (Or.inr hf.f1))"
-   },
+   "status": "proved",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "note": "월차수당은 statutoryAllowance의 정의가 드는 법정수당에 없어 그 필드로 옮기지 않았다. 월차휴가일에 실제로 근로했는지에 따라 지급 여부가 달라진다는 구절로 고정성이 없음을 보인다. 대법원의 이유와 같다.",
    "same_case_doctrine": []
   }
  ]

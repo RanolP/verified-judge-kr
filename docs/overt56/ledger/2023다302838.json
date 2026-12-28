@@ -426,33 +426,31 @@
      "src": "s65",
      "quote": "15일 미만 근무한 자’를 상여금 지급대상에서 제외하도록 정하였다",
      "prop": "w.condDays = some 15"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s66",
-     "quote": "이 사건 상여금이 요구하는 근무일수 15일은 각 기준기간에 해당하는 소정근로일수에 미치지 아니하므로",
-     "prop": "∀ s, w.schedDays = some s → 15 < s",
-     "note": "소정근로일수의 수치는 판결문에 없다. 다툼은 고정성이었고 15일과 소정근로일수의 대소는 다투지 않았다."
+     "name": "f6",
+     "src": "s63",
+     "quote": "통상임금의 750%를 격월, 설·추석, 하기휴가에 분할 지급하도록",
+     "prop": "w.basePayShare = some true"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
-    "no_fixity_2024",
-    "over_sched_days"
+    "regular_bonus",
+    "no_fixity_2024"
    ],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 정기성, 근무일수 조건이 소정근로일수를 넘지 않는다는 점, 새 법리의 적용은 부분 증명했다.",
-   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nschedDays := some 40",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다(지급 제외자만 적혀 있다). 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.",
+   "model": "schedule := some .periodic\nparallel := some true\ncondDays := some 15\nbasePayShare := some true",
    "partial": {
-    "goal": "Regular w ∧ ¬ OverSchedDays w ∧ NewDoctrine w",
-    "proof": "refine ⟨hf.f1, ?_, Or.inr hf.f2⟩\nrintro ⟨c, s, hc, hs, hlt⟩\nhave h := ha.a1 s hs\nrw [hf.f3] at hc; cases hc; omega"
+    "goal": "RegularBonus w ∧ NewDoctrine w",
+    "proof": "exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f2⟩"
    },
    "same_case_doctrine": [
     "no_fixity_2024",
-    "over_sched_days"
+    "regular_bonus"
    ]
   }
  ]

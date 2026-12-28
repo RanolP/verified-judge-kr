@@ -129,7 +129,7 @@
     "agreed_holiday"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ⟨Or.inr hf.f1, ?_⟩, ?_⟩\n· intro n h; rw [hf.f3] at h; cases h\n· intro s; have h := s.1; rw [hf.f4] at h; cases h\n· intro d h; rw [hf.f2] at h; cases h; decide",
+   "proof": "refine ⟨?_, ⟨Or.inr (Or.inl hf.f1), ?_⟩, ?_⟩\n· intro n h; rw [hf.f3] at h; cases h\n· simp [Substituted, hf.f1, hf.f4]\n· intro d h; rw [hf.f2] at h; cases h; decide",
    "model": "workFirst := some 19860601\ndayKind := some .agreedHoliday",
    "note": "약한 목표다. 제63조(당시 제49조)의 적용 제외가 없다는 구절이 판결문에 없어 본문 요건만 증명했다. 이 판결 자신이 약정휴일 법리의 출처다. 상고이유 제1점(청구한 일수가 주휴일 근로인지라는 주장 해석)은 범위 밖이라 쟁점으로 두지 않았다. 차액이 남는지는 환송 후 심리할 일이다.",
    "same_case_doctrine": [

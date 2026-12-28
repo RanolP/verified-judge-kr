@@ -1241,7 +1241,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "연장근로가 아니라는 결론 전체를 내려면 휴일이 아닌 날의 1주 실근로시간이 40시간 이하라는 사실이 필요하다. 판결문은 \"주 40시간을 초과하여 토요일과 일요일에도 4시간씩\"(s10)이라고만 하여 평일 근로가 정확히 40시간인지, 넘는지를 적지 않는다. 다툼의 핵심인 휴일근로시간이 1주의 근로시간에 들어가지 않는다는 점은 부분 증명한다.",
+   "unproved_reason": "연장근로가 아니라는 결론 전체를 내려면 휴일이 아닌 날의 1주 실근로시간이 40시간 이하라는 사실이 필요하다. 판결문은 \"주 40시간을 초과하여 토요일과 일요일에도 4시간씩\"(s10)이라고만 하여 평일 근로가 정확히 40시간인지, 넘는지를 적지 않는다. 근로 기간의 마지막 날도 \"퇴직할 때까지\"라고만 하여 날짜가 없다. 다툼의 핵심인 휴일근로시간이 1주의 근로시간에 들어가지 않는다는 점은 부분 증명한다.",
    "doctrines_used": [
     "holiday_not_in_week"
    ],
@@ -1272,17 +1272,24 @@
      "prop": "w.dayMin = some 240",
      "quote": "토요일과 일요일에도 4시간씩 근무를 하였다",
      "note": "하루 4시간을 분으로 적었다. 하루의 휴일근로를 한 쟁점으로 본다."
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.shorterLimit = none",
+     "note": "18세 미만이나 유해·위험작업의 짧은 기준시간에 관한 표기가 없다."
     }
    ],
    "assessments": [],
-   "goal": "¬ DoublePremium w",
+   "goal": "NoDouble w",
    "doctrines_used": [
     "holiday_not_in_week"
    ],
    "status": "proved",
-   "proof": "exact not_double_of_within8 w hf.f1 (by decide)",
+   "proof": "exact Or.inl ⟨by simp [hf.f2], _, hf.f1, by decide⟩",
    "model": "dayMin := some 240",
-   "note": "8시간 이내의 휴일근로에 겹쳐 가산하지 않는다는 규칙은 이 판결이 출처다. 규칙은 이 법리를 DoublePremium의 정의에 담고 있어 증명은 하루 4시간이라는 사실만 쓴다. 결론을 적은 s61은 일반 판시이고 s64·s65가 8시간 이내의 휴일근로에 관한 이 사건에 적용했다.",
+   "note": "8시간 이내의 휴일근로에 겹쳐 가산하지 않는다는 규칙은 이 판결이 출처다. 규칙은 이 법리를 NoDouble의 정의에 담고 있어 증명은 하루 4시간이라는 사실만 쓴다. 결론을 적은 s61은 일반 판시이고 s64·s65가 8시간 이내의 휴일근로에 관한 이 사건에 적용했다.",
    "same_case_doctrine": [
     "holiday_not_in_week"
    ]

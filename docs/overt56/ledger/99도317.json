@@ -123,15 +123,20 @@
      "src": "s10",
      "prop": "w.requested = some false",
      "quote": "위 운전기사들이 피고인의 연차휴가 실시 금지에도 불구하고 연차휴가를 청구하면서 비록 시기지정권을 행사하지 아니하였다고 하더라도"
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "prop": "w.headcount = none"
     }
    ],
    "doctrines_used": [
     "request_date"
    ],
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
+   "unproved_kind": "no_facts",
    "model": "requested := some false",
-   "unproved_reason": "시기를 특정한 청구가 없으면 규칙(not_mustGrant_of_no_request)은 휴가를 줄 의무가 없다는 반대 결론을 낸다. 이 판결 s9는 사용자가 연차휴가 자체를 인정하지 않아 시기지정권의 행사를 사전에 방해한 경우에는 시기를 지정하지 않은 청구에도 위반이 성립한다고 했는데, 규칙에는 이 예외가 없다.",
+   "unproved_reason": "근로자들에게 청구 당시 쓰지 않은 연차휴가가 남아 있었다(leaveHeld)거나 출근율을 채웠다는 인정 구절이 없다. 또 사용자가 시기를 정하는 권리의 행사를 미리 막았다는 판단(precluded, s10)은 상고이유가 채증법칙 위배와 법리오해로 다툰 점이어서, 전제로 받으면 순환이다.",
    "note": "결론 값은 가장 가까운 must_grant로 적었다. 이 부분은 원심의 유죄 판단이 정당하다고 했고, 파기는 다른 공소사실의 공소시효 완성 때문이다. 공소시효와 대체근로자 채용은 영역 밖이라 쟁점으로 만들지 않았다.",
    "same_case_doctrine": [
     "request_date"

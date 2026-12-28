@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s156] 원문: "이 사건 상여금은 재직조건에도 불구하고 소정근로의 대가로서 정기적, 일률적으로 지급하는 통상임금에 해당한다"
 
-**미증명** (other): 순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 정기성·일률성·새 법리의 적용은 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: no_fixity_2024, regular_bonus
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s155] 원문: "정기상여금(짝수 월), 설·추석상여금, 하계상여금으로 나누어 연간 총 9회 분할 지급하도록 정하면서" -/
   f1 : w.schedule = some .periodic
@@ -37,12 +37,22 @@ structure Findings (w : World) : Prop where
   f4 : w.employedCond = some true
   /-- [s155] 원문: "지급일 이전에 퇴직한 직원에게는 지급하지 않는다" -/
   f5 : w.proRata = some false
+  /-- [s155] 원문: "월 기준급여의 850%를 상여금으로 지급하되" -/
+  f6 : w.basePayShare = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f11 : w.condDays = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f12 : w.performance = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f13 : w.extraQualification = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f14 : w.statutoryAllowance = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Regular w ∧ Uniform w ∧ NewDoctrine w := by
-  exact ⟨hf.f1, Or.inl hf.f3, Or.inr hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Ordinary w := by
+  refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f3, Or.inl (Or.inr hf.f2)⟩
+  simp [NotForWork, OverSchedDays, PurePerformance, hf.f11, hf.f12, hf.f13, hf.f14]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +61,11 @@ def model : World :=
     parallel := some true
     recipients := some .all
     employedCond := some true
-    proRata := some false }
+    proRata := some false
+    basePayShare := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

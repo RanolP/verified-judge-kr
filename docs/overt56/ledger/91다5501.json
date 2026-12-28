@@ -99,9 +99,7 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "uniform_family"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
    "unproved_reason": "순환: 가족수당이 복리후생적 급부인지 근로의 대가인지가 다툼인데, 소정근로 대가성(forWork)과 고정성(fixedInAdvance)을 말하는 구절은 그 결론 문장뿐이다. 정기성과 일률성만 증명했다.",

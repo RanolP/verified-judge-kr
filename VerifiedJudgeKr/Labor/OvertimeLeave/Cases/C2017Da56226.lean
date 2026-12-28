@@ -35,8 +35,31 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s38] 원문: "이 사건 개인연금보험료와 설ㆍ추석 선물비 및 설ㆍ추석 귀성여비는 통상임금에 해당하지 않으므로"
 
-**미증명** (no_facts): 대법원은 "원심은 판시와 같은 이유로"라고만 하고 각 금품의 지급 대상·조건을 적지 않았다(s38, s39). 근로를 제공한 기간의 날짜도 없다.
+**미증명** (no_facts): 대법원은 "원심은 판시와 같은 이유로"라고만 하고 각 금품의 지급 대상·조건을 적지 않았다(s38, s39). 종래 법리가 적용된다는 것만 증명한다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s3] 원문: "부산고법 2017. 11. 15. 선고" -/
+  f1 : w.lowerRuling = some 20171115
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f2 : w.parallel = none
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w := by
+  exact ⟨Or.inr ⟨_, hf.f1, by decide⟩, by simp [hf.f2]⟩
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    lowerRuling := some 20171115 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 
@@ -47,29 +70,22 @@ namespace I3
 
 법원의 결론: 휴일근로와 연장근로의 가산을 겹쳐 지급하지 않는다
 [s42] 원문: "휴일근로에 따른 가산임금만이 지급될 뿐이고 연장근로에 따른 가산임금이 중복하여 지급되지 않는다고 판단하였다"
+
+**미증명** (vocab_gap): 판결문은 휴일근로 가운데 "1일 8시간을 초과하지 않는 부분"(s42)에 중복가산이 없다고 했을 뿐 그날의 전체 근로시간을 말하지 않는다. dayMin은 하루 전체의 실근로시간이어서 이 구절로 480분 이하라고 옮길 수 없고, 하루 근로 가운데 8시간 이내인 부분만 가리키는 필드가 없다. 규칙의 법리(8시간 이내의 휴일근로에는 겹쳐 가산하지 않는다)는 결론과 같은 방향이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s42] 원문: "그중 1일 8시간을 초과하지 않는 부분" -/
-  f1 : ∃ m, w.dayMin = some m ∧ m ≤ 480
   /-- [s42] 원문: "근로의무일 동안 이미 법정근로시간인 40시간을 초과한 상태에서" -/
-  f2 : ∃ m, w.weekWorkdayMin = some m ∧ 2400 < m
-
-theorem holding (w : World) (hf : Findings w) : ¬ DoublePremium w := by
-  obtain ⟨m, hm, hle⟩ := hf.f1
-  exact not_double_of_within8 w hm hle
-
-#assert_no_extra_axioms holding
+  f1 : ∃ m, w.weekWorkdayMin = some m ∧ 2400 < m
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    dayMin := some 480
     weekWorkdayMin := some 2401 }
 
 theorem consistent : Findings model := by
-  exact ⟨⟨480, rfl, by decide⟩, ⟨2401, rfl, by decide⟩⟩
+  exact ⟨⟨2401, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

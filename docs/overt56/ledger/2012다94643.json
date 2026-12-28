@@ -33,7 +33,7 @@
   {
    "id": "s4",
    "text": "【원심판결】  대전고법 2012. 9. 21. 선고 2011나6388 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s5",
@@ -339,18 +339,31 @@
      "quote": "회사는 김장철에 김장보너스를 지급하며",
      "prop": "w.schedule = some .periodic",
      "note": "매년 김장철이라는 정한 시기에 지급한다는 단체협약 조항. 같은 문장에 2007년부터 2010년까지 해마다 지급액이 정해졌다는 인정이 있다."
+    },
+    {
+     "name": "f2",
+     "src": "s4",
+     "quote": "대전고법 2012. 9. 21. 선고",
+     "prop": "w.lowerRuling = some 20120921",
+     "note": "이미 제공한 근로에 대한 임금을 구하는 사건(사건명 임금)의 원심판결 선고일."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.parallel = none"
     }
    ],
-   "model": "schedule := some .periodic",
+   "model": "schedule := some .periodic\nlowerRuling := some 20120921",
    "doctrines_used": [
-    "regular_any_interval"
+    "regular_any_interval",
+    "old_until_2024"
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "법원이 고정성을 부정한 사실은 \"지급금액은 노사협의하여 지급한다\"는 조항과 지급 직전 협의로 금액이 정해졌다는 것(s23)인데, 지급액을 사후 협의로 정한다는 사실을 담는 필드가 없고 BreaksFixity에도 그 경우가 없다. 고정성은 이 사건에서 다툰 점이므로 \"사전에 확정되어 있다고 볼 수 없다\"(s24)를 fixedInAdvance의 부정으로 받으면 순환이다. 연장근로 등을 제공한 기간의 날짜도 판결문에 없다.",
+   "unproved_reason": "법원이 고정성을 부정한 사실은 \"지급금액은 노사협의하여 지급한다\"는 조항과 지급 직전 협의로 금액이 정해졌다는 것(s23)인데, 지급액을 사후 협의로 정한다는 사실을 담는 필드가 없고 BreaksFixity에도 그 경우가 없다. 고정성은 이 사건에서 다툰 점이므로 \"사전에 확정되어 있다고 볼 수 없다\"(s24)를 fixedInAdvance의 부정으로 받으면 순환이다. 종래 법리가 적용된다는 것과 정기성만 증명한다.",
    "partial": {
-    "goal": "Regular w",
-    "proof": "exact hf.f1"
+    "goal": "OldDoctrine w ∧ Regular w",
+    "proof": "exact ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, hf.f1⟩"
    },
    "same_case_doctrine": []
   },

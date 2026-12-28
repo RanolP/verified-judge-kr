@@ -369,7 +369,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "대법원은 \"통상임금에 해당한다고 볼 여지가 있다\"고만 하고, 단체협약 제27조의 구체적 의미와 지급실태를 심리했어야 한다며 파기환송했다(s37-s39). 재직자 지급 조항과 퇴직자 월별 계산 조항의 의미를 정하지 않았으므로 employedCond·proRata는 옮기지 않았다.",
+   "unproved_reason": "대법원은 \"통상임금에 해당한다고 볼 여지가 있다\"고만 하고, 단체협약 제27조의 구체적 의미와 지급실태를 심리했어야 한다며 파기환송했다(s37-s39). 재직자 지급 조항과 퇴직자 월별 계산 조항의 의미를 정하지 않았으므로 employedCond·proRata는 옮기지 않았다. 기본급의 일정 비율로 정한 상여금이지만 실제 근무성적에 따라 달라지는지가 심리할 점으로 남아 있어 basePayShare도 옮기지 않았다.",
    "partial": {
     "goal": "Regular w ∧ Uniform w",
     "proof": "exact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩"

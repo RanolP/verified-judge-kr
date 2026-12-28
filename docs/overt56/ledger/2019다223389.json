@@ -277,12 +277,8 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 원고별 담당 업무와 감독 정도를 심리하지 않은 채 단정하기 어렵다며 심리미진으로 파기환송했을 뿐, 원고들이 관리·감독 업무 종사자인지 결론을 내지 않았다.",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "intro n h\nrw [hf.f1] at h\ncases h\ndecide"
-   },
    "model": "headcount := some 12",
-   "note": "부분 증명은 상시 5명 이상 사업장이라는 적용 범위 요건뿐이다.",
+   "note": "상시 근로자 수 외에 옮길 수 있는 사실이 없다. 근로한 때가 판결문에 없어 Covered도 증명되지 않는다.",
    "same_case_doctrine": [
     "supervisor"
    ]

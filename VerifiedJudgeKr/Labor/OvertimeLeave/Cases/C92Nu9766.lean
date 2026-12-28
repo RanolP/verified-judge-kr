@@ -33,9 +33,9 @@ structure Findings (w : World) : Prop where
   f2 : w.workFirst = some 19891007
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ d m s, w.workFirst = some d ∧ WeekMinutes w d m ∧ StdWeek w d s ∧ m ≤ s := by
+theorem partial_holding (w : World) (hf : Findings w) : ∃ m, w.workFirst = some 19891007 ∧ WeekMinutes w 19891007 m ∧ StdWeek w 19891007 2760 ∧ m ≤ 2760 := by
   obtain ⟨m, hm, hle⟩ := hf.f1
-  exact ⟨_, m, _, hf.f2, .before m hm (Or.inl (by decide)), .h46 (by decide) (by decide), Nat.le_trans hle (by decide)⟩
+  exact ⟨m, hf.f2, .before m hm (Or.inl (by decide)), .h46 (by decide) (by decide), Nat.le_trans hle (by decide)⟩
 
 #assert_no_extra_axioms partial_holding
 

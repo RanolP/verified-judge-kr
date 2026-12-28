@@ -1987,6 +1987,7 @@
     "src": "s98",
     "quote": "정기적·일률적으로 지급되는 고정적인 임금인 통상임금에 해당한다"
    },
+   "note": "결론 구절(s98)은 전제로 쓰지 않고 지급 규정·실태를 인정한 구절(s97, s122, s126)만 쓴다. 소정근로 대가성은 뒤의 판결이 밝힌 정기상여금 법리(regular_bonus)로 선다. whole 전제는 이 사건 상여금에 그런 조건이 붙었다는 표기가 판결문에 없다는 뜻이다. s72, s84-s88 등의 근무일수·근무실적 조건은 임금 유형에 관한 일반 법리이고 이 사건 상여금의 조건이 아니다.",
    "findings": [
     {
      "name": "f1",
@@ -2000,27 +2001,65 @@
      "src": "s97",
      "quote": "이 사건 상여금을 근속기간이 2개월을 초과한 근로자에게는 전액을",
      "prop": "w.recipients = some .byJob",
-     "note": "근속기간 기준은 byJob의 정의에 든다. 그보다 짧으면 구간별로 정한 비율로 지급했다."
+     "note": "근속기간 기준은 byJob의 정의에 든다. 그보다 짧으면 구간별로 미리 정한 비율로 지급했다."
     },
     {
      "name": "f3",
      "src": "s97",
      "quote": "상여금 지급 대상기간 중에 퇴직한 근로자에 대해서는 근무일수에 따라 일할계산하여 지급한",
      "prop": "w.proRata = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s126",
+     "quote": "짝수달에 지급되는 상여금은 위와 같은 통상임금의 산정 기초 임금에 20,000원과 연장근로 35시간분을 합산한 금액의 연 600%로 산정된다",
+     "prop": "w.basePayShare = some true",
+     "note": "이 문장은 생산직에 관한 것이고 원고는 관리직이다. s122가 \"관리직 직원과 생산직 직원 모두에 대하여 동일한 지급률과 지급 기준을 적용하여 이 사건 상여금을 지급하였다\"고 인정한다. 기준 금액에 든 20,000원과 연장근로 35시간분은 정해진 값이어서 실제 근로의 양에 따라 달라지지 않는다."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.condDays = none"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.performance = none"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.extraQualification = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.statutoryAllowance = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.variesWithActual = none"
     }
    ],
-   "model": "schedule := some .periodic\nrecipients := some .byJob\nproRata := some true",
+   "goal": "Ordinary w",
+   "proof": "refine ⟨⟨Or.inl ⟨hf.f4, hf.f1⟩, ?_⟩, hf.f1, Or.inr (Or.inl hf.f2), Or.inr ⟨Or.inr ⟨hf.f4, hf.f3, by simp [hf.f5]⟩, ?_⟩⟩\n· simp [NotForWork, OverSchedDays, PurePerformance, hf.f5, hf.f6, hf.f7, hf.f8]\n· simp [BreaksFixity, PurePerformance, hf.f3, hf.f5, hf.f6, hf.f9]",
+   "model": "schedule := some .periodic\nrecipients := some .byJob\nproRata := some true\nbasePayShare := some true",
    "doctrines_used": [
-    "regular_any_interval"
+    "regular_any_interval",
+    "regular_bonus",
+    "prorata_fixed",
+    "fixity_2013",
+    "varies_actual",
+    "over_sched_days",
+    "pure_performance",
+    "extra_qualification",
+    "statutory_allowance"
    ],
-   "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 상여금이 고정적인 임금으로서 통상임금인지가 다툼이었으므로 \"소정근로를 제공하기만 하면 그 지급이 확정된 것\"(s98)을 fixedInAdvance로 받지 않는다. 소정근로 대가성을 이 상여금에 관해 따로 말한 구절도 없다. 정기성과 일률성은 지급 실태에서 증명한다. 정기성은 이 판결도 출처인 법리(지급 간격이 1개월을 넘어도 된다)를 쓴다.",
-   "partial": {
-    "goal": "Regular w ∧ Uniform w",
-    "proof": "exact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩"
-   },
+   "status": "proved",
    "same_case_doctrine": [
+    "fixity_2013",
+    "prorata_fixed",
     "regular_any_interval"
    ]
   }

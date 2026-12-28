@@ -38,8 +38,8 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Holiday w ∧ (∀ d, w.workFirst = some d → ∀ m, WeekMinutes w d m → w.weekWorkdayMin = some m) := by
-  refine ⟨⟨Or.inr hf.f1, ?_⟩, ?_⟩
-  · intro s; have h := s.1; rw [hf.f4] at h; cases h
+  refine ⟨⟨Or.inr (Or.inl hf.f1), ?_⟩, ?_⟩
+  · simp [Substituted, hf.f1, hf.f4]
   · intro d hd m h
     rw [hf.f2] at hd
     cases hd

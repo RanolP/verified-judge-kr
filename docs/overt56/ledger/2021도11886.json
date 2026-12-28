@@ -258,12 +258,19 @@
      "src": "s23",
      "prop": "w.requested = some true",
      "quote": "‘2019. 7. 8. 오후 휴가를 사용하겠다.’고 하였으나"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "prop": "w.timeChanged = some true",
+     "quote": "피고인이 시기변경권을 행사하여 휴가를 부여하지 않은 것",
+     "note": "다툼은 시기변경권 행사가 적법한지(막대한 지장)이고 행사했는지가 아니다. 대법원도 행사한 것으로 보았다(s30)."
     }
    ],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "model": "requested := some true",
+   "model": "requested := some true\ntimeChanged := some true",
    "unproved_reason": "순환: 그 시기에 휴가를 주는 것이 사업 운영에 막대한 지장이 있는지(hindrance)가 바로 다툰 점이다. 그 판단을 전제로 받으면 결론을 되풀이하게 된다. 판결은 노선버스처럼 정시성이 중요한 사업에서 단체협약의 청구 기한을 불가피한 사유 없이 넘긴 청구는 막대한 지장이 있는 경우라고 했으나(s20), 규칙에는 이를 사실에서 끌어내는 정의도, 청구 기한과 사유를 담는 필드도 없다.",
    "note": "상시근로자 300명(s9)은 공소사실 소개에만 나와 인정사실로 옮기지 않았다.",
    "same_case_doctrine": []

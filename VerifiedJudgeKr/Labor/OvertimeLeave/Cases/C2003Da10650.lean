@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "가족수당은 부양가족이 있는 근로자에게만 지급되었던 것" -/
   f1 : w.recipients = some .byFamily
 
-theorem holding (w : World) (hf : Findings w) : ¬ Ordinary w := by
-  exact not_ordinary_of_family w hf.f1
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inr (Or.inr (Or.inl hf.f1))
 
 #assert_no_extra_axioms holding
 

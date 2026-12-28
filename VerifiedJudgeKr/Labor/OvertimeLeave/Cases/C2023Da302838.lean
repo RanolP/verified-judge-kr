@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s68] 원문: "근무일수 조건에도 불구하고 소정근로의 대가로서 정기적, 일률적으로 지급하기로 정한 통상임금에 해당한다"
 
-**미증명** (other): 순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 정기성, 근무일수 조건이 소정근로일수를 넘지 않는다는 점, 새 법리의 적용은 부분 증명했다.
+**미증명** (no_facts): 소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다(지급 제외자만 적혀 있다). 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s63] 원문: "통상임금의 750%를 격월, 설·추석, 하기휴가에 분할 지급하도록 정하였다" -/
   f1 : w.schedule = some .periodic
@@ -33,18 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.parallel = some true
   /-- [s65] 원문: "15일 미만 근무한 자’를 상여금 지급대상에서 제외하도록 정하였다" -/
   f3 : w.condDays = some 15
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s66] 원문: "이 사건 상여금이 요구하는 근무일수 15일은 각 기준기간에 해당하는 소정근로일수에 미치지 아니하므로" -/
-  a1 : ∀ s, w.schedDays = some s → 15 < s
+  /-- [s63] 원문: "통상임금의 750%를 격월, 설·추석, 하기휴가에 분할 지급하도록" -/
+  f6 : w.basePayShare = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Regular w ∧ ¬ OverSchedDays w ∧ NewDoctrine w := by
-  refine ⟨hf.f1, ?_, Or.inr hf.f2⟩
-  rintro ⟨c, s, hc, hs, hlt⟩
-  have h := ha.a1 s hs
-  rw [hf.f3] at hc; cases hc; omega
+theorem partial_holding (w : World) (hf : Findings w) : RegularBonus w ∧ NewDoctrine w := by
+  exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,10 +48,10 @@ def model : World :=
     schedule := some .periodic
     parallel := some true
     condDays := some 15
-    schedDays := some 40 }
+    basePayShare := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -117,11 +117,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 이 사건 업무가 감시적 근로(watchWork)에 해당한다는 것은 대법원이 이 쟁점에서 직접 판단한 핵심 평가이고, 이를 뒷받침하는 업무 사실(순찰·대기 시간 등)을 담는 원자 필드가 없다. 그 평가를 전제로 받으면 결론을 그대로 받는 것이 된다. 인가를 받았으므로 감시적 근로이기만 하면 적용이 제외된다는 부분은 증명했다. 실제 근무형태가 인가신청서와 달라도 인가의 효력이 유지되는지에 관한 법리도 규칙에 없다.",
-   "partial": {
-    "goal": "w.watchWork → Exempt63 w",
-    "proof": "exact fun h => Or.inr (Or.inr (Or.inl ⟨h, hf.f1⟩))"
-   },
+   "unproved_reason": "순환: 업무가 감시적 근로(watchWork)에 해당한다는 것은 이 쟁점의 핵심 평가다. 경비계장인 원고가 경비원과 달리 감시적 근로자가 아닌지가 원심과 상고심의 다툼이었다(s8, s10). 이를 뒷받침하는 업무 사실(순찰·대기 시간 등)을 담는 원자 필드가 없어 그 평가를 받으면 결론을 그대로 받는 것이 된다. 인가·승인을 받은 사실만 옮겼다.",
    "model": "approval := some true\nworkFirst := some 19880401\nworkLast := some 19901001",
    "note": "s9가 원심의 사실인정을 정당하다고 수긍했다.",
    "same_case_doctrine": []

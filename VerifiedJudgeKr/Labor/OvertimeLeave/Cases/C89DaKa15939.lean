@@ -25,7 +25,7 @@ namespace I1
 **미증명** (vocab_gap): 시간외·야간·휴일근무의 수당조로 직급별 정액을 주는 수당을 담을 필드가 없다. statutoryAllowance는 '통상임금을 기초로 산정되는 법정수당'인데 이 수당은 통상임금이 아니라 직급별 정액으로 정해졌다. 제법정수당의 성질을 띤다는 것은 다툰 점에 대한 법원의 평가여서 인정사실로 받지 않았다. 근무일수에 미달해도 일할 지급하므로 고정성을 깨는 조건으로도 부정 결론이 나오지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "근무수당은 월 20일 이상의 근무실적이 있는 자에 대하여 시간외, 야간, 휴일근무의 수당조로 직급별 금액을 정하여 고정급으로 지급하는 금액으로서" -/
   f1 : w.condDays = some 20
@@ -33,16 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.proRata = some true
   /-- [s9] 원문: "매월 고정액 또는 감액조정액으로 지급키로 한 것으로서" -/
   f3 : w.schedule = some .periodic
+  /-- [s3] 원문: "1989.5.17. 선고" -/
+  f4 : w.lowerRuling = some 19890517
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     condDays := some 20
     proRata := some true
-    schedule := some .periodic }
+    schedule := some .periodic
+    lowerRuling := some 19890517 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -56,30 +59,27 @@ namespace I2
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s18] 원문: "이것 역시 위에서 본 통상임금의 개념에 비추어 통상임금에 포함시킬 수 없음이 명백하다고 하겠다."
 
-**미증명** (no_facts): 근무성적과 관계없이 최소한 지급하는 금액이 있는지(guaranteed)를 말하는 구절이 없어 순수한 성과급이라고 할 수 없다. 최소 보장액이 없다면 통상임금이 아니라는 부분은 증명했다.
+**미증명** (no_facts): 근무성적과 관계없이 최소한 지급하는 금액이 있는지(guaranteed)를 말하는 구절이 없어 순수한 성과급이라고 할 수 없다. 근무성적은 실제 근로의 양이 아니라 평가를 뜻하는 말로 읽혀 variesWithActual로도 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "상여수당은 피고 회사의 연간 사업실적과 직원의 근무성적에 따라 연 2회 지급하도록 되어 있으므로" -/
   f1 : w.performance = some true
   /-- [s18] 원문: "연 2회 지급하도록 되어 있으므로" -/
   f2 : w.schedule = some .periodic
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.guaranteed = some false → ¬ Ordinary w := by
-  exact fun h => not_ordinary_of_notForWork w (Or.inr (Or.inl ⟨hf.f1, h⟩))
-
-#assert_no_extra_axioms partial_holding
+  /-- [s3] 원문: "1989.5.17. 선고" -/
+  f3 : w.lowerRuling = some 19890517
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     performance := some true
-    schedule := some .periodic }
+    schedule := some .periodic
+    lowerRuling := some 19890517 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

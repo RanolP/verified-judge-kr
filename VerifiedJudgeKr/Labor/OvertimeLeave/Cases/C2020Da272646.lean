@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s25] 원문: "1년간 무사고를 달성하고 지급일 현재 재직 중이며 연 80% 이상 근무한 경우 특별수당, 교통사고 발생 시 근로자의 과실이 20% 이하이고 월 12일 이상 근무한 경우 무사고수당을 각 지급하도록 정한 사실" -/
   f1 : w.extraQualification = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Ordinary w := by
-  exact not_ordinary_of_notForWork w (Or.inr (Or.inr (Or.inl hf.f1)))
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inl (Or.inr (Or.inr (Or.inl hf.f1)))
 
 #assert_no_extra_axioms holding
 
@@ -56,12 +56,14 @@ namespace I2
 **미증명** (court_undetermined): 대법원은 조건이 붙었다는 사정만으로 통상임금성이 부정되지 않는다고 했을 뿐이고, 소정근로 대가성·정기성·일률성은 환송 후 심리하게 했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "월 소정근로일수를 13일로 정하면서" -/
   f1 : w.schedDays = some 13
   /-- [s25] 원문: "월 5일, 8일 또는 11일 이상 근무한 경우 근무수당, 근속수당, 자율수당, 성실수당" -/
   f2 : w.condDays = some 5 ∨ w.condDays = some 8 ∨ w.condDays = some 11
+  /-- [s4] 원문: "2020. 9. 17. 선고" -/
+  f3 : w.parallel = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ OverSchedDays w := by
@@ -75,10 +77,11 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ OverSchedDays w := by
 def model : World :=
   { World.base with
     schedDays := some 13
-    condDays := some 5 }
+    condDays := some 5
+    parallel := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

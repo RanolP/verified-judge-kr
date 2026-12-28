@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 연장근로 가산임금을 지급할 의무가 없다
 [s9] 원문: "그 범위 안에 있어서는 1일에 8시간을 넘어서 근로를 하였을지라도 이것을 근로기준법 제46조가 규정하고 있는 연장시간근로에 해당한다고 할 수 없다"
 
-**미증명** (rule_conflict): 옛 법리다. 이 판결은 1주 60시간의 합의가 있으면 1일 8시간을 넘어도 가산임금을 줄 연장근로가 아니라고 했으나, 규칙(OverDay)은 합의와 관계없이 1일 8시간을 넘으면 연장근로 가산임금의 요건을 갖춘 것으로 본다. 1주 60시간 합의를 담는 필드도 없다.
+**미증명** (rule_conflict): 옛 법리다. 이 판결은 1주 60시간의 합의가 있으면 1일 8시간을 넘어도 가산임금을 줄 연장근로가 아니라고 했으나, 규칙(OverDay)은 합의와 관계없이 1일 8시간을 넘으면 연장근로 가산임금의 요건을 갖춘 것으로 본다. 규칙은 1일 8시간을 넘거나 1주 40시간을 넘는 연장근로에 모두 가산임금을 지급한다고 한 2020도15393을 따른다. 1주 60시간 합의를 담는 필드도 없다.
 -/
 
 end I1
@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ w.atNight = some true := by
-  exact ⟨by simp [Covered, hf.f2], hf.f1⟩
+  exact ⟨by intro n h; simp [hf.f2] at h, hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 

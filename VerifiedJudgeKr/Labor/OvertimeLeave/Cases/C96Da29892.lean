@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 1주 연장근로 한도를 넘지 않았다
 [s17] 원문: "피고 회사의 원고들에 대한 판시 토요일 연장근로에 관한 업무지시는 모두 정당한 것으로 인정된다 할 것이므로"
 
-**미증명** (no_facts): 연장근로시간이 1주 12시간을 넘지 않았다는 인정은 여러 해의 성수기를 통틀어 한 것이고, 그 근로를 한 주의 날짜가 없다(날짜가 있는 것은 연장근로를 거부한 기간뿐이다). 1991. 10. 1.부터 2004. 6. 30.까지의 어느 주로 보더라도 한도 안이라는 부분만 증명했다.
+**미증명** (no_facts): 연장근로시간이 1주 12시간을 넘지 않았다는 인정은 여러 해의 성수기를 통틀어 한 것이고, 그 근로를 한 주의 날짜가 없다(날짜가 있는 것은 연장근로를 거부한 기간뿐이다). 거부한 기간을 그 근로를 한 기간으로 짐작하지 않았다. 1991. 10. 1.부터 2004. 6. 30.까지의 어느 주라면 한도 안이라는 부분만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.adopted40 = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ d, 19911001 ≤ d → d < 20040701 → ∃ m s c, WeekMinutes w d m ∧ StdWeek w d s ∧ WeekCap w d c ∧ m ≤ s + c := by
-  intro d h1 h2
+theorem partial_holding (w : World) (hf : Findings w) : ∀ d, 19911001 ≤ d → d < 20040701 → w.workFirst = some d → w.workLast = some d → WithinWeekLimit w := by
+  intro d h1 h2 hd he
   obtain ⟨m, hm, hle⟩ := hf.f1
-  exact ⟨m, _, _, .before m hm (Or.inl (Nat.lt_trans h2 (by decide))), .h44 h1 (Or.inl h2) hf.f2, .before40 (Or.inl h2) hf.f2, Nat.le_trans hle (by decide)⟩
+  have hs : StdWeek w d 2640 := .h44 h1 (Or.inl ⟨h2, by intro a ha; simp [hf.f2] at ha⟩)
+  have hw : WeekMinutes w d m := .before m hm (Or.inl (Nat.lt_trans h2 (by decide)))
+  exact ⟨d, d, m, 2640, ⟨hd, he, Nat.le_refl d, hs, hs⟩, hw, hw, Or.inl hle⟩
 
 #assert_no_extra_axioms partial_holding
 

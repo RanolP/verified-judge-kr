@@ -35,7 +35,7 @@ namespace I2
 법원의 결론: 휴일근로와 연장근로의 가산을 겹쳐 지급해야 한다
 [s10] 원문: "나머지 8시간에 대하여는 휴일근로임과 동시에 연장근로에 따른 수당을 지급할 의무가 있다"
 
-**미증명** (other): 순환: 겹쳐 가산하려면 그날이 휴일이어야 하는데 그 점이 이 사건의 다툼이고(2022다203798-1) 결론 문장 말고는 휴일임을 말하는 사실이 없다. 근로한 때도 적혀 있지 않다. 휴일근로 가산 요건이 갖추어지면 8시간을 넘는 부분에 겹쳐 가산한다는 것만 부분 증명한다.
+**미증명** (other): 순환: 겹쳐 가산하려면 그날이 휴일이어야 하는데 그 점이 이 사건의 다툼이고(2022다203798-1) 결론 문장 말고는 휴일임을 말하는 사실이 없다. 근로한 때도 적혀 있지 않다. 1일 8시간을 넘는 연장근로라는 점만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -44,9 +44,8 @@ structure Findings (w : World) : Prop where
   f1 : w.dayMin = some 960
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : HolidayPremium w → DoublePremium w := by
-  intro h
-  exact ⟨h, 960, hf.f1, by decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : OverDay w := by
+  exact ⟨960, hf.f1, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

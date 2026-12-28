@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2021다227100-1 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생기지 않았다
+법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s23] 원문: "1년 기간제 근로계약을 체결한 근로자에게는 최대 11일의 연차휴가가 부여된다고 보아야 한다"
 
 이 판결이 스스로 세운 법리로 증명함: accrual_next_day, first_two_years
@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.earlierAccrual = none
 
 theorem holding (w : World) (hf : Findings w) : MaxFirstLeave w 11 := by
-  refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨⟨by simp [hf.f6], _, _, hf.f3, hf.f4, by decide⟩, rfl⟩⟩
+  refine ⟨by simp [Covered, hf.f5], hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨Or.inr ⟨by simp [hf.f6], _, hf.f3, hf.f4⟩, rfl⟩⟩
 
 #assert_no_extra_axioms holding
 

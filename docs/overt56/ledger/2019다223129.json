@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "text": "【원심판결】 서울중앙지법 2019. 2. 21. 선고 2017나54229 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
@@ -252,20 +252,13 @@
     },
     {
      "name": "f3",
-     "src": "s32",
-     "prop": "w.workFirst = some 20121231",
-     "quote": "2012. 12. 31. 마련된 ‘2012년도 환경미화원 임금지급 기준’",
-     "note": "법원이 고정성을 부정한 기간은 이 기준이 마련된 뒤다. 그 첫날을 기간의 첫날로 적었다."
+     "src": "s3",
+     "prop": "w.lowerRuling = some 20190221",
+     "quote": "서울중앙지법 2019. 2. 21. 선고",
+     "note": "이미 제공한 근로를 바탕으로 임금·퇴직금을 구하는 사건이다. 그 근로는 원심판결 선고일보다 앞선다."
     },
     {
      "name": "f4",
-     "src": "s24",
-     "prop": "w.workLast = some 20140828",
-     "quote": "2014. 8. 28.까지 사이에 퇴직하였다",
-     "note": "환경미화원들 가운데 가장 늦은 퇴직일을 기간의 마지막 날로 적었다."
-    },
-    {
-     "name": "f5",
      "src": "whole",
      "prop": "w.parallel = none"
     }
@@ -273,12 +266,12 @@
    "assessments": [],
    "doctrines_used": [
     "fixity_2013",
-    "no_fixity_2024"
+    "old_until_2024"
    ],
    "status": "proved",
-   "goal": "¬ Ordinary w",
-   "proof": "exact not_ordinary_of_old w ⟨⟨_, _, hf.f3, hf.f4, by decide, by decide⟩, by simp [hf.f5]⟩\n  (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
-   "model": "condDays := some 1\nproRata := some false\nworkFirst := some 20121231\nworkLast := some 20140828",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, by simp [hf.f4]⟩,\n  Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩)))",
+   "model": "condDays := some 1\nproRata := some false\nlowerRuling := some 20190221",
    "note": "2012년도 기준이 마련되기 전의 근로에 그 기준을 소급하는 문제는 대법원이 환송심에서 심리하라고 했으므로(s32) 이 쟁점에 넣지 않았다. 결론은 s29, s30에서 통상임금이라고 본 원심을 파기한 것이다.",
    "same_case_doctrine": []
   },
@@ -301,36 +294,26 @@
     },
     {
      "name": "f2",
-     "src": "s23",
-     "prop": "w.workFirst = some 20140101",
-     "quote": "2014. 1. 1.부터 적용하기로 하였다",
-     "note": "이 쟁점의 기간은 원심이 소급 적용을 인정한 2014. 1. 1.부터다."
+     "src": "s3",
+     "prop": "w.lowerRuling = some 20190221",
+     "quote": "서울중앙지법 2019. 2. 21. 선고",
+     "note": "이미 제공한 근로를 바탕으로 임금·퇴직금을 구하는 사건이다. 그 근로는 원심판결 선고일보다 앞선다."
     },
     {
      "name": "f3",
-     "src": "s24",
-     "prop": "w.workLast = some 20140828",
-     "quote": "2014. 8. 28.까지 사이에 퇴직하였다",
-     "note": "가장 늦은 퇴직일을 기간의 마지막 날로 적었다."
-    },
-    {
-     "name": "f4",
      "src": "whole",
      "prop": "w.parallel = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "no_fixity_2024"
+    "fixity_2013",
+    "old_until_2024"
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "조건을 못 채우면 지급하지 않는다(proRata = some false)고 하려면 출근율 50% 미만에게도 절반을 주기로 한 2014년도 기준이 이미 퇴직한 근로자에게 적용되지 않아야 한다. 단체협약의 소급 효력에 관한 법리가 규칙에 없고, 이를 말하는 구절(s27)은 다툼에 대한 결론이다. 종래 법리가 적용되는 기간이라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "OldDoctrine w",
-    "proof": "exact ⟨⟨_, _, hf.f2, hf.f3, by decide, by decide⟩, by simp [hf.f4]⟩"
-   },
-   "model": "condDays := some 1\nworkFirst := some 20140101\nworkLast := some 20140828",
+   "unproved_reason": "조건을 못 채우면 지급하지 않는다(proRata = some false)고 하려면 출근율 50% 미만에게도 절반을 주기로 한 2014년도 기준이 이미 퇴직한 근로자에게 적용되지 않아야 한다. 단체협약의 소급 효력에 관한 법리가 규칙에 없고, 이를 말하는 구절(s27)은 다툼에 대한 결론이다.",
+   "model": "condDays := some 1\nlowerRuling := some 20190221",
    "same_case_doctrine": []
   }
  ]

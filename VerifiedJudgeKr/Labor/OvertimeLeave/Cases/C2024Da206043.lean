@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : EndedByYearEnd w := by
-  exact ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩
+  exact Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -58,7 +58,7 @@ namespace I2
 /-!
 ## 쟁점 2024다206043-2 — 검증용(사후 검증)
 
-법원의 결론: 연차휴가권(또는 수당 청구권)이 생기지 않았다
+법원의 결론: 1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았다
 [s30] 원문: "원고 2의 미사용 연차휴가 일수를 25일로 본 원심의 판단에 상고이유 주장과 같이 연차휴가를 사용할 권리의 발생 시기에 관한 법리를 오해하거나 필요한 심리를 다하지 아니한 잘못이 없다"
 
 **미증명** (other): 순환: 남는 요건은 휴가권 발생 시기를 앞당겨 정한 것이 없다는 점(earlierAccrual)인데, 이것이 바로 다툰 점이고 근거 구절은 원고 2가 설명자료의 경우에 해당하지 않는다는 법원의 답(s29)뿐이다. 판결문에 발생 시기에 관한 정함이 나오므로 "표기 없음"으로도 둘 수 없다.
@@ -75,7 +75,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : EndedByYearEnd w := by
-  exact ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩
+  exact Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

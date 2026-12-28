@@ -22,27 +22,32 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s25] 원문: "이 사건 김장보너스는 고정적인 임금이라고 할 수 없어 통상임금에 해당한다고 볼 수 없다"
 
-**미증명** (vocab_gap): 법원이 고정성을 부정한 사실은 "지급금액은 노사협의하여 지급한다"는 조항과 지급 직전 협의로 금액이 정해졌다는 것(s23)인데, 지급액을 사후 협의로 정한다는 사실을 담는 필드가 없고 BreaksFixity에도 그 경우가 없다. 고정성은 이 사건에서 다툰 점이므로 "사전에 확정되어 있다고 볼 수 없다"(s24)를 fixedInAdvance의 부정으로 받으면 순환이다. 연장근로 등을 제공한 기간의 날짜도 판결문에 없다.
+**미증명** (vocab_gap): 법원이 고정성을 부정한 사실은 "지급금액은 노사협의하여 지급한다"는 조항과 지급 직전 협의로 금액이 정해졌다는 것(s23)인데, 지급액을 사후 협의로 정한다는 사실을 담는 필드가 없고 BreaksFixity에도 그 경우가 없다. 고정성은 이 사건에서 다툰 점이므로 "사전에 확정되어 있다고 볼 수 없다"(s24)를 fixedInAdvance의 부정으로 받으면 순환이다. 종래 법리가 적용된다는 것과 정기성만 증명한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "회사는 김장철에 김장보너스를 지급하며" -/
   f1 : w.schedule = some .periodic
+  /-- [s4] 원문: "대전고법 2012. 9. 21. 선고" -/
+  f2 : w.lowerRuling = some 20120921
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.parallel = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Regular w := by
-  exact hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : OldDoctrine w ∧ Regular w := by
+  exact ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    schedule := some .periodic }
+    schedule := some .periodic
+    lowerRuling := some 20120921 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

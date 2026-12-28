@@ -123,12 +123,12 @@
   {
    "id": "s3",
    "text": "【원심판결】",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s4",
    "text": "서울고법  1994. 2. 4. 선고 92나4569 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s5",
@@ -619,36 +619,36 @@
     },
     {
      "name": "f3",
-     "src": "s18",
-     "prop": "w.workFirst = some 19910101",
-     "quote": "원고들의 1991년도 통상임금을 산정함에 있어서",
-     "note": "연도만 있어 첫날을 1월 1일로 적었다."
+     "src": "s17",
+     "prop": "w.basePayShare = some true",
+     "quote": "상여금 지급일 현재 기본급의 100%를 지급하는 것이나",
+     "note": "기본급의 100%를 연 4회 지급한다는 규정이다. 휴직자 등에 대한 일할 지급은 실제 근로의 양에 따른 변동으로 보지 않는 규칙의 어휘(variesWithActual 주석)를 따랐다."
     },
     {
      "name": "f4",
-     "src": "s18",
-     "prop": "w.workLast = some 19911231",
-     "quote": "원고들의 1991년도 통상임금을 산정함에 있어서",
-     "note": "연도만 있어 마지막 날을 12월 31일로 적었다."
+     "src": "s4",
+     "prop": "w.lowerRuling = some 19940204",
+     "quote": "1994. 2. 4. 선고 92나4569 판결",
+     "note": "이미 제공한 근로의 시간외·휴일근무수당 등을 구한 사건이다."
     },
     {
      "name": "f5",
      "src": "whole",
-     "prop": "w.parallel = none"
+     "prop": "w.parallel = none",
+     "note": "1996년에 선고된 판결이다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "fixity_2013",
-    "varies_actual"
+    "old_until_2024"
    ],
    "status": "unproved",
    "unproved_kind": "rule_conflict",
-   "unproved_reason": "옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(BreaksFixity)은 근무일수에 비례해 지급하면 조건이 있어도 고정성이 깨지지 않는 것으로 본다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다.",
-   "model": "schedule := some .periodic\nproRata := some true\nworkFirst := some 19910101\nworkLast := some 19911231",
+   "unproved_reason": "옛 법리다. 이 판결은 휴직자 등에게 근무일수에 따라 일할 지급한다는 규정을 고정성을 부정하는 근거로 들었으나, 규칙(Fixed)은 기준급여의 일정 비율로 정한 상여금을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다고 한 2012다89399를 따른다. 옮긴 사실에 규칙을 적용하면 소정근로 대가성, 정기성, 고정성이 모두 선다. 실제 근무성적에 따라 달라진다는 구절(variesWithActual)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다. 종래 법리가 적용되는 때라는 부분만 증명했다.",
+   "model": "schedule := some .periodic\nproRata := some true\nbasePayShare := some true\nlowerRuling := some 19940204",
    "partial": {
     "goal": "OldDoctrine w",
-    "proof": "exact ⟨⟨_, _, hf.f3, hf.f4, by decide, by decide⟩, by simp [hf.f5]⟩"
+    "proof": "exact ⟨Or.inr ⟨_, hf.f4, by decide⟩, by simp [hf.f5]⟩"
    },
    "same_case_doctrine": []
   },

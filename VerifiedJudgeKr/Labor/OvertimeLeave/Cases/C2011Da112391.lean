@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 연장근로 가산임금을 지급할 의무가 없다
 [s61] 원문: "구 근로기준법상 휴일근로시간은 1주간 기준근로시간 및 1주간 연장근로시간에 포함되지 않는다고 보아야 하므로"
 
-**미증명** (no_facts): 연장근로가 아니라는 결론 전체를 내려면 휴일이 아닌 날의 1주 실근로시간이 40시간 이하라는 사실이 필요하다. 판결문은 "주 40시간을 초과하여 토요일과 일요일에도 4시간씩"(s10)이라고만 하여 평일 근로가 정확히 40시간인지, 넘는지를 적지 않는다. 다툼의 핵심인 휴일근로시간이 1주의 근로시간에 들어가지 않는다는 점은 부분 증명한다.
+**미증명** (no_facts): 연장근로가 아니라는 결론 전체를 내려면 휴일이 아닌 날의 1주 실근로시간이 40시간 이하라는 사실이 필요하다. 판결문은 "주 40시간을 초과하여 토요일과 일요일에도 4시간씩"(s10)이라고만 하여 평일 근로가 정확히 40시간인지, 넘는지를 적지 않는다. 근로 기간의 마지막 날도 "퇴직할 때까지"라고만 하여 날짜가 없다. 다툼의 핵심인 휴일근로시간이 1주의 근로시간에 들어가지 않는다는 점은 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -78,13 +78,15 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: holiday_not_in_week
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "토요일과 일요일에도 4시간씩 근무를 하였다" -/
   f1 : w.dayMin = some 240
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f2 : w.shorterLimit = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ DoublePremium w := by
-  exact not_double_of_within8 w hf.f1 (by decide)
+theorem holding (w : World) (hf : Findings w) : NoDouble w := by
+  exact Or.inl ⟨by simp [hf.f2], _, hf.f1, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -94,7 +96,7 @@ def model : World :=
     dayMin := some 240 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

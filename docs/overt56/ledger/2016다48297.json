@@ -165,9 +165,8 @@
     "accrual_next_day"
    ],
    "model": "leaveLaw := some .act6974",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "만 61세가 되는 해가 몇 년인지 적은 구절이 없어 1년의 마지막 날(yearEnd)과 근로관계의 마지막 날(endDate)을 날짜로 옮길 수 없다. 12. 31. 근로관계가 끝났다는 구절(s18)은 이 사건에서 다툰 점에 대한 판단이기도 하고, 정년 규정에서 종료일을 끌어내는 어휘와 규칙도 없다.",
-   "note": "규칙은 outlasted = some false(날짜 없이 근로관계가 이어지지 않았다고 인정한 경우)에서 부정 결론을 끌어내지 않는다. EndedByYearEnd가 두 날짜를 요구한다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툰 점은 근로관계가 12. 31. 끝났는지 다음 해 1. 1. 끝났는지다. 12. 31. 근로관계가 당연히 종료하였다는 구절(s15, s18)은 그에 대한 법원의 결론이어서 outlasted = some false로 받지 않았다. 정년 규정(s10)과 정년퇴직 사실(s9)에서 종료일을 끌어내는 규칙은 없고, 그 해가 몇 년인지도 적혀 있지 않다.",
    "status": "unproved",
    "same_case_doctrine": [
     "accrual_next_day"

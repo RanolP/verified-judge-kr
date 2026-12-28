@@ -297,12 +297,16 @@
      "note": "근로관계는 2017. 5. 31.까지의 근로 인정(s38)으로 보아 그 뒤에도 이어졌고, 사용 기간의 말일이 지났다."
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "labor_accepted"
+   ],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "no_facts",
    "model": "unused := some true\nlapsed := some true",
-   "unproved_reason": "사용촉진 조치가 있어도 지정된 휴가일에 근로자가 출근하고 사용자가 노무 수령을 명확히 거부하지 않았으면 보상 의무가 남는다는 법리(s20)가 규칙에 없다. 노무 수령 거부 여부를 담는 필드도 없고, 출근율을 말하는 구절도 없다.",
-   "same_case_doctrine": []
+   "unproved_reason": "휴가권 발생(LeaveAccrued)에 필요한 출근율을 말하는 구절이 없다. 또 지정한 휴가일의 근로를 사용자가 받아들였다는 판단(acceptedOnLeaveDay, s33·s34)은 이 쟁점에서 다툰 바로 그 점이어서, 전제로 받으면 순환이다.",
+   "same_case_doctrine": [
+    "labor_accepted"
+   ]
   },
   {
    "id": "2019다279283-3",

@@ -35,7 +35,7 @@ namespace I2
 법원의 결론: 그 기간은 소정근로일수에서 뺀다
 [s33] 원문: "2007. 9. 21.부터 개시된 공소외 회사의 적법한 직장폐쇄 기간은 연차휴가일수 산정을 위한 연간 소정근로일수에서 제외되어야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: lockout
+**미증명** (other): 순환: 적법한 직장폐쇄 기간을 빼려면 근로자가 그 기간에 위법한 쟁의행위에 참가하지 않았어야 한다(joinedStrike = some false). 같은 기간의 쟁의행위가 정당한지는 상고이유 제5점에서 다툰 점이다(s33, s34). 불법적인 쟁의행위가 일어나지 않았다는 인정(s28 ②)은 2007. 11. 29. 이후에 관한 것뿐이어서 2007. 9. 21.부터의 기간 전체를 말하지 못한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -47,11 +47,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s33] 원문: "공소외 회사의 적법한 직장폐쇄 기간" -/
   a1 : w.lockoutLawful
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Counted w .excluded := by
-  exact .lockoutLawful hf.f1 ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -33,7 +33,7 @@
   {
    "id": "s4",
    "text": "【원심판결】  서울고법 2020. 2. 7. 선고 2014나2045667, 2045681, 2045674 판결",
-   "class": "procedure"
+   "class": "lower"
   },
   {
    "id": "s5",
@@ -465,28 +465,35 @@
      "quote": "봉급지급일수가 15일 미만인 자’를 지급대상에서 제외하도록 정하였다",
      "prop": "w.condDays = some 15",
      "note": "법원은 봉급지급일수를 근무일수로 보았다(s33)."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s33",
-     "quote": "약 3개월 중 15일의 봉급지급일수(근무일수)는 소정근로를 온전하게 제공하는 근로자라면 충족할 수 있는 근무일수에 해당한다",
-     "prop": "∀ s, w.schedDays = some s → 15 ≤ s",
-     "note": "소정근로일수의 수치는 판결문에 없다. 다툼은 고정성이었고 15일과 소정근로일수의 대소는 다투지 않았다."
+     "name": "f3",
+     "src": "s4",
+     "quote": "2020. 2. 7. 선고",
+     "prop": "w.parallel = some true",
+     "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s28), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s25) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
+    },
+    {
+     "name": "f6",
+     "src": "s30",
+     "quote": "지급기준액의 100%씩 합계 400%를 지급하되",
+     "prop": "w.basePayShare = some true",
+     "note": "지급기준액을 상여금 산정의 기준급여로 읽었다. 그 구성은 판결문에 없다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
-    "over_sched_days"
+    "regular_bonus",
+    "no_fixity_2024"
    ],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 병행사건임을 말하는 인정사실 구절이 없어 새 법리의 적용도 옮기지 않았다. 정기성과 근무일수 조건이 소정근로일수를 넘지 않는다는 점은 부분 증명했다.",
-   "model": "schedule := some .periodic\ncondDays := some 15\nschedDays := some 60",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "소정근로일수의 수치가 판결문에 없다. 근무일수 15일이 소정근로일수를 넘지 않는다는 것은 대법원의 판단으로만 있고, 그 구절을 전제로 두면 배제 사유가 없다는 규칙의 결론을 돌려 말하는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 구절이 없어 일률성도 서지 않는다(지급 제외자만 적혀 있다). 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.",
+   "model": "schedule := some .periodic\ncondDays := some 15\nparallel := some true\nbasePayShare := some true",
    "partial": {
-    "goal": "Regular w ∧ ¬ OverSchedDays w",
-    "proof": "refine ⟨hf.f1, ?_⟩\nrintro ⟨c, s, hc, hs, hlt⟩\nhave h := ha.a1 s hs\nrw [hf.f2] at hc; cases hc; omega"
+    "goal": "RegularBonus w ∧ NewDoctrine w",
+    "proof": "exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f3⟩"
    },
    "same_case_doctrine": []
   },
@@ -512,20 +519,21 @@
      "src": "s48",
      "quote": "기관별 근무실적 등을 평가하여 기관별 등급과 지급률을 정한 후",
      "prop": "w.performance = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s4",
+     "quote": "2020. 2. 7. 선고",
+     "prop": "w.parallel = some true",
+     "note": "원심이 이 날짜에 통상임금 여부를 판단했고(s28), 대법원은 2024. 12. 19. 선고 판결을 참조하면서(s25) 그 원심판결을 심판했다. 따라서 2024. 12. 19. 당시 이 사건은 통상임금 여부가 다투어져 상고심에 계속 중이었다. 원심판결 표시 문장은 lower로 분류했다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "regular_any_interval"
-   ],
+   "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 최소지급분이 있었다고 단정하기 어렵다고 하고 그 존부를 심리하게 했다. 당해 연도의 통상임금에서는 빼라고 했으나(s81), 임금이 어느 해의 것인지를 담을 어휘가 규칙에 없다.",
-   "model": "schedule := some .periodic\nperformance := some true",
-   "partial": {
-    "goal": "Regular w",
-    "proof": "exact hf.f1"
-   },
+   "model": "schedule := some .periodic\nperformance := some true\nparallel := some true",
    "note": "최소지급분의 존부를 법원이 정하지 않았으므로 guaranteed는 옮기지 않았다.",
    "same_case_doctrine": []
   },
@@ -559,8 +567,8 @@
     "pure_performance"
    ],
    "status": "proved",
-   "goal": "¬ Ordinary w",
-   "proof": "exact not_ordinary_of_notForWork w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inl (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
    "model": "performance := some true\nguaranteed := some false",
    "same_case_doctrine": []
   },

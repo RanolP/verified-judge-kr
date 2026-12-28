@@ -22,19 +22,23 @@ namespace I1
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s26] 원문: "기본상여금은 재직조건에도 불구하고 소정근로의 대가로서 정기적, 일률적으로 지급하는 통상임금에 해당한다"
 
-**미증명** (other): 순환: 소정근로의 대가인지(통상임금인지)가 이 쟁점의 다툼이고, 소정근로 대가성을 말하는 구절은 통상임금에 해당한다는 결론 문장뿐이다. 그 구절에서 forWork를 받으면 결론을 전제로 두는 것이 되어 받지 않았다. 지급 대상이 근로자 전부라는 것을 인정한 구절도 없어 일률성을 옮기지 않았다. 병행사건임을 말하는 인정사실 구절이 없어 새 법리의 적용도 옮기지 않았다. 정기성만 부분 증명했다.
+**미증명** (no_facts): 지급 대상이 근로자 전부라는 구절이 없어 일률성이 서지 않는다. s23은 재직 중인 사람에 한한다는 제한만 적었다. 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "기준임금의 연간 300%에 해당하는 기본상여금을 연간 일정 주기로 나누어 지급하되" -/
   f1 : w.schedule = some .periodic
   /-- [s23] 원문: "지급기준일 현재 재직 중에 있는 사람에 한하고" -/
   f2 : w.employedCond = some true
+  /-- [s4] 원문: "2023. 1. 13. 선고" -/
+  f3 : w.parallel = some true
+  /-- [s23] 원문: "기본급 등 기준임금의 연간 300%에 해당하는 기본상여금을 연간 일정 주기로 나누어 지급하되" -/
+  f6 : w.basePayShare = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Regular w := by
-  exact hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : RegularBonus w ∧ NewDoctrine w := by
+  exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,10 +46,12 @@ theorem partial_holding (w : World) (hf : Findings w) : Regular w := by
 def model : World :=
   { World.base with
     schedule := some .periodic
-    employedCond := some true }
+    employedCond := some true
+    parallel := some true
+    basePayShare := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -62,27 +68,24 @@ namespace I2
 **미증명** (court_undetermined): 대법원은 최소지급분이 기준임금의 200%라고 볼 수 없다고 했을 뿐이고, 최소지급분이 있는지와 그 범위는 환송 후 심리하게 했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s41] 원문: "기본성과급의 연간지급률은 200%로 전·하반기 각각 100%씩 지급함을 원칙으로 하며" -/
   f1 : w.schedule = some .periodic
   /-- [s42] 원문: "지급대상은 지급기준일(전년도 6. 15.과 12. 15.)에 재직 중인 사람에 한하며" -/
   f2 : w.employedCond = some true
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Regular w := by
-  exact hf.f1
-
-#assert_no_extra_axioms partial_holding
+  /-- [s4] 원문: "2023. 1. 13. 선고" -/
+  f3 : w.parallel = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     schedule := some .periodic
-    employedCond := some true }
+    employedCond := some true
+    parallel := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -104,8 +107,8 @@ structure Findings (w : World) : Prop where
   /-- [s39] 원문: "경영평가성과급(월 기본급의 0~300%)" -/
   f2 : w.guaranteed = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Ordinary w := by
-  exact not_ordinary_of_notForWork w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))
+theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
+  exact Or.inl (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))
 
 #assert_no_extra_axioms holding
 

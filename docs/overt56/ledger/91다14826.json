@@ -125,21 +125,20 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.outlasted = none"
-    },
-    {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.earlierAccrual = none"
     }
    ],
    "doctrines_used": [
     "accrual_next_day"
    ],
-   "status": "proved",
-   "goal": "¬ LeaveAccrued w",
-   "proof": "exact not_accrued_of_ended w ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩ (by simp [hf.f4])",
+   "status": "unproved",
    "model": "yearEnd := some 19881231\nendDate := some 19881004",
-   "note": "s11의 월할 산정은 취업연도에 관한 정함이고, 퇴직하던 해의 휴가권 발생 시기를 앞당긴 정함은 판결문에 없으므로 earlierAccrual을 표기 없음으로 두었다. f1은 \"산정하여 왔다고 하더라도\"라는 양보 구절이지만 s12가 1987년도를 한 해 단위로 본 것과 맞는다. 검토자가 볼 점이다.",
+   "note": "f1은 \"산정하여 왔다고 하더라도\"라는 양보 구절이지만 s12가 1987년도를 한 해 단위로 본 것과 맞는다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 남는 요건은 휴가권이 생기는 때를 앞당겨 정한 것이 없다는 점(earlierAccrual)이다. 판결문에 취업연도의 연차휴가를 월할로 산정했다는 표기가 있어(s11) \"표기 없음\"으로 둘 수 없고, 그 산정이 퇴직하던 해에도 미치는지가 바로 다툰 점이어서 미치지 않는다는 법원의 답을 전제로 받지 않았다.",
+   "partial": {
+    "goal": "EndedByYearEnd w",
+    "proof": "exact Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩"
+   },
    "same_case_doctrine": []
   },
   {
@@ -177,6 +176,11 @@
      "src": "s12",
      "prop": "w.unused = some true",
      "quote": "연차유급휴가를 사용하지 아니함으로써"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.outlasted = none"
     }
    ],
    "doctrines_used": [
@@ -188,7 +192,7 @@
    "unproved_reason": "주된 다툼인 평균임금 산입 여부는 이 영역의 규칙에 없다. 수당 발생 자체(LeavePay)도 적용 법의 판(leaveLaw)을 말하는 구절이 없어 끝까지 증명하지 않았다.",
    "partial": {
     "goal": "RelationAfter w ∧ w.unused = some true",
-    "proof": "exact ⟨Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩, hf.f4⟩"
+    "proof": "exact ⟨Or.inr ⟨by simp [hf.f5], _, _, hf.f2, hf.f3, by decide⟩, hf.f4⟩"
    },
    "note": "결론 값 leave는 판결이 전제한 수당의 발생을 가리킨다. 평균임금에 넣지 않는다는 결론은 결론 목록에 없다.",
    "same_case_doctrine": []

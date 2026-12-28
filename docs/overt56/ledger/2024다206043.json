@@ -231,7 +231,7 @@
    "unproved_reason": "대법원은 휴가권이 퇴직일에 발생하는 것으로 정했다고 볼 여지가 있다고만 하고, 그런 취업규칙·노동관행이 있었는지 더 심리하라며 파기환송했다(s23, s28).",
    "partial": {
     "goal": "EndedByYearEnd w",
-    "proof": "exact ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩"
+    "proof": "exact Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩"
    },
    "note": "원고 1을 대표로 옮겼다. 원고 3 등 4인은 날짜가 2020. 6. 30.인 점만 다르다.",
    "same_case_doctrine": []
@@ -275,7 +275,7 @@
    "unproved_reason": "순환: 남는 요건은 휴가권 발생 시기를 앞당겨 정한 것이 없다는 점(earlierAccrual)인데, 이것이 바로 다툰 점이고 근거 구절은 원고 2가 설명자료의 경우에 해당하지 않는다는 법원의 답(s29)뿐이다. 판결문에 발생 시기에 관한 정함이 나오므로 \"표기 없음\"으로도 둘 수 없다.",
    "partial": {
     "goal": "EndedByYearEnd w",
-    "proof": "exact ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩"
+    "proof": "exact Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩"
    },
    "same_case_doctrine": []
   },

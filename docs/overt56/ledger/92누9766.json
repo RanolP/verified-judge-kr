@@ -217,8 +217,8 @@
    "unproved_reason": "대법원은 근로시간이 실근로시간이라는 법리만 밝히고 심리미진 또는 법리오해로 파기환송했다. 그 주의 8시간 근무지시가 적법한지(원고의 근로의무)는 결론짓지 않았다. 지시대로 근로해도 그 주의 근로시간이 기준근로시간 46시간을 넘지 않는다는 부분만 증명했다.",
    "model": "weekWorkdayMin := some 2400\nworkFirst := some 19891007",
    "partial": {
-    "goal": "∃ d m s, w.workFirst = some d ∧ WeekMinutes w d m ∧ StdWeek w d s ∧ m ≤ s",
-    "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨_, m, _, hf.f2, .before m hm (Or.inl (by decide)), .h46 (by decide) (by decide), Nat.le_trans hle (by decide)⟩"
+    "goal": "∃ m, w.workFirst = some 19891007 ∧ WeekMinutes w 19891007 m ∧ StdWeek w 19891007 2760 ∧ m ≤ 2760",
+    "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨m, hf.f2, .before m hm (Or.inl (by decide)), .h46 (by decide) (by decide), Nat.le_trans hle (by decide)⟩"
    },
    "note": "같은 회사에 관한 91다14406은 같은 근무명령이 주 46시간제에 어긋나지 않는다고 결론지었다. 구제이익에 관한 판단은 영역 밖이다.",
    "same_case_doctrine": []

@@ -121,8 +121,8 @@
      "note": "원심의 인정이고 대법원이 같은 문장에서 정당하다고 수긍했다."
     }
    ],
-   "goal": "¬ Ordinary w",
-   "proof": "exact not_ordinary_of_family w hf.f1",
+   "goal": "NotOrdinary w",
+   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
    "model": "recipients := some .byFamily",
    "doctrines_used": [
     "uniform_family"

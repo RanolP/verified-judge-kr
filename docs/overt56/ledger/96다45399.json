@@ -159,11 +159,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "대법원이 청원경찰의 업무가 감시적 또는 단속적 근로라고 스스로 판단한 구절이 없다. '감시 또는 단속적 근로에 해당한다고 하여' 인가를 받았다는 구절은 피고 공사가 인가를 받은 사유일 뿐이다. 인가를 받았으므로 감시·단속적 근로이기만 하면 적용이 제외된다는 부분은 증명했다.",
-   "partial": {
-    "goal": "w.watchWork → Exempt63 w",
-    "proof": "exact fun h => Or.inr (Or.inr (Or.inl ⟨h, hf.f1⟩))"
-   },
+   "unproved_reason": "대법원이 청원경찰의 업무가 감시적 또는 단속적 근로라고 스스로 판단한 구절이 없다. '감시 또는 단속적 근로에 해당한다고 하여' 인가를 받았다는 구절은 피고 공사가 인가를 받은 사유일 뿐이다.",
    "model": "approval := some true",
    "note": "원고들의 입사일·퇴직일이 서로 달라 근로 기간은 적지 않았다. 퇴직금 부분과 야간근로수당이 모두 지급되었다는 판단(s14)은 쟁점으로 만들지 않았다.",
    "same_case_doctrine": []

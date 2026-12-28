@@ -147,7 +147,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "약 1년 3개월 근무한 경비원 소외 6에게 11일 말고 제60조 제1항의 15일도 생겼는지. 1년을 마친 다음 날 15일이 추가로 생겼다(최대 26일).",
-   "court_conclusion": "leave",
+   "court_conclusion": "max_leave",
    "conclusion": {
     "src": "s20",
     "quote": "경비원 소외 6은 1년간의 근로를 마친 다음 날인 2019. 9. 18. 근로기준법 제60조 제1항에 따라 15일의 연차휴가를 사용할 권리가 추가로 발생하였음에도"
@@ -247,8 +247,8 @@
     "accrual_next_day"
    ],
    "model": "yearEnd := some 20191231\nendDate := some 20191231",
-   "goal": "¬ LeavePay w",
-   "proof": "intro h\nexact not_accrued_of_ended w ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩ (by simp [hf.f4]) h.1",
+   "goal": "¬ LeaveAccrued w",
+   "proof": "exact not_accrued_of_ended w (Or.inr ⟨by simp [hf.f3], _, _, hf.f1, hf.f2, by decide⟩) (by simp [hf.f4])",
    "note": "대법원은 소외 6 부분 말고 그 밖의 원심의 판단에 잘못이 없다고 했다(s21). 근로기간 1년 3개월은 다른 근로자(소외 6)의 것이므로 이 쟁점의 outlasted 표기가 아니다.",
    "status": "proved",
    "same_case_doctrine": []
@@ -258,7 +258,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "1년 기간제 경비원 소외 1에게 줄 연차휴가가 최대 며칠인지. 11일뿐이라는 원심이 옳다.",
-   "court_conclusion": "no_leave",
+   "court_conclusion": "max_leave",
    "conclusion": {
     "src": "s17",
     "quote": "1년 기간제 근로자인 경비원 소외 1은 근로기준법 제60조 제2항에 따른 11일의 연차휴가가 발생하였고"
@@ -295,7 +295,7 @@
    ],
    "model": "leaveLaw := some .act6974\nyearNo := some 1",
    "unproved_kind": "no_facts",
-   "unproved_reason": "소외 1의 근로 첫날과 마지막 날을 적은 구절이 없다. MaxFirstLeave w 11에는 1년의 마지막 날(yearEnd)과 근로관계의 마지막 날(endDate)이 필요하다.",
+   "unproved_reason": "소외 1의 근로 첫날과 마지막 날을 적은 구절이 없다. 날짜 없이 근로관계가 1년이 지난 뒤 이어지지 않았다고 인정한 구절도 없다. 1년 기간제라는 말은 계약의 기간이고 근로관계가 그때 끝났다는 인정이 아니어서 outlasted = some false로 옮기지 않았다.",
    "note": "대법원이 그 밖의 원심의 판단에 잘못이 없다고 한 부분이다(s21).",
    "status": "unproved",
    "same_case_doctrine": [
