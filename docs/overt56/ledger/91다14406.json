@@ -188,18 +188,34 @@
      "prop": "w.workLast = some 19891007",
      "quote": "토요일인 같은 해 10.7.에 6시간만 근무하고 퇴근하기로 결의하고",
      "note": "한 주이므로 첫날과 같은 날로 적었다."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "같은 해 10.3. 이 개천절로서 유급휴일(취업규칙 제18조)이었음",
+     "prop": "w.weekHolidayMin = some 0",
+     "note": "그 주에는 일요일 밖의 유급휴일이 하루(10. 3.) 있었고 그날 근로하게 한 것이 아니다. f1의 5일은 이 사실로 계산했다."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.shorterLimit = none",
+     "note": "기준근로시간이 더 짧은 근로자(18세 미만, 유해·위험작업 등)라는 표기가 없다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "holiday_not_in_week"
+    "actual_hours"
    ],
    "status": "proved",
-   "model": "weekWorkdayMin := some 2400\nworkFirst := some 19891007\nworkLast := some 19891007",
-   "note": "다툰 점은 유급휴일의 시간이 근로시간에 드는지인데, 규칙은 1주의 근로시간을 실근로시간으로 센다(필드 weekWorkdayMin의 정의). 쟁의행위와 징계에 관한 판단은 영역 밖이다.",
+   "model": "weekWorkdayMin := some 2400\nworkFirst := some 19891007\nworkLast := some 19891007\nweekHolidayMin := some 0",
+   "note": "다툰 점은 일하지 않은 유급휴일의 시간이 1주의 근로시간에 드는지다. 규칙은 실근로시간만 세며, 이 해석은 이 판결 자신이 말한 것이다. 40시간은 근무명령대로 일했을 때의 시간이다. 원고 등은 10. 7.에 6시간만 근무하고 퇴근했다(s15). 쟁의행위와 징계에 관한 판단은 영역 밖이다.",
    "goal": "WithinStdWeek w",
-   "proof": "exact ⟨_, _, _, 2760, ⟨hf.f2, hf.f3, by decide, .h46 (by decide) (by decide), .h46 (by decide) (by decide)⟩, .before _ hf.f1 (Or.inl (by decide)), .before _ hf.f1 (Or.inl (by decide)), by decide⟩",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [hf.f5], _, _, _, 2760, ⟨hf.f2, hf.f3, by decide, .h46 (by decide) (by decide), .h46 (by decide) (by decide)⟩, .noHoliday _ hf.f1 hf.f4, .noHoliday _ hf.f1 hf.f4, by decide⟩",
+   "same_case_doctrine": [
+    "actual_hours"
+   ]
   }
  ]
 }

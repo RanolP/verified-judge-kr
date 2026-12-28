@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.substituteBasis = none
 
 theorem holding (w : World) (hf : Findings w) : HolidayPremium w := by
-  refine ⟨?_, ⟨Or.inr (Or.inl hf.f1), ?_⟩, ?_⟩
+  refine ⟨?_, ⟨Or.inr (Or.inr (Or.inl hf.f1)), ?_⟩, ?_⟩
   · intro n h; rw [hf.f3] at h; cases h
   · simp [Substituted, hf.f1, hf.f4]
   · intro d h; rw [hf.f2] at h; cases h; decide

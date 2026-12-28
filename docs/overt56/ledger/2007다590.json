@@ -109,13 +109,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s11",
-     "prop": "w.substituteBasis = some true",
-     "quote": "단체협약에 휴일대체에 관한 근거규정을 두고 있고",
-     "note": "규정이 있다는 사실이다. 다툼은 근로자의 동의가 있었는지(s13)였고, 필드는 규정이나 동의 가운데 하나를 말하므로 다툰 동의를 받지 않았다."
-    },
-    {
      "name": "f2",
      "src": "s7",
      "prop": "w.dayKind = some .agreedHoliday",
@@ -131,18 +124,18 @@
     }
    ],
    "assessments": [],
-   "goal": "NotHolidayWork w",
    "doctrines_used": [
     "substitution",
     "agreed_holiday"
    ],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inr ⟨Or.inl ⟨Or.inr hf.f2, hf.f1⟩, hf.f3⟩)",
-   "model": "substituteBasis := some true\nsubstituteNotice := some true\ndayKind := some .agreedHoliday",
+   "status": "unproved",
+   "model": "substituteNotice := some true\ndayKind := some .agreedHoliday",
    "note": "이 판결 자신이 휴일대체 법리(근로자가 스스로 정한 경우를 포함)의 출처다. 원심을 파기하면서 적법한 휴일대체라고 판단했으므로 undetermined가 아니다.",
    "same_case_doctrine": [
     "substitution"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "다툼은 스케줄표로 휴일근로와 대신 쉴 날을 정한 것이 휴일대체에 대한 근로자의 동의인지다(s7, s11, s13). 단체협약의 근거규정 자체가 근로자의 동의를 얻어 휴일근로를 명한다고 정해 규정이 있다는 것만으로는 다툼이 풀리지 않고, 동의를 전제로 받으면 순환이다. 동의를 조건으로 한 규정과 스케줄표로 밝힌 의사를 나타낼 필드가 없다."
   }
  ]
 }

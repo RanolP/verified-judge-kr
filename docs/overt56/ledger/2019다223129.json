@@ -239,10 +239,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s26",
-     "prop": "∃ c, w.condDays = some c",
-     "quote": "일정 근무일수를 충족하여야 하는 조건이 부가되었고",
-     "note": "조건은 출근율 50%로 정해져 있고(s21) 일수는 판결문에 없어 일수가 있다는 것만 적었다. 조건의 존재는 원심도 인정했고(s15) 다툼은 그 조건이 고정성을 깨는지였다."
+     "src": "s21",
+     "prop": "∃ c, w.condDays = some c ∧ 1 < c",
+     "quote": "출근율이 50% 미만인 경우 이 사건 각 수당과 명절휴가비를 지급하지 않는 것으로 정해졌으며",
+     "note": "조건은 출근율로 정해져 있고 일수의 수치는 판결문에 없어 일수가 있다는 것만 적었다. 법원도 일정 근무일수를 충족해야 하는 조건이라고 했다(s26). 조건의 존재는 원심도 인정했고(s15) 다툼은 그 조건이 고정성을 깨는지였다. 출근율 50%는 이틀 이상이다."
     },
     {
      "name": "f2",
@@ -271,9 +271,10 @@
    "status": "proved",
    "goal": "NotOrdinary w",
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f3, by decide⟩, by simp [hf.f4]⟩,\n  Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)⟩)))",
-   "model": "condDays := some 1\nproRata := some false\nlowerRuling := some 20190221",
-   "note": "2012년도 기준이 마련되기 전의 근로에 그 기준을 소급하는 문제는 대법원이 환송심에서 심리하라고 했으므로(s32) 이 쟁점에 넣지 않았다. 결론은 s29, s30에서 통상임금이라고 본 원심을 파기한 것이다.",
-   "same_case_doctrine": []
+   "model": "condDays := some 2\nproRata := some false\nlowerRuling := some 20190221",
+   "note": "2012년도 기준이 마련된 2012. 12. 31.(s32)부터의 근로에 한정한다. 2012년도 기준이 마련되기 전의 근로에 그 기준을 소급하는 문제는 대법원이 환송심에서 심리하라고 했으므로(s32) 이 쟁점에 넣지 않았다. 결론은 s29, s30에서 통상임금이라고 본 원심을 파기한 것이다.",
+   "same_case_doctrine": [],
+   "consistent_proof": null
   },
   {
    "id": "2019다223129-3",

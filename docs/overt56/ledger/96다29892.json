@@ -194,6 +194,13 @@
      "name": "f2",
      "src": "whole",
      "prop": "w.adopted40 = none"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.shorterLimit = none",
+     "note": "기준근로시간이 더 짧은 근로자(18세 미만, 유해·위험작업 등)라는 표기가 없다."
     }
    ],
    "assessments": [],
@@ -207,7 +214,7 @@
    "model": "weekWorkdayMin := some 3360",
    "partial": {
     "goal": "∀ d, 19911001 ≤ d → d < 20040701 → w.workFirst = some d → w.workLast = some d → WithinWeekLimit w",
-    "proof": "intro d h1 h2 hd he\nobtain ⟨m, hm, hle⟩ := hf.f1\nhave hs : StdWeek w d 2640 := .h44 h1 (Or.inl ⟨h2, by intro a ha; simp [hf.f2] at ha⟩)\nhave hw : WeekMinutes w d m := .before m hm (Or.inl (Nat.lt_trans h2 (by decide)))\nexact ⟨d, d, m, 2640, ⟨hd, he, Nat.le_refl d, hs, hs⟩, hw, hw, Or.inl hle⟩"
+    "proof": "intro d h1 h2 hd he\nobtain ⟨m, hm, hle⟩ := hf.f1\nhave hs : StdWeek w d 2640 := .h44 h1 (Or.inl ⟨h2, by intro a ha; simp [hf.f2] at ha⟩)\nhave hw : WeekMinutes w d m := .before m hm (Or.inl (Nat.lt_trans h2 (by decide)))\nexact ⟨by simp [hf.f3], d, d, m, 2640, ⟨hd, he, Nat.le_refl d, hs, hs⟩, hw, hw, Or.inl hle⟩"
    },
    "note": "주된 다툼은 1일 연장근로시간에 제한이 있는지다. 규칙의 한도(WithinWeekLimit)는 1주 단위뿐이어서 1일 제한이 없다는 판시(s15)와 맞다. 제2점(징계해고의 재량)은 영역 밖이다.",
    "same_case_doctrine": []

@@ -358,13 +358,18 @@
    "doctrines_used": [
     "regular_any_interval",
     "regular_bonus",
-    "no_fixity_2024"
+    "no_fixity_2024",
+    "over_sched_days",
+    "pure_performance",
+    "extra_qualification",
+    "statutory_allowance"
    ],
    "status": "proved",
    "model": "schedule := some .periodic\nparallel := some true\nrecipients := some .all\nemployedCond := some true\nbasePayShare := some true",
    "goal": "Ordinary w",
    "proof": "refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f3, Or.inl (Or.inr hf.f2)⟩\nsimp [NotForWork, OverSchedDays, PurePerformance, hf.f11, hf.f12, hf.f13, hf.f14]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "이름은 수당이지만 본봉의 일정 비율로 정한 금액을 해마다 두 번 나누어 주는 임금이다. 법원도 그 점을 이유로 들었다(s18)."
   },
   {
    "id": "2018다296472-2",

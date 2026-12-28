@@ -397,53 +397,23 @@
      "prop": "w.basePayShare = some true",
      "quote": "상여금의 연간 지급률은 800%로 하되, 2월, 4월, 6월, 8월, 10월, 12월 말에 100%씩 합계 600%의 기간상여를, 설날과 추석에 각각 50%의 명절상여를",
      "note": "급여세칙이 연 800%라는 비율로 미리 정한 상여금을 나누어 지급한다. 비율의 기준이 되는 급여의 이름은 판결문에 없다."
-    },
-    {
-     "name": "f4",
-     "src": "s29",
-     "prop": "w.proRata = some true",
-     "quote": "명절상여를 포함해서 이 사건 상여금을 지급일 이전 퇴직자에게도 근무일수에 비례하여 일할 지급한다는 것을 명시하고 있다",
-     "note": "급여세칙의 내용(사실)이다. 퇴직자에게 주지 않는 묵시적 합의·관행이 있었다는 원심 인정은 대법원이 받아들이지 않았다(s30~s33)."
-    },
-    {
-     "name": "f5",
-     "src": "whole",
-     "prop": "w.performance = none"
-    },
-    {
-     "name": "f6",
-     "src": "whole",
-     "prop": "w.variesWithActual = none"
-    },
-    {
-     "name": "f7",
-     "src": "whole",
-     "prop": "w.condDays = none"
-    },
-    {
-     "name": "f8",
-     "src": "whole",
-     "prop": "w.extraQualification = none"
-    },
-    {
-     "name": "f9",
-     "src": "whole",
-     "prop": "w.statutoryAllowance = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "regular_any_interval",
-    "fixity_2013",
-    "prorata_fixed",
     "regular_bonus"
    ],
-   "status": "proved",
-   "goal": "Ordinary w",
-   "proof": "refine ⟨⟨Or.inl ⟨hf.f3, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f2, Or.inr ⟨Or.inr ⟨hf.f3, hf.f4, by simp [hf.f7]⟩, ?_⟩⟩\n· simp [NotForWork, OverSchedDays, PurePerformance, hf.f5, hf.f7, hf.f8, hf.f9]\n· simp [BreaksFixity, PurePerformance, hf.f4, hf.f5, hf.f6]",
-   "model": "schedule := some .periodic\nrecipients := some .all\nbasePayShare := some true\nproRata := some true",
+   "status": "unproved",
+   "model": "schedule := some .periodic\nrecipients := some .all\nbasePayShare := some true",
    "note": "대법원은 \"통상임금에 해당한다\"고 적지는 않았지만, 통상임금에 해당하지 않는다는 원심 판단을 법리 오해로 파기했고(s35, s36) 다른 요건을 문제 삼지 않아 ordinary로 옮겼다. 기간상여·연간상여는 원심이 통상임금이라고 했고 대법원의 판단은 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툼은 급여세칙의 일할 지급 규정에도 불구하고 명절상여를 퇴직자에게 주지 않는 묵시적 합의나 관행이 있었는지다(s20, s21). 퇴직해도 근무일수에 비례해 지급하는 임금이라는 값(proRata)을 받으면 그 답(s30~s33)을 전제로 두는 것이 된다. 관행이 규정을 바꾸는지는 규칙이 다루지 않는다.",
+   "partial": {
+    "goal": "RegularBonus w ∧ Uniform w",
+    "proof": "exact ⟨⟨hf.f3, hf.f1⟩, Or.inl hf.f2⟩"
+   }
   }
  ]
 }

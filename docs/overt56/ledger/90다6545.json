@@ -144,10 +144,10 @@
     },
     {
      "name": "f3",
-     "src": "s7",
-     "prop": "w.dayMin = some 540",
-     "quote": "근무일 1일에 대해 1시간씩 시간외 근로를 하였다고 인정함이 상당하다",
-     "note": "휴일의 소정 근로 8시간(s11)에 1시간을 더한 9시간(540분)이다. 이 법원은 1987. 7.까지의 기간에 대해 이 인정이 정당하다고 했다(s9). s11은 휴일에도 시간외 근로시간이 있었음을 전제한다."
+     "src": "s11",
+     "prop": "∃ m, w.dayMin = some m ∧ 480 < m",
+     "quote": "휴일의 소정 근로 8시간에 대한 시간급 통상임금의 150%에다가 휴일 겸 시간외 근로시간에 대한 시간급 통상임금의 50%를 다시 할증가산하는 방식으로 계산하였는 바",
+     "note": "휴일에 8시간을 근로하고 그 밖에 시간외 근로시간이 있었다. 시간외 근로는 하루 평균 1시간으로 인정되었다(s7, s9)."
     },
     {
      "name": "f6",
@@ -173,7 +173,7 @@
     "overlap_over8"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, 540, hf.f3, by decide⟩\n· intro n h; rw [hf.f4] at h; cases h\n· rcases hf.f1 with h | h <;> simp [h]\n· rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]\n· intro d h; rw [hf.f2] at h; cases h; decide",
+   "proof": "refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩\n· intro n h; rw [hf.f4] at h; cases h\n· rcases hf.f1 with h | h <;> simp [h]\n· rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]\n· intro d h; rw [hf.f2] at h; cases h; decide",
    "model": "workFirst := some 19850401\nworkLast := some 19870731\ndayMin := some 540\ndayKind := some .legalHoliday",
    "note": "약한 목표다. 제63조(당시 제49조)의 적용 제외가 없다는 구절이 없어 본문 요건만 증명했다. 이 판결 자신이 겹침 가산 법리의 출처다. 원심의 계산방식이 이미 각각 가산한 것이어서 이 점의 상고이유는 받아들이지 않았다.",
    "same_case_doctrine": [

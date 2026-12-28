@@ -470,7 +470,8 @@
    "goal": "NotOrdinary w",
    "proof": "exact Or.inl (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
    "model": "performance := some true\nguaranteed := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "하한 0%는 정부 지침의 수치이고(s39) 피고가 그 제도를 도입했다는 인정(s40)으로 이었다. 증명된 쟁점 가운데 근거가 약한 편이다. 전년도 실적에 대한 임금이지만 새 법리에서도 성과급은 소정근로의 대가가 아니다."
   },
   {
    "id": "2023다216777-4",

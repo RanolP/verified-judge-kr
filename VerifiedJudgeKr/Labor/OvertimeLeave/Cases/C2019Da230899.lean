@@ -60,27 +60,9 @@ namespace I4
 
 법원의 결론: 월의 통상임금 산정 기준시간 수를 정했다
 [s21] 원문: "그 총근로시간 수에 포함되는 토요일의 유급으로 처리되는 시간은 취업규칙에서 정한 4시간이라고 보아야 한다"
+
+**미증명** (other): 순환: 다툼은 토요일의 유급 처리 시간이 4시간인지 8시간인지 하나다(원심 243시간 s22, 대법원 4시간 s21). 1주 52시간을 받으면 그 답이 전제에 들어가고 남는 것은 산수뿐이다. 근로계약에 명시가 없으면 취업규칙이 정한 유급 시간을 따른다는 단계(s16, s18, s21)가 규칙에 없다. 2020다247190-4와 같게 처리했다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "(1주 40시간 + 토요일 4시간 + 일요일 8시간)" -/
-  f1 : w.weeklyPaidHours = some 52
-
-theorem holding (w : World) (hf : Findings w) : MonthlyHours w 226 := by
-  exact ⟨52, hf.f1, by decide, by decide⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    weeklyPaidHours := some 52 }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I4
 

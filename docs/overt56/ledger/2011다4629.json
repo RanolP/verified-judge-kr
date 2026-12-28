@@ -170,7 +170,7 @@
    ],
    "model": "absence := some .childcareLeave",
    "unproved_kind": "no_facts",
-   "unproved_reason": "육아휴직을 신청한 날이나 휴직한 때를 적은 구절이 없다. Counted의 childcareOld에는 2018. 5. 29. 전의 날짜(childcareFrom)가 필요하다. 선고일에서 미루어 짐작한 날짜는 전제로 쓰지 않았다.",
+   "unproved_reason": "육아휴직을 신청한 날이나 휴직한 때를 적은 구절이 없다. Counted의 childcareOld에는 2018. 5. 29. 전의 신청일이나 휴직 시작일이 필요하다. 선고일에서 미루어 짐작한 날짜는 전제로 쓰지 않았다.",
    "status": "unproved",
    "same_case_doctrine": [
     "childcare_old"

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: week_limit_by_week
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "4시간 이상의 연장근로에 대한 휴게시간을 고려하지 않을 경우, 49시간 30분(= 4. 15. 12시간 + 4. 16. 11시간 30분 + 4. 17. 14시간 30분 + 4. 20. 11시간 30분)" -/
   f1 : ∃ m, w.weekWorkdayMin = some m ∧ m ≤ 2970
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.workFirst = some 20140414
   /-- [s33] 원문: "2014. 4. 14.(월요일)부터 2014. 4. 20.(일요일)까지" -/
   f3 : w.workLast = some 20140420
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.shorterLimit = none
 
 theorem holding (w : World) (hf : Findings w) : WithinWeekLimit w := by
   obtain ⟨m, hm, hle⟩ := hf.f1
-  exact ⟨_, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩
+  exact ⟨by simp [hf.f4], _, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,7 +50,7 @@ def model : World :=
     workLast := some 20140420 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

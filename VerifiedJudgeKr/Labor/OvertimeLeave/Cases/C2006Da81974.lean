@@ -62,23 +62,28 @@ namespace I2
 [s18] 원문: "주휴수당은 모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "소정 근무일수의 개근 여부에 따라 그 지급 여부가 결정되는 주휴수당" -/
-  f1 : w.statutoryAllowance = some true
+  f1 : w.variesWithActual = some true
+  /-- [s3] 원문: "서울고법 2006. 11. 10. 선고" -/
+  f2 : w.lowerRuling = some 20061110
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.parallel = none
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inl (Or.inr (Or.inr (Or.inr hf.f1)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    statutoryAllowance := some true }
+    variesWithActual := some true
+    lowerRuling := some 20061110 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

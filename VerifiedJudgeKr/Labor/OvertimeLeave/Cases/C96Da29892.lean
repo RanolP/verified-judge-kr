@@ -25,12 +25,14 @@ namespace I1
 **미증명** (no_facts): 연장근로시간이 1주 12시간을 넘지 않았다는 인정은 여러 해의 성수기를 통틀어 한 것이고, 그 근로를 한 주의 날짜가 없다(날짜가 있는 것은 연장근로를 거부한 기간뿐이다). 거부한 기간을 그 근로를 한 기간으로 짐작하지 않았다. 1991. 10. 1.부터 2004. 6. 30.까지의 어느 주라면 한도 안이라는 부분만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "1주일에 실근로시간이 44시간을 초과하는 경우는 거의 없었고, 위 성수기에도 1주일에 연장근로시간은 12시간을 넘지 않았던 사실" -/
   f1 : ∃ m, w.weekWorkdayMin = some m ∧ m ≤ 3360
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.adopted40 = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.shorterLimit = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ∀ d, 19911001 ≤ d → d < 20040701 → w.workFirst = some d → w.workLast = some d → WithinWeekLimit w := by
@@ -38,7 +40,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ∀ d, 19911001 ≤ d �
   obtain ⟨m, hm, hle⟩ := hf.f1
   have hs : StdWeek w d 2640 := .h44 h1 (Or.inl ⟨h2, by intro a ha; simp [hf.f2] at ha⟩)
   have hw : WeekMinutes w d m := .before m hm (Or.inl (Nat.lt_trans h2 (by decide)))
-  exact ⟨d, d, m, 2640, ⟨hd, he, Nat.le_refl d, hs, hs⟩, hw, hw, Or.inl hle⟩
+  exact ⟨by simp [hf.f3], d, d, m, 2640, ⟨hd, he, Nat.le_refl d, hs, hs⟩, hw, hw, Or.inl hle⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -48,7 +50,7 @@ def model : World :=
     weekWorkdayMin := some 3360 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

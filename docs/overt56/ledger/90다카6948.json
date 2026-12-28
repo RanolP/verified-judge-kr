@@ -109,8 +109,8 @@
    "old_note": "월 출근공수에 따라 차등 지급하는 연료수당이 통상임금인지 다투어졌고, 통상임금이 아니라고 했다.",
    "court_conclusion": "not_ordinary",
    "conclusion": {
-    "src": "s11",
-    "quote": "위 수당들을 통상임금의 산정범위 내에 포함시킬 수 없다고 판단한 것이다"
+    "src": "s12",
+    "quote": "원심의 위와 같은 판단은"
    },
    "findings": [
     {
@@ -144,7 +144,9 @@
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
    "model": "variesWithActual := some true\nlowerRuling := some 19900124",
    "note": "결론 문장은 원심 판단이고 s12에서 정당하다고 했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "varies_actual"
+   ]
   },
   {
    "id": "90다카6948-2",
@@ -153,8 +155,8 @@
    "old_note": "월 출근공수에 따라 차등 지급하고 14공수 이하에는 주지 않는 출근장려수당이 통상임금인지 다투어졌고, 통상임금이 아니라고 했다.",
    "court_conclusion": "not_ordinary",
    "conclusion": {
-    "src": "s11",
-    "quote": "위 수당들을 통상임금의 산정범위 내에 포함시킬 수 없다고 판단한 것이다"
+    "src": "s12",
+    "quote": "원심의 위와 같은 판단은"
    },
    "findings": [
     {
@@ -187,7 +189,9 @@
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
    "model": "variesWithActual := some true\nlowerRuling := some 19900124",
    "note": "결론 문장은 원심 판단이고 s12에서 정당하다고 했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "varies_actual"
+   ]
   },
   {
    "id": "90다카6948-3",

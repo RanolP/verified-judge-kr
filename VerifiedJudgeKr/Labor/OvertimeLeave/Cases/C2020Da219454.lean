@@ -104,7 +104,7 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s48] 원문: "기관별 근무실적 등을 평가하여 기관별 등급과 지급률을 정한 후" -/
   f1 : w.performance = some true
-  /-- [s51] 원문: "해당 기관이 최하 등급을 받더라도, 최소한도의 일정 비율이나 금액을 지급한다는 취지의 규정이 없고" -/
+  /-- [s50] 원문: "2012년도에 대한 실적평가급을 지급하는 2013년에는 최소 66%, 최대 134%로 정해졌다" -/
   f2 : w.guaranteed = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by

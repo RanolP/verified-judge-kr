@@ -34,10 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.headcount = none
   /-- [s17] 원문: "원고 회사가 근로기준법 제48조 제3항 단서에 의한 시계(時季) 변경권을 행사하였다고 볼 만한 자료가 전혀 없으므로" -/
-  f4 : w.timeChanged = some false
+  f4 : w.timeChanged ≠ some true
 
 theorem holding (w : World) (hf : Findings w) : MustGrant w := by
-  exact ⟨by simp [Covered, hf.f3], hf.f2, Or.inl hf.f1, by simp [hf.f4]⟩
+  exact ⟨by simp [Covered, hf.f3], hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩
 
 #assert_no_extra_axioms holding
 

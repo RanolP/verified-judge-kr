@@ -266,6 +266,13 @@
      "src": "s33",
      "prop": "w.workLast = some 20140420",
      "quote": "2014. 4. 14.(월요일)부터 2014. 4. 20.(일요일)까지"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.shorterLimit = none",
+     "note": "기준근로시간이 더 짧은 근로자(18세 미만, 유해·위험작업 등)라는 표기가 없다."
     }
    ],
    "assessments": [],
@@ -277,7 +284,7 @@
    "model": "weekWorkdayMin := some 2970\nworkFirst := some 20140414\nworkLast := some 20140420",
    "note": "대법원은 원심을 파기했지만 이 주의 한도 초과 여부는 스스로 판단했다(s32, s33). 증명은 파기된 3주 가운데 2014. 4. 셋째 주에 관한 것이다. 2014. 2. 17. 주는 시간 수가 없고, 2016. 8. 29. 주는 휴게시간이 부여되었다면이라는 가정이 붙어 있다(s35, s36). 휴일근로는 1주간 연장근로시간에 들지 않는다는 판단(s39)은 같은 쟁점의 전제여서 따로 쟁점으로 두지 않았다. 상시 500명은 공소사실(s10)에만 있어 쓰지 않았다.",
    "goal": "WithinWeekLimit w",
-   "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨_, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
+   "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨by simp [hf.f4], _, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
    "same_case_doctrine": [
     "week_limit_by_week"
    ]

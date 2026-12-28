@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.dayKind = some .legalHoliday ∨ w.dayKind = some .agreedHoliday
   /-- [s7] 원문: "법정제수당을 청구하고 있는 기간인 1985.4.부터 1988.1.까지" -/
   f2 : w.workFirst = some 19850401
-  /-- [s7] 원문: "근무일 1일에 대해 1시간씩 시간외 근로를 하였다고 인정함이 상당하다" -/
-  f3 : w.dayMin = some 540
+  /-- [s11] 원문: "휴일의 소정 근로 8시간에 대한 시간급 통상임금의 150%에다가 휴일 겸 시간외 근로시간에 대한 시간급 통상임금의 50%를 다시 할증가산하는 방식으로 계산하였는 바" -/
+  f3 : ∃ m, w.dayMin = some m ∧ 480 < m
   /-- [s9] 원문: "원심의 위와 같은 사실인정은 1987.7.까지의 기간에 있어서는 정당하나" -/
   f6 : w.workLast = some 19870731
   /-- [판결문 전체] 해당 표기가 없다. -/
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f5 : w.substituteBasis = none
 
 theorem holding (w : World) (hf : Findings w) : DoublePremium w := by
-  refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, 540, hf.f3, by decide⟩
+  refine ⟨⟨?_, ⟨?_, ?_⟩, ?_⟩, hf.f3⟩
   · intro n h; rw [hf.f4] at h; cases h
   · rcases hf.f1 with h | h <;> simp [h]
   · rcases hf.f1 with h | h <;> simp [Substituted, h, hf.f5]

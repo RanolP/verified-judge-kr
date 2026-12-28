@@ -180,7 +180,7 @@
    ],
    "partial": {
     "goal": "Holiday w ∧ (∀ d, w.workFirst = some d → ∀ m, WeekMinutes w d m → w.weekWorkdayMin = some m)",
-    "proof": "refine ⟨⟨Or.inr (Or.inl hf.f1), ?_⟩, ?_⟩\n· simp [Substituted, hf.f1, hf.f4]\n· intro d hd m h\n  rw [hf.f2] at hd\n  cases hd\n  cases h with\n  | before _ hm _ => exact hm\n  | noHoliday _ hm _ => exact hm\n  | after a b _ _ hc =>\n    exfalso\n    rcases hc with hc | ⟨s, hs, hle⟩\n    · exact absurd hc (by decide)\n    · have h7 : 20180701 ≤ s := by\n        unfold startWeek7 at hs\n        repeat' split at hs\n        all_goals first\n          | (cases hs; decide)\n          | cases hs\n      exact absurd (Nat.le_trans h7 hle) (by decide)"
+    "proof": "refine ⟨⟨Or.inr (Or.inr (Or.inl hf.f1)), ?_⟩, ?_⟩\n· simp [Substituted, hf.f1, hf.f4]\n· intro d hd m h\n  rw [hf.f2] at hd\n  cases hd\n  cases h with\n  | before _ hm _ => exact hm\n  | noHoliday _ hm _ => exact hm\n  | after a b _ _ hc =>\n    exfalso\n    rcases hc with hc | ⟨s, hs, hle⟩\n    · exact absurd hc (by decide)\n    · have h7 : 20180701 ≤ s := by\n        unfold startWeek7 at hs\n        repeat' split at hs\n        all_goals first\n          | (cases hs; decide)\n          | cases hs\n      exact absurd (Nat.le_trans h7 hle) (by decide)"
    },
    "model": "workFirst := some 20060601\nworkLast := some 20080630\ndayKind := some .agreedHoliday",
    "note": "원심판결을 파기하면서 중복 지급할 수 없다는 결론을 냈으므로 undetermined가 아니라 no_double로 적었다. \"특별한 사정이 없는 한\"이라는 유보가 있다.",

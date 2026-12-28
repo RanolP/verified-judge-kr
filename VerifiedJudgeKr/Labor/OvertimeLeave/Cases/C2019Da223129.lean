@@ -38,8 +38,8 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "일정 근무일수를 충족하여야 하는 조건이 부가되었고" -/
-  f1 : ∃ c, w.condDays = some c
+  /-- [s21] 원문: "출근율이 50% 미만인 경우 이 사건 각 수당과 명절휴가비를 지급하지 않는 것으로 정해졌으며" -/
+  f1 : ∃ c, w.condDays = some c ∧ 1 < c
   /-- [s21] 원문: "출근율이 50% 미만인 경우 이 사건 각 수당과 명절휴가비를 지급하지 않는 것으로 정해졌으며" -/
   f2 : w.proRata = some false
   /-- [s3] 원문: "서울중앙지법 2019. 2. 21. 선고" -/
@@ -56,7 +56,7 @@ theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    condDays := some 1
+    condDays := some 2
     proRata := some false
     lowerRuling := some 20190221 }
 

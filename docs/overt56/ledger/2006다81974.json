@@ -191,21 +191,35 @@
     "src": "s18",
     "quote": "주휴수당은 모두 통상임금에 포함되지 아니한다고 판단한 것은 정당하고"
    },
-   "note": "대법원은 개근 여부에 따라 지급 여부가 결정된다는 이유(고정성)를 들었고, 규칙은 통상임금을 기초로 산정되는 법정수당이라는 뒤의 법리(2020다247190)로 같은 결론을 낸다. 이유가 다르다.",
+   "note": "대법원이 든 이유(개근 여부에 따라 지급 여부가 결정됨)와 같이 고정성이 없음을 보인다. 2024년 전원합의체 판결 뒤에는 주휴수당이 법정수당이라는 이유로 같은 결론이 난다(2020다247190).",
    "findings": [
     {
      "name": "f1",
      "src": "s18",
      "quote": "소정 근무일수의 개근 여부에 따라 그 지급 여부가 결정되는 주휴수당",
-     "prop": "w.statutoryAllowance = some true",
-     "note": "statutoryAllowance의 정의가 주휴수당을 든다. 소정 근무일수 개근을 요건으로 하는 법정 주휴수당이다."
+     "prop": "w.variesWithActual = some true",
+     "note": "실제로 소정 근무일수를 개근했는지에 따라 지급 여부가 달라진다."
+    },
+    {
+     "name": "f2",
+     "src": "s3",
+     "quote": "서울고법 2006. 11. 10. 선고",
+     "prop": "w.lowerRuling = some 20061110",
+     "note": "이미 제공한 근로에 대한 임금을 구하는 사건(사건명 임금)의 원심판결 선고일."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.parallel = none"
     }
    ],
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inl (Or.inr (Or.inr (Or.inr hf.f1)))",
-   "model": "statutoryAllowance := some true",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, by simp [hf.f3]⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "model": "variesWithActual := some true\nlowerRuling := some 20061110",
    "doctrines_used": [
-    "statutory_allowance"
+    "varies_actual",
+    "fixity_2013",
+    "old_until_2024"
    ],
    "status": "proved",
    "same_case_doctrine": []

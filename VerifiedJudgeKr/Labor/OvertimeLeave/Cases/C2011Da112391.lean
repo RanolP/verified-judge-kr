@@ -75,15 +75,17 @@ namespace I2
 법원의 결론: 휴일근로와 연장근로의 가산을 겹쳐 지급하지 않는다
 [s61] 원문: "휴일근로에 따른 가산임금과 연장근로에 따른 가산임금은 중복하여 지급될 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: holiday_not_in_week
+이 판결이 스스로 세운 법리로 증명함: no_overlap_within8
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "토요일과 일요일에도 4시간씩 근무를 하였다" -/
   f1 : w.dayMin = some 240
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.shorterLimit = none
+  /-- [s9] 원문: "토요일과 일요일을 유급휴일로 정하였다" -/
+  f3 : w.dayKind = some .agreedHoliday
 
 theorem holding (w : World) (hf : Findings w) : NoDouble w := by
   exact Or.inl ⟨by simp [hf.f2], _, hf.f1, by decide⟩
@@ -93,10 +95,11 @@ theorem holding (w : World) (hf : Findings w) : NoDouble w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    dayMin := some 240 }
+    dayMin := some 240
+    dayKind := some .agreedHoliday }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
