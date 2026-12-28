@@ -40,7 +40,8 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : Addressee w ∧ Mandatory w := by
   refine ⟨?_, ?_⟩
   · simp [Addressee, hf.f3]
-  · exact ⟨hf.f2, Or.inl hf.f1⟩
+  · simp only [Mandatory, hf.f2]
+    exact Or.inl hf.f1
 
 #assert_no_extra_axioms partial_holding
 

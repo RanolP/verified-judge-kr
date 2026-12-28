@@ -40,19 +40,10 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2025. 5. 18. 앞선 제1차 육아휴직 부분에 대한 급여를 신청하였으나" -/
   f6 : w.benefitClaimOn = some 20250518
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s41] 원문: "원고의 제1차 육아휴직기간은 2024. 3. 25.부터 2024. 4. 14.까지로" -/
-  a1 : leaveEnd w (20240325, 20240414) = 20240414
-  /-- [s9] 원문: "2024. 9. 1.부터 2025. 8. 10.까지 육아휴직을 분할하여 사용하였다" -/
-  a2 : leaveEnd w (20240901, 20250810) = 20250810
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoGround w := by
+theorem holding (w : World) (hf : Findings w) : NoGround w := by
   simp only [NoGround, hf.f2, hf.f3]
-  refine Or.inl ⟨(20240325, 20240414), 20250810, 20250518, hf.f5,
-    ⟨_, _, (20240901, 20250810), hf.f4, hf.f5, by simp, by decide, ?_⟩, hf.f6, by unfold ByMonths; decide⟩
-  rw [ha.a1, ha.a2]
-  decide
+  exact Or.inl ⟨(20240325, 20240414), 20250810, 20250518, hf.f5,
+    ⟨_, _, (20240901, 20250810), 20240414, 20250810, hf.f4, hf.f5, by simp, rfl, rfl, rfl, by decide⟩, hf.f6, by unfold ByMonths; decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -66,8 +57,8 @@ def model : World :=
     claimedLeave := some (20240325, 20240414)
     benefitClaimOn := some 20250518 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, leaveEnd]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

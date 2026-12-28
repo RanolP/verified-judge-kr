@@ -44,10 +44,10 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : FiledLate w ∧ ¬ FiledInTime w := by
-  have hl : FiledLate w := by
-    refine ⟨(20141230, 20151229), 20151229, 20170224, hf.f6,
-      ⟨_, _, (20141230, 20151229), hf.f5, hf.f6, by simp, by decide, ?_⟩, hf.f7, by unfold OverMonths; decide⟩
-    simp [leaveEnd, hf.f4]
+  have he : leaveEnd w (20141230, 20151229) = some 20151229 := rfl
+  have hl : FiledLate w :=
+    ⟨(20141230, 20151229), 20151229, 20170224, hf.f6,
+      ⟨_, _, (20141230, 20151229), _, _, hf.f5, hf.f6, by simp, rfl, he, he, by decide⟩, he, hf.f7, by unfold OverMonths; decide⟩
   exact ⟨hl, fun h => timely_not_late w h hl⟩
 
 #assert_no_extra_axioms partial_holding

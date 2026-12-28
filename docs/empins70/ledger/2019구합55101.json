@@ -548,7 +548,7 @@
    "unproved_reason": "순환: 부정한 방법인지는 모니터링요원이 실제로 고용된 근로자(피보험자)인지에 달려 있고 원고가 바로 그 점을 다툰다. 지원요건을 못 갖췄다는 것(reqFact·eligible)과 거짓으로 신고했다는 것(act)은 모두 \"실질적인 근로를 제공하지 않으면서 근로관계를 위장해 취득신고한 것에 불과하다\"는 법원의 결론에서만 나온다. 다툼 없는 사실로 적힌 것은 62명·34명이 모니터링요원으로 취득신고되었다는 것과, 그들에게 피보험자격이 없다면 비율이 최대 3.7%라는 조건부 사실뿐이다(s46). 자녀 비율(4분의 1) 미달에 해당하는 ReqFact도 없어 .other와 ¬eligible로 받을 수밖에 없는데 그것이 다툰 점의 답이다.  신뢰보호·이유제시 하자·재량권 남용을 배척한 판단도 다툰 점의 결론이라 전제로 받지 않았고, excusable은 판결이 말하지 않아 Overridden의 부정도 나오지 않는다.",
    "partial": {
     "goal": "Addressee w ∧ Mandatory w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· exact ⟨hf.f2, Or.inl hf.f1⟩"
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· simp only [Mandatory, hf.f2]\n  exact Or.inl hf.f1"
    },
    "note": "반환명령 부분. 원고가 둘이고 반환액이 다르나(778,026,230원, 628,062,670원) 같은 이유로 함께 판단해 한 쟁점으로 두고 금액은 옮기지 않았다. 2018구합89824와 같은 운영자의 다른 사업장 사건이다.",
    "same_case_doctrine": []
@@ -610,7 +610,7 @@
    "unproved_reason": "순환: 부정한 방법인지는 모니터링요원이 실제로 고용된 근로자(피보험자)인지에 달려 있고 원고가 바로 그 점을 다툰다. 지원요건을 못 갖췄다는 것(reqFact·eligible)과 거짓으로 신고했다는 것(act)은 모두 \"실질적인 근로를 제공하지 않으면서 근로관계를 위장해 취득신고한 것에 불과하다\"는 법원의 결론에서만 나온다. 다툼 없는 사실로 적힌 것은 62명·34명이 모니터링요원으로 취득신고되었다는 것과, 그들에게 피보험자격이 없다면 비율이 최대 3.7%라는 조건부 사실뿐이다(s46). 자녀 비율(4분의 1) 미달에 해당하는 ReqFact도 없어 .other와 ¬eligible로 받을 수밖에 없는데 그것이 다툰 점의 답이다.  신뢰보호·이유제시 하자·재량권 남용을 배척한 판단도 다툰 점의 결론이라 전제로 받지 않았고, excusable은 판결이 말하지 않아 Overridden의 부정도 나오지 않는다.",
    "partial": {
     "goal": "Addressee w ∧ LevyWithin w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· obtain ⟨a, h1, h2⟩ := hf.f5\n  refine ⟨200, 500, hf.f4, ?_, by decide⟩\n  unfold LevyCap\n  rw [hf.f1]\n  exact Or.inl ⟨a, h1, Nat.le_trans (by decide) h2, rfl⟩"
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· obtain ⟨a, h1, h2⟩ := hf.f5\n  refine ⟨200, hf.f4, Or.inl ⟨500, ?_, by decide⟩⟩\n  unfold LevyCap\n  rw [hf.f1]\n  exact Or.inl ⟨a, h1, Nat.le_trans (by decide) h2, rfl⟩"
    },
    "note": "추가징수 부분. 재량권 남용 주장은 추가징수율(2배)만 다투었고 법원도 그 기준을 따로 판단해(s86-s90) 쟁점을 나누었다. 2배가 법정 상한(5배) 안이라는 것은 부분 증명된다.",
    "same_case_doctrine": []

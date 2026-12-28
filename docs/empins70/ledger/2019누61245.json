@@ -314,7 +314,7 @@
    "unproved_reason": "순환: 부정한 방법인지는 모니터링요원이 실제로 고용된 근로자(피보험자)인지에 달려 있고 원고가 바로 그 점을 다툰다. 지원요건을 못 갖췄다는 것(reqFact·eligible)과 거짓으로 신고했다는 것(act)은 모두 \"실질적인 근로를 제공하지 않으면서 근로관계를 위장해 취득신고한 것에 불과하다\"는 법원의 결론에서만 나온다. 이 판결문이 더한 구체적 사실(근로계약서 작성일 불일치, 등하원 때 서류 작성 등)도 근로자성을 부정하는 간접사실이어서 옮길 어휘가 없다. 자녀 비율(4분의 1) 미달에 해당하는 ReqFact도 없어 .other와 ¬eligible로 받을 수밖에 없는데 그것이 다툰 점의 답이다.  신뢰보호·이유제시 하자·재량권 남용을 배척한 판단도 다툰 점의 결론이라 전제로 받지 않았고, excusable은 판결이 말하지 않아 Overridden의 부정도 나오지 않는다.",
    "partial": {
     "goal": "Addressee w ∧ Mandatory w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· exact ⟨hf.f2, Or.inl hf.f1⟩"
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· simp only [Mandatory, hf.f2]\n  exact Or.inl hf.f1"
    },
    "note": "2018구합89824의 항소심(제1심 이유를 고쳐 인용하고 항소기각). 제1심 판결문 문장은 이 대장에 없어 이 판결문에 적힌 사실만 옮겼다. 이 판결문은 반환과 추가징수(2배)를 따로 판단하지 않아 한 쟁점으로 두었다.",
    "same_case_doctrine": []

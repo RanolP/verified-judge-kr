@@ -178,8 +178,8 @@
     {
      "name": "f3",
      "src": "s10",
-     "quote": "2006. 10. 12. 장려금 지급대상 근로자인 소외인과 근로계약을 체결하였고",
-     "prop": "w.hiredOn = some 20061012"
+     "quote": "소외인은 2006. 10. 13.부터 이 사건 작업현장에서 청소작업을 시작하였으므로",
+     "prop": "w.hiredOn = some 20061013"
     },
     {
      "name": "f4",
@@ -200,8 +200,8 @@
     "own_share"
    ],
    "status": "proved",
-   "proof": "simp only [Ground, hf.f2]\nexact ⟨⟨20061012, 20070331, hf.f3, hf.f4, by decide, by decide⟩, Or.inl hf.f5⟩",
-   "model": "measure := .revokeLayoff\nhiredOn := some 20061012\nlaidOffOn := some 20070331\nownShareOnly := some true",
+   "proof": "simp only [Ground, hf.f2]\nexact ⟨⟨20061013, 20070331, hf.f3, hf.f4, by decide, by decide⟩, Or.inl hf.f5⟩",
+   "model": "measure := .revokeLayoff\nhiredOn := some 20061013\nlaidOffOn := some 20070331\nownShareOnly := some true",
    "note": "처분 하나를 근로자 몫으로 나누어 결론이 달라 쟁점을 둘로 했다. 이 쟁점은 고용조정된 소외인 본인 몫이다(상고기각). f5는 처분 가운데 이 쟁점이 다루는 부분을 말한다. s10의 사실은 대법원이 s11에서 받아들였다. 고용조정에 해당하는지는 업무량 감축을 이유로 한 해고라는 사실에서 옮겼다. 신뢰보호·절차 하자는 판결이 말하지 않아 약한 목표(Ground)로 했다.",
    "same_case_doctrine": [
     "own_share"

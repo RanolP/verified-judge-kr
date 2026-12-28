@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.program = .subsidy
   /-- [s14] 원문: "소외인이 감원방지기간 중에 고용조정으로 이직되었다는 이유로 위 근로자들 31명에게 지급된 장려금 전액에 대하여 지급처분을 취소하고" -/
   f2 : w.measure = .revokeLayoff
-  /-- [s10] 원문: "2006. 10. 12. 장려금 지급대상 근로자인 소외인과 근로계약을 체결하였고" -/
-  f3 : w.hiredOn = some 20061012
+  /-- [s10] 원문: "소외인은 2006. 10. 13.부터 이 사건 작업현장에서 청소작업을 시작하였으므로" -/
+  f3 : w.hiredOn = some 20061013
   /-- [s10] 원문: "소외인이 2007. 3. 31. 업무량 감축 등을 이유로 이 사건 작업현장에서 해고통보를 받음으로써 원고와의 근로계약이 종료되었고" -/
   f4 : w.laidOffOn = some 20070331
   /-- [s23] 원문: "소외인에 관하여 지급된 장려금 전부에 대하여 지급처분을 취소하고 반환하도록 한 부분" -/
@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Ground w := by
   simp only [Ground, hf.f2]
-  exact ⟨⟨20061012, 20070331, hf.f3, hf.f4, by decide, by decide⟩, Or.inl hf.f5⟩
+  exact ⟨⟨20061013, 20070331, hf.f3, hf.f4, by decide, by decide⟩, Or.inl hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,7 +48,7 @@ theorem holding (w : World) (hf : Findings w) : Ground w := by
 def model : World :=
   { World.base with
     measure := .revokeLayoff
-    hiredOn := some 20061012
+    hiredOn := some 20061013
     laidOffOn := some 20070331
     ownShareOnly := some true }
 

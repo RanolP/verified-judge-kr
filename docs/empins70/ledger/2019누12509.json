@@ -329,7 +329,7 @@
     "aggregate30"
    ],
    "status": "proved",
-   "proof": "simp only [NoGround, hf.f2, hf.f3]\nexact ⟨_, hf.f4, by decide⟩",
+   "proof": "simp only [NoGround, hf.f2, hf.f3]\nexact ⟨_, 30, hf.f4, rfl, by decide⟩",
    "model": "program := .childcare\nmeasure := .denyChildcare\ndenyReason := some .shortLeave\nleaves := some [(20190218, 20190317), (20190409, 20190410)]",
    "note": "다툰 점(나누어 쓴 기간을 합산하는지)의 답은 규칙의 법리(aggregate30)에서 나온다. 그 법리의 출처가 이 판결이다. 일수는 날짜에서 계산했다(28일 + 2일 = 30일).",
    "same_case_doctrine": [

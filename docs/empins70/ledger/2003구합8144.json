@@ -352,7 +352,7 @@
    "unproved_reason": "순환: 다툰 점은 소외 1·2가 원고의 근로자여서 지원금을 받을 요건을 갖췄는지다. 규칙에는 근로자성을 정하는 사실 어휘가 없어, 자격 없음(¬ w.eligible)과 거짓 기재(act)를 모두 s33의 '원고의 근로자라고 할 수 없다'는 결론에서 받아야 한다. 인정사실(지휘·감독, 출퇴근 관리, 급여 지급 방식 등)은 옮길 자리가 없다.",
    "partial": {
     "goal": "Addressee w ∧ LevyWithin w",
-    "proof": "refine ⟨by simp [Addressee, hf.f4], 100, 100, hf.f5, ?_, by decide⟩\nobtain ⟨b, hb, hle⟩ := hf.f7\nsimp only [LevyCap, hf.f1]\nexact Or.inr ⟨b, hb, Nat.lt_of_le_of_lt hle (by decide), trivial⟩"
+    "proof": "refine ⟨by simp [Addressee, hf.f4], 100, hf.f5, Or.inl ⟨100, ?_, by decide⟩⟩\nobtain ⟨b, hb, hle⟩ := hf.f7\nsimp only [LevyCap, hf.f1]\nexact Or.inr ⟨b, hb, Nat.lt_of_le_of_lt hle (by decide), trivial⟩"
    },
    "model": "measure := .levy\nreqFact := some .other\nrecipient := some .self\nlevyPct := some 100\ndisposedOn := some 20020912\nreceivedTo := some 20020912",
    "note": "2002. 6.분 지급거부, 1년 지급제한, 5,682,770원의 반환, 추가징수를 법원이 같은 이유로 한꺼번에 적법하다고 했으므로 한 쟁점으로 두었고, World의 처분은 추가징수로 적었다. 지급거부도 부정수급(받으려 한 자)을 이유로 한 제재다.",

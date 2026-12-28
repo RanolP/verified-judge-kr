@@ -46,7 +46,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Mandatory w ∧ Deceptive w ∧ (¬ w.eligible → Fraud w) := by
-  refine ⟨⟨hf.f2, Or.inl hf.f1⟩, Or.inl hf.f4, ?_⟩
+  refine ⟨(by simp only [Mandatory, hf.f2]; exact Or.inl hf.f1), Or.inl hf.f4, ?_⟩
   intro h
   exact ⟨by simp [Addressee, hf.f3], by simpa [Unqualified, hf.f5] using h, Or.inl hf.f4⟩
 
@@ -104,7 +104,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : LevyWithin w ∧ Deceptive w ∧ (¬ w.eligible → Ground w) := by
   have hl : LevyWithin w := by
-    refine ⟨200, 500, hf.f7, ?_, by decide⟩
+    refine ⟨200, hf.f7, Or.inl ⟨500, ?_, by decide⟩⟩
     simp only [LevyCap, hf.f1]
     exact Or.inl ⟨20121130, hf.f6.1, by decide, by simp⟩
   refine ⟨hl, Or.inl hf.f4, ?_⟩

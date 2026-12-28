@@ -27,7 +27,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: kept_fare_wage
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고의 원고에 대한 구직급여 과오급금 반환처분" -/
   f1 : w.program = .jobseek
@@ -54,10 +54,12 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2016-05-26 선고 2015누51080 · a44] 원문: "(34,992원-34,505원)×111일"
   상급심에서 파기·배척되지 않음: 지급일수는 상고이유로 다투어지지 않았고, 대법원은 이를 곱해 얻은 원심의 과오급금 계산(s17)을 그대로 두고 상고를 기각했다. -/
   f9 : w.paidDays = some 111
+  /-- [s17] 원문: "평균임금의 50%를 34,505원으로 인정하였고, 이를 기초로 원고가 피고에게 반환하여야 할 과오급금을 계산하였다" -/
+  f10 : w.dailyCapped = some false
 
 theorem holding (w : World) (hf : Findings w) : NoGround w := by
   simp only [NoGround, hf.f2]
-  refine Or.inr ⟨hf.f3, 1469640, 34992, 34505, 111, hf.f4, hf.f5, ?_, hf.f9, by decide, by decide⟩
+  refine Or.inr (Or.inl ⟨hf.f3, hf.f10, 1469640, 34992, 34505, 111, hf.f4, hf.f5, ?_, hf.f9, by decide, by decide⟩)
   exact ⟨2766160, 3582800, 92, hf.f6, hf.f7, hf.f8, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
@@ -73,10 +75,11 @@ def model : World :=
     basePay := some 2766160
     keptFare := some 3582800
     payDays := some 92
-    paidDays := some 111 }
+    paidDays := some 111
+    dailyCapped := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

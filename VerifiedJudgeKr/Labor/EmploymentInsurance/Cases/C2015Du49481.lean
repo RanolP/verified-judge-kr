@@ -36,14 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2014. 1. 3. 피고에게" -/
   f4 : w.benefitClaimOn = some 20140103
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고 1은 2010. 11. 15.부터 2011. 11. 14.까지 육아휴직을 허용받아 실시하면서" -/
-  a1 : leaveEnd w (20101115, 20111114) = 20111114
-
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : SavedByPartClaim w := by
-  exact ⟨hf.f3, _, _, hf.f2, hf.f4, by rw [ha.a1]; unfold ByMonths; decide⟩
+theorem partial_holding (w : World) (hf : Findings w) : SavedByPartClaim w := by
+  exact ⟨hf.f3, _, _, _, hf.f2, rfl, hf.f4, by unfold ByMonths; decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -55,8 +50,8 @@ def model : World :=
     partPaidBefore := some true
     benefitClaimOn := some 20140103 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, leaveEnd]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -567,7 +567,7 @@
    "unproved_reason": "순환: 부정한 방법인지는 모니터링요원이 실제로 고용된 근로자(피보험자)인지에 달려 있고 원고가 바로 그 점을 다툰다. 지원요건을 못 갖췄다는 것(reqFact·eligible)과 거짓으로 신고했다는 것(act)은 모두 \"실질적인 근로를 제공하지 않으면서 근로관계를 위장해 취득신고한 것에 불과하다\"는 법원의 결론에서만 나온다. 다툼 없는 사실로 적힌 것은 24명이 모니터링요원으로 취득신고되었다는 것과, 그들에게 피보험자격이 없다면 비율이 1/4 이하라는 조건부 사실뿐이다(s45). 자녀 비율(4분의 1) 미달에 해당하는 ReqFact도 없어 .other와 ¬eligible로 받을 수밖에 없는데 그것이 다툰 점의 답이다.  신뢰보호·이유제시 하자·재량권 남용을 배척한 판단도 다툰 점의 결론이라 전제로 받지 않았고, excusable은 판결이 말하지 않아 Overridden의 부정도 나오지 않는다.",
    "partial": {
     "goal": "Addressee w ∧ Mandatory w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· exact ⟨hf.f2, Or.inl hf.f1⟩"
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· simp only [Mandatory, hf.f2]\n  exact Or.inl hf.f1"
    },
    "note": "반환명령 부분(제1처분 386,073,000원, 제2처분 101,849,000원). 두 처분을 같은 이유로 함께 판단해 한 쟁점으로 두었다. 금액·처분일은 처분마다 달라 옮기지 않았다. 반환이 기속행위여서 재량 심사 대상이 아니라는 점(s96)은 Mandatory로 부분 증명된다. 처분 뒤 융자금 상환은 처분 당시 사실상태를 바꾸지 않는다는 판단(s76)은 규칙에 없다. 항소심은 2019누61245(항소기각).",
    "same_case_doctrine": []
@@ -623,7 +623,7 @@
    "unproved_reason": "순환: 부정한 방법인지는 모니터링요원이 실제로 고용된 근로자(피보험자)인지에 달려 있고 원고가 바로 그 점을 다툰다. 지원요건을 못 갖췄다는 것(reqFact·eligible)과 거짓으로 신고했다는 것(act)은 모두 \"실질적인 근로를 제공하지 않으면서 근로관계를 위장해 취득신고한 것에 불과하다\"는 법원의 결론에서만 나온다. 다툼 없는 사실로 적힌 것은 24명이 모니터링요원으로 취득신고되었다는 것과, 그들에게 피보험자격이 없다면 비율이 1/4 이하라는 조건부 사실뿐이다(s45). 자녀 비율(4분의 1) 미달에 해당하는 ReqFact도 없어 .other와 ¬eligible로 받을 수밖에 없는데 그것이 다툰 점의 답이다.  신뢰보호·이유제시 하자·재량권 남용을 배척한 판단도 다툰 점의 결론이라 전제로 받지 않았고, excusable은 판결이 말하지 않아 Overridden의 부정도 나오지 않는다.",
    "partial": {
     "goal": "Addressee w ∧ LevyWithin w",
-    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· obtain ⟨a, h1, h2⟩ := hf.f5\n  refine ⟨200, 500, hf.f4, ?_, by decide⟩\n  unfold LevyCap\n  rw [hf.f1]\n  exact Or.inl ⟨a, h1, Nat.le_trans (by decide) h2, rfl⟩"
+    "proof": "refine ⟨?_, ?_⟩\n· simp [Addressee, hf.f3]\n· obtain ⟨a, h1, h2⟩ := hf.f5\n  refine ⟨200, hf.f4, Or.inl ⟨500, ?_, by decide⟩⟩\n  unfold LevyCap\n  rw [hf.f1]\n  exact Or.inl ⟨a, h1, Nat.le_trans (by decide) h2, rfl⟩"
    },
    "note": "추가징수 부분(두 처분 모두 2배). 법원이 반환은 기속행위, 추가징수는 재량 심사 대상으로 갈라 보아(s94-s96) 쟁점을 나누었다. 2배가 법정 상한(5배) 안이라는 것은 부분 증명된다. 항소심은 2019누61245(항소기각).",
    "same_case_doctrine": []

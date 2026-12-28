@@ -390,30 +390,16 @@
      "prop": "w.benefitClaimOn = some 20250518"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s41",
-     "quote": "원고의 제1차 육아휴직기간은 2024. 3. 25.부터 2024. 4. 14.까지로",
-     "prop": "leaveEnd w (20240325, 20240414) = 20240414"
-    },
-    {
-     "name": "a2",
-     "src": "s9",
-     "quote": "2024. 9. 1.부터 2025. 8. 10.까지 육아휴직을 분할하여 사용하였다",
-     "prop": "leaveEnd w (20240901, 20250810) = 20250810"
-    }
-   ],
+   "assessments": [],
    "goal": "NoGround w",
    "doctrines_used": [
     "accrual30",
     "aggregate30"
    ],
    "status": "proved",
-   "proof": "simp only [NoGround, hf.f2, hf.f3]\nrefine Or.inl ⟨(20240325, 20240414), 20250810, 20250518, hf.f5,\n  ⟨_, _, (20240901, 20250810), hf.f4, hf.f5, by simp, by decide, ?_⟩, hf.f6, by unfold ByMonths; decide⟩\nrw [ha.a1, ha.a2]\ndecide",
+   "proof": "simp only [NoGround, hf.f2, hf.f3]\nexact Or.inl ⟨(20240325, 20240414), 20250810, 20250518, hf.f5,\n  ⟨_, _, (20240901, 20250810), 20240414, 20250810, hf.f4, hf.f5, by simp, rfl, rfl, rfl, by decide⟩, hf.f6, by unfold ByMonths; decide⟩",
    "model": "program := .childcare\nmeasure := .denyChildcare\ndenyReason := some .filingPeriod\nleaves := some [(20240325, 20240414), (20240901, 20250810)]\nclaimedLeave := some (20240325, 20240414)\nbenefitClaimOn := some 20250518",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, leaveEnd]",
-   "note": "다툰 점(신청기간을 언제부터 세는지)의 답은 전제가 아니라 규칙의 법리(accrual30)에서 나온다. 그 법리의 출처가 이 판결이다. 아이의 출생일이 판결문에 없어, 급여에서 보는 휴직의 종료일(leaveEnd, 2008. 1. 1. 전 출생이면 생후 1년까지)을 날짜에서 계산하지 못한다. 법원이 부여받은 기간의 말일을 그대로 종료일로 본 것을 판단 전제로 받았다. 이 점은 다투어지지 않았다.",
+   "note": "다툰 점(신청기간을 언제부터 세는지)의 답은 전제가 아니라 규칙의 법리(accrual30)에서 나온다. 그 법리의 출처가 이 판결이다. 법원은 1차 휴직의 종료일부터 셀 수 없다고만 했고, 2차 휴직의 종료일부터 12개월 안이면 기간 안이라는 부분은 규칙의 추론이다. 신청일이 2차 휴직 중이어서 결론에는 영향이 없다.",
    "same_case_doctrine": [
     "accrual30"
    ]

@@ -40,7 +40,9 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Ground w := by
   simp only [Ground, hf.f2]
-  exact ⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, hf.f4, hf.f1]⟩
+  refine ⟨⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, hf.f4, hf.f1]⟩, 3920000, 3920000, hf.f5, ?_, by decide⟩
+  simp only [MistakeCap, hf.f4]
+  exact hf.f6
 
 #assert_no_extra_axioms holding
 

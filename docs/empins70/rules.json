@@ -59,6 +59,7 @@
   "lastDay",
   "addMonths",
   "monthsEnd",
+  "dayBefore",
   "ByMonths",
   "OverMonths",
   "Unqualified",
@@ -73,6 +74,7 @@
   "RefundExceeds",
   "LevyCap",
   "LevyWithin",
+  "LevyExceeds",
   "BanWithin",
   "BanExceeds",
   "GuidelineMatched",
@@ -82,6 +84,9 @@
   "HalfAverage",
   "MistakeRule",
   "Mistaken",
+  "MistakeCap",
+  "MistakeWithin",
+  "MistakeOver",
   "MistakeExceeds",
   "JustLeave",
   "NotDisqualified",
@@ -103,7 +108,9 @@
   "Ground",
   "NoGround",
   "Mandatory",
+  "Sanction",
   "Overridden",
+  "DatesOrdered",
   "World"
  ],
  "doctrines": {
@@ -160,7 +167,7 @@
    ]
   },
   "all_barred_by_guideline": {
-   "text": "지침·협약이 거짓 신청에 일부도 지급하지 않도록 정하면 받은 전액이 반환 대상이다",
+   "text": "지침·협약이 거짓 신청에 일부도 지급하지 않도록 정하면 받은 전액이 반환 대상이다(협약에 따른 민사 반환청구의 법리. 제35조 반환명령의 상한으로 쓰는 것은 확장)",
    "sources": [
     "2018다242451"
    ]
@@ -178,7 +185,7 @@
    ]
   },
   "mandatory_refund": {
-   "text": "부정하게 받은 지원금·훈련비용의 반환명령은 기속행위다",
+   "text": "부정하게 받은 지원금·훈련비용의 반환명령은 기속행위다. 2004두6105는 훈련비용 지급제한도 당시 시행령에서 기속행위라고 했다",
    "sources": [
     "2004두6105",
     "2017두48406"
@@ -211,7 +218,7 @@
    ]
   },
   "part_claim": {
-   "text": "일부 기간에 대해 이미 신청해 지급받았으면 나머지에는 소멸시효 3년만 적용된다",
+   "text": "일부 기간에 대해 이미 신청해 지급받았으면 나머지(2017두45919, 2019두32764: 2026구합50114의 인용으로만 확인)나 차액(2015두48976)에는 옛 제107조의 소멸시효 3년만 적용된다",
    "sources": [
     "2017두45919",
     "2019두32764",
@@ -219,13 +226,13 @@
    ]
   },
   "aggregate30": {
-   "text": "육아휴직 30일은 나누어 쓴 기간을 합산해 센다",
+   "text": "육아휴직 30일은 나누어 쓴 기간을 합산해 센다(하급심)",
    "sources": [
     "2019누12509"
    ]
   },
   "accrual30": {
-   "text": "합산 30일이 되기 전에 끝난 휴직의 신청기간은 30일을 채운 휴직의 종료일부터 센다",
+   "text": "합산 30일이 되기 전에 끝난 휴직의 신청기간은 그 휴직의 종료일부터 세지 않는다(30일을 채운 휴직의 종료일부터 12개월 안이면 기간 안이라는 부분은 이 판결에서 추론한 것. 하급심)",
    "sources": [
     "2026구합50114"
    ]

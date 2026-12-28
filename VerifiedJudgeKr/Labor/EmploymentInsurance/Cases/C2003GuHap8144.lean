@@ -91,7 +91,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Addressee w ∧ LevyWithin w := by
-  refine ⟨by simp [Addressee, hf.f4], 100, 100, hf.f5, ?_, by decide⟩
+  refine ⟨by simp [Addressee, hf.f4], 100, hf.f5, Or.inl ⟨100, ?_, by decide⟩⟩
   obtain ⟨b, hb, hle⟩ := hf.f7
   simp only [LevyCap, hf.f1]
   exact Or.inr ⟨b, hb, Nat.lt_of_le_of_lt hle (by decide), trivial⟩

@@ -742,7 +742,7 @@
    "unproved_reason": "순환: 원고가 지원받을 자격이 없는 사업주인지를 다투는데(상고이유 제1점·제3점), 피보험자인 근로자가 없는 사업주의 자격은 정해진 유형에 없어 eligible 평가로만 정해진다. 자격이 없다는 구절(s34)은 그 다툼에 대한 법원의 결론이라 전제로 받지 않았다. 기속행위라는 점과 거짓 서류를 낸 점, 자격이 없으면 부정수급이라는 조건부 명제만 증명했다. 반환 상한도 유형 밖(other)에서는 정당하게 받을 금액이 있어야 정해지는데 판결에 그 금액이 없다.",
    "partial": {
     "goal": "Mandatory w ∧ Deceptive w ∧ (¬ w.eligible → Fraud w)",
-    "proof": "refine ⟨⟨hf.f2, Or.inl hf.f1⟩, Or.inl hf.f4, ?_⟩\nintro h\nexact ⟨by simp [Addressee, hf.f3], by simpa [Unqualified, hf.f5] using h, Or.inl hf.f4⟩"
+    "proof": "refine ⟨(by simp only [Mandatory, hf.f2]; exact Or.inl hf.f1), Or.inl hf.f4, ?_⟩\nintro h\nexact ⟨by simp [Addressee, hf.f3], by simpa [Unqualified, hf.f5] using h, Or.inl hf.f4⟩"
    },
    "model": "recipient := some .self\nact := some .falseEntry\nreqFact := some .other\nreceivedFrom := some 20121130\nreceivedTo := some 20130410\ngrossPaid := some 380610000",
    "note": "지원결정 취소와 반환을 함께 말한다. 절차 하자(중복조사) 주장은 대법원이 배척했으나(s39) 신뢰보호 등은 말하지 않았다.",
@@ -832,7 +832,7 @@
    "unproved_reason": "순환: 원고가 지원받을 자격이 없는 사업주인지를 다투는데(상고이유 제1점·제3점), 피보험자인 근로자가 없는 사업주의 자격은 정해진 유형에 없어 eligible 평가로만 정해진다. 자격이 없다는 구절(s34)은 그 다툼에 대한 법원의 결론이라 전제로 받지 않았다. 재량권을 남용하지 않았다는 판단(s29, s30)도 이 쟁점에서 다툰 점의 결론이라 받지 않았다. 추가징수율이 상한 안이라는 점과, 자격이 없으면 처분사유가 있다는 조건부 명제만 증명했다.",
    "partial": {
     "goal": "LevyWithin w ∧ Deceptive w ∧ (¬ w.eligible → Ground w)",
-    "proof": "have hl : LevyWithin w := by\n  refine ⟨200, 500, hf.f7, ?_, by decide⟩\n  simp only [LevyCap, hf.f1]\n  exact Or.inl ⟨20121130, hf.f6.1, by decide, by simp⟩\nrefine ⟨hl, Or.inl hf.f4, ?_⟩\nintro h\nsimp only [Ground, hf.f2]\nexact ⟨⟨by simp [Addressee, hf.f3], by simpa [Unqualified, hf.f5] using h, Or.inl hf.f4⟩, hl⟩"
+    "proof": "have hl : LevyWithin w := by\n  refine ⟨200, hf.f7, Or.inl ⟨500, ?_, by decide⟩⟩\n  simp only [LevyCap, hf.f1]\n  exact Or.inl ⟨20121130, hf.f6.1, by decide, by simp⟩\nrefine ⟨hl, Or.inl hf.f4, ?_⟩\nintro h\nsimp only [Ground, hf.f2]\nexact ⟨⟨by simp [Addressee, hf.f3], by simpa [Unqualified, hf.f5] using h, Or.inl hf.f4⟩, hl⟩"
    },
    "model": "measure := .levy\nlevyPct := some 200\nrecipient := some .self\nact := some .falseEntry\nreqFact := some .other\nreceivedFrom := some 20121130\nreceivedTo := some 20130410\ngrossPaid := some 380610000",
    "same_case_doctrine": []

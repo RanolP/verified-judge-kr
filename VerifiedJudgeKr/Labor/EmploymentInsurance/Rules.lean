@@ -14,6 +14,15 @@ import VerifiedJudgeKr.Basic
 
 사실이 `none`이면 요건 충족도 불충족도 나오지 않게, 불충족은 부정(`¬`)이 아니라 따로 정의한 술어로 적는다
 (`NoFraud`, `NoGround`, `FiledInTime` 등). 판결이 말하지 않은 사실에서 부정 결론이 나오지 않게 하려는 것이다.
+이것은 값 필드에만 통한다. 평가적 원시 술어(`Prop`)는 `World.base`에서 `False`이므로, `¬ 평가술어`에 기댄 증명은 판례 파일에서
+반드시 `Assessments`의 부정 가정과 그 판단을 말한 문장이 있어야 한다.
+
+## 옮기지 않은 것
+
+* 반환받을 권리의 소멸시효 3년(제107조 제1항). 오래된 급여의 반환에도 `Ground`가 서므로, `Ground`는 시효 항변이 없다는 뜻이 아니다.
+* 새 수급자격·새 육아휴직에 따른 급여를 제한에서 빼는 단서(제61조 제1항, 제73조 제4항), 10년간 3회 이상의 가중(제61조 제5항).
+* 직업능력개발법의 위탁·인정 제한과 위탁훈련비 반환(재량행위, 2011두7175). 위탁계약의 수탁자는 제35조의 "지원을 받은 자"가 아니다(2011두7175).
+* 고용보험법 제35조의 요건 가운데 지원금마다 다른 지급요건의 대부분.
 -/
 
 namespace VJK.Labor.EmploymentInsurance
@@ -43,9 +52,22 @@ def addMonths (d : Date) (n : Nat) : Date :=
   let m := k % 12 + 1
   y * 10000 + m * 100 + min (d % 100) (lastDay y m)
 
-/-- 사건이 있은 날 `d`의 다음 날부터 세는 `n`개월 기간의 말일(초일 불산입). -/
-def monthsEnd (d : Date) (n : Nat) : Date := addMonths d n
+/-- 사건이 있은 날 `d`의 다음 날부터 세는 `n`개월 기간의 말일(초일 불산입). `d`가 말일이면 기산일이 1일이므로
+마지막 달의 말일에 끝난다(민법 제160조 제2항). -/
+def monthsEnd (d : Date) (n : Nat) : Date :=
+  let e := addMonths d n
+  if d % 100 = lastDay (d / 10000) (d / 100 % 100) then
+    e / 100 * 100 + lastDay (e / 10000) (e / 100 % 100)
+  else e
 
+/-- 전날. -/
+def dayBefore (d : Date) : Date :=
+  if 1 < d % 100 then d - 1
+  else
+    let k := d / 10000 * 12 + (d / 100 % 100 - 1) - 1
+    let y := k / 12
+    let m := k % 12 + 1
+    y * 10000 + m * 100 + lastDay y m
 
 /-- `d`에서 `n`개월 기간의 말일까지 했다. -/
 def ByMonths (d : Date) (n : Nat) (x : Date) : Prop := dayNum x ≤ dayNum (monthsEnd d n)
@@ -179,14 +201,16 @@ structure World where
   -- 때
   /-- 다투는 급여·지원금을 (부정하게) 지급받은 날. 여러 번이면 가장 이른 날. -/
   receivedFrom : Option Date
-  /-- 다투는 급여·지원금을 (부정하게) 지급받은 가장 늦은 날. -/
+  /-- 다투는 급여·지원금을 (부정하게) 지급받은 가장 늦은 날. `refundInBan`에서는 지급제한을 부른 원래 부정행위로 받은 날이다. -/
   receivedTo : Option Date
   /-- 처분일. -/
   disposedOn : Option Date
   -- 금액
   /-- 반환을 명한 금액. -/
   ordered : Option Won
-  /-- 다투는 신청(들)으로 지급받은 금액 전부. 구직급여·육아휴직 급여는 그 수급자격·휴직으로 받은 급여 전부. -/
+  /-- 지급받은 금액. 구직급여·육아휴직 급여는 그 수급자격·휴직으로 받은 급여 전부.
+  지원금에서 `reqFact`가 `inflated`·`other`이면 다투는 신청으로 받은 금액 전부이고(정당한 몫은 `legitPaid`),
+  그 밖의 유형이면 요건을 못 갖춘 근로자 몫으로 받은 금액만이다(2024두48893: "해당 근로자에 관하여 수령한 전액"). -/
   grossPaid : Option Won
   /-- 그중 정당하게 받을 수 있었던 금액. -/
   legitPaid : Option Won
@@ -208,7 +232,7 @@ structure World where
   /-- 구직급여의 반환·제한을 그 실업인정대상기간분으로 한정했다. `some false`는 그 밖의 기간까지 미쳤다는 것이다. -/
   periodOnly : Option Bool
   -- 감원방지기간
-  /-- 지원금 대상 근로자를 고용한 날. -/
+  /-- 지원금 대상 근로자가 근무를 시작한 날. -/
   hiredOn : Option Date
   /-- 고용조정으로 근로자를 이직시킨 날. -/
   laidOffOn : Option Date
@@ -217,6 +241,8 @@ structure World where
   -- 구직급여일액
   /-- 지급한 구직급여일액. -/
   dailyPaid : Option Won
+  /-- 정당한 구직급여일액이 상한액(제45조 제5항, 영 제68조)에 걸리는지. `some false`는 걸리지 않는다는 것이다. -/
+  dailyCapped : Option Bool
   /-- 이직 전 3개월에 회사가 지급한 임금 총액. -/
   basePay : Option Won
   /-- 같은 기간 근로자가 자유롭게 처분한 사납금 초과 수입금. -/
@@ -242,13 +268,14 @@ structure World where
   wageBefore : Option Won
   wageAfter : Option Won
   -- 육아휴직 급여
-  /-- 급여를 청구한 육아휴직과, 합산이 문제 되는 같은 자녀의 다른 육아휴직. 시작일 순서. -/
+  /-- 급여를 청구한 육아휴직과, 합산이 문제 되는 같은 자녀의 다른 육아휴직. 시작일 순서.
+  출산전후휴가와 겹치는 기간은 뺀 것이다(제70조 제1항). -/
   leaves : Option (List Span)
   /-- 그 목록에서 급여를 청구한 육아휴직. -/
   claimedLeave : Option Span
   childBornOn : Option Date
   benefitClaimOn : Option Date
-  /-- 그 육아휴직 기간의 일부에 대해 이미 신청해 급여를 지급받았다. -/
+  /-- 그 육아휴직(합산하는 다른 휴직을 포함한다)의 일부에 대해 이미 신청해 급여를 지급받았다. -/
   partPaidBefore : Option Bool
   /-- 영 제94조의 사유로 기간 안에 신청할 수 없었다. `some false`는 법원이 그런 사유가 없다고 한 것이다. -/
   extensionReason : Option Bool
@@ -366,7 +393,15 @@ def LevyCap (w : World) (c : Nat) : Prop :=
       ((w.colluded = some true ∧ c = 500) ∨ (w.colluded = some false ∧ c = 200))) ∨
     (∃ b, w.receivedTo = some b ∧ b < 20200828 ∧ c = 100)
 
-def LevyWithin (w : World) : Prop := ∃ p c, w.levyPct = some p ∧ LevyCap w c ∧ p ≤ c
+/-- 상한 안이다. 2020. 8. 28.부터의 구직급여 등은 공모했는지 몰라도 2배까지는 상한 안이다. -/
+def LevyWithin (w : World) : Prop :=
+  ∃ p, w.levyPct = some p ∧
+    ((∃ c, LevyCap w c ∧ p ≤ c) ∨
+      ((w.program = .jobseek ∨ w.program = .childcare ∨ w.program = .maternity) ∧
+        ∃ a, w.receivedFrom = some a ∧ 20200828 ≤ a ∧ p ≤ 200))
+
+/-- 상한을 넘었다. -/
+def LevyExceeds (w : World) : Prop := ∃ p c, w.levyPct = some p ∧ LevyCap w c ∧ c < p
 
 /-! ## 지급 제한: 제35조 제1항, 제61조, 제73조 제4항 -/
 
@@ -374,13 +409,14 @@ def LevyWithin (w : World) : Prop := ∃ p c, w.levyPct = some p ∧ LevyCap w c
 * 지원금: 2015. 1. 20.(법률 제13041호)부터 1년 범위. 처분일이 그 뒤일 때만 정한다. 그 전의 제한기간은 시행령에 있었고
   조문 원문을 확인하지 못했다.
 * 구직급여: 영 제80조의 사유로 한 첫 부정행위면 그 실업인정대상기간에 한정한다(제61조 제2항). 2회 이상이면 전부.
-* 육아휴직 급여: 받은 날부터 전부(제73조 제4항). 2019. 7. 16. 뒤의 제73조 제5항 차등은 옮기지 않았다. -/
+* 육아휴직 급여: 받은 날부터 전부(제73조 제4항). 2019. 7. 16.부터 취업 미기재에는 차등을 두므로(제73조 제5항) 그 뒤에 받은 것은
+  정하지 않는다. -/
 def BanWithin (w : World) : Prop :=
   match w.program with
   | .subsidy => ∃ d m, w.disposedOn = some d ∧ 20150120 ≤ d ∧ w.banMonths = some m ∧ m ≤ 12
   | .training => False
   | .jobseek => w.periodOnly = some true ∨ w.reportOnly = some false ∨ (∃ n, w.violations = some n ∧ 2 ≤ n)
-  | .childcare | .maternity => True
+  | .childcare | .maternity => ∃ b, w.receivedTo = some b ∧ b < 20190716
 
 /-- 지급 제한이 범위를 넘었다. -/
 def BanExceeds (w : World) : Prop :=
@@ -396,22 +432,25 @@ def GuidelineMatched (w : World) : Prop :=
 
 /-! ## 지급제한기간에 지급된 다른 지원금의 반환: 구 시행령 제35조의4 제2항, 제56조 제2항 -/
 
-/-- [법리] 지급제한기간에 지급청구권이 생긴 지원금만 대상이다(2009두6476). 2008. 12. 31. 전에 부정하게 받은 경우에는
-부정과 무관한 지원금도 대상이지만, 그 뒤에는 부정한 방법으로 받은 금액에 한정된다(2012두16565). -/
+/-- [법리] 부정한 방법으로 받은 지원금이면 대상이다(2012두16565). 부정과 무관한 지원금은, 2008. 12. 31. 전의 부정행위로 생긴
+지급제한기간 안에 지급청구권이 생긴 것만 대상이다(2009두6476, 2012두16565). 하급심에는 이 조항이 위임 취지와 과잉금지원칙에
+어긋나 무효라는 판결도 있다(2011구합14289). -/
 def BanRefundOk (w : World) : Prop :=
-  w.accruedInBan = some true ∧
-    ((∃ b, w.receivedTo = some b ∧ b < 20081231) ∨ w.tiedToFraud = some true)
+  w.tiedToFraud = some true ∨
+    (w.accruedInBan = some true ∧ ∃ b, w.receivedTo = some b ∧ b < 20081231)
 
+/-- 부정과 무관한 지원금인데, 지급청구권이 제한기간 밖에서 생겼거나 부정행위가 2008. 12. 31. 이후다. -/
 def BanRefundBad (w : World) : Prop :=
-  w.accruedInBan = some false ∨
-    (w.tiedToFraud = some false ∧ ∃ b, w.receivedTo = some b ∧ 20081231 ≤ b)
+  w.tiedToFraud = some false ∧
+    (w.accruedInBan = some false ∨ ∃ b, w.receivedTo = some b ∧ 20081231 ≤ b)
 
 /-! ## 감원방지기간의 고용조정 -/
 
 /-- 고용한 날의 3개월 전부터 6개월 후까지 고용조정으로 이직시켰다(구 영 제22조의2 제1항, 2010두9600).
-현행 조문의 기간은 지원금마다 달라 이 규정이 적용되는 장려금에만 쓴다. -/
+현행 조문의 기간은 지원금마다 달라 이 규정이 적용되는 장려금에만 쓴다. 근무를 시작한 날을 넣어 센다:
+2006. 10. 13. 시작이면 2006. 7. 14.부터 2007. 4. 12.까지다(2010두9600). -/
 def LaidOffInWindow (w : World) : Prop :=
-  ∃ h l, w.hiredOn = some h ∧ w.laidOffOn = some l ∧ h ≤ monthsEnd l 3 ∧ l ≤ monthsEnd h 6
+  ∃ h l, w.hiredOn = some h ∧ w.laidOffOn = some l ∧ h < addMonths l 3 ∧ l < addMonths h 6
 
 /-! ## 잘못 지급된 급여: 제35조 제3항, 제62조 제4항 -/
 
@@ -431,17 +470,28 @@ def MistakeRule (w : World) : Prop :=
 def Mistaken (w : World) : Prop :=
   MistakeRule w ∧ (w.recipient = some .self ∨ w.recipient = some .lentName) ∧ Unqualified w
 
+/-- 잘못 지급된 금액이 `c`원이다. 이직이 소급해 없어지면 받은 급여 전부이고, 그 밖에는 정당한 몫을 뺀 금액이다. -/
+def MistakeCap (w : World) (c : Won) : Prop :=
+  match w.reqFact with
+  | some .reinstated => w.grossPaid = some c
+  | _ => ∃ g l, w.grossPaid = some g ∧ w.legitPaid = some l ∧ c = g - l
+
+def MistakeWithin (w : World) : Prop := ∃ o c, w.ordered = some o ∧ MistakeCap w c ∧ o ≤ c
+/-- 잘못 지급된 금액보다 많이 반환하라고 했다. -/
+def MistakeOver (w : World) : Prop := ∃ o c, w.ordered = some o ∧ MistakeCap w c ∧ c < o
+
 /-- 일액을 잘못 센 과오급 반환이 돌려받을 수 있는 금액을 넘었다: 일액은 평균임금의 절반보다 낮아질 수 없으므로
-(제46조 제2항: 최저구직급여일액이 더 높으면 그것) 과오급은 (지급한 일액 − 평균임금의 절반) × 지급일수를 넘지 못한다. -/
+(제46조 제2항: 최저구직급여일액이 더 높으면 그것) 과오급은 (지급한 일액 − 평균임금의 절반) × 지급일수를 넘지 못한다.
+상한액에 걸리면 절반보다 낮아질 수 있으므로 걸리지 않는 때만 쓴다. -/
 def MistakeExceeds (w : World) : Prop :=
-  w.reqFact = some .miscounted ∧
+  w.reqFact = some .miscounted ∧ w.dailyCapped = some false ∧
   ∃ o p x n, w.ordered = some o ∧ w.dailyPaid = some p ∧ HalfAverage w x ∧ w.paidDays = some n ∧
     (p - x) * (n : Int) < o ∧ 0 ≤ o
 
 /-! ## 구직급여의 수급자격: 제40조, 제43조, 제48조, 제58조 -/
 
 /-- 정당한 이직 사유가 있다. 규칙 별표 2 제1호 가목: 이직 전 1년 안에 2개월 이상 근로조건이 낮아졌다(2014구합2270의 인용).
-같은 호의 다른 사유는 원문을 확인하지 못해 `justCause`로 받는다. -/
+낮아진 폭의 하한은 별표 원문을 보지 못해 정하지 않았다. 같은 호의 다른 사유는 원문을 확인하지 못해 `justCause`로 받는다. -/
 def JustLeave (w : World) : Prop :=
   (∃ n b a, w.loweredMonths = some n ∧ 2 ≤ n ∧ w.wageBefore = some b ∧ w.wageAfter = some a ∧ a < b) ∨ w.justCause
 
@@ -467,52 +517,65 @@ def Disqualified (w : World) : Prop :=
 def filingMonths (start : Date) : Nat := if 20060101 ≤ start then 12 else 6
 
 /-- 육아휴직 급여에서 보는 휴직의 종료일. 2008. 1. 1. 전에 태어난 자녀는 생후 1년이 되는 날까지만 육아휴직이다
-(구 남녀고용평등법 제19조 제2항, 법률 제7823호 부칙 제3조, 2007구합48155). 그 뒤 출생이면 부여받은 종료일이다. -/
-def leaveEnd (w : World) (s : Span) : Date :=
-  match w.childBornOn with
-  | some b => if b < 20080101 then min s.2 (addMonths b 12) else s.2
-  | none => s.2
+(구 남녀고용평등법 제19조 제2항, 법률 제7823호 부칙 제3조, 2007구합48155). 나이는 출생일을 넣어 세므로(민법 제158조)
+2004. 11. 17. 출생이면 2005. 11. 16.이다. 그런 자녀의 휴직은 2009년 전에 시작했을 수밖에 없으므로, 2009. 1. 1. 뒤에 시작한 휴직은
+출생일을 묻지 않는다. 그 전에 시작했고 출생일을 모르면 종료일을 정하지 않는다. -/
+def leaveEnd (w : World) (s : Span) : Option Date :=
+  if 20090101 ≤ s.1 then some s.2
+  else match w.childBornOn with
+    | some b => some (if b < 20080101 then min s.2 (dayBefore (addMonths b 12)) else s.2)
+    | none => none
 
-def spanDays (s : Span) : Nat := dayNum s.2 + 1 - dayNum s.1
+def spanDays (w : World) (s : Span) : Option Nat := (leaveEnd w s).map fun e => dayNum e + 1 - dayNum s.1
 
 /-- 육아휴직을 합산한 일수. [법리] 30일은 한 번에 이어 쓰지 않아도 합산해 센다(2019누12509). -/
-def totalDays (l : List Span) : Nat := (l.map spanDays).foldl (· + ·) 0
+def totalDays (w : World) : List Span → Option Nat
+  | [] => some 0
+  | s :: rest => (spanDays w s).bind fun a => (totalDays w rest).map fun b => a + b
 
 /-- 합산한 휴직이 처음 30일이 되는 때의 휴직(시작일 순서로 센다). -/
-def reach30 : Nat → List Span → Option Span
+def reach30 (w : World) : Nat → List Span → Option Span
   | _, [] => none
-  | acc, s :: rest => if 30 ≤ acc + spanDays s then some s else reach30 (acc + spanDays s) rest
+  | acc, s :: rest =>
+    (spanDays w s).bind fun a => if 30 ≤ acc + a then some s else reach30 w (acc + a) rest
 
-/-- 신청기간을 세는 기준 종료일. 청구한 휴직이 끝났을 때 이미 합산 30일이 되었으면 그 종료일이고,
-[법리] 그때 30일이 안 되어 권리가 없었으면 30일을 채운 휴직의 종료일이다(2026구합50114).
-조문은 "육아휴직이 끝난 날"이라고만 하고 분할 사용을 말하지 않는다. -/
+/-- 신청기간을 세는 기준 종료일. 청구한 휴직이 끝났을 때 이미 합산 30일이 되었으면 그 종료일이다.
+[법리] 그때 30일이 안 되어 권리가 없었으면 그 종료일부터 세지 않는다(2026구합50114). 이 판결은 기산점을 30일을 채운 휴직의
+종료일이라고 말하지는 않았다. 권리가 그 휴직 중에 생기므로 그 종료일부터 12개월 안의 신청은 기간 안이라고 추론한 것이고,
+늦었다는 결론(`FiledLate`)에는 쓰지 않는다. -/
 def FilingBase (w : World) (d : Date) : Prop :=
-  ∃ l c r, w.leaves = some l ∧ w.claimedLeave = some c ∧ c ∈ l ∧ reach30 0 l = some r ∧
-    d = max (leaveEnd w c) (leaveEnd w r)
+  ∃ l c r a b, w.leaves = some l ∧ w.claimedLeave = some c ∧ c ∈ l ∧ reach30 w 0 l = some r ∧
+    leaveEnd w c = some a ∧ leaveEnd w r = some b ∧ d = max a b
 
 /-- 신청기간 안에 신청했다. -/
 def FiledInTime (w : World) : Prop :=
   ∃ c d x, w.claimedLeave = some c ∧ FilingBase w d ∧ w.benefitClaimOn = some x ∧ ByMonths d (filingMonths c.1) x
 
-/-- 신청기간이 지난 뒤 신청했다. 날짜만 본다. -/
+/-- 신청기간이 지난 뒤 신청했다. 날짜만 본다. 청구한 휴직이 끝났을 때 이미 합산 30일이 된 경우에만 쓴다. -/
 def FiledLate (w : World) : Prop :=
-  ∃ c d x, w.claimedLeave = some c ∧ FilingBase w d ∧ w.benefitClaimOn = some x ∧ OverMonths d (filingMonths c.1) x
+  ∃ c d x, w.claimedLeave = some c ∧ FilingBase w d ∧ leaveEnd w c = some d ∧
+    w.benefitClaimOn = some x ∧ OverMonths d (filingMonths c.1) x
 
 /-- [법리] 휴직 기간의 일부에 대해 이미 신청해 지급받았으면 나머지에는 신청기간이 아니라 제107조의 소멸시효 3년이 적용된다
-(2017두45919, 2019두32764, 2015두48976). 휴직이 끝나기 전에 지급결정이 있었으면 기산점은 휴직이 끝난 날이다(2015두48976). -/
+(2017두45919, 2019두32764: 원문을 보지 못하고 2026구합50114의 인용으로 확인). 받은 급여의 차액을 청구하는 때도 같다(2015두48976).
+휴직이 끝나기 전에 지급결정이 있었으면 기산점은 휴직이 끝난 날이고, 그 뒤면 결정 송달일이어서 더 늦다(2015두48976).
+2019. 1. 15. 뒤의 제107조 제1항은 급여를 지급받을 권리를 적지 않는다. 옛 조문의 3년이다. -/
 def SavedByPartClaim (w : World) : Prop :=
-  w.partPaidBefore = some true ∧ ∃ c x, w.claimedLeave = some c ∧ w.benefitClaimOn = some x ∧ ByMonths (leaveEnd w c) 36 x
+  w.partPaidBefore = some true ∧
+    ∃ c d x, w.claimedLeave = some c ∧ leaveEnd w c = some d ∧ w.benefitClaimOn = some x ∧ ByMonths d 36 x
 
 /-- 신청기간이 지나 권리를 잃었다.
 [법리] 제70조 제2항은 제척기간을 정한 강행규정이다(2018두47264). 제107조의 3년이 남아 있어도 마찬가지다. -/
 def TimeBarred (w : World) : Prop :=
   FiledLate w ∧ w.extensionReason = some false ∧ w.partPaidBefore = some false
 
-/-- 합산해 30일이 되지 않는다(제70조 제1항). -/
-def ShortLeave (w : World) : Prop := ∃ l, w.leaves = some l ∧ totalDays l < 30
+/-- 합산해 30일이 되지 않는다(제70조 제1항). 2026. 8. 20.(법률 제21372호)부터 7일짜리 단기 육아휴직이 생겨, 그 전에 시작한
+휴직에만 쓴다. -/
+def ShortLeave (w : World) : Prop :=
+  ∃ l n, w.leaves = some l ∧ (∀ s ∈ l, s.1 < 20260820) ∧ totalDays w l = some n ∧ n < 30
 
 /-- 합산해 30일 이상이다. -/
-def LongLeave (w : World) : Prop := ∃ l, w.leaves = some l ∧ 30 ≤ totalDays l
+def LongLeave (w : World) : Prop := ∃ l n, w.leaves = some l ∧ totalDays w l = some n ∧ 30 ≤ n
 
 /-! ## 처분사유와 결론 -/
 
@@ -522,8 +585,8 @@ def Ground (w : World) : Prop :=
   | .refundFraud => Fraud w ∧ RefundWithin w
   | .withhold => Fraud w ∧ BanWithin w
   | .levy => Fraud w ∧ LevyWithin w
-  | .refundMistake => Mistaken w
-  | .refundInBan => BanRefundOk w
+  | .refundMistake => Mistaken w ∧ MistakeWithin w
+  | .refundInBan => Fraud w ∧ BanRefundOk w
   | .revokeLayoff => LaidOffInWindow w ∧ (w.ownShareOnly = some true ∨ (w.ownShareOnly = some false ∧ w.specialReason))
   | .denyQualification =>
     match w.denyReason with
@@ -542,9 +605,9 @@ def NoGround (w : World) : Prop :=
   match w.measure with
   | .refundFraud => NoFraud w ∨ RefundExceeds w
   | .withhold => NoFraud w ∨ BanExceeds w
-  | .levy => NoFraud w
-  | .refundMistake => Entitled w ∨ MistakeExceeds w
-  | .refundInBan => BanRefundBad w
+  | .levy => NoFraud w ∨ LevyExceeds w
+  | .refundMistake => Entitled w ∨ MistakeExceeds w ∨ (Unqualified w ∧ MistakeOver w)
+  | .refundInBan => NoFraud w ∨ BanRefundBad w
   | .revokeLayoff => w.ownShareOnly = some false ∧ ¬ w.specialReason
   | .denyQualification =>
     match w.denyReason with
@@ -558,14 +621,27 @@ def NoGround (w : World) : Prop :=
     | some .shortLeave => LongLeave w
     | _ => False
 
-/-- 기속행위다. [법리] 부정하게 받은 지원금·훈련비용의 반환명령은 재량이 아니다(2004두6105, 2017두48406).
-2015. 1. 20.부터는 법 문언도 "명하여야 한다"다. -/
+/-- 기속행위다.
+* [법리] 부정하게 받은 지원금·훈련비용의 반환명령은 재량이 아니다(2004두6105, 2017두48406). 2015. 1. 20.부터는 법 문언도
+  "명하여야 한다"다. 훈련비용의 지급제한도 2004두6105 당시의 시행령에서는 기속이다.
+* 구직급여·육아휴직 급여의 지급 제한은 "지급하지 아니한다"이고(제61조 제1항, 제73조 제4항), 요건이 없을 때의 거부도 재량이 아니다.
+* 지원금의 지급제한은 시행령 제56조 제2항 단서가 감경을 허용하므로 넣지 않았다. -/
 def Mandatory (w : World) : Prop :=
-  w.measure = .refundFraud ∧ (w.program = .subsidy ∨ w.program = .training)
+  match w.measure with
+  | .refundFraud => w.program = .subsidy ∨ w.program = .training
+  | .withhold => w.program = .jobseek ∨ w.program = .childcare ∨ w.program = .maternity ∨
+      (w.program = .training ∧ ∃ b, w.receivedTo = some b ∧ b < 20081231)
+  | .denyQualification | .denyChildcare => True
+  | _ => False
 
-/-- 처분사유가 있어도 처분을 취소할 사유가 있다. 기속행위에는 재량권 일탈·남용이 문제 되지 않는다. -/
+/-- 부정수급을 이유로 한 제재다. -/
+def Sanction (w : World) : Prop :=
+  w.measure = .refundFraud ∨ w.measure = .withhold ∨ w.measure = .levy ∨ w.measure = .refundInBan
+
+/-- 처분사유가 있어도 처분을 취소할 사유가 있다. 기속행위에는 재량권 일탈·남용이 문제 되지 않는다.
+의무 해태를 탓할 수 없는 정당한 사유는 제재에만 통한다(2009두4272). -/
 def Overridden (w : World) : Prop :=
-  (¬ Mandatory w ∧ w.abuse) ∨ w.reliance ∨ w.procDefect ∨ w.excusable
+  (¬ Mandatory w ∧ w.abuse) ∨ w.reliance ∨ w.procDefect ∨ (Sanction w ∧ w.excusable)
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -593,20 +669,60 @@ theorem exceeds_not_within (w : World) (h : RefundExceeds w) : ¬ RefundWithin w
   subst e1; subst e2; exact absurd hle (Int.not_le.mpr hlt)
 
 theorem filingBase_unique (w : World) {a b : Date} (ha : FilingBase w a) (hb : FilingBase w b) : a = b := by
-  obtain ⟨l, c, r, h1, h2, _, h3, h4⟩ := ha
-  obtain ⟨l', c', r', h1', h2', _, h3', h4'⟩ := hb
+  obtain ⟨l, c, r, x, y, h1, h2, _, h3, h4, h5, h6⟩ := ha
+  obtain ⟨l', c', r', x', y', h1', h2', _, h3', h4', h5', h6'⟩ := hb
   simp_all
 
 theorem timely_not_late (w : World) (h : FiledInTime w) : ¬ FiledLate w := by
-  intro ⟨c, d, x, h1, h2, h3, h4⟩
+  intro ⟨c, d, x, h1, h2, _, h3, h4⟩
   obtain ⟨c', d', x', h1', h2', h3', h4'⟩ := h
   have e := filingBase_unique w h2 h2'
   rw [h1] at h1'; rw [h3] at h3'
   cases h1'; cases h3'; subst e
   unfold OverMonths at h4; unfold ByMonths at h4'; omega
 
+theorem mistakeCap_unique (w : World) {a b : Won} (ha : MistakeCap w a) (hb : MistakeCap w b) : a = b := by
+  unfold MistakeCap at ha hb
+  cases hr : w.reqFact with
+  | none =>
+    simp only [hr] at ha hb
+    obtain ⟨g, l, h1, h2, h3⟩ := ha; obtain ⟨g', l', h1', h2', h3'⟩ := hb; simp_all
+  | some r =>
+    cases r <;> simp only [hr] at ha hb <;> first
+      | (obtain ⟨g, l, h1, h2, h3⟩ := ha; obtain ⟨g', l', h1', h2', h3'⟩ := hb; simp_all)
+      | simp_all
+
+/-- 지급받은 날의 앞뒤가 맞다. -/
+def DatesOrdered (w : World) : Prop :=
+  ∀ a b, w.receivedFrom = some a → w.receivedTo = some b → a ≤ b
+
+theorem levyExceeds_not_within (w : World) (ho : DatesOrdered w) (h : LevyExceeds w) : ¬ LevyWithin w := by
+  intro ⟨p, hp, g⟩
+  obtain ⟨p', c, hp', hc, hlt⟩ := h
+  rw [hp] at hp'; cases hp'
+  have key : ∀ (a b : Nat) (n : Nat), w.receivedFrom = some a → w.receivedTo = some b → n ≤ a → b < n → False :=
+    fun a b n h1 h2 h3 h4 => by have := ho a b h1 h2; exact absurd (Nat.lt_of_lt_of_le h4 h3) (Nat.not_lt.mpr this)
+  unfold LevyCap at hc
+  rcases g with ⟨c', hc', hle⟩ | ⟨hprog, a, ha, hge, hle⟩
+  · unfold LevyCap at hc'
+    cases hq : w.program <;> simp only [hq] at hc hc'
+    all_goals
+      rcases hc with ⟨a, h1, h2, h3⟩ | ⟨b, h1, h2, h3⟩ <;> rcases hc' with ⟨a', h1', h2', h3'⟩ | ⟨b', h1', h2', h3'⟩ <;>
+        first
+          | omega
+          | exact key _ _ _ h1 h1' h2 h2'
+          | exact key _ _ _ h1' h1 h2' h2
+          | (rcases h3 with ⟨k, h3⟩ | ⟨k, h3⟩ <;> rcases h3' with ⟨k', h3'⟩ | ⟨k', h3'⟩ <;>
+              first | omega | simp [k] at k')
+  · cases hq : w.program <;> simp only [hq] at hc
+    all_goals first
+      | (simp [hq] at hprog; done)
+      | (rcases hc with ⟨a', h1, h2, h3⟩ | ⟨b, h1, h2, h3⟩
+         · rcases h3 with ⟨_, h3⟩ | ⟨_, h3⟩ <;> omega
+         · exact key _ _ _ ha h1 hge h2)
+
 /-- 처분사유가 없다는 판단과 있다는 판단은 함께 설 수 없다. -/
-theorem noGround_not_ground (w : World) (h : NoGround w) : ¬ Ground w := by
+theorem noGround_not_ground (w : World) (ho : DatesOrdered w) (h : NoGround w) : ¬ Ground w := by
   intro g
   unfold NoGround at h; unfold Ground at g
   cases hm : w.measure <;> simp only [hm] at h g
@@ -623,18 +739,24 @@ theorem noGround_not_ground (w : World) (h : NoGround w) : ¬ Ground w := by
         rw [h1] at h1'; cases h1'; omega
       · obtain ⟨h1, h2, h3⟩ := h
         simp [h1, h2, h3] at g
-  · exact noFraud_not_fraud w h g.1
-  · obtain ⟨_, _, hu⟩ := g
-    rcases h with h | h
+  · rcases h with h | h
+    · exact noFraud_not_fraud w h g.1
+    · exact levyExceeds_not_within w ho h g.2
+  · obtain ⟨⟨_, _, hu⟩, o, c, ho', hc, hle⟩ := g
+    rcases h with h | h | ⟨_, o', c', h1, h2, h3⟩
     · unfold Entitled at h; unfold Unqualified at hu
       split at h <;> simp_all
     · simp [Unqualified, h.1] at hu
-  · obtain ⟨g1, g2⟩ := g
-    rcases h with h | ⟨h, b, hb, hle⟩
-    · simp [h] at g1
-    · rcases g2 with ⟨b', hb', hlt⟩ | g2
-      · rw [hb] at hb'; cases hb'; exact absurd hle (Nat.not_le.mpr hlt)
-      · simp [h] at g2
+    · rw [ho'] at h1; cases h1
+      have e := mistakeCap_unique w hc h2; subst e
+      exact absurd hle (Int.not_le.mpr h3)
+  · rcases h with h | ⟨h1, h2⟩
+    · exact noFraud_not_fraud w h g.1
+    · rcases g.2 with g | ⟨g1, b, g2, g3⟩
+      · simp [h1] at g
+      · rcases h2 with h2 | ⟨b', h2, h3⟩
+        · simp [h2] at g1
+        · rw [g2] at h2; cases h2; exact absurd h3 (Nat.not_le.mpr g3)
   · obtain ⟨h1, h2⟩ := h
     rcases g.2 with g | g <;> simp_all
   · cases hr : w.denyReason with
@@ -666,9 +788,9 @@ theorem noGround_not_ground (w : World) (h : NoGround w) : ¬ Ground w := by
       · rcases h with h | h
         · exact timely_not_late w h g.1
         · have := h.1; simp [g.2.2] at this
-      · obtain ⟨l, h1, h2⟩ := h
-        obtain ⟨l', g1, g2⟩ := g
-        rw [h1] at g1; cases g1; omega
+      · obtain ⟨l, n, h1, h2, h3⟩ := h
+        obtain ⟨l', n', g1, _, g2, g3⟩ := g
+        rw [h1] at g1; cases g1; rw [h2] at g2; cases g2; omega
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -696,6 +818,7 @@ def World.base : World where
   laidOffOn := none
   ownShareOnly := none
   dailyPaid := none
+  dailyCapped := none
   basePay := none
   keptFare := none
   payDays := none
@@ -737,8 +860,22 @@ example : ¬ OverMonths 20151229 12 20170108 := by unfold OverMonths; decide
 example : OverMonths 20151229 12 20170109 := by unfold OverMonths; decide
 /-- 신청기간은 2006. 1. 1. 시작한 휴직부터 12개월이다. -/
 example : filingMonths 20051231 = 6 ∧ filingMonths 20060101 = 12 := by decide
-example : totalDays [(20190218, 20190317), (20190409, 20190410)] = 30 := by decide
-example : reach30 0 [(20240325, 20240414), (20240901, 20250810)] = some (20240901, 20250810) := by decide
+example (w : World) : totalDays w [(20190218, 20190317), (20190409, 20190410)] = some 30 := rfl
+example (w : World) : reach30 w 0 [(20240325, 20240414), (20240901, 20250810)] = some (20240901, 20250810) := rfl
+/-- 말일에서 시작하면 말일에 끝난다. -/
+example : monthsEnd 20150630 6 = 20151231 ∧ monthsEnd 20150228 12 = 20160229 := by decide
+example : dayBefore 20080101 = 20071231 ∧ dayBefore 20160301 = 20160229 := by decide
+/-- 감원방지기간: 2006. 10. 13. 근무 시작이면 2006. 7. 14.~2007. 4. 12.(2010두9600). -/
+example : LaidOffInWindow { World.base with hiredOn := some 20061013, laidOffOn := some 20060714 } := ⟨_, _, rfl, rfl, by decide, by decide⟩
+example : LaidOffInWindow { World.base with hiredOn := some 20061013, laidOffOn := some 20070412 } := ⟨_, _, rfl, rfl, by decide, by decide⟩
+example : ¬ LaidOffInWindow { World.base with hiredOn := some 20061013, laidOffOn := some 20060713 } := by
+  simp [LaidOffInWindow, World.base]; decide
+example : ¬ LaidOffInWindow { World.base with hiredOn := some 20061013, laidOffOn := some 20070413 } := by
+  simp [LaidOffInWindow, World.base]; decide
+/-- 2004. 11. 17. 출생이면 2005. 11. 16.까지만 육아휴직이다(2007구합48155). -/
+example : leaveEnd { World.base with childBornOn := some 20041117 } (20050913, 20060912) = some 20051116 := by decide
+/-- 2009년 전에 시작한 휴직은 출생일을 모르면 종료일을 정하지 않는다. -/
+example : leaveEnd World.base (20050913, 20060912) = none := by decide
 
 /-! ## 시험: 반례와 침묵 -/
 
@@ -746,7 +883,7 @@ example : reach30 0 [(20240325, 20240414), (20240901, 20250810)] = some (2024090
 example (m : Measure) : ¬ Ground { World.base with measure := m } ∧ ¬ NoGround { World.base with measure := m } := by
   cases m <;>
     simp [Ground, NoGround, Fraud, NoFraud, Unqualified, Entitled, Deceptive, NoDeceit, Addressee, RefundExceeds,
-      BanExceeds, Mistaken, MistakeExceeds, BanRefundOk, BanRefundBad, LaidOffInWindow, World.base]
+      BanExceeds, LevyExceeds, Mistaken, MistakeExceeds, MistakeOver, BanRefundOk, BanRefundBad, LaidOffInWindow, World.base]
 
 /-- 요건을 못 갖췄어도 사실대로 적었으면 부정이 아니다(반환은 잘못 지급된 급여로만 할 수 있다). -/
 example (w : World) (h : w.act = some .truthful) : ¬ Fraud w := noFraud_not_fraud w (Or.inr (Or.inl (Or.inl h)))

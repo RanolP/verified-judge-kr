@@ -248,7 +248,7 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "Ground w",
-   "proof": "simp only [Ground, hf.f2]\nexact ⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, hf.f4, hf.f1]⟩",
+   "proof": "simp only [Ground, hf.f2]\nrefine ⟨⟨Or.inl hf.f1, Or.inl hf.f3, by simp [Unqualified, hf.f4, hf.f1]⟩, 3920000, 3920000, hf.f5, ?_, by decide⟩\nsimp only [MistakeCap, hf.f4]\nexact hf.f6",
    "model": "program := .jobseek\nmeasure := .refundMistake\nrecipient := some .self\nreqFact := some .reinstated\nordered := some 3920000\ngrossPaid := some 3920000",
    "note": "원고가 다툰 것은 원래 자리로 복직했는지다. f4는 법원의 결론(s31 ② 소급 복직으로 처음부터 요건을 갖추지 못했다)이 아니라 다툼 없는 사실로 인정된 s15(자격상실 신고 철회와 급여 전액 지급)에서 옮겼고, 해고가 부당해고라는 판정은 s12, 복직조치는 s13에 있다. 급여를 해고 때로 소급해 주었다는 것은 s31 ①의 \"그 동안의 급여를 감액 없이 전액 지급\"과 같은 말로 읽었다. 재량권 남용 등은 판결이 말하지 않아 약한 목표(처분사유)만 증명했다.",
    "same_case_doctrine": []

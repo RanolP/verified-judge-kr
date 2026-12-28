@@ -41,10 +41,12 @@ structure Findings (w : World) : Prop where
   f7 : w.benefitClaimOn = some 20060926
 
 theorem holding (w : World) (hf : Findings w) : FiledLate w := by
-  refine ⟨(20050913, 20060912), 20051117, 20060926, hf.f6,
-    ⟨_, _, (20050913, 20060912), hf.f5, hf.f6, by simp, by decide, ?_⟩, hf.f7, by unfold OverMonths; decide⟩
-  simp only [leaveEnd, hf.f4]
-  decide
+  have he : leaveEnd w (20050913, 20060912) = some 20051116 := by
+    simp only [leaveEnd, hf.f4]; decide
+  have hr : reach30 w 0 [(20050913, 20060912)] = some (20050913, 20060912) := by
+    simp only [reach30, spanDays, he]; decide
+  exact ⟨(20050913, 20060912), 20051116, 20060926, hf.f6,
+    ⟨_, _, _, _, _, hf.f5, hf.f6, by simp, hr, he, he, by decide⟩, he, hf.f7, by unfold OverMonths; decide⟩
 
 #assert_no_extra_axioms holding
 

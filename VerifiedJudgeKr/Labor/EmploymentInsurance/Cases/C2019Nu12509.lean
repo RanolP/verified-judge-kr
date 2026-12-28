@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : NoGround w := by
   simp only [NoGround, hf.f2, hf.f3]
-  exact ⟨_, hf.f4, by decide⟩
+  exact ⟨_, 30, hf.f4, rfl, by decide⟩
 
 #assert_no_extra_axioms holding
 

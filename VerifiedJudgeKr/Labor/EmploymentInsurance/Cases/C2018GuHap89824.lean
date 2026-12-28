@@ -38,7 +38,8 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : Addressee w ∧ Mandatory w := by
   refine ⟨?_, ?_⟩
   · simp [Addressee, hf.f3]
-  · exact ⟨hf.f2, Or.inl hf.f1⟩
+  · simp only [Mandatory, hf.f2]
+    exact Or.inl hf.f1
 
 #assert_no_extra_axioms partial_holding
 
@@ -83,7 +84,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Addressee w ∧ LevyWith
   refine ⟨?_, ?_⟩
   · simp [Addressee, hf.f3]
   · obtain ⟨a, h1, h2⟩ := hf.f5
-    refine ⟨200, 500, hf.f4, ?_, by decide⟩
+    refine ⟨200, hf.f4, Or.inl ⟨500, ?_, by decide⟩⟩
     unfold LevyCap
     rw [hf.f1]
     exact Or.inl ⟨a, h1, Nat.le_trans (by decide) h2, rfl⟩

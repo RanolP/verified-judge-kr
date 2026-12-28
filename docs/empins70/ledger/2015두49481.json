@@ -173,14 +173,7 @@
      "prop": "w.benefitClaimOn = some 20140103"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s13",
-     "quote": "원고 1은 2010. 11. 15.부터 2011. 11. 14.까지 육아휴직을 허용받아 실시하면서",
-     "prop": "leaveEnd w (20101115, 20111114) = 20111114"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "part_claim"
    ],
@@ -189,11 +182,10 @@
    "unproved_reason": "처분이 위법한 이유는 상여금 등을 통상임금에서 빼고 산정한 급여만 지급하고도 추가 지급을 거부했다는 것이다. 규칙은 육아휴직 급여액 산정(통상임금의 범위)과 차액 청구를 담지 않고, DenyReason에도 \"급여가 모두 지급되었다\"에 해당하는 사유가 없다. 신청기간 경과를 처분사유로 들었다는 구절도 없어 NoGround의 신청기간 갈래를 쓸 수 없다.",
    "partial": {
     "goal": "SavedByPartClaim w",
-    "proof": "exact ⟨hf.f3, _, _, hf.f2, hf.f4, by rw [ha.a1]; unfold ByMonths; decide⟩"
+    "proof": "exact ⟨hf.f3, _, _, _, hf.f2, rfl, hf.f4, by unfold ByMonths; decide⟩"
    },
    "model": "program := .childcare\nclaimedLeave := some (20101115, 20111114)\npartPaidBefore := some true\nbenefitClaimOn := some 20140103",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, leaveEnd]",
-   "note": "상고이유 제1점(신청기간·소멸시효)만 부분 증명했다. 아이의 출생일이 판결문에 없어, 급여에서 보는 휴직의 종료일(leaveEnd, 2008. 1. 1. 전 출생이면 생후 1년까지)을 날짜에서 계산하지 못한다. 법원이 부여받은 기간의 말일을 그대로 종료일로 본 것을 판단 전제로 받았다. 이 점은 다투어지지 않았다. 이 사건은 나머지 기간이 아니라 차액의 추가 청구다. 휴직기간 중 나누어 지급받은 것을 partPaidBefore로 옮겼다. 날짜가 적힌 것은 원고 1뿐이라 원고 1의 사실로 옮겼다. 원고 2의 휴직 기간·신청일은 판결문에 없다.",
+   "note": "상고이유 제1점(신청기간·소멸시효)만 부분 증명했다. 이 사건은 나머지 기간이 아니라 차액의 추가 청구다. 휴직기간 중 나누어 지급받은 것을 partPaidBefore로 옮겼다. 날짜가 적힌 것은 원고 1뿐이라 원고 1의 사실로 옮겼다. 원고 2의 휴직 기간·신청일은 판결문에 없다.",
    "same_case_doctrine": []
   }
  ]
