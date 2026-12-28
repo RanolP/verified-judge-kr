@@ -59,6 +59,7 @@
   "actedMonths"
  ],
  "evaluative": [
+  "toldApplies",
   "justCause",
   "couldFile",
   "couldKnow",
@@ -80,6 +81,7 @@
   "NoEarlierChance",
   "NoPeriod",
   "Unnotified",
+  "ToldCovers",
   "ToldLonger",
   "ForceExtended",
   "JustCause",
@@ -215,7 +217,7 @@
    ]
   },
   "told_longer_special": {
-   "text": "법정기간보다 긴 기간으로 잘못 알린 경우의 조항은 지방세 심사청구처럼 다른 법률이 정한 불복절차에도 적용된다",
+   "text": "법정기간보다 긴 기간으로 잘못 알린 경우의 조항은 지방세 심사청구처럼 다른 법률이 정한 불복절차에도 적용된다. 그 법률이 행정심판법의 적용을 배제하면 적용되지 않는다. 규칙은 이 법리를 결론으로 넣지 않고 판단(toldApplies)으로 열어 둔다",
    "sources": [
     "88누5914"
    ]

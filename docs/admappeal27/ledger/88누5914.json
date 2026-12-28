@@ -214,20 +214,30 @@
      "src": "s21",
      "quote": "통지서를 받은 날로부터 60일 이내에 심사청구를 할 수 있다는 취지가 기재되어 있으며 위 통지서는 1986.1.27.에 원고에게 도달되었음이 명백하므로",
      "prop": "w.notice = some (.toldUntil 19860328)"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "구 지방세법상의 심사청구",
+     "prop": "w.procedure = some .other"
     }
    ],
    "assessments": [],
-   "goal": "TimelyKnown w",
    "doctrines_used": [
     "told_longer_special"
    ],
-   "status": "proved",
-   "proof": "exact ⟨19860325, Or.inl hf.f1, Or.inr (Or.inl (Or.inr ⟨19860328, hf.f2, by decide⟩))⟩",
-   "model": "filed := some 19860325\nnotice := some (.toldUntil 19860328)",
-   "note": "알린 기간은 \"통지서를 받은 날로부터 60일\"이고 받은 날이 1986. 1. 27.이므로 말일은 1986. 3. 28.이다(1월 4일 + 2월 28일 + 3월 28일 = 60일). 이 날은 이의신청결정통지서를 받은 날이지 처분이 있음을 안 날이 아니어서 `known`과 `toldDays`로 옮기지 않았다. 구 지방세법의 심사청구를 심판청구로 옮겼다. 다툰 점은 오고지 조항이 지방세 심사청구에도 적용되는지이고, 규칙은 불복절차의 종류를 가리지 않고 오고지 조항을 적용한다(이 점은 규칙에 들어 있을 뿐 증명이 따로 보이는 것이 아니다). 처분이 있은 날의 사실이 없어 약한 목표를 쓴다.",
+   "status": "unproved",
+   "model": "filed := some 19860325\nnotice := some (.toldUntil 19860328)\nprocedure := some .other",
+   "note": "알린 기간은 \"통지서를 받은 날로부터 60일\"이고 받은 날이 1986. 1. 27.이므로 말일은 1986. 3. 28.이다(1월 4일 + 2월 28일 + 3월 28일 = 60일). 이 날은 이의신청결정통지서를 받은 날이지 처분이 있음을 안 날이 아니어서 `known`과 `toldDays`로 옮기지 않았다. 구 지방세법의 심사청구를 심판청구로 옮기고, 다른 법률이 정한 불복절차라고 적었다(f3). 전에는 규칙이 불복절차의 종류를 가리지 않고 오고지 조항을 적용해 증명됐다. 그 규칙대로면 행정심판법의 적용을 배제한 개정 뒤의 지방세법(s19)에서도 같은 결론이 섰다.",
    "same_case_doctrine": [
     "told_longer_special"
-   ]
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툰 점은 행정심판법의 오고지 조항이 구 지방세법의 심사청구에도 적용되는가다. 규칙은 다른 법률이 정한 불복절차에 그 조항이 적용되는지를 정하지 않으므로, 증명하려면 적용된다는 이 법원의 판단(w.toldApplies)을 전제로 받아야 하는데 그것이 곧 다툰 점의 결론이다. 그것을 조건으로 둔 날짜 계산만 부분 증명한다.",
+   "partial": {
+    "goal": "w.toldApplies → TimelyKnown w",
+    "proof": "intro h\nexact ⟨19860325, Or.inl hf.f1, Or.inr (Or.inl ⟨Or.inr ⟨hf.f3, h⟩, Or.inr ⟨19860328, hf.f2, by decide⟩⟩)⟩"
+   }
   }
  ]
 }

@@ -21,6 +21,9 @@ import VerifiedJudgeKr.Basic
 * 1985. 10. 1. 전의 소원법 체계는 다루지 않는다. 정의마다 막지는 않으므로 그 전에 한 청구에는 이 규칙을 쓰지 않는다.
 * 이해관계인이 고지를 요구한 경우(제58조 제2항), 유치송달, 각하재결 뒤의 재청구와 다른 청구인의 청구는 따로 가르지 않는다.
 * 심판청구가 부적법하다는 다른 사유(청구인 적격, 처분성)는 다루지 않는다.
+* 다른 법률이 정한 불복절차(지방세 심사청구, 산재 심사청구 등)에 행정심판법의 어느 조항이 보충하여 적용되는지는 정하지 않는다.
+  오고지 조항(`ToldLonger`)만 불복절차의 종류(`procedure`)를 가린다. 불고지·불가항력·국외·180일 조항과 정당한 사유는 가리지 않으므로,
+  그 적용을 배제하거나 달리 정한 법률의 절차에는 이 규칙을 쓰지 않는다.
 -/
 
 namespace VJK.Admin.AppealPeriod
@@ -63,6 +66,14 @@ inductive Knowledge
   | never
   deriving Repr, DecidableEq
 
+/-- 불복절차의 종류. -/
+inductive Procedure
+  /-- 행정심판법에 따른 행정심판. -/
+  | administrative
+  /-- 다른 법률이 따로 정한 불복절차(지방세법의 이의신청·심사청구 등). -/
+  | other
+  deriving Repr, DecidableEq
+
 /-- 심판청구 기간의 고지에 관한 사실. -/
 inductive Notice
   /-- 법이 정한 기간을 알렸다. -/
@@ -103,6 +114,8 @@ structure World where
   -- 심판청구
   /-- 심판청구의 종류. -/
   kind : Option Kind
+  /-- 불복절차의 종류. -/
+  procedure : Option Procedure
   /-- 심판청구서를 처분청·재결청(위원회)에 낸 날. -/
   filed : Option Date
   /-- 심판청구서라는 이름이 아닌 서면(이의신청서·진정서·민원서 등)을 낸 날. -/
@@ -174,6 +187,9 @@ structure World where
   /-- 효력이 생겼는지를 따지는 기준일. -/
   asOf : Option Date
   -- 평가적 원시 술어
+  /-- [평가][법리] 다른 법률이 정한 이 불복절차에도 행정심판법의 오고지 조항이 적용된다. 그 법률이 행정심판법의 적용을 배제하는지,
+  달리 정한 규정이 있는지에 달려 있고(88누5914), 규칙은 이를 정하지 않는다. -/
+  toldApplies : Prop
   /-- [평가] 처분이 있은 날부터 180일 안에 청구하지 못한 데 정당한 사유가 있다(제27조 제3항 단서). -/
   justCause : Prop
   /-- [평가][법리] 제3자가 기간 안에 심판청구를 할 수 있었다고 볼 만한 특별한 사정이 있다. -/
@@ -294,17 +310,24 @@ def NoPeriod (w : World) : Prop :=
 def Unnotified (w : World) : Prop :=
   w.notice = some .missing ∧ w.thirdParty = some false
 
+/-- 이 불복절차에 행정심판법의 오고지 조항이 적용된다. 행정심판법에 따른 행정심판이면 그렇다. 다른 법률이 정한 절차이면
+그 조항이 적용된다는 판단이 따로 있어야 하고, 절차의 종류를 모르면 어느 쪽도 아니다. -/
+def ToldCovers (w : World) : Prop :=
+  w.procedure = some .administrative ∨ (w.procedure = some .other ∧ w.toldApplies)
+
 /-- 오고지: 법정기간보다 길게 잘못 알린 기간 안에 청구했다(제27조 제5항, 구 제18조 제5항). -/
 def ToldLonger (w : World) (f : Date) : Prop :=
-  (∃ n k, w.notice = some (.toldDays n) ∧ NotBefore w k ∧ Within w n k f) ∨
-  (∃ u, w.notice = some (.toldUntil u) ∧ dayNum f ≤ dayNum u)
+  ToldCovers w ∧
+  ((∃ n k, w.notice = some (.toldDays n) ∧ NotBefore w k ∧ Within w n k f) ∨
+   (∃ u, w.notice = some (.toldUntil u) ∧ dayNum f ≤ dayNum u))
 
 /-- 불가항력이 끝난 날부터 14일(국외에서는 30일) 안에 청구했다(제27조 제2항, 구 제18조 제2항). -/
 def ForceExtended (w : World) (f : Date) : Prop :=
   w.prevented ∧ ∃ e, w.forceEnded = some e ∧
     (Within w 14 e f ∨ (w.abroad = some true ∧ Within w 30 e f))
 
-/-- 오고지로 구제될 수 있다(부적법하다는 결론에 쓴다). "늦어도 그날 알았다"처럼 기산일이 확실하지 않아도 배제하지 않는다. -/
+/-- 오고지로 구제될 수 있다(부적법하다는 결론에 쓴다). "늦어도 그날 알았다"처럼 기산일이 확실하지 않아도 배제하지 않는다.
+불복절차의 종류도 가리지 않는다. 그래서 다른 법률이 정한 절차에서 길게 알린 기간 안에 청구했으면 기간 안이라는 결론도 부적법하다는 결론도 나오지 않는다. -/
 def MayToldLonger (w : World) (f : Date) : Prop :=
   (∃ n k, w.notice = some (.toldDays n) ∧ (NotBefore w k ∨ Started w k) ∧ Within w n k f) ∨
   (∃ u, w.notice = some (.toldUntil u) ∧ dayNum f ≤ dayNum u)
@@ -508,7 +531,7 @@ theorem known_exclusive (w : World) (hc : Calendar w) {f : Date} (ho : KnownOk w
   rcases ho with h | h | h | h | ⟨hne, h⟩
   · exact h1 h
   · refine h2 ?_
-    rcases h with ⟨m, j, a, b, c⟩ | h
+    rcases h with ⟨_, ⟨m, j, a, b, c⟩ | h⟩
     · exact Or.inl ⟨m, j, a, Or.inl b, c⟩
     · exact Or.inr h
   · exact h3 h
@@ -586,6 +609,7 @@ theorem not_served_of_otherAddress (w : World) (hd : w.delivery = some .publicNo
 /-- 모델을 적을 때 쓰는 기본값. -/
 def World.base : World where
   kind := none
+  procedure := none
   filed := none
   docOn := none
   docAsksReview := none
@@ -618,6 +642,7 @@ def World.base : World where
   noticeEffect := none
   otherAddress := none
   asOf := none
+  toldApplies := False
   justCause := False
   couldFile := False
   couldKnow := fun _ => False

@@ -73,10 +73,49 @@ example : ¬ ActedOk { unnotified with filed := some 20200630 } 20200630 := by
 example : ¬ Unnotified { unnotified with thirdParty := some true } := by simp [Unnotified]
 
 /-- 오고지: 알린 120일 안이면 되고 121일째는 안 된다. -/
-def told : World := { oneLate with notice := some (.toldDays 120) }
+def told : World := { oneLate with procedure := some .administrative, notice := some (.toldDays 120) }
 
 example : ToldLonger told 20200430 ∧ ¬ ToldLonger told 20200501 := by
-  simp [ToldLonger, told, oneLate, onTime, World.base, NotBefore, Within, dayNum]
+  simp [ToldLonger, ToldCovers, told, oneLate, onTime, World.base, NotBefore, Within, dayNum]
+
+/-- 반례: 행정심판법의 적용을 배제한 법률의 심사청구(1988. 4. 6. 개정 뒤의 지방세법 등)다. 120일이라고 길게 알렸고 91일째에 청구했다. -/
+def otherLawTold : World := { told with procedure := some .other }
+
+/-- 불복절차를 가리지 않던 전의 규칙에서는 길게 알린 기간 안이라는 것(첫째)만으로 오고지 구제가 서고 기간 안의 청구가 되었다.
+이제 기간 안이라는 결론도, 예외가 없어 부적법하다는 결론도 나오지 않는다. -/
+example : (∃ n k, otherLawTold.notice = some (.toldDays n) ∧ NotBefore otherLawTold k ∧ Within otherLawTold n k 20200401) ∧
+    ¬ ToldLonger otherLawTold 20200401 ∧ ¬ Timely otherLawTold ∧ ¬ Late otherLawTold := by
+  have hm : ∃ n k, otherLawTold.notice = some (.toldDays n) ∧ NotBefore otherLawTold k ∧
+      Within otherLawTold n k 20200401 := ⟨120, 20200101, rfl, rfl, within_of _ (by decide)⟩
+  have hn : ¬ ToldLonger otherLawTold 20200401 := by
+    simp [ToldLonger, ToldCovers, otherLawTold, told, oneLate, onTime, World.base]
+  refine ⟨hm, hn, ?_, ?_⟩
+  · rintro ⟨f, hf, h⟩
+    have : f = 20200401 := by simpa [FiledOn, otherLawTold, told, oneLate, onTime, World.base, eq_comm] using hf
+    subst this
+    rcases h with h | h | ⟨h | h | h | h | ⟨_, ⟨h, _⟩ | ⟨k, n, hk, hb, hw⟩⟩, _⟩
+    · simp [NoPeriod, otherLawTold, told, oneLate] at h
+    · simp [NotRunning, otherLawTold, told, oneLate, onTime, World.base] at h
+    · simp [Unnotified, otherLawTold, told] at h
+    · exact hn h
+    · exact h.1
+    · exact absurd h.1 (by decide)
+    · simp [otherLawTold, told, oneLate, onTime] at h
+    · have hk' : k = 20200101 := hk
+      subst hk'
+      have hn90 : n = 90 := by simpa [BaseDays, otherLawTold, told, oneLate, onTime, World.base] using hb
+      subst hn90
+      exact absurd hw (not_within_of_noRest _ rfl (by decide))
+  · rintro ⟨_, _, _, h⟩
+    rcases h 20200401 (Or.inl rfl) with ⟨_, _, h, _⟩ | ⟨⟨a, ha, ⟨_, hw⟩ | ⟨m, hm, _⟩⟩, _⟩
+    · exact h (Or.inl ⟨120, 20200101, rfl, Or.inl rfl, within_of _ (by decide)⟩)
+    · cases ha; exact hw (within_of _ (by decide))
+    · cases hm
+
+/-- 그 절차에도 오고지 조항이 적용된다는 판단이 있으면 구제된다. 절차의 종류를 모르면 구제되지 않는다. -/
+example : ToldLonger { otherLawTold with toldApplies := True } 20200401 ∧
+    ¬ ToldLonger { otherLawTold with procedure := none, toldApplies := True } 20200401 := by
+  simp [ToldLonger, ToldCovers, otherLawTold, told, oneLate, onTime, World.base, NotBefore, Within, dayNum]
 
 /-- 거부처분에 대한 의무이행심판에는 청구기간이 있고, 부작위에 대한 것에는 없다. -/
 example : ¬ NoPeriod { World.base with kind := some .refusalDuty } ∧
