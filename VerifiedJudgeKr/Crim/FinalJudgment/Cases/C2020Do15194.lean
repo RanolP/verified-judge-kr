@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "제1심 판시 범죄사실 제1항 기재 범행과 관련해서「경범죄 처벌법」제3조 제1항 제39호 무전취식으로 통고처분을 하였다" -/
+  /-- [s21] 원문: "제1심 판시 범죄사실 제1항 기재 부분은 이미 통고처분이 이루어진 범칙행위에 대한 것으로서" -/
   a1 : w.relation = some .sameFact
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
