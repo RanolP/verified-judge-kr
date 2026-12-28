@@ -19,17 +19,20 @@
    "unproved:rule_gap": 1
   },
   "validation": {
-   "issues": 6,
-   "sentences_used": 18,
+   "issues": 19,
+   "sentences_used": 48,
    "lower_court_premises": 0,
-   "proved": 3,
-   "assessments": 0,
-   "proved_pure": 3,
-   "unproved": 3,
+   "proved": 6,
+   "assessments": 1,
+   "proved_pure": 5,
+   "unproved": 13,
+   "unproved:no_facts": 4,
+   "partial": 8,
+   "unproved:court_undetermined": 3,
+   "unproved:other": 3,
+   "with_assess": 1,
    "unproved:vocab_gap": 1,
-   "partial": 2,
-   "unproved:rule_gap": 1,
-   "unproved:court_undetermined": 1
+   "unproved:rule_gap": 2
   },
   "holdout": {
    "issues": 52,
