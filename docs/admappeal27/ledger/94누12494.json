@@ -150,21 +150,31 @@
      "src": "whole",
      "quote": "",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "피고는 1992.5.20. 소외 주택조합으로부터 이 사건 토지 위에 아파트건설사업계획승인신청을 받고 위 변경된 지구개발계획대로 도로를 확보하면 건축법상 아파트 건축이 가능한 것으로 보고 같은 해 6.5. 위 청담동 134의 30을 공원용지로 서울특별시에 기부채납할 것을 조건으로 하여 위 사업계획을 승인",
+     "prop": "w.thirdParty = some true"
     }
    ],
    "assessments": [],
-   "goal": "PastPeriod w",
    "doctrines_used": [
     "third_party_start"
    ],
-   "status": "proved",
-   "proof": "obtain ⟨d, hd, hd1, hd2⟩ := hf.f1\nobtain ⟨f, hff, hf1, hf2⟩ := hf.f2\nrefine ⟨f, Or.inl hff, Or.inl ⟨d, 60, Or.inl (by simp [hd]), baseDays_60 w hf.f3 (Nat.le_trans (by decide) hf1) (Nat.lt_of_le_of_lt hf2 (by decide)), not_within_of w ?_⟩⟩\nhave key : ∀ x y : Nat, 19920601 ≤ x → x ≤ 19920731 → 19930801 ≤ y → y ≤ 19931031 →\n    dayNum x + 60 + 10 < dayNum y := by\n  intro x y h1 h2 h3 h4\n  have a1 : x / 10000 = 1992 := by omega\n  have b1 : y / 10000 = 1993 := by omega\n  have a2 : x / 100 = 199206 ∨ x / 100 = 199207 := by omega\n  have b2 : y / 100 = 199308 ∨ y / 100 = 199309 ∨ y / 100 = 199310 := by omega\n  rcases a2 with a2 | a2 <;> rcases b2 with b2 | b2 | b2 <;> simp only [dayNum, a1, a2, b1, b2] <;> omega\nexact key d f hd1 hd2 hf1 hf2",
-   "model": "known := some (.actual 19920615)\nfiled := some 19930915",
-   "consistent_proof": "exact ⟨⟨19920615, rfl, by decide, by decide⟩, ⟨19930915, rfl, by decide, by decide⟩, rfl⟩",
-   "note": "약한 목표다. 판결문이 \"1992.6.경\", \"1993.9.경\"이라고만 하여 앞뒤 한 달의 여유를 둔 범위로 옮겼다. 안 날은 원심이 간접사실로 인정했고 상고이유는 정당한 사유에 관한 법리만 다투어 이 법원이 받아들인 사실로 보았다. 제3자가 실제로 안 경우라 couldKnow 가지를 쓰지 않는다. 60일의 기간을 지났으면 정당한 사유는 문제되지 않는다는 법리(s16)는 PastPeriod가 말하지 않는다.",
+   "status": "unproved",
+   "model": "known := some (.actual 19920615)\nfiled := some 19930915\nthirdParty := some true",
+   "consistent_proof": "exact ⟨⟨19920615, rfl, by decide, by decide⟩, ⟨19930915, rfl, by decide, by decide⟩, rfl, rfl⟩",
+   "note": "약한 목표다. 판결문이 \"1992.6.경\", \"1993.9.경\"이라고만 하여 앞뒤 한 달의 여유를 둔 범위로 옮겼다. 안 날은 원심이 간접사실로 인정했고 상고이유는 정당한 사유에 관한 법리만 다투어 이 법원이 받아들인 사실로 보았다. 제3자가 실제로 안 경우라 couldKnow 가지를 쓰지 않는다. 60일의 기간을 지났으면 정당한 사유는 문제되지 않는다는 법리(s16)는 PastPeriod가 말하지 않는다. 처분의 상대방은 승인을 신청한 소외 주택조합이고 원고들은 인근 아파트 주민이다(s10).",
    "same_case_doctrine": [
     "third_party_start"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "심판청구가 처분의 취소를 구하는 것인지(기간의 제한이 없는 무효등확인심판 등이 아닌지)를 말하는 구절이 없다. s17은 \"위 처분에 대하여 행정심판을 제기한 것\"이라고만 했다. 기간의 제한이 있는 심판임을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NoPeriod w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  obtain ⟨d, hd, hd1, hd2⟩ := hf.f1\n  obtain ⟨f, hff, hf1, hf2⟩ := hf.f2\n  refine ⟨f, Or.inl hff, Or.inl ⟨d, 60, Or.inl (by simp [hd]), baseDays_60 w hf.f3 (Nat.le_trans (by decide) hf1) (Nat.lt_of_le_of_lt hf2 (by decide)), not_within_of w ?_⟩⟩\n  have key : ∀ x y : Nat, 19920601 ≤ x → x ≤ 19920731 → 19930801 ≤ y → y ≤ 19931031 →\n      dayNum x + 60 + 10 < dayNum y := by\n    intro x y h1 h2 h3 h4\n    have a1 : x / 10000 = 1992 := by omega\n    have b1 : y / 10000 = 1993 := by omega\n    have a2 : x / 100 = 199206 ∨ x / 100 = 199207 := by omega\n    have b2 : y / 100 = 199308 ∨ y / 100 = 199309 ∨ y / 100 = 199310 := by omega\n    rcases a2 with a2 | a2 <;> rcases b2 with b2 | b2 | b2 <;> simp only [dayNum, a1, a2, b1, b2] <;> omega\n  exact key d f hd1 hd2 hf1 hf2\nexact ⟨hpast, h1, not_notRunning_of_third w hf.f4⟩"
+   }
   }
  ]
 }

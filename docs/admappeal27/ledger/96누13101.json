@@ -99,18 +99,28 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "이 사건 처분의 취소를 구하는 행정심판을 제기한 사실",
+     "prop": "w.kind = some .revoke"
     }
    ],
-   "goal": "PastPeriod w",
-   "status": "proved",
-   "proof": "refine ⟨19960123, Or.inl hf.f1, Or.inl ⟨19950904, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\nsimp [hf.f2]",
+   "status": "unproved",
    "doctrines_used": [
     "known_means_actual"
    ],
    "note": "안 날은 다투어지지 않았다. 다툰 점은 처분의 효력이 정지된 기간을 빼야 하는지와 그것이 정당한 사유인지이고 법원은 둘 다 받아들이지 않았다(s9). 규칙은 효력정지 기간을 빼지 않으므로 앞의 점과 맞지만, 정당한 사유가 없다는 것까지는 증명하지 않았다.",
    "assessments": [],
-   "model": "filed := some 19960123\nknown := some (.actual 19950904)\nspecial := none",
-   "same_case_doctrine": []
+   "model": "filed := some 19960123\nknown := some (.actual 19950904)\nspecial := none\nkind := some .revoke",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "처분서를 상대방에게 보냈는지, 원고가 처분의 상대방인지 제3자인지를 말하는 구절이 없다. \"처분이 있음을 안 날인 1995. 9. 4.\"(s8)은 어떤 경로로 알았는지를 말하지 않아, 처분서를 보내지 않아 기간이 진행하지 않는 경우(NotRunning)를 배제하지 못한다. 그 경우가 아님을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NotRunning w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  refine ⟨19960123, Or.inl hf.f1, Or.inl ⟨19950904, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\n  simp [hf.f2]\nexact ⟨hpast, not_noPeriod_of_revoke w hf.f4, h1⟩"
+   }
   }
  ]
 }

@@ -193,16 +193,26 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이 사건 도시계획시설결정을 관보에 고시",
+     "prop": "w.delivery ≠ some .notSent"
     }
    ],
-   "goal": "PastPeriod w",
-   "status": "proved",
-   "proof": "refine ⟨19931214, Or.inl hf.f1, Or.inl ⟨19930821, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\nsimp [hf.f2]",
-   "model": "filed := some 19931214\nknown := some (.general 19930821)",
+   "status": "unproved",
+   "model": "filed := some 19931214\nknown := some (.general 19930821)\ndelivery := some .publicNotice",
    "note": "고지 여부 등 예외를 부정하는 사실이 판결문에 없어 약한 목표로 한다. 관보에 고시한 날(1993. 8. 21.)과 고시의 효력이 생긴 날은 다를 수 있다. 어휘 .general은 효력이 생긴 날을 받는데, 판결문은 고시한 날만 적고 효력 발생일은 말하지 않는다. 이 판결은 \"고시일 또는 공고일\"에 처분을 안 것으로 보고 고시일부터 세었으므로(s9, s10) 고시일을 그대로 넣었다. 94누5694는 이와 달리 고시 뒤 5일이 지나 효력이 생긴 날을 안 날로 보았고(s27), 대장도 그 판결에서는 고시일 1991. 9. 2.이 아니라 9. 8.을 넣었다. 두 대장의 처리가 다른 것은 판결이 말한 기산일을 각각 따랐기 때문이고, 규칙은 어느 쪽이 맞는지 정하지 않는다. 이 사건에서는 5일 뒤부터 세어도 60일이 1993. 10. 하순에 끝나 12. 14. 청구는 기간을 지났으므로 결론은 같다.",
    "same_case_doctrine": [
     "general_notice"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "심판청구가 처분의 취소를 구하는 것인지(기간의 제한이 없는 무효등확인심판 등이 아닌지)를 말하는 구절이 없다. s10은 \"이 사건 도시계획시설결정에 대한 행정심판청구\"라고만 했고, 취소를 구한다는 말은 소송의 청구(s5, s8)에만 있다. 기간의 제한이 있는 심판임을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NoPeriod w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  refine ⟨19931214, Or.inl hf.f1, Or.inl ⟨19930821, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\n  simp [hf.f2]\nexact ⟨hpast, h1, not_notRunning_of_sent w hf.f4⟩"
+   }
   }
  ]
 }

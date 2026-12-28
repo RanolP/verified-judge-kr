@@ -41,9 +41,9 @@ structure Findings (w : World) : Prop where
   f7 : w.actedMonths = some 3
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.restDays (dayNum 19920415) = 0 → w.docAsksReview = some true → PastPeriod w := by
-  intro hr hd
-  exact ⟨19920425, Or.inr (Or.inl ⟨hf.f4, hd, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.restDays (dayNum 19920415) = 0 → w.docAsksReview = some true → ¬ NoPeriod w → ¬ NotRunning w → PastPeriod w := by
+  intro hr hd hp hn
+  exact ⟨⟨19920425, Or.inr (Or.inl ⟨hf.f4, hd, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩, hp, hn⟩
 
 #assert_no_extra_axioms partial_holding
 

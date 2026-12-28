@@ -109,21 +109,31 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원처분의 취소를 구하는 행정심판을 제기하였으므로",
+     "prop": "w.kind = some .revoke"
     }
    ],
-   "goal": "PastPeriod w",
-   "status": "proved",
-   "proof": "refine ⟨19950613, Or.inl hf.f1, Or.inl ⟨19950123, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\nsimp [hf.f2]",
+   "status": "unproved",
    "doctrines_used": [
     "known_means_actual",
     "third_party_start"
    ],
-   "note": "기록에 의하여 인정한 안 날이다. 청구인은 처분의 상대방이 아닌 제3자이고, 제3자라도 안 때부터 60일이라는 법리는 이 판결의 것이다. 오고지·불가항력이 없었다는 구절이 없어 Late가 아니라 PastPeriod로 두었다.",
+   "note": "기록에 의하여 인정한 안 날이다. 이 법원은 심판청구인에게 제3자의 법리(s10)를 적용했으므로 제3자로 본 것으로 읽히지만, 사실로 옮길 구절이 없어 제3자라는 전제를 두지 않았다. 제3자라도 안 때부터 60일이라는 법리는 이 판결의 것이다. 오고지·불가항력이 없었다는 구절이 없어 Late가 아니라 PastPeriod로 두었다.",
    "assessments": [],
-   "model": "filed := some 19950613\nknown := some (.actual 19950123)\nspecial := none",
+   "model": "filed := some 19950613\nknown := some (.actual 19950123)\nspecial := none\nkind := some .revoke",
    "same_case_doctrine": [
     "third_party_start"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "심판청구인이 처분의 상대방이 아닌 제3자라는 것을 이 법원의 인정으로 직접 말하는 구절이 없다. \"원처분의 상대방이 아닌 제3자로서\"는 원고의 청구원인을 소개하는 말(s9)이고, s10의 \"제3자\"는 일반 법리다. 처분서를 상대방에게 보냈다는 구절도 없어, 기간이 진행하지 않는 경우(NotRunning)를 배제하지 못한다. 그 경우가 아님을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NotRunning w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  refine ⟨19950613, Or.inl hf.f1, Or.inl ⟨19950123, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\n  simp [hf.f2]\nexact ⟨hpast, not_noPeriod_of_revoke w hf.f4, h1⟩"
+   }
   }
  ]
 }

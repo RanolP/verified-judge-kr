@@ -104,17 +104,27 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고들은 각 그 임용일자에 피고로부터 기능직공무원으로 임용받음에 있어 초임 1호봉으로 획정되었음을 통보받은",
+     "prop": "w.delivery ≠ some .notSent"
     }
    ],
    "assessments": [],
-   "goal": "PastPeriod w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "obtain ⟨f, hff, hf'⟩ := hf.f1\nobtain ⟨d, hd, hd1, hd2⟩ := hf.f2\nhave key : ∀ x y : Nat, 19880601 ≤ x → x ≤ 19880831 →\n    ((19891201 ≤ y ∧ y ≤ 19891231) ∨ (19900101 ≤ y ∧ y ≤ 19900131)) →\n    19851001 ≤ y ∧ y < 19960401 ∧ dayNum x + 60 + 10 < dayNum y := by\n  intro x y h1 h2 h3\n  have a1 : x / 10000 = 1988 := by omega\n  have a2 : x / 100 = 198806 ∨ x / 100 = 198807 ∨ x / 100 = 198808 := by omega\n  have b2 : (y / 100 = 198912 ∧ y / 10000 = 1989) ∨ (y / 100 = 199001 ∧ y / 10000 = 1990) := by omega\n  refine ⟨by omega, by omega, ?_⟩\n  rcases a2 with a2 | a2 | a2 <;> rcases b2 with ⟨b2, b1⟩ | ⟨b2, b1⟩ <;>\n    simp only [dayNum, a1, a2, b1, b2] <;> omega\nobtain ⟨k1, k2, k3⟩ := key d f hd1 hd2 hf'\nexact ⟨f, Or.inl hff, Or.inl ⟨d, 60, Or.inl (by simp [hd]), baseDays_60 w hf.f3 k1 k2, not_within_of w k3⟩⟩",
-   "model": "filed := some 19891215\nknown := some (.actual 19880715)",
-   "consistent_proof": "exact ⟨⟨19891215, rfl, by decide⟩, ⟨19880715, rfl, by decide, by decide⟩, rfl⟩",
+   "status": "unproved",
+   "model": "filed := some 19891215\nknown := some (.actual 19880715)\ndelivery := some .paper",
+   "consistent_proof": "exact ⟨⟨19891215, rfl, by decide⟩, ⟨19880715, rfl, by decide, by decide⟩, rfl, by simp [model]⟩",
    "note": "날짜가 \"말경\"이어서 날은 정하지 않고 1989년 12월 중으로만 옮겼다. 통보받은 때는 간격이 가장 짧은 원고 6을 기준으로 1989년 12월에서 1년 5개월을 거슬러 1988년 7월로 계산했다. 다른 원고들은 더 일찍 통보받았다. 통보받은 사실은 다투지 않았고, 다툰 점은 불획정의 위법이 계속되어 기간도 매년 존속하는지이다(s10에서 배척). 예외를 판결문이 말하지 않아 약한 목표로 둔다. 독립 검토에 따라 \"말경\"과 거꾸로 센 안 날의 범위를 앞뒤 한 달까지 넓혔다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "심판청구가 처분의 취소를 구하는 것인지(기간의 제한이 없는 무효등확인심판 등이 아닌지)를 말하는 구절이 없다. s9는 \"위 초임 1호봉 획정처분에 대한 행정심판청구\"라고만 했고, 취소를 구한다는 말은 그 뒤의 항고소송에만 있다. 기간의 제한이 있는 심판임을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NoPeriod w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  obtain ⟨f, hff, hf'⟩ := hf.f1\n  obtain ⟨d, hd, hd1, hd2⟩ := hf.f2\n  have key : ∀ x y : Nat, 19880601 ≤ x → x ≤ 19880831 →\n      ((19891201 ≤ y ∧ y ≤ 19891231) ∨ (19900101 ≤ y ∧ y ≤ 19900131)) →\n      19851001 ≤ y ∧ y < 19960401 ∧ dayNum x + 60 + 10 < dayNum y := by\n    intro x y h1 h2 h3\n    have a1 : x / 10000 = 1988 := by omega\n    have a2 : x / 100 = 198806 ∨ x / 100 = 198807 ∨ x / 100 = 198808 := by omega\n    have b2 : (y / 100 = 198912 ∧ y / 10000 = 1989) ∨ (y / 100 = 199001 ∧ y / 10000 = 1990) := by omega\n    refine ⟨by omega, by omega, ?_⟩\n    rcases a2 with a2 | a2 | a2 <;> rcases b2 with ⟨b2, b1⟩ | ⟨b2, b1⟩ <;>\n      simp only [dayNum, a1, a2, b1, b2] <;> omega\n  obtain ⟨k1, k2, k3⟩ := key d f hd1 hd2 hf'\n  exact ⟨f, Or.inl hff, Or.inl ⟨d, 60, Or.inl (by simp [hd]), baseDays_60 w hf.f3 k1 k2, not_within_of w k3⟩⟩\nexact ⟨hpast, h1, not_notRunning_of_sent w hf.f4⟩"
+   }
   }
  ]
 }

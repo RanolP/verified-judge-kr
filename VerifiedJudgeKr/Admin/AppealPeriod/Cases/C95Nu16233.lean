@@ -43,7 +43,8 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.known ≠ some (.general d)) → w.couldKnow 19931214 → PastPeriod w := by
   intro hg h
-  exact ⟨19940608, Or.inl hf.f1, Or.inl ⟨19931214, 60, Or.inr ⟨hf.f3, hg, h⟩, baseDays_60 w hf.f6 (by decide) (by decide), not_within_of w (by decide)⟩⟩
+  exact ⟨⟨19940608, Or.inl hf.f1, Or.inl ⟨19931214, 60, Or.inr ⟨hf.f3, hg, h⟩, baseDays_60 w hf.f6 (by decide) (by decide), not_within_of w (by decide)⟩⟩,
+    not_noPeriod_of_revoke w hf.f2, not_notRunning_of_third w hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 

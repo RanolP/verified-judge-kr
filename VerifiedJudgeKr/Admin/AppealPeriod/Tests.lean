@@ -56,14 +56,41 @@ example : Late oneLate := by
 def unnotified : World := { oneLate with notice := some .missing }
 
 example : PastPeriod unnotified ∧ Timely unnotified ∧ ¬ Late unnotified := by
-  refine ⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
+  refine ⟨⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
       baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
+      not_noPeriod_of_revoke _ rfl, by simp [NotRunning, unnotified, oneLate, onTime, World.base]⟩,
     timely_of_unnotified _ (f := 20200401) (Or.inl rfl) ⟨rfl, rfl⟩ (Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩), ?_⟩
   intro h
   rcases h.2.2.2 20200401 (Or.inl rfl) with ⟨_, hu, _⟩ | ⟨⟨a, ha, ⟨_, hn⟩ | ⟨m, hm, _⟩⟩, _⟩
   · exact hu ⟨rfl, rfl⟩
   · cases ha; exact hn (within_of _ (by decide))
   · cases hm
+
+/-- 반례: 무효확인심판을 91일째에 청구했다. 날짜만 보던 전의 `PastPeriod`(첫째)가 섰지만 이 심판에는 기간의 제한이 없다. -/
+def nullityLate : World := { oneLate with kind := some .nullity }
+
+example : (∃ f, FiledOn nullityLate f ∧ (PastKnown nullityLate f ∨ PastActed nullityLate f)) ∧
+    Timely nullityLate ∧ ¬ PastPeriod nullityLate :=
+  ⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
+      baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
+    timely_of_noPeriod _ (f := 20200401) (Or.inl rfl) (Or.inl rfl), fun h => h.2.1 (Or.inl rfl)⟩
+
+/-- 반례: 상대방에게 처분서를 보내지 않았는데 상대방이 다른 경로로 알고 91일째에 청구했다. 전의 `PastPeriod`(첫째)가 섰지만
+기간이 아직 진행하지 않았다. -/
+def notSentLate : World := { oneLate with delivery := some .notSent }
+
+example : (∃ f, FiledOn notSentLate f ∧ (PastKnown notSentLate f ∨ PastActed notSentLate f)) ∧
+    Timely notSentLate ∧ ¬ PastPeriod notSentLate :=
+  ⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
+      baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
+    ⟨20200401, Or.inl rfl, Or.inr (Or.inl ⟨rfl, rfl⟩)⟩, fun h => h.2.2 ⟨rfl, rfl⟩⟩
+
+/-- 심판의 종류나 처분서를 보냈는지를 모르면 기간이 지났다고 하지 않는다: 같은 날짜의 세계에서 그 둘만 달리하면 결론이 갈린다. -/
+example : PastPeriod oneLate ∧ ¬ PastPeriod nullityLate ∧ ¬ PastPeriod notSentLate := by
+  refine ⟨⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
+      baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
+      not_noPeriod_of_revoke _ rfl, by simp [NotRunning, oneLate, onTime, World.base]⟩,
+    fun h => h.2.1 (Or.inl rfl), fun h => h.2.2 ⟨rfl, rfl⟩⟩
 
 /-- 불고지라도 180일이 지나면 기간 안이 아니다. -/
 example : ¬ ActedOk { unnotified with filed := some 20200630 } 20200630 := by

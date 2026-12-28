@@ -406,9 +406,10 @@ def PastActed (w : World) (f : Date) : Prop :=
      ∃ m, w.actedMonths = some m ∧ ¬ Within w 0 (addMonths a m) f)
 
 /-- 약한 목표: 심판을 청구한 날(다른 이름의 서면을 낸 날 포함)이 법정기간을 지났다. 불고지·오고지·불가항력·정당한 사유가 없다는 것까지는
-말하지 않는다(판결문이 말하지 않은 사실로 예외를 부정하지 않기 위해서다). -/
+말하지 않는다(판결문이 말하지 않은 사실로 예외를 부정하지 않기 위해서다).
+다만 기간의 제한이 없는 심판이거나 기간이 아직 진행하지 않았으면 지날 기간이 없으므로, 그 둘이 아니라는 것은 있어야 한다. -/
 def PastPeriod (w : World) : Prop :=
-  ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f)
+  (∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f)) ∧ ¬ NoPeriod w ∧ ¬ NotRunning w
 
 /-- 심판청구가 청구기간을 지나 부적법하다: 청구한 것으로 볼 수 있는 어느 날을 잡아도 기간이 지났고 예외도 없다. -/
 def Late (w : World) : Prop :=
@@ -499,8 +500,8 @@ theorem pastKnown_straddle (w : World) {k f : Date} (hk : Started w k) (hs : w.s
 
 /-- 기간이 지나 부적법한 청구는 법정기간을 지난 것이다. -/
 theorem past_of_late (w : World) (h : Late w) : PastPeriod w := by
-  obtain ⟨⟨f, hf⟩, _, _, h⟩ := h
-  exact ⟨f, hf, (h f hf).elim (fun x => Or.inl x.1) (fun x => Or.inr x.1)⟩
+  obtain ⟨⟨f, hf⟩, hp, hr, h⟩ := h
+  exact ⟨⟨f, hf, (h f hf).elim (fun x => Or.inl x.1) (fun x => Or.inr x.1)⟩, hp, hr⟩
 
 /-- 달력의 성질: 말일이 늦으면 휴일로 늘어난 말일도 늦거나 같다. -/
 def Calendar (w : World) : Prop :=
@@ -585,6 +586,18 @@ theorem timely_of_noPeriod (w : World) {f : Date} (hf : FiledOn w f) (h : NoPeri
 /-- 불고지이면 안 날과 관계없이 있은 날부터 180일만 본다. -/
 theorem timely_of_unnotified (w : World) {f : Date} (hf : FiledOn w f) (hu : Unnotified w)
     (ha : ActedOk w f) : Timely w := ⟨f, hf, Or.inr <| Or.inr ⟨Or.inl hu, ha⟩⟩
+
+/-- 취소를 구하는 심판에는 기간의 제한이 있다. -/
+theorem not_noPeriod_of_revoke (w : World) (h : w.kind = some .revoke) : ¬ NoPeriod w := by
+  simp [NoPeriod, h]
+
+/-- 문서를 보내지 않은 처분이 아니면 기간이 진행하지 않는 경우가 아니다. -/
+theorem not_notRunning_of_sent (w : World) (h : w.delivery ≠ some .notSent) : ¬ NotRunning w :=
+  fun x => h x.1
+
+/-- 청구인이 처분의 상대방이 아닌 제3자이면 상대방에게 보내지 않아 기간이 진행하지 않는 경우가 아니다. -/
+theorem not_notRunning_of_third (w : World) (h : w.thirdParty = some true) : ¬ NotRunning w := by
+  simp [NotRunning, h]
 
 theorem not_rebarred_of_other (w : World) (h : w.target = some .other) : ¬ Rebarred w := by
   simp [Rebarred, h]

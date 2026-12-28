@@ -194,20 +194,30 @@
      "name": "f3",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "피고는 이 사건 관리처분계획을 인가하여 이를 관보에 고시하면서",
+     "prop": "w.delivery ≠ some .notSent"
     }
    ],
    "assessments": [],
-   "goal": "PastPeriod w",
    "doctrines_used": [
     "general_notice"
    ],
-   "status": "proved",
-   "proof": "refine ⟨19920220, Or.inl hf.f1, Or.inl ⟨19910908, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\nsimp [hf.f2]",
-   "model": "filed := some 19920220\nknown := some (.general 19910908)",
+   "status": "unproved",
+   "model": "filed := some 19920220\nknown := some (.general 19910908)\ndelivery := some .publicNotice",
    "note": "고시일 1991. 9. 2.에 5일을 더하고(첫날 불산입, 9. 7. 만료) 그 경과한 날을 9. 8.로 계산했다. 9. 7.로 보아도 결론은 같다. 불고지 등 예외를 판결문이 말하지 않아 약한 목표로 둔다. 고시일을 그대로 기산일로 삼은 96누13927과 처리가 다르다. 이 판결은 효력이 생긴 날을 안 날로 본다고 말했으므로(s27) 그날을 넣었다.",
    "same_case_doctrine": [
     "general_notice"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "심판청구가 처분의 취소를 구하는 것인지(기간의 제한이 없는 무효등확인심판 등이 아닌지)를 말하는 구절이 없다. s27은 \"이 사건 처분에 대한 행정심판\"이 60일 안에 제기되어야 한다고 했을 뿐이고, 이 말을 전제로 받으면 기간의 제한이 있다는 법원의 판단을 받는 것이 되어 쓰지 않았다. 기간의 제한이 있는 심판임을 조건으로 두고 부분 증명한다.",
+   "partial": {
+    "goal": "¬ NoPeriod w → PastPeriod w",
+    "proof": "intro h1\nhave hpast : ∃ f, FiledOn w f ∧ (PastKnown w f ∨ PastActed w f) := by\n  refine ⟨19920220, Or.inl hf.f1, Or.inl ⟨19910908, 60, Or.inl ?_, baseDays_60 w hf.f3 (by decide) (by decide), not_within_of w (by decide)⟩⟩\n  simp [hf.f2]\nexact ⟨hpast, h1, not_notRunning_of_sent w hf.f4⟩"
+   }
   }
  ]
 }
