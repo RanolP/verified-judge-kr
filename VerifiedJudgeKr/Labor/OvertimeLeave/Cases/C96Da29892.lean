@@ -1,0 +1,55 @@
+import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
+
+/-!
+# 대법원 1997-07-25 선고 96다29892 (해고무효확인)
+
+원문: precedent-kr `민사/대법원/대법원_1997-07-25_96다29892.md` (sha256 `78b56a92d9b3ea9e…`).
+문장 대장: `docs/overt56/ledger/96다29892.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Labor.OvertimeLeave.Cases.C96Da29892
+
+namespace I1
+
+/-!
+## 쟁점 96다29892-1 — hold-out(사후 검증)
+
+법원의 결론: 1주 연장근로 한도를 넘지 않았다
+[s17] 원문: "피고 회사의 원고들에 대한 판시 토요일 연장근로에 관한 업무지시는 모두 정당한 것으로 인정된다 할 것이므로"
+
+**미증명** (no_facts): 연장근로시간이 1주 12시간을 넘지 않았다는 인정은 여러 해의 성수기를 통틀어 한 것이고, 그 근로를 한 주의 날짜가 없다(날짜가 있는 것은 연장근로를 거부한 기간뿐이다). 1991. 10. 1.부터 2004. 6. 30.까지의 어느 주로 보더라도 한도 안이라는 부분만 증명했다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "1주일에 실근로시간이 44시간을 초과하는 경우는 거의 없었고, 위 성수기에도 1주일에 연장근로시간은 12시간을 넘지 않았던 사실" -/
+  f1 : ∃ m, w.weekWorkdayMin = some m ∧ m ≤ 3360
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f2 : w.adopted40 = none
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∀ d, 19911001 ≤ d → d < 20040701 → ∃ m s c, WeekMinutes w d m ∧ StdWeek w d s ∧ WeekCap w d c ∧ m ≤ s + c := by
+  intro d h1 h2
+  obtain ⟨m, hm, hle⟩ := hf.f1
+  exact ⟨m, _, _, .before m hm (Or.inl (Nat.lt_trans h2 (by decide))), .h44 h1 (Or.inl h2) hf.f2, .before40 (Or.inl h2) hf.f2, Nat.le_trans hle (by decide)⟩
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    weekWorkdayMin := some 3360 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Labor.OvertimeLeave.Cases.C96Da29892
