@@ -67,9 +67,14 @@
   "res_judicata": [
    "ResJudicata w"
   ],
-  "undetermined": []
+  "undetermined": [],
+  "earlier_stands": [
+   "EarlierStands w"
+  ]
  },
- "weak_goals": [],
+ "weak_goals": [
+  "EarlierStands w"
+ ],
  "conclusion_ko": {
   "ground": "등록요건을 갖추지 못했다(거절·무효 사유가 있다)",
   "no_ground": "주장된 거절·무효 사유가 없다",
@@ -89,14 +94,18 @@
   "suit_bad": "소가 부적법하다",
   "no_res_judicata": "일사부재리에 걸리지 않는다",
   "res_judicata": "일사부재리에 걸린다",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "earlier_stands": "먼저 한 출원이 선출원의 지위를 잃지 않는다"
  },
  "whole_text_fields": [
   "priority",
   "graceInvoked",
   "earlierStatus",
+  "earlierNonEntitled",
   "officialPublication",
-  "noContestPact"
+  "noContestPact",
+  "aliveAtDecision",
+  "plansToPractise"
  ],
  "evaluative": [
   "priorityOk",
@@ -105,10 +114,13 @@
   "similar",
   "sameAsClaimed",
   "graceExtended",
-  "againstWillExempt2014",
+  "againstWillExempt",
   "oldCauseOk",
   "easy",
+  "wellKnownAtPriority",
   "oldBasisOk",
+  "filerCreated",
+  "otherInterest",
   "pactException",
   "targetFromPrior",
   "targetFromWellKnown",
@@ -120,6 +132,7 @@
   "monthsAfter",
   "dayNum",
   "Covered",
+  "FiledFrom",
   "BeforeFiling",
   "Public",
   "ChannelCounts",
@@ -208,7 +221,8 @@
   "creation_basis_old": {
    "text": "2005. 7. 1. 전 출원의 용이창작은 국내에서 널리 알려진 형상 등이 바탕이어야 하고 공지된 것만으로는 모자란다",
    "sources": [
-    "98후706"
+    "2014후614",
+    "2002후2037"
    ]
   },
   "creation_single": {
@@ -231,23 +245,25 @@
    ]
   },
   "interested": {
-   "text": "권리의 대항을 받거나 같은 종류의 물품을 제조·판매하는 자는 이해관계인이다",
+   "text": "권리의 대항을 받았거나 등록디자인과 동일·유사한 디자인의 물품이나 같은 종류의 물품을 제조·판매하는 자는 이해관계인이다",
    "sources": [
-    "79후95",
-    "98후1358"
+    "98후1358",
+    "99후1331"
    ]
   },
   "no_contest": {
    "text": "다투지 않기로 합의하면 특별한 사정이 없는 한 이해관계가 없어진다",
    "sources": [
-    "99후2198",
-    "89후2151"
+    "79후95",
+    "89후2151",
+    "99후2198"
    ]
   },
   "scope_alive": {
    "text": "소멸한 디자인권에 대해서는 권리범위확인을 구할 이익이 없고, 소송 중 소멸하면 소의 이익이 없다",
    "sources": [
-    "2019후10746"
+    "2019후10746",
+    "94후1091"
    ]
   },
   "scope_practised": {
@@ -267,6 +283,24 @@
    "text": "거절사정 불복 심판의 심결에는 일사부재리의 효력이 없다",
    "sources": [
     "91후1731"
+   ]
+  },
+  "scope_future": {
+   "text": "소극적 권리범위확인심판은 청구인이 앞으로 실시하려는 디자인도 대상으로 삼을 수 있다",
+   "sources": [
+    "97후3241"
+   ]
+  },
+  "successor_files": {
+   "text": "승계인이 출원했으면 출원서에 창작자를 사실과 다르게 적었어도 무권리자 출원이 아니다",
+   "sources": [
+    "2015후1669"
+   ]
+  },
+  "priority_creation": {
+   "text": "우선권 주장이 정당하면 용이창작도 첫 출원일을 기준으로 판단한다",
+   "sources": [
+    "82후70"
    ]
   }
  },

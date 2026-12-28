@@ -253,22 +253,30 @@
      "src": "s25",
      "quote": "소극적 권리범위확인심판을 청구하였는데",
      "prop": "w.scopeKind = some .negative"
+    },
+    {
+     "name": "f2",
+     "src": "s34",
+     "quote": "장래 실시하고자 하는 디자인",
+     "prop": "w.plansToPractise = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.aliveAtDecision = none"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "심결 때 디자인권이 존속하고 있었다(aliveAtDecision)고 말하는 구절이 없어 결론 전체가 서지 않는다. 소극적 심판이라 상대방이 실시하지 않는다는 각하 사유에는 걸리지 않는다는 점만 부분 증명했다.",
-   "model": "scopeKind := some .negative",
+   "status": "proved",
+   "model": "scopeKind := some .negative\nplansToPractise := some true",
    "doctrines_used": [
-    "scope_practised"
+    "scope_future"
    ],
-   "partial": {
-    "goal": "¬ (w.scopeKind = some .positive ∧ w.practises = some false)",
-    "proof": "rintro ⟨h, _⟩\nsimp [hf.f1] at h"
-   },
    "note": "법원은 장래 실시하려는 디자인도 되고 실시가능성이 전혀 없지 않으면 된다고 보았다(s34). 규칙에는 소극적 심판의 이 요건이 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "¬ NoScopeInterest w",
+   "proof": "simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]"
   },
   {
    "id": "2006허6365-2",

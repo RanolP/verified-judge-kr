@@ -142,10 +142,10 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 인용의장과 극히 유사하다는 평가(다툼이 없었다는 말이 없다)를 받아야만 선다. 예외가 적용되지 않는다는 점도 증명책임으로 정해져 규칙으로 나오지 않는다. 출원 전에 발간되었다는 부분만 증명했다.",
+   "unproved_reason": "순환: 인용의장과 극히 유사하다는 평가(다툼이 없었다는 말이 없다)를 받아야만 선다. 예외가 적용되지 않는다는 점도 증명책임으로 정해져 규칙으로 나오지 않는다. 출원 전에 발간된 일간신문에 실렸다는 부분만 증명했다.",
    "partial": {
-    "goal": "BeforeFiling w",
-    "proof": "simp [BeforeFiling, hf.f1, hf.f2]"
+    "goal": "BeforeFiling w ∧ Public w",
+    "proof": "exact ⟨by simp [BeforeFiling, hf.f1, hf.f2], Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr hf.f4⟩))⟩"
    },
    "model": "priorBeforeFiling := some true\nchannel := some .printed\npubliclyIssued := true",
    "same_case_doctrine": []

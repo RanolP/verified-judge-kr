@@ -534,8 +534,8 @@
    "model": "filed := some 20140827\npriorDate := some 20131002\nchannel := some .online\nopenWebPosting := true\nscopeKind := some .negative",
    "doctrines_used": [],
    "partial": {
-    "goal": "BeforeFiling w ∧ ChannelCounts w ∧ ¬ FreeUseBarred w",
-    "proof": "refine ⟨?_, ?_, not_grace_of_not_raised w hf.f6⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp [ChannelCounts, hf.f1, hf.f3]"
+    "goal": "PriorArt w ∧ ¬ FreeUseBarred w",
+    "proof": "refine ⟨⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩, not_grace_of_not_raised w hf.f6⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl ⟨_, hf.f1, by decide⟩"
    },
    "note": "s83은 '이 사건 등록디자인은 … 쉽게 창작될 수 있는'이라고 적었으나 문맥과 s79, s85로 보아 확인대상디자인을 말한다.",
    "same_case_doctrine": []
@@ -584,16 +584,12 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피고가 선행디자인 8의 공지성을 다투었다. 규칙의 Public은 비밀을 지킬 의무가 있는 사람들만 본 것이 아니라는 평가(¬ w.confined)를 요구하는데, 이를 받칠 구절은 '불특정 다수인이 볼 수 있는 상태에 놓여 있었다'(s59)는 다툰 결론뿐이다. 게시일과 매체, 비밀 사정이 없으면 공지라는 데까지만 부분 증명했다.",
+   "status": "proved",
    "model": "filed := some 20140827\npriorDate := some 20131128\nchannel := some .online\nopenWebPosting := true",
    "doctrines_used": [],
-   "partial": {
-    "goal": "BeforeFiling w ∧ ChannelCounts w ∧ (w.confined ∨ Public w)",
-    "proof": "refine ⟨?_, ?_, ?_⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp [ChannelCounts, hf.f1, hf.f3]\n· by_cases h : w.confined\n  · exact Or.inl h\n  · exact Or.inr ⟨h, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "PriorArt w",
+   "proof": "refine ⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl ⟨_, hf.f1, by decide⟩"
   }
  ]
 }

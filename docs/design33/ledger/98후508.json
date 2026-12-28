@@ -124,6 +124,12 @@
      "src": "whole",
      "quote": "",
      "prop": "w.graceInvoked = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "일본국에서 발행된 갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)",
+     "prop": "w.catalogMade = true"
     }
    ],
    "assessments": [],
@@ -132,15 +138,19 @@
     "src": "s11",
     "quote": "이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
    },
-   "model": "filed := some 19910518\npriorDate := some 19910517\nchannel := some .printed",
-   "consistent_proof": "exact ⟨rfl, ⟨19910518, rfl, by decide⟩, rfl, rfl, rfl⟩",
+   "model": "filed := some 19910518\npriorDate := some 19910517\nchannel := some .printed\ncatalogMade := true",
    "partial": {
-    "goal": "BeforeFiling w ∧ ChannelCounts w ∧ ¬ GraceApplies w",
-    "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nexact ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩,\n  by simp only [ChannelCounts, hf.f3]; exact Or.inr ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩, not_grace_of_not_raised w hf.f5⟩"
+    "goal": "PriorArt w ∧ ¬ GraceApplies w",
+    "proof": "refine ⟨?_, not_grace_of_not_raised w hf.f5⟩\nobtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
    },
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 상고이유가 다툰 유사 여부에 대한 결론(w.similar, s8)과, 반포되었다는 판단에서 나오는 ¬ w.confined를 받아야만 선다. 출원 전 발행, 국외 간행물을 세는 점, 예외가 거론되지 않은 점만 증명했다.",
-   "same_case_doctrine": []
+   "unproved_reason": "순환: 상고이유가 다툰 유사 여부에 대한 결론(w.similar, s8)을 받아야만 선다. 카탈로그가 출원 전에 반포된 간행물이고 예외가 거론되지 않은 점만 증명했다.",
+   "same_case_doctrine": [
+    "catalog"
+   ],
+   "doctrines_used": [
+    "catalog"
+   ]
   },
   {
    "id": "98후508-2",
@@ -182,25 +192,20 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s11",
     "quote": "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로"
    },
    "model": "filed := some 19910518\npriorDate := some 19910517\nchannel := some .printed\ncatalogMade := true",
-   "consistent_proof": "exact ⟨rfl, ⟨19910518, rfl, by decide⟩, rfl, rfl, rfl⟩",
    "doctrines_used": [
     "catalog"
    ],
-   "partial": {
-    "goal": "BeforeFiling w ∧ ChannelCounts w ∧ (w.confined ∨ Public w)",
-    "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩,\n  by simp only [ChannelCounts, hf.f3]; exact Or.inr ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩, ?_⟩\nby_cases hc : w.confined\n· exact Or.inl hc\n· exact Or.inr ⟨hc, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩"
-   },
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 규칙의 Public은 카탈로그 법리 말고도 ¬ w.confined(비밀을 지킬 사람들만 본 것이 아니다)를 따로 요구한다. 판결문에는 이것을 따로 말한 문장이 없고, 다툰 결론인 \"반포되었다\"를 받아야만 선다. 그 한 가지를 빼고는 증명했다.",
    "same_case_doctrine": [
     "catalog"
-   ]
+   ],
+   "goal": "PriorArt w",
+   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
   }
  ]
 }

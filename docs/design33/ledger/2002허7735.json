@@ -257,7 +257,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피고가 공연실시를 다투었다. 규칙의 Public은 비밀을 지킬 의무가 없다는 평가(¬ w.confined)를 요구하는데 '별다른 비밀유지 의무가 없는'(s31)은 그 다툰 쟁점에 대한 법원의 판단이고, 다툼이 없었다는 말이 없다. 납품받은 연료통 제조사가 동종업자라는 말도 없다. 출원 전 국내의 일이라는 점만 부분 증명했다.",
+   "unproved_reason": "순환: 피고가 공연실시를 다투었다. 불특정 다수인이 알 수 있었다는 평가를 받아야만 서는데 '별다른 비밀유지 의무가 없는'(s31)은 그 다툰 쟁점에 대한 법원의 판단이고, 다툼이 없었다는 말이 없다. 납품받은 연료통 제조사가 동종업자라는 말도 없다. 출원 전 국내의 일이라는 점만 부분 증명했다.",
    "model": "priorBeforeFiling := some true\nchannel := some .known\nplace := some .domestic",
    "doctrines_used": [],
    "partial": {

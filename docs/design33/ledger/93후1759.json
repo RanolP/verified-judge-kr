@@ -170,7 +170,7 @@
      "name": "f3",
      "src": "s11",
      "quote": "위와 같은 예외적인 경우에는 해당하지 않는 것임이 명백하므로",
-     "prop": "w.earlierNonEntitled = false",
+     "prop": "w.earlierNonEntitled = some false",
      "note": "s10이 든 예외에는 무권리자 출원(제4항)이 들어 있다."
     },
     {
@@ -189,9 +189,9 @@
    "unproved_reason": "순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부는 상고이유 제2점에서 다투었다. 판결문에 두 의장의 출원일도 없어 출원일로 갈리는 규칙(Covered, 2007. 7. 1. 전 출원)도 바로 서지 않는다. 그래서 인용의장이 2007. 7. 1. 전에 출원되었다면 지위를 잃지 않는다는 조건부 명제만 부분 증명했다.",
    "partial": {
     "goal": "EarlierDay w ∧ ∀ e, w.earlierFiled = some e → e < 20070701 → EarlierStands w",
-    "proof": "obtain ⟨f, e, h1, h2, h3⟩ := hf.f1\nrefine ⟨⟨f, e, h1, h2, h3, ?_⟩, ?_⟩\n· intro p hp\n  simp [hf.f4] at hp\n· intro e' he hlt\n  refine ⟨hf.f3, e', he, ?_⟩\n  simpa [hf.f2] using hlt"
+    "proof": "obtain ⟨f, e, h1, h2, h3⟩ := hf.f1\nrefine ⟨⟨f, e, h1, h2, h3, ?_⟩, ?_⟩\n· intro p hp\n  simp [hf.f4] at hp\n· intro e' he hlt\n  refine ⟨by simp [hf.f3], e', he, ?_⟩\n  simpa [hf.f2] using hlt"
    },
-   "model": "filed := some 2\nearlierFiled := some 1\nearlierStatus := some .refused",
+   "model": "filed := some 2\nearlierFiled := some 1\nearlierStatus := some .refused\nearlierNonEntitled := some false",
    "note": "모델의 출원일은 판결문에 없어 앞뒤만 맞춘 값이다. 부분 증명에 쓴 법리는 이 판결이 출처다.",
    "same_case_doctrine": [
     "refused_earlier"

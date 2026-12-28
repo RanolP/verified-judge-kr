@@ -136,8 +136,8 @@
    "unproved_reason": "순환: 등록의장이 인용의장 1과 유사하다는 평가(similar)를 받아야만 선다. 형태와 물품의 유사가 상고이유로 다툰 쟁점이다. 그 밖에 공보가 국내 것인지와 등록의장의 출원일(날짜)은 판결문에 적혀 있지 않고, 비밀유지 여부도 언급이 없다.",
    "model": "priorBeforeFiling := some true\nchannel := some .printed\npubliclyIssued := true\npriorDate := some 19911105",
    "partial": {
-    "goal": "¬ GraceApplies w ∧ (w.priority = none → BeforeFiling w) ∧ (¬ w.confined → Public w)",
-    "proof": "refine ⟨not_grace_of_not_raised w hf.f5, fun hp => ?_, fun hc => ⟨hc, Or.inr (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f3⟩))⟩⟩\nsimp [BeforeFiling, hp, hf.f1]"
+    "goal": "¬ GraceApplies w ∧ (w.priority = none → BeforeFiling w) ∧ ChannelCounts w ∧ Public w",
+    "proof": "refine ⟨not_grace_of_not_raised w hf.f5, fun hp => ?_, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f3⟩))⟩\n· simp [BeforeFiling, hp, hf.f1]\n· simp only [ChannelCounts, hf.f2]\n  exact Or.inr (Or.inr ⟨hf.f1, 19911105, hf.f4, by decide⟩)"
    },
    "note": "우선권 주장일(1990. 3. 23.)은 인용의장 2의 것이다. 판결문에 우선권이라는 말이 나오므로 등록의장의 우선권이 없다는 것은 전제로 적지 않고 부분 증명의 조건으로 남겼다. 인용의장 2(변경출원)와의 관계는 법원이 유사하다고만 하고 어느 무효사유인지 본문에서 밝히지 않아 따로 쟁점으로 세우지 않았다.",
    "same_case_doctrine": []

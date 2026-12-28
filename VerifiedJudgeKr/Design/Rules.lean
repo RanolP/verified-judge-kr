@@ -70,6 +70,8 @@ inductive Basis
   | wellKnownDomestic
   /-- 국외에서만 널리 알려진 형상·모양·색채(제2호). -/
   | wellKnownForeign
+  /-- 공지디자인과 국내에서 널리 알려진 형상 등을 합친 것(제1호와 제2호). -/
+  | combined
   deriving Repr, DecidableEq
 
 inductive ScopeKind
@@ -113,8 +115,9 @@ structure World where
   openWebPosting : Bool
   /-- 물품을 동종업자에게 납품·판매했다. -/
   deliveredToTrade : Bool
-  /-- 비밀로 유지하기로 하는 약정이나 조치가 없었다고 법원이 인정했다. -/
-  noSecrecyArranged : Bool
+  /-- 비밀로 유지하기로 하는 약정이나 조치가 있었는지. `some false`는 법원이 없었다고 인정했거나, 그런 증거가 없다고
+  한 것이다(비밀이라는 점은 공지를 부인하는 쪽이 밝힌다. 81후74). -/
+  secrecyArranged : Option Bool
   /-- [평가] 불특정 다수인이 인식할 수 있는 상태에 놓였다. -/
   openToPublic : Prop
   /-- [평가] 본 사람이 모두 비밀을 지킬 의무(신의칙상 의무 포함)를 지는 사람이다. -/
@@ -147,14 +150,16 @@ structure World where
   officialPublication : Option Bool
   /-- [평가] 기간의 말일이 공휴일이어서 늘어난 기간 안에 출원했다. -/
   graceExtended : Prop
-  /-- [평가] 의사에 반한 공개는 2014. 7. 1. 뒤의 출원에서도 절차가 면제된다(당시 단서를 보지 못했다). -/
-  againstWillExempt2014 : Prop
+  /-- [평가] 의사에 반한 공개의 절차 면제가 당시 조문에 있다(2005. 7. 1.~2014. 6. 30. 출원 말고는 문언을 보지 못했다). -/
+  againstWillExempt : Prop
   /-- [평가] 2005. 7. 1. 전 출원에서, 공개의 경위가 당시 조문이 정한 예외 사유에 든다(당시 사유의 문언을 보지 못했다). -/
   oldCauseOk : Prop
   -- 창작비용이성
   basis : Option Basis
   /-- [평가] 통상의 지식을 가진 사람이 그 바탕에서 쉽게 창작할 수 있다. -/
   easy : Prop
+  /-- [평가] 우선권이 적법할 때, 널리 알려진 형상이 우선일 전에도 널리 알려져 있었다. -/
+  wellKnownAtPriority : Prop
   /-- [평가] 1990. 9. 1. 전의 용이창작 조항이 그 바탕을 담는다(당시 문언을 보지 못했다). -/
   oldBasisOk : Prop
   -- 선출원
@@ -162,16 +167,22 @@ structure World where
   earlierFiled : Option Date
   /-- 그 출원의 결말. 판결문 전체에 표기가 없으면 `none`. -/
   earlierStatus : Option EarlierStatus
-  /-- 그 출원이 무권리자의 출원이라고 인정되었다. -/
-  earlierNonEntitled : Bool
+  /-- 그 출원이 무권리자의 출원인지. 판결문 전체에 표기가 없으면 `none`. -/
+  earlierNonEntitled : Option Bool
   -- 권리자
-  /-- 창작자 또는 등록받을 권리를 승계한 자가 출원했다. -/
-  entitledFiler : Option Bool
+  /-- [평가] 출원인이 그 디자인을 창작한 사람(공동창작자 포함)이다. 창작에 실질적으로 기여했는지를 따진다. -/
+  filerCreated : Prop
+  /-- 출원인이 창작자에게서 등록받을 권리를 승계했다. -/
+  filerSucceeded : Option Bool
+  /-- 출원서에 창작자가 사실과 다르게 적혔다. 무효사유의 어느 요건에도 들지 않는다. -/
+  creatorMisstated : Bool
   -- 무효심판
-  /-- 무효심판 청구인이 같은 종류의 물품을 제조·판매하는 업을 한다(할 예정인 경우 포함). -/
+  /-- 청구인이 등록디자인과 동일·유사한 디자인의 물품이나 같은 종류의 물품을 제조·판매했거나 하고 있다. -/
   sameTrade : Bool
   /-- 청구인이 권리자에게서 침해 경고·고소·소송 등 권리의 대항을 받았다. -/
   rightAsserted : Bool
+  /-- [평가] 그 밖에 권리의 대항을 받아 손해를 입을 염려가 있는 직접적이고 현실적인 이해관계가 있다. -/
+  otherInterest : Prop
   /-- 당사자가 그 권리를 다투지 않기로 합의했다. 합의가 거론되지 않으면 `none`. -/
   noContestPact : Option Bool
   /-- [평가] 합의가 있어도 이해관계가 남는 특별한 사정이 있다. -/
@@ -182,8 +193,11 @@ structure World where
   aliveAtDecision : Option Bool
   /-- 심결취소소송(상고심 포함) 중에 디자인권이 소멸했다. -/
   endedDuringSuit : Bool
-  /-- 상대방(적극적 심판의 피청구인)이 확인대상디자인을 실시한다. -/
+  /-- 실시하는 쪽(적극적 심판은 피청구인, 소극적 심판은 청구인)이 확인대상디자인을 실시한다.
+  실시하는 디자인이 확인대상디자인과 같은지를 다툰 쟁점에서는 법원의 결론을 여기 적으면 순환이다. -/
   practises : Option Bool
+  /-- 실시하는 쪽이 앞으로 실시하려 한다. `some false`는 그럴 가능성을 인정할 증거가 없다고 한 경우를 포함한다. -/
+  plansToPractise : Option Bool
   /-- [평가] 확인대상디자인을 이 선행디자인에서 쉽게 실시할 수 있다(동일·유사한 경우 포함).
   그 선행디자인이 신규성 상실 예외의 근거가 되었는지는 `GraceApplies`로 본다. -/
   targetFromPrior : Prop
@@ -217,7 +231,7 @@ def World.base : World where
   publiclyIssued := false
   openWebPosting := false
   deliveredToTrade := false
-  noSecrecyArranged := false
+  secrecyArranged := none
   openToPublic := False
   confined := False
   sameShape := false
@@ -233,23 +247,28 @@ def World.base : World where
   sameAsClaimed := False
   officialPublication := none
   graceExtended := False
-  againstWillExempt2014 := False
+  againstWillExempt := False
   oldCauseOk := False
   basis := none
   easy := False
+  wellKnownAtPriority := False
   oldBasisOk := False
   earlierFiled := none
   earlierStatus := none
-  earlierNonEntitled := false
-  entitledFiler := none
+  earlierNonEntitled := none
+  filerCreated := False
+  filerSucceeded := none
+  creatorMisstated := false
   sameTrade := false
   rightAsserted := false
+  otherInterest := False
   noContestPact := none
   pactException := False
   scopeKind := none
   aliveAtDecision := none
   endedDuringSuit := false
   practises := none
+  plansToPractise := none
   targetFromPrior := False
   targetFromWellKnown := False
   targetSimilar := False
@@ -296,6 +315,10 @@ def dayNum (d : Date) : Nat :=
 /-- 규칙이 다루는 출원이다: 출원일을 알고 1974. 1. 1. 이후다. 출원일을 모르면 서지 않는다. -/
 def Covered (w : World) : Prop := ∃ f, w.filed = some f ∧ 19740101 ≤ f
 
+/-- 출원일이 `b` 이후다. 출원일을 몰라도, 출원 전의 일이라고 인정된 공개의 날이 `b` 이후면 선다. -/
+def FiledFrom (w : World) (b : Date) : Prop :=
+  (∃ f, w.filed = some f ∧ b ≤ f) ∨ (w.priorBeforeFiling = some true ∧ ∃ d, w.priorDate = some d ∧ b ≤ d)
+
 /-- 선행디자인이 대상 디자인의 출원 전에 드러났다.
 우선권이 거론되면 그 첫 출원일보다도 앞서거나 우선권 주장이 부적법해야 한다(제51조 제1항). -/
 def BeforeFiling (w : World) : Prop :=
@@ -308,25 +331,25 @@ def BeforeFiling (w : World) : Prop :=
 * [법리] 실제로 인식되었을 필요는 없다(92후377, 2000후3012).
 * [법리] 비밀로 하기로 한 약정·조치 없이 동종업자에게 납품했으면 공지다(81후74, 2000후3012).
 * [법리] 카탈로그는 제작되었으면 반포된 것으로 본다(90후144, 98후508).
-* [법리] 비밀을 지킬 의무가 있는 사람들만 보았으면 공지도 반포도 아니다(92후377). -/
+* 신문·공보 같은 간행물의 발행과 누구나 보는 웹페이지의 게시는 그것으로 공중에 놓인 것이다.
+* [법리] 비밀을 지킬 의무가 있는 사람들만 보았으면 공지도 반포도 아니다(92후377). 위 사실들이 없을 때 따진다. -/
 def Public (w : World) : Prop :=
-  ¬ w.confined ∧
-  (w.openToPublic ∨
-   (w.channel = some .known ∧ w.deliveredToTrade = true ∧ w.noSecrecyArranged = true) ∨
-   (w.channel = some .printed ∧ (w.catalogMade = true ∨ w.publiclyIssued = true)) ∨
-   (w.channel = some .online ∧ w.openWebPosting = true))
+  (w.openToPublic ∧ ¬ w.confined) ∨
+  (w.channel = some .known ∧ w.deliveredToTrade = true ∧ w.secrecyArranged = some false) ∨
+  (w.channel = some .printed ∧ (w.catalogMade = true ∨ w.publiclyIssued = true)) ∨
+  (w.channel = some .online ∧ w.openWebPosting = true)
 
 /-- 그 방식·장소의 공개가 출원 당시 조문에 든다.
 * 국내의 공지·공연실시·간행물은 어느 버전에서나 센다. 출원일을 몰라도 된다.
 * 국외 간행물은 1974. 1. 1. 이후 출원부터 센다(그 전 조문은 보지 못했다).
-* 국외의 공지·공연실시는 1998. 3. 1. 이후 출원부터 센다(법률 제5354호. 원문은 보지 못했고 2000후3012·99후1768·
-  2008허9368의 인용에서 추론했다. `versions.md`).
+* 국외의 공지·공연실시는 1998. 3. 1. 이후 출원부터 센다(법률 제5354호. 원문은 보지 못했고 2000후3012·2008허9368의
+  인용에서 추론했다. `versions.md`). 그 뒤 출원은 장소를 몰라도 된다.
 * 전기통신회선은 2001. 7. 1. 이후 출원부터 센다(법률 제6413호. 위와 같다). -/
 def ChannelCounts (w : World) : Prop :=
   match w.channel with
-  | some .printed => w.place = some .domestic ∨ ∃ f, w.filed = some f ∧ 19740101 ≤ f
-  | some .known => w.place = some .domestic ∨ (w.place = some .foreign ∧ ∃ f, w.filed = some f ∧ 19980301 ≤ f)
-  | some .online => ∃ f, w.filed = some f ∧ 20010701 ≤ f
+  | some .printed => w.place = some .domestic ∨ FiledFrom w 19740101
+  | some .known => w.place = some .domestic ∨ FiledFrom w 19980301
+  | some .online => FiledFrom w 20010701
   | none => False
 
 /-- 선행디자인이 제33조 제1항 제1호·제2호의 디자인이다. -/
@@ -353,14 +376,15 @@ def GraceExpired (w : World) : Prop :=
 def StatedAtFiling (w : World) : Prop := w.statedAtFiling = some true ∧ w.proofIn30 = some true
 
 /-- 예외의 절차를 밟았다. 출원일 기준이다.
-* 2014. 7. 1. 전: 출원과 함께 취지, 30일 안에 증명서류. 의사에 반한 공개는 면제(91후905, 2014후1341이 옮긴 단서).
+* 2014. 7. 1. 전: 출원과 함께 취지, 30일 안에 증명서류. 의사에 반한 공개는
+  2005. 7. 1. 이후 출원에서 면제(2014후1341이 옮긴 단서). 그 전은 81후74가 옮긴 제7조 제2항에 단서가 보이지 않는다.
 * 2014. 7. 1.부터 2023. 12. 20.까지: 위의 방법 또는 심사·이의신청·무효심판 답변 단계의 주장(법률 제11848호 제36조 제2항).
 * 2023. 12. 21.부터: 절차 요건이 없다(법률 제19494호가 제2항을 지웠다. 부칙 제3조: 시행 이후 출원부터). -/
 def GraceProcedure (w : World) : Prop :=
   ∃ f, w.filed = some f ∧
   (20231221 ≤ f ∨ StatedAtFiling w ∨
    (20140701 ≤ f ∧ w.statedLater.isSome = true) ∨
-   (w.againstWill = some true ∧ (f < 20140701 ∨ w.againstWillExempt2014)))
+   (w.againstWill = some true ∧ ((20050701 ≤ f ∧ f < 20140701) ∨ w.againstWillExempt)))
 
 /-- 예외 주장의 효력이 이 선행디자인에 미친다.
 [법리] 여러 번 공개한 디자인 가운데 처음 것만 적었어도 나머지가 그것과 동일하면 미치고, 유사한 것만으로는 안 된다(2014후1341).
@@ -372,9 +396,10 @@ def GraceCovers (w : World) : Prop :=
 def GraceRaised (w : World) : Prop := w.graceInvoked = some true
 
 /-- 단서: 조약·법률에 따른 출원공개·등록공고가 아니다. 2014. 7. 1. 이후 출원에만 묻는다
-(2014후1341이 옮긴 그 전 제8조 제1항에는 단서가 없다). -/
+(2014후1341이 옮긴 그 전 제8조 제1항에는 단서가 없다). 쇼핑몰 같은 웹페이지의 게시는 출원공개·등록공고가 아니다. -/
 def NotOfficial (w : World) : Prop :=
-  (∃ f, w.filed = some f ∧ f < 20140701) ∨ w.officialPublication ≠ some true
+  (∃ f, w.filed = some f ∧ f < 20140701) ∨ w.officialPublication ≠ some true ∨
+    (w.channel = some .online ∧ w.openWebPosting = true)
 
 /-- 공개의 경위가 예외 사유에 든다. 2005. 7. 1. 이후 출원은 권리자의 디자인이면 경위를 묻지 않는다.
 그 전의 출원은 의사에 반한 공개(91후905가 옮긴 제7조 제1항 제2호)이거나 `oldCauseOk`여야 한다. -/
@@ -391,7 +416,7 @@ def GraceApplies (w : World) : Prop :=
 def NoveltyLost (w : World) : Prop := PriorArt w ∧ SameOrSimilar w ∧ ¬ GraceApplies w
 
 /-- 용이창작의 바탕이 출원 당시 조문에 든다.
-* 2005. 7. 1. 전 출원은 국내에서 널리 알려진 형상 등만 바탕이 된다. 공지된 것만으로는 모자란다(98후706, 2002후2037).
+* 2005. 7. 1. 전 출원은 국내에서 널리 알려진 형상 등만 바탕이 된다. 공지된 것만으로는 모자란다(2014후614·2002후2037이 옮긴 문언).
 * 2005. 7. 1. 이후 출원은 공지디자인 하나 또는 그 결합도 된다(법률 제7289호, 2008후2800).
 * 국외에서 널리 알려진 형상은 2014. 7. 1. 이후 출원부터다(법률 제11848호).
 * 1990. 9. 1. 전 출원은 당시 문언을 보지 못해 `oldBasisOk`를 받는다. -/
@@ -400,19 +425,23 @@ def BasisCounts (w : World) : Prop :=
   match w.basis with
   | some .priorDesigns => f < 19900901 ∨ 20050701 ≤ f
   | some .wellKnownDomestic => True
+  | some .combined => f < 19900901 ∨ 20050701 ≤ f
   | some .wellKnownForeign => 20140701 ≤ f
   | none => False
 
-/-- 쉽게 창작할 수 있다(제33조 제2항). 공지디자인이 바탕이면 그것이 출원 전의 공지디자인이고 예외가 적용되지 않아야 한다. -/
+/-- 쉽게 창작할 수 있다(제33조 제2항). 공지디자인이 바탕이면 그것이 출원 전의 공지디자인이고 예외가 적용되지 않아야 한다.
+널리 알려진 형상이 바탕이고 우선권이 적법하면 우선일을 기준으로 본다([법리] 82후70). -/
 def EasyCreation (w : World) : Prop :=
-  BasisCounts w ∧ w.easy ∧ (w.basis = some .priorDesigns → PriorArt w ∧ ¬ GraceApplies w)
+  BasisCounts w ∧ w.easy ∧
+  (w.basis = some .priorDesigns ∨ w.basis = some .combined → PriorArt w ∧ ¬ GraceApplies w) ∧
+  (w.basis = some .priorDesigns ∨ w.priority = none ∨ ¬ w.priorityOk ∨ w.wellKnownAtPriority)
 
 /-- 먼저 한 출원이 선출원의 지위를 갖는다(제46조 제3항·제4항).
 * 무효·취하된 출원과 무권리자의 출원은 처음부터 없던 것으로 본다.
 * 포기·거절확정된 출원은 그 출원이 2007. 7. 1. 전이면 지위를 잃지 않고(93후1087, 93후1759; 법률 제11848호 부칙 제16조),
   그 뒤면 잃는다. 협의 불성립으로 거절된 출원은 잃지 않는다. -/
 def EarlierStands (w : World) : Prop :=
-  w.earlierNonEntitled = false ∧ ∃ e, w.earlierFiled = some e ∧
+  w.earlierNonEntitled ≠ some true ∧ ∃ e, w.earlierFiled = some e ∧
   match w.earlierStatus with
   | some .withdrawn => False
   | some .abandoned => e < 20070701
@@ -430,8 +459,9 @@ def EarlierDay (w : World) : Prop :=
 def FirstToFileBar (w : World) : Prop :=
   Covered w ∧ EarlierDay w ∧ EarlierStands w ∧ SameOrSimilar w
 
-/-- 무권리자의 출원이다(제3조 제1항 본문, 제121조 제1항 제1호). -/
-def NotEntitled (w : World) : Prop := w.entitledFiler = some false
+/-- 무권리자의 출원이다: 창작자도 승계인도 아니다(제3조 제1항 본문, 제121조 제1항 제1호).
+[법리] 승계인이 출원했으면 출원서에 창작자를 사실과 다르게 적었어도 이 사유가 아니다(2015후1669). -/
+def NotEntitled (w : World) : Prop := ¬ w.filerCreated ∧ w.filerSucceeded = some false
 
 /-- 이 규칙이 다루는 등록요건·무효사유가 하나 있다. -/
 def InvalidGround (w : World) : Prop :=
@@ -439,10 +469,11 @@ def InvalidGround (w : World) : Prop :=
 
 /-! ## 무효심판의 이해관계인 (제121조 제1항) -/
 
-/-- [법리] 권리의 대항을 받았거나 같은 종류의 물품을 제조·판매하는 자는 이해관계인이다(79후95, 98후1358). -/
-def Interested (w : World) : Prop := w.rightAsserted = true ∨ w.sameTrade = true
+/-- [법리] 권리의 대항을 받았거나, 등록디자인과 동일·유사한 디자인의 물품이나 같은 종류의 물품을 제조·판매하는 자,
+그 밖에 직접적이고 현실적인 이해관계가 있는 자는 이해관계인이다(98후1358, 99후1331). -/
+def Interested (w : World) : Prop := w.rightAsserted = true ∨ w.sameTrade = true ∨ w.otherInterest
 
-/-- [법리] 다투지 않기로 합의하면 특별한 사정이 없는 한 이해관계가 없어진다(99후2198, 89후2151). -/
+/-- [법리] 다투지 않기로 합의하면 특별한 사정이 없는 한 이해관계가 없어진다(79후95, 89후2151, 99후2198). -/
 def InterestLost (w : World) : Prop := w.noContestPact = some true ∧ ¬ w.pactException
 
 /-- 무효심판을 청구할 수 있다. 합의가 거론되지 않았거나, 없었거나, 특별한 사정이 있어야 한다. -/
@@ -452,11 +483,15 @@ def Standing (w : World) : Prop :=
 /-! ## 권리범위확인심판 (제122조, 옛 의장법 제69조) -/
 
 /-- 확인의 이익이 없다.
-* [법리] 심결 때 이미 소멸한 권리다(2019후10746).
-* [법리] 적극적 심판에서 상대방이 확인대상디자인을 실시하지 않는다(96후665, 2022후10418). -/
+* [법리] 심결 때 이미 소멸한 권리다(2019후10746, 94후1091).
+* [법리] 적극적 심판에서 상대방이 확인대상디자인을 실시하지도 실시하려 하지도 않는다(96후665, 2022후10418).
+* [법리] 소극적 심판의 청구인은 앞으로 실시하려는 디자인도 대상으로 삼을 수 있다(97후3241). 그래서 실시도 계획도
+  없다고 인정된 때에만 이익이 없다. -/
 def NoScopeInterest (w : World) : Prop :=
   w.scopeKind.isSome = true ∧
-  (w.aliveAtDecision = some false ∨ (w.scopeKind = some .positive ∧ w.practises = some false))
+  (w.aliveAtDecision = some false ∨
+   (w.scopeKind = some .positive ∧ w.practises = some false ∧ w.plansToPractise ≠ some true) ∨
+   (w.scopeKind = some .negative ∧ w.practises = some false ∧ w.plansToPractise = some false))
 
 /-- [법리] 권리범위확인 심결의 취소소송 중에 디자인권이 소멸하면 소의 이익이 없다(2019후10746). -/
 def SuitInterestGone (w : World) : Prop := w.scopeKind.isSome = true ∧ w.endedDuringSuit = true
@@ -471,7 +506,7 @@ def FreeUseBarred (w : World) : Prop := GraceApplies w
 /-- [법리] 확인대상디자인이 자유실시디자인이다: 출원 전의 공지디자인이나 널리 알려진 형상에서 쉽게 실시할 수 있다
 (2016후878, 2002후2037). -/
 def FreelyUsable (w : World) : Prop :=
-  (PriorArt w ∧ w.targetFromPrior ∧ ¬ FreeUseBarred w) ∨ (Covered w ∧ w.targetFromWellKnown)
+  (PriorArt w ∧ w.targetFromPrior ∧ ¬ FreeUseBarred w) ∨ w.targetFromWellKnown
 
 /-- 권리범위에 속하지 않는다. -/
 def OutOfScope (w : World) : Prop := ScopeDenied w ∨ FreelyUsable w ∨ ¬ w.targetSimilar
@@ -497,11 +532,6 @@ def ResJudicata (w : World) : Prop := w.priorFinal = some .merits ∧ w.sameFact
 theorem not_grace_of_not_raised (w : World) (hi : w.graceInvoked = none) : ¬ GraceApplies w := by
   rintro ⟨_, hr, _⟩
   simp [GraceRaised, hi] at hr
-
-theorem not_public_of_confined (w : World) (h : w.confined) : ¬ Public w := fun hp => hp.1 h
-
-theorem not_priorArt_of_confined (w : World) (h : w.confined) : ¬ PriorArt w :=
-  fun hp => not_public_of_confined w h hp.2.2
 
 theorem not_noveltyLost_of_grace (w : World) (h : GraceApplies w) : ¬ NoveltyLost w := fun hn => hn.2.2 h
 

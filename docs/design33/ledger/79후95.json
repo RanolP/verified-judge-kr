@@ -158,7 +158,9 @@
     "goal": "Standing w → w.pactException",
     "proof": "intro h\nrcases h.2 with h | h\n· exact absurd hf.f1 h\n· exact h"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "no_contest"
+   ]
   }
  ]
 }

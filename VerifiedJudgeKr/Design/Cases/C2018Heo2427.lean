@@ -43,10 +43,11 @@ structure Findings (w : World) : Prop where
   f7 : w.scopeKind = some .negative
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ ChannelCounts w ∧ ¬ FreeUseBarred w := by
-  refine ⟨?_, ?_, not_grace_of_not_raised w hf.f6⟩
+theorem partial_holding (w : World) (hf : Findings w) : PriorArt w ∧ ¬ FreeUseBarred w := by
+  refine ⟨⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩, not_grace_of_not_raised w hf.f6⟩
   · simp [BeforeFiling, hf.f1, hf.f2, hf.f5]
-  · simp [ChannelCounts, hf.f1, hf.f3]
+  · simp only [ChannelCounts, hf.f3]
+    exact Or.inl ⟨_, hf.f1, by decide⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -73,8 +74,6 @@ namespace I2
 
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
 [s59] 원문: "선행디자인 8은 이 사건 등록디자인의 출원 전에 공지된 것이라고 판단된다"
-
-**미증명** (vocab_gap): 순환: 피고가 선행디자인 8의 공지성을 다투었다. 규칙의 Public은 비밀을 지킬 의무가 있는 사람들만 본 것이 아니라는 평가(¬ w.confined)를 요구하는데, 이를 받칠 구절은 '불특정 다수인이 볼 수 있는 상태에 놓여 있었다'(s59)는 다툰 결론뿐이다. 게시일과 매체, 비밀 사정이 없으면 공지라는 데까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -90,16 +89,13 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.priority = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ ChannelCounts w ∧ (w.confined ∨ Public w) := by
-  refine ⟨?_, ?_, ?_⟩
+theorem holding (w : World) (hf : Findings w) : PriorArt w := by
+  refine ⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩
   · simp [BeforeFiling, hf.f1, hf.f2, hf.f5]
-  · simp [ChannelCounts, hf.f1, hf.f3]
-  · by_cases h : w.confined
-    · exact Or.inl h
-    · exact Or.inr ⟨h, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩
+  · simp only [ChannelCounts, hf.f3]
+    exact Or.inl ⟨_, hf.f1, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

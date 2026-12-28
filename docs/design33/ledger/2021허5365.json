@@ -655,12 +655,12 @@
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피고들이 다툰 구매자들의 상관습상 비밀유지의무가 없다는 판단(s90, s100), 곧 ¬ w.confined와 공지성을 받아야만 선다. 공개 장소(국내·국외)를 말한 구절도 없어 ChannelCounts가 서지 않고, 구매자인 보호필름 제조업체가 동종업자라는 말도 없다. 출원 전 판매와 예외 주장 없음만 부분 증명했다.",
+   "unproved_reason": "순환: 피고들이 다툰 구매자들의 상관습상 비밀유지의무가 없다는 판단(s90, s100), 곧 공지성을 받아야만 선다. 구매자인 보호필름 제조업체가 동종업자라는 말도 없다. 출원 전 판매와 예외 주장 없음만 부분 증명했다.",
    "model": "filed := some 20190412\npriorBeforeFiling := some true\nchannel := some .known\nscopeKind := some .positive\ntargetFromPrior := True",
    "doctrines_used": [],
    "partial": {
-    "goal": "BeforeFiling w ∧ ¬ FreeUseBarred w",
-    "proof": "refine ⟨?_, not_grace_of_not_raised w hf.f5⟩\nsimp [BeforeFiling, hf.f2, hf.f4]"
+    "goal": "BeforeFiling w ∧ ChannelCounts w ∧ ¬ FreeUseBarred w",
+    "proof": "refine ⟨?_, ?_, not_grace_of_not_raised w hf.f5⟩\n· simp [BeforeFiling, hf.f2, hf.f4]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)"
    },
    "note": "확인의 이익이 없다고 한 뒤 덧붙인 가정 판단이다(s71, s109).",
    "same_case_doctrine": []

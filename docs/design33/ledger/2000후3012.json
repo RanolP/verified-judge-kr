@@ -111,7 +111,7 @@
      "name": "f3",
      "src": "s7",
      "quote": "그 등록의장의 내용을 비밀로 유지하기 위한 약정이나 조치를 취하지 아니하였기에",
-     "prop": "w.noSecrecyArranged = true"
+     "prop": "w.secrecyArranged = some false"
     },
     {
      "name": "f4",
@@ -134,16 +134,16 @@
     "quote": "이 사건 등록의장은 그 출원전에 공지 공용되었다고 판단하였다"
    },
    "note": "대법원이 s11에서 이 판단을 옳다고 했다.",
-   "model": "priorBeforeFiling := some true\ndeliveredToTrade := true\nnoSecrecyArranged := true\nchannel := some .known",
+   "model": "priorBeforeFiling := some true\ndeliveredToTrade := true\nsecrecyArranged := some false\nchannel := some .known",
    "doctrines_used": [
     "trade_delivery"
    ],
    "partial": {
-    "goal": "BeforeFiling w ∧ (w.confined ∨ Public w)",
-    "proof": "refine ⟨by simp only [BeforeFiling, hf.f5]; exact Or.inl hf.f1, ?_⟩\nby_cases hc : w.confined\n· exact Or.inl hc\n· exact Or.inr ⟨hc, Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3⟩)⟩"
+    "goal": "BeforeFiling w ∧ Public w",
+    "proof": "exact ⟨by simp [BeforeFiling, hf.f5, hf.f1], Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3⟩)⟩"
    },
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 비밀로 할 의무 없는 사람이 볼 수 있었다(¬ w.confined, s11)는 판단이 바로 다툰 공지 여부의 핵심인데, 이것을 받아야만 선다. 납품·설치 장소가 국내라는 것도 판결문이 따로 말하지 않는다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "납품·설치한 곳이 국내라는 구절도 출원일도 없어, 당시 조문(국내에서 공지)이 요구하는 장소가 서지 않는다. 출원 전에 비밀 약정 없이 동종업자에게 납품해 공지되었다는 데까지만 부분 증명했다.",
    "same_case_doctrine": [
     "trade_delivery"
    ]

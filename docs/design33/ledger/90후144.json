@@ -106,8 +106,8 @@
    "unproved_reason": "카탈로그를 언제 제작·반포했는지, 등록의장의 출원일이 언제인지, 어디서 반포했는지가 판결문에 없어 출원 전 반포와 장소 요건이 서지 않는다. 비밀을 지킬 사람들만 보았는지도 언급이 없다.",
    "model": "channel := some .printed\ncatalogMade := true",
    "partial": {
-    "goal": "¬ w.confined → Public w",
-    "proof": "intro h\nexact ⟨h, Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl hf.f2⟩))⟩"
+    "goal": "Public w",
+    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl hf.f2⟩))"
    },
    "note": "부분 증명의 뜻: 비밀을 지킬 사람들만 본 것이 아니라면, 카탈로그를 제작했다는 사실만으로 반포된 것이 된다. 이 법리는 이 판결 스스로 밝힌 것이다. 대법원은 반포 사실만 말했고 출원 전이라는 말은 하지 않았다.",
    "same_case_doctrine": [

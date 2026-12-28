@@ -121,7 +121,9 @@
    "status": "proved",
    "model": "scopeKind := some .negative\naliveAtDecision := some false",
    "note": "유사의장이 기본의장과 함께 소멸한다는 합체의 효과는 규칙에 없어 법원이 말한 소멸을 그대로 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "scope_alive"
+   ]
   }
  ]
 }

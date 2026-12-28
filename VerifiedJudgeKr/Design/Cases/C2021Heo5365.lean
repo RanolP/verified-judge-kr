@@ -50,7 +50,7 @@ namespace I2
 법원의 결론: 확인대상디자인이 등록디자인의 권리범위에 속하지 않는다
 [s107] 원문: "확인대상디자인은 이 사건 등록디자인과 대비할 것도 없이 이 사건 등록디자인의 권리범위에 속하지 아니한다"
 
-**미증명** (vocab_gap): 순환: 피고들이 다툰 구매자들의 상관습상 비밀유지의무가 없다는 판단(s90, s100), 곧 ¬ w.confined와 공지성을 받아야만 선다. 공개 장소(국내·국외)를 말한 구절도 없어 ChannelCounts가 서지 않고, 구매자인 보호필름 제조업체가 동종업자라는 말도 없다. 출원 전 판매와 예외 주장 없음만 부분 증명했다.
+**미증명** (vocab_gap): 순환: 피고들이 다툰 구매자들의 상관습상 비밀유지의무가 없다는 판단(s90, s100), 곧 공지성을 받아야만 선다. 구매자인 보호필름 제조업체가 동종업자라는 말도 없다. 출원 전 판매와 예외 주장 없음만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -74,9 +74,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.targetFromPrior
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BeforeFiling w ∧ ¬ FreeUseBarred w := by
-  refine ⟨?_, not_grace_of_not_raised w hf.f5⟩
-  simp [BeforeFiling, hf.f2, hf.f4]
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BeforeFiling w ∧ ChannelCounts w ∧ ¬ FreeUseBarred w := by
+  refine ⟨?_, ?_, not_grace_of_not_raised w hf.f5⟩
+  · simp [BeforeFiling, hf.f2, hf.f4]
+  · simp only [ChannelCounts, hf.f3]
+    exact Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)
 
 #assert_no_extra_axioms partial_holding
 

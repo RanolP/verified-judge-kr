@@ -50,7 +50,7 @@ namespace I2
 법원의 결론: 등록요건을 갖추지 못했다(거절·무효 사유가 있다)
 [s9] 원문: "인용의장과 극히 유사한 것이라고 인정한 다음"
 
-**미증명** (vocab_gap): 순환: 인용의장과 극히 유사하다는 평가(다툼이 없었다는 말이 없다)를 받아야만 선다. 예외가 적용되지 않는다는 점도 증명책임으로 정해져 규칙으로 나오지 않는다. 출원 전에 발간되었다는 부분만 증명했다.
+**미증명** (vocab_gap): 순환: 인용의장과 극히 유사하다는 평가(다툼이 없었다는 말이 없다)를 받아야만 선다. 예외가 적용되지 않는다는 점도 증명책임으로 정해져 규칙으로 나오지 않는다. 출원 전에 발간된 일간신문에 실렸다는 부분만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -65,8 +65,8 @@ structure Findings (w : World) : Prop where
   f4 : w.publiclyIssued = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w := by
-  simp [BeforeFiling, hf.f1, hf.f2]
+theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ Public w := by
+  exact ⟨by simp [BeforeFiling, hf.f1, hf.f2], Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr hf.f4⟩))⟩
 
 #assert_no_extra_axioms partial_holding
 

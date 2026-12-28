@@ -21,12 +21,16 @@ namespace I1
 
 법원의 결론: 주장된 거절·무효 사유가 없다
 [s11] 원문: "등록무효사유에 해당하는 것으로 볼 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: successor_files
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "디자인등록을 받을 수 있는 권리의 승계인에 의하여 출원된 이상" -/
-  f1 : w.entitledFiler = some true
+  f1 : w.filerSucceeded = some true
+  /-- [s11] 원문: "그 출원서에 창작자가 사실과 다르게 기재되어 있다는 사정" -/
+  f2 : w.creatorMisstated = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ NotEntitled w := by
   simp [NotEntitled, hf.f1]
@@ -36,10 +40,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ NotEntitled w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    entitledFiler := some true }
+    filerSucceeded := some true
+    creatorMisstated := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

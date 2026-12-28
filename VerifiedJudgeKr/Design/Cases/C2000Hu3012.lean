@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
 [s8] 원문: "이 사건 등록의장은 그 출원전에 공지 공용되었다고 판단하였다"
 
-**미증명** (vocab_gap): 순환: 비밀로 할 의무 없는 사람이 볼 수 있었다(¬ w.confined, s11)는 판단이 바로 다툰 공지 여부의 핵심인데, 이것을 받아야만 선다. 납품·설치 장소가 국내라는 것도 판결문이 따로 말하지 않는다.
+**미증명** (no_facts): 납품·설치한 곳이 국내라는 구절도 출원일도 없어, 당시 조문(국내에서 공지)이 요구하는 장소가 서지 않는다. 출원 전에 비밀 약정 없이 동종업자에게 납품해 공지되었다는 데까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -32,18 +32,15 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "동종업자인 소외 한국철강 주식회사에 납품하였으며" -/
   f2 : w.deliveredToTrade = true
   /-- [s7] 원문: "그 등록의장의 내용을 비밀로 유지하기 위한 약정이나 조치를 취하지 아니하였기에" -/
-  f3 : w.noSecrecyArranged = true
+  f3 : w.secrecyArranged = some false
   /-- [s11] 원문: "그 소외 회사의 전기로에 설치, 가동됨으로써" -/
   f4 : w.channel = some .known
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.priority = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ (w.confined ∨ Public w) := by
-  refine ⟨by simp only [BeforeFiling, hf.f5]; exact Or.inl hf.f1, ?_⟩
-  by_cases hc : w.confined
-  · exact Or.inl hc
-  · exact Or.inr ⟨hc, Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3⟩)⟩
+theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ Public w := by
+  exact ⟨by simp [BeforeFiling, hf.f5, hf.f1], Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -52,7 +49,7 @@ def model : World :=
   { World.base with
     priorBeforeFiling := some true
     deliveredToTrade := true
-    noSecrecyArranged := true
+    secrecyArranged := some false
     channel := some .known }
 
 theorem consistent : Findings model := by

@@ -183,7 +183,7 @@
     "proof": "refine ⟨?_, ?_, Or.inl hf.f5, not_grace_of_not_raised w hf.f7⟩\n· simp [BeforeFiling, hf.f6, hf.f1]\n· simp [ChannelCounts, hf.f3, hf.f4]"
    },
    "model": "priorBeforeFiling := some true\npriorDate := some 19990820\nchannel := some .known\nplace := some .domestic\nsameShape := true",
-   "note": "s13의 '비밀로 유지되고 관리되었다고 볼만한 증거도 없다'는 증거가 없다는 말이어서 noSecrecyArranged로 옮기지 않았다. s15가 원심의 사실인정을 모두 수긍했다.",
+   "note": "s13의 '비밀로 유지되고 관리되었다고 볼만한 증거도 없다'는 증거가 없다는 말이어서 secrecyArranged로 옮기지 않았다. 동종업자 납품이 아니라 공개된 곳의 설치라 그 갈래를 쓰지도 않는다. s15가 원심의 사실인정을 모두 수긍했다.",
    "same_case_doctrine": []
   }
  ]

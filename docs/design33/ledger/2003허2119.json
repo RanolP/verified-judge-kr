@@ -312,17 +312,23 @@
      "src": "whole",
      "quote": "",
      "prop": "w.priority = none"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.earlierNonEntitled = none"
     }
    ],
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 원고가 다툰 두 의장의 유사(w.similar)를 법원 판단(s46)에서 그대로 받아야만 선다. 또 규칙은 인용의장 4가 무권리자의 출원이 아니라는 사실(earlierNonEntitled = false)을 요구하는데 판결문에 그 말이 없다. 출원일의 앞뒤와, 무권리자 출원이 아니면 선출원의 지위가 있다는 점만 부분 증명했다.",
+   "unproved_reason": "순환: 원고가 다툰 두 의장의 유사(w.similar)를 법원 판단(s46)에서 그대로 받아야만 선다. 인용의장 4가 먼저 출원되어 선출원의 지위가 있다는 점만 부분 증명했다.",
    "model": "filed := some 19991126\nearlierFiled := some 19990721\nearlierStatus := some .registered",
    "doctrines_used": [],
    "partial": {
-    "goal": "Covered w ∧ EarlierDay w ∧ (w.earlierNonEntitled = false → EarlierStands w)",
-    "proof": "refine ⟨⟨19991126, hf.f1, by decide⟩, ⟨19991126, 19990721, hf.f1, hf.f2, by decide, ?_⟩, ?_⟩\n· intro p hp\n  simp [hf.f4] at hp\n· intro h\n  exact ⟨h, 19990721, hf.f2, by simp [hf.f3]⟩"
+    "goal": "Covered w ∧ EarlierDay w ∧ EarlierStands w",
+    "proof": "refine ⟨⟨19991126, hf.f1, by decide⟩, ⟨19991126, 19990721, hf.f1, hf.f2, by decide, ?_⟩, by simp [hf.f5], 19990721, hf.f2, by simp [hf.f3]⟩\nintro p hp\nsimp [hf.f4] at hp"
    },
    "note": "심결은 인용의장 1과의 유사를 이유로 삼았으나 법원은 소송에서 새로 나온 인용의장 4로 판단했다(s43).",
    "same_case_doctrine": []

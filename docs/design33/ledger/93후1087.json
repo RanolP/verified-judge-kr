@@ -121,7 +121,7 @@
      "name": "f4",
      "src": "s12",
      "quote": "먼저 출원을 한 의장으로서의 지위를 잃게 될만한 사유가 있는 것으로는 보이지 아니하고",
-     "prop": "w.earlierNonEntitled = false",
+     "prop": "w.earlierNonEntitled = some false",
      "note": "s10은 지위를 잃는 사유로 무효·취하(제3항)와 무권리자 출원(제4항)을 들었고, 이 구절은 그런 사유가 없다고 보았다."
     },
     {
@@ -140,10 +140,54 @@
    "unproved_reason": "순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부는 상고이유 제2점에서 다투었으므로 전제로 받지 않았다. 날짜가 앞선다는 점과 거절이 확정된 선출원도 지위를 잃지 않는다는 점은 부분 증명했다.",
    "partial": {
     "goal": "EarlierDay w ∧ EarlierStands w",
-    "proof": "refine ⟨⟨19910415, 19850312, hf.f1, hf.f2, by decide, ?_⟩, hf.f4, 19850312, hf.f2, ?_⟩\n· intro p hp\n  simp [hf.f5] at hp\n· simp [hf.f3]"
+    "proof": "refine ⟨⟨19910415, 19850312, hf.f1, hf.f2, by decide, ?_⟩, by simp [hf.f4], 19850312, hf.f2, ?_⟩\n· intro p hp\n  simp [hf.f5] at hp\n· simp [hf.f3]"
    },
-   "model": "filed := some 19910415\nearlierFiled := some 19850312\nearlierStatus := some .refused",
+   "model": "filed := some 19910415\nearlierFiled := some 19850312\nearlierStatus := some .refused\nearlierNonEntitled := some false",
    "note": "부분 증명에 쓴 법리(거절확정된 선출원의 지위)는 이 판결이 출처다.",
+   "same_case_doctrine": [
+    "refused_earlier"
+   ]
+  },
+  {
+   "id": "93후1087-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "상고이유 제1점: 거절사정이 확정된 선출원이 선출원의 지위를 잃는지. 잃지 않는다고 했다.",
+   "court_conclusion": "earlier_stands",
+   "conclusion": {
+    "src": "s12",
+    "quote": "인용의장은 먼저 출원을 한 의장으로서의 지위를 잃지 않는다고 할 것이고"
+   },
+   "findings": [
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "1985.3.12. 의장등록출원 85-3165호로 출원된 인용의장",
+     "prop": "w.earlierFiled = some 19850312"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "그 의장등록출원인이 거절사정에 대하여 항고심판을 청구하지 아니하였음이 인정될 뿐",
+     "prop": "w.earlierStatus = some .refused",
+     "note": "불복하지 않아 거절사정이 확정되었다. s11도 거절사정 확정을 전제로 판단한다."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "먼저 출원을 한 의장으로서의 지위를 잃게 될만한 사유가 있는 것으로는 보이지 아니하고",
+     "prop": "w.earlierNonEntitled = some false",
+     "note": "s10은 지위를 잃는 사유로 무효·취하(제3항)와 무권리자 출원(제4항)을 들었고, 이 구절은 그런 사유가 없다고 보았다."
+    }
+   ],
+   "assessments": [],
+   "status": "proved",
+   "goal": "EarlierStands w",
+   "proof": "exact ⟨by simp [hf.f4], 19850312, hf.f2, by simp [hf.f3]⟩",
+   "model": "earlierFiled := some 19850312\nearlierStatus := some .refused\nearlierNonEntitled := some false",
+   "doctrines_used": [
+    "refused_earlier"
+   ],
    "same_case_doctrine": [
     "refused_earlier"
    ]

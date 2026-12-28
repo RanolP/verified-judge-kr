@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "인용의장에 대하여 거절사정이 확정된 경우" -/
   f2 : w.earlierStatus = some .refused
   /-- [s11] 원문: "위와 같은 예외적인 경우에는 해당하지 않는 것임이 명백하므로" -/
-  f3 : w.earlierNonEntitled = false
+  f3 : w.earlierNonEntitled = some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.priority = none
 
@@ -43,7 +43,7 @@ theorem partial_holding (w : World) (hf : Findings w) : EarlierDay w ∧ ∀ e, 
   · intro p hp
     simp [hf.f4] at hp
   · intro e' he hlt
-    refine ⟨hf.f3, e', he, ?_⟩
+    refine ⟨by simp [hf.f3], e', he, ?_⟩
     simpa [hf.f2] using hlt
 
 #assert_no_extra_axioms partial_holding
@@ -53,7 +53,8 @@ def model : World :=
   { World.base with
     filed := some 2
     earlierFiled := some 1
-    earlierStatus := some .refused }
+    earlierStatus := some .refused
+    earlierNonEntitled := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

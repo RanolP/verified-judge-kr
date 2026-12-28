@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 등록요건을 갖추지 못했다(거절·무효 사유가 있다)
 [s10] 원문: "의장법 제12조 제1항에 의하여 의장등록을 받을 수 없다"
 
-**미증명** (vocab_gap): 순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부가 상고심의 다툼이었다. 또 선출원이 무권리자의 출원이 아니라는 말이 판결문에 없어 EarlierStands도 서지 않는다. 규칙이 다루는 출원이고 인용의장이 다른 날 먼저 출원되었다는 점만 부분 증명했다.
+**미증명** (vocab_gap): 순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부가 상고심의 다툼이었다. 인용의장이 먼저 출원되었고 선출원의 지위를 잃을 사정이 거론되지 않는다는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "심판청구인이 등록출원한 1982년 의장등록출원 제2679호" -/
   f1 : ∃ f, w.filed = some f ∧ 19820101 ≤ f ∧ f ≤ 19821231
@@ -33,12 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : ∃ e, w.earlierFiled = some e ∧ 19760101 ≤ e ∧ e ≤ 19761231
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.priority = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.earlierStatus = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.earlierNonEntitled = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ EarlierDay w := by
+theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ EarlierDay w ∧ EarlierStands w := by
   obtain ⟨f, h1, h2, h3⟩ := hf.f1
   obtain ⟨e, g1, g2, g3⟩ := hf.f2
-  refine ⟨⟨f, h1, Nat.le_trans (by decide) h2⟩, f, e, h1, g1, Nat.lt_of_le_of_lt g3 (Nat.lt_of_lt_of_le (by decide) h2), ?_⟩
+  refine ⟨⟨f, h1, Nat.le_trans (by decide) h2⟩, ⟨f, e, h1, g1, Nat.lt_of_le_of_lt g3 (Nat.lt_of_lt_of_le (by decide) h2), ?_⟩, by simp [hf.f5], e, g1, by simp [hf.f4]⟩
   intro p hp
   simp [hf.f3] at hp
 
@@ -51,7 +55,7 @@ def model : World :=
     earlierFiled := some 19760101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

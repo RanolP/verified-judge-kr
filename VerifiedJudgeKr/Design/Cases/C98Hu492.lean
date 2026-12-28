@@ -39,9 +39,11 @@ structure Findings (w : World) : Prop where
   f5 : w.graceInvoked = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ GraceApplies w ∧ (w.priority = none → BeforeFiling w) ∧ (¬ w.confined → Public w) := by
-  refine ⟨not_grace_of_not_raised w hf.f5, fun hp => ?_, fun hc => ⟨hc, Or.inr (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f3⟩))⟩⟩
-  simp [BeforeFiling, hp, hf.f1]
+theorem partial_holding (w : World) (hf : Findings w) : ¬ GraceApplies w ∧ (w.priority = none → BeforeFiling w) ∧ ChannelCounts w ∧ Public w := by
+  refine ⟨not_grace_of_not_raised w hf.f5, fun hp => ?_, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f3⟩))⟩
+  · simp [BeforeFiling, hp, hf.f1]
+  · simp only [ChannelCounts, hf.f2]
+    exact Or.inr (Or.inr ⟨hf.f1, 19911105, hf.f4, by decide⟩)
 
 #assert_no_extra_axioms partial_holding
 

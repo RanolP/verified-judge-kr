@@ -22,29 +22,31 @@ namespace I1
 법원의 결론: 권리범위확인심판의 확인의 이익이 있다
 [s9] 원문: "장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판을 청구할 이익이 있다"
 
-**미증명** (no_facts): 심결 때 의장권이 존속했는지를 판결문이 말하지 않아, 권리 소멸로 확인의 이익이 없는 경우를 물리칠 수 없다. 법원이 근거로 든 법리(경고를 받았거나 동종 물품을 다루는 자는 소극적 심판의 이해관계인이고, 장래 실시할 의장도 대상이 된다)는 규칙의 확인의 이익 조항에 없다.
+이 판결이 스스로 세운 법리로 증명함: scope_future
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "심판청구인으로서는 장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판을 청구할 이익이 있다" -/
   f1 : w.scopeKind = some .negative
+  /-- [s9] 원문: "장래 실시하고자 하는 (가)호 의장" -/
+  f2 : w.plansToPractise = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.aliveAtDecision = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : NoScopeInterest w → w.aliveAtDecision = some false := by
-  rintro ⟨_, h | ⟨h, _⟩⟩
-  · exact h
-  · simp [hf.f1] at h
+theorem holding (w : World) (hf : Findings w) : ¬ NoScopeInterest w := by
+  simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    scopeKind := some .negative }
+    scopeKind := some .negative
+    plansToPractise := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

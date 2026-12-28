@@ -33,9 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.catalogMade = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ w.confined → Public w := by
-  intro h
-  exact ⟨h, Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl hf.f2⟩))⟩
+theorem partial_holding (w : World) (hf : Findings w) : Public w := by
+  exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl hf.f2⟩))
 
 #assert_no_extra_axioms partial_holding
 

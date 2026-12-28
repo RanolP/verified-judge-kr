@@ -21,29 +21,30 @@ namespace I1
 
 법원의 결론: 권리범위확인심판의 확인의 이익이 있다
 [s34] 원문: "이 사건 권리범위확인 심판청구가 확인의 이익이 없어 부적법하다고 할 수 없다"
-
-**미증명** (no_facts): 심결 때 디자인권이 존속하고 있었다(aliveAtDecision)고 말하는 구절이 없어 결론 전체가 서지 않는다. 소극적 심판이라 상대방이 실시하지 않는다는 각하 사유에는 걸리지 않는다는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "소극적 권리범위확인심판을 청구하였는데" -/
   f1 : w.scopeKind = some .negative
+  /-- [s34] 원문: "장래 실시하고자 하는 디자인" -/
+  f2 : w.plansToPractise = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.aliveAtDecision = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ (w.scopeKind = some .positive ∧ w.practises = some false) := by
-  rintro ⟨h, _⟩
-  simp [hf.f1] at h
+theorem holding (w : World) (hf : Findings w) : ¬ NoScopeInterest w := by
+  simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    scopeKind := some .negative }
+    scopeKind := some .negative
+    plansToPractise := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

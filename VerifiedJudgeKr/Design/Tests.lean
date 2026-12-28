@@ -88,11 +88,11 @@ example : ¬ BeforeFiling { World.base with
 
 /-- 국외 공지는 1998. 3. 1. 출원부터, 인터넷은 2001. 7. 1. 출원부터 센다. -/
 example : ¬ ChannelCounts { World.base with filed := some 19980228, channel := some .known, place := some .foreign } := by
-  simp [ChannelCounts, World.base]
+  simp [ChannelCounts, FiledFrom, World.base]
 example : ChannelCounts { World.base with filed := some 19980301, channel := some .known, place := some .foreign } :=
-  Or.inr ⟨rfl, _, rfl, by decide⟩
+  Or.inr (Or.inl ⟨_, rfl, by decide⟩)
 example : ¬ ChannelCounts { World.base with filed := some 20010630, channel := some .online } := by
-  simp [ChannelCounts, World.base]
+  simp [ChannelCounts, FiledFrom, World.base]
 
 /-! ## 용이창작의 바탕 -/
 
@@ -108,9 +108,9 @@ example : ¬ BasisCounts { World.base with filed := some 20140630, basis := some
 def earlier (e : Date) (s : EarlierStatus) : World :=
   { World.base with filed := some 20100101, earlierFiled := some e, earlierStatus := some s, similar := True }
 
-example : EarlierStands (earlier 20070630 .refused) := ⟨rfl, _, rfl, show 20070630 < 20070701 by decide⟩
+example : EarlierStands (earlier 20070630 .refused) := ⟨by decide, _, rfl, show 20070630 < 20070701 by decide⟩
 example : ¬ EarlierStands (earlier 20070701 .refused) := by rintro ⟨_, e, he, h⟩; cases he; exact absurd (show 20070701 < 20070701 from h) (by decide)
-example : EarlierStands (earlier 20070701 .refusedNoAgreement) := ⟨rfl, _, rfl, trivial⟩
+example : EarlierStands (earlier 20070701 .refusedNoAgreement) := ⟨by decide, _, rfl, trivial⟩
 example : ¬ EarlierStands (earlier 19900101 .withdrawn) := by rintro ⟨_, e, he, h⟩; exact h
 /-- 같은 날 출원은 제46조 제1항에 걸리지 않는다(제2항은 옮기지 않았다). -/
 example : ¬ FirstToFileBar (earlier 20100101 .registered) := by
@@ -129,6 +129,24 @@ example : ¬ SuitTimely (suit 20240130 20240301) := by
 example : SuitLate (suit 20240130 20240301) := ⟨_, _, rfl, rfl, by decide, by simp [suit, World.base]⟩
 /-- 송달일을 모르면 어느 쪽도 나오지 않는다. -/
 example : ¬ SuitTimely World.base ∧ ¬ SuitLate World.base := by simp [SuitTimely, SuitLate, World.base]
+
+/-! ## 확인의 이익 -/
+
+/-- 지금 실시하지 않아도 실시하려는 상대방에게는 확인의 이익이 있다. -/
+example : ¬ NoScopeInterest { World.base with
+    scopeKind := some .positive, practises := some false, plansToPractise := some true } := by
+  simp [NoScopeInterest, World.base]
+/-- 소극적 심판에서 계획을 모르면 이익이 없다고 하지 않는다. -/
+example : ¬ NoScopeInterest { World.base with scopeKind := some .negative, practises := some false } := by
+  simp [NoScopeInterest, World.base]
+
+/-! ## 공지 -/
+
+/-- 납품했어도 비밀 약정이 있었거나 그 유무를 모르면 납품만으로 공지가 되지 않는다. -/
+example : ¬ Public { World.base with channel := some .known, deliveredToTrade := true, secrecyArranged := some true } := by
+  simp [Public, World.base]
+example : ¬ Public { World.base with channel := some .known, deliveredToTrade := true } := by simp [Public, World.base]
+example : ¬ Public { World.base with openToPublic := True, confined := True } := by simp [Public, World.base]
 
 /-! ## 사실이 없으면 결론도 없다 -/
 

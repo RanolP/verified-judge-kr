@@ -94,23 +94,32 @@
      "quote": "심판청구인으로서는 장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판을 청구할 이익이 있다",
      "prop": "w.scopeKind = some .negative",
      "note": "의장권자가 아닌 쪽이 자기가 실시하려는 의장에 대해 청구한 소극적 심판이다. 청구의 종류만 옮겼고 이익이 있다는 판단은 옮기지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "장래 실시하고자 하는 (가)호 의장",
+     "prop": "w.plansToPractise = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.aliveAtDecision = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "scope_alive",
-    "scope_practised"
+    "scope_future"
    ],
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "심결 때 의장권이 존속했는지를 판결문이 말하지 않아, 권리 소멸로 확인의 이익이 없는 경우를 물리칠 수 없다. 법원이 근거로 든 법리(경고를 받았거나 동종 물품을 다루는 자는 소극적 심판의 이해관계인이고, 장래 실시할 의장도 대상이 된다)는 규칙의 확인의 이익 조항에 없다.",
-   "model": "scopeKind := some .negative",
-   "partial": {
-    "goal": "NoScopeInterest w → w.aliveAtDecision = some false",
-    "proof": "rintro ⟨_, h | ⟨h, _⟩⟩\n· exact h\n· simp [hf.f1] at h"
-   },
+   "status": "proved",
+   "model": "scopeKind := some .negative\nplansToPractise := some true",
    "note": "부분 증명의 뜻: 소극적 심판이므로 현재 실시하지 않는다는 사정으로는 확인의 이익이 없어지지 않는다. 남는 사유는 권리 소멸뿐이다. 동종 물품 제조·판매와 경고장 사실은 무효심판 청구인용 필드뿐이라 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "scope_future"
+   ],
+   "goal": "¬ NoScopeInterest w",
+   "proof": "simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]"
   },
   {
    "id": "97후3241-2",

@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: scope_practised
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위와 같은 (가)호 의장이 이 사건 등록의장의 권리범위에 속한다는 심결이 확정된다고 하더라도" -/
   f1 : w.scopeKind = some .positive
   /-- [s9] 원문: "피심판청구인이 현재 실시하고 있는 의장은 (가)호 의장과는 동일성이 없는 (나)호 의장인 사실이 인정되고" -/
   f2 : w.practises = some false
+  /-- [s9] 원문: "장래에 (가)호 의장을 실시할 가능성이 있다는 점에 대한 아무런 입증이 없는바" -/
+  f3 : w.plansToPractise = some false
 
 theorem holding (w : World) (hf : Findings w) : NoScopeInterest w := by
-  exact ⟨by simp [hf.f1], Or.inr ⟨hf.f1, hf.f2⟩⟩
+  exact ⟨by simp [hf.f1], Or.inr (Or.inl ⟨hf.f1, hf.f2, by simp [hf.f3]⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : NoScopeInterest w := by
 def model : World :=
   { World.base with
     scopeKind := some .positive
-    practises := some false }
+    practises := some false
+    plansToPractise := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

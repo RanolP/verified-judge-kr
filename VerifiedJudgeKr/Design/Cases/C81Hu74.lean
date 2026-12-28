@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
 [s13] 원문: "그 신규성 내지 비밀성을 잃어 공지로 된다고 할 것인즉"
 
-**미증명** (vocab_gap): 순환: 납품받은 법인의 직원에게 비밀유지의무가 있다는 주장을 물리친 평가(¬ confined)를 받아야만 선다. 비밀 약정은 '증거를 찾아볼 수 없다'고만 했고(s10), 납품한 곳이 국내라는 문장도 없다. 출원 전에 납품했다는 부분만 증명했다.
+**미증명** (no_facts): 납품한 곳이 국내라는 구절도 출원일도 없어 당시 조문(국내에서 공지)의 장소 요건이 서지 않는다. 비밀 약정의 증거 없이 동종업자에게 납품해 공지되었다는 데까지만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.priority = none
@@ -35,10 +35,14 @@ structure Findings (w : World) : Prop where
   f3 : w.deliveredToTrade = true
   /-- [s13] 원문: "본건 의장과 동일한 형상 모양의 물품" -/
   f4 : w.sameShape = true
+  /-- [s10] 원문: "일건 기록에서 그와 같은 증거를 찾아볼 수 없으므로" -/
+  f5 : w.secrecyArranged = some false
+  /-- [s13] 원문: "동종업자에게 납품한 사실" -/
+  f6 : w.channel = some .known
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w := by
-  simp [BeforeFiling, hf.f1, hf.f2]
+theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ Public w := by
+  exact ⟨by simp [BeforeFiling, hf.f1, hf.f2], Or.inr (Or.inl ⟨hf.f6, hf.f3, hf.f5⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,10 +51,12 @@ def model : World :=
   { World.base with
     priorBeforeFiling := some true
     deliveredToTrade := true
-    sameShape := true }
+    sameShape := true
+    secrecyArranged := some false
+    channel := some .known }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

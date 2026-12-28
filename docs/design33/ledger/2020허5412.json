@@ -420,7 +420,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 불특정 다수인이 인식할 수 있었고(openToPublic) 받은 사람들에게 비밀유지의무가 없었다(¬ confined)는 다툰 평가를 받아야만 선다. 비밀유지약정은 '인정하기 부족'하다고만 해서 noSecrecyArranged로 옮기지 않았다. 출원 전에 보냈다는 날짜 부분만 증명했다.",
+   "unproved_reason": "순환: 불특정 다수인이 인식할 수 있었고(openToPublic) 받은 사람들에게 비밀유지의무가 없었다(¬ confined)는 다툰 평가를 받아야만 선다. 비밀유지약정은 '인정하기 부족'하다고만 해서 secrecyArranged로 옮기지 않았다(묵시적 비밀유지의무 자체가 다툰 점이다). 출원 전에 보냈다는 날짜 부분만 증명했다.",
    "partial": {
     "goal": "BeforeFiling w",
     "proof": "simp only [BeforeFiling, hf.f1]\nexact Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩"

@@ -104,7 +104,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 피고 실시의장을 널리 알려진 형상·모양의 결합으로 쉽게 창작할 수 있다는 판단(w.targetFromWellKnown)이 곧 다툰 쟁점이고, 이를 전제로 받아야만 결론이 선다. 또 출원일이 판결문에 없어 규칙의 Covered도 서지 않는다.",
+   "unproved_reason": "순환: 피고 실시의장을 널리 알려진 형상·모양의 결합으로 쉽게 창작할 수 있다는 판단(w.targetFromWellKnown)이 곧 다툰 쟁점이고, 이를 전제로 받아야만 결론이 선다.",
    "same_case_doctrine": []
   }
  ]

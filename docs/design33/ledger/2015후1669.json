@@ -132,18 +132,27 @@
      "name": "f1",
      "src": "s11",
      "quote": "디자인등록을 받을 수 있는 권리의 승계인에 의하여 출원된 이상",
-     "prop": "w.entitledFiler = some true",
-     "note": "원심의 인정이고 s13이 증거에 비추어 정당하다고 수긍했다."
+     "prop": "w.filerSucceeded = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "그 출원서에 창작자가 사실과 다르게 기재되어 있다는 사정",
+     "prop": "w.creatorMisstated = true"
     }
    ],
    "assessments": [],
    "goal": "¬ NotEntitled w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "successor_files"
+   ],
    "status": "proved",
    "proof": "simp [NotEntitled, hf.f1]",
-   "model": "entitledFiler := some true",
+   "model": "filerSucceeded := some true\ncreatorMisstated := true",
    "note": "원고가 다툰 것은 창작자를 사실과 다르게 적으면 무효사유가 되는지다. 규칙은 출원인이 권리자인지만 묻고 창작자 기재는 묻지 않으므로 법원과 같은 결론이 된다. 창작자 허위 기재 자체를 담는 어휘는 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "successor_files"
+   ]
   },
   {
    "id": "2015후1669-2",

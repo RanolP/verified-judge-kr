@@ -132,16 +132,28 @@
      "src": "whole",
      "prop": "w.priority = none",
      "quote": ""
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.earlierStatus = none"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.earlierNonEntitled = none"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부가 상고심의 다툼이었다. 또 선출원이 무권리자의 출원이 아니라는 말이 판결문에 없어 EarlierStands도 서지 않는다. 규칙이 다루는 출원이고 인용의장이 다른 날 먼저 출원되었다는 점만 부분 증명했다.",
+   "unproved_reason": "순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부가 상고심의 다툼이었다. 인용의장이 먼저 출원되었고 선출원의 지위를 잃을 사정이 거론되지 않는다는 점만 부분 증명했다.",
    "partial": {
-    "goal": "Covered w ∧ EarlierDay w",
-    "proof": "obtain ⟨f, h1, h2, h3⟩ := hf.f1\nobtain ⟨e, g1, g2, g3⟩ := hf.f2\nrefine ⟨⟨f, h1, Nat.le_trans (by decide) h2⟩, f, e, h1, g1, Nat.lt_of_le_of_lt g3 (Nat.lt_of_lt_of_le (by decide) h2), ?_⟩\nintro p hp\nsimp [hf.f3] at hp"
+    "goal": "Covered w ∧ EarlierDay w ∧ EarlierStands w",
+    "proof": "obtain ⟨f, h1, h2, h3⟩ := hf.f1\nobtain ⟨e, g1, g2, g3⟩ := hf.f2\nrefine ⟨⟨f, h1, Nat.le_trans (by decide) h2⟩, ⟨f, e, h1, g1, Nat.lt_of_le_of_lt g3 (Nat.lt_of_lt_of_le (by decide) h2), ?_⟩, by simp [hf.f5], e, g1, by simp [hf.f4]⟩\nintro p hp\nsimp [hf.f3] at hp"
    },
    "model": "filed := some 19820101\nearlierFiled := some 19760101",
    "note": "판결문은 근거 조문을 의장법 제12조 제1항으로 적었다.",

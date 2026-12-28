@@ -114,30 +114,23 @@
      "src": "s10",
      "quote": "피고들의 이 사건 적극적 권리범위 확인심판 청구",
      "prop": "w.scopeKind = some .positive"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "확인대상 디자인은 이 사건 심결 당시 원고가 실시하고 있는 디자인이라고 할 수 없으므로",
-     "prop": "w.practises = some false",
-     "note": "원심의 인정을 대법원이 s11에서 받아들였다. 실시 여부는 다투어졌지만, 대법원이 s9에서 유사 판단이 아니라 \"사실 확정에 관한 것\"이라고 했으므로 인정사실로 옮겼다."
     }
    ],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s10",
     "quote": "피고들의 이 사건 적극적 권리범위 확인심판 청구는 확인의 이익이 없어 부적법하다"
    },
-   "goal": "NoScopeInterest w",
    "doctrines_used": [
     "scope_practised"
    ],
-   "proof": "exact ⟨by simp [hf.f1], Or.inr ⟨hf.f1, hf.f2⟩⟩",
-   "model": "scopeKind := some .positive\npractises := some false",
+   "model": "scopeKind := some .positive",
    "same_case_doctrine": [
     "scope_practised"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 상대방이 확인대상디자인을 실시하지 않는다는 것(practises = some false)은 실시 디자인과 확인대상디자인이 같은지를 다툰 결과다. 대법원은 이것을 \"사실 확정에 관한 것\"이라 했지만, 상고이유로 다툰 바로 그 점이라 전제로 받지 않는다."
   }
  ]
 }
