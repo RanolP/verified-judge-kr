@@ -1,0 +1,204 @@
+{
+ "case": "2011두22273",
+ "area": "opens65",
+ "module": "C2011Du22273",
+ "source": "일반행정/대법원/대법원_2013-10-31_2011두22273.md",
+ "source_sha256": "70c33b74476d94dc927af49acef27fd333099bf485b1773a74af4b803ce577ac",
+ "court": "대법원",
+ "date": "2013-10-31",
+ "title": "퇴직연금등감액지급처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "공무원연금법 제64조 제1항 제1호, 부칙(2009. 12. 31.) 제1조, 구 사면법(2012. 2. 10. 법률 제11301호로 개정되기 전의 것) 제5조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 공무원연금공단",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고법 2011. 9. 1. 선고 2011누2967 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심판결 중 퇴직연금 환수처분에 관한 부분을 파기하고, 이 부분 사건을 서울고등법원에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "나머지 상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  1. 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "가. 공무원연금법(2009. 12. 31. 법률 제9905호로 개정된 것) 제64조 제1항 제1호(이하 ‘이 사건 감액규정’이라 한다)는, 공무원이거나 공무원이었던 자가 ‘재직 중의 사유로 금고 이상의 형을 받은 경우(직무와 관련이 없는 과실로 인한 경우 및 소속 상관의 정당한 직무상의 명령에 따르다가 과실로 인한 경우는 제외한다)’에는 퇴직급여 및 퇴직수당의 일부를 감액하여 지급한다고 규정하고 있다.",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "원심은, 그 판시와 같이 이 사건 감액규정이 퇴직급여 등의 감액사유의 제외사유로서 금고 이상의 형을 받은 범죄사실이 ‘직무와 관련이 없는 경우’와 ‘과실로 인한 경우’를 따로 규정한 것이 아니라 ‘직무와 관련이 없는 과실로 인한 경우’ 등에 해당하는 경우만을 감액사유에서 제외한 것이라고 보고, 원고가 금고 이상의 형을 선고받은 범죄사실이 고의에 의한 범죄로서 ‘재직 중의 사유로 금고 이상의 형을 받은 경우’에 포함되고 ‘직무와 관련이 없는 과실로 인하여 금고 이상의 형을 받은 경우’에는 해당하지 아니한다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "앞서 본 관련 법률 규정의 문언과 그 입법 취지 등에 비추어 기록을 살펴보면 원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고, 거기에 상고이유의 주장과 같이 이 사건 감액규정상 ‘재직 중의 사유’의 의미나 감액 제외사유로서의 ‘직무와 관련이 없는 과실’의 의미에 관한 법률해석을 그르쳐 판결 결과에 영향을 미친 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "나. 관련 법률 규정과 법리에 비추어 살펴보면, 원고가 2003. 8. 15. 사면 및 복권을 받아 원고에 대한 형의 선고의 효력이 상실되었으므로 이 사건 감액규정에 정한 ‘재직 중의 사유로 금고 이상의 형을 받은 경우’에 해당하지 아니한다는 원고의 주장을 배척한 원심의 조치는 정당한 것으로 수긍할 수 있고, 거기에 상고이유의 주장과 같이 구 사면법(2012. 2. 10. 법률 제11301호로 개정되기 전의 것) 제5조 제2항의 해석이나 그 적용을 잘못하여 판결에 영향을 미친 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "2. 직권으로 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "헌법재판소는 2013. 8. 29. 공무원연금법(2009. 12. 31. 법률 제9905호) 부칙 제1조 단서(이하 ‘이 사건 부칙규정’이라 한다) 등이 소급입법금지원칙을 위반하여 재산권을 침해한다는 이유로 헌법에 위반된다고 결정하였다(헌법재판소 2013. 8. 29. 선고 2010헌바354 등 결정 참조).",
+   "class": "fact"
+  },
+  {
+   "id": "s14",
+   "text": "원심판결 이유와 기록에 의하면, 피고는 이 사건 부칙규정 및 이 사건 감액규정 등에 터잡아 원고에 대하여 2009년에 지급받은 퇴직연금의 1/2 상당액을 환수하는 처분을 하였고, 그 환수처분의 취소도 구하는 이 사건 소송은 위와 같은 헌법재판소의 위헌결정 이전에 이 사건 부칙규정이 재판의 전제가 되어 법원에 계속되어 있었음을 알 수 있으므로, 헌법재판소의 위헌결정의 효력은 이 사건에도 미친다.",
+   "class": "fact"
+  },
+  {
+   "id": "s15",
+   "text": "그런데 원심은 위헌결정으로 효력을 상실하게 된 이 사건 부칙규정을 적용하여 그 판시와 같이 원고의 청구 중 위와 같은 퇴직연금 환수처분의 취소를 구하는 부분까지 기각한 제1심판결을 유지하였으므로, 이러한 원심의 조치는 위법함을 면할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "3. 그러므로 원심판결 중 퇴직연금 환수처분에 관한 부분을 파기하고, 이 부분 사건을 다시 심리·판단하게 하기 위하여 원심법원에 환송하기로 하며, 나머지 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 김소영(재판장) 신영철 이상훈(주심) 김용덕",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2011두22273-1",
+   "set": "calibration",
+   "old_expect": "no_reduce",
+   "old_note": "2009년 지급분 환수",
+   "court_conclusion": "no_reduce",
+   "conclusion": {
+    "src": "s15",
+    "quote": "위헌결정으로 효력을 상실하게 된 이 사건 부칙규정을 적용하여 그 판시와 같이 원고의 청구 중 위와 같은 퇴직연금 환수처분의 취소를 구하는 부분까지 기각한 제1심판결을 유지하였으므로, 이러한 원심의 조치는 위법함을 면할 수 없다"
+   },
+   "note": "파기환송이지만 2009년분 환수의 근거가 없다는 판단은 확정적이다.",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "피고는 이 사건 부칙규정 및 이 사건 감액규정 등에 터잡아",
+     "prop": "w.scheme = some .civil",
+     "note": "이 사건 감액규정은 공무원연금법 제64조 제1항 제1호다(s8)."
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "2009년에 지급받은 퇴직연금의 1/2 상당액을 환수하는 처분",
+     "prop": "w.part = some .whole",
+     "note": "2009년에 받은 퇴직연금 전체를 대상으로 한 처분이다."
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "이 사건 감액규정 등에 터잡아 원고에 대하여",
+     "prop": "w.reason = some .sentence"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "2009년에 지급받은 퇴직연금의 1/2 상당액을 환수",
+     "prop": "∃ a b, w.dueFrom = some a ∧ w.dueTo = some (.until_ b) ∧ 200901 ≤ a ∧ a ≤ b ∧ b ≤ 200912",
+     "note": "첫 달과 끝 달은 적혀 있지 않아 2009년 안이라고만 적었다."
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "위헌결정 이전에 이 사건 부칙규정이 재판의 전제가 되어 법원에 계속되어 있었음을 알 수 있으므로",
+     "prop": "w.suitStage = some .pending"
+    }
+   ],
+   "doctrines_used": [
+    "struck_reaches_pending"
+   ],
+   "status": "proved",
+   "goal": "NowhereReduced w",
+   "proof": "obtain ⟨a, b, ha, hb, h1, h2, h3⟩ := hf.f4\nexact nowhereReduced_2009 w hf.f5 hf.f3 (by simp [Governs, hf.f1, hf.f2]) ha hb h1 h2 h3",
+   "model": "scheme := some .civil\npart := some .whole\nreason := some .sentence\ndueFrom := some 200901\ndueTo := some (.until_ 200912)\nsuitStage := some .pending",
+   "same_case_doctrine": [
+    "struck_reaches_pending"
+   ]
+  },
+  {
+   "id": "2011두22273-2",
+   "set": "calibration",
+   "old_expect": "ground",
+   "old_note": "고의범·사면",
+   "court_conclusion": "ground",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
+   },
+   "note": "사면·복권(s11)은 배척된 원고 주장 안에만 나오므로 인정사실로 옮기지 않았다.",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "원고가 금고 이상의 형을 선고받은",
+     "prop": "w.penalty = some .imprisonment"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "범죄사실이 고의에 의한 범죄로서",
+     "prop": "∃ cs, w.crimes = some cs ∧ ∀ c ∈ cs, c.fault = .intent"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "이 사건 감액규정 등에 터잡아",
+     "prop": "w.reason = some .sentence"
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "범행 시기와 형이 확정된 사실을 말하는 인정사실이 없다. \"재직 중의 사유\"에 포함된다는 구절(s9)은 다툰 결론 자체여서 범행 시기의 전제로 쓰면 순환이다. 과실범 제외에 들지 않는다는 점만 부분증명했다.",
+   "partial": {
+    "goal": "∃ cs, w.crimes = some cs ∧ ∀ c ∈ cs, ¬ ExemptNegligence w c",
+    "proof": "obtain ⟨cs, hc, h⟩ := hf.f2\nexact ⟨cs, hc, fun c hm he => by simp [ExemptNegligence, h c hm] at he⟩"
+   },
+   "model": "reason := some .sentence\npenalty := some .imprisonment\ncrimes := some [⟨.inService, .intent, false⟩]",
+   "same_case_doctrine": []
+  }
+ ]
+}

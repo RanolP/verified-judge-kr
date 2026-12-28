@@ -1,0 +1,67 @@
+import VerifiedJudgeKr.Admin.PublicPension.Rules
+
+/-!
+# 대법원 2006-01-26 선고 2005두8740 (퇴직급여환수처분취소)
+
+원문: precedent-kr `일반행정/대법원/대법원_2006-01-26_2005두8740.md` (sha256 `282e1b69e1dd14d2…`).
+원심: 서울고등법원 2005-06-22 선고 2004누20820, precedent-kr `일반행정/하급심/서울고등법원_2005-06-22_2004누20820.md` (sha256 `7acf7d017a46677f…`).
+문장 대장: `docs/opens65/ledger/2005두8740.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Admin.PublicPension.Cases.C2005Du8740
+
+namespace I1
+
+/-!
+## 쟁점 2005두8740-1 — 보정용
+
+법원의 결론: 급여 감액사유에 해당한다
+[s8] 원문: "이 사건 퇴직급여환수처분이 적법하다고 본 결론에 있어서는 옳다고 할 것이므로"
+
+이 판결이 스스로 세운 법리로 증명함: concurrent_crimes
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+structure Findings (w : World) : Prop where
+  /-- [원심 서울고등법원 2005-06-22 선고 2004누20820 · a16] 원문: "원고는 1965. 9. 30. 공무원에 임용된 후"
+  상급심에서 파기·배척되지 않음: 상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다. -/
+  f1 : w.scheme = some .civil
+  /-- [원심 서울고등법원 2005-06-22 선고 2004누20820 · a74] 원문: "피고는 원고가 재직 중의 사유로 금고 이상의 형을 선고받아 그 판결이 확정되었다는 이유로"
+  상급심에서 파기·배척되지 않음: 상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다. -/
+  f2 : w.reason = some .sentence
+  /-- [s8] 원문: "징역 8월을 선고받은 이 사건에서" -/
+  f3 : w.penalty = some .imprisonment
+  /-- [원심 서울고등법원 2005-06-22 선고 2004누20820 · a20] 원문: "그 판결은 8일 후 그대로 확정되었다"
+  상급심에서 파기·배척되지 않음: 상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다. -/
+  f4 : w.final = some true
+  /-- [s8] 원문: "원고가 재직 중 및 퇴직 후의 공직선거 및 선거부정방지법 위반죄에 대하여" -/
+  f5 : ∃ cs, w.crimes = some cs ∧ (∃ c ∈ cs, c.time = .inService) ∧ (∃ c ∈ cs, c.time = .afterExit)
+
+theorem holding (w : World) (hf : Findings w) : Ground w .old := by
+  obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5
+  exact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ht], fun h => by cases h⟩, Or.inl hf.f1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    scheme := some .civil
+    reason := some .sentence
+    penalty := some .imprisonment
+    final := some true
+    crimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Admin.PublicPension.Cases.C2005Du8740
