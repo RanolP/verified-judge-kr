@@ -100,26 +100,24 @@
      "src": "s7",
      "quote": "원고가 이 사건 토지를 점용하게 된 사실",
      "prop": "w.use = some .direct"
-    },
-    {
-     "name": "f4",
-     "src": "s7",
-     "quote": "점유할 아무런 권원이 없음에도 불구하고 1991.1.30. 원고에게 이 사건 토지 및 이에 인접한 건물 등을 임대보증금 35,000,000원, 월 임료 700,000원, 기간은 2년으로 정하여 임대함으로써",
-     "prop": "w.permit = some .fromThirdParty"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "third_party_no_effect"
    ],
-   "model": "regime := .localGov\nproperty := some .localOwned\nuse := some .direct\npermit := some .fromThirdParty",
+   "model": "regime := .localGov\nproperty := some .localOwned\nuse := some .direct",
    "note": "파기환송이지만 부과가 정당하다는 결론을 냈다. 원심의 사실인정은 다투어지지 않았고 이 법원은 그 법적 효과만 달리 보았다. 권원 없는 사람에게서 빌린 사실에서, 이 판결이 세운 법리(그 임대차는 관리청에 효력이 없다)로 끌어냈다. 관리청의 승인이 없었다는 말은 따로 없으나 빌려준 사람이 권원이 없다고 했다. 다툰 점은 변상금을 직접점유자와 임대인 가운데 누구에게 부과하는지이고 빠지는 사유가 아니다. \"전액\" 부분은 증명한 명제가 말하지 않는다.",
-   "status": "proved",
-   "goal": "Liable w",
-   "proof": "refine ⟨?_, ?_, ?_⟩\n· simp [Covered, hf.f1, hf.f2]\n· simp [Occupies, hf.f3]\n· simp [Unpermitted, hf.f4]",
+   "status": "unproved",
    "same_case_doctrine": [
     "third_party_no_effect"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "관리청의 승인 없이 빌렸다는 구절이 없다(97누8021과 같은 기준). 빌려준 사람에게 권원이 없었다는 사실만으로 어휘의 fromThirdParty를 적으면 구절보다 더 말한다. 결론도 \"변상금 전액을 부과한 것은 정당하다\"여서 본문 요건보다 넓다.",
+   "partial": {
+    "goal": "Covered w ∧ Occupies w",
+    "proof": "exact ⟨by simp [Covered, hf.f1, hf.f2], by simp [Occupies, hf.f3]⟩"
+   }
   }
  ]
 }

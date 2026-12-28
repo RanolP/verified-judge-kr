@@ -141,7 +141,7 @@
    "status": "proved",
    "proof": "exact excluded_of_ground w hf.f1 (by decide) (Or.inl hf.f3)",
    "model": "ground := some .buildingSplit\nuse := some .ownsStructure",
-   "note": "원심의 사실인정은 이 법원이 그대로 받아 판단했다(s10 \"사실이 원심이 인정한 바와 같다면\", s14). 원고가 법정지상권자라는 원심의 법률판단은 부적절하다고 했으므로 쓰지 않았다. 다툰 것은 이 사실의 법적 효과다.",
+   "note": "원심의 사실인정은 이 법원이 그대로 받아 판단했다(s10 \"사실이 원심이 인정한 바와 같다면\", s14). 원고가 법정지상권자라는 원심의 법률판단은 부적절하다고 했으므로 쓰지 않았다. 다툰 것은 이 사실의 법적 효과다. 대지에 관하여 대부계약을 맺은 일이 있었다는 말은 판결문에 없다. 법원은 \"특별한 사정이 없는 한\"이라고 했다.",
    "same_case_doctrine": [
     "building_split",
     "justified_status"

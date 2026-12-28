@@ -22,29 +22,27 @@ namespace I1
 법원의 결론: 변상금 부과 대상이 아니다
 [s31] 원문: "원고가 개정 도로법 시행 전에 고의·과실이 없이 도로점용허가를 받지 아니하고 도로를 점용한 기간에 대하여 변상금을 징수할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: road_no_fault_retro
+**미증명** (vocab_gap): 순환: 도로법상 통보가 2016. 6. 21.에 처음 있었다는 것은 2012년 사전통지가 도로법상 통보가 아니라는 이 법원의 평가(s28·s29)를 담고 있고, 그것이 결론을 정한다. 그 날짜를 조건으로 남기고, 그때 규칙(부칙 제9조와 제72조 제2항)이 같은 결론을 낸다는 데까지 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "개정 도로법 제72조 제1항에 근거하여 변상금을 부과하겠다는 사전통지를 한 다음" -/
   f1 : w.regime = .road
-  /-- [s30] 원문: "개정 도로법이 시행된 후인 2016. 6. 21.경 비로소 도로관리청으로서 원고에게 이 사건 처분을 하기 위하여 도로법상 도로의 초과점용 등의 사실을 알리는 사전통지를 하였다" -/
-  f2 : w.roadNotice = some 20160621
   /-- [s26] 원문: "‘2011. 7. 1.부터 2011. 9. 3.까지’의 기간에 대하여" -/
   f3 : w.useFrom = some 20110701 ∧ w.useTo = some 20110903
-  /-- [s22] 원문: "원고 소유의 이 사건 건물 중 일부가 도로점용허가를 받지 않고" -/
-  f4 : w.permit = some .never
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "고의·과실 없이 도로점용허가를 받지 아니하고 이 사건 무허가점용 부분을 점용한" -/
   a1 : w.noFault
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded w := by
-  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.roadNotice = some 20160621 → Excluded w := by
+  intro hn
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hn, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -57,7 +55,7 @@ def model : World :=
     noFault := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

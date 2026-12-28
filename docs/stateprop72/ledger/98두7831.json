@@ -101,7 +101,7 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "국유재산법 제51조 제1항의 변상금 부과대상",
+     "quote": "국유재산법 제51조 제1항",
      "prop": "w.regime = .state"
     },
     {
@@ -118,8 +118,8 @@
     },
     {
      "name": "f4",
-     "src": "s8",
-     "quote": "관리청의 승인 없이 그 사용수익권자로부터 그 점유를 양수하였음",
+     "src": "s7",
+     "quote": "사용·수익허가권자인 소외 2로부터 이 사건 토지의 점유사용을 넘겨받으면서 피고의 승낙을 받지 아니하고",
      "prop": "w.permit = some .fromThirdParty"
     }
    ],
@@ -128,7 +128,7 @@
     "third_party_no_effect"
    ],
    "model": "property := some .stateOwned\nuse := some .ownsStructure\npermit := some .fromThirdParty",
-   "note": "사용허가권자에게서 관리청의 승낙 없이 점유를 넘겨받은 사실(s7의 구체 사실을 s8이 수긍)에서, 이 판결이 세운 법리(승인 없는 점유 양수는 무단점유)로 끌어냈다. 무단점유라는 판단은 전제로 받지 않았다. 빠지는 사유는 다투어지지 않았다. 파기환송은 요율(쟁점 2) 때문이다.",
+   "note": "사용허가권자에게서 관리청의 승낙 없이 점유를 넘겨받은 사실(s7의 구체 사실을 s8이 수긍)에서, 이 판결이 세운 법리(승인 없는 점유 양수는 무단점유)로 끌어냈다. 무단점유라는 판단은 전제로 받지 않았다. 빠지는 사유는 다투어지지 않았다. 파기환송은 요율(쟁점 2) 때문이다. 점유를 넘겨받은 사람은 원고의 아버지(소외 1)이고, 원고는 1989. 9. 5. 그 건물을 증여받아 점유를 이었다.",
    "status": "proved",
    "goal": "Liable w",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· simp [Covered, hf.f1, hf.f2]\n· simp [Occupies, hf.f3]\n· simp [Unpermitted, hf.f4]",

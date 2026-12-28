@@ -345,7 +345,7 @@
    "model": "property := some .stateOwned\nuse := some .ownsStructure\nlevier := some .entrusted\nact := some .levySurcharge",
    "note": "제72조 제1항 단서 제2호는 \"볼 여지가 있다\"고 하면서 법적 지위의 한 근거로만 들어 LetForDisaster의 전제로 옮기지 않았다. 허가·대부계약이 없다는 말은 처분 사유(피고가 본 내용)로만 나와 permit을 옮기지 않았다. 부과처분은 둘이다.",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 다툰 점이 바로 원고에게 점유나 사용·수익을 정당화할 법적 지위가 있는지이다. 이를 뜻하는 otherJustified를 법원 판단으로 받으면 결론을 전제로 받는 것이 된다. 바탕 사실(1468년부터 이어진 향교 부지 점유, 시·도지정문화재 지정, 향교재산법·문화재보호법에 따른 소유·현상 유지 강제, 약 100년 동안 사용료 등을 요구하지 않음)은 Ground의 네 생성자 어디에도 들지 않는다.",
+   "unproved_reason": "순환: 다툰 점이 바로 원고에게 점유나 사용·수익을 정당화할 법적 지위가 있는지이다. 이를 뜻하는 otherJustified를 법원 판단으로 받으면 결론을 전제로 받는 것이 된다. 바탕 사실(1468년부터 이어진 향교 부지 점유, 시·도지정문화재 지정, 향교재산법·문화재보호법에 따른 소유·현상 유지 강제, 약 100년 동안 사용료 등을 요구하지 않음)은 Ground의 생성자 어디에도 들지 않는다.",
    "same_case_doctrine": []
   }
  ]

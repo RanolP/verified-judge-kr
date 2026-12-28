@@ -107,7 +107,7 @@
     "value_at_start"
    ],
    "model": "valuedOn := some .altered\nvaluedDate := some 19930517",
-   "note": "원심이 적법하게 확정했다고 한 사실만 썼다. 재산가액을 정한 날은 적혀 있지 않다. 1993. 5. 17. 부과처분이 이미 평가한 재산가액으로 산정되었으므로 그날보다 늦지 않다고만 옮겼다. 형질변경은 원고가 했다(s8 앞부분). 평가 기준은 이 판결이 세운 법리로 끌어냈다. 특별한 사정은 규칙이 다루지 않는다.",
+   "note": "원심이 적법하게 확정했다고 한 사실만 썼다. 재산가액을 정한 날은 적혀 있지 않다. 1993. 5. 17. 부과처분이 이미 평가한 재산가액으로 산정되었으므로 그날보다 늦지 않다고만 옮겼다. 형질변경은 원고가 했다(s8 앞부분). 평가 기준은 이 판결이 세운 법리로 끌어냈다. 특별한 사정은 규칙이 다루지 않는다. 형질변경 비용을 누가 냈는지는 판결문에 없다.",
    "status": "proved",
    "goal": "ValuationWrong w",
    "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nhave hlt : d < 20090731 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt], by decide⟩",

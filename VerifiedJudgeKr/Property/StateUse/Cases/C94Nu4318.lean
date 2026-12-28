@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 무단점유자로서 변상금 부과 대상의 본문 요건에 해당한다
 [s9] 원문: "피고가 이 사건 토지의 직접점유자인 원고에게 변상금 전액을 부과한 것은 정당하다 할 것이므로"
 
-이 판결이 스스로 세운 법리로 증명함: third_party_no_effect
+**미증명** (no_facts): 관리청의 승인 없이 빌렸다는 구절이 없다(97누8021과 같은 기준). 빌려준 사람에게 권원이 없었다는 사실만으로 어휘의 fromThirdParty를 적으면 구절보다 더 말한다. 결론도 "변상금 전액을 부과한 것은 정당하다"여서 본문 요건보다 넓다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "지방재정법 제87조 제1항" -/
   f1 : w.regime = .localGov
@@ -33,27 +33,22 @@ structure Findings (w : World) : Prop where
   f2 : w.property = some .localOwned
   /-- [s7] 원문: "원고가 이 사건 토지를 점용하게 된 사실" -/
   f3 : w.use = some .direct
-  /-- [s7] 원문: "점유할 아무런 권원이 없음에도 불구하고 1991.1.30. 원고에게 이 사건 토지 및 이에 인접한 건물 등을 임대보증금 35,000,000원, 월 임료 700,000원, 기간은 2년으로 정하여 임대함으로써" -/
-  f4 : w.permit = some .fromThirdParty
 
-theorem holding (w : World) (hf : Findings w) : Liable w := by
-  refine ⟨?_, ?_, ?_⟩
-  · simp [Covered, hf.f1, hf.f2]
-  · simp [Occupies, hf.f3]
-  · simp [Unpermitted, hf.f4]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ Occupies w := by
+  exact ⟨by simp [Covered, hf.f1, hf.f2], by simp [Occupies, hf.f3]⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     regime := .localGov
     property := some .localOwned
-    use := some .direct
-    permit := some .fromThirdParty }
+    use := some .direct }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

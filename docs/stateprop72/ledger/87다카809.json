@@ -181,7 +181,7 @@
    "status": "proved",
    "proof": "exact not_liable_of_expired_old w hf.f2 hf.f3",
    "model": "permit := some .expired\nexpiryClause := some false\nuse := some .direct",
-   "note": "expiryClause는 법 해석이 아니라 판결문이 옮겨 적은 조항의 문언에서 읽었다(대상을 '대부 또는 허가 등을 받지 아니하고 점유한 자'로만 적음). 만료 뒤 계속 점유라는 사실은 다툼이 배척되어 확정되었고(s20) 다툰 것은 그 사실에 조항이 적용되는지다.",
+   "note": "expiryClause는 법 해석이 아니라 판결문이 옮겨 적은 조항의 문언에서 읽었다(대상을 '대부 또는 허가 등을 받지 아니하고 점유한 자'로만 적음). 만료 뒤 계속 점유라는 사실은 다툼이 배척되어 확정되었고(s20) 다툰 것은 그 사실에 조항이 적용되는지다. 법원이 조문을 줄여 소개한 구절이라, 만료 뒤 점유자가 적혀 있지 않다는 것을 그 소개에서 읽었다.",
    "same_case_doctrine": [
     "expired_not_covered"
    ]

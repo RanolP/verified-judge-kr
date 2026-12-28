@@ -204,11 +204,12 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "planned_transferee"
+    "planned_transferee",
+    "justified_status"
    ],
    "status": "proved",
    "model": "ground := some .plannedTransferee\nact := some .levySurcharge",
-   "note": "양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 인정사실만 받았다. 그 법적 효과는 이 판결이 스스로 세운 법리다. 규칙 검토에서 의제가 있는 경우와 나눈 뒤 증명했다. 당연무효 판단은 증명에 들어 있지 않다.",
+   "note": "양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 인정사실만 받았다. 그 법적 효과는 이 판결이 스스로 세운 법리다. 규칙 검토에서 의제가 있는 경우와 나눈 뒤 증명했다. 당연무효 판단은 증명에 들어 있지 않다. 부과 대상 기간은 판결문에 날짜로 적혀 있지 않다. 사업시행인가 뒤의 점유인지는 법원의 판단을 따라 읽었다.",
    "same_case_doctrine": [
     "planned_transferee"
    ],

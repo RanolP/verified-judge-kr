@@ -25,12 +25,10 @@ namespace I1
 **미증명** (vocab_gap): 순환: 다툰 점이 지하연결통로가 일반사용인지 원고의 특별사용(점용)인지이다. fixedUse를 법원 판단으로 받으면 그 답을 전제로 받는 것이 된다. 바탕 사실(주된 용도와 기능이 원고 건물에 출입하는 사람들의 통행로)에서 특별사용을 끌어내는 규칙이 없다. 또 결론은 점용료 내지 점용료 상당 부당이득금의 징수대상이라는 것이어서 변상금 대상(Liable)과 다르다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "도로법 소정의 도로점용료 내지 도로점용료 상당 부당이득금의 징수대상" -/
   f1 : w.regime = .road
-  /-- [s14] 원문: "훨씬 많은 일반 통행인들이 이 사건 지하연결통로를 이용하고 있다" -/
-  f2 : w.use = some .contested
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -39,7 +37,7 @@ def model : World :=
     use := some .contested }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

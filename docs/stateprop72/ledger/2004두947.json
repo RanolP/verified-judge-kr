@@ -235,17 +235,11 @@
      "src": "s11",
      "quote": "피고가 1999. 2. 6. 원고에게",
      "prop": "w.levyDate = some 19990206"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "20,979,280원의 부당이득금을 부과하고",
-     "prop": "w.levied = some 20979280"
     }
    ],
    "assessments": [],
-   "model": "regime := .river\nlevier := some .delegated\nlevyDate := some 19990206\nlevied := some 20979280",
-   "note": "징수조례 제7조 제1항과 그 시행규칙 제2조가 시장·군수에게 위임했다는 사실을 받았다. 그 위임이 허용된다는 것은 이 판결이 세운 법리다.",
+   "model": "regime := .river\nlevier := some .delegated\nlevyDate := some 19990206",
+   "note": "징수조례 제7조 제1항과 그 시행규칙 제2조가 시장·군수에게 위임했다는 사실을 받았다. 그 위임이 허용된다는 것은 이 판결이 세운 법리다. 피고가 시장이라는 것은 당사자 표시(s2)에 있다.",
    "status": "proved",
    "doctrines_used": [
     "delegated_levy"

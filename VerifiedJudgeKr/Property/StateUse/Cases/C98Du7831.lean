@@ -27,13 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "국유재산법 제51조 제1항의 변상금 부과대상" -/
+  /-- [s8] 원문: "국유재산법 제51조 제1항" -/
   f1 : w.regime = .state
   /-- [s7] 원문: "국유 행정재산인 이 사건 철도용지" -/
   f2 : w.property = some .stateOwned
   /-- [s11] 원문: "국유재산인 이 사건 토지 상에 건축된 원고 소유의 이 사건 건물" -/
   f3 : w.use = some .ownsStructure
-  /-- [s8] 원문: "관리청의 승인 없이 그 사용수익권자로부터 그 점유를 양수하였음" -/
+  /-- [s7] 원문: "사용·수익허가권자인 소외 2로부터 이 사건 토지의 점유사용을 넘겨받으면서 피고의 승낙을 받지 아니하고" -/
   f4 : w.permit = some .fromThirdParty
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by

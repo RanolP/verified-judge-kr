@@ -121,7 +121,7 @@ inductive Levier
 inductive Condition
   /-- 점유를 시작할 당시의 이용 상태. -/
   | atStart
-  /-- 점유자가 자기 비용으로 바꾼 뒤의 현재 이용 상태. -/
+  /-- 점유자가 바꾼 뒤의 현재 이용 상태. -/
   | altered
   deriving Repr, DecidableEq
 

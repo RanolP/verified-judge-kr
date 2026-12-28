@@ -210,22 +210,10 @@
      "prop": "w.regime = .road"
     },
     {
-     "name": "f2",
-     "src": "s30",
-     "quote": "개정 도로법이 시행된 후인 2016. 6. 21.경 비로소 도로관리청으로서 원고에게 이 사건 처분을 하기 위하여 도로법상 도로의 초과점용 등의 사실을 알리는 사전통지를 하였다",
-     "prop": "w.roadNotice = some 20160621"
-    },
-    {
      "name": "f3",
      "src": "s26",
      "quote": "‘2011. 7. 1.부터 2011. 9. 3.까지’의 기간에 대하여",
      "prop": "w.useFrom = some 20110701 ∧ w.useTo = some 20110903"
-    },
-    {
-     "name": "f4",
-     "src": "s22",
-     "quote": "원고 소유의 이 사건 건물 중 일부가 도로점용허가를 받지 않고",
-     "prop": "w.permit = some .never"
     }
    ],
    "assessments": [
@@ -239,14 +227,18 @@
    "doctrines_used": [
     "road_no_fault_retro"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "regime := .road\nroadNotice := some 20160621\nuseFrom := some 20110701\nuseTo := some 20110903\npermit := some .never\nnoFault := True",
    "note": "다툰 점은 시행 전 점용 기간에 개정 도로법 제72조 제2항이 적용되는지(부칙 제9조의 해석)다. 고의·과실이 없다는 점은 이 법원이 다툼 없이 전제했으므로 판단 전제로 받았다. f2: 2012. 5. 16.경 공유재산법에 근거한 사전통지도 있었으나, 법원은 공유재산관리청으로서 한 것이어서 도로 점용 사실의 통보가 아니라고 보았다(s28, s29). 그 평가가 f2에 들어 있다. 날짜는 원문에 \"2016. 6. 21.경\"이다.",
-   "goal": "Excluded w",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hf.f2, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))",
    "same_case_doctrine": [
     "road_no_fault_retro"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 도로법상 통보가 2016. 6. 21.에 처음 있었다는 것은 2012년 사전통지가 도로법상 통보가 아니라는 이 법원의 평가(s28·s29)를 담고 있고, 그것이 결론을 정한다. 그 날짜를 조건으로 남기고, 그때 규칙(부칙 제9조와 제72조 제2항)이 같은 결론을 낸다는 데까지 증명했다.",
+   "partial": {
+    "goal": "w.roadNotice = some 20160621 → Excluded w",
+    "proof": "intro hn\nexact Or.inr (Or.inr (Or.inr ⟨hf.f1, ha.a1, 20160621, hn, Or.inl ⟨by decide, Or.inl ⟨20110903, hf.f3.2, by decide⟩⟩⟩))"
+   }
   }
  ]
 }

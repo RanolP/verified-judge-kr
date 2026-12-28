@@ -25,12 +25,10 @@ namespace I1
 **미증명** (rule_gap): 변상금의 바탕이 되는 점용료가 감면하기 전의 점용료라는 법리(s15)가 규칙에 없다. properFee는 정당한 점용료의 금액만 담아 감면 전후를 가리지 못하고, 판결문에 금액도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 도로법" -/
   f1 : w.regime = .road
-  /-- [s12] 원문: "이 사건 변상금부과처분의 대상이 된 도로점용부분에 대해 적법한 점용허가가 없었다고 인정한 것은 정당하다" -/
-  f2 : w.permit = some .never
   /-- [s9] 원문: "이 사건 처분서에서도 처분의 근거 법령, 불복에 관한 사항, 점용내역, 지번, 납부금액, 납부기한, 산출근거, 지목 등 변상금 부과와 관련한 가능한 모든 사항을 적시하였던 점" -/
   f3 : w.basisShown = some true
 
@@ -38,11 +36,10 @@ structure Findings (w : World) : Prop where
 def model : World :=
   { World.base with
     regime := .road
-    permit := some .never
     basisShown := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

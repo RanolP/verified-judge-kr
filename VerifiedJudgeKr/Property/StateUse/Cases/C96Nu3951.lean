@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고 조합은 이 사건 토지 상에 아파트 건축공사를 착수한 1992. 7. 20.경부터 위 토지를 점유하게 되었다" -/
   f3 : w.use = some .direct
   /-- [s12] 원문: "이 사건 토지의 관리·처분에 관한 사항을 위임받은 피고" -/
-  f4 : w.levier = some .entrusted
+  f4 : w.levier = some .delegated
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ Occupies w := by
@@ -50,7 +50,7 @@ def model : World :=
     regime := .localGov
     property := some .localOwned
     use := some .direct
-    levier := some .entrusted }
+    levier := some .delegated }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
@@ -64,7 +64,7 @@ namespace I2
 /-!
 ## 쟁점 96누3951-2 — 검증용(사후 검증)
 
-법원의 결론: 재산가액을 평가한 상태의 기준이 옳다
+법원의 결론: 규칙이 다루지 않는 결론
 [s19] 원문: "원고가 이 사건 토지를 점유할 당시의 그 토지의 현황이 임야이었음을 전제로 하는 소론은 나아가 살펴볼 필요 없이 이유 없다"
 
 **미증명** (no_facts): 부과할 때 재산가액을 어느 상태(지목·이용상황)로 평가했는지(valuedOn)와 재산가액을 정한 때(valuedDate)를 말하는 구절이 없다.

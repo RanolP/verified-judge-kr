@@ -148,26 +148,24 @@
      "src": "s14",
      "quote": "원고가 구하는 2005. 2. 8.부터 2005. 4. 12.까지의 기간에 대한 부당이득반환청구권",
      "prop": "w.claim = some .ownerUnjust"
-    },
-    {
-     "name": "f2",
-     "src": "s15",
-     "quote": "원고가 변상금 부과·징수권을 행사하였다고 하더라도",
-     "prop": "w.interrupts ≠ [] ∧ ∀ i ∈ w.interrupts, i.right = .surcharge"
     }
    ],
    "assessments": [],
-   "goal": "NoInterruption w",
    "doctrines_used": [
     "surcharge_no_interrupt_civil"
    ],
-   "status": "proved",
-   "proof": "refine ⟨hf.f2.1, fun i hi h => ?_⟩\nhave h1 := h.1\nrw [hf.f1, hf.f2.2 i hi] at h1\nsimp at h1",
-   "model": "claim := some .ownerUnjust\ninterrupts := [⟨.paymentNotice, .surcharge, 20100101, none⟩]",
+   "status": "unproved",
+   "model": "claim := some .ownerUnjust",
    "note": "판결문은 변상금 부과의 날짜도 방식도 적지 않아 행사된 권리의 종류만 옮겼다(모델의 날짜는 임의). \"행사하였다고 하더라도\"는 가정적으로 읽을 여지도 있다. 그래서 이 증명은 원고가 중단 사유로 내세운 변상금 부과·징수권의 행사가 시효를 끊지 못한다는 것뿐이고, 부과가 실제로 있었다는 인정으로 쓰지 않는다. 시효기간의 셈(2006. 4. 11. 이전분 소멸, s16)은 이 쟁점에 넣지 않았다.",
    "same_case_doctrine": [
     "surcharge_no_interrupt_civil"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "변상금 부과를 말하는 구절이 \"행사하였다고 하더라도\"라는 가정이고, 부과가 있었다는 인정과 날짜가 없다. 변상금에 관한 어떤 중단 사유도 이 부당이득채권의 시효를 끊지 못한다는 데까지만 증명했다.",
+   "partial": {
+    "goal": "∀ i : Interrupt, i.right = .surcharge → ¬ Interrupts w i",
+    "proof": "intro i hr h\nhave h1 := h.1\nrw [hf.f1, hr] at h1\nsimp at h1"
+   }
   },
   {
    "id": "2014다44932-2",

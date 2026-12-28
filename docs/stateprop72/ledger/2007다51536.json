@@ -115,7 +115,7 @@
    "status": "proved",
    "proof": "exact excluded_of_ground w hf.f1 (by decide) (Or.inr hf.f2)",
    "model": "ground := some .permitDeemed\nregime := .localGov",
-   "note": "점용허가 의제는 원심도 인정했고(s7) 다툰 것은 용도폐지로 그 권원이 없어지는지다. 부과처분의 하자가 명백해 당연무효라는 판단(s10)은 규칙에 없어 증명에 들어 있지 않다.",
+   "note": "점용허가 의제는 원심도 인정했고(s7) 다툰 것은 용도폐지로 그 권원이 없어지는지다. 부과처분의 하자가 명백해 당연무효라는 판단(s10)은 규칙에 없어 증명에 들어 있지 않다. 용도폐지 뒤에도 권원이 남는다는 이 판결의 법리가 규칙에 그대로 들어 있다. 용도폐지를 거쳤다는 사실은 명제에 나타나지 않는다.",
    "same_case_doctrine": [
     "justified_status",
     "project_acquirer"

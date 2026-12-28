@@ -22,32 +22,30 @@ namespace I1
 법원의 결론: 그 행위로는 시효가 중단되지 않는다
 [s15] 원문: "이로써 부당이득반환청구권의 시효가 중단된다고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: surcharge_no_interrupt_civil
+**미증명** (no_facts): 변상금 부과를 말하는 구절이 "행사하였다고 하더라도"라는 가정이고, 부과가 있었다는 인정과 날짜가 없다. 변상금에 관한 어떤 중단 사유도 이 부당이득채권의 시효를 끊지 못한다는 데까지만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고가 구하는 2005. 2. 8.부터 2005. 4. 12.까지의 기간에 대한 부당이득반환청구권" -/
   f1 : w.claim = some .ownerUnjust
-  /-- [s15] 원문: "원고가 변상금 부과·징수권을 행사하였다고 하더라도" -/
-  f2 : w.interrupts ≠ [] ∧ ∀ i ∈ w.interrupts, i.right = .surcharge
 
-theorem holding (w : World) (hf : Findings w) : NoInterruption w := by
-  refine ⟨hf.f2.1, fun i hi h => ?_⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∀ i : Interrupt, i.right = .surcharge → ¬ Interrupts w i := by
+  intro i hr h
   have h1 := h.1
-  rw [hf.f1, hf.f2.2 i hi] at h1
+  rw [hf.f1, hr] at h1
   simp at h1
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claim := some .ownerUnjust
-    interrupts := [⟨.paymentNotice, .surcharge, 20100101, none⟩] }
+    claim := some .ownerUnjust }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

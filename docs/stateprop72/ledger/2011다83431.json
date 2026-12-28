@@ -185,13 +185,16 @@
    "assessments": [],
    "goal": "ValuationWrong w",
    "doctrines_used": [
-    "value_at_start"
+    "value_at_start",
+    "value_current_2009"
    ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt], by decide⟩",
    "model": "valuedOn := some .altered\nvaluedDate := some 20090730",
-   "note": "2009. 7. 31. 전 대부료 부분이다. 광주시장이 골프장으로 바뀐 갱신 당시의 상태로 평가했다는 사실에서, 점유 개시 당시 상태를 기준으로 하는 법리로 평가가 그르다는 결론을 끌어냈다. 시행령의 시행일이 2009. 7. 31.이라는 것은 s23(시행된 2009. 7. 31. 이후)에 적혀 있다. 그 전이라는 것만 받고 구체적인 결정일은 적지 않았다.",
-   "same_case_doctrine": []
+   "note": "2009. 7. 31. 전 대부료 부분이다. 광주시장이 골프장으로 바뀐 갱신 당시의 상태로 평가했다는 사실에서, 점유 개시 당시 상태를 기준으로 하는 법리로 평가가 그르다는 결론을 끌어냈다. 시행령의 시행일이 2009. 7. 31.이라는 것은 s23(시행된 2009. 7. 31. 이후)에 적혀 있다. 그 전이라는 것만 받고 구체적인 결정일은 적지 않았다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다.",
+   "same_case_doctrine": [
+    "value_current_2009"
+   ]
   },
   {
    "id": "2011다83431-2",
@@ -231,7 +234,7 @@
    "status": "proved",
    "proof": "obtain ⟨d, hd, hge⟩ := hf.f3\nexact ⟨.altered, hf.f2, by simp [properCondition, hf.f1, hd, Nat.not_lt.mpr hge]⟩",
    "model": "valuedOn := some .altered\nvaluedDate := some 20090731",
-   "note": "2009. 7. 31. 이후 대부료 부분이다. 갱신 당시(골프장) 상태로 평가한 사실에서 이 판결이 세운 법리(value_current_2009)로 평가가 옳다는 결론을 끌어냈다. 이 부분 원심은 파기되었으나 이 법원이 부당이득이 아니라고 스스로 판단했다.",
+   "note": "2009. 7. 31. 이후 대부료 부분이다. 갱신 당시(골프장) 상태로 평가한 사실에서 이 판결이 세운 법리(value_current_2009)로 평가가 옳다는 결론을 끌어냈다. 이 부분 원심은 파기되었으나 이 법원이 부당이득이 아니라고 스스로 판단했다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다.",
    "same_case_doctrine": [
     "value_current_2009"
    ]
@@ -271,7 +274,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "공유재산의 규칙(properCondition)은 재산가액 결정일이 2013. 6. 21. 전일 것을 요구하는데, 공유재산(제2부동산) 대부료가 어느 기간의 것인지 날짜로 말하는 사실 구절이 없다. 선고일(2013. 1. 17.)에서 미루어 짐작하는 것은 허용되지 않는다.",
+   "unproved_reason": "공유재산의 규칙(properCondition)은 재산가액 결정일이 2013. 6. 21. 전일 것을 요구하는데, 공유재산(제2부동산) 대부료가 어느 기간의 것인지 날짜로 말하는 사실 구절이 없다. 선고일(2013. 1. 17.)에서 미루어 짐작하는 것은 허용되지 않는다. 소유자가 바뀌지 않았다는 구절(ownerChanged = some false)도 없다.",
    "note": "법원의 결론은 점유 개시 당시 상태를 기준으로 해야 한다는 것이다. 결정일이 2013. 6. 21. 전이면 평가가 그르다는 조건부 명제만 부분 증명했다.",
    "same_case_doctrine": []
   }

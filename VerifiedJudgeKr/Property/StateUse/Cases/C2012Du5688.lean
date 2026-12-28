@@ -25,12 +25,10 @@ namespace I1
 **미증명** (rule_gap): 쟁점은 민사상 부당이득금을 변제받으면 변상금 부과·징수권이 어느 범위에서 소멸하는지와 나머지 변상금의 독촉처분이 적법한지다. 규칙에는 두 권리가 같은 금액 범위에서 경합하고 변제된 금액만큼만 소멸한다는 법리가 없고, 변제금·독촉처분을 담는 필드도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "대한민국 소유인 이 사건 부동산" -/
   f1 : w.property = some .stateOwned
-  /-- [s11] 원문: "이 사건 부동산을 허가 없이 점유·사용하였고" -/
-  f2 : w.permit = some .never
   /-- [s11] 원문: "이 사건 부동산을 허가 없이 점유·사용하였고" -/
   f3 : w.use = some .direct
   /-- [s11] 원문: "2002. 12. 3.부터 2010. 2. 6.까지" -/
@@ -40,13 +38,12 @@ structure Findings (w : World) : Prop where
 def model : World :=
   { World.base with
     property := some .stateOwned
-    permit := some .never
     use := some .direct
     useFrom := some 20021203
     useTo := some 20100206 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

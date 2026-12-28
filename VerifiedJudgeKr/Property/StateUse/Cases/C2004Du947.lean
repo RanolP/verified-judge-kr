@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: delegated_levy
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "구 하천법 제33조 제3항에 기하여 20,979,280원의 부당이득금을 부과하고" -/
   f1 : w.regime = .river
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.levier = some .delegated
   /-- [s11] 원문: "피고가 1999. 2. 6. 원고에게" -/
   f3 : w.levyDate = some 19990206
-  /-- [s11] 원문: "20,979,280원의 부당이득금을 부과하고" -/
-  f4 : w.levied = some 20979280
 
 theorem holding (w : World) (hf : Findings w) : Authorized w := by
   simp [Authorized, hf.f1, hf.f2]
@@ -46,11 +44,10 @@ def model : World :=
   { World.base with
     regime := .river
     levier := some .delegated
-    levyDate := some 19990206
-    levied := some 20979280 }
+    levyDate := some 19990206 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

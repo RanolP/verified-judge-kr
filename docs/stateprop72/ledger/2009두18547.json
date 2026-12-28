@@ -179,7 +179,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "vocab_gap",
-   "unproved_reason": "순환: 점용을 정당화할 법적 지위가 있는지가 바로 다툰 점이어서 otherJustified를 판단 전제로 받을 수 없다. 바탕 사실(실시계획에 매설계획이 들어 있었고 피고가 협의했으며, 매설은 법령상 의무였고 계속 점용이 예정되어 있었으며, 관리권 이관 뒤 오래 부과하지 않았다)을 옮길 Ground 생성자가 없다. 소유권 취득이 예정된 사안이 아니어서 projectAcquirer도 아니다.",
+   "unproved_reason": "순환: 점용을 정당화할 법적 지위가 있는지가 바로 다툰 점이어서 otherJustified를 판단 전제로 받을 수 없다. 바탕 사실(실시계획에 매설계획이 들어 있었고 피고가 협의했으며, 매설은 법령상 의무였고 계속 점용이 예정되어 있었으며, 관리권 이관 뒤 오래 부과하지 않았다)을 옮길 Ground 생성자가 없다. 소유권 취득이 예정된 사안이 아니어서 permitDeemed도 아니다.",
    "model": "regime := .road\nuse := some .ownsStructure\nlevier := some .roadAuthority\nlevyDate := some 20061222",
    "note": "유지·관리를 위한 점용허가까지 의제된다는 원고 주장은 배척되었다(s8, s9).",
    "same_case_doctrine": [

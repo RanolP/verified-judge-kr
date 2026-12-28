@@ -154,7 +154,7 @@
    "status": "proved",
    "proof": "refine ⟨by simp [hf.f2], ?_⟩\nintro i hi\nrw [hf.f2] at hi\nsimp at hi\nrcases hi with rfl | rfl <;> simp [Interrupts, hf.f1]",
    "model": "claim := some .ownerUnjust\ninterrupts := [⟨.paymentNotice, .surcharge, 20070228, none⟩, ⟨.paymentNotice, .surcharge, 20070518, none⟩]",
-   "note": "주된 쟁점은 변상금 부과가 민사상 부당이득반환청구권의 시효를 끊는지다(상고이유 제2점). interrupts에는 원고가 중단 사유로 내세운 두 부과처분을 적었고, 중단의 효력은 규칙이 부정한다. 재진행일은 효력이 없어 뜻이 없고 어휘의 약속대로 같은 날로 두었다. 상고이유 제1점(12.6㎡ 점유의 증명)은 이 쟁점에 넣지 않았다.",
+   "note": "판결문이 다룬 중단 사유(두 번의 변상금 부과)만 적었다. 다시 진행한 날은 적혀 있지 않아 none이다.",
    "same_case_doctrine": [
     "surcharge_no_interrupt_civil"
    ]

@@ -155,32 +155,24 @@
      "src": "s16",
      "quote": "피고는 다시 원고에 대하여 1993.8.28.자로",
      "prop": "w.exercised = some 19930828"
-    },
-    {
-     "name": "f4",
-     "src": "s16",
-     "quote": "1986.11.11.부터 1990.12.31.까지의 이 사건 토지에 대한 변상금",
-     "prop": "∃ d, w.accrued = some d ∧ 19861111 ≤ d ∧ d ≤ 19901231"
-    },
-    {
-     "name": "f5",
-     "src": "s16",
-     "quote": "1986.11.23.까지의 변상금 부분에 한하여서만",
-     "prop": "∀ d, w.accrued = some d → 19861124 ≤ d"
     }
    ],
    "assessments": [],
-   "goal": "InTime w",
    "doctrines_used": [
     "notice_interrupts"
    ],
-   "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := (by obtain ⟨d, hd, _, h⟩ := hf.f4; exact ⟨d, hd, hf.f5 d hd, h⟩ : ∃ d, w.accrued = some d ∧ 19861124 ≤ d ∧ d ≤ 19901231)\nrefine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, none⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩\n· show d ≤ 19911123\n  exact Nat.le_trans h2 (by decide)\n· show 19911123 ≤ d + 50000\n  exact Nat.le_trans (by decide) (Nat.add_le_add_right h1 50000)",
+   "status": "unproved",
    "model": "claim := some .surcharge\naccrued := some 19880101\nexercised := some 19930828\ninterrupts := [⟨.paymentNotice, .surcharge, 19911123, none⟩]",
    "note": "다툰 점은 취소된 부과처분의 납입고지에 시효중단의 효력이 남는지다. 이 세계의 권리는 법원이 시효로 소멸했다고 한 1986.11.23.까지의 부분을 뺀 나머지(1986.11.24.~1990.12.31. 기간분)의 어느 하루분이다. f5는 이 범위를 정할 뿐이고, 기간 안의 행사라는 결론은 날짜 셈으로 끌어냈다. 기산일을 점유한 그 날로 본 것은 법원이 점유 기간의 날짜로 시효를 셈한 구절에 따랐다. 판결문이 재진행일을 따로 적지 않아 중단일과 같게 두었다. 1986.11.23.분은 규칙의 셈(첫날 불산입)으로는 1991.11.23.에 아직 완성 전이어서 법원의 셈과 하루 차이가 난다. 이 쟁점의 범위에는 들지 않는다.",
    "same_case_doctrine": [
     "notice_interrupts"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 어느 기간분의 기산일이 1986. 11. 24. 이후인지를 말하는 구절은 \"1986.11.23.까지의 변상금 부분에 한하여서만 시효가 완성되어 소멸\"이라는 결론 문장뿐이고, 점유 기간만 있을 뿐 기산일은 따로 적혀 있지 않다. 다툰 점(취소된 부과처분의 납입고지에 중단 효력이 남는지)을 말할, 부과처분이 취소되었다는 사실의 필드도 없다. 기산일이 그 범위에 있으면 기간 안이라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "∀ d, w.accrued = some d → 19861124 ≤ d → d ≤ 19901231 → InTime w",
+    "proof": "intro d hd h1 h2\nrefine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, none⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩\n· show d ≤ 19911123\n  exact Nat.le_trans h2 (by decide)\n· show 19911123 ≤ d + 50000\n  exact Nat.le_trans (by decide) (Nat.add_le_add_right h1 50000)"
+   }
   }
  ]
 }

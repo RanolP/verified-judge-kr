@@ -138,26 +138,24 @@
      "src": "s14",
      "quote": "도로법 제94조에 의한 변상금 부과처분을 하였다가",
      "prop": "w.regime = .road"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "이 사건 각 도로는 이미 일반인의 통행을 위한 도로로 실제 사용되어 왔으나 도로법에 따른 노선의 지정 또는 인정의 공고 및 도로구역 결정·고시가 되었다는 점을 인정할 자료는 없는 사실",
-     "prop": "w.property = some .factualRoad"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "legal_road"
    ],
-   "status": "proved",
-   "model": "regime := .road\nproperty := some .factualRoad",
+   "status": "unproved",
+   "model": "regime := .road",
    "note": "도로법에 따른 변상금의 대상이 아니라는 결론만 증명했다. f2: 법원은 절차가 \"인정할 자료는 없는 사실\"이라고 했고, 도시계획법 등에 따른 절차는 사실 구절에서 따로 말하지 않았다(실제 사용된 \"사정만으로는\" 도로법의 도로가 아니라고 해, 다른 절차도 인정되지 않은 것으로 읽었다). 소송 중에 근거 법령을 국유재산법·공유재산 및 물품관리법으로 바꿀 수 없다는 둘째 쟁점은 규칙에 없다.",
-   "goal": "¬ Liable w",
-   "proof": "exact not_liable_of_factual_road w hf.f1 hf.f2",
    "same_case_doctrine": [
     "legal_road"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "도로법의 노선 지정·도로구역 결정이 있었다고 \"인정할 자료는 없는 사실\"만 있고, 도시계획법 등의 절차가 있었는지를 말하는 구절이 없다. 그것을 factualRoad로 적으면 구절보다 더 말하고, 그 차이가 다툰 점(도로법의 도로인지)을 정한다. 절차를 거치지 않은 도로이면 대상이 아니라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "w.property = some .factualRoad → ¬ Liable w",
+    "proof": "intro h\nexact not_liable_of_factual_road w hf.f1 h"
+   }
   }
  ]
 }

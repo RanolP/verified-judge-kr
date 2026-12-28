@@ -188,12 +188,6 @@
      "src": "s10",
      "quote": "도로법 소정의 도로점용료 내지 도로점용료 상당 부당이득금의 징수대상",
      "prop": "w.regime = .road"
-    },
-    {
-     "name": "f2",
-     "src": "s14",
-     "quote": "훨씬 많은 일반 통행인들이 이 사건 지하연결통로를 이용하고 있다",
-     "prop": "w.use = some .contested"
     }
    ],
    "assessments": [],
