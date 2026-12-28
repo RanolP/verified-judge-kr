@@ -1,0 +1,151 @@
+{
+ "case": "84후63",
+ "area": "design33",
+ "module": "C84Hu63",
+ "source": "특허/대법원/대법원_1985-05-28_84후63.md",
+ "source_sha256": "a2b9946bae3a5e7241c45954b6d5a7aa7cfb71edfda0232dced9ff0628b11947",
+ "court": "대법원",
+ "date": "1985-05-28",
+ "title": "거절사정",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "의장법 제5조 / 나.",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "의장법 제12조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【심판청구인, 상고인】 전원산업주식회사  소송대리인 변리사 문병암",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피심판청구인, 피상고인】 특허청장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 심 결】 특허청 1984.5.16. 자 1982년항고심판절제1066호 심결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 심판청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  심판청구인 대리인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "의장의 유사성 여부 판단은 이를 구성하는 각 요소를 부분적으로 볼 것이 아니라 전체와 전체의 관계에 있어서 지배적인 특징이 서로 유사하다면 세부적인 특징에 있어서 다소 차이가 있을지라도 양의장은 유사하다고 보아야 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심결 이유에 의하면 원심은 심판청구인이 등록출원한 1982년 의장등록출원 제2679호의 의장은 무연탄 주변에 반원형 돌기 2개를 1조로 하여 이를 일정한 간격으로 여섯군데에 배치하여 형성한 형상과 모양이고 그 보다 선출원된 1976년 의장등록출원 제1433호의 의장은 원형의 무연탄 주변에 사다리꼴 모양의 돌기 2개를 1조로 하여 이를 일정한 간격으로 세군데에 배치하여 형성한 것으로서, 양의장은 본원의장의 반원형돌기를 형성한 점과 인용의장의 사다리꼴의 돌기를 형성한 점이 다소 상이하기는 하나 양자를 전체적인 관점에서 볼 때 시각적으로 감득되는 형상, 모양이 유사하므로 본원의장은",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "의장법 제12조 제1항에 의하여 의장등록을 받을 수 없다 하여 이를 거절사정한 초심결을 유지하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "기록에 의하여 살펴보면 원심결의 위와 같은 사실인정과 판단은 수긍이 가고, 거기에 소론과 같은 심리미진, 이유불비, 채증법칙위배 또는 의장의 유사성에 관한 법리오해 등의 위법이 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "소론 판례는 사안을 달리하여 이 사건에 적절한 것이 아니다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "이에 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 오성환(재판장) 강우영 윤일영 김덕주",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "84후63-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "1982년 출원 의장이 먼저 출원된 1976년 출원 의장과 유사하여 등록받을 수 없다.",
+   "court_conclusion": "ground",
+   "conclusion": {
+    "src": "s10",
+    "quote": "의장법 제12조 제1항에 의하여 의장등록을 받을 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "심판청구인이 등록출원한 1982년 의장등록출원 제2679호",
+     "prop": "∃ f, w.filed = some f ∧ 19820101 ≤ f ∧ f ≤ 19821231",
+     "note": "판결문에 연도만 있어 그 해의 범위로 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "그 보다 선출원된 1976년 의장등록출원 제1433호",
+     "prop": "∃ e, w.earlierFiled = some e ∧ 19760101 ≤ e ∧ e ≤ 19761231",
+     "note": "판결문에 연도만 있어 그 해의 범위로 옮겼다."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.priority = none",
+     "quote": ""
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 선출원에 걸린다는 결론은 두 의장이 유사하다는 평가(similar)를 받아야 선다. 유사 여부가 상고심의 다툼이었다. 또 선출원이 무권리자의 출원이 아니라는 말이 판결문에 없어 EarlierStands도 서지 않는다. 규칙이 다루는 출원이고 인용의장이 다른 날 먼저 출원되었다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "Covered w ∧ EarlierDay w",
+    "proof": "obtain ⟨f, h1, h2, h3⟩ := hf.f1\nobtain ⟨e, g1, g2, g3⟩ := hf.f2\nrefine ⟨⟨f, h1, Nat.le_trans (by decide) h2⟩, f, e, h1, g1, Nat.lt_of_le_of_lt g3 (Nat.lt_of_lt_of_le (by decide) h2), ?_⟩\nintro p hp\nsimp [hf.f3] at hp"
+   },
+   "model": "filed := some 19820101\nearlierFiled := some 19760101",
+   "note": "판결문은 근거 조문을 의장법 제12조 제1항으로 적었다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
