@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 재량이 없는 기속행위다
 [s10] 원문: "변상금의 부과는 위 법 규정에 의하여 불가피한 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: levy_mandatory
+**미증명** (no_facts): 기속행위라는 결론은 부과 대상에 해당할 때만 선다. 그런데 대상 요건의 사실 가운데 점유의 모습과 점유 기간을 말하는 구절이 대법원 판결문에 없고, 대부기간이 끝난 뒤의 계속 점유가 적용 법조의 대상인지(expiryClause)도 적혀 있지 않다. 대상에 해당하면 기속행위라는 조건부 명제까지만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,10 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 변상금부과처분" -/
   f2 : w.act = some .levySurcharge
 
-theorem holding (w : World) (hf : Findings w) : Mandatory w := by
-  exact ⟨Or.inl hf.f1, hf.f2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Liable w → Mandatory w := by
+  intro h
+  exact ⟨Or.inl hf.f1, hf.f2, h⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

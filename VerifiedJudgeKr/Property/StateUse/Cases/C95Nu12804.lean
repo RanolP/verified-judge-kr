@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ∀ d, w.accrued = some d → 19861124 ≤ d → d ≤ 19901231 → InTime w := by
   intro d hd h1 h2
-  refine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, none⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
+  refine ⟨19911123, 19930828, .again d ⟨.paymentNotice, .surcharge, 19911123, none⟩ (.start d hd) hf.f2 ⟨hf.f1, (by decide : Claim.surcharge ≠ .refund)⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
   · show d ≤ 19911123
     exact Nat.le_trans h2 (by decide)
   · show 19911123 ≤ d + 50000

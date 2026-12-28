@@ -155,6 +155,16 @@ inductive Claim
   | refund
   deriving Repr, DecidableEq
 
+/-- 민사채권을 최고한 뒤 이어서 한 일(사실). 민법 제174조가 적은 것(재판상의 청구, 파산절차참가, 화해를 위한 소환, 임의출석, 압류·가압류·가처분)만 센다. -/
+inductive FollowUp
+  /-- 판결문이 말하지 않는다. -/
+  | unknown
+  /-- 그런 일이 없었다고 판결문이 적었다. -/
+  | nothing
+  /-- 이날 했다. -/
+  | action (d : Date)
+  deriving Repr, DecidableEq
+
 /-- 시효를 끊는 사유(사실). -/
 inductive InterruptKind
   /-- 납입고지(납부고지, 부과처분의 고지). -/
@@ -163,8 +173,8 @@ inductive InterruptKind
   | suit
   /-- 압류. -/
   | seizure
-  /-- 독촉. -/
-  | demand
+  /-- 독촉(강제징수 절차의 독촉, 민사채권이면 최고). `next`는 민사채권일 때만 쓴다. -/
+  | demand (next : FollowUp)
   /-- 교부청구. -/
   | distributionClaim
   /-- 채무의 승인. -/
@@ -339,8 +349,15 @@ structure World where
 /-! ## 날짜 -/
 
 /-- 5년 뒤의 같은 날. 민법 제157조·제160조: 첫날을 빼고 세면 5년은 이날의 끝에 찬다.
-2월 29일이면 `YYYY0229`가 되는데 그해 2월 28일보다 크고 3월 1일보다 작아 비교 결과가 맞다. -/
+2월 29일이면 `YYYY0229`가 되는데 그해 2월 28일보다 크고 3월 1일보다 작아 비교 결과가 맞다.
+**다루지 않는 범위**: 기간이 오전 0시부터 시작하면 첫날도 센다(민법 제157조 단서). 날마다 생기는 변상금 부과권의 기산일이 그런지는
+판결의 셈이 갈린다. 95누12804는 1986. 11. 23.분이 1991. 11. 23.의 납입고지 때 이미 소멸했다고 했고(첫날을 센 결과), 2012두16787은
+2003. 7. 3.분이 2008. 7. 3.의 부과 때 소멸하지 않았다고 했다(첫날을 세지 않은 결과). 이 규칙은 첫날을 세지 않으므로, 기산일의
+5년 뒤 같은 날에 행사·중단된 경우의 `InTime`은 95누12804의 셈보다 하루 길다. -/
 def fiveYearsAfter (d : Date) : Date := d + 50000
+
+/-- 6개월 뒤의 같은 날(첫날을 빼고 센다). 그 달에 없는 날이면 그달 말일보다 크고 다음 달 1일보다 작아 비교 결과가 맞다. -/
+def sixMonthsAfter (d : Date) : Date := if d / 100 % 100 ≤ 6 then d + 600 else d + 9400
 
 /-! ## 대상 재산과 점유 -/
 
@@ -580,12 +597,29 @@ def RefWrong (w : World) : Prop :=
 
 /-! ## 소멸시효 5년 -/
 
+/-- 민법에 따른 채권이다(강제징수의 독촉이 없다). 대부료 채권은 국유재산법·공유재산법의 독촉이 있어 넣지 않았다. -/
+def CivilClaim (c : Claim) : Prop := c = .ownerUnjust ∨ c = .refund
+
+/-- 그 종류의 행위가 그 권리의 시효를 끊는 힘이 있다.
+* 납입고지: 과오납금 채권은 납부자의 권리여서 끊지 못한다.
+* 민사채권의 최고: 6개월 안에 재판상의 청구 등을 해야 한다(민법 제174조). -/
+def KindWorks (i : Interrupt) : Prop :=
+  match i.kind with
+  | .paymentNotice => i.right ≠ .refund
+  | .demand next => CivilClaim i.right → ∃ d, next = .action d ∧ i.on ≤ d ∧ d ≤ sixMonthsAfter i.on
+  | _ => True
+
+/-- 민사채권을 최고했는데 그 뒤 6개월 안에 재판상의 청구 등을 했는지 판결문이 말하지 않는다. -/
+def DemandOpen (w : World) (i : Interrupt) : Prop :=
+  w.claim = some i.right ∧ CivilClaim i.right ∧ i.kind = .demand .unknown
+
 /-- 중단 사유 `i`가 행사된 권리의 시효를 끊는다. 국가·지방자치단체의 납입고지는 채권이 공법상의 것이든 사법상의 것이든 그 채권의
-시효를 끊는다([법리] 2001다45539). 과오납금 채권은 납부자의 권리여서 납입고지로 끊기지 않는다.
+시효를 끊는다([법리] 2001다45539). 행위의 종류에 따른 제한은 `KindWorks`에 있다. 소가 각하·기각·취하된 경우(민법 제170조)와
+압류가 취소된 경우(제175조)는 옮기지 않았다.
 [법리] 변상금 부과는 다른 권리인 민사상 부당이득반환채권의 시효를 끊지 못한다(2013다3576, 2014다44932).
 [법리] 납입고지에 의한 중단은 그 부과처분이 취소되어도 사라지지 않는다(95누12804, 2012두16787). -/
 def Interrupts (w : World) (i : Interrupt) : Prop :=
-  w.claim = some i.right ∧ (i.kind = .paymentNotice → i.right ≠ .refund)
+  w.claim = some i.right ∧ KindWorks i
 
 /-- 날짜 `s`는 시효가 (다시) 진행하기 시작한 날이다. 중단은 그때까지의 시효가 차기 전에 있어야 한다.
 다시 진행한 날을 모르면 가장 이른 날인 중단된 날로 센다(기간 안이라는 결론에는 안전하다. `Extinct`는 그 경우를 뺀다). -/
@@ -601,13 +635,14 @@ def InTime (w : World) : Prop :=
 /-- 권리가 행사되기 전에 시효가 완성되었다: 어느 기산일로 보아도 5년이 지났다.
 * 법원이 인정한 중단 사유가 `interrupts`에 모두 들어 있어야 한다.
 * 이미 완성된 뒤의 것이 아닌 중단마다 다시 진행한 날을 알아야 하고, 재판상 청구가 있으면 정하지 않는다(확정판결의 시효는 5년이 아니다).
+* 민사채권의 최고가 있는데 그 뒤 6개월 안에 재판상의 청구 등을 했는지 모르면 정하지 않는다(`DemandOpen`).
 * 기간의 말일이 공휴일인 경우(민법 제161조)는 옮기지 않았다.
 취소소송이 계속 중이라는 사정은 진행을 막지 않는다([법리] 2003두5686).
 기산일이 여러 날에 걸친 권리는 날짜(기간)마다 쟁점을 나눈다. -/
 def Extinct (w : World) : Prop :=
   w.interruptsComplete = true ∧ (∃ s, RunsFrom w s) ∧
-    (∀ i ∈ w.interrupts, Interrupts w i → (∃ s, RunsFrom w s ∧ i.on ≤ fiveYearsAfter s) →
-      i.restart.isSome ∧ i.kind ≠ .suit) ∧
+    (∀ i ∈ w.interrupts, Interrupts w i ∨ DemandOpen w i → (∃ s, RunsFrom w s ∧ i.on ≤ fiveYearsAfter s) →
+      i.restart.isSome ∧ i.kind ≠ .suit ∧ ¬ DemandOpen w i) ∧
     ∃ e, w.exercised = some e ∧ ∀ s, RunsFrom w s → fiveYearsAfter s < e
 
 /-- 변상금의 부과·징수가 있었고, 변상금 부과·징수권의 행사는 (어느 것이든) 행사된 권리의 시효를 끊지 못한다.
@@ -655,9 +690,10 @@ def AdminAct (w : World) : Prop :=
 def PrivateAct (w : World) : Prop :=
   w.act = some .leaseDecision ∨ w.act = some .rentNotice
 
-/-- 부과 여부에 재량이 없다. 국유·공유는 "징수한다"고 적는다([법리] 97누4098, 98두7602, 지방재정법은 99두9735, 공유재산법은 2012추152). 도로·하천은 "징수할 수 있다"고 적는다. -/
+/-- 부과 대상의 본문 요건(`Liable`)에 해당하는 사람에 대한 변상금 부과이고, 부과 여부에 재량이 없다. 대상이 아니면 징수할 의무도
+없으므로 그때는 서지 않는다. `Liable`처럼 빠지는 사유(`Excluded`)는 따로 본다. 그 사유가 있으면 징수하지 않는다. 국유·공유는 "징수한다"고 적는다([법리] 97누4098, 98두7602, 지방재정법은 99두9735, 공유재산법은 2012추152). 도로·하천은 "징수할 수 있다"고 적는다. -/
 def Mandatory (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.act = some .levySurcharge
+  (w.regime = .state ∨ w.regime = .localGov) ∧ w.act = some .levySurcharge ∧ Liable w
 
 /-- 용도가 폐지된 뒤의 기간에 대해 옛 사용허가·점용허가를 근거로 사용료·점용료를 부과했다.
 [법리] 용도폐지로 일반재산이 되면 허가의 효력이 소멸한다(2012두6612, 2014두5903). 사용료는 행정재산의 사용허가에만 붙는다. -/
@@ -924,18 +960,39 @@ example : NoInterruption { World.base with claim := some .ownerUnjust, interrupt
 example :
     let w : World := { World.base with claim := some .ownerUnjust, interrupts := [⟨.paymentNotice, .surcharge, 20000101, none⟩, ⟨.suit, .ownerUnjust, 20010101, none⟩] }
     NoInterruption w ∧ ∃ i ∈ w.interrupts, Interrupts w i := by
-  refine ⟨⟨by simp, fun i hr h => ?_⟩, ⟨.suit, .ownerUnjust, 20010101, none⟩, by simp, by simp [Interrupts]⟩
+  refine ⟨⟨by simp, fun i hr h => ?_⟩, ⟨.suit, .ownerUnjust, 20010101, none⟩, by simp, by simp [Interrupts, KindWorks]⟩
   have h1 := h.1
   simp [hr] at h1
 
 /-- 국가가 민사채권 자체를 납입고지했으면 그 시효는 끊긴다. -/
 example : Interrupts { World.base with claim := some .ownerUnjust } ⟨.paymentNotice, .ownerUnjust, 20000101, none⟩ := by
-  simp [Interrupts]
+  simp [Interrupts, KindWorks]
+
+/-- 민사채권의 최고: 6개월 안에 소를 내지 않았거나 냈는지 모르면 시효를 끊지 못한다(고치기 전에는 최고만으로 끊겼다).
+6개월째 날의 소 제기까지 유효하다. 변상금의 독촉에는 이 조건이 없다. -/
+example :
+    ¬ Interrupts { World.base with claim := some .ownerUnjust } ⟨.demand .nothing, .ownerUnjust, 20041201, none⟩ ∧
+    ¬ Interrupts { World.base with claim := some .ownerUnjust } ⟨.demand .unknown, .ownerUnjust, 20041201, none⟩ ∧
+    Interrupts { World.base with claim := some .ownerUnjust } ⟨.demand (.action 20050601), .ownerUnjust, 20041201, none⟩ ∧
+    ¬ Interrupts { World.base with claim := some .ownerUnjust } ⟨.demand (.action 20050602), .ownerUnjust, 20041201, none⟩ ∧
+    Interrupts { World.base with claim := some .surcharge } ⟨.demand .unknown, .surcharge, 20041201, none⟩ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [Interrupts, KindWorks, CivilClaim, sixMonthsAfter]
+
+/-- 최고 뒤에 소를 냈는지 모르면 시효가 완성되었다고도 하지 않는다. -/
+example : ¬ Extinct { World.base with claim := some .ownerUnjust, accrued := some 20000101, interrupts := [⟨.demand .unknown, .ownerUnjust, 20041201, some 20041201⟩], interruptsComplete := true, exercised := some 20060101 } := by
+  rintro ⟨_, _, h, _⟩
+  exact (h _ (List.mem_singleton.mpr rfl) (Or.inr ⟨rfl, Or.inl rfl, rfl⟩) ⟨20000101, .start _ rfl, (by decide : 20041201 ≤ 20000101 + 50000)⟩).2.2 ⟨rfl, Or.inl rfl, rfl⟩
+
+/-- 대부계약이 유효한 사람에 대한 변상금 부과는 기속행위라고 하지 않는다(고치기 전에는 했다). -/
+example : ¬ Mandatory { World.base with property := some .stateOwned, use := some .direct, permit := some .valid, act := some .levySurcharge } := by
+  simp [Mandatory, Liable, Unpermitted, World.base]
 
 /-- 다시 진행한 날을 모르거나 확정판결이 있었을 수 있으면 시효 완성이 나오지 않는다. -/
 example (k : InterruptKind) : ¬ Extinct { World.base with claim := some .surcharge, accrued := some 20000101, interrupts := [⟨k, .surcharge, 20010101, none⟩], interruptsComplete := true, exercised := some 20200101 } := by
   rintro ⟨_, _, h, _⟩
-  have := h _ (List.mem_singleton.mpr rfl) ⟨rfl, by simp⟩ ⟨20000101, .start _ rfl, (by decide : 20010101 ≤ 20000101 + 50000)⟩
+  have hi : Interrupts { World.base with claim := some .surcharge, accrued := some 20000101, interrupts := [⟨k, .surcharge, 20010101, none⟩], interruptsComplete := true, exercised := some 20200101 } ⟨k, .surcharge, 20010101, none⟩ :=
+    ⟨rfl, by cases k <;> simp [KindWorks, CivilClaim]⟩
+  have := h _ (List.mem_singleton.mpr rfl) (Or.inl hi) ⟨20000101, .start _ rfl, (by decide : 20010101 ≤ 20000101 + 50000)⟩
   simp at this
 
 /-- 국유재산법에서 사실상 도로라는 사정만으로 대상이 아니라고 하지 않는다. -/

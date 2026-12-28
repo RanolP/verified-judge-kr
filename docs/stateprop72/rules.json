@@ -143,6 +143,7 @@
  ],
  "rule_predicates": [
   "fiveYearsAfter",
+  "sixMonthsAfter",
   "Covered",
   "Occupies",
   "ExpiryCovered",
@@ -166,6 +167,9 @@
   "AdjustmentBarred",
   "RefProper",
   "RefWrong",
+  "CivilClaim",
+  "KindWorks",
+  "DemandOpen",
   "Interrupts",
   "RunsFrom",
   "InTime",

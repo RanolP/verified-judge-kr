@@ -145,17 +145,41 @@
      "src": "s10",
      "quote": "원고들에 대한 변상금 징수",
      "prop": "w.act = some .levySurcharge"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "국유 잡종재산을 대부하여 달라는 원고들의 신청을 피고가 거부한 것",
+     "prop": "w.property = some .stateOwned"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고들이 이를 계속 점유하여 왔다면",
+     "prop": "w.use = some .direct"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "피고가 이 사건 토지를 다시 대부하여 달라는 원고들의 신청을 거부하고 그 반환을 요구하였음에도 원고들이 이를 계속 점유하여 왔다면",
+     "prop": "w.permit = some .expired"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "제51조 제1항은 대부 또는 사용·수익허가기간이 만료된 후 다시 대부 또는 사용·수익허가 등을 받지 아니하고 국유재산을 계속 점유하거나 사용·수익한 자에 대하여도 변상금을 징수하게 하고 있으므로",
+     "prop": "w.expiryClause = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "levy_mandatory"
    ],
-   "model": "act := some .levySurcharge",
-   "note": "기속행위 여부를 쟁점으로 잡았다. 국유재산법에 따른 변상금 징수라는 사실에서 이 판결이 세운 법리로 끌어냈다. s10은 기간 만료 뒤 계속 점유한 원고들에 대한 징수가 적법하다고도 했으나 쟁점 id가 하나여서 옮기지 않았다. 판결문은 개정 법률 번호를 제4968호로 적었다(다른 판결은 제4698호).",
+   "model": "act := some .levySurcharge\nproperty := some .stateOwned\nuse := some .direct\npermit := some .expired\nexpiryClause := some true",
+   "note": "기속행위 여부를 쟁점으로 잡았다. 국유재산법에 따른 변상금 징수라는 사실에서 이 판결이 세운 법리로 끌어냈다. s10은 기간 만료 뒤 계속 점유한 원고들에 대한 징수가 적법하다고도 했으나 쟁점 id가 하나여서 옮기지 않았다. 판결문은 개정 법률 번호를 제4968호로 적었다(다른 판결은 제4698호). 규칙이 기속행위를 부과 대상에 해당할 때로 한정하게 되어 대상 요건의 사실(f3~f6)을 더했다. \"다시 대부하여 달라는\" 신청을 거부한 뒤의 점유이므로 대부기간이 끝난 뒤의 계속 점유다. \"점유하여 왔다면\"은 가정이 아니라 원심이 인정한 사실에 법을 적용한 말로 읽었다(바로 뒤에서 징수가 적법하다고 결론지었다). 빠지는 사유가 없다는 것은 증명하지 않았다.",
    "status": "proved",
    "goal": "Mandatory w",
-   "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩",
+   "proof": "refine ⟨Or.inl hf.f1, hf.f2, ?_, ?_, ?_⟩\n· simp [Covered, hf.f1, hf.f3]\n· simp [Occupies, hf.f4]\n· simp [Unpermitted, hf.f5, ExpiryCovered, hf.f6]",
    "same_case_doctrine": [
     "levy_mandatory"
    ]

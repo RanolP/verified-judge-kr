@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : InTime w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f4
-  refine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .overdue, 20080703, none⟩ (.start d hd) hf.f2 ⟨hf.f1, fun _ => by decide⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
+  refine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .overdue, 20080703, none⟩ (.start d hd) hf.f2 ⟨hf.f1, (by decide : Claim.overdue ≠ .refund)⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩
   · show d ≤ 20080703
     exact Nat.le_trans h2 (by decide)
   · show 20080703 ≤ d + 50000

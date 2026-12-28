@@ -116,7 +116,7 @@
    "unproved_reason": "순환: 다툰 점은 중단된 시효가 취소소송 계속 중에도 1997. 2. 13.부터 다시 진행하는지다. 규칙은 이것을 중단 사유의 restart 값과 interruptsComplete(다른 중단·정지 사유 없음)로만 받으므로, 이를 전제로 적으면 다툰 점의 답을 넣는 것이 된다. 취소소송이 계속 중이라는 사실에서 진행을 끌어내는 필드·규칙이 없다.",
    "partial": {
     "goal": "∃ i ∈ w.interrupts, Interrupts w i ∧ i.on = 19970213 ∧ ∃ e, w.exercised = some e ∧ fiveYearsAfter i.on < e",
-    "proof": "obtain ⟨i, hi, hk, hr, ho⟩ := hf.f2\nrefine ⟨i, hi, ⟨by rw [hf.f1, hr], fun _ => by rw [hr]; decide⟩, ho, 20020305, hf.f3, ?_⟩\nrw [ho]; decide"
+    "proof": "obtain ⟨i, hi, hk, hr, ho⟩ := hf.f2\nrefine ⟨i, hi, ⟨by rw [hf.f1, hr], by simp [KindWorks, hk, hr]⟩, ho, 20020305, hf.f3, ?_⟩\nrw [ho]; decide"
    },
    "model": "claim := some .surcharge\nexercised := some 20020305\ninterrupts := [⟨.paymentNotice, .surcharge, 19970213, some 19970213⟩]",
    "note": "재처분일의 연도(2002)는 같은 문장의 \"2002. 2. 14. … 같은 해 3. 5.\"에서 읽었다. 부분 증명은 이 사건 처분이 시효를 끊었고 그 날부터 5년이 지난 뒤에 재처분이 있었다는 데까지다. 그 사이 시효가 진행했다는 것은 증명하지 않았다.",
