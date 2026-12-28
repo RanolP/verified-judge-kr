@@ -208,7 +208,8 @@ structure World where
   unseenSellClaim2021 : Prop
   /-- 2008. 6. 22. 전 제15조·시행령 제13조 제2항 가운데 원문을 확인하지 못한 호(국가기관·법인 등)에 해당한다. -/
   unseenOldClause : Prop
-  /-- 2008. 6. 22. 전 법에 부도 등의 경우 주택 소유와 관계없이 우선 분양전환한다는 규정이 있어 그에 해당한다(원문 미확인). -/
+  /-- 2005년 법 제15조 제2항(부도 등의 경우 주택 소유와 관계없이 우선 분양전환)에 해당한다. 그 규정은 2005. 7. 13. 법률 제7598호가
+  신설했다(2011다84335 s21). 요건의 원문은 확인하지 못했다. 1994년 법에는 그런 규정이 없었다(같은 판결 s20). -/
   unseenOldDefault : Prop
   /-- [평가] 1994년 법(2002. 12. 26. 개정 뒤일 수 있는 매각)·2005년 법·공공주택 특별법에서 우선 분양전환권을 어긴 제3자 매각이
   무효다(판례 미확인). -/
@@ -316,13 +317,14 @@ def HomelessTrack (w : World) : Prop :=
   ∃ L, Governs w L ∧ TenancyOk w ∧ HouseholderReq w L ∧ (Continuous w ∨ Disposed w ∨ FirstComeOk w L)
 
 /-- 임대사업자의 부도 등: 분양전환 당시 거주하는 임차인이면 주택을 소유했어도 된다(옛 임대주택법 제21조 제2항).
+2005. 7. 13. 신설된 규정이라 1994년 법에는 이 경로가 없다(2011다84335).
 [법리] 거주하는 임차인은 분양전환 당시까지 본인이나 동거하던 세대원이 계속 거주한 임차인이다(2016다252560). 그래서 계속 거주하지
 않았다고 인정된 임차인(`resided = some false`)은 여기에 들지 않는다.
 [법리] 공공주택사업자가 아닌 자의 주택에는 2021. 3. 23. 뒤에도 이 제도가 남아 있다(2025두31007). -/
 def DefaultTrack (w : World) : Prop :=
   w.landlordDefault = some true ∧ w.residesAtConv = some true ∧ w.resided ≠ some false ∧ TenancyOk w ∧
   (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false) ∨
-   ((Governs w .act1994 ∨ Governs w .act2005) ∧ w.unseenOldDefault))
+   (Governs w .act2005 ∧ w.unseenOldDefault))
 
 /-- 85제곱미터 초과 주택에 거주하는 임차인(공공주택 특별법에만 있다), 국가기관·법인인 임차인(공공주택 특별법 시행령 제55조 제1항 제5호·제6호,
 2021. 3. 23.부터 법 제50조의3 제1항 제1호 마목·제2호, 2008년 법 제21조 제1항 제5호). -/
@@ -642,6 +644,18 @@ def voidRegistry (owned : Bool) : World :=
   { World.base with route := some .assigned, assignCauseMet := True, assignConsent := some true, assigneeOwned := some owned }
 example : AssignmentOk (voidRegistry false) := ⟨trivial, rfl, rfl⟩
 example : ¬ AssignmentOk (voidRegistry true) := not_assignment_of_owned _ rfl
+
+/-- 유주택 임차인의 부도 경로는 2005. 7. 13. 신설됐다. 같은 임차인이 1994년 법에서는 자격이 없다. 예전 규칙은 1994년 법에서도 자격이
+있다고 할 수 있었다(반례). 2005년 법에서는 `unseenOldDefault`에 달린다. -/
+def oldDefault (L : Law) : World :=
+  { defaultTenant true with basis := some (.cited L), unseenOldDefault := True }
+example : ¬ Eligible (oldDefault .act1994) := by
+  rintro ⟨-, h | ⟨-, h | h⟩⟩
+  · simp [DefaultTrack, Governs, basisLaw, oldDefault] at h
+  · exact not_track_of_owned (oldDefault .act1994) (L := .act1994) (by simp [Governs, basisLaw, oldDefault]) (by decide) rfl h
+  · simp [OtherTrack, Governs, basisLaw, oldDefault, defaultTenant, World.base] at h
+example : DefaultTrack (oldDefault .act2005) :=
+  ⟨rfl, rfl, by simp [oldDefault, defaultTenant], by simp [TenancyOk, oldDefault, defaultTenant], Or.inr (Or.inr ⟨rfl, trivial⟩)⟩
 
 /-- 아무 사실도 없으면 임대의무기간 안의 매각도, 가격 초과도, 자격도 서지 않는다. -/
 example : ¬ DutySaleVoid World.base := by simp [DutySaleVoid, WithinDuty, World.base]
