@@ -13,6 +13,7 @@
 | `docs/broker33/versions.md` | 시행일·부칙과 확인하지 못한 옛 조문 |
 | `docs/broker33/rules_notes.md` | 규칙 설계, 사후 수정, 사람이 정할 해석 |
 | `docs/broker33/ledger_gaps.txt` | 어휘·규칙 공백 |
+| `docs/broker33/followup.md` | 두 번째 독립 검토의 지적과 처리 |
 
 **명제는 에이전트가 옮겼고 사람 검토 전이다.**
 
