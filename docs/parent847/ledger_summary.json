@@ -4,35 +4,35 @@
  "sets": {
   "calibration": {
    "issues": 39,
-   "sentences_used": 139,
+   "sentences_used": 136,
    "lower_court_premises": 3,
-   "proved": 17,
+   "proved": 12,
    "assessments": 0,
-   "proved_pure": 17,
-   "same_case": 12,
-   "unproved": 22,
+   "proved_pure": 12,
+   "same_case": 9,
+   "unproved": 27,
    "unproved:court_undetermined": 2,
-   "partial": 16,
+   "partial": 19,
    "unproved:rule_gap": 8,
-   "unproved:no_facts": 10,
+   "unproved:no_facts": 15,
    "unproved:rule_conflict": 2,
-   "proved_weak": 4
+   "proved_weak": 2
   },
   "holdout": {
    "issues": 27,
-   "sentences_used": 138,
+   "sentences_used": 137,
    "lower_court_premises": 0,
-   "proved": 13,
+   "proved": 5,
    "assessments": 0,
-   "proved_pure": 13,
-   "proved_weak": 9,
-   "unproved": 14,
+   "proved_pure": 5,
+   "proved_weak": 4,
+   "unproved": 22,
    "unproved:rule_gap": 8,
-   "partial": 7,
-   "same_case": 7,
+   "partial": 13,
+   "unproved:no_facts": 11,
    "unproved:vocab_gap": 1,
-   "unproved:no_facts": 3,
-   "unproved:rule_conflict": 2
+   "unproved:rule_conflict": 2,
+   "same_case": 2
   }
  }
 }
