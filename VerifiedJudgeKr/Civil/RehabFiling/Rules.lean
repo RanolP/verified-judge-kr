@@ -9,8 +9,8 @@ import VerifiedJudgeKr.Basic
 2. **평가적 원시 술어**: `World`의 `Prop` 필드(`rules.json`의 `evaluative`). `Assessments`에만 쓴다.
 3. **법령 규칙**: 이 파일의 `def`. 판례 법리에서 온 것은 `[법리]`와 출처 판결을 적는다.
 
-모르는 값은 `none`이다. 값이 `none`이거나 판결문이 말하지 않은 사실에서는 긍정도 부정도 나오지 않게 했다
-(부정하려면 그 값을 정하는 인정사실이 있어야 한다). 규칙이 답을 정하지 않은 경계는 `openPoint`로 둔다.
+모르는 값은 `none`이다. 정리는 모든 `w`에 대해 증명하므로, 전제로 적지 않은 값에서는 긍정도 부정도 나오지 않는다.
+"날짜가 판결문에 없다"(`= none`)를 전제로 적을 때는 짝이 되는 날짜 없는 인정(`filed` 등)이 `some`인 전제를 함께 둔다. 규칙이 답을 정하지 않은 경계는 `openPoint`로 둔다.
 
 다루지 않음: 개인 면책(제566조·제625조), 부인권, 보증인에 대한 효력(제250조), 권리변경의 내용(제252조),
 회생담보권의 범위(제141조), 상계(제144조). 사람 검토 전이다.
@@ -37,6 +37,11 @@ inductive Cause
   | tort
   /-- 하자보수에 갈음하는 손해배상. 날짜는 하자가 발생한 날. -/
   | defect
+  /-- 채무자(수급인)가 공사를 완료·인도하여 이행을 마친 목적물의 하자로 인한 손해배상. 날짜는 완공·인도한 날.
+  [법리] 하자가 개시 뒤에 나타나도 주요한 발생 원인은 개시 전에 갖추어졌다(2013다210824, 2011다109388). -/
+  | finishedWork
+  /-- 가집행선고에 따라 준 가지급물의 반환채권. 날짜는 가지급물을 지급한 날. [법리] 2012다114851. -/
+  | provisional
   /-- 공동불법행위자 사이의 구상권. 날짜는 공동불법행위가 있은 날. -/
   | jointTort
   /-- 보증인의 구상권. 날짜는 보증계약을 체결한 날. -/
@@ -49,6 +54,10 @@ inductive Cause
   | taxPeriod
   /-- 과징금 등 행정상 제재금. 날짜는 위반행위가 있은 날(끝난 날). -/
   | violation
+  /-- 회생채권인 원금의 개시 후 이자·지연손해금·위약금(제118조 제2호·제3호). 원금이 회생채권이라는 판단(`mainCause`)을 받는다. -/
+  | postDefault
+  /-- 관리인의 해제·해지로 상대방이 얻은 손해배상청구권(제121조 제1항). -/
+  | rescission
   /-- 그 밖. `mainCause` 판단을 받아야 한다. -/
   | other
   deriving Repr, DecidableEq
@@ -128,10 +137,17 @@ structure World where
   reciprocal : Prop
   /-- 개시 당시 양쪽 모두 이행을 완료하지 않았다. -/
   bothOpen : Option Bool
-  /-- 관리인이 이행을 선택했다. -/
+  /-- 관리인이 이행을 선택했다. 계속적 공급계약에서 신청 전에 한 공급의 대금(제122조 제1항)에는 쓰지 않는다. -/
   elected : Option Bool
   /-- 관리인이 심리를 위한 관계인집회가 끝날 때까지 해제·해지하지 않았다. -/
   noRescission : Option Bool
+  /-- 상대방이 이행 여부의 확답을 최고했는데 관리인이 30일 안에 확답하지 않았다. -/
+  noAnswer : Option Bool
+  /-- 채권이 그 쌍무계약상 의무의 이행지체로 개시 뒤에 생긴 손해배상청구권이다. -/
+  delayOfContract : Option Bool
+  /-- 관리인이 개시 당시 계속 중이던 (회생채권과 관계없는) 소송을 수계한 경우 상대방의 소송비용청구권이다
+  (제59조 제2항). [법리] 수계 전에 채무자가 수행한 때의 비용도 포함한다(2016마5762). -/
+  takenOverCosts : Option Bool
   /-- 관리인이 쌍방미이행을 이유로 계약을 해제·해지했다. -/
   trusteeRescinded : Option Bool
   /-- 채권이 채무자가 받은 반대급부의 반환 또는 가액 상환 청구권이다. -/
@@ -150,6 +166,8 @@ structure World where
   indispensable : Prop
   /-- [평가] 개시 후의 업무·재산 관리 비용이거나 채무자를 위하여 지출하여야 하는 부득이한 비용이다. -/
   adminCost : Prop
+  /-- [평가] 규칙으로 옮기지 않은 공익채권 사유(제179조 제1항 제1호·제3호·제4호·제11호·제13호·제14호 등)에 해당한다. -/
+  otherCommon : Prop
   -- 조세 등
   /-- 국세징수법·지방세징수법으로 징수할 수 있는 조세 채권이다. -/
   tax : Bool
@@ -163,6 +181,8 @@ structure World where
   withheld : Option Bool
   /-- 벌금·과료·형사소송비용·추징금·과태료의 청구권인지. -/
   fine : Option Bool
+  /-- 회생계획이 신고되지 않은 그 권리를 인정했는지(제251조 본문의 "인정된 권리"). -/
+  keptByPlan : Option Bool
   -- 신고
   /-- 관리인이 낸 회생채권자 목록에 적혔는지(옛 회사정리법에는 없는 제도). -/
   listed : Option Bool
@@ -190,6 +210,10 @@ structure World where
   reimburseAfter : Option Bool
   /-- [평가] 신고기간 안에 장래의 구상권을 신고하는 등으로 절차에 참가할 것을 기대할 수 없었다. -/
   noExpect : Prop
+  /-- 채권이 보증인·연대채무자 등이 채권자에게 변제하여 얻는 구상권인지. -/
+  reimbursement : Option Bool
+  /-- 채권자가 개시 당시 가지는 채권 전부에 관하여 신고(참가)했는지. -/
+  creditorFiledFull : Option Bool
   /-- 신고기간 뒤의 신고를 일반조사기일에서 함께 조사하는 데 관리인·이해관계인이 이의하지 않았다. -/
   noObjectionToLate : Option Bool
   /-- 법원이 추완신고가 적법하다고 보아 특별조사기일을 열어 그 채권을 조사했다. -/
@@ -211,11 +235,13 @@ structure World where
   decisionServedOn : Option Date
   /-- 날짜 없이, 절차별 1월의 기간(처음과 끝) 안에 신청·제소했는지. -/
   routeInWindow : Option Bool
+  /-- 날짜 없이, 조사기간 말일(특별조사기일)이 되기 전에 미리 신청했는지. -/
+  routeBeforeExam : Option Bool
   /-- 상대방이 미리 한 수계신청에 이의하지 않거나 그것이 적법함을 전제로 후속행위를 했다. -/
   opponentRelied : Option Bool
   /-- [평가] 수계를 인정해도 절차에 지장이 없고 실권시키는 것이 가혹하다. -/
   harsh : Prop
-  /-- [평가] 규칙이 정하지 않은 경계(같은 날, 공휴일로 늦춰진 말일, 새 법의 교통세)를 유리하게 본다. -/
+  /-- [평가] 규칙이 정하지 않은 경계(같은 날, 공휴일로 늦춰진 말일, 옛 법의 인정상여)를 유리하게 본다. -/
   openPoint : Prop
 
 /-! ## 기간 계산 (제33조 → 민사소송법 제170조 → 민법 제157조·제159조·제160조) -/
@@ -264,12 +290,16 @@ def CauseBefore (w : World) : Prop :=
 /-- 회생절차개시 전의 원인으로 생긴 재산상의 청구권이다(제118조 제1호, 옛 회사정리법 제102조).
 [법리] 내용이 확정되지 않았거나 변제기가 개시 뒤여도 되고, 주요한 발생 원인이 개시 전에 갖추어져 있으면 된다
 (2013다29448, 2014다82439, 2020다47369). 조세는 개시 전에 과세요건이 충족되었는지로 정한다(81누6, 93누14417).
-종류별로 주요한 원인이 무엇인지는 `Cause`의 설명에 있다. 제2호~제4호(개시 후 이자·위약금·참가비용)는 옮기지 않았다. -/
+종류별로 주요한 원인이 무엇인지는 `Cause`의 설명에 있다.
+하자가 개시 뒤에 생긴 것만으로는 회생채권이 아니라고 하지 않는다(개시 전에 완공했을 수 있다. `mainCause`에 맡긴다). 제2호·제3호는 `postDefault`, 제121조 제1항은 `rescission`으로 본다. 제4호(참가비용)는 옮기지 않았다.
+개시 뒤의 채무불이행 손해도 회생채권일 수 있으므로 날짜만으로 부정하지 않는다. -/
 def Rehab118 (w : World) : Prop :=
-  CauseBefore w ∧
   match w.cause with
-  | some .other => w.mainCause
-  | some _ => True
+  | some .other => CauseBefore w ∧ w.mainCause
+  | some .defect | some .default => CauseBefore w ∨ w.mainCause
+  | some .postDefault => w.mainCause
+  | some .rescission => w.trusteeRescinded = some true
+  | some _ => CauseBefore w
   | none => False
 
 /-! ## 공익채권: 제179조 제1항 (옛 회사정리법 제208조) -/
@@ -282,9 +312,15 @@ def TrusteeAct (w : World) : Prop :=
   | _, _ => w.trusteeActAfter = some true
 
 /-- 제7호(제119조 제1항): 쌍방미이행 쌍무계약에서 관리인이 이행을 하는 때의 상대방 청구권.
-[법리] 심리를 위한 관계인집회가 끝날 때까지 해제·해지하지 않으면 이행을 선택한 것으로 본다(2010마122). -/
+[법리] 심리를 위한 관계인집회가 끝날 때까지 해제·해지하지 않으면 이행을 선택한 것으로 본다(2010마122).
+제119조 제2항(옛 회사정리법 제103조 제2항): 최고를 받고 30일 안에 확답하지 않으면 해제·해지권을 포기한 것으로 본다. -/
 def Bilateral (w : World) : Prop :=
-  w.reciprocal ∧ w.bothOpen = some true ∧ (w.elected = some true ∨ w.noRescission = some true)
+  w.reciprocal ∧ w.bothOpen = some true ∧
+  (w.elected = some true ∨ w.noRescission = some true ∨ w.noAnswer = some true)
+
+/-- [법리] 공익채권인 쌍무계약상 청구권의 이행을 관리인이 지체하여 생긴 손해배상청구권도 공익채권이다(2002다53865). -/
+def ContractDelay (w : World) : Prop :=
+  w.delayOfContract = some true ∧ Bilateral w
 
 /-- 제121조 제2항: 관리인의 해제·해지로 생긴 반대급부의 반환·가액 상환 청구권. -/
 def Restitution (w : World) : Prop :=
@@ -322,12 +358,14 @@ def NotDue (w : World) : Prop :=
 
 /-- 제9호가 드는 세목이다. 인정상여에 대한 조세는 원천징수된 것에 한한다(가목 단서).
 옛 회사정리법에 이 단서가 언제 들어왔는지 확인하지 못해 옛 법의 원천징수되지 않은 인정상여는 `openPoint`에 맡긴다.
-교통세는 옛 법에만 적혀 있음을 확인했다(2005다32418). 새 법에서는 `openPoint`에 맡긴다. -/
+1980년 무렵에는 원천징수하지 않았어도 공익채권이라고 본 예가 있다(80누232).
+교통세(교통·에너지·환경세)는 옛 법(2005다32418)에도 새 법(법률 제8138호 부칙 제5조)에도 들어 있다. 이를 빼는 개정
+(법률 제9346호 부칙)은 2028. 1. 1. 시행이다. 그 뒤 개시된 사건은 경과조치를 확인하지 못해 옮기지 않는다. -/
 def ListedTax (w : World) : Prop :=
   match w.taxItem with
   | some .withholding | some .vat | some .excise | some .surtax | some .localWithheld => True
   | some .bonus => w.withheld = some true ∨ (w.act = .cra ∧ w.openPoint)
-  | some .transport => w.act = .cra ∨ w.openPoint
+  | some .transport => w.act = .cra ∨ ∀ s, w.commence = some s → s < 20280101
   | some .unlisted => False
   | none => False
 
@@ -344,10 +382,12 @@ def WageDelayCommon (w : World) : Prop :=
   | some f, some s => s ≤ f
   | _, _ => False
 
-/-- 공익채권이다(제179조 제1항, 제121조 제2항). -/
+/-- 공익채권이다(제179조 제1항, 제121조 제2항, 제59조 제2항의 소송비용청구권). 
+`otherCommon`은 옮기지 않은 호를 담아, 공익채권이 아니라는 결론이 침묵에서 나오지 않게 한다. -/
 def CommonClaim (w : World) : Prop :=
   WageCommon w ∨ WageDelayCommon w ∨ TaxCommon w ∨ Bilateral w ∨ Restitution w ∨ UnjustAfter w ∨
-  TrusteeAct w ∨ SupplyGap w ∨ Supply20 w ∨ (w.permitted = some true ∧ w.indispensable) ∨ w.adminCost
+  TrusteeAct w ∨ SupplyGap w ∨ Supply20 w ∨ (w.permitted = some true ∧ w.indispensable) ∨ w.adminCost ∨
+  ContractDelay w ∨ w.takenOverCosts = some true ∨ w.otherCommon
 
 /-- 회생채권이고 공익채권이 아니다. -/
 def RehabClaim (w : World) : Prop := Rehab118 w ∧ ¬ CommonClaim w
@@ -396,19 +436,24 @@ def Late153 (w : World) : Prop :=
 def DueProcess (w : World) : Prop :=
   w.act = .drba ∧ w.unaware = some true ∧ w.trusteeKnew ∧ w.listed = some false
 
-/-- [법리] 공동불법행위자의 구상금채권이 심리 관계인집회가 끝난 뒤 생겼고 신고를 기대할 수 없었다(2014다82439).
+/-- [법리] 구상금채권이 심리 관계인집회가 끝난 뒤 생겼고 신고를 기대할 수 없었다(공동불법행위자 2014다82439,
+전부의무자 일반 2021다227476).
 제152조 제3항에도 불구하고 그 사유가 끝난 뒤 1월 안에 보완할 수 있다. -/
 def Contingent (w : World) : Prop :=
-  w.cause = some .jointTort ∧ w.reimburseAfter = some true ∧ w.noExpect
+  w.reimburseAfter = some true ∧ w.noExpect
 
 /-- 신고의 흠이 문제되지 않는다. [법리] 일반조사기일에서 함께 조사하는 데 이의가 없었거나(99마2081, 옛 회사정리법
 제138조), 법원이 특별조사기일을 열어 조사했다(90다카19906, 2015다56789: 확정 절차에서 추완 요건을 다시 다툴 수 없다). -/
 def LateSettled (w : World) : Prop :=
-  w.noObjectionToLate = some true ∨ w.speciallyExamined = some true
+  (w.act = .cra ∧ w.noObjectionToLate = some true) ∨ w.speciallyExamined = some true
+
+/-- 제126조 제3항 단서(옛 회사정리법 제110조): 채권자가 개시 당시의 채권 전부로 절차에 참가했으면 장래의 구상권자는
+따로 참가하지 못한다. [법리] 신고기간 뒤 대위변제로 구상권이 생겨도 추완신고를 할 수 없다(2001다11659). -/
+def Barred126 (w : World) : Prop := w.reimbursement = some true ∧ w.creditorFiledFull = some true
 
 /-- 신고기간 뒤의 신고(추후 보완신고)가 받아들여져야 한다. -/
 def SupplementOK (w : World) : Prop :=
-  LateSettled w ∨ Late152 w ∨ Late153 w ∨
+  LateSettled w ∨ Late152 w ∨ (Late153 w ∧ ¬ Barred126 w) ∨
   (DueProcess w ∧ FiledInMonth w w.awareOn) ∨ (Contingent w ∧ FiledInMonth w w.obstacleEnd)
 
 /-! ## 실권: 제251조 (옛 회사정리법 제241조) -/
@@ -424,9 +469,11 @@ def Absent (w : World) : Prop :=
 def ForfeitBase (w : World) : Prop := w.confirmed = some true ∧ Rehab118 w ∧ Absent w
 
 /-- 회생계획인가의 결정으로 실권(면책)되었다. 제251조 본문·단서(제140조 제1항의 벌금 등은 제외)와 위 두 법리.
-[법리] 과징금은 제140조 제1항의 청구권이 아니다(2013두5159). -/
+[법리] 과징금은 제140조 제1항의 청구권이 아니다(2013두5159).
+인가결정의 효력만 말한다. 절차를 안 뒤에도 1월 안에 보완하지 않은 경우(`Neglected`) 나중에 어떻게 되는지는 정하지 않는다. -/
 def Forfeited (w : World) : Prop :=
-  ForfeitBase w ∧ ¬ CommonClaim w ∧ ¬ (w.fine = some true) ∧ ¬ DueProcess w ∧ ¬ Contingent w
+  ForfeitBase w ∧ ¬ CommonClaim w ∧ ¬ (w.fine = some true) ∧ ¬ DueProcess w ∧ ¬ Contingent w ∧
+  ¬ LateSettled w ∧ ¬ (w.keptByPlan = some true)
 
 /-- 절차를 안 뒤 1월의 보완 기간이 절차 종결 전에 다 지났는데 신고하지 않았다. [법리] 1월이 지나기 전에 절차가
 종결되면 보완신고를 게을리했다고 할 수 없다(2023다249685). 종결일을 모르면 정하지 않는다. -/
@@ -450,7 +497,7 @@ def InWindow (w : World) : Prop :=
 def Cured (w : World) : Prop :=
   (match w.examEnd, w.routeOn with
    | some e, some r => r ≤ e
-   | _, _ => w.routeInWindow = some false ∧ w.openPoint) ∧
+   | _, _ => w.routeBeforeExam = some true) ∧
   w.opponentRelied = some true ∧ w.harsh
 
 /-- 이의채권의 확정을 구하는 절차가 맞다(제174조의 집행권원 여부는 따지지 않은 것).
@@ -470,8 +517,18 @@ def RouteBase (w : World) : Prop :=
   | some .performSuit => False
   | none => False
 
+/-- 신고되었거나 목록에 적혔다(제170조 제1항, 옛 회사정리법 제147조의 전제. 98다20202: 신고는 소송요건). -/
+def Participating (w : World) : Prop :=
+  w.filed = some true ∨ w.filedInPeriod = some true ∨ w.listed = some true ∨ ∃ f, w.filedOn = some f
+
+/-- 신고된 회생채권의 확정을 구하는 소·신청이 절차에 맞지 않아 부적법하거나 할 이익이 없다.
+회생채권이 아닌 채권의 소나, 조사·이의의 대상이 아닌 조세(제156조·제157조)에는 쓰지 않는다. 그래서 `¬ RouteBase w`만
+증명한 것은 약한 목표로 센다. -/
+def RouteBad (w : World) : Prop :=
+  Participating w ∧ Rehab118 w ∧ w.tax = false ∧ ¬ RouteBase w
+
 /-- 절차가 맞고, 집행권원·종국판결이 있는 채권이 아니다(있으면 이의자가 제174조에 따라 다투어야 한다). -/
-def RouteOK (w : World) : Prop := RouteBase w ∧ w.titled = some false
+def RouteOK (w : World) : Prop := Participating w ∧ RouteBase w ∧ w.titled = some false
 
 /-! ## 일반 정리 -/
 
@@ -493,7 +550,11 @@ theorem common_of_supply20 (w : World) (h : Supply20 w) : CommonClaim w :=
 theorem common_of_permitted (w : World) (h : w.permitted = some true) (hi : w.indispensable) : CommonClaim w :=
   Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h, hi⟩)))))))))
 theorem common_of_adminCost (w : World) (h : w.adminCost) : CommonClaim w :=
-  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))))
+  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))))))
+theorem common_of_contractDelay (w : World) (h : ContractDelay w) : CommonClaim w := by
+  simp [CommonClaim, h]
+theorem common_of_takenOverCosts (w : World) (h : w.takenOverCosts = some true) : CommonClaim w := by
+  simp [CommonClaim, h]
 
 /-- 인가 없이 절차가 폐지되면 실권되지 않는다(98다20202). -/
 theorem not_forfeited_of_unconfirmed (w : World) (h : w.confirmed = some false) : ¬ Forfeited w := by
@@ -507,7 +568,7 @@ theorem not_forfeited_of_present (w : World) (h : ¬ Absent w) : ¬ Forfeited w 
 /-- 절차를 알지 못했고 관리인이 알고도 목록에 적지 않았으면 실권되지 않는다(2011그256). -/
 theorem not_forfeited_of_dueProcess (w : World) (h : DueProcess w) : ¬ Forfeited w := fun f => f.2.2.2.1 h
 /-- 신고를 기대할 수 없었던 공동불법행위자의 구상권은 실권되지 않는다(2014다82439). -/
-theorem not_forfeited_of_contingent (w : World) (h : Contingent w) : ¬ Forfeited w := fun f => f.2.2.2.2 h
+theorem not_forfeited_of_contingent (w : World) (h : Contingent w) : ¬ Forfeited w := fun f => f.2.2.2.2.1 h
 /-- 조세는 심리 관계인집회가 끝나기 전에 신고했으면 실권되지 않는다. -/
 theorem not_absent_of_tax_filed (w : World) (ht : w.tax = true) (hf : ¬ NotFiled w) : ¬ Absent w := by
   rintro ⟨_, h | ⟨h, _⟩⟩
@@ -542,6 +603,9 @@ def World.base : World where
   bothOpen := none
   elected := none
   noRescission := none
+  noAnswer := none
+  delayOfContract := none
+  takenOverCosts := none
   trusteeRescinded := none
   counterReturn := none
   unjustOn := none
@@ -551,12 +615,14 @@ def World.base : World where
   permitted := none
   indispensable := False
   adminCost := False
+  otherCommon := False
   tax := false
   taxItem := none
   dueOn := none
   duePassed := none
   withheld := none
   fine := none
+  keptByPlan := none
   listed := none
   filed := none
   filedOn := none
@@ -570,6 +636,8 @@ def World.base : World where
   trusteeKnew := False
   reimburseAfter := none
   noExpect := False
+  reimbursement := none
+  creditorFiledFull := none
   noObjectionToLate := none
   speciallyExamined := none
   objected := none
@@ -580,6 +648,7 @@ def World.base : World where
   examEnd := none
   decisionServedOn := none
   routeInWindow := none
+  routeBeforeExam := none
   opponentRelied := none
   harsh := False
   openPoint := False
@@ -635,6 +704,40 @@ example : ∃ w : World, Forfeited w :=
       filed := some false },
     by simp [Forfeited, ForfeitBase, Rehab118, CauseBefore, Absent, NotFiled, CommonClaim, WageCommon,
       WageDelayCommon, TaxCommon, ListedTax, Bilateral, Restitution, UnjustAfter, TrusteeAct, SupplyGap, Supply20,
-      DueProcess, Contingent, World.base]⟩
+      LateSettled, ContractDelay, DueProcess, Contingent, World.base]⟩
+
+/-- 반례: 하자나 채무불이행 손해가 개시 뒤에 생겼다는 것만으로는 회생채권이 아니라는 결론이 나오지 않는다. -/
+example : ∃ w : World, w.cause = some .defect ∧ w.causeOn = some 20090925 ∧ w.commence = some 20090506 ∧ Rehab118 w :=
+  ⟨{ World.base with
+      cause := some .defect, causeOn := some 20090925, commence := some 20090506, mainCause := True },
+    rfl, rfl, rfl, by simp [Rehab118]⟩
+
+/-- 반례: 공동불법행위가 아니어도 신고를 기대할 수 없었던 구상권은 실권되지 않는다(2021다227476의 일반 법리). -/
+example (w : World) (h : w.reimburseAfter = some true) (hn : w.noExpect) : ¬ Forfeited w :=
+  not_forfeited_of_contingent w ⟨h, hn⟩
+
+/-- 특별조사기일에서 조사까지 마친 추완신고는 받아들여지고, 동시에 실권되지 않는다. -/
+example (w : World) (h : w.speciallyExamined = some true) : SupplementOK w ∧ ¬ Forfeited w :=
+  ⟨Or.inl (Or.inr h), fun f => f.2.2.2.2.2.1 (Or.inr h)⟩
+
+/-- 채권자가 채권 전부로 참가했으면 신고기간 뒤 생긴 구상권의 신고(제153조)로는 받아들여지지 않는다. -/
+example (w : World) (h : Barred126 w) : ¬ (Late153 w ∧ ¬ Barred126 w) := fun x => x.2 h
+
+/-- 교통세는 새 법 사건에서도 제9호의 세목이다. -/
+example (w : World) (ht : w.taxItem = some .transport) (hc : w.commence = some 20101001)
+    (hd : w.dueOn = some 20101031) : TaxCommon w := by
+  simp [TaxCommon, ListedTax, NotDue, ht, hc, hd]
+
+/-- 조세나 신고하지 않은 채권에서는 `RouteBad`가 나오지 않는다. -/
+example (w : World) (h : w.tax = true) : ¬ RouteBad w := by
+  intro r; have := r.2.2.1; simp [h] at this
+
+/-- 시행 경계: 관계인집회가 끝난 날과 같은 날의 신고는 `openPoint` 없이는 어느 쪽도 아니다. -/
+example : (∃ w : World, w.filedOn = some 20110615 ∧ w.hearingEnd = some 20110615 ∧ FiledBeforeHearing w) ∧
+    ∃ w : World, w.filedOn = some 20110615 ∧ w.hearingEnd = some 20110615 ∧ NotFiled w :=
+  ⟨⟨{ World.base with filedOn := some 20110615, hearingEnd := some 20110615, openPoint := True }, rfl, rfl, by
+      simp [FiledBeforeHearing, Before]⟩,
+   ⟨{ World.base with filedOn := some 20110615, hearingEnd := some 20110615 }, rfl, rfl, by
+      simp [NotFiled, Before, World.base]⟩⟩
 
 end VJK.Civil.RehabFiling

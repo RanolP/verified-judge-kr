@@ -39,6 +39,7 @@
    "RouteBase w"
   ],
   "route_bad": [
+   "RouteBad w",
    "¬ RouteBase w"
   ],
   "undetermined": []
@@ -50,7 +51,8 @@
   "ForfeitBase w",
   "ForfeitBase w ∧ ¬ TaxCommon w",
   "ForfeitBase w ∧ ¬ DueProcess w",
-  "RouteBase w"
+  "RouteBase w",
+  "¬ RouteBase w"
  ],
  "conclusion_ko": {
   "common": "공익채권이다",
@@ -64,13 +66,22 @@
   "route_bad": "채권 확정 절차(소·수계)가 부적법하거나 이익이 없다",
   "undetermined": "이 쟁점의 결론을 내지 않았다"
  },
- "whole_text_fields": [],
+ "whole_text_fields": [
+  "causeOn",
+  "trusteeActOn",
+  "dueOn",
+  "filedOn",
+  "hearingEnd",
+  "routeOn",
+  "examEnd"
+ ],
  "evaluative": [
   "mainCause",
   "fromTrusteeAct",
   "reciprocal",
   "indispensable",
   "adminCost",
+  "otherCommon",
   "noFault",
   "trusteeKnew",
   "noExpect",
@@ -87,6 +98,7 @@
   "Rehab118",
   "TrusteeAct",
   "Bilateral",
+  "ContractDelay",
   "Restitution",
   "UnjustAfter",
   "SupplyGap",
@@ -107,6 +119,7 @@
   "DueProcess",
   "Contingent",
   "LateSettled",
+  "Barred126",
   "SupplementOK",
   "Absent",
   "ForfeitBase",
@@ -115,14 +128,17 @@
   "InWindow",
   "Cured",
   "RouteBase",
+  "Participating",
+  "RouteBad",
   "RouteOK"
  ],
  "doctrines": {
   "main_cause": {
    "text": "회생채권은 내용이 확정되지 않았거나 변제기가 개시 뒤여도 주요한 발생 원인이 개시 전에 갖추어져 있으면 된다",
    "sources": [
-    "2012다114851",
-    "2011다109388"
+    "2014다82439",
+    "2011다109388",
+    "2020다47369"
    ]
   },
   "defect_accrual": {
@@ -146,7 +162,8 @@
   "tax_filing_limit": {
    "text": "조세채권은 신고기간의 제한이 없고 늦어도 심리를 위한 관계인집회가 끝나기 전까지 신고하면 된다",
    "sources": [
-    "80누232"
+    "80누232",
+    "2023두63079"
    ]
   },
   "due_process": {
@@ -164,7 +181,8 @@
   "contingent_reimburse": {
    "text": "구상금채권이 관계인집회 뒤 생겼고 신고를 기대할 수 없었으면 사유가 끝난 뒤 1월 안에 보완할 수 있다",
    "sources": [
-    "2014다82439"
+    "2014다82439",
+    "2021다227476"
    ]
   },
   "late_no_objection": {
@@ -182,7 +200,8 @@
   "no_fault_broad": {
    "text": "실권이 가혹하면 책임질 수 없는 사유를 넓게 해석한다",
    "sources": [
-    "99마2081"
+    "99마2081",
+    "99그53"
    ]
   },
   "neglect_window": {
@@ -224,7 +243,7 @@
   "wage_delay": {
    "text": "관리인이 개시 후 임금·퇴직금 지급을 지체하여 생긴 손해배상청구권은 공익채권이고, 개시 전 지체로 생긴 것은 회생채권이다",
    "sources": [
-    "2013다64908"
+    "2026마6750"
    ]
   },
   "wage_delay_same_day": {
@@ -280,6 +299,55 @@
    "text": "이의 없이 확정되어 회생채권자표에 적히면 계속 중이던 소송은 소의 이익이 없다",
    "sources": [
     "2013다17971"
+   ]
+  },
+  "content_unfixed": {
+   "text": "원인이 개시 전이면 내용이 확정되지 않았거나 변제기가 개시 뒤여도 회생채권이다",
+   "sources": [
+    "2012다114851"
+   ]
+  },
+  "finished_work": {
+   "text": "수급인이 개시 전에 완공·인도하여 이행을 마쳤으면 하자로 인한 손해가 개시 뒤에 나타나도 주요한 발생 원인이 개시 전에 갖추어졌다",
+   "sources": [
+    "2011다109388",
+    "2013다210824"
+   ]
+  },
+  "provisional_payment": {
+   "text": "가지급물반환채권은 가지급물 지급이 개시 전이면 회생채권이다",
+   "sources": [
+    "2012다114851"
+   ]
+  },
+  "no_double_reimburse": {
+   "text": "채권자가 채권 전부로 참가했으면 장래의 구상권자는 신고기간 뒤 대위변제를 했어도 차액을 추완신고할 수 없다",
+   "sources": [
+    "2001다11659"
+   ]
+  },
+  "contract_delay": {
+   "text": "공익채권인 쌍무계약상 의무의 이행지체로 생긴 손해배상청구권도 공익채권이다",
+   "sources": [
+    "2002다53865"
+   ]
+  },
+  "old_bonus_tax": {
+   "text": "(1980년 무렵) 원천징수하여 보관하지 않은 인정상여 조세도 납부기한 전이면 공익채권이다. 규칙으로는 옮기지 않았다",
+   "sources": [
+    "80누232"
+   ]
+  },
+  "filing_requirement": {
+   "text": "정리채권확정의 소에서 신고는 소송요건이다",
+   "sources": [
+    "98다20202"
+   ]
+  },
+  "taken_over_costs": {
+   "text": "제59조 제2항의 소송비용청구권에는 관리인의 수계 전에 채무자가 수행한 때의 비용도 포함된다",
+   "sources": [
+    "2016마5762"
    ]
   }
  },
