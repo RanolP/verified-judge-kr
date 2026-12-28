@@ -1,0 +1,299 @@
+{
+ "area": "admproc21",
+ "title": "처분의 사전통지·청문·의견제출·이유 제시·문서 방식 (행정절차법 제3조·제21조~제24조)",
+ "lean_ns": "VJK.Admin.Procedure",
+ "lean_dir": "VerifiedJudgeKr/Admin/Procedure",
+ "rules_module": "VerifiedJudgeKr.Admin.Procedure.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "notice_unlawful": [
+   "NoticeUnlawful w"
+  ],
+  "notice_lawful": [
+   "¬ NoticeUnlawful w"
+  ],
+  "opinion_unlawful": [
+   "OpinionUnlawful w"
+  ],
+  "opinion_lawful": [
+   "¬ OpinionUnlawful w"
+  ],
+  "hearing_unlawful": [
+   "HearingUnlawful w"
+  ],
+  "hearing_lawful": [
+   "¬ HearingUnlawful w"
+  ],
+  "reason_unlawful": [
+   "ReasonUnlawful w"
+  ],
+  "reason_lawful": [
+   "¬ ReasonUnlawful w"
+  ],
+  "form_unlawful": [
+   "FormUnlawful w"
+  ],
+  "form_lawful": [
+   "¬ FormUnlawful w"
+  ],
+  "notice_opinion_unlawful": [
+   "NoticeUnlawful w ∧ OpinionUnlawful w"
+  ],
+  "notice_opinion_lawful": [
+   "¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w"
+  ],
+  "covered": [
+   "Covered w"
+  ],
+  "not_covered": [
+   "¬ Covered w"
+  ],
+  "undetermined": [],
+  "out_of_scope": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "notice_unlawful": "사전통지(제21조) 절차를 어겼다",
+  "notice_lawful": "사전통지(제21조) 절차를 어기지 않았다",
+  "opinion_unlawful": "의견제출(제22조 제3항) 절차를 어겼다",
+  "opinion_lawful": "의견제출(제22조 제3항) 절차를 어기지 않았다",
+  "hearing_unlawful": "청문(제22조 제1항, 제21조 제2항) 절차를 어겼다",
+  "hearing_lawful": "청문(제22조 제1항, 제21조 제2항) 절차를 어기지 않았다",
+  "reason_unlawful": "이유 제시(제23조) 절차를 어겼다",
+  "reason_lawful": "이유 제시(제23조) 절차를 어기지 않았다",
+  "form_unlawful": "문서 방식(제24조) 절차를 어겼다",
+  "form_lawful": "문서 방식(제24조) 절차를 어기지 않았다",
+  "notice_opinion_unlawful": "사전통지와 의견제출 기회 부여를 모두 어겼다",
+  "notice_opinion_lawful": "사전통지와 의견제출 기회 부여를 어기지 않았다",
+  "covered": "행정절차법의 처분 절차가 적용된다",
+  "not_covered": "행정절차법의 처분 절차가 적용되지 않는다",
+  "undetermined": "이 쟁점의 결론을 내지 않았다(심리 미진 파기환송, 판단하지 않음)",
+  "out_of_scope": "다루지 않는 쟁점에 대한 판단이다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "otherAdverse",
+  "stateInterest",
+  "unfit",
+  "equivalent",
+  "wasPending",
+  "isSpecialLaw",
+  "isUrgent",
+  "natureUseless",
+  "clearlyWaived",
+  "noticeFlaw",
+  "tenthDayOk",
+  "defended",
+  "hearingFlaw",
+  "knowable",
+  "isTrivialReason",
+  "isSwift",
+  "isSpecialForm"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "InForce",
+  "ExcludedSubject",
+  "Disposition",
+  "Covered",
+  "Adverse",
+  "Party",
+  "NoticeGround",
+  "NoticeExcused",
+  "HearingExcused",
+  "OpinionPeriodOk",
+  "NoticeDone",
+  "NoticeLacking",
+  "NoticeUnlawful",
+  "HearingClass",
+  "Regime2022",
+  "HearingRequired",
+  "HearingNoticeTimely",
+  "HearingNoticeCured",
+  "HearingDone",
+  "HearingLacking",
+  "HearingUnlawful",
+  "OpinionLacking",
+  "OpinionUnlawful",
+  "ReasonExcused",
+  "ReasonOk",
+  "ReasonUnlawful",
+  "FormOk",
+  "FormUnlawful"
+ ],
+ "doctrines": {
+  "item9_partial": {
+   "text": "제3조 제2항 제9호의 분야라도 성질상 절차가 곤란·불필요하거나 준하는 절차를 거치는 처분만 제외된다",
+   "sources": [
+    "2006두20631"
+   ]
+  },
+  "service_equivalent": {
+   "text": "공무원 인사 처분에 처분사유 설명서와 의견진술이 보장된 소청 심사가 법령에 있으면 준하는 절차가 있다",
+   "sources": [
+    "2012두26180"
+   ]
+  },
+  "fair_trade": {
+   "text": "공정거래위원회의 의결을 거치는 사항에는 적용되지 않는다",
+   "sources": [
+    "2000두10212"
+   ]
+  },
+  "refusal_not_adverse": {
+   "text": "신청에 대한 거부는 권익을 제한하는 처분이 아니다",
+   "sources": [
+    "2003두674"
+   ]
+  },
+  "general_notice": {
+   "text": "불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 사전통지·의견제출의 대상이 아니다",
+   "sources": [
+    "2007두1767",
+    "2012두7745"
+   ]
+  },
+  "succession": {
+   "text": "영업자 지위승계 신고 수리는 종전 영업자의 권익을 제한하고 종전 영업자는 직접 상대방이다",
+   "sources": [
+    "2001두7015"
+   ]
+  },
+  "exception_by_nature": {
+   "text": "의견청취의 예외는 처분의 성질로 판단하고, 통지서 반송·불출석은 예외가 아니다",
+   "sources": [
+    "2000두3337"
+   ]
+  },
+  "agreement_no_exception": {
+   "text": "협약의 배제 조항은 의견청취의 예외가 아니다",
+   "sources": [
+    "2002두8350"
+   ]
+  },
+  "admitted_no_exception": {
+   "text": "위반사실의 시인이나 사전통지 이전의 진술 기회는 예외가 아니다",
+   "sources": [
+    "2016두63224"
+   ]
+  },
+  "rush_no_exception": {
+   "text": "보상금을 노린 공사 강행의 우려는 예외가 아니다",
+   "sources": [
+    "2004두1254"
+   ]
+  },
+  "hearing_cure": {
+   "text": "청문 통지기간을 어겼어도 이의 없이 나와 충분히 변명했으면 치유된다",
+   "sources": [
+    "92누2844"
+   ]
+  },
+  "reason_knowable": {
+   "text": "당사자가 근거와 이유를 충분히 알 수 있었으면 처분서에 구체적으로 적지 않아도 된다",
+   "sources": [
+    "2000두8912",
+    "2011두18571"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/행정절차법/법률/제21조/index.tsv",
+   "article": "제21조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "c99550acfbb7e396b8bbd5230074594d1738026fb3152d163caf4fb38661cb2e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제22조/index.tsv",
+   "article": "제22조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "ccfaf5ae2aee50008313d1b5df87b7477a1e5de512b68ba92e3657a4bd281535"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제23조/index.tsv",
+   "article": "제23조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "d01743700f086ce9d73c9d6c1663a1cc29c9674eca4d85422cf32c0c7c1c4338"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제24조/index.tsv",
+   "article": "제24조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "130c574f8ba8f29cf0a1bcb49b43c46623e6d44b4f8f9229da7acd227e517fff"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제3조/index.tsv",
+   "article": "제3조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "cafcc47ab76b7ad550bde9a6229e0f0220dc62f9964ae0fed99c007b04659b6a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/시행령/제13조/index.tsv",
+   "article": "제13조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "33649",
+     "effective": "2023-08-01",
+     "sha256": "03de78cc10bc2ceade8e228740ba27a52205b7df96c5df51ca6efbc97d0acb5e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/시행령/제14조의2/index.tsv",
+   "article": "제14조의2",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "33649",
+     "effective": "2023-08-01",
+     "sha256": "04f8468f7bb95a82a03a738daf9f4b4df0ba38dbc338bb38d5ce7848da48a813"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/시행령/제2조/index.tsv",
+   "article": "제2조",
+   "note": "현행 본문만 확인(--depth 1). 옛 버전은 versions.md",
+   "versions": [
+    {
+     "promulgation": "33649",
+     "effective": "2023-08-01",
+     "sha256": "19b138bf6ca58e5cdbf7b2f2195c9e18b775c7b9f7c051e204267c714e7adc8e"
+    }
+   ]
+  }
+ ]
+}
