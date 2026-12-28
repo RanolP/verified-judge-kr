@@ -106,25 +106,16 @@
      "quote": "다른 중개업자의 중개로 이 사건 부동산을 매수매도한 피고인",
      "prop": "w.dealRole = some .principal",
      "note": "원심이 확정한 사실을 s10이 수긍했다"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "대신공인중개사사무실에 매도중개의뢰를 한 후 동 사무실의 중개로 피고인에게 매도하였으며, 피고인으로부터 이를 매수한 조진태는 충원부동산의 윤상배에게 매수중개를 의뢰하여",
-     "prop": "w.requested = some false",
-     "note": "매도인과 매수인 모두 피고인이 아닌 다른 중개업자에게 의뢰했다"
     }
    ],
    "assessments": [],
-   "goal": "¬ Violation w",
-   "doctrines_used": [
-    "self_deal"
-   ],
-   "status": "proved",
-   "model": "charge := some .selfDeal\ndealRole := some .principal\nrequested := some false",
-   "proof": "simp [Violation, hf.f1, hf.f3]",
-   "note": "피고인이 의뢰를 받지 않았다는 말은 의뢰가 다른 중개업자에게 갔다는 사실에서 읽었다.",
-   "same_case_doctrine": []
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "charge := some .selfDeal\ndealRole := some .principal",
+   "note": "requested = some false로 옮기던 전제는 구절보다 더 말하는 것이어서 뺐다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "피고인이 매도인이나 매수인에게서 의뢰를 받지 않았다는 말이 판결문에 없다. 판결문이 말하는 것은 매도인의 대리인과 매수인이 각각 다른 중개업자에게 의뢰했고 거래가 그 중개로 이루어졌다는 것이다(s8). 법원은 \"다른 중개업자의 중개로\" 매수·매도했다는 이유로 직접 거래가 아니라고 했는데, 다른 중개업자를 거친 거래라는 사실을 옮길 어휘가 규칙에 없다."
   }
  ]
 }
