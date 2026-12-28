@@ -120,7 +120,10 @@
   "ReasonOk",
   "ReasonUnlawful",
   "FormOk",
-  "FormUnlawful"
+  "FormUnlawful",
+  "LeadDays",
+  "HearingStatute",
+  "HearingByOther"
  ],
  "doctrines": {
   "item9_partial": {
@@ -175,6 +178,8 @@
   "admitted_no_exception": {
    "text": "위반사실의 시인이나 사전통지 이전의 진술 기회는 예외가 아니다",
    "sources": [
+    "99두5870",
+    "2011두30687",
     "2016두63224"
    ]
   },
@@ -195,6 +200,30 @@
    "sources": [
     "2000두8912",
     "2011두18571"
+   ]
+  },
+  "refused_notice_no_exception": {
+   "text": "사전통지를 받지 않겠다는 의사표시는 사전통지의 예외가 아니다",
+   "sources": [
+    "2025두35466"
+   ]
+  },
+  "facts_proven_scope": {
+   "text": "전제사실이 재판 등으로 증명되었다는 생략 사유는 의견청취가 처분 여부나 수위에 영향을 줄 수 없는 경우만 뜻한다",
+   "sources": [
+    "2017두66602"
+   ]
+  },
+  "amount_fixed": {
+   "text": "법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다",
+   "sources": [
+    "99두5443"
+   ]
+  },
+  "expulsion_not_education": {
+   "text": "교육·훈련 목적의 적용 제외에는 신분을 박탈하는 퇴학처분이 들지 않는다",
+   "sources": [
+    "2016두33339"
    ]
   }
  },

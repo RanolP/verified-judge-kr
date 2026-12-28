@@ -98,11 +98,11 @@ inductive Medium
   | paper
   /-- 전자문서. -/
   | electronic
-  /-- 말·전화·문자·게시 등 문서가 아닌 방법. -/
+  /-- 말·전화·게시 등 문서도 전자문서도 아닌 방법. 휴대전화 문자메시지는 전자문서의 요건을 갖추면 `electronic`이다. -/
   | oral
   deriving Repr, DecidableEq
 
-/-- 행정청(또는 그 편을 든 원심)이 의무를 면하는 사유로 든 사정(사실). -/
+/-- 행정청이나 원심이 의무를 면하는 사유로 들었거나 법원이 그런 사유로 살핀 사정(사실). -/
 inductive Ground
   /-- 부칙(1996. 12. 31.) 제2항: 법 시행 당시 이미 진행 중이던 처분이다. -/
   | pendingAt1998
@@ -122,6 +122,12 @@ inductive Ground
   | agreement
   /-- 미리 알리면 손실보상금을 노리고 공사를 강행할 우려가 있다. -/
   | rushForCompensation
+  /-- 시행령 제13조 제2호: 처분의 전제사실이 재판 등으로 증명되어 의견청취가 불필요하다. -/
+  | factsProven
+  /-- 관계 법령에 따라 낼 금액이 당연히 정해진다. -/
+  | amountFixed
+  /-- 당사자가 처분의 사전통지를 받지 않겠다고 했다(의견진술 기회의 명백한 포기가 아니다). -/
+  | refusedNotice
   /-- 제22조 제4항: 당사자가 의견진술의 기회를 포기한다는 뜻을 명백히 표시했다. -/
   | waived
   /-- 제23조 제1항 제2호: 단순·반복적이거나 경미하여 당사자가 이유를 명백히 안다. -/
@@ -130,6 +136,14 @@ inductive Ground
   | swiftForm
   /-- 제24조 제1항: 처분의 방식에 관하여 다른 법령등에 특별한 규정이 있다. -/
   | specialForm
+  deriving Repr, DecidableEq
+
+/-- 청문을 정한 개별 법률이 확인된 처분의 이름(사실). 그 법률이 청문을 정한다는 것은 `HearingStatute`가 말한다. -/
+inductive Basis
+  /-- 구 공중위생법(1999. 2. 8. 폐지되기 전)에 따른 유기장업허가 취소. -/
+  | hygieneRevocation
+  /-- 그 밖의 처분(개별 법령의 청문 규정은 `hearingByLaw`로 받는다). -/
+  | unlisted
   deriving Repr, DecidableEq
 
 /-- 한 쟁점(행위 하나, 절차를 요구하는 사람 하나)의 세계. -/
@@ -142,7 +156,7 @@ structure World where
   subject : Subject
   /-- 처분일. -/
   dispDate : Date
-  /-- 행정청이나 원심이 의무를 면하는 사유로 든 사정 **전부**. 판결문이 그 전부를 말하거나
+  /-- 행정청이나 원심이 의무를 면하는 사유로 들었거나 법원이 그런 사유로 살핀 사정 **전부**. 판결문이 그 전부를 말하거나
   예외 사유의 주장·증명이 없다고 말할 때만 값을 전제할 수 있다. -/
   grounds : List Ground
   -- 사전통지·의견제출
@@ -157,6 +171,8 @@ structure World where
   -- 청문
   /-- 다른 법령 또는 자치법규(행정규칙은 아니다)가 그 처분에 청문을 하도록 정한다. -/
   hearingByLaw : Bool
+  /-- 처분의 이름과 근거 법률(청문을 정한 개별 법률이 확인된 것만 구별한다). -/
+  basis : Basis
   /-- 행정청이 청문이 필요하다고 인정했다(제22조 제1항 제2호). -/
   hearingByAgency : Bool
   /-- 당사자가 의견제출기한 안에 청문을 신청했다(2014. 3. 1.~2022. 7. 11.의 제22조 제1항 제3호). -/
@@ -167,6 +183,8 @@ structure World where
   hearingNoticeDate : Date
   /-- 청문일. -/
   hearingDate : Date
+  /-- 행정절차법 시행 전 처분에서 그 처분의 법령이 정한 청문 통지기간의 일수. -/
+  oldLeadDays : Nat
   /-- 당사자가 통지기간에 관하여 이의하지 않고 청문일에 나왔다. -/
   attendedNoObjection : Bool
   -- 이유 제시
@@ -187,6 +205,12 @@ structure World where
   mandatoryOnLoss : Bool
   /-- 자격이 없거나 없어진 사실이 법원의 재판 등으로 증명되었다. -/
   lossByJudgment : Bool
+  /-- 처분의 전제가 되는 사실 **전부**(일부가 아니다)가 법원의 재판 등으로 증명되었다. -/
+  allFactsByJudgment : Bool
+  /-- 근거 법령이 처분을 "할 수 있다"고 정하여 처분 여부나 수위를 행정청이 정하게 한다. -/
+  mayClause : Bool
+  /-- 관계 법령에 따라 낼 금액이 당연히 정해진다. -/
+  amountByLaw : Bool
   /-- 그 분야의 법령이 처분 사유를 적은 설명서를 주도록 정한다. -/
   statuteReasonDoc : Bool
   /-- 그 분야의 법령이 처분을 다투며 의견을 진술할 수 있는 별도 심사 절차(소청 등)를 정한다. -/
@@ -250,6 +274,7 @@ def InForce (w : World) : Prop :=
   절차를 거치도록 하는 처분만 제외된다(2006두20631).
 * [법리] 공무원 인사 처분에 처분사유 설명서와 소청 등 의견진술이 보장된 심사가 법령에 있으면 준하는 절차가 있는
   것이다(2012두26180).
+* [법리] 시행령 제2조 제8호의 교육·훈련에는 학생의 신분을 박탈하는 퇴학처분이 들지 않는다(2016두33339).
 * [법리] 공정거래위원회의 의결을 거치는 사항은 그 자체로 제외된다(2000두10212). -/
 def ExcludedSubject (w : World) : Prop :=
   match w.subject with
@@ -257,7 +282,8 @@ def ExcludedSubject (w : World) : Prop :=
   | .categorical | .fairTrade => True
   | .security => w.stateInterest
   | .civilService => w.unfit ∨ w.equivalent ∨ (w.statuteReasonDoc = true ∧ w.statuteReview = true)
-  | .draftCall | .foreigner | .education | .exam | .otherListed => w.unfit ∨ w.equivalent
+  | .education => w.act ≠ .statusLoss ∧ (w.unfit ∨ w.equivalent)
+  | .draftCall | .foreigner | .exam | .otherListed => w.unfit ∨ w.equivalent
 
 /-- 처분이다(제2조 제2호). 계약 당사자로서 한 의사표시는 처분이 아니다. -/
 def Disposition (w : World) : Prop := w.act ≠ .contractual
@@ -290,11 +316,17 @@ def Party (w : World) : Prop :=
 /-- 든 사정이 제21조 제4항의 사유가 된다.
 [법리] 예외는 해당 처분의 성질에 비추어 판단하고, 통지서의 반송·불출석(2000두3337), 위반사실의 시인이나 사전통지
 이전의 진술 기회(2016두63224), 협약의 배제 조항(2002두8350), 보상금을 노린 공사 강행의 우려(2004두1254)는
-예외가 되지 않는다. -/
+예외가 되지 않는다. 사전통지를 받지 않겠다는 의사표시도 같다(2025두35466).
+* [법리] 전제사실이 재판 등으로 증명되었다는 사유(시행령 제13조 제2호)는 의견청취가 처분 여부나 수위에 영향을 줄 수
+  없는 경우만 뜻한다. 일부 사실만 증명되었거나 처분 여부·수위가 달라질 수 있으면 들지 않는다(2017두66602).
+* [법리] 법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(99두5443. 지금의
+  시행령 제13조 제5호와 같은 방향이다). -/
 def NoticeGround (w : World) : Ground → Prop
   | .urgent => w.isUrgent
   | .lossProven => w.mandatoryOnLoss = true ∧ w.lossByJudgment = true
   | .nature => w.natureUseless
+  | .factsProven => w.allFactsByJudgment = true ∧ w.mayClause = false
+  | .amountFixed => w.act = .moneyOrder ∧ w.amountByLaw = true
   | _ => False
 
 /-- 사전통지를 하지 않아도 된다. 예외 사유는 행정청이 주장·증명할 것이어서 든 사정(`grounds`)만 본다. -/
@@ -332,17 +364,27 @@ def HearingClass (w : World) : Prop := w.act = .licenseRevocation ∨ w.act = .s
 def Regime2022 (w : World) : Prop :=
   (w.noticed = true ∧ 20220712 ≤ w.noticeDate) ∨ (w.noticed = false ∧ 20220712 ≤ w.dispDate)
 
+/-- 개별 법률이 그 처분에 청문을 정한다.
+* 유기장업허가 취소: 구 공중위생법 제24조 제1호(원문은 legalize-kr에 없어 2000두3337의 인용으로 확인). -/
+def HearingStatute (w : World) : Prop := w.basis = .hygieneRevocation
+
+/-- 행정절차법이 아닌 다른 법령등이 그 처분에 청문을 정한다. -/
+def HearingByOther (w : World) : Prop := w.hearingByLaw = true ∨ HearingStatute w
+
 /-- 청문을 해야 한다. 2014. 3. 1. 시행 법률 제12347호의 제3호는 당사자의 신청이 있어야 했다. 부칙 제2조는 진행 중인
 절차에 종전 규정을 적용하는데, 신청은 새 규정에 따른 것이므로 처분일로 나눈다. -/
 def HearingRequired (w : World) : Prop :=
-  w.hearingByLaw = true ∨ w.hearingByAgency = true ∨
+  HearingByOther w ∨ w.hearingByAgency = true ∨
     (HearingClass w ∧ (Regime2022 w ∨ (20140301 ≤ w.dispDate ∧ w.hearingRequested = true)))
 
+/-- 청문 통지기간의 일수. -/
+def LeadDays (w : World) : Nat := if 19980101 ≤ w.dispDate then 10 else w.oldLeadDays
+
 /-- 청문 통지가 "청문이 시작되는 날부터 10일 전까지"다. 청문일의 바로 열흘 앞 날의 통지는 역산 방법에 따라
-달라져 `tenthDayOk`를 받는다. -/
+달라져 `tenthDayOk`를 받는다. 1998. 1. 1. 전 처분에는 이 기간이 없으므로 당시 법령의 기간(`oldLeadDays`)으로 본다. -/
 def HearingNoticeTimely (w : World) : Prop :=
-  dayNum w.hearingNoticeDate + 11 ≤ dayNum w.hearingDate ∨
-    (dayNum w.hearingNoticeDate + 10 = dayNum w.hearingDate ∧ w.tenthDayOk)
+  dayNum w.hearingNoticeDate + LeadDays w + 1 ≤ dayNum w.hearingDate ∨
+    (dayNum w.hearingNoticeDate + LeadDays w = dayNum w.hearingDate ∧ w.tenthDayOk)
 
 /-- [법리] 통지기간을 어겼어도 당사자가 이의하지 않고 나와 충분히 변명할 기회를 가졌으면 하자가 치유된다(92누2844). -/
 def HearingNoticeCured (w : World) : Prop := w.attendedNoObjection = true ∧ w.defended
@@ -357,7 +399,7 @@ def HearingLacking (w : World) : Prop := Party w ∧ HearingRequired w ∧ ¬ He
 /-- 청문 절차를 어겼다. 다른 법령이 청문을 정하면 행정절차법의 적용 여부와 관계없이 청문을 해야 한다.
 생략 사유는 제22조 제4항에 따른다. -/
 def HearingUnlawful (w : World) : Prop :=
-  Disposition w ∧ (Covered w ∨ w.hearingByLaw = true) ∧ HearingLacking w ∧ ¬ HearingExcused w
+  Disposition w ∧ (Covered w ∨ HearingByOther w) ∧ HearingLacking w ∧ ¬ HearingExcused w
 
 /-! ## 의견제출: 제22조 제3항 -/
 
@@ -440,11 +482,13 @@ def World.base : World where
   opinionDue := 20100101
   opinionChance := false
   hearingByLaw := false
+  basis := .unlisted
   hearingByAgency := false
   hearingRequested := false
   hearingHeld := false
   hearingNoticeDate := 20100101
   hearingDate := 20100101
+  oldLeadDays := 10
   attendedNoObjection := false
   docLaw := false
   docFacts := false
@@ -454,6 +498,9 @@ def World.base : World where
   eApplied := false
   mandatoryOnLoss := false
   lossByJudgment := false
+  allFactsByJudgment := false
+  mayClause := false
+  amountByLaw := false
   statuteReasonDoc := false
   statuteReview := false
   otherAdverse := False
@@ -499,7 +546,7 @@ example : OpinionPeriodOk { World.base with noticeDate := 20200610, opinionDue :
 /-- 인허가 취소의 청문: 2022. 7. 11. 사전통지면 신청이 있어야 하고, 7. 12. 사전통지면 신청 없이도 해야 한다. -/
 example : ¬ HearingRequired { World.base with
     act := .licenseRevocation, noticed := true, noticeDate := 20220711, dispDate := 20220801 } := by
-  simp [HearingRequired, Regime2022, World.base]
+  simp [HearingRequired, HearingByOther, HearingStatute, Regime2022, World.base]
 example : HearingRequired { World.base with
     act := .licenseRevocation, noticed := true, noticeDate := 20220712, dispDate := 20220801 } := by
   simp [HearingRequired, Regime2022, HearingClass]
@@ -507,27 +554,54 @@ example : HearingRequired { World.base with
 /-- 신청에 따른 청문은 2014. 3. 1. 처분부터다. -/
 example : ¬ HearingRequired { World.base with
     act := .licenseRevocation, hearingRequested := true, dispDate := 20140228 } := by
-  simp [HearingRequired, Regime2022, World.base]
+  simp [HearingRequired, HearingByOther, HearingStatute, Regime2022, World.base]
 example : HearingRequired { World.base with
     act := .licenseRevocation, hearingRequested := true, dispDate := 20140301 } := by
   simp [HearingRequired, HearingClass]
 
 /-- 청문 통지: 9일 앞이면 늦고 11일 앞이면 맞다. 10일 앞은 정해지지 않는다. -/
-example : ¬ HearingNoticeTimely { World.base with hearingNoticeDate := 20100301, hearingDate := 20100310 } := by
-  simp [HearingNoticeTimely, dayNum]
-example : HearingNoticeTimely { World.base with hearingNoticeDate := 20100301, hearingDate := 20100312 } :=
-  Or.inl (by decide)
-private theorem tenth_gap : dayNum 20100301 + 10 = dayNum 20100311 := by decide
-example (w : World) (h1 : w.hearingNoticeDate = 20100301) (h2 : w.hearingDate = 20100311) :
-    HearingNoticeTimely w ↔ w.tenthDayOk := by
-  have g := tenth_gap
+private theorem gaps : dayNum 20100301 + 9 = dayNum 20100310 ∧ dayNum 20100301 + 10 = dayNum 20100311 ∧
+    dayNum 20100301 + 11 = dayNum 20100312 := by decide
+private theorem lead (w : World) (h : 19980101 ≤ w.dispDate) : LeadDays w = 10 := by simp [LeadDays, h]
+example (w : World) (h : 19980101 ≤ w.dispDate) (h1 : w.hearingNoticeDate = 20100301)
+    (h2 : w.hearingDate = 20100310) : ¬ HearingNoticeTimely w := by
+  have g := gaps
   unfold HearingNoticeTimely
-  rw [h1, h2]
+  rw [h1, h2, lead w h]
+  rintro (k | k) <;> omega
+example (w : World) (h : 19980101 ≤ w.dispDate) (h1 : w.hearingNoticeDate = 20100301)
+    (h2 : w.hearingDate = 20100312) : HearingNoticeTimely w := by
+  have g := gaps
+  unfold HearingNoticeTimely
+  rw [h1, h2, lead w h]
+  exact Or.inl (by omega)
+example (w : World) (h : 19980101 ≤ w.dispDate) (h1 : w.hearingNoticeDate = 20100301)
+    (h2 : w.hearingDate = 20100311) : HearingNoticeTimely w ↔ w.tenthDayOk := by
+  have g := gaps
+  unfold HearingNoticeTimely
+  rw [h1, h2, lead w h]
   constructor
-  · rintro (h | h)
+  · rintro (k | k)
     · omega
-    · exact h.2
-  · exact fun h => Or.inr ⟨g, h⟩
+    · exact k.2
+  · exact fun k => Or.inr ⟨by omega, k⟩
+
+/-- 1998년 전 처분에는 10일이 아니라 당시 법령의 기간(여기서는 7일)을 본다. -/
+example : HearingNoticeTimely { World.base with
+    dispDate := 19910401, oldLeadDays := 7,
+    hearingNoticeDate := 20100301, hearingDate := 20100310 } := by
+  have g := gaps
+  left
+  show dayNum 20100301 + 7 + 1 ≤ dayNum 20100310
+  omega
+
+/-- 전제사실이 모두 재판으로 증명되어도 "할 수 있다"는 규정에 따른 처분이면 생략 사유가 되지 않고,
+반드시 해야 하는 처분이면 된다. -/
+example : ¬ NoticeExcused { World.base with
+    grounds := [.factsProven], allFactsByJudgment := true, mayClause := true } := by
+  rintro ⟨g, hg, h⟩; simp at hg; subst hg; simp [NoticeGround] at h
+example : NoticeExcused { World.base with grounds := [.factsProven], allFactsByJudgment := true } :=
+  ⟨.factsProven, by simp, by simp [NoticeGround, World.base]⟩
 
 /-- 전자문서로 신청했다는 것만으로 전자문서 처분을 할 수 있는 것은 2022. 7. 12.부터다. -/
 example : ¬ FormOk { World.base with medium := .electronic, eApplied := true, dispDate := 20220711 } := by
