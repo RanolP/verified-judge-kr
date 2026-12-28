@@ -23,22 +23,19 @@ namespace I1
 [s27] 원문: "이 사건 제101 내지 212 회원권에 기한 회원보증금 반환청구권은 원고에 대한 정리절차 개시 전의 원인에 기한 것으로서 정리채권에 해당할 뿐 회사정리법 제208조 제7호 또는 같은 법 제208조 제5호가 정한 공익채권에 해당되지 않는다고 판단한 것은 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1998. 9. 10. 서울지방법원 98파4485호로 회사정리절차가 개시되었다" -/
   f1 : w.act = .cra ∧ w.commence = some 19980910
   /-- [s24] 원문: "위 각 회원권에 관한 회원권계약" -/
   f2 : w.cause = some .contract
   /-- [s18] 원문: "원고의 회사정리절차개시 전에 회원보증금 1,000원만 각 미납된 상태였는데" -/
-  f3 : w.causeBefore = some true ∧ ∀ c s, w.causeOn = some c → w.commence = some s → c < s
+  f3 : w.causeBefore = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.causeOn = none
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  refine ⟨?_, by simp [hf.f2]⟩
-  unfold CauseBefore
-  split
-  · rename_i c s hc hs
-    exact Or.inl (hf.f3.2 c s hc hs)
-  · exact hf.f3.1
+  exact ⟨by simp [CauseBefore, hf.f4, hf.f3], by simp [hf.f2]⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +48,7 @@ def model : World :=
     causeBefore := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

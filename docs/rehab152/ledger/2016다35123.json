@@ -236,7 +236,7 @@
    "model": "cause := some .contract\ncauseBefore := some true\ncommence := some 20141220\nconfirmed := some true\nlisted := some false\nfiled := some false\nfiledOn := some 20160217",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "날짜 없이 인정한 사실(개시 전의 원인으로 생겼다, 관계인집회가 끝날 때까지 신고하지 않았다)로는 규칙에서 결론이 나오지 않는다. CauseBefore·NotFiled는 두 날짜 필드가 모두 값이면 causeBefore·filed를 보지 않는데, 보증계약일(대여일 2010. 8. 23.은 원고의 주장으로만 나온다)과 관계인집회가 끝난 날을 말하는 구절이 없고, 값이 없다(none)는 것도 구절이 아니어서 전제로 넣지 않았다.",
+   "unproved_reason": "신고일(2016. 2. 17.)은 판결문에 있으나 심리 관계인집회가 끝난 날이 없다. NotFiled는 두 날짜가 모두 값이면 날짜로만 정하므로, \"관계인집회가 끝날 때까지 신고된 사실이 없다\"(s23, filed = false)는 인정만으로는 신고하지 않았다는 결론이 나오지 않는다(hearingEnd = none은 whole로 적을 수 없는 필드다). 또 보증·대여일(2010. 8. 23.)은 원고의 주장(s14)으로만 나와 causeOn의 값으로도, 판결문에 날짜가 없다는 것으로도 적을 수 없다.",
    "partial": {
     "goal": "w.causeOn = none → w.hearingEnd = none → ForfeitBase w",
     "proof": "intro hc hh\nrefine ⟨hf.f4, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp [Rehab118, CauseBefore, hf.f1, hf.f2, hc]\n· simp [NotFiled, hf.f6, hh]"

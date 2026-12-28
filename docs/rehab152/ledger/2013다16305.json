@@ -128,8 +128,14 @@
      "name": "f2",
      "src": "s11",
      "quote": "피고에 대한 정리절차 개시 전에 당시 회원권자이던 주식회사 쌍방울건설, 주식회사 영산조경, 소외인 명의로 각 회원증이 발급되었으므로",
-     "prop": "w.causeBefore = some true ∧ ∀ c s, w.causeOn = some c → w.commence = some s → c < s",
-     "note": "같은 문장이 회원증은 입회금 대부분이 납부된 상태에서 발급되었다고 하므로 계약 체결과 급부가 개시 전이다. 이 법원이 원심 판단을 정당하다고 했다([s12]). 명제의 뒷부분은 \"개시 전\"이라는 말을 날짜 필드로도 적은 것이다(CauseBefore가 날짜를 먼저 보므로). 날짜의 값은 넣지 않았다."
+     "prop": "w.causeBefore = some true",
+     "note": "같은 문장이 회원증은 입회금 대부분이 납부된 상태에서 발급되었다고 하므로 계약 체결과 급부가 개시 전이다. 이 법원이 원심 판단을 정당하다고 했다([s12])."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.causeOn = none",
+     "note": "계약 체결·급부의 날짜가 판결문 전체에 없다."
     }
    ],
    "goal": "Rehab118 w",
@@ -137,7 +143,7 @@
     "main_cause"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, by simp [hf.f1]⟩\nunfold CauseBefore\nsplit\n· rename_i c s hc hs\n  exact Or.inl (hf.f2.2 c s hc hs)\n· exact hf.f2.1",
+   "proof": "exact ⟨by simp [CauseBefore, hf.f3, hf.f2], by simp [hf.f1]⟩",
    "model": "cause := some .contract\ncauseBefore := some true",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. ¬ Bilateral까지 말하려면 쌍방 미이행 쌍무계약이 아니라는 판단([s12])을 ¬ reciprocal로 받아야 하는데 그것이 다툰 쟁점이라 순환이다. 공익채권이 아니라는 부분은 증명하지 않았다. 정리절차 개시일은 판결문에 없다.",
    "same_case_doctrine": []

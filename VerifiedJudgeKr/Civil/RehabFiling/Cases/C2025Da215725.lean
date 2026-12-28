@@ -25,7 +25,7 @@ namespace I1
 **미증명** (vocab_gap): (1) 순환: 유일한 다툼이 흠의 치유 여부인데 그 핵심인 harsh는 이 법원의 결론을 그대로 받은 평가다. (2) 신청일과 특별조사기일의 날짜가 없고 "특별조사기일 전에 미리" 했다는 사실을 날짜 없이 담을 필드가 없다. routeInWindow = some false는 이른 신청과 늦은 신청을 가르지 못해 Cured가 openPoint를 요구한다. (3) 개시 당시 소송이 계속 중이었다는 구절도 없다("소송 계속 중 개최된 특별조사기일"뿐이다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "채무자 회생 및 파산에 관한 법률" -/
   f1 : w.act = .drba
@@ -37,11 +37,19 @@ structure Findings (w : World) : Prop where
   f4 : w.routeInWindow = some false
   /-- [s18] 원문: "피고도 그 수계신청이 적법함을 전제로 변론하는 등" -/
   f5 : w.opponentRelied = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.routeOn = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "회생절차에 지장을 초래하지 않는 반면 이를 실권시키는 것이 가혹하다고 할 것이므로" -/
   a1 : w.harsh
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ InWindow w := by
+  simp [InWindow, hf.f4, hf.f6]
+
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +59,11 @@ def model : World :=
     route := some .takeover
     routeInWindow := some false
     opponentRelied := some true
-    harsh := True }
+    harsh := True
+    routeOn := none }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -169,6 +169,12 @@
      "src": "s18",
      "quote": "피고도 그 수계신청이 적법함을 전제로 변론하는 등",
      "prop": "w.opponentRelied = some true"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.routeOn = none",
+     "note": "판결문 전체에 수계신청일이 없다"
     }
    ],
    "assessments": [
@@ -180,13 +186,18 @@
      "note": "이 사건의 다툼 그 자체인 평가다. 이것으로 결론을 증명하지 않는다"
     }
    ],
-   "model": "act := .drba\nobjected := some true\nroute := some .takeover\nrouteInWindow := some false\nopponentRelied := some true\nharsh := True",
+   "model": "act := .drba\nobjected := some true\nroute := some .takeover\nrouteInWindow := some false\nopponentRelied := some true\nharsh := True\nrouteOn := none",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "(1) 순환: 유일한 다툼이 흠의 치유 여부인데 그 핵심인 harsh는 이 법원의 결론을 그대로 받은 평가다. (2) 신청일과 특별조사기일의 날짜가 없고 \"특별조사기일 전에 미리\" 했다는 사실을 날짜 없이 담을 필드가 없다. routeInWindow = some false는 이른 신청과 늦은 신청을 가르지 못해 Cured가 openPoint를 요구한다. (3) 개시 당시 소송이 계속 중이었다는 구절도 없다(\"소송 계속 중 개최된 특별조사기일\"뿐이다).",
    "doctrines_used": [
     "early_takeover_cured"
    ],
+   "partial": {
+    "goal": "¬ InWindow w",
+    "proof": "simp [InWindow, hf.f4, hf.f6]"
+   },
+   "note": "부분 증명은 미리 한 신청이 기간 안의 신청이 아니라는 것뿐이다(원심의 \"부적법하지만\" 부분). 결론인 치유는 증명하지 않았다.",
    "same_case_doctrine": [
     "early_takeover_cured"
    ]

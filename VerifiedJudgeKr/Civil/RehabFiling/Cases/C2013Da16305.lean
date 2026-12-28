@@ -23,20 +23,17 @@ namespace I1
 [s11] 원문: "원고들의 이 사건 클럽 회원권에 기한 입회금반환채권은 피고에 대한 정리절차 개시 전의 원인에 기한 것으로 모두 정리채권에 해당한다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고들의 이 사건 클럽 회원권에 관한 각 회원권계약" -/
   f1 : w.cause = some .contract
   /-- [s11] 원문: "피고에 대한 정리절차 개시 전에 당시 회원권자이던 주식회사 쌍방울건설, 주식회사 영산조경, 소외인 명의로 각 회원증이 발급되었으므로" -/
-  f2 : w.causeBefore = some true ∧ ∀ c s, w.causeOn = some c → w.commence = some s → c < s
+  f2 : w.causeBefore = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.causeOn = none
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  refine ⟨?_, by simp [hf.f1]⟩
-  unfold CauseBefore
-  split
-  · rename_i c s hc hs
-    exact Or.inl (hf.f2.2 c s hc hs)
-  · exact hf.f2.1
+  exact ⟨by simp [CauseBefore, hf.f3, hf.f2], by simp [hf.f1]⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +44,7 @@ def model : World :=
     causeBefore := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

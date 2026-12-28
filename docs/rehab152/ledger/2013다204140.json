@@ -249,8 +249,14 @@
      "name": "f3",
      "src": "s18",
      "quote": "원고의 회사정리절차개시 전에 회원보증금 1,000원만 각 미납된 상태였는데",
-     "prop": "w.causeBefore = some true ∧ ∀ c s, w.causeOn = some c → w.commence = some s → c < s",
-     "note": "개시 전에 보증금이 1,000원만 남기고 납입되어 있었으므로 계약과 급부가 개시 전이다. 명제의 뒷부분은 \"개시 전\"이라는 말을 날짜 필드로도 적은 것이다(CauseBefore가 날짜를 먼저 보므로). 날짜의 값은 넣지 않았다."
+     "prop": "w.causeBefore = some true",
+     "note": "개시 전에 보증금이 1,000원만 남기고 납입되어 있었으므로 계약과 급부가 개시 전이다."
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.causeOn = none",
+     "note": "계약 체결·급부의 날짜가 판결문 전체에 없다."
     }
    ],
    "goal": "Rehab118 w",
@@ -258,7 +264,7 @@
     "main_cause"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, by simp [hf.f2]⟩\nunfold CauseBefore\nsplit\n· rename_i c s hc hs\n  exact Or.inl (hf.f3.2 c s hc hs)\n· exact hf.f3.1",
+   "proof": "exact ⟨by simp [CauseBefore, hf.f4, hf.f3], by simp [hf.f2]⟩",
    "model": "act := .cra\ncommence := some 19980910\ncause := some .contract\ncauseBefore := some true",
    "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. ¬ Bilateral까지 말하려면 \"서로 대등한 대가관계에 있는 채무라고 보기도 어려우므로\"([s24])를 ¬ reciprocal로 받아야 하는데 제208조 제7호 해당 여부가 바로 다툰 쟁점이라 순환이다. 그래서 공익채권이 아니라는 부분은 증명하지 않았다. 대상은 공익채권인지가 다투어진 제101 내지 212 회원권이다. 이 판결은 별도로 최초정리계획의 존속 조항 때문에 면책되지 않았다고 보아 파기했다([s35], 쟁점에 없음).",
    "same_case_doctrine": []
