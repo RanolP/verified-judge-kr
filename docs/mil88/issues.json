@@ -494,5 +494,149 @@
   "old_expect": null,
   "old_facts": null,
   "old_note": "쟁점: 5일 안에 입영 의사를 밝힌 지연입영 거절과 정당한 사유"
+ },
+ {
+  "id": "2012노2204-1",
+  "case": "2012노2204",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집기일부터 3일의 계산과 입영 의사 표시(2012도13215의 원심)"
+ },
+ {
+  "id": "2010노1832-1",
+  "case": "2010노1832",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 뒤 5일의 복무이탈(2010도9317의 원심)"
+ },
+ {
+  "id": "2010노1832-2",
+  "case": "2010노1832",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 전 3일의 복무이탈(2010도9317의 원심)"
+ },
+ {
+  "id": "2001노16-1",
+  "case": "2001노16",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 여덟째 날의 식중독 결근"
+ },
+ {
+  "id": "2005노4217-1",
+  "case": "2005노4217",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 복무기관의 지시로 한 태권도대회 참가"
+ },
+ {
+  "id": "2005노2503-1",
+  "case": "2005노2503",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 복무이탈죄의 공소시효(2005도7032의 원심)"
+ },
+ {
+  "id": "2013노3573-1",
+  "case": "2013노3573",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 우울증과 13일의 복무이탈(2014도5132의 원심)"
+ },
+ {
+  "id": "2013고단6750-1",
+  "case": "2013고단6750",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 13일의 복무이탈(2014도5132의 제1심)"
+ },
+ {
+  "id": "2018노818-1",
+  "case": "2018노818",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 기독교·페미니즘에 바탕을 둔 병역거부"
+ },
+ {
+  "id": "2019노2-1",
+  "case": "2019노2",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교적 양심에 따른 입영 거부(2019도17322의 원심)"
+ },
+ {
+  "id": "2019노3428-1",
+  "case": "2019노3428",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교 활동을 쉬었던 신도의 입영 거부(2020도8055의 원심)"
+ },
+ {
+  "id": "2018노3735-1",
+  "case": "2018노3735",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교적 신념에 따른 사회복무요원 복무이탈(2020도15554의 원심)"
+ },
+ {
+  "id": "2014노466-1",
+  "case": "2014노466",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전(2016도10912의 원심)"
+ },
+ {
+  "id": "2013고단845-1",
+  "case": "2013고단845",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전(2016도10912의 제1심)"
+ },
+ {
+  "id": "2016노764-1",
+  "case": "2016노764",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전"
+ },
+ {
+  "id": "2012노395-1",
+  "case": "2012노395",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 입영일을 착각했다는 사람의 지연입영 문의(2012도13318의 원심)"
+ },
+ {
+  "id": "89구16-1",
+  "case": "89구16",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 주간대학원 수학과 해당 전문분야 종사"
+ },
+ {
+  "id": "89구953-1",
+  "case": "89구953",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 무효로 확정된 해고와 방위병입영통지(90누1342의 원심)"
  }
 ]
