@@ -1,0 +1,607 @@
+import VerifiedJudgeKr.Basic
+
+/-!
+# 근저당 확정과 피담보채권의 범위: 민법 제357조·제360조·제361조·제364조·제368조·제370조(제342조 준용)
+
+조문 원문은 싣지 않는다. 참조는 `data/statutes/민법/법률/`의 `index.tsv`와 `docs/mort360/rules.json`에 있다.
+
+이 파일은 세 가지를 구분한다.
+
+1. **원자 사실**(`World`의 값 필드): 날짜, 금액, 소유자의 지위, 경매를 누가 신청했는지처럼 인정사실 문장이 직접 말하는 것.
+   모르는 값은 `none`이고, 판결이 말하지 않은 값은 theorem에서 임의의 값이다. 그래서 침묵에서 부정 결론이 나오지 않는다.
+2. **평가적 원시 술어**(`World`의 `Prop` 필드, `rules.json`의 `evaluative`): 판례 파일에서는 `Assessments`에만 쓴다.
+   규칙이 답을 정하지 않는 자리도 이 술어로 열어 두어 어느 쪽 결론도 저절로 나오지 않게 한다.
+3. **규칙**(`def`): 조문을 옮긴 명제. 판례 법리에서 온 것은 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
+
+다루지 않는 것: 유치권·법정지상권(lien320), 배당요구·배당이의 절차(divi154), 약관 해석으로 정하는 포괄근저당의 범위
+(`covered`로 받는다), 사해행위 취소, 임금·조세 우선변제권의 유추 적용. 사람 검토 전이다.
+-/
+
+namespace VJK.Civil.Mortgage
+
+/-! ## 원자 사실의 어휘 -/
+
+/-- 담보권의 종류. -/
+inductive Kind
+  /-- 보통저당권(특정 채권). -/
+  | ordinary
+  /-- 근저당권(제357조). -/
+  | keun
+  /-- 양도담보·가등기담보. -/
+  | titleSecurity
+  deriving Repr, DecidableEq
+
+/-- 저당권자와 맞서는 사람의 지위. -/
+inductive Party
+  /-- 채무자이면서 설정자(목적물 소유자). -/
+  | debtorSettlor
+  /-- 물상보증인. -/
+  | surety
+  /-- 목적물의 소유권·지상권·전세권을 취득한 제3자(제364조). -/
+  | acquirer
+  /-- 후순위 저당권자·근저당권자. -/
+  | junior
+  /-- 그 밖의 채권자(가압류·압류·배당요구 채권자 등). -/
+  | creditor
+  deriving Repr, DecidableEq
+
+/-- 피담보채권을 확정시키는지 문제되는 사건. -/
+inductive FixCause
+  /-- 근저당권자 자신의 경매신청(날짜는 신청일). -/
+  | ownAuction
+  /-- 다른 사람이 신청한 경매에서 이 목적물이 팔려 매각(경락)대금이 다 납부됨(날짜는 완납일). -/
+  | otherAuctionPaid
+  /-- 체납처분 공매에서 매각대금이 다 납부됨(날짜는 완납일). -/
+  | publicSalePaid
+  /-- 약정한 존속기간의 만료나 결산기의 도래. -/
+  | termEnd
+  /-- 근저당권설정계약의 해지(날짜는 의사표시가 도달한 날). -/
+  | termination
+  /-- 회사정리·회생절차 개시결정. -/
+  | reorganization
+  /-- 파산선고. -/
+  | bankruptcy
+  /-- 다른 사람의 경매신청 또는 그에 따른 개시결정만 있음(대금 완납 전). -/
+  | otherAuctionFiled
+  /-- 공동근저당의 다른 목적물이 다른 사람이 신청한 경매로 팔림. -/
+  | coPropertySale
+  deriving Repr, DecidableEq
+
+/-- 문제되는 채권의 성질. -/
+inductive ClaimKind
+  /-- 원본채권. -/
+  | principal
+  /-- 이자·지연손해금 등 부수채권. 발생 시점은 그 **원본**의 발생 시점으로 적는다. -/
+  | accessory
+  deriving Repr, DecidableEq
+
+/-- 변제·공탁한 범위(금액이 판결문에 없고 말로만 적힌 경우). -/
+inductive PaidScope
+  /-- 피담보채무 전액(실행비용이 있으면 그것까지). -/
+  | whole
+  /-- 채권최고액(실행비용이 있으면 그것까지)만. 채무 전액은 그보다 많다. -/
+  | maxOnly
+  deriving Repr, DecidableEq
+
+/-- 공동저당 목적물 소유자의 지위. -/
+inductive Owner
+  | debtor
+  | surety
+  /-- 설정 뒤에 소유권을 얻은 제3취득자. -/
+  | acquirer
+  deriving Repr, DecidableEq
+
+/-- 배당 방식(제368조). -/
+inductive Dist
+  /-- 동시배당(제1항). -/
+  | simultaneous
+  /-- 이시배당(제2항). -/
+  | sequential
+  deriving Repr, DecidableEq
+
+/-- 물상대위의 대상이 되는지 문제되는 금전·청구권. -/
+inductive Fund
+  /-- 공용징수(수용)의 보상금. -/
+  | expropriation
+  /-- 목적물의 멸실·훼손으로 받는 보험금. -/
+  | insurance
+  /-- 목적물의 멸실·훼손에 대한 손해배상금. -/
+  | damages
+  /-- 전세권저당에서 전세권이 기간 만료로 끝난 뒤의 전세금반환채권. -/
+  | jeonseRefund
+  /-- 협의취득(사법상 매매)의 대금·보상금. -/
+  | agreedPurchase
+  /-- 매매대금. -/
+  | salePrice
+  /-- 그 밖. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 물상대위권을 행사한 방법. -/
+inductive Exercise
+  /-- 저당권자 자신이 담보권의 존재를 증명하여 압류(추심·전부명령)를 신청함. -/
+  | attachment
+  /-- 저당권자 자신이 배당요구를 함. -/
+  | dividendDemand
+  /-- 행사하지 않음(제3자의 압류만 있는 경우를 포함). -/
+  | notExercised
+  deriving Repr, DecidableEq
+
+/-- 대위물의 금전을 이미 받은 사람. -/
+inductive Recipient
+  /-- 저당목적물의 소유자(채무자 겸 설정자, 물상보증인). -/
+  | owner
+  /-- 배당이나 추심으로 받은 다른 채권자. -/
+  | otherCreditor
+  deriving Repr, DecidableEq
+
+/-- 한 쟁점의 사실관계. -/
+structure World where
+  kind : Option Kind
+  /-- 저당권자와 맞서는 사람. -/
+  party : Option Party
+
+  -- 확정
+  /-- 사건별 발생일. -/
+  event : FixCause → Option Date
+  /-- 날짜 없이 그 사건이 있었다는 사실만 적힌 경우. -/
+  happened : FixCause → Option Bool
+  /-- 근저당권자가 신청한 경매의 개시결정이 있었는지. -/
+  commenced : Option Bool
+  /-- 존속기간이나 결산기를 정했는지. -/
+  termSet : Option Bool
+  /-- 담보된 채무가 모두 소멸했는지. -/
+  debtsCleared : Option Bool
+  /-- 채무자가 거래를 계속할 의사가 없는지. -/
+  dealingsEnded : Option Bool
+  /-- 채권의 성질. -/
+  claimKind : Option ClaimKind
+  /-- 원본채권의 발생일. -/
+  principalOn : Option Date
+  /-- 날짜 대신 "그 사건 뒤에/전에 (원본이) 발생했다"고 적힌 경우. -/
+  arisenAfter : FixCause → Option Bool
+  /-- (평가) 설정계약이 정한 피담보채무의 범위에 드는 채권이다. -/
+  covered : Prop
+
+  -- 채무의 범위·채무자 변경
+  changeAgreed : Option Bool
+  changeBeforeFix : Option Bool
+
+  -- 금액
+  maxAmount : Option Won
+  /-- 채무 원리금 합계. -/
+  debt : Option Won
+  /-- 경매 실행비용. -/
+  costs : Option Won
+  auctionFiled : Option Bool
+  paid : Option Won
+  paidScope : Option PaidScope
+  /-- 채무액이 채권최고액을 넘는지(금액이 없을 때). -/
+  overMax : Option Bool
+  /-- 최고액 초과분을 두고 배당받을 다른 채권자나 제3취득자가 있는지. -/
+  rivals : Option Bool
+
+  -- 지연배상 1년분
+  /-- 원본의 이행기일. -/
+  dueOn : Option Date
+
+  -- 제361조
+  claimAssigned : Option Bool
+  mortgageAssigned : Option Bool
+  /-- 저당권 이전의 부기등기를 마쳤는지. -/
+  transferRegistered : Option Bool
+
+  -- 제368조
+  jointLien : Option Bool
+  dist : Option Dist
+  /-- 먼저 팔린 목적물(동시배당이면 첫째 목적물)의 소유자. -/
+  ownerA : Option Owner
+  /-- 다른 목적물의 소유자. -/
+  ownerB : Option Owner
+  /-- 둘 다 물상보증인 소유일 때 같은 사람인지. -/
+  sameSurety : Option Bool
+  /-- 각 목적물의 경매대가(매각대금에서 경매비용과 선순위 채권을 뺀 것). -/
+  netA : Option Won
+  netB : Option Won
+  /-- 공동저당 채권액. -/
+  jointClaim : Option Won
+  /-- 선순위 공동저당권자가 다른 목적물의 저당권을 포기(말소)했는지. -/
+  released : Option Bool
+  /-- 공동근저당권자가 다른 목적물의 환가대금에서 먼저 우선변제받은 금액. -/
+  received : Option Won
+  /-- (평가) 규칙이 정하지 않은 소유자 조합에서 제368조가 적용된다. -/
+  otherOwnersApply : Prop
+
+  -- 제370조·제342조
+  fund : Option Fund
+  exercise : Option Exercise
+  /-- 행사(압류 신청·배당요구)한 날. -/
+  exercisedOn : Option Date
+  /-- 금전이 지급되거나 물건이 인도된 날. -/
+  paidOutOn : Option Date
+  /-- 배당요구의 종기. -/
+  demandDeadline : Option Date
+  /-- 날짜 대신 "지급 전에 행사했다/못 했다"고 적힌 경우. -/
+  beforePayout : Option Bool
+  /-- 날짜 대신 "배당요구 종기까지 행사했다/못 했다"고 적힌 경우. -/
+  byDeadline : Option Bool
+  recipient : Option Recipient
+  /-- (평가) 목록에 없는 금전도 멸실·훼손·공용징수로 인한 가치 변형물이다. -/
+  otherFundCovered : Prop
+
+/-! ## 피담보채권의 확정(제357조 제1항) -/
+
+/-- 그 사건이 있었다. -/
+def Occurred (w : World) (c : FixCause) : Prop :=
+  (∃ d, w.event c = some d) ∨ w.happened c = some true
+
+/-- [법리] 설정계약을 해지할 수 있는 경우: 존속기간·결산기를 정하지 않았거나, 정했어도 담보된 채무가 모두 소멸하고
+거래를 계속할 의사가 없다. 제3취득자도 원용할 수 있다. -/
+def MayTerminate (w : World) : Prop :=
+  w.termSet = some false ∨ (w.debtsCleared = some true ∧ w.dealingsEnded = some true)
+
+/-- 그 사건이 피담보채권을 확정시킨다. 다른 사람의 경매신청이나 공동담보물의 매각만으로는 확정되지 않는다([법리]). -/
+def Fixes (w : World) : FixCause → Prop
+  | .ownAuction => Occurred w .ownAuction ∧ w.commenced = some true
+  | .termination => Occurred w .termination ∧ MayTerminate w
+  | .otherAuctionFiled => False
+  | .coPropertySale => False
+  | c => Occurred w c
+
+/-- 피담보채권이 확정되었다. -/
+def Fixed (w : World) : Prop := ∃ c, Fixes w c
+
+/-- 원본이 그 사건 뒤에 생겼다. 같은 날이면 판단하지 않는다. -/
+def AroseAfter (w : World) (c : FixCause) : Prop :=
+  w.arisenAfter c = some true ∨ ∃ d p, w.event c = some d ∧ w.principalOn = some p ∧ d < p
+
+/-- 원본이 그 사건 전에 생겼다. 같은 날이면 판단하지 않는다. -/
+def AroseBefore (w : World) (c : FixCause) : Prop :=
+  w.arisenAfter c = some false ∨ ∃ d p, w.event c = some d ∧ w.principalOn = some p ∧ p < d
+
+/-- 확정 뒤에 생긴 원본(과 그 이자)이라서 담보되지 않는다. -/
+def ExcludedByFixing (w : World) : Prop := ∃ c, Fixes w c ∧ AroseAfter w c
+
+/-- 확정 사건 `c`를 기준으로 담보된다: 계약이 정한 범위에 들고 원본이 확정 전에 생겼다.
+원본이 확정 전에 생겼으면 이자·지연손해금은 확정 뒤에 생긴 것도 최고액 안에서 담보된다([법리], 제357조 제2항).
+다른 확정 사건이 더 먼저 있었는지는 말하지 않는다. -/
+def SecuredAt (w : World) (c : FixCause) : Prop :=
+  w.covered ∧ Fixes w c ∧ AroseBefore w c
+
+/-- [법리] 확정 전에는 채무의 범위나 채무자를 당사자의 합의로 바꿀 수 있고, 후순위권리자 등 이해관계인의 승낙은 필요 없다. -/
+def ScopeChanged (w : World) : Prop :=
+  w.changeAgreed = some true ∧ w.changeBeforeFix = some true
+
+/-! ## 최고액과 소멸청구(제357조, 제364조) -/
+
+/-- 최고액의 제한을 주장할 수 있는 사람인가([법리]). 채무자 겸 설정자는 채무 전액을 갚아야 하고,
+후순위 저당권자는 제364조의 제3취득자가 아니다. -/
+def LimitedToMax : Party → Prop
+  | .surety => True
+  | .acquirer => True
+  | _ => False
+
+/-- 더해야 하는 실행비용. 경매신청이 없었으면 0원이다. -/
+def CostIs (w : World) (c : Won) : Prop :=
+  (w.costs = some c ∧ 0 ≤ c) ∨ (w.auctionFiled = some false ∧ c = 0)
+
+/-- 채무 전액을 갚았다. -/
+def PaidWhole (w : World) : Prop :=
+  w.paidScope = some .whole ∨
+    ∃ p d c, w.paid = some p ∧ w.debt = some d ∧ CostIs w c ∧ d + c ≤ p
+
+/-- 채권최고액만큼 갚았다. -/
+def PaidMax (w : World) : Prop :=
+  w.paidScope = some .maxOnly ∨
+    ∃ p m c, w.paid = some p ∧ w.maxAmount = some m ∧ CostIs w c ∧ m + c ≤ p
+
+/-- 변제로 근저당권의 소멸(말소)을 구할 수 있다. 피담보채권이 확정되어야 한다. -/
+def Discharged (w : World) : Prop :=
+  (w.kind = some .ordinary ∨ Fixed w) ∧
+    (PaidWhole w ∨ ∃ p, w.party = some p ∧ LimitedToMax p ∧ PaidMax w)
+
+/-- 채무액이 최고액을 넘는다. -/
+def OverMax (w : World) : Prop :=
+  w.overMax = some true ∨ ∃ d m, w.debt = some d ∧ w.maxAmount = some m ∧ m < d
+
+/-- 근저당권자의 우선변제가 최고액에서 막힌다: 채무자 겸 설정자가 아닌 사람과의 관계. -/
+def CappedAtMax (w : World) : Prop :=
+  w.kind = some .keun ∧ OverMax w ∧ ∃ p, w.party = some p ∧ p ≠ .debtorSettlor
+
+/-- [법리] 채무자 겸 설정자와의 관계에서는, 배당받을 다른 채권자나 제3취득자가 없으면 최고액을 넘는 채권도
+매각대금에서 변제받는다. -/
+def ExcessToMortgagee (w : World) : Prop :=
+  w.kind = some .keun ∧ OverMax w ∧ w.party = some .debtorSettlor ∧ w.rivals = some false
+
+/-! ## 지연배상 1년분(제360조 단서) -/
+
+/-- [법리] 단서는 제3자를 위한 제한이다. 채무자와 설정자는 주장할 수 없다. -/
+def ThirdParty : Party → Prop
+  | .debtorSettlor => False
+  | .surety => False
+  | _ => True
+
+/-- 1년분 제한이 걸린다. 근저당권은 최고액이 한도이므로 단서가 걸리지 않는다고 본다. -/
+def YearCap (w : World) : Prop :=
+  (∃ k, w.kind = some k ∧ k ≠ .keun) ∧ ∃ p, w.party = some p ∧ ThirdParty p
+
+/-- `day`의 지연배상은 담보되지 않는다: 이행기일을 지난 뒤 1년(다음 해 같은 날까지)이 넘었다. -/
+def DelayUnsecured (w : World) (day : Date) : Prop :=
+  YearCap w ∧ ∃ due, w.dueOn = some due ∧ due + 10000 < day
+
+/-! ## 처분의 제한(제361조) -/
+
+/-- 저당권이 채권과 함께 넘어갔다. 물권적 합의와 이전등기가 필요하고, 설정자(채무자·물상보증인)의 동의는 요건이 아니다([법리]). -/
+def MortgageTransferred (w : World) : Prop :=
+  w.claimAssigned = some true ∧ w.mortgageAssigned = some true ∧ w.transferRegistered = some true
+
+/-- 채권과 분리한 저당권만의 양도는 효력이 없다. -/
+def SplitTransfer (w : World) : Prop :=
+  w.mortgageAssigned = some true ∧ w.claimAssigned = some false
+
+/-- [법리] 피담보채권을 넘긴 근저당권 명의인은 이전등기 전이라도 그 채권의 배당을 받을 지위를 잃는다. -/
+def AssignorLostShare (w : World) : Prop :=
+  w.claimAssigned = some true ∧ w.transferRegistered = some false
+
+/-! ## 공동저당(제368조) -/
+
+/-- 제368조가 후순위자 사이의 이해를 조절하는 소유자 조합인가. [법리] 둘 다 채무자 소유이거나 둘 다 같은 물상보증인
+소유이면 적용되고, 채무자 소유와 물상보증인 소유가 섞이면 적용되지 않는다. 나머지는 정하지 않는다. -/
+def SameSide (w : World) : Prop :=
+  (w.ownerA = some .debtor ∧ w.ownerB = some .debtor) ∨
+  (w.ownerA = some .surety ∧ w.ownerB = some .surety ∧ w.sameSurety = some true) ∨
+  (w.otherOwnersApply ∧
+    ¬ (w.ownerA = some .debtor ∧ w.ownerB = some .surety) ∧
+    ¬ (w.ownerA = some .surety ∧ w.ownerB = some .debtor))
+
+/-- 동시배당에서 경매대가에 비례하여 나눈다(제1항). -/
+def ProRata (w : World) : Prop :=
+  w.jointLien = some true ∧ w.dist = some .simultaneous ∧ SameSide w
+
+/-- [법리] 채무자 소유 `A`의 대가에서 먼저 배당하고 모자란 부분만 물상보증인 소유 `B`에서 배당한다. -/
+def DebtorFirst (w : World) : Prop :=
+  w.jointLien = some true ∧ w.dist = some .simultaneous ∧
+    w.ownerA = some .debtor ∧ w.ownerB = some .surety
+
+/-- 비례 분담액(원 미만 버림). 채권이 두 대가의 합보다 크면 각 대가 전부다. -/
+def proRataShare (claim a b : Won) : Won := min claim (a + b) * a / (a + b)
+
+/-- 동시배당에서 `A`와 `B`가 분담하는 금액. -/
+def Shares (w : World) (sa sb : Won) : Prop :=
+  ∃ c a b, w.jointClaim = some c ∧ w.netA = some a ∧ w.netB = some b ∧
+    ((ProRata w ∧ sa = proRataShare c a b ∧ sb = proRataShare c b a) ∨
+     (DebtorFirst w ∧ sa = min c a ∧ sb = min (c - min c a) b))
+
+/-- 먼저 팔린 `A`의 후순위저당권자가 `B`의 선순위 저당권을 대위한다(제2항 후문). -/
+def JuniorSubrogates (w : World) : Prop :=
+  w.jointLien = some true ∧ w.dist = some .sequential ∧ SameSide w
+
+/-- [법리] 물상보증인 소유 `A`가 먼저 팔리면 물상보증인이 변제자대위로 채무자 소유 `B`의 저당권을 얻고,
+`A`의 후순위저당권자는 물상대위처럼 그 저당권에서 우선변제를 받는다. -/
+def ViaSurety (w : World) : Prop :=
+  w.jointLien = some true ∧ w.dist = some .sequential ∧
+    w.ownerA = some .surety ∧ w.ownerB = some .debtor
+
+/-- `A`의 후순위저당권자가 어느 길로든 `B`의 선순위 저당권에서 변제받을 수 있다. -/
+def JuniorReachesOther (w : World) : Prop := JuniorSubrogates w ∨ ViaSurety w
+
+/-- [법리] 선순위자가 `B`의 저당권을 포기하면, 후순위자가 대위할 수 있었던 한도에서 `A`의 배당에서 후순위자에게 우선하지 못한다. -/
+def PriorityLostByRelease (w : World) : Prop :=
+  w.released = some true ∧ JuniorReachesOther w
+
+/-- [법리] 공동근저당권자가 다른 목적물에서 먼저 우선변제받은 금액만큼 나머지 목적물의 최고액이 준다. -/
+def RemainingMax (w : World) (m : Won) : Prop :=
+  w.kind = some .keun ∧ w.jointLien = some true ∧
+    ∃ x r, w.maxAmount = some x ∧ w.received = some r ∧ m = max 0 (x - r)
+
+/-! ## 물상대위(제370조, 제342조) -/
+
+/-- 물상대위의 대상이다. 협의취득 대금과 매매대금은 아니다([법리]). -/
+def FundCovered (w : World) : Prop :=
+  ∃ f, w.fund = some f ∧ match f with
+    | .expropriation | .insurance | .damages | .jeonseRefund => True
+    | .agreedPurchase | .salePrice => False
+    | .other => w.otherFundCovered
+
+/-- 지급·인도 전에 행사했다(제342조 후문). 같은 날이면 판단하지 않는다. -/
+def BeforePayout (w : World) : Prop :=
+  w.beforePayout = some true ∨ ∃ e p, w.exercisedOn = some e ∧ w.paidOutOn = some p ∧ e < p
+
+/-- [법리] 늦어도 배당요구의 종기까지 행사했다. 종기 당일은 넣는다. -/
+def ByDeadline (w : World) : Prop :=
+  w.byDeadline = some true ∨ ∃ e d, w.exercisedOn = some e ∧ w.demandDeadline = some d ∧ e ≤ d
+
+/-- 저당권자가 스스로 행사했다. -/
+def Exercised (w : World) : Prop :=
+  w.exercise = some .attachment ∨ w.exercise = some .dividendDemand
+
+/-- 물상대위로 우선변제를 받는다. -/
+def SubrogationPriority (w : World) : Prop :=
+  FundCovered w ∧ Exercised w ∧ BeforePayout w ∧ ByDeadline w
+
+/-- 제때 행사하지 못해 우선변제권을 잃었다: 행사하지 않았거나 배당요구의 종기를 넘겼다. -/
+def SubrogationLost (w : World) : Prop :=
+  w.exercise = some .notExercised ∨ w.byDeadline = some false ∨ w.beforePayout = some false ∨
+    (∃ e d, w.exercisedOn = some e ∧ w.demandDeadline = some d ∧ d < e) ∨
+    (∃ e p, w.exercisedOn = some e ∧ w.paidOutOn = some p ∧ p < e)
+
+/-- [법리] 물상대위의 대상인 금전을 목적물 소유자가 받아 갔으면 저당권자는 그에게 부당이득을 구할 수 있다.
+제때 행사하지 않은 저당권자는 먼저 받은 다른 채권자에게는 구하지 못한다. -/
+def Restitution (w : World) : Prop :=
+  FundCovered w ∧ w.recipient = some .owner
+
+/-! ## 모델의 바탕 -/
+
+/-- 아무것도 알려지지 않은 상태. 판례 모델은 여기서 필요한 필드만 바꾼다. -/
+def World.base : World where
+  kind := none
+  party := none
+  event := fun _ => none
+  happened := fun _ => none
+  commenced := none
+  termSet := none
+  debtsCleared := none
+  dealingsEnded := none
+  claimKind := none
+  principalOn := none
+  arisenAfter := fun _ => none
+  covered := False
+  changeAgreed := none
+  changeBeforeFix := none
+  maxAmount := none
+  debt := none
+  costs := none
+  auctionFiled := none
+  paid := none
+  paidScope := none
+  overMax := none
+  rivals := none
+  dueOn := none
+  claimAssigned := none
+  mortgageAssigned := none
+  transferRegistered := none
+  jointLien := none
+  dist := none
+  ownerA := none
+  ownerB := none
+  sameSurety := none
+  netA := none
+  netB := none
+  jointClaim := none
+  released := none
+  received := none
+  otherOwnersApply := False
+  fund := none
+  exercise := none
+  exercisedOn := none
+  paidOutOn := none
+  demandDeadline := none
+  beforePayout := none
+  byDeadline := none
+  recipient := none
+  otherFundCovered := False
+
+/-! ## 일반 정리 -/
+
+/-- 채무자 겸 설정자·후순위자·일반채권자가 전액을 갚지 못했으면 말소를 구하지 못한다. -/
+theorem not_discharged_of_short {w : World} {q : Party} {p d : Won}
+    (hq : w.party = some q) (hl : ¬ LimitedToMax q) (hs : w.paidScope = none)
+    (hp : w.paid = some p) (hd : w.debt = some d) (hlt : p < d) : ¬ Discharged w := by
+  rintro ⟨_, h | ⟨q', hq', hl', _⟩⟩
+  · rcases h with h | ⟨p', d', c, hp', hd', hc, hle⟩
+    · simp [hs] at h
+    · rw [hp] at hp'; rw [hd] at hd'
+      cases hp'; cases hd'
+      have h0 : 0 ≤ c := by rcases hc with ⟨_, h⟩ | ⟨_, h⟩ <;> omega
+      omega
+  · rw [hq] at hq'; cases hq'; exact hl hl'
+
+/-- 최고액만 갚은 채무자 겸 설정자·후순위자는 말소를 구하지 못한다(금액 없이 말로만 적힌 경우). -/
+theorem not_discharged_of_maxOnly {w : World} {q : Party}
+    (hq : w.party = some q) (hl : ¬ LimitedToMax q) (hs : w.paidScope = some .maxOnly)
+    (hp : w.paid = none) : ¬ Discharged w := by
+  rintro ⟨_, h | ⟨q', hq', hl', _⟩⟩
+  · rcases h with h | ⟨p', d', c, hp', _⟩
+    · rw [hs] at h; cases h
+    · rw [hp] at hp'; cases hp'
+  · rw [hq] at hq'; cases hq'; exact hl hl'
+
+/-- 채무자 소유가 먼저 팔리고 나머지가 물상보증인 소유이면 후순위자는 대위하지 못한다. -/
+theorem not_reaches_of_debtor_surety {w : World}
+    (ha : w.ownerA = some .debtor) (hb : w.ownerB = some .surety) : ¬ JuniorReachesOther w := by
+  rintro (⟨_, _, h⟩ | ⟨_, _, h, _⟩)
+  · simp [SameSide, ha, hb] at h
+  · simp [ha] at h
+
+/-- 채무자 소유와 물상보증인 소유가 섞이면 비례 분담(제368조 제1항)이 적용되지 않는다. -/
+theorem not_proRata_of_mixed {w : World}
+    (h : (w.ownerA = some .debtor ∧ w.ownerB = some .surety) ∨
+         (w.ownerA = some .surety ∧ w.ownerB = some .debtor)) : ¬ ProRata w := by
+  rintro ⟨_, _, hs⟩
+  rcases h with ⟨ha, hb⟩ | ⟨ha, hb⟩ <;> simp [SameSide, ha, hb] at hs
+
+/-! ## 경계와 반례 -/
+
+section Checks
+
+private def loan (fix p : Date) : World :=
+  { World.base with
+    kind := some .keun, covered := True, principalOn := some p,
+    event := fun c => if c = .otherAuctionPaid then some fix else none }
+
+/-- 완납 전날 생긴 대출은 담보된다. -/
+example : SecuredAt (loan 20200302 20200301) .otherAuctionPaid := by
+  refine ⟨trivial, Or.inl ⟨20200302, by simp [loan]⟩, Or.inr ⟨20200302, 20200301, ?_, rfl, by decide⟩⟩
+  simp [loan]
+
+/-- 완납 다음 날 생긴 대출은 담보되지 않는다. -/
+example : ExcludedByFixing (loan 20200302 20200303) := by
+  refine ⟨.otherAuctionPaid, Or.inl ⟨20200302, by simp [loan]⟩, Or.inr ⟨20200302, 20200303, ?_, rfl, by decide⟩⟩
+  simp [loan]
+
+/-- 완납 당일 생긴 대출은 어느 쪽으로도 정하지 않는다(그 사건 기준). -/
+example : ¬ AroseAfter (loan 20200302 20200302) .otherAuctionPaid ∧
+    ¬ AroseBefore (loan 20200302 20200302) .otherAuctionPaid := by
+  constructor <;> rintro (h | ⟨d, p, h1, h2, h3⟩) <;> simp_all [loan, World.base] <;> omega
+
+/-- 다른 사람이 경매를 신청한 것만으로는 확정되지 않는다. -/
+example : ¬ Fixed { World.base with event := fun c => if c = .otherAuctionFiled then some 20200101 else none } := by
+  rintro ⟨c, h⟩
+  cases c <;> simp [Fixes, Occurred, World.base] at h
+
+/-- 개시결정 사실이 없으면 자신의 경매신청만으로 확정을 끌어내지 못한다. -/
+example : ¬ Fixed { World.base with event := fun c => if c = .ownAuction then some 20200101 else none } := by
+  rintro ⟨c, h⟩
+  cases c <;> simp [Fixes, Occurred, World.base] at h
+
+private def delay (k : Kind) (p : Party) : World :=
+  { World.base with kind := some k, party := some p, dueOn := some 20200229 }
+
+/-- 1년의 경계: 윤일 이행기의 다음 해 2월 28일은 담보되고 3월 1일은 담보되지 않는다. -/
+example : ¬ DelayUnsecured (delay .ordinary .junior) 20210228 := by
+  rintro ⟨_, d, h, hlt⟩; simp [delay] at h; omega
+example : DelayUnsecured (delay .ordinary .junior) 20210301 :=
+  ⟨⟨⟨.ordinary, rfl, by decide⟩, .junior, rfl, trivial⟩, 20200229, rfl, by decide⟩
+
+/-- 채무자 겸 설정자와 근저당권에는 1년분 제한이 걸리지 않는다. -/
+example : ¬ YearCap (delay .ordinary .debtorSettlor) := by
+  rintro ⟨_, p, h, ht⟩; simp [delay] at h; subst h; exact ht
+example : ¬ YearCap (delay .keun .junior) := by
+  rintro ⟨⟨k, h, hk⟩, _⟩; simp [delay] at h; exact hk h.symm
+
+/-- 최고액만 갚은 물상보증인은 말소를 구할 수 있고, 같은 금액을 갚은 채무자 겸 설정자는 구할 수 없다. -/
+private def pay (p : Party) : World :=
+  { World.base with
+    kind := some .keun, party := some p, happened := fun c => if c = .termEnd then some true else none,
+    maxAmount := some 100, debt := some 130, auctionFiled := some false, paid := some 100 }
+example : Discharged (pay .surety) :=
+  ⟨Or.inr ⟨.termEnd, Or.inr (by simp [pay])⟩, Or.inr ⟨.surety, rfl, trivial,
+    Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
+example : ¬ Discharged (pay .debtorSettlor) :=
+  not_discharged_of_short (q := .debtorSettlor) (p := 100) (d := 130) rfl (by simp [LimitedToMax]) rfl rfl rfl (by decide)
+
+/-- 비례 분담의 계산: 대가 300·100, 채권 200이면 150·50이다. 채권이 대가의 합을 넘으면 대가 전부다. -/
+example : proRataShare 200 300 100 = 150 ∧ proRataShare 200 100 300 = 50 := by decide
+example : proRataShare 500 300 100 = 300 ∧ proRataShare 500 100 300 = 100 := by decide
+
+private def fire (e : Date) : World :=
+  { World.base with
+    fund := some .insurance, exercise := some .attachment, exercisedOn := some e,
+    paidOutOn := some 20200601, demandDeadline := some 20200510 }
+
+/-- 배당요구의 종기 당일은 제때이고 다음 날은 늦다. -/
+example : SubrogationPriority (fire 20200510) :=
+  ⟨⟨.insurance, rfl, trivial⟩, Or.inl rfl, Or.inr ⟨20200510, 20200601, rfl, rfl, by decide⟩,
+    Or.inr ⟨20200510, 20200510, rfl, rfl, by decide⟩⟩
+example : SubrogationLost (fire 20200511) :=
+  Or.inr (Or.inr (Or.inr (Or.inl ⟨20200511, 20200510, rfl, rfl, by decide⟩)))
+
+/-- 아무것도 모르면 어느 결론도 나오지 않는다(두 값 모두 가능한 세계가 있다). -/
+example : ¬ SubrogationLost World.base ∧ ¬ SubrogationPriority World.base := by
+  constructor
+  · rintro (h | h | h | ⟨_, _, h, _⟩ | ⟨_, _, h, _⟩) <;> simp [World.base] at h
+  · rintro ⟨⟨_, h, _⟩, _⟩; simp [World.base] at h
+
+end Checks
+
+end VJK.Civil.Mortgage
