@@ -78,7 +78,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: no_overlap_within8
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "토요일과 일요일에도 4시간씩 근무를 하였다" -/
   f1 : w.dayMin = some 240
@@ -86,9 +86,11 @@ structure Findings (w : World) : Prop where
   f2 : w.shorterLimit = none
   /-- [s9] 원문: "토요일과 일요일을 유급휴일로 정하였다" -/
   f3 : w.dayKind = some .agreedHoliday
+  /-- [s9] 원문: "2005. 7. 1.부터 주 40시간 근무제를 시행하여 토요일과 일요일을 유급휴일로 정하였다" -/
+  f4 : w.partTime = some false
 
 theorem holding (w : World) (hf : Findings w) : NoDouble w := by
-  exact Or.inl ⟨by simp [hf.f2], _, hf.f1, by decide⟩
+  exact Or.inl ⟨by simp [hf.f2], hf.f4, _, hf.f1, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -96,10 +98,11 @@ theorem holding (w : World) (hf : Findings w) : NoDouble w := by
 def model : World :=
   { World.base with
     dayMin := some 240
-    dayKind := some .agreedHoliday }
+    dayKind := some .agreedHoliday
+    partTime := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

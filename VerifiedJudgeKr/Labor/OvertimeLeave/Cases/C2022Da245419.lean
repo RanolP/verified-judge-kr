@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s20] 원문: "경비원 소외 6은 1년간의 근로를 마친 다음 날인 2019. 9. 18. 근로기준법 제60조 제1항에 따라 15일의 연차휴가를 사용할 권리가 추가로 발생하였음에도"
 
-**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 원심이 이름을 든 경비원 여섯 명(s15~s17)은 상시 근로자 수를 인정한 것이 아니어서 쓰지 않았다. 출근율도 없어 그 근로자의 휴가권이 생겼다는 것(LeaveAccrued)은 원래 증명하지 않았다. 5명 이상이라면 최대 26일이라는 조건부로만 부분 증명한다.
+**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 원심이 이름을 든 경비원 여섯 명(s15~s17)은 상시 근로자 수를 인정한 것이 아니어서 쓰지 않았다. 출근율도 없어 그 근로자의 휴가권이 생겼다는 것(LeaveAccrued)은 원래 증명하지 않았다. 단시간근로자나 주 15시간 미만인 근로자가 아니라는 사실도 없다. 5명 이상이고 그런 근로자가 아니라면 최대 26일이라는 조건부로만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -39,8 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.earlierAccrual = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w → MaxFirstLeave w 26 := by
-  exact fun hc => ⟨hc, hf.f1, hf.f2, by simp [hf.f6], Or.inr ⟨Or.inl hf.f4, _, hf.f3, Or.inl ⟨by decide, rfl⟩⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : Covered w → w.under15 = some false → w.partTime = some false → MaxFirstLeave w 26 := by
+  exact fun hc hu hp => ⟨hc, hu, hp, hf.f1, hf.f2, by simp [hf.f6], Or.inr ⟨Or.inl hf.f4, _, hf.f3, Or.inl ⟨by decide, rfl⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

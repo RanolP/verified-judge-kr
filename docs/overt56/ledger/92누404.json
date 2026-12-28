@@ -165,10 +165,10 @@
     "time_not_changed"
    ],
    "unproved_kind": "no_facts",
-   "unproved_reason": "상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 5명 이상이라면 청구한 시기에 휴가를 주어야 했다는 조건부로만 부분 증명한다.",
+   "unproved_reason": "상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 주 15시간 이상 일하기로 했다는 사실도 없다. 5명 이상이고 15시간 이상이라면 청구한 시기에 휴가를 주어야 했다는 조건부로만 부분 증명한다.",
    "partial": {
-    "goal": "Covered w → MustGrant w",
-    "proof": "exact fun hc => ⟨hc, hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩"
+    "goal": "Covered w → w.under15 = some false → MustGrant w",
+    "proof": "exact fun hc hu => ⟨hc, hu, hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩"
    }
   }
  ]

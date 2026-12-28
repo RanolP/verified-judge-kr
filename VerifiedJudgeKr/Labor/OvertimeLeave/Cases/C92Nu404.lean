@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 청구한 시기에 휴가를 주어야 한다
 [s17] 원문: "그 나머지 14일 간은 연차휴가권을 행사한 것이어서 출근하지 아니한 것이라고 볼 것이지"
 
-**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 5명 이상이라면 청구한 시기에 휴가를 주어야 했다는 조건부로만 부분 증명한다.
+**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 주 15시간 이상 일하기로 했다는 사실도 없다. 5명 이상이고 15시간 이상이라면 청구한 시기에 휴가를 주어야 했다는 조건부로만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -35,8 +35,8 @@ structure Findings (w : World) : Prop where
   f4 : w.timeChanged ≠ some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w → MustGrant w := by
-  exact fun hc => ⟨hc, hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩
+theorem partial_holding (w : World) (hf : Findings w) : Covered w → w.under15 = some false → MustGrant w := by
+  exact fun hc hu => ⟨hc, hu, hf.f2, Or.inl hf.f1, fun h => hf.f4 h.2⟩
 
 #assert_no_extra_axioms partial_holding
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다
 [s23] 원문: "1년 기간제 근로계약을 체결한 근로자에게는 최대 11일의 연차휴가가 부여된다고 보아야 한다"
 
-**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 5명 이상이라면 최대 11일이라는 조건부로만 부분 증명한다.
+**미증명** (no_facts): 상시 근로자 수가 판결문에 없다. 제11조에 따라 상시 5명 이상이어야 이 규정이 적용되는데, 규칙이 인원수를 모를 때 5명 이상으로 보던 것을 고치면서 결론이 서지 않게 되어 내렸다. 단시간근로자나 주 15시간 미만인 근로자가 아니라는 사실도 없다. 5명 이상이고 그런 근로자가 아니라면 최대 11일이라는 조건부로만 부분 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -41,8 +41,8 @@ structure Findings (w : World) : Prop where
   f7 : w.earlierAccrual = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w → MaxFirstLeave w 11 := by
-  exact fun hc => ⟨hc, hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨Or.inr ⟨by simp [hf.f6], _, hf.f3, hf.f4⟩, rfl⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : Covered w → w.under15 = some false → w.partTime = some false → MaxFirstLeave w 11 := by
+  exact fun hc hu hp => ⟨hc, hu, hp, hf.f1, hf.f2, by simp [hf.f7], Or.inl ⟨Or.inr ⟨by simp [hf.f6], _, hf.f3, hf.f4⟩, rfl⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

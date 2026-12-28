@@ -273,6 +273,13 @@
      "quote": "",
      "prop": "w.shorterLimit = none",
      "note": "기준근로시간이 더 짧은 근로자(18세 미만, 유해·위험작업 등)라는 표기가 없다."
+    },
+    {
+     "name": "f5",
+     "src": "s33",
+     "quote": "49시간 30분(= 4. 15. 12시간 + 4. 16. 11시간 30분 + 4. 17. 14시간 30분 + 4. 20. 11시간 30분)이 되고, 총연장근로시간은 9시간 30분이 되어",
+     "prop": "w.flexHours = some false",
+     "note": "추론이다. 탄력적·선택적 근로시간제가 없었다고 직접 말한 구절은 아니다. 49시간 30분에서 40시간을 넘은 9시간 30분을 연장근로로 셌으므로 법원은 이 근로자에게 제50조의 기준(1주 40시간)을 그대로 적용했다. 원심도 1일 8시간을 기준으로 셌다(s12). 기준이 40시간이라는 것은 다투어지지 않았고, 다툼은 1일 8시간 초과분을 합산하는지였다."
     }
    ],
    "assessments": [],
@@ -281,10 +288,10 @@
     "holiday_not_in_week"
    ],
    "status": "proved",
-   "model": "weekWorkdayMin := some 2970\nworkFirst := some 20140414\nworkLast := some 20140420",
+   "model": "weekWorkdayMin := some 2970\nworkFirst := some 20140414\nworkLast := some 20140420\nflexHours := some false",
    "note": "대법원은 원심을 파기했지만 이 주의 한도 초과 여부는 스스로 판단했다(s32, s33). 증명은 파기된 3주 가운데 2014. 4. 셋째 주에 관한 것이다. 2014. 2. 17. 주는 시간 수가 없고, 2016. 8. 29. 주는 휴게시간이 부여되었다면이라는 가정이 붙어 있다(s35, s36). 휴일근로는 1주간 연장근로시간에 들지 않는다는 판단(s39)은 같은 쟁점의 전제여서 따로 쟁점으로 두지 않았다. 상시 500명은 공소사실(s10)에만 있어 쓰지 않았다.",
    "goal": "WithinWeekLimit w",
-   "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨by simp [hf.f4], _, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
+   "proof": "obtain ⟨m, hm, hle⟩ := hf.f1\nexact ⟨by simp [hf.f4], hf.f5, _, _, m, 2400, ⟨hf.f2, hf.f3, by decide, .h40all (by decide), .h40all (by decide)⟩, .before m hm (Or.inl (by decide)), .before m hm (Or.inl (by decide)), Or.inl (Nat.le_trans hle (by decide))⟩",
    "same_case_doctrine": [
     "week_limit_by_week"
    ]

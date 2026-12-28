@@ -110,8 +110,8 @@
   "not_exempt": "근로시간·휴게·휴일 규정의 적용에서 제외되지 않는다",
   "within_std": "1주의 근로시간이 기준근로시간을 넘지 않았다",
   "max_leave": "입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다",
-  "within_limit": "1주 연장근로 한도를 넘지 않았다",
-  "over_limit": "1주 연장근로 한도를 넘었다",
+  "within_limit": "제53조 제1항의 1주 연장근로 한도를 넘지 않았다",
+  "over_limit": "제53조 제1항의 1주 연장근로 한도를 넘었다",
   "leave": "1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다",
   "no_leave": "1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았다",
   "counted_attended": "그 기간은 출근한 것으로 본다",
@@ -147,6 +147,7 @@
   "lockoutLawful",
   "strikeLawful",
   "dismissalVoid",
+  "suspensionVoid",
   "hindrance",
   "wouldHaveStruck",
   "precluded",
@@ -437,7 +438,7 @@
    ]
   },
   "suspension_rule": {
-   "text": "정직·직위해제 기간을 결근으로 다루는 취업규칙은 유효하다",
+   "text": "정직·직위해제 기간을 결근으로 다루는 취업규칙은 유효하다(정직·직위해제가 무효인 경우는 말하지 않는다)",
    "sources": [
     "2008다41666"
    ]
