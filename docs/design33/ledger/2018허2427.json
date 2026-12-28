@@ -535,7 +535,7 @@
    "doctrines_used": [],
    "partial": {
     "goal": "PriorArt w ∧ ¬ FreeUseBarred w",
-    "proof": "refine ⟨⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩, not_grace_of_not_raised w hf.f6⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl ⟨_, hf.f1, by decide⟩"
+    "proof": "refine ⟨⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩, not_grace_of_not_raised w hf.f6⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl (Or.inl ⟨_, hf.f1, by decide⟩)"
    },
    "note": "s83은 '이 사건 등록디자인은 … 쉽게 창작될 수 있는'이라고 적었으나 문맥과 s79, s85로 보아 확인대상디자인을 말한다.",
    "same_case_doctrine": []
@@ -570,13 +570,6 @@
      "prop": "w.channel = some .online"
     },
     {
-     "name": "f4",
-     "src": "s59",
-     "quote": "네이버 지식iN에 게시된",
-     "prop": "w.openWebPosting = true",
-     "note": "직권조사로 네이버 검색에서 찾은 게시물이다."
-    },
-    {
      "name": "f5",
      "src": "whole",
      "quote": "",
@@ -584,12 +577,16 @@
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "filed := some 20140827\npriorDate := some 20131128\nchannel := some .online\nopenWebPosting := true",
+   "status": "unproved",
+   "model": "filed := some 20140827\npriorDate := some 20131128\nchannel := some .online",
    "doctrines_used": [],
    "same_case_doctrine": [],
-   "goal": "PriorArt w",
-   "proof": "refine ⟨?_, ?_, Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩))⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl ⟨_, hf.f1, by decide⟩"
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 피고가 게시물이 실제로 있었는지, 공지되었는지를 다투었다(s58). 누구나 볼 수 있는 상태였다는 말은 그 쟁점의 결론(s59)에만 있다. 게시일과 매체만 부분 증명했다.",
+   "partial": {
+    "goal": "BeforeFiling w ∧ ChannelCounts w",
+    "proof": "refine ⟨?_, ?_⟩\n· simp [BeforeFiling, hf.f1, hf.f2, hf.f5]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inl (Or.inl ⟨_, hf.f1, by decide⟩)"
+   }
   }
  ]
 }

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "심판청구인으로서는 장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판을 청구할 이익이 있다" -/
+  /-- [s9] 원문: "장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판" -/
   f1 : w.scopeKind = some .negative
   /-- [s9] 원문: "장래 실시하고자 하는 (가)호 의장" -/
   f2 : w.plansToPractise = some true

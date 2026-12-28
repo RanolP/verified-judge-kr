@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : Interested w ∧ (¬ w.pactException → ¬ Standing w) := by
   refine ⟨Or.inl hf.f1, ?_⟩
   intro hn hs
-  rcases hs.2 with h | h
+  rcases hs.2.2 with h | h
   · exact h hf.f2
   · exact hn h
 

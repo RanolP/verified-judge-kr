@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: grace_free_use
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "2014. 11. 21.에 이 사건 공지디자인을 디자인등록출원하여" -/
   f1 : w.filed = some 20141121
@@ -41,10 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : w.claimedThis = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.officialPublication = none
+  /-- [s20] 원문: "피고의 이 사건 공지디자인은 2014. 7. 3. 공지되었고" -/
+  f8 : w.priorDate = some 20140703
 
 theorem holding (w : World) (hf : Findings w) : FreeUseBarred w := by
   refine ⟨⟨_, hf.f1, by decide⟩, hf.f3, hf.f4, Or.inl ⟨_, hf.f1, by decide⟩, ?_, ?_, Or.inr (Or.inl hf.f6), Or.inr ?_⟩
-  · exact ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide)⟩
+  · refine ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide), ?_⟩
+    intro p hp
+    rw [hf.f8] at hp
+    cases hp
+    decide
   · exact ⟨_, hf.f1, Or.inr (Or.inr (Or.inl ⟨by decide, by simp [hf.f5]⟩))⟩
   · simp [hf.f7]
 
@@ -58,10 +64,11 @@ def model : World :=
     graceInvoked := some true
     ownDesign := some true
     statedLater := some .invalidityAnswer
-    claimedThis := some true }
+    claimedThis := some true
+    priorDate := some 20140703 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

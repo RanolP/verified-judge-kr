@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 출원 전인 1991. 5. 17. 일본국에서 발행된" -/
-  f1 : w.priorDate = some 19910517
+  f1 : w.priorBeforeFiling = some true
   /-- [s8] 원문: "그 출원 전인 1991. 5. 17." -/
   f2 : ∃ f, w.filed = some f ∧ 19910517 < f
   /-- [s8] 원문: "갑 제4호증("ALFA FRAME SYSTEM"이라는 상품카탈로그 제26면)에 기재된 인용의장" -/
@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : PriorArt w ∧ ¬ GraceApplies w := by
   refine ⟨?_, not_grace_of_not_raised w hf.f5⟩
   obtain ⟨f, hw, hlt⟩ := hf.f2
-  refine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩
+  refine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩
   simp only [ChannelCounts, hf.f3]
   exact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)
 
@@ -54,7 +54,7 @@ theorem partial_holding (w : World) (hf : Findings w) : PriorArt w ∧ ¬ GraceA
 def model : World :=
   { World.base with
     filed := some 19910518
-    priorDate := some 19910517
+    priorBeforeFiling := some true
     channel := some .printed
     catalogMade := true }
 
@@ -71,7 +71,7 @@ namespace I2
 ## 쟁점 98후508-2 — 보정용
 
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
-[s11] 원문: "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로"
+[s11] 원문: "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로 이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
 
 이 판결이 스스로 세운 법리로 증명함: catalog
 -/
@@ -79,7 +79,7 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 출원 전인 1991. 5. 17. 일본국에서 발행된" -/
-  f1 : w.priorDate = some 19910517
+  f1 : w.priorBeforeFiling = some true
   /-- [s8] 원문: "그 출원 전인 1991. 5. 17." -/
   f2 : ∃ f, w.filed = some f ∧ 19910517 < f
   /-- [s8] 원문: "갑 제4호증("ALFA FRAME SYSTEM"이라는 상품카탈로그 제26면)에 기재된 인용의장" -/
@@ -91,7 +91,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : PriorArt w := by
   obtain ⟨f, hw, hlt⟩ := hf.f2
-  refine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩
+  refine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩
   simp only [ChannelCounts, hf.f3]
   exact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)
 
@@ -101,7 +101,7 @@ theorem holding (w : World) (hf : Findings w) : PriorArt w := by
 def model : World :=
   { World.base with
     filed := some 19910518
-    priorDate := some 19910517
+    priorBeforeFiling := some true
     channel := some .printed
     catalogMade := true }
 

@@ -660,7 +660,7 @@
    "doctrines_used": [],
    "partial": {
     "goal": "BeforeFiling w ∧ ChannelCounts w ∧ ¬ FreeUseBarred w",
-    "proof": "refine ⟨?_, ?_, not_grace_of_not_raised w hf.f5⟩\n· simp [BeforeFiling, hf.f2, hf.f4]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)"
+    "proof": "refine ⟨?_, ?_, not_grace_of_not_raised w hf.f5⟩\n· simp [BeforeFiling, hf.f2, hf.f4]\n· simp only [ChannelCounts, hf.f3]\n  exact Or.inr (Or.inl (Or.inl ⟨_, hf.f1, by decide⟩))"
    },
    "note": "확인의 이익이 없다고 한 뒤 덧붙인 가정 판단이다(s71, s109).",
    "same_case_doctrine": []

@@ -186,10 +186,6 @@
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 비교대상디자인 1에 예외가 미치지 않는다는 결론이 다툰 평가(비교대상디자인 1과 10의 동일성)에 달려 있다. 공지의 방식·장소와 출원일도 판결문에 없다. 출원 전의 일이라는 점만 증명했다.",
-   "partial": {
-    "goal": "BeforeFiling w",
-    "proof": "simp [BeforeFiling, hf.f1, hf.f2]"
-   },
    "model": "priorBeforeFiling := some true",
    "same_case_doctrine": []
   }

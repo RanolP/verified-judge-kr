@@ -133,30 +133,22 @@
    "old_expect": null,
    "old_note": "거절사정 불복 항고심판의 파기환송 심결에는 일사부재리의 효력이 없다고 했다.",
    "court_conclusion": "no_res_judicata",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s12",
-     "quote": "거절사정에 대한 불복항고심판청구사건에 대한 파기환송의 심결",
-     "prop": "w.priorFinal = some .refusalAppeal",
-     "note": "조문·법리와 이 사건 판단이 한 문장에 섞여 있다. 앞선 심결의 종류를 말한 구절만 옮겼다. 앞선 심결의 날짜와 번호는 판결문에 없다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
+   "status": "unproved",
    "conclusion": {
     "src": "s12",
     "quote": "거절사정에 대한 불복항고심판청구사건에 대한 파기환송의 심결에는 일사부재리의 효력이 인정되지 아니한다"
    },
-   "goal": "¬ ResJudicata w",
    "doctrines_used": [
     "res_judicata_kind"
    ],
-   "proof": "rintro ⟨h, _⟩\nsimp [hf.f1] at h",
-   "model": "priorFinal := some .refusalAppeal",
+   "model": "",
    "same_case_doctrine": [
     "res_judicata_kind"
-   ]
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "앞선 심결이 거절사정 불복항고심판의 심결이라는 말은 일반 법리 문장(s12)에만 있고, 이 사건의 앞선 심결이 그 종류라고 인정한 문장이 없다."
   },
   {
    "id": "91후1731-2",

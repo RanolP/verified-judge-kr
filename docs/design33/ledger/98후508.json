@@ -98,7 +98,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "그 출원 전인 1991. 5. 17. 일본국에서 발행된",
-     "prop": "w.priorDate = some 19910517"
+     "prop": "w.priorBeforeFiling = some true"
     },
     {
      "name": "f2",
@@ -138,10 +138,10 @@
     "src": "s11",
     "quote": "이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
    },
-   "model": "filed := some 19910518\npriorDate := some 19910517\nchannel := some .printed\ncatalogMade := true",
+   "model": "filed := some 19910518\npriorBeforeFiling := some true\nchannel := some .printed\ncatalogMade := true",
    "partial": {
     "goal": "PriorArt w ∧ ¬ GraceApplies w",
-    "proof": "refine ⟨?_, not_grace_of_not_raised w hf.f5⟩\nobtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
+    "proof": "refine ⟨?_, not_grace_of_not_raised w hf.f5⟩\nobtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
    },
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 상고이유가 다툰 유사 여부에 대한 결론(w.similar, s8)을 받아야만 선다. 카탈로그가 출원 전에 반포된 간행물이고 예외가 거론되지 않은 점만 증명했다.",
@@ -163,7 +163,7 @@
      "name": "f1",
      "src": "s8",
      "quote": "그 출원 전인 1991. 5. 17. 일본국에서 발행된",
-     "prop": "w.priorDate = some 19910517"
+     "prop": "w.priorBeforeFiling = some true"
     },
     {
      "name": "f2",
@@ -195,9 +195,9 @@
    "status": "proved",
    "conclusion": {
     "src": "s11",
-    "quote": "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로"
+    "quote": "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로 이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
    },
-   "model": "filed := some 19910518\npriorDate := some 19910517\nchannel := some .printed\ncatalogMade := true",
+   "model": "filed := some 19910518\npriorBeforeFiling := some true\nchannel := some .printed\ncatalogMade := true",
    "doctrines_used": [
     "catalog"
    ],
@@ -205,7 +205,7 @@
     "catalog"
    ],
    "goal": "PriorArt w",
-   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inr ⟨f, 19910517, hw, hf.f1, hlt⟩, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
+   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
   }
  ]
 }

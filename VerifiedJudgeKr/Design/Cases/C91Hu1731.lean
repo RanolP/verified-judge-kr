@@ -22,29 +22,8 @@ namespace I1
 법원의 결론: 일사부재리에 걸리지 않는다
 [s12] 원문: "거절사정에 대한 불복항고심판청구사건에 대한 파기환송의 심결에는 일사부재리의 효력이 인정되지 아니한다"
 
-이 판결이 스스로 세운 법리로 증명함: res_judicata_kind
+**미증명** (no_facts): 앞선 심결이 거절사정 불복항고심판의 심결이라는 말은 일반 법리 문장(s12)에만 있고, 이 사건의 앞선 심결이 그 종류라고 인정한 문장이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "거절사정에 대한 불복항고심판청구사건에 대한 파기환송의 심결" -/
-  f1 : w.priorFinal = some .refusalAppeal
-
-theorem holding (w : World) (hf : Findings w) : ¬ ResJudicata w := by
-  rintro ⟨h, _⟩
-  simp [hf.f1] at h
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    priorFinal := some .refusalAppeal }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

@@ -232,16 +232,22 @@
      "src": "whole",
      "quote": "",
      "prop": "w.officialPublication = none"
+    },
+    {
+     "name": "f8",
+     "src": "s20",
+     "quote": "피고의 이 사건 공지디자인은 2014. 7. 3. 공지되었고",
+     "prop": "w.priorDate = some 20140703"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "FreeUseBarred w",
-   "proof": "refine ⟨⟨_, hf.f1, by decide⟩, hf.f3, hf.f4, Or.inl ⟨_, hf.f1, by decide⟩, ?_, ?_, Or.inr (Or.inl hf.f6), Or.inr ?_⟩\n· exact ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide)⟩\n· exact ⟨_, hf.f1, Or.inr (Or.inr (Or.inl ⟨by decide, by simp [hf.f5]⟩))⟩\n· simp [hf.f7]",
+   "proof": "refine ⟨⟨_, hf.f1, by decide⟩, hf.f3, hf.f4, Or.inl ⟨_, hf.f1, by decide⟩, ?_, ?_, Or.inr (Or.inl hf.f6), Or.inr ?_⟩\n· refine ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide), ?_⟩\n  intro p hp\n  rw [hf.f8] at hp\n  cases hp\n  decide\n· exact ⟨_, hf.f1, Or.inr (Or.inr (Or.inl ⟨by decide, by simp [hf.f5]⟩))⟩\n· simp [hf.f7]",
    "doctrines_used": [
     "grace_free_use"
    ],
-   "model": "filed := some 20141121\nfirstDisclosed := some 20140703\ngraceInvoked := some true\nownDesign := some true\nstatedLater := some .invalidityAnswer\nclaimedThis := some true",
+   "model": "filed := some 20141121\nfirstDisclosed := some 20140703\ngraceInvoked := some true\nownDesign := some true\nstatedLater := some .invalidityAnswer\nclaimedThis := some true\npriorDate := some 20140703",
    "same_case_doctrine": [
     "grace_free_use"
    ]

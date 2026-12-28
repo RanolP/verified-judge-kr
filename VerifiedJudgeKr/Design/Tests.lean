@@ -37,9 +37,9 @@ theorem grace_iff (d f : Date) (hf : 20050701 ≤ f) :
   · rintro ⟨_, _, _, _, ⟨f', d', hf', hd', hle, hp⟩, _⟩
     simp only [graceW, Option.some.injEq] at hf' hd'
     subst hf'; subst hd'
-    exact ⟨hle, hp.resolve_right (by simp [graceW, World.base])⟩
+    exact ⟨hle, hp.1.resolve_right (by simp [graceW, World.base])⟩
   · rintro ⟨hle, hp⟩
-    refine ⟨⟨f, rfl, h1⟩, rfl, rfl, Or.inl ⟨f, rfl, hf⟩, ⟨f, d, rfl, rfl, hle, Or.inl hp⟩,
+    refine ⟨⟨f, rfl, h1⟩, rfl, rfl, Or.inl ⟨f, rfl, hf⟩, ⟨f, d, rfl, rfl, hle, Or.inl hp, by simp [graceW, World.base]⟩,
       ⟨f, rfl, Or.inr (Or.inl ⟨rfl, rfl⟩)⟩, Or.inr (Or.inl rfl), Or.inr (by simp [graceW, World.base])⟩
 
 /-- 6개월의 마지막 날은 되고 다음 날은 안 된다. -/
@@ -74,7 +74,21 @@ example : ¬ GraceCovers { World.base with filed := some 20120928, claimedThis :
   · simp at h
   · exact h
 
+/-- 처음 공지라는 날보다 앞선 공개에는 예외가 미치지 않는다(독립 검토에서 나온 반례). -/
+example : ¬ GraceApplies { graceW 20200601 20200901 with priorDate := some 20100101 } := by
+  rintro ⟨_, _, _, _, ⟨f, d, hf, hd, _, _, hp⟩, _⟩
+  cases hd
+  exact absurd (hp _ rfl) (by decide)
+/-- 웹에 오른 특허청 공보는 단서에 걸린다. -/
+example : ¬ NotOfficial { World.base with
+    filed := some 20200901, channel := some .online, openWebPosting := true, officialPublication := some true } := by
+  simp [NotOfficial, World.base]
+
 /-! ## 신규성 -/
+
+/-- 관련디자인으로 낸 것에는 선출원·신규성 결론을 내지 않는다. -/
+example : ¬ FirstToFileBar { World.base with filed := some 20240601, earlierFiled := some 20240101, similar := True, relatedDesign := some true } := by
+  rintro ⟨_, _, _, _, h⟩; exact h rfl
 
 /-- 출원일과 같은 날의 공개는 "출원 전"이 아니다(날짜만으로는 앞뒤를 모른다). -/
 example : ¬ BeforeFiling { World.base with filed := some 20200110, priorDate := some 20200110 } := by
@@ -86,12 +100,12 @@ example : ¬ BeforeFiling { World.base with
     filed := some 20200110, priority := some 20190801, priorityOk := True, priorDate := some 20191001 } := by
   simp [BeforeFiling, World.base]
 
-/-- 국외 공지는 1998. 3. 1. 출원부터, 인터넷은 2001. 7. 1. 출원부터 센다. -/
-example : ¬ ChannelCounts { World.base with filed := some 19980228, channel := some .known, place := some .foreign } := by
+/-- 국외 공지는 2004. 10. 4., 인터넷은 2012. 9. 28. 전 출원이면 당시 조문에 관한 판단이 있어야 한다. -/
+example : ¬ ChannelCounts { World.base with filed := some 20041003, channel := some .known, place := some .foreign } := by
   simp [ChannelCounts, FiledFrom, World.base]
-example : ChannelCounts { World.base with filed := some 19980301, channel := some .known, place := some .foreign } :=
-  Or.inr (Or.inl ⟨_, rfl, by decide⟩)
-example : ¬ ChannelCounts { World.base with filed := some 20010630, channel := some .online } := by
+example : ChannelCounts { World.base with filed := some 20041004, channel := some .known, place := some .foreign } :=
+  Or.inr (Or.inl (Or.inl ⟨_, rfl, by decide⟩))
+example : ¬ ChannelCounts { World.base with filed := some 20120927, channel := some .online } := by
   simp [ChannelCounts, FiledFrom, World.base]
 
 /-! ## 용이창작의 바탕 -/
@@ -136,6 +150,8 @@ example : ¬ SuitTimely World.base ∧ ¬ SuitLate World.base := by simp [SuitTi
 example : ¬ NoScopeInterest { World.base with
     scopeKind := some .positive, practises := some false, plansToPractise := some true } := by
   simp [NoScopeInterest, World.base]
+example : ¬ NoScopeInterest { World.base with scopeKind := some .positive, practises := some false } := by
+  simp [NoScopeInterest, World.base]
 /-- 소극적 심판에서 계획을 모르면 이익이 없다고 하지 않는다. -/
 example : ¬ NoScopeInterest { World.base with scopeKind := some .negative, practises := some false } := by
   simp [NoScopeInterest, World.base]
@@ -144,6 +160,10 @@ example : ¬ NoScopeInterest { World.base with scopeKind := some .negative, prac
 
 /-- 납품했어도 비밀 약정이 있었거나 그 유무를 모르면 납품만으로 공지가 되지 않는다. -/
 example : ¬ Public { World.base with channel := some .known, deliveredToTrade := true, secrecyArranged := some true } := by
+  simp [Public, World.base]
+/-- 약정이 없어도 신의칙상 비밀을 지킬 의무가 있는 상대에게만 납품했으면 공지가 아니다(92후377). -/
+example : ¬ Public { World.base with
+    channel := some .known, deliveredToTrade := true, secrecyArranged := some false, confined := True } := by
   simp [Public, World.base]
 example : ¬ Public { World.base with channel := some .known, deliveredToTrade := true } := by simp [Public, World.base]
 example : ¬ Public { World.base with openToPublic := True, confined := True } := by simp [Public, World.base]

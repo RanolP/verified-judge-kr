@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
 [s31] 원문: "그 무렵 국내에서 공연히 실시된 것이라고 할 것이다"
 
-**미증명** (vocab_gap): 순환: 피고가 공연실시를 다투었다. 불특정 다수인이 알 수 있었다는 평가를 받아야만 서는데 '별다른 비밀유지 의무가 없는'(s31)은 그 다툰 쟁점에 대한 법원의 판단이고, 다툼이 없었다는 말이 없다. 납품받은 연료통 제조사가 동종업자라는 말도 없다. 출원 전 국내의 일이라는 점만 부분 증명했다.
+**미증명** (vocab_gap): 순환: 피고가 공연실시를 다투었다. 불특정 다수인이 알 수 있었다는 평가를 받아야만 서는데 '별다른 비밀유지 의무가 없는'(s31)은 그 다툰 쟁점에 대한 법원의 판단이고, 다툼이 없었다는 말이 없다. 납품받은 연료통 제조사가 동종업자라는 말도 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -35,14 +35,6 @@ structure Findings (w : World) : Prop where
   f3 : w.place = some .domestic
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.priority = none
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ ChannelCounts w := by
-  refine ⟨?_, ?_⟩
-  · simp [BeforeFiling, hf.f1, hf.f4]
-  · simp [ChannelCounts, hf.f2, hf.f3]
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

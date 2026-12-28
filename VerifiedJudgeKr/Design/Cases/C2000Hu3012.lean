@@ -20,9 +20,9 @@ namespace I1
 ## 쟁점 2000후3012-1 — 보정용
 
 법원의 결론: 선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다
-[s8] 원문: "이 사건 등록의장은 그 출원전에 공지 공용되었다고 판단하였다"
+[s11] 원문: "비밀로 유지할 의무없는 사람이 인식할 수 있는 상태에 놓여졌다고 판단한 것은 옳고"
 
-**미증명** (no_facts): 납품·설치한 곳이 국내라는 구절도 출원일도 없어, 당시 조문(국내에서 공지)이 요구하는 장소가 서지 않는다. 출원 전에 비밀 약정 없이 동종업자에게 납품해 공지되었다는 데까지만 부분 증명했다.
+**미증명** (vocab_gap): 순환: 납품받은 쪽에 비밀을 지킬 의무가 없다는 평가(¬ confined)를 받아야 선다. 비밀 상태인지가 다툰 점이었다. 납품한 곳이 국내라는 구절도 출원일도 없다. 출원 전에 비밀 약정 없이 동종업자에게 납품했고, 비밀의무가 없으면 공지라는 데까지 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -39,8 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : w.priority = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ Public w := by
-  exact ⟨by simp [BeforeFiling, hf.f5, hf.f1], Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3⟩)⟩
+theorem partial_holding (w : World) (hf : Findings w) : BeforeFiling w ∧ (¬ w.confined → Public w) := by
+  exact ⟨by simp [BeforeFiling, hf.f5, hf.f1], fun hc => Or.inr (Or.inl ⟨hf.f4, hf.f2, hf.f3, hc⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 

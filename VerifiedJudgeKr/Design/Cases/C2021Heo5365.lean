@@ -78,7 +78,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Bef
   refine ⟨?_, ?_, not_grace_of_not_raised w hf.f5⟩
   · simp [BeforeFiling, hf.f2, hf.f4]
   · simp only [ChannelCounts, hf.f3]
-    exact Or.inr (Or.inl ⟨_, hf.f1, by decide⟩)
+    exact Or.inr (Or.inl (Or.inl ⟨_, hf.f1, by decide⟩))
 
 #assert_no_extra_axioms partial_holding
 

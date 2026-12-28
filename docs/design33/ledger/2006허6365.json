@@ -257,8 +257,8 @@
     {
      "name": "f2",
      "src": "s34",
-     "quote": "장래 실시하고자 하는 디자인",
-     "prop": "w.plansToPractise = some true"
+     "quote": "확인대상디자인의 실시가능성이 전혀 없지 않은 이상",
+     "prop": "w.plansToPractise ≠ some false"
     },
     {
      "name": "f3",
@@ -273,7 +273,7 @@
    "doctrines_used": [
     "scope_future"
    ],
-   "note": "법원은 장래 실시하려는 디자인도 되고 실시가능성이 전혀 없지 않으면 된다고 보았다(s34). 규칙에는 소극적 심판의 이 요건이 없다.",
+   "note": "법원은 실시 계획을 인정한 것이 아니라 실시가능성이 전혀 없지는 않다고 했다(s34). 그만큼만 옮겼다.",
    "same_case_doctrine": [],
    "goal": "¬ NoScopeInterest w",
    "proof": "simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]"

@@ -104,8 +104,7 @@
      "name": "f2",
      "src": "s9",
      "quote": "피심판청구인이 현재 실시하고 있는 의장은 (가)호 의장과는 동일성이 없는 (나)호 의장인 사실이 인정되고",
-     "prop": "w.practises = some false",
-     "note": "법원이 기록으로 인정한 사실이다. 장래 실시할 가능성에 대한 입증이 없다는 것도 같은 문장에 있으나 규칙에 담을 자리가 없다. 상고이유가 (가)호와 (나)호의 동일성을 다투었는지는 판결문에 나오지 않는다."
+     "prop": "w.practises = some false"
     },
     {
      "name": "f3",
@@ -124,7 +123,8 @@
    "model": "scopeKind := some .positive\npractises := some false\nplansToPractise := some false",
    "same_case_doctrine": [
     "scope_practised"
-   ]
+   ],
+   "note": "실시하는 의장이 (가)호와 다르다는 것은 법원이 \"사실이 인정되고\"라고 적었고, 이를 다투었다는 말이 없어 사실로 받았다. 같은지의 평가가 섞여 있어 사람의 검토가 필요하다."
   }
  ]
 }

@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Standing w → w.pactException := by
   intro h
-  rcases h.2 with h | h
+  rcases h.2.2 with h | h
   · exact absurd hf.f1 h
   · exact h
 

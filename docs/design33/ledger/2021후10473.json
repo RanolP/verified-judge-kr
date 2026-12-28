@@ -232,17 +232,23 @@
      "src": "whole",
      "quote": "",
      "prop": "w.officialPublication = none"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "선행디자인 2는 2018. 10. 23. 그 제품 사진이 온라인판매업체에 이메일로 송부됨으로써 공지되었는데",
+     "prop": "w.priorDate = some 20181023"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "FreeUseBarred w",
-   "proof": "refine ⟨⟨_, hf.f1, by decide⟩, hf.f3, hf.f4, Or.inl ⟨_, hf.f1, by decide⟩, ?_, ?_, Or.inr (Or.inl hf.f6), Or.inr ?_⟩\n· exact ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide)⟩\n· exact ⟨_, hf.f1, Or.inr (Or.inr (Or.inl ⟨by decide, by simp [hf.f5]⟩))⟩\n· simp [hf.f7]",
+   "proof": "refine ⟨⟨_, hf.f1, by decide⟩, hf.f3, hf.f4, Or.inl ⟨_, hf.f1, by decide⟩, ?_, ?_, Or.inr (Or.inl hf.f6), Or.inr ?_⟩\n· refine ⟨_, _, hf.f1, hf.f2, by decide, Or.inl (by decide), ?_⟩\n  intro p hp\n  rw [hf.f8] at hp\n  cases hp\n  decide\n· exact ⟨_, hf.f1, Or.inr (Or.inr (Or.inl ⟨by decide, by simp [hf.f5]⟩))⟩\n· simp [hf.f7]",
    "doctrines_used": [
     "grace_free_use"
    ],
-   "model": "filed := some 20181024\nfirstDisclosed := some 20181023\ngraceInvoked := some true\nownDesign := some true\nstatedLater := some .invalidityAnswer\nclaimedThis := some true",
-   "note": "권리범위에 속하는지의 최종 결론은 파기환송으로 나오지 않았다. 대법원이 스스로 판단한 점만 쟁점으로 잡았다.",
+   "model": "filed := some 20181024\nfirstDisclosed := some 20181023\ngraceInvoked := some true\nownDesign := some true\nstatedLater := some .invalidityAnswer\nclaimedThis := some true\npriorDate := some 20181023",
+   "note": "권리범위에 속하는지의 최종 결론은 파기환송으로 나오지 않았다. 대법원이 스스로 판단한 점만 쟁점으로 잡았다. firstDisclosed는 대법원이 센 선행디자인 2의 공지일이다. 원심에는 선행디자인 1을 2018. 9. 19. 보냈다는 인정이 있으나 그날부터 세도 12개월 안이다.",
    "same_case_doctrine": [
     "grace_free_use"
    ]

@@ -27,8 +27,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "소극적 권리범위확인심판을 청구하였는데" -/
   f1 : w.scopeKind = some .negative
-  /-- [s34] 원문: "장래 실시하고자 하는 디자인" -/
-  f2 : w.plansToPractise = some true
+  /-- [s34] 원문: "확인대상디자인의 실시가능성이 전혀 없지 않은 이상" -/
+  f2 : w.plansToPractise ≠ some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.aliveAtDecision = none
 
