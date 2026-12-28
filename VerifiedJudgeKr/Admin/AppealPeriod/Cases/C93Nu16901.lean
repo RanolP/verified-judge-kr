@@ -14,34 +14,6 @@ set_option linter.unusedVariables false
 
 namespace VJK.Admin.AppealPeriod.Cases.C93Nu16901
 
-namespace I1
-
-/-!
-## 쟁점 93누16901-1 — 보정용
-
-법원의 결론: 다시 행정심판을 청구할 수 없다
-[s10] 원문: "이와 같은 재결에 대한 행정소송을 제기함에 있어서는 따로이 행정심판을 거칠 필요가 없으므로"
-
-**미증명** (other): 순환: 다툰 점은 피고의 1992. 4. 8. 거부가 독립된 처분인지 의무이행심판청구를 기각한 재결인지다. target := ruling을 전제로 받으면 그 결론을 받는 것이다. 재결로 보면 다시 심판청구를 할 수 없다는 것은 법리(s8)에서 바로 나온다.
--/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "피고는 1992.4.8. 위 허가신청반려처분은 무권한자의 행위로서 무효라고 재결하고" -/
-  f1 : w.priorRuling = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    priorRuling := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
-end I1
-
 namespace I2
 
 /-!

@@ -30,13 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고가 1990.8.30. 이 사건 대지에 대한 1990.1.1. 기준 개별토지가격을 평방미터 당 금 220,000원으로 결정 및 공고한 사실" -/
   f1 : w.acted = some 19900830
   /-- [s7] 원문: "같은 해 11.19.경 경기도지사에게 행정심판을 청구하였으나" -/
-  f2 : w.filed = some 19931119
+  f2 : ∃ m : Nat, 1 ≤ m ∧ m ≤ 30 ∧ w.filed = some (19931100 + m)
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.actedMonths = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ∃ f, w.filed = some f ∧ PastActed w f := by
-  exact ⟨19931119, hf.f2, 19900830, hf.f1, Or.inl ⟨hf.f3, not_within_of w (by decide)⟩⟩
+  obtain ⟨m, h1, h2, hm⟩ := hf.f2
+  have key : ∀ x : Nat, x < 31 → 1 ≤ x → dayNum 19900830 + 180 + 10 < dayNum (19931100 + x) := by decide
+  exact ⟨19931100 + m, hm, 19900830, hf.f1, Or.inl ⟨hf.f3, not_within_of w (key m (by omega) h1)⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,7 +49,10 @@ def model : World :=
     filed := some 19931119 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩
+  · rfl
+  · exact ⟨19, by decide, by decide, rfl⟩
+  · rfl
 
 #assert_no_extra_axioms consistent
 

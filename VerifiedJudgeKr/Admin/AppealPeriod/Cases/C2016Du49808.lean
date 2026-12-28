@@ -19,11 +19,11 @@ namespace I1
 /-!
 ## 쟁점 2016두49808-1 — hold-out(사후 검증)
 
-법원의 결론: 송달되지 않아 효력이 없다
+법원의 결론: 송달되지 않았거나 문제된 날까지 송달의 효력이 생기지 않았다
 [s47] 원문: "이 사건 처분이 원고에 대한 전역명령이 효력을 발생한 이후인 2015. 4. 3.에야 비로소 원고에게 도달하여 그 효력이 발생하였으므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s46] 원문: "원고는 2015. 4. 3.에 이르러 2015. 3. 30.자로 명예전역 선발이 취소되었다는 처분통지서를 송달받았다" -/
   f1 : w.receivedOn = some 20150403
@@ -31,14 +31,19 @@ structure Findings (w : World) : Prop where
   f2 : w.delivery ≠ some .publicNotice
   /-- [s44] 원문: "전역일자를 2015. 3. 31.로 하는 명예전역인사명령을 발령하였다" -/
   f3 : w.asOf = some 20150331
+  /-- [s46] 원문: "원고는 2015. 4. 3.에 이르러 2015. 3. 30.자로 명예전역 선발이 취소되었다는 처분통지서를 송달받았다" -/
+  f4 : ∀ r, w.eEntered = some r → 20150403 ≤ r
 
 theorem holding (w : World) (hf : Findings w) : ¬ EffectiveBy w := by
-  rintro ⟨_, a, ha, ⟨_, r, hr, hra⟩ | ⟨hp, _⟩⟩
+  rintro ⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩
   · rw [hf.f3] at ha
     rw [hf.f1] at hr
     cases ha
     cases hr
     exact absurd hra (by decide)
+  · rw [hf.f3] at ha
+    cases ha
+    exact absurd (Nat.le_trans (hf.f4 r hr) hra) (by decide)
   · exact hf.f2 hp
 
 #assert_no_extra_axioms holding
@@ -51,7 +56,7 @@ def model : World :=
     asOf := some 20150331 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

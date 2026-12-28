@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 있은 날부터 3월의 말일(1992. 4. 15.)과 청구일(4. 25.)이 10일 차이다. 규칙은 이어지는 휴일을 10일까지 허용하므로 말일이 휴일이 아니었다는 사실이 있어야 하는데 판결문은 "역수상 명백"이라고만 하고 휴일을 말하지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고가 1992.1.15.자로 원고에 대하여 이 사건 처분을 함에 있어서" -/
   f1 : w.acted = some 19920115
@@ -35,17 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.thirdParty = some false
   /-- [s8] 원문: "원고가 1992.4.25. 그의 처를 통하여" -/
   f4 : w.docOn = some 19920425
-  /-- [s8] 원문: "심판청구의 취지 및 이유, 행정처분의 상대방인 원고의 이름 등을 알아볼 수 있도록 기재한 것으로 보이는 민원서" -/
-  f5 : w.docAsksReview = some true
   /-- [s8] 원문: "민원서를 피고에게 제출한 사실" -/
   f6 : w.docToAgency = some true
   /-- [s12] 원문: "처분이 있은 날로부터 3월" -/
   f7 : w.actedMonths = some 3
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.restDays = 0 → PastPeriod w := by
-  intro hr
-  exact ⟨19920425, Or.inr (Or.inl ⟨hf.f4, hf.f5, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.restDays (dayNum 19920415) = 0 → w.docAsksReview = some true → PastPeriod w := by
+  intro hr hd
+  exact ⟨19920425, Or.inr (Or.inl ⟨hf.f4, hd, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -56,12 +54,11 @@ def model : World :=
     notice := some .missing
     thirdParty := some false
     docOn := some 19920425
-    docAsksReview := some true
     docToAgency := some true
     actedMonths := some 3 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

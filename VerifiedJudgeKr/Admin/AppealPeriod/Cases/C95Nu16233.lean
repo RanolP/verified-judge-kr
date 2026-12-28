@@ -25,7 +25,7 @@ namespace I1
 **미증명** (other): 순환: 제3자인 원고가 언제 처분을 알았거나 쉽게 알 수 있었는지가 쟁점이다. 법원은 증명서가 증거로 제출된 사실과 1993. 12. 14. 판결 선고에서 '알았거나 쉽게 알 수 있었다'고 평가했는데, 그 평가(w.couldKnow)를 전제로 받으면 다툰 점의 결론을 받는 것이 된다. 그 근거 사실(소송에 증거로 제출됨, 판결문 송달)을 옮길 어휘도 없다. 있은 날부터 180일이 지난 것은 사실에서 나오지만 법원의 이유가 아니어서 PastPeriod의 증명으로 세지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1994. 6. 8.에 이르러 비로소 이 사건 처분의 취소를 구하는 행정심판을 제기하였음이 기록상 명백하므로" -/
   f1 : w.filed = some 19940608
@@ -37,11 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.acted = some 19931006
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.actedMonths = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.special = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ NoPeriod w ∧ ∃ f, w.filed = some f ∧ PastActed w f := by
-  have _ := hf.f3
-  exact ⟨by simp [NoPeriod, hf.f2], 19940608, hf.f1, 19931006, hf.f4, Or.inl ⟨hf.f5, not_within_of w (by decide)⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : (∀ d, w.known ≠ some (.general d)) → w.couldKnow 19931214 → PastPeriod w := by
+  intro hg h
+  exact ⟨19940608, Or.inl hf.f1, Or.inl ⟨19931214, 60, Or.inr ⟨hf.f3, hg, h⟩, baseDays_60 w hf.f6 (by decide) (by decide), not_within_of w (by decide)⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -54,7 +56,7 @@ def model : World :=
     acted := some 19931006 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

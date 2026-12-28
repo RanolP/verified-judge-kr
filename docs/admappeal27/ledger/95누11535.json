@@ -115,18 +115,30 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "prop": "w.receivedBy = some .guard",
+     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "prop": "w.receivedOn = some 19930906",
+     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가"
     }
    ],
    "goal": "TimelyKnown w",
    "status": "proved",
-   "proof": "refine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
+   "proof": "have _ := hf.f5\nhave _ := hf.f6\nrefine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
    "doctrines_used": [
     "known_means_actual",
     "guard_receipt"
    ],
-   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 안 날이 언제인지가 다툰 점이어서 원고가 고지서를 전달받은 사실로 두었다. 경비원이 1993. 9. 6. 받은 날을 기산점으로 삼지 않는 것은 이 판결의 법리다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다.",
+   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 안 날이 언제인지가 다툰 점이어서 원고가 고지서를 전달받은 사실로 두었다. 경비원이 1993. 9. 6. 받은 날을 기산점으로 삼지 않는 것은 이 판결의 법리다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다. 경비원이 9. 6. 받은 사실(f5, f6)은 불리한 사실로 함께 적었고 증명에는 쓰이지 않는다. 규칙은 경비원의 수령을 안 날로 보지 않는다.",
    "assessments": [],
-   "model": "filed := some 19931106\nknown := some (.received 19930910 .self)\nthirdParty := some false\nspecial := none",
+   "model": "filed := some 19931106\nknown := some (.received 19930910 .self)\nthirdParty := some false\nspecial := none\nreceivedBy := some .guard\nreceivedOn := some 19930906",
    "same_case_doctrine": [
     "guard_receipt",
     "known_means_actual"

@@ -129,8 +129,8 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 180일이 지난 데 정당한 사유가 있는가가 다툰 점인데, 처분의 통지를 받지 못한 토지소유자에게 정당한 사유를 인정하는 법리가 규칙에 없어(규칙은 제3자만 다룬다) justCause를 전제로 받아야만 한다. 또 법원이 기간 안이라고 본 것은 훈령에 따른 재조사청구인데, 그것을 심판청구로 볼 사실(서면의 내용)이 판결문에 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "개별 통지를 받지 못한 토지소유자에게 정당한 사유를 인정하는 법리(s10)가 규칙에 없다(JustCause의 법리는 제3자에 관한 것뿐이다). 다툰 점인 정당한 사유를 판단 전제로 받으면 순환이다.",
    "doctrines_used": [],
    "partial": {
     "goal": "∃ k d a, w.known = some (.actual k) ∧ w.docOn = some d ∧ w.acted = some a ∧ Within w 60 k d ∧ ¬ Within w 180 a d",

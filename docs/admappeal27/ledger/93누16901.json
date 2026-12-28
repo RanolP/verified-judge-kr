@@ -83,37 +83,6 @@
  ],
  "issues": [
   {
-   "id": "93누16901-1",
-   "set": "calibration",
-   "old_expect": null,
-   "old_note": null,
-   "court_conclusion": "rebarred",
-   "conclusion": {
-    "src": "s10",
-    "quote": "이와 같은 재결에 대한 행정소송을 제기함에 있어서는 따로이 행정심판을 거칠 필요가 없으므로"
-   },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s9",
-     "quote": "피고는 1992.4.8. 위 허가신청반려처분은 무권한자의 행위로서 무효라고 재결하고",
-     "prop": "w.priorRuling = some true"
-    }
-   ],
-   "assessments": [],
-   "doctrines_used": [
-    "ruling_no_appeal"
-   ],
-   "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 다툰 점은 피고의 1992. 4. 8. 거부가 독립된 처분인지 의무이행심판청구를 기각한 재결인지다. target := ruling을 전제로 받으면 그 결론을 받는 것이다. 재결로 보면 다시 심판청구를 할 수 없다는 것은 법리(s8)에서 바로 나온다.",
-   "model": "priorRuling := some true",
-   "note": "원고가 재결에 대하여 다시 심판을 청구했다는 사실도 판결문에 없다. 법원의 결론은 재결에는 다시 심판청구를 할 수 없어 바로 취소소송을 낼 수 있다는 것이다.",
-   "same_case_doctrine": [
-    "ruling_no_appeal"
-   ]
-  },
-  {
    "id": "93누16901-2",
    "set": "calibration",
    "old_expect": null,

@@ -96,8 +96,8 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 다툰 점이 개별통지를 받지 못해 뒤늦게 안 것이 제18조 제3항 단서의 정당한 사유인지여서, `¬ w.justCause`를 받으면 결론을 받는 것이 된다. 또 판결문은 \"처분이 있은 날로부터 180일이 경과한 뒤에\" 청구하였다고만 하고 결정일과 청구일을 적지 않아 기간이 지난 것도 날짜로 보일 수 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "처분일과 심판청구일이 판결문에 없어 기간 경과를 날짜로 보일 수 없다. 개별 통지를 받지 못한 것이 정당한 사유가 아니라는 판단은 다툰 점의 결론이어서 받으면 순환이다.",
    "model": "",
    "same_case_doctrine": []
   }

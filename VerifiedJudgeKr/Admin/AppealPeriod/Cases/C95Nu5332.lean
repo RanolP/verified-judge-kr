@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 진정서가 처분청이나 재결청에 송부되었는지를 심리하라고 파기환송했다. 송부되었다는 등의 특별한 사정이 없으면 심판청구로 볼 수 없다고만 했다(s9).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1994.4.15. 국민고충처리위원회에 제출한 사실이 인정되므로" -/
   f1 : w.docOn = some 19940415
@@ -33,11 +33,17 @@ structure Findings (w : World) : Prop where
   f2 : w.docAsksReview = some true
   /-- [s9] 원문: "진정서를 국민고충처리위원회에 제출하였다" -/
   f3 : w.docToAgency = some false
+  /-- [s7] 원문: "행정심판의 제기기간과 재결청 및 경유절차를 전혀 알리지 아니한 사실이 인정되므로" -/
+  f4 : w.notice = some .missing
+  /-- [s7] 원문: "행정심판의 제기기간과 재결청 및 경유절차를 전혀 알리지 아니한 사실이 인정되므로" -/
+  f5 : w.agencyTold = some false
+  /-- [s7] 원문: "이 사건 각 처분을 원고에게 통보함에 있어" -/
+  f6 : w.thirdParty = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : (DocCounts w ↔ w.docForwarded = some true) ∧ (w.docForwarded = some true → FiledOn w 19940415) := by
   have h : DocCounts w ↔ w.docForwarded = some true := by simp [DocCounts, hf.f2, hf.f3]
-  exact ⟨h, fun x => Or.inr (Or.inl ⟨hf.f1, h.mpr x⟩)⟩
+  exact ⟨h, fun x => Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inr ⟨x, hf.f5⟩⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -46,10 +52,13 @@ def model : World :=
   { World.base with
     docOn := some 19940415
     docAsksReview := some true
-    docToAgency := some false }
+    docToAgency := some false
+    notice := some .missing
+    agencyTold := some false
+    thirdParty := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -154,13 +154,17 @@
    ],
    "assessments": [],
    "goal": "PastPeriod w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "third_party_start"
+   ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hd1, hd2⟩ := hf.f1\nobtain ⟨f, hff, hf1, hf2⟩ := hf.f2\nrefine ⟨f, Or.inl hff, Or.inl ⟨d, 60, Or.inl (by simp [hd]), baseDays_60 w hf.f3 (Nat.le_trans (by decide) hf1) (Nat.lt_of_le_of_lt hf2 (by decide)), not_within_of w ?_⟩⟩\nhave key : ∀ x y : Nat, 19920601 ≤ x → x ≤ 19920731 → 19930801 ≤ y → y ≤ 19931031 →\n    dayNum x + 60 + 10 < dayNum y := by\n  intro x y h1 h2 h3 h4\n  have a1 : x / 10000 = 1992 := by omega\n  have b1 : y / 10000 = 1993 := by omega\n  have a2 : x / 100 = 199206 ∨ x / 100 = 199207 := by omega\n  have b2 : y / 100 = 199308 ∨ y / 100 = 199309 ∨ y / 100 = 199310 := by omega\n  rcases a2 with a2 | a2 <;> rcases b2 with b2 | b2 | b2 <;> simp only [dayNum, a1, a2, b1, b2] <;> omega\nexact key d f hd1 hd2 hf1 hf2",
    "model": "known := some (.actual 19920615)\nfiled := some 19930915",
    "consistent_proof": "exact ⟨⟨19920615, rfl, by decide, by decide⟩, ⟨19930915, rfl, by decide, by decide⟩, rfl⟩",
    "note": "약한 목표다. 판결문이 \"1992.6.경\", \"1993.9.경\"이라고만 하여 앞뒤 한 달의 여유를 둔 범위로 옮겼다. 안 날은 원심이 간접사실로 인정했고 상고이유는 정당한 사유에 관한 법리만 다투어 이 법원이 받아들인 사실로 보았다. 제3자가 실제로 안 경우라 couldKnow 가지를 쓰지 않는다. 60일의 기간을 지났으면 정당한 사유는 문제되지 않는다는 법리(s16)는 PastPeriod가 말하지 않는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "third_party_start"
+   ]
   }
  ]
 }

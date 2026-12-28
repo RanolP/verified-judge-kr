@@ -115,6 +115,12 @@
      "src": "s10",
      "prop": "w.docToAgency = some true",
      "quote": "처분청을 상대로 지가를 재조사하여 줄 것을 청구하고 있고"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "prop": "w.filed = some 19930927",
+     "quote": "원고는 1993.9.27. 위 재조사청구에 대한 기각결정을 송달받고 같은 날 행정심판을 청구하였으며"
     }
    ],
    "status": "unproved",
@@ -122,7 +128,7 @@
    "unproved_reason": "재조사청구가 청구기간 안에 있었는지를 법원이 정하지 않고 파기환송했다. 재조사청구가 기간 안의 것이면 그 뒤의 행정심판(1993. 9. 27. 결과 통지와 같은 날 청구)도 적법하다고 조건부로만 말했다(s11).",
    "note": "법원은 재조사청구를 조사지침에 따른 전치절차로서의 재조사청구(또는 그 효력이 있는 것)로 보았을 뿐 행정심판청구라고 하지 않았다. 그래서 다른 이름의 서면 쟁점을 따로 두지 않았고 부분 증명도 적지 않았다. 재조사 결과를 통지받은 날을 행정심판 청구기간의 기산일로 보는 법리는 규칙에 없다.",
    "assessments": [],
-   "model": "docOn := some 19930721\ndocAsksReview := some true\ndocToAgency := some true",
+   "model": "docOn := some 19930721\ndocAsksReview := some true\ndocToAgency := some true\nfiled := some 19930927",
    "doctrines_used": [],
    "same_case_doctrine": []
   }

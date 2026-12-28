@@ -98,6 +98,12 @@
      "src": "s10",
      "quote": "피고가 원고들과의 이 사건 이주자택지 매매계약을 해제한 이 사건 처분",
      "prop": "w.thirdParty = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "prop": "w.actedMonths = some 3",
+     "quote": "그 처분이 있은 날로부터 3월이 경과한 뒤에"
     }
    ],
    "assessments": [],
@@ -105,7 +111,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "택지개발촉진법이 있은 날부터 3월로 정했으면 불고지여도 3월 안에 청구해야 한다는 법리는 규칙(actedMonths)에 있으나, 처분일과 청구일이 판결문에 없다.",
-   "model": "thirdParty := some false",
+   "model": "thirdParty := some false\nactedMonths := some 3",
    "note": "특칙 기간의 법리는 이 판결들을 읽은 뒤 규칙에 넣었다.",
    "same_case_doctrine": []
   }

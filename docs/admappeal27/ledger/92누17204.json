@@ -153,12 +153,16 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "TimelyActed w",
-   "proof": "exact ⟨19911106, Or.inl hf.f2, Or.inl ⟨19910629, hf.f1, Or.inl ⟨hf.f3, within_of w (by decide)⟩⟩⟩",
+   "status": "unproved",
    "model": "acted := some 19910629\nfiled := some 19911106",
    "note": "약한 목표: 있은 날부터 180일 안이라는 것만 말한다. \"60일 전에 알았다고 인정할 자료가 없다\"(s18)는 안 날의 증명이 없다는 말이어서 안 날의 사실로 옮기지 않았다. 다툰 점인 \"공고일에 안 것으로 의제하는가\"(s15: 개별토지가격 공고에는 의제하지 않는다)는 목표에 드러나지 않는다. 공고가 공고일부터 효력을 낸다는 것은 s15에 있다. 파기 이유의 하나인 재결서 송달일·제소기간은 이 영역 밖이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "다툰 점은 공고일에 처분을 안 것으로 의제해 60일을 세는가이다. 법원은 \"청구일부터 60일 전에 알았다고 인정할 자료가 없다\"(s18)는 이유로 있은 날부터의 180일만 보았는데, 안 날을 알 수 없다는 사정을 담을 known 값이 없다. 180일 안이라는 부분만 증명한다.",
+   "partial": {
+    "goal": "∃ f, FiledOn w f ∧ ActedOk w f",
+    "proof": "exact ⟨19911106, Or.inl hf.f2, Or.inl ⟨19910629, hf.f1, Or.inl ⟨hf.f3, within_of w (by decide)⟩⟩⟩"
+   }
   }
  ]
 }

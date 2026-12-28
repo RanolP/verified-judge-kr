@@ -222,6 +222,12 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.actedMonths = none"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "prop": "w.known = some (.received 19950701 .self)",
+     "quote": "원고는 이 사건 처분의 고지서를 1995. 7. 1. 수령하고"
     }
    ],
    "status": "unproved",
@@ -231,7 +237,7 @@
     "goal": "w.notice = some .missing → Timely w",
     "proof": "intro h\nexact timely_of_unnotified w (Or.inl hf.f1) ⟨h, hf.f3⟩ (Or.inl ⟨19950701, hf.f2, Or.inl ⟨hf.f4, within_of w (by decide)⟩⟩)"
    },
-   "model": "filed := some 19951028\nacted := some 19950701\nthirdParty := some false",
+   "model": "filed := some 19951028\nacted := some 19950701\nthirdParty := some false\nknown := some (.received 19950701 .self)",
    "note": "부분 증명은 뒤늦은 회시에도 불고지로 본다면 기간 안이라는 조건문이다. 처분서는 1995. 6. 12.자이나 고지서를 받은 1995. 7. 1.을 처분이 효력을 낸 날로 두었다(어느 날로 세어도 180일 안이다).",
    "same_case_doctrine": []
   }

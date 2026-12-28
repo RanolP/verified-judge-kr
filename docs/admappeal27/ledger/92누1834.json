@@ -177,7 +177,7 @@
    "unproved_reason": "피고가 소청제기절차를 원고들에게 알렸는지를 원심이 심리하지 않았다고 하여 파기환송했다. 알리지 않았다면 심판청구서가 피고에 제출된 때 소청심사청구가 제기된 것으로 본다고 조건을 달아 말했을 뿐이다(s23).",
    "partial": {
     "goal": "w.agencyTold = some false → FiledOn w 19910208",
-    "proof": "intro h\nexact Or.inr (Or.inr ⟨hf.f1, h⟩)"
+    "proof": "intro h\nexact Or.inr (Or.inr (Or.inl ⟨hf.f1, h⟩))"
    },
    "model": "misfiledOn := some 19910208",
    "note": "정당한 권한 있는 기관은 지방공무원 소청심사위원회이고, 심판청구서를 접수한 피고(처분청)는 구 행정심판법 제17조 제2항의 다른 행정기관에 해당한다고 법원이 보았다(s23). 부분 증명은 법원이 단 조건을 그대로 가정으로 둔다.",

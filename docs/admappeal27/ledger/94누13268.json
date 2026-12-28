@@ -98,7 +98,7 @@
      "name": "f2",
      "src": "s7",
      "quote": "같은 해 11.19.경 경기도지사에게 행정심판을 청구하였으나",
-     "prop": "w.filed = some 19931119"
+     "prop": "∃ m : Nat, 1 ≤ m ∧ m ≤ 30 ∧ w.filed = some (19931100 + m)"
     },
     {
      "name": "f3",
@@ -113,11 +113,12 @@
    "unproved_reason": "처분일부터 180일이 지난 데 정당한 사유가 있는지를 원심이 가리지 않았다고 하여 파기환송했다. 특별한 사정이 없는 한 정당한 사유가 있다고 보아야 한다고 했으나 특별한 사정이 있는지는 판단하지 않았다.",
    "partial": {
     "goal": "∃ f, w.filed = some f ∧ PastActed w f",
-    "proof": "exact ⟨19931119, hf.f2, 19900830, hf.f1, Or.inl ⟨hf.f3, not_within_of w (by decide)⟩⟩"
+    "proof": "obtain ⟨m, h1, h2, hm⟩ := hf.f2\nhave key : ∀ x : Nat, x < 31 → 1 ≤ x → dayNum 19900830 + 180 + 10 < dayNum (19931100 + x) := by decide\nexact ⟨19931100 + m, hm, 19900830, hf.f1, Or.inl ⟨hf.f3, not_within_of w (key m (by omega) h1)⟩⟩"
    },
    "model": "acted := some 19900830\nfiled := some 19931119",
    "note": "\"같은 해\"는 1993년이다(앞 구절 1993. 8. 20.). 판결문은 \"11.19.경\"이라고 적었다. 부분 증명은 180일이 지났다는 것뿐이고 며칠의 차이는 결과를 바꾸지 않는다. 앞선 1993. 8. 20. 재조사청구는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨?_, ?_, ?_⟩\n· rfl\n· exact ⟨19, by decide, by decide, rfl⟩\n· rfl"
   }
  ]
 }

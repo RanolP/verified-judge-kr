@@ -305,15 +305,21 @@
      "src": "s44",
      "quote": "전역일자를 2015. 3. 31.로 하는 명예전역인사명령을 발령하였다",
      "prop": "w.asOf = some 20150331"
+    },
+    {
+     "name": "f4",
+     "src": "s46",
+     "prop": "∀ r, w.eEntered = some r → 20150403 ≤ r",
+     "quote": "원고는 2015. 4. 3.에 이르러 2015. 3. 30.자로 명예전역 선발이 취소되었다는 처분통지서를 송달받았다"
     }
    ],
    "assessments": [],
    "goal": "¬ EffectiveBy w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "rintro ⟨_, a, ha, ⟨_, r, hr, hra⟩ | ⟨hp, _⟩⟩\n· rw [hf.f3] at ha\n  rw [hf.f1] at hr\n  cases ha\n  cases hr\n  exact absurd hra (by decide)\n· exact hf.f2 hp",
+   "proof": "rintro ⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩\n· rw [hf.f3] at ha\n  rw [hf.f1] at hr\n  cases ha\n  cases hr\n  exact absurd hra (by decide)\n· rw [hf.f3] at ha\n  cases ha\n  exact absurd (Nat.le_trans (hf.f4 r hr) hra) (by decide)\n· exact hf.f2 hp",
    "model": "receivedOn := some 20150403\ndelivery := some .paper\nasOf := some 20150331",
-   "note": "s47은 원심 판단이고 대법원이 s48에서 \"원심의 이러한 판단은 정당하다\"고 받아들였다. 기준일 asOf는 원고의 전역일자(2015. 3. 31.)다. 그날까지 처분의 효력이 생기지 않았다는 것만 말하고, 2015. 4. 3.에 도달한 뒤의 효력은 부정하지 않는다. 송달 방법(우편·교부·전자)은 판결문이 말하지 않아 공고가 아니라는 것만 옮겼다. 부대장에 대한 하달(2015. 3. 31.)은 원고의 수령으로 옮기지 않았다.",
+   "note": "s47은 원심 판단이고 대법원이 s48에서 \"원심의 이러한 판단은 정당하다\"고 받아들였다. 기준일 asOf는 원고의 전역일자(2015. 3. 31.)다. 그날까지 처분의 효력이 생기지 않았다는 것만 말하고, 2015. 4. 3.에 도달한 뒤의 효력은 부정하지 않는다. 송달 방법(우편·교부·전자)은 판결문이 말하지 않아 공고가 아니라는 것만 옮겼다. 부대장에 대한 하달(2015. 3. 31.)은 원고의 수령으로 옮기지 않았다. 직접 다툰 점은 전역 뒤에도 선발을 취소할 수 있는가이고, 이 증명은 그 전제인 도달 시점만 답한다.",
    "same_case_doctrine": []
   }
  ]

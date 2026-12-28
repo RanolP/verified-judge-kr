@@ -121,6 +121,11 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.actedMonths = none"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.special = none"
     }
    ],
    "assessments": [],
@@ -132,13 +137,14 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 제3자인 원고가 언제 처분을 알았거나 쉽게 알 수 있었는지가 쟁점이다. 법원은 증명서가 증거로 제출된 사실과 1993. 12. 14. 판결 선고에서 '알았거나 쉽게 알 수 있었다'고 평가했는데, 그 평가(w.couldKnow)를 전제로 받으면 다툰 점의 결론을 받는 것이 된다. 그 근거 사실(소송에 증거로 제출됨, 판결문 송달)을 옮길 어휘도 없다. 있은 날부터 180일이 지난 것은 사실에서 나오지만 법원의 이유가 아니어서 PastPeriod의 증명으로 세지 않았다.",
    "partial": {
-    "goal": "¬ NoPeriod w ∧ ∃ f, w.filed = some f ∧ PastActed w f",
-    "proof": "have _ := hf.f3\nexact ⟨by simp [NoPeriod, hf.f2], 19940608, hf.f1, 19931006, hf.f4, Or.inl ⟨hf.f5, not_within_of w (by decide)⟩⟩"
+    "goal": "(∀ d, w.known ≠ some (.general d)) → w.couldKnow 19931214 → PastPeriod w",
+    "proof": "intro hg h\nexact ⟨19940608, Or.inl hf.f1, Or.inl ⟨19931214, 60, Or.inr ⟨hf.f3, hg, h⟩, baseDays_60 w hf.f6 (by decide) (by decide), not_within_of w (by decide)⟩⟩"
    },
    "model": "filed := some 19940608\nkind := some .revoke\nthirdParty := some true\nacted := some 19931006",
    "same_case_doctrine": [
     "third_party_start"
-   ]
+   ],
+   "note": " 부분 증명은 다툰 점(1993. 12. 14. 쉽게 알 수 있었는가)을 조건으로 둔 날짜 계산이다."
   }
  ]
 }

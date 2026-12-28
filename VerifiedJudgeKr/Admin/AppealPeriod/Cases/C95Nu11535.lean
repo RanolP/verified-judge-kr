@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: guard_receipt, known_means_actual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "한편 원고는 위 납부고지서를 전달받은 후 같은 해 11. 6. 중앙토지수용위원회에 행정심판을 제기한 사실" -/
   f1 : w.filed = some 19931106
@@ -35,8 +35,14 @@ structure Findings (w : World) : Prop where
   f3 : w.thirdParty = some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.special = none
+  /-- [s9] 원문: "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가" -/
+  f5 : w.receivedBy = some .guard
+  /-- [s9] 원문: "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가" -/
+  f6 : w.receivedOn = some 19930906
 
 theorem holding (w : World) (hf : Findings w) : TimelyKnown w := by
+  have _ := hf.f5
+  have _ := hf.f6
   refine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr
     ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩
   simp [NotBefore, hf.f2]
@@ -49,10 +55,12 @@ def model : World :=
     filed := some 19931106
     known := some (.received 19930910 .self)
     thirdParty := some false
-    special := none }
+    special := none
+    receivedBy := some .guard
+    receivedOn := some 19930906 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

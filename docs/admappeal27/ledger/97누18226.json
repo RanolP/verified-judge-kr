@@ -117,27 +117,19 @@
     "src": "s10",
     "quote": "원고가 이 사건 부과처분이 있음을 안 날은 1993. 9. 5.이라 하여 그 때부터 기산하여 행정심판 청구기간이 지나갔는지 여부를 따졌는바, 원심의 조치는 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "소외인이 1993. 8. 30. 그 곳에서 이 사건 택지초과소유부담금 납부고지서를 수령하고 같은 해 9. 5. 원고에게 이를 교부한 사실을 인정하고",
-     "prop": "w.known = some (.received 19930830 .guard)"
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "goal": "¬ ReceiptKnown w",
    "doctrines_used": [
-    "guard_receipt",
     "known_means_actual"
    ],
-   "status": "proved",
-   "proof": "simp [ReceiptKnown, hf.f1]",
-   "model": "known := some (.received 19930830 .guard)",
-   "note": "소외인은 원고가 살지 않는 주민등록지의 거주자로서 고지서를 받아 며칠 뒤 원고에게 건넸다. 사무원·피용자·동거인이 아니어서 \"우편물을 대신 받아 전하는 사람\"(.guard)으로 옮겼다. 심판청구일이 판결문에 없어, 1993. 8. 30. 수령으로는 안 날의 기간이 시작하지 않는다는 약한 목표만 증명한다. 법원은 기산일을 1993. 9. 5.로 본 원심을 수긍했을 뿐 기간 안이라고 직접 말하지는 않았다.",
+   "status": "unproved",
+   "model": "",
+   "note": "독립 검토에서 증명을 내렸다. 1993. 9. 5. 교부받은 날을 안 날로 본 원심을 수긍했다.",
    "same_case_doctrine": [
     "known_means_actual"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "다툰 점은 1993. 8. 30. 다른 사람이 고지서를 받은 날이 안 날인가이다. 받은 사람은 원고의 주민등록지에 사는 사람으로, 상대방 본인·사무원등·경비원 어느 값에도 맞지 않는다. 가까운 값을 고르면 그 선택이 곧 결론이 된다. 심판청구일도 판결문에 없다."
   }
  ]
 }

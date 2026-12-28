@@ -41,11 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.actedMonths = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (∃ f, w.filed = some f ∧ PastActed w f) ∧ (¬ w.couldFile → Timely w) := by
-  refine ⟨⟨19880411, hf.f2, 19870516, hf.f4, Or.inl ⟨hf.f6, not_within_of w (by decide)⟩⟩, fun hc => ?_⟩
-  refine ⟨19880411, Or.inl hf.f2, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inr (Or.inl ⟨hf.f1, hc⟩), Or.inr
-    ⟨19880218, 60, by simp [NotBefore, hf.f3], baseDays_60 w hf.f5 (by decide) (by decide), within_of w (by decide)⟩⟩)),
-    Or.inr (Or.inr ⟨hf.f1, hc⟩)⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : (∃ f, w.filed = some f ∧ PastActed w f) ∧ (¬ w.couldFile → (∀ j, w.couldKnow j → 19880218 ≤ j ∧ dayNum 19880218 ≤ dayNum j) → Timely w) := by
+  refine ⟨⟨19880411, hf.f2, 19870516, hf.f4, Or.inl ⟨hf.f6, not_within_of w (by decide)⟩⟩, fun hc hj => ?_⟩
+  have nb : NotBefore w 19880218 := by simp [NotBefore, hf.f3]
+  exact ⟨19880411, Or.inl hf.f2, Or.inr (Or.inr ⟨Or.inr (Or.inr (Or.inr (Or.inr
+    ⟨Or.inr (Or.inr ⟨hf.f1, fun j h => ⟨19880218, nb, hj j h⟩⟩), Or.inr
+      ⟨19880218, 60, nb, baseDays_60 w hf.f5 (by decide) (by decide), within_of w (by decide)⟩⟩))),
+    Or.inr (Or.inr ⟨hf.f1, hc⟩)⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 

@@ -226,8 +226,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환: 다툰 점이 180일을 지키지 못한 데 정당한 사유가 있는가인데, 제3자의 정당한 사유를 끌어내려면 기간 안에 청구할 수 있었다는 특별한 사정이 없다(¬ w.couldFile)는 법원의 평가를 전제로 받아야 한다. 그 평가 없이는 180일이 지났다는 것과 특별한 사정이 없으면 기간 안이라는 것까지만 나온다.",
    "partial": {
-    "goal": "(∃ f, w.filed = some f ∧ PastActed w f) ∧ (¬ w.couldFile → Timely w)",
-    "proof": "refine ⟨⟨19880411, hf.f2, 19870516, hf.f4, Or.inl ⟨hf.f6, not_within_of w (by decide)⟩⟩, fun hc => ?_⟩\nrefine ⟨19880411, Or.inl hf.f2, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inr (Or.inl ⟨hf.f1, hc⟩), Or.inr\n  ⟨19880218, 60, by simp [NotBefore, hf.f3], baseDays_60 w hf.f5 (by decide) (by decide), within_of w (by decide)⟩⟩)),\n  Or.inr (Or.inr ⟨hf.f1, hc⟩)⟩⟩"
+    "goal": "(∃ f, w.filed = some f ∧ PastActed w f) ∧ (¬ w.couldFile → (∀ j, w.couldKnow j → 19880218 ≤ j ∧ dayNum 19880218 ≤ dayNum j) → Timely w)",
+    "proof": "refine ⟨⟨19880411, hf.f2, 19870516, hf.f4, Or.inl ⟨hf.f6, not_within_of w (by decide)⟩⟩, fun hc hj => ?_⟩\nhave nb : NotBefore w 19880218 := by simp [NotBefore, hf.f3]\nexact ⟨19880411, Or.inl hf.f2, Or.inr (Or.inr ⟨Or.inr (Or.inr (Or.inr (Or.inr\n  ⟨Or.inr (Or.inr ⟨hf.f1, fun j h => ⟨19880218, nb, hj j h⟩⟩), Or.inr\n    ⟨19880218, 60, nb, baseDays_60 w hf.f5 (by decide) (by decide), within_of w (by decide)⟩⟩))),\n  Or.inr (Or.inr ⟨hf.f1, hc⟩)⟩)⟩"
    },
    "model": "thirdParty := some true\nfiled := some 19880411\nknown := some (.actual 19880218)\nacted := some 19870516",
    "note": "\"그 해\"는 앞 구절의 1988. 2. 12.에서 이어지는 1988년이다. 원심 인정사실을 s12가 수긍했다.",

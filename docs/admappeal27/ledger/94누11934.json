@@ -128,12 +128,6 @@
      "prop": "w.docOn = some 19920425"
     },
     {
-     "name": "f5",
-     "src": "s8",
-     "quote": "심판청구의 취지 및 이유, 행정처분의 상대방인 원고의 이름 등을 알아볼 수 있도록 기재한 것으로 보이는 민원서",
-     "prop": "w.docAsksReview = some true"
-    },
-    {
      "name": "f6",
      "src": "s8",
      "quote": "민원서를 피고에게 제출한 사실",
@@ -153,14 +147,14 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "있은 날부터 3월의 말일(1992. 4. 15.)과 청구일(4. 25.)이 10일 차이다. 규칙은 이어지는 휴일을 10일까지 허용하므로 말일이 휴일이 아니었다는 사실이 있어야 하는데 판결문은 \"역수상 명백\"이라고만 하고 휴일을 말하지 않는다.",
-   "model": "acted := some 19920115\nnotice := some .missing\nthirdParty := some false\ndocOn := some 19920425\ndocAsksReview := some true\ndocToAgency := some true\nactedMonths := some 3",
-   "note": "원심이 확정한 사실을 s12가 전제로 삼았다. 민원서가 심판청구인지는 \"본다고 하더라도\"로 가정했을 뿐이다. 안 날부터 1월이라는 특칙도 있으나 일수로 바꾸지 않았다(vocab_gap). 있은 날부터의 특칙 기간(actedMonths)은 이 판결을 읽은 뒤 규칙에 넣었다.",
+   "model": "acted := some 19920115\nnotice := some .missing\nthirdParty := some false\ndocOn := some 19920425\ndocToAgency := some true\nactedMonths := some 3",
+   "note": "원심이 확정한 사실을 s12가 전제로 삼았다. 민원서가 심판청구인지는 \"본다고 하더라도\"로 가정했을 뿐이다. 안 날부터 1월이라는 특칙도 있으나 일수로 바꾸지 않았다(vocab_gap). 있은 날부터의 특칙 기간(actedMonths)은 이 판결을 읽은 뒤 규칙에 넣었다. 민원서를 심판청구로 보는 것은 대법원이 가정했을 뿐이어서 조건으로 두었다.",
    "same_case_doctrine": [
     "notice_special_acted"
    ],
    "partial": {
-    "goal": "w.restDays = 0 → PastPeriod w",
-    "proof": "intro hr\nexact ⟨19920425, Or.inr (Or.inl ⟨hf.f4, hf.f5, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩"
+    "goal": "w.restDays (dayNum 19920415) = 0 → w.docAsksReview = some true → PastPeriod w",
+    "proof": "intro hr hd\nexact ⟨19920425, Or.inr (Or.inl ⟨hf.f4, hd, Or.inl hf.f6⟩), Or.inr ⟨19920115, hf.f1, Or.inr ⟨3, hf.f7, not_within_of_noRest w hr (by decide)⟩⟩⟩"
    }
   }
  ]

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 심판청구가 청구기간 안에 있었다(또는 기간이 지나지 않았다)
 [s18] 원문: "위 행정심판청구 자체는 행정심판법 제18조 제3항 소정의 기간 내에 제기되어 적법한 것이라 할 것이다"
+
+**미증명** (vocab_gap): 다툰 점은 공고일에 처분을 안 것으로 의제해 60일을 세는가이다. 법원은 "청구일부터 60일 전에 알았다고 인정할 자료가 없다"(s18)는 이유로 있은 날부터의 180일만 보았는데, 안 날을 알 수 없다는 사정을 담을 known 값이 없다. 180일 안이라는 부분만 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,10 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.actedMonths = none
 
-theorem holding (w : World) (hf : Findings w) : TimelyActed w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ∃ f, FiledOn w f ∧ ActedOk w f := by
   exact ⟨19911106, Or.inl hf.f2, Or.inl ⟨19910629, hf.f1, Or.inl ⟨hf.f3, within_of w (by decide)⟩⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -105,6 +105,24 @@
      "src": "s9",
      "prop": "w.docToAgency = some false",
      "quote": "진정서를 국민고충처리위원회에 제출하였다"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "prop": "w.notice = some .missing",
+     "quote": "행정심판의 제기기간과 재결청 및 경유절차를 전혀 알리지 아니한 사실이 인정되므로"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "prop": "w.agencyTold = some false",
+     "quote": "행정심판의 제기기간과 재결청 및 경유절차를 전혀 알리지 아니한 사실이 인정되므로"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "prop": "w.thirdParty = some false",
+     "quote": "이 사건 각 처분을 원고에게 통보함에 있어"
     }
    ],
    "status": "unproved",
@@ -112,7 +130,7 @@
    "unproved_reason": "진정서가 처분청이나 재결청에 송부되었는지를 심리하라고 파기환송했다. 송부되었다는 등의 특별한 사정이 없으면 심판청구로 볼 수 없다고만 했다(s9).",
    "partial": {
     "goal": "(DocCounts w ↔ w.docForwarded = some true) ∧ (w.docForwarded = some true → FiledOn w 19940415)",
-    "proof": "have h : DocCounts w ↔ w.docForwarded = some true := by simp [DocCounts, hf.f2, hf.f3]\nexact ⟨h, fun x => Or.inr (Or.inl ⟨hf.f1, h.mpr x⟩)⟩"
+    "proof": "have h : DocCounts w ↔ w.docForwarded = some true := by simp [DocCounts, hf.f2, hf.f3]\nexact ⟨h, fun x => Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inr ⟨x, hf.f5⟩⟩)⟩"
    },
    "doctrines_used": [
     "form_free",
@@ -120,7 +138,7 @@
    ],
    "note": "부분 증명은 송부 여부에 심판청구인지가 달려 있고, 송부되었으면 국민고충처리위원회에 낸 날이 청구일이라는 조건부 명제다. 처분일이 적혀 있지 않다.",
    "assessments": [],
-   "model": "docOn := some 19940415\ndocAsksReview := some true\ndocToAgency := some false",
+   "model": "docOn := some 19940415\ndocAsksReview := some true\ndocToAgency := some false\nnotice := some .missing\nagencyTold := some false\nthirdParty := some false",
    "same_case_doctrine": [
     "doc_forwarded"
    ]

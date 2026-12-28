@@ -164,7 +164,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "other",
-   "unproved_reason": "순환: 180일이 지난 것은 날짜에서 나오지만, 공고를 알지 못하였다는 것이 정당한 사유인지가 법원이 판단한 점이어서 `¬ w.justCause`를 전제로 받으면 결론을 받는 것이 된다. 또 `Late`와 `PastPeriod`는 심판청구서라는 이름으로 낸 날(filed)만 보는데, 이 사건의 서면은 재조정신청이다.",
+   "unproved_reason": "순환: 180일이 지난 것은 날짜에서 나오지만, 공고를 알지 못하였다는 것이 정당한 사유인지가 법원이 판단한 점이어서 `¬ w.justCause`를 전제로 받으면 결론을 받는 것이 된다. 있은 날부터 180일이 지났다는 것은 부분 증명에 둔다.",
    "partial": {
     "goal": "∃ f, FiledOn w f ∧ PastActed w f",
     "proof": "exact ⟨19950110, Or.inr (Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4⟩), 19940630, hf.f1, Or.inl ⟨hf.f5, not_within_of w (by decide)⟩⟩"

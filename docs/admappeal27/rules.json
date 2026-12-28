@@ -10,15 +10,11 @@
   "timely": [
    "Timely w",
    "TimelyKnown w",
-   "TimelyActed w",
-   "JustCause w",
-   "¬ ReceiptKnown w"
+   "TimelyActed w"
   ],
   "untimely": [
    "Late w",
-   "PastPeriod w",
-   "∃ k, Started w k",
-   "¬ NoPeriod w"
+   "PastPeriod w"
   ],
   "appeal": [
    "∃ f, FiledOn w f"
@@ -45,11 +41,7 @@
  "weak_goals": [
   "TimelyKnown w",
   "TimelyActed w",
-  "JustCause w",
-  "¬ ReceiptKnown w",
-  "PastPeriod w",
-  "∃ k, Started w k",
-  "¬ NoPeriod w"
+  "PastPeriod w"
  ],
  "conclusion_ko": {
   "timely": "심판청구가 청구기간 안에 있었다(또는 기간이 지나지 않았다)",
@@ -59,7 +51,7 @@
   "rebarred": "다시 행정심판을 청구할 수 없다",
   "not_rebarred": "재청구 금지에 걸리지 않는다",
   "served": "송달(도달)되어 효력이 있다",
-  "not_served": "송달되지 않아 효력이 없다",
+  "not_served": "송달되지 않았거나 문제된 날까지 송달의 효력이 생기지 않았다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
@@ -109,7 +101,12 @@
   "EffectiveBy",
   "AbroadExtended",
   "NotRunning",
-  "addMonths"
+  "addMonths",
+  "MayToldLonger",
+  "MayAbroad",
+  "OldAlive",
+  "ArrivedOn",
+  "Calendar"
  ],
  "doctrines": {
   "known_means_actual": {

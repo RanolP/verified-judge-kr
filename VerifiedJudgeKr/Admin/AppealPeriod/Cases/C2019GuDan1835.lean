@@ -28,12 +28,19 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2019. 7. 8. 이 사건 처분의 취소를 구하는 심사청구를 하였으나" -/
   f1 : w.filed = some 20190708
   /-- [s22] 원문: "이 사건 처분은 2018. 6. 5.경에 있었다고" -/
-  f2 : w.acted = some 20180605
+  f2 : ∃ a, w.acted = some a ∧ 20180501 ≤ a ∧ a ≤ 20180731
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.actedMonths = none
 
 theorem holding (w : World) (hf : Findings w) : PastPeriod w := by
-  exact ⟨20190708, Or.inl hf.f1, Or.inr ⟨20180605, hf.f2, Or.inl ⟨hf.f3, not_within_of w (by decide)⟩⟩⟩
+  obtain ⟨a, ha, h1, h2⟩ := hf.f2
+  refine ⟨20190708, Or.inl hf.f1, Or.inr ⟨a, ha, Or.inl ⟨hf.f3, not_within_of w ?_⟩⟩⟩
+  have key : ∀ x : Nat, 20180501 ≤ x → x ≤ 20180731 → dayNum x + 180 + 10 < dayNum 20190708 := by
+    intro x h1 h2
+    have a1 : x / 10000 = 2018 := by omega
+    have a2 : x / 100 = 201805 ∨ x / 100 = 201806 ∨ x / 100 = 201807 := by omega
+    rcases a2 with a2 | a2 | a2 <;> simp only [dayNum, a1, a2] <;> omega
+  exact key a h1 h2
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +51,7 @@ def model : World :=
     acted := some 20180605 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

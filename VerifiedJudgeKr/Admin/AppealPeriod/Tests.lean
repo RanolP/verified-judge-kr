@@ -18,7 +18,7 @@ example : Within World.base 60 19920101 19920301 ∧ ¬ Within World.base 60 199
   simp [Within, World.base, dayNum]
 
 /-- 말일이 쉬는 날이면 그 다음 날까지 늘어나고 그 다음 날은 아니다. -/
-example : let w := { World.base with restDays := 1 }
+example : let w := { World.base with restDays := fun _ => 1 }
     Within w 90 20200101 20200401 ∧ ¬ Within w 90 20200101 20200402 := by
   unfold Within; decide
 
@@ -43,11 +43,14 @@ example : Timely onTime :=
 def oneLate : World := { onTime with
   kind := some .revoke, filed := some 20200401, notice := some .proper }
 
-example : Late oneLate :=
-  ⟨20200401, Or.inl rfl, by simp [NoPeriod, oneLate], by simp [NotRunning, oneLate, onTime, World.base], Or.inl ⟨⟨20200101, 90, Or.inl rfl,
-    baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩,
-    by simp [Unnotified, oneLate], by simp [ToldLonger, oneLate], by simp [ForceExtended, oneLate, onTime, World.base],
-    by simp [AbroadExtended, oneLate]⟩⟩
+example : Late oneLate := by
+  refine ⟨⟨20200401, Or.inl rfl⟩, by simp [NoPeriod, oneLate], by simp [NotRunning, oneLate, onTime, World.base], ?_⟩
+  intro f hf
+  have : f = 20200401 := by simpa [FiledOn, oneLate, onTime, World.base, eq_comm] using hf
+  subst this
+  refine Or.inl ⟨⟨20200101, 90, Or.inl rfl,
+    baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩, ?_, ?_, ?_, ?_⟩ <;>
+    simp [Unnotified, MayToldLonger, ForceExtended, MayAbroad, oneLate, onTime, World.base]
 
 /-- 반례: 같은 날짜라도 불고지이면 기간 안이다. 그래서 `PastPeriod`만으로 부적법하다고 할 수 없다. -/
 def unnotified : World := { oneLate with notice := some .missing }
@@ -56,11 +59,11 @@ example : PastPeriod unnotified ∧ Timely unnotified ∧ ¬ Late unnotified := 
   refine ⟨⟨20200401, Or.inl rfl, Or.inl ⟨20200101, 90, Or.inl rfl,
       baseDays_90 _ rfl (by decide) (by decide), not_within_of_noRest _ rfl (by decide)⟩⟩,
     timely_of_unnotified _ (f := 20200401) (Or.inl rfl) ⟨rfl, rfl⟩ (Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩), ?_⟩
-  rintro ⟨f, hf | ⟨hf, _⟩ | ⟨hf, _⟩, _, _, ⟨_, hu, _⟩ | ⟨⟨a, ha, ⟨_, hn⟩ | ⟨m, hm, _⟩⟩, _⟩⟩
+  intro h
+  rcases h.2.2.2 20200401 (Or.inl rfl) with ⟨_, hu, _⟩ | ⟨⟨a, ha, ⟨_, hn⟩ | ⟨m, hm, _⟩⟩, _⟩
   · exact hu ⟨rfl, rfl⟩
-  · cases hf; cases ha; exact hn (within_of _ (by decide))
+  · cases ha; exact hn (within_of _ (by decide))
   · cases hm
-  all_goals cases hf
 
 /-- 불고지라도 180일이 지나면 기간 안이 아니다. -/
 example : ¬ ActedOk { unnotified with filed := some 20200630 } 20200630 := by
@@ -96,7 +99,17 @@ def posted (a : Date) : World := { World.base with
   delivery := some .publicNotice, noticeOn := some 20200101, undeliverable := True, internet := some true, asOf := some a }
 
 example : EffectiveBy (posted 20200116) ∧ ¬ EffectiveBy (posted 20200115) := by
-  simp [EffectiveBy, Served, PublicAllowed, posted, World.base, dayNum]
+  simp [EffectiveBy, Served, PublicAllowed, ArrivedOn, posted, World.base, dayNum]
+
+/-- 긴급한 사유로 효력 발생일을 달리 정해 공고했으면 14일을 기다리지 않는다. -/
+example : EffectiveBy { posted 20200110 with noticeEffect := some 20200106 } := by
+  simp [EffectiveBy, Served, PublicAllowed, posted, World.base]
+
+/-- 정보통신망 송달은 읽은 날이 아니라 입력된 날에 도달한다. -/
+example : EffectiveBy { World.base with
+    delivery := some .electronic, eConsent := some true, eEntered := some 20200501, receivedOn := some 20200510,
+    asOf := some 20200505 } := by
+  simp [EffectiveBy, Served, ArrivedOn, World.base]
 
 /-- 다른 주소를 알고 있었으면 공고 송달은 효력이 없다. -/
 example : ¬ Served { posted 20200201 with otherAddress := some true } := by
@@ -104,7 +117,7 @@ example : ¬ Served { posted 20200201 with otherAddress := some true } := by
 
 /-- 2003. 7. 1.부터는 인터넷 공고가 없으면 공고 송달이 아니다. -/
 example : ¬ Served { posted 20200201 with internet := none } := by
-  simp [Served, PublicAllowed, posted]
+  simp [Served, PublicAllowed, posted, World.base]
 
 /-- 개월 기간의 말일: 같은 날짜, 없으면 그 달의 말일. -/
 example : addMonths 19930115 3 = 19930415 ∧ addMonths 19931130 3 = 19940228 ∧ addMonths 19951130 3 = 19960229 ∧
@@ -117,16 +130,37 @@ example : ¬ ActedOk { unnotified with actedMonths := some 3 } 20200402 ∧ Acte
     unfold Within; decide
   · exact Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩
 
-/-- 부칙(제5000호 제2조): 1996. 2. 1.에 알았으면 60일의 말일이 4. 1.이라 90일로 늘고,
-1. 31.에 알았으면 3. 31.에 이미 지나 60일 그대로다. -/
-example : BaseDays World.base 19960201 19960425 90 ∧ ¬ BaseDays World.base 19960131 19960425 90 ∧
-    BaseDays World.base 19960131 19960425 60 := by
-  simp [BaseDays, Within, World.base, dayNum]
+/-- 부칙(제5000호 제2조): 1996. 1. 31.에 알았으면 60일의 말일 3. 31.이 일요일이어서 4. 1.까지 남아 90일로 늘고,
+1. 30.에 알았으면 3. 30.에 이미 지나 60일 그대로다. 국외 청구는 종전 기간이 90일이어서 1. 1.에 알았어도 90일이다. -/
+example : BaseDays World.base 19960131 19960425 90 ∧ ¬ BaseDays World.base 19960130 19960425 90 ∧
+    BaseDays World.base 19960130 19960425 60 ∧
+    BaseDays { World.base with abroad := some true } 19960101 19960401 90 := by
+  simp [BaseDays, OldAlive, World.base, dayNum]
 
 /-- 1996. 4. 1. 전에는 재결을 거친 같은 처분에 대한 청구가 재청구 금지에 걸리지 않았다. -/
 example : ¬ Rebarred { World.base with priorRuling := some true, target := some .sameDisposition, filed := some 19960331 } ∧
     Rebarred { World.base with priorRuling := some true, target := some .sameDisposition, filed := some 19960401 } := by
-  simp [Rebarred]
+  simp [Rebarred, FiledOn, World.base]
+
+/-- 반례: 낼 기관을 잘못 알려 다른 기관에 먼저 낸 날이 기간 안이면, 처분청에 늦게 도착했어도 부적법하지 않다. -/
+def misfiled : World := { oneLate with
+  filed := some 20200420, misfiledOn := some 20200320, agencyTold := some false }
+
+example : Timely misfiled ∧ ¬ Late misfiled := by
+  have h : Timely misfiled :=
+    ⟨20200320, Or.inr (Or.inr (Or.inl ⟨rfl, rfl⟩)), Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl rfl, Or.inr
+      ⟨20200101, 90, rfl, baseDays_90 _ rfl (by decide) (by decide), within_of _ (by decide)⟩⟩))),
+      Or.inl ⟨20200101, rfl, Or.inl ⟨rfl, within_of _ (by decide)⟩⟩⟩⟩
+  exact ⟨h, fun l => not_timely_and_late misfiled (fun a b hab => Nat.add_le_add hab (Nat.le_refl _)) ⟨h, l⟩⟩
+
+/-- 낼 기관을 바르게 알렸으면 다른 기관에 낸 날은 청구일이 아니다. -/
+example : ¬ FiledOn { World.base with
+    docOn := some 20200320, docAsksReview := some true, docForwarded := some true, agencyTold := some true } 20200320 := by
+  simp [FiledOn, World.base]
+
+/-- "늦어도 그날 알았다"만 알고 120일이라고 잘못 알렸으면 110일째 청구를 부적법하다고 하지 않는다. -/
+example : MayToldLonger { told with known := some (.atLatest 20200101) } 20200420 := by
+  refine Or.inl ⟨120, 20200101, rfl, Or.inr (Or.inl rfl), within_of _ (by decide)⟩
 
 /-- 새 처분에 대한 심판청구는 재청구가 아니다. -/
 example : ¬ Rebarred { World.base with priorRuling := some true, target := some .other } ∧

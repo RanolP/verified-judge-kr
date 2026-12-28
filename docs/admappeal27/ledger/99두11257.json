@@ -146,22 +146,26 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "피고는 1997. 11. 19. 원고 소유의 이 사건 대지에 대한 도시계획시설결정을 관보에 고시하였고",
-     "prop": "w.known = some (.general 19971125)"
+     "prop": "∃ k, w.known = some (.general k) ∧ 19971119 ≤ k",
+     "quote": "피고는 1997. 11. 19. 원고 소유의 이 사건 대지에 대한 도시계획시설결정을 관보에 고시하였고"
     }
    ],
    "assessments": [],
-   "goal": "∃ k, Started w k",
    "doctrines_used": [
     "general_notice"
    ],
-   "status": "proved",
-   "proof": "refine ⟨19971125, Or.inl ?_⟩\nsimp [hf.f1]",
+   "status": "unproved",
    "model": "known := some (.general 19971125)",
    "note": "고시일 1997. 11. 19.에 5일을 더하고(첫날 불산입, 11. 24. 만료) 그 경과한 때를 11. 25.로 계산했다. 효력이 생기는 때는 \"고시된 날로부터 5일이 경과한 때\"(s18)이다. 원고가 심판을 청구하지 않아 청구일이 없으므로, 현실적으로 알았는지와 관계없이 기간이 시작했다는 약한 목표만 증명한다. 1998. 7. 25.은 소를 제기한 날이다.",
    "same_case_doctrine": [
     "general_notice"
-   ]
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "원고는 심판을 청구하지 않았다. 청구가 없는 채 90일이 지난 것을 담을 목표가 없고, 증명되는 것은 고시가 효력을 낸 날부터 기간이 시작했다는 것뿐이다.",
+   "partial": {
+    "goal": "∃ k, Started w k",
+    "proof": "obtain ⟨k, hk, _⟩ := hf.f1\nexact ⟨k, Or.inl (by simp [hk])⟩"
+   }
   }
  ]
 }

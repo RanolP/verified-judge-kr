@@ -25,7 +25,7 @@ namespace I1
 **미증명** (vocab_gap): 처분 때 기간을 알리지 않았다가 뒤(1995. 7. 26.)에 질의를 받고 "안 날로부터 60일 이내"라고 회시한 사실을 옮길 어휘가 없다. 다툰 점이 바로 그 회시로 불고지가 치유되는가이므로 w.notice = some .missing으로 두면 다툰 결론을 전제로 받게 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "1995. 10. 28. 행정심판을 제기하고" -/
   f1 : w.filed = some 19951028
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.thirdParty = some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.actedMonths = none
+  /-- [s17] 원문: "원고는 이 사건 처분의 고지서를 1995. 7. 1. 수령하고" -/
+  f5 : w.known = some (.received 19950701 .self)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.notice = some .missing → Timely w := by
@@ -48,10 +50,11 @@ def model : World :=
   { World.base with
     filed := some 19951028
     acted := some 19950701
-    thirdParty := some false }
+    thirdParty := some false
+    known := some (.received 19950701 .self) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -170,7 +170,7 @@
      "name": "f2",
      "src": "s22",
      "quote": "이 사건 처분은 2018. 6. 5.경에 있었다고",
-     "prop": "w.acted = some 20180605"
+     "prop": "∃ a, w.acted = some a ∧ 20180501 ≤ a ∧ a ≤ 20180731"
     },
     {
      "name": "f3",
@@ -180,10 +180,11 @@
    ],
    "goal": "PastPeriod w",
    "status": "proved",
-   "proof": "exact ⟨20190708, Or.inl hf.f1, Or.inr ⟨20180605, hf.f2, Or.inl ⟨hf.f3, not_within_of w (by decide)⟩⟩⟩",
+   "proof": "obtain ⟨a, ha, h1, h2⟩ := hf.f2\nrefine ⟨20190708, Or.inl hf.f1, Or.inr ⟨a, ha, Or.inl ⟨hf.f3, not_within_of w ?_⟩⟩⟩\nhave key : ∀ x : Nat, 20180501 ≤ x → x ≤ 20180731 → dayNum x + 180 + 10 < dayNum 20190708 := by\n  intro x h1 h2\n  have a1 : x / 10000 = 2018 := by omega\n  have a2 : x / 100 = 201805 ∨ x / 100 = 201806 ∨ x / 100 = 201807 := by omega\n  rcases a2 with a2 | a2 | a2 <;> simp only [dayNum, a1, a2] <;> omega\nexact key a h1 h2",
    "model": "filed := some 20190708\nacted := some 20180605",
-   "note": "법원의 최종 결론은 취소소송의 제소기간 경과이고, 그 이유로 심사청구가 행정심판 청구기간을 지났다고 판단했다. 법원은 안 날(늦어도 2018. 6. 14.경)부터 90일이 지났다는 이유도 들었으나, 안 날은 법원의 추론이므로 전제로 받지 않고 있은 날의 180일로 증명했다. 있은 날은 \"경\"이지만 청구일까지 1년이 넘는다. 정당한 사유·고지에 관한 인정이 없어 약한 목표로 한다.",
-   "same_case_doctrine": []
+   "note": "법원의 최종 결론은 취소소송의 제소기간 경과이고, 그 이유로 심사청구가 행정심판 청구기간을 지났다고 판단했다. 법원은 안 날(늦어도 2018. 6. 14.경)부터 90일이 지났다는 이유도 들었으나, 안 날은 법원의 추론이므로 전제로 받지 않고 있은 날의 180일로 증명했다. 있은 날은 \"경\"이지만 청구일까지 1년이 넘는다. 정당한 사유·고지에 관한 인정이 없어 약한 목표로 한다. \"2018. 6. 5.경\"을 앞뒤 한 달의 범위로 옮겼다.",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, rfl⟩"
   }
  ]
 }

@@ -25,18 +25,21 @@ namespace I1
 **미증명** (no_facts): 택지개발촉진법이 있은 날부터 3월로 정했으면 불고지여도 3월 안에 청구해야 한다는 법리는 규칙(actedMonths)에 있으나, 처분일과 청구일이 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고가 원고들과의 이 사건 이주자택지 매매계약을 해제한 이 사건 처분" -/
   f1 : w.thirdParty = some false
+  /-- [s9] 원문: "그 처분이 있은 날로부터 3월이 경과한 뒤에" -/
+  f2 : w.actedMonths = some 3
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    thirdParty := some false }
+    thirdParty := some false
+    actedMonths := some 3 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
