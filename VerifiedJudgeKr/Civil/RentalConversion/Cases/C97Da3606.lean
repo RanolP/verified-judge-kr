@@ -25,23 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: breach_valid_1994
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "임대주택법(1993. 12. 27. 법률 제4629호로 구 임대주택건설촉진법이 전문 개정된 것) 제15조" -/
   f1 : w.basis = some (.cited .act1994)
+  /-- [s9] 원문: "1995. 1. 26. 원고에게 이전되고, 같은 날 원고가 그 가등기에 기하여 소유권이전등기를 경료한 사실" -/
+  f2 : w.titleDate = some 19950126
 
 theorem holding (w : World) (hf : Findings w) : ¬ BreachVoid w := by
-  exact not_breachVoid_1994 w (by simp [Governs, basisLaw, hf.f1])
+  exact not_breachVoid_1994 w (by simp [Governs, basisLaw, hf.f1]) (Or.inr ⟨19950126, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some (.cited .act1994) }
+    basis := some (.cited .act1994)
+    titleDate := some 19950126 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

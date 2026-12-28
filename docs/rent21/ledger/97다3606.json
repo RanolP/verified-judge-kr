@@ -104,6 +104,13 @@
      "quote": "임대주택법(1993. 12. 27. 법률 제4629호로 구 임대주택건설촉진법이 전문 개정된 것) 제15조",
      "prop": "w.basis = some (.cited .act1994)",
      "note": "적용 법은 다투어지지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "1995. 1. 26. 원고에게 이전되고, 같은 날 원고가 그 가등기에 기하여 소유권이전등기를 경료한 사실",
+     "prop": "w.titleDate = some 19950126",
+     "note": "매매계약일은 판결문에 없어 saleDate를 적지 않고 매수인인 원고 앞 소유권이전등기일만 옮겼다."
     }
    ],
    "assessments": [],
@@ -112,9 +119,9 @@
    ],
    "status": "proved",
    "goal": "¬ BreachVoid w",
-   "proof": "exact not_breachVoid_1994 w (by simp [Governs, basisLaw, hf.f1])",
-   "model": "basis := some (.cited .act1994)",
-   "note": "이 판결이 세운 법리(breach_valid_1994)를 적용한 것이라 독립한 확인이 아니다.",
+   "proof": "exact not_breachVoid_1994 w (by simp [Governs, basisLaw, hf.f1]) (Or.inr ⟨19950126, hf.f2, by decide⟩)",
+   "model": "basis := some (.cited .act1994)\ntitleDate := some 19950126",
+   "note": "이 판결이 세운 법리(breach_valid_1994)를 적용한 것이라 독립한 확인이 아니다. 2016다252560(s80-s82)이 이 판결을 형사처벌 규정 신설 전의 사안으로 좁혔으므로, 소유권이전등기일(1995. 1. 26.)이 2002. 12. 26. 개정의 공포 전이라는 사실에 기대 증명했다.",
    "same_case_doctrine": [
     "breach_valid_1994"
    ]

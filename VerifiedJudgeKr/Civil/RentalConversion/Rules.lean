@@ -138,6 +138,8 @@ structure World where
   saleDate : Option Date
   /-- 판결문이 임대의무기간이 지나기 전의 매각이라고 직접 인정했는지. -/
   soldWithinDuty : Option Bool
+  /-- 그 매각으로 매수인 앞으로 소유권이전등기를 마친 날. -/
+  titleDate : Option Date
   /-- 신고하고 다른 임대사업자(공공주택사업자)에게 매각했다. -/
   soldToOperator : Option Bool
   /-- 임대를 계속할 수 없는 사정 등으로 행정청의 허가를 받아 분양전환했다. -/
@@ -202,7 +204,8 @@ structure World where
   unseenOldClause : Prop
   /-- 2008. 6. 22. 전 법에 부도 등의 경우 주택 소유와 관계없이 우선 분양전환한다는 규정이 있어 그에 해당한다(원문 미확인). -/
   unseenOldDefault : Prop
-  /-- [평가] 2005년 법·공공주택 특별법에서 우선 분양전환권을 어긴 제3자 매각이 무효다(판례 미확인). -/
+  /-- [평가] 1994년 법(2002. 12. 26. 개정 뒤일 수 있는 매각)·2005년 법·공공주택 특별법에서 우선 분양전환권을 어긴 제3자 매각이
+  무효다(판례 미확인). -/
   breachVoidOther : Prop
 
 /-! ## 날짜 -/
@@ -378,14 +381,21 @@ def Lapsed (w : World) : Prop :=
   ∃ L n s, Governs w L ∧ w.noticeDate = some n ∧ w.saleDate = some s ∧ w.tenantDeclined = some true ∧
     addMonths n (declineMonths w L) < s ∧ NoticeOk w L n
 
+/-- 우선 매각 규정(제15조) 위반을 형사처벌하는 규정(제22조 제5호)이 신설된 2002. 12. 26. 개정의 시행 전에 한 매각임이 드러난다.
+그 개정의 시행일은 원문으로 확인하지 못했다. 시행일은 공포일보다 앞설 수 없으므로 공포일 2002. 12. 26. 전만 "시행 전"으로 본다.
+공포일부터 시행일까지의 매각은 시행 전인데도 여기에 들지 않는다(그만큼 좁다). 매수인 앞 등기를 마친 날이 그 전이면 매각도 그 전이다. -/
+def SoldBeforePenalty (w : World) : Prop :=
+  (∃ s, w.saleDate = some s ∧ s < 20021226) ∨ ∃ t, w.titleDate = some t ∧ t < 20021226
+
 /-- [법리] 우선 분양전환권이 있는 임차인이 있는데도 제3자에게 분양전환한 계약은 무효다(2016다252560, 옛 임대주택법 제21조).
 다른 임대사업자에게 판 것은 분양전환이 아니어서 여기에 들지 않는다(2017다48218).
-1994년 법에서는 그 사정만으로 무효가 되지 않는다(97다3606). 2005년 법과 공공주택 특별법에서의 효력은 판례를 확인하지 못해
-`breachVoidOther`에 맡긴다. -/
+1994년 법에서는 형사처벌 규정이 신설되기 전이면 그 사정만으로 무효가 되지 않는다(97다3606. 2016다252560은 그 판결을 형사처벌 규정이
+신설되기 전의 사안에 관한 것으로 좁혔다). 1994년 법의 그 뒤 매각(시기를 모르는 매각 포함)과 2005년 법, 공공주택 특별법에서의 효력은
+판례를 확인하지 못해 `breachVoidOther`에 맡긴다. -/
 def BreachVoid (w : World) : Prop :=
   Eligible w ∧ w.soldToThird = some true ∧ w.soldToOperator = some false ∧ ¬ Lapsed w ∧
   (Governs w .act2008 ∨
-    ((Governs w .act2005 ∨ Governs w .pub2015 ∨ Governs w .pub2021) ∧ w.breachVoidOther))
+    (((Governs w .act1994 ∧ ¬ SoldBeforePenalty w) ∨ Governs w .act2005 ∨ Governs w .pub2015 ∨ Governs w .pub2021) ∧ w.breachVoidOther))
 
 /-- 임차인의 매도청구권(옛 임대주택법 제21조 제8항): 임차인이 승인을 받은 뒤 임대사업자가 정한 기간 이상 응하지 않았다. -/
 def SellClaim (w : World) : Prop :=
@@ -484,9 +494,12 @@ theorem not_lapsed_of_early (w : World) {a s : Date} (hg : Governs w .act2008) (
   rw [e] at hlt
   exact Nat.not_lt.mpr (h n hbn) hlt
 
-/-- 1994년 법에서는 우선 매각 규정을 어겼다는 사정만으로 제3자 매각이 무효가 되지 않는다(97다3606). -/
-theorem not_breachVoid_1994 (w : World) (hg : Governs w .act1994) : ¬ BreachVoid w := by
-  rintro ⟨-, -, -, -, h | ⟨h | h | h, -⟩⟩ <;> exact absurd (governs_unique w hg h) (by decide)
+/-- 1994년 법에서 형사처벌 규정이 신설되기 전에 한 제3자 매각은 우선 매각 규정을 어겼다는 사정만으로 무효가 되지 않는다(97다3606). -/
+theorem not_breachVoid_1994 (w : World) (hg : Governs w .act1994) (hs : SoldBeforePenalty w) : ¬ BreachVoid w := by
+  rintro ⟨-, -, -, -, h | ⟨⟨-, h⟩ | h | h | h, -⟩⟩
+  · exact absurd (governs_unique w hg h) (by decide)
+  · exact h hs
+  all_goals exact absurd (governs_unique w hg h) (by decide)
 
 /-- 우선 분양전환권 없이 산 사람은, 우선권자의 불응 뒤 제3자 매각이 아니면 산정기준의 상한을 주장하지 못한다. -/
 theorem not_regulated_of_nonpriority (w : World) (h : w.priorityBuyer = some false) (hl : ¬ ThirdPriceRule w) :
@@ -532,6 +545,7 @@ def World.base : World where
   assigneeOwned := none
   saleDate := none
   soldWithinDuty := none
+  titleDate := none
   soldToOperator := none
   permittedEarly := none
   agreedEarly := none
@@ -600,6 +614,23 @@ example : ¬ ExcessVoid World.base := by simp [ExcessVoid, CapApplies, World.bas
 /-- 다른 임대사업자에게 판 것은 우선권 침해로 무효가 되지 않는다. -/
 example (w : World) (h : w.soldToOperator = some true) : ¬ BreachVoid w := by
   rintro ⟨-, -, k, -⟩; simp [h] at k
+
+/-- 1994년 법의 제3자 매각. 형사처벌 규정이 신설된 뒤인 2004년의 매각은 무효일 여지가 남는다. 예전 규칙은 1994년 법이면 언제나
+무효가 아니라고 했다(반례). 2002. 12. 25.까지의 매각은 무효가 아니다. -/
+def breach1994 (s : Date) : World :=
+  { World.base with
+    basis := some (.cited .act1994), publicBuilt := some true, route := some .recruited, householder := some true,
+    resided := some true, ownedAtStart := some false, ownedBetween := some false, ownedAtConv := some false,
+    saleDate := some s, soldToThird := some true, soldToOperator := some false, breachVoidOther := True }
+example : BreachVoid (breach1994 20040601) := by
+  refine ⟨⟨rfl, Or.inr ⟨?_, Or.inl ⟨.act1994, rfl, ?_, fun _ => rfl, Or.inl ⟨rfl, rfl, rfl, rfl⟩⟩⟩⟩, rfl, rfl, ?_,
+    Or.inr ⟨Or.inl ⟨rfl, ?_⟩, trivial⟩⟩
+  · simp [Governs, basisLaw, breach1994]
+  · simp [TenancyOk, breach1994]
+  · simp [Lapsed, breach1994, World.base]
+  · simp [SoldBeforePenalty, breach1994, World.base]
+example : ¬ BreachVoid (breach1994 20021225) :=
+  not_breachVoid_1994 _ rfl (Or.inl ⟨20021225, rfl, by decide⟩)
 
 /-- 6개월이 되는 날에 판 것은 아직 소멸 뒤가 아니고, 그다음 날부터 소멸 뒤다. -/
 def lapse (s : Date) : World :=

@@ -128,6 +128,7 @@
   "ApprovedBefore",
   "NoticeOk",
   "Lapsed",
+  "SoldBeforePenalty",
   "BreachVoid",
   "SellClaim",
   "PriceRuleInForce",
@@ -210,7 +211,7 @@
    ]
   },
   "breach_valid_1994": {
-   "text": "1994년 법에서는 우선 매각 규정을 어겼다는 사정만으로 제3자 매각이 무효가 되지 않는다",
+   "text": "1994년 법에서 형사처벌 규정이 신설되기 전(2002. 12. 26. 개정의 시행 전)에 한 매각이면 우선 매각 규정을 어겼다는 사정만으로 제3자 매각이 무효가 되지 않는다",
    "sources": [
     "97다3606"
    ]
