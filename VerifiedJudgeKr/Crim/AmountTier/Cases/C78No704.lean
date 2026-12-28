@@ -39,9 +39,9 @@ structure Findings (w : World) : Prop where
   f5 : w.multi = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ sumActs w.acts = 4800000 ∧ (w.singleIntent → w.sameMethod → OneCrime w) := by
-  refine ⟨by simp [Covered, hf.f1, hf.f2], by rw [hf.f3]; simp [sumActs, Gain.value], fun hs hm => ?_⟩
-  exact Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : Covered w ∧ sumActs w.acts = 4800000 ∧ (w.giversDiffer ≠ some true → w.singleIntent → w.sameMethod → OneCrime w) := by
+  refine ⟨by simp [Covered, hf.f1, hf.f2], by rw [hf.f3]; simp [sumActs, Gain.value], fun hG hs hm => ?_⟩
+  exact Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, hG⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -72,7 +72,7 @@ namespace I2
 **미증명** (no_facts): 피고인 B의 20회 수수가 단일한 범의에서 나왔다는 구절이 없다(s17의 '단일한 범의'는 피고인 A에 대한 판단이다). 또 제1심 선고일이 적혀 있지 않아 끝난 날의 하한만으로는 시행본이 정해지지 않는다. 판결 자신의 선고일은 대장의 문장에 없어 출처로 쓸 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s45] 원문: "특정범죄가중처벌등에관한법률 제2조 제1항 제2호" -/
   f1 : w.law = .bribe
@@ -90,6 +90,8 @@ structure Findings (w : World) : Prop where
   f7 : w.endedNotBefore = some 19741201
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.endedOn = none
+  /-- [s29] 원문: "공소외 F로부터" -/
+  f9 : w.giversDiffer = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -97,14 +99,15 @@ structure Assessments (w : World) : Prop where
   a1 : w.sameMethod
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.singleIntent → ∀ j, w.lowerOn = some j → 19741201 ≤ j → j < 19801218 → Meets w 2 := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.foreignGiver ≠ some true → w.singleIntent → ∀ j, w.lowerOn = some j → 19741201 ≤ j → j < 19801218 → Meets w 2 := by
+  intro hF
   intro hs j hj h1 h2
   have k0 : ¬ (19801218 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)
   have k1 : ¬ (19901231 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)
   have k2 : ¬ (20060330 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)
-  refine ⟨by simp [Covered, hf.f1, hf.f2], 2000000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 2000000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, ha.a1, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨19730501, Or.inr hf.f6, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, ha.a1, Or.inl ⟨hf.f1, by rw [hf.f9]; decide⟩⟩⟩, Or.inr (Or.inr ⟨19730501, Or.inr hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f8, hf.f7, hj]
     exact ⟨h1, by simp [lightest, versionAt, versions, List.filter, k0, k1, k2, Version.bracket, List.find?], by simp [versions, List.filter, k0, k1, k2]⟩
 
@@ -120,10 +123,11 @@ def model : World :=
     multi := some true
     startedNotBefore := some 19730501
     endedNotBefore := some 19741201
-    sameMethod := True }
+    sameMethod := True
+    giversDiffer := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -146,12 +150,6 @@ structure Findings (w : World) : Prop where
   f1 : w.law = .bribe
   /-- [s47] 원문: "형법 제129조 제1항" -/
   f2 : w.base = some .bribery
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Covered w := by
-  simp [Covered, hf.f1, hf.f2]
-
-#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

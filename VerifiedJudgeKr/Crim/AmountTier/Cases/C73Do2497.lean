@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 순환: 변호인 상고이유 제1점이 16회의 수뢰를 합해 가중처벌할 수 있는지(포괄일죄인지)를 다퉜고, 법원은 '포괄일죄로 볼 수 있는 것'이라는 결론만 적었다. 범의의 단일성과 범행방법의 동일성을 따로 말한 구절이 없어 전제로 받을 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "특정범죄가중처벌 등에 관한 법률 제2조 제1항 제2호" -/
   f1 : w.law = .bribe
@@ -43,6 +43,8 @@ structure Findings (w : World) : Prop where
   f7 : w.endedOn = some 19700312
   /-- [s4] 원문: "서울고등법원 1973.8.31. 선고" -/
   f8 : w.lowerOn = some 19730831
+  /-- [s11] 원문: "원심 공동피고인 김성길으로부터" -/
+  f9 : w.giversDiffer = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -50,11 +52,12 @@ structure Assessments (w : World) : Prop where
   a1 : w.baseCrime
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.singleIntent → w.sameMethod → Aggravated w 2 := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.foreignGiver ≠ some true → w.singleIntent → w.sameMethod → Aggravated w 2 := by
+  intro hF
   intro hs hm
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], 2778000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
+  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 2778000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨19700126, Or.inl hf.f6, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
+    exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f9]; decide⟩⟩⟩, Or.inr (Or.inr ⟨19700126, Or.inl hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩
   · simp only [Applies, hf.f1, hf.f7, hf.f8]
     exact ⟨by decide, by decide⟩
 
@@ -71,10 +74,11 @@ def model : World :=
     startedOn := some 19700126
     endedOn := some 19700312
     lowerOn := some 19730831
-    baseCrime := True }
+    baseCrime := True
+    giversDiffer := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

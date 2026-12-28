@@ -430,10 +430,6 @@
    "unproved_reason": "범죄사실을 원심판결에서 그대로 인용해 포탈세액, 세목·과세기간, 기수일, 행위 연도를 말하는 구절이 하나도 없다. ",
    "note": "피고인 1. 다툰 점: 부가가치세 과세대상인지(매매의 중개·위탁판매인지), 양형. 직권: 특가법 제8조의 죄수. 본죄의 유죄는 s23에서 따로 인정했다. 원심이 한 피고인의 행위를 1호와 2호(또는 조세범처벌법)로 나눈 것을 이 판결은 하나의 죄로 보았다. 나눈 까닭이 연도인지는 적혀 있지 않아, 연도마다 한 죄라는 규칙과 어긋나는지는 확인할 수 없다.",
    "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   },
   {
@@ -479,10 +475,6 @@
    "unproved_reason": "범죄사실을 원심판결에서 그대로 인용해 포탈세액, 세목·과세기간, 기수일, 행위 연도를 말하는 구절이 하나도 없다. ",
    "note": "피고인 2와 피고인 3(적용 법조를 함께 적었다). 다툰 점: 부가가치세 과세대상인지(매매의 중개·위탁판매인지), 양형. 직권: 특가법 제8조의 죄수. 본죄의 유죄는 s23에서 따로 인정했다. 원심이 한 피고인의 행위를 1호와 2호(또는 조세범처벌법)로 나눈 것을 이 판결은 하나의 죄로 보았다. 나눈 까닭이 연도인지는 적혀 있지 않아, 연도마다 한 죄라는 규칙과 어긋나는지는 확인할 수 없다.",
    "model": "law := .tax\nbase := some .taxEvasion\nbaseCrime := True",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   }
  ]

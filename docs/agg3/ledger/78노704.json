@@ -377,8 +377,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 여러 차례의 수뢰가 포괄일죄인지가 항소이유여서 s17의 '단일한 범의에서 계속적이고도 동일한 명목으로'를 전제로 받을 수 없다. 또 유죄로 인정된 수수의 날짜가 이 판결문에 없다(원심판결의 범죄사실을 인용했고, s60의 날짜는 무죄로 본 부분이다).",
    "partial": {
-    "goal": "Covered w ∧ sumActs w.acts = 4800000 ∧ (w.singleIntent → w.sameMethod → OneCrime w)",
-    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], by rw [hf.f3]; simp [sumActs, Gain.value], fun hs hm => ?_⟩\nexact Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩"
+    "goal": "Covered w ∧ sumActs w.acts = 4800000 ∧ (w.giversDiffer ≠ some true → w.singleIntent → w.sameMethod → OneCrime w)",
+    "proof": "refine ⟨by simp [Covered, hf.f1, hf.f2], by rw [hf.f3]; simp [sumActs, Gain.value], fun hG hs hm => ?_⟩\nexact Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, hG⟩⟩⟩"
    },
    "note": "피고인 A의 판시 제2죄. 다툰 점: 2년간 수차에 걸친 수뢰가 매 수수마다 한 죄인지 포괄일죄인지, 수수한 사실. 1973. 5. 11.의 40만 원과 1975. 3. 26.의 400만 원은 증명이 없다고 했으므로 적지 않았다.",
    "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 4800000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true",
@@ -441,6 +441,12 @@
      "name": "f8",
      "src": "whole",
      "prop": "w.endedOn = none"
+    },
+    {
+     "name": "f9",
+     "src": "s29",
+     "quote": "공소외 F로부터",
+     "prop": "w.giversDiffer = some false"
     }
    ],
    "assessments": [
@@ -458,11 +464,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "피고인 B의 20회 수수가 단일한 범의에서 나왔다는 구절이 없다(s17의 '단일한 범의'는 피고인 A에 대한 판단이다). 또 제1심 선고일이 적혀 있지 않아 끝난 날의 하한만으로는 시행본이 정해지지 않는다. 판결 자신의 선고일은 대장의 문장에 없어 출처로 쓸 수 없다.",
    "partial": {
-    "goal": "w.singleIntent → ∀ j, w.lowerOn = some j → 19741201 ≤ j → j < 19801218 → Meets w 2",
-    "proof": "intro hs j hj h1 h2\nhave k0 : ¬ (19801218 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nhave k1 : ¬ (19901231 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nhave k2 : ¬ (20060330 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nrefine ⟨by simp [Covered, hf.f1, hf.f2], 2000000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, ha.a1, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨19730501, Or.inr hf.f6, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f7, hj]\n  exact ⟨h1, by simp [lightest, versionAt, versions, List.filter, k0, k1, k2, Version.bracket, List.find?], by simp [versions, List.filter, k0, k1, k2]⟩"
+    "goal": "w.foreignGiver ≠ some true → w.singleIntent → ∀ j, w.lowerOn = some j → 19741201 ≤ j → j < 19801218 → Meets w 2",
+    "proof": "intro hF\nintro hs j hj h1 h2\nhave k0 : ¬ (19801218 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nhave k1 : ¬ (19901231 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nhave k2 : ¬ (20060330 : Nat) ≤ j := fun h => absurd (Nat.lt_of_le_of_lt h h2) (by decide)\nrefine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 2000000, ⟨2, 500000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, ha.a1, Or.inl ⟨hf.f1, by rw [hf.f9]; decide⟩⟩⟩, Or.inr (Or.inr ⟨19730501, Or.inr hf.f6, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f7, hj]\n  exact ⟨h1, by simp [lightest, versionAt, versions, List.filter, k0, k1, k2, Version.bracket, List.find?], by simp [versions, List.filter, k0, k1, k2]⟩"
    },
-   "note": "피고인 B의 판시 제3의 (다)죄(C와 공모). 다툰 점: 공소사실을 저지른 일이 없다는 사실오인과 공문서위조의 성립. 죄수는 피고인 B가 다투지 않아 방법의 동일성은 전제로 받았다. 부분 증명은 본죄 성립을 받지 않고 액수 요건만 다룬다. 첫 수수는 1973. 5월경, 마지막은 1974. 12. 말이므로 각각 그달 1일을 하한으로 적었다.",
-   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 2000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 19730501\nendedNotBefore := some 19741201\nsameMethod := True",
+   "note": "피고인 B의 판시 제3의 (다)죄(C와 공모). 다툰 점: 공소사실을 저지른 일이 없다는 사실오인과 공문서위조의 성립. 죄수는 피고인 B가 다투지 않아 방법의 동일성은 전제로 받았다. 부분 증명은 본죄 성립을 받지 않고 액수 요건만 다룬다. 첫 수수는 1973. 5월경, 마지막은 1974. 12. 말이므로 각각 그달 1일을 하한으로 적었다. 공여자가 외국인인지(1990. 12. 31. 전 제2조 제2항) 말한 구절이 없어 가정으로 두었다.",
+   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 2000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 19730501\nendedNotBefore := some 19741201\nsameMethod := True\ngiversDiffer := some false",
    "same_case_doctrine": []
   },
   {
@@ -494,10 +500,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "피고인 A의 판시 제1의 (나)죄는 원심판결의 범죄사실을 인용했을 뿐이어서 받은 액수, 횟수, 날짜를 적은 구절이 없다. 추징액 640만 원에서 480만 원을 뺀 값으로 짐작할 수 있으나 판결문이 그렇게 말하지 않아 적지 않았다.",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "note": "피고인 A의 판시 제1의 (나)죄(공범 있음). 다툰 점: 범죄사실의 인정.",
    "model": "law := .bribe\nbase := some .bribery",
    "same_case_doctrine": []

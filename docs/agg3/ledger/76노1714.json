@@ -371,10 +371,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 피고인 1은 각 범죄가 포괄일죄가 아니라 독립된 범죄라고 다투었으므로 singleIntent·sameMethod를 전제로 받지 않는다. 또 합산수회액은 50만 원 이상이라고만 했고 행위별·합계 액수와 행위일을 말한 구절이 없다.",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   },
   {
@@ -421,10 +417,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "포괄일죄라는 결론만 있고 범의의 단일성·방법의 동종성을 말한 구절이 없다. 합산수회액은 50만 원 이상이라고만 했고 행위별·합계 액수와 행위일(인용된 원심의 한 행위를 \"동년 2.28\"로 고친 것뿐)을 말한 구절도 없다.",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "same_case_doctrine": []
   }
  ]
