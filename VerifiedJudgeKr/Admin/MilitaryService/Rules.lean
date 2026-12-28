@@ -223,6 +223,12 @@ structure World where
   livedYear : Option Bool
   /-- 귀국보증인에 대한 과태료납부통지서가 발부된 날. -/
   bondFineOn : Option Date
+  /-- 귀국할 때 이미 특례보충역의 의무종사를 시작한 상태였는지. 시작하지 않았다고 인정됐을 때만 `some false`다. -/
+  dutyBegunAtReturn : Option Bool
+  /-- 옛 병역법(1989. 12. 30. 개정 전)에 따라 국비유학생으로 특례보충역에 편입되었다. -/
+  stateScholar : Option Bool
+  /-- 종사할 전문분야를 지정받은 날. -/
+  fieldAssignedOn : Option Date
   -- 면제 연령
   birthOn : Option Date
   /-- 면제 연령을 따지는 날(처분일·의무이행일). -/
@@ -468,12 +474,20 @@ def GuardAbsence (w : World) : Prop := ¬ GuardDone w ∧ w.undeterminedAbsence
 
 /-! ## 산업기능요원·전문연구요원·특례보충역의 편입취소: 제40조·제41조 -/
 
+/-- 귀국일 `r`까지 의무종사를 시작하지 않았다. 모르면 서지 않는다.
+[법리] 옛 병역법에 따라 국비유학생으로 편입된 사람의 의무종사기간은 지정받은 전문분야에 종사하는 날부터 세므로,
+귀국한 뒤에야 전문분야를 지정받았으면 귀국 때까지는 의무종사기간 중이 아니다(95누16066). -/
+def DutyNotBegun (w : World) (r : Date) : Prop :=
+  w.dutyBegunAtReturn = some false ∨ (w.stateScholar = some true ∧ ∃ a, w.fieldAssignedOn = some a ∧ r < a)
+
 /-- 영주권을 얻은 사람이 귀국할 때까지 국외여행허가를 받은 것으로 보는 경우다.
 옛 병역법 시행령 제113조 제1항(1990. 4. 1.~1994. 10. 5.로 제한): 과태료납부통지서 발부 전에 영주권을 얻고 1년 이상 살다가 영주할 목적으로 귀국.
-[법리] 의무종사를 시작하기 전의 특례보충역에도 적용된다(95누16066). -/
+[법리] 이 간주 규정은 의무종사기간 중에 있는 특례보충역에게는 준용되지 않는다(옛 특례규제법 시행령 제41조). 그래서 귀국할 때까지
+의무종사를 시작하지 않았어야 한다(95누16066). -/
 def DeemedPermit (w : World) : Prop :=
   ∃ p b r, w.residencyOn = some p ∧ w.bondFineOn = some b ∧ w.returnedOn = some r ∧
-    19900401 ≤ p ∧ p < b ∧ w.livedYear = some true ∧ r < 19941006 ∧ w.returnedForGood = some true
+    19900401 ≤ p ∧ p < b ∧ w.livedYear = some true ∧ r < 19941006 ∧ w.returnedForGood = some true ∧
+    DutyNotBegun w r
 
 /-- 해고·퇴직이라는 사유가 있다.
 [법리] 처분이 퇴직으로 본 그 해고가 무효로 확정되면 퇴직한 사람이 아니다(90누1342). -/
@@ -643,6 +657,9 @@ def World.base : World where
   residencyOn := none
   livedYear := none
   bondFineOn := none
+  dutyBegunAtReturn := none
+  stateScholar := none
+  fieldAssignedOn := none
   birthOn := none
   asOf := none
   extKind := none
@@ -754,6 +771,16 @@ example : ¬ HearingMissing { World.base with priorHearing := some false, isCanc
     ∧ ¬ HearingMissing { World.base with priorHearing := some false, isCancellation := some true, disposedOn := some 20010101 }
     ∧ HearingMissing { World.base with priorHearing := some false, isCancellation := some true, hearingException := some false, disposedOn := some 19980101 } := by
   simp [HearingMissing, World.base]
+
+/-- 의무종사기간 중에 귀국한 특례보충역은 허가를 받은 것으로 보지 않고, 의무종사를 시작했는지 모르거나 귀국 전에 전문분야를
+지정받았으면 정하지 않는다(세 번째 검토의 반례). 귀국 뒤에 지정받은 국비유학생은 허가를 받은 것으로 본다. -/
+theorem duty_free (p : Prop) :
+    let w : World := { World.base with residencyOn := some 19911016, bondFineOn := some 19921229, returnedOn := some 19930305, returnedForGood := some true, livedYear := some true, undeterminedCancel := p }
+    (LateReturnGround { w with dutyBegunAtReturn := some true } ↔ p) ∧ (LateReturnGround w ↔ p) ∧
+    (LateReturnGround { w with stateScholar := some true, fieldAssignedOn := some 19930301 } ↔ p) ∧
+    ¬ LateReturnGround { w with stateScholar := some true, fieldAssignedOn := some 19930323 } ∧
+    ¬ LateReturnGround { w with dutyBegunAtReturn := some false } := by
+  simp [LateReturnGround, DeemedPermit, DutyNotBegun, World.base]
 
 /-- 방위 이탈: 1970. 12. 29.에 시작하면 시행 전에 3일이 차고, 12. 30.에 시작하면 정하지 않는다. -/
 theorem guard_free (p : Prop) :

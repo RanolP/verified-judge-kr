@@ -80,6 +80,7 @@
   "DayAbsent",
   "GuardDone",
   "GuardAbsence",
+  "DutyNotBegun",
   "DeemedPermit",
   "RetiredGround",
   "LateReturnGround",
@@ -221,7 +222,7 @@
    ]
   },
   "deemed_permit": {
-   "text": "영주권을 얻은 사람의 국외여행허가 간주 규정은 의무종사를 시작하기 전의 특례보충역에도 적용된다",
+   "text": "영주권을 얻은 사람의 국외여행허가 간주 규정은 의무종사기간 중인 특례보충역에게는 준용되지 않고, 귀국할 때까지 의무종사를 시작하지 않은 특례보충역에게는 적용된다",
    "sources": [
     "95누16066"
    ]
