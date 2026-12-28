@@ -25,17 +25,17 @@ namespace I1
 **미증명** (no_facts): 이중기소(제327조)는 두 공소가 같은 법원에 제기된 때의 사유인데, 즉결심판이 청구된 법원과 검사가 약식명령을 청구한 법원이 같다는 구절이 판결문에 없다. 원심은 "절차는 법률의 규정에 위반하여 무효인 때에 해당하거나 공소가 제기된 사건에 대하여 다시 공소가 제기되었을 때에 해당한다"고만 했고(s8), 이 결론에서 같은 법원이라는 사실을 거꾸로 끌어내면 순환이다. 앞의 사유(정식재판이 청구된 즉결심판 사건의 기록을 송부하지 않고 따로 기소한 절차의 무효)는 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "검사가 정식재판을 청구한 즉결심판 사건에 대하여 법원에 사건기록과 증거물을 그대로 송부하지 아니하고" -/
-  f1 : w.earlierPending = some true
   /-- [s8] 원문: "즉결심판이 청구된 위반 내용과 동일성 있는 범죄사실에 대하여 약식명령을 청구하였다" -/
   f2 : w.sameIndictment = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "즉결심판이 청구된 위반 내용과 동일성 있는 범죄사실에 대하여" -/
   a1 : w.relation = some .sameFact
+  /-- [s8] 원문: "검사가 정식재판을 청구한 즉결심판 사건에 대하여 법원에 사건기록과 증거물을 그대로 송부하지 아니하고" -/
+  a2 : w.earlierPending = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -46,7 +46,7 @@ def model : World :=
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
