@@ -1,0 +1,210 @@
+{
+ "case": "99두5870",
+ "area": "admproc21",
+ "module": "C99Du5870",
+ "source": "일반행정/대법원/대법원_2000-11-14_99두5870.md",
+ "source_sha256": "5f5ccf4c16855808f82e64c43aa90c99864d5137c0468c19a125fa771cf86d8d",
+ "court": "대법원",
+ "date": "2000-11-14",
+ "title": "지하수개발이용수리취소및원상복구명령취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 행정절차법 제21조 제1항, 제4항, 제22조 제1항, 제2항, 제3항, 제4항, 행정소송법 제1조[행정처분일반], 제19조 / [2] 행정절차법 제21조 제1항, 제4항, 제22조 제1항, 제2항, 제3항, 제4항, 행정소송법 제1조[행정처분일반], 제19조, 구 지하수법(1997. 1. 13. 법률 제5286호로 개정되기 전의 것) 제7조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고 (소송대리인 변호사 양희열)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 울산광역시 울주군수 (소송대리인 법무법인 국제 담당변호사 하만영)",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 부산고법 1999. 4. 16. 선고 98누3273 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "행정절차법 제21조 제1항, 제4항, 제22조 제1항 내지 제4항에 의하면, 행정청이 당사자에게 의무를 과하거나 권익을 제한하는 처분을 하는 경우에는 미리 처분하고자 하는 원인이 되는 사실과 처분의 내용 및 법적 근거, 이에 대하여 의견을 제출할 수 있다는 뜻과 의견을 제출하지 아니하는 경우의 처리방법 등의 사항을 당사자 등에게 통지하여야 하고, 다른 법령 등에서 필요적으로 청문을 실시하거나 공청회를 개최하도록 규정하고 있지 아니한 경우에도 당사자 등에게 의견제출의 기회를 주어야 하되, 당해 처분의 성질상 의견청취가 현저히 곤란하거나 명백히 불필요하다고 인정될 만한 상당한 이유가 있는 경우 등에는 처분의 사전통지나 의견청취를 하지 아니할 수 있도록 규정하고 있으므로, 행정청이 침해적 행정처분을 함에 있어서 당사자에게 위와 같은 사전통지를 하거나 의견제출의 기회를 주지 아니하였다면 사전통지를 하지 않거나 의견제출의 기회를 주지 아니하여도 되는 예외적인 경우에 해당하지 아니하는 한 그 처분은 위법하여 취소를 면할 수 없다고 할 것이다.",
+   "class": "law"
+  },
+  {
+   "id": "s9",
+   "text": "원심판결 이유에 의하면, 원심은, 피고가 온천지구임을 간과하고 1997. 3. 29. 원고의 지하수개발·이용신고를 수리하였다가 1998. 2. 4. 위 신고수리처분을 취소하고 원상복구명령을 발한 이 사건 처분에 대하여, 피고가 이 사건 처분을 함에 있어서 원고에게 행정철차법에서 정한 사전통지를 하거나 의견제출의 기회를 제공하였다는 점을 인정할 증거가 없고, 행정지도방식에 의한 사전고지나 그에 따른 원고의 자진 폐공의 약속 등의 사유만으로는 그것이 위 사전통지 등을 하지 않아도 되는 위 법 소정의 예외의 경우에 해당한다고 볼 수도 없다는 이유로 이 사건 처분의 취소를 구하는 원고의 청구를 인용하고 있다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "기록과 앞서 본 법리에 비추어 보면, 원심의 이러한 조치는 정당한 것으로 수긍이 가고 거기에 상고이유에서 주장하는 바와 같은 행정철차법상의 사전통지나 의견제출기회제공에 관한 법리오해나 심리미진 등의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그리고 이 사건 처분은 행정절차법이 시행되고 난 이후에 이루어진 처분이지 위 법 시행 당시 진행중인 처분이 아니었음이 분명하므로 이 사건 처분에 위 법 부칙 제2항이 적용된다고는 할 수 없어 원심판결에 위 법 부칙 제2항에 관한 법리오해의 위법이 있다고도 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "상고이유의 주장은 모두 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 서성(재판장) 유지담 배기원(주심) 박재윤",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99두5870-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "notice_opinion_unlawful",
+   "conclusion": {
+    "src": "s10",
+    "quote": "행정철차법상의 사전통지나 의견제출기회제공에 관한 법리오해나 심리미진 등의 위법이 있다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "위 신고수리처분을 취소하고 원상복구명령을 발한",
+     "prop": "w.act = .benefitWithdrawal ∨ w.act = .command"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고의 지하수개발·이용신고를 수리하였다가 1998. 2. 4. 위 신고수리처분을 취소하고",
+     "prop": "w.person = .addressee"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "지하수개발·이용신고",
+     "prop": "w.subject = .general"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "1998. 2. 4. 위 신고수리처분을 취소하고",
+     "prop": "w.dispDate = 19980204"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "행정철차법에서 정한 사전통지를 하거나 의견제출의 기회를 제공하였다는 점을 인정할 증거가 없고",
+     "prop": "w.noticed = false"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "의견제출의 기회를 제공하였다는 점을 인정할 증거가 없고",
+     "prop": "w.opinionChance = false"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "행정지도방식에 의한 사전고지나 그에 따른 원고의 자진 폐공의 약속 등의 사유",
+     "prop": ".admitted ∈ w.grounds"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "admitted_no_exception"
+   ],
+   "model": "dispDate := 19980204\ngrounds := [.admitted]",
+   "note": "한 처분이 신고수리 취소와 원상복구명령을 함께 담고 있어 act를 둘 중 하나로 적었다. 행정지도방식의 사전고지와 자진 폐공 약속은 .admitted(사전통지와 상관없는 진술 기회·시인)에 넣었다.",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 피고가 다툰 부칙 제2항의 진행 중인 처분이 아니라는 것(¬ w.wasPending)이 이 판결의 결론(쟁점 2)이어서 전제로 받지 않는다. 원심이 검토한 사정은 ‘등’으로 열거되어 전부라고 할 수 없고, 청문을 했는지를 말하는 구절도 없다.",
+   "partial": {
+    "goal": "NoticeLacking w ∧ ¬ ExcludedSubject w ∧ ¬ NoticeGround w .admitted",
+    "proof": "refine ⟨⟨?_, Or.inl hf.f2, ?_⟩, by simp [ExcludedSubject, hf.f3], fun h => h⟩\n· rcases hf.f1 with h | h <;> simp [Adverse, h]\n· intro h; simp [NoticeDone, hf.f5] at h"
+   },
+   "same_case_doctrine": [
+    "admitted_no_exception"
+   ]
+  },
+  {
+   "id": "99두5870-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "covered",
+   "conclusion": {
+    "src": "s11",
+    "quote": "이 사건 처분에 위 법 부칙 제2항이 적용된다고는 할 수 없어"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "위 신고수리처분을 취소하고 원상복구명령을 발한",
+     "prop": "w.act = .benefitWithdrawal ∨ w.act = .command"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고의 지하수개발·이용신고를 수리하였다가 1998. 2. 4. 위 신고수리처분을 취소하고",
+     "prop": "w.person = .addressee"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "지하수개발·이용신고",
+     "prop": "w.subject = .general"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "1998. 2. 4. 위 신고수리처분을 취소하고",
+     "prop": "w.dispDate = 19980204"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "dispDate := 19980204",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 처분일이 1998. 1. 1. 뒤라는 것은 사실에서 나오지만, 법 시행 당시 진행 중인 처분이 아니었다는 것(¬ w.wasPending)이 다툰 결론 그 자체여서 전제로 받지 않는다.",
+   "partial": {
+    "goal": "Disposition w ∧ ¬ ExcludedSubject w ∧ 19980101 ≤ w.dispDate",
+    "proof": "refine ⟨?_, by simp [ExcludedSubject, hf.f3], by simp [hf.f4]⟩\nrcases hf.f1 with h | h <;> simp [Disposition, h]"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
