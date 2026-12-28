@@ -25,7 +25,8 @@
    "Timely w ∧ ¬ ClauseLapsed w",
    "¬ ClauseLapsed w",
    "AtLeast w 60",
-   "AtLeast w 120"
+   "AtLeast w 120",
+   "Exempt69 w"
   ],
   "undetermined": []
  },
