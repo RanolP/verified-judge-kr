@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.respondent = some .divided
   /-- [s9] 원문: "2005. 6. 22. 분할등기를 마친 사실" -/
   f3 : w.splitOn = some 20050622
-  /-- [s9] 원문: "피고 회사는 2005. 3.경 원고 회사와 사이에" -/
+  /-- [s9] 원문: "위 회사 분할 이전에 체결된 이 사건 공급계약" -/
   f4 : w.basisBefore = some true
 
 theorem holding (w : World) (hf : Findings w) : SplitLiable w := by

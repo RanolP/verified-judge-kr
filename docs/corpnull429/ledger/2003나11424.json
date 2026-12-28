@@ -256,9 +256,9 @@
     },
     {
      "name": "f2",
-     "src": "s38",
-     "quote": "원고는 회사분할 당시 이미 현실적으로 연대보증채무를 대위변제한 뒤, 그 금원을 지급받기로 한 확정적인 약정금 채권자이므로",
-     "prop": "w.debtBefore = some true"
+     "src": "s18",
+     "quote": "한주종건은 1998. 11. 25. 원고가 신용보증기금에게 구상금채무 중 금 2억 원을 대위변제하면 이를 1999. 11. 30.부터 2002. 11. 30.까지 7차례에 걸쳐 분할변제하겠다는 약정을 하였고",
+     "prop": "w.basisOn = some 19981125"
     },
     {
      "name": "f3",
@@ -283,6 +283,12 @@
      "src": "s23",
      "quote": "원고 등 알고 있는 채권자들에 대하여 개별적으로 이의제출의 최고를 하지는 아니하였다",
      "prop": "w.individualNotice = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "2000. 4. 26. 주주총회의 분할승인 결의를 거쳐 같은 해 6. 28.",
+     "prop": "w.splitOn = some 20000628"
     }
    ],
    "assessments": [
@@ -293,15 +299,17 @@
      "prop": "w.knownCreditor"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "contract_before_split"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: 개별 최고가 없어 LimitedByNotice가 서지 않는 것까지는 증명되지만, ¬ Limited에는 원고가 분할을 미리 알아 예측하지 못한 손해를 입을 우려가 없는 경우(noSurprise)가 아니라는 것도 필요하다. 피고가 원고는 분할 사실을 알고도 이의를 내지 않았다고 다투었고(s40), 법원은 알고 있었다고 인정할 증거가 부족하다고 배척했다(s41). 다툰 점에 대한 결론이므로 전제로 받지 않았다.",
-   "model": "respondent := some .recipient\ndebtBefore := some true\nroute := some .resolution\nclause := some .contributed\npublicNotice := some true\nindividualNotice := some false\nknownCreditor := True",
+   "model": "respondent := some .recipient\nbasisOn := some 19981125\nroute := some .resolution\nclause := some .contributed\npublicNotice := some true\nindividualNotice := some false\nsplitOn := some 20000628\nknownCreditor := True",
    "note": "a1은 기초사실(다툼이 없거나 증거로 인정한 사실, s13) 안의 구절이다. 피고가 다툰 것은 보증인이 최고의 대상인지라는 해석이고(s38), 회사가 원고를 알고 있었는지는 다투지 않았다. 법원은 분할무효의 소의 6월 제척기간이 연대책임 청구에 준용되지 않는다고도 했다(s35). 규칙의 SplitLiable에 기간 제한이 없는 것과 맞지만 이를 따로 말할 목표가 없어 쟁점으로 세우지 않았다. 상고심 판결은 저장소에서 확인하지 못했다.",
    "partial": {
     "goal": "PreSplit w ∧ ¬ NoticeOk w",
-    "proof": "refine ⟨Or.inl hf.f2, fun h => ?_⟩\nhave h2 := h.2 (Or.inr (Or.inr ha.a1))\nsimp [hf.f6] at h2"
+    "proof": "refine ⟨Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f7, by decide⟩)), fun h => ?_⟩\nhave h2 := h.2 (Or.inr (Or.inr ha.a1))\nsimp [hf.f6] at h2"
    },
    "same_case_doctrine": []
   }

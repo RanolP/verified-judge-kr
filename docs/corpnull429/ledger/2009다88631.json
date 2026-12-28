@@ -621,7 +621,7 @@
    ],
    "model": "transferOn := some 20071128\ntransferMade := some true\nrivalPerfected := some false\nperfected := some false\nrivalRegisteredFirst := some true\nrivalIsTransferee := some true",
    "status": "proved",
-   "note": "우열을 따지는 때는 임시주주총회일(2007. 12. 24.)이다. 2008. 9. 24.의 확정일자 있는 통지는 그 뒤여서 perfectedOn에 적지 않았다.",
+   "note": "우열을 따지는 때는 임시주주총회일(2007. 12. 24.)이다. 2008. 9. 24.의 확정일자 있는 통지는 그 뒤여서 perfectedOn에 적지 않았다. 제1양수인의 명의개서는 2002. 10.경(s57)이고 제2양수인의 양수는 2007. 11. 28.이다.",
    "same_case_doctrine": [
     "order_at_time"
    ],
@@ -658,17 +658,10 @@
     "src": "s39",
     "quote": "소외 1을 이 사건 주식의 주주라고 판단하면서"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s45",
-     "quote": "소외 1에게 이를 양도하였다는 것임을 알 수 있고, 기록에 비추어 살펴보면 이러한 원심의 사실인정은 정당하며",
-     "prop": "w.transferMade = some true"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [],
-   "model": "transferMade := some true",
+   "model": "",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "회사 성립 후 6월이 지났다거나 양도 당시 주권이 발행되지 않았다는 인정 구절이 없다. 주권발행 전과 6월 경과는 제목과 법리 문장(s47~s53)에만 나온다.",

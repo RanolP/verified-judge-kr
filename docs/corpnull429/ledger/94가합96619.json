@@ -306,12 +306,6 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s20",
-     "quote": "원고에게 1,950주를",
-     "prop": "w.transferMade = some true"
-    },
-    {
-     "name": "f2",
      "src": "s30",
      "quote": "적법하게 주권이 발행된 적이 없어",
      "prop": "w.certIssued = some false"
@@ -319,14 +313,10 @@
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "transferMade := some true\ncertIssued := some false",
+   "model": "certIssued := some false",
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "회사 성립일이나 신주의 납입기일을 말하는 문장이 없고, 양도가 그때부터 6월이 지난 뒤였다거나 양도 뒤 6월이 지나도록 주권이 없었다고 인정한 문장도 없다(6월 경과는 법리로만 말한다, s29). 그래서 TransferOk의 6월 요건을 적을 수 없다. 양도의 합의와 주권이 발행되지 않은 것까지만 증명한다.",
-   "partial": {
-    "goal": "w.transferMade = some true ∧ w.certIssued = some false",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
+   "unproved_reason": "회사 성립일이나 신주의 납입기일을 말하는 문장이 없고, 양도가 그때부터 6월이 지난 뒤였다거나 양도 뒤 6월이 지나도록 주권이 없었다고 인정한 문장도 없다(6월 경과는 법리로만 말한다, s29). 그래서 TransferOk의 6월 요건을 적을 수 없다. 양도인지 명의신탁인지도 다툰 점이라 양도의 합의를 전제로 받지 않았다.",
    "note": "피고들은 양도가 아니라 명의신탁이라고 다투었으나 법원은 양도계약의 체결과 양도를 사실로 인정했다(s20). 항소심 판결(서울고법 96나34537)이 있다고 적혀 있으나(s3) 저장소에 없어 결과를 확인하지 못했다.",
    "same_case_doctrine": []
   }

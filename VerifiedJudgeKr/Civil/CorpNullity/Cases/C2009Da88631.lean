@@ -89,21 +89,6 @@ namespace I3
 **미증명** (no_facts): 회사 성립 후 6월이 지났다거나 양도 당시 주권이 발행되지 않았다는 인정 구절이 없다. 주권발행 전과 6월 경과는 제목과 법리 문장(s47~s53)에만 나온다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s45] 원문: "소외 1에게 이를 양도하였다는 것임을 알 수 있고, 기록에 비추어 살펴보면 이러한 원심의 사실인정은 정당하며" -/
-  f1 : w.transferMade = some true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    transferMade := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
 end I3
 
 end VJK.Civil.CorpNullity.Cases.C2009Da88631

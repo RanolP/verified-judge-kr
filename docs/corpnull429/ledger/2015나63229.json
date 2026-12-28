@@ -270,12 +270,6 @@
      "prop": "w.prescStart = some 20090121"
     },
     {
-     "name": "f2",
-     "src": "s42",
-     "quote": "이 사건 지급보증 대출은 2009. 1. 21. 변제기에 도달하였는바, 이 사건 대출 채권의 소멸시효는 2013. 12. 29., 이 사건 지급보증 대출 채권의 소멸시효는 2014. 1. 21.",
-     "prop": "w.prescYears = some 5"
-    },
-    {
      "name": "f3",
      "src": "s42",
      "quote": "2014. 6. 2. 제기되었음이 기록상 명백하므로",
@@ -288,18 +282,25 @@
      "prop": "w.splitOn = some 20091230"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s42",
+     "quote": "이 사건 지급보증 대출은 2009. 1. 21. 변제기에 도달하였는바, 이 사건 대출 채권의 소멸시효는 2013. 12. 29., 이 사건 지급보증 대출 채권의 소멸시효는 2014. 1. 21.",
+     "prop": "w.prescYears = some 5"
+    }
+   ],
    "doctrines_used": [
     "same_prescription"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "순환: Prescribed에는 중단·정지가 없었다는 전제(interrupted = some false)가 필요하다. 원고는 2014. 3. 10.경의 최고로 중단되었다고 다투었고 법원은 시효가 이미 완성된 뒤라 효력이 없다고 배척했다(s45). 다툰 점에 대한 결론이고, 그 밖에 중단이 없었다는 구절도 없다. 기산점부터 기간이 지난 뒤에 소를 냈다는 것까지만 증명했다.",
-   "model": "prescStart := some 20090121\nprescYears := some 5\nsuitOn := some 20140602\nsplitOn := some 20091230",
+   "model": "prescStart := some 20090121\nsuitOn := some 20140602\nsplitOn := some 20091230\nprescYears := some 5",
    "note": "지급보증 대출 채권으로 옮겼다. 대출 채권(변제기 2008. 12. 29., 완성 2013. 12. 29.)은 더 일찍 끝나므로 같은 결론이 된다. f1은 분할 전 회사 채무의 변제기이고, 변제기 자체가 아니라 수혜회사의 시효를 어디서부터 셀지가 다투어졌다. 그 점은 규칙의 법리(same_prescription)가 정한다. f2의 5년은 2009. 1. 21.과 2014. 1. 21.의 차이로 계산했고 양쪽 모두 5년을 전제로 했다. 대법원 2017. 5. 30. 선고 2016다34687 판결이 이 판결을 수긍했다(상고기각). 연대책임의 성립은 제1심 이유를 인용한 것이어서 따로 쟁점으로 세우지 않았다.",
    "partial": {
     "goal": "∃ s p u, RunsFrom w s p ∧ w.suitOn = some u ∧ PastPeriod s u (12 * p)",
-    "proof": "exact ⟨_, _, _, Or.inr ⟨hf.f1, hf.f2⟩, hf.f3, by decide⟩"
+    "proof": "exact ⟨_, _, _, Or.inr ⟨hf.f1, ha.a1⟩, hf.f3, by decide⟩"
    },
    "same_case_doctrine": []
   }

@@ -270,7 +270,7 @@
     {
      "name": "f5",
      "src": "s16",
-     "quote": "기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고",
+     "quote": "같은 해 5.6.에 이르러 처음으로 원시주식 20,000주와 위 신주 180,000주에 대하여 기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고",
      "prop": "w.era = some .issuedBefore"
     }
    ],
@@ -280,7 +280,7 @@
    ],
    "model": "baseOn := some 19720307\ntransferOn := some 19730830\ntransferMade := some true\ncertIssued := some false\nera := some .issuedBefore",
    "status": "proved",
-   "note": "양도는 1973. 8. 30., 주권 발행은 1980. 5. 6.로 모두 1984. 9. 1. 전이다.",
+   "note": "양도는 1973. 8. 30.이다. 주권 발행일의 \"같은 해\"는 1980년(s16)이다. 모두 1984. 9. 1. 전이다.",
    "same_case_doctrine": [
     "era_limit"
    ],

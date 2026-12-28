@@ -27,8 +27,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s34] 원문: "소외 3 주식회사를 설립하기로 하고" -/
   f1 : w.respondent = some .recipient
-  /-- [s120] 원문: "분할 전의 회사채무인 이 사건 공사잔대금 채무" -/
-  f2 : w.debtBefore = some true
+  /-- [s24] 원문: "소외 2 주식회사는 2001. 7. 25. 원고가 위 전기공사에 필요한 전기판넬을 제작하여" -/
+  f2 : w.basisOn = some 20010725
   /-- [s42] 원문: "2003. 5. 1." -/
   f3 : w.splitOn = some 20030501
   /-- [s42] 원문: "임시주주총회에서 특별결의에 의한 승인을 얻은 후" -/
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
   have _ := hf.f4
   have _ := hf.f5
-  exact liable_of_not_limited w _ hf.f1 (Or.inl hf.f2) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))
+  exact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f6 hf.f3 (by decide))
 
 #assert_no_extra_axioms holding
 
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
 def model : World :=
   { World.base with
     respondent := some .recipient
-    debtBefore := some true
+    basisOn := some 20010725
     splitOn := some 20030501
     route := some .resolution
     publicNotice := some true

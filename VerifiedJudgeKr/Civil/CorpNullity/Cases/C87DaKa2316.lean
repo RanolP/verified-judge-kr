@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.transferMade = some true
   /-- [s9] 원문: "주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한" -/
   f4 : w.certIssued = some false
-  /-- [s16] 원문: "기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고" -/
+  /-- [s16] 원문: "같은 해 5.6.에 이르러 처음으로 원시주식 20,000주와 위 신주 180,000주에 대하여 기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고" -/
   f5 : w.era = some .issuedBefore
 
 theorem holding (w : World) (hf : Findings w) : ¬ HoldsShares w := by
