@@ -21,12 +21,14 @@ namespace I1
 
 법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
 [s30] 원문: "그 바이올린의 시가를 추징한 것은 추징의 법리를 오해하여 판결에 영향을 미친 위법을 범한 것이라 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: adjunct_uncharged
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "이 점에 대하여는 무죄를 선고하면서도(이 부분에 대하여는 검사가 상고를 제기하지 아니하여 이미 확정되었다) 피고인이 위 바이올린을 1983. 1. 30. 밀반입한 것은 인정된다 하여 유죄판결이 선고된 밀반입된 다른 악기 등" -/
-  f1 : w.crimeFact = some .notInFindings
+  /-- [s30] 원문: "공소도 제기되지 아니하였을 뿐만 아니라 이미 공소시효가 완성된 위 1983. 1. 30.의 바이올린 밀반입의 사실을 인정하여" -/
+  f1 : w.crimeFact = some .uncharged
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
   apply not_collectible_of_nexus
@@ -37,7 +39,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    crimeFact := some .notInFindings }
+    crimeFact := some .uncharged }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -23,12 +23,14 @@ namespace I1
 [s17] 원문: "피고인에게 그 전액이 실질적으로 귀속되었다고 볼 수 없는"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "범죄수익은닉의 규제 및 처벌 등에 관한 법률 제2조 제1호 [별표] 제1호, 제8조, 제10조" -/
   f1 : w.basis = .poca
   /-- [s15] 원문: "그 환전수수료 중 80%는 가맹점 몫으로, 나머지 20%는 본사 몫으로 분배된 사실" -/
   f2 : w.flow = some .toAccomplice
+  /-- [s15] 원문: "본사 수익분은 이를 다시 피고인 74%, 도박프로그램 개발자인 공소외 2 26%의 각 비율로 분배된 사실" -/
+  f3 : w.flow = some .toAccomplice
 
 theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
   intro c
@@ -46,48 +48,10 @@ def model : World :=
     flow := some .toAccomplice }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
 end I1
-
-namespace I2
-
-/-!
-## 쟁점 2007도6019-2 — 검증용(사후 검증)
-
-법원의 결론: 이 피고인에게 이 몫의 몰수·추징을 할 수 없다
-[s17] 원문: "피고인에게 그 전액이 실질적으로 귀속되었다고 볼 수 없는"
--/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "범죄수익은닉의 규제 및 처벌 등에 관한 법률 제2조 제1호 [별표] 제1호, 제8조, 제10조" -/
-  f1 : w.basis = .poca
-  /-- [s15] 원문: "본사 수익분은 이를 다시 피고인 74%, 도박프로그램 개발자인 공소외 2 26%의 각 비율로 분배된 사실" -/
-  f2 : w.flow = some .toAccomplice
-
-theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
-  intro c
-  have h := c.2.2.2.2.1
-  cases hs : w.side with
-  | none => simp [Attributed, hf.f1, hs] at h
-  | some s => cases s <;> simp [Attributed, TakerKeeps, hf.f1, hf.f2, hs] at h
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    basis := .poca
-    flow := some .toAccomplice }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
-
-end I2
 
 end VJK.Crim.Confiscation.Cases.C2007Do6019
