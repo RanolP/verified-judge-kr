@@ -20,6 +20,7 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2009Do11732
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2009Do2819
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2009Do4391
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2010Do7251
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2012Do11586
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2014Do1547
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2014Do3263
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2014Do4708
@@ -29,6 +30,8 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2016Do16170
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2016Do4927
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2017Do15538
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2017Do5905
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2017Do8600
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2018Do3619
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2018Do8194
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2020Do10970
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2020Do2154
@@ -38,8 +41,16 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2021Do5723
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2021Do7168
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2022Do8592
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2022Do8662
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2023Do10700
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2023Mo176
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2024Do14169
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2024Do4234
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do15768
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do4689
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do4876
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do6485
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do6739
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2026Do7031
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C69Do2461
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C70Do2250
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C73Do1133
