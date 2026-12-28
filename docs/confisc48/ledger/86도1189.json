@@ -1,0 +1,178 @@
+{
+ "case": "86도1189",
+ "area": "confisc48",
+ "module": "C86Do1189",
+ "source": "형사/대법원/대법원_1986-10-14_86도1189.md",
+ "source_sha256": "4e6bdad22552444ed526e02967169e6aa07803452f0eb3cec603ce6886b3fd01",
+ "court": "대법원",
+ "date": "1986-10-14",
+ "title": "특정범죄가중처벌등에관한법률위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제134조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사(국선) 허형구",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "육군고등군법회의 1986.4.29 선고 86항51 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피고인 및 국선변호인의 상고이유를 함께 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1. 원심판결의 거시증거에 의하면, 피고인은 군수사령부 연구개발처 화포담당연구관으로 근무할 당시 초과처리되는 구형 도쟈등 중장비부품을 개조하여 신장비 또는 유지장비의 부품으로 신품화 하기 위한 개조작업을 하면서 알게 된 군납업체",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "대표",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "공소외인으로부터 판시와 같이 군납시 잘 보아 달라는 명목으로 네 차례에 걸쳐 금 120만원을 받아 직무에 관하여 뇌물을 수수하였다는 범죄사실을 넉넉히 인정할 수 있고 원심이 위 사실인정 과정에서 거친 증거취사는 정당하고 거기에 심리를 미진하거나 채증법칙위반의 잘못이 없다.",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "2.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "수뢰죄에 있어서 수뢰자가 일단 수수한 뇌물을 소비하여 몰수하기 불능하게 되었을 때에는 그후에 동액의 금원을 증뢰자에게 반환하였다 하여도 수뢰자로부터 그 가액을 추징하여야 할 것이므로 원심이, 피고인이 뇌물인 돈을 소비하여 몰수가 불능하다하여 추징하였음은 정당하고 여기에 추징에 관한 법리를 오해한 바 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "3. 논지는 모두 이유없으므로 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 윤관(재판장) 오성환 이병후 이준승",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86도1189-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "소비한 뒤 같은 금액을 반환한 뇌물의 추징",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s13",
+    "quote": "피고인이 뇌물인 돈을 소비하여 몰수가 불능하다하여 추징하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "형법 제134조",
+     "prop": "w.basis = .bribe134",
+     "note": "근거 조항을 말하는 문장이 본문에 없어 편집자가 적은 참조조문을 썼다."
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.crimeDate = none"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "금 120만원을 받아",
+     "prop": "w.asset = some .tangible"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "직무에 관하여 뇌물을 수수하였다는 범죄사실을 넉넉히 인정할 수 있고",
+     "prop": "w.link = some .bribeTaken"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "뇌물을 수수하였다는 범죄사실을 넉넉히 인정할 수 있고",
+     "prop": "w.crimeFact = some .convicted",
+     "note": "상고기각으로 유죄가 확정된다(s7)."
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "피고인이 뇌물인 돈을 소비하여",
+     "prop": "w.state = some .gone"
+    },
+    {
+     "name": "f7",
+     "src": "s11",
+     "quote": "뇌물을 수수하였다는 범죄사실",
+     "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "피고인이 뇌물인 돈을 소비하여",
+     "prop": "w.flow = some .toDefendant ∨ w.flow = some .spentOwn ∨ w.flow = some .returnedEquivalent",
+     "note": "피고인이 받아 스스로 소비했다는 것까지만 말한다. 그 뒤 같은 금액을 돌려주었는지는 \"반환하였다 하여도\"라고만 해서 인정인지 가정인지 분명하지 않으므로 세 경우를 모두 열어 두었다."
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "금 120만원을 받아",
+     "prop": "w.quantifiable = some true",
+     "note": "받은 금액이 120만 원으로 인정되었다."
+    }
+   ],
+   "assessments": [],
+   "goal": "Collectible w",
+   "doctrines_used": [
+    "returned_equivalent",
+    "spent_own"
+   ],
+   "status": "proved",
+   "proof": "refine ⟨by simp [InForce, hf.f2], ?_, Or.inl hf.f5, Or.inl hf.f6, ?_, hf.f9, ?_, ?_, ?_⟩\n· simp [ObjectOk, NotPrincipal, hf.f1, hf.f3, hf.f4]\n· rcases hf.f8 with h | h | h <;> simp [Attributed, TakerKeeps, hf.f1, hf.f7, h]\n· simp [hf.f1]\n· simp [VictimBar, hf.f1]\n· simp [SpecialExcludes, hf.f1]",
+   "model": "basis := .bribe134\nasset := some .tangible\nlink := some .bribeTaken\ncrimeFact := some .convicted\nstate := some .gone\nside := some .taker\nflow := some .returnedEquivalent\nquantifiable := some true",
+   "note": "같은 금액을 돌려준 경우에도 결론이 같다는 것을 흐름의 세 경우 모두에서 증명했다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

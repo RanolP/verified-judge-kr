@@ -1,0 +1,143 @@
+{
+ "case": "86도1083",
+ "area": "confisc48",
+ "module": "C86Do1083",
+ "source": "형사/대법원/대법원_1986-10-28_86도1083.md",
+ "source_sha256": "ccdfe52271249c5384d31d57d90eba357c482297070be9a7bbff4d16e845ee49",
+ "court": "대법원",
+ "date": "1986-10-28",
+ "title": "뇌물수수",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제134조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "광주고등법원 1986.4.15 선고 86노152 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심이 인용한 제1심판결의 채택증거를 기록에 비추어 검토하건대, 피고인에 대한 제1심판시 범죄사실을 인정할 수 있고 거기에 소론과 같은 채증법칙위배 또는 뇌물수수죄에 관한 법리오해의 잘못이 발견되지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "피고인이 위의 범행에 의하여 수수한 금원을 소비하고난 후에 그 금액상당을 반환하였다 하더라도 그 가액을 추징하여야 하는 것이므로 원심이 피고인에 대하여 자격정지 1년형의 선고를 유예하면서 수수한 금원상당의 추징을 선고하였음은 정당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "이에 상고를 기각하기로 하고, 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 정기승(재판장) 김달식 박우동",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86도1083-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "소비한 뒤 같은 금액을 반환한 뇌물의 추징",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s9",
+    "quote": "수수한 금원상당의 추징을 선고하였음은 정당하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "형법 제134조",
+     "prop": "w.basis = .bribe134",
+     "note": "근거 조항을 말하는 문장이 본문에 없어 편집자가 적은 참조조문을 썼다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "피고인이 위의 범행에 의하여 수수한 금원",
+     "prop": "w.asset = some .tangible"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "피고인이 위의 범행에 의하여 수수한 금원",
+     "prop": "w.link = some .bribeTaken",
+     "note": "범행은 뇌물수수죄다(s8)."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "피고인이 위의 범행에 의하여 수수한 금원",
+     "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "피고인에 대하여 자격정지 1년형의 선고를 유예하면서",
+     "prop": "w.crimeFact = some .suspended"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "피고인에 대하여 자격정지 1년형의 선고를 유예하면서",
+     "prop": "w.mainSuspended = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "returned_equivalent",
+    "adjunct_suspended"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "받은 금액이 판결문 어디에도 없어 quantifiable = some true의 구절이 없다. 소비와 반환도 \"소비하고난 후에 그 금액상당을 반환하였다 하더라도\"라는 양보절로만 나와, 이 법원이 인정한 사실인지 상고이유를 가정한 것인지 분명하지 않다(state, flow).",
+   "model": "basis := .bribe134\nasset := some .tangible\nlink := some .bribeTaken\nside := some .taker\ncrimeFact := some .suspended\nmainSuspended := some true",
+   "note": "주형의 선고를 유예하면서 추징만 선고한 것을 정당하다고 했다(s9).",
+   "same_case_doctrine": []
+  }
+ ]
+}

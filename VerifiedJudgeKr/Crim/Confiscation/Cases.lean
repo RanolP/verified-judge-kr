@@ -14,7 +14,9 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2007Do4556
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2007Do7353
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2008Do6944
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2009Do2819
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2009Do4391
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2010Do7251
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2014Do1547
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2014Do3263
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2016Do11514
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2016Do16170
@@ -24,6 +26,7 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2017Do5905
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2018Do8194
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2020Do10970
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2020Do2154
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C2020Do2883
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2021Do1946
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2021Do5723
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2021Do7168
@@ -31,6 +34,15 @@ import VerifiedJudgeKr.Crim.Confiscation.Cases.C2022Do8592
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2022Do8662
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do4876
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C2025Do6739
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C69Do2461
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C73Do1133
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C73Do1963
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C78Do3098
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C83Do2783
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C85Do1350
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C86Do1083
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C86Do1189
 import VerifiedJudgeKr.Crim.Confiscation.Cases.C92Do700
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C93Do2056
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C96Do2022
+import VerifiedJudgeKr.Crim.Confiscation.Cases.C96Do221
