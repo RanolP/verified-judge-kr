@@ -526,8 +526,13 @@
    "old_note": "재량권 일탈·남용이 있는지",
    "court_conclusion": "discretion_ok",
    "conclusion": {
-    "src": "s36",
-    "quote": "제1심판결의 해당 부분 이유 기재와 같으므로 행정소송법 제8조 제2항, 민사소송법 제420조 본문에 의하여 이를 그대로 인용한다"
+    "src": "b43",
+    "quote": "원고의 재량권 일탈·남용 주장은 이유 없다",
+    "accepted": {
+     "how": "affirmed",
+     "src": "s36",
+     "quote": "이 법원이 이 부분에 관하여 설시할 이유는 제1심판결의 해당 부분 이유 기재와 같으므로 행정소송법 제8조 제2항, 민사소송법 제420조 본문에 의하여 이를 그대로 인용한다"
+    }
    },
    "findings": [
     {
@@ -582,7 +587,7 @@
    "model": "dispDate := some 20181102\nsentenceFinal := some 20180914\nmedLawCrime := some true\nsentence := some .suspended",
    "goal": "NoDiscretion w",
    "proof": "exact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))",
-   "note": "이 판결은 제1심의 이유(기속행위라 일탈·남용 주장은 이유 없다, b42)를 그대로 인용했다(s36). 같은 사건의 상고심(2020두32364)이 세운 법리로 증명했으므로 독립한 검증이 아니다.",
+   "note": "이 판결은 제1심의 이유(기속행위라 일탈·남용 주장은 이유 없다, b42·b43)를 그대로 인용했다(s36). 같은 사건의 상고심(2020두32364)이 세운 법리로 증명했으므로 독립한 검증이 아니다.",
    "same_litigation_doctrine": [
     "ideal_concurrence"
    ]
