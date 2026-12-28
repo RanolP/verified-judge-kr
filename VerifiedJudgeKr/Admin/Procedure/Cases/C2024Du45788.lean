@@ -23,16 +23,21 @@ namespace I1
 [s41] 원문: "이 사건 고시에 절차적 하자가 없다고 본 원심판단은 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "보건복지부고시 제2020-183호로 「요양급여의 적용기준 및 방법에 관한 세부사항」(이하 ‘요양급여적용기준’이라 한다)을 개정함으로써 이 사건 약제의 요양급여대상 세부인정기준과 방법을 변경하였다" -/
+  /-- [s31] 원문: "이 사건과 같이 ‘고시’의 방법으로 불특정 다수인을 상대로 의무를 부과하거나 권익을 제한하는 처분" -/
   f1 : w.act = .generalNotice
   /-- [s15] 원문: "피고는 2020. 8. 26. 보건복지부고시 제2020-183호로" -/
   f2 : w.dispDate = 20200826
+  /-- [s33] 원문: "이 사건 고시에 따라 권익을 제한받는 자들은 이러한 과정을 통해 충분히 자신의 의견을 개진할 기회를 보장받았으므로" -/
+  f3 : w.opinionChance = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w := by
   have h : ¬ Adverse w := by simp [Adverse, hf.f1]
-  exact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩
+  have byNotice : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w :=
+    ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩
+  have byChance : ¬ OpinionUnlawful w := not_opinion_of_given w hf.f3
+  exact ⟨byNotice.1, byChance⟩
 
 #assert_no_extra_axioms holding
 
@@ -40,10 +45,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w ∧ ¬ Opini
 def model : World :=
   { World.base with
     act := .generalNotice
-    dispDate := 20200826 }
+    dispDate := 20200826
+    opinionChance := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
