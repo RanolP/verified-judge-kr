@@ -157,6 +157,7 @@
   "DelegationValid",
   "Authorized",
   "NoticeDefect",
+  "surchargeRate",
   "AmountWithin",
   "AmountOver",
   "properCondition",

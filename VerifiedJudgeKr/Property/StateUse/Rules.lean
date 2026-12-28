@@ -20,7 +20,7 @@ import VerifiedJudgeKr.Basic
 
 * 대상: 국유재산법 제7조·제72조(옛 제5조·제51조), 공유재산 및 물품 관리법 제6조·제81조(옛 지방재정법 제87조),
   도로법 제72조(옛 제80조의2·제94조), 하천법 제37조 제3항(옛 제33조).
-* 산정: 사용료·대부료의 100분의 120, 재산가액을 어느 때의 상태로 평가하는지, 사용료 조정의 배제, 점용료의 기준 토지.
+* 산정: 사용료·대부료의 100분의 120(옛 하천법·도로법은 점용료 상당액), 재산가액을 어느 때의 상태로 평가하는지, 사용료 조정의 배제, 점용료의 기준 토지.
 * 시효: 국유재산법 제73조의3, 국가재정법 제96조(옛 예산회계법 제96조·제98조), 지방재정법 제82조·제83조의 5년.
 * 다루지 않음: 점유취득시효, 세금, 점용허가의 요건 자체, 요율 구간, 분할납부.
 -/
@@ -490,13 +490,28 @@ def NoticeDefect (w : World) : Prop :=
 
 /-! ## 산정 -/
 
-/-- 변상금이 정당한 사용료·대부료·점용료의 100분의 120을 넘지 않는다(끝수를 버린 금액도 든다). -/
-def AmountWithin (w : World) : Prop :=
-  ∃ f s, w.properFee = some f ∧ w.levied = some s ∧ s * 100 ≤ f * 120
+/-- 정당한 사용료·대부료·점용료에 대한 변상금(옛 하천법·도로법에서는 부당이득금)의 비율(100분의 몇). 부과한 날로 정한다.
+* 하천: 1999. 8. 9. 시행 법률 제5893호가 점용료 등 상당액(옛 제33조 제3항, 2004두947)을 100분의 120으로 올렸다.
+  부칙 제2조: 시행 뒤 처음 부과·징수하는 변상금부터.
+* 도로: 같은 날 시행 법률 제5894호가 점용료 상당액(옛 제80조의2)을 100분의 120으로 올렸다. 부칙 제6조가 같은 꼴이다.
+* 국유: 1982. 4. 1. 시행 법률 제3482호부터 100분의 120(그 전은 대부료 상당액). 공유: 1988. 5. 1. 시행 지방재정법 전부개정부터.
+  그 전에 부과한 것은 적용례를 확인하지 못해 정하지 않는다.
+부과한 날을 모르면 정하지 않는다. 그때는 `AmountWithin`도 `AmountOver`도 나오지 않는다. -/
+def surchargeRate (w : World) : Option Int :=
+  match w.regime, w.levyDate with
+  | .river, some d => if d < 19990809 then some 100 else some 120
+  | .road, some d => if d < 19990809 then some 100 else some 120
+  | .state, some d => if d < 19820401 then none else some 120
+  | .localGov, some d => if d < 19880501 then none else some 120
+  | _, none => none
 
-/-- 변상금이 정당한 사용료·대부료·점용료의 100분의 120을 넘는다. -/
+/-- 부과액이 정당한 사용료·대부료·점용료에 그때의 비율(`surchargeRate`)을 곱한 금액을 넘지 않는다(끝수를 버린 금액도 든다). -/
+def AmountWithin (w : World) : Prop :=
+  ∃ f s r, w.properFee = some f ∧ w.levied = some s ∧ surchargeRate w = some r ∧ s * 100 ≤ f * r
+
+/-- 부과액이 정당한 사용료·대부료·점용료에 그때의 비율을 곱한 금액을 넘는다. -/
 def AmountOver (w : World) : Prop :=
-  ∃ f s, w.properFee = some f ∧ w.levied = some s ∧ f * 120 < s * 100
+  ∃ f s r, w.properFee = some f ∧ w.levied = some s ∧ surchargeRate w = some r ∧ f * r < s * 100
 
 /-- 재산가액을 평가할 때 바탕으로 삼아야 할 상태.
 * 국유: 2009. 7. 31. 전에는 [법리] 점유를 시작할 당시의 상태(94누2510, 97누4098). 그날 시행된 시행령(대통령령 제21641호)
@@ -716,12 +731,12 @@ theorem not_valuationWrong_of_right (w : World) (h : ValuationRight w) : ¬ Valu
   rw [hc] at hc'; rw [hp] at hp'
   cases hc'; cases hp'; exact hne rfl
 
-/-- 100분의 120 안이면서 넘을 수는 없다. -/
+/-- 정당한 금액 안이면서 넘을 수는 없다. -/
 theorem not_over_of_within (w : World) (h : AmountWithin w) : ¬ AmountOver w := by
-  obtain ⟨f, s, hf, hs, hle⟩ := h
-  rintro ⟨f', s', hf', hs', hlt⟩
-  rw [hf] at hf'; rw [hs] at hs'
-  cases hf'; cases hs'; exact absurd hlt (Int.not_lt.mpr hle)
+  obtain ⟨f, s, r, hf, hs, hr, hle⟩ := h
+  rintro ⟨f', s', r', hf', hs', hr', hlt⟩
+  rw [hf] at hf'; rw [hs] at hs'; rw [hr] at hr'
+  cases hf'; cases hs'; cases hr'; exact absurd hlt (Int.not_lt.mpr hle)
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -870,8 +885,23 @@ example :
   refine ⟨?_, ?_, ?_⟩ <;> simp [Authorized, DelegationValid, OwnAffair, World.base]
 
 /-- 100원의 사용료에는 120원까지다. -/
-example : AmountWithin { World.base with properFee := some 100, levied := some 120 } ∧
-    AmountOver { World.base with properFee := some 100, levied := some 121 } :=
-  ⟨⟨100, 120, rfl, rfl, by decide⟩, ⟨100, 121, rfl, rfl, by decide⟩⟩
+example : AmountWithin { World.base with levyDate := some 20100101, properFee := some 100, levied := some 120 } ∧
+    AmountOver { World.base with levyDate := some 20100101, properFee := some 100, levied := some 121 } :=
+  ⟨⟨100, 120, 120, rfl, rfl, rfl, by decide⟩, ⟨100, 121, 120, rfl, rfl, rfl, by decide⟩⟩
+
+/-- 하천·도로: 1999. 8. 8.까지 부과한 것은 점용료 100원에 120원이면 넘고(고치기 전에는 적법했다), 8. 9.부터는 넘지 않는다. -/
+example :
+    AmountOver { World.base with regime := .river, levyDate := some 19990808, properFee := some 100, levied := some 120 } ∧
+    AmountWithin { World.base with regime := .river, levyDate := some 19990808, properFee := some 100, levied := some 100 } ∧
+    AmountWithin { World.base with regime := .river, levyDate := some 19990809, properFee := some 100, levied := some 120 } ∧
+    AmountOver { World.base with regime := .road, levyDate := some 19990808, properFee := some 100, levied := some 120 } :=
+  ⟨⟨100, 120, 100, rfl, rfl, rfl, by decide⟩, ⟨100, 100, 100, rfl, rfl, rfl, by decide⟩,
+    ⟨100, 120, 120, rfl, rfl, rfl, by decide⟩, ⟨100, 120, 100, rfl, rfl, rfl, by decide⟩⟩
+
+/-- 부과한 날을 모르면 넘는다고도 넘지 않는다고도 하지 않는다. -/
+example (r : Regime) :
+    ¬ AmountWithin { World.base with regime := r, properFee := some 100, levied := some 110 } ∧
+    ¬ AmountOver { World.base with regime := r, properFee := some 100, levied := some 110 } := by
+  constructor <;> rintro ⟨_, _, _, _, _, h, _⟩ <;> cases r <;> simp [surchargeRate, World.base] at h
 
 end VJK.Property.StateUse
