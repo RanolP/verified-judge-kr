@@ -1,0 +1,152 @@
+{
+ "case": "93도1835",
+ "area": "badcheck2",
+ "module": "C93Do1835",
+ "source": "형사/대법원/대법원_1993-09-28_93도1835.md",
+ "source_sha256": "c3e6f1fa4d63cb5fbb18bd538366b0ed99e3a9737d2afca1e39c634182b03a39",
+ "court": "대법원",
+ "date": "1993-09-28",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제1항 제2호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 손홍익",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "부산지방법원 1993.6.23. 선고 93노877 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 확정한 바와 같이",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "피고인이 거래은행으로부터 거래정지처분을 받은 후에 수표를 발행한 이상 이는",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "부정수표단속법 제2조 제1항 제2호에 해당하는 범죄를 구성한다 할 것이고, 비록 이 사건 수표가 주장하는 바와 같이 수표법상 유효하다고 할 수 없다 하더라도 수표가 갖는 유통증권으로서의 실제적 기능에는 아무런 영향이 없다 할 것이며 이 사건 수표를 피해자와의 채권채무를 확인하기 위한 증표로 발행하였다 하더라도 그것만으로는 그 죄책을 면할 수 없다",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "할 것이므로 같은 취지의 원심판결은 정당하고 거기에 지적하는 바와 같은 법리의 오해나 채증법칙을 어긴 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "주장은 어느 것이나 이와 다른 견해에서 원심판결을 탓하는 것에 지나지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "그러므로 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 김용준(재판장) 윤관(주심) 김주한 천경송",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93도1835-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "거래정지처분 뒤 채권채무 확인의 증표로 수표를 발행한 것이 제2조 제1항 제2호의 죄가 되는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s12",
+    "quote": "같은 취지의 원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "부정수표단속법 제2조 제1항 제2호에 해당하는 범죄",
+     "prop": "w.charge = .illegal"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "피고인이 거래은행으로부터 거래정지처분을 받은 후에 수표를 발행한",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "수표를 발행한",
+     "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "거래정지처분을 받은 후에 수표를 발행한",
+     "prop": "w.illegalKind = some .afterSuspension"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.actDate = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "issue_is_delivery"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "거래정지처분을 받은 사정을 알면서 발행했다는(knewIllegal) 인정·판단 구절이 없다. 나머지 요건은 부분 증명했다.",
+   "note": "수표법상 유효하지 않다는 주장과 채권채무 확인의 증표로 발행했다는 주장은 죄책에 영향이 없다고 했다(s11). 규칙에도 그런 면책 사유가 없다.",
+   "model": "charge := .illegal\nrole := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension",
+   "partial": {
+    "goal": "InForce w ∧ Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w",
+    "proof": "exact ⟨by simp [InForce, ActSince, hf.f1, hf.f5], Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, Or.inl ⟨_, hf.f4⟩, by simp [CorpExcused, hf.f2]⟩"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}

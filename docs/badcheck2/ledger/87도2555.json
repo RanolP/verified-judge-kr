@@ -1,0 +1,115 @@
+{
+ "case": "87도2555",
+ "area": "badcheck2",
+ "module": "C87Do2555",
+ "source": "형사/대법원/대법원_1988-08-09_87도2555.md",
+ "source_sha256": "bac38e45cb842fa8223ebf73dab0d176f2e851a2b75152f1b9fa7daeb02290b4",
+ "court": "대법원",
+ "date": "1988-08-09",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울형사지방법원 1987.8.18. 선고 87노531 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "부정수표단속법 제2조 제2항의 범죄행위의 주체는 같은 규정 첫머리의 \"수표를 발행하거나 작성한 자\"의 문구를 같은 규정 끝머리의 \"......지급되지 아니하게 한 때\"라는 문구와 종합하여 살펴볼때 문제로 된 당해 수표의 발행자로 표시되어 있는 사람과 당해 수표의 수표요건을 작성한 사람 가운데에서 그 수표의 지급인과의 사이에 실질상으로 자금관계가 있는 사람만을 가리킨다 할 것이고 같은 규정의 발행이라는 뜻은 위에서 본 행위주체가 수표용지에 수표의 기본요건을 작성하여 상대방에 교부하는 행위를 일컫는다 할 것이므로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "원심이 선일자수표를 피고인이 실제로 작성하여 소외 채병률에게 넘긴 1980.12.30.을 발행일로 보고 그 선일자 수표상의 당초 발행일인 1981.6.30. 만을 피고인이 위 채병률의 양해아래 1981.12.30.로 고쳤다는 소론 1981.9. 초를 여기에서 말하는 발행한 날로 안본 것은 옳고 여기에는 소론과 같은 법리오해가 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "그리고 이와 같이 발행일에 관한 원심의 판단이 올바른 이상 원심이 같은 수표의 발행일자를 고쳐준 날을 그 무렵이라고 설시했다 해서 채증법칙위배로 인한 사실오인의 허물이라고 할 수도 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "결국 논지는 모두 이유없어 이 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 김주한(재판장) 이희창 배석",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87도2555-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "선일자수표의 발행일자를 고친 때가 제2조 제2항의 발행한 날인지",
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s8",
+    "quote": "여기에서 말하는 발행한 날로 안본 것은 옳고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제2조 제2항",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "당초 발행일인 1981.6.30. 만을 피고인이 위 채병률의 양해아래 1981.12.30.로 고쳤다",
+     "prop": "w.act = some .corrected"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "issue_is_delivery"
+   ],
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "법원은 발행한 날이 언제인지만 판단했고, 그것이 유무죄·면소 가운데 어떤 결론으로 이어지는지 판결문에 적혀 있지 않다. 발행일자를 고친 행위가 발행이 아니라는 부분만 증명했다.",
+   "note": "이 쟁점이 보는 행위는 1981. 9. 초의 발행일자 정정이다. 실제 발행은 1980. 12. 30.의 작성·교부다(s8). 법원은 발행일에 관한 결론을 냈고, 결론 분류(goals)에 맞는 것이 없어 undetermined로 적었다.",
+   "model": "act := some .corrected",
+   "partial": {
+    "goal": "¬ Issued w",
+    "proof": "simp [Issued, hf.f2]"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}

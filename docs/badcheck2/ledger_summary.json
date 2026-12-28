@@ -3,19 +3,19 @@
  "pending_cases": [],
  "sets": {
   "holdout": {
-   "issues": 21,
-   "sentences_used": 41,
+   "issues": 31,
+   "sentences_used": 69,
    "lower_court_premises": 0,
-   "unproved": 18,
-   "unproved:no_facts": 8,
-   "unproved:rule_gap": 5,
-   "unproved:court_undetermined": 1,
+   "unproved": 28,
+   "unproved:no_facts": 13,
+   "unproved:rule_gap": 6,
+   "unproved:court_undetermined": 4,
    "proved": 3,
    "assessments": 0,
    "proved_pure": 3,
    "unproved:vocab_gap": 2,
-   "partial": 3,
-   "unproved:other": 2
+   "partial": 8,
+   "unproved:other": 3
   }
  }
 }

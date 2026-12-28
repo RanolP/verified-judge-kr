@@ -1,0 +1,154 @@
+{
+ "case": "88도1406",
+ "area": "badcheck2",
+ "module": "C88Do1406",
+ "source": "형사/대법원/대법원_1988-12-06_88도1406.md",
+ "source_sha256": "7c2755f9e4f407bf3c43cf3ae04d169f6a7a64277ba8f20f9e6794df0dadcd4f",
+ "court": "대법원",
+ "date": "1988-12-06",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울형사지방법원 1988.6.24. 선고 88노1570 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  원심판결 이유에 의하면, 원심은 피고인이 1987.8.31.에 수표액면 금 179,734,880원의 당좌수표를 발행하여 그것이 제시기간내에 은행에 제시되었으나 예금부족으로 지급되지 아니한 사실을 인정하고 피고인을 벌금 200만원에 처하였는 바",
+   "class": "lower"
+  },
+  {
+   "id": "s7",
+   "text": "피고인이 그 수표가 지급거절된 다음 날에 그 수표금액을 은행에 입금하여 변제가 되게 하였다고 하더라도 피고인에게 일단 발생한 형사책임이 그것으로 인하여 소멸한다고 할 수는 없다(",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "당원 1983.10.25. 선고 83도2202 판결 참조).",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "따라서 원심판결에 소론과 같은 채증법칙위반, 심리미진, 법리오해의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "이에 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 윤영철(재판장) 박우동 이재성",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88도1406-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "지급거절된 다음 날 수표금액을 입금해 변제되게 한 것이 이미 성립한 죄책에 영향을 주는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s7",
+    "quote": "피고인에게 일단 발생한 형사책임이 그것으로 인하여 소멸한다고 할 수는 없다("
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제2조",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "피고인이 1987.8.31.에 수표액면 금 179,734,880원의 당좌수표를 발행하여",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s6",
+     "quote": "당좌수표를 발행하여",
+     "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f4",
+     "src": "s6",
+     "quote": "1987.8.31.에 수표액면 금 179,734,880원의 당좌수표를 발행하여",
+     "prop": "w.actDate = some 19870831"
+    },
+    {
+     "name": "f5",
+     "src": "s6",
+     "quote": "제시기간내에 은행에 제시되었으나",
+     "prop": "w.withinPeriod = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s6",
+     "quote": "예금부족으로 지급되지 아니한 사실",
+     "prop": "w.refusal = some .shortFunds"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.faceDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.amountBlank = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.filledOn = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "issue_is_delivery"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "발행할 때 지급되지 않으리라고 예견했다는 인정·판단 구절이 없다. 나머지 요건(행위 당시 법, 주체, 발행, 기간 안의 제시, 예금부족으로 인한 거절)은 부분 증명했다.",
+   "note": "지급거절 다음 날의 입금·변제가 죄의 성립에 영향이 없다는 점은 규칙의 Offense가 사후 변제를 요건으로 보지 않는 것과 맞는다. m1은 제2조라고만 적었고, 예금부족으로 지급되지 않았다는 s6의 사실이 제2항에 해당해 dishonor로 옮겼다.",
+   "model": "role := some .issuer\nact := some .delivered\nactDate := some 19870831\nwithinPeriod := some true\nrefusal := some .shortFunds",
+   "partial": {
+    "goal": "InForce w ∧ UnpaidCheck w ∧ RefusedForListedCause w",
+    "proof": "refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, ?_, ?_, ?_⟩, Or.inl hf.f6⟩\n· simp [PresentedInTime, hf.f7, hf.f5]\n· simp [FillExpired, hf.f9]\n· simp [OverAuthority, hf.f8]"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
