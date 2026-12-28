@@ -1,0 +1,15 @@
+{
+ "area": "prov288",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 1,
+   "sentences_used": 3,
+   "lower_court_premises": 0,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "same_case": 1
+  }
+ }
+}

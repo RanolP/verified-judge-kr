@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "prov288"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "prov288": {
+   "lean_dir": "VerifiedJudgeKr/Civil/ProvisionalCancel",
+   "rules_module": "VerifiedJudgeKr.Civil.ProvisionalCancel.Rules",
+   "lean_ns": "VJK.Civil.ProvisionalCancel",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/prov288",
+   "rows": 0,
+   "tsv": []
   }
  }
 }

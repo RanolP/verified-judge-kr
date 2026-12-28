@@ -57,7 +57,8 @@
   "moneySuffices",
   "grossHarm",
   "interested",
-  "specialBySubrogation"
+  "specialBySubrogation",
+  "coversBefore1990"
  ],
  "rule_predicates": [
   "dayNum",
@@ -83,8 +84,7 @@
   "Standing",
   "NoInterest",
   "ExecStarts",
-  "ExecLate",
-  "World"
+  "ExecLate"
  ],
  "doctrines": {
   "proof_in_period": {

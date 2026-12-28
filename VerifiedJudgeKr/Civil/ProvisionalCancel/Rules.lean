@@ -239,6 +239,8 @@ structure World where
   interested : Prop
   /-- [평가] 특별사정에 의한 가처분취소도 채권자대위로 신청할 수 있다(규칙이 정하지 않은 점). -/
   specialBySubrogation : Prop
+  /-- [평가] 1990. 9. 1. 전에 집행한 보전처분에도 그날 생긴 본안 미제소 취소사유가 적용된다(규칙이 정하지 않은 점). -/
+  coversBefore1990 : Prop
 
 /-! ## 기간 계산
 
@@ -353,12 +355,14 @@ def OrderDefault (w : World) : Prop :=
 
 | 기간이 시작한 날 | 기간 | 근거 |
 |---|---|---|
-| 2002. 7. 1. 전 | 10년 | 구 민사소송법 제706조 제2항, 민사집행법 부칙(제6627호) 제4조 |
-| 2002. 7. 1. ~ 2005. 7. 27. | 5년 | 법률 제7358호 전 제288조 제4항, 민사집행규칙 부칙(2005. 7. 28.) 제3조 |
+| 1990. 9. 1. ~ 2002. 6. 30. | 10년 | 구 민사소송법 제706조 제2항(법률 제4201호로 신설), 민사집행법 부칙(제6627호) 제4조 |
+| 2002. 7. 1. ~ 2005. 7. 27. | 5년 | 법률 제6627호 제288조 제4항, 민사집행규칙 부칙(2005. 7. 28.) 제3조 |
 | 2005. 7. 28. 이후 | 3년 | 제288조 제1항 제3호 |
 
 [법리] 어느 기간인지는 보전처분 신청일이나 취소신청일이 아니라 기간이 진행되기 시작한 때로 정한다(2010마1987, 2006카합44).
-보전명령이 종국판결로 선고됐으면 시행 뒤의 취소신청에도 종전 규정을 적용한다(부칙 제7358호 제2조 단서). -/
+보전명령이 종국판결로 선고됐으면 시행 뒤의 취소신청에도 종전 규정을 적용한다(부칙 제7358호 제2조 단서).
+1990. 9. 1. 전에는 이 취소사유가 없었다. 그 전에 집행한 보전처분에 미치는지는 법률 제4201호 부칙 제4조·제6조로 갈릴 수
+있어 `coversBefore1990`으로 받는다. -/
 
 /-- 날짜 `e`에 시작한 제소기간의 햇수. -/
 def suitYears (w : World) (e : Date) : Nat :=
@@ -366,6 +370,17 @@ def suitYears (w : World) (e : Date) : Nat :=
   else if e < 20050728 then 5
   else if w.form = some .judgment then 5
   else 3
+
+theorem suitYears_ten (w : World) {e : Date} (h : e < 20020701) : suitYears w e = 10 := by
+  simp [suitYears, h]
+
+theorem suitYears_five (w : World) {e : Date} (h1 : 20020701 ≤ e) (h2 : e < 20050728) : suitYears w e = 5 := by
+  simp [suitYears, Nat.not_lt.mpr h1, h2]
+
+theorem suitYears_three (w : World) {e : Date} (h : 20050728 ≤ e) (hf : w.form = some .decision) :
+    suitYears w e = 3 := by
+  have h1 : ¬ e < 20020701 := Nat.not_lt.mpr (Nat.le_trans (by decide) h)
+  simp [suitYears, h1, Nat.not_lt.mpr h, hf]
 
 /-- 제소기간이 `e`에 시작했다. -/
 def StartsOn (w : World) (e : Date) : Prop :=
@@ -379,7 +394,7 @@ def StartsOn (w : World) (e : Date) : Prop :=
 * [법리] 집행 전에 이미 본안의 소를 제기했으면 해당하지 않는다(2020마7039).
 * [법리] 기간 안에 청구기초가 같은 집행권원을 얻었으면 해당하지 않는다(2013마1412). -/
 def NoSuit (w : World) : Prop :=
-  ∃ e, StartsOn w e ∧
+  ∃ e, StartsOn w e ∧ (19900901 ≤ e ∨ w.coversBefore1990) ∧
     match w.action with
     | some (.suit d) => AfterYears e (suitYears w e) d
     | some (.title d) => AfterYears e (suitYears w e) d ∨ ¬ w.sameBasis
@@ -514,6 +529,7 @@ def World.base : World where
   grossHarm := False
   interested := False
   specialBySubrogation := False
+  coversBefore1990 := False
 
 /-! ## 경계와 반례 -/
 
@@ -545,11 +561,11 @@ example : ¬ AfterYears 20060703 3 20090703 ∧ AfterYears 20060703 3 20090704 :
 /-- 반례: 사유만 알고 나머지를 모르면 취소사유의 부정은 증명되지 않는다(부정되지 않는 세계가 있다). -/
 example : ¬ ∀ w : World, w.ground = some .noSuit → ¬ CancelGround w := fun h =>
   h { World.base with ground := some .noSuit, start := some (.executed 20060703), action := some (.noneFor 3) } rfl
-    ⟨20060703, rfl, by decide⟩
+    ⟨20060703, rfl, Or.inl (by decide), by decide⟩
 
 /-- 반례: 집행일만 알면 취소사유도 증명되지 않는다. -/
 example : ¬ ∀ w : World, w.ground = some .noSuit → w.start = some (.executed 20060703) → CancelGround w := fun h => by
-  obtain ⟨_, _, h2⟩ := h { World.base with ground := some .noSuit, start := some (.executed 20060703) } rfl rfl
+  obtain ⟨_, _, _, h2⟩ := h { World.base with ground := some .noSuit, start := some (.executed 20060703) } rfl rfl
   exact h2
 
 /-- 반례: 본안 패소가 확정됐다는 사실만으로는 모든 세계에서 사정변경이 서지 않는다. -/
