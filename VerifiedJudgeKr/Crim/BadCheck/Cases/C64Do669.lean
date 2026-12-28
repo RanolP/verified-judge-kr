@@ -22,24 +22,41 @@ namespace I1
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s7] 원문: "피고인들이 본건수표를 각각 발행한때에 그 수표가 이미 거래정지된때가 아니면 부정수표법제4조제1항, 제3항, 제2조제2호 위반의 범죄가 성립될수 없을뿐더러"
 
-**미증명** (vocab_gap): 적용 법조가 1961년 법의 제2조 제2호(거래정지처분을 받은 후 발행)·제4조인데, 적용 법조 어휘의 옛 법 항목은 제2조 제4호(예금부족)뿐이다. 새 법의 제2조 제1항으로 적으면 행위 당시 시행 전이라는 다른 이유로 불성립이 나오므로 적지 않았다. 일반사면도 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: suspension_after_issue
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s6] 원문: "1963. 9. 30" -/
-  f1 : w.actDate = some 19630930
+  /-- [s7] 원문: "부정수표법제4조제1항, 제3항, 제2조제2호 위반" -/
+  f1 : w.charge = .oldIllegal
+  /-- [s7] 원문: "은행으로부터 거래 정지처분을 받은후에 발행한 수표" -/
+  f2 : w.illegalKind = some .afterSuspension
+  /-- [s6] 원문: "1963. 9. 30, 같은해 10.12, 같은달 20, 같은해 11,10에" -/
+  f3 : w.actDate = some 19630930 ∨ w.actDate = some 19631012 ∨ w.actDate = some 19631020 ∨ w.actDate = some 19631110
   /-- [s6] 원문: "1963.11.22에 예금부족으로 거래은행이던 중소기업은행 광주지점으로부터 거래정지당한 사실" -/
-  f2 : w.suspendedOn = some 19631122
+  f4 : w.suspendedOn = some 19631122
+  /-- [s7] 원문: "본건수표가 그 발행된후 인 1963.11.22에 거래은행으로부터 거래 정지됨으로서" -/
+  f5 : w.groundFound = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
+  intro ⟨_, o⟩
+  simp only [hf.f1] at o
+  have g := o.2.2.1
+  rcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, hf.f5, h] at g
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    charge := .oldIllegal
+    illegalKind := some .afterSuspension
     actDate := some 19630930
-    suspendedOn := some 19631122 }
+    suspendedOn := some 19631122
+    groundFound := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

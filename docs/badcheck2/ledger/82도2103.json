@@ -148,16 +148,33 @@
      "src": "s20",
      "quote": "부정수표단속법 제2조 제2항 위반으로 기소된",
      "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "피고인 모르게 위 16매의 수표중 이 사건 7매의 수표에 액면금액을 기재하고 보관중이던 위 대표이사 직인을 날인하여 피고인 명의의 이 사건 7매의 수표를 발행한 사실",
+     "prop": "w.role = some .impersonated"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "",
-   "note": "수표 7매 묶음. 검사의 상고를 기각하여 무죄가 유지되었다.",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "양수인들이 피고인 모르게 금액을 적고 직인을 찍어 피고인 명의로 수표를 발행한 사실(s18)이 있으나, 다른 사람이 명의를 모용해 발행했고 피고인은 발행하지 않았다는 점을 적을 값이 없다. role의 corpSigner는 수표에 적힌 대표자를 모두 포함하여 오히려 주체로 보게 되고, outsider로 고르면 주체라는 쟁점의 결론을 전제로 받는 순환이 된다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "위 정영식 등은 피고인 모르게",
+     "prop": "¬ w.conspired"
+    }
+   ],
+   "doctrines_used": [
+    "impersonated_not_drawer"
+   ],
+   "status": "proved",
+   "model": "role := some .impersonated",
+   "note": "수표 7매. 다른 사람이 피고인 모르게 발행했다는 사실인정은 대법원이 수긍했다.",
+   "same_case_doctrine": [
+    "impersonated_not_drawer"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, ha.a1])"
   }
  ]
 }

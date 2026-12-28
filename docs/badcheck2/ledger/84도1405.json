@@ -134,7 +134,7 @@
    "model": "role := some .issuer\nact := some .delivered\nfaceDate := some (.on 19830430)",
    "partial": {
     "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
    },
    "same_case_doctrine": []
   }

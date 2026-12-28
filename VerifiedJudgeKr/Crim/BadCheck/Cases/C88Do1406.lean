@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : InForce w ∧ UnpaidCheck w ∧ RefusedForListedCause w := by
-  refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, ?_, ?_, ?_⟩, Or.inl hf.f6⟩
+  refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨by simp [Drawer, hf.f2], hf.f3, ?_, ?_, ?_⟩, Or.inl hf.f6⟩
   · simp [PresentedInTime, hf.f7, hf.f5]
   · simp [FillExpired, hf.f9]
   · simp [OverAuthority, hf.f8]

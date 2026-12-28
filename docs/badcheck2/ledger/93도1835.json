@@ -131,6 +131,12 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.actDate = none"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "거래정지처분을 받은 후에 수표를 발행한",
+     "prop": "w.groundFound = some true"
     }
    ],
    "assessments": [],
@@ -141,10 +147,10 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "거래정지처분을 받은 사정을 알면서 발행했다는(knewIllegal) 인정·판단 구절이 없다. 나머지 요건은 부분 증명했다.",
    "note": "수표법상 유효하지 않다는 주장과 채권채무 확인의 증표로 발행했다는 주장은 죄책에 영향이 없다고 했다(s11). 규칙에도 그런 면책 사유가 없다.",
-   "model": "charge := .illegal\nrole := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension",
+   "model": "charge := .illegal\nrole := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension\ngroundFound := some true",
    "partial": {
     "goal": "InForce w ∧ Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w",
-    "proof": "exact ⟨by simp [InForce, ActSince, hf.f1, hf.f5], Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, Or.inl ⟨_, hf.f4⟩, by simp [CorpExcused, hf.f2]⟩"
+    "proof": "exact ⟨by simp [InForce, ActSince, hf.f1, hf.f5], by simp [Drawer, hf.f2], hf.f3, by simp [IllegalGround, hf.f4, hf.f6], by simp [CorpExcused, hf.f2]⟩"
    },
    "same_case_doctrine": []
   }

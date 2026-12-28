@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 거래정지처분을 받은 사정을 알면서 발행했다는(knewIllegal) 인정·판단 구절이 없다. 나머지 요건은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "부정수표단속법 제2조 제1항 제2호에 해당하는 범죄" -/
   f1 : w.charge = .illegal
@@ -37,10 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.illegalKind = some .afterSuspension
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.actDate = none
+  /-- [s10] 원문: "거래정지처분을 받은 후에 수표를 발행한" -/
+  f6 : w.groundFound = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : InForce w ∧ Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w := by
-  exact ⟨by simp [InForce, ActSince, hf.f1, hf.f5], Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, Or.inl ⟨_, hf.f4⟩, by simp [CorpExcused, hf.f2]⟩
+  exact ⟨by simp [InForce, ActSince, hf.f1, hf.f5], by simp [Drawer, hf.f2], hf.f3, by simp [IllegalGround, hf.f4, hf.f6], by simp [CorpExcused, hf.f2]⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -50,10 +52,11 @@ def model : World :=
     charge := .illegal
     role := some .issuer
     act := some .delivered
-    illegalKind := some .afterSuspension }
+    illegalKind := some .afterSuspension
+    groundFound := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

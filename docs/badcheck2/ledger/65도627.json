@@ -130,7 +130,9 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "결과의 예견이 있었는지를 원심이 심리·판시하지 않았다고 하여 파기환송했다. 죄의 성립 여부는 결론을 내지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "foresight"
+   ]
   }
  ]
 }

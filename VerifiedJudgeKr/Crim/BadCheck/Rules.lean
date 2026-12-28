@@ -19,7 +19,7 @@ import VerifiedJudgeKr.Basic
 세계 하나는 피고인 한 사람과 수표 한 장(또는 같은 사정의 수표 묶음)이다.
 
 ## 다루지 않는 것
-어음·수표의 민사 시효와 소구, 친고죄 일반, 형량·죄수·몰수, 금융기관의 고발의무(제7조), 위조수표 행사.
+1966. 3. 29. 전 행위 가운데 구 제2조 제3호(`oldIllegal`은 제1호·제2호만 본다), 사면·공소시효, 어음·수표의 민사 시효와 소구, 친고죄 일반, 형량·죄수·몰수, 금융기관의 고발의무(제7조), 위조수표 행사.
 -/
 
 namespace VJK.Crim.BadCheck
@@ -30,6 +30,8 @@ namespace VJK.Crim.BadCheck
 inductive Charge
   /-- 1966. 3. 29. 전 법률의 예금부족 수표(구 제2조 제4호·제4조). -/
   | oldShort
+  /-- 1966. 3. 29. 전 법률의 가설인 명의 수표와 약정 없는·거래정지처분 뒤의 수표(구 제2조 제1호·제2호, 제4조). -/
+  | oldIllegal
   /-- 제2조 제1항(가공인물 명의, 계약 없음·거래정지 뒤 발행, 등록과 다른 서명). -/
   | illegal
   /-- 제2조 제2항(발행 뒤 제시기일에 지급되지 아니하게 함). -/
@@ -44,7 +46,7 @@ inductive Charge
 
 /-- 피고인이 그 수표에 대하여 가지는 지위(사실). -/
 inductive Role
-  /-- 자기 명의로 발행했다. -/
+  /-- 스스로 발행했다(자기 명의, 가공인물의 명의, 또는 판결문이 누구 명의인지 따로 적지 않은 경우). -/
   | issuer
   /-- 다른 사람의 승낙을 얻어 그 명의로 자기가 발행했다(명의차용인). -/
   | borrower
@@ -56,6 +58,8 @@ inductive Role
   | agent
   /-- 대리인이 발행한 수표의 본인이다(제3조 제2항). -/
   | principal
+  /-- 수표에 발행인이나 그 대표자로 적혀 있으나, 피고인 모르게 다른 사람이 그 명의를 모용해 발행했다. -/
+  | impersonated
   /-- 위의 어느 것도 아니다(소지인, 배서인, 제3자 등). -/
   | outsider
   deriving Repr, DecidableEq
@@ -76,24 +80,23 @@ inductive FaceDate
   | on (d : Date)
   /-- 발행일이 적혀 있지 않았다. -/
   | blank
-  /-- 달력에 없는 날이 적혀 있었다. -/
+  /-- 어느 날인지 정할 수 없는 기재였다(예: "1106월 6일"). 2월 30일처럼 말일로 읽을 수 있는 기재는 여기에 넣지 않는다.
+  발행일란 밖에 적은 날짜도 여기에 넣지 않고, 발행일란에 남은 날짜를 `on`으로 적는다. -/
   | notADate
-  /-- 새 날짜가 발행일란이 아닌 곳에 적혀 있어 문언으로 발행일을 하나로 정할 수 없었다. -/
-  | outsideBox
   deriving Repr, DecidableEq
 
-/-- 은행이 적은 지급거절 사유(사실). -/
+/-- 법원이 인정한 실제 지급거절 원인(사실). 은행이 적은 사유와 다르면 법원의 인정을 따른다. -/
 inductive Refusal
   | shortFunds
   /-- 거래정지처분(무거래). -/
   | suspended
   /-- 수표계약의 해제·해지. -/
   | terminated
-  /-- 그 밖의 사유(사고신고, 위조·변조 신고, 인감 상위, 형식 불비, 법적 지급제한 등). -/
+  /-- 그 밖의 사유(사고신고, 위조·변조 신고, 인감 상위, 형식 불비 등). -/
   | other
   deriving Repr, DecidableEq
 
-/-- 제2조 제1항 각 호의 사정(사실). -/
+/-- 제2조 제1항(구 제2조 제1호~제3호) 가운데 문제 된 호(사실: 공소사실이나 판결문이 지목한 것). -/
 inductive IllegalKind
   | fictitiousName
   | noContract
@@ -119,6 +122,8 @@ inductive Recovery
   | byDrawer
   /-- 공범이 수표를 회수했다. -/
   | byAccomplice
+  /-- 법원이 조문의 '회수'로 인정했으나 누가 회수했는지는 적지 않았다. -/
+  | byUnnamed
   /-- 수표는 돌려받지 못한 채 수표금 상당액을 변제공탁했다. -/
   | depositOnly
   /-- 수표는 돌려받지 못한 채 제권판결로 수표가 무효가 되었다. -/
@@ -127,7 +132,8 @@ inductive Recovery
   | notRecovered
   deriving Repr, DecidableEq
 
-/-- 처벌불원 의사를 표시한 사람(사실). 소지인인지는 의사를 표시한 때를 기준으로 본다. -/
+/-- **이 피고인에 대한** 처벌불원 의사를 표시한 사람(사실). 공범에 대한 의사표시는 적지 않는다(99도900).
+법원이 그 사람을 소지인으로 인정한 구절이 있을 때만 `holder`로 적는다. 소지인인지는 의사를 표시한 때를 기준으로 본다. -/
 inductive Wisher
   /-- 그때 수표를 실제로 소지한 사람(지급거절 뒤 환수받거나 양수해 소지한 사람을 포함한다). -/
   | holder
@@ -141,7 +147,7 @@ inductive Wisher
   | nobody
   deriving Repr, DecidableEq
 
-/-- 금융기관에 신고한 사람의 지위(사실). -/
+/-- 금융기관에 신고한 **피고인**의 지위(사실). 피고인이 다른 사람을 이용해 신고하게 했으면 신고 명의가 아니라 피고인의 지위를 적는다. -/
 inductive Reporter
   /-- 수표의 발행명의인(금융기관과 당좌예금계약을 맺은 사람). -/
   | drawer
@@ -161,6 +167,10 @@ inductive ForgeAct
   | alterWithoutAuthority
   /-- 백지수표를 보충권의 범위를 넘어 보충했다. -/
   | overfill
+  /-- 발행인의 날인이 없어 유효한 수표의 외관을 갖추지 못한 채로 두었다. -/
+  | unsealed
+  /-- 발행 관계는 그대로 두고 배서만 위조했다. -/
+  | endorsementOnly
   /-- 권한 있는 사람이 작성·변경했다. -/
   | authorized
   deriving Repr, DecidableEq
@@ -175,6 +185,10 @@ structure World where
   actDate : Option Date
   -- 제2조 제1항
   illegalKind : Option IllegalKind
+  /-- 법원이 그 호의 사정이 발행 당시 있었다/없었다고 인정했는지. -/
+  groundFound : Option Bool
+  /-- 대리인이 발행한 수표에 대리관계가 표시되어 있다. -/
+  agencyShown : Option Bool
   /-- 거래정지처분을 받은 날. -/
   suspendedOn : Option Date
   -- 제시와 지급거절
@@ -185,17 +199,21 @@ structure World where
   /-- 법원이 휴일(수표법 제60조)이나 외국 발행(제29조 제2항) 때문에 10일과 달리 인정한 제시기간의 마지막 날. -/
   periodLastDay : Option Date
   refusal : Option Refusal
+  /-- 회사정리법에 따른 보전처분 등 법률이 지급을 막는 처분이 있은 뒤에 제시되었다. -/
+  restrainedAtPresent : Option Bool
   -- 백지보충
   /-- 금액란을 백지로 발행했고 나중에 다른 사람이 보충했다. -/
   amountBlank : Option Bool
+  /-- 이 쟁점이 보는 것이 보충권을 넘는 초과 부분이다(쟁점의 범위). -/
+  aboutExcess : Option Bool
   /-- 보충권으로 적을 수 있는 가장 큰 금액(원). -/
   authorityMax : Option Nat
-  /-- 백지를 보충한 날. -/
+  /-- 백지로 둔 발행일을 보충한 날. 발행일이 아닌 백지의 보충일은 적지 않는다. -/
   filledOn : Option Date
-  /-- [평가] 백지보충권을 행사할 수 있게 된 날. -/
+  /-- [평가] 발행일의 백지보충권을 행사할 수 있게 된 날. -/
   fillableFrom : Option Date
   -- 제시되지 않으리라는 신뢰
-  /-- 수표가 제시되지 않으리라고 피고인이 믿었다는 사정이 있는지. -/
+  /-- 발행 당시 수표가 제시되지 않으리라고 피고인이 믿었다는 사정이 있는지. -/
   trustedNoPresent : Option Bool
   -- 소추조건
   /-- 판결 당시 제2조 제4항이 시행되고 있다(법원이 그 조항을 시행된 법으로 적용하거나 적었다). -/
@@ -234,13 +252,15 @@ structure World where
   overPart : Prop
   /-- [평가] 법인이 위반을 막기 위하여 상당한 주의와 감독을 게을리하지 않았다(제3조 제1항 단서). -/
   corpCare : Prop
+  /-- 판결 당시 제3조 제1항 단서가 시행되고 있고 법원이 이를 행위에 적용했다(형법 제1조 제2항). -/
+  provisoApplied : Option Bool
   /-- [평가] 수표금액의 지급 또는 거래정지처분을 면할 목적이 있다. -/
   evadePurpose : Prop
   /-- [평가] 신고 내용이 허위임을 알았다. -/
   knewFalse : Prop
   /-- [평가] 위조·변조의 고의(권한이 없음을 알았다). -/
   forgeIntent : Prop
-  /-- 이 쟁점이 보는 금액(원). 보충권의 범위와 비교하는 데만 쓴다. -/
+  /-- 보충되어 수표에 적힌 전체 금액(원). -/
   amount : Option Nat
 
 /-! ## 날짜 계산 -/
@@ -272,23 +292,30 @@ def ActSince (w : World) (d : Date) : Prop :=
 def InForce (w : World) : Prop :=
   match w.charge with
   | .oldShort => ActSince w 19610901 ∧ (∀ a, w.actDate = some a → a < 19660329)
+  | .oldIllegal => ActSince w 19610901 ∧ (∀ a, w.actDate = some a → a < 19660329)
   | .forgery => ActSince w 19610901
   | _ => ActSince w 19660329
 
 /-! ## 주체와 발행 -/
 
 /-- 수표를 발행하거나 작성한 자로서 책임을 진다: 발행한 사람(제2조), 법인의 대표자·작성자와 법인(제3조 제1항),
-대리인과 본인(제3조 제2항), 또는 그와 공모한 공동정범(형법 제30조). -/
+대리인과 본인(제3조 제2항), 또는 그와 공모한 공동정범(형법 제30조).
+* 법인 자신의 책임은 1966. 3. 29.부터다. 1961년 법 제4조 제2항은 대표자·작성자만 처벌했다.
+* [법리] 제3조 제2항의 대리인은 대리관계를 표시해 발행한 사람이다(80도1603).
+* [법리] 명의를 모용당한 사람은 발행·작성한 자가 아니다(83도2565). -/
 def Drawer (w : World) : Prop :=
-  (∃ r, w.role = some r ∧ r ≠ .outsider) ∨ w.conspired
+  (match w.role with
+   | some .issuer | some .borrower | some .corpSigner => True
+   | some .corp => w.charge ≠ .oldShort ∧ w.charge ≠ .oldIllegal
+   | some .agent | some .principal => w.agencyShown = some true
+   | some .impersonated | some .outsider | none => False) ∨ w.conspired
 
 /-- [법리] 발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이다. 이미 발행된 수표의 정정(2000도2840)과
 백지보충(2002도4464, 2003도6631)은 발행이 아니다. -/
 def Issued (w : World) : Prop := w.act = some .delivered
 
-/-- 제3조 제1항 단서가 적용된다: 2010. 3. 24. 이후의 행위. 그 전 행위에 형법 제1조 제2항으로 미치는지는
-이 영역에서 확인하지 못해 옮기지 않았다. -/
-def CareProviso (w : World) : Prop := ∃ a, w.actDate = some a ∧ 20100324 ≤ a
+/-- 제3조 제1항 단서가 적용된다: 2010. 3. 24. 이후의 행위이거나, 그 전 행위에 법원이 단서를 적용했다. -/
+def CareProviso (w : World) : Prop := (∃ a, w.actDate = some a ∧ 20100324 ≤ a) ∨ w.provisoApplied = some true
 
 /-- 법인이 상당한 주의와 감독을 다해 벌금형을 면한다. 법인 자신의 책임에만 적용한다. -/
 def CorpExcused (w : World) : Prop := w.role = some .corp ∧ CareProviso w ∧ w.corpCare
@@ -302,12 +329,11 @@ def CorpExcused (w : World) : Prop := w.role = some .corp ∧ CareProviso w ∧ 
   하지 않으려고, 날짜가 10일을 넘은 때의 부정 결론은 법원이 기간을 넘겼다고 인정한 구절(`withinPeriod = some false`)이 있어야 나온다.
 * 날짜를 모르면 법원의 직접 인정(`withinPeriod`)을 따른다.
 * [법리] 문언으로 발행일을 정할 수 없으면 제시기간을 지켰는지 확정할 수 없어 적법한 제시가 아니다
-  (98도3013, 2003도3099, 94도3155의 전제). -/
+  (98도3013, 2003도3099). -/
 def PresentedInTime (w : World) : Prop :=
   match w.faceDate with
   | some .blank => False
   | some .notADate => False
-  | some .outsideBox => False
   | some (.on d) =>
     (match w.presentDate with
      | some p => dayNum p ≤ dayNum d + 10 ∨
@@ -319,13 +345,20 @@ def PresentedInTime (w : World) : Prop :=
 def RefusedForListedCause (w : World) : Prop :=
   w.refusal = some .shortFunds ∨ w.refusal = some .suspended ∨ w.refusal = some .terminated
 
+/-- [법리] 보전처분이 있은 뒤에 제시되었으면 은행이 예금부족이라고 적었어도 거절은 법률이 가한 지급제한에 따른 것이어서
+제2조 제2항의 죄가 되지 않는다(90도1317). -/
+def LegalRestraint (w : World) : Prop := w.restrainedAtPresent = some true
+
 /-! ## 백지보충 -/
 
 /-- [법리] 보충권의 범위를 넘는 금액 부분이다(94도2464, 98도180, 99도1201).
-범위 안의 금액에는 책임을 지므로, 이 쟁점이 보는 금액 부분에 대해서만 말한다. -/
+범위 안의 금액에는 책임을 지므로, 이 쟁점이 보는 금액 부분에 대해서만 말한다.
+권한의 상한과 적힌 금액을 알면 비교하고, 모르면 법원의 평가(`overPart`)를 따른다. -/
 def OverAuthority (w : World) : Prop :=
   w.amountBlank = some true ∧
-    (w.overPart ∨ ∃ m n, w.authorityMax = some m ∧ w.amount = some n ∧ m < n)
+    match w.authorityMax, w.amount with
+    | some m, some n => m < n ∧ w.aboutExcess = some true
+    | _, _ => w.overPart
 
 /-- [법리] 백지보충권을 행사할 수 있는 때부터 6개월이 지난 뒤 보충했다(2001도206). -/
 def FillExpired (w : World) : Prop :=
@@ -346,9 +379,13 @@ def Mens (w : World) : Prop := w.foresaw ∧ ¬ TrustExcuse w
 def UnpaidCheck (w : World) : Prop :=
   Drawer w ∧ Issued w ∧ PresentedInTime w ∧ ¬ FillExpired w ∧ ¬ OverAuthority w
 
-/-- 제2조 제1항 각 호의 하나. 거래정지처분일과 발행일을 알면 처분이 발행보다 먼저여야 한다(같은 날은 직접 인정이 필요하다). -/
+/-- 문제 된 호의 사정이 있다. 거래정지처분일과 발행일을 알면 처분이 발행보다 먼저여야 한다(같은 날은 직접 인정이 필요하다). -/
 def IllegalGround (w : World) : Prop :=
-  (∃ k, w.illegalKind = some k) ∨ ∃ s a, w.suspendedOn = some s ∧ w.actDate = some a ∧ s < a
+  match w.illegalKind with
+  | none => False
+  | some .afterSuspension =>
+    w.groundFound = some true ∨ ∃ s a, w.suspendedOn = some s ∧ w.actDate = some a ∧ s < a
+  | some _ => w.groundFound = some true
 
 /-- 제4조의 주체다.
 [법리] 수표금액의 지급책임을 지거나 거래정지처분을 받는 발행명의인만 주체가 된다. 명의차용인이나 제3자는
@@ -357,7 +394,9 @@ def IllegalGround (w : World) : Prop :=
 def ReportSubject (w : World) : Prop :=
   w.reporter = some .drawer ∨ w.reporter = some .drawerCorpRep ∨ w.conspired
 
-/-- 발행 관계의 위조·변조다. 보충권을 넘은 보충도 위조다(94도2464, 99도1201).
+/-- 발행 관계의 위조·변조다. 보충권을 넘은 보충을 제5조의 위조로 보는 것은 해석이다(94도2464, 99도1201은 유가증권위조죄라고만 했다).
+[법리] 발행인의 날인이 없어 유효한 수표의 외관을 갖추지 못했으면 위조가 아니다(85도1501).
+배서만의 위조는 넣지 않았다(2019도12022).
 제5조는 형법 제214조와 달리 행사할 목적을 요건으로 적지 않는다. -/
 def ForgedCheck (w : World) : Prop :=
   w.forgeAct = some .makeWithoutAuthority ∨ w.forgeAct = some .alterWithoutAuthority ∨ w.forgeAct = some .overfill
@@ -367,9 +406,10 @@ def Offense (w : World) : Prop :=
   InForce w ∧
   match w.charge with
   | .oldShort => UnpaidCheck w ∧ w.refusal = some .shortFunds ∧ Mens w
+  | .oldIllegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.illegalKind ≠ some .signatureMismatch ∧ w.knewIllegal
   | .illegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.knewIllegal ∧ ¬ CorpExcused w
-  | .dishonor => UnpaidCheck w ∧ RefusedForListedCause w ∧ Mens w ∧ ¬ CorpExcused w
-  | .negligent => UnpaidCheck w ∧ RefusedForListedCause w ∧ w.careless ∧ ¬ TrustExcuse w ∧ ¬ CorpExcused w
+  | .dishonor => UnpaidCheck w ∧ RefusedForListedCause w ∧ Mens w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w
+  | .negligent => UnpaidCheck w ∧ RefusedForListedCause w ∧ w.careless ∧ ¬ TrustExcuse w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w
   | .falseReport => ReportSubject w ∧ w.reportedToBank = some true ∧ w.reportFalse = some true ∧
       w.knewFalse ∧ w.evadePurpose
   | .forgery => ForgedCheck w ∧ w.forgeIntent
@@ -393,7 +433,7 @@ def InTime (w : World) (t : Option Timing) (on : Option Date) : Prop :=
 
 /-- [법리] 발행인·작성자나 공범이 수표를 회수했다(공범의 회수: 99도900).
 수표를 돌려받지 않은 변제공탁(94도789)과 제권판결(95도1971)은 회수가 아니다. -/
-def Recovered (w : World) : Prop := w.recovery = some .byDrawer ∨ w.recovery = some .byAccomplice
+def Recovered (w : World) : Prop := w.recovery = some .byDrawer ∨ w.recovery = some .byAccomplice ∨ w.recovery = some .byUnnamed
 
 /-- [법리] 처벌불원 의사는 표시할 당시의 소지인이 해야 한다. 환수받은 뒤 분실했으면 분실 당시의 소지인이 할 수 있다
 (95도1836, 98도3013, 2000도123). 발행인·공범은 여기의 소지인이 아니다(99도900). -/
@@ -445,6 +485,10 @@ theorem not_offense_of_other_cause (w : World) (hc : w.charge = .dishonor) (h : 
   intro ⟨_, o⟩; simp only [hc] at o
   have := o.2.1; simp [RefusedForListedCause, h] at this
 
+theorem not_offense_of_restraint (w : World) (hc : w.charge = .dishonor) (h : w.restrainedAtPresent = some true) :
+    ¬ Offense w := by
+  intro ⟨_, o⟩; simp only [hc] at o; exact o.2.2.2.2 h
+
 theorem not_offense_of_not_subject (w : World) (hc : w.charge = .falseReport) (h : ¬ ReportSubject w) :
     ¬ Offense w := by
   intro ⟨_, o⟩; simp only [hc] at o; exact h o.1
@@ -475,14 +519,18 @@ def World.base : World where
   act := none
   actDate := none
   illegalKind := none
+  groundFound := none
   suspendedOn := none
+  agencyShown := none
   faceDate := none
   presentDate := none
   withinPeriod := none
   periodLastDay := none
   refusal := none
+  restrainedAtPresent := none
   amountBlank := none
   authorityMax := none
+  aboutExcess := none
   filledOn := none
   fillableFrom := none
   trustedNoPresent := none
@@ -506,6 +554,7 @@ def World.base : World where
   knewIllegal := False
   overPart := False
   corpCare := False
+  provisoApplied := none
   evadePurpose := False
   knewFalse := False
   forgeIntent := False
@@ -524,7 +573,7 @@ def full : World :=
 /-- 10일째(3. 11.) 제시는 기간 안이다. -/
 example : Offense full := by
   simp [Offense, InForce, ActSince, UnpaidCheck, Drawer, Issued, PresentedInTime, FillExpired, OverAuthority,
-    RefusedForListedCause, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
+    RefusedForListedCause, LegalRestraint, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
 
 /-- 11일째(3. 12.) 제시는 기간 밖이다(휴일 등으로 늘어난 사정이 없는 구체적 세계). -/
 example : ¬ Offense { full with presentDate := some 20000312 } :=
@@ -577,7 +626,7 @@ example : ¬ Barred { full with charge := .forgery, recovery := some .byDrawer, 
   not_barred_of_charge _ (by simp) (by simp)
 
 /-- 법인 면책 단서는 2010. 3. 24. 행위부터이고, 대표자에게는 적용되지 않는다. -/
-example : ¬ CareProviso { full with actDate := some 20100323 } := by simp [CareProviso]
+example : ¬ CareProviso { full with actDate := some 20100323 } := by simp [CareProviso, full, World.base]
 example : CorpExcused { full with role := some .corp, corpCare := True, actDate := some 20100324 } := by
   simp [CorpExcused, CareProviso]
 example : ¬ CorpExcused { full with role := some .corpSigner, corpCare := True, actDate := some 20100324 } := by
@@ -598,11 +647,30 @@ example : ¬ (∀ w : World, w.charge = .dishonor → w.act = some .delivered �
   intro h
   refine h full rfl rfl rfl ?_
   simp [Offense, InForce, ActSince, UnpaidCheck, Drawer, Issued, PresentedInTime, FillExpired, OverAuthority,
-    RefusedForListedCause, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
+    RefusedForListedCause, LegalRestraint, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
 example : ¬ (∀ w : World, w.charge = .dishonor → w.act = some .delivered → w.refusal = some .shortFunds → Offense w) := by
   intro h
   have := h { full with foresaw := False } rfl rfl rfl
   simp [Offense, Mens, full, World.base] at this
+
+/-- 법인 자신은 1966. 3. 29. 전 법으로 처벌되지 않는다. -/
+example : ¬ Drawer { full with charge := .oldShort, role := some .corp } := by simp [Drawer, full, World.base]
+
+/-- 명의차용인이 고의 없는 대표이사를 이용해 허위신고를 하게 한 경우(2002도5939의 유형)는 죄가 되지 않는다. -/
+example : ¬ Offense { full with charge := .falseReport, reporter := some .borrower, reportedToBank := some true, reportFalse := some true, knewFalse := True, evadePurpose := True } :=
+  not_offense_of_not_subject _ rfl (by simp [ReportSubject, full, World.base])
+
+/-- 권한 100, 기재 101: 전체를 보는 쟁점은 막히지 않고 초과 부분만 막힌다. 권한과 같은 금액이면 초과 부분이 없다. -/
+example : ¬ OverAuthority { full with amountBlank := some true, authorityMax := some 100, amount := some 101 } := by
+  simp [OverAuthority, full, World.base]
+example : OverAuthority { full with amountBlank := some true, authorityMax := some 100, amount := some 101, aboutExcess := some true } := by
+  simp [OverAuthority]
+example : ¬ OverAuthority { full with amountBlank := some true, authorityMax := some 100, amount := some 100, aboutExcess := some true } := by
+  simp [OverAuthority]
+
+/-- 거래정지처분일과 발행일: 처분이 먼저여야 하고 같은 날은 날짜만으로 정하지 않는다. -/
+example : IllegalGround { full with illegalKind := some .afterSuspension, suspendedOn := some 19991231 } := by simp [IllegalGround, full, World.base]
+example : ¬ IllegalGround { full with illegalKind := some .afterSuspension, suspendedOn := some 20000101 } := by simp [IllegalGround, full, World.base]
 
 /-- 회수에 관해 말이 없으면 공소기각 사유가 있는지 없는지 정해지지 않는다. -/
 example : ¬ (∀ w : World, w.charge = .dishonor → w.recovery = some .depositOnly → ¬ Barred w) := by

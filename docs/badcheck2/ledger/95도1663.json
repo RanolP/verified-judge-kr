@@ -134,7 +134,7 @@
      "name": "f2",
      "src": "s14",
      "quote": "이 사건 수표가 피고인의 의사에 의하여 발행되어",
-     "prop": "∃ r, w.role = some r ∧ r ≠ .outsider"
+     "prop": "w.role = some .issuer"
     },
     {
      "name": "f3",
@@ -157,10 +157,9 @@
    "unproved_reason": "발행과 유통 제공은 인정되었으나 판례내용에 제시기간 안의 제시, 지급거절 사유, 발행 당시의 예견을 말하는 구절이 없다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inl hf.f2, hf.f3⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
    },
    "note": "참조조문은 제2조 제1항과 제2항을 함께 적지만 판단은 \"지급되지 아니한 데에 대한 책임\"(제2항)이다. 발행한도액 초과와 제3자의 유용은 규칙의 요건이 아니어서 책임에 영향이 없다. 명의는 판결문이 적지 않아 역할을 특정하지 않았다.",
-   "consistent_proof": "refine ⟨?_, ⟨.issuer, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
    "same_case_doctrine": []
   }
  ]

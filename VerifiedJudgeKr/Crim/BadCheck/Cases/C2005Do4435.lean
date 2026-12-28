@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.recoveryTiming = some .beforeIndictment
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨Or.inr hf.f3, by simp [InTime, hf.f4]⟩⟩
+  exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], by simp [InTime, hf.f4]⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -60,11 +60,9 @@ namespace I2
 
 법원의 결론: 제2조 제4항에 따라 공소를 제기할 수 없다
 [s158] 원문: "이 부분 공소를 각 기각한다"
-
-**미증명** (no_facts): 수표가 회수되었다고만 적고 누가 회수했는지 말하지 않는다. Recovered는 발행인 쪽이나 공범의 회수를 요구한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s83] 원문: "당좌수표 7장을 발행하여 지급되지 아니하게 하고" -/
   f1 : w.charge = .dishonor
@@ -74,22 +72,24 @@ structure Findings (w : World) : Prop where
   f3 : w.recoveredOn = some 19990706
   /-- [s157] 원문: "공소제기 전에 회수되었고" -/
   f4 : w.recoveryTiming = some .beforeIndictment
+  /-- [s83] 원문: "이미 회수된 사실이 인정되므로" -/
+  f5 : w.recovery = some .byUnnamed
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : BarApplies w ∧ InTime w w.recoveryTiming w.recoveredOn := by
-  exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, by simp [InTime, hf.f4]⟩
+theorem holding (w : World) (hf : Findings w) : Barred w := by
+  exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f5], by simp [InTime, hf.f4]⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     barInForceAtRuling := some true
     recoveredOn := some 19990706
-    recoveryTiming := some .beforeIndictment }
+    recoveryTiming := some .beforeIndictment
+    recovery := some .byUnnamed }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

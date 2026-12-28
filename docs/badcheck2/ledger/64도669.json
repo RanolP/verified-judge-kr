@@ -75,26 +75,50 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s6",
-     "prop": "w.actDate = some 19630930",
-     "quote": "1963. 9. 30",
-     "note": "네 발행일 가운데 첫 수표"
+     "src": "s7",
+     "quote": "부정수표법제4조제1항, 제3항, 제2조제2호 위반",
+     "prop": "w.charge = .oldIllegal"
     },
     {
      "name": "f2",
+     "src": "s7",
+     "quote": "은행으로부터 거래 정지처분을 받은후에 발행한 수표",
+     "prop": "w.illegalKind = some .afterSuspension",
+     "note": "문제 된 호를 말할 뿐이고 그 사정이 있었다는 뜻이 아니다."
+    },
+    {
+     "name": "f3",
      "src": "s6",
-     "prop": "w.suspendedOn = some 19631122",
-     "quote": "1963.11.22에 예금부족으로 거래은행이던 중소기업은행 광주지점으로부터 거래정지당한 사실"
+     "quote": "1963. 9. 30, 같은해 10.12, 같은달 20, 같은해 11,10에",
+     "prop": "w.actDate = some 19630930 ∨ w.actDate = some 19631012 ∨ w.actDate = some 19631020 ∨ w.actDate = some 19631110",
+     "note": "수표 네 묶음의 발행일이고, 어느 것이든 결론이 같다."
+    },
+    {
+     "name": "f4",
+     "src": "s6",
+     "quote": "1963.11.22에 예금부족으로 거래은행이던 중소기업은행 광주지점으로부터 거래정지당한 사실",
+     "prop": "w.suspendedOn = some 19631122"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "본건수표가 그 발행된후 인 1963.11.22에 거래은행으로부터 거래 정지됨으로서",
+     "prop": "w.groundFound = some false",
+     "note": "거래정지가 발행 뒤라는 사실이다. 다툰 것은 그런 수표가 제2조 제2호에 드는지라는 해석이다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "note": "수표 네 장(1963. 9. 30., 10. 12., 10. 20., 11. 10. 발행) 가운데 첫 장을 본다. 네 장 모두 거래정지 전에 발행되어 결론이 같다. 주문은 일반사면을 이유로 한 면소를 유지한 것이고, 여기서는 구 제2조 제2호·제4조 죄의 성립에 관한 판단을 옮겼다.",
-   "model": "actDate := some 19630930\nsuspendedOn := some 19631122",
-   "status": "unproved",
-   "unproved_kind": "vocab_gap",
-   "unproved_reason": "적용 법조가 1961년 법의 제2조 제2호(거래정지처분을 받은 후 발행)·제4조인데, 적용 법조 어휘의 옛 법 항목은 제2조 제4호(예금부족)뿐이다. 새 법의 제2조 제1항으로 적으면 행위 당시 시행 전이라는 다른 이유로 불성립이 나오므로 적지 않았다. 일반사면도 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "suspension_after_issue"
+   ],
+   "note": "거래정지처분이 발행보다 뒤라는 것은 날짜로 계산했다. 법원은 일반사면으로 면소된다고도 했는데 사면은 다루지 않았다.",
+   "model": "charge := .oldIllegal\nillegalKind := some .afterSuspension\nactDate := some 19630930\nsuspendedOn := some 19631122\ngroundFound := some false",
+   "status": "proved",
+   "same_case_doctrine": [
+    "suspension_after_issue"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "intro ⟨_, o⟩\nsimp only [hf.f1] at o\nhave g := o.2.2.1\nrcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, hf.f5, h] at g"
   }
  ]
 }

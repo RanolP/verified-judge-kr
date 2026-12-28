@@ -22,21 +22,29 @@ namespace I1
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s9] 원문: "부정수표단속법상의 수표위조의 기수가 된다고 볼 수 없다고 한 원심판단은 정당하고"
 
-**미증명** (rule_gap): 법원은 발행인의 날인이 없는 가계수표는 일반인이 진정한 것으로 오신할 정도의 형식과 외관을 갖추지 못해 위조의 기수가 아니라고 보았다(s8). 규칙의 ForgedCheck에는 형식·외관 요건이 없고, 날인이 없다는 사실을 옮길 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: unsealed_not_forged
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "부정수표단속법상의 수표위조" -/
   f1 : w.charge = .forgery
+  /-- [s8] 원문: "원심이 확정한 바와 같이 발행인의 날인이 없는 것" -/
+  f2 : w.forgeAct = some .unsealed
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
+  exact not_offense_of_not_forged w hf.f1 (by simp [ForgedCheck, hf.f2])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    charge := .forgery }
+    charge := .forgery
+    forgeAct := some .unsealed }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

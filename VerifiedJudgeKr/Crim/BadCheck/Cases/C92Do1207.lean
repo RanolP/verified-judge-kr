@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w ∧ PresentedInTime w := by
-  exact ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, by simp [PresentedInTime, hf.f4, hf.f5, dayNum]⟩
+  exact ⟨by simp [Drawer, hf.f2], hf.f3, by simp [PresentedInTime, hf.f4, hf.f5, dayNum]⟩
 
 #assert_no_extra_axioms partial_holding
 

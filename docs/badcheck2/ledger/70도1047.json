@@ -122,7 +122,7 @@
    "unproved_reason": "순환: 부도의 예견이 다툰 점인데, 예견했다는 것은 이 법원의 결론 구절로만 받을 수 있다. 회사 부채 등의 사정에서 예견을 끌어내는 규칙은 없다.",
    "partial": {
     "goal": "Drawer w ∧ RefusedForListedCause w",
-    "proof": "exact ⟨Or.inl ⟨_, hf.f1, by simp⟩, Or.inl hf.f2⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f1], Or.inl hf.f2⟩"
    },
    "same_case_doctrine": []
   }

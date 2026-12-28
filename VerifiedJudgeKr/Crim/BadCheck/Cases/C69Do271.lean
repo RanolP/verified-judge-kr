@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 거래정지처분을 받은 사정을 알면서 발행했다고 인정한 구절이 없다. 제1항의 죄책을 진다는 결론에서 거꾸로 읽어 넣으면 순환이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여" -/
   f1 : w.role = some .issuer
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.act = some .delivered
   /-- [s9] 원문: "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여" -/
   f3 : w.illegalKind = some .afterSuspension
+  /-- [s9] 원문: "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여" -/
+  f4 : w.groundFound = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w := by
-  exact ⟨Or.inl ⟨_, hf.f1, by simp⟩, hf.f2, Or.inl ⟨_, hf.f3⟩, by simp [CorpExcused, hf.f1]⟩
+  exact ⟨by simp [Drawer, hf.f1], hf.f2, by simp [IllegalGround, hf.f3, hf.f4], by simp [CorpExcused, hf.f1]⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     role := some .issuer
     act := some .delivered
-    illegalKind := some .afterSuspension }
+    illegalKind := some .afterSuspension
+    groundFound := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -76,7 +79,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w := by
-  exact ⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3⟩
+  exact ⟨by simp [Drawer, hf.f2], hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 

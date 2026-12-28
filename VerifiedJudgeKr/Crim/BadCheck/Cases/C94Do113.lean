@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: bar_pending
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고인이 발행하여 지급되지 아니하게 하였다는 이 사건 각 수표 4매" -/
   f1 : w.charge = .dishonor ∨ w.charge = .negligent
@@ -33,14 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.barInForceAtRuling = some true
   /-- [s7] 원문: "공소제기 전에 회수된 것으로 보이는바" -/
   f3 : w.recoveryTiming = some .beforeIndictment
+  /-- [s7] 원문: "공소제기 전에 회수된 것으로 보이는바" -/
+  f4 : w.recovery = some .byUnnamed
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s7] 원문: "회수되어 공소기각의 대상이 된 각 부정수표단속법위반의 죄" -/
-  a1 : Recovered w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨ha.a1, by simp [InTime, hf.f3]⟩⟩
+theorem holding (w : World) (hf : Findings w) : Barred w := by
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f4], by simp [InTime, hf.f3]⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +46,11 @@ def model : World :=
   { World.base with
     charge := .dishonor
     barInForceAtRuling := some true
-    recovery := some .byDrawer
+    recovery := some .byUnnamed
     recoveryTiming := some .beforeIndictment }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Recovered]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

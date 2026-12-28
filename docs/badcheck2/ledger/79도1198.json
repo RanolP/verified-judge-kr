@@ -173,7 +173,7 @@
    "unproved_reason": "순환: 부도에 관한 고의가 다툰 점인데, 고의가 있었다는 것은 이 법원의 결론 구절로만 받을 수 있다. 예금과 확보책이 없었다는 사정에서 예견을 끌어내는 규칙은 없다.",
    "partial": {
     "goal": "UnpaidCheck w ∧ RefusedForListedCause w",
-    "proof": "refine ⟨⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]"
+    "proof": "refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]"
    },
    "same_case_doctrine": []
   },
@@ -240,32 +240,24 @@
      "name": "f9",
      "src": "whole",
      "prop": "w.amountBlank = none"
-    },
-    {
-     "name": "f10",
-     "src": "whole",
-     "prop": "w.trustedNoPresent = none",
-     "note": "발행일자 전에 제시하지 않기로 한 특약은 나오지만, 수표가 아예 제시되지 않으리라고 피고인이 믿었다는 사정은 나오지 않는다"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s13",
-     "prop": "w.foresaw",
-     "quote": "피고인은 본건 수표를 발행할 때에 수표 부도에 관한 고의가 있었다"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "foresight",
-    "trust_excuse"
+    "early_presentment"
    ],
-   "note": "액면 1,000만 원의 선일자수표 한 장을 본다. 이 쟁점은 발행일자 전에 제시되어도 죄가 되는지이고, 적법한 제시는 날짜에서 계산했다. 고의는 첫째 쟁점에서 따로 판단되었으므로 법원의 평가를 전제로 받았다.",
-   "model": "role := some .corpSigner\nact := some .delivered\nactDate := some 19730907\nfaceDate := some (.on 19740531)\npresentDate := some 19740219\nrefusal := some .suspended\nforesaw := True",
-   "status": "proved",
-   "goal": "Offense w",
-   "proof": "simp only [Offense, hf.f1]\nrefine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7), ⟨ha.a1, by simp [TrustExcuse, hf.f10]⟩, by simp [CorpExcused, hf.f2]⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]",
-   "same_case_doctrine": []
+   "note": "액면 1,000만 원의 선일자수표 한 장을 본다. 적법한 제시는 날짜에서 계산했다(부분 증명).",
+   "model": "role := some .corpSigner\nact := some .delivered\nactDate := some 19730907\nfaceDate := some (.on 19740531)\npresentDate := some 19740219\nrefusal := some .suspended",
+   "status": "unproved",
+   "same_case_doctrine": [
+    "early_presentment"
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 발행일 전 제시가 적법하다는 다툰 점은 날짜로 끌어냈지만, 죄 전체를 보이려면 같은 판결의 쟁점 1에서 다툰 고의에 대한 법원의 결론을 전제로 받아야 한다.",
+   "partial": {
+    "goal": "UnpaidCheck w ∧ RefusedForListedCause w",
+    "proof": "refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]"
+   }
   }
  ]
 }

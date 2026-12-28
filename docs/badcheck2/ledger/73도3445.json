@@ -99,18 +99,25 @@
      "prop": "w.illegalKind = some .afterSuspension",
      "quote": "무거래상태가 된 뒤에 발행된 수표",
      "note": "무거래를 거래정지처분으로 읽었다(규칙의 지급거절 사유 설명과 같다)"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "prop": "w.groundFound = some true",
+     "quote": "무거래상태가 된 뒤에 발행된 수표",
+     "note": "무거래를 거래정지처분으로 읽었다(규칙의 지급거절 사유 설명과 같다)"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "note": "일련번호 24, 25, 26의 수표 세 장을 본다. 적용 항은 판결문에 적혀 있지 않다.",
-   "model": "illegalKind := some .afterSuspension",
+   "model": "illegalKind := some .afterSuspension\ngroundFound := some true",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "발행 주체와 거래정지 사정을 알면서 발행했다는 점, 적용 항(제2조 제1항)을 말하는 구절이 없다.",
    "partial": {
     "goal": "IllegalGround w",
-    "proof": "exact Or.inl ⟨_, hf.f1⟩"
+    "proof": "simp [IllegalGround, hf.f1, hf.f2]"
    },
    "same_case_doctrine": []
   }

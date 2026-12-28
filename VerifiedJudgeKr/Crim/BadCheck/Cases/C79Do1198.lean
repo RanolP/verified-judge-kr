@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : UnpaidCheck w ∧ RefusedForListedCause w := by
-  refine ⟨⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩
+  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩
   simp [PresentedInTime, hf.f5, hf.f6, dayNum]
 
 #assert_no_extra_axioms partial_holding
@@ -77,9 +77,11 @@ namespace I2
 
 법원의 결론: 그 조항의 죄가 성립한다(제2조 제4항의 소추조건은 따로 본다)
 [s13] 원문: "발행일자 도래 전에 특약에 반하여 지급제시 하였다거나 수표 발행경위 및 지급 못하게 된 경위 등에 참작할 대내적 사유가 있다는 사정만으로 부정수표 발행의 죄책을 면할 수 없다"
+
+**미증명** (other): 순환: 발행일 전 제시가 적법하다는 다툰 점은 날짜로 끌어냈지만, 죄 전체를 보이려면 같은 판결의 쟁점 1에서 다툰 고의에 대한 법원의 결론을 전제로 받아야 한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
@@ -99,20 +101,13 @@ structure Findings (w : World) : Prop where
   f8 : w.filledOn = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.amountBlank = none
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f10 : w.trustedNoPresent = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "피고인은 본건 수표를 발행할 때에 수표 부도에 관한 고의가 있었다" -/
-  a1 : w.foresaw
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w := by
-  simp only [Offense, hf.f1]
-  refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7), ⟨ha.a1, by simp [TrustExcuse, hf.f10]⟩, by simp [CorpExcused, hf.f2]⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : UnpaidCheck w ∧ RefusedForListedCause w := by
+  refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inl hf.f7)⟩
   simp [PresentedInTime, hf.f5, hf.f6, dayNum]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -122,11 +117,10 @@ def model : World :=
     actDate := some 19730907
     faceDate := some (.on 19740531)
     presentDate := some 19740219
-    refusal := some .suspended
-    foresaw := True }
+    refusal := some .suspended }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -152,7 +152,7 @@
    "unproved_reason": "순환: 제시기간을 정정된 발행일부터 셀 수 있는지가 다툰 점인데 날짜가 없어서, 제시기간 준수를 쓰려면 법원의 결론(withinPeriod)을 받아야 한다. 발행인이 소지인의 양해 아래 정정했으면 제시기간이 지난 뒤의 정정이라도 정정된 발행일부터 센다는 s12의 법리가 규칙에 없다. 예견을 말하는 구절도 없다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ RefusedForListedCause w",
-    "proof": "exact ⟨Or.inl ⟨.issuer, hf.f2, by simp⟩, hf.f3, Or.inr (Or.inl hf.f4)⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3, Or.inr (Or.inl hf.f4)⟩"
    },
    "same_case_doctrine": []
   }

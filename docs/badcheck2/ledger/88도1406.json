@@ -146,7 +146,7 @@
    "model": "role := some .issuer\nact := some .delivered\nactDate := some 19870831\nwithinPeriod := some true\nrefusal := some .shortFunds",
    "partial": {
     "goal": "InForce w ∧ UnpaidCheck w ∧ RefusedForListedCause w",
-    "proof": "refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, ?_, ?_, ?_⟩, Or.inl hf.f6⟩\n· simp [PresentedInTime, hf.f7, hf.f5]\n· simp [FillExpired, hf.f9]\n· simp [OverAuthority, hf.f8]"
+    "proof": "refine ⟨by simp [InForce, ActSince, hf.f1, hf.f4], ⟨by simp [Drawer, hf.f2], hf.f3, ?_, ?_, ?_⟩, Or.inl hf.f6⟩\n· simp [PresentedInTime, hf.f7, hf.f5]\n· simp [FillExpired, hf.f9]\n· simp [OverAuthority, hf.f8]"
    },
    "same_case_doctrine": []
   }

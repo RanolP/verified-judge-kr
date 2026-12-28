@@ -30,13 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [m6] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s21] 원문: "수표가 피고인의 의사에 의하여 발행되어" -/
-  f2 : ∃ r, w.role = some r ∧ r ≠ .outsider
+  f2 : w.role = some .issuer
   /-- [s21] 원문: "발행되어 거래의 유통에 제공된 이상" -/
   f3 : w.act = some .delivered
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w ∧ Issued w := by
-  exact ⟨Or.inl hf.f2, hf.f3⟩
+  exact ⟨by simp [Drawer, hf.f2], hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -47,7 +47,7 @@ def model : World :=
     act := some .delivered }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ⟨.issuer, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

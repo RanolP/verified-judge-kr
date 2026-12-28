@@ -32,12 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1993.12.10. 신설되어 그날부터 시행된" -/
   f2 : w.barInForceAtRuling = some true
   /-- [s14] 원문: "회수된 것으로 보이는 바" -/
-  f3 : w.recovery = some .byDrawer ∨ w.recovery = some .byAccomplice
+  f3 : w.recovery = some .byUnnamed
   /-- [s14] 원문: "이 사건 공소제기 후 제1심판결 선고 전에" -/
   f4 : w.recoveryTiming = some .beforeFirstJudgment
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f3, by simp [InTime, hf.f4]⟩⟩
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], by simp [InTime, hf.f4]⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +45,7 @@ theorem holding (w : World) (hf : Findings w) : Barred w := by
 def model : World :=
   { World.base with
     barInForceAtRuling := some true
-    recovery := some .byDrawer
+    recovery := some .byUnnamed
     recoveryTiming := some .beforeFirstJudgment }
 
 theorem consistent : Findings model := by

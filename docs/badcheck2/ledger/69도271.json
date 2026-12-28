@@ -115,18 +115,24 @@
      "src": "s9",
      "prop": "w.illegalKind = some .afterSuspension",
      "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "prop": "w.groundFound = some true",
+     "quote": "거래정지 처분을 받았음에도 불구하고 피고인 명의의 본건 당좌연수표 16장 액면 도합 2,789,700원을 발행하여"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "note": "수표 열여섯 장 묶음을 본다. 결론 구절 \"1. 2항\"은 원문에서 두 문장(s11·s12)으로 잘렸고, 적용 항의 표기도 그렇게 잘려 있어 제1항이라는 적용 법조를 한 구절로 뒷받침하지 못했다.",
-   "model": "role := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension",
+   "model": "role := some .issuer\nact := some .delivered\nillegalKind := some .afterSuspension\ngroundFound := some true",
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "거래정지처분을 받은 사정을 알면서 발행했다고 인정한 구절이 없다. 제1항의 죄책을 진다는 결론에서 거꾸로 읽어 넣으면 순환이 된다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ IllegalGround w ∧ ¬ CorpExcused w",
-    "proof": "exact ⟨Or.inl ⟨_, hf.f1, by simp⟩, hf.f2, Or.inl ⟨_, hf.f3⟩, by simp [CorpExcused, hf.f1]⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f1], hf.f2, by simp [IllegalGround, hf.f3, hf.f4], by simp [CorpExcused, hf.f1]⟩"
    },
    "same_case_doctrine": []
   },
@@ -169,7 +175,7 @@
    "unproved_reason": "지급되지 않으리라고 예견했다는 구절이 없다(제3항이 아니라 제2항이라는 결론 구절뿐이어서 이를 받으면 순환이 된다). 은행이 적은 지급거절 사유도 \"부도\"라고만 되어 있다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inl ⟨_, hf.f2, by simp⟩, hf.f3⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
    },
    "same_case_doctrine": []
   }

@@ -114,7 +114,7 @@
    "unproved_reason": "부도의 예견과 제시기간 안의 제시를 법원이 인정한 구절이 없다. 부도 뒤의 변제는 규칙의 성립 요건에 들어 있지 않아 결론과 어긋나지는 않는다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ RefusedForListedCause w",
-    "proof": "exact ⟨Or.inl ⟨.issuer, hf.f2, by decide⟩, hf.f3, Or.inl hf.f4⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3, Or.inl hf.f4⟩"
    },
    "same_case_doctrine": []
   }

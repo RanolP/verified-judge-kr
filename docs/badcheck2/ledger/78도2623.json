@@ -134,7 +134,9 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "죄가 발행한 때 성립한다는 법리는 규칙에 있으나 다른 죄의 확정판결과 비교하는 데만 쓰인다. 공소시효의 기산과 완성에 관한 규칙과 결론이 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "complete_at_issue"
+   ]
   }
  ]
 }

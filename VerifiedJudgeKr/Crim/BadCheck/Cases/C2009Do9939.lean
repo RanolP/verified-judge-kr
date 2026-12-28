@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.recoveryTiming = some .beforeIndictment ∨ w.recoveryTiming = some .beforeFirstJudgment
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  refine ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨Or.inr hf.f3, ?_⟩⟩
+  refine ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], ?_⟩⟩
   rcases hf.f4 with h | h <;> simp [InTime, h]
 
 #assert_no_extra_axioms holding

@@ -907,7 +907,7 @@
    "model": "barInForceAtRuling := some true\nrecovery := some .byAccomplice\nrecoveryTiming := some .beforeIndictment",
    "goal": "Barred w",
    "status": "proved",
-   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨Or.inr hf.f3, by simp [InTime, hf.f4]⟩⟩",
+   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], by simp [InTime, hf.f4]⟩⟩",
    "note": "송파금속 명의 액면 1억 3,000만 원 당좌수표 1장이다.",
    "same_case_doctrine": []
   },
@@ -945,22 +945,22 @@
      "src": "s157",
      "quote": "공소제기 전에 회수되었고",
      "prop": "w.recoveryTiming = some .beforeIndictment"
+    },
+    {
+     "name": "f5",
+     "src": "s83",
+     "quote": "이미 회수된 사실이 인정되므로",
+     "prop": "w.recovery = some .byUnnamed"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "bar_before_first_judgment"
-   ],
-   "model": "barInForceAtRuling := some true\nrecoveredOn := some 19990706\nrecoveryTiming := some .beforeIndictment",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "수표가 회수되었다고만 적고 누가 회수했는지 말하지 않는다. Recovered는 발행인 쪽이나 공범의 회수를 요구한다.",
-   "partial": {
-    "goal": "BarApplies w ∧ InTime w w.recoveryTiming w.recoveredOn",
-    "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, by simp [InTime, hf.f4]⟩"
-   },
+   "doctrines_used": [],
+   "model": "barInForceAtRuling := some true\nrecoveredOn := some 19990706\nrecoveryTiming := some .beforeIndictment\nrecovery := some .byUnnamed",
+   "status": "proved",
    "note": "카필드조양 명의 액면 5,000만 원 당좌수표 1장이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "Barred w",
+   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f5], by simp [InTime, hf.f4]⟩⟩"
   }
  ]
 }

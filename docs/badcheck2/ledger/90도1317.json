@@ -128,16 +128,27 @@
      "src": "m3",
      "quote": "부정수표단속법 제2조 제2항",
      "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "회사정리법상의 보전처분이 있은 후에 지급제시가 되었다면",
+     "prop": "w.restrainedAtPresent = some true",
+     "note": "s9가 \"원심이 확정한 바와 같이\"라고 적어 확정된 사실로 받았다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 은행이 지급거절사유를 예금부족으로 했더라도 보전처분 뒤의 제시여서 거절이 법에 의한 지급제한에 따른 것이면 죄가 되지 않는다고 보았다(s10, s11). 규칙의 refusal은 은행이 적은 사유여서, 적힌 사유와 실제 사유가 다를 때 실제 사유로 판단한다는 법리와 보전처분 뒤의 제시라는 사실을 담지 못한다.",
-   "note": "판시 7매의 수표를 본다. 적힌 사유가 예금부족이라는 것은 양보절(s10)에 있어 전제로 넣지 않았다. 다툰 점이 지급거절의 사유이므로 법원의 평가를 refusal = other로 받아 증명하지 않았다.",
-   "model": "",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "legal_restraint"
+   ],
+   "status": "proved",
+   "note": "판시 7매의 수표. 보전처분 뒤의 제시라는 사실만 받았고, 거절이 법률상 지급제한에 따른 것이라는 판단은 규칙(이 판결의 법리)에 있다.",
+   "model": "restrainedAtPresent := some true",
+   "same_case_doctrine": [
+    "legal_restraint"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_restraint w hf.f1 hf.f2"
   }
  ]
 }

@@ -294,7 +294,7 @@
    "unproved_reason": "발행 당시 예견했다고 인정하기에 부족하다고 하면서 수표마다 자금사정을 더 심리하라고 파기환송했다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ PresentedInTime w ∧ RefusedForListedCause w",
-    "proof": "refine ⟨Or.inl ⟨.issuer, hf.f2, by simp⟩, hf.f3, ?_, Or.inl hf.f6⟩\nsimp only [PresentedInTime, hf.f4, hf.f5]\nsplit <;> simp"
+    "proof": "refine ⟨by simp [Drawer, hf.f2], hf.f3, ?_, Or.inl hf.f6⟩\nsimp only [PresentedInTime, hf.f4, hf.f5]\nsplit <;> simp"
    },
    "same_case_doctrine": []
   }

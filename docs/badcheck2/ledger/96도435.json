@@ -259,7 +259,7 @@
      "name": "f2",
      "src": "s21",
      "quote": "수표가 피고인의 의사에 의하여 발행되어",
-     "prop": "∃ r, w.role = some r ∧ r ≠ .outsider"
+     "prop": "w.role = some .issuer"
     },
     {
      "name": "f3",
@@ -282,10 +282,9 @@
    "unproved_reason": "발행과 유통 제공은 인정되었으나 판례내용에 제시기간 안의 제시, 지급거절 사유, 발행 당시의 예견을 말하는 구절이 없다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inl hf.f2, hf.f3⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
    },
    "note": "제1심 판시 제3항의 수표를 본다. 파기 사유는 유연탄 편취 사기 부분이고 이 쟁점의 유죄 판단은 수긍되었다. 유가증권위조는 형법 제214조의 죄여서 쟁점으로 만들지 않았다. 명의는 판결문이 적지 않아 역할을 특정하지 않았다.",
-   "consistent_proof": "refine ⟨?_, ⟨.issuer, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
    "same_case_doctrine": []
   }
  ]

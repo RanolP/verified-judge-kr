@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: blank_within_authority
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
@@ -35,9 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.authorityMax = some 100000000
   /-- [s14] 원문: "금 238,962,015원으로 부당보충되어 지급제시되었다" -/
   f4 : w.amount = some 238962015
+  /-- [s15] 원문: "부당보충된 금액 전부에 대한 부정수표단속법위반의 죄책" -/
+  f5 : w.aboutExcess = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
-  exact not_offense_of_over w hf.f1 ⟨hf.f2, Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩⟩
+  refine not_offense_of_over w hf.f1 ⟨hf.f2, ?_⟩
+  simp [hf.f3, hf.f4, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +49,11 @@ def model : World :=
   { World.base with
     amountBlank := some true
     authorityMax := some 100000000
-    amount := some 238962015 }
+    amount := some 238962015
+    aboutExcess := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

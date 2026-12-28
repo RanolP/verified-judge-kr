@@ -350,7 +350,9 @@
    "model": "faceDate := some .blank",
    "note": "수표번호 1486711, 1486712의 수표 2매. 발행일란에는 연도와 일만 있고 월이 없다(s10). 월이 빠진 것을 따로 적는 값이 없어 법원의 말대로 발행일의 기재가 없는 것(blank)으로 옮겼다.",
    "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "date_needed"
+   ]
   },
   {
    "id": "83도340-2",

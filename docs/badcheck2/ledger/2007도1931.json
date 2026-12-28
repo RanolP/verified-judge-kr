@@ -112,7 +112,7 @@
    "unproved_reason": "대법원은 예견할 수 있었다고 봄이 상당하고 특별한 사정이 없는 한 책임을 면할 수 없다고 하면서도, 예견가능성에 관한 심리미진을 이유로 파기환송했다. 예견 여부는 다툰 점이어서 전제로 받지 않는다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inl ⟨.corpSigner, hf.f1, by simp⟩, hf.f2⟩"
+    "proof": "exact ⟨by simp [Drawer, hf.f1], hf.f2⟩"
    },
    "same_case_doctrine": []
   }

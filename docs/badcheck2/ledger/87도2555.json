@@ -109,7 +109,9 @@
     "goal": "¬ Issued w",
     "proof": "simp [Issued, hf.f2]"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "issue_is_delivery"
+   ]
   }
  ]
 }

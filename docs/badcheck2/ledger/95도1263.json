@@ -234,7 +234,7 @@
    "unproved_reason": "수표가 제2조 제2항의 적용대상이라고만 판단하고 죄의 성립은 환송심에 맡겼다. 예견에 관한 판단이 없다.",
    "partial": {
     "goal": "Drawer w ∧ Issued w ∧ PresentedInTime w ∧ RefusedForListedCause w",
-    "proof": "refine ⟨Or.inl ⟨.issuer, hf.f2, by simp⟩, hf.f3, ?_, Or.inr (Or.inl hf.f6)⟩\nsimp [PresentedInTime, hf.f4, hf.f5, dayNum]"
+    "proof": "refine ⟨by simp [Drawer, hf.f2], hf.f3, ?_, Or.inr (Or.inl hf.f6)⟩\nsimp [PresentedInTime, hf.f4, hf.f5, dayNum]"
    },
    "same_case_doctrine": []
   }

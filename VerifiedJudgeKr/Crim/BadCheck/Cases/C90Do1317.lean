@@ -22,20 +22,28 @@ namespace I1
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s11] 원문: "부정수표단속법 제2조 제2항 위반의 범죄를 구성하지 않는다"
 
-**미증명** (rule_gap): 법원은 은행이 지급거절사유를 예금부족으로 했더라도 보전처분 뒤의 제시여서 거절이 법에 의한 지급제한에 따른 것이면 죄가 되지 않는다고 보았다(s10, s11). 규칙의 refusal은 은행이 적은 사유여서, 적힌 사유와 실제 사유가 다를 때 실제 사유로 판단한다는 법리와 보전처분 뒤의 제시라는 사실을 담지 못한다.
+이 판결이 스스로 세운 법리로 증명함: legal_restraint
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m3] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
+  /-- [s10] 원문: "회사정리법상의 보전처분이 있은 후에 지급제시가 되었다면" -/
+  f2 : w.restrainedAtPresent = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
+  exact not_offense_of_restraint w hf.f1 hf.f2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    restrainedAtPresent := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -90,25 +90,23 @@
      "src": "s7",
      "quote": "공소제기 전에 회수된 것으로 보이는바",
      "prop": "w.recoveryTiming = some .beforeIndictment"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s7",
-     "quote": "회수되어 공소기각의 대상이 된 각 부정수표단속법위반의 죄",
-     "prop": "Recovered w"
+     "quote": "공소제기 전에 회수된 것으로 보이는바",
+     "prop": "w.recovery = some .byUnnamed"
     }
    ],
+   "assessments": [],
    "goal": "Barred w",
    "doctrines_used": [
     "bar_pending"
    ],
    "status": "proved",
-   "model": "charge := .dishonor\nbarInForceAtRuling := some true\nrecovery := some .byDrawer\nrecoveryTiming := some .beforeIndictment",
-   "note": "회수된 수표 2매(수표번호 B, C)만 본다. 다툰 점은 신설 전 행위에 제4항이 적용되는지이고 회수 자체는 다투지 않았다. 누가 회수했는지는 적혀 있지 않아 회수는 법원의 판단으로 받았다. 제2항·제3항 가운데 어느 죄인지 적은 법조 표기가 없어 둘 중 하나로만 옮겼다. 적힌 1992. 3. 30.은 수표의 발행일 표시일 수 있어 행위일로 옮기지 않았다.",
-   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨ha.a1, by simp [InTime, hf.f3]⟩⟩",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Recovered]",
+   "model": "charge := .dishonor\nbarInForceAtRuling := some true\nrecovery := some .byUnnamed\nrecoveryTiming := some .beforeIndictment",
+   "note": "회수된 수표 2매(수표번호 B, C)만 본다. 다툰 점은 신설 전 행위에 제4항이 적용되는지이고 회수 자체는 다투지 않았다. 누가 회수했는지는 적혀 있지 않아 회수한 사람을 밝히지 않은 회수로 옮겼다. 제2항·제3항 가운데 어느 죄인지 적은 법조 표기가 없어 둘 중 하나로만 옮겼다. 적힌 1992. 3. 30.은 수표의 발행일 표시일 수 있어 행위일로 옮기지 않았다.",
+   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f4], by simp [InTime, hf.f3]⟩⟩",
    "same_case_doctrine": [
     "bar_pending"
    ]
