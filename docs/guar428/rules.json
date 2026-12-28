@@ -145,7 +145,8 @@
   "Extinguished",
   "specialFrom",
   "reliefFrom",
-  "civilFrom"
+  "civilFrom",
+  "fundFrom"
  ],
  "doctrines": {
   "form_by_purpose": {
@@ -243,8 +244,20 @@
    "versions": []
   },
   {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제250조 제2항",
+   "note": "현행본에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/신용보증기금법/법률.md, kr/기술보증기금법/법률.md",
+   "article": "제30조의3, 제37조의3",
+   "note": "법률 제11844호·제11843호(2013. 5. 28.) 신설. 각 부칙 제2조: 시행 후 처음 회생계획인가결정을 받은 때부터. data/statutes에 없음",
+   "versions": []
+  },
+  {
    "path": "자료 없음",
-   "article": "회사정리법 제240조 제2항, 채무자회생법 제250조 제2항, 신용보증기금법 제30조의3, 기술보증기금법 제37조의3",
+   "article": "회사정리법 제240조 제2항",
    "note": "판결의 인용으로만 확인",
    "versions": []
   }

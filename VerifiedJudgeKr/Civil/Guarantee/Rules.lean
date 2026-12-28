@@ -13,7 +13,9 @@ import VerifiedJudgeKr.Basic
 2. **평가적 원시 술어**(`Prop` 필드, `rules.json`의 `evaluative`): `Assessments`에만 쓸 수 있다.
 3. **법령 규칙**(`def`). 판례에서 온 것은 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
 
-소멸시효 일반과 어음보증은 다루지 않는다. 사람 검토 전이다.
+다루지 않는 것: 소멸시효 일반, 어음보증, 외국법이 준거법인 보증(규칙은 한국법이 준거법임을 전제한다), 독립적 은행보증,
+특별법 제8조 위반의 효력, 출자전환으로 받은 신주의 시가만큼 주채무가 변제된 것으로 보는 법리, 개인회생의 면책.
+사람 검토 전이다.
 -/
 
 namespace VJK.Civil.Guarantee
@@ -38,7 +40,9 @@ inductive Cut
   | satisfied
   /-- 채권자와 주채무자의 합의(기업개선작업약정 포함). -/
   | agreement
-  /-- 회사정리계획·회생계획. -/
+  /-- 회사정리법(2006. 4. 1. 폐지)의 정리계획. -/
+  | reorgPlan
+  /-- 채무자 회생 및 파산에 관한 법률의 회생계획. -/
   | plan
   deriving Repr, DecidableEq
 
@@ -130,6 +134,8 @@ structure World where
   cut : Cut
   /-- 채권자가 신용보증기금이나 기술보증기금이다(지역신용보증재단은 아니다). -/
   nationalFund : Bool
+  /-- 회생계획인가결정을 받은 날. -/
+  planOn : Date
   /-- [평가] 신용보증기금법 제30조의3 또는 기술보증기금법 제37조의3에 따라 계획의 감면이 연대보증채무에도 미친다. -/
   fundReduction : Prop
   /-- 보증 후 보증인의 동의 없이 주채무의 목적이나 형태가 바뀌었다. -/
@@ -147,6 +153,8 @@ structure World where
 def specialFrom : Date := 20080922
 /-- 특별법 제5조 제4항(면책) 시행일. 법률 제10186호(2010. 3. 24. 공포, 3개월 경과 후 시행). -/
 def reliefFrom : Date := 20100625
+/-- 기금 특칙(연대보증채무의 감경·면제) 시행일. -/
+def fundFrom : Date := 20130528
 /-- 민법 제428조의2 등의 시행일. -/
 def civilFrom : Date := 20160204
 
@@ -217,7 +225,8 @@ def Presumed (w : World) : Prop :=
 
 /-- 청구된 주채무가 보증기간이 끝난 뒤에 발생해 보증책임이 미치지 않는다.
 [법리] 제7조 제1항의 보증기간은 보증책임을 지는 주채무의 발생기간이고 보증채무의 존속기간이 아니다(2018다42231).
-그래서 청구한 날이 아니라 주채무가 발생한 날을 본다. -/
+그래서 청구한 날이 아니라 주채무가 발생한 날을 본다. 기간 안에 이행기가 오거나 보증사고가 나야 책임지기로 한
+은행 지급보증 같은 약정은 다루지 않는다. -/
 def AfterPeriod (w : World) : Prop :=
   (w.periodAgreed = true ∧ w.periodEnd < w.debtArose) ∨ (Presumed w ∧ presumedEnd w < w.debtArose)
 
@@ -250,10 +259,13 @@ def MayReduce (w : World) : Prop := CivilBreach w ∧ w.loss
 /-! ## 부종성: 민법 제430조 -/
 
 /-- 주채무의 감면이 보증채무에 미치지 않는 법정 예외: 회사정리법(2006. 4. 1. 폐지) 제240조 제2항, 채무자 회생 및
-파산에 관한 법률 제250조 제2항. 신용보증기금·기술보증기금이 채권자이고 그 법의 특칙이 적용되면 예외가 아니다.
+파산에 관한 법률 제250조 제2항. 신용보증기금·기술보증기금이 채권자이고 그 법의 특칙(신용보증기금법 제30조의3,
+기술보증기금법 제37조의3)이 적용되면 예외가 아니다. 특칙은 회생계획만 말하고, 시행(2013. 5. 28. 법률 제11844호·제11843호) 후
+처음 회생계획인가결정을 받은 때부터 적용한다(각 부칙 제2조).
 [법리] 그 특칙은 지역신용보증재단에 유추적용하지 않는다(2019다226135). -/
 def PlanException (w : World) : Prop :=
-  w.cut = .plan ∧ ¬ (w.nationalFund = true ∧ w.fundReduction)
+  w.cut = .reorgPlan ∨
+  (w.cut = .plan ∧ ¬ (w.nationalFund = true ∧ fundFrom ≤ w.planOn ∧ w.fundReduction))
 
 /-- 주채무의 감소가 부종성에 따라 보증채무에도 미친다(제430조의 원칙).
 보증인이 감면과 관계없이 책임지기로 한 따로의 약정이 없다는 것까지 말하지는 않으므로 약한 목표다. -/
@@ -268,7 +280,8 @@ def Reduced (w : World) : Prop := ∃ n, ceilingAmount w n ∧ n < w.burden
 
 /-- 주채무의 변경으로 보증채무가 소멸한다.
 [법리] 보증인의 동의 없이 주채무가 바뀌어 실질적 동일성을 잃으면 소멸하고, 동일성이 있으면 가중된 때는
-바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다(97다1013, 2001다628). 뒤의 부분은 `Reduced`가 본다. -/
+바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다(97다1013, 2001다628). 줄어든 때는 `Reduced`가 본다.
+가중된 부분에 책임이 없다는 결론은 옮기지 않았다. 보증인이 동의한 변경도 이 술어의 대상이 아니다. -/
 def Extinguished (w : World) : Prop := w.changed = true ∧ w.identityLost
 
 /-! ## 규칙에 관한 정리 -/
@@ -298,10 +311,16 @@ theorem not_formMet_of_not_expressed (w : World) (h : ¬ w.expresses) : ¬ FormM
 theorem not_capVoid_of_specified (w : World) (h : CapSpecified w) : ¬ CapVoid w := fun v => v.2.2 h
 
 theorem not_cutReaches_of_plan (w : World) (h : w.cut = .plan) (hf : w.nationalFund = false) : ¬ CutReaches w :=
-  fun c => c.2 ⟨h, fun ⟨a, _⟩ => by rw [hf] at a; cases a⟩
+  fun c => c.2 (Or.inr ⟨h, fun ⟨a, _⟩ => by rw [hf] at a; cases a⟩)
+
+theorem not_cutReaches_of_reorg (w : World) (h : w.cut = .reorgPlan) : ¬ CutReaches w :=
+  fun c => c.2 (Or.inl h)
+
+theorem not_planException (w : World) (h1 : w.cut ≠ .plan) (h2 : w.cut ≠ .reorgPlan) : ¬ PlanException w :=
+  fun p => p.elim h2 fun q => h1 q.1
 
 theorem cutReaches_of_agreement (w : World) (h : w.cut = .agreement) : CutReaches w :=
-  ⟨by rw [h]; decide, fun p => by have := p.1; rw [h] at this; cases this⟩
+  ⟨by rw [h]; decide, not_planException w (by rw [h]; decide) (by rw [h]; decide)⟩
 
 /-- 모델을 만들 때 쓰는 바탕값. 판결의 사실이 아니며 규칙은 이 값에 기대지 않는다. -/
 def World.base : World where
@@ -343,6 +362,7 @@ def World.base : World where
   burden := 0
   cut := .absent
   nationalFund := false
+  planOn := 20180101
   fundReduction := False
   changed := false
   identityLost := False

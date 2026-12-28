@@ -114,5 +114,10 @@ example : ¬ Reduced { World.base with cut := .plan, principal := 50, uncutPrinc
   simp [Reduced, ceilingAmount, PlanException, World.base]
 example : Reduced { World.base with cut := .plan, principal := 50, uncutPrincipal := 80, burden := 100 } :=
   ⟨80, Or.inl ⟨by simp [PlanException, World.base], rfl⟩, by decide⟩
+-- 기금 특칙은 2013. 5. 28.부터 인가된 회생계획에만 미치고, 정리계획에는 미치지 않는다.
+def fund : World := { World.base with cut := .plan, nationalFund := true, fundReduction := True }
+example : CutReaches { fund with planOn := 20130528 } := by simp [CutReaches, PlanException, fund, World.base, fundFrom]
+example : ¬ CutReaches { fund with planOn := 20130527 } := by simp [CutReaches, PlanException, fund, World.base, fundFrom]
+example : ¬ CutReaches { fund with cut := .reorgPlan } := not_cutReaches_of_reorg _ rfl
 
 end VJK.Civil.Guarantee.Checks
