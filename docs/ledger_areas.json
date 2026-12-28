@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "stateprop72"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "stateprop72": {
+   "lean_dir": "VerifiedJudgeKr/Property/StateUse",
+   "rules_module": "VerifiedJudgeKr.Property.StateUse.Rules",
+   "lean_ns": "VJK.Property.StateUse",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/stateprop72",
+   "rows": 73,
+   "tsv": []
   }
  }
 }

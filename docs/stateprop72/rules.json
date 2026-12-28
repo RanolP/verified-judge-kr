@@ -1,0 +1,387 @@
+{
+ "area": "stateprop72",
+ "title": "국유재산·공유재산·도로·하천의 무단점유 변상금과 사용료·대부료",
+ "lean_ns": "VJK.Property.StateUse",
+ "lean_dir": "VerifiedJudgeKr/Property/StateUse",
+ "rules_module": "VerifiedJudgeKr.Property.StateUse.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "target": [
+   "Liable w"
+  ],
+  "target_no_exclusion": [
+   "Liable w ∧ ¬ Excluded w",
+   "Liable w ∧ ¬ Justified w",
+   "Liable w ∧ ¬ BonaFideBuyer w",
+   "Liable w ∧ ¬ LetForDisaster w"
+  ],
+  "not_target": [
+   "¬ Liable w",
+   "Excluded w"
+  ],
+  "exception_denied": [
+   "¬ BonaFideBuyer w",
+   "¬ LetForDisaster w"
+  ],
+  "authorized": [
+   "Authorized w"
+  ],
+  "notice_defect": [
+   "NoticeDefect w"
+  ],
+  "amount_over": [
+   "AmountOver w"
+  ],
+  "amount_within": [
+   "AmountWithin w"
+  ],
+  "valuation_right": [
+   "ValuationRight w"
+  ],
+  "valuation_wrong": [
+   "ValuationWrong w"
+  ],
+  "ref_right": [
+   "RefProper w"
+  ],
+  "ref_wrong": [
+   "RefWrong w"
+  ],
+  "adjust_barred": [
+   "AdjustmentBarred w"
+  ],
+  "in_time": [
+   "InTime w"
+  ],
+  "extinct": [
+   "Extinct w"
+  ],
+  "no_interruption": [
+   "NoInterruption w"
+  ],
+  "civil_barred": [
+   "CivilBarred w"
+  ],
+  "civil_allowed": [
+   "CivilAllowed w"
+  ],
+  "refund_barred": [
+   "RefundBarred w"
+  ],
+  "refund_allowed": [
+   "RefundAllowed w"
+  ],
+  "measure_right": [
+   "MeasureRight w"
+  ],
+  "measure_wrong": [
+   "MeasureWrong w"
+  ],
+  "admin_act": [
+   "AdminAct w"
+  ],
+  "private_act": [
+   "PrivateAct w"
+  ],
+  "mandatory": [
+   "Mandatory w"
+  ],
+  "fee_unlawful": [
+   "FeeWithoutPermit w"
+  ],
+  "fee_lawful": [
+   "FeeFromHolder w"
+  ],
+  "other": [],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "target": "무단점유자로서 변상금 부과 대상의 본문 요건에 해당한다",
+  "target_no_exclusion": "부과 대상이고, 다툰 제외 사유에 해당하지 않는다",
+  "not_target": "변상금 부과 대상이 아니다",
+  "exception_denied": "다툰 예외 사유에 해당하지 않는다",
+  "authorized": "부과한 자에게 부과 권한이 있다",
+  "notice_defect": "납부고지에 산출 근거가 없어 위법하다",
+  "amount_over": "부과액이 정당한 변상금을 넘는다",
+  "amount_within": "부과액이 정당한 변상금을 넘지 않는다",
+  "valuation_right": "재산가액을 평가한 상태의 기준이 옳다",
+  "valuation_wrong": "재산가액을 평가한 상태의 기준이 그르다",
+  "ref_right": "점용료의 기준 토지가 옳다",
+  "ref_wrong": "점용료의 기준 토지가 그르다",
+  "adjust_barred": "변상금에 사용료·대부료 조정을 하지 않는다",
+  "in_time": "시효가 완성되기 전에 권리가 행사되었다",
+  "extinct": "시효가 완성되었다",
+  "no_interruption": "그 행위로는 시효가 중단되지 않는다",
+  "civil_barred": "민사소송으로 구할 수 없다",
+  "civil_allowed": "민사상 부당이득반환을 구할 수 있다",
+  "refund_barred": "부과처분이 효력을 유지하는 한 낸 돈을 부당이득으로 돌려받을 수 없다",
+  "refund_allowed": "낸 돈을 부당이득으로 돌려받을 수 있다",
+  "measure_right": "부당이득액을 법령의 대부료 산출 방법으로 정한 것이 옳다",
+  "measure_wrong": "부당이득액을 법령의 대부료 산출 방법이 아닌 방법으로 정한 것이 그르다",
+  "admin_act": "항고소송의 대상인 행정처분이다",
+  "private_act": "사법상 행위여서 행정처분이 아니다",
+  "mandatory": "재량이 없는 기속행위다",
+  "fee_unlawful": "용도폐지로 허가가 소멸해 사용료·점용료를 부과할 수 없다",
+  "fee_lawful": "허가받은 자에게 사용료·점용료를 부과할 수 있다",
+  "other": "규칙이 다루지 않는 결론",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "fixedUse",
+  "otherJustified",
+  "goodFaithPurchase",
+  "unavoidableCause",
+  "noFault",
+  "expiredAsUnpermitted",
+  "refSimilarUse"
+ ],
+ "rule_predicates": [
+  "fiveYearsAfter",
+  "Covered",
+  "Occupies",
+  "ExpiryCovered",
+  "Unpermitted",
+  "Liable",
+  "Justified",
+  "BonaFideBuyer",
+  "LetForDisaster",
+  "RoadNoFault",
+  "Excluded",
+  "Authorized",
+  "NoticeDefect",
+  "AmountWithin",
+  "AmountOver",
+  "properCondition",
+  "ValuationRight",
+  "ValuationWrong",
+  "AdjustmentBarred",
+  "RefProper",
+  "RefWrong",
+  "Interrupts",
+  "RunsFrom",
+  "InTime",
+  "Extinct",
+  "NoInterruption",
+  "CivilBarred",
+  "CivilAllowed",
+  "RefundBarred",
+  "RefundAllowed",
+  "MeasureRight",
+  "MeasureWrong",
+  "AdminAct",
+  "PrivateAct",
+  "Mandatory",
+  "FeeWithoutPermit",
+  "FeeFromHolder"
+ ],
+ "doctrines": {
+  "expired_not_covered": {
+   "text": "옛 법은 점유 개시가 권원 없이 이루어진 경우만 대상으로 하여, 기간 만료 뒤 계속 점유한 자에게 적용되지 않는다",
+   "sources": [
+    "87다카809",
+    "92재누14",
+    "92누367"
+   ]
+  },
+  "justified_status": {
+   "text": "점유나 사용·수익을 정당화할 법적 지위에 있으면 변상금 조항이 적용되지 않는다",
+   "sources": [
+    "91누5211",
+    "92누18412",
+    "2007다51536",
+    "2009두18547",
+    "2020두47915",
+    "2023두42584"
+   ]
+  },
+  "building_split": {
+   "text": "땅만 국가에 넘어간 건물의 소유자·양수인은 법정지상권 부담 때문에 점유를 정당화할 지위에 있다",
+   "sources": [
+    "91누5211"
+   ]
+  },
+  "co_owner": {
+   "text": "공유자의 점유는 공유지분권에 기한 것이어서 변상금 대상이 아니다",
+   "sources": [
+    "98두7732"
+   ]
+  },
+  "legalized_building": {
+   "text": "특정건축물 정리에 관한 특별조치법에 따라 준공검사필증을 받은 건물의 부지는 사용이 승낙된 것으로 본다",
+   "sources": [
+    "2005두8375"
+   ]
+  },
+  "project_acquirer": {
+   "text": "소유권을 넘겨받기로 예정된 사업시행자의 점유 권원은 소유권을 취득할 때까지 유지된다",
+   "sources": [
+    "2007다51536",
+    "2023다210991"
+   ]
+  },
+  "building_owner_occupies_site": {
+   "text": "건물 부지는 건물 소유자가 점유하고, 건물을 빌려 쓰는 사람은 부지를 점유하지 않는다",
+   "sources": [
+    "2024두31284"
+   ]
+  },
+  "special_use": {
+   "text": "독점적·배타적이 아니어도 유형적·고정적으로 특정한 목적을 위해 쓰면 점유·점용이다",
+   "sources": [
+    "91누8173",
+    "94누5830",
+    "2018두48298"
+   ]
+  },
+  "third_party_no_effect": {
+   "text": "관리청의 승인 없이 권한 없는 사람이나 사용권자에게서 넘겨받은 점유는 관리청에 대하여 무단점유다",
+   "sources": [
+    "94누4318",
+    "98두7831"
+   ]
+  },
+  "legal_road": {
+   "text": "노선 지정·도로구역 결정 등 절차를 거쳐야 도로법의 도로다",
+   "sources": [
+    "2010두28106"
+   ]
+  },
+  "road_authority": {
+   "text": "도로 변상금 부과권은 도로 관리 권한이어서 부지 소유권과 무관하다",
+   "sources": [
+    "2003두7194"
+   ]
+  },
+  "road_no_fault_retro": {
+   "text": "2014. 7. 15. 뒤에 통보하면 그 전의 고의·과실 없는 무허가점용 기간에도 변상금을 징수할 수 없다",
+   "sources": [
+    "2017두56339"
+   ]
+  },
+  "notice_basis": {
+   "text": "납부고지서나 사전통지서에 산출 근거를 적지 않은 변상금 부과는 위법하다",
+   "sources": [
+    "99두2239",
+    "2000두86"
+   ]
+  },
+  "value_at_start": {
+   "text": "재산가액은 점유자가 점유를 시작할 당시의 상태를 기준으로 평가한다",
+   "sources": [
+    "94누2510",
+    "96누3951",
+    "97누4098",
+    "2012다23818"
+   ]
+  },
+  "value_current_2009": {
+   "text": "2009. 7. 31. 시행 국유재산법 시행령부터는 현재의 이용 상태를 기준으로 한다",
+   "sources": [
+    "2011다83431"
+   ]
+  },
+  "ref_nearby": {
+   "text": "인근(인접한) 토지는 용도가 같거나 비슷한 도로 아닌 토지다",
+   "sources": [
+    "92누14021",
+    "2009두12730"
+   ]
+  },
+  "ref_touching": {
+   "text": "점용 부분과 닿은 토지 가운데 도로부지를 뺀 것이고 사용 목적이 비슷할 필요는 없다",
+   "sources": [
+    "2012두10833"
+   ]
+  },
+  "notice_interrupts": {
+   "text": "납입고지에 의한 시효중단은 부과처분이 취소되어도 사라지지 않는다",
+   "sources": [
+    "95누12804",
+    "2012두16787"
+   ]
+  },
+  "runs_during_suit": {
+   "text": "부과처분 취소소송이 계속 중이어도 부과권의 시효가 진행한다",
+   "sources": [
+    "2003두5686"
+   ]
+  },
+  "surcharge_no_interrupt_civil": {
+   "text": "변상금 부과는 민사상 부당이득반환채권의 시효를 중단시키지 않는다",
+   "sources": [
+    "2013다3576",
+    "2014다44932"
+   ]
+  },
+  "special_collection": {
+   "text": "강제징수 절차가 있는 변상금·대부료는 민사소송으로 구할 수 없다",
+   "sources": [
+    "2000다28568",
+    "2014다203588",
+    "2013다207941"
+   ]
+  },
+  "separate_civil_claim": {
+   "text": "민사상 부당이득반환채권은 변상금 부과·징수권과 별개로 행사할 수 있다",
+   "sources": [
+    "2011다76402"
+   ]
+  },
+  "levy_effective": {
+   "text": "부과처분이 당연무효이거나 취소되기 전에는 낸 돈을 부당이득으로 돌려받을 수 없다",
+   "sources": [
+    "2012다79828"
+   ]
+  },
+  "void_levy_refund": {
+   "text": "당연무효인 부과처분으로 낸 돈은 낼 때 부당이득반환채권이 생기고 그때부터 시효가 진행한다",
+   "sources": [
+    "2004다50143"
+   ]
+  },
+  "unjust_measure": {
+   "text": "무단점유자가 돌려줄 부당이득은 법령의 방법으로 산출한 대부료다",
+   "sources": [
+    "2011다59605",
+    "2014다44932"
+   ]
+  },
+  "levy_is_disposition": {
+   "text": "변상금 부과는 공권력 행사인 행정처분이다",
+   "sources": [
+    "87누1046"
+   ]
+  },
+  "lease_is_private": {
+   "text": "일반(잡종)재산의 대부와 대부료 납부고지는 사법상 행위다",
+   "sources": [
+    "98두7602",
+    "99다61675"
+   ]
+  },
+  "levy_mandatory": {
+   "text": "변상금 징수는 처분청의 재량이 없는 기속행위다",
+   "sources": [
+    "97누4098",
+    "98두7602"
+   ]
+  },
+  "permit_ends_on_conversion": {
+   "text": "용도폐지로 일반재산이 되면 사용허가·점용허가의 효력이 소멸한다",
+   "sources": [
+    "2012두6612",
+    "2014두5903"
+   ]
+  },
+  "holder_pays": {
+   "text": "점용허가를 받아 점용할 권리가 있으면 실제 점용하지 않아도 점용료를 낸다",
+   "sources": [
+    "2011두8901"
+   ]
+  }
+ },
+ "statutes": []
+}
