@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "empins70"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "empins70": {
+   "lean_dir": "VerifiedJudgeKr/Labor/EmploymentInsurance",
+   "rules_module": "VerifiedJudgeKr.Labor.EmploymentInsurance.Rules",
+   "lean_ns": "VJK.Labor.EmploymentInsurance",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/empins70",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
