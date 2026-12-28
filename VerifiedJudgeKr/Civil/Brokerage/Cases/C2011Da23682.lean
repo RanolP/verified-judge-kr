@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 2011다23682-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 없다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임)이 없다. 민법상 책임은 따로 본다
 [s13] 원문: "공제사업자를 상대로 중개업자의 손해배상책임을 물을 수 있는 중개행위에 해당한다고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: future_building
+**미증명** (no_facts): 순환: 매매의 대상물이 주택인지 이주자택지를 공급받을 지위(대토권)인지도 상고이유로 다투어졌는데, 목적물의 종류를 그 다툼에 대한 판단 문장에서 받았다. 대토권이 중개대상물이 아니라는 부분만 증명한다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,14 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 1이 알선한 매매의 대상물은" -/
   f2 : w.auctionAid = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ PoolLiable w := by
-  apply not_poolLiable_of_act
-  rintro (h | h)
-  · exact not_brokerageAct_of_object w (not_objectOk_of w hf.f1 (by simp [Obj.Covered])) h
-  · rw [hf.f2] at h
-    cases h
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ ObjectOk w ∧ ¬ BrokerageAct w := by
+  have h := not_objectOk_of w hf.f1 (by simp [Obj.Covered])
+  exact ⟨h, not_brokerageAct_of_object w h⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

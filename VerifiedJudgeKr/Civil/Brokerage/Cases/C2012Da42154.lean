@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2012다42154-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s33] 원문: "이 사건 매매계약의 알선 및 그 체결 이후 과정에서의 소외 1의 행위는 공인중개사법 제30조 제1항에서 정한 “중개업자가 중개행위를 함에 있어서 고의 또는 과실로 인하여 거래당사자에게 재산상의 손해를 발생하게 한 때”에 해당한다고 봄이 타당하다"
 
 **미증명** (vocab_gap): 순환: 원심은 계약금 손해가 고의 또는 과실로 인하여 발생한 손해로 보기 어렵다고 해 인과관계까지 부정했고(s34) 대법원이 그 점을 뒤집었다(s32·s33). 규칙은 인과관계의 평가(causation)를 그대로 요구하고 이를 끌어낼 값 필드가 없다
@@ -54,9 +54,9 @@ structure Assessments (w : World) : Prop where
   a1 : w.damage
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.causation → PoolLiable w := by
-  exact fun c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),
-    Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.importantMatter → w.causation → PoolLiable w := by
+  exact fun m c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),
+    Or.inr (Or.inl (Or.inr (Or.inl ⟨m, hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -87,7 +87,7 @@ namespace I2
 /-!
 ## 쟁점 2012다42154-2 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s30] 원문: "이 사건 매매계약에 대한 소외 1의 관여는 이 사건 매매계약이 체결됨으로써 종료하는 것이 아니라 이 사건 부동산의 미등기전매 내지 이를 통한 원고의 중도금 및 잔금 지급 등의 계약상 의무가 원만하게 이행될 수 있도록 계속되는 것으로 예정되어 있었다고 보아야 한다"
 
 **미증명** (vocab_gap): 순환: 계약 체결 뒤의 관여도 중개행위인지가 쟁점인데, 규칙은 이행의 주선이 예정되어 있었다는 평가(followThroughPlanned)를 요구하고 그 평가가 곧 다투어진 결론이다. 그 평가를 끌어낼 사실(양도소득세의 보관, 전득자 물색, 잔금 연기 요청)을 옮길 값 필드가 없다

@@ -252,7 +252,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "liable",
+   "court_conclusion": "brokerage_act",
    "conclusion": {
     "src": "s37",
     "quote": "중개업법 제19조 제1항의 중개행위로 보고 피고에게 공제책임을 인정한 판단은 정당하고"

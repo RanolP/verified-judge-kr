@@ -266,8 +266,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "미등기 부동산의 전매를 중개하는 등 투기를 조장하는 행위(제33조 제7호)가 규칙의 죄 목록에 없고, 중개의뢰인을 공동정범으로 처벌할 수 없다는 법리도 없다.",
    "partial": {
-    "goal": "¬ BrokerageAct w",
-    "proof": "exact not_brokerageAct_of_principal w hf.f1"
+    "goal": "¬ BrokerageAct w ∧ w.dealRole = some .principal",
+    "proof": "exact ⟨not_brokerageAct_of_principal w hf.f1, hf.f1⟩"
    },
    "model": "dealRole := some .principal",
    "note": "투기조장행위 부분.",

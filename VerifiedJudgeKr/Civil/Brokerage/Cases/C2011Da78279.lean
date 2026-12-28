@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2011다78279-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s11] 원문: "피고와 위 원심공동피고 2는 이러한 잘못으로 말미암아 원고가 입은 재산상 손해를 배상할 책임이 있다고 판단하였다"
 -/
 
@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.causation
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EmployeeLiable w := by
-  exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr hf.f5⟩)), ha.a1, ha.a2⟩
+  exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr (Or.inl hf.f5)⟩)), ha.a1, ha.a2⟩
 
 #assert_no_extra_axioms holding
 

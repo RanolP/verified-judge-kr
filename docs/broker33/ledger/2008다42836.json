@@ -120,24 +120,6 @@
      "src": "s11",
      "quote": "피고 1이 이 사건 임대차계약을 중개함에 있어",
      "prop": "w.actor = some .broker"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "원고에게 그릇된 정보를 제공하여",
-     "prop": "w.wrongInfo = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "제대로 확인하지 않은 채",
-     "prop": "w.verified = some false"
-    },
-    {
-     "name": "f5",
-     "src": "s11",
-     "quote": "이를 믿은 원고로 하여금 임대차계약을 체결하도록 함으로써",
-     "prop": "w.reliedOn = some true"
     }
    ],
    "assessments": [],
@@ -145,9 +127,10 @@
    "doctrines_used": [
     "misinformation"
    ],
-   "status": "proved",
-   "goal": "MisinformationBreach w",
-   "proof": "exact ⟨hf.f3, hf.f4, hf.f5⟩",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 그릇된 정보, 확인하지 않음, 믿고 계약함이 모두 책임을 인정한 결론 문장에만 있고 구체적 사실은 \"그 판시와 같은 사실\"로만 적혀 있다. 인과관계는 상고이유로 다투어졌다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "same_case_doctrine": [
     "misinformation"
    ]
@@ -175,24 +158,6 @@
      "src": "s11",
      "quote": "피고 1이 이 사건 임대차계약을 중개함에 있어",
      "prop": "w.actor = some .broker"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "원고에게 그릇된 정보를 제공하여",
-     "prop": "w.wrongInfo = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "제대로 확인하지 않은 채",
-     "prop": "w.verified = some false"
-    },
-    {
-     "name": "f5",
-     "src": "s11",
-     "quote": "이를 믿은 원고로 하여금 임대차계약을 체결하도록 함으로써",
-     "prop": "w.reliedOn = some true"
     },
     {
      "name": "f6",
@@ -234,10 +199,10 @@
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 인과관계를 뺀 나머지 요건은 모두 증명했다.",
+   "unproved_reason": "순환: 피고들이 상고심에서 인과관계를 다투었는데, 인과관계는 법원의 결론으로만 나온다. 인과관계를 뺀 나머지 요건은 모두 증명했다. 그릇된 정보와 확인하지 않음도 결론 문장에만 있어 전제로 받지 않았다.",
    "partial": {
-    "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f8 hf.f9), Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩))), hf.f6, ha.a1⟩"
+    "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ w.victim = some .party ∧ w.damage",
+    "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f8 hf.f9), hf.f6, ha.a1⟩"
    },
    "same_case_doctrine": [
     "misinformation"

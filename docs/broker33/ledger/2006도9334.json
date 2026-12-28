@@ -122,24 +122,19 @@
      "prop": "w.stage = some .forming"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s7",
-     "quote": "피고인 1은 자신이 성사시킨 계약에 관한 중개행위",
-     "prop": "ObjectOk w",
-     "note": "목적물이 중개대상물인지는 다투지 않았다. 목적물의 종류는 나오지 않는다"
-    }
-   ],
-   "goal": "Violation w",
+   "assessments": [],
    "doctrines_used": [
     "lending_substance"
    ],
-   "status": "proved",
-   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f2, hf.f3, brokerageAct_of_forming w ha.a1 hf.f4 hf.f5⟩",
+   "status": "unproved",
    "model": "charge := some .lending\noutsiderWorked := some true\nknewOutsider := some true\ndealRole := some .intermediary\nstage := some .forming\nobject := some .building",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ObjectOk, Obj.Covered]",
-   "note": "원심의 사실인정과 판단을 대법원이 s8에서 수긍했다.",
+   "note": "조건부. 목적물이 중개대상물인지는 다투어지지 않았다. 사건은 등록증이 아니라 공인중개사자격증의 대여다. 알고 있었다는 점은 중개료 약정에서 읽었다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "무자격자가 실제로 중개업무를 했다는 사실은 인정되었지만, 그가 중개한 거래의 목적물을 말하는 구절이 없어 중개행위라는 요건이 나오지 않는다.",
+   "partial": {
+    "goal": "ObjectOk w → Violation w",
+    "proof": "intro o\nsimp only [Violation, hf.f1]\nexact ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩"
+   },
    "same_case_doctrine": [
     "lending_substance"
    ]

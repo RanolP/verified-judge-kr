@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2001다68990-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s21] 원문: "피고의 과실과 원고의 손해 사이의 상당인과관계를 인정하였는바, 기록에 비추어 살펴보면 상당인과관계에 관한 원심의 판단은 수긍할 만하고"
 
 **미증명** (no_facts): 순환: 피고가 상고심에서 다툰 것이 상당인과관계인데, 인과관계는 법원의 결론으로만 나오고 규칙에 이를 사실에서 끌어내는 길이 없다. 인과관계를 뺀 나머지 요건은 모두 증명했다.
@@ -53,7 +53,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ Fault w ∧ w.victim = some .party ∧ w.damage := by
-  have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr hf.f8⟩
+  have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr (Or.inl hf.f8)⟩
   exact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), hb, Or.inr (Or.inl (Or.inl hb)), hf.f9, ha.a1⟩
 
 #assert_no_extra_axioms partial_holding

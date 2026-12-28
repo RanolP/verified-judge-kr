@@ -205,12 +205,6 @@
      "src": "s17",
      "quote": "원고는 개업공인중개사인 피고보조참가인(이하 ‘참가인’이라고 한다)의 중개로 2021. 3. 3. 소외인으로부터 총 15가구로 구성된 이 사건 다가구주택 중 303호를 임대차보증금 6,500만 원에 임차하는",
      "prop": "w.clientSide = some .acquirer"
-    },
-    {
-     "name": "f3",
-     "src": "s27",
-     "quote": "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사ㆍ확인하여 원고에게 설명하지 않았다",
-     "prop": "w.explained = some false"
     }
    ],
    "assessments": [],
@@ -219,10 +213,10 @@
     "refusal_not_enough"
    ],
    "model": "item := some .otherTenancies\nclientSide := some .acquirer\nexplained := some false",
-   "note": "임대인의 불응과 구두 진술 금액을 확인·설명서에 적은 것으로 의무를 다했는지가 쟁점이다. 파기환송이나 의무를 다하지 않았다고 분명히 말했으므로 위반으로 적었다. 공제금 지급책임은 결론을 내지 않았다.",
-   "status": "proved",
-   "goal": "ExplanationBreach w",
-   "proof": "exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 임대인이 총액으로 알려 준 금액을 적어 준 것으로 의무를 다했는지가 다툼이다. 설명하지 않았다는 구절은 법원의 판단 문장이고, \"알려 준 총액을 검증하지 않고 전했다\"를 적을 어휘가 없다.",
    "same_case_doctrine": [
     "refusal_not_enough"
    ]

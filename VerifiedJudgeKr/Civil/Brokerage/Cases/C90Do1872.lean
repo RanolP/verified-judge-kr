@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Violation w := by
   simp only [Violation, hf.f4]
-  exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

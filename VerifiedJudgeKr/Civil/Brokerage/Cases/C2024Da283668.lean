@@ -31,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.item = some .otherTenancies
   /-- [s18] 원문: "원고는 개업공인중개사인 피고보조참가인(이하 ‘참가인’이라고 한다)의 중개로 2020. 4. 8. 소외인으로부터 총 8개 호실로 이루어진 이 사건 다가구주택 중 (호수 생략)을 임대차보증금 1억 1,000만 원, 임대차기간 2020. 4. 26.부터 2022. 4. 26.까지로 정하여 임차하는" -/
   f2 : w.clientSide = some .acquirer
-  /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사·확인하여 원고에게 설명하지 않았다" -/
-  f3 : w.explained = some false
+  /-- [s25] 원문: ""임대인의 자료 제출 불응으로 선순위 다수 있음을 원고에게 구두로 설명하였다."라는 내용이 전부이고, 이 사건 다가구주택 임차인들의 임대차보증금이 얼마인지, 그중 소액보증금이 얼마인지 전혀 알 수 없게 되어 있다" -/
+  f3 : w.toldOnlyRefusal = some true
 
 theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
+  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f3⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +44,7 @@ def model : World :=
   { World.base with
     item := some .otherTenancies
     clientSide := some .acquirer
-    explained := some false }
+    toldOnlyRefusal := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

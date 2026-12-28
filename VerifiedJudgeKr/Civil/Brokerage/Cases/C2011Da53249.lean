@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2011다53249-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 없다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임)이 없다. 민법상 책임은 따로 본다
 [s11] 원문: "2007. 4.경으로부터 공제금청구권의 소멸시효기간 2년이 경과하여 시효가 완성된 후인 2010. 2. 12.에야 제기되었음을 알 수 있다"
 
 **미증명** (vocab_gap): 공제사고가 발생한 때와 이를 알 수 있었던 때를 "2007. 4.경"이라고만 해 날짜 필드로 옮길 수 없다. 그 때가 언제인지가 쟁점이기도 해 knowableFrom을 받으면 순환이다. 두 때가 2007년 4월 말 이전이면 시효가 완성된다는 조건부 명제만 증명된다.
@@ -36,7 +36,17 @@ theorem partial_holding (w : World) (hf : Findings w) : ∀ a s, w.accidentDate 
   refine ⟨a, s, 20100212, h1, h2, hf.f1, ?_⟩
   have h5 : poolYears a = 2 := if_neg (by intro h; exact absurd (Nat.le_trans h h3) (by decide))
   rw [h5]
-  exact Nat.lt_of_le_of_lt (Nat.add_le_add_right h4 _) (by decide)
+  have h6 : nextDay s ≤ 20080101 := by
+    unfold nextDay
+    revert h4
+    generalize monthDays (s/10000) (s/100%100) = k
+    simp only []
+    unfold Date at *
+    intro h4
+    split
+    · omega
+    · split <;> omega
+  exact Nat.le_trans (Nat.add_le_add_right h6 _) (by decide)
 
 #assert_no_extra_axioms partial_holding
 

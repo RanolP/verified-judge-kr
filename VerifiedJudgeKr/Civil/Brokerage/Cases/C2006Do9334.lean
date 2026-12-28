@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당한다(죄가 성립한다)
 [s7] 원문: "이는 구 부동산중개업법이 금지하는 공인중개사자격증의 대여행위를 한 것에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: lending_substance
+**미증명** (no_facts): 무자격자가 실제로 중개업무를 했다는 사실은 인정되었지만, 그가 중개한 거래의 목적물을 말하는 구절이 없어 중개행위라는 요건이 나오지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -38,16 +38,13 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고인 1은 자신이 성사시킨 계약에 관한 중개행위와 계약서 작성 등을 모두 스스로 하였고" -/
   f5 : w.stage = some .forming
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s7] 원문: "피고인 1은 자신이 성사시킨 계약에 관한 중개행위" -/
-  a1 : ObjectOk w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Violation w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w → Violation w := by
+  intro o
   simp only [Violation, hf.f1]
-  exact ⟨hf.f2, hf.f3, brokerageAct_of_forming w ha.a1 hf.f4 hf.f5⟩
+  exact ⟨hf.f3, Or.inl ⟨hf.f2, brokerageAct_of_forming w o hf.f4 hf.f5⟩⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -59,8 +56,8 @@ def model : World :=
     stage := some .forming
     object := some .building }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ObjectOk, Obj.Covered]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

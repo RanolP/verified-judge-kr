@@ -233,7 +233,7 @@
    "unproved_reason": "순환: 잔금 부분까지 중개행위로 인한 손해인지가 상고이유로 다투어졌으므로(s9·s10) 인과관계의 평가(causation)를 전제로 받을 수 없고, 이를 끌어낼 값 필드가 없다. 피고가 공제사업자라는 점과 공제 가입을 말하는 인정사실도 없다",
    "partial": {
     "goal": "Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ w.victim = some .party",
-    "proof": "exact ⟨Or.inl hf.f4, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3),\n  ⟨by simp [DutyItem, hf.f5], hf.f6, Or.inr hf.f8⟩, hf.f7⟩"
+    "proof": "exact ⟨Or.inl hf.f4, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3),\n  ⟨by simp [DutyItem, hf.f5], hf.f6, Or.inr (Or.inl hf.f8)⟩, hf.f7⟩"
    },
    "same_case_doctrine": []
   },
@@ -252,7 +252,7 @@
      "name": "f1",
      "src": "s19",
      "quote": "소외 1, 소외 2조차 이러한 사항을 간과한 채 소외 3의 기망행위에 속아",
-     "prop": "w.defendantIsCulprit = some false",
+     "prop": "w.memberIsCulprit = some false",
      "note": "협회에 청구한 사건이므로 공제에 가입한 중개업자를 기준으로 적었다. 중개업자들은 속은 쪽이다. 대법원은 원심의 과실상계 판단만 받아들이지 않았고 이 사실은 배척하지 않았다"
     }
    ],
@@ -260,13 +260,13 @@
    "doctrines_used": [
     "offset_client"
    ],
-   "model": "defendantIsCulprit := some false",
+   "model": "memberIsCulprit := some false",
    "status": "unproved",
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 원고에게 과실상계할 과실이 있는지가 바로 다투어진 점이고, 규칙은 그 평가(victimCareless)를 그대로 요구한다. 상속관계서류·위임장 등을 확인하지 않고 특약에 정한 대면 없이 잔금을 지급한 사실(s22)에서 이를 끌어낼 값 필드가 없다",
    "partial": {
-    "goal": "w.victimCareless → Offset w",
-    "proof": "exact fun h => ⟨h, hf.f1⟩"
+    "goal": "w.defendant = some .association → w.victimCareless → Offset w",
+    "proof": "exact fun d v => offset_of_innocent_member w v d hf.f1"
    },
    "note": "파기환송이지만 원고의 과실을 참작해야 한다고 분명히 말했다. 부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
    "same_case_doctrine": [

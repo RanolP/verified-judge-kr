@@ -99,7 +99,7 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "외부와 차단되고",
+     "quote": "1평 정도의 돔형 천막을 설치한 다음 그 안에 플라스틱 탁자 1개와 의자 2개를 두고",
      "prop": "w.enclosed = some true"
     },
     {
@@ -107,16 +107,22 @@
      "src": "s8",
      "quote": "그 안에 플라스틱 탁자 1개와 의자 2개를 두고",
      "prop": "w.furnished = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "중개사무소를 개설·등록하고 중개업을 영위하는 중개업자인 사실",
+     "prop": "w.registered = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "second_office"
    ],
-   "model": "charge := some .secondOffice\nsignShown := some true\nenclosed := some true\nfurnished := some true",
+   "model": "charge := some .secondOffice\nsignShown := some true\nenclosed := some true\nfurnished := some true\nregistered := some true",
    "status": "proved",
    "goal": "Violation w",
-   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f2, hf.f3, hf.f4⟩",
+   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩",
    "same_case_doctrine": [
     "second_office"
    ]

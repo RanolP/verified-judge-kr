@@ -134,20 +134,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s16",
-     "quote": "위 피고들도 이 사건 조합가입계약 체결 무렵에 이미 원고를 제외하고도 6명이나 더 조합원으로 충원하는 계약을 중개하였을 뿐 아니라",
-     "prop": "w.object = some .chance",
-     "note": "원고의 계약도 조합원으로 충원하는 계약이었다"
-    },
-    {
-     "name": "f2",
-     "src": "s16",
-     "quote": "동·호수 추첨도 하기 전에 일시에 대금을 완납하도록 한 점",
-     "prop": "w.object = some .chance",
-     "note": "추첨 전이어서 동·호수가 특정되지 않았다"
-    },
-    {
      "name": "f3",
      "src": "s16",
      "quote": "위 피고들의 중개하에 이 사건 조합가입계약서",
@@ -156,14 +142,14 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ PoolLiable w",
    "doctrines_used": [
     "future_building"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "object := some .chance\nauctionAid := some false",
-   "proof": "refine not_poolLiable_of_act w ?_\nintro h\nrcases h with h | h\n· exact not_brokerageAct_of_object w (not_objectOk_of w hf.f1 (by simp [Obj.Covered])) h\n· rw [hf.f3] at h; cases h",
-   "note": "목적물이 분양 세대인지 충원될 지위인지가 다투어졌다. 원심의 결론 문장(s10) 대신 계약의 내용에 관한 사실 구절로 목적물을 정했다. 협회에 대한 상고 기각(s6)이 이 판단에 따른 결론이다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 목적물이 분양 세대인지 조합원으로 충원될 수 있는 지위인지가 바로 다툼이어서 목적물의 종류를 사실로 받을 수 없다.",
    "same_case_doctrine": [
     "future_building"
    ]
@@ -180,13 +166,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s16",
-     "quote": "임의분양 등을 통해 원고를 이 사건 아파트에 입주하게 하도록 할 수 있는 권한이나 능력이 있는지 여부",
-     "prop": "w.item = some .rights",
-     "note": "계약 상대방에게 그 지위를 줄 권한이 있는지에 관한 사항"
-    },
-    {
      "name": "f2",
      "src": "s16",
      "quote": "위 피고들의 중개하에 이 사건 조합가입계약서 및 ○○주택의 합의이행각서를 작성받았는데",
@@ -201,14 +180,14 @@
     }
    ],
    "assessments": [],
-   "goal": "DutyBreach w",
    "doctrines_used": [
     "true_owner"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "item := some .rights\nclientSide := some .acquirer\nexplained := some false",
-   "proof": "exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩",
-   "note": "파기환송이지만 의무 위반은 분명히 판단했다. 상대방의 권한·능력을 권리관계로 옮긴 것은 해석의 여지가 있다. 책임 전체(손해·인과관계)는 판단하지 않았다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 상대방이 입주시켜 줄 권한과 이행능력이 있는지까지 조사·설명할 사항인지가 다툼이어서, 권리관계로 적으면 의무가 저절로 나온다.",
    "same_case_doctrine": []
   }
  ]

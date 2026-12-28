@@ -172,7 +172,7 @@
    "set": "holdout",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "liable",
+   "court_conclusion": "brokerage_act",
    "conclusion": {
     "src": "s12",
     "quote": "부동산중개업법 제19조 제1항 소정의 \"중개업자가 중개행위를 함에 있어서\" 거래당사자에게 재산상의 손해를 발생하게 한 경우에 해당한다"
@@ -183,30 +183,17 @@
      "src": "s11",
      "quote": "원고에게 위 대지가 싸게 나와 있으니 매수하라고 기망하여",
      "prop": "w.object = some .land"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
-     "quote": "원고로부터 매수의뢰를 받은 후, 매도인을 위 대지 소유자로 하고 자신은 매수인인 원고의 대리인 겸 중개인으로 하는 매매계약서를 작성하고",
-     "prop": "w.dealRole = some .intermediary",
-     "note": "소유자와 원고를 당사자로, 자신을 중개인으로 하는 계약을 맺게 한 사실"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "매수의뢰를 받은 후, 매도인을 위 대지 소유자로 하고 자신은 매수인인 원고의 대리인 겸 중개인으로 하는 매매계약서를 작성하고",
-     "prop": "w.stage = some .forming"
     }
    ],
-   "goal": "LiabilityAct w",
    "doctrines_used": [
     "brokerage_objective"
    ],
-   "status": "proved",
-   "proof": "exact Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3)",
+   "status": "unproved",
    "model": "object := some .land\ndealRole := some .intermediary\nstage := some .forming",
-   "note": "다투어진 점인 중개행위 해당만 증명했다. 사회통념상 중개행위라는 법원의 평가는 전제로 받지 않았다. 매도인의 의뢰가 없었던 허위 알선을 알선한 사실로 옮긴 것은 해석이다. 공제 가입·공제기간을 말하는 사실이 없어 공제금 책임 전체는 다루지 않았다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "assessments": [],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 매도인의 의뢰가 없는 허위 거래에서도 중개행위인지가 바로 다툼이어서, \"다른 사람들 사이의 거래를 알선했다\"를 사실로 받을 수 없다. 법원은 사회통념에 따른 객관적 판단으로 결론을 냈고 그것을 끌어낼 규칙은 없다.",
    "same_case_doctrine": [
     "brokerage_objective"
    ]

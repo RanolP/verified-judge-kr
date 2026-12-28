@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : ¬ DutyItem w ∧ ¬ ExplanationBreach w ∧ ¬ MisinformationBreach w := by
   have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]
   refine ⟨hd, fun h => hd h.1, fun h => ?_⟩
-  have := h.1
+  have := h.2.1
   simp [hf.f2] at this
 
 #assert_no_extra_axioms partial_holding

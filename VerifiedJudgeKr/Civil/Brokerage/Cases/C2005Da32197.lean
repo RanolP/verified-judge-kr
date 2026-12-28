@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2005다32197-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s14] 원문: "원심의 위와 같은 판단은 수긍할 수 있고"
 
 **미증명** (vocab_gap): 순환: 잔금을 받아 횡령한 행위가 중개행위인지가 바로 쟁점인데, 규칙은 sociallyBrokerage나 followThroughPlanned 판단을 받아야만 이행 단계의 행위를 중개행위로 본다. 계약금·중도금 지급에도 관여한 사실은 있으나 옮길 어휘가 없다.
@@ -86,7 +86,7 @@ namespace I2
 법원의 결론: 과실상계를 하지 않는다
 [s17] 원문: "피해자인 원고의 과실을 들어 과실상계를 하는 것은 허용되지 아니한다"
 
-이 판결이 스스로 세운 법리로 증명함: offset_pool
+**미증명** (no_facts): 중개업자의 고의는 인정되었지만 그것이 피해자의 부주의를 이용한 것이라는 구절이 없다. 법리(고의로 "피해자의 부주의를 이용한" 사람은 과실상계를 주장하지 못한다)의 그 요건을 전제로 받을 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -96,22 +96,20 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "제1심 공동피고 소외 1은 천안시 (주소 1 생략)에 있는 ‘○○공인중개사사무소’를 운영하는 자" -/
   f2 : w.actor = some .broker
   /-- [s13] 원문: "이를 매도인에게 지급하여 주지 않고 도피하여 이를 횡령함으로써" -/
-  f3 : w.defendantIsCulprit = some true
+  f3 : w.memberIsCulprit = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
-  intro h
-  have h2 := h.2
-  rw [hf.f3] at h2
-  cases h2
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.exploitedCarelessness → ¬ Offset w := by
+  exact fun he => not_offset_of_member w hf.f1 hf.f3 he
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
     actor := some .broker
-    defendantIsCulprit := some true }
+    memberIsCulprit := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

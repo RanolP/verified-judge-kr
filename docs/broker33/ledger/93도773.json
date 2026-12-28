@@ -134,7 +134,7 @@
    "note": "공소사실 제1. 부분 명제는 다투어진 평가를 조건으로 남긴 조건부 명제다",
    "partial": {
     "goal": "¬ w.paperBanned → ¬ Violation w",
-    "proof": "intro h v\nsimp only [Violation, hf.f1] at v\nhave p := v.2.2\nsplit at p\n· exact p\n· exact h p"
+    "proof": "intro h v\nsimp only [Violation, hf.f1] at v\nhave p := v.2.2\nsplit at p <;> first | exact p | exact h p"
    },
    "same_case_doctrine": []
   },
@@ -171,8 +171,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "부동산투기를 조장하는 행위의 금지는 규칙의 죄·금지행위(Charge) 목록에 없다. 직접 당사자가 된 거래여서 중개행위가 아니라는 점만 끌어낼 수 있다",
    "partial": {
-    "goal": "¬ BrokerageAct w",
-    "proof": "exact not_brokerageAct_of_principal w hf.f1"
+    "goal": "¬ BrokerageAct w ∧ w.dealRole = some .principal",
+    "proof": "exact ⟨not_brokerageAct_of_principal w hf.f1, hf.f1⟩"
    },
    "note": "공소사실 제2. 원심의 판단을 대법원이 수긍했다",
    "same_case_doctrine": []

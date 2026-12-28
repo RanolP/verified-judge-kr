@@ -53,10 +53,13 @@ def pool (accident sued : Date) : World :=
   { World.base with accidentDate := some accident, knowableFrom := some accident, suedOn := some sued }
 
 /-- 기간의 끝날까지 청구하면 완성되지 않고, 그 다음 날이면 완성된다. -/
-example : ¬ PoolBarred (pool 20100401 20120401) := by
+example : ¬ PoolBarred (pool 20100405 20120405) := by
   rintro ⟨a, s, c, ha, hs, hc, h⟩
   simp [pool, World.base] at ha hs hc; subst ha; subst hs; subst hc; revert h; decide
-example : PoolBarred (pool 20100401 20120402) := ⟨_, _, _, rfl, rfl, rfl, by decide⟩
+example : PoolBarred (pool 20100405 20120406) := ⟨_, _, _, rfl, rfl, rfl, by decide⟩
+/-- 2월 28일에 시작해 윤년에 끝나는 기간의 말일은 2월 29일이다. -/
+example : ¬ Elapsed 20100228 2 20120229 ∧ Elapsed 20100228 2 20120301 := by decide
+example : nextDay 20101231 = 20110101 ∧ nextDay 20120228 = 20120229 ∧ nextDay 20110228 = 20110301 := by decide
 example : ¬ PoolBarred (pool 20150312 20180312) := by
   rintro ⟨a, s, c, ha, hs, hc, h⟩
   simp [pool, World.base] at ha hs hc; subst ha; subst hs; subst hc; revert h; decide
@@ -65,8 +68,8 @@ def suspension (g s : Date) : World :=
   { World.base with sanction := some .suspend, groundDate := some g, sanctionDate := some s }
 
 /-- 업무정지의 제척기간: 사유 발생일부터 3년. 2006. 1. 30. 전의 사유는 그날부터 센다. -/
-example : SuspensionBarred (suspension 20100501 20130502) := ⟨rfl, _, _, rfl, rfl, by decide⟩
-example : ¬ SuspensionBarred (suspension 20100501 20130501) := by
+example : SuspensionBarred (suspension 20100503 20130504) := ⟨rfl, _, _, rfl, rfl, by decide⟩
+example : ¬ SuspensionBarred (suspension 20100503 20130503) := by
   rintro ⟨_, g, s, hg, hs, h⟩
   simp [suspension, World.base] at hg hs; subst hg; subst hs; revert h; decide
 example : ¬ SuspensionBarred (suspension 20040101 20090130) := by
@@ -101,16 +104,23 @@ example (w : World) (h : w.dealRole = some .principal) (ha : w.auctionAid = some
     · rw [ha] at b; cases b)
 
 /-- 고용했을 뿐인 중개업자에게는 과실상계가 되고, 고의로 저지른 본인에게는 안 된다. -/
-example (w : World) (h : w.victimCareless) (hd : w.defendantIsCulprit = some false) : Offset w := ⟨h, hd⟩
-example (w : World) (hd : w.defendantIsCulprit = some true) : ¬ Offset w := by
-  rintro ⟨_, h⟩; rw [hd] at h; cases h
+example (w : World) (h : w.victimCareless) (hd : w.defendant = some .broker) (hc : w.defendantIsCulprit = some false) :
+    Offset w := offset_of_innocent w h hc hd (by decide)
+example (w : World) (hd : w.defendant = some .broker) (hc : w.defendantIsCulprit = some true)
+    (he : w.exploitedCarelessness) : ¬ Offset w :=
+  fun o => o.2 ⟨Or.inr ⟨by rw [hd]; decide, hc⟩, he⟩
+
+/-- 정지기간 중의 업무를 이유로 한 업무정지를 "사유에 맞지 않는 처분"으로 보지 않는다. -/
+example : KindFits { World.base with
+    sanction := some .suspend, ground := some .workedWhileSuspended, suspendMonths := some 3 } :=
+  ⟨Or.inr (Or.inl rfl), 3, rfl, by decide⟩
 
 /-- 채무인수의 법적 성격은 설명할 사항이 아니다. 조사하지 않은 것만으로도 의무 위반이 된다. -/
 example (w : World) (h : w.item = some .legalNature) : ¬ ExplanationBreach w := by
   rintro ⟨d, _⟩; simp [DutyItem, h] at d
 example (w : World) (h : w.item = some .rights) (hs : w.clientSide = some .acquirer)
     (hi : w.investigated = some false) : ExplanationBreach w :=
-  ⟨by simp [DutyItem, h], hs, Or.inr hi⟩
+  ⟨by simp [DutyItem, h], hs, Or.inr (Or.inl hi)⟩
 
 /-- 분양대행처럼 중개행위가 아닌 일의 대가는 한도를 넘어도 초과 보수가 아니다(경매 알선도 아니라고 인정된 경우). -/
 example (w : World) (hc : w.charge = some .overFee) (h : ¬ BrokerageAct w) (ha : w.auctionAid = some false) :

@@ -221,7 +221,7 @@
    "model": "defendant := some .broker\ndefendantIsCulprit := some false\nvictimCareless := True",
    "status": "proved",
    "goal": "Offset w",
-   "proof": "exact ⟨ha.a1, hf.f2⟩",
+   "proof": "exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)",
    "note": "고용한 개업공인중개사(피고 2)에 대한 과실상계.",
    "same_case_doctrine": []
   },
@@ -264,7 +264,7 @@
    "model": "defendant := some .employee\ndefendantIsCulprit := some false\nvictimCareless := True",
    "status": "proved",
    "goal": "Offset w",
-   "proof": "exact ⟨ha.a1, hf.f2⟩",
+   "proof": "exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)",
    "same_case_doctrine": [
     "offset_employee"
    ]

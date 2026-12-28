@@ -304,13 +304,6 @@
      "src": "s38",
      "quote": "매수의뢰인인 원고들",
      "prop": "w.clientSide = some .acquirer"
-    },
-    {
-     "name": "f3",
-     "src": "s20",
-     "quote": "등기권리증을 소지하고 있는지의 여부 등에 대한 확인을 제대로 하지 아니함으로써",
-     "prop": "w.investigated = some false",
-     "note": "원심이 인정하고 s25가 수긍한 사실이다. 상고이유는 등기부와 주민등록증만 확인하면 의무를 다한 것인지를 다투었다."
     }
    ],
    "assessments": [],
@@ -318,9 +311,10 @@
     "true_owner"
    ],
    "model": "item := some .rights\nclientSide := some .acquirer\ninvestigated := some false",
-   "status": "proved",
-   "goal": "DutyBreach w",
-   "proof": "exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다투어진 점은 등기부와 주민등록증 말고 등기권리증의 소지 여부까지 확인해야 하는지다. \"조사하지 않음\"으로 적으면 그 다툼이 전제에서 풀리고, 조사의 정도를 정하는 규칙은 없다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "same_case_doctrine": [
     "true_owner"
    ]
@@ -344,23 +338,15 @@
      "note": "s14부터 이어지는 문장의 주어는 피고다. 사칭을 모른 채 계약했으므로 고의의 편취에 가담하지 않았다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s44",
-     "quote": "원고의 과실비율에 대한 원심의 사실인정이나 판단도 수긍이 된다",
-     "prop": "w.victimCareless",
-     "note": "상고한 사람은 피고이고, 원고에게 과실이 있다는 점은 피고에게 유리해 다투지 않았다. 다툰 것은 비율이다."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "offset_client"
    ],
    "model": "defendantIsCulprit := some false\nvictimCareless := True",
-   "status": "proved",
-   "goal": "Offset w",
-   "proof": "exact ⟨ha.a1, hf.f1⟩",
-   "note": "원고 과실의 내용은 판결문에 나오지 않는다.",
+   "status": "unproved",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 원고의 과실은 \"과실비율에 대한 원심의 사실인정이나 판단도 수긍이 된다\"는 결론 문장에만 있고 과실의 내용이 판결문에 없다.",
    "same_case_doctrine": []
   },
   {

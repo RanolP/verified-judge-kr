@@ -115,7 +115,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "future_building"
+    "not_paper"
    ],
    "model": "object := some .designatedUnit\ncharge := some .bannedPaper",
    "status": "proved",
@@ -123,7 +123,7 @@
    "proof": "simp [Violation, hf.f1, hf.f2]",
    "note": "건물의 거래이지 증서의 거래가 아니라는 규칙은 이 판결 자신의 법리다.",
    "same_case_doctrine": [
-    "future_building"
+    "not_paper"
    ]
   }
  ]

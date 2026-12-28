@@ -205,15 +205,15 @@
      "prop": "w.paperedWithoutDeal = some true"
     }
    ],
-   "goal": "DutyBreach w",
    "doctrines_used": [
     "paper_without_deal"
    ],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
+   "status": "unproved",
    "model": "paperedWithoutDeal := some true",
-   "note": "의무 위반 여부만 옮겼다. 다투어진 점은 위법한 사용을 알 수 있었는지이고, 법원은 알 수 있었다고 보았으나 규칙에는 예견가능성 요건이 없다. 거래당사자가 아닌 대여자에 대한 민법 제750조 책임은 규칙 밖이고 파기환송으로 남았다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "assessments": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다투어진 점은 작성해 준 계약서가 위법하게 쓰일 것을 알 수 있었는지(예견가능성)인데 규칙에 그 요건이 없다. 중개 없이 계약서를 작성·교부했다는 사실은 원심도 인정해 다투어지지 않았다.",
    "same_case_doctrine": [
     "paper_without_deal"
    ]

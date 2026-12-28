@@ -292,16 +292,14 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "future_building"
+    "not_paper"
    ],
    "model": "charge := some .bannedPaper\nobject := some .designatedUnit",
    "status": "proved",
    "goal": "¬ Violation w",
    "proof": "simp only [Violation, hf.f1, hf.f2]\nexact fun h => h.2.2",
    "note": "법원은 증서가 아니라는 원심의 결론만 수긍하고 이유는 적지 않았다. 증명은 동·호수가 특정된 분양권은 증서가 아니라는 규칙(89도1885)에 기댄다. 피고인 1·3이 개업공인중개사등이 아니라는 또 다른 이유는 다투어진 결론이라 쓰지 않았다",
-   "same_case_doctrine": [
-    "future_building"
-   ]
+   "same_case_doctrine": []
   },
   {
    "id": "2019도3757-3",

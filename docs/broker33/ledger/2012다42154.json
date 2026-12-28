@@ -303,8 +303,8 @@
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 원심은 계약금 손해가 고의 또는 과실로 인하여 발생한 손해로 보기 어렵다고 해 인과관계까지 부정했고(s34) 대법원이 그 점을 뒤집었다(s32·s33). 규칙은 인과관계의 평가(causation)를 그대로 요구하고 이를 끌어낼 값 필드가 없다",
    "partial": {
-    "goal": "w.causation → PoolLiable w",
-    "proof": "exact fun c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),\n  Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩"
+    "goal": "w.importantMatter → w.causation → PoolLiable w",
+    "proof": "exact fun m c => ⟨hf.f1, hf.f2, Or.inl ⟨Or.inl hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6),\n  Or.inr (Or.inl (Or.inr (Or.inl ⟨m, hf.f7, hf.f8, hf.f9⟩))), hf.f10, ha.a1, c⟩⟩"
    },
    "same_case_doctrine": []
   },

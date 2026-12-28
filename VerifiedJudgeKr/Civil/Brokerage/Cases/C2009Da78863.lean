@@ -22,18 +22,13 @@ namespace I1
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s31] 원문: "원심의 조치에는 공인중개사의 주의의무에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: paper_without_deal
+**미증명** (rule_gap): 다투어진 점은 작성해 준 계약서가 위법하게 쓰일 것을 알 수 있었는지(예견가능성)인데 규칙에 그 요건이 없다. 중개 없이 계약서를 작성·교부했다는 사실은 원심도 인정해 다투어지지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s31] 원문: "피고가 전세계약을 중개하지 아니하였으면서 위 각 전세계약서를 작성하여 준 사실" -/
   f1 : w.paperedWithoutDeal = some true
-
-theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inr (Or.inr (Or.inl hf.f1))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

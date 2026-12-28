@@ -133,9 +133,14 @@
    "doctrines_used": [
     "future_building"
    ],
-   "status": "proved",
-   "goal": "¬ PoolLiable w",
-   "proof": "apply not_poolLiable_of_act\nrintro (h | h)\n· exact not_brokerageAct_of_object w (not_objectOk_of w hf.f1 (by simp [Obj.Covered])) h\n· rw [hf.f2] at h\n  cases h",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 매매의 대상물이 주택인지 이주자택지를 공급받을 지위(대토권)인지도 상고이유로 다투어졌는데, 목적물의 종류를 그 다툼에 대한 판단 문장에서 받았다. 대토권이 중개대상물이 아니라는 부분만 증명한다.",
+   "partial": {
+    "goal": "¬ ObjectOk w ∧ ¬ BrokerageAct w",
+    "proof": "have h := not_objectOk_of w hf.f1 (by simp [Obj.Covered])\nexact ⟨h, not_brokerageAct_of_object w h⟩"
+   },
+   "note": "독립 검토에서 증명을 부분 증명으로 내렸다. 목적물이 대토권이라는 것은 상고이유 제1점의 판단을 받은 것이다.",
    "same_case_doctrine": [
     "future_building"
    ]

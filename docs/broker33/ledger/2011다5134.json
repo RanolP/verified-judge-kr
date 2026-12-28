@@ -102,19 +102,12 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "liable",
+   "court_conclusion": "brokerage_act",
    "conclusion": {
     "src": "s13",
     "quote": "중개업자 소외 1이 중개한 대상물은 이 사건 빌라 제2층 1호라고 보아야 하고"
    },
    "findings": [
-    {
-     "name": "f1",
-     "src": "s11",
-     "quote": "원고는 공인중개사 소외 1의 권유로 이 사건 빌라 제2층 1호를 대금 210,000,000원에 매수하게 되었다",
-     "prop": "w.object = some .building",
-     "note": "매매계약서의 목적물 표시와 소유권이전등기도 같은 문장에 있다"
-    },
     {
      "name": "f2",
      "src": "s13",
@@ -132,10 +125,10 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "object := some .building\ndealRole := some .intermediary\nstage := some .forming\n",
-   "note": "쟁점은 특별분양권이 아니라 빌라의 매매를 중개한 것이어서 중개행위인지이다. 제30조 제1항에 해당한다는 말은 \"지급하게 되었다면\"이라는 조건을 달았고 손해·공제금의 결론은 환송 뒤로 남아 전체 책임은 옮기지 않았다.",
-   "status": "proved",
-   "goal": "BrokerageAct w",
-   "proof": "exact brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 거래의 목적물이 빌라인지 특별분양권인지가 유일한 쟁점이다. 법원은 계약서의 표시, 등기, 채무 인수, 대금 결정 경위를 종합해 해석했고 그 해석을 끌어낼 규칙은 없다.",
    "same_case_doctrine": []
   }
  ]

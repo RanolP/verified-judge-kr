@@ -279,7 +279,7 @@
      "name": "f4",
      "src": "s28",
      "quote": "소외 1의 고의의 불법행위를 원인으로 하여",
-     "prop": "w.defendantIsCulprit = some true",
+     "prop": "w.memberIsCulprit = some true",
      "note": "공제가입자인 중개업자 기준. 소외 1은 공제에 가입한 중개법인의 대표이사다(s13)"
     }
    ],
@@ -287,11 +287,15 @@
    "doctrines_used": [
     "offset_pool"
    ],
-   "model": "actDate := some 20070821\nmisappropriated := some true\ndefendant := some .association\ndefendantIsCulprit := some true",
-   "status": "proved",
-   "goal": "¬ Offset w",
-   "proof": "intro h\nhave h2 := h.2\nrw [hf.f4] at h2\ncases h2",
-   "note": "고의의 불법행위가 있었다는 점은 다투지 않았고, 쟁점은 협회가 과실상계를 주장할 수 있는지다",
+   "model": "actDate := some 20070821\nmisappropriated := some true\ndefendant := some .association\nmemberIsCulprit := some true",
+   "status": "unproved",
+   "note": "조건부. 독립 검토에서 법리의 \"부주의를 이용하여\" 요건을 규칙에 되살린 뒤 내렸다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "중개업자의 고의는 인정되었지만 그것이 피해자의 부주의를 이용한 것이라는 구절이 없다. 법리(고의로 \"피해자의 부주의를 이용한\" 사람은 과실상계를 주장하지 못한다)의 그 요건을 전제로 받을 수 없다.",
+   "partial": {
+    "goal": "w.exploitedCarelessness → ¬ Offset w",
+    "proof": "exact fun he => not_offset_of_member w hf.f3 hf.f4 he"
+   },
    "same_case_doctrine": [
     "offset_pool"
    ]

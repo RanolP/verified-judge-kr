@@ -143,22 +143,15 @@
      "prop": "w.defendantIsCulprit = some false"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "원고들의 위와 같은 잘못이 인정되는 이상",
-     "prop": "w.victimCareless",
-     "note": "직권으로 본 점이고 상고이유로 다투어졌다는 구절이 없다. 법리의 핵심은 고의 불법행위의 경우에도 가담하지 않은 중개업자 쪽에서는 참작하는지이다"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "offset_employer"
    ],
    "model": "defendantIsCulprit := some false\nvictimCareless := True",
-   "status": "proved",
-   "goal": "Offset w",
-   "proof": "exact ⟨ha.a1, hf.f1⟩",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 원고들에게 참작할 잘못이 있는지를 대법원이 이 쟁점에서 직접 평가했다. 원심은 참작하지 않았다.",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
    "same_case_doctrine": [
     "offset_employer"
    ]

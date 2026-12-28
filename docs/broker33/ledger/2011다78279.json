@@ -177,7 +177,7 @@
    "status": "proved",
    "note": "원심의 사실인정과 판단을 대법원이 수긍했다(s12). 상고이유의 자세한 내용은 판결문에 없다",
    "goal": "EmployeeLiable w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr hf.f5⟩)), ha.a1, ha.a2⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr (Or.inl hf.f5)⟩)), ha.a1, ha.a2⟩",
    "same_case_doctrine": []
   },
   {

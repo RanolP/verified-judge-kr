@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2011다21143-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s7] 원문: "소외 1과 연대하여 원고들에게 위 손해를 배상할 의무가 있다"
 
 **미증명** (no_facts): 이 법원이 원심의 판단을 수긍했으나, 판결문에는 임대차의 목적물이 무엇인지, 사고가 공제기간 안에 있었는지, 원고들이 중개된 거래의 당사자로서 손해를 입은 경위를 말하는 구절이 없다. 원심의 사실인정은 "판시와 같은 사실"로만 인용되었다.
@@ -62,7 +62,7 @@ namespace I2
 법원의 결론: 과실상계를 한다
 [s10] 원문: "원심으로서는 원고들의 위와 같은 잘못이 인정되는 이상 이를 직권으로 참작하였어야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: offset_employer
+**미증명** (no_facts): 순환: 원고들에게 참작할 잘못이 있는지를 대법원이 이 쟁점에서 직접 평가했다. 원심은 참작하지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -70,24 +70,14 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "소외 1이나 피고 협회가 원고들의 부주의를 이용하여 고의로 불법행위를 저지른 것으로는 보이지 아니하므로" -/
   f1 : w.defendantIsCulprit = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "원고들의 위와 같은 잘못이 인정되는 이상" -/
-  a1 : w.victimCareless
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offset w := by
-  exact ⟨ha.a1, hf.f1⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendantIsCulprit := some false
     victimCareless := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

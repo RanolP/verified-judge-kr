@@ -142,24 +142,12 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "liable",
+   "court_conclusion": "brokerage_act",
    "conclusion": {
     "src": "s8",
     "quote": "중개행위에 포함된다고 판단한 것은 정당하고"
    },
    "findings": [
-    {
-     "name": "f1",
-     "src": "s15",
-     "quote": "스타부동산중개컨설팅의 중개로 소외 1, 2에게 이 사건 부동산을",
-     "prop": "w.dealRole = some .intermediary"
-    },
-    {
-     "name": "f2",
-     "src": "s15",
-     "quote": "매도하기로 하는 이 사건 매매계약을 체결하면서",
-     "prop": "w.stage = some .forming"
-    },
     {
      "name": "f3",
      "src": "s15",
@@ -188,10 +176,10 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "dealRole := some .intermediary\nstage := some .forming\nactDate := some 20100913\nsalePrice := some 285000000\nclientSide := some .transferor\nobject := some .realEstate",
-   "status": "proved",
-   "goal": "BrokerageAct w",
-   "proof": "exact brokerageAct_of_forming w (objectOk_of w hf.f6 (by simp [Obj.Covered])) hf.f1 hf.f2",
-   "note": "쟁점은 중개행위인지뿐이다. 사회통념상 중개행위라는 판단은 받지 않고 매매계약의 체결을 중개한 사실로 증명했다. 판결문은 다투어진 행위가 매매의 중개인지 잔대금 회수 책임 등 용역인지 밝히지 않는다(해석 확신 낮음)",
+   "status": "unproved",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 행위가 중개행위인지 잔대금 회수를 책임지는 용역인지가 다툼인데, 알선했다는 말은 법원의 판단 문장에만 있다.",
    "same_case_doctrine": []
   },
   {

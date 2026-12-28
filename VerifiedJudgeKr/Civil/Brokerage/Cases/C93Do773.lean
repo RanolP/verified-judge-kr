@@ -35,9 +35,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ w.paperBanned → ¬ 
   intro h v
   simp only [Violation, hf.f1] at v
   have p := v.2.2
-  split at p
-  · exact p
-  · exact h p
+  split at p <;> first | exact p | exact h p
 
 #assert_no_extra_axioms partial_holding
 
@@ -72,8 +70,8 @@ structure Findings (w : World) : Prop where
   f2 : w.isBrokerEtc = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w := by
-  exact not_brokerageAct_of_principal w hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w ∧ w.dealRole = some .principal := by
+  exact ⟨not_brokerageAct_of_principal w hf.f1, hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 

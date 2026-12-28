@@ -25,20 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: second_office
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "법 제11조 제1항 위반죄" -/
   f1 : w.charge = some .secondOffice
   /-- [s8] 원문: "공인중개사, (휴대전화번호 생략)’이라는 내용의 현수막을 붙여 놓았고" -/
   f2 : w.signShown = some true
-  /-- [s8] 원문: "외부와 차단되고" -/
+  /-- [s8] 원문: "1평 정도의 돔형 천막을 설치한 다음 그 안에 플라스틱 탁자 1개와 의자 2개를 두고" -/
   f3 : w.enclosed = some true
   /-- [s8] 원문: "그 안에 플라스틱 탁자 1개와 의자 2개를 두고" -/
   f4 : w.furnished = some true
+  /-- [s8] 원문: "중개사무소를 개설·등록하고 중개업을 영위하는 중개업자인 사실" -/
+  f5 : w.registered = some true
 
 theorem holding (w : World) (hf : Findings w) : Violation w := by
   simp only [Violation, hf.f1]
-  exact ⟨hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +50,11 @@ def model : World :=
     charge := some .secondOffice
     signShown := some true
     enclosed := some true
-    furnished := some true }
+    furnished := some true
+    registered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

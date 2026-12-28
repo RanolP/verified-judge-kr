@@ -142,7 +142,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "liable",
+   "court_conclusion": "brokerage_act",
    "conclusion": {
     "src": "s19",
     "quote": "공인중개사법이 정한 중개대상물의 중개행위라고 판단한 원심판결은 결론에 있어서 정당하고"

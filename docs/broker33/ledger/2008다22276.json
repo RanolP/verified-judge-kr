@@ -282,7 +282,7 @@
      "name": "f1",
      "src": "s24",
      "quote": "소외 2가 아니라 그를 중개보조원으로 고용한",
-     "prop": "w.defendantIsCulprit = some false",
+     "prop": "w.memberIsCulprit = some false",
      "note": "s23-s25: 청구의 상대는 불법행위자 본인이 아니라 그를 고용한 회사다"
     }
    ],
@@ -295,14 +295,18 @@
      "note": "제1점은 과실상계가 허용되는지를 다툰다. 과실의 인정은 제2점에서 따로 다투었고 배척되었다"
     }
    ],
-   "goal": "Offset w",
    "doctrines_used": [
     "offset_employer"
    ],
-   "status": "proved",
-   "proof": "exact ⟨ha.a1, hf.f1⟩",
-   "model": "defendantIsCulprit := some false\nvictimCareless := True",
-   "note": "쟁점은 중개보조원의 고의 불법행위에서 고용한 중개업자에 대해 과실상계가 허용되는지다.",
+   "status": "unproved",
+   "model": "memberIsCulprit := some false\nvictimCareless := True",
+   "note": "조건부. 규칙이 협회와 중개업자를 나누게 된 뒤 내렸다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고가 협회라는 것이 당사자 표시에만 있어 인정사실로 받을 수 없다. 그 점을 조건으로 남기면 결론이 나온다. 과실의 존부는 상고이유 제2점에서 따로 다투어졌고, 이 쟁점은 과실상계가 허용되는지다.",
+   "partial": {
+    "goal": "w.defendant = some .association → Offset w",
+    "proof": "exact fun d => offset_of_innocent_member w ha.a1 d hf.f1"
+   },
    "same_case_doctrine": [
     "offset_employer"
    ]

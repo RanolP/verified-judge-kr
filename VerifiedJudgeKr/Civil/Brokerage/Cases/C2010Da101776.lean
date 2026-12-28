@@ -78,7 +78,7 @@ namespace I3
 법원의 결론: 과실상계를 하지 않는다
 [s38] 원문: "피고의 과실상계 주장을 배척한 원심의 조치에 상고이유에서 주장하는 바와 같이 과실상계에 관한 법리를 오해한 위법이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: offset_pool
+**미증명** (no_facts): 중개업자의 고의는 인정되었지만 그것이 피해자의 부주의를 이용한 것이라는 구절이 없다. 법리(고의로 "피해자의 부주의를 이용한" 사람은 과실상계를 주장하지 못한다)의 그 요건을 전제로 받을 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -86,21 +86,19 @@ structure Findings (w : World) : Prop where
   /-- [s38] 원문: "피고에게 이 사건 공제계약에 따른 공제금을 구하는 이 사건" -/
   f1 : w.defendant = some .association
   /-- [s38] 원문: "소외 1의 고의의 불법행위를 원인으로 하여" -/
-  f2 : w.defendantIsCulprit = some true
+  f2 : w.memberIsCulprit = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
-  intro h
-  have h2 := h.2
-  rw [hf.f2] at h2
-  cases h2
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.exploitedCarelessness → ¬ Offset w := by
+  exact fun he => not_offset_of_member w hf.f1 hf.f2 he
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
-    defendantIsCulprit := some true }
+    memberIsCulprit := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

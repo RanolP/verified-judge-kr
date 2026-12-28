@@ -148,7 +148,7 @@
     "true_owner"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr hf.f5⟩)), ha.a1, ha.a2⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f3], hf.f4, Or.inr (Or.inl hf.f5)⟩)), ha.a1, ha.a2⟩",
    "model": "defendant := some .employee\nactor := some .employee\nitem := some .rights\nclientSide := some .acquirer\ninvestigated := some false\ndamage := True\ncausation := True",
    "note": "쟁점: 중개보조원의 행위를 중개업자의 행위로 보는 규정이 있어도 중개보조원(피고 2) 자신이 책임을 지는가.",
    "same_case_doctrine": [
@@ -210,13 +210,6 @@
      "note": "문제 된 사항이 무엇인지만 옮겼다"
     },
     {
-     "name": "f8",
-     "src": "s9",
-     "quote": "소외인이 이 사건 각 부동산의 진정한 소유자인지 여부를 면밀히 조사하여야 할 주의의무가 있다 할 것임에도, 이를 게을리 한 채 피고 1은 중개보조원인 피고 2에게 이 사건 매매계약의 중개 업무를 맡긴 채 퇴근하여 버리고, 피고 2는 소외인의 이름이 등기부등본에 기재된 소유자의 이름과 동일한 상황에서 소외인이 과거에 위 등기부등본에 기재된 ‘서울 동대문구 묵동’에서 살았었다고 말하는 것을 듣고는 섣불리 소외인을 이 사건 각 부동산의 소유자라고 믿고",
-     "prop": "w.investigated = some false",
-     "note": "조사하지 않고 말만 듣고 믿었다는 사실만 옮겼다. 조사할 의무가 있는지는 규칙(DutyItem)이 정한다"
-    },
-    {
      "name": "f9",
      "src": "s9",
      "quote": "이 사건 각 부동산 매매계약의 중개를 의뢰받은",
@@ -249,12 +242,11 @@
    "doctrines_used": [
     "true_owner"
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "defendant := some .broker\nactor := some .employee\ndealRole := some .intermediary\nstage := some .forming\nvictim := some .party\nclientSide := some .acquirer\nitem := some .rights\nobject := some .realEstate\nonDuty := True\ndamage := True\ncausation := True\ninvestigated := some false",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "쟁점: 진정한 소유자인지 조사하지 않은 데 대한 중개업자(피고 1)의 책임.",
-   "goal": "BrokerLiable w",
-   "proof": "have ho := objectOk_of w hf.f9 (by simp [Obj.Covered])\nexact ⟨hf.f1, Or.inl ⟨Or.inr ⟨hf.f2, ha.a1⟩, Or.inl (brokerageAct_of_forming w ho hf.f3 hf.f4),\n  Or.inr (Or.inl (Or.inl ⟨by simp [DutyItem, hf.f7], hf.f6, Or.inr hf.f8⟩)), hf.f5, ha.a2, ha.a3⟩⟩",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "순환: 어느 정도까지 조사해야 하는지가 다툼인데, 조사하지 않았다는 구절은 \"주의의무가 있다 할 것임에도 이를 게을리 한 채\"라는 평가와 붙어 있다. 신분증 대조와 과거 거주 진술 청취는 있었다.",
    "same_case_doctrine": []
   },
   {

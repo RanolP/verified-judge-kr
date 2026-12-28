@@ -19,29 +19,16 @@ namespace I1
 /-!
 ## 쟁점 2013다14903-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 없다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임)이 없다. 민법상 책임은 따로 본다
 [s11] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: future_building
+**미증명** (vocab_gap): 순환: 목적물이 분양 세대인지 조합원으로 충원될 수 있는 지위인지가 바로 다툼이어서 목적물의 종류를 사실로 받을 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "위 피고들도 이 사건 조합가입계약 체결 무렵에 이미 원고를 제외하고도 6명이나 더 조합원으로 충원하는 계약을 중개하였을 뿐 아니라" -/
-  f1 : w.object = some .chance
-  /-- [s16] 원문: "동·호수 추첨도 하기 전에 일시에 대금을 완납하도록 한 점" -/
-  f2 : w.object = some .chance
   /-- [s16] 원문: "위 피고들의 중개하에 이 사건 조합가입계약서" -/
   f3 : w.auctionAid = some false
-
-theorem holding (w : World) (hf : Findings w) : ¬ PoolLiable w := by
-  refine not_poolLiable_of_act w ?_
-  intro h
-  rcases h with h | h
-  · exact not_brokerageAct_of_object w (not_objectOk_of w hf.f1 (by simp [Obj.Covered])) h
-  · rw [hf.f3] at h; cases h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -50,7 +37,7 @@ def model : World :=
     auctionAid := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -63,21 +50,16 @@ namespace I2
 
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s17] 원문: "선량한 관리자로서의 주의의무를 위반하였다고 봄이 상당하다"
+
+**미증명** (vocab_gap): 순환: 상대방이 입주시켜 줄 권한과 이행능력이 있는지까지 조사·설명할 사항인지가 다툼이어서, 권리관계로 적으면 의무가 저절로 나온다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "임의분양 등을 통해 원고를 이 사건 아파트에 입주하게 하도록 할 수 있는 권한이나 능력이 있는지 여부" -/
-  f1 : w.item = some .rights
   /-- [s16] 원문: "위 피고들의 중개하에 이 사건 조합가입계약서 및 ○○주택의 합의이행각서를 작성받았는데" -/
   f2 : w.clientSide = some .acquirer
   /-- [s16] 원문: "○○주택이 임의분양 등을 해줄 수 없는 위험성 등에 대하여 원고에게 설명한 적은 없는 사실" -/
   f3 : w.explained = some false
-
-theorem holding (w : World) (hf : Findings w) : DutyBreach w := by
-  exact Or.inl ⟨by simp [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -87,7 +69,7 @@ def model : World :=
     explained := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

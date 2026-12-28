@@ -43,7 +43,9 @@ inductive Obj
   | movableStructure
   /-- 영업시설·비품, 거래처·신용·노하우·점포 위치의 이점 등 유·무형의 재산적 가치(권리금). -/
   | goodwill
-  /-- 금전채권(근저당권부 채권 등). 근저당권을 설정하는 거래는 여기에 넣지 않는다. -/
+  /-- 판결문이 "분양권"·"당첨권"이라고만 적고 동·호수가 특정되었는지 밝히지 않은 것. 중개대상물인지는 정해지지 않는다. -/
+  | allotmentRight
+  /-- 금전채권 자체. 근저당권을 설정하거나 이전하는 거래는 여기에 넣지 않는다. -/
   | monetaryClaim
   deriving Repr, DecidableEq
 
@@ -116,14 +118,19 @@ inductive Item
   /-- 입지. -/
   | location
   /-- 권리관계: 소유권·저당권·전세권·임차권·신탁 등. 처분하려는 사람이 진정한 권리자(대리인)인지도 든다.
+  근저당권의 실제 피담보채무액은 여기가 아니라 `actualDebt`다. 상대방의 이행능력도 여기가 아니다.
   소송 관계인의 도움 없이는 쉽게 확인할 수 없는 소송자료의 내용은 여기가 아니라 `other`다([법리] 2007다44156). -/
   | rights
   /-- 다가구주택에 이미 살고 있는 다른 임차인의 보증금과 임대차의 시기·종기. -/
   | otherTenancies
   /-- 토지이용계획, 공법상 거래규제·이용제한. -/
   | restriction
-  /-- 주택 임대차의 관리비, 임대인의 정보 제시 의무·최우선변제, 전입세대확인서, 임대보증금 보증(2024년에 더한 사항). -/
+  /-- 주택 임대차의 관리비, 임대인의 정보 제시 의무·최우선변제, 전입세대확인서(2024년에 더한 사항). -/
   | leaseInfo2024
+  /-- 민간임대주택의 임대보증금 보증(2024년에 더한 사항). -/
+  | depositGuarantee
+  /-- 근저당권의 채권최고액이 아니라 실제 피담보채무액. -/
+  | actualDebt
   /-- 매수인이 매도인의 채무를 인수하는 약정의 법적 성격처럼, 법률사무에 속하는 사항. -/
   | legalNature
   /-- 그 밖의 사항. -/
@@ -140,9 +147,11 @@ inductive Charge
   | falseWords
   /-- 양도·알선이 금지된 부동산의 분양·임대와 관련 있는 증서의 매매 중개 등: 제33조 제1항 제5호(옛 제15조 제4호). -/
   | bannedPaper
-  /-- 중개의뢰인과 직접 거래하거나 쌍방을 대리하는 행위: 제33조 제1항 제6호(옛 제15조 제5호). -/
+  /-- 중개의뢰인과 직접 거래하는 행위: 제33조 제1항 제6호 앞부분(옛 제15조 제5호). -/
   | selfDeal
-  /-- 등록증·성명·상호를 빌려주는 행위: 제19조 제1항, 제49조 제1항 제7호. -/
+  /-- 거래당사자 쌍방을 대리하는 행위: 제33조 제1항 제6호 뒷부분. -/
+  | dualAgency
+  /-- 등록증·성명·상호 또는 공인중개사 자격증을 빌려주는 행위: 제19조 제1항·제49조 제1항 제7호, 제7조 제1항·제49조 제1항 제1호. -/
   | lending
   /-- 둘 이상의 중개사무소를 두는 행위: 제13조 제1항, 제49조 제1항 제4호(옛 제11조 제1항). -/
   | secondOffice
@@ -225,12 +234,16 @@ structure World where
   item : Option Item
   /-- 의뢰인의 쪽. -/
   clientSide : Option Side
-  /-- 그 사항을 설명했는지. 임대인이 자료 요구에 불응한 사실만 알린 것은 그 사항을 설명한 것이 아니다. -/
+  /-- 그 사항을 설명했는지. -/
   explained : Option Bool
+  /-- 임대인이 자료 요구에 불응했다거나 선순위 임차인이 있다는 것만 알리고, 보증금의 규모는 조사해 설명하지 않았는지. -/
+  toldOnlyRefusal : Option Bool
   /-- 그 사항을 조사·확인했는지. -/
   investigated : Option Bool
   /-- 중개를 의뢰받은 날. -/
   requestDate : Option Date
+  /-- 목적물이 민간임대주택인지. -/
+  privateRental : Option Bool
   /-- 주택 임대차의 중개인지. -/
   housingLease : Option Bool
   /-- 사실과 다른 정보를 의뢰인에게 전달했는지. -/
@@ -256,7 +269,7 @@ structure World where
   placeProvided : Option Bool
   /-- 개업공인중개사가 협회의 공제에 가입했고 공제기간 안의 사고인지. -/
   poolCovered : Option Bool
-  /-- 공제계약 당시 공제사고의 발생 여부가 이미 확정되어 있었는지. -/
+  /-- [평가] 공제계약 당시 공제사고의 발생 여부가 이미 확정되어 있었는지. -/
   accidentSettled : Option Bool
   /-- 협회가 개업공인중개사의 기망을 이유로 공제계약을 취소했는지. -/
   poolRescinded : Option Bool
@@ -268,13 +281,14 @@ structure World where
   knowableFrom : Option Date
   /-- 공제금을 재판상 청구한 날. -/
   suedOn : Option Date
-  /-- 책임의 원인이 된 고의의 불법행위를 책임이 문제 된 중개업자·중개보조원 자신이 저질렀거나 가담했는지.
-  협회에 공제금을 청구한 사건에서는 협회가 아니라 공제에 가입한 중개업자를 기준으로 적는다. -/
+  /-- 책임이 문제 된 사람(`defendant`) 자신이 고의로 그 불법행위를 저질렀거나 가담했는지. -/
   defendantIsCulprit : Option Bool
+  /-- 협회에 공제금을 청구한 사건에서, 공제에 가입한 중개업자가 고의로 그 불법행위를 저질렀거나 가담했는지. -/
+  memberIsCulprit : Option Bool
   -- 형사·금지행위
   /-- 문제 된 죄·금지행위. -/
   charge : Option Charge
-  /-- 거짓된 말이나 행동을 했는지. -/
+  /-- 거짓된 말이나 행동을 하거나 사실을 숨기는 등 그 밖의 방법을 썼는지. -/
   falseStatement : Option Bool
   /-- 그 증서의 매매를 업으로 했는지. -/
   tradesPaper : Option Bool
@@ -282,7 +296,9 @@ structure World where
   dualAgent : Option Bool
   /-- 자격이나 등록이 없는 사람이 그 명의로 중개업무를 실제로 수행했는지. -/
   outsiderWorked : Option Bool
-  /-- 중개업자가 그것을 알고 있었는지. -/
+  /-- 등록증·자격증을 다른 사람에게 넘겨주거나 빌려주었는지. -/
+  certHandedOver : Option Bool
+  /-- 중개업자가 그 사람이 그 명의로 중개업무를 하거나 하려는 것을 알고 있었는지. -/
   knewOutsider : Option Bool
   /-- 등록한 사무소 밖에 따로 둔 곳에 중개사무소임을 알 수 있는 표시가 있었는지. -/
   signShown : Option Bool
@@ -311,12 +327,14 @@ structure World where
   suspendedFromTo : Option (Date × Date)
   /-- 업무정지기간에 했다는 중개업무의 날. -/
   workDate : Option Date
-  /-- 거래당사자에게 교부한 서류에 서명했는지(중개업자가 보관하는 사본은 적지 않는다). -/
+  /-- 거래당사자에게 교부한 서류에, 서명 및 날인할 의무가 있는 사람(관여한 소속공인중개사 포함) 모두가 서명했는지(중개업자가 보관하는 사본은 적지 않는다). -/
   signed : Option Bool
-  /-- 거래당사자에게 교부한 서류에 날인했는지(중개업자가 보관하는 사본은 적지 않는다). -/
+  /-- 거래당사자에게 교부한 서류에, 그 의무가 있는 사람 모두가 날인했는지(중개업자가 보관하는 사본은 적지 않는다). -/
   sealed : Option Bool
   /-- 확인·설명서를 교부했는지. -/
   statementGiven : Option Bool
+  /-- 확인·설명서를 정해진 기간 보존했는지(공인전자문서센터에 보관한 경우 포함). -/
+  statementKept : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 목적물이 제3조의 중개대상물이다(`object`로 정해지지 않을 때). -/
   objectCovered : Prop
@@ -346,7 +364,9 @@ structure World where
   placePooled : Prop
   /-- [평가] 피해자에게 손해의 발생·확대에 관한 과실이 있다. -/
   victimCareless : Prop
-  /-- [평가] 거짓된 언행의 대상이 거래상의 중요사항이다. -/
+  /-- [평가][법리] 그 고의의 불법행위가 피해자의 부주의를 이용한 것이다. -/
+  exploitedCarelessness : Prop
+  /-- [평가] 거짓된 언행이나 그릇된 정보의 대상이 거래상의 중요사항(계약체결 여부를 정하는 데 중요한 사항)이다. -/
   importantMatter : Prop
   /-- [평가] 그 언행으로 중개의뢰인의 판단을 그르치게 했다. -/
   misled : Prop
@@ -367,16 +387,17 @@ structure World where
   추첨 전이라도 분양이 보장되고 건축이 완료되었으면 든다(2010다16519).
 * [법리] 당첨·공급될 수 있는 지위는 들지 않는다(89도1885, 2011다23682, 2013다14903).
 * [법리] 민법상 부동산이 아닌 구조물과 권리금의 대상인 재산적 가치는 들지 않는다(2008도9427, 2005도6054).
-  금전채권도 들지 않는다(2017도13559). -/
+  금전채권도 들지 않는다(2017도13559).
+`allotmentRight`는 이것만으로 정해지지 않아 `ObjectOk`가 `objectCovered` 판단을 받는다(여기의 값은 쓰이지 않는다). -/
 def Obj.Covered : Obj → Prop
   | .land | .building | .realEstate | .designatedUnit | .assuredUnit => True
-  | .chance | .movableStructure | .goodwill | .monetaryClaim => False
+  | .chance | .movableStructure | .goodwill | .monetaryClaim | .allotmentRight => False
 
 /-- 거래의 목적물이 중개대상물이다. -/
 def ObjectOk (w : World) : Prop :=
   match w.object with
+  | some .allotmentRight | none => w.objectCovered
   | some o => o.Covered
-  | none => w.objectCovered
 
 /-! ## 중개행위: 제2조 제1호, 제30조 제1항 -/
 
@@ -417,6 +438,7 @@ def DealAmount (w : World) (a : Won) : Prop :=
 
 /-- 금액 `f`가 법정 한도를 넘는다.
 * 법원이 말한 한도액보다 크다(주택은 시·도 조례가 정하므로 여기서 계산하지 않는다).
+* 매매와 임대차가 같은 기회에 있으면 매매 금액만 쓰는 특칙(시행규칙 제20조 제5항 제3호), 실비, 스스로 명시한 상한요율(제7항)은 옮기지 않았다.
 * 주택 외의 중개대상물은 거래금액의 1천분의 9를 넘는다(시행규칙 제20조 제4항 제2호. 2006. 1. 30. 시행 뒤의 거래만 계산한다). -/
 def OverCap (w : World) (f : Won) : Prop :=
   (∃ c, w.capStated = some c ∧ c < f) ∨
@@ -445,25 +467,34 @@ def Reducible (w : World) : Prop := ¬ AgreementVoid w ∧ w.unfairFee
   [법리] 권리관계에는 처분하려는 사람이 진정한 권리자인지도 든다(92다55350, 2007다44156).
 * [법리] 다가구주택의 일부를 임차할 때 다른 임차인의 보증금과 임대차의 시기·종기도 든다(2011다63857).
 * 관리비, 정보 제시 의무 등은 주택 임대차에만, 2024. 7. 10. 이후 의뢰받은 것부터 든다(대통령령 제34401호 부칙 제1조·제2조).
+* 민간임대주택의 임대보증금 보증도 같은 날부터 든다(영 제21조 제1항 제12호).
+* [법리] 근저당권은 채권최고액을 설명하면 되고 실제 피담보채무액까지 설명할 의무는 없다(98다30667).
 * [법리] 채무인수의 법적 성격 같은 법률사무에 속하는 사항은 들지 않는다(2024다239364, 2024다292525).
 * 그 밖의 사항과 목적이 적히지 않은 사항은 `dutyItem` 판단을 받는다. -/
 def DutyItem (w : World) : Prop :=
   match w.item with
   | some .condition | some .location | some .rights | some .otherTenancies | some .restriction => True
   | some .leaseInfo2024 => w.housingLease = some true ∧ ∃ d, w.requestDate = some d ∧ 20240710 ≤ d
-  | some .legalNature => False
+  | some .depositGuarantee =>
+      w.housingLease = some true ∧ w.privateRental = some true ∧ ∃ d, w.requestDate = some d ∧ 20240710 ≤ d
+  | some .legalNature | some .actualDebt => False
   | some .other | none => w.dutyItem
 
 /-- 확인·설명의무를 위반했다: 권리를 취득하려는 의뢰인에 대해 그 사항을 조사·확인하지 않았거나 설명하지 않았다
 (제25조 제1항은 "확인하여 … 설명"하게 한다).
-[법리] 임대인이 자료 요구에 불응했다는 것만 알리고 다른 방법으로 조사해 설명하지 않은 것도 위반이다(2024다281297, 2024다283668). -/
+[법리] 다가구주택에서 임대인이 자료 요구에 불응했다는 것이나 선순위 임차인이 있다는 것만 알리고, 세대 수나 주변 시세 등으로
+보증금의 규모를 조사해 설명하지 않은 것도 위반이다(2024다281297, 2024다283668).
+현행법은 권리를 취득하려는 의뢰인에게 설명하게 한다. 옛 제17조를 인용한 판결은 "중개의뢰인에게"라고도 적으므로(92다55350),
+옛 사건에서 의뢰인의 쪽만으로 위반이 아니라고 끌어내지 않는다. -/
 def ExplanationBreach (w : World) : Prop :=
-  DutyItem w ∧ w.clientSide = some .acquirer ∧ (w.explained = some false ∨ w.investigated = some false)
+  DutyItem w ∧ w.clientSide = some .acquirer ∧
+    (w.explained = some false ∨ w.investigated = some false ∨
+      (w.item = some .otherTenancies ∧ w.toldOnlyRefusal = some true))
 
-/-- [법리] 설명할 의무가 없는 사항이라도, 그릇된 정보를 제대로 확인하지 않은 채 진실인 것처럼 전달해 의뢰인이 믿고 계약했으면
+/-- [법리] 설명할 의무가 없는 사항이라도 계약체결 여부를 정하는 데 중요하면, 그릇된 정보를 제대로 확인하지 않은 채 진실인 것처럼 전달해 의뢰인이 믿고 계약했으면
 선량한 관리자의 주의의무 위반이다(98다30667, 2008다42836). -/
 def MisinformationBreach (w : World) : Prop :=
-  w.wrongInfo = some true ∧ w.verified = some false ∧ w.reliedOn = some true
+  w.importantMatter ∧ w.wrongInfo = some true ∧ w.verified = some false ∧ w.reliedOn = some true
 
 /-- 중개업자의 의무 위반이 있다.
 [법리] 중개하지 않은 거래의 계약서 등을 작성·교부한 것도 위반이다(2009다78863).
@@ -517,6 +548,32 @@ def PoolVoid (w : World) : Prop := w.accidentSettled = some true
 대항하지 못한다(2010다93035). -/
 def RescissionBinds (w : World) : Prop := w.poolRescinded = some true ∧ w.partyKnewFraud = some true
 
+/-! ### 기간
+
+기간은 첫날을 넣지 않고 세어 햇수가 지난 날의 끝에 만료한다(민법 제157조·제160조). 말일이 토요일이나 공휴일이면 그 다음 날에
+만료하는데(민법 제161조) 달력을 옮기지 않아 반영하지 않았다. 말일의 바로 다음 날이 문제 되는 사건에는 `Elapsed`를 쓰지 않는다. -/
+
+/-- 윤년이다. -/
+def isLeap (y : Nat) : Bool := (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
+
+/-- 그 달의 날 수. -/
+def monthDays (y m : Nat) : Nat :=
+  if m = 2 then (if isLeap y then 29 else 28) else if m = 4 ∨ m = 6 ∨ m = 9 ∨ m = 11 then 30 else 31
+
+/-- 다음 날. -/
+def nextDay (d : Date) : Date :=
+  let y := d / 10000
+  let m := d / 100 % 100
+  if d % 100 < monthDays y m then d + 1
+  else if m < 12 then y * 10000 + (m + 1) * 100 + 1
+  else (y + 1) * 10000 + 101
+
+/-- `from'`부터 `years`년의 기간이 `at'`에는 이미 지났다. -/
+def Elapsed (from' : Date) (years : Nat) (at' : Date) : Prop := nextDay from' + years * 10000 ≤ at'
+
+instance (a : Date) (n : Nat) (b : Date) : Decidable (Elapsed a n b) :=
+  inferInstanceAs (Decidable (_ ≤ _))
+
 /-- 공제금청구권의 시효 햇수: 상법 제662조(제664조로 공제에 준용). 2015. 3. 12. 전에 생긴 청구권은 2년, 그 뒤는 3년
 (법률 제12397호 부칙 제1조·제2조 제1항·제4항). -/
 def poolYears (accident : Date) : Nat := if 20150312 ≤ accident then 3 else 2
@@ -524,41 +581,50 @@ def poolYears (accident : Date) : Nat := if 20150312 ≤ accident then 3 else 2
 /-- 공제금청구권의 시효가 완성된 뒤에 청구했다.
 [법리] 시효는 청구권자가 공제사고의 발생을 알았거나 알 수 있었던 때부터 진행한다(2011다53249). 중단 사유는 옮기지 않았다. -/
 def PoolBarred (w : World) : Prop :=
-  ∃ a s c, w.accidentDate = some a ∧ w.knowableFrom = some s ∧ w.suedOn = some c ∧ s + poolYears a * 10000 < c
+  ∃ a s c, w.accidentDate = some a ∧ w.knowableFrom = some s ∧ w.suedOn = some c ∧ Elapsed s (poolYears a) c
 
 /-- 협회가 지급을 거절할 사유가 있다. -/
 def PoolDefense (w : World) : Prop := PoolVoid w ∨ RescissionBinds w ∨ PoolBarred w
 
 /-! ## 과실상계: 민법 제763조·제396조 -/
 
+/-- [법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람에 대한 청구다(2005다32197).
+협회에 대한 청구는 공제에 가입한 중개업자가 그런 사람인지로 본다(2005다32197, 2010다92407). -/
+def IntentionalExploiter (w : World) : Prop :=
+  ((w.defendant = some .association ∧ w.memberIsCulprit = some true) ∨
+    (w.defendant ≠ some .association ∧ w.defendantIsCulprit = some true)) ∧ w.exploitedCarelessness
+
 /-- 과실상계를 한다.
 [법리] 중개의뢰인에게 거래관계를 조사·확인할 책임을 게을리한 부주의가 있으면 참작한다(2012다69654).
-[법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람은 과실상계를 주장하지 못하지만(2005다32197),
-고용했을 뿐 가담하지 않은 중개업자에 대한 청구에서는 참작한다(2008다22276, 2011다21143).
-[법리] 중개업자가 고의로 저지른 경우 그 책임을 보장하는 협회도 과실상계를 주장하지 못한다(2005다32197, 2010다92407). -/
-def Offset (w : World) : Prop := w.victimCareless ∧ w.defendantIsCulprit = some false
+[법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람은 과실상계를 주장하지 못하지만(`IntentionalExploiter`),
+고용했을 뿐 가담하지 않은 중개업자에 대한 청구에서는 참작한다(2008다22276, 2011다21143). -/
+def Offset (w : World) : Prop := w.victimCareless ∧ ¬ IntentionalExploiter w
 
 /-! ## 금지행위와 벌칙: 제33조, 제48조, 제49조(옛 제15조, 제38조) -/
 
 /-- 등록한 사무소 밖의 다른 중개사무소를 두었다: 제13조 제1항.
 [법리] 등록기준에 맞는 건물일 필요는 없지만, 중개사무소임을 알 수 있는 표시와 함께 외부와 차단되고 사무집기를 갖춘 독립된
-공간이어야 한다(2003도7508, 2004도7264). -/
+공간이어야 한다(2003도7508, 2004도7264. 뒤의 판결은 "특별한 사정이 없는 한"이라고 유보한다).
+개설등록을 한 사람에게만 적용된다. 법인이 신고한 분사무소의 예외(제13조 제3항)는 옮기지 않았다. -/
 def SecondOffice (w : World) : Prop :=
-  w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true
+  w.registered = some true ∧ w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true
 
-/-- 등록증(성명·상호)을 빌려주었다: 제19조 제1항.
+/-- 등록증·자격증(성명·상호)을 빌려주었다: 제19조 제1항, 제7조 제1항.
+조문은 성명·상호를 사용하여 중개업무를 하게 하는 것과 등록증을 양도·대여하는 것을 나란히 든다.
+[법리] 대여는 다른 사람이 공인중개사로 행세하며 업무를 하려는 것을 알면서 빌려주는 것이다(2006도9334, 2012도4542).
 [법리] 무자격자가 실질적으로 그 명의로 중개업무를 수행하게 한 것이어야 하고, 경영 관여나 투자·이익분배만으로는 안 된다.
 외관이 아니라 실질로 본다(2006도9334, 2012도4542). 무자격자가 한 일이 중개행위여야 한다(2012도4542). -/
 def Lending (w : World) : Prop :=
-  w.outsiderWorked = some true ∧ w.knewOutsider = some true ∧ BrokerageAct w
+  w.knewOutsider = some true ∧
+    ((w.outsiderWorked = some true ∧ BrokerageAct w) ∨ w.certHandedOver = some true)
 
 /-- 죄 또는 금지행위의 요건을 갖췄다. 고의와 위법성·책임 조각사유는 따로 보지 않는다.
 * 무등록 중개업: 의뢰를 받아 보수를 받고 중개를 업으로 했다. [법리] 보수를 현실로 받지 않고 약속·요구에 그쳤으면 중개업이
   아니다(2006도4842, 2010도16970).
 * 초과 보수: [법리] 사례비·수고비 등 명목을 묻지 않고, 받은 때에 기수가 되며 뒤에 돌려주어도 같다(2004도4136).
 * 거짓된 언행: [법리] 중요사항에는 가격에 관한 사항도 든다(2007도9149).
-* 증서: 그 매매·교환을 중개하거나 매매를 업으로 했다. [법리] 동·호수가 특정된 분양권의 거래는 건물의 거래이고 증서의
-  거래가 아니다(89도1885, 89도1886).
+* 증서: 그 매매·교환을 중개하거나 매매를 업으로 했다. [법리] 분양권이나 당첨권 자체의 거래는
+  증서의 거래가 아니다(89도1885, 89도1886, 2021도17722).
 * 초과 보수에서 중개행위의 대가가 아닌 돈은 보수가 아니다([법리] 2004도5271).
 * 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494). -/
 def Violation (w : World) : Prop :=
@@ -568,14 +634,15 @@ def Violation (w : World) : Prop :=
   | some .overFee =>
       w.isBrokerEtc = some true ∧ ObjectOk w ∧ LiabilityAct w ∧ ∃ f, w.feeReceived = some f ∧ OverCap w f
   | some .falseWords =>
-      w.isBrokerEtc = some true ∧ w.falseStatement = some true ∧ w.importantMatter ∧ w.misled
+      w.isBrokerEtc = some true ∧ ObjectOk w ∧ w.falseStatement = some true ∧ w.importantMatter ∧ w.misled
   | some .bannedPaper =>
       w.isBrokerEtc = some true ∧ (w.dealRole = some .intermediary ∨ w.tradesPaper = some true) ∧
       (match w.object with
-       | some .designatedUnit => False
+       | some .designatedUnit | some .assuredUnit | some .chance | some .allotmentRight => False
        | _ => w.paperBanned)
   | some .selfDeal =>
-      w.isBrokerEtc = some true ∧ w.requested = some true ∧ (w.dealRole = some .principal ∨ w.dualAgent = some true)
+      w.isBrokerEtc = some true ∧ w.requested = some true ∧ w.dealRole = some .principal
+  | some .dualAgency => w.isBrokerEtc = some true ∧ w.dualAgent = some true
   | some .lending => Lending w
   | some .secondOffice => SecondOffice w
   | none => False
@@ -587,7 +654,7 @@ def Violation (w : World) : Prop :=
 [법리] 고용인의 위반행위로 양벌규정에 따라 받은 벌금은 들지 않는다(2007두26568). -/
 def FinedUnderAct (w : World) : Prop :=
   w.finedVicariously = some false ∧ (∃ a, w.fine = some a ∧ (3000000 ≤ a ∨ w.oldFineRule)) ∧
-  ∃ f s, w.finedOn = some f ∧ w.sanctionDate = some s ∧ f ≤ s ∧ s ≤ f + 30000
+  ∃ f s, w.finedOn = some f ∧ w.sanctionDate = some s ∧ f ≤ s ∧ ¬ Elapsed f 3 s
 
 /-- 처분사유가 있다.
 [법리] "서명 및 날인"은 둘 다 해야 하므로 어느 하나라도 빠지면 사유가 된다(2008두16698).
@@ -601,20 +668,22 @@ def GroundMet (w : World) : Prop :=
   | some .secondOffice => SecondOffice w
   | some .prohibitedAct =>
       Violation w ∧ (w.charge = some .overFee ∨ w.charge = some .falseWords ∨ w.charge = some .bannedPaper ∨
-        w.charge = some .selfDeal)
-  | some .noStatement => w.statementGiven = some false
+        w.charge = some .selfDeal ∨ w.charge = some .dualAgency)
+  | some .noStatement => w.statementGiven = some false ∨ w.statementKept = some false
   | some .noSignature => w.signed = some false ∨ w.sealed = some false
   | some .other => w.otherGround
   | none => False
 
 /-- 그 사유로 그 종류의 처분을 할 수 있다. 제38조 제2항의 사유는 업무정지 사유이기도 하다(제39조 제1항 제11호).
+등록증 대여와 정지기간 중의 업무는 등록을 취소하여야 하는 사유이지만, 이 법과 이 법에 의한 처분을 위반한 것이기도 하므로
+업무정지 사유에서 빼지 않는다(제39조 제1항 제14호).
 업무정지는 6개월을 넘지 못한다(제39조 제1항). -/
 def KindFits (w : World) : Prop :=
   match w.sanction, w.ground with
   | some .mustRevoke, some g => g = .finedUnderAct ∨ g = .lending ∨ g = .workedWhileSuspended ∨ g = .other
   | some .mayRevoke, some g => g = .secondOffice ∨ g = .prohibitedAct ∨ g = .other
   | some .suspend, some g =>
-      (g = .secondOffice ∨ g = .prohibitedAct ∨ g = .noStatement ∨ g = .noSignature ∨ g = .other) ∧
+      (g = .lending ∨ g = .workedWhileSuspended ∨ g = .secondOffice ∨ g = .prohibitedAct ∨ g = .noStatement ∨ g = .noSignature ∨ g = .other) ∧
       ∃ m, w.suspendMonths = some m ∧ m ≤ 6
   | _, _ => False
 
@@ -625,15 +694,16 @@ def SanctionBase (w : World) : Prop := GroundMet w ∧ KindFits w
 사유가 생긴 날부터 3년이다. 시행 전에 생긴 사유는 시행일부터 3년이다(부칙 ②·③). -/
 def SuspensionBarred (w : World) : Prop :=
   w.sanction = some .suspend ∧ ∃ g s, w.groundDate = some g ∧ w.sanctionDate = some s ∧
-    (if 20060130 ≤ g then g else 20060130) + 30000 < s
+    Elapsed (if 20060130 ≤ g then g else 20060130) 3 s
 
 /-! ## 규칙에 관한 일반 정리 -/
 
 theorem objectOk_of (w : World) {o : Obj} (h : w.object = some o) (hc : o.Covered) : ObjectOk w := by
-  simpa [ObjectOk, h] using hc
+  cases o <;> simp_all [ObjectOk, Obj.Covered]
 
-theorem not_objectOk_of (w : World) {o : Obj} (h : w.object = some o) (hc : ¬ o.Covered) : ¬ ObjectOk w := by
-  simpa [ObjectOk, h] using hc
+theorem not_objectOk_of (w : World) {o : Obj} (h : w.object = some o) (hc : ¬ o.Covered)
+    (ha : o ≠ .allotmentRight := by decide) : ¬ ObjectOk w := by
+  cases o <;> simp_all [ObjectOk, Obj.Covered]
 
 /-- 계약 체결의 알선은 중개행위다. -/
 theorem brokerageAct_of_forming (w : World) (ho : ObjectOk w) (hr : w.dealRole = some .intermediary)
@@ -678,6 +748,26 @@ theorem not_violation_of_unpaid (w : World) (hc : w.charge = some .unregistered)
 theorem not_fined_of_vicarious (w : World) (h : w.finedVicariously = some true) : ¬ FinedUnderAct w := by
   intro f; have := f.1; rw [h] at this; cases this
 
+/-- 스스로 고의로 저지르지도 가담하지도 않은 중개업자·중개보조원에 대한 청구에서는 피해자의 과실을 참작한다. -/
+theorem offset_of_innocent (w : World) (hv : w.victimCareless) (hc : w.defendantIsCulprit = some false)
+    {d : Defendant} (hd : w.defendant = some d) (hn : d ≠ .association) : Offset w := by
+  refine ⟨hv, ?_⟩
+  rintro ⟨⟨h, _⟩ | ⟨_, h⟩, _⟩
+  · rw [hd] at h; exact hn (Option.some.inj h)
+  · rw [hc] at h; cases h
+
+/-- 공제에 가입한 중개업자가 고의로 저지르지도 가담하지도 않았으면, 협회에 대한 청구에서도 피해자의 과실을 참작한다. -/
+theorem offset_of_innocent_member (w : World) (hv : w.victimCareless) (hd : w.defendant = some .association)
+    (hc : w.memberIsCulprit = some false) : Offset w := by
+  refine ⟨hv, ?_⟩
+  rintro ⟨⟨_, h⟩ | ⟨h, _⟩, _⟩
+  · rw [hc] at h; cases h
+  · exact h hd
+
+/-- 공제에 가입한 중개업자가 피해자의 부주의를 이용해 고의로 저질렀으면 협회도 과실상계를 주장하지 못한다. -/
+theorem not_offset_of_member (w : World) (hd : w.defendant = some .association) (hc : w.memberIsCulprit = some true)
+    (he : w.exploitedCarelessness) : ¬ Offset w := fun o => o.2 ⟨Or.inl ⟨hd, hc⟩, he⟩
+
 /-- 보수를 지급했는지는 확인·설명의무에 영향이 없다. -/
 theorem dutyBreach_feePaid (w : World) (b : Option Bool) :
     DutyBreach { w with feePaid := b } ↔ DutyBreach w := Iff.rfl
@@ -706,6 +796,8 @@ def World.base : World where
   clientSide := none
   explained := none
   investigated := none
+  toldOnlyRefusal := none
+  privateRental := none
   requestDate := none
   housingLease := none
   wrongInfo := none
@@ -726,11 +818,13 @@ def World.base : World where
   knowableFrom := none
   suedOn := none
   defendantIsCulprit := none
+  memberIsCulprit := none
   charge := none
   falseStatement := none
   tradesPaper := none
   dualAgent := none
   outsiderWorked := none
+  certHandedOver := none
   knewOutsider := none
   signShown := none
   enclosed := none
@@ -748,6 +842,7 @@ def World.base : World where
   signed := none
   sealed := none
   statementGiven := none
+  statementKept := none
   objectCovered := False
   sociallyBrokerage := False
   followThroughPlanned := False
@@ -762,6 +857,7 @@ def World.base : World where
   causation := False
   placePooled := False
   victimCareless := False
+  exploitedCarelessness := False
   importantMatter := False
   misled := False
   paperBanned := False

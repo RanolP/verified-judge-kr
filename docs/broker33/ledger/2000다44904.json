@@ -111,10 +111,10 @@
    "assessments": [],
    "doctrines_used": [],
    "model": "item := some .rights\nclientSide := some .acquirer\ninvestigated := some false\n",
-   "note": "계약 체결 뒤 잔금지급일에 계약서를 재작성하면서 권리관계를 다시 확인할 의무가 있는지가 쟁점이다. 규칙은 설명의 시점을 묻지 않으므로 이 점은 증명에 드러나지 않는다.",
-   "status": "proved",
-   "goal": "ExplanationBreach w",
-   "proof": "exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩",
+   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다투어진 점은 계약 체결 뒤 잔금 지급일에 권리관계를 다시 확인할 의무가 있는지다. 법원은 의뢰인의 확인 요청에 따라 계약서를 다시 작성한 사정에서 의무를 끌어냈는데, 규칙은 시점을 묻지 않아 그 다툼이 드러나지 않는다.",
    "same_case_doctrine": []
   },
   {
@@ -196,7 +196,7 @@
    "unproved_reason": "계약 체결 뒤의 행위인데, 이행의 주선이 예정되어 있었다거나 계약서 재작성이 사회통념상 중개행위라는 판단을 직접 말하는 구절이 없다.",
    "partial": {
     "goal": "w.defendant = some .broker ∧ Attributed w ∧ Fault w ∧ w.victim = some .party ∧ w.damage ∧ w.causation",
-    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr hf.f3⟩)), hf.f6, ha.a1, ha.a2⟩"
+    "proof": "exact ⟨hf.f4, Or.inl hf.f5, Or.inr (Or.inl (Or.inl ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inr (Or.inl hf.f3)⟩)), hf.f6, ha.a1, ha.a2⟩"
    },
    "same_case_doctrine": []
   }

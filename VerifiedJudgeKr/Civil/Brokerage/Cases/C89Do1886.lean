@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s15] 원문: "제15조 제4호의 부동산의 분양과 관련있는 증서의 매매를 알선중개하는 행위에 해당한다고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: future_building
+이 판결이 스스로 세운 법리로 증명함: not_paper
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.charge = some .bannedPaper
   /-- [s14] 원문: "아파트의 당첨권에 대한 매매를 알선하는 행위는" -/
   f2 : w.dealRole = some .intermediary
-  /-- [s19] 원문: "이 사건과 같은 분양권의 매매규제" -/
-  f3 : w.object = some .designatedUnit
+  /-- [s14] 원문: "아파트의 당첨권에 대한 매매를 알선하는 행위" -/
+  f3 : w.object = some .allotmentRight
 
 theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
   simp [Violation, hf.f1, hf.f3]
@@ -44,7 +44,7 @@ def model : World :=
   { World.base with
     charge := some .bannedPaper
     dealRole := some .intermediary
-    object := some .designatedUnit }
+    object := some .allotmentRight }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

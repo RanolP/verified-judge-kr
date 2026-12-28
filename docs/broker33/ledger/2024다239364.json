@@ -240,7 +240,7 @@
    "unproved_reason": "순환: ¬ DutyBreach에는 규칙이 담지 않은 다른 위반(otherBreach)과 중개하지 않은 계약서의 작성이 없다는 전제가 필요한데, 그 말은 다투어진 결론(제29조 제1항 위반이 아니다)뿐이다.",
    "partial": {
     "goal": "¬ DutyItem w ∧ ¬ ExplanationBreach w ∧ ¬ MisinformationBreach w",
-    "proof": "have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]\nrefine ⟨hd, fun h => hd h.1, fun h => ?_⟩\nhave := h.1\nsimp [hf.f2] at this"
+    "proof": "have hd : ¬ DutyItem w := by simp [DutyItem, hf.f4]\nrefine ⟨hd, fun h => hd h.1, fun h => ?_⟩\nhave := h.2.1\nsimp [hf.f2] at this"
    },
    "model": "clientSide := some .transferor\nwrongInfo := some false\nactDate := some 20200516\nitem := some .legalNature",
    "note": "부분 증명은 법원이 든 두 이유(설명할 사항이 아님, 그릇된 정보를 제공하지 않음)를 따른다. 앞의 것은 이 판결 자신의 법리다.",

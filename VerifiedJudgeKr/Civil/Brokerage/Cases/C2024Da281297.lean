@@ -22,22 +22,15 @@ namespace I1
 법원의 결론: 중개업자의 확인·설명의무 등 주의의무 위반이 있다
 [s28] 원문: "참가인은 다가구주택의 중개업자로서 준수하여야 할 선량한 관리자의 주의의무를 다하지 않았고"
 
-이 판결이 스스로 세운 법리로 증명함: refusal_not_enough
+**미증명** (vocab_gap): 순환: 임대인이 총액으로 알려 준 금액을 적어 준 것으로 의무를 다했는지가 다툼이다. 설명하지 않았다는 구절은 법원의 판단 문장이고, "알려 준 총액을 검증하지 않고 전했다"를 적을 어휘가 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지" -/
   f1 : w.item = some .otherTenancies
   /-- [s17] 원문: "원고는 개업공인중개사인 피고보조참가인(이하 ‘참가인’이라고 한다)의 중개로 2021. 3. 3. 소외인으로부터 총 15가구로 구성된 이 사건 다가구주택 중 303호를 임대차보증금 6,500만 원에 임차하는" -/
   f2 : w.clientSide = some .acquirer
-  /-- [s27] 원문: "선순위 임대차보증금채권이 얼마나 있을 수 있는지 조사ㆍ확인하여 원고에게 설명하지 않았다" -/
-  f3 : w.explained = some false
-
-theorem holding (w : World) (hf : Findings w) : ExplanationBreach w := by
-  exact ⟨by simp only [DutyItem, hf.f1], hf.f2, Or.inl hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -47,7 +40,7 @@ def model : World :=
     explained := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

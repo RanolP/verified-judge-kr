@@ -218,7 +218,7 @@
    "unproved_reason": "순환: 피고가 상고심에서 다툰 것이 상당인과관계인데, 인과관계는 법원의 결론으로만 나오고 규칙에 이를 사실에서 끌어내는 길이 없다. 인과관계를 뺀 나머지 요건은 모두 증명했다.",
    "partial": {
     "goal": "w.defendant = some .broker ∧ Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ Fault w ∧ w.victim = some .party ∧ w.damage",
-    "proof": "have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr hf.f8⟩\nexact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), hb, Or.inr (Or.inl (Or.inl hb)), hf.f9, ha.a1⟩"
+    "proof": "have hb : ExplanationBreach w := ⟨by simp [DutyItem, hf.f6], hf.f7, Or.inr (Or.inl hf.f8)⟩\nexact ⟨hf.f1, Or.inl hf.f2, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f3 (by simp [Obj.Covered])) hf.f4 hf.f5), hb, Or.inr (Or.inl (Or.inl hb)), hf.f9, ha.a1⟩"
    },
    "same_case_doctrine": []
   },

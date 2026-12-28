@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.victimCareless
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offset w := by
-  exact ⟨ha.a1, hf.f2⟩
+  exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -78,7 +78,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.victimCareless
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offset w := by
-  exact ⟨ha.a1, hf.f2⟩
+  exact offset_of_innocent w ha.a1 hf.f2 hf.f1 (by decide)
 
 #assert_no_extra_axioms holding
 

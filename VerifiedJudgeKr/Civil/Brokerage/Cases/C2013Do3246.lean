@@ -71,8 +71,8 @@ structure Findings (w : World) : Prop where
   f1 : w.dealRole = some .principal
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w := by
-  exact not_brokerageAct_of_principal w hf.f1
+theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w ∧ w.dealRole = some .principal := by
+  exact ⟨not_brokerageAct_of_principal w hf.f1, hf.f1⟩
 
 #assert_no_extra_axioms partial_holding
 

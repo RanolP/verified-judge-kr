@@ -56,22 +56,13 @@ namespace I2
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s10] 원문: "중개수수료의 한도액 역시 이러한 거래대상의 중개행위에는 적용되지 아니한다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: goodwill
+**미증명** (no_facts): 거래 목적물에 토지와 임차권, 권리금·시설비가 섞여 있어 목적물을 권리금만으로 적을 수 없다. 법원의 이유는 포괄해서 받은 사례금 가운데 규율 대상인 금액을 특정할 수 없다는 것인데 이를 적을 어휘가 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "한도를 초과하여 중개수수료를 지급받았다" -/
   f1 : w.charge = some .overFee
-  /-- [s11] 원문: "멀티아카페의 임차권 및 권리금, 시설비의 교환계약을 중개하고" -/
-  f2 : w.object = some .goodwill
-
-theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
-  simp only [Violation, hf.f1]
-  intro h
-  exact not_objectOk_of w hf.f2 (by simp [Obj.Covered]) h.2.1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -80,7 +71,7 @@ def model : World :=
     object := some .goodwill }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -232,7 +232,7 @@
      "name": "f3",
      "src": "s13",
      "quote": "이를 매도인에게 지급하여 주지 않고 도피하여 이를 횡령함으로써",
-     "prop": "w.defendantIsCulprit = some true",
+     "prop": "w.memberIsCulprit = some true",
      "note": "협회에 청구한 사건이라 공제에 가입한 중개업자 소외 1을 기준으로 적음. 이 법원이 수긍함(s10, s14)"
     }
    ],
@@ -240,11 +240,15 @@
    "doctrines_used": [
     "offset_pool"
    ],
-   "model": "defendant := some .association\nactor := some .broker\ndefendantIsCulprit := some true",
-   "status": "proved",
-   "goal": "¬ Offset w",
-   "proof": "intro h\nhave h2 := h.2\nrw [hf.f3] at h2\ncases h2",
-   "note": "원고의 과실은 \"설사\"라고 가정으로만 말해 전제로 받지 않음",
+   "model": "defendant := some .association\nactor := some .broker\nmemberIsCulprit := some true",
+   "status": "unproved",
+   "note": "조건부. 독립 검토에서 법리의 \"부주의를 이용하여\" 요건을 규칙에 되살린 뒤 내렸다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "중개업자의 고의는 인정되었지만 그것이 피해자의 부주의를 이용한 것이라는 구절이 없다. 법리(고의로 \"피해자의 부주의를 이용한\" 사람은 과실상계를 주장하지 못한다)의 그 요건을 전제로 받을 수 없다.",
+   "partial": {
+    "goal": "w.exploitedCarelessness → ¬ Offset w",
+    "proof": "exact fun he => not_offset_of_member w hf.f1 hf.f3 he"
+   },
    "same_case_doctrine": [
     "offset_pool"
    ]

@@ -121,7 +121,7 @@
    "unproved_reason": "공제사고가 발생한 때와 이를 알 수 있었던 때를 \"2007. 4.경\"이라고만 해 날짜 필드로 옮길 수 없다. 그 때가 언제인지가 쟁점이기도 해 knowableFrom을 받으면 순환이다. 두 때가 2007년 4월 말 이전이면 시효가 완성된다는 조건부 명제만 증명된다.",
    "partial": {
     "goal": "∀ a s, w.accidentDate = some a → w.knowableFrom = some s → a ≤ 20070430 → s ≤ 20070430 → PoolBarred w",
-    "proof": "intro a s h1 h2 h3 h4\nrefine ⟨a, s, 20100212, h1, h2, hf.f1, ?_⟩\nhave h5 : poolYears a = 2 := if_neg (by intro h; exact absurd (Nat.le_trans h h3) (by decide))\nrw [h5]\nexact Nat.lt_of_le_of_lt (Nat.add_le_add_right h4 _) (by decide)"
+    "proof": "intro a s h1 h2 h3 h4\nrefine ⟨a, s, 20100212, h1, h2, hf.f1, ?_⟩\nhave h5 : poolYears a = 2 := if_neg (by intro h; exact absurd (Nat.le_trans h h3) (by decide))\nrw [h5]\nhave h6 : nextDay s ≤ 20080101 := by\n  unfold nextDay\n  revert h4\n  generalize monthDays (s/10000) (s/100%100) = k\n  simp only []\n  unfold Date at *\n  intro h4\n  split\n  · omega\n  · split <;> omega\nexact Nat.le_trans (Nat.add_le_add_right h6 _) (by decide)"
    },
    "same_case_doctrine": [
     "pool_limitation"

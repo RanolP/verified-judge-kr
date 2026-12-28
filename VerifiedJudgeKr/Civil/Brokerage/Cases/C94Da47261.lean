@@ -19,25 +19,16 @@ namespace I1
 /-!
 ## 쟁점 94다47261-1 — hold-out(사후 검증)
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 중개행위에 해당한다(책임의 다른 요건은 따로 본다)
 [s12] 원문: "부동산중개업법 제19조 제1항 소정의 "중개업자가 중개행위를 함에 있어서" 거래당사자에게 재산상의 손해를 발생하게 한 경우에 해당한다"
 
-이 판결이 스스로 세운 법리로 증명함: brokerage_objective
+**미증명** (vocab_gap): 순환: 매도인의 의뢰가 없는 허위 거래에서도 중개행위인지가 바로 다툼이어서, "다른 사람들 사이의 거래를 알선했다"를 사실로 받을 수 없다. 법원은 사회통념에 따른 객관적 판단으로 결론을 냈고 그것을 끌어낼 규칙은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고에게 위 대지가 싸게 나와 있으니 매수하라고 기망하여" -/
   f1 : w.object = some .land
-  /-- [s11] 원문: "원고로부터 매수의뢰를 받은 후, 매도인을 위 대지 소유자로 하고 자신은 매수인인 원고의 대리인 겸 중개인으로 하는 매매계약서를 작성하고" -/
-  f2 : w.dealRole = some .intermediary
-  /-- [s11] 원문: "매수의뢰를 받은 후, 매도인을 위 대지 소유자로 하고 자신은 매수인인 원고의 대리인 겸 중개인으로 하는 매매계약서를 작성하고" -/
-  f3 : w.stage = some .forming
-
-theorem holding (w : World) (hf : Findings w) : LiabilityAct w := by
-  exact Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -47,7 +38,7 @@ def model : World :=
     stage := some .forming }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2012다69654-1 — 보정용
 
-법원의 결론: 손해배상책임(공제금 지급책임)이 있다
+법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s10] 원문: "이러한 원심의 판단은 정당하다고 수긍할 수 있고, 거기에 상고이유 주장과 같이 중개업자의 주의의무, 손해배상에서의 인과관계에 관한 법리를 오해하여 판결에 영향을 미친 위법이 없다"
 
 **미증명** (vocab_gap): 순환: 잔금 부분까지 중개행위로 인한 손해인지가 상고이유로 다투어졌으므로(s9·s10) 인과관계의 평가(causation)를 전제로 받을 수 없고, 이를 끌어낼 값 필드가 없다. 피고가 공제사업자라는 점과 공제 가입을 말하는 인정사실도 없다
@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Attributed w ∧ LiabilityAct w ∧ ExplanationBreach w ∧ w.victim = some .party := by
   exact ⟨Or.inl hf.f4, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3),
-    ⟨by simp [DutyItem, hf.f5], hf.f6, Or.inr hf.f8⟩, hf.f7⟩
+    ⟨by simp [DutyItem, hf.f5], hf.f6, Or.inr (Or.inl hf.f8)⟩, hf.f7⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -84,18 +84,18 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "소외 1, 소외 2조차 이러한 사항을 간과한 채 소외 3의 기망행위에 속아" -/
-  f1 : w.defendantIsCulprit = some false
+  f1 : w.memberIsCulprit = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.victimCareless → Offset w := by
-  exact fun h => ⟨h, hf.f1⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.defendant = some .association → w.victimCareless → Offset w := by
+  exact fun d v => offset_of_innocent_member w v d hf.f1
 
 #assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    defendantIsCulprit := some false }
+    memberIsCulprit := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

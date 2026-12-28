@@ -307,13 +307,13 @@
    "assessments": [],
    "model": "charge := some .bannedPaper\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming",
    "doctrines_used": [
-    "future_building"
+    "not_paper"
    ],
    "status": "proved",
    "goal": "¬ Violation w",
    "proof": "simp [Violation, hf.f1, hf.f2]",
    "same_case_doctrine": [
-    "future_building"
+    "not_paper"
    ]
   }
  ]

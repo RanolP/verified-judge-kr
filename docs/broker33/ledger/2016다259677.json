@@ -130,7 +130,7 @@
    "unproved_reason": "직접 거래 금지 규정이 단속규정이어서 이를 위반한 매매계약도 무효가 아니라는 법리가 규칙에 없다. 결론 분류에도 거래계약의 효력에 관한 것이 없다. 직접 거래에 해당한다는 부분만 증명된다.",
    "partial": {
     "goal": "Violation w ∧ w.dealRole = some .principal",
-    "proof": "refine ⟨?_, hf.f4⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, hf.f3, Or.inl hf.f4⟩"
+    "proof": "refine ⟨?_, hf.f4⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, hf.f3, hf.f4⟩"
    },
    "same_case_doctrine": []
   }
