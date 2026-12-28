@@ -187,7 +187,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 규칙에서 구분소유적 공유는 값 필드 specificOwned로만 받는다. 그 성립이 다툰 점이므로 some false를 전제로 받으면 결론을 옮기는 것이다. 위치·면적의 특정과 구조상·이용상 독립성(s8)에서 구분소유적 공유의 성립 여부를 끌어내는 규칙과, 이를 말하는 목표가 없다.",
+   "unproved_reason": "규칙의 SpecificOwnership은 토지만 다루고, 건물 일부의 구분소유적 공유에 필요한 구조상·이용상 독립성(s8)은 옮기지 않았다. 독립성이 있다고 보기 어렵다는 것(s18)은 다툰 점에 대한 법원의 평가여서 전제로 받으면 순환이다.",
    "same_case_doctrine": []
   },
   {

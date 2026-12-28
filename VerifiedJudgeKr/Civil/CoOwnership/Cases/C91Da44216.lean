@@ -22,8 +22,37 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s8] 원문: "이 사건 대지의 공유자임을 전제로 공유물분할을 구하는 원고의 주청구를 배척하였는바, 원심이 취사한 증거관계를 기록과 대조하여 검토하면 원심의 위와 같은 인정과 판단은 정당하고"
 
-**미증명** (other): 순환: 상고이유 제1점에서 다툰 것이 상호명의신탁관계(구분소유적 공유)의 성립이다. 인정된 개별 사실은 구분하여 배타적으로 쓰기로 한 합의, 각자의 주택 건축, 공유지분등기, 구분된 현상 그대로의 전전매수인데, 이를 담을 필드가 없고 w.specificOwned = some true는 거기서 법원이 끌어낸 결론을 그대로 받는 것이다. 그 값을 받으면 PartitionBarred가 바로 나온다.
+이 판결이 스스로 세운 법리로 증명함: specific_ownership
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "이 사건 대지 63.8평에 관하여" -/
+  f1 : w.isLand = some true
+  /-- [s8] 원문: "위 소외인과 피고가 이를 일정비율로 구분하여 서로 배타적으로사용하기로 합의하고" -/
+  f2 : w.dividedByAgreement = some true
+  /-- [s8] 원문: "이에 따라 구분된 각자의 특정 부분상에 각자의 주택을건축하여 사용하였으나" -/
+  f3 : w.dividedUse = some true
+  /-- [s8] 원문: "그 등기를 경료함에 있어서는 단순히 공유지분등기를 한 사실을 인정하고" -/
+  f4 : w.shareRegOnly = some true
+
+theorem holding (w : World) (hf : Findings w) : SpecificOwnership w := by
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    isLand := some true
+    dividedByAgreement := some true
+    dividedUse := some true
+    shareRegOnly := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

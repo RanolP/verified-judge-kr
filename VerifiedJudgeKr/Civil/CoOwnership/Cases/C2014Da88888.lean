@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s11] 원문: "이러한 원심의 조치에는 공유물분할에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있고"
+
+이 판결이 스스로 세운 법리로 증명함: no_forced_coownership
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -28,12 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 토지를 이 사건 분할방법으로 현물분할함이 타당하다고 판단하였다" -/
   f1 : w.method = some .inKind
   /-- [s9] 원문: "부분 962㎡에 대하여는 원고들의 공유로" -/
-  f2 : w.leavesClaimantCoOwned = some true
+  f2 : w.sameSideLeft = some true
   /-- [s9] 원문: "원고들 사이의 이해관계가 일치하지 아니하므로 공유물분할청구를 한 원고들 사이에도 공유관계를 해소하는 종국적인 분할을 하여야 한다는 취지로 주장하였음을 알 수 있다" -/
-  f3 : w.consentsToRemain = some false
+  f3 : w.leftOpposed = some true
 
 theorem holding (w : World) (hf : Findings w) : MethodUnlawful w := by
-  exact Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, hf.f2, hf.f3⟩))
+  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inr ⟨hf.f2, hf.f3⟩⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +43,8 @@ theorem holding (w : World) (hf : Findings w) : MethodUnlawful w := by
 def model : World :=
   { World.base with
     method := some .inKind
-    leavesClaimantCoOwned := some true
-    consentsToRemain := some false }
+    sameSideLeft := some true
+    leftOpposed := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

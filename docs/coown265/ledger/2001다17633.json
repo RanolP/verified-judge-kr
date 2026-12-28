@@ -149,7 +149,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 청약의 의사표시가 보존·관리행위인지 처분행위인지가 바로 다툰 점이어서, 처분행위라는 법원의 판단(s9)을 isDisposal로 받으면 결론을 전제로 받는 것이 된다. 규칙에는 준공유하는 청약권의 행사를 처분으로 보는 법리가 없다. 다른 준공유자가 동의하지 않았다는 인정사실도 따로 적혀 있지 않다.",
    "model": "act := some .other\napproving := some .overHalf",
    "note": "자기 지분만의 청약에 관한 예비적 청구는 원심이 판단하지 않아 소송법 이유로 파기되었다. 대법원이 실체를 판단하지 않았으므로 쟁점으로 넣지 않았다.",

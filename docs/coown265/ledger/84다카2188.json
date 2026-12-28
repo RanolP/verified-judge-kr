@@ -118,7 +118,7 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 예약완결권의 행사가 준공유자 전원이 해야 하는 처분행위인지, 일부가 할 수 있는 보존행위인지가 바로 판단한 점이어서 처분행위라는 판단(s9)을 isDisposal로 받을 수 없다. 규칙에는 예약완결권의 준공유와 행사에 관한 법리가 없다. 이 판결의 견해는 대법원 2012. 2. 16. 선고 2010다82530 전원합의체 판결로 그와 저촉되는 한도에서 변경되었다.",
    "model": "act := some .other",
    "same_case_doctrine": []

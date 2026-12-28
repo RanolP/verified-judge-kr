@@ -92,13 +92,45 @@
     "src": "s8",
     "quote": "이 사건 대지의 공유자임을 전제로 공유물분할을 구하는 원고의 주청구를 배척하였는바, 원심이 취사한 증거관계를 기록과 대조하여 검토하면 원심의 위와 같은 인정과 판단은 정당하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "이 사건 대지 63.8평에 관하여",
+     "prop": "w.isLand = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "위 소외인과 피고가 이를 일정비율로 구분하여 서로 배타적으로사용하기로 합의하고",
+     "prop": "w.dividedByAgreement = some true",
+     "note": "소외인은 원고에 앞선 권리자이고, 원고는 구분된 현상 그대로 전전매수했다"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "이에 따라 구분된 각자의 특정 부분상에 각자의 주택을건축하여 사용하였으나",
+     "prop": "w.dividedUse = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "그 등기를 경료함에 있어서는 단순히 공유지분등기를 한 사실을 인정하고",
+     "prop": "w.shareRegOnly = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "other",
-   "unproved_reason": "순환: 상고이유 제1점에서 다툰 것이 상호명의신탁관계(구분소유적 공유)의 성립이다. 인정된 개별 사실은 구분하여 배타적으로 쓰기로 한 합의, 각자의 주택 건축, 공유지분등기, 구분된 현상 그대로의 전전매수인데, 이를 담을 필드가 없고 w.specificOwned = some true는 거기서 법원이 끌어낸 결론을 그대로 받는 것이다. 그 값을 받으면 PartitionBarred가 바로 나온다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "specific_ownership"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "specific_ownership"
+   ],
+   "model": "isLand := some true\ndividedByAgreement := some true\ndividedUse := some true\nshareRegOnly := some true",
+   "goal": "SpecificOwnership w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 다툰 점인 상호명의신탁관계의 성립은 전제로 받지 않고 개별 사실에서 끌어냈다. 법리의 출처가 이 판결 자신이다."
   },
   {
    "id": "91다44216-2",

@@ -137,7 +137,7 @@
     }
    ],
    "model": "method := some .auction",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 경매분할이 옳은지가 쟁점이어서, 위법(MethodUnlawful)을 증명하려면 현물분할이 곤란하지 않고 가액이 현저히 줄 염려도 없다는 다툰 점의 판단(s13 '현물분할이 적합한 경우에 해당')을 전제로 받아야 한다. 의사 불합치 같은 주관적·추상적 사정만으로는 경매를 명할 수 없다는 법리(s10)는 규칙에 없다.",
    "same_case_doctrine": []
   },
@@ -164,15 +164,15 @@
      "name": "f2",
      "src": "s15",
      "quote": "선내 ㈀ 부분 955㎡는 원고의 소유로, 위 도면 표시 1, 2, 3, 4, 5, 6, 7, 8, 1의 각 점을 차례로 연결한 선내 ㈁ 부분 744㎡는 피고의 소유로 각 분할함",
-     "prop": "w.leavesClaimantCoOwned = some false"
+     "prop": "w.claimantLeftWithOpponent = some false"
     }
    ],
-   "model": "method := some .inKind\nleavesClaimantCoOwned := some false",
+   "model": "method := some .inKind\nclaimantLeftWithOpponent := some false",
    "unproved_kind": "no_facts",
    "unproved_reason": "MethodLawful의 현물분할에는 나눈 결과의 가치가 지분 비율과 맞거나 돈으로 조정했다는 사실이 있어야 하는데, 판결문에는 지분 비율도, 가치가 지분과 맞는다는 말도 없다. '형태 내지 교환가치의 차이는 공유자들의 이해관계에 별다른 영향이 없을 것으로 보이는 점'(s13)은 여러 사정의 하나로 든 것이고 가치가 지분 비율과 맞는다는 인정이 아니다.",
    "partial": {
-    "goal": "w.method = some .inKind ∧ (w.leavesClaimantCoOwned = some false ∨ w.consentsToRemain = some true)",
-    "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩"
+    "goal": "w.method = some .inKind ∧ w.claimantLeftWithOpponent = some false",
+    "proof": "exact ⟨hf.f1, hf.f2⟩"
    },
    "same_case_doctrine": []
   }

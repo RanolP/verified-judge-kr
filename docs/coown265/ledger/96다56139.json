@@ -96,17 +96,38 @@
     {
      "name": "f1",
      "src": "s9",
+     "quote": "이 사건 토지의 판시 각 지분을 소유한 공유자들인데",
+     "prop": "w.isLand = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
      "quote": "피고의 소유로 각 분할하기로 약정하고",
-     "prop": "w.agreementReached = some true"
+     "prop": "w.dividedByAgreement = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그 때부터 자신의 소유로 분할된 각 부분을 특정하여 점유·사용하여 온 사실",
+     "prop": "w.dividedUse = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "아직 이 사건 토지의 공유물분할의 절차가 완료되지 아니하여 원고는 1983. 1. 20. 이 사건 토지 중 위 소외 1의 판시 지분에 관하여 원고 앞으로 소유권이전등기를 마친 사실",
+     "prop": "w.shareRegOnly = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 구분소유적 공유를 분할청구를 막는 사유(w.specificOwned)로만 쓰고, 어떤 사실에서 구분소유적 공유가 성립하는지와 그때 상대방 명의 지분등기가 명의신탁등기라는 효과를 담은 목표가 없다. 분할청구가 막히는지는 이 판결의 쟁점이 아니므로 PartitionBarred로 증명하지 않는다.",
-   "model": "agreementReached := some true",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "specific_ownership"
+   ],
+   "status": "proved",
+   "model": "isLand := some true\ndividedByAgreement := some true\ndividedUse := some true\nshareRegOnly := some true",
+   "same_case_doctrine": [],
+   "goal": "SpecificOwnership w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 상대방 명의의 지분등기가 명의신탁등기라는 효과까지는 규칙에 목표가 없어 말하지 않는다."
   }
  ]
 }

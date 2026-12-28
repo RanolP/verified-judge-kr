@@ -125,15 +125,13 @@
      "prop": "w.decidedForParty = some false"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 피고의 배타적 사용이 정당한지인데 그것을 말하는 목표가 없다. 원고들의 청구가 인도인지 철거인지 금전인지 판결문에 적혀 있지 않아 DeliveryAt이나 Exclusion을 목표로 하면 법원이 하지 않은 말을 하게 된다. 피고에게 관리 결정에 따른 점유 권리가 없다는 것만 부분 증명한다.",
-   "partial": {
-    "goal": "UnbackedExclusive w ∧ ¬ EntitledByManagement w",
-    "proof": "have hm : BackedByMinority w := ⟨_, hf.f3, by simp [Holding.Minority, Share.Minority]⟩\nrefine ⟨⟨Or.inl hf.f2, hf.f4, hm, hf.f5⟩, ?_⟩\nrintro ⟨-, h | h⟩\n· exact backed_excl w h hm\n· simp [hf.f5] at h"
-   },
+   "status": "proved",
    "model": "claimantCoOwner := some true\nparty := some .coOwner\nbackingShare := some (.frac 1 5)\nexclusive := some true\ndecidedForParty := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "UnbackedExclusive w",
+   "proof": "exact ⟨Or.inl hf.f2, hf.f4, ⟨_, hf.f3, by simp [Holding.Minority, Share.Minority]⟩, hf.f5⟩",
+   "doctrines_used": [],
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 약한 목표. 원고들이 무엇을 구했는지 판결문에 없어, 피고의 배타적 사용이 과반수의 뒷받침도 협의도 없다는 것만 말한다."
   }
  ]
 }

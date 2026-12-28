@@ -233,14 +233,14 @@
      "prop": "w.backingShare = some (.frac 1 21)"
     }
    ],
-   "goal": "DeliveryAt 20200521 w",
+   "goal": "MajorityDemand w",
    "doctrines_used": [
     "majority_delivery"
    ],
    "status": "proved",
-   "proof": "show DeliveryNew w\nexact ⟨hf.f1, Or.inr ⟨Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩⟩⟩",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩,\n  ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩⟩",
    "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 20 21)\nparty := some .coOwner\nbackingShare := some (.frac 1 21)",
-   "note": "수용재결과 보상금 공탁으로 원고의 지분이 소멸했는지가 다투어졌고 대법원은 소멸하지 않았다고 보았다(s28). 그 점은 토지보상법 쟁점이어서 여기서 증명하지 않고, 지분은 인정사실(s21)에서 옮겼다.",
+   "note": "수용재결과 보상금 공탁으로 원고의 지분이 소멸했는지가 다투어졌고 대법원은 소멸하지 않았다고 보았다(s28). 그 점은 토지보상법 쟁점이어서 여기서 증명하지 않고, 지분은 인정사실(s21)에서 옮겼다. 약한 목표. 피고의 사용을 정한 종전 협의가 없었다는 인정이 판결문에 없어 DeliveryAt까지는 증명하지 않는다.",
    "same_case_doctrine": [
     "majority_delivery"
    ]

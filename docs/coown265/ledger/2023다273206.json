@@ -139,14 +139,34 @@
      "src": "s10",
      "quote": "262/280 지분에 관하여 소유권이전등기를 마친 원고",
      "prop": "w.claimantShare = some (.frac 262 280)"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "나머지 지분에 관한 피고 명의 소유권보존등기의 원인무효를 이유로",
+     "prop": "w.regHitsClaimant = some false",
+     "note": "원고의 262/280 지분이 아니라 나머지 지분에 관한 등기다"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "피고에 대하여 공유물의 보존행위로서 나머지 지분의 소유자인 소외인에게 진정명의회복을 원인으로 한 소유권이전등기절차의 이행을 구하는 주위적 청구",
+     "prop": "w.solo = some .cancelVoidReg",
+     "note": "진정명의회복 이전등기청구는 말소를 갈음한다"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: SoloOwnShareOnly로 증명하려면 이 청구가 다른 공유자의 지분권을 대외적으로 주장하는 것(solo = assertOthersShare)이라고 옮겨야 하는데, 그것이 다툰 점에 대한 법원의 판단(s10, s11)이다. 규칙에는 원인무효 등기로 자신의 지분이 침해된 공유자만 보존행위로 말소 등을 구할 수 있다는 요건(s9)이 없고, 등기가 다른 공유자의 지분에만 마쳐졌다는 사실을 적을 필드도 없다.",
-   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 262 280)",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 262 280)\nregHitsClaimant := some false\nsolo := some .cancelVoidReg",
+   "same_case_doctrine": [
+    "harmed_owner_only"
+   ],
+   "goal": "SoloNotPreserving w",
+   "proof": "exact ⟨hf.f4, Or.inl hf.f3⟩",
+   "doctrines_used": [
+    "harmed_owner_only"
+   ],
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md)."
   }
  ]
 }

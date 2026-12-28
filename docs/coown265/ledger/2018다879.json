@@ -1418,8 +1418,8 @@
     }
    ],
    "model": "byMoneyCreditor := some true",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 다툰 점이 바로 대위행사에 보전의 필요성이 있는지다. PartitionBarred로 증명하려면 필요성을 인정할 특별한 사정이 없다는 판단(¬ w.subrogationNeed)을 받아야 하는데, 이는 법원의 결론(s39, s42, s97) 자체다. 공동근저당 때문에 지분 경매로는 남을 가망이 없다는 사정만으로는 예외가 되지 않는다는 법리(s42)는 원자 사실로 규칙에 들어 있지 않다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 다툰 점이 바로 대위행사에 보전의 필요성이 있는지다. SubrogationBarred로 증명하려면 필요성을 인정할 특별한 사정이 없다는 판단(¬ w.subrogationNeed)을 받아야 하는데, 이는 법원의 결론(s39, s42, s97) 자체다. 공동근저당 때문에 지분 경매로는 남을 가망이 없다는 사정만으로는 예외가 되지 않는다는 법리(s42)는 원자 사실로 규칙에 들어 있지 않다.",
    "same_case_doctrine": []
   }
  ]

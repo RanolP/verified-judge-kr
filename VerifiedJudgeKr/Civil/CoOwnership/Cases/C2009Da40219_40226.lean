@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s12] 원문: "주관적ㆍ추상적인 사정에 터잡아 대금분할을 명한 원심판결에는 공유물분할에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있고"
 
-**미증명** (rule_gap): 순환: 경매분할이 옳은지가 쟁점이어서, 위법(MethodUnlawful)을 증명하려면 현물분할이 곤란하지 않고 가액이 현저히 줄 염려도 없다는 다툰 점의 판단(s13 '현물분할이 적합한 경우에 해당')을 전제로 받아야 한다. 의사 불합치 같은 주관적·추상적 사정만으로는 경매를 명할 수 없다는 법리(s10)는 규칙에 없다.
+**미증명** (other): 순환: 경매분할이 옳은지가 쟁점이어서, 위법(MethodUnlawful)을 증명하려면 현물분할이 곤란하지 않고 가액이 현저히 줄 염려도 없다는 다툰 점의 판단(s13 '현물분할이 적합한 경우에 해당')을 전제로 받아야 한다. 의사 불합치 같은 주관적·추상적 사정만으로는 경매를 명할 수 없다는 법리(s10)는 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -58,11 +58,11 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 토지는 오히려 대금분할보다 현물분할이 적합한 경우에 해당하고, 구체적인 분할의 방법은" -/
   f1 : w.method = some .inKind
   /-- [s15] 원문: "선내 ㈀ 부분 955㎡는 원고의 소유로, 위 도면 표시 1, 2, 3, 4, 5, 6, 7, 8, 1의 각 점을 차례로 연결한 선내 ㈁ 부분 744㎡는 피고의 소유로 각 분할함" -/
-  f2 : w.leavesClaimantCoOwned = some false
+  f2 : w.claimantLeftWithOpponent = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.method = some .inKind ∧ (w.leavesClaimantCoOwned = some false ∨ w.consentsToRemain = some true) := by
-  exact ⟨hf.f1, Or.inl hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.method = some .inKind ∧ w.claimantLeftWithOpponent = some false := by
+  exact ⟨hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -70,7 +70,7 @@ theorem partial_holding (w : World) (hf : Findings w) : w.method = some .inKind 
 def model : World :=
   { World.base with
     method := some .inKind
-    leavesClaimantCoOwned := some false }
+    claimantLeftWithOpponent := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

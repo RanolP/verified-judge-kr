@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.allParties = some false
 
 theorem holding (w : World) (hf : Findings w) : PartitionBarred w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))
+  exact Or.inr (Or.inr hf.f1)
 
 #assert_no_extra_axioms holding
 

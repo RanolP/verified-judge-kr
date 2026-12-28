@@ -570,14 +570,14 @@
      "prop": "w.regVoid"
     }
    ],
-   "goal": "SoloExceptShare w",
+   "goal": "SoloExceptElements w",
    "doctrines_used": [
     "void_reg_except_share"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f3⟩",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, ha.a1⟩, hf.f3⟩",
    "model": "claimantCoOwner := some true\nsolo := some .cancelVoidReg\nparty := some .coOwner\nregVoid := True",
-   "note": "파기 사유는 판단유탈이지만, 이 법리에 비추어 판단유탈이 판결결과에 영향을 미쳤다고 하였으므로(s94) 인정(allowed)으로 적었다. a1은 원심의 판단이다. 이 쟁점에서 다툰 것은 원고가 다른 공유자의 지분 부분까지 말소를 구할 수 있는지이고, 이 법원은 등기 경위를 원심이 인정한 사실로 받아 판단하였다(s91). 채권자대위권과 의제자백 판단은 이 영역 밖이라 옮기지 않았다.",
+   "note": "파기 사유는 판단유탈이지만, 이 법리에 비추어 판단유탈이 판결결과에 영향을 미쳤다고 하였으므로(s94) 인정(allowed)으로 적었다. a1은 원심의 판단이다. 이 쟁점에서 다툰 것은 원고가 다른 공유자의 지분 부분까지 말소를 구할 수 있는지이고, 이 법원은 등기 경위를 원심이 인정한 사실로 받아 판단하였다(s91). 채권자대위권과 의제자백 판단은 이 영역 밖이라 옮기지 않았다. 약한 목표. 다른 공유자의 이해와 충돌하지 않는다는 인정이 없어 보존행위의 한계(Preserving)는 증명하지 않는다.",
    "same_case_doctrine": [
     "void_reg_except_share"
    ]

@@ -36,9 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "피고가 이 사건 건물 중 1/21 지분을 소유하고 있다" -/
   f4 : w.backingShare = some (.frac 1 21)
 
-theorem holding (w : World) (hf : Findings w) : DeliveryAt 20200521 w := by
-  show DeliveryNew w
-  exact ⟨hf.f1, Or.inr ⟨Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩⟩⟩
+theorem holding (w : World) (hf : Findings w) : MajorityDemand w := by
+  exact ⟨hf.f1, Or.inl hf.f3, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩,
+    ⟨_, hf.f4, by simp [Holding.Minority, Share.Minority]⟩⟩
 
 #assert_no_extra_axioms holding
 

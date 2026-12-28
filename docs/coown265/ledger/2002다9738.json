@@ -157,14 +157,14 @@
      "prop": "w.backingShare = some .overHalf"
     }
    ],
-   "goal": "¬ Exclusion w",
+   "goal": "EntitledByManagement w",
    "doctrines_used": [
     "majority_manages"
    ],
    "status": "proved",
-   "proof": "exact not_exclusion_of_backed w (Or.inr hf.f1) ⟨_, hf.f2, trivial⟩",
+   "proof": "exact ⟨Or.inr hf.f1, Or.inl ⟨_, hf.f2, trivial⟩⟩",
    "model": "party := some .licensee\nbackingShare := some .overHalf",
-   "note": "피고 1에 대한 철거청구를 옮겼다. 피고 1에게서 건물을 임차한 피고 2에 대한 퇴거청구는 따로 옮기지 않았다.",
+   "note": "피고 1에 대한 철거청구를 옮겼다. 피고 1에게서 건물을 임차한 피고 2에 대한 퇴거청구는 따로 옮기지 않았다. 약한 목표. 점유가 과반수 지분권자의 결정에 터 잡았다는 것만 말한다. 건물을 지어 쓰는 것이 관리의 범위를 넘지 않는다는 판단은 판결문에 없어 ¬ Exclusion은 증명하지 않는다.",
    "same_case_doctrine": [
     "majority_manages"
    ]

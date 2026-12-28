@@ -130,7 +130,7 @@
    "doctrines_used": [
     "necessary_parties"
    ],
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))",
+   "proof": "exact Or.inr (Or.inr hf.f1)",
    "model": "allParties := some false",
    "same_case_doctrine": []
   }

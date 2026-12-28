@@ -23,7 +23,7 @@ namespace I1
 [s15] 원문: "원고에게 지급할 의무가 있다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 462/1,000 지분을" -/
   f1 : w.claimantCoOwner = some true
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.exclusive = some true
   /-- [s15] 원문: "건물을 무단으로 점유하였다고 인정한 다음" -/
   f4 : w.claimantConsented = some false
+  /-- [s12] 원문: "위 건물 전부를 단독으로 점유하였다" -/
+  f5 : w.claimantUsesNone = some true
 
 theorem holding (w : World) (hf : Findings w) : UnjustGain w := by
-  exact ⟨hf.f1, hf.f3, hf.f4, Or.inl hf.f2⟩
+  exact ⟨hf.f1, hf.f3, hf.f4, Or.inl ⟨hf.f2, hf.f5⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
     claimantCoOwner := some true
     party := some .coOwner
     exclusive := some true
-    claimantConsented := some false }
+    claimantConsented := some false
+    claimantUsesNone := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

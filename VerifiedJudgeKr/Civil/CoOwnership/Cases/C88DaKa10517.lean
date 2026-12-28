@@ -22,8 +22,28 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s12] 원문: "공유물분할청구를 할 수 없는 것이라는 원심의 판단은 정당하다"
 
-**미증명** (rule_gap): 법원은 원고가 공유지분권자의 지위에서 청구한 것이 아니라 특정 부분을 매수해 소유한다고 스스로 주장한다는 이유로 분할청구를 물리쳤다. 원고의 특정 부분 소유는 원고 주장(s10)으로만 나오고 법원이 인정한 사실이 아니어서 w.specificOwned = some true로 옮길 수 없다. 규칙에는 공유지분권을 주장하지 않는 청구라서 안 된다는 사유가 없다(PartitionBarred는 구분소유가 인정된 경우만 담는다).
+이 판결이 스스로 세운 법리로 증명함: specific_part
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "그 지분권자로서 공유물분할청구를 함을 주장하지 아니함에도" -/
+  f1 : w.claimsAsCoOwner = some false
+
+theorem holding (w : World) (hf : Findings w) : PartitionBarred w := by
+  exact Or.inl hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    claimsAsCoOwner := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

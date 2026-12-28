@@ -39,8 +39,8 @@ structure Assessments (w : World) : Prop where
   /-- [s60] 원문: "1/3을 초과하는 범위내에서는 그 원인이 무효인 등기라고 판단" -/
   a1 : w.regVoid
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SoloExceptShare w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SoloExceptElements w := by
+  exact ⟨⟨hf.f1, hf.f2, ha.a1⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

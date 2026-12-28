@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s16] 원문: "이러한 원심의 판단에는 공유물분할에 관한 법리를 오해한 위법이 있고"
 
-**미증명** (rule_gap): 규칙(MethodUnlawful)은 분할을 구하는 공유자가 공유로 남기를 원하지 않는다는 인정(consentsToRemain = some false)을 따로 요구한다. 이 판결은 원고가 남는 데 반대했다고 인정하지 않았고, 분할을 청구한 공유자에 대해서는 그 지분 한도에서 공유관계를 모두 해소해야 한다는 법리(s13)만으로 위법하다고 했다. 분할을 청구한 사실을 '동의하지 않았다'로 읽으면 구절보다 더 말하게 된다.
+이 판결이 스스로 세운 법리로 증명함: full_severance
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -30,23 +30,22 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "판시 (가)부분 27,734㎡는 피고 소유로 하고 나머지 (다)부분 700㎡는 종전 지분의 비율로 원·피고 공유로 분할한다" -/
   f1 : w.method = some .inKind
   /-- [s16] 원문: "나머지 (다)부분 700㎡는 종전 지분의 비율로 원·피고 공유로 분할한다" -/
-  f2 : w.leavesClaimantCoOwned = some true
+  f2 : w.claimantLeftWithOpponent = some true
   /-- [s15] 원문: "원·피고의 공유이고" -/
   f3 : w.claimantCoOwner = some true
   /-- [s15] 원문: "분할의 방법에 관하여 협의가 성립되지 아니하자" -/
   f4 : w.agreementReached = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : (w.method = some .inKind ∨ w.method = some .compensation) ∧ w.leavesClaimantCoOwned = some true := by
-  exact ⟨Or.inl hf.f1, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : MethodUnlawful w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inl hf.f2⟩)))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     method := some .inKind
-    leavesClaimantCoOwned := some true
+    claimantLeftWithOpponent := some true
     claimantCoOwner := some true
     agreementReached := some false }
 

@@ -207,7 +207,7 @@
     }
    ],
    "model": "method := some .compensation",
-   "unproved_kind": "rule_gap",
+   "unproved_kind": "other",
    "unproved_reason": "순환: 가격배상이 적정하고 공평한지가 쟁점이어서, 위법(MethodUnlawful)을 증명하려면 공평을 해친다는 판단(s29, ¬ w.compensationFair)을 전제로 받아야 한다. 감정가 2,145,356,730원(s16), 지분 7/9의 매매가 42억 원(s28), 감정 기준일과 변론종결일(s27)은 있으나, 지분가격을 분할 시점에 가까운 사실심 변론종결일의 시가로 평가해야 한다는 법리(s11)와 그 수치를 담을 필드가 규칙에 없다.",
    "same_case_doctrine": []
   }

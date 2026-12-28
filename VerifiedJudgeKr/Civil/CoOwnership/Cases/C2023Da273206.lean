@@ -22,24 +22,35 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s11] 원문: "이 부분 원심의 판단에 공유물 보존행위에 관한 법리를 오해함으로써 판결에 영향을 미친 잘못이 없다"
 
-**미증명** (rule_gap): 순환: SoloOwnShareOnly로 증명하려면 이 청구가 다른 공유자의 지분권을 대외적으로 주장하는 것(solo = assertOthersShare)이라고 옮겨야 하는데, 그것이 다툰 점에 대한 법원의 판단(s10, s11)이다. 규칙에는 원인무효 등기로 자신의 지분이 침해된 공유자만 보존행위로 말소 등을 구할 수 있다는 요건(s9)이 없고, 등기가 다른 공유자의 지분에만 마쳐졌다는 사실을 적을 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: harmed_owner_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 토지 중 262/280 지분에 관하여 소유권이전등기를 마친 원고" -/
   f1 : w.claimantCoOwner = some true
   /-- [s10] 원문: "262/280 지분에 관하여 소유권이전등기를 마친 원고" -/
   f2 : w.claimantShare = some (.frac 262 280)
+  /-- [s10] 원문: "나머지 지분에 관한 피고 명의 소유권보존등기의 원인무효를 이유로" -/
+  f3 : w.regHitsClaimant = some false
+  /-- [s10] 원문: "피고에 대하여 공유물의 보존행위로서 나머지 지분의 소유자인 소외인에게 진정명의회복을 원인으로 한 소유권이전등기절차의 이행을 구하는 주위적 청구" -/
+  f4 : w.solo = some .cancelVoidReg
+
+theorem holding (w : World) (hf : Findings w) : SoloNotPreserving w := by
+  exact ⟨hf.f4, Or.inl hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     claimantCoOwner := some true
-    claimantShare := some (.frac 262 280) }
+    claimantShare := some (.frac 262 280)
+    regHitsClaimant := some false
+    solo := some .cancelVoidReg }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

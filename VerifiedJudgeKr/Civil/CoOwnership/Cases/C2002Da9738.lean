@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "과반수 지분의 공유자인 소외 1로부터 1999. 7. 2. 위 대지의 사용·수익을 허락받았고" -/
   f2 : w.backingShare = some .overHalf
 
-theorem holding (w : World) (hf : Findings w) : ¬ Exclusion w := by
-  exact not_exclusion_of_backed w (Or.inr hf.f1) ⟨_, hf.f2, trivial⟩
+theorem holding (w : World) (hf : Findings w) : EntitledByManagement w := by
+  exact ⟨Or.inr hf.f1, Or.inl ⟨_, hf.f2, trivial⟩⟩
 
 #assert_no_extra_axioms holding
 

@@ -10,6 +10,7 @@
   "allowed": [
    "DeliveryAt 20200520 w",
    "DeliveryAt 20200521 w",
+   "MajorityDemand w",
    "Exclusion w",
    "UnjustGain w",
    "GainElements w",
@@ -17,6 +18,8 @@
    "OwnShareFree w",
    "SoloWhole w",
    "SoloExceptShare w",
+   "SoloWholeElements w",
+   "SoloExceptElements w",
    "PactBinds w",
    "CostShared w",
    "OuterLiable w",
@@ -26,32 +29,47 @@
    "PartitionElements w",
    "MethodLawful w",
    "SoleOwnership w",
-   "MortgageRemains w"
+   "MortgageRemains w",
+   "SpecificOwnership w"
   ],
   "denied": [
    "¬ DeliveryAt 20200520 w",
    "¬ DeliveryAt 20200521 w",
    "¬ DeliveryAt 20200521 w ∧ Exclusion w",
    "¬ Exclusion w",
+   "EntitledByManagement w",
+   "UnbackedExclusive w",
    "LawfulLicensee w",
    "¬ UnjustGain w",
    "ActIneffective w",
+   "SoloNotPreserving w",
    "SoloOwnShareOnly w",
    "PactNotBinding w",
    "¬ PactBinds w",
+   "BuyOutRefused w",
    "WaiverPending w",
+   "NoPartitionActive w",
+   "SpecificOwnership w",
    "PartitionBarred w",
+   "SubrogationBarred 20200521 w",
    "MethodUnlawful w",
    "StillCoOwned w"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "PartitionElements w",
+  "MajorityDemand w",
   "GainElements w",
-  "OuterLiable w",
   "OwnShareFree w",
-  "SoloOwnShareOnly w"
+  "SoloWholeElements w",
+  "SoloExceptElements w",
+  "OuterLiable w",
+  "PartitionElements w",
+  "EntitledByManagement w",
+  "UnbackedExclusive w",
+  "SoloOwnShareOnly w",
+  "BuyOutRefused w",
+  "PartitionBarred w"
  ],
  "conclusion_ko": {
   "allowed": "공유자(청구인)가 구하는 권리·행위의 효력이 인정된다",
@@ -61,6 +79,7 @@
  "whole_text_fields": [],
  "evaluative": [
   "partyTitle",
+  "useExceedsManagement",
   "isManagement",
   "isDisposal",
   "regVoid",
@@ -80,6 +99,7 @@
   "BackedByMajority",
   "BackedByMinority",
   "BuyOut",
+  "BuyOutRefused",
   "ByMajorityOwner",
   "ClaimantMajority",
   "ClaimantMinority",
@@ -92,9 +112,9 @@
   "EntitledByManagement",
   "Exclusion",
   "GainElements",
-  "Holding",
   "LawfulLicensee",
   "Majority",
+  "MajorityDemand",
   "Management",
   "MethodLawful",
   "MethodUnlawful",
@@ -110,16 +130,25 @@
   "PartitionBarred",
   "PartitionElements",
   "PartitionSuit",
-  "Share",
+  "Preserving",
+  "Severed",
   "ShareAccrued",
   "SoleOwnership",
+  "SoloCancel",
+  "SoloExceptElements",
   "SoloExceptShare",
+  "SoloNotPreserving",
   "SoloOwnShareOnly",
   "SoloWhole",
+  "SoloWholeElements",
+  "SpecificOwnership",
   "StillCoOwned",
+  "SubrogationBarred",
   "UnbackedExclusive",
   "UnjustGain",
-  "WaiverPending"
+  "WaiverPending",
+  "leap",
+  "noPartEnd"
  ],
  "doctrines": {
   "majority_manages": {
@@ -159,7 +188,7 @@
    ]
   },
   "coowner_gain": {
-   "text": "공유자가 공유물을 배타적으로 쓰면 과반수 지분권자라도 쓰지 못한 공유자에게 지분만큼 부당이득을 돌려준다",
+   "text": "공유자가 공유물을 배타적으로 쓰면 과반수 지분권자라도(2002다9738) 전혀 쓰지 못한 공유자에게 지분만큼 부당이득을 돌려준다",
    "sources": [
     "2000다13948",
     "2002다9738"
@@ -172,7 +201,7 @@
    ]
   },
   "new_building_disposal": {
-   "text": "나대지에 건물을 새로 짓는 것은 관리의 범위를 넘는다",
+   "text": "나대지에 건물을 새로 짓는 것은 관리의 범위를 넘는다(그 판결의 방론)",
    "sources": [
     "2000다33638_33645"
    ]
@@ -226,7 +255,7 @@
    ]
   },
   "specific_part": {
-   "text": "특정 부분을 소유한다고 주장하는 구분소유적 공유자는 분할이 아니라 명의신탁 해지를 구해야 한다",
+   "text": "공유지분권이 아니라 특정 부분의 소유를 내세우는 사람은 분할이 아니라 명의신탁 해지를 구해야 한다",
    "sources": [
     "88다카10517"
    ]
@@ -244,7 +273,7 @@
    ]
   },
   "subrogated_partition": {
-   "text": "금전채권자는 특별한 사정이 없으면 공유물분할청구권을 대위행사할 수 없다",
+   "text": "금전채권자는 극히 예외적인 경우가 아니면 공유물분할청구권을 대위행사할 수 없다(2020. 5. 21. 선고. 그 전의 2013다56297은 허용)",
    "sources": [
     "2018다879"
    ]
@@ -255,20 +284,60 @@
     "2004다30583"
    ]
   },
-  "no_forced_coownership": {
-   "text": "분할을 구하는 공유자가 원하지 않으면 그 지분을 공유로 남기는 방법은 허용되지 않는다",
+  "full_severance": {
+   "text": "분할을 구한 공유자의 지분 일부를 상대방과의 공유로 남기는 분할은 허용되지 않는다. 반대했는지는 묻지 않는다",
    "sources": [
-    "2014다233428"
+    "2009다79811"
+   ]
+  },
+  "no_forced_coownership": {
+   "text": "한쪽 사람들이 원하지 않는데 그들끼리 공유로 남기는 분할은 허용되지 않는다",
+   "sources": [
+    "2014다233428",
+    "2014다88888"
    ]
   },
   "value_ratio": {
-   "text": "현물분할은 가치가 지분 비율과 맞아야 하고 맞지 않으면 돈으로 조정할 수 있다",
+   "text": "현물분할은 가치가 지분 비율과 맞아야 하고(92다30603) 맞지 않으면 돈으로 조정할 수 있다(91다27228, 2004다10183)",
+   "sources": [
+    "92다30603",
+    "91다27228",
+    "2004다10183_10190"
+   ]
+  },
+  "severe_loss": {
+   "text": "현물로 나눌 수 없거나 한 사람의 몫이라도 가액이 현저히 줄어들 염려가 있으면 대금분할에 의한다",
    "sources": [
     "92다30603"
    ]
   },
+  "mortgage_remains": {
+   "text": "지분에 설정된 근저당권은 특단의 합의가 없는 한 분할 뒤에도 종전 지분 비율대로 공유물 전부 위에 남는다",
+   "sources": [
+    "88다카24868"
+   ]
+  },
+  "harmed_owner_only": {
+   "text": "원인무효 등기로 자신의 지분이 침해된 공유자에 한하여 보존행위로 말소를 구할 수 있다",
+   "sources": [
+    "2023다273206"
+   ]
+  },
+  "preservation_conflict": {
+   "text": "다른 공유자의 이해와 충돌하면 보존행위로 될 수 없다",
+   "sources": [
+    "93다54736",
+    "2014다49425"
+   ]
+  },
+  "specific_ownership": {
+   "text": "특정 부분으로 나누어 배타적으로 쓰기로 합의하고 등기만 공유지분으로 하면 구분소유적 공유(상호명의신탁)이고, 그 관계에서는 공유물분할을 구할 수 없다",
+   "sources": [
+    "91다44216"
+   ]
+  },
   "mediation_needs_registration": {
-   "text": "분할 소송에서 조정이 성립해도 등기해야 단독소유권을 얻는다. 형성판결은 등기를 요하지 않는다",
+   "text": "분할 소송에서 조정이 성립해도 등기해야 단독소유권을 얻는다. 현물분할 판결이 등기를 요하지 않는 것은 제187조에 따른다(그 판결의 다수의견은 전제로만 말함)",
    "sources": [
     "2011두1917"
    ]
@@ -394,6 +463,24 @@
      "sha256": "bcea1eb8e2f4f7a175e1523f8d9675e1d7ee717bdcdc2f5597d03996b3184f37"
     }
    ]
+  },
+  {
+   "path": "legalize-kr kr/부동산등기법/법률.md",
+   "article": "제67조",
+   "note": "불분할 약정의 등기. 현행본만 보았다. 옛 조문 번호와 시행일은 확인하지 못함",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제157조",
+   "note": "기간 계산: 초일 불산입. 현행본만 보았다",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제160조",
+   "note": "기간 계산: 역에 의한 계산. 현행본만 보았다",
+   "versions": []
   }
  ]
 }

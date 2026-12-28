@@ -175,7 +175,7 @@
    "model": "claimantCoOwner := some true\nparty := some .coOwner\nsolo := some .cancelVoidReg\nregVoid := True",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "목표 SoloExceptShare는 등기명의인의 지분을 뺀 나머지 전부에 관하여 말소를 구할 수 있다는 말인데, 법원은 대습상속인들의 상속분에 관해서만 그렇게 판단하고 소외 2 등의 상속분은 결론을 내지 않았다(s17, s18). 옮긴 전제로 SoloExceptShare가 나오기는 하지만 법원의 결론보다 넓다. 규칙에는 어느 공유자의 지분에 관한 청구인지와, 다른 공유자의 이해와 충돌하면 보존행위가 되지 못한다는 법리(s14)가 없다.",
+   "unproved_reason": "옮긴 전제로 나오는 것은 등기명의인 지분을 뺀 나머지 전부에 관한 약한 목표(SoloExceptElements)인데, 법원은 대습상속인들의 상속분에 관해서만 말소를 구할 수 있다고 했고 소외 2 등의 상속분은 결론을 내지 않았다(s17, s18). 규칙에는 어느 공유자의 지분에 관한 청구인지를 나타내는 필드가 없고, 대습상속인들의 이해와 충돌하지 않는다는 인정도 판결문에 없다.",
    "same_case_doctrine": []
   },
   {
@@ -221,7 +221,7 @@
    "model": "claimantCoOwner := some true\nparty := some .coOwner\nsolo := some .cancelVoidReg\nregVoid := True",
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "소외 2 등의 진의를 심리하지 않았다고 하여 그 상속분 부분을 파기환송했다(s18, s19). 다른 공유자의 이해와 충돌하면 보존행위가 되지 못한다는 법리(s14)는 규칙에 없어서, 옮긴 전제에 규칙을 적용하면 이 부분도 말소를 구할 수 있다는 결론(SoloExceptShare)이 나온다.",
+   "unproved_reason": "소외 2 등의 진의를 심리하지 않았다고 하여 그 상속분 부분을 파기환송했다(s18, s19). 다른 공유자의 이해와 충돌하는지(conflictsOthers)가 정해지지 않아 규칙으로도 결론이 나오지 않는다.",
    "same_case_doctrine": []
   }
  ]

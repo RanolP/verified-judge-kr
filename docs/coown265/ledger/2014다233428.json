@@ -102,7 +102,7 @@
     "src": "s12",
     "quote": "이러한 원심의 조치에는 공유물분할에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있고"
    },
-   "status": "unproved",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
@@ -113,20 +113,28 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "(가), (나) 부분은 원고(선정당사자)와 선정자들의 공유로",
-     "prop": "w.leavesClaimantCoOwned = some true"
+     "quote": "(마), (바) 부분은 피고들의 공유로 분할하는 방법",
+     "prop": "w.sameSideLeft = some true",
+     "note": "원심이 채택한 이 사건 분할방법(s11)의 내용"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "원고(선정당사자)가 구하는 이 사건 건물의 분할방법",
-     "prop": "w.consentsToRemain = some true"
+     "quote": "이 사건 분할방법’이라 한다)에 대해서 반대한다고 하였고",
+     "prop": "w.leftOpposed = some true",
+     "note": "주장의 당부가 아니라, 피고들이 반대 의사를 밝혔다는 사실을 이 법원이 기록으로 인정한 것"
     }
    ],
-   "model": "method := some .inKind\nleavesClaimantCoOwned := some true\nconsentsToRemain := some true",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 판결은 분할을 청구한 쪽이 아니라 그 상대방인 피고들이 원하지 않는데도 피고들끼리 공유로 남긴 것을 위법하다고 했다(s8, s9). 규칙의 leavesClaimantCoOwned·consentsToRemain은 '분할을 구하는 공유자'에 관한 필드여서 피고들의 사정을 담지 못한다. 분할을 구한 원고 쪽은 스스로 그 방법을 구해 공유로 남는 데 동의한 경우다. 피고들의 반대를 consentsToRemain = some false로 옮기면 필드의 뜻과 다르다.",
-   "same_case_doctrine": []
+   "model": "method := some .inKind\nsameSideLeft := some true\nleftOpposed := some true",
+   "same_case_doctrine": [
+    "no_forced_coownership"
+   ],
+   "goal": "MethodUnlawful w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inr ⟨hf.f2, hf.f3⟩⟩)))",
+   "doctrines_used": [
+    "no_forced_coownership"
+   ],
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md)."
   }
  ]
 }
