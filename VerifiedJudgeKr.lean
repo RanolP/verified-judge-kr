@@ -121,3 +121,6 @@ import VerifiedJudgeKr.Copyright.Rules
 import VerifiedJudgeKr.Copyright.Cases
 import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
+import VerifiedJudgeKr.Design.Rules
+import VerifiedJudgeKr.Design.Tests
+import VerifiedJudgeKr.Design.Cases

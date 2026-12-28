@@ -1,0 +1,383 @@
+{
+ "area": "design33",
+ "title": "디자인 신규성·무효 (디자인보호법 제33조·제36조·제46조·제121조·제122조, 옛 의장법)",
+ "lean_ns": "VJK.Design",
+ "lean_dir": "VerifiedJudgeKr/Design",
+ "rules_module": "VerifiedJudgeKr.Design.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "ground": [
+   "NoveltyLost w",
+   "EasyCreation w",
+   "FirstToFileBar w",
+   "NotEntitled w"
+  ],
+  "no_ground": [
+   "¬ NoveltyLost w",
+   "¬ EasyCreation w",
+   "¬ FirstToFileBar w",
+   "¬ NotEntitled w"
+  ],
+  "prior_art": [
+   "PriorArt w"
+  ],
+  "not_prior_art": [
+   "¬ PriorArt w"
+  ],
+  "grace": [
+   "GraceApplies w"
+  ],
+  "no_grace": [
+   "¬ GraceApplies w"
+  ],
+  "free_use_barred": [
+   "FreeUseBarred w"
+  ],
+  "in_scope": [
+   "¬ OutOfScope w"
+  ],
+  "out_of_scope": [
+   "OutOfScope w"
+  ],
+  "scope_not_denied": [
+   "¬ ScopeDenied w"
+  ],
+  "standing": [
+   "Standing w"
+  ],
+  "no_standing": [
+   "¬ Standing w"
+  ],
+  "scope_interest": [
+   "¬ NoScopeInterest w"
+  ],
+  "no_scope_interest": [
+   "NoScopeInterest w"
+  ],
+  "suit_ok": [
+   "SuitTimely w"
+  ],
+  "suit_bad": [
+   "SuitInadmissible w"
+  ],
+  "no_res_judicata": [
+   "¬ ResJudicata w"
+  ],
+  "res_judicata": [
+   "ResJudicata w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "ground": "등록요건을 갖추지 못했다(거절·무효 사유가 있다)",
+  "no_ground": "주장된 거절·무효 사유가 없다",
+  "prior_art": "선행디자인이 출원 전에 공지되었거나 반포된 간행물에 실렸다",
+  "not_prior_art": "선행디자인이 출원 전에 공지·반포되었다고 할 수 없다",
+  "grace": "신규성 상실의 예외가 적용된다",
+  "no_grace": "신규성 상실의 예외가 적용되지 않는다",
+  "free_use_barred": "예외 규정의 근거가 된 공지디자인에 기초한 자유실시디자인 주장은 허용되지 않는다",
+  "in_scope": "확인대상디자인이 등록디자인의 권리범위에 속한다",
+  "out_of_scope": "확인대상디자인이 등록디자인의 권리범위에 속하지 않는다",
+  "scope_not_denied": "등록디자인의 권리범위가 부정되지 않는다",
+  "standing": "무효심판을 청구할 이해관계가 있다",
+  "no_standing": "무효심판을 청구할 이해관계가 없다",
+  "scope_interest": "권리범위확인심판의 확인의 이익이 있다",
+  "no_scope_interest": "권리범위확인심판의 확인의 이익이 없다",
+  "suit_ok": "심결취소의 소가 제소기간 안에 제기되었다",
+  "suit_bad": "소가 부적법하다",
+  "no_res_judicata": "일사부재리에 걸리지 않는다",
+  "res_judicata": "일사부재리에 걸린다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "priority",
+  "graceInvoked",
+  "earlierStatus",
+  "officialPublication",
+  "noContestPact"
+ ],
+ "evaluative": [
+  "priorityOk",
+  "openToPublic",
+  "confined",
+  "similar",
+  "sameAsClaimed",
+  "graceExtended",
+  "againstWillExempt2014",
+  "oldCauseOk",
+  "easy",
+  "oldBasisOk",
+  "pactException",
+  "targetFromPrior",
+  "targetFromWellKnown",
+  "targetSimilar",
+  "suitExtended",
+  "sameFactsEvidence"
+ ],
+ "rule_predicates": [
+  "monthsAfter",
+  "dayNum",
+  "Covered",
+  "BeforeFiling",
+  "Public",
+  "ChannelCounts",
+  "PriorArt",
+  "SameOrSimilar",
+  "graceMonths",
+  "InGracePeriod",
+  "GraceExpired",
+  "StatedAtFiling",
+  "GraceProcedure",
+  "GraceCovers",
+  "GraceRaised",
+  "NotOfficial",
+  "GraceCause",
+  "GraceApplies",
+  "NoveltyLost",
+  "BasisCounts",
+  "EasyCreation",
+  "EarlierStands",
+  "EarlierDay",
+  "FirstToFileBar",
+  "NotEntitled",
+  "InvalidGround",
+  "Interested",
+  "InterestLost",
+  "Standing",
+  "NoScopeInterest",
+  "SuitInterestGone",
+  "ScopeDenied",
+  "FreeUseBarred",
+  "FreelyUsable",
+  "OutOfScope",
+  "SuitTimely",
+  "SuitLate",
+  "SuitInadmissible",
+  "ResJudicata"
+ ],
+ "doctrines": {
+  "public_means": {
+   "text": "공지는 불특정 다수인이 인식할 수 있는 상태에 놓인 것이면 되고 실제로 인식되었을 필요는 없다",
+   "sources": [
+    "92후377",
+    "2000후3012"
+   ]
+  },
+  "trade_delivery": {
+   "text": "비밀로 하는 약정·조치 없이 동종업자에게 납품하면 공지된다",
+   "sources": [
+    "81후74",
+    "2000후3012"
+   ]
+  },
+  "catalog": {
+   "text": "카탈로그는 제작되었으면 반포된 것으로 본다",
+   "sources": [
+    "90후144",
+    "98후508"
+   ]
+  },
+  "confidential": {
+   "text": "비밀을 지킬 의무가 있는 사람들만 본 디자인은 공지도 반포도 아니다",
+   "sources": [
+    "92후377"
+   ]
+  },
+  "grace_extent": {
+   "text": "처음 공개만 적은 예외 주장은 그와 동일한 나머지 공개에도 미치지만, 유사할 뿐인 공개에는 미치지 않는다",
+   "sources": [
+    "2014후1341"
+   ]
+  },
+  "grace_free_use": {
+   "text": "예외 규정의 근거가 된 공지디자인에 기초한 자유실시디자인 주장은 허용되지 않는다",
+   "sources": [
+    "2021후10473",
+    "2022후10012"
+   ]
+  },
+  "refused_earlier": {
+   "text": "2007. 7. 1. 전의 선출원은 거절이 확정되어도 선출원의 지위를 잃지 않는다",
+   "sources": [
+    "93후1087",
+    "93후1759"
+   ]
+  },
+  "creation_basis_old": {
+   "text": "2005. 7. 1. 전 출원의 용이창작은 국내에서 널리 알려진 형상 등이 바탕이어야 하고 공지된 것만으로는 모자란다",
+   "sources": [
+    "98후706"
+   ]
+  },
+  "creation_single": {
+   "text": "공지디자인의 결합뿐 아니라 하나만으로도 용이창작의 바탕이 된다",
+   "sources": [
+    "2008후2800"
+   ]
+  },
+  "scope_denied": {
+   "text": "등록디자인이 공지디자인과 동일·유사하면 무효심결이 없어도 권리범위를 인정하지 않으나, 용이창작만으로는 부인하지 못한다",
+   "sources": [
+    "2002후2037"
+   ]
+  },
+  "free_use": {
+   "text": "확인대상디자인이 공지디자인이나 널리 알려진 형상에서 쉽게 실시할 수 있으면 등록디자인과 대비할 것 없이 권리범위에 속하지 않는다",
+   "sources": [
+    "2016후878",
+    "2002후2037"
+   ]
+  },
+  "interested": {
+   "text": "권리의 대항을 받거나 같은 종류의 물품을 제조·판매하는 자는 이해관계인이다",
+   "sources": [
+    "79후95",
+    "98후1358"
+   ]
+  },
+  "no_contest": {
+   "text": "다투지 않기로 합의하면 특별한 사정이 없는 한 이해관계가 없어진다",
+   "sources": [
+    "99후2198",
+    "89후2151"
+   ]
+  },
+  "scope_alive": {
+   "text": "소멸한 디자인권에 대해서는 권리범위확인을 구할 이익이 없고, 소송 중 소멸하면 소의 이익이 없다",
+   "sources": [
+    "2019후10746"
+   ]
+  },
+  "scope_practised": {
+   "text": "적극적 권리범위확인심판은 상대방이 실시하는 디자인을 대상으로 해야 확인의 이익이 있다",
+   "sources": [
+    "96후665",
+    "2022후10418"
+   ]
+  },
+  "direct_suit": {
+   "text": "심결을 거치지 않고 등록무효 자체를 구하는 소는 낼 수 없다",
+   "sources": [
+    "98후2689"
+   ]
+  },
+  "res_judicata_kind": {
+   "text": "거절사정 불복 심판의 심결에는 일사부재리의 효력이 없다",
+   "sources": [
+    "91후1731"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/디자인보호법/법률/제16조/index.tsv",
+   "article": "제16조",
+   "note": "기간의 계산. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "bbf9ca169df37b3c2f2da52a427b3d9c4e0b2d157f4cea3e6e9e52a60e777256"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제33조/index.tsv",
+   "article": "제33조",
+   "note": "등록요건(신규성·용이창작). 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "74369ed8a4a3b60824860e5b3ef4bac9c7abfa0c60176840823c9047d99e8f77"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제36조/index.tsv",
+   "article": "제36조",
+   "note": "신규성 상실의 예외. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "d95be850816650432a83ba9f105ec5959a97d9b62a3aaaf61a9ffbb5ad2f8a08"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제46조/index.tsv",
+   "article": "제46조",
+   "note": "선출원. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "9ac6161281fef5e16e6325308fcbf1fd817e3538e1bf72ce525795d5b7545861"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제51조/index.tsv",
+   "article": "제51조",
+   "note": "조약 우선권. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "f8284499a51676f4cf31aa8b1e8dfe23ec6022d95357663ca229fe03e394cc61"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제121조/index.tsv",
+   "article": "제121조",
+   "note": "무효심판. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "b62885896971eab68c01da5ea622f14779e41695451c3f27a9a7a4c415922d48"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제122조/index.tsv",
+   "article": "제122조",
+   "note": "권리범위확인심판. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "2191fcab01392966c57e6058f4133eb23ed59113af8ec3a5fa5e61441d58541d"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제151조/index.tsv",
+   "article": "제151조",
+   "note": "일사부재리. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "5a6c9ae820152a76abc8bb28ec65e2e9fa241ec648470adf6830f1cff64f8a8c"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/디자인보호법/법률/제166조/index.tsv",
+   "article": "제166조",
+   "note": "심결 등에 대한 소. 현행만 있음(옛 버전은 versions.md)",
+   "versions": [
+    {
+     "promulgation": "21951",
+     "effective": "2027-03-16",
+     "sha256": "e153bb582f819f6575b6491fc5c5e2661bfdac96a39bdb310df9d0a8d76418bf"
+    }
+   ]
+  }
+ ]
+}

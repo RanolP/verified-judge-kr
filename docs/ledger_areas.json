@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "design33"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "design33": {
+   "lean_dir": "VerifiedJudgeKr/Design",
+   "rules_module": "VerifiedJudgeKr.Design.Rules",
+   "lean_ns": "VJK.Design",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/design33",
+   "rows": 0,
+   "tsv": []
   }
  }
 }

@@ -1,0 +1,29 @@
+{
+ "area": "design33",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 5,
+   "sentences_used": 1,
+   "lower_court_premises": 0,
+   "unproved": 5,
+   "unproved:no_facts": 1,
+   "unproved:vocab_gap": 4
+  },
+  "holdout": {
+   "issues": 8,
+   "sentences_used": 8,
+   "lower_court_premises": 0,
+   "unproved": 7,
+   "unproved:court_undetermined": 3,
+   "partial": 1,
+   "unproved:vocab_gap": 1,
+   "unproved:rule_gap": 1,
+   "unproved:no_facts": 2,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "same_case": 1
+  }
+ }
+}

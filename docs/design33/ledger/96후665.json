@@ -1,0 +1,124 @@
+{
+ "case": "96후665",
+ "area": "design33",
+ "module": "C96Hu665",
+ "source": "특허/대법원/대법원_1996-09-20_96후665.md",
+ "source_sha256": "bfdab2ce61ffafb6a9bf93bb8468507085ed54fbefcc79532a689c4ab5a4da81",
+ "court": "대법원",
+ "date": "1996-09-20",
+ "title": "권리범위확인(의)",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "의장법 제69조, 민사소송법 제226조, 특허법 제135조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【심판청구인,상고인】 주식회사 퍼시스 (소송대리인 변리사 김연수)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피심판청구인,피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【환송판결】 대법원 1995. 11. 21. 선고 94후920 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 심판청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이유】  상고이유를 함께 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "피심판청구인이 실시하거나 실시하려고 하지도 아니하는 (가)호 의장에 대한 권리범위 확인심판 청구는 심판청구인에게 이해관계가 없어 심판의 이익이 없으므로 부적법하여 각하되어야 한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "기록에 의하면 피심판청구인이 현재 실시하고 있는 의장은 (가)호 의장과는 동일성이 없는 (나)호 의장인 사실이 인정되고, 한편 피심판청구인이 장래에 (가)호 의장을 실시할 가능성이 있다는 점에 대한 아무런 입증이 없는바, 따라서 위와 같은 (가)호 의장이 이 사건 등록의장의 권리범위에 속한다는 심결이 확정된다고 하더라도 그 기판력은 (가)호 의장에만 미치는 것이지 그와 동일성이 없는 (나)호 의장에까지 그 기판력이 미칠 리 없으므로 결국 이 사건 청구를 부적법하다 하여 각하한 원심의 조처는 정당하고, 거기에 논지와 같은 법리오해, 판단유탈이나 심리미진의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "이 사건 청구가 적법함을 전제로 이 사건 (가)호 의장이 이 사건 등록의장의 권리범위에 속하는지 여부를 판단하지 아니하였다고 하는 주장은 이 사건 청구가 부적법하다고 판단한 원심심결에 대한 적법한 상고이유가 되지 못한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "논지는 모두 이유가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소한 심판청구인의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 박준서(재판장) 박만호(주심) 김형선",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96후665-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "피심판청구인이 실시하지 않는 (가)호 의장에 대한 적극적 권리범위확인심판에 확인의 이익이 있는지. 심판의 이익이 없어 부적법하다고 했다.",
+   "court_conclusion": "no_scope_interest",
+   "conclusion": {
+    "src": "s8",
+    "quote": "심판청구인에게 이해관계가 없어 심판의 이익이 없으므로 부적법하여 각하되어야 한다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "위와 같은 (가)호 의장이 이 사건 등록의장의 권리범위에 속한다는 심결이 확정된다고 하더라도",
+     "prop": "w.scopeKind = some .positive",
+     "note": "청구가 받아들여질 때의 심결이 '권리범위에 속한다'는 것이므로 적극적 심판이다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "피심판청구인이 현재 실시하고 있는 의장은 (가)호 의장과는 동일성이 없는 (나)호 의장인 사실이 인정되고",
+     "prop": "w.practises = some false",
+     "note": "법원이 기록으로 인정한 사실이다. 장래 실시할 가능성에 대한 입증이 없다는 것도 같은 문장에 있으나 규칙에 담을 자리가 없다. 상고이유가 (가)호와 (나)호의 동일성을 다투었는지는 판결문에 나오지 않는다."
+    }
+   ],
+   "assessments": [],
+   "goal": "NoScopeInterest w",
+   "doctrines_used": [
+    "scope_practised"
+   ],
+   "status": "proved",
+   "proof": "exact ⟨by simp [hf.f1], Or.inr ⟨hf.f1, hf.f2⟩⟩",
+   "model": "scopeKind := some .positive\npractises := some false",
+   "same_case_doctrine": [
+    "scope_practised"
+   ]
+  }
+ ]
+}

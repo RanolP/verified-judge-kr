@@ -47,6 +47,7 @@ DIR_TO_GROUP = {
     "Crim": "비세법",
     "Labor": "비세법",
     "Copyright": "비세법",
+    "Design": "비세법",
 }
 
 def git_head_short(repo: pathlib.Path) -> str:
