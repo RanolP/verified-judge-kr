@@ -1,0 +1,147 @@
+import VerifiedJudgeKr.Labor.MinimumWage.Rules
+
+/-!
+# 대법원 2025-08-14 선고 2022다291153 (임금[소정근로시간 단축 합의가 무효로 된 경우 종전의 간주근로시간 합의가 그대로 적용되는지 및 격일제 근로자의 유급 주휴시간 산정 방법이 문제된 사건])
+
+원문: precedent-kr `민사/대법원/대법원_2025-08-14_2022다291153.md` (sha256 `0998e95e13a776d6…`).
+문장 대장: `docs/minwage6/ledger/2022다291153.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Labor.MinimumWage.Cases.C2022Da291153
+
+namespace I1
+
+/-!
+## 쟁점 2022다291153-1 — 보정용
+
+법원의 결론: 소정근로시간 합의(조항)가 무효다
+[s33] 원문: "이 사건 소정근로시간 단축 합의는 무효이나"
+
+**미증명** (other): 순환: 단축 합의가 탈법행위로 무효인지가 이 쟁점에서 다툰 판단이고, 회피 목적 등은 그 결론을 이루는 평가다. 원심이 이어서 낸 결론인 8시간만 부분 증명했다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "피고는 일반택시운송사업을 영위하는 합명회사이고, 원고들은 피고에 고용되어 격일제 근무를 한 근로자들이다" -/
+  f1 : w.taxi = some true
+  /-- [s10] 원문: "2010. 7. 1.부터 피고가 소재한 진주시 지역에 시행되어" -/
+  f2 : w.region = some .city
+  /-- [s13] 원문: "1일 소정근로시간을 4시간, 3시간 30분, 2시간으로 순차적으로 단축하기로 합의하였다" -/
+  f3 : w.shortened = some true
+  /-- [s12] 원문: "합한 총 12시간으로 정하고 있었다" -/
+  f4 : w.priorDayMin = some 720
+
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : fallbackDayMin w = some 480 := by
+  rw [fallbackDayMin, hf.f4]; rfl
+
+#assert_no_extra_axioms partial_holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxi := some true
+    region := some .city
+    shortened := some true
+    priorDayMin := some 720 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+namespace I2
+
+/-!
+## 쟁점 2022다291153-2 — 보정용
+
+법원의 결론: 종전 간주근로시간 합의가 그대로 적용되지 않는다
+[s33] 원문: "그러한 사정만으로 기준근로시간 초과 부분에 대한 이 사건 약정근로시간 합의가 그대로 적용되는 것은 아니어서 2010년 이후에는 간주근로시간 합의가 존재하지 않는다고 보아야 하므로"
+
+**미증명** (no_facts): DeemedEnded의 앞 요건(종전에 간주 합의가 있었다, deemedPrior = some true)을 법원이 확정하지 않았다. s31은 "간주한다는 합의에 해당한다고 볼 여지가 있다"고만 했고, s12의 사실은 1일 근무시간을 12시간으로 정했다는 것이다. 새 협정이 유지하지 않았다는 것만 옮겼다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s32] 원문: "소정근로시간 단축에 관하여만 합의하였을 뿐, 연장근로시간, 야간근로시간에 관하여는 약정하지 않았다" -/
+  f1 : w.deemedKept = some false
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    deemedKept := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I2
+
+namespace I3
+
+/-!
+## 쟁점 2022다291153-3 — 보정용
+
+법원의 결론: 그 임금은 비교대상 임금에 산입된다
+[s62] 원문: "위 각 수당들은 소정의 근로에 대하여 매월 1회 이상 지급하는 임금으로 비교대상 임금에 해당한다"
+
+**미증명** (vocab_gap): 월 만근일(13일) 또는 10일을 근무하면 주는 수당(s61)을 옮길 Nature가 없다. .base(소정근로에 대한 고정급)로 적으면 이 쟁점에서 다툰 소정근로 대가성을 되풀이하는 순환이 된다. 문제 된 근로 기간의 날짜도 대법원 판결문에 없어 TaxiRule도 서지 않는다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "피고는 일반택시운송사업을 영위하는 합명회사이고, 원고들은 피고에 고용되어 격일제 근무를 한 근로자들이다" -/
+  f1 : w.taxi = some true
+  /-- [s10] 원문: "2010. 7. 1.부터 피고가 소재한 진주시 지역에 시행되어" -/
+  f2 : w.region = some .city
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    taxi := some true
+    region := some .city }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I3
+
+namespace I4
+
+/-!
+## 쟁점 2022다291153-4 — 보정용
+
+법원의 결론: 그 밖의 결론(규칙에 목표가 없다)
+[s55] 원문: "원고들의 유급 주휴시간은 4.75시간(= 23.78시간 ÷ 5일)이다"
+
+**미증명** (rule_gap): 유급 주휴시간 수를 정하는 규칙이 없다(1주 소정근로일이 5일 미만이면 1주 소정근로시간을 5일로 나눈다, s50). 규칙은 주휴시간(holidayMin)을 사실로 받을 뿐이다. 월 만근일(13일, 2월 12일)을 담을 필드도 없다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s51] 원문: "2009년 임금협정에 따른 1일 소정근로시간은 8시간인 사실" -/
+  f1 : w.assertedDayMin = some 480
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    assertedDayMin := some 480 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I4
+
+end VJK.Labor.MinimumWage.Cases.C2022Da291153
