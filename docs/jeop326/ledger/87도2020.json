@@ -1,0 +1,129 @@
+{
+ "case": "87도2020",
+ "area": "jeop326",
+ "module": "C87Do2020",
+ "source": "형사/대법원/대법원_1987-11-10_87도2020.md",
+ "source_sha256": "a85becd6820c8075adb624d327dcc9f7e8f4f89bcdae64d9b147c34f0f751b59",
+ "court": "대법원",
+ "date": "1987-11-10",
+ "title": "사기,무고",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형사소송법 제247조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "헌법 제12조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "형사소송법 제232조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방법원 1987.8.11 선고 87노2151 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "1.  제1점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "일사부재리의 효력은 확정재판이 있을 때에 발생하는 것이므로 소론과 같이 이 사건 사기죄에 대하여 검사가 일차 무혐의결정을 하였다가 다시 공소를 제기하였다 하여도 이를 두고 일사부재리의 원칙에 위배된 것이라고는 할 수 없는 것이니 (",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "당원 1984.11.27 선고 84도1545 판결 참조) 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "2.  제2점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "고소가 있어야 죄를 논할 수 있는 친고죄의 경우와는 달리 비친고죄에 있어서 고소는 단순한 수사의 단서로 됨에 지나지 않으므로 고소의 유무 또는 그 고소의 취소여부에 관계없이 그 죄를 논할 수 있다할 것인즉, 피해자가 비친고죄인 이 사건 사기죄의 고소를 취소하였다든지 또는 고소취소 후에 다시 고소하였다는 등의 사정은 피고인에 대한 사기죄를 논함에 있어 아무런 장애가 되지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "이와 반대의 견해를 전제로 한 소론논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "이에 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 배석(재판장) 윤일영 최재호",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87도2020-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_barred",
+   "conclusion": {
+    "src": "s9",
+    "quote": "이를 두고 일사부재리의 원칙에 위배된 것이라고는 할 수 없는 것이니"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "선행 처분이 있었다는 사실을 법원이 인정한 구절이 없다. s9는 \"소론과 같이 … 일차 무혐의결정을 하였다가 다시 공소를 제기하였다 하여도\"라는 가정이다. 그래서 w.prior = some .noCharge를 인정사실로 받지 않고, 그 처분이 있었다고 해도 면소 사유가 아니라는 조건문만 부분 증명했다.",
+   "partial": {
+    "goal": "w.prior = some .noCharge → ¬ FinalBar w",
+    "proof": "intro h\nexact not_finalBar_of_no_force w (by simp [HasFinalForce, h])"
+   },
+   "note": "법원의 이유가 \"그런 처분이 있었다 하더라도\"라는 조건부 판단이다. 불기소처분이 확정판결이 아니라는 법리의 키가 rules.json에 없어 doctrines_used를 비웠다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
