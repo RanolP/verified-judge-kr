@@ -71,19 +71,22 @@
     {
      "name": "f1",
      "src": "s7",
-     "quote": "강제경매개시결정에 의하여 본건 압류는 본압류로 이행된 것으로 인정될 수 있어",
-     "prop": "w.stage = some .merged",
-     "note": "법원이 다툼 없는 서증으로 인정한 사실이다. 본집행이 유효하게 진행 중이라는 말은 구절에 없으나, 취소·취하를 말하는 문장도 없고 법원은 이행 사실만으로 결론을 냈다."
+     "quote": "가압류",
+     "prop": "w.measure = some .attachment"
     }
    ],
    "assessments": [],
-   "model": "stage := some .merged",
+   "model": "measure := some .attachment",
    "doctrines_used": [
     "merged"
    ],
-   "status": "proved",
-   "goal": "NoInterest w",
-   "proof": "simp [NoInterest, hf.f1]",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "강제경매개시결정으로 본압류로 이행됐다는 구절(s7)만 있고 본집행이 유효하게 진행 중이라는 구절이 없다. 규칙의 merged는 그것까지 뜻하므로 전제로 적지 않았다.",
+   "partial": {
+    "goal": "w.stage = some .merged → NoInterest w",
+    "proof": "intro h\nsimp [NoInterest, h]"
+   },
    "same_case_doctrine": []
   }
  ]

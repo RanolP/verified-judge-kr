@@ -132,7 +132,7 @@
    "status": "proved",
    "proof": "simp only [CancelGround, hf.f1, Changed, hf.f2]\nexact ha.a1",
    "model": "ground := some .changed\ncircumstance := some .lostFinal\nnotYetAccrued := False",
-   "note": "대법원은 파기환송했으나 사정변경이 생겼다고 단정했다. 다툰 유용 문제(s11)는 규칙에 따로 없고, 본안 패소 확정이면 다른 권리로 유용할 수 없다는 점까지 lost_final 법리에 맡겼다.",
+   "note": "대법원은 파기환송했으나 사정변경이 생겼다고 단정했다. 다툰 유용 문제(s11)는 규칙에 따로 없고, 본안 패소 확정이면 다른 권리로 유용할 수 없다는 점까지 lost_final 법리에 맡겼다. 실제로 크게 다툰 것은 예비적 청구를 위해 가압류를 유용할 수 있는지다(s11). 규칙은 이를 묻지 않으므로 그 점은 증명되지 않았다.",
    "same_case_doctrine": [
     "lost_final"
    ]

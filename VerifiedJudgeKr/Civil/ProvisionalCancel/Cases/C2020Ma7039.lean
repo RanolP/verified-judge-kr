@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "가압류결정(이하 ‘이 사건 가압류결정’이라 한다)을 받았고" -/
   f3 : w.form = some .decision
   /-- [s8] 원문: "2001. 3. 29. 위 판결이 확정되었다" -/
-  f4 : w.action = some (.predecessorFinal 20010329 20011231)
+  f4 : w.action = some (.predecessorFinal 20010329)
 
 theorem holding (w : World) (hf : Findings w) : ¬ CancelGround w := by
   simp only [CancelGround, hf.f1]
@@ -52,7 +52,7 @@ def model : World :=
     ground := some .noSuit
     start := some (.executed 20050829)
     form := some .decision
-    action := some (.predecessorFinal 20010329 20011231) }
+    action := some (.predecessorFinal 20010329) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

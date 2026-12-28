@@ -124,16 +124,10 @@
      "src": "s7",
      "quote": "공사중지가처분신청을 인용한 사실",
      "prop": "w.measure = some .injunction"
-    },
-    {
-     "name": "f3",
-     "src": "s7",
-     "quote": "신청인은 1986.9.12 피신청인들을 상대로 원심법원에 특별사정에 의한 가처분취소신청을 제기한",
-     "prop": "w.cancelAppliedOn = some 19860912"
     }
    ],
    "assessments": [],
-   "model": "ground := some .special\nmeasure := some .injunction\ncancelAppliedOn := some 19860912",
+   "model": "ground := some .special\nmeasure := some .injunction",
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "doctrines_used": [

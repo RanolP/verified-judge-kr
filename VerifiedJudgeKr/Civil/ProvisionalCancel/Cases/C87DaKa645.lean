@@ -25,14 +25,12 @@ namespace I1
 **미증명** (rule_gap): [순환] 공유지분권의 금전보상 가능성(moneySuffices)과 공사 중지로 인한 막대한 손해(grossHarm)의 인정이 상고이유로 다툰 점이다. 인정사실에서 이를 끌어내는 규칙은 없다. 두 사정의 유무가 정해지면 결론이 따른다는 것만 증명된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "특별사정에 의한 가처분취소신청을 제기한 사실" -/
   f1 : w.ground = some .special
   /-- [s7] 원문: "공사중지가처분신청을 인용한 사실" -/
   f2 : w.measure = some .injunction
-  /-- [s7] 원문: "신청인은 1986.9.12 피신청인들을 상대로 원심법원에 특별사정에 의한 가처분취소신청을 제기한" -/
-  f3 : w.cancelAppliedOn = some 19860912
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : (w.moneySuffices ∨ w.grossHarm) → CancelGround w := by
@@ -46,11 +44,10 @@ theorem partial_holding (w : World) (hf : Findings w) : (w.moneySuffices ∨ w.g
 def model : World :=
   { World.base with
     ground := some .special
-    measure := some .injunction
-    cancelAppliedOn := some 19860912 }
+    measure := some .injunction }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

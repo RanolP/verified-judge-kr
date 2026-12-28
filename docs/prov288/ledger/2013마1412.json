@@ -254,7 +254,7 @@
     "other_title"
    ],
    "status": "proved",
-   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrcases hp with h | h\n· revert h; decide\n· exact h.1 ha.a1",
+   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrcases hp.1 with h | h\n· revert h; decide\n· exact h ha.a1",
    "model": "ground := some .noSuit\nstart := some (.executed 20080521)\naction := some (.title 20110223)\nform := some .decision\nsameBasis := True",
    "same_case_doctrine": [
     "other_title"

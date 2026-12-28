@@ -462,13 +462,6 @@
      "prop": "w.start = some (.executed 20061023)"
     },
     {
-     "name": "f3",
-     "src": "s70",
-     "quote": "소유권이전등기 청구소송을 2009. 2. 16. 수원지방법원에 제기한 사실은 이 법원에 현저하므로",
-     "prop": "w.action = some (.suit 20090216)",
-     "note": "2006. 10. 23. 처음 낸 같은 청구의 소(s25-s29)는 항소심에서 청구가 바뀌어 취하된 것으로 됐다(s80). 법원이 판단에 쓴 뒤의 소 제기일을 적었다. 앞의 날짜를 써도 결론은 같다. 이 소의 청구는 가처분의 피보전권리와 같은 소유권이전등기청구권이다(s23, s59)."
-    },
-    {
      "name": "f4",
      "src": "s69",
      "quote": "이 사건 가처분결정",
@@ -476,11 +469,16 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ CancelGround w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrevert hp; decide",
-   "model": "ground := some .noSuit\nstart := some (.executed 20061023)\naction := some (.suit 20090216)\nform := some .decision",
+   "status": "unproved",
+   "model": "ground := some .noSuit\nstart := some (.executed 20061023)\nform := some .decision",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 2009. 2. 16. 제기한 소가 이 가처분의 본안의 소인지가 바로 다툰 점이다(s48~s50, s58~s59). 그 날짜를 `action = suit`로 적으면 다툰 점의 결론을 전제로 받게 된다. 청구의 동일성을 사실에서 끌어내는 규칙도 없다.",
+   "partial": {
+    "goal": "w.action = some (.suit 20090216) → ¬ CancelGround w",
+    "proof": "intro ha\nsimp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [ha] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrevert hp; decide"
+   },
+   "note": "이 결정은 재항고심 2010마818이 파기했다. 파기 이유는 사정변경이고 본안 미제소 부분은 다루지 않았다.",
    "same_case_doctrine": []
   },
   {

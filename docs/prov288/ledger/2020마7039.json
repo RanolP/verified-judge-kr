@@ -170,8 +170,8 @@
      "name": "f4",
      "src": "s8",
      "quote": "2001. 3. 29. 위 판결이 확정되었다",
-     "prop": "w.action = some (.predecessorFinal 20010329 20011231)",
-     "note": "승계한 날은 다음 문장 s9 \"피신청인은 2001. 12. 31. 한아름금고와 합병하여 … 채권을 양수받았다\"에 있다."
+     "prop": "w.action = some (.predecessorFinal 20010329)",
+     "note": "판결 확정(2001. 3. 29.) 뒤인 2001. 12. 31.에 합병으로 채권을 승계했다(s9). s20도 변론종결 후 승계인이라고 한다."
     }
    ],
    "assessments": [],
@@ -179,8 +179,8 @@
     "predecessor_judgment"
    ],
    "status": "proved",
-   "model": "ground := some .noSuit\nstart := some (.executed 20050829)\nform := some .decision\naction := some (.predecessorFinal 20010329 20011231)",
-   "note": "부분 증명의 가정에 쓴 2000. 11. 7.은 제1심 결정(2020카단50162) s11이 인정한 한아름금고의 소 제기일이다. 대법원 결정문에는 확정일만 있다.",
+   "model": "ground := some .noSuit\nstart := some (.executed 20050829)\nform := some .decision\naction := some (.predecessorFinal 20010329)",
+   "note": "전 채권자(한아름금고)의 확정판결이 가압류 집행 전에 있었고 피신청인이 그 뒤 승계했다는 사실에서 이 결정 자신의 법리로 끌어냈다.",
    "goal": "¬ CancelGround w",
    "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f4] at hp\nexact hp.1 (by decide)",
    "same_case_doctrine": [

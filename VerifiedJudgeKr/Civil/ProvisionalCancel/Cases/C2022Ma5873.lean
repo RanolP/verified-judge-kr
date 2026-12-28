@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 2022마5873-1 — 보정용
 
-법원의 결론: 집행기간 2주를 넘기지 않았거나 그 제한이 적용되지 않는다
+법원의 결론: 결론을 내지 않았다(심리 미진 파기환송, 규칙 밖의 이유 등)
 [s10] 원문: "민사집행법 제292조 제2항, 제301조가 정하는 집행기간의 제한을 받지 않는다"
 
-이 판결이 스스로 세운 법리로 증명함: settlement_no_limit
+**미증명** (court_undetermined): 집행기간 제한이 없다는 말은 법리 설시(s10)에만 있고, 이 사건 신청은 집행문이 없다는 이유로 부적법하다고 했다(s11). 이 사건에서 집행기간을 넘겼는지를 판단한 것이 아니다. 규칙으로는 화해권고결정이라는 사실에서 ¬ ExecLate가 나온다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,12 +30,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "보전처분 절차에서 이루어진 화해권고결정에 기초하여 강제집행을 신청하면서" -/
   f1 : w.basis = some .settlement
 
-theorem holding (w : World) (hf : Findings w) : ¬ ExecLate w := by
-  intro ⟨h, _⟩
-  rw [hf.f1] at h
-  cases h
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.basis = some .settlement ∧ ¬ ExecLate w := by
+  exact ⟨hf.f1, by simp [ExecLate, hf.f1]⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

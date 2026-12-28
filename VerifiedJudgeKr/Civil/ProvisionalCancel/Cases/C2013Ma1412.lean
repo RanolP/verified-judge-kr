@@ -83,9 +83,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CancelGr
   subst he
   simp only [hf.f3] at hp
   rw [suitYears_three w (by decide) hf.f4] at hp
-  rcases hp with h | h
+  rcases hp.1 with h | h
   · revert h; decide
-  · exact h.1 ha.a1
+  · exact h ha.a1
 
 #assert_no_extra_axioms holding
 

@@ -260,7 +260,7 @@
    "status": "proved",
    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
    "model": "applicant := some .transferee\nremedy := some .cancel\nground := some .noSuit",
-   "note": "대법원 2020마7039는 취소사유에 관해서만 원심을 파기했고 신청인 적격은 다루지 않았다.",
+   "note": "대법원 2020마7039는 취소사유에 관해서만 원심을 파기했고 신청인 적격은 다루지 않았다. 가압류등기 직권말소로 신청이 부적법하다는 항변(s26)은 이 증명의 범위 밖이다.",
    "same_case_doctrine": []
   },
   {

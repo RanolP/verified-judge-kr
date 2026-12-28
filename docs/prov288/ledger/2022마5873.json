@@ -92,7 +92,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "exec_ok",
+   "court_conclusion": "undetermined",
    "conclusion": {
     "src": "s10",
     "quote": "민사집행법 제292조 제2항, 제301조가 정하는 집행기간의 제한을 받지 않는다"
@@ -107,13 +107,17 @@
    ],
    "assessments": [],
    "model": "basis := some .settlement",
-   "goal": "¬ ExecLate w",
-   "status": "proved",
+   "status": "unproved",
    "doctrines_used": [
     "settlement_no_limit"
    ],
-   "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h\ncases h",
    "note": "집행기간 부분은 법리 설시에만 있다. 신청을 부적법하다고 본 직접 이유는 집행문이 없다는 것이다.",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "집행기간 제한이 없다는 말은 법리 설시(s10)에만 있고, 이 사건 신청은 집행문이 없다는 이유로 부적법하다고 했다(s11). 이 사건에서 집행기간을 넘겼는지를 판단한 것이 아니다. 규칙으로는 화해권고결정이라는 사실에서 ¬ ExecLate가 나온다.",
+   "partial": {
+    "goal": "w.basis = some .settlement ∧ ¬ ExecLate w",
+    "proof": "exact ⟨hf.f1, by simp [ExecLate, hf.f1]⟩"
+   },
    "same_case_doctrine": [
     "settlement_no_limit"
    ]

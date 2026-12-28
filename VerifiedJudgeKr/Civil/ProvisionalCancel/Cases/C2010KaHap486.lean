@@ -21,40 +21,41 @@ namespace I1
 
 법원의 결론: 신청인이 든 취소사유가 없다
 [s83] 원문: "가처분결정이 집행된 뒤에 3년간 본안을 제기하지 아니하였다고 보기 어려우므로, 이 사건 신청은 받아들이지 않는다"
+
+**미증명** (rule_gap): [순환] 2009. 2. 16. 제기한 소가 이 가처분의 본안의 소인지가 바로 다툰 점이다(s48~s50, s58~s59). 그 날짜를 `action = suit`로 적으면 다툰 점의 결론을 전제로 받게 된다. 청구의 동일성을 사실에서 끌어내는 규칙도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s83] 원문: "가처분결정이 집행된 뒤에 3년간 본안을 제기하지 아니하였다고" -/
   f1 : w.ground = some .noSuit
   /-- [s69] 원문: "이 사건 가처분결정이 2006. 10. 23. 집행된 사실은 앞서 인정한 바와 같고" -/
   f2 : w.start = some (.executed 20061023)
-  /-- [s70] 원문: "소유권이전등기 청구소송을 2009. 2. 16. 수원지방법원에 제기한 사실은 이 법원에 현저하므로" -/
-  f3 : w.action = some (.suit 20090216)
   /-- [s69] 원문: "이 사건 가처분결정" -/
   f4 : w.form = some .decision
 
-theorem holding (w : World) (hf : Findings w) : ¬ CancelGround w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.action = some (.suit 20090216) → ¬ CancelGround w := by
+  intro ha
   simp only [CancelGround, hf.f1]
   intro ⟨e, he, _, hp⟩
   simp only [StartsOn, hf.f2] at he
   subst he
-  simp only [hf.f3] at hp
+  simp only [ha] at hp
   rw [suitYears_three w (by decide) hf.f4] at hp
   revert hp; decide
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .noSuit
     start := some (.executed 20061023)
-    action := some (.suit 20090216)
     form := some .decision }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

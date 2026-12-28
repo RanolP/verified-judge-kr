@@ -21,22 +21,26 @@ namespace I1
 
 법원의 결론: 취소를 구할 이익이 없다
 [s7] 원문: "채무자는 가압류집행취소를 구할 수 없는 법리임에도 불구하고"
+
+**미증명** (no_facts): 강제경매개시결정으로 본압류로 이행됐다는 구절(s7)만 있고 본집행이 유효하게 진행 중이라는 구절이 없다. 규칙의 merged는 그것까지 뜻하므로 전제로 적지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "강제경매개시결정에 의하여 본건 압류는 본압류로 이행된 것으로 인정될 수 있어" -/
-  f1 : w.stage = some .merged
+  /-- [s7] 원문: "가압류" -/
+  f1 : w.measure = some .attachment
 
-theorem holding (w : World) (hf : Findings w) : NoInterest w := by
-  simp [NoInterest, hf.f1]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.stage = some .merged → NoInterest w := by
+  intro h
+  simp [NoInterest, h]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    stage := some .merged }
+    measure := some .attachment }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

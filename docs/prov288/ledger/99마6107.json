@@ -114,8 +114,9 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "1999. 3. 2.부터 작위의무를 성실히 이행하지 않는 태도를 보이므로",
-     "prop": "w.needFrom = some 19990302"
+     "quote": "1999. 3. 2.부터 작위의무를 성실히 이행하지 않는 태도를 보이므로 신청인들로서는 간접강제가 필요하다고 보이는 그 시점부터",
+     "prop": "w.needFrom = some 19990302",
+     "note": "첫날부터 일부 열람을 거부한 사실은 같은 문장 앞부분에 있다. 필요하게 된 시점이라는 말에는 법원의 평가가 섞여 있다."
     },
     {
      "name": "f4",
@@ -123,16 +124,22 @@
      "quote": "14일이 지난 같은 달 23일에야 이 사건 간접강제 신청을 하였음",
      "prop": "w.execOn = some 19990323",
      "note": "같은 달은 바로 앞의 1999. 3.이다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "신청인들은 같은 달 24일 위 가처분결정 정본을 송달받은 다음",
+     "prop": "w.notified = some 19990224"
     }
    ],
    "assessments": [],
-   "model": "basis := some .order\nduty := some .continuing\nneedFrom := some 19990302\nexecOn := some 19990323",
+   "model": "basis := some .order\nduty := some .continuing\nneedFrom := some 19990302\nexecOn := some 19990323\nnotified := some 19990224",
    "goal": "ExecLate w",
    "status": "proved",
    "doctrines_used": [
     "exec_start"
    ],
-   "proof": "refine ⟨hf.f1, 19990302, 19990323, ?_, hf.f4, by decide⟩\nsimp only [ExecStarts, hf.f2]\nexact hf.f3",
+   "proof": "refine ⟨hf.f1, 19990302, 19990323, ?_, hf.f4, by decide⟩\nsimp only [ExecStarts, hf.f2]\nexact ⟨hf.f3, _, hf.f5, by decide⟩",
    "same_case_doctrine": [
     "exec_start"
    ]
