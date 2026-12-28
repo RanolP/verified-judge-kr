@@ -85,6 +85,7 @@
   "DeemedPermit",
   "RetiredGround",
   "LateReturnGround",
+  "UnionExempt",
   "OutOfFieldGround",
   "BasisMet",
   "HearingMissing",
@@ -235,7 +236,7 @@
    ]
   },
   "union": {
-   "text": "단체협약에 따른 노동조합 전임은 해당 전문분야 미종사가 아니다",
+   "text": "병역의무의특례규제에관한법률이 시행된 때(1990. 4. 1.~1993. 12. 31.)의 처분에서, 단체협약에 따른 노동조합 전임은 해당 전문분야 미종사가 아니다",
    "sources": [
     "92누18306"
    ]

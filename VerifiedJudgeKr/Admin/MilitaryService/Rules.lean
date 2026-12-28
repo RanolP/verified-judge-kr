@@ -194,8 +194,9 @@ structure World where
   servedPartOfDay : Option Bool
   /-- 방위소집된 사람의 이탈이 시작된 날. 그 뒤 복귀하지 않은 하나의 이탈일 때만 적는다. -/
   guardAbsentFrom : Option Date
-  /-- 방위소집된 사람의 이탈이 모두 끝난 날(띄엄띄엄 이탈한 경우의 마지막 날). -/
-  guardAbsentEnded : Option Date
+  /-- 방위소집된 사람이 근무명령에 응하지 않았다고 법원이 인정한 날 전부. 인정된 위반이 그것뿐이라고 법원이 말했을 때만 적는다.
+  마지막 날에 이탈이 끝났다는 뜻도, 그 뒤 복귀했다는 뜻도 아니다. -/
+  guardRefusedOn : Option (List Date)
   -- 편입취소
   basis : Option Basis
   /-- 편입취소처분인지(그 뒤의 입영·소집처분이면 `some false`). -/
@@ -206,7 +207,7 @@ structure World where
   hearingException : Option Bool
   /-- 처분의 사전통지와 의견제출 기회를 주었는지. -/
   priorHearing : Option Bool
-  /-- 처분이 문제 삼은 미종사가 오로지 단체협약에 따라 노동조합 전임자로 근무한 것이다. -/
+  /-- 처분이 문제 삼은 미종사가 오로지 단체협약에 따라 노동조합 전임자로 근무한 것인지. -/
   unionOfficer : Option Bool
   /-- 처분이 문제 삼은 기간 내내 해당 분야에 실제로 종사했는지. -/
   workedInField : Option Bool
@@ -470,14 +471,14 @@ def DayAbsent (w : World) : Prop :=
   | some true => False
   | _ => w.undeterminedAbsence
 
-/-- 이탈이 1971. 1. 1. 전에 모두 끝났거나, 그 전에 3일이 차서 완성되었다. -/
+/-- 법원이 인정한 불응일이 모두 1971. 1. 1. 전이거나, 하나의 이탈이 그 전에 3일이 차서 완성되었다. -/
 def GuardDone (w : World) : Prop :=
-  (∃ e, w.guardAbsentEnded = some e ∧ e < 19710101) ∨
+  (∃ l, w.guardRefusedOn = some l ∧ l ≠ [] ∧ ∀ d ∈ l, d < 19710101) ∨
   (∃ f, w.guardAbsentFrom = some f ∧ dayNum f + 2 < dayNum 19710101)
 
 /-- 방위소집된 사람의 복무이탈(1971. 1. 1. 시행 법률 제2259호 제85조: 3일 이상). [법리] 그 전에는 처벌 조문이 없었다(72도1965).
 [법리] 3일이 되는 때 완성되므로, 시행 전에 완성된 이탈이 계속되어도 새 이탈이 아니다(72도42. 73도331이 따랐다).
-시행 전에 끝났거나 완성된 경우만 정하고 나머지는 정하지 않는다. -/
+인정된 행위가 모두 시행 전이거나 시행 전에 완성된 경우만 정하고 나머지는 정하지 않는다. -/
 def GuardAbsence (w : World) : Prop := ¬ GuardDone w ∧ w.undeterminedAbsence
 
 /-! ## 산업기능요원·전문연구요원·특례보충역의 편입취소: 제40조·제41조 -/
@@ -505,12 +506,18 @@ def RetiredGround (w : World) : Prop :=
 /-- 귀국 지연이라는 사유가 있다. 허가를 받은 것으로 보면 지연이 아니다. -/
 def LateReturnGround (w : World) : Prop := ¬ DeemedPermit w ∧ w.undeterminedCancel
 
-/-- 해당 분야에 종사하지 않았다는 사유가 있다. 지정업체의 장의 지시로 부득이했던 것이 아니어야 확정한다(제41조 제1항 단서).
-[법리] 단체협약에 따른 노동조합 전임은 미종사가 아니다(92누18306). -/
+/-- 노동조합 전임이라 미종사로 보지 않는 경우다.
+[법리] 단체협약에 따른 노동조합 전임은 미종사가 아니다(92누18306). 병역의무의특례규제에관한법률 제15조의 해석이므로, 그 법이
+시행된 때(1990. 4. 1.~1993. 12. 31.)의 처분에만 적용한다. 지금의 병역법 제41조에도 같은지는 정하지 않는다. -/
+def UnionExempt (w : World) : Prop :=
+  w.unionOfficer = some true ∧ ∃ d, w.disposedOn = some d ∧ 19900401 ≤ d ∧ d < 19940101
+
+/-- 해당 분야에 종사하지 않았다는 사유가 있다. 지정업체의 장의 지시로 부득이했던 것이 아니고(제41조 제1항 단서),
+노동조합 전임도 아니었다고 인정되어야 확정한다. -/
 def OutOfFieldGround (w : World) : Prop :=
-  if w.unionOfficer = some true ∨ w.workedInField = some true then False
-  else if w.workedInField = some false ∧ w.orderedByCompany = some false then True
-  else w.undeterminedCancel
+  w.workedInField ≠ some true ∧ ¬ UnionExempt w ∧
+  (if w.workedInField = some false ∧ w.orderedByCompany = some false ∧ w.unionOfficer = some false then True
+    else w.undeterminedCancel)
 
 /-- 처분이 든 사유가 있다. 처분이 들지 않은 사유는 보지 않는다.
 부정한 방법(제41조 제1항 제1호)인지는 평가라 정하지 않는다. -/
@@ -567,12 +574,12 @@ def exemptAge (w : World) : Option Nat :=
   | _, _ => none
 
 /-- 그날 현역병입영·사회복무요원소집·징병검사 의무가 연령으로 면제된 상태다.
-병력동원소집과 교육소집은 제71조 제1항이 들지 않으므로 정하지 않는다. "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
+병력동원소집과 교육소집은 제71조 제1항이 들지 않으므로 정하지 않고, 의무의 종류를 판결문이 말하지 않아도 정하지 않는다. "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
 단서에 해당하는지 몰라도 원칙 연령 전이면 면제가 아니고 단서 연령이 되면 면제다. -/
 def AgeExempt (w : World) : Prop :=
   match w.birthOn, w.asOf with
   | some b, some d =>
-    if d < 19940101 ∨ w.service = some .mobilization ∨ w.service = some .education then w.undeterminedAge
+    if d < 19940101 ∨ w.service = none ∨ w.service = some .mobilization ∨ w.service = some .education then w.undeterminedAge
     else if d.year < b.year + (exemptAges b.year).1 then False
     else if b.year + (exemptAges b.year).2 ≤ d.year then True
     else match extended w with
@@ -650,7 +657,7 @@ def World.base : World where
   priorFinalExists := none
   servedPartOfDay := none
   guardAbsentFrom := none
-  guardAbsentEnded := none
+  guardRefusedOn := none
   basis := none
   isCancellation := none
   disposedOn := none
@@ -814,17 +821,29 @@ theorem guard_free (p : Prop) :
     (GuardAbsence { World.base with guardAbsentFrom := some 19701230, undeterminedAbsence := p } ↔ p) := by
   simp [GuardAbsence, GuardDone, World.base, dayNum]
 
+/-- 인정된 불응일이 모두 시행 전이면 그 행위를 처벌할 조문이 없고, 하루라도 시행 뒤면 정하지 않는다. -/
+theorem guard_days_free (p : Prop) :
+    ¬ GuardAbsence { World.base with guardRefusedOn := some [19700403, 19701231], undeterminedAbsence := p } ∧
+    (GuardAbsence { World.base with guardRefusedOn := some [19700403, 19710101], undeterminedAbsence := p } ↔ p) := by
+  simp [GuardAbsence, GuardDone, World.base]
+
+/-- 의무의 종류를 모르면 면제인지 아닌지 정하지 않는다(세 번째 검토의 반례: 모르는 의무를 동원소집이 아닌 것으로 보던 규칙). -/
+theorem service_silent_free (p : Prop) :
+    (AgeExempt { World.base with birthOn := some 19700101, asOf := some 20060101, undeterminedAge := p } ↔ p) ∧
+    (AgeExempt { World.base with birthOn := some 19800101, asOf := some 20151231, undeterminedAge := p } ↔ p) := by
+  simp [AgeExempt, World.base]
+
 /-- 면제 연령: 1979년생과 1980년생이 갈리고, "세부터"는 그해 1. 1.부터다. -/
-example : AgeExempt { World.base with birthOn := some 19791231, asOf := some 20100101, extKind := some .noneOf }
-    ∧ ¬ AgeExempt { World.base with birthOn := some 19791231, asOf := some 20091231, extKind := some .noneOf }
-    ∧ ¬ AgeExempt { World.base with birthOn := some 19800101, asOf := some 20151231, extKind := some .noneOf }
-    ∧ AgeExempt { World.base with birthOn := some 19800101, asOf := some 20160101, extKind := some .noneOf } := by
+example : AgeExempt { World.base with service := some .active, birthOn := some 19791231, asOf := some 20100101, extKind := some .noneOf }
+    ∧ ¬ AgeExempt { World.base with service := some .active, birthOn := some 19791231, asOf := some 20091231, extKind := some .noneOf }
+    ∧ ¬ AgeExempt { World.base with service := some .social, birthOn := some 19800101, asOf := some 20151231, extKind := some .noneOf }
+    ∧ AgeExempt { World.base with service := some .social, birthOn := some 19800101, asOf := some 20160101, extKind := some .noneOf } := by
   simp [AgeExempt, World.base, extended, exemptAges, Date.year]
 
 /-- 단서에 해당하는지 모르면 31세와 36세 사이에서는 정하지 않고, 36세부터는 면제다. -/
 theorem age_free (p : Prop) :
-    (AgeExempt { World.base with birthOn := some 19700101, asOf := some 20030101, undeterminedAge := p } ↔ p) ∧
-    AgeExempt { World.base with birthOn := some 19700101, asOf := some 20060101, undeterminedAge := p } := by
+    (AgeExempt { World.base with service := some .active, birthOn := some 19700101, asOf := some 20030101, undeterminedAge := p } ↔ p) ∧
+    AgeExempt { World.base with service := some .active, birthOn := some 19700101, asOf := some 20060101, undeterminedAge := p } := by
   simp [AgeExempt, World.base, extended, exemptAges, Date.year]
 
 /-- 1968년생에게는 국외 연기를 이유로 단서를 적용하지 않는다(정하지 않음). 제적은 1994. 1. 1.부터다. -/
@@ -841,11 +860,21 @@ theorem silent_evasion_free (p : Prop) :
   simp [Evasion, VoidOrder, Received, Missed, lastDay, graceDays, JustCause, CauseGround, IllnessCause, BlockedCause,
     MisledCause, ClericalCause, PolicyCause, ExcusedMistake, CancelLawful, BasisMet, HearingMissing, EightDays, World.base]
 
-/-- 미종사 사유: 장의 지시였는지 모르면 정하지 않는다. -/
+/-- 미종사 사유: 장의 지시였는지, 노동조합 전임이었는지 모르면 정하지 않는다. -/
 theorem outOfField_free (p : Prop) :
     (BasisMet { World.base with basis := some .outOfField, workedInField := some false, undeterminedCancel := p } ↔ p) ∧
-    BasisMet { World.base with basis := some .outOfField, workedInField := some false, orderedByCompany := some false } := by
-  simp [BasisMet, OutOfFieldGround, World.base]
+    (BasisMet { World.base with basis := some .outOfField, workedInField := some false, orderedByCompany := some false, undeterminedCancel := p } ↔ p) ∧
+    BasisMet { World.base with basis := some .outOfField, workedInField := some false, orderedByCompany := some false, unionOfficer := some false } := by
+  simp [BasisMet, OutOfFieldGround, UnionExempt, World.base]
+
+/-- 노동조합 전임 법리는 특례규제법이 시행된 때의 처분에만 선다. 1994. 1. 1.부터의 처분과 처분일을 모르는 경우는 정하지 않는다
+(세 번째 검토의 반례). -/
+theorem union_period_free (p : Prop) :
+    let w : World := { World.base with basis := some .outOfField, unionOfficer := some true, undeterminedCancel := p }
+    ¬ BasisMet { w with disposedOn := some 19931231 } ∧ ¬ BasisMet { w with disposedOn := some 19900401 } ∧
+    (BasisMet { w with disposedOn := some 19940101 } ↔ p) ∧ (BasisMet { w with disposedOn := some 19900331 } ↔ p) ∧
+    (BasisMet w ↔ p) := by
+  simp [BasisMet, OutOfFieldGround, UnionExempt, World.base]
 
 end Tests
 

@@ -25,16 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: union
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "해당 전문분야에 종사하지 아니하는 자에 해당하는 것으로 보아 원고에 대하여 1992.1.20. 특례보충역 편입처분을 취소하고" -/
   f1 : w.basis = some .outOfField
   /-- [s8] 원문: "단체협약에 따라 1992.1.6.부터 선반작업을 하지 아니하고 노동조합 전임자(專任者)로 근무하고 있었는데" -/
   f2 : w.unionOfficer = some true
+  /-- [s8] 원문: "원고에 대하여 1992.1.20. 특례보충역 편입처분을 취소하고" -/
+  f3 : w.disposedOn = some 19920120
 
 theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
   refine not_lawful_of_basis w ?_
-  simp [BasisMet, OutOfFieldGround, hf.f1, hf.f2]
+  simp [BasisMet, OutOfFieldGround, UnionExempt, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
 def model : World :=
   { World.base with
     basis := some .outOfField
-    unionOfficer := some true }
+    unionOfficer := some true
+    disposedOn := some 19920120 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -104,16 +104,22 @@
      "src": "s8",
      "quote": "단체협약에 따라 1992.1.6.부터 선반작업을 하지 아니하고 노동조합 전임자(專任者)로 근무하고 있었는데",
      "prop": "w.unionOfficer = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고에 대하여 1992.1.20. 특례보충역 편입처분을 취소하고",
+     "prop": "w.disposedOn = some 19920120"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "union"
    ],
-   "model": "basis := some .outOfField\nunionOfficer := some true",
+   "model": "basis := some .outOfField\nunionOfficer := some true\ndisposedOn := some 19920120",
    "status": "proved",
    "goal": "¬ CancelLawful w",
-   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, OutOfFieldGround, hf.f1, hf.f2]",
+   "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, OutOfFieldGround, UnionExempt, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": [
     "union"
    ]

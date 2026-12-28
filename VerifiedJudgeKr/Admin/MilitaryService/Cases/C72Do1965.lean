@@ -60,18 +60,18 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "1970.3.20. 관할 파출소에 출두하여 출두신고를 하고, 그 파출소장으로 부터 격일제로 매일 오후 10부터 익일 6시까지 ○○파출소 관내 경비근무 명령을 받고 3월달에는 근무명령에 응하였으며 4월달에는 4월 1일 하루만 근무하고 3.5.9.11.13.15.19.일에는 불응한 사실" -/
-  f1 : w.guardAbsentEnded = some 19700419
+  /-- [s7] 원문: "1970.3.20. 관할 파출소에 출두하여 출두신고를 하고, 그 파출소장으로 부터 격일제로 매일 오후 10부터 익일 6시까지 ○○파출소 관내 경비근무 명령을 받고 3월달에는 근무명령에 응하였으며 4월달에는 4월 1일 하루만 근무하고 3.5.9.11.13.15.19.일에는 불응한 사실을 인정하고, 피고인은 방위소집 자체에는 응소하였으나, 그 후 근무명령만을 몇 차례 위반하였다는 사실이 인정될 뿐이고" -/
+  f1 : w.guardRefusedOn = some [19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419]
 
 theorem holding (w : World) (hf : Findings w) : ¬ GuardAbsence w := by
-  exact fun g => g.1 (Or.inl ⟨19700419, hf.f1, by decide⟩)
+  exact fun g => g.1 (Or.inl ⟨[19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419], hf.f1, by decide, by decide⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    guardAbsentEnded := some 19700419 }
+    guardRefusedOn := some [19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419] }
 
 theorem consistent : Findings model := by
   exact ⟨by simp [model, World.base]⟩
