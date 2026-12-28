@@ -1,0 +1,155 @@
+{
+ "case": "2006도7594",
+ "area": "broker33",
+ "module": "C2006Do7594",
+ "source": "형사/대법원/대법원_2007-01-11_2006도7594.md",
+ "source_sha256": "329656d35e3e3827fad93e55180939f3356267ee46bf1ed3fc4c3e9750d95a2b",
+ "court": "대법원",
+ "date": "2007-01-11",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 부동산중개업법(2005. 7. 29. 법률 제7638호 공인중개사의 업무 및 부동산 거래신고에 관한 법률로 전문 개정되기 전의 것) 제2조 제2호(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제2조 제3호 참조),",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제4조 제1항(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제9조 제1항 참조),",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "제38조 제1항 제1호(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m6",
+   "text": "공인중개사의 업무 및 부동산 거래신고에 관한 법률 제48조 제1호 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대전지법 2006. 10. 13. 선고 2006노740 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "부동산 중개행위가 부동산 컨설팅행위에 부수하여 이루어졌다고 하여 이를",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "구 부동산중개업법(2005. 7. 29. 법률 제7638호로 전문 개정되기 전의 것, 이하 같다) 제2조 제2호 소정의 중개업에 해당하지 않는다고 볼 것은 아니라고 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심 판결 이유를 기록에 비추어 살펴보면, 원심이 피고인이 부동산 컨설팅업을 하면서",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "구 부동산중개업법 제4조 제1항에 의한 당국의 허가를 받지 아니하고 부동산 컨설팅행위에 수반하여 부동산을 중개한 사실을 유죄로 인정하고,",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "구 부동산중개업법 제38조 제1항 제1호에 의하여 처벌한 제1심판결을 유지한 조치는 수긍이 가고, 거기에 채증법칙을 위배하여 사실을 오인하였거나",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "구 부동산중개업법 제38조 제1항 제1호에 관한 법리를 오해한 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 김영란(재판장) 김황식 이홍훈(주심) 안대희",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2006도7594-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s11",
+    "quote": "구 부동산중개업법 제38조 제1항 제1호에 의하여 처벌한 제1심판결을 유지한 조치는 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "구 부동산중개업법 제38조 제1항 제1호에 의하여 처벌한",
+     "prop": "w.charge = some .unregistered"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "구 부동산중개업법 제4조 제1항에 의한 당국의 허가를 받지 아니하고",
+     "prop": "w.registered = some false",
+     "note": "제4조 제1항의 개설등록을 말한다"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "부동산 컨설팅행위에 수반하여 부동산을 중개한 사실",
+     "prop": "w.dealRole = some .intermediary"
+    }
+   ],
+   "assessments": [],
+   "model": "charge := some .unregistered\nregistered := some false\ndealRole := some .intermediary",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "의뢰를 받은 사실, 보수를 현실로 받은 사실, 여러 번 또는 업으로 한 사실, 목적물의 종류와 알선의 단계를 말하는 구절이 없다. 컨설팅에 부수한 중개도 중개업에 해당할 수 있다는 법리도 규칙에 따로 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
