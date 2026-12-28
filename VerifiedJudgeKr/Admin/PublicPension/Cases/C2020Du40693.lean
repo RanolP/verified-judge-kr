@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: concurrent_crimes
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1978. 11. 4. 경찰공무원으로 임용되어" -/
   f1 : w.hiredOn = some 19781104
@@ -41,9 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.finalOn = some 20160701
   /-- [s10] 원문: "2011. 7. 7. 자 상해 범죄사실, 2015. 11. 13. 자 폭행치상 범죄사실, 2016. 5. 4. 자 상해 범죄사실" -/
   f7 : w.crimes = some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]
+  /-- [s13] 원문: "원고가 이미 지급받은 퇴직수당 및 퇴직연금액의 1/2에 해당하는 합계 74,948,860원을 환수하고, ② 공무원연금법 제65조 제1항 제1호에 근거하여 원고에게 장래에 지급하여야 하는 퇴직연금액을 1/2 감액하여" -/
+  f8 : w.part = some .whole
 
 theorem holding (w : World) (hf : Findings w) : Ground w .amended := by
-  refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl hf.f3⟩
+  refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl (Or.inl ⟨hf.f8, hf.f3⟩)⟩
   · exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩⟩
   · intro _ h
     simp [ExemptNegligence] at h
@@ -59,10 +61,11 @@ def model : World :=
     reason := some .sentence
     penalty := some .imprisonment
     finalOn := some 20160701
-    crimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩] }
+    crimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]
+    part := some .whole }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -288,6 +288,13 @@
      "quote": "2011. 7. 7. 자 상해 범죄사실, 2015. 11. 13. 자 폭행치상 범죄사실, 2016. 5. 4. 자 상해 범죄사실",
      "prop": "w.crimes = some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]",
      "note": "형 하나의 대상이 된 죄 전부다. 고의인지는 죄명에서 정했다(폭행치상은 폭행의 고의가 있는 결과적 가중범이다). 재직 중인지는 날짜에서 끌어낸다."
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "원고가 이미 지급받은 퇴직수당 및 퇴직연금액의 1/2에 해당하는 합계 74,948,860원을 환수하고, ② 공무원연금법 제65조 제1항 제1호에 근거하여 원고에게 장래에 지급하여야 하는 퇴직연금액을 1/2 감액하여",
+     "prop": "w.part = some .whole",
+     "note": "지급한 급여와 장래 연금 전액을 기준으로 1/2을 줄였다. 다른 연금법 기간의 합산은 판결에 나오지 않는다. 1978. 11. 4. 임용되어 2014. 6. 30. 퇴직했다(s9)."
     }
    ],
    "goal": "Ground w .amended",
@@ -295,8 +302,8 @@
     "concurrent_crimes"
    ],
    "status": "proved",
-   "proof": "refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl hf.f3⟩\n· exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩⟩\n· intro _ h\n  simp [ExemptNegligence] at h",
-   "model": "hiredOn := some 19781104\nexit := some (.actual 20140630)\nscheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20160701\ncrimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]",
+   "proof": "refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl (Or.inl ⟨hf.f8, hf.f3⟩)⟩\n· exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩⟩\n· intro _ h\n  simp [ExemptNegligence] at h",
+   "model": "hiredOn := some 19781104\nexit := some (.actual 20140630)\nscheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20160701\ncrimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]\npart := some .whole",
    "same_case_doctrine": [
     "concurrent_crimes"
    ]

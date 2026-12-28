@@ -187,7 +187,7 @@
    ],
    "status": "proved",
    "goal": "ReducedThroughout w",
-   "proof": "obtain ⟨h, hh, hlt⟩ := hf.f2\nrefine reducedThroughout_new w hf.f7 (Or.inl (Or.inl ⟨hf.f6.2.1, hf.f1.1⟩)) hf.f6.1 hf.f5 hf.f6.2.2.1 (by decide) (by decide) (Or.inl hf.f6.2.2.2) ?_\nrefine ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f3, ⟨.dated 20090429 20090429, .intent, false⟩, by simp, ?_, fun _ => by simp [ExemptNegligence]⟩, Or.inl hf.f1.1⟩\nexact ⟨⟨h, hh, Nat.le_of_lt_succ hlt⟩, _, hf.f1.2, by decide⟩",
+   "proof": "obtain ⟨h, hh, hlt⟩ := hf.f2\nrefine reducedThroughout_new w hf.f7 (Or.inl (Or.inl ⟨hf.f6.2.1, hf.f1.1⟩)) hf.f6.1 hf.f5 hf.f6.2.2.1 (by decide) (by decide) (Or.inl hf.f6.2.2.2) ?_\nrefine ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f3, ⟨.dated 20090429 20090429, .intent, false⟩, by simp, ?_, fun _ => by simp [ExemptNegligence]⟩, Or.inl (Or.inl ⟨hf.f6.2.1, hf.f1.1⟩)⟩\nexact ⟨⟨h, hh, Nat.le_of_lt_succ hlt⟩, _, hf.f1.2, by decide⟩",
    "model": "scheme := some .civil\nexit := some (.actual 20090430)\nhiredOn := some 20000101\ncrimes := some [⟨.dated 20090429 20090429, .intent, false⟩, ⟨.dated 20090429 20090429, .intent, false⟩]\npenalty := some .imprisonment\nfinalOn := some 20090819\npay := some .pension\npart := some .whole\ndueFrom := some 201001\ndueTo := some .onward\nreason := some .sentence",
    "same_case_doctrine": [
     "installments_after_2010"

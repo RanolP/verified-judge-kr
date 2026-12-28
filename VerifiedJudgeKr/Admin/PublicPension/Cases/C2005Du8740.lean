@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: concurrent_crimes
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2005-06-22 선고 2004누20820 · a16] 원문: "원고는 1965. 9. 30. 공무원에 임용된 후"
   상급심에서 파기·배척되지 않음: 상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다. -/
@@ -41,10 +41,13 @@ structure Findings (w : World) : Prop where
   f4 : w.final = some true
   /-- [s8] 원문: "원고가 재직 중 및 퇴직 후의 공직선거 및 선거부정방지법 위반죄에 대하여" -/
   f5 : ∃ cs, w.crimes = some cs ∧ (∃ c ∈ cs, c.time = .inService) ∧ (∃ c ∈ cs, c.time = .afterExit)
+  /-- [원심 서울고등법원 2005-06-22 선고 2004누20820 · a74] 원문: "퇴직수당 일시금의 1/2에 해당하는 29,582,510원과 2002. 4.경부터 2004. 1.경까지 지급된 퇴직연금액의 1/2에 해당하는 18,118,170원(합계 47,700,680원)의 퇴직급여환수처분"
+  상급심에서 파기·배척되지 않음: 상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다. -/
+  f6 : w.part = some .whole
 
 theorem holding (w : World) (hf : Findings w) : Ground w .old := by
   obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5
-  exact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ht], fun h => by cases h⟩, Or.inl hf.f1⟩
+  exact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ht], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +58,11 @@ def model : World :=
     reason := some .sentence
     penalty := some .imprisonment
     final := some true
-    crimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩] }
+    crimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩]
+    part := some .whole }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

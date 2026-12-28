@@ -248,7 +248,7 @@
     "installments_after_2010"
    ],
    "status": "proved",
-   "proof": "refine reducedThroughout_new w hf.f3 (Or.inr (Or.inl ⟨hf.f2, hf.f1⟩)) hf.f6 hf.f8 hf.f4 (by decide) (by decide) (Or.inl hf.f5) ?_\nrefine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, trivial, ?_⟩, Or.inr (Or.inr (Or.inr ⟨hf.f1, Or.inl hf.f10⟩))⟩\nintro _ h\nsimp [ExemptNegligence] at h",
+   "proof": "refine reducedThroughout_new w hf.f3 (Or.inr (Or.inl ⟨hf.f2, hf.f1⟩)) hf.f6 hf.f8 hf.f4 (by decide) (by decide) (Or.inl hf.f5) ?_\nrefine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, trivial, ?_⟩, Or.inr (Or.inr ⟨Or.inl ⟨hf.f2, hf.f1⟩, Or.inl hf.f10⟩)⟩\nintro _ h\nsimp [ExemptNegligence] at h",
    "model": "scheme := some .school\npart := some .whole\nreason := some .sentence\ndueFrom := some 201001\ndueTo := some .onward\npay := some .pension\npenalty := some .imprisonment\nfinalOn := some 20090312\ncrimes := some [⟨.inService, .intent, false⟩]\nschoolRole := some .teacher",
    "same_case_doctrine": [
     "installments_after_2010"

@@ -375,11 +375,13 @@ def Governs (w : World) (s : Scheme) : Prop :=
 /-- 준용의 한계.
 [법리] 사립학교 사무직원은 형 때문에 정관·취업규칙 등에 따라 퇴직한 때에만 제1호를 준용한다(2002다19933).
 공무원에게는 이 제한이 없다. 군인은 옛 조문을 확인하지 못해 `militaryReduction`을 받는다(그래서 군인이라는
-사실만으로 감액사유가 없다는 결론도 나오지 않는다). -/
+사실만으로 감액사유가 없다는 결론도 나오지 않는다).
+지금 연금법(`scheme`)이 아니라 문제된 급여분을 정하는 연금법(`Governs`)으로 가른다. 공무원이나 사립학교 교직원으로
+퇴직했어도 합산한 군 복무기간분은 군인 갈래, 합산한 사립학교 재직기간분은 사립학교 갈래에 든다(99두7258, 2002다19933). -/
 def RoleOk (w : World) : Prop :=
-  w.scheme = some .civil ∨ w.part = some (.prior .civil) ∨
+  Governs w .civil ∨
   (Governs w .military ∧ w.militaryReduction) ∨
-  (w.scheme = some .school ∧
+  (Governs w .school ∧
     (w.schoolRole = some .teacher ∨ (w.schoolRole = some .clerk ∧ w.leftBySentence = some true)))
 
 /-- 제1호의 감액사유다(문언 `t`).

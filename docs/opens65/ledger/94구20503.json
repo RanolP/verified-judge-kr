@@ -282,7 +282,7 @@
     "service_related_or_not"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨199110, ⟨199110, hf.f8, Nat.le_refl _⟩, Or.inr ⟨199110, hf.f9, Nat.le_refl _⟩⟩, ?_⟩\nrintro m ⟨_, hto⟩\nhave hm : m ≤ 199110 := by\n  rcases hto with h | ⟨b, hb, h⟩\n  · rw [hf.f9] at h; cases h\n  · rw [hf.f9] at hb; cases hb; exact h\nhave hs : SentenceGround w .old :=\n  ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f6, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl hf.f1⟩\nexact Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inr ⟨hf.f7, Or.inr ⟨_, hf.f5⟩⟩,\n  Or.inl ⟨Nat.lt_of_le_of_lt hm (by decide), hs, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩",
+   "proof": "refine ⟨⟨199110, ⟨199110, hf.f8, Nat.le_refl _⟩, Or.inr ⟨199110, hf.f9, Nat.le_refl _⟩⟩, ?_⟩\nrintro m ⟨_, hto⟩\nhave hm : m ≤ 199110 := by\n  rcases hto with h | ⟨b, hb, h⟩\n  · rw [hf.f9] at h; cases h\n  · rw [hf.f9] at hb; cases hb; exact h\nhave hs : SentenceGround w .old :=\n  ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f6, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩\nexact Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inr ⟨hf.f7, Or.inr ⟨_, hf.f5⟩⟩,\n  Or.inl ⟨Nat.lt_of_le_of_lt hm (by decide), hs, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩",
    "model": "scheme := some .civil\npart := some .whole\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 19920623\ncrimes := some [⟨.inService, .intent, false⟩]\npay := some .lump\ndueFrom := some 199110\ndueTo := some (.until_ 199110)",
    "same_case_doctrine": [
     "refund_after_final",
