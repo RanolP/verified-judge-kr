@@ -241,5 +241,210 @@
    ]
   }
  },
- "statutes": []
+ "statutes": [
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제326조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "e9fc48105dbe30f458427c45a36bcc6d3630583ef3f16abd33e6e6fac4cfe43c"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제327조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "b80b946b5721acdf53f6f96546f834337cd8c21ffaec7f10ad567c1d8d5599c2"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제328조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "f8e3fa63415a11a25b5ff9719e5579e474d40b19acacaa6d8817d497226b0826"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제329조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "1a6adb5a74559526852153a56fa3413df0844d779c0d8b1060986a201eb9be37"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제457조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "bfffcfccc25d3261a3387c242f97d778b228973e088c0382dbe0a07731f6b9b6"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제163조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "ce82b9293ccb554d5ab7a0e6e7c33ea9c1c7f260c06ea0cff2335c185807144a"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제164조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "45d089dfa31e1d7da111abfb1c63d3a1d1d497db3043b3623306fe6e46c48dca"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제165조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "960fdd61d0649f1275b7f1d6a93966b766aef69bea31ca8e9e8e71cf78e4e49c"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제7조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "0fdd61873260faedb6559b8ecbba56a03e5dd5b11acbdc7b1a171ea645efcc00"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제8조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "7918829f035cfaff2864d59bc39367ca2042bd2f80eba2692d8d303bd3657010"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제9조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "636b7530e41dab87132881450cbf0da6b40dd7267366d20a1bf82025b0730d2f"
+    }
+   ]
+  },
+  {
+   "path": "kr/즉결심판에관한절차법/법률.md",
+   "article": "제5조",
+   "note": "청구기각과 송치, 확정의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "30a89d5cc21778c95dc8e5a2930d7a6c35cedc63a8b21f0516a1346b8c7cbb26"
+    }
+   ]
+  },
+  {
+   "path": "kr/즉결심판에관한절차법/법률.md",
+   "article": "제16조",
+   "note": "청구기각과 송치, 확정의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "a0e3f005d632bda5699e23307b81a2c2d49b9e1ca9d41606cd701039019bc4f1"
+    }
+   ]
+  },
+  {
+   "path": "kr/조세범처벌절차법/법률.md",
+   "article": "제15조",
+   "note": "통고처분과 이행의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "42bd795716bc51a9c881f09ff61ab228d033b6655450a53cd07a3bc94037a2c1"
+    }
+   ]
+  },
+  {
+   "path": "kr/소년법/법률.md",
+   "article": "제53조",
+   "note": "보호처분의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "e215dd196d150e5c53073b9c38bc00e2b219cf2ac1e7ed1b9d6075f735d7519e"
+    }
+   ]
+  },
+  {
+   "path": "kr/가정폭력범죄의처벌등에관한특례법/법률.md",
+   "article": "제16조",
+   "note": "보호처분의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "1be15972019c0976d24bd99f5b6a0b385eba8acbaa8ed8c2627babc76f063a6d"
+    }
+   ]
+  },
+  {
+   "path": "kr/사면법/법률.md",
+   "article": "제5조",
+   "note": "일반사면과 특별사면의 효과. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "54491db2e6e7d5aea2a6096a9e7625de57278f913da0032837c82dabd1e28077"
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,108 @@
+{
+ "case": "2021도15467",
+ "area": "jeop326",
+ "module": "C2021Do15467",
+ "source": "형사/대법원/대법원_2022-04-14_2021도15467.md",
+ "source_sha256": "79b98c9d099d62f999937dde4f254b575f8e714d52cff89a1c085484893c271a",
+ "court": "대법원",
+ "date": "2022-04-14",
+ "title": "도로교통법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "도로교통법 제60조 제1항, 제156조 제3호, 제162조, 제163조, 제165조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 정재원",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 전주지법 2021. 10. 28. 선고 2020노107 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심은 판시와 같은 이유로 이 사건 공소사실을 유죄로 판단한 제1심판결을 그대로 유지하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "원심판결 이유를 관련 법리와 적법하게 채택된 증거에 비추어 살펴보면, 원심의 판단에 즉결심판청구 절차 및 공소제기 절차에 관한 법리를 오해한 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "피고인이 상고이유에서 든 판례는 모두 경찰서장이 범칙행위에 대하여 통고처분을 하였으나 범칙자의 이의신청이 없었던 사안에서, 원칙적으로 경찰서장은 범칙금 납부기간 전까지 임의로 통고처분을 취소하거나 즉결심판을 청구할 수 없고, 검사도 위 납부기간 전후를 불문하고 경찰서장의 즉결심판청구에 따른 절차의 진행 없이는 동일한 범칙행위에 대하여 공소를 제기할 수 없다는 것일 뿐 통고처분에 대한 범칙자의 이의신청이 있음에도 경찰서장이 위 납부기간 전까지 즉결심판을 청구할 수 없다는 취지가 아니다(대법원 2016. 1. 28. 선고 2015도5492 판결 참조).",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 기각하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 민유숙(재판장) 조재연 이동원 천대엽(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2021도15467-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_dismissed",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 판단에 즉결심판청구 절차 및 공소제기 절차에 관한 법리를 오해한 잘못이 없다"
+   },
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [
+    "notice_objection"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피고인이 통고처분을 받고 이의를 신청했다는 사실을 인정한 구절이 없다. s10은 피고인이 든 판례가 이의신청이 없었던 사안의 것이고 이의신청이 있는 경우까지 말한 취지가 아니라고 할 뿐이어서, 이 사건의 이의신청은 간접으로만 드러난다. 이의신청이 있었으면 통고처분에 따른 공소제기의 제한이 없다는 조건문만 부분 증명했다.",
+   "partial": {
+    "goal": "w.noticeObjected = some true → ¬ NoticeBar w",
+    "proof": "intro h b\nexact b.2.2.2.1 h"
+   },
+   "note": "원심의 유죄 판단을 유지했으므로 공소기각 사유가 없다는 결론이다.",
+   "same_case_doctrine": [
+    "notice_objection"
+   ]
+  }
+ ]
+}
