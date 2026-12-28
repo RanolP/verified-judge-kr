@@ -169,10 +169,6 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "범행일도, 적용 법률이 '개정되기 전의 것'이라는 표기도 판결문에 없어 적용할 시행본(Applies)을 정할 수 없다. 편취한 유가증권의 액면가액, 장수, 행위의 수도 적혀 있지 않아 이득액(AmountIs)을 정할 수 없다.",
-   "partial": {
-    "goal": "w.baseCrime ∧ Covered w",
-    "proof": "exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2]⟩"
-   },
    "model": "law := .property\nbase := some .fraud\nlowerOn := some 19940630\nbaseCrime := True",
    "note": "다툰 점: 사실오인, 실행의 착수, 약속어음 등의 재물성, 유가증권 편취의 이득액이 액면가액인지. 앞의 세 점은 s10~s14에서 따로 배척해 유죄를 확정했으므로 본죄 성립만 판단 전제로 받았다. 대상은 제1심판시 제2 사기범행이고 액면 액수는 판결문에 없다.",
    "same_case_doctrine": []

@@ -41,12 +41,6 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "피고인들의 판시 각 범죄사실을 인정한 원심의 조치에 수긍이 가고" -/
   a1 : w.baseCrime
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.baseCrime ∧ Covered w ∧ ∃ a ∈ w.acts, a.gain.value = 600000000 := by
-  exact ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], _, hf.f3, rfl⟩
-
-#assert_no_extra_axioms partial_holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base0 with

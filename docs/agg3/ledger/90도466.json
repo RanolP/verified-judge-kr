@@ -175,6 +175,12 @@
      "src": "s14",
      "quote": "1986.12.중순",
      "prop": "w.startedNotBefore = some 19861201"
+    },
+    {
+     "name": "f10",
+     "src": "s14",
+     "quote": "임 영식으로부터",
+     "prop": "w.giversDiffer = some false"
     }
    ],
    "assessments": [],
@@ -185,11 +191,11 @@
    "unproved_kind": "other",
    "unproved_reason": "법원은 피고인 3의 세 차례 수수가 포괄1죄인지만 판단했고 특정범죄가중법의 적용 여부나 적용한 호를 본문에서 말하지 않았다(사건명과 참조조문에만 나온다). 죄수가 다툰 점이라 범의의 단일성 등을 전제로 받으면 순환이다.",
    "partial": {
-    "goal": "w.singleIntent → w.sameMethod → Meets w 2",
-    "proof": "intro hs hm\nrefine ⟨by simp [Covered, hf.f1, hf.f2], 4500000, ⟨2, 2000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl hf.f1⟩⟩, Or.inr (Or.inr ⟨19861201, Or.inr hf.f9, by simp only [hf.f1]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide, by decide⟩"
+    "goal": "w.foreignGiver ≠ some true → w.singleIntent → w.sameMethod → Meets w 2",
+    "proof": "intro hF\nintro hs hm\nrefine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 4500000, ⟨2, 2000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f10]; decide⟩⟩⟩, Or.inr (Or.inr ⟨19861201, Or.inr hf.f9, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide, by decide⟩"
    },
-   "note": "다툰 점(피고인 3): 세 차례의 알선 명목 수수가 포괄1죄인지. 쟁점은 피고인 3의 것이다. 피고인 1·2는 사실인정과 자백의 임의성만 다퉜고 액수가 적혀 있지 않다. 부분 증명은 본죄 성립을 받지 않고 액수 요건(Meets)만 다룬다. 첫 행위는 1986.12.중순, 마지막 행위는 1987. 3. 하순이므로 각각 그달 1일을 하한으로 적었다.",
-   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 4500000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 19861201\nendedNotBefore := some 19870301\nlowerOn := some 19900119",
+   "note": "다툰 점(피고인 3): 세 차례의 알선 명목 수수가 포괄1죄인지. 쟁점은 피고인 3의 것이다. 피고인 1·2는 사실인정과 자백의 임의성만 다퉜고 액수가 적혀 있지 않다. 부분 증명은 본죄 성립을 받지 않고 액수 요건(Meets)만 다룬다. 첫 행위는 1986.12.중순, 마지막 행위는 1987. 3. 하순이므로 각각 그달 1일을 하한으로 적었다. 공여자가 외국인인지(1990. 12. 31. 전 제2조 제2항) 말한 구절이 없어 가정으로 두었다.",
+   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 4500000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 19861201\nendedNotBefore := some 19870301\nlowerOn := some 19900119\ngiversDiffer := some false",
    "same_case_doctrine": [
     "continuous"
    ]

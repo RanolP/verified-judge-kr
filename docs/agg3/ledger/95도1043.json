@@ -156,10 +156,6 @@
    "unproved_reason": "대출금 액수(\"판시 금원\"이라고만 함), 대출일, 대출이 하나인지 여럿인지를 말하는 구절이 없고 제3조의 몇 호를 적용했는지도 적지 않아 AmountIs와 Applies를 세울 수 없다.",
    "note": "다툰 점: (1) 이득액이 대출금 전액인지(담보가치 초과분·회수불능액만인지), (2) 배임의 범의. 범의는 액수와 별개로 s9에서 확정해 baseCrime으로 받았다. 참조조문의 \"개정되기 전의 것\"은 구 형법에 붙은 표기여서 citedOldBefore로 옮기지 않았다.",
    "model": "law := .property\nbase := some .breach\nlowerOn := some 19950412\nbaseCrime := True",
-   "partial": {
-    "goal": "Covered w",
-    "proof": "simp [Covered, hf.f1, hf.f2]"
-   },
    "same_case_doctrine": []
   }
  ]

@@ -170,7 +170,9 @@
      "prop": "w.baseCrime"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "habitual"
+   ],
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "범행일도, 적용 법률이 '개정되기 전의 것'이라는 표기도 판결문에 없어 적용할 시행본(Applies)을 정할 수 없다. 액수도 '12억원이 넘는다'는 하한만 있어 행위별 액수나 합계(AmountIs)를 적을 수 없고, 그 액수는 공범이 취득한 몫을 합산하는지를 다툰 결과이기도 하다.",
