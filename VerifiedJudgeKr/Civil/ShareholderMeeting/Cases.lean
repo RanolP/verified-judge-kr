@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2002Da54691
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2006Da62362
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2007Da40000
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2007Da51505
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2008Da33221
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2009Da3920
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2009Da59237
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2011Da42348
@@ -15,8 +16,11 @@ import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2018Da261322
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2019Da236385
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2020Da285406
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2020Da285697
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2020Ma5263
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2022Da223273
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2022Geu501
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2022Geu734
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C2025Da219931
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C63Da670
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C63Da715
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C67Da1705_1706
@@ -26,7 +30,10 @@ import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C79Da1264
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C79Da19
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C79Da2267
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C81Da358
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C82DaKa957
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C87DaKa113
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C87DaKa2268
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C88DaKa16690
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C90Da8862
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C90Ma672
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C91Da22131
@@ -34,7 +41,10 @@ import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C91Da45141
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C92Da28235_28242
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C92Da32876
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C92Da3298
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C92Da48727
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C92Da53583
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C93Da8702
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C94Da50427
+import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C96Da24309
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C96Da39998
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases.C96Da45818
