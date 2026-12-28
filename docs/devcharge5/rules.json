@@ -1,0 +1,382 @@
+{
+ "area": "devcharge5",
+ "title": "개발부담금(개발이익환수법 제5조~제14조)과 학교용지부담금(학교용지 확보 특례법 제5조)",
+ "lean_ns": "VJK.Admin.DevCharge",
+ "lean_dir": "VerifiedJudgeKr/Admin/DevCharge",
+ "rules_module": "VerifiedJudgeKr.Admin.DevCharge.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "covered": [
+   "Covered w",
+   "KindMet w ∧ SizeMet w",
+   "KindMet w",
+   "SizeMet w",
+   "¬ Waived w"
+  ],
+  "not_covered": [
+   "¬ Covered w",
+   "Waived w",
+   "¬ SizeMet w",
+   "¬ KindMet w",
+   "BelowAlone w"
+  ],
+  "liable": [
+   "Liable w",
+   "LiableByPosition w"
+  ],
+  "not_liable": [
+   "¬ Liable w",
+   "NotLiableByPosition w"
+  ],
+  "end_right": [
+   "EndSupported w",
+   "¬ EndsEarlyBy w .sale",
+   "¬ EndsEarlyBy w .buildStart",
+   "¬ EndsEarlyBy w .tempUse"
+  ],
+  "end_wrong": [
+   "EndWrong w"
+  ],
+  "price_actual": [
+   "ActualPriceBase w"
+  ],
+  "price_public": [
+   "¬ ActualPriceBase w",
+   "¬ NormalPurchase w"
+  ],
+  "cost_yes": [
+   "Deductible w"
+  ],
+  "cost_no": [
+   "¬ Deductible w"
+  ],
+  "breach_harmless": [
+   "DirectoryBreachOnly w"
+  ],
+  "barred": [
+   "PeriodBar w"
+  ],
+  "exempt": [
+   "CoopExempt w"
+  ],
+  "not_exempt": [
+   "¬ CoopExempt w"
+  ],
+  "school_yes": [
+   "SchoolLevy w",
+   "ListedProject w ∧ ¬ ExcludedUnits w",
+   "ListedProject w",
+   "¬ ExcludedUnits w"
+  ],
+  "school_no": [
+   "¬ SchoolLevy w",
+   "ExcludedUnits w"
+  ],
+  "count_actual": [
+   "CountRight w"
+  ],
+  "no_forced_subtraction": [
+   "¬ MustSubtractExisting w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "KindMet w ∧ SizeMet w",
+  "KindMet w",
+  "SizeMet w",
+  "¬ Waived w",
+  "BelowAlone w",
+  "¬ SizeMet w",
+  "¬ KindMet w",
+  "LiableByPosition w",
+  "NotLiableByPosition w",
+  "EndSupported w",
+  "¬ EndsEarlyBy w .sale",
+  "¬ EndsEarlyBy w .buildStart",
+  "¬ EndsEarlyBy w .tempUse",
+  "¬ NormalPurchase w",
+  "ListedProject w ∧ ¬ ExcludedUnits w",
+  "ListedProject w",
+  "¬ ExcludedUnits w",
+  "¬ CoopExempt w",
+  "ExcludedUnits w"
+ ],
+ "conclusion_ko": {
+  "covered": "개발부담금 부과 대상이다(또는 다툰 요건을 갖췄다)",
+  "not_covered": "개발부담금 부과 대상이 아니다",
+  "liable": "처분의 상대방이 납부 의무자다",
+  "not_liable": "처분의 상대방은 납부 의무자가 아니다",
+  "end_right": "처분이 삼은 부과 종료 시점이 옳다",
+  "end_wrong": "처분이 삼은 부과 종료 시점이 잘못됐다",
+  "price_actual": "실제 매입가액으로 개시시점 지가를 산정한다",
+  "price_public": "실제 매입가액으로 산정하지 않는다",
+  "cost_yes": "개발비용으로 공제한다",
+  "cost_no": "개발비용으로 공제하지 않는다",
+  "breach_harmless": "부과기간·예정통지 규정을 어겼다는 것만으로 위법하지 않다",
+  "barred": "부과권의 제척기간이 지났다",
+  "exempt": "다른 법률의 부과금 면제가 적용된다",
+  "not_exempt": "다른 법률의 부과금 면제가 적용되지 않는다",
+  "school_yes": "학교용지부담금을 부과할 수 있다(또는 다툰 요건을 갖췄다)",
+  "school_no": "학교용지부담금을 부과할 수 없다(그 분양분을 빼야 한다)",
+  "count_actual": "정비구역에 실제 거주하던 가구 수로 센다",
+  "no_forced_subtraction": "기존 세대 수를 반드시 빼야 하는 것은 아니다",
+  "undetermined": "그 쟁점의 결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "itemFits",
+  "oneLandSocially",
+  "splitInSubstance",
+  "jointOperation",
+  "specialCircumstance",
+  "gainAccrues",
+  "developedThen",
+  "normalPrice",
+  "publicDuty",
+  "related",
+  "actListedThen"
+ ],
+ "rule_predicates": [
+  "OldAct",
+  "NewAct",
+  "ordinaryThreshold",
+  "specialThreshold",
+  "threshold",
+  "MinArea",
+  "baseArea",
+  "Adjoining",
+  "SplitProject",
+  "Combined",
+  "SizeMet",
+  "BelowAlone",
+  "KindMet",
+  "AfterAct",
+  "Covered",
+  "Waived",
+  "defaultLiable",
+  "MemberLiable",
+  "Liable",
+  "LiableByPosition",
+  "NotLiableByPosition",
+  "EndsEarlyBy",
+  "EndSupported",
+  "EndWrong",
+  "BoughtBefore",
+  "NormalPurchase",
+  "ActualPriceBase",
+  "Deductible",
+  "PeriodBar",
+  "DirectoryBreachOnly",
+  "CoopExempt",
+  "ListedProject",
+  "ExcludedUnits",
+  "SellerCharged",
+  "SchoolLevy",
+  "MustSubtractExisting",
+  "CountRight"
+ ],
+ "doctrines": {
+  "law_at_completion": {
+   "text": "부과요건이 완성될 당시의 법률을 적용한다",
+   "sources": [
+    "2001두4627"
+   ]
+  },
+  "permit_area": {
+   "text": "규모는 인가 등을 받은 사업대상 토지의 면적으로 본다",
+   "sources": [
+    "95누10464",
+    "2007두20263"
+   ]
+  },
+  "changed_area": {
+   "text": "지목변경 사업의 규모는 지목이 바뀐 토지의 면적으로 본다",
+   "sources": [
+    "98두17326"
+   ]
+  },
+  "adjoining": {
+   "text": "연접한 토지는 사회통념상 하나의 토지로 볼 만큼 맞닿은 경우다",
+   "sources": [
+    "98두2881",
+    "2011두17318"
+   ]
+  },
+  "split_substance": {
+   "text": "분할 시행인지는 실질로 본다",
+   "sources": [
+    "94누2459",
+    "2000두2167"
+   ]
+  },
+  "joint_total": {
+   "text": "여럿이 하나의 사업을 공동으로 시행하면 전체 면적으로 본다",
+   "sources": [
+    "93누20337",
+    "95누10464"
+   ]
+  },
+  "land_work_needed": {
+   "text": "주택건설사업도 대지조성을 수반해야 대상이다",
+   "sources": [
+    "99두8770",
+    "2008두3968",
+    "2014두43349"
+   ]
+  },
+  "building_alone": {
+   "text": "형질변경 허가가 필요 없는 건축만으로는 토지형질변경 사업이 아니다",
+   "sources": [
+    "97누3873"
+   ]
+  },
+  "no_physical_work": {
+   "text": "건축으로 지목이 바뀌는 사업에는 물리적 개발행위가 필요 없다",
+   "sources": [
+    "98두18619"
+   ]
+  },
+  "gain_accrues": {
+   "text": "납부 의무자는 개발이익이 실질적으로 귀속되는 자다",
+   "sources": [
+    "93누2940",
+    "92누19354",
+    "2006두8020"
+   ]
+  },
+  "successor_liable": {
+   "text": "승계한 자가 의무를 지되 약정이 불가능했던 등 특별한 사정이 있으면 달리 본다",
+   "sources": [
+    "2008두19321",
+    "2021두45534"
+   ]
+  },
+  "borrow_includes_superficies": {
+   "text": "토지를 빌려 시행한 경우에는 지상권 설정도 들어간다",
+   "sources": [
+    "2025두35759"
+   ]
+  },
+  "trustee_owner": {
+   "text": "신탁받아 시행한 수탁자는 토지소유자인 사업시행자다",
+   "sources": [
+    "2013두14696",
+    "2012두26166"
+   ]
+  },
+  "member_not_liable": {
+   "text": "옛 법률에서 납부 의무자는 주택조합이고 조합원이 아니다",
+   "sources": [
+    "93누13278",
+    "95다28991"
+   ]
+  },
+  "sale_no_transfer": {
+   "text": "분양은 소유권 이전을 요구하지 않고 이를 요구한 옛 시행령은 무효다",
+   "sources": [
+    "92누12841"
+   ]
+  },
+  "sale_before_approval": {
+   "text": "분양은 준공인가 전에 이루어진 때에만 종료 시점이 된다",
+   "sources": [
+    "93누4069"
+   ]
+  },
+  "member_supply_not_sale": {
+   "text": "조합원에 대한 공급은 타인에 대한 분양이 아니다",
+   "sources": [
+    "97누9147"
+   ]
+  },
+  "build_start": {
+   "text": "대지조성을 마친 토지의 건축 착공이 목적 용도로 사용을 개시한 때다(옛 시행령 무효)",
+   "sources": [
+    "93누7495"
+   ]
+  },
+  "actual_completion": {
+   "text": "분양·착공 때 개발이 끝나지 않았으면 그 뒤 사실상 끝난 날이 종료 시점이다",
+   "sources": [
+    "99두8923"
+   ]
+  },
+  "price_old_decree_void": {
+   "text": "매입가격 소명을 제한한 옛 시행령은 무효다",
+   "sources": [
+    "93누7518",
+    "93누10996"
+   ]
+  },
+  "price_unconstitutional": {
+   "text": "대통령령이 정하는 경우로 제한한 부분은 위헌 결정으로 효력을 잃었다",
+   "sources": [
+    "98두7565",
+    "98두5859",
+    "97누15579",
+    "2001두4627"
+   ]
+  },
+  "contract_before": {
+   "text": "개시 시점 전에 계약했으면 대금 지급이 나중이어도 그 전에 매입한 것이다",
+   "sources": [
+    "2007두22382"
+   ]
+  },
+  "normal_price": {
+   "text": "매입가격이 개발이익이 들어 있지 않은 정상적인 거래가격이어야 한다",
+   "sources": [
+    "2010두23774",
+    "2012두18783"
+   ]
+  },
+  "public_burden": {
+   "text": "원래 지방자치단체 등이 부담할 사항을 행정청의 요구로 부담했으면 개발비용이다",
+   "sources": [
+    "2002두8411"
+   ]
+  },
+  "directory_period": {
+   "text": "제14조의 부과기간과 예정통지 규정은 훈시규정이다",
+   "sources": [
+    "92누10562",
+    "97누1211",
+    "97누6636"
+   ]
+  },
+  "later_law_first": {
+   "text": "서로 모순되는 특별규정 사이에서는 신법이 우선한다",
+   "sources": [
+    "96누7298",
+    "2006두13473"
+   ]
+  },
+  "no_deeming": {
+   "text": "다른 법률의 인허가가 의제된다고 그 법률에 따른 개발사업이 되지는 않는다",
+   "sources": [
+    "2014두47686"
+   ]
+  },
+  "cash_out": {
+   "text": "현금청산분도 조합원분처럼 새로 공급되는 주택이 아니다",
+   "sources": [
+    "2017두30122"
+   ]
+  },
+  "actual_residents": {
+   "text": "기존 가구 수는 실제 거주하던 가구 수로 센다",
+   "sources": [
+    "2020두49041",
+    "2023다252551"
+   ]
+  },
+  "exhaustive_exclusions": {
+   "text": "부과 제외 단서는 열거 규정이고 주택법상 사업에서 기존 세대를 반드시 빼야 하는 것은 아니다",
+   "sources": [
+    "2023두48445"
+   ]
+  }
+ },
+ "statutes": []
+}

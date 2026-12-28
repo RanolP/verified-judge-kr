@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "devcharge5"
  ],
  "areas": {
   "acq10": {
@@ -301,6 +302,15 @@
     "calibration.tsv",
     "validation.tsv"
    ]
+  },
+  "devcharge5": {
+   "lean_dir": "VerifiedJudgeKr/Admin/DevCharge",
+   "rules_module": "VerifiedJudgeKr.Admin.DevCharge.Rules",
+   "lean_ns": "VJK.Admin.DevCharge",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/devcharge5",
+   "rows": 97,
+   "tsv": []
   },
   "dui44": {
    "lean_dir": "VerifiedJudgeKr/Crim/DrunkDriving",

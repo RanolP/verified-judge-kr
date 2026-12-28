@@ -1,0 +1,681 @@
+[
+ {
+  "id": "96누12337-1",
+  "case": "96누12337",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "97누3873-1",
+  "case": "97누3873",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "99두8770-1",
+  "case": "99두8770",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(앞서 조성이 끝난 토지를 면적에 넣는가)"
+ },
+ {
+  "id": "2008두3968-1",
+  "case": "2008두3968",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "2014두43349-1",
+  "case": "2014두43349",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "2013두26507-1",
+  "case": "2013두26507",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "98두17326-1",
+  "case": "98두17326",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "2007두24920-1",
+  "case": "2007두24920",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "97누2153-1",
+  "case": "97누2153",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "97누2153-2",
+  "case": "97누2153",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "97누6872-1",
+  "case": "97누6872",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "98두17449-1",
+  "case": "98두17449",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "98두18619-1",
+  "case": "98두18619",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "98두2881-1",
+  "case": "98두2881",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(연접한 토지)"
+ },
+ {
+  "id": "2011두17318-1",
+  "case": "2011두17318",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(연접한 토지)"
+ },
+ {
+  "id": "93누20337-1",
+  "case": "93누20337",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(공동 시행)"
+ },
+ {
+  "id": "95누10464-1",
+  "case": "95누10464",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "94누2459-1",
+  "case": "94누2459",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(합산)"
+ },
+ {
+  "id": "2000두2167-1",
+  "case": "2000두2167",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(합산)"
+ },
+ {
+  "id": "97누17902-1",
+  "case": "97누17902",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(면적 기준의 적용 시기)"
+ },
+ {
+  "id": "2004두2073-1",
+  "case": "2004두2073",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(면적)"
+ },
+ {
+  "id": "2007두20263-1",
+  "case": "2007두20263",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "2006두8020-1",
+  "case": "2006두8020",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(합산)"
+ },
+ {
+  "id": "2006두8020-2",
+  "case": "2006두8020",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "97누1075-1",
+  "case": "97누1075",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "94누3759-1",
+  "case": "94누3759",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(공동 시행)"
+ },
+ {
+  "id": "2014두2737-1",
+  "case": "2014두2737",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가(임대주택 부분)"
+ },
+ {
+  "id": "98두5903-1",
+  "case": "98두5903",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "98두5903-2",
+  "case": "98두5903",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "2015두37815-1",
+  "case": "2015두37815",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "2014두40531-1",
+  "case": "2014두40531",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 부과 대상 사업에 해당하는가"
+ },
+ {
+  "id": "93누2940-1",
+  "case": "93누2940",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "92누19354-1",
+  "case": "92누19354",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "93누13278-1",
+  "case": "93누13278",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "93누10521-1",
+  "case": "93누10521",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "94누6291-1",
+  "case": "94누6291",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "2008두19321-1",
+  "case": "2008두19321",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "2013두14696-1",
+  "case": "2013두14696",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "2012두26166-1",
+  "case": "2012두26166",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "2021두45534-1",
+  "case": "2021두45534",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "2025두35759-1",
+  "case": "2025두35759",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "93누16987-1",
+  "case": "93누16987",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "97누3569-1",
+  "case": "97누3569",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분의 상대방이 납부 의무자인가"
+ },
+ {
+  "id": "92누12841-1",
+  "case": "92누12841",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누4069-1",
+  "case": "93누4069",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누10736-1",
+  "case": "93누10736",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누7495-1",
+  "case": "93누7495",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누24209-1",
+  "case": "93누24209",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누21071-1",
+  "case": "93누21071",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누21071-2",
+  "case": "93누21071",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 제14조의 부과기간·예정통지 위반이 처분을 위법하게 하는가"
+ },
+ {
+  "id": "95누4285-1",
+  "case": "95누4285",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "95누320-1",
+  "case": "95누320",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "95누6014-1",
+  "case": "95누6014",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "97누9147-1",
+  "case": "97누9147",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "97누20946-1",
+  "case": "97누20946",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "99두4563-1",
+  "case": "99두4563",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "99두4563-2",
+  "case": "99두4563",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "99두8923-1",
+  "case": "99두8923",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "2002두8411-1",
+  "case": "2002두8411",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "2002두8411-2",
+  "case": "2002두8411",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "2022두37493-1",
+  "case": "2022두37493",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "97누19328-1",
+  "case": "97누19328",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가"
+ },
+ {
+  "id": "93누7518-1",
+  "case": "93누7518",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "93누10996-1",
+  "case": "93누10996",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "98두7565-1",
+  "case": "98두7565",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "98두5859-1",
+  "case": "98두5859",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "97누15579-1",
+  "case": "97누15579",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2001두4627-1",
+  "case": "2001두4627",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2007두22382-1",
+  "case": "2007두22382",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2006두750-1",
+  "case": "2006두750",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2010두23774-1",
+  "case": "2010두23774",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2012두18783-1",
+  "case": "2012두18783",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2010두18734-1",
+  "case": "2010두18734",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2005두14486-1",
+  "case": "2005두14486",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2007두5103-1",
+  "case": "2007두5103",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "2016두40863-1",
+  "case": "2016두40863",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가"
+ },
+ {
+  "id": "94누4981-1",
+  "case": "94누4981",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "97누11850-1",
+  "case": "97누11850",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "2022두32900-1",
+  "case": "2022두32900",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "2013두2938-1",
+  "case": "2013두2938",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 주장된 비용을 개발비용으로 공제하는가"
+ },
+ {
+  "id": "92누10562-1",
+  "case": "92누10562",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 제14조의 부과기간·예정통지 위반이 처분을 위법하게 하는가"
+ },
+ {
+  "id": "97누1211-1",
+  "case": "97누1211",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 제14조의 부과기간·예정통지 위반이 처분을 위법하게 하는가"
+ },
+ {
+  "id": "97누6636-1",
+  "case": "97누6636",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 제14조의 부과기간·예정통지 위반이 처분을 위법하게 하는가"
+ },
+ {
+  "id": "2003다35635-1",
+  "case": "2003다35635",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 제14조의 부과기간·예정통지 위반이 처분을 위법하게 하는가"
+ },
+ {
+  "id": "96누7298-1",
+  "case": "96누7298",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 조합의 부과금 면제가 적용되는가"
+ },
+ {
+  "id": "2006두13473-1",
+  "case": "2006두13473",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 조합의 부과금 면제가 적용되는가"
+ },
+ {
+  "id": "2014두47686-1",
+  "case": "2014두47686",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 학교용지부담금 부과 대상 개발사업인가"
+ },
+ {
+  "id": "2017두30122-1",
+  "case": "2017두30122",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 현금청산분을 부과 대상에서 빼야 하는가"
+ },
+ {
+  "id": "2020두49041-1",
+  "case": "2020두49041",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 기존 가구 수를 어떤 기준으로 세는가"
+ },
+ {
+  "id": "2023두48445-1",
+  "case": "2023두48445",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 기존 세대 수를 반드시 빼야 하는가"
+ },
+ {
+  "id": "2023두48445-2",
+  "case": "2023두48445",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 조합원 분양분을 부과 대상에서 빼야 하는가"
+ },
+ {
+  "id": "2023다252551-1",
+  "case": "2023다252551",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "쟁점: 기존 가구 수를 어떤 기준으로 세는가"
+ },
+ {
+  "id": "2023두56347-1",
+  "case": "2023두56347",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 학교용지부담금을 부과할 수 있는가"
+ },
+ {
+  "id": "2022누10838-1",
+  "case": "2022누10838",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 학교용지부담금을 부과할 수 있는가"
+ },
+ {
+  "id": "2021구합50135-1",
+  "case": "2021구합50135",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 학교용지부담금을 부과할 수 있는가"
+ },
+ {
+  "id": "2010누32534-1",
+  "case": "2010누32534",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 학교용지부담금을 부과할 수 있는가"
+ },
+ {
+  "id": "2004구합2920-1",
+  "case": "2004구합2920",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "쟁점: 분양받은 사람에게 부과할 수 있는가"
+ }
+]
