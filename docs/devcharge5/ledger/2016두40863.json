@@ -344,6 +344,12 @@
      "src": "s9",
      "quote": "2013. 11. 25. 사용검사를 받은",
      "prop": "w.projectEnd = some 20131125"
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "2014. 1. 14. 법률 제12245호로 개정되기 전의 것",
+     "prop": "w.oldActApplied = some false"
     }
    ],
    "assessments": [],
@@ -351,13 +357,13 @@
     "donation_in_price"
    ],
    "status": "unproved",
-   "model": "costKind := some .donation\nspent := some true\nbyLawOrCondition := some true\npermitDate := some 20080516\napprovedSalePrice := some true\nvaluedBySalePrice := some false\nprojectEnd := some 20131125",
+   "model": "costKind := some .donation\nspent := some true\nbyLawOrCondition := some true\npermitDate := some 20080516\napprovedSalePrice := some true\nvaluedBySalePrice := some false\nprojectEnd := some 20131125\noldActApplied := some false",
    "note": "쟁점 목록의 이름은 \"실제 매입가액으로 개시시점 지가를 산정하는가\"지만 판결이 스스로 밝힌 쟁점은 기부채납시설 가액을 개발비용에서 제외하는지다(s13). 개시시점지가를 개별공시지가로 산정한 것은 다투지 않은 전제였다(s10, s47). 그래서 결론은 판결문의 실제 쟁점에 따라 cost_no로 적었다.",
    "unproved_kind": "rule_gap",
    "unproved_reason": "순환: 분양가격에 기부채납시설 가액이 모두 들어 있는지가 다툰 점이다(원심은 일부가 빠졌다고 보았다). 이례적인 사정이 없다는 평가(s46)를 전제로 받아야 결론이 나오므로, 그 평가를 조건으로 한 부분만 증명했다.",
    "partial": {
-    "goal": "¬ w.notPassedOn → w.oldActApplied ≠ some true → ¬ Deductible w",
-    "proof": "intro h1 h2\nsimp [Deductible, OldAct, hf.f1, hf.f2, hf.f3, hf.f5, hf.f6, hf.f7, h1, h2]"
+    "goal": "¬ w.notPassedOn → ¬ Deductible w",
+    "proof": "intro h1\nsimp [Deductible, OldAct, hf.f1, hf.f2, hf.f3, hf.f5, hf.f6, hf.f7, hf.f8, h1]"
    },
    "same_case_doctrine": [
     "donation_in_price"

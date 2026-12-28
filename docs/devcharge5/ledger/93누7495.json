@@ -97,10 +97,10 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "쟁점: 처분(또는 원심)이 삼은 부과 종료 시점이 옳은가",
-   "court_conclusion": "end_wrong",
+   "court_conclusion": "end_right",
    "conclusion": {
     "src": "s12",
-    "quote": "1990. 10. 20.을 개발사업완료시점으로 보지 아니하고 늦어도 위 중간검사를 받기 전(법 시행일인 1990.1.1. 이전임이 분명하다)에 이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아"
+    "quote": "이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아 법 제9조 제3항 제2호에 따라 그 때를 개발사업완료시점으로 인정함으로써"
    },
    "findings": [
     {
@@ -112,16 +112,16 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "동 조항이 정하는 바의 완료시점인 원고들이 건축한 아파트와 연립주택에 대한 가사용승인을 받은 1990. 10. 20.",
-     "prop": "w.assumedEnd = some .tempUse",
-     "note": "원심이 배척한 완료시점이다. 처분이 이 날을 삼았다고 직접 적은 구절은 없다."
+     "quote": "이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아 법 제9조 제3항 제2호에 따라 그 때를 개발사업완료시점으로 인정함",
+     "prop": "w.assumedEnd = some .buildStart",
+     "note": "원심이 삼은 완료시점이다. 처분이 어느 날을 삼았는지는 적혀 있지 않다."
     },
     {
      "name": "f3",
      "src": "s12",
      "quote": "아파트와 연립주택의 건축공사를 착공하여 그 기초공사를 마치고 구 건축법(1991.5.31. 법률 제4381호로 전문 개정되기 전의 것) 제7조의2의 규정에 따라 중간검사를 받은 사실",
      "prop": "w.startEarlier = some true",
-     "note": "중간검사는 1990. 1. 1. 이전이고(s12) 착공은 그보다 먼저라 가사용승인일 1990. 10. 20.보다 앞선다."
+     "note": "중간검사는 1990. 1. 1. 이전이고 착공은 그보다 먼저다. 가사용승인은 1990. 10. 20.이므로 착공이 준공인가보다 앞선다."
     },
     {
      "name": "f4",
@@ -145,13 +145,13 @@
      "note": "다툰 것은 옛 시행령의 효력이고 조성을 마쳤는지는 다투지 않았다."
     }
    ],
-   "goal": "EndWrong w",
+   "goal": "EndSupported w",
    "doctrines_used": [
     "build_start"
    ],
    "status": "proved",
-   "proof": "exact ⟨.tempUse, hf.f2, Or.inl ⟨.buildStart, by decide, hf.f3, ha.a1, Or.inl (Or.inl hf.f1)⟩⟩",
-   "model": "oldActApplied := some true\nassumedEnd := some .tempUse\nstartEarlier := some true\nplanApproved := some true\nlandWork := some true\ndevelopedThen := True",
+   "proof": "exact ⟨.buildStart, hf.f2, hf.f3, ha.a1, Or.inl (Or.inl hf.f1)⟩",
+   "model": "oldActApplied := some true\nassumedEnd := some .buildStart\nstartEarlier := some true\nplanApproved := some true\nlandWork := some true\ndevelopedThen := True",
    "same_case_doctrine": [
     "build_start"
    ]

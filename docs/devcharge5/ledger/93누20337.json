@@ -137,7 +137,7 @@
      "src": "s10",
      "quote": "공장부지로 형질변경된 위 4,079㎡",
      "prop": "w.permitArea = some 407900",
-     "note": "공동사업 전체의 대상토지 면적이다. 원고의 지분 몫은 2,079㎡다."
+     "note": "원고와 소외인이 공동으로 시행한 토지 전체다. 원고의 지분(2,079㎡)이 아니라 전체로 본다는 것은 이 판결의 법리다. 판결문은 형질변경된 면적으로 적었고 허가 면적과 같다는 구절은 없다."
     },
     {
      "name": "f6",
@@ -145,12 +145,18 @@
      "quote": "1991.5.9. 도시계획법 제4조에 의하여 토지형질변경허가를 받아 같은 달 11. 그 시행에 착수한 이 사건",
      "prop": "w.doneBeforeAct ≠ some true",
      "note": "1991. 5. 11. 착수했으므로 1990. 1. 1. 전에 끝났을 수 없다. some false가 아니라 더 약한 꼴로 적었다."
+    },
+    {
+     "name": "f9",
+     "src": "s13",
+     "quote": "1991.5.9. 도시계획법 제4조에 의하여 토지형질변경허가를 받아 같은 달 11. 그 시행에 착수한 이 사건",
+     "prop": "w.usedBeforeAct ≠ some true"
     }
    ],
    "assessments": [],
    "model": "kind := some .landForming\nlandPermit := some true\nlandWork := some true\npermitDate := some 19910509\npermitArea := some 407900",
    "goal": "Covered w",
-   "proof": "refine ⟨by simp [KindMet, hf.f1, hf.f2, hf.f3], ?_, Or.inr ⟨19910509, hf.f4, by decide⟩, hf.f6, by simp [hf.f1]⟩\nexact ⟨330000, 407900, ⟨19910509, hf.f4, Or.inl ⟨by decide, rfl⟩⟩, by simp [baseArea, hf.f1, hf.f5], Or.inl (by decide)⟩",
+   "proof": "refine ⟨by simp [KindMet, hf.f1, hf.f2, hf.f3], ?_, Or.inr ⟨19910509, hf.f4, by decide⟩, by simp [FinishedBeforeAct, hf.f6, hf.f9], by simp [hf.f1]⟩\nexact ⟨330000, 407900, ⟨19910509, hf.f4, Or.inl ⟨by decide, rfl⟩⟩, by simp [baseArea, hf.f1, hf.f5], Or.inl (by decide)⟩",
    "doctrines_used": [
     "permit_area",
     "joint_total"

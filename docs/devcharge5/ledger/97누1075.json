@@ -82,17 +82,21 @@
      "name": "f1",
      "src": "s8",
      "quote": "시행일(1990. 1. 1.) 전에 이미 공장용지로 조성하여 공장의 부속토지로 사용하고 있었던 사실",
-     "prop": "w.doneBeforeAct = some true"
+     "prop": "w.usedBeforeAct = some true"
     }
    ],
    "assessments": [],
    "goal": "¬ Covered w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "used_before_act"
+   ],
    "status": "proved",
-   "proof": "exact not_covered_of_done w hf.f1",
-   "model": "doneBeforeAct := some true",
-   "note": "사업 완료라는 평가 구절이 아니라 시행일 전에 조성을 마치고 공장 부속토지로 쓰고 있었다는 인정사실에서 옮겼다.",
-   "same_case_doctrine": []
+   "proof": "exact not_covered_of_done w (Or.inr hf.f1)",
+   "model": "usedBeforeAct := some true",
+   "note": "시행 전에 완료됐다는 평가가 아니라 공장용지로 조성해 쓰고 있었다는 인정사실만 전제로 받고, 완료는 규칙에서 끌어냈다. 이 규칙은 이 판결의 법리다.",
+   "same_case_doctrine": [
+    "used_before_act"
+   ]
   }
  ]
 }

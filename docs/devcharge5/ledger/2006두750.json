@@ -148,7 +148,7 @@
     "contract_before"
    ],
    "status": "unproved",
-   "unproved_kind": "no_facts",
+   "unproved_kind": "rule_gap",
    "unproved_reason": "규칙(제5호)은 정상적인 거래가격일 것(normalPrice)을 요구하는데, 판결문은 이 사건 매입가격이 정상적인 거래가격인지 말하지 않고 시행령 제9조 제5항 제1호에 해당한다는 것만으로 결론을 냈다. 매입 시기와 과세표준 요건만 부분 증명했다.",
    "partial": {
     "goal": "BoughtBefore w ∧ w.taxBase = some true",

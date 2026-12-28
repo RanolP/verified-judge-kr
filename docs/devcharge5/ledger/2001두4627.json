@@ -115,29 +115,28 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s9",
-     "quote": "이 사건 개발사업이 종료될 당시의 법률인 구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것, 이하 ‘구법’이라 한다)이라고 한 것은 정당하고",
-     "prop": "w.priceRegime = some .y1993",
-     "note": "s10이 이 구법 제10조 제3항 단서를 \"대통령령이 정하는 경우에만\" 매입가액을 쓰도록 했다가 1998. 6. 25. 위헌결정으로 효력을 잃은 조문이라고 밝힌다. 그 버전이 y1993이다."
-    },
-    {
-     "name": "f2",
      "src": "s13",
      "quote": "원고들이 이 사건 토지 중 위 부동산목록 ① 내지 ⑤ 기재 토지들을 ㉤란 기재와 같은 매입가액으로 각 매수한 사실을 인정하였는바, 기록에 비추어 살펴보니, 원심의 이러한 사실인정은 옳고",
      "prop": "w.priceShown = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "이 사건 개발사업이 종료될 당시의 법률인 구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것, 이하 ‘구법’이라 한다)이라고 한 것은 정당하고",
+     "prop": "w.priceRegime = some .y1993",
+     "note": "적용할 법률에 관한 판단이다. 개시시점 지가를 매입가액으로 산정하는지와는 다른 점이지만 상고이유로 다투어 판단 전제로 받는다."
+    }
+   ],
    "doctrines_used": [
-    "price_unconstitutional",
-    "law_at_completion"
+    "price_unconstitutional"
    ],
    "goal": "ActualPriceBase w",
    "status": "proved",
-   "proof": "exact ⟨hf.f2, by simp [hf.f1]⟩",
+   "proof": "exact ⟨hf.f1, by simp [ha.a1]⟩",
    "model": "priceRegime := some .y1993\npriceShown := some true",
    "same_case_doctrine": [
-    "law_at_completion",
     "price_unconstitutional"
    ]
   }

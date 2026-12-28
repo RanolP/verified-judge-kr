@@ -19,8 +19,8 @@ namespace I1
 /-!
 ## 쟁점 93누7495-1 — 보정용
 
-법원의 결론: 처분(또는 원심)이 삼은 부과 종료 시점이 잘못됐다
-[s12] 원문: "1990. 10. 20.을 개발사업완료시점으로 보지 아니하고 늦어도 위 중간검사를 받기 전(법 시행일인 1990.1.1. 이전임이 분명하다)에 이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아"
+법원의 결론: 처분(또는 원심)이 삼은 부과 종료 시점이 옳다
+[s12] 원문: "이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아 법 제9조 제3항 제2호에 따라 그 때를 개발사업완료시점으로 인정함으로써"
 
 이 판결이 스스로 세운 법리로 증명함: build_start
 -/
@@ -29,8 +29,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "1993.6.11. 법률 제4563호로 개정되기 전의 것" -/
   f1 : w.oldActApplied = some true
-  /-- [s12] 원문: "동 조항이 정하는 바의 완료시점인 원고들이 건축한 아파트와 연립주택에 대한 가사용승인을 받은 1990. 10. 20." -/
-  f2 : w.assumedEnd = some .tempUse
+  /-- [s12] 원문: "이 사건 토지를 개발사업의 목적용도로 사용을 개시한 것으로 보아 법 제9조 제3항 제2호에 따라 그 때를 개발사업완료시점으로 인정함" -/
+  f2 : w.assumedEnd = some .buildStart
   /-- [s12] 원문: "아파트와 연립주택의 건축공사를 착공하여 그 기초공사를 마치고 구 건축법(1991.5.31. 법률 제4381호로 전문 개정되기 전의 것) 제7조의2의 규정에 따라 중간검사를 받은 사실" -/
   f3 : w.startEarlier = some true
   /-- [s12] 원문: "주택건설사업계획의 승인을 받아" -/
@@ -43,8 +43,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "평탄화시켜 1989. 7.초경까지 대지조성을 마친 후 아파트와 연립주택의 건축공사를 착공하여" -/
   a1 : w.developedThen
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EndWrong w := by
-  exact ⟨.tempUse, hf.f2, Or.inl ⟨.buildStart, by decide, hf.f3, ha.a1, Or.inl (Or.inl hf.f1)⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EndSupported w := by
+  exact ⟨.buildStart, hf.f2, hf.f3, ha.a1, Or.inl (Or.inl hf.f1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +52,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EndWrong w 
 def model : World :=
   { World.base with
     oldActApplied := some true
-    assumedEnd := some .tempUse
+    assumedEnd := some .buildStart
     startEarlier := some true
     planApproved := some true
     landWork := some true

@@ -303,6 +303,7 @@
    "status": "proved",
    "proof": "simp [MustSubtractExisting, NoIncreaseRenewal, hf.f1]",
    "model": "schoolAct := some .original\nhouseholds := some 384",
+   "note": "증명한 것은 기존 세대 수를 고려하도록 한 단서 제3호·제5호에 해당하지 않는다는 것이다. 본문과 산정기준에도 빼라는 규정이 없다는 점(s29)과, 제3호·제5호도 증가분만 부과하라는 뜻은 아니라는 점(s43)은 규칙의 정의에 들어 있다.",
    "same_case_doctrine": [
     "exhaustive_exclusions"
    ]

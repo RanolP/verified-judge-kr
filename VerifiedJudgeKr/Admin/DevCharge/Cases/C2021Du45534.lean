@@ -21,27 +21,9 @@ namespace I1
 
 법원의 결론: 처분의 상대방이 납부 의무자다
 [s14] 원문: "그 승계 시까지 발생한 개발이익을 포함하여 산정한 개발부담금을 납부할 의무가 있다"
+
+**미증명** (rule_gap): 순환: 일부 토지만 넘겨받고 용도를 바꾼 원고가 사업시행자의 지위를 승계했는지가 다툰 점이다. successor라는 지위를 받으면 그 결론을 전제로 받는 것이 된다. 허가 명의 이전과 건축 완료 사실에서 승계를 끌어내는 규칙이 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "최초로 개발행위허가를 받은 사람으로부터 소외인 등을 거쳐 개발행위허가 명의를 이전하는 개발행위변경허가를 받고 건물을 건축하는 등 개발사업을 완료함" -/
-  f1 : w.position = some .successor
-
-theorem holding (w : World) (hf : Findings w) : LiableByPosition w := by
-  exact ⟨_, hf.f1, rfl⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    position := some .successor }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

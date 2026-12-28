@@ -51,12 +51,16 @@ inductive Zone
 
 /-- 부과처분의 상대방이 그 사업에서 가진 지위(사실). -/
 inductive Position
-  /-- 자기 토지에서 사업을 시행했다(신탁받아 소유자로서 시행한 수탁자 포함). -/
+  /-- 자기 토지에서 사업을 시행했다. -/
   | ownerOperator
-  /-- 남의 토지를 빌려(임차, 사용승낙, 지상권) 사업을 시행했다. -/
+  /-- 신탁계약에 따라 토지의 소유권이전등기를 받은 수탁자다. -/
+  | registeredTrustee
+  /-- 남의 토지를 빌려(임차, 사용승낙) 사업을 시행했다. -/
   | borrowerOperator
   /-- 자기 토지를 남이 빌려 사업을 시행했다. -/
   | landLender
+  /-- 자기 토지에 지상권을 설정해 주었고 그 지상권자가 사업을 시행했다. -/
+  | superficiesGrantor
   /-- 위탁이나 도급을 받아 시행했다. -/
   | contractor
   /-- 사업을 위탁하거나 도급했다. -/
@@ -220,6 +224,8 @@ structure World where
   within5Years : Option Bool
   /-- 이 법 시행일(1990. 1. 1.) 전에 그 사업(문제 된 토지의 개발)이 이미 끝났는지. -/
   doneBeforeAct : Option Bool
+  /-- 법 시행일 전에 조성을 마치고 그 토지를 개발사업의 목적 용도로 쓰고 있었는지. -/
+  usedBeforeAct : Option Bool
   /-- 5년 이상 임대하려고 임대주택법에 따라 건설한 임대주택 부분인지(2008. 6. 25. 개정 전 시행령 별표 1 제1호). -/
   rentalPart : Option Bool
   /-- [평가] 별표 1의 그 밖의 항목이 정한 사업에 해당한다. -/
@@ -335,7 +341,7 @@ structure World where
 
 법률 제4563호와 대통령령 제13956호는 1993. 8. 12. 시행됐다(97누19328, 97누17902).
 [법리] 부과요건(사업의 종료)이 완성될 당시의 법률을 적용한다(2001두4627). 대상 사업에 관한 제5조·시행령 제4조의
-개정규정은 부칙에 따라 시행일 이후 (최초의) 인가 등을 받은 사업부터 적용한다. -/
+개정규정은 부칙에 따라 시행일 이후 인가 등을 받은 사업부터 적용한다. [법리] 인가가 여럿이면 최초의 인가로 본다(97누17902). -/
 
 /-- 납부 의무자·종료 시점에 1993. 8. 12. 전의 법률을 적용한다. -/
 def OldAct (w : World) : Prop :=
@@ -434,10 +440,14 @@ def KindMet (w : World) : Prop :=
 def AfterAct (w : World) : Prop :=
   w.doneBeforeAct = some false ∨ ∃ d, w.permitDate = some d ∧ 19900101 ≤ d
 
+/-- 법 시행 전에 끝난 사업이다(1989년 부칙 제2조). 목적 용도로 사용을 시작한 토지의 개발은 그때 끝난 것으로 보므로
+(제9조 제3항 제2호), 준공인가가 시행 뒤에 있어도 시행 전에 이미 쓰고 있었으면 여기에 든다([법리] 97누1075). -/
+def FinishedBeforeAct (w : World) : Prop := w.doneBeforeAct = some true ∨ w.usedBeforeAct = some true
+
 /-- 개발부담금 부과 대상 사업의 요건을 갖췄다(종류·규모·시행 시기, 임대주택 제외).
 국가·지방자치단체 시행 사업의 부과 제외(제7조 제1항), 감면, 징수하지 않는 기간(`Waived`)은 여기서 말하지 않는다. -/
 def Covered (w : World) : Prop :=
-  KindMet w ∧ SizeMet w ∧ AfterAct w ∧ w.doneBeforeAct ≠ some true ∧
+  KindMet w ∧ SizeMet w ∧ AfterAct w ∧ ¬ FinishedBeforeAct w ∧
     (w.kind = some .housing → w.rentalPart ≠ some true)
 
 /-- 인가 시기에 따라 징수하지 않는 사업이다(법률 제9045호 부칙 제4조: 수도권 밖 2002. 1. 1.~2005. 12. 31.,
@@ -452,11 +462,15 @@ def Waived (w : World) : Prop :=
 [법리] 부과 대상자는 개발이익이 실질적으로 귀속되는 자다(93누2940, 92누19354, 2006두8020). 제6조 제1항 단서 각 호는
 이를 주의적으로 밝힌 것이다(2025두35759가 인용한 2004두8262). 그래서 단서가 없던 옛 법률에서도 결론이 같다. -/
 
-/-- 지위만으로 원칙상 납부 의무자가 되는지. `none`은 지위만으로 정해지지 않는다는 뜻이다. -/
+/-- 지위만으로 원칙상 납부 의무자가 되는지. `none`은 지위만으로 정해지지 않는다는 뜻이다.
+* [법리] 소유권이전등기를 받은 수탁자에게는 토지소유자로서 개발이익이 귀속된다(2013두14696, 2012두26166).
+* [법리] 토지를 빌려 시행한 경우에는 지상권을 설정받아 시행한 경우도 들어간다(2025두35759). -/
 def defaultLiable : Position → Option Bool
   | .ownerOperator => some true
+  | .registeredTrustee => some true
   | .borrowerOperator => some false
   | .landLender => some true
+  | .superficiesGrantor => some true
   | .contractor => some false
   | .principal => some true
   | .successor => some true
@@ -660,7 +674,7 @@ theorem not_covered_housing (w : World) (hk : w.kind = some .housing) (hl : w.la
     ¬ Covered w :=
   not_covered_of_not_kind w (by simp [KindMet, hk, hl])
 
-theorem not_covered_of_done (w : World) (h : w.doneBeforeAct = some true) : ¬ Covered w :=
+theorem not_covered_of_done (w : World) (h : FinishedBeforeAct w) : ¬ Covered w :=
   fun c => c.2.2.2.1 h
 
 /-- 최소 면적은 하나로 정해진다. -/
@@ -751,6 +765,7 @@ def World.base : World where
   touching := none
   within5Years := none
   doneBeforeAct := none
+  usedBeforeAct := none
   rentalPart := none
   itemFits := False
   oneLandSocially := False
@@ -842,7 +857,7 @@ example : ∃ w : World, BelowAlone w ∧ Covered w := by
     landPermit := some true, otherArea := some 200000, jointOperation := True }, ?_, ?_⟩
   · exact ⟨330000, 200000, ⟨19910301, rfl, Or.inl ⟨by decide, rfl⟩⟩, rfl, by decide⟩
   · exact ⟨⟨rfl, rfl⟩, ⟨330000, 200000, ⟨19910301, rfl, Or.inl ⟨by decide, rfl⟩⟩, rfl,
-      Or.inr ⟨Or.inr trivial, by simp [World.base], 200000, rfl, by decide⟩⟩, Or.inr ⟨19910301, rfl, by decide⟩, by simp [World.base],
+      Or.inr ⟨Or.inr trivial, by simp [World.base], 200000, rfl, by decide⟩⟩, Or.inr ⟨19910301, rfl, by decide⟩, by simp [FinishedBeforeAct, World.base],
       by simp [World.base]⟩
 
 /-- 징수하지 않는 기간의 경계(부칙 제4조). -/
@@ -865,7 +880,7 @@ example : ∃ w : World, Covered w ∧ Waived w := by
     kind := some .landForming, permitDate := some 20050101, permitArea := some 200000, landWork := some true,
     landPermit := some true, zone := some .nonUrban, capitalRegion := some false }, ?_, ?_⟩
   · exact ⟨⟨rfl, rfl⟩, ⟨165000, 200000, ⟨20050101, rfl, Or.inr ⟨.nonUrban, rfl, by decide⟩⟩,
-      rfl, Or.inl (by decide)⟩, Or.inr ⟨20050101, rfl, by decide⟩, by simp [World.base], by simp⟩
+      rfl, Or.inl (by decide)⟩, Or.inr ⟨20050101, rfl, by decide⟩, by simp [FinishedBeforeAct, World.base], by simp⟩
   · exact ⟨20050101, rfl, by decide, Or.inl ⟨rfl, by decide⟩⟩
 
 /-- 건축법·정비사업의 경계(2002. 12. 5.). -/

@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "원고가 시행한 이 사건 개발사업은 부담금의 부과대상인 개발사업에 해당하는 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "농가용 창고건립을 위한 부지조성을 목적으로 하는 토지형질변경허가" -/
   f1 : w.kind = some .landForming
@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.permitDate = some 19940516
   /-- [s8] 원문: "이 사건 토지(합계 992㎡)에 관하여" -/
   f3 : w.permitArea = some 99200
-  /-- [s8] 원문: "제4조 제1항 제2호 소정의 기준" -/
+  /-- [s8] 원문: "도시계획구역 내에 있는" -/
   f4 : w.zone = some .otherUrban
   /-- [s8] 원문: "토지형질변경허가를 받아" -/
   f5 : w.landPermit = some true
@@ -39,9 +39,11 @@ structure Findings (w : World) : Prop where
   f6 : w.landWork = some true
   /-- [s8] 원문: "1994. 12. 12. 피고로부터 준공검사를 받은 사실" -/
   f7 : w.doneBeforeAct ≠ some true
+  /-- [s8] 원문: "토지형질변경허가를 받아 이 사건 토지의 형상을 창고의 부지로 변경한 후, 1994. 12. 12. 피고로부터 준공검사를 받은 사실" -/
+  f9 : w.usedBeforeAct ≠ some true
 
 theorem holding (w : World) (hf : Findings w) : Covered w := by
-  refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, hf.f7, by simp [hf.f1]⟩
+  refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, by simp [FinishedBeforeAct, hf.f7, hf.f9], by simp [hf.f1]⟩
   · simp [KindMet, hf.f1, hf.f5, hf.f6]
   · simp [baseArea, hf.f1, hf.f3]
 
@@ -58,7 +60,7 @@ def model : World :=
     landWork := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

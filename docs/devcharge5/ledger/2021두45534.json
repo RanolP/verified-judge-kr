@@ -152,22 +152,13 @@
     "src": "s14",
     "quote": "그 승계 시까지 발생한 개발이익을 포함하여 산정한 개발부담금을 납부할 의무가 있다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s13",
-     "quote": "최초로 개발행위허가를 받은 사람으로부터 소외인 등을 거쳐 개발행위허가 명의를 이전하는 개발행위변경허가를 받고 건물을 건축하는 등 개발사업을 완료함",
-     "prop": "w.position = some .successor",
-     "note": "사업 완료 전에 허가 명의를 넘겨받아 사업을 마쳤다는 구체적 사실만 썼다. 다툰 평가인 \"지위를 순차 승계하였다\"는 출처로 쓰지 않았다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "goal": "LiableByPosition w",
-   "proof": "exact ⟨_, hf.f1, rfl⟩",
-   "model": "position := some .successor",
+   "status": "unproved",
    "note": "약정이 불가능했다는 등의 특별한 사정이 이 사건에 없다는 구절이 없다. 특별한 사정의 유무까지 정한 `Liable`이 아니라 지위에 따른 원칙만 증명했다. 면적 일부 취득이나 용도 변경으로 사업이 달라지지 않는다는 판단(s15)은 규칙에 없다. 승계인의 의무는 법 제6조 제1항 제3호의 규칙이라 successor_liable은 쓰지 않았다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 일부 토지만 넘겨받고 용도를 바꾼 원고가 사업시행자의 지위를 승계했는지가 다툰 점이다. successor라는 지위를 받으면 그 결론을 전제로 받는 것이 된다. 허가 명의 이전과 건축 완료 사실에서 승계를 끌어내는 규칙이 없다.",
    "same_case_doctrine": []
   }
  ]

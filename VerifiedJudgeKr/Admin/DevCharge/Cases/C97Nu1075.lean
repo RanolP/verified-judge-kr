@@ -21,22 +21,24 @@ namespace I1
 
 법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖추지 못했다
 [s8] 원문: "법 부칙 제2조의 규정에 따라 개발부담금 부과대상에서 제외된다"
+
+이 판결이 스스로 세운 법리로 증명함: used_before_act
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "시행일(1990. 1. 1.) 전에 이미 공장용지로 조성하여 공장의 부속토지로 사용하고 있었던 사실" -/
-  f1 : w.doneBeforeAct = some true
+  f1 : w.usedBeforeAct = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Covered w := by
-  exact not_covered_of_done w hf.f1
+  exact not_covered_of_done w (Or.inr hf.f1)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    doneBeforeAct := some true }
+    usedBeforeAct := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

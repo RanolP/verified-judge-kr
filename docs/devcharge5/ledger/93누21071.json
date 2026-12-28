@@ -122,7 +122,7 @@
     "src": "s8",
     "quote": "그에 앞선 분양계약시로 보았음은 옳고"
    },
-   "note": "원심이 삼은 시점(분양계약시)의 당부다. 처분이 삼은 시점은 판결문에 없다.",
+   "note": "원심이 삼은 시점(분양계약시)의 당부다. 처분이 삼은 시점은 판결문에 없다. 적용 법률의 버전은 법리 문장 s7로 확인했다.",
    "findings": [
     {
      "name": "f1",
@@ -200,6 +200,7 @@
    "status": "proved",
    "proof": "exact ⟨Or.inl hf.f2, no_bar_old w (Or.inl hf.f1)⟩",
    "model": "oldActApplied := some true\nlateUnder14 := some true",
+   "note": " 적용 법률의 버전은 법리 문장 s7로 확인했다.",
    "same_case_doctrine": []
   }
  ]

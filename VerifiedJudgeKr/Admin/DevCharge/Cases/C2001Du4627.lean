@@ -22,18 +22,21 @@ namespace I1
 법원의 결론: 실제 매입가액으로 개시시점 지가를 산정한다
 [s11] 원문: "위 토지들에 대한 개시시점지가는 위 매입가액을 기준으로 산정함이 옳다"
 
-이 판결이 스스로 세운 법리로 증명함: law_at_completion, price_unconstitutional
+이 판결이 스스로 세운 법리로 증명함: price_unconstitutional
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 개발사업이 종료될 당시의 법률인 구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것, 이하 ‘구법’이라 한다)이라고 한 것은 정당하고" -/
-  f1 : w.priceRegime = some .y1993
   /-- [s13] 원문: "원고들이 이 사건 토지 중 위 부동산목록 ① 내지 ⑤ 기재 토지들을 ㉤란 기재와 같은 매입가액으로 각 매수한 사실을 인정하였는바, 기록에 비추어 살펴보니, 원심의 이러한 사실인정은 옳고" -/
-  f2 : w.priceShown = some true
+  f1 : w.priceShown = some true
 
-theorem holding (w : World) (hf : Findings w) : ActualPriceBase w := by
-  exact ⟨hf.f2, by simp [hf.f1]⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "이 사건 개발사업이 종료될 당시의 법률인 구 개발이익환수에관한법률(1997. 8. 30. 법률 제5409호로 개정되기 전의 것, 이하 ‘구법’이라 한다)이라고 한 것은 정당하고" -/
+  a1 : w.priceRegime = some .y1993
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualPriceBase w := by
+  exact ⟨hf.f1, by simp [ha.a1]⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +46,8 @@ def model : World :=
     priceRegime := some .y1993
     priceShown := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

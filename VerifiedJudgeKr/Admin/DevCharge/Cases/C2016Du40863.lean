@@ -25,7 +25,7 @@ namespace I1
 **미증명** (rule_gap): 순환: 분양가격에 기부채납시설 가액이 모두 들어 있는지가 다툰 점이다(원심은 일부가 빠졌다고 보았다). 이례적인 사정이 없다는 평가(s46)를 전제로 받아야 결론이 나오므로, 그 평가를 조건으로 한 부분만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "위 도시계획시설은「국토의 계획 및 이용에 관한 법률」제99조, 제65조에 따라 피고에게 무상으로 귀속되었다(이하 위 도시계획시설을 ‘이 사건 기부채납시설’이라 한다)" -/
   f1 : w.costKind = some .donation
@@ -41,11 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.valuedBySalePrice = some false
   /-- [s9] 원문: "2013. 11. 25. 사용검사를 받은" -/
   f7 : w.projectEnd = some 20131125
+  /-- [s10] 원문: "2014. 1. 14. 법률 제12245호로 개정되기 전의 것" -/
+  f8 : w.oldActApplied = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ w.notPassedOn → w.oldActApplied ≠ some true → ¬ Deductible w := by
-  intro h1 h2
-  simp [Deductible, OldAct, hf.f1, hf.f2, hf.f3, hf.f5, hf.f6, hf.f7, h1, h2]
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.notPassedOn → ¬ Deductible w := by
+  intro h1
+  simp [Deductible, OldAct, hf.f1, hf.f2, hf.f3, hf.f5, hf.f6, hf.f7, hf.f8, h1]
 
 #assert_no_extra_axioms partial_holding
 
@@ -58,10 +60,11 @@ def model : World :=
     permitDate := some 20080516
     approvedSalePrice := some true
     valuedBySalePrice := some false
-    projectEnd := some 20131125 }
+    projectEnd := some 20131125
+    oldActApplied := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

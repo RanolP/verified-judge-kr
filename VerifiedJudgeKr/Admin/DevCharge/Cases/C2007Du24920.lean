@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.permitDate = some 20021223
   /-- [s14] 원문: "도시계획구역 중 일반주거지역인 서울 마포구 상수동 156-2" -/
   f3 : w.zone = some .metroUrban
-  /-- [s14] 원문: "지목변경이 이루어진 것은 이 사건 토지뿐이라고 할 것이고, 그 면적은 660㎡에 미달하는 331㎡" -/
+  /-- [s14] 원문: "지목변경이 이루어진 것은 이 사건 토지뿐" -/
   f4 : w.changedArea = some 33100
   /-- [s14] 원문: "서울 마포구 상수동 156-2" -/
   f5 : w.capitalRegion = some true

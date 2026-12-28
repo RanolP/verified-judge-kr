@@ -135,7 +135,7 @@
  {
   "id": "97누17902-1",
   "case": "97누17902",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": null,
   "old_note": "쟁점: 부과 대상 사업에 해당하는가(면적 기준의 적용 시기)"
  },
@@ -170,7 +170,7 @@
  {
   "id": "97누1075-1",
   "case": "97누1075",
-  "set": "validation",
+  "set": "calibration",
   "old_expect": null,
   "old_note": "쟁점: 부과 대상 사업에 해당하는가"
  },

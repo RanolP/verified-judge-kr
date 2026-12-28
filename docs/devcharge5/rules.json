@@ -103,7 +103,10 @@
   "ListedProject w",
   "¬ ExcludedUnits w",
   "¬ CoopExempt w",
-  "ExcludedUnits w"
+  "ExcludedUnits w",
+  "CountWrong w",
+  "CountRight w",
+  "¬ MustSubtractExisting w"
  ],
  "conclusion_ko": {
   "covered": "개발부담금 부과 대상 사업의 요건을 갖췄다(또는 다툰 요건을 갖췄다)",
@@ -157,6 +160,7 @@
   "BelowAlone",
   "KindMet",
   "AfterAct",
+  "FinishedBeforeAct",
   "Covered",
   "Waived",
   "defaultLiable",
@@ -190,6 +194,18 @@
    "text": "부과요건이 완성될 당시의 법률을 적용한다",
    "sources": [
     "2001두4627"
+   ]
+  },
+  "first_permit": {
+   "text": "인가가 여럿이면 최초의 인가일로 면적 기준의 버전을 정한다",
+   "sources": [
+    "97누17902"
+   ]
+  },
+  "used_before_act": {
+   "text": "법 시행 전에 조성을 마치고 목적 용도로 쓰고 있었으면 준공인가가 시행 뒤여도 시행 전에 끝난 사업이다",
+   "sources": [
+    "97누1075"
    ]
   },
   "permit_area": {

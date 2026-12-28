@@ -99,32 +99,36 @@
      "src": "s8",
      "quote": "임야 부분에 대한 산림훼손허가를 1993. 7. 29. 받았으므로",
      "prop": "w.permitDate = some 19930729",
-     "note": "규칙의 필드는 여러 인가 가운데 최초의 인가일이다. 법원은 이 허가로 시행일 전에 인가 등을 받았다고 보았다."
+     "note": "여러 허가 가운데 가장 이른 것이다. 최초의 인가로 본다는 것은 이 판결의 법리다."
     },
     {
      "name": "f3",
      "src": "s8",
      "quote": "공장부지로 조성될 토지 3,008㎡",
      "prop": "w.permitArea = some 300800"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f4",
+     "name": "a1",
      "src": "s8",
      "quote": "개정 전 시행령 제4조 제1항 제2호에서 규정하는",
      "prop": "w.zone = some .otherUrban ∨ w.zone = some .nonUrban",
-     "note": "제2호 지역이라는 것만 옮겼다(대도시·개발제한구역의 별도 호가 아니다)."
+     "note": "원심과 대법원이 적용한 제2호의 지역이라는 판단이다. 어느 지역인지 직접 적은 구절은 없고 제2호 조문은 보지 못했다. 다툰 점은 적용할 시행령의 버전이다."
     }
    ],
-   "assessments": [],
    "model": "kind := some .landForming\npermitDate := some 19930729\npermitArea := some 300800\nzone := some .nonUrban",
    "goal": "BelowAlone w",
-   "proof": "have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]\nrcases hf.f4 with hz | hz\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩",
+   "proof": "have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]\nrcases ha.a1 with hz | hz\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩",
    "doctrines_used": [
+    "first_permit",
     "permit_area"
    ],
    "status": "proved",
    "note": "합산할 다른 사업이나 공동시행이 없다고 말한 구절이 없어 ¬ Covered와 ¬ SizeMet은 끌어내지 못했다. 다툰 것은 면적 기준의 적용 시기이므로 그 사업만의 면적이 기준에 못 미친다는 약한 목표를 증명했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "first_permit"
+   ]
   }
  ]
 }
