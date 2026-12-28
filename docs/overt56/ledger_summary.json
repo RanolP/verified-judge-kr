@@ -1,5 +1,35 @@
 {
  "area": "overt56",
  "pending_cases": [],
- "sets": {}
+ "sets": {
+  "calibration": {
+   "issues": 8,
+   "sentences_used": 6,
+   "lower_court_premises": 0,
+   "unproved": 6,
+   "unproved:rule_gap": 3,
+   "proved": 2,
+   "assessments": 1,
+   "proved_pure": 1,
+   "same_case": 2,
+   "with_assess": 1,
+   "unproved:no_facts": 2,
+   "partial": 1,
+   "unproved:other": 1
+  },
+  "validation": {
+   "issues": 10,
+   "sentences_used": 29,
+   "lower_court_premises": 0,
+   "proved": 5,
+   "assessments": 0,
+   "proved_pure": 5,
+   "same_case": 4,
+   "unproved": 5,
+   "unproved:no_facts": 3,
+   "unproved:court_undetermined": 1,
+   "unproved:other": 1,
+   "partial": 1
+  }
+ }
 }
