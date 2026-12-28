@@ -215,7 +215,7 @@
     }
    ],
    "assessments": [],
-   "proof": "rintro ⟨_, p, hp, ht⟩\nrw [hf.f1] at hp\ncases hp\nexact ht",
+   "proof": "rintro ⟨_, h⟩\nsimp [ThirdParty, hf.f1] at h",
    "model": "kind := some .titleSecurity\nparty := some .debtorSettlor",
    "doctrines_used": [
     "year_third"

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 근저당권의 소멸(말소)을 구할 수 있다
 [s16] 원문: "그 초과액 까지도 변제하지 아니하면 그 근저당권 소멸을 청구할 수 없다는 취지로 판시하였음은 현행 우리 민법이 인정한 근저당의 효력에 관한 법리를 오해한 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: pay_max
+**미증명** (no_facts): 항고인이 피담보채무를 인수하지 않았다는 사실을 말하는 구절이 없다. 최고액만 갚고 소멸을 청구하려면 제3취득자가 채무를 인수하지 않았어야 하는데(인수하면 채무자의 지위로 바뀐다), s10은 경매개시결정 기입등기 뒤에 부동산을 취득해 등기했다는 것만 말한다. s16의 "제3취득자인 항고인"은 제364조의 지위에 대한 법원의 평가라 인수하지 않았다는 사실로 옮기지 않았다. 인수하지 않았다는 사실이 있으면 결론이 나온다는 것까지만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -44,11 +44,13 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "제3취득자인 항고인이 변제공탁 하였다는 사실" -/
   f8 : w.paidBy = some .claimant
 
-theorem holding (w : World) (hf : Findings w) : Discharged w := by
-  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, hf.f8, .acquirer, hf.f5, trivial, ?_⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.debtAssumed = some false → Discharged w := by
+  intro h
+  refine ⟨Or.inr (Or.inl ⟨.ownAuction, Or.inl ⟨19650809, hf.f3⟩, hf.f4⟩), ⟨.claimant, hf.f8, by intro h; cases h⟩, Or.inr ⟨hf.f1, hf.f8, Or.inr ⟨hf.f5, h⟩, ?_⟩⟩
   exact Or.inr ⟨3965000, 3900000, 65000, hf.f7, hf.f2, Or.inl ⟨hf.f6, by decide⟩, by decide⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

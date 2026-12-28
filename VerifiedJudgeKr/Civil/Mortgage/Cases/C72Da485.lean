@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.kind = some .keun
 
 theorem holding (w : World) (hf : Findings w) : ¬ Discharged w := by
-  exact not_discharged_of_short (q := .guarantorSettlor) (p := 9699814) (d := 13217407) hf.f1 (by simp [LimitedToMax]) hf.f3 hf.f2 (by decide)
+  exact not_discharged_of_short (p := 9699814) (d := 13217407) (by simp [LimitedToMax, hf.f1]) hf.f3 hf.f2 (by decide)
 
 #assert_no_extra_axioms holding
 

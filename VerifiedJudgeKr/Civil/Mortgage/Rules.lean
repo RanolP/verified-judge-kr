@@ -39,7 +39,8 @@ inductive Party
   | surety
   /-- 같은 채무의 연대보증인을 겸하는 설정자. -/
   | guarantorSettlor
-  /-- 목적물의 소유권·지상권·전세권을 취득한 제3자. 피담보채무를 인수했으면 채무자 쪽으로 적는다. -/
+  /-- 목적물의 소유권·지상권·전세권을 취득한 제3자. 피담보채무를 인수했는지는 `debtAssumed`에 적는다.
+  인수하지 않았다는 사실이 없으면 최고액의 제한도 1년분의 제한도 주장하지 못한다. -/
   | acquirer
   /-- 후순위 저당권자·근저당권자. -/
   | junior
@@ -359,11 +360,10 @@ def ScopeChanged (w : World) : Prop :=
 /-! ## 최고액과 소멸청구(제357조, 제364조) -/
 
 /-- 최고액의 제한을 주장할 수 있는 사람인가([법리]). 채무자 겸 설정자와 연대보증인 겸 설정자는 채무 전액을 갚아야 하고,
-후순위 저당권자는 제364조의 제3취득자가 아니다. -/
-def LimitedToMax : Party → Prop
-  | .surety => True
-  | .acquirer => True
-  | _ => False
+후순위 저당권자는 제364조의 제3취득자가 아니다. 제3취득자가 피담보채무를 인수했으면 채무자의 지위로 바뀌므로([법리], 2002다7176),
+인수하지 않았다는 사실까지 있어야 한다. 인수했는지 모르면 서지 않는다. -/
+def LimitedToMax (w : World) : Prop :=
+  w.party = some .surety ∨ (w.party = some .acquirer ∧ w.debtAssumed = some false)
 
 /-- 더해야 하는 실행비용. 경매신청이 없었으면 0원이다. -/
 def CostIs (w : World) (c : Won) : Prop :=
@@ -384,8 +384,7 @@ def PaidMax (w : World) : Prop :=
 최고액만 갚아도 되는 것은 물상보증인·제3취득자가 스스로 갚은 때다. 채무자의 일부 변제는 나머지 채무를 최고액까지 그대로 남긴다. -/
 def Discharged (w : World) : Prop :=
   (w.kind = some .ordinary ∨ Fixed w) ∧ (∃ q, w.paidBy = some q ∧ (q = .otherSurety → w.noRecourse)) ∧
-    (PaidWhole w ∨ (w.kind = some .keun ∧ w.paidBy = some .claimant ∧
-      ∃ p, w.party = some p ∧ LimitedToMax p ∧ PaidMax w))
+    (PaidWhole w ∨ (w.kind = some .keun ∧ w.paidBy = some .claimant ∧ LimitedToMax w ∧ PaidMax w))
 
 /-- 제364조로 소멸을 청구할 수 있는 지위: 압류 뒤에 소유권 등을 얻은 사람도 들고, 후순위 저당권자는 들지 않는다([법리]). -/
 def AcquirerStanding (w : World) : Prop := w.party = some .acquirer ∧ w.debtAssumed = some false
@@ -405,17 +404,14 @@ def ExcessToMortgagee (w : World) : Prop :=
 
 /-! ## 지연배상 1년분(제360조 단서) -/
 
-/-- [법리] 단서는 제3자를 위한 제한이다. 채무자와 설정자는 주장할 수 없다. -/
-def ThirdParty : Party → Prop
-  | .debtorSettlor => False
-  | .surety => False
-  | .guarantorSettlor => False
-  | _ => True
+/-- [법리] 단서는 제3자를 위한 제한이다. 채무자와 설정자는 주장할 수 없다. 피담보채무를 인수한 제3취득자는 채무자의 지위에 서므로
+제3취득자는 인수하지 않았다는 사실이 있어야 제3자다. -/
+def ThirdParty (w : World) : Prop :=
+  w.party = some .junior ∨ w.party = some .creditor ∨ (w.party = some .acquirer ∧ w.debtAssumed = some false)
 
 /-- 1년분 제한이 걸린다. [법리] 근저당권은 최고액이 한도이므로 단서가 적용되지 않는다. -/
 def YearCap (w : World) : Prop :=
-  (w.kind = some .ordinary ∨ (w.kind = some .titleSecurity ∧ w.yearCapBorrowed)) ∧
-    ∃ p, w.party = some p ∧ ThirdParty p
+  (w.kind = some .ordinary ∨ (w.kind = some .titleSecurity ∧ w.yearCapBorrowed)) ∧ ThirdParty w
 
 /-- 그 달의 날수. -/
 def monthDays (y m : Nat) : Nat :=
@@ -672,10 +668,9 @@ def World.base : World where
 /-! ## 일반 정리 -/
 
 /-- 전액을 갚아야 하는 사람이 채무액보다 적게 갚았으면 말소를 구하지 못한다. -/
-theorem not_discharged_of_short {w : World} {q : Party} {p d : Won}
-    (hq : w.party = some q) (hl : ¬ LimitedToMax q)
+theorem not_discharged_of_short {w : World} {p d : Won} (hl : ¬ LimitedToMax w)
     (hp : w.paid = some (.amount p)) (hd : w.debt = some d) (hlt : p < d) : ¬ Discharged w := by
-  rintro ⟨_, _, h | ⟨_, _, q', hq', hl', _⟩⟩
+  rintro ⟨_, _, h | ⟨_, _, hl', _⟩⟩
   · rcases h with h | ⟨p', d', c, hp', hd', hc, hle⟩
     · rw [hp] at h; cases h
     · rw [hp] at hp'; rw [hd] at hd'
@@ -686,16 +681,15 @@ theorem not_discharged_of_short {w : World} {q : Party} {p d : Won}
         · exact h ▸ Int.le_refl 0
       unfold Won at *
       omega
-  · rw [hq] at hq'; cases hq'; exact hl hl'
+  · exact hl hl'
 
 /-- 전액을 갚아야 하는 사람이 최고액만 갚았으면 말소를 구하지 못한다. -/
-theorem not_discharged_of_maxOnly {w : World} {q : Party}
-    (hq : w.party = some q) (hl : ¬ LimitedToMax q) (hs : w.paid = some .maxOnly) : ¬ Discharged w := by
-  rintro ⟨_, _, h | ⟨_, _, q', hq', hl', _⟩⟩
+theorem not_discharged_of_maxOnly {w : World} (hl : ¬ LimitedToMax w) (hs : w.paid = some .maxOnly) : ¬ Discharged w := by
+  rintro ⟨_, _, h | ⟨_, _, hl', _⟩⟩
   · rcases h with h | ⟨p', d', c, hp', _⟩
     · rw [hs] at h; cases h
     · rw [hs] at hp'; cases hp'
-  · rw [hq] at hq'; cases hq'; exact hl hl'
+  · exact hl hl'
 
 /-- 구상권이 있는 다른 물상보증인의 부담으로 갚았으면 말소를 구하지 못한다. -/
 theorem not_discharged_of_otherSurety {w : World} (h : w.paidBy = some .otherSurety) :
@@ -764,16 +758,25 @@ private def delay (k : Kind) (p : Party) : World :=
 example : ¬ DelayUnsecured (delay .ordinary .junior) 20210228 := by
   rintro ⟨_, d, h, hlt⟩; simp [delay] at h; subst h; exact absurd hlt (by decide)
 example : DelayUnsecured (delay .ordinary .junior) 20210301 :=
-  ⟨⟨Or.inl rfl, .junior, rfl, trivial⟩, 20200229, rfl, by decide⟩
+  ⟨⟨Or.inl rfl, Or.inl rfl⟩, 20200229, rfl, by decide⟩
 /-- 평년 2월 28일이 이행기이면 다음 해 윤일까지 담보된다. 연말도 맞다. -/
 example : nextDay 20190228 + 10000 = 20200301 ∧ nextDay 20191231 + 10000 = 20210101 ∧
     nextDay 20200228 = 20200229 := by decide
 
 /-- 채무자 겸 설정자와 근저당권에는 1년분 제한이 걸리지 않는다. -/
 example : ¬ YearCap (delay .ordinary .debtorSettlor) := by
-  rintro ⟨_, p, h, ht⟩; simp [delay] at h; subst h; exact ht
+  rintro ⟨_, h⟩; simp [ThirdParty, delay] at h
 example : ¬ YearCap (delay .keun .junior) := by
   rintro ⟨h | ⟨h, _⟩, _⟩ <;> simp [delay] at h
+
+/-- 제3취득자는 피담보채무를 인수하지 않았다는 사실이 있어야 1년분 제한을 주장한다. 인수했거나 인수했는지 모르면 서지 않는다
+(고치기 전에는 셋 다 섰다). -/
+example : YearCap { delay .ordinary .acquirer with debtAssumed := some false } :=
+  ⟨Or.inl rfl, Or.inr (Or.inr ⟨rfl, rfl⟩)⟩
+example : ¬ YearCap { delay .ordinary .acquirer with debtAssumed := some true } := by
+  rintro ⟨_, h⟩; simp [ThirdParty, delay] at h
+example : ¬ YearCap (delay .ordinary .acquirer) := by
+  rintro ⟨_, h⟩; simp [ThirdParty, delay, World.base] at h
 
 /-- 최고액만 갚은 물상보증인은 말소를 구할 수 있고, 같은 금액을 갚은 채무자 겸 설정자는 구할 수 없다. -/
 private def pay (p : Party) : World :=
@@ -781,10 +784,22 @@ private def pay (p : Party) : World :=
     kind := some .keun, party := some p, happened := fun c => if c = .termEnd then some true else none,
     maxAmount := some 100, debt := some 130, auctionFiled := some false, paid := some (.amount 100), paidBy := some .claimant }
 example : Discharged (pay .surety) :=
-  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩, Or.inr ⟨rfl, rfl, .surety, rfl, trivial,
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩, Or.inr ⟨rfl, rfl, Or.inl rfl,
     Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
 example : ¬ Discharged (pay .debtorSettlor) :=
-  not_discharged_of_short (q := .debtorSettlor) (p := 100) (d := 130) rfl (by simp [LimitedToMax]) rfl rfl (by decide)
+  not_discharged_of_short (p := 100) (d := 130) (by simp [LimitedToMax, pay]) rfl rfl (by decide)
+
+/-- 채무 130, 최고액 100인데 100만 갚은 제3취득자: 피담보채무를 인수하지 않았으면 말소를 구할 수 있고, 인수했거나 인수했는지 모르면
+구한다고 하지 않는다. 고치기 전에는 인수한 때에도 `Discharged`가 서면서 `AcquirerStanding`은 서지 않았다. -/
+example : Discharged { pay .acquirer with debtAssumed := some false } :=
+  ⟨Or.inr (Or.inl ⟨.termEnd, Or.inr (by simp [pay])⟩), ⟨.claimant, rfl, by intro h; cases h⟩,
+    Or.inr ⟨rfl, rfl, Or.inr ⟨rfl, rfl⟩, Or.inr ⟨100, 100, 0, rfl, rfl, Or.inr ⟨rfl, rfl⟩, by decide⟩⟩⟩
+example : ¬ Discharged { pay .acquirer with debtAssumed := some true } ∧
+    ¬ AcquirerStanding { pay .acquirer with debtAssumed := some true } :=
+  ⟨not_discharged_of_short (p := 100) (d := 130) (by simp [LimitedToMax, pay]) rfl rfl (by decide),
+    by simp [AcquirerStanding]⟩
+example : ¬ Discharged (pay .acquirer) :=
+  not_discharged_of_short (p := 100) (d := 130) (by simp [LimitedToMax, pay, World.base]) rfl rfl (by decide)
 
 /-- 비례 분담의 계산: 대가 300·100, 채권 200이면 150·50이다. 채권이 대가의 합을 넘으면 대가 전부다. -/
 example : proRataShare 200 300 100 = 150 ∧ proRataShare 200 100 300 = 50 := by decide

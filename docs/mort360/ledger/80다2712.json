@@ -148,7 +148,7 @@
     }
    ],
    "assessments": [],
-   "proof": "exact not_discharged_of_short (q := .debtorSettlor) (p := 4764810) (d := 12449222) hf.f1 (by simp [LimitedToMax]) hf.f3 hf.f2 (by decide)",
+   "proof": "exact not_discharged_of_short (p := 4764810) (d := 12449222) (by simp [LimitedToMax, hf.f1]) hf.f3 hf.f2 (by decide)",
    "model": "kind := some .keun\nparty := some .debtorSettlor\ndebt := some 12449222\npaid := some (.amount 4764810)\nmaxAmount := some 4000000",
    "doctrines_used": [
     "pay_all"

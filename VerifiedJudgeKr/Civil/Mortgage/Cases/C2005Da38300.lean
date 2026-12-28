@@ -75,8 +75,8 @@ structure Findings (w : World) : Prop where
   f2 : w.maxAmount = some 10000000000
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ p, w.party = some p ∧ LimitedToMax p := by
-  exact ⟨.acquirer, hf.f1, trivial⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.debtAssumed = some false → LimitedToMax w := by
+  exact fun h => Or.inr ⟨hf.f1, h⟩
 
 #assert_no_extra_axioms partial_holding
 

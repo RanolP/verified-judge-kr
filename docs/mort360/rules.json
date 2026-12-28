@@ -36,7 +36,7 @@
   "not_discharged": [
    "¬ Discharged w",
    "¬ w.noRecourse → ¬ Discharged w",
-   "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p"
+   "OverMax w ∧ ¬ LimitedToMax w"
   ],
   "standing": [
    "AcquirerStanding w"
@@ -140,7 +140,7 @@
   "AssignorLostShare w",
   "SplitTransfer w",
   "¬ FundCovered w",
-  "OverMax w ∧ ¬ ∃ p, w.party = some p ∧ LimitedToMax p",
+  "OverMax w ∧ ¬ LimitedToMax w",
   "¬ w.noRecourse → ViaSurety w",
   "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled",
   "Occurred w .coPropertySale ∧ ¬ Fixes w .coPropertySale",
@@ -480,6 +480,12 @@
    "text": "존속기간이 끝난 전세권 자체에는 저당권을 실행할 수 없다",
    "sources": [
     "95마684"
+   ]
+  },
+  "debt_assumed": {
+   "text": "제3취득자가 피담보채무를 인수하면 채무자의 지위로 바뀌어 제364조를 쓸 수 없다(방론)",
+   "sources": [
+    "2002다7176"
    ]
   }
  },

@@ -159,7 +159,7 @@
    "court_conclusion": "capped",
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "해지 평가를 전제하면 확정과 제3취득자 지위는 나온다. 그러나 확정을 전제로 미리 대위변제한 800만 원을 최고액 1,800만 원에서 공제하여 남은 1,000만 원만 갚으면 된다는 법리가 규칙에 없다. RemainingMax는 공동근저당의 우선변제에만 적용된다.",
+   "unproved_reason": "해지 평가와 채무를 인수하지 않았다는 사실을 전제하면 확정과 최고액의 제한은 나온다. 그러나 확정을 전제로 미리 대위변제한 800만 원을 최고액 1,800만 원에서 공제하여 남은 1,000만 원만 갚으면 된다는 법리가 규칙에 없다. RemainingMax는 공동근저당의 우선변제에만 적용된다.",
    "findings": [
     {
      "name": "f1",
@@ -193,8 +193,8 @@
     "pay_max"
    ],
    "partial": {
-    "goal": "w.settleNoticeValid → FixedOn w 19991217 ∧ ∃ p, w.party = some p ∧ LimitedToMax p",
-    "proof": "intro h\nexact ⟨Or.inr ⟨h, 19991102, 45, hf.f1, hf.f2, by decide⟩, .acquirer, hf.f4, trivial⟩"
+    "goal": "w.settleNoticeValid → FixedOn w 19991217 ∧ (w.debtAssumed = some false → LimitedToMax w)",
+    "proof": "intro h\nexact ⟨Or.inr ⟨h, 19991102, 45, hf.f1, hf.f2, by decide⟩, fun hd => Or.inr ⟨hf.f4, hd⟩⟩"
    },
    "same_case_doctrine": [
     "fix_settle"

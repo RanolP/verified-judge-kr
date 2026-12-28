@@ -33,10 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.kind = some .titleSecurity
 
 theorem holding (w : World) (hf : Findings w) : ¬ YearCap w := by
-  rintro ⟨_, p, hp, ht⟩
-  rw [hf.f1] at hp
-  cases hp
-  exact ht
+  rintro ⟨_, h⟩
+  simp [ThirdParty, hf.f1] at h
 
 #assert_no_extra_axioms holding
 

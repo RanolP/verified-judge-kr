@@ -60,7 +60,7 @@ namespace I2
 법원의 결론: 우선변제가 최고액에서 막힌다
 [s15] 원문: "나머지 금 1,000만 원의 범위 내에서 피담보채무를 변제한 다음 이 사건 근저당권의 소멸을 청구할 수 있다고 할 것임"
 
-**미증명** (rule_gap): 해지 평가를 전제하면 확정과 제3취득자 지위는 나온다. 그러나 확정을 전제로 미리 대위변제한 800만 원을 최고액 1,800만 원에서 공제하여 남은 1,000만 원만 갚으면 된다는 법리가 규칙에 없다. RemainingMax는 공동근저당의 우선변제에만 적용된다.
+**미증명** (rule_gap): 해지 평가와 채무를 인수하지 않았다는 사실을 전제하면 확정과 최고액의 제한은 나온다. 그러나 확정을 전제로 미리 대위변제한 800만 원을 최고액 1,800만 원에서 공제하여 남은 1,000만 원만 갚으면 된다는 법리가 규칙에 없다. RemainingMax는 공동근저당의 우선변제에만 적용된다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -75,9 +75,9 @@ structure Findings (w : World) : Prop where
   f4 : w.party = some .acquirer
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.settleNoticeValid → FixedOn w 19991217 ∧ ∃ p, w.party = some p ∧ LimitedToMax p := by
+theorem partial_holding (w : World) (hf : Findings w) : w.settleNoticeValid → FixedOn w 19991217 ∧ (w.debtAssumed = some false → LimitedToMax w) := by
   intro h
-  exact ⟨Or.inr ⟨h, 19991102, 45, hf.f1, hf.f2, by decide⟩, .acquirer, hf.f4, trivial⟩
+  exact ⟨Or.inr ⟨h, 19991102, 45, hf.f1, hf.f2, by decide⟩, fun hd => Or.inr ⟨hf.f4, hd⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

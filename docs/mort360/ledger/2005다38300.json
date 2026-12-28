@@ -180,8 +180,8 @@
     "pay_max"
    ],
    "partial": {
-    "goal": "∃ p, w.party = some p ∧ LimitedToMax p",
-    "proof": "exact ⟨.acquirer, hf.f1, trivial⟩"
+    "goal": "w.debtAssumed = some false → LimitedToMax w",
+    "proof": "exact fun h => Or.inr ⟨hf.f1, h⟩"
    },
    "same_case_doctrine": []
   }
