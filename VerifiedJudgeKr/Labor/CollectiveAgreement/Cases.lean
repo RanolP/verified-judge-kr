@@ -68,3 +68,13 @@ import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2022Du53631
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2022Du53716
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2022Du64693
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2023Du61370
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C2024GuHap52434
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C90GaHap25783
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C91Do1324
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C91Do2323
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C91Nu10787
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C91Nu12257
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C91Nu8364
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C92Da27102
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C92GaHap3355
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases.C92Nu13189
