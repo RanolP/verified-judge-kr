@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 의견청취 의무(제22조)를 어기지 않았다
 [s11] 원문: "퇴직연금의 환수결정에 앞서 당사자에게 의견진술의 기회를 주지 아니하여도 행정절차법 제22조 제3항이나 신의칙에 어긋나지 아니한다"
 
-이 판결이 스스로 세운 법리로 증명함: amount_fixed
+**미증명** (no_facts): 처분일이 판결문에 없다. 시행령 제13조 제5호는 2014. 7. 29. 처분부터 금액이 법령으로 정해지는 것 말고도 요건에 해당함이 명백할 것을 요구하는데, 이 처분이 그 전의 것이라는 구절이 없고(선고일에서 미루어 알 뿐이다) 명백하다는 판단도 없다. 2014. 7. 29. 전의 처분이면 위법이 아니라는 데까지만 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -39,10 +39,12 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로" -/
   a1 : w.amountByLaw
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OpinionUnlawful w := by
-  exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.dispDate < 20140729 → ¬ OpinionUnlawful w := by
+  intro hd
+  exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1, fun h => absurd h (Nat.not_le.mpr hd)⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

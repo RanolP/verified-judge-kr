@@ -129,16 +129,15 @@
      "name": "f4",
      "src": "s11",
      "quote": "관련 법령에 따라 당연히 환수금액이 정하여지는 것이므로",
-     "prop": ".amountFixed ∈ w.grounds"
+     "prop": ".amountFixed ∈ w.grounds",
+     "note": "법원이 의견진술 기회를 주지 않아도 되는 사유로 이 사정을 들었다는 사실만 옮겼다. 그 사정이 맞다는 평가는 a1이다."
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "act := .moneyOrder\namountByLaw := True\ngrounds := [.amountFixed]",
    "same_case_doctrine": [
     "amount_fixed"
    ],
-   "goal": "¬ OpinionUnlawful w",
-   "proof": "exact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1⟩",
    "doctrines_used": [
     "amount_fixed"
    ],
@@ -150,7 +149,13 @@
      "prop": "w.amountByLaw"
     }
    ],
-   "note": "금액이 법령으로 당연히 정해진다는 것은 결론을 떠받치는 법원의 평가라 판단 전제로 받았다. 자기 법리의 재진술에 가까운 증명이다."
+   "unproved_kind": "no_facts",
+   "unproved_reason": "처분일이 판결문에 없다. 시행령 제13조 제5호는 2014. 7. 29. 처분부터 금액이 법령으로 정해지는 것 말고도 요건에 해당함이 명백할 것을 요구하는데, 이 처분이 그 전의 것이라는 구절이 없고(선고일에서 미루어 알 뿐이다) 명백하다는 판단도 없다. 2014. 7. 29. 전의 처분이면 위법이 아니라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "w.dispDate < 20140729 → ¬ OpinionUnlawful w",
+    "proof": "intro hd\nexact not_opinion_of_excused w ⟨.amountFixed, hf.f4, hf.f1, ha.a1, fun h => absurd h (Nat.not_le.mpr hd)⟩"
+   },
+   "note": "같은 구절(s11)을 두 곳에 썼다. f4는 법원이 그 사정을 생략 사유로 들었다는 사실이고, a1은 그 사정이 맞다는 법원의 평가다. s11 말고는 이를 말하는 구절이 없다. 부분 증명도 자기 법리의 재진술에 가깝다."
   }
  ]
 }

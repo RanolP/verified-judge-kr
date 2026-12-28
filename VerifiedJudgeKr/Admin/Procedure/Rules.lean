@@ -239,6 +239,8 @@ structure World where
   natureUseless : Prop
   /-- [평가] 관계 법령에 따라 낼 금액이 당연히 정해진다. -/
   amountByLaw : Prop
+  /-- [평가] 금전급부를 명하는 법령이 정한 요건에 해당함이 명백하다(2014. 7. 29. 시행 시행령 제13조 제5호). -/
+  dutyClear : Prop
   /-- [평가] 의견청취가 처분 여부나 그 수위에 영향을 미칠 수 없다. -/
   hearingNoInfluence : Prop
   /-- [평가] 의견진술 기회를 포기한다는 뜻을 명백히 표시했다. -/
@@ -334,15 +336,17 @@ def Party (w : World) : Prop :=
 판결이라, 그 뒤 처분에서는 성질에 관한 평가(`natureUseless`)를 받는다. 사전통지를 받지 않겠다는 의사표시도 같다(2025두35466).
 * [법리] 전제사실이 재판 등으로 증명되었다는 사유(시행령 제13조 제2호)는 의견청취가 처분 여부나 수위에 영향을 줄 수
   없는 경우만 뜻한다. 일부 사실만 증명되었거나 처분 여부·수위가 달라질 수 있으면 들지 않는다(2017두66602).
-* [법리] 법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(99두5443. 지금의
-  시행령 제13조 제5호와 같은 방향이다). -/
+* [법리] 법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(99두5443). 당시의
+  시행령 제13조 제5호는 금액산정에 재량의 여지가 없거나 요율이 명확할 것만 요구했다. 그 조는 2008. 12. 24. 삭제되었다가
+  2014. 7. 29. 다시 생겼고, 이때부터 제5호는 법령이 정한 요건에 해당함이 명백할 것도 요구하므로 그 뒤의 처분에는
+  `dutyClear`를 더 받는다. 조문이 없던 사이의 처분에는 법 제21조 제4항 제3호에 관한 위 법리를 그대로 쓴다. -/
 def NoticeGround (w : World) : Ground → Prop
   | .urgent => w.isUrgent
   | .lossProven => w.mandatoryOnLoss = true ∧ w.lossByJudgment = true
   | .nature => w.natureUseless
   | .factsProven => w.allFactsByJudgment = true ∧ w.mayClause = false ∧ w.hearingNoInfluence
   | .rushForCompensation => 20140729 ≤ w.dispDate ∧ w.natureUseless
-  | .amountFixed => w.act = .moneyOrder ∧ w.amountByLaw
+  | .amountFixed => w.act = .moneyOrder ∧ w.amountByLaw ∧ (20140729 ≤ w.dispDate → w.dutyClear)
   | _ => False
 
 /-- 사전통지를 하지 않아도 된다. 예외 사유는 행정청이 주장·증명할 것이어서 든 사정(`grounds`)만 본다. -/
@@ -538,6 +542,7 @@ def World.base : World where
   isUrgent := False
   natureUseless := False
   amountByLaw := False
+  dutyClear := False
   hearingNoInfluence := False
   clearlyWaived := False
   noticeFlaw := False
@@ -650,6 +655,18 @@ example : ¬ NoticeExcused { World.base with
   rintro ⟨g, hg, h⟩; simp at hg; subst hg; simp [NoticeGround] at h
 example : NoticeExcused { World.base with grounds := [.factsProven], allFactsByJudgment := true, hearingNoInfluence := True } :=
   ⟨.factsProven, by simp, by simp [NoticeGround, World.base]⟩
+
+/-- 법령으로 금액이 정해지는 납부 명령: 2014. 7. 29. 처분부터는 요건에 해당함이 명백해야 생략할 수 있다.
+고치기 전 규칙은 첫째 예에서도 생략할 수 있다고 했다. 7. 28. 처분에는 묻지 않는다. -/
+example : ¬ NoticeExcused { World.base with
+    act := .moneyOrder, dispDate := 20140729, grounds := [.amountFixed], amountByLaw := True } := by
+  rintro ⟨g, hg, h⟩; simp at hg; subst hg; simp [NoticeGround, World.base] at h
+example : NoticeExcused { World.base with
+    act := .moneyOrder, dispDate := 20140729, grounds := [.amountFixed], amountByLaw := True, dutyClear := True } :=
+  ⟨.amountFixed, by simp, by simp [NoticeGround]⟩
+example : NoticeExcused { World.base with
+    act := .moneyOrder, dispDate := 20140728, grounds := [.amountFixed], amountByLaw := True } :=
+  ⟨.amountFixed, by simp, by simp [NoticeGround]⟩
 
 /-- 전자문서로 신청했다는 것만으로 전자문서 처분을 할 수 있는 것은 2022. 7. 12.부터다. -/
 example : ¬ FormOk { World.base with medium := .electronic, eApplied := true, dispDate := 20220711 } := by

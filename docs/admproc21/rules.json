@@ -92,7 +92,8 @@
   "isSpecialForm",
   "hearingNoInfluence",
   "isMinor",
-  "amountByLaw"
+  "amountByLaw",
+  "dutyClear"
  ],
  "rule_predicates": [
   "dayNum",
@@ -219,7 +220,7 @@
    ]
   },
   "amount_fixed": {
-   "text": "법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다",
+   "text": "법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(2014. 7. 29. 처분부터는 시행령 제13조 제5호에 따라 요건에 해당함이 명백할 것도 요구한다)",
    "sources": [
     "99두5443"
    ]
