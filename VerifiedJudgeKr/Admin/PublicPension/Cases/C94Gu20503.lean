@@ -54,7 +54,7 @@ theorem holding (w : World) (hf : Findings w) : ReducedThroughout w := by
     · rw [hf.f9] at h; cases h
     · rw [hf.f9] at hb; cases hb; exact h
   have hs : SentenceGround w .old :=
-    ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f6, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩
+    ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f6, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩
   exact Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inr ⟨hf.f7, Or.inr ⟨_, hf.f5⟩⟩,
     Or.inl ⟨Nat.lt_of_le_of_lt hm (by decide), hs, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩
 

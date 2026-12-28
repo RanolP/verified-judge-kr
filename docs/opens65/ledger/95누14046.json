@@ -449,7 +449,7 @@
    "unproved_reason": "처분은 끝을 정하지 않고 장래의 연금까지 감액하는데, 규칙은 달마다 그 뒤의 법 변경(2009년의 공백, 2010년 개정)까지 따지므로 1997년 판결의 \"장래분 전부\"를 ReducedThroughout으로 끌어낼 수 없다. 끝을 1994. 5.로 줄여 적지 않았고, 2008. 12.분까지의 감액만 부분증명했다.",
    "partial": {
     "goal": "∀ m, 198910 ≤ m → m < 200901 → ReducedAt w m",
-    "proof": "intro m h1 h2\nobtain ⟨fl, hc⟩ := hf.f6\nrefine Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inl ⟨hf.f7, _, hf.f5, Nat.lt_of_lt_of_le (by decide) h1⟩, Or.inl ⟨h2, ?_, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩\nexact ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hc, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩"
+    "proof": "intro m h1 h2\nobtain ⟨fl, hc⟩ := hf.f6\nrefine Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inl ⟨hf.f7, _, hf.f5, Nat.lt_of_lt_of_le (by decide) h1⟩, Or.inl ⟨h2, ?_, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩\nexact ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hc, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩"
    },
    "model": "scheme := some .civil\npart := some .whole\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 19890930\ncrimes := some [⟨.inService, .intent, false⟩]\npay := some .pension\ndueFrom := some 198910\ndueTo := some .onward",
    "same_case_doctrine": [

@@ -51,7 +51,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ∀ m, 198910 ≤ m → 
   intro m h1 h2
   obtain ⟨fl, hc⟩ := hf.f6
   refine Or.inr ⟨Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), Or.inl ⟨hf.f3, Or.inl ⟨hf.f7, _, hf.f5, Nat.lt_of_lt_of_le (by decide) h1⟩, Or.inl ⟨h2, ?_, Or.inl ⟨_, hf.f5, by decide⟩⟩⟩⟩
-  exact ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hc, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩
+  exact ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hc, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩
 
 #assert_no_extra_axioms partial_holding
 

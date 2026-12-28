@@ -302,7 +302,7 @@
     "concurrent_crimes"
    ],
    "status": "proved",
-   "proof": "refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl (Or.inl ⟨hf.f8, hf.f3⟩)⟩\n· exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩⟩\n· intro _ h\n  simp [ExemptNegligence] at h",
+   "proof": "refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl (Or.inl ⟨hf.f8, hf.f3⟩)⟩\n· exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩, Or.inl hf.f8⟩\n· intro _ h\n  simp [ExemptNegligence] at h",
    "model": "hiredOn := some 19781104\nexit := some (.actual 20140630)\nscheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20160701\ncrimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]\npart := some .whole",
    "same_case_doctrine": [
     "concurrent_crimes"

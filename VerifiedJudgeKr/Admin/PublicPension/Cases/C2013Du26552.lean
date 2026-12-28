@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) : ReducedThroughout w := by
   obtain ⟨h, hh, hlt⟩ := hf.f2
   refine reducedThroughout_new w hf.f7 (Or.inl (Or.inl ⟨hf.f6.2.1, hf.f1.1⟩)) hf.f6.1 hf.f5 hf.f6.2.2.1 (by decide) (by decide) (Or.inl hf.f6.2.2.2) ?_
   refine ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hf.f3, ⟨.dated 20090429 20090429, .intent, false⟩, by simp, ?_, fun _ => by simp [ExemptNegligence]⟩, Or.inl (Or.inl ⟨hf.f6.2.1, hf.f1.1⟩)⟩
-  exact ⟨⟨h, hh, Nat.le_of_lt_succ hlt⟩, _, hf.f1.2, by decide⟩
+  exact ⟨⟨h, hh, Nat.le_of_lt_succ hlt⟩, ⟨_, hf.f1.2, by decide⟩, Or.inl hf.f6.2.1⟩
 
 #assert_no_extra_axioms holding
 

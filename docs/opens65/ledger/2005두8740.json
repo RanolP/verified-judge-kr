@@ -695,7 +695,7 @@
    ],
    "status": "proved",
    "goal": "Ground w .old",
-   "proof": "obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5\nexact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ht], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩",
+   "proof": "obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5\nexact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ReachesPart, ht, hf.f6], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩",
    "model": "scheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinal := some true\ncrimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩]\npart := some .whole",
    "same_case_doctrine": [
     "concurrent_crimes"

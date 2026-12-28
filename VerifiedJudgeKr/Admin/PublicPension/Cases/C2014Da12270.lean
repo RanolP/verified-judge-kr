@@ -98,7 +98,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ReducedThroughout w := by
   refine reducedThroughout_new w hf.f3 (Or.inr (Or.inl ⟨hf.f2, hf.f1⟩)) hf.f6 hf.f8 hf.f4 (by decide) (by decide) (Or.inl hf.f5) ?_
-  refine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, trivial, ?_⟩, Or.inr (Or.inr ⟨Or.inl ⟨hf.f2, hf.f1⟩, Or.inl hf.f10⟩)⟩
+  refine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, ?_⟩, Or.inr (Or.inr ⟨Or.inl ⟨hf.f2, hf.f1⟩, Or.inl hf.f10⟩)⟩
   intro _ h
   simp [ExemptNegligence] at h
 

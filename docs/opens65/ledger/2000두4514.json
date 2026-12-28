@@ -140,7 +140,7 @@
    ],
    "status": "proved",
    "goal": "¬ Withheld w",
-   "proof": "obtain ⟨cs, hc, ht⟩ := hf.f2\nrintro ⟨_, _, _, cs', hc', c, hm, _, hs⟩\nrw [hc] at hc'; cases hc'\nobtain ⟨a, b, hab, ha⟩ := ht c hm\nsimp only [InService, hab] at hs\nobtain ⟨_, e, he, hlt⟩ := hs\nrw [hf.f1] at he; cases he\nexact absurd (Nat.lt_of_le_of_lt ha hlt) (by decide)",
+   "proof": "obtain ⟨cs, hc, ht⟩ := hf.f2\nrintro ⟨_, _, _, cs', hc', c, hm, _, hs⟩\nrw [hc] at hc'; cases hc'\nobtain ⟨a, b, hab, ha⟩ := ht c hm\nsimp only [InService, hab] at hs\nobtain ⟨_, ⟨e, he, hlt⟩, _⟩ := hs\nrw [hf.f1] at he; cases he\nexact absurd (Nat.lt_of_le_of_lt ha hlt) (by decide)",
    "model": "exit := some (.actual 19840511)\ncrimes := some [⟨.dated 19850701 19971031, .intent, true⟩]\npenalty := some .imprisonment\nfinalOn := some 19981222",
    "same_case_doctrine": [
     "treason_in_service"

@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Ground w .old := by
   obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5
-  exact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ht], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩
+  exact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ReachesPart, ht, hf.f6], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩
 
 #assert_no_extra_axioms holding
 

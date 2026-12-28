@@ -205,7 +205,7 @@
    "unproved_reason": "해임일이 판결문에 없어 제3호 시행(2005. 7. 1.) 뒤의 해임인지 사실로 확인할 수 없고, 감액한 급여분이 급여 전체인지 말하는 문장도 없다. 급여 전체이고 해임일이 그 뒤이면 감액사유에 해당한다는 것만 부분증명했다. 다툰 점인 금품을 준 행위는 부분증명에 들어 있다.",
    "partial": {
     "goal": "w.part = some .whole → (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended",
-    "proof": "intro hp h\nobtain ⟨d, hd⟩ := hf.f2\nexact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)"
+    "proof": "intro hp h\nobtain ⟨d, hd⟩ := hf.f2\nexact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, Or.inl hp, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)"
    },
    "model": "reason := some .removal\nremovedOn := some 20150101\nmisconducts := some [.gave .dutyOrPost]\nscheme := some .civil",
    "same_case_doctrine": [

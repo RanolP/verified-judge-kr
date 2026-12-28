@@ -17,7 +17,7 @@ def convict (fin : Date) (from_ : Month) (to : Month) : World :=
     pay := some .pension, dueFrom := some from_, dueTo := some (.until_ to), suitStage := some .pending }
 
 theorem ground (fin : Date) (a b : Month) (t : Text) : SentenceGround (convict fin a b) t := by
-  refine ⟨rfl, Or.inr ⟨fin, rfl⟩, ⟨_, rfl, _, List.mem_singleton.mpr rfl, trivial, ?_⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩
+  refine ⟨rfl, Or.inr ⟨fin, rfl⟩, ⟨_, rfl, _, List.mem_singleton.mpr rfl, Or.inl rfl, ?_⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩
   intro _ h; simp [ExemptNegligence] at h
 
 /-- 2008. 12.분은 구법으로 감액하고, 2009. 1.분과 2009. 12.분은 감액하지 못하며, 2010. 1.분부터 다시 감액한다. -/
@@ -47,7 +47,7 @@ def offDuty : World :=
     penalty := some .imprisonment, final := some true
     crimes := some [⟨.inService, .negligentOffDuty, false⟩] }
 example : SentenceGround offDuty .old :=
-  ⟨rfl, Or.inl rfl, ⟨_, rfl, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩
+  ⟨rfl, Or.inl rfl, ⟨_, rfl, _, List.mem_singleton.mpr rfl, Or.inl rfl, fun h => by cases h⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩
 example : ¬ SentenceGround offDuty .amended := by
   rintro ⟨_, _, ⟨cs, h, c, hc, hk⟩, _⟩
   simp [offDuty] at h; subst h
@@ -55,9 +55,9 @@ example : ¬ SentenceGround offDuty .amended := by
   exact hk.2 rfl (Or.inl rfl)
 
 /-- 퇴직일 당일의 범행은 재직 중이 아니고 전날의 범행은 재직 중이다(퇴직일 0시에 신분을 잃는다). -/
-def w0 : World := { World.base with hiredOn := some 20000101, exit := some (.actual 20090430) }
-example : InService w0 ⟨.dated 20090429 20090429, .intent, false⟩ := by simp [InService, w0, Exit.date]
-example : ¬ InService w0 ⟨.dated 20090430 20090430, .intent, false⟩ := by simp [InService, w0, Exit.date]
+def w0 : World := { World.base with part := some .whole, hiredOn := some 20000101, exit := some (.actual 20090430) }
+example : InService w0 ⟨.dated 20090429 20090429, .intent, false⟩ := by simp [InService, ReachesPart, w0, Exit.date]
+example : ¬ InService w0 ⟨.dated 20090430 20090430, .intent, false⟩ := by simp [InService, ReachesPart, w0, Exit.date]
 
 /-- 시효: 1983. 11. 15. 퇴직이면 1988. 11. 15.의 청구는 기간 안이고 11. 16.의 청구는 늦다. -/
 def exited (acts : List Act) : World :=
@@ -97,18 +97,18 @@ def expelled : World :=
     scheme := some .civil, part := some .whole, reason := some .expulsion, expelledOn := some 20200615
     pay := some .pension }
 example : ¬ ReducedAt expelled 202006 := by
-  simp [ReducedAt, Governs, DisciplineReached, expelled, World.base]
+  simp [ReducedAt, ExpulsionGround, ReachesPart, Governs, DisciplineReached, expelled, World.base]
 example : ReducedAt expelled 202007 := by
-  simp [ReducedAt, Governs, DisciplineReached, expelled, World.base]
+  simp [ReducedAt, ExpulsionGround, ReachesPart, Governs, DisciplineReached, expelled, World.base]
 
 /-- 검토에서 나온 반례: 군인이라는 사실만으로 감액사유가 없다는 결론은 나오지 않는다. -/
 example : ∃ w : World, w.scheme = some .military ∧ w.part = some .whole ∧ w.reason = some .sentence ∧ Ground w .old :=
   ⟨{ offDuty with scheme := some .military, militaryReduction := True }, rfl, rfl, rfl,
-    Or.inl ⟨rfl, rfl, Or.inl rfl, ⟨_, rfl, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩,
+    Or.inl ⟨rfl, rfl, Or.inl rfl, ⟨_, rfl, _, List.mem_singleton.mpr rfl, Or.inl rfl, fun h => by cases h⟩,
       Or.inr (Or.inl ⟨Or.inl ⟨rfl, rfl⟩, trivial⟩)⟩⟩
 
 /-- 검토에서 나온 반례: 공무원으로 퇴직했다는 것만으로 합산한 군 복무기간분까지 공무원연금법으로 감액됐다(99두7258). -/
-def civilWithPrior (s : Scheme) : World := { convict 20080310 200804 200812 with part := some (.prior s) }
+def civilWithPrior (s : Scheme) : World := { convict 20080310 200804 200812 with part := some (.prior s), causeReachesPrior := True }
 example : ¬ Ground (civilWithPrior .military) .old := by
   simp [Ground, SentenceGround, RoleOk, Governs, civilWithPrior, convict, World.base]
 /-- 같은 반례: 합산한 사립학교 사무직원 기간분에 형 때문에 퇴직했을 것이라는 제한이 걸리지 않았다(2002다19933). -/
@@ -120,24 +120,42 @@ example : ¬ Ground { civilWithPrior .military with scheme := some .school, scho
 /-- 급여분이 어느 기간의 것인지 모르면 공무원이라는 것만으로 감액사유가 나오지 않는다. -/
 example : ¬ RoleOk { World.base with scheme := some .civil } := by simp [RoleOk, Governs, World.base]
 
+/-- 검토에서 나온 반례: 공무원 기간을 합산한 사립학교 교직원이 합산 뒤에 한 범행으로 공무원연금법의 종전 부분까지
+감액사유가 됐다. 이제 `causeReachesPrior`를 정하지 않으면 어느 쪽 결론도 나오지 않는다. -/
+def schoolWithCivil (reaches : Prop) : World :=
+  { convict 20080310 200804 200812 with
+    scheme := some .school, part := some (.prior .civil), causeReachesPrior := reaches }
+example : ¬ Ground (schoolWithCivil False) .old := by
+  simp [Ground, SentenceGround, Counts, InService, ReachesPart, schoolWithCivil, convict, World.base]
+example : Ground (schoolWithCivil True) .old := by
+  simp [Ground, SentenceGround, Counts, InService, ReachesPart, Final, RoleOk, Governs, schoolWithCivil, convict]
+/-- 파면과 해임도 같다. -/
+example : ¬ ExpulsionGround { schoolWithCivil False with expelledOn := some 20200615 } := by
+  simp [ExpulsionGround, ReachesPart, schoolWithCivil, convict]
+example : ¬ RemovalGround { schoolWithCivil False with removedOn := some 20200615, misconducts := some [.publicFunds] } := by
+  simp [RemovalGround, ReachesPart, schoolWithCivil, convict]
+/-- 같은 연금법의 종전 기간을 합산했으면 전체에 미친다(2007다56876). -/
+example : InService { schoolWithCivil False with part := some (.prior .school) } ⟨.inService, .intent, false⟩ := by
+  simp [InService, ReachesPart, schoolWithCivil, convict]
+
 /-- 제3호는 공무원·사립학교 급여에는 2005. 7. 1.부터의 해임에 적용한다. -/
 def removed (s : Scheme) (d : Date) (m : Misconduct) : World :=
   { World.base with
     scheme := some s, part := some .whole, reason := some .removal, removedOn := some d, misconducts := some [m] }
 example : RemovalGround (removed .civil 20050701 .publicFunds) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 example : ¬ RemovalGround (removed .civil 20050630 .publicFunds) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 example : ¬ RemovalGround (removed .civil 20081224 (.received .private_)) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 /-- 검토에서 나온 반례: 군인연금법에 해임 감액이 없던 2006. 1. 3. 해임도 공무원연금법의 날짜로 감액사유가 됐다.
 군인은 2006. 10. 4.부터의 해임에 적용한다. -/
 example : ¬ RemovalGround (removed .military 20060103 .publicFunds) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 example : ¬ RemovalGround (removed .military 20061003 .publicFunds) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 example : RemovalGround (removed .military 20061004 .publicFunds) := by
-  simp [RemovalGround, RemovalClauseApplies, Governs, Covered, removed]
+  simp [RemovalGround, RemovalClauseApplies, ReachesPart, Governs, Covered, removed]
 
 /-- 연금수급자는 합산해도 받은 연금을 반납하지 않는다. -/
 example : ¬ RepaymentDuty { World.base with merged := some true, priorBenefit := some .paidPension } := by
@@ -175,7 +193,7 @@ example : ¬ Counted { World.base with service := some .socialService, neverAppl
 
 /-- 아무 사실도 모르는 세계는 감액하지 않는 세계도, 시효가 지난 세계도 된다. 전제 없이 어느 쪽도 증명되지 않는다. -/
 example : ∃ w, Ground w .old := ⟨offDuty, Or.inl ⟨rfl, rfl, Or.inl rfl,
-  ⟨_, rfl, _, List.mem_singleton.mpr rfl, trivial, fun h => by cases h⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩⟩
+  ⟨_, rfl, _, List.mem_singleton.mpr rfl, Or.inl rfl, fun h => by cases h⟩, Or.inl (Or.inl ⟨rfl, rfl⟩)⟩⟩
 example : ∃ w, ¬ Ground w .old := ⟨World.base, by simp [Ground, World.base]⟩
 
 /-- 비율과 하한. 5년(60개월)이 경계다. -/

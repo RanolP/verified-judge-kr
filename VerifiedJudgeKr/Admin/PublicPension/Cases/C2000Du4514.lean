@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Withheld w := by
   rw [hc] at hc'; cases hc'
   obtain ⟨a, b, hab, ha⟩ := ht c hm
   simp only [InService, hab] at hs
-  obtain ⟨_, e, he, hlt⟩ := hs
+  obtain ⟨_, ⟨e, he, hlt⟩, _⟩ := hs
   rw [hf.f1] at he; cases he
   exact absurd (Nat.lt_of_le_of_lt ha hlt) (by decide)
 

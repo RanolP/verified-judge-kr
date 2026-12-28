@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : w.part = some .whole → (∀ d, w.removedOn = some d → 20050701 ≤ d) → Ground w .amended := by
   intro hp h
   obtain ⟨d, hd⟩ := hf.f2
-  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
+  exact Or.inr (Or.inr ⟨hf.f1, ⟨d, hd, Or.inl ⟨Or.inl (Or.inl ⟨hp, hf.f4⟩), h d hd⟩⟩, Or.inl hp, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)
 
 #assert_no_extra_axioms partial_holding
 

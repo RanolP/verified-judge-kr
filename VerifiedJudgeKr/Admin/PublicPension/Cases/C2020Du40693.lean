@@ -46,7 +46,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Ground w .amended := by
   refine Or.inl ⟨hf.f4, hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_cons_self _ _, ?_, ?_⟩, Or.inl (Or.inl ⟨hf.f8, hf.f3⟩)⟩
-  · exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩⟩
+  · exact ⟨⟨_, hf.f1, by decide⟩, ⟨_, hf.f2, by decide⟩, Or.inl hf.f8⟩
   · intro _ h
     simp [ExemptNegligence] at h
 

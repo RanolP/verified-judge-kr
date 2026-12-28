@@ -320,6 +320,10 @@ structure World where
   abuse : Prop
   /-- [평가] 군인연금법 제38조(구 제33조) 제1항에 따라 그 급여를 감액할 수 있다. 옛 조문을 확인하지 못해 풀지 않았다. -/
   militaryReduction : Prop
+  /-- [평가] 합산한 종전 기간의 연금법이 지금 연금법과 다를 때, 그 범행·파면·해임이 종전 기간에 대응하는 급여분에도
+  재직(복무) 중의 사유로 미친다. 합산 뒤의 사유가 종전 연금법의 부분에 미치는지 정한 조문이나 판결을 찾지 못해 풀지 않았다.
+  범행·처분이 어느 기간의 것인지 가르는 필드가 없어, 종전 기간 중의 사유도 여기서 받는다. -/
+  causeReachesPrior : Prop
   /-- [평가] 급여사유가 2009. 1. 1. 전에 생긴 일시금이나 그 전의 급여분을, 그날 뒤에 확정되거나 지급할 때에도 구법에 따라 감액할 수 있다. -/
   oldTextSurvives : Prop
   /-- [평가] 신청기한 조문을 확인하지 못한 시기(1996. 1. 1. 전, 2007. 11. 5. 뒤 2021. 3. 16. 전)의 신청이 기한을 지켰다. -/
@@ -345,13 +349,22 @@ inductive Text
   | amended
   deriving Repr, DecidableEq
 
-/-- 재직 중의 범행이다. 직무와 관련이 있는지는 묻지 않는다([법리] 95누14046).
+/-- 그 사람에게 생긴 사유가 문제된 급여분에 미친다.
+* 지금 연금법의 급여분이면 미친다.
+* 같은 연금법의 종전 기간을 합산했으면 연속해 재직한 것으로 보아 미친다([법리] 2007다56876).
+* 다른 연금법의 종전 기간이면 `causeReachesPrior`를 받는다. 99두7258·2014다234032는 그 부분을 종전 연금법이 정한다는 데서
+  그치고, 합산 뒤의 범행이 그 법의 "재직(복무) 중의 사유"인지는 말하지 않는다. 그래서 어느 쪽 결론도 나오지 않는다. -/
+def ReachesPart (w : World) : Prop :=
+  w.part = some .whole ∨ ∃ s, w.part = some (.prior s) ∧ (w.scheme = some s ∨ w.causeReachesPrior)
+
+/-- 문제된 급여분에 대하여 재직 중의 범행이다(`ReachesPart`). 직무와 관련이 있는지는 묻지 않는다([법리] 95누14046).
 * 날짜로 볼 때는 임용일부터 퇴직일 전날까지와 겹치면 된다. 퇴직일은 그날 0시에 신분을 잃는다([법리] 85누531).
 * [법리] 해임되어 공무를 맡지 않던 기간은 뒤에 해임이 취소되어도 재직 중이 아니다(2005두3646). -/
 def InService (w : World) (c : Crime) : Prop :=
   match c.time with
-  | .dated a b => (∃ h, w.hiredOn = some h ∧ h ≤ b) ∧ (∃ e, w.exit = some e ∧ a < e.date)
-  | .inService => True
+  | .dated a b => (∃ h, w.hiredOn = some h ∧ h ≤ b) ∧ (∃ e, w.exit = some e ∧ a < e.date) ∧
+      ReachesPart w
+  | .inService => ReachesPart w
   | .afterExit => False
   | .whileRemoved => False
 
@@ -395,7 +408,7 @@ def SentenceGround (w : World) (t : Text) : Prop :=
 /-! ## 2. 파면·해임에 따른 감액사유: 제65조 제1항 제2호·제3호 -/
 
 /-- 제2호: 징계에 의하여 파면되었다. 파면처분이 취소되거나 무효가 되지 않은 경우만 `expelledOn`에 적는다. -/
-def ExpulsionGround (w : World) : Prop := ∃ d, w.expelledOn = some d
+def ExpulsionGround (w : World) : Prop := (∃ d, w.expelledOn = some d) ∧ ReachesPart w
 
 /-- 징계사유 하나가 제3호의 금품·향응 수수나 공금의 횡령·유용이다.
 [법리] 금품 수수는 받는 것과 주는 것을 모두 말하고, 자기 지위·직무에 관한 청탁을 위해 준 것도 든다(2017두46127).
@@ -421,7 +434,7 @@ def RemovalClauseApplies (w : World) (d : Date) : Prop :=
 [법리] 여러 징계사유가 겹칠 때 금품·공금 사유가 주된 사유도 아니고 그것만으로 해임할 정도도 아니면
 제3호에 해당하지 않는다(2011두11488). -/
 def RemovalGround (w : World) : Prop :=
-  (∃ d, w.removedOn = some d ∧ RemovalClauseApplies w d) ∧
+  (∃ d, w.removedOn = some d ∧ RemovalClauseApplies w d) ∧ ReachesPart w ∧
   ∃ ms, w.misconducts = some ms ∧ (∃ m ∈ ms, Covered w m) ∧
     ((∀ m ∈ ms, Covered w m) ∨ w.mainReason ∨ w.sufficientAlone)
 
@@ -475,7 +488,7 @@ def ReducedAt (w : World) (m : Month) : Prop :=
   (Governs w .military ∧ w.militaryReduction) ∨
   ((Governs w .civil ∨ Governs w .school) ∧
     ((w.reason = some .sentence ∧ SentenceReduces w m) ∨
-     (w.reason = some .expulsion ∧ ∃ d, w.expelledOn = some d ∧ DisciplineReached w d m) ∨
+     (w.reason = some .expulsion ∧ ExpulsionGround w ∧ ∃ d, w.expelledOn = some d ∧ DisciplineReached w d m) ∨
      (w.reason = some .removal ∧ RemovalGround w ∧ ∃ d, w.removedOn = some d ∧ DisciplineReached w d m)))
 
 /-- 달 `m`이 문제된 급여분에 든다. -/
@@ -775,6 +788,7 @@ def World.base : World where
   stabilityPrevails := False
   abuse := False
   militaryReduction := False
+  causeReachesPrior := False
   oldTextSurvives := False
   deadlineMet := False
   otherSocialService := False

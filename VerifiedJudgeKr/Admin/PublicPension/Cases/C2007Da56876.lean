@@ -54,7 +54,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ReducedThroughout w := by
   obtain ⟨b, hb, h1, h2⟩ := hf.f10
   refine reducedThroughout_old w hf.f4 (Or.inr (Or.inr hf.f2)) hf.f8 hf.f6 (by decide) hf.f9 (by decide) hb h1 (Nat.lt_of_le_of_lt h2 (by decide)) ?_
-  refine ⟨hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_singleton.mpr rfl, trivial, ?_⟩, Or.inr (Or.inr ⟨Or.inr hf.f2, Or.inl hf.f3⟩)⟩
+  refine ⟨hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_singleton.mpr rfl, Or.inr ⟨_, hf.f2, Or.inl hf.f1⟩, ?_⟩, Or.inr (Or.inr ⟨Or.inr hf.f2, Or.inl hf.f3⟩)⟩
   intro h
   cases h
 

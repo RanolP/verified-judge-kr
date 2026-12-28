@@ -75,12 +75,14 @@
   "stabilityPrevails",
   "abuse",
   "militaryReduction",
+  "causeReachesPrior",
   "oldTextSurvives",
   "deadlineMet",
   "otherSocialService",
   "lateApplicant"
  ],
  "rule_predicates": [
+  "ReachesPart",
   "InService",
   "ExemptNegligence",
   "Counts",
