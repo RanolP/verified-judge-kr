@@ -41,7 +41,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.sealAuthorized
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FormVoid w := by
-  exact not_formVoid_of_met w ⟨Or.inl hf.f1, ha.a1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩)⟩
+  exact not_formVoid_of_met w ⟨ha.a1, Or.inl ⟨hf.f1, Or.inr (Or.inr ⟨hf.f2, ha.a2⟩)⟩⟩
 
 #assert_no_extra_axioms holding
 

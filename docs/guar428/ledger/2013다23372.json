@@ -345,8 +345,8 @@
    "unproved_kind": "other",
    "unproved_reason": "순환. 다툰 점이 차용증에 보증의 의사가 표시되었는지이고 법원의 답이 곧 평가 술어 expresses 하나다. 이를 판단 전제로 받으면 결론을 되풀이하게 되어 받지 않았다. 서면, 자필 서명, 전자적 형태가 아님은 사실에서 부분 증명했다.",
    "partial": {
-    "goal": "InWriting w ∧ Signed w",
-    "proof": "exact ⟨Or.inl hf.f2, hf.f3⟩"
+    "goal": "w.writing = true ∧ Signed w",
+    "proof": "exact ⟨hf.f2, hf.f3⟩"
    },
    "model": "madeOn := 20100331\nwriting := true\nsignMark := .self",
    "note": "보증일은 피고가 500만 원 대여시(s20)에 서명했다는 인정과 대여일(s18)을 합쳐 옮겼다. 명판이 찍힌 차용증의 그 옆에 직접 이름을 썼다는 인정에서 종이 문서이고 전자적 형태가 아니라고 옮겼다. 원심(a15, a16)의 인정사실도 같다. 피고가 소외 회사의 이사 직함을 사용했다는 인정이 있으나 대법원은 특별법 적용 제외(제2조 제1호)를 판단하지 않았고, 직함 사용은 이사라는 인정이 아니어서 officer로 옮기지 않았다.",

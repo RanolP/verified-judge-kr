@@ -25,47 +25,47 @@ example : CivilRegime { World.base with madeOn := 20150101, renewed := true, ren
   simp [CivilRegime, FromDate, World.base, civilFrom]
 -- 그 사이의 계약은 옛 특별법 제3조로 무효가 되고, 기업의 이사가 한 보증은 무효가 되지 않는다.
 example : FormVoid { World.base with madeOn := 20160203 } := by
-  simp [FormVoid, FormRegime, FormMet, InWriting, CivilRegime, FromDate, SpecialRegime, Excluded, World.base, civilFrom, specialFrom]
+  simp [FormVoid, FormRegime, FormMet, ElectronicWriting, CivilRegime, FromDate, SpecialRegime, Excluded, World.base, civilFrom, specialFrom]
 example : ¬ FormVoid { World.base with madeOn := 20160203, debtorEnterprise := true, officer := true } := by
   simp [FormVoid, FormRegime, CivilRegime, FromDate, SpecialRegime, Excluded, World.base, civilFrom]
 -- 시행 후에는 이사가 한 보증도 서면이 없으면 무효다.
 example : FormVoid { World.base with madeOn := 20160204, debtorEnterprise := true, officer := true } := by
-  simp [FormVoid, FormRegime, FormMet, InWriting, CivilRegime, FromDate, World.base, civilFrom]
+  simp [FormVoid, FormRegime, FormMet, ElectronicWriting, CivilRegime, FromDate, World.base, civilFrom]
 -- 특별법 시행 전에는 서면이 없어도 무효가 아니다.
 example : ¬ FormVoid { World.base with madeOn := 20080921 } := by
   simp [FormVoid, FormRegime, CivilRegime, FromDate, SpecialRegime, World.base, civilFrom, specialFrom]
 
 /-! ## 방식 -/
 
-example : ¬ FormVoid signed := not_formVoid_of_met _ (by simp [FormMet, InWriting, Signed, signed, World.base])
+example : ¬ FormVoid signed := not_formVoid_of_met _ (by simp [FormMet, ElectronicWriting, Signed, signed, World.base])
 -- 남이 대신 쓴 서명은 서명이 아니다.
 example : FormVoid { signed with signMark := .other } := by
-  simp [FormVoid, FormRegime, FormMet, InWriting, Signed, Sealed, CivilRegime, FromDate, signed, World.base, civilFrom]
+  simp [FormVoid, FormRegime, FormMet, ElectronicWriting, Signed, Sealed, CivilRegime, FromDate, signed, World.base, civilFrom]
 -- 권한 있는 사람이 대행한 기명날인은 된다. 권한이 없으면 안 된다.
 example : ¬ FormVoid { signed with signMark := .absent, sealMark := .other, sealAuthorized := True } :=
-  not_formVoid_of_met _ (by simp [FormMet, Sealed, InWriting, signed, World.base])
+  not_formVoid_of_met _ (by simp [FormMet, Sealed, ElectronicWriting, signed, World.base])
 example : FormVoid { signed with signMark := .absent, sealMark := .other } := by
-  simp [FormVoid, FormRegime, FormMet, InWriting, Signed, Sealed, CivilRegime, FromDate, signed, World.base, civilFrom]
+  simp [FormVoid, FormRegime, FormMet, ElectronicWriting, Signed, Sealed, CivilRegime, FromDate, signed, World.base, civilFrom]
 -- 전자문서만 있으면 민법 시행 뒤에는 효력이 없다. 영업으로 작성한 전자문서는 서면으로 본다.
 def eDoc : World := { signed with writing := false, electronic := true }
 example : FormVoid eDoc := by
-  simp [FormVoid, FormRegime, FormMet, InWriting, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom]
-example : ¬ FormVoid { eDoc with eBusiness := True } := not_formVoid_of_met _ (by
-  simp [FormMet, InWriting, Signed, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom])
+  simp [FormVoid, FormRegime, FormMet, ElectronicWriting, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom]
+example : ¬ FormVoid { eDoc with eBusiness := True, eSigned := True } := not_formVoid_of_met _ (by
+  simp [FormMet, ElectronicWriting, Signed, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom])
 -- 종이 서면에 서명했으면 전자문서가 더 있어도 무효가 아니다.
 example : ¬ FormVoid { signed with electronic := true } := not_formVoid_of_met _ (by
-  simp [FormMet, InWriting, Signed, signed, World.base])
+  simp [FormMet, ElectronicWriting, Signed, signed, World.base])
 -- 2016. 2. 4. 전의 전자문서는 유효도 무효도 정하지 않는다.
 example : ¬ ∀ w : World, w.madeOn = 20150101 → w.electronic = true → SpecialRegime w → FormVoid w := fun h =>
-  (h { eDoc with madeOn := 20150101, electronicOkBefore2016 := True } rfl rfl
+  (h { eDoc with madeOn := 20150101, electronicOkBefore2016 := True, eSigned := True } rfl rfl
     (by simp [SpecialRegime, FromDate, Excluded, eDoc, signed, World.base, specialFrom])).2
-    (by simp [FormMet, InWriting, Signed, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom])
+    (by simp [FormMet, ElectronicWriting, Signed, CivilRegime, FromDate, eDoc, signed, World.base, civilFrom])
 -- 서명만 알고 나머지를 모르면 유효도 무효도 나오지 않는다.
 example : ¬ ∀ w : World, w.signMark = .self → FormVoid w := fun h =>
-  h signed rfl |>.2 (by simp [FormMet, Signed, InWriting, signed, World.base])
+  h signed rfl |>.2 (by simp [FormMet, Signed, ElectronicWriting, signed, World.base])
 example : ¬ ∀ w : World, w.signMark = .self → ¬ FormVoid w := fun h =>
   h { World.base with signMark := .self } rfl (by
-    simp [FormVoid, FormRegime, FormMet, InWriting, CivilRegime, FromDate, World.base, civilFrom])
+    simp [FormVoid, FormRegime, FormMet, ElectronicWriting, CivilRegime, FromDate, World.base, civilFrom])
 
 /-! ## 최고액 -/
 
@@ -127,23 +127,28 @@ example : MayReduce { late with madeOn := 20160204 } := by
 
 /-! ## 부종성 -/
 
-example : Reduced { World.base with principal := 50, burden := 100 } :=
-  ⟨50, Or.inr (Or.inl ⟨by simp [PlanException, World.base], by decide, rfl⟩), by decide⟩
+example : Reduced { World.base with principal := 50, burden := 100 } := by
+  simp [Reduced, PlanException, World.base]
 -- 같은 액이면 줄지 않는다.
 example : ¬ Reduced { World.base with principal := 100, burden := 100 } := by
-  simp [Reduced, ceilingAmount, PlanException, World.base]
+  simp [Reduced, PlanException, World.base]
 -- 회생계획의 감면은 보증채무에 미치지 않지만 변제된 만큼은 줄어든다.
 example : ¬ Reduced { World.base with cut := .plan, principal := 50, uncutPrincipal := 100, burden := 100 } := by
-  simp [Reduced, ceilingAmount, PlanException, World.base]
-example : Reduced { World.base with cut := .plan, principal := 50, uncutPrincipal := 80, burden := 100 } :=
-  ⟨80, Or.inl ⟨by simp [PlanException, World.base], rfl⟩, by decide⟩
+  simp [Reduced, PlanException, World.base]
+example : Reduced { World.base with cut := .plan, principal := 50, uncutPrincipal := 80, burden := 100 } := by
+  simp [Reduced, PlanException, World.base]
 -- 기금 특칙은 2013. 5. 28.부터 인가된 회생계획에만 미치고, 정리계획에는 미치지 않는다.
 def fund : World := { World.base with cut := .plan, nationalFund := true, fundReduction := True }
 example : CutReaches { fund with planOn := 20130528 } := by simp [CutReaches, PlanException, fund, World.base, fundFrom]
 example : ¬ CutReaches { fund with planOn := 20130527 } := by simp [CutReaches, PlanException, fund, World.base, fundFrom]
--- 기금 특칙은 같은 비율로 줄인다: 주채무 100이 50이 되면 50을 보증한 사람은 25를 진다.
-example : ceilingAmount { fund with principal := 50, uncutPrincipal := 100, burden := 50 } 25 :=
-  Or.inr (Or.inr ⟨by simp [PlanException, fund, World.base, fundFrom], rfl, by decide, by decide⟩)
+-- 기금 특칙은 같은 비율로 줄인다: 남은 주채무가 일부보증의 부담과 같거나 많아도 보증채무가 줄어든다.
+example : Reduced { fund with principal := 50, uncutPrincipal := 100, burden := 50 } := by
+  simp [Reduced, PlanException, fund, World.base, fundFrom]
+example : Reduced { fund with principal := 100, uncutPrincipal := 300, burden := 100 } := by
+  simp [Reduced, PlanException, fund, World.base, fundFrom]
+-- 계획으로 줄지 않았으면 기금이 채권자여도 줄지 않는다.
+example : ¬ Reduced { fund with principal := 100, uncutPrincipal := 100, burden := 100 } := by
+  simp [Reduced, PlanException, fund, World.base, fundFrom]
 example : ¬ CutReaches { fund with cut := .reorgPlan } := not_cutReaches_of_reorg _ rfl
 
 end VJK.Civil.Guarantee.Checks

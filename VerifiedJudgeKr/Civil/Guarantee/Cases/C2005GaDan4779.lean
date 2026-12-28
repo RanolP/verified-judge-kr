@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f3 : w.cut ≠ .plan ∧ w.cut ≠ .reorgPlan
 
 theorem holding (w : World) (hf : Findings w) : Reduced w := by
-  refine ⟨w.principal, Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, rfl⟩), ?_⟩
+  refine Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, ?_⟩)
   have h1 := hf.f1
   have h2 := hf.f2
   exact Int.lt_of_lt_of_le (by rw [h2]; decide) h1

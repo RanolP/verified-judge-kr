@@ -87,7 +87,8 @@
   "MayReduce w",
   "Reduced w",
   "¬ Reduced w",
-  "InvokeBarred w"
+  "InvokeBarred w",
+  "AfterPeriod w"
  ],
  "conclusion_ko": {
   "form_void": "방식을 갖추지 못해 보증의 효력이 없다",
@@ -125,7 +126,8 @@
   "electronicOkBefore2016",
   "invokeBarredBefore2016",
   "fixedDebt",
-  "overAfterOldRenewal"
+  "overAfterOldRenewal",
+  "eSigned"
  ],
  "rule_predicates": [
   "CivilRegime",
@@ -151,7 +153,6 @@
   "MayReduce",
   "PlanException",
   "CutReaches",
-  "ceilingAmount",
   "Reduced",
   "Extinguished",
   "specialFrom",
@@ -159,9 +160,9 @@
   "civilFrom",
   "fundFrom",
   "FromDate",
-  "InWriting",
   "yearsEnd",
-  "leap"
+  "leap",
+  "ElectronicWriting"
  ],
  "doctrines": {
   "form_by_purpose": {

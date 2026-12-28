@@ -58,10 +58,12 @@ structure World where
   /-- 자기 재산의 한도에서만 책임지는 물상보증이 아니라 보증채무를 지는 약정이다. -/
   personal : Bool
   -- 방식
-  /-- 보증에 관한 서면(종이 문서)이 있다. -/
+  /-- 보증에 관한 서면(종이 문서)이 있다. 갱신한 계약이면 갱신에 관한 서면을 말한다. -/
   writing : Bool
   /-- 보증의 의사가 전자문서로 표시되었다. -/
   electronic : Bool
+  /-- [평가] 그 전자문서에 제428조의2의 서명으로 볼 전자서명이 있다. 어떤 전자서명이 그런지는 확인하지 못했다. -/
+  eSigned : Prop
   /-- [평가] 그 전자문서는 보증인이 자기의 영업 또는 사업으로 작성한 것이다(전자문서 및 전자거래 기본법 제4조 제2항). -/
   eBusiness : Prop
   /-- 서면의 보증인 이름을 누가 자필로 썼는지. -/
@@ -101,9 +103,9 @@ structure World where
   /-- 주채무가 금전채무다. -/
   moneyDebt : Bool
   -- 보증기간
-  /-- 보증기간의 약정이 있다. -/
+  /-- 마지막으로 체결하거나 갱신한 때에 보증기간의 약정이 있었다. -/
   periodAgreed : Bool
-  /-- 약정한 보증기간의 말일. 약정이 있을 때만 뜻이 있다. -/
+  /-- 그 약정에 따른 보증기간의 말일. 약정이 있을 때만 뜻이 있다. -/
   periodEnd : Date
   /-- 갱신한 계약에서, 처음 체결할 때의 보증기간(년). 달 단위로 정한 기간은 나타내지 못한다. -/
   firstYears : Nat
@@ -194,15 +196,16 @@ def Signed (w : World) : Prop := w.signMark = .self
 /-- 보증인의 기명날인이 있다. [법리] 권한을 받은 사람이 대행해도 된다(2018다282473). -/
 def Sealed (w : World) : Prop := w.sealMark = .self ∨ (w.sealMark = .other ∧ w.sealAuthorized)
 
-/-- 서면이 있다: 종이 문서이거나, 서면으로 보는 전자문서다. 전자적 형태의 보증은 효력이 없으나(민법 제428조의2
-제1항 단서), 보증인이 자기의 영업·사업으로 작성한 전자문서는 서면으로 본다(전자문서 및 전자거래 기본법 제4조 제2항,
-법률 제13768호, 2016. 2. 4. 시행). 종이 서면을 따로 갖췄으면 전자문서가 더 있어도 상관없다. -/
-def InWriting (w : World) : Prop :=
-  w.writing = true ∨
-  (w.electronic = true ∧ ((CivilRegime w ∧ w.eBusiness) ∨ (¬ CivilRegime w ∧ w.electronicOkBefore2016)))
+/-- 서면으로 보는 전자문서가 있다. 전자적 형태의 보증은 효력이 없으나(민법 제428조의2 제1항 단서), 보증인이 자기의
+영업·사업으로 작성한 전자문서는 서면으로 본다(전자문서 및 전자거래 기본법 제4조 제2항, 법률 제13768호, 2016. 2. 4. 시행). -/
+def ElectronicWriting (w : World) : Prop :=
+  w.electronic = true ∧ ((CivilRegime w ∧ w.eBusiness) ∨ (¬ CivilRegime w ∧ w.electronicOkBefore2016))
 
-/-- 방식을 갖췄다(제1항). 불리한 변경(제2항)도 변경의 서면에 같은 요건을 요구하지만, 변경만 무효가 되므로 따로 옮기지 않았다. -/
-def FormMet (w : World) : Prop := InWriting w ∧ w.expresses ∧ (Signed w ∨ Sealed w)
+/-- 방식을 갖췄다(제1항): 보증의 의사가 표시된 종이 서면에 서명이나 기명날인이 있거나, 서면으로 보는 전자문서에 전자서명이 있다.
+종이 서면을 갖췄으면 전자문서가 더 있어도 상관없다. 불리한 변경(제2항)도 변경의 서면에 같은 요건을 요구하지만,
+변경만 무효가 되므로 따로 옮기지 않았다. -/
+def FormMet (w : World) : Prop :=
+  w.expresses ∧ ((w.writing = true ∧ (Signed w ∨ Sealed w)) ∨ (ElectronicWriting w ∧ w.eSigned))
 
 /-- 방식을 갖추지 못해 보증의 효력이 없다. 이행한 한도에서 무효를 주장할 수 없다는 제3항은 `InvokeBarred`가 본다.
 그래서 `FormVoid w`만 증명한 것은 약한 목표다. -/
@@ -253,7 +256,8 @@ def Presumed (w : World) : Prop :=
 /-- 청구된 주채무가 보증기간이 끝난 뒤에 발생해 보증책임이 미치지 않는다.
 [법리] 제7조 제1항의 보증기간은 보증책임을 지는 주채무의 발생기간이고 보증채무의 존속기간이 아니다(2018다42231).
 그래서 청구한 날이 아니라 주채무가 발생한 날을 본다. 기간 안에 이행기가 오거나 보증사고가 나야 책임지기로 한
-은행 지급보증 같은 약정은 다루지 않는다. 판결이 말한 "특별한 사정"도 보지 않는다. -/
+은행 지급보증 같은 약정은 다루지 않는다. 판결이 말한 "특별한 사정"도 보지 않는다.
+판결문이 갱신을 말하지 않으면 약정한 말일이 마지막 약정의 것인지 알 수 없으므로 `AfterPeriod w`는 약한 목표다. -/
 def AfterPeriod (w : World) : Prop :=
   (w.periodAgreed = true ∧ w.periodEnd < w.debtArose) ∨ (Presumed w ∧ presumedEnd w < w.debtArose) ∨
   (SpecialRegime w ∧ w.periodAgreed = false ∧ w.renewed = true ∧ w.renewedOn < reliefFrom ∧ w.overAfterOldRenewal)
@@ -302,16 +306,17 @@ def PlanException (w : World) : Prop :=
 보증인이 감면과 관계없이 책임지기로 한 따로의 약정이 없다는 것까지 말하지는 않으므로 약한 목표다. -/
 def CutReaches (w : World) : Prop := w.cut ≠ .absent ∧ ¬ PlanException w
 
-/-- 보증채무의 한도가 되는 액. 기금 특칙이 적용되면 연대보증채무도 주채무와 같은 비율로 줄어든다
-(나누어떨어지지 않는 액은 나타내지 못한다). -/
-def ceilingAmount (w : World) (n : Won) : Prop :=
-  (PlanException w ∧ n = w.uncutPrincipal) ∨
-  (¬ PlanException w ∧ w.cut ≠ .plan ∧ n = w.principal) ∨
-  (¬ PlanException w ∧ w.cut = .plan ∧ 0 < w.uncutPrincipal ∧ n * w.uncutPrincipal = w.burden * w.principal)
-
-/-- 보증인의 부담이 주채무보다 무거워 주채무의 한도로 줄어든다. 액만 보고 이행기·조건 같은 형태는 보지 않는다.
+/-- 보증채무의 액이 부종성에 따라 줄어든다. 액만 보고 이행기·조건 같은 형태는 보지 않는다.
+* 계획의 감면이 미치지 않는 예외이면 변제된 만큼만 줄어든 주채무(`uncutPrincipal`)를 한도로 한다.
+* 기금 특칙이 적용되면 연대보증채무도 주채무와 같은 비율로 줄어든다. 그래서 계획으로 주채무가 줄었으면 보증채무도 줄어든다.
+  줄어든 뒤의 액은 여기서 계산하지 않는다.
+* 그 밖에는 남은 주채무(`principal`)를 한도로 한다.
 따로의 약정이 없다는 것까지 말하지 않으므로 약한 목표다. -/
-def Reduced (w : World) : Prop := ∃ n, ceilingAmount w n ∧ n < w.burden
+def Reduced (w : World) : Prop :=
+  (PlanException w ∧ w.uncutPrincipal < w.burden) ∨
+  (¬ PlanException w ∧ w.cut ≠ .plan ∧ w.principal < w.burden) ∨
+  (¬ PlanException w ∧ w.cut = .plan ∧
+    (w.uncutPrincipal < w.burden ∨ (0 < w.burden ∧ w.principal < w.uncutPrincipal)))
 
 /-- 주채무의 변경으로 보증채무가 소멸한다.
 [법리] 보증인의 동의 없이 주채무가 바뀌어 실질적 동일성을 잃으면 소멸하고, 동일성이 있으면 가중된 때는
@@ -341,10 +346,11 @@ theorem not_formVoid_of_met (w : World) (h : FormMet w) : ¬ FormVoid w := fun v
 
 /-- 종이 서면도 전자문서도 없으면 방식을 갖추지 못했다. -/
 theorem not_formMet_of_no_writing (w : World) (h : w.writing = false) (he : w.electronic = false) : ¬ FormMet w :=
-  fun m => m.1.elim (fun a => by rw [h] at a; cases a) fun a => by have := a.1; rw [he] at this; cases this
+  fun m => m.2.elim (fun a => by have := a.1; rw [h] at this; cases this)
+    fun a => by have := a.1.1; rw [he] at this; cases this
 
 /-- 보증의 의사가 서면에 표시되지 않았으면 방식을 갖추지 못했다. -/
-theorem not_formMet_of_not_expressed (w : World) (h : ¬ w.expresses) : ¬ FormMet w := fun m => h m.2.1
+theorem not_formMet_of_not_expressed (w : World) (h : ¬ w.expresses) : ¬ FormMet w := fun m => h m.1
 
 theorem not_capVoid_of_specified (w : World) (h : CapSpecified w) : ¬ CapVoid w := fun v => v.2.2 h
 
@@ -368,6 +374,7 @@ def World.base : World where
   personal := true
   writing := false
   electronic := false
+  eSigned := False
   eBusiness := False
   signMark := .absent
   sealMark := .absent
