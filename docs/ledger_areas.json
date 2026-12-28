@@ -59,7 +59,8 @@
   "nts15",
   "gift2",
   "defamation",
-  "copyright"
+  "copyright",
+  "coown265"
  ],
  "areas": {
   "acq10": {
@@ -1181,6 +1182,15 @@
     "holdout.tsv",
     "validation.tsv"
    ]
+  },
+  "coown265": {
+   "lean_dir": "VerifiedJudgeKr/Civil/CoOwnership",
+   "rules_module": "VerifiedJudgeKr.Civil.CoOwnership.Rules",
+   "lean_ns": "VJK.Civil.CoOwnership",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/coown265",
+   "rows": 0,
+   "tsv": []
   }
  }
 }
