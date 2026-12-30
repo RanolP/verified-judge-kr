@@ -157,3 +157,5 @@ import VerifiedJudgeKr.Admin.MedicalLicense.Tests
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases
 import VerifiedJudgeKr.Admin.MilitaryService.Rules
 import VerifiedJudgeKr.Admin.MilitaryService.Cases
+import VerifiedJudgeKr.Labor.MinimumWage.Rules
+import VerifiedJudgeKr.Labor.MinimumWage.Cases
