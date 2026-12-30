@@ -123,3 +123,5 @@ import VerifiedJudgeKr.Gift.Scope.Rules
 import VerifiedJudgeKr.Gift.Scope.Cases
 import VerifiedJudgeKr.Admin.AppealPeriod.Rules
 import VerifiedJudgeKr.Admin.AppealPeriod.Cases
+import VerifiedJudgeKr.Admin.Procedure.Rules
+import VerifiedJudgeKr.Admin.Procedure.Cases

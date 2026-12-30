@@ -60,7 +60,8 @@
   "gift2",
   "defamation",
   "copyright",
-  "admappeal27"
+  "admappeal27",
+  "admproc21"
  ],
  "areas": {
   "acq10": {
@@ -1190,6 +1191,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/admappeal27",
    "rows": 0,
+   "tsv": []
+  },
+  "admproc21": {
+   "lean_dir": "VerifiedJudgeKr/Admin/Procedure",
+   "rules_module": "VerifiedJudgeKr.Admin.Procedure.Rules",
+   "lean_ns": "VJK.Admin.Procedure",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/admproc21",
+   "rows": 87,
    "tsv": []
   }
  }
