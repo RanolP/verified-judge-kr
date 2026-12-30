@@ -1,0 +1,180 @@
+{
+ "case": "82도2103",
+ "area": "badcheck2",
+ "module": "C82Do2103",
+ "source": "형사/대법원/대법원_1983-06-14_82도2103.md",
+ "source_sha256": "bb332f6bb62266580d5d91e48035b2ccba91ad4fe6c35bcf5ac624f9cd63f24b",
+ "court": "대법원",
+ "date": "1983-06-14",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방법원 1982.7.1 선고 82노1937 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  검사의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결이 거시한 적법한 증거를 기록에 대조하여 살펴보면,",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "피고인은 1981.6.22경 자기가 경영하던",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "동성전기건설주식회사를 원심 공동피고인",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "김균태,",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "동 박기호,",
+   "class": "fact"
+  },
+  {
+   "id": "s13",
+   "text": "동 정영식 등에게 양도함에 있어 동인들이 피고인이 쓰다 남은 이 사건 수표 7매를 포함한 당좌수표 16매와 대표이사 직인을 건네주면 이를 은행에 반납하고 새로운 대표이사 명의로 당좌 거래명의를 변경하겠다고 말하므로 피고인은 이를 믿고 위 수표 16매를 그 작성명의자란에",
+   "class": "fact"
+  },
+  {
+   "id": "s14",
+   "text": "동성전기건설주식회사 대표이사",
+   "class": "fact"
+  },
+  {
+   "id": "s15",
+   "text": "노남우피고인",
+   "class": "fact"
+  },
+  {
+   "id": "s16",
+   "text": ")라는 고무 명판이 찍힌 채로 피고인이 사용하던 대표이사 직인과 함께",
+   "class": "fact"
+  },
+  {
+   "id": "s17",
+   "text": "위 정영식 등에게 교부하였던 바, 그후",
+   "class": "fact"
+  },
+  {
+   "id": "s18",
+   "text": "위 정영식 등은 피고인 모르게 위 16매의 수표중 이 사건 7매의 수표에 액면금액을 기재하고 보관중이던 위 대표이사 직인을 날인하여 피고인 명의의 이 사건 7매의 수표를 발행한 사실",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "을 인정하기에 충분하다 할 것이므로 원심이 이와 같은 취지의 사실을 인정함에 있어 거친 증거취사와 그 판단과정은 정당하여 원심판결에 소론과 같은 채증법칙을 위반하여 사실을 오인한 위법이 있다 할 수 없고",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "소론의 사유만으로 이건 수표의 사용을 묵시적으로 승인한 것이라고 단정하기 어렵고부정수표단속법 제2조 제2항 위반으로 기소된 이 사건 공소사실에 관하여 원심이 이 사건 수표 7매의 발행 및 부도에 대한 피고인의 과실유무를 심리판단하지 아니하였다하여 원심판결에 무슨 위법이 있다고 할 수도 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s21",
+   "text": "논지 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "따라서 상고를 기각하기로 하여 관여법관의 일치 된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s23",
+   "text": "대법관 강우영(재판장) 김덕주 신정철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "82도2103-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "회사를 넘긴 대표이사 명의로 양수인들이 몰래 발행한 수표에 대한 책임",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s20",
+    "quote": "이건 수표의 사용을 묵시적으로 승인한 것이라고 단정하기 어렵고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "부정수표단속법 제2조 제2항 위반으로 기소된",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "피고인 모르게 위 16매의 수표중 이 사건 7매의 수표에 액면금액을 기재하고 보관중이던 위 대표이사 직인을 날인하여 피고인 명의의 이 사건 7매의 수표를 발행한 사실",
+     "prop": "w.role = some .impersonated"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "위 정영식 등은 피고인 모르게",
+     "prop": "¬ w.conspired"
+    }
+   ],
+   "doctrines_used": [
+    "impersonated_not_drawer"
+   ],
+   "status": "proved",
+   "model": "role := some .impersonated",
+   "note": "수표 7매. 다른 사람이 피고인 모르게 발행했다는 사실인정은 대법원이 수긍했다.",
+   "same_case_doctrine": [
+    "impersonated_not_drawer"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, ha.a1])"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "case": "95도1663",
+ "area": "badcheck2",
+ "module": "C95Do1663",
+ "source": "형사/대법원/대법원_1995-11-24_95도1663.md",
+ "source_sha256": "c1dfe08b244902bc8c54f8ad430b63420d6f425804fb61c5395a0e59019aacb0",
+ "court": "대법원",
+ "date": "1995-11-24",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "2항,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "수표법 제3조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상고인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울지방법원  1995. 6. 15. 선고 95노242 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "1.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "가계수표 용지에 부동문자로 인쇄되어 있는 '30만 원 이하' 등의 문언은 지급은행이 사전에 발행인과의 사이에 체결한 수표계약에 근거하여 기재한 것으로서 이는 단지 수표계약의 일부 내용을 제3자가 알 수 있도록 수표 문면에 기재한 것에 지나지 아니하다 할 것인데, 한편",
+   "class": "law"
+  },
+  {
+   "id": "s10",
+   "text": "수표법 제3조 단서에 의하면 수표자금에 관한 수표계약에 위반하여 수표를 발행한 경우에도 수표로서의 효력에는 영향을 미치지 아니하므로, 위 발행 한도액을 초과하여 발행한 가계수표도 수표로서의 효력에는 아무런 영향이 없는 것이다",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "(",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "당원 1995. 8. 22. 선고 95다10945 판결 참조).",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "따라서 피고인이 1장당 발행금액을 초과한 금액을 기재하여 가계수표를 발행하였다 하더라도 피고인은 위 수표가 지급되지 아니한 데에 대한 책임을 면할 수 없는 것이므로 이 점에 관한 상고이유의 주장은 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "2. 그리고 이 사건 수표가 피고인의 의사에 의하여 발행되어 거래의 유통에 제공된 이상 가사 피고인의 주장과 같이 소외 홍성옥이 이 사건 수표를 가져가 사용한 다음 결제하여 주지 아니함으로써 결국 부도가 발생하게 된 것이라 하더라도 인적항변 사유에 불과한 위 사정의 존부 여하에 따라 이 사건 수표의 대외적 효력에 어떠한 영향을 미치는 것이 아니므로 피고인은 이 사건 수표가 지급되지 아니한 데에 대하여 책임을 면할 수 없는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "따라서 이 부분에 관한 상고이유의 주장도 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "3. 그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 이용훈(재판장) 박만호 박준서(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "95도1663-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "발행한도액을 넘은 가계수표이고 제3자가 가져가 사용했더라도 제2조 제2항의 책임을 지는지",
+   "court_conclusion": "guilty",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m3",
+     "quote": "2항",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "이 사건 수표가 피고인의 의사에 의하여 발행되어",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "발행되어 거래의 유통에 제공된 이상",
+     "prop": "w.act = some .delivered"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "issue_is_delivery"
+   ],
+   "model": "role := some .issuer\nact := some .delivered",
+   "conclusion": {
+    "src": "s14",
+    "quote": "피고인은 이 사건 수표가 지급되지 아니한 데에 대하여 책임을 면할 수 없는 것이다"
+   },
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "발행과 유통 제공은 인정되었으나 판례내용에 제시기간 안의 제시, 지급거절 사유, 발행 당시의 예견을 말하는 구절이 없다.",
+   "partial": {
+    "goal": "Drawer w ∧ Issued w",
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3⟩"
+   },
+   "note": "참조조문은 제2조 제1항과 제2항을 함께 적지만 판단은 \"지급되지 아니한 데에 대한 책임\"(제2항)이다. 발행한도액 초과와 제3자의 유용은 규칙의 요건이 아니어서 책임에 영향이 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

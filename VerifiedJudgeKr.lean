@@ -127,3 +127,5 @@ import VerifiedJudgeKr.Admin.Procedure.Rules
 import VerifiedJudgeKr.Admin.Procedure.Cases
 import VerifiedJudgeKr.Crim.AmountTier.Rules
 import VerifiedJudgeKr.Crim.AmountTier.Cases
+import VerifiedJudgeKr.Crim.BadCheck.Rules
+import VerifiedJudgeKr.Crim.BadCheck.Cases

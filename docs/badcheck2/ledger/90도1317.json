@@ -1,0 +1,154 @@
+{
+ "case": "90도1317",
+ "area": "badcheck2",
+ "module": "C90Do1317",
+ "source": "형사/대법원/대법원_1990-08-14_90도1317.md",
+ "source_sha256": "430904440e14d8ac9166747d5ba924494235625b20274e508f69cb5554383b35",
+ "court": "대법원",
+ "date": "1990-08-14",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.나.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "회사정리법 제39조 / 가.",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "부정수표단속법 제2조 제2항 / 나.",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "헌법 제11조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방법원 1990.4.20. 선고 90노311 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "발행된 수표가 제시기일에 지급이 거절되더라도 그 지급거절사유가 예금부족, 거래정지처분이나 수표계약해제 또는 해지로 인한 것이어야만",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "부정수표단속법 제2조 제2항 위반죄를 구성하는 것이고 회사정리법상의 보전처분이 있을 경우에는 그 지급을 위탁받은 은행은 예금이 있는지의 여부에 관계없이 보전처분을 이유로 당연히 지급거절을 하여야 하는 것이므로 원심이 확정한 바와 같이",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "판시 7매의 수표가 공소외 삼왕종합식품주식회사에 대한 회사정리법상의 보전처분이 있은 후에 지급제시가 되었다면 비록 은행이 지급거절사유를 예금부족으로 하였다 하더라도 그 지급거절이 회사정리법에 의하여 가해진 지급제한에 따른 것인 이상 위 수표의 발행행위는",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "부정수표단속법 제2조 제2항 위반의 범죄를 구성하지 않는다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "같은 취지에서 원심이 그 부분에 대하여 피고인에게 무죄의 선고를 한 것은 정당하고 원심의 판단은 결국 회사정리법상의 보전처분으로 인한 지급거절을 이유로 이 사건 범죄를 구성하지 아니한다고 판단하고 있는 것이므로 거기에 판결결과에 영향을 미치는 법리오해의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그리고",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "회사정리법상의 보전처분에 따른 법률적 효과로서 일체의 채무변제가 금지되고 그 결과 제시기일에 수표금이 지급되지 아니하게 된 것은 회사의 갱생을 목적으로 하는 회사정리제도의 실효를 거두기 위하여 불가피하다 할 것이므로 이를 가리켜 헌법상의 평등의 원칙에 위배되거나 법질서를 해치는 것이라고도 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "그러므로 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "대법관 안우만(재판장) 김덕주 윤관 배만운",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90도1317-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "회사정리법상 보전처분 뒤 제시되어 지급거절된 수표의 발행이 제2조 제2항의 죄가 되는지",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s11",
+    "quote": "부정수표단속법 제2조 제2항 위반의 범죄를 구성하지 않는다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m3",
+     "quote": "부정수표단속법 제2조 제2항",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "회사정리법상의 보전처분이 있은 후에 지급제시가 되었다면",
+     "prop": "w.restrainedAtPresent = some true",
+     "note": "s9가 \"원심이 확정한 바와 같이\"라고 적어 확정된 사실로 받았다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "legal_restraint"
+   ],
+   "status": "proved",
+   "note": "판시 7매의 수표. 보전처분 뒤의 제시라는 사실만 받았고, 거절이 법률상 지급제한에 따른 것이라는 판단은 규칙(이 판결의 법리)에 있다.",
+   "model": "restrainedAtPresent := some true",
+   "same_case_doctrine": [
+    "legal_restraint"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_restraint w hf.f1 hf.f2"
+  }
+ ]
+}

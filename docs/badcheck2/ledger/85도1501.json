@@ -1,0 +1,118 @@
+{
+ "case": "85도1501",
+ "area": "badcheck2",
+ "module": "C85Do1501",
+ "source": "형사/대법원/대법원_1985-09-10_85도1501.md",
+ "source_sha256": "5c04c1ac6090a8034ef380341e93c5c56e091ac972102c52a08e357cc26a0e52",
+ "court": "대법원",
+ "date": "1985-09-10",
+ "title": "부정수표단속법위반ㆍ위조유가증권행사",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제5조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "형법 제217조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1985.2.7. 선고 84노3356 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "피고인이 위조행사한 것이라는 김성수 명의의 가계수표가 원심이 확정한 바와 같이 발행인의 날인이 없는 것이라면 이는 일반인이 진정한 것으로 오신할 정도의 형식과 외관을 갖춘 수표라 할 수 없을 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지에서 피고의 소위를 부정수표단속법상의 수표위조의 기수가 된다고 볼 수 없다고 한 원심판단은 정당하고 거기에 소론과 같은 부정수표단속법상의 수표위조에 관한 법리를 오해한 위법이 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "따라서 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 강우영(재판장) 윤일영 김덕주 오성환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "85도1501-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "발행인의 날인이 없는 가계수표를 만든 것이 제5조의 수표위조인지",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s9",
+    "quote": "부정수표단속법상의 수표위조의 기수가 된다고 볼 수 없다고 한 원심판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "부정수표단속법상의 수표위조",
+     "prop": "w.charge = .forgery"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원심이 확정한 바와 같이 발행인의 날인이 없는 것",
+     "prop": "w.forgeAct = some .unsealed"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "unsealed_not_forged"
+   ],
+   "status": "proved",
+   "note": "날인이 없다는 사실만 받고, 위조의 기수가 아니라는 판단은 규칙(이 판결의 법리)에서 끌어냈다.",
+   "model": "charge := .forgery\nforgeAct := some .unsealed",
+   "same_case_doctrine": [
+    "unsealed_not_forged"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_not_forged w hf.f1 (by simp [ForgedCheck, hf.f2])"
+  }
+ ]
+}

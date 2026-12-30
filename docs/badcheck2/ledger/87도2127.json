@@ -1,0 +1,123 @@
+{
+ "case": "87도2127",
+ "area": "badcheck2",
+ "module": "C87Do2127",
+ "source": "형사/대법원/대법원_1987-11-24_87도2127.md",
+ "source_sha256": "19712e3bf92c85dec8b61c0c57e9770e959fc14a8553232823b7c61ae678fe1a",
+ "court": "대법원",
+ "date": "1987-11-24",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구지방법원 1987.9.18 선고 87노1064 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고후의 구금일수 중 60일을 본형에 산입한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "수표가 제시기일에 지급되지 아니하고 부도가 된 이상 설사 그 수표가 타인의 기망에 의하여 발행된 것이라 하더라도 수표발행인으로서는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "부정수표단속법 제2조 제2항의 죄책을 면할 수 없는 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "원심이 소론이 사취되었다고 주장하는 2매의 수표에 대하여 유죄의 선고를 한 조치는 그 결과에 있어 정당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "또, 피고인을 형 집행유예로 처단하여 달라는 소론주장은 실형을 선고한 원심양형을 다투는 취지로서 이 사건에 있어 적법한 상고이유가 될 수 없는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "논지는 결국 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "이에 상고를 기각하고, 상고후의 구금일수 중 일부를 본형에 산입하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 배석(재판장) 윤일영 최재호",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87도2127-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "타인의 기망으로 발행한 수표가 부도난 경우에도 제2조 제2항의 죄책을 지는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s11",
+    "quote": "2매의 수표에 대하여 유죄의 선고를 한 조치는 그 결과에 있어 정당하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제2조 제2항",
+     "prop": "w.charge = .dishonor"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "제시기간 준수, 지급거절 사유, 결과의 예견을 말하는 인정 구절이 없다. 법원은 기망에 의하여 발행되었더라도 부도가 된 이상 죄책을 면할 수 없다고만 했다(s9, s10).",
+   "note": "사취되었다고 주장된 수표 2매를 본다. 사취는 주장일 뿐이라 옮기지 않았다. s9는 부도가 난 것만으로 죄책을 인정하는 듯한 문언이어서, 예견을 요구하는 규칙(foresight)과 긴장이 있다.",
+   "model": "",
+   "same_case_doctrine": []
+  }
+ ]
+}

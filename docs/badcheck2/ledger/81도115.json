@@ -1,0 +1,122 @@
+{
+ "case": "81도115",
+ "area": "badcheck2",
+ "module": "C81Do115",
+ "source": "형사/대법원/대법원_1981-03-24_81도115.md",
+ "source_sha256": "22fceb6ba8de7f486ad5bfadbe4581b2e29b3ac16e13ef489f90e02804df3058",
+ "court": "대법원",
+ "date": "1981-03-24",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심판결】 부산지방법원 1980.12.23. 선고 80노309 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "원심판결을 파기하고 사건을 부산지방법원 합의부에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "1. 원심판결은 피고인이 1978.9.경부터 동년 10월경까지 부산 ○구△△동 소재 (시장 층 호수 생략) 피고인 경영의 □□상회에서 동년 11.30자 액면 400,000원 (수표번호 생략) 피고인 명의의 농업협동조합 ◇◇지소장 앞으로 된 수표 1매를 위시하여 별지(생략함)기재와 같이 모두 수표 50매 액면 15,960,000원을 작성 발행하여 수표 소지인이 동 제시기일에 동 은행에 제시하였으나 예금부족으로 지급되지 아니하게 하였다는 사실을 단정하고 부정수표단속법 제2조 2항에 분죄한 제1심 판결을 유지하여 피고인의 항소를 기각하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s7",
+   "text": "2. 살피건대, 부정수표단속법 제2조 제2항 위반의 범죄는 예금부족으로 인하여 제시일에 지급되지 아니할 것이라는 결과발생을 인식하였거나 예견가능성이 있는데도 불구하고 그 수표를 발행한 때에 성립하는 고의범이라 할 것인 바( 당원 1979.12.11. 선고 79도1334 판결 참조), 일건 기록을 검토하여도 피고인에게 그 발행수표가 예금부족으로 부도가 나리라는 인식이 있었다거나 그 예견이 가능하다고 볼 자료를 찾아볼 수 없으며 도리어 피고인의 변소에 의하면 피고인은 10여년간 피복상을 하면서 거래관계로 수표를 발행하여 아무탈 없이 결재하여 왔는데 본건 수표는 1978.11.27 발생한 자유시장의 대화재로 피고인의 점포가 몽땅 타버리는 바람에 현금 300여만원과 상품이 전부 소실되어 장사를 할 수 없게 되어 당좌예금을 못하였다는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "그렇다면 원심은 부정수표발행에 관한 법리를 오해하여 고의에 관한 증거없이 사실을 단정한 위법이 있다할 것이니 이 점에 논지 이유있어 원심판결은 파기를 면할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "그러므로 원심판결을 파기 환송하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "대법관 정태원(재판장) 이일규 윤운영",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "81도115-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "화재로 결제하지 못한 수표에 대한 부도 예견(고의)",
+   "court_conclusion": "undetermined",
+   "conclusion": {
+    "src": "s8",
+    "quote": "고의에 관한 증거없이 사실을 단정한 위법이 있다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "부정수표단속법 제2조 제2항",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s6",
+     "quote": "피고인 명의의 농업협동조합",
+     "prop": "w.role = some .issuer"
+    },
+    {
+     "name": "f3",
+     "src": "s6",
+     "quote": "작성 발행하여",
+     "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f4",
+     "src": "s6",
+     "quote": "예금부족으로 지급되지 아니하게 하였다",
+     "prop": "w.refusal = some .shortFunds"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "foresight"
+   ],
+   "status": "unproved",
+   "model": "role := some .issuer\nact := some .delivered\nrefusal := some .shortFunds",
+   "note": "수표 50매 묶음. 발행·지급거절에 관한 원심 인정은 파기 사유가 아니고, 고의 인정만 파기되었다. s7의 대화재 등은 피고인의 변소로 소개된 것이어서 옮기지 않았다.",
+   "unproved_kind": "court_undetermined",
+   "unproved_reason": "부도를 예견했다고 볼 자료가 없다고 하여 증거 없는 사실인정을 이유로 파기환송하였고, 죄의 성립 여부를 스스로 정하지 않았다.",
+   "same_case_doctrine": [],
+   "partial": {
+    "goal": "Drawer w ∧ Issued w ∧ RefusedForListedCause w",
+    "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3, Or.inl hf.f4⟩"
+   }
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "case": "79도1198",
+ "area": "badcheck2",
+ "module": "C79Do1198",
+ "source": "형사/대법원/대법원_1980-02-26_79도1198.md",
+ "source_sha256": "6c78d54fcf884f6381b4f7d4d8e292042ebc814abb76de48b4ef78996896d4db",
+ "court": "대법원",
+ "date": "1980-02-26",
+ "title": "부정수표단속법위반·사기·상법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【변 호 인】 변호사 최윤모",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산지방법원 1979.4.18. 선고 79노107 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유에 대하여 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심은 판결이유에서 거시 증거를 종합하여 피고인이 1973.6.13 부산은행 부민동지점에 한림내화공업 주식회사 대표이사 피고인 명의로 당좌계정을 설정하고 수표거래를 하여 오다가 동년 9.7 공소외 황의민에게 액면 금 1,000만원짜리 수표를 발행하면서 그에 상당한 입금도 없이 발행일자를 1974.5.31로한 같은 액면금의 선일자수표를 발행 교부하고 1974.1.30 예금부족으로 동 수표계정을 해약되게 함으로서 수표소지인이 1974.2.19 위 은행에 지급제시 하였으나 무거래로 지급되지 아니하게 한 사실을 인정하고 위 같은 소위에 대하여",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "부정수표단속법 제2조 제2항으로 의율하였는 바, 기록에 비추어 보면 이와 같은 원심의 사실인정에 채증의 잘못이 있다 할 수 없고 그 판시사실에 의하면",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "피고인이 본건 선일자수표 발행 후에 예금부족으로 수표 계약이 해지되어 그 지급제시기일에 지급이 되지 아니하였을 뿐 아니라 (당원은, 선일자수표를 소지인이 특약에 반하여 그 수표상의 발행일자전에 지급을 위한 제시를 한 경우에 예금부족으로 지급이 되지 아니하면 이러한 수표도 부정수표단속법상의 부정수표로 보아야 된다는 견해를 밝힌 바 있다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "대법원 1974.2.12 선고 73도3445 판결 참조),",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "발행 당시에 수표 금액에 상당한 예금도 없이 발행하였다는 것인 즉(기록상 수표지급을 위한 당좌예금에 대한 확보책이 있었다는 사정도 엿볼 수 없다)",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "피고인은 본건 수표를 발행할 때에 수표 부도에 관한 고의가 있었다고 할 것인 바, 원심의 판시취지도 당원과 같은 견해에서 고의범으로 의률한 것으로서 원심의 판단은 정당하고 소론 지적과 같이 발행일자 도래 전에 특약에 반하여 지급제시 하였다거나 수표 발행경위 및 지급 못하게 된 경위 등에 참작할 대내적 사유가 있다는 사정만으로 부정수표 발행의 죄책을 면할 수 없다고 할 것이고 달리 원판결에 법리를 오해하여 법률적용을 그르쳤거나 이유불비의 위법이 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "그러므로 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "대법관 정태원(재판장) 한환진 김윤행 라길조",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "79도1198-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "선일자수표 발행 당시 부도에 관한 고의가 있었는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s13",
+    "quote": "피고인은 본건 수표를 발행할 때에 수표 부도에 관한 고의가 있었다고 할 것인 바"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "prop": "w.charge = .dishonor",
+     "quote": "부정수표단속법 제2조 제2항"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "prop": "w.role = some .corpSigner",
+     "quote": "한림내화공업 주식회사 대표이사 피고인 명의로 당좌계정을 설정하고 수표거래를 하여 오다가"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "prop": "w.act = some .delivered",
+     "quote": "선일자수표를 발행 교부하고"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "prop": "w.actDate = some 19730907",
+     "quote": "동년 9.7 공소외 황의민에게",
+     "note": "\"동년\"은 같은 문장의 1973년이다"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "prop": "w.faceDate = some (.on 19740531)",
+     "quote": "발행일자를 1974.5.31로한"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "prop": "w.presentDate = some 19740219",
+     "quote": "수표소지인이 1974.2.19 위 은행에 지급제시 하였으나"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "prop": "w.refusal = some .terminated",
+     "quote": "예금부족으로 수표 계약이 해지되어 그 지급제시기일에 지급이 되지 아니하였을",
+     "note": "은행의 표시는 무거래이나(s8) 법원이 말한 원인을 따랐다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.filledOn = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.amountBlank = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "foresight"
+   ],
+   "note": "액면 1,000만 원의 선일자수표 한 장을 본다.",
+   "model": "role := some .corpSigner\nact := some .delivered\nactDate := some 19730907\nfaceDate := some (.on 19740531)\npresentDate := some 19740219\nrefusal := some .terminated",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 부도에 관한 고의가 다툰 점인데, 고의가 있었다는 것은 이 법원의 결론 구절로만 받을 수 있다. 예금과 확보책이 없었다는 사정에서 예견을 끌어내는 규칙은 없다.",
+   "partial": {
+    "goal": "UnpaidCheck w ∧ RefusedForListedCause w",
+    "proof": "refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inr hf.f7)⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]"
+   },
+   "same_case_doctrine": []
+  },
+  {
+   "id": "79도1198-2",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "특약에 반하여 발행일자 전에 제시된 선일자수표에 제2조 제2항의 죄가 성립하는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s13",
+    "quote": "발행일자 도래 전에 특약에 반하여 지급제시 하였다거나 수표 발행경위 및 지급 못하게 된 경위 등에 참작할 대내적 사유가 있다는 사정만으로 부정수표 발행의 죄책을 면할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "prop": "w.charge = .dishonor",
+     "quote": "부정수표단속법 제2조 제2항"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "prop": "w.role = some .corpSigner",
+     "quote": "한림내화공업 주식회사 대표이사 피고인 명의로 당좌계정을 설정하고 수표거래를 하여 오다가"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "prop": "w.act = some .delivered",
+     "quote": "선일자수표를 발행 교부하고"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "prop": "w.actDate = some 19730907",
+     "quote": "동년 9.7 공소외 황의민에게",
+     "note": "\"동년\"은 같은 문장의 1973년이다"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "prop": "w.faceDate = some (.on 19740531)",
+     "quote": "발행일자를 1974.5.31로한"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "prop": "w.presentDate = some 19740219",
+     "quote": "수표소지인이 1974.2.19 위 은행에 지급제시 하였으나"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "prop": "w.refusal = some .terminated",
+     "quote": "예금부족으로 수표 계약이 해지되어 그 지급제시기일에 지급이 되지 아니하였을",
+     "note": "은행의 표시는 무거래이나(s8) 법원이 말한 원인을 따랐다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.filledOn = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.amountBlank = none"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "early_presentment"
+   ],
+   "note": "액면 1,000만 원의 선일자수표 한 장을 본다. 적법한 제시는 날짜에서 계산했다(부분 증명).",
+   "model": "role := some .corpSigner\nact := some .delivered\nactDate := some 19730907\nfaceDate := some (.on 19740531)\npresentDate := some 19740219\nrefusal := some .terminated",
+   "status": "unproved",
+   "same_case_doctrine": [
+    "early_presentment"
+   ],
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 발행일 전 제시가 적법하다는 다툰 점은 날짜로 끌어냈지만, 죄 전체를 보이려면 같은 판결의 쟁점 1에서 다툰 고의에 대한 법원의 결론을 전제로 받아야 한다.",
+   "partial": {
+    "goal": "UnpaidCheck w ∧ RefusedForListedCause w",
+    "proof": "refine ⟨⟨by simp [Drawer, hf.f2], hf.f3, ?_, by simp [FillExpired, hf.f8], by simp [OverAuthority, hf.f9]⟩, Or.inr (Or.inr hf.f7)⟩\nsimp [PresentedInTime, hf.f5, hf.f6, dayNum]"
+   }
+  }
+ ]
+}

@@ -62,7 +62,8 @@
   "copyright",
   "admappeal27",
   "admproc21",
-  "agg3"
+  "agg3",
+  "badcheck2"
  ],
  "areas": {
   "acq10": {
@@ -1210,6 +1211,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/agg3",
    "rows": 0,
+   "tsv": []
+  },
+  "badcheck2": {
+   "lean_dir": "VerifiedJudgeKr/Crim/BadCheck",
+   "rules_module": "VerifiedJudgeKr.Crim.BadCheck.Rules",
+   "lean_ns": "VJK.Crim.BadCheck",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/badcheck2",
+   "rows": 118,
    "tsv": []
   }
  }

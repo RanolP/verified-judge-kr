@@ -1,0 +1,125 @@
+{
+ "case": "2002도1228",
+ "area": "badcheck2",
+ "module": "C2002Do1228",
+ "source": "형사/대법원/대법원_2002-10-11_2002도1228.md",
+ "source_sha256": "64c0a5ccdc3bf89fb189f64a2bdb95651ab16708ca8b1ef49b26f58f3b5d547f",
+ "court": "대법원",
+ "date": "2002-10-11",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제2조 제4항, 형사소송법 제232조 제1항, 제3항, 소송촉진등에관한특례법 제23조, 제23조의2",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검 사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 윤정섭 외 3인",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 부산지법 2002. 2. 19. 선고 2001노2873 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】부정수표단속법 제2조 제4항은 같은 조 제2항 및 제3항의 죄는 수표를 발행하거나 작성한 자가 그 수표를 회수하거나 회수하지 못하였을 경우라도 수표소지인의 명시한 의사에 반하여는 각 공소를 제기할 수 없다고 규정하고 있어 그러한 경우에 해당되면 공소기각의 판결을 선고하여야 하는데, 그와 같은 부도수표 회수나 수표소지인의 처벌을 희망하지 아니하는 의사의 표시는 제1심판결 선고 이전까지 하여야 하는 것으로 해석된다(대법원 1995. 10. 13. 선고 95도1367 판결 등 참조).",
+   "class": "law"
+  },
+  {
+   "id": "s8",
+   "text": "그런데 제1심판결이 소송촉진등에관한특례법 제23조 본문의 특례 규정에 의하여 선고된 다음 피고인이 책임질 수 없는 사유로 공판절차에 출석할 수 없었다고 하여 같은 법 제23조의2의 규정에 의한 재심이 청구되고 재심개시의 결정이 내려진 경우, 피고인으로서는 제1심의 공판절차에서 적절한 방어를 할 기회를 가지지 못하였던 것이고 바로 그러한 이유로 인하여 재심청구가 허용된 것이므로, 이 경우에는 위에서 본 부도수표 회수나 수표소지인의 처벌을 희망하지 아니하는 의사의 표시도 그 재심의 제1심판결 선고 전까지 하면 되는 것으로 해석함이 상당하다 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "따라서 위 특례법에 의한 재심의 제1심 공판과정에서 부도수표 전부가 회수된 피고인에 대하여 공소기각의 판결을 선고한 원심의 조치는 정당하고, 거기에 부정수표단속법 제2조 제4항이나 공소기각 또는 재심절차 등에 관한 법리를 오해한 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 유지담(재판장) 조무제 강신욱 손지열(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2002도1228-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "소송촉진법 재심의 제1심 공판 중에 회수된 수표에 관하여 공소기각 사유가 있는지",
+   "court_conclusion": "barred",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "부정수표단속법 제2조 제4항이나",
+     "prop": "w.charge = .dishonor ∨ w.charge = .negligent"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "부정수표단속법 제2조 제4항이나",
+     "prop": "w.barInForceAtRuling = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "부도수표 전부가 회수된 피고인",
+     "prop": "w.recovery = some .byUnnamed"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "위 특례법에 의한 재심의 제1심 공판과정에서",
+     "prop": "w.recoveryTiming = some .beforeRetrialJudgment"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "bar_retrial"
+   ],
+   "model": "barInForceAtRuling := some true\nrecovery := some .byUnnamed\nrecoveryTiming := some .beforeRetrialJudgment",
+   "conclusion": {
+    "src": "s9",
+    "quote": "공소기각의 판결을 선고한 원심의 조치는 정당하고"
+   },
+   "status": "proved",
+   "goal": "Barred w",
+   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], by simp [InTime, hf.f4]⟩⟩",
+   "note": "누가 회수했는지는 적혀 있지 않지만 법원이 제2조 제4항의 \"회수\"(발행인·작성자 쪽의 회수)로 다루었으므로 발행인 또는 공범의 회수라고만 옮겼다. 제2조 제4항은 제2항·제3항의 죄에만 적용되고 판결문은 둘 중 어느 것인지 적지 않아 선언(∨)으로 옮겼다.",
+   "same_case_doctrine": [
+    "bar_retrial"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "case": "83도1093",
+ "area": "badcheck2",
+ "module": "C83Do1093",
+ "source": "형사/대법원/대법원_1983-09-13_83도1093.md",
+ "source_sha256": "097e0f0d96e7fc08af362282c4b6a8bff0f4a544af3cd5656e1ea09a6f98242f",
+ "court": "대법원",
+ "date": "1983-09-13",
+ "title": "부정수표단속법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부정수표단속법 제1조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제2조 제2항,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "수표법 제2조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 현경대",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울형사지방법원 1983.3.31 선고 83노428 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  피고인 및 변호인의 상고이유를 함께 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1.  채증법칙 위배의 점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심판결이 인용한 제1심판결 이유 거시증거들을 기록과 대조하여 살펴보면 원심이 피고인에 대한 판시 범죄사실을 유죄로 인정한 조치는 능히 수긍이 가고 거기에 소론과 같은 채증법칙 위배로 인한 사실오인의 위법을 찾아볼 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "2.  부정수표단속법에 관한 법리오해의 점에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "수표법 제1조에 규정된 수표요건중 발행지는 국내수표의 경우에 실제적 의의가 없는 요건으로서 그 기재의 유무는 수표의 유통증권으로서의 실제적 기능에 아무런 영향이 없고 실제로도 발행지 기재의 흠결을 이유로 지급거절됨이 없이 유통되고 있는 이상(기록에 의하면 국내수표인 이 사건 수표들은 발행지 기재의 요건이 흠결되었음에도 불구하고 이를 이유로서 지급거절이 되지 아니하고 수표요건을 갖춘 유효한 수표와 다름없이 무거래를 이유로 지급거절이 되었음을 알 수 있다.) 국내수표의 경우에 발행지 기재의 요건이 흠결되었다고 하여도(발행지를 백지로 발행하였다가 보충함이 없이 지급제시된 경우를 포함한다.) 수표법상 유효한 수표는 아니나 부정수표단속법이 보호하고자 하는 유통적 기능을 가진 수표라고 보아",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "같은법 제2조 제2항의 적용대상에 포함된다고 보는 것이 그 법률의 목적에 비추어 타당하다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "(",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법원 1983.5.10 선고 83도340 판결 참조)",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "따라서 이건 당좌수표는 발행지의 기재가 없고 이를 보충하는 발행인의 명칭에 부기한 지의 기재도 없는 무효의 수표로서 부정수표단속법의 적용대상이 되지 않는다는 논지 또한 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "그러므로 논지는 모두 이유없어 상고를 기각하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "대법관 김덕주(재판장) 정태균 윤일영 오성환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "83도1093-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "발행지 기재가 없는 국내수표에 제2조 제2항의 죄가 성립하는지",
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s16",
+    "quote": "부정수표단속법의 적용대상이 되지 않는다는 논지 또한 이유없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m2",
+     "quote": "제2조 제2항",
+     "prop": "w.charge = .dishonor"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "무거래를 이유로 지급거절이 되었음을 알 수 있다",
+     "prop": "w.refusal = some .suspended"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "refusal := some .suspended",
+   "note": "무거래를 어휘의 정의에 따라 거래정지처분(suspended)으로 옮겼다. 상고기각으로 유죄가 유지되었다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "제시기간 안의 제시, 발행인의 지위, 부도의 예견을 말하는 구절이 없다(s10은 판시 범죄사실을 유죄로 인정한 조치를 수긍한다고만 한다). 쟁점인 발행지 흠결의 법리와 그 필드도 규칙에 없다.",
+   "partial": {
+    "goal": "RefusedForListedCause w",
+    "proof": "exact Or.inr (Or.inl hf.f2)"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}
