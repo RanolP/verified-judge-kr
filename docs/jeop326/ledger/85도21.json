@@ -1,0 +1,231 @@
+{
+ "case": "85도21",
+ "area": "jeop326",
+ "module": "C85Do21",
+ "source": "형사/대법원/대법원_1985-05-28_85도21.md",
+ "source_sha256": "928d640a2eab148c234eadcdbc74cdecc55d4135c72de1ce71d7a657d70a28bc",
+ "court": "대법원",
+ "date": "1985-05-28",
+ "title": "특정범죄가중처벌등에관한법률위반·절도",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "소년법 제47조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제30조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "형사소송법 제327조 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사  허향",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "대구고등법원 1984.11.15. 선고 84노1003 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원심판결과 제1심판결을 모두 파기한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "이 사건 공소를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  검사의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심이 인용한 제1심판결 이유에 의하면, 원심은 피고인은 (1) 공소외",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "1과 합동하여 1983.4.8.20:00경 부산 서구 괴정 3동 429 피해자 최두석 경영의 최내과의원에 침입하여 담요 2장 싯가 25,000원 상당을 절취하고 (2) 같은해 12.2.03:30경 같은구 괴정 4동 572 소재 피해자 조영제 경영의 삼천리자전거 대리점에 침입하여 동소에 있던 삼천리호 경기용 자전거 1대 싯가 125,000원 상당과 자전거 공기펌프 1개 싯가 2,000원 상당을 절취한 사실에 대하여 1984.2.21 부산지방법원 소년부지원(",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "동 지원 84푸140 특수절도사건)에서 소년원 송치의 보호처분결정을 받은 사실과 본건 공소사실은 피고인이 1983.2. 초순부터 같은해 11. 중순까지 7회에 걸쳐 절도범행을 반복수행한 사실을 각 인정한 다음 위 보호처분의 결정을 받은 사건이 피고인의 본건 공소사실과 포괄일죄를 이루고 있음이 분명한 이 건에 있어 위 보호처분결정의 효력은 본건에도 미친다 할 것이므로 이를 전제로 면소판결을 한 원심판결에는",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "소년법 제47조,",
+   "class": "lower"
+  },
+  {
+   "id": "s14",
+   "text": "형사소송법 제326조 제1호의 법리오해의 위법이 없다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s15",
+   "text": "그러나",
+   "class": "other"
+  },
+  {
+   "id": "s16",
+   "text": "소년법 제47조는",
+   "class": "law"
+  },
+  {
+   "id": "s17",
+   "text": "제30조의 보호처분을 받은 소년에 대하여는 그 심리결정된 사건은 다시 공소제기할 수 없고 소년부에 송치하지 못한다라고 규정하고 있으므로",
+   "class": "law"
+  },
+  {
+   "id": "s18",
+   "text": "제30조의 보호처분을 받은 사건과 동일(상습죄등 포괄일죄 포함)한 사건에 대하여 다시 공소제기가 되었다면",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "소년법 제30조의 보호처분은 확정판결이 아니고 따라서 기판력도 없으므로 이에 대하여 면소판결을 할 것이 아니라 공소제기의 절차가 법률의 규정에 위배하여 무효인 때에 해당한 경우이므로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s20",
+   "text": "형사소송법 제327조 제1호의 규정에 의하여 공소기각의 판결을 하여야 할 것",
+   "class": "doctrine"
+  },
+  {
+   "id": "s21",
+   "text": "임에도 불구하고 1, 2심은 이에 대한 법리를 오해하여 이에 대하여 1심은 면소판결을 하고, 2심은 검사의 항소를 기각하였으니 이는 판결에 영향을 미쳤다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "따라서 본건 1, 2심판결을 파기하고 본건은 일건기록에 의하여 당원에서 직접 판결하기에 충분하므로",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "형사소송법 제39조,",
+   "class": "judgment"
+  },
+  {
+   "id": "s24",
+   "text": "제399조,",
+   "class": "judgment"
+  },
+  {
+   "id": "s25",
+   "text": "제370조,",
+   "class": "judgment"
+  },
+  {
+   "id": "s26",
+   "text": "제327조 제2호에 따라 본건 공소를 기각하기로 한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s27",
+   "text": "이에 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s28",
+   "text": "대법관 신정철(재판장) 정태균 이정우 김형기",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "85도21-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "dismissed",
+   "conclusion": {
+    "src": "s26",
+    "quote": "본건 공소를 기각하기로 한다."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "prop": "w.prior = some .juvenileProtection",
+     "quote": "소년원 송치의 보호처분결정을 받은 사실",
+     "note": "원심(제1심 인용)의 인정이고 이 법원이 그 사실 위에서 직접 판결했다. 파기 이유는 법리오해뿐이다. 소년법의 처분임은 s13, s16-s19."
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "prop": "∃ b e, w.act = some (.dates b e) ∧ 19830201 ≤ b ∧ b ≤ 19830210 ∧ 19831111 ≤ e ∧ e ≤ 19831120",
+     "quote": "본건 공소사실은 피고인이 1983.2. 초순부터 같은해 11. 중순까지 7회에 걸쳐 절도범행을 반복수행한 사실",
+     "note": "초순은 1일~10일, 중순은 11일~20일로 옮겼다. 날을 특정하지 않아 범위로 적었다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "1984.2.21 부산지방법원 소년부지원",
+     "prop": "w.ref = some (.protection 19840221)",
+     "note": "원심 인정. s12의 보호처분결정을 받은 날이다."
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.protectionRevoked = none"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "prop": "w.relation = some .habitual ∨ w.relation = some .continuing",
+     "quote": "위 보호처분의 결정을 받은 사건이 피고인의 본건 공소사실과 포괄일죄를 이루고 있음이 분명한",
+     "note": "이 법원이 뒤집은 것은 면소로 본 법리뿐이고 \"동일(상습죄등 포괄일죄 포함)한 사건\"(s18)임을 전제로 판결했다. 어느 포괄일죄인지 구절이 말하지 않아 둘 중 하나로 적었다."
+    }
+   ],
+   "goal": "Dismiss327 w",
+   "doctrines_used": [
+    "protection_dismissal"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨b, e, hact, _, hb, _, he⟩ := hf.f2\nrefine dismiss_of_protection w ⟨Or.inl hf.f1, by simp [hf.f4], Or.inr ⟨hf.f1, ha.a1, ?_⟩⟩\nsimp only [BeforeCutoff, hact, afterRef, cutoff, hf.f1, hf.f3]\nexact ⟨fun ⟨d, hd, hlt⟩ => by cases hd; exact absurd (Nat.lt_of_lt_of_le hlt hb) (by decide),\n  Or.inl ⟨19840221, rfl, Nat.lt_of_le_of_lt he (by decide)⟩⟩",
+   "model": "ref := some (.protection 19840221)\nprior := some .juvenileProtection\nact := some (.dates 19830201 19831120)\nrelation := some .habitual\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "consistent_proof": "exact ⟨⟨rfl, ⟨19830201, 19831120, rfl, by decide, by decide, by decide, by decide⟩, rfl, rfl⟩, ⟨Or.inl rfl⟩⟩",
+   "note": "보호처분의 결정일은 f3으로 옮겼다. 관계(a1)는 파기된 원심의 판단에 나오지만 파기 이유는 법리오해뿐이고, 이 법원은 그 관계 위에서 직접 공소를 기각했다.",
+   "same_case_doctrine": [
+    "protection_dismissal"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "case": "83도939",
+ "area": "jeop326",
+ "module": "C83Do939",
+ "source": "형사/대법원/대법원_1983-06-14_83도939.md",
+ "source_sha256": "24ce131a903e79459f6e9973ab3bb5053ed08334a9fd4a119e380bf1960e3913",
+ "court": "대법원",
+ "date": "1983-06-14",
+ "title": "의료법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "의료법 제25조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "형법 제37조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "형사소송법 제326조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제457조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방법원 1983.3.3 선고 82노6946 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "의료법 제25조의 규정에 위반하여 하는 무면허의료행위는 그 범죄의 구성요건의 성질상 동종행위의 반복이 예상되는 것이므로 반복된 수개의 행위는 포괄적으로 한개의 범죄를 구성하는 것이라 할 것인바",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "대법원 1966.9.20 선고 66도928 판결참조)같은 취지에서 원심이 피고인",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "1의 이 사건 의료행위는 1982.1.30부터 동년 6.17 사이에 걸쳐서 이루어졌고 한편 피고인",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "1은 1982.4.16. 16:00경 이 사건 공소장기재 장소에서 무면허의료행위를 하였고 피고인",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "2는",
+   "class": "lower"
+  },
+  {
+   "id": "s14",
+   "text": "피고인 1을 고용하였다고 하여 각 약식기소되어 1982.7.7 서울지방법원 동부지원에서 각 벌금 200,000원을 고지받아 그달 29 그 약식명령이 확정된 사실을 인정한 다음",
+   "class": "lower"
+  },
+  {
+   "id": "s15",
+   "text": "이 사건 의료행위와 위 약식명령적시의 의료행위는 포괄하여 한개의 범죄를 구성하는 것이므로 위 약식명령의 효력은 그 고지 이전의 범죄인 이 사건 무면허의료행위에 미친다고 할 것이고 따라서 피고인들의 이 사건 공소사실중 무면허의료행위의 점에 대하여는 이미 확정판결이 있는 때에 해당한다고 하여 면소의 선고를 하였음은 정당하며 무면허의료행위는 개개의 행위가 독립된 범죄라는 전제에서 원심판결에 경합범에 관한 법리오해의 위법이 있다는 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "따라서 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 정태균(재판장) 윤일영 김덕주 오성환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "83도939-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s15",
+    "quote": "이미 확정판결이 있는 때에 해당한다고 하여 면소의 선고를 하였음은 정당하며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "각 약식기소되어 1982.7.7 서울지방법원 동부지원에서 각 벌금 200,000원을 고지받아",
+     "prop": "w.prior = some .summaryOrder"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "그달 29 그 약식명령이 확정된 사실을 인정한 다음",
+     "prop": "w.priorFinal = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "1982.7.7 서울지방법원 동부지원에서 각 벌금 200,000원을 고지받아",
+     "prop": "w.ref = some (.orderServed 19820707)",
+     "note": "구절이 '고지'라고만 하므로 고지일로 적었다. 84도1129는 이 판결의 '고지'가 발령의 뜻이라고 보았으나 다른 판결의 해석이라 쓰지 않았다"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "1의 이 사건 의료행위는 1982.1.30부터 동년 6.17 사이에 걸쳐서 이루어졌고",
+     "prop": "w.act = some (.dates 19820130 19820617)"
+    }
+   ],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 상고이유가 다툰 점이 무면허의료행위가 포괄일죄인가 경합범인가이고, 면소에는 그 포괄일죄 관계가 필요하다. 법원의 그 결론을 전제로 받지 않았다. 또 판결문은 약식명령의 고지일만 적어 발령 전의 범행이라는 것도 규칙으로 나오지 않는다.",
+   "model": "prior := some .summaryOrder\npriorFinal := some true\nref := some (.orderServed 19820707)\nact := some (.dates 19820130 19820617)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "note": "피고인이 둘이다. 피고인 1의 공소사실로 적었다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

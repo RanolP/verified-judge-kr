@@ -1,0 +1,132 @@
+{
+ "case": "89도1046",
+ "area": "jeop326",
+ "module": "C89Do1046",
+ "source": "형사/대법원/대법원_1990-03-09_89도1046.md",
+ "source_sha256": "5e727fe0d71cfc87b895ccbd8daac34dd6173d8a4d7699a0b4f07cd9cfbddf20",
+ "court": "대법원",
+ "date": "1990-03-09",
+ "title": "상해치사",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형사소송법 제326조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "구 즉결심판에관한절차법 (1989.6.16. 법률 제4131호로 개정되기 전의 것) 제15조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 김종세 외 1인",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울고등법원 1989.3.24. 선고 89노22 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  이 사건 공소사실의 요지는, 피고인의 1988.5.20. 17:00경에 인천시 송림동 소재 박윤봉 경영의 포장주점에서 술주정을 하던 중 그곳의 손님인 피해자 박영춘(남 29세)과 시비를 벌여 주먹으로 피해자의 얼굴을 1회 때리고 멱살잡이를 하다가 위 포장주점 밖으로 끌고 나와 주먹과 발로 피해자의 복부 등을 수회 때리고 차 피해자로 하여금 그 이튿날 19:30경 외경상 장간막 파열로 인한 출혈로 사망케 한 것이라는 것인바, 원심은 피고인이 1988.5.21. 인천지방법원에서 피고인은 1988.5.20. 17:00경부터 23:00경 까지 사이에 술에 취해 인천시 송림동 소재 포장주점에 찾아와 하등 이유 없이 동 주점손님들에게 이 새끼들, 나를 몰라보느냐 누구든지 싸움을 해보자고 시비를 걸고 주먹과 드라이버로 술탁상을 마구치는 등 약 6시간동안 악의적으로 영업을 방해하였다는 사실로",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "경범죄처벌법 제1조 제12호,",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "제24호,",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "제25호, 위반으로 구류 5일의 처분을 받어 확정된 사실이 있다고 인정하고 이건 공소사실과 위 즉결심판의 범죄사실은 동일한 피고인이 동일한 일시 장소에서 술에 취하여 그 주점의 손님들에게 시비를 걸고 행패를 부린 사실에 관한 것으로 양사실의 기초가 되는 사회적 사실관계가 기본적인 점에서 동일하기 때문에 이건 공소사실에 대하여는 이미 확정판결이 있었다고 보아야 한다는 이유로 제1심의 면소판결을 인용하고 검사의 항소를 기각하였는바 원심판결의 이유설시를 기록과 대조하여 살펴보면, 그 사실인정과 법률적 판단을 수긍할 수 있고 거기에 소론과 같은 공소사실의 동일성에 관한 법리오해의 위법이 있다 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "이에 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 김용준(재판장) 박우동 이재성 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "89도1046-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s11",
+    "quote": "그 사실인정과 법률적 판단을 수긍할 수 있고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "위 즉결심판의 범죄사실",
+     "prop": "w.prior = some .quickTrial"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "구류 5일의 처분을 받어 확정된 사실이 있다고 인정하고",
+     "prop": "w.priorFinal = some true",
+     "note": "같은 문장에서 이 법원이 원심의 사실인정을 수긍했다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인이 1988.5.21. 인천지방법원에서",
+     "prop": "w.ref = some (.quickRuling 19880521)",
+     "note": "한 문장이 s8~s11로 잘렸다. s11의 \"구류 5일의 처분을 받어\"로 이어진다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "prior := some .quickTrial\npriorFinal := some true\nref := some (.quickRuling 19880521)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s11)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다.",
+   "note": "s8은 공소사실의 요지와 원심 인정이 섞여 있다. 원심의 결론은 제1심 면소판결의 유지다(s11).",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -72,7 +72,8 @@
   "design33",
   "devcharge5",
   "empins70",
-  "guar428"
+  "guar428",
+  "jeop326"
  ],
  "areas": {
   "acq10": {
@@ -1310,6 +1311,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/guar428",
    "rows": 0,
+   "tsv": []
+  },
+  "jeop326": {
+   "lean_dir": "VerifiedJudgeKr/Crim/FinalJudgment",
+   "rules_module": "VerifiedJudgeKr.Crim.FinalJudgment.Rules",
+   "lean_ns": "VJK.Crim.FinalJudgment",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/jeop326",
+   "rows": 90,
    "tsv": []
   }
  }

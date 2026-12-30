@@ -150,3 +150,5 @@ import VerifiedJudgeKr.Labor.EmploymentInsurance.Cases
 import VerifiedJudgeKr.Civil.Guarantee.Rules
 import VerifiedJudgeKr.Civil.Guarantee.Checks
 import VerifiedJudgeKr.Civil.Guarantee.Cases
+import VerifiedJudgeKr.Crim.FinalJudgment.Rules
+import VerifiedJudgeKr.Crim.FinalJudgment.Cases

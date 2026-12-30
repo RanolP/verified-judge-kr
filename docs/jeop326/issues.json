@@ -1,0 +1,632 @@
+[
+ {
+  "id": "84도1129-1",
+  "case": "84도1129",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "82도2829-1",
+  "case": "82도2829",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "83도939-1",
+  "case": "83도939",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "92도2585-1",
+  "case": "92도2585",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "94도1318-1",
+  "case": "94도1318",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2006도7864-1",
+  "case": "2006도7864",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2005도3963-1",
+  "case": "2005도3963",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2010도2182-1",
+  "case": "2010도2182",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2017도16223-1",
+  "case": "2017도16223",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2013도4737-1",
+  "case": "2013도4737",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2013도11649-1",
+  "case": "2013도11649",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2007도798-1",
+  "case": "2007도798",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2001도3206-1",
+  "case": "2001도3206",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "99도2744-1",
+  "case": "99도2744",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2018도20698-1",
+  "case": "2018도20698",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2016도756-1",
+  "case": "2016도756",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도3705-1",
+  "case": "2020도3705",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도1355-1",
+  "case": "2020도1355",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2008도7270-1",
+  "case": "2008도7270",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2000도3792-1",
+  "case": "2000도3792",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "91도2935-1",
+  "case": "91도2935",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2009도39-1",
+  "case": "2009도39",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2011도15137-1",
+  "case": "2011도15137",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "81도1307-1",
+  "case": "81도1307",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "83도1790-1",
+  "case": "83도1790",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "85도1142-1",
+  "case": "85도1142",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "86도2454-1",
+  "case": "86도2454",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "89도1046-1",
+  "case": "89도1046",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "95도1270-1",
+  "case": "95도1270",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "91도2642-1",
+  "case": "91도2642",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "92도1749-1",
+  "case": "92도1749",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2005도10233-1",
+  "case": "2005도10233",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2009도1530-1",
+  "case": "2009도1530",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2017도11687-1",
+  "case": "2017도11687",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2010도11165-1",
+  "case": "2010도11165",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "83도1296-1",
+  "case": "83도1296",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "85도2664-1",
+  "case": "85도2664",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2001도849-1",
+  "case": "2001도849",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2002도2642-1",
+  "case": "2002도2642",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2006도4322-1",
+  "case": "2006도4322",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2010도11987-1",
+  "case": "2010도11987",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2009도12249-1",
+  "case": "2009도12249",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2011도6858-1",
+  "case": "2011도6858",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2011도6911-1",
+  "case": "2011도6911",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2012도6612-1",
+  "case": "2012도6612",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2017도13409-1",
+  "case": "2017도13409",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도15194-1",
+  "case": "2020도15194",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2021도15467-1",
+  "case": "2021도15467",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2022도10024-1",
+  "case": "2022도10024",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2023도751-1",
+  "case": "2023도751",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2014도10748-1",
+  "case": "2014도10748",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "83도2366-1",
+  "case": "83도2366",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "87도2265-1",
+  "case": "87도2265",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "88도1983-1",
+  "case": "88도1983",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "91도2536-1",
+  "case": "91도2536",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "96도158-1",
+  "case": "96도158",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2000도3874-1",
+  "case": "2000도3874",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2023도12851-1",
+  "case": "2023도12851",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2016도5423-1",
+  "case": "2016도5423",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "83도2686-1",
+  "case": "83도2686",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "87도2020-1",
+  "case": "87도2020",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "82도1199-1",
+  "case": "82도1199",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "85도1435-1",
+  "case": "85도1435",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "93도2178-1",
+  "case": "93도2178",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "96도1698-1",
+  "case": "96도1698",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2004도3331-1",
+  "case": "2004도3331",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2017도10368-1",
+  "case": "2017도10368",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2003도2735-1",
+  "case": "2003도2735",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "77도1308-1",
+  "case": "77도1308",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2008도9634-1",
+  "case": "2008도9634",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도16827-1",
+  "case": "2020도16827",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "85도21-1",
+  "case": "85도21",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2019도17150-1",
+  "case": "2019도17150",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2007도4961-1",
+  "case": "2007도4961",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2019도16259-1",
+  "case": "2019도16259",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "99도2983-1",
+  "case": "99도2983",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "94도1531-1",
+  "case": "94도1531",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "95도2446-1",
+  "case": "95도2446",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2010도5986-1",
+  "case": "2010도5986",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2020도16420-1",
+  "case": "2020도16420",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2021도16605-1",
+  "case": "2021도16605",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2022도6643-1",
+  "case": "2022도6643",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2025도17027-1",
+  "case": "2025도17027",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2005도1247-1",
+  "case": "2005도1247",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2007도3672-1",
+  "case": "2007도3672",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2007도3164-1",
+  "case": "2007도3164",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "84도693-1",
+  "case": "84도693",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2018도14261-1",
+  "case": "2018도14261",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2005도4471-1",
+  "case": "2005도4471",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ },
+ {
+  "id": "2023도6106-1",
+  "case": "2023도6106",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": null
+ }
+]

@@ -1,0 +1,135 @@
+{
+ "case": "83도1790",
+ "area": "jeop326",
+ "module": "C83Do1790",
+ "source": "형사/대법원/대법원_1984-10-10_83도1790.md",
+ "source_sha256": "6f81a054696baad3c77cac7ae27040f3157fe436bdf2a7bb514d608687a95eb2",
+ "court": "대법원",
+ "date": "1984-10-10",
+ "title": "강간",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형사소송법 제326조 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 김정구",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 대구고등법원 1983.5.24. 선고 84노94판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  검사의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "기록에 의하면,",
+   "class": "other"
+  },
+  {
+   "id": "s9",
+   "text": "이 사건 공소사실은 피고인이 1982.3.19. 19:30경 경남 밀양읍 내이동소재 밀양군 농지개량조합 내이양수장옆 제방에서 학교에서 귀가하는",
+   "class": "claim"
+  },
+  {
+   "id": "s10",
+   "text": "백명옥(14세)의 멱살을 잡아 부근 비닐하우스안으로 끌고 들어가 옷을 벗지 않으면 목을 졸라 죽인다고 협박하여 항거불능케 한 후 옷을 전부 벗고 눕게하고는 강간을 하였다는 것이고 피고인이 위 사건 직후 1982.3.20 부산지방법원 밀양지원에서 경범죄처벌법위반으로 즉결심판을 받고 확정된 범죄사실의 내용은 피고인이 위 일시 장소에서 지나가는",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "위 백 명옥을 따라가면서 손목을 잡고 욕설을 하며 진로를 방해하는 등 공포심과 혐오감을 주게 하였다는 것이다.",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "사실이 그러하다면 위 두개의 범죄사실의 기초되는 사회적 사실관계는 그 기본적인 점에서 동일한 것이라고 보는 것이 상당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "같은 견해에서 피고인에 대하여 면소를 선고한 제 1심판결을 유지한 원심판결은 정당하고 거기에 소론과 같은 위법이 있다 할 수 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "그러므로 상고를 기각하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 이정우(재판장) 정태균 신정철 김형기",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "83도1790-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s13",
+    "quote": "피고인에 대하여 면소를 선고한 제 1심판결을 유지한 원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "경범죄처벌법위반으로 즉결심판을 받고",
+     "prop": "w.prior = some .quickTrial"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "즉결심판을 받고 확정된 범죄사실",
+     "prop": "w.priorFinal = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "1982.3.20 부산지방법원 밀양지원에서 경범죄처벌법위반으로 즉결심판을 받고",
+     "prop": "w.ref = some (.quickRuling 19820320)"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "prior := some .quickTrial\npriorFinal := some true\nref := some (.quickRuling 19820320)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s12)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다.",
+   "note": "s10 앞부분은 공소사실의 요지이고 뒷부분이 기록으로 인정한 즉결심판의 내용이다. 범행일은 공소사실의 요지에만 있어 옮기지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

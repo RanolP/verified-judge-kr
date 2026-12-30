@@ -1,0 +1,190 @@
+{
+ "case": "81도1307",
+ "area": "jeop326",
+ "module": "C81Do1307",
+ "source": "형사/대법원/대법원_1982-05-25_81도1307.md",
+ "source_sha256": "ef281a5f60253a83e9eba5aa45fe540ef40bcb29875ba759f8d74c53560719bd",
+ "court": "대법원",
+ "date": "1982-05-25",
+ "title": "상해",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형사소송법 제326조 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "수원지방법원 1981.1.16. 선고 80노1657 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "기록에 의하면, 이 사건의 공소사실은 피고인이 1980.4.3. 17 : 00경 성남시 삼평동 삼거리에 있는 삼평정육점에서 공소외",
+   "class": "claim"
+  },
+  {
+   "id": "s9",
+   "text": "1 외 3명과 화투놀이를 하다가 돈을 잃고",
+   "class": "claim"
+  },
+  {
+   "id": "s10",
+   "text": "공소외 1에게 돈을 빌려 달라고 하는데 그곳에 같이 있던 피해자",
+   "class": "claim"
+  },
+  {
+   "id": "s11",
+   "text": "가 돈을 가지고 와서 화투를 하라면서 참견을 한다는 이유로 서로 말다툼끝에 욕설을 하면서 양손으로",
+   "class": "claim"
+  },
+  {
+   "id": "s12",
+   "text": "피해자의 양팔을 잡고 3회 잡아 당기면서 오른발로 고환을 1회 차고, 그 처인",
+   "class": "claim"
+  },
+  {
+   "id": "s13",
+   "text": "공소외 2가 이를 보고 항의하면서 달려든다는 이유로 양손으로 동녀의 가슴을 잡아 위 정육점 앞길로 끌고 나와 오른발로 동녀의 왼발을 걸어 땅에 넘어뜨려 약 1미터가량 끌고 다니는 등 폭행을 가하여,",
+   "class": "claim"
+  },
+  {
+   "id": "s14",
+   "text": "피해자에게 약 2주간의 치료를 요하는 좌고환부타박상을",
+   "class": "claim"
+  },
+  {
+   "id": "s15",
+   "text": "공소외 2에게 약5일간의 치료를 요하는 전두부 안면좌상을 각 입혔다는 것이고, 피고인이 위 사건직후 경찰서에 연행되어 1980.4.4 수원지방법원에서 경범죄처벌법위반으로 즉결심판을 받고 확정된 범죄사실의 내용은 피고인이 위의 일시 장소에서",
+   "class": "fact"
+  },
+  {
+   "id": "s16",
+   "text": "피해자,",
+   "class": "fact"
+  },
+  {
+   "id": "s17",
+   "text": "공소외 1과 화투놀이를 하던중",
+   "class": "fact"
+  },
+  {
+   "id": "s18",
+   "text": "공소외 1에게 돈을 빌려달라고 하면서 욕설을 한 것이",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "피해자와 시비가 되면서 인근주민들에게 불안감 및 혐오감을 주는 소란행위를 자행하였다는 것이다.",
+   "class": "fact"
+  },
+  {
+   "id": "s20",
+   "text": "사실이 그러하다면 비록 위 확정된 범죄사실의 내용에 시비의 상대방으로",
+   "class": "judgment"
+  },
+  {
+   "id": "s21",
+   "text": "위 오소심이 적혀있지 않다 하더라도 그 범죄사실은 피고인의",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "위 오 소심에 대한 행위까지 포함한 것으로 볼 것이고 따라서 위 두개의 범죄사실의 기초가 되는 사회적 사실관계는 그 기본적인 점에서 동일한 것이라고 보는 것이 상당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "같은 견해에서 피고인에 대하여 면소를 선고한 제1심 판결을 유지한 원심판결은 정당하고, 거기에 소론과 같은 기판력에 관한 법리오해의 허물이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s24",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s25",
+   "text": "그러므로 이 상고를 기각하고 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s26",
+   "text": "대법관 오성환(재판장) 정태균 윤일영 김덕주",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "81도1307-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s23",
+    "quote": "피고인에 대하여 면소를 선고한 제1심 판결을 유지한 원심판결은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "경범죄처벌법위반으로 즉결심판을 받고",
+     "prop": "w.prior = some .quickTrial"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "즉결심판을 받고 확정된 범죄사실",
+     "prop": "w.priorFinal = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "1980.4.4 수원지방법원에서 경범죄처벌법위반으로 즉결심판을 받고",
+     "prop": "w.ref = some (.quickRuling 19800404)"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "prior := some .quickTrial\npriorFinal := some true\nref := some (.quickRuling 19800404)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 두 범죄사실의 기본적 사실관계가 동일한지가 이 판결에서 다툰 바로 그 점이다. 법원의 동일성 판단(s22)을 전제로 받으면 결론을 되풀이하게 되고, 원자 사실에서 동일성을 끌어내는 규칙은 없다.",
+   "note": "s8~s14는 공소사실의 요지라 범행일은 인정사실로 옮기지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,517 @@
+{
+ "area": "jeop326",
+ "title": "면소·공소기각·일사부재리 (형사소송법 제326조~제329조, 범칙금 납부·약식명령·즉결심판의 효력)",
+ "lean_ns": "VJK.Crim.FinalJudgment",
+ "lean_dir": "VerifiedJudgeKr/Crim/FinalJudgment",
+ "rules_module": "VerifiedJudgeKr.Crim.FinalJudgment.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "barred": [
+   "FinalBar w",
+   "AmnestyBar w",
+   "RepealBar w"
+  ],
+  "not_barred": [
+   "¬ FinalBar w",
+   "¬ AmnestyBar w",
+   "¬ RepealBar w"
+  ],
+  "dismissed": [
+   "Dismiss327 w",
+   "Dismiss328 w"
+  ],
+  "not_dismissed": [
+   "¬ NoticeBar w",
+   "¬ ProtectionBar w",
+   "¬ SignatureVoid w",
+   "¬ Entrapment w",
+   "¬ DoubleCharge w",
+   "¬ ReindictBar w",
+   "¬ CorpGone w"
+  ],
+  "undetermined": [],
+  "outside": []
+ },
+ "weak_goals": [],
+ "conclusion_ko": {
+  "barred": "다툰 면소 사유(제326조 제1호·제2호·제4호)가 있다(면소)",
+  "not_barred": "다툰 면소 사유가 없다(확정판결의 효력이 미치지 않는다 등)",
+  "dismissed": "다툰 공소기각 사유(제327조·제328조·제329조)가 있다(공소기각)",
+  "not_dismissed": "다툰 공소기각 사유가 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "outside": "이 영역에서 다룬 면소·공소기각 사유에 관한 결론이 없다(다른 쟁점의 판결)"
+ },
+ "whole_text_fields": [
+  "noticePaid",
+  "quickClaimRejected",
+  "noticeAfterAccusation",
+  "savingClause",
+  "signatureCured",
+  "sameIndictment",
+  "protectionRevoked",
+  "splitByOther"
+ ],
+ "evaluative": [
+  "relation",
+  "Relation",
+  "sameFact",
+  "oneAct",
+  "continuing",
+  "habitual",
+  "separate",
+  "amnestyCovers",
+  "penalRelevance",
+  "inducedIntent",
+  "convincing",
+  "noCrimeOnFace",
+  "coherent",
+  "noLongerCrime"
+ ],
+ "rule_predicates": [
+  "cutoff",
+  "afterRef",
+  "AfterCutoffOf",
+  "AfterCutoff",
+  "BeforeCutoff",
+  "HasFinalForce",
+  "HabitualOk",
+  "Covered",
+  "FinalBar",
+  "AmnestyBar",
+  "RepealBar",
+  "NoticeBar",
+  "ProtectionBar",
+  "SignatureVoid",
+  "Entrapment",
+  "DoubleCharge",
+  "ReindictBar",
+  "Dismiss327",
+  "CorpGone",
+  "Dismiss328",
+  "itemNo",
+  "Split",
+  "Unfiled",
+  "EndsAfterOf"
+ ],
+ "doctrines": {
+  "cutoff_judgment": {
+   "text": "판결의 효력은 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(항소심이 열렸으면 항소심 선고시)까지의 행위에 미친다. 항소이유서 미제출로 항소가 결정 기각되었으면 그 결정시까지다",
+   "sources": [
+    "82도2829",
+    "93도836"
+   ]
+  },
+  "cutoff_order": {
+   "text": "약식명령의 효력은 고지가 아니라 발령시까지의 행위에 미친다",
+   "sources": [
+    "84도1129"
+   ]
+  },
+  "habitual_conviction": {
+   "text": "상습범인 포괄일죄에서는 상습범으로 기소되어 처단된 확정판결이어야 나머지 범행에 효력이 미친다",
+   "sources": [
+    "2001도3206"
+   ]
+  },
+  "retrial_cutoff": {
+   "text": "재심판결의 효력은 재심대상판결 뒤의 후행범죄에 미치지 않는다",
+   "sources": [
+    "2018도20698"
+   ]
+  },
+  "one_act": {
+   "text": "상상적 경합인 죄 하나의 확정판결의 효력은 다른 죄에도 미친다",
+   "sources": [
+    "2017도11687"
+   ]
+  },
+  "penalty_scope": {
+   "text": "범칙금 납부의 효력은 통고 이유에 적힌 범칙행위와 그와 동일성이 인정되는 행위에만 미친다",
+   "sources": [
+    "2001도849",
+    "2009도12249"
+   ]
+  },
+  "penalty_after": {
+   "text": "통고처분 뒤의 행위는 시간·장소가 근접해도 별개의 행위다",
+   "sources": [
+    "2011도6858",
+    "2022도10024"
+   ]
+  },
+  "notice_blocks": {
+   "text": "통고처분을 한 범칙행위에는 즉결심판 청구 절차 없이 검사가 공소를 제기할 수 없다",
+   "sources": [
+    "2017도13409",
+    "2020도15194"
+   ]
+  },
+  "notice_objection": {
+   "text": "범칙자가 이의를 신청했으면 경찰서장은 납부기간 전에도 즉결심판을 청구할 수 있다",
+   "sources": [
+    "2021도15467"
+   ]
+  },
+  "tax_after_accusation": {
+   "text": "고발한 뒤의 통고처분은 효력이 없고 이행해도 일사부재리의 효력이 없다",
+   "sources": [
+    "2014도10748"
+   ]
+  },
+  "foreign": {
+   "text": "외국판결에는 우리나라에서 기판력이 없다",
+   "sources": [
+    "83도2366"
+   ]
+  },
+  "admin_fine": {
+   "text": "과태료 부과처분은 확정판결이 아니다",
+   "sources": [
+    "87도2265",
+    "88도1983",
+    "91도2536",
+    "96도158"
+   ]
+  },
+  "discipline": {
+   "text": "교정시설의 징벌은 형사책임과 목적·성격이 달라 확정판결이 아니다",
+   "sources": [
+    "2000도3874"
+   ]
+  },
+  "protection_dismissal": {
+   "text": "보호처분은 확정판결이 아니므로 다시 기소되면 면소가 아니라 공소기각이다",
+   "sources": [
+    "85도21"
+   ]
+  },
+  "no_disposition": {
+   "text": "가정폭력처벌법의 불처분결정에는 확정판결의 효력이 없다",
+   "sources": [
+    "2016도5423"
+   ]
+  },
+  "general_amnesty": {
+   "text": "제326조 제2호의 사면은 일반사면이다",
+   "sources": [
+    "99도2983"
+   ]
+  },
+  "repeal_no_motive": {
+   "text": "형벌법규나 그 위임 법령의 변경으로 형이 폐지되면 반성적 고려인지 따지지 않고 면소한다",
+   "sources": [
+    "2020도16420"
+   ]
+  },
+  "void_law": {
+   "text": "처벌 법령이 위헌·무효이면 면소가 아니라 무죄다",
+   "sources": [
+    "2010도5986"
+   ]
+  },
+  "separate_indictment": {
+   "text": "이중기소는 별개의 공소장으로 다시 기소한 경우다",
+   "sources": [
+    "82도1199"
+   ]
+  },
+  "addition_as_amendment": {
+   "text": "먼저 기소된 사실까지 합치거나 빠진 부분을 보태는 추가기소(포괄일죄·상상적 경합)는 공소장변경의 취지로 보아 실체판단한다",
+   "sources": [
+    "2012도2087",
+    "93도2178",
+    "96도1698"
+   ]
+  },
+  "signature": {
+   "text": "검사의 기명날인 또는 서명이 없는 공소장에 의한 공소제기는 보완하지 않으면 무효다",
+   "sources": [
+    "2007도4961"
+   ]
+  },
+  "entrapment": {
+   "text": "수사기관이 범의를 일으킨 위법한 함정수사에 따른 공소제기는 무효다",
+   "sources": [
+    "2005도1247"
+   ]
+  },
+  "reindict_changed": {
+   "text": "제329조는 범죄사실을 변경해 재기소하는 경우에도 적용한다",
+   "sources": [
+    "2008도9634"
+   ]
+  },
+  "new_evidence": {
+   "text": "다른 중요한 증거는 공소취소 전에 가지고 있던 증거 밖의 증거로서 더하면 충분히 유죄의 확신을 가질 정도의 것이다. 공소취소 전에 충분히 수집·조사해 낼 수 있었던 증거는 들지 않는다",
+   "sources": [
+    "2020도16827",
+    "77도1308"
+   ]
+  },
+  "corp_liquidation": {
+   "text": "청산종결등기가 되었더라도 형사사건이 끝나지 않았으면 법인은 존속한다",
+   "sources": [
+    "2018도14261",
+    "84도693"
+   ]
+  },
+  "no_charge": {
+   "text": "검사의 불기소처분은 확정판결이 아니어서 다시 기소해도 일사부재리에 반하지 않는다",
+   "sources": [
+    "83도2686",
+    "87도2020"
+   ]
+  },
+  "split": {
+   "text": "중간에 동종의 죄에 관한 확정판결이 있으면 포괄일죄가 그 앞뒤로 나뉜다",
+   "sources": [
+    "2008도1857",
+    "2018도20698",
+    "99도2744"
+   ]
+  },
+  "reopened_order": {
+   "text": "정식재판청구권 회복결정이 확정되면 약식명령의 확정력이 없어진다",
+   "sources": [
+    "2007도798"
+   ]
+  },
+  "filing": {
+   "text": "공소장의 제출은 공소제기의 본질적 요소이고 뒤에 내면 그때 공소제기가 성립한다",
+   "sources": [
+    "2003도2735"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제326조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "e9fc48105dbe30f458427c45a36bcc6d3630583ef3f16abd33e6e6fac4cfe43c"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제327조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "b80b946b5721acdf53f6f96546f834337cd8c21ffaec7f10ad567c1d8d5599c2"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제328조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "f8e3fa63415a11a25b5ff9719e5579e474d40b19acacaa6d8817d497226b0826"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제329조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "1a6adb5a74559526852153a56fa3413df0844d779c0d8b1060986a201eb9be37"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제457조",
+   "note": "면소·공소기각·재기소 제한·약식명령의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "bfffcfccc25d3261a3387c242f97d778b228973e088c0382dbe0a07731f6b9b6"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제438조",
+   "note": "재심의 심판에 제328조 제1항 제2호를 적용하지 않는 경우(제2항). legalize-kr 이력의 모든 판에서 제2항의 내용을 확인했다",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "e004e2b91025f2978762f086f563791339847095d79d2ee1ddb3609888fa4800"
+    }
+   ]
+  },
+  {
+   "path": "kr/형사소송법/법률.md",
+   "article": "제57조",
+   "note": "공무원이 작성하는 서류(공소장)의 기명날인 또는 서명. 2008. 1. 1. 시행 법률 제8496호(2007. 6. 1. 공포) 전에는 서명날인이고 기명날인으로 갈음할 수 있었다. legalize-kr 이력의 옛 판 본문을 확인했다",
+   "versions": [
+    {
+     "promulgation": "22009",
+     "effective": "2026-10-02",
+     "sha256": "b7c67ffda9e22b1a70e25613d181d40b635774c49218737d5260edb90b6bc002"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제163조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "ce82b9293ccb554d5ab7a0e6e7c33ea9c1c7f260c06ea0cff2335c185807144a"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제164조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "45d089dfa31e1d7da111abfb1c63d3a1d1d497db3043b3623306fe6e46c48dca"
+    }
+   ]
+  },
+  {
+   "path": "kr/도로교통법/법률.md",
+   "article": "제165조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. 2027. 4. 14. 시행본을 읽었다. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22067",
+     "effective": "2027-04-14",
+     "sha256": "960fdd61d0649f1275b7f1d6a93966b766aef69bea31ca8e9e8e71cf78e4e49c"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제7조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "0fdd61873260faedb6559b8ecbba56a03e5dd5b11acbdc7b1a171ea645efcc00"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제8조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "7918829f035cfaff2864d59bc39367ca2042bd2f80eba2692d8d303bd3657010"
+    }
+   ]
+  },
+  {
+   "path": "kr/경범죄처벌법/법률.md",
+   "article": "제9조",
+   "note": "범칙금 통고·납부의 효력·불이행자의 즉결심판. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "22014",
+     "effective": "2026-10-02",
+     "sha256": "636b7530e41dab87132881450cbf0da6b40dd7267366d20a1bf82025b0730d2f"
+    }
+   ]
+  },
+  {
+   "path": "kr/즉결심판에관한절차법/법률.md",
+   "article": "제5조",
+   "note": "청구기각과 송치, 확정의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "30a89d5cc21778c95dc8e5a2930d7a6c35cedc63a8b21f0516a1346b8c7cbb26"
+    }
+   ]
+  },
+  {
+   "path": "kr/즉결심판에관한절차법/법률.md",
+   "article": "제16조",
+   "note": "청구기각과 송치, 확정의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "a0e3f005d632bda5699e23307b81a2c2d49b9e1ca9d41606cd701039019bc4f1"
+    }
+   ]
+  },
+  {
+   "path": "kr/조세범처벌절차법/법률.md",
+   "article": "제15조",
+   "note": "통고처분과 이행의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "42bd795716bc51a9c881f09ff61ab228d033b6655450a53cd07a3bc94037a2c1"
+    }
+   ]
+  },
+  {
+   "path": "kr/소년법/법률.md",
+   "article": "제53조",
+   "note": "보호처분의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "e215dd196d150e5c53073b9c38bc00e2b219cf2ac1e7ed1b9d6075f735d7519e"
+    }
+   ]
+  },
+  {
+   "path": "kr/가정폭력범죄의처벌등에관한특례법/법률.md",
+   "article": "제16조",
+   "note": "보호처분의 효력. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "1be15972019c0976d24bd99f5b6a0b385eba8acbaa8ed8c2627babc76f063a6d"
+    }
+   ]
+  },
+  {
+   "path": "kr/사면법/법률.md",
+   "article": "제5조",
+   "note": "일반사면과 특별사면의 효과. legalize-kr의 현행 파일만 읽었다(옛 판의 본문은 확인하지 못함)",
+   "versions": [
+    {
+     "promulgation": "21490",
+     "effective": "2026-10-02",
+     "sha256": "54491db2e6e7d5aea2a6096a9e7625de57278f913da0032837c82dabd1e28077"
+    }
+   ]
+  }
+ ]
+}
