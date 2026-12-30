@@ -66,7 +66,8 @@
   "badcheck2",
   "broker33",
   "cba32",
-  "confisc48"
+  "confisc48",
+  "coown265"
  ],
  "areas": {
   "acq10": {
@@ -1250,6 +1251,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/confisc48",
    "rows": 95,
+   "tsv": []
+  },
+  "coown265": {
+   "lean_dir": "VerifiedJudgeKr/Civil/CoOwnership",
+   "rules_module": "VerifiedJudgeKr.Civil.CoOwnership.Rules",
+   "lean_ns": "VJK.Civil.CoOwnership",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/coown265",
+   "rows": 100,
    "tsv": []
   }
  }
