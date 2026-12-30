@@ -1,0 +1,293 @@
+{
+ "area": "guar428",
+ "title": "보증 방식·보증인 보호 (민법 제428조의2·제428조의3·제430조·제436조의2, 보증인 보호를 위한 특별법)",
+ "lean_ns": "VJK.Civil.Guarantee",
+ "lean_dir": "VerifiedJudgeKr/Civil/Guarantee",
+ "rules_module": "VerifiedJudgeKr.Civil.Guarantee.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "form_void": [
+   "FormVoid w ∧ ¬ InvokeBarred w",
+   "FormVoid w",
+   "¬ FormMet w"
+  ],
+  "form_ok": [
+   "¬ FormVoid w",
+   "FormMet w"
+  ],
+  "form_invoke_barred": [
+   "InvokeBarred w"
+  ],
+  "cap_void": [
+   "CapVoid w"
+  ],
+  "cap_ok": [
+   "¬ CapVoid w",
+   "CapSpecified w",
+   "Article4Met w"
+  ],
+  "cap_missing": [
+   "¬ CapSpecified w"
+  ],
+  "special_applies": [
+   "SpecialRegime w",
+   "¬ Excluded w"
+  ],
+  "special_not": [
+   "¬ SpecialRegime w",
+   "Excluded w",
+   "w.renewed = false → ¬ SpecialRegime w"
+  ],
+  "period_over": [
+   "AfterPeriod w"
+  ],
+  "period_no_bar": [
+   "¬ AfterPeriod w",
+   "PresumedPeriodNoBar w"
+  ],
+  "notice_relief": [
+   "Relieved w",
+   "MayReduce w"
+  ],
+  "notice_none": [
+   "¬ Relieved w",
+   "¬ MayReduce w",
+   "¬ Relieved w ∧ ¬ MayReduce w"
+  ],
+  "cut_reaches": [
+   "CutReaches w",
+   "Reduced w"
+  ],
+  "cut_not": [
+   "¬ CutReaches w",
+   "¬ Reduced w"
+  ],
+  "extinguished": [
+   "Extinguished w"
+  ],
+  "not_extinguished": [
+   "¬ Extinguished w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "FormVoid w",
+  "¬ FormMet w",
+  "FormMet w",
+  "CapSpecified w",
+  "Article4Met w",
+  "¬ CapSpecified w",
+  "¬ Excluded w",
+  "PresumedPeriodNoBar w",
+  "CutReaches w",
+  "w.renewed = false → ¬ SpecialRegime w",
+  "¬ Relieved w",
+  "¬ MayReduce w",
+  "MayReduce w",
+  "Reduced w",
+  "¬ Reduced w",
+  "InvokeBarred w",
+  "AfterPeriod w"
+ ],
+ "conclusion_ko": {
+  "form_void": "방식을 갖추지 못해 보증의 효력이 없다",
+  "form_ok": "방식 때문에 무효가 되지 않는다",
+  "form_invoke_barred": "이미 이행해 방식의 하자를 주장할 수 없다",
+  "cap_void": "근보증의 최고액을 서면으로 특정하지 않아 무효다",
+  "cap_ok": "최고액 때문에 무효가 되지 않는다(특정되었거나 특정이 필요 없다)",
+  "cap_missing": "최고액이 서면으로 특정되지 않았다",
+  "special_applies": "보증인 보호를 위한 특별법이 적용된다",
+  "special_not": "보증인 보호를 위한 특별법이 적용되지 않는다",
+  "period_over": "보증기간이 끝난 뒤에 생긴 주채무여서 보증책임이 없다",
+  "period_no_bar": "보증기간을 이유로 보증책임이 없어지지 않는다",
+  "notice_relief": "통지의무 위반으로 보증채무를 면하거나 줄일 수 있다",
+  "notice_none": "통지의무 위반을 이유로 면하거나 줄지 않는다",
+  "cut_reaches": "주채무의 감소가 보증채무에도 미친다",
+  "cut_not": "주채무의 감소가 보증채무에 미치지 않는다",
+  "extinguished": "주채무의 변경으로 보증채무가 소멸했다",
+  "not_extinguished": "주채무의 변경이 있어도 보증채무가 소멸하지 않았다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "expresses",
+  "sealAuthorized",
+  "openEnded",
+  "capFixed",
+  "otherExcluded",
+  "knewInability",
+  "creditInfoWithheld",
+  "creditChangeWithheld",
+  "loss",
+  "fundReduction",
+  "identityLost",
+  "eBusiness",
+  "electronicOkBefore2016",
+  "invokeBarredBefore2016",
+  "fixedDebt",
+  "overAfterOldRenewal",
+  "eSigned"
+ ],
+ "rule_predicates": [
+  "CivilRegime",
+  "Excluded",
+  "SpecialRegime",
+  "FormRegime",
+  "Signed",
+  "Sealed",
+  "FormMet",
+  "FormVoid",
+  "InvokeBarred",
+  "CapSpecified",
+  "CapVoid",
+  "Article4Met",
+  "presumedYears",
+  "presumedEnd",
+  "Presumed",
+  "AfterPeriod",
+  "PresumedPeriodNoBar",
+  "SpecialBreach",
+  "Relieved",
+  "CivilBreach",
+  "MayReduce",
+  "PlanException",
+  "CutReaches",
+  "Reduced",
+  "Extinguished",
+  "specialFrom",
+  "reliefFrom",
+  "civilFrom",
+  "fundFrom",
+  "FromDate",
+  "yearsEnd",
+  "leap",
+  "ElectronicWriting"
+ ],
+ "doctrines": {
+  "form_by_purpose": {
+   "text": "서면 방식을 지켰는지는 제도의 취지에 따라 서면의 내용·체제·경위 등을 종합해 보고, 서면에 보증인·보증한다는 문언이 꼭 있어야 하는 것은 아니다",
+   "sources": [
+    "2013다23372"
+   ]
+  },
+  "principal_is_cap": {
+   "text": "확정된 주채무의 일반 보증에서 서면에 원본 금액이 명확히 적혀 있으면 특별법 제4조의 최고액 특정이 있고, 이자 등을 따로 특정하지 않아도 된다",
+   "sources": [
+    "2013다23372"
+   ]
+  },
+  "own_business_excluded": {
+   "text": "사업을 하는 개인·법인이 자기 사업과 관련된 남의 채무를 보증하면 특별법이 적용되지 않는다",
+   "sources": [
+    "2013다64663",
+    "2013다71159"
+   ]
+  },
+  "collateral_not_guarantee": {
+   "text": "물상보증에는 특별법이 적용되지 않는다",
+   "sources": [
+    "2014다83142"
+   ]
+  },
+  "signature_by_self": {
+   "text": "보증인의 서명은 원칙적으로 보증인이 직접 이름을 쓰는 것이고 남이 대신 쓴 것은 해당하지 않는다",
+   "sources": [
+    "2016다233576"
+   ]
+  },
+  "seal_by_agent": {
+   "text": "보증인의 기명날인은 남이 대행해도 된다",
+   "sources": [
+    "2018다282473"
+   ]
+  },
+  "cap_explicit": {
+   "text": "근보증의 최고액은 서면에 명시되거나, 그 서면 자체로 얼마인지 객관적으로 알 수 있어 명시한 것과 같이 볼 정도로 구체적이어야 한다",
+   "sources": [
+    "2018다282473"
+   ]
+  },
+  "period_is_accrual": {
+   "text": "특별법 제7조 제1항의 보증기간은 주채무의 발생기간이고 보증채무의 존속기간이 아니다",
+   "sources": [
+    "2018다42231"
+   ]
+  },
+  "mortgage_deed_strict": {
+   "text": "근저당권설정계약서가 보증의사가 표시된 서면인지는 엄격하게 판단한다",
+   "sources": [
+    "2021다296120"
+   ]
+  },
+  "change_without_consent": {
+   "text": "보증인의 동의 없이 주채무가 바뀌어 실질적 동일성을 잃으면 보증채무가 소멸하고, 동일성이 있으면 가중된 때는 바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다",
+   "sources": [
+    "97다1013",
+    "2001다628"
+   ]
+  },
+  "no_analogy_regional_fund": {
+   "text": "채무자회생법 제250조 제2항 제1호를 배제하는 신용보증기금법·기술보증기금법 특칙은 지역신용보증재단에 유추적용하지 않는다",
+   "sources": [
+    "2019다226135"
+   ]
+  },
+  "workout_not_exception": {
+   "text": "기업개선작업약정에 따른 주채무의 감면에는 화의·파산의 부종성 예외를 유추적용하지 않는다",
+   "sources": [
+    "2004다46601"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제428조의2, 제428조의3, 제436조의2",
+   "note": "법률 제13125호(2015. 2. 3. 공포, 2016. 2. 4. 시행) 신설. 부칙 제3조: 시행 후 체결하거나 기간을 갱신하는 보증계약부터. 현행본에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/전자문서및전자거래기본법/법률.md",
+   "article": "제4조 제2항",
+   "note": "법률 제13768호(2016. 1. 19. 공포, 2016. 2. 4. 시행) 신설. 보증인이 영업·사업으로 작성한 전자문서. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민법/법률.md",
+   "article": "제430조",
+   "note": "목적·형태상의 부종성. 현행본에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/보증인보호를위한특별법/법률.md",
+   "article": "제2조, 제4조~제8조, 제11조",
+   "note": "법률 제8918호(2008. 3. 21. 공포, 2008. 9. 22. 시행). 현행본(제19504호)과 부칙에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/보증인보호를위한특별법/법률.md",
+   "article": "제3조(2016. 2. 4. 삭제)",
+   "note": "옛 문언은 판결의 인용(2013다23372, 2016다233576)으로 제1항만 확인. 경과조치는 법률 제13125호 부칙 제6조",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제250조 제2항",
+   "note": "현행본에서 확인. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/신용보증기금법/법률.md, kr/기술보증기금법/법률.md",
+   "article": "제30조의3, 제37조의3",
+   "note": "법률 제11844호·제11843호(2013. 5. 28.) 신설. 각 부칙 제2조: 시행 후 처음 회생계획인가결정을 받은 때부터. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "자료 없음",
+   "article": "회사정리법 제240조 제2항",
+   "note": "판결의 인용으로만 확인",
+   "versions": []
+  }
+ ]
+}
