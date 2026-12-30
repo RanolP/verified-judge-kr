@@ -67,7 +67,8 @@
   "broker33",
   "cba32",
   "confisc48",
-  "coown265"
+  "coown265",
+  "corpnull429"
  ],
  "areas": {
   "acq10": {
@@ -1260,6 +1261,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/coown265",
    "rows": 100,
+   "tsv": []
+  },
+  "corpnull429": {
+   "lean_dir": "VerifiedJudgeKr/Civil/CorpNullity",
+   "rules_module": "VerifiedJudgeKr.Civil.CorpNullity.Rules",
+   "lean_ns": "VJK.Civil.CorpNullity",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/corpnull429",
+   "rows": 0,
    "tsv": []
   }
  }

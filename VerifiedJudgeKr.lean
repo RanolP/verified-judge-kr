@@ -138,3 +138,5 @@ import VerifiedJudgeKr.Crim.Confiscation.Rules
 import VerifiedJudgeKr.Crim.Confiscation.Cases
 import VerifiedJudgeKr.Civil.CoOwnership.Rules
 import VerifiedJudgeKr.Civil.CoOwnership.Cases
+import VerifiedJudgeKr.Civil.CorpNullity.Rules
+import VerifiedJudgeKr.Civil.CorpNullity.Cases
