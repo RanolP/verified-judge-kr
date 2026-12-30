@@ -1,0 +1,142 @@
+{
+ "case": "96므738",
+ "area": "parent847",
+ "module": "C96Meu738",
+ "source": "가사/대법원/대법원_1997-02-14_96므738.md",
+ "source_sha256": "92a7985aabf6fca4c73c03c5c1fe521e715b1bc581ca1f5b7c5cd6709872aec9",
+ "court": "대법원",
+ "date": "1997-02-14",
+ "title": "친생자관계존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제864조",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고,상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고,피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구지법  1996. 5. 22. 선고 96르118 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이유】  소송대리인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "혼인외 출생자의 경우에 있어서 모자(母子)관계는 인지(認知)를 요하지 아니하고 법률상의 친자관계가 인정될 수 있지만, 부자(父子)관계는 부(父)의 인지에 의하여서만 발생하는 것이므로, 부가 사망한 경우에는 그 사망을 안 날로부터 1년 이내에 검사를 상대로 인지청구의 소를 제기하여야 하고, 생모가 혼인외 출생자를 상대로 혼인외 출생자와 사망한 부와의 사이에 친생자관계존재확인을 구하는 소는 허용될 수 없다고 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "따라서, 원심이 피고들은 원고(피고들의 생모)와",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "소외 망인  사이의 혼인외의 자로 출생하였으므로 피고들과 위 망인 사이에 친생자관계가 존재한다는 확인을 구하는 이 사건 소는 부적법하다고 하여 각하한 제1심판결을 유지하였음은 위에서 설시한 법리에 따른 것으로서 옳다고 여겨지고, 거기에 상고이유의 주장과 같은 인지청구의 소, 친생자관계존재확인의 소 또는 그 제척기간에 관한 법리오해의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그리고 상고이유의 주장이 내세우는 판례는 이 사건과는 사안을 달리하는 것이어서 원용하기에 적절하지 아니하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 관여 법관들의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 박만호(재판장) 박준서 김형선(주심) 이용훈",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96므738-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "혼인 외 출생자와 사망한 부의 관계 존재확인이 허용되는지",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s11",
+    "quote": "이 사건 소는 부적법하다고 하여 각하한 제1심판결을 유지하였음은 위에서 설시한 법리에 따른 것으로서 옳다고 여겨지고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "친생자관계가 존재한다는 확인을 구하는 이 사건 소",
+     "prop": "w.suit = some .parentage"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "혼인외의 자로 출생하였으므로 피고들과 위 망인 사이에 친생자관계가 존재한다는 확인을 구하는 이 사건 소",
+     "prop": "w.outOfWedlockFather = true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "recognition_only"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "규칙(RecognitionOnly)은 부의 인지가 없었다는 사실(recognized = some false)을 요구하는데, 판결문은 사망한 부가 생전에 인지했는지를 적지 않았다. 부자관계는 인지로만 발생하고 존재확인의 소는 허용될 수 없다는 법리만 말한다.",
+   "model": "suit := some .parentage\noutOfWedlockFather := true",
+   "partial": {
+    "goal": "w.suit = some .parentage ∧ w.outOfWedlockFather = true",
+    "proof": "exact ⟨hf.f1, hf.f2⟩"
+   },
+   "note": "f2는 확인을 구하는 대상이 혼인 외 출생자와 부의 관계라는 것만 말한다(실제로 그 망인의 자인지는 말하지 않는다).",
+   "same_case_doctrine": [
+    "recognition_only"
+   ]
+  }
+ ]
+}

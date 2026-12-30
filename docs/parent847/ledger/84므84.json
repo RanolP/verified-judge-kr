@@ -1,0 +1,147 @@
+{
+ "case": "84므84",
+ "area": "parent847",
+ "module": "C84Meu84",
+ "source": "가사/대법원/대법원_1984-09-25_84므84.md",
+ "source_sha256": "bbea4fda839a96848ed4031d7de50fc601974f8e610afcdd758d6ddb6292e1b9",
+ "court": "대법원",
+ "date": "1984-09-25",
+ "title": "친생자관계부존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제846조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제847조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1984.6.18. 선고 84르65 결정",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  청구인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "민법 제844조에 의하여 친생자로 추정되는 경우에 자의 친생자임을 부인하려면",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "같은법 제846조,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "제847조에 의하여 친생부인의 소를 제기하여야 하고 이 사건과 같은 친생자관계부존재확인의 소에 의할 수는 없는 것",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "이므로 원심이 같은 취지에서 청구인의 이 사건 심판청구의 소를 각하한 조처는 정당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "소론은 위와 달리 이 사건 심판청구가 적법함을 전제로 하여 청구인과 피청구인 사이에 친생자관계 부존재확인청구를 받아들이지 아니한 원심판결을 탓하고 있으니 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "그리하여 논지는 이유없으므로 상고를 기각하고 상고비용은 패소자인 청구인의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "대법관 오성환(재판장) 강우영 윤일영 김덕주",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "84므84-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "친생추정과 부존재확인",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s12",
+    "quote": "원심이 같은 취지에서 청구인의 이 사건 심판청구의 소를 각하한 조처는 정당하다."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "청구인과 피청구인 사이에 친생자관계 부존재확인청구를 받아들이지 아니한 원심판결",
+     "prop": "w.suit = some .nonParentage"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "청구인과 피청구인 사이에 친생자관계 부존재확인청구를 받아들이지 아니한 원심판결",
+     "prop": "w.defendant = some .livingParty",
+     "note": "피청구인은 존부가 다투어진 친생자관계의 당사자이다."
+    }
+   ],
+   "doctrines_used": [
+    "denial_only"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "판결문은 친생자로 추정되는 경우 부존재확인의 소를 낼 수 없다는 법리와 원심의 각하가 정당하다는 판단만 적었다. 혼인 중 포태(또는 혼인일·출생일), 포태 무렵의 동거, 친생부인 판결의 유무를 인정한 구절이 없어 Presumed도 WrongAction도 끌어낼 수 없다.",
+   "model": "suit := some .nonParentage\ndefendant := some .livingParty",
+   "same_case_doctrine": [
+    "denial_only"
+   ]
+  }
+ ]
+}

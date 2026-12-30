@@ -1,0 +1,161 @@
+{
+ "case": "86르283",
+ "area": "parent847",
+ "module": "C86Reu283",
+ "source": "가사/하급심/서울고등법원_1987-03-23_86르283.md",
+ "source_sha256": "fa49482bcf143ed695928d9c54d099316be10d0b928063d849a06f67b95a07ac",
+ "court": "서울고등법원",
+ "date": "1987-03-23",
+ "title": "친생자관계부존재확인청구사건",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인  항소인】 청구인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인  피항소인】 피청구인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 제1심 서울가정법원(86드4285 판결)",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심판을 취소한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "청구인과 피청구인 사이에 친생자관계가 부존재함을 확인한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "소송비용은 제1, 2심 모두 피청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【청구취지 및 항소취지】  주문과 같다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  성립에 다툼이 없는 갑 제1호증(호적등본), 갑 제2호증(주민등록표등본)의 기재에 의하면, 청구인과 청구외 1(1950.5.25.생)은 1974.12.13.에 혼인신고를 한 부부인 사실, 청구외 1은 청구인과 혼인중이던 1982.9.14. 피청구인을 출산하여 청구인의 친생자로 호적에 등재되어 있는 사실, 청구인과 위 청구외 1은 1985.7.24. 협의이혼한 사실을 인정할 수 있고, 한편 성립에 다툼이 없는 갑 제3호증(진단서), 갑 제4호증(확인 및 각서), 갑 제5호증(보험진료권), 갑 제6호증(양친가정조사증명서)의 각 기재에 원심증인 한호실의 증언 및 당사자변론의 전취지를 종합하면, 청구인은 원래 남성불임증(무정자증)환자로 생식이 불능인 사실, 그리하여 청구인은 친생자의 출산을 단념하고 1979.8.28. ○○복지회에서 현재 장남으로 호적상 등재되어 있는 청구외 2(원명 (생략) 1979.8.24.생)를 입양한 사실, 위 청구외 1은 청구외 3과 불륜관계를 맺어 위 피청구인을 출생한 사실을 인정할 수 있고, 달리 반증이 없다.",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "위 인정사실에 의하면, 피청구인은 청구인과 청구외 1의 혼인 중 포태된 자이기는 하나 청구인의 친생자로서의 추정을 받을 수 없다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그렇다면, 청구인과 피청구인 사이에는 친생자관계가 부존재함이 분명하므로 이의 확인을 구하는 청구인의 청구는 이유있어 인용하여야 할 것인 바(청구인의 자로 추정된다는 이유로) 이와 결론을 달리한 원심판은 부당하고, 청구인의 항소는 이유있어 원심판을 취소하고 청구인의 청구를 인용하며, 소송비용은 제1, 2심 모두 패소자인 피청구인의 부담으로하여 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "판사 윤상목(재판장) 조병직 박장우",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86르283-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "친생추정의 가부",
+   "court_conclusion": "allowed",
+   "conclusion": {
+    "src": "s10",
+    "quote": "청구인의 친생자로서의 추정을 받을 수 없다고 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "청구인과 피청구인 사이에는 친생자관계가 부존재함이 분명하므로 이의 확인을 구하는 청구인의 청구",
+     "prop": "w.suit = some .nonParentage"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "청구외 1은 청구인과 혼인중이던 1982.9.14. 피청구인을 출산하여 청구인의 친생자로 호적에 등재되어 있는 사실",
+     "prop": "w.plaintiff = some .husband"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "피청구인은 청구인과 청구외 1의 혼인 중 포태된 자",
+     "prop": "w.defendant = some .livingParty",
+     "note": "피청구인이 다투는 친자관계의 자 본인이다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "청구인과 청구외 1(1950.5.25.생)은 1974.12.13.에 혼인신고를 한 부부인 사실",
+     "prop": "w.marriedOn = some 19741213"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "혼인중이던 1982.9.14. 피청구인을 출산하여",
+     "prop": "w.childBorn = some 19820914"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "혼인중이던 1982.9.14. 피청구인을 출산하여",
+     "prop": "w.marriedAtBirth = true"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "청구외 1은 청구인과 혼인중이던 1982.9.14. 피청구인을 출산하여",
+     "prop": "w.bornByWife = true"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "청구인과 위 청구외 1은 1985.7.24. 협의이혼한 사실",
+     "prop": "w.marriageEnded = some 19850724"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "위 청구외 1은 청구외 3과 불륜관계를 맺어 위 피청구인을 출생한 사실",
+     "prop": "w.geneticallyUnrelated = true",
+     "note": "남성불임증(무정자증)으로 생식이 불능이라는 인정과 함께 읽었다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_conflict",
+   "unproved_reason": "법원은 남편의 생식불능(무정자증)과 처의 불륜에 의한 출생만으로 친생추정이 미치지 않는다고 했다. 규칙은 뒤의 전원합의체 판결(2016므2510)에 따라 혈연이 없다는 것만으로는 추정이 깨지지 않는다고 하므로 법원의 이유와 반대다. 판결문에 별거 등 동거의 결여에 관한 인정이 없어 PresumptionOff를 끌어낼 다른 길이 없다. 동거했다는 인정도 없어 Presumed까지 증명되는 것은 아니다.",
+   "partial": {
+    "goal": "ConceivedInMarriage w",
+    "proof": "exact Or.inr ⟨hf.f7, 19741213, 19820914, hf.f4, hf.f5, by decide, Or.inl hf.f6⟩"
+   },
+   "model": "suit := some .nonParentage,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19741213,\nchildBorn := some 19820914,\nmarriedAtBirth := true,\nbornByWife := true,\nmarriageEnded := some 19850724,\ngeneticallyUnrelated := true",
+   "same_case_doctrine": []
+  }
+ ]
+}

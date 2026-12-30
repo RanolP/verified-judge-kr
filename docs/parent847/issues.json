@@ -1,0 +1,530 @@
+[
+ {
+  "id": "77므7-1",
+  "case": "77므7",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "청구인 3·4의 인지청구가 기간 안인지(의사능력)"
+ },
+ {
+  "id": "77므7-2",
+  "case": "77므7",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "청구인 1·2의 인지청구가 기간 안인지(사망을 안 날)"
+ },
+ {
+  "id": "78므29-1",
+  "case": "78므29",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "타인의 친생자로 추정되는 자의 인지청구"
+ },
+ {
+  "id": "80므109-1",
+  "case": "80므109",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "재판상 인지를 인지에 대한 이의의 소로 다툴 수 있는지"
+ },
+ {
+  "id": "81므76-1",
+  "case": "81므76",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "과거 사실혼관계 존재확인의 기간"
+ },
+ {
+  "id": "87므73-1",
+  "case": "87므73",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정이 미치는지, 부존재확인을 구할 수 있는지"
+ },
+ {
+  "id": "87므73-2",
+  "case": "87므73",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생부인의 소가 기간 안인지"
+ },
+ {
+  "id": "87므7-1",
+  "case": "87므7",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쌍방이 사망한 때 제3자가 낸 부존재확인의 피고"
+ },
+ {
+  "id": "88므85-1",
+  "case": "88므85",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "사실상 이혼 중 포태한 자의 인지청구"
+ },
+ {
+  "id": "90므637-1",
+  "case": "90므637",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "가끔 만난 별거와 친생추정"
+ },
+ {
+  "id": "90므637-2",
+  "case": "90므637",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생부인의 소가 기간 안인지"
+ },
+ {
+  "id": "96므738-1",
+  "case": "96므738",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "혼인 외 출생자와 사망한 부의 관계 존재확인이 허용되는지"
+ },
+ {
+  "id": "99므1817-1",
+  "case": "99므1817",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "처가 낳지 않은 자의 인지청구"
+ },
+ {
+  "id": "2000므292-1",
+  "case": "2000므292",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부존재확인의 소가 적법한지"
+ },
+ {
+  "id": "2003므2503-1",
+  "case": "2003므2503",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쌍방 사망 때 기간의 기산점"
+ },
+ {
+  "id": "2013므4591-1",
+  "case": "2013므4591",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "재혼한 처의 원고적격"
+ },
+ {
+  "id": "2013므4591-2",
+  "case": "2013므4591",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "직계비속의 친생부인이 기간 안인지"
+ },
+ {
+  "id": "2014므4871-1",
+  "case": "2014므4871",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부존재확인의 소가 기간 안인지"
+ },
+ {
+  "id": "2014므4871-2",
+  "case": "2014므4871",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인지청구의 소가 기간 안인지"
+ },
+ {
+  "id": "2021므13293-1",
+  "case": "2021므13293",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정이 미치는지"
+ },
+ {
+  "id": "2017므14817-1",
+  "case": "2017므14817",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "존재확인의 소를 각하한 원심의 당부"
+ },
+ {
+  "id": "2018므11273-1",
+  "case": "2018므11273",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "혼인 외 출생자와 사망한 부의 관계 존재확인이 허용되는지"
+ },
+ {
+  "id": "2021므13279-1",
+  "case": "2021므13279",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미성년이던 자의 인지청구가 기간 안인지"
+ },
+ {
+  "id": "4291민상359-1",
+  "case": "4291민상359",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "적출자부인의 기간이 부존재확인에 걸리는지"
+ },
+ {
+  "id": "86므9-1",
+  "case": "86므9",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "중혼자 사망 뒤 중혼취소"
+ },
+ {
+  "id": "92므907-1",
+  "case": "92므907",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "중혼취소 청구의 당부"
+ },
+ {
+  "id": "92므372-1",
+  "case": "92므372",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "양친자관계존재확인의 기간"
+ },
+ {
+  "id": "94므1447-1",
+  "case": "94므1447",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "검사를 상대로 한 과거 사실혼관계존재확인의 적법 여부(기간 포함)"
+ },
+ {
+  "id": "67므34-1",
+  "case": "67므34",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생부인의 조정과 인지청구"
+ },
+ {
+  "id": "96므1663-1",
+  "case": "96므1663",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부존재확인의 소가 적법한지"
+ },
+ {
+  "id": "83드388-1",
+  "case": "83드388",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "제척기간이 지난 사람의 아들이 낸 부존재확인"
+ },
+ {
+  "id": "2007드단9087-1",
+  "case": "2007드단9087",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "국적 취득 전 사정과 인지청구의 기간"
+ },
+ {
+  "id": "2020르2569-1",
+  "case": "2020르2569",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미성년이던 자의 인지청구가 기간 안인지"
+ },
+ {
+  "id": "2008드단5444-1",
+  "case": "2008드단5444",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "생존자를 상대로 한 부존재확인에 기간이 걸리는지"
+ },
+ {
+  "id": "2009드단37483-1",
+  "case": "2009드단37483",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "독립유공자 직계비속의 인지청구"
+ },
+ {
+  "id": "2005드합2103-1",
+  "case": "2005드합2103",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "이름·나이 기망을 이유로 한 혼인취소가 기간 안인지"
+ },
+ {
+  "id": "2013르158_본소_2013르165_반소-1",
+  "case": "2013르158_본소_2013르165_반소",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "악질 기타 중대사유 혼인취소가 기간 안인지"
+ },
+ {
+  "id": "92므37-1",
+  "case": "92므37",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "근친혼 취소권의 소멸"
+ },
+ {
+  "id": "93므119-1",
+  "case": "93므119",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "입양취소청구권의 소멸"
+ },
+ {
+  "id": "84므84-1",
+  "case": "84므84",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정과 부존재확인"
+ },
+ {
+  "id": "84므109-1",
+  "case": "84므109",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정과 부존재확인"
+ },
+ {
+  "id": "82므59-1",
+  "case": "82므59",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정의 범위(전원합의체)"
+ },
+ {
+  "id": "91므566-1",
+  "case": "91므566",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정을 번복하는 방법과 인지청구"
+ },
+ {
+  "id": "83르40-1",
+  "case": "83르40",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "포태할 수 없음이 명백한 경우와 친생추정"
+ },
+ {
+  "id": "91르483-1",
+  "case": "91르483",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "생식불능과 친생추정, 인지청구"
+ },
+ {
+  "id": "2018르31218-1",
+  "case": "2018르31218",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정과 부존재확인"
+ },
+ {
+  "id": "2015르1490-1",
+  "case": "2015르1490",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "무정자증·인공수정과 친생추정"
+ },
+ {
+  "id": "2016므2510-1",
+  "case": "2016므2510",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인공수정으로 낳은 첫째 자의 친생추정"
+ },
+ {
+  "id": "2016므2510-2",
+  "case": "2016므2510",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "혈연 없는 둘째 자의 친생추정"
+ },
+ {
+  "id": "2021르843-1",
+  "case": "2021르843",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정이 미치는지"
+ },
+ {
+  "id": "2019드단38704-1",
+  "case": "2019드단38704",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정이 미치는지"
+ },
+ {
+  "id": "93드89828-1",
+  "case": "93드89828",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정의 배제"
+ },
+ {
+  "id": "94드61780-1",
+  "case": "94드61780",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정의 범위"
+ },
+ {
+  "id": "2005르47-1",
+  "case": "2005르47",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정과 인지청구"
+ },
+ {
+  "id": "2013드단71039-1",
+  "case": "2013드단71039",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정과 부존재확인"
+ },
+ {
+  "id": "2017드단213414-1",
+  "case": "2017드단213414",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인지무효의 소와 제척기간"
+ },
+ {
+  "id": "86르283-1",
+  "case": "86르283",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "친생추정의 가부"
+ },
+ {
+  "id": "93르202-1",
+  "case": "93르202",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "검사를 상대로 한 과거 사실혼관계존재확인"
+ },
+ {
+  "id": "2015므8351-1",
+  "case": "2015므8351",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "원고가 친생자관계존부확인을 구할 수 있는지"
+ },
+ {
+  "id": "2006드단22397-1",
+  "case": "2006드단22397",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인공수정에 동의한 부의 친생부인"
+ },
+ {
+  "id": "85므35-1",
+  "case": "85므35",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "이혼심판 취소와 중혼"
+ },
+ {
+  "id": "86므125-1",
+  "case": "86므125",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "이혼심판 취소와 중혼"
+ },
+ {
+  "id": "84므9-1",
+  "case": "84므9",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "협의이혼 취소와 중혼"
+ },
+ {
+  "id": "70므18-1",
+  "case": "70므18",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "중혼 혼인취소"
+ },
+ {
+  "id": "91르1738-1",
+  "case": "91르1738",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부존재확인청구와 실효, 기간"
+ },
+ {
+  "id": "4293민공561-1",
+  "case": "4293민공561",
+  "set": "holdout",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "별거 중 포태와 친생부인의 기간"
+ }
+]

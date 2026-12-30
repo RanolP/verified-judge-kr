@@ -1,0 +1,180 @@
+{
+ "case": "84므109",
+ "area": "parent847",
+ "module": "C84Meu109",
+ "source": "가사/대법원/대법원_1985-01-29_84므109.md",
+ "source_sha256": "f6873bb11bb3cda3d6e2010f4df9c9fc0159cbc40af7cb03107855d37788704f",
+ "court": "대법원",
+ "date": "1985-01-29",
+ "title": "친생자관계부존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제846조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제847조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1984.10.29. 선고 84르120 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 확정한 바에 의하면 청구인과 청구외",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "인은 법률상 부부인 신분관계가 계속중에 피청구인을 포태하여 출산하였고 또 피청구인을 포태할 수 있는 시기에 청구인과",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "청구외인이 동서하였다는 것이므로 피청구인은",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "민법 제844조제1항의 규정에 의하여 청구인의 친생자로 추정되고 이러한 경우 청구인이 그 친생을 부인하려면",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "민법 제846조,",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "제847조에 규정한 친생부인의 소에 의할 수 밖에 없는데도 이러한 소에 의한 청구를 하지 아니하고",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "민법 제865조 제1항에 규정한 친생자관계부존재확인을 구한 이 사건 청구는 부적법하다",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "할 것이므로 이와 같은 취지의 원심판결은 정당하고 거기에 소론과 같은 친생자의 추정에 관한 법리와",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "민법 제865조의 법리를 오해한 위법이 있다 할 수 없으며 소론",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "당원 1983.7.12. 선고 82므59 판결은 이 사건과 사안을 달리한 것으로서 선례가 될 수 없는 것이므로 논지는 채용할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하기로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s20",
+   "text": "대법관 이회창(재판장) 이일규 이성렬",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "84므109-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "친생추정과 부존재확인",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s15",
+    "quote": "친생자관계부존재확인을 구한 이 사건 청구는 부적법하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "친생자관계부존재확인을 구한 이 사건 청구",
+     "prop": "w.suit = some .nonParentage"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "인은 법률상 부부인 신분관계가 계속중에 피청구인을 포태하여 출산하였고",
+     "prop": "w.conception = some .inMarriage"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "청구외인이 동서하였다는 것이므로",
+     "prop": "w.living = some .together",
+     "note": "s10 '피청구인을 포태할 수 있는 시기에 청구인과'에서 이어진다. '동서'를 포태할 무렵의 동거로 옮겼다."
+    }
+   ],
+   "doctrines_used": [
+    "presumption_scope"
+   ],
+   "status": "unproved",
+   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .together",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "추정의 요건을 갖추었다는 것까지는 서지만(부분 증명), 소가 허용되지 않는다는 결론에는 추정을 깨뜨린 확정판결·확정심판이 없고 허가로 풀리지도 않았다는 사실이 있어야 한다. 판결문은 친생부인의 소에 의한 청구를 하지 않았다고만 적었고(s14) 그런 재판·허가가 없다는 구절은 없다.",
+   "partial": {
+    "goal": "Presumed w",
+    "proof": "exact presumed_of w hf.f2 (Or.inl hf.f3)"
+   }
+  }
+ ]
+}

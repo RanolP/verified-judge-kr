@@ -166,3 +166,5 @@ import VerifiedJudgeKr.Admin.PublicPension.Tests
 import VerifiedJudgeKr.Admin.PublicPension.Cases
 import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
 import VerifiedJudgeKr.Labor.OvertimeLeave.Cases
+import VerifiedJudgeKr.Civil.Parentage.Rules
+import VerifiedJudgeKr.Civil.Parentage.Cases

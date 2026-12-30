@@ -1,0 +1,161 @@
+{
+ "case": "87므7",
+ "area": "parent847",
+ "module": "C87Meu7",
+ "source": "가사/대법원/대법원_1987-05-12_87므7.md",
+ "source_sha256": "f2507b7220532e71fd2961575119a3c06446fe8b37f1577622a4151be682bfef",
+ "court": "대법원",
+ "date": "1987-05-12",
+ "title": "친생자관계부존재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인,  상 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울고등법원 1986.12.15 선고 86르282 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "민법 제865조의 규정에 의하여 이해관계 있는 제3자가 친생자관계부존재확인심판을 청구하는 경우에는 그 친·자 쌍방을 상대로 하여야 할 것이나 그 친·자 중 어느 한편이 사망하였을 때에는 생존자만을 상대로 할 수 있고, 친·자쌍방이 모두 사망하였을 때에는 그 사망을 안 날로부터 1년내에 검사를 상대로 하여 그 확인을 구하여야 하는 것이므로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "1983.3.8 선고 81므77 판결참조). 원심이 같은 취지에서 시아버지인 망",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "청구외 1과 호적상 그의 부모로 등재된 망",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "청구외 2 및 망 김씨와의 사이의 친생자관계부존재확인심판을 구하면서 청구에 있어 검사가 아닌 망",
+   "class": "lower"
+  },
+  {
+   "id": "s14",
+   "text": "청구외 1의 아들",
+   "class": "lower"
+  },
+  {
+   "id": "s15",
+   "text": "을 피청구인으로 한 청구인의 이 사건 심판청구는 그 피청구인적격이 없어서 부적법하다고 판단한 것은 정당하고, 거기에 친생자관계부존재확인심판청구에 있어서의 피청구인적격에 관한 법리를 오해한 위법이 있음을 찾아볼 수 없으므로 이 점을 지적하는 상고논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 박우동(재판장) 김형기 이준승",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "87므7-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쌍방이 사망한 때 제3자가 낸 부존재확인의 피고",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s15",
+    "quote": "피청구인으로 한 청구인의 이 사건 심판청구는 그 피청구인적격이 없어서 부적법하다고 판단한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "친생자관계부존재확인심판을 구하면서",
+     "prop": "w.suit = some .nonParentage"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "시아버지인 망",
+     "prop": "w.plaintiff = some .third"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "청구외 1과 호적상 그의 부모로 등재된 망",
+     "prop": "w.parentAlive = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "시아버지인 망",
+     "prop": "w.childAlive = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "청구외 1의 아들",
+     "prop": "w.defendant = some .outsider"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "both_dead"
+   ],
+   "status": "proved",
+   "goal": "WrongDefendant w",
+   "proof": "exact ⟨Or.inl hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4, Or.inl hf.f5⟩⟩",
+   "model": "suit := some .nonParentage\nplaintiff := some .third\nparentAlive := some false\nchildAlive := some false\ndefendant := some .outsider",
+   "note": "한 문장이 대장에서 s11-s15로 나뉘어 있다: \"시아버지인 망 청구외 1과 호적상 그의 부모로 등재된 망 청구외 2 및 망 김씨와의 사이의 친생자관계부존재확인심판을 구하면서 … 검사가 아닌 망 청구외 1의 아들을 피청구인으로 한\". 청구인은 자(청구외 1)의 며느리이므로 제3자이고, 피청구인은 그 친자관계의 당사자가 아닌 청구외 1의 아들이다.",
+   "same_case_doctrine": [
+    "both_dead"
+   ]
+  }
+ ]
+}

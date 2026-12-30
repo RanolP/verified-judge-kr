@@ -79,7 +79,8 @@
   "minwage6",
   "mort360",
   "opens65",
-  "overt56"
+  "overt56",
+  "parent847"
  ],
  "areas": {
   "acq10": {
@@ -1380,6 +1381,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/overt56",
    "rows": 141,
+   "tsv": []
+  },
+  "parent847": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Parentage",
+   "rules_module": "VerifiedJudgeKr.Civil.Parentage.Rules",
+   "lean_ns": "VJK.Civil.Parentage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/parent847",
+   "rows": 66,
    "tsv": []
   }
  }

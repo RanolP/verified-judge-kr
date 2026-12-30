@@ -1,0 +1,218 @@
+{
+ "case": "67므34",
+ "area": "parent847",
+ "module": "C67Meu34",
+ "source": "가사/대법원/대법원_1968-02-27_67므34.md",
+ "source_sha256": "9ca6f6e094a404e36bcf88e24435ff87efc0e8a107d1e4107f6587f4db278496",
+ "court": "대법원",
+ "date": "1968-02-27",
+ "title": "인지",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "민법 제847조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "민법 제855조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "가사심판법 제19조 제2항,",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "민법863조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "제1심 대구지방, 제2심",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "대구고등 1967. 8. 25. 선고 65르761 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원판결을 파기한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "사건을 대구고등법원 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  피청구인의 상고이유 제1점을 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "민법 제863조의 규정에 의하면, 자가의 사무능력자인 경우에는 법정대리인이 인지의 소를 제기할수 있도록 되어 있으므로, 이 사건에 있어서 청구인 석상태가 의사무능력자로서 법정대리인 친권자 어머니 양연주가 제소한 이사건 청구는 적법하다고 할것이며, (",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "민법 제909조 제2항 참조) 반대의 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "같은 상고이유 제2점 내지 제5점을 아울러 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "원심이 확정한 사실에 의하면, 청구인의",
+   "class": "fact"
+  },
+  {
+   "id": "s14",
+   "text": "법정대리인은 1944.3.31 청구외",
+   "class": "fact"
+  },
+  {
+   "id": "s15",
+   "text": "1과 혼인하고, 1950년 사실상 이혼하여 별거중 1958.12.10 경부터 피청구인과 정교를 계속중 1963.10.22 청구인을 출생하였고, 1966.6.16 청구외",
+   "class": "fact"
+  },
+  {
+   "id": "s16",
+   "text": "1과 호적상 이혼절차가 완료되었으며,",
+   "class": "fact"
+  },
+  {
+   "id": "s17",
+   "text": "청구외 1이 원고에 대한 친생부인의 청구를 하여 이를 인용하는 조정조서가 작성되었다는 것인바, 법률상타인의 친생자로 추정되는 자에 대하여서는 그 부로부터 친생부인의 소에서의 판결이 확정되기 전에는 아무도 인지를 할수 없는 것이고, 또 법률상 부부관계가 계속중에 처가 포태한 자는 부의 자로 추정된다 함이",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "민법 제844조 제1항에서 규정하고 있는 바이고, 이러한 자의 친생을 부인하려면",
+   "class": "law"
+  },
+  {
+   "id": "s19",
+   "text": "민법제847조 제1항의 규정에 의하여 확정 판결을 받는 도리밖에 없으며, 부부가 사실상 이혼하여 여러 해에 걸쳐 별거 생활을 하던 중에 자를 포태한 경우에도 위 추정은 번복되지 않는다 할 것이고, 또 친자 부인의 소는",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "가사심판법 제2조 소정 병류사건으로 조정을 할 수 있는 사건이고, 친생부인의 조정이 성립되었다고 하여도, 이는",
+   "class": "law"
+  },
+  {
+   "id": "s21",
+   "text": "같은법제19조 제2항 단항 소정 본인이 임의로 처분할 수 없는 사항에 관한 것이라 할 것이므로, 친생부인의 효력이 발생되지 않는다고 할 것이니, 이와 반대의 견해에 입각한 원심판시 이유는 법리오해의 위법이 있고, 논지는 이유있다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "그러므로",
+   "class": "procedure"
+  },
+  {
+   "id": "s23",
+   "text": "민사소송법 제406조 제1항의 규정을 적용하여 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s24",
+   "text": "대법원판사 손동욱(재판장) 방순원 주운화 나항윤",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "67므34-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "친생부인의 조정과 인지청구",
+   "assessments": [],
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s17",
+    "quote": "친생부인의 소에서의 판결이 확정되기 전에는 아무도 인지를 할수 없는 것이고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "법정대리인이 인지의 소를 제기할수 있도록 되어 있으므로, 이 사건에 있어서 청구인 석상태가 의사무능력자로서 법정대리인 친권자 어머니 양연주가 제소한 이사건 청구",
+     "prop": "w.suit = some .recognition ∧ w.plaintiff = some .child"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "법정대리인은 1944.3.31 청구외",
+     "prop": "w.marriedOn = some 19440331"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "1963.10.22 청구인을 출생하였고",
+     "prop": "w.childBorn = some 19631022 ∧ w.bornByWife = true"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "1963.10.22 청구인을 출생하였고, 1966.6.16 청구외",
+     "prop": "w.marriageEnded = some 19660616 ∧ w.marriedAtBirth = true"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "1950년 사실상 이혼하여 별거중 1958.12.10 경부터 피청구인과 정교를 계속중",
+     "prop": "w.living = some .deFactoDivorced"
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "rule_conflict",
+   "unproved_reason": "법원은 부부가 사실상 이혼하여 여러 해 별거하던 중에 포태한 자에게도 친생추정이 미치고, 친생부인은 조정으로 할 수 없어 판결이 확정되기 전에는 인지할 수 없다고 했다. 규칙은 뒤의 전원합의체 판결(82므59)에 따라 사실상 이혼에 따른 별거면 추정이 미치지 않는다고 하므로 반대 결론이 된다.",
+   "doctrines_used": [
+    "presumption_scope"
+   ],
+   "model": "suit := some .recognition\nplaintiff := some .child\nmarriedOn := some 19440331\nchildBorn := some 19631022\nbornByWife := true\nmarriageEnded := some 19660616\nmarriedAtBirth := true\nliving := some .deFactoDivorced",
+   "partial": {
+    "goal": "ConceivedInMarriage w ∧ OpenAction w",
+    "proof": "refine ⟨Or.inr ⟨hf.f3.2, 19440331, 19631022, hf.f2, hf.f3.1, by decide, Or.inl hf.f4.2⟩, Or.inr hf.f1.1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl hf.f5))))⟩"
+   },
+   "note": "파기환송이지만 추정이 번복되지 않고 조정으로는 친생부인의 효력이 생기지 않는다는 쟁점의 판단은 분명히 했으므로 barred로 적었다. 부분 증명은 혼인 중 포태로 추정되는 자라는 것(법원과 같다)과 규칙이 추정을 배제하는 별거에 해당한다는 것(법원과 갈리는 점)이다. marriageEnded는 호적상 이혼절차가 완료된 날이다(s15, s16). 이름이 줄을 넘어 잘려 quote가 \"청구외\"에서 끝난다. s17과 s19는 인정사실·법령 설명과 판단이 이어진 문장이라 중심인 판단으로 분류했다. 조정조서가 작성되었다는 것(s17)만으로 broken을 false로 옮기지 않았다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "case": "96므1663",
+ "area": "parent847",
+ "module": "C96Meu1663",
+ "source": "가사/대법원/대법원_1997-02-25_96므1663.md",
+ "source_sha256": "7d2eb983897e739566715af472f14ab1d34ea0c1424132930eba46c6d72f0df2",
+ "court": "대법원",
+ "date": "1997-02-25",
+ "title": "친생자관계부존재확인등",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제846조",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "제847조",
+   "class": "meta"
+  },
+  {
+   "id": "m6",
+   "text": ",",
+   "class": "meta"
+  },
+  {
+   "id": "m7",
+   "text": "제865조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고,상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고,피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "부산지법  1996. 10. 9. 선고 96르87 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "민법 제844조 제1항의 친생추정은 다른 반증을 허용하지 않는 강한 추정이므로, 처가 혼인 중에 포태한 이상 그 부부의 한쪽이 장기간에 걸쳐 해외에 나가 있거나 사실상의 이혼으로 부부가 별거하고 있는 경우 등 동서의 결여로 처가 부의 자를 포태할 수 없는 것이 외관상 명백한 사정이 있는 경우에만 그러한 추정이 미치지 않을 뿐이고, 이러한 예외적인 사유가 없는 한 아무도 그 자가 부의 친생자가 아님을 주장할 수 없는 것이어서, 이와 같은 추정을 번복하기 위하여는 부가",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "민법 제846조,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "제847조에서 규정하는 친생부인의 소를 제기하여 그 확정판결을 받아야 하고, 이러한 친생부인의 소의 방법이 아닌",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "민법 제865조 소정의 친생자관계부존재확인의 소의 방법에 의하여 그 친생자관계의 부존재확인을 소구하는 것은 부적법하다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "할 것이다(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "대법원 1985. 1. 29. 선고 84므109 판결,",
+   "class": "other"
+  },
+  {
+   "id": "s15",
+   "text": "1992. 7. 24. 선고 91므566 판결 등 참조).",
+   "class": "other"
+  },
+  {
+   "id": "s16",
+   "text": "원심이 적법하게 확정한 바에 의하면,",
+   "class": "fact"
+  },
+  {
+   "id": "s17",
+   "text": "피고 1 과",
+   "class": "fact"
+  },
+  {
+   "id": "s18",
+   "text": "소외인는 1983. 11. 22. 혼인신고를 마친 법률상 부부로 있다가 1994. 6. 20. 협의이혼신고를 마쳤으나 그 후 다시 결합하여 가정을 이루고 있고,",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "피고 2는 위",
+   "class": "fact"
+  },
+  {
+   "id": "s20",
+   "text": "소외인가 위 혼인 중에 포태하여 1990. 12. 25. 출생한 자이며, 위",
+   "class": "fact"
+  },
+  {
+   "id": "s21",
+   "text": "소외인가",
+   "class": "fact"
+  },
+  {
+   "id": "s22",
+   "text": "피고 2를 포태할 당시",
+   "class": "fact"
+  },
+  {
+   "id": "s23",
+   "text": "피고 1이 장기간에 걸쳐 해외에 나가 있었거나 사실상 이혼하여 별거하고 있었다는 등 동서의 결여로",
+   "class": "fact"
+  },
+  {
+   "id": "s24",
+   "text": "피고 1의 자를 포태할 수 없다는 것이 외관상 명백한 사정이 있었다는 점에 관한 아무런 주장입증이 없을 뿐 아니라 그 밖에 달리 위 친생자의 추정을 깨뜨릴 아무런 사정도 없다는 것이다.",
+   "class": "fact"
+  },
+  {
+   "id": "s25",
+   "text": "그렇다면, 이 사건에서",
+   "class": "judgment"
+  },
+  {
+   "id": "s26",
+   "text": "피고 2는 법률상",
+   "class": "judgment"
+  },
+  {
+   "id": "s27",
+   "text": "피고 1의 친생자로 추정된다 할 것이고, 이와 같은 친생추정을 받는 자에 대하여 위의 친생부인의 소에 의하지 아니하고 친생자관계부존재확인을 구하는 이 사건 소가 부적법하다고 판단한 원심의 조치는 정당하고, 거기에 상고이유로 주장하는 바와 같이",
+   "class": "judgment"
+  },
+  {
+   "id": "s28",
+   "text": "민법 제865조의 법리를 오해한 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s29",
+   "text": "그 주장하는 바는 원심과는 다른 견해에서 원심의 판단을 나무라는 것으로서 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s30",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s31",
+   "text": "대법관 이임수(재판장) 최종영 정귀호(주심) 이돈희",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "96므1663-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "부존재확인의 소가 적법한지",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s27",
+    "quote": "친생자관계부존재확인을 구하는 이 사건 소가 부적법하다고 판단한 원심의 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s27",
+     "quote": "친생자관계부존재확인을 구하는 이 사건 소",
+     "prop": "w.suit = some .nonParentage"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "위 혼인 중에 포태하여 1990. 12. 25. 출생한 자",
+     "prop": "w.conception = some .inMarriage"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "외관상 명백한 사정이 있었다는 점에 관한 아무런 주장입증이 없을 뿐 아니라",
+     "prop": "w.living = some .noneShown"
+    },
+    {
+     "name": "f4",
+     "src": "s24",
+     "quote": "그 밖에 달리 위 친생자의 추정을 깨뜨릴 아무런 사정도 없다는 것이다",
+     "prop": "w.broken = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "1983. 11. 22. 혼인신고를 마친 법률상 부부",
+     "prop": "w.marriedOn = some 19831122"
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "quote": "1994. 6. 20. 협의이혼신고를 마쳤으나",
+     "prop": "w.marriageEnded = some 19940620"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "1990. 12. 25. 출생한 자",
+     "prop": "w.childBorn = some 19901225"
+    }
+   ],
+   "goal": "WrongAction w",
+   "doctrines_used": [
+    "denial_only",
+    "burden_apart"
+   ],
+   "status": "proved",
+   "proof": "exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inr (Or.inr hf.f3)), hf.f4, Or.inr (Or.inr ⟨19940620, 19901225, hf.f6, hf.f7, Or.inl (by decide)⟩)⟩",
+   "model": "suit := some .nonParentage\nconception := some .inMarriage\nliving := some .noneShown\nbroken := some false\nmarriedOn := some 19831122\nmarriageEnded := some 19940620\nchildBorn := some 19901225",
+   "note": "s16~s24는 원심이 적법하게 확정했다고 이 법원이 적은 사실이다. f3의 주어는 s23의 해외 체류·사실상 이혼 별거 등 동서의 결여다. f4: 친생부인 판결의 확정도 추정을 깨뜨리는 사정이므로 그런 사정이 없다는 인정에서 옮겼다(s27도 친생부인의 소에 의하지 아니한 소라고 적었다). 허가로 추정이 풀린 경우가 아니라는 것은 출생일이 이혼신고일보다 앞선다는 날짜에서 나온다.",
+   "same_case_doctrine": [
+    "burden_apart",
+    "denial_only"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "case": "99므1817",
+ "area": "parent847",
+ "module": "C99Meu1817",
+ "source": "가사/대법원/대법원_2000-01-28_99므1817.md",
+ "source_sha256": "02a74dc59b2d2b11ebf5d41ff101358010783e4407378b07ad4db44502499b1c",
+ "court": "대법원",
+ "date": "2000-01-28",
+ "title": "인지",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제844조, 제863조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 피고",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 광주고법 1999. 8. 19. 선고 98르113 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용을 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "본안전 항변에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심은, 소외 1이 1940. 7. 31. 소외 2와 혼인신고를 마친 후 그들 사이에 아들이 없자 노후를 염려하여 소외 3이 출산한 원고를 입양한 후 마치 원고가 1959. 8. 3. 그들 사이에서 출생한 양 허위의 출생신고를 마친 사실을 인정하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "기록에 비추니, 원심의 그 사실인정은 정당하고 거기에 채증법칙에 위배하여 사실을 오인한 위법은 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "민법 제844조의 친생추정을 받는 자는 친생부인의 소에 의하여 그 친생추정을 깨뜨리지 않고서는 다른 사람을 상대로 인지청구를 할 수 없으나, 호적상의 부모의 혼인중의 자로 등재되어 있는 자라 하더라도 그의 생부모가 호적상의 부모와 다른 사실이 객관적으로 명백한 경우에는 그 친생추정이 미치지 아니한다고 봄이 상당하고(대법원 1992. 7. 24. 선고 91므566 판결, 1988. 5. 10. 선고 88므85 판결, 1983. 7. 12. 선고 82므59 전원합의체 판결 등 참조), 따라서 그와 같은 경우에는 곧바로 생부모를 상대로 인지청구를 할 수 있으므로, 같은 취지의 원심의 판단도 정당하고 거기에 법리오해의 위법도 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "상고이유 중의 이 주장들을 모두 받아들이지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "본안에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "기록에 비추니, 원·피고 사이의 부자관계의 존재에 관한 원심의 사실인정 및 판단은 정당하고, 거기에 필요한 심리를 다하지 아니하였거나 채증법칙을 위반한 위법사유는 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "상고이유 중의 이 주장들도 받아들이지 아니한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 상고를 기각하고, 상고비용을 피고의 부담으로 하기로 관여 대법관들의 의견이 일치되어 주문에 쓴 바와 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 김형선(재판장) 이용훈 조무제(주심) 이용우",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99므1817-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "처가 낳지 않은 자의 인지청구",
+   "court_conclusion": "allowed",
+   "conclusion": {
+    "src": "s11",
+    "quote": "그와 같은 경우에는 곧바로 생부모를 상대로 인지청구를 할 수 있으므로, 같은 취지의 원심의 판단도 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "곧바로 생부모를 상대로 인지청구를 할 수 있으므로, 같은 취지의 원심의 판단도 정당하고",
+     "prop": "w.suit = some .recognition"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "소외 3이 출산한 원고를 입양한 후 마치 원고가 1959. 8. 3. 그들 사이에서 출생한 양 허위의 출생신고를 마친 사실",
+     "prop": "w.conception = some .notByWife"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "not_by_wife"
+   ],
+   "status": "proved",
+   "goal": "OpenAction w",
+   "proof": "exact ⟨Or.inr hf.f1, Or.inl hf.f2⟩",
+   "model": "suit := some .recognition\nconception := some .notByWife",
+   "note": "원심 인정사실(s9)을 대법원이 s10에서 수긍했다. 법원은 생부모가 호적상 부모와 다른 사실이 객관적으로 명백하면 추정이 미치지 않는다고 했고, 이 증명은 호적상 처가 낳은 자가 아니라는 사실만 쓴다.",
+   "same_case_doctrine": [
+    "not_by_wife"
+   ]
+  }
+ ]
+}

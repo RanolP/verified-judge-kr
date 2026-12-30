@@ -1,0 +1,142 @@
+{
+ "case": "80므109",
+ "area": "parent847",
+ "module": "C80Meu109",
+ "source": "가사/대법원/대법원_1981-06-23_80므109.md",
+ "source_sha256": "08b99a95fd039cd048ca811c9eb29e28990b2fb3e68a7f6673f9ef413ced6239",
+ "court": "대법원",
+ "date": "1981-06-23",
+ "title": "인지에대한이의",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제862조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【청구인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피청구인, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "대구고등법원 1980.11.18. 선고 80르73 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 청구인들의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  청구인들의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "기록에 의하면, 피청구인은 대구지방법원에",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "망 청구외 1을  망",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "청구외 2의 자로 인지하라는 인지청구의 소를 제기하여 1978.11.29 승소심판을 받아 그 심판이 확정된 사실이 인정되는 바, 청구인들은 위 인지심판이 진실에 반함을 이유로",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "민법 제862조에 의한 인지에 대한 이의의 소로서 위 인지심판의 취소를 구하고 있는 것이나,",
+   "class": "fact"
+  },
+  {
+   "id": "s13",
+   "text": "재판상 인지의 경우에는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "인사소송법 제35조,",
+   "class": "law"
+  },
+  {
+   "id": "s15",
+   "text": "제32조에 의하여 그 확정심판의 효력이 제3자에 대하여도 미치는 것이므로 그 심판에 대한 재심의 소로서 이를 다투는 것은 모르되 인지에 대한 이의 소로서 위 인지심판의 효력을 다툴 수는 없다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "결국 같은 취지로 판단한 1심 심판을 유지하고 있는 원심조치는 정당하고, 소론과 같이 인지에 대한 이의의 소의 성질에 관하여 법리를 오해한 위법이 없으므로 논지는 이유없어 상고를 기각하기로 하고, 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 이성렬(재판장) 이일규 전상석 이회창",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "80므109-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "재판상 인지를 인지에 대한 이의의 소로 다툴 수 있는지",
+   "court_conclusion": "barred",
+   "conclusion": {
+    "src": "s15",
+    "quote": "인지에 대한 이의 소로서 위 인지심판의 효력을 다툴 수는 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "인지에 대한 이의의 소로서 위 인지심판의 취소를 구하고 있는 것",
+     "prop": "w.suit = some .recogObjection"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "인지청구의 소를 제기하여 1978.11.29 승소심판을 받아 그 심판이 확정된 사실",
+     "prop": "w.recognizedByJudgment = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "judgment_recognition"
+   ],
+   "status": "proved",
+   "goal": "JudgmentRecognition w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "model": "suit := some .recogObjection\nrecognizedByJudgment := some true",
+   "same_case_doctrine": [
+    "judgment_recognition"
+   ]
+  }
+ ]
+}
