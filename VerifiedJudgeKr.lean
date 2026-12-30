@@ -152,3 +152,6 @@ import VerifiedJudgeKr.Civil.Guarantee.Checks
 import VerifiedJudgeKr.Civil.Guarantee.Cases
 import VerifiedJudgeKr.Crim.FinalJudgment.Rules
 import VerifiedJudgeKr.Crim.FinalJudgment.Cases
+import VerifiedJudgeKr.Admin.MedicalLicense.Rules
+import VerifiedJudgeKr.Admin.MedicalLicense.Tests
+import VerifiedJudgeKr.Admin.MedicalLicense.Cases

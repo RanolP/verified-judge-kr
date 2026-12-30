@@ -1,0 +1,210 @@
+{
+ "case": "92누2141",
+ "area": "med66",
+ "module": "C92Nu2141",
+ "source": "일반행정/대법원/대법원_1993-04-13_92누2141.md",
+ "source_sha256": "ef2a29cb03776f86f00b273b07558fed5bbff460cf12d09beeeae0e10cf6eeed",
+ "court": "대법원",
+ "date": "1993-04-13",
+ "title": "의사면허자격정지처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "의료법 제53조 제1항 제3호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 보건사회부장관",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1991.12.18. 선고 91구11409 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결의 이유에 의하면, 원심은 원고가 개업의사로서 첫째, 교통사고 환자인 소외 1을 진료하던 중 당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한 잘못을 범하였으나 그 사실만을 가지고 의료법 제53조 제1항 제3호의 “기타 이 법 또는 이 법에 의한 명령에 위반한 때”에 해당한다고 하기 어려워 피고가 이를 의사면허자격정지처분의 사유로 삼은 것은 잘못이고, 둘째, 소외 1 부부에 대한 진료비를 그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등 진료비를 과다하게 청구한 잘못을 범하였고 이는 의료법 제53조 제1항 제1호, 같은법시행령 제21조 제1항 제4호에 해당하여 자격정지처분의 대상이 되나 과다청구한 진료비가 비교적 적은 금액이고 원고에 대한 2개월 간의 자격정지처분으로 환자에 대한 진료에 차질을 빚음은 물론 막대한 경제적 손실을 입을 것을 고려하면 피고의 이 사건 처분은 재량권을 일탈하여 위법한 것이라고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "그런데 의료법 제21조 제1항에 의하면 의사는 진료기록부를 비치하여 그 의료행위에 관한 사항과 소견을 상세히 기록하고 서명하여야 하도록 되어 있으므로 당초 진료기록부에 기재하지 않았던 병명이 발견된 때에는 진단서의 발급에 앞서 이를 진료기록부에 기재하여야 함에도 원고가 이에 이르지 아니하고 진료기록부에 기재하지 않은 병명을 추가하여 진단서를 발급한 것은 진료기록부의 성실한 유지, 보존을 규정한 의료법의 위 규정을 위반한 것으로 볼 수 있어 의료법 제53조 제1항 제3호의 “이 법에 위반한 때”에 해당한다 고 할것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그럼에도 원심이 원고의 진단서 발급상의 문제만에 집착하여 자격정지처분의 사유로 삼을 수 없다고 한 것은 의료법의 관계규정에 대한 법리를 오해한 것이라 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러나 원심판결의 이유를 기록에 비추어 살펴보면 위에 지적한 사항 외에는그 사실인정과 법률판단에 잘못이 있음을 발견할 수 없고, 앞서 본 진료기록부의 성실한 유지의무위반의 점을 고려한다 하더라도 원고의 위반내용이 경미한데다가 피고의 이 사건 처분으로 달성할 수 있는 공익목적에 비하여 원고가 이 사건 처분으로 받게될 손실은 막대할 것으로 예상되므로, 피고의 이 사건 처분을 재량권일탈이라 하여 취소한 원심은 결론에 있어 정당하다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 원심의 위 법리오해는 원심판결의 결과에 영향이 없고, 달리 원심판결에 소론이 지적하는 사실오인이나 심리미진 등의 잘못이 있다 할 수도 없어, 결국 상고논지는 모두 받아들일 수 없는 것으로 귀착된다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "따라서 상고를 기각하고 상고비용은 피고의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 배만운(재판장) 최재호 최종영(주심) 김석수",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누2141-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "진료기록부에 적지 않은 병명을 더해 진단서를 낸 것이 이 법 위반으로 자격정지 사유인지",
+   "court_conclusion": "ground",
+   "conclusion": {
+    "src": "s9",
+    "quote": "원고가 이에 이르지 아니하고 진료기록부에 기재하지 않은 병명을 추가하여 진단서를 발급한 것은 진료기록부의 성실한 유지, 보존을 규정한 의료법의 위 규정을 위반한 것으로 볼 수 있어"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "원고가 이에 이르지 아니하고 진료기록부에 기재하지 않은 병명을 추가하여 진단서를 발급한",
+     "prop": "w.actor = some .self"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고가 이를 의사면허자격정지처분의 사유로 삼은 것",
+     "prop": "w.ground = some .other",
+     "note": "처분이 든 사유만 옮겼다. \"이를\"은 병명을 추가한 진단서 발급이고, 그 호가 제3호(이 법 위반)라는 것은 같은 문장의 앞부분에서 읽는다. 해당하지 않는다는 원심 평가는 대법원이 물리쳐 인용에서 뺐다"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한",
+     "prop": "w.certUncharted = some true",
+     "note": "추가한 병명이 진료기록부에 없었다는 사실만 옮겼다. 적을 의무가 있었는지와 이 법 위반인지는 규칙(법리 chart_duty)으로 끌어낸다"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "새로 발견된 병명을 추가하여 진단서를 발급한",
+     "prop": "w.docKind = some .certificate"
+    }
+   ],
+   "model": "actor := some .self\nground := some .other\ncertUncharted := some true\ndocKind := some .certificate",
+   "status": "proved",
+   "goal": "SuspGroundMet w",
+   "proof": "exact ⟨Or.inl hf.f1, _, hf.f2, by simp [GroundMet, ChartDutyBreach, hf.f3, hf.f4]⟩",
+   "doctrines_used": [
+    "chart_duty"
+   ],
+   "same_case_doctrine": [
+    "chart_duty"
+   ]
+  },
+  {
+   "id": "92누2141-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "하지 않은 물리치료비를 청구한 것이 품위손상(부당하게 많은 진료비 요구)으로 자격정지 사유인지",
+   "court_conclusion": "ground",
+   "conclusion": {
+    "src": "s11",
+    "quote": "위에 지적한 사항 외에는그 사실인정과 법률판단에 잘못이 있음을 발견할 수 없고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "원고가 개업의사로서",
+     "prop": "w.actor = some .self",
+     "note": "같은 문장이 진료비를 과다하게 청구한 사람을 원고로 적는다"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등",
+     "prop": "w.billedUnperformed = some true"
+    }
+   ],
+   "model": "actor := some .self\nbilledUnperformed := some true",
+   "status": "unproved",
+   "doctrines_used": [
+    "excess_billing"
+   ],
+   "same_case_doctrine": [
+    "excess_billing"
+   ],
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 하지 않은 물리치료비를 청구한 사실은 옮겼지만, 그것이 품위를 심하게 손상시키는 행위(제1호, 시행령 제21조 제1항 제4호)인지가 이 쟁점의 결론이고 원자 사실로 풀 규칙이 없다. 처분이 제1호를 들었다는 구절도 원심의 평가 문장에만 있다. 의료인 자신의 행위라는 데까지만 증명했다.",
+   "partial": {
+    "goal": "OwnAct w ∧ w.billedUnperformed = some true",
+    "proof": "exact ⟨Or.inl hf.f1, hf.f3⟩"
+   }
+  },
+  {
+   "id": "92누2141-3",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "두 위반을 이유로 한 2개월 자격정지가 재량권을 일탈했는지",
+   "court_conclusion": "discretion_abuse",
+   "conclusion": {
+    "src": "s11",
+    "quote": "피고의 이 사건 처분을 재량권일탈이라 하여 취소한 원심은 결론에 있어 정당하다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "당초 진료기록부에 기재하지 아니한 병명이 발견되자 진료기록부를 정리하지 아니한 채 거기에 기록된 병명에 새로 발견된 병명을 추가하여 진단서를 발급한",
+     "prop": "w.certUncharted = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "그 사고운전자에게 청구하면서 실제 하지도 아니한 물리치료비를 청구하는 등",
+     "prop": "w.billedUnperformed = some true"
+    }
+   ],
+   "model": "certUncharted := some true\nbilledUnperformed := some true",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "재량권 일탈·남용은 제반 사정의 종합 판단이라 규칙이 없다. 위반의 경미함과 공익·손실을 견준 판단이다.",
+   "same_case_doctrine": []
+  }
+ ]
+}
