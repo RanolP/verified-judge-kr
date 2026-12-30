@@ -64,7 +64,8 @@
   "admproc21",
   "agg3",
   "badcheck2",
-  "broker33"
+  "broker33",
+  "cba32"
  ],
  "areas": {
   "acq10": {
@@ -1230,6 +1231,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/broker33",
    "rows": 0,
+   "tsv": []
+  },
+  "cba32": {
+   "lean_dir": "VerifiedJudgeKr/Labor/CollectiveAgreement",
+   "rules_module": "VerifiedJudgeKr.Labor.CollectiveAgreement.Rules",
+   "lean_ns": "VJK.Labor.CollectiveAgreement",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/cba32",
+   "rows": 126,
    "tsv": []
   }
  }

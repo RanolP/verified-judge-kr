@@ -1,0 +1,504 @@
+{
+ "area": "cba32",
+ "title": "단체협약·쟁의 절차 (노동조합 및 노동관계조정법 제29조의2~제29조의4, 제31조~제33조, 제35조, 제41조, 제45조, 제46조)",
+ "lean_ns": "VJK.Labor.CollectiveAgreement",
+ "lean_dir": "VerifiedJudgeKr/Labor/CollectiveAgreement",
+ "rules_module": "VerifiedJudgeKr.Labor.CollectiveAgreement.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "formed": [
+   "FormMet w"
+  ],
+  "notFormed": [
+   "FormDefect w"
+  ],
+  "inForce": [
+   "InForce w",
+   "InTerm w"
+  ],
+  "lapsed": [
+   "Lapsed w"
+  ],
+  "persists": [
+   "Persists w"
+  ],
+  "notPersists": [
+   "NotPersists w"
+  ],
+  "extended": [
+   "Extended w",
+   "HalfMet w"
+  ],
+  "notExtended": [
+   "NotExtended w"
+  ],
+  "procedureOk": [
+   "ProcedureOk w",
+   "VoteOk w",
+   "MediationDone w"
+  ],
+  "procedureBad": [
+   "ProcedureBad w",
+   "VoteDefect w"
+  ],
+  "arbitrationBan": [
+   "ArbitrationBan w"
+  ],
+  "lockoutLawful": [
+   "LockoutLawful w",
+   "LockoutLawful w ∧ WageExempt w"
+  ],
+  "lockoutUnlawful": [
+   "LockoutUnlawful w",
+   "LockoutUnlawful w ∧ WageDue w"
+  ],
+  "wageExempt": [
+   "WageExempt w"
+  ],
+  "wageDue": [
+   "WageDue w"
+  ],
+  "mustLeave": [
+   "MustLeave w"
+  ],
+  "mayStay": [
+   "MayStay w"
+  ],
+  "officeOpen": [
+   "OfficeOpen w"
+  ],
+  "individualTalks": [
+   "IndividualTalks w"
+  ],
+  "consentLate": [
+   "ConsentLate w"
+  ],
+  "talksKept": [
+   "TalksKept w"
+  ],
+  "repStatus": [
+   "RepStatus w"
+  ],
+  "noRepStatus": [
+   "NoRepStatus w"
+  ],
+  "unitSplit": [],
+  "unitWhole": [],
+  "fairBreach": [
+   "FairBreach w"
+  ],
+  "fairKept": [
+   "FairKept w",
+   "RatificationOnly w"
+  ],
+  "remedyTimely": [
+   "RemedyTimely w"
+  ],
+  "remedyLate": [
+   "RemedyLate w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "InTerm w",
+  "HalfMet w",
+  "VoteOk w",
+  "MediationDone w",
+  "VoteDefect w",
+  "RatificationOnly w"
+ ],
+ "conclusion_ko": {
+  "formed": "단체협약의 방식과 체결권한 요건을 갖췄다",
+  "notFormed": "단체협약의 방식이나 체결권한 요건을 갖추지 못했다",
+  "inForce": "문제 된 날에 단체협약이 효력이 있다",
+  "lapsed": "문제 된 날에 단체협약이 실효되어 있다",
+  "persists": "실효된 뒤에도 그 조항이 근로계약의 내용으로 남아 있다",
+  "notPersists": "그 조항이 더는 근로관계를 규율하지 않는다",
+  "extended": "단체협약이 비조합원에게도 적용된다(일반적 구속력)",
+  "notExtended": "단체협약이 비조합원에게 적용되지 않는다",
+  "procedureOk": "쟁의행위가 찬반투표·조정 절차에서 정당성을 잃지 않는다",
+  "procedureBad": "쟁의행위가 찬반투표·조정 절차의 흠으로 정당성을 잃는다",
+  "arbitrationBan": "중재 회부 뒤의 쟁의행위 금지기간에 어긋난다",
+  "lockoutLawful": "직장폐쇄가 정당하다",
+  "lockoutUnlawful": "직장폐쇄가 정당하지 않다",
+  "wageExempt": "직장폐쇄 기간의 임금 지급의무를 면한다",
+  "wageDue": "직장폐쇄 기간의 임금 지급의무를 면하지 못한다",
+  "mustLeave": "직장폐쇄 뒤의 퇴거 요구에 응하지 않은 것이 퇴거불응이 된다",
+  "mayStay": "직장폐쇄가 정당하지 않아 점거·출입이 죄가 되지 않는다",
+  "officeOpen": "직장폐쇄 중에도 노조사무실 출입을 허용해야 한다",
+  "individualTalks": "개별교섭 동의가 유효하다",
+  "consentLate": "개별교섭 동의가 기한을 넘겼다",
+  "talksKept": "단일화 절차 없이 기존의 단체교섭을 계속할 수 있다",
+  "repStatus": "교섭대표노동조합의 지위를 얻었다",
+  "noRepStatus": "교섭대표노동조합의 지위가 없다",
+  "unitSplit": "교섭단위를 분리할 필요가 있다",
+  "unitWhole": "교섭단위를 분리할 필요가 없다",
+  "fairBreach": "공정대표의무를 위반했다",
+  "fairKept": "문제 된 일은 공정대표의무 위반이 아니다",
+  "remedyTimely": "시정 요청이 기간 안이다",
+  "remedyLate": "시정 요청이 기간을 넘겼다",
+  "undetermined": "결론을 내지 않았거나(심리 미진 파기환송 등) 이 영역의 다른 결론이다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "unavoidable",
+  "undueHarm",
+  "defensive",
+  "genuineReturn",
+  "occupationRisk",
+  "justified"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "addMonths",
+  "lastDay",
+  "endAfterMonths",
+  "SignOk",
+  "SignerOk",
+  "FormMet",
+  "FormDefect",
+  "capMonths",
+  "CapApplies",
+  "InCap",
+  "CapOver",
+  "TermOver",
+  "InTerm",
+  "noticeMonths",
+  "NoticeDone",
+  "NoticePending",
+  "ThreeMonthsOver",
+  "ThreeMonthsLeft",
+  "InForce",
+  "Lapsed",
+  "Individual",
+  "AfterLapse",
+  "Persists",
+  "NotPersists",
+  "HalfMet",
+  "HalfFail",
+  "SameKind",
+  "Extended",
+  "NotExtended",
+  "VoteUnitOk",
+  "MajorityYes",
+  "MajorityNo",
+  "VoteOk",
+  "VoteDefect",
+  "mediationDays",
+  "MediationDone",
+  "MediationMissing",
+  "ProcedureOk",
+  "ProcedureBad",
+  "ArbitrationBan",
+  "StrikeFirst",
+  "Preemptive",
+  "LockoutLawful",
+  "LockoutUnlawful",
+  "Turned",
+  "WageExempt",
+  "WageDue",
+  "MustLeave",
+  "MayStay",
+  "OfficeOpen",
+  "BaseDay",
+  "IndividualTalks",
+  "ConsentLate",
+  "TalksKept",
+  "RepStatus",
+  "NoRepStatus",
+  "FairBreach",
+  "FairKept",
+  "RatificationOnly",
+  "RemedyTimely",
+  "RemedyLate",
+  "World"
+ ],
+ "doctrines": {
+  "seal_equiv": {
+   "text": "기명날인이나 서명무인도 단체협약의 진정성과 명확성이 담보되면 서명날인을 갈음한다",
+   "sources": [
+    "2001다79457",
+    "94마605"
+   ]
+  },
+  "council_agreement": {
+   "text": "노사협의회를 거친 합의라도 단체협약의 실질적·형식적 요건을 갖추면 단체협약이다",
+   "sources": [
+    "2003다27429",
+    "2016다205908"
+   ]
+  },
+  "ext_not_3m": {
+   "text": "종전 협약의 자동연장 약정이 있으면 3월로 제한되지 않는다",
+   "sources": [
+    "91누8364",
+    "92다27102"
+   ]
+  },
+  "ext_not_2y": {
+   "text": "불확정기한부 자동연장으로 이어진 효력은 유효기간의 상한으로 제한되지 않고, 해지 통고 6월 뒤 실효된다",
+   "sources": [
+    "2012다71138"
+   ]
+  },
+  "termination_mandatory": {
+   "text": "해지권을 배제하는 합의는 강행규정에 어긋난다",
+   "sources": [
+    "2013두3160"
+   ]
+  },
+  "after_effect": {
+   "text": "단체협약이 실효되어도 개별적인 노동조건에 관한 부분은 새 협약·취업규칙이나 개별 동의가 없는 한 근로계약의 내용으로 남는다",
+   "sources": [
+    "2007다51758",
+    "2008다70336",
+    "2009두2665",
+    "2014다63087"
+   ]
+  },
+  "after_effect_limit": {
+   "text": "노사가 정한 조건·기한이 찼으면 그 조항에 따른 합의는 남지 않는다",
+   "sources": [
+    "2018두41532"
+   ]
+  },
+  "collective_clause_ends": {
+   "text": "노동조합 전임자에 관한 조항은 단체협약의 실효로 효력을 잃는다",
+   "sources": [
+    "96누17738"
+   ]
+  },
+  "same_kind": {
+   "text": "동종의 근로자는 단체협약의 적용이 예상되는 사람이다. 조합원 자격이 없는 사람은 들지 않는다",
+   "sources": [
+    "2001두10264",
+    "2001다63599",
+    "2001다5142",
+    "2001다6800",
+    "95다4056",
+    "2020다278064",
+    "2020다294486"
+   ]
+  },
+  "vote_required": {
+   "text": "찬반투표를 거치지 않은 쟁의행위는 절차를 따를 수 없는 객관적 사정이 없는 한 정당성을 잃는다",
+   "sources": [
+    "99도4837"
+   ]
+  },
+  "vote_branch": {
+   "text": "지역별·산업별·업종별 노동조합의 지부·지회만의 쟁의행위는 그 조합원 과반수의 찬성이면 된다",
+   "sources": [
+    "2004도4641",
+    "2007두12859",
+    "2007두10891"
+   ]
+  },
+  "vote_timing": {
+   "text": "조정절차가 끝나기 전에 한 찬반투표라는 사정만으로는 정당성을 잃지 않는다",
+   "sources": [
+    "2019두40345"
+   ]
+  },
+  "mediation_no_decision": {
+   "text": "조정신청 뒤 조정절차나 조정기간이 끝나면 조정결정이 없어도 조정절차를 거친 것이다",
+   "sources": [
+    "2000도2871",
+    "2004도746"
+   ]
+  },
+  "mediation_not_fatal": {
+   "text": "조정절차(냉각기간)를 거치지 않은 것만으로는 정당성을 잃지 않고 부당한 결과의 우려를 구체적으로 살핀다",
+   "sources": [
+    "98노1147"
+   ]
+  },
+  "lockout_defensive": {
+   "text": "직장폐쇄는 쟁의행위에 대한 방어수단으로 상당성이 있어야 정당하고, 그때 임금 지급의무를 면한다",
+   "sources": [
+    "98다34331"
+   ]
+  },
+  "lockout_turned": {
+   "text": "쟁의행위를 중단하고 진정으로 복귀 의사를 표시한 뒤에도 계속해 공격적 직장폐쇄로 변질되면 정당성을 잃는다",
+   "sources": [
+    "2012다85335"
+   ]
+  },
+  "must_leave": {
+   "text": "정당한 직장폐쇄 뒤 퇴거요구에 불응하고 점거를 계속하면 퇴거불응죄가 된다",
+   "sources": [
+    "91도1324"
+   ]
+  },
+  "may_stay": {
+   "text": "직장폐쇄가 정당하지 않으면 적법하게 점거하거나 평소 출입이 허용된 근로자의 퇴거불응·출입은 죄가 되지 않는다",
+   "sources": [
+    "2002도2243",
+    "2006도9307",
+    "2007도5204"
+   ]
+  },
+  "office_access": {
+   "text": "직장폐쇄 중에도 노조사무실 출입은 제한할 합리적 이유가 없는 한 허용한다",
+   "sources": [
+    "2009도12180"
+   ]
+  },
+  "transition_talks": {
+   "text": "부칙 제4조의 시행일은 2011. 7. 1.이고, 그때 교섭 중이던 노동조합은 교섭당사자 지위를 유지한다",
+   "sources": [
+    "2012마858"
+   ]
+  },
+  "base_day": {
+   "text": "교섭대표 자율결정기간의 기산일은 이의가 없으면 공고기간 만료일, 노동위원회 결정이 있으면 그 송달일이다",
+   "sources": [
+    "2014다11550",
+    "2013다84643"
+   ]
+  },
+  "sole_union": {
+   "text": "유일한 노동조합은 절차를 거쳤어도 교섭대표노동조합의 지위를 얻지 못한다",
+   "sources": [
+    "2016두36956"
+   ]
+  },
+  "fair_burden": {
+   "text": "차별에 합리적 이유가 있다는 점의 증명책임은 사용자·교섭대표노동조합에 있고, 공정대표의무는 협약의 이행과정에도 미친다",
+   "sources": [
+    "2017다218642"
+   ]
+  },
+  "ratification_vote": {
+   "text": "잠정합의안 찬반투표에 다른 노동조합 조합원을 참여시키지 않은 것만으로는 공정대표의무 위반이 아니다",
+   "sources": [
+    "2017다263192",
+    "2019다262582"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제29조의2/index.tsv",
+   "article": "제29조의2",
+   "note": "교섭창구 단일화 절차. 2010. 1. 1. 법률 제9930호 신설, 2011. 7. 1. 시행(부칙 제1조 단서). 2021. 7. 6. 항 번호 이동(법률 제17864호)",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "f23b8400d595a2e3026533105362dec065e2b3c38c3283c9c823ff0126f970d3"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제29조의3/index.tsv",
+   "article": "제29조의3",
+   "note": "교섭단위 결정",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "67110f88c350466839cd079f0fede04c55204d93277d590aeabee3bd7830375e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제29조의4/index.tsv",
+   "article": "제29조의4",
+   "note": "공정대표의무와 시정 요청 3개월",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "b09d366ad7c476f7a52608897e117f781a13361de48b1efdb1ddb030653f1b8d"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제31조/index.tsv",
+   "article": "제31조",
+   "note": "단체협약의 작성. 2007. 7. 1. 시행 법률 제8158호부터 서명 또는 날인, 그 전은 서명날인",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "0cd02e353cc1345dcab2a9417224e5e7dad96885f2a3ffbb58bb23e86cccf199"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제32조/index.tsv",
+   "article": "제32조",
+   "note": "유효기간의 상한. 2021. 7. 6. 시행 법률 제17864호부터 3년(부칙 제2조: 그 전에 체결한 협약은 종전 규정). 해지 통고 6월은 1998. 5. 1. 시행 법률 제5511호부터",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "cc3aa6de600fcf95478e921cca93d35f30b8258ebf0df3120e40ed7663a861f5"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제33조/index.tsv",
+   "article": "제33조",
+   "note": "기준의 효력",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "3e3bccd81dae3ae189734cc20f10a63076b6caf47a6fd00d17e6a5bb0a286532"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제35조/index.tsv",
+   "article": "제35조",
+   "note": "일반적 구속력. 구 노동조합법 제37조에 해당",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "ae1eb55d585026f2810af06ae8ee984902e7f950804a12e8b856a96b232efa50"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제41조/index.tsv",
+   "article": "제41조",
+   "note": "찬반투표. 교섭대표노동조합이 결정된 경우의 부분은 2011. 7. 1. 시행",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "c750bcca4aaa6124a2b3a318d9bfc84214451fe60f6e008a7aa14662bcd212b0"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제45조/index.tsv",
+   "article": "제45조",
+   "note": "조정의 전치. 1997. 3. 13.부터",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "27cb0014a56426545e9a20a0521895023e62f76362619e775c16ef1b1977ad17"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/노동조합및노동관계조정법/법률/제46조/index.tsv",
+   "article": "제46조",
+   "note": "직장폐쇄의 요건. 구 노동쟁의조정법에도 직장폐쇄 규정이 있었으나 조문은 보지 못함",
+   "versions": [
+    {
+     "promulgation": "21045",
+     "effective": "2026-03-10",
+     "sha256": "2aa0a604e578c067ffa034f85ea5cf8ff0f51d20ef208ccce0b379bf58b304b3"
+    }
+   ]
+  }
+ ]
+}

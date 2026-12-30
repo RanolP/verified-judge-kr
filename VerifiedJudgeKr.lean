@@ -132,3 +132,5 @@ import VerifiedJudgeKr.Crim.BadCheck.Cases
 import VerifiedJudgeKr.Civil.Brokerage.Rules
 import VerifiedJudgeKr.Civil.Brokerage.Boundary
 import VerifiedJudgeKr.Civil.Brokerage.Cases
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Rules
+import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases
