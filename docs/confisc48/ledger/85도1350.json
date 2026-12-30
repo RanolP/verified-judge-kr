@@ -1,0 +1,128 @@
+{
+ "case": "85도1350",
+ "area": "confisc48",
+ "module": "C85Do1350",
+ "source": "형사/대법원/대법원_1985-09-10_85도1350.md",
+ "source_sha256": "f2a43920563c5890769802a0bc0c861fb4d812ca000fd74cac2888b448d72b2a",
+ "court": "대법원",
+ "date": "1985-09-10",
+ "title": "뇌물수수",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제134조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 이석선",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "대전지방법원 1985.5.15. 선고 84노912 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  변호인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 유지한 제 1 심판결 거시의 증거에 의하면, 그 판시사실이 적법히 인정되고 거기에 소론과 같이 채증법칙에 위배하여 사실을 오인한 위법이 있다 할 수 없고 사실관계가 원심이 확정한 바와 같다면 피고인의 소위가 뇌물수수죄에 해당함이 명백하므로 같은 취지의 원심판단은 정당하고 거기에 소론과 같은 뇌물수수죄에 관한 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "뇌물로 받은 돈을 은행에 예금한 경우 그 예금행위는 뇌물의 처분행위에 해당한다 할 것이므로 그후 수뢰자가 같은 액수의 돈을 증뢰자에게 반환하였다 하더라도 이를 뇌물자체의 반환이라고 볼 수 없으므로 이러한 경우에는 수뢰자로부터 그 가액을 추징하여야 할 것이므로 원심이 피고인에게 추징을 명한것은 정당하고 소론과 같이 추징에 관한 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "따라서 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 강우영(재판장) 윤일영 김덕주 오성환",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "85도1350-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "예금한 뒤 같은 금액을 반환한 뇌물의 추징",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s10",
+    "quote": "원심이 피고인에게 추징을 명한것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "형법 제134조",
+     "prop": "w.basis = .bribe134",
+     "note": "근거 조항을 말하는 문장이 본문에 없어 편집자가 적은 참조조문을 썼다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "피고인의 소위가 뇌물수수죄에 해당함이 명백하므로",
+     "prop": "w.link = some .bribeTaken"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "피고인의 소위가 뇌물수수죄에 해당함이 명백하므로",
+     "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "뇌물수수죄에 해당함이 명백하므로 같은 취지의 원심판단은 정당하고",
+     "prop": "w.crimeFact = some .convicted"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "returned_equivalent"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "받은 돈을 예금하고 같은 액수를 돌려주었다는 말은 \"수뢰자가 … 반환하였다 하더라도\"라는 일반 법리로만 나온다(s10). 피고인이 실제로 예금·반환했다는 인정, 받은 것이 무엇이고 얼마인지의 인정이 없다. 그래서 asset, state, flow, quantifiable의 구절이 없다.",
+   "model": "basis := .bribe134\nlink := some .bribeTaken\nside := some .taker\ncrimeFact := some .convicted",
+   "same_case_doctrine": []
+  }
+ ]
+}

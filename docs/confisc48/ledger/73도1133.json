@@ -1,0 +1,165 @@
+{
+ "case": "73도1133",
+ "area": "confisc48",
+ "module": "C73Do1133",
+ "source": "형사/대법원/대법원_1973-12-11_73도1133.md",
+ "source_sha256": "504bf02298d82e1f5e23864c7c9860761c74bad81513aaf11822ffa438234fbd",
+ "court": "대법원",
+ "date": "1973-12-11",
+ "title": "관세법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제49조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제59조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【변 호 인】 (국선)변호사 조성기",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 판 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "육군고등군법회의 1973.3.9. 선고 72년고군형항538 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  변호인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원판결을 기록에 대조하여 검토하여 보면 원심이 피고인에 대한 그 판시 관세포탈사실을 인정하고 그 관세포탈로 인하여 피고인이 취득한 물건(압수된 물품)을 몰수한다고 하였음은 정당하고 아무런 위법없다 할 것이므로 피고인이 월남 파견 군인으로서 그곳에서 쓰던 물건을 정당하게 국내로 가지고 온 것이라는 원심이 인정한 바와는 반대되는 사실을 전제로 원판결에 법령위배 있다고 공격하는 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "원심은 피고인의 범죄사실에 대하여 징역1년의 주형은 그 선고를 유예하면서 부가형으로 이건 관세포탈로 인하여 취득한 물건의 몰수를 선고함으로써 당원의 종전판례와 상반되는 판결을 하고 있음에 대하여 살펴보건대,",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "형법 제49조 본문에 의하면 몰수는 타형에 부가하여 과한다 라고 하여 몰수형의 부가성을 명정하고 있으나 같은 법조단서는 행위자에게 유죄의 재판을 아니할 때에도 몰수의 요건이 있는 때에는 몰수만을 선고할 수 있다고 규정함으로써 일정한 경우에 몰수의 부가형성에 대한 예외를 인정하고 있는 점으로 보아",
+   "class": "law"
+  },
+  {
+   "id": "s11",
+   "text": "형법 제59조에 의하여 형의 선고의 유예를 하는 경우에도 몰수의 요건이 있는 때에는 몰수형만의 선고를 할 수 있다고 해석함이 상당하다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "할 것이므로 원판결이 피고인에 대한 형의 선고를 유예하면서 그 판시 관세포탈로 인하여 피고인이 취득한 물건을 몰수한 조치는 적법하다고 본다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "이에 저촉되는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "대법원 1970.6.30 선고 70도993 판결등 종전판례는 폐기한다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "그러므로 상고를 기각하기로 하여 법관전원의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "대법관 민복기(재판장) 홍순엽 이영섭 주재황 김영세 민문기 양병호 이병호 한환진 임항준 안병수 김윤행 이일규",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "73도1133-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "선고유예하면서 몰수만 선고할 수 있는지",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s12",
+    "quote": "피고인에 대한 형의 선고를 유예하면서 그 판시 관세포탈로 인하여 피고인이 취득한 물건을 몰수한 조치는 적법하다고 본다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "징역1년의 주형은 그 선고를 유예하면서",
+     "prop": "w.crimeFact = some .suspended"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "징역1년의 주형은 그 선고를 유예하면서",
+     "prop": "w.mainSuspended = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인이 취득한 물건(압수된 물품)",
+     "prop": "w.asset = some .tangible"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "그 관세포탈로 인하여 피고인이 취득한 물건(압수된 물품)을 몰수한다고 하였음은 정당하고",
+     "prop": "w.link = some .acquired",
+     "note": "쟁점은 선고유예와 몰수의 관계이고 취득 원인이 아니다."
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "(압수된 물품)",
+     "prop": "w.state = some .present"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "doctrines_used": [
+    "adjunct_suspended"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "쟁점인 부가성(NexusOk)은 증명된다. 몰수의 근거 조항을 말하는 구절이 없다(참조조문도 형법 제49조와 제59조뿐이다). 관세법이 근거라면 Basis에 없다. 근거 조항을 모르면 대상 요건(ObjectOk)을 정할 수 없고, 물건의 소유를 말하는 구절도 없다.",
+   "model": "crimeFact := some .suspended\nmainSuspended := some true\nasset := some .tangible\nlink := some .acquired\nstate := some .present",
+   "partial": {
+    "goal": "NexusOk w",
+    "proof": "exact Or.inr (Or.inl hf.f1)"
+   },
+   "same_case_doctrine": [
+    "adjunct_suspended"
+   ]
+  }
+ ]
+}

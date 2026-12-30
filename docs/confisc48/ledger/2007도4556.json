@@ -1,0 +1,113 @@
+{
+ "case": "2007도4556",
+ "area": "confisc48",
+ "module": "C2007Do4556",
+ "source": "형사/대법원/대법원_2007-07-26_2007도4556.md",
+ "source_sha256": "083e449b517b32f42648f3cebfc947baadc9835509c51125940a610748c79359",
+ "court": "대법원",
+ "date": "2007-07-26",
+ "title": "석유및석유대체연료사업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제49조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대구지법 2007. 5. 15. 선고 2007노869 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "형법 제49조 단서는 행위자에게 유죄의 재판을 하지 아니할 때에도 몰수의 요건이 있는 때에는 몰수만을 선고할 수 있다고 규정하고 있으나, 우리 법제상 공소의 제기 없이 별도로 몰수만을 선고할 수 있는 제도가 마련되어 있지 아니하므로 실체판단에 들어가 공소사실을 인정하는 경우가 아닌 면소의 경우에는 원칙적으로 몰수도 할 수 없다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "대법원 1992. 7. 28. 선고 92도700 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "같은 취지에서 원심이 이 사건 공소사실이 확정판결이 있는 경우에 해당한다는 이유로 피고인에 대해 벌금 300만 원 및 몰수형을 선고한 제1심판결을 파기하여 피고인에 대하여 면소를 선고하면서 제1심이 선고하였던 몰수형도 선고하지 아니한 것은 정당하고, 거기에 상고이유의 주장과 같은 몰수형에 대한 판단유탈 또는 몰수의 부가성에 대한 법리오해 등의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 기각하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 김황식(재판장) 김영란 이홍훈 안대희(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2007도4556-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "면소하면서 몰수만 선고할 수 있는지",
+   "court_conclusion": "deny",
+   "conclusion": {
+    "src": "s10",
+    "quote": "제1심이 선고하였던 몰수형도 선고하지 아니한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "피고인에 대하여 면소를 선고하면서",
+     "prop": "w.crimeFact = some .menso",
+     "note": "확정판결이 있다는 이유의 면소다. 면소 자체는 다투지 않았다."
+    }
+   ],
+   "assessments": [],
+   "status": "proved",
+   "doctrines_used": [
+    "adjunct_no_guilt"
+   ],
+   "goal": "¬ Confiscable w",
+   "proof": "apply not_confiscable_of_nexus\nsimp [NexusOk, hf.f1]",
+   "model": "crimeFact := some .menso",
+   "note": "판결은 원칙적으로 몰수할 수 없다고 적었다(s7). 규칙에는 예외가 없다.",
+   "same_case_doctrine": [
+    "adjunct_no_guilt"
+   ]
+  }
+ ]
+}

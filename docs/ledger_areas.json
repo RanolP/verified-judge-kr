@@ -65,7 +65,8 @@
   "agg3",
   "badcheck2",
   "broker33",
-  "cba32"
+  "cba32",
+  "confisc48"
  ],
  "areas": {
   "acq10": {
@@ -1240,6 +1241,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/cba32",
    "rows": 126,
+   "tsv": []
+  },
+  "confisc48": {
+   "lean_dir": "VerifiedJudgeKr/Crim/Confiscation",
+   "rules_module": "VerifiedJudgeKr.Crim.Confiscation.Rules",
+   "lean_ns": "VJK.Crim.Confiscation",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/confisc48",
+   "rows": 95,
    "tsv": []
   }
  }

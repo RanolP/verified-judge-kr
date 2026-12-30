@@ -1,0 +1,136 @@
+{
+ "case": "70도2250",
+ "area": "confisc48",
+ "module": "C70Do2250",
+ "source": "형사/대법원/대법원_1970-12-22_70도2250.md",
+ "source_sha256": "064f50d0e2a0b6ea97ffe8fece076ad816cd7f0c14fb755c8e26129087563311",
+ "court": "대법원",
+ "date": "1970-12-22",
+ "title": "뇌물수수",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제48조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피고인, 상고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "제1심 인천지원, 제2심",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방 1970. 10. 1. 선고 70노2242 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고인의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유에 의하면 원심은 피고인에 대한 이 사건 범죄사실로서 원심판결 판시의 부정청탁을 알선하여 달라는 취지에서 피고인에게 공여된 금원 중 피고인이 수수한 것이 금 55만원에 해당한 것으로 인정하고 위와같은 피고인이 뇌물로 받은 것 중에서 금 450,000원은 이미 소비하여 몰수불능이라는 사실을 인정하는 취지이므로 피고인으로부터 이를 추징하는 원심판결은 정당한 것이라고 할 수밖에 없는 것이며, 피고인이 수수한 뇌물 중에서 그 후에 이를 소비하는 방법으로 다른 사람에게 피고인의 비위사실을 무마하여 달라는 취지에서 이를 제공한 것이 있다거나 또는 피고인 과 같이 공무에 종사하는 자들을 위한 숙식비나 차량운영비에 충당한 사실이 있다고 하더라도 피고인이 수수한 뇌물인 이상, 피고인으로부터 이를 추징하는 것을 위법이라고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "피고인으로 부터 금450,000원 전액을 추징함은 부당하다는 상고 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 관여법관의 일치된 의견으로 상고를 기각하기로 하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법원판사 한봉세(재판장) 손동욱 방순원 나항윤 유재방",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "70도2250-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "공무의 비용에 쓴 뇌물의 추징",
+   "court_conclusion": "allow",
+   "conclusion": {
+    "src": "s8",
+    "quote": "피고인으로부터 이를 추징하는 것을 위법이라고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "피고인이 뇌물로 받은 것 중에서",
+     "prop": "w.link = some .bribeTaken"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 뇌물로 받은 것 중에서",
+     "prop": "w.side = some .taker"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "금 450,000원은 이미 소비하여 몰수불능이라는 사실을 인정하는 취지이므로",
+     "prop": "w.state = some .gone"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "원심은 피고인에 대한 이 사건 범죄사실로서",
+     "prop": "w.crimeFact = some .convicted",
+     "note": "원심의 유죄 인정을 전제로 상고를 기각했다."
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "피고인이 수수한 것이 금 55만원에 해당한 것으로 인정하고",
+     "prop": "w.total = some 550000"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "피고인으로 부터 금450,000원 전액을 추징함",
+     "prop": "w.ordered = some 450000"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "spent_own"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "적용 법조가 이유에 없고 참조조문은 형법 제48조뿐이어서 근거 조항을 정할 수 없다(뇌물죄의 추징이므로 제134조일 터이나 판결문에 없다). 형법 제48조로 보면 물건으로 받았다는 구절과 귀속에 관한 판단(attributed48)이 더 있어야 한다. 쓴 용도(비위사실 무마, 숙식비·차량운영비)는 \"사실이 있다고 하더라도\"라고 가정해 적었고, 그렇게 쓴 돈도 피고인의 소비로 보는지가 다툼이어서 flow를 옮기지 않았다.",
+   "model": "link := some .bribeTaken\nside := some .taker\nstate := some .gone\ncrimeFact := some .convicted\ntotal := some 550000\nordered := some 450000",
+   "note": "공무의 비용에 쓴 부분뿐 아니라 비위사실을 무마해 달라며 다른 사람에게 준 부분도 함께 판단했다. 근거 조항을 옮기지 못했으므로 모델의 basis는 기본값일 뿐이다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

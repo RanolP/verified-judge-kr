@@ -134,3 +134,5 @@ import VerifiedJudgeKr.Civil.Brokerage.Boundary
 import VerifiedJudgeKr.Civil.Brokerage.Cases
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Rules
 import VerifiedJudgeKr.Labor.CollectiveAgreement.Cases
+import VerifiedJudgeKr.Crim.Confiscation.Rules
+import VerifiedJudgeKr.Crim.Confiscation.Cases
