@@ -1,0 +1,436 @@
+[
+ {
+  "id": "95누14046-1",
+  "case": "95누14046",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "1989. 10.분부터 감액. 다툰 점: 직무 관련성"
+ },
+ {
+  "id": "2005두3646-1",
+  "case": "2005두3646",
+  "set": "calibration",
+  "old_expect": "no_ground",
+  "old_note": "해임기간 중 범행"
+ },
+ {
+  "id": "2005두8740-1",
+  "case": "2005두8740",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "경합범"
+ },
+ {
+  "id": "2000두4514-1",
+  "case": "2000두4514",
+  "set": "calibration",
+  "old_expect": "not_withheld",
+  "old_note": "퇴직 후 국가보안법 위반"
+ },
+ {
+  "id": "99두7258-1",
+  "case": "99두7258",
+  "set": "calibration",
+  "old_expect": "not_withheld",
+  "old_note": "합산한 군 복무기간 부분"
+ },
+ {
+  "id": "2011두11488-1",
+  "case": "2011두11488",
+  "set": "calibration",
+  "old_expect": "no_ground",
+  "old_note": "경합 징계사유 해임"
+ },
+ {
+  "id": "2011두22273-1",
+  "case": "2011두22273",
+  "set": "calibration",
+  "old_expect": "no_reduce",
+  "old_note": "2009년 지급분 환수"
+ },
+ {
+  "id": "2011두22273-2",
+  "case": "2011두22273",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "고의범·사면"
+ },
+ {
+  "id": "2011두29083-1",
+  "case": "2011두29083",
+  "set": "calibration",
+  "old_expect": "no_reduce",
+  "old_note": "2009년 지급분 환수"
+ },
+ {
+  "id": "2011두29083-2",
+  "case": "2011두29083",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "상관 명령 예외"
+ },
+ {
+  "id": "2013두26552-1",
+  "case": "2013두26552",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "2010. 1.분부터"
+ },
+ {
+  "id": "2017두46127-1",
+  "case": "2017두46127",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "금품을 준 해임"
+ },
+ {
+  "id": "2018두48601-1",
+  "case": "2018두48601",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "배임이 공금 유용인지"
+ },
+ {
+  "id": "2020두40693-1",
+  "case": "2020두40693",
+  "set": "calibration",
+  "old_expect": "ground",
+  "old_note": "경합범"
+ },
+ {
+  "id": "2014다12270-1",
+  "case": "2014다12270",
+  "set": "calibration",
+  "old_expect": "no_reduce",
+  "old_note": "2009. 4.~12.분"
+ },
+ {
+  "id": "2014다12270-2",
+  "case": "2014다12270",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "2010. 1.분부터"
+ },
+ {
+  "id": "2007다56876-1",
+  "case": "2007다56876",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "합산된 종전 기간분, 2005. 8.부터"
+ },
+ {
+  "id": "2014다234032-1",
+  "case": "2014다234032",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "합산된 공무원 기간분"
+ },
+ {
+  "id": "2002다19933-1",
+  "case": "2002다19933",
+  "set": "calibration",
+  "old_expect": "no_ground",
+  "old_note": "사무직원"
+ },
+ {
+  "id": "2015다233982-1",
+  "case": "2015다233982",
+  "set": "calibration",
+  "old_expect": "reduce",
+  "old_note": "일반사건에서 2009년분 환수"
+ },
+ {
+  "id": "2012두22133-1",
+  "case": "2012두22133",
+  "set": "calibration",
+  "old_expect": "no_repay",
+  "old_note": "시효소멸한 퇴직일시금"
+ },
+ {
+  "id": "90누2024-1",
+  "case": "90누2024",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "파면무효확인의 소"
+ },
+ {
+  "id": "92누12629-1",
+  "case": "92누12629",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "장해보상금 기산점"
+ },
+ {
+  "id": "2007두18314-1",
+  "case": "2007두18314",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "유족연금 기산점"
+ },
+ {
+  "id": "2011두242-1",
+  "case": "2011두242",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "당연퇴직 기산점·시효기간 경과"
+ },
+ {
+  "id": "2011두242-2",
+  "case": "2011두242",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "권리남용이 아님"
+ },
+ {
+  "id": "2018두66456-1",
+  "case": "2018두66456",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "시효기간 경과"
+ },
+ {
+  "id": "2018두66456-2",
+  "case": "2018두66456",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "권리남용이 아님"
+ },
+ {
+  "id": "2018두46780-1",
+  "case": "2018두46780",
+  "set": "calibration",
+  "old_expect": "not_barred",
+  "old_note": "구체적 유족연금수급권"
+ },
+ {
+  "id": "2018두46780-2",
+  "case": "2018두46780",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "2009. 11.분 월별 수급권"
+ },
+ {
+  "id": "2015두35789-1",
+  "case": "2015두35789",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "퇴직 후 합산신청"
+ },
+ {
+  "id": "2015두35789-2",
+  "case": "2015두35789",
+  "set": "calibration",
+  "old_expect": "barred",
+  "old_note": "사법연수원 재직기간 퇴직급여"
+ },
+ {
+  "id": "86누142-1",
+  "case": "86누142",
+  "set": "calibration",
+  "old_expect": "counted",
+  "old_note": "현역병 기간 당연산입"
+ },
+ {
+  "id": "2000두2211-1",
+  "case": "2000두2211",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "신청기한"
+ },
+ {
+  "id": "2001두7695-1",
+  "case": "2001두7695",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "제1기간 신청기한"
+ },
+ {
+  "id": "2001두7695-2",
+  "case": "2001두7695",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "사병복무기간만 따로 신청"
+ },
+ {
+  "id": "2001두205-1",
+  "case": "2001두205",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "당연퇴직 후 사실상 근무"
+ },
+ {
+  "id": "2001다61012-1",
+  "case": "2001다61012",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "당연퇴직 후 사실상 근무"
+ },
+ {
+  "id": "95누6496-1",
+  "case": "95누6496",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "당연퇴직 후 사실상 근무"
+ },
+ {
+  "id": "97누6032-1",
+  "case": "97누6032",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "병의 전투종사기간 가산분"
+ },
+ {
+  "id": "92누12247-1",
+  "case": "92누12247",
+  "set": "calibration",
+  "old_expect": "no_repay",
+  "old_note": "위헌 규정에 의한 면직"
+ },
+ {
+  "id": "2014두41534-1",
+  "case": "2014두41534",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "상이연금 수급자"
+ },
+ {
+  "id": "2014두43264-1",
+  "case": "2014두43264",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "퇴직 후 신청"
+ },
+ {
+  "id": "2009두416-1",
+  "case": "2009두416",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "재임용 탈락기간"
+ },
+ {
+  "id": "2004두14748-1",
+  "case": "2004두14748",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "무관후보생"
+ },
+ {
+  "id": "85누531-1",
+  "case": "85누531",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "1983. 1. 1. 면직"
+ },
+ {
+  "id": "96누6417-1",
+  "case": "96누6417",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "일반직원 근무기간"
+ },
+ {
+  "id": "89누7870-1",
+  "case": "89누7870",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "임시직원 소급통산"
+ },
+ {
+  "id": "2023두57807-1",
+  "case": "2023두57807",
+  "set": "calibration",
+  "old_expect": "not_counted",
+  "old_note": "사회복무요원 2년 초과분"
+ },
+ {
+  "id": "2025구합54475-1",
+  "case": "2025구합54475",
+  "set": "calibration",
+  "old_expect": "not_barred",
+  "old_note": "퇴직연금"
+ },
+ {
+  "id": "2025구합54475-2",
+  "case": "2025구합54475",
+  "set": "calibration",
+  "old_expect": "not_barred",
+  "old_note": "퇴직수당 권리남용"
+ },
+ {
+  "id": "94구20503-1",
+  "case": "94구20503",
+  "set": "validation",
+  "old_expect": "reduce",
+  "old_note": "지급된 퇴직급여의 환수"
+ },
+ {
+  "id": "2003구합3710-1",
+  "case": "2003구합3710",
+  "set": "validation",
+  "old_expect": "no_ground",
+  "old_note": "무죄 확정된 혐의의 파면"
+ },
+ {
+  "id": "2008구합9379-1",
+  "case": "2008구합9379",
+  "set": "validation",
+  "old_expect": "no_reduce",
+  "old_note": "헌법불합치 당해사건 여부"
+ },
+ {
+  "id": "2011누12704-1",
+  "case": "2011누12704",
+  "set": "validation",
+  "old_expect": "no_ground",
+  "old_note": "직무 무관 금품"
+ },
+ {
+  "id": "89구8837-1",
+  "case": "89구8837",
+  "set": "validation",
+  "old_expect": "not_counted",
+  "old_note": "퇴직 후 신청"
+ },
+ {
+  "id": "89구13914-1",
+  "case": "89구13914",
+  "set": "validation",
+  "old_expect": "not_counted",
+  "old_note": "장기복무 하사관 기간"
+ },
+ {
+  "id": "2010누3482-1",
+  "case": "2010누3482",
+  "set": "validation",
+  "old_expect": "barred",
+  "old_note": "사망의결된 유족연금: 시효기간 경과"
+ },
+ {
+  "id": "2010누3482-2",
+  "case": "2010누3482",
+  "set": "validation",
+  "old_expect": "barred",
+  "old_note": "권리남용이 아님"
+ },
+ {
+  "id": "94다52195-1",
+  "case": "94다52195",
+  "set": "validation",
+  "old_expect": "no_repay",
+  "old_note": "위헌 규정에 의한 면직"
+ },
+ {
+  "id": "2011두28981-1",
+  "case": "2011두28981",
+  "set": "validation",
+  "old_expect": "no_ground",
+  "old_note": "차용금 명목 편취로 해임"
+ },
+ {
+  "id": "2013두6435-1",
+  "case": "2013두6435",
+  "set": "validation",
+  "old_expect": "reduce",
+  "old_note": "헌법불합치 시한이 지날 때 계속 중이던 사건"
+ }
+]

@@ -77,7 +77,8 @@
   "med66",
   "mil88",
   "minwage6",
-  "mort360"
+  "mort360",
+  "opens65"
  ],
  "areas": {
   "acq10": {
@@ -1360,6 +1361,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/mort360",
    "rows": 90,
+   "tsv": []
+  },
+  "opens65": {
+   "lean_dir": "VerifiedJudgeKr/Admin/PublicPension",
+   "rules_module": "VerifiedJudgeKr.Admin.PublicPension.Rules",
+   "lean_ns": "VJK.Admin.PublicPension",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/opens65",
+   "rows": 62,
    "tsv": []
   }
  }
