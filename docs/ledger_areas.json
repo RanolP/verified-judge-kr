@@ -84,7 +84,8 @@
   "plan48",
   "prov288",
   "rehab152",
-  "rent21"
+  "rent21",
+  "sale573"
  ],
  "areas": {
   "acq10": {
@@ -1430,6 +1431,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/rent21",
    "rows": 112,
+   "tsv": []
+  },
+  "sale573": {
+   "lean_dir": "VerifiedJudgeKr/Civil/DefectPeriod",
+   "rules_module": "VerifiedJudgeKr.Civil.DefectPeriod.Rules",
+   "lean_ns": "VJK.Civil.DefectPeriod",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/sale573",
+   "rows": 0,
    "tsv": []
   }
  }

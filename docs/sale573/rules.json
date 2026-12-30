@@ -1,0 +1,220 @@
+{
+ "area": "sale573",
+ "title": "매도인·수급인의 담보책임 기간 (민법 제570조~제575조·제580조~제582조·제667조~제672조, 상법 제69조)",
+ "lean_ns": "VJK.Civil.DefectPeriod",
+ "lean_dir": "VerifiedJudgeKr/Civil/DefectPeriod",
+ "rules_module": "VerifiedJudgeKr.Civil.DefectPeriod.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "barred": [
+   "Lapsed w",
+   "Prescribed w",
+   "ClauseLapsed w",
+   "Cut w ∧ ¬ Exempt69 w",
+   "Cut w"
+  ],
+  "kept": [
+   "Timely w",
+   "TimelyRuin w",
+   "¬ Lapsed w",
+   "SetOffOk w",
+   "¬ Cut w",
+   "NoticeKept w",
+   "Timely w ∧ ¬ Cut w",
+   "Timely w ∧ ¬ ClauseLapsed w",
+   "¬ ClauseLapsed w",
+   "AtLeast w 60",
+   "AtLeast w 120",
+   "Exempt69 w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "Cut w",
+  "¬ Lapsed w",
+  "¬ ClauseLapsed w",
+  "AtLeast w 60",
+  "AtLeast w 120",
+  "Prescribed w",
+  "¬ Cut w",
+  "Exempt69 w",
+  "NoticeKept w"
+ ],
+ "conclusion_ko": {
+  "barred": "담보책임을 물을 권리가 기간의 도과나 검사·통지의 해태로 막힌다",
+  "kept": "기간의 도과나 검사·통지의 해태로 막히지 않는다(기간 안의 행사, 기간 규정의 부적용, 상계 허용 포함)",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "destroyed",
+  "clause"
+ ],
+ "evaluative": [
+  "certain",
+  "similarMaterial",
+  "sellerMerchant",
+  "buyerMerchant",
+  "promptNotice",
+  "noticeAtOnce",
+  "knew",
+  "hidden",
+  "offsettable"
+ ],
+ "rule_predicates": [
+  "limit",
+  "Within",
+  "Past",
+  "dayNum",
+  "addMonths",
+  "nextDay",
+  "StartBy",
+  "StartFrom",
+  "NotStarted",
+  "Durable",
+  "AtMost",
+  "AtLeast",
+  "NoPeriod",
+  "ExercisedBy",
+  "NotExercisedBefore",
+  "Timely",
+  "LapsedDestroyed",
+  "Lapsed",
+  "ClauseBarred",
+  "ClauseLapsed",
+  "SetOffOk",
+  "Prescribed",
+  "MerchantSale",
+  "NoticeFailed",
+  "Cut",
+  "Exempt69",
+  "NoticeKept",
+  "NoRuin",
+  "TimelyRuin",
+  "OnlyLegal"
+ ],
+ "doctrines": {
+  "certain_knowledge": {
+   "text": "제573조의 '사실을 안 날'은 매도인이 취득하여 이전할 수 없음이 확실하게 된 사실을 안 날이다",
+   "sources": [
+    "89다카17676",
+    "91다27396",
+    "96다15596",
+    "99다58136"
+   ]
+  },
+  "extrajudicial": {
+   "text": "담보책임의 기간은 재판상 또는 재판 외의 권리행사기간이고 출소기간이 아니다",
+   "sources": [
+    "84다카2344",
+    "88다카31866",
+    "2000다15371",
+    "2003다20190"
+   ]
+  },
+  "repair_keeps_damages": {
+   "text": "기간 안에 하자보수를 요구했으면 그에 갈음하는 손해배상·해제의 기간도 지킨 것이다",
+   "sources": [
+    "90가합21137"
+   ]
+  },
+  "trial_run": {
+   "text": "시운전·성능검사를 마쳐야 하는 기계 제작·설치 도급에서 기간은 성능검사가 끝난 날부터 진행한다",
+   "sources": [
+    "93다60632"
+   ]
+  },
+  "structure_special": {
+   "text": "공작물 수급인의 담보책임에는 제670조의 1년이 아니라 제671조의 5년·10년이 적용된다",
+   "sources": [
+    "87다카2083",
+    "96다44242"
+   ]
+  },
+  "concrete": {
+   "text": "철근콘크리트 건물은 제671조 제1항 단서의 10년이 적용된다",
+   "sources": [
+    "79다1336"
+   ]
+  },
+  "clause_occurrence": {
+   "text": "하자의 발생기간을 정한 약정은 권리행사기간을 줄이지 않는다",
+   "sources": [
+    "87다카2083"
+   ]
+  },
+  "clause_bond": {
+   "text": "보증증서의 조건으로 적은 기간은 담보책임기간의 단축 약정이 아니다",
+   "sources": [
+    "96다4442"
+   ]
+  },
+  "clause_concealed": {
+   "text": "담보책임기간을 줄인 약정에도 제672조의 취지를 유추한다",
+   "sources": [
+    "99다19032"
+   ]
+  },
+  "setoff": {
+   "text": "기간이 지난 담보책임의 손해배상채권도 그 전에 상계할 수 있었으면 제495조를 유추하여 상계할 수 있다",
+   "sources": [
+    "2018다255648",
+    "88나2298"
+   ]
+  },
+  "prescription_parallel": {
+   "text": "하자담보책임의 손해배상청구권에는 제척기간과 따로 소멸시효가 적용되고, 매도인의 책임은 인도받은 때부터 진행한다(수급인의 책임에도 시효가 적용된다는 점은 2011다56491)",
+   "sources": [
+    "2011다10266"
+   ]
+  },
+  "supervision_not_work": {
+   "text": "감리계약은 위임의 성격을 가져 제670조가 적용되지 않는다",
+   "sources": [
+    "2013나11006"
+   ]
+  },
+  "whole_right_no_period": {
+   "text": "권리 전부가 타인에게 속한 매매의 해제권에는 1년의 기간이 없다",
+   "sources": [
+    "86나2563"
+   ]
+  },
+  "merchant_both": {
+   "text": "상법 제69조는 당사자가 모두 상인인 매매에만 적용된다",
+   "sources": [
+    "93다7174"
+   ]
+  },
+  "specific_supply": {
+   "text": "부대체물의 제작물공급에는 상법 제69조가 적용되지 않는다",
+   "sources": [
+    "86다카2446"
+   ]
+  },
+  "breach_outside69": {
+   "text": "상법 제69조는 불완전이행 책임에 적용되지 않는다",
+   "sources": [
+    "2013다522"
+   ]
+  },
+  "six_months_absolute": {
+   "text": "6월 안에 발견할 수 없었던 하자라도 6월이 지나면 책임을 묻지 못한다",
+   "sources": [
+    "98다1584"
+   ]
+  },
+  "art69_optional": {
+   "text": "상법 제69조 제1항은 임의규정이다",
+   "sources": [
+    "2008다3671"
+   ]
+  },
+  "knew_cause": {
+   "text": "제582조의 '안 날'은 이상한 현상이 아니라 그것이 목적물의 하자 때문임을 안 날이다",
+   "sources": [
+    "2003다20190"
+   ]
+  }
+ }
+}

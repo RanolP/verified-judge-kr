@@ -1,0 +1,262 @@
+[
+ {
+  "id": "2000다15371-1",
+  "case": "2000다15371",
+  "set": "calibration"
+ },
+ {
+  "id": "2003다20190-1",
+  "case": "2003다20190",
+  "set": "calibration"
+ },
+ {
+  "id": "2004가합5284-1",
+  "case": "2004가합5284",
+  "set": "calibration"
+ },
+ {
+  "id": "2006가합7988-1",
+  "case": "2006가합7988",
+  "set": "holdout"
+ },
+ {
+  "id": "2007가단37506-1",
+  "case": "2007가단37506",
+  "set": "calibration"
+ },
+ {
+  "id": "2008나92864-1",
+  "case": "2008나92864",
+  "set": "holdout"
+ },
+ {
+  "id": "2008나92864-2",
+  "case": "2008나92864",
+  "set": "holdout"
+ },
+ {
+  "id": "2008다3671-1",
+  "case": "2008다3671",
+  "set": "calibration"
+ },
+ {
+  "id": "2010나3451-1",
+  "case": "2010나3451",
+  "set": "calibration"
+ },
+ {
+  "id": "2010나3451-2",
+  "case": "2010나3451",
+  "set": "calibration"
+ },
+ {
+  "id": "2010나3451-3",
+  "case": "2010나3451",
+  "set": "calibration"
+ },
+ {
+  "id": "2011다10266-1",
+  "case": "2011다10266",
+  "set": "calibration"
+ },
+ {
+  "id": "2011다56491-1",
+  "case": "2011다56491",
+  "set": "calibration"
+ },
+ {
+  "id": "2013나11006-1",
+  "case": "2013나11006",
+  "set": "calibration"
+ },
+ {
+  "id": "2013다522-1",
+  "case": "2013다522",
+  "set": "calibration"
+ },
+ {
+  "id": "2014다80839-1",
+  "case": "2014다80839",
+  "set": "holdout"
+ },
+ {
+  "id": "2018다255648-1",
+  "case": "2018다255648",
+  "set": "calibration"
+ },
+ {
+  "id": "2020나62921-1",
+  "case": "2020나62921",
+  "set": "calibration"
+ },
+ {
+  "id": "72나186-1",
+  "case": "72나186",
+  "set": "calibration"
+ },
+ {
+  "id": "79다1336-1",
+  "case": "79다1336",
+  "set": "calibration"
+ },
+ {
+  "id": "80나31-1",
+  "case": "80나31",
+  "set": "calibration"
+ },
+ {
+  "id": "82나3485-1",
+  "case": "82나3485",
+  "set": "calibration"
+ },
+ {
+  "id": "84나3320-1",
+  "case": "84나3320",
+  "set": "calibration"
+ },
+ {
+  "id": "84다카2344-1",
+  "case": "84다카2344",
+  "set": "calibration"
+ },
+ {
+  "id": "85나4201-1",
+  "case": "85나4201",
+  "set": "calibration"
+ },
+ {
+  "id": "85나4201-2",
+  "case": "85나4201",
+  "set": "calibration"
+ },
+ {
+  "id": "86나2563-1",
+  "case": "86나2563",
+  "set": "calibration"
+ },
+ {
+  "id": "86나926-1",
+  "case": "86나926",
+  "set": "calibration"
+ },
+ {
+  "id": "86나984-1",
+  "case": "86나984",
+  "set": "calibration"
+ },
+ {
+  "id": "86다카2446-1",
+  "case": "86다카2446",
+  "set": "calibration"
+ },
+ {
+  "id": "87다카2083-1",
+  "case": "87다카2083",
+  "set": "calibration"
+ },
+ {
+  "id": "87다카2083-2",
+  "case": "87다카2083",
+  "set": "calibration"
+ },
+ {
+  "id": "88나2298-1",
+  "case": "88나2298",
+  "set": "calibration"
+ },
+ {
+  "id": "88나4073-1",
+  "case": "88나4073",
+  "set": "calibration"
+ },
+ {
+  "id": "88다카13547-1",
+  "case": "88다카13547",
+  "set": "calibration"
+ },
+ {
+  "id": "88다카31866-1",
+  "case": "88다카31866",
+  "set": "calibration"
+ },
+ {
+  "id": "89다카17676-1",
+  "case": "89다카17676",
+  "set": "calibration"
+ },
+ {
+  "id": "90가합21137-1",
+  "case": "90가합21137",
+  "set": "calibration"
+ },
+ {
+  "id": "90다카28498-1",
+  "case": "90다카28498",
+  "set": "calibration"
+ },
+ {
+  "id": "91다14970-1",
+  "case": "91다14970",
+  "set": "calibration"
+ },
+ {
+  "id": "91다27396-1",
+  "case": "91다27396",
+  "set": "calibration"
+ },
+ {
+  "id": "93가합309-1",
+  "case": "93가합309",
+  "set": "calibration"
+ },
+ {
+  "id": "93다60632-1",
+  "case": "93다60632",
+  "set": "calibration"
+ },
+ {
+  "id": "93다7174-1",
+  "case": "93다7174",
+  "set": "calibration"
+ },
+ {
+  "id": "93다7174-2",
+  "case": "93다7174",
+  "set": "calibration"
+ },
+ {
+  "id": "95가합17789-1",
+  "case": "95가합17789",
+  "set": "calibration"
+ },
+ {
+  "id": "96다15596-1",
+  "case": "96다15596",
+  "set": "calibration"
+ },
+ {
+  "id": "96다44242-1",
+  "case": "96다44242",
+  "set": "calibration"
+ },
+ {
+  "id": "96다4442-1",
+  "case": "96다4442",
+  "set": "calibration"
+ },
+ {
+  "id": "98다1584-1",
+  "case": "98다1584",
+  "set": "calibration"
+ },
+ {
+  "id": "99다19032-1",
+  "case": "99다19032",
+  "set": "calibration"
+ },
+ {
+  "id": "99다58136-1",
+  "case": "99다58136",
+  "set": "calibration"
+ }
+]
