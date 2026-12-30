@@ -1,0 +1,157 @@
+{
+ "case": "75도3434",
+ "area": "mil88",
+ "module": "C75Do3434",
+ "source": "형사/대법원/대법원_1976-03-09_75도3434.md",
+ "source_sha256": "687af2a6f36a9e884032b05eaeb6a0cb4cf0379fd9895357b3152be9572bd22a",
+ "court": "대법원",
+ "date": "1976-03-09",
+ "title": "병역법위반등의범죄처벌에관한특별조치법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 정태영 (국선)",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원 판 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "광주고등법원 1975.9.10. 선고 75노258 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  검사의 상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "논지는 피고인은 징역단기 2년 6월 장기 3년의 선고를 받고 그 장기형을 복역중 형기만료 3개월을 앞두고 1970.6.20 가석방되었다는 것인 바 그렇다면 이는",
+   "class": "claim"
+  },
+  {
+   "id": "s10",
+   "text": "병역법 제33조 단서의 그 형이 감면되어 3년미만이 된 때에 해당하므로 피고인에 대한 본건 전남지방병무청장의 입영명령은 하자없는 명령이며 설사 하자가 있다고 하더라도 그 하자는 중대한 것이 아니어서 위 명령을 취소할 수 있는 것에 불과한 것이니 위 명령을 당연 무효의 것으로 판단한 원심판결에는 위 법률을 위반한 잘못이 있다는 것이다.",
+   "class": "claim"
+  },
+  {
+   "id": "s11",
+   "text": "그러나 원심이 유지한 1심판결 이유에 의하면",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나 그 입영기일이 5일간 경과하도록 입영하지 아니하였으며 그전 피고인은 1968.1.26 광주지방법원에서 폭력행위등 처벌에 관한 법률위반죄 및 특수절도죄로 징역 단기 2년 6월 장기 3년의 형을 선고받고 의정부교도소에서 위 장기형을 복역하던 중 형기만료 3개월을 앞두고 1970.6.20 가석방으로 출소된 바 있어 그 후 그 가석방처분이 실효 또는 취소된 바 없이 위 잔여 형기기간이 경과한 사실을 각 확정하고 있는바 그렇다면",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "형법 제76조 1항의 규정에 의하여 피고인은 위 장기 3년의 징역형의 복역을 완료한 것으로 간주된다 할 것이고 따라서 피고인은",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "병역법 제33조의 규정에 의하여 현역병의 징집대상에서 제외되어 법률상 현역병으로 입영할 의무가 없는 자이므로 원심이 위 전남병무청장의 현역병입영명령에 응하지 아니한 피고인의 행위는 죄가 되지 아니한다고 판단하여 피고인에게 무죄를 선고한 1심판결을 유지하였음은 정당하며",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "거기에는 논지와 같은 잘못이 있다할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "따라서 논지는 모두 이유없어 검사의 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 이영섭(재판장) 민문기 김윤행 김용철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "75도3434-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쟁점: 징역 3년 복역자의 입영의무",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s14",
+    "quote": "피고인에게 무죄를 선고한 1심판결을 유지하였음은 정당하며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "징역 단기 2년 6월 장기 3년의 형을 선고받고",
+     "prop": "w.sentenceMonths = some 36"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "그 가석방처분이 실효 또는 취소된 바 없이 위 잔여 형기기간이 경과한 사실",
+     "prop": "w.paroleCompleted = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "1970.6.20 가석방으로 출소된 바 있어",
+     "prop": "w.paroledOn = some 19700620"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "형기만료 3개월을 앞두고",
+     "prop": "w.monthsLeft = some 3"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "피고인은 1974.5.30.14:00경 현역병입영명령서를 받았으나",
+     "prop": "w.noticeOn = some 19740530"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "현역병입영명령서를 받았으나",
+     "prop": "w.service = some .active"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "sentenceMonths := some 36\nparoleCompleted := some true\nparoledOn := some 19700620\nmonthsLeft := some 3\nnoticeOn := some 19740530\nservice := some .active",
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "옛 병역법 제33조 단서는 형이 감면되어 3년 미만이 되면 징집 제외에서 뺀다. 그 형이 감면되지 않았다는 인정이 판결문에 없다. 감면이라는 말은 검사의 상고이유(s9·s10)에만 나오고, 그 내용도 가석방이 감면에 해당한다는 법률 주장이다. \"장기 3년의 징역형의 복역을 완료한 것으로 간주된다\"(s13)는 가석방의 효과에 관한 법적 판단이라 감면이 없었다는 사실로 읽지 않았다."
+  }
+ ]
+}

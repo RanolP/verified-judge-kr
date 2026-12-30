@@ -1,0 +1,129 @@
+{
+ "case": "72도1965",
+ "area": "mil88",
+ "module": "C72Do1965",
+ "source": "형사/대법원/대법원_1972-11-14_72도1965.md",
+ "source_sha256": "867176b8955096110948430f4e364e6aa9229cfa14c5e541e5a104931f060d4b",
+ "court": "대법원",
+ "date": "1972-11-14",
+ "title": "병역법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 병역법 제104조, 현행 병역법 제85조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 제1심 서울형사지방, 제2심 서울형사지방 1972. 7. 12. 선고 70노3332 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  검사의 상고이유를 살피건대,",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "원판결 이유에서 제1심판결이 적법한 증거에 의하여 피고인은 방위소집 명령서를 받고 그 소집에 응하여 1970.3.20. 관할 파출소에 출두하여 출두신고를 하고, 그 파출소장으로 부터 격일제로 매일 오후 10부터 익일 6시까지 ○○파출소 관내 경비근무 명령을 받고 3월달에는 근무명령에 응하였으며 4월달에는 4월 1일 하루만 근무하고 3.5.9.11.13.15.19.일에는 불응한 사실을 인정하고, 피고인은 방위소집 자체에는 응소하였으나, 그 후 근무명령만을 몇 차례 위반하였다는 사실이 인정될 뿐이고, 피고인이 방위소집자체에 불응한 증거가 없다는 이유로 무죄를 선고하였음은 정당하고, 근무명령위반의 점에 대하여는 이건 행위 당시에는 현행 병역법 제85조와 같은 방위소집된 자의 복무이탈 등 처벌 규정이 없었으므로 처벌할 수 없다고 설시하였음은 정당하고 소론과 같은 법률위반이 있다할 수 없으므로 논지는 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s8",
+   "text": "그러므로 상고를 이유없다 하여 기각하기로 하여, 관여법관 전원의 일치한 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "대법원판사 사광욱(재판장) 김치걸 홍남표 김영세 양병호",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "72도1965-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쟁점: 소집에 응한 뒤의 근무명령 위반과 소집불응죄",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s7",
+    "quote": "피고인이 방위소집자체에 불응한 증거가 없다는 이유로 무죄를 선고하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "피고인은 방위소집 자체에는 응소하였으나",
+     "prop": "w.responded = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "responded"
+   ],
+   "model": "responded := some true",
+   "status": "proved",
+   "goal": "¬ Evasion w",
+   "proof": "exact not_evasion_of_responded w hf.f1",
+   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
+   "same_case_doctrine": [
+    "responded"
+   ]
+  },
+  {
+   "id": "72도1965-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "쟁점: 1971. 1. 1. 전 방위 복무이탈의 처벌",
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s7",
+    "quote": "처벌 규정이 없었으므로 처벌할 수 없다고 설시하였음은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s7",
+     "quote": "1970.3.20. 관할 파출소에 출두하여 출두신고를 하고, 그 파출소장으로 부터 격일제로 매일 오후 10부터 익일 6시까지 ○○파출소 관내 경비근무 명령을 받고 3월달에는 근무명령에 응하였으며 4월달에는 4월 1일 하루만 근무하고 3.5.9.11.13.15.19.일에는 불응한 사실을 인정하고, 피고인은 방위소집 자체에는 응소하였으나, 그 후 근무명령만을 몇 차례 위반하였다는 사실이 인정될 뿐이고",
+     "prop": "w.guardRefusedOn = some [19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419]"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "guard_no_penalty"
+   ],
+   "model": "guardRefusedOn := some [19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419]",
+   "status": "proved",
+   "goal": "¬ GuardAbsence w",
+   "proof": "exact fun g => g.1 (Or.inl ⟨[19700403, 19700405, 19700409, 19700411, 19700413, 19700415, 19700419], hf.f1, by decide, by decide⟩)",
+   "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
+   "same_case_doctrine": [
+    "guard_no_penalty"
+   ],
+   "note": "4월 19일에 이탈이 끝났다는 인정은 없다. 법원이 인정한 위반이 1970년 4월의 이 일곱 날뿐이라는 것(\"인정될 뿐이고\")만 옮겼다."
+  }
+ ]
+}

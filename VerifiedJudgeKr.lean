@@ -155,3 +155,5 @@ import VerifiedJudgeKr.Crim.FinalJudgment.Cases
 import VerifiedJudgeKr.Admin.MedicalLicense.Rules
 import VerifiedJudgeKr.Admin.MedicalLicense.Tests
 import VerifiedJudgeKr.Admin.MedicalLicense.Cases
+import VerifiedJudgeKr.Admin.MilitaryService.Rules
+import VerifiedJudgeKr.Admin.MilitaryService.Cases

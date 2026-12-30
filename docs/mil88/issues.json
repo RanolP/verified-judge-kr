@@ -1,0 +1,642 @@
+[
+ {
+  "id": "2009도3387-1",
+  "case": "2009도3387",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 통지서를 받지 않은 사람의 입영기피(주위적 공소사실)"
+ },
+ {
+  "id": "2009도3387-2",
+  "case": "2009도3387",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 통지서 수령 거부(예비적 공소사실)"
+ },
+ {
+  "id": "2012도13215-1",
+  "case": "2012도13215",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집기일부터 3일의 계산과 병무청 안내로 입영하지 못한 정당한 사유"
+ },
+ {
+  "id": "2012도13318-1",
+  "case": "2012도13318",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 입영일을 착각했다는 사람의 정당한 사유"
+ },
+ {
+  "id": "2016도21545-1",
+  "case": "2016도21545",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 기일 2일 전 송달과 지연입영 마지막 날의 잘못된 안내"
+ },
+ {
+  "id": "98도3138-1",
+  "case": "98도3138",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 선발사퇴거부처분 취소소송 계속 중의 입교 거부"
+ },
+ {
+  "id": "89도2399-1",
+  "case": "89도2399",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 해고무효확인소송 계속 중의 입영기피"
+ },
+ {
+  "id": "90도966-1",
+  "case": "90도966",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 해고통지가 닿기 전에 송달된 입영통지서"
+ },
+ {
+  "id": "90도1227-1",
+  "case": "90도1227",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 효력이 생기지 않은 해고를 퇴직으로 본 방위소집통지"
+ },
+ {
+  "id": "67도677-1",
+  "case": "67도677",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 진단서를 붙인 입영불능신고와 정당한 사유"
+ },
+ {
+  "id": "70도128-1",
+  "case": "70도128",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 폐결핵 진단서를 붙인 응소불능신고"
+ },
+ {
+  "id": "75도1232-1",
+  "case": "75도1232",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 폐결핵과 입영연기원 제출"
+ },
+ {
+  "id": "71도1242-1",
+  "case": "71도1242",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 신고 없는 당일 새벽 복통"
+ },
+ {
+  "id": "69도998-1",
+  "case": "69도998",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 훈련소 호송 담당자의 귀가 지시"
+ },
+ {
+  "id": "72도1964-1",
+  "case": "72도1964",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 연기신청을 다 갖춘 교사와 병무 담당자의 착오"
+ },
+ {
+  "id": "77도1680-1",
+  "case": "77도1680",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 연기된다는 담당 직원의 말을 믿은 경우"
+ },
+ {
+  "id": "77도3846-1",
+  "case": "77도3846",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집 제외 방침"
+ },
+ {
+  "id": "82도408-1",
+  "case": "82도408",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 수형자 제외 방침의 변경"
+ },
+ {
+  "id": "75도3434-1",
+  "case": "75도3434",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 징역 3년 복역자의 입영의무"
+ },
+ {
+  "id": "71도1521-1",
+  "case": "71도1521",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 입영일 전에 취소된 현역편입처분"
+ },
+ {
+  "id": "65도564-1",
+  "case": "65도564",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 입영명령을 알지 못한 경우의 고의"
+ },
+ {
+  "id": "71도2379-1",
+  "case": "71도2379",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 병적에 편입되지 않은 지원자"
+ },
+ {
+  "id": "72도1965-1",
+  "case": "72도1965",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집에 응한 뒤의 근무명령 위반과 소집불응죄"
+ },
+ {
+  "id": "72도1965-2",
+  "case": "72도1965",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 1971. 1. 1. 전 방위 복무이탈의 처벌"
+ },
+ {
+  "id": "71도1526-1",
+  "case": "71도1526",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집에 응한 뒤의 복무이탈과 소집불응죄"
+ },
+ {
+  "id": "72도42-1",
+  "case": "72도42",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 1971. 1. 1. 전에 시작해 계속된 방위 복무이탈"
+ },
+ {
+  "id": "73도331-1",
+  "case": "73도331",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 1971. 1. 1. 전에 시작해 계속된 방위 복무이탈"
+ },
+ {
+  "id": "91도2344-1",
+  "case": "91도2344",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 면제 여부를 문의한 병력동원훈련 불참"
+ },
+ {
+  "id": "69도934-1",
+  "case": "69도934",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심상의 결정에 따른 군복무 거부"
+ },
+ {
+  "id": "4294형상406-1",
+  "case": "4294형상406",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교상 이유의 입영 거부"
+ },
+ {
+  "id": "2004도2965-1",
+  "case": "2004도2965",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부와 정당한 사유(전원합의체)"
+ },
+ {
+  "id": "2007도7941-1",
+  "case": "2007도7941",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부와 정당한 사유(2018. 11. 1. 전)"
+ },
+ {
+  "id": "2016도10912-1",
+  "case": "2016도10912",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부와 정당한 사유(견해 변경 전원합의체)"
+ },
+ {
+  "id": "2014도9867-1",
+  "case": "2014도9867",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부(2018. 11. 1. 후)"
+ },
+ {
+  "id": "2016도11841-1",
+  "case": "2016도11841",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부(2018. 11. 1. 후)"
+ },
+ {
+  "id": "2017도20851-1",
+  "case": "2017도20851",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부(2018. 11. 1. 후)"
+ },
+ {
+  "id": "2019도17322-1",
+  "case": "2019도17322",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심의 진정성 심리미진"
+ },
+ {
+  "id": "2018도14415-1",
+  "case": "2018도14415",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심의 진정성 심리미진"
+ },
+ {
+  "id": "2018도14411-1",
+  "case": "2018도14411",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심의 진정성 심리미진"
+ },
+ {
+  "id": "2020도8055-1",
+  "case": "2020도8055",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 진정한 양심이 아니라고 본 유죄"
+ },
+ {
+  "id": "2020도15554-1",
+  "case": "2020도15554",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교적 신념에 따른 사회복무요원 복무 거부"
+ },
+ {
+  "id": "99도3523-1",
+  "case": "99도3523",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 일부 근무한 날의 복무이탈 여부"
+ },
+ {
+  "id": "2005도7032-1",
+  "case": "2005도7032",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 통산 8일 이상 복무이탈의 죄수와 공소시효"
+ },
+ {
+  "id": "2007도12-1",
+  "case": "2007도12",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 정신지체와 복무이탈의 정당한 사유"
+ },
+ {
+  "id": "2010도9317-1",
+  "case": "2010도9317",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 뒤 5일의 복무이탈"
+ },
+ {
+  "id": "2010도9317-2",
+  "case": "2010도9317",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 전 3일의 복무이탈"
+ },
+ {
+  "id": "2014도5132-1",
+  "case": "2014도5132",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 우울장애와 복무이탈의 정당한 사유"
+ },
+ {
+  "id": "2001두5583-1",
+  "case": "2001두5583",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 같은 법인 비지정업체 파견과 편입취소"
+ },
+ {
+  "id": "2001두11113-1",
+  "case": "2001두11113",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 오피스텔 근무와 전문연구요원 편입취소"
+ },
+ {
+  "id": "2002두10988-1",
+  "case": "2002두10988",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 서울사무소 근무와 전문연구요원 편입취소"
+ },
+ {
+  "id": "2002두554-1",
+  "case": "2002두554",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 편입취소처분의 사전통지·의견제출"
+ },
+ {
+  "id": "2008두5414-1",
+  "case": "2008두5414",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 출근만 한 산업기능요원의 해당 분야 미종사"
+ },
+ {
+  "id": "2008두5414-2",
+  "case": "2008두5414",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 복무만료처분 뒤의 편입취소"
+ },
+ {
+  "id": "2020두40846-1",
+  "case": "2020두40846",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 실질적 경영자의 자녀와 부정한 전직"
+ },
+ {
+  "id": "94누7713-1",
+  "case": "94누7713",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 귀국지연과 특례보충역 편입취소"
+ },
+ {
+  "id": "95누16066-1",
+  "case": "95누16066",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 영주권 취득과 귀국지연을 이유로 한 편입취소"
+ },
+ {
+  "id": "90누1335-1",
+  "case": "90누1335",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 해고 뒤 복직과 입영처분의 무효"
+ },
+ {
+  "id": "90누1342-1",
+  "case": "90누1342",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 무효로 확정된 해고와 방위소집처분"
+ },
+ {
+  "id": "92누18306-1",
+  "case": "92누18306",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 노동조합 전임자와 해당 전문분야 종사"
+ },
+ {
+  "id": "2002두1786-1",
+  "case": "2002두1786",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 국외 체재로 연기된 사람의 면제 연령"
+ },
+ {
+  "id": "2001두5125-1",
+  "case": "2001두5125",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 의무사관후보생 병적에서 제적된 사람의 면제 연령"
+ },
+ {
+  "id": "2002고단5473-1",
+  "case": "2002고단5473",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 5일 안에 입영 의사를 밝힌 지연입영 거절과 정당한 사유"
+ },
+ {
+  "id": "2012노2204-1",
+  "case": "2012노2204",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 소집기일부터 3일의 계산과 입영 의사 표시(2012도13215의 원심)"
+ },
+ {
+  "id": "2010노1832-1",
+  "case": "2010노1832",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 뒤 5일의 복무이탈(2010도9317의 원심)"
+ },
+ {
+  "id": "2010노1832-2",
+  "case": "2010노1832",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 확정판결 전 3일의 복무이탈(2010도9317의 원심)"
+ },
+ {
+  "id": "2001노16-1",
+  "case": "2001노16",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 여덟째 날의 식중독 결근"
+ },
+ {
+  "id": "2005노4217-1",
+  "case": "2005노4217",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 복무기관의 지시로 한 태권도대회 참가"
+ },
+ {
+  "id": "2005노2503-1",
+  "case": "2005노2503",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 복무이탈죄의 공소시효(2005도7032의 원심)"
+ },
+ {
+  "id": "2013노3573-1",
+  "case": "2013노3573",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 우울증과 13일의 복무이탈(2014도5132의 원심)"
+ },
+ {
+  "id": "2013고단6750-1",
+  "case": "2013고단6750",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 13일의 복무이탈(2014도5132의 제1심)"
+ },
+ {
+  "id": "2018노818-1",
+  "case": "2018노818",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 기독교·페미니즘에 바탕을 둔 병역거부"
+ },
+ {
+  "id": "2019노2-1",
+  "case": "2019노2",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교적 양심에 따른 입영 거부(2019도17322의 원심)"
+ },
+ {
+  "id": "2019노3428-1",
+  "case": "2019노3428",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교 활동을 쉬었던 신도의 입영 거부(2020도8055의 원심)"
+ },
+ {
+  "id": "2018노3735-1",
+  "case": "2018노3735",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 종교적 신념에 따른 사회복무요원 복무이탈(2020도15554의 원심)"
+ },
+ {
+  "id": "2014노466-1",
+  "case": "2014노466",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전(2016도10912의 원심)"
+ },
+ {
+  "id": "2013고단845-1",
+  "case": "2013고단845",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전(2016도10912의 제1심)"
+ },
+ {
+  "id": "2016노764-1",
+  "case": "2016노764",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 양심적 병역거부, 2018. 11. 1. 전"
+ },
+ {
+  "id": "2012노395-1",
+  "case": "2012노395",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 입영일을 착각했다는 사람의 지연입영 문의(2012도13318의 원심)"
+ },
+ {
+  "id": "89구16-1",
+  "case": "89구16",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 주간대학원 수학과 해당 전문분야 종사"
+ },
+ {
+  "id": "89구953-1",
+  "case": "89구953",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "쟁점: 무효로 확정된 해고와 방위병입영통지(90누1342의 원심)"
+ }
+]

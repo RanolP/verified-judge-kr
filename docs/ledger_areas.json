@@ -74,7 +74,8 @@
   "empins70",
   "guar428",
   "jeop326",
-  "med66"
+  "med66",
+  "mil88"
  ],
  "areas": {
   "acq10": {
@@ -1330,6 +1331,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/med66",
    "rows": 0,
+   "tsv": []
+  },
+  "mil88": {
+   "lean_dir": "VerifiedJudgeKr/Admin/MilitaryService",
+   "rules_module": "VerifiedJudgeKr.Admin.MilitaryService.Rules",
+   "lean_ns": "VJK.Admin.MilitaryService",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/mil88",
+   "rows": 62,
    "tsv": []
   }
  }
