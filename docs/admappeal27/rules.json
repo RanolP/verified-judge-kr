@@ -1,0 +1,462 @@
+{
+ "area": "admappeal27",
+ "title": "행정심판 청구기간·재청구 금지·송달 (행정심판법 제27조·제51조·제58조, 행정절차법 제14조·제15조)",
+ "lean_ns": "VJK.Admin.AppealPeriod",
+ "lean_dir": "VerifiedJudgeKr/Admin/AppealPeriod",
+ "rules_module": "VerifiedJudgeKr.Admin.AppealPeriod.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "timely": [
+   "Timely w",
+   "TimelyKnown w",
+   "TimelyActed w"
+  ],
+  "untimely": [
+   "Late w",
+   "PastPeriod w"
+  ],
+  "appeal": [
+   "∃ f, FiledOn w f"
+  ],
+  "not_appeal": [
+   "¬ DocCounts w"
+  ],
+  "rebarred": [
+   "Rebarred w"
+  ],
+  "not_rebarred": [
+   "¬ Rebarred w"
+  ],
+  "served": [
+   "Served w",
+   "EffectiveBy w"
+  ],
+  "not_served": [
+   "¬ Served w",
+   "¬ EffectiveBy w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "TimelyKnown w",
+  "TimelyActed w",
+  "PastPeriod w"
+ ],
+ "conclusion_ko": {
+  "timely": "심판청구가 청구기간 안에 있었다(또는 기간이 지나지 않았다)",
+  "untimely": "심판청구가 청구기간을 지나 부적법하다",
+  "appeal": "그 서면은 행정심판청구다",
+  "not_appeal": "그 서면은 행정심판청구가 아니다",
+  "rebarred": "다시 행정심판을 청구할 수 없다",
+  "not_rebarred": "재청구 금지에 걸리지 않는다",
+  "served": "송달(도달)되어 효력이 있다",
+  "not_served": "송달되지 않았거나 문제된 날까지 송달의 효력이 생기지 않았다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "special",
+  "actedMonths"
+ ],
+ "evaluative": [
+  "toldApplies",
+  "justCause",
+  "couldFile",
+  "couldKnow",
+  "rebutted",
+  "prevented",
+  "inSphere",
+  "delegated",
+  "mailRebutted",
+  "addressUnknown",
+  "undeliverable"
+ ],
+ "rule_predicates": [
+  "dayNum",
+  "Within",
+  "BaseDays",
+  "ReceiptKnown",
+  "Started",
+  "NotBefore",
+  "NoEarlierChance",
+  "NoPeriod",
+  "Unnotified",
+  "ToldCovers",
+  "ToldLonger",
+  "ForceExtended",
+  "JustCause",
+  "DocCounts",
+  "FiledOn",
+  "KnownOk",
+  "ActedOk",
+  "Timely",
+  "TimelyKnown",
+  "TimelyActed",
+  "PastKnown",
+  "PastActed",
+  "PastPeriod",
+  "Late",
+  "Rebarred",
+  "Reached",
+  "PublicAllowed",
+  "Served",
+  "EffectiveBy",
+  "AbroadExtended",
+  "NotRunning",
+  "addMonths",
+  "MayToldLonger",
+  "MayAbroad",
+  "OldAlive",
+  "ArrivedOn",
+  "Calendar"
+ ],
+ "doctrines": {
+  "known_means_actual": {
+   "text": "처분이 있음을 안 날은 통지·공고 등으로 처분이 있었다는 사실을 현실적으로 안 날이고, 추상적으로 알 수 있었던 날이 아니다. 처분 문서가 주소지에 송달되는 등 알 수 있는 상태에 놓이면 반증이 없는 한 알았다고 추정한다",
+   "sources": [
+    "95누11535",
+    "97누18226",
+    "99두9742",
+    "2002두3850"
+   ]
+  },
+  "guard_receipt": {
+   "text": "아파트 경비원이 문서를 받은 날이 곧 상대방이 안 날은 아니다",
+   "sources": [
+    "95누11535",
+    "2002두3850"
+   ]
+  },
+  "general_notice": {
+   "text": "불특정 다수인에 대한 고시·공고로 하는 처분은 이해관계인이 실제로 알았는지와 관계없이 고시·공고가 효력을 낸 날 알았다고 본다",
+   "sources": [
+    "94누5694",
+    "96누13927",
+    "99두11257"
+   ]
+  },
+  "third_party_cause": {
+   "text": "처분의 상대방이 아닌 제3자는 처분을 바로 알 수 없는 처지이므로, 기간 안에 청구할 수 있었다는 특별한 사정이 없는 한 제3항 단서의 정당한 사유가 있다",
+   "sources": [
+    "88누29",
+    "88누5150",
+    "90누1359",
+    "91누12844"
+   ]
+  },
+  "third_party_start": {
+   "text": "제3자라도 어떤 경위로든 처분이 있음을 알았거나 쉽게 알 수 있었으면 그때부터 안 날의 기간 안에 청구해야 한다",
+   "sources": [
+    "94누12494",
+    "95누16233",
+    "96누14661",
+    "2000두3641"
+   ]
+  },
+  "notice_applies_to_special": {
+   "text": "다른 법률이 짧은 기간을 정한 불복절차에도 기간을 알리지 않았으면 불고지 조항에 따라 180일 안에 청구할 수 있다",
+   "sources": [
+    "92누565",
+    "89누6839"
+   ]
+  },
+  "refusal_has_period": {
+   "text": "기간의 제한이 없는 부작위에 대한 의무이행심판에는 거부처분에 대한 의무이행심판이 들지 않는다",
+   "sources": [
+    "92누1629"
+   ]
+  },
+  "form_free": {
+   "text": "심판청구는 엄격한 형식을 요하지 않는 서면행위여서 처분의 취소를 구하는 취지의 서면은 표제와 관계없이 심판청구로 본다. 94누16250과 94누12852는 제출기관도 가리지 않는다고 했으나 규칙은 처분청·재결청에 냈거나 보내진 경우로 좁혔다",
+   "sources": [
+    "94누16250",
+    "94누12852",
+    "95누11276"
+   ]
+  },
+  "doc_forwarded": {
+   "text": "처분청·재결청이 아닌 기관에 낸 신청서도 처분청이나 재결청에 송부되어 온 경우에는 심판청구로 볼 수 있다",
+   "sources": [
+    "95누5332"
+   ]
+  },
+  "reach_object_state": {
+   "text": "송달의 도달은 상대방이 처분 내용을 알 수 있는 객관적 상태에 놓이는 것이다",
+   "sources": [
+    "2016두60577"
+   ]
+  },
+  "registered_mail": {
+   "text": "등기취급으로 보낸 우편물은 반송되는 등 특별한 사정이 없는 한 그 무렵 배달된 것으로 추정한다",
+   "sources": [
+    "2016두60577"
+   ]
+  },
+  "no_service_by_knowledge": {
+   "text": "처분서를 고지하지 않았으면 상대방이 다른 경로로 내용을 알았더라도 처분의 효력이 생기지 않고 기간도 진행하지 않는다",
+   "sources": [
+    "2019두38656"
+   ]
+  },
+  "delegated_receipt": {
+   "text": "상대방이 우편물 수령 권한을 묵시적으로 위임한 사람이 받으면 도달로 본다. 95누11535와 2002두3850은 수령 권한의 위임을 가정적으로만 말해 출처로 두지 않는다",
+   "sources": []
+  },
+  "ruling_no_appeal": {
+   "text": "재결에 대하여 다시 심판청구를 할 수 없다",
+   "sources": [
+    "93누16901"
+   ]
+  },
+  "notice_special_acted": {
+   "text": "다른 법률이 처분이 있은 날부터의 기간을 따로 정했으면(예: 3월) 불고지여도 180일이 아니라 그 기간 안에 청구해야 한다",
+   "sources": [
+    "94누11934",
+    "95누16844",
+    "95누18147"
+   ]
+  },
+  "told_longer_special": {
+   "text": "법정기간보다 긴 기간으로 잘못 알린 경우의 조항은 지방세 심사청구처럼 다른 법률이 정한 불복절차에도 적용된다. 그 법률이 행정심판법의 적용을 배제하면 적용되지 않는다. 규칙은 이 법리를 결론으로 넣지 않고 판단(toldApplies)으로 열어 둔다",
+   "sources": [
+    "88누5914"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/행정심판법/법률/제17조/index.tsv",
+   "article": "제17조",
+   "note": "구 심판청구서의 제출(2010. 7. 26.부터는 제23조)",
+   "versions": [
+    {
+     "promulgation": "03755",
+     "effective": "1985-10-01",
+     "sha256": "fc17f25c3d63a1bda195a0fb08c53d9944838586d28aab3728a04da133868000"
+    },
+    {
+     "promulgation": "05000",
+     "effective": "1996-04-01",
+     "sha256": "b3e70649c6f97e16ed7df261057d8083c2f10fdf922175213d93cd75319f884f"
+    },
+    {
+     "promulgation": "05600",
+     "effective": "1999-03-29",
+     "sha256": "6b4a22a4b8403f17e43886f19085c3df20d7fb137638c16635f8a458ccf32ad0"
+    },
+    {
+     "promulgation": "08871",
+     "effective": "2008-02-29",
+     "sha256": "450b6f8f41d9707361f0b20a05ec74c4b1b21c8ebb7b504faef408ba5fc81349"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제18조/index.tsv",
+   "article": "제18조",
+   "note": "구 심판청구기간(2010. 7. 26.부터는 제27조)",
+   "versions": [
+    {
+     "promulgation": "03755",
+     "effective": "1985-10-01",
+     "sha256": "980db905fe1e6bab0ef763512b28e2eb0eaf7bbcff972261e0cbd4413afb3800"
+    },
+    {
+     "promulgation": "05000",
+     "effective": "1996-04-01",
+     "sha256": "17e46dae952698e3bcb370750d6af4f2231607cfd327e9fc34e7089ca50b983c"
+    },
+    {
+     "promulgation": "05600",
+     "effective": "1999-03-29",
+     "sha256": "e53b592c7ee899431631cd64df8502c2736f3c014aa85f464bae474fa282abbc"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제23조/index.tsv",
+   "article": "제23조",
+   "note": "심판청구서의 제출(2010. 7. 26.부터)",
+   "versions": [
+    {
+     "promulgation": "09968",
+     "effective": "2010-07-26",
+     "sha256": "71240412732f2aa9210251d8108448c56cae465ea0f82b343d2b0e0e6be547f8"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제27조/index.tsv",
+   "article": "제27조",
+   "note": "심판청구의 기간(2010. 7. 26.부터)",
+   "versions": [
+    {
+     "promulgation": "09968",
+     "effective": "2010-07-26",
+     "sha256": "5b6b127017966205c93314300797f4add9c9038fc9d368312ba74df768b62e6c"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제39조/index.tsv",
+   "article": "제39조",
+   "note": "구 재심판청구의 금지(2010. 7. 26.부터는 제51조)",
+   "versions": [
+    {
+     "promulgation": "03755",
+     "effective": "1985-10-01",
+     "sha256": "fb45b653eed8b3e3678102533774dc8fc1a12bf5061a543784c7c1e82aa842f8"
+    },
+    {
+     "promulgation": "05000",
+     "effective": "1996-04-01",
+     "sha256": "18267f6f932c897d14c819fd30a4935c575b8984843ceed912f1e044bc78e72f"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제42조/index.tsv",
+   "article": "제42조",
+   "note": "구 고지(2010. 7. 26.부터는 제58조)",
+   "versions": [
+    {
+     "promulgation": "03755",
+     "effective": "1985-10-01",
+     "sha256": "28ce1ca520e3fdb431c1cea6eeee40a29069ad4444ef56adf18d934b42afd27b"
+    },
+    {
+     "promulgation": "05000",
+     "effective": "1996-04-01",
+     "sha256": "872e033170c86b958287ab4cb578f0d75275bf1ebf88381467786d6dcabed0f9"
+    },
+    {
+     "promulgation": "08871",
+     "effective": "2008-02-29",
+     "sha256": "e8bdabf1828f374cc04038ceae28d8ecbe61e87e25657a9e3001cc844ee2f181"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제51조/index.tsv",
+   "article": "제51조",
+   "note": "행정심판 재청구의 금지",
+   "versions": [
+    {
+     "promulgation": "09968",
+     "effective": "2010-07-26",
+     "sha256": "3d5428baa42a90669d71bfbd84d69c6b4e9f09586f8dabb1ab05f93dc59a431d"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정심판법/법률/제58조/index.tsv",
+   "article": "제58조",
+   "note": "행정심판의 고지",
+   "versions": [
+    {
+     "promulgation": "09968",
+     "effective": "2010-07-26",
+     "sha256": "bf2e7309cbb375ff490d7f43a078c54e045da2d76c2fc477b5c396c67c184c3a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제14조/index.tsv",
+   "article": "제14조",
+   "note": "송달",
+   "versions": [
+    {
+     "promulgation": "05241",
+     "effective": "1998-01-01",
+     "sha256": "d22566d85c7660069d8d8d700737276da9cb787b63c845bb3a159aba0b983b4e"
+    },
+    {
+     "promulgation": "06839",
+     "effective": "2003-07-01",
+     "sha256": "ea9f9ab519d78c5c0a3183169473139be54ce2b5bd7891ea390045701d877c3a"
+    },
+    {
+     "promulgation": "11109",
+     "effective": "2012-03-15",
+     "sha256": "cb0bf1f210a5832ea4f817698109c415e37552648b58e0033c04d99572cc1349"
+    },
+    {
+     "promulgation": "11498",
+     "effective": "2012-10-22",
+     "sha256": "b0da569a45fdab06f09929ac1754b7d0d3c9d7faa20840e55ca95737b81623d3"
+    },
+    {
+     "promulgation": "12347",
+     "effective": "2014-03-01",
+     "sha256": "fa1adfedac538d414b44d9d234a57eee13bf953dd9f07e6ca8fbd3a6394204db"
+    },
+    {
+     "promulgation": "18748",
+     "effective": "2022-07-12",
+     "sha256": "5a0d494d10cff7b0e48cd585a57d26faf315078f89733ef2f0e2ce74dd75c747"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/행정절차법/법률/제15조/index.tsv",
+   "article": "제15조",
+   "note": "송달의 효력 발생",
+   "versions": [
+    {
+     "promulgation": "05241",
+     "effective": "1998-01-01",
+     "sha256": "c2b5baf1e693f6381b1120767c2613db81494ceb5c8559b621ff59bfe899850b"
+    },
+    {
+     "promulgation": "06839",
+     "effective": "2003-07-01",
+     "sha256": "164edbad3832ea0fd37d6b97e3f0b618fb8a1a36da2af7475282cd62f80a760c"
+    },
+    {
+     "promulgation": "11498",
+     "effective": "2012-10-22",
+     "sha256": "3e2c91f1f3d7534e99f19990315e8a2ed967b0d41821d5c3d246fea941d3bc2c"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/산업재해보상보험법/법률/제103조/index.tsv",
+   "article": "제103조",
+   "note": "심사 청구의 제기(2008. 7. 1.부터. 2019구단1835)",
+   "versions": [
+    {
+     "promulgation": "08694",
+     "effective": "2008-07-01",
+     "sha256": "7aad8311110805cad38c2d14f634dc6cd7df66022bab106a12796762614e14aa"
+    },
+    {
+     "promulgation": "10305",
+     "effective": "2010-11-21",
+     "sha256": "2b942b5b00c6a3345edeffca6fa3acdd8de568f8e2083a81e88b028d12f6fe99"
+    },
+    {
+     "promulgation": "15665",
+     "effective": "2018-12-13",
+     "sha256": "6783e18c2a99d8f48c998de4a81c55d57de3d3c5e4aa6067642511d6c36381b5"
+    },
+    {
+     "promulgation": "18753",
+     "effective": "2023-01-12",
+     "sha256": "bb6a9accaff94d881d950676018d5e62f40a1474f20a795edc2911bc06f530f3"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/산업재해보상보험법/법률/제111조/index.tsv",
+   "article": "제111조",
+   "note": "다른 법률과의 관계(2008. 7. 1.부터. 2019구단1835)",
+   "versions": [
+    {
+     "promulgation": "08694",
+     "effective": "2008-07-01",
+     "sha256": "eaa9af7ad4803cb3c9fbbdce67b09f18b3081c1d018155605712e7bc4e5d725d"
+    }
+   ]
+  }
+ ]
+}

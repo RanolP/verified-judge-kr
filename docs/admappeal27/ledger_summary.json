@@ -1,0 +1,53 @@
+{
+ "area": "admappeal27",
+ "pending_cases": [],
+ "sets": {
+  "validation": {
+   "issues": 14,
+   "sentences_used": 41,
+   "lower_court_premises": 0,
+   "unproved": 13,
+   "unproved:court_undetermined": 2,
+   "partial": 9,
+   "proved": 1,
+   "assessments": 0,
+   "proved_pure": 1,
+   "same_case": 1,
+   "unproved:vocab_gap": 3,
+   "unproved:other": 3,
+   "unproved:no_facts": 5
+  },
+  "holdout": {
+   "issues": 22,
+   "sentences_used": 54,
+   "lower_court_premises": 0,
+   "unproved": 19,
+   "unproved:no_facts": 1,
+   "unproved:other": 6,
+   "partial": 7,
+   "unproved:vocab_gap": 5,
+   "proved": 3,
+   "assessments": 0,
+   "proved_pure": 3,
+   "unproved:rule_gap": 6,
+   "unproved:court_undetermined": 1
+  },
+  "calibration": {
+   "issues": 29,
+   "sentences_used": 99,
+   "lower_court_premises": 0,
+   "proved": 5,
+   "assessments": 0,
+   "proved_pure": 5,
+   "proved_weak": 3,
+   "unproved": 24,
+   "unproved:court_undetermined": 10,
+   "partial": 17,
+   "unproved:other": 3,
+   "unproved:no_facts": 8,
+   "unproved:vocab_gap": 1,
+   "unproved:rule_gap": 2,
+   "same_case": 3
+  }
+ }
+}
