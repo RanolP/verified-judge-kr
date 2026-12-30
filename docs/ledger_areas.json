@@ -63,7 +63,8 @@
   "admappeal27",
   "admproc21",
   "agg3",
-  "badcheck2"
+  "badcheck2",
+  "broker33"
  ],
  "areas": {
   "acq10": {
@@ -1220,6 +1221,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/badcheck2",
    "rows": 118,
+   "tsv": []
+  },
+  "broker33": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Brokerage",
+   "rules_module": "VerifiedJudgeKr.Civil.Brokerage.Rules",
+   "lean_ns": "VJK.Civil.Brokerage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/broker33",
+   "rows": 0,
    "tsv": []
   }
  }

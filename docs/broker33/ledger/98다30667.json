@@ -1,0 +1,160 @@
+{
+ "case": "98다30667",
+ "area": "broker33",
+ "module": "C98Da30667",
+ "source": "민사/대법원/대법원_1999-05-14_98다30667.md",
+ "source_sha256": "991f9723147639c5bb9215af7d0b5a8df16a7536d66d6c716cfbfd6162784345",
+ "court": "대법원",
+ "date": "1999-05-14",
+ "title": "손해배상(기)",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민법 제681조, 부동산중개업법 제16조, 제17조, 제19조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 상고인】 피고",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울지법 1998. 6. 11. 선고 97나42136 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "부동산중개업자는 중개대상 물건에 근저당이 설정된 경우에는 그 채권최고액을 조사·확인하여 의뢰인에게 설명하면 족하고, 실제의 피담보채무액까지 조사·확인하여 설명할 의무까지 있다고 할 수는 없으나, 부동산중개업자가 이에 그치지 않고 실제의 피담보채무액에 관한 그릇된 정보를 제대로 확인하지도 않은 채 마치 그것이 진실인 것처럼 의뢰인에게 그대로 전달하여 의뢰인이 그 정보를 믿고 상대방과 계약에 이르게 되었다면, 부동산중개업자의 그러한 행위는 선량한 관리자의 주의로 신의를 지켜 성실하게 중개행위를 하여야 할 중개업자의 의무에 위반된다고 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심판결 이유를 기록과 위에서 본 법리에 비추어 살펴보면, 원심은 그 판결에서 채용하고 있는 증거들을 종합하여 피고가 원고와 소외인 사이의 원심 판시 임대차계약을 중개함에 있어, 소외인으로부터 중개대상물인 이 사건 부동산에 채권최고액 금 20,000,000원의 근저당권이 설정되어 있으나 일부변제되어 피담보채무액은 금 12,000,000원 정도 남아 있을 뿐이라는 말을 듣고 이를 제대로 확인하지 아니한 채 원고에게 그와 같이 설명하면서 아무 염려 없으니 소외인과 임대차계약을 체결하라고 권고하여, 원고가 이를 믿고 소외인과 원심 판시 임대차계약을 체결하여 그 판시와 같은 손해를 입은 사실을 인정한 후, 원고가 입은 손해는 이 사건 임대차계약을 중개함에 있어서 피고가 저지른 위와 같은 과실에 기인한 것이라고 판단하여 원고의 이 사건 청구 일부를 인용한 조치는 수긍이 가고, 거기에 상고이유에서 지적하는 바와 같은 심리미진, 채증법칙 위반 등의 잘못이 있다고 할 수 없다.",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "상고이유 및 상고이유서 제출기간 경과 후에 제출된 추가상고이유서 및 준비서면 등의 기재 중 상고이유를 보충하는 부분은 모두 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "그러므로 상고를 기각하고, 상고비용은 상고인인 피고의 부담으로 하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "대법관 정귀호(재판장) 김형선 이용훈(주심) 조무제",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "98다30667-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "liable",
+   "conclusion": {
+    "src": "s9",
+    "quote": "피고가 저지른 위와 같은 과실에 기인한 것이라고 판단하여 원고의 이 사건 청구 일부를 인용한 조치는 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "피고가 원고와 소외인 사이의 원심 판시 임대차계약을 중개함에 있어",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "임대차계약을 중개함에 있어",
+     "prop": "w.stage = some .forming"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이를 제대로 확인하지 아니한 채 원고에게 그와 같이 설명하면서",
+     "prop": "w.verified = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고가 이를 믿고 소외인과 원심 판시 임대차계약을 체결하여",
+     "prop": "w.reliedOn = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "소외인과 원심 판시 임대차계약을 체결하여 그 판시와 같은 손해를 입은 사실",
+     "prop": "w.victim = some .party"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "이 사건 임대차계약을 중개함에 있어서 피고가 저지른",
+     "prop": "w.actor = some .broker"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "중개대상물인 이 사건 부동산에",
+     "prop": "w.object = some .realEstate",
+     "note": "부동산이라는 사실만 옮긴다"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "그 판시와 같은 손해를 입은 사실을 인정",
+     "prop": "w.damage",
+     "note": "손해의 발생을 다툰 상고이유가 판결문에 없다"
+    }
+   ],
+   "doctrines_used": [
+    "misinformation"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "전달한 피담보채무액(1,200만 원 정도)이 실제와 달랐다고 인정한 구절이 없다. 그릇된 정보라는 말은 일반 법리 문장에만 있어 그릇된 정보의 전달이라는 요건을 사실로 옮길 수 없다.",
+   "partial": {
+    "goal": "Attributed w ∧ LiabilityAct w ∧ w.verified = some false ∧ w.reliedOn = some true ∧ w.victim = some .party ∧ w.damage",
+    "proof": "exact ⟨Or.inl hf.f6, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f7 (by simp [Obj.Covered])) hf.f1 hf.f2), hf.f3, hf.f4, hf.f5, ha.a1⟩"
+   },
+   "model": "dealRole := some .intermediary\nstage := some .forming\nverified := some false\nreliedOn := some true\nvictim := some .party\nactor := some .broker\ndamage := True\nobject := some .realEstate",
+   "same_case_doctrine": [
+    "misinformation"
+   ]
+  }
+ ]
+}

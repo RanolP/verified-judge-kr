@@ -1,0 +1,132 @@
+{
+ "case": "2000도837",
+ "area": "broker33",
+ "module": "C2000Do837",
+ "source": "형사/대법원/대법원_2000-06-19_2000도837.md",
+ "source_sha256": "95765ab30f6569671552742221297269ca5cd6ff3c14b478a068b9bd36db6650",
+ "court": "대법원",
+ "date": "2000-06-19",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제2조 제2호, 구 부동산중개업법(2000. 1. 28. 법률 제6236호로 개정되기 전의 것) 제4조 제1항, 제38조 제1항 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 부산지법 2000. 1. 27. 선고 99노4393 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "타인의 의뢰에 의하여 일정한 수수료를 받고 부동산에 대하여 저당권 등 담보물권의 설정에 관한 행위의 알선을 업으로 하는 것도 부동산중개업법 제2조 제2호 소정의 중개업에 해당한다고 할 것이고(대법원 1991. 6. 25. 선고 91도485 판결, 1996. 9. 24. 선고 96도1641 판결 참조), 그와 같은 저당권 등 담보물권의 설정에 관한 행위의 알선이 금전소비대차의 알선에 부수하여 이루어졌다고 하여 달리 볼 것은 아니라고 할 것이다(대법원 1996. 9. 24. 선고 96도1641 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결 이유를 기록에 비추어 살펴보면, 원심이 제1심의 채용증거를 종합하여, 피고인이 금원대여를 중개하는 업을 하면서 구 부동산중개업법(1999. 3. 31. 법률 제5957호로 개정되기 전의 것, 이하 같다) 제4조 제1항에 의한 당국의 허가를 받지 아니하고 금원대여에 수반되는 부동산의 담보설정 등 권리의 득실, 변경에 관한 행위를 함께 중개한 사실을 유죄로 인정하고, 구 부동산중개업법 제38조 제1항 제1호에 의하여 처벌한 제1심판결을 유지한 조치는 수긍이 가고, 거기에 채증법칙을 위배하여 사실을 오인하였거나 구 부동산중개업법 제38조 제1항 제1호에 관한 법리를 오해한 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "상고이유는 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이용우(재판장) 김형선 이용훈(주심) 조무제",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2000도837-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "guilty",
+   "conclusion": {
+    "src": "s8",
+    "quote": "처벌한 제1심판결을 유지한 조치는 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "제4조 제1항에 의한 당국의 허가를 받지 아니하고",
+     "prop": "w.registered = some false",
+     "note": "당시 법은 허가라고 했다. 제4조의 개설 허가를 개설등록으로 옮긴다."
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "부동산의 담보설정 등 권리의 득실, 변경에 관한 행위를 함께 중개한 사실",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "부동산의 담보설정 등 권리의 득실, 변경에 관한 행위를 함께 중개한 사실",
+     "prop": "w.stage = some .forming"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "제4조 제1항에 의한 당국의 허가를 받지 아니하고 금원대여에 수반되는 부동산의 담보설정 등 권리의 득실, 변경에 관한 행위를 함께 중개한 사실을 유죄로 인정하고",
+     "prop": "w.charge = some .unregistered"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "부동산의 담보설정",
+     "prop": "w.object = some .realEstate"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "registered := some false\ndealRole := some .intermediary\nstage := some .forming\ncharge := some .unregistered\nobject := some .realEstate",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "의뢰를 받은 사실과 수수료를 현실로 받은 사실을 말하는 구절이 없다(s7은 일반 법리다). 업으로 했다는 구절도 금원대여의 중개에 관한 것이다.",
+   "partial": {
+    "goal": "w.charge = some .unregistered ∧ w.registered = some false ∧ BrokerageAct w",
+    "proof": "exact ⟨hf.f4, hf.f1, brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f2 hf.f3⟩"
+   },
+   "note": "저당권 설정의 알선이 금전소비대차의 알선에 딸려 있어도 중개라는 법리는 규칙에 따로 적혀 있지 않다. 규칙의 BrokerageAct는 권리의 종류를 묻지 않는다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

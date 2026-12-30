@@ -1,0 +1,185 @@
+{
+ "case": "89도1886",
+ "area": "broker33",
+ "module": "C89Do1886",
+ "source": "형사/대법원/대법원_1990-04-27_89도1886.md",
+ "source_sha256": "cb37e374b8e680b761c07541ca1d74dd983727fa974b422e477a7e91db2adee2",
+ "court": "대법원",
+ "date": "1990-04-27",
+ "title": "부동산중개업법위반",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "부동산중개업법 제15조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 검사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "서울형사지방법원 1989.7.13. 선고 89노276 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  검사의 상고이유에 대하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "부동산중개업을 하는 피고인이 아파트 당첨권에 대한 매매알선을 하여 수수료을 받아",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "부동산중개업법 제38조 제1항,",
+   "class": "lower"
+  },
+  {
+   "id": "s10",
+   "text": "제15조 제4호를 위반하였다 하여 공소를 제기한 이 사건에서 원심은,",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "부동산중개업법 제3조 소정의 중개대상물인 건물이라 함은 반드시 기존의 건축된 건물만을 의미한다고 할 수 없고, 장래 건축될 건물을 포함한다 할 것이므로 아파트의 특정 동, 호수에 대한 피분양자로 선정되거나 분양계약이 체결된 후에 특정아파트에 대한 매매를 중개한 경우는 부동산중개업법 소정의 중개대상물인 건물을 중개한 경우에 해당하여 부동산 중개업법에 의하여 허가를 받은 중개업자의 금지행위를 규정한",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "위 법 제15조 제4호 소정의 부동산의 분양과 관련있는 증서 등의 매매를 중개한 것으로 볼 수 없다고 판단하고 피고인에 대하여 무죄를 선고하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "이 사건에서와 같은",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "아파트의 당첨권에 대한 매매를 알선하는 행위는",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "부동산중개업법 제15조 제4호의 부동산의 분양과 관련있는 증서의 매매를 알선중개하는 행위에 해당한다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "위 법 제15조의 규정취지는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "제1조와 관련하여 생각할때 전체적으로 부동산중개업자의 공신력을 높이고 공정한 부동산 거래질서를 확립하기 위한 것이고, 구체적으로",
+   "class": "doctrine"
+  },
+  {
+   "id": "s18",
+   "text": "제4호와",
+   "class": "doctrine"
+  },
+  {
+   "id": "s19",
+   "text": "제6호는 부동산의 투기억제를 목적으로 하고 있으며, 그러한 측면에서 볼때 위에서 본 증서(주택청약정기예금증서, 국민주택선매청약 저축증서, 재개발지역 주민에게 주는 이른바 딱지 등)에 대한 매매규제와 이 사건과 같은 분양권의 매매규제는 그 규제의 필요성의 면에서 차이가 없다고 할 수 있으나, 형벌법규 특히 어떤 행정목적을 달성하기 위하여 규제하고 그 행정목적의 실현을 담보하기 위하여 그 위반을 처벌하는 행정형벌 법규의 경우에는 법문의 엄격한 해석이 요구되므로 이러한 점을 고려할때 그 규제의 필요성만으로",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "위 법 제15조 제4호의 증서 등에 증서와 존재형태가 전혀 다른 분양권을 포함시키는 해석은 용인할 수 없다고 하여야 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s21",
+   "text": "원심은 이 사건 중개행위에 관하여 부동산중개업법상의 중개대상물에 관한 행위이고 따라서 허가를 받은 중개영업의 범위에 포함되기 때문에",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "부동산중개업법 제15조 제4호의 금지행위에 해당되지 아니한다는 취지로 무죄이유를 느슨하게 달고 있을 망정 그 결론은 정당하다고 할 것이고 논지는 이유없음에 돌아간다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "이에 상고를 기각하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s24",
+   "text": "대법관 윤영철(재판장) 박우동 이재성 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "89도1886-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "not_guilty",
+   "conclusion": {
+    "src": "s15",
+    "quote": "제15조 제4호의 부동산의 분양과 관련있는 증서의 매매를 알선중개하는 행위에 해당한다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "제15조 제4호의 부동산의 분양과 관련있는 증서의 매매를 알선중개하는 행위에",
+     "prop": "w.charge = some .bannedPaper",
+     "note": "문제 된 금지행위의 종류만 옮긴다."
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "아파트의 당첨권에 대한 매매를 알선하는 행위는",
+     "prop": "w.dealRole = some .intermediary"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "아파트의 당첨권에 대한 매매를 알선하는 행위",
+     "prop": "w.object = some .allotmentRight",
+     "note": "법원이 거래한 것을 당첨권·분양권이라고 불렀다. 동·호수가 정해졌다는 말은 원심의 설시(s11)에만 있다. 증서인지에 대한 결론은 옮기지 않았다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "not_paper"
+   ],
+   "model": "charge := some .bannedPaper\ndealRole := some .intermediary\nobject := some .allotmentRight",
+   "status": "proved",
+   "goal": "¬ Violation w",
+   "proof": "simp [Violation, hf.f1, hf.f3]",
+   "same_case_doctrine": [
+    "not_paper"
+   ]
+  }
+ ]
+}
