@@ -1,0 +1,157 @@
+{
+ "case": "93카단60050",
+ "area": "prov288",
+ "module": "C93KaDan60050",
+ "source": "민사/하급심/서울민사지방법원_1994-02-17_93카단60050.md",
+ "source_sha256": "840bf8095fca13b4df0e29c6c27370339959b2582bfd6752c7397f077f42e0da",
+ "court": "서울민사지방법원",
+ "date": "1994-02-17",
+ "title": "가압류결정취소신청사건",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제705조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신 청 인】 신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인】 피신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "1. 당원이 신청인과 피신청인 사이의 93카단7302호 부동산가압류사건에 관하여 1993.2.17.에 한 가압류결정은 이를 취소한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "2. 신청비용은 피신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "3. 제1항은 가집행할 수 있다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【신청취지】  주문과 같다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  1. 신청인은 이 사건 신청원인으로서 다음과 같이 주장한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "가. 피신청인의 신청인에 대한 금 20,000,000원의 손해배상청구권을 보전하기 위하여 피신청인의 신청으로 당원이 신청인 소유의 별지 기재 부동산에 관하여 주문 기재의 가압류결정을 내렸다.",
+   "class": "fact"
+  },
+  {
+   "id": "s10",
+   "text": "나. 그 후 신청인의 신청에 의하여 당원이 1993.6.21. 피신청인에 대하여 본안의 소를 제기하라는 제소명령을 하였고(위 제소명령은 1993.6.25. 피신청인에게 송달되었으며, 제소기간은 위 송달일로부터 7일이다), 그에 따라 피신청인이 1993.6.30. 신청인을 상대로 하여 위 가압류사건의 본안소송으로 당원 93가소274426호로 손해배상청구소송를 제기하였는바, 위 소송이 계속중 피신청인(위 소송의 원고)이 변론기일에 2회 불출석하여 1993.10.8.에 소취하간주되었다.",
+   "class": "fact"
+  },
+  {
+   "id": "s11",
+   "text": "2. 신청인의 위와 같은 주장사실은 민사소송법 제139조에 의하여 피신청인이 이를 자백한 것으로 본다.",
+   "class": "fact"
+  },
+  {
+   "id": "s12",
+   "text": "3. 그렇다면 위 본안소송의 취하간주로 인하여 피신청인은 당원이 정한 제소기간 내에 본안소송을 제기하지 아니한 것으로 봄이 상당하고, 가사 그렇지 않다 하더라도 피신청인에게는 더 이상 위 가압류에 의하여 자기의 손해배상청구권을 보전할 의사가 있다고 보기 어렵다 할 것이므로, 위 가압류결정의 취소를 구하는 신청인의 신청을 받아들여 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "[별지생략]",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "판사 민일영",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93카단60050-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "cancel",
+   "conclusion": {
+    "src": "s12",
+    "quote": "위 가압류결정의 취소를 구하는 신청인의 신청을 받아들여"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "피신청인은 당원이 정한 제소기간 내에 본안소송을 제기하지 아니한 것으로 봄이 상당하고",
+     "prop": "w.ground = some .order"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "위 제소명령은 1993.6.25. 피신청인에게 송달되었으며",
+     "prop": "w.orderServed = some 19930625"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "제소기간은 위 송달일로부터 7일이다",
+     "prop": "w.orderDays = some 7"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "피신청인이 1993.6.30. 신청인을 상대로 하여 위 가압류사건의 본안소송으로",
+     "prop": "w.suitOn = some 19930630"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "변론기일에 2회 불출석하여 1993.10.8.에 소취하간주되었다",
+     "prop": "w.suitState = some .deemedWithdrawn"
+    },
+    {
+     "name": "f6",
+     "src": "m1",
+     "quote": "민사소송법 제705조",
+     "prop": "w.citedAct = some .procedure"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "1993.10.8.에 소취하간주되었다",
+     "prop": "w.asOf = some 19931008",
+     "note": "기준시(심리종결)는 취하간주된 날보다 앞설 수 없다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "deemed_no_suit"
+   ],
+   "note": "s9·s10은 신청인의 주장 형식이나 s11에서 법원이 자백한 것으로 보아 그대로 인정했으므로 사실로 분류했다. s12의 가정적 판단(보전의사 상실)은 신청인이 든 사유가 아니어서 쟁점으로 나누지 않았다.",
+   "model": "ground := some .order\norderServed := some 19930625\norderDays := some 7\nsuitOn := some 19930630\nsuitState := some .deemedWithdrawn\ncitedAct := some .procedure\nasOf := some 19931008",
+   "status": "proved",
+   "goal": "CancelGround w",
+   "proof": "simp only [CancelGround, hf.f1]\nexact Or.inr ⟨hf.f6, Or.inr (Or.inl ⟨_, hf.f7, by simp only [PastOrder, hf.f2, hf.f3]; decide⟩),\n  Or.inl (by simp [NoLiveSuit, hf.f5])⟩",
+   "same_case_doctrine": []
+  }
+ ]
+}

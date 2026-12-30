@@ -1,0 +1,379 @@
+{
+ "case": "2011마1258",
+ "area": "prov288",
+ "module": "C2011Ma1258",
+ "source": "민사/대법원/대법원_2011-09-21_2011마1258.md",
+ "source_sha256": "a4479acc4fca24074238aaf28c06435d4a57abebba4c727e25e66500cc0bc4ce",
+ "court": "대법원",
+ "date": "2011-09-21",
+ "title": "가압류취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1]",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "민사집행법 제287조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제288조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제301조,",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "민법 제404조 / [2]",
+   "class": "meta"
+  },
+  {
+   "id": "m6",
+   "text": "민사집행법 제288조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m7",
+   "text": "민법 제404조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 재항고인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 상대방】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심결정】 수원지법 2011. 5. 31.자 2011라673 결정",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "재항고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  재항고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "가압류결정이나 가처분결정에 대한 이의신청은 그 결정에 대한 소송법상의 불복방법으로서, 이미 개시된 가압류·가처분의 소송절차에서 그 소송을 수행하기 위한 절차상의 권리에 지나지 않는 것이므로, 그 소송절차의 주체인 소송당사자(또는 그의 일반승계인이나 소송에 참가한 특정승계인)만이 그 권리를 행사할 수 있다고 보아야 할 것이다(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "대법원 1967. 5. 2. 선고 67다267 판결,",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "대법원 1970. 4. 28. 선고 69다2108 판결 등 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s10",
+   "text": "그러나",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "민사집행법 제301조에 의하여 가처분절차에도 준용되는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "같은 법 제287조 제1항에 따라 가압류·가처분결정에 대한 본안의 제소명령을 신청할 수 있는 권리나",
+   "class": "doctrine"
+  },
+  {
+   "id": "s13",
+   "text": "같은 조 제2항 및",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "제3항에 따라 제소기간의 도과에 의한 가압류·가처분의 취소를 신청할 수 있는 권리 또는",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "같은 법 제288조 제1항에 따라 사정변경에 따른 가압류·가처분의 취소를 신청할 수 있는 권리는 가압류·가처분신청에 기한 소송을 수행하기 위한 소송절차상의 개개의 권리가 아니라 가압류·가처분신청에 기한 소송절차와는 별개의 독립된 소송절차를 개시하게 하는 권리라고 할 것이므로, 이는 채권자대위권의 목적이 될 수 있는 권리라고 봄이 상당하다",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "대법원 1993. 12. 27.자 93마1655 결정 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s18",
+   "text": "원심이 인정한 사실과 기록에 의하면, 이 사건 토지에 관하여는",
+   "class": "fact"
+  },
+  {
+   "id": "s19",
+   "text": "신청외 1로부터",
+   "class": "fact"
+  },
+  {
+   "id": "s20",
+   "text": "신청외 2 앞으로 소유권이전등기가 마쳐진 사실,",
+   "class": "fact"
+  },
+  {
+   "id": "s21",
+   "text": "신청외 1은",
+   "class": "fact"
+  },
+  {
+   "id": "s22",
+   "text": "신청외 2를 상대로 위 이전등기말소 청구소송을 제기하여 2008. 7. 10. “",
+   "class": "fact"
+  },
+  {
+   "id": "s23",
+   "text": "신청외 2는",
+   "class": "fact"
+  },
+  {
+   "id": "s24",
+   "text": "신청외 1로부터 10,000,000원을 지급받음과 동시에 위 이전등기의 말소등기절차를 이행하라”는 내용의 일부승소 확정판결을 받은 사실, 그러나 그에 따른 말소등기가 이루어지지 아니하고 있는 사이에 피신청인이",
+   "class": "fact"
+  },
+  {
+   "id": "s25",
+   "text": "신청외 2를 상대로 청구금액을 55,750,00원으로 한 이 사건 가압류 결정을 얻고 2010. 7. 5. 그 기입등기가 마쳐진 사실, 한편 재항고인은",
+   "class": "fact"
+  },
+  {
+   "id": "s26",
+   "text": "신청외 1을 상대로 이전등기 청구소송을 제기하여 2011. 3. 18. 승소확정판결을 얻은 사실 등을 알 수 있다.",
+   "class": "fact"
+  },
+  {
+   "id": "s27",
+   "text": "이러한 사실관계를 앞서 본 법리에 비추어 살펴보면, 재항고인은",
+   "class": "judgment"
+  },
+  {
+   "id": "s28",
+   "text": "신청외 1에 대하여 확정판결에 기한 소유권이전등기청구권을 가지고 있을 뿐 아직 그 등기를 마치는 등으로 소유권을 취득한 것은 아니므로 재항고인이 독립한 지위에서 사정변경 등을 이유로 직접 피신청인에 대하여 이 사건 가압류의 취소를 구할 수는 없다고 할 것이나,",
+   "class": "judgment"
+  },
+  {
+   "id": "s29",
+   "text": "신청외 1을 대위하여 사정변경을 이유로 이 사건 가압류의 취소를 구할 당사자적격은 있다고 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s30",
+   "text": "그러나 위와 같이 이 사건 가압류가 있기 전에",
+   "class": "judgment"
+  },
+  {
+   "id": "s31",
+   "text": "신청외 1이",
+   "class": "judgment"
+  },
+  {
+   "id": "s32",
+   "text": "신청외 2를 상대로 그 이전등기의 말소를 명하는 내용의 승소확정판결을 받았거나 재항고인이",
+   "class": "judgment"
+  },
+  {
+   "id": "s33",
+   "text": "신청외 1을 상대로 소유권이전등기절차의 이행을 명하는 승소확정판결을 받았다는 등의 사정만으로는 이 사건 가압류를 취소할 사정변경이 생긴 경우에 해당한다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s34",
+   "text": "따라서 재항고인의 이 사건 신청은 받아들일 수 없는 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s35",
+   "text": "원심이 재항고인은 이 사건 가압류의 취소를 구할 자격이 없다는 취지로 판단한 것은 잘못이라고 할 것이나, 재항고인의 이 사건 신청은 위에서 본 바와 같이 받아들일 수 없는 것이므로 원심결정은 결과적으로 옳고, 거기에 재판에 영향을 미친 어떤 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s36",
+   "text": "그러므로 재항고를 기각하기로 하여, 관여 대법관의 일치된 의견으로 주문과 같이 결정한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s37",
+   "text": "대법관 민일영(재판장) 김능환(주심) 안대희 이인복",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2011마1258-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "no_standing",
+   "conclusion": {
+    "src": "s28",
+    "quote": "재항고인이 독립한 지위에서 사정변경 등을 이유로 직접 피신청인에 대하여 이 사건 가압류의 취소를 구할 수는 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s28",
+     "quote": "확정판결에 기한 소유권이전등기청구권을 가지고 있을 뿐 아직 그 등기를 마치는 등으로 소유권을 취득한 것은 아니므로 재항고인이 독립한 지위에서",
+     "prop": "w.applicant = some .outsider",
+     "note": "자기 이름으로 신청하는 지위를 본 쟁점이다. 대위 신청은 2011마1258-2로 나눴다."
+    },
+    {
+     "name": "f2",
+     "src": "s28",
+     "quote": "사정변경 등을 이유로",
+     "prop": "w.ground = some .changed"
+    }
+   ],
+   "assessments": [],
+   "model": "applicant := some .outsider\nground := some .changed",
+   "doctrines_used": [
+    "outsider_changed"
+   ],
+   "status": "proved",
+   "goal": "¬ Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f2]",
+   "same_case_doctrine": [
+    "outsider_changed"
+   ]
+  },
+  {
+   "id": "2011마1258-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "standing",
+   "conclusion": {
+    "src": "s29",
+    "quote": "이 사건 가압류의 취소를 구할 당사자적격은 있다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s29",
+     "quote": "사정변경을 이유로 이 사건 가압류의",
+     "prop": "w.ground = some .changed"
+    },
+    {
+     "name": "f2",
+     "src": "s29",
+     "quote": "이 사건 가압류의 취소를 구할",
+     "prop": "w.remedy = some .cancel"
+    },
+    {
+     "name": "f3",
+     "src": "s29",
+     "quote": "신청외 1을 대위하여 사정변경을 이유로",
+     "prop": "w.applicant = some .subrogee"
+    }
+   ],
+   "assessments": [],
+   "model": "ground := some .changed\nremedy := some .cancel\napplicant := some .subrogee",
+   "doctrines_used": [
+    "subrogation"
+   ],
+   "status": "proved",
+   "goal": "Standing w",
+   "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
+   "same_case_doctrine": [
+    "subrogation"
+   ]
+  },
+  {
+   "id": "2011마1258-3",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s33",
+    "quote": "이 사건 가압류를 취소할 사정변경이 생긴 경우에 해당한다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s29",
+     "quote": "사정변경을 이유로 이 사건 가압류의",
+     "prop": "w.ground = some .changed"
+    },
+    {
+     "name": "f2",
+     "src": "s32",
+     "quote": "신청외 2를 상대로 그 이전등기의 말소를 명하는 내용의 승소확정판결을 받았거나",
+     "prop": "w.circumstance = some .earlierJudgment",
+     "note": "가압류가 있기 전이라는 때는 앞 토막 s30에, 받은 사람이 신청외 1이라는 것은 s31에 있다(한 문장이 나뉘었다). 신청외 2가 가압류 채무자다(s25)."
+    }
+   ],
+   "assessments": [],
+   "model": "ground := some .changed\ncircumstance := some .earlierJudgment",
+   "doctrines_used": [
+    "earlier_judgment"
+   ],
+   "note": "신청외 1이 신청외 2를 상대로 받은 확정판결이라는 사정만 본다. 다른 사정은 2011마1258-4다.",
+   "status": "proved",
+   "goal": "¬ CancelGround w",
+   "proof": "simp [CancelGround, Changed, hf.f1, hf.f2]",
+   "same_case_doctrine": [
+    "earlier_judgment"
+   ]
+  },
+  {
+   "id": "2011마1258-4",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s33",
+    "quote": "이 사건 가압류를 취소할 사정변경이 생긴 경우에 해당한다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s29",
+     "quote": "사정변경을 이유로 이 사건 가압류의",
+     "prop": "w.ground = some .changed"
+    }
+   ],
+   "assessments": [],
+   "model": "ground := some .changed",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "재항고인이 신청외 1을 상대로 소유권이전등기 승소확정판결을 받은 사정이다. 가압류등기(2010. 7. 5., s25)보다 뒤인 2011. 3. 18. 판결(s26)이라 보전처분 전의 확정판결을 뜻하는 earlierJudgment에 들어가지 않고, 맞는 circumstance 값이 없다.",
+   "same_case_doctrine": []
+  }
+ ]
+}

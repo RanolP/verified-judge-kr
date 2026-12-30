@@ -1,0 +1,38 @@
+{
+ "area": "prov288",
+ "pending_cases": [],
+ "sets": {
+  "calibration": {
+   "issues": 61,
+   "sentences_used": 205,
+   "lower_court_premises": 9,
+   "unproved": 36,
+   "unproved:rule_gap": 18,
+   "partial": 17,
+   "proved": 25,
+   "assessments": 4,
+   "proved_pure": 21,
+   "same_case": 25,
+   "with_assess": 4,
+   "unproved:vocab_gap": 1,
+   "unproved:no_facts": 11,
+   "unproved:court_undetermined": 6
+  },
+  "validation": {
+   "issues": 37,
+   "sentences_used": 117,
+   "lower_court_premises": 3,
+   "proved": 8,
+   "assessments": 2,
+   "with_assess": 2,
+   "unproved": 29,
+   "unproved:rule_gap": 21,
+   "partial": 19,
+   "unproved:no_facts": 3,
+   "proved_pure": 6,
+   "same_case": 1,
+   "unproved:rule_conflict": 3,
+   "unproved:court_undetermined": 2
+  }
+ }
+}

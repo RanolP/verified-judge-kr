@@ -1,0 +1,135 @@
+{
+ "case": "93카단40188",
+ "area": "prov288",
+ "module": "C93KaDan40188",
+ "source": "민사/하급심/서울민사지방법원_1993-10-05_93카단40188.md",
+ "source_sha256": "dd87b784ac18644557cd7091970c151646e9670723d669a94ae11497550495ca",
+ "court": "서울민사지방법원",
+ "date": "1993-10-05",
+ "title": "가처분결정취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제705조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신 청 인】 신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인】 피신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "1. 신청인의 신청을 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "2. 신청비용은 신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【신청취지】  신청인과 피신청인 사이의 93카단8216호 부동산가압류사건에 관하여 당원이 1993.2.19.에 한 가압류결정을 취소한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  당원이 신청인과 피신청인 사이의 93카단8216호 부동산가압류사건에 관하여 1993.2.19. 에 한 가압류결정에 관하여 신청인의 신청으로 당원이 제소명령을 내렸고, 피신청인이 1993.6.19. 위 명령을 송달받았음에도 불구하고 위 명령에서 정한 기간 내에 소를 제기하지 아니한 사실은 당사자간에 다툼이 없다.",
+   "class": "fact"
+  },
+  {
+   "id": "s8",
+   "text": "이에 신청인이 위 가압류결정의 취소를 구하므로 살피건대, 비록 피신청인이 제소명령에서 정한 기간 내에 소를 제기하지 아니하였다 하더라도 그 후 그로 인한 가압류취소 사건의 변론종결 전까지 소를 제기하기만 하면 가압류결정을 취소할 수 없다 할 것인바, 소을 제1호증의 기재에 의하면 피신청인이 1993.9.9. 신청인을 상대로 소를 제기한 사실을 인정할 수 있다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "그렇다면 신청인의 이 사건 신청을 받아들일 수 없으므로 이를 기각하기로 하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "판사 일영",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "93카단40188-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s9",
+    "quote": "신청인의 이 사건 신청을 받아들일 수 없으므로 이를 기각하기로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "비록 피신청인이 제소명령에서 정한 기간 내에 소를 제기하지 아니하였다 하더라도 그 후 그로 인한 가압류취소 사건",
+     "prop": "w.ground = some .order"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "피신청인이 1993.6.19. 위 명령을 송달받았음에도",
+     "prop": "w.orderServed = some 19930619"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피신청인이 1993.9.9. 신청인을 상대로 소를 제기한 사실",
+     "prop": "w.suitOn = some 19930909"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "피신청인이 1993.9.9. 신청인을 상대로 소를 제기한 사실",
+     "prop": "w.suer = some .creditor"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "1993.2.19. 에 한 가압류결정",
+     "prop": "w.form = some .decision"
+    },
+    {
+     "name": "f6",
+     "src": "m1",
+     "quote": "민사소송법 제705조",
+     "prop": "w.citedAct = some .procedure"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "피신청인이 1993.9.9. 신청인을 상대로 소를 제기한 사실을 인정할 수 있다",
+     "prop": "w.suitState = some .filed"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "late_suit_old_law"
+   ],
+   "model": "ground := some .order\norderServed := some 19930619\nsuitOn := some 19930909\nsuer := some .creditor\nform := some .decision\ncitedAct := some .procedure\nsuitState := some .filed",
+   "status": "proved",
+   "goal": "¬ CancelGround w",
+   "proof": "simp only [CancelGround, hf.f1]\nrintro (⟨⟨h, _⟩, _⟩ | ⟨_, _, h | h⟩)\n· simp [hf.f6] at h\n· simp [NoLiveSuit, hf.f7] at h\n· simp [WrongSuer, hf.f4] at h",
+   "same_case_doctrine": []
+  }
+ ]
+}

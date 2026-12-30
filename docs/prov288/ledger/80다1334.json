@@ -1,0 +1,159 @@
+{
+ "case": "80다1334",
+ "area": "prov288",
+ "module": "C80Da1334",
+ "source": "민사/대법원/대법원_1981-01-13_80다1334.md",
+ "source_sha256": "43bf8d51dd90f820292bbe3d2b48949ad9e3ec06af0e25748ae4e33fcae24c94",
+ "court": "대법원",
+ "date": "1981-01-13",
+ "title": "가처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제720조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 상고인】 배효용  소송대리인 변호사 김강영",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【신청인 보조참가인, 상고인】 새한미디어주식회사  소송대리인 변호사 김강영",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【피신청인, 피상고인】 우용호",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울고등법원 1980.4.25. 선고 79나3902 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "상고 소송비용은 신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "1. 기록에 의하면 본건은 이미 발부된 가처분 결정에 대하여 특별사정이 있음을 이유로 하는 동 가처분취소 신청임이 분명한 바,",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "특별사정에 의한 가처분취소 신청사건에 있어서는 피보전권리의 존부 및 보전의 필요유무, 즉 가처분의 당부는 심판의 대상이 아니며, 오직 가처분취소 사유인 특별사정의 유무를 판단하여야 할 것이며, 다만 가처분의 당부는 어디까지나 특별사정 채부에 관한 하나의 자료에 불과하다 할 것이니 (",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "당원 1961.12.28. 선고 4294민상216 판결 참조), 원심판결이 신청인 주장인 본건 가처분의 당부에 대한 심판을 아니하였다 하여 판단유탈이라 탓할 수 없으며 따라서 특별사정에 관한 직접적인 증거자료가 아닌 소론 증거에 대한 채부판단을 아니하여도 이를 위법시할 수 없는 바이니 이 점에 관한 소론 제 1, 2, 4점은 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "2.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "민사소송법 제720조에서 “특별사정이 있는 때”라 함은 가처분에 의하여 보전되는 권리가 금전적 보상으로써 그 종국의 목적을 달할 수 있다는 사정이 있거나 또는 가처분집행으로 가처분채무자가 특히 현저한 손해를 받고 있는 사정있는 경우를 가리키는 바",
+   "class": "doctrine"
+  },
+  {
+   "id": "s15",
+   "text": "(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s16",
+   "text": "당원 1967.1.24 선고 66다2127 판결 참조),",
+   "class": "doctrine"
+  },
+  {
+   "id": "s17",
+   "text": "본건 피보전권리인 의장권은 무형의 사상으로서 무한정의 이익이 내포되어 있어 그 침해에 대한 손해액의 사정이 어려울 뿐 아니라, 공업소유권의 침해에 의하여 공업소유권자의 명예신용의 훼손에 의한 정신적 손해도 수반됨이 명백하므로 금전적 보상으로만 만족될 수 없고, 또 본건과 같이 가처분채권자가 스스로 공업소유권을 실시하고 있는 경우는 타인에게 실시케 하고 있는 경우에 대하여 금전적 보상의 가능성이 적다고 봄이 상당할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s18",
+   "text": "그리고 기록에 의하면 원심이 적법하게 배척하고 있는 증거 외에는 신청인에게 현저한 손해가 있다고 볼 자료가 없을 뿐아니라, 본건 가처분집행으로 신청인 보조참가인에게 손해가 있다는 것은 제3자의 반사적 간접적인 손해에 불과하여 이를 신청인의 손해라고는 볼 수 없으니 이런 취지에서 한 원심의 판단은 정당하고, 거기에 소론과 같은 채증법칙 위배나 법리오해가 있다고 할 수 없으니 소론 제3점을 채택할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "그러므로 논지 이유없어 상고를 기각하고 상고 소송비용은 패소자의 부담으로 하기로 관여법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "대법관 정태원(재판장) 이일규 윤운영",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "80다1334-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s18",
+    "quote": "이런 취지에서 한 원심의 판단은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "특별사정이 있음을 이유로 하는 동 가처분취소 신청임이 분명한 바",
+     "prop": "w.ground = some .special"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이미 발부된 가처분 결정에 대하여",
+     "prop": "w.measure = some .injunction"
+    }
+   ],
+   "assessments": [],
+   "model": "ground := some .special\nmeasure := some .injunction",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "doctrines_used": [
+    "special_two"
+   ],
+   "unproved_reason": "[순환] 의장권의 금전보상 가능성(moneySuffices)과 신청인의 현저한 손해(grossHarm)가 모두 상고이유(제3점)로 다툰 점이다. 인정사실에서 이를 끌어내는 규칙은 없다. 두 사정의 유무가 정해지면 결론이 따른다는 것만 증명된다.",
+   "partial": {
+    "goal": "¬ w.moneySuffices → ¬ w.grossHarm → ¬ CancelGround w",
+    "proof": "intro h1 h2\nsimp only [CancelGround, hf.f1]\nintro ⟨_, h⟩\nexact h.elim h1 h2"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}

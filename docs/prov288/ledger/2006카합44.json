@@ -1,0 +1,238 @@
+{
+ "case": "2006카합44",
+ "area": "prov288",
+ "module": "C2006KaHap44",
+ "source": "민사/하급심/광주지방법원_2006-03-29_2006카합44.md",
+ "source_sha256": "9f1a876088f2d7bb7e9b259ba7b337bedf52fe41df91f89b6713818d1adcddad",
+ "court": "광주지방법원",
+ "date": "2006-03-29",
+ "title": "가압류취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "구 민사집행법(2005. 1. 27. 법률 제7358호로 개정되기 전의 것) 제288조 제4항(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제288조 제1항 제3호 참조),",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "부칙(2002. 1. 26.) 제4조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "민사집행규칙 부칙(2002. 6. 28.) 제9조 제3항,",
+   "class": "meta"
+  },
+  {
+   "id": "m5",
+   "text": "민사집행규칙 부칙(2005. 7. 28.) 제3조,",
+   "class": "meta"
+  },
+  {
+   "id": "m6",
+   "text": "구 민사소송법(2002. 1. 26. 법률 제6626호로 전문 개정되기 전의 것) 제706조 제2항(현행",
+   "class": "meta"
+  },
+  {
+   "id": "m7",
+   "text": "민사집행법 제288조 제1항 제3호 참조)",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신 청 인】 사회복지법인 덕산",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인】 주식회사 한국스탠다드차타드제일은행",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "1. 이 사건 신청을 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "2. 신청비용은 신청인이 부담한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【신청취지】  피신청인과 남해산업 주식회사 사이의",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "이 법원 96카합2489 부동산가압류 신청사건에 관하여 이 법원이 1996. 8. 10. 서울",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "(상세 주소 생략) 대 253.9㎡에 대하여 한 가압류결정을 취소한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "【이 유】  1. 신청인의 주장",
+   "class": "claim"
+  },
+  {
+   "id": "s10",
+   "text": "가. 광주지방법원은 1996. 8. 10. 피신청인의",
+   "class": "claim"
+  },
+  {
+   "id": "s11",
+   "text": "같은 법원 96카합2489 부동산가압류 신청사건에서 신청인 소유(당시 남해산업 주식회사 소유)의 서울",
+   "class": "claim"
+  },
+  {
+   "id": "s12",
+   "text": "(상세 주소 생략) 대 253.9㎡에 대하여 가압류결정(이하 ‘이 사건 가압류결정’이라고 한다)을 하였고, 이 사건 가압류결정은 1996. 8. 16. 집행되었다.",
+   "class": "claim"
+  },
+  {
+   "id": "s13",
+   "text": "나. 피신청인은 이 사건 가압류가 집행된 뒤 5년간 본안의 소를 제기하지 아니하였으므로,",
+   "class": "claim"
+  },
+  {
+   "id": "s14",
+   "text": "민사집행법 제288조 제4항에 의하여 이 사건 가압류결정의 취소를 구한다.",
+   "class": "claim"
+  },
+  {
+   "id": "s15",
+   "text": "2. 판 단",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "가. 민사집행법의 제정, 개정 및 그 경과규정",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "(1) 살피건대,",
+   "class": "law"
+  },
+  {
+   "id": "s18",
+   "text": "구 민사집행법(2002. 1. 26. 법률 제6627호로 제정된 것, 그 시행일은 2002. 7. 1.이다) 부칙 제4조는 “이 법 시행 전부터 진행된 법정기간과 그 계산은 종전의 규정에 따른다.”고 규정하고 있고, 구 민사집행법에 따른",
+   "class": "law"
+  },
+  {
+   "id": "s19",
+   "text": "구 민사집행규칙 부칙 제9조 제3항은 “",
+   "class": "law"
+  },
+  {
+   "id": "s20",
+   "text": "법 제288조 제4항(",
+   "class": "law"
+  },
+  {
+   "id": "s21",
+   "text": "법 제301조에서 준용하는 경우를 포함한다.)에 규정된 기간의 계산에 관하여는",
+   "class": "law"
+  },
+  {
+   "id": "s22",
+   "text": "법 부칙 제4조의 규정에 따른다.”고 규정하고 있으며, 개정된 민사집행법(2005. 1. 27. 법률 제7358호로 개정된 것)에 따른",
+   "class": "law"
+  },
+  {
+   "id": "s23",
+   "text": "민사집행규칙 부칙 제3조는 “법 시행 전부터 진행된 법정기간과 그 계산은 종전의 규정에 따른다.”고 규정하고 있다.",
+   "class": "law"
+  },
+  {
+   "id": "s24",
+   "text": "나. 판 단",
+   "class": "procedure"
+  },
+  {
+   "id": "s25",
+   "text": "기록에 의하면, 이 사건 가압류결정은 1996. 8. 16. 그 집행이 이루어진 사실, 피신청인이 이 사건 가압류집행 후 이 사건 심문종결일인 2006. 3. 9.까지 이 사건 가압류결정에 대한 본안소송을 제기하지 아니한 사실은 소명되나, 앞에서 본 바와 같이 구 민사집행법이 시행된 2002. 7. 1. 이전에 집행된 가압류결정에 대하여는",
+   "class": "judgment"
+  },
+  {
+   "id": "s26",
+   "text": "구 민사소송법(구 민사집행법 제정에 따라 2002. 1. 26. 법률 제6626호로 개정되기 전의 것) 제706조 제2항에 따라 가압류집행 후 10년이 경과하도록 본안의 소를 제기하지 아니하여야 비로소 그 취소가 가능하다고 할 것인데, 이 사건 가압류결정은 구 민사집행법이 시행된 2002. 7. 1. 이전인 1996. 8. 16. 집행되었고, 그 때부터 위 심문종결일인 2006. 3. 9.까지 아직 10년이 경과하지는 아니하였음이 역수상 명백하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s27",
+   "text": "3. 결 론",
+   "class": "procedure"
+  },
+  {
+   "id": "s28",
+   "text": "그렇다면 신청인의 이 사건 신청은 이유 없으므로 이를 기각하기로 하여 주문과 같이 결정한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s29",
+   "text": "판사 노정희(재판장) 송승훈 정형석",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2006카합44-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s28",
+    "quote": "신청인의 이 사건 신청은 이유 없으므로 이를 기각하기로"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s26",
+     "quote": "가압류집행 후 10년이 경과하도록 본안의 소를 제기하지 아니하여야 비로소 그 취소가 가능하다고 할 것인데",
+     "prop": "w.ground = some .noSuit"
+    },
+    {
+     "name": "f2",
+     "src": "s25",
+     "quote": "이 사건 가압류결정은 1996. 8. 16. 그 집행이 이루어진 사실",
+     "prop": "w.start = some (.executed 19960816)"
+    },
+    {
+     "name": "f3",
+     "src": "s25",
+     "quote": "2006. 3. 9.까지 이 사건 가압류결정에 대한 본안소송을 제기하지 아니한 사실",
+     "prop": "w.action = some (.noneThrough 20060309)"
+    }
+   ],
+   "assessments": [],
+   "goal": "¬ CancelGround w",
+   "doctrines_used": [
+    "period_by_start"
+   ],
+   "status": "proved",
+   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_ten w (by decide)] at hp\nrevert hp; decide",
+   "model": "ground := some .noSuit\nstart := some (.executed 19960816)\naction := some (.noneThrough 20060309)",
+   "same_case_doctrine": [
+    "period_by_start"
+   ]
+  }
+ ]
+}

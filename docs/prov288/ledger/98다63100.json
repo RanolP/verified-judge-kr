@@ -1,0 +1,102 @@
+{
+ "case": "98다63100",
+ "area": "prov288",
+ "module": "C98Da63100",
+ "source": "민사/대법원/대법원_1999-03-23_98다63100.md",
+ "source_sha256": "b8919db76a89857ff943b6a66fe97eebc7293bc3676bcf0025bebfb64935f2b8",
+ "court": "대법원",
+ "date": "1999-03-23",
+ "title": "가압류결정취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제703조, 제706조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【신청인, 상고인】 신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피신청인, 피상고인】 피신청인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 대전지법 1998. 11. 12. 선고 98나3953 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 신청인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "가압류의 목적인 채무자의 제3채무자에 대한 채권이 존재하지 않음이 밝혀졌다 하더라도 이는 가압류결정이 결과적으로 채권보전의 실효를 거둘 수 없게 됨에 그칠 뿐 이로써 가압류결정을 취소할 사유는 되지 못한다 할 것이다(당원 1979. 8. 21. 선고 79다876 판결 참조).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "같은 취지의 원심 판단은 정당하고, 이를 탓하는 논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 이임수(재판장) 박준서(주심) 신성택 서성",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "98다63100-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "keep",
+   "conclusion": {
+    "src": "s8",
+    "quote": "이로써 가압류결정을 취소할 사유는 되지 못한다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "민사소송법 제703조, 제706조",
+     "prop": "w.citedAct = some .procedure"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "피압류채권의 부존재는 일반 법리 문장(s8)에만 있고 이 사건에서 신청인이 내세운 사정이라고 인정한 구절이 없다. 신청인이 든 사유가 사정변경이라는 구절도 없다(참조조문 제706조에는 본안 미제소 사유도 있다). 이 사실들이 있으면 target_absent 법리로 증명된다.",
+   "model": "citedAct := some .procedure",
+   "same_case_doctrine": []
+  }
+ ]
+}
