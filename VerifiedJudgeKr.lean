@@ -159,3 +159,5 @@ import VerifiedJudgeKr.Admin.MilitaryService.Rules
 import VerifiedJudgeKr.Admin.MilitaryService.Cases
 import VerifiedJudgeKr.Labor.MinimumWage.Rules
 import VerifiedJudgeKr.Labor.MinimumWage.Cases
+import VerifiedJudgeKr.Civil.Mortgage.Rules
+import VerifiedJudgeKr.Civil.Mortgage.Cases

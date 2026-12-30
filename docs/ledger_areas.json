@@ -76,7 +76,8 @@
   "jeop326",
   "med66",
   "mil88",
-  "minwage6"
+  "minwage6",
+  "mort360"
  ],
  "areas": {
   "acq10": {
@@ -1350,6 +1351,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/minwage6",
    "rows": 124,
+   "tsv": []
+  },
+  "mort360": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Mortgage",
+   "rules_module": "VerifiedJudgeKr.Civil.Mortgage.Rules",
+   "lean_ns": "VJK.Civil.Mortgage",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/mort360",
+   "rows": 90,
    "tsv": []
   }
  }
