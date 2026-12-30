@@ -1,0 +1,95 @@
+{
+ "case": "86그139",
+ "area": "seiz246",
+ "module": "C86Geu139",
+ "source": "민사/대법원/대법원_1986-10-17_86그139.md",
+ "source_sha256": "b7c5b8ce1979a3a0d493ea4f624ae197680ffa2826804121a1935414199e333d",
+ "court": "대법원",
+ "date": "1986-10-17",
+ "title": "채권압류,전부명령",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사소송법 제564조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【특별항고인】 극동건설주식회사 외 2인  소송대리인 변호사 정보성",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【원심결정】",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "광주지방법원 1986.8.23 자 86타6928,6929 결정",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "특별항고를 각하한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  특별항고의 적법여부에 대하여 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "채권의 압류 및 전부명령이 집행법상 적법하게 발부되어 채무자 및 제3채무자에게 송달되면 집행채권에 관하여 변제의 효과가 발생하고 강제집행절차는 종료하는 것이므로 그 이후에 그 취소를 구하는 불복신청을 할 수 없다는 것이 일관된 판례로 되어 있다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "이처럼 강제집행절차가 종료되었다고 봄으로써 그 이전의 집행원인행위를 취소할 이익이 없기 때문에 불복의 길을 인정하지 아니하는 터이므로 그에 대한 특별항고를 허용할 여지도 없다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "특별항고인의 주장처럼 이 사건 전부명령이 그 내용에 있어서 실질적으로 위법무효로서 전부의 효력이 생기지 아니한다고 하더라도 위의 결론에는 영향이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "이에 특별항고는 부적법하므로 각하하기로 하여 관여법관의 일치된 의견으로 주문과 같이 결정한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 정기승(재판장) 김달식 박우동",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "86그139-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "",
+   "court_conclusion": "appeal_closed",
+   "findings": [],
+   "assessments": [],
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "이 사건 명령이 채무자와 제3채무자에게 송달되었다는 사실 문장이 없다(s7의 일반 법리에만 나온다). 구법 적용(OldProcedure)을 보일 신청일·발령일·송달일도 전부명령의 날짜로 적혀 있지 않다(당사자 표시 부분의 원심 결정일 1986.8.23.이 명령일로 보일 뿐이다).",
+   "note": "결론은 구법에서 송달로 집행이 끝난 전부명령에는 특별항고도 허용되지 않는다는 것이다. 1990년 개정 전의 결정이라 종전 규정을 적용한다고 따로 말한 구절이 없으므로 oldLaw도 넣지 않았다.",
+   "conclusion": {
+    "src": "s10",
+    "quote": "특별항고는 부적법하므로 각하하기로 하여"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}

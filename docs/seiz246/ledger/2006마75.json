@@ -1,0 +1,159 @@
+{
+ "case": "2006마75",
+ "area": "seiz246",
+ "module": "C2006Ma75",
+ "source": "민사/대법원/대법원_2007-03-15_2006마75.md",
+ "source_sha256": "8c4d4da80e09e6ce74b4c8b39e03d46400bcb8995658a109371686f8b0140590",
+ "court": "대법원",
+ "date": "2007-03-15",
+ "title": "채권압류및추심명령",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사집행법 제49조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제50조 제1항,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "제227조 제4항,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "제229조 제6항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【채무자, 재항고인】 주식회사 태경테크",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【채권자, 상대방】 주식회사 창진화인케미칼",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심결정】 창원지법 2006. 1. 2.자 2005라131 결정",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심결정을 파기하고, 사건을 창원지방법원 본원 합의부에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】재항고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "채권압류 및 추심명령의 신청에 관한 재판에 대하여 집행채권이 변제나 시효완성 등에 의하여 소멸되었다거나 존재하지 아니한다는 등의 실체상의 사유는 특별한 사정이 없는 한 적법한 항고이유가 되지 못하지만(",
+   "class": "doctrine"
+  },
+  {
+   "id": "s8",
+   "text": "대법원 1994. 11. 10.자 94마1681, 1682 결정,",
+   "class": "other"
+  },
+  {
+   "id": "s9",
+   "text": "1998. 8. 31.자 98마1535, 1536 결정 등 참조),",
+   "class": "other"
+  },
+  {
+   "id": "s10",
+   "text": "채권압류 및 추심명령의 기초가 된 가집행의 선고가 있는 판결을 취소한 상소심판결의 정본은",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "민사집행법 제49조 제1호 소정의 집행취소 서류에 해당하므로, 채권압류 및 추심명령의 기초가 된 가집행의 선고가 있는 판결이 상소심에서 취소되었다는 사실은 적법한 항고이유가 될 수 있다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s12",
+   "text": "그런데 기록에 의하면, 이 사건 채권압류 및 추심명령은",
+   "class": "fact"
+  },
+  {
+   "id": "s13",
+   "text": "창원지방법원 2000가합8427호 매매대금반환 청구사건의 가집행선고부 판결 정본에 기하여 발령되었는데, 그 후 재항고인의 항소를 받아들여 위 판결을 취소하고 채권자의 청구를 기각한다는 내용의 항소심판결이 선고되었으므로, 이 사건 채권압류 및 추심명령은 더 이상 유지될 수 없게 되었다 할 것이다.",
+   "class": "fact"
+  },
+  {
+   "id": "s14",
+   "text": "이 점을 지적하는 재항고이유의 주장은 이유 있다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "그러므로 원심결정을 파기하고, 사건을 원심법원에 환송하기로 하여 관여 대법관의 일치된 의견으로 주문과 같이 결정한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "대법관 김황식(재판장) 김영란 이홍훈 안대희(주심)",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2006마75-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "",
+   "court_conclusion": "ground_proper",
+   "conclusion": {
+    "src": "s13",
+    "quote": "이 사건 채권압류 및 추심명령은 더 이상 유지될 수 없게 되었다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "가집행선고부 판결 정본에 기하여 발령되었는데, 그 후 재항고인의 항소를 받아들여 위 판결을 취소하고 채권자의 청구를 기각한다는 내용의 항소심판결이 선고되었으므로",
+     "prop": "w.ground = some .titleCancelled"
+    },
+    {
+     "src": "s12",
+     "quote": "이 사건 채권압류 및 추심명령은",
+     "prop": "w.order = some .collect",
+     "name": "f2"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "재항고이유의 주장은 이유 있다",
+     "prop": "w.final = some false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "title_cancelled"
+   ],
+   "model": "ground := some .titleCancelled\norder := some .collect\nfinal := some false",
+   "note": "전부명령이 아니라 추심명령 사건이다. \"적법한 항고이유가 될 수 있다\"는 말은 법리 문장 s11에 있고, s14가 그 재항고이유를 받아들였다. 확정되지 않았다는 것은 재항고가 계속 중이라는 구절에서 옮겼다.",
+   "goal": "ProperGround w",
+   "proof": "exact ⟨hf.f3, Or.inl hf.f1⟩",
+   "status": "proved",
+   "same_case_doctrine": [
+    "title_cancelled"
+   ]
+  }
+ ]
+}

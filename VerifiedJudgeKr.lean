@@ -178,3 +178,5 @@ import VerifiedJudgeKr.Civil.RentalConversion.Rules
 import VerifiedJudgeKr.Civil.RentalConversion.Cases
 import VerifiedJudgeKr.Civil.DefectPeriod.Rules
 import VerifiedJudgeKr.Civil.DefectPeriod.Cases
+import VerifiedJudgeKr.Civil.Seizure.Rules
+import VerifiedJudgeKr.Civil.Seizure.Cases

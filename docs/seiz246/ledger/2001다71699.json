@@ -1,0 +1,151 @@
+{
+ "case": "2001다71699",
+ "area": "seiz246",
+ "module": "C2001Da71699",
+ "source": "민사/대법원/대법원_2002-08-27_2001다71699.md",
+ "source_sha256": "fd9415105c9d1d83d5d07b6af5c33a1656e29800b2ee02f2c501a6ae3810372c",
+ "court": "대법원",
+ "date": "2002-08-27",
+ "title": "전부금",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "민사집행법 제227조, 제231조, 민법 제449조 제2항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 피상고인】 원고 (소송대리인 변호사 김석수 외 1인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피 고】 재단법인 ○○○○병원",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【피고보조참가인, 상고인】 주식회사 보해상호신용금고 (소송대리인 변호사 정태세)",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【제1차환송판결】 대법원 2000. 4. 11. 선고 2000다3682 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고비용은 피고보조참가인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  원심이, 주식회사 광주실업(아래에서는 '광주실업'이라고만 한다)이 피고로부터 피고 경영의 ○○○○병원 내 영안실을 임차보증금 5억 4,900만 원에 임차하였고, 원고는 광주실업에 대한 집행력 있는 공정증서 정본에 따라 위 임차보증금 중 2억 원 반환채권에 대한 채권압류및전부명령을 받아 그 명령이 피고에게 송달되었는 데, 광주실업이 위 전부명령이 있기 전에 피고보조참가인(아래에서는 '참가인'이라고만 한다)으로부터 4억 원을 대출받기로 하고 그 담보를 위하여 피고 및 참가인과 사이에 피고가 참가인의 동의 없이는 이 사건 임차보증금을 광주실업에 반환하지 아니하기로 약정하였으나, 이러한 약정은 그 약정의 당사자가 아닌 원고에 대하여는 효력이 없다고 판단한 것은 옳고, 거기에 상고이유의 주장과 같은 법리오해 등의 잘못이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "따라서 이 부분 상고이유는 모두 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "또, 당사자 사이에 양도금지의 특약이 있는 채권이라도 압류 및 전부명령에 따라 이전될 수 있고, 양도금지의 특약이 있는 사실에 관하여 압류채권자가 선의인가 악의인가는 전부명령의 효력에 영향이 없으므로(대법원 1976. 10. 29. 선고 76다1623 판결 참조), 원심이 이 사건 임차보증금반환채권이 양도하지 못하는 것인지 여부와 원고가 이를 알고 있었는지 여부에 관하여 판단을 하지 아니하였다고 하더라도 판결 결과에 영향이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "따라서 이 부분 상고이유도 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고, 소송비용의 부담을 정하여 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 배기원(재판장) 서성(주심) 박재윤",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "2001다71699-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "",
+   "assessments": [],
+   "doctrines_used": [
+    "no_assign_clause"
+   ],
+   "court_conclusion": "stands",
+   "conclusion": {
+    "src": "s10",
+    "quote": "양도금지의 특약이 있는 채권이라도 압류 및 전부명령에 따라 이전될 수 있고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "채권압류및전부명령을 받아 그 명령이 피고에게 송달되었는 데",
+     "prop": "w.thirdServed = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고로부터 피고 경영의 ○○○○병원 내 영안실을 임차보증금 5억 4,900만 원에 임차하였고",
+     "prop": "w.hasBasis = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "위 임차보증금 중 2억 원 반환채권에 대한 채권압류및전부명령을 받아",
+     "prop": "w.seized = some 200000000"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원심이 이 사건 임차보증금반환채권이 양도하지 못하는 것인지 여부와 원고가 이를 알고 있었는지 여부에 관하여 판단을 하지 아니하였다고 하더라도 판결 결과에 영향이 없다",
+     "prop": "w.objections = [.noAssignClause]"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.rectified = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "채권압류및전부명령을 받아",
+     "prop": "w.order = some .transfer"
+    }
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "전부명령이 확정되었다는 구절이 없다(제3채무자인 피고에게 송달된 사실만 있다). 송달 당시 임대차가 끝났는지 등 채권의 상태를 말하는 구절도 없다. 그래서 Perfected의 Settled와 ClaimFit이 서지 않는다.",
+   "partial": {
+    "goal": "ServedThird w ∧ (∀ o, o ∈ w.objections → Rebutted w o)",
+    "proof": "refine ⟨Or.inr ⟨by simp [hf.f5], hf.f1⟩, ?_⟩\nintro o ho\nrw [hf.f4] at ho\ncases List.mem_singleton.mp ho\nexact trivial"
+   },
+   "model": "order := some .transfer\nthirdServed := some true\nhasBasis := some true\nseized := some 200000000\nobjections := [.noAssignClause]",
+   "note": "양도금지 특약이 있어도 무효가 아니라는 점은 이 판결 자신의 법리로 부분 증명했다. 판결은 광주실업·피고·참가인 사이의 약정(참가인 동의 없이는 보증금을 반환하지 않기로 함)이 원고에게 효력이 없다는 점도 판단했으나 objections 어휘에 없어 목록에 넣지 않았다.",
+   "same_case_doctrine": [
+    "no_assign_clause"
+   ]
+  }
+ ]
+}

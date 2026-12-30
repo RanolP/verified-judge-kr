@@ -85,7 +85,8 @@
   "prov288",
   "rehab152",
   "rent21",
-  "sale573"
+  "sale573",
+  "seiz246"
  ],
  "areas": {
   "acq10": {
@@ -1439,6 +1440,15 @@
    "lean_ns": "VJK.Civil.DefectPeriod",
    "legacy_lean": [],
    "legacy_scripts": "scripts/sale573",
+   "rows": 0,
+   "tsv": []
+  },
+  "seiz246": {
+   "lean_dir": "VerifiedJudgeKr/Civil/Seizure",
+   "rules_module": "VerifiedJudgeKr.Civil.Seizure.Rules",
+   "lean_ns": "VJK.Civil.Seizure",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/seiz246",
    "rows": 0,
    "tsv": []
   }
