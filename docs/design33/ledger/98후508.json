@@ -1,0 +1,211 @@
+{
+ "case": "98후508",
+ "area": "design33",
+ "module": "C98Hu508",
+ "source": "특허/대법원/대법원_1998-09-04_98후508.md",
+ "source_sha256": "5f9fd43bbad0c03fef957fddad257b966008db928f0b2ac4b7a74449f4fb220f",
+ "court": "대법원",
+ "date": "1998-09-04",
+ "title": "의장등록무효",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 의장법 제5조 제1항 제2호, 제3호 / [2] 의장법 제5조 제1항 제2호, 제3호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【심판청구인, 피상고인】 엔 아이 씨 오오토텍 가부시기 가이샤 (소송대리인 변리사 하상구 외 1인)",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피심판청구인, 상고인】 주식회사 대영금속",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심심결】 특허청 항고심판소 1997. 12. 30. 자 96항당290 심결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피심판청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "1. 원심심결 이유에 의하면, 원심은 '프레임용 골조'에 관한 이 사건 등록의장(등록 제139734호)과 그 출원 전인 1991. 5. 17. 일본국에서 발행된 갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)에 기재된 인용의장을 대비하여, 양 의장은 각 그 지배적 특징이 나타난 요부라고 할 수 있는 이 사건 등록의장의 우측면도(좌측면도와 동일함)와 인용의장의 정면도에 있어서 상, 하, 좌, 우에 형성된 홈의 모양만 부분적으로 상이할 뿐 나머지 부분이 거의 동일하므로 전체적으로 보는 사람으로 하여금 장식적 심미감의 차이를 느끼게 할 수 없는 유사한 의장이라고 판단하였는바, 기록에 의하여 살펴보면, 원심의 위 사실인정과 판단은 정당한 것으로 수긍할 수 있고, 거기에 소론과 같은 의장의 유사 여부 판단에 관한 법리오해, 심리미진 등의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "2. 카탈로그는 제작되었으면 배부·반포되는 것이 사회통념이고, 제작한 카탈로그를 배부·반포하지 아니하고 사장하고 있다는 것은 경험칙상 수긍할 수 없는 것이므로 카탈로그의 배부범위, 비치장소 등에 관하여 구체적인 증거가 없다고 하더라도 그 카탈로그가 배부·반포되었음을 부인할 수 없다 할 것이고(당원 1990. 6. 22. 선고 90후144 판결 참조), 한편 의장법 제5조 제1항 제2호 또는 제3호의 해당 여부를 판단함에 있어서 간행물이 국외에서 반포된 사실이 인정된다면 그것으로 족하고 별도로 그 간행물이 국내에 반포되었는지 여부를 판단할 필요가 없음은 규정의 취지상 명백하다 할 것이다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s11",
+   "text": "따라서 원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로 이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고, 거기에 소론과 같은 간행물에 관한 법리오해, 채증법칙 위배, 이유불비 등의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "3. 그러므로 상고를 기각하고 상고비용은 패소자의 부담으로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s14",
+   "text": "대법관 신성택(재판장) 천경송(주심) 지창권 송진훈",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "98후508-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "등록의장이 출원 전 국외에서 반포된 카탈로그의 인용의장과 유사하여 등록이 무효라고 했다.",
+   "court_conclusion": "ground",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "그 출원 전인 1991. 5. 17. 일본국에서 발행된",
+     "prop": "w.priorBeforeFiling = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "그 출원 전인 1991. 5. 17.",
+     "prop": "∃ f, w.filed = some f ∧ 19910517 < f",
+     "note": "출원일 자체는 판결문에 없고 1991. 5. 17.이 출원 전이라고만 했다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)에 기재된 인용의장",
+     "prop": "w.channel = some .printed"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.priority = none"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.graceInvoked = none"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "일본국에서 발행된 갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)",
+     "prop": "w.catalogMade = true"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "conclusion": {
+    "src": "s11",
+    "quote": "이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
+   },
+   "model": "filed := some 19910518\npriorBeforeFiling := some true\nchannel := some .printed\ncatalogMade := true",
+   "partial": {
+    "goal": "PriorArt w ∧ ¬ GraceApplies w",
+    "proof": "refine ⟨?_, not_grace_of_not_raised w hf.f5⟩\nobtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f6⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
+   },
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 상고이유가 다툰 유사 여부에 대한 결론(w.similar, s8)을 받아야만 선다. 카탈로그가 출원 전에 반포된 간행물이고 예외가 거론되지 않은 점만 증명했다.",
+   "same_case_doctrine": [
+    "catalog"
+   ],
+   "doctrines_used": [
+    "catalog"
+   ]
+  },
+  {
+   "id": "98후508-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "카탈로그는 제작되었으면 반포된 것으로 보므로 인용의장은 출원 전에 국외에서 반포된 간행물에 실린 것이라고 했다.",
+   "court_conclusion": "prior_art",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "그 출원 전인 1991. 5. 17. 일본국에서 발행된",
+     "prop": "w.priorBeforeFiling = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "그 출원 전인 1991. 5. 17.",
+     "prop": "∃ f, w.filed = some f ∧ 19910517 < f",
+     "note": "출원일 자체는 판결문에 없고 1991. 5. 17.이 출원 전이라고만 했다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)에 기재된 인용의장",
+     "prop": "w.channel = some .printed"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.priority = none"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "일본국에서 발행된 갑 제4호증(\"ALFA FRAME SYSTEM\"이라는 상품카탈로그 제26면)",
+     "prop": "w.catalogMade = true"
+    }
+   ],
+   "assessments": [],
+   "status": "proved",
+   "conclusion": {
+    "src": "s11",
+    "quote": "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로 이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
+   },
+   "model": "filed := some 19910518\npriorBeforeFiling := some true\nchannel := some .printed\ncatalogMade := true",
+   "doctrines_used": [
+    "catalog"
+   ],
+   "same_case_doctrine": [
+    "catalog"
+   ],
+   "goal": "PriorArt w",
+   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
+  }
+ ]
+}

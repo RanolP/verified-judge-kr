@@ -68,7 +68,8 @@
   "cba32",
   "confisc48",
   "coown265",
-  "corpnull429"
+  "corpnull429",
+  "design33"
  ],
  "areas": {
   "acq10": {
@@ -1269,6 +1270,15 @@
    "lean_ns": "VJK.Civil.CorpNullity",
    "legacy_lean": [],
    "legacy_scripts": "scripts/corpnull429",
+   "rows": 0,
+   "tsv": []
+  },
+  "design33": {
+   "lean_dir": "VerifiedJudgeKr/Design",
+   "rules_module": "VerifiedJudgeKr.Design.Rules",
+   "lean_ns": "VJK.Design",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/design33",
    "rows": 0,
    "tsv": []
   }

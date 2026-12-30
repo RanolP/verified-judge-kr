@@ -1,0 +1,222 @@
+{
+ "case": "81후74",
+ "area": "design33",
+ "module": "C81Hu74",
+ "source": "특허/대법원/대법원_1982-07-13_81후74.md",
+ "source_sha256": "d18db86685cf8ccaea1571c83be718f70857d723cb6e9ef86e844cbd0213b504",
+ "court": "대법원",
+ "date": "1982-07-13",
+ "title": "의장등록무효",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "의장법 제5조 제1항 제1호",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【심판청구인, 피상고인】 새한미디어주식회사  소송대리인 변리사 임석재",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피심판청구인, 상고인】  우용호  소송대리인 변리사 남두용",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원 심 결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "특허청 항고심판소 1981.10.31. 자 1980년항고심판(당)제69호 심결",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 소송비용은 피심판청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  상고이유를 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1. 상고이유 제1점에 관하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심판 이유 기재에 의하면, 원심은 피심판청구인은 본건 의장과 동일한 형상 모양의 물품을 그 출원일 이전에 동종업자인 제3자에게 납품한 사실을 확정하고, 피심판청구인이 납품된 본건 의장의 물품에 공지공용의 상태를 면하려면 납품업자와의 사이에 일반인의 출입을 금하는 등 특별히 비밀을 지키기 위한 계약이 체결되었거나 이를 받침하는 기타의 증거제시가 있어야 할 것 인데, 일건 기록에서 그와 같은 증거를 찾아볼 수 없으므로 이는 동종업자인 심판청구인은 물론 기타 부특정 다수인이 알 수 있는 상태라고 판시하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "의장등록 출원 전에 국내에서 공연히 알려졌거나 공연히 시행된 의장은 의장등록을 할 수 없음은",
+   "class": "law"
+  },
+  {
+   "id": "s12",
+   "text": "의장법 제5조 제1항 제1호가 규정하고 있는 바로서,",
+   "class": "law"
+  },
+  {
+   "id": "s13",
+   "text": "이 공지공용이라 함은 불특정 다수인이 알 수 있는 상태에 놓여져 공개적으로 비밀로 하고 있지 않는 상태에 놓여 있거나 불특정 다수인이 실시하고 있는 상태를 말하는 것으로, 원심이 확정한 바와 같이 본건 의장과 동일한 형상 모양의 물품을 그 출원일 이전에 동종업자에게 납품한 사실이 있다면, 의장은 사람의 눈에 띔으로써 바로 알려져 모방할 수 있는 것이므로 그 신규성 내지 비밀성을 잃어 공지로 된다고 할 것인즉, 이와 같은 취지의 원심판시는 정당하여 이에 공지공용의 법리를 오해한 위법이 있다고 할 수 없고, 법인체 등에서 근무하는 자는 그 법인의 비밀을 유지할 의무가 있으므로 비록 본건 의장과 동일한 형상과 모양의 물품을 그 출원일 이전에 심판청구인에게 납품한 사실이 있다고 하더라도 이는 공지가 아니라는 취지의 소론 논지는 법령 또는 계약에 의한 비밀준수의무와 공지의 의의를 오해한 독자적 견해에 불과하여 채용할 수가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "2. 상고이유 제2점에 관하여,",
+   "class": "procedure"
+  },
+  {
+   "id": "s15",
+   "text": "의장이라 함은 물품의 형상, 모양, 색채 또는 이들의 결합으로서 시각을 통하여 미감을 일으키게 하는 것으로 의장은 사람의 눈에 띔으로써 바로 알려져 모방할 수 있게 되는 것이므로 권리자의 뜻에 반하여 출원 전에 공지로 될 기회가 많아",
+   "class": "law"
+  },
+  {
+   "id": "s16",
+   "text": "의장법 제7조제1항은 의장의 신규성 의제에 관한 규정을 두어 권리자를 보호하고",
+   "class": "law"
+  },
+  {
+   "id": "s17",
+   "text": "그 제2항은 의장의 신규성 의제를 받고저 하는 자는 그 취지를 기재한 서류를 의장등록 출원과 동시에 특허청장에게 제출하고 이를 증명할수 있는 서류를 의장등록 출원일로부터 30일이내에 특허청장에게 제출하도록 규정하고 있는바, 피심판청구인의 위",
+   "class": "law"
+  },
+  {
+   "id": "s18",
+   "text": "의장법 제7조 제2항에 의한 서류를 특허청장에게 제출한 바 없음을 자인하면서 본건 의장의 신규성 의제를 주장하고 한편으로는 본건 의장이 공지된 바가 없는 이상 본건 의장의 출원서에",
+   "class": "claim"
+  },
+  {
+   "id": "s19",
+   "text": "의장법 제7조 제2항에 의한 관계서류의 첨부는 그 필요가 없는 것이라는 소론 논지는 그 주장자체가 전후 모순하여 일관성이 없는 것으로 그 주장을 파악하기 어려우나, 본건 의장의 신규성을 주장하고 이미 공지가 되었을 경우 그 신규성 의제를 내세우는 취지라면 본건 의장이 신규성을 상실한 공지의 것이라 함은 위 상고이유 제1점에 관한 판단에서 이미 판시한 바이고, 신규성 의제를 받기 위한 소정절차를 밟지 아니하였음은 피심판청구인이 이를 자인하는터이므로 논지는 그 이유가 없다고 할 것이며, 따라서 이와 같은 취지의 원심조치에 위법이 있을 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "3. 그러므로 상고를 기각하고, 상고 소송비용은 패소자의 부담으로 하여 관여법관의 일치한 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "대법관 이일규(재판장) 이성렬 전상석 이회창",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "81후74-1",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "동종업자에게 납품한 의장이 출원 전에 공지되었는지. 공지되었다고 보았다.",
+   "court_conclusion": "prior_art",
+   "conclusion": {
+    "src": "s13",
+    "quote": "그 신규성 내지 비밀성을 잃어 공지로 된다고 할 것인즉"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.priority = none"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "그 출원일 이전에 동종업자에게 납품한 사실",
+     "prop": "w.priorBeforeFiling = some true",
+     "note": "법원은 '출원 전'의 공지로 다루었다."
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "동종업자에게 납품한 사실",
+     "prop": "w.deliveredToTrade = true"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "본건 의장과 동일한 형상 모양의 물품",
+     "prop": "w.sameShape = true",
+     "note": "원심이 확정한 사실이다."
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "일건 기록에서 그와 같은 증거를 찾아볼 수 없으므로",
+     "prop": "w.secrecyArranged = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "동종업자에게 납품한 사실",
+     "prop": "w.channel = some .known"
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "vocab_gap",
+   "unproved_reason": "순환: 납품받은 쪽에 비밀을 지킬 의무가 없다는 평가(¬ confined)를 받아야 선다. 비밀 상태인지가 다툰 점이었다. 납품한 곳이 국내라는 구절도 출원일도 없다. 출원 전에 비밀 약정 없이 동종업자에게 납품했고, 비밀의무가 없으면 공지라는 데까지 부분 증명했다.",
+   "partial": {
+    "goal": "BeforeFiling w ∧ (¬ w.confined → Public w)",
+    "proof": "exact ⟨by simp [BeforeFiling, hf.f1, hf.f2], fun hc => Or.inr (Or.inl ⟨hf.f6, hf.f3, hf.f5, hc⟩)⟩"
+   },
+   "doctrines_used": [
+    "trade_delivery"
+   ],
+   "model": "priorBeforeFiling := some true\ndeliveredToTrade := true\nsameShape := true\nsecrecyArranged := some false\nchannel := some .known",
+   "same_case_doctrine": [
+    "trade_delivery"
+   ]
+  },
+  {
+   "id": "81후74-2",
+   "set": "calibration",
+   "old_expect": null,
+   "old_note": "신규성 의제가 적용되는지. 정해진 절차를 밟지 않아 적용되지 않는다고 보았다.",
+   "court_conclusion": "no_grace",
+   "conclusion": {
+    "src": "s19",
+    "quote": "신규성 의제를 받기 위한 소정절차를 밟지 아니하였음은 피심판청구인이 이를 자인하는터이므로 논지는 그 이유가 없다고 할 것이며"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "신규성 의제를 받기 위한 소정절차를 밟지 아니하였음은 피심판청구인이 이를 자인하는터",
+     "prop": "w.statedAtFiling = some false",
+     "note": "소정절차는 출원과 동시에 취지 서류를 내는 것이다(s17, s18)."
+    }
+   ],
+   "assessments": [],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "출원일이 판결문에 없어 어느 때의 절차 규정이 적용되는지 규칙이 정하지 못하고, 의사에 반한 공개였는지도 인정하지 않았다. 출원이 2014. 7. 1. 전이고 의사에 반한 공개가 아니면 예외가 적용되지 않는다는 것만 증명했다.",
+   "partial": {
+    "goal": "(∃ f, w.filed = some f ∧ f < 20140701) → w.againstWill ≠ some true → ¬ GraceApplies w",
+    "proof": "rintro ⟨f, h0, hlt⟩ hn ⟨_, _, _, _, _, ⟨g, hg, hp⟩, _, _⟩\nrw [h0] at hg\ncases hg\nrcases hp with hp | hp | hp | hp\n· exact absurd hlt (Nat.not_lt.mpr (Nat.le_trans (by decide) hp))\n· simp [StatedAtFiling, hf.f1] at hp\n· exact absurd hlt (Nat.not_lt.mpr hp.1)\n· exact hn hp.1"
+   },
+   "model": "statedAtFiling := some false",
+   "same_case_doctrine": []
+  }
+ ]
+}

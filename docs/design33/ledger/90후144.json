@@ -1,0 +1,118 @@
+{
+ "case": "90후144",
+ "area": "design33",
+ "module": "C90Hu144",
+ "source": "특허/대법원/대법원_1990-06-22_90후144.md",
+ "source_sha256": "a9b63a5a8564a6152db5400523baaac0866270059364531936b713aa81b8f801",
+ "court": "대법원",
+ "date": "1990-06-22",
+ "title": "의장등록무효",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "의장법 제5조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【심판청구인, 피상고인】 휘슬러 게엠 베하 소송대리인 변리사 강영수",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피심판청구인, 상고인】 피심판청구인 소송대리인 변리사 서상욱",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심심결】 특허청 1989.12.28. 자 88항당128 심결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 피심판청구인의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "카다로그는 제작되었으면 배부·반포되는 것이 사회통념이라 하겠으며, 제작한 카다로그를 배부·반포하지 아니하고 사장하고 있다는 것은 경험칙상 수긍할 수 없는 것이므로 카다로그의 배부범위, 비치장소 등에 관하여 구체적인 증거가 없더라도 그 카다로그 배부· 반포되었음을 부인할 수는 없는 것이다(당원 1985.12.24. 선고 85후47 판결).",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "위와 같은 취지에서 원심이 심판청구인 회사가 발간한 이 사건 카다로그(갑제3호증)의 반포 및 그 일시에 관한 구체적인 증거가 없다고 하더라도 그 카다로그가 반포되었음을 부인할 수 없다고 판단한 것은 정당하고 거기에 소론과 같은 채증법칙위반, 심리미진, 이유불비, 법리오해의 위법은 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s11",
+   "text": "대법관 박우동(재판장) 이재성 윤영철 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90후144-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": "제작된 카탈로그는 배포범위 등의 구체적 증거가 없어도 반포되었음을 부인할 수 없다.",
+   "court_conclusion": "prior_art",
+   "conclusion": {
+    "src": "s9",
+    "quote": "그 카다로그가 반포되었음을 부인할 수 없다고 판단한 것은 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 카다로그(갑제3호증)",
+     "prop": "w.channel = some .printed"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "심판청구인 회사가 발간한 이 사건 카다로그",
+     "prop": "w.catalogMade = true",
+     "note": "제작(발간) 사실만 옮겼다. 다툰 점인 반포는 전제로 받지 않았다."
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "catalog"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "카탈로그를 언제 제작·반포했는지, 등록의장의 출원일이 언제인지, 어디서 반포했는지가 판결문에 없어 출원 전 반포와 장소 요건이 서지 않는다. 비밀을 지킬 사람들만 보았는지도 언급이 없다.",
+   "model": "channel := some .printed\ncatalogMade := true",
+   "partial": {
+    "goal": "Public w",
+    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inl hf.f2⟩))"
+   },
+   "note": "부분 증명의 뜻: 비밀을 지킬 사람들만 본 것이 아니라면, 카탈로그를 제작했다는 사실만으로 반포된 것이 된다. 이 법리는 이 판결 스스로 밝힌 것이다. 대법원은 반포 사실만 말했고 출원 전이라는 말은 하지 않았다.",
+   "same_case_doctrine": [
+    "catalog"
+   ]
+  }
+ ]
+}

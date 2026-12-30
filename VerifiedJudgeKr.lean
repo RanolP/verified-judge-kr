@@ -140,3 +140,6 @@ import VerifiedJudgeKr.Civil.CoOwnership.Rules
 import VerifiedJudgeKr.Civil.CoOwnership.Cases
 import VerifiedJudgeKr.Civil.CorpNullity.Rules
 import VerifiedJudgeKr.Civil.CorpNullity.Cases
+import VerifiedJudgeKr.Design.Rules
+import VerifiedJudgeKr.Design.Tests
+import VerifiedJudgeKr.Design.Cases
