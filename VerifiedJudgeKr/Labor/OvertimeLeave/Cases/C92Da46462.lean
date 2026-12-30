@@ -1,0 +1,48 @@
+import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
+
+/-!
+# 대법원 1993-07-27 선고 92다46462 (임금)
+
+원문: precedent-kr `민사/대법원/대법원_1993-07-27_92다46462.md` (sha256 `7e1186afe105c4d0…`).
+문장 대장: `docs/overt56/ledger/92다46462.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Labor.OvertimeLeave.Cases.C92Da46462
+
+namespace I1
+
+/-!
+## 쟁점 92다46462-1 — hold-out(사후 검증)
+
+법원의 결론: 근로시간·휴게·휴일 규정의 적용에서 제외된다
+[s10] 원문: "원고가 감시적 근로에 해당하는 경비직 직원에 해당한다고 본 것은 정당하며"
+
+**미증명** (other): 순환: 업무가 감시적 근로(watchWork)에 해당한다는 것은 이 쟁점의 핵심 평가다. 경비계장인 원고가 경비원과 달리 감시적 근로자가 아닌지가 원심과 상고심의 다툼이었다(s8, s10). 이를 뒷받침하는 업무 사실(순찰·대기 시간 등)을 담는 원자 필드가 없어 핵심 평가 하나를 그대로 받아야 한다. 인가를 받은 사실은 있으나 approval은 그 효력까지 말하고, 효력은 다툰 점이어서 옮기지 않았다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "1988.4.1.부터 1990.10. 1.까지 원고에 대하여는" -/
+  f2 : w.workFirst = some 19880401
+  /-- [s8] 원문: "1988.4.1.부터 1990.10. 1.까지 원고에 대하여는" -/
+  f3 : w.workLast = some 19901001
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    workFirst := some 19880401
+    workLast := some 19901001 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Labor.OvertimeLeave.Cases.C92Da46462

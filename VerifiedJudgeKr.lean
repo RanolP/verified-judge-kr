@@ -164,3 +164,5 @@ import VerifiedJudgeKr.Civil.Mortgage.Cases
 import VerifiedJudgeKr.Admin.PublicPension.Rules
 import VerifiedJudgeKr.Admin.PublicPension.Tests
 import VerifiedJudgeKr.Admin.PublicPension.Cases
+import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
+import VerifiedJudgeKr.Labor.OvertimeLeave.Cases

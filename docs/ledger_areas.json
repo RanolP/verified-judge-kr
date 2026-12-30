@@ -78,7 +78,8 @@
   "mil88",
   "minwage6",
   "mort360",
-  "opens65"
+  "opens65",
+  "overt56"
  ],
  "areas": {
   "acq10": {
@@ -1370,6 +1371,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/opens65",
    "rows": 62,
+   "tsv": []
+  },
+  "overt56": {
+   "lean_dir": "VerifiedJudgeKr/Labor/OvertimeLeave",
+   "rules_module": "VerifiedJudgeKr.Labor.OvertimeLeave.Rules",
+   "lean_ns": "VJK.Labor.OvertimeLeave",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/overt56",
+   "rows": 141,
    "tsv": []
   }
  }

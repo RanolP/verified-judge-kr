@@ -1,0 +1,661 @@
+{
+ "area": "overt56",
+ "title": "연장·야간·휴일근로수당, 통상임금, 연차 유급휴가 (근로기준법 제50조·제53조·제56조·제60조·제63조, 같은 법 시행령 제6조)",
+ "lean_ns": "VJK.Labor.OvertimeLeave",
+ "lean_dir": "VerifiedJudgeKr/Labor/OvertimeLeave",
+ "rules_module": "VerifiedJudgeKr.Labor.OvertimeLeave.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "ordinary": [
+   "Ordinary w"
+  ],
+  "not_ordinary": [
+   "NotOrdinary w"
+  ],
+  "monthly_hours": [
+   "MonthlyHours w 174",
+   "MonthlyHours w 191",
+   "MonthlyHours w 209",
+   "MonthlyHours w 226",
+   "MonthlyHours w 230",
+   "MonthlyHours w 243"
+  ],
+  "overtime": [
+   "OvertimePremium w"
+  ],
+  "holiday": [
+   "HolidayPremium w"
+  ],
+  "double": [
+   "DoublePremium w"
+  ],
+  "night": [
+   "NightPremium w"
+  ],
+  "no_overtime": [
+   "NoOvertime w"
+  ],
+  "no_holiday": [
+   "NotHolidayWork w"
+  ],
+  "no_double": [
+   "NoDouble w"
+  ],
+  "exempt": [
+   "Exempt63 w"
+  ],
+  "not_exempt": [
+   "NotExempt63 w",
+   "¬ WatchExempt w",
+   "¬ SupervisorExempt w"
+  ],
+  "within_std": [
+   "WithinStdWeek w"
+  ],
+  "within_limit": [
+   "WithinWeekLimit w"
+  ],
+  "over_limit": [
+   "OverWeekLimit w"
+  ],
+  "leave": [
+   "LeavePay w",
+   "LeaveAccrued w"
+  ],
+  "no_leave": [
+   "NoLeaveAccrued w"
+  ],
+  "max_leave": [
+   "MaxFirstLeave w 11",
+   "MaxFirstLeave w 15",
+   "MaxFirstLeave w 26"
+  ],
+  "counted_attended": [
+   "Counted w .attended"
+  ],
+  "counted_excluded": [
+   "Counted w .excluded"
+  ],
+  "counted_absent": [
+   "Counted w .absent"
+  ],
+  "must_grant": [
+   "MustGrant w"
+  ],
+  "no_grant": [
+   "NoGrant w"
+  ],
+  "undetermined": []
+ },
+ "weak_goals": [
+  "¬ WatchExempt w",
+  "¬ SupervisorExempt w",
+  "OverWeekLimit w",
+  "MaxFirstLeave w 26",
+  "MustGrant w"
+ ],
+ "conclusion_ko": {
+  "ordinary": "그 임금은 통상임금에 해당한다",
+  "not_ordinary": "그 임금은 통상임금에 해당하지 않는다",
+  "monthly_hours": "월의 통상임금 산정 기준시간 수를 정했다",
+  "overtime": "연장근로 가산임금을 지급해야 한다",
+  "holiday": "휴일근로 가산임금을 지급해야 한다",
+  "double": "휴일근로와 연장근로의 가산을 겹쳐 지급해야 한다",
+  "night": "야간근로 가산임금을 지급해야 한다",
+  "no_overtime": "연장근로 가산임금을 지급할 의무가 없다",
+  "no_holiday": "휴일근로 가산임금을 지급할 의무가 없다",
+  "no_double": "휴일근로와 연장근로의 가산을 겹쳐 지급하지 않는다",
+  "exempt": "근로시간·휴게·휴일 규정의 적용에서 제외된다",
+  "not_exempt": "근로시간·휴게·휴일 규정의 적용에서 제외되지 않는다",
+  "within_std": "1주의 근로시간이 기준근로시간을 넘지 않았다",
+  "max_leave": "입사 후 2년까지 줄 수 있는 연차휴가의 최대 일수를 정했다",
+  "within_limit": "제53조 제1항의 1주 연장근로 한도를 넘지 않았다",
+  "over_limit": "제53조 제1항의 1주 연장근로 한도를 넘었다",
+  "leave": "1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다",
+  "no_leave": "1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았다",
+  "counted_attended": "그 기간은 출근한 것으로 본다",
+  "counted_excluded": "그 기간은 소정근로일수에서 뺀다",
+  "counted_absent": "그 기간은 결근으로 본다",
+  "must_grant": "청구한 시기에 휴가를 주어야 한다",
+  "no_grant": "청구한 시기에 휴가를 줄 의무가 없다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+ },
+ "whole_text_fields": [
+  "condDays",
+  "performance",
+  "extraQualification",
+  "statutoryAllowance",
+  "variesWithActual",
+  "employedCond",
+  "shorterLimit",
+  "adopted40",
+  "substituteBasis",
+  "outlasted",
+  "earlierAccrual",
+  "promoted61"
+ ],
+ "evaluative": [
+  "forWork",
+  "basisTiedToWork",
+  "fixedInAdvance",
+  "watchWork",
+  "unityWithManagement",
+  "hoursDiscretion",
+  "confidentialWork",
+  "lockoutLawful",
+  "strikeLawful",
+  "dismissalVoid",
+  "suspensionVoid",
+  "hindrance",
+  "wouldHaveStruck",
+  "precluded",
+  "acceptedOnLeaveDay"
+ ],
+ "rule_predicates": [
+  "BreaksFixity",
+  "Counted",
+  "Covered",
+  "DoublePremium",
+  "EndedByYearEnd",
+  "Exempt63",
+  "Fixed",
+  "ForWork",
+  "Holiday",
+  "HolidayPremium",
+  "LeaveAccrued",
+  "LeavePay",
+  "MaxFirstLeave",
+  "MonthlyHours",
+  "MustGrant",
+  "NewDoctrine",
+  "NightPremium",
+  "NoDouble",
+  "NoGrant",
+  "NoLeaveAccrued",
+  "NoOvertime",
+  "NotForWork",
+  "NotExempt63",
+  "NotHolidayWork",
+  "NotOrdinary",
+  "OldDoctrine",
+  "Ordinary",
+  "OverDay",
+  "OverSchedDays",
+  "OverWeek",
+  "OverWeekLimit",
+  "OvertimePremium",
+  "PurePerformance",
+  "RateMet",
+  "Regular",
+  "RegularBonus",
+  "RelationAfter",
+  "StdOver",
+  "StdWeek",
+  "Substituted",
+  "SupervisorExempt",
+  "Uniform",
+  "WatchExempt",
+  "WeekCap",
+  "WeekMinutes",
+  "WithinStdWeek",
+  "WithinWeekLimit",
+  "WorkedBefore",
+  "baseDays",
+  "daysAfter",
+  "neededRate",
+  "not_accrued_of",
+  "not_accrued_of_ended",
+  "not_after_of_ended",
+  "not_double_of",
+  "not_double_of_within8",
+  "none_of_exempt",
+  "not_exempt_of",
+  "not_holidayPremium_of_substituted",
+  "not_mustGrant_of",
+  "not_mustGrant_of_no_request",
+  "not_new_of_old",
+  "not_ordinary_of",
+  "not_ordinary_of_family",
+  "not_ordinary_of_irregular",
+  "not_ordinary_of_notForWork",
+  "not_ordinary_of_old",
+  "not_watchExempt_of_no_approval",
+  "overtimeRate",
+  "start40",
+  "startPublicHoliday",
+  "startWeek7",
+  "statutory40"
+ ],
+ "doctrines": {
+  "regular_any_interval": {
+   "text": "지급 간격이 1개월을 넘어도 일정한 간격마다 계속 지급하면 정기성이 있다",
+   "sources": [
+    "94다19501",
+    "2012다89399"
+   ]
+  },
+  "uniform_family": {
+   "text": "부양가족이 있는 근로자에게만 주는 가족수당은 일률성이 없다",
+   "sources": [
+    "2012다89399"
+   ]
+  },
+  "fixity_2013": {
+   "text": "통상임금에는 고정성이 필요하고 재직조건·근무일수 조건·성과 조건이 있으면 고정성이 없다",
+   "sources": [
+    "2012다89399",
+    "2012다94643"
+   ]
+  },
+  "old_until_2024": {
+   "text": "고정성을 요구하는 종래 법리는 병행사건이 아니면 2024. 12. 18.까지 제공한 근로에 적용한다",
+   "sources": [
+    "2020다247190"
+   ]
+  },
+  "prorata_fixed": {
+   "text": "정해진 금액을 퇴직자 등에게도 근무일수에 비례해 지급하면 고정성이 있다",
+   "sources": [
+    "2012다89399"
+   ]
+  },
+  "regular_bonus": {
+   "text": "기준급여의 일정 비율로 정한 금액을 일정한 주기로 나누어 지급하는 상여금은 소정근로의 대가다",
+   "sources": [
+    "2020다247190",
+    "2023다302838"
+   ]
+  },
+  "varies_actual": {
+   "text": "실제 근무성적에 따라 지급 여부나 지급액이 달라지는 임금은 고정적 임금이 아니다",
+   "sources": [
+    "90다카6948",
+    "92다7306",
+    "95다36817"
+   ]
+  },
+  "no_fixity_2024": {
+   "text": "고정성은 통상임금의 요건이 아니다. 2024. 12. 19. 이후 제공한 근로와 병행사건에 적용한다",
+   "sources": [
+    "2020다247190",
+    "2023다302838"
+   ]
+  },
+  "over_sched_days": {
+   "text": "소정근로일수를 넘는 근무일수 조건이 붙은 임금은 통상임금이 아니다",
+   "sources": [
+    "2020다247190",
+    "2023다302838"
+   ]
+  },
+  "pure_performance": {
+   "text": "최소 보장액이 없는 순수한 성과급은 소정근로의 대가가 아니어서 통상임금이 아니다(2012다89399는 고정성이 없다는 이유로 같은 결론을 냈다)",
+   "sources": [
+    "2020다247190"
+   ]
+  },
+  "extra_qualification": {
+   "text": "무사고처럼 소정근로 밖의 추가 자격을 달성해야 주는 임금은 소정근로의 대가가 아니다",
+   "sources": [
+    "2020다247190"
+   ]
+  },
+  "statutory_allowance": {
+   "text": "통상임금을 기초로 산정되는 법정수당은 통상임금이 아니다",
+   "sources": [
+    "2020다247190"
+   ]
+  },
+  "holiday_not_in_week": {
+   "text": "1주의 정의 조항 시행 전에는 휴일근로시간을 1주의 기준근로시간·연장근로시간에 넣지 않는다",
+   "sources": [
+    "2011다112391"
+   ]
+  },
+  "week_limit_by_week": {
+   "text": "1주 연장근로 한도는 1주 기준근로시간을 넘은 시간으로 판단한다",
+   "sources": [
+    "2020도15393"
+   ]
+  },
+  "actual_hours": {
+   "text": "1주의 근로시간은 실근로시간이고 일하지 않은 유급휴일의 시간은 들지 않는다",
+   "sources": [
+    "91다14406",
+    "92누9766"
+   ]
+  },
+  "no_overlap_within8": {
+   "text": "8시간 이내의 휴일근로에는 연장근로 가산을 겹쳐 하지 않는다",
+   "sources": [
+    "2011다112391"
+   ]
+  },
+  "overlap_over8": {
+   "text": "휴일근로와 1일 8시간을 넘는 연장근로가 겹치면 각각 가산한다",
+   "sources": [
+    "90다6545"
+   ]
+  },
+  "agreed_holiday": {
+   "text": "단체협약·취업규칙이 휴일로 정한 날의 근로도 휴일근로다",
+   "sources": [
+    "90다14089",
+    "2014다41520"
+   ]
+  },
+  "substitution": {
+   "text": "취업규칙 등의 근거나 근로자의 동의가 있고 미리 휴일을 특정해 알리면 휴일이 바뀐다",
+   "sources": [
+    "99다7367",
+    "2007다590"
+   ]
+  },
+  "lockout_joined": {
+   "text": "적법한 직장폐쇄 중 위법한 쟁의행위에 참가한 기간은 결근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
+  "supervisor": {
+   "text": "관리·감독 업무 종사자는 경영자와 일체를 이루는 입장에 있고 근무시간에 대한 자유재량권을 가진 자다",
+   "sources": [
+    "88다카2974",
+    "2019다223389"
+   ]
+  },
+  "accrual_next_day": {
+   "text": "연차휴가권은 달리 정함이 없으면 전년도 1년의 근로를 마친 다음 날 생기고 그 전에 근로관계가 끝나면 생기지 않는다",
+   "sources": [
+    "2016다48297",
+    "2021다227100"
+   ]
+  },
+  "first_two_years": {
+   "text": "1년만 근로하면 최대 11일, 1년을 넘겨 2년까지 근로하면 최대 26일이다",
+   "sources": [
+    "2021다227100",
+    "2022다245419"
+   ]
+  },
+  "pay_after_accrual": {
+   "text": "휴가권을 얻은 뒤 쓰지 못하고 근로관계가 끝나도 수당을 청구할 수 있다",
+   "sources": [
+    "2003다48549",
+    "2016다48297"
+   ]
+  },
+  "injury_any_length": {
+   "text": "업무상 재해로 휴업한 기간은 길이와 관계없이 출근으로 본다",
+   "sources": [
+    "2014다232296"
+   ]
+  },
+  "lockout": {
+   "text": "적법한 직장폐쇄 기간은 소정근로일수에서 뺀다",
+   "sources": [
+    "2013도7896",
+    "2015다66052"
+   ]
+  },
+  "lockout_unlawful": {
+   "text": "위법한 직장폐쇄 기간은 출근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
+  "strike": {
+   "text": "정당한 쟁의행위 기간은 소정근로일수에서 뺀다",
+   "sources": [
+    "2011다4629",
+    "2015다66052"
+   ]
+  },
+  "strike_unlawful": {
+   "text": "위법한 쟁의행위 기간은 결근으로 본다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
+  "childcare_old": {
+   "text": "2018. 5. 29. 전에 신청한 육아휴직 기간은 소정근로일수에서 뺀다",
+   "sources": [
+    "2011다4629"
+   ]
+  },
+  "union_officer": {
+   "text": "노조전임기간은 소정근로일수에서 뺀다",
+   "sources": [
+    "2015다66052"
+   ]
+  },
+  "void_dismissal": {
+   "text": "무효인 해고로 출근하지 못한 기간은 출근으로 본다",
+   "sources": [
+    "2011다95519"
+   ]
+  },
+  "suspension_rule": {
+   "text": "정직·직위해제 기간을 결근으로 다루는 취업규칙은 유효하다(정직·직위해제가 무효인 경우는 말하지 않는다)",
+   "sources": [
+    "2008다41666"
+   ]
+  },
+  "request_date": {
+   "text": "휴가를 줄 의무는 근로자가 시기를 특정해 청구해야 생긴다. 사용자가 그 행사를 미리 막았으면 그렇지 않다",
+   "sources": [
+    "99도317"
+   ]
+  },
+  "time_not_changed": {
+   "text": "사용자가 시기변경권을 행사하지 않았으면 청구한 시기에 휴가를 주어야 한다",
+   "sources": [
+    "92누404"
+   ]
+  },
+  "labor_accepted": {
+   "text": "사용 촉진을 했어도 지정한 휴가일의 근로를 사용자가 받아들였으면 보상할 의무가 있다",
+   "sources": [
+    "2019다279283"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제50조",
+   "note": "1주 40시간·1일 8시간. 1997. 3. 13. 전 제42조, 2007. 4. 11. 전 제49조",
+   "versions": [
+    {
+     "promulgation": "04099",
+     "effective": "1989-03-29",
+     "sha256": null,
+     "checked_by": "92누9766 판결 인용(46시간 경과 기간)"
+    },
+    {
+     "promulgation": "06974",
+     "effective": "2004-07-01",
+     "sha256": null,
+     "checked_by": "제8372호 부칙 제4조(규모별 시행일)"
+    },
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "d528f63143e1f45a65c249be9cf31ef6e10dc697054f4a6e2fdbb07c31141f77",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제53조",
+   "note": "1주 12시간 한도. 2007. 4. 11. 전 제52조",
+   "versions": [
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": null,
+     "checked_by": "부칙 제6조(3년간 16시간)"
+    },
+    {
+     "promulgation": "15513",
+     "effective": "2018-07-01",
+     "sha256": null,
+     "checked_by": "부칙 제1조 제3항"
+    },
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "dae21345dcb5a3e58608d288d2c7cc7e4f069f98291a0562ace637ca4310f851",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제56조",
+   "note": "가산임금. 1997. 3. 13. 전 제46조, 2007. 4. 11. 전 제55조",
+   "versions": [
+    {
+     "promulgation": "08372",
+     "effective": "2007-04-11",
+     "sha256": null,
+     "checked_by": "2011다112391 판결의 조문 인용, 부칙 제6조 제2항"
+    },
+    {
+     "promulgation": "15513",
+     "effective": "2018-03-20",
+     "sha256": null,
+     "checked_by": "부칙 제1조 제5항"
+    },
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "7c225e14f4ab5cfbd6572b88c19cc80ad38892b65543ff893e845ae42e69c52b",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제60조",
+   "note": "연차 유급휴가. 1997. 3. 13. 전 제48조, 2007. 4. 11. 전 제59조. 현행 파일의 본문에는 2027. 6. 10. 시행될 제21784호의 개정이 이미 들어 있다",
+   "versions": [
+    {
+     "promulgation": "04099",
+     "effective": "1989-03-29",
+     "sha256": null,
+     "checked_by": "2008다41666 판결의 조문 인용"
+    },
+    {
+     "promulgation": "06974",
+     "effective": "2004-07-01",
+     "sha256": null,
+     "checked_by": "제8372호 부칙 제4조·제8조"
+    },
+    {
+     "promulgation": "11270",
+     "effective": "2012-08-02",
+     "sha256": null,
+     "checked_by": "부칙 제1조·제4조"
+    },
+    {
+     "promulgation": "15108",
+     "effective": "2018-05-29",
+     "sha256": null,
+     "checked_by": "부칙, 2021다227100 판결의 설명"
+    },
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "75c8b5be12895634358686848b71dcd2bf082306a5b9405bc31883e605d7a13b",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제63조",
+   "note": "적용의 제외. 1997. 3. 13. 전 제49조, 2007. 4. 11. 전 제61조",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "af7d5838eb1ee6532bcb9191a8d4a076a90f6fa921f14b4c12728590d29737bf",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제2조",
+   "note": "1주(제1항 제7호, 제15513호 신설)·소정근로시간의 정의",
+   "versions": [
+    {
+     "promulgation": "15513",
+     "effective": "2018-07-01",
+     "sha256": null,
+     "checked_by": "부칙 제1조 제2항(규모별 시행일)"
+    },
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "a1efa874802f28481b84f9d0c21c15bfd57f3d4210ff69913c730765eaa880d5",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/법률(법률).md (legalize-kr)",
+   "article": "제11조",
+   "note": "적용 범위(상시 5명 이상)",
+   "versions": [
+    {
+     "promulgation": "21857",
+     "effective": "2026-10-02",
+     "sha256": "98fc49529aa683ec064f9206f1459733a027a14f4b315ce90b3de355a1623678",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/시행령.md (legalize-kr)",
+   "article": "제6조",
+   "note": "통상임금. 1997. 3. 27. 전 제31조",
+   "versions": [
+    {
+     "promulgation": "20142",
+     "effective": "2007-07-01",
+     "sha256": null,
+     "checked_by": "시행령 부칙 제20142호"
+    },
+    {
+     "promulgation": "29010",
+     "effective": "2018-06-29",
+     "sha256": null,
+     "checked_by": "부칙"
+    },
+    {
+     "promulgation": "36906",
+     "effective": "2026-12-08",
+     "sha256": "f944252a94b2572c74caf311c52197fff29ca0e7bbf239cf644eebe600998f98",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  },
+  {
+   "path": "kr/근로기준법/시행령.md (legalize-kr)",
+   "article": "제34조",
+   "note": "관리·감독 업무, 기밀 취급 업무",
+   "versions": [
+    {
+     "promulgation": "36906",
+     "effective": "2026-12-08",
+     "sha256": "aeeeb97393ed2a1bafab1786b80e906c051191b3552913d131a2c398a4467c42",
+     "checked_by": "현행 파일 본문(이 판에서 조문이 바뀌었다는 뜻은 아님)"
+    }
+   ]
+  }
+ ]
+}
