@@ -1,0 +1,506 @@
+[
+ {
+  "id": "99그53-1",
+  "case": "99그53",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "추완신고를 받아들여야 하는가"
+ },
+ {
+  "id": "99마2081-1",
+  "case": "99마2081",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "추완신고를 받아들여야 하는가(일반조사기일에서 이의 없이 함께 조사)"
+ },
+ {
+  "id": "2011그256-1",
+  "case": "2011그256",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인가로 실권되었는가"
+ },
+ {
+  "id": "2011그256-2",
+  "case": "2011그256",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "관계인집회가 끝난 뒤의 추후 보완신고를 받아들여야 하는가"
+ },
+ {
+  "id": "2012다31789-1",
+  "case": "2012다31789",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "소송수계가 적법한가"
+ },
+ {
+  "id": "2014다82439-1",
+  "case": "2014다82439",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "공동불법행위자의 구상금채권이 회생채권인가"
+ },
+ {
+  "id": "98다20202-1",
+  "case": "98다20202",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 채권이 실권되는가"
+ },
+ {
+  "id": "2013다29448-1",
+  "case": "2013다29448",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "하자보수에 갈음하는 손해배상채권이 실권되었는가"
+ },
+ {
+  "id": "2016다35123-1",
+  "case": "2016다35123",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 보증채권이 실권되었는가"
+ },
+ {
+  "id": "2015다236028-1",
+  "case": "2015다236028",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "임대차보증금반환채권이 실권되었는가"
+ },
+ {
+  "id": "2021다223368-1",
+  "case": "2021다223368",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "대여금채권이 실권되었는가"
+ },
+ {
+  "id": "2023다249685-1",
+  "case": "2023다249685",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "대여금채권이 실권되었는가"
+ },
+ {
+  "id": "2025다217253-1",
+  "case": "2025다217253",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "주주협약에 따른 채권이 실권되었는가"
+ },
+ {
+  "id": "2025다215725-1",
+  "case": "2025다215725",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미리 한 소송수계신청의 흠이 치유되어 절차가 적법한가"
+ },
+ {
+  "id": "2023두63079-1",
+  "case": "2023두63079",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "조세채권이 실권되었는가"
+ },
+ {
+  "id": "2011다10310-1",
+  "case": "2011다10310",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "개시 뒤 새로 낸 소로 회생채권의 확정을 구할 수 있는가"
+ },
+ {
+  "id": "2019다243420-1",
+  "case": "2019다243420",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "2017. 5. 26.자 물품대금채권이 공익채권인가"
+ },
+ {
+  "id": "2019다243420-2",
+  "case": "2019다243420",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "2017. 5. 22.자 물품대금채권에 관한 소가 적법한가"
+ },
+ {
+  "id": "2026마6750-1",
+  "case": "2026마6750",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미사용 연차수당·퇴직금 원금채권이 공익채권인가"
+ },
+ {
+  "id": "2026마6750-2",
+  "case": "2026마6750",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "개시결정 당일부터 생긴 지연손해금 채권이 공익채권인가"
+ },
+ {
+  "id": "2020다47369-1",
+  "case": "2020다47369",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "어음할인 사기로 인한 손해배상채권이 실권되었는가"
+ },
+ {
+  "id": "2003두8814-1",
+  "case": "2003두8814",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "특별징수 주민세 채권이 실권되었는가"
+ },
+ {
+  "id": "2005다32418-1",
+  "case": "2005다32418",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "교통세 채권이 공익채권인가"
+ },
+ {
+  "id": "81누6-1",
+  "case": "81누6",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "인정상여에 대한 갑종근로소득세 채권이 정리채권인가"
+ },
+ {
+  "id": "81누6-2",
+  "case": "81누6",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "1975 사업연도 법인세 채권이 실권되었는가"
+ },
+ {
+  "id": "80누232-1",
+  "case": "80누232",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "원천징수 조세를 뺀 나머지 국세 채권이 실권되었는가"
+ },
+ {
+  "id": "80누231-1",
+  "case": "80누231",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부가가치세 채권이 실권되었는가"
+ },
+ {
+  "id": "93누14417-1",
+  "case": "93누14417",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 조세채권이 실권되었는가"
+ },
+ {
+  "id": "2001다11659-1",
+  "case": "2001다11659",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "대위변제액과 신고액의 차액에 대한 추완신고가 허용되는가"
+ },
+ {
+  "id": "2018다255143-1",
+  "case": "2018다255143",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "보증금반환채권이 공익채권인가"
+ },
+ {
+  "id": "2017다207352-1",
+  "case": "2017다207352",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "보증보험자의 구상금채권이 공익채권인가"
+ },
+ {
+  "id": "2018다281159-1",
+  "case": "2018다281159",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "하자 손해배상채권이 면책되었는가"
+ },
+ {
+  "id": "2013다17971-1",
+  "case": "2013다17971",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "이의 없이 확정된 채권에 관한 계속 중 소송이 적법한가"
+ },
+ {
+  "id": "90다카19906-1",
+  "case": "90다카19906",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "추완신고된 정리채권의 추완 요건을 확정의 소에서 다툴 수 있는가"
+ },
+ {
+  "id": "2015다56789-1",
+  "case": "2015다56789",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "추완신고된 회생채권의 추완 요건을 조사확정 절차에서 다툴 수 있는가"
+ },
+ {
+  "id": "2010두27523-1",
+  "case": "2010두27523",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "부가가치세 채권이 공익채권인가"
+ },
+ {
+  "id": "2010마122-1",
+  "case": "2010마122",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "미이행 쌍무계약 상대방의 채권이 공익채권인가"
+ },
+ {
+  "id": "2013두5159-1",
+  "case": "2013두5159",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "과징금 청구권이 실권(면책)되었는가"
+ },
+ {
+  "id": "2021다227476-1",
+  "case": "2021다227476",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 전부의무자의 구상권이 실권되었는가"
+ },
+ {
+  "id": "2022다291009-1",
+  "case": "2022다291009",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "손해배상채권이 회생채권인가"
+ },
+ {
+  "id": "2018다286994-1",
+  "case": "2018다286994",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "회생채권(담보권) 조사확정 절차가 적법한가"
+ },
+ {
+  "id": "2005다52900-1",
+  "case": "2005다52900",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "정리채권으로 신고된 채권이 공익채권인가"
+ },
+ {
+  "id": "2013다204140-1",
+  "case": "2013다204140",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "회원의 채권이 공익채권인가"
+ },
+ {
+  "id": "2013다16305-1",
+  "case": "2013다16305",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "회원의 채권이 공익채권인가"
+ },
+ {
+  "id": "2012다12870-1",
+  "case": "2012다12870",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "휴업수당청구권이 공익채권인가"
+ },
+ {
+  "id": "2013다210824-1",
+  "case": "2013다210824",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "하자 손해배상채권이 회생채권인가"
+ },
+ {
+  "id": "2011다109388-1",
+  "case": "2011다109388",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "연대보증인의 구상권이 회생채권인가"
+ },
+ {
+  "id": "2014다31806-1",
+  "case": "2014다31806",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신탁·대출 관련 채권의 성질(회생채권인가 공익채권인가)"
+ },
+ {
+  "id": "2016다221887-1",
+  "case": "2016다221887",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "도급계약 해제 뒤 기성부분 보수채권의 성질"
+ },
+ {
+  "id": "2016두59102-1",
+  "case": "2016두59102",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "개시 전 합의에 대한 과징금 청구권이 회생채권인가(실권)"
+ },
+ {
+  "id": "2004다3512-1",
+  "case": "2004다3512",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "기성공사대금채권이 공익채권인가"
+ },
+ {
+  "id": "2002다53865-1",
+  "case": "2002다53865",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "수분양자의 소유권이전등기청구권과 지체 손해배상이 공익채권인가"
+ },
+ {
+  "id": "2022다240681-1",
+  "case": "2022다240681",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "소송수계(확정 절차)가 적법한가"
+ },
+ {
+  "id": "2001두7268-1",
+  "case": "2001두7268",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 조세채권이 실권되었는가"
+ },
+ {
+  "id": "90누2833-1",
+  "case": "90누2833",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "조세채권의 성질 또는 실권 여부"
+ },
+ {
+  "id": "2012다114851-1",
+  "case": "2012다114851",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "가지급물반환채권이 회생채권인가"
+ },
+ {
+  "id": "2015다1826-1",
+  "case": "2015다1826",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "소송수계가 적법한가"
+ },
+ {
+  "id": "2025다211196-1",
+  "case": "2025다211196",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "회생채권 확정을 위한 소송 절차가 적법한가"
+ },
+ {
+  "id": "2016마5762-1",
+  "case": "2016마5762",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "소송비용상환청구권이 공익채권인가"
+ },
+ {
+  "id": "2007두20959-1",
+  "case": "2007두20959",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "조세채권이 정리채권인가(실권)"
+ },
+ {
+  "id": "2002다56505-1",
+  "case": "2002다56505",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "기간이 지난 정리채권확정의 소가 적법한가"
+ },
+ {
+  "id": "99다52312-1",
+  "case": "99다52312",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "기간이 지난 소송수계가 적법한가"
+ },
+ {
+  "id": "2001다3122-1",
+  "case": "2001다3122",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": "신고하지 않은 어음채권이 실권(면책)되었는가"
+ }
+]
