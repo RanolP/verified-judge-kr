@@ -1,0 +1,166 @@
+{
+ "case": "99도1557",
+ "area": "agg3",
+ "module": "C99Do1557",
+ "source": "형사/대법원/대법원_1999-08-20_99도1557.md",
+ "source_sha256": "1107e13bf7dae5d44c99bc20d53e08261d4413fddd4c21000b97cbcc696627ea",
+ "court": "대법원",
+ "date": "1999-08-20",
+ "title": "특정범죄가중처벌등에관한법률위반(뇌물)·뇌물공여약속·입찰방해",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "[1] 특정범죄가중처벌등에관한법률 제2조 제1항 / [2] 형법 제30조, 제129조, 특정범죄가중처벌등에관한법률 제4조 제2항, 특정범죄가중처벌등에관한법률시행령 제3조 제1호 / [3] 특정범죄가중처벌등에관한법률 제4조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】 피고인 1 외 3인",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인들",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 임동진",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 서울고법 1999. 4. 6. 선고 98노2499 판결",
+   "class": "lower"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  피고인들과 국선변호인의 각 상고이유를 함께 판단한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "1. 수인이 공동하여 뇌물수수죄를 범한 경우에 공범자는 자기의 수뢰액뿐만 아니라 다른 공범자의 수뢰액에 대하여도 그 죄책을 면할 수 없는 것이므로, 특정범죄가중처벌등에관한법률 제2조 제1항의 적용 여부를 가리는 수뢰액을 정함에 있어서는 그 공범자 전원의 수뢰액을 합한 금액을 기준으로 하여야 할 것이고, 각 공범자들이 실제로 취득한 금액이나 분배받기로 한 금액을 기준으로 할 것이 아니다.",
+   "class": "doctrine"
+  },
+  {
+   "id": "s9",
+   "text": "원심이 유지한 제1심판결 명시의 증거들을 기록에 비추어 검토하여 본즉 원심이, 피고인 1, 피고인 2, 피고인 3이 공모하여 피고인 4로부터 금 10,000,000원의 뇌물을 받기로 약속한 사실을 인정한 다음 특정범죄가중처벌등에관한법률 제2조 제1항 제2호를 적용한 제1심판결을 그대로 유지한 조치에 상고이유로 주장하는 바와 같은 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s10",
+   "text": "그리고 국선변호인이 상고이유에서 지적하고 있는 대법원 판결은 사안을 달리하는 것이어서 이 사건에 원용하기에 적절한 것이 아니다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "2. 원심판결의 이유를 기록에 비추어 살펴본즉, 원심이 피고인 1이 ○○○○개량조합의 전무로서 과장급 이상의 직원이므로 특정범죄가중처벌등에관한법률 제4조 제2항, 같은법시행령 제3조 제1호에서 규정하는 정부관리기업체의 간부직원에 해당한다고 판단한 조치는 옳고, 거기에 상고이유에서 주장하는 바와 같은 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s12",
+   "text": "한편 위와 같은 간부직원이 아닌 직원도 다른 간부직원인 직원과 함께 뇌물수수죄의 공동정범이 될 수 있다고 할 것이므로(대법원 1992. 8. 14. 선고 91도3191 판결 참조), 원심이 ○○○○개량조합의 직원인 피고인 2, 피고인 3이 위와 같은 간부직원은 아니지만 그 간부직원에 해당하는 피고인 1과 공동하여 범행을 하였음을 이유로 그들을 형법 제33조 본문, 제30조를 적용하여 특정범죄가중처벌등에관한법률 제2조 제1항 제2호 위반죄로 처단한 제1심판결을 유지한 조치는 옳다고 여겨지고, 거기에 상고이유에서 주장하는 바와 같은 신분범과 공동정범의 법리를 오해한 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s13",
+   "text": "3. 특정범죄가중처벌등에관한법률 제4조 제1항은 형법 제129조 내지 제132조의 적용에 있어서 뇌물죄의 적용대상을 원래 공무원이 아닌 정부관리기업체의 간부직원에게로 확대 적용한다는 것으로서, 정부관리기업체의 간부직원이 그 직무에 관하여 형법 제129조 내지 제132조의 죄를 범하였을 때에는 그 죄가 성립하는 것으로 하여 그 각 법조의 특정범죄가중처벌등에관한법률을 적용한다는 뜻임은 문언상 명백하다고 할 것인바(대법원 1990. 9. 28. 선고 90도1092 판결 참조), 같은 취지의 원심의 판단은 정당하고 거기에 상고이유에서 주장하는 바와 같은 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s14",
+   "text": "4. 특정범죄가중처벌등에관한법률 제4조의 규정에 의하여 뇌물죄의 적용대상이 되는 정부관리기업체의 간부직원을 뇌물죄로 공소제기하는 경우에 그 공소장에 위 제4조의 기재가 누락되었다고 하더라도 법원이 공소장변경절차 없이 위 제4조를 적용하여 뇌물죄로 처단할 수 있다고 할 것이므로, 이와 반대 취지의 상고이유의 주장은 받아들일 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "5. 그러므로 상고를 모두 기각하기로 관여 법관들의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s16",
+   "text": "대법관 조무제(재판장) 정귀호 김형선(주심) 이용훈",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "99도1557-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s9",
+    "quote": "특정범죄가중처벌등에관한법률 제2조 제1항 제2호를 적용한 제1심판결을 그대로 유지한 조치에 상고이유로 주장하는 바와 같은 위법이 있다고 할 수 없다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "특정범죄가중처벌등에관한법률 제2조 제1항 제2호",
+     "prop": "w.law = .bribe"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "뇌물을 받기로 약속한 사실",
+     "prop": "w.base = some .bribery"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "금 10,000,000원의 뇌물을 받기로 약속한 사실",
+     "prop": "w.acts = [⟨.cash 10000000, .self, none, none, none⟩]"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "금 10,000,000원의 뇌물을 받기로 약속한 사실",
+     "prop": "w.exhaustive = true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "피고인 4로부터 금 10,000,000원의 뇌물을 받기로 약속한 사실",
+     "prop": "w.multi = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s4",
+     "quote": "서울고법 1999. 4. 6. 선고",
+     "prop": "w.lowerOn = some 19990406"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "accomplice_sum"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "약속한 날을 적은 구절이 없고 '개정되기 전의 것' 표기도 없어 적용할 시행본을 정할 수 없다. 원심 선고일은 행위일의 상한일 뿐이다. 본죄의 성립은 공모와 간부직원 신분을 다툰 판결이어서 전제로 받지 않았다.",
+   "partial": {
+    "goal": "w.foreignGiver ≠ some true → AmountIs w 10000000 ∧ ∀ e, w.endedOn = some e → 19801218 ≤ e → e ≤ 19990406 → Meets w 2",
+    "proof": "intro hF\nhave hA : AmountIs w 10000000 := by\n  refine ⟨hf.f4, ?_⟩\n  simp only [hf.f1]\n  exact ⟨Or.inl ⟨hf.f5, by rw [hf.f1]; intro h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\nrefine ⟨hA, fun e he h1 h2 => ?_⟩\nhave k1 : (19660326 : Nat) ≤ e := Nat.le_trans (by decide) h1\nhave k2 : ¬ e < (19660326 : Nat) := Nat.not_lt.mpr k1\nhave k3 : ¬ e < (19801218 : Nat) := Nat.not_lt.mpr h1\nby_cases h3 : (19901231 : Nat) ≤ e\n· have k4 : ¬ e < (19901231 : Nat) := Nat.not_lt.mpr h3\n  have k5 : ¬ (20060330 : Nat) ≤ e := fun h => absurd (Nat.le_trans h h2) (by decide)\n  refine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 10000000, ⟨2, 10000000, 1, 5⟩, hA, ?_, rfl⟩\n  simp only [Applies, hf.f1, he, hf.f6]\n  refine ⟨h2, ?_⟩\n  simp [lightest, versionAt, versions, List.filter, k1, k2, k3, k4, k5, h1, h3, Version.bracket, List.find?]\n· have k4 : e < (19901231 : Nat) := Nat.lt_of_not_le h3\n  have k5 : ¬ (20060330 : Nat) ≤ e := fun h => absurd (Nat.le_trans h h2) (by decide)\n  refine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 10000000, ⟨2, 2000000, 1, 5⟩, hA, ?_, rfl⟩\n  simp only [Applies, hf.f1, he, hf.f6]\n  refine ⟨h2, ?_⟩\n  simp [lightest, versionAt, versions, List.filter, k1, k2, k3, k4, k5, h1, h3, Version.bracket, List.find?, weight]"
+   },
+   "note": "다툰 점: 수뢰액을 공범 전원의 합계로 볼지 각자의 몫으로 볼지, 피고인 1이 정부관리기업체의 간부직원인지, 신분 없는 피고인 2·3의 공동정범 성립, 특정범죄가중법 제4조의 적용 방식. 합산은 규칙(sumActs)이 하고, 약속은 피고인 1·2·3이 함께 한 하나이므로 한 줄로 적었다(누구 몫인지는 적혀 있지 않다). 부분 증명은 약속한 날이 1980. 12. 18.부터 원심 선고일 사이라면 어느 시행본으로도 제2호라는 것이다. 신분 요건은 규칙이 다루지 않는다. 공여자가 외국인인지(1990. 12. 31. 전 제2조 제2항) 말한 구절이 없어 가정으로 두었다.",
+   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 10000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nlowerOn := some 19990406",
+   "same_case_doctrine": [
+    "accomplice_sum"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "case": "90도466",
+ "area": "agg3",
+ "module": "C90Do466",
+ "source": "형사/대법원/대법원_1990-06-26_90도466.md",
+ "source_sha256": "40b4580f5e2cc03660e44892b062ff5a307a9db35d11517e83c3ebe07d57ca76",
+ "court": "대법원",
+ "date": "1990-06-26",
+ "title": "특정범죄가중처벌등에관한법률위반,뇌물수수",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "형법 제37조,",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "제129조,",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "특정범죄가중처벌등에관한법률 제2조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인들",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 문영택 외 4인",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "서울고등법원 1990.1.19. 선고 88노3213 판결",
+   "class": "lower"
+  },
+  {
+   "id": "s6",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고를 모두 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】  1. 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s9",
+   "text": "1, 2의 각 변호인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심판결과 원심이 인용한 제1심판결이 든 증거에 의하면 피고인들에 대한이 사건 각 범죄사실을 인정하기에 넉넉하고 기록에 비추어 피고인들의 검찰 및 제1심 법정에서의 자백은 모두 임의성과 신빙성이 있다고 인정되므로 원심판결에 지적하는 바와 같은 법리의 오해나 채증법칙을 어긴 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "2. 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "3의 변호인의 상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "단일하고 계속된 범의하에 동종의 범행을 일정기간 반복하여 행하고 그 피해법익도 동일한 경우에는 각 범행을 통털어 포괄1죄로 보아야 하는 것이므로 같은 피고인이 피고인",
+   "class": "doctrine"
+  },
+  {
+   "id": "s14",
+   "text": "임 영식으로부터 다른 공무원의 관광호텔사업승인에 따른 직무사항의 알선에 관하여 교제비 명목으로 1986.12.중순, 1987.1.하순 및 같은 해 3. 하순 등 세차례에 걸쳐 합계금 4,500,000원을 받은 사실을 포괄1죄로 다스린 원심의 조치는 정당하고",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "거기에 지적하는 바와 같은 법리오해의 위법이 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 상고를 모두 기각하기로 관여 법관의 의견이 일치되어 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 배만운(재판장) 김덕주 윤관",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "90도466-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "other",
+   "conclusion": {
+    "src": "s14",
+    "quote": "합계금 4,500,000원을 받은 사실을 포괄1죄로 다스린 원심의 조치는 정당하고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m3",
+     "quote": "특정범죄가중처벌등에관한법률 제2조 제1항",
+     "prop": "w.law = .bribe"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "다른 공무원의 관광호텔사업승인에 따른 직무사항의 알선에 관하여 교제비 명목으로",
+     "prop": "w.base = some .bribery"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "합계금 4,500,000원을 받은 사실",
+     "prop": "w.acts = [⟨.cash 4500000, .self, none, none, none⟩]"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "합계금 4,500,000원",
+     "prop": "w.exhaustive = true"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "세차례에 걸쳐",
+     "prop": "w.multi = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "1987.1.하순 및 같은 해 3. 하순",
+     "prop": "w.endedNotBefore = some 19870301"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.endedOn = none"
+    },
+    {
+     "name": "f8",
+     "src": "s5",
+     "quote": "서울고등법원 1990.1.19. 선고",
+     "prop": "w.lowerOn = some 19900119"
+    },
+    {
+     "name": "f9",
+     "src": "s14",
+     "quote": "1986.12.중순",
+     "prop": "w.startedNotBefore = some 19861201"
+    },
+    {
+     "name": "f10",
+     "src": "s14",
+     "quote": "임 영식으로부터",
+     "prop": "w.giversDiffer = some false"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "continuous"
+   ],
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "법원은 피고인 3의 세 차례 수수가 포괄1죄인지만 판단했고 특정범죄가중법의 적용 여부나 적용한 호를 본문에서 말하지 않았다(사건명과 참조조문에만 나온다). 죄수가 다툰 점이라 범의의 단일성 등을 전제로 받으면 순환이다.",
+   "partial": {
+    "goal": "w.foreignGiver ≠ some true → w.singleIntent → w.sameMethod → Meets w 2",
+    "proof": "intro hF\nintro hs hm\nrefine ⟨by simp [Covered, hf.f1, hf.f2], fun _ h => absurd h hF, 4500000, ⟨2, 2000000, 1, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨hs, hm, Or.inl ⟨hf.f1, by rw [hf.f10]; decide⟩⟩⟩, Or.inr (Or.inr ⟨19861201, Or.inr hf.f9, by simp only [coveredFrom, hf.f1, hf.f2]; decide⟩), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\n  exact ⟨by decide, by decide, by decide⟩"
+   },
+   "note": "다툰 점(피고인 3): 세 차례의 알선 명목 수수가 포괄1죄인지. 쟁점은 피고인 3의 것이다. 피고인 1·2는 사실인정과 자백의 임의성만 다퉜고 액수가 적혀 있지 않다. 부분 증명은 본죄 성립을 받지 않고 액수 요건(Meets)만 다룬다. 첫 행위는 1986.12.중순, 마지막 행위는 1987. 3. 하순이므로 각각 그달 1일을 하한으로 적었다. 공여자가 외국인인지(1990. 12. 31. 전 제2조 제2항) 말한 구절이 없어 가정으로 두었다.",
+   "model": "law := .bribe\nbase := some .bribery\nacts := [⟨.cash 4500000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nstartedNotBefore := some 19861201\nendedNotBefore := some 19870301\nlowerOn := some 19900119\ngiversDiffer := some false",
+   "same_case_doctrine": [
+    "continuous"
+   ]
+  }
+ ]
+}

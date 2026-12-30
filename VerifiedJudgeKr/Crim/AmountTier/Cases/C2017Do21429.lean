@@ -1,0 +1,63 @@
+import VerifiedJudgeKr.Crim.AmountTier.Rules
+
+/-!
+# 대법원 2018-04-26 선고 2017도21429 (특정범죄가중처벌등에관한법률위반(허위세금계산서교부등)［피고인1에대한일부인정된죄명및택일적죄명,피고인2에대한택일적죄명:특정범죄가중처벌등에관한법률위반(조세)］·횡령)
+
+원문: precedent-kr `형사/대법원/대법원_2018-04-26_2017도21429.md` (sha256 `0c3ee179369dcf74…`).
+문장 대장: `docs/agg3/ledger/2017도21429.json` (판결문의 모든 문장과 분류).
+
+**에이전트가 옮긴 명제다. 사람 검토 전이다.**
+이 파일은 `scripts/ledger/build.py`가 대장에서 만든다. 직접 고치지 않는다.
+-/
+
+set_option linter.unusedVariables false
+
+namespace VJK.Crim.AmountTier.Cases.C2017Do21429
+
+namespace I1
+
+/-!
+## 쟁점 2017도21429-1 — 검증용(사후 검증)
+
+법원의 결론: 액수나 죄수에 관한 그 밖의 판단만 했다
+[s10] 원문: "위 두 범행은 포괄하여 1개의 이 사건 법률조항 위반죄를 구성한다고 판단한 뒤"
+
+**미증명** (other): 최종 결론은 면소이고, 다툰 것은 납세의무자별로 나누는지(죄수)뿐이다. 포탈세액과 적용한 호, 유죄 판단이 없다.
+-/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "특정범죄 가중처벌 등에 관한 법률 위반(조세)의 점" -/
+  f1 : w.law = .tax
+  /-- [s10] 원문: "2012년 2기와 2013년 1기 각 부가가치세를 포탈한 부분" -/
+  f2 : w.base = some .taxEvasion
+  /-- [s10] 원문: "2013. 1. 25. 및 2013. 7. 25." -/
+  f3 : w.multi = some true
+  /-- [s10] 원문: "모두 2013년으로서" -/
+  f4 : w.year = some 2013
+  /-- [s10] 원문: "이 부분 공소사실 범행이 이루어진 날(2013. 1. 25. 및 2013. 7. 25.)" -/
+  f5 : w.startedOn = some 20130125
+  /-- [s10] 원문: "이 사건 확정판결 범행이 이루어진 날(2013. 7. 25.)" -/
+  f6 : w.endedOn = some 20130725
+  /-- [s4] 원문: "서울고법 2017. 12. 7. 선고" -/
+  f7 : w.lowerOn = some 20171207
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base0 with
+    law := .tax
+    base := some .taxEvasion
+    multi := some true
+    year := some 2013
+    startedOn := some 20130125
+    endedOn := some 20130725
+    lowerOn := some 20171207 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+
+#assert_no_extra_axioms consistent
+
+end I1
+
+end VJK.Crim.AmountTier.Cases.C2017Do21429

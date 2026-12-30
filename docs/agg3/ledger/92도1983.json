@@ -1,0 +1,254 @@
+{
+ "case": "92도1983",
+ "area": "agg3",
+ "module": "C92Do1983",
+ "source": "형사/대법원/대법원_1992-10-23_92도1983.md",
+ "source_sha256": "d8daaecf74baf497927b202102c6e861366e5ebb54f21339429132ff7394cc7a",
+ "court": "대법원",
+ "date": "1992-10-23",
+ "title": "특정범죄가중처벌등에관한법률위반(사기),사기,업무상횡령,업무상배임",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "가.",
+   "class": "meta"
+  },
+  {
+   "id": "m2",
+   "text": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호 / 나.다.",
+   "class": "meta"
+  },
+  {
+   "id": "m3",
+   "text": "형법 제347조,",
+   "class": "meta"
+  },
+  {
+   "id": "m4",
+   "text": "형사소송법 제298조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【피 고 인】",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【상 고 인】 피고인",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【변 호 인】 변호사 윤전",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【원심판결】 서울고등법원 1992.7.9. 선고 92노1393 판결",
+   "class": "lower"
+  },
+  {
+   "id": "s5",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "상고 후의 구금일수 중 100일을 제1심판시 제1, 제2의 마, 바, 사의 죄에 대한 징역형에 산입한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "【이 유】피고인 및 그 변호인의 상고이유를 함께 본다.",
+   "class": "claim"
+  },
+  {
+   "id": "s9",
+   "text": "1. 제1범죄사실에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "원심이, 피고인은 원심 공동피고인",
+   "class": "lower"
+  },
+  {
+   "id": "s11",
+   "text": "1,",
+   "class": "lower"
+  },
+  {
+   "id": "s12",
+   "text": "2와 공모하여, 피해자에게 “피고인은 정치권과 밀접한 관계를 가지고 있어서 그린벨트 지역 내에 있는 자기 소유의 토지를 해제시키려고 하고 있는데, 정치자금으로 금 250억원 정도가 필요하니 기탁할 당좌수표나 어음을 발행하여 주면 피해자가 기존에 발행한 2억 5천만 원 상당의 수표를 반환하여 주고 또한 위 토지를 담보로 융자하여 위 수표를 반환하겠다”고 거짓말하여 금 250억원 상당의 당좌수표 2매와 약속어음 1매를 교부받아 편취한 사실을 인정한 다음,",
+   "class": "lower"
+  },
+  {
+   "id": "s13",
+   "text": "위 사기범행의 이득액을 위 유가증권의 액면가액으로 보아",
+   "class": "lower"
+  },
+  {
+   "id": "s14",
+   "text": "특정경제범죄가중처벌등에관한법률 제3조 제1항 제1호에 해당한다고 판시하였는바,",
+   "class": "lower"
+  },
+  {
+   "id": "s15",
+   "text": "기록에 의하면 위와 같은 인정과 판단은 정당한 것으로 수긍이 가고, 거기에 소론과 같은 채증법칙 위배로 인한 사실오인이나 사기죄에 있어서의 이득액에 관한 법리오해의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "논지도 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "2. 제2의 나 범죄사실에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s18",
+   "text": "기록을 살펴본바, 원심이 피고인은 어음할인의 대금을 변제할 의사나 능력 없이 이 사건 어음을 할인하는 방법으로 금원을 차용하여 편취한 사실을 인정하였음은 정당한 것으로 수긍이 가고, 거기에 소론과 같은 채증법칙 위배로 인한 사실오인의 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s19",
+   "text": "논지는 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s20",
+   "text": "3. 제2의 사 각 범죄사실에 관하여",
+   "class": "procedure"
+  },
+  {
+   "id": "s21",
+   "text": "기록에 의하면, 위 각 범행에 관하여 공소장의 공소사실에는 피고인이 피해자 김학준을 기망하여 차용금이나 어음할인금 명목으로 9차례에 걸쳐 합계 금 98,500,000원을 교부받아 편취하였다고 되어 있으나, 원심이 유지한 제1심판결은 피고인이 별지3 기재 순번 1, 5, 6, 9의 4회는 위 김학준을, 같은 순번 2, 3, 4, 7, 8의 5회는 피해자 유복순을 기망하여 편취하였다고 범죄사실을 인정하고 있어서",
+   "class": "judgment"
+  },
+  {
+   "id": "s22",
+   "text": "공소사실과 범죄사실과의 사이에 사기죄의 피해자가 일부 달리되어 있음은 명백하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s23",
+   "text": "그러나 이를 대비하여 보면,",
+   "class": "judgment"
+  },
+  {
+   "id": "s24",
+   "text": "사기범행의 피해자가 김학준이냐 유복순이냐의 점에 관하여만 차이가 있을 뿐 그 밖의 피해목적물 자체나 기망의 일시, 방법 및 금액이 모두 동일하여 그 기본적 사실에 있어서는 아무런 차이가 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s25",
+   "text": "따라서 공소사실의 동일성을 해하지 않고 또한 피고인의 방어권 행사에 어떠한 실질적인 불이익을 주지 않는 한, 원심이 공소장 변경의 절차 없이 공소장에서 적시된 피해자와 다른 피해자를 인정하여 피고인에 대한 판시 범죄사실을 유죄로 인정하였다고 하여도 불고불리의 원칙에 위배한 위법이 있다고 할 수 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s26",
+   "text": "논지도 이유 없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s27",
+   "text": "그러므로 상고를 기각하고 상고 후의 미결구금일수 중 일부를 본형에 산입하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s28",
+   "text": "대법관 박만호(재판장) 박우동 윤영철",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92도1983-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "aggravated",
+   "conclusion": {
+    "src": "s15",
+    "quote": "위와 같은 인정과 판단은 정당한 것으로 수긍이 가고"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "특정경제범죄가중처벌등에관한법률 제3조 제1항",
+     "prop": "w.law = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "위 사기범행",
+     "prop": "w.base = some .fraud"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "금 250억원 상당의 당좌수표 2매와 약속어음 1매를 교부받아",
+     "prop": "w.acts = [⟨.note 25000000000, .self, none, none, none⟩]"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "금 250억원 상당의 당좌수표 2매와 약속어음 1매를 교부받아 편취한 사실",
+     "prop": "w.exhaustive = true"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "거짓말하여 금 250억원 상당의 당좌수표 2매와 약속어음 1매를 교부받아 편취한 사실",
+     "prop": "w.multi = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s4",
+     "quote": "1992.7.9. 선고",
+     "prop": "w.lowerOn = some 19920709"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "피해자에게",
+     "prop": "w.victimsDiffer = some false"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "위와 같은 인정과 판단은 정당한 것으로 수긍이 가고",
+     "prop": "w.baseCrime"
+    }
+   ],
+   "doctrines_used": [
+    "face_value"
+   ],
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "범행일도, 적용 법률이 '개정되기 전의 것'이라는 표기도 판결문에 없어 적용할 시행본(Applies)을 정할 수 없다. 이득액이 250억 원이라는 것까지는 부분 증명했다.",
+   "partial": {
+    "goal": "w.baseCrime ∧ Covered w ∧ AmountIs w 25000000000",
+    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], hf.f4, ?_⟩\nsimp only [hf.f1]\nexact ⟨Or.inl ⟨hf.f5, by rw [hf.f7]; intro _ h; cases h⟩, Or.inr (Or.inl hf.f5), by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value]⟩"
+   },
+   "model": "law := .property\nbase := some .fraud\nacts := [⟨.note 25000000000, .self, none, none, none⟩]\nexhaustive := true\nmulti := some false\nlowerOn := some 19920709\nbaseCrime := True\nvictimsDiffer := some false",
+   "note": "다툰 점: 유가증권 편취의 이득액이 액면가액인지. 교부받은 유가증권(재료)만 사실로 적고 가액은 Gain.value의 규칙으로 계산했다. s12의 '250억원 상당'을 액면으로 읽은 것은 s13이 그 유가증권의 액면가액을 이득액으로 보았다고 하기 때문이다. 제2의 나·사 죄는 본죄(형법상 사기)만 문제되어 쟁점으로 두지 않았다. s15의 사실인정 수긍에서 본죄 성립만 판단 전제로 받았고 이득액 판단은 받지 않았다. 호는 제1호다(s14).",
+   "same_case_doctrine": [
+    "face_value"
+   ]
+  }
+ ]
+}
