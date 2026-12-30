@@ -168,3 +168,5 @@ import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
 import VerifiedJudgeKr.Labor.OvertimeLeave.Cases
 import VerifiedJudgeKr.Civil.Parentage.Rules
 import VerifiedJudgeKr.Civil.Parentage.Cases
+import VerifiedJudgeKr.Admin.UrbanPlan.Rules
+import VerifiedJudgeKr.Admin.UrbanPlan.Cases

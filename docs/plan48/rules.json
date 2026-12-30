@@ -1,0 +1,433 @@
+{
+ "area": "plan48",
+ "title": "도시계획시설의 실효·매수청구·시행자 지정·실시계획·수용과 개발행위허가 대상 (국토계획법 제47조·제48조·제56조·제86조·제88조·제95조, 옛 도시계획법)",
+ "lean_ns": "VJK.Admin.UrbanPlan",
+ "lean_dir": "VerifiedJudgeKr/Admin/UrbanPlan",
+ "rules_module": "VerifiedJudgeKr.Admin.UrbanPlan.Rules",
+ "world": "World",
+ "base": "World.base",
+ "goals": {
+  "lapse_yes": [
+   "Lapsed w"
+  ],
+  "lapse_no": [
+   "¬ Lapsed w"
+  ],
+  "purchase_yes": [
+   "MayRequestPurchase w",
+   "BuildAfterRefusal w",
+   "RightAddressee w"
+  ],
+  "purchase_no": [
+   "¬ MayRequestPurchase w",
+   "¬ RightAddressee w"
+  ],
+  "desig_ok": [
+   "DesignationReqMet w",
+   "ConsentOk w",
+   "ShareOk w"
+  ],
+  "desig_defect": [
+   "DesignationDefect w"
+  ],
+  "desig_void": [
+   "DesignationVoid w"
+  ],
+  "implementer_yes": [
+   "Implementer w",
+   "Designated w"
+  ],
+  "implementer_no": [
+   "¬ Implementer w"
+  ],
+  "plan_unlawful": [
+   "PlanUnlawful w"
+  ],
+  "plan_void": [
+   "PlanVoid w"
+  ],
+  "plan_not_void": [
+   "¬ PlanVoid w"
+  ],
+  "defect_not_carried": [
+   "¬ DefectCarries w"
+  ],
+  "taking_ok": [
+   "TakingReqMet w ∧ ¬ TakingBarred w",
+   "TakingReqMet w"
+  ],
+  "taking_barred": [
+   "TakingBarred w"
+  ],
+  "permit_needed": [
+   "InPermitScope w ∧ ¬ PermitExempt w",
+   "Unpermitted w ∧ ¬ PermitExempt w",
+   "InPermitScope w",
+   "Unpermitted w"
+  ],
+  "permit_not_needed": [
+   "PermitExempt w",
+   "¬ InPermitScope w"
+  ],
+  "undetermined": [],
+  "plan_expired": [
+   "PlanExpired w"
+  ],
+  "plan_lawful": [],
+  "desig_not_void": [
+   "¬ DesignationVoid w"
+  ]
+ },
+ "weak_goals": [
+  "RightAddressee w",
+  "¬ RightAddressee w",
+  "ConsentOk w",
+  "ShareOk w",
+  "TakingReqMet w",
+  "InPermitScope w",
+  "Unpermitted w",
+  "Designated w"
+ ],
+ "conclusion_ko": {
+  "lapse_yes": "도시계획시설결정이 효력을 잃었다",
+  "lapse_no": "도시계획시설결정이 효력을 잃지 않았다",
+  "purchase_yes": "매수를 청구할 수 있다(또는 거부 뒤 허가를 받아 건축할 수 있는 상태다)",
+  "purchase_no": "매수를 청구할 수 없다",
+  "desig_ok": "시행자 지정의 소유·동의 요건을 갖췄다",
+  "desig_defect": "시행자 지정의 소유·동의 요건을 갖추지 못했다",
+  "desig_void": "시행자 지정 처분이 당연무효다",
+  "implementer_yes": "도시계획시설사업의 시행자다",
+  "implementer_no": "도시계획시설사업의 시행자가 아니다",
+  "plan_unlawful": "실시계획 인가가 위법하다",
+  "plan_void": "실시계획 인가가 당연무효다",
+  "plan_not_void": "실시계획 인가가 당연무효는 아니다",
+  "defect_not_carried": "시설결정의 흠을 실시계획 인가의 위법 사유로 삼을 수 없다",
+  "taking_ok": "수용할 수 있다(다툰 요건을 갖췄다)",
+  "taking_barred": "수용할 수 없다",
+  "permit_needed": "개발행위(형질변경 등) 허가를 받아야 하는 행위다",
+  "permit_not_needed": "허가를 받아야 하는 행위가 아니다",
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "plan_expired": "시행기간 안에 재결신청이 없어 당초 실시계획 인가가 실효했다",
+  "plan_lawful": "실시계획 인가가 위법하지 않다",
+  "desig_not_void": "시행자 지정 처분이 당연무효는 아니다"
+ },
+ "whole_text_fields": [],
+ "evaluative": [
+  "desigSpecial",
+  "desigClear",
+  "desigVoidOther",
+  "planOtherDefect",
+  "carryException",
+  "countFirstDay",
+  "transFrom2019",
+  "planFits",
+  "planGrave",
+  "planClear",
+  "decisionVoid",
+  "decisionUnlawful",
+  "needed",
+  "reapprovalMeets",
+  "oldActCovered",
+  "hardToRestore",
+  "farmingProper"
+ ],
+ "rule_predicates": [
+  "addYears",
+  "YearsPassed",
+  "LapseDue",
+  "FacilityDue",
+  "LapsedIdle",
+  "PlanBase",
+  "PlanLastDay",
+  "PlanLapsedAt",
+  "LapsedByPlan",
+  "Lapsed",
+  "TenYearsIdle",
+  "RightAddressee",
+  "MayRequestPurchase",
+  "BuildAfterRefusal",
+  "ShareOk",
+  "ShareShort",
+  "ConsentOk",
+  "ConsentShort",
+  "RatioExempt",
+  "DesignationReqMet",
+  "DesignationDefect",
+  "DesignationVoid",
+  "Implementer",
+  "Designated",
+  "PlanUnlawful",
+  "PlanVoid",
+  "DefectCarries",
+  "PlanInPlace",
+  "PlanExpired",
+  "Renewed",
+  "AppliedLate",
+  "AppliedInTime",
+  "TakingBarred",
+  "TakingReqMet",
+  "LandformChange",
+  "SplitInScope",
+  "StackInScope",
+  "InPermitScope",
+  "FarmingExempt",
+  "MinorCut",
+  "LotExempt",
+  "Grandfathered",
+  "JudgmentSplit",
+  "PermitExempt",
+  "Unpermitted"
+ ],
+ "doctrines": {
+  "duty_fixed": {
+   "text": "제47조 제1항 단서의 설치의무자는 잠재적으로 있는 것으로 부족하고 구체적으로 확정돼야 한다",
+   "sources": [
+    "2006두4738"
+   ]
+  },
+  "ownership_civil": {
+   "text": "시행자 지정의 소유 요건은 민법상 소유권 취득을 기준으로 한다",
+   "sources": [
+    "2016두35120",
+    "2016두35144"
+   ]
+  },
+  "consent_count": {
+   "text": "동의 요건은 지정 처분 시를 기준으로 하고 공유자는 각각 한 사람으로 센다",
+   "sources": [
+    "2013두7025"
+   ]
+  },
+  "ratio_grave": {
+   "text": "소유·동의 요건을 갖추지 못한 지정은 특별한 사정이 없으면 흠이 중대하다",
+   "sources": [
+    "2016두35120",
+    "2016두35144"
+   ]
+  },
+  "void_chain": {
+   "text": "시행자 지정이 당연무효면 그것을 전제로 한 실시계획 인가도 무효다",
+   "sources": [
+    "2016두35120",
+    "2016두35144"
+   ]
+  },
+  "no_defect_transfer": {
+   "text": "시설결정과 실시계획 인가는 독립된 처분이라 시설결정이 당연무효가 아니면 원칙적으로 그 흠이 승계되지 않는다",
+   "sources": [
+    "2016두49938",
+    "2025두33478"
+   ]
+  },
+  "third_party_build": {
+   "text": "시행기간 중 대상 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 실시계획은 허용되지 않는다",
+   "sources": [
+    "2016두35120",
+    "2016두35144"
+   ]
+  },
+  "manifest_settled": {
+   "text": "법리가 명백히 밝혀지지 않아 해석에 다툼의 여지가 있으면 흠이 명백하다고 할 수 없다",
+   "sources": [
+    "2012두12884",
+    "2016두35120"
+   ]
+  },
+  "status_not_inherited": {
+   "text": "사업 부지의 소유권을 넘겨받아도 별도 지정이 없으면 시행자 지위를 승계하지 않는다",
+   "sources": [
+    "2024두49933"
+   ]
+  },
+  "building_separate": {
+   "text": "건축물은 토지에 정착된 물건과 별개의 수용 대상이다",
+   "sources": [
+    "2005두9583"
+   ]
+  },
+  "landform_meaning": {
+   "text": "형질변경은 토지의 형상을 사실상 변경하고 그 변경으로 원상회복이 어려운 상태에 있어야 한다",
+   "sources": [
+    "93도403",
+    "94도3209",
+    "2012두28926"
+   ]
+  },
+  "expiry": {
+   "text": "시행기간 안에 협의취득이나 재결신청이 없으면 실시계획 인가는 만료일 다음 날 그 토지에 대하여 실효한다",
+   "sources": [
+    "90누9971",
+    "95누15551",
+    "97누2191"
+   ]
+  },
+  "renewal": {
+   "text": "기간이 끝난 뒤의 변경인가는 실효한 인가를 소급해 살리지 못하나 새 인가의 요건을 갖추면 새 인가로 효력이 있다",
+   "sources": [
+    "90누9971",
+    "93누24230",
+    "2003두9312"
+   ]
+  },
+  "void_not_implementer": {
+   "text": "시행자 지정이 당연무효면(사유를 가리지 않는다) 시행자가 아니다",
+   "sources": [
+    "2020다280890"
+   ]
+  },
+  "lot_excavation": {
+   "text": "별도의 절토·성토·정지가 필요하면 조성이 완료된 기존 대지의 굴착이 아니다",
+   "sources": [
+    "98두14112",
+    "2022두31143"
+   ]
+  },
+  "grandfather": {
+   "text": "부칙 제18조 제1항의 개발행위를 하고 있는 자에는 시행 당시 이미 관계 법령의 인허가를 받은 사람도 포함된다",
+   "sources": [
+    "2012두28926"
+   ]
+  },
+  "judgment_split": {
+   "text": "옛 도시계획법에서 확정판결에 따른 토지분할은 분할 기준에 미달해도 허가가 필요 없다(1992. 7. 1. 개정 전 시행령, 1995. 4. 26. 이후 지적법령)",
+   "sources": [
+    "92누15949",
+    "96누7519"
+   ]
+  }
+ },
+ "statutes": [
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제47조/index.tsv",
+   "article": "제47조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "5cdb9271204edf8d751ed1d2fd6e03227cb55cc7b5e9866293e4a113fd9030f7"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제48조/index.tsv",
+   "article": "제48조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "350736b3a88b25827f2d70d5e367d46be21060cddd6e8a676cf877a236f1486b"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제56조/index.tsv",
+   "article": "제56조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "1ea38970437417431e4b6017a1eb3b28ff797d5b2f2eee12842894fd2280dee4"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제86조/index.tsv",
+   "article": "제86조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "fdd5ca33aa07e00b4209561bce0ffe648033615081c78ac15ec0239ee1f3462a"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제88조/index.tsv",
+   "article": "제88조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "fe68f07aa3b9569f05063164116053ce1815eace58da14f443ed17ad0d133309"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제95조/index.tsv",
+   "article": "제95조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "83d2a20a983ed83c49323c92cb96b23303702aff57f4a144a27f87865928b5dd"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/법률/제96조/index.tsv",
+   "article": "제96조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "21812",
+     "effective": "2026-12-17",
+     "sha256": "652201da2b41f6259f84cc1ddda7f7ea1df8b7e7a4a02dab962ca6df721a9bea"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/시행령/제41조/index.tsv",
+   "article": "시행령 제41조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "36878",
+     "effective": "2026-12-03",
+     "sha256": "117d664da7b4e27cb830834100f82dceb5ef2acfacc902057d21988b5662fa7f"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/시행령/제51조/index.tsv",
+   "article": "시행령 제51조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "36878",
+     "effective": "2026-12-03",
+     "sha256": "fe4fc27320eca4f9abfbecd48dd3a78e8980b1f5ede88850637897427a060802"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/시행령/제53조/index.tsv",
+   "article": "시행령 제53조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "36878",
+     "effective": "2026-12-03",
+     "sha256": "3dfef7d5208f859e16a8bfe0737779881668765fe96c74cbf07fb4a03d1d679e"
+    }
+   ]
+  },
+  {
+   "path": "data/statutes/국토의계획및이용에관한법률/시행령/제96조/index.tsv",
+   "article": "시행령 제96조",
+   "note": "현행판만(legalize-kr --depth 1)",
+   "versions": [
+    {
+     "promulgation": "36878",
+     "effective": "2026-12-03",
+     "sha256": "31c096ffb95446f7bc9720f2195de8f5ca95a268cc54467757ba154f95e4ebff"
+    }
+   ]
+  }
+ ]
+}
