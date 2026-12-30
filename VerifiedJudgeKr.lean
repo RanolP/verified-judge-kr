@@ -174,3 +174,5 @@ import VerifiedJudgeKr.Civil.ProvisionalCancel.Rules
 import VerifiedJudgeKr.Civil.ProvisionalCancel.Cases
 import VerifiedJudgeKr.Civil.RehabFiling.Rules
 import VerifiedJudgeKr.Civil.RehabFiling.Cases
+import VerifiedJudgeKr.Civil.RentalConversion.Rules
+import VerifiedJudgeKr.Civil.RentalConversion.Cases

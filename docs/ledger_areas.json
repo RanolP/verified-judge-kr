@@ -83,7 +83,8 @@
   "parent847",
   "plan48",
   "prov288",
-  "rehab152"
+  "rehab152",
+  "rent21"
  ],
  "areas": {
   "acq10": {
@@ -1420,6 +1421,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/rehab152",
    "rows": 63,
+   "tsv": []
+  },
+  "rent21": {
+   "lean_dir": "VerifiedJudgeKr/Civil/RentalConversion",
+   "rules_module": "VerifiedJudgeKr.Civil.RentalConversion.Rules",
+   "lean_ns": "VJK.Civil.RentalConversion",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/rent21",
+   "rows": 112,
    "tsv": []
   }
  }
