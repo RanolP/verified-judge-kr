@@ -183,3 +183,5 @@ import VerifiedJudgeKr.Civil.Seizure.Cases
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Rules
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Boundary
 import VerifiedJudgeKr.Civil.ShareholderMeeting.Cases
+import VerifiedJudgeKr.Property.StateUse.Rules
+import VerifiedJudgeKr.Property.StateUse.Cases

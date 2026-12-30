@@ -1,0 +1,513 @@
+[
+ {
+  "id": "87다카809-1",
+  "case": "87다카809",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "91누5211-1",
+  "case": "91누5211",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "92재누14-1",
+  "case": "92재누14",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "92누18412-1",
+  "case": "92누18412",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "98두7732-1",
+  "case": "98두7732",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2005두8375-1",
+  "case": "2005두8375",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2007다51536-1",
+  "case": "2007다51536",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2009두18547-1",
+  "case": "2009두18547",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "점용을 정당화할 법적 지위에 있는지"
+ },
+ {
+  "id": "2023다210991-1",
+  "case": "2023다210991",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "92누367-1",
+  "case": "92누367",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2024두31284-1",
+  "case": "2024두31284",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2023두42584-1",
+  "case": "2023두42584",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2020두47915-1",
+  "case": "2020두47915",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2014두14181-1",
+  "case": "2014두14181",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "96누18502-1",
+  "case": "96누18502",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2010두28106-1",
+  "case": "2010두28106",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2003두7194-1",
+  "case": "2003두7194",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2017두56339-1",
+  "case": "2017두56339",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2018두48298-1",
+  "case": "2018두48298",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "광장에서의 농성이 무단점유인지"
+ },
+ {
+  "id": "2018두48298-2",
+  "case": "2018두48298",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금 산정 면적·기준"
+ },
+ {
+  "id": "94누5830-1",
+  "case": "94누5830",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "98두7831-1",
+  "case": "98두7831",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "점유를 넘겨받은 자가 부과 대상인지"
+ },
+ {
+  "id": "98두7831-2",
+  "case": "98두7831",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "적용한 요율이 옳은지"
+ },
+ {
+  "id": "97누17278-1",
+  "case": "97누17278",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2005두11463-1",
+  "case": "2005두11463",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "물납 뒤 계속 점유한 임차인이 부과 대상인지"
+ },
+ {
+  "id": "2002두1465-1",
+  "case": "2002두1465",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "97누8021-1",
+  "case": "97누8021",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "94누4318-1",
+  "case": "94누4318",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "96누3951-1",
+  "case": "96누3951",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "재해대책 등 예외에 해당하는지"
+ },
+ {
+  "id": "96누3951-2",
+  "case": "96누3951",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "재산가액을 어느 때의 상태로 평가하는지"
+ },
+ {
+  "id": "98두7602-1",
+  "case": "98두7602",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "대부 신청 거부가 행정처분인지"
+ },
+ {
+  "id": "98두7602-2",
+  "case": "98두7602",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금 징수가 기속행위인지(또는 만료 뒤 점유자가 대상인지)"
+ },
+ {
+  "id": "97누4098-1",
+  "case": "97누4098",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금 징수가 기속행위인지"
+ },
+ {
+  "id": "97누4098-2",
+  "case": "97누4098",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "재산가액을 어느 때의 상태로 평가하는지"
+ },
+ {
+  "id": "94누2510-1",
+  "case": "94누2510",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "95누12804-1",
+  "case": "95누12804",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "취소된 부과처분의 납입고지로 시효가 중단되는지"
+ },
+ {
+  "id": "2003두5686-1",
+  "case": "2003두5686",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2012두16787-1",
+  "case": "2012두16787",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "연체료 부과권의 시효가 중단되어 남아 있는 부분"
+ },
+ {
+  "id": "2012두16787-2",
+  "case": "2012두16787",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "2003. 7. 2. 이전 기간 부분의 시효 완성"
+ },
+ {
+  "id": "2013다3576-1",
+  "case": "2013다3576",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2014다44932-1",
+  "case": "2014다44932",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금 부과로 부당이득채권의 시효가 중단되는지"
+ },
+ {
+  "id": "2014다44932-2",
+  "case": "2014다44932",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "부당이득액 산정 방법"
+ },
+ {
+  "id": "2004다50143-1",
+  "case": "2004다50143",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "무효인 부과로 낸 돈의 반환채권"
+ },
+ {
+  "id": "2004다50143-2",
+  "case": "2004다50143",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "그 반환채권의 시효"
+ },
+ {
+  "id": "2012다79828-1",
+  "case": "2012다79828",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2011다76402-1",
+  "case": "2011다76402",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2012두5688-1",
+  "case": "2012두5688",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2000다28568-1",
+  "case": "2000다28568",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2014다203588-1",
+  "case": "2014다203588",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2013다207941-1",
+  "case": "2013다207941",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2011다59605-1",
+  "case": "2011다59605",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2011다83431-1",
+  "case": "2011다83431",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "국유지 2009. 7. 31. 전 기간의 평가 기준"
+ },
+ {
+  "id": "2011다83431-2",
+  "case": "2011다83431",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "국유지 2009. 7. 31. 이후 기간의 평가 기준"
+ },
+ {
+  "id": "2011다83431-3",
+  "case": "2011다83431",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "공유지의 평가 기준"
+ },
+ {
+  "id": "2012다23818-1",
+  "case": "2012다23818",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "국유지 2009. 7. 31. 전 기간의 평가 기준"
+ },
+ {
+  "id": "2012다23818-2",
+  "case": "2012다23818",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "국유지 2009. 7. 31. 이후 기간의 평가 기준"
+ },
+ {
+  "id": "99두2239-1",
+  "case": "99두2239",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2000두86-1",
+  "case": "2000두86",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "87누1046-1",
+  "case": "87누1046",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "99다61675-1",
+  "case": "99다61675",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2012두6612-1",
+  "case": "2012두6612",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2014두5903-1",
+  "case": "2014두5903",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2011두8901-1",
+  "case": "2011두8901",
+  "set": "calibration",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "92누14021-1",
+  "case": "92누14021",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2009두12730-1",
+  "case": "2009두12730",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2012두10833-1",
+  "case": "2012두10833",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "98두10301-1",
+  "case": "98두10301",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2004두947-1",
+  "case": "2004두947",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "94누7249-1",
+  "case": "94누7249",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "96누1160-1",
+  "case": "96누1160",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2012두23358-1",
+  "case": "2012두23358",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "2007두21853-1",
+  "case": "2007두21853",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ },
+ {
+  "id": "91누8173-1",
+  "case": "91누8173",
+  "set": "validation",
+  "old_expect": null,
+  "old_note": "변상금·사용료에 관한 주된 쟁점"
+ }
+]

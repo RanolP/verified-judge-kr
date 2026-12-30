@@ -1,0 +1,165 @@
+{
+ "case": "92누367",
+ "area": "stateprop72",
+ "module": "C92Nu367",
+ "source": "일반행정/대법원/대법원_1992-09-22_92누367.md",
+ "source_sha256": "72237ac84b16787818b44ec3f4dd4281bcc8617c6c96416fa0d396e92e01198b",
+ "court": "대법원",
+ "date": "1992-09-22",
+ "title": "변상금부과처분취소",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "국유재산법 제51조 제1항",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 극동금속공업주식회사  소송대리인 변호사 김현만",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 부천시장",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1991.11.22. 선고 90구19352 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "원심판결을 파기하고, 사건을 서울고등법원에 환송한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "【이 유】  상고이유를 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "1. 원심판결 이유에 의하면 원심은, 원고는 종래 폐천부지였던 이 사건 토지에 대하여 1985년 이후부터 피고의 점용허가를 얻어 원고 회사의 공장용지의 일부로 점유해 오면서 공유수면관리법에 따른 점용료를 피고에게 납부하였는데, 1987.12.31.자로, 위 점용허가기간이 만료되었고 1988.4.18.에는 하천부지로서의 용도가 폐지되고 그 지목이 국유의 잡종재산으로 변경되었음에도 불구하고 이를 갱신하는 등의 적법한 조치를 취함이 없이 1988.1.1.부터 1989.11.16.까지 계속 점유 사용하여 온 사실을 인정하고, 이에 대하여 피고가",
+   "class": "lower"
+  },
+  {
+   "id": "s8",
+   "text": "국유재산법 제51조 제1항 본문의 규정을 적용하여 이 사건 변상금을 부과한 것은 적법하다고 판단하였다.",
+   "class": "lower"
+  },
+  {
+   "id": "s9",
+   "text": "2. 그러나",
+   "class": "other"
+  },
+  {
+   "id": "s10",
+   "text": "국유재산법 제51조 제1항은 국유재산에 대한 점유나 사용·수익의 개시 그 자체가 법률상 아무런 권원 없이 이루어진 경우에 변상금을 징수한다는 취지이지, 이 사건에 있어서와 같이 당초에는 국가로부터 대부받거나 유상사용허가를 받아 점유 사용하였으나 그 계약기간이 만료된 후 새로운 계약을 체결함이 없이 이를 계속 사용한 경우에는 그 적용이 없다 할 것이다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "(",
+   "class": "other"
+  },
+  {
+   "id": "s12",
+   "text": "당원 1987.9.8. 선고 87다카 809, 810, 87다카811 판결;",
+   "class": "other"
+  },
+  {
+   "id": "s13",
+   "text": "1992.9.14. 선고 92재누14 판결 각 참조)",
+   "class": "other"
+  },
+  {
+   "id": "s14",
+   "text": "3. 따라서 원심판결에는",
+   "class": "judgment"
+  },
+  {
+   "id": "s15",
+   "text": "국유재산법 제51조 제1항에 관한 법리를 오해한 위법이 있다고 할 것이고, 논지는 이 범위 안에서 이유 있다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s16",
+   "text": "그러므로 원심판결을 파기하고, 사건을 원심법원에 환송하기로 하여 관여 법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s17",
+   "text": "대법관 최종영(재판장) 배만운 이회창 김석수",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "92누367-1",
+   "set": "validation",
+   "old_expect": null,
+   "old_note": "변상금·사용료에 관한 주된 쟁점",
+   "court_conclusion": "not_target",
+   "conclusion": {
+    "src": "s10",
+    "quote": "새로운 계약을 체결함이 없이 이를 계속 사용한 경우에는 그 적용이 없다 할 것이다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "국유재산법 제51조 제1항",
+     "prop": "w.regime = .state"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "당초에는 국가로부터 대부받거나 유상사용허가를 받아 점유 사용하였으나 그 계약기간이 만료된 후 새로운 계약을 체결함이 없이 이를 계속 사용한",
+     "prop": "w.permit = some .expired"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "1988.1.1.부터 1989.11.16.까지 계속 점유 사용하여 온 사실",
+     "prop": "w.useFrom = some 19880101"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "1988.1.1.부터 1989.11.16.까지 계속 점유 사용하여 온 사실",
+     "prop": "w.useTo = some 19891116"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "점유 사용하였으나 그 계약기간이 만료된 후 새로운 계약을 체결함이 없이 이를 계속 사용한",
+     "prop": "w.use = some .direct"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [
+    "expired_not_covered"
+   ],
+   "status": "unproved",
+   "model": "permit := some .expired\nuseFrom := some 19880101\nuseTo := some 19891116\nuse := some .direct",
+   "same_case_doctrine": [
+    "expired_not_covered"
+   ],
+   "unproved_kind": "no_facts",
+   "unproved_reason": "기간(1988. 1. 1.~1989. 11. 16.)이 개정법 시행 전이어서 규칙은 대상이 아니라고 한다. 다만 판결문이 적용 법조에 만료 뒤 계속 점유한 자가 들어 있는지를 옮겨 적지 않아, 그런 조항을 적용한 것이 아니라는 조건을 남겼다.",
+   "partial": {
+    "goal": "w.expiryClause ≠ some true → ¬ Liable w",
+    "proof": "intro hne\nexact not_liable_of_expired_before1994 w hf.f1 hf.f2 hne hf.f3 hf.f4 (by decide) (by decide)"
+   },
+   "note": "출처 점검: f5는 대법원의 판단(s10)으로 바꿨다. 점유 기간의 날짜(f3, f4)는 파기된 원심의 요약(s7)에만 있다. 대법원은 날짜를 달리 보지 않았고, 파기 사유는 기간이 끝난 뒤의 계속 점유에 변상금 조항을 적용한 법리뿐이다(s10, s15)."
+  }
+ ]
+}

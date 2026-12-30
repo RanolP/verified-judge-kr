@@ -87,7 +87,8 @@
   "rent21",
   "sale573",
   "seiz246",
-  "shmeet376"
+  "shmeet376",
+  "stateprop72"
  ],
  "areas": {
   "acq10": {
@@ -1460,6 +1461,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/shmeet376",
    "rows": 0,
+   "tsv": []
+  },
+  "stateprop72": {
+   "lean_dir": "VerifiedJudgeKr/Property/StateUse",
+   "rules_module": "VerifiedJudgeKr.Property.StateUse.Rules",
+   "lean_ns": "VJK.Property.StateUse",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/stateprop72",
+   "rows": 73,
    "tsv": []
   }
  }
