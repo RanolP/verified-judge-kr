@@ -1,0 +1,129 @@
+{
+ "case": "88다카16690",
+ "area": "shmeet376",
+ "module": "C88DaKa16690",
+ "source": "민사/대법원/대법원_1989-05-23_88다카16690.md",
+ "source_sha256": "cd1b6760abb11faf2ba9547215b50845ecc39e9866753230cb9d3910d233f9ed",
+ "court": "대법원",
+ "date": "1989-05-23",
+ "title": "주주총회결의무효재확인",
+ "translated_by": "agent",
+ "human_reviewed": false,
+ "sentences": [
+  {
+   "id": "m1",
+   "text": "상법 제380조",
+   "class": "meta"
+  },
+  {
+   "id": "s1",
+   "text": "【원고, 상고인】 원고  소송대리인 변호사 박원철",
+   "class": "procedure"
+  },
+  {
+   "id": "s2",
+   "text": "【피고, 피상고인】 특산흥업 주식회사",
+   "class": "procedure"
+  },
+  {
+   "id": "s3",
+   "text": "【원심판결】 서울고등법원 1988.5.4. 선고 87나5159 판결",
+   "class": "procedure"
+  },
+  {
+   "id": "s4",
+   "text": "【주 문】",
+   "class": "procedure"
+  },
+  {
+   "id": "s5",
+   "text": "상고를 기각한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s6",
+   "text": "상고비용은 원고의 부담으로 한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s7",
+   "text": "【이 유】  상고이유 제(1)점을 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s8",
+   "text": "원심판결을 기록에 의하여 살펴보건대, 피고 회사는 1970.10.14. 소외 1, 소외 2, 소외 3, 소외 4, 소외 5, 소외 6, 소외 7, 소외 8 등 8인의 원시 주주가 발기인이 되어 설립되었는데 원심판시와 같은 과정을 거쳐 1985.4.4. 이 사건 주주총회 소집 당시 피고 회사의 주주는 소외 7(40주), 소외 8(10주), 소외 9(50주), 소외 10(50주), 소외 11(10주), 원고(40주) 등 6명 이었다고 한 원심의 인정은 정당하고 거기에 소론과 같은 채증법칙을 위반하여 사실을 오인한 잘못은 없으므로 논지 이유없다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s9",
+   "text": "상고이유 제(2)점을 본다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s10",
+   "text": "이 사건 임시주주총회가 정관상 요구되는 이사회의 결의없이 소집되었고, 주주인 원고를 제외한 나머지 주주들에게만 소집통지를 하여 원고의 참석없이 결의가 이루어졌지만, 당시 원고 앞으로 주주명부상의 명의개서가 되어 있지 아니하였고 원고에 대한 주식양도의 효력자체가 다투어져 원고가 그 주주권확인소송을 제기하여 계속중인 사정 등을 감안하여 볼 때, 위와 같은 하자는 이 사건 주주총회의결의 취소사유가 될 수 있을지언정 무효 또는 부존재사유는 되지 않는다고 한 원심의 판단은 정당하다.",
+   "class": "judgment"
+  },
+  {
+   "id": "s11",
+   "text": "논지 이유없다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s12",
+   "text": "그러므로 상고를 기각하고, 상고비용은 패소자의 부담으로 하여 관여법관의 일치된 의견으로 주문과 같이 판결한다.",
+   "class": "procedure"
+  },
+  {
+   "id": "s13",
+   "text": "대법관 박우동(재판장) 이재성 윤영철 김용준",
+   "class": "procedure"
+  }
+ ],
+ "issues": [
+  {
+   "id": "88다카16690-1",
+   "set": "holdout",
+   "old_expect": null,
+   "old_note": null,
+   "court_conclusion": "no_defect",
+   "conclusion": {
+    "src": "s10",
+    "quote": "이 사건 주주총회의결의 취소사유가 될 수 있을지언정 무효 또는 부존재사유는 되지 않는다고 한 원심의 판단은 정당하다"
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이 사건 임시주주총회가 정관상 요구되는 이사회의 결의없이 소집되었고",
+     "prop": "w.boardDecided = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "주주인 원고를 제외한 나머지 주주들에게만 소집통지를 하여",
+     "prop": "w.noticeScope = some .someOmitted"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고의 참석없이 결의가 이루어졌지만",
+     "prop": "w.held = some true"
+    }
+   ],
+   "assessments": [],
+   "doctrines_used": [],
+   "model": "boardDecided := some false\nnoticeScope := some .someOmitted\nheld := some true",
+   "note": "s8: 주주 6명 200주 가운데 통지가 빠진 것은 원고 1명 40주다. 취소사유가 있다는 것과, 총회 불개최·대부분 미통지라는 두 부존재사유가 없다는 것만 부분 증명했다. 원고 명의의 명의개서가 없었고 주주권확인소송 중이었다는 사정은 규칙의 어휘에 없다.",
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "총회를 소집한 사람이 소집권자인지 말하는 구절이 없다. 이사회 결의가 없으므로 소집자가 무권한이면 규칙상 부존재사유가 되어, 이를 모르면 ¬ NonexistGround가 나오지 않는다. 무효사유가 아니라는 부분도 결의 내용에 관한 구절이 없다.",
+   "partial": {
+    "goal": "CancelGround w ∧ w.held ≠ some false ∧ w.noticeScope ≠ some .mostOmitted ∧ w.noticeScope ≠ some .noneNotified",
+    "proof": "exact ⟨Or.inl (Or.inl hf.f1), by simp [hf.f3], by simp [hf.f2], by simp [hf.f2]⟩"
+   },
+   "same_case_doctrine": []
+  }
+ ]
+}

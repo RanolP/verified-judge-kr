@@ -86,7 +86,8 @@
   "rehab152",
   "rent21",
   "sale573",
-  "seiz246"
+  "seiz246",
+  "shmeet376"
  ],
  "areas": {
   "acq10": {
@@ -1449,6 +1450,15 @@
    "lean_ns": "VJK.Civil.Seizure",
    "legacy_lean": [],
    "legacy_scripts": "scripts/seiz246",
+   "rows": 0,
+   "tsv": []
+  },
+  "shmeet376": {
+   "lean_dir": "VerifiedJudgeKr/Civil/ShareholderMeeting",
+   "rules_module": "VerifiedJudgeKr.Civil.ShareholderMeeting.Rules",
+   "lean_ns": "VJK.Civil.ShareholderMeeting",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/shmeet376",
    "rows": 0,
    "tsv": []
   }
