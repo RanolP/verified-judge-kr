@@ -1,0 +1,386 @@
+[
+ {
+  "id": "2002두7494-1",
+  "case": "2002두7494",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2003구합8144-1",
+  "case": "2003구합8144",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2003구합8144-2",
+  "case": "2003구합8144",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2004두6105-1",
+  "case": "2004두6105",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2004두6105-2",
+  "case": "2004두6105",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2006두2121-1",
+  "case": "2006두2121",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2007구합48155-1",
+  "case": "2007구합48155",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2009두4272-1",
+  "case": "2009두4272",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2009두6476-1",
+  "case": "2009두6476",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2010구합365-1",
+  "case": "2010구합365",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2010두28373-1",
+  "case": "2010두28373",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2010두9600-1",
+  "case": "2010두9600",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2010두9600-2",
+  "case": "2010두9600",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011구합14289-1",
+  "case": "2011구합14289",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두7175-1",
+  "case": "2011두7175",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두7175-2",
+  "case": "2011두7175",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두7175-3",
+  "case": "2011두7175",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두7564-1",
+  "case": "2011두7564",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2011두7564-2",
+  "case": "2011두7564",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두16565-1",
+  "case": "2012두16565",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두16565-2",
+  "case": "2012두16565",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2012두24764-1",
+  "case": "2012두24764",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2013구합2840-1",
+  "case": "2013구합2840",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2013두21564-1",
+  "case": "2013두21564",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014구합1590-1",
+  "case": "2014구합1590",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2014구합2270-1",
+  "case": "2014구합2270",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2015두48976-1",
+  "case": "2015두48976",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2015두49481-1",
+  "case": "2015두49481",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2015두51651-1",
+  "case": "2015두51651",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016구단60150-1",
+  "case": "2016구단60150",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2016두42289-1",
+  "case": "2016두42289",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두48406-1",
+  "case": "2017두48406",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2017두48406-2",
+  "case": "2017두48406",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018구합23680-1",
+  "case": "2018구합23680",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018구합89824-1",
+  "case": "2018구합89824",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018구합89824-2",
+  "case": "2018구합89824",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018다242451-1",
+  "case": "2018다242451",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018두47264-1",
+  "case": "2018두47264",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2018두63143-1",
+  "case": "2018두63143",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019구합55101-1",
+  "case": "2019구합55101",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019구합55101-2",
+  "case": "2019구합55101",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019누12509-1",
+  "case": "2019누12509",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2019누61245-1",
+  "case": "2019누61245",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2020두31323-1",
+  "case": "2020두31323",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2023구합56402-1",
+  "case": "2023구합56402",
+  "set": "validation",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2024두48893-1",
+  "case": "2024두48893",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2024두48893-2",
+  "case": "2024두48893",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ },
+ {
+  "id": "2026구합50114-1",
+  "case": "2026구합50114",
+  "set": "calibration",
+  "old_expect": null,
+  "old_facts": null,
+  "old_note": null
+ }
+]

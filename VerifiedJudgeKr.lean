@@ -145,3 +145,5 @@ import VerifiedJudgeKr.Design.Tests
 import VerifiedJudgeKr.Design.Cases
 import VerifiedJudgeKr.Admin.DevCharge.Rules
 import VerifiedJudgeKr.Admin.DevCharge.Cases
+import VerifiedJudgeKr.Labor.EmploymentInsurance.Rules
+import VerifiedJudgeKr.Labor.EmploymentInsurance.Cases

@@ -70,7 +70,8 @@
   "coown265",
   "corpnull429",
   "design33",
-  "devcharge5"
+  "devcharge5",
+  "empins70"
  ],
  "areas": {
   "acq10": {
@@ -1290,6 +1291,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/devcharge5",
    "rows": 97,
+   "tsv": []
+  },
+  "empins70": {
+   "lean_dir": "VerifiedJudgeKr/Labor/EmploymentInsurance",
+   "rules_module": "VerifiedJudgeKr.Labor.EmploymentInsurance.Rules",
+   "lean_ns": "VJK.Labor.EmploymentInsurance",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/empins70",
+   "rows": 0,
    "tsv": []
   }
  }
