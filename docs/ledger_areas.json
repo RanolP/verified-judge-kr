@@ -69,7 +69,8 @@
   "confisc48",
   "coown265",
   "corpnull429",
-  "design33"
+  "design33",
+  "devcharge5"
  ],
  "areas": {
   "acq10": {
@@ -1280,6 +1281,15 @@
    "legacy_lean": [],
    "legacy_scripts": "scripts/design33",
    "rows": 0,
+   "tsv": []
+  },
+  "devcharge5": {
+   "lean_dir": "VerifiedJudgeKr/Admin/DevCharge",
+   "rules_module": "VerifiedJudgeKr.Admin.DevCharge.Rules",
+   "lean_ns": "VJK.Admin.DevCharge",
+   "legacy_lean": [],
+   "legacy_scripts": "scripts/devcharge5",
+   "rows": 97,
    "tsv": []
   }
  }

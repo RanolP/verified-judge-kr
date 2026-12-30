@@ -143,3 +143,5 @@ import VerifiedJudgeKr.Civil.CorpNullity.Cases
 import VerifiedJudgeKr.Design.Rules
 import VerifiedJudgeKr.Design.Tests
 import VerifiedJudgeKr.Design.Cases
+import VerifiedJudgeKr.Admin.DevCharge.Rules
+import VerifiedJudgeKr.Admin.DevCharge.Cases
