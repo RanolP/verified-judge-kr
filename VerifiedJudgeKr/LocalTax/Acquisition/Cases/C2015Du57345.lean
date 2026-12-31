@@ -43,6 +43,7 @@ theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ClaimStands w := 
   · simp only [Acquired, hf.f3]
     exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩
   · simp only [hf.f4]
+    exact hf.f2
 
 #assert_no_extra_axioms holding
 

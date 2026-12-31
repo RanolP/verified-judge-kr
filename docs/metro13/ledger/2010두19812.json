@@ -165,7 +165,7 @@
     "partition_registration"
    ],
    "goal": "Removed w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨hf.f5, hf.f4⟩, hf.f6, hf.f10⟩))"
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨hf.f5, hf.f4⟩,\n  ⟨by simp [decreeHas, hf.f2], Or.inl ⟨20090604, by simp [taxDate, hf.f4, hf.f8], by decide⟩⟩, hf.f6,\n  ⟨20060427, 20090604, hf.f7, hf.f8, by decide, by decide⟩, ⟨.seoul, hf.f9, trivial⟩, hf.f10⟩))"
   }
  ]
 }

@@ -206,14 +206,6 @@ structure World where
   acqMode : Option AcqMode := none
   /-- 취득 당시 그 토지의 개별공시지가가 고시되어 있었다. -/
   landPriceNoticed : Bool := false
-  /-- 법원이 인정한 취득 당시의 정상가액(시가). -/
-  normalAcqValue : Option Int := none
-  /-- 취득한 때와 몇 달 안에 이루어진 그 자산의 매매대금. -/
-  nearSalePrice : Option Int := none
-  /-- 취득한 때와 그 매매 사이에 시가가 변동했다. -/
-  priceMoved : Option Bool := none
-  /-- [평가] 그 매매대금이 정상시가에 비해 특히 높게 정해졌다고 볼 사유가 있다. -/
-  nearSaleAbnormal : Prop := False
   /-- 기준시가라고 내세운 값이 나온 곳. -/
   stdSource : Option StdSource := none
   /-- 과세관청이 실지거래가액으로 과세하면서 근거로 든 재산제세조사사무처리규정(국세청훈령 제980호) 제72조 제3항의 호. -/
@@ -570,28 +562,14 @@ def PlainExchange (w : World) : Prop := w.exchange = true ∧ w.exchangeAppraise
 한도를 댈 수 없다. -/
 def CeilingDue (w : World) : Prop := CeilingExceeded w ∧ ¬ PlainExchange w
 
-/-- 상속·증여로 취득한 자산의 취득 당시 정상가액이 확인된다.
-[법리] 취득한 때와 가까운 때의 매매대금은, 그 사이 시가 변동이 없고 특히 높게 정해졌다고 볼 사유가 없으면 취득 당시의
-정상가액이다(81누393). -/
-def NormalValueKnown (w : World) : Prop :=
-  (∃ v, w.normalAcqValue = some v) ∨
-  (∃ p, w.nearSalePrice = some p ∧ w.priceMoved = some false ∧ ¬ w.nearSaleAbnormal)
-
-/-- 실지거래가액 원칙 시기(1982년까지)에, 상속·증여로 취득한 자산의 취득가액을 기준시가(시가표준액)로 잡은 것이 잘못이다.
-매입·건설로 취득하지 않은 자산의 "취득에 소요된 실지거래가액"은 취득 당시의 정상가액이다(구 시행령 제94조 제1항 제1호,
-제86조 제1항 제3호. 84누494, 84누402, 81누393). 그것이 확인되고 실지양도가액도 확인되면 실지거래가액이 불분명한 경우가
-아니어서 기준시가를 쓸 수 없다(구 법 제23조 제4항, 제45조 제1항 제1호, 구 시행령 제170조 제1항 본문). -/
-def AcqStdWrong (w : World) : Prop :=
-  OldActualEra w ∧ (w.acqMode = some .inherit ∨ w.acqMode = some .gift) ∧ NormalValueKnown w ∧
-    (∃ p, w.transferPrice = some p) ∧ w.acqUsed = some .standard
-
 /-- 취득가액으로 쓴 값이 법령상 취득 당시의 실지거래가액으로 인정된다: 실지거래가액 자체이거나, 2000. 1. 1. 이후 양도분에서
-상속·증여받은 자산에 쓴 상속개시일·증여일 현재 상증법 평가액이다(시행령 제163조 제9항, 대통령령 제16664호. [법리] 이 조항은
+상속받은 자산에 쓴 상속개시일 현재 상증법 평가액이다(시행령 제163조 제9항, 대통령령 제16664호. [법리] 이 조항은
 법 제97조 제5항의 위임에 따른 것으로 유효하다: 2006두1326). 단서(개별공시지가 고시 전에 취득한 토지 등은 다른 가액과
-비교한다) 때문에 취득 당시 개별공시지가가 고시되어 있던 토지만 본다. -/
+비교한다) 때문에 취득 당시 개별공시지가가 고시되어 있던 토지만 본다. 증여받은 자산도 같은 항이 정하지만, 대통령령
+제18173호부터 상증법 제33조~제42조의 증여를 빼므로 넣지 않는다. -/
 def AcqCountsActual (w : World) : Prop :=
   w.acqUsed = some .actual ∨
-  (LawHas w 6051 20000101 ∧ (w.acqMode = some .inherit ∨ w.acqMode = some .gift) ∧ w.landPriceNoticed = true ∧
+  (LawHas w 6051 20000101 ∧ w.acqMode = some .inherit ∧ w.landPriceNoticed = true ∧
     w.acqUsed = some .inheritTaxValue)
 
 /-- 양도가액과 취득가액에 쓴 값의 짝이 법 제100조 제1항(법률 제6051호, 2000. 1. 1. 이후 양도분)에 맞다: 양도가액을
@@ -607,9 +585,10 @@ def PairOk (w : World) : Prop :=
 /-- 부담부증여한 자산을 실지거래가액 사유가 있어도 추계로 결정할 수 있다(법 제114조 제5항, 법률 제6051호).
 [법리] 실지거래가액은 거래대금 그 자체나 급부의 대가로 약정한 금액이고(97누6629), 부담부증여에서 수증자가 인수한 채무액은
 그런 대금이 아니어서 실지양도가액을 확인할 수 없는 경우에 해당한다(2006두7171). 매매사례가액·감정가액이 있는지(시행령
-제176조의2 제3항의 순서)는 말하지 않는다. -/
+제176조의2 제3항의 순서)와 과세관청이 추계라고 밝혔는지는 말하지 않는다. 시행령 제159조가 양도가액을 상증법 평가액으로
+정한 뒤(대통령령 제20618호, 2008. 2. 22. 시행)에는 쓰지 않는다. -/
 def GiftEstimateOpen (w : World) : Prop :=
-  w.assessed = .estimated ∧ LawHas w 6051 20000101 ∧ w.burdenedGift = true ∧
+  LawHas w 6051 20000101 ∧ DecLacks w 20618 20080222 ∧ w.burdenedGift = true ∧
     (NewActualEra w ∨ (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w))))
 
 /-- 기준시가라고 내세운 값이 법령이 정한 기준시가가 아니다. 1982년까지 토지·건물과 부동산을 취득할 수 있는 권리의 기준시가는
@@ -644,7 +623,8 @@ def BaseDay (w : World) : Option Nat :=
     else some n
   | _, _ => none
 
-/-- 그 사업의 시행자에게 양도했다. [법리] 토지등소유자가 시행하는 도시환경정비사업에서는 양도 당시 이미 사업시행인가를
+/-- 그 사업의 시행자에게 양도했다. 사업의 종류를 모르면(`project = none`) 서지 않으므로, 그때 `¬ Special85 w`를 결론으로
+쓰면 안 된다. [법리] 토지등소유자가 시행하는 도시환경정비사업에서는 양도 당시 이미 사업시행인가를
 받았거나 미리 사업시행자로 지정된 사람이어야 하고, 나중에 인가를 받은 것으로는 안 된다(2009두14088). -/
 def SoldToOperator (w : World) : Prop :=
   match w.project with

@@ -28,7 +28,6 @@
    "¬ DealKind w",
    "CitedItemVoid w",
    "ClaimableUntilTrial w",
-   "AcqStdWrong w",
    "NotStdValue w"
   ],
   "undetermined": []
@@ -48,7 +47,6 @@
   "AcqOnlyCosts w",
   "CitedItemVoid w",
   "ClaimableUntilTrial w",
-  "AcqStdWrong w",
   "NotStdValue w"
  ],
  "conclusion_ko": {
@@ -75,8 +73,7 @@
   "shortTermPurpose",
   "highValueHouse",
   "nonBusinessLand",
-  "estimable",
-  "nearSaleAbnormal"
+  "estimable"
  ],
  "rule_predicates": [
   "Has",
@@ -120,8 +117,6 @@
   "StdDespiteSpec",
   "PlainExchange",
   "CeilingDue",
-  "NormalValueKnown",
-  "AcqStdWrong",
   "AcqCountsActual",
   "PairOk",
   "GiftEstimateOpen",
@@ -233,19 +228,6 @@
    "sources": [
     "92누14472",
     "96누860"
-   ]
-  },
-  "normal_acq_value": {
-   "text": "매입·건설 등으로 취득하지 않은 자산(상속·증여)의 취득에 소요된 실지거래가액은 취득 당시의 정상가액이다",
-   "sources": [
-    "81누393",
-    "84누494"
-   ]
-  },
-  "near_sale": {
-   "text": "상속 뒤 얼마 안 되어 매매가 이루어지고 그 사이 가격변동이 없으면, 특히 높게 책정되었다고 볼 사유가 없는 한 그 매매대금이 상속 당시의 정상시가다",
-   "sources": [
-    "81누393"
    ]
   },
   "deemed_acq_valid": {

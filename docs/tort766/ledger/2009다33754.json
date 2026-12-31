@@ -189,9 +189,10 @@
     "abducted_no_run",
     "exercisable_start"
    ],
-   "goal": "NotRunFromTort w",
-   "proof": "exact ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4)⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩"
+   "goal": "¬ w.abductedSpecial → NotRunFromTort w",
+   "proof": "exact fun hs => ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
+   "note": "s11의 '다른 특별한 사정이 없는 한'이라는 유보는 판결문에 그런 사정이 없다는 구절이 따로 없어 전제로 받지 않고 목표의 조건으로 남겼다. 환송 판결이라 시효 완성 여부의 최종 결론은 아니다."
   },
   {
    "id": "2009다33754-2",

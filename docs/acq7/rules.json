@@ -23,7 +23,6 @@
    "AcquiredOn w w.date",
    "AcquiredOn w w.date ∧ WithinPeriod w",
    "¬ GroupedWithHolder w",
-   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ DischargedByFiling w",
    "LuxuryAttributed w",
    "CorpHeldAtShareDay w",
    "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
@@ -61,7 +60,6 @@
   "AcquiredOn w w.date",
   "AcquiredOn w w.date ∧ WithinPeriod w",
   "¬ GroupedWithHolder w",
-  "(w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ DischargedByFiling w",
   "LuxuryAttributed w",
   "CorpHeldAtShareDay w",
   "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
@@ -113,7 +111,6 @@
   "WithinPeriod",
   "GroupedWithHolder",
   "ReorgBlocked",
-  "DischargedByFiling",
   "LuxuryAttributed",
   "CorpHeldAtShareDay",
   "InheritanceRate",
@@ -122,7 +119,8 @@
   "InspectionTiming",
   "PurchasedAllNonMember",
   "VehicleNotEndUser",
-  "TaxableTrees"
+  "TaxableTrees",
+  "monthNo"
  ],
  "doctrines": {
   "form": {
@@ -314,13 +312,8 @@
    "text": "정리절차개시결정이 있으면 경영·재산관리권이 관리인에게 전속하여 주주권을 행사할 수 없으므로 그 뒤 비로소 과점주주가 된 사람은 간주취득의 과점주주가 아니다",
    "sources": [
     "88누10961",
-    "92누11138"
-   ]
-  },
-  "filing_fixes_filer": {
-   "text": "신고납세 방식인 취득세는 신고로 신고인의 조세채무가 확정되고 납부는 그 확정된 채무의 이행이다. 남의 명의로 신고납부한 것은 그 명의인의 채무를 이행한 것이다",
-   "sources": [
-    "96다3807"
+    "92누11138",
+    "2013구합10764"
    ]
   },
   "luxury_third_party": {
@@ -362,12 +355,6 @@
     "2002두5955",
     "2017두43999"
    ]
-  },
-  "decree78_1_void": {
-   "text": "구 시행령 제78조 제1항(1993. 12. 31. 신설, 1997. 10. 1. 개정 전)이 설립 등으로 이미 갖고 있던 주식분까지 취득으로 본 것은 법률의 위임 없이 과세대상을 넓힌 것이어서 무효다. 간주취득은 주주로부터 취득한 주식에 한한다(법 제105조 제6항)",
-   "sources": [
-    "98두11731"
-   ]
   }
  },
  "statutes": [
@@ -377,7 +364,7 @@
   "legalize-kr kr/지방세법/법률.md 제105조 제9항 (상속받는 과세물건; 2000-12-29, 2009-12-30 개정본), 제7조 제7항 (2010-12-27, 2015-12-29 개정본)",
   "legalize-kr kr/부동산실권리자명의등기에관한법률/법률.md 제4조 (명의신탁약정과 그에 따른 물권변동의 무효)",
   "legalize-kr kr/지방세법/법률.md 제112조의2 제1항(1984. 12. 24. 개정 전후), 제30조의2(1986. 12. 31.)·제30조의4·제120조(2002년 판), 제11조·제15조(2013년 판), 제105조 제10항",
-  "legalize-kr kr/지방세법/시행령.md 제6조(1981·1986년 판), 제73조(1981·2008. 12. 31. 판)",
+  "legalize-kr kr/지방세법/시행령.md 제6조(1981·1986년 판), 제73조(1981·2008. 12. 31. 판), 제20조 제1항·제2항·제12항(현행)",
   "legalize-kr kr/도시및주거환경정비법/법률.md 제65조(2015. 8. 28. 판)"
  ]
 }

@@ -102,7 +102,8 @@
   "awardProper",
   "compensationFair",
   "subrogationNeed",
-  "gainEstablished"
+  "gainEstablished",
+  "prescriptionDone"
  ],
  "rule_predicates": [
   "ActEffective",
@@ -416,6 +417,12 @@
    "sources": [
     "91다23639",
     "94다15318"
+   ]
+  },
+  "auction_permit": {
+   "text": "건축허가나 신고 없이 지은 미등기 건물은 경매에 의한 공유물분할이 허용되지 않는다(민사집행법 제81조 제1항 제2호 단서, 제268조, 제274조 제1항에서 끌어냄)",
+   "sources": [
+    "2011다69190"
    ]
   }
  },

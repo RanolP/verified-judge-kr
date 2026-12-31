@@ -23,7 +23,7 @@ namespace I1
 [s23] 원문: "원고는 이러한 사정을 들어 구 국세기본법 제45조의2 제1항 제1호에 따른 경정청구를 하여 당초의 신고를 바로잡을 수 있다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고는 2009. 11. 30. 이 사건 주식양도계약에서 약정한 당초의 매매대금 12,892,860,750원을 기초로 양도소득세와 증권거래세를 신고·납부하였다" -/
   f1 : w.basisAmount = some 12892860750
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.claimDate = some 20110923
   /-- [s22] 원문: "이 사건 주식의 양도가액을 10,917,855,357원으로 감액하였다며 구 국세기본법 제45조의2 제1항에 따라 경정청구를 하였으나" -/
   f4 : w.subject = .tax
+  /-- [s19] 원문: "양도소득세와 증권거래세를 신고·납부하였다" -/
+  f5 : w.levy = .other
 
 theorem holding (w : World) (hf : Findings w) : OverstatedPrice w := by
-  exact ⟨hf.f4, _, _, hf.f1, hf.f2, by decide⟩
+  exact ⟨hf.f4, hf.f5, _, _, hf.f1, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +49,7 @@ def model : World :=
     claimDate := some 20110923 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

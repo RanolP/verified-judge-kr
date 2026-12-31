@@ -146,13 +146,6 @@
      "quote": "이 사건 주식이 명의신탁자 명의로 전환되지 않고 제3자에게 매도된 이 사건의 경우",
      "prop": "w.convertedToTrustor = none",
      "note": "원심 인정. 대법원이 s11에서 '원심의 위와 같은 인정과 판단은 정당'하다고 수긍했다."
-    },
-    {
-     "name": "f4",
-     "src": "s10",
-     "quote": "이 사건 주식이 명의신탁자 명의로 전환되지 않고 제3자에게 매도된 이 사건의 경우",
-     "prop": "w.soldToThird = true",
-     "note": "원심 인정이고 대법원이 s11에서 수긍했다."
     }
    ],
    "assessments": [
@@ -167,14 +160,17 @@
    "doctrines_used": [
     "conversion_to_trustor"
    ],
-   "status": "proved",
-   "model": "lawBefore := some 5582\nasset := .share\nconvertedToTrustor := none\nownerDiffers := True\nsoldToThird := true",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원의 결론은 유예기간 실명전환 특례(제43조 제1항 제2호)가 제3자 매도에는 적용되지 않는다는 것인데, 규칙은 Converted를 Excepted에 넣지 않았고 ¬ Converted w는 허용 목표가 아니다. Deemed w도 안 된다: 원심 인정사실이 '판시와 같은 사실'로 생략되어 이 사건 주식이 주주명부에 명의자 이름으로 명의개서되었다는 인정 구절이 없다(s10의 주주명부 언급은 조문 내용이다).",
+   "partial": {
+    "goal": "¬ Converted w",
+    "proof": "intro h\nhave h3 := h.2.2\nsimp [hf.f3] at h3"
+   },
+   "model": "lawBefore := some 5582\nasset := .share\nconvertedToTrustor := none\nownerDiffers := True",
    "same_case_doctrine": [
     "conversion_to_trustor"
-   ],
-   "goal": "ThirdPartySaleOnly w ∧ ¬ Converted w",
-   "proof": "have h : ThirdPartySaleOnly w := ⟨hf.f4, hf.f3⟩\nexact ⟨h, not_converted_of_third_party_sale w h⟩",
-   "note": "유예기간 실명전환 특례에 해당하지 않는다는 점만 증명했다(요건 하나). 증여추정의 본문 요건은 주주명부 명의개서를 인정한 구절이 없어 증명하지 못한다."
+   ]
   },
   {
    "id": "2003두4300-2",

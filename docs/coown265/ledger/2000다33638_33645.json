@@ -137,9 +137,9 @@
     {
      "name": "f2",
      "src": "s17",
-     "quote": "그 중 165/287 지분에 관한 취득시효가 완성되어 위 지분에 관하여 원고로부터 소유권이전등기를 받을 수 있는 지위에 있으므로",
+     "quote": "그 중 165/287 지분에 관한",
      "prop": "w.prescribedShare = some (.frac 165 287)",
-     "note": "시효완성 자체는 원고의 상고이유(자주점유)에서 따로 다투어져 확정되었다(s8). s12에도 \"1985. 11. 2. 취득시효가 완성된 사실\"로 적혀 있다."
+     "note": "지분의 크기만 옮겼다. 시효가 완성되었다는 것은 a1로 받는다."
     },
     {
      "name": "f3",
@@ -148,15 +148,23 @@
      "prop": "w.residualShare = some (.frac 122 287)"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "20년 이상 평온·공연하게 자주점유함으로써 그 중 165/287 지분에 관한 취득시효가 완성되어",
+     "prop": "w.prescriptionDone",
+     "note": "시효완성 판단. 자주점유는 별개의 상고이유에서 다투어 수긍되었다(s8). 이 쟁점의 다툼은 과반수 지분권자가 될 점유자에게 인도·철거를 구할 수 있는지다."
+    }
+   ],
    "doctrines_used": [
     "prescriber_majority"
    ],
    "status": "proved",
-   "model": "exclusive := some true\nprescribedShare := some (.frac 165 287)\nresidualShare := some (.frac 122 287)",
+   "model": "exclusive := some true\nprescribedShare := some (.frac 165 287)\nresidualShare := some (.frac 122 287)\nprescriptionDone := True",
    "same_case_doctrine": [],
    "goal": "PrescriberKeeps w",
-   "proof": "exact ⟨hf.f1, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, _, hf.f3, by simp [Holding.Minority, Share.Minority]⟩",
+   "proof": "exact ⟨hf.f1, ha.a1, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, _, hf.f3, by simp [Holding.Minority, Share.Minority]⟩",
    "note": "약한 목표. 이 판결이 참조로 든 95다24586의 법리로 증명했다. 그 판결은 시효완성 당시의 공유자에게서 소수 지분을 취득한 제3자에 관한 것인데, 이 사건 원고는 시효완성 당시의 등기명의인이면서 완성 뒤 122/287 지분을 취득한 사람이다. 대법원이 \"위 법리에 따라\" 같게 보았다(s17). 피고의 사용이 관리의 범위를 넘지 않는지는 말하지 않는다."
   }
  ]

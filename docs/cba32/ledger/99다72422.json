@@ -223,17 +223,11 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "피고 회사에 대한 회사정리절차가 진행 중",
-     "prop": "w.underReorg = some true"
+     "quote": "피고 회사에 대한 회사정리절차가 진행 중 소외 노조와 피고 회사 대표이사 사이에 이루어진",
+     "prop": "w.employerSigner = some .ceoInReorg"
     },
     {
      "name": "f3",
-     "src": "s12",
-     "quote": "소외 노조와 피고 회사 대표이사 사이에 이루어진",
-     "prop": "w.dealByCeo = some true"
-    },
-    {
-     "name": "f4",
      "src": "s12",
      "quote": "달리 관리인의 추인이나 정리법원의 허가가 있었다고 볼 자료도 기록상 찾아볼 수 없으므로",
      "prop": "w.receiverApproval = some false",
@@ -245,12 +239,12 @@
     "receiver_only"
    ],
    "status": "proved",
-   "model": "concludedOn := some 19980617\nunderReorg := some true\ndealByCeo := some true\nreceiverApproval := some false",
+   "model": "concludedOn := some 19980617\nemployerSigner := some .ceoInReorg\nreceiverApproval := some false",
    "same_case_doctrine": [
     "receiver_only"
    ],
    "goal": "ReceiverDefect w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f2, hf.f3⟩"
   }
  ]
 }

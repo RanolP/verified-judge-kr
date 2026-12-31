@@ -59,9 +59,6 @@
   "modify_barred": [
    "ModifyBarred w"
   ],
-  "modify_due": [
-   "TreatAsModification w"
-  ],
   "co_creditor": [
    "NoEffectOnCoCreditor w"
   ],
@@ -109,7 +106,6 @@
   "cancel": "전부명령을 취소하고 신청을 기각해야 한다",
   "appeal_closed": "송달로 집행이 끝나 더 불복할 수 없다",
   "modify_barred": "채무자의 신청이 없으면 생활 상황 등을 이유로 압류명령을 취소할 수 없다",
-  "modify_due": "채무자의 서면을 압류명령의 취소 신청으로 보아 판단해야 한다",
   "co_creditor": "전부명령의 효력이 집행채무자가 아닌 다른 불가분채권자에게 미치지 않는다",
   "claim_gone": "보험계약이 해지되어 압류·전부된 보험금 채권이 소멸한다",
   "defence": "제3채무자는 압류 전의 항변사유로 전부채권자에게 대항할 수 있다",
@@ -174,7 +170,6 @@
   "AppealClosed",
   "NotEvasionObject",
   "ModifyBarred",
-  "TreatAsModification",
   "NoEffectOnCoCreditor",
   "InsuranceClaimGone",
   "WageDefenceAvails",
@@ -373,12 +368,6 @@
     "86그139"
    ]
   },
-  "state_grant": {
-   "text": "국가·지방자치단체가 특정한 지위의 사람에게만 공적 활동의 경비 명목으로 지급하는 지원금은 성질상 양도가 금지되어 압류하지 못하고, 용도 밖 사용을 금지하는 규정이 없어도 같다",
-   "sources": [
-    "2012다203461"
-   ]
-  },
   "assign_ban": {
    "text": "퇴직급여법이 양도를 금지한 퇴직연금채권은 피압류 적격이 없고, 그 법은 민사집행법 제246조 제1항 제4호의 특별법이어서 전액의 압류가 금지된다",
    "sources": [
@@ -404,12 +393,6 @@
    "sources": [
     "2006도8721",
     "2010도4129"
-   ]
-  },
-  "petition_substance": {
-   "text": "예금을 압류당한 채무자가 압류금지채권의 돈이 입금된 것이라며 낸 서면은 제목이 이의신청이나 즉시항고여도 압류명령의 취소 신청으로 보아 판단해야 한다",
-   "sources": [
-    "2008마1774"
    ]
   },
   "contract_termination": {
@@ -446,6 +429,7 @@
   "periodic_reach": {
    "text": "계속적 수입채권에 압류가 경합하면 발생 시기를 특별히 제한해 명시하지 않은 한 각 압류의 효력은 그 앞뒤에 발생한 채권 전부에 미친다",
    "sources": [
+    "2001다10748",
     "2010다78050"
    ]
   },

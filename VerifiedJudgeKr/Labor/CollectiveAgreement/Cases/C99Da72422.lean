@@ -114,19 +114,17 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: receiver_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 노조와 피고 회사 대표이사 사이에 이루어진 위 1998. 6. 17. 자 약정" -/
   f1 : w.concludedOn = some 19980617
-  /-- [s12] 원문: "피고 회사에 대한 회사정리절차가 진행 중" -/
-  f2 : w.underReorg = some true
-  /-- [s12] 원문: "소외 노조와 피고 회사 대표이사 사이에 이루어진" -/
-  f3 : w.dealByCeo = some true
+  /-- [s12] 원문: "피고 회사에 대한 회사정리절차가 진행 중 소외 노조와 피고 회사 대표이사 사이에 이루어진" -/
+  f2 : w.employerSigner = some .ceoInReorg
   /-- [s12] 원문: "달리 관리인의 추인이나 정리법원의 허가가 있었다고 볼 자료도 기록상 찾아볼 수 없으므로" -/
-  f4 : w.receiverApproval = some false
+  f3 : w.receiverApproval = some false
 
 theorem holding (w : World) (hf : Findings w) : ReceiverDefect w := by
-  exact ⟨hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -134,12 +132,11 @@ theorem holding (w : World) (hf : Findings w) : ReceiverDefect w := by
 def model : World :=
   { World.base with
     concludedOn := some 19980617
-    underReorg := some true
-    dealByCeo := some true
+    employerSigner := some .ceoInReorg
     receiverApproval := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -192,6 +192,12 @@
      "quote": "이 사건 주식의 양도가액을 10,917,855,357원으로 감액하였다며 구 국세기본법 제45조의2 제1항에 따라 경정청구를 하였으나",
      "prop": "w.subject = .tax",
      "note": "양도가액 감액을 이유로 신고한 과세표준·세액의 감액을 구하는 청구다."
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "양도소득세와 증권거래세를 신고·납부하였다",
+     "prop": "w.levy = .other"
     }
    ],
    "status": "proved",
@@ -199,7 +205,7 @@
    "same_case_doctrine": [],
    "assessments": [],
    "goal": "OverstatedPrice w",
-   "proof": "exact ⟨hf.f4, _, _, hf.f1, hf.f2, by decide⟩",
+   "proof": "exact ⟨hf.f4, hf.f5, _, _, hf.f1, hf.f2, by decide⟩",
    "doctrines_used": [
     "reduced_price"
    ],

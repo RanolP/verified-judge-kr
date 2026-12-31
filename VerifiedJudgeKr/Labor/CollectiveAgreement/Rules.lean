@@ -55,6 +55,8 @@ inductive Signer
   | delegated
   /-- 대표자가 아니고 위임받지도 않았다고 법원이 인정한 사람. -/
   | unauthorized
+  /-- 회사정리절차가 진행 중인 회사의 대표이사(관리인이 아닌 사람). -/
+  | ceoInReorg
   deriving Repr, DecidableEq
 
 /-- 유효기간이 지난 뒤에 관한 단체협약의 별도 약정. -/
@@ -140,12 +142,8 @@ structure World where
   employerSign : Option Sign
   /-- 노동조합 쪽에 서명·날인한 사람의 지위. -/
   unionSigner : Option Signer
-  /-- 사용자 쪽에 서명·날인한 사람의 지위. 회사정리절차 진행 중에 대표이사가 한 약정이면 적지 않고 아래 세 필드로 적는다. -/
+  /-- 사용자 쪽에 서명·날인하거나 약정한 사람의 지위. 회사정리절차 진행 중에 대표이사가 했으면 `representative`가 아니라 `ceoInReorg`다. -/
   employerSigner : Option Signer
-  /-- 약정할 때 사용자 회사에 회사정리절차가 개시되어 진행 중이었다. -/
-  underReorg : Option Bool
-  /-- 사용자 쪽에서 약정한 사람이 관리인이 아니라 정리회사의 대표이사였다. -/
-  dealByCeo : Option Bool
   /-- 관리인의 추인이나 정리법원의 허가가 인정되는지. 그런 자료가 없다고 법원이 말했으면 `some false`. -/
   receiverApproval : Option Bool
   /-- 문제 된 규약이나 단체협약 조항이, 노동조합의 대표자가 사용자와 협약 내용을 합의(교섭)한 뒤 다시 조합원총회의 결의나 조합원 찬반투표를
@@ -381,7 +379,11 @@ def FormDefect (w : World) : Prop :=
 단체협약의 사용자 쪽 체결권자는 대표이사가 아니라 관리인이다. 그래서 정리절차 진행 중 대표이사가 한 약정은 관리인의 추인이나
 정리법원의 허가가 없는 한 단체협약이 아니다(99다72422 s12). -/
 def ReceiverDefect (w : World) : Prop :=
-  w.underReorg = some true ∧ w.dealByCeo = some true ∧ w.receiverApproval = some false
+  w.employerSigner = some .ceoInReorg ∧ w.receiverApproval = some false
+
+theorem receiver_exclusive (w : World) : ¬ (FormMet w ∧ ReceiverDefect w) := by
+  rintro ⟨⟨_, _, _, _, ⟨b, hb, bo⟩⟩, h, _⟩
+  rw [hb] at h; cases h; simp [SignerOk] at bo
 
 /-- [법리] 대표자가 사용자와 합의한 뒤 다시 조합원총회의 결의나 찬반투표를 거쳐야만 협약을 체결할 수 있게 한 규약·조항은 대표자의 체결권한을
 전면적·포괄적으로 제한해 체결권한을 정한 법 제29조 제1항(구 노동조합법 제33조 제1항)에 어긋난다(91누12257 전원합의체, 91누10787, 2001다36504).
@@ -705,9 +707,10 @@ def TalksKept (w : World) : Prop :=
 
 /-- 교섭창구 단일화 규정(제29조의2)의 시행일인 2011. 7. 1. 전에는(법률 제9930호 부칙 제1조 단서) 노동조합이 단일화 절차 없이 각자
 사용자에게 단체교섭을 요구할 권리가 있다. [법리] 다만 구 부칙 제5조 제1항이 설립을 금지한 복수노조가 아니어야 하는데, 초기업적인 산업별 등
-단위노동조합은 그 지부·본부가 기업별 단위노동조합에 준하지 않는 한 여기에 들지 않는다(2010마1193 s8·s15). -/
+단위노동조합은 그 지부·본부가 기업별 단위노동조합에 준하지 않는 한 여기에 들지 않는다(2010마1193 s8·s15).
+구 부칙(법률 제5310호)이 시행된 1997. 3. 13.부터만 말한다. 그 전의 복수노조 금지는 요건이 달라 정하지 않는다. -/
 def SeparateBargaining (w : World) : Prop :=
-  (∃ d, w.demandOn = some d ∧ d < 20110701) ∧ w.industrialUnion = some true ∧ w.branchIndependent = some false
+  (∃ d, w.demandOn = some d ∧ 19970313 ≤ d ∧ d < 20110701) ∧ w.industrialUnion = some true ∧ w.branchIndependent = some false
 
 /-- [법리] 그 사업(장)의 다른 노동조합이 체결한 단체협약이 일반적 구속력을 가진다고 하더라도 그 노동조합의 고유한 단체교섭권은 제한되지 않는다
 (2010마1193 s19, 단일화 규정 시행 전). 일반적 구속력이 있든 없든 교섭을 요구할 수 있다는 꼴로 말한다. -/
@@ -758,8 +761,6 @@ def World.base : World where
   employerSign := none
   unionSigner := none
   employerSigner := none
-  underReorg := none
-  dealByCeo := none
   receiverApproval := none
   ratifyAfterDeal := none
   terminationBarred := none
@@ -918,8 +919,8 @@ example : ¬ RatifyClauseVoid World.base := by simp [RatifyClauseVoid, World.bas
 example : ¬ TerminationClauseVoid World.base := by simp [TerminationClauseVoid, World.base]
 example : ¬ CannotApplyMediation World.base := by simp [CannotApplyMediation, World.base]
 /-- 정리절차가 진행 중이 아니면 대표이사가 했다는 것만으로 흠이 되지 않고, 추인이 있었으면 흠이 아니다. -/
-example : ¬ ReceiverDefect { World.base with dealByCeo := some true, receiverApproval := some false } := by simp [ReceiverDefect, World.base]
-example : ¬ ReceiverDefect { World.base with underReorg := some true, dealByCeo := some true, receiverApproval := some true } := by
+example : ¬ ReceiverDefect { World.base with employerSigner := some .representative, receiverApproval := some false } := by simp [ReceiverDefect]
+example : ¬ ReceiverDefect { World.base with employerSigner := some .ceoInReorg, receiverApproval := some true } := by
   simp [ReceiverDefect]
 /-- 반환시기의 약정이 있으면 이 법리로 사무실 사용관계가 남는다고 하지 않는다. -/
 example : ¬ OfficeSurvivesLapse { World.base with lapseUndisputed := some true, clause := some .unionFacility, officeGiven := some true, officeReturnTerm := some true } := by

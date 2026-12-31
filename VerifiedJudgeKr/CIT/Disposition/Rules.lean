@@ -364,7 +364,8 @@ def FiledAsOutflow (w : World) : Prop := ∃ k, w.filedKind = some k ∧ k ≠ .
 /-- 구 법 제22조의2(유보소득에 대한 법인세), 구 시행령 제70조 제1항 제4호: 유보소득에서 빼는 것은 구 시행령 제94조의2에 따라
 배당·상여·기타소득·기타 사외유출로 처분된 금액이다. 같은 조 제1항 제1호는 사외유출이 분명한 때만, 제2호는 유출되지 않은 금액을
 사내유보로 정한다. [법리] 신고서 작성요령은 행정규칙이어서, 그에 따라 기타 사외유출로 적었어도 유출되지 않은 금액은 뺄 수 없다
-(2001두403 s10; form_instruction). 제1항 제3호가 유출 여부와 상관없이 기타 사외유출로 정한 각 목의 금액은 다루지 않는다. -/
+(2001두403 s10; form_instruction). 그 판결은 유출이 분명하지 않은 때에도 뺄 수 없다고 했으므로 이 술어는 필요조건만 말한다. 서지 않으면 뺄 수 없지만,
+섰다고 해서 뺄 수 있다는 뜻은 아니다. 제1항 제3호가 유출 여부와 상관없이 기타 사외유출로 정한 각 목의 금액은 다루지 않는다. -/
 def RetainedIncomeDeductible (w : World) : Prop := FiledAsOutflow w ∧ ¬ w.keptInside
 
 /-- 신뢰의 근거가 과세관청의 개별 표시여서 공적 견해 표명인지를 따질 수 있다.
@@ -384,9 +385,8 @@ example : ¬ BorrowedRevenue { booking := some .omittedBorrowing } ∧ ¬ Borrow
     (∀ (w : World) (b : Option Bool), BorrowedRevenue { w with causeBreached := b } ↔ BorrowedRevenue w) := by
   simp [BorrowedRevenue]
 
-/-- 유출되지 않은 금액은 어떻게 신고했어도 빼지 않고, 유출된 금액을 기타 사외유출로 신고했으면 뺀다. -/
+/-- 유출되지 않은 금액은 기타 사외유출로 신고했어도 빼지 않고, 유보로 신고한 금액도 빼지 않는다. -/
 example : ¬ RetainedIncomeDeductible { filedKind := some .otherOutflow, keptInside := True } ∧
-    RetainedIncomeDeductible { filedKind := some .otherOutflow } ∧
     ¬ RetainedIncomeDeductible { filedKind := some .retained } := by
   simp [RetainedIncomeDeductible, FiledAsOutflow]
 

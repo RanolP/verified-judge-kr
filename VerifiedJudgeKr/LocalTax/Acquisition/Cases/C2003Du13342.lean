@@ -46,7 +46,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TimeBarred w := by
   refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩
   · simp only [AcquiredOn, hf.f3]
-    exact ⟨ha.a1, hf.f4⟩
+    exact ⟨ha.a1, hf.f4, by decide⟩
   · rw [hf.f2]
     intro h
     cases h

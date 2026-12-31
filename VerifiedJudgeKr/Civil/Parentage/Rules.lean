@@ -545,16 +545,17 @@ def OldAdoptionCancelLapsed (w : World) : Prop :=
 def ProsecutorProper (w : World) : Prop :=
   w.suit = some .deFactoMarriage ∧ w.defendant = some .prosecutor ∧ ∃ d, w.eventOn = some d
 
-/-- 미성년자에 대한 거짓 인지신고가 입양으로서 효력이 없어, 양친자관계존부확인의 소에 걸리는 기간을 내세울 수 없다.
+/-- [법리: false_report_adoption] 미성년자에 대한 거짓 인지신고가 입양으로서 효력이 없어, 양친자관계존부확인의 소에 걸리는 기간을 내세울 수 없다.
 2013. 7. 1.부터 미성년자를 입양하려면 가정법원의 허가를 받아야 하고 이를 어긴 입양은 무효다(제867조 제1항, 제883조 제2호,
-법률 제11300호). 인지무효확인의 소에 다른 기간 제한이 있는지는 말하지 않는다. -/
+법률 제11300호). 거짓 신고가 입양신고의 효력을 가지려면 제883조 각 호의 무효사유가 없어야 한다(2009다4862. 출생신고에 관한
+판결이다). 인지무효확인의 소에 다른 기간 제한이 있는지는 말하지 않는다. -/
 def AdoptiveClockOff (w : World) : Prop :=
   w.suit = some .recogVoid ∧ w.childMinor = some true ∧ w.courtPermit = some false ∧
   ∃ d, w.recogReportedOn = some d ∧ 20130701 ≤ d
 
 /-- [법리] 처가 낳지 않은 자를 처의 자로 신고한 호적을 두고 친자관계의 부존재확인을 구하는 소는 친생부인(적출자부인)의 소와
-성질이 달라 그 제소기간의 제한을 받지 않는다(4291민상359. 의용민법 제825조 아래의 판결이다. 4293민공561은 민법 제847조에
-관해 같은 취지다). 사망을 안 날부터 세는 기간은 말하지 않는다. -/
+성질이 달라 그 제소기간의 제한을 받지 않는다(4291민상359. 의용민법 제825조 아래의 판결이다. 4293민공561은 처가 별거 중에
+포태한 자에 관해 민법 제847조의 기간이 걸리지 않는다고 했을 뿐이어서 이 규칙의 근거로 세지 않는다). 사망을 안 날부터 세는 기간은 말하지 않는다. -/
 def DenialPeriodOff (w : World) : Prop :=
   w.suit = some .nonParentage ∧ w.conception = some .notByWife
 

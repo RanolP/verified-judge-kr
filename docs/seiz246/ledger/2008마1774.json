@@ -147,7 +147,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "modify_due",
+   "court_conclusion": "undetermined",
    "findings": [
     {
      "name": "f1",
@@ -166,31 +166,24 @@
      "src": "s16",
      "quote": "이 사건 채권압류 및 추심명령을 발령한 사실",
      "prop": "w.order = some .collect"
-    },
-    {
-     "name": "f4",
-     "src": "s16",
-     "quote": "‘이의신청서’라는 제목 아래 이 사건 예금채권은 재항고인이 국가유공자로서 지급받은 보훈연금이 입금된 것인데 이를 압류당함으로 인하여 당장 생활비가 없어 생계가 곤란하므로 정상을 참작하여 선처를 바란다는 내용의 신청",
-     "prop": "w.petition = some { title := .objection, exemptOrigin := true, seeksRelease := true }",
-     "note": "서면에 적힌 내용만 옮겼다. 보훈연금이 실제로 입금되었는지는 말하지 않는다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "petition_substance"
-   ],
-   "status": "proved",
-   "note": "결론은 법원이 이 신청을 취소 신청으로 보아 판단했어야 한다는 것(s20)이라 modify_due로 바꾸었다. \"선처를 바란다\"를 압류에서 풀어 달라는 뜻(seeksRelease)으로 읽었다. 법원은 이 서면에 법리(s14)를 그대로 적용했다. 압류명령을 취소해야 하는지는 법원도 정하지 않았다.",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "중심 쟁점은 채무자의 이의신청서를 제246조 제2항의 압류명령 취소 신청으로 보아 판단해야 하는지다. 법리(s14)는 압류명령의 취소를 구하는 내용의 서면이고 특별한 사정이 없을 것을 요건으로 한다. 판결문이 적은 서면의 내용은 \"정상을 참작하여 선처를 바란다\"는 것이고, 이것이 취소를 구하는 내용이라는 것은 법원의 평가(s20)여서 전제로 받으면 결론의 반복이다.",
+   "note": "예금이 압류금지채권이 아니라는 말은 일반 법리(s9)로만 나오고, 이 사건 예금에 대한 결론으로 적히지 않아 not_exempt로 두지 않았다. 보훈연금이 입금되었다는 것은 채무자의 신청 내용이다. 부분 증명은 규칙 depositOld의 요건 가운데 예금이라는 것과 시기가 사실에서 선다는 것이다.",
    "conclusion": {
     "src": "s20",
     "quote": "압류명령의 취소 신청으로 보고 채권자와 채무자의 생활형편, 그 밖의 사정을 고려하여 압류명령의 전부 또는 일부의 취소 여부를 판단하였어야 함에도"
    },
-   "model": "kind := some .deposit\nordered := some 20080903\norder := some .collect\npetition := some { title := .objection, exemptOrigin := true, seeksRelease := true }",
-   "same_case_doctrine": [
-    "petition_substance"
-   ],
-   "goal": "TreatAsModification w",
-   "proof": "exact ⟨hf.f1, _, hf.f4, rfl, rfl⟩"
+   "model": "kind := some .deposit\nordered := some 20080903\norder := some .collect",
+   "partial": {
+    "goal": "w.kind = some .deposit ∧ FiledBefore w 20110706",
+    "proof": "exact ⟨hf.f1, Or.inr (Or.inl ⟨_, hf.f2, by decide⟩)⟩"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

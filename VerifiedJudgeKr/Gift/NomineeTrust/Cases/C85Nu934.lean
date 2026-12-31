@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.record = .landRegistry
   /-- [s9] 원문: "1983.5.6 그 명의로 소유권이전의 본등기를 마쳤는 바" -/
   f5 : w.regDate = some 19830506
-  /-- [s13] 원문: "채권자들의 채권을 담보할 목적으로 채무자 소유의 이 사건 건물의 소유명의가 채권자대표인 원고 앞으로 이전된 것" -/
+  /-- [s9] 원문: "그 채권보전을 위하여 1982.7.1 위 소외회사 소유인 부산 동래구 수안동 325의 4 소재 이 사건 건물의 2분의 1지분에 관하여 원고가 위 채권자대표로 선출되어 그 명의로" -/
   f6 : w.securityTransfer = true
 
 theorem holding (w : World) (hf : Findings w) : SecurityOnly w := by

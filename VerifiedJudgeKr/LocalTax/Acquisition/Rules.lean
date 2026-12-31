@@ -94,7 +94,7 @@ inductive HolderTie
   | livelihood
   /-- 제11호~제13호의 출자·지배 관계 -/
   | control
-  /-- 주식 발행회사의 직원일 뿐이다 -/
+  /-- 주식 발행회사의 직원이다(그 주주의 사용인인지는 뜻하지 않는다) -/
   | employeeOfIssuer
 
 /-- 고급오락장을 설치한 사람. -/
@@ -104,11 +104,6 @@ inductive Installer
   | thirdWithConsent
   /-- 취득자의 의사에 기하지 않은 제3자(불법점유자 등) -/
   | thirdWithoutConsent
-
-/-- 신고·납부에 쓴 명의. -/
-inductive FilingName
-  | self
-  | other
 
 /-- 조합의 종류. -/
 inductive UnionKind
@@ -260,15 +255,13 @@ structure World where
   prescriptionDay : Option Date := none
   /-- 다툰 처분(또는 신고)을 한 날 -/
   assessedDay : Option Date := none
-  /-- 합산할지가 문제된 사람과 주주의 관계 -/
+  /-- 합산할 근거로 문제된 관계 하나(그 밖의 관계가 없다는 뜻은 아니다) -/
   holderTie : Option HolderTie := none
   /-- 주식 발행회사의 정리절차개시결정일 -/
   reorgDay : Option Date := none
   /-- 비로소 과점주주가 된(지분을 더 취득한) 날 -/
   shareDay : Option Date := none
-  /-- 신고·납부한 명의 -/
-  filingName : Option FilingName := none
-  /-- 고급오락장으로 된 날과 설치한 사람 -/
+  /-- 과세관청이 고급오락장으로 본 시설이 설치된 날과 설치한 사람. 그 시설이 고급오락장인지는 뜻하지 않는다 -/
   luxuryDay : Option Date := none
   luxuryInstaller : Option Installer := none
   /-- 법인이 그 부동산의 매매대금을 다 지급한 날 -/
@@ -413,19 +406,24 @@ def TrustorLiable (w : World) : Prop :=
 
 `Liable`의 뜻은 바꾸지 않고, 다툼이 된 요건 하나를 판단하는 술어를 따로 둔다. -/
 
+/-- 날짜가 속하는 달의 일련번호(해가 바뀌어도 이어진다). -/
+def monthNo (d : Date) : Nat := d / 10000 * 12 + d / 100 % 100
+
 /-- 취득 뒤의 일이 이미 성립한 취득세 조세채권에 영향을 주지 않는다.
 [법리] 취득세는 취득행위에 매기는 행위세이므로 일단 적법하게 취득하면 그 뒤의 합의해제, 해제조건의 성취·해제권의 행사는
 영향이 없다(87누377, 98두14228, 99두6651). 계약에서 정한 조건이 사후에 성취되어 대금이 감액된 것(2015두57345 s10),
 취득 물건이 멸실된 것(78누204 s14)도 같다.
-등기 없는 취득의 합의해제는 2001. 1. 1.부터 시행령 제73조 단서(취득 후 30일 안의 해제가 법정 서류로 입증되면 취득이 아니다)가
-있으므로, 등기를 했거나 해제가 취득일부터 두 달 뒤(`+200`)여서 30일이 지난 것이 분명할 때만 말한다. -/
+등기 없는 취득은 2001. 1. 1.부터 시행령 단서(취득 후 법정 기간 안의 해제가 법정 서류로 입증되면 취득이 아니다)가 있다. 그 기간은 30일에서
+60일, 취득일이 속하는 달의 말일부터 3개월로 늘었고 해제권에 의한 해제도 든다. 그래서 합의해제·해제권 행사는 그 전이거나, 등기를 했거나, 해제가 취득한 달부터
+넉 달째 달 이후여서 어느 기간도 지난 것이 분명할 때만 말한다. 대금 감액은 판결이 말한 대로 등기를 마친 뒤의 것만 말한다. -/
 def ClaimStands (w : World) : Prop :=
   w.postAfter = some true ∧
     match w.postEvent with
-    | some .agreedRescission =>
+    | some .agreedRescission | some .conditionOrRight =>
         w.date < 20010101 ∨ w.registeredOwn ∨
-          ∃ a p, w.acqDay = some a ∧ w.postDay = some p ∧ a + 200 ≤ p
-    | some _ => True
+          ∃ a p, w.acqDay = some a ∧ w.postDay = some p ∧ monthNo a + 4 ≤ monthNo p
+    | some .priceCut => w.registeredOwn
+    | some .loss => True
     | none => False
 
 /-- 조문·판례가 시기를 따로 정한 취득의 취득일이 `d`다.
@@ -433,25 +431,26 @@ def ClaimStands (w : World) : Prop :=
   회사는 설립등기를 마친 때 사실상 취득한다(2025두33508 s23). 그 전에 등기했으면 등기일이므로(시행령 제20조) 등기가 뒤인 경우만 말한다.
 * 정비기반시설의 무상양도: 준공인가되어 관리청에 준공인가통지를 한 때 양도된 것으로 본다(구 도시정비법 제65조 제2항·제4항).
   [법리] 계약일을 상정할 수 없는 무상승계취득이라 그 소유권변동 때가 취득 시기다(2019두53075 s18, s25~s27).
-* 점유취득시효: [법리] 시효가 완성되면 그 자체로 사실상의 취득이 있다(2003두13342 s7). -/
+* 점유취득시효: [법리] 시효가 완성되면 그 자체로 사실상의 취득이 있다(2003두13342 s7). 2022. 1. 1.부터는 등기일·등록일이 취득일이므로
+  (시행령 제20조 제12항, 2021. 12. 31. 신설) 그 전에 완성된 것만 말한다. -/
 def AcquiredOn (w : World) (d : Date) : Prop :=
   match w.timing with
   | some .promoterContribution => w.incorporationDay = some d ∧ ∃ r, w.regDay = some r ∧ d ≤ r
   | some .renewalFacility => w.completionNoticeDay = some d
-  | some .prescription => w.prescriptionDone ∧ w.prescriptionDay = some d
+  | some .prescription => w.prescriptionDone ∧ w.prescriptionDay = some d ∧ d < 20220101
   | none => False
 
 /-- 부과제척기간(부과할 수 있는 날부터 5년, 부정행위는 10년. 구 지방세법 제30조의2 1987~, 제30조의4)이 지났다.
-부과할 수 있는 날은 신고납부기한(취득일부터 30일, 제120조 제1항)의 다음 날이다. 날짜 계산을 넓게 잡아 취득일부터 두 달과
-10년이 지난 경우에만 말한다(그러면 어느 기간으로도 지났다). 상속(6월)과 불복 결정·판결 뒤 1년의 특례는 다루지 않는다. -/
+부과할 수 있는 날은 신고납부기한(취득일부터 30일, 제120조 제1항)의 다음 날이다. 날짜 계산을 넓게 잡아 취득일부터
+11년이 지난 경우에만 말한다(그러면 어느 기간으로도 지났다). 상속(6월)과 불복 결정·판결 뒤 1년의 특례는 다루지 않는다. -/
 def TimeBarred (w : World) : Prop :=
-  ∃ d a, AcquiredOn w d ∧ w.assessedDay = some a ∧ w.cause ≠ .inheritance ∧ d + 100200 < a
+  ∃ d a, AcquiredOn w d ∧ w.assessedDay = some a ∧ w.cause ≠ .inheritance ∧ d + 110000 < a
 
 /-- 취득일부터 5년이 지나기 전에 처분(신고)했다. 부과제척기간의 어느 기산일로도 기간 안이다. -/
 def WithinPeriod (w : World) : Prop :=
   ∃ d a, AcquiredOn w d ∧ w.assessedDay = some a ∧ d ≤ a ∧ a < d + 50000
 
-/-- 그 사람은 주주와 특수관계에 있다(과점주주 집단에 합산한다). 구 지방세법 제22조 제2호·시행령 제6조는 "주주 또는 사원 1인과"의
+/-- 문제된 그 관계(`holderTie`)는 주주와의 특수관계에 든다(그 관계로 과점주주 집단에 합산한다). 구 지방세법 제22조 제2호·시행령 제6조는 "주주 또는 사원 1인과"의
 관계를 말하므로 발행회사와의 고용관계는 들지 않는다(1981. 12. 31. 개정본, 1986. 12. 31. 개정본). -/
 def GroupedWithHolder (w : World) : Prop :=
   match w.holderTie with
@@ -460,13 +459,9 @@ def GroupedWithHolder (w : World) : Prop :=
 
 /-- [법리] 회사정리법의 정리절차개시결정이 있으면 경영과 재산의 관리·처분권이 관리인에게 전속하여(회사정리법 제53조) 주주권을 행사할
 수 없으므로(88누10961), 그 뒤에 비로소 과점주주가 된 사람은 법인을 실질적으로 지배할 지위에 있지 않아 간주취득을 하지 않는다
-(92누11138 s8; 지배 요건은 78누333). -/
+(92누11138 s8은 사건에 이어 적은 문장이고, 대구지방법원 2013구합10764가 같은 말을 일반 법리로 옮겼다; 지배 요건은 78누333). -/
 def ReorgBlocked (w : World) : Prop :=
   w.subject = .shares ∧ ∃ r s, w.reorgDay = some r ∧ w.shareDay = some s ∧ r < s
-
-/-- 신고납부로 원고의 납세의무가 소멸했다. [법리] 취득세는 신고납세 방식이어서 신고한 명의인의 조세채무가 신고로 확정되고 납부는
-그 확정된 채무의 이행이다(96다3807). 남의 명의로 한 신고·납부는 그 명의인의 채무를 이행한 것이다(2001두2638 s7). -/
-def DischargedByFiling (w : World) : Prop := w.filingName = some .self
 
 /-- 토지를 취득한 뒤 2년 안에 취득자의 책임으로 고급오락장이 설치되었다(구 지방세법 제112조의2 제1항, 1984. 12. 24. 개정 전.
 개정 뒤에는 5년이다). [법리] 취득자가 직접 설치한 경우뿐 아니라 사용승낙을 받은 제3자가 설치한 경우도 같고, 불법점유자가 취득자의
@@ -489,9 +484,8 @@ def InheritanceRate (w : World) (r : Nat) : Prop :=
     ((w.farmland = some false ∧ r = 28) ∨ (w.farmland = some true ∧ r = 23))
 
 /-- 중과기준세율(1천분의 20) 특례의 취득이다(지방세법 제15조 제2항). 조문이 든 취득 가운데 `Subject`로 가를 수 있는
-가액 증가(제2호)와 과점주주(제3호)만 담았다. 조문의 목록에 상속은 없으므로 상속 취득은 들지 않는다. -/
-def BaseRateSpecial (w : World) : Prop :=
-  w.cause ≠ .inheritance ∧ (w.subject = .landCategory ∨ w.subject = .shares)
+가액 증가(제2호)와 과점주주(제3호)만 담았다. 나머지 각 호(개수, 외국인 소유 물건, 시설대여 등)는 담지 않았고, 어느 호도 상속을 원인으로 든 것은 없다. -/
+def BaseRateSpecial (w : World) : Prop := w.subject = .landCategory ∨ w.subject = .shares
 
 /-- 조합원이 취득한 것으로 보는 부동산이다: 주택조합 등이 조합원용으로 취득하는 조합주택용 부동산(구 지방세법 제105조 제10항, 1997. 10. 1.~).
 중소기업협동조합법의 협동조합은 조문의 조합이 아니다. -/

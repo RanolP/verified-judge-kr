@@ -21,7 +21,6 @@
    "¬ SizeMet w",
    "¬ KindMet w",
    "BelowAlone w",
-   "PreparedLandHousing w",
    "RentalLandOut w"
   ],
   "liable": [
@@ -117,7 +116,6 @@
   "CountWrong w",
   "CountRight w",
   "¬ MustSubtractExisting w",
-  "PreparedLandHousing w",
   "RentalLandOut w",
   "SuccessorBound w",
   "JointDevEnd w",
@@ -162,7 +160,6 @@
   "publicDuty",
   "related",
   "actListedThen",
-  "priorLeviable",
   "benefitsOwnLand"
  ],
  "rule_predicates": [
@@ -208,7 +205,6 @@
   "MustSubtractExisting",
   "CountRight",
   "CountWrong",
-  "PreparedLandHousing",
   "RentalLandOut",
   "SuccessorBound",
   "JointDevEnd",
@@ -439,12 +435,6 @@
    "text": "부과 제외 단서는 열거 규정이고 주택법상 사업에서 기존 세대를 반드시 빼야 하는 것은 아니다",
    "sources": [
     "2023두48445"
-   ]
-  },
-  "prepared_land": {
-   "text": "부과대상 개발사업의 시행으로 조성이 끝난 토지는 그 사업이 완료된 토지면 되고 실제로 부담금이 부과됐는지는 묻지 않는다",
-   "sources": [
-    "2013두26507"
    ]
   },
   "rental_separate": {

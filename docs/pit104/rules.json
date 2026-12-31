@@ -11,7 +11,6 @@
    "Applies w",
    "ShortTermBuilt w .under1y",
    "UrbanFarmNonBiz w",
-   "NomineeMultiHouse w 3",
    "MultiHouse w 2 ∧ ¬ ForcedMoveTwoHouses w"
   ],
   "unlawful": [
@@ -46,8 +45,8 @@
   "sme",
   "excludedCount",
   "majorShareholder",
-  "trustorIsBuyer",
-  "forcedMove"
+  "forcedMove",
+  "mergedFirmIsSme"
  ],
  "rule_predicates": [
   "Since",
@@ -85,8 +84,6 @@
   "ShortTermBuilt",
   "UrbanFarmNonBiz",
   "GraceLowRate",
-  "NomineeHeld",
-  "NomineeMultiHouse",
   "ForcedMoveTwoHouses"
  ],
  "doctrines": {
@@ -175,18 +172,6 @@
    "text": "중소기업 유예기간 중의 기업이 다른 중소기업을 흡수합병해도 이미 중소기업에 해당하지 않게 된 기업이므로 유예 제외 단서에 들지 않고 유예가 이어진다",
    "sources": [
     "2012두17520"
-   ]
-  },
-  "nominee_house_count": {
-   "text": "3자 간 등기명의신탁에서 명의신탁한 주택은 명의신탁자가 소유하는 것으로 보아 주택 수를 센다",
-   "sources": [
-    "2016두43091"
-   ]
-  },
-  "trustor_contract_party": {
-   "text": "계약의 법률효과를 명의신탁자에게 직접 귀속시킬 의도로 계약했으면 명의신탁자가 계약당사자이고 3자 간 등기명의신탁이다",
-   "sources": [
-    "2010다52799"
    ]
   },
   "forced_move_other_city": {

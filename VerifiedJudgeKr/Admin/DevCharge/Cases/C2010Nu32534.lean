@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.exemptionDecided = some 20090928
 
 theorem holding (w : World) (hf : Findings w) : FreeSupplyExempt w := by
-  exact ⟨20090331, 20090928, Or.inl hf.f2, hf.f4, by decide, by decide⟩
+  exact ⟨20090331, 20090928, Or.inl hf.f2, hf.f4, by decide, by decide, 20100323, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 

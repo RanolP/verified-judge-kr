@@ -63,5 +63,6 @@
 - `RatifyClauseVoid`, `TerminationClauseVoid`, `CannotApplyMediation`은 사실 하나에서 바로 서는 얕은 규칙이다. 다툼이 조항·신고의 법률효과 하나였다.
 - 2012다72063: 판결은 2011. 2. 11.까지 유효하다고 했고 규칙은 그 전날까지만 말한다. 협약의 "해지하더라도 갱신 체결 시까지 존속" 부분은 해지권에 밀리는 것으로 보았다.
 - 2010두20362는 새 안건(특별단체교섭)이 쟁의행위 시작(2007. 7. 20.) 전에 이미 요구되어 92도859의 '쟁의행위를 계속하는 도중'에 문언상 들지 않아 두었다.
-- 정리절차 진행 중 대표이사의 약정에 `employerSigner := representative`를 적으면 `FormMet`과 `ReceiverDefect`가 함께 설 수 있다. 필드 설명에 적지 말라고 했다.
+- 정리절차 진행 중의 대표이사는 `Signer.ceoInReorg`로 적는다. `FormMet`과 `ReceiverDefect`는 함께 서지 않는다(`receiver_exclusive`).
+- `SeparateBargaining`은 구 부칙이 시행된 1997. 3. 13.부터 2011. 6. 30.까지의 요구만 말한다.
 - 교섭단위 분리(제29조의3 제2항)는 여전히 종합 평가라 옮기지 않았다.

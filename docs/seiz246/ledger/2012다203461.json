@@ -94,36 +94,20 @@
      "src": "s7",
      "quote": "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원",
      "prop": "w.kind = some .subsidy"
-    },
-    {
-     "name": "f2",
-     "src": "s7",
-     "quote": "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원",
-     "prop": "w.grantOnlyTo = some true"
-    },
-    {
-     "name": "f3",
-     "src": "s7",
-     "quote": "중요무형문화재 전수 교육에 필요한 경비 명목으로 사용하도록",
-     "prop": "w.grantEarmarked = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "state_grant"
-   ],
-   "status": "proved",
-   "note": "파기환송이지만 대법원이 결론을 확정했다. s7의 인정사실은 s10(원심이 인정한 사실을 위 법리에 비추어)이 받아들였다. 근거는 이 판결의 일반 법리(s9)뿐이다. \"그 사이에서만 수수·결제되어야 한다\"는 평가는 전제로 받지 않고, 특정 지위의 사람에게만 경비 명목으로 지급한다는 사실에서 규칙이 끌어낸다.",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "규칙의 subsidy 조항은 근거 법령이 용도 밖의 사용을 금지할 것을 요구하는데 이 사건에는 그런 규정이 없다. 이 판결의 법리(s9)는 전승지원금이 목적·성질상 국가 등과 보유자 사이에서만 수수·결제되어야 하는 돈이라는 것이고, 그 평가가 다툰 핵심이다. 특정 지위의 사람에게 경비 명목으로만 준다는 사실에서 바로 압류금지를 끌어내는 규칙은 법리보다 넓고, 평가를 전제로 받으면 순환이다.",
+   "note": "파기환송이지만 대법원이 결론을 확정했다. s7의 인정사실은 s10(원심이 인정한 사실을 위 법리에 비추어)이 받아들였다. 용도 외 사용금지 규정이 없다는 부분은 파기된 원심의 판단 근거라 옮기지 않았다.",
    "conclusion": {
     "src": "s10",
     "quote": "전승지원금채권은 성질상 양도가 금지된 것으로서 강제집행의 대상이 될 수 없는 채권이라 할 것임에도"
    },
-   "model": "kind := some .subsidy\ngrantOnlyTo := some true\ngrantEarmarked := some true",
-   "same_case_doctrine": [
-    "state_grant"
-   ],
-   "goal": "Exempt w",
-   "proof": "exact ExemptScope.stateGrant hf.f1 hf.f2 hf.f3"
+   "model": "kind := some .subsidy",
+   "same_case_doctrine": []
   }
  ]
 }

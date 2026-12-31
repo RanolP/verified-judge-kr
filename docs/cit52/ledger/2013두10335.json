@@ -741,9 +741,7 @@
    ],
    "status": "proved",
    "model": "form := .purchase\nactDate := 20010312\nprice := 35112000000\ntiesFromTaxpayer := [.investee (some 333)]\nbundleDeal := some true\npartCompared := some true",
-   "same_case_doctrine": [
-    "whole_deal_compare"
-   ],
+   "same_case_doctrine": [],
    "goal": "UnitMismatch w",
    "proof": "exact ⟨Or.inl hf.f3, hf.f7, hf.f8⟩",
    "note": "2027-01 규칙 추가: 비교 단위가 잘못됐다는 첫째 이유만 증명한다(약한 목표). 사업부문 전체의 시가에 관한 입증이 부족하다는 둘째 이유는 증명책임 판단이라 증명하지 않는다."

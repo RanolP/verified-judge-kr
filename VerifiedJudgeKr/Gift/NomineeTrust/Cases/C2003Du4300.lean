@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s11] 원문: "원심의 위와 같은 인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: conversion_to_trustor
+**미증명** (rule_gap): 법원의 결론은 유예기간 실명전환 특례(제43조 제1항 제2호)가 제3자 매도에는 적용되지 않는다는 것인데, 규칙은 Converted를 Excepted에 넣지 않았고 ¬ Converted w는 허용 목표가 아니다. Deemed w도 안 된다: 원심 인정사실이 '판시와 같은 사실'로 생략되어 이 사건 주식이 주주명부에 명의자 이름으로 명의개서되었다는 인정 구절이 없다(s10의 주주명부 언급은 조문 내용이다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세및증여세법(1998. 12. 28. 법률 제5582호로 개정되기 전의 것) 제43조 제1항 제2호" -/
   f1 : w.lawBefore = some 5582
@@ -33,19 +33,19 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .share
   /-- [s10] 원문: "이 사건 주식이 명의신탁자 명의로 전환되지 않고 제3자에게 매도된 이 사건의 경우" -/
   f3 : w.convertedToTrustor = none
-  /-- [s10] 원문: "이 사건 주식이 명의신탁자 명의로 전환되지 않고 제3자에게 매도된 이 사건의 경우" -/
-  f4 : w.soldToThird = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 주식이 명의신탁자 명의로 전환되지 않고" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ThirdPartySaleOnly w ∧ ¬ Converted w := by
-  have h : ThirdPartySaleOnly w := ⟨hf.f4, hf.f3⟩
-  exact ⟨h, not_converted_of_third_party_sale w h⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Converted w := by
+  intro h
+  have h3 := h.2.2
+  simp [hf.f3] at h3
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -53,11 +53,10 @@ def model : World :=
     lawBefore := some 5582
     asset := .share
     convertedToTrustor := none
-    ownerDiffers := True
-    soldToThird := true }
+    ownerDiffers := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

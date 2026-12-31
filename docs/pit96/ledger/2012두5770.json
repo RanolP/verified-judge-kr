@@ -324,7 +324,7 @@
    "same_case_doctrine": [],
    "goal": "NewActualEra w ∧ AcqCountsActual w",
    "note": "시행령 제163조 제9항이 그 가액을 취득 당시의 실지거래가액으로 보므로, 양도가액을 실지거래가액으로 하는 시기에 취득가액에 써도 법 제100조 제1항의 짝이 어긋나지 않는다. 조항의 효력은 2006두1326의 법리다. 양도가액에 쓴 값은 판결문에 없어 PairOk w로 쓰지 않았다. 시기는 \"제9270호로 개정되기 전의 것\" 표기에 기댄 근사다(rules_notes.md).",
-   "proof": "exact ⟨Or.inl (by simp [LawHas, Has, hf.f1, hf.f2]),\n  Or.inr ⟨by simp [LawHas, Has, hf.f1, hf.f2], Or.inl hf.f3, hf.f4, hf.f5⟩⟩"
+   "proof": "exact ⟨Or.inl (by simp [LawHas, Has, hf.f1, hf.f2]),\n  Or.inr ⟨by simp [LawHas, Has, hf.f1, hf.f2], hf.f3, hf.f4, hf.f5⟩⟩"
   }
  ]
 }

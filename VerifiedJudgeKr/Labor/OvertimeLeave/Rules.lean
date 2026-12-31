@@ -44,8 +44,8 @@ inductive Schedule
   | periodic
   /-- 일시적이거나 정한 주기 없이 지급한다. -/
   | irregular
-  /-- 임금을 지급하는 것이 아니라, 선택적 복지제도에 따라 정해진 항목의 물품·서비스 구매에만 쓸 수 있는 복지포인트를 배정한다
-  (매년 배정해도 `periodic`으로 적지 않는다). 임금이 아니라는 결론은 `NotWage`가 정한다. -/
+  /-- 선택적 복지제도에 따라 정해진 항목의 물품·서비스 구매에 쓰는 복지포인트를 배정한다(매년 배정해도 이것으로 적는다).
+  임금인지는 이 값이 말하지 않고 `NotWage`의 법리가 정한다. -/
   | welfarePoints
   deriving Repr, DecidableEq
 
@@ -208,9 +208,6 @@ structure World where
   nightHours : Option Nat
   /-- 시간급 통상임금. 화폐의 100분의 1 단위로 적는다(0.82불이면 82). -/
   hourlyWage100 : Option Nat
-  /-- 취업규칙·급여규정 등이 그 근로자에게도 정규 근무시간 밖의 근무에 대한 수당을 주기로 정했다. `some false`는 주지 않기로 정했거나
-  그런 정함이 없음이 드러난 경우다. -/
-  extraPayRule : Option Bool
   -- 적용 제외(제63조)
   /-- 사업의 종류. -/
   industry : Option Industry
@@ -583,12 +580,6 @@ def NightPremium (w : World) : Prop := Covered w ∧ w.atNight = some true
 def NightSurcharge (w : World) (a : Nat) : Prop :=
   w.atNight = some true ∧ ∃ h r, w.nightHours = some h ∧ w.hourlyWage100 = some r ∧ a * 100 = h * r * 50
 
-/-- [법리] 관리·감독 업무 종사자(제63조 제4호)에게는 근로시간·휴일 규정이 적용되지 않으므로, 정규 근무시간 밖의 근무(법내 잔업
-포함)나 휴일근무에 대해 가산금뿐 아니라 통상임금 상당의 수당도 청구할 수 없다(88다카2974).
-취업규칙 등이 그런 수당을 주기로 정했으면 그에 따른다(2009다51158은 제1호·제2호 사업에 관해 그렇게 보면서 88다카2974는
-사안이 다르다고 했다. 제4호에도 그 예외를 두어 좁게 적었다). -/
-def NoExtraPay (w : World) : Prop := SupervisorExempt w ∧ w.extraPayRule = some false
-
 /-- 연장근로의 최저 가산율(%). 주 40시간제 시행일 `s`부터 3년은 1주의 처음 4시간이 25%다(법률 제8372호 부칙 제6조 제2항). -/
 def overtimeRate (s d : Date) (firstFour : Bool) : Nat :=
   if s ≤ d ∧ d < s + 30000 ∧ firstFour then 25 else 50
@@ -795,10 +786,6 @@ theorem none_of_exempt (w : World) (h : Exempt63 w) :
   ⟨fun p => not_exempt_of w p.2.1 h, fun p => not_exempt_of w p.2.1 h, fun p => not_exempt_of w p.1.2.1 h,
     fun p => not_exempt_of w p.2.1 h⟩
 
-/-- 관리·감독자에게 통상임금 상당의 수당도 없다고 한 경우에는 가산임금도 없다. -/
-theorem not_premium_of_noExtraPay (w : World) (h : NoExtraPay w) : ¬ OvertimePremium w ∧ ¬ HolidayPremium w :=
-  ⟨(none_of_exempt w (Or.inr (Or.inr (Or.inr (Or.inl h.1))))).1, (none_of_exempt w (Or.inr (Or.inr (Or.inr (Or.inl h.1))))).2.1⟩
-
 /-- 근로관계가 끝났음이 드러났으면 이어진 것이 아니다. -/
 theorem not_after_of_ended (w : World) (h : EndedByYearEnd w) : ¬ RelationAfter w := by
   rintro (ho | ⟨hf, y, e, hy, he, hlt⟩)
@@ -877,7 +864,6 @@ def World.base : World where
   atNight := none
   nightHours := none
   hourlyWage100 := none
-  extraPayRule := none
   industry := none
   approval := none
   leaveLaw := none
@@ -1010,8 +996,7 @@ example : NightSurcharge { World.base with atNight := some true, nightHours := s
 example : ¬ NightSurcharge { World.base with atNight := some true, nightHours := some 117, hourlyWage100 := some 82 } 14391 := by
   rintro ⟨_, h, r, hh, hr, e⟩; cases hh; cases hr; exact absurd e (by decide)
 
-/-- 급여규정이 관리·감독자에게도 수당을 주기로 했으면 수당이 없다고 하지 않는다. 매년 배정한다는 것만으로 복지포인트라고 하지 않는다. -/
-example (w : World) (h : w.extraPayRule = some true) : ¬ NoExtraPay w := fun p => by have := p.2; simp [h] at this
+/-- 매년 배정한다는 것만으로 복지포인트라고 하지 않는다. -/
 example (w : World) (h : w.schedule = some .periodic) : ¬ NotWage w := by simp [NotWage, h]
 
 /-- 10명 사업장에서 2020년의 관공서 공휴일은 유급휴일이 아니고 2022. 1. 1.부터 유급휴일이다. -/

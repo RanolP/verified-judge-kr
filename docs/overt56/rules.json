@@ -36,8 +36,7 @@
    "NightSurcharge w 4797"
   ],
   "no_overtime": [
-   "NoOvertime w",
-   "NoExtraPay w"
+   "NoOvertime w"
   ],
   "no_holiday": [
    "NotHolidayWork w"
@@ -236,7 +235,6 @@
   "statutory40",
   "NotWage",
   "NightSurcharge",
-  "NoExtraPay",
   "LeavePayOnOrdinary",
   "LateClaimHindrance",
   "GreatHindrance"
@@ -484,12 +482,6 @@
    "text": "야간근로에 대하여는 그 시간에 상당한 임금 외에 통상임금의 100분의 50 이상을 따로 더 주어야 한다. 가산금은 기본임금을 뺀 액수로 셈한다",
    "sources": [
     "71다1713"
-   ]
-  },
-  "supervisor_no_extra_pay": {
-   "text": "관리·감독 업무 종사자는 정규 근무시간 밖의 근무나 휴일근무에 대해 통상임금 상당의 수당도 청구할 수 없다. 취업규칙 등이 수당을 주기로 정한 경우는 말하지 않는다",
-   "sources": [
-    "88다카2974"
    ]
   },
   "leave_pay_on_ordinary": {

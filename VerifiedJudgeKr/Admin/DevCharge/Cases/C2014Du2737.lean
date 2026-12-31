@@ -26,16 +26,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rental_separate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 택지개발사업 중 임대주택 건설사업" -/
   f1 : w.inHousingSite = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [원심 서울고등법원 2014-01-10 선고 2011누30047 · a13] 원문: "원고는 원고가 공제를 주장하는 임대주택용지가 위와 같은 개발부담금 부과제외토지라는 취지의 피고의 주장에 대하여 아무런 이의를 제기하지 아니하였다"
   상급심이 수긍함: [s13] "원심의 위와 같은 판단은 정당하다" -/
-  f2 : w.rentalPart = some true
+  a1 : w.rentalPart = some true
 
-theorem holding (w : World) (hf : Findings w) : RentalLandOut w := by
-  exact ⟨hf.f1, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RentalLandOut w := by
+  exact ⟨hf.f1, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,8 +48,8 @@ def model : World :=
     inHousingSite := some true
     rentalPart := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

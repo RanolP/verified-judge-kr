@@ -185,7 +185,8 @@ structure World where
   -- 비교 단위와 평가 방법(2027-01 추가. `none`은 모름)
   /-- 그 대금·대여금에 이자에 관한 약정이 있다. -/
   interestAgreed : Option Bool
-  /-- 여러 자산을 하나의 계약으로 한꺼번에 양도·양수했다(자산별로 가격을 나누어 정했는지는 묻지 않는다). -/
+  /-- 여러 자산으로 이루어진 사업(또는 사업부문) 전체를 하나의 계약으로 한꺼번에 양도·양수했다(자산별로 가격을 나누어 정했는지는 묻지 않는다).
+  자산 여럿을 한 계약서로 팔았다는 것만으로는 쓰지 않는다. -/
   bundleDeal : Option Bool
   /-- 과세관청이 그 가운데 일부 자산의 가액만 떼어 시가와 비교해 부인했다. -/
   partCompared : Option Bool
@@ -562,7 +563,8 @@ def Art47Inapplicable (w : World) : Prop :=
   decreeLacks w 13541 ∧ (w.form = .lending ∨ w.form = .nonCollection) ∧ w.interestAgreed = some true
 
 /-- 비교 단위가 잘못됐다. [법리] 여러 자산을 포괄적으로 거래했으면 자산별로 거래가격과 시가를 비교할 것이 아니라 전체 거래가격과 전체 시가를
-비교해야 하고(95누13296, 2013두10335), 자산별로 가격을 나누어 정했는지는 묻지 않는다(99두1731).
+비교해야 하고(95누13296, 2013두10335), 자산별로 가격을 나누어 정했는지는 묻지 않는다(95누13296, 99두1731).
+포괄적 거래인지는 사정을 보아 정하므로(99두1731) 사업이나 사업부문 전체를 넘긴 경우(95누13296의 "사업 일체")로 좁혔다.
 2013두10335는 "원칙적으로"라고 했다. 전체로 비교하면 고가·저가인지는 말하지 않는다. -/
 def UnitMismatch (w : World) : Prop :=
   (w.form = .purchase ∨ w.form = .transfer) ∧ w.bundleDeal = some true ∧ w.partCompared = some true

@@ -298,7 +298,9 @@
    "status": "proved",
    "note": "대법원은 원심을 파기환송했지만 이 쟁점(이 등기가 중과 대상인지)에는 '중과세 대상에서 제외된다'고 결론을 냈다. 사실은 원심 확정사실(s8)이고 대법원은 법리 오해만을 파기 사유로 삼았다.",
    "model": "eventDate := some 19761202\nmergerDate := some 19780810\nregDate := some 19780905\npropPlace := some .seoul\nfactoryOrigin := some .merger",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "factory_takeover"
+   ],
    "goal": "Removed w",
    "proof": "exact Or.inl ⟨hf.f2, Or.inr ⟨19780905, by simp [taxDate, hf.f2, hf.f6], by decide⟩, Or.inr hf.f11⟩"
   }

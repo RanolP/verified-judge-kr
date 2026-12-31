@@ -18,8 +18,7 @@
    "Deemed w ∧ ¬ Returned w",
    "NewTrust w ∧ ¬ NoAvoidance w",
    "Deemed w ∧ ¬ VoidExcluded w",
-   "Deemed w ∧ RescissionKeeps w ∧ ¬ Returned w",
-   "ThirdPartySaleOnly w ∧ ¬ Converted w"
+   "Deemed w ∧ RescissionKeeps w ∧ ¬ Returned w"
   ],
   "notDeemed": [
    "¬ Deemed w",
@@ -39,8 +38,7 @@
   "¬ NoAvoidance w",
   "NewTrust w",
   "¬ NameLent w",
-  "¬ Neglect w",
-  "ThirdPartySaleOnly w ∧ ¬ Converted w"
+  "¬ Neglect w"
  ],
  "conclusion_ko": {
   "deemed": "증여의제가 성립한다(과세 적법)",
@@ -88,8 +86,7 @@
   "VoidExcluded",
   "SecurityOnly",
   "IntlNotCovered",
-  "RescissionKeeps",
-  "ThirdPartySaleOnly"
+  "RescissionKeeps"
  ],
  "doctrines": {
   "target_legal_registry": {
@@ -272,8 +269,8 @@
   "security_transfer": {
    "text": "채권을 담보할 목적으로 채무자 소유 부동산의 소유명의가 채권자(대표) 앞으로 이전된 것이면 채권자들은 담보권을 가질 뿐이어서 증여의제 규정이 적용되지 않는다",
    "sources": [
-    "86누517",
-    "85누934"
+    "85누934",
+    "86누517"
    ]
   },
   "intl_act_scope": {

@@ -21,34 +21,22 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s10] 원문: "위 차액금을 원고법인의 출연목적에 사용되지 않았다고 한 결론은 정당"
+
+**미증명** (rule_gap): 다툼은 이사장이 개인통장에 넣은 매각대금 차액을 출연목적에 사용했는지(수익용으로 운용했는지)다. 일반 법리(s8)는 무엇이 사용인지만 정하고, 개인통장 입금과 늦은 장부 기장이 사용이 아니라는 말은 이 사건 적용 문장(s9)뿐이다. 98두342도 유용했다는 인정에 그 뜻을 적용했을 뿐이라 일반 규칙이 없다. ‘사용하지 않았다’를 전제로 받으면 결론의 반복이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "교육기관을 운영하는 사업을 하는 원고법인" -/
   f1 : w.recipient = some .school
-  /-- [s9] 원문: "원고법인이 1987.7.16. 사립학교법상의 수익용 기본재산으로서 출연받은" -/
-  f2 : w.contributedOn = some 19870716
-  /-- [s9] 원문: "이사장인 소외인이 그의 개인통장에 입금하고" -/
-  f3 : w.proceedsDiverted = some true
-  /-- [s9] 원문: "1990.7.11.에 비로소 원고법인의 장부에 기장하였다면" -/
-  f4 : w.returnedOn = some 19900711
-
-theorem holding (w : World) (hf : Findings w) : UnusedInPeriod w := by
-  exact ⟨hf.f3, _, _, hf.f2, hf.f4, by decide, by decide⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    recipient := some .school
-    contributedOn := some 19870716
-    proceedsDiverted := some true
-    returnedOn := some 19900711 }
+    recipient := some .school }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f3 : w.refused = some true
 
 theorem holding (w : World) (hf : Findings w) : RefusalNotDisposition w := by
-  refine ⟨hf.f3, Or.inl ⟨?_, ?_⟩⟩ <;> intro h
+  refine ⟨hf.f3, Or.inl ⟨?_, ?_, ?_⟩⟩ <;> intro h
   rcases h with h | h | h
   · exact absurd (hf.f1.symm.trans h.1) (by decide)
   · obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h
@@ -50,6 +50,7 @@ theorem holding (w : World) (hf : Findings w) : RefusalNotDisposition w := by
   · obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h
     exact absurd (Nat.le_trans h3 (hf.f2 y hy)) (by decide)
   · exact absurd (hf.f1.symm.trans h.1.1) (by decide)
+  exact absurd (hf.f1.symm.trans h.1) (by decide)
 
 #assert_no_extra_axioms holding
 

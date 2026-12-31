@@ -69,7 +69,7 @@ inductive Levy
   | proofReceipt
   /-- 영세율과세표준 과소신고(무신고)가산세(구 국세기본법 제47조의3 제2항 제2호 등). -/
   | zeroRateReport
-  /-- 그 밖의 가산세(세금계산서합계표 불성실가산세 등). 기간은 일반 규정(`Period.otherBase`)만 있다. -/
+  /-- 그 밖의 가산세. 이 파일에는 규칙이 없다. -/
   | otherPenalty
   deriving Repr, DecidableEq
 
@@ -137,7 +137,7 @@ structure World where
   -- 그 소득세가 종업원 등의 주식매수선택권 행사이익에 대한 것이면 그 행사일.
   optionOn : Option Date
   -- (부가가치세 가산세) 그 가산세가 어느 해 제몇 기분인지. 폐업으로 일찍 끝난 과세기간, 간이과세자의 1년 과세기간,
-  -- 외국법인은 여기에 적지 않는다(신고기한이 다르다). 적지 않으면 none이고 `filingDue`를 쓴다.
+  -- 외국법인은 여기에 적지 않는다(신고기한이 다르다). 적지 않으면 none이다.
   vatPeriod : Option (Nat × VatHalf)
   -- 그날이 공휴일·토요일·근로자의 날 등이어서 신고기한이 다음 날로 넘어가는 날인지(국세기본법 제5조 제1항의 달력 사실).
   closed : Date → Bool
@@ -258,10 +258,8 @@ inductive StartsOn (w : World) : Date → Prop
       w.permitValidYear = some y → StartsOn w ((y + 1) * 10000 + 601)
   /-- 제1항 제1호, 국세기본법 제47조 제2항(가산세는 해당 의무가 규정된 세법의 해당 국세의 세목으로 한다):
   본세와 따로 부과하는 가산세(`¬ Main w`)도 신고하는 국세의 세목이므로 그 국세의 신고기한 다음 날부터다
-  (2016두62726 s17·s21이 명의위장등록가산세에, 2024두57262의 원심이 영세율과세표준 과소신고가산세에 이렇게 셌다). -/
-  | penalty : w.liable = .taxpayer → ¬ Main w → ReturnTax w → w.startShift = none →
-      (w.tax = .income → w.permitValidYear = none) → w.vatPeriod = none → StartsOn w (nextDay w.filingDue)
-  /-- 위와 같고, 부가가치세이며 과세기간이 정해져 있으면 신고기한을 법으로 센다(`vatDueOn`). -/
+  (2016두62726 s17·s21이 명의위장등록가산세에, 2024두57262의 원심이 영세율과세표준 과소신고가산세에 이렇게 셌다).
+  부가가치세 가산세에만 쓰고, 신고기한은 과세기간에서 법으로 센다(`vatDueOn`). -/
   | penaltyVat (y : Nat) (h : VatHalf) : w.liable = .taxpayer → ¬ Main w → w.tax = .vat →
       w.startShift = none → w.vatPeriod = some (y, h) → StartsOn w (nextDay (vatDueOn w y h))
 
@@ -357,12 +355,6 @@ inductive Period (w : World) (d : Date) : Nat → Prop
   /-- [법리] 본세 납세의무와 무관한 별도의 가산세로서 제1호의2 각 목에 없으면 5년이다
   (2016두62726, 2017두75415, 2024두57262). -/
   | separatePenalty : Separate w → 19950101 ≤ d → Period w d 5
-  /-- 제3호(현 제1항 본문): 국세의 세목으로 하는 가산세(제47조 제2항)로서 위 어디에도 들지 않는 것은
-  제1호(부정행위로 포탈·환급·공제)와 제2호(무신고)에 해당하지 않으면 5년이다.
-  부정행위가 있어도 포탈이 없으면 제1호가 아니다(2007두16974, 2024두57262).
-  제1호·제2호에 해당할 때의 기간은 이 가산세에 대해 말한 판결을 확인하지 못해 두지 않았다. -/
-  | otherBase : w.levy = .otherPenalty → w.liable = .taxpayer → ¬ IG w → 19950101 ≤ d → Plain w d 20190101 →
-      ¬ Long w → ¬ NonFiling w → LateDisposalOff w → Period w d 5
   /-- 법률 제3746호 제1항 제1호: 상속세·증여세 5년. -/
   | ig1985 : w.liable = .taxpayer → Main w → IG w → 19850101 ≤ d → d < 19910101 → Period w d 5
   /-- 법률 제4277호 제1항 제1호 단서: 신고서를 내지 않았거나 대통령령이 정하는 허위신고·신고누락을 했으면 10년. -/

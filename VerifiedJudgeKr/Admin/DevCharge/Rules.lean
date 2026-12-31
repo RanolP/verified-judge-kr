@@ -367,12 +367,6 @@ structure World where
   -- 2027-01 규칙 추가에 쓰는 사실(`none`은 모름)
   /-- 문제 된 토지가 택지개발사업의 대상에 들어 있는지. -/
   inHousingSite : Option Bool
-  /-- 그 토지에서 먼저 시행된 다른 개발사업이 준공·사용승인으로 끝났는지. -/
-  priorDone : Option Bool
-  /-- [평가] 그 앞 사업이 종류와 규모로 보아 개발부담금 부과대상 개발사업이다(실제로 부과됐는지는 말하지 않는다). -/
-  priorLeviable : Prop
-  /-- 그 앞 사업에 개발부담금이 실제로 부과됐는지. -/
-  priorLevied : Option Bool
   /-- 승계 당사자들이 개발부담금을 누가 부담할지 약정했는지. -/
   levyDeal : Option Bool
   /-- 경매로 넘겨받는 등 승계 당사자 사이에 약정을 할 수 없는 승계였는지. -/
@@ -385,7 +379,7 @@ structure World where
   infraDone : Option Bool
   /-- 매입가액에 드는지 다툰 금액의 명목. -/
   priceItem : Option PriceItem
-  /-- 사업시행자가 사들인 필지들. -/
+  /-- 사업시행자가 소유자와의 매매로 사들인 필지들의 경위. 수용재결을 거친 필지(그 뒤 합의·화해로 취득한 것 포함)는 넣지 않는다. -/
   plots : List Plot
   /-- 부과대상토지의 소유자가 자기 비용으로 개발사업구역 안의 타인 소유 토지에 진입로를 개설했는지. -/
   roadOnOthers : Option Bool
@@ -731,24 +725,15 @@ def CountWrong (w : World) : Prop :=
 위 정의는 그대로 두고, 판결이 실제로 가른 점에 맞는 규칙을 따로 더했다. 결론의 한 부분만 말하는 것은 `rules.json`의
 `weak_goals`에 있다. -/
 
-/-- 앞서 조성이 끝난 토지에서 시행하는 주택건설사업이라 부과대상에서 빠진다(시행령 별표 1 제1호 단서). 별표 원문은 확인하지 못했고
-2013두26507이 옮긴 문언(대통령령 제24443호로 개정되기 전의 것)을 따랐다. 단서가 언제 들어왔는지도 몰라, 그 판결이 이 문언을 적용한
-인가일(2010. 10. 8.)부터 제24443호 시행(2013. 3. 23.) 전까지의 인가에만 쓴다.
-[법리] "부과대상 개발사업의 시행으로 조성이 끝난 토지"는 그 사업이 완료된 토지면 되고 실제로 부담금이 부과됐는지는 묻지 않는다(2013두26507).
-그래서 `priorLevied`는 요건에 나오지 않는다. -/
-def PreparedLandHousing (w : World) : Prop :=
-  w.kind = some .housing ∧ w.planApproved = some true ∧ w.priorLeviable ∧ w.priorDone = some true ∧
-    ∃ d, w.permitDate = some d ∧ 20101008 ≤ d ∧ d < 20130323
-
 /-- 택지개발사업에 들어 있는 임대주택용지라 개발이익을 산정할 때 뺀다. 5년 이상 임대하려고 임대주택법에 따라 임대주택을 건설하는 사업은
 부과대상에서 빠진다(2008. 6. 25. 개정 전 시행령 별표 1 제1호. `rentalPart`). [법리] 택지개발사업 속의 임대주택 건설사업은 부담금에서는 별개의 사업이므로
-그 토지를 뺀 나머지 토지의 지가로 개발이익을 산정한다(2014두2737). -/
+그 토지를 뺀 나머지 토지의 지가로 개발이익을 산정한다(2014두2737). 사업 전체가 부과대상인지(`Covered`)는 말하지 않는다. -/
 def RentalLandOut (w : World) : Prop :=
   w.inHousingSite = some true ∧ w.rentalPart = some true
 
 /-- 사업 완료 전에 지위를 승계한 자가 제6조 제1항 제3호에 따라 의무를 진다. [법리] 이 규정은 승계 당사자 사이에 개발부담금의 승계에 관한 약정이
 가능함을 전제로 하고, 약정이 불가능한 경우에는 적용하지 않는다(2000두2655: 경락으로 넘겨받은 경우). 실제로 약정을 했으면 이 전제가 선다.
-개발이익이 귀속되지 않았다는 등 다른 특별한 사정은 말하지 않는다. -/
+개발이익이 귀속되지 않았다는 등 다른 특별한 사정은 말하지 않는다. 앞 사업자의 사업이 중단되어 완료가 불가능해진 경우(제9조 제3항 제3호, 2000두2655)도 보지 않는다. -/
 def SuccessorBound (w : World) : Prop :=
   w.position = some .successor ∧ w.levyDeal = some true ∧ w.dealImpossible ≠ some true
 
@@ -771,10 +756,11 @@ def InPurchasePrice (w : World) : Prop :=
 
 /-- 필지들이 모두 제10조 제3항 단서 제4호의 협의취득이 아니다. 2003. 1. 1. 전에 사업인정을 받은 사업에는 구 토지수용법을 적용하고(공익사업법 부칙(2002. 2. 4.) 제6조),
 [법리] 제4호의 취득인지는 구 토지수용법령의 협의취득 절차(기업자의 토지조서 작성, 감정평가를 거친 보상액 산정, 소유자와의 협의)를 기준으로 가린다(2010두18734).
-수용재결로 취득한 필지에는 쓰지 않는다. 사업인정일은 최초 인가일(`permitDate`)로 본다. -/
+그 판결이 말한 대로 기업자가 아닐 때 샀거나, 토지조서 작성과 감정평가를 모두 하지 않고 산 필지만 넣는다(하나만 빠진 때는 말하지 않는다).
+수용재결을 거친 필지에는 쓰지 않는다. 사업인정일은 최초 인가일(`permitDate`)로 본다. -/
 def NoStatutoryDeal (w : World) : Prop :=
   (∃ d, w.permitDate = some d ∧ d < 20030101) ∧ w.plots ≠ [] ∧
-    ∀ p ∈ w.plots, p.asOperator = some false ∨ p.landReport = some false ∨ p.appraised = some false
+    ∀ p ∈ w.plots, p.asOperator = some false ∨ (p.landReport = some false ∧ p.appraised = some false)
 
 /-- 타인 소유 토지에 진입로를 낸 비용을 개발비용으로 공제한다. [법리] 개발대상 토지의 편익을 증진하려고 지출한 비용은 되도록 개발비용으로 인정하므로,
 부과대상토지의 소유자가 자기 비용으로 사업구역 안의 타인 토지에 진입로를 개설해 자기 토지의 편익이 증진됐으면 그 비용을 공제한다(94누4981). -/
@@ -794,10 +780,12 @@ def CoopLawFirst (w : World) : Prop :=
 
 /-- 학교용지·학교시설을 무상공급하는 경우라 부담금을 면제해야 한다(특례법 제5조 제4항 제4호, 현행 제5항 제4호. 법률 제9743호로 2009. 5. 28. 신설·시행).
 [법리] 무상공급을 마친 경우뿐 아니라 무상공급 협약을 맺은 경우도 들고, 부과한 뒤에 요건을 갖췄으면 면제(납부했으면 환급)를 신청할 수 있다(2010누32534).
-시행일 뒤에 한 면제·환급 결정에만 쓴다. 처음의 부과가 위법했다는 뜻은 아니다. -/
+시행일 뒤에 한 면제·환급 결정에만 쓰고, 시행일 전에 무상공급을 이미 마친 경우에는 쓰지 않는다(판결은 이행 시기가 시행일에 걸친 사안이다).
+협약만 하고 이행하지 않은 때도 법리로는 들지만, 이행한 날을 아는 경우만 규칙에 넣었다.
+처음의 부과가 위법했다는 뜻은 아니다. -/
 def FreeSupplyExempt (w : World) : Prop :=
   ∃ s e, (w.freeSupplyAgreed = some s ∨ w.freeSupplyDone = some s) ∧ w.exemptionDecided = some e ∧
-    s ≤ e ∧ 20090528 ≤ e
+    s ≤ e ∧ 20090528 ≤ e ∧ ∃ t, w.freeSupplyDone = some t ∧ 20090528 ≤ t
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -959,9 +947,6 @@ def World.base : World where
   schoolSiteDonated := none
   actListedThen := False
   inHousingSite := none
-  priorDone := none
-  priorLeviable := False
-  priorLevied := none
   levyDeal := none
   dealImpossible := none
   jointDevelopment := none
@@ -1037,16 +1022,6 @@ example : ∃ w : World, Covered w ∧ Waived w := by
   · exact ⟨20050101, rfl, by decide, Or.inl ⟨rfl, by decide⟩⟩
 
 /-- 2027-01에 더한 규칙의 반례: 요건 하나가 빠지면 서지 않는다. -/
-example : ¬ PreparedLandHousing { World.base with
-    kind := some .housing, planApproved := some true, priorDone := some false, priorLeviable := True, permitDate := some 20101008 } := by
-  simp [PreparedLandHousing, World.base]
-/-- 앞 사업에 부담금이 부과되지 않았어도 단서에 든다. 단서의 시기 밖이면 서지 않는다. -/
-example : PreparedLandHousing { World.base with
-    kind := some .housing, planApproved := some true, priorDone := some true, priorLeviable := True, priorLevied := some false, permitDate := some 20101008 } :=
-  ⟨rfl, rfl, trivial, rfl, 20101008, rfl, by decide, by decide⟩
-example : ¬ PreparedLandHousing { World.base with
-    kind := some .housing, planApproved := some true, priorDone := some true, priorLeviable := True, permitDate := some 19960116 } := by
-  simp [PreparedLandHousing, World.base]
 example : ¬ SuccessorBound { World.base with position := some .successor } := by simp [SuccessorBound, World.base]
 example : ¬ SuccessorBound { World.base with position := some .successor, levyDeal := some true, dealImpossible := some true } := by
   simp [SuccessorBound, World.base]
@@ -1059,6 +1034,9 @@ example : ¬ InPurchasePrice { World.base with priceItem := some .toOthers } := 
 /-- 절차를 모두 밟은 필지가 하나라도 있으면 서지 않고, 사실을 모르는 필지가 있어도 서지 않는다. -/
 example : ¬ NoStatutoryDeal { World.base with permitDate := some 20010706, plots := [{ asOperator := some false }, {}] } := by
   simp [NoStatutoryDeal, World.base]
+/-- 감정평가만 빠졌으면 서지 않는다. -/
+example : ¬ NoStatutoryDeal { World.base with permitDate := some 20010706, plots := [{ asOperator := some true, landReport := some true, appraised := some false }] } := by
+  simp [NoStatutoryDeal, World.base]
 example : ¬ NoStatutoryDeal { World.base with permitDate := some 20030101, plots := [{ asOperator := some false }] } := by
   simp [NoStatutoryDeal, World.base]
 example : ¬ OthersLandRoadCost { World.base with spent := some true, roadOnOthers := some true } := by
@@ -1070,6 +1048,9 @@ example : CoopLawFirst { World.base with coopLaw := some .agri2000, levyReliefLa
   ⟨_, _, rfl, rfl, by decide⟩
 /-- 시행일 전의 결정에는 쓰지 않는다. -/
 example : ¬ FreeSupplyExempt { World.base with freeSupplyAgreed := some 20080310, exemptionDecided := some 20090527 } := by
+  simp [FreeSupplyExempt, World.base]
+/-- 시행일 전에 무상공급을 마쳤으면 서지 않는다. -/
+example : ¬ FreeSupplyExempt { World.base with freeSupplyDone := some 20080310, exemptionDecided := some 20090928 } := by
   simp [FreeSupplyExempt, World.base]
 
 /-- 건축법·정비사업의 경계(2002. 12. 5.). -/

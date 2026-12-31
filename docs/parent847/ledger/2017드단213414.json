@@ -316,7 +316,9 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "false_report_adoption"
+   ],
    "status": "proved",
    "note": "법원이 배척한 것은 양친자관계부존재확인의 소의 제척기간이 지났다는 항변이다. 입양의 의사와 생활관계가 없었다는 다른 이유(s30, s31)는 평가라 쓰지 않고, 가정법원의 허가 없는 미성년자 입양은 무효라는 조문(s32, s33의 이유)으로만 끌어낸다. 소를 낸 날은 피고의 주장(s23)에만 있어 옮기지 않았다. 결론 키는 가장 가까운 timely를 썼다.",
    "model": "plaintiff := some .lineal\nrecognized := some true\neventOn := some 20151129\nparentAlive := some false\ngeneticallyUnrelated := true\nsuit := some .recogVoid\nrecogReportedOn := some 20141224\nchildMinor := some true\ncourtPermit := some false",

@@ -404,15 +404,18 @@ def ClawbackWaitDefect (w : World) : Prop :=
 
 /-! ## 규칙에 관한 일반 정리 -/
 
-/-- 만료일이 계산한 날과 같으면 `ClawbackWaitDefect`는 `WaitDefect`다. -/
-theorem clawback_wait (w : World) (h : ClawbackWaitDefect w) (he : w.limitationEnd = clawbackEnd w) : WaitDefect w := by
+/-- 따로 적은 만료일이 없거나 계산한 날보다 앞서지 않으면(더 긴 제척기간 포함) `ClawbackWaitDefect`는 `WaitDefect`다.
+만료일이 계산한 날보다 앞서는 세계는 법이 허용하지 않으므로, 두 술어가 어긋나는 결론을 내지 않는다. -/
+theorem clawback_wait (w : World) (h : ClawbackWaitDefect w)
+    (he : ∀ e, w.limitationEnd = some e → ∃ c, clawbackEnd w = some c ∧ c ≤ e) : WaitDefect w := by
   obtain ⟨hr, hb, hw, n, e, hn, hc, hlt⟩ := h
   refine ⟨hr, hb, ?_⟩
   simp only [hw, Option.getD_some, List.mem_singleton, forall_eq]
   rintro ⟨⟨n', e', hn', he', hle⟩, _⟩
+  obtain ⟨c, hc', hce⟩ := he e' he'
   rw [hn] at hn'; cases hn'
-  rw [he, hc] at he'; cases he'
-  exact absurd hle (Nat.not_le.mpr hlt)
+  rw [hc] at hc'; cases hc'
+  exact absurd (Nat.le_trans hce hle) (Nat.not_le.mpr hlt)
 
 theorem not_reaudit_of_not_prior (w : World) (h : ¬ PriorAudit w) : ¬ ReauditDefect w :=
   fun d => h d.1.2.1

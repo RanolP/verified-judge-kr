@@ -133,42 +133,16 @@
      "src": "s10",
      "quote": "이 사건 공동주택 건설공사를 완료한 다음",
      "prop": "w.built = some true"
-    },
-    {
-     "name": "f6",
-     "src": "s10",
-     "quote": "여러 동의 건물(건축면적 3,212.92㎡)을 신축하여 1980. 9. 6. 및 1986. 2. 26. 각 사용승인을 받은 사실",
-     "prop": "w.priorDone = some true"
-    },
-    {
-     "name": "f7",
-     "src": "s10",
-     "quote": "그 법이 시행되기 전에 사용승인됨으로써 그 부칙 제2조에 의하여 개발부담금이 부과되지 아니한 사실",
-     "prop": "w.priorLevied = some false",
-     "note": "결론을 막지 않는다는 것이 이 판결의 법리라서 증명에는 쓰이지 않는다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "한국학중앙연구원 사택 건설사업은 그 규모에 비추어 1990. 1. 1. 시행된 「개발이익환수에 관한 법률」(1989. 12. 30. 법률 제4175호로 제정된 것)에 정한 개발부담금 부과대상 개발사업에 해당하나",
-     "prop": "w.priorLeviable",
-     "note": "법원이 사실로 적었지만 법적 평가라 판단 전제로 받았다."
-    }
-   ],
-   "model": "kind := some .housing\nplanApproved := some true\npermitDate := some 20101008\npermitArea := some 2072300\nbuilt := some true\npriorDone := some true\npriorLevied := some false\npriorLeviable := True",
-   "doctrines_used": [
-    "prepared_land"
-   ],
-   "status": "proved",
-   "note": "법 시행 전에 끝난 것은 앞선 사택 건설사업(1980년·1986년 사용승인)이고 처분 대상인 2010년 승인 사업이 아니므로 doneBeforeAct로 옮기지 않았다. 2027-01 규칙 추가: 시행령 별표 1 제1호 단서의 적용 제외를 증명한다. `¬ Covered w`가 아니라 단서 해당이므로 약한 목표로 센다. 별표 원문은 확인하지 못했다.",
-   "same_case_doctrine": [
-    "prepared_land"
-   ],
-   "goal": "PreparedLandHousing w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f6, 20101008, hf.f3, by decide, by decide⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩"
+   "assessments": [],
+   "model": "kind := some .housing\nplanApproved := some true\npermitDate := some 20101008\npermitArea := some 2072300\nbuilt := some true",
+   "doctrines_used": [],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원은 시행령 별표 1 제1호 단서(부과대상 개발사업의 시행으로 조성이 끝난 토지에서 시행하는 주택건설사업의 제외)와, 앞선 사업에 부담금이 실제 부과됐는지는 묻지 않는다는 법리(s9)로 결론을 냈다. 그 단서를 규칙으로 옮겨도 앞선 사택 건설사업이 \"부과대상 개발사업\"이라는 판단(s10)이 있어야 하는데, 법 시행 전에 끝난 사업도 그런지가 원심과 대법원이 갈린 다툼의 핵심이어서 전제로 받으면 순환이다. 이 사업에서 대지조성 공사를 했는지는 인정하지 않았다.",
+   "note": "법 시행 전에 끝난 것은 앞선 사택 건설사업(1980년·1986년 사용승인)이고 처분 대상인 2010년 승인 사업이 아니므로 doneBeforeAct로 옮기지 않았다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -172,8 +172,6 @@ structure World where
   assessedBeforeReturn : Bool
   -- 그 명의 회복이 확정된 사해행위취소 판결에 따른 원상회복이다(`returnDate`가 회복된 날이다).
   restoredByRescission : Bool
-  -- 명의신탁자가 아닌 제3자에게 그 주식을 매도했다.
-  soldToThird : Bool
   -- 등기의 목적: 채권자의 채권을 담보할 목적으로 채무자 소유 재산의 명의를 채권자(여럿이면 그 대표) 앞으로 옮긴 것이다.
   securityTransfer : Bool
   -- 과세관청이 명의신탁을 처분사유로 하여 상속세 및 증여세법이 아니라 구 국제조세조정에 관한 법률 제21조 제1항
@@ -375,7 +373,7 @@ def Excepted (w : World) : Prop :=
 /-- 구 제2호 본문(제43조 제1항 제2호, 제41조의2 제1항 제2호, 제13557호로 삭제): 1997. 1. 1. 전에 타인 명의로
 명의개서된 주식등을 1998. 12. 31.까지 실제소유자 명의로 전환했다.
 [법리] 실제소유자 명의로 전환한다는 것은 명의신탁자 본인에게 명의를 돌려주는 것이고, 제3자에게 매도해 이전하는
-것은 포함하지 않는다(2003두4300). 그래서 `convertedToTrustor`만 본다(`ThirdPartySaleOnly`이면 전환이 아니다).
+것은 포함하지 않는다(2003두4300). 그래서 `convertedToTrustor`만 본다.
 단서(주주의 특수관계인 명의로 전환하는 경우 등의 제외)는 옮기지 않았다. -/
 def Converted (w : World) : Prop :=
   w.asset = .share ∧
@@ -385,16 +383,6 @@ def Converted (w : World) : Prop :=
     (match w.convertedToTrustor with
      | some c => 19970101 ≤ c ∧ c ≤ 19981231
      | none => False)
-
-/-- 명의신탁자 본인 명의로 되돌리지 않고 제3자에게 매도했을 뿐이다(2003두4300의 사실관계). -/
-def ThirdPartySaleOnly (w : World) : Prop :=
-  w.soldToThird = true ∧ w.convertedToTrustor = none
-
-/-- [법리] 제3자에게 매도했을 뿐이면 유예기간 실명전환이 아니다(2003두4300). -/
-theorem not_converted_of_third_party_sale (w : World) (h : ThirdPartySaleOnly w) : ¬ Converted w := by
-  intro c
-  have := c.2.2
-  simp [h.2] at this
 
 /-! ## 법리상 적용 배제 사유 -/
 
@@ -455,7 +443,8 @@ def VoidExcluded (w : World) : Prop :=
   Lacks w 4283 19910101 ∧ w.registrationVoid ∧ ¬ w.voidClaimBarred
 
 /-- [법리] 담보 목적 등기의 배제: 채권자들의 채권을 담보할 목적으로 채무자 소유 부동산의 소유명의가 채권자(대표) 앞으로
-이전된 것이면 채권자들은 소유권이 아니라 담보권을 가질 뿐이어서 증여의제 규정이 적용되지 않는다(86누517, 85누934).
+이전된 것이면 채권자들은 소유권이 아니라 담보권을 가질 뿐이어서 증여의제 규정이 적용되지 않는다(85누934 s13~s15, 이를 따른 86누517.
+두 판결은 같은 건물에 관한 것이다).
 부동산에 관한 판결이므로 토지·건물에만 쓴다. 담보 목적이 있었는지 다투어지면 사실인정이 먼저다(90누530). -/
 def SecurityOnly (w : World) : Prop :=
   (w.asset = .land ∨ w.asset = .building) ∧ w.securityTransfer = true
@@ -485,7 +474,6 @@ theorem not_returned_of_assessed (w : World) (h : w.assessedBeforeReturn = true)
   intro r
   have := r.2.2.1
   simp [h] at this
-
 
 /-- 타인 명의 등기형의 본문 요건을 갖추면 증여의제 본문에 해당한다. -/
 theorem deemed_of_nameLent (w : World) (h : NameLent w) : Deemed w := Or.inl h
@@ -560,7 +548,6 @@ def World.base : World where
   returnDate := none
   assessedBeforeReturn := false
   restoredByRescission := false
-  soldToThird := false
   securityTransfer := false
   intlLevyOnTrust := false
   intlLawBefore := none

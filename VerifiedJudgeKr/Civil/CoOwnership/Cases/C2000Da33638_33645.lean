@@ -27,13 +27,18 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고가 이 사건 계쟁 토지를 원고와의 협의 없이 배타적으로 점유·사용하고 있으므로" -/
   f1 : w.exclusive = some true
-  /-- [s17] 원문: "그 중 165/287 지분에 관한 취득시효가 완성되어 위 지분에 관하여 원고로부터 소유권이전등기를 받을 수 있는 지위에 있으므로" -/
+  /-- [s17] 원문: "그 중 165/287 지분에 관한" -/
   f2 : w.prescribedShare = some (.frac 165 287)
   /-- [s12] 원문: "단독소유자가 됨으로써 취득한 122/287 지분은 피고의 취득시효가 완성된 후 시효취득에 따른 소유권이전등기를 경료하기 전에" -/
   f3 : w.residualShare = some (.frac 122 287)
 
-theorem holding (w : World) (hf : Findings w) : PrescriberKeeps w := by
-  exact ⟨hf.f1, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, _, hf.f3, by simp [Holding.Minority, Share.Minority]⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "20년 이상 평온·공연하게 자주점유함으로써 그 중 165/287 지분에 관한 취득시효가 완성되어" -/
+  a1 : w.prescriptionDone
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PrescriberKeeps w := by
+  exact ⟨hf.f1, ha.a1, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, _, hf.f3, by simp [Holding.Minority, Share.Minority]⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +47,11 @@ def model : World :=
   { World.base with
     exclusive := some true
     prescribedShare := some (.frac 165 287)
-    residualShare := some (.frac 122 287) }
+    residualShare := some (.frac 122 287)
+    prescriptionDone := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

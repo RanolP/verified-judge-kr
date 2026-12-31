@@ -281,9 +281,9 @@ structure World where
   nonAppellantsTried : Option Bool
   /-- 상대방이 다른 사람과 공동으로(건물의 공동소유자로서 등) 공유물을 점유·사용했다. -/
   jointlyUsed : Option Bool
-  /-- 상대방(점유자)이 점유취득시효의 완성으로 이전등기를 받을 수 있는 지위에 있는 지분. -/
+  /-- 상대방(점유자)이 점유취득시효로 이전등기를 받겠다는 지분. 시효가 완성되었는지는 `prescriptionDone`으로 받는다. -/
   prescribedShare : Option Holding
-  /-- 상대방이 그 등기를 마치면 청구인에게 남을 지분(시효완성 뒤에 취득해 상대방이 시효로 대항할 수 없는 지분). -/
+  /-- 상대방의 점유가 20년이 된 뒤에 청구인이 취득한 지분(상대방이 위 등기를 마치면 청구인에게 남을 지분). -/
   residualShare : Option Holding
   /-- 분할(경매)을 명한 목적물에 공유물이 아닌 물건이 들어 있다. -/
   nonCommonIncluded : Option Bool
@@ -305,6 +305,8 @@ structure World where
   -- 평가적 원시 술어
   /-- [평가] 상대방 쪽의 점유·사용이 공유자들에 대한 부당이득이 된다(성립 자체. 채무자 사이의 관계는 말하지 않는다). -/
   gainEstablished : Prop
+  /-- [평가] `prescribedShare`에 관한 상대방의 점유취득시효가 완성되었다(자주점유 등). -/
+  prescriptionDone : Prop
   /-- [평가] 허락받지 않은 제3자에게 공유자들에게 대항할 점유·사용 권원이 있다. -/
   partyTitle : Prop
   /-- [평가] 상대방의 사용이 관리의 범위를 넘어 처분·변경에 이른다(나대지에 건물을 새로 지은 경우 등). -/
@@ -624,9 +626,20 @@ def MethodUnlawful (w : World) : Prop :=
 def Severed (w : World) : Prop :=
   w.claimantLeftWithOpponent = some false ∧ (w.sameSideLeft = some false ∨ w.leftOpposed = some false)
 
-/-- 명한 분할 방법이 적법하다. 경매는 가격배상으로 풀 수 있는 경우가 아니어야 한다(제269조 제2항의 보충성). -/
+/-- 분할을 명한 목적물이 분할의 대상을 넘었다. 제268조·제269조는 공유물의 분할을 정한다.
+[법리] 분할의 대상이 되는 것은 어디까지나 공유물이다(98다17183, 2002다4580). -/
+def BeyondCommon (w : World) : Prop := w.method = some .auction ∧ w.nonCommonIncluded = some true
+
+/-- 경매에 의한 분할을 할 수 없는 건물에 경매를 명했다. 민사집행법 제81조 제1항 제2호 단서는 미등기 건물의 경매신청에
+건축허가나 건축신고를 증명할 서류를 붙이게 하고, 제274조 제1항·제268조가 이를 공유물분할을 위한 경매에도 쓰게 한다.
+[법리] 그래서 허가도 신고도 없이 지은 미등기 건물은 경매로 분할할 수 없다(2011다69190 s13. 조문은 붙일 서류만 말한다). -/
+def AuctionUnavailable (w : World) : Prop :=
+  w.method = some .auction ∧ w.buildingRegistered = some false ∧ w.buildingPermitted = some false
+
+/-- 명한 분할 방법이 적법하다. 경매는 가격배상으로 풀 수 있는 경우가 아니어야 한다(제269조 제2항의 보충성).
+공유물이 아닌 것까지 경매하거나 경매할 수 없는 건물이면 적법하지 않다(2027-01에 더한 조건). -/
 def MethodLawful (w : World) : Prop :=
-  (w.method = some .auction ∧ AuctionAllowed w ∧ ¬ CompensationAllowed w) ∨
+  (w.method = some .auction ∧ AuctionAllowed w ∧ ¬ CompensationAllowed w ∧ ¬ BeyondCommon w ∧ ¬ AuctionUnavailable w) ∨
   (w.method = some .compensation ∧ CompensationAllowed w ∧ Severed w) ∨
   (w.method = some .inKind ∧ ¬ AuctionAllowed w ∧ Severed w ∧
     (w.valueMatchesShare = some true ∨ w.moneyAdjusted = some true))
@@ -659,7 +672,8 @@ def MortgageRemains (w : World) : Prop :=
 
 /-! ## 2027-01에 더한 규칙
 
-위의 정의는 바꾸지 않았다. 필드를 더하고 새 술어만 두었다. -/
+위의 정의는 `MethodLawful`의 경매 갈래에 `BeyondCommon`·`AuctionUnavailable`이 아니라는 조건을 더한 것(더 좁힘, 이를 쓰는
+증명은 없다) 말고는 바꾸지 않았다. 그 두 술어는 `MethodLawful` 앞에 있다. -/
 
 /-- 구분소유적 공유에서 상대방의 특정 부분은 인도·철거를 구할 수 없다.
 [법리] 지분권자는 내부관계에서 특정 부분에 한하여 소유권을 취득하고 이를 배타적으로 사용·수익한다(93다42986).
@@ -686,14 +700,10 @@ def JointGainWhole (w : World) : Prop := w.jointlyUsed = some true ∧ w.gainEst
 /-- 과반수 지분의 시효를 완성한 점유자에게 점유배제(인도·철거)를 구할 수 없다.
 [법리] 시효완성 당시의 공유자 일부로부터 과반수에 미치지 못하는 지분을 취득한 사람은, 나머지 과반수 지분에 관하여
 이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586).
-점유자의 사용이 관리의 범위를 넘지 않는다는 것은 말하지 않는다(약한 목표). -/
+시효가 완성되었는지는 판단으로 받는다. 점유자의 사용이 관리의 범위를 넘지 않는다는 것은 말하지 않는다(약한 목표). -/
 def PrescriberKeeps (w : World) : Prop :=
-  w.exclusive = some true ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧
+  w.exclusive = some true ∧ w.prescriptionDone ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧
     ∃ r, w.residualShare = some r ∧ r.Minority
-
-/-- 분할을 명한 목적물이 분할의 대상을 넘었다. 제268조·제269조는 공유물의 분할을 정한다.
-[법리] 분할의 대상이 되는 것은 어디까지나 공유물이다(98다17183, 2002다4580). -/
-def BeyondCommon (w : World) : Prop := w.method = some .auction ∧ w.nonCommonIncluded = some true
 
 /-- 등기명의인이 공유자일 때, 다른 공유자의 지분에 관해서도 보존행위로 말소를 구할 수 있다.
 [법리] 공유자(공동상속인) 한 사람은 등기명의인의 지분을 뺀 나머지 전부의 말소를 구할 수 있다(87다카961, 81다464).
@@ -709,12 +719,6 @@ def SoloOthersPart (w : World) : Prop :=
 def DepositBarred (w : World) : Prop :=
   w.claimantCoOwner = some true ∧ w.party = some .coOwner ∧ w.leasedByParty = some true ∧
     w.leaseConsented = some false ∧ w.moneySought = some .depositShare
-
-/-- 경매에 의한 분할을 할 수 없는 건물에 경매를 명했다. 민사집행법 제81조 제1항 제2호 단서는 미등기 건물의 경매신청에
-건축허가나 건축신고를 증명할 서류를 붙이게 하고, 제274조 제1항·제268조가 이를 공유물분할을 위한 경매에도 쓰게 한다.
-그래서 허가도 신고도 없이 지은 미등기 건물은 경매로 분할할 수 없다(2011다69190 s13이 같은 조문들에서 끌어낸 결론). -/
-def AuctionUnavailable (w : World) : Prop :=
-  w.method = some .auction ∧ w.buildingRegistered = some false ∧ w.buildingPermitted = some false
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -842,6 +846,7 @@ def World.base : World where
   buildingRegistered := none
   buildingPermitted := none
   gainEstablished := False
+  prescriptionDone := False
   partyTitle := False
   useExceedsManagement := False
   isManagement := False
@@ -954,8 +959,17 @@ example : ¬ JointGainWhole { World.base with jointlyUsed := some true } := by
 /-- 시효를 완성한 지분이 꼭 2분의 1이면 과반수 지분권자가 될 지위가 아니다. -/
 example : ¬ PrescriberKeeps { World.base with
     exclusive := some true, prescribedShare := some (.frac 1 2), residualShare := some (.frac 1 2) } := by
-  rintro ⟨_, ⟨s, hs, hm⟩, _⟩
+  rintro ⟨_, _, ⟨s, hs, hm⟩, _⟩
   cases hs; exact absurd hm (by simp [Holding.Majority, Share.Majority])
+/-- 시효가 완성되지 않았으면 막지 못한다. -/
+example (w : World) (h : ¬ w.prescriptionDone) : ¬ PrescriberKeeps w := fun k => h k.2.1
+/-- 공유물 아닌 것까지 경매하거나 경매할 수 없는 건물을 경매하면 적법한 방법이 아니다. -/
+example (w : World) (h : BeyondCommon w ∨ AuctionUnavailable w) : ¬ MethodLawful w := by
+  have m : w.method = some .auction := h.elim (·.1) (·.1)
+  rintro (⟨_, _, _, h1, h2⟩ | ⟨m', _⟩ | ⟨m', _⟩)
+  · exact h.elim h1 h2
+  · rw [m] at m'; cases m'
+  · rw [m] at m'; cases m'
 /-- 공유물만 경매에 부쳤으면 대상을 넘지 않았다. -/
 example : ¬ BeyondCommon { World.base with method := some .auction, nonCommonIncluded := some false } := by
   simp [BeyondCommon]

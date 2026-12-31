@@ -21,34 +21,25 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s11] 원문: "파기를 면할 수 없다"
+
+**미증명** (rule_gap): [규칙 추가 검토에서 내림] 다툼은 봉사료가 원고의 용역에 대한 대가인지, 독립된 사업자(캐디)의 대가를 대신 받아 전달한 것인지였다. 구분해 받지 않았으면 넣는다는 규칙은 영 제48조 제1항이 요구하는 대가관계를 따지지 않아 그 다툼을 건너뛰고, 공공요금 대행 법리(96누13, 2007두9778)의 요건을 다른 돈에 넓힌 것이다. 대가관계가 있다는 법원의 판단(s9, s10)은 곧 결론이라 전제로 받지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "정액의 봉사료를 회비에 가산하여 시설이용료와 함께 그 총액을 골프연습장 사용자로부터 일괄하여 납부받았고" -/
-  f1 : w.item = .collectedForWorkers
-  /-- [s9] 원문: "시설이용료와 봉사료를 구분하여 납부받지 않았던 사실" -/
-  f2 : w.billedApartFromPrice = some false
+  f1 : w.item = .tip
   /-- [s9] 원문: "그 영수증에는 봉사료를 별도로 기재하지 않는 사실이 인정되는바" -/
-  f3 : w.statedSeparately = some false
-
-theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp only [Included, hf.f1]
-  refine ⟨?_, Or.inl ?_⟩
-  · intro h; have := h.2.1; simp [hf.f3] at this
-  · simp [SeparatelyCollected, hf.f2]
-
-#assert_no_extra_axioms holding
+  f2 : w.statedSeparately = some false
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .collectedForWorkers
-    billedApartFromPrice := some false
+    item := .tip
     statedSeparately := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -216,13 +216,13 @@ structure World where
   urbanDay : Option Date := none
   /-- 주식 발행법인이 중소기업 기준을 넘어 중소기업에 해당하지 않게 된 연도(규모의 확대로). -/
   smeOutgrownYear : Option Nat := none
+  /-- 중소기업 기준을 넘은 뒤 유예기간 중에 그 법인이 다른 기업을 흡수합병했다. -/
+  graceMerged : Option Bool := none
+  /-- [평가] 그때 흡수합병한 상대 기업은 중소기업이다. -/
+  mergedFirmIsSme : Prop := False
   /-- 주식 양도일이 속하는 사업연도(역년). -/
   shareYear : Option Nat := none
-  /-- 양도자가 매수했으나 등기만 명의수탁자 앞으로 한 주택들: (수탁자 앞 등기일, 양도자 앞으로 등기를 옮긴 날)의 쌍. -/
-  nomineeHouse : Date × Date → Prop := fun _ => False
-  /-- [평가] 그 주택들의 매매계약 당사자는 수탁자가 아니라 양도자(명의신탁자)다. -/
-  trustorIsBuyer : Prop := False
-  /-- 뒤에 취득해 2주택이 되게 한 주택이 기존 주택과 다른 시·군에 있다. -/
+  /-- 1세대가 가진 두 주택이 서로 다른 시·군에 있다(거짓이면 같은 시·군에 있다). -/
   otherCity : Option Bool := none
   /-- [평가] 취학·근무상의 형편·질병의 요양 등 부득이한 사유로 주거를 옮기려고 그 주택을 취득했다. -/
   forcedMove : Prop := False
@@ -499,20 +499,11 @@ def UrbanFarmNonBiz (w : World) : Prop :=
 * 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 중소기업인지로 정한다(구 소득세법 시행령 제167조의8, 2008. 12. 31. 개정 전).
 * 규모의 확대로 중소기업에 해당하지 않게 되면 그 다음 연도부터 3년간은 중소기업으로 본다(구 중소기업기본법 제2조 제3항 본문).
 * [법리] 단서(합병 등으로 해당하지 않게 된 경우)는 중소기업이 그 사유로 중소기업에 해당하지 않게 된 경우의 규정이므로, 이미 유예기간에
-  있는 기업이 다른 중소기업을 흡수합병해도 유예가 실효되지 않는다(2012두17520 s11·s12). 그래서 합병은 요건에 넣지 않았다. -/
+  있는 기업이 다른 중소기업을 흡수합병해도 유예가 실효되지 않는다(2012두17520 s11·s12). 판결은 중소기업을 합병한 경우만 말하므로
+  중소기업 외의 기업과 합병한 경우는 넣지 않는다. -/
 def GraceLowRate (w : World) : Prop :=
-  ∃ o y, w.smeOutgrownYear = some o ∧ w.shareYear = some y ∧ 2000 ≤ o ∧ y ≤ 2008 ∧ o < y - 1 ∧ y - 1 ≤ o + 3
-
-/-- 양도일 `t`에 양도자가 등기만 수탁자 앞으로 해 둔 주택이 `k`채 이상이다. -/
-def NomineeHeld (w : World) (t : Date) (k : Nat) : Prop :=
-  ∃ l : List (Date × Date), l.Nodup ∧ l.length = k ∧ ∀ x ∈ l, w.nomineeHouse x ∧ x.1 ≤ t ∧ t < x.2
-
-/-- 명의신탁한 주택을 넣어 1세대 `n`주택 이상이다(시행령 제167조의3 제1항 본문). 양도한 주택 1채는 양도자의 것이다.
-[법리] 계약에 따른 법률효과를 직접 받는 매수인이 명의신탁자면 3자 간 등기명의신탁이고(2010다52799), 그 주택은 명의신탁자가
-소유하는 것으로 보아 주택 수를 센다(2016두43091 s14·s20). 각 호의 제외 주택은 다루지 않는다. -/
-def NomineeMultiHouse (w : World) (n : Nat) : Prop :=
-  w.asset = .realEstate ∧ w.housing = true ∧ w.trustorIsBuyer ∧
-    ∃ t k, w.transferDate = some t ∧ NomineeHeld w t k ∧ MultiInForce n t w.inRegulatedArea ∧ n ≤ 1 + k
+  (w.graceMerged = some false ∨ (w.graceMerged = some true ∧ w.mergedFirmIsSme)) ∧
+    ∃ o y, w.smeOutgrownYear = some o ∧ w.shareYear = some y ∧ 2000 ≤ o ∧ y ≤ 2008 ∧ o < y - 1 ∧ y - 1 ≤ o + 3
 
 /-- 부득이한 사유로 다른 시·군으로 주거를 옮기려고 1주택을 취득해 2주택이 된 경우의 제외(시행령 제167조의10 제1항 제3호)의 요건 일부.
 [법리] 기존 주택과 다른 시·군에 새 주택을 더 취득한 경우여야 하고, 같은 시·군의 두 주택을 취득했다가 하나를 판 경우는 아니다

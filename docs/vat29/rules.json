@@ -47,9 +47,7 @@
   "LateChargeInBase",
   "GrantExcluded",
   "TipExcluded",
-  "MileageRuleInForce",
-  "SeparatelyCollected",
-  "OtherDealUsable"
+  "MileageRuleInForce"
  ],
  "doctrines": {
   "notConsideration": {
@@ -139,14 +137,6 @@
    "text": "공급자가 수금수수료를 대금에 넣어 값을 정했으면 그 금액은 공급한 재화의 대가의 일부이고, 수금을 대행한 본사가 직접 수금해 그 금액을 자기 수입으로 하더라도 공급자가 별개의 수금 용역에 대가를 치른 것일 뿐 과세표준에서 빠지지 않는다.",
    "sources": [
     "86누874"
-   ]
-  },
-  "otherDeal": {
-   "text": "특수관계자와의 거래에서 시가는 특수관계 없는 자와의 정상적인 거래에서 형성되는 가격이고, 실례가 없어 다른 거래의 가격 등으로 산정할 때는 위치·주위환경·이용상황·용도·면적 등 가격을 형성하는 요인을 참작해야 한다.",
-   "sources": [
-    "86누525",
-    "87누181",
-    "96누13"
    ]
   }
  },

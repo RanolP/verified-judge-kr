@@ -745,17 +745,6 @@
       "how": "undisturbed",
       "note": "제1심의 \"처분의 경위\"(다툼 없는 사실)를 원심이 그대로 인용했고(a15), 상고이유는 부담부증여의 양도가액 산정 방법에 관한 법리만 다투었다."
      }
-    },
-    {
-     "name": "f8",
-     "src": "b13",
-     "quote": "양도가액은 '증여시의 기준시가 × (채무액/증여가액)'에 의하여",
-     "prop": "w.assessed = .estimated",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "제1심의 \"처분의 경위\"(다툼 없는 사실)를 원심이 그대로 인용했고(a15), 상고이유는 부담부증여의 양도가액 산정 방법에 관한 법리만 다투었다."
-     },
-     "note": "실지거래가액 사유가 있는 자산인데 실지거래가액을 확인할 수 없다고 하여 기준시가로 정한 처분이므로 추계로 적었다(Rules.lean의 Basis.estimated)."
     }
    ],
    "assessments": [],
@@ -764,13 +753,13 @@
     "gift_debt"
    ],
    "status": "proved",
-   "model": "transferDate := some 20031124\nassessDate := some 20040302\nburdenedGift := true\ninDesignatedArea := true\ntransferUsed := some .standard\nacqUsed := some .standard\nassessed := .estimated",
+   "model": "transferDate := some 20031124\nassessDate := some 20040302\nburdenedGift := true\ninDesignatedArea := true\ntransferUsed := some .standard\nacqUsed := some .standard",
    "same_case_doctrine": [
     "gift_debt"
    ],
-   "note": "실지양도가액을 확인할 수 없다는 판단(s10)을 전제로 받지 않고 부담부증여라는 사실과 법리(s8)에서 끌어냈다. 매매사례가액·감정가액이 없다는 점과 채무액 비율 안분(시행령 제159조)은 말하지 않아 약한 목표다.",
+   "note": "실지양도가액을 확인할 수 없다는 판단(s10)을 전제로 받지 않고 부담부증여라는 사실과 법리(s8)에서 끌어냈다. 매매사례가액·감정가액이 없다는 점과 채무액 비율 안분(시행령 제159조)은 말하지 않아 약한 목표다. 과세관청이 추계라고 밝힌 구절은 없어(제1심은 기준시가로 산정했다고만 적었다) 처분을 추계로 옮기지 않았다.",
    "goal": "GiftEstimateOpen w ∧ PairOk w",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f3⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f1]⟩\nhave hK : DealKind w := .designatedArea hD (by simp [LawHas, Has, hf.f1]) hf.f4\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, hf.f5] at this\nexact ⟨⟨hf.f8, by simp [LawHas, Has, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,\n  by simp [LawHas, Has, hf.f1], Or.inr ⟨hf.f6, hf.f7⟩⟩"
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f3⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f1]⟩\nhave hK : DealKind w := .designatedArea hD (by simp [LawHas, Has, hf.f1]) hf.f4\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, hf.f5] at this\nexact ⟨⟨by simp [LawHas, Has, hf.f1], by simp [DecLacks, Lacks, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,\n  by simp [LawHas, Has, hf.f1], Or.inr ⟨hf.f6, hf.f7⟩⟩"
   }
  ],
  "lower_sources": [

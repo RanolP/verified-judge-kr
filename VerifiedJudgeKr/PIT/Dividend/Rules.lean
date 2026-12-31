@@ -216,11 +216,11 @@ theorem not_dividend_of_partnership (w : World) (h : PartnershipExitIncome w) : 
 
 /-- [법리] 과세권의 행사는 원칙적으로 자국 통화를 기준으로 하므로, 비거주자인 외국법인의 국내원천소득인 의제배당소득금액은
     조약이나 국내법에 특별한 규정이 없는 한 원화를 기준으로 산정한다(2000두3924 s7). 국제조세조정에관한법률 제17조가
-    시행된 1997. 1. 1. 전의 사유로 한정한다(같은 판결 s9). 조약에 특별한 규정이 없다는 것까지는 말하지 않는다(약한 목표). -/
+    시행된 1997. 1. 1. 전의 사유로 한정한다(같은 판결 s9). 판결이 든 조문이 제17조 제2항 제1호(소각·감자)뿐이라
+    해산·합병에는 쓰지 않는다. 조약에 특별한 규정이 없다는 것까지는 말하지 않는다(약한 목표). -/
 def KrwBasis (w : World) : Prop :=
   w.foreignHolder = true ∧
-    (w.event = some .reduction ∨ w.event = some .liquidation ∨ w.event = some .merger) ∧
-    Before w 19970101
+    w.event = some .reduction ∧ Before w 19970101
 
 /-- 반례 시험: 2007년 이후의 탈퇴, 법인이 준 소득에는 조합 규칙이 서지 않는다. -/
 example : ¬ PartnershipExitIncome { World.base with payer := some .partnershipShare, date := some 20070101 } := by

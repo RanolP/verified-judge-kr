@@ -106,12 +106,6 @@ structure World where
   extDisputes : List ExtDispute := []
   /-- 주무부장관이 사용기간을 그 만료 전으로 소급하여 연장해 주었다. -/
   recognizedRetro : Option Bool := none
-  /-- 재산을 출연받은 날. -/
-  contributedOn : Option Date := none
-  /-- 출연받은 재산의 매각대금(문제된 부분)을 법인의 운영자가 자기 개인통장에 넣었다. -/
-  proceedsDiverted : Option Bool := none
-  /-- 그 돈이 비로소 법인의 장부에 기장된 날(그 전에는 법인의 재산으로 관리되지 않았다). -/
-  returnedOn : Option Date := none
   /-- 출연받은 자가 외국에서 활동하는 단체다. -/
   abroad : Option Bool := none
   /-- [평가] 그 활동이 종교의 보급 기타 교화에 현저히 기여한다. 활동하는 곳이나 단체의 지위 때문에 공익법인등에서 빠지는지는
@@ -196,15 +190,6 @@ def ExtRebutted (w : World) : ExtDispute → Prop
 def RecognitionStands (w : World) : Prop :=
   LongTermExempt w ∧ w.extDisputes ≠ [] ∧ ∀ o, o ∈ w.extDisputes → ExtRebutted w o
 
-/-- 출연받은 재산의 매각대금(문제된 부분)을 사용기간 안에 출연목적에 사용하지 않았다.
-출연목적에 사용하는 것은 정관상 고유목적사업에 직접 쓰거나, 수익사업용·수익용으로 운용해 얻은 소득을 고유목적사업에 쓰는 것이다.
-[법리: purpose_use] 운영자가 개인통장에 넣어 둔 매각대금은 그 어느 것도 아니다(98두342, 91누9046).
-기간은 1990. 12. 31. 대통령령 제13196호로 개정되기 전의 구 상속세법시행령 제3조의2 제7항 제1호의 2년이고(판결문 인용),
-그 기간이 개정 전에 끝난 경우만 옮겼다. 법인 장부에 기장된 날이 기간의 끝보다 뒤여야 한다. -/
-def UnusedInPeriod (w : World) : Prop :=
-  w.proceedsDiverted = some true ∧
-  ∃ c r, w.contributedOn = some c ∧ w.returnedOn = some r ∧ c + 20000 < r ∧ c + 20000 < 19901231
-
 /-- 외국에서 활동하는 단체가 출연받은 재산도 증여세 과세가액에 산입하지 않는다(법 제48조 제1항 본문, 제16조 제1항, 영 제12조 제1호).
 [법리: foreign_entity] 비거주자, 외국에 본점이나 주된 사무소가 있는 비영리법인, 법인격 없는 단체도, 외국에서 하는 사업도
 빠지지 않는다(2025두30806 s17~s23). 단서의 주식 한도 등은 보지 않는다. -/
@@ -248,11 +233,6 @@ example : ¬ TrustRoute { World.base with trustPermit := some true, delegatedOnl
 example : ¬ RecognitionStands { World.base with
     ministerRecognized := some true, usedWithinRecognized := some true, extDisputes := [.lateApplication] } := by
   simp [RecognitionStands, ExtRebutted, World.base]
-/-- 2년 안(1989. 7. 16.까지)에 장부에 올렸으면 서지 않는다. -/
-def diverted (r : Date) : World :=
-  { World.base with proceedsDiverted := some true, contributedOn := some 19870716, returnedOn := some r }
-example : ¬ UnusedInPeriod (diverted 19890716) := by simp [UnusedInPeriod, diverted]
-example : UnusedInPeriod (diverted 19890717) := ⟨rfl, _, _, rfl, rfl, by decide, by decide⟩
 /-- 교화에 현저히 기여한다는 판단이 없으면 서지 않는다. -/
 example : ¬ ForeignReligiousExempt { World.base with recipient := some .religious, abroad := some true } := by
   simp [ForeignReligiousExempt, World.base]

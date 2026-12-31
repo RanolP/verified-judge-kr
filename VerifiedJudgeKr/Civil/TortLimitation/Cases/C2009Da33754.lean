@@ -41,8 +41,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "이 사건 불법행위일인 위 1977. 10. 12." -/
   a1 : w.tortOn 19771012
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotRunFromTort w := by
-  exact ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4)⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.abductedSpecial → NotRunFromTort w := by
+  exact fun hs => ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩
 
 #assert_no_extra_axioms holding
 

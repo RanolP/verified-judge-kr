@@ -29,7 +29,7 @@
    "DefenseBarred w",
    "RefiledInterrupted w",
    "JointInterrupted w",
-   "NotRunFromTort w",
+   "¬ w.abductedSpecial → NotRunFromTort w",
    "RefiledInTime w",
    "¬ CommercialMayApply w"
   ],
@@ -40,7 +40,7 @@
   "¬ ShortLapsed w",
   "¬ LongLapsed w",
   "LongExcluded w",
-  "NotRunFromTort w",
+  "¬ w.abductedSpecial → NotRunFromTort w",
   "RefiledInTime w",
   "¬ CommercialMayApply w"
  ],
@@ -62,7 +62,8 @@
   "pastHistory34",
   "unconstApplies",
   "waived",
-  "serviceInjury"
+  "serviceInjury",
+  "abductedSpecial"
  ],
  "rule_predicates": [
   "PublicMoney",
@@ -199,7 +200,7 @@
    ]
   },
   "abducted_no_run": {
-   "text": "납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로 납북상태가 지속되는 동안은 시효가 진행하지 않는다",
+   "text": "다른 특별한 사정이 없는 한 납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로 납북상태가 지속되는 동안은 시효가 진행하지 않는다",
    "sources": [
     "2009다33754"
    ]

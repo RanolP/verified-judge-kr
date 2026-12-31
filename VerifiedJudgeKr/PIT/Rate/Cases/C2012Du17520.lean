@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: grace_not_lost_by_merger
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2007. 12. 31. 법률 제8825호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 8825
@@ -39,9 +39,16 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2011-12-06 선고 2011구단8065 · b17] 원문: "2007년 귀속 양도소득세를 신고·납부하였다"
   상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
   f5 : w.shareYear = some 2007
+  /-- [s11] 원문: "주식회사 띵소프트를 흡수합병하였다" -/
+  f6 : w.graceMerged = some true
 
-theorem holding (w : World) (hf : Findings w) : GraceLowRate w := by
-  exact ⟨2004, 2007, hf.f4, hf.f5, by decide, by decide, by decide, by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "중소기업인 주식회사 띵소프트" -/
+  a1 : w.mergedFirmIsSme
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : GraceLowRate w := by
+  exact ⟨Or.inr ⟨hf.f6, ha.a1⟩, 2004, 2007, hf.f4, hf.f5, by decide, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +58,12 @@ def model : World :=
     lawBefore := some 8825
     applied := .shareGeneral
     smeOutgrownYear := some 2004
-    shareYear := some 2007 }
+    shareYear := some 2007
+    graceMerged := some true
+    mergedFirmIsSme := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

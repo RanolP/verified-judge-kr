@@ -12,8 +12,7 @@
    "¬ (TimelyRoute w ∨ TrustRoute w)",
    "RevokedBreach w",
    "KnownObstacleBreach w",
-   "OverFivePercent w",
-   "UnusedInPeriod w"
+   "OverFivePercent w"
   ],
   "unlawful": [
    "OldDecedentRoute w",
@@ -35,7 +34,6 @@
   "¬ IncomeShortfall w",
   "¬ SaleDutyApplies w",
   "NotInEstate w",
-  "UnusedInPeriod w",
   "RecognitionStands w",
   "ForeignReligiousExempt w"
  ],
@@ -71,7 +69,6 @@
   "OverFivePercent",
   "ExtRebutted",
   "RecognitionStands",
-  "UnusedInPeriod",
   "ForeignReligiousExempt"
  ],
  "doctrines": {
@@ -141,12 +138,6 @@
    "text": "공익신탁은 신탁법상 법률관계를 전제하므로 재산을 증여하면서 절차의 이행만 타인에게 위임한 관계는 해당하지 않는다",
    "sources": [
     "2012두22706"
-   ]
-  },
-  "purpose_use": {
-   "text": "출연목적에 사용하는 것은 정관상 고유목적사업에 쓰거나 수익용으로 운용해 얻은 소득을 고유목적사업에 쓰는 것이고, 매각대금의 차액을 유용한 것은 해당하지 않는다",
-   "sources": [
-    "98두342"
    ]
   },
   "foreign_entity": {

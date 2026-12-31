@@ -140,13 +140,16 @@
    ],
    "status": "proved",
    "model": "customsDecl := some 20090109\nclaimDate := some 20110311\nrefused := some true",
-   "note": "s15는 원심의 사실인정을 소개하는 문장이고 대법원이 s16에서 그대로 수긍했다. 2년은 구 관세법 제38조의3 제2항의 문언으로 계산했고, 기간이 지난 청구의 거부가 거부처분이 아니라는 것은 2012두27183의 법리다.",
-   "same_case_doctrine": [],
+   "note": "s15는 원심의 사실인정을 소개하는 문장이고 대법원이 s16에서 그대로 수긍했다. 2년은 구 관세법 제38조의3 제2항의 문언으로 계산했다. 그 기간이 주세에도 적용된다는 것(s13)과 기간이 지난 청구의 거부가 거부처분이 아니라는 것(s14)은 이 판결이 말한 법리다. s14가 참조한 2012두27183은 청구권이 없는 경우를 말한다.",
+   "same_case_doctrine": [
+    "expired_refusal"
+   ],
    "assessments": [],
    "goal": "RefusalNotDisposition w",
    "proof": "exact ⟨hf.f3, Or.inr ⟨_, _, hf.f1, hf.f2, by decide, by decide, by decide⟩⟩",
    "doctrines_used": [
-    "no_right_no_disposition"
+    "no_right_no_disposition",
+    "expired_refusal"
    ]
   }
  ]

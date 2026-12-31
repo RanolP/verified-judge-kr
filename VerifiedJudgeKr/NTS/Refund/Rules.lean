@@ -120,9 +120,9 @@ inductive Event
   | debtorInsolvent
   /-- 법령에 대한 해석이 최초의 신고·결정·경정 당시와 달라졌다(다른 사건의 판결, 판례 변경 등). -/
   | interpretationChange
-  /-- 물상보증인이 담보로 제공한 부동산이 경매로 매각된 뒤 채무자의 무자력·파산으로 물상보증인이 구상권을
-  행사할 수 없게 되었다(그 매각에 따른 양도소득세를 다투는 경우). -/
-  | suretyRecourseLost
+  /-- 물상보증인이 담보로 제공한 부동산이 경매로 매각된 뒤 채무자가 파산했다(그 매각에 따른 양도소득세를
+  다투는 경우). 구상권을 실제로 행사할 수 없게 되었는지는 말하지 않는다. -/
+  | suretyDebtorBankrupt
   /-- 그 밖의 사건. -/
   | other
   deriving Repr, DecidableEq
@@ -487,8 +487,9 @@ def Ground (w : World) : Prop :=
   | .interpretationChange => False
   /- [법리] 물상보증인의 구상권은 대위변제의 효과로 생기는 것이고 경매의 대가가 아니므로, 구상권의 행사가 사실상
      불능이라도 양도소득의 성립에 아무 영향이 없다(85누968). 후발적 사유는 과세표준·세액의 산정기초에 변동이 생긴
-     경우여야 하므로(2009두22379) 이 사건은 후발적 사유가 아니다(2020두53699가 두 법리를 이어 같은 결론을 냈다). -/
-  | .suretyRecourseLost => False
+     경우여야 한다(2009두22379). 그래서 채무자의 파산 등으로 구상권을 행사할 수 없게 되었더라도 후발적 사유가 아니라는
+     것은 2020두53699 s13·s14가 처음 말했다. -/
+  | .suretyDebtorBankrupt => False
   | .other => Decree4 w
 
 /-! ## 제2항의 청구기간
@@ -527,9 +528,10 @@ def Lawful (w : World) : Prop := OrdinaryOk w ∨ SubsequentOk w
 /-- 제1항 제1호 "초과할 때" 가운데 매매대금 감액: 신고가 당초 약정대금을 기초로 했고 그 뒤 당사자들이 대금을 그보다
 적게 감액했다. [법리] 당초 약정된 매매대금을 어떤 사정으로 일부 감액하기로 했다면 양도가액은 감액된 대금이다
 (2010두7970). 그래서 신고서의 양도가액이 세법에 따른 양도가액을 넘는다. 필요경비 등 다른 항목은 보지 않고
-양도가액만 견준다(약한 목표). 양도소득세(증권거래세)에 관한 것이다. 청구권자·기간은 말하지 않는다. -/
+양도가액만 견준다(약한 목표). 근거 판결이 양도소득에 관한 것이라 법인세·상속세·증여세에는 쓰지 않는다.
+청구권자·기간은 말하지 않는다. -/
 def OverstatedPrice (w : World) : Prop :=
-  w.subject = .tax ∧ ∃ a r, w.basisAmount = some a ∧ w.reducedAmount = some r ∧ r < a
+  w.subject = .tax ∧ w.levy = .other ∧ ∃ a r, w.basisAmount = some a ∧ w.reducedAmount = some r ∧ r < a
 
 /-- 구하는 것이 제45조의2(제1항이든 제2항이든)의 경정청구로 얻을 수 있는 것이고 그 청구가 적법하다.
 [법리] 과세표준 및 세액의 결정·경정을 구하는 것을 내용으로 하는 제45조의2의 경정청구는 결손금 소급공제에 의한
@@ -540,7 +542,9 @@ def ClaimUnderArticle (w : World) : Prop := SubjectCovered w ∧ Lawful w
 법률 제7582호(2005. 7. 13. 시행) 부칙 제2항은 시행 당시 종전 기간이 지나지 않은 청구에 3년의 개정규정을
 적용한다. 가장 짧은 종전 기간(1년)도 시행일에 지나지 않았으면 과세기간을 따질 것 없이 3년(제12848호 부칙
 제7조의 요건을 갖추면 5년)이다. 그래서 `From2000`(과세기간 종료일·귀속연도)을 요구하지 않는다.
-[법리] 그러면 당초 신고세액도 다툴 수 있다(제22조의2 제1항, 2011두4855). -/
+[법리] 그러면 당초 신고세액도 다툴 수 있다(제22조의2 제1항, 2011두4855).
+[법리] 2008. 1. 1.~2010. 12. 31.의 조문(법률 제8830호)은 결정·경정이 있으면 불복기간 안에 청구하게 했으나, 이는
+증가된 부분에만 적용되고 당초 신고분은 결정이 있었어도 그대로 3년이다. 2012두12822 s19가 처음 말한 해석이다. -/
 def OriginalOpenNoPeriod (w : World) : Prop :=
   (w.levy = .inheritanceOrGift ∨ w.levy = .nominalTrustGift ∨ w.levy = .inheritanceOfGift) ∧
     ∃ b i, BaseDue w b ∧ w.increaseDate = some i ∧ 20050713 ≤ addYears b 1 ∧ i ≤ limit2000 b
@@ -553,13 +557,24 @@ def OriginalOpenNoPeriod (w : World) : Prop :=
 def CustomsLate (w : World) : Prop :=
   ∃ d c, w.customsDecl = some d ∧ w.claimDate = some c ∧ 20040331 ≤ c ∧ c < 20120101 ∧ addYears d 2 < c
 
+/-- 합산배제신고를 한 종합부동산세 납세의무자의 제1항 본문에 따른 경정청구가 기간 안에 있다.
+[법리] 구 종합부동산세법 제8조 제3항의 신고기한까지 합산배제신고서를 낸 납세의무자는 신고납부한 납세의무자와
+마찬가지로 제1항 본문의 통상의 경정청구를 할 수 있다(2017두73068 s15).
+기준일은 그 신고기한인 그해 9. 30.이다(법률 제8235호로 신설된 제3항, 2008년 귀속분부터). -/
+def ExclusionFilerClaim (w : World) : Prop :=
+  w.claimant = .taxpayer ∧ w.exclusionOnTime = some true ∧ w.exclusionTaxPaid = some true ∧
+    SubjectCovered w ∧ ¬ ProvisoApplies w ∧
+    ∃ y c, w.taxYear = some y ∧ 2008 ≤ y ∧ w.claimDate = some c ∧ c ≤ limit2000 (y * 10000 + 930)
+
 /-- 거부하는 회신이 항고소송의 대상이 되는 거부처분이 아니다.
 * [법리] 국세기본법이나 개별 세법에 경정청구권을 인정하는 명문의 규정이 없으면 조리에 의한 경정청구권은 없고,
   세법에 근거하지 않은 청구를 거부한 회신은 거부처분이 아니다(2003두7651, 2004두7993, 2012두27183).
   명문의 근거는 제45조의2의 청구권자(`Standing1`, `Standing2`)만 본다. 개별 세법의 다른 경정청구 규정은 없다고 본다.
-* [법리] 경정청구기간이 지난 뒤의 청구도 같다(2014두44830). 여기서는 관세법 특례의 기간만 옮겼다. -/
+  합산배제신고를 한 종합부동산세 납세의무자도 청구권이 인정되므로(`ExclusionFilerClaim`) 여기서 뺀다.
+* [법리] 경정청구기간이 지난 뒤의 청구도 같다(2014두44830 s14. 거기서 참조한 2012두27183은 청구권이 없는 경우를
+  말할 뿐 기간을 말하지 않는다). 여기서는 관세법 특례의 기간만 옮겼다. -/
 def RefusalNotDisposition (w : World) : Prop :=
-  w.refused = some true ∧ ((¬ Standing1 w ∧ ¬ Standing2 w) ∨ CustomsLate w)
+  w.refused = some true ∧ ((¬ Standing1 w ∧ ¬ Standing2 w ∧ ¬ ExclusionFilerClaim w) ∨ CustomsLate w)
 
 /-- 거부의 처분성 가운데 청구 대상에 관한 부분(약한 목표). 제1항 각 호가 정한 것(과세표준·세액, 결손금액, 환급세액)을
 구하는 청구면 제3항에 따라 과세관청에 결정·경정하거나 이유가 없다고 통지할 의무가 있으므로, 세액이 아니라
@@ -576,15 +591,6 @@ def PleaOpen (w : World) : Prop :=
   w.refusalSuit = some true ∧
     (w.plea = some .notRaisedAtClaim ∨
       (w.plea = some .increaseGround ∧ ∃ f s, w.filedTax = some f ∧ w.soughtTax = some s ∧ s ≤ f))
-
-/-- 합산배제신고를 한 종합부동산세 납세의무자의 제1항 본문에 따른 경정청구가 기간 안에 있다.
-[법리] 구 종합부동산세법 제8조 제3항의 신고기한까지 합산배제신고서를 낸 납세의무자는 신고납부한 납세의무자와
-마찬가지로 제1항 본문의 통상의 경정청구를 할 수 있다(2017두73068 s15).
-기준일은 그 신고기한인 그해 9. 30.이다(법률 제8235호로 신설된 제3항, 2008년 귀속분부터). -/
-def ExclusionFilerClaim (w : World) : Prop :=
-  w.claimant = .taxpayer ∧ w.exclusionOnTime = some true ∧ w.exclusionTaxPaid = some true ∧
-    SubjectCovered w ∧ ¬ ProvisoApplies w ∧
-    ∃ y c, w.taxYear = some y ∧ 2008 ≤ y ∧ w.claimDate = some c ∧ c ≤ limit2000 (y * 10000 + 930)
 
 /-- 제2항의 기간을 잘못된 날부터 세었다. [법리] 후발적 사유의 존재를 이유로 한 청구(법령 해석의 변경을 이유로 한 청구가
 아니다)의 기산점은 특별한 사정이 없는 한 해당 사유가 발생했다는 사실을 안 날이고, 그 사유가 후발적 사유에
@@ -769,11 +775,18 @@ def World.base : World where
 
 /-! ## 2027-01에 더한 규칙의 반례 시험 -/
 
+/-- 법인세에는 쓰지 않는다. -/
+example (w : World) (h : w.levy = .corporate) : ¬ OverstatedPrice w := by simp [OverstatedPrice, h]
+/-- 합산배제신고자의 청구가 기간 안이면 청구권이 없다는 이유로 거부처분이 아니라고 하지 못한다. -/
+example (w : World) (h : ExclusionFilerClaim w) (hc : w.customsDecl = none) : ¬ RefusalNotDisposition w := by
+  rintro ⟨_, ⟨_, _, hn⟩ | ⟨d, c, hd, _⟩⟩
+  · exact hn h
+  · rw [hc] at hd; cases hd
 /-- 대금이 줄지 않았으면 초과가 아니다. -/
 example : ¬ OverstatedPrice { World.base with basisAmount := some 100, reducedAmount := some 100 } := by
   simp [OverstatedPrice, World.base]
-/-- 구상권을 행사할 수 없게 된 것은 다른 판단이 모두 있어도 후발적 사유가 아니다. -/
-example (w : World) (h : w.event = .suretyRecourseLost) : ¬ Ground w := by simp [Ground, h]
+/-- 물상보증인의 채무자가 파산한 것은 다른 판단이 모두 있어도 후발적 사유가 아니다. -/
+example (w : World) (h : w.event = .suretyDebtorBankrupt) : ¬ Ground w := by simp [Ground, h]
 /-- 관세법 기간의 마지막 날 청구는 기간을 넘기지 않았고 다음 날은 넘겼다. -/
 example : ¬ CustomsLate { World.base with customsDecl := some 20090109, claimDate := some 20110109 } := by
   rintro ⟨d, c, hd, hc, _, _, h⟩

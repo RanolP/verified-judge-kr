@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: housing_swap
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -43,6 +43,8 @@ structure Findings (w : World) : Prop where
   f7 : w.housingStart = some 19930314
   /-- [s10] 원문: "1993.1.20. 소외 부산직할시도시개발공사 소유인 인접토지인 원심판결 토지 별지 제2목록 기재 6필지 합계 10,986.2평방미터와 교환한 후" -/
   f8 : w.housingSwap = some true
+  /-- [s10] 원문: "주택건설용으로 취득한" -/
+  f9 : w.optionalWelfare = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -50,7 +52,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.swapFit
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Removed w := by
-  exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, hf.f9, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))
 
 #assert_no_extra_axioms holding
 
@@ -64,7 +66,7 @@ def model : World :=
     swapFit := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

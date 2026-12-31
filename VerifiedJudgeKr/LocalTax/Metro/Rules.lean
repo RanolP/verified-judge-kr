@@ -554,7 +554,8 @@ def Excepted (w : World) : Prop :=
 
 /-- 공장의 승계취득이다: 기존 공장의 토지·건축물·생산설비를 포괄적으로 양수한 것(구 시행규칙 제47조 제7호,
 내무부령 1977. 11. 24. 개정 전후로 같은 뜻. 1982. 3. 25. 개정은 "기계설비 및 동력장치 등 모두"를 덧붙였다).
-흡수합병은 소멸회사의 재산을 포괄하여 승계하므로(상법 제530조 제2항·제235조) 이에 든다(81누189 s34). -/
+[법리] 흡수합병은 소멸회사의 재산을 포괄하여 승계하므로(상법 제530조 제2항·제235조) 이에 든다. 합병을 승계취득이라고
+한 판결은 81누189(s34)뿐이다. -/
 def FactoryTakeover (w : World) : Prop :=
   w.factoryOrigin = some .whole ∨ w.factoryOrigin = some .merger
 
@@ -581,16 +582,20 @@ def ResaleFree (w : World) : Prop :=
   OldRegime w ∧ ((∃ a, w.decreeAsOf = some a ∧ a < 10663) ∨ Off w 10663 19820101) ∧ w.builtToSell = some true
 
 /-- [법리] 대도시 내의 법인이 설립 후 5년 이내에 대도시 내의 공유 부동산을 분할함에 따라 하는 등기는 등록세 중과 대상이
-아니다(2010두19812 s9). 등록세 체계(구 제138조)에만 둔다. -/
+아니다(2010두19812 s9). 그 판결이 해석한 문언("설립 후 5년 이내에 취득하는 일체의 부동산 등기", 대통령령 제11751호
+1985. 8. 26.~)과 설립 후 5년 이내에 한 등기, 대도시 안의 부동산에만 둔다. -/
 def PartitionFree (w : World) : Prop :=
-  OldRegime w ∧ w.eventKind = .establishment ∧ w.coOwnerPartition = some true
+  OldRegime w ∧ On w 11751 19850826 ∧ w.eventKind = .establishment ∧
+    (∃ e r, w.eventDate = some e ∧ w.regDate = some r ∧ e ≤ r ∧ r ≤ e + 50000) ∧
+    (∃ p, w.propPlace = some p ∧ InMetro w p) ∧ w.coOwnerPartition = some true
 
 /-- 등록된 주택건설사업자가 주택건설용으로 취득·등기하고 취득 후 3년 이내에 주택건설에 착공한 부동산이다
-(구 시행령 제101조 제1항 제5호, 대통령령 제11399호 1984. 4. 6.~).
-[법리] 그대로 착공하는 것이 토지의 효율적 이용에 적합하지 않아 일부를 인접 토지와 교환하고 나머지와 교환받은 토지를
+(구 시행령 제101조 제1항 제5호, 대통령령 제11399호 1984. 4. 6.~). "주택건설용"이어야 하므로 필수시설이 아닌
+복리시설용 부동산(`OutsideHousingUse`)은 뺀다.
+[법리] 토지가 남의 인접 토지와 섞여 있고 그대로 착공하는 것이 토지의 효율적 이용에 적합하지 않아 일부를 인접 토지와 교환하고 나머지와 교환받은 토지를
 한 택지로 하여 3년 이내에 착공한 경우도 같다(95누2395 s9). -/
 def HousingStarted (w : World) : Prop :=
-  w.tax = .registration ∧ w.housing = true ∧
+  w.tax = .registration ∧ w.housing = true ∧ w.optionalWelfare = false ∧
     (∃ a s, w.acqDate = some a ∧ w.housingStart = some s ∧ 19840406 ≤ a ∧ a ≤ s ∧ s ≤ a + 30000) ∧
     (w.housingSwap = some false ∨ (w.housingSwap = some true ∧ w.swapFit))
 

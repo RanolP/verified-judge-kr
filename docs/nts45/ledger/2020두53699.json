@@ -176,9 +176,9 @@
     {
      "name": "f1",
      "src": "s22",
-     "quote": "물상보증인인 원고가 담보로 제공한 이 사건 토지가 경매절차에서 매각된 다음 채무자 주식회사 마아테크놀러지의 파산으로 원고의 구상권 행사가 불가능하게 되었더라도",
-     "prop": "w.event = .suretyRecourseLost",
-     "note": "매각(s19)과 파산선고(s21)는 인정사실로도 적혀 있다."
+     "quote": "물상보증인인 원고가 담보로 제공한 이 사건 토지가 경매절차에서 매각된 다음 채무자 주식회사 마아테크놀러지의 파산으로",
+     "prop": "w.event = .suretyDebtorBankrupt",
+     "note": "매각(s19)과 파산선고(s21)는 인정사실로도 적혀 있다. 구상권 행사가 불가능하게 되었다는 부분은 \"되었더라도\"라고 해서 옮기지 않았다."
     },
     {
      "name": "f2",
@@ -200,15 +200,17 @@
     }
    ],
    "status": "proved",
-   "model": "event := .suretyRecourseLost\neventDate := some 20200630\ndetermined := true\ntaxYear := some 2016",
-   "same_case_doctrine": [],
+   "model": "event := .suretyDebtorBankrupt\neventDate := some 20200630\ndetermined := true\ntaxYear := some 2016",
+   "same_case_doctrine": [
+    "surety_recourse"
+   ],
    "assessments": [],
    "goal": "¬ SubsequentOk w",
    "proof": "exact not_subsequent_of_not_ground w (by simp [Ground, hf.f1])",
    "doctrines_used": [
     "surety_recourse"
    ],
-   "note": "부과처분 취소소송에서 후발적 사유를 주장한 사건이라 경정청구일은 없다. 85누968과 2009두22379의 법리를 이어 만든 규칙으로 증명했다. 두 법리를 이어 후발적 사유가 아니라고 한 것은 이 판결이 처음이다(s13, s14)."
+   "note": "부과처분 취소소송에서 후발적 사유를 주장한 사건이라 경정청구일은 없다. 85누968과 2009두22379의 법리를 이어 후발적 사유가 아니라고 한 것은 이 판결이 처음이라(s13, s14) 이 판결의 법리로 센다."
   }
  ]
 }

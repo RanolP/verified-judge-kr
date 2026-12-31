@@ -127,7 +127,7 @@
     "prescription_time"
    ],
    "goal": "TimeBarred w",
-   "proof": "refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩\n· simp only [AcquiredOn, hf.f3]\n  exact ⟨ha.a1, hf.f4⟩\n· rw [hf.f2]\n  intro h\n  cases h"
+   "proof": "refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩\n· simp only [AcquiredOn, hf.f3]\n  exact ⟨ha.a1, hf.f4, by decide⟩\n· rw [hf.f2]\n  intro h\n  cases h"
   }
  ]
 }

@@ -98,9 +98,7 @@
    "old_expect": "lawful",
    "old_note": "원고는 1987. 7. 16. 출연받은 토지 15필지를 처분허가(대금 용도: 학교시설자금)를 받아 1987. 9. 12.경부터 1988. 9. 29.경까지 합계 2,414,458,000원에 매도했는데, 차액 356,516,130원은 출연자 중 1인인 이사장이 개인 통장에 입금했고 과세처분 뒤 관할 관청의 시정지시가 있자 1990. 7. 11. 비로소 장부에",
    "court_conclusion": "lawful",
-   "doctrines_used": [
-    "purpose_use"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s10",
     "quote": "위 차액금을 원고법인의 출연목적에 사용되지 않았다고 한 결론은 정당"
@@ -111,34 +109,14 @@
      "src": "s9",
      "quote": "교육기관을 운영하는 사업을 하는 원고법인",
      "prop": "w.recipient = some .school"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "원고법인이 1987.7.16. 사립학교법상의 수익용 기본재산으로서 출연받은",
-     "prop": "w.contributedOn = some 19870716"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "이사장인 소외인이 그의 개인통장에 입금하고",
-     "prop": "w.proceedsDiverted = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "1990.7.11.에 비로소 원고법인의 장부에 기장하였다면",
-     "prop": "w.returnedOn = some 19900711",
-     "note": "같은 문장이 \"원심이 적법하게 확정한 바와 같이\"라고 했다."
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "recipient := some .school\ncontributedOn := some 19870716\nproceedsDiverted := some true\nreturnedOn := some 19900711",
-   "same_case_doctrine": [],
-   "goal": "UnusedInPeriod w",
-   "proof": "exact ⟨hf.f3, _, _, hf.f2, hf.f4, by decide, by decide⟩",
-   "note": "매각대금의 차액 356,516,130원에 관한 것이다. \"사용하지 않았다\"는 판단을 전제로 받지 않고, 개인통장 입금과 장부에 오른 날에서 끌어낸다. 98두342는 매각대금의 차액을 유용한 거의 같은 사안에서 같은 정의를 썼다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 이사장이 개인통장에 넣은 매각대금 차액을 출연목적에 사용했는지(수익용으로 운용했는지)다. 일반 법리(s8)는 무엇이 사용인지만 정하고, 개인통장 입금과 늦은 장부 기장이 사용이 아니라는 말은 이 사건 적용 문장(s9)뿐이다. 98두342도 유용했다는 인정에 그 뜻을 적용했을 뿐이라 일반 규칙이 없다. ‘사용하지 않았다’를 전제로 받으면 결론의 반복이다.",
+   "model": "recipient := some .school",
+   "same_case_doctrine": []
   }
  ]
 }

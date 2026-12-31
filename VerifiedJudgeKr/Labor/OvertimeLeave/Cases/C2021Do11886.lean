@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.requested = some true
   /-- [s14] 원문: "피고인이 시기변경권을 행사하여 휴가를 부여하지 않은 것" -/
   f2 : w.timeChanged = some true
-  /-- [s13] 원문: "시내버스 운송사업의 특성, 공익성 등에 비추어" -/
+  /-- [s28] 원문: "이 사건 회사가 운행하는 노선버스" -/
   f3 : w.routeBus = some true
   /-- [s22] 원문: "체결한 단체협약은 ‘근로자는 휴가신청을 3일 전에 서면으로 제출하여야 한다.’고 규정하고 있다" -/
   f4 : w.claimDeadline = some true

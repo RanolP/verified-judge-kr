@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.incomeYear = some 1995
 
 theorem holding (w : World) (hf : Findings w) : KrwBasis w := by
-  exact ⟨hf.f1, Or.inl hf.f2, Or.inr ⟨_, hf.f3, by decide⟩⟩
+  exact ⟨hf.f1, hf.f2, Or.inr ⟨_, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

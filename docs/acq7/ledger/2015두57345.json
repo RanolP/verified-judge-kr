@@ -160,7 +160,7 @@
     "post_price_cut"
    ],
    "goal": "Acquired w ∧ ClaimStands w",
-   "proof": "refine ⟨?_, hf.f5, ?_⟩\n· simp only [Acquired, hf.f3]\n  exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩\n· simp only [hf.f4]"
+   "proof": "refine ⟨?_, hf.f5, ?_⟩\n· simp only [Acquired, hf.f3]\n  exact Or.inl ⟨hf.f2, by rw [hf.f3]; intro h; cases h⟩\n· simp only [hf.f4]\n  exact hf.f2"
   }
  ]
 }

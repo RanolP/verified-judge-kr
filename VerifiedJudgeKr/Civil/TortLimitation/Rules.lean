@@ -158,6 +158,8 @@ structure World where
   /-- [평가] 군인·군무원·경찰공무원·예비군대원이 전투·훈련 등 직무집행과 관련하여 입은 공상으로 생긴 손해의 배상청구권이다
   (국가배상법 제2조 제1항 단서의 앞부분). -/
   serviceInjury : Prop
+  /-- [평가] 납북된 사람이 납북상태에서도 국가배상청구권을 행사할 수 있었다고 볼 '다른 특별한 사정'이 있다(2009다33754 s11의 유보). -/
+  abductedSpecial : Prop
 
 /-! ## 기간 계산: 민법 제157조, 제160조 -/
 
@@ -255,11 +257,12 @@ def JointInterrupted (w : World) : Prop :=
 
 /-- [법리] `e`일에는 권리를 행사할 수 없었다(민법 제166조 제1항).
 * `abducted`: 납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로, 납북상태가 지속되는
-  동안은 시효가 진행하지 않는다(2009다33754 s11). 판결은 "다른 특별한 사정이 없는 한"이라고 했다.
+  동안은 시효가 진행하지 않는다(2009다33754 s11). 판결의 "다른 특별한 사정이 없는 한"이라는 유보를 `abductedSpecial`로 둔다.
 * `serviceComp`: 군인 등이 공상을 입은 경우 다른 법령에 따른 보상을 받을 수 없음이 판명되어 국가배상법 제2조 제1항 단서의
   적용이 배제됨이 확정될 때까지는 법률상 장애가 있다(98다7001 s15). -/
 inductive Barred (w : World) (e : Date) : Prop
-  | abducted : w.basis = .tort → w.debtor = .state → w.abductedSelf = true → w.inNorth e = true → Barred w e
+  | abducted : w.basis = .tort → w.debtor = .state → w.abductedSelf = true → w.inNorth e = true →
+      ¬ w.abductedSpecial → Barred w e
   | serviceComp (n : Date) : w.basis = .tort → w.debtor ≠ .privateParty → w.serviceInjury →
       w.pensionDeniedOn = some n → e < n → Barred w e
 
@@ -489,6 +492,7 @@ def World.base : World where
   unconstApplies := False
   waived := False
   serviceInjury := False
+  abductedSpecial := False
 
 /-! ## 시험: 더한 규칙의 요건이 빠지면 결론이 서지 않는다 -/
 
@@ -510,7 +514,15 @@ example : ShortRuns { World.base with debtor := .state, inNorth := (fun _ => tru
   refine ⟨rfl, ⟨19771013, rfl, Nat.le_refl _⟩, ?_⟩
   intro h
   cases h with
-  | abducted _ _ h _ => simp [World.base] at h
+  | abducted _ _ h _ _ => simp [World.base] at h
+  | serviceComp _ _ _ h _ _ => simp [World.base] at h
+
+/-- 납북된 본인이어도 특별한 사정이 있으면 이 규칙이 서지 않아 안 날부터 진행한다. -/
+example : ShortRuns { World.base with debtor := .state, abductedSelf := true, inNorth := (fun _ => true), abductedSpecial := True, knewOn := (fun d => d = 19771012) } 19771012 := by
+  refine ⟨rfl, ⟨19771012, rfl, Nat.le_refl _⟩, ?_⟩
+  intro h
+  cases h with
+  | abducted _ _ _ _ h => exact h trivial
   | serviceComp _ _ _ h _ _ => simp [World.base] at h
 
 /-- 보상을 받을 수 없음이 판명된 날부터는 진행한다. -/
@@ -518,7 +530,7 @@ example : ShortRuns { World.base with debtor := .state, serviceInjury := True, p
   refine ⟨rfl, ⟨19920217, rfl, by decide⟩, ?_⟩
   intro h
   cases h with
-  | abducted _ _ h _ => simp [World.base] at h
+  | abducted _ _ h _ _ => simp [World.base] at h
   | serviceComp n _ _ _ hn hlt =>
     simp [World.base] at hn
     subst hn
@@ -529,7 +541,7 @@ example : ShortDone { World.base with knewOn := (fun d => d = 19920217) } 199609
   refine ⟨19920217, ⟨rfl, ⟨19920217, rfl, Nat.le_refl _⟩, ?_⟩, by decide⟩
   intro h
   cases h with
-  | abducted _ h _ _ => simp [World.base] at h
+  | abducted _ h _ _ _ => simp [World.base] at h
   | serviceComp _ _ h _ _ _ => exact h rfl
 
 end Tests

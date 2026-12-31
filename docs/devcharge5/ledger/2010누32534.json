@@ -472,7 +472,7 @@
      "src": "s20",
      "quote": "2010. 3. 23. 원고 명의로 소유권보존등기를 마침과 동시에 경기도 명의로 소유권이전등기를 마쳐줌으로써 기부채납협약을 이행하였다",
      "prop": "w.freeSupplyDone = some 20100323",
-     "note": "거부처분 뒤의 이행이라 증명에는 쓰이지 않는다."
+     "note": "거부처분 뒤의 이행이다. 시행일 전에 무상공급을 마친 경우가 아님을 말한다."
     },
     {
      "name": "f4",
@@ -493,7 +493,7 @@
    ],
    "assessments": [],
    "goal": "FreeSupplyExempt w",
-   "proof": "exact ⟨20090331, 20090928, Or.inl hf.f2, hf.f4, by decide, by decide⟩"
+   "proof": "exact ⟨20090331, 20090928, Or.inl hf.f2, hf.f4, by decide, by decide, 20100323, hf.f3, by decide⟩"
   }
  ]
 }

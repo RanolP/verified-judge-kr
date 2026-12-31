@@ -23,36 +23,21 @@ namespace I2
 법원의 결론: 성립하지 않는다
 [s16] 원문: "원심판결에는 상고이유에서 지적하는 바와 같은 법리오해의 위법이 있고"
 
-이 판결이 스스로 세운 법리로 증명함: decree78_1_void
+**미증명** (rule_gap): 다툼은 과점주주가 된 뒤 주주로부터 취득할 때 이미 갖고 있던 주식분까지 과세할 수 있는지(시행령 제78조 제1항의 효력)이다. 과세 범위(과세표준)를 정하는 규칙이 없다. 처분이 취득일로 본 1995. 12. 14.의 취득은 주주에게서 양도받은 것이어서(a10) 기존 보유분을 두고 fromShareholder를 거짓으로 적으면 그 취득 행위의 사실과 어긋나고 다툼의 답이 값에 숨는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "소외 회사 설립 당시 발행된 주식" -/
   f1 : w.subject = .shares
-  /-- [원심 부산고등법원 1998-06-17 선고 97구15098 · a10] 원문: "그 설립 당시 발행주식 10,000주 가운데, 원고가 4,000주"
-  상급심에서 파기·배척되지 않음: 당사자 사이에 다툼이 없거나 원심이 인정한 처분의 경위다. 대법원은 명의신탁 주장을 배척한 원심의 사실인정을 수긍했고(s8) 시행령의 효력만 파기 사유로 삼았다. -/
-  f2 : ¬ w.fromShareholder
-  /-- [원심 부산고등법원 1998-06-17 선고 97구15098 · a10] 원문: "1995. 12. 14. 소외 3이 소외 8로부터 그의 소유주식 500주를 양도받음으로써"
-  상급심에서 파기·배척되지 않음: 원심이 인정한 처분의 경위이고 상고심에서 다투어지지 않았다. -/
-  f3 : w.date = 19951214
-
-theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  intro h
-  simp only [Liable, hf.f1] at h
-  obtain ⟨_, _, _, _, _, hs, _⟩ := h
-  exact hf.f2 (hs (by rw [hf.f3]; decide) (by rw [hf.f3]; decide))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .shares
-    date := 19951214 }
+    subject := .shares }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,31 +21,9 @@ namespace I2
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s12] 원문: "원심의 위와 같은 판단은 정당하고"
+
+**미증명** (rule_gap): [규칙 추가 검토에서 내림] 이 사실 형태에 대한 일반 법리가 판결문에 따로 없고, 규칙 갈래를 만들면 이 판결의 결론을 그대로 옮긴 것이 된다. 공공요금 납부 대행의 예외(96누13, 2007두9778)가 닿지 않는다는 것에서 '대가관계에 있다'가 나오지는 않고, 두 판결 모두 공급자 자신이 낼 부담금을 말하지 않는다. 공급자에게 지운 부담금을 덧붙여 받은 것이 대가인지를 정한 조문 규칙도 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "수질개선부담금 상당액을 판매대금에 덧붙여 지급받은 것" -/
-  f1 : w.item = .levyAddedToPrice
-  /-- [s11] 원문: "수질개선부담금은 먹는샘물 제조업자 등이 부담하여야 하고 그와 거래관계에 있는 도·소매상들이 부담할 것은 아니므로" -/
-  f2 : w.levyOwedBySupplier = some true
-
-theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp only [Included, hf.f1]
-  exact Or.inl hf.f2
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    item := .levyAddedToPrice
-    levyOwedBySupplier := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

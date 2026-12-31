@@ -27,7 +27,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: gift_debt
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2005-06-27 선고 2005구단2127 · b9] 원문: "2003. 11. 24. 김완순에게 동인이 원고가 위 아파트를 담보로 은행으로부터 빌린 2억 5,000만 원 반환채무를 인수하는 조건으로 위 아파트를 증여하였다"
   상급심에서 파기·배척되지 않음: 제1심의 "처분의 경위"(다툼 없는 사실)를 원심이 그대로 인용했고(a15), 상고이유는 부담부증여의 양도가액 산정 방법에 관한 법리만 다투었다. -/
@@ -48,16 +48,13 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2005-06-27 선고 2005구단2127 · b13] 원문: "취득가액은 '취득시의 기준시가 × (채무액/증여가액)'에 의하여"
   상급심에서 파기·배척되지 않음: 제1심의 "처분의 경위"(다툼 없는 사실)를 원심이 그대로 인용했고(a15), 상고이유는 부담부증여의 양도가액 산정 방법에 관한 법리만 다투었다. -/
   f7 : w.acqUsed = some .standard
-  /-- [제1심 서울행정법원 2005-06-27 선고 2005구단2127 · b13] 원문: "양도가액은 '증여시의 기준시가 × (채무액/증여가액)'에 의하여"
-  상급심에서 파기·배척되지 않음: 제1심의 "처분의 경위"(다툼 없는 사실)를 원심이 그대로 인용했고(a15), 상고이유는 부담부증여의 양도가액 산정 방법에 관한 법리만 다투었다. -/
-  f8 : w.assessed = .estimated
 
 theorem holding (w : World) (hf : Findings w) : GiftEstimateOpen w ∧ PairOk w := by
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f3⟩
   have hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f1]⟩
   have hK : DealKind w := .designatedArea hD (by simp [LawHas, Has, hf.f1]) hf.f4
   have hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, hf.f5] at this
-  exact ⟨⟨hf.f8, by simp [LawHas, Has, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,
+  exact ⟨⟨by simp [LawHas, Has, hf.f1], by simp [DecLacks, Lacks, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,
     by simp [LawHas, Has, hf.f1], Or.inr ⟨hf.f6, hf.f7⟩⟩
 
 #assert_no_extra_axioms holding
@@ -70,11 +67,10 @@ def model : World :=
     burdenedGift := true
     inDesignatedArea := true
     transferUsed := some .standard
-    acqUsed := some .standard
-    assessed := .estimated }
+    acqUsed := some .standard }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

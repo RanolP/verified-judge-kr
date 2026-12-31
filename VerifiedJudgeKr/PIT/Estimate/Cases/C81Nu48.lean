@@ -21,36 +21,9 @@ namespace I2
 
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지하지 않는다
 [s12] 원문: "원심이 소론 소득표준율표상의 높은 율에 따라 소득금액을 추계하여서 한 피고의 과세처분이 위법하다고 본 조치는 결과적으로 정당하고"
+
+**미증명** (rule_gap): [규칙 추가 검토에서 내림] 결론은 높은 율에 의한 추계가 합리적이라고 '볼만한 아무런 입증을 발견할 수 없으므로'라는 증명 부족의 평가에 달려 있다. 이를 전제로 받으면 결론을 되풀이한다. 같은 판시를 한 81누286, 83누163, 83누368도 각 사건의 증거에 대한 판단이고, 장부 미비만으로는 안 된다는 일반 법리 문장이 아니다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "소득표준율표상의 높은율(기본율의 150%)을 적용하여 그 소득금액을 추계하고 과세하였는바" -/
-  f1 : w.highRateUsed = true
-  /-- [s12] 원문: "소득금액을 계산할 수 있는 장부와 증빙서류를 기장 비치하지 아니하여 소득세를 추계받는 경우였다는 이유만으로" -/
-  f2 : w.highRateOnlyForNoBooks = true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "볼만한 아무런 입증을 발견할 수 없으므로" -/
-  a1 : w.noOtherSupport
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HighRateUnsupported w := by
-  exact ⟨hf.f1, hf.f2, ha.a1⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    highRateUsed := true
-    highRateOnlyForNoBooks := true
-    noOtherSupport := True }
-
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

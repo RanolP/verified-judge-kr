@@ -272,7 +272,7 @@
    "set": "calibration",
    "old_expect": "notLiable",
    "old_note": "구 지방세법 제105조 제6항은 주주로부터의 주식취득으로 과점주주가 된 때로 간주취득을 한정하는데, 시행령 제78조 제1항은 설립 시부터 이미 보유하던 주식분까지 소급 과세하여 과세대상을 위임 없이 확장하므로 무효이다. 시행령을 유효로 보아 과세처분을 적법하다고 한 원심을 파기환송하였다(설립 시 보유분에 대한 과세 부정 방향).",
-   "status": "proved",
+   "status": "unproved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s16",
@@ -284,41 +284,14 @@
      "src": "s8",
      "quote": "소외 회사 설립 당시 발행된 주식",
      "prop": "w.subject = .shares"
-    },
-    {
-     "name": "f2",
-     "src": "a10",
-     "quote": "그 설립 당시 발행주식 10,000주 가운데, 원고가 4,000주",
-     "prop": "¬ w.fromShareholder",
-     "note": "처분이 과세표준으로 삼은 원고의 40%(a11)는 설립 때 인수한 주식이다. 다툼이 된 것은 이 기존 보유분이다.",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "당사자 사이에 다툼이 없거나 원심이 인정한 처분의 경위다. 대법원은 명의신탁 주장을 배척한 원심의 사실인정을 수긍했고(s8) 시행령의 효력만 파기 사유로 삼았다."
-     }
-    },
-    {
-     "name": "f3",
-     "src": "a10",
-     "quote": "1995. 12. 14. 소외 3이 소외 8로부터 그의 소유주식 500주를 양도받음으로써",
-     "prop": "w.date = 19951214",
-     "note": "처분이 취득일로 본 날이다(a11).",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "원심이 인정한 처분의 경위이고 상고심에서 다투어지지 않았다."
-     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "decree78_1_void"
-   ],
-   "model": "subject := .shares\ndate := 19951214",
-   "same_case_doctrine": [
-    "decree78_1_void"
-   ],
-   "goal": "¬ Liable w",
-   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nobtain ⟨_, _, _, _, _, hs, _⟩ := h\nexact hf.f2 (hs (by rw [hf.f3]; decide) (by rw [hf.f3]; decide))",
-   "note": "처분이 취득으로 의제한 원고의 기존 보유분(설립 때 인수한 40%)에 관한 증명이다. 1995. 12. 14.에 늘어난 5%분은 말하지 않는다. 규칙(SourceOk)은 법 제105조 제6항의 \"주주로부터\" 문언이고, 이를 넓힌 시행령 제78조 제1항이 무효라는 판단은 이 판결의 것이다."
+   "doctrines_used": [],
+   "model": "subject := .shares",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 과점주주가 된 뒤 주주로부터 취득할 때 이미 갖고 있던 주식분까지 과세할 수 있는지(시행령 제78조 제1항의 효력)이다. 과세 범위(과세표준)를 정하는 규칙이 없다. 처분이 취득일로 본 1995. 12. 14.의 취득은 주주에게서 양도받은 것이어서(a10) 기존 보유분을 두고 fromShareholder를 거짓으로 적으면 그 취득 행위의 사실과 어긋나고 다툼의 답이 값에 숨는다.",
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

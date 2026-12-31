@@ -428,43 +428,14 @@
     "src": "s49",
     "quote": "거기에 소론과 같은 법리오해의 위법이 있다 할 수 없으니"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s49",
-     "quote": "제2형 점포를 특수관계에 있는 원고 회사 대표이사의 딸, 사위 등에게 분양하였는데",
-     "prop": "w.setting = .relatedSale"
-    },
-    {
-     "name": "f2",
-     "src": "s49",
-     "quote": "가장 인접한 점포의 거래가액을 적용하여 그 시가로 삼은 사실",
-     "prop": "w.basis = .otherDealPrice"
-    },
-    {
-     "name": "f3",
-     "src": "s49",
-     "quote": "위 제2형 점포와 권형점포는 위치, 구조, 면적이 반드시 같지 아니하고 사용목적도 판이하며 분양시기도 차이가 있다는 사실",
-     "prop": "w.otherDealDiffers = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s49",
-     "quote": "가장 인접한 점포의 거래가액을 적용하여 그 시가로 삼은 사실",
-     "prop": "w.differenceAdjusted = some false",
-     "note": "인접 점포의 거래가액을 그대로 시가로 삼았다는 인정이다. 차이를 고쳤다는 사정은 판결문에 없다."
-    }
-   ],
+   "findings": [],
    "assessments": [],
-   "status": "proved",
-   "model": "setting := .relatedSale\nbasis := .otherDealPrice\notherDealDiffers := some true\ndifferenceAdjusted := some false",
-   "doctrines_used": [
-    "otherDeal"
-   ],
-   "same_case_doctrine": [],
-   "goal": "¬ MethodAllowed w",
-   "note": "시가는 입지조건, 사용용도, 면적, 이용상황 등을 종합적으로 참작해 정한다는 법리(87누181, 86누525를 s46~s48에서 참조)에서 끌어냈다.",
-   "proof": "simp only [MethodAllowed, hf.f1, hf.f2]\nintro h\nrcases h with h | ⟨_, h⟩ | ⟨_, h, _⟩\n· simp at h\n· exact h.1 ⟨hf.f3, hf.f4⟩\n· exact h rfl"
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[규칙 추가 검토에서 내림] 위치·구조·용도·분양시기가 다른 점포의 거래가액을 시가로 삼을 수 있는지는 여러 요인을 종합적으로 참작하는 평가다(s46). '차이가 있는데 그대로 쓰면 허용되지 않는다'는 규칙은 근거(86누525, 87누181)보다 넓어, 사소한 차이만 있어도 방법이 틀렸다는 결론이 나온다. 차이가 시가로 삼지 못할 만큼인지를 가르는 규칙이 없다.",
+   "model": "",
+   "doctrines_used": [],
+   "same_case_doctrine": []
   }
  ]
 }

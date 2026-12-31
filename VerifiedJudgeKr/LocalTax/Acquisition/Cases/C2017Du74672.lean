@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.farmland = some false
 
 theorem holding (w : World) (hf : Findings w) : InheritanceRate w 28 ∧ ¬ BaseRateSpecial w := by
-  exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, fun h => h.1 hf.f2⟩
+  exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, by simp [BaseRateSpecial, hf.f1]⟩
 
 #assert_no_extra_axioms holding
 

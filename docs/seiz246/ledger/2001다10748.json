@@ -170,9 +170,11 @@
    ],
    "status": "proved",
    "model": "servedOn := some 19980912\nseized := some 999197680\norder := some .collect\nperiodicIncome := some true\nsumExceeds := some true\nperiodLimited := some false",
-   "note": "여러 쟁점 가운데 앞선 압류의 효력이 이 사건 압류 뒤에 생긴 채권에도 미치는지만 증명한다. 같은 법리가 2010다78050에도 있다. 추심권자에 대한 변제, 공제, 선정당사자의 합의는 규칙에 없다.",
+   "note": "여러 쟁점 가운데 앞선 압류의 효력이 이 사건 압류 뒤에 생긴 채권에도 미치는지만 증명한다. 법리는 이 판결(s8)이 세웠고 2010다78050은 이 판결을 인용해 되풀이했다. 추심권자에 대한 변제, 공제, 선정당사자의 합의는 규칙에 없다.",
    "assessments": [],
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "periodic_reach"
+   ],
    "goal": "SeizuresReachAll w",
    "proof": "exact ⟨hf.f4, hf.f5, hf.f6⟩"
   }

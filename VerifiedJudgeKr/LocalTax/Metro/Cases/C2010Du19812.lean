@@ -49,7 +49,9 @@ structure Findings (w : World) : Prop where
   f10 : w.coOwnerPartition = some true
 
 theorem holding (w : World) (hf : Findings w) : Removed w := by
-  exact Or.inr (Or.inr (Or.inl ⟨⟨hf.f5, hf.f4⟩, hf.f6, hf.f10⟩))
+  exact Or.inr (Or.inr (Or.inl ⟨⟨hf.f5, hf.f4⟩,
+    ⟨by simp [decreeHas, hf.f2], Or.inl ⟨20090604, by simp [taxDate, hf.f4, hf.f8], by decide⟩⟩, hf.f6,
+    ⟨20060427, 20090604, hf.f7, hf.f8, by decide, by decide⟩, ⟨.seoul, hf.f9, trivial⟩, hf.f10⟩))
 
 #assert_no_extra_axioms holding
 

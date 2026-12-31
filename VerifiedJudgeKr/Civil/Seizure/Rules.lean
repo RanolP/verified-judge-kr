@@ -182,22 +182,6 @@ inductive SurrenderBy
   | trustee
   deriving Repr, DecidableEq
 
-/-- 채무자가 집행법원에 낸 서면의 제목(사실). -/
-inductive PetitionTitle
-  | objection
-  | immediateAppeal
-  | modification
-  deriving Repr, DecidableEq
-
-/-- 예금을 압류당한 채무자가 집행법원에 낸 서면(사실: 서면에 적힌 것). 적힌 내용이 진실인지는 말하지 않는다. -/
-structure Petition where
-  title : PetitionTitle
-  /-- 압류된 예금이 압류금지채권의 돈이 입금된 것이라고 적었다. -/
-  exemptOrigin : Bool
-  /-- 압류 때문에 생계가 곤란하다며 압류에서 풀어 달라고(선처를) 구했다. -/
-  seeksRelease : Bool
-  deriving Repr, DecidableEq
-
 /-- 한 쟁점의 세계. -/
 structure World where
   -- 명령과 송달
@@ -291,10 +275,6 @@ structure World where
   /-- 즉시항고의 사유. -/
   ground : Option Ground
   -- 2027-01에 더한 필드. 기본값은 모두 "모름"이다.
-  /-- 보조금·지원금을 국가·지방자치단체가 법령이 정한 특정한 지위의 사람에게만 지급한다. -/
-  grantOnlyTo : Option Bool := none
-  /-- 그 돈이 정해진 공적 활동에 필요한 경비 명목으로 지급된다. -/
-  grantEarmarked : Option Bool := none
   /-- 해지된 보험이 보장성보험이라는 데 다툼이 없다. -/
   protective : Option Bool := none
   /-- 채권자가 아닌 사람이 보험계약을 해지했다. -/
@@ -311,8 +291,6 @@ structure World where
   modifiedForHardship : Option Bool := none
   /-- 압류명령의 취소(압류금지 범위의 변경)를 구하는 채무자의 신청이 있었는지. -/
   modRequested : Option Bool := none
-  /-- 채무자가 집행법원에 낸 서면. -/
-  petition : Option Petition := none
   /-- 피압류채권의 채권자가 여럿인데 그 가운데 한 사람만 집행채무자로 했다. -/
   oneOfCreditors : Option Bool := none
   /-- [평가] 여러 채권자의 그 채권이 불가분채권이다. -/
@@ -576,11 +554,6 @@ inductive ExemptScope (w : World) : Scope → Prop
   특별법이어서 전액의 압류가 금지된다(2013다71180 s6~s10. 양도가 금지되면 강제집행의 대상이 아니라는 점은 96마1302도 같다). 2022. 4. 14.부터는 조문이 압류 금지도
   직접 적는다. -/
   | retirementAssignBan : w.kind = some .retirementPension → ExemptScope w .whole
-  /-- [법리] 국가·지방자치단체가 특정한 지위의 사람에게만 공적 활동의 경비 명목으로 지급하는 지원금은 그 사이에서만
-  수수·결제되어야 하므로 성질상 양도가 금지되어 압류하지 못한다. 용도 밖 사용을 금지하는 규정이 없어도 같다
-  (2012다203461 s9, 96마1302의 법리를 넓힌 것). 의원의 의정활동비 같은 직무 비용은 `subsidy`가 아니다(2004마336). -/
-  | stateGrant : w.kind = some .subsidy → w.grantOnlyTo = some true → w.grantEarmarked = some true →
-      ExemptScope w .whole
   /-- 시행령 제6조 제1항 제3호 나목: 보장성보험의 해약환급금 가운데 가목(채권자의 대위 해지, 추심·전부채권자의 해지) 외의
   사유로 생긴 것은 150만 원까지 압류하지 못한다(대통령령 제23004호, 2011. 7. 6.~2026. 1. 31.). 여기서는 환급금이 150만 원을
   넘는 경우만 옮겼다. [법리] 파산관재인의 해지는 가목이 아니라 나목이다(2023다240466 s16·s17). 파산에서는 파산선고일로
@@ -689,12 +662,6 @@ def NotEvasionObject (w : World) : Prop := Exempt w ∧ w.paidOut = some false
 /-- 채무자의 신청이 없는데 생활 상황 등을 이유로 압류명령을 취소했다. 압류금지 범위의 변경은 신청이 있어야 한다
 (구 민사소송법 제579조의2 제1항, 민사집행법 제246조 제3항). -/
 def ModifyBarred (w : World) : Prop := w.modifiedForHardship = some true ∧ w.modRequested = some false
-
-/-- [법리] 예금을 압류당한 채무자가 압류금지채권의 돈이 입금된 것이라며 압류에서 풀어 달라는 서면을 내면, 제목이
-이의신청이나 즉시항고여도 특별한 사정이 없는 한 압류명령의 취소 신청으로 보아 판단해야 한다(2008마1774 s14).
-취소해야 한다는 결론은 말하지 않는다. -/
-def TreatAsModification (w : World) : Prop :=
-  w.kind = some .deposit ∧ ∃ p, w.petition = some p ∧ p.exemptOrigin = true ∧ p.seeksRelease = true
 
 /-- 불가분채권자 한 사람을 집행채무자로 한 전부명령은 다른 불가분채권자에게 효력이 없다
 (민법 제410조 제1항: 1인에 관한 사항은 다른 채권자에게 효력이 없다. 2021다264253 s37~s39). -/
@@ -1002,10 +969,6 @@ example : wageExempt 20050727 2000000 = some 1000000 ∧ wageExempt 20050728 200
 example : Rival.live World.base { kind := .attachment, timing := some .before, lapse := some .waiverUnfiled } = some true := by decide
 example : Rival.live World.base { kind := .attachment, timing := some .before, lapse := some .before } = some false := by decide
 
-/-- 특정인에게만 준다는 것만으로는(경비 명목인지 모르면) 지원금이 압류금지가 되지 않는다. -/
-example : ¬ Exempt { World.base with kind := some .subsidy, grantOnlyTo := some true } := by
-  intro h; cases h <;> simp_all [World.base]
-
 /-- 파산관재인이 해지한 환급금은 150만 원까지만 금지되고 전액이 금지되지는 않는다. -/
 def trusteeSurrender (r : Won) (d : Date) : World :=
   { World.base with
@@ -1035,10 +998,6 @@ example : ¬ ModifyBarred { World.base with modifiedForHardship := some true, mo
   simp [ModifyBarred]
 example : ¬ NoEffectOnCoCreditor { World.base with order := some .transfer, oneOfCreditors := some true } := by
   simp [NoEffectOnCoCreditor, World.base]
-/-- 이의신청이라는 제목만으로는 취소 신청으로 보지 않는다. -/
-example : ¬ TreatAsModification { World.base with
-    kind := some .deposit, petition := some { title := .objection, exemptOrigin := false, seeksRelease := false } } := by
-  simp [TreatAsModification]
 /-- 직접지급 약정이 송달과 같은 날이거나 뒤면 대항하지 못한다(같은 날의 선후는 모른다). -/
 example : ¬ WageDefenceAvails { World.base with
     order := some .transfer, directPaid := some true, directPayAgreed := some 19980411, servedOn := some 19980411 } := by

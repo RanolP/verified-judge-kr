@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : NewActualEra w ∧ AcqCountsActual w := by
   exact ⟨Or.inl (by simp [LawHas, Has, hf.f1, hf.f2]),
-    Or.inr ⟨by simp [LawHas, Has, hf.f1, hf.f2], Or.inl hf.f3, hf.f4, hf.f5⟩⟩
+    Or.inr ⟨by simp [LawHas, Has, hf.f1, hf.f2], hf.f3, hf.f4, hf.f5⟩⟩
 
 #assert_no_extra_axioms holding
 

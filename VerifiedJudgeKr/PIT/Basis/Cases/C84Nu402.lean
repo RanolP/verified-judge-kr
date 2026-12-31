@@ -21,42 +21,40 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준을 받아들이지 않았다(처분이 그 범위에서 위법하다)
 [s15] 원문: "피고가 위 토지의 취득가액이 불분명한 경우로 보아 기준시가에 따라 그 취득가액을 산정하여 세액을 산출부과한 이 사건 처분을 위법하다고 판단한 조치는 위에서 본 법리에 따른 것으로서 정당하고"
+
+**미증명** (rule_gap): [규칙 추가 검토에서 내림] 증여로 취득한 자산의 실지취득가액이 증여 당시의 정상가액이라는 것은 조문과 84누494에서 나온다. 그러나 결론에 필요한 '정상가액이 확인된다'는 인접 토지의 매매사례로 3,120,000원 상당이라고 '봄이 상당하다'는 평가이고, 상고이유 제1점이 다툰 것이 바로 그 취득가액 산정이다. 이를 전제로 받으면 순환이다. 양도가액 쪽을 과세관청이 무엇으로 산정했는지도 판결문에 없다. 실지거래가액 원칙 시기(법률 제3271호 개정 전)라는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "구 소득세법 (1980.12.13 법률 제3271호로 개정되기 전의 것) 제45조" -/
-  f1 : w.lawBefore = some 3271
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f2 : w.transferDate = none
+  f1 : w.transferDate = none
+  /-- [m1] 원문: "구 소득세법 (1980.12.13 법률 제3271호로 개정되기 전의 것) 제45조" -/
+  f2 : w.lawBefore = some 3271
+  /-- [s15] 원문: "이 사건 제1토지인 서울 서대문구 수색동 104의 4, 대 24평" -/
+  f3 : w.asset = .realty
   /-- [s15] 원문: "원고가 위 토지를 증여받아 취득한 1977.3.10" -/
-  f3 : w.acqMode = some .gift
-  /-- [s17] 원문: "원고가 이 사건 토지 도합 80평을 취득한 후, 소외 서부흥업주식회사에 금 8,000,000원에 매도하였고" -/
-  f4 : ∃ p, w.transferPrice = some p
-  /-- [s15] 원문: "취득가액이 불분명한 경우로 보아 기준시가에 따라 그 취득가액을 산정하여 세액을 산출부과한 이 사건 처분" -/
-  f5 : w.acqUsed = some .standard
+  f4 : w.acqDate = some 19770310
+  /-- [s15] 원문: "피고가 위 토지의 취득가액이 불분명한 경우로 보아 기준시가에 따라 그 취득가액을 산정하여 세액을 산출부과한 이 사건 처분" -/
+  f5 : w.assessed ≠ .actual
+  /-- [s17] 원문: "소외 서부흥업주식회사에 금 8,000,000원에 매도하였고" -/
+  f6 : w.transferredTo = .corporation
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "도합 금 3,120,000원 상당이라 봄이 상당하다" -/
-  a1 : w.normalAcqValue = some 3120000
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : OldActualEra w ∧ Law1975 w := by
+  constructor <;> simp [OldActualEra, Law1975, LawLacks, Lacks, hf.f1, hf.f2]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AcqStdWrong w := by
-  exact ⟨by simp [OldActualEra, LawLacks, Lacks, hf.f2, hf.f1], Or.inr hf.f3, Or.inl ⟨_, ha.a1⟩, hf.f4, hf.f5⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 3271
-    acqMode := some .gift
-    transferPrice := some 2400000
-    acqUsed := some .standard
-    normalAcqValue := some 3120000 }
+    acqDate := some 19770310
+    transferredTo := .corporation }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

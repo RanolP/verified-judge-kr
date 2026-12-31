@@ -14,8 +14,7 @@
    "ActualAfterReview w",
    "AccountAudit w",
    "AccountAuditNoEstimate w",
-   "CorpFollowsVat w",
-   "ConfirmationAudit w"
+   "CorpFollowsVat w"
   ],
   "unlawful": [
    "Mixed w",
@@ -26,7 +25,6 @@
    "UnauthorizedAddition w",
    "IncidentalCostOmitted w",
    "ResidentialMisclassified w",
-   "HighRateUnsupported w",
    "RateBeyondText w"
   ],
   "undetermined": []
@@ -41,8 +39,7 @@
  },
  "whole_text_fields": [],
  "evaluative": [
-  "futilityNotShown",
-  "noOtherSupport"
+  "futilityNotShown"
  ],
  "rule_predicates": [
   "NoBooks",
@@ -60,8 +57,6 @@
   "UnauthorizedAddition",
   "IncidentalCostOmitted",
   "ResidentialMisclassified",
-  "ConfirmationAudit",
-  "HighRateUnsupported",
   "RateBeyondText"
  ],
  "doctrines": {
@@ -137,24 +132,6 @@
    "text": "주거용 오피스텔은 경비율 고시의 주거용 건물이다",
    "sources": [
     "2024두42963"
-   ]
-  },
-  "confirmation": {
-   "text": "납세자가 작성한 확인서는 의사에 반해 강제로 작성되었거나 내용이 미비하다는 등의 특별한 사정이 없는 한 증빙서류에 갈음하는 자료이고, 객관적인 방법이면 실지조사에 방법상 제한이 없다",
-   "sources": [
-    "96누14227",
-    "92누1438",
-    "97누9895"
-   ]
-  },
-  "high_rate": {
-   "text": "장부 미비나 계속 추계결정 같은 사실만으로 높은 소득표준율을 적용한 추계는 그 합리성을 인정할 다른 증명이 없으면 위법하다",
-   "sources": [
-    "81누286",
-    "83누163",
-    "83누368",
-    "82누36",
-    "82누39"
    ]
   },
   "rate_text": {

@@ -153,6 +153,13 @@
      "src": "s10",
      "quote": "1993.1.20. 소외 부산직할시도시개발공사 소유인  인접토지인 원심판결 토지 별지 제2목록 기재 6필지 합계 10,986.2평방미터와 교환한 후",
      "prop": "w.housingSwap = some true"
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "주택건설용으로 취득한",
+     "prop": "w.optionalWelfare = false",
+     "note": "주택건설용으로 취득한 토지라고 했고 필수시설이 아닌 복리시설용 부동산이라는 말이 없다"
     }
    ],
    "assessments": [
@@ -173,7 +180,7 @@
     "housing_swap"
    ],
    "goal": "Removed w",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))"
+   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, hf.f9, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))"
   }
  ]
 }
