@@ -4,6 +4,8 @@ import VerifiedJudgeKr.Civil.RentalConversion.Rules
 # 대법원 2023-02-23 선고 2020다239823 (수분양권자지위확인등)
 
 원문: precedent-kr `민사/대법원/대법원_2023-02-23_2020다239823.md` (sha256 `eafe718169533a90…`).
+원심: 서울고등법원 2020-05-21 선고 2019나2030431, precedent-kr `민사/하급심/서울고등법원_2020-05-21_2019나2030431.md` (sha256 `07ced0d5941e2d82…`).
+제1심: 서울중앙지방법원 2019-06-13 선고 2018가합526024, precedent-kr `민사/하급심/서울중앙지방법원_2019-06-13_2018가합526024.md` (sha256 `91ce10896a0c48fd…`).
 문장 대장: `docs/rent21/ledger/2020다239823.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -55,11 +57,9 @@ namespace I2
 
 법원의 결론: 우선 분양전환 대상자다
 [s35] 원문: "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고"
-
-**미증명** (no_facts): 원고 1, 2 등이 계속 거주했고 입주부터 분양전환까지 무주택이었다는 말은 "거주한 무주택자인 임차인에 해당한다"는 원심의 결론으로만 적혀 있다. 그 해당 여부가 다툰 점이므로 이를 거주·무주택 사실로 받으면 순환이다. 따로 적은 거주·주택 소유 사실이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f1 : w.publicBuilt = some true
@@ -67,16 +67,42 @@ structure Findings (w : World) : Prop where
   f2 : w.approvalDate = some 20180326
   /-- [s34] 원문: "구 임대주택법 제21조 제1항 제1호에서 정한" -/
   f3 : w.basis = some (.cited .act2008)
+  /-- [s14] 원문: "송보건설과 임대차계약을 체결하고 이 사건 아파트에 입주하였다" -/
+  f4 : w.route ≠ some .assigned
+  /-- [제1심 서울중앙지방법원 2019-06-13 선고 2018가합526024 · b83] 원문: "별지2 목록 ‘임대차개시일’란 기재 각 해당 일자 무렵부터 아래에서 인정하는 분양전환 당시인 2019. 2. 20.까지 같은 목록 ‘부동산의 표시(동-호수)’란 기재 각 세대에서 계속 거주한 사실"
+  상급심이 수긍함: [s35] "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고, 자유심증주의의 한계를 일탈하거나" -/
+  f5 : w.resided = some true
+  /-- [제1심 서울중앙지방법원 2019-06-13 선고 2018가합526024 · b83] 원문: "원고 1 등(선정자 9 제외) 및 이들의 전세대원들이 같은 목록 ‘임대차개시일’란 기재 각 해당 일자 무렵부터 분양전환 당시인 2019. 2. 20.까지 무주택자인 사실을 인정할 수 있다"
+  상급심이 수긍함: [s35] "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고, 자유심증주의의 한계를 일탈하거나" -/
+  f6 : w.ownedAtStart = some false
+  /-- [제1심 서울중앙지방법원 2019-06-13 선고 2018가합526024 · b83] 원문: "원고 1 등(선정자 9 제외) 및 이들의 전세대원들이 같은 목록 ‘임대차개시일’란 기재 각 해당 일자 무렵부터 분양전환 당시인 2019. 2. 20.까지 무주택자인 사실을 인정할 수 있다"
+  상급심이 수긍함: [s35] "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고, 자유심증주의의 한계를 일탈하거나" -/
+  f7 : w.ownedBetween = some false
+  /-- [제1심 서울중앙지방법원 2019-06-13 선고 2018가합526024 · b83] 원문: "원고 1 등(선정자 9 제외) 및 이들의 전세대원들이 같은 목록 ‘임대차개시일’란 기재 각 해당 일자 무렵부터 분양전환 당시인 2019. 2. 20.까지 무주택자인 사실을 인정할 수 있다"
+  상급심이 수긍함: [s35] "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고, 자유심증주의의 한계를 일탈하거나" -/
+  f8 : w.ownedAtConv = some false
+
+theorem holding (w : World) (hf : Findings w) : Eligible w := by
+  have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]
+  refine ⟨hf.f1, Or.inr ⟨?_, Or.inl ⟨.act2008, hg, fun h => absurd h hf.f4, by simp [HouseholderReq], Or.inl ⟨hf.f5, hf.f6, hf.f7, hf.f8⟩⟩⟩⟩
+  rintro (h | h) <;> exact absurd (governs_unique w hg h) (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicBuilt := some true,
-    approvalDate := some 20180326,
-    basis := some (.cited .act2008) }
+    publicBuilt := some true
+    approvalDate := some 20180326
+    basis := some (.cited .act2008)
+    route := some .recruited
+    resided := some true
+    ownedAtStart := some false
+    ownedBetween := some false
+    ownedAtConv := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

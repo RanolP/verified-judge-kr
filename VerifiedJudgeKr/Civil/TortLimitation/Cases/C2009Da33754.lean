@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.TortLimitation.Rules
 # 대법원 2012-04-13 선고 2009다33754 (손해배상(기))
 
 원문: precedent-kr `민사/대법원/대법원_2012-04-13_2009다33754.md` (sha256 `5094a9ea46227498…`).
+원심: 부산고등법원 2009-04-22 선고 2008나15216, precedent-kr `민사/하급심/부산고등법원_2009-04-22_2008나15216.md` (sha256 `0a986c3e986476c4…`).
 문장 대장: `docs/tort766/ledger/2009다33754.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -51,16 +52,17 @@ namespace I2
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s17] 원문: "원심의 이러한 판단은 수긍할 수 있고"
-
-**미증명** (no_facts): 판결문에 원고들이 권리를 행사한 날(소 제기일)을 말하는 구절이 없다. Lapsed는 시효기간이 지난 뒤의 권리행사를 요건으로 하므로 증명할 수 없다. 안 날부터 3년이 1980. 10. 14. 현재 지났다는 부분만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고들 고유의 국가배상청구권" -/
   f1 : w.basis = .tort
   /-- [s9] 원문: "피고 소속 군무원 소외 1" -/
   f2 : w.debtor = .state
+  /-- [원심 부산고등법원 2009-04-22 선고 2008나15216 · a107] 원문: "이 사건 소는 그 후인 2007. 11. 22. 제기되었으므로"
+  상급심에서 파기·배척되지 않음: 대법원은 상속채권의 기산점에 관한 부분만 파기했고(s12, s13), 고유채권의 시효 완성 판단은 수긍했다(s17). 소 제기일은 다투어지지 않았다. -/
+  f3 : w.claimDate = some 20071122
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -71,21 +73,21 @@ structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "원고들이 위 1980. 10. 14. 소멸시효기간이 도과할 때까지 객관적으로 그 권리를 행사할 수 없는 장애사유가 있었다고 보기도 어렵다" -/
   a3 : ∀ d, d ≤ 19801014 → ¬ w.barLiftedOn d
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortRunOut w 19801014 := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
   obtain ⟨k, hk, hle⟩ := ha.a1
-  exact ⟨hf.f1, k, hk, addYears_lt_of_le hle (by decide)⟩
+  exact lapsed_of_short w (short_lapsed_intro w k 20071122 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     debtor := .state
-    knewOn := fun d => d = 19771013 }
+    knewOn := fun d => d = 19771013
+    claimDate := some 20071122 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨⟨19771013, rfl, by decide⟩, fun h => h, fun _ _ h => h⟩⟩
+  exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19771013, rfl, by decide⟩, fun h => h, fun _ _ h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 
