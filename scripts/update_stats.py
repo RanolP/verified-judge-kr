@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""대장에서 영역별 ledger_summary.json, docs/ledger_progress.md, docs/metrics.svg, README.md의 수치를 다시 만든다.
+"""대장에서 영역별 ledger_summary.json, docs/ledger_progress.md, docs/metrics.svg, README.md·docs/results.md의 수치를 다시 만든다.
 
 사용: python3 scripts/update_stats.py             # 작업 트리의 대장으로 만든다
       python3 scripts/update_stats.py --staged    # pre-commit: index의 대장으로 만들어 stage한다
@@ -7,7 +7,7 @@
       python3 scripts/update_stats.py --warn post-commit|post-rewrite
                                                   # HEAD의 수가 대장과 어긋나면 알리기만 한다
 
-README에서는 `<!-- stats:이름 -->`과 `<!-- /stats:이름 -->` 사이만 바꾼다.
+두 문서에서는 `<!-- stats:이름 -->`과 `<!-- /stats:이름 -->` 사이만 바꾼다. README의 영역 이름은 docs/<영역>/README.md의 제목에서 온다.
 """
 import argparse, os, pathlib, re, subprocess, sys, tempfile
 from collections import Counter
@@ -23,6 +23,13 @@ ROWS = [('보정용', ['calibration']), ('검증용', ['validation']), ('hold-ou
         ('이전(transfer) 시험', ['transfer'])]
 COLUMNS = [('쟁점', 'issues'), ('옛 재현', 'old'), ('새 구조: 증명됨', 'proved'),
            ('판단 전제 없이', 'proved_pure'), ('받은 판단 전제 수', 'assessments')]
+
+# 표시 안을 다시 만드는 문서와, 그 문서에 있어야 하는 표시.
+TARGETS = {'README.md': ('areas', 'moved', 'new', 'table', 'note', 'list'),
+           'docs/results.md': ('areas', 'moved', 'new', 'table', 'note')}
+# 비세법 영역 목록의 소제목: VerifiedJudgeKr/<최상위 폴더> → 갈래
+NON_TAX = {'Civil': '민사·상사', 'Crim': '형사', 'Labor': '노동', 'Admin': '행정', 'Property': '행정',
+           'Copyright': '지식재산', 'Design': '지식재산'}
 
 
 def areas():
@@ -44,9 +51,12 @@ def write_summaries():
 
 
 def collect():
-    """이전을 마친 영역의 (영역 수, 세트별 합계)."""
+    """끝난 영역의 (옮긴 영역, 새 영역, 세트별 합계, 옮긴 영역 합계, 새 영역 합계).
+
+    옮긴 영역은 옛 구조의 결과(old_results.json)가 있는 영역이고, 새 영역은 처음부터 새 구조로 만든 영역이다.
+    """
     from common import load_json
-    n, sets = 0, {}
+    moved, new, sets, sums = [], [], {}, (Counter(), Counter())
     for area in areas():
         d = ROOT / 'docs' / area
         if not (d / 'ledger_summary.json').exists():
@@ -54,39 +64,67 @@ def collect():
         summary = load_json(d / 'ledger_summary.json')
         if summary['pending_cases']:
             continue
-        n += 1
+        is_new = not (d / 'old_results.json').exists()
+        (new if is_new else moved).append(area)
         for name, counts in summary['sets'].items():
             sets.setdefault(name, Counter()).update(counts)
-        if (d / 'old_results.json').exists():
+            sums[is_new].update(counts)
+        if not is_new:
             for name, old in load_json(d / 'old_results.json').items():
                 sets.setdefault(name, Counter())['old'] += old['calibrated']
     unknown = set(sets) - {s for _, names in ROWS for s in names}
     if unknown:
         sys.exit(f'README 표에 없는 세트: {sorted(unknown)} (scripts/update_stats.py의 ROWS)')
-    return n, sets
+    return moved, new, sets, *sums
 
 
-def readme_blocks():
-    n, sets = collect()
+def area_list(done):
+    """분야별 영역 목록. 이름은 영역 README의 제목에서 괄호와 '형식화'를 뺀 것이다."""
+    from common import load_json
+    from render_metrics_svg import area_group
+    manifest = load_json(ROOT / 'docs' / 'ledger_areas.json')
+    tax, other = {}, {}
+    for area in done:
+        title = (ROOT / 'docs' / area / 'README.md').read_text(encoding='utf-8').split('\n')[0]
+        name = title.lstrip('# ').split(' (')[0].removesuffix(' 형식화')
+        group = area_group(area, manifest)
+        if group == '비세법':
+            group = NON_TAX[manifest['areas'][area]['lean_dir'].split('/')[1]]
+            other.setdefault(group, []).append(f'[{name}](docs/{area}/README.md)')
+        else:
+            tax.setdefault(group, []).append(f'[{name}](docs/{area}/README.md)')
+    out = []
+    for label, groups in (('세법', tax), ('비세법', other)):
+        out += ['', f'**{label} {sum(map(len, groups.values()))}개**', '']
+        out += [f'- {group}({len(links)}): ' + ' · '.join(links) for group, links in groups.items()]
+    return '\n'.join(out) + '\n'
+
+
+def stats_blocks():
+    moved, new, sets, moved_sum, new_sum = collect()
     total = sum(sets.values(), Counter())
     rows = [(label, sum((sets.get(s, Counter()) for s in names), Counter())) for label, names in ROWS]
     table = ['| 세트 | ' + ' | '.join(h for h, _ in COLUMNS) + ' |', '|---|' + '---:|' * len(COLUMNS)]
     table += [f'| {label} | ' + ' | '.join(f'{c[k]:,}' for _, k in COLUMNS) + ' |'
               for label, c in rows + [('합계', total)]]
+    for label, c in ((f'└ 옮긴 {len(moved)}개 영역', moved_sum), (f'└ 새 {len(new)}개 영역', new_sum)):
+        old = f'{total["old"]:,}' if c is moved_sum else '—'
+        table.append(f'| {label} | ' + ' | '.join(old if k == 'old' else f'{c[k]:,}' for _, k in COLUMNS) + ' |')
     note = (f'증명됨 {total["proved"]:,}건 중 {total["proved_weak"]:,}건은 결론보다 약한 목표다(요건 일부만 증명했거나, 막는 사유가 없다는 것까지는 증명하지 않음). '
-            f'미증명은 {total["unproved"]:,}건이다.')
-    return {'areas': str(n), 'table': '\n' + '\n'.join(table) + '\n', 'note': f'\n{note}\n'}
+            f'미증명은 {total["unproved"]:,}건이다. 옛 재현은 옮긴 {len(moved)}개 영역({moved_sum["issues"]:,}쟁점)에만 있는 수다.')
+    return {'areas': str(len(moved) + len(new)), 'moved': str(len(moved)), 'new': str(len(new)),
+            'list': area_list(moved + new), 'table': '\n' + '\n'.join(table) + '\n', 'note': f'\n{note}\n'}
 
 
 def marker(name):
     return re.compile(f'(<!-- stats:{name} -->)(.*?)(<!-- /stats:{name} -->)', re.S)
 
 
-def fill(text, blocks):
-    for name, body in blocks.items():
-        text, found = marker(name).subn(lambda m: m[1] + body + m[3], text)
+def fill(path, text, blocks):
+    for name in TARGETS[path]:
+        text, found = marker(name).subn(lambda m: m[1] + blocks[name] + m[3], text)
         if not found:
-            sys.exit(f'README.md에 stats:{name} 표시가 없다')
+            sys.exit(f'{path}에 stats:{name} 표시가 없다')
     return text
 
 
@@ -97,8 +135,9 @@ def generate():
     metrics = render_metrics_svg.collect_metrics(render_metrics_svg.resolve_sources(
         argparse.Namespace(fetch=False, precedent_kr=None)))
     render_metrics_svg.OUT.write_text(render_metrics_svg.render_svg(metrics), encoding='utf-8')
-    readme = ROOT / 'README.md'
-    readme.write_text(fill(readme.read_text(encoding='utf-8'), readme_blocks()), encoding='utf-8')
+    blocks = stats_blocks()
+    for path in TARGETS:
+        (ROOT / path).write_text(fill(path, (ROOT / path).read_text(encoding='utf-8'), blocks), encoding='utf-8')
 
 
 def git(*args, data=None):
@@ -113,10 +152,10 @@ def follow(path, old, new):
             f.write_bytes(new)
     elif f.read_bytes() == old:
         f.write_bytes(new)
-    elif path == 'README.md':
+    elif path in TARGETS:
         # 표시 밖에 수정이 있으면, 표시 안이 stage한 것과 같던 구역만 바꾼다.
         text, before, after = f.read_text(encoding='utf-8'), old.decode(), new.decode()
-        for name in ('areas', 'table', 'note'):
+        for name in TARGETS[path]:
             pat = marker(name)
             was, now = pat.search(before)[0], pat.search(after)[0]
             text = pat.sub(lambda m: now if m[0] == was else m[0], text)
@@ -124,7 +163,7 @@ def follow(path, old, new):
 
 
 def relevant(changed):
-    return any(p == 'README.md' or p.startswith('scripts/')
+    return any(p in TARGETS or p.startswith('scripts/') or p.startswith('docs/') and p.endswith('/README.md')
                or p in ('docs/metrics.svg', 'docs/ledger_progress.md', 'docs/strict_count/issues.tsv')
                or p.startswith('docs/') and p.endswith('.json') for p in changed)
 
@@ -163,7 +202,7 @@ def outdated(rev):
         if run.returncode:
             sys.exit('수치 생성 실패.\n' + run.stderr.replace(f'{tree}/', ''))
         updates = []
-        for path in ['README.md', 'docs/metrics.svg', 'docs/ledger_progress.md'] + [
+        for path in [*TARGETS, 'docs/metrics.svg', 'docs/ledger_progress.md'] + [
                 p.relative_to(tree).as_posix() for p in sorted(tree.glob('docs/*/ledger_summary.json'))]:
             old = source.read(path) if path in source.files else None
             new = (tree / path).read_bytes()

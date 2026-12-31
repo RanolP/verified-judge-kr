@@ -33,10 +33,11 @@ OUT = ROOT / "docs" / "metrics.svg"
 
 PRECEDENT_KR_REPO = "https://github.com/legalize-kr/precedent-kr.git"
 
-# VerifiedJudgeKr/<최상위 폴더> → 표시 분야 매핑 
+# VerifiedJudgeKr/ 아래 폴더 → 표시 분야. 하위 폴더까지 적은 것이 최상위 폴더보다 앞선다.
 DIR_TO_GROUP = {
     "NTS": "국세기본·조세소송",
-    "Admin": "국세기본·조세소송",
+    "Admin": "비세법",
+    "Admin/TaxAction": "국세기본·조세소송",
     "CIT": "법인세",
     "CIT52": "법인세",
     "PIT": "소득세",
@@ -50,6 +51,16 @@ DIR_TO_GROUP = {
     "Property": "비세법",
     "Design": "비세법",
 }
+
+
+def area_group(area: str, manifest: dict) -> str:
+    # cit52는 manifest의 areas에 없다.
+    lean_dir = "CIT52" if area == "cit52" else manifest["areas"][area]["lean_dir"].split("/", 1)[1]
+    top_dir = lean_dir.split("/")[0]
+    if top_dir not in DIR_TO_GROUP:
+        sys.exit(f"DIR_TO_GROUP에 없는 모듈 디렉터리: {top_dir} ({area})")
+    return DIR_TO_GROUP.get(lean_dir, DIR_TO_GROUP[top_dir])
+
 
 def git_head_short(repo: pathlib.Path) -> str:
     return subprocess.check_output(
@@ -109,11 +120,7 @@ def collect_metrics(sources: dict) -> dict:
         if summary["pending_cases"]:
             continue
         areas += 1
-        # cit52는 manifest의 areas에 없다.
-        top_dir = "CIT52" if area == "cit52" else manifest["areas"][area]["lean_dir"].split("/")[1]
-        if top_dir not in DIR_TO_GROUP:
-            sys.exit(f"DIR_TO_GROUP에 없는 모듈 디렉터리: {top_dir} ({area})")
-        grp = DIR_TO_GROUP[top_dir]
+        grp = area_group(area, manifest)
         for counts in summary["sets"].values():
             cat_stats[grp][0] += counts.get("proved", 0)
             cat_stats[grp][1] += counts.get("issues", 0)

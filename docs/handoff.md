@@ -4,6 +4,11 @@
 
 ## 지금 상태
 
+- **현재 상태(2026-12-31)**: 90개 영역이다. 2026-12-28에 브랜치 `claude/vjk-*`에서 만든 비세법 29개 영역(admappeal27, admproc21, agg3, badcheck2, broker33, cba32, confisc48, coown265, corpnull429, design33, devcharge5, empins70, guar428, jeop326, med66, mil88, minwage6, mort360, opens65, overt56, parent847, plan48, prov288, rehab152, rent21, sale573, seiz246, shmeet376, stateprop72)을 main에 합쳤다(`9ebc1a40`, main CI 통과).
+  - 이 29개는 처음부터 "판결문 문장 → 명제 → theorem" 구조로 만들어 옛 재현 수(`old_results.json`)가 없다. 명제는 사람 검토 전이다.
+  - 영역마다 남은 일과 사람이 정할 문제는 `docs/<영역>/`의 `followup.md`, `rules_notes.md`, `ledger_gaps.txt` 가운데 있는 파일을 본다.
+  - `docs/results.md`의 조문 커버리지(127개 조문)는 이 29개를 세지 않았다.
+  - `VerifiedJudgeKr/Admin/AppealPeriod/Tests.lean`은 어느 파일도 import하지 않아 `lake build`가 확인하지 않는다.
 - 2026-12-23 세션(브랜치 `claude/sweet-heisenberg-fr52pz`): 판례 theorem을 "판결문 문장 → 명제 → theorem" 구조로 바꾸기 시작했다. 사용자 결정: (1) 모든 문장을 대장에 남기고 쟁점에 쓰이는 문장만 Lean 명제로, (2) 판례 법리는 법령 규칙과 따로 표시하고 같은 판결의 법리로 증명한 경우를 따로 셈, (3) 조문 원문 대신 참조만, (4) 영역 이전이 끝나면 이전 판례 파일·TSV 삭제, (5) 다중 에이전트, (6) cit52 뒤 멈춰 확인.
 - **나머지 60개 영역 이전(2026-12-23 사용자 지시, 2026-12-25 완료)**: cit52와 같은 구조·기준으로 모든 영역을 옮겼다. 당시 지시는 "숫자·날짜 영역부터, 머지하지 않는다(PR #8)"였고, PR #8은 그 뒤 main에 머지됐다.
   - 진행 상황은 `docs/ledger_progress.md`(영역·세트별 쟁점, 옛 재현, 증명됨, 판단 전제 없이, 판단 전제 수, 미증명, 상태)에 있다. `python3 scripts/ledger/progress.py`로 다시 만든다.
@@ -13,7 +18,7 @@
   - cit40과 pit39는 옛 Lean 파일이 서로 이어져 있었다(옛 `PIT/TimingTransfer.lean`이 옛 `CIT.Timing`을 import). pit39를 먼저, cit40을 다음에 마무리했다.
   - 하급심 보강은 2026-12-25에 뒤이어 했다. 범위는 `docs/lower_court_*.md`를 본다.
   - `docs/metrics.svg`는 `python3 scripts/render_metrics_svg.py`가 새 구조의 대장에서 만든다(`--check`로 최신인지 확인).
-  - **현재 상태(2026-12-25)**: cit52를 포함한 61개 영역 전부를 옮겼다. 옮긴 영역은 옛 Lean 파일과 `scripts/<영역>`을 지웠고, `VerifiedJudgeKr.lean`이 `Rules.lean`과 `Cases.lean`을 import해 `lake build`가 확인한다. 2026-12-25에 38개 영역(vat17, vat21, vat29, vat6, ntc9, vat3, vat26, acq7, nts48, nts81, ltx106, prop107, adm19, nts22, nts15, nts47, pit94, pit101, pit88, pit17, pit80, pit127, pit20, cit67, cit93, cit40, pit39, gift38, gift48, cit28, cit34, cit41, cit19, cit25, defamation, nts14, copyright, gift2)의 이전·검토 브랜치를 모아 마무리했다. 수치는 `docs/ledger_progress.md`.
+  - 2026-12-25 상태: cit52를 포함한 61개 영역 전부를 옮겼다. 옮긴 영역은 옛 Lean 파일과 `scripts/<영역>`을 지웠고, `VerifiedJudgeKr.lean`이 `Rules.lean`과 `Cases.lean`을 import해 `lake build`가 확인한다. 2026-12-25에 38개 영역(vat17, vat21, vat29, vat6, ntc9, vat3, vat26, acq7, nts48, nts81, ltx106, prop107, adm19, nts22, nts15, nts47, pit94, pit101, pit88, pit17, pit80, pit127, pit20, cit67, cit93, cit40, pit39, gift38, gift48, cit28, cit34, cit41, cit19, cit25, defamation, nts14, copyright, gift2)의 이전·검토 브랜치를 모아 마무리했다. 수치는 `docs/ledger_progress.md`.
   - nts14 고치기와 22개 영역의 하급심 보강·숨은 평가 고치기는 통합에 들어왔다(`dd9ffa28`, `5436989d`, `08104372`).
   - copyright에는 사람이 정할 16항목이 남아 있다: `docs/copyright/rules_notes.md`의 "사람이 정할 것" 절(결정 전).
   - 명제는 에이전트가 옮겼고 사람 검토 전이다. 영역별 규칙 공백과 사람이 정할 문제는 `docs/<영역>/ledger_gaps.txt`, `rules_notes.md`, `review_notes.md`에 있다. `rules_notes.md`의 "옛 파일과 함께 import할 수 없다"류 기록은 옛 파일을 지우기 전의 상태다.
