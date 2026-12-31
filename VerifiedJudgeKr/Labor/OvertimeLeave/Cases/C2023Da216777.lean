@@ -4,6 +4,8 @@ import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
 # 대법원 2025-08-14 선고 2023다216777 (임금[성과급의 통상임금성이 문제된 사건])
 
 원문: precedent-kr `민사/대법원/대법원_2025-08-14_2023다216777.md` (sha256 `929f7c5cdf7a37bc…`).
+원심: 서울고등법원 2023-01-13 선고 2017나2016158, precedent-kr `민사/하급심/서울고등법원_2023-01-13_2017나2016158.md` (sha256 `4be49b20c44a592c…`).
+제1심: 서울중앙지방법원 2017-02-03 선고 2013가합64415, precedent-kr `민사/하급심/서울중앙지방법원_2017-02-03_2013가합64415.md` (sha256 `cbb5ae97f87965bb…`).
 문장 대장: `docs/overt56/ledger/2023다216777.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,11 +23,9 @@ namespace I1
 
 법원의 결론: 그 임금은 통상임금에 해당한다
 [s26] 원문: "기본상여금은 재직조건에도 불구하고 소정근로의 대가로서 정기적, 일률적으로 지급하는 통상임금에 해당한다"
-
-**미증명** (no_facts): 지급 대상이 근로자 전부라는 구절이 없어 일률성이 서지 않는다. s23은 재직 중인 사람에 한한다는 제한만 적었다. 기준급여의 일정 비율을 주기로 나누어 주는 상여금(소정근로의 대가)이라는 점과 새 법리의 적용은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "기준임금의 연간 300%에 해당하는 기본상여금을 연간 일정 주기로 나누어 지급하되" -/
   f1 : w.schedule = some .periodic
@@ -33,14 +33,26 @@ structure Findings (w : World) : Prop where
   f2 : w.employedCond = some true
   /-- [s4] 원문: "2023. 1. 13. 선고" -/
   f3 : w.parallel = some true
+  /-- [원심 서울고등법원 2023-01-13 선고 2017나2016158 · a95] 원문: "계속근로관계를 유지하고 있는 근로자들은 근태계산기간 중 중도에 퇴직하거나 지급기준일 현재 휴직 또는 정직 중에 있어 이를 정산 받지 못하게 되는 예외적인 경우를 제외하고는 근로제공 당시 그 업적이나 성과 기타 추가적인 조건의 성취 여부와 무관하게 보수규정에 그 지급율과 지급방법이 정해진 기본상여금을 분기별로 고정적으로 지급받게 된다"
+  상급심에서 파기·배척되지 않음: 피고는 재직조건 때문에 고정성이 없다고만 다투었고(a59, s24) 지급 대상은 다투어지지 않았다. 대법원은 재직조건이 무효라는 원심 판단만 적절하지 않다고 하고, 일률적으로 지급하는 통상임금이라는 결론을 유지했다(s26, s27). -/
+  f4 : w.recipients = some .all
   /-- [s23] 원문: "기본급 등 기준임금의 연간 300%에 해당하는 기본상여금을 연간 일정 주기로 나누어 지급하되" -/
   f6 : w.basePayShare = some true
+  /-- [원심 서울고등법원 2023-01-13 선고 2017나2016158 · a70] 원문: "여기에 평가결과나 업무성과 등을 별도로 요구하고 있지 않다"
+  상급심에서 파기·배척되지 않음: 기본상여금의 지급 기준을 정리한 원심의 인정이다. 상고이유는 재직조건에 관한 것이었고(s24) 대법원은 재직조건이 무효라는 판단만 적절하지 않다고 하고 결론을 유지했다(s27). -/
+  f7 : w.performance = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.condDays = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.extraQualification = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.statutoryAllowance = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : RegularBonus w ∧ NewDoctrine w := by
-  exact ⟨⟨hf.f6, hf.f1⟩, Or.inr hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : Ordinary w := by
+  refine ⟨⟨Or.inl ⟨hf.f6, hf.f1⟩, ?_⟩, hf.f1, Or.inl hf.f4, Or.inl (Or.inr hf.f3)⟩
+  simp [NotForWork, OverSchedDays, PurePerformance, hf.f7, hf.f8, hf.f9, hf.f10]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,10 +60,12 @@ def model : World :=
     schedule := some .periodic
     employedCond := some true
     parallel := some true
-    basePayShare := some true }
+    recipients := some .all
+    basePayShare := some true
+    performance := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

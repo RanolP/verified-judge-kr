@@ -4,6 +4,8 @@ import VerifiedJudgeKr.Labor.MinimumWage.Rules
 # 대법원 2024-10-08 선고 2021다304779 (임금·사납금청구[택시운전근로자들이 만근일을 초과하여 근무한 날의 근로시간에 대해서도 최저임금이 지급되어야 하는지 여부가 문제된 사건])
 
 원문: precedent-kr `민사/대법원/대법원_2024-10-08_2021다304779_304786.md` (sha256 `4b983f569a1c3b4c…`).
+원심: 수원지방법원 2021-11-26 선고 2021나53535(본소), 2021나53542(반소), precedent-kr `민사/하급심/수원지방법원_2021-11-26_2021나53535_본소_2021나53542_반소.md` (sha256 `bc15c8ea58db4c6e…`).
+제1심: 수원지방법원 2021-01-14 선고 2019가단545405(본소), 2020가단530294(반소), precedent-kr `민사/하급심/수원지방법원_2021-01-14_2019가단545405_본소_2020가단530294_반소.md` (sha256 `b6954b48f518ca27…`).
 문장 대장: `docs/minwage6/ledger/2021다304779.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -56,21 +58,38 @@ namespace I2
 법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
 [s8] 원문: "종전 단체협약인 2010년 임금협정에서 정한 소정근로시간을 기준으로 최저임금 미달액을 산정하여야 한다"
 
-**미증명** (no_facts): 법원이 적용한 2010년 임금협정의 시간이 수치로 적힌 구절이 없다. 1일 6시간 40분은 공동 임금협정의 시간이고(s16), 회사의 2010년 임금협정은 그 내용을 "반영하여" 체결했다고만 한다(s17).
+**미증명** (other): 순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축 합의의 효력은 같은 상고이유(s8, s9)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 그것을 전제로 받으면 목표의 절반이 전제 자체다. 종전 협정의 시간이 법원이 적용한 시간과 같다는 것만 부분 증명했다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [제1심 수원지방법원 2021-01-14 선고 2019가단545405(본소), 2020가단530294(반소) · b43] 원문: "근로시간은 6시간 40분 근로하여 잔여시간은 휴게시간으로 한다"
+  상급심이 수긍함: [s9] "원심판결 이유를 관련 법리와 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당하고" -/
+  f1 : w.priorDayMin = some 400
+  /-- [제1심 수원지방법원 2021-01-14 선고 2019가단545405(본소), 2020가단530294(반소) · b89] 원문: "1일 소정근로시간 6시간 40분"
+  상급심이 수긍함: [s9] "원심판결 이유를 관련 법리와 기록에 비추어 살펴보면, 원심의 이러한 판단은 정당하고" -/
+  f2 : w.assertedDayMin = some 400
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "탈법행위에 해당하여 무효이고" -/
   a1 : ClauseVoid w
 
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∃ m, fallbackDayMin w = some m ∧ w.assertedDayMin = some m := by
+  exact ⟨400, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩
+
+#assert_no_extra_axioms partial_holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    priorDayMin := some 400
+    assertedDayMin := some 400
     sham := True }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base, ClauseVoid]
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

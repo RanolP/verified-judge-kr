@@ -4,6 +4,7 @@ import VerifiedJudgeKr.NTS.Limitation.Rules
 # 대법원 2014-04-10 선고 2013두22109 (소득금액변동통지처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2014-04-10_2013두22109.md` (sha256 `3c7d7c82979fb02b…`).
+원심: 서울고등법원 2013-09-11 선고 2012누36998, precedent-kr `세무/하급심/서울고등법원_2013-09-11_2012누36998.md` (sha256 `937dd78d837201d7…`).
 문장 대장: `docs/nts26/ledger/2013두22109.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,7 +23,7 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s14] 원문: "5년의 부과제척기간이 경과하여 종합소득세 납세의무가 소멸된 후에 이루어진 이 사건 소득금액변동통지는 위법하다고 보아야 할 것이다"
 
-**미증명** (no_facts): 판결문에는 부정행위로 포탈했는지를 말하는 구절이 없다. 5년 기간이 적용된다는 s14의 결론에서 ¬ FraudEvasion w를 거꾸로 뽑지 않는다. 부정행위 포탈이 없으면 만료라는 것만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: disposed_income_only
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -46,14 +47,16 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f9 : w.optionOn = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날인 2005. 6. 1.부터" -/
   a1 : StartsOn w 20050601
+  /-- [원심 서울고등법원 2013-09-11 선고 2012누36998 · a24] 원문: "소득처분으로 인한 소득세에 관한 한 구 국세기본법 제26조의2 제1항 제1호가 규정한 ‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수는 없다"
+  상급심에서 파기·배척되지 않음: 원심이 피고의 10년 주장을 배척한 판단이다. 상고이유와 파기 사유는 무신고라서 7년인지였고(s7, s16) 이 판단은 다투어지지 않았다. 대법원도 5년이 적용된다고 했다(s14). -/
+  a2 : ¬ FraudEvasion w
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FraudEvasion w → Expired w := by
-  intro hnf
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
+  have hnf := ha.a2
   obtain ⟨t, ht, hle⟩ := hf.f5
   refine ⟨20050601, 5, ha.a1, ?_, ?_⟩
   · refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ ?_ ?_
@@ -65,7 +68,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   · rw [hf.f4]
     decide
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -77,8 +80,9 @@ def model : World :=
     filedInTime := false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
   · exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
+  · exact not_fraudEvasion_of_no_act model (by simp [model, World.base])
 
 #assert_no_extra_axioms consistent
 

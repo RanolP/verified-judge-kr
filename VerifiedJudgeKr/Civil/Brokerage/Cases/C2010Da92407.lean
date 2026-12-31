@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Brokerage.Rules
 # 대법원 2012-09-13 선고 2010다92407 (공제금)
 
 원문: precedent-kr `민사/대법원/대법원_2012-09-13_2010다92407.md` (sha256 `67039e7b2a3e7beb…`).
+원심: 서울고등법원 2010-10-20 선고 2010나44837, precedent-kr `민사/하급심/서울고등법원_2010-10-20_2010나44837.md` (sha256 `d8369e0666106cff…`).
 문장 대장: `docs/broker33/ledger/2010다92407.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -84,7 +85,7 @@ namespace I3
 법원의 결론: 과실상계를 하지 않는다
 [s30] 원문: "피고의 과실상계 주장을 배척한 원심의 조치는 정당하고"
 
-**미증명** (no_facts): 중개업자의 고의는 인정되었지만 그것이 피해자의 부주의를 이용한 것이라는 구절이 없다. 법리(고의로 "피해자의 부주의를 이용한" 사람은 과실상계를 주장하지 못한다)의 그 요건을 전제로 받을 수 없다.
+이 판결이 스스로 세운 법리로 증명함: offset_pool
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -96,21 +97,27 @@ structure Findings (w : World) : Prop where
   /-- [s30] 원문: "소외 1의 고의의 불법행위를 원인으로 하여" -/
   f3 : w.memberIsCulprit = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.exploitedCarelessness → ¬ Offset w := by
-  exact fun he => not_offset_of_member w hf.f1 hf.f3 he
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [원심 서울고등법원 2010-10-20 선고 2010나44837 · a169] 원문: "원고들의 부주의를 이용하여 고의로 사기범행을 저질렀다고 보이므로"
+  상급심이 수긍함: [s30] "피고의 과실상계 주장을 배척한 원심의 조치는 정당하고" -/
+  a1 : w.exploitedCarelessness
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offset w := by
+  exact not_offset_of_member w hf.f1 hf.f3 ha.a1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
     misappropriated := some true
-    memberIsCulprit := some true }
+    memberIsCulprit := some true
+    exploitedCarelessness := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

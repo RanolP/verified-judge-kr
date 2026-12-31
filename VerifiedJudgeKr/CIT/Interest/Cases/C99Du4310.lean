@@ -4,6 +4,7 @@ import VerifiedJudgeKr.CIT.Interest.Rules
 # 대법원 2001-10-30 선고 99두4310 (법인세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_2001-10-30_99두4310.md` (sha256 `b8d798f5f261b65a…`).
+원심: 서울고등법원 1999-01-26 선고 95구7927, precedent-kr `일반행정/하급심/서울고등법원_1999-01-26_95구7927.md` (sha256 `0e211a7bf1febddf…`).
 문장 대장: `docs/cit28/ledger/99두4310.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -72,8 +73,48 @@ namespace I3
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s32] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-**미증명** (no_facts): 이 토지의 건축허가 통제일, 취득일, 사업연도를 말하는 문장이 판결문(s31~s33 및 원고 상고 부분)에 없다. 다른 사업연도 기재(s14, s27)는 다른 쟁점·토지의 것이다. 법리만 판시했다.
+이 판결이 스스로 세운 법리로 증명함: admin_restriction
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a152] 원문: "서울 성동구자양동 680의 68,69대지 1,058.1㎡를 1990. 12. 18. 매입하였는데"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f1 : w.acquired = some 19901218
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a153] 원문: "다시 제6차 건축제한조치에 의하여"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f2 : w.restriction = some .administrative
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a164] 원문: "1991. 5. 6.부터 다시 건축제한조치가 내려져 1992. 12. 31.까지 계속되었음"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f3 : w.restrictedFrom = some 19910506
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a164] 원문: "위 토지도 1990년 내지 1992년 사업연도 동안"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f4 : w.fiscalYear = some 1992
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a164] 원문: "일반업무시설건물에 대한 건축제한도 실제 원고에 대하여는 건축제한 내지 금지로 보아야 할 것이다"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  a1 : w.blocksPurpose
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ RealtyTarget w := by
+  intro h
+  exact h.2.2.2.1 ⟨by simp [hf.f2], ha.a1, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    acquired := some 19901218
+    restriction := some .administrative
+    restrictedFrom := some 19910506
+    fiscalYear := some 1992 }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

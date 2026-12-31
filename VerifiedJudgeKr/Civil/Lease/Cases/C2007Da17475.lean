@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Lease.Rules
 # 대법원 2007-06-14 선고 2007다17475 (배당이의)
 
 원문: precedent-kr `민사/대법원/대법원_2007-06-14_2007다17475.md` (sha256 `291437e71c370185…`).
+원심: 서울남부지방법원 2007-02-01 선고 2006나4835, precedent-kr `민사/하급심/서울남부지방법원_2007-02-01_2006나4835.md` (sha256 `668c08099369a3bd…`).
 문장 대장: `docs/lease3/ledger/2007다17475.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,11 +22,9 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s9] 원문: "주택임대차보호법 제8조 제1항의 소액보증금을 최우선 배당받을 수 있는 요건을 갖추었다고 판단한 것은 정당하고"
-
-**미증명** (no_facts): SmallRequisites는 SmallTenant(보증금이 담보물권 취득일의 시행령 상한 이하)를 요구하는데, 판결문에 보증금 액수, 주택 소재지, 상대방(피고 은행)의 담보물권 종류와 취득일을 말하는 구절이 없다. 임대차계약 체결과 목적물이 주택인지('이 사건 부동산'으로만 적힘)도 구절이 없어 LeaseCovered도 증명되지 않는다. 경매신청 등기 전에 대항요건을 갖췄다는 요건(AuctionTimely)과 대항요건 구비(Perfected)만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 이 사건 부동산에 관한 경매개시결정의 기입등기 경료 전에 위 부동산을 인도받고 이에 대해 주민등록 전입신고를 마치고" -/
   f1 : ∃ a x y : Nat, w.auctionReg = some a ∧ w.delivered = some x ∧ w.registered = some y ∧ x < a ∧ y < a
@@ -33,29 +32,59 @@ structure Findings (w : World) : Prop where
   f2 : w.demandCutoff = some 20050319
   /-- [s9] 원문: "배당요구의 종기(2005. 3. 19.) 이후인 2005. 10. 17.까지 위 요건을 유지하고 있었으므로" -/
   f3 : ∀ l : Nat, w.lostDate = some l → 20051017 ≤ l
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a23] 원문: "이 사건 부동산 중 방 1개, 거실, 화장실을 보증금 16,000,000원에 임차하기로 하는 내용의 임대차계약서를 작성하였고"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  f4 : w.leased = true
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a23] 원문: "방 1개, 거실, 화장실을 보증금 16,000,000원에 임차하기로 하는 내용의 임대차계약서를 작성하였고"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  f5 : w.deposit = some 16000000
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a17] 원문: "제1순위 근저당권설정등기를 경료하였고"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  f6 : w.rival = .secured
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a16] 원문: "서울남부지방법원 영등포등기소 2002. 7. 25. 접수 제45629호로 채권최고액 111,600,000원"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  f7 : w.rivalDate = some 20020725
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a16] 원문: "별지 목록 기재 부동산(이하 ‘이 사건 부동산’이라 한다)에 관하여 서울남부지방법원 영등포등기소"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  f8 : ∃ s : Site, w.site = some s
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : AuctionTimely w ∧ Perfected w ∧ ¬ PriLost w := by
-  obtain ⟨a, x, y, ha, hx, hy, hxa, hya⟩ := hf.f1
-  refine ⟨⟨a, max x y, ha, by omega, x, y, hx, hy, by omega, by omega⟩, ⟨max x y, x, y, hx, hy, by omega, by omega⟩, ?_⟩
-  intro ⟨l, c, hl, hc, hlt⟩
-  have h1 := hf.f3 l hl
-  rw [hf.f2] at hc
-  cases hc
-  omega
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [원심 서울남부지방법원 2007-02-01 선고 2006나4835 · a43] 원문: "원고는 그 때부터 2005. 10. 17.까지 이 사건 부동산에 전입신고를 하여 두고 거주한 사실을 인정할 수 있는바"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실 등)로 인정했고, 상고이유는 대항요건의 존속 시기와 가정공동생활 합산만 다투었다. 대법원은 상고를 기각했다. -/
+  a1 : Housing w
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SmallRequisites w := by
+  obtain ⟨a, x, y, hau, hx, hy, hxa, hya⟩ := hf.f1
+  have ht : AuctionTimely w := ⟨a, max x y, hau, by omega, x, y, hx, hy, by omega, by omega⟩
+  have hl : ∃ (l : Loc) (lim : Nat), LocIs w l ∧ limitAt 20020725 l = some lim ∧ 16000000 ≤ lim := by
+    obtain ⟨s, hs⟩ := hf.f8
+    by_cases ho : w.overcrowded
+    · cases s <;> first
+        | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩
+        | exact ⟨_, _, ⟨_, hs, Or.inl ⟨ho, rfl⟩⟩, rfl, by decide⟩
+    · cases s <;> first
+        | exact ⟨_, _, ⟨_, hs, rfl⟩, rfl, by decide⟩
+        | exact ⟨_, _, ⟨_, hs, Or.inr ⟨ho, rfl⟩⟩, rfl, by decide⟩
+  obtain ⟨l, lim, h1, h2, h3⟩ := hl
+  exact ⟨⟨hf.f4, ha.a1⟩, smallTenant_intro w 20020725 l 16000000 lim hf.f6 hf.f7 h1 hf.f5 (by decide) h2 h3, Or.inl ht⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    auctionReg := some 20040102
-    delivered := some 20040101
-    registered := some 20040101
-    demandCutoff := some 20050319 }
+    auctionReg := some 20050107
+    delivered := some 20040816
+    registered := some 20040816
+    demandCutoff := some 20050319
+    deposit := some 16000000
+    rival := .secured
+    rivalDate := some 20020725
+    site := some .seoul }
 
-theorem consistent : Findings model := by
-  refine ⟨⟨20040102, 20040101, 20040101, rfl, rfl, rfl, by decide, by decide⟩, rfl, ?_⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨⟨20050107, 20040816, 20040816, rfl, rfl, rfl, by decide, by decide⟩, rfl, ?_, rfl, rfl, rfl, rfl, ⟨.seoul, rfl⟩⟩, ⟨Or.inl rfl⟩⟩
   intro l hl
   cases hl
 

@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Brokerage.Rules
 # 대법원 2012-02-23 선고 2011다77870 (손해배상(기))
 
 원문: precedent-kr `민사/대법원/대법원_2012-02-23_2011다77870.md` (sha256 `332937a2c330124e…`).
+원심: 서울고등법원 2011-08-25 선고 2010나123181, precedent-kr `민사/하급심/서울고등법원_2011-08-25_2010나123181.md` (sha256 `511014ccf2330d0f…`).
 문장 대장: `docs/broker33/ledger/2011다77870.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -69,13 +70,13 @@ namespace I2
 /-!
 ## 쟁점 2011다77870-2 — 보정용
 
-법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
+법원의 결론: 중개행위에 해당한다(책임의 다른 요건은 따로 본다)
 [s16] 원문: "같은 취지의 원심판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 중개대상물에 관한 법리오해의 위법이 없다"
 
-**미증명** (no_facts): 중개대상물인지가 쟁점인데, 이 사건 아파트의 동·호수가 특정되었다는 사실은 법리 문장에만 나오고 이 사건의 인정사실로 적혀 있지 않다. object를 결론에서 거꾸로 정할 수 없다.
+이 판결이 스스로 세운 법리로 증명함: future_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 2005. 7. 7.자 분양계약의 중개행위를 하였다" -/
   f1 : w.dealRole = some .intermediary
@@ -83,23 +84,25 @@ structure Findings (w : World) : Prop where
   f2 : w.stage = some .forming
   /-- [s11] 원문: "2005. 7. 7.자 분양계약" -/
   f3 : w.actDate = some 20050707
+  /-- [원심 서울고등법원 2011-08-25 선고 2010나123181 · a110] 원문: "이미 동, 호수가 특정되어 분양계약이 체결된 것"
+  상급심이 수긍함: [s16] "같은 취지의 원심판단은 정당하고" -/
+  f4 : w.object = some .designatedUnit
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w → BrokerageAct w := by
-  intro h
-  exact brokerageAct_of_forming w h hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : BrokerageAct w := by
+  exact brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f1 hf.f2
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dealRole := some .intermediary
     stage := some .forming
-    actDate := some 20050707 }
+    actDate := some 20050707
+    object := some .designatedUnit }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
