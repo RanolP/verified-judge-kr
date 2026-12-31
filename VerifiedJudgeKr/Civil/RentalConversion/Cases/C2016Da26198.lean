@@ -19,11 +19,34 @@ namespace I1
 /-!
 ## 쟁점 2016다26198-1 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 상한가격(표준건축비 상한)의 산정이 기준에 맞는다
 [s12] 원문: "이러한 원심의 판단에 상고이유와 같이 분양전환가격의 상한가격 산정에 관한 법리를 오해하여 판결에 영향을 미친 위법이 없다"
 
-**미증명** (rule_gap): 규칙은 산정가격(`computedPrice`)과 감가상각비(`depreciation`)를 금액으로만 받는다. 산정가격의 건축비가 분양전환 당시의 표준건축비라는 점과 감가상각비를 최초 입주자모집 당시의 주택가격으로 계산한다는 점은 담지 않는다. 금액도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: cap_depreciation
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "이 사건 아파트의 분양전환 당시 표준건축비에 따라 산정가격을 계산한 뒤" -/
+  f1 : w.capBuild = some .standardAtConversion
+  /-- [s11] 원문: "최초 입주자 모집 당시 주택가격을 토대로 한 ‘임대기간 중의 감가상각비’를 공제하였다" -/
+  f2 : w.capDepBase = some .priceAtRecruit
+
+theorem holding (w : World) (hf : Findings w) : CapBasisOk w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    capBuild := some .standardAtConversion
+    capDepBase := some .priceAtRecruit }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

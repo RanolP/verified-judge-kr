@@ -24,7 +24,8 @@
    "PeerWhenDocumented w",
    "UnauthorizedAddition w",
    "IncidentalCostOmitted w",
-   "ResidentialMisclassified w"
+   "ResidentialMisclassified w",
+   "RateBeyondText w"
   ],
   "undetermined": []
  },
@@ -37,7 +38,9 @@
   "undetermined": "결론을 내지 않았다"
  },
  "whole_text_fields": [],
- "evaluative": ["futilityNotShown"],
+ "evaluative": [
+  "futilityNotShown"
+ ],
  "rule_predicates": [
   "NoBooks",
   "EstimateAfterReview",
@@ -53,7 +56,8 @@
   "PeerWhenDocumented",
   "UnauthorizedAddition",
   "IncidentalCostOmitted",
-  "ResidentialMisclassified"
+  "ResidentialMisclassified",
+  "RateBeyondText"
  ],
  "doctrines": {
   "written_review": {
@@ -128,6 +132,12 @@
    "text": "주거용 오피스텔은 경비율 고시의 주거용 건물이다",
    "sources": [
     "2024두42963"
+   ]
+  },
+  "rate_text": {
+   "text": "표준소득률은 실질적으로 세율과 유사한 기능을 하고 적법한 절차로 결정되므로 문언 그대로 엄격하게 해석한다",
+   "sources": [
+    "2003두14284"
    ]
   }
  },

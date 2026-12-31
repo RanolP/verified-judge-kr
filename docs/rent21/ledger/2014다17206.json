@@ -227,7 +227,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "스스로 개발한 택지의 택지비에 택지개발업무처리지침의 할인율을 적용하는지와 그 기준 시점",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "land_cost",
    "conclusion": {
     "src": "s13",
     "quote": "조성원가에 택지개발업무처리지침이 정한 할인율을 적용한 택지공급가격이라고 보아야 한다"
@@ -244,22 +244,36 @@
      "src": "s12",
      "quote": "임대의무기간 5년인 공공건설임대주택",
      "prop": "w.dutyYears = some 5"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실",
+     "prop": "w.land = some (.selfDeveloped .landPromotion)",
+     "note": "택지개발계획은 택지개발촉진법의 용어다. 원심은 택지개발촉진법에 따른 개발이 아니라고 보았으나 대법원이 s13·s14에서 달리 보았다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 할인율과 그 적용 기준 시점(최초 사업계획 승인 무렵)을 옮길 어휘가 없다.",
-   "doctrines_used": [],
-   "model": "publicBuilt := some true\ndutyYears := some 5",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "land_self_discount",
+    "land_rate_first_approval"
+   ],
+   "model": "publicBuilt := some true\ndutyYears := some 5\nland := some (.selfDeveloped .landPromotion)",
+   "same_case_doctrine": [
+    "land_rate_first_approval",
+    "land_self_discount"
+   ],
+   "goal": "LandCostIs w .discountedSupply ∧ RateAtFirstApproval w",
+   "proof": "exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, hf.f3, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, hf.f3⟩",
+   "note": "최초 사업계획승인과 뒤의 변경승인(s12) 사이에서 어느 때의 지침인지는 2014다207764·2017다241635도 같은 법리로 말한다. 2012다109521은 원문 미확인."
   },
   {
    "id": "2014다17206-2",
    "set": "validation",
    "old_expect": null,
    "old_note": "추정 조성원가와 실제 조성원가의 차액이 반영된 범위에서 분양전환계약이 무효인지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "estimate_ok",
    "conclusion": {
     "src": "s25",
     "quote": "추정 조성원가와 실제 조성원가의 차액이 분양전환가격 산정에 반영된 범위 내에서 이 사건 분양전환계약이 무효라고 볼 수도 없다"
@@ -276,15 +290,38 @@
      "src": "s12",
      "quote": "임대의무기간 5년인 공공건설임대주택",
      "prop": "w.dutyYears = some 5"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실",
+     "prop": "w.land = some (.selfDeveloped .landPromotion)"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "미집행 분담금을 공제하지 아니한 추정 조성원가 전액을 택지비로 산정한 다음 이를 기초로 하여 분양전환가격을 산정한 사실",
+     "prop": "w.estimateUsed = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "최초 입주자모집공고를 하였는데, 이 사건 토지의 추정 조성원가 전액을 택지비로 산정하여 주택가격을 공고한 사실",
+     "prop": "w.estimateAnnounced = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 법원은 추정 조성원가를 기초로 했다는 사유만으로는 무효가 아니라고 했고, 할인율과 건축비는 달리 보아 파기환송했으므로 계약 전체가 산정기준 안이라고 결론 낸 것은 아니다.",
-   "doctrines_used": [],
-   "model": "publicBuilt := some true\ndutyYears := some 5",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "estimate_self"
+   ],
+   "model": "publicBuilt := some true\ndutyYears := some 5\nland := some (.selfDeveloped .landPromotion)\nestimateUsed := some true\nestimateAnnounced := some true",
+   "same_case_doctrine": [
+    "estimate_self"
+   ],
+   "goal": "EstimateHarmless w",
+   "proof": "exact ⟨hf.f1, hf.f4, Or.inr ⟨hf.f3, hf.f5⟩⟩",
+   "note": "약한 목표다. 추정 조성원가라는 사유만 다룬다. 할인율을 적용하지 않은 것은 쟁점 1에서 기준에 어긋난다."
   },
   {
    "id": "2014다17206-3",
@@ -323,7 +360,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "자기자본비용과 정상이윤이 실제 건축비에 들어가는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "cost_item_out",
    "conclusion": {
     "src": "s37",
     "quote": "이와 다른 전제에서 자기자본비용과 정상이윤이 실제 건축비에 포함된다고 판단하였으니"
@@ -340,15 +377,29 @@
      "src": "s12",
      "quote": "임대의무기간 5년인 공공건설임대주택",
      "prop": "w.dutyYears = some 5"
+    },
+    {
+     "name": "f3",
+     "src": "s37",
+     "quote": "원심은 이와 다른 전제에서 자기자본비용과 정상이윤이 실제 건축비에 포함된다고 판단하였으니",
+     "prop": "w.costItems = [.ownCapital, .normalProfit]",
+     "note": "무엇이 문제 된 항목인지만 옮겼다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 실제 건축비(`costActual`)를 금액으로만 받고 어떤 항목이 들어가는지는 다루지 않는다. 법원의 결론은 둘 다 실제 건축비에 포함되지 않는다는 것이다(s35, s36).",
-   "doctrines_used": [],
-   "model": "publicBuilt := some true\ndutyYears := some 5",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "cost_no_own_capital",
+    "cost_no_profit"
+   ],
+   "model": "publicBuilt := some true\ndutyYears := some 5\ncostItems := [.ownCapital, .normalProfit]",
+   "same_case_doctrine": [
+    "cost_no_own_capital",
+    "cost_no_profit"
+   ],
+   "goal": "CostItemsOut w",
+   "proof": "refine ⟨by simp [hf.f3], ?_⟩\nintro i hi\nsimp [hf.f3] at hi\nrcases hi with rfl | rfl <;> simp [CostItem.Counted]",
+   "note": "자기자본비용은 2014다227980·2014다234285도 같은 법리를 말한다. 정상이윤은 이 판결(s36)뿐이다."
   }
  ]
 }

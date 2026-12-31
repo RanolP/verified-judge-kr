@@ -132,18 +132,22 @@
      "quote": "상속에 의하여 취득한 협회등록주식의 양도차익 산정에 관한 법리를 오해하여",
      "prop": "w.asset = .listedShare",
      "note": "대법원이 이 사건 주식을 협회등록주식으로 보고 구 상증세법 제63조 제1항 제1호 (나)목을 적용했다(s13, s14). Asset.listedShare는 협회등록법인 주식을 포함한다."
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "환산한 가액을 취득가액으로 하여 이 사건 처분을 한 것",
+     "prop": "w.convertedCost = true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "양도소득세 사건이다. 과세관청은 상속 취득 주식에 취득 당시 실지거래가액이 없다고 보아 소득세법 시행령에 따라 환산한 기준시가를 취득가액으로 삼았고(s8, s14), 대법원은 협회등록주식의 법 제63조 제1항 제1호 (가)목 평가액을 소득세법 시행령 제89조 제1항의 '취득 당시의 시가'로 볼 수 있다고 했다. 규칙의 Lawful은 상증세법상 시가 평가·보충적 평가의 적법만 다루고, 소득세법상 환산취득가액을 쓴 것이 위법하다는 법리와 '환산가액'이라는 평가방법 어휘가 없다. 상속개시일을 적은 구절도 없다. 법 제60조 제1항 후단으로 그 평가액을 시가로 보는 재산이라는 점(DeemedMarket w)만 부분 증명했다.",
-   "partial": {
-    "goal": "DeemedMarket w",
-    "proof": "refine ⟨?_, hf.f3⟩\nsimp [NewLaw, hf.f1]"
-   },
-   "model": "act := some .ietga\ncause := .inheritance\nasset := .listedShare",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .inheritance\nasset := .listedShare\nconvertedCost := true",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "ConvertedCostBarred w",
+   "proof": "have hn : NewLaw w := by simp [NewLaw, hf.f1]\nexact ⟨hn, hf.f2, hf.f4, Or.inl ⟨hn, hf.f3⟩⟩",
+   "doctrines_used": [],
+   "note": "구 소득세법 시행령 제163조 제1항 제1호·제89조 제1항 제3호와 법 제60조 제1항 후단에서 끌어냈다."
   }
  ]
 }

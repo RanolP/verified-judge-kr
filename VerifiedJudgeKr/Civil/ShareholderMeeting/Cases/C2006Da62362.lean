@@ -22,8 +22,34 @@ namespace I1
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s11] 원문: "제2호 내지 제6호 의안에 관한 결의는 소집절차상 하자가 있는 주주총회에서 이루어진 결의로서 취소사유가 있다고 판단하고"
 
-**미증명** (rule_gap): 직무대행자의 소집이 회사의 상무에 속하는지가 다툰 점인데, convenor = noAuthority로 적으면 상무가 아니라는 법원의 결론을 전제로 받게 된다. 상무에 속하지 않는 안건으로 법원의 허가 없이 총회를 소집하면 취소사유라는 제408조 제1항의 법리가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: acting_convenes
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "피고의 대표이사 직무대행자가 상무에 속하지 아니한 사항이 포함된 내용을 안건으로 하여 정기주주총회를 소집함에 있어" -/
+  f1 : w.convenedByActing = some true
+  /-- [s11] 원문: "법원의 허가를 받았다고 인정할 수 있는 아무런 증거가 없으므로" -/
+  f2 : w.courtLeave = some false
+  /-- [s11] 원문: "새로운 이사 선임안" -/
+  f3 : w.matter = some .directorElection
+
+theorem holding (w : World) (hf : Findings w) : ActingDefect w := by
+  exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    convenedByActing := some true
+    courtLeave := some false
+    matter := some .directorElection }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

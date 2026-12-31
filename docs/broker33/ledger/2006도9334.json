@@ -149,14 +149,38 @@
     "src": "s10",
     "quote": "피고인 1이 자신의 명함에 ‘○○○○○(이 사건 중개사무소의 상호임) 대표’라는 명칭을 기재하여 사용한 것은 공인중개사와 유사한 명칭을 사용한 것에 해당한다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "공인중개사와 유사한 명칭을 사용한 것",
+     "prop": "w.charge = some .similarTitle",
+     "note": "공소가 제기된 죄의 종류만 적었다."
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "실질적으로는 무자격자인 피고인 1로 하여금",
+     "prop": "w.licensed = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "피고인 1이 자신의 명함에 ‘○○○○○(이 사건 중개사무소의 상호임) 대표’라는 명칭을 기재하여 사용한 것",
+     "prop": "w.usesHeadTitle = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "공인중개사와 유사한 명칭의 사용을 금지하는 조항(옛 제28조·제38조 제2항 제7호, 현행 제8조)이 규칙과 Charge 어휘에 없다.",
-   "model": "",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "head_title"
+   ],
+   "status": "proved",
+   "model": "charge := some .similarTitle\nlicensed := some false\nusesHeadTitle := some true",
+   "same_case_doctrine": [
+    "head_title"
+   ],
+   "goal": "Violation w",
+   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3⟩"
   }
  ]
 }

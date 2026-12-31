@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s8] 원문: "임차인의 우선변제권은 경락으로 인하여 소멸하는 것이므로 피고들은 제2경매절차에서 배당을 받을 수 없다고 할 것인바"
 
-**미증명** (rule_gap): 법원의 결론은 대항력과 우선변제권을 함께 가진 임차인이 제1경매절차에서 배당요구를 하여 전액을 받지 못했으면 우선변제권은 그 경락으로 소멸하고 제2경매절차에서는 배당받을 수 없다는 것이다. 앞선 경매의 경락으로 우선변제권이 소멸한다는 법리는 규칙(PriDefeated의 사유)에 없다. 대항요건·확정일자·근저당권설정등기의 날짜도 판결문에 없다('원고의 근저당권설정등기에 앞서 대항요건과 확정일자를 갖춘 임차인'이라는 원심 판단만 있다).
+이 판결이 스스로 세운 법리로 증명함: priority_ends_with_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 주택에 관하여는 제1경매에서 배당받을 수 있었던 금액을 공제한 잔액의 범위에서 피고들의 임대차관계가 소외 2에게 승계되었다" -/
   f1 : w.leased = true
@@ -33,14 +33,25 @@ structure Findings (w : World) : Prop where
   f2 : w.premises = .dwelling
   /-- [s7] 원문: "위 대지의 근저당권자인 원고" -/
   f3 : w.rival = .secured
+  /-- [s8] 원문: "우선변제권을 선택하여 제1경매절차에서 보증금 전액에 대하여 배당요구를 하였으나" -/
+  f4 : w.priorExercise = some .demand
+  /-- [s7] 원문: "제1경매로 인하여 선순위인 소외 1 명의의 근저당권과 함께 소멸하여 피고들은 낙찰인인 소외 2에 대하여" -/
+  f5 : w.priorSold = true
+
+theorem holding (w : World) (hf : Findings w) : PriBarred w := by
+  exact Or.inl ⟨⟨.demand, hf.f4⟩, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rival := .secured }
+    rival := .secured
+    priorExercise := some .demand
+    priorSold := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

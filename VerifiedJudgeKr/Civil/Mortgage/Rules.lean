@@ -297,6 +297,33 @@ structure World where
   /-- (평가) 목록에 없는 금전도 멸실·훼손·공용징수로 인한 가치 변형물이다. -/
   otherFundCovered : Prop
 
+  -- 2027-01 규칙 추가의 필드(기본값은 모름)
+  /-- 경매신청서에 적은 부대채권보다 늘어난 금액을 채권계산서로 더해 청구금액을 넓히려 했는지. -/
+  accessoryIncreased : Option Bool := none
+  /-- 그 채권계산서를 경매절차의 배당요구 종기가 지난 뒤에 냈는지. -/
+  statementAfterDeadline : Option Bool := none
+  /-- 물상대위로 압류명령을 신청하면서 부대채권을 신청일 무렵까지의 확정금액으로 적었는지. -/
+  accessoryFixedAtFiling : Option Bool := none
+  /-- 제3채무자의 공탁 등으로 배당절차가 열렸는지. -/
+  dividendOpened : Option Bool := none
+  /-- (평가) 부대채권은 신청일까지의 액수만 배당받겠다는 의사를 명확하게 표시했다고 볼 특별한 사정이 있다. -/
+  accessoryWaived : Prop := False
+  /-- 체납처분으로 대위물의 청구권을 압류한 세무서장이 그 금전을 받아 국세 등에 배분하는지. -/
+  taxDistribution : Option Bool := none
+  /-- 자동차에 대한 저당권인지, 그 자동차등록이 자동차관리법의 사유와 절차에 따라 적법하게 직권으로 말소되었는지, 그 뒤 양수한 제3자의 명의로 다시 등록되었는지. -/
+  vehicleLien : Option Bool := none
+  vehicleDeregistered : Option Bool := none
+  vehicleReregistered : Option Bool := none
+  /-- 가압류등기를 마친 날과 그 청구금액, 공동저당권 설정등기를 마친 날. -/
+  attachedOn : Option Date := none
+  attachedClaim : Option Won := none
+  mortgagedOn : Option Date := none
+  /-- 다른 목적물 `B`의 소유자(물상보증인이나 그에게서 `B`를 양수한 제3취득자)가 선순위 채무를 대위변제하여 `A`의 저당권을 이전받았는지. -/
+  ownerBPaid : Option Bool := none
+  /-- `A`의 후순위권을 설정한 날과, 그 뒤 `A`나 `B`가 다른 사람에게 처음 이전된 날. -/
+  juniorSetOn : Option Date := none
+  transferredOn : Option Date := none
+
 /-! ## 피담보채권의 확정(제357조 제1항) -/
 
 /-- 날짜 → 일련번호(1970-01-01이 719468). 그레고리력. -/
@@ -597,6 +624,48 @@ def NoRestitution (w : World) : Prop :=
 
 /-- [법리] 존속기간이 끝난 전세권 자체에는 저당권을 실행할 수 없고, 전세금반환채권에 물상대위해야 한다. -/
 def JeonseLienEnded (w : World) : Prop := w.jeonseExpired = some true
+
+/-! ## 2027-01 규칙 추가 -/
+
+/-- [법리] 담보권 실행 경매의 신청채권자가 부대채권을 적었다가 채권계산서로 증액해 청구금액을 넓히는 것은 배당요구의 종기까지만
+된다(99다11526의 시한은 구 민사소송법의 경락기일, 민사집행법에서는 배당요구의 종기: 2017다225619 1항, 2023다202532 s9).
+신청서에 개괄적으로 적은 부대채권의 금액을 나중에 특정하는 것은 증액이 아니므로 `accessoryIncreased`로 적지 않는다. -/
+def ExtensionBarred (w : World) : Prop :=
+  w.accessoryIncreased = some true ∧ w.statementAfterDeadline = some true
+
+/-- [법리] 물상대위로 압류명령을 신청하며 부대채권을 신청일 무렵까지의 확정금액으로 적었어도, 그 액수만 배당받겠다는 의사를
+명확히 표시했다는 특별한 사정이 없으면, 배당절차에서 배당기일까지의 부대채권을 포함해 우선배당을 받는다(2017다256668 s10).
+부대채권의 범위만 말한다. 제때 행사했는지는 `SubrogationPriority`가 따로 정한다. -/
+def AccessoryThroughDividend (w : World) : Prop :=
+  FundCovered w ∧ w.exercise = some .attachment ∧ w.accessoryFixedAtFiling = some true ∧
+    w.dividendOpened = some true ∧ ¬ w.accessoryWaived
+
+/-- [법리] 물상대위권의 행사에 나아가지 않은 저당권자의 채권은 체납처분의 배분에서 구 국세징수법 제81조 제1항 제3호의
+"압류재산에 관계되는 저당권에 의하여 담보된 채권"이 아니다(2010다46756 s16). -/
+def TaxDistributionExcluded (w : World) : Prop :=
+  w.taxDistribution = some true ∧ FundCovered w ∧
+    (w.exercise = some .notExercised ∨ w.beforePayout = some false)
+
+/-- [법리] 등록이 적법하게 직권으로 말소된 자동차가 다시 등록되어 제3자의 소유가 되면 설정자의 재산에서 벗어나므로, 저당권자는
+차체에 대한 물상대위의 권리를 더 행사할 수 없고 저당권을 잃는다(2022다279788 s27). -/
+def VehicleLienLost (w : World) : Prop :=
+  w.vehicleLien = some true ∧ w.vehicleDeregistered = some true ∧ w.vehicleReregistered = some true
+
+/-- 공동저당권 설정등기 전에 가압류등기를 마친 채권이 있다. 그 채권은 공동저당권과 동순위로 배당받는다([법리], 2020다258893 s19). -/
+def SameRank (w : World) : Prop :=
+  ∃ a m, w.attachedOn = some a ∧ w.mortgagedOn = some m ∧ a < m
+
+/-- [법리] 동순위채권이 있는 목적물의 경매대가: 경매비용과 선순위채권을 뺀 잔여금액 `rest`를 공동저당 채권액과 동순위채권액에
+비례해 나눈 금액 가운데 공동저당 채권의 몫 `b`(원 미만 버림, 2020다258893 s19·s21). 이 값이 `netA`·`netB`에 들어간다. -/
+def DividendBase (w : World) (rest b : Won) : Prop :=
+  SameRank w ∧ ∃ c s, w.jointClaim = some c ∧ w.attachedClaim = some s ∧ b = rest * c / (c + s)
+
+/-- [법리] 같은 물상보증인이 소유하던 `A`·`B`에 공동저당을 설정하고 `A`에 후순위권을 설정한 다음 `A`나 `B`가 양도되었으면,
+`B`의 소유자(물상보증인, 그에게서 양수한 제3취득자)의 변제자대위는 후순위자의 지위에 영향을 주지 않는 범위에서만 성립한다.
+그래서 `A`에서 후순위자가 대위할 수 있었던 `s`원의 범위에서는 후순위자보다 우선하지 못한다(2021다247258 s11·s13). -/
+def SubrogeeYields (w : World) (s : Won) : Prop :=
+  w.ownerBPaid = some true ∧ w.ownerA = some .surety ∧ w.ownerB = some .surety ∧ w.sameSurety = some true ∧
+    (∃ j t, w.juniorSetOn = some j ∧ w.transferredOn = some t ∧ j < t) ∧ SubrogationAmount w s
 
 /-! ## 모델의 바탕 -/
 
@@ -924,6 +993,30 @@ example : ¬ SubrogationLost World.base ∧ ¬ SubrogationPriority World.base :=
   constructor
   · rintro (⟨h, _⟩ | h | h | ⟨_, _, h, _⟩ | ⟨h, _⟩ | ⟨_, _, h, _⟩) <;> simp [World.base] at h
   · rintro ⟨⟨_, h, _⟩, _⟩; simp [World.base] at h
+
+/-- 2027-01 규칙의 반례: 종기 전에 낸 계산서로는 확장이 막히지 않는다. -/
+example : ¬ ExtensionBarred { World.base with accessoryIncreased := some true, statementAfterDeadline := some false } := by
+  rintro ⟨_, h⟩; simp at h
+/-- 신청일까지만 배당받겠다는 의사가 명확하면 배당기일까지의 부대채권은 나오지 않는다. -/
+example : ¬ AccessoryThroughDividend
+    { fire 20200501 with accessoryFixedAtFiling := some true, dividendOpened := some true, accessoryWaived := True } := by
+  rintro ⟨_, _, _, _, h⟩; exact h trivial
+/-- 제때 물상대위를 행사했으면 체납처분의 배분에서 빠지지 않는다. -/
+example : ¬ TaxDistributionExcluded { fire 20200501 with taxDistribution := some true, beforePayout := some true } := by
+  rintro ⟨_, _, h | h⟩ <;> simp [fire] at h
+/-- 말소만 되고 제3자 명의로 다시 등록되지 않았으면 저당권을 잃지 않는다. -/
+example : ¬ VehicleLienLost { World.base with vehicleLien := some true, vehicleDeregistered := some true } := by
+  rintro ⟨_, _, h⟩; simp [World.base] at h
+/-- 가압류등기가 저당권 설정등기보다 뒤이면 동순위가 아니다. 잔여 880, 저당 280, 동순위 600이면 경매대가는 280이다. -/
+private def attached (a : Date) : World :=
+  { World.base with attachedOn := some a, mortgagedOn := some 20130429, attachedClaim := some 600, jointClaim := some 280 }
+example : ¬ SameRank (attached 20130430) := by
+  rintro ⟨a, m, h1, h2, h3⟩; simp [attached] at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
+example : DividendBase (attached 20120622) 880 280 :=
+  ⟨⟨_, _, rfl, rfl, by decide⟩, _, _, rfl, rfl, by decide⟩
+/-- 후순위권을 설정하기 전에 이미 소유자가 갈렸으면 이 법리는 서지 않는다. -/
+example (s : Won) : ¬ SubrogeeYields { World.base with juniorSetOn := some 20140101, transferredOn := some 20131129 } s := by
+  rintro ⟨_, _, _, _, ⟨j, t, h1, h2, h3⟩, _⟩; simp at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
 
 end Checks
 

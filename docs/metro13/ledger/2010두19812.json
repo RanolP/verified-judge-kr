@@ -146,16 +146,26 @@
      "src": "s10",
      "quote": "서울 강북구 미아동 (지번 2 생략) 임야 1,142㎡(이하 ‘이 사건 토지’라 한다)",
      "prop": "w.propPlace = some .seoul"
+    },
+    {
+     "name": "f10",
+     "src": "s10",
+     "quote": "위 토지의 공유자들이 법원의 화해권고결정에 따라 이를 분할하여 그 중 서울 강북구 미아동 (지번 2 생략) 임야 1,142㎡(이하 ‘이 사건 토지’라 한다)를 원고의 단독소유로 하기로 하고",
+     "prop": "w.coOwnerPartition = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 공유물 분할에 따른 등기는 부동산의 새로운 취득이 아니어서 중과대상이 아니라고 했다(s9). Rules.lean의 Scope에는 등기 원인이 공유물 분할이면 범위에서 뺀다는 법리가 없고, World에 등기 원인(공유물 분할)을 적을 어휘도 없다. 인정사실만으로는 ¬ Scope w도 ¬ TriggerMet w도 나오지 않는다. 설립지 부천시가 대도시라는 구절도 s10에는 없다.",
+   "doctrines_used": [
+    "partition_registration"
+   ],
+   "status": "proved",
    "note": "s10은 원심 인정사실을 소개한 문장이고 대법원이 s11에서 원심 판단을 수긍했다. 2007. 12. 20. 지분 매수와 2008. 1. 17. 지분이전등기는 이 쟁점의 등기(분할등기)가 아니어서 acqDate로 옮기지 않았다. 처분일 2009. 5. 6.은 판결문 기재 그대로다(등기일보다 앞선다).",
-   "model": "lawBefore := some 9924\ndecreeBefore := some 22395\neventDate := some 20060427\nregDate := some 20090604\npropPlace := some .seoul",
-   "same_case_doctrine": []
+   "model": "lawBefore := some 9924\ndecreeBefore := some 22395\neventDate := some 20060427\nregDate := some 20090604\npropPlace := some .seoul\ncoOwnerPartition := some true",
+   "same_case_doctrine": [
+    "partition_registration"
+   ],
+   "goal": "Removed w",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨hf.f5, hf.f4⟩,\n  ⟨by simp [decreeHas, hf.f2], Or.inl ⟨20090604, by simp [taxDate, hf.f4, hf.f8], by decide⟩⟩, hf.f6,\n  ⟨20060427, 20090604, hf.f7, hf.f8, by decide, by decide⟩, ⟨.seoul, hf.f9, trivial⟩, hf.f10⟩))"
   }
  ]
 }

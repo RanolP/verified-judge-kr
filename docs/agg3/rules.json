@@ -13,7 +13,8 @@
    "Aggravated w 3"
   ],
   "not_aggravated": [
-   "Excluded w"
+   "Excluded w",
+   "WithholderExcluded w"
   ],
   "fine_basis": [
    "FineBasis w 4500000 ∧ ∀ f, FineInRange w f → f ≤ 22500000",
@@ -73,7 +74,8 @@
   "FineInRange",
   "AllUnder",
   "coveredFrom",
-  "BeforeCoverage"
+  "BeforeCoverage",
+  "WithholderExcluded"
  ],
  "doctrines": {
   "later_law_equal": {
@@ -252,6 +254,13 @@
    "text": "다른 법률로 공무원으로 의제되는 사람의 수뢰에도 특정범죄가중법 제2조가 적용된다",
    "sources": [
     "2010도13584"
+   ]
+  },
+  "withholder_not_principal": {
+   "text": "원천징수의무자는 납세의무자도 법정책임자(행위자)도 아니어서 조세포탈의 독자적 주체가 될 수 없고 납세의무자의 포탈에 공범이 될 수 있을 뿐이다",
+   "sources": [
+    "2004도5818",
+    "97도2429"
    ]
   }
  },

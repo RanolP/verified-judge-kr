@@ -183,34 +183,41 @@
     },
     {
      "name": "f4",
-     "src": "whole",
-     "prop": "w.addlDue = none"
+     "src": "s17",
+     "quote": "피고에게 자신이 보유한 합산배제 대상주택에 관한 합산배제신고서를 제출하였다",
+     "prop": "w.claimant = .taxpayer",
+     "note": "신고한 원고가 경정청구를 했다(s20)."
     },
     {
      "name": "f5",
      "src": "s22",
+     "quote": "구 종합부동산세법 제8조 제3항에서 정한 법정신고기한까지 합산배제신고서를 제출하고",
+     "prop": "w.exclusionOnTime = some true",
+     "note": "제출일은 2012. 9. 28.경이다(s17)."
+    },
+    {
+     "name": "f6",
+     "src": "s22",
      "quote": "이를 반영한 납세고지서에 따른 종합부동산세를 아무런 이의 없이 납부하였으므로",
-     "prop": "w.cptBilled = true"
+     "prop": "w.exclusionTaxPaid = some true"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.increaseDate = none"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 합산배제신고서를 기한까지 낸 납세의무자가 제45조의2 제1항 본문의 청구권자인지다. 법원은 종합부동산세를 신고납부한 납세의무자와 '마찬가지로' 청구할 수 있다고 했는데(s15, s22), 규칙의 Filer1은 과세표준신고서를 법정신고기한까지 제출한 사실(filing = some .onTime)을 요구하고 합산배제신고서 제출을 그와 같게 보는 법리가 없다. 원고가 낸 것은 과세표준신고서가 아니라 합산배제신고서이므로(s17) filing을 옮기지 않았다. CptFiler(제6항)는 납부기한이 2018. 1. 1. 이후여야 해서 해당하지 않는다. 또 피고의 부과(s18)가 '증액 결정·경정'(increaseDate)인지 판결문이 말하지 않아 ProvisoApplies 여부를 정하지 못해 OrdinaryTimely w도 끌어내지 않았다. 법원이 법정신고기한이라고 판단한 2012. 9. 30.(판단 전제 a1)에서 센 본문의 기간(5년) 안에 2015. 11. 2. 청구가 있다는 점과 청구 대상 해당만 부분 증명했다. 2013년 귀속분(법정신고기한 2013. 9. 30.)도 같은 구조이나 World의 연도·기한 필드가 하나라 2012년 귀속분만 옮겼다.",
-   "partial": {
-    "goal": "(∃ b c, BaseDue w b ∧ w.claimDate = some c ∧ Within w b c) ∧ SubjectCovered w",
-    "proof": "refine ⟨⟨20120930, 20151102, Or.inr ⟨hf.f4, ha.a1⟩, hf.f2, Or.inr ⟨Or.inr ⟨2012, hf.f1, by decide⟩, by decide⟩⟩, ?_⟩\nsimp only [SubjectCovered, hf.f3]"
-   },
-   "model": "taxYear := some 2012\ndue := some 20120930\nclaimDate := some 20151102\nsubject := .tax\ncptBilled := true",
-   "note": "옛 값(allowed)과 결론은 같다. 옛 구조는 기간만 계산해 적법으로 보았으나 이 판결의 쟁점은 청구권자다.",
-   "same_case_doctrine": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s22",
-     "quote": "그 법정신고기한인 2012. 9. 30.부터",
-     "prop": "w.due = some 20120930",
-     "note": "검토에서 인정사실에서 판단 전제로 옮겼다. 2012. 9. 30.은 합산배제신고서 제출기한(구 종합부동산세법 제8조 제3항)이고, 이를 제45조의2 제1항의 '법정신고기한'으로 보는 것은 사실이 아니라 이 판결의 법적 판단이다."
-    }
+   "status": "proved",
+   "model": "taxYear := some 2012\nclaimDate := some 20151102\nexclusionOnTime := some true\nexclusionTaxPaid := some true",
+   "note": "이 판결이 스스로 세운 법리(s15)로 증명했다. 2013년 귀속분도 같은 구조이나 World의 연도 필드가 하나라 2012년 귀속분만 옮겼다. 부과(s18)는 신고를 반영한 최초의 부과이고 증액경정은 판결문에 나오지 않는다. 신고기한 2012. 9. 30.은 종합부동산세법 제8조 제3항의 문언에서 계산했다.",
+   "same_case_doctrine": [
+    "exclusion_filer"
+   ],
+   "assessments": [],
+   "goal": "ExclusionFilerClaim w",
+   "proof": "refine ⟨hf.f4, hf.f5, hf.f6, ?_, not_proviso_of_no_increase w hf.f7, 2012, 20151102, hf.f1, by decide, hf.f2, by decide⟩\nsimp only [SubjectCovered, hf.f3]",
+   "doctrines_used": [
+    "exclusion_filer"
    ]
   }
  ]

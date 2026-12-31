@@ -122,6 +122,10 @@ structure World where
   -- 납세의무자
   taxedAs : TaxedAs
   distributes : Bool            -- 단체가 얻은 이익을 구성원에게 분배하는 영리단체
+  -- 2027-01에 더한 원자 사실. 기본값은 모두 '그런 인정이 없다'다
+  shippingIncome : Bool         -- 그 소득이 선박에 의한 국제운송업에서 생겼다
+  carryingCharge : Bool         -- 국내 수입업자가 수입계약의 약정에 따라 신용장 개설 지연일수로 셈해 외국법인 판매자에게 준 돈(캐링차지)
+  soldGoodsInKR : Option Bool   -- 그 매매의 목적물이 국내에 있다
   -- 평가적 원시 술어
   inEarlierItem : Prop          -- [평가] 소득이 §93의 앞선 호(사용료 등 따로 열거한 구분)에 든다
   domesticBenefit : Prop        -- [평가] 국내 사업·국내 제공 인적용역·국내 자산과 관련해 받은 경제적 이익이다(외화표시채권 상환차익은 제외)
@@ -156,6 +160,7 @@ def World.base : World :=
     claimed := none, recipientState := none, ownerState := none, usCorporation := false,
     contingentPrice := none, usedInBusiness := false, trademarkSold := false, delayDamages := false,
     taxedAs := .recipient, distributes := false,
+    shippingIncome := false, carryingCharge := false, soldGoodsInKR := none,
     inEarlierItem := False, domesticBenefit := False, similarDecreeIncome := False,
     loanInSubstance := False, recipientBizInKR := False, secretInfo := False, ordinaryService := False, isImplement := False,
     coreServiceInKR := False, beyondActualLoss := False, nominalLacksControl := False,
@@ -245,12 +250,18 @@ def RealEstateShareSource (w : World) : Prop :=
 본래 지급 자체의 손해를 넘는 부분. -/
 def PenaltySource (w : World) : Prop := w.contractBreachDamages = true ∧ w.beyondActualLoss
 
+/-- 캐링차지로서 국내원천이 아닌 것. [법리] 판매자인 외국법인에게 국내사업장이 없고 판매한 물건도 국내에 있지 않으면,
+수입계약의 약정에 따라 받은 캐링차지는 구 시행령 §122⑤ 1호(국내 자산·국내 영위 사업 관련 배상금)에도
+7호(국내 사업·인적용역·자산 관련 경제적 이익)에도 들지 않는다(85누880 [s9-s12]. 95누15438이 참조로 인용). -/
+def CarryingChargeAbroad (w : World) : Prop :=
+  w.carryingCharge = true ∧ w.hasKRPE = some false ∧ w.soldGoodsInKR = some false
+
 /-- 국내 자산 관련 손해배상금·경제적 이익(구 시행령 §122④·⑦·⑧, 법 §93 기타소득 가목·카목).
 [법리] 내국법인에 대한 손해배상청구권은 국내에 있는 자산이 아니다(95누15438, 97누966). -/
-def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic
+def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic ∧ ¬ CarryingChargeAbroad w
 
 /-- 국내에서 행하는 사업 관련 경제적 이익. [법리] 사업은 소득자 자신의 것이다(2004두2059). -/
-def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR
+def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR ∧ ¬ CarryingChargeAbroad w
 
 /-- 자본거래로 인한 주식가치 증가(기타소득 자목). [법리] 시행령이 든 자본거래만이고, 제3자 직접배정
 저가발행은 들어 있지 않았다(2015두50085). 2009. 2. 4. 시행령 제21302호가 §88① 8의2호 거래를 더해,
@@ -267,6 +278,13 @@ def IntangibleSaleSource (w : World) : Prop :=
 /-- 포괄 기타소득(§93 10호 차목): 앞선 호에 들지 않고, 국내 사업·인적용역·자산 관련 경제적 이익이거나 시행령이 정한
 유사 소득이다. 같은 문언을 2000-12-29 ~ 2015-12-15 판에서 확인했다. -/
 def OtherSource (w : World) : Prop := ¬ w.inEarlierItem ∧ (w.domesticBenefit ∨ w.similarDecreeIncome)
+
+/-- 선박 국제운송업의 매출 전부가 국내원천소득이다: 사업소득(5호)으로든 포괄 기타소득((차)목)으로든.
+[법리] 국내 및 국외에 걸친 국제운송업에서는 국내 승선·선적분만 5호의 국내원천 사업소득이고, (차)목을 근거로 하여서도 그 소득
+전부가 국내원천이라고 할 수 없다(2022두51031 [s25-s26]). 그래서 (차)목 갈래는 국외 선적분이 없을 때만 전부에 미친다.
+그 소득의 일부가 (차)목에 들 수 있는지는 말하지 않는다. -/
+def ShippingAllSource (w : World) : Prop :=
+  w.shippingIncome = true ∧ (TransportSource w ∨ (OtherSource w ∧ w.shipsForeignCargo = false))
 
 def Source (v : PatentView) (w : World) : Prop :=
   match w.asserted with

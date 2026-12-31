@@ -62,6 +62,8 @@ inductive Kind
   | retirementPension
   /-- 국가·지방자치단체 등에 대한 보조금·지원금 청구권. -/
   | subsidy
+  /-- 산업재해보상보험법(2008. 7. 1. 이후 시행된 판)의 보험급여(휴업급여 등)를 받을 권리. -/
+  | workersComp
   /-- 주택 임대차보증금 반환채권. 소액보증금인지에 따라 갈리므로 이것만으로는 압류금지 여부가 정해지지 않는다. -/
   | leaseDeposit
   /-- 위 어디에도 들지 않는 채권(공사대금, 매매대금 등). 압류금지 여부가 다투어진 채권을 여기에 넣으면 순환이다. -/
@@ -107,6 +109,9 @@ inductive Lapse
   | on (d : Date)
   /-- 앞선 전부명령이 확정되어 그 부분의 채권이 이미 그 채권자에게 옮겨 갔다. -/
   | transferred
+  /-- 추심채권자가 추심의 소에서 청구액을 줄였을 뿐이고, 법원에 추심권의 포기를 서면으로 신고해 그 등본이 송달된 일이
+  없다(사실). 이것으로 효력을 잃는지는 `Rival.lapsed`가 정한다. -/
+  | waiverUnfiled
   deriving Repr, DecidableEq
 
 /-- 판결이 압류 경합과 관련해 든 다른 채권자의 집행 하나. -/
@@ -167,6 +172,14 @@ inductive Ground
   | stayDocument
   /-- 전부명령 확정 전에 채무자에 대한 개인회생절차가 개시되었고 그 절차가 폐지되지 않았다. -/
   | rehabOpened
+  deriving Repr, DecidableEq
+
+/-- 가목(채권자의 해지) 말고 보험계약을 해지한 사람(사실). -/
+inductive SurrenderBy
+  /-- 채무자(보험계약자) 본인. -/
+  | debtor
+  /-- 채무자의 파산관재인. -/
+  | trustee
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. -/
@@ -261,6 +274,56 @@ structure World where
   objections : List Objection
   /-- 즉시항고의 사유. -/
   ground : Option Ground
+  -- 2027-01에 더한 필드. 기본값은 모두 "모름"이다.
+  /-- 해지된 보험이 보장성보험이라는 데 다툼이 없다. -/
+  protective : Option Bool := none
+  /-- 채권자가 아닌 사람이 보험계약을 해지했다. -/
+  surrenderBy : Option SurrenderBy := none
+  /-- 해약환급금의 액수. -/
+  refund : Option Won := none
+  /-- 채무자가 파산선고를 받은 날. -/
+  estateOn : Option Date := none
+  /-- 압류금지채권의 돈이 이미 지급되어 예금계좌에 입금되었다. `some false`는 앞으로 지급될 것이다. -/
+  paidOut : Option Bool := none
+  /-- 예금이 학교법인 기본재산에 편입되었다고 볼 자료가 있는지. `some false`는 아무 자료가 없다고 인정된 것이다. -/
+  basicShown : Option Bool := none
+  /-- 법원이 채무자와 채권자의 생활 상황 등을 고려해 압류명령을 취소했다. -/
+  modifiedForHardship : Option Bool := none
+  /-- 압류명령의 취소(압류금지 범위의 변경)를 구하는 채무자의 신청이 있었는지. -/
+  modRequested : Option Bool := none
+  /-- 피압류채권의 채권자가 여럿인데 그 가운데 한 사람만 집행채무자로 했다. -/
+  oneOfCreditors : Option Bool := none
+  /-- [평가] 여러 채권자의 그 채권이 불가분채권이다. -/
+  indivisible : Prop := False
+  /-- 다른 채권자가 해약환급금 채권에 대한 추심명령을 받았다. -/
+  surrenderCollected : Option Bool := none
+  /-- [평가] 그 추심채권자가 제3채무자에게 보낸 서면에 보험계약을 해지한다는 의사가 담겨 있다. -/
+  terminationNotice : Prop := False
+  /-- 보험금 채권의 압류·전부 말고 다른 사정으로 채무자의 해지권 행사가 금지·제한되어 있다. 적히지 않았으면 `none`. -/
+  terminationBarred : Option Bool := none
+  /-- 도급인(제3채무자)이 공사대금 중 임금 상당액을 수급인의 근로자에게 직접 지급하기로 수급인과 약정한 날. -/
+  directPayAgreed : Option Date := none
+  /-- 그 약정에 따라 근로자에게 임금 상당액을 지급했다. -/
+  directPaid : Option Bool := none
+  /-- 추심의 소의 원고(채권자)가, 예금 잔액과 제195조 제3호로 압류하지 못한 금전의 합계가 기준액을 넘는다는 것(압류금지채권이
+  아니라는 것)을 증명하지 못했다. -/
+  excessUnproven : Option Bool := none
+  /-- 압류가 경합한 뒤 제3채무자가 제248조 제1항에 따라 집행공탁을 했다. -/
+  execDeposited : Option Bool := none
+  /-- 피압류채권이 계속적 수입채권이다. -/
+  periodicIncome : Option Bool := none
+  /-- 압류·가압류 금액의 합이 이 압류 때까지 발생한 채권 총액을 넘는다. -/
+  sumExceeds : Option Bool := none
+  /-- 압류의 효력이 미치는 채권의 발생 시기를 특별히 제한해 명시했다. -/
+  periodLimited : Option Bool := none
+  /-- 저당권자가 물상대위권을 행사해 이 압류 및 추심(전부)명령을 받았다. -/
+  subrogation : Option Bool := none
+  /-- 그 신청서에 이자·지연손해금 등 부대채권을 신청일 무렵까지의 확정금액으로 적었다. -/
+  accessoryFixed : Option Bool := none
+  /-- 제3채무자의 공탁 등으로 배당절차가 개시되었다. -/
+  distributionOpened : Option Bool := none
+  /-- [평가] 저당권자가 신청일까지의 부대채권만 배당받겠다는 의사를 명확히 표시했다는 등의 특별한 사정이 있다. -/
+  accessoryWaived : Prop := False
 
 /-! ## 시기
 
@@ -338,13 +401,16 @@ def Rival.arrived (w : World) (r : Rival) : Option Bool :=
 
 /-- 전부명령 송달 전에 효력을 잃었는지.
 [법리] 신청을 취하해도 취하 통지가 제3채무자에게 송달되어야 효력이 없어진다(2000다19373).
-[법리] 앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다(2004다29354). -/
+[법리] 앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다(2004다29354).
+추심권의 포기는 법원에 서면으로 신고하고 그 등본이 제3채무자와 채무자에게 송달되어야 한다(구 민사소송법 제573조 제2항,
+민사집행법 제240조 제2항). 추심의 소에서 청구액을 줄인 것은 소의 일부취하일 뿐 포기가 아니어서(83다카450) 압류는 이어진다. -/
 def Rival.lapsed (w : World) (r : Rival) : Option Bool :=
   match r.lapse with
   | none => some false
   | some .before => some true
   | some .transferred => some true
   | some .after => some false
+  | some .waiverUnfiled => some false
   | some (.on d) =>
     match serviceDate w with
     | some b => precedes d b
@@ -482,6 +548,25 @@ inductive ExemptScope (w : World) : Scope → Prop
   /-- [법리] 용도 밖의 사용이 금지된 보조금은 성질상 양도할 수 없어 압류하지 못한다(96마1302, 2006다33586). -/
   | subsidy : w.kind = some .subsidy → w.useRestricted = some true → ExemptScope w .whole
   | ordinary : w.kind = some .ordinary → w.basicProperty ≠ some true → ExemptScope w .nothing
+  /-- 산업재해보상보험법 제88조 제2항(2008. 7. 1. 시행): 보험급여를 받을 권리는 압류할 수 없다. -/
+  | workersComp : w.kind = some .workersComp → ExemptScope w .whole
+  /-- [법리] 근로자퇴직급여 보장법 제7조는 퇴직연금제도의 급여를 받을 권리의 양도를 금지하고, 제246조 제1항 제4호의
+  특별법이어서 전액의 압류가 금지된다(2013다71180 s6~s10. 양도가 금지되면 강제집행의 대상이 아니라는 점은 96마1302도 같다). 2022. 4. 14.부터는 조문이 압류 금지도
+  직접 적는다. -/
+  | retirementAssignBan : w.kind = some .retirementPension → ExemptScope w .whole
+  /-- 시행령 제6조 제1항 제3호 나목: 보장성보험의 해약환급금 가운데 가목(채권자의 대위 해지, 추심·전부채권자의 해지) 외의
+  사유로 생긴 것은 150만 원까지 압류하지 못한다(대통령령 제23004호, 2011. 7. 6.~2026. 1. 31.). 여기서는 환급금이 150만 원을
+  넘는 경우만 옮겼다. [법리] 파산관재인의 해지는 가목이 아니라 나목이다(2023다240466 s16·s17). 파산에서는 파산선고일로
+  시기를 본다. 보험계약이 둘 이상이면 합산한다는 제2항은 옮기지 않았다. -/
+  | surrenderOther {d : Date} {c : SurrenderBy} {r : Won} : w.kind = some .insurance → w.protective = some true →
+      w.surrenderBy = some c → (AsOf w d ∨ w.estateOn = some d) →
+      20110706 ≤ d → d < 20260201 → w.refund = some r → 1500000 < r → ExemptScope w (.upTo 1500000)
+  /-- [법리] 사립학교법 제29조와 시행령·재무회계규칙의 교비회계 규정은 학교법인의 내부관계를 규율하는 단속규정이어서,
+  수업료 등 교비회계 수입을 예치한 예금이라도 압류할 수 있다(96마1302, 86다카2389, 91마229). 기본재산에 편입되었다고 볼
+  자료가 없을 때만 쓴다. 수업료 등 납부금 수입 예금의 압류를 금지한 사립학교법 제28조 제3항이 생긴 1999. 1. 21. 전에
+  신청된 경우다. -/
+  | schoolDeposit : w.kind = some .deposit → w.basicShown = some false → FiledBefore w 19990121 →
+      ExemptScope w .nothing
 
 /-- 채권 전부가 압류금지채권이다. -/
 def Exempt (w : World) : Prop := ExemptScope w .whole
@@ -567,6 +652,62 @@ def MustCancel (w : World) : Prop :=
 def AppealClosed (w : World) : Prop :=
   w.order = some .transfer ∧ OldProcedure w ∧ ServedThird w ∧ w.debtorServed = some true
 
+/-! ## 2027-01에 더한 결론: 범위의 변경, 효력이 미치는 사람과 채권, 제3채무자의 항변, 배당 -/
+
+/-- 아직 지급되지 않은 압류금지채권이어서 강제집행면탈죄의 객체가 아니다.
+[법리] 그 죄의 객체는 채권자가 강제집행·보전처분의 대상으로 삼을 수 있는 재산이어야 한다(2006도8721, 2010도4129).
+돈이 예금계좌에 들어간 뒤에는 말하지 않는다. -/
+def NotEvasionObject (w : World) : Prop := Exempt w ∧ w.paidOut = some false
+
+/-- 채무자의 신청이 없는데 생활 상황 등을 이유로 압류명령을 취소했다. 압류금지 범위의 변경은 신청이 있어야 한다
+(구 민사소송법 제579조의2 제1항, 민사집행법 제246조 제3항). -/
+def ModifyBarred (w : World) : Prop := w.modifiedForHardship = some true ∧ w.modRequested = some false
+
+/-- 불가분채권자 한 사람을 집행채무자로 한 전부명령은 다른 불가분채권자에게 효력이 없다
+(민법 제410조 제1항: 1인에 관한 사항은 다른 채권자에게 효력이 없다. 2021다264253 s37~s39). -/
+def NoEffectOnCoCreditor (w : World) : Prop :=
+  w.order = some .transfer ∧ w.oneOfCreditors = some true ∧ w.indivisible
+
+/-- 보험금 채권이 압류·전부된 뒤 해약환급금 채권의 추심채권자가 보험계약을 해지해, 그 계약에서 생길 보험금 채권이
+소멸하고 압류·전부명령도 실효된다.
+* [법리] 압류는 기본 계약관계의 해지까지 막지 못하고, 해지되면 그 계약에서 생기는 채권은 소멸한다(2003다29456).
+* [법리] 해약환급금 채권의 추심채권자는 해지권 행사가 금지·제한되는 등의 특별한 사정이 없는 한 자기 이름으로 해지할 수
+  있다(2007다26165).
+해지 전에 이미 보험사고가 난 보험금은 말하지 않는다. -/
+def InsuranceClaimGone (w : World) : Prop :=
+  w.kind = some .insurance ∧ w.order = some .transfer ∧ w.surrenderCollected = some true ∧ w.terminationNotice ∧
+  w.terminationBarred ≠ some true
+
+/-- [법리] 제3채무자는 압류 전에 채무자에 대해 가진 항변사유로 전부채권자에게 대항할 수 있다. 도급인이 임금 상당의
+공사대금을 근로자에게 직접 지급하기로 압류 송달 전에 약정했으면, 지급이 송달 뒤라도 그 임금 상당액으로 대항한다
+(84다카545). -/
+def WageDefenceAvails (w : World) : Prop :=
+  w.order = some .transfer ∧ w.directPaid = some true ∧
+  ∃ a s, w.directPayAgreed = some a ∧ w.servedOn = some s ∧ a < s
+
+/-- [법리] 예금채권의 추심의 소에서 압류금지채권이 아니라는 것(잔액 등의 합계가 기준액을 넘는다는 것)은 채권자가 증명해야
+하므로, 증명하지 못한 부분의 청구는 받아들여지지 않는다(2013다40476 s11). -/
+def CollectionDismissed (w : World) : Prop :=
+  w.order = some .collect ∧ w.kind = some .deposit ∧ w.excessUnproven = some true
+
+/-- [법리] 압류 및 추심명령과 체납처분 압류가 경합한 뒤 제3채무자가 집행공탁을 하면, 체납처분 압류채권자는 배당요구를
+따로 하지 않았어도 배당을 받을 지위에 있다(2013다203833 s13·s14. 민사집행의 압류채권자에 관해서는 2013다207774).
+배당액과 순위는 말하지 않는다. -/
+def TaxSeizerShares (w : World) : Prop :=
+  w.order = some .collect ∧ w.execDeposited = some true ∧ ∃ r, r ∈ w.rivals ∧ r.kind = .tax ∧ r.lapse = none
+
+/-- [법리] 계속적 수입채권에 압류가 경합하면(제235조 제1항), 효력이 미치는 발생 시기를 특별히 제한해 명시하지 않은 한
+각 압류의 효력은 그 압류의 앞뒤에 발생한 채권 전부에 미친다(2001다10748 s8, 2010다78050).
+압류 전에 이미 처분·변제된 부분은 말하지 않는다. -/
+def SeizuresReachAll (w : World) : Prop :=
+  w.periodicIncome = some true ∧ w.sumExceeds = some true ∧ w.periodLimited = some false
+
+/-- [법리] 물상대위권을 행사한 저당권자가 신청서에 부대채권을 신청일 무렵까지의 확정금액으로 적었어도, 신청일까지만
+배당받겠다는 의사를 명확히 표시한 등의 특별한 사정이 없으면 배당기일까지의 부대채권을 우선변제권의 범위에서 우선배당받을
+수 있다(2017다256668 s10). -/
+def FullAccessoryPriority (w : World) : Prop :=
+  w.subrogation = some true ∧ w.accessoryFixed = some true ∧ w.distributionOpened = some true ∧ ¬ w.accessoryWaived
+
 /-! ## 일반 정리 -/
 
 theorem liveSum_dead (w : World) : ∀ rs : List Rival,
@@ -628,6 +769,14 @@ theorem not_exempt_of_notExempt (w : World)
     | depositSmall _ _ hd hf _ _ _ =>
       have := hc _ _ hd hb
       simp [livingFloor, this] at hf
+    | special hk' hm _ => rw [hk] at hk'; cases hk'; simp at hm
+    | _ => simp_all
+  | schoolDeposit hk _ hb =>
+    cases e with
+    | depositSmall _ _ hd hf _ _ _ =>
+      have := hc _ _ hd hb
+      have h2 : ∀ x : Date, x < 19990121 → x < 20110706 := fun x hx => Nat.lt_trans hx (by decide)
+      simp [livingFloor, h2 _ this] at hf
     | special hk' hm _ => rw [hk] at hk'; cases hk'; simp at hm
     | _ => simp_all
   | ordinary hk _ =>
@@ -813,5 +962,62 @@ example : livingFloor 20110705 = none ∧ livingFloor 20110706 = some 1500000 �
 example : wageExempt 20050727 2000000 = some 1000000 ∧ wageExempt 20050728 2000000 = none ∧
     wageExempt 20150101 2000000 = some 1500000 ∧ wageExempt 20150101 1000000 = some 1000000 ∧
     wageExempt 20150101 4000000 = some 2000000 ∧ wageExempt 20150101 8000000 = some 3500000 := by decide
+
+/-! ### 2027-01에 더한 규칙의 반례 -/
+
+/-- 청구액을 줄였을 뿐 포기 신고가 없으면 압류가 이어지고, 취하 통지가 먼저 닿았으면 이어지지 않는다. -/
+example : Rival.live World.base { kind := .attachment, timing := some .before, lapse := some .waiverUnfiled } = some true := by decide
+example : Rival.live World.base { kind := .attachment, timing := some .before, lapse := some .before } = some false := by decide
+
+/-- 파산관재인이 해지한 환급금은 150만 원까지만 금지되고 전액이 금지되지는 않는다. -/
+def trusteeSurrender (r : Won) (d : Date) : World :=
+  { World.base with
+    kind := some .insurance, protective := some true, surrenderBy := some .trustee, refund := some r, estateOn := some d }
+example : PartExempt (trusteeSurrender 1500001 20210430) :=
+  ⟨1500000, .surrenderOther (d := 20210430) (c := .trustee) rfl rfl rfl
+    (Or.inr rfl) (by decide) (by decide) rfl (by decide)⟩
+example : ¬ Exempt (trusteeSurrender 1500001 20210430) := by
+  intro h; cases h <;> simp_all [trusteeSurrender, World.base]
+/-- 시행령 제6조가 시행되기 전의 파산이면 서지 않는다. -/
+example : ¬ PartExempt (trusteeSurrender 1500001 20110705) := by
+  intro ⟨n, h⟩
+  cases h with
+  | depositLarge hk => simp [trusteeSurrender] at hk
+  | surrenderOther _ _ _ hd hl =>
+    rcases hd with hd | hd
+    · simp [AsOf, trusteeSurrender, World.base] at hd
+    · simp [trusteeSurrender] at hd; subst hd; exact absurd hl (by decide)
+
+/-- 기본재산 편입에 관한 자료가 없다는 것이 적히지 않았거나 1999. 1. 21. 신청이면 학교 예금 규칙은 서지 않는다. -/
+example : ¬ NotExempt { World.base with kind := some .deposit, basicProperty := some true, filed := some 19970131 } := by
+  intro h; cases h <;> simp_all [World.base]
+/-- 이미 지급된 급여, 신청이 있는 취소, 공동채권자가 없는 전부명령에는 새 결론이 서지 않는다. -/
+example : ¬ NotEvasionObject { World.base with kind := some .workersComp, paidOut := some true } := by
+  simp [NotEvasionObject]
+example : ¬ ModifyBarred { World.base with modifiedForHardship := some true, modRequested := some true } := by
+  simp [ModifyBarred]
+example : ¬ NoEffectOnCoCreditor { World.base with order := some .transfer, oneOfCreditors := some true } := by
+  simp [NoEffectOnCoCreditor, World.base]
+/-- 직접지급 약정이 송달과 같은 날이거나 뒤면 대항하지 못한다(같은 날의 선후는 모른다). -/
+example : ¬ WageDefenceAvails { World.base with
+    order := some .transfer, directPaid := some true, directPayAgreed := some 19980411, servedOn := some 19980411 } := by
+  simp [WageDefenceAvails]
+/-- 해지권이 제한되어 있거나 해지 의사가 없으면 보험금 채권이 소멸하지 않는다. -/
+example : ¬ InsuranceClaimGone { World.base with
+    kind := some .insurance, order := some .transfer, surrenderCollected := some true, terminationNotice := True,
+    terminationBarred := some true } := by simp [InsuranceClaimGone]
+example : ¬ InsuranceClaimGone { World.base with
+    kind := some .insurance, order := some .transfer, surrenderCollected := some true } := by
+  simp [InsuranceClaimGone, World.base]
+/-- 증명하지 못했다는 인정, 집행공탁, 발생 시기를 제한하지 않았다는 인정이 없으면 서지 않는다. -/
+example : ¬ CollectionDismissed { World.base with order := some .collect, kind := some .deposit } := by
+  simp [CollectionDismissed, World.base]
+example : ¬ TaxSeizerShares { World.base with order := some .collect, rivals := [{ kind := .tax }] } := by
+  simp [TaxSeizerShares, World.base]
+example : ¬ SeizuresReachAll { World.base with periodicIncome := some true, sumExceeds := some true, periodLimited := some true } := by
+  simp [SeizuresReachAll]
+example : ¬ FullAccessoryPriority { World.base with
+    subrogation := some true, accessoryFixed := some true, distributionOpened := some true, accessoryWaived := True } := by
+  simp [FullAccessoryPriority]
 
 end VJK.Civil.Seizure

@@ -210,17 +210,33 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "징역형의 집행유예를 선고받고",
+     "quote": "징역형의 집행유예를 선고받고 그 형이 확정된 사실",
      "prop": "w.sentence = some .suspended"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "경합범으로 처벌되어 징역형의 집행유예를 선고받고",
+     "prop": "w.earlierSanction = some .criminal"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "피고의 원고들에 대한 이 사건 면허취소처분",
+     "prop": "w.laterSanction = some .license"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "sentence := some .suspended",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이중처벌 금지에 관한 법리가 규칙에 없다.",
-   "status": "unproved",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "penal_only"
+   ],
+   "model": "sentence := some .suspended\nearlierSanction := some .criminal\nlaterSanction := some .license",
+   "status": "proved",
+   "same_case_doctrine": [
+    "penal_only"
+   ],
+   "goal": "¬ DoublePunished w",
+   "proof": "rintro ⟨_, h⟩\nrw [hf.f3] at h\ncases h"
   }
  ]
 }

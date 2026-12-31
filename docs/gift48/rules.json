@@ -18,7 +18,9 @@
    "OldDecedentRoute w",
    "¬ IncomeShortfall w",
    "¬ SaleDutyApplies w",
-   "NotInEstate w"
+   "NotInEstate w",
+   "RecognitionStands w",
+   "ForeignReligiousExempt w"
   ],
   "undetermined": []
  },
@@ -31,7 +33,9 @@
   "OldDecedentRoute w",
   "¬ IncomeShortfall w",
   "¬ SaleDutyApplies w",
-  "NotInEstate w"
+  "NotInEstate w",
+  "RecognitionStands w",
+  "ForeignReligiousExempt w"
  ],
  "conclusion_ko": {
   "lawful": "그 과세(또는 다툼 있는 요건)는 적법하다",
@@ -42,7 +46,10 @@
  "evaluative": [
   "specialCircumstance",
   "knewObstacle",
-  "obstacleResolvable", "delayForLegalReason", "higherLimitNotShown"
+  "obstacleResolvable",
+  "delayForLegalReason",
+  "higherLimitNotShown",
+  "religionPromoted"
  ],
  "rule_predicates": [
   "OldLaw",
@@ -59,7 +66,10 @@
   "incomeStandardPct",
   "IncomeShortfall",
   "SaleDutyApplies",
-  "OverFivePercent"
+  "OverFivePercent",
+  "ExtRebutted",
+  "RecognitionStands",
+  "ForeignReligiousExempt"
  ],
  "doctrines": {
   "actual_performance": {
@@ -102,7 +112,8 @@
   "recognition_suffices": {
    "text": "주무부장관이 인정하면 세무서장 보고가 없어도 과세대상에서 제외된다",
    "sources": [
-    "96누3494"
+    "96누3494",
+    "94누8600"
    ]
   },
   "contributed_income_only": {
@@ -115,6 +126,24 @@
    "text": "매각대금 사용의무의 '출연받은 재산'은 증여받은 당해 재산만이다",
    "sources": [
     "2021두54293"
+   ]
+  },
+  "retro_extension": {
+   "text": "주무부장관이 사용기간을 그 만료 전으로 소급하여 연장해 주었으면 연장승인 신청을 만료 뒤에 했어도 과세대상에서 제외된다",
+   "sources": [
+    "96누3494"
+   ]
+  },
+  "trust_not_delegation": {
+   "text": "공익신탁은 신탁법상 법률관계를 전제하므로 재산을 증여하면서 절차의 이행만 타인에게 위임한 관계는 해당하지 않는다",
+   "sources": [
+    "2012두22706"
+   ]
+  },
+  "foreign_entity": {
+   "text": "외국에서 종교의 보급 기타 교화에 현저히 기여하는 사업을 하는 비거주자·외국 소재 비영리법인·법인격 없는 단체도 공익법인등에 해당한다",
+   "sources": [
+    "2025두30806"
    ]
   }
  },

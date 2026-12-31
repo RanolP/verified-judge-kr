@@ -22,21 +22,29 @@ namespace I1
 법원의 결론: 매입세액을 공제하지 않는다
 [s12] 원문: "이 사건 매입세액이 매입세액 불공제대상에 해당한다고 본 원심의 판단은 정당하고"
 
-**미증명** (rule_gap): 접대비 관련 매입세액(구법 제17조 제2항 제3호의2) 사유가 규칙에 없다. 다툼인 "자산 취득비용도 접대비에 드는가"는 이 사건에서 내린 해석이라 필드 정의로 넣으면 공허해진다.
+이 판결이 스스로 세운 법리로 증명함: entertainment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "원고가 오로지 거래처의 접대를 목적으로 골프회원권을 구입한" -/
+  f1 : w.spentFor = some .entertainClients
   /-- [s10] 원문: "2009. 1. 29. 주식회사 엔씨비네트워크로부터 골프회원권을" -/
-  f1 : w.supplyYear = some 2009
+  f2 : w.supplyYear = some 2009
+
+theorem holding (w : World) (hf : Findings w) : EntertainmentCost w := by
+  exact ⟨⟨2009, hf.f2, by decide⟩, hf.f1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    spentFor := some .entertainClients
     supplyYear := some 2009 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

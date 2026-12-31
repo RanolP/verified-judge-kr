@@ -21,9 +21,31 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s9] 원문: "월세 상당액은 부가가치세의 과세대상이 된다 할 것이고"
-
-**미증명** (rule_gap): 임대분양금에서 매월 공제하는 금액이 임대보증금(영 제47조의2)인지 월세인지가 다툼인데, 임대보증금 규칙이 없다. "약정한 값"으로 적으면 다툼이 된 배제를 항목 선택에 숨겨 공허해진다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "이를 임대분양기간 중의 월수로 나누어 매월 균등하게 공제처리하므로써" -/
+  f1 : w.item = .monthlyOffsetOfLumpSum
+  /-- [s9] 원문: "임대기간 종료 후에는 임대분양금을 반환할 필요가 없도록 하되" -/
+  f2 : w.refundedAtEnd = some false
+
+theorem holding (w : World) (hf : Findings w) : Included w := by
+  simp only [Included, hf.f1]
+  exact Or.inl hf.f2
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    item := .monthlyOffsetOfLumpSum
+    refundedAtEnd := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

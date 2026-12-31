@@ -282,24 +282,27 @@
      "name": "f10",
      "src": "whole",
      "prop": "w.lawBefore = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s34",
-     "quote": "원고 회사의 이건 부동산취득등기는 위 소외 회사의 합병을 원인으로 한 승계취득에 해당되어",
-     "prop": "¬ w.factoryNew",
-     "note": "법원은 공장의 승계취득이 시행령 제84조의2 제2항 제1호에 따라 공장의 신설·증설에서 빠진다고 하고(s23~s33) 이 등기가 그 승계취득이라고 판단했다"
+     "name": "f11",
+     "src": "s8",
+     "quote": "동종의 사업을 하던 기존사업체인 소외 경남화학공업주식회사를 흡수 합병하면서 현재의 상호로 변경하고 동년 9.5 위 소외 회사의 소유로서 승계취득한 서울특별시에 소재하는 원심판결 첨부 별지목록 기재의 공장 및 그 부속토지",
+     "prop": "w.factoryOrigin = some .merger",
+     "note": "흡수합병으로 소멸회사의 공장을 얻었다는 사실만 옮겼다. 대법원은 이 사실을 전제로 원심의 법 적용만 파기했다(s34)"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 합병을 원인으로 한 공장의 승계취득으로 인한 부동산등기는 등록세 중과 대상에서 제외되고, 이를 제138조 제1항 제3호 후단의 등기로 보아 중과할 수도 없다고 했다. 규칙에는 공장의 승계취득 제외(구 시행령 제84조의2 제2항 제1호, 제102조 제3항, 구 시행규칙 제47조·제55조)가 없고, 합병 제외(MergerExcluded)는 2002. 1. 1. 이후 기존법인끼리의 합병만 옮겼다(rules_notes §2, §4). 처분의 근거가 제3호 후단(metroCorp)이라 ¬ factoryNew로는 ¬ Heavy를 끌어낼 수 없다. 원고 설립지(대도시 안인지), 취득일, 용도(ownUse)에 관한 인정 구절도 없어 규칙으로 반대 결론이 나오지도 않는다.",
+   "assessments": [],
+   "doctrines_used": [
+    "factory_takeover"
+   ],
+   "status": "proved",
    "note": "대법원은 원심을 파기환송했지만 이 쟁점(이 등기가 중과 대상인지)에는 '중과세 대상에서 제외된다'고 결론을 냈다. 사실은 원심 확정사실(s8)이고 대법원은 법리 오해만을 파기 사유로 삼았다.",
-   "model": "eventDate := some 19761202\nmergerDate := some 19780810\nregDate := some 19780905\npropPlace := some .seoul",
-   "same_case_doctrine": []
+   "model": "eventDate := some 19761202\nmergerDate := some 19780810\nregDate := some 19780905\npropPlace := some .seoul\nfactoryOrigin := some .merger",
+   "same_case_doctrine": [
+    "factory_takeover"
+   ],
+   "goal": "Removed w",
+   "proof": "exact Or.inl ⟨hf.f2, Or.inr ⟨19780905, by simp [taxDate, hf.f2, hf.f6], by decide⟩, Or.inr hf.f11⟩"
   }
  ]
 }

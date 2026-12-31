@@ -612,7 +612,7 @@
     "src": "s91",
     "quote": "민법 제894조 소정의 6월의 취소기간이 경과함으로써 소멸하였다고 할 것이므로"
    },
-   "note": "실제로 낸 소는 친생자관계부존재확인의 소이고 입양취소의 소가 아니다. 취소권 소멸은 확인의 이익이 없다는 결론에 이르는 중간 판단이다.",
+   "note": "실제로 낸 소는 친생자관계부존재확인의 소이고, 취소권 소멸은 확인의 이익이 없다는 결론에 이르는 중간 판단이다. 이 쟁점은 그 중간 판단이다. 법원은 6월로 셈했고 규칙은 언제 알았는지와 상관없는 1년으로 셈했다. 민법 부칙 제18조와 제정 제894조의 문언에서 끌어낸다.",
    "findings": [
     {
      "name": "f1",
@@ -633,14 +633,28 @@
      "quote": "원고가 1990.5.22. 원고 및",
      "prop": "w.filedFrom = some 19900522 ∧ w.filedBy = some 19900522",
      "note": "s33 '이 사건 소송을 제기한 사실'로 이어진다."
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "망 소외 1은 1954.7.29. 원고와",
+     "prop": "w.adoptedOn = some 19540729",
+     "note": "s23의 \"피고를 자신과 원고 사이에서 태어난 것처럼 출생신고를 한 사실\"로 이어진다. 양자로 할 뜻이었다는 것은 s88의 원심 인정이다."
+    },
+    {
+     "name": "f5",
+     "src": "s62",
+     "quote": "망 소외 1의 양자가 되는데 대하여 그의 부모와 호주의 동의를 얻었음을 인정할 만한 자료를 기록에서 찾아볼 수 없다",
+     "prop": "w.adoptConsentLacking = some true"
     }
    ],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 민법 부칙 제18조에 따라 시행 전 입양의 취소기간을 민법 시행일(1960. 1. 1.)부터 세어 제894조의 6월이 지났다고 했다. 규칙에는 부칙 제18조의 기산점이 없고, 이 사건 소는 입양취소의 소가 아니라 친생자관계부존재확인의 소여서 clockOf가 제894조의 기간을 주지 않는다. 소의 종류를 입양취소로 적으면 사실과 다르다. 옮긴 사실로는 이 확인의 소 자체에 기간 제한이 없다는 것만 나오는데, 이는 이 쟁점(입양취소권의 소멸)에 대한 답이 아니다.",
-   "model": "suit := some .nonParentage\ndefendant := some .livingParty\nfiledFrom := some 19900522\nfiledBy := some 19900522",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "suit := some .nonParentage\ndefendant := some .livingParty\nfiledFrom := some 19900522\nfiledBy := some 19900522\nadoptedOn := some 19540729\nadoptConsentLacking := some true",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "OldAdoptionCancelLapsed w",
+   "proof": "exact ⟨hf.f5, _, _, hf.f4, by decide, hf.f3.1, by decide⟩"
   }
  ]
 }

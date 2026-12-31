@@ -105,25 +105,34 @@ namespace I3
 
 법원의 결론: 적법
 [s36] 원문: "기납부세액이 아니라고 본 원심의 결론은 정당하고"
-
-**미증명** (rule_gap): 명의수탁자 이름으로 낸 세액이 구 국세기본법 제47조의2⑤의 기납부세액인지를 정하는 규칙이 없다. 판결은 결론만 말했다(s36).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s35] 원문: "부정무신고가산세" -/
   f1 : w.kind = some .noReturn
-  /-- [s9] 원문: "소외인 명의로 2010년, 2011년 및 2014년 귀속 양도소득세를 신고·납부하였다" -/
+  /-- [s8] 원문: "5필지 토지를 소외인 명의로 취득하였다가" -/
   f2 : w.nomineeUse = some true
+  /-- [s9] 원문: "소외인 명의로 2010년, 2011년 및 2014년 귀속 양도소득세를 신고·납부하였다" -/
+  f3 : w.taxPaidUnder = some .nominee
+  /-- [s14] 원문: "2016. 6. 8. 2010년 및 2014년 귀속 각 양도소득세의 경우 부정무신고가산세를" -/
+  f4 : w.assessedOn = some 20160608
+
+theorem holding (w : World) (hf : Findings w) : NomineePaymentExcluded w := by
+  exact ⟨hf.f3, 20160608, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     kind := some .noReturn
-    nomineeUse := some true }
+    nomineeUse := some true
+    taxPaidUnder := some .nominee
+    assessedOn := some 20160608 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

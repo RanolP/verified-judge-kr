@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s8] 원문: "1980.12.30.을 취득일자로 보고 한 이 사건 부과처분은 위법하다고 판단하였다"
 
-**미증명** (rule_gap): 법원은 '양도·취득시기는 특별한 규정이 없는 한 소유권이전등기를 청구할 수 있는 시점이 기준이고, 잔여재산 분배로 취득하는 경우 그때는 분배결의가 있는 날'이라는 법리로 취득시기를 분배결의 성립일 1990. 12. 22.(그렇지 않아도 성립일이 불분명한 경우로서 등기접수일 1990. 12. 28.)로 보았다. 규칙에는 대가 없는 잔여재산분배의 취득시기 법리가 없고(rules_notes: 넣지 않음), 분배결의일을 적을 어휘도 없다. '분배결의의 실제 성립일자가 불분명'은 대금청산일 불분명(payUnclear)과 같은 판단이 아니어서 그 술어로 받지 않았고, 받더라도 이 판의 제1호(등기원인일/잔금약정일 기준)는 등기접수일 1990. 12. 28.을 내지 않는다.
+이 판결이 스스로 세운 법리로 증명함: liquidation_distribution
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994.12.22. 법률 제4803호로 전문 개정되기 전의 것) 제27조" -/
   f1 : w.lawBefore = some 4803
@@ -41,6 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.regCause = some 19801230
   /-- [s8] 원문: "1980.12.30.을 취득일자로 보고 한 이 사건 부과처분" -/
   f7 : w.premise = some (.on 19801230)
+  /-- [s8] 원문: "분배결의가 성립된 시점은 분배결의서 등에 기재된 1980.12.30.이 아니라 1인 주주인 원고가 잔여재산분배를 받기로 하고 관련서류를 작성한 후 공증한 때인 1990.12.22.로 봄이 타당하고" -/
+  f8 : w.distributionResolved = some 19901222
+
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f8) hf.f7 (by simp [Premise.Fits])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -50,10 +57,11 @@ def model : World :=
     kind := .other
     reg := some 19901228
     regCause := some 19801230
+    distributionResolved := some 19901222
     premise := some (.on 19801230) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -112,7 +112,7 @@
    "set": "validation",
    "old_expect": "notLiable",
    "old_note": "원심은 제3자로부터 매입하며 이미 취득세를 납부한 토지에 대해 대지권등기를 이유로 다시 한 신고는 이중납세로서 당연무효라고 전제하였고, 대법원은 비조합원용 토지 중 제3자 매입 토지 면적은 실지귀속을 구분할 수 없으면 제3자 매입 토지 면적으로 우선 산정해야 한다고 하여 면적 비율로 안분한 원심을 파기환송하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s15",
@@ -124,14 +124,39 @@
      "src": "s7",
      "quote": "조합원으로부터 신탁받은 토지와 제3자로부터 추가로 매입한",
      "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "위 각 토지는 일단의 토지를 구성한 후 재건축사업이 추진되었고, 이후 아파트 및 상가 부분, 도로 및 학교용지 등으로 구획정리가 되었을 뿐만 아니라 아파트 및 상가의 대지 전체가 1필지의 토지로 환지된 점",
+     "prop": "w.singleSite = some true",
+     "note": "원심의 사실인정은 유지되었고 그 위의 안분 방법만 파기되었다(s14·s15)"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "제3자로부터 추가로 매입한 24,187.8㎡의 토지",
+     "prop": "w.thirdPartyArea = some 2418780",
+     "note": "0.01㎡ 단위"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "그중 일반분양분에 해당하는 대지면적은 30,773.68㎡인 사실",
+     "prop": "w.nonMemberArea = some 3077368",
+     "note": "0.01㎡ 단위"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 일반분양분 토지 중 제3자 매입 토지(이중신고 부분)의 면적 산정 방법이다. 규칙은 납세의무 성립만 다루고 과세 면적 산정이 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "third_party_land_first"
+   ],
+   "model": "subject := .property\nsingleSite := some true\nthirdPartyArea := some 2418780\nnonMemberArea := some 3077368",
+   "same_case_doctrine": [
+    "third_party_land_first"
+   ],
+   "goal": "PurchasedAllNonMember w",
+   "proof": "exact ⟨hf.f2, 2418780, 3077368, hf.f3, hf.f4, by decide⟩"
   }
  ]
 }

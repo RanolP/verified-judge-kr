@@ -22,24 +22,33 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s10] 원문: "위와 같은 취지로 판단한 원심판결은 정당하고 거기에 소론과 같이 증여재산의 가액평가에 관한 법리를 오해하거나 증거판단을 그르쳐 판결에 영향을 미친 위법이 있다고 할 수 없으므로"
 
-**미증명** (rule_gap): 쟁점은 근저당권이 설정된 재산의 평가 특례(구 상속세법 제9조 제4항, 구 시행령 제5조의2 제3호: 채권최고액과 현황 가액 중 큰 금액)를 증여 전날 말소된 근저당권에도 적용할 수 있는지다. 이 특례(현행 법 제66조)는 규칙으로 옮겨져 있지 않고, Lawful w는 시가 평가와 보충적 평가만 가른다. 판결문에는 증여일, 채권최고액, 과세관청이 쓴 가액을 말하는 구절도 없다.
+이 판결이 스스로 세운 법리로 증명함: pledge_until_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것) 제9조 제4항" -/
   f1 : w.act = some .old
   /-- [s9] 원문: "수증자인 원고 앞으로 증여를 원인으로 한 소유권이전등기가 경료되기 바로 전일에" -/
   f2 : w.cause = .gift
+  /-- [s9] 원문: "소유권이전등기가 경료되기 바로 전일에 피담보채무의 변제를 원인으로 말소된 경우" -/
+  f3 : w.pledge = some (.goneBefore 1)
+
+theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
+  have ho : OldLaw w := by simp [OldLaw, hf.f1]
+  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
-    cause := .gift }
+    cause := .gift
+    pledge := some (.goneBefore 1) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

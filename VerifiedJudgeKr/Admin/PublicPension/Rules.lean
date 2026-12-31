@@ -215,6 +215,14 @@ inductive PriorBenefit
   | injuryPension
   deriving Repr, DecidableEq
 
+/-- 이미 지급한 군인연금법상 급여를 환수하면서 든 사유. -/
+inductive ClawbackCause
+  /-- 허위 기타 부정한 방법으로 급여를 받았다. -/
+  | fraud
+  /-- 전역한 뒤 내란·반란 등의 죄로 금고 이상의 형을 받았다. -/
+  | treasonSentence
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   -- 신분
@@ -304,6 +312,11 @@ structure World where
   merged : Option Bool
   /-- 종전 퇴직이, 위헌으로 결정된 법률규정에 의한 면직이다. -/
   dismissedUnderVoidLaw : Option Bool
+  -- 2027-01에 더한 원자 사실
+  /-- 급여를 감액·환수한 처분의 날. -/
+  dispositionOn : Option Date := none
+  /-- 이미 지급한 군인연금법상 급여의 환수 사유로 든 것. -/
+  clawbackCause : Option ClawbackCause := none
   -- 평가적 원시 술어
   /-- [평가] 소속 상관의 정당한 직무상 명령에 따르다가 과실로 죄를 지었다. -/
   followingOrder : Prop
@@ -505,6 +518,15 @@ def ReducedThroughout (w : World) : Prop :=
 def NowhereReduced (w : World) : Prop :=
   (∃ m, InDue w m) ∧ ∀ m, InDue w m → ¬ ReducedAt w m
 
+/-- 2008. 12. 31.까지의 처분이 그 당시의 문언으로는 문제된 연금 전부(장래의 급여분 포함)를 제1호로 감액할 수 있는 것이었다.
+[법리] 처분이 위법한지는 특별한 사정이 없으면 처분 당시의 법령으로 판단한다(2020두39297, 2019다264700).
+감액은 형이 확정된 달의 다음 달부터다(시행령 제55조 제1항, `PayReached`). 처분 뒤의 법 변경(2009년의 공백, 개정 문언)으로
+그 뒤의 급여분이 어떻게 되는지는 말하지 않는다. 그것은 `ReducedThroughout`이 달마다 따진다. -/
+def ReducibleAtDisposition (w : World) : Prop :=
+  (∃ d, w.dispositionOn = some d ∧ d < 20090101) ∧ w.reason = some .sentence ∧
+  (Governs w .civil ∨ Governs w .school) ∧ SentenceGround w .old ∧
+  (∃ m, InDue w m) ∧ ∀ m, InDue w m → PayReached w m
+
 /-! ### 감액 비율: 시행령 제61조 제1항 (전 제55조 제1항) -/
 
 /-- 퇴직급여의 감액 비율(분자, 분모). `months`는 재직기간의 달수다. -/
@@ -536,6 +558,18 @@ def TreasonClauseApplies (w : World) : Prop :=
 def Withheld (w : World) : Prop :=
   TreasonClauseApplies w ∧ w.penalty = some .imprisonment ∧ Final w ∧
   ∃ cs, w.crimes = some cs ∧ ∃ c ∈ cs, c.treason = true ∧ InService w c
+
+/-- 이미 지급한 급여 가운데 군인연금법이 정하는 부분을 그 사유로 환수할 수 있다(군인연금법 제15조 제1항).
+* 1994. 1. 5. 법률 제4705호(1994. 7. 1. 시행) 전: 허위 기타 부정한 방법으로 받은 급여만 환수한다. 제33조 제1항의 급여 제한은
+  앞으로 지급할 급여를 줄이는 규정이고 환수 규정이 아니다(시행령 제42조 "지급될 급여액중에서").
+* 그 법부터: 급여를 받은 뒤 급여의 사유가 소급하여 소멸한 때(제2호) 등에도 환수한다. 다만 1994. 7. 1. 전에 급여사유가 생긴 사람,
+  곧 그 전에 전역한 사람에 대한 급여는 종전 규정에 따른다(그 부칙 제2항). 내란죄 등의 형이 제2호에 드는지는 다툼이 없어
+  든다고 보아 넓게 적었다(이 술어의 부정만 쓴다).
+합산한 군 복무기간분은 군인연금법이 정한다(`Governs`, 99두7258, 2014다234032). -/
+def MilitaryClawback (w : World) : Prop :=
+  Governs w .military ∧
+    (w.clawbackCause = some .fraud ∨
+      (w.clawbackCause = some .treasonSentence ∧ ∃ d, w.militaryExitOn = some d ∧ 19940701 ≤ d))
 
 /-! ## 4. 급여를 받을 권리의 시효: 제88조 제1항 (전 제81조 제1항), 군인연금법 제52조 (전 제8조) -/
 
@@ -797,5 +831,27 @@ def World.base : World where
   deadlineMet := False
   otherSocialService := False
   lateApplicant := False
+
+/-! ## 2027-01 규칙의 반례 -/
+
+/- 부정한 방법으로 받은 급여는 1994년 전의 전역자에게서도 환수한다. -/
+example : MilitaryClawback { World.base with
+    part := some (.prior .military), clawbackCause := some .fraud, militaryExitOn := some 19800101 } :=
+  ⟨Or.inr rfl, Or.inl rfl⟩
+/- 1994. 7. 1. 뒤의 전역자이면 환수할 수 없다는 결론이 나오지 않는다. -/
+example : MilitaryClawback { World.base with
+    part := some (.prior .military), clawbackCause := some .treasonSentence, militaryExitOn := some 19940701 } :=
+  ⟨Or.inr rfl, Or.inr ⟨rfl, _, rfl, by decide⟩⟩
+/- 2009년 뒤의 처분에는 구법 문언을 쓰지 않는다. -/
+example : ¬ ReducibleAtDisposition { World.base with dispositionOn := some 20100201 } := by
+  simp [ReducibleAtDisposition]
+/- 형이 확정된 달의 급여분까지 넣으면 처분 전부가 적법하다고 하지 않는다. -/
+example : ¬ ReducibleAtDisposition { World.base with
+    dispositionOn := some 19940621, pay := some .pension, finalOn := some 19890930,
+    dueFrom := some 198909, dueTo := some .onward } := by
+  rintro ⟨_, _, _, _, _, h⟩
+  rcases h 198909 ⟨⟨198909, rfl, Nat.le_refl _⟩, Or.inl rfl⟩ with ⟨_, f, hf, hlt⟩ | ⟨hp, _⟩
+  · cases hf; exact absurd hlt (by decide)
+  · cases hp
 
 end VJK.Admin.PublicPension

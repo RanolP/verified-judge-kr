@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s14] 원문: "임대 전용 부동산에 관한 법리를 오해하였거나 채증법칙을 위배하여"
 
-**미증명** (rule_gap): 임대 전용 부동산(구 규칙 제18조 제21항 제8호)의 요건(직접 사용 10% 기준, 건물별 판단) 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 부정 목표도 증명되지 않는다.
+이 판결이 스스로 세운 법리로 증명함: per_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "기숙사 건물이 임대에 제공된 바 없는 이상" -/
-  f1 : w.ground = .otherListed
+  /-- [s12] 원문: "나머지 부분과는 브록 담으로 경계가 지워져 있고" -/
+  f1 : w.sameBoundary = some false
+  /-- [s13] 원문: "종래 기숙사 건물이 임대에 제공된 바 없는 이상" -/
+  f2 : w.letKind = some .notProvided
+
+theorem holding (w : World) (hf : Findings w) : JudgedPerBuilding w ∧ ¬ HeavyDebtLeaseOnly w := by
+  refine ⟨Or.inr (Or.inl hf.f1), ?_⟩
+  intro h
+  have h1 := h.2.2.1
+  simp [LetOut, hf.f2] at h1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .otherListed }
+    sameBoundary := some false
+    letKind := some .notProvided }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -49,22 +60,34 @@ namespace I2
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s13] 원문: "임대 전용 부동산에 해당하는 부분은 실제로 임대에 제공된 공장 및 창고 건물에 한한다"
-
-**미증명** (rule_gap): 임대 전용 부동산 요건 규칙이 없다. 차입금이 자기자본의 2배를 넘는 법인 요건(구 법 제18조의3 제2항)도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "공장 및 창고 건물은 원고가 공장을 이전한 후 모두 임대에 제공하거나 일시 빈 공간으로 남겨져" -/
-  f1 : w.ground = .otherListed
+  /-- [s12] 원문: "공장 및 창고 건물은 원고가 공장을 이전한 후 모두 임대에 제공하거나" -/
+  f1 : w.letKind = some .paid
+  /-- [s12] 원문: "공장 및 창고 건물은 원고가 공장을 이전한 후 모두 임대에 제공하거나 일시 빈 공간으로 남겨져 있었으나" -/
+  f2 : w.directUseArea = some 0
+  /-- [s11] 원문: "차입금이 자기자본의 2배를 초과하는 법인인 원고" -/
+  f3 : w.debtOverTwiceEquity = some true
+  /-- [m1] 원문: "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것) 제18조의3 제2항 제3호" -/
+  f4 : w.lawBefore = some 4804
+
+theorem holding (w : World) (hf : Findings w) : HeavyDebtLeaseOnly w := by
+  exact ⟨Or.inr ⟨4804, hf.f4, by decide, by decide⟩, hf.f3, Or.inl hf.f1, 0, hf.f2, Or.inl rfl⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .otherListed }
+    letKind := some .paid
+    directUseArea := some 0
+    debtOverTwiceEquity := some true
+    lawBefore := some 4804 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

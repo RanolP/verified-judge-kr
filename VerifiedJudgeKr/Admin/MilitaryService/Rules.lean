@@ -205,6 +205,8 @@ structure World where
   disposedOn : Option Date
   /-- 사전통지·의견제출을 생략할 수 있는 예외 사유가 있는지(행정절차법 제21조 제4항, 제22조 제4항). -/
   hearingException : Option Bool
+  /-- 의무종사기간을 마쳤다는 복무만료처분을 한 날. -/
+  completedOn : Option Date := none
   /-- 처분의 사전통지와 의견제출 기회를 주었는지. -/
   priorHearing : Option Bool
   /-- 처분이 문제 삼은 미종사가 오로지 단체협약에 따라 노동조합 전임자로 근무한 것인지. -/
@@ -539,6 +541,17 @@ def HearingMissing (w : World) : Prop :=
 사유가 있어도 재량·신뢰보호 등은 따로 보아야 하므로 적법은 이 규칙에서 증명되지 않는다. -/
 def CancelLawful (w : World) : Prop :=
   BasisMet w ∧ ¬ HearingMissing w ∧ w.undeterminedCancel
+
+/-- 해당 분야에 종사하지 않았다는 사유로 한 편입취소가, 복무만료처분 뒤에 있었다는 것만으로 막히지 않는다.
+제41조 제1항은 미종사자의 편입을 취소하여야 한다고 하면서 취소할 수 있는 끝을 정하지 않았고, 편입이 취소된 사람의 의무는
+36세부터 면제된다(제71조 제1항 단서, 1994. 1. 1. 시행 법률부터). "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
+[법리] 의무종사기간이 지났는지를 묻지 않고 36세가 되기 전까지 복무만료처분과 편입처분을 취소할 수 있다(2008두5414 s14;
+cancel_after_completion). 처분청은 별도의 법적 근거가 없어도 사정변경·중대한 공익상 필요로 처분을 취소할 수 있다(94누7713).
+실제로 종사하지 않았는지, 업체의 장의 지시로 부득이했는지는 `OutOfFieldGround`가, 신뢰보호는 이 규칙이 다루지 않는다. -/
+def CancelAfterCompletion (w : World) : Prop :=
+  w.basis = some .outOfField ∧ w.isCancellation = some true ∧
+  ∃ c d b, w.completedOn = some c ∧ w.disposedOn = some d ∧ w.birthOn = some b ∧
+    c ≤ d ∧ 19940101 ≤ d ∧ d.year < b.year + 36
 
 /-! ## 면제 연령: 제71조 -/
 
@@ -875,6 +888,14 @@ theorem union_period_free (p : Prop) :
     (BasisMet { w with disposedOn := some 19940101 } ↔ p) ∧ (BasisMet { w with disposedOn := some 19900331 } ↔ p) ∧
     (BasisMet w ↔ p) := by
   simp [BasisMet, OutOfFieldGround, UnionExempt, World.base]
+
+/-- 36세가 되는 해부터, 다른 사유의 취소, 복무만료처분이 없었거나 모르는 때에는 서지 않는다. -/
+example :
+    let w : World := { World.base with basis := some .outOfField, isCancellation := some true, completedOn := some 20051101, birthOn := some 19771231 }
+    CancelAfterCompletion { w with disposedOn := some 20121231 } ∧ ¬ CancelAfterCompletion { w with disposedOn := some 20130101 } ∧
+    ¬ CancelAfterCompletion { w with disposedOn := some 20070713, basis := some .retired } ∧
+    ¬ CancelAfterCompletion { w with disposedOn := some 20070713, completedOn := none } := by
+  simp [CancelAfterCompletion, World.base, Date.year]
 
 end Tests
 

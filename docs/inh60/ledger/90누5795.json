@@ -116,16 +116,25 @@
      "quote": "피고가 과세시가표준액에 따라 평가한 가액을 근거로 한 이 사건 증여세과세처분",
      "prop": "w.method = .supplementary",
      "note": "과세시가표준액에 의한 평가는 구 시행령 제5조 제2항 이하의 보충적 평가방법이다(s11이 그 방법을 보충적인 평가방법이라 하고, s12가 '보충적인 위 평가방법'의 선택을 문제삼는다)."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "그 시가산정이 어려워 위 방법을 택할 수 밖에 없었다는 점에 대하여는 아무런 입증을한 바 없으므로",
+     "prop": "w.hardshipShown = some false"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 입증책임이 과세관청에 있는데 그 입증이 없다는 이유로 처분을 위법하다고 했고, 시가를 스스로 산정할 필요는 없다고 했다. 규칙의 ¬ Lawful w는 보충적 평가의 경우 시가인 가액 자료가 있거나(¬ HardToAssess w) 산식을 잘못 적용했을 것(¬ w.suppApplied)을 요구하는데, 규칙은 증명책임을 담지 않으며 판결문에는 시가로 볼 가액 자료가 하나도 나오지 않는다. '입증이 없다'를 ¬ HardToAssess w(시가가 있다)로 옮기면 구절보다 더 말하게 된다.",
-   "model": "act := some .old\ncause := .gift\nmethod := .supplementary",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
-   "note": "판결문은 증여일을 적지 않았다(1986. 12. 8.은 증여세 부과 당시). 재산은 '부동산'으로만 적혀 토지·건물을 가릴 수 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .gift\nmethod := .supplementary\nhardshipShown := some false",
+   "note": "판결문은 증여일을 적지 않았다(1986. 12. 8.은 증여세 부과 당시). 재산은 '부동산'으로만 적혀 토지·건물을 가릴 수 없다. 과세관청이 기록상 아무 주장·증명도 하지 않았다는 소송 경과를 사실로 받았다. 낸 증거가 모자란다는 평가가 아니다.",
+   "same_case_doctrine": [],
+   "goal": "HardshipUnproved w",
+   "proof": "refine ⟨hf.f3, fun hd => ?_, hf.f4⟩\nhave hn := hd.1\nsimp [NewLaw, hf.f1] at hn",
+   "doctrines_used": [
+    "hardship_burden",
+    "supplementary_only_if_hard"
+   ]
   }
  ]
 }

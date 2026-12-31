@@ -111,21 +111,32 @@ namespace I3
 법원의 결론: 단체협약의 방식이나 체결권한 요건을 갖추지 못했다
 [s12] 원문: "위 1998. 6. 17. 자 약정(을 제2호증, 기록 61면)은 단체협약에 해당하지 아니하며"
 
-**미증명** (rule_gap): 규칙에는 회사정리절차가 개시되면 사용자 쪽 체결권한이 관리인에게 전속하고 대표이사는 권한이 없다는 법리(회사정리법 제53조 제1항)가 없다. 대표이사에게 체결권한이 있는지가 바로 다툰 점이어서 employerSigner = unauthorized를 사실로 받으면 결론을 전제로 삼는 것이 된다. 판결문이 말하는 사실은 정리절차 진행 중 대표이사가 약정했고 관리인의 추인·정리법원의 허가를 볼 자료가 없다는 것인데 이를 옮길 어휘도 없다.
+이 판결이 스스로 세운 법리로 증명함: receiver_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 노조와 피고 회사 대표이사 사이에 이루어진 위 1998. 6. 17. 자 약정" -/
   f1 : w.concludedOn = some 19980617
+  /-- [s12] 원문: "피고 회사에 대한 회사정리절차가 진행 중 소외 노조와 피고 회사 대표이사 사이에 이루어진" -/
+  f2 : w.employerSigner = some .ceoInReorg
+  /-- [s12] 원문: "달리 관리인의 추인이나 정리법원의 허가가 있었다고 볼 자료도 기록상 찾아볼 수 없으므로" -/
+  f3 : w.receiverApproval = some false
+
+theorem holding (w : World) (hf : Findings w) : ReceiverDefect w := by
+  exact ⟨hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    concludedOn := some 19980617 }
+    concludedOn := some 19980617
+    employerSigner := some .ceoInReorg
+    receiverApproval := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

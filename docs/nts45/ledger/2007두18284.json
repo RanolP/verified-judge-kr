@@ -1946,18 +1946,27 @@
       "quote": "항고소송의 대상이 되는 거부처분에 해당하지 않는다고 본 원심의 판단은 정당하고"
      },
      "note": "청구 대상 연도가 여럿이라 대표 연도를 고르지 않고 \"모두 2002년 이하\"로 받음. 2차 청구분(b19)도 2002년"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고의 이 사건 경정청구를 받아들이지 아니하였다",
+     "prop": "w.refused = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "제1심(원심 인용)에서 청구인이 원천징수의무자이고 청구 대상이 2000~2002년 귀속분이라는 사실을 가져와, 제45조의2가 정한 청구권자가 아니라는 것(¬ Standing1 w ∧ ¬ Standing2 w)까지 부분 증명했다. 여기서 ¬ Lawful w도 형식상 따라 나오지만 증명됨으로 적지 않는다. 이 사건의 다툼은 법에 근거가 없어도 조리상 경정청구권이 있는지와 그 거부가 항고소송 대상인 처분인지인데(제1심 b27에서 원고는 법률상 근거가 없음을 인정했다), 규칙은 '조리상 청구권 없음'을 Standing1·Standing2의 열거 안에 정의로 넣고 있어 ¬ Lawful w는 다툼에 관한 판단 없이 성립한다. 거부의 처분성을 말하는 명제도 규칙에 없다.",
-   "note": "원고가 부가금을 지급한 자이고 이자소득세 원천징수납부 누락분 징수처분을 받았다는 구절(s15)은 있으나, 이 사건 경정청구가 원천징수의무자로서 납부한 세액에 관한 것이라고 직접 말하는 구절은 없어 claimant를 옮기지 않았다. '조리상의 경정청구권에 기초한'은 청구의 법적 근거에 관한 평가라서 인정사실로 옮기지 않았다.",
-   "same_case_doctrine": [],
-   "model": "claimant := .withholdingAgent\ntaxYear := some 2000",
-   "partial": {
-    "goal": "¬ Standing1 w ∧ ¬ Standing2 w",
-    "proof": "refine ⟨?_, ?_⟩ <;> intro h\nrcases h with h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h\n  exact absurd (Nat.le_trans h3 (hf.f2 y hy)) (by decide)\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\nrcases h with h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h\n  exact absurd (Nat.le_trans h3 (hf.f2 y hy)) (by decide)\n· exact absurd (hf.f1.symm.trans h.1.1) (by decide)"
-   }
+   "status": "proved",
+   "note": "다툼은 법에 근거가 없어도 조리상 경정청구권이 있는지와 그 거부가 처분인지였다. 청구인이 제45조의2의 청구권자가 아니라는 것은 원자 사실에서 나오고, 조리상 청구권이 없어 거부처분이 아니라는 것은 이 판결이 참조로 든 2003두7651의 법리다. '조리상의 경정청구권에 기초한'은 청구의 법적 근거에 관한 평가라 인정사실로 옮기지 않았다.",
+   "same_case_doctrine": [
+    "no_equity_claim"
+   ],
+   "model": "claimant := .withholdingAgent\ntaxYear := some 2000\nrefused := some true",
+   "assessments": [],
+   "goal": "RefusalNotDisposition w",
+   "proof": "refine ⟨hf.f3, Or.inl ⟨?_, ?_, ?_⟩⟩ <;> intro h\nrcases h with h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h\n  exact absurd (Nat.le_trans h3 (hf.f2 y hy)) (by decide)\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\nrcases h with h | h | h\n· exact absurd (hf.f1.symm.trans h.1) (by decide)\n· obtain ⟨_, _, _, _, ⟨y, hy, h3⟩, _⟩ := h\n  exact absurd (Nat.le_trans h3 (hf.f2 y hy)) (by decide)\n· exact absurd (hf.f1.symm.trans h.1.1) (by decide)\nexact absurd (hf.f1.symm.trans h.1) (by decide)",
+   "doctrines_used": [
+    "no_equity_claim",
+    "no_right_no_disposition"
+   ]
   }
  ],
  "lower_sources": [

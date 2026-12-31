@@ -98,7 +98,7 @@
   {
    "id": "s15",
    "text": "같은법시행령(이 사건 과세원인 발생당시에 시행된 것으로 1980.12.31 대통령령 제10121호로 개정되기 전의 것) 제14조는",
-   "class": "law"
+   "class": "judgment"
   },
   {
    "id": "s16",
@@ -163,14 +163,34 @@
      "src": "s17",
      "quote": "자동차매매계약서 용지",
      "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "prop": "w.cause = some .gratuitous",
+     "quote": "원고가 소속회원에게 자동차매매계약서 용지를 무상으로 공급하고"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "prop": "w.paid = some false",
+     "quote": "용지의 대가로 징수한 것이 아니라 특별회비를 징수하는 한 방법으로서"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "prop": "w.date < 19810101",
+     "quote": "이 사건 과세원인 발생당시에 시행된 것으로 1980.12.31 대통령령 제10121호로 개정되기 전의 것"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 용지 1매당 200원이 대가인지다. 법원은 특별회비 징수 방법일 뿐 무상 공급이라고 확정하고 구 시행령 제14조 각호에 해당하지 않는다고 했다. 1981년 전 '대가를 받고' 요건은 규칙에 없고, '대가가 아니다'가 곧 결론이라 전제로 받지 않았다.",
-   "model": "object := some .movable",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .movable\ncause := some .gratuitous\npaid := some false\ndate := 19800101",
+   "same_case_doctrine": [],
+   "goal": "¬ Supplied w",
+   "proof": "exact not_supplied_of_by hf.f2 fun h => absurd h.1 (Nat.not_le_of_lt hf.f4)",
+   "doctrines_used": [],
+   "note": "무상 공급이라는 점은 원심의 사실확정(s9)을 대법원이 수긍한 것이다. 법률 문제는 그 무상 인도가 당시 시행령 제14조 각호에 드는지이고, 4호의 \"대가를 받고\"에서 끌어냈다. s15는 과세원인 발생 시점에 어느 영이 시행됐는지를 말하므로 judgment로 분류를 바꾸고 날짜(1981. 1. 1. 전)의 근거로 썼다."
   }
  ]
 }

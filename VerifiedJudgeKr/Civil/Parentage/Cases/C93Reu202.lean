@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 친생부인의 소를 거치지 않고 다툴 수 있다
 [s26] 원문: "검사가 피고적격을 가진다고 할 것이어서"
-
-**미증명** (rule_gap): 쟁점은 검사의 피고적격과 과거 신분관계의 확인의 이익이다. 규칙에는 사실혼관계존부확인의 소에 기간을 유추적용하는 것만 있고, 피고적격이나 확인의 이익이 있다는 결론을 내는 술어가 없다. 기간은 법원이 판단하지 않았고 소를 낸 날도 판결문에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,11 +32,10 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "같은 해 5.27. 망인이 사망할 때까지" -/
   f3 : w.eventOn = some 19920527
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : clockOf w = some .death := by
-  simp [clockOf, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : ProsecutorProper w := by
+  exact ⟨hf.f1, hf.f2, _, hf.f3⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

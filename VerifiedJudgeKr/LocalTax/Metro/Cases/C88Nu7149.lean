@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s19] 원문: "원고의 이 사건 공장취득을 공장의 승계취득으로 볼 수 없는 이상 그 후 업종변경은 중과세대상 제외례에 해당하지 않으므로 논지는 이유없다"
-
-**미증명** (rule_gap): 법원이 판단한 것은 공장의 신설·증설에서 제외되는 '공장의 승계취득'(토지·건축물·생산설비 모두의 포괄 양수)과 '업종변경' 제외례에 해당하지 않는다는 점이다. 규칙의 `FactoryHeavy`는 소재지와 평가 술어 `factoryNew`뿐이고 승계취득·업종변경 제외를 옮기지 않았다(rules_notes §4). 또 판결문 이유에는 공장이 대도시 안에 있다는 인정사실 구절이 없고(부산은 피고 표시에만 나온다), 이 취득이 공장의 신설·증설에 해당한다고 적극적으로 말한 구절도 없어(`factoryNew`) `Heavy w`를 끌어낼 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,15 +35,23 @@ structure Findings (w : World) : Prop where
   f4 : w.basis = .factory
   /-- [s8] 원문: "원고가 1982.3.8. 기계시설을 제외한 위 공장대지 및 건물만을 경락취득한 사실" -/
   f5 : w.acqDate = some 19820308
+  /-- [s8] 원문: "섬유제조공장으로 사용하다가 1981.1.25. 폐업한 후 임의경매에 붙여지자 원고가 1982.3.8. 기계시설을 제외한 위 공장대지 및 건물만을 경락취득한 사실" -/
+  f6 : w.factoryOrigin = some .part
+
+theorem holding (w : World) (hf : Findings w) : ¬ FactoryExclusion w := by
+  rintro ((h | h) | ⟨_, h | h | h⟩) <;> simp [hf.f6] at h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := .factory
-    acqDate := some 19820308 }
+    acqDate := some 19820308
+    factoryOrigin := some .part }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

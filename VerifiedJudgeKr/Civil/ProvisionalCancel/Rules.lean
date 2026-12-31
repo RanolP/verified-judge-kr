@@ -95,6 +95,8 @@ inductive SuitState
   | deemedWithdrawn
   /-- 소송요건 흠결로 각하한 판결이 확정되었다. -/
   | dismissed
+  /-- 본안의 소는 제기하지 않았으나 피보전채권에 관하여 집행증서 등 집행권원이 이미 있다. -/
+  | titled
   deriving Repr, DecidableEq
 
 /-- 제소명령에 응하여 소를 제기한 사람. -/
@@ -151,6 +153,56 @@ inductive Circumstance
   | earlierJudgment
   /-- 그 밖의 경위로 피보전권리가 소멸했거나 처음부터 없었다. -/
   | claimGone
+  /-- 피보전권리로 특정된 채권을 채무자가 모두 변제했다(채권자에게 다른 권리가 남았는지는 묻지 않는다).
+  원금이나 그 지연손해금이 남았으면 여기에 적지 않는다(`EffectRemains`가 본다). -/
+  | securedPaid
+  /-- 본안에서 채권자의 청구를 실체법상 이유로 기각한 판결이 확정되었고, 판결 이유가 이렇다.
+  `base`: 피보전권리가 생길 기초인 계약 등의 법률관계는 인정했다.
+  `pending`: 청구권을 생기게 할 일(이행불능 등)이 아직 일어나지 않았다는 것이 기각 이유다. -/
+  | lostFinalFor (base pending : Bool)
+  /-- 채무자에게 목적물을 팔아 등기를 넘긴 사람이 `rescinded`에 계약을 해제하고 말소판결을 받아 소유권을 회복했다.
+  보전처분은 채무자의 소유로 있던 때인 `attached`에 집행했다. -/
+  | saleRescinded (attached rescinded : Date)
+  /-- 토지거래허가구역 안의 토지 매수인이 허가를 받기 전에 처분금지가처분을 집행했다. 그 뒤 허가를 받았는지는 `granted`. -/
+  | unpermittedLand (granted : Bool)
+  deriving Repr, DecidableEq
+
+/-- 가처분 신청서에 특정된 피보전권리. -/
+inductive SecuredRight
+  /-- 매매에 기한 소유권이전등기청구권(허가를 조건으로 한 것을 포함한다). -/
+  | transferRegistration
+  /-- 토지거래허가신청절차의 협력을 구할 권리. -/
+  | permitCooperation
+  deriving Repr, DecidableEq
+
+/-- 제소명령을 송달받은 사람. -/
+inductive OrderRecipient
+  /-- 채권자 본인. -/
+  | creditor
+  /-- 보전처분 신청사건에서 채권자의 소송위임을 받은 대리인. -/
+  | applicationCounsel
+  /-- 그 밖의 사람. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 본압류로 이행된 뒤 그 경매개시결정을 취소한 결정이 어떻게 되었는지. -/
+inductive Revocation
+  /-- 불복 중이라 아직 확정되지 않았다. -/
+  | pending
+  /-- 즉시항고 등으로 취소되어 개시결정이 되살아났다. -/
+  | overturned
+  /-- 확정되었다. -/
+  | final
+  deriving Repr, DecidableEq
+
+/-- 본안판결 등으로 존재가 인정되고 소멸하지 않은 채권의 부분. -/
+inductive ClaimPart
+  /-- 보전처분의 피보전채권으로 적힌 원금. -/
+  | namedPrincipal
+  /-- 그 원금의 지연손해금. -/
+  | delayInterest
+  /-- 그 밖의 채권. -/
+  | other
   deriving Repr, DecidableEq
 
 /-- 취소신청 당시(심리종결 당시) 보전처분의 단계. -/
@@ -167,6 +219,10 @@ inductive Stage
   | achieved
   /-- 다른 채권자의 경매절차에서 매각되어 가압류등기가 말소됐다. -/
   | erasedBySale
+  /-- 경매가 아닌 사유(가등기에 기한 본등기 등)로 가압류등기가 직권말소됐다. -/
+  | erasedByRegistrar
+  /-- 본압류로 이행되었고, 그 뒤 경매개시결정을 취소하는 결정이 있었다. 그 결정의 결과는 `revocation`에 적는다. -/
+  | mergedRevoked
   deriving Repr, DecidableEq
 
 /-- 집행할 재판·조서의 종류. -/
@@ -265,6 +321,21 @@ structure World where
   cannotRefile : Prop
   /-- [평가] 1990. 9. 1. 전에 집행한 보전처분에도 그날 생긴 본안 미제소 취소사유가 적용된다(규칙이 정하지 않은 점). -/
   coversBefore1990 : Prop
+  -- 2027-01에 더한 필드
+  /-- 제소명령을 송달받은 사람. -/
+  orderServedTo : Option OrderRecipient := none
+  /-- 피보전권리는 어떤 일(이행불능 등)이 생기면 발생할 장래의 청구권이다. -/
+  securedOnEvent : Bool := false
+  /-- 가처분 신청서와 결정에 특정된 피보전권리. -/
+  securedRight : Option SecuredRight := none
+  /-- 전 소유자가 보전처분의 집행에 앞서 말소청구권을 보전하는 처분금지가처분등기를 해 두었다. -/
+  injunctionFirst : Bool := false
+  /-- [평가] 보전처분 채권자가 민법 제548조 제1항 단서의 제3자로 보호되지 않아 계약 해제로 보전처분을 유지할 수 없다. -/
+  rescissionBinds : Prop := False
+  /-- 경매개시결정을 취소한 결정의 결과. -/
+  revocation : Option Revocation := none
+  /-- 본안판결 등으로 존재가 인정되고 소멸하지 않은 채권의 부분들. -/
+  leftParts : List ClaimPart := []
 
 /-! ## 기간 계산
 
@@ -329,11 +400,14 @@ def OldOrderRegime (w : World) : Prop :=
 
 /-- 기준시에 살아 있는 본안의 소가 없다. 취하·각하는 서류를 내지 않은 것으로 본다(제287조 제4항).
 [법리] 취하간주와 소각하 확정은 구법에서도 소를 제기하지 않은 것과 같다(99다50064).
-청구기초가 같은 별소를 그 전에 냈더라도 마찬가지다(2008마332). -/
+청구기초가 같은 별소를 그 전에 냈더라도 마찬가지다(2008마332).
+[법리] 이미 강제집행의 기초가 되는 집행권원이 있으면 다시 본안의 소를 제기할 필요가 없다(95카단8516, 구법의 하급심).
+신법은 서류를 내지 않은 것 자체를 불이행으로 하므로(`ProofMissed`) 신법에서 어떤지는 정하지 않는다. -/
 def NoLiveSuit (w : World) : Prop :=
   match w.suitState with
   | some .live => False
   | some .filed => False
+  | some .titled => False
   | some _ => True
   | none => False
 
@@ -366,10 +440,16 @@ def ValidOrder (w : World) : Prop :=
 def WrongSuer (w : World) : Prop := w.suer = some .stranger
 
 /-- 제소명령 불이행으로 취소할 사유가 있다.
-구법에서는 기간이 지났어도 사실심 변론종결 때까지 본안의 소를 제기하면 취소를 면한다([법리] 90다8541). -/
+구법에서는 기간이 지났어도 사실심 변론종결 때까지 본안의 소를 제기하면 취소를 면한다([법리] 90다8541).
+소를 제기하지 않고 집행권원이 있는 경우에는 소를 낸 사람을 따지지 않는다. -/
 def OrderDefault (w : World) : Prop :=
   (NewOrderRegime w ∧ ValidOrder w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ ProofMissed w ∨ WrongSuer w)) ∨
-  (OldOrderRegime w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ WrongSuer w))
+  (OldOrderRegime w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ (WrongSuer w ∧ w.suitState ≠ some .titled)))
+
+/-- 제소명령이 채권자에게 적법하게 송달되었다(송달받은 사람만 본다).
+[법리] 보전처분 신청절차에서 이루어진 소송위임의 효력은 제소명령 신청사건에도 미치므로, 그 대리인에게 한 송달은 적법하다(2003마1209). -/
+def ServiceValid (w : World) : Prop :=
+  w.orderServedTo = some .creditor ∨ w.orderServedTo = some .applicationCounsel
 
 /-! ## 본안 미제소: 제288조 제1항 제3호
 
@@ -436,7 +516,14 @@ def NoSuit (w : World) : Prop :=
 * 패소판결 뒤 소를 취하해 다시 제소할 수 없게 되면 해당한다(98다12287).
 * 집행권원을 얻고도 본집행을 하지 않으면 다른 사정이 없는 한 보전의 필요성이 없어진다(90다카25246, 2007마340, 2006다24568).
 * 가압류할 채권이 없다는 것은 취소사유가 아니다(98다63100).
-* 보전처분 전에 있던 제3자들의 확정판결만으로는 사정변경이 아니다(2011마1258). -/
+* 보전처분 전에 있던 제3자들의 확정판결만으로는 사정변경이 아니다(2011마1258).
+* 피보전권리가 변제로 소멸하면 해당하고, 보전처분을 다른 권리의 보전에 유용할 수 없다(93므1259).
+* 장래 발생할 권리를 피보전권리로 한 때, 본안판결이 기초 법률관계는 인정하면서 청구권이 아직 발생하지 않았다는 이유로 기각한
+  것이면 해당하지 않는다(2003다18005). 기각 이유가 다르면 본안 패소 확정과 같다.
+* 해제는 제3자의 권리를 해하지 못한다(민법 제548조 제1항 단서). 해제 전에 채무자의 책임재산이 된 목적물을 가압류한 채권자도
+  제3자다(99다40937). 말소청구권을 보전하는 가처분이 앞서 있으면 다르고(2003다33004), 해제 뒤에 집행했으면 제3자인지를 따로 본다.
+* 토지거래허가 전의 매매에 기한 소유권이전등기청구권은 가처분의 피보전권리가 될 수 없고(96다54164), 나중에 허가를 받아도 그 가처분이
+  온전해지지 않아 피보전권리 없음이 분명한 경우다(2010마818). -/
 def Changed (w : World) : Prop :=
   match w.circumstance with
   | some .lostFinal => ¬ w.notYetAccrued
@@ -448,7 +535,19 @@ def Changed (w : World) : Prop :=
   | some .targetAbsent => False
   | some .earlierJudgment => False
   | some .claimGone => w.claimExtinguished
+  | some .securedPaid => True
+  | some (.lostFinalFor base pending) => ¬ (w.securedOnEvent = true ∧ base = true ∧ pending = true)
+  | some (.saleRescinded attached rescinded) =>
+    (w.injunctionFirst = true ∨ rescinded ≤ attached) ∧ w.rescissionBinds
+  | some (.unpermittedLand _) => w.securedRight = some .transferRegistration
   | none => False
+
+/-- 보전처분의 효력이 남은 채권에 미친다. 보전처분에 피보전채권액으로 적힌 액의 범위 안에서다.
+[법리] 본안에서 피보전채권의 일부만 인정돼도, 인정되는 나머지와 청구기초가 같은 채권에는 보전의 효력이 미친다(95다22788, 2006다24568).
+원금채권과 그 지연손해금채권은 청구기초가 같다(95다22788). 피보전채권으로 적힌 원금이 일부라도 남은 때로 한정한다
+(모두 변제됐으면 유용할 수 없다, 93므1259). "특별한 사정"은 보지 않는다. 신청인이 든 다른 사정까지 없다는 말은 아니므로 약한 목표다. -/
+def EffectRemains (w : World) : Prop :=
+  .namedPrincipal ∈ w.leftParts ∧ ∀ p ∈ w.leftParts, p = .namedPrincipal ∨ p = .delayInterest ∨ w.sameBasis
 
 /-! ## 특별사정: 제307조, 구 민사소송법 제720조 -/
 
@@ -499,6 +598,8 @@ def Standing (w : World) : Prop :=
   배당요구 종기 뒤의 이중경매신청으로 이행된 때는 선행 경매가 취하·취소되는 등 특별한 사정이 없으면 이익이 있다(2013마1412).
 * [법리] 피보전권리에 기한 등기까지 마쳐 가처분의 목적을 달성했다(2005다14779).
 * [법리] 다른 경매절차의 매각으로 등기가 말소돼도 가압류결정의 효력은 남아 특별한 사정이 없으면 이익이 있다(2018마1006).
+* 경매개시결정을 취소하는 결정은 확정되어야 효력이 있고(민사집행법 제17조 제2항) 즉시항고할 수 있다(제86조 제3항). 그래서 취소결정이
+  확정되지 않았거나 뒤집혔으면 본집행은 유효하게 진행 중이다(2008마950).
 * 이 사정들만으로는 "이익이 있다"가 확정되지 않는다. 다른 사정(`otherMoot`)이 없다는 구절이 있어야 한다. -/
 def NoInterest (w : World) : Prop :=
   match w.stage with
@@ -508,6 +609,24 @@ def NoInterest (w : World) : Prop :=
   | some .standing => w.otherMoot
   | some .mergedTooLate => w.otherMoot
   | some .erasedBySale => w.otherMoot
+  | some .erasedByRegistrar => w.otherMoot
+  | some .mergedRevoked => w.revocation = some .pending ∨ w.revocation = some .overturned ∨ w.otherMoot
+  | none => False
+
+/-- 보전처분의 단계만으로 취소를 구할 이익이 없어진다.
+[법리] 가압류등기가 직권말소돼도 가압류결정의 효력은 그대로 남아, 집행의 존속 여부에 관계없이 취소를 신청할 수 있다(2018마1006은 경매 매각으로
+말소된 때다. 그 밖의 사유로 직권말소된 때까지는 2020카단50162 s26의 말이다).
+다른 특별한 사정(`otherMoot`)은 보지 않으므로 부정은 약한 목표다. -/
+def StageMoots (w : World) : Prop :=
+  match w.stage with
+  | some .merged => True
+  | some .finished => True
+  | some .achieved => True
+  | some .mergedRevoked => w.revocation = some .pending ∨ w.revocation = some .overturned
+  | some .standing => False
+  | some .mergedTooLate => False
+  | some .erasedBySale => False
+  | some .erasedByRegistrar => False
   | none => False
 
 /-! ## 집행기간: 제292조 제2항, 구 민사소송법 제708조 제2항 -/
@@ -638,6 +757,44 @@ example : (¬ ∀ w : World, w.start = some (.executed 19960816) → w.action = 
 /-- 반례: 본안 패소가 확정됐다는 사실만으로는 모든 세계에서 사정변경이 서지 않는다. -/
 example : ¬ ∀ w : World, w.circumstance = some .lostFinal → Changed w := fun h =>
   h { World.base with circumstance := some .lostFinal, notYetAccrued := True } rfl trivial
+
+/-- 집행권원: 구법에서 소가 없고 집행권원이 있으면 불이행이 아니고, 집행권원도 없으면 불이행이다. -/
+example : ¬ OrderDefault { World.base with citedAct := some .procedure, periodOver := some true, suitState := some .titled } ∧
+    OrderDefault { World.base with citedAct := some .procedure, periodOver := some true, suitState := some .absent } := by
+  simp [OrderDefault, NewOrderRegime, OldOrderRegime, PeriodOver, NoLiveSuit, World.base]
+
+/-- 장래 청구권: 기초 관계를 부정했거나, 장래 청구권이 아니었으면 본안 패소 확정과 같이 사정변경이다. -/
+example : Changed { World.base with circumstance := some (.lostFinalFor false true), securedOnEvent := true } ∧
+    Changed { World.base with circumstance := some (.lostFinalFor true true) } ∧
+    ¬ Changed { World.base with circumstance := some (.lostFinalFor true true), securedOnEvent := true } := by
+  simp [Changed, World.base]
+
+/-- 해제: 앞선 가처분이 있거나 해제 뒤에 집행했으면 부정이 서지 않는 세계가 있다. -/
+example : Changed { World.base with circumstance := some (.saleRescinded 19900430 19910115), injunctionFirst := true, rescissionBinds := True } ∧
+    Changed { World.base with circumstance := some (.saleRescinded 19910116 19910115), rescissionBinds := True } ∧
+    ¬ Changed { World.base with circumstance := some (.saleRescinded 19900430 19910115), rescissionBinds := True } := by
+  simp [Changed, World.base]
+
+/-- 토지거래허가: 피보전권리가 허가신청절차의 협력을 구할 권리였으면 이 법리로는 사정변경이 아니다. -/
+example : ¬ Changed { World.base with circumstance := some (.unpermittedLand true), securedRight := some .permitCooperation } := by
+  simp [Changed]
+
+/-- 개시결정의 취소가 확정됐으면 취소를 구할 이익이 없다고 할 수 없다. -/
+example : ¬ NoInterest { World.base with stage := some .mergedRevoked, revocation := some .final } ∧
+    NoInterest { World.base with stage := some .mergedRevoked, revocation := some .overturned } := by
+  simp [NoInterest, World.base]
+
+/-- 보전의 효력: 청구기초가 다른 채권이 섞이면 서지 않고, 남은 원금이 없어도 서지 않는다. -/
+example : ¬ EffectRemains { World.base with leftParts := [.namedPrincipal, .other] } ∧ ¬ EffectRemains World.base ∧
+    ¬ EffectRemains { World.base with leftParts := [.other], sameBasis := True } := by
+  simp [EffectRemains, World.base]
+
+/-- 송달: 다른 사람에게 한 송달은 이 법리로 적법하지 않다. -/
+example : ¬ ServiceValid { World.base with orderServedTo := some .other } := by simp [ServiceValid]
+
+/-- 단계를 모르면 이익이 있다고도 없다고도 하지 못한다. -/
+example : (¬ ∀ w : World, StageMoots w) ∧ ¬ ∀ w : World, ¬ StageMoots w :=
+  ⟨fun h => h { World.base with stage := some .erasedByRegistrar }, fun h => h { World.base with stage := some .finished } trivial⟩
 
 end Checks
 

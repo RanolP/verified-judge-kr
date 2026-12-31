@@ -87,17 +87,58 @@
      "name": "f1",
      "src": "s8",
      "quote": "피고인이 2023. 4. 26. 사망하였음에도",
+     "prop": "w.diedOn = some 20230426"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "피고인이 2023. 4. 26. 사망하였음에도",
      "prop": "w.defendantDied = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "피고인의 원심 변호인이 2023. 5. 1. 원심법원에",
+     "prop": "w.appealByCounsel = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "공소기각 결정이 이루어졌어야 한다는 취지의 기재를 한 상고장을 제출한 사실",
+     "prop": "w.appealSeeksDismissal = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "피고인에게 징역 6개월에 집행유예 1년의 유죄판결을 선고한 사실",
+     "prop": "w.appealedGuilty = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "2023. 4. 27. 피고인에게 무죄를 선고한 제1심판결을 파기하고",
+     "prop": "w.appealedRulingOn = some 20230427"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "무죄를 선고한 제1심판결을 파기하고",
+     "prop": "w.inRetrial = some false",
+     "note": "제1심의 무죄판결에 대한 통상의 항소심 판결과 그에 대한 상고다. 재심개시결정을 거친 사건이 아니다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "defendantDied := some true",
-   "note": "공소기각의 결론(s10)은 상고가 적법하다는 판단(s9)을 거쳐 나온다. 사망 사실은 다투지 않았다.",
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 판결이 판단한 점은 피고인이 죽은 뒤 원심 변호인이 공소기각 결정을 구하며 낸 상고가 적법한지다(s7, s9). 규칙에는 상소권과 그 대리 행사의 법리가 없다. 피고인이 사망했다는 사실(s8)만으로 제328조 제1항 제2호의 사유를 끌어낸 종전 증명은 다툰 점을 다루지 않아 내렸다."
+   "doctrines_used": [
+    "counsel_appeal"
+   ],
+   "status": "proved",
+   "model": "diedOn := some 20230426\ndefendantDied := some true\nappealByCounsel := some true\nappealSeeksDismissal := some true\nappealedGuilty := some true\nappealedRulingOn := some 20230427\ninRetrial := some false",
+   "note": "상고가 적법한지(다툰 점)와 공소기각 사유를 함께 증명했다. 상고가 적법하다는 판단(s9)은 전제로 받지 않았다.",
+   "same_case_doctrine": [
+    "counsel_appeal"
+   ],
+   "goal": "DismissOnCounselAppeal w",
+   "proof": "exact ⟨⟨hf.f3, hf.f4, hf.f5, 20230426, 20230427, hf.f1, hf.f6, by decide⟩, Or.inr (Or.inl ⟨hf.f7, Or.inl hf.f2⟩)⟩"
   }
  ]
 }

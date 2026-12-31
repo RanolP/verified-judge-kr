@@ -133,15 +133,39 @@
      "src": "s15",
      "quote": "피고가 이 사건 계쟁 토지를 원고와의 협의 없이 배타적으로 점유·사용하고 있으므로",
      "prop": "w.exclusive = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "quote": "그 중 165/287 지분에 관한",
+     "prop": "w.prescribedShare = some (.frac 165 287)",
+     "note": "지분의 크기만 옮겼다. 시효가 완성되었다는 것은 a1로 받는다."
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "단독소유자가 됨으로써 취득한 122/287 지분은 피고의 취득시효가 완성된 후 시효취득에 따른 소유권이전등기를 경료하기 전에",
+     "prop": "w.residualShare = some (.frac 122 287)"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "피고는 165/287 지분의 취득시효를 완성해 이전등기를 받을 수 있는 지위에 있을 뿐 아직 지분권자가 아니다(s17 \"과반수 지분권자가 될 피고\"). 규칙의 backingShare는 상대방이 공유자이거나 공유자에게서 허락받았을 때의 지분이고, 장차 과반수 지분을 이전받을 시효완성 점유자를 과반수 지분권자와 같이 보는 법리(s16이 인용한 95다24586)가 규칙에 없다. 피고를 165/287 지분을 가진 공유자로 옮기면 증명되지만 구절보다 더 말하는 것이다.",
-   "model": "exclusive := some true",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "20년 이상 평온·공연하게 자주점유함으로써 그 중 165/287 지분에 관한 취득시효가 완성되어",
+     "prop": "w.prescriptionDone",
+     "note": "시효완성 판단. 자주점유는 별개의 상고이유에서 다투어 수긍되었다(s8). 이 쟁점의 다툼은 과반수 지분권자가 될 점유자에게 인도·철거를 구할 수 있는지다."
+    }
+   ],
+   "doctrines_used": [
+    "prescriber_majority"
+   ],
+   "status": "proved",
+   "model": "exclusive := some true\nprescribedShare := some (.frac 165 287)\nresidualShare := some (.frac 122 287)\nprescriptionDone := True",
+   "same_case_doctrine": [],
+   "goal": "PrescriberKeeps w",
+   "proof": "exact ⟨hf.f1, ha.a1, ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩, _, hf.f3, by simp [Holding.Minority, Share.Minority]⟩",
+   "note": "약한 목표. 이 판결이 참조로 든 95다24586의 법리로 증명했다. 그 판결은 시효완성 당시의 공유자에게서 소수 지분을 취득한 제3자에 관한 것인데, 이 사건 원고는 시효완성 당시의 등기명의인이면서 완성 뒤 122/287 지분을 취득한 사람이다. 대법원이 \"위 법리에 따라\" 같게 보았다(s17). 피고의 사용이 관리의 범위를 넘지 않는지는 말하지 않는다."
   }
  ]
 }

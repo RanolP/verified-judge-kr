@@ -127,10 +127,10 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "time_barred",
    "conclusion": {
-    "src": "s13",
-    "quote": "그 공소시효는 중개업자등이 거래당사자 간의 매매·교환을 알선하는 행위를 종료한 때로부터 진행한다"
+    "src": "s15",
+    "quote": "3년의 공소시효가 지난 2010. 4. 23. 제기되었음을 이유로 면소를 선고한 제1심판결을 그대로 유지한 조치는 정당하고"
    },
    "findings": [
     {
@@ -145,16 +145,33 @@
      "quote": "제48조 제3호 위반죄의 공소시효에 관한 법리를",
      "prop": "w.charge = some .bannedPaper",
      "note": "제48조 제3호 가운데 증서 매매 중개임은 s9·s12·s13"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "피고인들의 중개행위가 종료된 2007. 3.경",
+     "prop": "∃ e, w.brokerageEnded = some e ∧ e ≤ 20070331",
+     "note": "날은 특정되지 않아 2007년 3월 안이라는 것만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "2010. 4. 23. 제기되었음",
+     "prop": "w.indictedOn = some 20100423"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "dealRole := some .intermediary\ncharge := some .bannedPaper",
-   "note": "면소 판결을 유지한 것이라 죄의 성립 여부는 판단하지 않음. 그래서 undetermined로 둠",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "금지행위 위반죄의 공소시효가 알선행위를 종료한 때부터 진행한다는 법리와 공소시효가 규칙에 없다. 면소여서 죄의 성립 여부에 관한 결론도 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "limitation_start"
+   ],
+   "model": "dealRole := some .intermediary\ncharge := some .bannedPaper\nbrokerageEnded := some 20070331\nindictedOn := some 20100423",
+   "note": "약한 목표: 3년이 지난 뒤 공소가 제기되었다는 것까지다. 시효의 정지 사유는 말하지 않는다. 결론 분류 time_barred를 새로 두었다. 죄의 성립 여부는 판단하지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "limitation_start"
+   ],
+   "goal": "ProsecutionBarred w",
+   "proof": "obtain ⟨e, he, hle⟩ := hf.f3\nexact ⟨hf.f2, e, 20100423, he, hf.f4, Nat.lt_of_le_of_lt hle (by decide), Nat.le_trans (Nat.add_le_add_right hle 30000) (by decide)⟩"
   }
  ]
 }

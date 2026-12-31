@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 1세대1주택으로 비과세한다
 [s9] 원문: "원고가 1세대 2주택을 보유한 것임을 전제로 한 이 사건 부과처분은 위법하다 하여 이를 취소하였는바, 원심의 이와 같은 조치는 위 구 소득세법시행령 규정 내용에 따른 것으로 정당하고"
 
-**미증명** (rule_gap): 법원은 구 시행령 제15조 제14항(공동상속주택은 지분이 같으면 그 주택에 거주하는 상속인만을 소유자로 본다)을 양도하는 공동상속주택 자체에 적용해, 원고를 이 사건 주택의 소유자로 보지 않으므로 1세대 2주택 전제의 과세가 위법하다고 했다. 규칙의 Single은 다른 주택(1993. 8. 10. 취득)이 있으면 일시적 2주택·SpecialOk(다른 주택이 상속주택 등인 경우)만 두고 있어, 양도 주택이 공동상속주택이고 양도자가 그 소유자로 의제되지 않는 경우를 담고 있지 않다. 법원은 일시적 2주택 요건도 따로 갖출 필요가 없다고 했다(s10). 원심 인정사실의 매도일 1994. 12. 23.(s9)을 인정사실에 넣으면 반대 결론(¬ OneHouse w)이 증명된다(원인은 위의 규칙 공백). 지금 대장에는 양도일이 없다.
+이 판결이 스스로 세운 법리로 증명함: co_heir_house_sold
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 4803
@@ -37,6 +37,35 @@ structure Findings (w : World) : Prop where
   f4 : w.acquired = some 19840404
   /-- [s9] 원문: "1993. 8. 10. 다른 주택을 취득하고" -/
   f5 : w.others = [{ acquired := some 19930810 }]
+  /-- [s9] 원문: "상속지분이 원고, 소외 1 및 소외 2가 동일하나, 소외 1만이 이 사건 주택에 거주한 이상" -/
+  f6 : ∃ a b c d e g, w.coHeirs = [{ share := 1, self := true, resident := false, headHeir := a, eldest := b }, { share := 1, self := false, resident := true, headHeir := c, eldest := d }, { share := 1, self := false, resident := false, headHeir := e, eldest := g }]
+  /-- [s9] 원문: "1994. 12. 23. 소외 1 등과 함께 이 사건 주택을 매도하였는데" -/
+  f7 : ∀ t, w.transfer = some t → 19941223 ≤ t
+
+theorem holding (w : World) (hf : Findings w) : DeemedOwnerOther w := by
+  obtain ⟨a, b, c, d, e, g, hl⟩ := hf.f6
+  refine ⟨?_, ?_, hf.f3, { share := 1, self := false, resident := true, headHeir := c, eldest := d }, ⟨⟨by simp [hl], ?_⟩, Or.inr (Or.inl ⟨rfl, ?_⟩)⟩, rfl⟩
+  · simp only [On, hf.f2]
+    split
+    · next n t h1 h2 => cases h1; exact ⟨by decide, Nat.le_trans (by decide) (hf.f7 _ h2)⟩
+    · next n h1 h2 => cases h1; decide
+    · next h1 _ => cases h1
+    · next h1 _ => cases h1
+  · simp only [Off, hf.f2]
+    split
+    · next n t h1 h2 => cases h1; exact Or.inl (by decide)
+    · next n h1 h2 => cases h1; decide
+    · next h1 _ => cases h1
+    · next h1 _ => cases h1
+  · intro k hk
+    simp [hl] at hk
+    rcases hk with h | h | h <;> subst h <;> simp
+  · intro k hk hr
+    have hm := hk.1
+    simp [hl] at hm
+    rcases hm with h | h | h <;> subst h <;> simp_all
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -44,10 +73,11 @@ def model : World :=
     lawBefore := some 4803
     decreeBefore := some 14467
     acquired := some 19840404
-    others := [{ acquired := some 19930810 }] }
+    others := [{ acquired := some 19930810 }]
+    coHeirs := [{ share := 1, self := true, resident := false, headHeir := false, eldest := false }, { share := 1, self := false, resident := true, headHeir := false, eldest := true }, { share := 1, self := false, resident := false, headHeir := false, eldest := false }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -105,23 +105,30 @@
      "src": "s9",
      "quote": "소외 보민건설주식회사에게 매도하여",
      "prop": "w.form = some .sale"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "공동으로 위 연립주택을 신축 분양하였다 하여 그에 따른 종합소득세와 방위세를 자진신고, 납부하였고",
+     "prop": "w.taxedAlready = some .business"
     }
    ],
    "assessments": [],
    "conclusion": {
-    "src": "s13",
-    "quote": "상고를 기각"
+    "src": "s12",
+    "quote": "이중과세가 되지 아니한다고 판단한 것은 정당"
    },
-   "note": "원심 확정 사실은 매도다. 현물출자 가정(s11)은 쓰지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 종합소득세(공동사업)를 낸 토지에 양도소득세를 다시 부과하는 것이 이중과세인지였다(s11, s12). 규칙에 사업소득과의 관계가 없어 매도 사실만으로는 그 판단 없이 성립한다.",
-   "model": "asset := some .realEstate\nform := some .sale",
-   "partial": {
-    "goal": "Onerous w",
-    "proof": "simp [Onerous, hf.f2]"
-   },
-   "same_case_doctrine": []
+   "note": "원심 확정 사실은 매도다. 현물출자라고 보아도 같다는 가정(s11)은 쓰지 않았다.",
+   "status": "proved",
+   "model": "asset := some .realEstate\nform := some .sale\ntaxedAlready := some .business",
+   "same_case_doctrine": [
+    "separate_income"
+   ],
+   "goal": "TransferMet w ∧ ¬ TaxedTwice w",
+   "proof": "exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [TaxedTwice, hf.f3]⟩",
+   "doctrines_used": [
+    "separate_income"
+   ]
   }
  ]
 }

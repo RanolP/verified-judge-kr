@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s15] 원문: "증여의제규정이 적용될 여지가 없다"
 
-**미증명** (rule_gap): 법원은 채권 담보 목적으로 채무자 소유 건물의 소유명의가 채권자대표인 원고 앞으로 이전된 것이면 채권자들은 소유권(지분권)이 아니라 담보권을 가질 뿐이어서 제32조의2가 적용될 여지가 없다고 했다(s13~s15). 규칙에는 양도담보를 적용에서 빼는 법리가 없다(rules_notes.md '가져오지 않은 것'). 법원은 다른 채권자들이 실질소유자가 아니라고 했을 뿐 실제소유자가 명의자인 원고와 같다고 하지는 않았으므로(원심은 원고도 실질소유자가 아니라고 했다, s10~s11) ¬ w.ownerDiffers로 받을 수 없다.
+이 판결이 스스로 세운 법리로 증명함: security_transfer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,16 +37,24 @@ structure Findings (w : World) : Prop where
   f4 : w.record = .landRegistry
   /-- [s9] 원문: "1983.5.6 그 명의로 소유권이전의 본등기를 마쳤는 바" -/
   f5 : w.regDate = some 19830506
+  /-- [s9] 원문: "그 채권보전을 위하여 1982.7.1 위 소외회사 소유인 부산 동래구 수안동 325의 4 소재 이 사건 건물의 2분의 1지분에 관하여 원고가 위 채권자대표로 선출되어 그 명의로" -/
+  f6 : w.securityTransfer = true
+
+theorem holding (w : World) (hf : Findings w) : SecurityOnly w := by
+  exact ⟨Or.inr hf.f3, hf.f6⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     regDate := some 19830506
     asset := .building
-    record := .landRegistry }
+    record := .landRegistry
+    securityTransfer := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

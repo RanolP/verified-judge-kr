@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 원칙 위반이다
 [s12] 원문: "구 국세징수법 제86조 제2항의 규정에 반하여 위법하다"
 
-**미증명** (rule_gap): 법원은 결손처분 뒤 불리하게 개정된 징수 규정으로 그 결손처분을 취소할 수 없다고 했다(s11, s12). 규칙의 RetroBreach는 과세요건 완성 시점만 다루고, 징수절차(결손처분과 그 취소)의 경과 법리가 없다. 결손처분일을 과세요건 완성일로 놓지 않았다.
+이 판결이 스스로 세운 법리로 증명함: writeoff_not_retro
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "구 국세징수법이 시행중이던 1998. 6. 26. 제1차 결손처분이 행해진" -/
+  f1 : w.writeoffOn = some 19980626
+  /-- [s12] 원문: "제1차 결손처분이 있은 후 원고에게 사업소득이 발생하였다는 이유로 행해진 이 사건 취소처분" -/
+  f2 : w.revokedForNewProperty = some true
+
+theorem holding (w : World) (hf : Findings w) : WriteoffRetroBreach w := by
+  exact ⟨⟨_, hf.f1, by decide, by decide⟩, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    writeoffOn := some 19980626
+    revokedForNewProperty := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

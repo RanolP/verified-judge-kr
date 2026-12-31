@@ -21,9 +21,31 @@ namespace I2
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s16] 원문: "양도대금 전액을 과세표준으로 보아 산정한 이 사건 부과처분이 적법하다고 판단한 것은 정당"
-
-**미증명** (rule_gap): "약정한 값을 냈다"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 양도대금 속 입회보증금 상당액을 가르는 규칙이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "기존의 회원들로부터 이 사건 주주골프회원권을 매입할 당시" -/
+  f1 : w.resoldByHolder = some true
+  /-- [s16] 원문: "이 사건 골프회원권의 양도대금 전액" -/
+  f2 : w.item = .depositPartOfMembershipPrice
+
+theorem holding (w : World) (hf : Findings w) : Included w := by
+  simp only [Included, hf.f2]
+  exact Or.inl hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    item := .depositPartOfMembershipPrice
+    resoldByHolder := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

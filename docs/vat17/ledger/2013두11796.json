@@ -122,10 +122,56 @@
     "src": "s14",
     "quote": "위와 같은 원심의 판단은 앞에서 본 규정과 법리에 기초한 것으로 보이고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 수입재화를 공급받은 사업장이 본점인지(지점 등록번호 기재가 사실과 다른지)다. 규칙에는 실질 수입자를 정하는 요건이 없고, \"본점이 공급받는 자\"라는 판단을 전제로 받으면 순환이다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "import_office"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "를 수입하면서 지점 명의로 수입절차를 진행하고",
+     "prop": "w.imported = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "본점에서 이 사건 MMA에 대한 구매계약을 체결하고",
+     "prop": "w.importContractBy = some .main"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "그 대금을 모두 지급하였으며",
+     "prop": "w.importPriceBy = some .main",
+     "note": "앞 구절의 주어가 본점이다."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "수입 후 지점을 거치지 아니하고 바로 본점이 임차한 화학물질 저장고에 보관되었다가 본점의 출고지시에 따라 본점의 거래처 등에 운송된 사실",
+     "prop": "w.importSoldBy = some .main"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "이 사건 각 수입세금계산서에는 지점의 등록번호가 기재되어 있으므로",
+     "prop": "w.numberOffice = some .second"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.byMistake = none"
+    }
+   ],
+   "assessments": [],
+   "goal": "WrongImportOffice w",
+   "proof": "exact ⟨hf.f1, by simp [MistakeExcused, hf.f6], .main, .second, hf.f2, hf.f3, hf.f4, hf.f5, by decide⟩",
+   "model": "imported := some true\nimportContractBy := some .main\nimportPriceBy := some .main\nimportSoldBy := some .main\nnumberOffice := some .second",
+   "doctrines_used": [
+    "import_office"
+   ],
+   "note": "본점이 실질적 수입자라는 원심의 판단은 전제로 받지 않았다. 계약·대금·판매를 모두 본점이 했다는 사실에서 끌어냈다."
   }
  ]
 }

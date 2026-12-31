@@ -208,7 +208,9 @@
    "old_expect": "lawful",
    "old_note": "대법원은 의제배당소득이 없어 과세되지 않은 경우는 '소득세가 수증자에게 부과되거나 비과세 또는 감면되는 때'에 해당하지 않으므로 제41조의5 제1항에 따라 증여세를 과세해도 제2조 제2항에 위반되지 않는다는 원심을 지지하였다. 2003. 12. 30. 개정된 조항이 위헌·무효가 아니라는 원심 판단에도 잘못이 없고, 증여 사실을 다투는 주장은 적법한 상고이유",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_income_no_bar"
+   ],
    "conclusion": {
     "src": "s17",
     "quote": "이 사건 조항에 따라 증여세를 과세하더라도 구 상증세법 제2조 제2항이나 그 단서에 위반되지 않는다"
@@ -219,14 +221,23 @@
      "src": "s18",
      "quote": "합병상장이익의 수증자인 원고들",
      "prop": "w.basis = some .listing"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "합병으로 인한 의제배당소득이 존재하지 않아 소득세가 과세되지 않으며",
+     "prop": "w.incomeTax = some .noIncome"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "의제배당소득이 없는 경우가 법 제2조 제2항의 \"소득세가 부과되거나 비과세·감면되는 때\"인지의 해석 쟁점이다. 규칙에 소득세 중복배제 요건이 없고, 과세되지 않았다는 사실에서 결론을 내는 것은 법원의 해석을 전제로 받는 것과 같다.",
-   "model": "basis := some .listing",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .listing\nincomeTax := some .noIncome",
+   "same_case_doctrine": [
+    "no_income_no_bar"
+   ],
+   "goal": "¬ IncomeTaxBar w",
+   "proof": "rintro (h | ⟨h, _⟩) <;> rw [hf.f2] at h <;> cases h",
+   "note": "\"비과세 또는 감면에 해당하지 않는다\"는 판단은 받지 않고, 계산해 보니 소득이 없어 과세되지 않았다는 사실만 받았다. 소득이 없는 것과 법률이 비과세하는 것을 가르는 법리는 이 판결 s15·s17이다. 다른 상고이유(합산배제, 위헌)는 목표에 없다."
   }
  ]
 }

@@ -100,15 +100,32 @@
      "src": "s7",
      "quote": "위 대지의 근저당권자인 원고",
      "prop": "w.rival = .secured"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "우선변제권을 선택하여 제1경매절차에서 보증금 전액에 대하여 배당요구를 하였으나",
+     "prop": "w.priorExercise = some .demand"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "제1경매로 인하여 선순위인 소외 1 명의의 근저당권과 함께 소멸하여 피고들은 낙찰인인 소외 2에 대하여",
+     "prop": "w.priorSold = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 결론은 대항력과 우선변제권을 함께 가진 임차인이 제1경매절차에서 배당요구를 하여 전액을 받지 못했으면 우선변제권은 그 경락으로 소멸하고 제2경매절차에서는 배당받을 수 없다는 것이다. 앞선 경매의 경락으로 우선변제권이 소멸한다는 법리는 규칙(PriDefeated의 사유)에 없다. 대항요건·확정일자·근저당권설정등기의 날짜도 판결문에 없다('원고의 근저당권설정등기에 앞서 대항요건과 확정일자를 갖춘 임차인'이라는 원심 판단만 있다).",
-   "model": "rival := .secured",
-   "note": "s7은 원심 판단을 소개한 문장이다. 대법원은 원심의 법리(우선변제권 존속)를 잘못이라고 했으나 임대차관계와 원고가 근저당권자라는 사실은 그대로 전제했다(s8 '피고들이 … 제1경매절차에서 보증금 전액에 대하여 배당요구를 하였으나'). 피고 1에 대해서는 불이익변경금지로 원심 결론이 유지되었으나(s9), 쟁점의 결론은 대법원이 밝힌 법리(제2경매절차에서 배당받을 수 없다)로 적었다. 대지에 대한 임차권이 제1경매로 소멸했다는 부분은 대지만의 문제여서 옮기지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "rival := .secured\npriorExercise := some .demand\npriorSold := true",
+   "note": "근거 법리는 98다2754(1998. 6. 26.)가 먼저 말했고 2005다21166이 두 판결을 함께 인용한다. 법원은 피고 1에 대해 불이익변경금지로 원심의 결론을 유지했으나 우선변제권이 없다는 판단은 같다.",
+   "same_case_doctrine": [
+    "priority_ends_with_sale"
+   ],
+   "goal": "PriBarred w",
+   "proof": "exact Or.inl ⟨⟨.demand, hf.f4⟩, hf.f5⟩",
+   "doctrines_used": [
+    "priority_ends_with_sale"
+   ]
   }
  ]
 }

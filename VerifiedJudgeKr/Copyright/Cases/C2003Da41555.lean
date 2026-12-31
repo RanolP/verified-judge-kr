@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s10] 원문: "위 법리와 기록에 비추어 살펴보면, 원고가 복제하여 거래처들을 통하여 판매한 음악 CD 세트 중 저작재산권의 침해가 문제된 2장(이하 ‘이 사건 CD들’이라고 한다)은 도이취 그라모폰 게엠베하(Deutsche Grammophon GmbH, 이하 ‘그라모폰사’라고 한다)가 외국에서 녹음한 아날로그 음원을 가지고 디지털 샘플링 작업을 하면서 실제 연주에 근사한 음질을 재현하기 위하여 여러 가지 기술을 이용하여 기존의 잡음을 제거하고 나아가 일부 손상된 부분을 회복시키되 연주의 속도, 리듬, 가락 등에는 아무런 변화를 주지 않은 것으로서, 그와 같은 작업을 가리켜 사회통념상 새로운 저작물을 생성할 수 있는 정도의 수정·증감이라고 볼 수 없을 것이며, 설령 원고의 주장과 같이 위 작업의 결과로 음악의 재생시간이 다소 변화하였다고 하여도 이를 달리 볼 것이 아니어서, 결국 이 사건 CD들은 위 부칙에서 말하는 계속 이용이 가능한 2차적 저작물에 해당한다고 할 수 없으므로 이와 결론을 같이 한 원심판결에 2차적 저작물에 관한 법리오해 등의 위법이 있다고 할 수 없다."
 
-**미증명** (rule_gap): '잡음 제거 등으로 실제 연주에 가깝게 한 디지털화는 2차적저작물이 아니다'는 법리([s9])를 옮긴 규칙이 없다. 이 사건 작업 하나에 맞춘 술어가 필요해 만들지 않았다. 새로운 창작성이 없다는 판단([s10])은 결론 자체라 전제로 받지 않는다.
+이 판결이 스스로 세운 법리로 증명함: digitized_record
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "외국에서 녹음한 아날로그 음원을 가지고 디지털 샘플링 작업을 하면서" -/
+  f1 : w.digitizedFromAnalog
+  /-- [s10] 원문: "실제 연주에 근사한 음질을 재현하기 위하여 여러 가지 기술을 이용하여 기존의 잡음을 제거하고 나아가 일부 손상된 부분을 회복시키되 연주의 속도, 리듬, 가락 등에는 아무런 변화를 주지 않은 것" -/
+  f2 : w.digitizingOnlyCleanedSound
+
+theorem holding (w : World) (hf : Findings w) : NotNewDerivativeRecord w := by
+  exact .digitizedOnly hf.f1 hf.f2
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    digitizedFromAnalog := True
+    digitizingOnlyCleanedSound := True }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

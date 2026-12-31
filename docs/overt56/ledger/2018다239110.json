@@ -455,13 +455,26 @@
     "src": "s37",
     "quote": "피고가 원고들에게 지급할 연차휴가수당은 통상임금을 기초로 산정하여야 한다"
    },
-   "findings": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "연차휴가수당의 산정 기초(취업규칙 등에 정함이 없으면 통상임금, s34·s35)를 정하는 규칙이 없다. 산정 기준을 정하지 않았다는 사실(s36)을 담는 필드도 없다.",
-   "note": "결론 목록에 산정 기초를 말하는 값이 없어, 지급할 수당이 있음을 전제한 것에 가장 가까운 leave로 적었다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s36",
+     "quote": "취업규칙 등에서 원고들에게 지급할 연차휴가수당의 산정 기준을 정하지 않았음",
+     "prop": "w.leaveBasisSet = some false"
+    }
+   ],
+   "doctrines_used": [
+    "leave_pay_on_ordinary"
+   ],
+   "status": "proved",
+   "note": "결론 목록에 산정 기초를 말하는 값이 없어, 지급할 수당이 있음을 전제한 것에 가장 가까운 leave로 적었다. 산정 기초가 통상임금이라는 점만 증명했다. 수당 청구권이 있다는 결론(LeavePay)은 아니다.",
+   "same_case_doctrine": [
+    "leave_pay_on_ordinary"
+   ],
+   "assessments": [],
+   "goal": "LeavePayOnOrdinary w",
+   "proof": "exact hf.f1",
+   "model": "leaveBasisSet := some false"
   }
  ]
 }

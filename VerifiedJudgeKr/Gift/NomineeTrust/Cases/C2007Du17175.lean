@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s14] 원문: "명의신탁약정에 따라 실제 소유자가 아닌 제3자 명의로 이루어진 등기 등이 강행법규 위반 등으로 인하여 무효라는 이유만으로 이 사건 법률조항 본문의 적용이 배제되는 것은 아니라고 할 것이다"
 
-**미증명** (rule_gap): 쟁점은 타인 명의의 자기주식 취득이 강행법규 위반으로 무효여도 본문이 적용되는가이다. 규칙에는 등기등의 효력(무효)을 다루는 법리가 없고(rules_notes.md '가져오지 않은 것'), World에도 등기등이 무효라는 사실을 적을 어휘가 없다. 대법원도 이 쟁점과 조세회피 목적 쟁점에서 원심의 법리오해를 지적해 파기환송했을 뿐이다. 부분 증명한 NameLent w에서 Deemed w가 바로 나오지만, 다툰 무효 논점을 규칙이 판정하지 않으므로 증명으로 세지 않았다.
+이 판결이 스스로 세운 법리로 증명함: void_registration_old
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -43,14 +43,14 @@ structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "원고 회사가 이 사건 자기주식에 관하여 이 사건 개인주주들과 명의신탁약정을 함에 있어" -/
   a1 : w.ownerDiffers
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : NameLent w := by
-  refine ⟨?_, ?_, ?_, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ VoidExcluded w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_voidExcluded_of_new_law w ?_⟩
   · simp [Has, hf.f1]
   · simp [Target, hf.f2]
   · simp [Recorded, hf.f3]
+  · simp [Lacks, hf.f1]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

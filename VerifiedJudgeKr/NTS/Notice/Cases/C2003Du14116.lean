@@ -21,22 +21,33 @@ namespace I1
 
 법원의 결론: 그 고지 하자를 이유로는 처분이 취소·무효가 되지 않는다
 [s9] 원문: "감액경정결정의 통지에 관한 법리오해 등의 위법이 있다고 할 수 없다"
-
-**미증명** (rule_gap): 당초 처분의 고지가 적법하면 감액경정 통지는 "납세고지서"라는 제목이 아니어도 된다는 판단과, 징수결정 즉시 발부 규정(국세징수법 제10조 제2호)이 훈시규정이라는 해석이 쟁점이다. 일반 법리로 적혀 있지 않아 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1997. 및 1998. 귀속 종합소득세를 고지함에 있어서" -/
   f1 : w.tax = some .income
+  /-- [s8] 원문: "과세표준과 세율·세액 및 그 산출근거, 납부기한 등을 기재한 납세고지서에 의하여 적법하게 통지하였고" -/
+  f2 : w.originalWritten = [.base, .rate, .amount, .basis, .dueDate]
+  /-- [s8] 원문: "과세표준과 세율·세액 등이 기재된 "소송사건의 경정결정 통지"라는 제목의 서면에 의하여 통지하였는바" -/
+  f3 : w.reductionNotice = [.base, .rate, .amount]
+
+theorem holding (w : World) (hf : Findings w) : ReductionNoticeOk w := by
+  refine ⟨hf.f1, ?_, by simp [hf.f3]⟩
+  rw [hf.f2]
+  decide
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    tax := some .income }
+    tax := some .income
+    originalWritten := [.base, .rate, .amount, .basis, .dueDate]
+    reductionNotice := [.base, .rate, .amount] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

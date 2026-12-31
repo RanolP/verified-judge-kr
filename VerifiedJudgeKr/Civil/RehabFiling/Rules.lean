@@ -54,6 +54,9 @@ inductive Cause
   | taxPeriod
   /-- 과징금 등 행정상 제재금. 날짜는 위반행위가 있은 날(끝난 날). -/
   | violation
+  /-- 여러 차례의 합의로 이어진 부당한 공동행위(담합)에 대한 과징금 가운데, 절차가 개시된 사업자가 개시 전에 한 합의 부분.
+  개시 전에 그 합의를 했는지는 `agreedBefore`가 말한다. -/
+  | cartelPart
   /-- 회생채권인 원금의 개시 후 이자·지연손해금·위약금(제118조 제2호·제3호). 원금이 회생채권이라는 판단(`mainCause`)을 받는다. -/
   | postDefault
   /-- 관리인의 해제·해지로 상대방이 얻은 손해배상청구권(제121조 제1항). -/
@@ -246,6 +249,22 @@ structure World where
   harsh : Prop
   /-- [평가] 규칙이 정하지 않은 경계(같은 날, 공휴일로 늦춰진 말일, 옛 법의 인정상여)를 유리하게 본다. -/
   openPoint : Prop
+  -- 2027-01에 더한 값(판결문이 말하지 않으면 none, False)
+  /-- 절차가 개시된 사업자가 과징금의 대상인 공동행위의 합의를 개시 전에 했다(합의한 때와 개시일을 견준 것). -/
+  agreedBefore : Option Bool := none
+  /-- 채권이, 채무자(도급인)와 맺은 공사도급계약에 따라 개시 전에 완성한 기성부분의 받지 못한 공사대금이다. -/
+  progressPay : Option Bool := none
+  /-- 중간공정을 마칠 때마다 그 부분의 기성고를 확정하고 대금을 지급하기로 약정했다. `some false`는 매월 기성고에 따라 지급하기로
+  했을 뿐이라는 인정이다. -/
+  stagePriced : Option Bool := none
+  /-- 개시 뒤 관리인이 수급인과 그 공사의 공사기간을 바꾸는 변경계약을 맺었다. -/
+  workAmended : Option Bool := none
+  /-- 채무자(사용자)가 경영상의 이유로 근로자에게 대기발령을 했다. -/
+  standby : Option Bool := none
+  /-- 채권이 그 대기발령 기간의 휴업수당이다. -/
+  closureClaim : Option Bool := none
+  /-- [평가] 그 대기발령이 사용자의 귀책사유(근로기준법 제46조 제1항)로 인한 것이다. 불가항력이 아니다. -/
+  employerFault : Prop := False
 
 /-! ## 기간 계산 (제33조 → 민사소송법 제170조 → 민법 제157조·제159조·제160조) -/
 
@@ -290,6 +309,11 @@ def CauseBefore (w : World) : Prop :=
   | some c, some s => Before w c s
   | _, _ => w.causeBefore = some true
 
+/-- [법리] 부당한 공동행위는 합의가 있기만 하면 성립한다. 그래서 개시 전후로 여러 차례 합의한 담합을 전체로 하나의 공동행위로 볼 수
+있어도, 절차가 개시된 사업자가 개시 전에 한 합의에 대한 과징금은 떼어서 회생채권으로 본다(2016두59102 s8-s11, 개별 입찰담합에 관한
+같은 취지 2016두65688). -/
+def PreAgreement (w : World) : Prop := w.agreedBefore = some true
+
 /-- 회생절차개시 전의 원인으로 생긴 재산상의 청구권이다(제118조 제1호, 옛 회사정리법 제102조).
 [법리] 내용이 확정되지 않았거나 변제기가 개시 뒤여도 되고, 주요한 발생 원인이 개시 전에 갖추어져 있으면 된다
 (2013다29448, 2014다82439, 2020다47369). 조세는 개시 전에 과세요건이 충족되었는지로 정한다(81누6, 93누14417).
@@ -302,6 +326,7 @@ def Rehab118 (w : World) : Prop :=
   | some .defect | some .default => CauseBefore w ∨ w.mainCause
   | some .postDefault => w.mainCause
   | some .rescission => w.trusteeRescinded = some true
+  | some .cartelPart => PreAgreement w
   | some _ => CauseBefore w
   | none => False
 
@@ -390,12 +415,25 @@ def WageDelayCommon (w : World) : Prop :=
 [법리] 수계 전에 채무자가 수행한 때의 비용도 포함하므로 비용이 생긴 시기를 묻지 않는다(2016마5762). -/
 def TakenOverCosts (w : World) : Prop := w.suitTakenOver = some true ∧ w.opponentCosts = some true
 
+/-- [법리] 기성부분의 공사대금: 도급계약에서 수급인이 완성할 일은 불가분이어서, 개시 전에 완성한 부분의 대금이라고 떼어 회생채권으로 볼
+수 없는 것이 원칙이다. 중간공정마다 기성고를 확정해 지급하기로 한 약정이 없고(매월 기성고에 따라 지급하기로 한 것은 이와 다르다)
+개시 뒤 관리인이 그 공사를 계속하는 변경계약까지 맺었으면, 제7호(옛 회사정리법 제208조 제7호)의 공익채권이다
+(2002다65691. 2004다3512 s14가 이를 인용한다). 변경계약이 이행의 선택이고, 공사기간을 바꾸는 계약이 있었으므로 공사는
+개시 때 끝나 있지 않았다. 변경계약이 없는 경우는 `Bilateral`로 본다. -/
+def ProgressCommon (w : World) : Prop :=
+  w.progressPay = some true ∧ w.stagePriced = some false ∧ w.workAmended = some true
+
+/-- [법리] 휴업수당은 근로를 제공하지 못하게 된 데 대한 대상으로 지급하는 임금의 일종이어서 제10호의 공익채권이다(2012다12870 s46).
+사용자가 자신의 귀책사유에 해당하는 경영상의 필요로 대기발령을 하면 근로기준법 제46조 제1항의 휴업이다(같은 판결 s34-s35). -/
+def ClosurePayCommon (w : World) : Prop :=
+  w.standby = some true ∧ w.employerFault ∧ w.closureClaim = some true
+
 /-- 공익채권이다(제179조 제1항, 제121조 제2항, 제59조 제2항의 소송비용청구권). 
 `otherCommon`은 옮기지 않은 호를 담아, 공익채권이 아니라는 결론이 침묵에서 나오지 않게 한다. -/
 def CommonClaim (w : World) : Prop :=
   WageCommon w ∨ WageDelayCommon w ∨ TaxCommon w ∨ Bilateral w ∨ Restitution w ∨ UnjustAfter w ∨
   TrusteeAct w ∨ SupplyGap w ∨ Supply20 w ∨ (w.permitted = some true ∧ w.indispensable) ∨ w.adminCost ∨
-  ContractDelay w ∨ TakenOverCosts w ∨ w.otherCommon
+  ContractDelay w ∨ TakenOverCosts w ∨ w.otherCommon ∨ ProgressCommon w ∨ ClosurePayCommon w
 
 /-- 회생채권이고 공익채권이 아니다. -/
 def RehabClaim (w : World) : Prop := Rehab118 w ∧ ¬ CommonClaim w
@@ -714,7 +752,7 @@ example : ∃ w : World, Forfeited w :=
       filed := some false },
     by simp [Forfeited, ForfeitBase, Rehab118, CauseBefore, Absent, NotFiled, CommonClaim, WageCommon,
       WageDelayCommon, TaxCommon, ListedTax, Bilateral, Restitution, UnjustAfter, TrusteeAct, SupplyGap, Supply20,
-      TakenOverCosts, LateSettled, ContractDelay, DueProcess, Contingent, World.base]⟩
+      TakenOverCosts, LateSettled, ContractDelay, DueProcess, Contingent, ProgressCommon, ClosurePayCommon, World.base]⟩
 
 /-- 반례: 하자나 채무불이행 손해가 개시 뒤에 생겼다는 것만으로는 회생채권이 아니라는 결론이 나오지 않는다. -/
 example : ∃ w : World, w.cause = some .defect ∧ w.causeOn = some 20090925 ∧ w.commence = some 20090506 ∧ Rehab118 w :=
@@ -749,5 +787,20 @@ example : (∃ w : World, w.filedOn = some 20110615 ∧ w.hearingEnd = some 2011
       simp [FiledBeforeHearing, Before]⟩,
    ⟨{ World.base with filedOn := some 20110615, hearingEnd := some 20110615 }, rfl, rfl, by
       simp [NotFiled, Before, World.base]⟩⟩
+
+/-- 반례: 변경계약이 있어도 중간공정마다 기성고를 확정해 지급하기로 했으면 `ProgressCommon`이 서지 않는다. -/
+example (w : World) (h : w.stagePriced = some true) : ¬ ProgressCommon w := by
+  rintro ⟨_, h', _⟩; simp [h] at h'
+
+/-- 반례: 관리인이 변경계약을 맺지 않았으면 기성부분의 대금이라는 것만으로는 `ProgressCommon`이 서지 않는다. -/
+example (w : World) (h : w.workAmended = some false) : ¬ ProgressCommon w := by
+  rintro ⟨_, _, h'⟩; simp [h] at h'
+
+/-- 반례: 대기발령이 사용자의 귀책사유로 인한 것이 아니면 휴업수당이 아니다. -/
+example (w : World) (h : ¬ w.employerFault) : ¬ ClosurePayCommon w := fun x => h x.2.1
+
+/-- 개시 뒤에 비로소 한 합의에 대한 과징금은 이 갈래로 회생채권이 되지 않는다. -/
+example (w : World) (hc : w.cause = some .cartelPart) (h : w.agreedBefore = some false) : ¬ Rehab118 w := by
+  simp [Rehab118, PreAgreement, hc, h]
 
 end VJK.Civil.RehabFiling

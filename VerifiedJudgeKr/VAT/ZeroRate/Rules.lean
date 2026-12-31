@@ -38,6 +38,18 @@ inductive Payment
   | offset        -- 상대방에게 지급할 금액에서 빼는 방법(상계)
   deriving DecidableEq, Repr
 
+/-- 부가가치세의 세율. -/
+inductive Rate
+  | general  -- 일반세율(10퍼센트)
+  | zero     -- 영세율
+  deriving DecidableEq, Repr
+
+/-- 농업·축산업용으로 공급한 물건. -/
+inductive FarmSupply
+  | compoundFeed  -- 배합사료(여러 원료를 배합해 제조한 사료. 면세되는 미가공 식료품이 아니다)
+  | other
+  deriving DecidableEq, Repr
+
 structure World where
   supplyYear : Option Nat       -- 공급시기(과세기간)의 연도. 여러 해면 가장 이른 해
   decreeBefore : Option Nat     -- 적용 시행령이 '대통령령 제N호로 개정되기 전의 것'이면 N
@@ -55,6 +67,9 @@ structure World where
   exporterDirect : Option Bool  -- 임가공 도급의 상대방이 내국물품을 외국으로 직접 반출하는 수출업자인가
   processingByCredit : Option Bool -- 임가공용역을 내국신용장에 의하여 공급했는가
   invoiceIssueYear : Option Nat -- 그 공급의 세금계산서를 교부한 연도. 공급 연도로 짐작해 채우지 않는다
+  farmSupply : Option FarmSupply -- 농업·축산업용으로 공급한 물건
+  buyerLivestock : Option Bool  -- 그 물건을 공급받은 사람이 축산업에 종사하는 사람인가
+  invoiceRate : Option Rate     -- 공급자가 처음 발급한 세금계산서에 적용한 세율
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
   exportConfirmed : Prop        -- 첨부서류 없이도 재화를 수출한 사실이 확인된다
   orderHarmRecognized : Prop    -- 부가가치세 징수질서를 해하는 특별한 사정이 인정된다
@@ -68,6 +83,7 @@ def World.base : World :=
   { supplyYear := none, decreeBefore := none, outbound := none, documentsSubmitted := none, localCredit := none,
     recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, creditWithinAmendDeadline := none, suppliedFrom20090326 := none, serviceAbroad := none,
     exporterDirect := none, processingByCredit := none, invoiceIssueYear := none,
+    farmSupply := none, buyerLivestock := none, invoiceRate := none,
     exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
     longNonTax := False, intentShown := False, generallyAccepted := False }
 
@@ -135,6 +151,21 @@ def ProcessingService (w : World) : Prop := DirectProcessing w ∨ w.processingB
 
 def ZeroRated (w : World) : Prop :=
   ExportSupply w ∨ LocalCreditSupply w ∨ OverseasService w ∨ ForeignEarning w ∨ GovSupply w ∨ ProcessingService w
+
+/-- 부가가치세법이 아니라 조세특례제한법 제105조 제5호 마목(법률 제5584호, 1999. 1. 1.부터)과 그 앞의
+구 조세감면규제법 제99조 제4호 마목(1995년 제2기~1997년 과세기간에 적용된 문언은 수원지방법원 99구4884의 관계 법령에서 확인)의 영세율: 농민에게 공급하는
+(농협·축협 등을 통하여 공급하는 것을 포함하므로 통로는 묻지 않는다) 사료관리법에 의한 사료. 부가가치세가 면제되는 사료는 빠지므로
+배합사료에만 쓴다. 2000. 12. 31.까지 공급한 분만 다룬다(뒤의 연장은 확인하지 않았다).
+농민이 법인인 때의 추가 요건은 규칙에 없다. -/
+def SpecialZeroRated (w : World) : Prop :=
+  w.farmSupply = some .compoundFeed ∧ w.buyerLivestock = some true ∧
+    ∃ y, w.supplyYear = some y ∧ 1995 ≤ y ∧ y ≤ 2000
+
+/-- 세율을 잘못 적용하여 발급한 세금계산서(부가가치세법 시행령 제70조 제1항 제9호 본문): 영세율이 적용되는
+공급에 일반세율을 적용했다. 영세율은 법이 "적용한다"고 정한 것이고(부가가치세법 제22조 등), [법리] 조세채무는
+법률의 규정과 달리 당사자가 그 내용을 임의로 정할 수 없으므로(2017다242409, 2005다11848), 당사자가 일반세율로
+약정했는지는 요건에 없고 `World`에도 두지 않았다. 같은 호 괄호의 제외 사유(경정할 것을 미리 알고 있는 경우)는 담지 않는다. -/
+def WrongRateInvoice (w : World) : Prop := ZeroRated w ∧ w.invoiceRate = some .general
 
 /-- 국세기본법 제18조 제3항의 비과세관행. [법리] 90누10384·2005두2858. 영세율 사유가 아니어도 과세할 수 없다. -/
 def PracticeProtected (w : World) : Prop := w.longNonTax ∧ w.intentShown ∧ w.generallyAccepted

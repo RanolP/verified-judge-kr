@@ -58,22 +58,53 @@ namespace I2
 
 법원의 결론: 회사에 대한 관계에서 주식 양수인이 주주다
 [s67] 원문: "이 사건 계약 해제로 이 사건 주식 전부가 원고들에게 복귀하였으므로"
-
-**미증명** (rule_gap): 법원은 양도계약이 해제되면 주식이 당연히 양도인에게 복귀하고(s58, s67), 해제 전에 다시 양수한 사람은 확정일자 있는 통지·승낙을 갖추지 못해 민법 제548조 제1항 단서의 제3자가 아니라고 했다(s105~s107). 규칙(HoldsShares)은 양수인이 양도로 주주가 되는 것만 담고, 해제로 인한 복귀와 해제에서 보호되는 제3자의 요건은 담고 있지 않다. 원고들 자신은 확정일자 있는 통지를 갖춘 양수인이 아니어서 우열 규칙(Prior)으로도 옮길 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "회사 설립 후 현재까지 주권을 발행하지 아니하였다" -/
   f1 : w.certIssued = some false
+  /-- [s23] 원문: "2013. 3. 22. ‘시라아트 주식회사’라는 상호로 설립된 주식회사" -/
+  f2 : w.baseOn = some 20130322
+  /-- [s29] 원문: "원고들은 2016. 8. 19. 피고보조참가인(이하 ‘참가인’이라 한다)과 사이에, 원고들이 참가인에게 이 사건 주식 300,000주를 1,300,000,000원에 양도하는 주식양도·양수계약" -/
+  f3 : w.transferOn = some 20160819
+  /-- [s31] 원문: "원고들은 2016. 8. 22.경 참가인에게 이 사건 주식을 양도하여 주었고" -/
+  f4 : w.transferMade = some true
+  /-- [s32] 원문: "이 사건 계약에서 정한 2016. 9. 22.까지 원고들에게 위 200,000,000원을 지급하지 않았다" -/
+  f5 : w.priceDueOn = some 20160922
+  /-- [s34] 원문: "이에 원고 1은 2016. 10. 11.경 참가인에게 이 사건 시행요구서를 촬영한 사진이 첨부된 문자메시지 및 카카오톡 메시지를 보냈고, 참가인은 그 무렵 이를 확인하였다" -/
+  f6 : w.demandOn = some 20161011
+  /-- [s82] 원문: "그로부터 7일 이내에 해당 위반사항을 시정하지 않으면 이 사건 계약을 해제할 수 있다" -/
+  f7 : w.cureDays = some 7
+  /-- [s38] 원문: "원고들이 이 사건 계약을 해제하는 의사표시가 담긴 2018. 4. 5.자 청구취지 및 청구원인 변경신청서 부본이 2018. 4. 9. 참가인의 대리인에게 송달되었다" -/
+  f8 : w.rescindedOn = some 20180409
+  /-- [s39] 원문: "참가인은 현재까지 원고들에게 이 사건 계약에서 정한 주식양도대금을 지급하지 않고 있다" -/
+  f9 : w.priceUnpaid = some true
+  /-- [s106] 원문: "참가인이 피고에게 확정일자 있는 증서로 소외 2 및 소외 1에 대한 주식 양도를 통지하였다거나 피고가 같은 방법으로 이를 승낙하였다고 볼 만한 증거가 없으므로" -/
+  f10 : w.resalePerfected = some false
+
+theorem holding (w : World) (hf : Findings w) : ReturnsToTransferor w := by
+  refine ⟨hf.f1, ⟨hf.f4, Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩)⟩⟩, ?_, Or.inr hf.f10⟩
+  exact ⟨_, _, _, _, hf.f5, hf.f6, hf.f7, hf.f8, by decide, by decide, hf.f9⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    certIssued := some false }
+    certIssued := some false
+    baseOn := some 20130322
+    transferOn := some 20160819
+    transferMade := some true
+    priceDueOn := some 20160922
+    demandOn := some 20161011
+    cureDays := some 7
+    rescindedOn := some 20180409
+    priceUnpaid := some true
+    resalePerfected := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

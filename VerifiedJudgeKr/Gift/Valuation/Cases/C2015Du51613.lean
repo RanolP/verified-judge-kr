@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s25] 원문: "이 사건 처분이 적법하다고 본 원심 판단은 앞서 본 규정과 법리에 따른 것으로서 정당하다"
 
-**미증명** (rule_gap): 법원은 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없고 달리 평가 규정도 없으므로 양립할 수 없는 권리들의 가액 가운데 가장 높은 것(청약철회기간 안이면 납입보험료, 지난 뒤면 해지환급금)을 기준으로 과세한다는 법리로 판단했다. 규칙(Lawful)은 시가 평가(매매등 가액)와 법 제61조~제65조의 보충적 평가만 담고 있어 이 법리가 없다. 과세관청이 납입보험료로 평가한 방법도 Method(market·supplementary)의 어느 쪽에도 들지 않는다.
+이 판결이 스스로 세운 법리로 증명함: policy_highest_right
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2013. 1. 1. 법률 제11609호로 개정되기 전의 것) 제31조 제1항, 제34조 제1항, 제60조 제1항, 제2항, 제3항" -/
   f1 : w.act = some .ietga
@@ -35,11 +35,22 @@ structure Findings (w : World) : Prop where
   f3 : w.baseDate = 20110110
   /-- [s25] 원문: "이 사건 즉시연금보험의 계약자 및 수익자 지위" -/
   f4 : w.asset = .other
+  /-- [s25] 원문: "이 사건 즉시연금보험의 계약자 및 수익자 지위의 가액" -/
+  f5 : w.insurancePolicy = true
+  /-- [s19] 원문: "이 사건 즉시연금보험의 증여 당시 보험계약의 청약철회기간이 경과하지 않았으므로" -/
+  f6 : ∃ e, w.withdrawEnd = some e ∧ 20110110 ≤ e
+  /-- [s25] 원문: "보험료 환급권의 가액인 납입보험료 상당액을 원고들이 증여받은 이 사건 즉시연금보험의 계약자 및 수익자 지위의 가액으로 보아 한 이 사건 처분" -/
+  f7 : w.policyUsed = some .premium
+  /-- [s23] 원문: "이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상" -/
+  f8 : w.annuityLower = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "그 자체의 시가를 곧바로 산정할 적절한 방법이 없다" -/
-  a1 : ∀ e, e ∈ w.evidence → ¬ MarketValue w e
+theorem holding (w : World) (hf : Findings w) : PolicyValuedRight w := by
+  obtain ⟨e, he, h1⟩ := hf.f6
+  refine ⟨.premium, hf.f7, hf.f5, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩
+  rw [hf.f3]
+  exact h1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -47,12 +58,14 @@ def model : World :=
     act := some .ietga
     cause := .gift
     baseDate := 20110110
-    asset := .other }
+    asset := .other
+    insurancePolicy := true
+    policyUsed := some .premium
+    withdrawEnd := some 20110112
+    annuityLower := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro e he hm
-  exact not_market_of_not_sound (fun h => h) hm
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

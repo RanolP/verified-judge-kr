@@ -270,12 +270,41 @@
     "src": "s36",
     "quote": "구 저작권법에는 저작권자의 권리로서 전송권이 규정되어 있지 아니하였으나 2000. 1. 12. 법률 제6134호로 개정된 저작권법은 제18조의2로 저작권자의 전송권을 신설하였는데 위 개정법률이 신설된 전송권에 관하여 소급효를 제한하는 규정을 두지 아니하였고, 이 사건 음반의 성격상 전송권이 인정될 여지가 없다는 등의 특별한 사정도 없는 이상 위 개정법률에 따라 이 사건 음반에 관하여도 전송권이 인정된다."
    },
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "부칙의 경과조치와 확인의 이익을 다루는 규칙이 없다. 전송권은 인정, 대여권 부분은 확인의 이익이 없어 소 각하다.",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "model": "recordReleasedBefore := some 19870701\nrecordSoldCommercially := True\nrecordCopyrightSubsists := True",
+   "status": "proved",
+   "doctrines_used": [
+    "old_record_rights"
+   ],
+   "same_case_doctrine": [
+    "old_record_rights"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "1987년 저작권법 시행 전에 공표된 것임을 알 수 있으므로",
+     "prop": "w.recordReleasedBefore = some 19870701",
+     "note": "같은 문장에 \"1987. 7. 1. 시행된 저작권법(이하 ‘1987년 저작권법’이라 한다)\"이 있다."
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "판매용 음반을 만들어 음반회사를 통해 판매하였는데",
+     "prop": "w.recordSoldCommercially"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "이 사건 음반에 관한 저작권이 여전히 존속한다고 판단하였다",
+     "prop": "w.recordCopyrightSubsists",
+     "note": "[s26]에서 수긍. 존속기간은 별도의 상고이유로 다투어져 배척되었다."
+    }
+   ],
+   "goal": "OldRecordTransmissionRight w ∧ NoRentalRight w",
+   "proof": "exact ⟨.before1987 19870701 hf.f1 (by decide) ha.a1, .releasedBefore1994 19870701 hf.f2 hf.f1 (by decide)⟩",
+   "note": "전송권이 있고 대여권이 없다는 점만 증명했다. 대여권 부존재확인의 이익이 없다는 소송법 판단(s41)은 목표에 없다."
   }
  ]
 }

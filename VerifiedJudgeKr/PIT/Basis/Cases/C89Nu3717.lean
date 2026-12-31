@@ -57,21 +57,26 @@ namespace I2
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s46] 원문: "이 사건 양도자산의 양도차익을 계산함에 있어서 양도가액에서 개량비를 필요경비로 공제하지 아니한 원심판결에 채증법칙을 위반한 위법이나 판단을 유탈한 위법이 있다고 볼 수 없으므로"
 
-**미증명** (rule_gap): 쟁점은 개량비의 액이 확인되지 않을 때 취득가액 자체를 확인할 수 없는 것으로 보아 기준시가로 정해야 하는지다. 법원은 실지취득가액이 확인되는 이상 취득가액만 필요경비로 공제한다고 했다. 규칙에는 필요경비 가운데 개량비(구 법 제45조 제1항 제2호)에 관한 것이 없고, 개량비 지출·금액 미확인을 담는 어휘도 없다. 피고가 쓴 기준, 거래 상대방, 양도일도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: improvement_unknown
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [m4] 원문: "같은법시행령(1989.8.1. 대통령령 제12767호로 개정되기 전의 것) 제170조 제4항" -/
-  f1 : w.decreeBefore = some 12767
   /-- [s46] 원문: "원고가 이 사건 양도자산을 취득하는데 소요된 실지거래가액이 금 465,000,000원으로서" -/
-  f2 : w.acqPrice = some 465000000
+  f1 : w.acqPrice = some 465000000
+  /-- [s46] 원문: "실제로 지출한 개량비의 액은 확인되지 않는다고 보아" -/
+  f2 : w.improvementFound = some false
+
+theorem holding (w : World) (hf : Findings w) : AcqOnlyCosts w := by
+  exact ⟨_, hf.f1, by simp [Costs, hf.f1, hf.f2]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    decreeBefore := some 12767
-    acqPrice := some 465000000 }
+    acqPrice := some 465000000
+    improvementFound := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

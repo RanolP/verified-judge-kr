@@ -104,15 +104,30 @@
      "src": "s9",
      "quote": "이 사건 상속개시 당시로서는",
      "prop": "w.cause = .inheritance"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이 사건 자산의 평가차익에 대한 장래의 법인세 등",
+     "prop": "w.futureTax = some .revaluationGain"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 상속개시 당시로서는 법인의 해산이라는 법률관계가 구체적으로 확정되지 아니하여",
+     "prop": "w.dissolved = some false"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 비상장주식의 보충적 평가(순자산가액)에서 자산 평가차익에 대한 장래의 법인세 등을 부채로 공제할 수 있는지다. 규칙은 구 상속세법 시행령 제5조 제6항의 산식을 옮기지 않았고 w.suppApplied(보충적 평가방법 전체를 법령대로 적용했다)로만 받는데, 법원이 판단한 것은 다투어진 부채 공제 하나뿐이어서 w.suppApplied로 옮기면 구절보다 더 말하게 된다. 또 시가를 산정하기 어렵다는 것(HardToAssess w), 과세관청이 보충적 평가방법을 썼다는 것, 재산이 비상장주식이라는 것을 이 사건의 사실로 말하는 구절이 없다(s8은 법령 해석, s10의 '비상장주식의 평가'는 상고이유의 표시다).",
-   "model": "act := some .old\ncause := .inheritance",
-   "consistent_proof": "exact ⟨rfl, rfl⟩",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nasset := .unlistedShare\nfutureTax := some .revaluationGain\ndissolved := some false",
+   "same_case_doctrine": [],
+   "goal": "FutureTaxNotDebt w",
+   "proof": "refine ⟨by simp [OldLaw, hf.f1], _, hf.f3, fun h => ?_⟩\nhave h' : w.dissolved = some true := h\nrw [hf.f4] at h'\ncases h'",
+   "doctrines_used": [
+    "tax_debt_certain"
+   ],
+   "note": "평가차익이 익금에 산입되지 않는다는 것은 구 법인세법 제15조 제1항 제5호, 구 자산재평가법 제33조 제1항에서 온 규칙이다(s9가 문언을 옮겼다)."
   }
  ]
 }

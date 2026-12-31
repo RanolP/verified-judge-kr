@@ -117,12 +117,31 @@
     "src": "s12",
     "quote": "구 국세징수법 제86조 제2항의 규정에 반하여 위법하다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "구 국세징수법이 시행중이던 1998. 6. 26. 제1차 결손처분이 행해진",
+     "prop": "w.writeoffOn = some 19980626"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "제1차 결손처분이 있은 후 원고에게 사업소득이 발생하였다는 이유로 행해진 이 사건 취소처분",
+     "prop": "w.revokedForNewProperty = some true"
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 결손처분 뒤 불리하게 개정된 징수 규정으로 그 결손처분을 취소할 수 없다고 했다(s11, s12). 규칙의 RetroBreach는 과세요건 완성 시점만 다루고, 징수절차(결손처분과 그 취소)의 경과 법리가 없다. 결손처분일을 과세요건 완성일로 놓지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "writeoff_not_retro"
+   ],
+   "goal": "WriteoffRetroBreach w",
+   "proof": "exact ⟨⟨_, hf.f1, by decide, by decide⟩, hf.f2⟩",
+   "model": "writeoffOn := some 19980626\nrevokedForNewProperty := some true",
+   "doctrines_used": [
+    "writeoff_not_retro"
+   ]
   }
  ]
 }

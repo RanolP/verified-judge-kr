@@ -17,13 +17,21 @@
    "Standing1 w",
    "Standing2 w",
    "SubjectCovered w",
-   "OriginalOpen w"
+   "OriginalOpen w",
+   "OverstatedPrice w",
+   "OriginalOpenNoPeriod w",
+   "ReviewableSubject w",
+   "PleaOpen w",
+   "ExclusionFilerClaim w"
   ],
   "denied": [
    "¬ Lawful w",
    "¬ OrdinaryOk w",
    "¬ SubsequentOk w",
-   "¬ OriginalOpen w"
+   "¬ OriginalOpen w",
+   "¬ ClaimUnderArticle w",
+   "RefusalNotDisposition w",
+   "WrongStart w"
   ],
   "undetermined": []
  },
@@ -43,7 +51,15 @@
   "Standing2 w": "요건 일부: 법원이 청구권자인지만 판단한 쟁점에 쓴다",
   "SubjectCovered w": "요건 일부: 법원이 청구 대상인지만 판단한 쟁점에 쓴다",
   "OriginalOpen w": "[법리] 증액경정처분일에 당초 신고분의 경정청구기간이 남아 있었다(당초 신고세액도 다툴 수 있다)",
-  "¬ OriginalOpen w": "[법리] 증액경정처분일에 경정청구기간이 지나 있었다(증액분만 다툴 수 있다)"
+  "¬ OriginalOpen w": "[법리] 증액경정처분일에 경정청구기간이 지나 있었다(증액분만 다툴 수 있다)",
+  "OverstatedPrice w": "요건 일부: 신고의 기초가 된 양도가액이 감액된 대금보다 크다(제1항 제1호 \"초과할 때\" 가운데 양도가액). 청구권자·기간과 다른 과세표준 항목은 말하지 않는다",
+  "OriginalOpenNoPeriod w": "[법리] 과세기간이 없는 상속세·증여세에서 증액경정처분일에 당초 신고분의 경정청구기간이 남아 있었다(당초 신고세액도 다툴 수 있다)",
+  "ReviewableSubject w": "요건 일부: 거부의 처분성 가운데 청구 대상에 관한 부분. 기한 내 신고와 청구기간은 말하지 않는다",
+  "PleaOpen w": "요건 일부: 거부처분 취소소송에서 그 위법사유를 주장할 수 있다. 청구의 적법 요건은 말하지 않는다",
+  "ExclusionFilerClaim w": "[법리] 합산배제신고를 한 종합부동산세 납세의무자의 제1항 본문에 따른 청구가 기간 안에 있다",
+  "¬ ClaimUnderArticle w": "구하는 것이 제45조의2의 경정청구로 얻을 수 있는 것이 아니다(제1항·제2항 모두)",
+  "RefusalNotDisposition w": "[법리] 청구권이 없거나 관세법의 기간이 지난 청구를 거부한 회신은 항고소송의 대상인 거부처분이 아니다",
+  "WrongStart w": "요건 일부: [법리] 후발적 사유의 청구기간을 판례가 변경된 날부터 센 것은 잘못이다. 안 날부터 센 기간이 지났는지는 말하지 않는다"
  },
  "whole_text_fields": [
   "addlDue",
@@ -92,7 +108,16 @@
   "subsequentLimit",
   "SubsequentTimely",
   "SubsequentOk",
-  "Lawful"
+  "Lawful",
+  "OverstatedPrice",
+  "ClaimUnderArticle",
+  "OriginalOpenNoPeriod",
+  "CustomsLate",
+  "RefusalNotDisposition",
+  "ReviewableSubject",
+  "PleaOpen",
+  "ExclusionFilerClaim",
+  "WrongStart"
  ],
  "doctrines": {
   "no_equity_claim": {
@@ -123,7 +148,7 @@
    ]
   },
   "original_open": {
-   "text": "증액경정처분 당시 경정청구기간이 지난 당초 신고세액은 더 다툴 수 없고, 지나지 않았으면 함께 다툴 수 있다",
+   "text": "증액경정처분 당시 경정청구기간이 지난 당초 신고세액은 더 다툴 수 없고, 지나지 않았으면 함께 다툴 수 있다. 2008~2010년 조문에서도 당초 신고분은 결정이 있었는지와 상관없이 3년이다(2012두12822)",
    "sources": [
     "2011두4855",
     "2011두16971",
@@ -197,6 +222,59 @@
    "text": "제2항 기간의 기산점은 사유가 발생했다는 사실을 안 날이고 판례 변경을 안 날이 아니다",
    "sources": [
     "2017두38812"
+   ]
+  },
+  "reduced_price": {
+   "text": "당초 약정된 매매대금을 어떤 사정으로 일부 감액하기로 했으면 양도소득의 양도가액은 감액된 대금이다",
+   "sources": [
+    "2010두7970"
+   ]
+  },
+  "no_right_no_disposition": {
+   "text": "경정청구권이 인정되지 않는 청구에 대하여 거부하는 회신을 했더라도 항고소송의 대상이 되는 거부처분이 아니다",
+   "sources": [
+    "2003두7651",
+    "2004두7993",
+    "2012두27183"
+   ]
+  },
+  "loss_refusal": {
+   "text": "결손금액 증액 경정청구에 대해서도 과세관청에 통지 의무가 있으므로 그 거부는 항고소송으로 다툴 수 있다",
+   "sources": [
+    "2007두1781"
+   ]
+  },
+  "new_plea": {
+   "text": "감액경정청구 거부처분 취소소송의 심판 대상은 과세표준·세액의 객관적 존부여서, 청구 때 주장하지 않은 사유도 새로 주장할 수 있다",
+   "sources": [
+    "2002두9261",
+    "2017두58991"
+   ]
+  },
+  "increase_plea": {
+   "text": "감액경정청구 거부처분 취소소송에서 증액경정사유도 함께 주장할 수 있으나 당초 신고한 세액을 한도로 한다",
+   "sources": [
+    "2021두39997"
+   ]
+  },
+  "surety_recourse": {
+   "text": "물상보증인의 구상권은 경매의 대가가 아니어서 그 행사가 불능이 되어도 양도소득의 성립에 영향이 없다. 후발적 사유는 과세표준·세액의 산정기초에 변동이 생긴 경우다. 그래서 구상권을 행사할 수 없게 되었더라도 후발적 사유가 아니다(2020두53699가 처음 말함)",
+   "sources": [
+    "85누968",
+    "2009두22379",
+    "2020두53699"
+   ]
+  },
+  "exclusion_filer": {
+   "text": "합산배제신고서를 신고기한까지 낸 종합부동산세 납세의무자는 신고납부한 납세의무자와 마찬가지로 제1항 본문의 경정청구를 할 수 있다",
+   "sources": [
+    "2017두73068"
+   ]
+  },
+  "expired_refusal": {
+   "text": "수입 주류의 주세에 관한 경정청구에는 관세법의 2년이 적용되고, 경정청구기간이 지난 뒤의 청구를 거부한 회신은 거부처분이 아니다",
+   "sources": [
+    "2014두44830"
    ]
   }
  },
@@ -392,6 +470,26 @@
   {
    "path": "docs/nts45/versions.md",
    "note": "부칙 적용례·경과조치(제4810호 제5조, 제6303호 제2항, 제7008호 제4조, 제7582호 제2항, 제12848호 제7조, 제13552호 제2조, 제16841호 제5조·제19조, 제19189호 제5조, 제20611호 제6조)는 legalize-kr kr/국세기본법/법률.md의 부칙 절"
+  },
+  {
+   "path": "legalize-kr kr/관세법/법률.md",
+   "article": "제38조의3",
+   "note": "제2항(최초 납세신고일부터 2년): 법률 제7009호(2004. 3. 31. 시행)~제12027호(2013. 8. 13. 시행, 3년) 전. 제3항(후발적 사유)은 법률 제11121호(2012. 1. 1. 시행) 신설"
+  },
+  {
+   "path": "legalize-kr kr/국세기본법/법률.md",
+   "article": "제3조",
+   "note": "제2항: 세관장이 부과·징수하는 국세에 관한 관세법의 특례규정 우선"
+  },
+  {
+   "path": "legalize-kr kr/국세기본법/법률.md",
+   "article": "법률 제7582호 부칙 제2항",
+   "note": "2005. 7. 13. 시행 당시 종전 기간이 지나지 않은 경정청구에는 3년의 개정규정 적용"
+  },
+  {
+   "path": "legalize-kr kr/종합부동산세법/법률.md",
+   "article": "제8조",
+   "note": "제3항(합산배제신고, 9. 16.~9. 30.): 법률 제8235호로 신설"
   }
  ],
  "weak_goals": [
@@ -400,6 +498,10 @@
   "SubsequentTimely w",
   "Standing1 w",
   "Standing2 w",
-  "SubjectCovered w"
+  "SubjectCovered w",
+  "OverstatedPrice w",
+  "ReviewableSubject w",
+  "PleaOpen w",
+  "WrongStart w"
  ]
 }

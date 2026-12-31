@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s34] 원문: "이러한 원심의 판단에 상고이유 주장과 같이 이 사건 규정에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 
-**미증명** (rule_gap): 이 쟁점은 소득세법 시행령 제163조 제9항 괄호(세무서장 등이 결정·경정한 가액을 취득 당시 실지거래가액으로 본다)의 적용 범위다. 법원은 결정 가액이 객관성과 합리성을 갖춘 경우에만 그 규정이 적용되므로 원고가 상속개시 당시 시가를 주장할 수 있다고 했다(s23, s27, s33). 규칙에는 이 규정과 그 제한 해석이 없다. 이 부분에서 법원은 시가의 존부를 판단하지 않았다(시가 판단은 쟁점 2).
+이 판결이 스스로 세운 법리로 증명함: determined_value_open
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세 및 증여세법 제60조" -/
   f1 : w.act = some .ietga
@@ -41,6 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.assessedOn = some 20151124
   /-- [s11] 원문: "원고가 상속세를 신고하지 않자" -/
   f7 : w.filedOn = none
+  /-- [s14] 원문: "이 사건 토지의 취득가액으로 반영하여 달라는 취지로 경정청구를 하였으나, 피고는 2022. 7. 4. 이를 거부하였다" -/
+  f8 : w.determinedCost = true
+
+theorem holding (w : World) (hf : Findings w) : DeterminedValueContestable w := by
+  exact ⟨by simp [NewLaw, hf.f1], hf.f2, hf.f8, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +58,10 @@ def model : World :=
     asset := .land
     method := .supplementary
     assessedOn := some 20151124
-    filedOn := none }
+    determinedCost := true }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

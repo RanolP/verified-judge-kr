@@ -111,6 +111,16 @@ inductive Stage
   | tribunal
   deriving Repr, DecidableEq
 
+/-- 불복청구를 각하한 결정이 든 이유(결정이 스스로 적은 이유. 그 각하가 옳은지는 말하지 않는다). -/
+inductive DismissReason
+  /-- 청구기간이 지난 뒤의 청구라는 이유(제65조 제1항 제1호 앞부분). -/
+  | late
+  /-- 청구서의 서식·기재사항·절차의 흠에 대한 보정요구에 응하지 않았다는 이유. -/
+  | formUncorrected
+  /-- 처분의 과세요건(비과세·감면 등)에 관한 증빙서류를 내라는 보정요구에 응하지 않았다는 이유. -/
+  | evidenceUnsubmitted
+  deriving Repr, DecidableEq
+
 /-- 다투는 처분에 대하여 원고(청구인)가 한 불복청구 하나에 관한 사실. -/
 structure Claim where
   /-- 그 청구를 했다. `false`는 판결문이 하지 않았다고 적은 때에만 쓴다. -/
@@ -129,6 +139,8 @@ structure Claim where
   reinvest : Bool := false
   /-- 재조사결정에 따른 후속 처분(재조사 결과)의 통지를 받은 날. -/
   followup : Option Date := none
+  /-- 그 결정이 각하결정일 때 결정이 든 이유. `none`은 모름(또는 각하가 아님). -/
+  dismissed : Option DismissReason := none
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -170,6 +182,11 @@ structure World where
   priorMerits : Bool
   -- 다투는 처분이, 전심을 거친 당초 처분을 증액경정한 처분이거나 소송 계속 중 그 처분을 변경한 처분이다.
   supersedes : Bool
+  -- 다투는 처분이 토지초과이득세의 정기과세처분(정기과세기간에 대한 부과처분)이다. 기본값은 모름(`false`).
+  regularLandGain : Bool := false
+  -- `priorMerits`가 말하는 다른 처분이 같은 토지의 토지초과이득세 예정과세처분이고, 다투는 처분이 그 예정과세처분의
+  -- 취소소송이 계속되는 중에 있었다. 기본값은 모름(`false`).
+  duringInterimSuit : Bool := false
   -- 평가적 원시 술어
   -- [평가][법리] 서류를 수령한 그 사람이 수령권한을 명시적·묵시적으로 위임받았다(2000두1164, 99두9346, 99두8039).
   agentAuthorized : Prop
@@ -394,6 +411,22 @@ inductive Excused (w : World) : Prop
   /-- [법리] 증액경정처분(또는 소송 계속 중 변경된 처분)은 당초 처분에 대하여 적법한 전심절차를 거쳤고
   위법사유가 공통되면 다시 전심절차를 거치지 않아도 된다(99두1557, 98두18510, 2011두25005). -/
   | superseding : w.supersedes = true → w.priorMerits = true → w.commonGround → Excused w
+
+/-- 예정과세처분에 전심절차를 거쳤으므로 정기과세처분에 다시 거치지 않아도 된다(토지초과이득세).
+[법리] 예정과세처분과 정기과세처분은 각기 독립한 처분이어서 전심 경유도 처분별로 보는 것이 원칙이지만, 예정과세처분에
+대한 소송 중에 정기과세처분이 있고 주장하는 위법사유가 공통되며 예정과세처분에 적법한 전심절차를 거쳤으면, 정기과세처분에
+다시 전심절차를 거치지 않고 제소할 수 있다(96누17998 s7). `Excused`(증액경정·소송 중 변경)와 달리 두 처분이 독립한
+처분인 경우라 따로 둔다. 토지초과이득세법은 1998. 12. 28. 폐지되었다. -/
+def InterimExcused (w : World) : Prop :=
+  w.tax = .national ∧ w.regularLandGain = true ∧ w.duringInterimSuit = true ∧ w.priorMerits = true ∧ w.commonGround
+
+/-- 단계 `s`의 각하결정을 기각결정이 있었던 것으로 보아, 그 단계를 거친 것으로 다음 구제수단에 나아갈 수 있다.
+[법리] 국세기본법 제63조 제1항의 보정요구는 형식적 요건의 흠에 한하고 실질적 요건을 심리하기 위한 증빙자료 요구는
+포함하지 않는다. 그런 증빙 보정요구에 응하지 않았다는 이유로 심사청구를 각하했으면 그 결정은 기각결정이 있었던 것으로
+본다(88누3758 s9·s11·s12·s14). 증빙 미비를 보정사유로 정한 구 지방세법 제58조 제4항(83누620)과 달라 국세에만 쓴다.
+청구기간을 지켰는지는 말하지 않는다(`ClaimTimely`가 따로 정한다). -/
+def TreatedAsRejected (w : World) (s : Stage) : Prop :=
+  w.tax = .national ∧ (w.claim s).made = true ∧ (w.claim s).dismissed = some .evidenceUnsubmitted
 
 /-- 전심 요건을 갖추었다: 임의적 전치이거나, 전심절차를 적법하게 거쳤거나, 거치지 않아도 되는 정당한 사유가 있다. -/
 def ExhaustOk (w : World) : Prop := Optional w ∨ Exhausted w ∨ Excused w

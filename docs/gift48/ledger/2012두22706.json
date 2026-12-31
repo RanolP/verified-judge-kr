@@ -189,7 +189,8 @@
    "old_note": "제16조 제1항의 '부득이한 사유'는 자신의 책임으로 돌릴 수 없는 법령상·행정상 장애사유로 출연이 지연되는 사유를 뜻하고, 상속인이 상속재산의 존재를 몰라 기한 내에 출연하지 못했다는 사정만으로는 해당하지 않는다. 신고기한이 지난 2010. 2. 27. 출연된 주식은 공익법인 출연재산이 아니고, 절차 이행만 위임한 관계는 공익신탁도 아니라는 원심을 수긍하",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "unawareness_no_excuse"
+    "unawareness_no_excuse",
+    "trust_not_delegation"
    ],
    "conclusion": {
     "src": "s16",
@@ -213,20 +214,24 @@
      "src": "s12",
      "quote": "원고들이 이 사건 주식의 존재를 몰랐다는 사정",
      "prop": "w.excuse = some .unawareOfAsset"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "기부하고자 2003. 3. 4.과 2008. 2. 19. 아세아텍에 그 절차의 이행을 요청하면서 증권거래카드와 도장 등을 맡겨 둔 사실",
+     "prop": "w.delegatedOnly = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "model": "inheritanceDate := some 20090422\nperformDate := some 20100227\nexcuse := some .unawareOfAsset",
+   "status": "proved",
+   "model": "inheritanceDate := some 20090422\nperformDate := some 20100227\nexcuse := some .unawareOfAsset\ndelegatedOnly := some true",
    "same_case_doctrine": [
+    "trust_not_delegation",
     "unawareness_no_excuse"
    ],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "공익신탁이 아니라는 인정 사실이 없다. s12는 \"허가를 얻어 공익신탁을 인수하였다고 볼 만한 자료가 없\"다는 판단이다. 법원의 다른 근거는 s15(절차 이행만 위임한 법률관계는 공익신탁이 아니다)와 s11의 위임 사실인데, 규칙의 TrustRoute는 주무관청 허가만 요건으로 하고 위임만 한 관계를 담지 않는다.",
-   "partial": {
-    "goal": "¬ TimelyRoute w",
-    "proof": "intro h\nrcases h with ⟨i, p, hi, hp, hd⟩\nrw [hf.f1] at hi; cases hi\nrw [hf.f2] at hp; cases hp\nrcases hd with hd | hd\n· exact absurd hd (by decide)\n· rw [hf.f3] at hd; cases hd\n"
-   }
+   "goal": "¬ (TimelyRoute w ∨ TrustRoute w)",
+   "proof": "rintro (h | h)\n· rcases h with ⟨i, p, hi, hp, hd⟩\n  rw [hf.f1] at hi; cases hi\n  rw [hf.f2] at hp; cases hp\n  rcases hd with hd | hd\n  · exact absurd hd (by decide)\n  · rw [hf.f3] at hd; cases hd\n· exact h.2 hf.f4",
+   "note": "공익신탁이 아니라는 것은 절차의 이행만 맡겼다는 인정사실과 이 판결의 일반 법리(s15)로 끌어낸다. 허가가 없었다는 판단(s12)은 전제로 받지 않았다."
   }
  ]
 }

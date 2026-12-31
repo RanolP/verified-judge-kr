@@ -22,21 +22,44 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유(제327조·제328조·제329조)가 있다(공소기각)
 [s10] 원문: "형사소송법 제382조, 제328조 제1항 제2호에 의하여 공소를 기각하기로 하여"
 
-**미증명** (rule_gap): 이 판결이 판단한 점은 피고인이 죽은 뒤 원심 변호인이 공소기각 결정을 구하며 낸 상고가 적법한지다(s7, s9). 규칙에는 상소권과 그 대리 행사의 법리가 없다. 피고인이 사망했다는 사실(s8)만으로 제328조 제1항 제2호의 사유를 끌어낸 종전 증명은 다툰 점을 다루지 않아 내렸다.
+이 판결이 스스로 세운 법리로 증명함: counsel_appeal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고인이 2023. 4. 26. 사망하였음에도" -/
-  f1 : w.defendantDied = some true
+  f1 : w.diedOn = some 20230426
+  /-- [s8] 원문: "피고인이 2023. 4. 26. 사망하였음에도" -/
+  f2 : w.defendantDied = some true
+  /-- [s8] 원문: "피고인의 원심 변호인이 2023. 5. 1. 원심법원에" -/
+  f3 : w.appealByCounsel = some true
+  /-- [s8] 원문: "공소기각 결정이 이루어졌어야 한다는 취지의 기재를 한 상고장을 제출한 사실" -/
+  f4 : w.appealSeeksDismissal = some true
+  /-- [s8] 원문: "피고인에게 징역 6개월에 집행유예 1년의 유죄판결을 선고한 사실" -/
+  f5 : w.appealedGuilty = some true
+  /-- [s8] 원문: "2023. 4. 27. 피고인에게 무죄를 선고한 제1심판결을 파기하고" -/
+  f6 : w.appealedRulingOn = some 20230427
+  /-- [s8] 원문: "무죄를 선고한 제1심판결을 파기하고" -/
+  f7 : w.inRetrial = some false
+
+theorem holding (w : World) (hf : Findings w) : DismissOnCounselAppeal w := by
+  exact ⟨⟨hf.f3, hf.f4, hf.f5, 20230426, 20230427, hf.f1, hf.f6, by decide⟩, Or.inr (Or.inl ⟨hf.f7, Or.inl hf.f2⟩)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    defendantDied := some true }
+    diedOn := some 20230426
+    defendantDied := some true
+    appealByCounsel := some true
+    appealSeeksDismissal := some true
+    appealedGuilty := some true
+    appealedRulingOn := some 20230427
+    inRetrial := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

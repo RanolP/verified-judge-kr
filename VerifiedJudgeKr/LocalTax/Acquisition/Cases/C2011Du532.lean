@@ -22,21 +22,40 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s22] 원문: "피고의 이 사건 처분은 위법하다"
 
-**미증명** (rule_gap): 다툼은 비조합원용 토지의 취득시기가 등기 때인지 사용검사일(개정 시행령 제73조 제5항)인지이다. 그 시기 특칙이 규칙에 없어, 앞선 등기만으로 증명하면 다툼이 된 예외 없이 성립한다.
+이 판결이 스스로 세운 법리로 증명함: union_money_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고 명의로 소유권이전등기를 마치면서" -/
   f1 : w.registeredEarlier
+  /-- [s20] 원문: "비로소 이 사건 비조합원용 토지를 취득함으로써" -/
+  f2 : w.subject = .property
+  /-- [s20] 원문: "사용검사를 받은 날인 2009. 3. 31." -/
+  f3 : w.date = 20090331
+  /-- [s19] 원문: "원고의 조합원들로부터 신탁받은 금전으로 2004. 2. 24.경부터 2006. 3. 9.경까지 사이에 이 사건 비조합원용 토지를 포함한 이 사건 전체 사업부지를 매수하여 원고 명의로 소유권이전등기를 마치면서" -/
+  f4 : w.unionSource = some .boughtWithTrustedMoney
+
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w ∧ ¬ InspectionTiming w := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · simp only [Liable, hf.f2] at h
+    exact h.1 (Or.inr hf.f1)
+  · have h2 := h.2
+    rw [hf.f4] at h2
+    cases h2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    registeredEarlier := True }
+    date := 20090331
+    registeredEarlier := True
+    nonMemberShare := True
+    unionSource := some .boughtWithTrustedMoney }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

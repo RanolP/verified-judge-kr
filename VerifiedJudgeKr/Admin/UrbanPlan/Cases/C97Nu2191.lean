@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 수용할 수 있다(다툰 요건을 갖췄다)
 [s10] 원문: "28.1㎡를 수용하지 않았더라도 위법하지 않다고 한 결론은 옳으므로"
 
-**미증명** (rule_gap): 인가·고시된 토지 가운데 일부만 수용해도 된다는 법리가 규칙에 없다. 필요성 판단과 시행자가 행정청인지 지정받은 자인지를 말하는 구절도 없다.
+이 판결이 스스로 세운 법리로 증명함: part_taking
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "도시계획법 제25조" -/
   f1 : w.law = some .old
@@ -35,12 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.planApproved = some true
   /-- [s10] 원문: "당초 실시계획인가·고시에 포함된" -/
   f4 : w.planNoticed = some true
+  /-- [s10] 원문: "대 269.8㎡ 중 241.7㎡" -/
+  f5 : w.parcelDm2 = some 2698
+  /-- [s10] 원문: "241.7㎡(이하 이 사건 토지라 한다)만을 수용하고" -/
+  f6 : w.takenDm2 = some 2417
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : PlanInPlace w ∧ ∃ x, w.target = some x := by
-  exact ⟨⟨Or.inl hf.f3, hf.f4⟩, _, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : PartTakingAllowed w := by
+  exact ⟨hf.f1, ⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,10 +51,12 @@ def model : World :=
     law := some .old
     target := some .land
     planApproved := some true
-    planNoticed := some true }
+    planNoticed := some true
+    parcelDm2 := some 2698
+    takenDm2 := some 2417 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

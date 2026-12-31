@@ -22,24 +22,37 @@ namespace I1
 법원의 결론: 제재·처분의 사유(위반)가 없다
 [s113] 원문: "보존의무를 위반하였다고 볼 수 없고, 이를 전제로 한 이 사건 처분은 위법하다"
 
-**미증명** (rule_gap): 순환: 초음파 사진이 시행규칙 제15조 제1항의 보존 대상인지가 다투어졌고, ¬ otherBreach를 전제로 받으면 법원의 결론을 그대로 받는 것이다. 진료기록 보존의무(제22조 제2항)와 그 목록이 한정적 열거라는 법리는 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: retention_exhaustive
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고는 2009. 7. 14. 원고에 대하여" -/
   f1 : w.dispDate = some 20090714
   /-- [s16] 원문: "의료법 제66조 제1항 제8호" -/
   f2 : w.ground = some .other
+  /-- [s15] 원문: "초음파사진을 보존하지 아니하였다고 하여" -/
+  f3 : w.recordKind = some .ultrasound
+
+theorem holding (w : World) (hf : Findings w) : ¬ RetentionBreach w := by
+  rintro ⟨_, k, hk, h⟩
+  rw [hf.f3] at hk
+  cases hk
+  rcases h with h | ⟨h, _⟩
+  · exact h
+  · exact absurd (h _ hf.f1) (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dispDate := some 20090714
-    ground := some .other }
+    ground := some .other
+    recordKind := some .ultrasound }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

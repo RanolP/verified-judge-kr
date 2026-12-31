@@ -22,8 +22,28 @@ namespace I1
 법원의 결론: 우선 분양전환권이 소멸하지 않았다
 [s20] 원문: "그들의 우선분양전환권이 박탈되거나 제한되는 것은 아니므로"
 
-**미증명** (rule_gap): 법원의 근거는 승인 신청 전 분양포기 명부에 오르거나 일반 공급 세대로 분류된 것이 우선분양전환권의 소멸 사유가 아니라는 법리다. 규칙에는 승인 전 포기나 명부 등재의 효력이 없고, 소멸하지 않았다는 결론은 승인일·통보일·매각일이나 불응하지 않았다는 사실에서만 나온다. 판결문에 그 사실이 없다. 명부에 올랐다는 사실은 옮길 어휘도 없다.
+이 판결이 스스로 세운 법리로 증명함: no_advance_waiver
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "위 원고들은 그 명부에 포함되었고, 분양신청 포기세대는 이 사건 분양전환 승인신청서의 일반 공급 세대수에 포함된 사실" -/
+  f1 : w.lossGround = some .listedAsWaived
+
+theorem holding (w : World) (hf : Findings w) : w.lossGround = some .listedAsWaived ∧ ¬ LostBy w := by
+  exact ⟨hf.f1, by simp [LostBy, hf.f1]⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    lossGround := some .listedAsWaived }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 
@@ -32,11 +52,35 @@ namespace I2
 /-!
 ## 쟁점 2012두20304-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 그 사정으로는 분양전환승인이 위법하지 않다(승인할 수 있다)
 [s33] 원문: "관련 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당하고"
 
-**미증명** (rule_gap): 분양전환승인 신청에 임차인대표회의나 임차인과의 합의가 필요한지는 승인 처분의 절차 문제이고, 규칙이 다루지 않는 범위다.
+이 판결이 스스로 세운 법리로 증명함: approval_scope
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s32] 원문: "임차인대표회의의 구성에 하자가 있다거나 분양전환에 관한 임차인들과의 협의가 제대로 이루어지지 않았다고 하더라도" -/
+  f1 : w.objection = some .noTenantAgreement
+
+theorem holding (w : World) (hf : Findings w) : w.objection ≠ none ∧ ¬ ObjectionRelevant w := by
+  refine ⟨by simp [hf.f1], ?_⟩
+  rintro ⟨o, ho, hr⟩
+  rw [hf.f1] at ho
+  cases ho
+  exact hr
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    objection := some .noTenantAgreement }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

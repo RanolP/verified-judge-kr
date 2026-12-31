@@ -177,16 +177,14 @@
    "doctrines_used": [
     "part_claim"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "처분이 위법한 이유는 상여금 등을 통상임금에서 빼고 산정한 급여만 지급하고도 추가 지급을 거부했다는 것이다. 규칙은 육아휴직 급여액 산정(통상임금의 범위)과 차액 청구를 담지 않고, DenyReason에도 \"급여가 모두 지급되었다\"에 해당하는 사유가 없다. 신청기간 경과를 처분사유로 들었다는 구절도 없어 NoGround의 신청기간 갈래를 쓸 수 없다.",
-   "partial": {
-    "goal": "SavedByPartClaim w",
-    "proof": "exact ⟨hf.f3, _, _, _, hf.f2, rfl, hf.f4, by unfold ByMonths; decide⟩"
-   },
+   "status": "proved",
    "model": "program := .childcare\nclaimedLeave := some (20101115, 20111114)\npartPaidBefore := some true\nbenefitClaimOn := some 20140103",
-   "note": "상고이유 제1점(신청기간·소멸시효)만 부분 증명했다. 이 사건은 나머지 기간이 아니라 차액의 추가 청구다. 휴직기간 중 나누어 지급받은 것을 partPaidBefore로 옮겼다. 날짜가 적힌 것은 원고 1뿐이라 원고 1의 사실로 옮겼다. 원고 2의 휴직 기간·신청일은 판결문에 없다.",
-   "same_case_doctrine": []
+   "note": "다툰 상고이유 하나(차액 청구에도 신청기간이 적용되는가, 시효가 지났는가)에만 답한다. 새 규칙은 없고 있던 규칙(SavedByPartClaim)을 목표로 삼았다. 처분을 취소한 다른 이유(상여금 등을 뺀 통상임금으로 셈했다)는 육아휴직급여 상한액에 걸리는지를 말하는 사실이 없어 증명하지 못했다. 이 판결이 참조한 2016두59683은 원문 미확인이다.",
+   "same_case_doctrine": [
+    "part_claim"
+   ],
+   "goal": "SavedByPartClaim w",
+   "proof": "exact ⟨hf.f3, _, _, _, hf.f2, rfl, hf.f4, by unfold ByMonths; decide⟩"
   }
  ]
 }

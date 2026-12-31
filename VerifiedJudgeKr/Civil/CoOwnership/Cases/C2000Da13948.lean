@@ -49,9 +49,33 @@ namespace I2
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s11] 원문: "피고는 일부 지분만의 공유자라고 하더라도 위 지하 1호의 전체 면적에 관한 부당이득을 반환할 의무가 있다"
-
-**미증명** (rule_gap): 공동소유자가 함께 얻은 부당이득의 반환채무가 불가분채무라는 법리(s9)가 규칙에 없다. World에는 채무자 쪽이 여럿일 때의 채무 형태를 적는 필드도 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "피고와 소외 회사는 위 지하 1호의 공동소유자로서, 상가아파트 건물의 부지인 이 사건 토지의 일부를 위 건물 중 위 지하 1호의 면적이 차지하는 비율에 따라 점유·사용함으로써" -/
+  f1 : w.jointlyUsed = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "차임 상당의 이득을 얻고 이 사건 토지의 공유자인 원고들에게 동액 상당의 손해를 가하였다고 할 것이므로" -/
+  a1 : w.gainEstablished
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointGainWhole w := by
+  exact ⟨hf.f1, ha.a1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    jointlyUsed := some true
+    gainEstablished := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

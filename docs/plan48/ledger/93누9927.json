@@ -141,19 +141,41 @@
     },
     {
      "name": "f2",
+     "src": "s13",
+     "quote": "도시계획법(1991. 12. 14. 법률 제4427호로 개정되기 전의 것 이하 \"법\"이라 한다)",
+     "prop": "w.lawBefore = some 4427"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "이 사건 도시계획으로 결정된 도로는 폭 8m, 연장 432m",
+     "prop": "w.facility = some .road"
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "사전에 도시계획변경결정을 하지 아니한 채 도로의 폭과 연장만을 결정하여 둔 구법상의 도시계획결정에 기하여",
+     "prop": "w.roadKindDecided = some false"
+    },
+    {
+     "name": "f5",
      "src": "s19",
      "quote": "보행자전용도로를 설치하는 도시계획사업 실시계획을 인가한 것",
      "prop": "w.planApproved = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "model": "law := some .old\nplanApproved := some true",
-   "unproved_reason": "순환: 다툰 점이 실시계획이 선행 도시계획결정에 맞는지 자체라 ¬ planFits를 받으면 순환이다. 도로의 폭과 연장만 정한 구법 결정으로는 부족하고 도로 종류를 정한 변경결정이 앞서야 한다는 법리(s18)와 그 사실(결정이 도로 종류를 정했는지, 변경결정이 있었는지)을 담는 규칙·필드가 없다.",
-   "note": "도로의 폭과 연장만 정한 구법상 도시계획결정에 기하여, 변경결정 없이 보행자전용도로 설치 실시계획을 인가한 것은 위법하다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "road_kind_first"
+   ],
+   "status": "proved",
+   "model": "law := some .old\nlawBefore := some 4427\nfacility := some .road\nroadKindDecided := some false\nplanApproved := some true",
+   "note": "도로의 폭과 연장만 정한 구법상 도시계획결정에 기하여, 변경결정 없이 보행자전용도로 설치 실시계획을 인가한 것은 위법하다. 폭과 연장만 정한 결정이 있었고 종류를 정하는 변경결정이 없었다는 사실에서, 도로의 종류를 정한 결정이 앞서야 한다는 이 판결의 일반 법리(s18)로 끌어냈다. 일반도로로 추정된다는 원심 이유(s13)는 배척되어(s16) 쓰지 않았다.",
+   "same_case_doctrine": [
+    "road_kind_first"
+   ],
+   "goal": "PlanUnlawful w",
+   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f1, ⟨4427, hf.f2, by decide⟩, hf.f3, hf.f4⟩)))"
   }
  ]
 }

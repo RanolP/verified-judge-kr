@@ -157,31 +157,27 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.lawBefore = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s14",
-     "quote": "당해 법인이 직접 그 업무에 사용되는 고정재산적 성질을 가지는 부동산 취득에 관한 등기에는 해당하지 아니하여",
-     "prop": "¬ w.ownUse"
+     "quote": "토지상에 아파트를 건설하여 완공과 동시에 입주자들에게 양도하기 위한 부동산 취득에 관한 등기",
+     "prop": "w.builtToSell = some true",
+     "note": "취득 목적을 적은 구절이다. 고정재산적 부동산이 아니라는 뒤의 판단은 옮기지 않았다"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "fixed_asset_use"
+    "resale_building"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 '직접 그 업무에 사용하기 위하여 취득하는 부동산등기'가 아니라는 판단(¬ ownUse)으로 중과 대상이 아니라고 했다. 규칙에서 ¬ Scope를 끌어내려면 1985. 8. 26. 개정(대통령령 제11751호)과 1984. 4. 6. 개정(제11399호) 이후의 범위 규정이 적용되지 않음(Off, OffB)을 보여야 하는데, 규칙의 Off는 '제n호로 개정되기 전의 것' 표기(decreeBefore)나 등기일로만 나온다. 이 판결문은 적용 시행령을 '이 사건 당시 시행된 … 시행령(1978.12.30. 대통령령 제9274호)'라고만 적었고(decreeAsOf = some 9274) 등기일·설립일을 적지 않았다. 규칙은 '적용 시행령이 제9274호다'에서 뒤 개정의 부적용을 끌어내지 못한다. 부분 증명: 1985. 8. 26. 개정이 적용되지 않으면 설립 등 이후 등기의 범위(AfterScope)에 들지 않는다.",
+   "status": "proved",
    "note": "판결문은 원고 법인의 설립일·설립지, 부동산 소재지, 등기일을 적지 않았다('대도시 내에서 … 설치된 원고 법인'이라고만 했다). 옮기지 않았다.",
-   "partial": {
-    "goal": "Off w 11751 19850826 → ¬ AfterScope w",
-    "proof": "intro hoff h\nrcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, ho⟩ | ⟨_, _, _, ho⟩\n· rw [hf.f2] at ht\n  cases ht\n· rcases hoff with hl | ⟨t, ht, hlt⟩\n  · simp [decreeLacks, hf.f4] at hl\n  · rcases hon.2 with ⟨t', ht', hle⟩ | ⟨a, ha', hle⟩\n    · rw [ht] at ht'\n      cases ht'\n      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hle)\n    · rw [hf.f3] at ha'\n      cases ha'\n      exact absurd hle (by decide)\n· exact ha.a1 ho\n· exact ha.a1 ho"
-   },
-   "model": "decreeAsOf := some 9274",
+   "model": "decreeAsOf := some 9274\nbuiltToSell := some true",
    "same_case_doctrine": [
-    "fixed_asset_use"
-   ]
+    "resale_building"
+   ],
+   "goal": "Removed w",
+   "proof": "exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨9274, hf.f3, by decide⟩, hf.f6⟩)"
   }
  ]
 }

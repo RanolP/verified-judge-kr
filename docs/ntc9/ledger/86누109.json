@@ -128,15 +128,41 @@
    "old_expect": "unlawful",
    "old_note": "피고는 수증자가 증여세·방위세를 체납하자 1984.9.19. 증여자인 원고에게 연대납부의무자임을 통지하고 1984.11.15. 원고 소유 토지를 압류. 원심은 시행령 제39조의 납부통지만 있었을 뿐 국세징수법 제9조에 따른 납세고지가 없어 적법한 과세처분이 없다고 판단하였고, 대법원은 과세처분이 증여자에게 적법하게 고지된 바 없어 효력이 발생할 수 없다고 ",
    "court_conclusion": "unlawful",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "증여자의 연대납세의무를 상속세법 시행령 제39조의 납부통지로 확정할 수 있는지, 국세징수법 제9조의 납세고지가 따로 있어야 하는지가 쟁점인데 규칙에 없다. \"납세고지가 없었다\"를 전제로 받아 고지 없음을 증명하는 것은 같은 말이다.",
-   "findings": [],
+   "status": "proved",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "수증자인 위 임성운에게 증여세(7,188,520원)와 방위세(1,437,700원)의 과세처분을 하였으나",
+     "prop": "w.tax = some .gift",
+     "note": "연대납세의무가 문제 된 세목. 방위세는 따로 옮기지 않았다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "증여자인 원고에게 위 증여세등의 연대납부의무자임을 통지하고",
+     "prop": "w.donorJoint = true"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "국세징수법 제9조에 따른 납세고지가 없었으므로",
+     "prop": "w.collectionNotice = some false",
+     "note": "원심이 거시증거로 인정한 사실이고 s15가 '원심이 확정한 위 사실관계'로 받아들였다. 납부통지로 고지를 갈음할 수 있는지는 규칙이 정한다."
+    }
+   ],
    "conclusion": {
     "src": "s15",
     "quote": "이 사건 과세처분이 증여자인 원고에게 적법하게 고지된 바 없어 그 효력이 발생할 수 없다"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "NoDisposition w",
+   "proof": "exact .donor hf.f1 hf.f2 hf.f3",
+   "doctrines_used": [
+    "donor_notice"
+   ],
+   "model": "tax := some .gift\ndonorJoint := true\ncollectionNotice := some false",
+   "assessments": []
   }
  ]
 }

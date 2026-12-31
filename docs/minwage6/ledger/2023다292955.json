@@ -216,14 +216,34 @@
     "src": "s17",
     "quote": "소정근로시간의 단축합의가 최저임금법상 특례조항 등의 적용을 잠탈하기 위한 탈법행위로서 무효인지 여부를 판단할 경우에는 특별한 사정이 없는 한 주휴시간은 제외하여야 한다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 최저임금법 시행령(2018. 12. 31. 대통령령 제29469호로 개정되기 전의 것) 제5조 제1항 제2호, 제3호",
+     "prop": "w.statedEra = some .old",
+     "note": "2013년~2018년의 기간에 관한 것이다. 2019년 뒤의 기간은 넣지 않는다."
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "그 직전의 소정근로시간(주휴시간 포함)을 기준으로 시간급 비교대상 임금으로 환산한 결과가 모두 당해 연도에 정해진 최저임금에 미치지 못하는",
+     "prop": "w.evasionTestHoliday = some true",
+     "note": "원심이 어떤 방법으로 견주었는지만 옮겼다."
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 구법 환산(divisor .old)은 미달 여부에만 쓰이고, 탈법행위 판단에서 어떤 시간으로 비교할지는 규칙에 없다. 비교대상 임금 합계 949,110원은 있으나(s20) 나눌 월 소정근로시간 수가 판결문에 없어 종전 시간으로 최저임금 이상이었다는 점도 계산하지 못한다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "evasion_divisor"
+   ],
+   "status": "proved",
+   "model": "statedEra := some .old\nevasionTestHoliday := some true",
+   "same_case_doctrine": [
+    "evasion_divisor"
+   ],
+   "goal": "EvasionTestWrong w",
+   "proof": "exact ⟨Or.inr hf.f1, hf.f2⟩",
+   "note": "단축 합의가 탈법행위인지는 말하지 않는다(쟁점 1, 2). 같은 법리를 2023다237460(2024. 1. 4.)이 먼저 말했다."
   }
  ]
 }

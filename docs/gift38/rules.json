@@ -10,12 +10,27 @@
   "lawful": [
    "ListingNewShare w",
    "SpecificLossCorp w",
-   "NotExemptOffering w"
+   "NotExemptOffering w",
+   "PaymentDateRight w",
+   "w.certBefore ∨ PaymentDateRight w",
+   "ForfeiterRelated w",
+   "DeemedByRelief w",
+   "PaidAcquisition w",
+   "w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w)",
+   "IndirectDominant w ∧ NotSelfGift w",
+   "NotSelfGift w",
+   "ConversionTaxed w",
+   "¬ NeedsStepDoctrine w",
+   "¬ ReturnExempt w",
+   "DeemedSaleDate w 20190517",
+   "¬ IncomeTaxBar w"
   ],
   "unlawful": [
    "¬ Lawful w",
    "¬ Lawful w ∧ ¬ GeneralClauseOk w",
-   "NegativePartExcluded w"
+   "NegativePartExcluded w",
+   "w.exceptional ∨ ¬ Lawful w",
+   "w.suspended ∨ ¬ Lawful w"
   ],
   "undetermined": []
  },
@@ -23,7 +38,21 @@
   "ListingNewShare w",
   "SpecificLossCorp w",
   "NotExemptOffering w",
-  "NegativePartExcluded w"
+  "NegativePartExcluded w",
+  "PaymentDateRight w",
+  "w.certBefore ∨ PaymentDateRight w",
+  "ForfeiterRelated w",
+  "DeemedByRelief w",
+  "PaidAcquisition w",
+  "w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w)",
+  "IndirectDominant w ∧ NotSelfGift w",
+  "NotSelfGift w",
+  "¬ NeedsStepDoctrine w",
+  "¬ ReturnExempt w",
+  "DeemedSaleDate w 20190517",
+  "¬ IncomeTaxBar w",
+  "w.exceptional ∨ ¬ Lawful w",
+  "w.suspended ∨ ¬ Lawful w"
  ],
  "conclusion_ko": {
   "lawful": "그 과세(또는 다툼 있는 요건)는 적법하다",
@@ -42,7 +71,12 @@
   "specialCircumstance",
   "related",
   "majorHolderRelated",
-  "claimExtinct"
+  "claimExtinct",
+  "exceptional",
+  "certBefore",
+  "relatedAtAcquisition",
+  "suspended",
+  "counterpartyExcluded"
  ],
  "rule_predicates": [
   "posPart",
@@ -73,7 +107,24 @@
   "DeemedDecreeOk",
   "SpecificPeriodOk",
   "ValueIncreaseOk",
-  "Lawful"
+  "Lawful",
+  "NoLossCorp",
+  "NoLossGiftOk",
+  "ThreeYearAvgBarred",
+  "ProfitBasisOk",
+  "ForfeiterRelated",
+  "DeemedByRelief",
+  "PaymentDateRight",
+  "PaidAcquisition",
+  "IndirectDominant",
+  "RelatedSalesReqs",
+  "NotSelfGift",
+  "ConversionTaxed",
+  "NeedsStepDoctrine",
+  "ReturnExempt",
+  "DeemedSaleDate",
+  "IncomeTaxBar",
+  "monthNo"
  ],
  "doctrines": {
   "zero_floor": {
@@ -194,6 +245,69 @@
    "sources": [
     "2025두34494"
    ]
+  },
+  "no_three_year_avg": {
+   "text": "합병 이익을 셈하려고 합병당사법인의 주식을 평가하거나 최근 3년 안에 합병이 있으면 특별한 사정이 없는 한 최근 3년간 순손익액의 가중평균액으로 순손익가치를 산정할 수 없다",
+   "sources": [
+    "2010두26988",
+    "2011두2736",
+    "2023두32839"
+   ]
+  },
+  "payment_date": {
+   "text": "증자에 따른 이익은 신주인수인이 주금을 납입하는 때에 생기므로 이사회 결의일이 아니라 주금납입일을 기준으로 셈한다",
+   "sources": [
+    "2007두7949",
+    "2013두22437",
+    "2014두14976"
+   ]
+  },
+  "labor_is_paid": {
+   "text": "제41조의3 제1항의 유상취득은 대가관계에 있는 반대급부의 이행으로 취득한 경우이고 근로 제공의 대가로 받은 주식도 든다",
+   "sources": [
+    "2016두39726"
+   ]
+  },
+  "corp_not_holder": {
+   "text": "법인은 그 주주와 구별되는 별개의 법적 주체이므로 이익을 얻은 사람이 그 법인의 주주여도 증여자와 수증자가 같다고 할 수 없다",
+   "sources": [
+    "2004도7027",
+    "2011도5337",
+    "2017두52795",
+    "2020두52214",
+    "2017두45742"
+   ]
+  },
+  "art42_independent": {
+   "text": "제40조 제1항의 과세요건을 충족하지 않아도 제42조 제1항 제3호의 과세요건을 충족하면 과세할 수 있다",
+   "sources": [
+    "2018두65538",
+    "2022두51567"
+   ]
+  },
+  "relation_at_conversion": {
+   "text": "전환사채를 주식으로 전환할 당시 특수관계가 있으면 제42조 제3항의 ‘특수관계인이 아닌 자 간의 거래’가 아니다",
+   "sources": [
+    "2018두65538"
+   ]
+  },
+  "single_deal": {
+   "text": "제42조 제1항 제3호는 전환사채등에 의한 주식의 전환 등 단일 거래를 과세대상으로 정했으므로 여러 단계의 거래를 거쳤다는 이유만으로 제4조의2의 요건까지 갖추어야 하는 것은 아니다",
+   "sources": [
+    "2022두51567"
+   ]
+  },
+  "settlement_date": {
+   "text": "제45조의5 제2항 제2호 거래의 증여일은 해당 재산의 대금을 청산한 날이다",
+   "sources": [
+    "2025두34823"
+   ]
+  },
+  "no_income_no_bar": {
+   "text": "의제배당소득이 없는 것으로 계산되어 과세되지 않은 경우는 증여재산에 소득세가 부과되거나 비과세 또는 감면되는 때가 아니다",
+   "sources": [
+    "2015두3096"
+   ]
   }
  },
  "statutes": [
@@ -213,6 +327,9 @@
   "data/statutes/상속세및증여세법/시행령/제31조/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제31조의2/index.tsv",
   "data/statutes/상속세및증여세법/시행령/제31조의6/index.tsv",
-  "data/statutes/상속세및증여세법/시행령/제31조의9/index.tsv"
+  "data/statutes/상속세및증여세법/시행령/제31조의9/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제2조/index.tsv",
+  "data/statutes/상속세및증여세법/법률/제4조/index.tsv",
+  "data/statutes/상속세및증여세법/시행령/제34조의2/index.tsv"
  ]
 }

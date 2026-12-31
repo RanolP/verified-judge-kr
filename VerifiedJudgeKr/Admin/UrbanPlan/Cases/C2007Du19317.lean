@@ -22,30 +22,38 @@ namespace I1
 법원의 결론: 실시계획 인가가 위법하지 않다
 [s31] 원문: "이 사건 처분이 위법하다고 할 수 없다"
 
-**미증명** (rule_gap): 환경영향평가·사전환경성검토 협의 대상인지와 그 절차의 흠은 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: eia_by_plan_scale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "국토계획법 제88조" -/
   f1 : w.law = some .land
   /-- [s27] 원문: "2005. 11. 25." -/
   f2 : w.planOn = some 20051125
+  /-- [s30] 원문: "위 실시계획상의 사업규모는 이 사건 제1도로의 신설사업이 833m이고, 이 사건 제2도로의 신설사업이 207m인바" -/
+  f3 : w.planRoads = some [833, 207]
   /-- [s29] 원문: "실시계획을 인가함과 동시에" -/
-  f3 : w.planApproved = some true
+  f4 : w.planApproved = some true
   /-- [s29] 원문: "실시계획을 인가하고 이를 고시하는 이 사건 처분을 한 사실" -/
-  f4 : w.planNoticed = some true
+  f5 : w.planNoticed = some true
+
+theorem holding (w : World) (hf : Findings w) : RoadEiaNotDue w := by
+  exact ⟨hf.f1, ⟨20051125, hf.f2, by decide⟩, [833, 207], hf.f3, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .land
     planOn := some 20051125
+    planRoads := some [833, 207]
     planApproved := some true
     planNoticed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

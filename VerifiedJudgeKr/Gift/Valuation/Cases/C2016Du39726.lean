@@ -22,10 +22,10 @@ namespace I3
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s20] 원문: "피고가 원고의 증여이익을 계산하면서 구 상증세법 제63조 제3항에 따른 할증률을 적용한 것을 적법하다고 판단한 것은 정당하다"
 
-**미증명** (rule_gap): 쟁점은 법 제41조의3(주식의 상장 등에 따른 이익의 증여)을 적용할 때 법 제63조 제3항 괄호(결손금 법인의 할증 제외)를 판정하는 기준시점이 정산기준일인지다. 규칙은 법 제63조의 산식과 할증, 법 제41조의3을 옮기지 않았고 w.suppApplied(판단 전제)로만 받는다. 그런데 할증률 적용이 적법하다는 판단을 말하는 구절은 결론 문장(s20)뿐이어서 w.suppApplied를 전제로 받으면 결론을 되풀이하게 된다.
+이 판결이 스스로 세운 법리로 증명함: settlement_reference_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제41조의3 제1항, 제2항, 제60조 제1항, 제63조 제1항 제1호 (가)목, 제3항" -/
   f1 : w.act = some .ietga
@@ -33,23 +33,31 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .listedShare
   /-- [s20] 원문: "피고가 원고의 증여이익을 계산하면서 구 상증세법 제63조 제3항에 따른 할증률을 적용한 것" -/
   f3 : w.method = .supplementary
+  /-- [s20] 원문: "피고가 원고의 증여이익을 계산하면서 구 상증세법 제63조 제3항에 따른 할증률을 적용한 것" -/
+  f4 : w.listingGain = true
+  /-- [s20] 원문: "이 사건 주식의 상장일부터 3월이 되는 날인 2010. 9. 30." -/
+  f5 : w.settlementDate = some 20100930
+  /-- [s20] 원문: "2010. 9. 30.을 기준으로 피고가 원고의 증여이익을 계산하면서" -/
+  f6 : w.valuedAsOf = some 20100930
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : DeemedMarket w := by
-  refine ⟨?_, hf.f2⟩
-  simp [NewLaw, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ReferenceDateRight w := by
+  exact ⟨by simp [NewLaw, hf.f1], _, hf.f6, Or.inl ⟨hf.f4, hf.f5⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .ietga
+    cause := .gift
     asset := .listedShare
-    method := .supplementary }
+    method := .supplementary
+    listingGain := true
+    settlementDate := some 20100930
+    valuedAsOf := some 20100930 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

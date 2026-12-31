@@ -164,20 +164,26 @@
      "src": "s12",
      "quote": "특별항고인은 임시주주총회의 소집절차를 밟지 않고 있다",
      "prop": "w.notConvened = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "신청인은 주주명부상 특별항고인의 발행주식총수 30,000주 중 21,300주(이하 ‘이 사건 주식’이라 한다)를 보유하고 있다",
+     "prop": "w.registeredHolding = some 21300"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "total := some 30000\nnotConvened := some true",
-   "note": "주주명부상 21,300주를 가진 것이 보유로 인정되면 100분의 3을 넘는다는 조건문만 부분 증명했다.",
-   "status": "unproved",
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "양도담보권자라도 주주명부상 주주이면 주주권을 행사한다는 법리가 규칙에 없다. 판결문은 \"주주명부상\" 보유라고만 하고 주주인지가 다툰 점이다.",
-   "partial": {
-    "goal": "w.holding = some 21300 → MinorityShare w",
-    "proof": "exact fun h => ⟨21300, 30000, h, hf.f2, by decide, Or.inl (by decide)⟩"
-   }
+   "doctrines_used": [
+    "register_collateral"
+   ],
+   "model": "total := some 30000\nnotConvened := some true\nregisteredHolding := some 21300",
+   "note": "신청인이 여전히 주주라는 결론(s17)은 받지 않았다. 담보로 양도받은 것이라는 다툼은 주주명부상 주주이면 문제되지 않는다. 권리남용(s16·s17)과 서면 청구의 요건은 보지 않는 약한 목표다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "register_collateral"
+   ],
+   "goal": "RegisterMinority w",
+   "proof": "exact ⟨21300, 30000, hf.f4, hf.f2, by decide, Or.inl (by decide)⟩"
   },
   {
    "id": "2020마5263-2",

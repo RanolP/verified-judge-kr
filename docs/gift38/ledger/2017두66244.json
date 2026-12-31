@@ -228,7 +228,9 @@
    "old_expect": "lawful",
    "old_note": "원심은 합병법인이 포합주식에 대하여 합병신주를 배정받아 자기주식으로 상당 기간 보유한 이상 소각한 경우와 동일하게 취급할 수 없으므로 시행령 제28조가 정한 방법대로 증여이익을 계산한 처분이 적법하고, 법인 자산을 주주가 소유하는 것으로 볼 수 없어 자기증여 주장도 받아들일 수 없다고 판단하였다. 대법원은 이를 수긍하여 원고들의 상고를 기각하였다. even",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "corp_not_holder"
+   ],
    "conclusion": {
     "src": "s29",
     "quote": "이익분여의 개념에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
@@ -239,14 +241,28 @@
      "src": "s14",
      "quote": "제28조 제3항 내지 제6항에 따라 각 증여세를 부과",
      "prop": "w.basis = some .merger"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "원고 서경이 보유하던 에스텍 주식 165,932주",
+     "prop": "w.giverIsCorp = some true",
+     "note": "적게 배정받은 포합주식의 소유자는 원고 서경(주식회사)이다"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "원고 2, 원고 3이 주주인 비상장법인",
+     "prop": "w.takerIsHolder = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "포합주식·자기주식에 배정한 합병신주를 합병 증여이익 계산에서 어떻게 다루는지(영 제28조 산식)와 자기증여 여부의 쟁점이다. 규칙은 합병 이익의 평가·계산 산식을 담지 않는다.",
-   "model": "basis := some .merger",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .merger\ngiverIsCorp := some true\ntakerIsHolder := some true",
+   "same_case_doctrine": [],
+   "goal": "NotSelfGift w",
+   "proof": "exact ⟨Or.inr hf.f2, hf.f3⟩",
+   "note": "포합주식에 신주가 적게 배정되어 원고 2·3이 얻은 이익이 자기가 자기에게 나눈 것인지에만 답한다. 에스텍이 가진 자기주식 부분과 시행령 제28조 산식의 다툼은 목표에 없다. 주식회사와 주주가 동일인이 아니라는 법리(2004도7027)를 합병 이익에 썼다."
   }
  ]
 }

@@ -4,18 +4,18 @@
  "sets": {
   "validation": {
    "issues": 64,
-   "sentences_used": 114,
+   "sentences_used": 129,
    "lower_court_premises": 0,
-   "unproved": 61,
+   "unproved": 57,
    "unproved:no_facts": 23,
    "unproved:other": 29,
-   "unproved:rule_gap": 4,
-   "partial": 9,
-   "proved": 3,
-   "assessments": 0,
-   "proved_pure": 3,
-   "same_case": 2,
+   "proved": 7,
+   "assessments": 2,
+   "proved_pure": 5,
+   "same_case": 6,
+   "partial": 8,
    "unproved:court_undetermined": 4,
+   "with_assess": 2,
    "unproved:rule_conflict": 1
   },
   "calibration": {

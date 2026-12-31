@@ -122,22 +122,28 @@
      "src": "s8",
      "quote": "내란죄와 반란죄 등으로 금고 이상의 형을 받자",
      "prop": "w.penalty = some .imprisonment ∧ ∃ cs, w.crimes = some cs ∧ ∃ c ∈ cs, c.treason = true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "내란죄와 반란죄 등으로 금고 이상의 형을 받자, 피고가 1997. 6. 12.",
+     "prop": "w.clawbackCause = some .treasonSentence",
+     "note": "피고가 형을 받은 것을 사유로 환수처분을 한 사실이다. 부정한 방법으로 급여를 받았다는 사유는 들지 않았다."
     }
    ],
    "doctrines_used": [
-    "origin_scheme_governs"
+    "origin_scheme_governs",
+    "no_military_clawback"
    ],
-   "status": "unproved",
-   "model": "part := some (.prior .military)\nmilitaryExitOn := some 19800101\npenalty := some .imprisonment\ncrimes := some [⟨.inService, .intent, true⟩]",
+   "status": "proved",
+   "model": "part := some (.prior .military)\nmilitaryExitOn := some 19800101\npenalty := some .imprisonment\ncrimes := some [⟨.inService, .intent, true⟩]\nclawbackCause := some .treasonSentence",
    "same_case_doctrine": [
+    "no_military_clawback",
     "origin_scheme_governs"
    ],
-   "partial": {
-    "goal": "¬ TreasonClauseApplies w",
-    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f2\nrintro (h | h | ⟨_, d', hd', hge⟩)\n· simp [Governs, hf.f1] at h\n· simp [Governs, hf.f1] at h\n· rw [hd] at hd'; cases hd'\n  exact absurd (Nat.lt_of_le_of_lt hge hlt) (by decide)"
-   },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "결론은 군 복무기간에 대응하는 연금은 군인연금법에 따라 환수 여부가 정해지고 그 법에 환수 근거가 없다는 것이다. 규칙에는 구 군인연금법 제15조·제33조 제1항(형 확정 전에 지급한 급여의 환수)이 없어, 전액 지급제한 규정이 적용되지 않는다는 것만 부분증명했다."
+   "goal": "¬ Withheld w ∧ ¬ MilitaryClawback w",
+   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f2\nhave hx : ¬ ∃ d', w.militaryExitOn = some d' ∧ 19940701 ≤ d' := by\n  rintro ⟨d', hd', hge⟩\n  rw [hd] at hd'; cases hd'\n  exact absurd (Nat.lt_of_le_of_lt hge hlt) (by decide)\nconstructor\n· rintro ⟨h | h | ⟨_, h⟩, _⟩\n  · simp [Governs, hf.f1] at h\n  · simp [Governs, hf.f1] at h\n  · exact hx h\n· rintro ⟨_, h | ⟨_, h⟩⟩\n  · rw [hf.f4] at h; cases h\n  · exact hx h",
+   "note": "환수의 근거가 없다는 결론은 받지 않고, 전역 시기와 환수 사유에서 구 군인연금법 제15조와 개정 부칙으로 끌어냈다. 원고마다 전역일은 다르나 모두 1994. 7. 1. 전이다."
   }
  ]
 }

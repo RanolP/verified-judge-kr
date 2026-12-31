@@ -22,21 +22,34 @@ namespace I2
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s12] 원문: "부칙 규정을 적용하지 아니한 원심의 조치는 정당하고"
 
-**미증명** (rule_gap): 구 법 제18조의3 제2항 제3호 부동산(임야·농경지 등)과 1990. 12. 31. 영 부칙 제5조의 유예를 담은 규칙이 없다. 부동산의 용도와 사업연도도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: transition_listed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 1989. 12. 27. 취득하였으나" -/
   f1 : w.acquired = some 19891227
+  /-- [s12] 원문: "1991. 9. 3. 법 제18조의3 제2항 제3호의 규정에 의한 부동산으로 된 이 사건 부동산" -/
+  f2 : w.listedSince = some 19910903
+
+theorem holding (w : World) (hf : Findings w) : ¬ Transition1991 w := by
+  rintro ⟨a, l, h1, h2, h3, h4, _⟩
+  rw [hf.f1] at h1
+  rw [hf.f2] at h2
+  cases h1
+  cases h2
+  exact absurd h4 (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    acquired := some 19891227 }
+    acquired := some 19891227
+    listedSince := some 19910903 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

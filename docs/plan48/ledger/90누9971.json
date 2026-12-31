@@ -196,7 +196,7 @@
    "model": "law := some .old\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930",
    "note": "시행기간이 지난 뒤의 변경인가도 요건을 갖추면 새 인가의 효력이 있고, 토지 명세 등의 고시를 생략한 흠은 취소사유일 뿐이다.",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 고시 사항을 빠뜨린 변경인가가 새 인가의 요건을 갖췄는지(reapprovalMeets), 그 흠이 중대·명백한지가 다툰 점이라 전제로 받지 않았다.",
+   "unproved_reason": "순환: 고시 사항을 빠뜨린 변경인가가 새 인가의 요건을 갖췄는지(reapprovalMeets), 그 흠이 중대·명백한지가 다툰 점이라 전제로 받지 않았다. 87누1141은 토지세목의 누락만 말하고, 소유자·관계인까지 빠진 흠을 취소사유로 본 것은 당초 고시와 같다는 취지로 생략했다는 이 사건 사정에 대한 적용 문장(s16)뿐이라 규칙으로 옮기지 않았다.",
    "same_case_doctrine": []
   },
   {
@@ -247,7 +247,7 @@
    "model": "law := some .old\nappliedOn := some 19880506\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930\nperiodEnd := some 19871220",
    "note": "당연무효가 아닌 변경인가를 쟁송기간 안에 다투지 않았으므로 수용재결 단계에서 그 흠을 들어 재결의 취소를 구할 수 없다.",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 기간이 끝난 뒤의 변경인가(1988. 4. 20.)가 새 인가로서 효력이 있는지가 원심과 갈린 점이라 reapprovalMeets를 전제로 받지 않았다. 불가쟁력이 생긴 인가의 흠은 재결 단계에서 다툴 수 없다는 법리도 규칙에 없다.",
+   "unproved_reason": "순환: 기간이 끝난 뒤의 변경인가(1988. 4. 20.)가 새 인가로서 효력이 있는지가 원심과 갈린 점이라 reapprovalMeets를 전제로 받지 않았다. 고시 누락이 취소사유에 그친다는 규칙은 이 사건 적용 문장(s16)뿐이고, 불가쟁력이 생긴 인가의 흠은 재결 단계에서 다툴 수 없다는 법리(s17)도 규칙에 없다.",
    "same_case_doctrine": []
   }
  ]

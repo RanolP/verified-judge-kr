@@ -144,7 +144,7 @@
    ],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "[순환] 결론은 본집행을 하지 못할 장애사유가 있었다는 판단(s17)에 달려 있는데 바로 그 점이 다툼이다. w.obstacle을 전제로 받지 않으면 규칙에서 부정 결론이 나오지 않는다.",
+   "unproved_reason": "[순환] 결론은 본집행을 하지 못할 장애사유가 있었다는 판단(s17)에 달려 있는데 바로 그 점이 다툼이다. w.obstacle을 전제로 받지 않으면 규칙에서 부정 결론이 나오지 않는다. 농지취득자격증명을 받지 못한 것을 장애로 보는 규칙은 근거가 이 결정의 적용 문장(s17)뿐이고, 84다카2331은 채권자가 정당한 이유 없이 게을리한 때를 빼는데 그 점의 인정이 없어 쓰지 않는다.",
    "partial": {
     "goal": "CancelGround w ↔ ¬ w.obstacle",
     "proof": "simp only [CancelGround, Changed, hf.f1, hf.f2]"

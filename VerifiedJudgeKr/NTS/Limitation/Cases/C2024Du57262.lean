@@ -23,10 +23,10 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s13] 원문: "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
 
-**미증명** (rule_gap): 원심 a58에서 처분일(2018. 8. 1.)을 가져왔다. 기산일도 원심 a58(2012. 7. 26., 2013. 7. 26.)과 제1심 b147(2013. 1. 26., 2013. 7. 26.; 대장에 넣지 않음)에 '각 신고기한의 다음 날'로 적혀 있다. 그러나 별도 가산세(Separate)의 기산일을 정하는 StartsOn 생성자가 없어, 기산일을 판단 전제로 받으면 startShift를 빌린 모델로만 충족된다(ledger_gaps의 2016두62726과 같음). 기산일이 정해지고 처분일이 5년 뒤이면 Expired라는 부분만 증명했다.
+이 판결이 스스로 세운 법리로 증명함: penalty_start, separate_penalty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고들에 대한 부가가치세 영세율과세표준 부정과소신고가산세 부과처분" -/
   f1 : w.levy = .zeroRateReport
@@ -35,24 +35,41 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2024-09-06 선고 2021누54981 · a58] 원문: "그 후인 2018. 8. 1. 이루어진 원고 회사에 대한 부가가치세 가산세 부과처분은 위법하다"
   상급심이 수긍함: [s13] "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다" -/
   f3 : w.assessed = 20180801
+  /-- [원심 서울고등법원 2024-09-06 선고 2021누54981 · a58] 원문: "원고 회사에 대한 부가가치세 가산세 부과처분"
+  상급심이 수긍함: [s13] "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다" -/
+  f4 : w.liable = .taxpayer
+  /-- [원심 서울고등법원 2024-09-06 선고 2021누54981 · a33] 원문: "부가가치세2012년 1기5,385,613,32326,928,0602013년 1기899,226,1754,496,130"
+  상급심이 수긍함: [s13] "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다" -/
+  f5 : w.vatPeriod = some (2012, .first) ∨ w.vatPeriod = some (2013, .first)
+  /-- [원심 서울고등법원 2024-09-06 선고 2021누54981 · a58] 원문: "그 각 신고기한의 다음 날인 2012. 7. 26.과 2013. 7. 26."
+  상급심이 수긍함: [s13] "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다" -/
+  f6 : w.closed 20120725 = false ∧ w.closed 20130725 = false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.startShift = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ d, StartsOn w d → 19950101 ≤ d → d + 50000 ≤ 20180801 → Expired w := by
-  intro d hs h95 hle
-  have _ := hf.f2
-  exact ⟨d, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) h95, by rw [hf.f3]; exact hle⟩
+theorem holding (w : World) (hf : Findings w) : Expired w := by
+  rcases hf.f5 with hp | hp
+  · have hs : StartsOn w (nextDay (vatDueOn w 2012 .first)) :=
+      .penaltyVat 2012 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp
+    rw [vatDueOn_open w 2012 .first hf.f6.1] at hs
+    exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩
+  · have hs : StartsOn w (nextDay (vatDueOn w 2013 .first)) :=
+      .penaltyVat 2013 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp
+    rw [vatDueOn_open w 2013 .first hf.f6.2] at hs
+    exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     levy := .zeroRateReport
     tax := .vat
-    assessed := 20180801 }
+    assessed := 20180801
+    vatPeriod := some (2012, .first) }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, Or.inl rfl, ⟨rfl, rfl⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

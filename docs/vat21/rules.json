@@ -11,7 +11,9 @@
    "ZeroRated w",
    "PracticeProtected w",
    "RecipientQualifies w",
-   "ReceiptByBank w"
+   "ReceiptByBank w",
+   "SpecialZeroRated w",
+   "WrongRateInvoice w"
   ],
   "notZero": [
    "¬ ForeignEarning w",
@@ -29,7 +31,9 @@
   "¬ GovSupply w",
   "¬ LocalCreditSupply w",
   "¬ ExportSupply w",
-  "¬ DirectProcessing w"
+  "¬ DirectProcessing w",
+  "SpecialZeroRated w",
+  "WrongRateInvoice w"
  ],
  "conclusion_ko": {
   "zero": "영세율을 적용한다(과세관행으로 보호하는 경우 포함)",
@@ -58,7 +62,9 @@
   "DirectProcessing",
   "ProcessingService",
   "ZeroRated",
-  "PracticeProtected"
+  "PracticeProtected",
+  "SpecialZeroRated",
+  "WrongRateInvoice"
  ],
  "doctrines": {
   "docs_not_required": {
@@ -133,11 +139,22 @@
    "sources": [
     "2007두19294"
    ]
+  },
+  "rate_by_statute": {
+   "text": "조세채무는 법률의 규정에 의하여 정해지는 법정채무여서 당사자가 그 내용(세율 등)을 임의로 정할 수 없다",
+   "sources": [
+    "2017다242409",
+    "2005다11848",
+    "2011두20321"
+   ]
   }
  },
  "statutes": [
   "data/statutes/부가가치세법/법률/제11조/index.tsv",
   "data/statutes/부가가치세법/시행령/제24조/index.tsv",
-  "data/statutes/부가가치세법/시행령/제26조/index.tsv"
+  "data/statutes/부가가치세법/시행령/제26조/index.tsv",
+  "kr/조세특례제한법/법률.md 제105조 제5호 (법률 제5584호, 커밋 8ac263faf55)",
+  "kr/부가가치세법/법률.md 제22조",
+  "kr/부가가치세법/시행령.md 제70조 제1항 제5호·제9호"
  ]
 }

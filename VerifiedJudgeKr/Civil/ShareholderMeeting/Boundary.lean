@@ -192,4 +192,107 @@ example : ¬ Subsidiary { World.base with parentShare := some (50, 100), meeting
       · simp only [Option.some.injEq] at hd; subst hd; exact absurd h' (by decide)
   · exact Or.inr ⟨41, 100, rfl, Or.inr ⟨by decide, _, rfl, by decide⟩⟩
 
+/-! ## 2027-01에 더한 규칙: 요건 하나가 빠지면 서지 않고, 반대 결론과 함께 서지 않는다 -/
+
+/-- 아무 사실도 없으면 새 규칙은 하나도 서지 않는다. -/
+example : ¬ ClaimFails World.base ∧ ¬ RegisterStanding World.base ∧ ¬ OmissionHarmless World.base ∧ ¬ MajorHolderOmitted World.base ∧
+    ¬ NoTrace World.base ∧ ¬ Reconfirmed World.base ∧ ¬ NoOfficeLeft World.base ∧ ¬ LiquidatorInterest World.base ∧
+    ¬ RemovedMaySue World.base ∧ ¬ StrayMeeting World.base ∧ ¬ NoHolderMeeting World.base ∧ ¬ Continuation World.base ∧
+    ¬ ChairReplaced World.base ∧ ¬ ActingDefect World.base ∧ ¬ ClassVoteOutside World.base ∧
+    ¬ HoldoverRemoval World.base := by
+  simp [ClaimFails, RegisterStanding, OmissionHarmless, MajorHolderOmitted, HolderStands, NoTrace, Reconfirmed, NoOfficeLeft,
+    LiquidatorInterest, RemovedMaySue, StrayMeeting, NoHolderMeeting, Continuation, ChairReplaced, ActingDefect, ClassVoteOutside,
+    HoldoverRemoval, World.base]
+example : ¬ ProxyRefusal World.base ∧ ¬ ProxyPaperLacking World.base ∧ ¬ ProxyNotAcquisition World.base ∧ ¬ RightsKept World.base ∧
+    ¬ EnjoinedQuorum World.base ∧ ¬ PoolClauseVoid World.base ∧ ¬ PoolOverLimited World.base ∧ ¬ RegisterMinority World.base ∧
+    ¬ EitherRoute World.base ∧ ¬ AgendaBarred World.base ∧ ¬ PayFloor World.base ∧
+    ∀ b, ¬ BenefitRejected World.base b := by
+  simp [ProxyRefusal, ProxyPaperLacking, ProxyNotAcquisition, RightsKept, EnjoinedQuorum, PoolClauseVoid, PoolOverLimited,
+    RegisterMinority, EitherRoute, SecuritiesRoute, MinorityShare, AgendaBarred, PayFloor, BenefitRejected, World.base]
+
+/-- 내세운 지위 가운데 하나라도 규칙이 물리치지 못하면 소의 이익이 없다고 하지 않는다(채권자가 영향을 주장한 경우). -/
+example : ¬ ClaimFails { World.base with
+    claimsAs := some [.shareholder, .creditor], transferee := some true, entry := some .notListed, effectPleaded := some true } := by
+  rintro ⟨l, hl, _, h⟩
+  cases hl
+  have := h .creditor (by simp)
+  simp [CapacityFails] at this
+/-- 회사에서 인수한 사람은 명의개서가 없다는 이유로 물리치지 않는다. -/
+example : ¬ Unregistered { World.base with transferee := some false, entry := some .notListed } := by
+  simp [Unregistered, World.base]
+/-- 주권을 받았는지 모르면 주주가 아니라고 하지 않는다. -/
+example : ¬ NoCert { World.base with certIssued := some true } := by simp [NoCert, World.base]
+/-- 주주명부로 적격이 있다는 결론과 명의개서가 없다는 결론은 함께 서지 않는다. -/
+example (w : World) (h : RegisterStanding w) : ¬ Unregistered w := by
+  rintro ⟨_, h'⟩; rw [h.1] at h'; cases h'
+/-- 인수인으로서 주주권을 행사할 사람에게 통지하지 않은 것은 하자 없는 누락이 아니다. -/
+example (w : World) (h : HolderStands w) : ¬ OmissionHarmless w := by
+  rintro ⟨_, h', _⟩; rw [h.1] at h'; cases h'
+/-- 빠뜨린 주주가 3분의 2에 못 미치면(43%) 서지 않는다. -/
+example : ¬ MajorHolderOmitted { World.base with
+    transferee := some false, priorRegistered := some true, renamedUnproven := some true, unnotified := some true
+    holderShares := some 43, total := some 100 } := by
+  rintro ⟨_, _, h, t, hh, ht, _, hle⟩
+  simp only [Option.some.injEq] at hh ht
+  omega
+/-- 새 결의에 하자가 있으면 앞 결의를 다툴 이익이 없다고 하지 않는다. -/
+example : ¬ Reconfirmed { World.base with ratified := some true, ratifyDefective := True } := by simp [Reconfirmed]
+/-- 청산인이 될 길이 있는 해산과 없는 해산은 함께 서지 않는다. 법원이 청산인을 선임했다는 사실이 없으면 이익이 없다고 하지 않는다. -/
+example (w : World) (h : NoOfficeLeft w) : ¬ LiquidatorInterest w := by
+  rintro ⟨_, _, h', _⟩; rw [h.2.2.1] at h'; cases h'
+example : ¬ NoOfficeLeft { World.base with
+    suitKind := some .declare, matter := some .directorElection, dissolvedBy := some .court } := by
+  simp [NoOfficeLeft, World.base]
+/-- 취소의 소에는 외관이 없다는 규칙을 쓰지 않는다. -/
+example : ¬ NoTrace { World.base with suitKind := some .cancel, trace := some false } := by simp [NoTrace]
+/-- 규칙이 모르는 이익은 물리치지 않는다. -/
+example (w : World) : ¬ BenefitRejected w .other := by rintro ⟨_, _, h⟩; cases h
+
+/-- 새 소집절차나 연기 결의가 있었으면 따로 모인 회합이 아니다. 앞 회의에서 이미 의결한 안건이면 계속회가 아니다. -/
+example : ¬ StrayMeeting { World.base with heldAsNoticed := some false, reconvened := some true, allAgreed := some false } := by
+  simp [StrayMeeting]
+example : ¬ Continuation { World.base with
+    continued := some true, sameAgenda := some true, votedEarlier := some true, gapReasonable := True } := by simp [Continuation]
+/-- 법원의 허가가 있거나 안건이 결산 승인이면 직무대행자의 소집에 이 하자가 없다. -/
+example : ¬ ActingDefect { World.base with
+      convenedByActing := some true, courtLeave := some true, matter := some .directorElection } ∧
+    ¬ ActingDefect { World.base with convenedByActing := some true, courtLeave := some false, matter := some .accounts } := by
+  simp [ActingDefect]
+/-- 임기 중의 이사를 해임한 결의에는 퇴임이사의 규칙이 서지 않는다. -/
+example : ¬ HoldoverRemoval { World.base with matter := some .directorRemoval, beforeTermEnd := some true, holdover := some true } := by
+  simp [HoldoverRemoval]
+
+/-- 위임장 원본의 거부와 원본이 없다는 것은 함께 서지 않는다. -/
+example (w : World) (h : ProxyRefusal w) : ¬ ProxyPaperLacking w := by
+  rintro (h' | h') <;> rw [h.1] at h' <;> cases h'
+/-- 본안에서 졌다는 확정판결이 없으면 가처분을 어긴 표를 세지 않는다. -/
+example : ¬ EnjoinedQuorum { World.base with
+    meetingDate := some 20200101, matter := some .directorElection, total := some 100, present := some 100, castFor := some 60 } := by
+  rintro ⟨h, _⟩; cases h
+/-- 2000. 1. 20.의 결의, 최대주주의 의결권에는 합산조항이 무효라고 하지 않는다. -/
+def pool (l : Bool) (d : Date) : World :=
+  { World.base with matter := some .auditorElection, charterPools := some true, largest := some l, meetingDate := some d }
+example : PoolClauseVoid (pool false 20000121) := ⟨rfl, rfl, rfl, _, rfl, by decide⟩
+example : ¬ PoolClauseVoid (pool false 20000120) ∧ ¬ PoolClauseVoid (pool true 20000121) := by
+  constructor
+  · rintro ⟨_, _, _, d, hd, h⟩
+    simp only [pool, Option.some.injEq] at hd
+    subst hd; exact absurd h (by decide)
+  · rintro ⟨_, _, h, _⟩; cases h
+/-- 주주별 한도: 2009다51820의 제1심이 적은 아홉 사람의 주식으로 세면 886,578주다. 혼자 가진 주주를 3%로 제한한 것은 넘치게 제한한 것이 아니다. -/
+example : cappedSum 10079660 [428584, 622950, 60648, 153260, 14198, 14247, 21988, 17449, 10] = 886578 := by decide
+example : ¬ (302389 < cappedSum 10079660 [428584]) := by decide
+
+/-- 증권거래법의 보유기간을 못 갖췄어도 제366조의 지분이 있으면 서고, 지분이 없으면 어느 길도 서지 않는다. -/
+example (w : World) (h : ¬ MinorityShare w) : ¬ EitherRoute w := by
+  rintro (h' | ⟨h', _⟩) <;> exact h h'
+/-- 정관이 대표이사의 선임을 총회에 맡겼으면 목적사항이 될 수 없다고 하지 않는다(제389조 제1항 단서). -/
+example : ¬ AgendaBarred { World.base with agendaRep := some true, charterGivesRep := some true } := by simp [AgendaBarred]
+
+/-- 하한을 정한 정관이면 보수의 근거가 없다는 결론은 서지 않는다. 총회에 맡기기만 한 정관(blanket)이면 하한의 규칙이 서지 않는다. -/
+example (w : World) (h : PayFloor w) : ¬ PayBarred w := by
+  rintro ⟨_, ⟨hc, _⟩, _⟩
+  rcases hc with hc | hc | ⟨hc, _⟩ <;> rw [h.2] at hc <;> cases hc
+example : ¬ PayFloor { World.base with office := some .director, charterPay := some .blanket } := by simp [PayFloor]
+
 end VJK.Civil.ShareholderMeeting.Boundary

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s25] 원문: "위와 같은 원심판단은 받아들일 수 있고"
 
-**미증명** (rule_gap): 법원은 임차인이 2019. 12. 16. 임차주택의 소유권이전등기를 마쳐 소유자가 됨으로써 그 주민등록이 임대차의 공시방법이 될 수 없게 되어 대항력과 우선변제권을 잃었다고 보았다(보증약관의 면책사유). 규칙에는 임차인의 소유권 취득으로 대항력이 소멸한다는 사유가 없다. OppLost의 lostDate는 임차인이 스스로 주민등록을 옮기거나 점유를 그만둔 날이어서 맞지 않고, 이 사건에는 임차인이 권리를 주장하는 상대방(양수인·경매 매수인·채권자)과 그 권리 취득일도 없어 refDate·rivalDate를 정할 수 없다.
+이 판결이 스스로 세운 법리로 증명함: owner_extinguishes
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임차하는 임대차계약(이하 ‘이 사건 임대차계약’이라 한다)을 체결하였다" -/
   f1 : w.leased = true
@@ -41,6 +41,14 @@ structure Findings (w : World) : Prop where
   f6 : w.registered = some 20180412
   /-- [s13] 원문: "2018. 7. 2. 이 사건 임대차계약서에 확정일자를 받았다" -/
   f7 : w.fixedDate = some 20180702
+  /-- [s18] 원문: "소외 1은 임대차기간 중인 2019. 12. 16. 이 사건 주택에 관하여 2019. 11. 4. 매매를 원인으로 한 소유권이전등기를 마쳤고" -/
+  f8 : w.registrantOwned = some 20191216
+
+theorem holding (w : World) (hf : Findings w) : OppBarred w ∧ PriBarred w := by
+  have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, 20180412, hf.f8, Or.inl hf.f6, by decide⟩
+  exact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,10 +56,11 @@ def model : World :=
     deposit := some 450000000
     site := some .seoul
     registered := some 20180412
-    fixedDate := some 20180702 }
+    fixedDate := some 20180702
+    registrantOwned := some 20191216 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

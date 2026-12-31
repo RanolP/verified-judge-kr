@@ -159,16 +159,36 @@
      "src": "s19",
      "quote": "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상",
      "prop": "w.convenor = some .authorized"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "원고는 피고 회사의 대주주인 소외 1로부터 피고 회사의 총발행주식 40,000주 중 36,000주를 양도담보로 취득하기로 약정하고",
+     "prop": "w.transferee = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "명의개서를 하지 아니한 원고에 대하여",
+     "prop": "w.entry = some .notListed"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "원고에 대하여 주주총회소집통지를 하지 아니하였다고 하여",
+     "prop": "w.unnotified = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "held := some true\nconvenor := some .authorized",
-   "note": "원고는 총발행주식 40,000주 중 16,956주(43%)를 양도담보로 취득했으나 명의개서를 하지 않았다. 명의개서를 거부당했더라도 무효·부존재 사유가 아니라고 했다(s18). 주주명부상 주주에게만 통지했다는 구절은 \"하였다고 하더라도\"라는 가정이다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "명의개서를 하지 않은 양수인에게는 통지하지 않아도 된다는 법리(제337조 제1항)가 규칙에 없다. 통지 범위를 주주 전원으로 옮기는 것은 다툰 점에 대한 법원의 결론을 받는 것이다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "register_entry"
+   ],
+   "model": "held := some true\nconvenor := some .authorized\ntransferee := some true\nentry := some .notListed\nunnotified := some true",
+   "note": "원고는 총발행주식 40,000주 중 16,956주(43%)를 양도담보로 취득했으나 명의개서를 하지 않았다. 명의개서를 거부당했더라도 무효·부존재 사유가 아니라고 했다(s18). 주주명부상 주주에게만 통지했다는 구절은 \"하였다고 하더라도\"라는 가정이다. 원고가 1990년경부터 명의개서를 요구했으나 회사가 응하지 않은 사정(s18)은 무효·부존재사유가 아니라고만 했다. 그 예외를 보지 않은 약한 목표다. 결론을 가르는 것은 제337조 제1항이다.",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "OmissionHarmless w",
+   "proof": "exact ⟨hf.f5, hf.f3, hf.f4⟩"
   },
   {
    "id": "96다32768_32775_32782-2",

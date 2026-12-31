@@ -100,15 +100,26 @@
      "quote": "수증자인 원고 앞으로 증여를 원인으로 한 소유권이전등기가 경료되기 바로 전일에",
      "prop": "w.cause = .gift",
      "note": "s9는 법리와 이 사건 적용이 섞인 문장이다. '이 사건과 같이' 뒤의 사실 구절을 집었다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소유권이전등기가 경료되기 바로 전일에 피담보채무의 변제를 원인으로 말소된 경우",
+     "prop": "w.pledge = some (.goneBefore 1)"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 근저당권이 설정된 재산의 평가 특례(구 상속세법 제9조 제4항, 구 시행령 제5조의2 제3호: 채권최고액과 현황 가액 중 큰 금액)를 증여 전날 말소된 근저당권에도 적용할 수 있는지다. 이 특례(현행 법 제66조)는 규칙으로 옮겨져 있지 않고, Lawful w는 시가 평가와 보충적 평가만 가른다. 판결문에는 증여일, 채권최고액, 과세관청이 쓴 가액을 말하는 구절도 없다.",
-   "model": "act := some .old\ncause := .gift",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "pledge_until_transfer"
+   ],
+   "status": "proved",
+   "model": "act := some .old\ncause := .gift\npledge := some (.goneBefore 1)",
+   "same_case_doctrine": [
+    "pledge_until_transfer"
+   ],
+   "goal": "PledgedProperty w",
+   "proof": "have ho : OldLaw w := by simp [OldLaw, hf.f1]\nexact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩",
+   "note": "89누7481(같은 날 말소)을 바로 전날 말소까지 넓힌 것은 이 판결이 스스로 말한 법리다. 특별한 사정이 없다는 점은 목표에 넣지 않았다."
   }
  ]
 }

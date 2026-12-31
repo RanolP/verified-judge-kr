@@ -102,8 +102,14 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "가, 나동 건물을 다동 건물 및 창고, 소각장 등과 분리하여",
-     "prop": "w.ground = .otherListed"
+     "quote": "한 울타리 안에 있고",
+     "prop": "w.sameBoundary = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "각 건물은 상당한 거리를 두고 있고 서로간의 연결통로도 없으며",
+     "prop": "w.buildingsAdjacent = some false"
     }
    ],
    "assessments": [],
@@ -111,11 +117,15 @@
     "src": "s12",
     "quote": "위에서 본 법리에 따른 것으로 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대 전용 부동산의 요건(건물별 판정, 직접 사용 10% 기준)과 차입금 과다 법인 요건(구 법 제18조의3 제2항) 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 참·거짓이 정해지지 않는다.",
-   "model": "ground := .otherListed",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "sameBoundary := some true\nbuildingsAdjacent := some false",
+   "same_case_doctrine": [],
+   "goal": "JudgedPerBuilding w",
+   "proof": "exact Or.inl hf.f2",
+   "doctrines_used": [
+    "per_building"
+   ],
+   "note": "다툰 점(건물별로 판정하는가)만 증명했다. 가·나동의 직접 사용 비율과 차입금 과다 법인 요건은 판결문에 없어 목표에 넣지 않았다."
   }
  ]
 }

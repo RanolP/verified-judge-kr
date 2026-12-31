@@ -27,7 +27,8 @@ import VerifiedJudgeKr.Basic
 * 이월결손금 공제 특례, 상속세·증여세 "안 날부터 1년" 특례, 제2항(현 제6항) 제1호 밖의 특례
   (연동 과세기간, 상호합의, 경정청구 2개월, 명의대여·실질귀속자 등).
 * 원천징수의무자에게 부과하는 국세의 기간(기산일 규칙만 있다).
-* 세법별 신고기한 계산(소득세 다음 연도 5. 31., 부가가치세 과세기간 종료 후 25일 등): 신고기한은 사실 필드로 받는다.
+* 세법별 신고기한 계산(소득세 다음 연도 5. 31. 등): 신고기한은 사실 필드로 받는다. 본세와 따로 부과하는
+  부가가치세 가산세만 과세기간에서 신고기한을 센다(`vatDueOn`).
 -/
 
 namespace VJK.NTS.Limitation
@@ -105,6 +106,14 @@ inductive Flaw
   | other
   deriving Repr, DecidableEq
 
+/-- 부가가치세 과세기간의 앞뒤(부가가치세법 제3조 제1항, 2013. 7. 1.부터 제5조 제1항). -/
+inductive VatHalf
+  /-- 제1기: 1. 1.~6. 30. -/
+  | first
+  /-- 제2기: 7. 1.~12. 31. -/
+  | second
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점(한 납세자, 한 세목·과세기간, 한 처분)의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만 말한다. -/
 structure World where
@@ -127,6 +136,11 @@ structure World where
   permitValidYear : Option Nat
   -- 그 소득세가 종업원 등의 주식매수선택권 행사이익에 대한 것이면 그 행사일.
   optionOn : Option Date
+  -- (부가가치세 가산세) 그 가산세가 어느 해 제몇 기분인지. 폐업으로 일찍 끝난 과세기간, 간이과세자의 1년 과세기간,
+  -- 외국법인은 여기에 적지 않는다(신고기한이 다르다). 적지 않으면 none이다.
+  vatPeriod : Option (Nat × VatHalf)
+  -- 그날이 공휴일·토요일·근로자의 날 등이어서 신고기한이 다음 날로 넘어가는 날인지(국세기본법 제5조 제1항의 달력 사실).
+  closed : Date → Bool
   -- 처분
   -- 부과처분(납세고지)일. 원천납세의무자의 소득세가 소멸했는지를 따지는 쟁점에서는 소득금액변동통지일.
   assessed : Date
@@ -193,7 +207,7 @@ def nextDay (d : Date) : Date :=
 /-! ## 기산일: 국세를 부과할 수 있는 날
 
 시행령 제12조의3(1985~1990년은 제12조의2, 대통령령 제11577호 신설·제13192호로 조 이동).
-이 파일이 쓰는 세 규칙(신고기한 다음 날, 원천징수 납부기한 다음 날, 연장·추징)은 1985년 신설 때부터 현행까지 있다
+이 파일이 쓰는 규칙(신고기한 다음 날, 원천징수 납부기한 다음 날, 연장·추징)은 1985년 신설 때부터 현행까지 있다
 (`docs/nts26/versions.md`의 시행령 표). -/
 
 /-- 과세표준과 세액을 신고하는 국세다(시행령 제12조의3 제1항 제1호). 이 파일은 아래 세목만 그렇다고 본다. -/
@@ -210,6 +224,20 @@ def Main (w : World) : Prop := w.levy = .principal ∨ w.levy = .filingPenalty
 영세율과세표준 과소신고가산세(2024두57262). -/
 def Separate (w : World) : Prop :=
   w.levy = .falseRegistration ∨ w.levy = .proofReceipt ∨ w.levy = .zeroRateReport
+
+/-- 부가가치세 확정신고기한(공휴일 연장 전): 과세기간이 끝난 뒤 25일
+(부가가치세법 제19조 제1항, 2013. 7. 1.부터 제49조 제1항. 과세기간은 `VatHalf`). -/
+def vatDue (y : Nat) : VatHalf → Date
+  | .first => y * 10000 + 725
+  | .second => (y + 1) * 10000 + 125
+
+/-- 기한이 쉬는 날이면 그 다음 날로 넘어간다(국세기본법 제5조 제1항). `k`일까지만 넘긴다. -/
+def openDay (closed : Date → Bool) : Nat → Date → Date
+  | 0, d => d
+  | k + 1, d => if closed d = true then openDay closed k (nextDay d) else d
+
+/-- 부가가치세 확정신고기한. 쉬는 날이 14일 넘게 이어지는 일은 없다고 본다. -/
+def vatDueOn (w : World) (y : Nat) (h : VatHalf) : Date := openDay w.closed 14 (vatDue y h)
 
 /-- `d`가 그 국세를 부과할 수 있는 날이다. -/
 inductive StartsOn (w : World) : Date → Prop
@@ -228,6 +256,12 @@ inductive StartsOn (w : World) : Date → Prop
   확정적으로 유효가 된 다음 해 5. 1.~5. 31.이 확정신고기간이다. 기간은 그 다음 날(6. 1.)부터다(2001두9776). -/
   | permit (y : Nat) : w.liable = .taxpayer → Main w → w.tax = .income → w.startShift = none →
       w.permitValidYear = some y → StartsOn w ((y + 1) * 10000 + 601)
+  /-- 제1항 제1호, 국세기본법 제47조 제2항(가산세는 해당 의무가 규정된 세법의 해당 국세의 세목으로 한다):
+  본세와 따로 부과하는 가산세(`¬ Main w`)도 신고하는 국세의 세목이므로 그 국세의 신고기한 다음 날부터다
+  (2016두62726 s17·s21이 명의위장등록가산세에, 2024두57262의 원심이 영세율과세표준 과소신고가산세에 이렇게 셌다).
+  부가가치세 가산세에만 쓰고, 신고기한은 과세기간에서 법으로 센다(`vatDueOn`). -/
+  | penaltyVat (y : Nat) (h : VatHalf) : w.liable = .taxpayer → ¬ Main w → w.tax = .vat →
+      w.startShift = none → w.vatPeriod = some (y, h) → StartsOn w (nextDay (vatDueOn w y h))
 
 /-! ## 기간의 길이를 정하는 요건 -/
 
@@ -377,6 +411,35 @@ theorem startsOn_filing (w : World) (due d : Date) (hl : w.liable = .taxpayer) (
   rw [hd, hn] at h
   exact h
 
+/-- `d`의 `j`일 뒤. -/
+def addDays : Nat → Date → Date
+  | 0, d => d
+  | j + 1, d => addDays j (nextDay d)
+
+/-- 쉬는 날로 넘어간 기한은 원래 기한에서 `k`일 안에 있다. -/
+theorem openDay_eq_addDays (c : Date → Bool) : ∀ (k : Nat) (d : Date), ∃ j : Fin (k + 1), openDay c k d = addDays j.1 d
+  | 0, _ => ⟨⟨0, by omega⟩, rfl⟩
+  | k + 1, d => by
+    unfold openDay
+    split
+    · obtain ⟨j, hj⟩ := openDay_eq_addDays c k (nextDay d)
+      exact ⟨⟨j.1 + 1, by omega⟩, hj⟩
+    · exact ⟨⟨0, by omega⟩, rfl⟩
+
+/-- 달력(쉬는 날)이 어떻든 부가가치세 가산세의 기산일은 `lo`와 `hi` 사이다. `hj`는 `by decide`로 보인다. -/
+theorem vatStart_between (w : World) (y : Nat) (h : VatHalf) (lo hi : Date)
+    (hj : ∀ j : Fin 15, lo ≤ nextDay (addDays j.1 (vatDue y h)) ∧ nextDay (addDays j.1 (vatDue y h)) ≤ hi) :
+    lo ≤ nextDay (vatDueOn w y h) ∧ nextDay (vatDueOn w y h) ≤ hi := by
+  obtain ⟨j, e⟩ := openDay_eq_addDays w.closed 14 (vatDue y h)
+  unfold vatDueOn
+  rw [e]
+  exact hj j
+
+/-- 원래 기한이 쉬는 날이 아니면 그날이 기한이다. -/
+theorem vatDueOn_open (w : World) (y : Nat) (h : VatHalf) (hc : w.closed (vatDue y h) = false) :
+    vatDueOn w y h = vatDue y h := by
+  simp [vatDueOn, openDay, hc]
+
 /-- 부정행위가 없으면 포탈 요건을 갖추지 못한다. -/
 theorem not_fraudEvasion_of_no_act (w : World) (h : ¬ w.fraudAct) : ¬ FraudEvasion w :=
   fun f => h f.1
@@ -514,6 +577,8 @@ theorem not_expired_and_within (w : World) : ¬ (Expired w ∧ Within w) := by
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
+  vatPeriod := none
+  closed := fun _ => false
   permitValidYear := none
   optionOn := none
   classBWage := False

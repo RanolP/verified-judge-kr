@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s25] 원문: "위 피고들은 망 김 학근의 소송수계인인 원고들에 대하여 임대차의 효력으로써 대항할 수 없음이"
 
-**미증명** (rule_gap): 법원은 법률 제3379호 부칙 제2항 단서(법 시행 전에 물권을 취득한 제3자에게는 제3조의 효력이 없다)를 적용하고, 법 시행 전인 1980. 8. 19. 가등기를 마치고 시행 후 본등기를 한 사람을 시행 전 물권취득자와 같이 보아 대항력을 부정했다. 규칙에는 이 단서(NotPreActProvisional, provisionalDate)가 있으나, 이 대장은 가등기일 1980. 8. 19.를 전제로 옮기지 않았고 ¬ Opposable w를 증명하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: preact_provisional
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "위 건물의 당시 소유자와 채권적 전세계약을 체결하고" -/
   f1 : w.leased = true
@@ -35,14 +35,23 @@ structure Findings (w : World) : Prop where
   f3 : w.rival = .transferee
   /-- [s23] 원문: "1981.12.15 위 가등기에 기한 본등기를 마친 사실" -/
   f4 : w.rivalDate = some 19811215
+  /-- [s23] 원문: "1980.8.19 소유권이전청구권보전의 가등기를 마친후 1981.12.15 위 가등기에 기한 본등기를 마친 사실" -/
+  f5 : w.provisionalDate = some 19800819
+
+theorem holding (w : World) (hf : Findings w) : ¬ Opposable w := by
+  intro ⟨⟨_, _, _, _, _, hp⟩, _⟩
+  exact absurd (hp (Or.inl hf.f3) 19800819 hf.f5) (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rivalDate := some 19811215 }
+    rivalDate := some 19811215
+    provisionalDate := some 19800819 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

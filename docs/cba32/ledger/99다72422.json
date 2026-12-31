@@ -219,15 +219,32 @@
      "src": "s12",
      "quote": "소외 노조와 피고 회사 대표이사 사이에 이루어진 위 1998. 6. 17. 자 약정",
      "prop": "w.concludedOn = some 19980617"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "피고 회사에 대한 회사정리절차가 진행 중 소외 노조와 피고 회사 대표이사 사이에 이루어진",
+     "prop": "w.employerSigner = some .ceoInReorg"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "달리 관리인의 추인이나 정리법원의 허가가 있었다고 볼 자료도 기록상 찾아볼 수 없으므로",
+     "prop": "w.receiverApproval = some false",
+     "note": "필드는 추인·허가가 인정되는지를 말한다. 없었다고 단정하는 것이 아니다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙에는 회사정리절차가 개시되면 사용자 쪽 체결권한이 관리인에게 전속하고 대표이사는 권한이 없다는 법리(회사정리법 제53조 제1항)가 없다. 대표이사에게 체결권한이 있는지가 바로 다툰 점이어서 employerSigner = unauthorized를 사실로 받으면 결론을 전제로 삼는 것이 된다. 판결문이 말하는 사실은 정리절차 진행 중 대표이사가 약정했고 관리인의 추인·정리법원의 허가를 볼 자료가 없다는 것인데 이를 옮길 어휘도 없다.",
-   "model": "concludedOn := some 19980617",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "receiver_only"
+   ],
+   "status": "proved",
+   "model": "concludedOn := some 19980617\nemployerSigner := some .ceoInReorg\nreceiverApproval := some false",
+   "same_case_doctrine": [
+    "receiver_only"
+   ],
+   "goal": "ReceiverDefect w",
+   "proof": "exact ⟨hf.f2, hf.f3⟩"
   }
  ]
 }

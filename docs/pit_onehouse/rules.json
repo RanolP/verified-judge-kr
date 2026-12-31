@@ -13,13 +13,20 @@
    "Single w",
    "PeriodOk w",
    "Single w ∧ PeriodOk w",
-   "WholeHouse w"
+   "WholeHouse w",
+   "OneHouseByHousehold w",
+   "DeemedOwnerOther w"
   ],
   "taxable": [
    "¬ OneHouse w",
    "¬ OneHouse w ∧ ¬ OneHouseExcused w",
    "Luxury w",
-   "MixedExcluded w"
+   "MixedExcluded w",
+   "SplitSoldFirst w",
+   "LandShort w",
+   "RightDenied w",
+   "InheritedSaleBarred w",
+   "¬ OneHouse w ∧ RightSaleDenied w"
   ],
   "excessOnly": [
    "ExcessOnly w",
@@ -34,7 +41,10 @@
   "Single w ∧ PeriodOk w",
   "WholeHouse w",
   "HighPrice w",
-  "WholeHouse w ∧ HighPrice w"
+  "WholeHouse w ∧ HighPrice w",
+  "DeemedOwnerOther w",
+  "RightDenied w",
+  "InheritedSaleBarred w"
  ],
  "conclusion_ko": {
   "exempt": "1세대1주택으로 비과세한다",
@@ -108,7 +118,18 @@
   "Luxury",
   "HighPrice",
   "ExcessOnly",
-  "OneHouseExcused"
+  "OneHouseExcused",
+  "SpecialGate",
+  "OneHouseByHousehold",
+  "SplitSoldFirst",
+  "MaxShare",
+  "DeemedOwner",
+  "DeemedOwnerOther",
+  "RightDenied",
+  "RightSaleDenied",
+  "householdHouses",
+  "InheritedSaleBarred",
+  "LandShort"
  ],
  "doctrines": {
   "temp_move_in": {
@@ -237,6 +258,52 @@
    "text": "수용 뒤 남은 부수토지는 기한이 지나면 기한 안에 양도하지 못한 부득이한 사유(처분 제한)가 있어도 비과세 대상이 아니다",
    "sources": [
     "2013두12782"
+   ]
+  },
+  "household_unit": {
+   "text": "1세대 1주택의 소유·거주요건은 1세대를 단위로 본다. 세대원 사이의 증여 등으로 소유자가 달라져도 그 전후를 통하여 1세대를 구성하는 이상 소유자별로 따로 보지 않는다",
+   "sources": [
+    "94누15530"
+   ]
+  },
+  "split_sold_first": {
+   "text": "1주택을 둘 이상으로 나누어 양도하면 남는 건물에 주택 부분이 있는 한 먼저 양도한 부분은 1세대1주택으로 보지 않는다(구 시행규칙 제6조 제2항 본문 후단)",
+   "sources": [
+    "80누165",
+    "84누553",
+    "97누19199"
+   ]
+  },
+  "co_heir_house_sold": {
+   "text": "구 시행령 제15조 제14항(공동상속주택의 소유자 판정)은 공동상속주택 자체를 양도하는 경우에도 적용된다",
+   "sources": [
+    "97누13306"
+   ]
+  },
+  "right_sale_other_right": {
+   "text": "구 시행령 제155조 제16항의 \"양도일 현재 다른 주택이 없는 경우\"는 다른 조합원입주권도 없는 경우를 말한다",
+   "sources": [
+    "2010두13807"
+   ]
+  },
+  "inherit_same_household": {
+   "text": "상속개시 당시 피상속인과 1세대를 구성하던 상속인이 상속받은 주택에는 동거봉양 합가의 단서에 해당하는 경우 등이 아니면 상속주택·공동상속주택 특례를 적용하지 않는다",
+   "sources": [
+    "2023두53799",
+    "2021구단7055"
+   ]
+  },
+  "spouse_same_household": {
+   "text": "거주자의 배우자는 배우자라는 사실만으로 거주자와 1세대를 구성한다",
+   "sources": [
+    "97누19465",
+    "2004누662"
+   ]
+  },
+  "land_one_year": {
+   "text": "구 시행령 제15조 제1항의 1년 이상 소유·거주는 주택과 부수토지를 각 1년 이상 소유하고 1년 이상 거주하는 것을 말한다",
+   "sources": [
+    "91누5693"
    ]
   }
  },

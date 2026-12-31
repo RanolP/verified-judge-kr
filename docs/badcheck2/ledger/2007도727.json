@@ -919,16 +919,38 @@
      "src": "s10",
      "quote": "그 수표들이 발행된 후에",
      "prop": "w.act = some .delivered"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "그 수표들이 발행된 후에 교체된 대표이사인 위 공소외인에 의해 피고인의 위임이나 동의 없이",
+     "prop": "w.role = some .corpSigner"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "교체된 대표이사인 위 공소외인에 의해 피고인의 위임이나 동의 없이 그 발행일자가 정정되었고",
+     "prop": "w.correctedByOther = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "그 정정 전의 발행일자로부터 기산된 지급제시기간 내에 지급제시가 이루어지지 아니하였으므로",
+     "prop": "w.withinOriginal = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "act := some .delivered",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 피고인의 위임·동의 없이 정정된 수표의 제시기간을 정정 전 발행일부터 세는지가 다툰 점이다. 규칙은 제시 당시 적힌 발행일(faceDate)로 세며, 발행인의 동의 없는 정정을 무시한다는 s9의 법리가 없다. 날짜도 없어 제시기간을 쓰려면 법원의 결론(withinPeriod)을 받아야 한다.",
-   "note": "수표목록Ⅰ 순번 1, 3, 4 수표다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "unauthorized_correction"
+   ],
+   "model": "act := some .delivered\nrole := some .corpSigner\ncorrectedByOther := some true\nwithinOriginal := some false",
+   "status": "proved",
+   "note": "이 판결의 일반 법리(s9)로 증명했다. 전에는 어느 발행일부터 셀지를 법원의 결론(withinPeriod)으로 받아야 해서 순환이었으나, 이제 정정 전 날짜를 기준으로 한 사실(f5)과 위임·동의 없는 정정(f4)만 받는다. f3은 수표를 발행할 때 피고인이 대표이사였고 그 뒤 교체되었다는 뜻으로 읽었다.",
+   "same_case_doctrine": [
+    "unauthorized_correction"
+   ],
+   "goal": "¬ Offense w",
+   "proof": "exact not_offense_of_lateBeforeCorrection w hf.f1 ⟨hf.f3, hf.f4, hf.f5⟩"
   },
   {
    "id": "2007도727-2",

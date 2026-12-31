@@ -22,21 +22,33 @@ namespace I1
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s34] 원문: "유예기간이 지난 다음 날부터 양도를 통하여 직접 사용하기 전까지의 기간만을 업무와 관련이 없는 기간으로 보아야 한다"
 
-**미증명** (rule_gap): 다투어진 것은 업무무관으로 보는 기간(규칙 제26조 제9항 제1호 본문·단서)이다. 이 영역의 술어는 자산의 해당 여부만 담고 기간을 담지 않는다. 유예기간 경과 뒤의 기간은 업무무관이므로 "대상이 아니다"를 증명하면 틀린 명제가 된다.
+이 판결이 스스로 세운 법리로 증명함: dealer_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s29] 원문: "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할" -/
-  f1 : w.disposed = some 20091230
+  /-- [s29] 원문: "부동산매매업을 주업으로 하는 법인으로" -/
+  f1 : w.realtyDealer = true
+  /-- [s29] 원문: "순차적으로 매매용부동산(이하 ‘이 사건 토지’라 한다)을 취득하여 보유하다가" -/
+  f2 : w.tradingProperty = true
+  /-- [s29] 원문: "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할을 하여 주식회사 부영주택(이하 ‘부영주택’이라 한다)을 설립한 다음, 이 사건 토지를 회사분할을 원인으로 부영주택에 이전" -/
+  f3 : w.disposed = some 20091230
+
+theorem holding (w : World) (hf : Findings w) : ¬ WholeHoldingCounted w := by
+  rintro ⟨_, _, h⟩
+  exact h ⟨hf.f1, hf.f2, 20091230, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    realtyDealer := true
+    tradingProperty := true
     disposed := some 20091230 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

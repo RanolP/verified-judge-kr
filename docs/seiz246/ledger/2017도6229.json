@@ -88,18 +88,34 @@
    "old_expect": null,
    "old_note": "",
    "court_conclusion": "exempt",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "산업재해보상보험법 제52조의 휴업급여를 받을 권리",
+     "prop": "w.kind = some .workersComp"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "장차 지급될 휴업급여 수령계좌를",
+     "prop": "w.paidOut = some false"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: special 조항에 필요한 banInForce = some true의 구절은 \"같은 법 제88조 제2항에 의하여 압류가 금지되는 채권\"뿐이고, 이것은 압류금지채권이라는 결론과 같은 말이다. kind = publicPension도 다른 법률이 압류를 금지한 급여라는 뜻이라 함께 옮기지 않았다. 판결이 실제로 다룬 쟁점, 곧 예금계좌에 입금되기 전까지는 압류금지가 이어지고 수령계좌를 바꾸어도 강제집행면탈이 아니라는 법리(s9)는 규칙에 없다.",
-   "note": "s11이 정당하다고 한 원심 판단은 휴업급여를 받을 권리가 압류금지채권이라 강제집행면탈죄의 객체가 아니라는 것(s10)이다. 범죄 성립 여부는 영역 밖이다.",
+   "doctrines_used": [
+    "evasion_object"
+   ],
+   "status": "proved",
+   "note": "s11이 정당하다고 한 원심 판단(s10)의 핵심, 곧 휴업급여를 받을 권리가 강제집행면탈죄의 객체가 아니라는 것까지 증명한다. 압류금지는 산업재해보상보험법 제88조 제2항의 문언, 객체의 요건은 2006도8721·2010도4129의 법리다. 범죄의 다른 요건은 말하지 않는다.",
    "conclusion": {
     "src": "s11",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "NotEvasionObject w",
+   "proof": "exact ⟨ExemptScope.workersComp hf.f1, hf.f2⟩",
+   "model": "kind := some .workersComp\npaidOut := some false"
   }
  ]
 }

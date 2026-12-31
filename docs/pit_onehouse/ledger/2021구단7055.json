@@ -294,37 +294,29 @@
      "name": "f4",
      "src": "s11",
      "quote": "1서울 종로구 (주소 1 생략)1991. 9. 30.원고2014. 6. 30.○○동 주택2서울 양천구 (주소 2 생략)1992. 9. 5.원고(1/2), 아들 소외 2(1/2) (소외 2 거주)보유 중",
-     "prop": "w.others = [{ how := .inherited, acquired := some 20130223, disposed := some 20140630 }, { how := .inherited, acquired := some 20130223 }]",
-     "note": "순번 1(○○동 주택: 원고 단독 상속, 2014. 6. 30. 양도)과 순번 2(이 사건 공동상속주택: 원고 1/2 지분, 보유 중)다. 둘 다 원고가 상속받은 것이고(s9 '배우자(소외 1)는 2013. 2. 23. 사망하였고, 상속인들의 협의분할에 의해 원고는 아래와 같이 상속받은 후'), 취득일은 상속개시일(사망일) 2013. 2. 23.로 적었다. 표의 1991. 9. 30.·1992. 9. 5.는 피상속인의 취득일이다. 소유자는 원고(owner 기본값 .self)로 적었다: 공동상속주택의 아들 지분 1/2은 어휘로 옮기지 못했다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s31",
-     "quote": "원고가 피상속인과 동일세대인 이상 이 사건 특례조항이 적용되지 않기는 마찬가지이다",
-     "prop": "¬ w.specialApplies { how := .inherited, acquired := some 20130223 }",
-     "note": "이 사건 특례조항은 구 시행령 제155조 제3항(공동상속주택)이다."
+     "prop": "∃ d, w.others = [{ how := .inherited, acquired := some 20130223, disposed := some 20140630, decedent := d }, { how := .inherited, acquired := some 20130223, decedent := d }]",
+     "note": "표의 순번 1(2014. 6. 30. 양도)과 순번 2(보유 중인 공동상속주택). 상속개시일은 s9의 2013. 2. 23.이다. 피상속인이 누구인지는 f5가 정한다. 농어촌주택·장기임대주택 등이라는 인정은 없다(서울 소재)."
     },
     {
-     "name": "a2",
-     "src": "s36",
-     "quote": "이 사건에서 원고와 피상속인은 동일세대인 경우이므로 위 제2항이 적용되지 아니한다",
-     "prop": "¬ w.specialApplies { how := .inherited, acquired := some 20130223 }",
-     "note": "제155조 제2항(상속주택)도 적용되지 않는다는 판단이다. specialApplies는 제2항·제3항을 함께 가리키므로 두 판단을 모두 적었다."
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고의 배우자(소외 1)는 2013. 2. 23. 사망하였고",
+     "prop": "∀ o, o ∈ w.others → o.how = .inherited → o.decedent = some .spouse"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "transfer := some 20191115\nothers := [{ how := .inherited, acquired := some 20130223, disposed := some 20140630 }, { how := .inherited, acquired := some 20130223 }]",
-   "note": "판결문 s30(양도주택은 상속받은 주택)과 취득일은 쓰지 않았다. s31·s36의 특례 부적용 판단은 assessments에 남긴다.",
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 사건의 다툼은 상속개시 당시 피상속인과 동일세대인 상속인에게 상속주택·공동상속주택 특례(시행령 제155조 제2항·제3항)가 적용되는지 하나다. 그 요건을 옮긴 규칙이 없고, 판단 전제(a1·a2)는 그 다툼에 대한 답(특례 부적용) 그 자체라서 ¬ OneHouse w까지 올리지 않는다(상급심 2023두53799-1과 같은 기준). 공동상속주택이 주택 수에 들어간다는 것(¬ Alone w)만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ Alone w",
-    "proof": "intro h\nrefine h { how := .inherited, acquired := some 20130223 } (by simp [hf.f4]) ⟨Or.inl rfl, by simp [IsHouse], fun t ht => ?_⟩\nrw [hf.f2] at ht\ncases ht\nsimp [Holding.heldAt]"
-   }
+   "assessments": [],
+   "doctrines_used": [
+    "inherit_same_household",
+    "spouse_same_household"
+   ],
+   "status": "proved",
+   "model": "transfer := some 20191115\nothers := [{ how := .inherited, acquired := some 20130223, disposed := some 20140630, decedent := some .spouse }, { how := .inherited, acquired := some 20130223, decedent := some .spouse }]",
+   "note": "특례 부적용 판단(s31·s36)은 전제로 쓰지 않았다. 상속개시 당시 1세대였다는 것은 피상속인이 배우자라는 사실에서 끌어냈다. 근거 법리(2023두53799)는 같은 사건의 상고심 판결이다.",
+   "same_case_doctrine": [
+    "inherit_same_household"
+   ],
+   "goal": "¬ OneHouse w",
+   "proof": "obtain ⟨d, hl⟩ := hf.f4\nhave hd := hf.f5 { how := .inherited, acquired := some 20130223, decedent := d } (by simp [hl]) rfl\nsimp at hd\nsubst hd\nhave hm : ({ how := .inherited, acquired := some 20130223, decedent := some .spouse } : Holding) ∈ w.others := by simp [hl]\napply not_oneHouse_of_not_single\nrintro (h | ⟨o, ⟨_, _, hu⟩, h⟩)\n· exact h _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n· have he := hu _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n  subst he\n  revert h\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, hf.f1, hf.f2, plusYears, plusMonths]"
   }
  ]
 }

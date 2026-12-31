@@ -128,16 +128,32 @@
      "src": "s16",
      "quote": "채권자인 원고들의",
      "prop": "w.plaintiff = some .creditor"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "채권자인 원고들의 권리나 법적지위가 현실적으로 직접 어떠한 구체적인 영향을 받았다고도 할 수 없으니, 이 점에 관한 원고들의 청구는 배척되고",
+     "prop": "w.claimsAs = some [.creditor]"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "원고들은 주주총회의 결의에 의하여 구체적으로 어떤 권리나 법적지위를 침해 당하였거나 또는 직접적으로 무슨 영향을 받게 되었는지를 주장하지 아니하였을 뿐 아니라",
+     "prop": "w.effectPleaded = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "plaintiff := some .creditor",
-   "note": "f1에서 StandingBad가 나오지만 목표로 쓰지 않았다. StandingBad는 취소의 소의 원고적격이고, 이 판결은 부존재확인의 소에서는 채권자도 원고가 될 수 있다고 하면서 확인의 이익이 없다고 했다. 원고들이 주주가 아니라는 판단(위조된 주권)은 주주권 귀속의 문제라 쟁점으로 넣지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "회사 채권자는 총회결의가 그 권리나 법적 지위를 구체적으로 침해하고 직접 영향을 미치는 때에만 부존재확인의 이익이 있다는 법리가 규칙에 없다(NoInterest는 후임 임원이 선임된 경우만 다룬다).",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "creditor_interest"
+   ],
+   "model": "plaintiff := some .creditor\nclaimsAs := some [.creditor]\neffectPleaded := some false",
+   "note": "f1에서 StandingBad가 나오지만 목표로 쓰지 않았다. StandingBad는 취소의 소의 원고적격이고, 이 판결은 부존재확인의 소에서는 채권자도 원고가 될 수 있다고 하면서 확인의 이익이 없다고 했다. 원고들이 주주가 아니라는 판단(위조된 주권)은 주주권 귀속의 문제라 쟁점으로 넣지 않았다. 법원은 주장이 없다는 것과 함께 결의의 내용(임원 선임, 상호·목적 변경)으로도 영향을 받았다고 할 수 없다고 했다. 앞의 것만으로 증명했다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "creditor_interest"
+   ],
+   "goal": "ClaimFails w",
+   "proof": "exact ⟨_, hf.f2, by simp, by simp [CapacityFails, hf.f3]⟩"
   }
  ]
 }

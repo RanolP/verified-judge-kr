@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 중과하지 않는다
 [s34] 원문: "원고 회사의 이건 부동산취득등기는 위 소외 회사의 합병을 원인으로 한 승계취득에 해당되어 중과세 대상에서 제외됨에도 불구하고"
 
-**미증명** (rule_gap): 법원은 합병을 원인으로 한 공장의 승계취득으로 인한 부동산등기는 등록세 중과 대상에서 제외되고, 이를 제138조 제1항 제3호 후단의 등기로 보아 중과할 수도 없다고 했다. 규칙에는 공장의 승계취득 제외(구 시행령 제84조의2 제2항 제1호, 제102조 제3항, 구 시행규칙 제47조·제55조)가 없고, 합병 제외(MergerExcluded)는 2002. 1. 1. 이후 기존법인끼리의 합병만 옮겼다(rules_notes §2, §4). 처분의 근거가 제3호 후단(metroCorp)이라 ¬ factoryNew로는 ¬ Heavy를 끌어낼 수 없다. 원고 설립지(대도시 안인지), 취득일, 용도(ownUse)에 관한 인정 구절도 없어 규칙으로 반대 결론이 나오지도 않는다.
+이 판결이 스스로 세운 법리로 증명함: factory_takeover
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "동법 제138조 제1항 제3호 후단의 부동산취득등기에 해당된다고 보아 피고가 동 법조에 정하여진 바에 따른 중과세율을 적용하여 한 이건 과세처분" -/
   f1 : w.basis = .metroCorp
@@ -47,11 +47,13 @@ structure Findings (w : World) : Prop where
   f9 : w.decreeAsOf = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.lawBefore = none
+  /-- [s8] 원문: "동종의 사업을 하던 기존사업체인 소외 경남화학공업주식회사를 흡수 합병하면서 현재의 상호로 변경하고 동년 9.5 위 소외 회사의 소유로서 승계취득한 서울특별시에 소재하는 원심판결 첨부 별지목록 기재의 공장 및 그 부속토지" -/
+  f11 : w.factoryOrigin = some .merger
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s34] 원문: "원고 회사의 이건 부동산취득등기는 위 소외 회사의 합병을 원인으로 한 승계취득에 해당되어" -/
-  a1 : ¬ w.factoryNew
+theorem holding (w : World) (hf : Findings w) : Removed w := by
+  exact Or.inl ⟨hf.f2, Or.inr ⟨19780905, by simp [taxDate, hf.f2, hf.f6], by decide⟩, Or.inr hf.f11⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -59,10 +61,11 @@ def model : World :=
     eventDate := some 19761202
     mergerDate := some 19780810
     regDate := some 19780905
-    propPlace := some .seoul }
+    propPlace := some .seoul
+    factoryOrigin := some .merger }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

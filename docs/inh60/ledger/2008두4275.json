@@ -163,13 +163,29 @@
      "quote": "피고는 상증법 시행령 제56조 제1항 제1호의 가액에 의한 순손익가치에 따라 이 사건 주식을 평가하여 이 사건 상속세 부과처분을 한 사실",
      "prop": "w.method = .supplementary",
      "note": "원심 인정사실이고 상고이유로 다투어지지 않았다(s15에서 원심 판단 수긍)."
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "피고는 상증법 시행령 제56조 제1항 제1호의 가액에 의한 순손익가치에 따라 이 사건 주식을 평가하여",
+     "prop": "w.profitBasis = some .pastThreeYears"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 순손익가치를 시행령 제56조 제1항 제1호의 산식(평가기준일 전 3개 사업연도)으로 산정한 것이 적법한지다. 규칙은 시행령 제54조·제56조의 산식을 옮기지 않고 suppApplied 하나로만 받는다. 법원의 판단(s14: 제1호의 가액에 의한 순손익가치에 따라 평가한 것은 합리적인 방법으로서 적법하다)은 산식 선택에 관한 것이고, 같은 판결의 제3점은 같은 평가의 순손익액 산정(퇴직급여충당금 과소계상액)에 법리오해가 있다고 했으므로 '보충적 평가방법을 법령대로 적용했다'(suppApplied) 전체로 옮기면 구절보다 넓다. 시가를 산정하기 어렵다는 점을 말하는 인정사실·판단 구절도 없다.",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20020914\nasset := .unlistedShare\nmethod := .supplementary",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20020914\nasset := .unlistedShare\nmethod := .supplementary\nprofitBasis := some .pastThreeYears",
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "부관훼리가 상증법 시행규칙 제17조의3 제1항 각 호의 어느 하나에 해당한다고 볼 증거도 없으므로",
+     "prop": "¬ w.atypicalYears"
+    }
+   ],
+   "goal": "ProfitBasisRight w",
+   "proof": "exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, by rw [hf.f3]; decide, hf.f4, hf.f6, ha.a1⟩",
+   "doctrines_used": [],
+   "note": "산식 선택만이다. 순손익액 산정의 잘못(쟁점 3)은 따로다. 중심으로 다툰 것은 상속개시일이 속한 사업연도의 순손익을 넣어야 하는지이고, 규칙 제17조의3 사유가 없다는 판단은 증거가 없다는 원심 판단을 전제로 받았다."
   },
   {
    "id": "2008두4275-3",

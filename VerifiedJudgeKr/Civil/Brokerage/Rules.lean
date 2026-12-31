@@ -156,6 +156,11 @@ inductive Charge
   | lending
   /-- 둘 이상의 중개사무소를 두는 행위: 제13조 제1항, 제49조 제1항 제4호(옛 제11조 제1항). -/
   | secondOffice
+  /-- 탈세 등을 목적으로 등기를 하지 않은 부동산이나 전매 등이 제한된 부동산의 매매를 중개하는 등 부동산투기를 조장하는 행위:
+  제33조 제1항 제7호, 제48조 제3호(옛 제15조 제6호). -/
+  | speculation
+  /-- 공인중개사가 아닌 사람이 공인중개사 또는 이와 유사한 명칭을 쓰는 행위: 제8조, 제49조 제1항 제2호(옛 제28조, 제38조 제2항 제7호). -/
+  | similarTitle
   deriving Repr, DecidableEq
 
 /-- 처분의 종류(사실). -/
@@ -349,6 +354,33 @@ structure World where
   statementGiven : Option Bool
   /-- 확인·설명서를 정해진 기간 보존했는지(공인전자문서센터에 보관한 경우 포함). -/
   statementKept : Option Bool
+  -- 2027-01 규칙 추가(사실 필드)
+  /-- 중개한 매매가, 파는 사람이 탈세 등 관계 법령을 위반할 목적으로 자기 앞으로 이전등기(보존등기)를 하지 않은 부동산의 전매인지. -/
+  evasionResale : Option Bool
+  /-- 중개한 매매의 목적물이 관계 법령의 규정에 의하여 전매 등 권리의 변동이 제한된 부동산인지. -/
+  resaleRestricted : Option Bool
+  /-- 피고인이 그 거래의 당사자로서 중개업자에게 중개를 의뢰한 사람이고, 문제 된 행위가 그 의뢰인지. -/
+  askedAsClient : Option Bool
+  /-- 중개사무소의 대표자를 가리키는 명칭(사무소 상호에 "대표"를 붙인 것 등)을 자기 명함 등에 썼는지. -/
+  usesHeadTitle : Option Bool
+  /-- 중개보조원 등 직접 손해를 입힌 사람 자신이 배상할 금액(과실상계 전 또는 그에 대한 과실상계 뒤의 금액). -/
+  largerDebt : Option Won
+  /-- 과실상계를 한 뒤 그를 고용한 개업공인중개사가 배상할 금액. -/
+  smallerDebt : Option Won
+  /-- 직접 손해를 입힌 사람(다액채무자)이 변제한 금액. -/
+  paidByLarger : Option Won
+  /-- 공제약관이 공제가입자의 고의로 인한 사고에도 공제금을 지급하도록 정했는지(`some false`: 고의 사고를 보상에서 뺐다). -/
+  poolCoversIntent : Option Bool
+  /-- 법원이 정한 개업공인중개사의 책임비율(퍼센트). -/
+  brokerSharePct : Option Nat
+  /-- 법원이 정한, 그가 고용한 중개보조원의 책임비율(퍼센트). -/
+  employeeSharePct : Option Nat
+  /-- 중개하지 않고 작성한 거래계약서를 실제의 거래당사자가 아닌 사람에게 교부했는지. -/
+  paperToOutsider : Option Bool
+  /-- 매매·교환 등을 알선하는 행위를 종료한 날. -/
+  brokerageEnded : Option Date
+  /-- 공소가 제기된 날. -/
+  indictedOn : Option Date
   -- 평가적 원시 술어
   /-- [평가] 목적물이 제3조의 중개대상물이다(`object`로 정해지지 않을 때). -/
   objectCovered : Prop
@@ -392,6 +424,12 @@ structure World where
   otherGround : Prop
   /-- [평가] 재량권을 일탈·남용했다. -/
   abuse : Prop
+  /-- [평가] 공동가공의 의사와 기능적 행위지배로 중개업자의 범죄를 함께 실행했다(형법 제30조의 일반 요건). -/
+  jointControl : Prop
+  /-- [평가][법리] 쓴 명칭이 일반인으로 하여금 공인중개사로 오인하게 할 위험이 있다(2014도12437). -/
+  titleMisleads : Prop
+  /-- [평가] 고의 사고를 보상에서 뺀 공제약관 조항이 유효하고 그 사고에 적용된다. -/
+  intentClauseValid : Prop
 
 /-! ## 중개대상물: 제3조, 시행령 제2조 -/
 
@@ -606,6 +644,40 @@ def PoolBarred (w : World) : Prop :=
 /-- 협회가 지급을 거절할 사유가 있다. -/
 def PoolDefense (w : World) : Prop := PoolVoid w ∨ RescissionBinds w ∨ PoolBarred w
 
+/-- 손해를 메우는 제도의 성격. -/
+inductive CoverKind
+  /-- 보증보험적 성격: 다른 사람의 불법행위·채무불이행으로 인한 배상책임을 보증한다. -/
+  | guarantee
+  /-- 그 밖의 보험. -/
+  | ordinary
+  deriving Repr, DecidableEq
+
+/-- [법리] 협회의 공제는 중개업자의 불법행위·채무불이행으로 인한 손해배상책임을 보증하는 보증보험적 성격의 제도다
+(94다47261 s19. 2010다93035·2010다101776도 같다). -/
+def associationCover : CoverKind := .guarantee
+
+/-- 상법 제659조(보험계약자의 고의·중과실로 생긴 사고에 대한 보험자의 면책)가 적용된다.
+[법리] 보증보험에는 적용이 배제된다(94다47261 s17·s18). -/
+def Art659Applies : CoverKind → Prop
+  | .guarantee => False
+  | .ordinary => True
+
+/-- 협회가, 공제가입자의 고의로 인한 사고라는 이유로 지급을 거절할 수 있다: 상법 제659조 또는 고의 사고를 뺀 약관 조항.
+약관 조항이 유효한지는 `intentClauseValid`(평가)에 맡긴다. 협회에 대한 청구에만 쓴다. -/
+def IntentDefense (w : World) : Prop :=
+  w.defendant = some .association ∧ w.memberIsCulprit = some true ∧
+    (Art659Applies associationCover ∨ (w.poolCoversIntent = some false ∧ w.intentClauseValid))
+
+/-! ## 일부 변제의 효력 -/
+
+/-- 중개보조원이 손해배상액의 일부를 변제해, 그를 고용한 개업공인중개사의 배상액에서 `r`만큼이 소멸한다.
+[법리] 금액이 다른 부진정연대채무에서 다액채무자가 일부를 변제하면 그가 단독으로 부담하는 부분부터 소멸한다. 과실상계로 배상액이 줄어든
+개업공인중개사와 중개보조원 사이에도 같다(2012다74236 전원합의체 s63~s65. 과실비율설을 따른 93다53696 등은 변경되었다).
+그래서 공동으로 부담하는 부분은 변제액이 단독 부담부분(`l - s`)을 넘는 만큼만 소멸한다. -/
+def SmallerReduction (w : World) (r : Won) : Prop :=
+  w.defendant = some .broker ∧ w.actor = some .employee ∧
+    ∃ l s p, w.largerDebt = some l ∧ w.smallerDebt = some s ∧ w.paidByLarger = some p ∧ s ≤ l ∧ p ≤ l ∧ r = max 0 (p - (l - s))
+
 /-! ## 과실상계: 민법 제763조·제396조 -/
 
 /-- [법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람에 대한 청구다(2005다32197).
@@ -619,6 +691,20 @@ def IntentionalExploiter (w : World) : Prop :=
 [법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람은 과실상계를 주장하지 못하지만(`IntentionalExploiter`),
 고용했을 뿐 가담하지 않은 중개업자에 대한 청구에서는 참작한다(2008다22276, 2011다21143). -/
 def Offset (w : World) : Prop := w.victimCareless ∧ ¬ IntentionalExploiter w
+
+/-- 개업공인중개사의 책임비율과 그가 고용한 중개보조원의 책임비율을 따로 정한 것이 허용된다.
+[법리] 개업공인중개사가 사용자일 뿐 불법행위에 관여하지 않았다는 등의 개별 사정까지 고려하여 중개보조원보다 가볍게 책임을 제한할 수
+있다(2015다242429 s18). 비율 자체가 형평에 반하는지(사실심의 재량)는 말하지 않는다. -/
+def LighterLimitAllowed (w : World) : Prop :=
+  w.defendant = some .broker ∧ w.victimCareless ∧ ∃ b e, w.brokerSharePct = some b ∧ w.employeeSharePct = some e ∧
+    (b = e ∨ (b < e ∧ w.defendantIsCulprit = some false))
+
+/-! ## 중개하지 않은 계약서의 작성·교부와 예견가능성 -/
+
+/-- [법리] 중개업자가 자신의 중개로 계약이 체결되지 않았는데도 거래계약서를 작성해 실제의 거래당사자가 아닌 사람에게 교부하면, 제3자가
+그 내용을 진실한 것으로 믿고 거래하게 될 가능성을 다른 특별한 사정이 없는 한 능히 짐작할 수 있다고 본다(2009다78863 s26).
+특별한 사정은 따로 본다: 이 술어는 그런 사정이 없다는 것까지 말하지 않는다. -/
+def PaperForeseeable (w : World) : Prop := w.paperedWithoutDeal = some true ∧ w.paperToOutsider = some true
 
 /-! ## 금지행위와 벌칙: 제33조, 제48조, 제49조(옛 제15조, 제38조) -/
 
@@ -652,7 +738,12 @@ def Lending (w : World) : Prop :=
   증서의 거래가 아니다(89도1885, 89도1886, 2021도17722). 공급받을 지위를 나타내는 증서(이른바 딱지 등)는 `paperBanned`로 본다.
 * 초과 보수에서 중개행위의 대가가 아닌 돈은 보수가 아니다([법리] 2004도5271).
 * 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494).
-  [법리] 중개의뢰인에는 소유자만이 아니라 그 대리인이나 거래 사무의 처리를 위탁받은 수임인도 든다(90도1872). -/
+  [법리] 중개의뢰인에는 소유자만이 아니라 그 대리인이나 거래 사무의 처리를 위탁받은 수임인도 든다(90도1872).
+* 투기조장: 조문이 든 두 가지(탈세 등 목적의 미등기 전매, 전매가 제한된 부동산)의 매매를 중개했다. 전매차익이 생겼는지는 문언에 없다
+  (90누4464). [법리] 처벌 대상은 중개행위이므로(2013도3246 s18) 자신이 당사자가 되어 판 것은 들지 않는다. 전매 제한은
+  `resaleRestricted`(어느 법령이 제한하는지는 옮기지 않았다).
+* 유사명칭: [법리] 중개사무소의 대표자를 가리키는 명칭은 공인중개사와 유사한 명칭이다(2006도9334 s9). 그 밖의 명칭은
+  일반인이 공인중개사로 오인할 위험이 있는지에 따른다(2014도12437, `titleMisleads`). -/
 def Violation (w : World) : Prop :=
   match w.charge with
   | some .unregistered =>
@@ -672,7 +763,42 @@ def Violation (w : World) : Prop :=
   | some .dualAgency => w.isBrokerEtc = some true ∧ w.dualAgent = some true
   | some .lending => Lending w
   | some .secondOffice => SecondOffice w
+  | some .speculation =>
+      w.isBrokerEtc = some true ∧ (w.evasionResale = some true ∨ w.resaleRestricted = some true) ∧ BrokerageAct w
+  | some .similarTitle => w.licensed = some false ∧ (w.usesHeadTitle = some true ∨ w.titleMisleads)
   | none => False
+
+/-- 스스로 요건을 갖추지 못했어도 중개업자의 무등록 중개업·투기조장 행위의 공동정범으로 처벌할 수 있다.
+[법리] 처벌 규정은 중개행위만 대상으로 삼고 중개의뢰행위는 중개행위에 대응하는 별개의 행위이므로, 거래당사자가 중개를 의뢰한 것을
+중개행위의 공동정범으로 처벌할 수 없다(2013도3246 s17·s18. 대향범에 관한 2011도6287을 인용한다). -/
+def JointlyGuilty (w : World) : Prop :=
+  w.jointControl ∧
+    ¬ (w.askedAsClient = some true ∧ (w.charge = some .unregistered ∨ w.charge = some .speculation))
+
+/-- 증서 중개죄(제33조 제1항 제5호, 제48조 제3호)의 공소시효가 완성된 뒤에 공소가 제기되었다.
+[법리] 시효는 거래당사자 사이의 매매·교환을 알선하는 행위를 종료한 때부터 진행한다(2011도6873 s13, 형사소송법 제252조 제1항).
+기간은 3년이다(2007. 12. 21. 법률 제8730호 전 형사소송법 제249조 제1항. 그 전에 끝난 행위에만 둔다). 첫날을 넣어 센다(같은 법 제66조).
+시효의 정지(같은 법 제253조)가 없었다는 것까지 말하지 않는다. -/
+def ProsecutionBarred (w : World) : Prop :=
+  w.charge = some .bannedPaper ∧ ∃ e c, w.brokerageEnded = some e ∧ w.indictedOn = some c ∧ e < 20071221 ∧ e + 30000 ≤ c
+
+/-- 금지규정의 성질. -/
+inductive NormKind
+  /-- 효력규정(강행규정): 위반한 거래가 무효다. -/
+  | mandatory
+  /-- 단속규정: 위반해도 거래의 사법상 효력에는 영향이 없다. -/
+  | regulatory
+  deriving Repr, DecidableEq
+
+/-- 금지행위 규정이 그에 위반한 거래계약의 효력에 관하여 어떤 규정인지. 판결로 확인한 것만 적는다.
+[법리] 중개의뢰인과의 직접 거래를 금지한 제33조 제1항 제6호는 단속규정이다(2016다259677 s9). -/
+def Charge.dealNorm : Charge → Option NormKind
+  | .selfDeal => some .regulatory
+  | _ => none
+
+/-- 금지행위에 해당하지만, 그것만으로는 그 거래계약이 무효가 되지 않는다. 다른 무효·취소 사유는 말하지 않는다. -/
+def DealSurvives (w : World) : Prop :=
+  Violation w ∧ ∃ c, w.charge = some c ∧ c.dealNorm = some .regulatory
 
 /-! ## 등록취소·업무정지: 제38조, 제39조(옛 제22조, 제23조) -/
 
@@ -695,7 +821,7 @@ def GroundMet (w : World) : Prop :=
   | some .secondOffice => SecondOffice w
   | some .prohibitedAct =>
       Violation w ∧ (w.charge = some .overFee ∨ w.charge = some .falseWords ∨ w.charge = some .bannedPaper ∨
-        w.charge = some .selfDeal ∨ w.charge = some .dualAgency)
+        w.charge = some .selfDeal ∨ w.charge = some .dualAgency ∨ w.charge = some .speculation)
   | some .noStatement => w.statementGiven = some false ∨ w.statementKept = some false
   | some .noSignature => w.signed = some false ∨ w.sealed = some false
   | some .other => w.otherGround
@@ -875,6 +1001,19 @@ def World.base : World where
   sealed := none
   statementGiven := none
   statementKept := none
+  evasionResale := none
+  resaleRestricted := none
+  askedAsClient := none
+  usesHeadTitle := none
+  largerDebt := none
+  smallerDebt := none
+  paidByLarger := none
+  poolCoversIntent := none
+  brokerSharePct := none
+  employeeSharePct := none
+  paperToOutsider := none
+  brokerageEnded := none
+  indictedOn := none
   objectCovered := False
   sociallyBrokerage := False
   followThroughPlanned := False
@@ -896,5 +1035,8 @@ def World.base : World where
   oldFineRule := False
   otherGround := False
   abuse := False
+  jointControl := False
+  titleMisleads := False
+  intentClauseValid := False
 
 end VJK.Civil.Brokerage

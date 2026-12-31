@@ -679,20 +679,39 @@
      "quote": "제1심 원고인 소외 1은 개업공인중개사인 피고의 중개로 이 사건 아파트를 소외 2에게 임대하기로 하는 임대차계약을 체결",
      "prop": "w.victim = some .party",
      "note": "횡령당한 돈의 주인인 소외 1이 임대인이다"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "소외 3은 자신의 불법행위로 인하여 원고가 입은 전체 손해액 218,432,332원",
+     "prop": "w.largerDebt = some 218432332"
+    },
+    {
+     "name": "f8",
+     "src": "s12",
+     "quote": "과실상계에 의하여 그중 50%인 109,216,166원에 대하여만 손해배상책임을 부담한다",
+     "prop": "w.smallerDebt = some 109216166",
+     "note": "책임비율은 다투어지지 않았다. 원심도 같은 비율을 전제로 변제의 효력만 달리 보았다(s14)."
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "임대차보증금 잔금 중 97,222,343원을 변제하였다",
+     "prop": "w.paidByLarger = some 97222343"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 중개보조원의 일부 변제가 과실상계로 줄어든 중개업자의 책임을 얼마나 소멸시키는지다. 규칙에는 부진정연대채무와 일부 변제의 효력이 없다.",
-   "partial": {
-    "goal": "ObjectOk w ∧ Fault w ∧ w.victim = some .party",
-    "proof": "exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inl hf.f5, hf.f6⟩"
-   },
-   "model": "object := some .building\ndefendant := some .broker\ndealRole := some .intermediary\nactor := some .employee\nmisappropriated := some true\nvictim := some .party",
-   "note": "책임의 성립 자체는 이 판결에서 다투지 않았다. 대법원은 소멸 범위만 판단하고 파기환송했다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "partial_payment"
+   ],
+   "status": "proved",
+   "model": "object := some .building\ndefendant := some .broker\ndealRole := some .intermediary\nactor := some .employee\nmisappropriated := some true\nvictim := some .party\nlargerDebt := some 218432332\nsmallerDebt := some 109216166\npaidByLarger := some 97222343",
+   "note": "약한 목표: 이 쟁점(중개보조원의 일부 변제가 피고의 책임을 얼마나 소멸시키는가)의 답인 \"소멸되는 부분은 없다\"(s68)만 말한다.",
+   "same_case_doctrine": [
+    "partial_payment"
+   ],
+   "goal": "SmallerReduction w 0",
+   "proof": "exact ⟨hf.f2, hf.f4, 218432332, 109216166, 97222343, hf.f7, hf.f8, hf.f9, by decide, by decide, by decide⟩"
   }
  ]
 }

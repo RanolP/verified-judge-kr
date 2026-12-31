@@ -337,36 +337,87 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "조성사업 완료 전에 추산한 조성원가로 정한 택지 매매대금을 택지비로 삼을 수 있는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "estimate_ok",
    "conclusion": {
     "src": "s28",
     "quote": "분양전환가격이 그와 같이 산정되었다는 이유로 이 사건 각 분양계약을 무효라고 할 수 없는 바"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s24",
+     "quote": "주공은 이 사건 택지에 아파트를 신축한 뒤 원고들에게 이를 임대하고",
+     "prop": "w.publicBuilt = some true",
+     "note": "주공이 토공에게서 산 공공택지에 지어 임대했다. 법원은 이 사건 임대주택에 공공건설임대주택의 산정기준을 적용했다(s35)."
+    },
+    {
+     "name": "f2",
+     "src": "s24",
+     "quote": "토공이 개발·조성한 대구 북구 구암동 786 칠곡택지개발사업지구 내의 3지구 8블록 대 45,556㎡(이하 ‘이 사건 택지’라고 한다)를 19,921,010,000원에 매수하기로 하는",
+     "prop": "w.land = some .supplied"
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "이 사건 택지매매계약 체결 당시 사전에 추산한 조성원가인 1㎡ 당 485,874원을 기초로 산정한 것",
+     "prop": "w.estimateUsed = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s26",
+     "quote": "이 사건 택지의 매매대금을 택지조성사업의 완료 이전에 추산한 조성원가를 기초로 산정",
+     "prop": "w.pricedBeforeDone = some true"
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 추산한 조성원가로 정한 공급가격이 택지공급가격 기준에 어긋나지 않는다는 판단을 옮길 어휘가 없다. 법원은 이 사유만으로는 무효가 아니라고 했고, 다른 사유(약정이자 가산)로 파기환송했으므로 계약 전체가 산정기준 안이라고 결론 낸 것은 아니다.",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "estimate_supplied"
+   ],
+   "same_case_doctrine": [
+    "estimate_supplied"
+   ],
+   "goal": "EstimateHarmless w",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "model": "publicBuilt := some true\nland := some .supplied\nestimateUsed := some true\npricedBeforeDone := some true",
+   "note": "약한 목표다. 추산한 조성원가로 셈했다는 사유만 다룬다. 다른 사유(약정이자 가산)는 쟁점 2에 있고 거기서는 기준에 어긋난다. 2006다23886은 원문 미확인."
   },
   {
    "id": "2010다55309-2",
    "set": "validation",
    "old_expect": null,
    "old_note": "택지대금 분할 납부에 따른 약정이자를 택지비에 가산할 수 있는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "land_item_out",
    "conclusion": {
     "src": "s35",
     "quote": "이와 같은 원심의 판단에는 공공건설임대주택의 분양전환시 택지비의 산정에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s24",
+     "quote": "토공이 개발·조성한 대구 북구 구암동 786 칠곡택지개발사업지구 내의 3지구 8블록 대 45,556㎡(이하 ‘이 사건 택지’라고 한다)를 19,921,010,000원에 매수하기로 하는",
+     "prop": "w.land = some .supplied"
+    },
+    {
+     "name": "f2",
+     "src": "s35",
+     "quote": "나머지 금액을 6차례에 걸쳐 분할하여 지급함에 따라 토공에 추가로 지급한 약정이자",
+     "prop": "w.landItem = some .installmentInterest"
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 법원의 결론은 분할 납부 약정이자가 택지비에 가산할 수 있는 \"택지와 관련된 비용\"이 아니라는 것이다(s34). 초과 여부와 금액은 환송 뒤 심리에 맡겼다.",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "installment_interest"
+   ],
+   "same_case_doctrine": [
+    "installment_interest"
+   ],
+   "goal": "w.land = some .supplied ∧ w.landItem ≠ none ∧ ¬ LandAddable w",
+   "proof": "exact ⟨hf.f1, by simp [hf.f2], by simp [LandAddable, hf.f2]⟩",
+   "model": "land := some .supplied\nlandItem := some .installmentInterest",
+   "note": "이 판결이 스스로 세운 법리(s34) 하나에 기댄 한 걸음 증명이다."
   }
  ]
 }

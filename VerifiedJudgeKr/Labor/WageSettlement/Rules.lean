@@ -25,7 +25,7 @@ import VerifiedJudgeKr.Basic
 * "지급사유가 발생한 때부터 14일" 체계만 옮겼다(구 근로기준법 제30조는 1980. 12. 31. 법률 제3349호부터,
   근로기준법 제36조는 1997. 3. 13. 법률 제5309호부터, 근로자퇴직급여 보장법 제9조는 2005. 12. 1. 법률 제7379호부터).
   그 전의 "청구한 때부터" 체계는 조문 원문을 확인하지 못해 옮기지 않았다(`docs/wage36/rules_notes.md`).
-* 벌칙의 형량, 죄수, 공소시효, 직상 수급인의 연대책임(근로기준법 제44조)은 다루지 않는다.
+* 벌칙의 형량, 죄수, 직상 수급인의 연대책임(근로기준법 제44조·제44조의2)은 다루지 않는다. 공소시효는 `TimeBarred`에 있다(2027-01에 더함).
 -/
 
 namespace VJK.Labor.WageSettlement
@@ -148,6 +148,12 @@ structure World where
   impossible : Prop
   /-- [평가][법리] 상위 수급인에 대한 처벌불원 의사표시에 피고인(하수급인·직상 수급인)에 대한 것도 들어 있다(2018도2720). -/
   wishCovers : Prop
+  -- 공소시효(2027-01에 더함)
+  /-- 공소가 제기된 날. 판결문에 없으면 `none`. -/
+  indictedOn : Option Date := none
+  /-- 공소시효가 정지된 사정(공범에 대한 공소제기, 형사처분을 피하려고 국외에 있던 것, 먼저 한 공소제기. 형사소송법 제253조)이 있는지.
+  판결문 전체에 그런 표기가 없으면 `none`. -/
+  limitationTolled : Option Bool := none
 
 /-! ## 기간 계산
 
@@ -355,6 +361,28 @@ def Barred (w : World) : Prop :=
 def Exempt (w : World) : Prop :=
   LostAuthority w ∨ NoIntent w ∨ Excused w ∨ Extended w ∨ Barred w
 
+/-! ## 공소시효: 형사소송법 제249조 제1항 제5호, 제252조, 제253조 (2027-01에 더함) -/
+
+/-- 공소시효 기간(년). 죄가 성립하는 날(지급사유 발생일의 15일 뒤, 94도1477)에 시행되던 법에 따른다.
+이 죄의 벌칙은 장기 5년 미만의 징역이라 제5호다.
+* 2007. 12. 21. 전: 3년. 그날 시행된 법률 제8730호가 5년으로 늘렸고, 부칙 제3조에 따라 시행 전에 범한 죄에는 종전 규정을 적용한다.
+* 2026. 9. 17.(근로자퇴직급여 보장법, 법률 제21475호)·2026. 10. 8.(근로기준법, 법률 제21533호)부터 벌칙이 5년 이하의 징역 등으로 바뀌는
+  시기의 죄는 말하지 않는다(`none`). 두 법 모두 이른 날로 끊었다. -/
+def limitationYears (r : Date) : Option Nat :=
+  if dayNum r + 15 < dayNum 20071221 then some 3
+  else if dayNum r + 15 < dayNum 20260917 then some 5
+  else none
+
+/-- 공소시효가 완성된 뒤에 공소가 제기됐다(면소, 형사소송법 제326조 제3호).
+죄가 성립한 날부터 그 기간이 지나야 한다. 지급사유 발생일의 같은 날에서 세므로 윤일 때문에 하루가 어긋날 수 있어 하루를 더 요구한다.
+시효가 정지된 사정이 있다고 인정되면 말하지 않는다. `Exempt`에는 넣지 않았다(기존 결론의 뜻을 바꾸지 않으려고).
+성립일을 지급사유 발생일부터 14일로 세므로, 청산 요구를 기준으로 하던 시기(`ClaimRegime`)와 기일 연장 합의가 있는 경우(성립일이 늦어진다.
+2023도188)에는 서지 않는다. 합의가 없었다는 구절이 없는 판결에서는 `¬ AgreedInTime w`를 조건으로 단 약한 목표만 증명한다. -/
+def TimeBarred (w : World) : Prop :=
+  ¬ ClaimRegime w ∧ ¬ AgreedInTime w ∧
+  ∃ r i y, w.endDate = some r ∧ w.indictedOn = some i ∧ limitationYears r = some y ∧ w.limitationTolled = none ∧
+    dayNum (r + y * 10000) + 16 ≤ dayNum i
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 요건을 모두 갖추면 본문 요건이 충족된다. -/
@@ -462,5 +490,28 @@ example : dayNum 19990930 + 15 = dayNum 19991015 := by decide
 
 /-- 2022도742: 2018. 6. 27. 퇴직이면 죄는 2018. 7. 12. 성립한다. -/
 example : dayNum 20180627 + 15 = dayNum 20180712 := by decide
+
+/-! ## 공소시효의 경계와 반례 -/
+
+def barred (r i : Date) : World := { World.base with endDate := some r, indictedOn := some i }
+
+/-- 2000. 3. 4. 퇴직: 성립일은 2000. 3. 19.이고 3년 뒤 같은 날의 다음 날부터 선다. 2002년의 공소는 시효 안이다. -/
+example : TimeBarred (barred 20000304 20030320) :=
+  ⟨by rintro ⟨r, h, k⟩; cases h; exact absurd k (by decide), by simp [AgreedInTime, barred, World.base],
+    20000304, 20030320, 3, rfl, rfl, by decide, rfl, by decide⟩
+/-- 청산 요구를 기준으로 하던 시기의 퇴직이나 기한 안의 연장 합의가 있으면 서지 않는다. -/
+example : ¬ TimeBarred (barred 19750101 19801201) := fun h => h.1 ⟨19750101, rfl, by decide⟩
+example : ¬ TimeBarred { barred 20000304 20030320 with extAgreed := some true } := fun h => h.2.1 (by simp [AgreedInTime])
+example : ¬ TimeBarred (barred 20000304 20030318) := by
+  rintro ⟨-, -, r, i, y, hr, hi, hy, -, h⟩
+  cases hr; cases hi
+  have : y = 3 := by have e : limitationYears 20000304 = some 3 := by decide
+                     rw [e] at hy; exact (Option.some.inj hy).symm
+  subst this; exact absurd h (by decide)
+/-- 법률 제8730호 시행 앞뒤: 성립일이 2007. 12. 20.이면 3년, 2007. 12. 21.이면 5년이다. 벌칙이 바뀐 뒤는 정하지 않는다. -/
+example : limitationYears 20071205 = some 3 ∧ limitationYears 20071206 = some 5 ∧ limitationYears 20261101 = none := by decide
+/-- 시효가 정지된 사정이 있으면 서지 않는다. 공소제기일을 모르면 서지 않는다. -/
+example : ¬ TimeBarred { barred 20000304 20031126 with limitationTolled := some true } := by simp [TimeBarred]
+example : ¬ TimeBarred { World.base with endDate := some 20000304 } := by simp [TimeBarred, World.base]
 
 end VJK.Labor.WageSettlement

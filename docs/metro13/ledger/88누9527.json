@@ -165,16 +165,25 @@
      "src": "s17",
      "quote": "등록세의 중과세율을 적용하여 한 과세처분",
      "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "외자도입법 제7조에 따라 재무부장관의 투자인가를 받은",
+     "prop": "w.foreignStatus = some .approvedOnly",
+     "note": "바로 뒤 문장이 \"제12조에 따른 등록을 마치지 아니하였음\"이라고 적었다"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "중과된 것은 원고의 '각 법인설립 및 증자등기'(구 지방세법 제138조 제1항 제1호·제2호의 법인등기)이고, 규칙은 부동산등기·취득의 중과(제3호·제4호, 제112조 제3항, 제13조)만 옮겼다(rules_notes §4). 또 중과 배제 사유인 구 시행령 제101조 제3호의 외국인투자기업(투자인가를 받은 기업 포함)은 기업 유형에 따른 배제여서 규칙의 `Exempt`(제외 업종에 직접 사용)에 담겨 있지 않다.",
-   "note": "'외자도입법 제7조에 따라 재무부장관의 투자인가를 받은 외국인투자기업'(s16)이라는 인정은 World에 옮길 필드가 없다. World는 부동산등기 하나를 담으므로 법인설립·증자등기를 eventKind 등으로 옮기지 않았다. 처분의 근거(제1호·제2호)에 맞는 `Basis` 값도 없다.",
-   "model": "lawBefore := some 3878\ndecreeBefore := some 12028",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "foreign_invested"
+   ],
+   "status": "proved",
+   "note": "다툰 쟁점(투자인가만 받고 등록하지 않은 기업도 외국인투자기업인가)만 증명했다. 제101조 제3호 문언의 \"영위하는 제조업\"은 판결문에 사실이 없어 중과 배제 전체는 말하지 않는다.",
+   "model": "lawBefore := some 3878\ndecreeBefore := some 12028\nforeignStatus := some .approvedOnly",
+   "same_case_doctrine": [],
+   "goal": "ForeignInvested w",
+   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩"
   }
  ]
 }

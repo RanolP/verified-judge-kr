@@ -162,20 +162,26 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "원고가 2002 사업연도에 소외 1 주식회사에게 의류매입을 위하여 선급금을 지급하였다",
-     "prop": "w.item = .cost"
+     "quote": "선급금 244,000,000원에 상당하는 의류를 공급받지 못한 이상",
+     "prop": "w.notSupplied = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s18",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "상품을 공급받지 못해 손금이 생기지 않는다는 판단이다. '인도 없음'에서 결론을 내는 규칙이 없다.",
-   "model": "item := .cost",
-   "same_case_doctrine": []
+   "model": "notSupplied := true",
+   "same_case_doctrine": [
+    "notSupplied"
+   ],
+   "goal": "Outside w",
+   "proof": "exact Or.inr (.notSupplied hf.f1)",
+   "doctrines_used": [
+    "notSupplied"
+   ],
+   "note": "한 걸음 증명이다. 선급금 상당액이 손금이 아니라는 것까지다."
   }
  ]
 }

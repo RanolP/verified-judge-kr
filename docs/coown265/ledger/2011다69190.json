@@ -123,16 +123,32 @@
      "src": "s10",
      "quote": "이 사건 건물을 경매에 부쳐 그 대금에서 경매비용을 공제한 나머지 금액을 공유자들인 원고와 피고들에게 그 지분 비율에 따라 각 1/7씩 분배함이 상당하다고 판단하였다",
      "prop": "w.method = some .auction"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "이 사건 건물은 등기되지 않았을 뿐 아니라",
+     "prop": "w.buildingRegistered = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "건축허가나 신고 없이 지어진 사실",
+     "prop": "w.buildingPermitted = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "건축허가나 신고 없이 지은 미등기 건물은 경매로 분할할 수 없다는 법리(s13)가 규칙에 없고, 무허가·미등기라는 사실을 담을 필드도 없다. MethodUnlawful의 경매 사유는 현물분할이 곤란하지도 않고 가액이 현저히 줄 염려도 없는 경우뿐인데 이 판결은 그런 판단을 하지 않았다.",
-   "model": "method := some .auction",
-   "note": "원고 단독소유로 하고 가액을 보상하는 방법에 관한 s15는 '덧붙여 둔다'고 한 방론이어서 따로 쟁점으로 두지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "auction_permit"
+   ],
+   "status": "proved",
+   "model": "method := some .auction\nbuildingRegistered := some false\nbuildingPermitted := some false",
+   "note": "민사집행법 제81조 제1항 제2호 단서, 제268조, 제274조 제1항은 붙일 서류만 말한다. 그래서 경매분할이 허용되지 않는다는 결론은 이 판결이 말한 법리(s13)라 이 판결의 법리로 센다. 원고 단독소유로 하고 가액을 보상하는 방법에 관한 s15는 \"덧붙여 둔다\"고 한 방론이어서 따로 쟁점으로 두지 않았다.",
+   "same_case_doctrine": [
+    "auction_permit"
+   ],
+   "goal": "AuctionUnavailable w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
   }
  ]
 }

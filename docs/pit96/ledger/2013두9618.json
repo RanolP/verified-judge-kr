@@ -112,7 +112,7 @@
     "src": "s14",
     "quote": "원고의 이 사건 부동산 취득일은 구 조특법 시행령 제79조의2 제1항 [별표 7] 제26호에 정한 기준시가 과세기준일에 해당하는 관광지 지정공고일인 1983. 11. 28.경 이후라고 보아야 함에도, 원심은 이와 달리"
    },
-   "note": "대법원은 실지거래가액으로 산정한 처분이 위법하다고 본 원심을 법리오해로 파기환송했다. 처분이 적법하다고 직접 말하지는 않았으나, 취득일이 기준시가 과세기준일 이후라고 스스로 판단해 구 조특법 제85조의 기준시가 특례가 적용되지 않는다는 결론을 냈으므로 lawful로 적었다(옛 값과 같다).",
+   "note": "소득세법상 지정지역 부동산이어서 실지거래가액 사유가 있고, 구 조세특례제한법 제85조의 특례(기준시가)가 서지 않는다는 것까지 증명했다. 특례가 서지 않는 까닭은 기준시가 과세기준일이 관광지 지정일이라는 이 판결의 법리(s12, s13)다. 과세기준일을 원심처럼 조성계획 승인일(2005. 8. 10.)로 보면 취득일이 그 전이어서 이 증명이 서지 않는다.",
    "findings": [
     {
      "name": "f1",
@@ -124,40 +124,85 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "그 사업을 시행하는 보령시에 이 사건 부동산을 양도한 사실",
-     "prop": "w.transferredTo = .localGov"
+     "quote": "보령시 (주소 1 생략) 대 198㎡, 1995. 2. 27. (주소 2 생략) 답 1,689㎡, 2001. 1. 30. (주소 3 생략) 대 360㎡",
+     "prop": "w.asset = .realty"
     },
     {
      "name": "f3",
      "src": "s9",
      "quote": "이 사건 부동산이 있는 보령시는 2005. 8. 19. 구 소득세법(2008. 2. 29. 법률 제8852호로 개정되기 전의 것) 제104조의2 제1항에 의한 투기지정지역으로 지정된 사실",
-     "prop": "w.inDesignatedArea = true",
-     "note": "지정(2005. 8. 19.)이 양도(2006. 12. 29.)보다 앞선다. 양도 때까지 지정이 유지되었다는 점은 판결문이 구 조특법 제85조(지정지역 내 부동산) 적용 여부를 다투는 데서 전제되어 있다."
+     "prop": "w.inDesignatedArea = true"
     },
     {
      "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 부동산이 있는 보령시는 2005. 8. 19. 구 소득세법(2008. 2. 29. 법률 제8852호로 개정되기 전의 것) 제104조의2 제1항에 의한 투기지정지역으로 지정된 사실",
+     "prop": "w.areaDesignated = some 20050819"
+    },
+    {
+     "name": "f5",
      "src": "s10",
      "quote": "그 양도가액 및 취득가액을 실지거래가액으로 산정한 이 사건 처분",
      "prop": "w.assessed = .actual"
     },
     {
-     "name": "f5",
+     "name": "f6",
      "src": "s9",
-     "quote": "보령시 (주소 1 생략) 대 198㎡, 1995. 2. 27. (주소 2 생략) 답 1,689㎡, 2001. 1. 30. (주소 3 생략) 대 360㎡(이하 이들 토지를 ‘이 사건 부동산’이라 한다)",
-     "prop": "w.asset = .realty"
+     "quote": "원고는 1991. 7. 5. 보령시 (주소 1 생략) 대 198㎡, 1995. 2. 27. (주소 2 생략) 답 1,689㎡, 2001. 1. 30. (주소 3 생략) 대 360㎡(이하 이들 토지를 ‘이 사건 부동산’이라 한다)를 각 취득하였고",
+     "prop": "∃ d, w.acqDate = some d ∧ 19910705 ≤ d",
+     "note": "세 필지 가운데 가장 이른 취득일 이후로 옮겼다."
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "이 사건 관광지의 제3지구 조성사업",
+     "prop": "w.project = some .tourism"
+    },
+    {
+     "name": "f8",
+     "src": "s14",
+     "quote": "관광지 지정공고일인 1983. 11. 28.경",
+     "prop": "∃ d, w.zoneNotice = some d ∧ d ≤ 19831231",
+     "note": "\"경\"이어서 1983년 말 이전으로 옮겼다."
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "공익사업법 제20조 제1항에 의한 사업인정고시일로 간주되는 위 2005. 8. 10.",
+     "prop": "w.bizApproval = some 20050810",
+     "note": "원심이 말한 날이고 대법원은 이 날짜를 다르게 보지 않았다. 관광지 지정일이 이 날부터 소급해 2년보다 훨씬 앞선다는 데에만 쓴다."
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.assessDate = none"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeBefore = none"
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.decreeAsOf = none"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 구 조세특례제한법 제85조(투기지정지역 안의 공익사업용 부동산을 기준시가 과세기준일 전에 취득해 사업시행자에게 양도하면 기준시가에 의할 수 있다)의 기준시가 과세기준일이 관광지 지정일인지 조성계획 승인일인지다. 규칙에는 조세특례제한법 특례가 없다(rules_notes '규칙에 없는 것'). 소득세법 규칙만으로는 지정지역 부동산이어서 실지거래가액 사유(DealKind)가 있다는 점까지 증명되지만, 그 증명은 취득일이 기준일 전이어도(법원이 위법하다고 볼 경우에도) 똑같이 성립하므로 법원의 결론을 끌어낸 것이 아니다. 그래서 Lawful w는 증명하지 않고 부분 증명으로만 두었다.",
-   "partial": {
-    "goal": "StdEra w ∧ DealKind w",
-    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f5⟩\nexact ⟨hS, .designatedArea ⟨hS, by simp [LawHas, Has, hf.f1]⟩ (by simp [LawHas, Has, hf.f1]) hf.f3⟩"
-   },
-   "model": "transferDate := some 20061229\ntransferredTo := .localGov\ninDesignatedArea := true\nassessed := .actual",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "tourism_base_day"
+   ],
+   "status": "proved",
+   "model": "transferDate := some 20061229\ninDesignatedArea := true\nareaDesignated := some 20050819\nassessed := .actual\nacqDate := some 19910705\nproject := some .tourism\nzoneNotice := some 19831128\nbizApproval := some 20050810",
+   "same_case_doctrine": [
+    "tourism_base_day"
+   ],
+   "goal": "Lawful w ∧ ¬ Special85 w",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩\nhave hK : DealKind w := .designatedArea ⟨hS, by simp [LawHas, Has, hf.f1]⟩ (by simp [LawHas, Has, hf.f1]) hf.f3\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, Lacks, hf.f10, hf.f11, hf.f12] at this\nconstructor\n· simp only [Lawful, hf.f5]\n  exact Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩)\n· intro ⟨_, _, ⟨a, b, ha1, hb, hlt⟩, _⟩\n  obtain ⟨c, hc, hc1⟩ := hf.f6\n  obtain ⟨n, hn, hn1⟩ := hf.f8\n  have e1 : ¬ (20050819 < n) := by omega\n  have e2 : ¬ (20050810 - 20000 < n) := by omega\n  have : BaseDay w = some n := by\n    simp only [BaseDay, hf.f7, hn, hf.f4, hf.f9, Option.any, e1, e2, decide_false, Bool.false_eq_true, if_false]\n  rw [this] at hb; rw [hc] at ha1\n  have e3 := Option.some.inj hb\n  have e4 := Option.some.inj ha1\n  omega",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ⟨19910705, by simp [model, World.base], by decide⟩, ?_, ⟨19831128, by simp [model, World.base], by decide⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   }
  ]
 }

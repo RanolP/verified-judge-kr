@@ -230,16 +230,32 @@
      "src": "s20",
      "quote": "이 사건 도시계획시설사업 실시계획인가를 하였음",
      "prop": "w.planApproved = some true"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 국토의 계획 및 이용에 관한 법률(2011. 4. 14. 법률 제10599호로 개정되기 전의 것) 제2조 제6호 (라)목, 제30조, 제88조",
+     "prop": "w.law = some .land"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "27홀 규모의 회원제 골프장을 설치하는 내용인",
+     "prop": "w.golf = some .members"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "planApproved := some true",
-   "note": "회원제 골프장을 설치하는 실시계획의 인가가 시설결정에 맞는지: 일반인의 이용에 제공하는 체육시설이 아니어서 위법하다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 실시계획이 시설결정에 맞는지(`planFits`)가 다툰 점이고 s23·s24는 그 결론이다. 회원제로 운영한다는 사실(s20)을 옮길 어휘와, 일반인의 이용에 제공하는 체육시설이어야 한다는 규칙(s18·s19)이 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "members_golf"
+   ],
+   "model": "law := some .land\ngolf := some .members\nplanApproved := some true",
+   "note": "회원제 골프장을 설치하는 실시계획의 인가가 시설결정에 맞는지: 일반인의 이용에 제공하는 체육시설이 아니어서 위법하다. 회원제라는 사실에서 끌어냈다. 운영방식에 달리 볼 특별한 사정이 없다는 구절은 따로 없어, 그 사정이 없는 한 위법하다는 약한 목표로 증명했다. 같은 법리를 2012두15784가 되풀이한다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "members_golf"
+   ],
+   "goal": "UnlawfulUnlessSpecial w",
+   "proof": "intro h\nexact Or.inr (Or.inl (Or.inr (Or.inr ⟨hf.f2, hf.f3, h⟩)))"
   },
   {
    "id": "2012두12884-3",

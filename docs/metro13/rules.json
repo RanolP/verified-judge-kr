@@ -13,12 +13,16 @@
    "TriggerMet w",
    "Scope w",
    "TriggerMet w ∧ Scope w",
-   "Recaptured w"
+   "Recaptured w",
+   "¬ FactoryExclusion w"
   ],
   "notHeavy": [
    "¬ Heavy w",
    "Excepted w",
-   "ExemptUse w"
+   "ExemptUse w",
+   "Removed w",
+   "FactoryExclusion w",
+   "ForeignInvested w"
   ],
   "undetermined": []
  },
@@ -27,7 +31,10 @@
   "Scope w",
   "TriggerMet w ∧ Scope w",
   "Recaptured w",
-  "ExemptUse w"
+  "ExemptUse w",
+  "¬ FactoryExclusion w",
+  "FactoryExclusion w",
+  "ForeignInvested w"
  ],
  "conclusion_ko": {
   "heavy": "중과한다(중과 처분이 적법하다)",
@@ -38,7 +45,7 @@
   "lawBefore",
   "decreeBefore",
   "decreeAsOf",
-    "branchIsMovedHq"
+  "branchIsMovedHq"
  ],
  "evaluative": [
   "ownUse",
@@ -55,7 +62,8 @@
   "creditPurpose",
   "fromMerger",
   "hqOfficeUse",
-  "factoryNew"
+  "factoryNew",
+  "swapFit"
  ],
  "rule_predicates": [
   "taxDate",
@@ -100,10 +108,25 @@
   "BothOld",
   "MergerExcluded",
   "ComplexExcluded",
-  "Excepted"
+  "Excepted",
+  "FactoryTakeover",
+  "FactoryExclusion",
+  "FactoryTakeoverFree",
+  "ResaleFree",
+  "PartitionFree",
+  "HousingStarted",
+  "Removed",
+  "ForeignInvested"
  ],
  "doctrines": {
-  "moved_hq_not_branch": {"text": "지점·분사무소는 본점 이외에 따로 설치한 사업소다. 같은 대도시에 본점을 둔 법인이 지점설치등기를 했어도 종전 본점을 폐쇄하고 본점의 인적·물적 설비를 그곳으로 옮긴 것이면 지점 설치에 따른 등기가 아니다. 다만 서울 밖 수도권에서 서울로 옮긴 것은 1980. 1. 1.부터 대도시 내로의 전입으로 보므로 같은 대도시 안 이전으로 빼지 않고, 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 본점은 지점 설치로 세우지 않고, 전입으로 중과되는지는 전입 요건으로 따진다(구 시행령 제102조 제2항·제4항)", "sources": ["84누687", "89누7207", "98두11786"]},
+  "moved_hq_not_branch": {
+   "text": "지점·분사무소는 본점 이외에 따로 설치한 사업소다. 같은 대도시에 본점을 둔 법인이 지점설치등기를 했어도 종전 본점을 폐쇄하고 본점의 인적·물적 설비를 그곳으로 옮긴 것이면 지점 설치에 따른 등기가 아니다. 다만 서울 밖 수도권에서 서울로 옮긴 것은 1980. 1. 1.부터 대도시 내로의 전입으로 보므로 같은 대도시 안 이전으로 빼지 않고, 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 본점은 지점 설치로 세우지 않고, 전입으로 중과되는지는 전입 요건으로 따진다(구 시행령 제102조 제2항·제4항)",
+   "sources": [
+    "84누687",
+    "89누7207",
+    "98두11786"
+   ]
+  },
   "housing_welfare": {
    "text": "주택건설사업의 '주택건설용 부동산'에는 주택과 주택단지 필수 복리시설이 들고, 그 밖의 복리시설은 사업승인을 받아 설치했어도 들지 않는다(구 시행령 제101조 제1항 제5호, 1994. 12. 23. 개정 전)",
    "sources": [
@@ -237,6 +260,39 @@
    "text": "부동산등기를 먼저 마치고 그 뒤에 지점 등이 설치되면 설치 때 비로소 중과 등록세의 과세요건이 충족되어 그때 납세의무가 성립한다",
    "sources": [
     "91누10619"
+   ]
+  },
+  "factory_takeover": {
+   "text": "구 지방세법 제138조 제1항 제3호의 부동산등기는 제4호의 공장 등기를 뺀 것이고, 기존 공장의 토지·건축물·생산설비를 포괄적으로 양수하는 승계취득은 제4호의 신설·증설에서도 빠지므로 중과하지 않는다(대통령령 제11399호, 1984. 4. 6. 개정 전). 흡수합병으로 공장을 얻은 것도 승계취득이다(81누189, 상법의 포괄승계)",
+   "sources": [
+    "81누333",
+    "84누256",
+    "81누189"
+   ]
+  },
+  "resale_building": {
+   "text": "건물을 지어 완공하면 분양받은 사람에게 양도하려고 취득한 부동산의 등기는 직접 업무에 쓰는 고정재산적 부동산의 취득등기가 아니어서, 설립·설치·전입의 전후를 가리지 않고 중과 대상이 아니다(대통령령 제10663호, 1982. 1. 1. 개정 전)",
+   "sources": [
+    "79누73",
+    "80누98"
+   ]
+  },
+  "partition_registration": {
+   "text": "대도시 내의 법인이 설립 후 5년 이내에 대도시 내의 공유 부동산을 분할함에 따라 하는 등기는 등록세 중과 대상이 아니다",
+   "sources": [
+    "2010두19812"
+   ]
+  },
+  "housing_swap": {
+   "text": "주택건설사업자가 취득한 토지의 일부를 토지의 효율적 이용을 위해 인접 토지와 교환하고 나머지와 교환받은 토지를 한 택지로 하여 취득 후 3년 이내에 주택건설에 착공한 경우도 원래 토지에 착공한 것과 같아 중과 대상에서 배제된다",
+   "sources": [
+    "95누2395"
+   ]
+  },
+  "foreign_invested": {
+   "text": "구 지방세법 시행령 제101조 제3호의 외국인투자기업에는 외자도입법 제12조의 등록을 마친 기업뿐 아니라 제7조 제1항의 투자인가를 받은 기업도 포함된다",
+   "sources": [
+    "88누6955"
    ]
   }
  },
@@ -525,6 +581,12 @@
    "article": "수도권정비계획법 제6조, 같은 법 시행령 별표 1(과밀억제권역)",
    "source": null,
    "note": "data/statutes에 없음"
+  },
+  {
+   "path": null,
+   "article": "구 지방세법 시행규칙 제47조 제7호·제8호, 제55조(공장의 승계취득·업종변경, 1977~1984년 판)",
+   "source": "kr/지방세법/시행규칙.md",
+   "note": "legalize-kr 이력에서 문언 확인(2027-01)"
   }
  ]
 }

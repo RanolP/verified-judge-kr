@@ -97,14 +97,14 @@
     "src": "s12",
     "quote": "원심판결에는 위 관계법령의 해석에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다고 할 것이므로"
    },
-   "note": "기준시가 과세를 위법하다고 본 원심을 법리오해로 파기환송했다. 대법원은 실지거래가액에 따른 양도차익이 기준시가에 의한 양도차익에 미치지 못하면 과세관청이 실지거래가액 적용대상에서 제외할 수 있다고 했을 뿐, 처분의 적법 여부를 끝까지 판단하지는 않았다(나머지 상고이유는 판단하지 않음).",
+   "note": "법리(s11)는 이 판결이 말했고 93누15090이 이 판결을 참조해 같은 법리를 말한다. 대법원은 이 법리를 이유로 파기환송했다. 신고 사유가 없다는 인정이 없어 Lawful w는 세우지 않았다.",
    "findings": [
     {
      "name": "f1",
      "src": "s9",
      "quote": "1989.8.25. 소외 4, 소외 5 등에게 대금 279,900,000원에 매도하였다가",
      "prop": "∃ d, w.transferDate = some d ∧ 19890825 ≤ d ∧ d ≤ 19891231",
-     "note": "1989.8.25. 매도, 같은 해 12.16. 소유권이전등기. 양도시기를 그 매도일부터 1989년 말까지로 옮겼다. 원심 인정사실이고 대법원은 법리오해만으로 파기했으며 이 사실인정은 건드리지 않았다."
+     "note": "1989.8.25. 매도, 같은 해 12.16. 소유권이전등기. 양도시기를 그 매도일부터 1989년 말까지로 옮겼다. 원심 인정사실이고 대법원은 법리오해만으로 파기했다."
     },
     {
      "name": "f2",
@@ -116,8 +116,7 @@
      "name": "f3",
      "src": "s9",
      "quote": "그 취득및 양도가액을 국세청장이 정하는 배율에 의하여 환산한 금액으로 양도차익을 산정하여 이사건 부과처분을 한 사실",
-     "prop": "w.assessed = .standard",
-     "note": "배율방법에 의한 기준시가 과세. 원심도 '기준시가에 의하여 산정한 범위 내에서'라고 적었다. 처분 내용 자체다."
+     "prop": "w.assessed = .standard"
     },
     {
      "name": "f4",
@@ -128,22 +127,23 @@
     {
      "name": "f5",
      "src": "s9",
-     "quote": "소득세법시행령(1989.8.1.대통령령 제12767호로 개정되어 1990.12.31.대통령령 제13194호로 개정되기 전의 것, 이하 같다) 제170조 제4항",
-     "prop": "w.decreeBefore = some 13194"
+     "quote": "위 인정의 실지양도가액에 의하여 이를 산정하여 합산하면 판시와 같이 양도차손이 발생하게 되므로",
+     "prop": "w.actualGainBelowStd = true",
+     "note": "다른 토지는 두 계산에서 모두 기준시가로 계산하고 계쟁토지만 실지거래가액으로 바꾸면 합계가 양도차손이 된다. 전부 기준시가로 하면 양도차익이 있어 과세했으므로, 계쟁토지의 실지 양도차익이 기준시가 양도차익보다 적다. 원심의 계산이고 대법원은 이를 건드리지 않았다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 든 이유는 '제2호 각목의 유형에 해당하더라도 실지거래가액에 따른 양도차익이 기준시가에 의한 양도차익에 미치지 못하면 과세관청은 실지거래가액 적용대상에서 제외할 수 있다'는 법리인데 규칙에 없다(rules_notes의 '규칙에 없는 것'). 규칙의 Lawful w(기준시가 과세)는 StdEra w ∧ ¬ FilingGround w ∧ ¬ PublicGround w이고, 이 가운데 신고 사유가 없다는 점을 말하는 인정사실이 없다(원심은 제3호 해당 여부와 관계없이 판단했고, '신고를 하지 아니하였거나 세액을 자진납부하지 아니하였고'는 피고가 처분의 이유로 삼은 내용이며 택일적이다). 원심이 인정한 제2호 (마)목 해당(규모·부정한 방법)과 실지양도가액 171,000,000원은 파기된 원심의 판단·인정이어서 전제로 옮기지 않았다. 기준시가 원칙 시기이고 법인 등과의 거래 사유가 없으며, 신고 사유만 없으면 Lawful w라는 것을 부분 증명했다.",
-   "partial": {
-    "goal": "StdEra w ∧ ¬ PublicGround w ∧ (¬ FilingGround w → Lawful w)",
-    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nhave hP : ¬ PublicGround w := not_public_of_date w d hd (by omega)\nrefine ⟨hS, hP, fun hF => ?_⟩\nsimp only [Lawful, hf.f3]\nexact Or.inl ⟨hS, hF, hP⟩"
-   },
-   "model": "transferDate := some 19891216\nassessDate := some 19900618\ndecreeBefore := some 13194",
-   "consistent_proof": "exact ⟨⟨19891216, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "std_despite_spec"
+   ],
+   "status": "proved",
+   "model": "transferDate := some 19891216\nassessDate := some 19900618\nactualGainBelowStd := true",
+   "consistent_proof": "refine ⟨⟨19891216, by simp [model, World.base], by decide, by decide⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "std_despite_spec"
+   ],
+   "goal": "StdDespiteSpec w",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nexact ⟨⟨hS, by simp [Dec1996Off, hf.f4]⟩, by simp only [DecHas, Has, hd]; omega, hf.f3, hf.f5⟩"
   }
  ]
 }

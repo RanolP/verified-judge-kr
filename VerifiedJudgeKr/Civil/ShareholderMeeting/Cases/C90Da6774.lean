@@ -22,21 +22,35 @@ namespace I1
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s10] 원문: "원고들이 피고 회사의 주주로서 이 사건 주주총회 및 이사회결의무효확인을 소구할 이익이 없다고 하여 위 주장을 배척하였는바, 원심판결이 적시한 증거들을 기록과 대조하여 살펴보면 위와 같은 원심의 사실인정은 수긍할 수 있고 그 판단도 정당하다"
 
-**미증명** (rule_gap): 명의개서를 하지 않은 주식양수인이 회사에 주주임을 주장할 수 없다는 법리(제337조)와 무효확인의 소의 확인의 이익이 규칙에 없다. 원고가 주주가 아니라는 것은 다투어진 점의 결론이라 전제로 받지 않았다.
+이 판결이 스스로 세운 법리로 증명함: register_entry
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1985.4.16. 자 피고 회사 임시주주총회" -/
   f1 : w.meetingDate = some 19850416
+  /-- [s10] 원문: "원고들이 피고 회사의 주주로서 이 사건 주주총회 및 이사회결의무효확인을 소구할 이익이 없다고 하여" -/
+  f2 : w.claimsAs = some [.shareholder]
+  /-- [s10] 원문: "원고들은 위 주식 중 일부를 판시와 같은 경위로 전전 양도받았다는 이유로 주주로서의 권리를 주장하여" -/
+  f3 : w.transferee = some true
+  /-- [s10] 원문: "원고들이 원판시 기명주식에 관하여 피고회사의 주주명부에 명의개서를 한 사실이 있다고 인정할 증거가 없으므로" -/
+  f4 : w.entry = some .notListed
+
+theorem holding (w : World) (hf : Findings w) : ClaimFails w := by
+  exact ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, hf.f3, hf.f4]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    meetingDate := some 19850416 }
+    meetingDate := some 19850416
+    claimsAs := some [.shareholder]
+    transferee := some true
+    entry := some .notListed }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

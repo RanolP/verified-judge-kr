@@ -327,25 +327,35 @@
     },
     {
      "name": "f3",
+     "src": "s30",
+     "quote": "위 실시계획상의 사업규모는 이 사건 제1도로의 신설사업이 833m이고, 이 사건 제2도로의 신설사업이 207m인바",
+     "prop": "w.planRoads = some [833, 207]"
+    },
+    {
+     "name": "f4",
      "src": "s29",
      "quote": "실시계획을 인가함과 동시에",
      "prop": "w.planApproved = some true"
     },
     {
-     "name": "f4",
+     "name": "f5",
      "src": "s29",
      "quote": "실시계획을 인가하고 이를 고시하는 이 사건 처분을 한 사실",
      "prop": "w.planNoticed = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "law := some .land\nplanOn := some 20051125\nplanApproved := some true\nplanNoticed := some true",
-   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. \"위법하지 않다\"는 결론에는 허용 목표가 없다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "환경영향평가·사전환경성검토 협의 대상인지와 그 절차의 흠은 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "eia_by_plan_scale"
+   ],
+   "status": "proved",
+   "model": "law := some .land\nplanOn := some 20051125\nplanRoads := some [833, 207]\nplanApproved := some true\nplanNoticed := some true",
+   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. \"위법하지 않다\"는 결론에는 허용 목표가 없다. 도로 신설을 이유로 한 환경영향평가 대상이 아니라는 것만 증명했다(1,040m < 4㎞). 사전환경성검토 협의에 관한 판단(s46, s47)은 규칙에 없다.",
+   "same_case_doctrine": [
+    "eia_by_plan_scale"
+   ],
+   "goal": "RoadEiaNotDue w",
+   "proof": "exact ⟨hf.f1, ⟨20051125, hf.f2, by decide⟩, [833, 207], hf.f3, by decide⟩"
   }
  ]
 }

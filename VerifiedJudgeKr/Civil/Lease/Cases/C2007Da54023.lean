@@ -22,21 +22,41 @@ namespace I1
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s18] 원문: "원고에 대한 관계에서 피고의 대항력은 계속 유지되었다고 하여"
 
-**미증명** (rule_gap): 쟁점은 직권말소된 주민등록이 직권 재등록된 경우 대항력이 소급하여 유지되는지와 매수인이 선의의 제3자인지다. 규칙에는 직권말소 뒤 재등록의 소급효가 없다(lostDate는 직권말소를 담지 않는다). 또 판결문에는 임대차계약, 인도일, 주민등록일, 소멸하는 최선순위 권리의 등기일을 말하는 구절이 없어 OppRequisites의 본문 요건도 채울 수 없다.
+이 판결이 스스로 세운 법리로 증명함: cancel_restored
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "원고는 직권말소 이전에 이 사건 부동산에 대한 매각허가결정을 받았으므로" -/
   f1 : w.rival = .auctionBuyer
+  /-- [s18] 원문: "원고는 직권말소 이전에 이 사건 부동산에 대한 매각허가결정을 받았으므로, 직권말소 후 재등록이 이루어지기 전에" -/
+  f2 : ∃ c r i : Nat, w.cancelledOn = some c ∧ w.restoredOn = some r ∧ w.rivalInterests = [i] ∧ i < c
+  /-- [s18] 원문: "피고가 주민등록이 직권말소된 후 이의를 제기하여 피고의 주민등록이 직권으로 재등록되었고" -/
+  f3 : w.restoredOnObjection = true
+
+theorem holding (w : World) (hf : Findings w) : CancelCured w := by
+  obtain ⟨c, r, i, hc, hr, hl, hlt⟩ := hf.f2
+  refine ⟨c, r, hc, hr, hf.f3, ?_, ?_⟩
+  · rw [hl]; simp
+  · intro k hk
+    rw [hl] at hk
+    simp at hk
+    subst hk
+    exact Or.inl hlt
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rival := .auctionBuyer }
+    rival := .auctionBuyer
+    cancelledOn := some 20060201
+    restoredOn := some 20060301
+    restoredOnObjection := true
+    rivalInterests := [20060101] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

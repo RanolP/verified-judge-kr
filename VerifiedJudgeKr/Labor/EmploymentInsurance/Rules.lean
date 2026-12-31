@@ -21,7 +21,7 @@ import VerifiedJudgeKr.Basic
 
 * 반환받을 권리의 소멸시효 3년(제107조 제1항). 오래된 급여의 반환에도 `Ground`가 서므로, `Ground`는 시효 항변이 없다는 뜻이 아니다.
 * 새 수급자격·새 육아휴직에 따른 급여를 제한에서 빼는 단서(제61조 제1항, 제73조 제4항), 10년간 3회 이상의 가중(제61조 제5항).
-* 직업능력개발법의 위탁·인정 제한과 위탁훈련비 반환(재량행위, 2011두7175). 위탁계약의 수탁자는 제35조의 "지원을 받은 자"가 아니다(2011두7175).
+* 직업능력개발법의 위탁·인정 제한과 위탁훈련비 반환(재량행위, 2011두7175).
 * 고용보험법 제35조의 요건 가운데 지원금마다 다른 지급요건의 대부분.
 -/
 
@@ -122,6 +122,8 @@ inductive Recipient
   | stolenName
   /-- 신청했으나 아직 지급받지 않았다(받으려 한 자). -/
   | applicant
+  /-- 직업능력개발훈련을 위탁받은 수탁자로서 위탁계약에 따른 훈련비용을 받았다. -/
+  | contractor
   deriving Repr, DecidableEq
 
 /-- 지급요건에 관하여 법원이 인정한 사실. 요건을 갖췄는지는 `Unqualified`·`Entitled`가 정한다.
@@ -152,6 +154,8 @@ inductive ReqFact
   | apartFromChild
   /-- 수급자격은 있고, 구직급여일액을 잘못 세어 더 지급했는지만 다툰다. -/
   | miscounted
+  /-- 직업능력개발훈련: 인정받은 내용대로 훈련을 실제로 실시했고, 훈련실시신고·수료자보고에 관한 규정을 어겼다. -/
+  | trainedMisreported
   /-- 위 유형 밖의 사실이다. 요건을 갖췄는지는 `eligible`이 정한다. -/
   | other
   deriving Repr, DecidableEq
@@ -185,6 +189,18 @@ inductive DenyReason
   | filingPeriod
   /-- 육아휴직이 30일에 못 미침(제70조 제1항). -/
   | shortLeave
+  deriving Repr, DecidableEq
+
+/-- 구직급여의 기초일액으로 삼은 임금(사실). -/
+inductive BaseWage
+  /-- 최종 이직일 기준의 평균임금(근로기준법 제19조 제1항, 영 제2조·제3조). -/
+  | average
+  /-- 통상임금. -/
+  | ordinary
+  /-- 기준임금. -/
+  | standard
+  /-- 근로기준법 시행령 제4조에 따라 노동부장관이 정하는 바로 셈한 평균임금. -/
+  | ministerial
   deriving Repr, DecidableEq
 
 /-- 육아휴직 기간 하나(시작일, 종료일). -/
@@ -300,6 +316,15 @@ structure World where
   graveFault : Prop
   /-- [평가] 정당한 이직 사유(제58조 제2호 다목, 규칙 별표 2) 가운데 `loweredMonths`로 옮기지 못한 것. -/
   justCause : Prop
+  -- 2027-01 규칙 추가
+  /-- 처분에 적용한 제35조가 2008. 12. 31. 법률 제9315호로 개정되기 전의 것이다. -/
+  art35Old : Option Bool := none
+  /-- 구직급여의 기초일액으로 삼은 임금. -/
+  baseWage : Option BaseWage := none
+  /-- 이직일 기준으로 셈한 평균임금이 통상임금보다 적은지. 값이 있으면 평균임금을 셈할 수 있었다는 뜻이다. -/
+  avgBelowOrdinary : Option Bool := none
+  /-- 보험료를 기준임금을 기준으로 납부했다(제35조 제3항 후단). -/
+  paidOnStandard : Prop := False
 
 /-! ## 거짓이나 그 밖의 부정한 방법: 제35조 제1항, 제61조 제1항, 제62조 제1항, 제73조 제4항
 
@@ -321,7 +346,7 @@ def Unqualified (w : World) : Prop :=
   | some .inflated | some .inflatedAllBarred => w.program = .subsidy ∨ w.program = .training
   | some .apartFromChild => w.program = .childcare ∧ ¬ w.caring
   | some .other => ¬ w.eligible
-  | some .interviewOnly | some .dormantBusiness | some .miscounted => False
+  | some .interviewOnly | some .dormantBusiness | some .miscounted | some .trainedMisreported => False
   | none => False
 
 /-- 받은 대로 지급받을 자격이 있었다. `Unqualified`의 부정이 아니라 따로 정한다(사실을 모르면 어느 쪽도 아니다).
@@ -345,18 +370,29 @@ def NoDeceit (w : World) : Prop :=
 
 /-- 제재의 상대방: 지원을 받은 자(받으려 한 자).
 [법리] 명의를 빌려준 사업주도 명의가 도용되는 등 특별한 사정이 없으면 "지원을 받은 자"다(2009두4272).
-받으려 한 자에게는 지급 제한만 할 수 있다(제35조 제1항, 제61조 제1항, 제73조 제4항). -/
+받으려 한 자에게는 지급 제한만 할 수 있다(제35조 제1항, 제61조 제1항, 제73조 제4항).
+위탁계약의 수탁자는 이 법 제3장의 지원을 받은 자가 아니다(2011두7175, 2011두7564). -/
 def Addressee (w : World) : Prop :=
   match w.recipient with
   | some .self | some .lentName => True
   | some .applicant => w.measure = .withhold
-  | some .stolenName | none => False
+  | some .stolenName | some .contractor | none => False
+
+/-- [법리] 옛 제35조 제1항의 제재 대상은 "이 장(제3장)의 규정에 따른" 지원을 받은 자(받으려는 자)다. 구 직업능력개발법 제16조 제1항에
+따라 훈련을 위탁받은 수탁자는 대상이 아니다. 제2항 단서의 "훈련을 실시하는 자"도 제1항의 대상 안에서만 말한다(2011두7175, 2011두7564).
+2008. 12. 31. 개정 전의 제35조만 말한다. -/
+def NotSanctionable (w : World) : Prop := w.recipient = some .contractor ∧ w.art35Old = some true
 
 /-- 거짓이나 그 밖의 부정한 방법으로 받았다(받으려 했다). 고의·과실은 요건이 아니다(2009두4272). -/
 def Fraud (w : World) : Prop := Addressee w ∧ Unqualified w ∧ Deceptive w
 
-/-- 거짓이나 그 밖의 부정한 방법이 아니다. -/
-def NoFraud (w : World) : Prop := Entitled w ∨ NoDeceit w ∨ w.recipient = some .stolenName
+/-- [법리] 인정받은 내용대로 훈련을 실제로 했으면, 보고 규정을 어기고 훈련비용을 받았어도 거짓이나 부정한 방법으로 받은 것이 아니다
+(2012두24764). 보고 규정 위반에는 따로 제재 사유가 있다. 지급받을 자격이 있었다(`Entitled`)고 말한 판결은 아니다. -/
+def TrainedMisreported (w : World) : Prop := w.program = .training ∧ w.reqFact = some .trainedMisreported
+
+/-- 거짓이나 그 밖의 부정한 방법으로 지원을 받은 자가 아니다. -/
+def NoFraud (w : World) : Prop :=
+  Entitled w ∨ NoDeceit w ∨ w.recipient = some .stolenName ∨ NotSanctionable w ∨ TrainedMisreported w
 
 /-! ## 부정수급액의 반환 범위: 제35조 제1항, 제62조 제1항 -/
 
@@ -490,6 +526,16 @@ def MistakeExceeds (w : World) : Prop :=
   w.reqFact = some .miscounted ∧ w.dailyCapped = some false ∧
   ∃ o p x n, w.ordered = some o ∧ w.dailyPaid = some p ∧ HalfAverage w x ∧ w.paidDays = some n ∧
     (p - x) * (n : Int) < o ∧ 0 ≤ o
+
+/-! ## 기초일액: 구 제35조(법률 제6509호 판, 2002. 12. 30. 전), 현행 제45조 -/
+
+/-- 기초일액을 옳은 임금으로 삼았다. 이직일 기준의 평균임금이 원칙이고(제1항), 그것이 통상임금보다 적으면 통상임금이다(제2항).
+기준임금은 이 둘로 산정하기 곤란하거나 보험료를 기준임금으로 납부한 때만 쓴다(제3항).
+[법리] 근로기준법 시행령 제4조(평균임금을 산정할 수 없을 때 장관이 정하는 바)는 여기 적용되지 않고, 제1·2항으로 셈할 수 있으면 이직 직전
+임금이 크게 줄었어도 그대로 쓴다(2006두2121). 최저기초일액·상한액(제4·5항)은 말하지 않는다. -/
+def BaseWageRight (w : World) : Prop :=
+  (w.avgBelowOrdinary = some false ∧ w.baseWage = some .average) ∨
+    (w.avgBelowOrdinary = some true ∧ w.baseWage = some .ordinary)
 
 /-! ## 구직급여의 수급자격: 제40조, 제43조, 제48조, 제58조 -/
 
@@ -650,11 +696,13 @@ def Overridden (w : World) : Prop :=
 
 theorem noFraud_not_fraud (w : World) (h : NoFraud w) : ¬ Fraud w := by
   intro ⟨ha, hu, hd⟩
-  rcases h with h | h | h
+  rcases h with h | h | h | h | h
   · unfold Entitled at h; unfold Unqualified at hu
     split at h <;> simp_all
   · rcases h with h | ⟨h, h'⟩ <;> rcases hd with g | ⟨g, g'⟩ <;> simp_all
   · simp [Addressee, h] at ha
+  · simp [Addressee, h.1] at ha
+  · simp [Unqualified, h.2] at hu
 
 theorem refundCap_unique (w : World) {a b : Won} (ha : RefundCap w a) (hb : RefundCap w b) : a = b := by
   unfold RefundCap at ha hb
@@ -885,7 +933,7 @@ example : leaveEnd World.base (20050913, 20060912) = none := by decide
 /-- 아무 사실도 모르는 세계에서는 처분사유가 있다고도 없다고도 나오지 않는다(처분의 종류마다). -/
 example (m : Measure) : ¬ Ground { World.base with measure := m } ∧ ¬ NoGround { World.base with measure := m } := by
   cases m <;>
-    simp [Ground, NoGround, Fraud, NoFraud, Unqualified, Entitled, Deceptive, NoDeceit, Addressee, RefundExceeds,
+    simp [Ground, NoGround, Fraud, NoFraud, NotSanctionable, TrainedMisreported, Unqualified, Entitled, Deceptive, NoDeceit, Addressee, RefundExceeds,
       BanExceeds, LevyExceeds, Mistaken, MistakeExceeds, MistakeOver, BanRefundOk, BanRefundBad, LaidOffInWindow, World.base]
 
 /-- 요건을 못 갖췄어도 사실대로 적었으면 부정이 아니다(반환은 잘못 지급된 급여로만 할 수 있다). -/
@@ -906,6 +954,18 @@ example : ¬ LevyWithin
       colluded := some false } := by
   simp [LevyWithin, LevyCap, World.base]
 
+/-- 수탁자여도 개정 전 제35조가 적용된다는 사실이 없으면 처분사유가 없다고 하지 않는다. -/
+example : ¬ NoGround { World.base with measure := .withhold, recipient := some .contractor } := by
+  simp [NoGround, NoFraud, Entitled, NoDeceit, NotSanctionable, TrainedMisreported, BanExceeds, World.base]
+/-- 훈련비용을 잘못 지급된 급여로 돌려받는 처분에까지 사유가 없다고 하지는 않는다. -/
+example : ¬ NoGround { World.base with measure := .refundMistake, program := .training, reqFact := some .trainedMisreported } := by
+  simp [NoGround, Entitled, Unqualified, MistakeExceeds, World.base]
+/-- 자기 이름으로 지원받은 사업주는 개정 전 제35조의 대상이다. -/
+example : ¬ NotSanctionable { World.base with recipient := some .self, art35Old := some true } := by
+  simp [NotSanctionable, World.base]
+/-- 평균임금이 통상임금보다 적은데 평균임금이나 기준임금, 장관이 정하는 바로 셈한 임금을 쓰면 옳지 않다. -/
+example (b : BaseWage) (h : b ≠ .ordinary) : ¬ BaseWageRight { World.base with avgBelowOrdinary := some true, baseWage := some b } := by
+  simp [BaseWageRight, World.base, h]
 /-- 받으려 한 자에게는 반환을 명할 수 없다. -/
 example (w : World) (h : w.recipient = some .applicant) (hm : w.measure = .refundFraud) : ¬ Fraud w := by
   simp [Fraud, Addressee, h, hm]

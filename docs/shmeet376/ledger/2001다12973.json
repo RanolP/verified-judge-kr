@@ -183,20 +183,32 @@
      "src": "s8",
      "quote": "피고 회사는 1999. 3. 27. 제39차 정기주주총회(이하 '이 사건 주주총회'라고 한다)를 개최한 바 있고",
      "prop": "w.held = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "'적대적 M&A 문제가 해결될 때까지 회의를 연기하겠다'고 일방적으로 선언하고 퇴장하였으나",
+     "prop": "w.chairLeft = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "594,015주의 주주가 속회를 결의하여 임시의장으로 시그마창투의 대표이사인 소외 5(현재 피고 회사의 대표이사)를 선출하고 회의를 진행하여",
+     "prop": "w.remainingContinued = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "meetingDate := some 19990327\ntotal := some 1340000\npresent := some 549015\nvotesFor := some 549015\nmatter := some .directorElection\nheld := some true",
-   "note": "이사 선임 결의의 법정 정족수를 채웠다는 것만 부분 증명했다. 정족수는 상고이유로 다투어지지 않았고 법원도 따로 판단하지 않았으므로 증명으로 세지 않는다. 속회를 결의한 주식은 594,015주, 선임에 참석한 주식은 549,015주로 적혀 있다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "의장이 주주들의 의사에 반해 자진 퇴장하면 총회가 끝난 것이 아니고 남은 주주들이 임시의장을 뽑아 한 결의도 적법하다는 법리가 규칙에 없다. 의결권 대리행사 위임의 하자, 의사진행 방해가 없다는 판단은 다툰 점에 대한 결론이라 전제로 받지 않았다.",
-   "partial": {
-    "goal": "QuorumMet w ∧ w.held ≠ some false",
-    "proof": "refine ⟨⟨19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩, by simp [hf.f6]⟩\nsimp only [Meets, level, base]\nrw [if_neg (by decide)]\nomega"
-   },
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "chair_replaced"
+   ],
+   "model": "meetingDate := some 19990327\ntotal := some 1340000\npresent := some 549015\nvotesFor := some 549015\nmatter := some .directorElection\nheld := some true\nchairLeft := some true\nremainingContinued := some true",
+   "note": "개회 선언과 제3호 안건의 처리 전 퇴장도 같은 문장(s10)에 있다. 의사진행 방해와 위임의 하자가 없다는 판단(s21·s22)은 받지 않았고 약한 목표다. 근거는 83도748이다. 이 판결 가운데 전원합의체로 변경된 부분(명의개서 안 한 주주의 인정)은 쓰지 않는다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "chair_replaced"
+   ],
+   "goal": "ChairReplaced w ∧ QuorumMet w",
+   "proof": "refine ⟨⟨hf.f7, hf.f8⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩\nsimp only [Meets, level, base]\nrw [if_neg (by decide)]\nomega"
   },
   {
    "id": "2001다12973-2",
@@ -208,15 +220,32 @@
     "src": "s13",
     "quote": "의결권을 대리행사하는 경우에는 위 규정이 유추적용되지 않는다고 판단하여 이 점에 관한 원고의 주장을 모두 배척하였는바"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "이 사건에서와 같이 특정 주주총회에 한정하여 각 주주들로부터 개별안건에 대한 의견을 표시하게 하여 의결권을 위임받아 의결권을 대리행사하는 경우",
+     "prop": "w.proxyForMeeting = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "이 사건 주주총회의 개별안건에 대한 찬·부의 의견을 표시할 수 있는 위임장에 주주들의 의견을 기재하도록 하여 의결권의 대리행사를 권유한 결과 위 111명의 주주로부터 의결권 대리행사를 위임받았다",
+     "prop": "w.proxyWithViews = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다른 회사 주식의 10분의 1을 넘는 의결권을 대리행사할 권한을 얻은 때 제342조의3의 통지의무가 유추적용되는지에 관한 규칙이 없다. 상호주(CrossHeld)는 시그마창투와 피고 회사의 주식 보유 관계에 관한 것인데 피고 회사가 시그마창투 주식을 가졌는지는 적혀 있지 않다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "proxy_not_acquisition"
+   ],
+   "model": "proxyForMeeting := some true\nproxyWithViews := some true",
+   "note": "이 판결이 세운 일반 법리(s12)로 증명했다. 찬부를 적지 않은 41명의 위임을 권유대로 위임한 것으로 본 부분(s13)은 옮기지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "proxy_not_acquisition"
+   ],
+   "goal": "ProxyNotAcquisition w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩"
   }
  ]
 }

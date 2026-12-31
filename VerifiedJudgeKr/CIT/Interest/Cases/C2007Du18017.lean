@@ -22,18 +22,23 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s26] 원문: "해당한다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 차입금 과다법인의 임대전용 부동산(구 법 제18조의3 제2항 제3호, 구 규칙 제18조 제21항 제8호: 임대 + 임대법인이 연면적 10% 이상 직접 사용하지 않음) 요건 규칙이 없다. 다툼은 무상사용이 "임대"에 드는지이고, 판결문에는 직접 사용 비율이나 차입금 과다 사실 문장도 없다.
+이 판결이 스스로 세운 법리로 증명함: free_use_let
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "원고 배달센터에게 무상으로 사용하게 한 부분" -/
-  f1 : w.ground = .otherListed
+  /-- [s26] 원문: "원고가 보유한 건물 등을 업무와 관련하여 독립된 사업자인 원고 배달센터에게 무상으로 사용하게 한 부분" -/
+  f1 : w.letKind = some .freeForBusiness
+
+theorem holding (w : World) (hf : Findings w) : LetOut w := by
+  exact Or.inr hf.f1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .otherListed }
+    letKind := some .freeForBusiness }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

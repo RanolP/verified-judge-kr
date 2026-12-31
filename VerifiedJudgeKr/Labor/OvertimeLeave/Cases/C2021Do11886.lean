@@ -22,24 +22,46 @@ namespace I1
 법원의 결론: 청구한 시기에 휴가를 줄 의무가 없다
 [s30] 원문: "피고인이 이 사건 근로자가 지정한 휴가 시기에 휴가를 주지 않은 것은 근로기준법 제60조 제5항에 따라 적법하게 시기변경권을 행사함에 따른 것이라고 봄이 상당하므로"
 
-**미증명** (rule_gap): 노선버스처럼 정시성이 중요한 사업에서 단체협약의 청구 기한을 불가피한 사유 없이 넘긴 청구는 막대한 지장이 있는 경우라는 법리(s20)가 규칙에 없고, 청구 기한과 사유를 담는 필드도 없다. 막대한 지장(hindrance)은 바로 다툰 점이어서 그 평가를 전제로 받으면 순환이다.
+이 판결이 스스로 세운 법리로 증명함: late_leave_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "‘2019. 7. 8. 오후 휴가를 사용하겠다.’고 하였으나" -/
   f1 : w.requested = some true
   /-- [s14] 원문: "피고인이 시기변경권을 행사하여 휴가를 부여하지 않은 것" -/
   f2 : w.timeChanged = some true
+  /-- [s28] 원문: "이 사건 회사가 운행하는 노선버스" -/
+  f3 : w.routeBus = some true
+  /-- [s22] 원문: "체결한 단체협약은 ‘근로자는 휴가신청을 3일 전에 서면으로 제출하여야 한다.’고 규정하고 있다" -/
+  f4 : w.claimDeadline = some true
+  /-- [s14] 원문: "이 사건 근로자는 위 규정에서 정한 기한이 지나 휴가를 신청하였으므로" -/
+  f5 : w.claimLate = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s37] 원문: "이 사건 규정에서 정한 기한을 준수할 수 없었던 불가피한 사정이 있었음은 확인되지 않는다" -/
+  a1 : ¬ w.lateUnavoidable
+  /-- [s41] 원문: "시기변경권 행사를 위법하다고 평가할 수 있는 특별한 사정이 인정된다고 보기도 어렵다" -/
+  a2 : ¬ w.changeAbusive
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoGrant w := by
+  have _ := hf.f1
+  exact Or.inr (Or.inr ⟨Or.inr ⟨hf.f3, hf.f4, hf.f5, ha.a1, ha.a2⟩, hf.f2⟩)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     requested := some true
-    timeChanged := some true }
+    timeChanged := some true
+    routeBus := some true
+    claimDeadline := some true
+    claimLate := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

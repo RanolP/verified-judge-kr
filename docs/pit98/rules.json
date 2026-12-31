@@ -28,8 +28,11 @@
    "At w .priorAcq",
    "At w .incorporation",
    "At w .contribution",
-   "At w .disposalPower"
-  , "Lawful w ∧ ¬ w.unfinished", "Lawful w ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411"],
+   "At w .disposalPower",
+   "Lawful w ∧ ¬ w.unfinished",
+   "Lawful w ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411",
+   "Lawful w ∧ HouseHeldFrom w"
+  ],
   "unlawful": [
    "Unlawful w",
    "At w .payment",
@@ -51,8 +54,11 @@
    "At w .priorAcq",
    "At w .incorporation",
    "At w .contribution",
-   "At w .disposalPower"
-  , "Unlawful w ∧ (∀ r, ¬ RegBeforePay w r)"],
+   "At w .disposalPower",
+   "Unlawful w ∧ (∀ r, ¬ RegBeforePay w r)",
+   "NotArrived w",
+   "NotYetHeld w 1991 ∧ NotYetHeld w 1992"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -75,7 +81,9 @@
   "At w .priorAcq",
   "At w .incorporation",
   "At w .contribution",
-  "At w .disposalPower"
+  "At w .disposalPower",
+  "NotArrived w",
+  "NotYetHeld w 1991 ∧ NotYetHeld w 1992"
  ],
  "conclusion_ko": {
   "lawful": "처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)",
@@ -122,7 +130,11 @@
   "Timing",
   "At",
   "Lawful",
-  "Unlawful"
+  "Unlawful",
+  "HouseHeldFrom",
+  "NotArrived",
+  "CorpAcquired",
+  "NotYetHeld"
  ],
  "doctrines": {
   "by_law_transfer": {
@@ -219,6 +231,37 @@
    "text": "양도시기 규정은 예외 없는 일반원칙이 아니고 소득이 성숙·확정된 때를 귀속시기로 본다",
    "sources": [
     "2010두22597"
+   ]
+  },
+  "no_middle_pay": {
+   "text": "구 법 제27조에서 계약이 중도금 지급 없이 바로 잔금을 지급하기로 되어 있으면 잔금을 영수한 날 또는 영수할 날이 양도·취득시기이고, 제3항의 30일 의제는 적용하지 않는다",
+   "sources": [
+    "83누78"
+   ]
+  },
+  "liquidation_distribution": {
+   "text": "주식회사의 청산절차에서 잔여재산의 분배로 재산을 취득하는 경우 취득시기는 소유권이전등기를 청구할 수 있게 되는 분배결의가 있는 날이다",
+   "sources": [
+    "94누14827"
+   ]
+  },
+  "union_right_buyer": {
+   "text": "조합원 수분양권을 양수한 사람이 완공된 신축주택을 취득해 양도하면 양도 자산은 신축주택이고 보유기간은 신축주택의 취득일부터 센다",
+   "sources": [
+    "2010두12033"
+   ]
+  },
+  "scope_unfixed": {
+   "text": "확정되지 아니한 자산에는 권리의 범위가 확정되지 않은 자산도 들고, 잔금청산 전에 지분이전등기를 했더라도 확정 전에는 양도시기가 도래하지 않는다",
+   "sources": [
+    "91누7439"
+   ]
+  },
+  "corp_nonbusiness_acq": {
+   "text": "비업무용 부동산 유예기간의 기산일이 되는 취득시기에는 소득세법 규정을 그대로 적용할 수 없고 유상승계취득은 원칙적으로 대금을 청산한 날이다",
+   "sources": [
+    "94누3889",
+    "98두1482"
    ]
   }
  },

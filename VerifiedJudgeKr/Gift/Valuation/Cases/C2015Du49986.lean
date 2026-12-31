@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s26] 원문: "이 사건 처분이 전부 적법하다고 판단한 것에는 이 사건 즉시연금보험의 가액 평가에 관한 법리를 오해한 잘못이 있다"
 
-**미증명** (rule_gap): 법원은 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없고 달리 평가 규정도 없으므로 양립할 수 없는 권리들의 가액 가운데 가장 높은 것(청약철회기간 안이면 납입보험료, 지난 뒤면 해지환급금)을 기준으로 과세한다는 법리로 판단했다. 규칙(Lawful)은 시가 평가(매매등 가액)와 법 제61조~제65조의 보충적 평가만 담고 있어 이 법리가 없다. 과세관청이 납입보험료로 평가한 방법도 Method(market·supplementary)의 어느 쪽에도 들지 않는다.
+이 판결이 스스로 세운 법리로 증명함: policy_highest_right
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2013. 1. 1. 법률 제11609호로 개정되기 전의 것) 제7조 제1항(현행 삭제), 제60조 제1항, 제2항, 제3항" -/
   f1 : w.act = some .ietga
@@ -35,11 +35,23 @@ structure Findings (w : World) : Prop where
   f3 : w.baseDate = 20120618
   /-- [s14] 원문: "이 사건 즉시연금보험의 계약상 권리" -/
   f4 : w.asset = .other
+  /-- [s14] 원문: "이 사건 즉시연금보험의 계약상 권리를 포함한 소외 1의 재산을 상속하였다" -/
+  f5 : w.insurancePolicy = true
+  /-- [s17] 원문: "이 사건 즉시연금보험의 가액을 납입보험료인 2,040,000,000원으로 평가하고" -/
+  f6 : w.policyUsed = some .premium
+  /-- [s13] 원문: "소외 1은 2012. 5. 30. 및 2012. 6. 5. 계약자 및 수익자를 소외 1로, 피보험자를 원고 1로, 일시납 보험료를 540,000,000원 및 500,000,000원으로 정한 즉시연금보험계약 2건을 체결하였고" -/
+  f7 : w.policyAppliedOn = some 20120530
+  /-- [s21] 원문: "청약한 날부터 15일 이내에 청약을 철회하고 납입한 보험료 전액을 환급받거나" -/
+  f8 : w.withdrawDays = some 15
+  /-- [s24] 원문: "그와 양립할 수 없는 이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상" -/
+  f9 : w.annuityLower = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "그 자체의 시가를 곧바로 산정할 수 있는 적절한 방법이 없다" -/
-  a1 : ∀ e, e ∈ w.evidence → ¬ MarketValue w e
+theorem holding (w : World) (hf : Findings w) : PolicyValuedWrong w := by
+  refine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩
+  rw [hf.f3]
+  decide
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -47,12 +59,15 @@ def model : World :=
     act := some .ietga
     cause := .inheritance
     baseDate := 20120618
-    asset := .other }
+    asset := .other
+    insurancePolicy := true
+    policyUsed := some .premium
+    policyAppliedOn := some 20120530
+    withdrawDays := some 15
+    annuityLower := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro e he hm
-  exact not_market_of_not_sound (fun h => h) hm
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

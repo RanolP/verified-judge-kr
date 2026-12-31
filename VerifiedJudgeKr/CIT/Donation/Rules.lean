@@ -16,6 +16,16 @@ import VerifiedJudgeKr.Basic
 
 namespace VJK.CIT.Donation
 
+/-- 법정기부금 손금산입한도액의 기준 소득금액을 셀 때 '손금에 산입하기 전'으로 되돌려 더한 항목. -/
+inductive AddBack
+  /-- 법 제24조 제2항에 따른 기부금(법정기부금). -/
+  | statutoryDonation
+  /-- 지정기부금. -/
+  | designatedDonation
+  /-- 비영리내국법인의 고유목적사업준비금(법 제29조). -/
+  | ownPurposeReserve
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드의 `false`·`none`은 '판결문이 말하지 않음'이다. -/
 structure World where
   -- 접대비와 광고선전비
@@ -71,6 +81,25 @@ structure World where
   comparableNormal : Prop := False
   /-- [평가] 그 가액으로 거래한 데에 정당한 사유가 없다. -/
   unjustified : Prop := False
+  -- 접대비 한도의 자본금 기준(구 법 제18조의2 제1항 제2호)
+  /-- 처분에 적용된 구 법 제18조의2 제1항 제2호의 최고한도액이 '합계액을 12로 나눈 금액'에 걸린 것이다
+  (법률 제2686호·제2792호: 1975. 1. 1.~1976. 12. 31. 시행). -/
+  ceilingOnQuotient : Bool := false
+  /-- 과세관청이 자본금 기준 금액의 최고한도액으로 쓴 금액(원). -/
+  capitalCeilingUsed : Option Nat := none
+  -- 법정기부금 한도의 기준 소득금액
+  /-- 문제 된 사업연도(개시 연도). -/
+  limitYears : List Nat := []
+  /-- 과세관청이 법정기부금 손금산입한도액의 기준 소득금액을 셀 때 손금에 넣기 전으로 되돌린 항목. -/
+  limitAddBack : Option (List AddBack) := none
+  -- 보험회사의 공익사업 출연
+  /-- 보험사업을 하는 법인이 자산재평가로 생긴 재평가적립금 가운데 보험계약자 지분으로 처분하여
+  공익사업출연기금으로 계상한 금액의 운용수익이다. -/
+  policyholderFundIncome : Bool := false
+  /-- 공익사업재원으로 출연(지급)했다. -/
+  paidForPublicWork : Bool := false
+  /-- 받은 자가 사회복지법인이다. -/
+  recipientWelfareCorp : Bool := false
 
 def World.base : World := {}
 
@@ -91,6 +120,25 @@ inductive SublimitDisallowanceUnlawful (w : World) : Prop
   비목별 한도로는 부인하지 못한다. -/
   | withinStatutory (t l : Nat) : w.disallowedUnderDecreeSublimit = true → w.entertainmentTotal = some t →
       w.statutoryLimit = some l → t ≤ l → SublimitDisallowanceUnlawful w
+
+/-- 자본금 기준 금액의 최고한도액(원). 구 법 제18조의2 제1항 제2호. -/
+def capitalCeiling : Nat := 5000000000
+
+/-- 접대비 한도를 자본금 기준의 최고한도액보다 낮은 금액으로 계산하여 위법하다.
+구 법 제18조의2 제1항 제2호(법률 제2686호 신설, 제2792호)는 "합계액을 12로 나눈 금액(50억 원을 한도로 한다)"이라고만 적는다.
+같은 항 제1호는 정액을 "사업연도의 월수를 곱하고 12로 나누어" 줄이지만 제2호의 최고한도액에는 그런 문언이 없다. 그래서
+사업연도가 1년보다 짧다는 이유로 최고한도액을 줄이지 못한다. 법률 제2931호(1977. 1. 1. 시행)부터는 50억 원의 한도가 매월 말일
+현재의 금액마다 걸리므로(6개월이면 합계가 줄어든다) 이 규칙을 쓰지 않는다. -/
+inductive CapitalCeilingWrong (w : World) : Prop
+  | lowered (c : Nat) : w.ceilingOnQuotient = true → w.capitalCeilingUsed = some c → c < capitalCeiling →
+      CapitalCeilingWrong w
+
+/-- 법정기부금 손금산입한도액의 기준 '해당 사업연도의 소득금액'을 바르게 셌다. 구 법 제24조 제2항 단서와 제1항 제1호는
+"제2항에 따른 기부금과 지정기부금을 손금에 산입하기 전의 소득금액"이라고 적는다. 그래서 되돌리는 항목은 그 둘뿐이고,
+고유목적사업준비금은 되돌리지 않는다. 문언을 확인한 사업연도(2011~2015년 개시, 법률 제10423호~제13230호)에만 쓴다. -/
+def LimitBaseRight (w : World) : Prop :=
+  w.limitYears ≠ [] ∧ (∀ y ∈ w.limitYears, 2011 ≤ y ∧ y ≤ 2015) ∧
+    ∃ l, w.limitAddBack = some l ∧ ∀ a, a ∈ l ↔ (a = .statutoryDonation ∨ a = .designatedDonation)
 
 /-- 접대비 한도의 기준이 되는 '유가증권매각대금'에 든다(법 제25조 제1항 제2호, 구 시행령 제40조 제1항). -/
 inductive InRevenueBase (w : World) : Prop
@@ -120,6 +168,15 @@ inductive NotDonation (w : World) : Prop
   | withinNormal (p m : Nat) : w.purchasePrice = some p → w.comparablePrice = some m → w.comparableNormal →
       p * 100 ≤ m * 130 → NotDonation w
 
+/-- 지정기부금이다(구 법 제18조 제1항, 구 시행령 제42조). 한도를 넘었는지는 말하지 않는다. -/
+inductive IsDesignated (w : World) : Prop
+  /-- [법리] 생명보험업 법인이 재평가적립금 가운데 과거 계약자의 몫이라 하여 공익사업출연기금으로 계리한 자산의 운용수익을
+  공익사업에 출연한 것은 보험계약자에 대한 배당이나 그 이자도, 신탁재산의 지급도, 보험료의 대가도, 법률상 강제된 출연도 아니고,
+  업무와 관련 없이 무상으로 지급한 것이다(96누10119 s11). 시행령 제42조 제1호: 받은 자가 사회복지법인이면 지정기부금이다.
+  계약자에게 실제로 배당한 것(손금 산입이 원칙)에는 쓰지 않는다. -/
+  | policyholderFund : w.policyholderFundIncome = true → w.paidForPublicWork = true →
+      w.recipientWelfareCorp = true → IsDesignated w
+
 /-- 법정기부금(국가·지방자치단체에 무상 기증)이다(구 법 제18조 제2항·제3항 제1호, 법 제24조 제2항).
 1999년부터의 기부금품법 접수 단서는 담지 않는다. -/
 def IsStatutory (w : World) : Prop := w.recipientIsGov = some true ∧ w.gratuitous = true
@@ -130,5 +187,22 @@ inductive NotStatutory (w : World) : Prop
   | notRelayed : w.recipientIsGov = some false → w.sameAssetRelayed = some false → NotStatutory w
   /-- [법리] 주택건설사업 승인조건의 분양토지 도로 기부채납은 '무상 기증'이 아니다(2001두1918). -/
   | approvalCondition : w.contributionAsApprovalCondition = true → w.roadForSoldLots → NotStatutory w
+
+/-! ## 새 규칙의 반례 시험 -/
+
+/-- 최고한도액을 50억 원 그대로 쓴 계산과, 한도가 매월 금액마다 걸리는 뒤의 법률에는 서지 않는다. -/
+example : ¬ CapitalCeilingWrong { ceilingOnQuotient := true, capitalCeilingUsed := some 5000000000 } ∧
+    ¬ CapitalCeilingWrong { ceilingOnQuotient := false, capitalCeilingUsed := some 2500000000 } := by
+  constructor <;> rintro ⟨c, h1, h2, h3⟩ <;> simp_all [capitalCeiling]
+
+/-- 고유목적사업준비금까지 되돌린 계산은 바른 기준이 아니다. -/
+example : ¬ LimitBaseRight { limitYears := [2012], limitAddBack := some [.statutoryDonation, .designatedDonation, .ownPurposeReserve] } := by
+  rintro ⟨_, _, l, h, ha⟩
+  simp at h; subst h
+  exact absurd ((ha .ownPurposeReserve).1 (by simp)) (by simp)
+
+/-- 받은 자가 사회복지법인이라는 인정이 없으면 지정기부금이라고 하지 않는다. -/
+example : ¬ IsDesignated { policyholderFundIncome := true, paidForPublicWork := true } := by
+  rintro ⟨_, _, h⟩; simp at h
 
 end VJK.CIT.Donation

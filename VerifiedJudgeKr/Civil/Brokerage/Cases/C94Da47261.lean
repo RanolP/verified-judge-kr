@@ -52,24 +52,34 @@ namespace I2
 법원의 결론: 협회의 지급 거절 사유(무효·취소·시효)가 받아들여지지 않는다
 [s21] 원문: "기록과 관계 법령에 의하면 원심의 인정 판단은 정당한 것으로 수긍이 되고"
 
-**미증명** (rule_gap): 중개업자의 고의로 인한 사고에도 상법 제659조의 면책이 적용되지 않아 공제금을 지급한다는 법리가 규칙에 없다. 규칙의 지급 거절 사유는 무효·취소·시효뿐이다.
+이 판결이 스스로 세운 법리로 증명함: art659_excluded
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고 협회가 운영하는 공제제도" -/
   f1 : w.defendant = some .association
   /-- [s11] 원문: "판시 금원을 편취한 것" -/
   f2 : w.misappropriated = some true
+  /-- [s19] 원문: "위 공제약관에 공제가입자인 중개업자의 고의로 인한 사고의 경우까지 공제금을 지급하도록 규정되었다고" -/
+  f3 : w.poolCoversIntent = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ IntentDefense w := by
+  rintro ⟨_, _, h | ⟨h, _⟩⟩
+  · exact h
+  · rw [hf.f3] at h; cases h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     defendant := some .association
-    misappropriated := some true }
+    misappropriated := some true
+    poolCoversIntent := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

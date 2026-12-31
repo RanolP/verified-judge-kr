@@ -20,26 +20,46 @@ namespace I1
 ## 쟁점 2004두4734-1 — 보정용
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
-[s13] 원문: "같은 취지의 원심 판단은 정당"
+[s12] 원문: "증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것"
 
-**미증명** (rule_gap): 증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 1주당 가액의 증가분은 GainPerShare로 계산할 수 있고 수치도 판결문(s36)에 있으나, 구 법 제41조 제1항의 과세대상에 증여의사·조세회피 목적이 필요 없음을 말하는 술어가 규칙에 없어 그 다툼을 가를 목표가 없다.
+이 판결이 스스로 세운 법리로 증명함: zero_floor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "법 제41조의 적용대상" -/
   f1 : w.basis = some .specificCorp
   /-- [s11] 원문: "이 사건 채무를 면제해 줌" -/
   f2 : w.gaveToCorp = true
+  /-- [s36] 원문: "주식 1주당 가액이 (-)2,440원에서 (+)674원으로 증가된 사실" -/
+  f3 : w.valueBefore = some (-2440)
+  /-- [s36] 원문: "주식 1주당 가액이 (-)2,440원에서 (+)674원으로 증가된 사실" -/
+  f4 : w.valueAfter = some 674
+  /-- [m2] 원문: "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조" -/
+  f5 : w.art41Before = some 19991228
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "원고와 특수관계에 있는 하원대가" -/
+  a1 : w.related
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeemedByRelief w := by
+  exact ⟨hf.f1, hf.f2, ha.a1, ⟨674, ⟨_, _, hf.f3, hf.f4, by decide⟩, by decide⟩, _, hf.f5, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .specificCorp
-    gaveToCorp := true }
+    gaveToCorp := true
+    valueBefore := some (-2440)
+    valueAfter := some 674
+    art41Before := some 19991228
+    related := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -123,15 +123,34 @@
      "src": "s10",
      "quote": "원고가 자기의 비용으로 이 사건 개발사업구역 내에 있는 타인 소유의 7필지에 진입로를 개설하고",
      "prop": "w.spent = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "원고가 자기의 비용으로 이 사건 개발사업구역 내에 있는 타인 소유의 7필지에 진입로를 개설하고",
+     "prop": "w.roadOnOthers = some true"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "spent := some true",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 다툰 것은 타인 소유 토지에 진입로를 개설한 비용이 개발비용인가인데, 규칙은 공사비·그 밖의 비용을 평가 술어 related로만 정한다. 이 평가를 s10에서 전제로 받으면 결론을 되풀이한다. 타인 소유 토지에 지출했어도 부과대상토지의 편익이 증진되면 개발비용으로 본다는 법리(s9)는 규칙에 없다. 비용 항목(제1호인지 제3호인지)도 판결문이 말하지 않아 costKind는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이로 인하여 원고 소유의 2필지의 토지의 편익을 증진시키게 되었음을 알 수 있으므로",
+     "prop": "w.benefitsOwnLand",
+     "note": "대법원이 기록에서 바로 인정했다. 원심이 공제하지 않은 이유는 타인 소유 토지에 지출했다는 것이어서 편익 증진 자체는 다투지 않았다."
+    }
+   ],
+   "doctrines_used": [
+    "road_on_others_land"
+   ],
+   "status": "proved",
+   "model": "spent := some true\nroadOnOthers := some true\nbenefitsOwnLand := True",
+   "same_case_doctrine": [
+    "road_on_others_land"
+   ],
+   "goal": "OthersLandRoadCost w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "note": "2027-01 규칙 추가: 규칙의 요건은 이 판결의 일반 법리 문장(s9)에서 왔다."
   }
  ]
 }

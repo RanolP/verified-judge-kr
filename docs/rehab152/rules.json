@@ -86,7 +86,8 @@
   "trusteeKnew",
   "noExpect",
   "harsh",
-  "openPoint"
+  "openPoint",
+  "employerFault"
  ],
  "rule_predicates": [
   "dayNum",
@@ -131,7 +132,10 @@
   "RouteBase",
   "Participating",
   "RouteBad",
-  "RouteOK"
+  "RouteOK",
+  "PreAgreement",
+  "ProgressCommon",
+  "ClosurePayCommon"
  ],
  "doctrines": {
   "main_cause": {
@@ -350,6 +354,25 @@
    "text": "제59조 제2항의 소송비용청구권에는 관리인의 수계 전에 채무자가 수행한 때의 비용도 포함된다",
    "sources": [
     "2016마5762"
+   ]
+  },
+  "cartel_part": {
+   "text": "부당한 공동행위는 합의만으로 성립하므로, 개시 전후로 여러 차례 합의했어도 절차가 개시된 사업자가 개시 전에 한 합의에 대한 과징금은 회생채권이다",
+   "sources": [
+    "2016두59102",
+    "2016두65688"
+   ]
+  },
+  "progress_pay": {
+   "text": "공사도급의 일은 불가분이어서, 중간공정마다 기성고를 확정해 지급하기로 한 것이 아니고 관리인이 개시 뒤 그 공사의 변경계약을 맺었으면 개시 전 기성부분의 대금도 공익채권이다",
+   "sources": [
+    "2002다65691"
+   ]
+  },
+  "closure_pay": {
+   "text": "근로기준법 제46조 제1항의 휴업수당은 임금의 일종이어서 공익채권이다. 사용자의 귀책사유에 해당하는 경영상의 필요로 한 대기발령은 휴업이다",
+   "sources": [
+    "2012다12870"
    ]
   }
  },

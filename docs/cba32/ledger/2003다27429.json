@@ -207,19 +207,6 @@
      "note": "대법원도 문서로 작성했다고 보았다(s23)."
     },
     {
-     "name": "f3",
-     "src": "s16",
-     "quote": "피고 회사의 대표이사 및 위 소외 1이 서명하였는바(날인은 하지 아니하였다.)",
-     "prop": "w.unionSign = some .signOnly",
-     "note": "소외 1은 노동조합 대표자다(s16, s22). 대법원도 기명 옆에 서명만 한 것으로 보았다(s22, s23)."
-    },
-    {
-     "name": "f4",
-     "src": "s16",
-     "quote": "피고 회사의 대표이사 및 위 소외 1이 서명하였는바(날인은 하지 아니하였다.)",
-     "prop": "w.employerSign = some .signOnly"
-    },
-    {
      "name": "f5",
      "src": "s22",
      "quote": "피고 회사 대표이사와 노동조합의 대표자가",
@@ -230,20 +217,35 @@
      "src": "s22",
      "quote": "피고 회사 대표이사와 노동조합의 대표자가",
      "prop": "w.employerSigner = some .representative"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "로 기명되어 있는 옆에 각 서명을 한 사실",
+     "prop": "w.unionSign = some .nameSign",
+     "note": "날인은 하지 않았다(s16)."
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "로 기명되어 있는 옆에 각 서명을 한 사실",
+     "prop": "w.employerSign = some .nameSign"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "1997. 12. 24.의 협약에 양쪽 대표자가 기명 옆에 서명만 하고 날인하지 않았다. 규칙 SignOk는 서명만 있는 경우를 2007. 7. 1.부터 체결한 협약에만 인정하고 그 전의 것은 정하지 않는다. 법원은 서명날인을 요구하던 때에도 체결당사자와 최종 의사가 확인되면 '기명 옆에 서명만 하였다 하더라도 이를 무효라고 할 것은 아니다'(s23)라고 했으나 이 법리가 규칙에 없다. 서면성과 양쪽 대표자의 체결권한은 증명했다.",
-   "model": "concludedOn := some 19971224\nwritten := some true\nunionSign := some .signOnly\nemployerSign := some .signOnly\nunionSigner := some .representative\nemployerSigner := some .representative",
-   "partial": {
-    "goal": "w.written = some true ∧ (∃ s, w.unionSigner = some s ∧ SignerOk s) ∧ (∃ s, w.employerSigner = some s ∧ SignerOk s)",
-    "proof": "exact ⟨hf.f2, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩"
-   },
+   "doctrines_used": [
+    "council_agreement",
+    "name_sign"
+   ],
+   "status": "proved",
+   "model": "concludedOn := some 19971224\nwritten := some true\nunionSign := some .nameSign\nemployerSign := some .nameSign\nunionSigner := some .representative\nemployerSigner := some .representative",
    "note": "노사협의회의 협의를 거쳤다는 사정은 규칙에서 요건도 흠도 아니다(법리 council_agreement와 같은 방향). 규약상 총회 의결 제한은 협약의 효력에 영향이 없다고 했다(s24).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "council_agreement",
+    "name_sign"
+   ],
+   "goal": "FormMet w",
+   "proof": "exact ⟨hf.f2, ⟨_, hf.f3, by simp [SignOk]⟩, ⟨_, hf.f4, by simp [SignOk]⟩, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩"
   }
  ]
 }

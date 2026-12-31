@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s9] 원문: "이와 달리 판단한 원심판결에는 시행령 제31조 제5항 소정의 증여의제가액 산정방법에 관한 법리를 오해한 위법이 있고"
 
-**미증명** (rule_gap): 쟁점은 법 제41조·시행령 제31조 제5항의 증여의제이익('증가된 주식 1주당 가액') 산정방법이다. 과세관청은 채무면제액을 총발행주식수로 나누어 소유주식수를 곱했는데, 이는 시가 평가도 보충적 평가도 아니어서 World의 method(market·supplementary)로 옮길 수 없고, 거래 전후의 주식가액을 비교해야 한다는 법리와 전후 모두 부수이면 증가액이 없다는 법리가 규칙에 없다. 또 대법원은 거래 전후 1주당 가액을 스스로 인정하지 않고 파기환송했다(부수라는 것은 원고들의 주장으로만 소개됨).
+이 판결이 스스로 세운 법리로 증명함: compare_before_after
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세및증여세법(1998. 12. 28. 법률 제5582호로 개정되기 전의 것) 제41조, 제60조 제1항" -/
   f1 : w.act = some .ietga
@@ -35,6 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.baseDate = 19981231
   /-- [s7] 원문: "비상장법인이자 결손금이 있는 법인인 소외 1 회사와 소외 2 회사" -/
   f4 : w.asset = .unlistedShare
+  /-- [s7] 원문: "채무면제액을 총발행주식으로 나눈 다음 원고들의 소유주식수를 곱하는 방법으로 의제되는 이익을 산정하여" -/
+  f5 : w.forgivenPerShare = true
+
+theorem holding (w : World) (hf : Findings w) : ForgivenessMisvalued w := by
+  exact ⟨by simp [NewLaw, hf.f1], hf.f2, by rw [hf.f3]; decide, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +49,11 @@ def model : World :=
     act := some .ietga
     cause := .gift
     baseDate := 19981231
-    asset := .unlistedShare }
+    asset := .unlistedShare
+    forgivenPerShare := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

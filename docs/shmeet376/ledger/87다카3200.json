@@ -132,10 +132,8 @@
     "src": "s11",
     "quote": "별도의 소집절차를 밟을 필요가 없었음이 명백하다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙에 총회의 연기·속행(제372조)이 없다. 속행결의로 이어진 계속회는 당초 회의와 동일성이 있어 소집절차가 필요 없다는 법리와, 의결하지 않은 안건은 부결된 것이 아니라는 판단을 옮길 수 없다.",
-   "note": "계속회일은 \"그달 21.\"(1984. 7.)을 합쳐 적었다. 360,000주·650,000주는 발행할 주식의 총수라 total에 적지 않았다. 정족수는 다투어지지 않았고 발행주식총수도 없다.",
+   "status": "proved",
+   "note": "계속회일은 \"그달 21.\"(1984. 7.)을 합쳐 적었다. 360,000주·650,000주는 발행할 주식의 총수라 total에 적지 않았다. 정족수는 다투어지지 않았고 발행주식총수도 없다. 결론을 가르는 것은 제372조의 문언이다. 상당한 기간은 1984. 7. 2.부터 7. 21.까지로 다툰 점이 아니다.",
    "findings": [
     {
      "name": "f1",
@@ -160,12 +158,43 @@
      "src": "s9",
      "quote": "207,793주의 찬성으로 위 정관변경안이 가결되었다",
      "prop": "w.votesFor = some 207793"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "위 각 계속회의 개최에 관하여는 그 선행회의에서 개최기일을 정하여 속행결의를 하였던 사실이 인정된다",
+     "prop": "w.continued = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "동일안건 토의를 위하여 그달 7. 계속회를 개최키로 결의하였고",
+     "prop": "w.sameAgenda = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "원고들측의 반대로 의결을 하지 못하고",
+     "prop": "w.votedEarlier = some false"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "meetingDate := some 19840721\nmatter := some .charterAmend\npresent := some 214793\nvotesFor := some 207793",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "당초의 회의일로부터 상당한 기간내에",
+     "prop": "w.gapReasonable"
+    }
+   ],
+   "doctrines_used": [
+    "continuation"
+   ],
+   "model": "meetingDate := some 19840721\nmatter := some .charterAmend\npresent := some 214793\nvotesFor := some 207793\ncontinued := some true\nsameAgenda := some true\nvotedEarlier := some false\ngapReasonable := True",
+   "same_case_doctrine": [
+    "continuation"
+   ],
+   "goal": "Continuation w",
+   "proof": "exact ⟨hf.f5, hf.f6, hf.f7, ha.a1⟩"
   }
  ]
 }

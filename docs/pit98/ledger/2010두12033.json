@@ -815,16 +815,63 @@
       "how": "undisturbed",
       "note": "처분 경위의 다툼 없는 사실(b27)"
      }
+    },
+    {
+     "name": "f6",
+     "src": "b45",
+     "quote": "원고 부부를 조합원으로 한 도곡동제1차아파트재건축조합이 건설한 이 사건 신축주택",
+     "prop": "w.memberHousing = true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 같은 말로 판단했고(a38) 조합이 건설한 조합원 분양 주택이라는 점은 상고이유로 다투어지지 않음"
+     }
+    },
+    {
+     "name": "f7",
+     "src": "b18",
+     "quote": "원고 부부는 2003. 12. 22. 위 매매계약에 따른 매매대금을 모두 지급하고",
+     "prop": "w.unionRightBought = some 20031222",
+     "note": "같은 문장이 이어지는 b20의 \"분양받을 권리(이하 ‘이 사건 분양권’이라고 한다.)를 취득하였다\"와 함께 읽는다. 양도인은 기존주택을 조합에 신탁한 소외 1이다(b12·b13).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분 경위의 다툼 없는 사실이고 원심이 제1심을 인용했으며 상고가 기각됨"
+     }
+    },
+    {
+     "name": "f8",
+     "src": "b22",
+     "quote": "원고 부부는 2006. 3. 28. 이 사건 신축주택에 관하여 소유권보존등기를 마친 뒤",
+     "prop": "w.houseRegistered = some 20060328",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분 경위의 다툼 없는 사실이고 원심이 제1심을 인용했으며 상고가 기각됨"
+     }
+    },
+    {
+     "name": "f9",
+     "src": "a44",
+     "quote": "이 사건 신축주택의 사용승인일부터 위 신축주택의 양도일까지의 기간을 보유기간으로 하여 위 신축주택의 양도소득에 대해 양도소득세를 부과한 이 사건 처분",
+     "prop": "w.premise = some (.on 20060127)",
+     "note": "사용승인일은 2006. 1. 27.이다(b21, a38).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 내용에 관한 원심의 서술이고 대법원은 처분이 적법하다는 원심을 수긍함(s15·s16)"
+     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "제1심에서 수분양권 취득·대금 지급일(2003. 12. 22., b18), 사용승인일(2006. 1. 27., b21), 양도일을 확인했다. 다툼은 신축아파트의 취득시기를 수분양권 양수일로 볼 수 있는지(양도 자산이 신축주택인지 수분양권인지)인데, 이를 가르는 규칙이 없다. 시기 규칙(Timing)은 생성자 사이에 배제 관계가 없어, 사용승인일을 적으면 제4호로, 대금 지급일을 적으면 본문으로 각각 시기가 나온다. 어느 날짜를 어느 필드에 적는지가 다툼의 답이 되므로 증명으로 세지 않았다.",
-   "model": "lawBefore := some 8144\ndecreeBefore := some 19890\nacquisition := true\nuseApproval := some 20060127\ntransferDate := some 20060522",
+   "doctrines_used": [
+    "member_housing",
+    "union_right_buyer"
+   ],
+   "status": "proved",
+   "model": "lawBefore := some 8144\ndecreeBefore := some 19890\nacquisition := true\nuseApproval := some 20060127\ntransferDate := some 20060522\nmemberHousing := true\nunionRightBought := some 20031222\nhouseRegistered := some 20060328\npremise := some (.on 20060127)",
    "note": "쟁점은 신축주택의 취득시기를 수분양권 양수일로 앞당길 수 있는가이고, 법원은 환지·원조합원 특칙(영 제162조 제3항, 제166조 제5항)이 양수인에게 미치지 않는다고 했다. 이 법리는 규칙에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "union_right_buyer"
+   ],
+   "goal": "Lawful w ∧ HouseHeldFrom w",
+   "proof": "have ht : Timing w .approval 20060127 :=\n  .built 20060127 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f6) hf.f4\nexact ⟨ht.lawful hf.f9 rfl, 20031222, 20060127, 20060328, 20060522, hf.f7, ht, hf.f8, hf.f5, by decide, by decide, by decide⟩"
   }
  ],
  "lower_sources": [

@@ -92,7 +92,7 @@
    "set": "holdout",
    "old_expect": "liable",
    "old_note": "원고가 1980.8.1.과 12.26. 두 차례 매수한 나무 28,407본이 전체의 70~80%로 밀집된 하나의 숲을 이루므로 입목에 해당한다는 원심을 지지하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s11",
@@ -110,14 +110,29 @@
      "src": "s9",
      "quote": "매수한 경기도 신도읍",
      "prop": "w.buyerParty"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그 자체가 밀집된 하나의 숲을 이루고있는 사실",
+     "prop": "w.denseStand = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "지상에 식재되어 있던 선향나무 외 27종, 도합 28,407본",
+     "prop": "w.treesSoldApart = some true",
+     "note": "원고가 매수한 것은 그 토지가 아니라 지상에 심긴 나무다"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "cause := .sale\nbuyerParty := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 밀집해 식재된 나무가 제104조 제2호의3의 입목인지이다. 입목의 정의가 규칙에 없고, 대금 지급이나 등기 사실도 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "taxable_trees"
+   ],
+   "model": "cause := .sale\nbuyerParty := True\ndenseStand := some true\ntreesSoldApart := some true",
+   "same_case_doctrine": [],
+   "goal": "TaxableTrees w",
+   "proof": "exact ⟨hf.f3, hf.f4⟩"
   }
  ]
 }

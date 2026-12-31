@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Copyright.Rules
 # 대법원 2015-04-09 선고 2011다101148 (손해배상)
 
 원문: precedent-kr `민사/대법원/대법원_2015-04-09_2011다101148.md` (sha256 `6c448a377654c972…`).
+원심: 서울고등법원 2011-10-27 선고 2011나6870, precedent-kr `민사/하급심/서울고등법원_2011-10-27_2011나6870.md` (sha256 `97296d4294645e66…`).
 문장 대장: `docs/copyright/ledger/2011다101148.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -83,8 +84,32 @@ namespace I3
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s26] 원문: "이용허락의 범위를 벗어난 것으로 판단한 것은 정당하고"
 
-**미증명** (no_facts): 인터넷 사이트상 이용이 1998. 5. 15.자 이용허락의 범위 밖인지가 다툼이다. 허락의 문언이나 범위에 관한 사실이 없다. 빠진 사실: 1998. 5. 15.자 이용허락의 문언과 허락 범위.
+**미증명** (rule_gap): 인터넷 사이트에서의 이용이 1998. 5. 15.자 이용허락의 범위 밖인지가 다툼이고, 이는 처분문서 해석이다([s26]). 원심은 허락이 "노래반주기 전체"에 대한 것이라고 인정했지만([a38]) 인터넷 이용을 뺀다는 문언은 적지 않았고, 노래반주기에서의 이용을 넘어서는 새로운 이용이라는 평가로 결론을 냈다([a78]). 범위가 명백하지 않으면 여러 사정을 종합해 해석하므로([a40]) 매체가 다르면 곧 범위 밖이라는 일반 규칙은 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "2004. 4. 6.자로 해지되었다" -/
+  f1 : w.trustTerminated
+  /-- [s28] 원문: "인터넷 사이트의 음악서비스에 제공하면서" -/
+  f2 : w.postedOnline
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상" -/
+  a1 : w.workUndisputed
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    trustTerminated := True
+    postedOnline := True
+    workUndisputed := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

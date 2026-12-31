@@ -14,13 +14,15 @@
   ],
   "untimely": [
    "Late w",
-   "PastPeriod w"
+   "PastPeriod w",
+   "IacPast w"
   ],
   "appeal": [
-   "∃ f, FiledOn w f"
+   "∃ f, FiledOn w f",
+   "DocIsAppeal w"
   ],
   "not_appeal": [
-   "¬ DocCounts w"
+   "¬ DocIsAppeal w"
   ],
   "rebarred": [
    "Rebarred w"
@@ -41,7 +43,9 @@
  "weak_goals": [
   "TimelyKnown w",
   "TimelyActed w",
-  "PastPeriod w"
+  "PastPeriod w",
+  "DocIsAppeal w",
+  "IacPast w"
  ],
  "conclusion_ko": {
   "timely": "심판청구가 청구기간 안에 있었다(또는 기간이 지나지 않았다)",
@@ -108,7 +112,9 @@
   "MayAbroad",
   "OldAlive",
   "ArrivedOn",
-  "Calendar"
+  "Calendar",
+  "DocIsAppeal",
+  "IacPast"
  ],
  "doctrines": {
   "known_means_actual": {
@@ -167,7 +173,7 @@
    ]
   },
   "form_free": {
-   "text": "심판청구는 엄격한 형식을 요하지 않는 서면행위여서 처분의 취소를 구하는 취지의 서면은 표제와 관계없이 심판청구로 본다. 94누16250과 94누12852는 제출기관도 가리지 않는다고 했으나 규칙은 처분청·재결청에 냈거나 보내진 경우로 좁혔다",
+   "text": "심판청구는 엄격한 형식을 요하지 않는 서면행위여서 처분의 취소를 구하는 취지의 서면은 표제와 관계없이 심판청구로 본다. 94누16250과 94누12852는 제출기관도 가리지 않는다고 했으나 DocCounts는 처분청·재결청에 냈거나 보내진 경우로 좁혔다(제출기관을 가리지 않는 규칙은 any_office)",
    "sources": [
     "94누16250",
     "94누12852",
@@ -220,6 +226,14 @@
    "text": "법정기간보다 긴 기간으로 잘못 알린 경우의 조항은 지방세 심사청구처럼 다른 법률이 정한 불복절차에도 적용된다. 그 법률이 행정심판법의 적용을 배제하면 적용되지 않는다. 규칙은 이 법리를 결론으로 넣지 않고 판단(toldApplies)으로 열어 둔다",
    "sources": [
     "88누5914"
+   ]
+  },
+  "any_office": {
+   "text": "처분의 취소나 변경을 구하는 서면은 표제와 제출기관을 가리지 않고 행정심판청구로 본다. 다만 국민고충처리위원회에 낸 고충민원은 처분청이나 재결청에 송부된 때만 그렇다",
+   "sources": [
+    "92누19194",
+    "94누16250",
+    "95누5332"
    ]
   }
  },

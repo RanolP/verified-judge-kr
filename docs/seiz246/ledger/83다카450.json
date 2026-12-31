@@ -155,20 +155,23 @@
      "src": "s8",
      "quote": "1981.9.29 채권전부명령을 득하였고",
      "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "기록상 이런 절차를 밟았다고 볼 자료가 없는",
+     "prop": "w.rivals.map (fun r => r.lapse) = [some .waiverUnfiled]",
+     "note": "이런 절차는 추심권의 포기를 법원에 서면으로 신고하고 등본을 송달하는 절차다. 청구액의 감축은 s8의 인정사실이다."
     }
    ],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 다툰 점은 김용백의 압류가 추심금 청구 감축으로 일부 실효되었는가다. 압류의 효력이 이어진다는 것(lapse = none)을 전제로 받으면 다툰 결론을 그대로 받는 것이 된다. 청구 감축은 소의 일부취하일 뿐 추심권의 포기가 아니고, 포기에는 법원에 대한 신고와 등본 송달이 필요하다는 이 판결의 법리(s11·s12)는 규칙에 없다.",
-   "partial": {
-    "goal": "(∀ r, r ∈ w.rivals → r.lapse = none) → OverlapVoid w",
-    "proof": "intro hl\nhave hm : ((RivalKind.attachment, some true, some Timing.before) : RivalKind × Option Bool × Option Timing) ∈\n    w.rivals.map (fun r => (r.kind, r.whole, r.timing)) := by rw [hf.f1]; exact List.mem_cons_self _ _\nobtain ⟨r, hr, he⟩ := List.mem_map.mp hm\nsimp only [Prod.mk.injEq] at he\nobtain ⟨_, hw, ht⟩ := he\nrefine ⟨hf.f3, by simp [hf.f2], Or.inl ⟨r, hr, ?_, Or.inl hw⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed, ht, hl r hr]"
-   },
-   "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before }]",
-   "note": "대상은 원고의 전부명령(1981. 9. 29.)이다. 김용백의 압류는 1979. 12. 12.의 것이고 집행채권 518만 원이 피압류채권 350만 원보다 커 전부에 대한 압류다(s9). 그 압류의 실효 여부는 전제에 적지 않으려고 rivals 전체가 아니라 종류·범위·선후만 옮겼다. 송달일은 적혀 있지 않아 선후는 두 명령의 날짜에서 옮겼다. 부분 증명은 \"압류의 효력이 이어지면 전부명령 전체가 무효\"라는 조건부 명제다. 원심이 확정한 명령의 날짜와 내용은 파기 사유와 무관하고, 실효되었다는 원심 판단은 쓰지 않았다.",
+   "status": "proved",
+   "model": "rivals := [{ kind := .attachment, whole := some true, timing := some .before, lapse := some .waiverUnfiled }]\norder := some .transfer",
+   "note": "대상은 원고의 전부명령(1981. 9. 29.)이다. 김용백의 압류는 1979. 12. 12.의 것이고 집행채권 518만 원이 피압류채권 350만 원보다 커 전부에 대한 압류다(s9). 송달일은 적혀 있지 않아 선후는 두 명령의 날짜에서 옮겼다. 압류가 이어진다는 결론은 전제로 받지 않았다. 청구액을 줄였을 뿐 포기 신고와 송달이 없다는 사실에, 포기의 방식을 정한 구 민사소송법 제573조 제2항을 적용해 끌어낸다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "OverlapVoid w",
+   "proof": "have h1 := hf.f1\nhave h4 := hf.f4\ncases hr : w.rivals with\n| nil => rw [hr] at h1; simp at h1\n| cons r rs =>\n  rw [hr] at h1 h4\n  simp only [List.map_cons, List.cons.injEq, Prod.mk.injEq] at h1 h4\n  obtain ⟨⟨_, hw, ht⟩, _⟩ := h1\n  refine ⟨hf.f3, by simp [hf.f2], Or.inl ⟨r, by rw [hr]; exact List.mem_cons_self _ _, ?_, Or.inl hw⟩⟩\n  simp [Rival.live, Rival.arrived, Rival.lapsed, ht, h4.1]"
   }
  ]
 }

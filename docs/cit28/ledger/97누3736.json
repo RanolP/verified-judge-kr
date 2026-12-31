@@ -104,6 +104,12 @@
      "src": "s12",
      "quote": "원고가 1989. 12. 27. 취득하였으나",
      "prop": "w.acquired = some 19891227"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "1991. 9. 3. 법 제18조의3 제2항 제3호의 규정에 의한 부동산으로 된 이 사건 부동산",
+     "prop": "w.listedSince = some 19910903"
     }
    ],
    "assessments": [],
@@ -111,11 +117,17 @@
     "src": "s12",
     "quote": "부칙 규정을 적용하지 아니한 원심의 조치는 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "구 법 제18조의3 제2항 제3호 부동산(임야·농경지 등)과 1990. 12. 31. 영 부칙 제5조의 유예를 담은 규칙이 없다. 부동산의 용도와 사업연도도 판결문에 없다.",
-   "model": "acquired := some 19891227",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "acquired := some 19891227\nlistedSince := some 19910903",
+   "same_case_doctrine": [
+    "transition_listed"
+   ],
+   "goal": "¬ Transition1991 w",
+   "proof": "rintro ⟨a, l, h1, h2, h3, h4, _⟩\nrw [hf.f1] at h1\nrw [hf.f2] at h2\ncases h1\ncases h2\nexact absurd h4 (by decide)",
+   "doctrines_used": [
+    "transition_listed"
+   ],
+   "note": "다툰 점(부칙 제5조의 유예)만 증명했다. 부동산의 용도와 차입금 과다 법인 요건은 판결문에 없다."
   }
  ]
 }

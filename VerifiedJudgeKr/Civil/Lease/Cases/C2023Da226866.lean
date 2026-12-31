@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s34] 원문: "피고가 이 사건 조항의 적용대상이 되는 법인에 해당한다고 볼 수 없으므로"
 
-**미증명** (rule_gap): 법원은 임차인이 법인(주식회사)인데 주택을 인도받아 주민등록을 마친 사람이 대표이사 겸 사내이사여서 법 제3조 제3항의 '직원'이 아니라는 이유로 법인이 보호받는 임차인이 아니라고 했다. 법인 임차인의 대항력(법 제3조 제2항·제3항)과 '직원'의 범위는 Rules.lean이 다루지 않는다. 상대방(제3자)도 없는 사건이어서 OppRequisites의 기준일을 정할 사실도 없다.
+이 판결이 스스로 세운 법리로 증명함: employee_not_director
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2019. 12. 4. 피고와 이 사건 부동산에 관하여 임대차보증금 2억 원, 차임 월 1,500만 원, 임대차기간 2019. 12. 12.부터 2021. 12. 11.까지로 하는 임대차계약을 체결하였다" -/
   f1 : w.leased = true
@@ -33,14 +33,37 @@ structure Findings (w : World) : Prop where
   f2 : w.deposit = some 200000000
   /-- [s34] 원문: "이 사건 주택을 인도받아 주민등록을 마친 소외인" -/
   f3 : w.premises = .dwelling
+  /-- [s14] 원문: "피고는 2019. 11. 6. 설립된 회사로서" -/
+  f4 : w.corp = some .company
+  /-- [s34] 원문: "피고로부터 이 사건 주택을 인도받아 주민등록을 마친 소외인은 피고의 대표이사 겸 사내이사의 지위에 있었으므로" -/
+  f5 : w.occRole = some .director
+  /-- [s11] 원문: "소외인은 2019. 12. 12. 이 사건 부동산을 인도받아" -/
+  f6 : w.occDelivered = some 20191212
+  /-- [s11] 원문: "2020. 2. 18. 전입신고를 마친 다음" -/
+  f7 : w.occRegistered = some 20200218
+
+theorem holding (w : World) (hf : Findings w) : OppBarred w := by
+  have hb : CorpBar w := by
+    refine ⟨⟨.company, hf.f4⟩, ?_⟩
+    intro ⟨_, h⟩
+    rcases h with ⟨hk, _⟩ | ⟨_, hr⟩
+    · rw [hf.f4] at hk; cases hk
+    · rw [hf.f5] at hr; cases hr
+  exact Or.inl hb
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    deposit := some 200000000 }
+    deposit := some 200000000
+    corp := some .company
+    occRole := some .director
+    occDelivered := some 20191212
+    occRegistered := some 20200218 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

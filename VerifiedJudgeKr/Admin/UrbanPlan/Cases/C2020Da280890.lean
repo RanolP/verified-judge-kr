@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 도시계획시설사업의 시행자가 아니다
 [s40] 원문: "피고를 사업시행자로 지정한 이 사건 인가처분이 무효이므로 이 사건 계약 체결 당시 사업시행자의 지위에 있지 아니하였던 피고"
 
-**미증명** (rule_gap): 이 지정·인가가 당연무효라는 것은 관련 사건의 확정판결로 정해진 전제이고(s37), 무효의 원인은 시설이 유원지에 맞지 않는다는 것이다. 그 판단(desigVoidOther)을 전제로 받으면 규칙(이 판결의 법리)에서 곧바로 결론이 되고, 무효를 사실에서 끌어내는 규칙은 없어 증명하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: void_judgment, void_not_implementer
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -31,16 +31,25 @@ structure Findings (w : World) : Prop where
   f1 : w.law = some .land
   /-- [s10] 원문: "피고를 사업시행자로 지정하고 실시계획을 인가ㆍ고시하였다" -/
   f2 : w.designated = some true
-  /-- [s10] 원문: "피고를 사업시행자로 지정하고 실시계획을 인가ㆍ고시하였다" -/
-  f3 : w.planApproved = some true
-  /-- [s10] 원문: "피고를 사업시행자로 지정하고 실시계획을 인가ㆍ고시하였다" -/
-  f4 : w.planNoticed = some true
+  /-- [s10] 원문: "제86조 및 제88조에 따라 피고를 사업시행자로 지정하고" -/
+  f3 : w.selfExecuting = some false
+  /-- [s37] 원문: "관련사건에서 이 사건 사업이 도시계획시설결정과 달리 공공적 성격과 거리가 먼 시설 운영에 관한 것에 해당한다는 등의 이유로 모두 무효임을 확인하는 판결이 선고되어 확정되었다" -/
+  f4 : w.desigVoidJudgment = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Implementer w := by
+  rintro (h | ⟨_, h⟩)
+  · rw [hf.f3] at h; cases h
+  · exact h (Or.inr (Or.inr hf.f4))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .land
     designated := some true
+    selfExecuting := some false
+    desigVoidJudgment := some true
     planApproved := some true
     planNoticed := some true }
 

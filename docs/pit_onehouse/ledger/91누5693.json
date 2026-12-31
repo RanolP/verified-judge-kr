@@ -187,15 +187,27 @@
      "quote": "원고가 이 사건 토지는 취득하여 1년 이내에 양도한 것이므로",
      "prop": "w.subject = .land",
      "note": "쟁점 부분은 주택(건물)과 따로 다투어진 토지다."
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "원고는 1987.10.26. 이 사건 토지를 서울특별시로부터 매수하는 계약을 체결하고 계약금만 지급한 상태에서",
+     "prop": "∃ a, w.landAcquired = some a ∧ 19871026 ≤ a",
+     "note": "토지 취득일은 특정되지 않았으나 매수계약을 맺은 날보다 앞서지 않는다. s19는 원심이 확정한 사실이고 대법원이 그대로 받아들였다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 주택과 부수토지를 각 1년 이상 소유해야 하므로 취득 후 1년 이내에 양도한 토지의 소득은 비과세가 아니라고 판단했다(이 판결의 법리). 규칙은 부수토지 자체의 소유기간 요건을 담고 있지 않다: SubjectOk는 토지에 대해 appurtenant와 RemnantOk만 보고, PeriodBy의 w.acquired는 양도 주택의 취득일이다(rules_notes: 부수토지 1년 소유는 옮기지 않음). 토지의 취득일도 판결문에 특정되어 있지 않다(1987.10.26. 매수계약, 1987.12.23. 잔대금 지급).",
-   "model": "lawBefore := some 4019\ndecreeBefore := some 12509\ntransfer := some 19871223\nsubject := .land",
+   "status": "proved",
+   "model": "lawBefore := some 4019\ndecreeBefore := some 12509\ntransfer := some 19871223\nsubject := .land\nlandAcquired := some 19871223",
    "note": "건물이 1년 이상 소유·거주로 비과세라는 부분은 '비록 … 된다고 하더라도'라는 양보절이어서 인정사실로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "land_one_year"
+   ],
+   "goal": "LandShort w",
+   "proof": "obtain ⟨a, ha, hle⟩ := hf.f5\nrefine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, a, 19871223, ha, hf.f3, ?_⟩\nexact Nat.lt_of_lt_of_le (by decide) (Nat.add_le_add_right hle 10000)",
+   "doctrines_used": [
+    "land_one_year"
+   ]
   }
  ]
 }

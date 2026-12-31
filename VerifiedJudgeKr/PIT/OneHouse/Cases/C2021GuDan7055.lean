@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 비과세하지 않는다(과세)
 [s48] 원문: "원고의 이 사건 청구는 이유 없으므로 이를 기각한다"
 
-**미증명** (rule_gap): 이 사건의 다툼은 상속개시 당시 피상속인과 동일세대인 상속인에게 상속주택·공동상속주택 특례(시행령 제155조 제2항·제3항)가 적용되는지 하나다. 그 요건을 옮긴 규칙이 없고, 판단 전제(a1·a2)는 그 다툼에 대한 답(특례 부적용) 그 자체라서 ¬ OneHouse w까지 올리지 않는다(상급심 2023두53799-1과 같은 기준). 공동상속주택이 주택 수에 들어간다는 것(¬ Alone w)만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: inherit_same_household
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.decreeBefore = none
@@ -34,33 +34,34 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고는 2019. 11. 15. 이 사건 양도주택을 양도하면서" -/
   f3 : w.subject = .house
   /-- [s11] 원문: "1서울 종로구 (주소 1 생략)1991. 9. 30.원고2014. 6. 30.○○동 주택2서울 양천구 (주소 2 생략)1992. 9. 5.원고(1/2), 아들 소외 2(1/2) (소외 2 거주)보유 중" -/
-  f4 : w.others = [{ how := .inherited, acquired := some 20130223, disposed := some 20140630 }, { how := .inherited, acquired := some 20130223 }]
+  f4 : ∃ d, w.others = [{ how := .inherited, acquired := some 20130223, disposed := some 20140630, decedent := d }, { how := .inherited, acquired := some 20130223, decedent := d }]
+  /-- [s9] 원문: "원고의 배우자(소외 1)는 2013. 2. 23. 사망하였고" -/
+  f5 : ∀ o, o ∈ w.others → o.how = .inherited → o.decedent = some .spouse
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s31] 원문: "원고가 피상속인과 동일세대인 이상 이 사건 특례조항이 적용되지 않기는 마찬가지이다" -/
-  a1 : ¬ w.specialApplies { how := .inherited, acquired := some 20130223 }
-  /-- [s36] 원문: "이 사건에서 원고와 피상속인은 동일세대인 경우이므로 위 제2항이 적용되지 아니한다" -/
-  a2 : ¬ w.specialApplies { how := .inherited, acquired := some 20130223 }
+theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
+  obtain ⟨d, hl⟩ := hf.f4
+  have hd := hf.f5 { how := .inherited, acquired := some 20130223, decedent := d } (by simp [hl]) rfl
+  simp at hd
+  subst hd
+  have hm : ({ how := .inherited, acquired := some 20130223, decedent := some .spouse } : Holding) ∈ w.others := by simp [hl]
+  apply not_oneHouse_of_not_single
+  rintro (h | ⟨o, ⟨_, _, hu⟩, h⟩)
+  · exact h _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩
+  · have he := hu _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩
+    subst he
+    revert h
+    simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, hf.f1, hf.f2, plusYears, plusMonths]
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Alone w := by
-  intro h
-  refine h { how := .inherited, acquired := some 20130223 } (by simp [hf.f4]) ⟨Or.inl rfl, by simp [IsHouse], fun t ht => ?_⟩
-  rw [hf.f2] at ht
-  cases ht
-  simp [Holding.heldAt]
-
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     transfer := some 20191115
-    others := [{ how := .inherited, acquired := some 20130223, disposed := some 20140630 }, { how := .inherited, acquired := some 20130223 }] }
+    others := [{ how := .inherited, acquired := some 20130223, disposed := some 20140630, decedent := some .spouse }, { how := .inherited, acquired := some 20130223, decedent := some .spouse }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

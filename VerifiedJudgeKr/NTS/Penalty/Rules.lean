@@ -35,6 +35,10 @@ structure World where
   registeredOn : Option Date := none
   /-- 상속개시일. -/
   inheritanceOpened : Option Date := none
+  /-- 신고·납부기한 전에 지방세 징수유예를 신청했다(신청에 징수유예사유를 들었다). -/
+  deferralRequested : Bool := false
+  /-- 과세관청이 징수유예결정을 한 날. -/
+  deferralDecidedOn : Option Date := none
   -- 아래는 평가적 원시 술어다.
   /-- [평가] 그 날 기준으로, 납세의무자가 의무를 알지 못한 것이 무리가 아니었다. -/
   unawarenessExcusable : Date → Prop
@@ -97,6 +101,7 @@ inductive Ground
   | officialAdvice
   | noTransitionNotice
   | ownInterpretation
+  | deferralRequest
   deriving Repr, DecidableEq
 
 /-- [법리] 그 사정만으로는 정당한 사유가 되지 않는 경우. 다른 사정이 없다는 것까지 말하지 않으므로
@@ -109,6 +114,13 @@ inductive NotExcusing (w : World) : Ground → Prop
       NotExcusing w .noTransitionNotice
   /-- 견해의 대립이 없는데 자기 나름의 해석으로 면제된다고 본 것은 부지·착오에 불과하다. -/
   | ownReading : w.selfReadExempt = true → ¬ w.viewConflict → NotExcusing w .ownInterpretation
+  /-- 지방세 징수유예사유가 있어 유예를 신청했다는 것만으로는 안 된다(95누3596 s12: 구 지방세법 제41조 제2항의
+  "징수유예사유가 발생하였다고 하여 곧바로 … 정당한 사유가 있다고 볼 수 없다"). 유예가 기한까지 효력을 낸 경우는
+  뺀다(90누660: 유예받은 기간의 미납에는 정당한 이유가 있다). 유예의 효력은 유예를 한 때 보내는 통지서를 발부한
+  날부터 생기므로(구 지방세법 시행령 제31조 제1항·제2항, 대통령령 제13919호에서 확인) 결정일보다 앞설 수 없다.
+  그래서 결정일이 기한 뒤임이 드러난 때만 이 규칙을 쓴다. 결정일을 모르면 아무것도 말하지 않는다. -/
+  | deferral {d t : Date} : w.deferralRequested = true → w.deadline = some d →
+      w.deferralDecidedOn = some t → d < t → NotExcusing w .deferralRequest
 
 /-- 상속재산 평가차이를 신고불성실가산세에서 빼는 규정(구 상속세법 제26조 제1항, 법률 제4662호)은
 부칙상 1994.1.1. 이후 상속개시분부터다. [법리] 조문은 legalize-kr에 없어(구 상속세법 이력 없음) 96누16308의 설시를 따랐다. -/

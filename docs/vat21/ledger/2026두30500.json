@@ -277,10 +277,30 @@
     "src": "s30",
     "quote": "원심의 이러한 판단에 상고이유 주장과 같이 부가가치세 납세의무자의 영세율 선택 가부"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "국외 제공을 말하는 문장은 있다(1심 b47, 2심 a42, 수긍 s30, 대법원 s37). 다툼은 영세율을 합의로 배제할 수 있는지와 수정세금계산서를 발급할 수 있는지(제한 사유 포함)인데 규칙에 둘 다 없다. 국외 제공만으로 영세율 목표를 증명하면 다툼이 된 판단을 지나지 않고 성립해 두지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "WrongRateInvoice w",
+   "assessments": [],
+   "doctrines_used": [
+    "rate_by_statute"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s37",
+     "quote": "이 사건 용역이 국외공급 용역으로서",
+     "prop": "w.serviceAbroad = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s27",
+     "quote": "일반세율(10%)로 적용하여 원고에게 이 사건 당초 세금계산서를 발급한 것",
+     "prop": "w.invoiceRate = some .general"
+    }
+   ],
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl (Or.inl hf.f1))), hf.f2⟩",
+   "model": "serviceAbroad := some true\ninvoiceRate := some .general",
+   "note": "원고와 소외 회사가 일반세율로 약정한 사실(s44)이 있어도 결론이 같다는 것은, 영세율과 세율 오류의 요건에 약정이 없다는 규칙의 모양(법정채무 법리)에서 나온다. 수정세금계산서 발급의 제외 사유(경정할 것을 미리 안 경우, s28)는 목표에 없다."
   }
  ]
 }

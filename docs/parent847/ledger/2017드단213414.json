@@ -286,16 +286,45 @@
      "src": "s39",
      "quote": "망인은 피고의 생부가 아님이 분명하므로",
      "prop": "w.geneticallyUnrelated = true"
+    },
+    {
+     "name": "f5",
+     "src": "s39",
+     "quote": "이러한 사실관계에 반하여 한 이 사건 인지신고는 특별한 사정이 없는 한 무효이고, 원고는 그 확인을 구할 법률상 이익이 있다",
+     "prop": "w.suit = some .recogVoid",
+     "note": "청구가 인지무효의 확인이라는 것만 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "2014. 12. 24. 서울 도봉구청에서 소외 1과의 혼인신고를 하였다",
+     "prop": "w.recogReportedOn = some 20141224",
+     "note": "s11이 \"위 혼인신고를 하면서\" 인지신고도 했다고 적는다."
+    },
+    {
+     "name": "f7",
+     "src": "s16",
+     "quote": "사건본인 피고의 친권자 및 양육자를 원고로 지정한다",
+     "prop": "w.childMinor = some true",
+     "note": "2015. 10. 29.의 조정에서 피고의 친권자를 정했으므로 2014. 12. 24.에도 미성년이었다."
+    },
+    {
+     "name": "f8",
+     "src": "s32",
+     "quote": "망인은 이 사건 인지신고를 하면서 가정법원의 허가를 받지 않았다",
+     "prop": "w.courtPermit = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 소는 인지무효확인의 소인데 규칙의 소 종류(Suit)와 기간 규칙에 그 소가 없다. 법원은 인지신고가 입양신고로서 효력이 없어 양친자관계가 생기지 않았으므로 양친자관계부존재확인의 소의 제척기간이 걸린다는 주장이 이유 없다고 했는데(s36, s37), 허위의 인지신고가 입양의 효력을 가지는지에 관한 법리도 규칙에 없다.",
-   "note": "결론 키는 가장 가까운 timely를 썼다. 법원은 기간을 지켰다고 적극적으로 말한 것이 아니라 제척기간 도과 항변을 배척했다. 소를 낸 날(2017. 12. 7.)은 피고의 주장을 소개한 s23에만 있어 옮기지 않았다. 비슷한 소(recogObjection, adoptive)로 바꾸어 옮기지 않았다.",
-   "model": "plaintiff := some .lineal\nrecognized := some true\neventOn := some 20151129\nparentAlive := some false\ngeneticallyUnrelated := true",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "false_report_adoption"
+   ],
+   "status": "proved",
+   "note": "법원이 배척한 것은 양친자관계부존재확인의 소의 제척기간이 지났다는 항변이다. 입양의 의사와 생활관계가 없었다는 다른 이유(s30, s31)는 평가라 쓰지 않고, 가정법원의 허가 없는 미성년자 입양은 무효라는 조문(s32, s33의 이유)으로만 끌어낸다. 소를 낸 날은 피고의 주장(s23)에만 있어 옮기지 않았다. 결론 키는 가장 가까운 timely를 썼다.",
+   "model": "plaintiff := some .lineal\nrecognized := some true\neventOn := some 20151129\nparentAlive := some false\ngeneticallyUnrelated := true\nsuit := some .recogVoid\nrecogReportedOn := some 20141224\nchildMinor := some true\ncourtPermit := some false",
+   "same_case_doctrine": [],
+   "goal": "AdoptiveClockOff w",
+   "proof": "exact ⟨hf.f5, hf.f7, hf.f8, _, hf.f6, by decide⟩"
   }
  ]
 }

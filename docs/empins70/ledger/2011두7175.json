@@ -833,15 +833,38 @@
       "how": "undisturbed",
       "note": "처분 목록의 내용이다. 다툼 없는 처분 경위이고, 대법원은 처분의 적법 여부만 판단했으며 이 부분을 파기하지 않았다."
      }
+    },
+    {
+     "name": "f4",
+     "src": "s32",
+     "quote": "고용보험기금 지원사업에 대한 지급제한 처분",
+     "prop": "w.measure = .withhold"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "훈련과정(이하 ‘이 사건 훈련과정’이라 한다)을 위탁받아 직업능력개발 훈련을 함에 있어",
+     "prop": "w.recipient = some .contractor"
+    },
+    {
+     "name": "f6",
+     "src": "s32",
+     "quote": "구 고용보험법 제35조 제1항에 규정된 제재처분",
+     "prop": "w.art35Old = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 옛 고용보험법 제35조 제1항의 제재 대상이 같은 법 제3장의 지원을 받은 자(받으려는 자)이고, 위탁계약으로 훈련비용을 받은 수탁자는 대상이 아니라고 했다(s30, s32). 규칙의 `Addressee`는 받은 사람의 명의만 보고 돈이 제3장의 지원인지는 보지 않으며, `NoGround`에도 제재 대상이 아니라는 사유가 없다.",
-   "model": "banMonths := some 12\nordered := some 127716260\ndisposedOn := some 20100222",
-   "doctrines_used": [],
-   "note": "1년 지급제한과 그 기간에 지급된 훈련비용 127,716,260원 반환을 법원이 한 이유로 판단해 한 쟁점으로 두었다. 처분이 둘이어서 `measure`는 적지 않았다. 1년은 12개월로 옮겼다. 원고를 제35조의 \"지원을 받은 자\"로 읽게 되는 `recipient = some .self`는 법원 판단과 어긋나므로 넣지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "banMonths := some 12\nordered := some 127716260\ndisposedOn := some 20100222\nmeasure := .withhold\nrecipient := some .contractor\nart35Old := some true",
+   "doctrines_used": [
+    "contractor_not_target"
+   ],
+   "note": "지급제한 처분을 담았고, 그것을 전제로 한 반환명령(127,716,260원)도 같은 이유로 처분사유가 없다. \"제재처분의 대상에 해당하지 않는다\"는 판단은 받지 않았다. 같은 날 선고된 2011두7564 s25가 같은 법리를 말한다.",
+   "same_case_doctrine": [
+    "contractor_not_target"
+   ],
+   "assessments": [],
+   "goal": "NoGround w",
+   "proof": "simp only [NoGround, hf.f4]\nexact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6⟩))))"
   },
   {
    "id": "2011두7175-3",

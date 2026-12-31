@@ -110,6 +110,14 @@ inductive Locale
   | county
   deriving Repr, DecidableEq
 
+/-- 환지처분 전에 있었던 환지 관련 처분 하나와 그 날. -/
+inductive ReplotAct
+  /-- 농지 외의 토지로 환지예정지를 지정했다. -/
+  | designated (d : Date)
+  /-- 환지계획의 변경을 인가했다. -/
+  | planAmended (d : Date)
+  deriving Repr, DecidableEq
+
 /-- 한 필지의 양도에 관한 사실과, 원자 사실로 풀지 못한 평가적 판단. -/
 structure World where
   -- 적용 조문과 버전을 정하는 사실
@@ -143,6 +151,8 @@ structure World where
   zonedOn : Option Date
   -- 환지처분 전에 농지 외의 토지로 환지예정지가 (처음) 지정된 날.
   provisional : Option Date
+  -- 환지처분 전의 환지 관련 처분을 법원이 인정한 대로 모두 적은 것(어느 것이 "지정일"인지는 `FirstDesignated`가 정한다).
+  replotActs : List ReplotAct := []
   -- 그 양도에 대한 세액이 처음 결정(부과처분)된 날. 조감령 제14869호 부칙 제3조 단서에만 쓴다.
   firstAssessed : Option Date
   -- 대토((차)목)
@@ -455,6 +465,17 @@ def ProvisionalExcluded (w : World) : Prop :=
     | .stta69 => p + 30000 < t
     | _ => False
 
+/-- [법리: provisional_date] `d`가 환지예정지 지정일이다: 환지 관련 처분 가운데 농지 외의 토지로 환지예정지를 지정한
+처분의 날이고, 그런 처분이 여럿이면 가장 이른(당초의) 것이다. 환지계획 변경인가일은 지정일이 아니다(2005두3899 s8.
+판결은 "특별한 사정이 없는 한"이라고 했는데 그런 사정이 인정된 판결은 이 영역에 없어 요건으로 두지 않았다). -/
+def FirstDesignated (w : World) (d : Date) : Prop :=
+  .designated d ∈ w.replotActs ∧ ∀ e, .designated e ∈ w.replotActs → d ≤ e
+
+/-- 환지 관련 처분들에서 지정일을 골라 `ProvisionalExcluded`의 기간(조특법 3년, 구 소득세법 1년)을 센 제외 사유.
+당초의 지정일을 쓰지 않을 특별한 사정이 없다는 것까지는 말하지 않는 약한 목표다. -/
+def ExcludedByFirstDesignation (w : World) : Prop :=
+  ∃ p, FirstDesignated w p ∧ ProvisionalExcluded { w with provisional := some p }
+
 /-- 편입 제외(`ZoneExcluded`)의 단서. 조특령 제66조 제4항 제1호 단서("다만, 다음 각 목의 어느 하나에 해당하는 경우는 제외한다").
 * 가목: 대규모개발사업지역 안에서 대규모개발사업의 시행으로 인하여 편입된 농지로서 사업시행자의 단계적 사업시행 또는
   보상지연으로 편입일부터 3년이 지난 경우(대통령령 제15976호부터 본문 단서로 있었다).
@@ -632,5 +653,34 @@ def World.base : World where
   unavoidable := False
   projectWithinThree := False
   leaseDistance := fun _ => False
+
+/-! ## 환지예정지 지정일(`FirstDesignated`)의 시험 -/
+
+/-- 지정일은 하나뿐이다. -/
+theorem firstDesignated_unique (w : World) (d e : Date) (h : FirstDesignated w d) (h' : FirstDesignated w e) : d = e :=
+  Nat.le_antisymm (h.2 e h'.1) (h'.2 d h.1)
+
+/-- `provisional`에 그 지정일을 적은 세계에서는 `Excluded`와 어긋나지 않는다. -/
+theorem excluded_of_firstDesignation (w : World) (p : Date) (hp : w.provisional = some p) (hf : FirstDesignated w p)
+    (h : ExcludedByFirstDesignation w) : Excluded w := by
+  obtain ⟨q, hq, q', t, hq', ht, hm⟩ := h
+  cases hq'
+  cases firstDesignated_unique w _ _ hq hf
+  exact Or.inr ⟨_, t, hp, ht, hm⟩
+
+/-- 변경인가만 있고 지정이 없으면 이 사유가 서지 않는다. -/
+example : ¬ ExcludedByFirstDesignation { World.base with
+    basis := .stta69, transferDate := some 20100101, replotActs := [.planAmended 19990430] } := by
+  rintro ⟨p, ⟨h, _⟩, _⟩
+  simp at h
+
+/-- 당초의 지정일부터 3년이 되는 날까지의 양도에는 서지 않는다. -/
+example : ¬ ExcludedByFirstDesignation { World.base with
+    basis := .stta69, transferDate := some 20010413, replotActs := [.designated 19980413, .planAmended 19990430] } := by
+  rintro ⟨p, ⟨h, _⟩, q, t, hq, ht, hm⟩
+  simp at h
+  subst h
+  cases hq; cases ht
+  exact absurd hm (by decide)
 
 end VJK.PIT.Farm

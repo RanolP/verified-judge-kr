@@ -22,18 +22,25 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s10] 원문: "정류장용 토지에 해당하지 아니한다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 주차장용 토지와 정류장용 토지 예외(구 규칙 제18조 제3항 제3호 (마)목)를 담은 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 참·거짓이 정해지지 않는다.
+이 판결이 스스로 세운 법리로 증명함: terminal_area
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "규모변경 인가에 의하여 정류장 면적에서 제외된" -/
-  f1 : w.ground = .otherListed
+  /-- [s10] 원문: "당초 면허에서 정한 정류장 면적에 포함되어 있다가 규모변경 인가에 의하여 정류장 면적에서 제외된 이 사건 토지" -/
+  f1 : w.inTerminalArea = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ TerminalExempt w := by
+  rintro ⟨_, h⟩
+  rw [hf.f1] at h
+  cases h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .otherListed }
+    inTerminalArea := some false }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

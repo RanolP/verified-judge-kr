@@ -14,13 +14,15 @@
    "Breach17 w",
    "DupClinic w",
    "MustClose w",
-   "ClinicBarred w"
+   "ClinicBarred w",
+   "QuasiBeyond w"
   ],
   "no_ground": [
    "¬ SuspGroundMet w",
    "¬ Breach17 w",
    "¬ DupClinic w",
-   "¬ ClinicBarred w"
+   "¬ ClinicBarred w",
+   "¬ RetentionBreach w"
   ],
   "within_limit": [
    "WithinLimit w"
@@ -32,10 +34,17 @@
    "NoDiscretion w"
   ],
   "discretion_abuse": [],
-  "other_issue": [],
+  "other_issue": [
+   "CertHandedBreach w",
+   "¬ DoublePunished w"
+  ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "QuasiBeyond w",
+  "¬ RetentionBreach w",
+  "CertHandedBreach w"
+ ],
  "conclusion_ko": {
   "ground": "제재·처분의 사유(위반)가 있다",
   "no_ground": "제재·처분의 사유(위반)가 없다",
@@ -91,7 +100,14 @@
   "RevokeGround",
   "MustClose",
   "NoDiscretion",
-  "ClinicBarred"
+  "ClinicBarred",
+  "RecordListed",
+  "RetentionBreach",
+  "QuasiScope",
+  "QuasiBeyond",
+  "IsCertificate",
+  "CertHandedBreach",
+  "DoublePunished"
  ],
  "doctrines": {
   "own_exam": {
@@ -238,6 +254,32 @@
    "text": "시행령의 품위손상 유형에 든다고 곧바로 심한 손상은 아니고 여러 사정을 종합한다",
    "sources": [
     "2026두30919"
+   ]
+  },
+  "retention_exhaustive": {
+   "text": "의료법 시행규칙 제15조 제1항 각 호의 보존 대상 기록은 한정적으로 열거한 것이다",
+   "sources": [
+    "2009구합28766"
+   ]
+  },
+  "self_dispensed_certificate": {
+   "text": "의사가 직접 처방·조제한 의약품임을 나타내고 '환자보관용'임을 표기해 교정시설 반입용으로 작성한 처방전 형식의 문서는 제17조 제1항의 증명서다",
+   "sources": [
+    "2014도12608"
+   ]
+  },
+  "certificate_any_receiver": {
+   "text": "직접 진찰 의무를 위반해 작성한 증명서는 환자가 아닌 누구에게 교부해도 위반이다",
+   "sources": [
+    "2014도12608"
+   ]
+  },
+  "penal_only": {
+   "text": "이중처벌금지원칙의 '처벌'은 범죄에 대한 국가의 형벌권 실행을 뜻하고, 의사면허취소는 형사처벌과 보호법익·목적이 다른 행정처분이다",
+   "sources": [
+    "2013두23935",
+    "2006두4554",
+    "2007두10051"
    ]
   }
  },

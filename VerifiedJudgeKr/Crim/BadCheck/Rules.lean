@@ -238,6 +238,19 @@ structure World where
   -- 죄수·시기
   /-- 피고인에 대한 다른 죄의 판결이 확정된 날. -/
   priorFinalOn : Option Date
+  -- 아래는 2027-01에 더한 사실 필드다.
+  /-- 공소가 제기된 날. -/
+  prosecutedOn : Option Date
+  /-- 그 죄를 사면 대상으로 하는 일반사면령이 시행된 날(그 전에 범한 죄를 사면한다). -/
+  amnestyOn : Option Date
+  /-- 발행인(법인의 대표자)이 아닌 다른 사람이 발행인 본인의 위임이나 동의 없이 발행일자를 정정했다. -/
+  correctedByOther : Option Bool
+  /-- 정정하기 전의 발행일자부터 센 지급제시기간 안에 제시되었다/아니었다. -/
+  withinOriginal : Option Bool
+  /-- 발행지가 적히지 않은 채 제시되었다. -/
+  placeBlank : Option Bool
+  /-- 국내에서 발행하고 지급하는 수표(국내수표)다. -/
+  domestic : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 발행인(제4조에서는 발행명의인)과 공모하여 그 죄에 공동가공했다(형법 제30조, 신분범이면 제33조). -/
   conspired : Prop
@@ -351,6 +364,12 @@ def RefusedForListedCause (w : World) : Prop :=
 제2조 제2항의 죄가 되지 않는다(90도1317). -/
 def LegalRestraint (w : World) : Prop := w.restrainedAtPresent = some true
 
+/-- [법리] 법인의 대표자가 수표를 발행한 뒤 대표자가 아닌 다른 사람이 대표자 본인의 위임이나 동의 없이 발행일자를 정정했으면,
+정정 전의 발행일자부터 센 지급제시기간 안에 제시되지 않은 이상 발행한 대표자를 제2조 제2항의 죄로 처벌할 수 없다(2007도727).
+2027-01에 더했다. 법인 대표자에 관한 문장이라 `corpSigner`에만 적용한다. -/
+def LateBeforeCorrection (w : World) : Prop :=
+  w.role = some .corpSigner ∧ w.correctedByOther = some true ∧ w.withinOriginal = some false
+
 /-! ## 백지보충 -/
 
 /-- [법리] 보충권의 범위를 넘는 금액 부분이다(94도2464, 98도180, 99도1201).
@@ -412,7 +431,8 @@ def Offense (w : World) : Prop :=
   | .oldShort => UnpaidCheck w ∧ w.refusal = some .shortFunds ∧ Mens w
   | .oldIllegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.knewIllegal
   | .illegal => Drawer w ∧ Issued w ∧ IllegalGround w ∧ w.knewIllegal ∧ ¬ CorpExcused w
-  | .dishonor => UnpaidCheck w ∧ RefusedForListedCause w ∧ Mens w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w
+  | .dishonor => UnpaidCheck w ∧ RefusedForListedCause w ∧ Mens w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w ∧
+      ¬ LateBeforeCorrection w
   | .negligent => UnpaidCheck w ∧ RefusedForListedCause w ∧ w.careless ∧ ¬ TrustExcuse w ∧ ¬ CorpExcused w ∧ ¬ LegalRestraint w
   | .falseReport => ReportSubject w ∧ w.reportedToBank = some true ∧ w.reportFalse = some true ∧
       w.knewFalse ∧ w.evadePurpose
@@ -456,6 +476,28 @@ def Barred (w : World) : Prop :=
 def BeforePriorFinal (w : World) : Prop :=
   ∃ a j, w.actDate = some a ∧ w.priorFinalOn = some j ∧ a < j
 
+/-! ## 면소 사유와 적용대상 (2027-01 추가) -/
+
+/-- [법리] 부정수표를 발행한 죄는 발행한 때 성립하므로 그때를 기준으로 일반사면령에 의해 사면되었는지 정한다
+(64도669, 65도324). 허위신고·위조는 발행이 아니어서 넣지 않는다. 사면령이 시행된 날의 발행은 말하지 않는다. -/
+def Amnestied (w : World) : Prop :=
+  w.charge ≠ .falseReport ∧ w.charge ≠ .forgery ∧
+    ∃ a s : Nat, w.actDate = some a ∧ w.amnestyOn = some s ∧ a < s
+
+/-- 제2조 제2항의 죄에 관해 공소가 제기되기 전에 공소시효기간이 지났다.
+* [법리] 그 죄는 발행한 때 성립하므로(65도324, 95도2114) 시효도 발행한 날부터 진행한다(형사소송법 제252조 제1항. 78도2623, 85도2640, 2003도3394).
+* 법정형이 5년 이하의 징역(1966. 3. 29.부터)이어서 시효기간은 5년이다(형사소송법 제249조 제1항 제4호. 법률 제8730호
+  2007. 12. 21. 시행 전에 범한 죄, 같은 법 부칙 제3조). 시효의 초일은 산입하므로(제66조 제1항 단서) 5년 뒤 같은 날의 공소제기는 늦다.
+* 시효의 정지(제253조)는 보지 않는다. 그래서 면소 사유 전체보다 약하다. -/
+def LimitationPassed (w : World) : Prop :=
+  w.charge = .dishonor ∧ ∃ a p : Nat, w.actDate = some a ∧ w.prosecutedOn = some p ∧
+    19660329 ≤ a ∧ a < 20071221 ∧ a + 50000 ≤ p
+
+/-- [법리] 발행지가 적히지 않은 국내수표도, 발행지의 흠결을 이유로 거절되지 않고 수표요건을 갖춘 수표처럼 예금부족 등을 이유로
+지급이 거절된 이상 그 흠결만으로 제2조 제2항의 적용대상에서 빠지지 않는다(83도1093, 83도340). 발행일의 기재 등 다른 요건은 보지 않는다. -/
+def NoPlaceInScope (w : World) : Prop :=
+  w.placeBlank = some true ∧ w.domestic = some true ∧ RefusedForListedCause w
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 theorem not_offense_of_not_unpaid (w : World) (hc : w.charge = .dishonor) (h : ¬ UnpaidCheck w) : ¬ Offense w := by
@@ -491,7 +533,11 @@ theorem not_offense_of_other_cause (w : World) (hc : w.charge = .dishonor) (h : 
 
 theorem not_offense_of_restraint (w : World) (hc : w.charge = .dishonor) (h : w.restrainedAtPresent = some true) :
     ¬ Offense w := by
-  intro ⟨_, o⟩; simp only [hc] at o; exact o.2.2.2.2 h
+  intro ⟨_, o⟩; simp only [hc] at o; exact o.2.2.2.2.1 h
+
+theorem not_offense_of_lateBeforeCorrection (w : World) (hc : w.charge = .dishonor) (h : LateBeforeCorrection w) :
+    ¬ Offense w := by
+  intro ⟨_, o⟩; simp only [hc] at o; exact o.2.2.2.2.2 h
 
 theorem not_offense_of_not_subject (w : World) (hc : w.charge = .falseReport) (h : ¬ ReportSubject w) :
     ¬ Offense w := by
@@ -551,6 +597,12 @@ def World.base : World where
   reportFalse := none
   forgeAct := none
   priorFinalOn := none
+  prosecutedOn := none
+  amnestyOn := none
+  correctedByOther := none
+  withinOriginal := none
+  placeBlank := none
+  domestic := none
   conspired := False
   foresaw := False
   trustJustified := False
@@ -577,7 +629,7 @@ def full : World :=
 /-- 10일째(3. 11.) 제시는 기간 안이다. -/
 example : Offense full := by
   simp [Offense, InForce, ActSince, UnpaidCheck, Drawer, Issued, PresentedInTime, FillExpired, OverAuthority,
-    RefusedForListedCause, LegalRestraint, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
+    RefusedForListedCause, LegalRestraint, LateBeforeCorrection, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
 
 /-- 11일째(3. 12.) 제시는 기간 밖이다(휴일 등으로 늘어난 사정이 없는 구체적 세계). -/
 example : ¬ Offense { full with presentDate := some 20000312 } :=
@@ -651,7 +703,7 @@ example : ¬ (∀ w : World, w.charge = .dishonor → w.act = some .delivered �
   intro h
   refine h full rfl rfl rfl ?_
   simp [Offense, InForce, ActSince, UnpaidCheck, Drawer, Issued, PresentedInTime, FillExpired, OverAuthority,
-    RefusedForListedCause, LegalRestraint, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
+    RefusedForListedCause, LegalRestraint, LateBeforeCorrection, Mens, TrustExcuse, CorpExcused, full, World.base, dayNum]
 example : ¬ (∀ w : World, w.charge = .dishonor → w.act = some .delivered → w.refusal = some .shortFunds → Offense w) := by
   intro h
   have := h { full with foresaw := False } rfl rfl rfl
@@ -681,6 +733,26 @@ example : ¬ (∀ w : World, w.charge = .dishonor → w.recovery = some .deposit
   intro h
   refine h { full with recovery := some .depositOnly, wisher := some .holder, wishTiming := some .beforeIndictment } rfl rfl ?_
   simp [Barred, BarApplies, HolderWish, InTime, full, World.base]
+
+/-- 2027-01에 더한 규칙의 시험. 정정 전 발행일자로도 기간 안에 제시되었거나, 대표자가 정정에 동의했으면 막지 않는다. -/
+example : ¬ Offense { full with role := some .corpSigner, correctedByOther := some true, withinOriginal := some false } :=
+  not_offense_of_lateBeforeCorrection _ rfl ⟨rfl, rfl, rfl⟩
+example : ¬ LateBeforeCorrection { full with role := some .corpSigner, correctedByOther := some true, withinOriginal := some true } := by
+  simp [LateBeforeCorrection]
+example : ¬ LateBeforeCorrection { full with role := some .corpSigner, correctedByOther := some false, withinOriginal := some false } := by
+  simp [LateBeforeCorrection]
+/-- 사면령 시행일 전날의 발행은 사면되고 시행일의 발행은 말하지 않는다. 위조는 들지 않는다. -/
+example : Amnestied { full with charge := .oldShort, actDate := some 19631213, amnestyOn := some 19631214 } := by simp [Amnestied]
+example : ¬ Amnestied { full with charge := .oldShort, actDate := some 19631214, amnestyOn := some 19631214 } := by simp [Amnestied]
+example : ¬ Amnestied { full with charge := .forgery, actDate := some 19631213, amnestyOn := some 19631214 } := by simp [Amnestied]
+/-- 5년 뒤 같은 날의 공소제기는 늦고, 그 전날은 늦지 않다. 2007. 12. 21. 이후의 죄는 이 규칙이 말하지 않는다. -/
+example : LimitationPassed { full with actDate := some 19701020, prosecutedOn := some 19751020 } := by simp [LimitationPassed, full, World.base]
+example : ¬ LimitationPassed { full with actDate := some 19701020, prosecutedOn := some 19751019 } := by simp [LimitationPassed]
+example : ¬ LimitationPassed { full with actDate := some 20071221, prosecutedOn := some 20200101 } := by simp [LimitationPassed]
+/-- 국내수표가 아니거나 다른 사유로 거절되었으면 이 규칙으로는 적용대상이라고 하지 않는다. -/
+example : ¬ NoPlaceInScope { full with placeBlank := some true, domestic := some false } := by simp [NoPlaceInScope]
+example : ¬ NoPlaceInScope { full with placeBlank := some true, domestic := some true, refusal := some .other } := by
+  simp [NoPlaceInScope, RefusedForListedCause]
 
 end Tests
 

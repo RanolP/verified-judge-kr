@@ -237,18 +237,32 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "clauseVoid",
    "conclusion": {
     "src": "s39",
     "quote": "법 제33조 제1항 본문의 규정에 위반되는 것이고 따라서 그 규약의 변경, 보완을 지시한 피고의 이 사건 처분은 적법한 것이라고 할 것인바"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s24",
+     "quote": "단체교섭위원회가 충분한 교섭 후에 확대간부회의의 심의를 거쳐 조합원의 찬반투표로 결정하여 체결하고",
+     "prop": "w.ratifyAfterDeal = some true",
+     "note": "다툼이 없는 사실로 정리된 규약 제92조의 내용이다. 제20조 제1항 제9호는 협약 체결동의에 대한 표결권을 총회에 둔다."
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 결론을 냈다: 단체협약 체결에 확대간부회의의 심의와 조합원 찬반투표를 거치게 한 노동조합 규약은 대표자의 체결권한을 전면적·포괄적으로 제한해 구 노동조합법 제33조 제1항에 위반되고 시정명령은 적법하다. 규칙과 결론 목록에 체결권한 제한의 적법성에 관한 것이 없어 court_conclusion을 undetermined로 두었을 뿐 법원이 결론을 미룬 것이 아니다. 여기의 조합원 찬반투표는 협약 체결에 관한 것이어서 쟁의행위 찬반투표 규칙(제41조)과 다르다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "ratify_void"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "ratify_void"
+   ],
+   "goal": "RatifyClauseVoid w",
+   "proof": "exact hf.f1",
+   "model": "ratifyAfterDeal := some true",
+   "note": "규약·조항이 법에 어긋난다는 것만 말한다. 결론 목록에 clauseVoid를 더해 undetermined에서 옮겼다(2027-01)."
   }
  ]
 }

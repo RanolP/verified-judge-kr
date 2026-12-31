@@ -117,7 +117,7 @@
    "set": "holdout",
    "old_expect": "liable",
    "old_note": "원고(경락취득자)는 토지를 연부매도하였고 매수인이 최초 연부금 지급일에 전부 취득하였다고 주장하였으나, 연부취득은 계약상·사실상 연부금 지급일에 지급 비율만큼 취득하는 것이므로 원고가 나머지 지분의 취득자로서 추징 대상이라는 원심을 지지하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s16",
@@ -141,14 +141,38 @@
      "src": "s11",
      "quote": "이 사건 토지를 대금 286,125,000원에 경락취득하여",
      "prop": "w.buyerParty"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "1981.5.25. 이 사건 토지를 대금 286,125,000원에 경락취득하여",
+     "prop": "w.acqDay = some 19810525"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "1982.7.1. 골프연습장을 설치 운영함에 따라",
+     "prop": "w.luxuryDay = some 19820701",
+     "note": "골프연습장이 고급오락장인지는 다투지 않았고 이 증명도 말하지 않는다"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "위 소외인이 원고로부터 이사건 토지의 사용승낙을 얻어",
+     "prop": "w.luxuryInstaller = some .thirdWithConsent"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property\ncause := .sale\nbuyerParty := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 연부 매도 후 제3자가 고급오락장을 설치한 경우 원고에 대한 중과세 추징이다. 중과세·추징 조문이 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "luxury_third_party"
+   ],
+   "model": "cause := .sale\nbuyerParty := True\nacqDay := some 19810525\nluxuryDay := some 19820701\nluxuryInstaller := some .thirdWithConsent",
+   "same_case_doctrine": [
+    "luxury_third_party"
+   ],
+   "goal": "LuxuryAttributed w",
+   "proof": "exact ⟨⟨19810525, 19820701, hf.f4, hf.f5, by decide, by decide, by decide⟩, Or.inr hf.f6⟩",
+   "note": "다툰 쟁점 가운데 제3자가 설치한 시설의 책임이 취득자에게 돌아가는지만 증명했다. 골프연습장이 고급오락장에 해당한다는 것과 연부금액 공제는 말하지 않는다."
   }
  ]
 }

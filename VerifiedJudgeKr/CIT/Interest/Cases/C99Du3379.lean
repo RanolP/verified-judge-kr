@@ -21,22 +21,28 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s12] 원문: "위에서 본 법리에 따른 것으로 정당하고"
-
-**미증명** (rule_gap): 임대 전용 부동산의 요건(건물별 판정, 직접 사용 10% 기준)과 차입금 과다 법인 요건(구 법 제18조의3 제2항) 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 참·거짓이 정해지지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "가, 나동 건물을 다동 건물 및 창고, 소각장 등과 분리하여" -/
-  f1 : w.ground = .otherListed
+  /-- [s11] 원문: "한 울타리 안에 있고" -/
+  f1 : w.sameBoundary = some true
+  /-- [s11] 원문: "각 건물은 상당한 거리를 두고 있고 서로간의 연결통로도 없으며" -/
+  f2 : w.buildingsAdjacent = some false
+
+theorem holding (w : World) (hf : Findings w) : JudgedPerBuilding w := by
+  exact Or.inl hf.f2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := .otherListed }
+    sameBoundary := some true
+    buildingsAdjacent := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

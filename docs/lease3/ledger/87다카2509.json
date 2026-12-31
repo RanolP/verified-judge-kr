@@ -170,6 +170,30 @@
      "src": "s16",
      "quote": "근저당권의 실행으로 소유권을 취득하게 된 원고",
      "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "그 주택을 피고에게 판시와 같은 내용으로 전대하여",
+     "prop": "w.viaOther = true"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "임대인인 소외 현성호의 동의를 얻어",
+     "prop": "w.viaConsent = true"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "전차인인 피고가 위 정현도의 퇴거 이전에 주민등록의 전입신고를 마치고",
+     "prop": "∃ y l : Nat, w.viaRegistered = some y ∧ w.leftOnSublet = some l ∧ y ≤ l"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "주택을 인도받아 점유를 계속해 오고있는 사실을 확정한 다음",
+     "prop": "∃ x : Nat, w.viaDelivered = some x"
     }
    ],
    "assessments": [
@@ -186,18 +210,18 @@
      "prop": "Perfected w"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 대항력을 갖춘 임차인이 임대인의 동의를 얻어 전대하고 주민등록을 퇴거한 뒤에도 전차인의 점유와 주민등록으로 원래 임차권의 대항력이 존속하는지다. 임차권의 양도·전대와 간접점유는 이 영역의 규칙에 없다. 또 정현도의 인도일·주민등록일, 근저당권 설정일이 판결문에 날짜로 적혀 있지 않아 본문 요건(OppRequisites)의 기준일 비교도 할 수 없다.",
-   "partial": {
-    "goal": "LeaseCovered w ∧ ¬ NoTitle w",
-    "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, fun h => h.2 ha.a1⟩"
-   },
-   "model": "rival := .auctionBuyer\ndelivered := some 0\nregistered := some 0",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨0, 0, 0, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩",
-   "note": "세계는 원래의 임차인 정현도의 임대차(임대인 현성호)다. a2는 원심이 확정한 '대항력을 갖추고 있던 임차인'이라는 구절을 대항요건 구비(Perfected)로만 받은 것이고, 원고에 대한 대항(Opposable)이나 근저당권보다 앞선다는 판단('대항력을 취득한 후에 경료된 근저당권', s16)은 결론에 가까워 전제로 받지 않았다. 정현도의 주민등록 퇴거는 날짜가 없어 lostDate로 옮기지 않았다. 임대인 현성호가 임대 당시 소유자였는지는 s19가 가정('하더라도')으로만 말하고 원심도 심리하지 않아 lessor를 옮기지 않았다. 모델의 날짜 0은 Perfected를 만족시키기 위한 자리값이다. (검토) 부분 증명에서 Perfected w를 뺐다. 판단 전제 a2가 Perfected w 그 자체여서 그것을 다시 증명하는 것은 순환이다. a2는 법원이 받아들인 판단으로 남겨 두되 증명에는 쓰지 않는다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "kept_by_sublet"
+   ],
+   "status": "proved",
+   "model": "rival := .auctionBuyer\ndelivered := some 19850101\nregistered := some 19850101\nviaOther := true\nviaConsent := true\nviaDelivered := some 19860101\nviaRegistered := some 19860101\nleftOnSublet := some 19860102",
+   "note": "[약한 목표] 전대 전에 대항요건을 갖췄다는 것(a2, 다투지 않음)과 전대 뒤에도 끊기지 않았다는 것만 말한다. 경매 매수인에 대한 기준일(소멸하는 최선순위 권리)은 구절이 없어 보지 않았다. 다툰 점(전대·퇴거 뒤 대항력의 존속)은 규칙에서 나오고, 같은 법리를 2009다101275(s17), 2005다64255가 말한다. 모델의 날짜는 임의의 값이다.",
+   "same_case_doctrine": [
+    "kept_by_sublet"
+   ],
+   "goal": "KeptBySublet w",
+   "proof": "obtain ⟨y, l, hy, hl, hle⟩ := hf.f6\nexact ⟨ha.a2, hf.f4, hf.f5, hf.f7, y, l, hy, hl, hle⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19860101, 19860102, rfl, rfl, by decide⟩, ⟨_, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· exact ⟨19850101, 19850101, 19850101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩"
   }
  ]
 }

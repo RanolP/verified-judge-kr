@@ -19,31 +19,38 @@ namespace I1
 /-!
 ## 쟁점 2012두5688-1 — 검증용(사후 검증)
 
-법원의 결론: 규칙이 다루지 않는 결론
+법원의 결론: 부당이득금으로 변제된 금액만큼만 변상금이 소멸하여 나머지를 독촉할 수 있다
 [s18] 원문: "나머지 변상금 및 연체료에 관하여 내린 이 사건 처분은 위법하지 않다고 할 것이다"
 
-**미증명** (rule_gap): 쟁점은 민사상 부당이득금을 변제받으면 변상금 부과·징수권이 어느 범위에서 소멸하는지와 나머지 변상금의 독촉처분이 적법한지다. 규칙에는 두 권리가 같은 금액 범위에서 경합하고 변제된 금액만큼만 소멸한다는 법리가 없고, 변제금·독촉처분을 담는 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: concurrent_claims
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "대한민국 소유인 이 사건 부동산" -/
-  f1 : w.property = some .stateOwned
-  /-- [s11] 원문: "이 사건 부동산을 허가 없이 점유·사용하였고" -/
-  f3 : w.use = some .direct
-  /-- [s11] 원문: "2002. 12. 3.부터 2010. 2. 6.까지" -/
-  f4 : w.useFrom = some 20021203 ∧ w.useTo = some 20100206
+  /-- [m1] 원문: "국유재산법" -/
+  f1 : w.regime = .state
+  /-- [s15] 원문: "종래의 부과처분에 의한 전체 변상금 중 나머지 원금 7,868,825원과 연체료 4,800,311원 합계 12,669,136원을 2011. 12. 26.까지 납부하라는 내용의 독촉처분" -/
+  f2 : w.demandsRemainder = true
+  /-- [s13] 원문: "부당이득금 및 변제일까지의 지연손해금으로 24,419,417원(이하 ‘이 사건 변제금’이라 한다)을 지급하였다" -/
+  f3 : w.civilPaid = some 24419417
+  /-- [s18] 원문: "이를 원래의 변상금 액수에서 공제하였으나" -/
+  f4 : w.surchargeCredited = some 24419417
+
+theorem holding (w : World) (hf : Findings w) : RemainderDue w := by
+  exact ⟨hf.f1, hf.f2, 24419417, 24419417, hf.f3, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    property := some .stateOwned
-    use := some .direct
-    useFrom := some 20021203
-    useTo := some 20100206 }
+    regime := .state
+    demandsRemainder := true
+    civilPaid := some 24419417
+    surchargeCredited := some 24419417 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

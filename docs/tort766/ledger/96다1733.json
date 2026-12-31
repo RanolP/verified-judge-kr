@@ -212,14 +212,55 @@
     "src": "s21",
     "quote": "이를 배척한 것은 정당하고"
    },
-   "findings": [],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 공동광업권자가 손해배상청구권을 준합유하므로 기존 공동광업권자(원고들)의 소 제기로 청구권 전부의 시효가 중단되고, 그 뒤 지분을 양수한 공동소송참가인들의 지분 부분만 따로 시효가 진행하지 않는다고 했다(s20, s21). 규칙의 Interrupted는 승인과 최고에 따른 중단만 담고 있고, 다른 준합유자의 재판상 청구에 따른 중단(민법 제168조 제1호, 제169조)은 없다(rules_notes.md의 '규칙이 다루지 않는 것'). 또 판결문에는 사고일, 원고들의 소 제기일, 공동소송참가일이 없어 '시효가 완성되기 이전에 … 제기되었다'(s21)는 구절을 날짜로 옮길 수 없다.",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s21",
+     "quote": "이 사건 사고로 인한 손해배상청구의 소",
+     "prop": "w.basis = .tort"
+    },
+    {
+     "name": "f2",
+     "src": "s21",
+     "quote": "당시의 조합원들이던 원고들에 의하여 제기되었으므로",
+     "prop": "w.jointMiningClaim = true",
+     "note": "조합원은 이 사건 광산의 공동광업권자다(s20의 법리를 적용한 문장). 청구는 기름유출사고로 광산에서 금을 채취하지 못하게 된 손해의 배상이다(s12)."
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "손해배상청구의 소가 그 시효가 완성되기 이전에 당시의 조합원들이던 원고들에 의하여 제기되었으므로",
+     "prop": "∃ d, w.holdersSuit = some d",
+     "note": "소 제기일은 판결문에 없어 소가 제기되었다는 사실만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "공동소송참가인들은 그 후 위 조합원의 지위를 취득함으로써",
+     "prop": "w.joinedAfterSuit = true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "이 사건 사고로 인한 손해배상청구의 소가 그 시효가 완성되기 이전에",
+     "prop": "∀ d, w.holdersSuit = some d → Alive w d",
+     "note": "날짜가 없어 법원의 판단으로 받았다. 상고이유는 뒤에 지분을 양수한 공동소송참가인들의 지분 부분이 따로 시효로 소멸했다는 것이다."
+    }
+   ],
+   "doctrines_used": [
+    "joint_mining"
+   ],
+   "status": "proved",
    "note": "옛 값(unlawful)과 같다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "joint_mining"
+   ],
+   "goal": "JointInterrupted w",
+   "proof": "obtain ⟨d, hd⟩ := hf.f3\nexact ⟨hf.f1, hf.f2, hf.f4, d, hd, ha.a1 d hd⟩",
+   "model": "jointMiningClaim := true\nholdersSuit := some 19930101\njoinedAfterSuit := true",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => .running d ?_ ?_⟩⟩\n· intro ⟨_, k, hk, _⟩; exact hk\n· intro ⟨_, k, hk, _⟩; exact hk"
   }
  ]
 }

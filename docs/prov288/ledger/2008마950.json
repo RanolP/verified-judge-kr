@@ -315,28 +315,32 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s31",
-     "quote": "이 사건 가압류의 취소를 구하는",
-     "prop": "w.measure = some .attachment"
+     "src": "s33",
+     "quote": "그에 따라 이 사건 가압류는 본압류로 이행되었다",
+     "prop": "w.stage = some .mergedRevoked",
+     "note": "그 뒤 2007. 12. 3. 경매법원이 강제경매개시결정을 취소했다(s35, s36). 취소결정의 결과는 f2에 적었다."
     },
     {
      "name": "f2",
-     "src": "s31",
-     "quote": "이 사건 가압류의 취소를 구하는 이 사건 신청을 제기하였고",
-     "prop": "w.remedy = some .cancel"
+     "src": "s37",
+     "quote": "재항고인은 위 강제경매개시결정 취소결정에 대하여 즉시항고를 제기하였고, 항고심은 2009. 12. 30. 제1심결정을 취소하고 신청인의 이의신청을 기각하였으며",
+     "prop": "w.revocation = some .overturned"
     }
    ],
    "assessments": [],
-   "model": "measure := some .attachment\nremedy := some .cancel",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[순환] 본압류로 이행되었다는 사실(s33)은 있으나 stage의 merged는 본집행이 유효하게 진행 중일 것까지 뜻하고, 경매개시결정이 취소됐던 일로 바로 그 점이 다투어졌다(s21, s35). 유효하게 진행된다는 것은 이 법원의 결론(s44)이다. 취소결정이 즉시항고로 취소되어 확정됐다는 사실(s37, s39)에서 끌어내야 하는데 그것을 적을 어휘가 없다.",
-   "partial": {
-    "goal": "w.stage = some .merged → NoInterest w",
-    "proof": "intro h\nsimp [NoInterest, h]"
-   },
-   "same_case_doctrine": []
+   "model": "stage := some .mergedRevoked\nrevocation := some .overturned",
+   "doctrines_used": [
+    "merged",
+    "merged_revocation"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "merged",
+    "merged_revocation"
+   ],
+   "goal": "NoInterest w",
+   "proof": "simp [NoInterest, hf.f1, hf.f2]",
+   "note": "원심이 이익이 있다고 본 이유는 경매개시결정이 취소됐다는 것(s21)이었다. 그 취소결정은 항고심에서 취소되고 재항고도 기각됐다(s37-s39). 확정되어야 효력이 생긴다는 것은 민사집행법 제17조 제2항·제86조 제3항이고, 본집행이 유효하게 진행되면 취소를 구할 수 없다는 것은 인용한 2004다54725 등의 법리다. 유효하게 진행된다는 이 법원의 판단(s44)은 전제로 받지 않았다. 경매가 그 뒤 취하되거나 다른 사유로 끝났다는 말은 판결문에 없다."
   },
   {
    "id": "2008마950-2",

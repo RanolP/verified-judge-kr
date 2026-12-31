@@ -113,23 +113,45 @@
    "old_expect": "unlawful",
    "old_note": "피고가 2001. 9. 14. 증액경정처분을 하면서 납세고지서에 납부기한을 납세고지일 이전의 날짜로서 당초 처분의 납부기한인 1999. 1. 31.로 기재한 것은 위법하므로 그 과세처분은 취소 대상이라는 원심을 지지하였다.",
    "court_conclusion": "unlawful",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "납부기한을 고지일 이전 날짜(1999. 1. 31.)로 적은 것이 납부기한 기재 누락과 같다는 일반 법리나 조문 근거가 판결에 없다. 판결의 법리(s12)는 \"누락\"만 말한다. 과거 날짜 기재를 누락으로 볼지는 사람이 정할 해석이라 규칙을 만들지 않았다.",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
      "src": "s13",
      "quote": "피고가 2001. 9. 14. 이 사건 증액경정처분을 하면서",
      "prop": "w.noticeDate = some 20010914"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "이를 상속재산에서 제외하여야 할 것이지만",
+     "prop": "w.tax = some .inheritance",
+     "note": "과세가액에서 뺄 재산을 상속재산으로 따진 처분이다."
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "납부기한을 납세고지일 이전의 날짜로서 당초 처분의 납부기한인 1999. 1. 31.로 기재한 것",
+     "prop": "w.dueWritten = some 19990131"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "당초 처분의 납부기한인 1999. 1. 31.로 기재한 것",
+     "prop": "w.dueOrigin = some .earlierNotice"
     }
    ],
    "conclusion": {
     "src": "s13",
     "quote": "그 과세처분은 취소의 대상이 된다고 판단한 것은 정당하고"
    },
-   "model": "noticeDate := some 20010914",
-   "same_case_doctrine": []
+   "model": "noticeDate := some 20010914\ntax := some .inheritance\ndueWritten := some 19990131\ndueOrigin := some .earlierNotice",
+   "same_case_doctrine": [],
+   "goal": "DueDateImproper w",
+   "proof": "exact ⟨⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩",
+   "doctrines_used": [],
+   "note": "법정 지정 범위(국세징수법 제11조)를 벗어난 납부기한이라는 데까지 증명한다. 그 흠이 기재 누락과 같은 취소사유라는 마지막 단계는 목표에 넣지 않았다.",
+   "assessments": []
   }
  ]
 }

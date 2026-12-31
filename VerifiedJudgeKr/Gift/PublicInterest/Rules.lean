@@ -39,6 +39,14 @@ structure IncomeUse where
   usedPct : Nat
   deriving Repr, DecidableEq
 
+/-- 사용기간 연장 인정의 효력에 관해 판결이 판단한 다툼(사실: 무엇이 다투어졌는지). -/
+inductive ExtDispute
+  /-- 주무부장관의 인정 사실을 세무서장에게 보고하지 않았다. -/
+  | notReported
+  /-- 연장승인 신청을 사용기간이 지난 뒤에 했다. -/
+  | lateApplication
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   -- 상속세 과세가액 불산입
@@ -91,6 +99,18 @@ structure World where
   obstacleResolvable : Prop := False
   /-- [평가] 법령상·행정상의 정당한 사유로 출연의 이행이 지연되었다. -/
   delayForLegalReason : Prop := False
+  -- 2027-01에 더한 필드. 기본값은 모두 "모름"이다.
+  /-- 재산을 증여하면서 그 이전 절차의 이행만을 (수증자가 아닌) 다른 사람에게 맡겼다. -/
+  delegatedOnly : Option Bool := none
+  /-- 연장 인정에 관해 판결이 판단한 다툼들. -/
+  extDisputes : List ExtDispute := []
+  /-- 주무부장관이 사용기간을 그 만료 전으로 소급하여 연장해 주었다. -/
+  recognizedRetro : Option Bool := none
+  /-- 출연받은 자가 외국에서 활동하는 단체다. -/
+  abroad : Option Bool := none
+  /-- [평가] 그 활동이 종교의 보급 기타 교화에 현저히 기여한다. 활동하는 곳이나 단체의 지위 때문에 공익법인등에서 빠지는지는
+  말하지 않는다. -/
+  religionPromoted : Prop := False
 
 /-- 모든 필드가 기본값인 세계. -/
 def World.base : World := {}
@@ -132,8 +152,10 @@ def TimelyRoute (w : World) : Prop :=
   ∃ i p, w.inheritanceDate = some i ∧ w.performDate = some p ∧
     (p ≤ filingDeadline i ∨ w.excuse = some .legalObstacle)
 
-/-- 법 제17조 제1항의 공익신탁: 인수에 주무관청의 허가가 필요하다(구 신탁법 제66조). -/
-def TrustRoute (w : World) : Prop := w.trustPermit = some true
+/-- 법 제17조 제1항의 공익신탁: 인수에 주무관청의 허가가 필요하다(구 신탁법 제66조).
+[법리: trust_not_delegation] 공익신탁은 위탁자·수탁자·수익자가 있는 신탁법상 법률관계여야 하므로, 재산을 증여하면서 절차의
+이행만 남에게 맡긴 관계는 들지 않는다(2012두22706 s15). -/
+def TrustRoute (w : World) : Prop := w.trustPermit = some true ∧ w.delegatedOnly ≠ some true
 
 /-- 유언으로 설립한 재단법인의 출연재산은 사망한 때부터 법인에 속하고 상속재산이 아니다(민법 제48조 제2항).
 당사자가 평가액을 얼마로 적었는지는 상관없다. [법리: will_property] -/
@@ -155,6 +177,24 @@ def KnownObstacleBreach (w : World) : Prop :=
 [법리: recognition_suffices] -/
 def LongTermExempt (w : World) : Prop :=
   w.ministerRecognized = some true ∧ w.usedWithinRecognized = some true
+
+/-- 연장 인정에 관한 다툼이 과세대상에서 빠지는 것을 막지 못한다.
+* [법리: recognition_suffices] 인정이 있으면 당연히 빠지고 세무서장에게 보고해야 비로소 빠지는 것이 아니다(94누8600, 96누3494).
+* [법리: retro_extension] 주무부장관이 사용기간을 그 만료 전으로 소급하여 연장해 주었으면, 신청이 만료 뒤였다는 것은
+  상관없다(96누3494 s9). -/
+def ExtRebutted (w : World) : ExtDispute → Prop
+  | .notReported => True
+  | .lateApplication => w.recognizedRetro = some true
+
+/-- 주무부장관이 인정한 기간 안에 전부 사용했고, 판결이 판단한 다툼이 모두 서지 않는다. -/
+def RecognitionStands (w : World) : Prop :=
+  LongTermExempt w ∧ w.extDisputes ≠ [] ∧ ∀ o, o ∈ w.extDisputes → ExtRebutted w o
+
+/-- 외국에서 활동하는 단체가 출연받은 재산도 증여세 과세가액에 산입하지 않는다(법 제48조 제1항 본문, 제16조 제1항, 영 제12조 제1호).
+[법리: foreign_entity] 비거주자, 외국에 본점이나 주된 사무소가 있는 비영리법인, 법인격 없는 단체도, 외국에서 하는 사업도
+빠지지 않는다(2025두30806 s17~s23). 단서의 주식 한도 등은 보지 않는다. -/
+def ForeignReligiousExempt (w : World) : Prop :=
+  w.recipient = some .religious ∧ w.abroad = some true ∧ w.religionPromoted
 
 /-! ## 사후관리: 운용소득·매각대금·주식 -/
 
@@ -183,5 +223,18 @@ def SaleDutyApplies (w : World) : Prop := w.soldDirectlyDonated = some true
 성실공익법인등은 한도가 10%라서 그에 해당한다는 사정이 인정되지 않아야 한다. 10% 초과와 단서의 다른 제외 사유는 옮기지 않았다. -/
 def OverFivePercent (w : World) : Prop :=
   ∃ a b, w.receivedBp = some a ∧ w.donorOtherBp = some b ∧ 500 < a + b ∧ w.higherLimitNotShown
+
+/-! ## 2027-01에 더한 규칙의 반례 -/
+
+/-- 허가를 받은 공익신탁은 그대로 서고, 절차만 맡긴 관계는 허가가 있어도 서지 않는다. -/
+example : TrustRoute { World.base with trustPermit := some true } := by simp [TrustRoute, World.base]
+example : ¬ TrustRoute { World.base with trustPermit := some true, delegatedOnly := some true } := by simp [TrustRoute]
+/-- 신청이 늦었는데 소급 연장이 인정되지 않았으면 서지 않는다. -/
+example : ¬ RecognitionStands { World.base with
+    ministerRecognized := some true, usedWithinRecognized := some true, extDisputes := [.lateApplication] } := by
+  simp [RecognitionStands, ExtRebutted, World.base]
+/-- 교화에 현저히 기여한다는 판단이 없으면 서지 않는다. -/
+example : ¬ ForeignReligiousExempt { World.base with recipient := some .religious, abroad := some true } := by
+  simp [ForeignReligiousExempt, World.base]
 
 end VJK.Gift.PublicInterest

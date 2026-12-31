@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s13] 원문: "이와 결론을 같이 한 원심 판단은 정당하고"
 
-**미증명** (rule_gap): 다툼인 저당권 실행 취득의 제외 기간(구 규칙 제18조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정이 규칙에 없다. 본문 요건만으로는 다툼을 가르지 못한다.
+**미증명** (no_facts): 유예기간이 지났다는 사실이 없다. 구 규칙 제18조 제3항 제1호의 유예기간은 6월이 원칙이고 공장용 부지는 2년인데, 판결문은 이 부동산에 붙는 기간도 공장용 부지가 아니라는 것도 적지 않았다(건물이 있다는 것만으로 6월이라고 할 수 없다). 다툼인 저당권 실행 취득의 제외 기간(같은 조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정은 규칙으로 쓸 수 있다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1992. 12. 29." -/
   f1 : w.acquired = some 19921229
   /-- [s9] 원문: "이 사건 부동산(토지 및 그 지상 건물)" -/
-  f2 : w.graceMonths = some 6
+  f2 : w.buildingOnLand = some true
   /-- [s9] 원문: "사업연도 종료일인 1994. 6. 30." -/
   f3 : w.fiscalYear = some 1994
   /-- [s9] 원문: "원고 법인의 업무에 직접 사용하지 아니하다가" -/
@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 def model : World :=
   { World.base with
     acquired := some 19921229
-    graceMonths := some 6
+    buildingOnLand := some true
     fiscalYear := some 1994
     ground := .unused
     directlyUsed := False }

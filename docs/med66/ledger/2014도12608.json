@@ -238,13 +238,53 @@
     "src": "s26",
     "quote": "원심이 이 사건 문서가 구 의료법 제17조 제1항에서 정한 증명서에 해당한다고 판단한 것은 위 법리에 따른 것으로 정당하다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: '환자보관용' 처방전 형식의 문서가 '증명서'인지, 환자가 아닌 교도관에게 준 것도 '교부'인지가 다투어졌다. 규칙은 문서의 종류를 사실 값(docKind)으로만 받고, 직접 처방·조제한 의약품임을 증명하는 문서는 증명서라는 법리(s23)와 교부 상대방이 환자가 아니어도 된다는 법리(s25)를 담고 있지 않다.",
-   "findings": [],
+   "status": "proved",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s13",
+     "quote": "교도관들이 수용자를 대신하여 피고인의 병원에 찾아오면 종전의 처방전이나 진료기록만 보고",
+     "prop": "w.examined = some false",
+     "note": "쟁점 1과 같은 밑사실이다. '직접 진찰하였다고 볼 수 없다'는 결론 구절(s19)은 쓰지 않았다"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "이 사건 의약품이 ○○교도소에 반입될 수 있도록",
+     "prop": "w.forPrison = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "자신이 처방·조제한 의약품임을 밝히고",
+     "prop": "w.selfDispensedNote = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "‘환자보관용’ 처방전 1부씩(이하 ‘이 사건 문서’라 한다)을 작성·교부하였다",
+     "prop": "w.patientCopyForm = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "교도관들에게 ‘환자보관용’ 처방전 1부씩",
+     "prop": "w.handedTo = some .other"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "self_dispensed_certificate",
+    "certificate_any_receiver"
+   ],
+   "same_case_doctrine": [
+    "certificate_any_receiver",
+    "self_dispensed_certificate"
+   ],
+   "goal": "CertHandedBreach w",
+   "proof": "exact ⟨Or.inr ⟨hf.f2, hf.f3, hf.f4⟩, Or.inl hf.f1, _, hf.f5⟩",
+   "model": "examined := some false\nforPrison := some true\nselfDispensedNote := some true\npatientCopyForm := some true\nhandedTo := some .other",
+   "note": "제17조 제1항 본문까지 증명했다. 단서에 해당하지 않는다는 말은 판결문에 없다."
   }
  ]
 }

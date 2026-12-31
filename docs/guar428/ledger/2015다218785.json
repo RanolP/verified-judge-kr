@@ -142,14 +142,24 @@
     "src": "s20",
     "quote": "실권된 채권의 권리자의 보증인이나 물상보증인에 대한 권리에는 영향을 미치지 않는 것으로 보아야 할 것이므로"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "이를 회생채권으로 신고하지 아니하고 회생채권자 목록에도 기재되지 않은 채 2010. 12. 27. 회생계획이 인가됨으로써 실권되었음을 알 수 있다",
+     "prop": "w.forfeitedOn = some 20101227"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "주채무는 회생계획의 내용이 아니라 신고하지 않은 채 계획이 인가되어 채무자회생법 제251조에 따라 실권되었다. 다툰 점이 그 실권에도 제250조 제2항이 적용되는지인데 규칙에는 실권에 관한 법리가 없다. 실권을 계획에 따른 감면(w.cut = .plan)으로 옮기면 다툰 결론을 전제로 넣는 것(순환)이어서 옮기지 않았다. 채권자가 신용보증기금 등이 아니라는 점도 당사자 표시에만 있다.",
-   "note": "상고이유 제3점만 등록했다. 제1점(보증계약 해제)과 제2점(주채무의 소멸시효 원용)은 영역 밖이다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "forfeiture_not_reach"
+   ],
+   "status": "proved",
+   "note": "상고이유 제3점만 등록했다. 제1점(보증계약 해제)과 제2점(주채무의 소멸시효 원용)은 영역 밖이다. 법리는 이 판결이 참조한 2003다18685(구 회사정리법)의 것이고, 채무자회생법 제251조·제250조 제2항에 같은 짜임으로 있다. 인가일(2010. 12. 27.)이 기금 특칙 시행(2013. 5. 28.) 전이라 채권자가 누구인지는 묻지 않아도 된다.",
+   "same_case_doctrine": [],
+   "goal": "¬ ForfeitureReaches w",
+   "proof": "intro ⟨d, hd, _, h, _⟩\nrw [hf.f1] at hd\ncases hd\nexact absurd h (by decide)",
+   "model": "forfeitedOn := some 20101227"
   }
  ]
 }

@@ -22,8 +22,28 @@ namespace I1
 법원의 결론: 저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)
 [s17] 원문: "위와 같은 원심판단에는 저작권법 위반죄의 죄수에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있고, 이 점을 지적하는 상고이유의 주장은 이유 있다."
 
-**미증명** (rule_gap): 죄수(상습범·포괄일죄·경합범) 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: offense_per_work
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "두 개의 사이트를 통해 유통된 다수 저작권자의 다수 저작물 전체" -/
+  f1 : w.infringedWorksDiffer
+
+theorem holding (w : World) (hf : Findings w) : NotSingleOffense w := by
+  exact .differentWorks hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    infringedWorksDiffer := True }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

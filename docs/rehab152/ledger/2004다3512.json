@@ -159,18 +159,37 @@
      "src": "s12",
      "quote": "위 각 도급계약의 해제 및 이행 여부에 관하여 확답을 최고하였으나, 위 관리인은 위 최고에 대하여 30일 내에 확답하지 아니한 사실",
      "prop": "w.noAnswer = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "위 회사정리개시결정 전에 발생한 위 각 공사의 기성공사대금 중 지급받지 못한 금원",
+     "prop": "w.progressPay = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "매월 1회씩 그 기성고에 따라 지급하기로 약정한 것이라고 보일 뿐, 중간공정(예컨대, 제작, 도장, 운송, 설치기성 등)을 완료할 때마다 완성된 부분의 기성고를 확정하고 그에 대한 공사대금을 지급하기로 한 것으로는 보이지 아니하므로",
+     "prop": "w.stagePriced = some false",
+     "note": "약정의 내용에 관한 원심의 사실인정이다. 상고이유가 채증법칙 위배로 다투었으나 대법원이 수긍했다. 개시 때 이행이 완료되지 않았다는 판단(같은 문장)은 쓰지 않았다"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "그 후 피고 회사의 관리인은 원고와 사이에 위 각 공사에 대하여 계약금액 및 공사기간을 변경하는 공사도급계약을 체결한 사실",
+     "prop": "w.workAmended = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "대가관계(a1)와 최고 뒤 30일 무확답(f2)은 있으나 bothOpen이 남는다. 매월 기성고에 따라 지급하기로 했어도 개시 당시 원고의 채무가 이행 완료되지 않았다는 판단([s15])이 이 사건에서 다툰 쟁점이라 그대로 받으면 순환이다. 이를 끌어낼 법리(공사는 원칙적으로 불가분이어서 전체 공사가 끝나지 않았으면 기성부분만 이행 완료되었다고 할 수 없다, [s14])가 규칙에 없다.",
-   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true",
+   "status": "proved",
+   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true\nprogressPay := some true\nstagePriced := some false\nworkAmended := some true",
    "same_case_doctrine": [],
-   "partial": {
-    "goal": "w.reciprocal → w.bothOpen = some true → CommonClaim w",
-    "proof": "intro ha hb\nexact common_of_bilateral w ⟨ha, hb, Or.inr (Or.inr hf.f2)⟩"
-   }
+   "goal": "CommonClaim w",
+   "doctrines_used": [
+    "progress_pay"
+   ],
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ?_))))))))))))))\nexact ⟨hf.f3, hf.f4, hf.f5⟩",
+   "note": "이 판결은 30일 무확답(제103조 제2항)으로 이행 선택을 보았고, 증명은 이 판결이 참조로 인용한 2002다65691의 길(관리인의 변경계약)을 따랐다. 두 판결의 사안은 세 가지 사실이 같다."
   }
  ]
 }

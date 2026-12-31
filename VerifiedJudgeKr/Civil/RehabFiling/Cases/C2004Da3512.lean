@@ -21,33 +21,39 @@ namespace I1
 
 법원의 결론: 공익채권이다
 [s15] 원문: "이 사건 미지급 공사대금채권이 회사정리법상의 공익채권에 해당된다고 판단한 것은, 위에서 본 법리와 기록에 비추어 볼 때 정당한 것으로 수긍이 가고"
-
-**미증명** (rule_gap): 대가관계(a1)와 최고 뒤 30일 무확답(f2)은 있으나 bothOpen이 남는다. 매월 기성고에 따라 지급하기로 했어도 개시 당시 원고의 채무가 이행 완료되지 않았다는 판단([s15])이 이 사건에서 다툰 쟁점이라 그대로 받으면 순환이다. 이를 끌어낼 법리(공사는 원칙적으로 불가분이어서 전체 공사가 끝나지 않았으면 기성부분만 이행 완료되었다고 할 수 없다, [s14])가 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고 회사에 대하여 1998. 7. 6. 회사정리절차개시결정이 내려졌는데" -/
   f1 : w.act = .cra ∧ w.commence = some 19980706
   /-- [s12] 원문: "위 각 도급계약의 해제 및 이행 여부에 관하여 확답을 최고하였으나, 위 관리인은 위 최고에 대하여 30일 내에 확답하지 아니한 사실" -/
   f2 : w.noAnswer = some true
+  /-- [s12] 원문: "위 회사정리개시결정 전에 발생한 위 각 공사의 기성공사대금 중 지급받지 못한 금원" -/
+  f3 : w.progressPay = some true
+  /-- [s15] 원문: "매월 1회씩 그 기성고에 따라 지급하기로 약정한 것이라고 보일 뿐, 중간공정(예컨대, 제작, 도장, 운송, 설치기성 등)을 완료할 때마다 완성된 부분의 기성고를 확정하고 그에 대한 공사대금을 지급하기로 한 것으로는 보이지 아니하므로" -/
+  f4 : w.stagePriced = some false
+  /-- [s12] 원문: "그 후 피고 회사의 관리인은 원고와 사이에 위 각 공사에 대하여 계약금액 및 공사기간을 변경하는 공사도급계약을 체결한 사실" -/
+  f5 : w.workAmended = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.reciprocal → w.bothOpen = some true → CommonClaim w := by
-  intro ha hb
-  exact common_of_bilateral w ⟨ha, hb, Or.inr (Or.inr hf.f2)⟩
+theorem holding (w : World) (hf : Findings w) : CommonClaim w := by
+  refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ?_))))))))))))))
+  exact ⟨hf.f3, hf.f4, hf.f5⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := .cra
     commence := some 19980706
-    noAnswer := some true }
+    noAnswer := some true
+    progressPay := some true
+    stagePriced := some false
+    workAmended := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,9 +21,33 @@ namespace I1
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s12] 원문: "항소를 제기한 피고들만을 당사자로 취급하여 심리판단한 원심의 조치는 민사소송법 제67조에 정하여진 필수적 공동소송의 심판에 관한 법령위반의 위법이 있고"
-
-**미증명** (rule_gap): 규칙의 w.allParties = some false는 분할의 소에 공유자가 당사자로 빠진 경우다. 이 판결의 사안은 공동피고 한 사람이 항소하지 않자 항소심이 그를 빼고 심판한 것이고, 소에서 공유자가 빠졌다고 인정하지 않았다. 필수적 공동소송에서 일부의 상소가 전원에게 효력을 미친다는 법리는 규칙에 없다. PartitionBarred로 증명하면 분할청구 자체가 막힌다는 다른 결론이 된다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "공유물분할청구소송에서 공동소송인 중 항소를 제기한 피고들만을 당사자로 취급하여" -/
+  f1 : w.partitionAction = some true
+  /-- [s9] 원문: "피고(반소원고, 이하 '피고'라고 한다)들 중에서 피고들만이 항소를 제기하고, 제1심 공동피고(선정당사자) 37은 항소를 제기하지 아니하자" -/
+  f2 : w.allAppealed = some false
+  /-- [s9] 원문: "원고들과 피고들만을 당사자로 취급하여" -/
+  f3 : w.nonAppellantsTried = some false
+
+theorem holding (w : World) (hf : Findings w) : AppealTrialUnlawful w := by
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    partitionAction := some true
+    allAppealed := some false
+    nonAppellantsTried := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

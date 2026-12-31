@@ -21,11 +21,9 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s12] 원문: "원심이 피고가 과세시가표준액에 따라 평가한 가액을 근거로 한 이 사건 증여세과세처분은 위법하다고 판단한 것은 정당하고"
-
-**미증명** (rule_gap): 법원은 시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 입증책임이 과세관청에 있는데 그 입증이 없다는 이유로 처분을 위법하다고 했고, 시가를 스스로 산정할 필요는 없다고 했다. 규칙의 ¬ Lawful w는 보충적 평가의 경우 시가인 가액 자료가 있거나(¬ HardToAssess w) 산식을 잘못 적용했을 것(¬ w.suppApplied)을 요구하는데, 규칙은 증명책임을 담지 않으며 판결문에는 시가로 볼 가액 자료가 하나도 나오지 않는다. '입증이 없다'를 ¬ HardToAssess w(시가가 있다)로 옮기면 구절보다 더 말하게 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1990.12.31 법률 제4283호로 개정되기 전의 것) 제34조의5" -/
   f1 : w.act = some .old
@@ -33,16 +31,26 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .gift
   /-- [s12] 원문: "피고가 과세시가표준액에 따라 평가한 가액을 근거로 한 이 사건 증여세과세처분" -/
   f3 : w.method = .supplementary
+  /-- [s12] 원문: "그 시가산정이 어려워 위 방법을 택할 수 밖에 없었다는 점에 대하여는 아무런 입증을한 바 없으므로" -/
+  f4 : w.hardshipShown = some false
+
+theorem holding (w : World) (hf : Findings w) : HardshipUnproved w := by
+  refine ⟨hf.f3, fun hd => ?_, hf.f4⟩
+  have hn := hd.1
+  simp [NewLaw, hf.f1] at hn
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
     cause := .gift
-    method := .supplementary }
+    method := .supplementary
+    hardshipShown := some false }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

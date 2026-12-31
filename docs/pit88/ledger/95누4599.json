@@ -241,15 +241,33 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s15",
-     "quote": "자신의 소유인 주택의 소유권을 이전",
+     "src": "s21",
+     "quote": "이 사건 주택을",
      "prop": "w.asset = some .realEstate"
     },
     {
      "name": "f2",
+     "src": "s22",
+     "quote": "1992. 1. 24. 소외 이종호에게 이를 양도하였으므로",
+     "prop": "w.form = some .sale"
+    },
+    {
+     "name": "f3",
      "src": "s15",
-     "quote": "남편이 아내에 대한 위자료를 지급하기 위한 방법으로",
-     "prop": "w.form = some .alimony"
+     "quote": "남편이 아내에 대한 위자료를 지급하기 위한 방법으로 자신의 소유인 주택의 소유권을 이전하는 것",
+     "prop": "w.gotAsAlimony = true"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "원고가 1991. 3. 11. 이 사건 주택을 그의 남편인",
+     "prop": "w.acquiredOn = some 19910311"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "1992. 1. 24. 소외 이종호에게 이를 양도",
+     "prop": "w.resoldOn = some 19920124"
     }
    ],
    "assessments": [],
@@ -257,15 +275,17 @@
     "src": "s31",
     "quote": "상고를 기각"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 원고(아내)가 남편에게서 받은 주택을 판 것이 1세대1주택 비과세인지였다(s16~s22). 규칙에 비과세가 없다. 남편→아내의 위자료 이전이 양도라는 전제 부분만 증명한다.",
-   "model": "asset := some .realEstate\nform := some .alimony",
-   "partial": {
-    "goal": "InScope w ∧ Onerous w",
-    "proof": "simp [InScope, Onerous, hf.f1, hf.f2]"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "asset := some .realEstate\nform := some .sale\ngotAsAlimony := true\nacquiredOn := some 19910311\nresoldOn := some 19920124",
+   "same_case_doctrine": [
+    "own_exemption"
+   ],
+   "goal": "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w",
+   "proof": "intro h\nexact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, hf.f3, h, _, _, hf.f4, hf.f5, by decide, by decide, by decide⟩",
+   "doctrines_used": [
+    "own_exemption"
+   ],
+   "note": "다툰 점은 아내의 양도가 1세대 1주택 비과세인지다. 구 시행령 제15조 제1항 단서 제3호의 부득이한 사유가 없다는 조건을 목표에 남겼다(판결문에 말이 없다)."
   }
  ]
 }

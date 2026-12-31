@@ -146,22 +146,26 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "균등지분으로 공유하기로 하여 공유지분등기를 마쳤다",
-     "prop": ".holder ∈ w.titled"
+     "quote": "원고와 위 소외인은 이 사건 임야를 균등지분으로 공유하기로 하여 공유지분등기를 마쳤다",
+     "prop": "w.coOwned = true"
     },
     {
      "name": "f2",
      "src": "s15",
-     "quote": "원고는 4,400,000원",
-     "prop": ".holder ∈ w.funded"
+     "quote": "원고와 위 소외인은 이 사건 임야를 균등지분으로 공유하기로 하여",
+     "prop": "w.holderSharePct = some 50"
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\nfunded := [.holder]",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "출자 비율이 달라도 약정·등기한 지분대로 귀속된다는 것이 결론인데, 판결에는 이 사건에 한정한 서술뿐이고 일반 법리나 조문이 없다.",
-   "same_case_doctrine": []
+   "model": "coOwned := true,\nholderSharePct := some 50",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "CoOwnerIncomeByShare w",
+   "proof": "exact ⟨50, by simp [coOwnerIncomePct, hf.f1, hf.f2], by decide⟩",
+   "doctrines_used": [
+    "coowner_share"
+   ],
+   "note": "두 사람의 균등지분이므로 100 ÷ 2 = 50%다. 판결은 조문을 들지 않고 결론만 적었고, 근거 조문은 구 소득세법 §56(공유자산의 양도소득은 지분 비율로 각자 계산)이다. 양도일은 판결에 없으나 1976. 12. 22.부터 1994년 전부개정 전까지 문언이 같다. 출자금 액수는 원고 주장(논지)에만 있어 옮기지 않았다. 지분 등기가 명의신탁이라는 주장은 쟁점 1에서 배척됐다. 소득 몫의 기준만 말하는 약한 목표다."
   }
  ]
 }

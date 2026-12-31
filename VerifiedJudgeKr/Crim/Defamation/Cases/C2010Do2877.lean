@@ -49,22 +49,28 @@ namespace I2
 
 법원의 결론: 그 죄가 성립하지 않는다
 [s13] 원문: "원심의 위와 같은 조치는 정당하고"
-
-**미증명** (rule_gap): [판단만으로 닫힘] 다툼인 '고의' 부정 판단만으로 닫힌다.
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "명예훼손의 고의가 있음을 인정할 수 없다" -/
-  a1 : ¬ w.intent
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "피고인에게 그와 같은 말을 한 적이 있는지 그리고 그에 관한 증거가 있는지 해명을 요구하였고" -/
+  f1 : w.askedIfTrue
+  /-- [s13] 원문: "피고인은 이에 대한 답을 하는 차원에서 이 부분 공소사실 기재와 같은 발언을 하였던 것으로 보이며" -/
+  f2 : w.saidInAnswer
+
+theorem holding (w : World) (hf : Findings w) : ¬ G307Fact w ∧ ¬ G307False w := by
+  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    intent := False }
+    askedIfTrue := True
+    saidInAnswer := True }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

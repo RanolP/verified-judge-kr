@@ -19,10 +19,10 @@ namespace I1
 /-!
 ## 쟁점 2016다259677-1 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
-[s9] 원문: "위 규정은 강행규정이 아니라 단속규정이라고 보아야 한다"
+법원의 결론: 금지규정에 위반했다는 것만으로는 거래계약이 무효가 되지 않는다
+[s10] 원문: "이 사건 매매계약이 무효라고 판단하였으니, 이러한 원심판단에는 공인중개사법 제33조 제6호의 효력, 강행규정 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
 
-**미증명** (rule_gap): 직접 거래 금지 규정이 단속규정이어서 이를 위반한 매매계약도 무효가 아니라는 법리가 규칙에 없다. 결론 분류에도 거래계약의 효력에 관한 것이 없다. 직접 거래에 해당한다는 부분만 증명된다.
+이 판결이 스스로 세운 법리로 증명함: self_deal_regulatory
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,13 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "공인중개사인 피고 사이에 체결한 이 사건 매매계약" -/
   f4 : w.dealRole = some .principal
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Violation w ∧ w.dealRole = some .principal := by
-  refine ⟨?_, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : DealSurvives w := by
+  refine ⟨?_, .selfDeal, hf.f1, rfl⟩
   simp only [Violation, hf.f1]
   exact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

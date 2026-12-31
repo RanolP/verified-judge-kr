@@ -22,24 +22,36 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s11] 원문: "피고의 상고이유의 주장은 이유 있다"
 
-**미증명** (rule_gap): 자산·부채 평가손익은 상환·처분 때 실현된다는 구법 제42조① 규칙이 없다. 사업연도의 기간도 없다.
+이 판결이 스스로 세운 법리로 증명함: markdownIgnored
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고가 이를 거부한 사실" -/
   f1 : w.disp = true
-  /-- [s9] 원문: "채무를 모두 정산한 다음" -/
-  f2 : w.item = .claim
+  /-- [s9] 원문: "당시 개정된 기업회계기준 제66조 및 제67조가 규정하는 유효이자율법에 따라 서울은행에 대한 정리채무의 장부가액 40,665,940,815원에 관하여 연 14%의 할인율을 적용한 현재가치평가액 24,001,714,611원과 위 장부가액과의 차액 16,664,226,204원을 현재가치할인차금으로 계상" -/
+  f2 : w.markdown = some .gaapPresentValue
+  /-- [s10] 원문: "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액" -/
+  f3 : w.markdownGap = true
+  /-- [s9] 원문: "원고는 2001. 1. 9.경 서울은행과 합의하여 2001. 1. 11. 이후의 잔여 정리채무 합계액 45,192,536,037원에 관하여 연 11.75%의 할인율을 적용한 현재가치 평가액 28,244,555,283원을 2001. 7. 28.까지 상환함으로써 그 채무를 모두 정산" -/
+  f4 : ∃ d, w.repaidOn = some d ∧ 20010109 ≤ d ∧ d ≤ 20010728
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  obtain ⟨d, hd, h1, _⟩ := hf.f4
+  exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 hf.f3 hd (Nat.le_trans (by decide) h1))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     disp := true
-    item := .claim }
+    markdown := some .gaapPresentValue
+    markdownGap := true
+    repaidOn := some 20010728 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

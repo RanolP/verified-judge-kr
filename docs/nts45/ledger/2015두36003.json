@@ -172,37 +172,44 @@
      "name": "f1",
      "src": "s19",
      "quote": "원고는 2009. 11. 30. 이 사건 주식양도계약에서 약정한 당초의 매매대금 12,892,860,750원을 기초로 양도소득세와 증권거래세를 신고·납부하였다",
-     "prop": "w.claimant = .taxpayer",
-     "note": "신고한 사람이 원고이고 경정청구를 한 사람도 원고다(s22 '원고는 2011. 9. 23. 피고에게 … 경정청구를 하였으나')."
+     "prop": "w.basisAmount = some 12892860750"
     },
     {
      "name": "f2",
+     "src": "s21",
+     "quote": "이 사건 주식의 매매대금은 당초의 12,892,860,750원에서 10,917,855,357원으로 감액되었다",
+     "prop": "w.reducedAmount = some 10917855357"
+    },
+    {
+     "name": "f3",
      "src": "s22",
      "quote": "원고는 2011. 9. 23. 피고에게",
      "prop": "w.claimDate = some 20110923"
     },
     {
-     "name": "f3",
+     "name": "f4",
      "src": "s22",
      "quote": "이 사건 주식의 양도가액을 10,917,855,357원으로 감액하였다며 구 국세기본법 제45조의2 제1항에 따라 경정청구를 하였으나",
      "prop": "w.subject = .tax",
      "note": "양도가액 감액을 이유로 신고한 과세표준·세액의 감액을 구하는 청구다."
     },
     {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.increaseDate = none"
+     "name": "f5",
+     "src": "s19",
+     "quote": "양도소득세와 증권거래세를 신고·납부하였다",
+     "prop": "w.levy = .other"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 판단한 것은 사후의 매매대금 감액이 제1항 제1호의 경정청구사유(신고한 과세표준·세액이 정당한 과세표준·세액을 '초과할 때')가 되는지다. 규칙은 이 부분(세액의 당부)을 본안이라 하여 담고 있지 않다. 제1항의 적법 요건 전부(OrdinaryOk)도 끌어낼 수 없다: 판결문에는 '2009. 11. 30. 신고·납부하였다'만 있고 그 신고가 법정신고기한 내였다는 구절도, 법정신고기한의 날짜도 없다(s11의 '법정신고기한까지 신고하였더라도'는 일반 법리 문장이다). 청구 대상에 해당하고 증액경정이 없어 단서가 적용되지 않는다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "SubjectCovered w ∧ ¬ ProvisoApplies w",
-    "proof": "have _ := hf.f1\nhave _ := hf.f2\nrefine ⟨?_, not_proviso_of_no_increase w hf.f4⟩\nsimp [SubjectCovered, hf.f3]"
-   },
-   "model": "claimDate := some 20110923",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basisAmount := some 12892860750\nreducedAmount := some 10917855357\nclaimDate := some 20110923",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "OverstatedPrice w",
+   "proof": "exact ⟨hf.f4, hf.f5, _, _, hf.f1, hf.f2, by decide⟩",
+   "doctrines_used": [
+    "reduced_price"
+   ],
+   "note": "약한 목표. 신고가 당초 대금을 기초로 했고 대금이 감액되어 신고한 양도가액이 정당한 양도가액을 넘는다는 것까지다. 기한 내 신고·청구기간은 판결문에 날짜가 없어 말하지 않는다. 다툼은 사후 정산합의가 경정청구사유가 되는지였다(s24)."
   }
  ]
 }

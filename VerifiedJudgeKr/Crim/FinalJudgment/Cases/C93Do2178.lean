@@ -22,24 +22,44 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s23] 원문: "거기에 소론이 지적하는 이중기소의 위법이 있다 할 수 없다."
 
-**미증명** (rule_gap): 법원은 포괄일죄의 일부에 대한 추가기소를 누락된 부분을 추가 보충하는 취지로 보아 이중기소가 아니라고 했다(s23). 규칙의 예외(laterCoversAll)는 나중 공소장이 먼저 기소된 사실까지 합쳐 전부의 심판을 구하는 경우여서 이 법리를 담지 못한다. 나중 공소장이 앞 사실까지 합쳤다는 사실은 판결문에 없고, 보충 취지라는 평가는 다툰 결론이므로 그 필드로 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: joint_parts
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "사건)을 병합, 심리하고" -/
-  f1 : w.earlierPending = some true
+  /-- [s14] 원문: "1991.6.9.부터 같은 해 11.27.까지" -/
+  f1 : w.earlierActs = some (19910609, 19911127)
+  /-- [s11] 원문: "1992.1.부터 같은 해 10.7.까지" -/
+  f2 : w.laterActs = some (19920101, 19921007)
   /-- [s19] 원문: "위 93노49 사건으로 공소제기된 사실" -/
-  f2 : w.sameIndictment = some false
+  f3 : w.sameIndictment = some false
+  /-- [s15] 원문: "사건)을 병합, 심리하고" -/
+  f4 : w.consolidated = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.laterCoversAll = none
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s21] 원문: "포괄적 일죄의 하나인 영업범에 해당한다고 봄이 상당하다" -/
+  a1 : w.relation = some .continuing
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointlyTriedParts w := by
+  exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    earlierPending := some true
-    sameIndictment := some false }
+    relation := some .continuing
+    coherent := by simp
+    earlierActs := some (19910609, 19911127)
+    laterActs := some (19920101, 19921007)
+    sameIndictment := some false
+    consolidated := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

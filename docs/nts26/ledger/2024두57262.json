@@ -495,24 +495,64 @@
       "src": "s13",
       "quote": "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
      }
+    },
+    {
+     "name": "f4",
+     "src": "a58",
+     "quote": "원고 회사에 대한 부가가치세 가산세 부과처분",
+     "prop": "w.liable = .taxpayer",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s13",
+      "quote": "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
+     },
+     "note": "영세율과세표준을 신고해야 할 사업자인 원고 회사 자신에게 부과한 가산세다."
+    },
+    {
+     "name": "f5",
+     "src": "a33",
+     "quote": "부가가치세2012년 1기5,385,613,32326,928,0602013년 1기899,226,1754,496,130",
+     "prop": "w.vatPeriod = some (2012, .first) ∨ w.vatPeriod = some (2013, .first)",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s13",
+      "quote": "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
+     },
+     "note": "원고 회사에 대한 영세율불성실 가산세 내역의 두 과세기간."
+    },
+    {
+     "name": "f6",
+     "src": "a58",
+     "quote": "그 각 신고기한의 다음 날인 2012. 7. 26.과 2013. 7. 26.",
+     "prop": "w.closed 20120725 = false ∧ w.closed 20130725 = false",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s13",
+      "quote": "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
+     },
+     "note": "원심이 신고기한 다음 날을 7. 26.로 보았으므로 7. 25.이 쉬는 날이어서 기한이 넘어간 일은 없다(두 날은 수요일과 목요일이다)."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원심 a58에서 처분일(2018. 8. 1.)을 가져왔다. 기산일도 원심 a58(2012. 7. 26., 2013. 7. 26.)과 제1심 b147(2013. 1. 26., 2013. 7. 26.; 대장에 넣지 않음)에 '각 신고기한의 다음 날'로 적혀 있다. 그러나 별도 가산세(Separate)의 기산일을 정하는 StartsOn 생성자가 없어, 기산일을 판단 전제로 받으면 startShift를 빌린 모델로만 충족된다(ledger_gaps의 2016두62726과 같음). 기산일이 정해지고 처분일이 5년 뒤이면 Expired라는 부분만 증명했다.",
-   "partial": {
-    "goal": "∀ d, StartsOn w d → 19950101 ≤ d → d + 50000 ≤ 20180801 → Expired w",
-    "proof": "intro d hs h95 hle\nhave _ := hf.f2\nexact ⟨d, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) h95, by rw [hf.f3]; exact hle⟩"
-   },
+   "status": "proved",
    "doctrines_used": [
+    "separate_penalty",
+    "penalty_start"
+   ],
+   "model": "levy := .zeroRateReport\ntax := .vat\nassessed := 20180801\nvatPeriod := some (2012, .first)",
+   "same_case_doctrine": [
+    "penalty_start",
     "separate_penalty"
    ],
-   "model": "levy := .zeroRateReport\ntax := .vat\nassessed := 20180801",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
-   "same_case_doctrine": [
-    "separate_penalty"
-   ]
+   "goal": "Expired w",
+   "proof": "rcases hf.f5 with hp | hp\n· have hs : StartsOn w (nextDay (vatDueOn w 2012 .first)) :=\n    .penaltyVat 2012 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp\n  rw [vatDueOn_open w 2012 .first hf.f6.1] at hs\n  exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩\n· have hs : StartsOn w (nextDay (vatDueOn w 2013 .first)) :=\n    .penaltyVat 2013 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp\n  rw [vatDueOn_open w 2013 .first hf.f6.2] at hs\n  exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, Or.inl rfl, ⟨rfl, rfl⟩, rfl⟩",
+   "note": "처분일과 과세기간은 원고 회사(원고 2)의 것으로 옮겼다. 원고 1(2012년 2기, 2013년 1기)의 처분일은 청구취지 문장에만 있어 따로 증명하지 않았다."
   }
  ],
  "lower_sources": [

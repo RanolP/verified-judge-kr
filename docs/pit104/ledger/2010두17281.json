@@ -636,16 +636,33 @@
       "how": "undisturbed",
       "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
      }
+    },
+    {
+     "name": "f5",
+     "src": "a12",
+     "quote": "이 사건 토지를 농지로 사용하다가, 2007. 12. 27.",
+     "prop": "w.farmedLand = some true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f6",
+     "src": "s34",
+     "quote": "이 사건 토지가 2006. 11. 15. 도시지역에 편입된 이상",
+     "prop": "w.urbanDay = some 20061115",
+     "note": "그날 자연녹지지역에서 제1종 일반주거지역으로 바뀌었다(a32). 부산광역시 강서구 토지다(a12)"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "하급심에서 양도일(2007. 12. 27.)을 채웠다. 남은 것은 법 제104조의3 제1항 제1호 (나)목(도시지역 안의 농지) 본문·단서(시행령 제168조의8 제5항·제6항의 편입 전 1년 재촌·자경)와 제168조의6 기간기준의 규칙이다. 원심의 비사업용 토지 판단(a50)은 다툼이 된 단서 배제를 품고 있어 itemPeriod로 받지 않았다.",
-   "model": "applied := .nonBusinessLand\nasset := .realEstate\nacqDate := some 20051206\ntransferDate := some 20071227",
+   "status": "proved",
+   "model": "applied := .nonBusinessLand\nasset := .realEstate\nacqDate := some 20051206\ntransferDate := some 20071227\nfarmedLand := some true\nurbanDay := some 20061115",
    "note": "결론은 옛 값(lawful)과 같다. 판결의 대부분은 가중세율조항·부칙·시행령 조항의 합헌성 판단이다. 지목이 농지라는 직접 구절은 없어 landUse는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "UrbanFarmNonBiz w",
+   "proof": "exact ⟨hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩"
   }
  ],
  "lower_sources": [

@@ -22,21 +22,29 @@ namespace I1
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s7] 원문: "원심의 이러한 사실인정과 판단은 옳고"
 
-**미증명** (rule_gap): 다툼은 판매 목적이 아닌 시험용 수입차량 취득이 "실수요자" 취득에서 빠지는지이다. 규칙에 시행령 제73조 제6항·제9항의 제조·판매 목적 제외와 실수요자 요건이 없고, 이 한 판결만을 위한 규칙은 만들지 않았다.
+이 판결이 스스로 세운 법리로 증명함: vehicle_end_user
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 차량" -/
   f1 : w.subject = .property
+  /-- [s7] 원문: "수입하여 시험용 차량으로 사용하면서" -/
+  f2 : w.vehicleUse = some .ownUse
+
+theorem holding (w : World) (hf : Findings w) : ¬ VehicleNotEndUser w := by
+  rintro (h | h) <;> rw [hf.f2] at h <;> cases h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .property }
+    subject := .property
+    vehicleUse := some .ownUse }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

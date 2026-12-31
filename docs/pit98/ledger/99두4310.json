@@ -233,15 +233,24 @@
      "src": "s27",
      "quote": "1996. 5. 9. 그 대금을 완납한 사실",
      "prop": "w.paid = some 19960509"
+    },
+    {
+     "name": "f6",
+     "src": "s28",
+     "quote": "비업무용 토지의 판정 유예기간 기산일",
+     "prop": "w.corpInterest = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점은 법인세법상 비업무용 부동산 유예기간의 기산일인 취득시기다. 법원은 '소득세법 등 다른 세법에서의 취득시기에 관한 규정을 그대로 적용할 수는 없다'고 한 뒤 지급이자 손금불산입 규정의 취지에서 '유상승계취득의 경우 그 취득시기는 원칙적으로 당해 부동산의 대금을 청산한 날'이라는 법리를 따로 세웠다(s26). 규칙(Timing)은 소득세법 제98조·영 제162조(구 법 제27조·구 영 제53조)를 옮긴 것이고 이 법리는 규칙에 없다. 인정사실(대금 완납일 1996. 5. 9.)로 Timing.payment를 형식상 세울 수는 있으나 법원이 적용을 부정한 조문으로 증명하는 것이 되어 증명하지 않았다. 처분이 전제한 취득시기(1991·1992 사업연도 전에 취득했고 유예기간이 지났다는 것)를 날짜로 말하는 구절도 없다.",
-   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquisition := true\npaid := some 19960509",
+   "status": "proved",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquisition := true\npaid := some 19960509\ncorpInterest := true",
    "note": "court_conclusion은 판결문에 따라 unlawful로 적었다(대지가 1991·1992 사업연도에 비업무용 부동산이라는 처분의 전제를 부정하고 피고의 상고를 기각). 참조조문의 소득세법 표기는 판시사항 [3]에 달린 것이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "NotYetHeld w 1991 ∧ NotYetHeld w 1992",
+   "doctrines_used": [
+    "corp_nonbusiness_acq"
+   ],
+   "proof": "exact ⟨⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩, ⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩⟩"
   }
  ]
 }

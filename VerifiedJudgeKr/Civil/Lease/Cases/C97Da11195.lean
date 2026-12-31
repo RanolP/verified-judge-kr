@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s15] 원문: "피고로서는 경락인인 원고에게 대항하여 위 보증금을 반환받을 때까지 그 임대차관계의 존속을 주장할 수는 없다고 하더라도"
 
-**미증명** (rule_gap): 법원은 피고가 대항요건과 확정일자를 갖춘 임차인이라고 보면서도, 우선변제권을 선택해 배당요구를 했고 순위에 따른 배당으로 보증금 전액을 배당받을 수 있으므로 경락인에게 보증금 반환 때까지 임대차의 존속을 주장할 수 없다고 했다(다만 배당표가 확정될 때까지는 명도를 거절할 수 있다고 하여 파기환송). 배당요구와 우선변제권 선택에 따른 대항의 제한은 규칙에 없다(OppDefeated의 네 사유 어디에도 들지 않는다). ¬ Opposable로 보더라도 소멸한 최선순위 권리의 등기일이 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: full_payment_no_residual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고가 1994. 6. 2. 이 사건 건물의 명의수탁자인 소외 1로부터 이 사건 건물을 임대차보증금은 금 80,000,000원, 임차기간은 1994. 6. 16.부터 12개월로 정하여 임차한 다음" -/
   f1 : w.leased = true
@@ -37,13 +37,18 @@ structure Findings (w : World) : Prop where
   f4 : ∃ x : Nat, w.delivered = some x ∧ x ≤ 19940711
   /-- [s15] 원문: "경락인인 원고에게" -/
   f5 : w.rival = .auctionBuyer
+  /-- [s11] 원문: "위 임대차보증금 80,000,000원에 대하여 배당요구를 하였고" -/
+  f6 : w.demandedAll = true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.leased = true ∧ Perfected w := by
-  obtain ⟨x, hx, hle⟩ := hf.f4
-  exact ⟨hf.f1, 19940711, x, 19940711, hx, hf.f3, hle, Nat.le_refl _⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "그 순위에 따른 배당이 실시될 경우 보증금 80,000,000원 전액을 배당받을 수 있음을 알 수 있으므로" -/
+  a1 : w.payable = some 80000000
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoResidual w := by
+  exact ⟨hf.f5, hf.f6, 80000000, 80000000, hf.f2, ha.a1, Nat.le_refl _⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,15 +56,12 @@ def model : World :=
     deposit := some 80000000
     registered := some 19940711
     delivered := some 19940616
-    rival := .auctionBuyer }
+    rival := .auctionBuyer
+    demandedAll := true
+    payable := some 80000000 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rfl
-  · rfl
-  · rfl
-  · exact ⟨19940616, rfl, by decide⟩
-  · rfl
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

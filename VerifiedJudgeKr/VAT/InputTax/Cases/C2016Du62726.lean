@@ -22,21 +22,36 @@ namespace I2
 법원의 결론: 매입세액을 공제한다
 [s33] 원문: "그 매입세액은 매출세액에서 공제될 수 있다고 보아야 한다"
 
-**미증명** (rule_gap): 다툼은 직원 명의 등록번호가 적힌 세금계산서가 사실과 다른지다. 명의인의 등록번호를 실제 사업자의 등록번호로 보는 요건과 불공제 사유가 없음을 보이는 목표가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: borrowed_number
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "2008년 제1기부터 2013년 제1기까지의 부가가치세 과세기간" -/
-  f1 : w.supplyYear = some 2008
+  /-- [s10] 원문: "이 사건 사업장에 대하여 원고는 각 가맹점별로 직원 명의의 개인 사업자등록을 하고" -/
+  f1 : w.numberInOtherName = some true
+  /-- [s10] 원문: "그 사업자등록에 따라 세금계산서를 수수하여 부가가치세를 신고·납부하였다" -/
+  f2 : w.vatFiledUnderIt = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s33] 원문: "이를 자신의 계산과 책임으로 직접 운영하면서" -/
+  a1 : w.ownAccount
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BorrowedNumber w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    supplyYear := some 2008 }
+    supplyYear := some 2008
+    numberInOtherName := some true
+    vatFiledUnderIt := some true
+    ownAccount := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

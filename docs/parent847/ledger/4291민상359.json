@@ -66,17 +66,18 @@
      "prop": "w.conception = some .notByWife"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "1960. 1. 1. 전 의용민법 제825조와 인사소송법 제29조가 적용된 사건으로, 규칙이 다루지 않는 범위다. 규칙의 NoPeriod는 현행 제865조에 따라 살아 있는 당사자가 피고일 것을 요구하는데, 피고가 누구인지(살아 있는 친자관계 당사자인지) 말하는 구절도 없다.",
-   "partial": {
-    "goal": "clockOf w ≠ some .ground847",
-    "proof": "simp only [clockOf, hf.f1]\nsplit <;> simp"
-   },
+   "doctrines_used": [
+    "denial_period_scope"
+   ],
+   "status": "proved",
    "model": "suit := some .nonParentage\nconception := some .notByWife",
-   "note": "부분 증명은 부존재확인의 소에 친생부인의 기간이 걸리지 않는다는 것이다. 현행법 규칙으로 말한 것이라 의용민법의 적용을 증명한 것은 아니다. f2는 일반론으로 적힌 소의 모습이지만 같은 문장이 본소가 그 후자에 속함이 명백하다고 인정했다.",
-   "same_case_doctrine": []
+   "note": "이 판결이 일반론으로 말한 법리(의용민법 제825조의 기간은 부인의 소에만 걸린다)로 증명한다. f2는 일반론으로 적힌 소의 모습이지만 같은 문장이 본소가 그 후자에 속함이 명백하다고 인정했다.",
+   "same_case_doctrine": [
+    "denial_period_scope"
+   ],
+   "assessments": [],
+   "goal": "DenialPeriodOff w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩"
   }
  ]
 }

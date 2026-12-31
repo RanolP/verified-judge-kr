@@ -82,7 +82,7 @@
    "set": "holdout",
    "old_expect": "liable",
    "old_note": "발행회사 직원은 원고와 특수관계자가 아니므로 원고가 1988. 8. 31. 비로소 과점주주가 되어 그 당시 법인 부동산 등에 대한 과점비율 77.33% 상당을 취득한 것으로 보아 한 부과처분이 적법하다는 원심을 지지하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s9",
@@ -94,14 +94,22 @@
      "src": "s9",
      "quote": "이 사건 주식의 발행회사인 소외 성일철선주식회사",
      "prop": "w.subject = .shares"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "이 사건 주식의 발행회사인 소외 성일철선주식회사의 직원인 소외인",
+     "prop": "w.holderTie = some .employeeOfIssuer",
+     "note": "합산할 근거로 문제된 관계다. 그 밖의 관계가 없다는 뜻은 아니다"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "subject := .shares",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 발행회사 직원이 특수관계자여서 원고가 그 전에 이미 과점주주였는지이다. 특수관계자의 범위(지방세법 시행령 제6조)가 규칙에 없어 취득 전 지분율을 정할 수 없다.",
-   "same_case_doctrine": []
+   "model": "subject := .shares\nholderTie := some .employeeOfIssuer",
+   "same_case_doctrine": [],
+   "goal": "¬ GroupedWithHolder w",
+   "proof": "simp [GroupedWithHolder, hf.f2]",
+   "note": "다툰 쟁점(발행회사 직원이 원고의 특수관계자인가)만 증명했다. 취득 전후 지분율 전체가 판결문에 없어 과점주주가 된 사건 전체는 말하지 않는다."
   }
  ]
 }

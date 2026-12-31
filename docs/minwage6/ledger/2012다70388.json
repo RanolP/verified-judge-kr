@@ -475,18 +475,48 @@
      "src": "s13",
      "quote": "2010. 7. 1. 이후인 같은 해 11. 24. 퇴직한",
      "prop": "w.workTo = some 20101124"
+    },
+    {
+     "name": "f5",
+     "src": "a48",
+     "quote": "개정된 최저임금법이 시행되기 전 구 임금기준에 따라 계산하면 2,230,769원",
+     "prop": "w.severanceByPaid = some 2230769",
+     "note": "피고가 실제로 지급한 임금의 기준이다(a22, a32).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 다툼 없는 사실 등으로 인정했다. 상고이유는 퇴직금의 감액 여부·정도만 다투었고 이 법원의 파기 이유도 감액뿐이다."
+     }
+    },
+    {
+     "name": "f6",
+     "src": "a48",
+     "quote": "개정된 최저임금법 시행 후 최저임금을 적용하여 계산하면 14,942,417원",
+     "prop": "w.severanceByLaw = some 14942417",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 다툼 없는 사실 등으로 인정했다. 상고이유는 퇴직금의 감액 여부·정도만 다투었고 이 법원의 파기 이유도 감액뿐이다."
+     }
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "망인이 지급받을 퇴직금의 액수를 위와 같이 산정한 금액의 65%로 정함이 상당하다고 판단",
+     "prop": "w.severancePct = some 65",
+     "note": "원심이 줄인 비율이 얼마인지만 옮겼다."
     }
    ],
    "assessments": [],
-   "model": "taxi := some true\nregion := some .city\nworkFrom := some 20100825\nworkTo := some 20101124",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "미달액을 포함한 평균임금으로 퇴직금을 산정해야 하고 형평을 이유로 감액할 수 없다는 법리가 규칙에 없다(퇴직금은 이 영역의 규칙 밖이다). 평균임금 산정기간 전부에 특례조항이 적용되고 시간급 최저임금액이 4,110원이라는 것까지 증명했다.",
-   "partial": {
-    "goal": "TaxiRule w ∧ RateIs w 4110",
-    "proof": "exact ⟨⟨hf.f1, _, _, hf.f2, hf.f3, by decide⟩, Or.inl ⟨_, _, hf.f3, hf.f4, by decide, by decide, rfl, rfl⟩⟩"
-   },
-   "status": "unproved",
-   "same_case_doctrine": []
+   "model": "taxi := some true\nregion := some .city\nworkFrom := some 20100825\nworkTo := some 20101124\nseveranceByPaid := some 2230769\nseveranceByLaw := some 14942417\nseverancePct := some 65",
+   "status": "proved",
+   "same_case_doctrine": [
+    "severance_full"
+   ],
+   "goal": "SeveranceCutWrong w",
+   "proof": "exact ⟨⟨hf.f1, _, _, hf.f2, hf.f3, by decide⟩, _, _, _, hf.f5, hf.f6, hf.f7, by decide, by decide⟩",
+   "doctrines_used": [
+    "severance_full"
+   ],
+   "note": "미달하는 임금을 받아왔다는 점은 지급된 임금으로 계산한 퇴직금이 최저임금으로 계산한 것보다 적다는 사실로 나타냈다."
   }
  ],
  "lower_sources": [

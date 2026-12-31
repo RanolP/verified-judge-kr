@@ -72,7 +72,7 @@
    "set": "calibration",
    "old_expect": "notLiable",
    "old_note": "점유취득시효가 완성되면 잔금 청산된 유상승계취득과 같이 등기청구권을 가지므로 그 자체로 사실상 취득행위가 존재한다. 취득시기는 결정 확정일(2002. 7. 28.)이 아니라 시효완성일(1991. 6. 9.)이고, 신고납부기한 다음날(1991. 7. 9.)부터 5년 제척기간이 진행되어 처분일(2002. 8. 2.)에는 제척기간이 만료되었다는 원심을 수긍하였다",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s8",
@@ -90,6 +90,24 @@
      "src": "s8",
      "quote": "시효취득을 원인으로",
      "prop": "w.cause = .prescription"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "시효취득을 원인으로",
+     "prop": "w.timing = some .prescription"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "점유개시시로부터 20년의 점유취득시효가 완성된 1991. 6. 9.",
+     "prop": "w.prescriptionDay = some 19910609"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "이 사건 처분일인 2002. 8. 2.",
+     "prop": "w.assessedDay = some 20020802"
     }
    ],
    "assessments": [
@@ -101,11 +119,15 @@
      "note": "원심의 판단을 이 법원이 s8에서 \"정당\"하다고 수긍. 취득시효 완성은 법적 평가라 인정사실에서 옮김"
     }
    ],
-   "doctrines_used": [],
-   "model": "subject := .property\ncause := .prescription\nprescriptionDone := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 시효취득의 취득시기와 그에 따른 부과제척기간 만료이다. 규칙에 취득시기와 제척기간 조문이 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "prescription_time"
+   ],
+   "model": "subject := .property\ncause := .prescription\nprescriptionDone := True\ntiming := some .prescription\nprescriptionDay := some 19910609\nassessedDay := some 20020802",
+   "same_case_doctrine": [
+    "prescription_time"
+   ],
+   "goal": "TimeBarred w",
+   "proof": "refine ⟨19910609, 20020802, ?_, hf.f5, ?_, by decide⟩\n· simp only [AcquiredOn, hf.f3]\n  exact ⟨ha.a1, hf.f4, by decide⟩\n· rw [hf.f2]\n  intro h\n  cases h"
   }
  ]
 }

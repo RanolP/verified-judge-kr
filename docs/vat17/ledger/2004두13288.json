@@ -116,20 +116,37 @@
     {
      "name": "a1",
      "src": "s10",
-     "quote": "이 사건 매입세액은 그 전체가 과세사업과 비과세사업에 공통으로 사용되어",
-     "prop": "Use.common ∈ w.usedFor"
+     "quote": "과세사업과 비과세사업에 공통으로 사용되어 실지 귀속을 구분할 수 없는 공통매입세액이므로",
+     "prop": "w.indivisible"
     }
    ],
-   "model": "usedFor := [Use.common]",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 카지노 도박수입이 과세대상이 아닌지(그래서 비과세사업 겸영인지)와 공통매입세액 안분 산식이다. 규칙은 과세대상 판정과 안분 산식을 담지 않는다. 비과세사업이라는 판단을 전제로 받아 증명하면 다툼의 성격 규정을 받는 순환이다.",
+   "model": "indivisible := True\nrevenues := [.admission, .gamblingNet]",
+   "status": "proved",
    "doctrines_used": [
-    "nontaxable"
+    "gambling_nontaxable",
+    "nontaxable_apportion"
    ],
    "same_case_doctrine": [
-    "nontaxable"
-   ]
+    "gambling_nontaxable",
+    "nontaxable_apportion"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "고객으로부터 카지노시설물 입장의 대가로 받는 입장료수입",
+     "prop": "Revenue.admission ∈ w.revenues"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "카지노시설물에 입장한 고객이 도박을 하기 위해 건 돈에서 고객이 받아간 돈을 제외한 도박수입",
+     "prop": "Revenue.gamblingNet ∈ w.revenues"
+    }
+   ],
+   "goal": "MixedNonTaxable w",
+   "proof": "exact ⟨ha.a1, ⟨.admission, hf.f1, rfl⟩, ⟨.gamblingNet, hf.f2, rfl⟩⟩",
+   "note": "도박수입이 비과세라는 판단은 전제로 받지 않았다. 어느 비율로 안분하는지(예정공급가액)는 증명하지 않았다."
   }
  ]
 }

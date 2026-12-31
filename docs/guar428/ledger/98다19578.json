@@ -127,20 +127,7 @@
     "src": "s8",
     "quote": "물상보증인 겸 연대보증인인 원고의 책임이나 채무가 소멸되는 것은 아니라고 본 것은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s7",
-     "quote": "원고가 이 사건 근저당권을 설정하고 연대보증을 한 것",
-     "prop": "w.personal = true"
-    },
-    {
-     "name": "f2",
-     "src": "s7",
-     "quote": "피고로부터 금 1억 원을 1년간 대출받는 채무를 개별적으로 보증하기 위한 것",
-     "prop": "w.moneyDebt = true"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
@@ -149,12 +136,15 @@
      "prop": "w.fixedDebt"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "확정채무의 보증인은 동의 없이 이행기가 연장되어도 책임에 영향을 받지 않는다는 법리(s7)가 규칙에 없다. 규칙의 소멸은 실질적 동일성 상실로만 정해지는데 판결문에 동일성을 말하는 구절이 없고, 이 사건에서 이행기가 실제로 연장되었다는 인정도 없다.",
-   "model": "fixedDebt := True",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "extension_fixed_debt"
+   ],
+   "status": "proved",
+   "model": "fixedDebt := True\nmaturityExtended := true",
+   "same_case_doctrine": [],
+   "goal": "w.extensionNeedsConsent = false → ¬ ExtensionDischarges w",
+   "proof": "intro hc h\nexact h.2.elim (fun a => by rw [hc] at a; cases a) fun a => a.1 ha.a1",
+   "note": "확정채무라는 것(a1)은 상고인도 같은 말을 해 다투지 않았다(s7 \"상고이유의 주장과 같지만\"). 이행기 연장에 동의가 필요하다는 약정은 판결문에 말이 없어 조건으로 남긴 약한 목표다. 이행기가 실제로 연장되었다는 인정은 없지만 목표는 연장이 있어도 소멸하지 않는다는 것이라 필요하지 않다. 법리는 앞선 97다2726에 있다."
   }
  ]
 }

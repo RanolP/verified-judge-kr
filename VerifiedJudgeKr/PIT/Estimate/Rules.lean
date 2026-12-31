@@ -18,6 +18,17 @@ import VerifiedJudgeKr.Basic
 
 namespace VJK.PIT.Estimate
 
+/-- 표준소득률표의 업종 설명에 적힌 말과 납세자가 하는 일. 말 그대로만 적는다(비슷한지는 적지 않는다). -/
+inductive Trade
+  | naming          -- 작명
+  | physiognomy     -- 관상
+  | divination      -- 점술
+  | shaman          -- 무당
+  | fateReading     -- 운명감정원
+  | geomancy        -- 지관(풍수)
+  | other
+  deriving Repr, DecidableEq
+
 structure World where
   -- 장부·증빙의 상태
   booksDestroyed : Bool          -- 장부·증빙이 버려지거나 멸실되었다
@@ -56,6 +67,10 @@ structure World where
   /-- [평가] 부당성을 지적하고 새 자료를 받아 실지조사를 하더라도 결정할 수 없음이 명백하다는 사정이 인정되지 않았다.
   추계의 필요는 과세관청이 증명하므로(84누49) "명백하지 않다"가 아니라 "인정되지 않았다"를 받는다. -/
   futilityNotShown : Prop := False
+  -- 2027-01 규칙 추가에서 더한 것
+  categoryRateUsed : Bool := false      -- 어떤 업종의 표준소득률을 그 납세자의 수입에 곱했다
+  rateText : List Trade := []           -- 그 업종 표준소득률의 적용 범위로 표준소득률표가 적은 말
+  trade : Option Trade := none          -- 납세자가 수입을 얻은 일
 
 def World.base : World :=
   { booksDestroyed := false, nothingSubmitted := false, evidenceFabricated := false, evidenceLost := false,
@@ -103,6 +118,12 @@ def AccountAuditNoEstimate (w : World) : Prop := AccountAudit w ∧ NoExpenseEst
 def CorpFollowsVat (w : World) : Prop := w.booksFoundDefective = true ∧ w.vatBaseByPeer = true
 
 /-! ## 처분을 지지하지 않는 규칙 -/
+
+/-- [법리] 업종별 표준소득률은 세율과 비슷한 기능을 하고 정해진 절차로 결정되므로 문언 그대로 엄격하게 해석한다(2003두14284).
+    표준소득률표가 그 업종의 범위로 적은 말에 들지 않는 일에는 그 율을 적용할 수 없다. 한국표준산업분류에서 같은
+    업종이거나 비슷하다는 것은 이유가 되지 않는다. -/
+def RateBeyondText (w : World) : Prop :=
+  w.categoryRateUsed = true ∧ w.rateText ≠ [] ∧ ∃ x, w.trade = some x ∧ x ∉ w.rateText
 
 /-- [법리] 단일 과세목적물에 실지조사와 추계를 섞을 수 없다(78누381, 84누216). -/
 def Mixed (w : World) : Prop := w.sameObjectPartActual = true ∧ w.sameObjectPartEstimated = true

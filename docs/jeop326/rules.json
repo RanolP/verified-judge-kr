@@ -19,7 +19,8 @@
   ],
   "dismissed": [
    "Dismiss327 w",
-   "Dismiss328 w"
+   "Dismiss328 w",
+   "DismissOnCounselAppeal w"
   ],
   "not_dismissed": [
    "¬ NoticeBar w",
@@ -28,7 +29,10 @@
    "¬ Entrapment w",
    "¬ DoubleCharge w",
    "¬ ReindictBar w",
-   "¬ CorpGone w"
+   "¬ CorpGone w",
+   "LateFiling w",
+   "SealMissingOk w",
+   "JointlyTriedParts w"
   ],
   "undetermined": [],
   "outside": []
@@ -50,7 +54,8 @@
   "signatureCured",
   "sameIndictment",
   "protectionRevoked",
-  "splitByOther"
+  "splitByOther",
+  "laterCoversAll"
  ],
  "evaluative": [
   "relation",
@@ -66,7 +71,8 @@
   "convincing",
   "noCrimeOnFace",
   "coherent",
-  "noLongerCrime"
+  "noLongerCrime",
+  "unified"
  ],
  "rule_predicates": [
   "cutoff",
@@ -92,7 +98,13 @@
   "itemNo",
   "Split",
   "Unfiled",
-  "EndsAfterOf"
+  "EndsAfterOf",
+  "LateFiling",
+  "SealMissingOk",
+  "ActsDisjoint",
+  "JointlyTriedParts",
+  "CounselAppealOk",
+  "DismissOnCounselAppeal"
  ],
  "doctrines": {
   "cutoff_judgment": {
@@ -281,6 +293,31 @@
    "text": "공소장의 제출은 공소제기의 본질적 요소이고 뒤에 내면 그때 공소제기가 성립한다",
    "sources": [
     "2003도2735"
+   ]
+  },
+  "late_filing": {
+   "text": "공소장 없이 기록만 보낸 것은 공소제기의 불성립이지 무효가 아니고, 뒤에 공소장을 내면 그때 공소제기가 성립하므로 실체를 판단해야 한다",
+   "sources": [
+    "2003도2735"
+   ]
+  },
+  "missing_seal": {
+   "text": "공소장에 검사의 간인이 없어도 형식과 내용의 일체성이 인정되고 같은 검사가 작성했다고 인정되면 유효하다",
+   "sources": [
+    "2019도16259"
+   ]
+  },
+  "joint_parts": {
+   "text": "나누어 기소된 별개의 범행이 병합 심리 중 포괄일죄로 밝혀졌으면 추가기소는 누락된 부분을 추가·보충하는 취지이고 이중기소가 아니다",
+   "sources": [
+    "2007도2595",
+    "93도2178"
+   ]
+  },
+  "counsel_appeal": {
+   "text": "사실심 법원이 피고인의 사망을 간과하고 유죄판결을 선고했으면 원심의 변호인은 공소기각 결정을 구하는 취지로 상소할 수 있다",
+   "sources": [
+    "2023도6106"
    ]
   }
  },

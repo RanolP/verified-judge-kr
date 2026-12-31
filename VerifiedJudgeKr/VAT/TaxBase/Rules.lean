@@ -53,6 +53,15 @@ inductive Item
   | bondedImportBase
   /-- 특수관계자에게 공급한 대가와 시가의 차액. -/
   | gapToRelatedParty
+  /-- 고객이 점수(포인트)를 쓰고 그만큼 덜 낸 금액. 누가 언제 적립해 준 점수인지는 `accruedInFirstTrade`가 말한다. -/
+  | redeemedPoints
+  /-- 골프회원권 등 시설이용권을 넘기고 받은 대금 가운데 일정기간 뒤 발행회사에서 돌려받을 입회보증금에 상당하는 금액. -/
+  | depositPartOfMembershipPrice
+  /-- 공급받는 자가 낸 대금 가운데, 공급자의 부탁으로 수금을 대행한 제3자가 공급자와의 약정에 따라 가진 금액. -/
+  | keptByCollector
+  /-- 임대하면서 미리 한꺼번에 받은 돈에서 다달이 떼어 내는 금액. 임대가 끝나면 남은 돈을 돌려주는지는
+  `refundedAtEnd`가 말한다. -/
+  | monthlyOffsetOfLumpSum
   deriving Repr, DecidableEq
 
 /-! ## 산정 방법 -/
@@ -149,6 +158,16 @@ structure World where
   recordShownFalse : Prop
   /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 낮은 대가다(영 제52조 제1항, 2002-01-01 전에는 "현저하게 낮은"; 현행 법 제29조 제4항). -/
   unfairlyLow : Prop
+  -- 2027-01 규칙 추가에서 더한 사실
+  /-- 그 점수는 공급자 또는 공급자와 업무제휴를 맺은 사업자가 앞선(1차) 거래에서 고객에게 적립해 준 것이고, 그 약정에 따라
+  다음(2차) 거래의 결제대금에서 뺐다. 거래와 상관없이 준 점수면 `some false`. -/
+  accruedInFirstTrade : Option Bool := none
+  /-- 시설이용권을 넘긴 사람이 그것을 분양받거나 사들였던 사람이다(시설을 운영하는 발행회사가 아니다). -/
+  resoldByHolder : Option Bool := none
+  /-- 공급자와 공급받는 자가 그 금액을 대금에 넣어 값을 정했다. -/
+  agreedInPrice : Option Bool := none
+  /-- 임대가 끝나면 미리 받은 돈(의 남은 부분)을 돌려준다. -/
+  refundedAtEnd : Option Bool := none
 
 /-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
 `amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
@@ -206,7 +225,15 @@ def MileageRuleInForce (w : World) : Prop :=
 * 할인 회수 [법리 `clawback`], 공공요금 [법리 `passThrough`].
 * 수입 과세표준: 영 제48조 제7항(→ 제8항). 2001-01-01 시행 대통령령 17041호부터 세관장의 징수를 요건으로 한다.
 * 특수관계 저가 공급의 차액: 부당하게 낮은 대가면 시가가 과세표준이다(법 제13조 제1항 제3호).
-* 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호). -/
+* 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호).
+* 점수를 써서 덜 낸 금액 [법리 `pointDiscount`]: 1차 거래에서 적립해 준 점수면 에누리액이다. 2018-01-01부터의 공급에는
+  쓰지 않는다(법률 15223호의 제3자적립 마일리지). 그 밖의 점수(복지포인트 등)는 이 규칙이 정하지 않는다.
+* 회원권 대금 속 입회보증금 [법리 `membershipResale`]: 분양받거나 양수한 자가 다시 넘기면 대금 총액이 과세표준이다.
+  발행회사가 받는 입회보증금은 정하지 않는다.
+* 수금 대행자가 가진 금액 [법리 `collectorFee`]: 대금에 넣어 값을 정했으면 공급자가 받을 대가다. 대행자가 가진 것은 공급자가
+  수금 용역의 값을 치른 것이다. 대금에 넣지 않은 돈은 정하지 않는다.
+* 한꺼번에 받은 돈에서 다달이 떼는 금액: 돌려주지 않으면 전세금·임대보증금이 아니어서 영 제49조의2 제1항(건설비 상당액을
+  보증금으로 보지 않는 후문 포함)이 아니라 법 제13조 제1항 제1호에 따른다. 돌려주는 돈은 정하지 않는다. -/
 def Included (w : World) : Prop :=
   match w.item with
   | .agreedPrice => True
@@ -224,6 +251,11 @@ def Included (w : World) : Prop :=
   | .bondedImportBase =>
       ¬ (w.recipientImports = some true ∧ (w.date < 20010101 ∨ w.customsCollected = some true))
   | .gapToRelatedParty => w.unfairlyLow
+  | .redeemedPoints =>
+      ¬ (w.accruedInFirstTrade = some true ∧ w.date < 20180101) ∧ Undetermined "점수" w
+  | .depositPartOfMembershipPrice => w.resoldByHolder = some true ∨ Undetermined "입회보증금" w
+  | .keptByCollector => w.agreedInPrice = some true ∨ Undetermined "수금 대행" w
+  | .monthlyOffsetOfLumpSum => w.refundedAtEnd = some false ∨ Undetermined "보증금" w
 
 /-! ## 산정 방법이 허용되는가 -/
 

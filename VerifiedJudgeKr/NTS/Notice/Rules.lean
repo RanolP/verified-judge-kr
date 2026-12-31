@@ -64,6 +64,13 @@ inductive RepRole where
   | headSuccessor   -- 호주상속인
   deriving DecidableEq, Repr
 
+/-- 고지서에 적은 납부기한을 어디서 가져왔는가. -/
+inductive DueOrigin where
+  | taxLaw          -- 세법이 정한 납부기한(국세징수법 제11조 괄호의 예외)
+  | earlierNotice   -- 당초 처분의 고지서에 적었던 납부기한
+  | newlySet        -- 이번 고지에서 새로 지정
+  deriving DecidableEq, Repr
+
 structure World where
   -- 세목과 시점
   tax : Option Tax
@@ -95,6 +102,16 @@ structure World where
   originalDate : Option Date      -- 당초 처분일
   originalMissing : List Item     -- 당초 처분의 고지서에서 빠졌다고 인정된 사항
   isIncrease : Bool               -- 다투는 처분이 그 당초 처분의 증액경정처분
+  -- 납부기한의 날짜 (none은 모름)
+  dueWritten : Option Date := none         -- 고지서에 적힌 납부기한
+  dueOrigin : Option DueOrigin := none     -- 그 날짜를 가져온 곳
+  -- 원고에 대한 고지 (none은 모름)
+  plaintiffNamed : Option Bool := none     -- 고지서나 그 첨부 서류의 납세의무자 표시에 원고의 성명이 있는가
+  donorJoint : Bool := false               -- 원고가 수증자의 증여세에 대한 연대납부의무자로 지정된 증여자
+  collectionNotice : Option Bool := none   -- 원고에게 국세징수법 제9조의 납세고지(고지서 발부)를 했는가. 연대납부의무자 지정·납부통지는 들지 않는다
+  -- 감액경정의 통지
+  originalWritten : List Item := []        -- 당초 처분의 고지서에 적혀 있던 사항
+  reductionNotice : List Item := []        -- 감액경정결정을 납세의무자에게 알린 서면에 적힌 사항(서면의 제목은 묻지 않는다)
   -- 평가적 술어
   originalVoid : Prop             -- 당초 처분의 하자가 당연무효 사유다
 
@@ -212,6 +229,39 @@ def NotDisputable (w : World) : Prop :=
 
 /-- [법리] absorbed: 당초 처분은 증액경정처분에 흡수되어 소멸하고 그 절차적 하자는 승계되지 않는다. -/
 def NotInherited (w : World) : Prop := w.isIncrease = true ∧ w.originalMissing ≠ []
+
+/-- [법리] late_supply: 세액산출근거가 빠진 고지의 하자는, 이미 그 처분을 다투는 항고소송이 계속 중인 단계에서 산출근거를
+밝히는 보정통지를 했다고 하여 치유되지 않는다(83누404; 84누333, 83누393, 82누420). 보정은 늦어도 불복 여부의 결정과
+불복신청에 편의를 줄 수 있는 상당한 기간 안에 해야 하기 때문이다. 다른 치유 사유(앞서 보낸 서면)가 없다는 말은 아니다.
+법리가 산출근거의 누락을 두고 한 말이므로 다른 기재사항에는 쓰지 않는다. -/
+def LateSupplyUncured (w : World) : Prop :=
+  Required w .basis ∧ .basis ∈ w.missing ∧ w.suppliedDuringSuit = true
+
+/-- 고지서에 적은 납부기한이 법이 정한 지정 범위를 벗어났다: 고지하는 날보다 앞선 날짜다.
+구 국세징수법 제11조(1975-01-01 ~ 2020-12-31): 세무서장은 국세의 납부기한(세법이 정하는 경우를 제외한다)을 납세의 고지를
+하는 날부터 일정한 날 수(처음에는 15일, 상속세는 30일. 뒤에 모두 30일) 안으로 지정할 수 있다. 세법이 정한 납부기한이 아니라는 것(`dueOrigin`)을 밝혀야 한다. 그 날 수를 넘긴
+날짜는 다루지 않는다. -/
+def DueDateImproper (w : World) : Prop :=
+  (∃ x, w.tax = some x ∧ x ≠ .local) ∧
+  ∃ n d o, w.noticeDate = some n ∧ w.dueWritten = some d ∧ w.dueOrigin = some o ∧ o ≠ .taxLaw ∧
+    19750101 ≤ n ∧ n < 20210101 ∧ d < n
+
+/-- 원고에 대한 과세처분이 없다(고지가 없어 구체적 납세의무가 확정되지 않았다). -/
+inductive NoDisposition (w : World) : Prop
+  /-- [법리] individual_notice: 연대납세의무자라도 각자의 구체적 납세의무는 개별적으로 확정되므로 각자에게 고지해야 하고,
+  납세의무자를 "갑 외 n인"이라고만 적어 누구인지 알 수 없는 사람에게는 과세처분이 없다(94누2077, 85누81, 88누11).
+  상속세는 대표상속인 1인에 대한 통지의 특칙이 있어(88누7996) 뺀다. -/
+  | unnamed (x : Tax) : w.tax = some x → x ≠ .inheritance → w.plaintiffNamed = some false → NoDisposition w
+  /-- [법리] donor_notice: 증여자의 증여세 연대납세의무는 국세징수법 제9조의 고지서를 발부해야 구체적으로 확정된다.
+  상속세법 시행령 제39조의 납부통지만으로는 증여자에 대한 과세처분이 없다(88누2120, 88누3741, 89누4871). -/
+  | donor : w.tax = some .gift → w.donorJoint = true → w.collectionNotice = some false → NoDisposition w
+
+/-- [법리] reduction_notice: 당초 처분의 고지서에 과세표준·세율·세액과 산출근거, 납부기한 등 필요한 사항을 빠짐없이 적어
+고지했으면, 감액경정결정은 납세고지서가 아닌 서면으로 경정된 세액을 알려도 그 통지방법이 위법하지 않다(97누18479).
+소득세에 대한 법리다. 아무 통지도 하지 않은 경우(92누5508)는 들지 않는다. 통지가 늦었는지는 말하지 않는다. -/
+def ReductionNoticeOk (w : World) : Prop :=
+  w.tax = some .income ∧ (∀ i ∈ [Item.base, .rate, .amount, .basis, .dueDate], i ∈ w.originalWritten) ∧
+    .amount ∈ w.reductionNotice
 
 /-! ## 시기 조건의 경계 (전날과 시행일) -/
 

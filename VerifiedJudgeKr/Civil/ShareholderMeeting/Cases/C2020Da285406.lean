@@ -22,24 +22,32 @@ namespace I1
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s10] 원문: "원고에 대하여 상법 제385조 제1항에 따라 이루어진 이 사건 해임결의는 효력이 없다고 판단하였다"
 
-**미증명** (rule_gap): 임기만료 뒤 이사의 권리의무를 행사하는 퇴임이사는 제385조 제1항의 해임대상이 아니어서 그 해임결의는 효력이 없다는 법리가 규칙(Void 등)에 없다. 옮긴 사실에서는 결의의 무효가 나오지 않는다.
+이 판결이 스스로 세운 법리로 증명함: holdover_removal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "임기만료로 퇴임하였으나 후임이사가 선임될 때까지 이사로서의 직무를 수행하고 있는 원고" -/
   f1 : w.beforeTermEnd = some false
   /-- [s10] 원문: "원고에 대하여 상법 제385조 제1항에 따라 이루어진 이 사건 해임결의" -/
   f2 : w.matter = some .directorRemoval
+  /-- [s10] 원문: "임기만료로 퇴임하였으나 후임이사가 선임될 때까지 이사로서의 직무를 수행하고 있는 원고" -/
+  f3 : w.holdover = some true
+
+theorem holding (w : World) (hf : Findings w) : HoldoverRemoval w := by
+  exact ⟨hf.f2, hf.f3, hf.f1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     beforeTermEnd := some false
-    matter := some .directorRemoval }
+    matter := some .directorRemoval
+    holdover := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -159,10 +159,14 @@
    ],
    "assessments": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "연불 매입의 이자가 취득원가가 아니라 당해 사업연도 비용이라는 구분 규칙이 없다. 1998년 이전 지급이자의 귀속 규칙도 약정 지급일뿐이고 지급일·기간이 판결문에 없다.",
    "model": "item := Item.interestExpense\ndisp := false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "conclusion": {
+    "src": "s18",
+    "quote": "이와 같은 취지의 원심판단도 정당하다"
+   },
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "매매대금과 따로 정한 연불 이자가 비용이라는 법리(85누937 등)는 \"계약상 확정된 매매대금\"을 요건으로 한다. 다툼은 나중에 감정가액으로 정하기로 한 이 계약의 매매대금이 계약일에 확정된 것인지였고, 확정됐다고 본 근거는 이 사건 적용 문장(s14, s19)뿐이라 일반 규칙으로 끌어낼 수 없다."
   }
  ]
 }

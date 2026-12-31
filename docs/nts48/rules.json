@@ -11,7 +11,8 @@
    "Upheld w",
    "NotExcusing w .officialAdvice",
    "NotExcusing w .noTransitionNotice",
-   "NotExcusing w .ownInterpretation"
+   "NotExcusing w .ownInterpretation",
+   "NotExcusing w .deferralRequest"
   ],
   "noPenalty": [
    "Barred w"
@@ -21,7 +22,8 @@
  "weak_goals": [
   "NotExcusing w .officialAdvice",
   "NotExcusing w .noTransitionNotice",
-  "NotExcusing w .ownInterpretation"
+  "NotExcusing w .ownInterpretation",
+  "NotExcusing w .deferralRequest"
  ],
  "conclusion_ko": {
   "penalty": "가산세 부과가 적법하다(면제할 정당한 사유가 없다)",
@@ -90,6 +92,12 @@
    "text": "상속재산 평가차이를 신고불성실가산세에서 빼는 개정 구 상속세법 제26조 제1항은 1994.1.1. 이후 최초로 상속이 개시되는 것부터 적용한다",
    "sources": [
     "96누16308"
+   ]
+  },
+  "deferral_pending": {
+   "text": "지방세 징수유예사유가 발생하였다는 것만으로 곧바로 납부의무 불이행에 정당한 사유가 있다고 볼 수 없다. 징수유예의 효력은 통지서를 발부한 날부터 생긴다(구 지방세법 시행령 제31조 제2항). 유예받은 기간의 미납은 다르다(90누660)",
+   "sources": [
+    "95누3596"
    ]
   }
  },

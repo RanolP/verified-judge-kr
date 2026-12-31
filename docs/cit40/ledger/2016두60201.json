@@ -835,27 +835,37 @@
      "accepted": {
       "how": "undisturbed",
       "note": "정관상 사업연도 사실이다. 원심은 파기됐지만 파기 사유는 시행령 제69조③의 적용시기와 특별한 사정의 법리(s34)이고 이 사실은 다투어지지 않았다."
-     },
-     "note": "문제된 것은 2009 사업연도다(s17). 그 개시일은 2009. 1. 1."
+     }
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "이 사건 아파트 등의 분양계약은 수분양자들의 잔금 미지급 등으로 인하여",
+     "prop": "w.cancelGround = some .breach"
+    },
+    {
+     "name": "f6",
+     "src": "s16",
+     "quote": "이 사건 아파트 등의 분양계약은",
+     "prop": "w.cancelContract = some .presale"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s34",
     "quote": "법리를 오해함으로써 판결에 영향을 미친 위법이 있다"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "분양계약 해제의 사정(수분양자의 잔금 미지급 등)에서 후발적 사유로 소득이 실현되지 않는다는 `unrealized`를 끌어내는 규칙이 없다. 이 법원의 판단은 2009 사업연도의 후발적 경정청구사유가 된다는 결론(s34)뿐이라 전제로 받지 않았다. 사업연도 개시일은 원심 a16에서 얻었다(f4).",
    "doctrines_used": [
-    "postEvent"
+    "rescission"
    ],
-   "model": "disp := true\nitem := .progress\ncancelled := some 20120101\nyStart := some 20090101",
-   "same_case_doctrine": [],
-   "partial": {
-    "goal": "w.unrealized → Struck w",
-    "proof": "intro h; obtain ⟨d, hd⟩ := hf.f3; exact Or.inl ⟨hf.f1, Or.inr ⟨⟨d, hd, h⟩, Or.inr ⟨20090101, hf.f4, by decide⟩⟩⟩\n"
-   }
+   "model": "disp := true\nitem := .progress\ncancelled := some 20120101\nyStart := some 20090101\ncancelGround := some .breach\ncancelContract := some .presale",
+   "same_case_doctrine": [
+    "rescission"
+   ],
+   "goal": "StruckX w",
+   "proof": "obtain ⟨d, hd⟩ := hf.f3\nexact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩)⟩",
+   "note": "해제 법리는 2012두10611의 것이다. 시행령 제69조③이 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분에만 적용된다는 것과 분양계약의 해제에는 해제일 사업연도에서 차감하는 기준이나 관행을 인정하기 어렵다는 것은 앞선 2017두38119(2017. 9. 12.)도 같이 말했다. 관행이 없다는 판단은 전제로 받지 않았다. 2009 사업연도의 개시일은 문제된 사업연도(s19)와 사업연도 기간(a16)에서 옮겼다."
   }
  ],
  "lower_sources": [

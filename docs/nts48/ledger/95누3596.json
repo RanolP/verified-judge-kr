@@ -116,14 +116,34 @@
      "quote": "자진신고납부기한은 취득일로부터 30일 이내인 같은 해 9. 22.",
      "prop": "w.deadline = some 19930922",
      "note": "같은 해 = 1993년."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "신고세액 중 금 2,741,542,000원에 대하여 징수유예신청을 하는 한편",
+     "prop": "w.deferralRequested = true",
+     "note": "1993. 9. 18. 신청(기한 9. 22. 전). 원심 사실이고 대법원도 s12에서 기한 경과 전 신청을 전제로 판단했다."
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "피고는 위 자진신고납부기한이 경과한 1993. 10. 6. 원고의 징수유예신청을 받아들여",
+     "prop": "w.deferralDecidedOn = some 19931006",
+     "note": "원심 사실. 대법원은 s12에서 기한 경과 전에 결정을 하지 않았다는 점을 들어 파기했다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. \"징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라\"는 언제 정당한 사유가 아닌지를 정하지 않는다. 징수유예 통지서 발부일은 판결에 없어(결정일 1993.10.6.만 있다) 기한 당시 효력이 없었다는 부분 증명은 내렸다.",
-   "model": "reportedShort := true\ndeadline := some 19930922",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "reportedShort := true\ndeadline := some 19930922\ndeferralRequested := true\ndeferralDecidedOn := some 19931006",
+   "same_case_doctrine": [
+    "deferral_pending"
+   ],
+   "goal": "NotExcusing w .deferralRequest",
+   "proof": "exact .deferral hf.f3 hf.f2 hf.f4 (by decide)",
+   "doctrines_used": [
+    "deferral_pending"
+   ],
+   "note": "증명한 것은 \"징수유예를 신청했고 결정이 기한 뒤였다는 사정만으로는 정당한 사유가 아니다\"까지다(약한 목표). 다른 사정까지 없다는 것은 말하지 않는다. 법리는 이 판결 s12가 말한 것이고, 효력 시기는 구 지방세법 시행령 제31조 제2항 문언이다."
   }
  ]
 }

@@ -85,6 +85,41 @@ inductive Zone
   | management | agriForest | natureReserve
   deriving Repr, DecidableEq
 
+/-- 새로 설치하려는 도시계획시설의 종류. 앞의 넷은 국토계획법 제2조 제13호가 이름을 든 공공시설이다. -/
+inductive Facility
+  | road | park | railway | water
+  /-- 체육시설(골프장 등). -/
+  | sports
+  | other
+  deriving Repr, DecidableEq
+
+/-- 골프장의 운영방식(체육시설의 설치ㆍ이용에 관한 법률의 구분). -/
+inductive GolfKind
+  | members | public_
+  deriving Repr, DecidableEq
+
+/-- 행정청의 층위. -/
+inductive Office
+  /-- 건설부장관(국토교통부장관 등). -/
+  | minister
+  /-- 특별시장ㆍ광역시장(직할시장)ㆍ도지사. -/
+  | governor
+  /-- 시장(대도시 시장인지는 여기서 가르지 않는다)ㆍ군수. -/
+  | mayor
+  /-- 자치구 구청장. -/
+  | district
+  /-- 행정청이 아닌 자. -/
+  | nonAgency
+  deriving Repr, DecidableEq
+
+/-- 시행자라고 내세우는 근거. -/
+inductive StatusBasis
+  /-- 자기 앞으로 된 시행자 지정(변경지정, 자기가 받은 승인에 따른 의제 포함). -/
+  | ownDesignation
+  /-- 시행자로 지정(의제)된 자에게서 사업 부지를 사거나 분양받았다는 것. -/
+  | landPurchase
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. -/
 structure World where
   /-- 법원이 적용한 법. -/
@@ -221,6 +256,32 @@ structure World where
   insideFence : Option Bool
   /-- 그 행위에 관하여 개발행위허가(옛 법의 허가)를 받았는지. -/
   permitted : Option Bool
+  -- 2027-01에 더한 원자 사실
+  /-- 판결문이 "구 도시계획법/국토계획법(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n. -/
+  lawBefore : Option Nat := none
+  /-- 새로 설치하려는 도시계획시설의 종류. -/
+  facility : Option Facility := none
+  /-- 실시계획이 설치하려는 골프장의 운영방식. -/
+  golf : Option GolfKind := none
+  /-- 도로의 시설결정(실시계획 인가 전의 변경결정 포함)이 일반도로ㆍ보행자전용도로 등 도로의 종류를 정했는지.
+  `some false`는 폭과 연장만 정했고 종류를 정하는 변경결정도 없었다는 것이다. -/
+  roadKindDecided : Option Bool := none
+  /-- 그 시행자 지정이 무효임을 확인하는 판결이 확정됐는지(사실: 확정판결의 존재). -/
+  desigVoidJudgment : Option Bool := none
+  /-- 실시계획인가ㆍ고시에 포함된 그 토지의 면적(㎡의 10분의 1). -/
+  parcelDm2 : Option Nat := none
+  /-- 그 가운데 재결을 신청해 수용한 면적(㎡의 10분의 1). -/
+  takenDm2 : Option Nat := none
+  /-- 시행자가 어느 행정청인지(또는 행정청이 아닌지). -/
+  implementerOffice : Option Office := none
+  /-- 실시계획(변경)인가나 시행(변경)허가를 한 행정청. -/
+  approverOffice : Option Office := none
+  /-- 인가받은 실시계획이 새로 설치하는 도로들의 길이(m). -/
+  planRoads : Option (List Nat) := none
+  /-- 시행자라고 내세우는 근거. -/
+  statusBasis : Option StatusBasis := none
+  /-- [평가] 회원제 골프장이지만 운영방식에 달리 볼 특별한 사정이 있어 일반인의 이용에 제공하는 시설이다. -/
+  golfSpecial : Prop := False
   -- 평가적 원시 술어
   /-- [평가] 지정 처분 요건 흠결을 중대하다고 볼 수 없는 특별한 사정이 있다(2016두35120). -/
   desigSpecial : Prop
@@ -361,6 +422,16 @@ def ConsentShort (w : World) : Prop := ∃ a b, w.consent = some (a, b) ∧ 2 * 
 /-- 제86조 제7항 각 호에 들어 소유·동의 요건을 묻지 않는 자다. -/
 def RatioExempt (w : World) : Prop := ∃ a, w.applicant = some a ∧ a ≠ .priv
 
+/-- 관리청에 무상으로 귀속되는 공공시설을 설치하려는 자라서 소유·동의 요건을 묻지 않는다
+(법 제86조 제7항 제3호, 시행령 제96조 제4항 제3호).
+국토계획법 제2조 제13호가 이름을 든 공공시설(도로ㆍ공원ㆍ철도ㆍ수도)을 도시계획시설사업으로 새로 설치하면
+제99조ㆍ제65조에 따라 관리청에 무상귀속된다. 시행령이 정하는 나머지 공공시설은 옮기지 않았다.
+`applicant`가 이미 분류된 값이라면, 이것은 그 분류(`freeReversion`)를 시설의 종류라는 사실에서 푼 것이다.
+따라서 이런 자를 `applicant = some .priv`(각 호 어디에도 들지 않는 민간)로 적어서는 안 된다. -/
+def RatioNotRequired (w : World) : Prop :=
+  w.law = some .land ∧
+    (w.facility = some .road ∨ w.facility = some .park ∨ w.facility = some .railway ∨ w.facility = some .water)
+
 /-- 시행자 지정의 소유·동의 요건을 갖췄다(또는 묻지 않는다). -/
 def DesignationReqMet (w : World) : Prop :=
   w.law = some .land ∧ (RatioExempt w ∨ (ShareOk w ∧ ConsentOk w))
@@ -371,9 +442,11 @@ def DesignationDefect (w : World) : Prop :=
 
 /-- 시행자 지정 처분이 당연무효다.
 [법리] 소유·동의 요건의 흠결은 특별한 사정이 없으면 중대하다(2016두35120). 명백성은 `desigClear`로 받는다.
-그 밖의 무효 사유는 `desigVoidOther`다. -/
+그 밖의 무효 사유는 `desigVoidOther`다.
+지정이 무효임을 확인하는 판결이 확정됐으면 무효다. 그 판결은 제3자에게도 효력이 있다
+(행정소송법 제38조 제1항이 준용하는 제29조 제1항). -/
 def DesignationVoid (w : World) : Prop :=
-  (DesignationDefect w ∧ ¬ w.desigSpecial ∧ w.desigClear) ∨ w.desigVoidOther
+  (DesignationDefect w ∧ ¬ w.desigSpecial ∧ w.desigClear) ∨ w.desigVoidOther ∨ w.desigVoidJudgment = some true
 
 /-- 그 사람이 사업시행자다: 행정청이 스스로 시행하거나(제86조 제1항~제4항) 지정을 받았다(제5항).
 [법리] 지정이 당연무효면 시행자가 아니다(2020다280890). 사업 부지의 소유권을 넘겨받은 것만으로는 시행자 지위가 넘어오지 않는다(2024두49933). -/
@@ -383,16 +456,61 @@ def Implementer (w : World) : Prop :=
 /-- 스스로 시행하는 행정청이거나 지정을 받았다. 지정이 당연무효인지는 묻지 않는다(약한 목표). -/
 def Designated (w : World) : Prop := w.selfExecuting = some true ∨ w.designated = some true
 
+/-- 내세운 근거로 시행자 지위가 선다.
+[법리] 별도의 (변경)지정 없이 시행자에게서 부지를 넘겨받은 것만으로는 지위를 승계하지 않는다(2024두49933).
+승인에 따라 의제된 지정도 승인을 받은 시행자에게만 미치고 부지를 분양받은 자에게 승계되지 않는다(2015두39590 s18).
+다른 근거가 있는지는 말하지 않는다. -/
+def StatusByBasis (w : World) : Prop := w.statusBasis = some .ownDesignation ∧ ¬ DesignationVoid w
+
 /-! ## 실시계획의 인가: 국토계획법 제88조, 옛 도시계획법 제25조 -/
+
+/-- [법리] 1971. 1. 19. 전부개정(법률 제2291호) 뒤의 도시계획법에서 도로의 실시계획을 인가하려면 일반도로ㆍ보행자전용도로 등
+일곱 가지 도로 가운데 하나를 설치한다는 시설결정(변경결정)이 앞서야 한다. 폭과 연장만 정한 결정으로는 부족하다(93누9927 s18). -/
+def RoadKindMissing (w : World) : Prop :=
+  w.law = some .old ∧ (∃ n, w.lawBefore = some n ∧ 2291 < n) ∧ w.facility = some .road ∧ w.roadKindDecided = some false
+
+/-- [법리] 골프장의 시설결정은 일반인의 이용에 제공하는 체육시설(시설기준규칙 제99조)인 범위에서만 적법하고, 회원제 골프장은
+운영방식에 달리 볼 특별한 사정이 없으면 여기에 들지 않는다(2012두12884 s18·s22, 2012두15784).
+제99조가 적용되는 국토계획법에만 쓴다. -/
+def MembersGolfUnfit (w : World) : Prop :=
+  w.law = some .land ∧ w.golf = some .members ∧ ¬ w.golfSpecial
 
 /-- 실시계획 인가에 위법이 있다.
 * 시설의 결정·구조·설치 기준에 맞지 않는다(제88조 제3항).
 * [법리] 시행기간 중 토지를 제3자에게 팔아 그 제3자가 시설을 설치하게 하는 내용이 들어 있다(2016두35120. 사인인 시행자).
-* 그 밖의 위법 사유는 `planOtherDefect`다. -/
+* 그 밖의 위법 사유는 `planOtherDefect`다.
+* [법리] 도로의 종류를 정한 시설결정이 앞서지 않았다(`RoadKindMissing`), 회원제 골프장을 설치한다(`MembersGolfUnfit`). -/
 def PlanUnlawful (w : World) : Prop :=
-  ¬ w.planFits ∨ w.planOtherDefect ∨
+  ¬ w.planFits ∨ (w.planOtherDefect ∨ RoadKindMissing w ∨ MembersGolfUnfit w) ∨
   (w.law = some .land ∧ (w.applicant = some .priv ∨ w.applicant = some .freeReversion ∨ w.applicant = some .donation) ∧
     w.thirdPartyBuild = some true)
+
+/-- 회원제 골프장이라는 흠에 관한 약한 목표: 달리 볼 특별한 사정이 없는 한 실시계획 인가가 위법하다. -/
+def UnlawfulUnlessSpecial (w : World) : Prop := ¬ w.golfSpecial → PlanUnlawful w
+
+/-- 체육시설을 기반시설로 정한 국토계획법 제2조 제6호 (라)목이 그 결정ㆍ인가에 적용된다(근거 조항의 상실이라는 흠이 없다).
+[법리] 헌법불합치결정(2008헌바166, 2011. 6. 30.)이 2012. 12. 31.까지 계속 적용을 명했으므로 그 시한 전의 시설결정과
+실시계획인가에는 이 조항이 적용된다(2011두16124, 2012두15784). 시한은 적용 법률의 표기로 가른다: 법률 제10599호로
+개정되기 전의 법이 적용된 처분은 시한 전의 것이다. -/
+def SportsClauseApplies (w : World) : Prop :=
+  w.law = some .land ∧ w.facility = some .sports ∧ ∃ n, w.lawBefore = some n ∧ n ≤ 10599
+
+/-- 도로 신설을 이유로 한 환경영향평가의 대상이 아니다(옛 환경ㆍ교통ㆍ재해 등에 관한 영향평가법 시행령 별표 1 제1호 (마)목:
+국토계획법에 따른 4㎞ 이상의 도로 신설. 비고 제1호: 규모는 인가를 받으려는 사업의 규모).
+[법리] 시설결정의 도로를 나누어 시행해도 인가받는 실시계획의 길이로 정한다(2007두19317 s24~s26).
+비고 제4호에 따라 규모를 합칠 다른 사업이 있으면 `planRoads`에 함께 적는다.
+대통령령 제19317호(2006. 2. 3.) 개정 전의 문언만 옮겼다. 다른 사업 유형이나 지역에 따른 대상 여부는 말하지 않는다. -/
+def RoadEiaNotDue (w : World) : Prop :=
+  w.law = some .land ∧ (∃ d, w.planOn = some d ∧ d < 20060203) ∧ ∃ rs, w.planRoads = some rs ∧ rs.sum < 4000
+
+/-- 옛 도시계획법에서 그 (변경)인가ㆍ허가를 한 행정청이 권한을 위임받은 시ㆍ도지사다(제10조 제1항, 시행령 제6조 제1항).
+[법리] 건설부장관이 스스로 시행하는 사업 등 단서의 예외를 빼고는 실시계획인가ㆍ변경인가와 행정청 아닌 자에 대한 시행허가의
+변경 권한이 시ㆍ도지사에게 위임돼 있다(93누24230 이유 1: 군수가 시행하는 사업, 2003두9312 s22: 행정청이 아닌 자의 사업).
+시행령 원문을 보지 못했으므로 두 판결이 말한 시행자(시장ㆍ군수, 행정청이 아닌 자)와 두 판결이 적용한 판
+(법률 제4427호 개정 전, 제4541호 개정 전)에만 둔다. -/
+def ApproverCompetent (w : World) : Prop :=
+  w.law = some .old ∧ (∃ n, w.lawBefore = some n ∧ 4427 ≤ n ∧ n ≤ 4541) ∧ w.approverOffice = some .governor ∧
+    (w.implementerOffice = some .mayor ∨ w.implementerOffice = some .nonAgency)
 
 /-- 실시계획 인가가 당연무효다.
 [법리] 시행자 지정 또는 시설결정이 당연무효면 그것을 전제로 한 인가도 무효다(2016두35120, 2016두49938).
@@ -409,6 +527,12 @@ def DefectCarries (w : World) : Prop := w.decisionUnlawful ∧ (w.decisionVoid �
 /-- 유효하게 쓸 수 있는 실시계획이 있다: 인가를 받았거나 인가가 필요 없고, 고시됐다(사업인정·고시로 본다). -/
 def PlanInPlace (w : World) : Prop :=
   (w.planApproved = some true ∨ w.approvalExempt = some true) ∧ w.planNoticed = some true
+
+/-- 인가ㆍ고시된 토지의 일부만 수용한다.
+[법리] 시행자는 수용권을 설정받을 뿐 인가ㆍ고시에 포함된 토지를 모두 수용할 의무를 지지 않는다(97누2191 s9.
+옛 도시계획법 제29조 제1항은 필요한 토지를 "수용할 수 있다"고 한다). 필요성 등 다른 요건은 말하지 않는다. -/
+def PartTakingAllowed (w : World) : Prop :=
+  w.law = some .old ∧ PlanInPlace w ∧ ∃ a b, w.parcelDm2 = some a ∧ w.takenDm2 = some b ∧ b ≤ a
 
 /-- 시행기간 안에 재결신청이 없어 그 토지에 대한 당초 실시계획 인가가 효력을 잃었다.
 재결신청을 시행기간 안에 해야 한다는 것은 제96조 제2항 단서(옛 도시계획법 제30조 제2항 단서)다.
@@ -707,6 +831,42 @@ example : ∃ w v : World, w.law = v.law ∧ w.act = v.act ∧ w.inPlanArea = v.
   ⟨{ World.base with law := some .old, act := some .stack, inPlanArea := some true, oldActCovered := True },
    { World.base with law := some .old, act := some .stack, inPlanArea := some true },
    rfl, rfl, rfl, by simp [InPermitScope], by simp [InPermitScope, World.base]⟩
+/- 2027-01 규칙의 반례. 시설이 유원지처럼 이름을 든 공공시설이 아니면 소유·동의 요건을 면한다고 하지 않는다. -/
+example : ¬ RatioNotRequired { World.base with law := some .land, facility := some .other } := by
+  simp [RatioNotRequired]
+/- 무효확인판결이 확정된 지정으로는 시행자가 아니다. 판결이 없으면 이 규칙으로 무효가 나오지 않는다. -/
+example (w : World) (h1 : w.selfExecuting = some false) (h2 : w.desigVoidJudgment = some true) : ¬ Implementer w := by
+  simp [Implementer, DesignationVoid, h1, h2]
+example : ¬ DesignationVoid { World.base with desigVoidJudgment := some false } := by
+  simp [DesignationVoid, DesignationDefect, World.base]
+/- 도로의 종류를 정한 결정이 있으면 `RoadKindMissing`이 아니고, 1971년 전부개정 전의 법에서도 아니다. -/
+example : ¬ RoadKindMissing { World.base with
+    law := some .old, lawBefore := some 4427, facility := some .road,
+    roadKindDecided := some true } := by simp [RoadKindMissing]
+example : ¬ RoadKindMissing { World.base with
+    law := some .old, lawBefore := some 2291, facility := some .road,
+    roadKindDecided := some false } := by simp [RoadKindMissing]
+/- 대중제 골프장, 특별한 사정이 있는 회원제 골프장은 여기서 위법하다고 하지 않는다. -/
+example : ¬ PlanUnlawful { World.base with law := some .land, golf := some .public_, planFits := True } := by
+  simp [PlanUnlawful, RoadKindMissing, MembersGolfUnfit, World.base]
+example : ¬ PlanUnlawful { World.base with law := some .land, golf := some .members, golfSpecial := True, planFits := True } := by
+  simp [PlanUnlawful, RoadKindMissing, MembersGolfUnfit, World.base]
+/- 시한 뒤의 법이 적용된 처분에는 잠정적용을 말하지 않는다. -/
+example : ¬ SportsClauseApplies { World.base with law := some .land, facility := some .sports, lawBefore := some 11579 } := by
+  simp [SportsClauseApplies]
+/- 4㎞ 이상이면 대상이 아니라고 하지 않는다. -/
+example : ¬ RoadEiaNotDue { World.base with law := some .land, planOn := some 20051125, planRoads := some [4306] } := by
+  simp [RoadEiaNotDue]
+/- 구청장이 한 인가, 건설부장관이 시행하는 사업에는 위임을 말하지 않는다. -/
+example : ¬ ApproverCompetent { World.base with
+    law := some .old, lawBefore := some 4541, approverOffice := some .district,
+    implementerOffice := some .nonAgency } := by simp [ApproverCompetent]
+example : ¬ ApproverCompetent { World.base with
+    law := some .old, lawBefore := some 4541, approverOffice := some .governor,
+    implementerOffice := some .minister } := by simp [ApproverCompetent]
+/- 부지를 산 사람도 자기 앞으로 지정을 받았으면 지위가 선다. -/
+example : StatusByBasis { World.base with statusBasis := some .ownDesignation } := by
+  simp [StatusByBasis, DesignationVoid, DesignationDefect, World.base]
 end Boundary
 
 end VJK.Admin.UrbanPlan

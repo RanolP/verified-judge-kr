@@ -19,27 +19,35 @@ namespace I1
 /-!
 ## 쟁점 2014다17206-1 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 분양전환가격의 택지비로 볼 금액은 그 기준에 따른 금액이다
 [s13] 원문: "조성원가에 택지개발업무처리지침이 정한 할인율을 적용한 택지공급가격이라고 보아야 한다"
 
-**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 할인율과 그 적용 기준 시점(최초 사업계획 승인 무렵)을 옮길 어휘가 없다.
+이 판결이 스스로 세운 법리로 증명함: land_rate_first_approval, land_self_discount
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 아파트를 임대의무기간 5년인 공공건설임대주택으로 건설한 사실" -/
   f1 : w.publicBuilt = some true
   /-- [s12] 원문: "임대의무기간 5년인 공공건설임대주택" -/
   f2 : w.dutyYears = some 5
+  /-- [s12] 원문: "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실" -/
+  f3 : w.land = some (.selfDeveloped .landPromotion)
+
+theorem holding (w : World) (hf : Findings w) : LandCostIs w .discountedSupply ∧ RateAtFirstApproval w := by
+  exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, hf.f3, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true
-    dutyYears := some 5 }
+    dutyYears := some 5
+    land := some (.selfDeveloped .landPromotion) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -50,27 +58,41 @@ namespace I2
 /-!
 ## 쟁점 2014다17206-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 추정 조성원가로 셈했다는 이유만으로는 산정기준에 어긋나지 않는다
 [s25] 원문: "추정 조성원가와 실제 조성원가의 차액이 분양전환가격 산정에 반영된 범위 내에서 이 사건 분양전환계약이 무효라고 볼 수도 없다"
 
-**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 법원은 추정 조성원가를 기초로 했다는 사유만으로는 무효가 아니라고 했고, 할인율과 건축비는 달리 보아 파기환송했으므로 계약 전체가 산정기준 안이라고 결론 낸 것은 아니다.
+이 판결이 스스로 세운 법리로 증명함: estimate_self
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 아파트를 임대의무기간 5년인 공공건설임대주택으로 건설한 사실" -/
   f1 : w.publicBuilt = some true
   /-- [s12] 원문: "임대의무기간 5년인 공공건설임대주택" -/
   f2 : w.dutyYears = some 5
+  /-- [s12] 원문: "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실" -/
+  f3 : w.land = some (.selfDeveloped .landPromotion)
+  /-- [s12] 원문: "미집행 분담금을 공제하지 아니한 추정 조성원가 전액을 택지비로 산정한 다음 이를 기초로 하여 분양전환가격을 산정한 사실" -/
+  f4 : w.estimateUsed = some true
+  /-- [s12] 원문: "최초 입주자모집공고를 하였는데, 이 사건 토지의 추정 조성원가 전액을 택지비로 산정하여 주택가격을 공고한 사실" -/
+  f5 : w.estimateAnnounced = some true
+
+theorem holding (w : World) (hf : Findings w) : EstimateHarmless w := by
+  exact ⟨hf.f1, hf.f4, Or.inr ⟨hf.f3, hf.f5⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true
-    dutyYears := some 5 }
+    dutyYears := some 5
+    land := some (.selfDeveloped .landPromotion)
+    estimateUsed := some true
+    estimateAnnounced := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -112,27 +134,38 @@ namespace I4
 /-!
 ## 쟁점 2014다17206-4 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 그 항목은 실제 건축비에 들지 않는다
 [s37] 원문: "이와 다른 전제에서 자기자본비용과 정상이윤이 실제 건축비에 포함된다고 판단하였으니"
 
-**미증명** (rule_gap): 규칙은 실제 건축비(`costActual`)를 금액으로만 받고 어떤 항목이 들어가는지는 다루지 않는다. 법원의 결론은 둘 다 실제 건축비에 포함되지 않는다는 것이다(s35, s36).
+이 판결이 스스로 세운 법리로 증명함: cost_no_own_capital, cost_no_profit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 아파트를 임대의무기간 5년인 공공건설임대주택으로 건설한 사실" -/
   f1 : w.publicBuilt = some true
   /-- [s12] 원문: "임대의무기간 5년인 공공건설임대주택" -/
   f2 : w.dutyYears = some 5
+  /-- [s37] 원문: "원심은 이와 다른 전제에서 자기자본비용과 정상이윤이 실제 건축비에 포함된다고 판단하였으니" -/
+  f3 : w.costItems = [.ownCapital, .normalProfit]
+
+theorem holding (w : World) (hf : Findings w) : CostItemsOut w := by
+  refine ⟨by simp [hf.f3], ?_⟩
+  intro i hi
+  simp [hf.f3] at hi
+  rcases hi with rfl | rfl <;> simp [CostItem.Counted]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     publicBuilt := some true
-    dutyYears := some 5 }
+    dutyYears := some 5
+    costItems := [.ownCapital, .normalProfit] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

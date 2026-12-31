@@ -22,39 +22,29 @@ namespace I1
 법원의 결론: 신청인이 든 취소사유가 있다
 [s9] 원문: "민사집행법 제287조 제3항의 규정에 의하여 이 사건 가처분을 취소하여야 할 것이다"
 
-**미증명** (rule_gap): 다툰 것은 가처분 신청을 대리한 소송대리인에게 한 제소명령 송달이 적법한지인데 규칙에 그 법리와 어휘가 없다. 제소명령이 정한 기간의 길이(ValidOrder)와 취소신청일도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: order_counsel_service
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s6] 원문: "피신청인이 이 사건 제소명령을 송달받고도 소정의 기간 안에 본안의 소를 제기하고 이를 증명하는 서류를 제출하지 아니하였다는 이유로 이 사건 가처분 결정의 취소를 구하는 신청인의 이 사건 신청" -/
-  f1 : w.ground = some .order
-  /-- [s9] 원문: "이 사건 가처분 신청사건에서" -/
-  f2 : w.measure = some .injunction
-  /-- [s6] 원문: "이 사건 가처분 결정" -/
-  f3 : w.form = some .decision
   /-- [s9] 원문: "피신청인이 이 사건 제소명령에서 지정된 기간 내에 소를 제기하고 그 사실을 증명하는 서류를 제출하지 아니한 이상" -/
-  f4 : w.proofInTime = some false
-  /-- [m1] 원문: "민사집행법 제287조" -/
-  f5 : w.citedAct = some .execution
+  f1 : w.proofInTime = some false
+  /-- [s9] 원문: "채권자(이 사건의 피신청인)의 소송위임을 받은 법무법인 겨레에 대하여 한 이 사건 제소명령 결정의 송달" -/
+  f2 : w.orderServedTo = some .applicationCounsel
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ProofMissed w := by
-  simp [ProofMissed, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ServiceValid w ∧ ProofMissed w := by
+  exact ⟨Or.inr hf.f2, Or.inl hf.f1⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    ground := some .order
-    measure := some .injunction
-    form := some .decision
     proofInTime := some false
-    citedAct := some .execution }
+    orderServedTo := some .applicationCounsel }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

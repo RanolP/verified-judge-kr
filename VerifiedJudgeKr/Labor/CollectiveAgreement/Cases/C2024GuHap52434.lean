@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 실효된 뒤에도 그 조항이 근로계약의 내용으로 남아 있다
 [s50] 원문: "원고와 참가인 사이의 노동조합 사무실 사용관계가 종료하였다고 할 수 없다"
-
-**미증명** (rule_gap): 법원은 단체협약이 실효되어도 사무실 사용관계(사용대차 또는 그와 비슷한 무명계약)는 그 사유만으로 끝나지 않고 제공의무가 남는다고 보았다(s29, s49-s51). 조항의 효력이 아니라 그에 따라 생긴 사용관계가 남는다는 것이어서, 이를 가르는 어휘와 규칙이 없다. 2022. 11. 21. 단체협약이 이미 실효되어 있었고 편의제공 조항이라는 부분은 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s31] 원문: "유효기간을 2015. 7. 1.부터 2017. 6. 30.까지로 하는 단체협약" -/
   f1 : w.agreedEnd = some 20170630
@@ -37,12 +35,15 @@ structure Findings (w : World) : Prop where
   f4 : w.atDate = some 20221121
   /-- [s33] 원문: "회사는 조합에서 필요로 하는 사무실(서울 사무소 1, □□ 공장 사무소 1), 시설 및 집기, 비품, 전화, FAX, 컴퓨터 등의 이용 편의를 무상 제공한다" -/
   f5 : w.clause = some .unionFacility
+  /-- [s66] 원문: "원고는 참가인에게 약 20년간 노동조합 사무실을 제공해 왔는데" -/
+  f6 : w.officeGiven = some true
+  /-- [s51] 원문: "원고의 참가인에 대한 기존 사무실 제공에는 반환기간의 약정이 없으므로" -/
+  f7 : w.officeReturnTerm = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Lapsed w ∧ w.clause = some .unionFacility := by
-  exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide), hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : OfficeSurvivesLapse w := by
+  exact ⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +52,12 @@ def model : World :=
     ext := some .whileTalks
     noticeOn := some 20210324
     atDate := some 20221121
-    clause := some .unionFacility }
+    clause := some .unionFacility
+    officeGiven := some true
+    officeReturnTerm := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

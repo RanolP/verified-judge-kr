@@ -22,28 +22,26 @@ namespace I1
 법원의 결론: 취소를 구할 이익이 없다
 [s44] 원문: "위 본집행이 유효하게 진행되는 이상 신청인은 이 사건 가압류의 취소를 구할 수 없는 것이다"
 
-**미증명** (rule_gap): [순환] 본압류로 이행되었다는 사실(s33)은 있으나 stage의 merged는 본집행이 유효하게 진행 중일 것까지 뜻하고, 경매개시결정이 취소됐던 일로 바로 그 점이 다투어졌다(s21, s35). 유효하게 진행된다는 것은 이 법원의 결론(s44)이다. 취소결정이 즉시항고로 취소되어 확정됐다는 사실(s37, s39)에서 끌어내야 하는데 그것을 적을 어휘가 없다.
+이 판결이 스스로 세운 법리로 증명함: merged, merged_revocation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s31] 원문: "이 사건 가압류의 취소를 구하는" -/
-  f1 : w.measure = some .attachment
-  /-- [s31] 원문: "이 사건 가압류의 취소를 구하는 이 사건 신청을 제기하였고" -/
-  f2 : w.remedy = some .cancel
+  /-- [s33] 원문: "그에 따라 이 사건 가압류는 본압류로 이행되었다" -/
+  f1 : w.stage = some .mergedRevoked
+  /-- [s37] 원문: "재항고인은 위 강제경매개시결정 취소결정에 대하여 즉시항고를 제기하였고, 항고심은 2009. 12. 30. 제1심결정을 취소하고 신청인의 이의신청을 기각하였으며" -/
+  f2 : w.revocation = some .overturned
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.stage = some .merged → NoInterest w := by
-  intro h
-  simp [NoInterest, h]
+theorem holding (w : World) (hf : Findings w) : NoInterest w := by
+  simp [NoInterest, hf.f1, hf.f2]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    measure := some .attachment
-    remedy := some .cancel }
+    stage := some .mergedRevoked
+    revocation := some .overturned }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

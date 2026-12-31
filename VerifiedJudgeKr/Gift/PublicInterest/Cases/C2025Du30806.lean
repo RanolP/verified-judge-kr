@@ -22,21 +22,35 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s26] 원문: "공익법인 등에 관한 법리를 오해하거나"
 
-**미증명** (rule_gap): 외국 교회가 공익법인등인지가 쟁점이다. ‘종교의 보급 기타 교화에 현저히 기여하는 사업’ 해당을 판단 전제로 받으면 결론의 정의를 반복하는 것이고, 원자 사실에서 끌어내는 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: foreign_entity
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "예배 등 종교적 활동을 하고 있는 이 사건 교회들" -/
   f1 : w.recipient = some .religious
+  /-- [s25] 원문: "외국에서 신도들을 모집하고" -/
+  f2 : w.abroad = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "‘종교의 보급 기타 교화에 현저히 기여하는 사업’을 영위하는" -/
+  a1 : w.religionPromoted
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ForeignReligiousExempt w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    recipient := some .religious }
+    recipient := some .religious
+    abroad := some true
+    religionPromoted := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -134,8 +134,8 @@
    "old_note": "매출누락의 경우 대응경비를 포함한 매출누락액 전액이 사외유출된 것으로 보아야 하고, 그렇지 않다는 특별한 사정은 법인이 입증해야 한다며 대표이사 상여처분을 적법하다고 본 원심을 지지하였다.",
    "court_conclusion": "lawful",
    "conclusion": {
-    "src": "s18",
-    "quote": "원심의 위와 같은 증거판단은 정당하게 수긍되므로"
+    "src": "s13",
+    "quote": "상여로 인정처분한 피고의 조처를 적법하다고 판단한 것은 정당하고"
    },
    "findings": [
     {
@@ -143,26 +143,26 @@
      "src": "s13",
      "quote": "판시 매출누락대금 전액을 원고법인의 대표이사인 소외 권태성에 대한 상여로 인정처분",
      "prop": "w.booking = some .omittedSales"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s18",
-     "quote": "소론 특별사정은 배척되었다고 보아야 할 것",
-     "prop": "¬ w.retained"
+     "name": "f2",
+     "src": "s13",
+     "quote": "판시 매출누락대금 전액을",
+     "prop": "w.amountBasis = some .gross"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "omitted_sales"
+    "gross_amount"
    ],
-   "status": "unproved",
-   "model": "booking := some .omittedSales",
+   "status": "proved",
+   "model": "booking := some .omittedSales\namountBasis := some .gross",
    "same_case_doctrine": [
-    "omitted_sales"
+    "gross_amount"
    ],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 누락액 전액이 유출인지(원가 공제 여부, 모델에 금액 없음)와 특별한 사정의 증명 여부다. Outflowed는 ¬retained가 있어야 성립하고, 그 증거판단은 이 판결의 다툼 자체여서 전제로 받지 않았다."
+   "goal": "GrossAmountProper w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "note": "약한 목표. 원가 등 대응경비를 빼고 처분해야 한다는 주장(s14)에 82누471·83누381(원문 확인)의 법리로 답한다. 매출누락 자체와 전액을 상여로 처분한 것은 다툼이 없다. 원료매입대금이 부외부채로 충당되었다는 특별한 사정의 증거판단(s18)은 다툰 점이라 전제로 받지 않았고 증명하지 않는다."
   }
  ]
 }

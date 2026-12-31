@@ -138,16 +138,36 @@
      "src": "s8",
      "quote": "이 사건 토지의 공유자 중 1인인 원고",
      "prop": "w.claimantCoOwner = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "다른 공유자인 피고와 나머지 제1심 공동피고들을 상대로 공유물인 이 사건 토지의 분할을 구하는 이 사건 소를 제기하였다",
+     "prop": "w.partitionAction = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "이에 대하여 피고만이 항소를 제기하였다",
+     "prop": "w.allAppealed = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "나머지 제1심 공동피고들에 대한 공유물분할청구 부분에 대해서는 아무런 판단을 하지 않았다",
+     "prop": "w.nonAppellantsTried = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 w.allParties = some false는 분할의 소에서 공유자가 빠진 경우다. 이 사안은 원고가 다른 공유자들을 피고로 소를 냈는데 항소심이 항소하지 않은 공동피고들을 빼고 심판한 것이다. 공동소송인 일부의 상소가 전원에게 미친다는 법리는 규칙에 없다. PartitionBarred로 증명하면 분할청구가 막힌다는 다른 결론이 된다.",
-   "model": "claimantCoOwner := some true",
-   "note": "denied는 원심의 심판 방식이 위법하다는 뜻이다. 분할청구의 당부와 경매분할의 당부는 판단하지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "partial_appeal"
+   ],
+   "status": "proved",
+   "model": "claimantCoOwner := some true\npartitionAction := some true\nallAppealed := some false\nnonAppellantsTried := some false",
+   "note": "denied는 원심의 심판 방식이 위법하다는 뜻이다. 분할청구의 당부와 경매분할의 당부는 판단하지 않았다. 민사소송법 제67조의 법리이나 공유물분할의 소가 고유필수적 공동소송이라는 이 영역의 법리에 터 잡은 것이라 넣었다.",
+   "same_case_doctrine": [],
+   "goal": "AppealTrialUnlawful w",
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f4⟩"
   }
  ]
 }

@@ -22,21 +22,39 @@ namespace I1
 법원의 결론: 공익채권이다
 [s46] 원문: "휴업수당청구권은 채무자회생법에서 정한 공익채권에 해당한다"
 
-**미증명** (rule_gap): 순환. 유일한 다툼은 휴업수당이 제179조 제1항 제10호의 임금인지이다. 법원의 판단("임금의 일종으로 보아야 하므로")을 w.wage = true로 받으면 결론을 그대로 받는 것이 된다. 규칙에는 근로기준법 제46조 제1항의 휴업수당이 임금에 해당한다는 법리가 없다.
+이 판결이 스스로 세운 법리로 증명함: closure_pay
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s46] 원문: "채무자 회생 및 파산에 관한 법률" -/
   f1 : w.act = .drba
+  /-- [s36] 원문: "△△△가 경영상의 이유로 이 사건 대기발령을 한 것" -/
+  f2 : w.standby = some true
+  /-- [s36] 원문: "피고는 원고들에게 적어도 휴업수당 상당액을 지급할 의무가 있다고" -/
+  f3 : w.closureClaim = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s36] 원문: "△△△가 경영상의 이유로 이 사건 대기발령을 한 것을 불가항력에 해당한다고 보기 어렵다" -/
+  a1 : w.employerFault
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CommonClaim w := by
+  refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_))))))))))))))
+  exact ⟨hf.f2, ha.a1, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := .drba }
+    act := .drba
+    standby := some true
+    closureClaim := some true
+    employerFault := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

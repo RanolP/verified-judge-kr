@@ -97,6 +97,26 @@ inductive DormantGround
   | idleAndOfficersReplaced
   deriving Repr, DecidableEq
 
+/-- 등기한 공장을 얻은 모양(구 시행규칙 제47조 제7호·제8호). 판결문이 양수한 것을 적은 문장에서만 옮긴다. -/
+inductive FactoryOrigin
+  /-- 종전부터 스스로 운영하던 자기 공장이다. -/
+  | own
+  /-- 남이 운영하던 기존 공장의 토지·건축물·생산설비를 모두 포괄적으로 양수했다(매매·경락 등). -/
+  | whole
+  /-- 남이 운영하던 기존 공장을 그 법인을 흡수합병하여 승계했다. -/
+  | merger
+  /-- 남이 운영하던 기존 공장 가운데 일부(예: 기계설비)를 빼고 양수했다. -/
+  | part
+  deriving Repr, DecidableEq
+
+/-- 외자도입법에 따른 외국인투자기업의 인가·등록 상태(구 시행령 제101조 제3호). -/
+inductive ForeignStatus
+  /-- 제12조의 등록까지 마쳤다. -/
+  | registered
+  /-- 제7조 제1항의 투자인가를 받았으나 등록은 하지 않았다. -/
+  | approvedOnly
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점(부동산등기·취득 하나와 처분이 계기로 본 일 하나)의 세계.
 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
@@ -196,6 +216,24 @@ structure World where
   hqOfficeUse : Prop
   -- [평가] 공장을 신설하거나 증설하기 위한(함에 따른) 취득·등기다.
   factoryNew : Prop
+  -- 2027-01 규칙 추가. 기본값은 "모름"이다.
+  -- 등기한 공장을 얻은 모양.
+  factoryOrigin : Option FactoryOrigin := none
+  -- 공장의 영업종류를 바꾸었다.
+  factoryLineChanged : Option Bool := none
+  -- 원고가 이미 공유하던 부동산을 분할하면서 한 등기다.
+  coOwnerPartition : Option Bool := none
+  -- 그 토지에 건물(아파트·점포 등)을 지어 완공하면 분양받은 사람에게 양도하려고 취득했다.
+  builtToSell : Option Bool := none
+  -- 취득한 토지(교환이 있으면 그 토지로 이룬 한 택지)에 주택건설을 착공한 날.
+  housingStart : Option Date := none
+  -- 착공 전에 취득한 토지의 일부를 인접 토지와 서로 교환하고, 남은 토지와 교환받은 토지를 한 택지로 하여 착공했다
+  -- (some true) / 취득한 토지에 그대로 착공했다(some false).
+  housingSwap : Option Bool := none
+  -- [평가] 그 교환이 그대로 착공하는 것이 토지의 효율적 이용에 적합하지 않아서 한 것이다(95누2395 s9).
+  swapFit : Prop := False
+  -- 외국인투자기업의 인가·등록 상태.
+  foreignStatus : Option ForeignStatus := none
 
 /-! ## 조문 버전
 
@@ -509,6 +547,68 @@ def Excepted (w : World) : Prop :=
   ComplexExcluded w ∨
   (w.basis = .metroCorp ∧
     (Exempt w ∨ CreditExcluded w ∨ MergerExcluded w ∨ (w.eventKind = .branch ∧ w.continuedExisting)))
+
+/-! ## 조문·판례가 등기 자체를 중과 대상에서 빼는 경우 (2027-01 규칙 추가)
+
+`Excepted`의 뜻을 바꾸지 않으려고 따로 둔다. -/
+
+/-- 공장의 승계취득이다: 기존 공장의 토지·건축물·생산설비를 포괄적으로 양수한 것(구 시행규칙 제47조 제7호,
+내무부령 1977. 11. 24. 개정 전후로 같은 뜻. 1982. 3. 25. 개정은 "기계설비 및 동력장치 등 모두"를 덧붙였다).
+[법리] 흡수합병은 소멸회사의 재산을 포괄하여 승계하므로(상법 제530조 제2항·제235조) 이에 든다. 합병을 승계취득이라고
+한 판결은 81누189(s34)뿐이다. -/
+def FactoryTakeover (w : World) : Prop :=
+  w.factoryOrigin = some .whole ∨ w.factoryOrigin = some .merger
+
+/-- 공장의 신설·증설에서 빠지는 승계취득 또는 업종변경이다(구 시행령 제84조의2 제2항 제1호·제3호, 등록세는 제102조 제3항·
+구 시행규칙 제55조로 준용. 구 시행규칙 제47조 제7호·제8호). 업종변경은 자기 공장의 영업종류를 바꾸거나 승계취득한
+공장의 업종을 바꾸는 것이다(제8호 괄호). 기존 공장을 양수한 경우에는 승계취득일 때만 업종변경도 빠진다.
+제2호(당해 대도시 안 공장 이전)는 옮기지 않았다. -/
+def FactoryExclusion (w : World) : Prop :=
+  FactoryTakeover w ∨
+    (w.factoryLineChanged = some true ∧ (w.factoryOrigin = some .own ∨ FactoryTakeover w))
+
+/-- 공장의 승계취득에 따른 부동산등기는 등록세를 중과하지 않는다.
+[법리] 제138조 제1항 제3호의 부동산등기는 제4호가 따로 정한 공장 등기를 뺀 것이고, 승계취득은 제4호의 신설·증설에서도
+빠진다(81누333, 84누256). 대통령령 제11399호(1984. 4. 6.)가 제102조 제2항의 "일체의 부동산등기"에
+공장의 승계취득을 넣었으므로 그 전의 등기에만 적용한다. -/
+def FactoryTakeoverFree (w : World) : Prop :=
+  w.tax = .registration ∧ Off w 11399 19840406 ∧ FactoryTakeover w
+
+/-- 건물을 지어 분양(양도)하려고 취득한 부동산의 등기다. 1981. 12. 31.까지의 시행령 제102조 제2항에서
+[법리] 직접 그 업무에 쓰는 고정재산적 부동산의 취득등기가 아니므로 중과 대상이 아니고, 설립·설치·전입의 전후를 가리지 않는다
+(79누73, 80누98). 대통령령 제10663호(1982. 1. 1.)부터 문언이 바뀌어(비업무용 토지 포함) 그 뒤에는 적용하지 않는다.
+판결문이 적용 시행령을 제n호로 적었으면 그 번호로, 아니면 등기일로 시기를 가른다. -/
+def ResaleFree (w : World) : Prop :=
+  OldRegime w ∧ ((∃ a, w.decreeAsOf = some a ∧ a < 10663) ∨ Off w 10663 19820101) ∧ w.builtToSell = some true
+
+/-- [법리] 대도시 내의 법인이 설립 후 5년 이내에 대도시 내의 공유 부동산을 분할함에 따라 하는 등기는 등록세 중과 대상이
+아니다(2010두19812 s9). 그 판결이 해석한 문언("설립 후 5년 이내에 취득하는 일체의 부동산 등기", 대통령령 제11751호
+1985. 8. 26.~)과 설립 후 5년 이내에 한 등기, 대도시 안의 부동산에만 둔다. -/
+def PartitionFree (w : World) : Prop :=
+  OldRegime w ∧ On w 11751 19850826 ∧ w.eventKind = .establishment ∧
+    (∃ e r, w.eventDate = some e ∧ w.regDate = some r ∧ e ≤ r ∧ r ≤ e + 50000) ∧
+    (∃ p, w.propPlace = some p ∧ InMetro w p) ∧ w.coOwnerPartition = some true
+
+/-- 등록된 주택건설사업자가 주택건설용으로 취득·등기하고 취득 후 3년 이내에 주택건설에 착공한 부동산이다
+(구 시행령 제101조 제1항 제5호, 대통령령 제11399호 1984. 4. 6.~). "주택건설용"이어야 하므로 필수시설이 아닌
+복리시설용 부동산(`OutsideHousingUse`)은 뺀다.
+[법리] 토지가 남의 인접 토지와 섞여 있고 그대로 착공하는 것이 토지의 효율적 이용에 적합하지 않아 일부를 인접 토지와 교환하고 나머지와 교환받은 토지를
+한 택지로 하여 3년 이내에 착공한 경우도 같다(95누2395 s9). -/
+def HousingStarted (w : World) : Prop :=
+  w.tax = .registration ∧ w.housing = true ∧ w.optionalWelfare = false ∧
+    (∃ a s, w.acqDate = some a ∧ w.housingStart = some s ∧ 19840406 ≤ a ∧ a ≤ s ∧ s ≤ a + 30000) ∧
+    (w.housingSwap = some false ∨ (w.housingSwap = some true ∧ w.swapFit))
+
+/-- 등기 자체가 등록세 중과 대상에서 빠진다. `Excepted`와 같은 자리의 소극 사유다. -/
+def Removed (w : World) : Prop :=
+  FactoryTakeoverFree w ∨ ResaleFree w ∨ PartitionFree w ∨ HousingStarted w
+
+/-- 구 시행령 제101조 제3호(1986. 12. 31. 개정 전)의 외국인투자기업이다.
+[법리] 외자도입법 제12조의 등록을 마친 기업뿐 아니라 제7조 제1항의 투자인가를 받은 기업도 포함한다(88누6955).
+제3호의 문언은 "외국인투자기업이 영위하는 제조업"이다. 제조업인지는 여기서 말하지 않으므로 이것만으로 중과가 배제되지는 않는다. -/
+def ForeignInvested (w : World) : Prop :=
+  w.tax = .registration ∧ Off w 12028 19870101 ∧
+    (w.foreignStatus = some .registered ∨ w.foreignStatus = some .approvedOnly)
 
 /-! ## 규칙에 관한 일반 정리 -/
 

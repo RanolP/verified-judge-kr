@@ -198,7 +198,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "modify_barred",
    "conclusion": {
     "src": "s20",
     "quote": "채무자의 신청이 없음에도 불구하고 채권자와 채무자의 생활 상황 등 기타의 사정을 고려하여 이 사건 압류명령의 일부를 취소한 조치는 위 민사소송법 규정에 관한 법리를 오해하여"
@@ -209,15 +209,28 @@
      "src": "s14",
      "quote": "당시 이 사건 예금은 금 162,117,401원이 남아 있었다",
      "prop": "w.kind = some .deposit"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "채권자와 채무자의 생활 상황 등 기타의 사정을 고려하여 이 사건 압류명령의 일부를 취소한",
+     "prop": "w.modifiedForHardship = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "그러한 취지의 집행법원에 대한 채무자의 신청이 있었던 흔적을 찾아볼 수 없다",
+     "prop": "w.modRequested = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "압류금지 범위의 변경(구 민사소송법 제579조의2)은 채무자의 신청이 있어야 한다는 쟁점이다. 법원은 신청이 없어 취소할 수 없다고 결론을 냈으나 규칙에 범위 변경 재판이 없고 결론 목록에도 맞는 것이 없다.",
-   "model": "kind := some .deposit",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "kind := some .deposit\nmodifiedForHardship := some true\nmodRequested := some false",
+   "same_case_doctrine": [],
+   "goal": "ModifyBarred w",
+   "proof": "exact ⟨hf.f2, hf.f3⟩",
+   "note": "구 민사소송법 제579조의2 제1항의 문언(\"신청에 의하여\")에서 끌어낸다."
   }
  ]
 }

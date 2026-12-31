@@ -19,7 +19,8 @@ import VerifiedJudgeKr.Basic
 `Liable39 w`·`Liable41 w`(또는 그 부정)를 증명한다. 법원이 출자자·양수인 요건만 판단한 쟁점은
 `Obligor39 w`·`Scope41 w`(요건 일부, 따로 센다)를 증명한다. 사람 검토 전이다.
 
-책임의 한도(제39조 단서의 지분비율 한도, 제41조의 양수한 재산의 가액)는 액수 문제라 이 파일에 없다.
+책임의 한도(제39조 단서의 지분비율 한도, 제41조의 양수한 재산의 가액)는 `Liable39`·`Liable41`에 넣지 않고,
+한도가 있는지·고지세액이 한도 안인지만 따로 정의했다(`CapLaw`, `ShareCapped`, `WithinAssets41`).
 -/
 
 namespace VJK.NTS.SecondaryLiability
@@ -155,6 +156,10 @@ structure World where
   assessDate : Option Date
   -- 그 납세고지가 정한 납부기한.
   dueDate : Option Date
+  -- 사업의 양수로 취득한 재산의 가액(원). 제41조의 한도.
+  assetValue : Option Nat := none
+  -- 양수인에게 제2차 납세의무로 고지한 세액(원).
+  noticedTax : Option Nat := none
   -- 평가적 원시 술어
   -- [평가] 그 보유는 주주명의를 도용당했거나 차명으로 등재된 것이어서 명의자는 형식상 주주일 뿐이다.
   nominal : Holder → Prop
@@ -398,7 +403,23 @@ def SecondTier (w : World) : Prop :=
 def Liable39 (w : World) : Prop :=
   ¬ ListedExcluded w ∧ ¬ SecondTier w ∧ w.insufficient ∧ Obligor39 w
 
+/-! ## 출자자 책임의 한도: 제39조 제1항 단서 -/
+
+/-- 과점주주의 책임을 소유주식(출자액) 비율로 한정하는 단서가 있는 법이 적용된다. 단서는 법률 제5579호(1999. 1. 1. 시행)가 신설했다.
+제5579호 부칙에는 적용례가 없다. [법리] 그런 때에는 제2차 납세의무가 성립한 당시의 법을 적용하고 그 성립 시기는 적어도 주된 납세의무의
+납부기한이 지난 뒤다(2003두13083, 2004두3656). 그래서 납부기한이 1998. 12. 31. 이후면 판결문이 어느 법을 인용했는지와 관계없이 그렇다
+(원심이 옛 법을 잘못 적용한 사건에서 인용 표기에 기대면 다툰 점을 전제로 받게 된다). 납부기한이 그 전이면 여기서는 말하지 않는다. -/
+def CapLaw (w : World) : Prop :=
+  19981231 ≤ w.primaryDue ∨ ∃ n, w.lawBefore = some n ∧ 5579 < n
+
+/-- 그 과점주주의 책임은 소유주식 비율에 따른 금액을 한도로 한다: 제2호의 과점주주에게만 단서가 적용된다(무한책임사원은 한도가 없다). -/
+def ShareCapped (w : World) : Prop := CapLaw w ∧ Oligo w
+
 /-! ## 사업양수인: 제41조, 시행령 제22조 -/
+
+/-- 고지세액이 사업양수인 책임의 한도(양수한 재산의 가액) 안이다. 한도는 법률 제4672호부터 제41조 제1항이 정한다.
+[법리] 그 전의 제41조에는 한도의 문언이 없으나 같은 한도가 있다고 해석한다(95누15704 s7). 사업양수인에 해당하는지는 따로다. -/
+def WithinAssets41 (w : World) : Prop := ∃ v t, w.assetValue = some v ∧ w.noticedTax = some t ∧ t ≤ v
 
 /-- 시행령 제22조 각 호(양도인과 특수관계인이거나 조세회피 목적)를 요구한다(대통령령 제29534호, 2019. 2. 12. 시행).
 부칙 제3조: 시행 전에 양도·양수된 사업이라도 시행 당시 납부통지를 받지 않았으면 적용한다. -/
@@ -619,5 +640,21 @@ def World.base : World where
   taxOfBusiness := False
   relatedToTransferor := False
   avoidancePurpose := False
+
+/-! ## 한도 규칙의 반례(2027-01) -/
+
+/- 납부기한이 1998. 12. 30.이면 개정법의 한도가 나오지 않고, 12. 31.이면 납부기한이 지난 때가 시행일(1999. 1. 1.)이다. -/
+example : ¬ CapLaw { World.base with primaryDue := 19981230 } := by simp [CapLaw, World.base]
+example : CapLaw { World.base with primaryDue := 19981231 } := by simp [CapLaw, World.base]
+/- 과점주주 집단이 기준에 못 미치면 `ShareCapped`가 아니다(한도 있는 책임을 진다고 말하지 않는다). -/
+example : ¬ ShareCapped { World.base with
+    primaryDue := 19990715, role := .shareholder, holders := [{ rel := .self, bp := 3500 }] } := by
+  rintro ⟨_, _, h⟩
+  exact not_majority_of_total _ (by simp [ThresholdMet, bpSum, World.base]) h
+/- 납부기한이 1999년이면 옛 법의 표기가 있어도 개정법이고, 납부기한이 그 전이면 옛 법의 표기에서 한도가 나오지 않는다. -/
+example : CapLaw { World.base with lawBefore := some 5579, primaryDue := 19990331 } := by simp [CapLaw]
+example : ¬ CapLaw { World.base with lawBefore := some 5579, primaryDue := 19980630 } := by simp [CapLaw]
+/- 고지세액이 양수한 재산의 가액을 넘으면 한도 안이 아니다. -/
+example : ¬ WithinAssets41 { World.base with assetValue := some 100, noticedTax := some 101 } := by simp [WithinAssets41]
 
 end VJK.NTS.SecondaryLiability

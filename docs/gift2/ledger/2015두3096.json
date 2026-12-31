@@ -212,14 +212,26 @@
     "src": "s17",
     "quote": "증여세를 과세하더라도 구 상증세법 제2조 제2항이나 그 단서에 위반되지 않는다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s18",
+     "quote": "합병으로 인한 의제배당소득이 존재하지 않아 소득세가 과세되지 않으며",
+     "prop": "w.noIncome"
+    }
+   ],
    "assessments": [],
-   "model": "",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[규칙 공백] 의제배당이 계산상 없는 것이 \"비과세\"에 해당하는지가 다툼 그 자체다. \"비과세에도 해당하지 않는다\"를 전제로 받으면 곧 결론이고, 이를 사실로 풀 규칙 어휘(법정 비과세의 범위)가 없다.",
-   "same_case_doctrine": []
+   "model": "noIncome := True",
+   "doctrines_used": [
+    "no_income_no_bar"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "no_income_no_bar"
+   ],
+   "goal": "¬ IncomeTaxBar w",
+   "proof": "exact fun h => h.2 hf.f1",
+   "note": "\"비과세 또는 감면에 해당하지 않는다\"는 판단은 받지 않고, 계산해 보니 소득이 없어 과세되지 않았다는 사실만 받았다. gift38의 같은 쟁점과 같은 내용이다. 제41조의5의 과세요건은 목표에 없다."
   },
   {
    "id": "2015두3096-3",

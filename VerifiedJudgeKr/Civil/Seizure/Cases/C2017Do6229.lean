@@ -21,9 +21,30 @@ namespace I1
 
 법원의 결론: 채권 전부가 압류금지채권이다
 [s11] 원문: "원심의 위와 같은 판단은 정당하고"
-
-**미증명** (rule_gap): 순환: special 조항에 필요한 banInForce = some true의 구절은 "같은 법 제88조 제2항에 의하여 압류가 금지되는 채권"뿐이고, 이것은 압류금지채권이라는 결론과 같은 말이다. kind = publicPension도 다른 법률이 압류를 금지한 급여라는 뜻이라 함께 옮기지 않았다. 판결이 실제로 다룬 쟁점, 곧 예금계좌에 입금되기 전까지는 압류금지가 이어지고 수령계좌를 바꾸어도 강제집행면탈이 아니라는 법리(s9)는 규칙에 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "산업재해보상보험법 제52조의 휴업급여를 받을 권리" -/
+  f1 : w.kind = some .workersComp
+  /-- [s10] 원문: "장차 지급될 휴업급여 수령계좌를" -/
+  f2 : w.paidOut = some false
+
+theorem holding (w : World) (hf : Findings w) : NotEvasionObject w := by
+  exact ⟨ExemptScope.workersComp hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    kind := some .workersComp
+    paidOut := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

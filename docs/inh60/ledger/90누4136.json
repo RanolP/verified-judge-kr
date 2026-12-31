@@ -114,15 +114,26 @@
      "quote": "피고가 원고들의 상속재산 중 증권거래소에 상장되지 아니한 소외 주식회사레이코의 주식 45,920주의 1주당가액을 산출하는데 그 전제가 되는 상속세법시행령 제5조 제5항 제1호 (나)목 소정의 소외 회사의 순자산가액을 계산함에 있어",
      "prop": "w.method = .supplementary",
      "note": "시행령 제5조 제5항 제1호 (나)목은 비상장주식의 보충적 평가 산식이다(같은 문장이 제5조 제1항을 '시가를 산정하기 어려울 때에는 제2항 내지 제5항에 규정하는 방법에 의한다'고 옮겨 적었다). 원심 인정사실."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "상속개시일까지 아직 익금에 산입되지 아니한 판시의 손금으로 계상된 금 400,660,485원",
+     "prop": "w.futureTax = some .notYetIncome"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 비상장주식의 보충적 평가(순자산가액)에서 손금산입한 수출손실준비금·해외시장개척준비금 400,660,485원에 대해 장래 부과될 법인세 등을 부채로 공제할 것인지다. 규칙은 구 상속세법 시행령 제5조 제5항의 산식을 옮기지 않았고 w.suppApplied(보충적 평가방법 전체를 법령대로 적용했다)로만 받는데, 법원이 판단한 것은 다투어진 부채 공제 하나뿐이어서 w.suppApplied로 옮기면 구절보다 더 말하게 된다. 또 Lawful w에 필요한 '시가를 산정하기 어려운 경우'(HardToAssess w)를 이 사건에 관해 말하는 구절도 없다.",
-   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19880501\nasset := .unlistedShare\nmethod := .supplementary",
-   "consistent_proof": "exact ⟨rfl, ⟨rfl, rfl⟩, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19880501\nasset := .unlistedShare\nmethod := .supplementary\nfutureTax := some .notYetIncome",
+   "same_case_doctrine": [
+    "tax_debt_certain"
+   ],
+   "goal": "FutureTaxNotDebt w",
+   "proof": "exact ⟨by simp [OldLaw, hf.f1], _, hf.f5, fun h => h⟩",
+   "doctrines_used": [
+    "tax_debt_certain"
+   ],
+   "note": "구 상속세법 시행규칙 제5조 제3항 제1호(\"상속개시일까지 발생된 소득에 대한 법인세\")의 문언은 s8이 옮긴 것이다."
   }
  ]
 }

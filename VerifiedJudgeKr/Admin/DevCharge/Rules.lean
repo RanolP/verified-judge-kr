@@ -189,6 +189,34 @@ inductive CountBasis
   | otherBasis
   deriving Repr, DecidableEq
 
+/-- 매입가액에 드는지 다툰 금액의 명목. -/
+inductive PriceItem
+  /-- 매매계약에서 정한 매매대금. -/
+  | salePrice
+  /-- 매매대금 잔금의 지급이 늦어 매도인에게 더 치른 연체이자. -/
+  | balanceLate
+  /-- 매도인이 아닌 사람에게 치른 돈(중개보수, 세금 등). -/
+  | toOthers
+  deriving Repr, DecidableEq
+
+/-- 공익사업에 쓸 토지 한 필지를 산 경위(구 토지수용법의 협의취득 절차에 관한 사실). `none`은 모름이다. -/
+structure Plot where
+  /-- 살 때 그 사업의 사업시행자(기업자)로 지정되어 있었는지. -/
+  asOperator : Option Bool := none
+  /-- 토지조서를 작성했는지. -/
+  landReport : Option Bool := none
+  /-- 보상액을 산정하기 위한 감정평가를 했는지. -/
+  appraised : Option Bool := none
+  deriving Repr, DecidableEq
+
+/-- 조합의 부과금 면제를 정한 조항. -/
+inductive CoopLaw
+  /-- 1999. 9. 7. 법률 제6018호로 새로 제정된 농업협동조합법 제8조. -/
+  | agri2000
+  /-- 1970. 8. 12. 법률 제2239호로 개정된 수산업협동조합법 제9조. -/
+  | fishery1970
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. 면적의 단위는 0.01㎡다(990㎡ = 99000). -/
 structure World where
   -- 개발부담금: 대상 사업
@@ -336,6 +364,35 @@ structure World where
   schoolSiteDonated : Option Bool
   /-- [평가] `unseen` 법률이 사업 당시 제2조 제2호에 들어 있었다. -/
   actListedThen : Prop
+  -- 2027-01 규칙 추가에 쓰는 사실(`none`은 모름)
+  /-- 문제 된 토지가 택지개발사업의 대상에 들어 있는지. -/
+  inHousingSite : Option Bool
+  /-- 승계 당사자들이 개발부담금을 누가 부담할지 약정했는지. -/
+  levyDeal : Option Bool
+  /-- 경매로 넘겨받는 등 승계 당사자 사이에 약정을 할 수 없는 승계였는지. -/
+  dealImpossible : Option Bool
+  /-- 주택건설사업자 등과 합동개발방식으로 시행한 택지조성사업인지(조성이 끝나기 전에 택지를 먼저 공급하고 남은 조성공사를 계속하는 방식). -/
+  jointDevelopment : Option Bool
+  /-- 분양대금을 받거나 건축에 착공한 뒤에도 조성공사를 계속했는지. -/
+  worksContinued : Option Bool
+  /-- 종료 시점으로 삼은 날 무렵에 택지로서의 사용목적에 맞는 기반시설 공사까지 끝났는지. -/
+  infraDone : Option Bool
+  /-- 매입가액에 드는지 다툰 금액의 명목. -/
+  priceItem : Option PriceItem
+  /-- 사업시행자가 소유자와의 매매로 사들인 필지들의 경위. 수용재결을 거친 필지(그 뒤 합의·화해로 취득한 것 포함)는 넣지 않는다. -/
+  plots : List Plot
+  /-- 부과대상토지의 소유자가 자기 비용으로 개발사업구역 안의 타인 소유 토지에 진입로를 개설했는지. -/
+  roadOnOthers : Option Bool
+  /-- [평가] 그 진입로로 자기 소유 부과대상토지의 편익이 증진됐다. -/
+  benefitsOwnLand : Prop
+  /-- 조합의 부과금 면제를 정한 조항이 어느 것인지. -/
+  coopLaw : Option CoopLaw
+  /-- 학교용지·학교시설을 시·도에 무상공급(기부채납)하기로 교육청과 협약한 날. -/
+  freeSupplyAgreed : Option Date
+  /-- 그 무상공급을 마친 날. -/
+  freeSupplyDone : Option Date
+  /-- 부담금의 면제(이미 냈으면 환급) 신청에 대해 행정청이 결정한 날. -/
+  exemptionDecided : Option Date
 
 /-! ## 적용 법률의 시기
 
@@ -663,6 +720,73 @@ def CountRight (w : World) : Prop :=
 def CountWrong (w : World) : Prop :=
   w.renewalOrUrbanDev = some true ∧ w.countBasis = some .otherBasis
 
+/-! ## 2027-01에 더한 규칙
+
+위 정의는 그대로 두고, 판결이 실제로 가른 점에 맞는 규칙을 따로 더했다. 결론의 한 부분만 말하는 것은 `rules.json`의
+`weak_goals`에 있다. -/
+
+/-- 택지개발사업에 들어 있는 임대주택용지라 개발이익을 산정할 때 뺀다. 5년 이상 임대하려고 임대주택법에 따라 임대주택을 건설하는 사업은
+부과대상에서 빠진다(2008. 6. 25. 개정 전 시행령 별표 1 제1호. `rentalPart`). [법리] 택지개발사업 속의 임대주택 건설사업은 부담금에서는 별개의 사업이므로
+그 토지를 뺀 나머지 토지의 지가로 개발이익을 산정한다(2014두2737). 사업 전체가 부과대상인지(`Covered`)는 말하지 않는다. -/
+def RentalLandOut (w : World) : Prop :=
+  w.inHousingSite = some true ∧ w.rentalPart = some true
+
+/-- 사업 완료 전에 지위를 승계한 자가 제6조 제1항 제3호에 따라 의무를 진다. [법리] 이 규정은 승계 당사자 사이에 개발부담금의 승계에 관한 약정이
+가능함을 전제로 하고, 약정이 불가능한 경우에는 적용하지 않는다(2000두2655: 경락으로 넘겨받은 경우). 실제로 약정을 했으면 이 전제가 선다.
+개발이익이 귀속되지 않았다는 등 다른 특별한 사정은 말하지 않는다. 앞 사업자의 사업이 중단되어 완료가 불가능해진 경우(제9조 제3항 제3호, 2000두2655)도 보지 않는다. -/
+def SuccessorBound (w : World) : Prop :=
+  w.position = some .successor ∧ w.levyDeal = some true ∧ w.dealImpossible ≠ some true
+
+/-- 합동개발방식의 택지조성사업에서 사실상 개발이 끝난 날을 종료 시점으로 삼은 것이 옳다.
+[법리] 택지를 먼저 공급해 대금을 받았거나 주택건설업자가 착공했어도 특별한 사정이 없는 한 그때 개발이 사실상 끝났다고 볼 수 없고, 그때까지 끝나지 않았으면
+그 뒤 사실상 끝난 날이 종료 시점이다(99두8923. 1993. 8. 12. 전후의 법률에서 같다). 그 뒤에도 조성공사를 계속했다는 사실을 요구해 특별한 사정이 있는 경우를 뺀다.
+[법리] 사실상 끝났다는 것은 사용목적에 맞는 기반시설 공사까지 끝난 것이다(2022두37493). -/
+def JointDevEnd (w : World) : Prop :=
+  w.assumedEnd = some .workDone ∧ w.jointDevelopment = some true ∧ w.workDoneEarlier = some true ∧
+    (w.saleEarlier = some true ∨ w.startEarlier = some true) ∧ w.worksContinued = some true ∧ w.infraDone = some true
+
+/-- 시행령의 제5호 요건 가운데 매입 시기와 과세표준(시행령 제11조 제5항 제1호, 구 제9조 제5항 제1호)을 갖췄다: 부과 개시 시점 이전에 매입했고
+([법리] 2007두22382, `BoughtBefore`) 매입가격이 취득세나 등록세의 과세표준이 됐다. 정상적인 거래가격인지는 말하지 않는다. -/
+def TaxBasePurchase (w : World) : Prop := BoughtBefore w ∧ w.taxBase = some true
+
+/-- 다툰 금액이 공제할 토지매입가액에 든다. [법리] 토지매입가격에는 토지를 취득하려고 매도인에게 지급한 모든 금액이 명목과 관계없이 들어간다
+(93누24209, 2007두5103). 실제 매입가액을 기준으로 삼을 수 있는지(`ActualPriceBase`)는 말하지 않는다. -/
+def InPurchasePrice (w : World) : Prop :=
+  w.priceItem = some .salePrice ∨ w.priceItem = some .balanceLate
+
+/-- 필지들이 모두 제10조 제3항 단서 제4호의 협의취득이 아니다. 2003. 1. 1. 전에 사업인정을 받은 사업에는 구 토지수용법을 적용하고(공익사업법 부칙(2002. 2. 4.) 제6조),
+[법리] 제4호의 취득인지는 구 토지수용법령의 협의취득 절차(기업자의 토지조서 작성, 감정평가를 거친 보상액 산정, 소유자와의 협의)를 기준으로 가린다(2010두18734).
+그 판결이 말한 대로 기업자가 아닐 때 샀거나, 토지조서 작성과 감정평가를 모두 하지 않고 산 필지만 넣는다(하나만 빠진 때는 말하지 않는다).
+수용재결을 거친 필지에는 쓰지 않는다. 사업인정일은 최초 인가일(`permitDate`)로 본다. -/
+def NoStatutoryDeal (w : World) : Prop :=
+  (∃ d, w.permitDate = some d ∧ d < 20030101) ∧ w.plots ≠ [] ∧
+    ∀ p ∈ w.plots, p.asOperator = some false ∨ (p.landReport = some false ∧ p.appraised = some false)
+
+/-- 타인 소유 토지에 진입로를 낸 비용을 개발비용으로 공제한다. [법리] 개발대상 토지의 편익을 증진하려고 지출한 비용은 되도록 개발비용으로 인정하므로,
+부과대상토지의 소유자가 자기 비용으로 사업구역 안의 타인 토지에 진입로를 개설해 자기 토지의 편익이 증진됐으면 그 비용을 공제한다(94누4981). -/
+def OthersLandRoadCost (w : World) : Prop :=
+  w.spent = some true ∧ w.roadOnOthers = some true ∧ w.benefitsOwnLand
+
+/-- 조합 면제 조항의 시행일. [법리] 농업협동조합법 제8조는, 폐지된 옛 농업협동조합법에 같은 조항이 있었더라도 새로 제정된 법률이 시행된 2000. 7. 1.을
+기준으로 신법인지를 가린다(2006두13473). 수산업협동조합법 제9조는 1970. 8. 12. 시행된 법률이다(제2239호, 96누7298). -/
+def coopLawDate : CoopLaw → Date
+  | .agri2000 => 20000701
+  | .fishery1970 => 19700812
+
+/-- 조합의 면제 조항이 개발이익환수법의 감면 조항보다 신법이어서 먼저 적용된다([법리] 신법 우선, 96누7298·2006두13473). `CoopExempt`와 달리 면제 조항의
+시행일을 사실로 받지 않고 어느 법률인지에서 정한다. -/
+def CoopLawFirst (w : World) : Prop :=
+  ∃ c l, w.coopLaw = some c ∧ w.levyReliefLaw = some l ∧ l < coopLawDate c
+
+/-- 학교용지·학교시설을 무상공급하는 경우라 부담금을 면제해야 한다(특례법 제5조 제4항 제4호, 현행 제5항 제4호. 법률 제9743호로 2009. 5. 28. 신설·시행).
+[법리] 무상공급을 마친 경우뿐 아니라 무상공급 협약을 맺은 경우도 들고, 부과한 뒤에 요건을 갖췄으면 면제(납부했으면 환급)를 신청할 수 있다(2010누32534).
+시행일 뒤에 한 면제·환급 결정에만 쓰고, 시행일 전에 무상공급을 이미 마친 경우에는 쓰지 않는다(판결은 이행 시기가 시행일에 걸친 사안이다).
+협약만 하고 이행하지 않은 때도 법리로는 들지만, 이행한 날을 아는 경우만 규칙에 넣었다.
+처음의 부과가 위법했다는 뜻은 아니다. -/
+def FreeSupplyExempt (w : World) : Prop :=
+  ∃ s e, (w.freeSupplyAgreed = some s ∨ w.freeSupplyDone = some s) ∧ w.exemptionDecided = some e ∧
+    s ≤ e ∧ 20090528 ≤ e ∧ ∃ t, w.freeSupplyDone = some t ∧ 20090528 ≤ t
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 theorem not_covered_of_not_kind (w : World) (h : ¬ KindMet w) : ¬ Covered w := fun c => h c.1
@@ -822,6 +946,20 @@ def World.base : World where
   countBasis := none
   schoolSiteDonated := none
   actListedThen := False
+  inHousingSite := none
+  levyDeal := none
+  dealImpossible := none
+  jointDevelopment := none
+  worksContinued := none
+  infraDone := none
+  priceItem := none
+  plots := []
+  roadOnOthers := none
+  benefitsOwnLand := False
+  coopLaw := none
+  freeSupplyAgreed := none
+  freeSupplyDone := none
+  exemptionDecided := none
 
 /-! ## 날짜 경계와 반례 -/
 
@@ -882,6 +1020,38 @@ example : ∃ w : World, Covered w ∧ Waived w := by
   · exact ⟨⟨rfl, rfl⟩, ⟨165000, 200000, ⟨20050101, rfl, Or.inr ⟨.nonUrban, rfl, by decide⟩⟩,
       rfl, Or.inl (by decide)⟩, Or.inr ⟨20050101, rfl, by decide⟩, by simp [FinishedBeforeAct, World.base], by simp⟩
   · exact ⟨20050101, rfl, by decide, Or.inl ⟨rfl, by decide⟩⟩
+
+/-- 2027-01에 더한 규칙의 반례: 요건 하나가 빠지면 서지 않는다. -/
+example : ¬ SuccessorBound { World.base with position := some .successor } := by simp [SuccessorBound, World.base]
+example : ¬ SuccessorBound { World.base with position := some .successor, levyDeal := some true, dealImpossible := some true } := by
+  simp [SuccessorBound, World.base]
+example : ¬ JointDevEnd { World.base with
+    assumedEnd := some .workDone, jointDevelopment := some true, workDoneEarlier := some true, saleEarlier := some true, infraDone := some true } := by
+  simp [JointDevEnd, World.base]
+example : ¬ TaxBasePurchase { World.base with contractBefore := some true, taxBase := some true } := by
+  simp [TaxBasePurchase, BoughtBefore, World.base]
+example : ¬ InPurchasePrice { World.base with priceItem := some .toOthers } := by simp [InPurchasePrice, World.base]
+/-- 절차를 모두 밟은 필지가 하나라도 있으면 서지 않고, 사실을 모르는 필지가 있어도 서지 않는다. -/
+example : ¬ NoStatutoryDeal { World.base with permitDate := some 20010706, plots := [{ asOperator := some false }, {}] } := by
+  simp [NoStatutoryDeal, World.base]
+/-- 감정평가만 빠졌으면 서지 않는다. -/
+example : ¬ NoStatutoryDeal { World.base with permitDate := some 20010706, plots := [{ asOperator := some true, landReport := some true, appraised := some false }] } := by
+  simp [NoStatutoryDeal, World.base]
+example : ¬ NoStatutoryDeal { World.base with permitDate := some 20030101, plots := [{ asOperator := some false }] } := by
+  simp [NoStatutoryDeal, World.base]
+example : ¬ OthersLandRoadCost { World.base with spent := some true, roadOnOthers := some true } := by
+  simp [OthersLandRoadCost, World.base]
+/-- 수산업협동조합은 신법인 개발이익환수법의 감면 조항에 밀린다(96누7298). -/
+example : ¬ CoopLawFirst { World.base with coopLaw := some .fishery1970, levyReliefLaw := some 19930812 } := by
+  simp [CoopLawFirst, coopLawDate, World.base]
+example : CoopLawFirst { World.base with coopLaw := some .agri2000, levyReliefLaw := some 19930812 } :=
+  ⟨_, _, rfl, rfl, by decide⟩
+/-- 시행일 전의 결정에는 쓰지 않는다. -/
+example : ¬ FreeSupplyExempt { World.base with freeSupplyAgreed := some 20080310, exemptionDecided := some 20090527 } := by
+  simp [FreeSupplyExempt, World.base]
+/-- 시행일 전에 무상공급을 마쳤으면 서지 않는다. -/
+example : ¬ FreeSupplyExempt { World.base with freeSupplyDone := some 20080310, exemptionDecided := some 20090928 } := by
+  simp [FreeSupplyExempt, World.base]
 
 /-- 건축법·정비사업의 경계(2002. 12. 5.). -/
 example : ¬ ListedProject { World.base with schoolAct := some .added2002, schoolApproval := some 20021204 } := by

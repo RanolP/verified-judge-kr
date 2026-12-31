@@ -50,21 +50,33 @@ namespace I2
 법원의 결론: 실시계획 인가가 위법하다
 [s23] 원문: "이 사건 도시계획시설결정의 적법성이 인정되는 범주를 벗어나는 것이므로, 이는 위법하다"
 
-**미증명** (rule_gap): 순환: 실시계획이 시설결정에 맞는지(`planFits`)가 다툰 점이고 s23·s24는 그 결론이다. 회원제로 운영한다는 사실(s20)을 옮길 어휘와, 일반인의 이용에 제공하는 체육시설이어야 한다는 규칙(s18·s19)이 없다.
+이 판결이 스스로 세운 법리로 증명함: members_golf
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 도시계획시설사업 실시계획인가를 하였음" -/
   f1 : w.planApproved = some true
+  /-- [m1] 원문: "구 국토의 계획 및 이용에 관한 법률(2011. 4. 14. 법률 제10599호로 개정되기 전의 것) 제2조 제6호 (라)목, 제30조, 제88조" -/
+  f2 : w.law = some .land
+  /-- [s20] 원문: "27홀 규모의 회원제 골프장을 설치하는 내용인" -/
+  f3 : w.golf = some .members
+
+theorem holding (w : World) (hf : Findings w) : UnlawfulUnlessSpecial w := by
+  intro h
+  exact Or.inr (Or.inl (Or.inr (Or.inr ⟨hf.f2, hf.f3, h⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    law := some .land
+    golf := some .members
     planApproved := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

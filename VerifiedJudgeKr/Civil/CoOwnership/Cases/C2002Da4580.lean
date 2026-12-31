@@ -55,11 +55,9 @@ namespace I2
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s11] 원문: "공유물이 아닌 이 사건 대지에 대하여까지 경매를 명한 원심판결에는 민법 제269조 소정의 공유물 분할의 대상에 관한 법리를 오해한 위법이 있다"
-
-**미증명** (rule_gap): 분할의 대상은 공유물에 한한다는 법리가 규칙에 없다. MethodUnlawful의 경매 사유는 현물분할이 곤란하지 않은데 경매를 명한 경우뿐이고, 공유물이 아닌 물건이 대상에 들어갔다는 사실을 담을 필드도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 건물의 3분의 2 지분권자인 원고" -/
   f1 : w.claimantCoOwner = some true
@@ -67,16 +65,24 @@ structure Findings (w : World) : Prop where
   f2 : w.claimantShare = some (.frac 2 3)
   /-- [s11] 원문: "이 사건 대지에 대하여까지 경매를 명한 원심판결" -/
   f3 : w.method = some .auction
+  /-- [s11] 원문: "공유물이 아닌 이 사건 대지에 대하여까지 경매를 명한" -/
+  f4 : w.nonCommonIncluded = some true
+
+theorem holding (w : World) (hf : Findings w) : BeyondCommon w := by
+  exact ⟨hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     claimantCoOwner := some true
     claimantShare := some (.frac 2 3)
-    method := some .auction }
+    method := some .auction
+    nonCommonIncluded := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

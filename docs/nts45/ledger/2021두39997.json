@@ -193,20 +193,46 @@
      "quote": "2014 사업연도 법인세 554,866,321원의 환급을 구하는 경정청구를 하였으나",
      "prop": "w.increasedOnly = false",
      "note": "청구 금액 554,866,321원은 당초 신고·납부한 세액(s13)과 같다. 증액경정으로 늘어난 부분만을 구한 청구가 아니다."
+    },
+    {
+     "name": "f6",
+     "src": "s23",
+     "quote": "원고는 이 사건 거부처분 취소소송에서",
+     "prop": "w.refusalSuit = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "이 사건 배당금에 대하여 간주외국납부세액공제가 적용되어야 한다고 주장하면서",
+     "prop": "w.plea = some .increaseGround",
+     "note": "간주외국납부세액 공제를 부인한 것이 증액경정의 사유였다(s14). 원고가 다툰 사유가 무엇인지만 옮겼다."
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "법인세 554,866,321원을 신고·납부하였다",
+     "prop": "w.filedTax = some 554866321"
+    },
+    {
+     "name": "f9",
+     "src": "s15",
+     "quote": "법인세 554,866,321원의 환급을 구하는 경정청구",
+     "prop": "w.soughtTax = some 554866321"
     }
    ],
    "doctrines_used": [
-    "increased_part"
+    "new_plea",
+    "increase_plea"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 결론은 (1) 증액경정처분에 불복기간 안에 다투지 않았어도 5년의 경정청구기간 안에서는 경정청구권 행사에 영향이 없고, (2) 감액경정청구 거부처분 취소소송에서 과다신고사유뿐 아니라 증액경정사유도 공격방어방법으로 함께 주장할 수 있다는 것이다(s19~s21, s23). (2)의 심판대상·공격방어방법 법리는 규칙에 없다. (1)을 OrdinaryTimely w로 옮기려 해도 판결문에 법정신고기한을 말하는 구절이 없다('2015. 3. 31. … 신고·납부하였다'만 있고 그날이 기한인지, 기한 내 신고인지 적지 않았다). 그래서 due·filing을 옮기지 못했다. 청구가 증가된 부분만을 구한 것이 아니어서 단서(ProvisoApplies)가 적용되지 않는다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ ProvisoApplies w",
-    "proof": "intro ⟨_, h, _⟩\nsimp [hf.f5] at h"
-   },
-   "model": "taxYear := some 2014\nlevy := .corporate\nincreaseDate := some 20151222\nclaimDate := some 20160720\nincreasedOnly := false",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "taxYear := some 2014\nlevy := .corporate\nincreaseDate := some 20151222\nclaimDate := some 20160720\nincreasedOnly := false\nrefusalSuit := some true\nplea := some .increaseGround\nfiledTax := some 554866321\nsoughtTax := some 554866321",
+   "same_case_doctrine": [
+    "increase_plea"
+   ],
+   "assessments": [],
+   "goal": "PleaOpen w",
+   "proof": "exact ⟨hf.f6, Or.inr ⟨hf.f7, _, _, hf.f8, hf.f9, by decide⟩⟩",
+   "note": "약한 목표. 증액경정사유를 거부처분 취소소송에서 주장할 수 있다는 부분만이다. 이 판결 자신의 법리(s20, s21)로 증명했다. 5년의 청구기간을 지켰다는 부분은 판결문에 법정신고기한이 없어 말하지 않는다."
   }
  ]
 }

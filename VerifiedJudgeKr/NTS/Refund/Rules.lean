@@ -16,7 +16,8 @@ import VerifiedJudgeKr.Basic
    출처 판결을 `docs/nts45/rules.json`의 `doctrines`에 적는다.
 
 다루는 것은 경정청구의 **적법 요건**(청구권자, 청구 대상, 청구기간, 후발적 사유)이다.
-제1항 각 호의 "초과할 때", "미치지 못할 때"(세액의 당부)는 본안 문제라 여기에 없다.
+제1항 각 호의 "초과할 때", "미치지 못할 때"(세액의 당부)는 본안 문제라 여기에 없다(매매대금 감액 하나만
+`OverstatedPrice`로 2027-01에 더했다).
 사람 검토 전이다.
 -/
 
@@ -119,8 +120,27 @@ inductive Event
   | debtorInsolvent
   /-- 법령에 대한 해석이 최초의 신고·결정·경정 당시와 달라졌다(다른 사건의 판결, 판례 변경 등). -/
   | interpretationChange
+  /-- 물상보증인이 담보로 제공한 부동산이 경매로 매각된 뒤 채무자가 파산했다(그 매각에 따른 양도소득세를
+  다투는 경우). 구상권을 실제로 행사할 수 없게 되었는지는 말하지 않는다. -/
+  | suretyDebtorBankrupt
   /-- 그 밖의 사건. -/
   | other
+  deriving Repr, DecidableEq
+
+/-- 감액경정청구 거부처분 취소소송에서 납세자가 내세우는 위법사유(사실). -/
+inductive Plea
+  /-- 경정청구를 할 때에는 주장하지 않았던 사유. -/
+  | notRaisedAtClaim
+  /-- 과세관청이 증액경정을 하면서 든 사유(증액경정사유)의 잘못. -/
+  | increaseGround
+  deriving Repr, DecidableEq
+
+/-- 제2항의 기간을 어느 날부터 세었는가(사실). -/
+inductive CountFrom
+  /-- 해당 사유가 발생했다는 사실을 안 날. -/
+  | eventKnown
+  /-- 그 사유가 후발적 사유에 해당하는지에 관한 판례가 변경된 날(또는 변경을 안 날). -/
+  | precedentChange
   deriving Repr, DecidableEq
 
 /-- 세목 가운데 판례 법리가 따로 가르는 것(사실). -/
@@ -193,6 +213,29 @@ structure World where
   basisAmount : Option Int
   -- 판결 등이 그 거래에 관하여 확정한 가액.
   ruledAmount : Option Int
+  -- 양도 뒤 당사자들이 매매대금을 감액하기로 하여 정한 금액(당초 약정대금은 `basisAmount`).
+  reducedAmount : Option Int
+  -- 다툰 계산(원심 등)이 제2항의 기간을 세기 시작한 날.
+  countedFrom : Option CountFrom
+  -- ── 거부와 그 취소소송
+  -- 과세관청이 그 경정청구를 받아들이지 않았다(거부하는 회신을 했다).
+  refused : Option Bool
+  -- 세관장이 부과·징수하는 국세(수입 주류의 주세 등)에 관한 통상의 경정청구일 때 최초로 납세신고를 한 날.
+  -- 납세신고가 여럿이면 가장 늦은 날. 후발적 사유를 든 청구면 적지 않는다.
+  customsDecl : Option Date
+  -- 감액경정청구에 대한 거부처분의 취소를 구하는 소송이다.
+  refusalSuit : Option Bool
+  -- 그 소송에서 납세자가 내세우는 위법사유.
+  plea : Option Plea
+  -- 당초 신고한 세액.
+  filedTax : Option Int
+  -- 경정청구로 환급(감액)을 구한 세액.
+  soughtTax : Option Int
+  -- ── 종합부동산세 합산배제신고
+  -- 합산배제신고서를 종합부동산세법 제8조 제3항의 신고기한(9. 16.~9. 30.)까지 제출했다.
+  exclusionOnTime : Option Bool
+  -- 그 신고를 반영하여 부과된 종합부동산세를 납부했다.
+  exclusionTaxPaid : Option Bool
   -- ── 평가적 원시 술어
   -- [평가] 사유로 든 판결·처분·계약이 최초의 신고·결정·경정에서 과세표준 및 세액의 계산 근거가 된
   -- 거래·행위 등에 관한(그 효력과 관계되는) 것이다(제2항 제1호 "그에 관한 소송", 시행령 제1호·제2호).
@@ -442,6 +485,11 @@ def Ground (w : World) : Prop :=
   | .debtorInsolvent => (w.unrealizable ∨ w.similar) ∧ AfterDue w
   /- [법리] 법령 해석이 달라졌다는 사유는 후발적 사유가 아니다(2012두28254, 2017두38812). -/
   | .interpretationChange => False
+  /- [법리] 물상보증인의 구상권은 대위변제의 효과로 생기는 것이고 경매의 대가가 아니므로, 구상권의 행사가 사실상
+     불능이라도 양도소득의 성립에 아무 영향이 없다(85누968). 후발적 사유는 과세표준·세액의 산정기초에 변동이 생긴
+     경우여야 한다(2009두22379). 그래서 채무자의 파산 등으로 구상권을 행사할 수 없게 되었더라도 후발적 사유가 아니라는
+     것은 2020두53699 s13·s14가 처음 말했다. -/
+  | .suretyDebtorBankrupt => False
   | .other => Decree4 w
 
 /-! ## 제2항의 청구기간
@@ -472,6 +520,97 @@ def SubsequentOk (w : World) : Prop :=
 /-- 제45조의2에 따른 적법한 경정청구다(제1항 또는 제2항). 제2항은 "제1항에서 규정하는 기간에도 불구하고"
 청구할 수 있다고 하므로 둘 중 하나면 된다. -/
 def Lawful (w : World) : Prop := OrdinaryOk w ∨ SubsequentOk w
+
+/-! ## 2027-01에 더한 규칙
+
+위의 정의는 바꾸지 않았다(`Event`에 생성자 하나를 더하고 `Ground`에 그 갈래를 더했다). -/
+
+/-- 제1항 제1호 "초과할 때" 가운데 매매대금 감액: 신고가 당초 약정대금을 기초로 했고 그 뒤 당사자들이 대금을 그보다
+적게 감액했다. [법리] 당초 약정된 매매대금을 어떤 사정으로 일부 감액하기로 했다면 양도가액은 감액된 대금이다
+(2010두7970). 그래서 신고서의 양도가액이 세법에 따른 양도가액을 넘는다. 필요경비 등 다른 항목은 보지 않고
+양도가액만 견준다(약한 목표). 근거 판결이 양도소득에 관한 것이라 법인세·상속세·증여세에는 쓰지 않는다.
+청구권자·기간은 말하지 않는다. -/
+def OverstatedPrice (w : World) : Prop :=
+  w.subject = .tax ∧ w.levy = .other ∧ ∃ a r, w.basisAmount = some a ∧ w.reducedAmount = some r ∧ r < a
+
+/-- 구하는 것이 제45조의2(제1항이든 제2항이든)의 경정청구로 얻을 수 있는 것이고 그 청구가 적법하다.
+[법리] 과세표준 및 세액의 결정·경정을 구하는 것을 내용으로 하는 제45조의2의 경정청구는 결손금 소급공제에 의한
+환급에는 적용되지 않는다(2001두10721 s8. 제2항 청구를 배척하면서 조문 전체에 관하여 말했다). -/
+def ClaimUnderArticle (w : World) : Prop := SubjectCovered w ∧ Lawful w
+
+/-- 상속세·증여세(과세기간이 없는 세목)의 당초 신고분에 관하여, 증액경정처분일에 경정청구기간이 남아 있었다.
+법률 제7582호(2005. 7. 13. 시행) 부칙 제2항은 시행 당시 종전 기간이 지나지 않은 청구에 3년의 개정규정을
+적용한다. 가장 짧은 종전 기간(1년)도 시행일에 지나지 않았으면 과세기간을 따질 것 없이 3년(제12848호 부칙
+제7조의 요건을 갖추면 5년)이다. 그래서 `From2000`(과세기간 종료일·귀속연도)을 요구하지 않는다.
+[법리] 그러면 당초 신고세액도 다툴 수 있다(제22조의2 제1항, 2011두4855).
+[법리] 2008. 1. 1.~2010. 12. 31.의 조문(법률 제8830호)은 결정·경정이 있으면 불복기간 안에 청구하게 했으나, 이는
+증가된 부분에만 적용되고 당초 신고분은 결정이 있었어도 그대로 3년이다. 2012두12822 s19가 처음 말한 해석이다. -/
+def OriginalOpenNoPeriod (w : World) : Prop :=
+  (w.levy = .inheritanceOrGift ∨ w.levy = .nominalTrustGift ∨ w.levy = .inheritanceOfGift) ∧
+    ∃ b i, BaseDue w b ∧ w.increaseDate = some i ∧ 20050713 ≤ addYears b 1 ∧ i ≤ limit2000 b
+
+/-- 세관장이 부과·징수하는 국세의 통상 경정청구가 관세법의 기간을 넘겼다. 국세기본법 제3조 제2항은 관세법이
+세관장이 부과·징수하는 국세에 특례규정을 두면 그에 따르게 하고, 구 관세법 제38조의3 제2항은 최초로 납세신고를
+한 날부터 2년 이내에 경정을 청구하게 한다(법률 제7009호, 2004. 3. 31. 시행 ~ 3년으로 고친 법률 제12027호,
+2013. 8. 13. 시행 전). 후발적 사유의 청구를 따로 정한 제3항(법률 제11121호)이 시행된 2012. 1. 1. 전의 청구만
+다룬다. -/
+def CustomsLate (w : World) : Prop :=
+  ∃ d c, w.customsDecl = some d ∧ w.claimDate = some c ∧ 20040331 ≤ c ∧ c < 20120101 ∧ addYears d 2 < c
+
+/-- 합산배제신고를 한 종합부동산세 납세의무자의 제1항 본문에 따른 경정청구가 기간 안에 있다.
+[법리] 구 종합부동산세법 제8조 제3항의 신고기한까지 합산배제신고서를 낸 납세의무자는 신고납부한 납세의무자와
+마찬가지로 제1항 본문의 통상의 경정청구를 할 수 있다(2017두73068 s15).
+기준일은 그 신고기한인 그해 9. 30.이다(법률 제8235호로 신설된 제3항, 2008년 귀속분부터). -/
+def ExclusionFilerClaim (w : World) : Prop :=
+  w.claimant = .taxpayer ∧ w.exclusionOnTime = some true ∧ w.exclusionTaxPaid = some true ∧
+    SubjectCovered w ∧ ¬ ProvisoApplies w ∧
+    ∃ y c, w.taxYear = some y ∧ 2008 ≤ y ∧ w.claimDate = some c ∧ c ≤ limit2000 (y * 10000 + 930)
+
+/-- 거부하는 회신이 항고소송의 대상이 되는 거부처분이 아니다.
+* [법리] 국세기본법이나 개별 세법에 경정청구권을 인정하는 명문의 규정이 없으면 조리에 의한 경정청구권은 없고,
+  세법에 근거하지 않은 청구를 거부한 회신은 거부처분이 아니다(2003두7651, 2004두7993, 2012두27183).
+  명문의 근거는 제45조의2의 청구권자(`Standing1`, `Standing2`)만 본다. 개별 세법의 다른 경정청구 규정은 없다고 본다.
+  합산배제신고를 한 종합부동산세 납세의무자도 청구권이 인정되므로(`ExclusionFilerClaim`) 여기서 뺀다.
+* [법리] 경정청구기간이 지난 뒤의 청구도 같다(2014두44830 s14. 거기서 참조한 2012두27183은 청구권이 없는 경우를
+  말할 뿐 기간을 말하지 않는다). 여기서는 관세법 특례의 기간만 옮겼다. -/
+def RefusalNotDisposition (w : World) : Prop :=
+  w.refused = some true ∧ ((¬ Standing1 w ∧ ¬ Standing2 w ∧ ¬ ExclusionFilerClaim w) ∨ CustomsLate w)
+
+/-- 거부의 처분성 가운데 청구 대상에 관한 부분(약한 목표). 제1항 각 호가 정한 것(과세표준·세액, 결손금액, 환급세액)을
+구하는 청구면 제3항에 따라 과세관청에 결정·경정하거나 이유가 없다고 통지할 의무가 있으므로, 세액이 아니라
+결손금액을 다툰다는 이유로 거부의 처분성이 부정되지 않는다 [법리](2007두1781, 2007두21297).
+법정신고기한 안의 신고와 청구기간은 말하지 않는다. -/
+def ReviewableSubject (w : World) : Prop := w.refused = some true ∧ SubjectCovered w
+
+/-- 거부처분 취소소송에서 그 위법사유를 주장할 수 있다.
+[법리] 감액경정청구 거부처분 취소소송의 심판 대상은 과세표준·세액의 객관적인 존부이고 개개의 위법사유는
+공격방어방법일 뿐이어서, 청구할 때 주장하지 않은 사유도 새로 주장할 수 있다(2002두9261, 2010두13425, 2017두58991).
+[법리] 증액경정사유도 함께 주장할 수 있으나 당초 신고한 세액을 한도로 해서만 취소를 구할 수 있다(2021두39997).
+청구권자·기간 등 청구의 적법 요건은 말하지 않는다(약한 목표). -/
+def PleaOpen (w : World) : Prop :=
+  w.refusalSuit = some true ∧
+    (w.plea = some .notRaisedAtClaim ∨
+      (w.plea = some .increaseGround ∧ ∃ f s, w.filedTax = some f ∧ w.soughtTax = some s ∧ s ≤ f))
+
+/-- 제2항의 기간을 잘못된 날부터 세었다. [법리] 후발적 사유의 존재를 이유로 한 청구(법령 해석의 변경을 이유로 한 청구가
+아니다)의 기산점은 특별한 사정이 없는 한 해당 사유가 발생했다는 사실을 안 날이고, 그 사유가 후발적 사유에
+해당하는지에 관한 판례가 변경되었음을 안 날이 아니다(2017두38812 s9).
+안 날부터 센 기간이 실제로 지났는지와 특별한 사정은 말하지 않는다(약한 목표). -/
+def WrongStart (w : World) : Prop :=
+  Ground w ∧ w.event ≠ .interpretationChange ∧ w.countedFrom = some .precedentChange
+
+/-- 청구 대상이 아니면 제45조의2에 따라 구할 수 없다. -/
+theorem not_claim_of_not_subject (w : World) (h : ¬ SubjectCovered w) : ¬ ClaimUnderArticle w := fun c => h c.1
+
+/-- 청구권자가 아니어서 거부처분이 아닌 경우와 적법한 경정청구는 함께 서지 않는다. -/
+theorem not_lawful_of_no_standing (w : World) (h : ¬ Standing1 w ∧ ¬ Standing2 w) : ¬ Lawful w :=
+  fun l => l.elim (fun o => h.1 o.1) (fun s => h.2 s.1)
+
+/-- 새 기간 규칙이 말하는 "남아 있었다"는 `Past`의 첫째 갈래(어느 버전에서나 지남)와 함께 서지 않는다. -/
+theorem not_past_limit_of_open (w : World) (h : OriginalOpenNoPeriod w) :
+    ∃ b i, BaseDue w b ∧ w.increaseDate = some i ∧ ¬ limit2000 b < i := by
+  obtain ⟨_, b, i, hb, hi, _, hl⟩ := h
+  exact ⟨b, i, hb, hi, Nat.not_lt.mpr hl⟩
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -613,6 +752,16 @@ def World.base : World where
   levy := .other
   basisAmount := none
   ruledAmount := none
+  reducedAmount := none
+  countedFrom := none
+  refused := none
+  customsDecl := none
+  refusalSuit := none
+  plea := none
+  filedTax := none
+  soughtTax := none
+  exclusionOnTime := none
+  exclusionTaxPaid := none
   aboutBasis := False
   fixedOtherwise := False
   unavoidable := False
@@ -623,5 +772,54 @@ def World.base : World where
   inNoticePeriod := False
   whAgentUnable := False
   laterYearOffset := False
+
+/-! ## 2027-01에 더한 규칙의 반례 시험 -/
+
+/-- 법인세에는 쓰지 않는다. -/
+example (w : World) (h : w.levy = .corporate) : ¬ OverstatedPrice w := by simp [OverstatedPrice, h]
+/-- 합산배제신고자의 청구가 기간 안이면 청구권이 없다는 이유로 거부처분이 아니라고 하지 못한다. -/
+example (w : World) (h : ExclusionFilerClaim w) (hc : w.customsDecl = none) : ¬ RefusalNotDisposition w := by
+  rintro ⟨_, ⟨_, _, hn⟩ | ⟨d, c, hd, _⟩⟩
+  · exact hn h
+  · rw [hc] at hd; cases hd
+/-- 대금이 줄지 않았으면 초과가 아니다. -/
+example : ¬ OverstatedPrice { World.base with basisAmount := some 100, reducedAmount := some 100 } := by
+  simp [OverstatedPrice, World.base]
+/-- 물상보증인의 채무자가 파산한 것은 다른 판단이 모두 있어도 후발적 사유가 아니다. -/
+example (w : World) (h : w.event = .suretyDebtorBankrupt) : ¬ Ground w := by simp [Ground, h]
+/-- 관세법 기간의 마지막 날 청구는 기간을 넘기지 않았고 다음 날은 넘겼다. -/
+example : ¬ CustomsLate { World.base with customsDecl := some 20090109, claimDate := some 20110109 } := by
+  rintro ⟨d, c, hd, hc, _, _, h⟩
+  cases hd; cases hc; exact absurd h (by decide)
+example : CustomsLate { World.base with customsDecl := some 20090109, claimDate := some 20110110 } :=
+  ⟨_, _, rfl, rfl, by decide, by decide, by decide⟩
+/-- 기한 안에 신고한 납세의무자의 청구를 거부한 것만으로는 거부처분이 아니라고 하지 못한다. -/
+example : ¬ RefusalNotDisposition { World.base with refused := some true, filing := some .onTime } := by
+  rintro ⟨_, ⟨h, _⟩ | ⟨d, c, hd, _⟩⟩
+  · exact h (Or.inl ⟨rfl, Or.inl rfl⟩)
+  · cases hd
+/-- 결손금 소급공제 환급을 구한 청구의 거부는 대상 면의 처분성 규칙으로 나오지 않는다. -/
+example : ¬ ReviewableSubject { World.base with refused := some true, subject := .lossCarryback } := by
+  simp [ReviewableSubject, SubjectCovered]
+/-- 증액경정사유를 들어 당초 신고세액을 넘는 세액의 취소를 구할 수는 없다. -/
+example : ¬ PleaOpen { World.base with
+    refusalSuit := some true, plea := some .increaseGround, filedTax := some 100, soughtTax := some 101 } := by
+  simp [PleaOpen, World.base]
+/-- 2005. 7. 13.에 가장 짧은 종전 기간이 이미 지난 상속세에는 새 기간 규칙이 서지 않는다. -/
+example : ¬ OriginalOpenNoPeriod { World.base with
+    levy := .inheritanceOrGift, due := some 20040712, increaseDate := some 20050801 } := by
+  rintro ⟨_, b, i, hb, _, h, _⟩
+  rcases hb with hb | ⟨_, hb⟩ <;> cases hb
+  exact absurd h (by decide)
+/-- 사유가 발생한 사실을 안 날부터 세었으면 잘못이 아니다. -/
+example : ¬ WrongStart { World.base with event := .forfeiture, countedFrom := some .eventKnown } := by
+  simp [WrongStart, World.base]
+/-- 합산배제신고를 기한까지 하지 않았으면 이 규칙으로는 청구할 수 없다. -/
+example : ¬ ExclusionFilerClaim { World.base with
+    exclusionOnTime := some false, exclusionTaxPaid := some true, taxYear := some 2012,
+    claimDate := some 20151102 } := by
+  simp [ExclusionFilerClaim, World.base]
+/-- 2012년 귀속분의 마지막 날은 2017. 9. 30.이다. -/
+example : limit2000 (2012 * 10000 + 930) = 20170930 := by decide
 
 end VJK.NTS.Refund

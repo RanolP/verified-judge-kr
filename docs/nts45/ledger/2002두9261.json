@@ -116,16 +116,35 @@
     {
      "name": "f1",
      "src": "s8",
+     "quote": "이 사건 거부처분 취소소송",
+     "prop": "w.refusalSuit = some true",
+     "note": "거부처분이 감액경정청구에 대한 것임은 같은 문장의 \"위 감액경정청구에 대한 이 사건 거부처분\""
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "이 사건 거부처분 당시까지 원고가 주장하지 아니한 상속재산가액 산정의 위법 여부",
+     "prop": "w.plea = some .notRaisedAtClaim"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
      "quote": "원고들은 이 사건 감액경정청구를 하면서",
      "prop": "w.subject = .tax"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점은 감액경정청구 거부처분 취소소송의 심판 대상 범위(청구 때 주장하지 않은 위법사유를 소송에서 새로 주장할 수 있는가)다. 규칙은 경정청구의 적법 요건(청구권자·대상·기간·사유)만 담고 있고 심판 대상에 관한 명제가 없다. 법원은 청구권자·기간 등 적법 요건을 판단하지 않았고, 기한 내 신고 여부·법정신고기한·청구일을 말하는 인정사실 구절도 없다(s10의 요건 서술은 법령 내용이다).",
-   "model": "subject := .tax",
-   "note": "court_conclusion은 옛 값(allowed)을 따랐으나, 법원이 한 판단은 '적법 요건을 갖췄다'가 아니라 '청구 때 주장하지 않은 사유도 소송에서 주장할 수 있으니 원심이 심리해야 한다'(파기환송)이다. 상고이유 제2점(채무 8억 5,200만 원 약정 불인정, s14·s15)은 세액의 당부(본안)라 규칙 밖이다. f1의 출처 s8은 원심 판단 소개 문장이고, 이 사건 청구가 감액경정청구라는 점은 다투어지지 않았으며 이 법원도 s11에서 그대로 전제했다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "refusalSuit := some true\nplea := some .notRaisedAtClaim\nsubject := .tax",
+   "note": "이 판결이 스스로 세운 법리(s10)로 증명했다. 결론은 청구 때 주장하지 않은 사유도 소송에서 주장할 수 있으니 원심이 심리해야 한다(파기환송)는 것이고, 청구의 적법 요건은 말하지 않는다. 상고이유 제2점(채무 약정 불인정)은 본안이다. s8의 구절은 사실(무엇을 주장했는지)만 옮겼고 파기된 원심 판단은 쓰지 않았다.",
+   "same_case_doctrine": [
+    "new_plea"
+   ],
+   "assessments": [],
+   "goal": "PleaOpen w",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
+   "doctrines_used": [
+    "new_plea"
+   ]
   }
  ]
 }

@@ -232,4 +232,26 @@ example : MayToldLonger { told with known := some (.atLatest 20200101) } 2020042
 example : ¬ Rebarred { World.base with priorRuling := some true, target := some .other } ∧
     Rebarred { World.base with priorRuling := some true, target := some .ruling } := by simp [Rebarred]
 
+/-- 처분의 시정을 구하는 진정서를 다른 행정기관에 냈으면 심판청구이고, 국민고충처리위원회에 냈으면 송부돼야 심판청구다. -/
+example : DocIsAppeal { World.base with
+    docOn := some 19930416, docAsksReview := some true, docOffice := some .otherAgency } :=
+  Or.inr ⟨rfl, rfl, _, rfl⟩
+example : ¬ DocIsAppeal { World.base with
+    docOn := some 19940415, docAsksReview := some true, docOffice := some .grievance, docToAgency := some false } := by
+  simp [DocIsAppeal, DocCounts, World.base]
+example : ¬ DocIsAppeal { World.base with docOn := some 19930416, docOffice := some .otherAgency } := by
+  simp [DocIsAppeal, DocCounts, World.base]
+
+/-- 산재 심사 청구의 90일: 안 날부터 90일째에는 지나지 않았고, 처분서를 보내지 않았으면 지날 기간이 없다. -/
+example : ¬ IacPast { World.base with
+    iacReview := some true, known := some (.actual 20200101), filed := some 20200331, thirdParty := some false } := by
+  rintro ⟨_, ⟨f, k, hf, _, hk, h⟩, _⟩
+  cases hf
+  simp [Started, World.base] at hk
+  subst hk
+  exact h (within_of _ (by decide))
+example : ¬ IacPast { World.base with
+    iacReview := some true, delivery := some .notSent, thirdParty := some false } := by
+  simp [IacPast, NotRunning, World.base]
+
 end VJK.Admin.AppealPeriod.Tests

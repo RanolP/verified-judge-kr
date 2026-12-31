@@ -192,7 +192,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
     simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]
   refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨by rw [hf.f9]; decide, 2004, hf.f7, key, by decide⟩
+    exact ⟨by simp [hf.f9], 2004, hf.f7, key, by decide⟩
   · simp only [Applies, hf.f1, hf.f8, hf.f3]
     exact ⟨by decide, by decide⟩
 

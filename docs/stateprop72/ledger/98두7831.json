@@ -141,7 +141,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "적용한 요율이 옳은지",
-   "court_conclusion": "other",
+   "court_conclusion": "rate_wrong",
    "conclusion": {
     "src": "s11",
     "quote": "해당한다고 한 원심의 판단에는 위 규정의 해석에 관한 법리오해의 위법이 있다"
@@ -151,23 +151,34 @@
      "name": "f1",
      "src": "s7",
      "quote": "국유 행정재산인 이 사건 철도용지",
-     "prop": "w.property = some .stateOwned"
+     "prop": "w.regime = .state"
     },
     {
      "name": "f2",
+     "src": "s7",
+     "quote": "제30조 제1항 제4호 (나)목의 역(驛) 재산을 다방, 휴게소로 사용하는 경우에 해당하므로 150/1,000의 비율에 의한 사용요율에 따라 변상금을 산정하여 부과한 피고의 이 사건 처분",
+     "prop": "w.stationShopRate = true",
+     "note": "처분이 적용한 요율을 말하는 부분만 옮긴다. 그 요율이 옳다는 원심 판단은 파기되었다(s11)."
+    },
+    {
+     "name": "f3",
      "src": "s11",
      "quote": "국유재산인 이 사건 토지 상에 건축된 원고 소유의 이 사건 건물",
-     "prop": "w.use = some .ownsStructure"
+     "prop": "w.shopBuildingPublic = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "property := some .stateOwned\nuse := some .ownsStructure",
+   "doctrines_used": [
+    "station_rate"
+   ],
+   "model": "regime := .state\nstationShopRate := true\nshopBuildingPublic := some false",
    "note": "결론은 \"다방·휴게소 사용 요율(150/1,000)을 적용할 수 없다\"이다. 정당한 요율이나 정당한 변상금액은 판결문에 없다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "철도청소관국유재산관리규정 제30조의 사용요율 구분을 해석한 쟁점이다. 규칙은 요율 구간을 다루지 않는다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "station_rate"
+   ],
+   "goal": "StationRateWrong w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
   }
  ]
 }

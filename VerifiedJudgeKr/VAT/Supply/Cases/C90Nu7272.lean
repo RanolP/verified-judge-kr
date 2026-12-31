@@ -22,21 +22,38 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s13] 원문: "재화의 공급에 해당한다고는 할 수 없으나"
 
-**미증명** (rule_gap): 항만시설이 국가에 원시 귀속되어 원고가 양도한 재화가 없다는 것이 근거다. 원시 귀속을 뜻하는 원인 값과 규칙이 없다(용역 공급은 이 영역 목표가 아니다).
+이 판결이 스스로 세운 법리로 증명함: industrial_facility_vesting
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 항만시설" -/
   f1 : w.object = some .building
+  /-- [s11] 원문: "같은 해 12. 위 항만청장에게 위 항만시설의 기부채납 의사를 표시하여" -/
+  f2 : w.cause = some .donation
+  /-- [s11] 원문: "1986.1.30. 위 항만청장으로부터 이 사건 항만시설을 같은 날짜로 국가에 귀속조치하였다는 통보를" -/
+  f3 : w.date = 19860130
+  /-- [s10] 원문: "산업기지개발촉진법 제7조 제2항에 의한 산업기지개발사업시행자로 지정받아" -/
+  f4 : w.publicProject = some .industrialBase
+  /-- [s11] 원문: "행정청이 아닌 원고가 산업기지개발사업의 시행으로 새로이 설치한 공공시설인 이 사건 항만시설은" -/
+  f5 : w.newPublicFacility = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
+  exact not_supplied_of_vested hf.f2 ⟨hf.f5, Or.inr ⟨hf.f4, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .building }
+    object := some .building
+    cause := some .donation
+    date := 19860130
+    publicProject := some .industrialBase
+    newPublicFacility := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

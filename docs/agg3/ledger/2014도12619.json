@@ -3253,7 +3253,7 @@
    "unproved_reason": "순환: 상고심에서 다툰 것은 조세포탈죄의 성립(부정한 행위, 손금 인정)과 포탈세액의 범위다(s12~s33). \"원심의 위와 같은 판단은 정당하고\"(s33)를 baseCrime으로 받으면 다툰 점의 답을 받는 것이 된다. 포탈죄의 성립을 사실에서 끌어내는 규칙은 없다. 본죄의 성립을 뺀 액수 요건(2004년에 기수가 된 세액의 합계가 제1호에 든다)은 부분 증명했다.",
    "partial": {
     "goal": "Meets w 1",
-    "proof": "have key : yearSum 2004 w.acts = some 2851330118 := by\n  obtain ⟨x, hx⟩ := hf.f4\n  obtain ⟨y, t, hy, ht⟩ := hf.f5\n  rw [hx] at hy ⊢\n  simp only [List.cons.injEq, and_true] at hy\n  rw [hy.2]\n  simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]\nrefine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by rw [hf.f9]; decide, 2004, hf.f7, key, by decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f3]\n  exact ⟨by decide, by decide⟩"
+    "proof": "have key : yearSum 2004 w.acts = some 2851330118 := by\n  obtain ⟨x, hx⟩ := hf.f4\n  obtain ⟨y, t, hy, ht⟩ := hf.f5\n  rw [hx] at hy ⊢\n  simp only [List.cons.injEq, and_true] at hy\n  rw [hy.2]\n  simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]\nrefine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by simp [hf.f9], 2004, hf.f7, key, by decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f3]\n  exact ⟨by decide, by decide⟩"
    },
    "consistent_proof": "refine ⟨by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], ⟨_, rfl⟩, ⟨_, 20040331, rfl, by decide⟩, by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0]⟩"
   }

@@ -22,27 +22,35 @@ namespace I1
 법원의 결론: 경정청구가 적법하지 않다(쟁점이 된 요건을 갖추지 못했다)
 [s22] 원문: "이는 국세기본법 제45조의2 제2항, 국세기본법 시행령 제25조의2에서 정한 후발적 경정청구사유에 해당한다고 볼 수 없다"
 
-**미증명** (rule_gap): 법원의 이유는 '물상보증인의 구상권은 대위변제의 효과로 생기는 것이지 경매의 대가가 아니어서, 채무자의 파산으로 구상권을 행사할 수 없게 되어도 양도소득세 과세표준·세액의 산정 근거에 변동이 없다'는 법리(s11~s14)다. 규칙에는 이 법리가 없다. 사건(채무자 파산으로 물상보증인의 구상권 행사 불능)을 옮길 Event 생성자도 없다: .debtorInsolvent는 '소득의 원인이 된 채권'의 채무자 도산인데 법원은 구상권이 그런 채권이 아니라고 했고, .other로 옮기면 Ground w가 similar ∧ AfterDue w가 되어 ¬ w.similar를 판단 전제로 받아야 하는데 그 구절은 결론 문장(s22 '시행령 제25조의2에서 정한 … 사유에 해당한다고 볼 수 없다')뿐이라 결론을 되풀이하는 순환이 된다. 그래서 판단 전제로 받지 않았다. 판결문에 경정청구일은 없다(부과처분 취소소송에서 후발적 사유를 주장한 사건).
+이 판결이 스스로 세운 법리로 증명함: surety_recourse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
+  /-- [s22] 원문: "물상보증인인 원고가 담보로 제공한 이 사건 토지가 경매절차에서 매각된 다음 채무자 주식회사 마아테크놀러지의 파산으로" -/
+  f1 : w.event = .suretyDebtorBankrupt
   /-- [s21] 원문: "2020. 6. 30. 파산이 선고되었다" -/
-  f1 : w.eventDate = some 20200630
+  f2 : w.eventDate = some 20200630
   /-- [s20] 원문: "2017. 10. 31. 원고에 대하여 2016년 귀속 양도소득세 804,929,460원을 부과하는 이 사건 처분을 하였다" -/
-  f2 : w.determined = true
+  f3 : w.determined = true
   /-- [s20] 원문: "2016년 귀속 양도소득세" -/
-  f3 : w.taxYear = some 2016
+  f4 : w.taxYear = some 2016
+
+theorem holding (w : World) (hf : Findings w) : ¬ SubsequentOk w := by
+  exact not_subsequent_of_not_ground w (by simp [Ground, hf.f1])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    event := .suretyDebtorBankrupt
     eventDate := some 20200630
     determined := true
     taxYear := some 2016 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

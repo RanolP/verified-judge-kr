@@ -49,6 +49,8 @@ inductive Suit
   | marriageCancel
   /-- 입양취소의 소. -/
   | adoptionCancel
+  /-- 인지무효확인의 소(가사소송법 제2조 제1항 가류). 기간을 정한 조문을 이 규칙은 두지 않는다. -/
+  | recogVoid
   deriving Repr, DecidableEq
 
 /-- 소를 낸 사람(사실). -/
@@ -215,6 +217,17 @@ structure World where
   interested : Prop
   /-- [평가] 내세운 취소사유에 해당한다. -/
   groundMet : Prop
+  -- 2027-01에 더한 필드. 기본값은 모두 "모름"이다.
+  /-- 민법 시행(1960. 1. 1.) 전에 양자로 할 뜻으로 신고한 날. -/
+  adoptedOn : Option Date := none
+  /-- 그 입양에 양자가 될 자의 부모 등의 동의를 얻었다고 볼 자료가 없다. -/
+  adoptConsentLacking : Option Bool := none
+  /-- 친생자가 아닌 자에 대해 인지신고를 한 날. -/
+  recogReportedOn : Option Date := none
+  /-- 신고 때 그 자가 미성년자였다. -/
+  childMinor : Option Bool := none
+  /-- 그 신고에 앞서 입양에 대한 가정법원의 허가를 받았는지. -/
+  courtPermit : Option Bool := none
 
 /-! ## 기간 계산: 민법 제157조·제159조·제160조·제161조
 
@@ -340,6 +353,7 @@ def clockOf (w : World) : Option Clock :=
     | some .adoptGrave => some .adoptGrave
     | some .adoptFraud | some .adoptDuress => some .fraud
     | _ => none
+  | some .recogVoid => none
   | none => none
 
 /-! ## 기산점 -/
@@ -509,6 +523,41 @@ def WrongDefendant (w : World) : Prop :=
 [법리] 제777조의 친족이라는 사정만으로는 부족하다(2015므8351 전원합의체). -/
 def NoInterest (w : World) : Prop :=
   (w.suit = some .nonParentage ∨ w.suit = some .parentage) ∧ w.plaintiff = some .third ∧ ¬ w.interested
+
+/-! ## 2027-01에 더한 결론 -/
+
+/-- [법리] 제3자의 정자로 하는 인공수정에 동의한 남편이 나중에 이를 번복하고 친생부인의 소를 제기하는 것은 허용되지 않는다
+(2016므2510 전원합의체). 동의가 있었는지는 법원이 인정한 사실이어야 하고, 동의가 밝혀지지 않은 경우와 친자관계를 공시·용인한
+경우는 옮기지 않았다. -/
+def ConsentBarsDenial (w : World) : Prop :=
+  w.suit = some .denial ∧ w.plaintiff = some .husband ∧ w.conception = some .donorInMarriage ∧ w.donorConsent = some true
+
+/-- 민법 시행 전의 입양을 동의가 없었다는 이유로 취소할 권리가 기간 경과로 소멸했다.
+시행 전의 입양에 민법상 취소의 원인이 있으면 민법에 따라 취소할 수 있되 취소기간은 시행일부터 센다(민법 부칙 제18조 제1항).
+제870조(부모 등의 동의)를 어긴 입양은 사유를 안 날부터 6월, 사유가 있는 날부터 1년이 지나면 취소를 청구하지 못한다
+(제정 민법 제894조). 언제 알았는지와 상관없는 1년으로 셈하므로 6월보다 늦게 선다. 입양의 효력이 있는지는 말하지 않는다. -/
+def OldAdoptionCancelLapsed (w : World) : Prop :=
+  w.adoptConsentLacking = some true ∧
+  ∃ a f, w.adoptedOn = some a ∧ a < 19600101 ∧ w.filedFrom = some f ∧ dayNum (limit 19600101 12) ≤ dayNum f
+
+/-- [법리] 사실혼 당사자 한쪽이 사망했으면 제865조·제863조를 유추적용해 생존 당사자는 검사를 상대로 과거의 사실혼관계 존부확인을
+구할 수 있다(94므1447, 81므76). 검사에게 피고적격이 있다는 것만 말한다. 확인의 이익과 기간은 말하지 않는다. -/
+def ProsecutorProper (w : World) : Prop :=
+  w.suit = some .deFactoMarriage ∧ w.defendant = some .prosecutor ∧ ∃ d, w.eventOn = some d
+
+/-- [법리: false_report_adoption] 미성년자에 대한 거짓 인지신고가 입양으로서 효력이 없어, 양친자관계존부확인의 소에 걸리는 기간을 내세울 수 없다.
+2013. 7. 1.부터 미성년자를 입양하려면 가정법원의 허가를 받아야 하고 이를 어긴 입양은 무효다(제867조 제1항, 제883조 제2호,
+법률 제11300호). 거짓 신고가 입양신고의 효력을 가지려면 제883조 각 호의 무효사유가 없어야 한다(2009다4862. 출생신고에 관한
+판결이다). 인지무효확인의 소에 다른 기간 제한이 있는지는 말하지 않는다. -/
+def AdoptiveClockOff (w : World) : Prop :=
+  w.suit = some .recogVoid ∧ w.childMinor = some true ∧ w.courtPermit = some false ∧
+  ∃ d, w.recogReportedOn = some d ∧ 20130701 ≤ d
+
+/-- [법리] 처가 낳지 않은 자를 처의 자로 신고한 호적을 두고 친자관계의 부존재확인을 구하는 소는 친생부인(적출자부인)의 소와
+성질이 달라 그 제소기간의 제한을 받지 않는다(4291민상359. 의용민법 제825조 아래의 판결이다. 4293민공561은 처가 별거 중에
+포태한 자에 관해 민법 제847조의 기간이 걸리지 않는다고 했을 뿐이어서 이 규칙의 근거로 세지 않는다). 사망을 안 날부터 세는 기간은 말하지 않는다. -/
+def DenialPeriodOff (w : World) : Prop :=
+  w.suit = some .nonParentage ∧ w.conception = some .notByWife
 
 /-! ## 혼인·입양의 취소 -/
 
@@ -723,5 +772,34 @@ theorem not_untimely_living (w : World) (hs : w.suit = some .recognition) (hd : 
   · simp [OldDenialUntimely, hs] at h
   · simp [clockOf, hs, hd] at hc
   · simp [clockOf, hs, hd] at hc
+
+/-! ### 2027-01에 더한 규칙의 반례 -/
+
+/-- 동의가 적히지 않았거나 원고가 처이면 동의를 이유로 막지 않는다. -/
+example : ¬ ConsentBarsDenial { World.base with
+    suit := some .denial, plaintiff := some .husband, conception := some .donorInMarriage } := by
+  simp [ConsentBarsDenial, World.base]
+example : ¬ ConsentBarsDenial { World.base with
+    suit := some .denial, plaintiff := some .motherWife, conception := some .donorInMarriage, donorConsent := some true } := by
+  simp [ConsentBarsDenial]
+/-- 시행일부터 1년이 되는 1961. 1. 1.까지는 소멸하지 않고 그 다음 날부터 소멸한다. -/
+def oldAdoption (f : Date) : World :=
+  { World.base with adoptedOn := some 19540729, adoptConsentLacking := some true, filedFrom := some f }
+example : ¬ OldAdoptionCancelLapsed (oldAdoption 19610101) := by
+  rintro ⟨_, a, f, _, _, hf, hd⟩
+  simp [oldAdoption] at hf; subst hf; exact absurd hd (by decide)
+example : OldAdoptionCancelLapsed (oldAdoption 19610102) := ⟨rfl, _, _, rfl, by decide, rfl, by decide⟩
+/-- 허가제가 시행되기 전의 신고이거나 허가를 받았으면 서지 않는다. -/
+example : ¬ AdoptiveClockOff { World.base with
+    suit := some .recogVoid, childMinor := some true, courtPermit := some false, recogReportedOn := some 20130630 } := by
+  simp [AdoptiveClockOff]
+example : ¬ AdoptiveClockOff { World.base with
+    suit := some .recogVoid, childMinor := some true, courtPermit := some true, recogReportedOn := some 20141224 } := by
+  simp [AdoptiveClockOff]
+/-- 상대방이 살아 있으면(사망이 적히지 않으면) 검사가 피고가 되지 않는다. 처가 낳은 자면 기간의 면제가 서지 않는다. -/
+example : ¬ ProsecutorProper { World.base with suit := some .deFactoMarriage, defendant := some .prosecutor } := by
+  simp [ProsecutorProper, World.base]
+example : ¬ DenialPeriodOff { World.base with suit := some .nonParentage, conception := some .inMarriage } := by
+  simp [DenialPeriodOff]
 
 end VJK.Civil.Parentage

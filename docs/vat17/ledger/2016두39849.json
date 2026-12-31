@@ -152,10 +152,53 @@
     "src": "s20",
     "quote": "그 매입세액은 매출세액에서 공제될 수 없다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 명의대여가 드러나 실제 수입자에게 다시 발급한 수입세금계산서의 \"납부 연월일\"이 사실과 다른지다. 누구의 납부를 납부로 보는지와 납부 연월일의 과세기간 불일치 사유가 규칙에 없다. 발급일(2013. 11. 7.)만으로 과세기간 경과 발급을 적용하면 이 다툼을 건너뛴다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "import_vat_date"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s17",
+     "quote": "명의로 중국산 남성용 의류를 수입한 거래",
+     "prop": "w.imported = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "quote": "일구상사 등의 명의로 납부된 부가가치세를",
+     "prop": "w.importVatPaidIn = some .other"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "2011년 2기분부터 2013년 1기분까지",
+     "prop": "w.lastImportPeriod = some 20131",
+     "note": "수입 거래가 속한 과세기간의 범위다. 가장 늦은 기간을 적었으므로 앞선 기간의 거래에도 같은 결론이 선다."
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "2013. 11. 7.(원심판결의 ‘2014. 11. 7.’은 오기로 보인다) 일구상사 등의 명의로 납부된 부가가치세를 원고의 기납부세액으로 공제하면서",
+     "prop": "w.ownCreditPeriod = some 20132",
+     "note": "2013. 11. 7.은 2013년 제2기다."
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "관세조사결과 명의대여 사실이 확인됨에 따라 당초 잘못 발급된 일구상사 등 명의의 수입세금계산서를 취소하고",
+     "prop": "w.byMistake = some false",
+     "note": "착오 신고가 아니라 명의대여였다."
+    }
+   ],
+   "assessments": [],
+   "goal": "ImportVatMismatch w",
+   "proof": "exact ⟨hf.f1, by simp [MistakeExcused, hf.f5], hf.f2, 20131, 20132, hf.f3, hf.f4, by decide⟩",
+   "model": "imported := some true\nimportVatPaidIn := some .other\nlastImportPeriod := some 20131\nownCreditPeriod := some 20132\nbyMistake := some false",
+   "doctrines_used": [
+    "import_vat_date"
+   ],
+   "note": "'납부 연월일이 사실과 다르다'(s20)는 판단은 전제로 받지 않았다."
   }
  ]
 }

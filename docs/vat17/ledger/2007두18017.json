@@ -216,15 +216,52 @@
     {
      "name": "f1",
      "src": "s32",
-     "quote": "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액은 과세사업과 면세사업의 공급가액이 있는 경우",
-     "prop": "Use.common ∈ w.usedFor"
+     "quote": "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로",
+     "prop": "w.runsTaxable = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s32",
+     "quote": "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로",
+     "prop": "w.runsExempt = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s32",
+     "quote": "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로",
+     "prop": "w.bothSupplied = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s32",
+     "quote": "부가가치세법 시행령 제61조 제1항에 따라 안분계산하여야 한다고 판단",
+     "prop": "w.appliedBase = some .supply",
+     "note": "원심이 적용한 기준이 무엇인지만 옮겼다."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.unitExemptUnder5 = none"
     }
    ],
-   "model": "usedFor := [Use.common]",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 공통매입세액을 공급가액 비율로 안분해야 하는지(시행령 제61조 제1항)이다. 안분 산식과 적용 요건은 규칙에 없다. 면세사업에도 쓰였다는 것만으로 증명하면 다툼과 무관하다.",
-   "same_case_doctrine": []
+   "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nbothSupplied := some true\nappliedBase := some .supply",
+   "status": "proved",
+   "same_case_doctrine": [
+    "apportion_decree"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s32",
+     "quote": "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액",
+     "prop": "w.indivisible"
+    }
+   ],
+   "goal": "ApportionedBy w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
+   "doctrines_used": [
+    "apportion_decree"
+   ]
   }
  ]
 }

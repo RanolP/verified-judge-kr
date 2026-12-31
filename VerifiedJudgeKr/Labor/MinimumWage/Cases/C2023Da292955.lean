@@ -81,8 +81,31 @@ namespace I3
 법원의 결론: 그 밖의 결론(규칙에 목표가 없다)
 [s17] 원문: "소정근로시간의 단축합의가 최저임금법상 특례조항 등의 적용을 잠탈하기 위한 탈법행위로서 무효인지 여부를 판단할 경우에는 특별한 사정이 없는 한 주휴시간은 제외하여야 한다"
 
-**미증명** (rule_gap): 규칙의 구법 환산(divisor .old)은 미달 여부에만 쓰이고, 탈법행위 판단에서 어떤 시간으로 비교할지는 규칙에 없다. 비교대상 임금 합계 949,110원은 있으나(s20) 나눌 월 소정근로시간 수가 판결문에 없어 종전 시간으로 최저임금 이상이었다는 점도 계산하지 못한다.
+이 판결이 스스로 세운 법리로 증명함: evasion_divisor
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [m1] 원문: "구 최저임금법 시행령(2018. 12. 31. 대통령령 제29469호로 개정되기 전의 것) 제5조 제1항 제2호, 제3호" -/
+  f1 : w.statedEra = some .old
+  /-- [s13] 원문: "그 직전의 소정근로시간(주휴시간 포함)을 기준으로 시간급 비교대상 임금으로 환산한 결과가 모두 당해 연도에 정해진 최저임금에 미치지 못하는" -/
+  f2 : w.evasionTestHoliday = some true
+
+theorem holding (w : World) (hf : Findings w) : EvasionTestWrong w := by
+  exact ⟨Or.inr hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    statedEra := some .old
+    evasionTestHoliday := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

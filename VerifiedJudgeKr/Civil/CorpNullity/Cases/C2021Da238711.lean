@@ -97,21 +97,41 @@ namespace I3
 법원의 결론: 경합하는 양수인·압류채권자가 앞선다
 [s30] 원문: "원고가 위 29,500주 중 7,500주를 양수하였다면 이 사건 주식가압류의 효력은 위 7,500주에도 미친다"
 
-**미증명** (rule_gap): 이 쟁점에서 다툰 것은 가압류의 효력이 목적물 전부에 미치는지 일부에만 미치는지이고, 법원은 그 범위를 이유로 결론을 냈다. 규칙은 송달의 앞뒤만 본다. 원고의 통지가 적법한 대항요건인지는 이 판결의 다른 쟁점에서 다툰 점이라 perfectedOn도 받지 않았다.
+이 판결이 스스로 세운 법리로 증명함: attachment_before_notice, attachment_whole
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 주식가압류 결정을 받았고, 위 결정은 제3채무자인 피고에게 2017. 5. 23. 송달되었다" -/
   f1 : w.rivalOn = some 20170523
+  /-- [s10] 원문: "소외 1은 주권이 발행되지 않은 피고 주식 29,500주를 보유하고 있었다" -/
+  f2 : w.certIssued = some false
+  /-- [s13] 원문: "피고는 소외 1에 대한 채권자로서, 3억 원을 청구금액으로 하여 위 29,500주 전부에 대하여 이 사건 주식가압류 결정을 받았고" -/
+  f3 : w.rivalIsTransferee = some false
+  /-- [s13] 원문: "위 29,500주 전부에 대하여 이 사건 주식가압류 결정을 받았고" -/
+  f4 : w.attachedWhole = some true
+  /-- [s11] 원문: "위 29,500주 중 7,500주를 양수하는 내용의 이 사건 주식 양도양수계약을 체결하였다" -/
+  f5 : w.boughtFromAttached = some true
+  /-- [s14] 원문: "원고는 피고에게 이 사건 주식 양도양수계약 사실을 내용증명우편으로 통지하였고, 위 통지는 피고에게 2017. 8. 14. 송달되었다" -/
+  f6 : w.noticeArrivedOn = some 20170814
+
+theorem holding (w : World) (hf : Findings w) : AttachmentReaches w := by
+  exact ⟨hf.f2, hf.f3, hf.f4, hf.f5, _, _, hf.f1, hf.f6, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rivalOn := some 20170523 }
+    certIssued := some false
+    rivalOn := some 20170523
+    rivalIsTransferee := some false
+    attachedWhole := some true
+    boughtFromAttached := some true
+    noticeArrivedOn := some 20170814 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

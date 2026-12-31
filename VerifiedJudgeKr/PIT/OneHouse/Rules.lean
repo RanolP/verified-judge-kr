@@ -98,6 +98,40 @@ inductive How
   | rural
   deriving Repr, DecidableEq
 
+/-- 상속에서 피상속인이 상속인에게 누구였는지(사실). -/
+inductive Decedent
+  /-- 상속인의 법률상 배우자. -/
+  | spouse
+  /-- 상속인(또는 그 배우자)의 직계존속. -/
+  | ascendant
+  /-- 그 밖의 사람. -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 여러 상속인이 1주택을 공동으로 상속한 경우의 상속인 한 사람(사실). -/
+structure CoHeir where
+  /-- 상속지분(모든 상속인의 분모를 같게 했을 때의 분자). -/
+  share : Nat
+  /-- 이 사람이 양도자 본인이다. -/
+  self : Bool
+  /-- 그 공동상속주택에 거주한다. -/
+  resident : Bool
+  /-- 호주승계인이다. -/
+  headHeir : Bool
+  /-- 지분이 가장 큰 상속인 가운데 최연장자다. -/
+  eldest : Bool
+  deriving Repr, DecidableEq
+
+/-- 양도 주택을 취득한 상속(사실). -/
+structure Estate where
+  /-- 피상속인. -/
+  decedent : Decedent
+  /-- 상속개시 당시 상속인 자신이 가지고 있던 주택의 수. -/
+  heirHouses : Nat
+  /-- 상속개시 당시 피상속인이 가지고 있던 주택의 수. -/
+  decedentHouses : Nat
+  deriving Repr, DecidableEq
+
 /-- 양도자 세대(또는 세대인지가 다투어진 사람)가 가진 다른 자산 하나. -/
 structure Holding where
   kind : Kind := .house
@@ -121,6 +155,10 @@ structure Holding where
   bothAdjusted : Bool := false
   /-- 상속받은 주택이면, 상속개시 당시 상속인과 피상속인이 1세대였다. -/
   decedentSameHousehold : Bool := false
+  /-- 상속받은 주택이면, 피상속인이 누구였는지. 판결문에 없으면 `none`. -/
+  decedent : Option Decedent := none
+  /-- 수도권 밖의 읍·면 등에 있는 농어촌주택이라고 판결문이 인정했다(제155조 제7항이 문제될 수 있는 주택). -/
+  ruralHouse : Bool := false
   /-- 제155조 제8항: 부득이한 사유로 취득한 수도권 밖 주택. -/
   unavoidableHouse : Bool := false
   /-- 제155조 제6항 제1호의 지정문화재(국가지정유산 등) 주택. 등록문화재는 `registeredHeritage`다. -/
@@ -233,6 +271,20 @@ structure World where
   coexistLease : Prop
   /-- 양도 주택의 매매계약·계약금 지급(증빙 확인)이 그 지역의 조정대상지역 공고일 이전이다. -/
   contractBeforeDesignation : Bool
+  -- 2027-01 규칙 추가(사실 필드)
+  /-- 같은 1세대의 세대원이 양도 주택을 먼저 취득해 가지고 있다가 양도자에게 증여 등으로 넘겼고, 그 세대원의 취득일부터
+  양도일까지 양도자와 그 세대원이 1세대를 이루어 온 경우, 그 세대원의 취득일. 그런 인정이 없으면 `none`. -/
+  memberAcquired : Option Date
+  /-- 1주택의 위치를 특정해 둘 이상으로 나누어 양도하면서 먼저 양도한 부분이다(지분만 양도한 것은 아니다). -/
+  splitSale : Bool
+  /-- 나누어 양도하고 남은 부분에 주택 부분이 있다. -/
+  dwellingRemains : Bool
+  /-- 양도 주택이 여러 사람이 공동으로 상속한 1주택이면 그 상속인들. 아니거나 판결문에 없으면 `[]`. -/
+  coHeirs : List CoHeir
+  /-- 양도 주택을 상속으로 취득했으면 그 상속. -/
+  estate : Option Estate
+  /-- 쟁점 토지(주택의 부수토지)의 취득일. `acquired`는 주택의 취득일이다. -/
+  landAcquired : Option Date
 
 /-! ## 조문 버전
 
@@ -462,8 +514,30 @@ def MergeOk (w : World) (o : Holding) : Prop :=
      (On w 21301 20090204 ∧ Off w 28637 20180213 ∧ t ≤ plusYears m 5) ∨
      (On w 28637 20180213 ∧ t ≤ plusYears m 10))
 
+/-- 요건을 옮기지 않은 특례의 적용 여부(`specialApplies`, 평가)에, 조문과 판례가 적용을 배제하는 경우를 더한 것이다.
+* 다른 자산이 조합원입주권인데 양도 자산도 조합원입주권이면 적용될 특례가 없다. 시행령 제156조의2는 "그 주택을 양도하는 경우"만
+  정한다(제2항~제11항). 입주권 양도에는 구 제155조 제16항·제17항(현행 법 제89조 제1항 제4호)만 있다.
+* 상속개시 당시 피상속인과 상속인이 1세대였으면 상속주택(제155조 제2항)·공동상속주택(제3항) 특례를 적용하지 않는다:
+  영 제22034호(2010. 2. 18.)가 더한 제2항 단서와 이를 준용하는 제3항, [법리] 2023두53799 s14.
+  - 단서의 예외는 직계존속을 동거봉양하려고 합친 경우다. 그래서 피상속인이 직계존속이거나 누구인지 모르면 `specialApplies`에 맡긴다.
+    2023두53799는 그 밖의 "특별한 사정"도 유보했으나 내용을 말하지 않아 옮기지 않았다.
+  - 배우자는 그 사실만으로 1세대를 구성한다([법리] 97누19465).
+  - 상속과 무관한 다른 특례(농어촌주택 제7항, 장기임대, 문화재, 부득이한 사유의 주택, 입주권·분양권)가 문제되는 자산은 배제하지 않는다. -/
+@[simp] def SpecialGate (w : World) (o : Holding) : Prop :=
+  match o.kind, o.decedent with
+  | .memberRight, _ => w.specialApplies o ∧ w.subject ≠ .memberRight
+  | .house, some .spouse =>
+      w.specialApplies o ∧ (Off w 22034 20100218 ∨ o.how ≠ .inherited ∨ o.ruralHouse = true ∨ o.longRental = true ∨
+        o.heritage = true ∨ o.registeredHeritage = true ∨ o.unavoidableHouse = true)
+  | .house, some .other =>
+      w.specialApplies o ∧ (o.decedentSameHousehold = false ∨ Off w 22034 20100218 ∨ o.how ≠ .inherited ∨
+        o.ruralHouse = true ∨ o.longRental = true ∨ o.heritage = true ∨ o.registeredHeritage = true ∨
+        o.unavoidableHouse = true)
+  | _, _ => w.specialApplies o
+
 /-- 이 파일이 요건을 옮기지 않은 특례(상속·공동상속·농어촌·귀농주택, 입주권·분양권 특례).
-판결문이 그 자산을 상속·귀농주택이나 입주권·분양권으로 인정한 경우에만 문제된다. 적용 여부는 `specialApplies`(평가)다. -/
+판결문이 그 자산을 상속·귀농주택이나 입주권·분양권으로 인정한 경우에만 문제된다. 적용 여부는 `specialApplies`(평가)이고,
+조문·판례가 적용을 배제하는 경우는 `SpecialGate`가 뺀다. -/
 def SpecialOk (w : World) (o : Holding) : Prop :=
   (o.how = .inherited ∨ o.how = .rural ∨ o.kind = .memberRight ∨ o.kind = .presale ∨
     -- 장기임대주택과 거주주택(영 제23218호 부칙 제2조: 2011. 10. 14. 이후 양도분, 거주주택 2년 거주).
@@ -475,7 +549,7 @@ def SpecialOk (w : World) (o : Holding) : Prop :=
     -- 등록문화재 주택: 영 제17825호로 추가(부칙 제4조: 2003. 1. 1. 이후 양도분).
     (o.registeredHeritage = true ∧ On w 17825 20030101) ∨
     -- 부득이한 사유의 수도권 밖 주택: 영 제21138호 신설(부칙 제2조: 2008. 11. 28. 이후 양도분). 해소 후 3년 등은 `specialApplies`.
-    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ w.specialApplies o
+    (o.unavoidableHouse = true ∧ On w 21138 20081128)) ∧ SpecialGate w o
 
 /-- 양도일 현재 1주택이거나, 특례로 1주택으로 본다.
 조합원입주권 양도에는 "양도일 현재 다른 주택이 없는 경우"(구 제155조 제16항)와
@@ -677,6 +751,83 @@ def HighPrice (w : World) : Prop :=
 def ExcessOnly (w : World) : Prop :=
   OneHouse w ∧ HighPrice w
 
+/-! ## 본문과 따로 두는 규칙 (2027-01 추가)
+
+아래 술어는 `OneHouse`·`¬ OneHouse`와 따로 읽는다. `¬ OneHouse w`는 `OneHouseByHousehold w`나
+`DeemedOwnerOther w`가 아니라는 것까지 말하지 않고,
+`OneHouse w`는 `SplitSoldFirst w`·`LandShort w`·`RightSaleDenied w`가 아니라는 것까지 말하지 않는다(고급주택·겸용주택과 같은 약속). -/
+
+/-- [법리] 1세대 1주택의 소유·거주요건은 1세대를 단위로 본다. 세대원 사이의 증여 등으로 소유자가 달라져도 그 전후를 통하여 1세대를
+구성하는 이상 소유자별로 따로 보지 않는다(94누15530 s8, 원심의 법리를 대법원이 옳다고 했다. 구 시행령 제15조 제1항).
+그래서 먼저 가진 세대원의 취득일을 취득일로 하여 본문 요건을 본다. 그 판결이 적용한 구 시행령(영 제14467호 전)에만 둔다. -/
+def OneHouseByHousehold (w : World) : Prop :=
+  Off w 14467 19950101 ∧ ∃ a, w.memberAcquired = some a ∧ OneHouse { w with acquired := some a }
+
+/-- 1주택을 둘 이상으로 나누어 양도한 경우 먼저 양도하는 부분의 주택은 1세대1주택으로 보지 않는다
+(구 시행규칙 제6조 제2항 본문 후단, 시행규칙 제72조 제2항 본문 후단). 1994. 7. 1., 1995. 5. 3., 2000. 4. 3. 판과 현행에서 확인했다.
+* [법리] 남는 건물에 주택 부분이 있는 한 그렇다(80누165, 84누553; 97누19199 s8).
+* 단서: 공익사업용으로 협의매수·수용되는 경우는 제외한다(1993. 3. 2. 신설). 그 전 양도분에는 이 규칙을 두지 않는다. -/
+def SplitSoldFirst (w : World) : Prop :=
+  w.subject = .house ∧ w.splitSale = true ∧ w.dwellingRemains = true ∧ w.expropriated = false ∧
+    ∃ t, w.transfer = some t ∧ 19930302 ≤ t
+
+/-- 상속인 가운데 지분이 가장 크다. -/
+def MaxShare (l : List CoHeir) (h : CoHeir) : Prop := h ∈ l ∧ ∀ k, k ∈ l → k.share ≤ h.share
+
+/-- 공동상속주택의 소유자로 보는 상속인: 지분이 가장 큰 상속인. 둘 이상이면 그 가운데 당해 주택에 거주하는 자, 호주승계인,
+최연장자의 순서(구 시행령 제15조 제14항, 영 제13896호 신설). -/
+def DeemedOwner (l : List CoHeir) (h : CoHeir) : Prop :=
+  MaxShare l h ∧
+    ((∀ k, MaxShare l k → k = h) ∨
+     (h.resident = true ∧ ∀ k, MaxShare l k → k.resident = true → k = h) ∨
+     ((∀ k, MaxShare l k → k.resident = false) ∧ h.headHeir = true) ∨
+     ((∀ k, MaxShare l k → k.resident = false ∧ k.headHeir = false) ∧ h.eldest = true))
+
+/-- 양도한 공동상속주택의 소유자로 보는 사람이 양도자가 아니다. 이때 양도자를 그 주택과 다른 주택을 가진 2주택자로 볼 수 없다.
+구 시행령 제15조 제14항(영 제13896호, 1993. 5. 27. ~ 영 제14467호 전).
+[법리] 이 규정은 공동상속주택 외의 다른 주택을 양도할 때만이 아니라 공동상속주택 자체를 양도할 때에도 적용된다(97누13306 s8).
+영 제14860호 뒤의 제155조 제3항은 "외의 다른 주택을 양도하는 때"로 한정하므로 여기에 넣지 않는다.
+주택 수를 세는 규칙(`Counts`·`Alone`)에는 반영하지 않았다: 이 술어가 서는 양도에서는 `¬ OneHouse w`를 과세의 근거로 쓰지 않는다. -/
+def DeemedOwnerOther (w : World) : Prop :=
+  On w 13896 19930527 ∧ Off w 14467 19950101 ∧ w.subject = .house ∧
+    ∃ h, DeemedOwner w.coHeirs h ∧ h.self = false
+
+/-- 법 제89조 제2항 본문(법률 제7837호): 1세대가 주택과 조합원입주권을 보유하다가 그 주택을 양도하면 제1항의 비과세를 적용하지 않는다.
+2006. 1. 1. 이후 관리처분계획이 인가된 것부터이고(부칙 제12조 제1항) 사업시행인가일은 묻지 않는다(`IsHouse`).
+같은 항 단서(시행령 제156조의2의 특례)는 따로 본다: 단서에 해당하지 않는다는 것까지 말하지 않는다. -/
+def RightDenied (w : World) : Prop :=
+  w.subject = .house ∧ LawOn w 7837 20060101 ∧ ∃ o, o ∈ w.others ∧ o.kind = .memberRight ∧ Counts w o
+
+/-- 양도일 현재 다른 조합원입주권이 있어, 구 제155조 제16항으로 조합원입주권의 양도를 1세대1주택으로 볼 수 없다.
+[법리] 제16항의 "양도일 현재 다른 주택이 없는 경우"는 다른 주택뿐 아니라 다른 조합원입주권도 없는 경우를 말한다(2010두13807 s39).
+그 판결이 해석한 판(영 제15969호 신설부터 영 제18850호, 2005. 5. 31. 개정 전)에만 둔다. 부칙 제4조로 종전 규정이 적용되는 양도는
+`decreeBefore`가 18850이다. 다른 입주권의 인가일은 묻지 않는다(법 제89조 제2항으로 주택 수에 넣는 `IsHouse`와 다른 규칙이다). -/
+def RightSaleDenied (w : World) : Prop :=
+  On w 15969 19990101 ∧ Off w 18850 20050531 ∧ w.subject = .memberRight ∧
+    ∃ o t, o ∈ w.others ∧ o.kind = .memberRight ∧ InHousehold w o ∧ w.transfer = some t ∧ o.heldAt t
+
+/-- 상속개시 당시 상속인의 1세대가 가진 주택의 수. 배우자는 그 사실만으로 1세대를 구성하므로([법리] 97누19465) 피상속인이 배우자면
+그의 주택도 센다. 그 밖의 피상속인은 같은 세대였는지를 여기서 정하지 않고 세지 않는다. -/
+def Estate.householdHouses (e : Estate) : Nat :=
+  match e.decedent with
+  | .spouse => e.heirHouses + e.decedentHouses
+  | _ => e.heirHouses
+
+/-- 상속받은 주택을 1세대1주택으로 보는 구 제155조 제2항(영 제17825호 전)의 요건 "1주택을 소유한 1세대(상속개시일 현재 무주택세대를
+포함한다)가 상속에 의하여 … 취득한 경우"에 해당하지 않는다: 상속개시 당시 이미 1세대가 2주택 이상을 가지고 있었다.
+문언은 영 제15604호·제15969호·제16664호·제17456호·제17751호 판에서 확인했고, 규칙은 2000. 1. 1. 이후 양도분에만 둔다.
+다른 특례(제7항 등)가 적용되지 않는다는 뜻은 아니다. -/
+def InheritedSaleBarred (w : World) : Prop :=
+  On w 16664 20000101 ∧ Off w 17825 20030101 ∧ w.subject = .house ∧
+    ∃ e, w.estate = some e ∧ 2 ≤ e.householdHouses
+
+/-- [법리] 구 시행령 제15조 제1항 본문의 "1개의 주택을 소유하고 1년 이상 거주"는 주택과 부수토지를 각 1년 이상 소유하고 1년 이상
+거주하는 것을 말한다. 주택을 1년 이상 소유했어도 1년 이상 소유하지 않은 토지의 양도소득은 비과세가 아니다(91누5693 s14).
+거주기간이 1년이던 판(영 제11156호 ~ 영 제12509호 전)에만 둔다. 거주기간 제한의 단서(`Excused`)와의 관계는 그 판결이 말하지 않았다. -/
+def LandShort (w : World) : Prop :=
+  On w 11156 19830701 ∧ Off w 12509 19880825 ∧ w.subject = .land ∧
+    ∃ a t, w.landAcquired = some a ∧ w.transfer = some t ∧ t < plusYears a 1
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 다른 자산이 인정되지 않았으면 양도일 현재 1주택이다. -/
@@ -774,6 +925,12 @@ def World.base : World where
   appurtenant := True
   coexistLease := False
   contractBeforeDesignation := false
+  memberAcquired := none
+  splitSale := false
+  dwellingRemains := false
+  coHeirs := []
+  estate := none
+  landAcquired := none
 
 /-! ## 경계일 검사: 영 제12509호 부칙 제3항(시행일 1988. 8. 25.부터 6월 이내) -/
 

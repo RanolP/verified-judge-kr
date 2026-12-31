@@ -22,27 +22,29 @@ namespace I1
 법원의 결론: 주채무의 감소가 보증채무에도 미친다
 [s38] 원문: "주채무자의 변제 등으로 주채무가 일부 소멸하는 경우 보증인의 변제액 산정에 관한 법리를 오해하여"
 
-**미증명** (rule_gap): 다툰 점은 보증인 자신의 회생계획으로 보증채무가 감면된 뒤에도 주채무자의 변제로 줄어든 주채무가 변제의무의 한도가 되는지다. 법원은 일부보증과 비슷하다는 법리로 답했는데 규칙은 보증인의 회생계획을 다루지 않는다. 주채무자 쪽의 변제가 회생계획의 예외에 들지 않는다는 것만 증명한다.
+이 판결이 스스로 세운 법리로 증명함: guarantor_plan_cap
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "담보권을 실행하여 747,619,820원(이하 ‘주채무자의 변제 등 금액’이라 한다)을 회수하였다" -/
-  f1 : w.cut = .satisfied
+  /-- [s13] 원문: "원고의 회생절차에서 2015. 1. 22. 인가된 회생계획" -/
+  f1 : w.guarantorPlanOn = some 20150122
+  /-- [s17] 원문: "피고는 2016. 12. 29. 피보험자인 엘지유플러스에 보험금 1,301,500,000원을 지급하였고, 이후 주채무자인 케이사이니지에 대한 담보권을 실행하여 747,619,820원(이하 ‘주채무자의 변제 등 금액’이라 한다)을 회수하였다" -/
+  f2 : w.debtPaidFrom = some 20161229
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ PlanException w := by
-  exact not_planException w (by rw [hf.f1]; decide) (by rw [hf.f1]; decide)
+theorem holding (w : World) (hf : Findings w) : GuarantorPlanCapped w := by
+  exact ⟨20150122, 20161229, hf.f1, hf.f2, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    cut := .satisfied }
+    guarantorPlanOn := some 20150122
+    debtPaidFrom := some 20161229 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -107,6 +107,14 @@ structure Comparable where
   unrelated : Bool := true
   deriving Repr, DecidableEq
 
+/-- 비상장회사의 과거 실적이 앞날의 실적을 대신하지 못하게 만드는 조직 변경(사실). -/
+inductive Restructure
+  /-- 합병. -/
+  | merger
+  /-- 완전모회사가 자회사를 청산하면서 그 모든 자산·부채를 그대로 승계했다(합병 절차는 밟지 않았다). -/
+  | wholeSubAbsorbed
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
 structure World where
@@ -174,6 +182,19 @@ structure World where
   electedWeighted : Bool
   /-- 대여기간이 5년을 넘는 등 제89조 제3항 제1호의2에 해당한다. -/
   over5y : Bool
+  -- 비교 단위와 평가 방법(2027-01 추가. `none`은 모름)
+  /-- 그 대금·대여금에 이자에 관한 약정이 있다. -/
+  interestAgreed : Option Bool
+  /-- 여러 자산으로 이루어진 사업(또는 사업부문) 전체를 하나의 계약으로 한꺼번에 양도·양수했다(자산별로 가격을 나누어 정했는지는 묻지 않는다).
+  자산 여럿을 한 계약서로 팔았다는 것만으로는 쓰지 않는다. -/
+  bundleDeal : Option Bool
+  /-- 과세관청이 그 가운데 일부 자산의 가액만 떼어 시가와 비교해 부인했다. -/
+  partCompared : Option Bool
+  /-- 주식 발행회사(비상장)가 거친 조직 변경과 그 날. -/
+  restructure : Option Restructure
+  restructureDate : Option Date
+  /-- 과세관청이 주식의 가액을 1주당 순손익가치(최근 3년간 순손익액의 가중평균액을 기초로 한 것)로 평가했다. -/
+  earningsValued : Option Bool
   -- 평가적 원시 술어
   /-- [평가][법리] 거래에 경제적 합리성이 있다(건전한 사회통념·상관행에 비추어 비정상적이지 않다). -/
   rational : Prop
@@ -525,6 +546,38 @@ def Excepted (w : World) : Prop :=
 def Denied (w : World) : Prop :=
   Related w ∧ TypeMet w ∧ ¬ w.rational
 
+/-! ## 부인의 근거 하나를 막는 규칙 (2027-01 추가)
+
+모두 약한 목표다. 과세관청이 든 근거 하나가 서지 않는다는 것만 말하고, 다른 근거로도 부인할 수 없다는 것(`¬ Denied`)은 말하지 않는다. -/
+
+/-- 구 시행령 제47조 제2항 단서의 대여다: 법인 또는 사업을 하는 개인에게 상환기한을 정해 당좌대월이자율 이상으로 이자를 받기로 하고
+금전을 대여했다. [법리] 이 약정이 있으면 인정이자를 계산하지 않고, 그 뒤 당좌대월이자율이 올라도 같다(2005두9415, 2006두1647).
+단서의 시기(제13541호 이후)와 요건은 `OverdraftAgreed`에 있다. -/
+def LoanProviso (w : World) : Prop :=
+  OldDecree w ∧ w.form = .lending ∧ OverdraftAgreed w
+
+/-- 구 시행령 제47조(대통령령 제13541호로 개정되기 전)의 인정이자 규정을 적용할 수 없다. [법리] 이 규정은 무상으로 금전을 대여한 것으로
+볼 수 있는 경우의 것이어서 이자에 관한 약정이 있으면 적용될 여지가 없다(95누3589). 약정이율이 너무 낮아 제46조 제2항 제7호에 해당하는지는
+따로 본다. 제13541호부터는 제47조가 저율 대여도 정하므로 이 규칙을 쓰지 않는다. -/
+def Art47Inapplicable (w : World) : Prop :=
+  decreeLacks w 13541 ∧ (w.form = .lending ∨ w.form = .nonCollection) ∧ w.interestAgreed = some true
+
+/-- 비교 단위가 잘못됐다. [법리] 여러 자산을 포괄적으로 거래했으면 자산별로 거래가격과 시가를 비교할 것이 아니라 전체 거래가격과 전체 시가를
+비교해야 하고(95누13296, 2013두10335), 자산별로 가격을 나누어 정했는지는 묻지 않는다(95누13296, 99두1731).
+포괄적 거래인지는 사정을 보아 정하므로(99두1731) 사업이나 사업부문 전체를 넘긴 경우(95누13296의 "사업 일체")로 좁혔다.
+2013두10335는 "원칙적으로"라고 했다. 전체로 비교하면 고가·저가인지는 말하지 않는다. -/
+def UnitMismatch (w : World) : Prop :=
+  (w.form = .purchase ∨ w.form = .transfer) ∧ w.bundleDeal = some true ∧ w.partCompared = some true
+
+/-- 비상장주식을 순손익가치로 평가한 것을 시가로 쓸 수 없다. 평가기준일 전 3년 안에 합병이 있었으면 최근 3년간의 순손익액으로 평가하지 않는다
+(구 상속세 및 증여세법 시행규칙 제17조의3 제1항 제3호, 2001. 4. 3. 신설. 2003. 12. 31. 개정 전까지만 옮겼다. 조문의 기간은 3년이 되는 날이 속하는
+사업연도 개시일부터라 조금 더 길다). [법리] 완전모회사인 비상장회사가 자회사를 청산하여 모든 자산·부채를 그대로 승계한 때도
+특별한 사정이 없는 한 같다(2014두14228). 평가기준일은 거래일(`actDate`)로 본다. -/
+def EarningsValueBarred (w : World) : Prop :=
+  w.asset = .unlistedShare ∧ w.earningsValued = some true ∧ 20010403 ≤ w.actDate ∧ w.actDate < 20040101 ∧
+    (w.restructure = some .merger ∨ w.restructure = some .wholeSubAbsorbed) ∧
+    ∃ d, w.restructureDate = some d ∧ d ≤ w.actDate ∧ w.actDate ≤ d + 30000
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 경제적 합리성이 있으면 부인하지 않는다. -/
@@ -576,6 +629,12 @@ def World.base : World where
   electedOverdraft := false
   electedWeighted := false
   over5y := false
+  interestAgreed := none
+  bundleDeal := none
+  partCompared := none
+  restructure := none
+  restructureDate := none
+  earningsValued := none
   rational := False
   ownPurpose := False
   noYield := False

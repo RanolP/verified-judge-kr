@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s21] 원문: "주주들이 임시의장을 선출하여 총회를 진행한 것은 적법하다고 할 것이므로"
 
-**미증명** (rule_gap): 의장이 주주들의 의사에 반해 자진 퇴장하면 총회가 끝난 것이 아니고 남은 주주들이 임시의장을 뽑아 한 결의도 적법하다는 법리가 규칙에 없다. 의결권 대리행사 위임의 하자, 의사진행 방해가 없다는 판단은 다툰 점에 대한 결론이라 전제로 받지 않았다.
+이 판결이 스스로 세운 법리로 증명함: chair_replaced
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고 회사는 1999. 3. 27. 제39차 정기주주총회(이하 '이 사건 주주총회'라고 한다)를 개최한 바 있고" -/
   f1 : w.meetingDate = some 19990327
@@ -39,15 +39,18 @@ structure Findings (w : World) : Prop where
   f5 : w.matter = some .directorElection
   /-- [s8] 원문: "피고 회사는 1999. 3. 27. 제39차 정기주주총회(이하 '이 사건 주주총회'라고 한다)를 개최한 바 있고" -/
   f6 : w.held = some true
+  /-- [s10] 원문: "'적대적 M&A 문제가 해결될 때까지 회의를 연기하겠다'고 일방적으로 선언하고 퇴장하였으나" -/
+  f7 : w.chairLeft = some true
+  /-- [s10] 원문: "594,015주의 주주가 속회를 결의하여 임시의장으로 시그마창투의 대표이사인 소외 5(현재 피고 회사의 대표이사)를 선출하고 회의를 진행하여" -/
+  f8 : w.remainingContinued = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : QuorumMet w ∧ w.held ≠ some false := by
-  refine ⟨⟨19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩, by simp [hf.f6]⟩
+theorem holding (w : World) (hf : Findings w) : ChairReplaced w ∧ QuorumMet w := by
+  refine ⟨⟨hf.f7, hf.f8⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩
   simp only [Meets, level, base]
   rw [if_neg (by decide)]
   omega
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -57,10 +60,12 @@ def model : World :=
     present := some 549015
     votesFor := some 549015
     matter := some .directorElection
-    held := some true }
+    held := some true
+    chairLeft := some true
+    remainingContinued := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -74,8 +79,31 @@ namespace I2
 법원의 결론: 문제된 의결권을 행사할 수 있다
 [s13] 원문: "의결권을 대리행사하는 경우에는 위 규정이 유추적용되지 않는다고 판단하여 이 점에 관한 원고의 주장을 모두 배척하였는바"
 
-**미증명** (rule_gap): 다른 회사 주식의 10분의 1을 넘는 의결권을 대리행사할 권한을 얻은 때 제342조의3의 통지의무가 유추적용되는지에 관한 규칙이 없다. 상호주(CrossHeld)는 시그마창투와 피고 회사의 주식 보유 관계에 관한 것인데 피고 회사가 시그마창투 주식을 가졌는지는 적혀 있지 않다.
+이 판결이 스스로 세운 법리로 증명함: proxy_not_acquisition
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "이 사건에서와 같이 특정 주주총회에 한정하여 각 주주들로부터 개별안건에 대한 의견을 표시하게 하여 의결권을 위임받아 의결권을 대리행사하는 경우" -/
+  f1 : w.proxyForMeeting = some true
+  /-- [s9] 원문: "이 사건 주주총회의 개별안건에 대한 찬·부의 의견을 표시할 수 있는 위임장에 주주들의 의견을 기재하도록 하여 의결권의 대리행사를 권유한 결과 위 111명의 주주로부터 의결권 대리행사를 위임받았다" -/
+  f2 : w.proxyWithViews = some true
+
+theorem holding (w : World) (hf : Findings w) : ProxyNotAcquisition w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    proxyForMeeting := some true
+    proxyWithViews := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

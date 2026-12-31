@@ -21,9 +21,30 @@ namespace I1
 
 법원의 결론: 소수주주의 총회 소집을 허가할 수 없다
 [s10] 원문: "회의목적사항으로 기재한 내용은 상법 및 특별항고인의 정관에서 정한 주주총회 결의사항에 포함되어 있지 않으므로"
-
-**미증명** (rule_gap): 목적사항이 총회의 권한에 속하는지(agendaInPower)가 바로 이 사건의 쟁점이고, 이를 말하는 구절은 법원이 법리를 적용한 결론(s10)뿐이다. 소명된 원자 사실은 목적사항이 '대표이사 해임 및 후임 대표이사 선임'이라는 것과 정관의 총회 결의사항에 그것이 없다는 것(s9)인데, 이를 따로 적을 필드와 대표이사 선임은 원칙적으로 이사회 권한이라는 규칙(제389조)이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "신청인이 임시주주총회소집허가 신청을 하면서 회의목적사항으로 ‘대표이사 해임 및 후임 대표이사 선임결의 건’을 기재한 사실" -/
+  f1 : w.agendaRep = some true
+  /-- [s9] 원문: "특별항고인의 정관상 주주총회 결의사항에 ‘대표이사 선임·해임’이 포함되지 않은 사실" -/
+  f2 : w.charterGivesRep = some false
+
+theorem holding (w : World) (hf : Findings w) : AgendaBarred w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    agendaRep := some true
+    charterGivesRep := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

@@ -459,15 +459,41 @@
      "quote": "2006. 12. 21. 남양주시 진접읍 부평리 579 외 17필지",
      "prop": "w.schoolApproval = some 20061221",
      "note": "승인이 두 번(2006. 12. 21., 2006. 12. 22.)이라 앞의 것만 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "원고는 2009. 3. 31. 남양주교육청과의 사이에 부평초등학교의 시설규모를 종전의 24학급 규모에서 12학급 규모로 변경하는 내용의 ‘부평초등학교 설립 및 기부채납 협약서’(갑 제6호증의 19)을 다시 작성하였다",
+     "prop": "w.freeSupplyAgreed = some 20090331",
+     "note": "처음의 협약은 2008. 3. 10.이고 이것이 마지막 협약이다(s75)."
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "2010. 3. 23. 원고 명의로 소유권보존등기를 마침과 동시에 경기도 명의로 소유권이전등기를 마쳐줌으로써 기부채납협약을 이행하였다",
+     "prop": "w.freeSupplyDone = some 20100323",
+     "note": "거부처분 뒤의 이행이다. 시행일 전에 무상공급을 마친 경우가 아님을 말한다."
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "피고 남양주시장은 2009. 9. 28.",
+     "prop": "w.exemptionDecided = some 20090928",
+     "note": "법원이 환급 신청(2009. 8. 31.)에 대한 거부처분으로 보았다(s61)."
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 부과 자체는 당초 적법했다고 보고, 부과 뒤 학교시설을 무상공급하기로 한 데에 제5조 제4항 제4호의 필요적 면제를 적용해 환급 거부가 위법하다고 했다. 규칙에는 학교용지 기부채납(제1호)만 있고 학교시설 무상공급(제4호)과 부과 뒤의 면제·환급이 없다. 학교 건물의 기부채납을 schoolSiteDonated로 옮기면 구절보다 더 말하게 된다.",
-   "model": "schoolApproval := some 20061221",
-   "note": "정확히는 \"부과할 수 없다\"가 아니라 \"면제하여 환급하여야 한다\"는 결론이다. goals에서 가장 가까운 school_no로 적었다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "free_supply_agreement"
+   ],
+   "status": "proved",
+   "model": "schoolApproval := some 20061221\nfreeSupplyAgreed := some 20090331\nfreeSupplyDone := some 20100323\nexemptionDecided := some 20090928",
+   "note": "정확히는 \"부과할 수 없다\"가 아니라 \"면제하여 환급하여야 한다\"는 결론이다. goals에서 가장 가까운 school_no로 적었다. 2027-01 규칙 추가: 제5조 제4항 제4호의 필요적 면제 사유가 있다는 것만 증명한다(약한 목표). 신설된 조항을 시행일 뒤의 거부처분에 적용한다는 것은 법원이 여러 시점을 함께 들어 판단했는데(s70·s71), 규칙은 결정일만 본다. 처음의 부과가 적법했다는 법원의 판단(s53)과 어긋나지 않는다.",
+   "same_case_doctrine": [
+    "free_supply_agreement"
+   ],
+   "assessments": [],
+   "goal": "FreeSupplyExempt w",
+   "proof": "exact ⟨20090331, 20090928, Or.inl hf.f2, hf.f4, by decide, by decide, 20100323, hf.f3, by decide⟩"
   }
  ]
 }

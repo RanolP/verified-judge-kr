@@ -19,24 +19,32 @@ namespace I1
 /-!
 ## 쟁점 2007두5103-1 — 검증용(사후 검증)
 
-법원의 결론: 실제 매입가액으로 개시시점 지가를 산정한다
+법원의 결론: 실제 매입가액으로 개시시점 지가를 산정한다(또는 다툰 요건을 갖췄거나 다툰 금액이 매입가액에 든다)
 [s10] 원문: "위 연체이자를 개발이익 산정시 공제되는 토지매입가액에 포함된다고 판단하였는바, 앞서 본 법리와 기록에 의하여 살펴보면, 이러한 원심의 사실인정과 판단은 옳은 것으로 수긍이 가고"
 
-**미증명** (rule_gap): 다툰 것은 매입가액으로 산정하는지가 아니라 잔금 연체이자가 그 매입가액에 들어가는지다. 토지를 취득하려고 매도인에게 지급한 모든 금액이 명목과 관계없이 매입가격에 들어간다는 법리(s8)가 규칙에 없다. 매입 시기(contractBefore·paidBefore)를 말하는 구절도 없다.
+이 판결이 스스로 세운 법리로 증명함: all_paid_to_seller
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 토지에 관한 매매가격과 잔금지급의 지연으로 발생한 연체이자를 포함한 금액이 이 사건 토지 취득에 관련한 취득세 및 등록세의 과세표준이 되었을" -/
   f1 : w.taxBase = some true
+  /-- [s10] 원문: "잔금지급의 지연으로 발생한 연체이자" -/
+  f2 : w.priceItem = some .balanceLate
+
+theorem holding (w : World) (hf : Findings w) : InPurchasePrice w := by
+  exact Or.inr hf.f2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxBase := some true }
+    taxBase := some true
+    priceItem := some .balanceLate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

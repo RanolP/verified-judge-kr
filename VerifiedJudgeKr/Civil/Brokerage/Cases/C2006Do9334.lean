@@ -71,8 +71,35 @@ namespace I2
 법원의 결론: 금지행위에 해당한다(죄가 성립한다)
 [s10] 원문: "피고인 1이 자신의 명함에 ‘○○○○○(이 사건 중개사무소의 상호임) 대표’라는 명칭을 기재하여 사용한 것은 공인중개사와 유사한 명칭을 사용한 것에 해당한다"
 
-**미증명** (rule_gap): 공인중개사와 유사한 명칭의 사용을 금지하는 조항(옛 제28조·제38조 제2항 제7호, 현행 제8조)이 규칙과 Charge 어휘에 없다.
+이 판결이 스스로 세운 법리로 증명함: head_title
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "공인중개사와 유사한 명칭을 사용한 것" -/
+  f1 : w.charge = some .similarTitle
+  /-- [s7] 원문: "실질적으로는 무자격자인 피고인 1로 하여금" -/
+  f2 : w.licensed = some false
+  /-- [s10] 원문: "피고인 1이 자신의 명함에 ‘○○○○○(이 사건 중개사무소의 상호임) 대표’라는 명칭을 기재하여 사용한 것" -/
+  f3 : w.usesHeadTitle = some true
+
+theorem holding (w : World) (hf : Findings w) : Violation w := by
+  simp only [Violation, hf.f1]
+  exact ⟨hf.f2, Or.inl hf.f3⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    charge := some .similarTitle
+    licensed := some false
+    usesHeadTitle := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

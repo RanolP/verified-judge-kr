@@ -133,14 +133,38 @@
     "src": "s12",
     "quote": "원심의 조치에는 표준소득률표의 해석 및 적용에 관하여 법리를 오해한 위법이 있다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "소외 1이 지관으로 활동하며 얻은 수입금액에 점술업의 표준소득률을 곱하여 과세소득을 산정하였으니",
+     "prop": "w.categoryRateUsed = true"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "후자의 점술업은 그 적용 범위 및 기준이 '작명, 관상, 점술, 무당 및 운명감정원'으로 특정되어 있는 점",
+     "prop": "w.rateText = [.naming, .physiognomy, .divination, .shaman, .fateReading]"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "소외 1이 지관으로 활동하며 얻은 수입금액",
+     "prop": "w.trade = some .geomancy"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "표준소득률표의 적용 범위에 그 업종(지관)이 드는지 가리는 술어가 없다. \"지관은 점술업 율의 대상이 아니다\"를 전제로 받으면 결론을 되풀이한다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "rate_text"
+   ],
+   "model": "categoryRateUsed := true\nrateText := [.naming, .physiognomy, .divination, .shaman, .fateReading]\ntrade := some .geomancy",
+   "status": "proved",
+   "same_case_doctrine": [
+    "rate_text"
+   ],
+   "goal": "RateBeyondText w",
+   "note": "표에 적힌 말의 목록에 지관이 없다는 것만으로 끌어냈다. \"지관은 점술업 율의 대상이 아니다\"라는 판단은 전제로 받지 않았다. 문언 그대로 해석한다는 법리(s11)는 이 판결이 말한 것이다.",
+   "proof": "refine ⟨hf.f1, by simp [hf.f2], .geomancy, hf.f3, by simp [hf.f2]⟩"
   }
  ]
 }

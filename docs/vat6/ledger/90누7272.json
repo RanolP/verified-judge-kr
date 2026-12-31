@@ -333,14 +333,44 @@
      "src": "s11",
      "quote": "이 사건 항만시설",
      "prop": "w.object = some .building"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "prop": "w.cause = some .donation",
+     "quote": "같은 해 12. 위 항만청장에게 위 항만시설의 기부채납 의사를 표시하여"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "prop": "w.date = 19860130",
+     "quote": "1986.1.30. 위 항만청장으로부터 이 사건 항만시설을 같은 날짜로 국가에 귀속조치하였다는 통보를"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "prop": "w.publicProject = some .industrialBase",
+     "quote": "산업기지개발촉진법 제7조 제2항에 의한 산업기지개발사업시행자로 지정받아"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "prop": "w.newPublicFacility = some true",
+     "quote": "행정청이 아닌 원고가 산업기지개발사업의 시행으로 새로이 설치한 공공시설인 이 사건 항만시설은"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "항만시설이 국가에 원시 귀속되어 원고가 양도한 재화가 없다는 것이 근거다. 원시 귀속을 뜻하는 원인 값과 규칙이 없다(용역 공급은 이 영역 목표가 아니다).",
-   "model": "object := some .building",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\ncause := some .donation\ndate := 19860130\npublicProject := some .industrialBase\nnewPublicFacility := some true",
+   "same_case_doctrine": [
+    "industrial_facility_vesting"
+   ],
+   "goal": "¬ Supplied w",
+   "proof": "exact not_supplied_of_vested hf.f2 ⟨hf.f5, Or.inr ⟨hf.f4, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩⟩",
+   "doctrines_used": [
+    "industrial_facility_vesting"
+   ],
+   "note": "원심의 원시귀속 판단은 상고이유가 재화 공급이라고 다툰 전제를 배척한 것이다(s23, s29). 산업기지개발촉진법 제21조의5의 원문은 확인하지 못했고 판결의 설시(s12, s13)로 규칙을 썼다. 용역의 공급으로 과세된다는 결론은 이 영역의 목표가 아니다."
   }
  ]
 }

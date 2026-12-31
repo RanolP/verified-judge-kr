@@ -347,18 +347,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 법리는 '구 시행령 제155조 제16항의 양도일 현재 다른 주택이 없는 경우란 다른 조합원입주권도 없는 경우'라는 해석인데(s39), 규칙에는 이 법리가 없다(rules_notes: 옛 entAlways 보정을 가져오지 않음). 규칙으로는 다른 입주권이 법 제89조 제2항(2006. 1. 1. 이후 인가분)으로 주택 수에 들어가지만(Counts), 다른 자산이 조합원입주권이면 규칙이 옮기지 않은 특례(SpecialOk, 제156조의2 등)의 불적용 판단(¬ w.specialApplies)이 있어야 ¬ Single이 나온다. 판결문에는 그 특례들을 따로 배척한 구절이 없다(s42의 '1세대 1주택의 비과세특례규정을 적용받을 수 없다'는 결론 자체를 말하는 구절이라 판단 전제로 받지 않았다).",
-   "partial": {
-    "goal": "¬ w.specialApplies { kind := .memberRight, approval := some 20061228 } → ¬ OneHouse w",
-    "proof": "intro hs\nobtain ⟨ap, hl⟩ := hf.f5\nhave hap := hf.f6 { kind := .memberRight, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .memberRight, approval := some 20061228 }\n· refine ⟨by simp [hl], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, LawOn, Holding.heldAt, hf.f1, hf.f3]\n  · intro o' ho' _\n    simpa [hl] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hs]"
-   },
+   "doctrines_used": [
+    "right_sale_other_right"
+   ],
+   "status": "proved",
    "model": "lawBefore := some 8144\ndecreeBefore := some 18850\ntransfer := some 20061228\nsubject := .memberRight\nothers := [{ kind := .memberRight, approval := some 20061228 }]",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
-   "note": "부분 증명: 다른 입주권에 규칙이 옮기지 않은 특례가 적용되지 않는다고 하면 과세 결론이 나온다. 다만 그 경로(법 제89조 제2항의 주택 수 산입)는 법원의 이유(구 시행령 제155조 제16항의 해석)와 다르다. 양도 입주권의 기존주택 취득일(1996. 12. 3.)은 날짜와 '취득'이 다른 문장(s9·s10)에 갈려 있어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "note": "구 제155조 제16항의 해석(RightSaleDenied)과, 다른 입주권도 주택 수에 들어가 1주택이 아니라는 것(¬ OneHouse)을 함께 증명했다. 뒤쪽은 법 제89조 제2항과 시행령 제156조의2가 주택의 양도만 정한다는 규칙(SpecialGate)에서 나온다.",
+   "same_case_doctrine": [
+    "right_sale_other_right"
+   ],
+   "goal": "¬ OneHouse w ∧ RightSaleDenied w",
+   "proof": "obtain ⟨ap, hl⟩ := hf.f5\nhave hap := hf.f6 { kind := .memberRight, approval := ap } (by simp [hl])\nsimp at hap\nsubst hap\nrefine ⟨?_, by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, { kind := .memberRight, approval := some 20061228 }, 20061228, by simp [hl], rfl, Or.inl rfl, hf.f3, by simp [Holding.heldAt]⟩\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .memberRight, approval := some 20061228 }\n· refine ⟨by simp [hl], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, LawOn, Holding.heldAt, hf.f1, hf.f3]\n  · intro o' ho' _\n    simpa [hl] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f4]"
   }
  ]
 }

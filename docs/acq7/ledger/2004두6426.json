@@ -67,7 +67,7 @@
    "set": "calibration",
    "old_expect": "liable",
    "old_note": "원고가 1996. 11. 1.부터 2000. 11. 14.까지 외국 차량 36대를 수입하여 시험용으로 사용하였다. 위 규정은 제조회사의 제조 취득이나 판매회사의 판매용 취득을 제외하는 취지이고 판매 목적이 아닌 이상 '실수요자'에 해당하므로 과세객체에서 제외되지 않는다는 원심을 수긍하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s7",
@@ -79,14 +79,25 @@
      "src": "s7",
      "quote": "이 사건 차량",
      "prop": "w.subject = .property"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "수입하여 시험용 차량으로 사용하면서",
+     "prop": "w.vehicleUse = some .ownUse"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 판매 목적이 아닌 시험용 수입차량 취득이 \"실수요자\" 취득에서 빠지는지이다. 규칙에 시행령 제73조 제6항·제9항의 제조·판매 목적 제외와 실수요자 요건이 없고, 이 한 판결만을 위한 규칙은 만들지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "vehicle_end_user"
+   ],
+   "model": "subject := .property\nvehicleUse := some .ownUse",
+   "same_case_doctrine": [
+    "vehicle_end_user"
+   ],
+   "goal": "¬ VehicleNotEndUser w",
+   "proof": "rintro (h | h) <;> rw [hf.f2] at h <;> cases h",
+   "note": "다툰 쟁점(시험용으로 산 차량이 실수요자의 취득이 아니어서 빠지는가)만 증명했다."
   }
  ]
 }

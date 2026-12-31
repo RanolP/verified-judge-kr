@@ -22,7 +22,9 @@
   "not_secured": [
    "ExcludedByFixing w"
   ],
-  "no_extension": [],
+  "no_extension": [
+   "ExtensionBarred w"
+  ],
   "fixed": [
    "Fixed w",
    "FixedOn w 19991217"
@@ -83,7 +85,8 @@
    "AssigneeMustProveNotice w"
   ],
   "pro_rata": [
-   "ProRata w"
+   "ProRata w",
+   "ProRata w ∧ ∀ rest c, w.jointClaim = some c → DividendBase w rest (rest * c / (c + 600000000))"
   ],
   "debtor_first": [
    "DebtorFirst w ∧ ¬ ProRata w"
@@ -100,7 +103,8 @@
    "SubrogationCutOff w"
   ],
   "priority_lost": [
-   "PriorityLostByRelease w"
+   "PriorityLostByRelease w",
+   "SubrogeeYields w 230000000"
   ],
   "fund_covered": [
    "FundCovered w"
@@ -109,10 +113,13 @@
    "¬ FundCovered w"
   ],
   "priority": [
-   "SubrogationPriority w"
+   "SubrogationPriority w",
+   "AccessoryThroughDividend w"
   ],
   "no_priority": [
-   "SubrogationLost w"
+   "SubrogationLost w",
+   "TaxDistributionExcluded w",
+   "VehicleLienLost w"
   ],
   "restitution": [
    "Restitution w"
@@ -153,7 +160,8 @@
   "MortgageSurvives w",
   "AssigneeMustProveNotice w",
   "JeonseLienEnded w",
-  "FundCovered w"
+  "FundCovered w",
+  "AccessoryThroughDividend w"
  ],
  "conclusion_ko": {
   "secured": "그 채권은 (판결이 든 확정 시점을 기준으로) 근저당권으로 담보된다",
@@ -203,7 +211,8 @@
   "overShare",
   "noRecourse",
   "otherFundCovered",
-  "otherPayerDischarges"
+  "otherPayerDischarges",
+  "accessoryWaived"
  ],
  "rule_predicates": [
   "dayNum",
@@ -263,7 +272,14 @@
   "SubrogationLost",
   "Restitution",
   "NoRestitution",
-  "JeonseLienEnded"
+  "JeonseLienEnded",
+  "ExtensionBarred",
+  "AccessoryThroughDividend",
+  "TaxDistributionExcluded",
+  "VehicleLienLost",
+  "SameRank",
+  "DividendBase",
+  "SubrogeeYields"
  ],
  "doctrines": {
   "fix_own": {
@@ -490,6 +506,44 @@
    "text": "제3취득자가 피담보채무를 인수하면 채무자의 지위로 바뀌어 제364조를 쓸 수 없다(방론)",
    "sources": [
     "2002다7176"
+   ]
+  },
+  "extension_limit": {
+   "text": "담보권 실행 경매의 신청채권자가 부대채권을 표시했다가 채권계산서로 증액해 청구금액을 넓히는 것은 늦어도 배당요구의 종기까지 해야 하고 그 뒤에는 허용되지 않는다(구 민사소송법에서는 경락기일까지)",
+   "sources": [
+    "99다11526",
+    "2017다225619",
+    "2023다202532"
+   ]
+  },
+  "accessory_dividend": {
+   "text": "물상대위로 압류명령을 신청하며 부대채권을 신청일 무렵까지의 확정금액으로 적었어도, 신청일까지의 액수만 배당받겠다는 의사를 명확하게 표시했다는 등 특별한 사정이 없으면 배당기일까지의 부대채권을 포함해 우선배당을 받는다",
+   "sources": [
+    "2017다256668"
+   ]
+  },
+  "tax_distribution": {
+   "text": "물상대위권의 행사에 나아가지 않은 저당권의 피담보채권은 구 국세징수법 제81조 제1항 제3호의 \"압류재산에 관계되는 저당권에 의하여 담보된 채권\"이 아니다",
+   "sources": [
+    "2010다46756"
+   ]
+  },
+  "vehicle_lost": {
+   "text": "등록이 적법하게 직권말소된 자동차가 다시 등록되어 제3자에게 소유권이 귀속되면 저당권자는 물상대위의 권리를 더 행사할 수 없고 저당권을 상실한다",
+   "sources": [
+    "2022다279788"
+   ]
+  },
+  "same_rank_base": {
+   "text": "공동저당권 설정등기 전에 가압류등기가 마쳐져 동순위로 배당받는 채권이 있으면, 제368조 제1항의 경매대가는 매각대금에서 경매비용·선순위채권과 동순위채권에 안분될 금액까지 뺀 잔액이다",
+   "sources": [
+    "2020다258893"
+   ]
+  },
+  "subrogee_yields": {
+   "text": "같은 물상보증인 소유의 여러 부동산에 공동저당이 있고 그중 하나에 후순위권이 설정된 다음 부동산이 양도되었으면, 물상보증인이나 그에게서 양수한 제3취득자의 변제자대위는 후순위자의 지위에 영향을 주지 않는 범위에서만 성립한다",
+   "sources": [
+    "2021다247258"
    ]
   }
  },

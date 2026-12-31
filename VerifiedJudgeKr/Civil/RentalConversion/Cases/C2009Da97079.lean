@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.RentalConversion.Rules
 # 대법원 2011-04-21 선고 2009다97079 (소유권이전등기등)
 
 원문: precedent-kr `민사/대법원/대법원_2011-04-21_2009다97079.md` (sha256 `a5e148a6b4ef5852…`).
+원심: 광주고등법원 2009-11-11 선고 2008나7054, precedent-kr `민사/하급심/광주고등법원_2009-11-11_2008나7054.md` (sha256 `b2646b9df4b739f4…`).
 문장 대장: `docs/rent21/ledger/2009다97079.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -83,11 +84,35 @@ namespace I4
 /-!
 ## 쟁점 2009다97079-4 — 보정용
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 분양전환가격의 택지비로 볼 금액은 그 기준에 따른 금액이다
 [s44] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 법원의 결론은 스스로 개발한 택지 위에 직접 지은 경우 관련 법령을 유추 적용해 조성원가를 일정비율로 할인한 택지공급가격을 택지비로 본다는 것이다(s42).
+이 판결이 스스로 세운 법리로 증명함: land_self_discount
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s43] 원문: "이 사건과 같이 구 임대주택법 제15조 등 관련 법령에 의하여 공공건설임대주택의 분양전환 시 분양전환가격을 산정하는 경우" -/
+  f1 : w.publicBuilt = some true
+  /-- [원심 광주고등법원 2009-11-11 선고 2008나7054 · a152] 원문: "이 사건 아파트의 택지가 택지개발촉진법에 따라 주공이 개발한 토지임은 당사자 사이에 다툼이 없고"
+  상급심이 수긍함: [s44] "같은 취지의 원심의 판단은 정당하고" -/
+  f2 : w.land = some (.selfDeveloped .landPromotion)
+
+theorem holding (w : World) (hf : Findings w) : LandCostIs w .discountedSupply := by
+  exact ⟨hf.f1, Or.inr ⟨.landPromotion, hf.f2, Or.inl ⟨trivial, rfl⟩⟩⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    publicBuilt := some true
+    land := some (.selfDeveloped .landPromotion) }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I4
 

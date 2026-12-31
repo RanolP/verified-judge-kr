@@ -21,22 +21,34 @@ namespace I2
 
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s13] 원문: "그 과세처분은 취소의 대상이 된다고 판단한 것은 정당하고"
-
-**미증명** (rule_gap): 납부기한을 고지일 이전 날짜(1999. 1. 31.)로 적은 것이 납부기한 기재 누락과 같다는 일반 법리나 조문 근거가 판결에 없다. 판결의 법리(s12)는 "누락"만 말한다. 과거 날짜 기재를 누락으로 볼지는 사람이 정할 해석이라 규칙을 만들지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고가 2001. 9. 14. 이 사건 증액경정처분을 하면서" -/
   f1 : w.noticeDate = some 20010914
+  /-- [s15] 원문: "이를 상속재산에서 제외하여야 할 것이지만" -/
+  f2 : w.tax = some .inheritance
+  /-- [s13] 원문: "납부기한을 납세고지일 이전의 날짜로서 당초 처분의 납부기한인 1999. 1. 31.로 기재한 것" -/
+  f3 : w.dueWritten = some 19990131
+  /-- [s13] 원문: "당초 처분의 납부기한인 1999. 1. 31.로 기재한 것" -/
+  f4 : w.dueOrigin = some .earlierNotice
+
+theorem holding (w : World) (hf : Findings w) : DueDateImproper w := by
+  exact ⟨⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    noticeDate := some 20010914 }
+    noticeDate := some 20010914
+    tax := some .inheritance
+    dueWritten := some 19990131
+    dueOrigin := some .earlierNotice }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

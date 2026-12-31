@@ -56,24 +56,30 @@ namespace I2
 법원의 결론: 신청인이 든 취소사유가 없다
 [s17] 원문: "제2판결에 기한 원금 5,000만 원 및 그와 청구기초의 동일성이 인정되는 지연손해금 채권에 대하여는 여전히 이 사건 가압류의 보전의 효력이 미친다고 판단하였는바, 앞서 본 법리에 비추어 볼 때 원심의 판단은 정당하고"
 
-**미증명** (rule_gap): 피보전채권 일부가 인정되지 않아도 청구기초가 같은 채권에는 가압류의 보전 효력이 미친다는 법리가 규칙에 없다. 이 부분에 대해 신청인이 든 취소사유를 특정하는 구절도 없다.
+이 판결이 스스로 세운 법리로 증명함: same_basis_effect
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "이 사건 가압류결정의 피보전채권" -/
-  f1 : w.measure = some .attachment
-  /-- [s17] 원문: "이 사건 가압류결정의 피보전채권" -/
-  f2 : w.form = some .decision
+  /-- [s17] 원문: "제2판결에 기한 원금 5,000만 원 및 이에 대한 지연손해금 채권을 제외한 나머지 피보전채권은 변제 등으로 소멸" -/
+  f1 : w.leftParts = [.namedPrincipal, .delayInterest]
+
+theorem holding (w : World) (hf : Findings w) : EffectRemains w := by
+  refine ⟨by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩
+  rw [hf.f1]
+  intro p hp
+  simp at hp
+  exact hp.elim Or.inl fun h => Or.inr (Or.inl h)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    measure := some .attachment
-    form := some .decision }
+    leftParts := [.namedPrincipal, .delayInterest] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

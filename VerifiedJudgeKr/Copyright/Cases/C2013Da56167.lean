@@ -35,8 +35,37 @@ namespace I2
 법원의 결론: 저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)
 [s36] 원문: "구 저작권법에는 저작권자의 권리로서 전송권이 규정되어 있지 아니하였으나 2000. 1. 12. 법률 제6134호로 개정된 저작권법은 제18조의2로 저작권자의 전송권을 신설하였는데 위 개정법률이 신설된 전송권에 관하여 소급효를 제한하는 규정을 두지 아니하였고, 이 사건 음반의 성격상 전송권이 인정될 여지가 없다는 등의 특별한 사정도 없는 이상 위 개정법률에 따라 이 사건 음반에 관하여도 전송권이 인정된다."
 
-**미증명** (rule_gap): 부칙의 경과조치와 확인의 이익을 다루는 규칙이 없다. 전송권은 인정, 대여권 부분은 확인의 이익이 없어 소 각하다.
+이 판결이 스스로 세운 법리로 증명함: old_record_rights
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "1987년 저작권법 시행 전에 공표된 것임을 알 수 있으므로" -/
+  f1 : w.recordReleasedBefore = some 19870701
+  /-- [s20] 원문: "판매용 음반을 만들어 음반회사를 통해 판매하였는데" -/
+  f2 : w.recordSoldCommercially
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "이 사건 음반에 관한 저작권이 여전히 존속한다고 판단하였다" -/
+  a1 : w.recordCopyrightSubsists
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRecordTransmissionRight w ∧ NoRentalRight w := by
+  exact ⟨.before1987 19870701 hf.f1 (by decide) ha.a1, .releasedBefore1994 19870701 hf.f2 hf.f1 (by decide)⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    recordReleasedBefore := some 19870701
+    recordSoldCommercially := True
+    recordCopyrightSubsists := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

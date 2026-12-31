@@ -153,7 +153,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "건설업 등록을 말소했어도 임대업을 계속하므로 폐업이 아니라는 판단이 곧 결론이다. 업종 일부 폐지가 폐업인지 정하는 규칙이 없고, closedOn을 비우는 것을 그 판단의 대용으로 쓰지 않는다.",
+   "unproved_reason": "건설업 등록을 말소했어도 임대업을 계속하므로 폐업이 아니라는 판단이 곧 결론이다. 업종 일부 폐지가 폐업인지 정하는 규칙이 없고, closedOn을 비우는 것을 그 판단의 대용으로 쓰지 않는다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 목표(NoClosure)가 임대업을 계속한 사실과 closedOn = none을 그대로 되풀이했고, closedOn = none은 판결문의 침묵에서 온 것이었다. 일부 사업의 폐지는 폐업이 아니라는 법리(2010두29192)는 있으나, 그것으로 ¬ ClosureSupply를 끌어내려면 closedOn의 뜻을 고쳐야 한다.",
    "model": "object := some .building\nbusiness := some .rental",
    "same_case_doctrine": []
   }

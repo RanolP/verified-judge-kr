@@ -14,7 +14,7 @@ import VerifiedJudgeKr.Basic
 3. **법령 규칙**(`def`). 판례에서 온 것은 `[법리]`로 표시하고 출처를 `rules.json`의 `doctrines`에 적는다.
 
 다루지 않는 것: 소멸시효 일반, 어음보증, 외국법이 준거법인 보증(규칙은 한국법이 준거법임을 전제한다), 독립적 은행보증,
-특별법 제7조 제3항·제4항(고지, 변제기 연장의 통지)·제8조·제11조, 파산면책, 출자전환으로 받은 신주의 시가만큼 주채무가 변제된 것으로 보는 법리, 개인회생의 면책.
+특별법 제7조 제3항·제4항(고지, 변제기 연장의 통지)·제8조·제11조, 파산면책, 개인회생의 면책.
 사람 검토 전이다.
 -/
 
@@ -44,6 +44,14 @@ inductive Cut
   | reorgPlan
   /-- 채무자 회생 및 파산에 관한 법률의 회생계획. -/
   | plan
+  deriving Repr, DecidableEq
+
+/-- 주채무에 관한 확정판결이나 중재판정의 당사자(사실). -/
+inductive Ruling
+  /-- 채권자와 주채무자 사이의 것이고 보증인은 당사자가 아니었다. -/
+  | creditorDebtor
+  /-- 보증인도 채권자의 상대방 당사자였다. -/
+  | withGuarantor
   deriving Repr, DecidableEq
 
 /-- 보증계약 하나와 그에 관한 청구 하나의 세계. -/
@@ -154,6 +162,37 @@ structure World where
   changed : Bool
   /-- [평가][법리] 바뀐 주채무가 원래의 주채무와 실질적 동일성을 잃었다. -/
   identityLost : Prop
+  -- 부종성: 2027-01에 더한 사실(기본값은 "말하지 않음"이고 규칙은 기본값에 기대지 않는다)
+  /-- 정리계획·회생계획이 채권의 변제에 갈음하여 발행한 신주: (주식 수, 갈음하기로 한 채권액)의 목록. -/
+  equity : List (Nat × Won) := []
+  /-- 그 신주발행의 효력발생일 당시 1주의 시가. -/
+  equityPrice : Won := 0
+  /-- 주채무자의 회생절차에서 신고·목록 기재가 없어 채권이 실권된 날(회생계획인가일). -/
+  forfeitedOn : Option Date := none
+  /-- 다투는 부분은 주채무 가운데 정리계획인가로 이미 면제된 부분이다. 그 부분이 줄어든 원인은 정리계획이므로 이때 `cut`은
+  `.agreement`로 적지 않는다(적으면 `CutReaches`와 어긋난다). -/
+  exemptedByPlan : Bool := false
+  /-- 회사정리절차가 끝난 뒤 채권자와 주채무자가 합의나 조정으로 주채무를 줄였다. -/
+  settledAfter : Bool := false
+  /-- 보증인 자신의 회생절차에서 회생계획이 인가된 날. -/
+  guarantorPlanOn : Option Date := none
+  /-- 그날 이후에 주채무자의 변제나 담보권 실행으로 주채무의 일부가 소멸했다(소멸한 날의 하한). -/
+  debtPaidFrom : Option Date := none
+  /-- 주채무에 관한 확정판결이나 중재판정의 당사자. -/
+  ruling : Option Ruling := none
+  /-- 보증 후 주채무의 이행기가 연장되었다. -/
+  maturityExtended : Bool := false
+  /-- 이행기를 연장하려면 보증인의 동의가 있어야 보증이 존속한다는 약정이 있다. -/
+  extensionNeedsConsent : Bool := false
+  /-- [평가] 액이 확정되지 않은 채무의 보증에서 이행기 연장이 보증인을 면책시킨다(규칙이 정하지 않은 점). -/
+  extensionRelieves : Prop := False
+  -- 보증사고
+  /-- 건설산업기본법에 따라 건설공제조합이 조합원의 주계약상 채무를 보증한 것이다. -/
+  mutualGuarantee : Bool := false
+  /-- 보증기간이 끝난 뒤의 보증사고에는 책임지지 않는다는 약정이 있다. -/
+  accidentInPeriod : Bool := false
+  /-- 보증채권자와 조합원이 당초의 이행기가 지나기 전에 합의하여 연장한 주계약의 이행기. -/
+  dueExtendedTo : Option Date := none
 
 /-! ## 시행일과 적용례
 
@@ -323,6 +362,52 @@ def Reduced (w : World) : Prop :=
 바뀌기 전 내용으로, 줄어든 때는 바뀐 내용으로 책임진다(97다1013. 줄어든 때는 2001다628도). 줄어든 때는 `Reduced`가 본다.
 가중된 부분에 책임이 없다는 결론은 옮기지 않았다. 보증인이 동의한 변경도 이 술어의 대상이 아니다. -/
 def Extinguished (w : World) : Prop := w.changed = true ∧ w.identityLost
+
+/-! ## 부종성에 관한 그 밖의 법리(2027-01에 더함) -/
+
+/-- 출자전환으로 변제된 것으로 보는 액. [법리] 정리계획에서 출자전환으로 변제에 갈음하기로 했으면, 효력발생일 당시 신주의
+시가를 평가해 갈음하기로 한 액을 한도로 그 평가액만큼 변제된 것으로 본다(2002다12703, 한도는 2009다47739). -/
+def equityPaid (w : World) : Won := (w.equity.map fun c => min (c.1 * w.equityPrice) c.2).sum
+
+/-- 보증인이 신주의 시가 상당액을 변제된 금액으로 공제하라고 주장할 수 있다. [법리] 2002다12703, 2009다47739.
+정리계획의 효력 범위(`PlanException`)와 별개로, 계획의 감면이 아니라 변제로 보는 부분이다. 공제한 뒤의 잔액은 말하지 않으므로 약한 목표다. -/
+def EquityDeducts (w : World) : Prop := 0 < equityPaid w
+
+/-- 회생채권의 실권(채무자회생법 제251조)이 보증채무에도 미친다. [법리] 실권된 때에도 제250조 제2항이 마찬가지로 적용되어
+보증인에 대한 권리에는 영향이 없다(2003다18685. 구 회사정리법 제240조 제2항·제241조에 관한 판결이고 조문의 짜임이 같다).
+기금 특칙(신용보증기금법 제30조의3, 기술보증기금법 제37조의3)이 실권에도 미칠 수 있는 경우만 남겨 둔다. -/
+def ForfeitureReaches (w : World) : Prop :=
+  ∃ d, w.forfeitedOn = some d ∧ w.nationalFund = true ∧ fundFrom ≤ d ∧ w.fundReduction
+
+/-- 회사정리절차가 끝난 뒤의 합의에 따른 주채무의 감소가 다투는 부분의 보증채무에도 미친다.
+[법리] 종결 뒤의 합의에는 회사정리법 제240조 제2항이 적용되지 않아 잔존 주채무가 줄어든 만큼 보증채무도 줄지만, 정리계획인가로
+이미 면제된 부분은 실체적으로 소멸해(2002다20964, 2001다64073) 합의로 다시 줄어들 수 없다(2006다83130).
+원래의 채무 전액을 보증하겠다는 의사표시 같은 특별한 사정은 보지 않으므로 긍정은 결론으로 쓰지 않는다. -/
+def LaterCutReaches (w : World) : Prop := w.settledAfter = true ∧ w.exemptedByPlan = false
+
+/-- 보증인의 회생계획으로 감면된 보증채무도 남은 주채무를 한도로 한다. [법리] 보증인에 대한 회생계획인가로 보증채무가 감면되면
+일부보증과 비슷한 관계가 되고, 인가 뒤 주채무자의 변제 등으로 주채무가 일부 소멸하면 보증인은 회생계획에 따른 변제금액 가운데
+남은 주채무를 한도로 변제할 의무가 있다(2019다227190. 일부보증은 2016다2840). 한도의 액은 말하지 않으므로 약한 목표다. -/
+def GuarantorPlanCapped (w : World) : Prop :=
+  ∃ a p, w.guarantorPlanOn = some a ∧ w.debtPaidFrom = some p ∧ a ≤ p
+
+/-- 주채무에 관한 재판이나 중재판정의 기판력을 보증인과 채권자 사이에서도 주장할 수 있다. 확정판결은 당사자와 그 승계인 등에게
+(민사소송법 제218조), 중재판정은 양쪽 당사자 사이에(중재법 제35조) 효력이 있다.
+[법리] 부종성이 있어도 보증인은 주채무자가 받은 승소판결을 원용해 이행을 거절할 수 없다(2014다228099).
+주채무가 실체법상 줄었는지는 말하지 않으므로 약한 목표다. -/
+def RulingBinds (w : World) : Prop := w.ruling = some .withGuarantor
+
+/-- 주채무의 이행기 연장으로 보증인이 책임을 벗어난다. [법리] 확정채무의 보증인은 동의 없이 이행기가 연장되어도 보증채무를 진다
+(97다2726, 2002다14853). 보증인의 동의가 필요하다는 특별한 약정이 있으면 다르다(2009다90924). -/
+def ExtensionDischarges (w : World) : Prop :=
+  w.maturityExtended = true ∧ (w.extensionNeedsConsent = true ∨ (¬ w.fixedDebt ∧ w.extensionRelieves))
+
+/-- 연장된 이행기의 불이행은 보증기간 뒤의 보증사고라 보증금 지급사유가 아니다. [법리] 건설공제조합의 보증에는 보험에 관한 법리가
+적용되고, 이행기를 연기해 주어도 보증기간은 당연히 바뀌지 않는다. 연기된 이행기가 보증기간 뒤이면 그 이행기의 불이행은
+보증기간 이후의 보증사고다(2000다5961). 연장 전이나 보증기간 안에 이미 생긴 이행거절·이행불능은 보지 않으므로 약한 목표다. -/
+def ExtendedDueOutside (w : World) : Prop :=
+  w.mutualGuarantee = true ∧ w.periodAgreed = true ∧ w.accidentInPeriod = true ∧
+    ∃ d, w.dueExtendedTo = some d ∧ w.periodEnd < d
 
 /-! ## 규칙에 관한 정리 -/
 

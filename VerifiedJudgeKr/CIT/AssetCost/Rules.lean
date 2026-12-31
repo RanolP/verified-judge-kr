@@ -128,8 +128,8 @@ structure World where
   /-- 과세관청이 면적비율 또는 기준시가로 일률 안분했다. -/
   officeAreaApportion : Bool
   agreementDate : Option Date
-  /-- 교환으로 받는 자산의 실질적 처분권을 얻은 날. -/
-  controlDate : Option Date
+  /-- 교환으로 받는 주식의 주권을 교부받은 날(주식이 아니거나 모르면 `none`). -/
+  certificateDate : Option Date
   /-- 보유 주식이 합병으로 합병신주로 대체된 것이다. -/
   replacedByMerger : Bool
   /-- 피합병법인이 그 채권에 대손충당금을 설정했다. -/
@@ -161,6 +161,17 @@ structure World where
   interestForThisAsset : Prop
   /-- [평가] 시가로 볼 만한 거래가액·감정가액이 없다. -/
   noReliableMarketValue : Prop
+  -- 2027-01에 더한 원자 사실(기본값은 '판결문이 말하지 않음')
+  /-- 과세관청의 처분이 교환으로 받은 자산의 시가를 잰 날. -/
+  officeValueDate : Option Date := none
+  /-- 피합병법인이 여신전문금융업법에 따른 여신전문금융회사다. -/
+  creditFinance : Bool := false
+  /-- 피합병법인이 합병 때의 결산에 그 채권의 대손충당금을 설정하지 않았다(적극적으로 인정된 사실). -/
+  reserveLeftOut : Bool := false
+  /-- 합병법인이 합병 뒤의 결산에서 그 채권의 대손충당금을 설정하여 손금에 넣었다. -/
+  acquirerReserved : Bool := false
+  /-- 과세관청이 실질과세나 신의칙을 들어 그 손금산입을 부인했다. -/
+  deniedAsAvoidance : Bool := false
 
 /-- 취득일이 속하는 시기. -/
 def eraOfDate (d : Date) : Era :=
@@ -303,16 +314,54 @@ def SupplementaryAllowed (w : World) : Prop := w.noReliableMarketValue
 def NotOverSupplementary (w : World) : Prop :=
   ∃ a b, w.officeUnitValue = some a ∧ w.officialUnitValue = some b ∧ a ≤ b
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- 교환으로 취득한 자산의 시가를 취득일 아닌 날에 재어 그르다.
+익금인 자산의 양도금액은 교환으로 취득한 자산의 '취득 당시의 시가'다(영 제72조 제1항 제5호, [법리] 2007두18017).
+[법리] 교환으로 취득하는 자산의 취득시기는 특별한 사정이 없는 한 그 자산에 대한 실질적인 처분권을 취득한 때다
+(2008두5650 s12. 교환의 양도시기에 관한 95누7475를 이었다). 주식의 양도에는 주권을 교부하여야 하므로(상법 제336조 제1항)
+주식은 주권을 교부받은 날(`certificateDate`)을 처분권을 얻은 날로 보고, 다른 자산에는 쓰지 않는다. '특별한 사정'은 옮기지 않았다. -/
+def ExchangeDateWrong (w : World) : Prop :=
+  w.method = .exchange ∧ ∃ c o, w.certificateDate = some c ∧ w.officeValueDate = some o ∧ o ≠ c
+
+/-- 여신전문금융회사를 합병한 법인이 피합병법인이 설정하지 않은 대손충당금을 스스로 설정해 손금에 넣은 것을 실질과세나
+신의칙으로 부인할 수 없다. 금전채권은 장부가액으로 승계한다(`basis`가 `predecessorBook`: 영 제72조 제1항 제3호 단서).
+[법리] 대손충당금은 결산조정사항이어서 설정할지는 법인의 선택이다(구 법 제34조 제1항 "손금으로 계상한 경우"). 설정을 강제한
+다른 법령을 어겼거나 이월결손금 승계 제한을 피하려 했더라도 같다(2012두4111 s13-s16).
+부당행위계산 부인(법 제52조)에 해당하는지는 말하지 않는다. -/
+def ReserveDenialBarred (w : World) : Prop :=
+  w.method = .mergedAsset ∧ w.creditFinance = true ∧ basis w = some .predecessorBook ∧
+    w.reserveLeftOut = true ∧ w.acquirerReserved = true ∧ w.deniedAsAvoidance = true
+
 def World.base : World :=
   { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := unknownMeasure, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
-    agreementDate := none, controlDate := none, replacedByMerger := false, predecessorReserved := false,
+    agreementDate := none, certificateDate := none, replacedByMerger := false, predecessorReserved := false,
     transferDate := none, constructionInterest := false, inventory := false, officeUnitValue := none,
     officialUnitValue := none, unitValuesDiffer := False, spentToAcquire := False,
     avoidancePurposeOnly := False, thinlyTraded := False, tradingSuspended := False,
     interestForThisAsset := False, transferIsRent := False, excessPowerEvaluated := False, noReliableMarketValue := False }
+
+/-! ## 새 규칙의 반례 시험 -/
+
+/-- 주권을 교부받은 날의 시가로 쟀으면 그르다고 하지 않는다. 매입에는 쓰지 않는다. -/
+example (d : Date) :
+    ¬ ExchangeDateWrong { World.base with method := .exchange, certificateDate := some d, officeValueDate := some d } ∧
+    ¬ ExchangeDateWrong { World.base with method := .purchase, certificateDate := some 20000726, officeValueDate := some 20000725 } := by
+  constructor
+  · rintro ⟨_, c, o, hc, ho, hne⟩
+    simp at hc ho; exact hne (ho ▸ hc)
+  · rintro ⟨h, _⟩; simp at h
+
+/-- 피합병법인이 대손충당금을 설정했거나, 시가로 승계하는 시기(1998년까지)이면 서지 않는다. -/
+example :
+    ¬ ReserveDenialBarred { World.base with method := .mergedAsset, creditFinance := true, financialClaims := true, era := some .r1999, acqDate := some 20030930, acquirerReserved := true, deniedAsAvoidance := true } ∧
+    ¬ ReserveDenialBarred { World.base with method := .mergedAsset, creditFinance := true, financialClaims := true, era := some .old, reserveLeftOut := true, acquirerReserved := true, deniedAsAvoidance := true } := by
+  constructor
+  · simp [ReserveDenialBarred, World.base]
+  · simp [ReserveDenialBarred, World.base, basis, DivisionWindow]
 
 end VJK.CIT.AssetCost

@@ -26,6 +26,18 @@ inductive Kind
   | customsShortfall
   /-- 지급보고서 제출 불성실 가산세 -/
   | paymentReport
+  /-- 영세율과세표준 (부정)과소신고가산세(구 국세기본법 제47조의3): 과세표준신고는 했고 영세율과세표준을 적게 신고했다 -/
+  | zeroRateBase
+  /-- 담배소비세 반출신고 불이행 가산세(지방세법 제233조의7②2호, 100분의 30) -/
+  | tobaccoRelease
+  deriving DecidableEq
+
+/-- 세액을 신고·납부할 때 쓴 이름. -/
+inductive PaidName
+  /-- 납세의무자 자신 -/
+  | taxpayer
+  /-- 명의신탁된 재산의 명의수탁자 -/
+  | nominee
   deriving DecidableEq
 
 /-- 납부가산세의 과세기간 하나: 산출세액(가산세를 뺀 본세), 거기서 공제되는 세액, 낸 세액.
@@ -115,6 +127,19 @@ structure World where
   penaltyNotifiedAfterTransfer : Option Bool
   -- 부과제척기간: 가산세가 바탕 본세와 같은 세목·과세기간의 것이다
   penaltyOnSameBase : Option Bool
+  /-- 본세 신고기한의 다음 날 -/
+  dayAfterFilingDeadline : Option Date
+  /-- 가산세 부과처분을 한 날 -/
+  assessedOn : Option Date
+  -- 담배소비세 반출신고
+  /-- 제조자 또는 수입판매업자가 제조담배를 제조장·보세구역에서 반출했다 -/
+  tobaccoReleased : Option Bool
+  /-- 반출신고기한 -/
+  releaseReportDue : Option Date
+  /-- 반출신고를 한 날 -/
+  releaseReportedOn : Option Date
+  /-- 명의신탁된 재산의 양도소득세를 누구 이름으로 신고·납부했는가 -/
+  taxPaidUnder : Option PaidName
   -- 평가적 판단
   /-- 사실과 다른 세금계산서를 받은 자가 명의위장을 알지 못했고 알지 못한 데에 과실도 없다고 인정된다.
   증명책임은 매입세액 공제를 주장하는 쪽에 있다(2002두2277). -/
@@ -166,6 +191,12 @@ def World.base : World where
   computedTax := none
   penaltyNotifiedAfterTransfer := none
   penaltyOnSameBase := none
+  dayAfterFilingDeadline := none
+  assessedOn := none
+  tobaccoReleased := none
+  releaseReportDue := none
+  releaseReportedOn := none
+  taxPaidUnder := none
   innocentBuyerShown := False
   assetDeemedReported := False
   justified := False
@@ -238,6 +269,13 @@ def UnpaidBreach (w : World) : Prop :=
   | .periods ps => ∃ p, p ∈ ps ∧ p.paid < p.computed - p.deducted
   | .unknown => False
 
+/-- 지방세법 제233조(반출신고)·제233조의7②2호(법률 제5109호, 1995. 12. 29.): 제조자 또는 수입판매업자가 반출하고도
+기한 안에 신고하지 않았다. 같은 조 제1항 제4호·제5호가 "고의성이 없는 때"를 빼거나 제3호·제5호가 "허위로"를 요구하는
+것과 달리 제2항 제2호에는 목적·고의 요건이 없으므로 조세포탈 목적을 묻지 않는다. 신고한 날을 아는 때만 다룬다. -/
+def TobaccoReleaseBreach (w : World) : Prop :=
+  w.tobaccoReleased = some true ∧
+    ∃ d r, w.releaseReportDue = some d ∧ w.releaseReportedOn = some r ∧ d < r
+
 /-- 가산세의 부과요건(의무 위반). -/
 def Imposable (w : World) : Prop :=
   match w.kind with
@@ -247,14 +285,17 @@ def Imposable (w : World) : Prop :=
   | some .unpaid => UnpaidBreach w
   | some .customsShortfall => w.shortReported = some true
   | some .paymentReport => False
+  | some .zeroRateBase => w.shortReported = some true
+  | some .tobaccoRelease => TobaccoReleaseBreach w
   | none => False
 
 /-- 국세기본법 제48조① 등: 부과요건이 있어도 정당한 사유가 있으면 부과하지 않는다. -/
 def Upheld (w : World) : Prop := Imposable w ∧ ¬ w.justified
 
-/-- 본세를 바탕으로 하는 가산세는 본세 납세의무가 없으면 부과할 수 없다. -/
+/-- 본세를 바탕으로 하는 가산세는 본세 납세의무가 없으면 부과할 수 없다.
+영세율과세표준 과소신고가산세는 본세 납세의무와 무관하게 부과된다(2024두57262 s11). -/
 def BaseDue (w : World) : Prop :=
-  w.kind ≠ some .paymentReport → w.baseCancelled ≠ some true ∧ ¬ w.baseTaxAbsent
+  w.kind ≠ some .paymentReport ∧ w.kind ≠ some .zeroRateBase → w.baseCancelled ≠ some true ∧ ¬ w.baseTaxAbsent
 
 /-- 가산세는 종류별 세액과 산출근거를 적어 고지해야 한다(흠이 치유되면 예외). -/
 def NoticeValid (w : World) : Prop :=
@@ -303,5 +344,21 @@ def SecondaryLiable (w : World) : Prop := w.penaltyNotifiedAfterTransfer = some 
 /-- 본세에 부정행위의 10년 제척기간이 적용되면 그 가산세에도 10년이 적용된다. -/
 def PenaltyPeriodTen (w : World) : Prop :=
   w.penaltyOnSameBase = some true ∧ w.baseFraud
+
+/-- 5년의 부과제척기간(구 국세기본법 제26조의2①3호)이 지난 뒤의 부과. [법리] 2024두57262 s11: 영세율과세표준
+(부정)과소신고가산세는 본세 납세의무와 무관한 별도의 가산세이고, 10년이 적용되는 별도의 가산세(같은 항 1호의2, 2012·2013·2018년
+판에서 확인)에도 들어 있지 않으므로 부정행위로 과소신고했어도 5년이다(본세 기준은 2007두16974). 기산일은 신고기한의
+다음 날이다(시행령 제12조의3①1호). 기간은 기산일부터 5년이 되는 날의 전날에 끝난다. 다른 가산세에는 쓰지 않는다.
+법률 제16841호(2019. 12. 31.)가 제26조의2를 고쳐 역외거래의 제척기간을 7년으로 늘렸으므로 기산일이 2020. 1. 1. 전인 때만 쓴다. -/
+def PeriodFiveExpired (w : World) : Prop :=
+  w.kind = some .zeroRateBase ∧
+    ∃ s a, w.dayAfterFilingDeadline = some s ∧ w.assessedOn = some a ∧ s < 20200101 ∧ s + 50000 ≤ a
+
+/-- 명의수탁자 이름으로 신고·납부한 양도소득세는 납세의무자(명의신탁자)의 기납부세액으로 공제하지 않는다.
+[법리] 96누6387: 명의신탁된 부동산의 양도소득세를 신고·납부해야 하는 자는 명의신탁자이므로 명의수탁자 이름으로 신고·납부했어도
+납세의무자의 적법한 신고·납부가 있었다고 볼 수 없다(사업명의자에 관한 2013다212639도 같은 취지).
+2020. 1. 1.부터는 국세기본법 제51조⑪(법률 제16841호)이 실질귀속자가 낸 금액의 공제를 정하므로 그 전의 처분에만 쓴다. -/
+def NomineePaymentExcluded (w : World) : Prop :=
+  w.taxPaidUnder = some .nominee ∧ ∃ a, w.assessedOn = some a ∧ a < 20200101
 
 end VJK.NTS.PenaltyKind

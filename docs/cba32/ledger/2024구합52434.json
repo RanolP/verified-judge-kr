@@ -443,20 +443,30 @@
      "src": "s33",
      "quote": "회사는 조합에서 필요로 하는 사무실(서울 사무소 1, □□ 공장 사무소 1), 시설 및 집기, 비품, 전화, FAX, 컴퓨터 등의 이용 편의를 무상 제공한다",
      "prop": "w.clause = some .unionFacility"
+    },
+    {
+     "name": "f6",
+     "src": "s66",
+     "quote": "원고는 참가인에게 약 20년간 노동조합 사무실을 제공해 왔는데",
+     "prop": "w.officeGiven = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s51",
+     "quote": "원고의 참가인에 대한 기존 사무실 제공에는 반환기간의 약정이 없으므로",
+     "prop": "w.officeReturnTerm = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 단체협약이 실효되어도 사무실 사용관계(사용대차 또는 그와 비슷한 무명계약)는 그 사유만으로 끝나지 않고 제공의무가 남는다고 보았다(s29, s49-s51). 조항의 효력이 아니라 그에 따라 생긴 사용관계가 남는다는 것이어서, 이를 가르는 어휘와 규칙이 없다. 2022. 11. 21. 단체협약이 이미 실효되어 있었고 편의제공 조항이라는 부분은 증명했다.",
-   "model": "agreedEnd := some 20170630\next := some .whileTalks\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility",
-   "partial": {
-    "goal": "Lapsed w ∧ w.clause = some .unionFacility",
-    "proof": "exact ⟨lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide), hf.f5⟩"
-   },
-   "note": "단체협약의 실효는 다툼 없는 사실로 인정되어(s35, s39) 따로 쟁점을 만들지 않았다. 부당노동행위 해당 여부는 이 영역 밖이다. persists는 '사무실 사용관계가 남는다'는 뜻으로 골랐다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "office_loan"
+   ],
+   "status": "proved",
+   "model": "agreedEnd := some 20170630\next := some .whileTalks\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility\nofficeGiven := some true\nofficeReturnTerm := some false",
+   "note": "단체협약의 실효는 다툼 없는 사실로 인정되어(s35, s39) 따로 쟁점을 만들지 않았다. 부당노동행위 해당 여부는 이 영역 밖이다. persists는 '사무실 사용관계가 남는다'는 뜻으로 골랐다. 목표는 협약의 실효만으로는 사용관계가 끝나지 않는다는 것까지다. 사옥 이전 때의 인도가 종료 사유가 아니라는 판단(s55)은 말하지 않는다.",
+   "same_case_doctrine": [],
+   "goal": "OfficeSurvivesLapse w",
+   "proof": "exact ⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩"
   }
  ]
 }

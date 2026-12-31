@@ -96,36 +96,29 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "그 명령정본이 1995. 7. 18. 피신청인에게 송달된 사실",
-     "prop": "w.orderServed = some 19950718"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "7일 이내에 본안의 소를 제기하라는 제소명령결정을 하였고",
-     "prop": "w.orderDays = some 7"
-    },
-    {
-     "name": "f4",
-     "src": "s8",
-     "quote": "당원이 1994. 10. 12. 신청인 소유의 위 부동산에 대하여 신청취지 기재와 같은 가압류결정을 한 사실",
-     "prop": "w.form = some .decision"
-    },
-    {
-     "name": "f5",
      "src": "m1",
      "quote": "민사소송법 제705조",
      "prop": "w.citedAct = some .procedure"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "공정증서로 위 어음소지인에게 위 어음금의 지급을 지체할 때에는 즉시 강제집행을 받더라도 이의가 없음을 인낙하는 취지로 작성된 사실",
+     "prop": "w.suitState = some .titled"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "ground := some .order\norderServed := some 19950718\norderDays := some 7\nform := some .decision\ncitedAct := some .procedure",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이미 집행증서(약속어음 공정증서)가 있으면 제소명령에 따라 다시 소를 제기할 필요가 없다는 이유로 기각했다. 규칙의 제소명령 불이행(OrderDefault)은 집행권원이 있는 경우를 예외로 두지 않는다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "title_no_suit"
+   ],
+   "model": "ground := some .order\ncitedAct := some .procedure\nsuitState := some .titled",
+   "status": "proved",
+   "same_case_doctrine": [
+    "title_no_suit"
+   ],
+   "goal": "¬ CancelGround w",
+   "proof": "intro h\nsimp only [CancelGround, hf.f1] at h\nrcases h with ⟨hn, _⟩ | ⟨_, _, h | h⟩\n· have := hn.1\n  rw [hf.f2] at this\n  cases this\n· simp [NoLiveSuit, hf.f3] at h\n· exact h.2 hf.f3",
+   "note": "본안의 소를 내지 않았다는 것은 신청인이 든 원인(s10)이고, 피신청인은 집행증서가 있어 소를 낼 필요가 없다고 했다(s9). 법리는 이 하급심 결정이 일반론으로 말한 것(s9)이다. 구 민사소송법 제705조 사건이며 신법에서도 같은지는 규칙이 정하지 않는다."
   }
  ]
 }

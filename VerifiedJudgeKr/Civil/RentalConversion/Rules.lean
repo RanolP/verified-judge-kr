@@ -21,7 +21,9 @@ import VerifiedJudgeKr.Basic
 ## 다루지 않는 것
 
 주택임대차 대항력(lease3), 상가임대차, 제한물권 설정 금지와 부기등기(옛 제18조), 임대료 상한(옛 제20조),
-분양전환승인 처분의 절차, 임대사업자 등록과 소유권 취득, 경매, 하자담보, 택지비·건축비 항목별 산정, 증명책임, 신의칙, 형벌.
+분양전환승인 처분의 절차, 경매, 하자담보, 증명책임, 신의칙, 형벌.
+2027-01에 더한 것(택지비·건축비 항목의 기준, 임대사업자 등록과 소유권 취득, 승인의 심사 대상, 선착순 공급의 절차)은
+"가격 산정의 항목별 기준"과 "승인·공급 절차와 약정" 절에 있다. 이 절들은 기준이 무엇인지만 말하고 금액을 셈하지 않는다.
 -/
 
 namespace VJK.Civil.RentalConversion
@@ -54,6 +56,9 @@ inductive Basis
   | planFiled
   /-- 법률 제17734호 제50조의3 시행(2021. 3. 23.) 뒤에 판단하는데 그때까지 그 주택의 분양전환이 완료되지 않았다. -/
   | pending2021
+  /-- 분양전환이 아닌 매각(다른 임대사업자에게 한 매각 등)의 계약일. 그런 매각에는 분양전환의 경과규정(부칙 제3조, 법률 제17734호 부칙
+  제6조)이 걸리지 않으므로 `.dated`와 따로 둔다. -/
+  | saleDated (d : Date)
   deriving Repr, DecidableEq
 
 /-- 임차인이 그 임대주택에 들어온 경로(사실). -/
@@ -81,6 +86,84 @@ inductive Standard
   | tenantOnly
   /-- 세대원 전원이 무주택이어야 한다. -/
   | household
+  deriving Repr, DecidableEq
+
+/-- 임대사업자가 스스로 택지를 조성할 때 근거로 삼은 법(사실). -/
+inductive LandAct
+  /-- 택지개발촉진법(택지개발사업). -/
+  | landPromotion
+  /-- 구 주택건설촉진법 제33조의 주택건설사업계획승인. -/
+  | housingConstruction
+  /-- 구 도시저소득주민의 주거환경개선을 위한 임시조치법의 주거환경개선사업. -/
+  | slumImprovement
+  deriving Repr, DecidableEq
+
+/-- 임대주택이 선 택지를 임대사업자가 얻은 경위(사실). -/
+inductive Land
+  /-- 한국토지공사 등 다른 공공기관이 법률에 따라 개발해 공급한 택지(공공택지)를 샀다. -/
+  | supplied
+  /-- 임대사업자가 스스로 조성했다. -/
+  | selfDeveloped (a : LandAct)
+  deriving Repr, DecidableEq
+
+/-- 별표 1에서 택지비가 되는 금액의 종류. -/
+inductive LandCost
+  /-- 택지공급자에게 실제로 납부한 대금(선납해서 할인받았으면 할인금을 뺀 금액). 택지공급가격 기준에 어긋나지 않는 범위에서다. -/
+  | paidPrice
+  /-- 조성원가에 택지개발업무처리지침의 비율을 적용한 택지공급가격. -/
+  | discountedSupply
+  /-- 실제로 든 택지의 조성원가 그대로. -/
+  | actualDevCost
+  deriving Repr, DecidableEq
+
+/-- 공공택지의 택지비에 더할지가 문제 된 돈(사실). -/
+inductive LandItem
+  /-- 택지대금을 선납한 경우 선납일부터 입주자모집공고 후 6개월이 되는 날까지의 기간이자. -/
+  | prepaidInterest
+  /-- 제세공과금·등기수수료 등 필요적 경비. -/
+  | requiredExpense
+  /-- 택지대금을 나누어 내기로 한 약정에 따라 택지공급자에게 준 이자. -/
+  | installmentInterest
+  deriving Repr, DecidableEq
+
+/-- 실제 건축비에 드는지가 문제 된 비용 항목의 종류(사실). -/
+inductive CostItem
+  /-- 건축에 든 간접비용(건설자금이자, 건설간접비, 현장경비, 일반관리비 등). -/
+  | indirect
+  /-- 자기 자본을 투입한 데 대한 이자 상당액(자기자본비용). 남에게 준 이자가 아니다. -/
+  | ownCapital
+  /-- 임대사업자의 정상이윤. -/
+  | normalProfit
+  deriving Repr, DecidableEq
+
+/-- 상한가격(산정가격 − 감가상각비)을 셈할 때 산정가격의 건축비로 쓴 금액(사실). -/
+inductive CapBuild
+  | standardAtConversion | standardAtRecruit | actualCost
+  deriving Repr, DecidableEq
+
+/-- 상한가격에서 빼는 감가상각비를 셈한 바탕(사실). -/
+inductive DepBase
+  | priceAtRecruit | priceAtConversion
+  deriving Repr, DecidableEq
+
+/-- 분양전환승인이 위법하다는 근거로 문제 된 사정(사실: 무엇이 문제 되었는지만 말하고 그 사정이 있었는지는 말하지 않는다). -/
+inductive Objection
+  /-- 임대의무기간 경과·부도 등 분양전환의 요건을 갖추지 못했다. -/
+  | conversionRequirement
+  /-- 신청서의 분양전환가격이 법령대로 산정되지 않았다. -/
+  | priceComputation
+  /-- 일부 세대의 임차인이 우선 분양전환 대상자가 아니다. -/
+  | tenantNotEligible
+  /-- 임차인대표회의·임차인과의 협의나 합의에 흠이 있다. -/
+  | noTenantAgreement
+  deriving Repr, DecidableEq
+
+/-- 우선 분양전환권을 잃게 했다고 문제 된 사정(사실). -/
+inductive LossGround
+  /-- 승인 뒤 안내·통보를 받고도 정해진 기간 응하지 않았다. 소멸했는지는 `Lapsed`가 정한다. -/
+  | declinedAfterApproval
+  /-- 승인 신청 때 낸 분양포기세대 명부에 들고 그 주택이 일반 공급 세대로 분류됐다. -/
+  | listedAsWaived
   deriving Repr, DecidableEq
 
 /-- 한 쟁점(임차인 한 사람과 주택 하나, 또는 계약 하나)의 세계. -/
@@ -214,6 +297,57 @@ structure World where
   /-- [평가] 1994년 법(2002. 12. 26. 개정 뒤일 수 있는 매각)·2005년 법·공공주택 특별법에서 우선 분양전환권을 어긴 제3자 매각이
   무효다(판례 미확인). -/
   breachVoidOther : Prop
+  -- 택지비·건축비의 항목별 기준(2027-01에 더함)
+  /-- 택지를 얻은 경위. -/
+  land : Option Land := none
+  /-- 택지비를 조성사업이 끝나기 전에 추산한 조성원가(추정 조성원가)를 바탕으로 셈했다. -/
+  estimateUsed : Option Bool := none
+  /-- 산 택지의 매매대금이 조성사업이 끝나기 전에 정해졌다. -/
+  pricedBeforeDone : Option Bool := none
+  /-- 그 추정 조성원가로 택지비를 정한 주택가격을 최초 입주자모집 때 공고했다. -/
+  estimateAnnounced : Option Bool := none
+  /-- 택지대금을 선납했다. -/
+  landPrepaid : Option Bool := none
+  /-- 택지비에 더할지가 문제 된 돈. -/
+  landItem : Option LandItem := none
+  /-- 실제 건축비에 드는지가 문제 된 항목들. -/
+  costItems : List CostItem := []
+  /-- 상한가격의 산정가격에 쓴 건축비. -/
+  capBuild : Option CapBuild := none
+  /-- 상한가격에서 뺀 감가상각비의 바탕. -/
+  capDepBase : Option DepBase := none
+  /-- 지상층 면적의 합계(주거전용·주거공용·기타 공용면적 가운데 지상층). 단위는 1제곱미터의 1만분의 1. -/
+  groundArea : Option Nat := none
+  /-- 지하층 면적(지하주차장 포함). 단위는 같다. -/
+  basementArea : Option Nat := none
+  /-- 표준건축비 상한을 셈할 때 1제곱미터당 상한가격을 곱한 면적. 단위는 같다. -/
+  capAreaUsed : Option Nat := none
+  /-- 최초의 감정평가에 대한 이의가 받아들여져 재평가를 했다. -/
+  reappraised : Option Bool := none
+  /-- [평가] 재평가 금액을 쓰지 않을 특별한 사정이 있다(2017다211481). -/
+  reappraisalUnfit : Prop := False
+  -- 승인·공급 절차와 약정(2027-01에 더함)
+  /-- 승인이 위법하다는 근거로 문제 된 사정. -/
+  objection : Option Objection := none
+  /-- 우선 분양전환권을 잃게 했다고 문제 된 사정. -/
+  lossGround : Option LossGround := none
+  /-- 매도인의 임대사업자 지위를 이어 임대사업을 하려고 임대주택을 샀다. -/
+  boughtToRent : Option Bool := none
+  /-- 매수인이 바로 그 임대주택에 관하여 임대사업자 등록을 마쳤다. 등록은 주택별로 본다(2017다48218). 등록증의 임대주택 목록에 그 주택이
+  없으면 `some false`다. -/
+  buyerRegistered : Option Bool := none
+  /-- 구 주택공급규칙이 정한 공개모집(특별공급과 순위별 일반공급)으로 입주자를 모집했다. -/
+  openRecruit : Option Bool := none
+  /-- 그렇게 하고도 남은 세대를 공급받았다. -/
+  leftoverUnit : Option Bool := none
+  /-- 그 세대를 자격을 가리지 않고 신청하는 사람에게 공급했다. -/
+  openToAll : Option Bool := none
+  /-- 남은 세대를 공급할 때 다시 공개모집을 했다. -/
+  leftoverCall : Option Bool := none
+  /-- 임대차계약이 우선 분양전환의 자격을 조문과 다르게 정했다. -/
+  agreedStandard : Option Bool := none
+  /-- 임대사업자가 그 약정과 달리 조문의 자격 요건을 내세워 분양전환을 거절했다. -/
+  invokesStatute : Option Bool := none
 
 /-! ## 날짜 -/
 
@@ -256,6 +390,8 @@ def basisLaw (w : World) : Option Law :=
   | some (.dated d) => lawAt w d
   | some .planFiled => some .act2005
   | some .pending2021 => some .pub2021
+  -- 분양전환이 아닌 매각은 민간임대주택에 관한 특별법(법률 제13499호) 부칙 제6조가 정한 대로다. 2021. 3. 23. 뒤는 확인하지 않아 말하지 않는다.
+  | some (.saleDated d) => if d < 20210323 then lawAt w d else none
   | none => none
 
 /-- 그 쟁점에 적용되는 법이 `L`이다. -/
@@ -465,6 +601,133 @@ def ExcessVoid (w : World) : Prop :=
 /-- [법리] 산정의 기초가 되는 건축비는 특별한 사정이 없으면 표준건축비의 범위 안에서 실제로 투입한 건축비다(2009다97079). -/
 def CostOk (w : World) : Prop :=
   ∃ u s a, w.costUsed = some u ∧ w.costStandard = some s ∧ w.costActual = some a ∧ u ≤ s ∧ u ≤ a
+
+/-! ## 가격 산정의 항목별 기준: 별표 1 제2호 (2027-01에 더함)
+
+여기의 술어는 **별표에 따라 가격을 산정할 때** 어떤 금액을 쓰는지만 말한다. 별표가 그 계약을 규율하는지(85제곱미터 이하, 우선권자 등)는
+`CapApplies`가 따로 정한다. 별표 원문은 자료에 없어 판결이 옮겨 적은 문장으로 확인했다. -/
+
+/-- 그 법에 조성한 택지의 공급가격 기준이 있다: 택지개발촉진법 제18조와 그 위임을 받은 택지개발업무처리지침(2009다97079 s38).
+구 임시조치법(2013다202601, 2014다225793)과 구 주택건설촉진법(2013다211193 s17뿐이고 옛 법은 보지 못했다)에는 없다. -/
+def LandAct.HasSupplyPrice : LandAct → Prop
+  | .landPromotion => True
+  | .housingConstruction | .slumImprovement => False
+
+/-- 별표의 택지비가 `c`다.
+* 공공택지를 샀으면 "공급가격", 곧 기준에 어긋나지 않는 범위에서 실제로 공급받은 가격이다([법리] 2010다55309, 2015다210811).
+  선납해서 할인받았으면 할인금을 뺀 실제 납부 대금이다([법리] 2017다211481, 2016다26198).
+* [법리] 택지개발촉진법에 따라 스스로 개발했으면 조성원가를 지침의 비율로 할인한 택지공급가격이다(2009다97079 전원합의체, 2014다17206,
+  2017다241635).
+* [법리] 스스로 조성했는데 근거 법에 공급가격 기준이 없으면 실제로 든 조성원가다(2013다202601, 2013다211193, 2014다225793).
+공공건설임대주택만 본다. -/
+def LandCostIs (w : World) (c : LandCost) : Prop :=
+  w.publicBuilt = some true ∧
+  ((w.land = some .supplied ∧ c = .paidPrice) ∨
+   ∃ a, w.land = some (.selfDeveloped a) ∧
+     ((a.HasSupplyPrice ∧ c = .discountedSupply) ∨ (¬ a.HasSupplyPrice ∧ c = .actualDevCost)))
+
+/-- 할인율을 최초 주택건설사업계획승인 무렵에 시행되던 지침에서 찾는다.
+[법리] 택지개발촉진법에 따라 스스로 개발한 택지는 최초 주택건설사업계획승인 무렵에 공급이 있었다고 본다. 나중에 임대주택으로 사업계획
+변경승인을 받았어도 같다(2012다109521, 2014다17206, 2014다207764, 2017다241635). -/
+def RateAtFirstApproval (w : World) : Prop :=
+  w.publicBuilt = some true ∧ w.land = some (.selfDeveloped .landPromotion)
+
+/-- 추정 조성원가로 택지비를 셈했다는 것, 곧 나중에 확정된 조성원가와 차이가 난다는 것**만으로는** 기준에 어긋나지 않는다.
+* 산 택지: 조성사업이 끝나기 전의 공급은 금지되지 않고 그때는 추산한 조성원가에 의할 수밖에 없다([법리] 2006다23886, 2010다55309, 2014다17206).
+* 택지개발촉진법에 따라 스스로 개발한 택지: 최초 입주자모집 때 공고한 주택가격의 추정 조성원가면 된다([법리] 2014다17206, 2017다241635).
+추정 과정이 공급가격 기준을 어겼다는 등 다른 사정이 있으면 따로 어긋날 수 있다. 할인율을 바로 적용했는지도 말하지 않는다. -/
+def EstimateHarmless (w : World) : Prop :=
+  w.publicBuilt = some true ∧ w.estimateUsed = some true ∧
+  ((w.land = some .supplied ∧ w.pricedBeforeDone = some true) ∨
+   (w.land = some (.selfDeveloped .landPromotion) ∧ w.estimateAnnounced = some true))
+
+/-- 산 공공택지의 택지비에 더할 수 있는 돈이다(별표 1 제2호 라목 2)의 다)): 선납한 대금의 기간이자, 필요적 경비.
+[법리] 택지대금을 나누어 내면서 택지공급자에게 준 약정이자는 "택지와 관련된 비용"이 아니다(2010다55309 s34). 그 밖에 택지와 관련된 것임을
+증명할 수 있는 비용은 옮기지 않았다(`LandItem`에 없다). -/
+def LandAddable (w : World) : Prop :=
+  w.land = some .supplied ∧
+  match w.landItem with
+  | some .prepaidInterest => w.landPrepaid = some true
+  | some .requiredExpense => True
+  | some .installmentInterest | none => False
+
+/-- 그 종류의 비용이 실제 건축비에 든다.
+[법리] 실제 건축비는 임대주택을 건축하려고 투입한 직접·간접의 비용 전부다(2014다227980, 2014다17206). 자기자본비용은 실제로 투입한 비용이 아니다
+(2014다227980, 2014다17206, 2014다234285). 정상이윤도 아니다(2014다17206 s36). -/
+def CostItem.Counted : CostItem → Prop
+  | .indirect => True
+  | .ownCapital | .normalProfit => False
+
+/-- 문제 된 항목이 모두 실제 건축비에 든다. -/
+def CostItemsIn (w : World) : Prop := w.costItems ≠ [] ∧ ∀ i ∈ w.costItems, i.Counted
+
+/-- 문제 된 항목이 모두 실제 건축비에 들지 않는다. -/
+def CostItemsOut (w : World) : Prop := w.costItems ≠ [] ∧ ∀ i ∈ w.costItems, ¬ i.Counted
+
+/-- 상한가격을 셈한 바탕이 별표 1 제2호 다목에 맞는다.
+[법리] 산정가격의 "분양전환 당시의 건축비"는 분양전환 당시의 표준건축비다(2013다203901, 2013다203468, 2015다51425). 빼는 감가상각비는 최초
+입주자모집공고 당시의 주택가격을 바탕으로 셈한다(2013다212233, 2016다26198). -/
+def CapBasisOk (w : World) : Prop :=
+  w.capBuild = some .standardAtConversion ∧ w.capDepBase = some .priceAtRecruit
+
+/-- 표준건축비 상한을 면적으로 나타낸 값의 1,500배: 지상층 면적 전부에, 지하층 면적은 지상층의 15분의 1까지 100%, 나머지는 80%로 더한다
+(별표 1 제2호 라목 1)의 라)). 별표는 입주자모집공고에 포함해 승인받은 지하층 면적이라고 적는데, 승인받았는지는 여기서 보지 않는다. -/
+def capArea1500 (g b : Nat) : Nat :=
+  1500 * g + (if 15 * b ≤ g then 1500 * b else 100 * g + 80 * (15 * b - g))
+
+/-- 표준건축비 상한을 셈한 면적이 기준과 같다.
+[법리] 고시의 1제곱미터당 상한가격은 지하층 면적을 뺀 면적에 적용하고 거기에 지하층 가산을 더한다(2013다211193 s28). -/
+def CapAreaOk (w : World) : Prop :=
+  ∃ g b u, w.groundArea = some g ∧ w.basementArea = some b ∧ w.capAreaUsed = some u ∧ 1500 * u = capArea1500 g b
+
+/-- [법리] 이의가 받아들여져 재평가를 했으면 특별한 사정이 없는 한 재평가 금액이 감정평가금액이다(2017다211481 s78). -/
+def UseReappraisal (w : World) : Prop := w.reappraised = some true ∧ ¬ w.reappraisalUnfit
+
+/-- 공공주택 특별법 제50조의3 제3항·시행령 제56조 제1항~제6항의 감정평가 절차(시장 등의 감정평가법인 선정, 이의신청과 재평가)가 적용된다.
+2021. 3. 23. 전의 판만 본다. 시행령 제56조 제7항은 85제곱미터를 초과하는 주택을 산정기준에서 뺀다.
+[법리] 그 주택에는 위 절차도 적용되지 않는다(2024다230251 s28). -/
+def AppraisalProcedure (w : World) : Prop :=
+  Governs w .pub2015 ∧ w.publicBuilt = some true ∧ w.over85 = some false
+
+/-! ## 승인·공급 절차와 약정 (2027-01에 더함) -/
+
+/-- 승인에서 심사하는 사정이다.
+[법리] 옛 제21조의 분양전환승인은 분양전환 요건(임대의무기간 경과나 부도 등)을 갖췄는지와 신청서의 분양전환가격이 법령대로 산정됐는지를
+심사하는 처분이다. 우선권 있는 임차인이 있는지, 임차인이 포기했는지는 심사하지 않는다(2012두20304, 2015두48129, 2025두31007). -/
+def Objection.Reviewed : Objection → Prop
+  | .conversionRequirement | .priceComputation => True
+  | .tenantNotEligible | .noTenantAgreement => False
+
+/-- 문제 된 그 사정이 승인을 위법하게 할 수 있다(심사 대상에 관한 실체의 흠만 본다. 행정절차법의 흠은 말하지 않는다).
+사정이 실제로 있었는지는 말하지 않으므로 이 술어가 서도 승인이 위법하다는 뜻은 아니다. -/
+def ObjectionRelevant (w : World) : Prop := ∃ o, w.objection = some o ∧ o.Reviewed
+
+/-- 그 사정으로 우선 분양전환권을 잃었다.
+[법리] 임차인은 승인 뒤 정해진 기간까지 응할지 고를 수 있고 승인 신청 전에 미리 포기할 수 없다. 분양포기 명부에 들고 일반 공급 세대로 분류돼
+승인이 났어도 옛 제21조 제7항에 따라 소멸하기 전까지는 권리를 가진다(2012두20304 s16·s17). -/
+def LostBy (w : World) : Prop :=
+  match w.lossGround with
+  | some .declinedAfterApproval => Lapsed w
+  | some .listedAsWaived | none => False
+
+/-- 임대사업을 하려고 임대주택을 산 사람이 소유권을 얻지 못했다.
+[법리] 임대사업자 사이의 매매에서 매수인은 등기를 마쳤어도 그 주택에 관하여 임대사업자 등록을 하지 않았으면 소유권을 얻지 못하고, 등록하면
+그때 얻는다. 임대의무기간 중의 매매(2017다48218 s35·s36, 2024다214396)와 그 기간이 지난 공공건설임대주택의 매매(2017다48218 s48·s49뿐)가
+그렇다. 기간이 지난 민간건설·매입임대주택은 상대방의 자격 없이 팔 수 있어(2017다48218 s43·s44) 여기에 들지 않는다.
+원문을 확인한 2008년 법에만 쓴다. -/
+def OperatorBuyerNoTitle (w : World) : Prop :=
+  Governs w .act2008 ∧ (WithinDuty w ∨ w.publicBuilt = some true) ∧ w.boughtToRent = some true ∧ w.buyerRegistered = some false
+
+/-- 구 주택공급규칙 제10조 제6항의 "선착순의 방법"으로 공급했다: 공개모집과 순위 절차로 입주자를 모집하고도 남은 세대를 자격을 가리지 않고
+공급했다([법리] 2014다75462, 2020다239823, 2023다33). 남은 세대를 공급할 때 다시 공개모집을 하는 것은 요건이 아니다. 반대로 처음의
+공개모집을 건너뛰면 신청할 사람이 없을 것이 분명했어도 여기에 들지 않는다(2020다239823). -/
+def FirstComeMethod (w : World) : Prop :=
+  w.openRecruit = some true ∧ w.leftoverUnit = some true ∧ w.openToAll = some true
+
+/-- 조문과 다르게 정한 우선 분양전환 자격은 효력이 없고, 임대사업자가 조문의 요건을 내세우는 것은 신의칙에 반하지 않는다.
+[법리] 2020다265129, 2020다265143. 두 판결이 다룬 2008년 법에만 쓴다(2021. 3. 23. 뒤의 라목은 모집공고·임대차계약이 정한 기준을 끌어온다). -/
+def AgreementYields (w : World) : Prop :=
+  Governs w .act2008 ∧ w.agreedStandard = some true ∧ w.invokesStatute = some true
 
 /-! ## 일반 정리 -/
 
@@ -713,6 +976,79 @@ def price5 : World :=
   { World.base with dutyYears := some 5, constructionCost := some 100, appraisal := some 120 }
 example : Over price5 111 := Or.inl ⟨rfl, Or.inl ⟨100, 120, rfl, rfl, by decide⟩⟩
 example : ¬ Over price5 110 := by simp [Over, price5, World.base]
+
+/-! ### 2027-01에 더한 규칙의 반례 시험 -/
+
+/-- 택지비의 종류는 하나로 정해진다(같은 택지에 두 기준이 함께 서지 않는다). -/
+theorem landCost_unique (w : World) {c d : LandCost} (h : LandCostIs w c) (k : LandCostIs w d) : c = d := by
+  obtain ⟨-, ⟨h1, h2⟩ | ⟨a, h1, h2⟩⟩ := h <;> obtain ⟨-, ⟨k1, k2⟩ | ⟨b, k1, k2⟩⟩ := k <;> simp_all
+  subst h1
+  rcases h2 with ⟨p, q⟩ | ⟨p, q⟩ <;> rcases k2 with ⟨p', q'⟩ | ⟨p', q'⟩ <;> first | exact absurd p p' | exact absurd p' p | simp_all
+
+/-- 택지를 얻은 경위를 모르면 택지비의 기준이 서지 않는다. 구 주택건설촉진법으로 조성한 택지에는 할인한 공급가격이 서지 않는다. -/
+example (c : LandCost) : ¬ LandCostIs { World.base with publicBuilt := some true } c := by simp [LandCostIs, World.base]
+example : ¬ LandCostIs { World.base with publicBuilt := some true, land := some (.selfDeveloped .housingConstruction) }
+    .discountedSupply := by simp [LandCostIs, LandAct.HasSupplyPrice]
+/-- 근거 법에 공급가격 기준이 없는 자체 조성 택지에서는 추정 조성원가가 괜찮다는 규칙이 서지 않는다(실제 조성원가가 기준이다). -/
+example : ¬ EstimateHarmless
+    { World.base with
+      publicBuilt := some true, estimateUsed := some true, estimateAnnounced := some true, pricedBeforeDone := some true,
+      land := some (.selfDeveloped .slumImprovement) } := by simp [EstimateHarmless]
+/-- 조성사업이 끝난 뒤에 대금을 정한 택지에는 추산한 조성원가가 괜찮다는 규칙이 서지 않는다. -/
+example : ¬ EstimateHarmless
+    { World.base with
+      publicBuilt := some true, estimateUsed := some true, pricedBeforeDone := some false, land := some .supplied } := by
+  simp [EstimateHarmless]
+/-- 선납했으면 기간이자를 더할 수 있고, 선납하지 않았으면 더할 수 없다. -/
+example : LandAddable { World.base with land := some .supplied, landItem := some .prepaidInterest, landPrepaid := some true } :=
+  ⟨rfl, rfl⟩
+example : ¬ LandAddable { World.base with land := some .supplied, landItem := some .prepaidInterest, landPrepaid := some false } := by
+  simp [LandAddable]
+/-- 드는 항목과 들지 않는 항목이 섞이면 어느 쪽 결론도 서지 않는다. 항목이 없어도 같다. -/
+example : ¬ CostItemsIn { World.base with costItems := [.indirect, .normalProfit] } ∧
+    ¬ CostItemsOut { World.base with costItems := [.indirect, .normalProfit] } := by
+  simp [CostItemsIn, CostItemsOut, CostItem.Counted]
+example : ¬ CostItemsIn World.base ∧ ¬ CostItemsOut World.base := by simp [CostItemsIn, CostItemsOut, World.base]
+/-- 지하층이 지상층의 15분의 1 이하면 전체 면적과 같고, 넘으면 전체 면적보다 작다. -/
+example : capArea1500 1500 100 = 1500 * 1600 ∧ capArea1500 1500 101 = 1500 * 1600 + 1200 := by decide
+example : ¬ CapAreaOk { World.base with groundArea := some 1500, basementArea := some 200, capAreaUsed := some 1700 } := by
+  rintro ⟨g, b, u, hg, hb, hu, h⟩
+  cases hg; cases hb; cases hu; exact absurd h (by decide)
+/-- 상한가격에 실제 건축비를 쓰면 기준에 맞지 않는다. -/
+example : ¬ CapBasisOk { World.base with capBuild := some .actualCost, capDepBase := some .priceAtRecruit } := by
+  simp [CapBasisOk]
+/-- 가격 산정의 흠은 승인을 위법하게 할 수 있다. 문제 된 사정이 없으면 아무것도 서지 않는다. -/
+example : ObjectionRelevant { World.base with objection := some .priceComputation } := ⟨_, rfl, trivial⟩
+example : ¬ ObjectionRelevant World.base := by simp [ObjectionRelevant, World.base]
+/-- 승인 뒤 6개월 넘게 응하지 않았으면 권리를 잃는다. 명부에 든 것만으로는 잃지 않는다. -/
+example : LostBy { lapse 20120603 with lossGround := some .declinedAfterApproval } :=
+  ⟨.act2008, 20111202, 20120603, rfl, rfl, rfl, rfl, by decide, by simp [NoticeOk, ApprovedBefore, lapse]⟩
+example : ¬ LostBy { lapse 20120603 with lossGround := some .listedAsWaived } := by simp [LostBy]
+/-- 등록을 마친 매수인이나 등록 여부를 모르는 매수인에게는 소유권이 없다는 결론이 서지 않는다. -/
+example (r : Option Bool) (h : r ≠ some false) :
+    ¬ OperatorBuyerNoTitle { World.base with basis := some (.cited .act2008), boughtToRent := some true, buyerRegistered := r } := by
+  rintro ⟨-, -, -, k⟩; exact h k
+/-- 임대의무기간이 지난 민간 임대주택에서는 등록이 없어도 소유권이 없다는 결론이 서지 않는다. -/
+example : ¬ OperatorBuyerNoTitle
+    { World.base with
+      basis := some (.cited .act2008), publicBuilt := some false, soldWithinDuty := some false,
+      boughtToRent := some true, buyerRegistered := some false } := by
+  rintro ⟨-, h, -⟩
+  simp [WithinDuty] at h
+/-- 처음의 공개모집을 건너뛴 공급은 선착순의 방법이 아니다(2020다239823). -/
+example : ¬ FirstComeMethod { World.base with openRecruit := some false, leftoverUnit := some true, openToAll := some true } := by
+  simp [FirstComeMethod]
+/-- 2021. 3. 23. 뒤의 법에서는 약정한 기준이 효력이 없다는 규칙이 서지 않는다. -/
+example : ¬ AgreementYields { World.base with basis := some .pending2021, agreedStandard := some true, invokesStatute := some true } := by
+  simp [AgreementYields, Governs, basisLaw]
+/-- 85제곱미터 이하면 감정평가 절차가 적용된다. -/
+example : AppraisalProcedure { World.base with basis := some (.cited .pub2015), publicBuilt := some true, over85 := some false } :=
+  ⟨rfl, rfl, rfl⟩
+/-- 분양전환이 아닌 2017년의 매각: 공공주택사업자의 주택인지에 따라 적용 법이 갈리고, 모르면 정해지지 않는다. -/
+example : basisLaw { World.base with basis := some (.saleDated 20170630), publicOperator := some false } = some .act2008 ∧
+    basisLaw { World.base with basis := some (.saleDated 20170630), publicOperator := some true } = some .pub2015 ∧
+    basisLaw { World.base with basis := some (.saleDated 20170630) } = none ∧
+    basisLaw { World.base with basis := some (.saleDated 20210323), publicOperator := some false } = none := by decide
 
 end Tests
 

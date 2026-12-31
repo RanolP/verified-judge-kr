@@ -22,23 +22,33 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s12] 원문: "임차인인 피고가 그 증액분에 기한 임차권으로 경락인인 원고에게 대항할 수 없다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 법원은 대항력을 갖춘 임차인이 압류등기 뒤에 증액한 보증금 부분으로는 경락인에게 대항할 수 없다고 했다. 규칙은 보증금 증액분의 대항을 담고 있지 않고(rules_notes '규칙에 없는 것'), World에 증액 시기를 적을 필드가 없다. 판결문에는 인도일·주민등록일·압류등기일·증액일의 날짜도 없다.
+이 판결이 스스로 세운 법리로 증명함: increase_after_encumbrance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임차인인 피고" -/
   f1 : w.leased = true
   /-- [s12] 원문: "경락인인 원고" -/
   f2 : w.rival = .auctionBuyer
+  /-- [s12] 원문: "이 사건 임차보증금의 증액시기가 이 사건 건물에 관하여 다수의 압류등기가 마쳐진 후인 이상" -/
+  f3 : ∃ i s : Nat, w.raisedOn = some i ∧ w.encumberedOn = some s ∧ s < i
+
+theorem holding (w : World) (hf : Findings w) : IncreaseBar w := by
+  obtain ⟨i, s, hi, hs, hlt⟩ := hf.f3
+  exact ⟨hf.f2, i, s, hi, hs, hlt⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rival := .auctionBuyer }
+    rival := .auctionBuyer
+    raisedOn := some 20050102
+    encumberedOn := some 20050101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

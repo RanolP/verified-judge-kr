@@ -198,6 +198,16 @@ structure Act where
   period : Option TaxPeriod := none
   deriving Repr, DecidableEq
 
+/-- 포탈한 조세에 대한 피고인의 지위(사실: 판결문이 적은 세법상 지위). -/
+inductive TaxRole
+  /-- 그 조세의 납세의무자. -/
+  | taxpayer
+  /-- 납세의무자인 법인의 대표자, 법인·개인의 대리인·사용인·종업원(조세범처벌법 제3조의 행위자). -/
+  | actor
+  /-- 다른 사람(납세의무자)에게 소득을 지급하면서 그 사람의 조세를 원천징수할 의무를 지는 자. 납세의무자의 대표자·대리인·사용인·종업원으로 적히지 않은 경우다. -/
+  | withholder
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점(피고인 한 사람, 하나의 죄로 묶을 수 있는지 묻는 행위들)의 세계. -/
 structure World where
   /-- 적용이 문제된 가중처벌 조항. -/
@@ -223,6 +233,8 @@ structure World where
   /-- 조세포탈에서 피고인이 납세의무자도, 법인의 대표자·대리인·사용인·종업원 등 행위자도 아니어서 여러 납세의무자의
   포탈에 공범으로만 가담했는지. -/
   outsider : Option Bool
+  /-- 조세포탈에서 문제된 조세에 대한 피고인의 지위. `none`은 모름. -/
+  taxRole : Option TaxRole := none
   /-- 공여자가 외국인(외국법인)인지(1990. 12. 31. 전 특정범죄가중법 제2조 제2항). -/
   foreignGiver : Option Bool
   /-- 범행이 시작된 날. -/
@@ -369,12 +381,13 @@ def yearSum (y : Nat) : List Act → Option Won
     | _, _ => none
 
 /-- 하나의 죄의 액수가 `a`다. 판결문이 액수를 빠짐없이 적었을 때(`exhaustive`)만 선다.
-조세포탈은 연도마다 하나의 죄다(2000도4880). 신분이 없는 공범에게는 이 합산을 쓰지 않는다(97도2429).
+조세포탈은 연도마다 하나의 죄다(2000도4880). 신분이 없는 공범에게는 이 합산을 쓰지 않는다(97도2429). 원천징수의무자이고
+행위자의 신분이 있다는 것(`outsider = some false`)이 알려지지 않았으면 신분 없는 공범과 같이 본다.
 그 연도에 기수가 된 세액이 없으면(합계 0) 서지 않는다. -/
 def AmountIs (w : World) (a : Won) : Prop :=
   w.exhaustive = true ∧
   match w.law with
-  | .tax => w.outsider ≠ some true ∧ ∃ y, w.year = some y ∧ yearSum y w.acts = some a ∧ 0 < a
+  | .tax => ¬ (w.outsider = some true ∨ (w.outsider = none ∧ w.taxRole = some .withholder)) ∧ ∃ y, w.year = some y ∧ yearSum y w.acts = some a ∧ 0 < a
   | _ => OneCrime w ∧ DatesOk w ∧ sumActs (countedActs w) = a
 
 /-! ## 적용할 시행본 -/
@@ -440,6 +453,13 @@ def Excluded (w : World) : Prop :=
   DomesticOk w ∧
   ((∃ a, AmountIs w a ∧ Applies w a none) ∨ (Separate w ∧ EachUnder w) ∨ (w.exhaustive = false ∧ w.unascertainable) ∨ AllUnder w ∨ BeforeCoverage w)
 
+/-- 여러 납세의무자의 조세포탈에 가담한 원천징수의무자가 제8조의 가중처벌에서 벗어난다.
+[법리] 원천징수의무자는 납세의무자도 조세범처벌법 제3조의 행위자도 아니어서 조세포탈의 독자적 주체가 될 수 없고 공범이 될
+수 있을 뿐이다(2004도5818, 97도2429). 그래서 죄는 납세의무자별로 서고 연간 포탈세액도 납세의무자별로 나누어 본다(97도2429).
+`outsider`를 사실로 받지 않고 지위에서 끌어내는 갈래다. 납세의무자별 액수(`eachBelow`)가 모두 기준액에 못 미쳐야 한다. -/
+def WithholderExcluded (w : World) : Prop :=
+  w.law = .tax ∧ w.taxRole = some .withholder ∧ EachUnder w
+
 /-- 특정범죄가중법 제2조 제2항(2008. 12. 26. 시행 법률 제9169호) 벌금의 기준 수뢰액.
 [법리] 시행 전후에 걸친 포괄일죄는 시행 뒤에 받은 액수만 기준이 된다(2011도4260). 벌금은 그 2배 이상 5배 이하다. -/
 def FineBasis (w : World) (a : Won) : Prop :=
@@ -479,7 +499,7 @@ theorem excluded_sound (w : World) (n : Nat) (h : Excluded w) : ¬ Aggravated w 
     · rcases hs with ⟨h', _⟩ | ⟨h', _⟩ | ⟨_, h'⟩ | ⟨h', _⟩
       · rw [h] at h'; cases h'
       · exact h' h
-      · exact ha.1 h'
+      · exact ha.1 (Or.inl h')
       · rw [h] at h'; cases h'
   · rw [ha.1] at h; cases h
   · obtain ⟨_, ha⟩ := ha
@@ -498,6 +518,17 @@ theorem excluded_sound (w : World) (n : Nat) (h : Excluded w) : ¬ Aggravated w 
     · rw [he] at he'; cases he'; exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 h1)
     · simp only [Applies, he, hj] at hb
       exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 hb.1))
+
+/-- 원천징수의무자의 갈래와 적극 결론도 함께 서지 않는다(행위자의 신분이 따로 알려진 경우는 말하지 않는다). -/
+theorem withholderExcluded_sound (w : World) (n : Nat) (h : WithholderExcluded w) (ho : w.outsider ≠ some false) :
+    ¬ Aggravated w n := by
+  rintro ⟨_, _, _, a, b, ⟨_, ha⟩, _⟩
+  simp only [h.1] at ha
+  refine ha.1 ?_
+  match hw : w.outsider with
+  | some true => exact Or.inl rfl
+  | some false => exact absurd hw ho
+  | none => exact Or.inr ⟨rfl, h.2.1⟩
 
 /-- 돌려준 액수나 누가 받았는지는 합계에 영향이 없다. -/
 theorem sumActs_ignores (a : Act) (t : Taker) (r : Option Won) (as : List Act) :
@@ -542,6 +573,7 @@ theorem base0_silent : ¬ Excluded World.base0 ∧ ∀ n, ¬ Aggravated World.ba
 
 #assert_no_extra_axioms excluded_sound
 #assert_no_extra_axioms base0_silent
+#assert_no_extra_axioms withholderExcluded_sound
 
 /-! ## 경계와 반례의 확인 -/
 
@@ -623,6 +655,15 @@ example : ¬ Excluded { World.base0 with
     unascertainable := True, baseCrime := True } 2 h ⟨trivial, trivial, fun h => Law.noConfusion (show Law.property = Law.bribe from h), 1000000000, ⟨2, 500000000, 1, 3⟩, ⟨rfl, ?_⟩, ?_, rfl⟩
   · exact ⟨Or.inr ⟨rfl, Or.inl rfl⟩, Or.inr (Or.inr ⟨20000101, Or.inl rfl, by decide⟩), by decide⟩
   · exact ⟨by decide, by decide⟩
+-- 납세의무자나 행위자에게는 원천징수의무자의 갈래가 서지 않고, 한 납세의무자분이라도 기준액 이상이면 서지 않는다.
+example (w : World) (h : w.taxRole = some .actor) : ¬ WithholderExcluded w := by
+  rintro ⟨_, h1, _⟩
+  rw [h] at h1; cases h1
+example : ¬ WithholderExcluded { World.base0 with
+    law := .tax, taxRole := some .withholder, eachBelow := some 200000001, endedOn := some 19920630, lowerOn := some 19970909 } := by
+  rintro ⟨_, _, b, hb, ha⟩
+  cases hb
+  exact absurd ha.2 (by decide)
 -- 연도에 든 세액이 없으면 액수가 서지 않는다.
 example (a : Won) : ¬ AmountIs { World.base0 with law := .tax, exhaustive := true, year := some 2020, acts := [] } a := by
   rintro ⟨_, _, y, _, h, h0⟩

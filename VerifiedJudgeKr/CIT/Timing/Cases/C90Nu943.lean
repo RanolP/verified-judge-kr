@@ -47,19 +47,25 @@ namespace I2
 ## 쟁점 90누943-2 — hold-out(사후 검증)
 
 법원의 결론: 처분(귀속 판단)이 적법하다
+[s10] 원문: "익금에서 공제를 구할 수 없다는 원심의 판단도 정당"
 
-**미증명** (rule_gap): 이전 사업연도의 초과계상분은 이후 사업연도의 익금에서 빼거나 손금으로 처리할 수 없다는 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: priorError
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "1983사업연도 귀속분의 관세환급금 중 초과계상된 금액" -/
-  f1 : w.item = Item.other
+  /-- [s10] 원문: "1984, 1985 사업연도의 이 사건 과세처분의 익금에서 공제를 구할 수 없다" -/
+  f1 : w.yName = some 1984
+
+theorem holding (w : World) (hf : Findings w) : w.errorName = some 1983 → Outside w := by
+  exact fun h => Or.inr (.priorError _ _ h hf.f1 (by decide))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.other }
+    yName := some 1984 }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

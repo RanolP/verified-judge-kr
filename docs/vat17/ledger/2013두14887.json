@@ -100,16 +100,30 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s11",
+     "quote": "원고가 오로지 거래처의 접대를 목적으로 골프회원권을 구입한",
+     "prop": "w.spentFor = some .entertainClients",
+     "note": "매입 목적은 원심의 인정사실(s10 '거래처 접대에 사용할 목적으로')이고 상고이유로 다투지 않았다."
+    },
+    {
+     "name": "f2",
      "src": "s10",
      "quote": "2009. 1. 29. 주식회사 엔씨비네트워크로부터 골프회원권을",
      "prop": "w.supplyYear = some 2009"
     }
    ],
-   "model": "supplyYear := some 2009",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "접대비 관련 매입세액(구법 제17조 제2항 제3호의2) 사유가 규칙에 없다. 다툼인 \"자산 취득비용도 접대비에 드는가\"는 이 사건에서 내린 해석이라 필드 정의로 넣으면 공허해진다.",
-   "same_case_doctrine": []
+   "model": "spentFor := some .entertainClients\nsupplyYear := some 2009",
+   "status": "proved",
+   "same_case_doctrine": [
+    "entertainment"
+   ],
+   "assessments": [],
+   "goal": "EntertainmentCost w",
+   "proof": "exact ⟨⟨2009, hf.f2, by decide⟩, hf.f1⟩",
+   "doctrines_used": [
+    "entertainment"
+   ],
+   "note": "다툰 점은 자산의 취득비용도 접대비에 드는지이고, 그 답은 이 판결이 받아들인 법리(s11·s12)다."
   }
  ]
 }

@@ -8,10 +8,10 @@
  "base": "World.base",
  "goals": {
   "lawful": ["Taxable .territorial w", "Taxable .factualUse w", "Source .territorial w", "Source .factualUse w", "¬ Shielded w"],
-  "unlawful": ["¬ Taxable .territorial w", "¬ Taxable .factualUse w", "Shielded w"],
+  "unlawful": ["¬ Taxable .territorial w", "¬ Taxable .factualUse w", "Shielded w", "¬ ShippingAllSource w"],
   "undetermined": []
  },
- "weak_goals": ["Source .territorial w", "Source .factualUse w", "¬ Shielded w", "Shielded w"],
+ "weak_goals": ["Source .territorial w", "Source .factualUse w", "¬ Shielded w", "Shielded w", "¬ ShippingAllSource w"],
  "conclusion_ko": {
   "lawful": "과세(원천징수 포함)가 적법하다",
   "unlawful": "과세(원천징수 포함)가 적법하지 않다",
@@ -23,7 +23,7 @@
   "ownerState"],
  "rule_predicates": ["Has", "UsePlaceTreaty", "UsedInKorea", "MerchandiseSoftware", "RoyaltyObject", "RoyaltySource",
   "InterestSource", "DividendSource", "BusinessSource", "TransportSource", "SecuritiesSource", "RealEstateShareSource",
-  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "OtherSource", "Source", "Disregarded", "CapitalAssetUS",
+  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "OtherSource", "CarryingChargeAbroad", "ShippingAllSource", "Source", "Disregarded", "CapitalAssetUS",
   "Relief", "PassiveIncome", "TreatyExcluded", "Entitled", "Shielded", "ProperTaxpayer", "Taxable"],
  "doctrines": {
   "territorial_patent": {"text": "사용지 기준 조약(한·미) 아래에서 국내 미등록 특허권은 국내에서 사용하거나 사용대가를 지급하는 것을 관념할 수 없다(종전 법리).", "sources": ["91누6887", "2005두8641", "2012두18356", "2013두9670", "2016두42883", "2018두36592", "2019두47100", "2019두50946"]},
@@ -44,7 +44,9 @@
   "capital_tx": {"text": "시행령이 든 자본거래에 제3자 직접배정 저가발행은 포함되지 않는다.", "sources": ["2015두50085"]},
   "contingent_royalty": {"text": "한·미 협약상 양도대가가 사용료가 되는 것은 조건부 변동대가뿐이다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
   "capital_asset_us": {"text": "한·미 협약 제16조의 자본적 자산은 1976년 미국 내국세법 §1221 기준이며 사업용 감가상각 자산은 빠진다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
-  "entity": {"text": "분배형 영리단체는 1거주자로 과세할 수 없고, 별개의 권리·의무 주체면 단체에, 아니면 구성원에게 과세한다.", "sources": ["2010두5950", "2011두4411", "2011두7311"]}
+  "entity": {"text": "분배형 영리단체는 1거주자로 과세할 수 없고, 별개의 권리·의무 주체면 단체에, 아니면 구성원에게 과세한다.", "sources": ["2010두5950", "2011두4411", "2011두7311"]},
+  "carrying_charge": {"text": "국내사업장이 없는 외국법인 판매자가 국내에 있지 않은 물건의 수입계약에서 약정에 따라 받은 캐링차지는 국내 자산·사업 관련 배상금이나 경제적 이익이 아니다.", "sources": ["85누880"]},
+  "shipping_not_other": {"text": "선박 국제운송업 소득은 국내 승선·선적분만 국내원천 사업소득이고, 포괄 기타소득을 근거로 그 전부를 국내원천으로 볼 수 없다.", "sources": ["2022두51031"]}
  },
  "statutes": [
   {"law": "법인세법", "article": "제93조", "note": "1999. 1. 1.~. data/statutes/법인세법/법률/제93조/index.tsv"},

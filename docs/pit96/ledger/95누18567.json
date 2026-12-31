@@ -86,19 +86,19 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "원고의 이 사건 부동산 취득일이 1988. 9. 2.이고, 양도일이 1988. 9. 25.임은 당사자 사이에 다툼이 없으므로",
+     "quote": "원고의 이 사건 부동산 취득일이 1988. 9. 2.이고",
      "prop": "w.acqDate = some 19880902"
     },
     {
      "name": "f2",
      "src": "s9",
-     "quote": "원고의 이 사건 부동산 취득일이 1988. 9. 2.이고, 양도일이 1988. 9. 25.임은 당사자 사이에 다툼이 없으므로",
+     "quote": "양도일이 1988. 9. 25.임은 당사자 사이에 다툼이 없으므로",
      "prop": "w.transferDate = some 19880925"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "이 사건 부동산 취득일",
+     "quote": "원고의 이 사건 부동산 취득일",
      "prop": "w.asset = .realty"
     },
     {
@@ -109,12 +109,6 @@
     },
     {
      "name": "f5",
-     "src": "m1",
-     "quote": "구 소득세법(1990. 12. 31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항",
-     "prop": "w.lawBefore = some 4281"
-    },
-    {
-     "name": "f6",
      "src": "whole",
      "quote": "",
      "prop": "w.assessDate = none"
@@ -122,18 +116,15 @@
    ],
    "assessments": [],
    "doctrines_used": [
+    "claim_until_trial",
     "directive_one_year"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 취득 후 1년 이내 양도(국세청훈령 제980호 제72조 제3항 제5호)이므로 신고가 없어도 사실심 변론종결 때까지 낸 자료로 실지거래가액 적용을 구할 수 있다고 했다. 규칙의 Unlawful w는 기준시가 과세를 위법하게 하는 거래 사유를 제1호(PublicGround)로만 두어 제2호(국세청장 지정 거래)를 납세자가 내세우는 경우를 담지 않는다(rules_notes.md '규칙에 없는 것'). 또한 과세관청이 기준시가로 처분했다는 구절이 없고(원심이 기준시가에 의해야 한다고 했다는 구절뿐), 원고가 낸 실지거래가액 자료는 원심이 판단하지 않아 실지거래가액이 인정되지 않았다. 구 시행령 제170조 제4항 제2호의 거래 유형 해당만 부분 증명했다.",
-   "note": "법원은 실지거래가액에 의할 사안이라고 했으나 실지거래가액 자료의 판단은 환송 후 원심에 맡겼다. 처분의 위법 여부 자체는 확정하지 않았다고 읽을 여지가 있다(검토 필요).",
-   "partial": {
-    "goal": "EraB w ∧ DealKind w",
-    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f6, hf.f4]⟩\nexact ⟨hB, .directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨19880925, hf.f2, by decide⟩ hf.f3\n  ⟨19880902, 19880925, hf.f1, hf.f2, by decide, by decide⟩⟩"
-   },
-   "model": "acqDate := some 19880902\ntransferDate := some 19880925\ndecreeBefore := some 12767\nlawBefore := some 4281",
-   "same_case_doctrine": []
+   "status": "proved",
+   "note": "신고나 기한 안의 증빙 제출이 없어도 되는 거래인지가 다툼이었고, 그 답은 92누7290·91누10701(s9가 참조)의 법리다. 실지거래가액이 확인되는지는 환송 뒤에 심리할 것이어서 Unlawful w는 세우지 않았다.",
+   "model": "acqDate := some 19880902\ntransferDate := some 19880925\ndecreeBefore := some 12767",
+   "same_case_doctrine": [],
+   "goal": "ClaimableUntilTrial w",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f5, hf.f4]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f2]\nexact ⟨hB, hL, .directiveOneYear hB hL ⟨_, hf.f2, by decide⟩ hf.f3 ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩⟩"
   }
  ]
 }

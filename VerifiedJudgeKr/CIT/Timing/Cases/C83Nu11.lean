@@ -20,25 +20,31 @@ namespace I1
 ## 쟁점 83누11-1 — hold-out(사후 검증)
 
 법원의 결론: 처분(귀속 판단)이 적법하다
+[s13] 원문: "원심의 판단조치는 정당하고"
 
-**미증명** (rule_gap): 착오로 익금 신고해 유보한 금액은 이후 사업연도의 손금이 아니라 당초 사업연도를 경정할 문제라는 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: priorError
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "제100기 사업년도(1979.1.1 - 같은해 12.31)" -/
-  f1 : w.yStart = some 19790101
-  /-- [s12] 원문: "제100기 사업년도(1979.1.1 - 같은해 12.31)" -/
-  f2 : w.yEnd = some 19791231
   /-- [s12] 원문: "피고가 이를 손금 부인" -/
-  f3 : w.disp = false
+  f1 : w.disp = false
+  /-- [s11] 원문: "제91기 사업년도(1974.4.1-1974.9.30)의 법인세과세표준을 신고함에 있어서" -/
+  f2 : w.errorName = some 91
+  /-- [s12] 원문: "제100기 사업년도(1979.1.1 - 같은해 12.31)의 법인세 및 방위세를 자진신고 납부함에 있어서" -/
+  f3 : w.yName = some 100
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    yStart := some 19790101
-    yEnd := some 19791231
-    disp := false }
+    disp := false
+    errorName := some 91
+    yName := some 100 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

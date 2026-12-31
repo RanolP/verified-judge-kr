@@ -147,7 +147,7 @@
    "set": "calibration",
    "old_expect": "notLiable",
    "old_note": "원고는 2004. 2. 24.경부터 2006. 3. 9.경까지 비조합원용 토지를 매수하여 원고 명의 등기를 마쳤으므로 그때 취득한 것이고, 사용검사일인 2009. 3. 31. 취득하였다는 전제의 이 사건 처분(2009. 4. 23.)은 위법하다. 원심은 이유 설시가 미흡하나 결론이 정당하다고 하여 피고 상고기각. 원고의 취득 자체는 인정되나 처분이 전제한 ",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s22",
@@ -159,14 +159,39 @@
      "src": "s19",
      "quote": "원고 명의로 소유권이전등기를 마치면서",
      "prop": "w.registeredEarlier"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "비로소 이 사건 비조합원용 토지를 취득함으로써",
+     "prop": "w.subject = .property",
+     "note": "처분이 과세대상으로 삼은 것"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "사용검사를 받은 날인 2009. 3. 31.",
+     "prop": "w.date = 20090331",
+     "note": "처분이 취득일로 본 날이다"
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "원고의 조합원들로부터 신탁받은 금전으로 2004. 2. 24.경부터 2006. 3. 9.경까지 사이에 이 사건 비조합원용 토지를 포함한 이 사건 전체 사업부지를 매수하여 원고 명의로 소유권이전등기를 마치면서",
+     "prop": "w.unionSource = some .boughtWithTrustedMoney"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "registeredEarlier := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 비조합원용 토지의 취득시기가 등기 때인지 사용검사일(개정 시행령 제73조 제5항)인지이다. 그 시기 특칙이 규칙에 없어, 앞선 등기만으로 증명하면 다툼이 된 예외 없이 성립한다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "later_registration",
+    "union_money_land"
+   ],
+   "model": "date := 20090331\nregisteredEarlier := True\nnonMemberShare := True\nunionSource := some .boughtWithTrustedMoney",
+   "same_case_doctrine": [
+    "union_money_land"
+   ],
+   "goal": "¬ Liable w ∧ ¬ InspectionTiming w",
+   "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· simp only [Liable, hf.f2] at h\n  exact h.1 (Or.inr hf.f1)\n· have h2 := h.2\n  rw [hf.f4] at h2\n  cases h2"
   }
  ]
 }

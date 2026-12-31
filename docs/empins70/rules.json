@@ -17,11 +17,13 @@
    "Unqualified w",
    "Addressee w",
    "FiledLate w",
-   "BenefitYearOver w"
+   "BenefitYearOver w",
+   "w.paidOnStandard ∨ BaseWageRight w"
   ],
   "unlawful": [
    "NoGround w",
-   "Overridden w"
+   "Overridden w",
+   "SavedByPartClaim w"
   ],
   "undetermined": []
  },
@@ -34,7 +36,9 @@
   "Unqualified w",
   "Addressee w",
   "FiledLate w",
-  "BenefitYearOver w"
+  "BenefitYearOver w",
+  "w.paidOnStandard ∨ BaseWageRight w",
+  "SavedByPartClaim w"
  ],
  "conclusion_ko": {
   "lawful": "처분(부지급·불인정·제한·반환·추가징수, 반환청구)이 적법하다(이유 있다)",
@@ -51,7 +55,8 @@
   "excusable",
   "specialReason",
   "graveFault",
-  "justCause"
+  "justCause",
+  "paidOnStandard"
  ],
  "rule_predicates": [
   "dayNum",
@@ -111,7 +116,10 @@
   "Sanction",
   "Overridden",
   "DatesOrdered",
-  "World"
+  "World",
+  "NotSanctionable",
+  "BaseWageRight",
+  "TrainedMisreported"
  ],
  "doctrines": {
   "fraud_def": {
@@ -222,7 +230,9 @@
    "sources": [
     "2017두45919",
     "2019두32764",
-    "2015두48976"
+    "2015두49481",
+    "2015두48976",
+    "2016두59683"
    ]
   },
   "aggregate30": {
@@ -253,6 +263,25 @@
    "text": "감원방지기간은 근무를 시작한 날을 넣어 그 3개월 전부터 6개월 후까지로 센다",
    "sources": [
     "2010두9600"
+   ]
+  },
+  "contractor_not_target": {
+   "text": "고용보험법 제3장의 지원을 받는 것이 아니라 구 직업능력개발법 제16조 제1항에 따라 훈련을 위탁받은 수탁자는 구 고용보험법 제35조 제1항의 제재처분 대상이 아니다",
+   "sources": [
+    "2011두7175",
+    "2011두7564"
+   ]
+  },
+  "trained_misreported": {
+   "text": "인정받은 내용대로 훈련을 실제로 실시했으나 훈련보고에 관한 규정을 위반하여 훈련비용을 받은 행위는 거짓이나 그 밖의 부정한 방법으로 훈련비용을 받은 경우가 아니다",
+   "sources": [
+    "2012두24764"
+   ]
+  },
+  "base_wage_order": {
+   "text": "기초일액은 이직일 기준 평균임금, 그것이 통상임금보다 적으면 통상임금으로 하고, 이 둘로 산정하기 곤란한 때에만 기준임금으로 한다. 근로기준법 시행령 제4조는 적용하지 않는다",
+   "sources": [
+    "2006두2121"
    ]
   }
  },

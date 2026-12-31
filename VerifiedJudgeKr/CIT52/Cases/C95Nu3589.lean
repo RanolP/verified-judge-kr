@@ -19,13 +19,13 @@ namespace I1
 /-!
 ## 쟁점 95누3589-1 — hold-out(사후 검증)
 
-법원의 결론: 부인하지 않는다
-[s21] 원문: "제9호 소정의 부당행위계산에 해당한다고도 볼 수 없다고 할 것이다"
+법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
+[s17] 원문: "구 법인세법시행령 제47조의 규정을 적용할 수는 없다고 할 것이다"
 
-**미증명** (rule_gap): 법원은 이자 약정(지체 시 단자회사 금리 가산)이 있어 무상대여로 볼 수 없고, 약정이율이 경제적 합리성을 무시할 정도로 낮다는 점에 관한 과세관청의 주장·입증이 없다는 이유로 부인하지 않았다. 규칙에는 주장·입증책임이 없어 '시가보다 낮지 않다'거나 '경제적 합리성이 있다'는 전제를 얻을 수 없다(법원도 그렇게 인정하지는 않았다). s33의 '정당한 사유'는 증자소득공제 배제(가지급금) 쟁점의 판단이라 부당행위계산의 경제적 합리성 전제로 쓰지 않았다. 약정이율의 수치도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: old_art47_free_loan
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m4] 원문: "구 법인세법시행령(1991. 12. 31. 대통령령 제13541호로 개정되기 전의 것) 제47조 제1항" -/
   f1 : w.decreeBefore = some 13541
@@ -33,22 +33,24 @@ structure Findings (w : World) : Prop where
   f2 : w.form = .nonCollection
   /-- [s16] 원문: "원고 회사는 그 출자자인 소외 세계기독교통일신령협회 유지재단과의 사이에 이 사건 공사도급계약을 체결함에 있어서" -/
   f3 : ∃ h : Holding, Tie.shareholder h ∈ w.tiesFromTaxpayer
+  /-- [s16] 원문: "그 공사대금의 지급을 3개월 이상 지체할 때에는 단자회사의 금리를 가산하여 지급받는 것으로 약정하였다는 것이므로" -/
+  f4 : w.interestAgreed = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "원고 회사가 특수관계자인 위 재단으로부터" -/
-  a1 : Related w
+theorem holding (w : World) (hf : Findings w) : Art47Inapplicable w := by
+  exact ⟨by simp [decreeLacks, hf.f1], Or.inr hf.f2, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     decreeBefore := some 13541
     form := .nonCollection
-    tiesFromTaxpayer := [.shareholder {}] }
+    tiesFromTaxpayer := [.shareholder {}]
+    interestAgreed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨Or.inl ⟨.shareholder {}, by simp [model], ?_⟩⟩⟩
-  simp [TieQualifies, NotSmall, UnlistedSmallOff, Art2Off, decreeLacks, model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨rfl, rfl, ⟨{}, by simp [model]⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

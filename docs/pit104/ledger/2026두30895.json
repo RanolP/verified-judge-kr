@@ -423,16 +423,60 @@
       "src": "s18",
       "quote": "원심의 판단에 상고이유 주장과 같이"
      }
+    },
+    {
+     "name": "f4",
+     "src": "b14",
+     "quote": "원고는 제1부동산 양도 후인 2021. 11. 30.",
+     "prop": "w.asset = .realEstate",
+     "note": "토지와 그 지상 건물(1층 근린생활시설, 2·3층 주택)이다(b10·b11)",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "제1 부동산 중 주택 부분의 양도",
+     "prop": "w.housing = true"
+    },
+    {
+     "name": "f6",
+     "src": "b11",
+     "quote": "2021. 4. 30. 주식회사 △△△에 제1토지와 그 지상 건물(이하 ’제1부동산‘이라 한다) 및 제2토지와 그 지상 건물(이하 ’제2부동산‘이라 한다)을 모두 매도하였고, 2021. 9. 17. 제1부동산에 대하여",
+     "prop": "∃ t, w.transferDate = some t ∧ 20210430 ≤ t ∧ t ≤ 20210917",
+     "note": "양도일(대금 청산일과 등기일 가운데 빠른 날)은 매매계약일과 등기일 사이다. 그 사이 어느 날인지는 판결문에 없다",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f7",
+     "src": "b10",
+     "quote": "안산시 단원구 ○○동 (지번 1 생략) 대 222.7㎡(이하 ‘제1토지’라 한다) 및 같은 동 (지번 2 생략) 대 231.3㎡(이하 ‘제2토지’라 한다)",
+     "prop": "w.otherCity = some false",
+     "note": "두 토지가 같은 동에 있고 건물은 그 위에 신축했다",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "처분이 적용한 세율 구분, 조정대상지역, 제1 부동산 양도 당시 2주택은 제1심에서 채웠다. 다툼인 1세대 2주택 중과의 제외사유(구 소득세법 시행령 제167조의10 제1항 제3호)가 규칙에 없어, 본문 요건만 증명하면 다툼 없이 성립하므로 증명하지 않았다. 양도일도 판결문이 \"2021. 4. 30. 매도\", \"2021. 9. 17. 소유권이전등기\"로만 적어 정하지 않았다.",
+   "doctrines_used": [
+    "forced_move_other_city"
+   ],
+   "status": "proved",
    "note": "s16의 '제1 부동산 중 주택 부분의 양도는 구 소득세법 시행령 제167조의10 제1항 제3호의 사유에 해당하지 않는다'는 판단은 transferredExcluded(시행령 제167조의3 제1항 각 호의 제외 주택)와 조문이 달라 그 부정으로 옮기지 않았다. '한꺼번에 취득하여 1세대 2주택이 될 필요가 없었던 이상'(s16)은 양도 당시 주택 수를 말하는 구절이 아니어서 houses로 옮기지 않았다. 옮긴 전제가 없다.",
-   "same_case_doctrine": [],
-   "model": "applied := .multiHouse 2\ninRegulatedArea := some true\nhouses := some 2"
+   "same_case_doctrine": [
+    "forced_move_other_city"
+   ],
+   "model": "applied := .multiHouse 2\ninRegulatedArea := some true\nhouses := some 2\nasset := .realEstate\nhousing := true\ntransferDate := some 20210430\notherCity := some false",
+   "goal": "MultiHouse w 2 ∧ ¬ ForcedMoveTwoHouses w",
+   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f6\nrefine ⟨⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩\nhave h3 := h.1\nrw [hf.f7] at h3\ncases h3",
+   "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨20210430, rfl, by decide, by decide⟩, by simp [model, World.base]⟩"
   }
  ],
  "lower_sources": [

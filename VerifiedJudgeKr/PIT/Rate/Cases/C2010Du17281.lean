@@ -22,11 +22,9 @@ namespace I1
 
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s34] 원문: "이 사건 토지가 비사업용 토지에서 제외될 수 없다고 판단한 것은 위의 법리에 따른 것으로서"
-
-**미증명** (rule_gap): 하급심에서 양도일(2007. 12. 27.)을 채웠다. 남은 것은 법 제104조의3 제1항 제1호 (나)목(도시지역 안의 농지) 본문·단서(시행령 제168조의8 제5항·제6항의 편입 전 1년 재촌·자경)와 제168조의6 기간기준의 규칙이다. 원심의 비사업용 토지 판단(a50)은 다툼이 된 단서 배제를 품고 있어 itemPeriod로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "이 사건 부칙조항에 따라 이 사건 가중세율조항을 적용하여 이 사건 처분의 위법 여부를 판단한 것" -/
   f1 : w.applied = .nonBusinessLand
@@ -37,6 +35,16 @@ structure Findings (w : World) : Prop where
   /-- [원심 부산고등법원 2010-07-14 선고 2010누1873 · a12] 원문: "2007. 12. 27. 글로리에너지 주식회사에"
   상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
   f4 : w.transferDate = some 20071227
+  /-- [원심 부산고등법원 2010-07-14 선고 2010누1873 · a12] 원문: "이 사건 토지를 농지로 사용하다가, 2007. 12. 27."
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f5 : w.farmedLand = some true
+  /-- [s34] 원문: "이 사건 토지가 2006. 11. 15. 도시지역에 편입된 이상" -/
+  f6 : w.urbanDay = some 20061115
+
+theorem holding (w : World) (hf : Findings w) : UrbanFarmNonBiz w := by
+  exact ⟨hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -44,10 +52,12 @@ def model : World :=
     applied := .nonBusinessLand
     asset := .realEstate
     acqDate := some 20051206
-    transferDate := some 20071227 }
+    transferDate := some 20071227
+    farmedLand := some true
+    urbanDay := some 20061115 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

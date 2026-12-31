@@ -187,59 +187,37 @@
     "src": "s9",
     "quote": "원심의 위와 같은 판단에 소정근로시간에 관한 법리를 오해한 잘못이 없다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "합의의 무효가 쟁점이 아니어서 HoursConfirmed가 서지 않는다. 또 규칙은 1주 40시간으로 제한하는데 이 법원은 1주 44시간(s8, s14)에서 낸 월 191.2시간을 받아들였다(한도는 다투지 않았다).",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
      "src": "s20",
      "quote": "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다",
-     "prop": "w.taxi = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s20",
-     "quote": "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다",
-     "prop": "w.workFrom = some 20110401"
-    },
-    {
-     "name": "f3",
-     "src": "s20",
-     "quote": "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다",
      "prop": "w.workTo = some 20121231"
     },
     {
-     "name": "f4",
-     "src": "s13",
-     "quote": "피고는 전주시에서 일반택시운송사업을 하면서",
-     "prop": "w.region = some .city"
+     "name": "f2",
+     "src": "s8",
+     "quote": "2008년 임금협정’이라 한다)에서 정한 1주 44시간",
+     "prop": "w.agreedWeekMin = some 2640",
+     "note": "44×60 = 2,640분. 합의의 효력과 기준근로시간의 한도는 다투지 않았다."
     },
     {
-     "name": "f5",
-     "src": "s13",
-     "quote": "1일 총운송수입금 중 일정액을 피고에게 납부하게 하고 이를 제외한 나머지 운송수입금",
-     "prop": "w.fixedQuota = some true"
-    },
-    {
-     "name": "f6",
-     "src": "s14",
-     "quote": "2008년 임금협정에 의하면 소정근로시간은 1일 7시간 20분",
-     "prop": "w.priorDayMin = some 440",
-     "note": "7×60+20 = 440분."
+     "name": "f3",
+     "src": "s8",
+     "quote": "1주 44시간을 기초로 산정한 191.2시간",
+     "prop": "w.assertedMonthDeci = some 1912"
     }
    ],
    "assessments": [],
-   "model": "taxi := some true\nworkFrom := some 20110401\nworkTo := some 20121231\nregion := some .city\nfixedQuota := some true\npriorDayMin := some 440",
+   "model": "workTo := some 20121231\nagreedWeekMin := some 2640\nassertedMonthDeci := some 1912",
    "doctrines_used": [
     "old_divisor"
    ],
-   "partial": {
-    "goal": "∃ e, EraIs w e ∧ ∀ c : Counted, divisor e c = c.schedMin",
-    "proof": "refine ⟨.old, Or.inl ⟨_, hf.f3, by decide⟩, ?_⟩\nintro c\nunfold divisor\nsplit <;> simp_all"
-   },
-   "note": "부분 증명은 문제 된 기간에 나누는 시간이 소정근로시간뿐이고 주휴시간을 더하지 않는다는 것이다(피고의 220시간 주장을 배척한 부분).",
-   "same_case_doctrine": []
+   "note": "주휴수당 관련 근로시간을 넣은 220시간이라는 피고의 주장을 물리친 것이다. 1주 44시간이 기준근로시간 40시간을 넘는 점은 이 법원이 말하지 않았고 규칙도 정하지 않는다.",
+   "same_case_doctrine": [],
+   "goal": "MonthHoursConfirmed w",
+   "proof": "exact ⟨Or.inl ⟨_, hf.f1, by decide⟩, 2640, 1912, hf.f2, hf.f3, by decide⟩"
   },
   {
    "id": "2017다33759-2",

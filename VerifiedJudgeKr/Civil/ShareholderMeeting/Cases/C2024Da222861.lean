@@ -22,8 +22,39 @@ namespace I1
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s10] 원문: "원고가 이 사건 각 보수 지급 결의의 취소를 구할 소의 이익이 없게 되었다"
 
-**미증명** (rule_gap): NoInterest는 임원 선임 결의(임원이 모두 물러나고 후임이 선임됨)만 다룬다. 하자 있는 종전 결의를 새 총회가 추인·재결의하면 종전 결의를 다툴 소의 이익이 없다는 법리(2017다260902)가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: reconfirmed
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "원심 변론종결일 후인 2024. 2. 29. 열린 피고 회사의 임시주주총회에서 원고가 취소를 구하는 이 사건 각 보수 지급 결의를 추인하는 결의가 이루어진 사실" -/
+  f1 : w.ratified = some true
+  /-- [s10] 원문: "이 사건 각 보수 지급 결의를 추인하는 결의" -/
+  f2 : w.matter = some .officerPay
+  /-- [s10] 원문: "원고가 취소를 구하는 이 사건 각 보수 지급 결의" -/
+  f3 : w.suitKind = some .cancel
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "위 새로운 주주총회결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상" -/
+  a1 : ¬ w.ratifyDefective
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Reconfirmed w := by
+  exact ⟨hf.f1, ha.a1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    ratified := some true
+    matter := some .officerPay
+    suitKind := some .cancel }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

@@ -23,7 +23,18 @@
    "OppRequisites w ∧ w.lessorAuthorized",
    "OppRequisites w ∧ w.lessorAuthorized ∧ Noticed w",
    "OppRequisites w ∧ MovedAgainstWill w",
-   "PriRequisites w ∧ w.leaseOver"
+   "PriRequisites w ∧ w.leaseOver",
+   "Residual w",
+   "LessorSucceeds w",
+   "IsTransferee w ∧ Perfected w",
+   "Perfected w ∧ CancelCured w",
+   "CancelCured w",
+   "ViaRequisites w",
+   "KeptBySublet w",
+   "RescissionSafe w",
+   "CoTenantPerfected w",
+   "CorpPerfected w",
+   "RehabSurvive w"
   ],
   "unlawful": [
    "¬ Opposable w",
@@ -32,7 +43,15 @@
    "OppDefeated w",
    "PriDefeated w",
    "SmallDefeated w",
-   "OppDefeated w ∧ ¬ w.denialBarred"
+   "OppDefeated w ∧ ¬ w.denialBarred",
+   "OppBarred w",
+   "PriBarred w",
+   "SmallBarred w",
+   "OppBarred w ∧ PriBarred w",
+   "LandBar w",
+   "IncreaseBar w",
+   "NotTransferee w",
+   "NoResidual w"
   ],
   "undetermined": []
  },
@@ -49,7 +68,19 @@
   "OppRequisites w ∧ w.lessorAuthorized",
   "OppRequisites w ∧ w.lessorAuthorized ∧ Noticed w",
   "OppRequisites w ∧ MovedAgainstWill w",
-  "PriRequisites w ∧ w.leaseOver"
+  "PriRequisites w ∧ w.leaseOver",
+  "Residual w",
+  "LessorSucceeds w",
+  "IsTransferee w ∧ Perfected w",
+  "Perfected w ∧ CancelCured w",
+  "CancelCured w",
+  "ViaRequisites w",
+  "KeptBySublet w",
+  "RescissionSafe w",
+  "CoTenantPerfected w",
+  "CorpPerfected w",
+  "RehabSurvive w",
+  "NoResidual w"
  ],
  "conclusion_ko": {
   "lawful": "임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다",
@@ -69,7 +100,9 @@
   "oldLawUntimed",
   "againstWill",
   "denialBarred",
-  "buyerReliedOnDemand"
+  "buyerReliedOnDemand",
+  "securityMayLet",
+  "payable"
  ],
  "rule_predicates": [
   "Housing",
@@ -128,7 +161,39 @@
   "DemandEstoppel",
   "OppRequisites",
   "PriRequisites",
-  "SmallRequisites"
+  "SmallRequisites",
+  "NoResidual",
+  "PriExtinguished",
+  "CorpExempt",
+  "CorpBar",
+  "OwnerExtinguished",
+  "LandOwnerBar",
+  "IndirectUnregistered",
+  "AssigneeBar",
+  "OppBarred",
+  "PriBarred",
+  "SmallBarred",
+  "GapOver",
+  "Residual",
+  "CancelCured",
+  "ViaRequisites",
+  "KeptBySublet",
+  "RescissionSafe",
+  "CoTenantPerfected",
+  "CorpPerfected",
+  "IsTransferee",
+  "NotTransferee",
+  "LessorSucceeds",
+  "IncreaseBar",
+  "LandBar",
+  "RehabSurvive",
+  "not_opposable_of_barred",
+  "not_priority_of_barred",
+  "not_smallPriority_of_barred",
+  "residual_excl",
+  "transferee_excl",
+  "corp_excl",
+  "via_excl"
  ],
  "doctrines": {
   "next_day_midnight": {
@@ -219,6 +284,176 @@
    "sources": [
     "2000다24078",
     "2016다248431"
+   ]
+  },
+  "full_payment_no_residual": {
+   "text": "우선변제권을 선택해 보증금 전액에 관해 배당요구를 했고 순위에 따라 전액을 배당받을 수 있으면 매수인에게 보증금 반환 때까지 임대차의 존속을 주장할 수 없다(배당표가 확정될 때까지는 임차권이 소멸하지 않는다)",
+   "sources": [
+    "97다11195"
+   ]
+  },
+  "residual_opposable": {
+   "text": "배당요구를 했어도 순위에 따른 배당으로 보증금 전액을 받을 수 없었으면 배당받을 수 있었던 금액을 뺀 잔액에 관해 매수인에게 임대차의 존속을 주장할 수 있다",
+   "sources": [
+    "96다53628",
+    "97다11195",
+    "98다2754",
+    "98다4552",
+    "2005다21166"
+   ]
+  },
+  "priority_ends_with_sale": {
+   "text": "앞선 경매절차에서 보증금 전액에 관해 우선변제권을 행사했으면 우선변제권은 그 경락으로 소멸하여 뒤의 경매절차에서 행사할 수 없다",
+   "sources": [
+    "98다2754",
+    "98다4552",
+    "2005다21166"
+   ]
+  },
+  "own_auction_is_exercise": {
+   "text": "임차인이 집행권원으로 스스로 강제경매를 신청하면 우선변제권을 선택해 행사한 것이다",
+   "sources": [
+    "2013다27831",
+    "2005다21166"
+   ]
+  },
+  "corp_no_registration": {
+   "text": "법인은 주민등록을 할 수 없어 제3조 제2항·제3항의 경우가 아니면 제3조의 보호를 받지 못한다",
+   "sources": [
+    "96다7236",
+    "2003다2918",
+    "2024다215542",
+    "2024다249378"
+   ]
+  },
+  "employee_not_director": {
+   "text": "제3조 제3항의 직원은 법인에서 근무하는 사람 가운데 대표이사 또는 사내이사로 등기된 사람을 제외한 사람이다",
+   "sources": [
+    "2023다226866"
+   ]
+  },
+  "owner_extinguishes": {
+   "text": "대항력을 갖춘 임차인(제3조 제2항의 입주자 포함)이 그 뒤 임차주택의 소유권이전등기를 마치면 그 주민등록은 임대차의 공시방법이 될 수 없고 대항력은 소유권 취득 시에 소멸한다(우선변제권도 잃는다)",
+   "sources": [
+    "2025다213466",
+    "2025다210305"
+   ]
+  },
+  "land_owner_not_third_party": {
+   "text": "건물 임차권의 대항력은 건물에 관한 것이어서 토지사용권 없는 건물의 임차인은 토지소유자의 퇴거청구에 대항할 수 없다",
+   "sources": [
+    "2010다43801"
+   ]
+  },
+  "indirect_possessor_registration": {
+   "text": "간접점유자인 임차인 자신의 주민등록은 대항요건이 되지 못하고 직접점유자가 주민등록을 마쳐야 한다",
+   "sources": [
+    "2000다55645"
+   ]
+  },
+  "claim_assignee": {
+   "text": "임차권과 분리된 보증금반환채권만 양수한 사람은 우선변제권을 행사할 수 있는 임차인이 아니다",
+   "sources": [
+    "2010다10276"
+   ]
+  },
+  "cancel_restored": {
+   "text": "직권말소된 주민등록이 이의나 재등록으로 회복되어 주민등록을 유지할 의사가 드러나면 대항력은 소급하여 유지되고, 말소와 재등록 사이에 새로 이해관계를 맺은 선의의 제3자에게만 주장할 수 없다",
+   "sources": [
+    "2002다20957",
+    "2003다25461",
+    "2007다54023"
+   ]
+  },
+  "sublessee_registration": {
+   "text": "임대인의 승낙을 받은 전차인이 주택을 인도받고 주민등록을 마치면 그때부터 임차인이 대항력을 취득한다",
+   "sources": [
+    "94다3155",
+    "2005다64255",
+    "2000다55645"
+   ]
+  },
+  "kept_by_sublet": {
+   "text": "대항력을 갖춘 임차인이 임대인의 동의를 얻어 전대·양도하고 주민등록이 단절되지 않게 전입신고가 되면 원래의 대항력이 존속한다",
+   "sources": [
+    "87다카2509",
+    "2009다101275",
+    "2005다64255"
+   ]
+  },
+  "rescission_third_party": {
+   "text": "임대권원이 된 계약이 해제되기 전에 대항요건을 갖춘 임차인은 민법 제548조 제1항 단서의 제3자다",
+   "sources": [
+    "96다17653",
+    "2003다12717",
+    "2008다65617"
+   ]
+  },
+  "cotenant_whole": {
+   "text": "공동임차인 가운데 한 사람이라도 대항력 요건을 갖추면 그 대항력은 임대차 전체에 미친다",
+   "sources": [
+    "2021다238650"
+   ]
+  },
+  "other_unit_multifamily": {
+   "text": "다가구용 단독주택에서는 계약서에 적힌 호실과 다른 호실을 인도받았어도 주택의 인도로 본다",
+   "sources": [
+    "2025다211354"
+   ]
+  },
+  "transferee_final": {
+   "text": "임차주택의 양수인은 주택을 임대할 권리나 이를 수반하는 권리를 종국적·확정적으로 이전받는 사람이고, 매매·증여·경매·상속·공용징수로 소유권을 취득한 사람이 여기에 든다",
+   "sources": [
+    "93다4083",
+    "2000다70460",
+    "2016다255361"
+   ]
+  },
+  "trustee_full_owner": {
+   "text": "신탁의 수탁자는 소유권이전등기로 대내외적으로 소유권을 완전히 이전받고 임대인의 지위를 승계한다",
+   "sources": [
+    "91다12608",
+    "2000다70460",
+    "2012다62561",
+    "2016다255361"
+   ]
+  },
+  "security_transferee_not": {
+   "text": "양도담보권자는 특별한 사정이 없으면 임차주택의 양수인이 아니다",
+   "sources": [
+    "93다4083"
+   ]
+  },
+  "increase_after_encumbrance": {
+   "text": "저당권설정등기 뒤에 증액한 보증금으로는 그 저당권에 기한 경매의 매수인에게 대항할 수 없고, 체납처분 압류등기 뒤의 증액도 같다",
+   "sources": [
+    "90다카11377",
+    "2010다12753"
+   ]
+  },
+  "land_mortgage_before_building": {
+   "text": "대지 저당권 설정 뒤에 신축된 건물의 소액임차인은 대지의 환가대금에서 우선변제받을 수 없다",
+   "sources": [
+    "99다25532",
+    "2009다101275"
+   ]
+  },
+  "rehab_discharge_limit": {
+   "text": "개인회생절차에서 임차주택이 환가되지 않은 채 면책결정이 확정되어도 임차인의 보증금반환채권은 우선변제권의 한도 안에서 면책되지 않는다(구 개인채무자회생법)",
+   "sources": [
+    "2014다32014"
+   ]
+  },
+  "old_decree_survives": {
+   "text": "개정법 시행 뒤 새 시행령 시행 전에 설정된 담보물권에 대해서는 종전 시행령이 효력을 유지하고 새 시행령을 소급 적용할 수 없다",
+   "sources": [
+    "2001다84824"
+   ]
+  },
+  "preact_provisional": {
+   "text": "법 시행 전에 가등기를 마치고 시행 뒤 본등기를 한 사람은 부칙 제2항 단서의 시행 전 물권취득자와 같이 본다",
+   "sources": [
+    "83다카2131"
    ]
   }
  },

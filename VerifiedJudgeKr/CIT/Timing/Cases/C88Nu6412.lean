@@ -22,27 +22,32 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s17] 원문: "손금부인을 한 피고의 조처를 정당하다고 판단한 것은 옳고"
 
-**미증명** (rule_gap): "결산기 말에 액수가 확정되어 있지 않았다"는 판단은 손금 귀속의 정의를 부정한 말이어서 전제로 받으면 순환이다.
+이 판결이 스스로 세운 법리로 증명함: accruedBonus
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
+  /-- [s17] 원문: "손금부인을 한 피고의 조처" -/
+  f1 : w.disp = false
   /-- [s16] 원문: "1/4분기 상여금은 지급일이 1982.4.30." -/
-  f1 : w.item = Item.cost
-  /-- [s16] 원문: "원고법인의 1982.사업년도는 1982.1.1.부터" -/
-  f2 : w.yStart = some 19820101
+  f2 : w.item = Item.cost
   /-- [s16] 원문: "1982.1.1.부터 같은 해 3.31.까지" -/
   f3 : w.yEnd = some 19820331
-  /-- [s17] 원문: "손금부인을 한 피고의 조처" -/
-  f4 : w.disp = false
+  /-- [s16] 원문: "위 상여금은 같은해 4.15.의 임금인상을 거쳐 인상된 임금에 의하여 지불받기로 되어 있어" -/
+  f4 : w.bonusFixedOn = some 19820415
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  exact Or.inr ⟨hf.f1, Or.inr (.amountLater _ hf.f2 hf.f4 ⟨_, hf.f3, by decide⟩)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.cost
-    yStart := some 19820101
+    disp := false
+    item := .cost
     yEnd := some 19820331
-    disp := false }
+    bonusFixedOn := some 19820415 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

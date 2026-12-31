@@ -99,8 +99,28 @@ namespace I3
 법원의 결론: 취소를 구할 이익이 있다
 [s26] 원문: "이 사건 신청은 적법하다"
 
-**미증명** (rule_gap): [순환] 가등기에 기한 본등기로 가압류등기가 직권말소되었다는 사실(s15)을 옮길 단계가 `Stage`에 없다. `erasedBySale`은 경매 매각으로 말소된 때이다. 보전처분의 효력에 영향이 없다는 판단은 이 쟁점에서 다툰 결론이므로 `stage = standing`으로 받으면 순환이다.
+이 판결이 스스로 세운 법리로 증명함: erased_not_moot
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "이 사건 본등기로 인하여 2005. 10. 24. 이 사건 가압류등기에 대한 직권말소등기가 마쳐졌다" -/
+  f1 : w.stage = some .erasedByRegistrar
+
+theorem holding (w : World) (hf : Findings w) : ¬ StageMoots w := by
+  simp [StageMoots, hf.f1]
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    stage := some .erasedByRegistrar }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I3
 

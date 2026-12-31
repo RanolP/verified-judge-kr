@@ -22,23 +22,8 @@ namespace I2
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s13] 원문: "콜머니 자금은 이러한 수신자금에 해당하지 아니할 뿐만 아니라"
 
-**미증명** (rule_gap): 다툼은 콜머니가 수신자금인지인데 fromSpecificLender = true라는 필드 대응이 그 답이다(다툼이 필드 정의에 숨음). 금융기관 간 초단기 거래자금의 성격을 정하는 규칙이 없다.
+**미증명** (no_facts): 콜머니를 누구에게서 어떻게 조달했는지에 관한 법원의 인정 구절이 없다. "금융기관 상호 간에 이루어지는 초단기 거래자금"은 원심이 소개한 원고 주장 안에 있다(s11). 다툼은 금융기관 간 차입이 불특정 다수인에 대한 채무(수신자금)인지인데, 빌려준 쪽을 금융기관과 불특정 다수인으로 나누는 어휘는 그 답을 뜻풀이에 숨긴다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "금융기관 상호 간에 이루어지는 초단기 거래자금" -/
-  f1 : w.fromSpecificLender = true
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    fromSpecificLender := true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

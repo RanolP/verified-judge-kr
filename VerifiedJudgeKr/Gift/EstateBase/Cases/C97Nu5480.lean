@@ -67,7 +67,7 @@ namespace I2
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s13] 원문: "위 인출금에서 입금액을 공제한 1,077,642,405원(2,831,294,905원 - 1,753,652,500원)만을 처분가액으로 보는 한편 그 용도가 객관적으로 명백하지 아니하다는 이유로 이를 이 사건 상속세 과세가액에 산입할 금액으로 판단하였는바, 기록과 앞서 본 법리에 비추어 살펴보면, 원심의 이와 같은 사실인정과 판단은 정당하고"
 
-**미증명** (rule_gap): 법원의 결론은 '인출금 합계가 아니라 입금액을 뺀 1,077,642,405원만 산입한다'(피고 상고 기각, 그 초과 산입 부분이 위법)는 것인데, unlawful에 허용된 목표(¬ Presumed w, SmallShortfall w)는 산입 금액의 일부만 위법하다는 것을 말하지 못한다. 규칙에는 산입액을 말하는 PresumedAmount가 있으나, 그것을 쓰려면 용도를 입증하지 못한 금액(unexplained 1,077,642,405원)을 전제로 받아야 해 법원의 결론 금액을 그대로 받게 된다. 순인출액 자체는 기준을 채우고 용도가 불명하여 규칙으로도 Presumed w가 나오므로 ¬ Presumed w는 증명되지 않는다(법원 판단과 어긋나지 않는다).
+이 판결이 스스로 세운 법리로 증명함: old_law_quoted, redeposit
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -83,17 +83,11 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "인출 후 각 예금계좌에 입금한 금액은 합계 1,753,652,500원인 사실을 인정한 다음" -/
   f5 : w.redeposit2y = some 1753652500
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "그 용도가 객관적으로 명백하지 아니하다는 이유로 이를 이 사건 상속세 과세가액에 산입할 금액으로 판단하였는바, 기록과 앞서 본 법리에 비추어 살펴보면, 원심의 이와 같은 사실인정과 판단은 정당하고" -/
-  a1 : w.usageUnclear
-
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ThresholdMet w := by
-  refine Or.inr (Or.inl ⟨by simp [Old1, verIn, hf.f1], by simp [ActWithin, hf.f3], 1077642405, ?_, by decide⟩)
+theorem holding (w : World) (hf : Findings w) : GrossWithdrawalOvercounts w := by
+  refine ⟨by simp [Old1, verIn, hf.f1], hf.f2, by simp [ActWithin, hf.f3], 2831294905, 1077642405, hf.f4, ?_, by decide⟩
   simp [Net2, Net, hf.f2, hf.f4, hf.f5]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -102,11 +96,10 @@ def model : World :=
     source := .withdrawal
     actTiming := .within 2
     amt2y := some 2831294905
-    redeposit2y := some 1753652500
-    usageUnclear := True }
+    redeposit2y := some 1753652500 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -258,16 +258,32 @@
      "src": "s10",
      "quote": "소외 1을 이사로 선임한 결의",
      "prop": "w.matter = some .directorElection"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "피고 회사의 주주명부에는 원고가 총 발행주식 38,000주 중 6,000주를 소유한 주주로 등재되어 있는 사실을 인정한 다음",
+     "prop": "w.entry = some .listed"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "원고는 위 주식에 관하여 명의를 대여한 형식주주에 불과하므로 이 사건 이사선임결의 취소를 구할 수 없다는 취지의 주장에 대하여, 그 주장사실을 인정할 만한 증거가 부족하다는 이유로 이를 배척하였다",
+     "prop": "w.nomineeShown = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "meetingDate := some 20050429\npriorSuitFiled := some 20050629\nmatter := some .directorElection",
-   "note": "이사선임결의에 대한 원고적격(원고가 형식주주에 불과한가)의 쟁점이다. 옮긴 날짜로 Timely는 서지만 이 부분의 제소기간은 다투어진 점이 아니어서 결론으로 세지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "register_presumed"
+   ],
+   "model": "meetingDate := some 20050429\npriorSuitFiled := some 20050629\nmatter := some .directorElection\nentry := some .listed\nnomineeShown := some false",
+   "note": "이사선임결의에 대한 원고적격(원고가 형식주주에 불과한가)의 쟁점이다. 옮긴 날짜로 Timely는 서지만 이 부분의 제소기간은 다투어진 점이 아니어서 결론으로 세지 않았다. s17의 원심 인정은 s18이 정당하다고 했다. 원고가 주주라는 결론은 받지 않고 등재와 추정(84다카2082)에서 끌어냈다. 제소기간은 이 쟁점에서 다투지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "register_presumed"
+   ],
+   "goal": "RegisterStanding w",
+   "proof": "exact ⟨hf.f4, hf.f5⟩"
   },
   {
    "id": "2007다51505-3",

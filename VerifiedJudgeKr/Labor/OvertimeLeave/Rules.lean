@@ -44,6 +44,9 @@ inductive Schedule
   | periodic
   /-- 일시적이거나 정한 주기 없이 지급한다. -/
   | irregular
+  /-- 선택적 복지제도에 따라 정해진 항목의 물품·서비스 구매에 쓰는 복지포인트를 배정한다(매년 배정해도 이것으로 적는다).
+  임금인지는 이 값이 말하지 않고 `NotWage`의 법리가 정한다. -/
+  | welfarePoints
   deriving Repr, DecidableEq
 
 /-- 문제 된 날이 어떤 날인지(사실: 법령·단체협약·취업규칙의 정함). -/
@@ -201,6 +204,10 @@ structure World where
   flexHours : Option Bool
   /-- 오후 10시부터 다음 날 오전 6시 사이의 근로다. -/
   atNight : Option Bool
+  /-- 가산금을 셈하는 기간의 야간근로시간 수(시간). -/
+  nightHours : Option Nat
+  /-- 시간급 통상임금. 화폐의 100분의 1 단위로 적는다(0.82불이면 82). -/
+  hourlyWage100 : Option Nat
   -- 적용 제외(제63조)
   /-- 사업의 종류. -/
   industry : Option Industry
@@ -247,6 +254,14 @@ structure World where
   leaveHeld : Option Bool
   /-- 사용자가 휴가 시기를 바꾸겠다고 했는지(시기변경권 행사). -/
   timeChanged : Option Bool
+  /-- 노선버스처럼 정해진 시각에 맞추어 운행하는 노선 여객자동차운송사업이다. -/
+  routeBus : Option Bool
+  /-- 노사가 단체협약으로 휴가 청구의 기한을 정했다. -/
+  claimDeadline : Option Bool
+  /-- 근로자가 그 기한이 지나 휴가를 청구했다. -/
+  claimLate : Option Bool
+  /-- 취업규칙 등이 연차휴가수당의 산정 기준(통상임금인지 평균임금인지)을 정했다. `some false`는 정하지 않았음이 드러난 경우다. -/
+  leaveBasisSet : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 근로자가 소정근로시간에 통상 제공하기로 정한 근로의 대가로 지급하기로 한 금품이다(소정근로 대가성). -/
   forWork : Prop
@@ -273,6 +288,11 @@ structure World where
   suspensionVoid : Prop
   /-- [평가] 청구한 시기에 휴가를 주는 것이 사업 운영에 막대한 지장이 있다. -/
   hindrance : Prop
+  /-- [평가] 휴가 청구의 기한을 지키지 못한 데 불가피한 사유가 있었다. -/
+  lateUnavoidable : Prop
+  /-- [평가] 시기변경권의 행사를 위법하다고 볼 특별한 사정이 있다(단체협약의 기한이 시기지정권을 사실상 박탈할 만큼 긴 경우,
+  대체근로자를 쉽게 구할 수 있었던 경우 등). -/
+  changeAbusive : Prop
   /-- [평가] 직장폐쇄가 없었어도 그 근로자가 쟁의행위에 참가해 근로를 제공하지 않았을 것이 명백하다(2015다66052). -/
   wouldHaveStruck : Prop
   /-- [평가] 사용자가 휴가권 자체를 인정하지 않는 등으로 시기를 정하는 권리의 행사를 미리 막았다(99도317). -/
@@ -365,6 +385,10 @@ def OldDoctrine (w : World) : Prop :=
 def NotOrdinary (w : World) : Prop :=
   NotForWork w ∨ w.schedule = some .irregular ∨ w.recipients = some .byFamily ∨
   (w.recipients = some .byOther ∧ ¬ w.basisTiedToWork) ∨ (OldDoctrine w ∧ BreaksFixity w)
+
+/-- [법리] 선택적 복지제도에 따른 복지포인트는 단체협약·취업규칙 등에 근거해 계속적·정기적으로 배정해도 근로기준법의 임금이 아니고,
+그 결과 통상임금도 아니다(2016다48785 전원합의체). -/
+def NotWage (w : World) : Prop := w.schedule = some .welfarePoints
 
 /-! ## 시간급 환산: 시행령 제6조 제2항 제4호 -/
 
@@ -550,6 +574,12 @@ def NoDouble (w : World) : Prop :=
 /-- 야간근로 가산임금의 요건을 갖췄다. 제63조가 빼는 것은 근로시간·휴게·휴일 규정이어서 야간근로 가산은 그대로 적용된다. -/
 def NightPremium (w : World) : Prop := Covered w ∧ w.atNight = some true
 
+/-- 야간근로에 대해 통상임금에 더해 주어야 할 가산금의 최저액이 `a`(화폐의 100분의 1 단위)다: 통상임금의 100분의 50
+(제56조 제3항, 1997. 3. 13. 전 제46조. 1953년 제정 때부터 같다). 그 시간의 근로에 대한 임금 자체는 여기에 들지 않는다(71다1713).
+제11조의 적용 범위에 드는지는 말하지 않으므로 지급 의무가 있다는 결론은 아니다. -/
+def NightSurcharge (w : World) (a : Nat) : Prop :=
+  w.atNight = some true ∧ ∃ h r, w.nightHours = some h ∧ w.hourlyWage100 = some r ∧ a * 100 = h * r * 50
+
 /-- 연장근로의 최저 가산율(%). 주 40시간제 시행일 `s`부터 3년은 1주의 처음 4시간이 25%다(법률 제8372호 부칙 제6조 제2항). -/
 def overtimeRate (s d : Date) (firstFour : Bool) : Nat :=
   if s ≤ d ∧ d < s + 30000 ∧ firstFour then 25 else 50
@@ -619,6 +649,11 @@ def LeavePay (w : World) : Prop :=
   LeaveAccrued w ∧ w.unused = some true ∧ (w.lapsed = some true ∨ ∃ e, w.endDate = some e) ∧
   (w.promoted61 ≠ some true ∨ w.acceptedOnLeaveDay)
 
+/-- 연차휴가수당은 통상임금을 기초로 산정한다. 제60조 제5항은 취업규칙 등에서 정하는 통상임금 또는 평균임금을 지급하도록 한다.
+[법리] 취업규칙 등에서 산정 기준을 정하지 않았으면 그 성질상 통상임금을 기초로 하고, 쓰지 못한 휴가에 대한 수당도 같다
+(2018다239110 s34·s35). 수당을 청구할 권리가 있는지는 `LeavePay`가 정한다. -/
+def LeavePayOnOrdinary (w : World) : Prop := w.leaveBasisSet = some false
+
 /-- 출근하지 않은 기간을 출근율 계산에서 다루는 방법.
 * 업무상 재해 휴업, 임신 중 보호휴가: 출근으로 본다(제60조 제6항 제1호·제2호, 2027. 6. 10.부터 제7항).
   [법리] 업무상 재해 휴업은 기간의 길이를 묻지 않는다(2014다232296).
@@ -645,19 +680,28 @@ inductive Counted (w : World) : Treatment → Prop
   | dismissalVoid : w.absence = some .dismissal → w.dismissalVoid → Counted w .attended
   | suspension : w.absence = some .suspensionByRule → ¬ w.suspensionVoid → Counted w .absent
 
+/-- [법리] 노선 여객자동차운송사업처럼 운영의 정시성이 중요한 사업에서 단체협약이 휴가 청구의 기한을 정했는데 근로자가
+불가피한 사유 없이 그 기한을 지키지 않고 청구하는 것은 사업 운영에 막대한 지장을 주는 경우에 해당한다. 특별한 사정이 있으면
+그렇지 않다(2021도11886 s18~s20). -/
+def LateClaimHindrance (w : World) : Prop :=
+  w.routeBus = some true ∧ w.claimDeadline = some true ∧ w.claimLate = some true ∧ ¬ w.lateUnavoidable ∧ ¬ w.changeAbusive
+
+/-- 청구한 시기에 휴가를 주는 것이 사업 운영에 막대한 지장이 있다(제60조 제5항 단서): 그렇다는 판단이 있거나 `LateClaimHindrance`다. -/
+def GreatHindrance (w : World) : Prop := w.hindrance ∨ LateClaimHindrance w
+
 /-- 청구한 시기에 휴가를 주어야 한다(제60조 제5항. 2027. 6. 10.부터 제6항. 1997. 3. 13. 전 제48조 제3항).
 [법리] 근로자가 시기를 특정해 청구해야 한다. 다만 사용자가 휴가권 자체를 인정하지 않는 등으로 그 행사를 미리 막았으면
 시기를 정하지 않은 청구로도 된다(99도317). 막대한 지장이 있으면 사용자가 시기를 바꿀 수 있고, 바꾸지 않았으면 청구한 시기에 주어야 한다(92누404).
 주 15시간 미만인 근로자에게는 제60조가 적용되지 않는다(제18조 제3항). -/
 def MustGrant (w : World) : Prop :=
   Covered w ∧ w.under15 = some false ∧ w.leaveHeld = some true ∧ (w.requested = some true ∨ (w.demanded = some true ∧ w.precluded)) ∧
-  ¬ (w.hindrance ∧ w.timeChanged = some true)
+  ¬ (GreatHindrance w ∧ w.timeChanged = some true)
 
 /-- 청구한 시기에 휴가를 줄 의무가 없음이 드러났다: 남은 휴가가 없었거나, 시기를 특정해 청구하지 않았고 그 행사를 미리 막지도 않았거나,
 막대한 지장이 있어 사용자가 시기를 바꾸었다. 인원수를 모른다는 이유로는 서지 않는다. -/
 def NoGrant (w : World) : Prop :=
   w.leaveHeld = some false ∨ (w.requested = some false ∧ (w.demanded = some false ∨ ¬ w.precluded)) ∨
-  (w.hindrance ∧ w.timeChanged = some true)
+  (GreatHindrance w ∧ w.timeChanged = some true)
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -685,6 +729,10 @@ theorem not_ordinary_of_family (w : World) (h : w.recipients = some .byFamily) :
 /-- 정한 주기가 없으면 통상임금이 아니다. -/
 theorem not_ordinary_of_irregular (w : World) (h : w.schedule = some .irregular) : ¬ Ordinary w := by
   intro o; have r := o.2.1; simp [Regular, h] at r
+
+/-- 복지포인트는 통상임금이 아니다. -/
+theorem not_ordinary_of_notWage (w : World) (h : NotWage w) : ¬ Ordinary w := by
+  intro o; have r := o.2.1; simp only [NotWage] at h; simp [Regular, h] at r
 
 /-- 종래 법리가 적용되면 새 법리는 적용되지 않는다. -/
 theorem not_new_of_old (w : World) (h : OldDoctrine w) : ¬ NewDoctrine w := by
@@ -814,6 +862,8 @@ def World.base : World where
   under15 := none
   flexHours := none
   atNight := none
+  nightHours := none
+  hourlyWage100 := none
   industry := none
   approval := none
   leaveLaw := none
@@ -836,6 +886,10 @@ def World.base : World where
   demanded := none
   leaveHeld := none
   timeChanged := none
+  routeBus := none
+  claimDeadline := none
+  claimLate := none
+  leaveBasisSet := none
   forWork := False
   basisTiedToWork := False
   fixedInAdvance := False
@@ -848,6 +902,8 @@ def World.base : World where
   dismissalVoid := False
   suspensionVoid := False
   hindrance := False
+  lateUnavoidable := False
+  changeAbusive := False
   wouldHaveStruck := False
   precluded := False
   acceptedOnLeaveDay := False
@@ -929,6 +985,19 @@ example : startWeek7 { World.base with headcount := some 300 } = none := by deci
 /-- 막대한 지장이 있어도 사용자가 시기를 바꾸지 않았으면 청구한 시기에 주어야 한다. -/
 example : MustGrant { World.base with headcount := some 20, under15 := some false, leaveHeld := some true, requested := some true, timeChanged := some false, hindrance := True } :=
   ⟨⟨_, rfl, by decide, fun _ _ => Or.inr (by decide)⟩, rfl, rfl, Or.inl rfl, by rintro ⟨_, h⟩; cases h⟩
+
+/-- 정한 기한이 지나 청구했어도 불가피한 사유가 있었으면 그 이유로는 휴가를 거절하지 못하고, 노선버스 사업이 아니면 이 법리를 쓰지 않는다. -/
+example (w : World) (h : w.lateUnavoidable) : ¬ LateClaimHindrance w := fun p => p.2.2.2.1 h
+example (w : World) (h : w.routeBus = none) : ¬ LateClaimHindrance w := fun p => by have := p.1; simp [h] at this
+
+/-- 야간근로 117시간, 시급 0.82불이면 가산금은 47.97불이고 본임금까지 합한 액수(143.91불)가 아니다. -/
+example : NightSurcharge { World.base with atNight := some true, nightHours := some 117, hourlyWage100 := some 82 } 4797 :=
+  ⟨rfl, _, _, rfl, rfl, by decide⟩
+example : ¬ NightSurcharge { World.base with atNight := some true, nightHours := some 117, hourlyWage100 := some 82 } 14391 := by
+  rintro ⟨_, h, r, hh, hr, e⟩; cases hh; cases hr; exact absurd e (by decide)
+
+/-- 매년 배정한다는 것만으로 복지포인트라고 하지 않는다. -/
+example (w : World) (h : w.schedule = some .periodic) : ¬ NotWage w := by simp [NotWage, h]
 
 /-- 10명 사업장에서 2020년의 관공서 공휴일은 유급휴일이 아니고 2022. 1. 1.부터 유급휴일이다. -/
 example : startPublicHoliday { World.base with headcount := some 10 } = some 20220101 := by decide
@@ -1028,7 +1097,7 @@ example (w : World) (h : w.headcount = none) :
 
 /-- 지적 5: 인원수를 모른다는 것만으로는 휴가권이 없다거나 휴가를 줄 의무가 없다는 결론도 서지 않는다. -/
 example : ¬ NoLeaveAccrued World.base ∧ ¬ NoGrant World.base := by
-  simp [NoLeaveAccrued, EndedByYearEnd, NoGrant, World.base]
+  simp [NoLeaveAccrued, EndedByYearEnd, NoGrant, GreatHindrance, LateClaimHindrance, World.base]
 
 /-- 지적 6(단시간근로자): 하루 4시간을 일하기로 한 사람이 2016년에 하루 7시간, 한 주 35시간을 일했다. 고치기 전에는 연장근로가 없고
 휴일이어도 겹쳐 가산하지 않는다는 결론이 섰다. -/

@@ -213,9 +213,7 @@
    "old_expect": "unlawful",
    "old_note": "원심 확정사실: 피고는 1978.7.5., 1978.7.8.(및 소 각하된 1978.8.17.) 과세처분을 하면서 납세고지서에 과세표준, 세율, 세액의 산출근거 등을 기재하지 않았고, 취소소송 계속 중인 1982.5.22.에야 이를 기재한 납세고지서를 다시 송달하였다(event_date는 첫 처분일만 적음). 대법원은 법인세법 등의 계산명세서 첨부 규정이 ",
    "court_conclusion": "unlawful",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "치유 여부가 다투어졌다. 법리는 \"불복 여부 결정과 불복신청에 편의를 줄 수 있는 상당한 기간 안\"의 보완만 허용하는데, 소송 계속 중 보완이 그 기간을 지났다는 것은 이 사건에 대한 적용 판단이라 규칙으로 옮기지 않았다. 기재 누락까지만 부분 증명했다.",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
@@ -241,11 +239,16 @@
     "quote": "이 과세처분의 하자가 치유되었다고 보기 어렵다고 판시한 조치는 정당하여"
    },
    "model": "suppliedDuringSuit := true\nmissing := [.basis]\nnoticeDate := some 19780817",
-   "partial": {
-    "goal": "Required w .basis ∧ .basis ∈ w.missing",
-    "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "late_supply"
+   ],
+   "goal": "LateSupplyUncured w",
+   "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1, hf.f2⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)",
+   "doctrines_used": [
+    "late_supply"
+   ],
+   "note": "치유 다툼 가운데 소송 계속 중 보정으로는 치유되지 않는다는 점을 증명한다. 앞서 보낸 서면 등 다른 치유 사유가 없다는 것까지 말하지는 않는다.",
+   "assessments": []
   }
  ]
 }

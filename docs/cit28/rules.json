@@ -20,18 +20,56 @@
    "CountedBorrowing w",
    "RealtyBody w ∧ ¬ MandatoryArea w",
    "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w",
-   "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w"
+   "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w",
+   "¬ TerminalExempt w",
+   "CountedRevaluedShare w",
+   "JudgedPerBuilding w",
+   "HeavyDebtLeaseOnly w",
+   "LetOut w",
+   "¬ Transition1991 w",
+   "GolfBody w ∧ ¬ MandatoryArea w",
+   "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w"
   ],
   "unlawful": [
    "¬ LoanTarget w",
    "¬ RealtyTarget w",
    "¬ ShareTarget w",
    "¬ CountedBorrowing w",
-   "¬ RealtyBody w"
+   "¬ RealtyBody w",
+   "¬ RealtyTargetExceptPermit w",
+   "JudgedPerBuilding w ∧ ¬ HeavyDebtLeaseOnly w",
+   "¬ LeasedBareLand w",
+   "¬ WholeHoldingCounted w",
+   "¬ LowRentRealty w"
   ],
   "undetermined": []
  },
- "weak_goals": ["ProvisionalPayment w", "RealtyBody w", "RealtyBody w ∧ ¬ w.justified", "RealtyBody w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified", "Held w ∧ RealtyBody w", "CountedShare w", "CountedShare w ∧ ¬ w.excludedShare", "CountedBorrowing w", "RealtyBody w ∧ ¬ MandatoryArea w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w", "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w"],
+ "weak_goals": [
+  "ProvisionalPayment w",
+  "RealtyBody w",
+  "RealtyBody w ∧ ¬ w.justified",
+  "RealtyBody w ∧ ¬ JustifiedExcuse w",
+  "RealtyBody w ∧ ¬ Restricted w",
+  "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified",
+  "Held w ∧ RealtyBody w",
+  "CountedShare w",
+  "CountedShare w ∧ ¬ w.excludedShare",
+  "CountedBorrowing w",
+  "RealtyBody w ∧ ¬ MandatoryArea w",
+  "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w",
+  "RealtyBody w ∧ ¬ Restricted w ∧ ¬ w.justified ∧ ¬ DemolitionExempt w",
+  "¬ TerminalExempt w",
+  "CountedRevaluedShare w",
+  "JudgedPerBuilding w",
+  "HeavyDebtLeaseOnly w",
+  "LetOut w",
+  "¬ Transition1991 w",
+  "GolfBody w ∧ ¬ MandatoryArea w",
+  "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w",
+  "¬ LeasedBareLand w",
+  "¬ WholeHoldingCounted w",
+  "¬ LowRentRealty w"
+ ],
  "conclusion_ko": {
   "lawful": "손금불산입 대상 자산(차입금)에 해당한다",
   "unlawful": "손금불산입 대상에 해당하지 않는다",
@@ -91,7 +129,27 @@
   "AcquiredOn",
   "ConstructionAsUse",
   "TradingGraceOver",
-  "WithinTradingGrace"
+  "WithinTradingGrace",
+  "PermitLand",
+  "RealtyTargetExceptPermit",
+  "TerminalExempt",
+  "LeasedBareLand",
+  "RentLimited",
+  "LowRentRealty",
+  "JudgedPerBuilding",
+  "LetOut",
+  "DirectUseSmall",
+  "LeaseOnly",
+  "HeavyDebtRule",
+  "HeavyDebtLeaseOnly",
+  "Transition1991",
+  "SoldAsBusiness",
+  "WholeHoldingCounted",
+  "DeemedGolfMain",
+  "GolfBody",
+  "CourtUseBanned",
+  "RevaluedBookValue",
+  "CountedRevaluedShare"
  ],
  "doctrines": {
   "quasi_loan": {
@@ -136,7 +194,12 @@
     "97누12068"
    ]
   },
-  "foreseen_demolition": {"text": "처음부터 철거를 예정하고 취득한 건물의 철거는 '건축물이 멸실·철거된 토지' 제외에 해당하지 않는다", "sources": ["2013두12324"]},
+  "foreseen_demolition": {
+   "text": "처음부터 철거를 예정하고 취득한 건물의 철거는 '건축물이 멸실·철거된 토지' 제외에 해당하지 않는다",
+   "sources": [
+    "2013두12324"
+   ]
+  },
   "purpose_restriction": {
    "text": "취득 당시의 사용 목적을 실제로 막은 제한이어야 한다",
    "sources": [
@@ -218,6 +281,73 @@
     "99두4310",
     "97누7219",
     "94누3889"
+   ]
+  },
+  "permit_land": {
+   "text": "행정관청의 허가 등을 받으려고 법령이나 관청이 정한 조건을 갖추기 위해 의무적으로 확보해야 하는 토지는 전부가 비업무용 부동산이 아니다",
+   "sources": [
+    "92누4109",
+    "96누4886"
+   ]
+  },
+  "terminal_area": {
+   "text": "비업무용에서 빠지는 자동차정류장용 토지는 면허·인가에서 정한 정류장 규모 범위 안의 토지에 한한다",
+   "sources": [
+    "97누4036"
+   ]
+  },
+  "leased_land_building": {
+   "text": "'임대에 쓰이고 있는 건축물이 없는 토지'의 건축물은 토지 소유 법인의 것일 필요가 없다(1991. 2. 28. 개정 전 문언)",
+   "sources": [
+    "91누1950"
+   ]
+  },
+  "rent_limited": {
+   "text": "임대차계약의 체결을 법적 강제력 있게 제한해 임대료를 제한한 경우도 임대료가 제한된 부동산에 든다",
+   "sources": [
+    "97누10154"
+   ]
+  },
+  "per_building": {
+   "text": "임대전용 부동산인지는 원칙적으로 건물별로 판단하고, 연접하고 같은 경계 안에서 통합 사용·관리되어 사실상 하나일 때만 전체로 판단한다",
+   "sources": [
+    "98두2539"
+   ]
+  },
+  "free_use_let": {
+   "text": "업무와 관련하여 타인에게 무상으로 쓰게 한 부분도 임대전용 부동산 조항의 '임대한 경우'에 든다",
+   "sources": [
+    "2007두18017"
+   ]
+  },
+  "transition_listed": {
+   "text": "1990. 12. 31. 영 부칙 제5조의 유예는 취득할 때 이미 구 법 제18조의3 제2항 제3호의 부동산이었던 것에만 적용된다",
+   "sources": [
+    "97누3736"
+   ]
+  },
+  "dealer_sale": {
+   "text": "부동산매매업을 주업으로 하는 법인이 매매용부동산을 양도하는 것 자체가 업무에 직접 사용한 것이다",
+   "sources": [
+    "2014두44342"
+   ]
+  },
+  "separate_books": {
+   "text": "구분경리는 자산·부채 및 손익을 사업별로 각각 별개의 회계로 구분하는 것이다",
+   "sources": [
+    "2000두5968"
+   ]
+  },
+  "notice_registration": {
+   "text": "예고등기는 소송 제기를 경고할 뿐 처분을 금지하는 효력이 없다",
+   "sources": [
+    "94다21740"
+   ]
+  },
+  "book_value_income": {
+   "text": "다른 법인 주식의 장부가액은 익금·손금 규정과 같이 보아 익금이 된 금액이 장부가액이 된다",
+   "sources": [
+    "96누17011"
    ]
   }
  },

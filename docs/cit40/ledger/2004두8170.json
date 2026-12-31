@@ -168,24 +168,34 @@
    "old_expect": "lawful",
    "old_note": "과세관청은 부외부채의 귀속사업연도를 조사하여 해당 사업연도에 손금 및 익금산입하여야 하므로 1992 사업연도에 모두 지출된 3,533,990,000원을 1993 사업연도에 산입한 것은 부당하다. 다만 손금과 익금에 동액이 산입되어 1993 사업연도 과세표준이 결과적으로 동일하므로 부과처분은 적법하다는 원심을 지지하였다.",
    "court_conclusion": "lawful",
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
-     "src": "s11",
-     "quote": "부외부채 8,833,750,000원이 누락되었다는 이유로 이를 손금에 산입",
-     "prop": "w.item = .cost"
+     "name": "a1",
+     "src": "s12",
+     "quote": "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한",
+     "prop": "w.wrongYearIncome = some 3533990000"
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한",
+     "prop": "w.wrongYearCost = some 3533990000"
     }
    ],
-   "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s12",
     "quote": "피고의 이 부분 법인세 부과처분은 적법하다고 판단"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "귀속연도는 틀려도 익금·손금이 동액이라 과세표준이 같아 적법하다는 판단은 규칙에 없다.",
-   "model": "item := .cost",
-   "same_case_doctrine": []
+   "model": "wrongYearIncome := some 3533990000\nwrongYearCost := some 3533990000",
+   "same_case_doctrine": [],
+   "goal": "BaseUnaffected w",
+   "proof": "exact ⟨_, _, ha.a1, ha.a2, fun income cost => by omega⟩",
+   "doctrines_used": [
+    "properTax"
+   ],
+   "note": "잘못 넣은 익금과 손금이 같은 금액이라 1993 사업연도의 소득이 달라지지 않는다는 것까지다. 처분의 다른 부분은 말하지 않는다. 그 금액이 1992 사업연도의 것이라는 부분은 법원의 귀속 판단이라 판단 전제로 받았다. 다툰 결론(그래도 처분이 적법하다)은 아니다."
   }
  ]
 }

@@ -23,7 +23,7 @@ import VerifiedJudgeKr.Basic
 
 집합건물의 공용부분·대지(condo9), 점유취득시효(acqp245), 상속재산 분할, 합유·총유, 세법상 공유물 분할의 취급.
 동산 공유의 지분 포기, 선의 점유자의 과실취득(제201조), 과반수가 종전 관리 특약을 바꾸는 요건, 제270조 담보책임,
-공유자들이 함께 지는 채무가 불가분채무인지, 오전 0시부터 시작하는 불분할 약정(제157조 단서)도 옮기지 않았다.
+공유자들이 함께 지는 채무가 불가분채무인지(공동 점유의 부당이득만 `JointGainWhole`로 2027-01에 더했다), 오전 0시부터 시작하는 불분할 약정(제157조 단서)도 옮기지 않았다.
 
 ## 부정형 목표를 읽는 법
 
@@ -130,6 +130,32 @@ inductive PartitionBy
   | agreement
   /-- 분할 소송에서 한 조정·재판상 화해. -/
   | mediation
+  deriving Repr, DecidableEq
+
+/-- 구분소유적 공유에서 다툰 부분이 합의로 누구의 특정 부분에 드는가. -/
+inductive PartHolder
+  /-- 청구인(그 앞사람 포함)이 쓰기로 한 부분. -/
+  | claimant
+  /-- 상대방이 쓰기로 한 부분. -/
+  | opponent
+  deriving Repr, DecidableEq
+
+/-- 분할 판결이 등기의 말소를 명한 상대가 그 등기와 어떤 관계인가. -/
+inductive CancelTarget
+  /-- 그 등기의 명의인. -/
+  | registrant
+  /-- 등기명의인의 포괄승계인. -/
+  | universalSuccessor
+  /-- 자기 지분에 다른 사람 앞으로 그 등기(근저당권, 가등기 등)를 마쳐 준 지분권자. -/
+  | grantor
+  deriving Repr, DecidableEq
+
+/-- 무단 임대를 이유로 돈으로 구하는 것. -/
+inductive MoneySought
+  /-- 차임 상당액(보증금의 이자 상당액 포함) 가운데 지분 비율에 해당하는 돈. -/
+  | rentShare
+  /-- 임대차보증금 자체 가운데 지분 비율에 해당하는 돈. -/
+  | depositShare
   deriving Repr, DecidableEq
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -240,7 +266,47 @@ structure World where
   shareMortgage : Option Bool
   /-- 그 저당권을 분할된 어느 부분에 모으기로 하는 등의 합의가 있었다. -/
   mortgagePact : Option Bool
+  -- 2027-01에 더한 사실
+  /-- 구분소유적 공유에서 청구인이 합의의 당사자이거나, 구분된 특정 부분을 매수하면서 등기만 공유지분으로 이전받은 사람이다. -/
+  heldSpecificPart : Option Bool
+  /-- 구분소유적 공유에서 다툰 부분이 합의로 누구의 특정 부분에 드는가. -/
+  disputedPart : Option PartHolder
+  /-- 분할 판결이 공유지분에 마친 등기의 말소를 명한 상대. -/
+  cancelTarget : Option CancelTarget
+  /-- 공유물분할의 소다. -/
+  partitionAction : Option Bool
+  /-- 제1심의 공동소송인 전원이 항소했다. `some false`는 일부만 항소했다는 것이다. -/
+  allAppealed : Option Bool
+  /-- 항소심이 항소하지 않은 공동소송인도 당사자로 하여 심리·판단했다. `some false`는 빼고 심판했다는 것이다. -/
+  nonAppellantsTried : Option Bool
+  /-- 상대방이 다른 사람과 공동으로(건물의 공동소유자로서 등) 공유물을 점유·사용했다. -/
+  jointlyUsed : Option Bool
+  /-- 상대방(점유자)이 점유취득시효로 이전등기를 받겠다는 지분. 시효가 완성되었는지는 `prescriptionDone`으로 받는다. -/
+  prescribedShare : Option Holding
+  /-- 상대방의 점유가 20년이 된 뒤에 청구인이 취득한 지분(상대방이 위 등기를 마치면 청구인에게 남을 지분). -/
+  residualShare : Option Holding
+  /-- 분할(경매)을 명한 목적물에 공유물이 아닌 물건이 들어 있다. -/
+  nonCommonIncluded : Option Bool
+  /-- 말소를 구하는 부분이 (등기명의인 아닌) 다른 공유자의 지분에 관한 것이다. -/
+  forOthersShare : Option Bool
+  /-- 그 다른 공유자가 등기를 유지하기를 원한다는 등 이해가 충돌한다고 볼 자료가 드러났다. `some false`는 그 입장을
+  알 수 있는 자료가 없다고 인정한 것이다(`conflictsOthers = some true`와 함께 적으면 모순인 입력이다). -/
+  conflictShown : Option Bool
+  /-- 상대방이 공유물을 남에게 임대하고 보증금을 받았다. -/
+  leasedByParty : Option Bool
+  /-- 청구인이 그 임대에 동의했다. `some false`는 동의하지 않았다고 인정한 것이다. -/
+  leaseConsented : Option Bool
+  /-- 그 임대를 이유로 구하는 돈. -/
+  moneySought : Option MoneySought
+  /-- 분할할 건물이 등기되어 있다. `some false`는 미등기라는 것이다. -/
+  buildingRegistered : Option Bool
+  /-- 그 건물에 건축허가나 건축신고가 있었다. `some false`는 허가도 신고도 없이 지었다는 것이다. -/
+  buildingPermitted : Option Bool
   -- 평가적 원시 술어
+  /-- [평가] 상대방 쪽의 점유·사용이 공유자들에 대한 부당이득이 된다(성립 자체. 채무자 사이의 관계는 말하지 않는다). -/
+  gainEstablished : Prop
+  /-- [평가] `prescribedShare`에 관한 상대방의 점유취득시효가 완성되었다(자주점유 등). -/
+  prescriptionDone : Prop
   /-- [평가] 허락받지 않은 제3자에게 공유자들에게 대항할 점유·사용 권원이 있다. -/
   partyTitle : Prop
   /-- [평가] 상대방의 사용이 관리의 범위를 넘어 처분·변경에 이른다(나대지에 건물을 새로 지은 경우 등). -/
@@ -560,9 +626,20 @@ def MethodUnlawful (w : World) : Prop :=
 def Severed (w : World) : Prop :=
   w.claimantLeftWithOpponent = some false ∧ (w.sameSideLeft = some false ∨ w.leftOpposed = some false)
 
-/-- 명한 분할 방법이 적법하다. 경매는 가격배상으로 풀 수 있는 경우가 아니어야 한다(제269조 제2항의 보충성). -/
+/-- 분할을 명한 목적물이 분할의 대상을 넘었다. 제268조·제269조는 공유물의 분할을 정한다.
+[법리] 분할의 대상이 되는 것은 어디까지나 공유물이다(98다17183, 2002다4580). -/
+def BeyondCommon (w : World) : Prop := w.method = some .auction ∧ w.nonCommonIncluded = some true
+
+/-- 경매에 의한 분할을 할 수 없는 건물에 경매를 명했다. 민사집행법 제81조 제1항 제2호 단서는 미등기 건물의 경매신청에
+건축허가나 건축신고를 증명할 서류를 붙이게 하고, 제274조 제1항·제268조가 이를 공유물분할을 위한 경매에도 쓰게 한다.
+[법리] 그래서 허가도 신고도 없이 지은 미등기 건물은 경매로 분할할 수 없다(2011다69190 s13. 조문은 붙일 서류만 말한다). -/
+def AuctionUnavailable (w : World) : Prop :=
+  w.method = some .auction ∧ w.buildingRegistered = some false ∧ w.buildingPermitted = some false
+
+/-- 명한 분할 방법이 적법하다. 경매는 가격배상으로 풀 수 있는 경우가 아니어야 한다(제269조 제2항의 보충성).
+공유물이 아닌 것까지 경매하거나 경매할 수 없는 건물이면 적법하지 않다(2027-01에 더한 조건). -/
 def MethodLawful (w : World) : Prop :=
-  (w.method = some .auction ∧ AuctionAllowed w ∧ ¬ CompensationAllowed w) ∨
+  (w.method = some .auction ∧ AuctionAllowed w ∧ ¬ CompensationAllowed w ∧ ¬ BeyondCommon w ∧ ¬ AuctionUnavailable w) ∨
   (w.method = some .compensation ∧ CompensationAllowed w ∧ Severed w) ∨
   (w.method = some .inKind ∧ ¬ AuctionAllowed w ∧ Severed w ∧
     (w.valueMatchesShare = some true ∨ w.moneyAdjusted = some true))
@@ -592,6 +669,56 @@ def StillCoOwned (w : World) : Prop :=
 남는다(88다카24868). 특약이 없었다는 인정을 요구한다. -/
 def MortgageRemains (w : World) : Prop :=
   w.shareMortgage = some true ∧ w.mortgagePact = some false ∧ SoleOwnership w
+
+/-! ## 2027-01에 더한 규칙
+
+위의 정의는 `MethodLawful`의 경매 갈래에 `BeyondCommon`·`AuctionUnavailable`이 아니라는 조건을 더한 것(더 좁힘, 이를 쓰는
+증명은 없다) 말고는 바꾸지 않았다. 그 두 술어는 `MethodLawful` 앞에 있다. -/
+
+/-- 구분소유적 공유에서 상대방의 특정 부분은 인도·철거를 구할 수 없다.
+[법리] 지분권자는 내부관계에서 특정 부분에 한하여 소유권을 취득하고 이를 배타적으로 사용·수익한다(93다42986).
+[법리] 특정 부분을 처분하면서 그 표상으로 지분을 이전하면 구분소유적 공유관계가 승계된다(2006다68810). -/
+def OpponentPartKept (w : World) : Prop :=
+  SpecificOwnership w ∧ w.heldSpecificPart = some true ∧ w.disputedPart = some .opponent
+
+/-- 분할 판결에서 등기의 말소를 명한 것이 위법하다.
+[법리] 공유물분할의 소에서 법원의 재량으로도 등기의무자(등기명의인이거나 그 포괄승계인)가 아닌 사람에게 등기의
+말소를 명할 수 없다(2018다241410). 자기 지분에 남 앞으로 등기를 마쳐 준 지분권자는 등기의무자가 아니다. -/
+def CancelOrderUnlawful (w : World) : Prop := w.cancelTarget = some .grantor
+
+/-- 항소심의 심판이 위법하다(분할의 당부는 말하지 않는다).
+[법리] 공유물분할의 소는 고유필수적 공동소송이고(99다31124), 필수적 공동소송에서 공동소송인 일부의 상소는 전원에게
+효력이 미치므로 상소심은 전원에 대하여 심리·판단해야 한다(민사소송법 제67조, 68다414, 2003다44615). -/
+def AppealTrialUnlawful (w : World) : Prop :=
+  w.partitionAction = some true ∧ w.allAppealed = some false ∧ w.nonAppellantsTried = some false
+
+/-- 공동으로 점유·사용한 사람 각자가 부당이득 전부를 돌려주어야 한다.
+[법리] 여러 사람이 공동으로 법률상 원인 없이 남의 재산을 사용한 경우의 반환채무는 특별한 사정이 없는 한
+불가분채무여서 각자가 전부를 이행해야 한다(80다2587, 92누2202). 부당이득이 되는지는 `gainEstablished`로 받는다. -/
+def JointGainWhole (w : World) : Prop := w.jointlyUsed = some true ∧ w.gainEstablished
+
+/-- 과반수 지분의 시효를 완성한 점유자에게 점유배제(인도·철거)를 구할 수 없다.
+[법리] 시효완성 당시의 공유자 일부로부터 과반수에 미치지 못하는 지분을 취득한 사람은, 나머지 과반수 지분에 관하여
+이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586).
+시효가 완성되었는지는 판단으로 받는다. 점유자의 사용이 관리의 범위를 넘지 않는다는 것은 말하지 않는다(약한 목표). -/
+def PrescriberKeeps (w : World) : Prop :=
+  w.exclusive = some true ∧ w.prescriptionDone ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧
+    ∃ r, w.residualShare = some r ∧ r.Minority
+
+/-- 등기명의인이 공유자일 때, 다른 공유자의 지분에 관해서도 보존행위로 말소를 구할 수 있다.
+[법리] 공유자(공동상속인) 한 사람은 등기명의인의 지분을 뺀 나머지 전부의 말소를 구할 수 있다(87다카961, 81다464).
+다만 그 행사가 다른 공유자의 이해와 충돌하면 보존행위가 될 수 없다(93다54736). 충돌은 예외이므로 그렇게 볼
+자료가 드러나지 않았으면 원칙에 따른다. 충돌이 없다고 단정하는 것은 아니다(약한 목표). -/
+def SoloOthersPart (w : World) : Prop :=
+  SoloCancel w ∧ w.regHitsClaimant = some true ∧ w.party = some .coOwner ∧
+    w.forOthersShare = some true ∧ w.conflictShown = some false
+
+/-- 보증금 자체의 지분 비율 상당액은 구할 수 없다.
+[법리] 공유자가 다른 공유자의 동의 없이 공유물을 임대했으면 부당이득 반환이나 손해배상의 범위는 차임 상당액이고,
+임대차보증금 자체에 대한 지분 비율 상당액은 구할 수 없다(91다23639, 94다15318, 2018다261889). -/
+def DepositBarred (w : World) : Prop :=
+  w.claimantCoOwner = some true ∧ w.party = some .coOwner ∧ w.leasedByParty = some true ∧
+    w.leaseConsented = some false ∧ w.moneySought = some .depositShare
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -701,6 +828,25 @@ def World.base : World where
   partitionRegistered := none
   shareMortgage := none
   mortgagePact := none
+  heldSpecificPart := none
+  disputedPart := none
+  cancelTarget := none
+  partitionAction := none
+  allAppealed := none
+  nonAppellantsTried := none
+  jointlyUsed := none
+  prescribedShare := none
+  residualShare := none
+  nonCommonIncluded := none
+  forOthersShare := none
+  conflictShown := none
+  leasedByParty := none
+  leaseConsented := none
+  moneySought := none
+  buildingRegistered := none
+  buildingPermitted := none
+  gainEstablished := False
+  prescriptionDone := False
   partyTitle := False
   useExceedsManagement := False
   isManagement := False
@@ -793,4 +939,48 @@ example : BuyOut { World.base with
     claimantCoOwner := some true, delayMonths := some 12, priceTendered := some true } :=
   ⟨rfl, ⟨_, rfl, by decide⟩, rfl⟩
 
+/-! ## 2027-01에 더한 규칙의 반례 시험 -/
+
+/-- 구분소유적 공유의 사실이 다 있어도 다툰 부분이 청구인의 부분이면 상대방의 부분이라는 결론은 나오지 않는다. -/
+example : ¬ OpponentPartKept { World.base with
+    isLand := some true, dividedByAgreement := some true, dividedUse := some true, shareRegOnly := some true
+    heldSpecificPart := some true, disputedPart := some .claimant } := by
+  simp [OpponentPartKept]
+/-- 등기명의인에게 말소를 명한 것은 이 규칙으로 위법하지 않다. -/
+example : ¬ CancelOrderUnlawful { World.base with cancelTarget := some .registrant } := by
+  simp [CancelOrderUnlawful]
+/-- 항소하지 않은 공동소송인도 심판했거나, 전원이 항소했으면 위법하지 않다. -/
+example : ¬ AppealTrialUnlawful { World.base with
+    partitionAction := some true, allAppealed := some false, nonAppellantsTried := some true } := by
+  simp [AppealTrialUnlawful]
+/-- 공동으로 썼어도 부당이득이 되지 않으면 반환채무가 없다. -/
+example : ¬ JointGainWhole { World.base with jointlyUsed := some true } := by
+  simp [JointGainWhole, World.base]
+/-- 시효를 완성한 지분이 꼭 2분의 1이면 과반수 지분권자가 될 지위가 아니다. -/
+example : ¬ PrescriberKeeps { World.base with
+    exclusive := some true, prescribedShare := some (.frac 1 2), residualShare := some (.frac 1 2) } := by
+  rintro ⟨_, _, ⟨s, hs, hm⟩, _⟩
+  cases hs; exact absurd hm (by simp [Holding.Majority, Share.Majority])
+/-- 시효가 완성되지 않았으면 막지 못한다. -/
+example (w : World) (h : ¬ w.prescriptionDone) : ¬ PrescriberKeeps w := fun k => h k.2.1
+/-- 공유물 아닌 것까지 경매하거나 경매할 수 없는 건물을 경매하면 적법한 방법이 아니다. -/
+example (w : World) (h : BeyondCommon w ∨ AuctionUnavailable w) : ¬ MethodLawful w := by
+  have m : w.method = some .auction := h.elim (·.1) (·.1)
+  rintro (⟨_, _, _, h1, h2⟩ | ⟨m', _⟩ | ⟨m', _⟩)
+  · exact h.elim h1 h2
+  · rw [m] at m'; cases m'
+  · rw [m] at m'; cases m'
+/-- 공유물만 경매에 부쳤으면 대상을 넘지 않았다. -/
+example : ¬ BeyondCommon { World.base with method := some .auction, nonCommonIncluded := some false } := by
+  simp [BeyondCommon]
+/-- 이해가 충돌한다고 볼 자료가 드러났으면 다른 공유자의 지분에 관해서는 구할 수 없다. -/
+example (w : World) (h : w.conflictShown = some true) : ¬ SoloOthersPart w := by
+  rintro ⟨_, _, _, _, hc⟩; rw [h] at hc; cases hc
+/-- 차임 상당액의 청구는 막히지 않는다. -/
+example (w : World) (h : w.moneySought = some .rentShare) : ¬ DepositBarred w := by
+  rintro ⟨_, _, _, _, hc⟩; rw [h] at hc; cases hc
+/-- 허가를 받은 미등기 건물은 이 규칙으로 막히지 않는다. -/
+example : ¬ AuctionUnavailable { World.base with
+    method := some .auction, buildingRegistered := some false, buildingPermitted := some true } := by
+  simp [AuctionUnavailable]
 end VJK.Civil.CoOwnership

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s33] 원문: "위와 같은 원고의 이익에 대하여는 법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
 
-**미증명** (rule_gap): 상고이유 제1점은 이월결손금이 없는 법인이 증여일까지의 손익으로 결손법인인지인데, 손금·익금에서 이를 끌어내는 규칙이 없다. 상고이유 제2점(완전포괄주의의 한계)은 제1점의 결론(‘결손금이 없는 법인’)을 전제로 판단하므로, 그 결론을 판단 전제로 받는 증명은 같은 사건의 다툼을 그대로 옮기게 된다. 두 점을 쟁점으로 나눌지는 사람이 정한다.
+이 판결이 스스로 세운 법리로 증명함: complete_limit, loss_until_gift
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "법 제2조 제3항 등을 적용하여 증여세 87,840,640원" -/
   f1 : w.basis = some .general
@@ -33,16 +33,32 @@ structure Findings (w : World) : Prop where
   f2 : w.assetGiftToCorp = true
   /-- [s32] 원문: "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부" -/
   f3 : w.corpTaxPaid = true
+  /-- [s10] 원문: "이 사건 부동산을 증여받을 당시 이월결손금이 없었으나" -/
+  f4 : w.carriedLoss = some false
+  /-- [s10] 원문: "증여일인 2006. 3. 3.까지 약 2개월 동안의 손금이 같은 기간의 익금을 초과하였다고 볼 수 없다" -/
+  f5 : w.lossUntilGift = some false
+  /-- [s10] 원문: "2006. 3. 3. 이 사건 부동산을 증여받을 당시" -/
+  f6 : w.giftDate = some 20060303
+
+theorem holding (w : World) (hf : Findings w) : w.suspended ∨ ¬ Lawful w := by
+  by_cases hs : w.suspended
+  · exact Or.inl hs
+  · exact Or.inr fun h => h.noLossGift hf.f1 ⟨hf.f2, hf.f3, ⟨hf.f4, hf.f5, _, hf.f6, by decide, by decide⟩, hs⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .general
     assetGiftToCorp := true
-    corpTaxPaid := true }
+    corpTaxPaid := true
+    carriedLoss := some false
+    lossUntilGift := some false
+    giftDate := some 20060303 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

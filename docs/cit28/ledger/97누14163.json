@@ -109,7 +109,7 @@
      "name": "f2",
      "src": "s9",
      "quote": "이 사건 부동산(토지 및 그 지상 건물)",
-     "prop": "w.graceMonths = some 6"
+     "prop": "w.buildingOnLand = some true"
     },
     {
      "name": "f3",
@@ -137,10 +137,10 @@
     "quote": "이와 결론을 같이 한 원심 판단은 정당하고"
    },
    "status": "unproved",
-   "model": "acquired := some 19921229\ngraceMonths := some 6\nfiscalYear := some 1994\nground := .unused\ndirectlyUsed := False",
-   "note": "유예기간 6월은 \"건물이 있는 부동산이라 구 규칙 제18조 제3항 제1호의 원칙 기간\"이라는 포섭이다. 판결은 6월을 이 부동산에 붙여 적지 않았다. 성업공사 위임 뒤 기간 제외(제4항 제11호)는 규칙에 없다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼인 저당권 실행 취득의 제외 기간(구 규칙 제18조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정이 규칙에 없다. 본문 요건만으로는 다툼을 가르지 못한다.",
+   "model": "acquired := some 19921229\nbuildingOnLand := some true\nfiscalYear := some 1994\nground := .unused\ndirectlyUsed := False",
+   "note": "2027-01 검토에서 내림: 앞서 graceMonths = 6으로 증명했으나 구절(\"토지 및 그 지상 건물\")보다 더 말하는 명제였다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "유예기간이 지났다는 사실이 없다. 구 규칙 제18조 제3항 제1호의 유예기간은 6월이 원칙이고 공장용 부지는 2년인데, 판결문은 이 부동산에 붙는 기간도 공장용 부지가 아니라는 것도 적지 않았다(건물이 있다는 것만으로 6월이라고 할 수 없다). 다툼인 저당권 실행 취득의 제외 기간(같은 조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정은 규칙으로 쓸 수 있다.",
    "same_case_doctrine": []
   }
  ]

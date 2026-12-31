@@ -114,8 +114,8 @@
    "old_note": "쟁점: 실제 매입가액으로 개시시점 지가를 산정하는가",
    "court_conclusion": "price_actual",
    "conclusion": {
-    "src": "s15",
-    "quote": "실제 매입가액이 아닌 개별공시지가를 기준으로 개시시점지가를 산정하여 원고에게 개발부담금을 부과한 이 사건 처분은 위법하다고 하여 이를 취소한 것은 정당하고"
+    "src": "s14",
+    "quote": "“부과개시시점 이전에 매입한 경우로서 그 매입가격이 취득세 또는 등록세의 과세표준이 된 경우”에 해당하므로"
    },
    "findings": [
     {
@@ -147,15 +147,12 @@
    "doctrines_used": [
     "contract_before"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙(제5호)은 정상적인 거래가격일 것(normalPrice)을 요구하는데, 판결문은 이 사건 매입가격이 정상적인 거래가격인지 말하지 않고 시행령 제9조 제5항 제1호에 해당한다는 것만으로 결론을 냈다. 매입 시기와 과세표준 요건만 부분 증명했다.",
-   "partial": {
-    "goal": "BoughtBefore w ∧ w.taxBase = some true",
-    "proof": "exact ⟨Or.inr ⟨hf.f2, Or.inl hf.f3⟩, hf.f4⟩"
-   },
+   "status": "proved",
    "model": "priceRegime := some .enumerated\ncontractBefore := some true\npaidAsAgreed := some true\ntaxBase := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "TaxBasePurchase w",
+   "proof": "exact ⟨Or.inr ⟨hf.f2, Or.inl hf.f3⟩, hf.f4⟩",
+   "note": "2027-01 규칙 추가: 상고심에서 다툰 것은 중도금·잔금을 부과개시시점 뒤에 치른 매입이 시행령 제9조 제5항 제1호에 드는지다. 그 해당만 증명한다(약한 목표). 정상적인 거래가격이라는 구절은 판결문에 없다."
   }
  ]
 }

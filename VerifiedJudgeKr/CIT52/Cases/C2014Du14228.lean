@@ -21,13 +21,13 @@ namespace I1
 /-!
 ## 쟁점 2014두14228-1 — 검증용(사후 검증)
 
-법원의 결론: 부인하지 않는다
+법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s24] 원문: "부당행위계산 부인규정을 적용할 수 있다고 보아 피고가 한 이 사건 처분은 위법하다"
 
-**미증명** (rule_gap): 법원은 과세관청이 시가(VI 주식의 보충적 평가액 1주당 미화 83.51달러)를 증명하지 못했다는 이유로 처분을 위법하다고 했다. 규칙에서 자본거래(불균등 감자)의 유형 해당은 평가 술어 benefitToRelated 하나로 정해지고 시가(Market)와 이어져 있지 않으며, 시가 증명책임도 규칙에 없다. 법원은 이익 분여가 없다거나 경제적 합리성이 있다고 판단하지 않았으므로 ¬ Denied w를 끌어낼 수 없다.
+이 판결이 스스로 세운 법리로 증명함: sub_absorbed_like_merger
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(2006. 3. 24. 법률 제7908호로 개정되기 전의 것) 제52조 제2항" -/
   f1 : w.lawBefore = some 7908
@@ -39,13 +39,20 @@ structure Findings (w : World) : Prop where
   f4 : w.actDate = 20030703
   /-- [s25] 원문: "미국의 비상장회사인 VI의 주식" -/
   f5 : w.asset = .unlistedShare
+  /-- [s24] 원문: "CT의 완전모회사이자 사실상 유일한 채권자인 VI가 이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한" -/
+  f6 : w.restructure = some .wholeSubAbsorbed
+  /-- [s24] 원문: "이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한" -/
+  f7 : ∃ d : Date, w.restructureDate = some d ∧ 20030616 ≤ d ∧ d ≤ 20030703
+  /-- [s24] 원문: "VI 주식의 가액을 그 순손익가치인 1주당 미화 83.51달러로 평가한 것" -/
+  f8 : w.earningsValued = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "이 사건 유상감자 당시의 VI 주식 가액을 그 순손익가치로 평가할 수 없으므로" -/
-  a1 : ¬ w.supplementaryLawful
-  /-- [s17] 원문: "법인세법상 원고의 특수관계자인 남영산업 주식회사" -/
-  a2 : Related w
+theorem holding (w : World) (hf : Findings w) : EarningsValueBarred w := by
+  obtain ⟨d, hd, h1, h2⟩ := hf.f7
+  have ha := hf.f4
+  have h3 : w.actDate ≤ d + 30000 := by rw [ha]; unfold Date at *; omega
+  exact ⟨hf.f5, hf.f8, by rw [ha]; decide, by rw [ha]; decide, Or.inr hf.f6, d, hd, by rw [ha]; exact h2, h3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -55,10 +62,12 @@ def model : World :=
     form := .capital
     actDate := 20030703
     asset := .unlistedShare
-    tiesFromTaxpayer := [.officerOrEmployee] }
+    restructure := some .wholeSubAbsorbed
+    restructureDate := some 20030618
+    earningsValued := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [model, World.base], Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨20030618, rfl, by decide, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

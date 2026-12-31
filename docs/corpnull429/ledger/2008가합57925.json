@@ -762,16 +762,30 @@
      "src": "s98",
      "quote": "피고 회사는 이 사건 분할합병계약이 통정허위표시에 해당하여 무효라고 주장하나",
      "prop": "w.form = some .indirect"
+    },
+    {
+     "name": "f4",
+     "src": "s28",
+     "quote": "소외 4 명의로 주식을 소유하고 있던 휴면회사인 피고 회사에 신화이앤아이의 전기공사부분을 분할합병하기로 하고, 아래와 같은 내용의 2006. 11. 28.자 분할합병계약서",
+     "prop": "w.byContract = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s46",
+     "quote": "2007. 3. 12. 신화이앤아이의 일부(전기공사업)를 피고 회사에게 분할합병하는 내용의 회사분할 및 분할합병등기를 경료하였고",
+     "prop": "w.registered = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "ImproperForm은 신주·사채 발행(IssuanceAct)만 다룬다. 분할합병의 무효도 등기 뒤에는 소로만 주장할 수 있다는 법리(상법 제530조의11 제1항, 제529조)가 규칙에 없다.",
-   "note": "f3은 피고가 무효를 소가 아닌 항변으로 주장했다는 소송상의 방법만 옮긴 것이고, 통정허위표시라는 주장 내용은 옮기지 않았다.",
-   "model": "act := some .split\nsplitMerger := some true\nform := some .indirect",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "reorg_exclusive_suit"
+   ],
+   "status": "proved",
+   "note": "f3은 피고가 무효를 소가 아닌 항변으로 주장했다는 소송상의 방법만 옮긴 것이고, 통정허위표시라는 주장 내용은 옮기지 않았다. 실제로는 주주총회가 열리지 않았다는 사정(s40)은 이 항변의 이유로 다투지 않았고, 규칙은 분할합병이 존재하지 않는 정도의 흠을 말하지 않는다.",
+   "model": "act := some .split\nsplitMerger := some true\nform := some .indirect\nbyContract := some true\nregistered := some true",
+   "same_case_doctrine": [],
+   "goal": "ReorgImproperForm w",
+   "proof": "have _ := hf.f2\nexact ⟨Or.inr hf.f1, hf.f4, hf.f3, hf.f5⟩"
   }
  ]
 }

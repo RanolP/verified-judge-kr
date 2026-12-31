@@ -122,6 +122,12 @@ inductive NoticeGround
   | notTarget
   deriving Repr, DecidableEq
 
+/-- 조건을 어겨 감면세액을 추징하는 사유(사실). -/
+inductive Clawback
+  /-- 구 조세특례제한법 제63조의2 제2항으로 감면받은 지방이전법인이 수도권에 본사를 다시 두었다(같은 조 제7항 제3호). -/
+  | hqReturn
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   -- 다투는 처분
@@ -171,6 +177,10 @@ structure World where
   seizedForDelinquency : Option Date
   /-- 부과제척기간 만료일. -/
   limitationEnd : Option Date
+  /-- 처분이 추징한 감면세액의 추징 사유. -/
+  clawback : Option Clawback := none
+  /-- 추징 사유가 생긴 사업연도의 과세표준 신고기한 다음 날. -/
+  breachYearDueNext : Option Date := none
   /-- 고발·통고처분의 대상이 된 (세목, 과세기간). -/
   accusedScope : List (Tax × Nat)
   /-- 처분의 과세기간. -/
@@ -354,7 +364,58 @@ def NoticeDefect (w : World) : Prop :=
   ReviewInForce w ∧ w.noPreNotice = true ∧ NoticeTarget w ∧
   ∀ g ∈ w.noticeRaised.getD [], ¬ NoticeExcuse w g
 
+/-! ## 감면세액 추징의 부과제척기간 (2027-01 추가)
+
+구 국세기본법 시행령 제12조의3(제29534호로 개정되기 전) 제2항 제3호: 감면세액 등을 의무불이행 등의 사유로 징수하면
+"징수할 수 있는 사유가 발생한 날"이 기산일이다. -/
+
+/-- 한 달의 날수. -/
+def monthDays (y m : Nat) : Nat :=
+  if m = 2 then (if y % 400 = 0 ∨ (y % 4 = 0 ∧ y % 100 ≠ 0) then 29 else 28)
+  else if m = 4 ∨ m = 6 ∨ m = 9 ∨ m = 11 then 30 else 31
+
+/-- 전날. -/
+def dayBefore (d : Date) : Date :=
+  let y := d / 10000
+  let m := d / 100 % 100
+  if d % 100 ≠ 1 then d - 1
+  else if m = 1 then (y - 1) * 10000 + 1231
+  else y * 10000 + (m - 1) * 100 + monthDays y (m - 1)
+
+/-- 추징의 부과제척기간 기산일.
+[법리] "징수할 수 있는 사유가 발생한 날"은 의무불이행이 있은 날이 아니라, 그것을 사유로 과세관청이 징수절차에 나아갈 수 있게
+된 날이다(2025두34254 s15; clawback_start). 구 조세특례제한법 제63조의2 제7항은 그 사유가 발생한 과세연도의 과세표준신고를
+할 때 납부하라고 하므로, 그 신고기한 다음 날이 기산일이다. -/
+def clawbackStart (w : World) : Option Date :=
+  match w.clawback with
+  | some .hqReturn => w.breachYearDueNext
+  | none => none
+
+/-- 추징의 부과제척기간 만료일: 기산일부터 5년(구 국세기본법 제26조의2 제1항 제3호). 부정행위·무신고의 더 긴 기간은
+만료일을 늦출 뿐이므로, 아래에서 "3개월을 넘는다"는 결론에는 5년이면 충분하다. -/
+def clawbackEnd (w : World) : Option Date := (clawbackStart w).map fun s => dayBefore (s + 50000)
+
+/-- 감면세액 추징 처분을 과세전적부심사 청구기간·결정 전에 했고, 내세운 예외가 "제척기간 만료일까지 3개월 이하"(법 제81조의15
+제3항 제3호)뿐인데 기산일을 바로 잡으면 3개월을 넘는다. [법리] 위법하다(2016두49228, 2015두52326). `WaitDefect`와 같은 하자이고,
+만료일을 사실로 받지 않고 기산일에서 계산하는 것만 다르다(`clawback_wait`). -/
+def ClawbackWaitDefect (w : World) : Prop :=
+  ReviewInForce w ∧ BeforeReview w ∧ w.waitRaised = some [.limitation] ∧
+  ∃ n e, w.noticeDate = some n ∧ clawbackEnd w = some e ∧ addThreeMonths n < e
+
 /-! ## 규칙에 관한 일반 정리 -/
+
+/-- 따로 적은 만료일이 없거나 계산한 날보다 앞서지 않으면(더 긴 제척기간 포함) `ClawbackWaitDefect`는 `WaitDefect`다.
+만료일이 계산한 날보다 앞서는 세계는 법이 허용하지 않으므로, 두 술어가 어긋나는 결론을 내지 않는다. -/
+theorem clawback_wait (w : World) (h : ClawbackWaitDefect w)
+    (he : ∀ e, w.limitationEnd = some e → ∃ c, clawbackEnd w = some c ∧ c ≤ e) : WaitDefect w := by
+  obtain ⟨hr, hb, hw, n, e, hn, hc, hlt⟩ := h
+  refine ⟨hr, hb, ?_⟩
+  simp only [hw, Option.getD_some, List.mem_singleton, forall_eq]
+  rintro ⟨⟨n', e', hn', he', hle⟩, _⟩
+  obtain ⟨c, hc', hce⟩ := he e' he'
+  rw [hn] at hn'; cases hn'
+  rw [hc] at hc'; cases hc'
+  exact absurd (Nat.le_trans hce hle) (Nat.not_le.mpr hlt)
 
 theorem not_reaudit_of_not_prior (w : World) (h : ¬ PriorAudit w) : ¬ ReauditDefect w :=
   fun d => h d.1.2.1
@@ -418,5 +479,19 @@ def World.base : World where
   noFaultReason := False
   noticeHeld := fun _ => False
   otherNoticeTarget := False
+
+/-! ## 시험: 추징의 제척기간 -/
+
+/-- 2018. 4. 1.에 기산하면 2023. 3. 31.에 끝난다. 3. 1. 기산의 만료일은 2월 말일이다. -/
+example : dayBefore (20180401 + 50000) = 20230331 ∧ dayBefore (20190301 + 50000) = 20240229 ∧
+    dayBefore (20200101 + 50000) = 20241231 := by decide
+
+/-- 통지일부터 3개월이 되는 날에 끝나면 예외에 들 수 있어 하자가 서지 않고, 추징 사유를 모르면 정하지 않는다. -/
+example :
+    let w : World := { World.base with dispDate := some 20221231, reviewStage := some .beforeClaimDeadline, waitRaised := some [.limitation], breachYearDueNext := some 20180401, clawback := some .hqReturn }
+    ¬ ClawbackWaitDefect { w with noticeDate := some 20221231 } ∧ ClawbackWaitDefect { w with noticeDate := some 20221230 } ∧
+    ¬ ClawbackWaitDefect { w with noticeDate := some 20220621, clawback := none } ∧
+    ¬ ClawbackWaitDefect { w with noticeDate := some 20220621, reviewStage := some .decided } := by
+  simp [ClawbackWaitDefect, ReviewInForce, BeforeReview, World.base, clawbackEnd, clawbackStart, dayBefore, monthDays, addThreeMonths]
 
 end VJK.NTS81

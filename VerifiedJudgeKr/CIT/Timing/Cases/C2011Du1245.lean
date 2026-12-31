@@ -21,22 +21,28 @@ namespace I2
 
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s20] 원문: "원심의 판단에 상고이유의 주장과 같이 매매대금의 익금 귀속"
-
-**미증명** (rule_gap): 조건부 잔여 대금은 발생 자체가 불확정이라는 판단이다. 조건 불성취 자산대금의 귀속 규칙이 없고 기준일도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "용도변경이 성사될 경우에는 당초 약정한 1,460억 6,500만 원을 기준으로" -/
+  /-- [s18] 원문: "용도변경이 성사될 경우에는 당초 약정한 1,460억 6,500만 원을 기준으로 매매대금 액수를 사후정산하여 확정하기" -/
   f1 : w.item = .asset
+  /-- [s18] 원문: "2004. 12. 28. 이 사건 부지에 대한 용도변경이 사실상 불가능한 상황으로 일단락된 이상" -/
+  f2 : w.conditionMet = some false
+
+theorem holding (w : World) (hf : Findings w) : Outside w := by
+  exact Or.inr (.conditionPending (.inl hf.f1) hf.f2)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .asset }
+    item := .asset
+    conditionMet := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

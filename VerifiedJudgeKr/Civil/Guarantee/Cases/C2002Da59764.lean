@@ -21,25 +21,37 @@ namespace I1
 
 법원의 결론: 보증기간이 끝난 뒤에 생긴 주채무여서 보증책임이 없다
 [s23] 원문: "제1심공동피고 회사의 채무불이행이 위 보증서의 보증기간 내에 발생한 것으로 볼 수 없다고 판단한 것은 이러한 법리에 기한 것으로서 옳고"
-
-**미증명** (rule_gap): 보증기간 안에 보증사고가 나야 책임지는 보증인데 규칙의 AfterPeriod는 주채무가 발생한 날만 보고 그런 약정을 다루지 않는다. 보증사고가 난 날(1998. 1. 24.)도 다툰 점에 대한 원심의 판단이다. 주계약의 기한이 연장되어도 보증기간이 당연히 바뀌지 않는다는 법리도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "피고 2 건설공제조합으로부터 1997. 3. 21. 보증금액을 727,844,590원으로" -/
+  f1 : w.mutualGuarantee = true
   /-- [s11] 원문: "보증기간을 1997. 3. 20.부터 1998. 1. 18.까지로" -/
-  f1 : w.periodAgreed = true
-  /-- [s11] 원문: "1998. 1. 18.까지로" -/
-  f2 : w.periodEnd = 19980118
+  f2 : w.periodAgreed = true
+  /-- [s11] 원문: "보증기간을 1997. 3. 20.부터 1998. 1. 18.까지로" -/
+  f3 : w.periodEnd = 19980118
+  /-- [s11] 원문: "보증기간 종료 이후의 보증사고에 대하여는 보증책임을 부담하지 아니한다는 특기사항이 붙은 계약보증서" -/
+  f4 : w.accidentInPeriod = true
+  /-- [s11] 원문: "당초의 공사기한인 1997. 11. 19.에 이르러 이 사건 도급계약의 내용 중 건축면적과 연면적을 다소 증가시킴과 동시에 공사기한을 1998. 5. 20.까지로 연장" -/
+  f5 : w.dueExtendedTo = some 19980520
+
+theorem holding (w : World) (hf : Findings w) : ExtendedDueOutside w := by
+  exact ⟨hf.f1, hf.f2, hf.f4, 19980520, hf.f5, by rw [hf.f3]; decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    mutualGuarantee := true
     periodAgreed := true
-    periodEnd := 19980118 }
+    periodEnd := 19980118
+    accidentInPeriod := true
+    dueExtendedTo := some 19980520 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

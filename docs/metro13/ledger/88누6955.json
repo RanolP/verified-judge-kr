@@ -175,16 +175,27 @@
      "src": "s21",
      "quote": "등록세의 중과세율이 적용된다는 전제하에 이 사건 과세처분을 한 것",
      "prop": "w.tax = .registration"
+    },
+    {
+     "name": "f5",
+     "src": "s20",
+     "quote": "외자도입법 제7조에 따라 재부부장관의 투자인가를 받은 외국인투자기업인데도",
+     "prop": "w.foreignStatus = some .approvedOnly",
+     "note": "바로 뒤 문장이 \"제12조에 따른 등록을 마치지 아니하였음\"이라고 적었다"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 원고가 구 시행령 제101조 제3호의 '외자도입법의 규정에 의한 외국인투자기업'(투자인가를 받은 기업 포함)이어서 등록세 중과세율 적용이 배제된다고 판단했다. 규칙의 단서(`Exempt`, `ExemptUse`)는 제외 업종에 부동산을 직접 사용하는 경우(`exemptIndustry ∧ directUse`)만 옮겼고, 기업의 유형 자체로 중과가 배제되는 제101조 제3호(외국인투자기업)는 담고 있지 않다. 판결문에는 부동산을 직접 사용했다는 구절도, 어떤 등기(법인등기인지 부동산등기인지)·설립·소재지·날짜인지 말하는 인정사실도 없어 `¬ Heavy w`도 끌어낼 수 없다.",
-   "note": "'외자도입법 제7조에 따라 재부부장관의 투자인가를 받은 외국인투자기업'(s20)이라는 인정은 World에 옮길 필드가 없다. `exemptIndustry`는 '그 업종이 제외 업종'이라는 술어여서 기업 유형에 관한 이 판단을 옮기면 구절보다 넓어지므로 넣지 않았다. 처분의 근거 호(제1호~제4호)는 판결문에 없어 basis를 옮기지 않았다.",
-   "model": "lawBefore := some 3878\ndecreeBefore := some 12028",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "foreign_invested"
+   ],
+   "status": "proved",
+   "note": "다툰 쟁점(투자인가만 받고 등록하지 않은 기업도 외국인투자기업인가)만 증명했다. 제101조 제3호 문언의 \"영위하는 제조업\"은 판결문에 사실이 없어 중과 배제 전체는 말하지 않는다.",
+   "model": "lawBefore := some 3878\ndecreeBefore := some 12028\nforeignStatus := some .approvedOnly",
+   "same_case_doctrine": [
+    "foreign_invested"
+   ],
+   "goal": "ForeignInvested w",
+   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩"
   }
  ]
 }

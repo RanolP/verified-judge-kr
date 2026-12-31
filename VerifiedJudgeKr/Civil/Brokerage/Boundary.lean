@@ -175,4 +175,35 @@ example : ¬ ExplanationBreach { tenancies (some false) (some true) (some true) 
 example : ExplanationBreach { tenancies (some true) none none with explained := none } :=
   ⟨Or.inl rfl, rfl, Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)⟩
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/- 단독 부담부분을 넘는 변제는 공동 부담부분을 줄인다 -/
+example : ¬ SmallerReduction { World.base with defendant := some .broker, actor := some .employee, largerDebt := some 1000, smallerDebt := some 600, paidByLarger := some 500 } 0 := by
+  rintro ⟨_, _, l, s, p, hl, hs, hp, _, _, h⟩
+  simp [World.base] at hl hs hp; subst hl hs hp; exact absurd h (by decide)
+/- 자신이 당사자이면 투기조장이 아니고, 의뢰인이 아니면 공동정범 배제가 서지 않는다 -/
+example (w : World) (h : w.dealRole = some .principal) (hc : w.charge = some .speculation) : ¬ Violation w := by
+  intro v; simp only [Violation, hc] at v; exact not_brokerageAct_of_principal w h v.2.2
+example : JointlyGuilty { World.base with charge := some .unregistered, jointControl := True, askedAsClient := some false } := ⟨trivial, by simp⟩
+/- 탈세 목적 미등기 전매도 전매제한 부동산도 아니면 투기조장이 아니다 -/
+example (w : World) (h : w.evasionResale = some false) (h2 : w.resaleRestricted = some false) (hc : w.charge = some .speculation) : ¬ Violation w := by
+  intro v; simp [Violation, hc, h, h2] at v
+/- 자격이 있으면 유사명칭 위반이 아니다 -/
+example (w : World) (h : w.licensed = some true) (hc : w.charge = some .similarTitle) : ¬ Violation w := by simp [Violation, hc, h]
+/- 하루 모자라면 시효가 완성되지 않는다 / 2007. 12. 21. 뒤에 끝난 행위에는 두지 않는다 -/
+example : ¬ ProsecutionBarred { World.base with charge := some .bannedPaper, brokerageEnded := some 20070331, indictedOn := some 20100330 } := by
+  rintro ⟨_, e, c, he, hc, _, h⟩; simp [World.base] at he hc; subst he hc; exact absurd h (by decide)
+example : ¬ ProsecutionBarred { World.base with charge := some .bannedPaper, brokerageEnded := some 20080101, indictedOn := some 20120101 } := by
+  rintro ⟨_, e, c, he, hc, h, _⟩; simp [World.base] at he hc; subst he hc; exact absurd h (by decide)
+/- 직접 거래가 아닌 금지행위에는 효력을 말하지 않는다 -/
+example (w : World) (hc : w.charge = some .dualAgency) : ¬ DealSurvives w := by rintro ⟨_, c, h, hn⟩; simp [hc] at h; subst h; cases hn
+/- 고의 사고를 유효하게 뺀 약관이면 거절할 수 있다 -/
+example : IntentDefense { World.base with defendant := some .association, memberIsCulprit := some true, poolCoversIntent := some false, intentClauseValid := True } := ⟨rfl, rfl, Or.inr ⟨rfl, trivial⟩⟩
+/- 가담한 개업공인중개사에게는 더 가벼운 제한이 이 규칙으로 허용되지 않는다 -/
+example : ¬ LighterLimitAllowed { World.base with defendant := some .broker, victimCareless := True, brokerSharePct := some 60, employeeSharePct := some 70, defendantIsCulprit := some true } := by
+  rintro ⟨_, _, b, e, hb, he, h | ⟨_, h⟩⟩ <;> simp [World.base] at hb he <;> subst hb he
+  · exact absurd h (by decide)
+  · simp at h
+example (w : World) (h : w.paperToOutsider = some false) : ¬ PaperForeseeable w := by rintro ⟨_, h1⟩; simp [h] at h1
+
 end VJK.Civil.Brokerage.Boundary

@@ -438,18 +438,21 @@
     {
      "name": "f1",
      "src": "s35",
-     "quote": "연도별로 복지포인트를 배정받았다",
-     "prop": "w.schedule = some .periodic"
+     "quote": "선택적 복지제도를 시행하여 왔고 이에 따라 피고 소속 근로자들은 직종과 근무연수 및 가족관계에 따라 연도별로 복지포인트를 배정받았다",
+     "prop": "w.schedule = some .welfarePoints",
+     "note": "정해진 항목에만 쓸 수 있고 금전으로 청구할 수 없다는 사실(s36·s37)도 같은 판결이 인정했다. 임금이 아니라는 것은 2016다48785의 법리(NotWage)이고 이 구절에서 받은 것이 아니다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "근로의 대상이 아니어서 임금이 아닌 금품(복지포인트, 2016다48785)은 통상임금이 아니라는 법리가 규칙에 없다. 사용 용도와 기간이 제한되고 금전으로 청구할 수 없다는 사실을 담을 필드도 없다. 임금이 아니라는 구절에서 forWork의 부정을 받으면 순환이다.",
-   "model": "schedule := some .periodic",
-   "note": "s35의 \"직종과 근무연수 및 가족관계에 따라\"는 배정 기준이 여럿이어서 byFamily로 옮기지 않았다. 옮기면 법원의 이유와 다른 길로 부정 결론이 나온다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "welfare_points"
+   ],
+   "status": "proved",
+   "model": "schedule := some .welfarePoints",
+   "note": "s35의 \"직종과 근무연수 및 가족관계에 따라\"는 배정 기준이 여럿이어서 byFamily로 옮기지 않았다. 옮기면 법원의 이유와 다른 길로 부정 결론이 나온다. 2016다48785 전원합의체의 법리로 증명했다. 이 판결도 그 판결을 참조로 들었다(s33).",
+   "same_case_doctrine": [],
+   "goal": "NotWage w",
+   "proof": "exact hf.f1"
   }
  ]
 }

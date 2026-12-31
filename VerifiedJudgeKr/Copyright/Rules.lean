@@ -215,6 +215,18 @@ structure World where
   copiedDatabaseAsIs : Prop
   -- 판매 제품만을 흰 상자에 넣어 충실하게 촬영한 광고용 제품사진이다
   photographedProductOnly : Prop
+  -- 문제된 이용행위가 모두 이 날까지 있었다(여러 해에 걸친 행위의 끝. 하루의 행위는 `actDate`)
+  lastActBy : Option Date
+  -- 침해된 것은 서로 다른 여러 저작물이다
+  infringedWorksDiffer : Prop
+  -- 이 음반은 이 날 전에 이미 공표되어 있었다
+  recordReleasedBefore : Option Date
+  -- 그 음반은 판매용으로 만들어 판매한 것이다
+  recordSoldCommercially : Prop
+  -- 아날로그 방식으로 녹음된 음원을 디지털 샘플링 기법으로 디지털화한 음반이다
+  digitizedFromAnalog : Prop
+  -- 그 작업은 실제 연주에 가깝게 하려고 잡음을 없애고 손상된 부분을 되살린 것이고, 연주의 속도·리듬·가락 등은 바꾸지 않았다
+  digitizingOnlyCleanedSound : Prop
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -276,6 +288,8 @@ structure World where
   stoppingCausesGreatLoss : Prop
   -- 완성된 부분이 건축주에게 이익이 된다
   completedPartBenefitsOwner : Prop
+  -- 음반에 관한 저작권이 보호기간 만료 등으로 소멸하지 않고 존속한다
+  recordCopyrightSubsists : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -407,6 +421,13 @@ def World.base : World where
   drawingFittedToClientSpace := False
   copiedDatabaseAsIs := False
   photographedProductOnly := False
+  lastActBy := none
+  infringedWorksDiffer := False
+  recordReleasedBefore := none
+  recordSoldCommercially := False
+  digitizedFromAnalog := False
+  digitizingOnlyCleanedSound := False
+  recordCopyrightSubsists := False
 
 /-! ## 이용 행위 -/
 
@@ -583,6 +604,14 @@ def AidingOffense (w : World) : Prop :=
 inductive NonProfitExemptionInapplicable (w : World) : Prop
   /-- 조문은 '공연 또는 방송'만 허용한다. 홈페이지 게시는 전송(구법 제2조 제9호의2)이라 들어가지 않는다. -/
   | transmission : w.postedOnline → NonProfitExemptionInapplicable w
+
+/-- 시험문제로서의 복제(제32조)에 따른 자유이용이 적용되지 않음. -/
+inductive ExamExemptionInapplicable (w : World) : Prop
+  /-- 제32조가 허용한 행위는 2007. 6. 29. 시행 법률 제8101호에서 '복제', 2009. 7. 23. 시행 제9625호부터 '복제·배포'뿐이었고,
+  '공중송신'은 2020. 8. 5. 시행 제16933호(2020. 2. 4. 공포)에서 들어갔다. 그 전에 끝난 인터넷 게시(전송)는 이 조문이
+  허용하는 행위가 아니다. 공연·방송만 적은 구법 제26조 제1항에 전송이 들지 않는다는 2006도4334와 같은 읽기다. -/
+  | transmissionBefore20200805 (d : Date) : w.postedOnline → w.lastActBy = some d → d < 20200805 →
+      ExamExemptionInapplicable w
 
 /-! ## 실질적 유사성의 부정 -/
 
@@ -768,6 +797,40 @@ inductive NotExhausted (w : World) : Prop
 /-- 공표 동의를 철회할 수 없는 경우(저작권법 제11조 제2항의 추정, 99마7466). -/
 inductive ConsentNotRevocable (w : World) : Prop
   | assignedUnpublished : w.rightsAssignedBeforePublication → ConsentNotRevocable w
+
+/-! ## 죄수, 옛 음반의 권리, 디지털화한 음반 (2027-01 추가) -/
+
+/-- 저작재산권 침해(방조)의 전부가 하나의 포괄일죄로 되지는 않는다. 상상적 경합 여부와 개별 저작물 안의 죄수는 말하지 않는다. -/
+inductive NotSingleOffense (w : World) : Prop
+  /-- [법리] 저작재산권 침해는 저작물별로 침해되는 법익이 달라 각각의 저작물에 대한 침해가 별개의 죄다. 상습으로 제136조 제1항의
+  죄를 범한 것을 가중처벌하는 규정이 없어(제140조 단서 제1호는 고소 요건만 말한다) 상습성이 있어도 같다
+  (2011도1957 s12~s15, 2011도12131 s7~s11). 포괄일죄가 될 수 있는 것은 단일한 범의로 **동일한** 저작물을 반복해 침해한
+  경우뿐이므로(2011도1957 s16) 서로 다른 저작물일 때만 선다. -/
+  | differentWorks : w.infringedWorksDiffer → NotSingleOffense w
+
+/-- 1957년 저작권법 아래에서 저작물이던 음반의 저작권자에게 2000. 7. 1. 이후의 전송에 대한 전송권이 있다. -/
+inductive OldRecordTransmissionRight (w : World) : Prop
+  /-- 1987. 7. 1. 전에 공표된 음반은 종전의 규정에 따라 저작물이다(1957년 저작권법 제2조, 법률 제3916호 부칙 제2조
+  제2항 제1호). 법률 제6134호(2000. 7. 1. 시행) 제18조의2는 저작자에게 '그 저작물'의 전송권을 주었고, 부칙에 그 전의
+  저작물을 빼는 규정이 없다. 같은 부칙 제2조 제2항 제1호의 실연에 대해 2022도2827이 전송권을 소급해 인정한다.
+  저작권이 이미 소멸했으면 서지 않는다. 음반의 성격상 전송권이 인정될 여지가 없는 특별한 사정(2013다56167 s36)은 두지 않았다. -/
+  | before1987 (d : Date) : w.recordReleasedBefore = some d → d ≤ 19870701 → w.recordCopyrightSubsists →
+      OldRecordTransmissionRight w
+
+/-- 판매용 음반의 저작권자에게 대여권이 없다. -/
+inductive NoRentalRight (w : World) : Prop
+  /-- 판매용 음반의 대여권은 법률 제4717호(1994. 7. 1. 시행) 제43조 제2항이 신설했고, 부칙 제2항은 시행 전에 발행된 저작물이
+  수록된 판매용 음반의 대여를 종전의 규정(대여권 없음)에 따르게 한다. 이 부칙은 전부개정 뒤에도 적용된다(법률 제8101호
+  부칙 제2조 제3항). -/
+  | releasedBefore1994 (d : Date) : w.recordSoldCommercially → w.recordReleasedBefore = some d → d ≤ 19940701 →
+      NoRentalRight w
+
+/-- 원래의 음반과 별개인 2차적저작물이 아니다. -/
+inductive NotNewDerivativeRecord (w : World) : Prop
+  /-- [법리] 아날로그 음반을 디지털 샘플링으로 디지털화한 것이 2차적저작물이 되려면, 부호화하면서 잡음을 제거하는 등으로 실제
+  연주에 가깝게 한 정도로는 부족하고 재구성하거나 새로운 내용을 첨삭하는 등 독자적인 표현을 부가해야 한다(2003다41555 s9).
+  작업이 소리를 깨끗하게 한 것에 그치고 연주 내용은 바꾸지 않은 경우에만 선다. -/
+  | digitizedOnly : w.digitizedFromAnalog → w.digitizingOnlyCleanedSound → NotNewDerivativeRecord w
 
 /-! ## 결론 -/
 

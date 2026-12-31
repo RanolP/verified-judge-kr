@@ -220,15 +220,25 @@
      "src": "s11",
      "quote": "판시 금원을 편취한 것",
      "prop": "w.misappropriated = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "위 공제약관에 공제가입자인 중개업자의 고의로 인한 사고의 경우까지 공제금을 지급하도록 규정되었다고",
+     "prop": "w.poolCoversIntent = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "중개업자의 고의로 인한 사고에도 상법 제659조의 면책이 적용되지 않아 공제금을 지급한다는 법리가 규칙에 없다. 규칙의 지급 거절 사유는 무효·취소·시효뿐이다.",
-   "model": "defendant := some .association\nmisappropriated := some true",
+   "status": "proved",
+   "model": "defendant := some .association\nmisappropriated := some true\npoolCoversIntent := some true",
    "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "art659_excluded"
+   ],
+   "same_case_doctrine": [
+    "art659_excluded"
+   ],
+   "goal": "¬ IntentDefense w",
+   "proof": "rintro ⟨_, _, h | ⟨h, _⟩⟩\n· exact h\n· rw [hf.f3] at h; cases h"
   }
  ]
 }

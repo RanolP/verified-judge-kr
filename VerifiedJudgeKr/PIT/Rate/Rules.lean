@@ -206,6 +206,26 @@ structure World where
   /-- [평가] 주식 발행법인이 그 양도에 적용되는 시행령이 정한 중소기업이다
   (시행령 제167조의8, 구 제167조의2 등. 판정 기준과 기준일은 판마다 달라 규칙으로 옮기지 않았다). -/
   sme : Prop
+  -- 2027-01 규칙 추가. 기본값은 "모름"이다.
+  /-- 양도 자산이 권리로 취득한 뒤 완성된 건물이면, 그 권리의 대금을 다 치른 날과 건물이 완성되어 사용승인을 받은 날. -/
+  rightSettled : Option Date := none
+  completedDay : Option Date := none
+  /-- 양도 자산이 실제로 경작에 쓰이는 농지다(취득부터 양도까지). -/
+  farmedLand : Option Bool := none
+  /-- 농지가 특별시·광역시(군 제외)·시지역(읍·면 제외)의 도시지역(녹지지역·개발제한구역 제외)에 편입된 날. -/
+  urbanDay : Option Date := none
+  /-- 주식 발행법인이 중소기업 기준을 넘어 중소기업에 해당하지 않게 된 연도(규모의 확대로). -/
+  smeOutgrownYear : Option Nat := none
+  /-- 중소기업 기준을 넘은 뒤 유예기간 중에 그 법인이 다른 기업을 흡수합병했다. -/
+  graceMerged : Option Bool := none
+  /-- [평가] 그때 흡수합병한 상대 기업은 중소기업이다. -/
+  mergedFirmIsSme : Prop := False
+  /-- 주식 양도일이 속하는 사업연도(역년). -/
+  shareYear : Option Nat := none
+  /-- 1세대가 가진 두 주택이 서로 다른 시·군에 있다(거짓이면 같은 시·군에 있다). -/
+  otherCity : Option Bool := none
+  /-- [평가] 취학·근무상의 형편·질병의 요양 등 부득이한 사유로 주거를 옮기려고 그 주택을 취득했다. -/
+  forcedMove : Prop := False
 
 /-! ## 조문 버전
 
@@ -439,6 +459,56 @@ def Excepted (w : World) : Prop :=
   | .nonBusinessLand => NonBizExcepted w
   | .multiHouse n => MultiExcepted w n
   | _ => False
+
+/-! ## 2027-01 규칙 추가
+
+`Applies`·`Excepted`의 뜻은 바꾸지 않고, 조문·판례가 요건을 달리 채우는 경우를 따로 둔다. -/
+
+/-- 권리로 취득한 건물의 취득일이 `d`다: 대금을 청산한 날까지 목적물이 완성되지 않았으면 완성된 날(구 소득세법 시행령
+제162조 제2항, 2007. 10. 17. 판까지 같은 문언).
+[법리] 재건축 조합원에게서 수분양권을 사서 완공된 주택을 양도하면 양도 자산은 신축주택이므로 보유기간은 신축주택의 취득일부터
+센다. 환지·원조합원에 관한 규정(제162조 제3항, 제166조 제5항)은 승계조합원에게 미치지 않는다(2010두12033 s11·s14). -/
+def CompletionStart (w : World) (d : Date) : Prop :=
+  ∃ s, w.rightSettled = some s ∧ w.completedDay = some d ∧ s < d
+
+/-- 권리로 취득해 완성된 건물을 양도한 경우의 단기보유 세율 구분(`ShortTerm`과 같은 구간 요건, 기산일은 완성일). -/
+def ShortTermBuilt (w : World) (b : Band) : Prop :=
+  Covered w ∧ ∃ a t, w.transferDate = some t ∧ CompletionStart w a ∧ BandMet b w.housing a t
+
+/-- 달력 날짜의 일련번호(그레고리력). 두 날짜 사이의 일수를 세는 데 쓴다. -/
+def dayNo (d : Date) : Nat :=
+  let y := if d / 100 % 100 ≤ 2 then d / 10000 - 1 else d / 10000
+  let m := if d / 100 % 100 ≤ 2 then d / 100 % 100 + 9 else d / 100 % 100 - 3
+  365 * y + y / 4 - y / 100 + y / 400 + (153 * m + 2) / 5 + d % 100
+
+/-- 도시지역 안의 농지로서 비사업용 토지다(제104조의3 제1항 제1호 나목, 시행령 제168조의6 제3호·제168조의8 제4항~제6항,
+2007. 1. 1.~2008. 2. 28. 판). 소유기간이 3년 미만이고 편입 뒤 양도까지 내내 도시지역 안의 농지인 경우만 옮겼다.
+* 기간 기준(제3호): 편입일부터 양도일까지의 일수가 소유기간에서 2년을 뺀 기간과 소유기간의 100분의 20을 모두 넘는다.
+* 나목 단서: 편입된 날부터 소급하여 1년 이상 재촌·자경하던 농지로서 편입된 날부터 2년이 지나지 않은 것은 뺀다. 재촌·자경했는지가
+  판결문에 없어도, 편입일 전 소유기간이 1년에 못 미치면 단서에 들 수 없다. 그 경우만 말한다.
+  상속·이농 등 제168조의8 제3항 각 호의 농지(제5항 제2호)는 다루지 않는다. -/
+def UrbanFarmNonBiz (w : World) : Prop :=
+  w.asset = .realEstate ∧ w.farmedLand = some true ∧
+    ∃ a u t, w.acqDate = some a ∧ w.urbanDay = some u ∧ w.transferDate = some t ∧
+      20070101 ≤ t ∧ t < 20080229 ∧ a ≤ u ∧ u ≤ t ∧ t < a + 30000 ∧
+      dayNo t - dayNo (a + 20000) < dayNo t - dayNo u ∧
+      dayNo t - dayNo a < 5 * (dayNo t - dayNo u) ∧
+      u < a + 10000
+
+/-- 주식 발행법인이 중소기업 유예기간에 있어 중소기업 주식의 낮은 세율(10%)이 적용된다.
+* 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 중소기업인지로 정한다(구 소득세법 시행령 제167조의8, 2008. 12. 31. 개정 전).
+* 규모의 확대로 중소기업에 해당하지 않게 되면 그 다음 연도부터 3년간은 중소기업으로 본다(구 중소기업기본법 제2조 제3항 본문).
+* [법리] 단서(합병 등으로 해당하지 않게 된 경우)는 중소기업이 그 사유로 중소기업에 해당하지 않게 된 경우의 규정이므로, 이미 유예기간에
+  있는 기업이 다른 중소기업을 흡수합병해도 유예가 실효되지 않는다(2012두17520 s11·s12). 판결은 중소기업을 합병한 경우만 말하므로
+  중소기업 외의 기업과 합병한 경우는 넣지 않는다. -/
+def GraceLowRate (w : World) : Prop :=
+  (w.graceMerged = some false ∨ (w.graceMerged = some true ∧ w.mergedFirmIsSme)) ∧
+    ∃ o y, w.smeOutgrownYear = some o ∧ w.shareYear = some y ∧ 2000 ≤ o ∧ y ≤ 2008 ∧ o < y - 1 ∧ y - 1 ≤ o + 3
+
+/-- 부득이한 사유로 다른 시·군으로 주거를 옮기려고 1주택을 취득해 2주택이 된 경우의 제외(시행령 제167조의10 제1항 제3호)의 요건 일부.
+[법리] 기존 주택과 다른 시·군에 새 주택을 더 취득한 경우여야 하고, 같은 시·군의 두 주택을 취득했다가 하나를 판 경우는 아니다
+(2026두30895 s13·s14). 기준시가·거주·3년 요건은 옮기지 않았으므로 이것만으로 제외된다고 할 수 없다(부정에만 쓴다). -/
+def ForcedMoveTwoHouses (w : World) : Prop := w.otherCity = some true ∧ w.forcedMove
 
 /-! ## 규칙에 관한 일반 정리 -/
 

@@ -22,21 +22,38 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s39] 원문: "공소제기 검사의 간인이 없더라도 이 사건 공소장은 유효하므로 이 사건 공소장 제출에 의한 공소제기는 그 절차가 법률의 규정에 위반하여 무효인 때(형사소송법 제327조 제2호)에 해당한다고 할 수 없다."
 
-**미증명** (rule_gap): 다툰 사유는 공소장의 간인 누락이다. 간인이 없어도 일체성이 인정되고 같은 검사가 작성했다고 인정되면 유효하다는 법리와 그 사실(간인, 쪽수의 연속, 별지의 일치)을 담을 필드·술어가 없다. 기명날인·서명이 있으므로 ¬ SignatureVoid는 증명되지만 다툰 사유가 아니어서 결론으로 쓰지 않았다.
+이 판결이 스스로 세운 법리로 증명함: missing_seal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "2쪽 뒷면부터 별지 [범죄일람표 2] 마지막 장까지 간인이 없다" -/
+  f1 : w.sealMissing = some true
+  /-- [s25] 원문: "동일한 공소제기 검사가 공소장을 작성한 것으로 보이고" -/
+  f2 : w.sameAuthor = some true
   /-- [s24] 원문: "공소제기 검사의 기명날인 및 서명이 되어 있다." -/
-  f1 : w.prosecutorSigned = some true
+  f3 : w.prosecutorSigned = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s38] 원문: "이 사건 공소장의 형식과 내용은 연속된 것으로 일체성이 인정되고" -/
+  a1 : w.unified
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SealMissingOk w := by
+  exact ⟨hf.f1, ha.a1, hf.f2, by simp [SignatureVoid, hf.f3]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    sealMissing := some true
+    unified := True
+    sameAuthor := some true
     prosecutorSigned := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

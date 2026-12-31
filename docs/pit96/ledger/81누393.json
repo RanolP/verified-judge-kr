@@ -240,7 +240,7 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 상속으로 취득한 부동산의 '취득에 소요된 실지거래가액'(구 시행령 제94조 제1항 제1호·제86조 제1항 제3호의 취득 당시 정상가액)을 상속 당시 시가표준액으로 볼 수 있는지다. 법원은 상속 2개월 뒤의 매매대금이 곧 상속 당시의 정상시가이고 시가표준액을 정상시가로 볼 것이 아니라고 했다. 규칙에는 상속·증여로 취득한 자산의 취득가액(정상가액)이 없다(rules_notes '규칙에 없는 것'). 피고는 시가표준액 9,065,277원을 '실지거래가액으로 보아' 과세했으므로 처분의 기준을 w.assessed의 standard·mixed·actual 가운데 하나로 옮길 수도 없다.",
+   "unproved_reason": "[규칙 추가 검토에서 내림] 상속 재산의 취득가액이 상속 당시의 정상가액이라는 것은 조문과 84누494에서 나온다. 그러나 상속 2개월 뒤의 매매대금이 그 정상가액이라는 것은 일반 법리가 아니라 이 사건에 대한 적용 문장(s23)에만 있고, 상고이유 제3점이 다툰 평가('정상시가라고 봄이 상당하고')다. 규칙으로 만들거나 그 평가를 전제로 받으면 결론을 되풀이한다.",
    "model": "acqDate := some 19790125\ntransferDate := some 19790324\ntransferPrice := some 11258000\nassessDate := some 19800214",
    "consistent_proof": "exact ⟨rfl, ⟨19790324, rfl, by decide⟩, rfl, rfl, rfl⟩",
    "same_case_doctrine": []

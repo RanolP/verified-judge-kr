@@ -60,6 +60,10 @@ inductive Act
   /-- 처분이 아니라 계약 당사자로서 한 의사표시(공법상·사법상 계약의 해지 등). 처분인지 계약상 의사표시인지가 다툼이면
   이 값 자체가 결론이므로 전제로 받지 않는다. -/
   | contractual
+  /-- 군인사법 제17조 제3항(2005. 3. 31. 법률 제7429호로 신설: 보직해임심의위원회의 의결)이 적용되는 장교의 보직해임. -/
+  | dutyRelief
+  /-- 대학이 추천한 총장 후보자 가운데 다른 사람을 임용제청해, 한 후보자를 임용제청에서 제외한 것. -/
+  | nominationExclusion
   /-- 그 밖의 처분. -/
   | other
   deriving Repr, DecidableEq
@@ -206,6 +210,8 @@ structure World where
   docFacts : Bool
   /-- 처분서 밖에서 처분 전까지(사전통지, 조사, 협의, 신청 과정 등) 그 사유를 당사자에게 알렸다. -/
   toldBefore : Bool
+  /-- 행정청이 상대방을 그 직에 부적격하다고 판단해 배제했다. 그 사유를 밝혔는지와는 관계없다(`act = .nominationExclusion`일 때만 뜻이 있다). -/
+  unfitExcluded : Bool
   -- 방식
   /-- 처분을 알린 방법. -/
   medium : Medium
@@ -293,6 +299,8 @@ def InForce (w : World) : Prop :=
   절차를 거치도록 하는 처분만 제외된다(2006두20631).
 * [법리] 직위해제는 잠정적인 처분이고 처분사유 설명서와 소청 등 의견진술이 보장된 심사가 그 처분에 관한 법령에 있어
   준하는 절차가 있는 것이다(2012두26180). 임용 취소 같은 다른 인사 처분에는 넓히지 않는다(2008두16155 참조).
+* [법리 duty_relief] 군인사법상 장교의 보직해임도 잠정적이고 가처분적인 조치이고, 법령이 심의위원회의 의결, 사전 통보, 소명 기회,
+  의결 내용의 서면 통보를 정하고 있어(군인사법 제17조 제3항, 시행령 제17조의5) 제외된다(2012두5756 s13~s15).
 * [법리] 시행령 제2조 제8호의 교육·훈련에는 학생의 신분을 박탈하는 퇴학처분이 들지 않는다(2016두33339).
 * [법리] 공정거래위원회의 의결을 거치는 사항은 그 자체로 제외된다(2000두10212). -/
 def ExcludedSubject (w : World) : Prop :=
@@ -301,7 +309,7 @@ def ExcludedSubject (w : World) : Prop :=
   | .categorical | .fairTrade => True
   | .security => w.stateInterest
   | .civilService => w.unfit ∨ w.equivalent ∨
-      (w.act = .postSuspension ∧ w.statuteReasonDoc = true ∧ w.statuteReview = true)
+      (w.act = .postSuspension ∧ w.statuteReasonDoc = true ∧ w.statuteReview = true) ∨ w.act = .dutyRelief
   | .education => w.act ≠ .statusLoss ∧ (w.unfit ∨ w.equivalent)
   | .draftCall | .foreigner | .exam | .otherListed => w.unfit ∨ w.equivalent
 
@@ -320,10 +328,12 @@ def Covered (w : World) : Prop :=
 * [법리] 불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 들지 않는다(2012두7745).
   도로구역의 결정·변경 고시도 그 대상이 아니다(2007두1767. 이 판결의 이유는 행정절차법의 당사자가 처분의 직접
   상대방이라는 것과, 고시로 하고 도면을 일반인이 열람하게 한 것이다).
-* [법리] 영업자 지위승계 신고의 수리는 종전 영업자의 권익을 제한한다(2001두7015). -/
+* [법리] 영업자 지위승계 신고의 수리는 종전 영업자의 권익을 제한한다(2001두7015).
+* [법리] 총장 임용제청에서 제외한 것은 제외된 후보자에 대한 불이익처분이다(2016두57564 s21). -/
 def Adverse (w : World) : Prop :=
   match w.act with
-  | .licenseRevocation | .statusLoss | .postSuspension | .benefitWithdrawal | .suspension | .moneyOrder | .command => True
+  | .licenseRevocation | .statusLoss | .postSuspension | .benefitWithdrawal | .suspension | .moneyOrder | .command
+  | .dutyRelief | .nominationExclusion => True
   | .successionAccept => w.person = .formerOperator
   | .refusal | .generalNotice | .grant | .contractual => False
   | .refusalSpecial | .other => w.otherAdverse
@@ -463,6 +473,14 @@ def ReasonOk (w : World) : Prop :=
 /-- 제23조를 어겼다. 거부처분에도 적용된다. -/
 def ReasonUnlawful (w : World) : Prop := Covered w ∧ ¬ ReasonExcused w ∧ ¬ ReasonOk w
 
+/-- [법리 nomination_reason, 2016두57564 s31~s34] 부적격하다고 판단해 배제한 것이 아니라 부적격사유가 없는 총장 후보자들 가운데 다른 사람을 더 적합하다고
+보아 임용제청한 것이면, 임용제청 행위 자체에 그 평가 결과가 들어 있어 이유 제시 의무를 다한 것이다. 부적격하다고 보아 배제했으면
+그 사유를 구체적으로 제시해야 하므로(s31) 밝히지 않았어도 여기에 들지 않는다. -/
+def NominationReason (w : World) : Prop := w.act = .nominationExclusion ∧ w.unfitExcluded = false
+
+/-- 총장 임용제청 제외까지 넣은 제23조 위반. `ReasonUnlawful`은 그 법리를 모르므로 `act = .nominationExclusion`에는 이것을 쓴다. -/
+def ReasonUnlawfulX (w : World) : Prop := ReasonUnlawful w ∧ ¬ NominationReason w
+
 /-! ## 문서 방식: 제24조 -/
 
 /-- 처분의 방식이 맞다.
@@ -531,6 +549,7 @@ def World.base : World where
   docLaw := false
   docFacts := false
   toldBefore := false
+  unfitExcluded := true
   medium := .paper
   eConsent := false
   eApplied := false
@@ -714,6 +733,20 @@ example : ¬ (∀ w : World, w.noticed = true → ¬ NoticeUnlawful w) := by
   · exact covered_general _ (by simp [World.base]) rfl (by simp [World.base]) rfl
   · intro d; exact d.2.1 trivial
   · rintro ⟨g, hg, _⟩; exact absurd hg (List.not_mem_nil g)
+
+/-- 장교의 보직해임은 제외되지만, 같은 인사 분야의 다른 처분은 그것만으로 제외되지 않는다. -/
+example (w : World) (h1 : w.act = .dutyRelief) (h2 : w.subject = .civilService) : ¬ Covered w :=
+  fun c => c.2.2.1 (by simp [ExcludedSubject, h1, h2])
+example : ¬ ExcludedSubject { World.base with act := .benefitWithdrawal, subject := .civilService } := by
+  simp [ExcludedSubject, World.base]
+
+/-- 총장 임용제청 제외: 부적격하다고 보아 배제했으면 이유 제시를 따로 해야 한다. 다른 불이익처분에는 이 갈래가 없다. -/
+example : ReasonUnlawfulX { World.base with act := .nominationExclusion } :=
+  ⟨⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, by simp [ReasonExcused, World.base],
+    by simp [ReasonOk, World.base]⟩, by simp [NominationReason, World.base]⟩
+example : ReasonUnlawfulX { World.base with act := .statusLoss, unfitExcluded := false } :=
+  ⟨⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, by simp [ReasonExcused, World.base],
+    by simp [ReasonOk, World.base]⟩, by simp [NominationReason]⟩
 
 end Checks
 

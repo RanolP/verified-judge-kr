@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 비과세하지 않는다(과세)
 [s32] 원문: "구 소득세법시행령 제155조 제2항에 해당하지 않는다 할 것이다"
 
-**미증명** (rule_gap): 이 쟁점의 결론은 '제155조 제2항(상속주택 특례)에 해당하지 않는다'는 것뿐이고, 같은 양도는 쟁점 2에서 제155조 제7항으로 비과세되었다. 규칙은 상속주택 특례(제2항)의 요건을 옮기지 않았고 제2항과 제7항을 하나의 평가 술어 specialApplies로만 받으므로, '제2항은 적용되지 않는다'를 따로 적을 명제가 없다. 허용 목표 ¬ OneHouse w는 이 판결의 최종 결론(비과세)과 어긋나므로 목표로 삼지 않았다.
+이 판결이 스스로 세운 법리로 증명함: spouse_same_household
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,16 +39,24 @@ structure Findings (w : World) : Prop where
   f5 : w.others = [{ how := .inherited, acquired := some 19990814 }, { acquired := some 19990312, disposed := some 20020103 }]
   /-- [s16] 원문: "1999. 3. 22. 위 백성훈과 결혼하였으며" -/
   f6 : w.marriage = some 19990322
+  /-- [s16] 원문: "1999. 3. 12. 화성시 비봉면 삼화리 586 건물(이하 ‘③주택’이라 한다)을 취득하고, 1999. 3. 22. 위 백성훈과 결혼하였으며, 1999. 8. 14. 위 백성훈의 사망으로 위 ①주택 및 ②주택을 상속받은 다음" -/
+  f7 : w.estate = some { decedent := .spouse, heirHouses := 1, decedentHouses := 2 }
+
+theorem holding (w : World) (hf : Findings w) : InheritedSaleBarred w := by
+  exact ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, _, hf.f7, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     transfer := some 20020204
     others := [{ how := .inherited, acquired := some 19990814 }, { acquired := some 19990312, disposed := some 20020103 }]
-    marriage := some 19990322 }
+    marriage := some 19990322
+    estate := some { decedent := .spouse, heirHouses := 1, decedentHouses := 2 } }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -81,6 +81,8 @@ inductive Conduct
   | laterContest
   /-- 법령 규제를 피하려고 실질과 다른 등기를 함 -/
   | evasiveRegistration
+  /-- 확정판결에 재심사유가 있어 재심의 소를 제기함 -/
+  | retrialSuit
   | other
   deriving DecidableEq, Repr
 
@@ -118,6 +120,11 @@ structure World where
   betrayalGrounds : List Conduct
   severe : Conduct → Prop
   trustWorthProtecting : Prop
+  -- 2027-01 규칙 추가의 필드(기본값은 모름)
+  /-- 결손처분을 한 날 -/
+  writeoffOn : Option Date := none
+  /-- 결손처분 뒤에 새로 생긴 재산(소득)을 이유로 그 결손처분을 취소했는지 -/
+  revokedForNewProperty : Option Bool := none
 
 def World.base : World where
   reliedActs := []
@@ -203,6 +210,57 @@ def SeriousBetrayal (w : World) : Prop :=
 /-- 납세자의 신의칙 위반: 모순 행태, 심한 배신행위, 보호가치 있는 신뢰. -/
 def TaxpayerBreach (w : World) : Prop :=
   w.contradictory ∧ SeriousBetrayal w ∧ w.trustWorthProtecting
+
+/-! ## 2027-01 규칙 추가 -/
+
+/-- 그 자체로는 납세자의 신의칙 위반이 되지 않는 행위(법리).
+- 뒤늦은 다툼: `SeriousBetrayal`과 같다.
+- 법령상의 제한 등으로 실질과 다른 등기를 한 것: 그 뒤 소송에서 실질을 주장해도 모순되는 행태라고 하기 어렵고, 등기원인만 믿은
+  과세관청의 신뢰는 보호할 가치가 없다(95누18383 전원합의체 다수의견 s18·s20). 등기원인이 실질과 다른 경우만이다. 농가나 자경의사를
+  적극적으로 가장해 관청의 증명까지 받은 경우는 신의칙 위반이라고 한 판결(89누8224)이 있고 명시적으로 폐기되지 않았으므로 `other`로 적는다.
+- 재심사유가 있어 재심의 소를 제기한 것: 재판청구권의 정당한 행사다(2000두2952 s9). -/
+def Conduct.harmless : Conduct → Bool
+  | .laterContest => true
+  | .evasiveRegistration => true
+  | .retrialSuit => true
+  | .other => false
+
+/-- 납세자의 신의칙 위반(위 법리까지 넣은 것): 해롭지 않은 행위 말고 심한 배신행위가 따로 있어야 한다. -/
+def TaxpayerBreachE (w : World) : Prop :=
+  w.contradictory ∧ (∃ g ∈ w.betrayalGrounds, g.harmless = false ∧ w.severe g) ∧ w.trustWorthProtecting
+
+/-- 결손처분의 취소와 불소급: 국세기본법 개정(법률 제5189호, 1996. 12. 30. 시행) 뒤, 국세징수법 제86조 제2항의 개정(법률 제6053호,
+2000. 1. 1. 시행) 전에 한 결손처분은 구 규정대로 처분 당시 다른 압류할 수 있는 재산이 있었던 때에만 취소할 수 있다. 뒤에 새로
+취득한 재산을 이유로 취소하는 것은 불리하게 개정된 법을 적용한 것이어서 조세법령 불소급의 원칙에 반한다
+(2001두10066 s11. 구 규정의 사유가 있는 때에 한해 취소할 수 있다는 부분은 2003두12363도 같다). -/
+def WriteoffRetroBreach (w : World) : Prop :=
+  (∃ d, w.writeoffOn = some d ∧ 19961230 ≤ d ∧ d < 20000101) ∧ w.revokedForNewProperty = some true
+
+/-- 넓힌 술어는 앞의 `TaxpayerBreach`보다 좁다(위반이 더 많이 서지 않는다). -/
+theorem taxpayerBreach_of_E (w : World) (h : TaxpayerBreachE w) : TaxpayerBreach w := by
+  obtain ⟨hc, ⟨g, hg, hh, hs⟩, ht⟩ := h
+  refine ⟨hc, ⟨g, hg, ?_, hs⟩, ht⟩
+  rintro rfl
+  cases hh
+
+/-- 내세운 행위가 모두 그 자체로 해롭지 않은 것이면 신의칙 위반이 아니다. -/
+theorem no_taxpayerE_of_harmless (w : World) (h : ∀ g ∈ w.betrayalGrounds, g.harmless = true) :
+    ¬ TaxpayerBreachE w := by
+  rintro ⟨_, ⟨g, hg, hh, _⟩, _⟩
+  rw [h g hg] at hh
+  cases hh
+
+/-- 반례 시험: 다른 배신행위가 따로 있으면 위반이 설 수 있다. -/
+example : TaxpayerBreachE { World.base with
+    contradictory := True, betrayalGrounds := [.evasiveRegistration, .other], severe := fun _ => True,
+    trustWorthProtecting := True } :=
+  ⟨trivial, ⟨.other, by simp, rfl, trivial⟩, trivial⟩
+/-- 반례 시험: 개정법 시행 뒤의 결손처분에는 서지 않는다. -/
+example : ¬ WriteoffRetroBreach { World.base with writeoffOn := some 20000101, revokedForNewProperty := some true } := by
+  rintro ⟨⟨d, h, _, hlt⟩, _⟩; simp at h; subst h; exact absurd hlt (by decide)
+/-- 반례 시험: 새 재산이 이유라는 사실이 없으면 서지 않는다. -/
+example : ¬ WriteoffRetroBreach { World.base with writeoffOn := some 19980626 } := by
+  rintro ⟨_, h⟩; simp [World.base] at h
 
 /-! ## 법리를 정리로 -/
 

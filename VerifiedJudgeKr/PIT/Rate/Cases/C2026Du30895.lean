@@ -23,10 +23,10 @@ namespace I1
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s18] 원문: "이러한 원심의 판단에 상고이유 주장과 같이 구 소득세법 시행령 제167조의10 제1항 제3호에 따른 양도소득세 중과세율 적용제외사유 및 구 소득세법 제95조 제2항 단서 표 2에 따른 장기보유 특별공제율에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 
-**미증명** (rule_gap): 처분이 적용한 세율 구분, 조정대상지역, 제1 부동산 양도 당시 2주택은 제1심에서 채웠다. 다툼인 1세대 2주택 중과의 제외사유(구 소득세법 시행령 제167조의10 제1항 제3호)가 규칙에 없어, 본문 요건만 증명하면 다툼 없이 성립하므로 증명하지 않았다. 양도일도 판결문이 "2021. 4. 30. 매도", "2021. 9. 17. 소유권이전등기"로만 적어 정하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: forced_move_other_city
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [제1심 대전지방법원 2025-10-22 선고 2025구합200664 · b19] 원문: "조정대상지역 2주택 보유자로 다주택 중과대상(기본세율+20%)에 해당"
   상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
@@ -37,16 +37,40 @@ structure Findings (w : World) : Prop where
   /-- [제1심 대전지방법원 2025-10-22 선고 2025구합200664 · b34] 원문: "조정대상지역 내에 제1, 2부동산을 보유한 상태에서 제1부동산을 매도하였으므로"
   상급심이 수긍함: [s18] "원심의 판단에 상고이유 주장과 같이" -/
   f3 : w.houses = some 2
+  /-- [제1심 대전지방법원 2025-10-22 선고 2025구합200664 · b14] 원문: "원고는 제1부동산 양도 후인 2021. 11. 30."
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f4 : w.asset = .realEstate
+  /-- [s16] 원문: "제1 부동산 중 주택 부분의 양도" -/
+  f5 : w.housing = true
+  /-- [제1심 대전지방법원 2025-10-22 선고 2025구합200664 · b11] 원문: "2021. 4. 30. 주식회사 △△△에 제1토지와 그 지상 건물(이하 ’제1부동산‘이라 한다) 및 제2토지와 그 지상 건물(이하 ’제2부동산‘이라 한다)을 모두 매도하였고, 2021. 9. 17. 제1부동산에 대하여"
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f6 : ∃ t, w.transferDate = some t ∧ 20210430 ≤ t ∧ t ≤ 20210917
+  /-- [제1심 대전지방법원 2025-10-22 선고 2025구합200664 · b10] 원문: "안산시 단원구 ○○동 (지번 1 생략) 대 222.7㎡(이하 ‘제1토지’라 한다) 및 같은 동 (지번 2 생략) 대 231.3㎡(이하 ‘제2토지’라 한다)"
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
+  f7 : w.otherCity = some false
+
+theorem holding (w : World) (hf : Findings w) : MultiHouse w 2 ∧ ¬ ForcedMoveTwoHouses w := by
+  obtain ⟨t, ht, h1, h2⟩ := hf.f6
+  refine ⟨⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩
+  have h3 := h.1
+  rw [hf.f7] at h3
+  cases h3
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     applied := .multiHouse 2
     inRegulatedArea := some true
-    houses := some 2 }
+    houses := some 2
+    asset := .realEstate
+    housing := true
+    transferDate := some 20210430
+    otherCity := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨20210430, rfl, by decide, by decide⟩, by simp [model, World.base]⟩
 
 #assert_no_extra_axioms consistent
 

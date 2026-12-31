@@ -83,9 +83,7 @@
    "old_expect": "unlawful",
    "old_note": "원심은 납세고지서에 세액산출근거가 기재되지 않은 사실을 인정하면서도 지방세는 시가표준에 세율을 적용하면 바로 산출되는 단순한 것이어서 취소할 정도의 하자가 아니고, 부과처분 후인 1982.11.13. 산출근거 통지로 하자가 치유되었다고 판단. 대법원은 지방세법 제25조 제1항, 시행령 제8조가 강행규정이어서 산출근거가 기재되지 않은 납세고지는 위법하여 취소",
    "court_conclusion": "unlawful",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "치유 여부가 다투어졌다. 법리는 \"불복 여부 결정과 불복신청에 편의를 줄 수 있는 상당한 기간 안\"의 보완만 허용하는데, 소송 계속 중 보완이 그 기간을 지났다는 것은 이 사건에 대한 적용 판단이라 규칙으로 옮기지 않았다. 기재 누락까지만 부분 증명했다.",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
@@ -111,11 +109,16 @@
     "quote": "과세처분의 하자의 치유에 관한 법리를 오해하여 판결의 결과에 영향을 미친 위법이 있다"
    },
    "model": "suppliedDuringSuit := true\nmissing := [.basis]\nnoticeDate := some 19821113",
-   "partial": {
-    "goal": "Required w .basis ∧ .basis ∈ w.missing",
-    "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "late_supply"
+   ],
+   "goal": "LateSupplyUncured w",
+   "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1, hf.f2⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)",
+   "doctrines_used": [
+    "late_supply"
+   ],
+   "note": "치유 다툼 가운데 소송 계속 중 보정으로는 치유되지 않는다는 점을 증명한다. 앞서 보낸 서면 등 다른 치유 사유가 없다는 것까지 말하지는 않는다.",
+   "assessments": []
   }
  ]
 }

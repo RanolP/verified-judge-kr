@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 압류금지채권이 아니다
 [s10] 원문: "이 사건 예금채권이 압류금지채권이라는 재항고인의 위 주장을 배척한 원심의 조처는 위에 밝힌 법리에 따른 것으로서 정당하고"
-
-**미증명** (rule_gap): 순환: 예금채권이 학교법인의 기본재산이어서 압류가 금지되는가가 다툼의 핵심이다. 기본재산이 아니라는 값을 전제로 받으면 다툰 점의 결론을 받는 것이 된다. 법원의 다른 이유(사립학교법 제29조 등은 내부관계를 규율하는 단속규정이라 교비회계 예금의 압류를 막지 않는다)는 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "재항고인이 주식회사 충북은행 서원대학교 출장소에 가지고 있는 보통예금채권" -/
   f1 : w.kind = some .deposit
@@ -35,13 +33,13 @@ structure Findings (w : World) : Prop where
   f3 : w.ordered = some 19970201
   /-- [s6] 원문: "위 예금채권에 대한 채권압류 및 추심명령을 발한 사실" -/
   f4 : w.order = some .collect
+  /-- [s6] 원문: "위 예금채권이 이러한 기본재산에 해당한다고 볼 아무런 자료가 없으며" -/
+  f5 : w.basicShown = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.basicProperty ≠ some true → NotExempt w := by
-  intro h
-  exact .depositOld hf.f1 h (Or.inl ⟨_, hf.f2, by decide⟩)
+theorem holding (w : World) (hf : Findings w) : NotExempt w := by
+  exact ExemptScope.schoolDeposit hf.f1 hf.f5 (Or.inl ⟨_, hf.f2, by decide⟩)
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -49,10 +47,11 @@ def model : World :=
     kind := some .deposit
     filed := some 19970131
     ordered := some 19970201
-    order := some .collect }
+    order := some .collect
+    basicShown := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

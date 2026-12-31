@@ -107,6 +107,30 @@ inductive Disposer
   | trusteeUnauthorized
   deriving Repr, DecidableEq
 
+/-- 교환을 한 목적(사실). -/
+inductive ExchangePurpose
+  /-- 이웃한 토지를 합치기(합병·합필) 위하여. -/
+  | mergeParcels
+  /-- 이미 약정한 소유관계에 등기 명의를 맞추기 위하여. -/
+  | matchTitle
+  deriving Repr, DecidableEq
+
+/-- 양도 뒤에 생긴 사정(사실). -/
+inductive LaterEvent
+  /-- 물상보증인이 담보로 준 물건의 채무자에게 파산이 선고되었다. 구상권을 행사할 수 없게 되었는지는 말하지 않는다. -/
+  | debtorBankrupt
+  /-- 양도의 원인이 된 계약이 해제권의 행사로 해제되었다. -/
+  | contractRescinded
+  deriving Repr, DecidableEq
+
+/-- 같은 자산에 관하여 납세의무자가 이미 세금을 낸 소득의 종류(사실). -/
+inductive TaxedIncome
+  /-- 공동사업 등의 사업소득(종합소득세). -/
+  | business
+  /-- 그 자산의 양도소득. -/
+  | transferIncome
+  deriving Repr, DecidableEq
+
 structure World where
   date : Option Nat
   /-- 경매된 물건이 납세의무자의 소유였음(물상보증·상속 포함). -/
@@ -149,6 +173,26 @@ structure World where
   /-- 미정: 1999년 전의 주식 양도가 당시 과세대상(비상장주식·특정주식)에 든다. 요건을 옮기지 않아
   어느 쪽 결론도 내지 않으려고 둔 자리다. 판결의 전제(`Findings`, `Assessments`)에 쓰지 않는다. -/
   shareTaxableBefore1999 : Prop
+  -- 2027-01 규칙 추가에서 더한 원자 사실. 기본값은 모름(판결문이 말하지 않음)이다.
+  /-- 교환을 한 목적. -/
+  exchangePurpose : Option ExchangePurpose
+  /-- 주식을 팔면서, 발행법인의 이익이 정한 수준에 못 미치면 양도대금에 정한 비율의 수익금을 가산해 되사거나 상환하기로 약정했다. -/
+  returnGuarantee : Bool
+  /-- 그 매매의 대금을 모두 받고 명의개서까지 마쳤다. -/
+  saleCompleted : Bool
+  /-- 뒤에 그 사유가 생겨, 당초 양도대금에 수익금을 가산한 금액을 대금으로 되샀다. -/
+  boughtBackWithReturn : Bool
+  /-- 양도 뒤에 생긴 사정. -/
+  laterEvent : Option LaterEvent
+  /-- 이혼하면서 배우자에게서 위자료에 갈음하여 받은 주택이다. -/
+  gotAsAlimony : Bool
+  /-- 납세의무자가 그 주택을 취득한 날과 다시 판 날. -/
+  acquiredOn : Option Nat
+  resoldOn : Option Nat
+  /-- 구 시행령 제15조 제1항 단서 제3호: 거주기간의 제한을 받지 않는 부득이한 사유가 있다. -/
+  hardshipMove : Bool
+  /-- 같은 자산에 관하여 이미 세금을 낸 소득의 종류. -/
+  taxedAlready : Option TaxedIncome
 
 /-! ## 법령 규칙 -/
 
@@ -234,6 +278,43 @@ def Transfer (w : World) : Prop :=
 def TransferPre2011 (w : World) : Prop :=
   TransferMet w ∧ ¬ Undone w ∧ w.void = false ∧ ¬ TrustDefeats w
 
+/-! ## 2027-01 규칙 추가
+
+위의 정의는 바꾸지 않았다. 양도 요건(`TransferMet`)과 함께, 당사자가 양도를 부정하려고 든 사정이 양도를 없애지 못한다는 것을 말한다. -/
+
+/-- [법리 merge_exchange, 85누756 s8, 96누16704 s8] 교환의 목적이 토지를 합치는 데 있었다고 하여 실질적인 교환이 아니라고 할 수 없다.
+등기 명의를 맞추기 위한 교환인지는 이 규칙이 말하지 않는다. -/
+def MergeExchange (w : World) : Prop :=
+  w.form = some .exchange ∧ w.exchangePurpose = some .mergeParcels
+
+/-- [법리 guaranteed_buyback, 2013두12652 s12] 주식을 팔면서 투자금 회수와 수익을 보장하기로 약정했다가, 양도가 끝난 뒤 발행법인의 수익이
+줄어 당초 대금에 약정 수익금을 가산한 금액으로 되산 것은 별개의 매매다. 당초의 양도는 없어지지 않는다.
+매매가격이나 수량을 사후에 조정하기로 한 약정에는 쓰지 않는다(같은 판결 s13). -/
+def SeparateBuyback (w : World) : Prop :=
+  w.form = some .sale ∧ w.saleCompleted = true ∧ w.returnGuarantee = true ∧ w.boughtBackWithReturn = true
+
+/-- 양도 뒤의 사정이 양도소득세의 과세표준과 세액의 근거에 변동을 가져온다(국세기본법 제45조의2 제2항, 시행령 제25조의2).
+* 원인이 된 계약이 해제권의 행사로 해제되면 그렇다(시행령 제25조의2 제2호).
+* [법리 recourse_lost, 2020두53699 s13·s14, 85누968] 물상보증인의 구상권은 경매의 대가가 아니라 대위변제의 효과로 생기므로, 채무자의 파산 등으로
+  구상권을 행사할 수 없게 되어도 변동이 없다. 그러므로 파산이 선고되었으면 행사할 수 있는지와 관계없이 변동이 없다. -/
+def BasisMoved (w : World) : Prop :=
+  match w.laterEvent with
+  | some .contractRescinded => True
+  | some .debtorBankrupt => False
+  | none => False
+
+/-- [법리 own_exemption, 92누18191, 95누4599 s16·s18] 위자료로 받은 주택을 다시 판 것은 별개의 양도이고, 1세대 1주택 비과세 요건은 전 배우자와
+관계없이 받은 사람만을 기준으로 본다. 구 시행령 제15조 제1항(대통령령 제13540호): 3년 이상 거주(본문), 5년 이상 보유(단서 제2호),
+부득이한 사유(단서 제3호). 취득일부터 3년이 안 되어 팔았고 부득이한 사유가 없으면 어느 것도 갖추지 못한다.
+날짜는 `yyyymmdd`라서 3년은 30000을 더한 것이다. 문언을 확인한 1989. 8. 1.~1992. 12. 31. 양도에만 쓴다. -/
+def ResaleNotExempt (w : World) : Prop :=
+  w.gotAsAlimony = true ∧ w.hardshipMove = false ∧
+    ∃ a s, w.acquiredOn = some a ∧ w.resoldOn = some s ∧ s < a + 30000 ∧ 19890801 ≤ s ∧ s ≤ 19921231
+
+/-- [법리 separate_income, 83누665 s10·s11] 소득세법은 양도소득과 사업소득을 따로 나누어(구법 제4조 제1항 제1호·제3호) 각각 과세한다.
+같은 토지에 관하여 사업소득에 대한 종합소득세를 냈어도 그 토지의 양도소득이 두 번 과세되는 것은 아니다. -/
+def TaxedTwice (w : World) : Prop := w.taxedAlready = some .transferIncome
+
 /-- 모델을 만들 때의 바탕값. 사실이 아니다. -/
 def World.base : World where
   date := Option.none
@@ -259,5 +340,15 @@ def World.base : World where
   substantivelyGratuitous := False
   shamRescission := False
   shareTaxableBefore1999 := False
+  exchangePurpose := Option.none
+  returnGuarantee := false
+  saleCompleted := false
+  boughtBackWithReturn := false
+  laterEvent := Option.none
+  gotAsAlimony := false
+  acquiredOn := Option.none
+  resoldOn := Option.none
+  hardshipMove := false
+  taxedAlready := Option.none
 
 end VJK.PIT.Transfer

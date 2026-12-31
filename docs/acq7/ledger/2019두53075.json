@@ -202,7 +202,7 @@
    "set": "validation",
    "old_expect": "liable",
    "old_note": "용도폐지 정비기반시설의 무상양도는 무상승계취득이나 계약일을 상정할 수 없고 소유권변동시기가 법률(구 도시정비법 제65조 제4항)에 정해져 있어 그 전에는 사실상 취득이 없으므로, 취득시기는 준공인가 통지 시(2015. 8. 28.)라고 보았다. 사업시행인가일을 취득시기로 보아 제척기간이 도과했다는 원고 주장을 배척한 원심을 지지하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s30",
@@ -220,14 +220,44 @@
      "src": "s13",
      "quote": "원고에게 무상으로 양도되었다",
      "prop": "w.cause = .gift"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "이 사건 사업의 시행으로 용도가 폐지되는 대한민국 및 대구광역시 소유의 정비기반시설인 대구 수성구 (주소 2 생략) 외 16필지 구거 및 도로 합계 1,570㎡(이하 ‘이 사건 토지’라고 한다)는 원고에게 무상으로 양도되었다",
+     "prop": "w.timing = some .renewalFacility"
+    },
+    {
+     "name": "f4",
+     "src": "s29",
+     "quote": "원고가 이 사건 토지를 취득한 시기는 이 사건 사업이 준공인가되어 관리청에 준공인가통지를 한 때인 2015. 8. 28.임을 전제로",
+     "prop": "w.date = 20150828",
+     "note": "다툼이 된 취득일의 값(어느 날에 관한 주장인지)만 정한다. 그날 취득했다는 것은 f5와 규칙에서 끌어낸다"
+    },
+    {
+     "name": "f5",
+     "src": "s29",
+     "quote": "준공인가되어 관리청에 준공인가통지를 한 때인 2015. 8. 28.",
+     "prop": "w.completionNoticeDay = some 20150828",
+     "note": "준공인가와 고시가 2015. 8. 28.에 있었다는 인정사실(s11)과 같다"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "원고는 2015. 10. 26. 이 사건 토지에 대한 취득세, 지방교육세 및 농어촌특별세(이하 ‘취득세 등’이라고 한다)를 신고·납부하였다",
+     "prop": "w.assessedDay = some 20151026"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property\ncause := .gift",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 정비기반시설 무상양도의 취득시기(사업시행인가일 대 준공인가통지일)와 제척기간이다. 취득시기·제척기간 조문이 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "renewal_facility_time"
+   ],
+   "model": "subject := .property\ncause := .gift\ndate := 20150828\ntiming := some .renewalFacility\ncompletionNoticeDay := some 20150828\nassessedDay := some 20151026",
+   "same_case_doctrine": [
+    "renewal_facility_time"
+   ],
+   "goal": "AcquiredOn w w.date ∧ WithinPeriod w",
+   "proof": "have h : AcquiredOn w w.date := by\n  simp only [AcquiredOn, hf.f3, hf.f4]\n  exact hf.f5\nexact ⟨h, w.date, 20151026, h, hf.f6, by rw [hf.f4]; decide, by rw [hf.f4]; decide⟩"
   },
   {
    "id": "2019두53075-2",

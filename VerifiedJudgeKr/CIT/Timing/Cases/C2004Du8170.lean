@@ -21,22 +21,28 @@ namespace I2
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s12] 원문: "피고의 이 부분 법인세 부과처분은 적법하다고 판단"
-
-**미증명** (rule_gap): 귀속연도는 틀려도 익금·손금이 동액이라 과세표준이 같아 적법하다는 판단은 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "부외부채 8,833,750,000원이 누락되었다는 이유로 이를 손금에 산입" -/
-  f1 : w.item = .cost
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한" -/
+  a1 : w.wrongYearIncome = some 3533990000
+  /-- [s12] 원문: "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한" -/
+  a2 : w.wrongYearCost = some 3533990000
+
+theorem holding (w : World) (ha : Assessments w) : BaseUnaffected w := by
+  exact ⟨_, _, ha.a1, ha.a2, fun income cost => by omega⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .cost }
+    wrongYearIncome := some 3533990000
+    wrongYearCost := some 3533990000 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

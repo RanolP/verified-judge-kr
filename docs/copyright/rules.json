@@ -16,7 +16,9 @@
    "Infringes w .reproduction ∧ Infringes w .distribution",
    "Infringes w .reproduction ∧ TemporaryCopyExemptionInapplicable w",
    "UnlawfulAct w .performance",
-   "UnlawfulAct w .reproduction"
+   "UnlawfulAct w .reproduction",
+   "Infringes w .interactiveTransmission ∧ ExamExemptionInapplicable w",
+   "NotNewDerivativeRecord w"
   ],
   "noInfringe": [
    "CompilationRightNotInfringed w",
@@ -116,7 +118,10 @@
   "notJointWork": [
    "NotJointWork w"
   ],
-  "other": [],
+  "other": [
+   "NotSingleOffense w",
+   "OldRecordTransmissionRight w ∧ NoRentalRight w"
+  ],
   "undetermined": []
  },
  "weak_goals": [
@@ -135,7 +140,10 @@
   "SimilarByPhotographing w",
   "NotJointWork w",
   "NotSolePrincipal w",
-  "FalseAttributionPublication w"
+  "FalseAttributionPublication w",
+  "NotNewDerivativeRecord w",
+  "NotSingleOffense w",
+  "OldRecordTransmissionRight w ∧ NoRentalRight w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -210,7 +218,8 @@
   "obsceneContent",
   "principalInfringementOngoing",
   "similarPartsFromOriginal",
-  "copiedCoreVerbatim"
+  "copiedCoreVerbatim",
+  "recordCopyrightSubsists"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -261,7 +270,12 @@
   "Uses",
   "World",
   "LinkedImageNotDirectlyInfringed",
-  "NoOmissionAiding"
+  "NoOmissionAiding",
+  "ExamExemptionInapplicable",
+  "NotSingleOffense",
+  "OldRecordTransmissionRight",
+  "NoRentalRight",
+  "NotNewDerivativeRecord"
  ],
  "doctrines": {
   "prior_copy": {
@@ -559,6 +573,30 @@
    "sources": [
     "2004마639",
     "2013다58460"
+   ]
+  },
+  "exam_exemption_acts": {
+   "text": "2020. 8. 5. 전의 저작권법 제32조는 시험을 위한 복제(·배포)만 허용하고 전송은 허용하지 않는다(제8101호·제9625호 제32조, 제16933호로 공중송신 추가)",
+   "sources": []
+  },
+  "offense_per_work": {
+   "text": "저작재산권 침해는 저작물별로 별개의 죄이고, 상습성이 있어도 서로 다른 저작물에 대한 침해를 포괄일죄로 볼 수 없다",
+   "sources": [
+    "2011도1957",
+    "2011도12131"
+   ]
+  },
+  "old_record_rights": {
+   "text": "1987. 7. 1. 전에 공표된 음반은 종전 규정에 따라 저작물이고, 2000년 신설된 전송권은 인정되나 1994년 신설된 대여권은 인정되지 않는다(제3916호 부칙 제2조, 제6134호 제18조의2, 제4717호 부칙 제2항)",
+   "sources": [
+    "2022도2827",
+    "2013다56167"
+   ]
+  },
+  "digitized_record": {
+   "text": "아날로그 음반을 디지털화하면서 잡음 제거 등으로 실제 연주에 가깝게 한 정도로는 2차적저작물이 되지 않는다",
+   "sources": [
+    "2003다41555"
    ]
   }
  },

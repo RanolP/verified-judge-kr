@@ -22,21 +22,35 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s18] 원문: "신탁재산의 이전과 구별되는 재화의 공급이 별도로 존재한다고 볼 수 없다"
 
-**미증명** (rule_gap): 다툼은 분양대금 환급 때 원고→대한주택보증의 별도 공급이 있었는지다. '환급 사정만으로는 신탁재산 이전과 구별되는 별도 공급이 없다'는 법리(s10)가 규칙에 없다. 수탁자가 나중에 제3자에게 처분한 사실(actor=trustee)로 ¬Supplied를 보이면 다툼이 된 환급 시점의 거래를 말하지 못한다.
+이 판결이 스스로 세운 법리로 증명함: sale_guarantee_refund
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "이 사건 신탁계약을 체결한 다음" -/
+  /-- [s16] 원문: "이 사건 토지 위에 건축 중이던 미완성건물(이하 ‘이 사건 건물’이라 한다)" -/
   f1 : w.object = some .building
+  /-- [s15] 원문: "대한주택보증은 분양계약자들에게 이미 납부된 계약금과 중도금을 환급한 후" -/
+  f2 : w.cause = some .saleGuaranteeRefund
+  /-- [s12] 원문: "이 사건 토지에 관하여 대한주택보증 앞으로 신탁등기를 마쳐주었다" -/
+  f3 : w.guarantorHoldsTrust = some true
+  /-- [s16] 원문: "2011. 11. 10. 원고에게 2010년 1기분 부가가치세 5,449,141,280원을 경정·고지하는" -/
+  f4 : w.date < 20111110
+
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
+  exact not_supplied_of_by hf.f2 fun h => h.1 ⟨hf.f3, Nat.lt_trans hf.f4 (by decide)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .building }
+    object := some .building
+    cause := some .saleGuaranteeRefund
+    guarantorHoldsTrust := some true
+    date := 20100630 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

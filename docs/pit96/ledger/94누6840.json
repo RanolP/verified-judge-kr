@@ -147,47 +147,28 @@
     {
      "name": "f2",
      "src": "s16",
-     "quote": "이 사건 토지",
-     "prop": "w.asset = .realty"
+     "quote": "서로 인접하고 있는 토지의 점거부분을 같은 면적만큼씩 분할하여 각 점거자에게 교환 양도한 것으로서",
+     "prop": "w.exchange = true"
     },
     {
      "name": "f3",
-     "src": "s9",
-     "quote": "원고와 소외 주식회사 대구은행이 서로 그 경계를 침범하여 점거하고 있는 토지부분을 같은 면적만큼 분할하여 교환에 의하여 양도한 사실",
-     "prop": "w.transferredTo = .corporation"
-    },
-    {
-     "name": "f4",
-     "src": "m1",
-     "quote": "구 소득세법시행령 (1991.12.31. 대통령령 제13540호로 개정되기 전의 것) 제115조 제1항 제1호 (가)목",
-     "prop": "w.decreeBefore = some 13540"
-    },
-    {
-     "name": "f5",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.transferDate = none"
-    },
-    {
-     "name": "f6",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.assessDate = none"
+     "src": "s16",
+     "quote": "각 교환토지에 대한 시가감정을 하는 등 그것이 각 교환토지의 금전가치를 표준으로 하는 가치적 교환이 아닌",
+     "prop": "w.exchangeAppraised = some false",
+     "note": "시가감정 등 금전가치를 표준으로 삼는 절차를 밟지 않았다는 부분만 옮겼다. 실지양도가액을 파악할 수 없다는 판단은 전제로 받지 않았다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "plain_exchange",
     "ceiling"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 이 사건 양도가 가치적 교환이 아닌 단순한 교환이어서 실지양도가액을 파악할 수 없고, 따라서 기준시가 양도차익이 실지양도가액을 넘는지(세액 한도)를 심리하지 않아도 위법이 없다고 했다. '단순한 교환이면 실지양도가액을 파악할 수 없다'는 법리(92누14472)는 규칙에 없고(rules_notes: 교환의 실지양도가액), 단순한 교환이라는 사실을 담을 어휘도 없다. 판결문에는 이 사건의 실지양도가액을 확인할 수 없다고 직접 인정한 사실 구절이 없어(일반 법리 문장 s15에만 있다) w.transferPrice = none을 전제로 두지 않았다. 그래서 ¬ CeilingExceeded w도 증명하지 못한다. Lawful w에 필요한 양도일·법률 개정 표기(StdEra w)와 신고에 관한 구절도 없다.",
-   "partial": {
-    "goal": "Dec1996Off w",
-    "proof": "simp [Dec1996Off, Lacks, hf.f6, hf.f4]"
-   },
-   "model": "transferredTo := .corporation\ndecreeBefore := some 13540",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "exchange := true\nexchangeAppraised := some false",
+   "same_case_doctrine": [],
+   "goal": "¬ CeilingDue w",
+   "note": "단순한 교환이면 실지양도가액을 확인할 수 없다는 법리는 92누14472(s15가 참조), 96누860, 98두19841에도 있다. 기준시가 과세 자체의 적법(Lawful w)은 양도일이 없어 세우지 않았다.",
+   "proof": "exact fun h => h.2 ⟨hf.f2, hf.f3⟩"
   }
  ]
 }

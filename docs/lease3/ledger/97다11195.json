@@ -162,21 +162,33 @@
      "src": "s15",
      "quote": "경락인인 원고에게",
      "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "위 임대차보증금 80,000,000원에 대하여 배당요구를 하였고",
+     "prop": "w.demandedAll = true"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 피고가 대항요건과 확정일자를 갖춘 임차인이라고 보면서도, 우선변제권을 선택해 배당요구를 했고 순위에 따른 배당으로 보증금 전액을 배당받을 수 있으므로 경락인에게 보증금 반환 때까지 임대차의 존속을 주장할 수 없다고 했다(다만 배당표가 확정될 때까지는 명도를 거절할 수 있다고 하여 파기환송). 배당요구와 우선변제권 선택에 따른 대항의 제한은 규칙에 없다(OppDefeated의 네 사유 어디에도 들지 않는다). ¬ Opposable로 보더라도 소멸한 최선순위 권리의 등기일이 판결문에 없다.",
-   "partial": {
-    "goal": "w.leased = true ∧ Perfected w",
-    "proof": "obtain ⟨x, hx, hle⟩ := hf.f4\nexact ⟨hf.f1, 19940711, x, 19940711, hx, hf.f3, hle, Nat.le_refl _⟩"
-   },
-   "model": "deposit := some 80000000\nregistered := some 19940711\ndelivered := some 19940616\nrival := .auctionBuyer",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_⟩\n· rfl\n· rfl\n· rfl\n· exact ⟨19940616, rfl, by decide⟩\n· rfl",
-   "note": "목적물은 '이 사건 건물'로만 적혀 있어 premises를 옮기지 않았다. 임대인은 '명의수탁자'로 적혀 있는데 Lessor의 owner/nonOwner 가운데 어느 쪽인지 판결문이 말하지 않아 옮기지 않았다. 입주일은 '같은 달 16.까지 … 지급하고 입주하여 같은 해 7. 11. 주민등록을 마쳤다'에서 주민등록일(1994. 7. 11.) 이전이라는 것만 옮겼다('16.까지'가 보증금 지급만 꾸미는지 입주까지 꾸미는지 문장으로 정해지지 않는다. 모델의 1994. 6. 16.은 임의 값). [검토] 대항요건을 갖췄다는 것은 인도일·주민등록일 사실(f3, f4)에서 끌어낼 수 있어 판단 전제(Perfected w)를 지웠다. s11의 배당이의소송 패소 확정 인정은 대법원이 증거 없는 사실오인이라고 했으므로(s17) 쓰지 않았다. 법원의 결론에는 배당표 확정 때까지 명도를 거절할 수 있다는 부분이 덧붙어 있으나 쟁점(보증금 반환 때까지 임대차 존속 주장)의 결론은 부정이다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "그 순위에 따른 배당이 실시될 경우 보증금 80,000,000원 전액을 배당받을 수 있음을 알 수 있으므로",
+     "prop": "w.payable = some 80000000"
+    }
+   ],
+   "doctrines_used": [
+    "full_payment_no_residual"
+   ],
+   "status": "proved",
+   "model": "deposit := some 80000000\nregistered := some 19940711\ndelivered := some 19940616\nrival := .auctionBuyer\ndemandedAll := true\npayable := some 80000000",
+   "note": "[약한 목표] \"보증금 반환 때까지 임대차의 존속을 주장할 수 없다\"는 부분만 증명했다. 법원은 배당표가 확정될 때까지는 명도를 거절할 수 있다고 하여 파기환송했고, 목표는 그 유예를 말하지 않는다. a1(전액을 배당받을 수 있었다)은 법원이 기록과 관계 법령으로 본 순위 판단이라 판단 전제로 받았다. 전액 배당이 가능한 때에 관한 법리는 이 판결(s13)의 것이다.",
+   "same_case_doctrine": [
+    "full_payment_no_residual"
+   ],
+   "goal": "NoResidual w",
+   "proof": "exact ⟨hf.f5, hf.f6, 80000000, 80000000, hf.f2, ha.a1, Nat.le_refl _⟩"
   }
  ]
 }

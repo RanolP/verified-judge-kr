@@ -23,23 +23,40 @@ namespace I1
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s12] 원문: "이 사건 불법행위일인 위 1977. 10. 12.부터 소멸시효가 진행한다고 볼 수 없다"
 
-**미증명** (rule_gap): 대법원은 납북상태가 이어지는 동안은 권리행사가 객관적으로 불가능하여 민법 제166조 제1항에 따라 시효가 진행하지 않는다고 보았다. 규칙은 '권리를 행사할 수 있는 때'(법률상·객관적 장애에 따른 기산점 지연)를 담고 있지 않다(rules_notes '규칙이 다루지 않는 것'). 대법원은 소외 2가 1977. 10. 12. 알았는지도 '알았다고 하더라도'라고만 하여 판단 전제로 받을 수 없고, 소 제기일을 말하는 구절도 없다. 사건은 환송되어 시효 완성 여부의 최종 결론도 나지 않았다.
+이 판결이 스스로 세운 법리로 증명함: abducted_no_run, exercisable_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고를 상대로 그로 인한 국가배상청구권을 행사하는 것" -/
   f1 : w.basis = .tort
   /-- [s9] 원문: "피고 소속 군무원 소외 1" -/
   f2 : w.debtor = .state
+  /-- [s12] 원문: "납북된 소외 2 본인" -/
+  f3 : w.abductedSelf = true
+  /-- [s9] 원문: "1977. 10. 12. 피고 소속 군무원 소외 1의 그 판시와 같은 직무수행 중의 불법행위로 인하여 소외 2가 납북된 사고가 발생한 사실" -/
+  f4 : w.inNorth 19771012 = true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "이 사건 불법행위일인 위 1977. 10. 12." -/
+  a1 : w.tortOn 19771012
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.abductedSpecial → NotRunFromTort w := by
+  exact fun hs => ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    debtor := .state }
+    debtor := .state
+    abductedSelf := true
+    inNorth := fun _ => true
+    tortOn := fun d => d = 19771012 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

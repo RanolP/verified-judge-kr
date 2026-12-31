@@ -238,6 +238,25 @@ structure World where
   disputable : Prop
   /-- [평가] 최저임금액에 미달하는 임금을 지급한다는 인식이 있다(고의). -/
   knew : Prop
+  -- 2027-01에 더한 필드. 모르면 none(평가는 False)이다.
+  /-- 원심이 단축 합의가 탈법행위인지 판단하면서, 종전 소정근로시간에 주휴시간을 더한 시간으로 최저임금 준수 여부를 견주었다. -/
+  evasionTestHoliday : Option Bool := none
+  /-- 다투지 않은 노사 합의가 정한 1주 소정근로시간(분). 기준근로시간 안인지는 묻지 않는다. -/
+  agreedWeekMin : Option Nat := none
+  /-- (원심이) 적용한 월 소정근로시간. 0.1시간 단위(191.2시간이면 1912). -/
+  assertedMonthDeci : Option Nat := none
+  /-- 기본급 없이 판매액·생산고에 비율을 곱해 임금을 정했다(수당은 있을 수 있다). -/
+  commissionOnly : Option Bool := none
+  /-- 근로계약에서 정한 임금산정 기준기간(개월). 월급제이면 1. -/
+  payTermMonths : Option Nat := none
+  /-- 퇴직 전에 실제로 지급된(종전 기준의) 임금으로 계산한 퇴직금(원). -/
+  severanceByPaid : Option Nat := none
+  /-- 같은 기간의 임금을 최저임금법에 따라 지급되어야 할 금액으로 하여 계산한 퇴직금(원). -/
+  severanceByLaw : Option Nat := none
+  /-- 원심이 형평 등을 이유로 위 금액의 몇 %만 인정했는지. 줄이지 않았으면 100. -/
+  severancePct : Option Nat := none
+  /-- [평가] 근로시간의 파악이 어렵다(시행령 제4조). -/
+  hoursUnclear : Prop := False
 
 /-! ## 적용 시기 -/
 
@@ -542,6 +561,42 @@ def NoIntent (w : World) : Prop := w.disputable
 `¬ NoIntent`를 요건으로 두면 판결문이 말하지 않은 세계에서 저절로 서므로 두지 않았다. -/
 def Offense (w : World) : Prop := OwesGap w ∧ w.knew
 
+/-! ## 2027-01에 더한 규칙
+
+기존 정의의 뜻은 바꾸지 않았다. 각 규칙은 다툰 점 하나만 정한다. -/
+
+/-- [법리] 2023다237460, 2023다292955 s17: 2018. 12. 31.까지의 기간에 관해서는, 단축 합의가 탈법행위로서 무효인지 판단하려고
+최저임금과 견줄 때에도 (미달 여부를 판단할 때와 같이) 주휴시간을 뺀 소정근로시간으로 나눈다. 주휴시간을 더해 견준 것은 틀렸다.
+"특별한 사정이 없는 한"이고, 합의의 효력 자체는 말하지 않는다. -/
+def EvasionTestWrong (w : World) : Prop := EraIs w .old ∧ w.evasionTestHoliday = some true
+
+/-- 1주 소정근로시간(분)을 1년 평균 1개월의 시간으로 바꾸어 0.1시간 단위로 반올림한 값(`weekToMonth`와 같은 식). -/
+def monthDeci (weekMin : Nat) : Nat :=
+  let h := weekToMonth weekMin
+  (20 * h.num + 60 * h.den) / (2 * 60 * h.den)
+
+/-- 적용한 월 소정근로시간이, 합의한 1주 소정근로시간을 1년 평균으로 환산한 값과 같다(시행령 제5조 제1항 제3호). 2018. 12. 31.까지는
+주휴수당에 관련된 시간을 더하지 않는다([법리] 2006다64245). 1주 시간이 기준근로시간(1주 40시간)을 넘는지는 정하지 않는다. -/
+def MonthHoursConfirmed (w : World) : Prop :=
+  EraIs w .old ∧ ∃ k m, w.agreedWeekMin = some k ∧ w.assertedMonthDeci = some m ∧ monthDeci k = m
+
+/-- 고시된 시간급 최저임금액을 그대로 적용할 수 없고 생산고 또는 업적의 일정단위로 정한 금액을 적용해야 한다: 제5조 제3항,
+시행령 제4조(2004년 판의 문언을 확인했다). 임금이 도급제와 비슷한 형태이고 근로시간의 파악이 어려운 경우만 옮겼다("그 밖에 적합하지
+아니하다고 인정될 때"는 뺐다). 그런 근로자에게 적용할 금액이 따로 고시되지 않았어도 시간급 고시를 그대로 쓰지 못한다는 점은
+조문이 직접 말하지 않고 [법리] 2004다48836 s19~s26이다. 금액은 정하지 않는다. -/
+def NoticeRateOff (w : World) : Prop := w.commissionOnly = some true ∧ w.hoursUnclear
+
+/-- 미달 여부를 1개월 단위로(매월 지급된 임금으로) 견준다. [법리] 2004다48836 s44~s47: 매시간이 아니라 근로계약에서 정한
+임금산정 기준기간의 평균으로 견주고, 그 기간은 특별한 사정이 없는 한 1개월을 넘지 못한다. 1개월보다 짧은 기간은 다루지 않는다. -/
+def ComparedMonthly (w : World) : Prop := ∃ n, w.payTermMonths = some n ∧ 1 ≤ n
+
+/-- [법리] 2012다70388 s11·s12·s14: 퇴직금은 퇴직 전 3개월의 평균임금으로 산정하고(근로기준법 제34조, 근로자퇴직급여 보장법 제8조.
+강행규정, 2002다51555), 특례조항에 따른 최저임금에 미달하는 임금을 받아온 근로자이면 지급되어야 할 미지급액을 넣은
+평균임금으로 산정한다. 형평 등을 이유로 그 금액을 줄일 수 없다. 평균임금이 통상보다 현저히 적거나 많은 예외(2009다99396)는
+특례조항에 따른 임금이라는 것만으로는 해당하지 않는다(s16). `workFrom`~`workTo`는 평균임금 산정기간이다. -/
+def SeveranceCutWrong (w : World) : Prop :=
+  TaxiRule w ∧ ∃ p l c, w.severanceByPaid = some p ∧ w.severanceByLaw = some l ∧ w.severancePct = some c ∧ p < l ∧ c < 100
+
 /-! ## 기본 세계 -/
 
 /-- 아무것도 인정하지 않은 세계. 판례 파일의 모델은 여기서 필드를 바꿔 만든다. -/
@@ -780,6 +835,31 @@ example : let h := hourlySum .old [⟨.day, 40000, 480, 0⟩, ⟨.month, 348000,
 /-- 미달해도 고의를 인정한 구절이 없으면 죄가 서지 않는다. -/
 example : ¬ Offense { World.base with worker := True, wage := some (.parts []) } := by
   simp [Offense, World.base]
+
+/-- 2027-01에 더한 규칙: 아무것도 모르는 세계에서는 어느 것도 서지 않는다. -/
+example : ¬ EvasionTestWrong World.base ∧ ¬ MonthHoursConfirmed World.base ∧ ¬ NoticeRateOff World.base ∧
+    ¬ ComparedMonthly World.base ∧ ¬ SeveranceCutWrong World.base := by
+  simp [EvasionTestWrong, MonthHoursConfirmed, NoticeRateOff, ComparedMonthly, SeveranceCutWrong, World.base]
+
+/-- 2019. 1. 1.부터의 기간이면 주휴시간을 더해 견준 것이 틀렸다고 하지 않는다. -/
+example : ¬ EvasionTestWrong { World.base with evasionTestHoliday := some true, workFrom := some 20190101, workTo := some 20191231 } := by
+  simp [EvasionTestWrong, EraIs, World.base]
+
+/-- 1주 44시간은 월 191.2시간, 40시간은 173.8시간이다. 220시간은 맞지 않는다. -/
+example : monthDeci (44 * 60) = 1912 ∧ monthDeci (40 * 60) = 1738 := by decide
+example : ¬ MonthHoursConfirmed { World.base with statedEra := some .old, agreedWeekMin := some 2640, assertedMonthDeci := some 2200 } := by
+  simp [MonthHoursConfirmed, monthDeci, weekToMonth]
+
+/-- 성과급만 받아도 근로시간의 파악이 어렵다는 판단이 없으면 고시된 시간급을 물리치지 않는다. -/
+example : ¬ NoticeRateOff { World.base with commissionOnly := some true } := by simp [NoticeRateOff, World.base]
+
+/-- 특례조항 시행 전의 기간이거나 줄이지 않았거나 미달이 없었으면 서지 않는다. -/
+private def retired (d p c : Nat) : World :=
+  { World.base with taxi := some true, region := some .city, workFrom := some d, workTo := some 20101124,
+                    severanceByPaid := some p, severanceByLaw := some 14942417, severancePct := some c }
+example : ¬ SeveranceCutWrong (retired 20100630 2230769 65) ∧ ¬ SeveranceCutWrong (retired 20100825 2230769 100) ∧
+    ¬ SeveranceCutWrong (retired 20100825 14942417 65) := by
+  simp [SeveranceCutWrong, retired, TaxiRule, taxiFrom]
 
 end Tests
 

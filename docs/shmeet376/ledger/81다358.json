@@ -127,15 +127,32 @@
     "src": "s14",
     "quote": "원고들이 피고 회사의 실질적 주주가 아니라는 이유만으로 이 사건 소를 제기할 이익이 없다고 한 원심조치는"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "이 사건 무효확인을 구하는 주주총회의 결의",
+     "prop": "w.suitKind = some .declare"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "이 사건 무효확인을 구하는 주주총회의 결의에 의하여 그 직을 박탈당한 이사로서 이 사건 청구를 하고 있음이 명백",
+     "prop": "w.removedByThis = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "원고들이 실질적 주주인지는 채증법칙 위반·심리미진으로 파기되어 정해지지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "무효이거나 존재하지 않는 결의로 이사직을 해임당한 자는 주주인지와 관계없이 무효·부존재확인을 구할 수 있다는 법리가 규칙에 없다. StandingOk는 취소의 소의 원고적격이고, NoInterest는 후임 임원 선임의 경우만 다룬다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "removed_may_sue"
+   ],
+   "model": "suitKind := some .declare\nremovedByThis := some true",
+   "note": "주주인지(s13)는 채증법칙 위반으로 파기되어 옮기지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "removed_may_sue"
+   ],
+   "goal": "RemovedMaySue w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩"
   },
   {
    "id": "81다358-2",
@@ -147,15 +164,50 @@
     "src": "s15",
     "quote": "과거의 사실확인을 구하는 것으로서 소의 이익이 없다고 한 원심판시는"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "원고들의 이 사건 주주총회결의 무효확인 청구도",
+     "prop": "w.suitKind = some .declare"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "해산되기 이전에 이미 임기가 만료되어 버린 임원의 선임결의",
+     "prop": "w.matter = some .directorElection"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "피고 회사는 1966.3.25 존립기간 만료로 인하여 당연히 해산되었다는 사실",
+     "prop": "w.dissolvedBy = some .term"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "피고 회사의 청산인 선임결의의 무효를 다투는 청구가 포함되어 있어",
+     "prop": "w.liquidatorClaim = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "원고들의 이 사건 주주총회결의 무효확인 청구도 피고 회사의 주주 또는 이사로서",
+     "prop": "w.claimsAs = some [.shareholder, .director]"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "해산 전에 임기가 끝난 임원의 선임결의라도 그 이사가 청산인이 될 지위에 관련되면 확인의 이익이 있다는 법리(청산법인, 제386조)가 규칙에 없다. 새 결의로 후임이 선임되었는지 등 NoInterest의 사실도 적혀 있지 않다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "liquidator_office"
+   ],
+   "model": "suitKind := some .declare\nmatter := some .directorElection\ndissolvedBy := some .term\nliquidatorClaim := some true\nclaimsAs := some [.shareholder, .director]",
+   "note": "해산의 사실(s12)은 원심이 확정했고 대법원도 해산법인임을 전제로 판단했다(s15). 법리는 91다22131 s8이 다시 적었다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "liquidator_office"
+   ],
+   "goal": "LiquidatorInterest w",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩"
   }
  ]
 }

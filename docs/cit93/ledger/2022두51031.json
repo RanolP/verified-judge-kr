@@ -333,26 +333,34 @@
     },
     {
      "name": "f3",
-     "src": "s27",
-     "quote": "선박으로 화물을 운송하는 사업",
-     "prop": "w.asserted = .seaTransport"
+     "src": "s20",
+     "quote": "구 법인세법 제93조 제11호 (차)목의 국내원천 기타소득에 해당한다는 취지로",
+     "prop": "w.asserted = .other",
+     "note": "원심이 과세 근거로 든 소득 구분((차)목)이다. 그 판단은 파기되었고 여기서는 다투어진 구분이 무엇인지만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "매출수익이 원고가 영위하는 자동차해상운송사업 등에서 발생한 사실을 인정한",
+     "prop": "w.shippingIncome = true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "shipsForeignCargo := true\nallDomesticProven := false\nasserted := .seaTransport",
+   "doctrines_used": [
+    "shipping_not_other"
+   ],
+   "model": "asserted := .other\nshipsForeignCargo := true\nshippingIncome := true",
    "conclusion": {
     "src": "s35",
     "quote": "원심판단에는 구 법인세법 제91조 제1항, 제93조의 국내원천소득의 구분"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원심은 매출 전부를 (차)목 기타소득으로 보았고 대법원은 그 근거로도 전부를 국내원천으로 볼 수 없다고 했다. 규칙에는 국제운송업 소득이 (차)목에 들지 않는다는 법리가 없어, 선박운송 구분만으로 증명하면 그 다툼 없이 성립한다. partial은 제5호 경로만 부정한다.",
-   "partial": {
-    "goal": "¬ TransportSource w",
-    "proof": "simp [TransportSource, hf.f1, hf.f2]"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "shipping_not_other"
+   ],
+   "goal": "¬ ShippingAllSource w",
+   "proof": "rintro ⟨_, h | h⟩\n· simp [TransportSource, hf.f1, hf.f2] at h\n· rw [hf.f1] at h; cases h.2",
+   "note": "매출수익 전부를 국내원천소득으로 볼 수 없다는 것까지다. 국내 선적분이 얼마인지, 상호면세 공제의 증명책임은 말하지 않는다(파기환송). (차)목 부분의 규칙은 이 판결의 법리(s26)에서 왔다."
   }
  ]
 }

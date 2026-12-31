@@ -248,7 +248,9 @@
    "old_expect": "lawful",
    "old_note": "제45조의5 제2항 제2호 거래의 증여일인 '거래를 한 날'은 해당 재산의 양도일로서 대금을 청산한 날이라고 보아, 잔금 지급·소유권이전등기일인 2019. 5. 17.을 증여일로 본 원심 전제를 지지하였다. 토지 시가를 제1차 담보신탁계약상 수익권증서 발행금액 324억 원과 임대보증금 1억 원을 합한 325억 원으로 보아 200억 원에 양도한 것이 저가양도",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "settlement_date"
+   ],
    "conclusion": {
     "src": "s40",
     "quote": "이러한 원심의 판단은 정당하다"
@@ -263,16 +265,25 @@
     {
      "name": "f2",
      "src": "s12",
+     "quote": "2019. 4. 10. 소외 1 회사에 이를 200억 원에 매도하고",
+     "prop": "w.saleToCorp = true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
      "quote": "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며",
-     "prop": "w.giftDate = some 20190517"
+     "prop": "w.settledOn = some 20190517"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "제45조의5 제2항 제2호 거래의 증여일이 대금청산일인지, 담보신탁 수익권 금액으로 시가를 평가할 수 있는지, 중복조사인지가 쟁점이다. 증여일 판단과 재산평가 규칙이 없다.",
-   "model": "basis := some .specificCorpDeemed\ngiftDate := some 20190517",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .specificCorpDeemed\nsaleToCorp := true\nsettledOn := some 20190517",
+   "same_case_doctrine": [
+    "settlement_date"
+   ],
+   "goal": "DeemedSaleDate w 20190517",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
+   "note": "증여일이 매매계약일(4. 10.)이 아니라 대금청산일이라는 것만 증명했다. 수익권 금액으로 한 시가 평가와 중복조사의 다툼은 목표에 없다."
   }
  ]
 }

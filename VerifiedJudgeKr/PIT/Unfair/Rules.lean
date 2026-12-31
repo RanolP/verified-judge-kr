@@ -154,6 +154,9 @@ structure World where
   methodReasonable : Prop
   /-- [평가] 양도소득세를 부당하게 감소시키기 위한 증여다. -/
   giftToAvoid : Prop
+  -- 순자산가액(2027-01에 더함)
+  /-- 비상장주식의 보충적 평가에서 그 법인의 순자산가액이 부수(-)일 때 그것을 0원으로 볼 수 있는지가 문제 됐다(무엇이 문제 됐는지만 말한다). -/
+  negativeNetAsset : Option Bool := none
 
 /-! ## 대상 소득: 구 법 제55조 제1항, 법 제41조 제1항, 제101조 제1항 -/
 
@@ -304,6 +307,14 @@ def ValuationDefective (w : World) : Prop :=
   -- 시행령 제167조 제5항 → 상속세및증여세법 제60조 제3항: 보충적 평가는 시가를 산정하기 어려울 때만
   (w.usedMethod = some .supplementary ∧ ∃ m ∈ w.comparables, w.comparableFit m)
 
+/-! ## 순자산가액의 하한 (2027-01에 더함) -/
+
+/-- 순자산가액이 0원 이하이면 0원으로 본다는 규정(상속세및증여세법 시행령 제55조 제1항, 대통령령 제21292호)이 적용된다.
+2009. 2. 4. 시행이고 부칙 제3조는 "이 영 시행 후 최초로 비상장주식을 평가하는 분부터" 적용한다고 정한다.
+[법리] 평가기준일(양도일)이 시행 뒤인 경우를 말한다. 그 전의 양도에 대한 과세처분이 시행 뒤에 있었어도 적용되지 않는다(2014두44847 s62·s66).
+규정이 없던 때에는 부수를 0원으로 볼 수 없다(같은 판결 s61). -/
+def NetAssetFloor (w : World) : Prop := ∃ d, w.actDate = some d ∧ 20090204 ≤ d
+
 /-! ## 기본값 -/
 
 def World.base : World where
@@ -336,5 +347,12 @@ def World.base : World where
   marketHardToFind := False
   methodReasonable := True
   giftToAvoid := False
+
+/-! ## 2027-01에 더한 규칙의 반례 시험 -/
+
+/-- 시행일 앞뒤. -/
+example : NetAssetFloor { World.base with actDate := some 20090204 } := ⟨20090204, rfl, by decide⟩
+example : ¬ NetAssetFloor { World.base with actDate := some 20090203 } := by
+  rintro ⟨d, hd, h⟩; cases hd; exact absurd h (by decide)
 
 end VJK.PIT.Unfair

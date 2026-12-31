@@ -142,16 +142,32 @@
      "src": "s13",
      "quote": "위 대지에 관하여 위 각 근저당권이 설정되었음이 명백하여",
      "prop": "w.asset = .land"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "1986.3.7.부터 7.16.까지 사이에 위 대지에 관하여 위 각 근저당권이 설정되었음이 명백하여",
+     "prop": "∃ d, w.pledge = some (.setOn d) ∧ 19860307 ≤ d"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "피고가 위 대지의 상속재산으로서의 가액을 평가함에 있어서 위 각 근저당권이 담보하는 채권의 최고액을 기준으로 한 것",
+     "prop": "w.claimUsed = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 구 상속세법 제9조 제4항, 시행령 제5조의2 제2호·제3호(공동저당권·근저당권이 설정된 재산의 평가 특례)의 적용이다. 법원은 근저당권이 상속개시(1984. 10. 21.) 뒤인 1986. 3. 7.~7. 16.에 설정되었으므로 특례의 대상이 아니라고 했다. 규칙은 이 특례를 옮기지 않았고, World에는 근저당권 설정일·채권최고액을 적을 필드가 없으며, 평가방법(market·supplementary)으로는 채권최고액 기준 평가를 나타낼 수 없다.",
-   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19841021\nasset := .land",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl⟩",
-   "note": "s12·s13은 원심의 이유 모순을 지적하면서 원심이 적법하게 확정한 사실에 터잡아 결론을 유지한 판단 문장이다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19841021\nasset := .land\npledge := some (.setOn 19860307)\nclaimUsed := true",
+   "note": "s12·s13은 원심의 이유 모순을 지적하면서 원심이 적법하게 확정한 사실에 터잡아 결론을 유지한 판단 문장이다. 근저당권이 여럿이어서 가장 이른 설정일의 하한만 적었다.",
+   "same_case_doctrine": [
+    "pledge_at_base"
+   ],
+   "goal": "PledgeMisused w",
+   "proof": "obtain ⟨d, hd, h1⟩ := hf.f5\nrefine ⟨hf.f6, fun h => ?_⟩\nrefine not_pledged_of_later hd ?_ h.1\nrw [hf.f3]\nexact Nat.lt_of_lt_of_le (by decide) h1",
+   "doctrines_used": [
+    "pledge_at_base"
+   ]
   }
  ]
 }

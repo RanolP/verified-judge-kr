@@ -71,6 +71,18 @@ structure World where
   depositForfeited : Bool
   claimDate : Option Date
   litigationFinal : Option Date
+  -- 2027-01 규칙 추가(사실 필드)
+  /-- 받은 이자가, 앞선 과세기간의 총수입금액 계산에서 시행령 제51조⑦에 따라 회수금을 원금에 먼저 충당하여 빼 두었던 이자다
+  (그렇게 계산되었다는 사실이다. 채권이 회수불능이라는 평가는 말하지 않는다). -/
+  interestSetAside : Bool
+  /-- 이자를 가집행선고부 판결에 따른 강제집행의 배당으로 받았다. -/
+  byProvisionalExec : Bool
+  /-- 빌려준 원금. -/
+  principal : Option Won
+  /-- 회수 당시까지 생긴 이자채권의 금액. -/
+  interestClaim : Option Won
+  /-- 배당·변제로 회수한 금액(비용의 몫을 빼지 않은 금액). -/
+  recovered : Option Won
   -- 평가적 원시 술어
   /-- `d`가 청산·등기·사용수익 가운데 가장 먼저다. -/
   firstEvent : Date → Prop
@@ -79,6 +91,8 @@ structure World where
   legalBar : Prop
   /-- 채권(대금)의 회수불능이 객관적으로 명백하게 되어 소득의 실현가능성이 전혀 없게 되었다. -/
   uncollectible : Prop
+  /-- 원리금 채권의 일부만 회수되었고, 회수 당시를 기준으로 나머지 채권의 회수불능이 객관적으로 명백하다. -/
+  restUncollectible : Prop
 
 def World.base : World where
   year := none
@@ -99,10 +113,16 @@ def World.base : World where
   depositForfeited := false
   claimDate := none
   litigationFinal := none
+  interestSetAside := false
+  byProvisionalExec := false
+  principal := none
+  interestClaim := none
+  recovered := none
   firstEvent := fun _ => True
   disputeReasonable := True
   legalBar := False
   uncollectible := True
+  restUncollectible := True
 
 def InYear (w : World) (d : Date) : Prop := w.year = some (Date.year d)
 
@@ -145,6 +165,11 @@ inductive Ref (w : World) : Date → Prop
       (hlt : d < q) : Ref w d
   /-- 시행령 제45조 9의2호 단서: 이자지급일의 약정이 없으면(`dueDate = none`) 이자지급일. -/
   | interestNoDue (d) (hi : w.item = .loanInterest) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
+  /-- 시행령 제45조 9의2호 단서의 뒷부분: 제51조⑦에 따라 총수입금액에서 뺐던 이자를 지급받는 경우에는 그 지급일.
+  [법리 provisionalDividend] 가집행선고부 판결에 따라 배당받은 것도 그날 지급받은 것이다. 뒤에 판결이 취소되어 반환할 수 있어도
+  같다(2008두20871의 원심 a56이 말한 법리를 대법원이 s13에서 받아들였다). 제51조⑦은 1999년 과세기간부터 있다. 다투어지지 않는 보통의 변제는 여기에 옮기지 않았다. -/
+  | provisionalDividend (d) (hi : w.item = .loanInterest) (hs : w.interestSetAside = true)
+      (hx : w.byProvisionalExec = true) (h : w.received = some d) (hv : 19990101 ≤ d) : Ref w d
   /-- 시행령 제48조 10호: 어음 만기일. -/
   | discount (d) (hi : w.item = .discount) (h : w.noteDue = some d) : Ref w d
   /-- 시행령 제48조 5호: 용역 완료일·인도일. -/
@@ -184,6 +209,16 @@ def Attributed (w : World) : Prop := ∃ d, Ref w d ∧ InYear w d
 
 /-- 기준일이 다른 과세기간이거나, [법리 uncollectible](비영업대금은 시행령 제51조⑦)에 따라 과세할 수 없다. -/
 def NotAttributed (w : World) : Prop := (∃ d, Ref w d ∧ OutYear w d) ∨ w.uncollectible
+
+/-- [법리 principalFirst] 원리금 채권의 일부만 회수되고 나머지의 회수불능이 객관적으로 명백하면, 민법의 변제충당과 관계없이 회수금에서
+원금을 먼저 빼고 남는 금액 `n`의 한도에서만 이자소득이 있다(97누10369 s8. 원금에 못 미치면 이자소득이 없다는 부분은 91누3420도 같다).
+비용의 몫은 빼지 않으므로 `n`은 상한이다. -/
+def RealizedInterest (w : World) (n : Won) : Prop :=
+  w.item = .loanInterest ∧ w.restUncollectible ∧ ∃ p r, w.principal = some p ∧ w.recovered = some r ∧ n = max 0 (r - p)
+
+/-- 이자소득으로 실현된 금액이 이자채권의 금액보다 적다: 회수금을 이자에 먼저 충당해 이자채권 전부를 이자소득으로 과세할 수 없다. -/
+def InterestReduced (w : World) : Prop :=
+  ∃ n i, RealizedInterest w n ∧ w.interestClaim = some i ∧ n < i
 
 def Upheld (w : World) : Prop := (w.disp = true ∧ Attributed w) ∨ (w.disp = false ∧ NotAttributed w)
 

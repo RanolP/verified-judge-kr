@@ -19,7 +19,10 @@
    "Chargeable w ∧ ¬ RecoveryPremised w",
    "Chargeable w ∧ ¬ Voided w",
    "Chargeable w ∧ ¬ ReplacedRep w",
-   "ActualDividend w"
+   "ActualDividend w",
+   "GrossAmountProper w",
+   "RevenueDespiteBreach w ∧ BookingOutflow w",
+   "¬ RetainedIncomeDeductible w ∧ ¬ OfficialViewPossible w"
   ],
   "unlawful": [
    "NominalDebtRetention w",
@@ -50,7 +53,10 @@
   "¬ DividendAllowed w",
   "DeemingBarred w",
   "¬ PersonalDisposalAllowed w",
-  "ActualDividend w"
+  "ActualDividend w",
+  "GrossAmountProper w",
+  "RevenueDespiteBreach w ∧ BookingOutflow w",
+  "¬ RetainedIncomeDeductible w ∧ ¬ OfficialViewPossible w"
  ],
  "conclusion_ko": {
   "lawful": "처분(과세)을 적법하다고 보았다",
@@ -72,7 +78,8 @@
   "overpriced",
   "foreknew",
   "related",
-  "otherDeemedRep"
+  "otherDeemedRep",
+  "keptInside"
  ],
  "rule_predicates": [
   "Insider",
@@ -100,7 +107,13 @@
   "PersonalDisposalAllowed",
   "BenefitIncome",
   "DeemingBarred",
-  "ReplacedRep"
+  "ReplacedRep",
+  "GrossAmountProper",
+  "BorrowedRevenue",
+  "RevenueDespiteBreach",
+  "FiledAsOutflow",
+  "RetainedIncomeDeductible",
+  "OfficialViewPossible"
  ],
  "doctrines": {
   "omitted_sales": {
@@ -260,6 +273,36 @@
    "text": "사외유출액의 귀속자가 제3자로 밝혀지면 귀속불분명이 아니므로 대표자 상여로 할 수 없다",
    "sources": [
     "91누4133"
+   ]
+  },
+  "gross_amount": {
+   "text": "매출누락액은 대응경비가 밝혀졌어도 특별한 사정이 없으면 원가상당액을 포함한 전액이 사외유출된 것으로 본다",
+   "sources": [
+    "82누471",
+    "83누381",
+    "85누556"
+   ]
+  },
+  "invalid_cause_income": {
+   "text": "과세소득은 경제적으로 이득을 지배·관리·향수하면 족하고 원인관계가 적법·유효해야 하는 것은 아니다",
+   "sources": [
+    "79누188",
+    "81누136",
+    "83누123",
+    "91누5303"
+   ]
+  },
+  "form_instruction": {
+   "text": "신고서 서식 작성요령은 행정규칙이어서 그에 따라 기타 사외유출로 적었어도 유출되지 않은 금액은 유보소득에서 뺄 수 없다",
+   "sources": [
+    "2001두403"
+   ]
+  },
+  "rule_not_statement": {
+   "text": "조세법령의 규정내용과 행정규칙 자체는 과세관청의 공적 견해 표명이 아니다",
+   "sources": [
+    "88누8937",
+    "2001두403"
    ]
   }
  },

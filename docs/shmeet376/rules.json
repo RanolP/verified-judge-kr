@@ -15,7 +15,14 @@
    "NonexistGround w",
    "Void w",
    "NoticeLate w",
-   "QuorumFail w"
+   "QuorumFail w",
+   "StrayMeeting w ∧ Uncured w",
+   "NoHolderMeeting w ∧ Uncured w",
+   "MajorHolderOmitted w",
+   "HoldoverRemoval w",
+   "ActingDefect w",
+   "ProxyRefusal w",
+   "PoolOverLimited w"
   ],
   "no_defect": [
    "Cured w",
@@ -25,41 +32,62 @@
    "¬ NoticeLate w",
    "NoticeInTime w",
    "QuorumMet w",
-   "¬ QuorumFail w"
+   "¬ QuorumFail w",
+   "OmissionHarmless w",
+   "Continuation w",
+   "ChairReplaced w ∧ QuorumMet w",
+   "EnjoinedQuorum w",
+   "ClassVoteOutside w",
+   "Cured w ∧ RightsKept w"
   ],
   "suit_ok": [
    "Timely w ∧ StandingOk w",
    "Timely w",
    "StandingOk w",
-   "¬ NoInterest w"
+   "¬ NoInterest w",
+   "RegisterStanding w",
+   "RemovedMaySue w",
+   "LiquidatorInterest w"
   ],
   "suit_barred": [
    "TimeBarred w",
    "FiledLate w",
    "StandingBad w",
    "NoInterest w",
-   "WrongDefendant w"
+   "WrongDefendant w",
+   "ClaimFails w ∧ ¬ w.renameRefused",
+   "ClaimFails w",
+   "NoTrace w",
+   "Reconfirmed w",
+   "NoOfficeLeft w",
+   "BenefitRejected w .wealthOfOwned"
   ],
   "vote_blocked": [
    "VoteBarred w",
-   "VoteBlocked w"
+   "VoteBlocked w",
+   "ProxyPaperLacking w"
   ],
   "vote_allowed": [
    "¬ VoteBarred w",
    "¬ VoteBlocked w",
    "¬ CrossHeld w",
    "BlockWaived w",
-   "¬ OverAuditorCap w"
+   "¬ OverAuditorCap w",
+   "PoolClauseVoid w",
+   "ProxyNotAcquisition w"
   ],
   "convene_ok": [
    "ConveneRequisites w ∧ ¬ ConveneRefused w",
    "ConveneRequisites w",
-   "MinorityShare w"
+   "MinorityShare w",
+   "RegisterMinority w",
+   "EitherRoute w ∧ ¬ SecuritiesRoute w"
   ],
   "convene_refused": [
    "ConveneRefused w",
    "¬ ConveneRequisites w",
-   "¬ MinorityShare w"
+   "¬ MinorityShare w",
+   "AgendaBarred w"
   ],
   "removal_liable": [
    "RemovalDamages w",
@@ -83,7 +111,8 @@
   "pay_ok": [
    "PayFixed w",
    "¬ PayBarred w",
-   "¬ Covered w"
+   "¬ Covered w",
+   "PayFloor w"
   ],
   "outside": [],
   "undetermined": []
@@ -125,7 +154,30 @@
   "Cancelable w",
   "¬ PayBarred w",
   "¬ VoteBarred w",
-  "WrongDefendant w"
+  "WrongDefendant w",
+  "MajorHolderOmitted w",
+  "ActingDefect w",
+  "ProxyRefusal w",
+  "PoolOverLimited w",
+  "OmissionHarmless w",
+  "Continuation w",
+  "ChairReplaced w ∧ QuorumMet w",
+  "EnjoinedQuorum w",
+  "ClassVoteOutside w",
+  "Cured w ∧ RightsKept w",
+  "RegisterStanding w",
+  "RemovedMaySue w",
+  "LiquidatorInterest w",
+  "ClaimFails w",
+  "BenefitRejected w .wealthOfOwned",
+  "ProxyPaperLacking w",
+  "PoolClauseVoid w",
+  "ProxyNotAcquisition w",
+  "RegisterMinority w",
+  "EitherRoute w ∧ ¬ SecuritiesRoute w",
+  "AgendaBarred w",
+  "PayFloor w",
+  "NoOfficeLeft w"
  ],
  "conclusion_ko": {
   "defect": "결의에 하자(취소·부존재·무효 사유)가 있다",
@@ -158,7 +210,10 @@
   "incapable",
   "competenceLost",
   "graveMisconduct",
-  "payForOffice"
+  "payForOffice",
+  "renameRefused",
+  "ratifyDefective",
+  "gapReasonable"
  ],
  "rule_predicates": [
   "dayNum",
@@ -216,7 +271,43 @@
   "NotSetBy",
   "NoStatutoryBasis",
   "PayFixed",
-  "PayBarred"
+  "PayBarred",
+  "Unregistered",
+  "NoCert",
+  "CapacityFails",
+  "ClaimFails",
+  "RegisterStanding",
+  "OmissionHarmless",
+  "HolderStands",
+  "MajorHolderOmitted",
+  "NoTrace",
+  "Reconfirmed",
+  "OfficerMatter",
+  "NoOfficeLeft",
+  "LiquidatorInterest",
+  "RemovedMaySue",
+  "IndirectInterest",
+  "BenefitRejected",
+  "StrayMeeting",
+  "NoHolderMeeting",
+  "Continuation",
+  "ChairReplaced",
+  "ActingDefect",
+  "ClassVoteOutside",
+  "HoldoverRemoval",
+  "ProxyRefusal",
+  "ProxyPaperLacking",
+  "ProxyNotAcquisition",
+  "RightsKept",
+  "EnjoinedQuorum",
+  "PoolClauseVoid",
+  "cappedSum",
+  "PoolOverLimited",
+  "RegisterMinority",
+  "SecuritiesRoute",
+  "EitherRoute",
+  "AgendaBarred",
+  "PayFloor"
  ],
  "doctrines": {
   "whole_meeting": {
@@ -257,6 +348,7 @@
    "text": "대부분의 주주에게 통지하지 않은 총회의 결의는 부존재한다",
    "sources": [
     "78다1269",
+    "92다40952",
     "2018다261322"
    ]
   },
@@ -378,6 +470,185 @@
    "sources": [
     "2004다25123",
     "2020다245552"
+   ]
+  },
+  "register_entry": {
+   "text": "주식을 남에게서 취득한 사람은 자기의 청구에 따라 주주명부에 명의개서를 하지 않으면 회사에 주주권을 주장하지 못한다. 명의개서청구가 부당하게 지연·거절되었다는 등의 극히 예외적인 사정이 있으면 다르다",
+   "sources": [
+    "2015다248342",
+    "90다6774",
+    "2017다231980"
+   ]
+  },
+  "register_presumed": {
+   "text": "주주명부에 주주로 올라 있으면 주주로 추정되고, 주주권을 부인하는 쪽이 이름만 빌려주었다는 것을 증명해야 한다",
+   "sources": [
+    "84다카2082",
+    "2007다51505"
+   ]
+  },
+  "prior_register": {
+   "text": "취득의 증명 없이 한 명의개서가 적법하지 않으면 바로 앞의 적법한 주주명부에 적힌 주주가 주주권을 행사한다",
+   "sources": [
+    "2018다261322",
+    "2024다321829"
+   ]
+  },
+  "register_collateral": {
+   "text": "담보로 주식을 양도받은 사람도 주주명부상 주주이면 주주권을 행사하고 회사는 이를 부인할 수 없다",
+   "sources": [
+    "92다84",
+    "2015다248342",
+    "2020마5263"
+   ]
+  },
+  "creditor_interest": {
+   "text": "회사의 채권자는 결의가 그 권리나 법적 지위를 구체적으로 침해하고 직접 영향을 미치는 때에만 부존재확인을 구할 이익이 있다",
+   "sources": [
+    "76다878",
+    "79다2267",
+    "91다45141"
+   ]
+  },
+  "no_trace": {
+   "text": "결의의 존재나 외관을 인정할 징표가 없으면 그 부존재확인을 구할 이익이 없다",
+   "sources": [
+    "92다32876",
+    "2018다261322"
+   ]
+  },
+  "reconfirmed": {
+   "text": "새 총회가 종전 결의를 추인하거나 같은 안건을 다시 결의했으면, 새 결의에 하자가 있다는 등의 특별한 사정이 없는 한 종전 결의를 다툴 이익이 없다(2017다260902는 원문 미확인, 2024다222861 s9의 인용. 같은 취지의 2014다19462는 재개발 창립총회 사건)",
+   "sources": [
+    "2017다260902",
+    "2014다19462",
+    "2024다222861"
+   ]
+  },
+  "liquidator_office": {
+   "text": "해산 전 임원 결의를 다투는 이익은 청산인이 될 지위에 관한 것이다. 이사가 청산인이 되는 해산이면 이익이 있을 수 있고, 법원의 재판으로 해산되어 법원이 청산인을 선임하면 없다",
+   "sources": [
+    "81다358",
+    "91다22131"
+   ]
+  },
+  "removed_may_sue": {
+   "text": "다투는 결의로 이사직에서 해임된 사람은 주주인지와 관계없이 그 부존재·무효확인을 구할 수 있다",
+   "sources": [
+    "4294민상525",
+    "66다980",
+    "82다카957",
+    "81다358"
+   ]
+  },
+  "economic_interest": {
+   "text": "주주는 회사의 재산관계에 사실상·경제상의 이해관계만 가진다. 주주로 있을 뿐인 회사의 재산이 느는 것은 부존재확인을 구할 법률상 이익이 아니다",
+   "sources": [
+    "2000마7839",
+    "2015다66397"
+   ]
+  },
+  "stray_meeting": {
+   "text": "소집통지한 총회가 열리지 못했거나 산회된 뒤 새 소집절차나 연기·속행의 결의 없이 일부 주주만 모여 한 결의는 부존재한다",
+   "sources": [
+    "92다28235",
+    "63다670"
+   ]
+  },
+  "no_holder_meeting": {
+   "text": "주주의 출석 없이 주주 아닌 사람들만 모여 한 결의는 부존재한다",
+   "sources": [
+    "79다71",
+    "87다카2316",
+    "93다61338"
+   ]
+  },
+  "continuation": {
+   "text": "속행 결의에 따라 같은 안건을 상당한 기간 안에 이어서 다룬 계속회는 당초의 회의와 동일성이 있어 따로 소집절차가 필요 없다",
+   "sources": [
+    "87다카3200"
+   ]
+  },
+  "chair_replaced": {
+   "text": "의안을 다 다루지 않았는데 의장이 주주들의 의사에 반해 스스로 퇴장하면 남은 주주들이 임시의장을 뽑아 한 결의도 적법하다",
+   "sources": [
+    "83도748",
+    "2001다12973"
+   ]
+  },
+  "acting_convenes": {
+   "text": "직무대행자가 이사회의 구성을 바꾸는 안건이나 제374조의 특별결의사항으로 총회를 소집하는 것은 상무가 아니어서 법원의 허가 없이 소집해 한 결의는 취소사유가 있다",
+   "sources": [
+    "2006다62362"
+   ]
+  },
+  "class_vote_outside": {
+   "text": "종류주주총회의 결의가 없는 것은 정관변경이 효력을 내지 못하는 사유일 뿐 정관변경을 결의한 주주총회결의의 하자가 아니다",
+   "sources": [
+    "2004다44575_44582"
+   ]
+  },
+  "holdover_removal": {
+   "text": "임기만료 뒤 이사의 권리의무를 행사하는 퇴임이사는 제385조 제1항의 해임대상이 아니다",
+   "sources": [
+    "2020다285406"
+   ]
+  },
+  "proxy_extra_paper": {
+   "text": "회사가 위임장에 더해 요구한 서류가 없다는 이유로 대리권을 부정할 수 없다. 위임장의 진정이나 위임의 사실을 증명할 수 있어야 한다",
+   "sources": [
+    "2005다22701",
+    "2003다29616"
+   ]
+  },
+  "proxy_original": {
+   "text": "대리권을 증명하는 서면은 원본이어야 하고 특별한 사정이 없는 한 사본은 아니다",
+   "sources": [
+    "94다34579",
+    "2003다29616"
+   ]
+  },
+  "proxy_fax": {
+   "text": "팩스를 통하여 출력된 위임장도 성질상 원본이 아니다",
+   "sources": [
+    "2003다29616"
+   ]
+  },
+  "proxy_not_acquisition": {
+   "text": "특정 총회에 한정해 개별 안건의 의견을 표시하게 하여 의결권을 위임받은 것에는 제342조의3의 통지의무가 유추적용되지 않는다",
+   "sources": [
+    "2001다12973"
+   ]
+  },
+  "rights_kept": {
+   "text": "주주권은 법정사유로만 잃고 특약이나 포기의 의사표시만으로 잃지 않으며, 특별한 사정이 없는 한 그 행사가 제한되지도 않는다(행사의 제한 부분은 2002다54691)",
+   "sources": [
+    "99다14808",
+    "2002다54691"
+   ]
+  },
+  "enjoined_vote": {
+   "text": "의결권행사금지 가처분을 어긴 의결권 행사도 본안에서 피보전권리가 없음이 확정되면 유효하다",
+   "sources": [
+    "2009다3920"
+   ]
+  },
+  "pool_clause": {
+   "text": "1주 1의결권은 강행규정이고, 최대주주가 아닌 주주와 그 특수관계인 등의 주식을 합산해 감사 선임의 의결권을 제한하는 정관조항은 무효다",
+   "sources": [
+    "2009다51820"
+   ]
+  },
+  "code_route_kept": {
+   "text": "구 증권거래법 제191조의13 제5항은 상법 제366조의 적용을 배제하지 않는다. 6월 보유 요건을 못 갖춘 주주도 제366조의 요건으로 소집을 청구할 수 있다",
+   "sources": [
+    "2003다41715"
+   ]
+  },
+  "pay_floor": {
+   "text": "정관이 이사의 퇴직금의 하한을 구체적으로 정했으면 회사는 총회의 지급규정이나 결의가 없다는 이유로 그 하한의 범위에서 지급을 거절할 수 없다",
+   "sources": [
+    "2022다223273"
    ]
   }
  },

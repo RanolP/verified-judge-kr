@@ -398,29 +398,26 @@
     },
     {
      "name": "f3",
-     "src": "s11",
-     "quote": "뜸을 놓아 구(灸) 시술행위를 하였다",
-     "prop": "w.actor = some .self",
-     "note": "주어는 s9의 \"원고는\"이다"
+     "src": "s62",
+     "quote": "원고는 침사로서의 자격만 있을 뿐 구사로서의 자격이 없을 뿐",
+     "prop": "w.quasiMedic = some .acupuncturist",
+     "note": "가진 자격이 침사 하나라는 것까지 이 구절이 말한다"
     },
     {
      "name": "f4",
      "src": "s11",
-     "quote": "2008. 6. 18. 위 시술소를 방문한",
-     "prop": "w.actDate = some 20080618"
+     "quote": "해당 경혈에 쑥으로 0.3㎝의 뜸을 놓아 구(灸) 시술행위를 하였다",
+     "prop": "w.quasiAct = some .moxa"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 침사에게 의료법 제27조 제1항이 적용되는지, 뜸 시술이 침사의 자격 밖인지가 다투어졌고, 이를 받는 술어 beyondLicense는 법원의 결론 그대로다. 침사·구사(의료유사업자)의 자격과 의료인 규정 준용(제81조)도 규칙에 없다. 또 처분이 든 제4호(delegate)의 규칙은 무자격자에게 시킨 경우만 담고 있어, 자신이 면허 밖의 행위를 한 이 사건은 beyondLicense를 받아도 서지 않는다.",
-   "partial": {
-    "goal": "OwnAct w",
-    "proof": "exact Or.inl hf.f3"
-   },
-   "model": "dispDate := some 20080918\nground := some .delegate\nactor := some .self\nactDate := some 20080618",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "dispDate := some 20080918\nground := some .delegate\nquasiMedic := some .acupuncturist\nquasiAct := some .moxa",
+   "same_case_doctrine": [],
+   "goal": "QuasiBeyond w",
+   "proof": "exact ⟨.acupuncturist, .moxa, hf.f3, hf.f4, by decide⟩",
+   "note": "자격 밖의 의료행위라는 위반만 증명했다. 처분이 든 제66조 제1항 제4호는 \"하게 한 때\"를 말해, 자신이 한 행위가 그 호에 드는지는 증명하지 않았다. 정당행위(사회상규) 여부도 보지 않았다."
   },
   {
    "id": "2008구합48374-2",

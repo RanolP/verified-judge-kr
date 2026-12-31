@@ -280,16 +280,38 @@
      "src": "m2",
      "quote": "구 도시계획법",
      "prop": "w.law = some .old"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "서울특별시장이 오랜 기간에 걸쳐 사업시행기간을 연장 변경하는 과정에서",
+     "prop": "w.approverOffice = some .governor"
+    },
+    {
+     "name": "f3",
+     "src": "s22",
+     "quote": "이 사건에서와 같이 행정청이 아닌 자에 대한 도시계획사업시행허가의 변경이나 실시계획 변경인가에 대한",
+     "prop": "w.implementerOffice = some .nonAgency"
+    },
+    {
+     "name": "f4",
+     "src": "m2",
+     "quote": "구 도시계획법(1993. 3. 6. 법률 제4541호로 개정되기 전의 것)",
+     "prop": "w.lawBefore = some 4541"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "law := some .old",
-   "note": "시행허가 변경·실시계획 변경인가의 승인과 고시 권한은 서울특별시장에게 위임돼 있으므로 권한 없는 처분이 아니다(대법원이 s23에서 수긍). \"위법하지 않다\"는 결론에는 허용 목표가 없다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "인가 권한의 위임과 무권한의 흠은 규칙에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "delegated_to_governor"
+   ],
+   "status": "proved",
+   "model": "law := some .old\nlawBefore := some 4541\napproverOffice := some .governor\nimplementerOffice := some .nonAgency",
+   "note": "시행허가 변경·실시계획 변경인가의 승인과 고시 권한은 서울특별시장에게 위임돼 있으므로 권한 없는 처분이 아니다(대법원이 s23에서 수긍). \"위법하지 않다\"는 결론에는 허용 목표가 없다. 권한이 있다는 것만 증명했다(약한 목표). 도시철도사업계획이 아니라 도시계획사업이라 도시계획법이 적용된다는 것은 s22의 원심 판단이고 s23이 정당하다고 했다. 옛 시행령 제6조 제1항의 원문은 확인하지 못했고 두 판결의 설시에 따랐다.",
+   "same_case_doctrine": [
+    "delegated_to_governor"
+   ],
+   "goal": "ApproverCompetent w",
+   "proof": "exact ⟨hf.f1, ⟨4541, hf.f4, by decide, by decide⟩, hf.f2, Or.inr hf.f3⟩"
   }
  ]
 }

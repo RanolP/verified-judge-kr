@@ -227,20 +227,30 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "용도변경이 성사될 경우에는 당초 약정한 1,460억 6,500만 원을 기준으로",
+     "quote": "용도변경이 성사될 경우에는 당초 약정한 1,460억 6,500만 원을 기준으로 매매대금 액수를 사후정산하여 확정하기",
      "prop": "w.item = .asset"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "2004. 12. 28. 이 사건 부지에 대한 용도변경이 사실상 불가능한 상황으로 일단락된 이상",
+     "prop": "w.conditionMet = some false"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s20",
     "quote": "원심의 판단에 상고이유의 주장과 같이 매매대금의 익금 귀속"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "조건부 잔여 대금은 발생 자체가 불확정이라는 판단이다. 조건 불성취 자산대금의 귀속 규칙이 없고 기준일도 없다.",
-   "model": "item := .asset",
-   "same_case_doctrine": []
+   "model": "item := .asset\nconditionMet := some false",
+   "same_case_doctrine": [],
+   "goal": "Outside w",
+   "proof": "exact Or.inr (.conditionPending (.inl hf.f1) hf.f2)",
+   "doctrines_used": [
+    "exercisableYear"
+   ],
+   "note": "실제로 받은 1,100억 원 외의 나머지 매매대금에 관한 것이다. 이전자금 110억 원(s19)은 말하지 않는다. 나머지 대금이 용도변경을 조건으로 한다는 것은 원심이 해석한 약정의 내용이고 대법원이 수긍했다."
   },
   {
    "id": "2011두1245-4",

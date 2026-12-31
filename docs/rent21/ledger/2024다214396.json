@@ -388,23 +388,26 @@
      "quote": "국토교통부장관으로부터 위와 같은 지정을 받은 적이 없음을 알 수 있다",
      "prop": "w.publicOperator = some false",
      "note": "지정을 받은 적이 없다는 사실만 옮겼다. 지방공사이면 곧 공공주택사업자인지는 다툰 평가라 받지 않았다."
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "원고는 2017. 6. 30. 피고 1 회사와 ‘원고가 피고 1 회사에 이 사건 임대주택을 매도하는’ 매매계약",
+     "prop": "w.basis = some (.saleDated 20170630)"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 매각은 분양전환이 아니어서 basis에 적을 날이 없고, 적용 법이 다툰 점이라 적용 조문을 받으면 순환이다. 국토교통부장관의 지정을 받지 않았다는 사실에서 매각일(2017. 6. 30.)에 시행되던 규율이 옛 임대주택법(2008년 법)이라는 데까지만 증명했다.",
-   "model": "publicBuilt := some true\ndutyYears := some 10\nsaleDate := some 20170630\npublicOperator := some false",
+   "status": "proved",
+   "model": "publicBuilt := some true\ndutyYears := some 10\nsaleDate := some 20170630\npublicOperator := some false\nbasis := some (.saleDated 20170630)",
    "same_case_doctrine": [
     "operator_designated"
    ],
    "doctrines_used": [
     "operator_designated"
    ],
-   "partial": {
-    "goal": "lawAt w 20170630 = some .act2008",
-    "proof": "simp [lawAt, hf.f4]"
-   }
+   "goal": "Governs w .act2008",
+   "proof": "simp [Governs, basisLaw, lawAt, hf.f5, hf.f4]",
+   "note": "부칙(법률 제13499호) 제6조 제1항·제2항 제2호와 날짜로 정해진다. 다툰 점(공공주택사업자인지)은 국토교통부장관의 지정이 없었다는 사실로 옮겼다. 그 사실로 판단해야 한다는 해석은 이 판결의 것이다."
   },
   {
    "id": "2024다214396-2",

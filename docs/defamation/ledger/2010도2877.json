@@ -128,24 +128,34 @@
    "old_expect": "notGuilty",
    "old_note": "해명 요구에 대한 답변 차원에서 한 발언으로 명예훼손 고의를 인정할 수 없다며 무죄로 한 원심을 수긍.",
    "court_conclusion": "notGuilty",
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s13",
-     "quote": "명예훼손의 고의가 있음을 인정할 수 없다",
-     "prop": "¬ w.intent"
+     "quote": "피고인에게 그와 같은 말을 한 적이 있는지 그리고 그에 관한 증거가 있는지 해명을 요구하였고",
+     "prop": "w.askedIfTrue"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "피고인은 이에 대한 답을 하는 차원에서 이 부분 공소사실 기재와 같은 발언을 하였던 것으로 보이며",
+     "prop": "w.saidInAnswer"
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s13",
     "quote": "원심의 위와 같은 조치는 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[판단만으로 닫힘] 다툼인 '고의' 부정 판단만으로 닫힌다.",
-   "model": "intent := False",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "askedIfTrue := True\nsaidInAnswer := True",
+   "same_case_doctrine": [],
+   "goal": "¬ G307Fact w ∧ ¬ G307False w",
+   "doctrines_used": [
+    "answer_to_question"
+   ],
+   "proof": "simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2]",
+   "note": "s13의 원심 인정을 이 법원이 수긍했다(\"원심의 위와 같은 조치는 정당하고\"). 고의 부정은 전제로 받지 않고 83도1017·2008도6515의 법리로 끌어냈다. 뒤의 2021도17744 s12는 같은 법리를 \"인정하기 어려울 수 있고\"로 조금 약하게 적었다."
   }
  ]
 }

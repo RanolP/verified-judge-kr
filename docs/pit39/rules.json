@@ -15,13 +15,15 @@
   "unlawful": [
    "Struck w",
    "Attributed w",
-   "NotAttributed w"
+   "NotAttributed w",
+   "InterestReduced w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "Attributed w",
-  "NotAttributed w"
+  "NotAttributed w",
+  "InterestReduced w"
  ],
  "conclusion_ko": {
   "lawful": "처분(귀속 판단)이 적법하다",
@@ -33,7 +35,8 @@
   "firstEvent",
   "disputeReasonable",
   "legalBar",
-  "uncollectible"
+  "uncollectible",
+  "restUncollectible"
  ],
  "rule_predicates": [
   "InYear",
@@ -43,7 +46,9 @@
   "Attributed",
   "NotAttributed",
   "Upheld",
-  "Struck"
+  "Struck",
+  "RealizedInterest",
+  "InterestReduced"
  ],
  "doctrines": {
   "disputedClaim": {
@@ -80,6 +85,19 @@
    "text": "주식매수선택권은 행사한 때 소득이 확정된다",
    "sources": [
     "2007두5172"
+   ]
+  },
+  "provisionalDividend": {
+   "text": "가집행선고부 판결에 따라 배당받은 이자의 수입시기는 배당받은 날이다. 뒤에 판결이 취소되어 반환할 수 있다는 사정은 영향이 없다",
+   "sources": [
+    "2008두20871"
+   ]
+  },
+  "principalFirst": {
+   "text": "원리금 채권의 일부만 회수되고 나머지의 회수불능이 객관적으로 명백하면, 민법의 변제충당과 관계없이 회수금에서 원금을 먼저 빼고 남는 금액의 한도에서만 이자소득이 있다",
+   "sources": [
+    "97누10369",
+    "91누3420"
    ]
   }
  },

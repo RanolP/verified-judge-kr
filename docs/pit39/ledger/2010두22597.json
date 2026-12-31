@@ -142,7 +142,7 @@
    "assessments": [],
    "status": "unproved",
    "unproved_kind": "rule_gap",
-   "unproved_reason": "대법원은 판결 확정 전에는 공탁금 권리자로 인정받을 수 없었다는 이유를 들었다. 이를 담은 생성자가 없고, disputedClaim의 요건(분쟁이 명백히 부당하지 않음)은 판결문에 없어 전제로 받지 않았다.",
+   "unproved_reason": "대법원은 판결 확정 전에는 공탁금 권리자로 인정받을 수 없었다는 이유로 판결 확정일을 귀속시기로 보았다. 일반 법리(s9)는 관리·지배, 객관화 정도, 납세자금 확보시기를 함께 고려하는 종합 판단이고, 판결 확정일에 귀속된다는 말은 이 사건 적용 문장(s13·s14)에만 있어 규칙으로 만들지 않았다(참조한 2010두9372는 원문 미확인, 같은 내용의 시행령 제162조 제1항 제7호 단서는 2015. 2. 3. 신설이라 이 사건에 적용되지 않는다). disputedClaim의 요건(분쟁이 명백히 부당하지 않음)은 판결문에 없어 전제로 받지 않았다.",
    "model": "item := Item.capital\nlitigationFinal := some 20100513\ndisp := true\nyear := some 2004",
    "same_case_doctrine": []
   }

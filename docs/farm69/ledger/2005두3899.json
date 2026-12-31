@@ -283,11 +283,11 @@
     {
      "name": "f3",
      "src": "a15",
-     "quote": "경산시장은 1998. 4. 13. 이 사건 주택지조성사업에 관한 환지계획 인가 및 환지예정지를 지정하여",
-     "prop": "w.provisional = some 19980413",
+     "quote": "경산시장은 1998. 4. 13. 이 사건 주택지조성사업에 관한 환지계획 인가 및 환지예정지를 지정하여 같은 달 20. 이를 공고한 후 1999. 4. 30.에 이르러 환지계획변경을 인가하고",
+     "prop": "w.replotActs = [.designated 19980413, .planAmended 19990430]",
      "accepted": {
       "how": "undisturbed",
-      "note": "원심 인정사실(a11 다툼이 없거나 인정). 상고는 지정일의 법리만 다투었고 기각됨(s11)"
+      "note": "원심 인정사실(a11 다툼이 없거나 인정). 상고는 지정일의 법리만 다투었고 기각됨(s8, s11)"
      }
     },
     {
@@ -305,13 +305,14 @@
    "doctrines_used": [
     "provisional_date"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원심에서 당초 환지예정지 지정일(1998. 4. 13.), 양도일(2002. 4. 10.)을 가져왔다. 다툼은 지정일이 당초 지정일인지 환지계획 변경인가일(1999. 4. 30.)인지인데, 이를 고르는 규칙은 없고 provisional 필드의 설명('(처음) 지정된 날')에 답이 들어 있다. 당초 지정일을 그 필드에 적으면 Excluded w가 나오지만 다툼의 답을 필드 배정으로 정하는 것이라 증명으로 세지 않았다(사람이 정할 것).",
-   "model": "basis := .stta69\ndecreeBefore := some 17829\nprovisional := some 19980413\ntransferDate := some 20020410",
+   "status": "proved",
+   "model": "basis := .stta69\ndecreeBefore := some 17829\nreplotActs := [.designated 19980413, .planAmended 19990430]\ntransferDate := some 20020410",
    "same_case_doctrine": [
     "provisional_date"
-   ]
+   ],
+   "goal": "ExcludedByFirstDesignation w",
+   "proof": "refine ⟨19980413, ⟨by simp [hf.f3], ?_⟩, 19980413, 20020410, rfl, hf.f4, ?_⟩\n· intro e he\n  simp [hf.f3] at he\n  exact Nat.le_of_eq he.symm\n· have hb : w.basis = .stta69 := hf.f1\n  have _ := hf.f2\n  simp only [hb]\n  decide",
+   "note": "1998. 4. 13. 지정이 농지 외의 토지로의 지정이라는 점은 주택지조성사업의 환지예정지이고(a15) 대지로 환지된 것(a12)에서 읽었다. 원심은 지정의 효력이 공고일(1998. 4. 20.)에 생겼다고 보았는데(a32) 어느 날로 세어도 3년이 지났다. 판결은 \"특별한 사정이 없는 한\"이라고 했고, 그런 사정이 없다는 구절은 없어 약한 목표로 적는다."
   }
  ],
  "lower_sources": [

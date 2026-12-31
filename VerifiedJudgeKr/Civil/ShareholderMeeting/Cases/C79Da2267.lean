@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s16] 원문: "채권자인 원고들의 권리나 법적지위가 현실적으로 직접 어떠한 구체적인 영향을 받았다고도 할 수 없으니, 이 점에 관한 원고들의 청구는 배척되고 말것이 뚜렷하므로"
 
-**미증명** (rule_gap): 회사 채권자는 총회결의가 그 권리나 법적 지위를 구체적으로 침해하고 직접 영향을 미치는 때에만 부존재확인의 이익이 있다는 법리가 규칙에 없다(NoInterest는 후임 임원이 선임된 경우만 다룬다).
+이 판결이 스스로 세운 법리로 증명함: creditor_interest
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "채권자인 원고들의" -/
   f1 : w.plaintiff = some .creditor
+  /-- [s16] 원문: "채권자인 원고들의 권리나 법적지위가 현실적으로 직접 어떠한 구체적인 영향을 받았다고도 할 수 없으니, 이 점에 관한 원고들의 청구는 배척되고" -/
+  f2 : w.claimsAs = some [.creditor]
+  /-- [s16] 원문: "원고들은 주주총회의 결의에 의하여 구체적으로 어떤 권리나 법적지위를 침해 당하였거나 또는 직접적으로 무슨 영향을 받게 되었는지를 주장하지 아니하였을 뿐 아니라" -/
+  f3 : w.effectPleaded = some false
+
+theorem holding (w : World) (hf : Findings w) : ClaimFails w := by
+  exact ⟨_, hf.f2, by simp, by simp [CapacityFails, hf.f3]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    plaintiff := some .creditor }
+    plaintiff := some .creditor
+    claimsAs := some [.creditor]
+    effectPleaded := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

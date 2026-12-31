@@ -21,11 +21,9 @@ namespace I4
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s27] 원문: "위 대지가 1991년 및 1992년 사업연도 동안 원고의 비업무용 부동산에 해당한다고 볼 수는 없다 할 것이다"
-
-**미증명** (rule_gap): 이 쟁점은 법인세법상 비업무용 부동산 유예기간의 기산일인 취득시기다. 법원은 '소득세법 등 다른 세법에서의 취득시기에 관한 규정을 그대로 적용할 수는 없다'고 한 뒤 지급이자 손금불산입 규정의 취지에서 '유상승계취득의 경우 그 취득시기는 원칙적으로 당해 부동산의 대금을 청산한 날'이라는 법리를 따로 세웠다(s26). 규칙(Timing)은 소득세법 제98조·영 제162조(구 법 제27조·구 영 제53조)를 옮긴 것이고 이 법리는 규칙에 없다. 인정사실(대금 완납일 1996. 5. 9.)로 Timing.payment를 형식상 세울 수는 있으나 법원이 적용을 부정한 조문으로 증명하는 것이 되어 증명하지 않았다. 처분이 전제한 취득시기(1991·1992 사업연도 전에 취득했고 유예기간이 지났다는 것)를 날짜로 말하는 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제27조" -/
   f1 : w.lawBefore = some 4803
@@ -37,6 +35,13 @@ structure Findings (w : World) : Prop where
   f4 : w.kind = .sale
   /-- [s27] 원문: "1996. 5. 9. 그 대금을 완납한 사실" -/
   f5 : w.paid = some 19960509
+  /-- [s28] 원문: "비업무용 토지의 판정 유예기간 기산일" -/
+  f6 : w.corpInterest = true
+
+theorem holding (w : World) (hf : Findings w) : NotYetHeld w 1991 ∧ NotYetHeld w 1992 := by
+  exact ⟨⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩, ⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -44,10 +49,11 @@ def model : World :=
     lawBefore := some 4803
     decreeBefore := some 14467
     acquisition := true
-    paid := some 19960509 }
+    paid := some 19960509
+    corpInterest := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

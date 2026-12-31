@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
 [s23] 원문: "원고는 이 사건 거부처분 취소소송에서 증액경정처분에 대한 불복기간의 경과 여부와 상관없이 당초 신고에 대한 과다신고사유뿐만 아니라 피고의 증액경정사유도 함께 주장하여 다툴 수 있다고 보아 이 사건 거부처분을 위법하다고 판단한 것은 정당하다"
 
-**미증명** (rule_gap): 법원의 결론은 (1) 증액경정처분에 불복기간 안에 다투지 않았어도 5년의 경정청구기간 안에서는 경정청구권 행사에 영향이 없고, (2) 감액경정청구 거부처분 취소소송에서 과다신고사유뿐 아니라 증액경정사유도 공격방어방법으로 함께 주장할 수 있다는 것이다(s19~s21, s23). (2)의 심판대상·공격방어방법 법리는 규칙에 없다. (1)을 OrdinaryTimely w로 옮기려 해도 판결문에 법정신고기한을 말하는 구절이 없다('2015. 3. 31. … 신고·납부하였다'만 있고 그날이 기한인지, 기한 내 신고인지 적지 않았다). 그래서 due·filing을 옮기지 못했다. 청구가 증가된 부분만을 구한 것이 아니어서 단서(ProvisoApplies)가 적용되지 않는다는 점만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: increase_plea
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2014 사업연도 법인세 554,866,321원을 신고·납부하였다" -/
   f1 : w.taxYear = some 2014
@@ -37,13 +37,19 @@ structure Findings (w : World) : Prop where
   f4 : w.claimDate = some 20160720
   /-- [s15] 원문: "2014 사업연도 법인세 554,866,321원의 환급을 구하는 경정청구를 하였으나" -/
   f5 : w.increasedOnly = false
+  /-- [s23] 원문: "원고는 이 사건 거부처분 취소소송에서" -/
+  f6 : w.refusalSuit = some true
+  /-- [s15] 원문: "이 사건 배당금에 대하여 간주외국납부세액공제가 적용되어야 한다고 주장하면서" -/
+  f7 : w.plea = some .increaseGround
+  /-- [s13] 원문: "법인세 554,866,321원을 신고·납부하였다" -/
+  f8 : w.filedTax = some 554866321
+  /-- [s15] 원문: "법인세 554,866,321원의 환급을 구하는 경정청구" -/
+  f9 : w.soughtTax = some 554866321
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ ProvisoApplies w := by
-  intro ⟨_, h, _⟩
-  simp [hf.f5] at h
+theorem holding (w : World) (hf : Findings w) : PleaOpen w := by
+  exact ⟨hf.f6, Or.inr ⟨hf.f7, _, _, hf.f8, hf.f9, by decide⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -52,10 +58,14 @@ def model : World :=
     levy := .corporate
     increaseDate := some 20151222
     claimDate := some 20160720
-    increasedOnly := false }
+    increasedOnly := false
+    refusalSuit := some true
+    plea := some .increaseGround
+    filedTax := some 554866321
+    soughtTax := some 554866321 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

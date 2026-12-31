@@ -240,23 +240,29 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s13",
+     "quote": "원고의 회생절차에서 2015. 1. 22. 인가된 회생계획",
+     "prop": "w.guarantorPlanOn = some 20150122"
+    },
+    {
+     "name": "f2",
      "src": "s17",
-     "quote": "담보권을 실행하여 747,619,820원(이하 ‘주채무자의 변제 등 금액’이라 한다)을 회수하였다",
-     "prop": "w.cut = .satisfied"
+     "quote": "피고는 2016. 12. 29. 피보험자인 엘지유플러스에 보험금 1,301,500,000원을 지급하였고, 이후 주채무자인 케이사이니지에 대한 담보권을 실행하여 747,619,820원(이하 ‘주채무자의 변제 등 금액’이라 한다)을 회수하였다",
+     "prop": "w.debtPaidFrom = some 20161229"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "cut := .satisfied",
-   "note": "법리(s36)는 보증인이 회생계획에 따른 변제금액 중 남은 주채무를 한도로 변제할 의무가 있다고 했다. 액은 환송되어 정해지지 않았다.",
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툰 점은 보증인 자신의 회생계획으로 보증채무가 감면된 뒤에도 주채무자의 변제로 줄어든 주채무가 변제의무의 한도가 되는지다. 법원은 일부보증과 비슷하다는 법리로 답했는데 규칙은 보증인의 회생계획을 다루지 않는다. 주채무자 쪽의 변제가 회생계획의 예외에 들지 않는다는 것만 증명한다.",
-   "partial": {
-    "goal": "¬ PlanException w",
-    "proof": "exact not_planException w (by rw [hf.f1]; decide) (by rw [hf.f1]; decide)"
-   }
+   "doctrines_used": [
+    "guarantor_plan_cap"
+   ],
+   "status": "proved",
+   "model": "guarantorPlanOn := some 20150122\ndebtPaidFrom := some 20161229",
+   "note": "남은 주채무가 한도라는 것까지다. 실제 변제할 액은 환송되어 정해지지 않았다. 법리는 이 판결(s35·s36)이 세웠고 일부보증 부분은 2016다2840을 인용했다. 회수한 날은 적혀 있지 않아 2016. 12. 29. 이후라는 하한만 옮겼다.",
+   "same_case_doctrine": [
+    "guarantor_plan_cap"
+   ],
+   "goal": "GuarantorPlanCapped w",
+   "proof": "exact ⟨20150122, 20161229, hf.f1, hf.f2, by decide⟩"
   }
  ]
 }

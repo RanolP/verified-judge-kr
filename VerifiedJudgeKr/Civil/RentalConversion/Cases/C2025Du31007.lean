@@ -47,10 +47,10 @@ namespace I2
 /-!
 ## 쟁점 2025두31007-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 그 사정으로는 분양전환승인이 위법하지 않다(승인할 수 있다)
 [s45] 원문: "구 임대주택법 제21조 제2항에 기초한 이 사건 처분을 할 수 있다고 판단하였다"
 
-**미증명** (rule_gap): 임대의무기간 경과에 기초한 승인이 있은 뒤 부도 등을 이유로 다시 승인할 수 있는지는 승인 처분의 문제이고, 규칙이 다루지 않는다.
+**미증명** (rule_gap): 다툰 점은 임대의무기간 경과에 기초한 승인이 이미 있었는데도 부도 등을 이유로 다시 승인할 수 있는지다. 앞선 승인을 말하지 않는 목표(부도 등의 사유와 적용 법)는 그 다툼과 떨어져 있다. 또 부도 등에 해당한다는 것은 쟁점 3에서 다툰 평가여서 사실로 받을 수 없다.
 -/
 
 end I2
@@ -73,11 +73,35 @@ namespace I4
 /-!
 ## 쟁점 2025두31007-4 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 그 사정으로는 분양전환승인이 위법하지 않다(승인할 수 있다)
 [s52] 원문: "임차인이 아니라고 하여 이 사건 처분이 위법하게 되는 것은 아니라고 판단하였다"
 
-**미증명** (rule_gap): 승인이 개별 임차인의 우선 분양전환권 존부를 심사하지 않는다는 승인 처분의 성질에 관한 판단이다. 규칙이 다루지 않고, 법원은 어느 임차인의 자격도 결론내지 않았다.
+이 판결이 스스로 세운 법리로 증명함: approval_scope
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s52] 원문: "임차인 중 일부가 구 임대주택법 제21조 제2항에 해당하는 임차인이 아니라고 하여" -/
+  f1 : w.objection = some .tenantNotEligible
+
+theorem holding (w : World) (hf : Findings w) : w.objection ≠ none ∧ ¬ ObjectionRelevant w := by
+  refine ⟨by simp [hf.f1], ?_⟩
+  rintro ⟨o, ho, hr⟩
+  rw [hf.f1] at ho
+  cases ho
+  exact hr
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    objection := some .tenantNotEligible }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I4
 

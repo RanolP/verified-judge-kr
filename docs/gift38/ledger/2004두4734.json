@@ -298,10 +298,12 @@
    "old_expect": "lawful",
    "old_note": "원고 상고기각. 주주와 특수관계에 있는 자가 법인 채무를 면제하여 주주가 이익을 얻은 이상 증여의사·증여세 회피목적에 관계없이 구 법 제41조의 과세대상이라는 원심을 지지하였다. 면제 전 1주당 가액을 0원으로 보아 증가한 1주당 가액을 674원으로 계산한 것이 정당하다고 하였다. 채무면제일은 판결문에 없다.",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "zero_floor"
+   ],
    "conclusion": {
-    "src": "s13",
-    "quote": "같은 취지의 원심 판단은 정당"
+    "src": "s12",
+    "quote": "증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것"
    },
    "findings": [
     {
@@ -315,14 +317,42 @@
      "src": "s11",
      "quote": "이 사건 채무를 면제해 줌",
      "prop": "w.gaveToCorp = true"
+    },
+    {
+     "name": "f3",
+     "src": "s36",
+     "quote": "주식 1주당 가액이 (-)2,440원에서 (+)674원으로 증가된 사실",
+     "prop": "w.valueBefore = some (-2440)"
+    },
+    {
+     "name": "f4",
+     "src": "s36",
+     "quote": "주식 1주당 가액이 (-)2,440원에서 (+)674원으로 증가된 사실",
+     "prop": "w.valueAfter = some 674"
+    },
+    {
+     "name": "f5",
+     "src": "m2",
+     "quote": "구 상속세 및 증여세법(1999. 12. 28. 법률 제6048호로 개정되기 전의 것) 제41조",
+     "prop": "w.art41Before = some 19991228"
     }
    ],
-   "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "증여의사·조세회피 목적이 요건인지가 쟁점인데 증명은 그 판단을 쓰지 않았고, ‘이익을 얻었다’·특수관계를 전제로 받아 과세대상 정의를 그대로 옮긴 것이었다. 1주당 가액의 증가분은 GainPerShare로 계산할 수 있고 수치도 판결문(s36)에 있으나, 구 법 제41조 제1항의 과세대상에 증여의사·조세회피 목적이 필요 없음을 말하는 술어가 규칙에 없어 그 다툼을 가를 목표가 없다.",
-   "model": "basis := some .specificCorp\ngaveToCorp := true",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "원고와 특수관계에 있는 하원대가",
+     "prop": "w.related"
+    }
+   ],
+   "status": "proved",
+   "model": "basis := some .specificCorp\ngaveToCorp := true\nvalueBefore := some (-2440)\nvalueAfter := some 674\nart41Before := some 19991228\nrelated := True",
+   "same_case_doctrine": [
+    "zero_floor"
+   ],
+   "goal": "DeemedByRelief w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, ⟨674, ⟨_, _, hf.f3, hf.f4, by decide⟩, by decide⟩, _, hf.f5, by decide⟩",
+   "note": "\"이익을 얻었다\"는 판단을 받지 않고 1주당 가액의 변화에서 이익을 셈했다. 다툰 점(증여의사·조세회피 목적이 필요한가)은 조문의 요건에 그것이 없다는 것으로 답한다. 특수관계는 다투지 않은 판단이다."
   },
   {
    "id": "2004두4734-3",

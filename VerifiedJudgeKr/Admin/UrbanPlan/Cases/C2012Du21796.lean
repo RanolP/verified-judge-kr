@@ -22,26 +22,35 @@ namespace I1
 법원의 결론: 시설결정의 흠을 실시계획 인가의 위법 사유로 삼을 수 없다
 [s11] 원문: "이 사건 도시계획시설사업 실시계획 변경인가처분에 어떠한 영향을 미친다고 볼 수 없다"
 
-**미증명** (rule_gap): 주된 근거인 헌법불합치 정의조항의 잠정 적용(s10~s12)이 규칙에 없다. "당연무효가 아닌 이상"은 가정적 판단 안의 근거 없는 평가이고, 이를 전제(assessments)로 쓰면 순환이다: ¬ DefectCarries가 바로 나온다.
+이 판결이 스스로 세운 법리로 증명함: sports_clause_interim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
+  /-- [m1] 원문: "구 국토의 계획 및 이용에 관한 법률(2011. 4. 14. 법률 제10599호로 개정되기 전의 것) 제2조 제6호 (라)목" -/
+  f1 : w.law = some .land
+  /-- [m1] 원문: "구 국토의 계획 및 이용에 관한 법률(2011. 4. 14. 법률 제10599호로 개정되기 전의 것) 제2조 제6호 (라)목" -/
+  f2 : w.lawBefore = some 10599
+  /-- [s16] 원문: "이 사건 골프장과 같은 대중제 골프장의 경우" -/
+  f3 : w.facility = some .sports
   /-- [s11] 원문: "원고가 취소를 구하는 이 사건 도시계획시설사업 실시계획 변경인가처분" -/
-  f1 : w.planApproved = some true
+  f4 : w.planApproved = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 선행처분이 당연무효가 아닌 이상" -/
-  a1 : ¬ w.decisionVoid
+theorem holding (w : World) (hf : Findings w) : SportsClauseApplies w := by
+  exact ⟨hf.f1, hf.f3, 10599, hf.f2, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    law := some .land
+    lawBefore := some 10599
+    facility := some .sports
     planApproved := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

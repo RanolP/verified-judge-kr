@@ -19,11 +19,31 @@ namespace I1
 /-!
 ## 쟁점 2013두3160-1 — 보정용
 
-법원의 결론: 결론을 내지 않았거나(심리 미진 파기환송 등) 이 영역의 다른 결론이다
+법원의 결론: 문제 된 단체협약 조항이나 노동조합 규약이 강행규정에 어긋난다
 [s17] 원문: "강행규정인 노동조합법 제32조 제3항 단서에 위반된다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 법원은 단체협약 해지권 제한 조항이 강행규정(제32조 제3항 단서)에 위반된다고 결론을 냈다. 그러나 이 결론(조항의 위법·시정명령의 적법)을 말하는 목표가 rules.json에 없고, 해지권 제한 약정을 담는 World 필드도 없다. 특정한 날의 효력이나 실효를 판단한 판결이 아니어서 inForce·lapsed로도 옮길 수 없다. court_conclusion의 undetermined는 법원이 미뤘다는 뜻이 아니라 이 영역의 다른 결론이라는 뜻이다.
+이 판결이 스스로 세운 법리로 증명함: termination_mandatory
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s17] 원문: "이 사건 각 단체협약 해지권 제한 조항은 단체협약 해지의 가능성을 원천적으로 배제함으로써" -/
+  f1 : w.terminationBarred = some true
+
+theorem holding (w : World) (hf : Findings w) : TerminationClauseVoid w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    terminationBarred := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

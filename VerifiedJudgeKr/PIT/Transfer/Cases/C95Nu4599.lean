@@ -22,30 +22,39 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s31] 원문: "상고를 기각"
 
-**미증명** (rule_gap): 다툼은 원고(아내)가 남편에게서 받은 주택을 판 것이 1세대1주택 비과세인지였다(s16~s22). 규칙에 비과세가 없다. 남편→아내의 위자료 이전이 양도라는 전제 부분만 증명한다.
+이 판결이 스스로 세운 법리로 증명함: own_exemption
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "자신의 소유인 주택의 소유권을 이전" -/
+  /-- [s21] 원문: "이 사건 주택을" -/
   f1 : w.asset = some .realEstate
-  /-- [s15] 원문: "남편이 아내에 대한 위자료를 지급하기 위한 방법으로" -/
-  f2 : w.form = some .alimony
+  /-- [s22] 원문: "1992. 1. 24. 소외 이종호에게 이를 양도하였으므로" -/
+  f2 : w.form = some .sale
+  /-- [s15] 원문: "남편이 아내에 대한 위자료를 지급하기 위한 방법으로 자신의 소유인 주택의 소유권을 이전하는 것" -/
+  f3 : w.gotAsAlimony = true
+  /-- [s21] 원문: "원고가 1991. 3. 11. 이 사건 주택을 그의 남편인" -/
+  f4 : w.acquiredOn = some 19910311
+  /-- [s22] 원문: "1992. 1. 24. 소외 이종호에게 이를 양도" -/
+  f5 : w.resoldOn = some 19920124
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : InScope w ∧ Onerous w := by
-  simp [InScope, Onerous, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w := by
+  intro h
+  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, hf.f3, h, _, _, hf.f4, hf.f5, by decide, by decide, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .alimony }
+    form := some .sale
+    gotAsAlimony := true
+    acquiredOn := some 19910311
+    resoldOn := some 19920124 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

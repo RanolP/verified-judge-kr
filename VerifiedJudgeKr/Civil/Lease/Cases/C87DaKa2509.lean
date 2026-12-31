@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s12] 원문: "위 정현도의 전대에 따른 주민등록의 퇴거와 점유의 이전에 불구하고 그 대항력이 전대이후에도 존속되고 있다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 쟁점은 대항력을 갖춘 임차인이 임대인의 동의를 얻어 전대하고 주민등록을 퇴거한 뒤에도 전차인의 점유와 주민등록으로 원래 임차권의 대항력이 존속하는지다. 임차권의 양도·전대와 간접점유는 이 영역의 규칙에 없다. 또 정현도의 인도일·주민등록일, 근저당권 설정일이 판결문에 날짜로 적혀 있지 않아 본문 요건(OppRequisites)의 기준일 비교도 할 수 없다.
+이 판결이 스스로 세운 법리로 증명함: kept_by_sublet
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임차인인 소외 정현도가 임대인인 소외 현성호의 동의를 얻어 그 주택을 피고에게 판시와 같은 내용으로 전대하여" -/
   f1 : w.leased = true
@@ -33,6 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.premises = .dwelling
   /-- [s16] 원문: "근저당권의 실행으로 소유권을 취득하게 된 원고" -/
   f3 : w.rival = .auctionBuyer
+  /-- [s12] 원문: "그 주택을 피고에게 판시와 같은 내용으로 전대하여" -/
+  f4 : w.viaOther = true
+  /-- [s12] 원문: "임대인인 소외 현성호의 동의를 얻어" -/
+  f5 : w.viaConsent = true
+  /-- [s12] 원문: "전차인인 피고가 위 정현도의 퇴거 이전에 주민등록의 전입신고를 마치고" -/
+  f6 : ∃ y l : Nat, w.viaRegistered = some y ∧ w.leftOnSublet = some l ∧ y ≤ l
+  /-- [s12] 원문: "주택을 인도받아 점유를 계속해 오고있는 사실을 확정한 다음" -/
+  f7 : ∃ x : Nat, w.viaDelivered = some x
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -41,26 +49,28 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "판시 주택에 관하여 주택임대차보호법에 의한 대항력을 갖추고 있던 임차인인 소외 정현도" -/
   a2 : Perfected w
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ ¬ NoTitle w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, fun h => h.2 ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : KeptBySublet w := by
+  obtain ⟨y, l, hy, hl, hle⟩ := hf.f6
+  exact ⟨ha.a2, hf.f4, hf.f5, hf.f7, y, l, hy, hl, hle⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     rival := .auctionBuyer
-    delivered := some 0
-    registered := some 0 }
+    delivered := some 19850101
+    registered := some 19850101
+    viaOther := true
+    viaConsent := true
+    viaDelivered := some 19860101
+    viaRegistered := some 19860101
+    leftOnSublet := some 19860102 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19860101, 19860102, rfl, rfl, by decide⟩, ⟨_, rfl⟩⟩, ⟨?_, ?_⟩⟩
   · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact ⟨0, 0, 0, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩
+  · exact ⟨19850101, 19850101, 19850101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩
 
 #assert_no_extra_axioms consistent
 

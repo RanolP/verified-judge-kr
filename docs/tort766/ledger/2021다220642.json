@@ -224,12 +224,16 @@
      "prop": "w.claimDate = some 20181203"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "대법원이 이 부분에서 직접 판단한 것은 상법 제64조의 5년 상사시효가 불법행위 손해배상채권에 적용되지 않는다는 점이다(s9, s26). 규칙은 상사시효를 담고 있지 않아 이를 목표로 옮길 수 없다. 민법 제766조 제1항의 단기시효는 제1심이 배척했다는 경과만 적혀 있고(s16, s23) 안 날에 관한 인정·판단 구절이 없으며, 나머지(제7 내지 제19) 보험금의 지급일과 장기시효에 관한 구절도 없어 ¬ ShortLapsed w, ¬ LongLapsed w도 증명할 수 없다.",
+   "doctrines_used": [
+    "no_commercial"
+   ],
+   "status": "proved",
    "model": "claimDate := some 20181203",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "¬ CommercialMayApply w",
+   "proof": "exact fun h => h hf.f1",
+   "note": "이 쟁점에서 대법원이 직접 판단한 것은 상법 제64조의 5년 시효가 적용되지 않는다는 것뿐이다. 나머지 보험금 부분의 민법 제766조 시효는 말하지 않는다."
   }
  ]
 }

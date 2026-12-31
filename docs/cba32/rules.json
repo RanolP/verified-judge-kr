@@ -11,17 +11,20 @@
    "FormMet w"
   ],
   "notFormed": [
-   "FormDefect w"
+   "FormDefect w",
+   "ReceiverDefect w"
   ],
   "inForce": [
    "InForce w",
-   "InTerm w"
+   "InTerm w",
+   "OfficerPayKept w"
   ],
   "lapsed": [
    "Lapsed w"
   ],
   "persists": [
-   "Persists w"
+   "Persists w",
+   "OfficeSurvivesLapse w"
   ],
   "notPersists": [
    "NotPersists w"
@@ -36,7 +39,9 @@
   "procedureOk": [
    "ProcedureOk w",
    "VoteOk w",
-   "MediationDone w"
+   "MediationDone w",
+   "AddedNoNewMediation w",
+   "UnreportedOk w"
   ],
   "procedureBad": [
    "ProcedureBad w",
@@ -98,7 +103,18 @@
   "remedyLate": [
    "RemedyLate w"
   ],
-  "undetermined": []
+  "undetermined": [],
+  "clauseVoid": [
+   "TerminationClauseVoid w",
+   "RatifyClauseVoid w"
+  ],
+  "bargainRight": [
+   "SeparateBargaining w",
+   "BargainingDespiteExtension w"
+  ],
+  "noMediationDuty": [
+   "CannotApplyMediation w"
+  ]
  },
  "weak_goals": [
   "InTerm w",
@@ -106,7 +122,10 @@
   "VoteOk w",
   "MediationDone w",
   "VoteDefect w",
-  "RatificationOnly w"
+  "RatificationOnly w",
+  "OfficeSurvivesLapse w",
+  "AddedNoNewMediation w",
+  "CannotApplyMediation w"
  ],
  "conclusion_ko": {
   "formed": "단체협약의 방식과 체결권한 요건을 갖췄다",
@@ -138,7 +157,10 @@
   "fairKept": "문제 된 일은 공정대표의무 위반이 아니다",
   "remedyTimely": "시정 요청이 기간 안이다",
   "remedyLate": "시정 요청이 기간을 넘겼다",
-  "undetermined": "결론을 내지 않았거나(심리 미진 파기환송 등) 이 영역의 다른 결론이다"
+  "undetermined": "결론을 내지 않았거나(심리 미진 파기환송 등) 이 영역의 다른 결론이다",
+  "clauseVoid": "문제 된 단체협약 조항이나 노동조합 규약이 강행규정에 어긋난다",
+  "bargainRight": "그 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다",
+  "noMediationDuty": "노동위원회에 조정을 신청할 수 없었으므로 조정절차를 거치지 않은 데 대한 책임이 없다"
  },
  "whole_text_fields": [],
  "evaluative": [
@@ -147,7 +169,9 @@
   "defensive",
   "genuineReturn",
   "occupationRisk",
-  "justified"
+  "justified",
+  "priorLawful",
+  "branchIndependent"
  ],
  "rule_predicates": [
   "dayNum",
@@ -212,7 +236,17 @@
   "RatificationOnly",
   "RemedyTimely",
   "RemedyLate",
-  "World"
+  "World",
+  "ReceiverDefect",
+  "RatifyClauseVoid",
+  "TerminationClauseVoid",
+  "OfficerPayKept",
+  "OfficeSurvivesLapse",
+  "UnreportedOk",
+  "AddedNoNewMediation",
+  "CannotApplyMediation",
+  "SeparateBargaining",
+  "BargainingDespiteExtension"
  ],
  "doctrines": {
   "seal_equiv": {
@@ -377,6 +411,68 @@
     "2017다263192",
     "2019다262582"
    ]
+  },
+  "name_sign": {
+   "text": "서명날인을 요구한 것은 체결당사자를 명확히 하고 최종 의사를 확인해 진정성을 확보하려는 것이므로 기명 옆에 서명만 했더라도 무효가 아니다",
+   "sources": [
+    "2003다27429"
+   ]
+  },
+  "receiver_only": {
+   "text": "회사정리절차가 개시되면 단체협약의 사용자 쪽 체결권자는 대표이사가 아니라 관리인이다(회사정리법 제53조 제1항)",
+   "sources": [
+    "99다72422"
+   ]
+  },
+  "ratify_void": {
+   "text": "대표자가 합의한 뒤 다시 조합원총회의 결의를 거쳐야만 협약을 체결할 수 있게 하는 것은 대표자의 체결권한을 전면적·포괄적으로 제한해 법 제29조 제1항(구 노동조합법 제33조 제1항)에 어긋난다",
+   "sources": [
+    "91누12257",
+    "91누10787",
+    "2001다36504"
+   ]
+  },
+  "officer_pay_transition": {
+   "text": "2010. 7. 1. 당시 유효한 단체협약이면 자동갱신된 경우에도 부칙 제3조 단서에 따라 전임자 급여 조항이 갱신된 유효기간까지 효력이 있다",
+   "sources": [
+    "2012다72063"
+   ]
+  },
+  "office_loan": {
+   "text": "단체협약에 따라 무상 제공한 노동조합 사무실의 사용관계는 반환시기의 약정이 없으면 단체협약이 해지로 소멸했다는 사유만으로 끝나지 않는다",
+   "sources": [
+    "2000다3347"
+   ]
+  },
+  "report_not_essential": {
+   "text": "시행령 제17조의 쟁의행위 서면신고는 세부적·형식적 절차여서 그 미준수만으로 정당성을 잃지 않는다",
+   "sources": [
+    "2007도5204"
+   ]
+  },
+  "added_issue": {
+   "text": "신고와 냉각기간(조정)을 거쳐 정당한 쟁의행위를 계속하는 도중에 종전의 주장 불일치가 해소되지 않은 상태에서 그 쟁의와 관련하여 새 쟁의사항이 부가되었으면 따로 신고하고 냉각기간을 거칠 의무가 없다",
+   "sources": [
+    "92도859"
+   ]
+  },
+  "registered_union_only": {
+   "text": "노동위원회에 조정을 신청할 수 있는 노동조합은 설립신고를 마친 노동조합만을 뜻한다",
+   "sources": [
+    "2005도8005"
+   ]
+  },
+  "before_single_channel": {
+   "text": "교섭창구 단일화 규정의 시행 전에는 설립이 금지된 복수노조가 아닌 각 노동조합이 사용자에게 단체교섭을 요구할 권리가 있다",
+   "sources": [
+    "2010마1193"
+   ]
+  },
+  "extension_no_limit": {
+   "text": "다른 노동조합의 단체협약이 일반적 구속력을 가지더라도 산업별 단위노동조합의 고유한 단체교섭권은 제한되지 않는다",
+   "sources": [
+    "2010마1193"
+   ]
   }
  },
  "statutes": [
@@ -499,6 +595,16 @@
      "sha256": "2aa0a604e578c067ffa034f85ea5cf8ff0f51d20ef208ccce0b379bf58b304b3"
     }
    ]
+  },
+  {
+   "path": null,
+   "article": "제7조 제1항, 법률 제9930호 부칙 제1조·제3조·제8조",
+   "note": "data/statutes에 없다. legalize-kr 본문과 판결문(2012다72063, 2005도8005, 2010마1193)이 인용한 문언으로 확인"
+  },
+  {
+   "path": null,
+   "article": "노동조합법 시행령 제17조, 구 회사정리법 제53조 제1항",
+   "note": "data/statutes에 없다. 판결문(2007도5204, 99다72422)이 인용한 범위에서만 확인"
   }
  ]
 }

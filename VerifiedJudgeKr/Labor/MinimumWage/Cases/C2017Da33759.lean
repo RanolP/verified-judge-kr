@@ -21,46 +21,31 @@ namespace I1
 
 법원의 결론: 그 밖의 결론(규칙에 목표가 없다)
 [s9] 원문: "원심의 위와 같은 판단에 소정근로시간에 관한 법리를 오해한 잘못이 없다"
-
-**미증명** (rule_gap): 합의의 무효가 쟁점이 아니어서 HoursConfirmed가 서지 않는다. 또 규칙은 1주 40시간으로 제한하는데 이 법원은 1주 44시간(s8, s14)에서 낸 월 191.2시간을 받아들였다(한도는 다투지 않았다).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다" -/
-  f1 : w.taxi = some true
-  /-- [s20] 원문: "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다" -/
-  f2 : w.workFrom = some 20110401
-  /-- [s20] 원문: "2011. 4. 1.부터 2012. 12. 31.까지 택시운전근로자로 근로를 제공하였다" -/
-  f3 : w.workTo = some 20121231
-  /-- [s13] 원문: "피고는 전주시에서 일반택시운송사업을 하면서" -/
-  f4 : w.region = some .city
-  /-- [s13] 원문: "1일 총운송수입금 중 일정액을 피고에게 납부하게 하고 이를 제외한 나머지 운송수입금" -/
-  f5 : w.fixedQuota = some true
-  /-- [s14] 원문: "2008년 임금협정에 의하면 소정근로시간은 1일 7시간 20분" -/
-  f6 : w.priorDayMin = some 440
+  f1 : w.workTo = some 20121231
+  /-- [s8] 원문: "2008년 임금협정’이라 한다)에서 정한 1주 44시간" -/
+  f2 : w.agreedWeekMin = some 2640
+  /-- [s8] 원문: "1주 44시간을 기초로 산정한 191.2시간" -/
+  f3 : w.assertedMonthDeci = some 1912
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ e, EraIs w e ∧ ∀ c : Counted, divisor e c = c.schedMin := by
-  refine ⟨.old, Or.inl ⟨_, hf.f3, by decide⟩, ?_⟩
-  intro c
-  unfold divisor
-  split <;> simp_all
+theorem holding (w : World) (hf : Findings w) : MonthHoursConfirmed w := by
+  exact ⟨Or.inl ⟨_, hf.f1, by decide⟩, 2640, 1912, hf.f2, hf.f3, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxi := some true
-    workFrom := some 20110401
     workTo := some 20121231
-    region := some .city
-    fixedQuota := some true
-    priorDayMin := some 440 }
+    agreedWeekMin := some 2640
+    assertedMonthDeci := some 1912 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

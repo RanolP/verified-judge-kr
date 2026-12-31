@@ -244,24 +244,29 @@
      "name": "f8",
      "src": "whole",
      "prop": "w.endedOn = none"
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "결국 위 각 영화의 수입과 관련한 원천징수 법인세의 포탈행위는",
+     "prop": "w.taxRole = some .withholder",
+     "note": "피고인은 영화를 수입한 사람이고 납세의무자는 홍콩의 각 수출회사다(같은 문장 '그들 수출회사와 공모하여 한 국내원천소득에 대한 법인세 포탈'). 포탈한 조세가 수출회사의 소득에 대한 원천징수 법인세라는 사실만 옮겼고, 그래서 공범에 불과하다는 평가는 규칙(2004도5818)이 낸다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "withholder_not_principal",
     "outsider_per_taxpayer"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 규칙의 '신분 없는 공범은 납세의무자별로 죄가 선다'는 갈래를 쓰려면 피고인이 납세의무자도 행위자도 아닌 공범이라는 것(outsider)이 필요하다. 그런데 검사가 다툰 점이 바로 원천징수의무자가 조세포탈의 주체인가 공범에 불과한가이고(s12의 '원천징수에 있어서의 조세포탈의 주체'), 판결은 원천징수의무자라는 사실에서 공범에 불과하다는 평가를 s9의 법리로 끌어냈다. 규칙에는 원천징수의무자를 공범으로 보는 단계가 없어 이 평가를 사실로 적지 않고는 끌어낼 수 없다.",
-   "partial": {
-    "goal": "w.outsider = some true → Excluded w",
-    "proof": "intro ho\nrefine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inr (Or.inl ⟨Or.inr (Or.inr (Or.inl ⟨hf.f1, ho⟩)), 200000000, hf.f4, ?_⟩)⟩\nsimp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\nexact ⟨by decide, by decide, by decide⟩"
-   },
+   "status": "proved",
    "note": "다툰 점: 원천징수의무자가 조세포탈의 주체인가 공범인가, 그에 따라 납세의무자별로 세액을 나누는가(검사 상고). 부분 증명은 피고인이 신분 없는 공범이라는 다툰 점을 전제가 아니라 조건으로 두었다. 1991·1993·1994년도 영화 부분은 조세범처벌법위반이고 가중처벌을 다투지 않아 쟁점으로 두지 않았다.",
-   "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 108307584, .self, none, none, none⟩, ⟨.cash 110707119, .self, none, none, none⟩]\neachBelow := some 200000000\nmulti := some true\nendedNotBefore := some 19920101\nlowerOn := some 19970909",
+   "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 108307584, .self, none, none, none⟩, ⟨.cash 110707119, .self, none, none, none⟩]\neachBelow := some 200000000\nmulti := some true\nendedNotBefore := some 19920101\nlowerOn := some 19970909\ntaxRole := some .withholder",
    "same_case_doctrine": [
-    "outsider_per_taxpayer"
-   ]
+    "outsider_per_taxpayer",
+    "withholder_not_principal"
+   ],
+   "goal": "WithholderExcluded w",
+   "proof": "refine ⟨hf.f1, hf.f9, 200000000, hf.f4, ?_⟩\nsimp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]\nexact ⟨by decide, by decide, by decide⟩"
   }
  ]
 }

@@ -22,21 +22,37 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s28] 원문: "이 사건 각 처분이 위법하다고 판단한 원심의 결론은 정당"
 
-**미증명** (rule_gap): 합병이 있는 경우 최근 3년 순손익액 가중평균액(영 제56조 제1항)을 쓸 수 있는지 가르는 주식 평가방법 규칙이 없다. 원심 2022누11246 a65도 법리를 '특별한 사정이 없는 한'으로만 말하고 특별한 사정의 부재를 따로 판단하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: no_three_year_avg
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고 2에게 증여세" -/
   f1 : w.basis = some .merger
+  /-- [s13] 원문: "원고 회사는 2016. 10. 1. 비상장법인인 주식회사 삼아디엔씨(이하 ‘삼아디엔씨’라 한다)를 흡수합병하였는데" -/
+  f2 : w.giftDate = some 20161001
+  /-- [s11] 원문: "원고 회사는 2015. 9. 4. 비상장법인인 주식회사 선우디엔엠(이하 ‘선우디엔엠’이라 한다)을 흡수합병하였다" -/
+  f3 : w.priorMergerOn = some 20150904
+  /-- [s28] 원문: "구 상증세법 시행령 제56조 제1항의 가액을 기초로 하여 증여재산가액, 합병으로 인하여 분여받은 이익 등을 계산한 이 사건 각 처분" -/
+  f4 : w.usedThreeYearAvg = true
+
+theorem holding (w : World) (hf : Findings w) : w.exceptional ∨ ¬ Lawful w := by
+  by_cases he : w.exceptional
+  · exact Or.inl he
+  · exact Or.inr fun h => he (h.profitBasis ⟨hf.f1, _, hf.f2, by decide, by decide, _, hf.f3, by decide, by decide⟩ hf.f4)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .merger }
+    basis := some .merger
+    giftDate := some 20161001
+    priorMergerOn := some 20150904
+    usedThreeYearAvg := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

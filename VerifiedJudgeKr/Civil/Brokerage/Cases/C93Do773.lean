@@ -59,30 +59,34 @@ namespace I2
 법원의 결론: 금지행위에 해당하지 않는다(죄가 성립하지 않는다)
 [s15] 원문: "이를 들어 피고인이 부동산투기를 조장한 것이라고 할 수 없고"
 
-**미증명** (rule_gap): 부동산투기를 조장하는 행위의 금지는 규칙의 죄·금지행위(Charge) 목록에 없다. 직접 당사자가 된 거래여서 중개행위가 아니라는 점만 끌어낼 수 있다
+이 판결이 스스로 세운 법리로 증명함: speculation_brokerage
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "판시 상가의 전매는 피고인이 중개인으로서가 아니라 매도인으로서 한 것이고" -/
   f1 : w.dealRole = some .principal
   /-- [s15] 원문: "피고인은 부동산중개업자이기는 하지만" -/
   f2 : w.isBrokerEtc = some true
+  /-- [s15] 원문: "피고인이 부동산투기를 조장한 것이라고" -/
+  f3 : w.charge = some .speculation
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ BrokerageAct w ∧ w.dealRole = some .principal := by
-  exact ⟨not_brokerageAct_of_principal w hf.f1, hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
+  intro v
+  simp only [Violation, hf.f3] at v
+  exact not_brokerageAct_of_principal w hf.f1 v.2.2
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dealRole := some .principal
-    isBrokerEtc := some true }
+    isBrokerEtc := some true
+    charge := some .speculation }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

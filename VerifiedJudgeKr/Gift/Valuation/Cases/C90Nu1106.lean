@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s13] 원문: "피고가 위 대지의 상속재산으로서의 가액을 평가함에 있어서 위 각 근저당권이 담보하는 채권의 최고액을 기준으로 한 것이 어차피 위법한 것이라는 결론에 있어서는 마찬가지어서"
 
-**미증명** (rule_gap): 쟁점은 구 상속세법 제9조 제4항, 시행령 제5조의2 제2호·제3호(공동저당권·근저당권이 설정된 재산의 평가 특례)의 적용이다. 법원은 근저당권이 상속개시(1984. 10. 21.) 뒤인 1986. 3. 7.~7. 16.에 설정되었으므로 특례의 대상이 아니라고 했다. 규칙은 이 특례를 옮기지 않았고, World에는 근저당권 설정일·채권최고액을 적을 필드가 없으며, 평가방법(market·supplementary)으로는 채권최고액 기준 평가를 나타낼 수 없다.
+이 판결이 스스로 세운 법리로 증명함: pledge_at_base
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제9조 제1항" -/
   f1 : w.act = some .old
@@ -35,6 +35,19 @@ structure Findings (w : World) : Prop where
   f3 : w.baseDate = 19841021
   /-- [s13] 원문: "위 대지에 관하여 위 각 근저당권이 설정되었음이 명백하여" -/
   f4 : w.asset = .land
+  /-- [s13] 원문: "1986.3.7.부터 7.16.까지 사이에 위 대지에 관하여 위 각 근저당권이 설정되었음이 명백하여" -/
+  f5 : ∃ d, w.pledge = some (.setOn d) ∧ 19860307 ≤ d
+  /-- [s13] 원문: "피고가 위 대지의 상속재산으로서의 가액을 평가함에 있어서 위 각 근저당권이 담보하는 채권의 최고액을 기준으로 한 것" -/
+  f6 : w.claimUsed = true
+
+theorem holding (w : World) (hf : Findings w) : PledgeMisused w := by
+  obtain ⟨d, hd, h1⟩ := hf.f5
+  refine ⟨hf.f6, fun h => ?_⟩
+  refine not_pledged_of_later hd ?_ h.1
+  rw [hf.f3]
+  exact Nat.lt_of_lt_of_le (by decide) h1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +55,12 @@ def model : World :=
     act := some .old
     cause := .inheritance
     baseDate := 19841021
-    asset := .land }
+    asset := .land
+    pledge := some (.setOn 19860307)
+    claimUsed := true }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

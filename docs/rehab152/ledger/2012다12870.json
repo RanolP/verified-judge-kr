@@ -298,16 +298,41 @@
      "src": "s46",
      "quote": "채무자 회생 및 파산에 관한 법률",
      "prop": "w.act = .drba"
+    },
+    {
+     "name": "f2",
+     "src": "s36",
+     "quote": "△△△가 경영상의 이유로 이 사건 대기발령을 한 것",
+     "prop": "w.standby = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s36",
+     "quote": "피고는 원고들에게 적어도 휴업수당 상당액을 지급할 의무가 있다고",
+     "prop": "w.closureClaim = some true",
+     "note": "다투는 채권이 대기발령 기간의 휴업수당이라는 것만 옮겼다"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환. 유일한 다툼은 휴업수당이 제179조 제1항 제10호의 임금인지이다. 법원의 판단(\"임금의 일종으로 보아야 하므로\")을 w.wage = true로 받으면 결론을 그대로 받는 것이 된다. 규칙에는 근로기준법 제46조 제1항의 휴업수당이 임금에 해당한다는 법리가 없다.",
-   "model": "act := .drba",
-   "note": "f1은 적용한 법만 옮겼다. 휴업수당이라는 사실을 적을 어휘가 없다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s36",
+     "quote": "△△△가 경영상의 이유로 이 사건 대기발령을 한 것을 불가항력에 해당한다고 보기 어렵다",
+     "prop": "w.employerFault",
+     "note": "원심의 판단이고 대법원이 수긍했다(s37). 다른 상고이유(제2, 4점)에서 다툰 것이고, 이 쟁점(제5점: 휴업수당이 공익채권인지)의 다툼은 아니다"
+    }
+   ],
+   "doctrines_used": [
+    "closure_pay"
+   ],
+   "status": "proved",
+   "model": "act := .drba\nstandby := some true\nclosureClaim := some true\nemployerFault := True",
+   "note": "휴업수당이 임금의 일종이라는 법리는 이 판결 자신의 것이고(s46), 이 쟁점의 유일한 다툼이다. 2026마6750과 같은 기준으로 법리를 규칙에 드러내 증명했다.",
+   "same_case_doctrine": [
+    "closure_pay"
+   ],
+   "goal": "CommonClaim w",
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_))))))))))))))\nexact ⟨hf.f2, ha.a1, hf.f3⟩"
   }
  ]
 }

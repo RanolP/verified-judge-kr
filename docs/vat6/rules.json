@@ -23,7 +23,8 @@
    "¬ SelfSupply w",
    "¬ PersonalSupply w",
    "¬ BusinessGift w",
-   "¬ ClosureSupply w"
+   "¬ ClosureSupply w",
+   "¬ TransferTaxedByOption w"
   ],
   "undetermined": []
  },
@@ -34,7 +35,8 @@
   "¬ ClosureSupply w",
   "Supplied w",
   "Supplied w ∧ OpenAtSupply w",
-  "Supplied w ∧ CausedBeforeClosure w"
+  "Supplied w ∧ CausedBeforeClosure w",
+  "¬ TransferTaxedByOption w"
  ],
  "conclusion_ko": {
   "supply": "과세되는 재화의 공급이다",
@@ -73,7 +75,13 @@
   "ExpropriationSupplies",
   "TransferredBy",
   "IsBuilding",
-  "NoConversion"
+  "NoConversion",
+  "VestedOnCompletion",
+  "DonorOwned",
+  "ContractorOwned",
+  "TransferTaxedByOption",
+  "RevertedAtClosure",
+  "HeldAtClosure"
  ],
  "doctrines": {
   "trustee_supplier": {
@@ -149,6 +157,53 @@
     "86누422",
     "91누13229"
    ]
+  },
+  "supply_presupposes_ownership": {
+   "text": "재화의 인도·양도는 재화를 사용·소비할 수 있도록 소유권을 이전하는 행위를 전제로 한다",
+   "sources": [
+    "93누18396",
+    "96누3371"
+   ]
+  },
+  "public_facility_vesting": {
+   "text": "행정청이 아닌 시행자가 도시계획사업을 시행하여 새로 설치한 공공시설은 구 도시계획법 제83조 제2항에 따라 준공과 동시에 관리할 국가·지방자치단체에 귀속되므로 시행자가 양도한 재화가 아니다",
+   "sources": [
+    "84누131",
+    "89누1797",
+    "96다24897"
+   ]
+  },
+  "industrial_facility_vesting": {
+   "text": "산업기지개발사업의 시행으로 새로 설치한 공공시설은 구 산업기지개발촉진법 제21조의5에 따라 관리할 국가·지방자치단체에 원시적으로 귀속되므로 시행자가 양도한 재화가 아니다",
+   "sources": [
+    "90누7272"
+   ]
+  },
+  "donor_owned_without_permit": {
+   "text": "도시계획사업시행허가를 받지 않고 시설을 완성했으면 특약이 없는 한 일단 설치자의 소유로 된 뒤 기부채납(증여)으로 국가·지방자치단체에 이전된다",
+   "sources": [
+    "89누1797"
+   ]
+  },
+  "contractor_owns_until_settled": {
+   "text": "수급인이 자기의 노력과 출재로 짓고 있거나 완성한 건물은 특약이 없는 한 도급인이 공사비를 청산하기 전에는 수급인의 소유다",
+   "sources": [
+    "72다2204",
+    "89다카11401"
+   ]
+  },
+  "sale_guarantee_refund": {
+   "text": "주택분양보증회사가 신탁받은 부동산에 관해 분양계약자에게 분양대금을 환급했다는 사정만으로는 당초 신탁재산의 이전과 구별되는 별도의 재화의 공급이 없다",
+   "sources": [
+    "2014두13393"
+   ]
+  },
+  "trust_reversion": {
+   "text": "분양형 토지신탁이 건물 신축 도중에 종료되면 완공 전 건물의 귀속에 관한 특별한 약정이 없는 한 구 신탁법 제60조에 따라 위탁자에게 귀속된다",
+   "sources": [
+    "2003두13427",
+    "2005다9685"
+   ]
   }
  },
  "statutes": [
@@ -161,6 +216,11 @@
   "data/statutes/부가가치세법/시행령/제17조/index.tsv",
   "legalize-kr kr/부가가치세법/시행규칙.md 제1조① (총리령 제478호 시점 1995-01-01 문언 확인, 1984-01-01 시점 같음)",
   "legalize-kr kr/부가가치세법/법률.md 제10조⑧·⑨4호와 부칙 (법률 제15223호, 2018-01-01 시행; 커밋 9397f383c87)",
-  "legalize-kr kr/부가가치세법/시행령.md 제14조③ 경매·공매 제외 (커밋 297cd9b282c, df466ecbcae), 제17조② (297cd9b282c)"
+  "legalize-kr kr/부가가치세법/시행령.md 제14조③ 경매·공매 제외 (커밋 297cd9b282c, df466ecbcae), 제17조② (297cd9b282c)",
+  "legalize-kr kr/부가가치세법/시행령.md 제14조 4호 \"대가를 받고\"와 그 삭제 (대통령령 제8409호 db1552f4b95, 제10121호 9f4efd55787, 부칙 제2조)",
+  "legalize-kr kr/부가가치세법/시행령.md 제17조③ (대통령령 제15973호 2723b5b34be)",
+  "legalize-kr kr/신탁법/법률.md 제55조·제60조 (제정 149835e1726), 전부개정 법률 제10924호 시행 2012-07-26 (cffe4e95065)",
+  "구 도시계획법 제83조 제2항: 원문이 legalize-kr에 없어 84누131·96다24897 판결의 인용으로 확인",
+  "구 산업기지개발촉진법 제21조의5: 원문이 legalize-kr에 없음, 90누7272 판결의 설시로만 확인"
  ]
 }

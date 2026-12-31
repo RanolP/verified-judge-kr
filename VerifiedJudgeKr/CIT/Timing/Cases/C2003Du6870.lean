@@ -22,24 +22,33 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s13] 원문: "1998 사업년도의 손금에 산입할 것이 아니라"
 
-**미증명** (rule_gap): 전기오류수정손익은 기업회계를 배제하는 규칙(구 시행령 제37조의2①5호)과 가공채권 정리손실의 귀속 규칙이 없다. 1998 사업연도의 기간도 없다.
+이 판결이 스스로 세운 법리로 증명함: priorError
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한 것" -/
-  f1 : w.item = .lossClaim
   /-- [s8] 원문: "피고가 이를 손금불산입한 것" -/
-  f2 : w.disp = false
+  f1 : w.disp = false
+  /-- [s8] 원문: "허위의 자산을 계상한 다음 1980.부터 1990.까지 이에 대한 인정이자를 가산하여 온 것" -/
+  f2 : ∃ e, w.errorName = some e ∧ 1980 ≤ e ∧ e ≤ 1990
+  /-- [s8] 원문: "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한 것" -/
+  f3 : w.yName = some 1998
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  obtain ⟨e, he, _, h2⟩ := hf.f2
+  exact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .lossClaim
-    disp := false }
+    disp := false
+    errorName := some 1980
+    yName := some 1998 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

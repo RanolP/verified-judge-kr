@@ -328,19 +328,20 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "임대의무기간 경과에 기초한 승인 뒤 부도 등을 이유로 다시 승인할 수 있는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "approval_ok",
    "conclusion": {
     "src": "s45",
     "quote": "구 임대주택법 제21조 제2항에 기초한 이 사건 처분을 할 수 있다고 판단하였다"
    },
    "findings": [],
    "assessments": [],
-   "doctrines_used": [],
    "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대의무기간 경과에 기초한 승인이 있은 뒤 부도 등을 이유로 다시 승인할 수 있는지는 승인 처분의 문제이고, 규칙이 다루지 않는다.",
    "model": "",
-   "same_case_doctrine": []
+   "note": "같은 임대주택에 재차 승인할 수 있다는 법리는 이 판결(s44)뿐이다.",
+   "doctrines_used": [],
+   "unproved_kind": "rule_gap",
+   "same_case_doctrine": [],
+   "unproved_reason": "다툰 점은 임대의무기간 경과에 기초한 승인이 이미 있었는데도 부도 등을 이유로 다시 승인할 수 있는지다. 앞선 승인을 말하지 않는 목표(부도 등의 사유와 적용 법)는 그 다툼과 떨어져 있다. 또 부도 등에 해당한다는 것은 쟁점 3에서 다툰 평가여서 사실로 받을 수 없다."
   },
   {
    "id": "2025두31007-3",
@@ -366,19 +367,32 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "일부 임차인이 제21조 제2항의 임차인이 아니면 승인이 위법한지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "approval_ok",
    "conclusion": {
     "src": "s52",
     "quote": "임차인이 아니라고 하여 이 사건 처분이 위법하게 되는 것은 아니라고 판단하였다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s52",
+     "quote": "임차인 중 일부가 구 임대주택법 제21조 제2항에 해당하는 임차인이 아니라고 하여",
+     "prop": "w.objection = some .tenantNotEligible",
+     "note": "무엇이 문제 된 사정인지만 옮겼다."
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "승인이 개별 임차인의 우선 분양전환권 존부를 심사하지 않는다는 승인 처분의 성질에 관한 판단이다. 규칙이 다루지 않고, 법원은 어느 임차인의 자격도 결론내지 않았다.",
-   "model": "",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "approval_scope"
+   ],
+   "status": "proved",
+   "model": "objection := some .tenantNotEligible",
+   "same_case_doctrine": [
+    "approval_scope"
+   ],
+   "goal": "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
+   "proof": "refine ⟨by simp [hf.f1], ?_⟩\nrintro ⟨o, ho, hr⟩\nrw [hf.f1] at ho\ncases ho\nexact hr",
+   "note": "앞선 판결 2012두20304의 법리로 증명했다."
   }
  ]
 }

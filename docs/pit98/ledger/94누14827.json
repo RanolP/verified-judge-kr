@@ -129,16 +129,27 @@
      "src": "s8",
      "quote": "1980.12.30.을 취득일자로 보고 한 이 사건 부과처분",
      "prop": "w.premise = some (.on 19801230)"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "분배결의가 성립된 시점은 분배결의서 등에 기재된 1980.12.30.이 아니라 1인 주주인 원고가 잔여재산분배를 받기로 하고 관련서류를 작성한 후 공증한 때인 1990.12.22.로 봄이 타당하고",
+     "prop": "w.distributionResolved = some 19901222",
+     "note": "원심의 사실인정이다. 대법원은 s9에서 '사실인정과 판단은 옳고', s10에서 이를 다투는 논지를 사실의 인정을 탓하는 것이라고 했다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 '양도·취득시기는 특별한 규정이 없는 한 소유권이전등기를 청구할 수 있는 시점이 기준이고, 잔여재산 분배로 취득하는 경우 그때는 분배결의가 있는 날'이라는 법리로 취득시기를 분배결의 성립일 1990. 12. 22.(그렇지 않아도 성립일이 불분명한 경우로서 등기접수일 1990. 12. 28.)로 보았다. 규칙에는 대가 없는 잔여재산분배의 취득시기 법리가 없고(rules_notes: 넣지 않음), 분배결의일을 적을 어휘도 없다. '분배결의의 실제 성립일자가 불분명'은 대금청산일 불분명(payUnclear)과 같은 판단이 아니어서 그 술어로 받지 않았고, 받더라도 이 판의 제1호(등기원인일/잔금약정일 기준)는 등기접수일 1990. 12. 28.을 내지 않는다.",
-   "model": "lawBefore := some 4803\nacquisition := true\nkind := .other\nreg := some 19901228\nregCause := some 19801230\npremise := some (.on 19801230)",
-   "note": "s8은 원심의 인정·판단을 소개한 문장이고 s9에서 대법원이 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다. 분배결의 성립일 1990. 12. 22.은 옮길 필드가 없다. 양도(1991. 1. 22. 매도, 1991. 2. 28. 이전등기)는 대금청산일이 적혀 있지 않아 transferDate로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "liquidation_distribution"
+   ],
+   "status": "proved",
+   "model": "lawBefore := some 4803\nacquisition := true\nkind := .other\nreg := some 19901228\nregCause := some 19801230\ndistributionResolved := some 19901222\npremise := some (.on 19801230)",
+   "note": "s8은 원심의 인정·판단을 소개한 문장이고 s9에서 대법원이 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다. 분배결의 성립일 1990. 12. 22.은 distributionResolved로 옮겼다(f8). 양도(1991. 1. 22. 매도, 1991. 2. 28. 이전등기)는 대금청산일이 적혀 있지 않아 transferDate로 옮기지 않았다.",
+   "same_case_doctrine": [
+    "liquidation_distribution"
+   ],
+   "goal": "Unlawful w",
+   "proof": "exact Timing.unlawful (.distribution 19901222 hf.f3 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f8) hf.f7 (by simp [Premise.Fits])"
   }
  ]
 }

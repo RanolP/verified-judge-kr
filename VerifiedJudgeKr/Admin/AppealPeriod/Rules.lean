@@ -109,6 +109,16 @@ inductive Delivery
   | notSent
   deriving Repr, DecidableEq
 
+/-- 심판청구서라는 이름이 아닌 서면을 받은 기관. -/
+inductive DocOffice
+  /-- 처분청이나 재결청. -/
+  | agency
+  /-- 그 밖의 행정기관. -/
+  | otherAgency
+  /-- 국민고충처리위원회(고충민원). -/
+  | grievance
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   -- 심판청구
@@ -128,6 +138,10 @@ structure World where
   docForwarded : Option Bool
   /-- 다른 기관에 낸 그 서면이 처분청이나 재결청에 도착한 날. -/
   docForwardedOn : Option Date
+  /-- 그 서면을 받은 기관의 종류(2027-01 추가). -/
+  docOffice : Option DocOffice
+  /-- 산업재해보상보험법 제103조의 심사 청구다(2027-01 추가). -/
+  iacReview : Option Bool
   /-- 심판청구서를 다른 행정기관에 낸 날. -/
   misfiledOn : Option Date
   /-- 처분청이 심판청구 절차(낼 기관)를 바르게 알렸다. `some false`는 알리지 않았거나 잘못 알린 것이다. -/
@@ -464,6 +478,21 @@ def EffectiveBy (w : World) : Prop :=
        ((∃ e, w.noticeEffect = some e ∧ e ≤ a) ∨
         (w.noticeEffect = none ∧ ∃ n, w.noticeOn = some n ∧ dayNum n + 14 < dayNum a))))
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- 다른 이름의 서면이 성질상 행정심판청구다. [법리] 처분의 취소나 변경을 구하는 서면이 제출됐으면 표제와 제출기관을 가리지 않고 심판청구로 보고,
+빠진 사항은 보정하게 한다(92누19194, 94누16250). 다만 국민고충처리위원회에 낸 고충민원은 제도의 성격이 달라 처분청이나 재결청에 송부된 때만
+심판청구로 본다(95누5332). 제출기관이 처분청·재결청이거나 그곳에 송부됐으면 `DocCounts`로 선다. 언제 청구한 것으로 보는지(`FiledOn`)는 말하지 않는다. -/
+def DocIsAppeal (w : World) : Prop :=
+  DocCounts w ∨ (w.docAsksReview = some true ∧ w.docOffice = some .otherAgency ∧ ∃ f, w.docOn = some f)
+
+/-- 산업재해보상보험법 제103조의 심사 청구가 보험급여 결정등이 있음을 안 날부터 90일(같은 조 제3항, 2008. 7. 1.부터 문언이 같다)을 지났다.
+약한 목표다: 불고지·불가항력처럼 같은 법 제111조 제3항에 따라 보충될 수 있는 행정심판법의 예외가 없다는 것까지는 말하지 않는다.
+취소를 구하는 청구이고 기간이 진행한다는 것은 있어야 한다. -/
+def IacPast (w : World) : Prop :=
+  w.iacReview = some true ∧ (∃ f k, w.filed = some f ∧ 20080701 ≤ f ∧ Started w k ∧ ¬ Within w 90 k f) ∧
+    ¬ NoPeriod w ∧ ¬ NotRunning w
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 theorem within_of (w : World) {n : Nat} {s f : Date} (h : dayNum f ≤ dayNum s + n) : Within w n s f := by
@@ -629,6 +658,8 @@ def World.base : World where
   docToAgency := none
   docForwarded := none
   docForwardedOn := none
+  docOffice := none
+  iacReview := none
   misfiledOn := none
   agencyTold := none
   thirdParty := none

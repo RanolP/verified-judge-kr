@@ -88,8 +88,10 @@
    "old_expect": null,
    "old_note": "",
    "assessments": [],
-   "doctrines_used": [],
-   "court_conclusion": "undetermined",
+   "doctrines_used": [
+    "prior_defence"
+   ],
+   "court_conclusion": "defence",
    "conclusion": {
     "src": "s9",
     "quote": "피고는 위 약정에 따른 지급으로 원고에게 대항할 수 있고"
@@ -106,14 +108,27 @@
      "src": "s9",
      "quote": "원고의 채권압류 및 전부명령",
      "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "보다 전인 1998. 3. 28.에 이루어졌으므로",
+     "prop": "w.directPayAgreed = some 19980328",
+     "note": "앞의 \"임금 상당액을 공사대금에서 직접 지급하기로 하는 약정은\"이 주어다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "피고가 대영방수의 근로자들에게 1998. 4. 11.과 1998. 4. 13. 지급한 임금상당액",
+     "prop": "w.directPaid = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "영역 밖: 제3채무자(도급인)가 송달 전에 한 임금 직접지급 약정을 항변으로 전부채권자에게 대항할 수 있는지가 쟁점이다. 규칙은 제3채무자의 항변을 담지 않고, 전부명령의 효력 자체는 다투지 않았다.",
-   "model": "order := some .transfer\nservedOn := some 19980411",
-   "note": "직접지급 약정일(1998. 3. 28.)과 지급일(1998. 4. 11., 4. 13.)은 옮길 필드가 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "servedOn := some 19980411\norder := some .transfer\ndirectPayAgreed := some 19980328\ndirectPaid := some true",
+   "note": "84다카545의 법리(이 판결 s8이 참조)로 끌어낸다. 지급이 송달일(1998. 4. 11.)과 그 뒤여도 약정이 먼저면 대항한다. 대항할 수 있는 범위는 임금 상당액이다.",
+   "same_case_doctrine": [],
+   "goal": "WageDefenceAvails w",
+   "proof": "exact ⟨hf.f2, hf.f4, _, _, hf.f3, hf.f1, by decide⟩"
   }
  ]
 }

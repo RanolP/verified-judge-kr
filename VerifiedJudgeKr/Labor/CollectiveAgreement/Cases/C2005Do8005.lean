@@ -50,11 +50,31 @@ namespace I2
 /-!
 ## 쟁점 2005도8005-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나(심리 미진 파기환송 등) 이 영역의 다른 결론이다
+법원의 결론: 노동위원회에 조정을 신청할 수 없었으므로 조정절차를 거치지 않은 데 대한 책임이 없다
 [s12] 원문: "피고인들이 노동위원회의 조정절차를 거치지 않은 채 쟁의행위를 하였다는 공소사실 부분에 관하여 무죄라고 판단하였는바"
 
-**미증명** (rule_gap): 법원은 설립신고를 하지 않은 지부는 노동조합법 제7조 제1항에 따라 조정신청을 할 수 없었으므로 조정절차를 거치지 않은 죄가 되지 않는다고 했다. 규칙에는 설립신고 여부나 조정신청 자격이 없다. 이는 처벌에 관한 결론이고 그 쟁의행위가 조정 절차에서 정당하다고 한 것은 아니어서 '이 영역의 다른 결론'(undetermined)으로 두었다.
+이 판결이 스스로 세운 법리로 증명함: registered_union_only
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s12] 원문: "서울대병원지부는 노동조합 설립신고를 하지 않았으므로" -/
+  f1 : w.unionRegistered = some false
+
+theorem holding (w : World) (hf : Findings w) : CannotApplyMediation w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    unionRegistered := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

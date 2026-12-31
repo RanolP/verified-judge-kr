@@ -11,7 +11,8 @@
    "Ordinary w"
   ],
   "not_ordinary": [
-   "NotOrdinary w"
+   "NotOrdinary w",
+   "NotWage w"
   ],
   "monthly_hours": [
    "MonthlyHours w 174",
@@ -31,7 +32,8 @@
    "DoublePremium w"
   ],
   "night": [
-   "NightPremium w"
+   "NightPremium w",
+   "NightSurcharge w 4797"
   ],
   "no_overtime": [
    "NoOvertime w"
@@ -61,7 +63,8 @@
   ],
   "leave": [
    "LeavePay w",
-   "LeaveAccrued w"
+   "LeaveAccrued w",
+   "LeavePayOnOrdinary w"
   ],
   "no_leave": [
    "NoLeaveAccrued w"
@@ -93,7 +96,9 @@
   "¬ SupervisorExempt w",
   "OverWeekLimit w",
   "MaxFirstLeave w 26",
-  "MustGrant w"
+  "MustGrant w",
+  "NightSurcharge w 4797",
+  "LeavePayOnOrdinary w"
  ],
  "conclusion_ko": {
   "ordinary": "그 임금은 통상임금에 해당한다",
@@ -150,7 +155,9 @@
   "hindrance",
   "wouldHaveStruck",
   "precluded",
-  "acceptedOnLeaveDay"
+  "acceptedOnLeaveDay",
+  "lateUnavoidable",
+  "changeAbusive"
  ],
  "rule_predicates": [
   "BreaksFixity",
@@ -225,7 +232,12 @@
   "start40",
   "startPublicHoliday",
   "startWeek7",
-  "statutory40"
+  "statutory40",
+  "NotWage",
+  "NightSurcharge",
+  "LeavePayOnOrdinary",
+  "LateClaimHindrance",
+  "GreatHindrance"
  ],
  "doctrines": {
   "regular_any_interval": {
@@ -458,6 +470,30 @@
    "text": "사용 촉진을 했어도 지정한 휴가일의 근로를 사용자가 받아들였으면 보상할 의무가 있다",
    "sources": [
     "2019다279283"
+   ]
+  },
+  "welfare_points": {
+   "text": "선택적 복지제도에 따른 복지포인트는 단체협약·취업규칙 등에 근거해 계속적·정기적으로 배정해도 근로기준법의 임금이 아니고 그 결과 통상임금도 아니다",
+   "sources": [
+    "2016다48785"
+   ]
+  },
+  "night_surcharge_only": {
+   "text": "야간근로에 대하여는 그 시간에 상당한 임금 외에 통상임금의 100분의 50 이상을 따로 더 주어야 한다. 가산금은 기본임금을 뺀 액수로 셈한다",
+   "sources": [
+    "71다1713"
+   ]
+  },
+  "leave_pay_on_ordinary": {
+   "text": "연차휴가수당은 취업규칙 등에서 산정 기준을 정하지 않았으면 통상임금을 기초로 산정한다(제60조 제5항)",
+   "sources": [
+    "2018다239110"
+   ]
+  },
+  "late_leave_claim": {
+   "text": "노선 여객자동차운송사업처럼 정시성이 중요한 사업에서 단체협약이 정한 휴가 청구의 기한을 불가피한 사유 없이 지키지 않은 청구는 사업 운영에 막대한 지장을 주는 경우에 해당하고, 특별한 사정이 없는 한 시기변경권을 행사할 수 있다",
+   "sources": [
+    "2021도11886"
    ]
   }
  },

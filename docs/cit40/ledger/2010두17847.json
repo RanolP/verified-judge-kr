@@ -107,26 +107,44 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "2002. 2. 19. 매도인 소외인 등과 이 사건 토지를 121억 원",
-     "prop": "w.item = .cost"
+     "quote": "그 중 실제 지급하지 아니한 금액을 20억 원으로 보아 이를 손금불산입",
+     "prop": "w.disp = false"
     },
     {
      "name": "f2",
      "src": "s10",
-     "quote": "그 중 실제 지급하지 아니한 금액을 20억 원으로 보아 이를 손금불산입",
-     "prop": "w.disp = false"
+     "quote": "이 사건 토지의 매매대금 121억 원을 이 사건 토지 등에 신축한 상가건물의 분양수익에 대한 손금으로 계상",
+     "prop": "w.saleCost = some .realEstatePrice"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "이 사건 분양수익이 익금에 산입된 2002 사업연도",
+     "prop": "w.saleRevenueIn = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "잔금 102억 5,000만 원)에 매수하는 계약을 체결",
+     "prop": "w.priceFixed = some 10250000000"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s13",
     "quote": "2002 사업연도의 손금에 산입되어야 할 것이다"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "부동산 매입가액은 그 양도 익금이 귀속하는 사업연도의 손금이라는 대응 규칙이 없다. 2002 사업연도의 기간도 없다.",
-   "model": "item := .cost\ndisp := false",
-   "same_case_doctrine": []
+   "model": "disp := false\nsaleCost := some .realEstatePrice\nsaleRevenueIn := some true\npriceFixed := some 10250000000",
+   "same_case_doctrine": [
+    "realEstateCost"
+   ],
+   "goal": "StruckX w",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.realEstateCost hf.f2 hf.f3 ⟨_, hf.f4⟩)⟩",
+   "doctrines_used": [
+    "realEstateCost"
+   ],
+   "note": "미지급 잔금 5,000만 원에 관한 쟁점이다. 매매대금 121억 원 가운데 공제된 계약금 18억 5,000만 원은 2002 사업연도의 손금이 아니라고 했으므로(s12, 쟁점 2) 확정된 매입가액으로는 잔금 102억 5,000만 원만 옮긴다."
   },
   {
    "id": "2010두17847-2",

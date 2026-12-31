@@ -116,20 +116,36 @@
      "src": "s9",
      "quote": "임차주택의 인도와 전입신고를 마침으로써",
      "prop": "∃ y : Nat, w.registered = some y"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "위 아파트를 신탁법에 따라 신탁하여 신탁을 원인으로 한 소유권이전등기를 마쳤는데",
+     "prop": "w.acquired = some .trust"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 판단한 것은 신탁을 원인으로 소유권이전등기를 받은 수탁자가 법 제3조 제2항의 양수인으로서 임대인의 지위를 승계하는지다. 양수인의 임대인 지위 승계와 수탁자가 양수인에 해당하는지는 규칙에 없다(Rival.transferee는 매매·증여·교환 등으로 소유권을 취득한 사람을 말하고, 수탁자가 여기에 드는지가 바로 이 판결의 판단이어서 사실로 옮기지 않았다). 또 인도일, 전입신고일, 신탁 소유권이전등기일이 판결문에 없어 OppRequisites w의 EffectiveBefore도 끌어낼 수 없다. 적용 범위와 대항요건 구비만 부분 증명했다.",
-   "partial": {
-    "goal": "LeaseCovered w ∧ Perfected w",
-    "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, max x y, x, y, hx, hy, Nat.le_max_left x y, Nat.le_max_right x y⟩"
-   },
-   "model": "delivered := some 19990101\nregistered := some 19990101",
-   "note": "s9는 '대항요건을 갖춘 후' 신탁등기가 마쳐졌다고 하나 날짜가 없고 '후'가 전날 이전인지도 알 수 없어 순서를 명제로 옮기지 않았다. 모델의 날짜는 존재 명제를 채우기 위한 임의의 값이다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "임차주택의 인도와 전입신고를 마침으로써 주택임대차보호법 제3조 제1항 소정의 대항요건을 갖춘 후",
+     "prop": "∃ r : Nat, w.rivalDate = some r ∧ EffectiveBefore w r"
+    }
+   ],
+   "doctrines_used": [
+    "transferee_final",
+    "trustee_full_owner"
+   ],
+   "status": "proved",
+   "model": "delivered := some 19950101\nregistered := some 19950101\nacquired := some .trust\nrivalDate := some 19950601",
+   "note": "[약한 목표] 막는 사유는 보지 않는다. 다툰 점(수탁자가 양수인인가)은 규칙 IsTransferee에서 나온다. 수탁자가 소유권을 대내외적으로 완전히 이전받는다는 것은 91다12608, 종국적·확정적 이전이 양수인의 기준이라는 것은 93다4083, 신탁등기 때의 임대인 지위가 수탁자에게 승계된다는 것은 2012다62561이 말한다. a1은 다투지 않은 선후(대항요건을 갖춘 후 신탁등기)이고 날짜가 없어 판단으로 받았다. 같은 날이었을 가능성은 판결문이 말하지 않는다. 모델의 날짜는 임의의 값이다.",
+   "same_case_doctrine": [
+    "transferee_final",
+    "trustee_full_owner"
+   ],
+   "goal": "LessorSucceeds w",
+   "proof": "obtain ⟨r, hr, he⟩ := ha.a1\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], he⟩",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl⟩, ⟨19950601, rfl, 19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩⟩"
   }
  ]
 }
