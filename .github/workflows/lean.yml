@@ -1,8 +1,16 @@
 name: lean
 
+# PR 브랜치에 푸시할 때 push와 pull_request가 같은 커밋을 두 번 빌드하지 않도록,
+# push 빌드는 main에서만 돌린다.
 on:
   push:
+    branches: [main]
   pull_request:
+
+# 같은 PR에 새 커밋이 오면 이전 빌드를 멈춘다. main 빌드는 run_id로 묶여 서로 멈추지 않는다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
