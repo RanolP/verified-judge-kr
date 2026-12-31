@@ -113,14 +113,25 @@
      "note": "선박은 Asset의 토지·건물·공동주택·주식 어느 것도 아니다."
     }
    ],
-   "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 구 상속세법 제9조 제4항, 구 시행령 제5조의2 제3호(근저당권이 설정된 재산을 피담보채권최고액으로 평가하는 특례)의 적용을, 채권최고액이 실제가액보다 크다는 것을 납세의무자가 증명하여 벗어날 수 있는지다. 규칙은 이 특례(현행 법 제66조)를 옮기지 않았고, World의 평가방법(market·supplementary)으로는 채권최고액에 따른 평가를 나타낼 수 없다. 법원은 채권최고액이 '상속개시 당시의 시가보다 훨씬 큰 금액'이라고 했을 뿐 그 시가가 어떤 가액 자료(매매·감정 등)에서 나온 것인지, 과세관청이 어떻게 평가했는지를 말하는 구절이 없어 ¬ HardToAssess w도 끌어낼 수 없다('시가가 있다'는 것을 통째로 판단 전제로 받으면 목표를 되풀이하게 된다).",
-   "model": "act := some .old\ncause := .inheritance\nasset := .other",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
-   "note": "피고(과세관청)의 상고를 기각했으므로 결론은 '위법'이다. 전원합의체 판결이다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "근저당권의 피담보채권최고액은 이 사건 상속개시 당시의 시가보다 훨씬 큰 금액으로 결정된 경우이므로",
+     "prop": "w.claimOverstated"
+    }
+   ],
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nasset := .other\npledge := some .standing\nclaimOverstated := True",
+   "note": "피고(과세관청)의 상고를 기각했으므로 결론은 '위법'이다. 전원합의체 판결이다. 다툰 점은 채권최고액이 실제가액보다 크다는 증명으로 특례에서 벗어날 수 있는지(법리)이고, 크다는 사실판단은 원심 판단을 받았다.",
+   "same_case_doctrine": [
+    "overstated_ceiling"
+   ],
+   "goal": "¬ ClaimValueApplies w",
+   "proof": "exact fun h => h.2.2 ha.a1",
+   "doctrines_used": [
+    "overstated_ceiling"
+   ]
   }
  ]
 }

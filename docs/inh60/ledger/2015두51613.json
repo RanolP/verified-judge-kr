@@ -227,25 +227,44 @@
      "src": "s25",
      "quote": "이 사건 즉시연금보험의 계약자 및 수익자 지위",
      "prop": "w.asset = .other"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s21",
-     "quote": "그 자체의 시가를 곧바로 산정할 적절한 방법이 없다",
-     "prop": "∀ e, e ∈ w.evidence → ¬ MarketValue w e",
-     "note": "대법원 스스로의 판단이다. 시가 후보로 든 어떤 가액 자료도 시가가 아니라는 뜻으로 옮겼다. 이 쟁점의 결론(평가방법의 적법 여부)이 아니라 그 전제가 되는 판단이다."
+     "name": "f5",
+     "src": "s25",
+     "quote": "이 사건 즉시연금보험의 계약자 및 수익자 지위의 가액",
+     "prop": "w.insurancePolicy = true"
+    },
+    {
+     "name": "f6",
+     "src": "s19",
+     "quote": "이 사건 즉시연금보험의 증여 당시 보험계약의 청약철회기간이 경과하지 않았으므로",
+     "prop": "∃ e, w.withdrawEnd = some e ∧ 20110110 ≤ e"
+    },
+    {
+     "name": "f7",
+     "src": "s25",
+     "quote": "보험료 환급권의 가액인 납입보험료 상당액을 원고들이 증여받은 이 사건 즉시연금보험의 계약자 및 수익자 지위의 가액으로 보아 한 이 사건 처분",
+     "prop": "w.policyUsed = some .premium"
+    },
+    {
+     "name": "f8",
+     "src": "s23",
+     "quote": "이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상",
+     "prop": "w.annuityLower = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없고 달리 평가 규정도 없으므로 양립할 수 없는 권리들의 가액 가운데 가장 높은 것(청약철회기간 안이면 납입보험료, 지난 뒤면 해지환급금)을 기준으로 과세한다는 법리로 판단했다. 규칙(Lawful)은 시가 평가(매매등 가액)와 법 제61조~제65조의 보충적 평가만 담고 있어 이 법리가 없다. 과세관청이 납입보험료로 평가한 방법도 Method(market·supplementary)의 어느 쪽에도 들지 않는다.",
-   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20110110\nasset := .other",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro e he hm\nexact not_market_of_not_sound (fun h => h) hm",
-   "note": "과세관청이 납입보험료(청약철회로 인한 보험료 환급권의 가액)로 평가했다는 사실(s18, s25)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 요건 하나(HardToAssess w)는 판단 전제 a1과 같은 말이어서 목표로 삼지 않았다(순환).",
-   "same_case_doctrine": []
+   "assessments": [],
+   "doctrines_used": [
+    "policy_highest_right"
+   ],
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20110110\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\nwithdrawEnd := some 20110112\nannuityLower := some true",
+   "note": "과세관청이 납입보험료(청약철회로 인한 보험료 환급권의 가액)로 평가했다는 사실(s18, s25)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 요건 하나(HardToAssess w)는 판단 전제 a1과 같은 말이어서 목표로 삼지 않았다(순환). 계약자 변경일 2011. 1. 10.에 철회기간이 지나지 않았다는 것은 원심 인정이고 s22·s25가 받아들였다.",
+   "same_case_doctrine": [
+    "policy_highest_right"
+   ],
+   "goal": "PolicyValuedRight w",
+   "proof": "obtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, hf.f7, hf.f5, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩\nrw [hf.f3]\nexact h1"
   }
  ]
 }

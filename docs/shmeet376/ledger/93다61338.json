@@ -194,10 +194,8 @@
     "src": "s16",
     "quote": "총회결의가 존재한다고 볼 수 없을 정도의 중대한 하자가 있는 경우에 해당하여 주주총회의 결의가 부존재한다고 할 것이고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "주주 아닌 사람들만 참석해 결의했다는 부존재사유가 규칙에 없다. ineligibleVoted로 옮기면 결의방법의 하자(취소사유)까지만 나온다. 진정한 주주에게 통지하지 않았다는 말은 없고 불참했다고만 하므로 noticeScope로 옮기지 않았다.",
-   "note": "후임을 선임한 1991. 5. 6.자 결의를 기준으로 옮겼다. 1992. 12. 30.자 결의에도 같은 판단을 했다. 누가 주주인지는 본안에서 다투어졌으나 주식 소유 사실(s15, s19)로 풀렸다. s15의 \"결의를 한 것처럼 의사록을 작성\"은 s16이 참석해 결의한 것으로 보므로 held = some false로 옮기지 않았다.",
+   "status": "proved",
+   "note": "후임을 선임한 1991. 5. 6.자 결의를 기준으로 옮겼다. 1992. 12. 30.자 결의에도 같은 판단을 했다. 누가 주주인지는 본안에서 다투어졌으나 주식 소유 사실(s15, s19)로 풀렸다. s15의 \"결의를 한 것처럼 의사록을 작성\"은 s16이 참석해 결의한 것으로 보므로 held = some false로 옮기지 않았다. 누가 주주인지는 s15·s19의 인정사실이다. 79다71은 주주의 출석이 없는 총회를 부존재로 보았고, 87다카2316은 통지도 참석도 없이 주주 아닌 자들이 모인 경우다. 이 판결은 통지가 있었는지를 말하지 않는다.",
    "findings": [
     {
      "name": "f1",
@@ -228,19 +226,24 @@
      "src": "s15",
      "quote": "원고들 3인과 소외 7이 피고 회사의 총 발행주식 20,000주의 각 4분의 1인 5,000주씩을 소유하고 있었는데",
      "prop": "w.soleShareholder = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s16",
+     "quote": "주주들인 원고들과 소외 7은 전혀 참석하지 아니한 가운데 정당한 주주도 아닌 자들만이 참석하여 위와 같은 임원선임의 결의를 한 것",
+     "prop": "w.holdersAttended = some false"
     }
    ],
-   "partial": {
-    "goal": "VotingDefect w ∧ Uncured w",
-    "proof": "exact ⟨Or.inr (Or.inl hf.f3), uncured w hf.f4 hf.f5⟩"
-   },
    "assessments": [],
    "doctrines_used": [
-    "one_person",
-    "whole_meeting"
+    "no_holder_meeting"
    ],
-   "model": "meetingDate := some 19910506\nmatter := some .directorElection\nineligibleVoted := some true\nallAgreed := some false\nsoleShareholder := some false",
-   "same_case_doctrine": []
+   "model": "meetingDate := some 19910506\nmatter := some .directorElection\nineligibleVoted := some true\nallAgreed := some false\nsoleShareholder := some false\nholdersAttended := some false",
+   "same_case_doctrine": [
+    "no_holder_meeting"
+   ],
+   "goal": "NoHolderMeeting w ∧ Uncured w",
+   "proof": "exact ⟨hf.f6, uncured w hf.f4 hf.f5⟩"
   }
  ]
 }

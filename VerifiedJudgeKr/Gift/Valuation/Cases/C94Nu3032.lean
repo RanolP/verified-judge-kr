@@ -52,11 +52,9 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s9] 원문: "원심이 위 상속재산에 관하여 그 시가산정이 어려움을 전제로 하여 특정지역 배율방식에 따라 상속재산평가를 한 피고의 이 사건 과세처분을 정당하다고 판단한 것은 ‘시가를 산정하기 어려운 사정’의 주장입증책임에 관한 법리를 오해하여 판결에 영향을 미친 위법을 저지른 것"
-
-**미증명** (rule_gap): 법원의 판단은 증명책임에 관한 것이다: 시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 주장·입증책임이 과세관청에 있는데 피고가 아무런 주장·입증을 하지 않았고 달리 자료도 없다(s8). 규칙은 요건의 성립만 말하고 증명책임을 담고 있지 않다. 규칙의 ¬ HardToAssess w는 '시가인 가액 자료가 있다'는 뜻인데, 판결문은 시가로 볼 가액 자료를 하나도 들지 않았고 시가 산정이 어렵지 않았다고 판단한 구절도 없다. '어려운 사정의 입증이 없다'를 ¬ HardToAssess w로 받으면 구절보다 더 말하게 되어 판단 전제로 두지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1990.12.31. 법률 제4283호로 개정되기 전의 것) 제9조" -/
   f1 : w.act = some .old
@@ -64,26 +62,26 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .inheritance
   /-- [s9] 원문: "특정지역 배율방식에 따라 상속재산평가를 한 피고의 이 사건 과세처분" -/
   f3 : w.method = .supplementary
+  /-- [s8] 원문: "시가를 산정하기 어려운 사정에 대하여는 아무런 주장입증을 하지 아니하였고" -/
+  f4 : w.hardshipShown = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ HardToAssess w → ¬ Lawful w := by
-  intro hh
-  refine not_lawful_supp_of_market hf.f3 hh ?_
-  intro hd
+theorem holding (w : World) (hf : Findings w) : HardshipUnproved w := by
+  refine ⟨hf.f3, fun hd => ?_, hf.f4⟩
   have hn := hd.1
   simp [NewLaw, hf.f1] at hn
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
     cause := .inheritance
-    method := .supplementary }
+    method := .supplementary
+    hardshipShown := some false }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

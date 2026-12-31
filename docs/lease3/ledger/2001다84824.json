@@ -120,18 +120,17 @@
      "prop": "∃ r : Nat, w.rivalDate = some r ∧ 19900208 ≤ r ∧ r ≤ 19900209"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 개정법 시행(1989. 12. 30.) 뒤 개정 시행령 시행(1990. 2. 19.) 전에 설정된 4, 5순위 근저당권에 대해서는 개정 시행령을 소급 적용할 수 없고 종전 시행령이 효력을 유지한다고 했다. 규칙의 tierOf는 바로 이 구간(1989. 12. 30. ~ 1990. 2. 18.)을 none으로 두어 어느 기준표도 고르지 않으므로, 이 판결의 법리(종전 시행령 적용)를 담고 있지 않다. 그 구간에서 SmallTenant는 법원의 판단(smallInGap)으로만 정해지는데, 판결문은 종전 시행령의 금액과 견주어 피고가 소액임차인이 아니라고 말한 구절 없이 파기환송했다. 주택 소재지와 경매신청 등기일을 말하는 구절도 없다.",
-   "partial": {
-    "goal": "Perfected w ∧ ∃ r : Nat, w.rivalDate = some r ∧ tierOf r = none",
-    "proof": "obtain ⟨r, hr, h1, h2⟩ := hf.f6\nrefine ⟨⟨19980309, 19980301, 19980309, hf.f3, hf.f4, by decide, by decide⟩, r, hr, ?_⟩\nunfold tierOf\nrw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]"
-   },
+   "doctrines_used": [
+    "old_decree_survives"
+   ],
+   "status": "proved",
    "model": "deposit := some 20000000\ndelivered := some 19980301\nregistered := some 19980309\nrival := .secured\nrivalDate := some 19900208",
-   "consistent_proof": "refine ⟨rfl, rfl, rfl, rfl, rfl, ⟨19900208, rfl, by decide, by decide⟩⟩",
-   "note": "4, 5순위 근저당권 설정일이 s7(원심 인정)에는 1990. 2. 8., s8(대법원)에는 1990. 2. 9.로 적혀 있어 하나로 정하지 않고 '1990. 2. 8. 이상 1990. 2. 9. 이하'로 옮겼다(어느 쪽이든 결론에 차이가 없다). 쟁점의 상대방 권리는 4, 5순위 근저당권이다(1~3순위와 6, 7순위는 다른 날짜). 임대차 목적물은 '이 사건 부동산 중 2층 전부'로만 적혀 있어 premises를 옮기지 않았다. 법원 소재(대구)만으로는 주택 소재지를 옮기지 않았다. 파기환송이지만 대법원이 4, 5순위 근저당권에 대한 우선변제를 인정한 원심 판단을 위법하다고 했으므로 결론을 unlawful로 두었다. 옛 추출은 date를 1982. 3. 16.(1순위 근저당권)으로, smallByCourt = false로 받았다. 부분 증명은 대항요건을 갖춘 것과 그 근저당권 설정일이 기준표가 비는 구간에 든다는 것뿐이다.",
-   "same_case_doctrine": []
+   "note": "법리 문장(s8)은 이 판결의 것이다. 4, 5순위 근저당권(1990. 2. 8.)에 대한 관계만 말한다. 법원은 새 시행령을 소급 적용한 원심을 파기했을 뿐 종전 시행령의 금액과 직접 견주지는 않았다. 증명은 종전 시행령(제12283호) 제3조 제1항의 상한(직할시 500만 원, 기타 400만 원)을 보증금 2,000만 원이 어느 지역에서도 넘는다는 데서 나온다.",
+   "same_case_doctrine": [
+    "old_decree_survives"
+   ],
+   "goal": "SmallBarred w",
+   "proof": "obtain ⟨r, hr, h1, h2⟩ := hf.f6\nrefine Or.inl ⟨hf.f5, r, 20000000, hr, hf.f2, by omega, by omega, ?_⟩\nintro l lim h\ncases l <;> simp [limit] at h <;> omega"
   }
  ]
 }

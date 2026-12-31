@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s25] 원문: "같은 취지인 원심의 판단은 정당하고, 거기에 상고이유로 주장하는 바와 같은 비상장주식의 평가방법에 관한 법리오해 등의 위법이 있다고 할 수 없다"
-
-**미증명** (rule_gap): 쟁점은 상속세 과세가액에 가산한 생전 증여재산(토지)을 비상장주식의 보충적 평가에서 법인의 순자산가액에 다시 포함하는 것이 중복과세금지·실질과세 원칙에 반하는지다(법 제13조 제1항, 제63조 제1항 제1호 (다)목, 시행령 제54조 제2항, 제55조 제1항). 순자산가액의 범위와 중복과세금지 법리는 규칙에 없고 suppApplied로만 받는데, 법원의 판단은 순자산가액에 그 토지를 포함한다는 한 가지에 관한 것이어서 suppApplied 전체를 판단 전제로 둘 구절이 없다. 시가를 산정하기 어렵다는 점(HardToAssess)을 말하는 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 상속세 및 증여세법(2000. 12. 29. 법률 제6301호로 개정되기 전의 것) 제13조 제1항 제2호" -/
   f1 : w.act = some .ietga
@@ -37,6 +35,15 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s24] 원문: "이 사건 비상장주식의 상속개시일 당시의 가액을 법 시행령상의 보충적 평가방법에 의하여 평가하면서" -/
   f5 : w.method = .supplementary
+  /-- [s16] 원문: "이 사건 토지를 제외한 나머지 소외회사의 자산만을 기준으로" -/
+  f6 : w.corpOwnsItem = some true
+  /-- [s11] 원문: "생전 증여재산인 이 사건 토지를 포함한 소외회사의 순자산가액을 기준으로 이 사건 주식의 1주당 가액을 평가하는 한편" -/
+  f7 : w.itemCounted = true
+
+theorem holding (w : World) (hf : Findings w) : NetAssetItemRight w := by
+  exact ⟨by simp [NewLaw, hf.f1], hf.f4, hf.f7, hf.f6⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -45,10 +52,12 @@ def model : World :=
     cause := .inheritance
     baseDate := 20000928
     asset := .unlistedShare
-    method := .supplementary }
+    method := .supplementary
+    corpOwnsItem := some true
+    itemCounted := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

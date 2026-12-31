@@ -209,16 +209,26 @@
      "src": "s13",
      "quote": "2018. 7. 2. 이 사건 임대차계약서에 확정일자를 받았다",
      "prop": "w.fixedDate = some 20180702"
+    },
+    {
+     "name": "f8",
+     "src": "s18",
+     "quote": "소외 1은 임대차기간 중인 2019. 12. 16. 이 사건 주택에 관하여 2019. 11. 4. 매매를 원인으로 한 소유권이전등기를 마쳤고",
+     "prop": "w.registrantOwned = some 20191216"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 임차인이 2019. 12. 16. 임차주택의 소유권이전등기를 마쳐 소유자가 됨으로써 그 주민등록이 임대차의 공시방법이 될 수 없게 되어 대항력과 우선변제권을 잃었다고 보았다(보증약관의 면책사유). 규칙에는 임차인의 소유권 취득으로 대항력이 소멸한다는 사유가 없다. OppLost의 lostDate는 임차인이 스스로 주민등록을 옮기거나 점유를 그만둔 날이어서 맞지 않고, 이 사건에는 임차인이 권리를 주장하는 상대방(양수인·경매 매수인·채권자)과 그 권리 취득일도 없어 refDate·rivalDate를 정할 수 없다.",
-   "model": "deposit := some 450000000\nsite := some .seoul\nregistered := some 20180412\nfixedDate := some 20180702",
-   "note": "임차인의 소유권이전등기일(2019. 12. 16., s18)은 World에 옮길 필드가 없다. 인도일은 판결문에 없다. 소유권 취득 뒤 주민등록의 공시 효력 부정(s22)은 일반 법리 문장이어서 판단 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "owner_extinguishes"
+   ],
+   "status": "proved",
+   "model": "deposit := some 450000000\nsite := some .seoul\nregistered := some 20180412\nfixedDate := some 20180702\nregistrantOwned := some 20191216",
+   "note": "이 판결이 처음 말한 일반 법리(s22)로 증명했다. 2025다210305가 입주자에 관해 같은 말을 한다. 보증약관의 면책사유 해석은 증명에 들어 있지 않다.",
+   "same_case_doctrine": [
+    "owner_extinguishes"
+   ],
+   "goal": "OppBarred w ∧ PriBarred w",
+   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, hf.f8⟩\nexact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩"
   }
  ]
 }

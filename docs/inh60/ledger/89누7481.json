@@ -95,16 +95,26 @@
      "src": "s9",
      "quote": "원고들 명의의 소유권이전등기(증여)가 이루어지기 직전까지",
      "prop": "w.cause = .gift"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고들 명의의 소유권이전등기가 바로 그날에 그 등기에 앞서 같은 부동산 위에 있던 근저당권설정등기를 말소하고",
+     "prop": "w.pledge = some (.goneBefore 0)"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 구 상속세법 제9조 제4항, 시행령 제5조의2 제3호(근저당권이 설정된 재산은 채권최고액과 본래의 평가액 중 큰 금액으로 평가)의 적용 범위다(증여등기 당일 근저당권이 말소된 부동산이 '근저당권이 설정된 재산'인지). 규칙은 저당권 등이 설정된 재산의 평가 특례를 옮기지 않았고, World의 평가방법(market·supplementary)으로는 채권최고액에 의한 평가를 나타낼 수 없다.",
-   "model": "act := some .old\ncause := .gift",
-   "consistent_proof": "exact ⟨rfl, rfl⟩",
-   "note": "증여일, 채권최고액, 과세관청의 평가액을 말하는 구절은 판결문에 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .gift\npledge := some (.goneBefore 0)",
+   "note": "증여일, 채권최고액, 과세관청의 평가액을 말하는 구절은 판결문에 없다. 채권최고액이 실제가액보다 크다는 예외가 없다는 점은 목표에 넣지 않았다.",
+   "same_case_doctrine": [
+    "pledge_until_transfer"
+   ],
+   "goal": "PledgedProperty w",
+   "proof": "exact ⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f3, hf.f2, by decide⟩",
+   "doctrines_used": [
+    "pledge_until_transfer"
+   ]
   }
  ]
 }

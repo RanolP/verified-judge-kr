@@ -177,25 +177,44 @@
      "src": "s13",
      "quote": "이 사건 즉시연금보험 중 일시납 보험료 600,000,000원짜리 1건씩",
      "prop": "w.asset = .other"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s17",
-     "quote": "그 자체의 시가를 곧바로 산정할 적절한 방법이 없다",
-     "prop": "∀ e, e ∈ w.evidence → ¬ MarketValue w e",
-     "note": "대법원 스스로의 판단이다. 시가 후보로 든 어떤 가액 자료도 시가가 아니라는 뜻으로 옮겼다. 이 쟁점의 결론(평가방법의 적법 여부)이 아니라 그 전제가 되는 판단이다."
+     "name": "f5",
+     "src": "s13",
+     "quote": "이 사건 즉시연금보험 중 일시납 보험료 600,000,000원짜리 1건씩을, 2012. 7. 19. 일시납 보험료 300,000,000원짜리 1건씩을 각 증여하면서",
+     "prop": "w.insurancePolicy = true"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "청약철회기간이 경과한 2012. 7. 3.",
+     "prop": "∃ e, w.withdrawEnd = some e ∧ e < 20120703"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "그 실질이 납부보험료를 곧바로 증여받은 것과 동일하다고 보아, 원고들에게 각 납입보험료 900,000,000원과 위 781,724,842원의 차액에 관하여 산정한 증여세",
+     "prop": "w.policyUsed = some .premium"
+    },
+    {
+     "name": "f8",
+     "src": "s19",
+     "quote": "이 사건 즉시연금보험을 해지하여 보험료를 환급받을 수 있는 권리의 가액보다 적은 이상",
+     "prop": "w.annuityLower = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없고 달리 평가 규정도 없으므로 양립할 수 없는 권리들의 가액 가운데 가장 높은 것(청약철회기간 안이면 납입보험료, 지난 뒤면 해지환급금)을 기준으로 과세한다는 법리로 판단했다. 규칙(Lawful)은 시가 평가(매매등 가액)와 법 제61조~제65조의 보충적 평가만 담고 있어 이 법리가 없다. 과세관청이 납입보험료로 평가한 방법도 Method(market·supplementary)의 어느 쪽에도 들지 않는다.",
-   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20120703\nasset := .other",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro e he hm\nexact not_market_of_not_sound (fun h => h) hm",
-   "note": "법원은 해지환급금 상당액(각 832,536,017원)이 재산적 가치에 가장 부합하는 금액이라고 보아, 납입보험료(각 900,000,000원)로 평가한 처분이 전부 적법하다고 한 원심을 파기했다. 과세관청이 납입보험료로 평가했다는 사실(s15)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다.",
-   "same_case_doctrine": []
+   "assessments": [],
+   "doctrines_used": [
+    "policy_highest_right"
+   ],
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20120703\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\nwithdrawEnd := some 20120629\nannuityLower := some true",
+   "note": "법원은 해지환급금 상당액(각 832,536,017원)이 재산적 가치에 가장 부합하는 금액이라고 보아, 납입보험료(각 900,000,000원)로 평가한 처분이 전부 적법하다고 한 원심을 파기했다. 과세관청이 납입보험료로 평가했다는 사실(s15)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 2012. 7. 3. 증여분에 관한 것이다. 2012. 7. 19. 증여분도 철회기간이 지난 뒤다.",
+   "same_case_doctrine": [
+    "policy_highest_right"
+   ],
+   "goal": "PolicyValuedWrong w",
+   "proof": "obtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, .surrender, hf.f7, ⟨hf.f5, Or.inl ⟨hf.f8, Or.inr ⟨rfl, Or.inl ⟨e, he, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\nexact h1"
   }
  ]
 }

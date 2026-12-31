@@ -131,6 +131,55 @@ inductive Method
   | supplementary
   deriving Repr, DecidableEq
 
+/-! ### 2027-01 규칙 추가에 쓰는 어휘 -/
+
+/-- 그 재산 자체에 설정된 저당권·근저당권의 등기가 언제 있었는지. 판결문이 말한 꼴 그대로 적는다.
+여럿이면 특례 해당 여부를 가르는 것 하나를 적는다. -/
+inductive PledgeTiming
+  /-- 평가기준일(상속개시, 증여를 원인으로 한 이전등기) 당시 등기가 있었다. -/
+  | standing
+  /-- 이 날 설정등기가 되었다(그 뒤 말소되지 않은 것). -/
+  | setOn (d : Date)
+  /-- 증여를 원인으로 한 이전등기보다 이 날수만큼 앞서 말소되었다. 같은 날 먼저 말소되었으면 0. -/
+  | goneBefore (n : Nat)
+  deriving Repr, DecidableEq
+
+/-- 비상장법인의 순자산가액에서 부채로 뺄지 다투는 장래 세금의 원인. -/
+inductive FutureTax
+  /-- 평가기준일까지 발생해 재산평가액에 들어 있는 소득. -/
+  | accruedIncome
+  /-- 손금에 넣은 준비금처럼 평가기준일까지 아직 익금에 산입되지 않은 금액. -/
+  | notYetIncome
+  /-- 고정자산의 평가차익(보험업법 등 법률의 특별한 규정에 따라 익금이 되는 평가차익은 여기에 적지 않는다). -/
+  | revaluationGain
+  deriving Repr, DecidableEq
+
+/-- 보험계약상 지위의 가액으로 삼은 것. -/
+inductive PolicyBasis
+  /-- 납입보험료 전액(청약을 철회하면 돌려받는 금액). -/
+  | premium
+  /-- 약관에 따라 계산한 해지환급금. -/
+  | surrender
+  /-- 연금 등을 정기금으로 평가한 가액. -/
+  | annuity
+  deriving Repr, DecidableEq
+
+/-- 1주당 최근 3년간 순손익액의 가중평균액으로 쓴 것(시행령 제56조 제1항). -/
+inductive ProfitBasis
+  /-- 제1호: 평가기준일 이전 1년·2년·3년이 되는 사업연도의 순손익액을 가중평균한 가액. -/
+  | pastThreeYears
+  /-- 제2호: 신용평가전문기관 등이 산출한 1주당 추정이익의 평균가액. -/
+  | estimate
+  deriving Repr, DecidableEq
+
+/-- 증여이익 산식에 넣은 "증자 전의 1주당 평가가액"(시행령 제29조 제2항 제1호). -/
+inductive PreIssueValue
+  /-- 증자 직전 시점을 기준으로 시행령 제54조~제56조의 보충적 평가방법으로 산정한 가액. -/
+  | supplementaryJustBefore
+  /-- 바로 앞에 한 다른 증자 뒤의 신주 가액. -/
+  | priorIssuePrice
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
 structure World where
@@ -189,6 +238,92 @@ structure World where
   closingPrice : Option Nat
   -- [평가][법리] 그 거래가 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다(부당행위계산 부인의 예외).
   reasonableTrade : Prop
+  -- 2027-01 규칙 추가: 담보 특례(구 상속세법 제9조 제4항, 상속세 및 증여세법 제66조)
+  -- 그 재산 자체에 설정된 (근)저당권 등기의 시기.
+  pledge : Option PledgeTiming
+  -- 과세관청이 채권최고액(담보하는 채권액)을 기준으로 재산가액을 평가했다.
+  claimUsed : Bool
+  -- 그 재산이 담보하는 채권최고액의 합계(원).
+  claimMax : Option Int
+  -- 담보 특례가 아닌 방법(구 상속세법 제9조 제1항·제2항)으로 평가한 가액(원).
+  ordinaryValue : Option Int
+  -- 다른 재산이 같은 채권의 공동담보가 된 날. 공동담보가 없거나 판결문에 없으면 none.
+  jointSince : Option Date
+  -- [평가] 그 근저당권설정등기가 원인무효로 말소되어야 할 것이다.
+  pledgeVoid : Prop
+  -- [평가] 채권최고액이 평가기준일 당시의 실제가액(시가)보다 크게 정해졌다는 점이 증명되었다.
+  claimOverstated : Prop
+  -- 신고하지 않은 재산의 평가시점(구 상속세법 제9조 제2항)
+  -- 과세관청이 상속·증여재산이 있음을 안 날.
+  knownOn : Option Date
+  -- 과세관청이 가액 평가의 기준으로 삼은 때.
+  valuedAsOf : Option Date
+  -- 토지 소재지가 배율방법을 쓰는 특정지역으로 고시된 날.
+  zoneNoticeOn : Option Date
+  -- 과세관청이 특정지역 배율방법으로 평가했다.
+  zoneRatioUsed : Bool
+  -- 과세관청이 소송에서 시가를 산정하기 어려운 사정을 증명하는 자료를 하나라도 냈는지.
+  -- 낸 자료가 모자란다는 판단(증명 부족)은 여기에 적지 않는다.
+  hardshipShown : Option Bool
+  -- 보험계약상 지위
+  -- 평가할 재산이 보험계약자·수익자의 지위(보험계약상 권리)다.
+  insurancePolicy : Bool
+  -- 과세관청이 그 가액으로 삼은 것.
+  policyUsed : Option PolicyBasis
+  -- 청약한 날(판결문이 계약일만 적었으면 늦어도 그날이다).
+  policyAppliedOn : Option Date
+  -- 약관이 정한 청약철회기간(청약한 날부터의 일수).
+  withdrawDays : Option Nat
+  -- 청약철회기간의 마지막 날.
+  withdrawEnd : Option Date
+  -- 연금 등을 정기금으로 평가한 가액이 그 날 보험료를 돌려받을 수 있는 금액보다 적은지.
+  annuityLower : Option Bool
+  -- 비상장주식의 보충적 평가를 이루는 요소
+  -- 평가할 주식의 발행법인이 다른 비상장법인의 발행주식을 가진 비율(천분율).
+  subsidiaryPermille : Option Nat
+  -- 부채로 뺄지 다투는 장래 세금의 원인.
+  futureTax : Option FutureTax
+  -- 평가기준일 현재 그 법인의 해산이 확정되었는지.
+  dissolved : Option Bool
+  -- 회원의 입회금·보증금 채무를 현재가치로 할인한 가액을 부채로 뺐다.
+  depositAtPresentValue : Bool
+  -- 그 원금과 현재가치의 차액(선수수익)까지 따로 부채로 뺐다.
+  depositGapDeducted : Bool
+  -- 증자 전의 1주당 평가가액으로 쓴 것.
+  preIssueValue : Option PreIssueValue
+  -- 다투는 재산이 평가기준일 현재 그 법인의 자산인지.
+  corpOwnsItem : Option Bool
+  -- 과세관청이 그 재산을 순자산가액에 넣었다.
+  itemCounted : Bool
+  -- 평가기준일 당시 그 법인이 다투는 권리에 관해 소송 중이었다.
+  claimInSuit : Bool
+  -- 그 뒤 과세처분취소소송의 변론종결 전에 판결 등으로 그 권리가 있음이 확정되었는지.
+  suitConfirmed : Option Bool
+  -- 1주당 순손익액의 가중평균액으로 쓴 것.
+  profitBasis : Option ProfitBasis
+  -- [평가] 시행규칙 제17조의3 제1항 각 호(사업개시 후 3년 미만 등 제1호의 가액이 불합리한 경우)에 해당한다.
+  atypicalYears : Prop
+  -- 증권업협회가 정하는 기준에 따라 매매거래가 정지되거나 투자유의종목으로 지정·고시된 날.
+  otcCautionOn : Option Date
+  -- 주식 상장 등에 따른 이익(법 제41조의3)
+  -- 법 제41조의3의 상장이익을 계산하는 평가다.
+  listingGain : Bool
+  -- 상장일부터 3개월이 되는 날(그 전에 사망·증여·양도했으면 그날).
+  settlementDate : Option Date
+  -- 채무면제 이익(법 제41조)을 채무면제액을 발행주식총수로 나눈 금액에 주식수를 곱해 계산했다.
+  forgivenPerShare : Bool
+  -- 상속받은 재산의 양도소득 취득가액
+  -- 과세관청이 취득 당시 실지거래가액을 확인할 수 없다고 보아 환산한 가액을 취득가액으로 삼았다.
+  convertedCost : Bool
+  -- 과세관청이 상속세 결정 때 정한 가액(법 제76조)을 취득가액으로 삼았다.
+  determinedCost : Bool
+  -- 과세관청의 감정 의뢰
+  -- 과세관청이 신고를 받은 뒤 감정기관에 감정을 의뢰한 날.
+  officeCommissionedOn : Option Date
+  -- 그 의뢰 전에 이미 감정가액이 있었는지.
+  priorAppraisal : Option Bool
+  -- [평가] 그 가액의 날과 평가기준일 사이에 시가의 하락 같은 특별한 사정이 있었다.
+  fallen : Evidence → Prop
 
 /-! ## 조문 버전
 
@@ -444,6 +579,275 @@ def Misapplied (w : World) : Prop :=
 def CorpPriceExempt (w : World) : Prop :=
   w.toCorporation = true ∧ 20070228 ≤ w.baseDate ∧ ∃ p, w.unitPrice = some p ∧ w.closingPrice = some p
 
+/-! ## 2027-01 규칙 추가
+
+`Lawful`의 뜻은 바꾸지 않는다. `Lawful`이 다루지 않는 평가 특례와 보충적 평가의 개별 요소를 따로 둔다.
+요소 하나만 말하는 술어는 `docs/inh60/rules.json`의 `weak_goals`에 있다. -/
+
+/-! ### 담보 특례 -/
+
+/-- 담보 특례가 적용되는 법 체계다.
+* 구 상속세법 제9조 제4항. 증여재산에는 제34조의5(뒤에 제34조의7)로 준용된다(91누5891 [s8]).
+* 상속세 및 증여세법 제66조. 법률 제5582호(1999. 1. 1. 시행) 전에는 문언이 "상속재산"이어서 증여재산에 적용되지 않는다
+  (부칙 제2항, 2000두10489 [s7]). -/
+def PledgeLawCovers (w : World) : Prop :=
+  OldLaw w ∨ (NewLaw w ∧ (w.cause = .inheritance ∨ 19990101 ≤ w.baseDate))
+
+/-- 등기의 시기로 보아 "저당권 등이 설정된 재산"에 해당한다. 평가기준일 당시를 기준으로 가린다
+([법리] 86누361 [s22-s28], 90누1106 [s11]).
+* `standing`: 평가기준일 당시 등기가 있었다.
+* `setOn d`: 평가기준일까지 설정되었다. 평가기준일 당일도 넣는다([법리] 2013두1850 [s10]: 증여일 당일 설정된 근저당권).
+  평가기준일 뒤에 설정된 것은 아니다(90누1106).
+* `goneBefore n`: 원칙은 평가기준일 당시 유효하게 존재해야 하지만, 증여를 원인으로 한 이전등기와 같은 날 먼저 말소되었거나
+  (89누7481 [s9]) 바로 전날 말소된 경우(91누5891 [s9])는 넣는다. 그보다 앞서 말소된 것은 넣지 않는다. -/
+def PledgeCounts (w : World) : PledgeTiming → Prop
+  | .standing => True
+  | .setOn d => d ≤ w.baseDate
+  | .goneBefore n => w.cause = .gift ∧ n ≤ 1
+
+/-- 저당권·근저당권이 설정된 재산이다(본문 요건). 근저당권도 저당권의 일종이다([법리] 87누934 [s12-s14], 98두7060).
+채무자와 소유자가 같은지는 묻지 않는다(91누12585 [s8]). 원인무효 등기와 실제가액을 넘는 채권최고액은
+`ClaimValueApplies`에서 뺀다. -/
+def PledgedProperty (w : World) : Prop :=
+  PledgeLawCovers w ∧ ∃ p, w.pledge = some p ∧ PledgeCounts w p
+
+/-- 채권최고액을 그 재산의 가액으로 쓸 수 있다.
+* [법리] 원인무효로 말소되었거나 말소되어야 할 근저당권의 채권최고액은 쓸 수 없다(89누6457 [s14], 92누17365).
+* [법리] 채권최고액이 실제가액보다 크게 정해졌다는 점을 납세의무자가 증명하면 특례에서 벗어난다
+  (91누2137 전원합의체 [s8], 89누7481 [s8]. 86누536 등 반대 판결은 폐기되었다). -/
+def ClaimValueApplies (w : World) : Prop :=
+  PledgedProperty w ∧ ¬ w.pledgeVoid ∧ ¬ w.claimOverstated
+
+/-- 과세관청이 특례를 쓸 수 없는데도 채권최고액을 기준으로 평가했다. -/
+def PledgeMisused (w : World) : Prop :=
+  w.claimUsed = true ∧ ¬ ClaimValueApplies w
+
+/-- 평가기준일 당시 공동저당권이 설정된 재산이다(구 시행령 제5조의2 제2호: 채권액을 공동담보 재산의 가액으로 안분).
+[법리] 공동저당 여부도 상속개시 당시를 기준으로 가린다(86누361 [s28], 90누1106 [s11]). -/
+def JointlyPledged (w : World) : Prop :=
+  ∃ d, w.jointSince = some d ∧ d ≤ w.baseDate
+
+/-- 채권최고액의 합계가 안분 없이 그 재산의 가액이 된다: 담보 특례가 적용되는 재산이고, 평가기준일 당시 공동저당 재산이 아니며,
+채권최고액이 다른 방법으로 평가한 가액보다 크다(구 상속세법 제9조 제4항 "큰 금액", 구 시행령 제5조의2 제3호).
+제외 사유(`pledgeVoid`, `claimOverstated`)가 없다는 것은 말하지 않는다. -/
+def ClaimTotalGoverns (w : World) : Prop :=
+  PledgedProperty w ∧ ¬ JointlyPledged w ∧
+    ∃ c o, w.claimMax = some c ∧ w.ordinaryValue = some o ∧ o < c
+
+/-! ### 신고하지 않은 재산의 평가시점 -/
+
+/-- 상속세·증여세 "부과 당시의 가액"으로 평가하던 체계다: 구 상속세법(1988. 12. 26. 법률 제4022호로 개정되기 전의 것)
+제9조 제2항(증여는 제34조의5로 준용), 신고하지 않은 경우. -/
+def ImposedTimeValue (w : World) : Prop :=
+  OldLaw w ∧ w.baseDate < 19890101 ∧ w.filedOn = none
+
+/-- 날 `d`에는 과세관청이 재산이 있음을 알았고 세금을 부과할 수 있었다.
+[법리] 신고기간(제20조: 6개월) 안에는 알았더라도 부과할 수 없다(90누6187, 91누4348 [s8]). -/
+def ImposableOn (w : World) (d : Date) : Prop :=
+  (∃ k, w.knownOn = some k ∧ k ≤ d) ∧ monthsAfter w.baseDate 6 < d
+
+/-- [법리] "부과 당시의 가액"은 과세관청이 재산이 있음을 알고 부과할 수 있었던 때의 가액이다. 현실로 부과한 때 등
+그보다 늦은 때를 골라 평가한 것은 위법하다(90누6187, 91누6931, 92누4840 [s11]). -/
+def ValuedTooLate (w : World) : Prop :=
+  ImposedTimeValue w ∧ ∃ d u, ImposableOn w d ∧ w.valuedAsOf = some u ∧ d < u
+
+/-- 특정지역 배율방법(구 시행령 제5조 제2항 제1호 가목)을 쓸 수 있는 시점이다: 과세관청이 부과할 수 있는 어느 때라도
+이미 특정지역으로 고시되어 있었다. 시가를 산정하기 어렵다는 요건은 따로다. -/
+def ZoneRatioTimely (w : World) : Prop :=
+  ImposedTimeValue w ∧ w.zoneRatioUsed = true ∧
+    ∃ n, w.zoneNoticeOn = some n ∧ ∀ d, ImposableOn w d → n ≤ d
+
+/-! ### 증명책임 -/
+
+/-- [법리] 시가를 산정하기 어려워 보충적 평가방법을 쓸 수밖에 없었다는 점의 증명책임은 과세관청에 있다(86누862).
+과세관청이 그 점에 관해 아무 증명도 하지 않았으면 보충적 평가에 따른 처분은 위법하다. 낸 증거가 넉넉한지는 다루지 않는다.
+평가액을 시가로 보는 재산(`DeemedMarket`)이면 이 요건이 없다. -/
+def HardshipUnproved (w : World) : Prop :=
+  w.method = .supplementary ∧ ¬ DeemedMarket w ∧ w.hardshipShown = some false
+
+/-! ### 시가가 오르던 때의 앞선 감정가액 -/
+
+/-- [법리] 부동산 시가가 오르던 때에는 평가기준일에 앞서 한 감정가액이 평가기준일의 시가보다 높다고 할 수 없으므로,
+그 사이에 시가의 하락 같은 특별한 사정이 없으면 그 감정가액을 평가기준일의 시가로 본다
+(84누325, 85누301, 88누11544). 이 판결들이 다룬 시기(1980년대까지의 증여·상속)로 한정했다. -/
+def PriorAppraisalServes (w : World) : Prop :=
+  OldLaw w ∧ w.baseDate < 19890101 ∧ w.asset.isRealEstate ∧ w.method = .market ∧
+    ∃ e, e ∈ w.used ∧ e.kind = .appraisal ∧ e.own = true ∧ (∃ t, e.date = some t ∧ t ≤ w.baseDate) ∧ ¬ w.fallen e
+
+/-! ### 보험계약상 지위 -/
+
+/-- 날짜의 일련번호(그레고리력). 청약철회기간의 일수를 세는 데 쓴다. -/
+def dayNumber (d : Date) : Nat :=
+  let y := d / 10000
+  let m := d / 100 % 100
+  let y' := if m ≤ 2 then y - 1 else y
+  let m' := if m ≤ 2 then m + 9 else m - 3
+  365 * y' + y' / 4 - y' / 100 + y' / 400 + (153 * m' + 2) / 5 + d % 100
+
+/-- 평가기준일에 청약철회기간이 지나지 않았다. -/
+def WithdrawOpen (w : World) : Prop :=
+  ∃ e, w.withdrawEnd = some e ∧ w.baseDate ≤ e
+
+/-- 평가기준일에 청약철회기간이 지났다. -/
+def WithdrawClosed (w : World) : Prop :=
+  (∃ e, w.withdrawEnd = some e ∧ e < w.baseDate) ∨
+  (∃ a n, w.policyAppliedOn = some a ∧ w.withdrawDays = some n ∧ dayNumber a + n < dayNumber w.baseDate)
+
+/-- 보험료 환급권의 가액은 청약철회기간 안이면 납입보험료 전액, 지났으면 해지환급금이다
+(2015두49986 [s22], 2015두51613 [s22], 2015두53046 [s18]). -/
+def RefundBasis (w : World) (b : PolicyBasis) : Prop :=
+  (b = .premium ∧ WithdrawOpen w) ∨ (b = .surrender ∧ WithdrawClosed w)
+
+/-- [법리] 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 방법이 없으므로, 거기서 나오는 양립할 수 없는 권리들
+(보험료 환급권, 연금 등을 받을 권리)의 가액 가운데 가장 높은 것을 기준으로 과세한다
+(2015두49986 [s10-s11], 2015두53046 [s10], 2015두51613 [s13], 2015두59303 [s12]). `b`가 그 기준이다. -/
+def PolicyValueIs (w : World) (b : PolicyBasis) : Prop :=
+  w.insurancePolicy = true ∧
+    ((w.annuityLower = some true ∧ RefundBasis w b) ∨ (w.annuityLower = some false ∧ b = .annuity))
+
+/-- 과세관청이 옳은 기준으로 보험계약상 지위를 평가했다. -/
+def PolicyValuedRight (w : World) : Prop :=
+  ∃ b, w.policyUsed = some b ∧ PolicyValueIs w b
+
+/-- 과세관청이 옳은 기준과 다른 기준으로 보험계약상 지위를 평가했다. -/
+def PolicyValuedWrong (w : World) : Prop :=
+  ∃ b c, w.policyUsed = some b ∧ PolicyValueIs w c ∧ b ≠ c
+
+/-! ### 비상장주식 보충적 평가의 요소 -/
+
+/-- 평가할 비상장주식의 발행법인이 가진 다른 비상장법인 주식을 순자산가액 산식으로 평가할 때 그 법인의 영업권도 넣는다.
+* 구 상속세법 시행령 제5조 제6항 제1호 (아)목: 100분의 10 이하를 가진 경우에만 장부가액으로 평가한다.
+  넘으면 원칙인 (다)목의 산식에 따른다.
+* [법리] (다)목 산식의 순자산가액에는 그 법인의 영업권이 당연히 포함된다(91누13205). -/
+def SubsidiaryGoodwillCounts (w : World) : Prop :=
+  OldLaw w ∧ w.asset = .unlistedShare ∧ ∃ r, w.subsidiaryPermille = some r ∧ 100 < r
+
+/-- 순자산가액에서 부채로 빼는 세금이다: 평가기준일까지 재산평가액에 들어 있는 소득에 대해 이미 부과되었거나 부과될 것이
+확정적인 법인세 등(구 상속세법 시행규칙 제5조 제3항 제1호 "상속개시일까지 발생된 소득에 대한 법인세", 96누16308).
+* 아직 익금에 산입되지 않은 준비금에 장래 부과될 세금은 아니다.
+* 고정자산 평가차익은 익금에 산입하지 않으므로(구 법인세법 제15조 제1항 제5호, 구 자산재평가법 제33조 제1항) 아니다.
+  다만 평가기준일 현재 해산이 확정되었으면 청산소득이 된다. -/
+def TaxIsDebt (w : World) : FutureTax → Prop
+  | .accruedIncome => True
+  | .notYetIncome => False
+  | .revaluationGain => w.dissolved = some true
+
+/-- 다투는 장래 세금은 구 상속세법 체계의 순자산가액에서 부채로 빼지 않는다. -/
+def FutureTaxNotDebt (w : World) : Prop :=
+  OldLaw w ∧ ∃ t, w.futureTax = some t ∧ ¬ TaxIsDebt w t
+
+/-- 회원에게서 받은 입회금·보증금을 현재가치로 할인한 가액을 부채로 뺀 다음, 원금과의 차액(선수수익)까지 따로 부채로 뺄 수는
+없다. 입회금·보증금 등의 채무가액은 시행령 제58조 제2항(대통령령 제22042호, 2010. 2. 18.~)과 시행규칙 제18조의2
+제2항이 정한 방법으로 평가한 가액으로 하기 때문이다. -/
+def DepositGapNotDebt (w : World) : Prop :=
+  NewLaw w ∧ 20100218 ≤ w.baseDate ∧ w.asset = .unlistedShare ∧
+    w.depositAtPresentValue = true ∧ w.depositGapDeducted = true
+
+/-- 다투는 재산을 순자산가액에 넣은 것이 옳다: 순자산가액은 평가기준일 현재 그 법인의 자산을 평가한 가액에서 부채를 뺀
+가액이므로(시행령 제55조 제1항) 평가기준일 현재 그 법인의 자산이면 모두 넣는다. 피상속인이 생전에 그 법인에 증여해
+상속세 과세가액에 가산된 재산(법 제13조 제1항)을 빼는 규정은 없다. -/
+def NetAssetItemRight (w : World) : Prop :=
+  NewLaw w ∧ w.asset = .unlistedShare ∧ w.itemCounted = true ∧ w.corpOwnsItem = some true
+
+/-- [법리] 평가기준일에 소송 중이던 권리도 그 뒤 과세처분취소소송의 변론종결 전에 판결 등으로 내용과 범위가 확정되었으면
+확정된 가액으로 평가해 순자산가액에 넣는다(92누10982, 2002두110. 구 상속세법 시행령 제7조 제4호). -/
+def SuitClaimCounts (w : World) : Prop :=
+  w.claimInSuit = true ∧ w.suitConfirmed = some true
+
+/-- 1주당 순손익가치를 시행령 제56조 제1항 제1호의 가액(평가기준일 이전 3개 사업연도)으로 산정한 것이 옳다.
+시행규칙 제17조의3 제1항 각 호의 사유가 있을 때에만 제2호(추정이익)로 할 수 있고, 평가기준일이 속하는 사업연도의
+순손익을 넣는 산식은 없다. 추정이익 규정의 문언이 "제1호의 가액으로 하되 … 제2호의 가액으로 할 수 있다"이던
+때(대통령령 제17039호, 2001. 1. 1.부터 제25195호로 바뀐 2014. 2. 21. 전까지)로 한정했다. -/
+def ProfitBasisRight (w : World) : Prop :=
+  NewLaw w ∧ 20010101 ≤ w.baseDate ∧ w.baseDate < 20140221 ∧ w.asset = .unlistedShare ∧
+    w.profitBasis = some .pastThreeYears ∧ ¬ w.atypicalYears
+
+/-- 장외등록법인 주식을 증권업협회기준가격으로 평가할 수 없다: 평가기준일 전후 6개월 안에 매매거래가 정지되거나
+투자유의종목으로 지정·고시되었다(구 상속세법 시행령 제5조 제6항 제1호 (나)목 단서, 구 시행규칙 제5조 제13항 제1호). -/
+def OtcPriceBarred (w : World) : Prop :=
+  OldLaw w ∧ w.asset = .listedShare ∧
+    ∃ d, w.otcCautionOn = some d ∧ monthsBefore w.baseDate 6 ≤ d ∧ d ≤ monthsAfter w.baseDate 6
+
+/-! ### 증여이익을 계산할 때의 평가 -/
+
+/-- 법 제63조(제3항의 할증과 결손법인 제외를 포함)를 적용하는 평가기준일.
+상장이익(법 제41조의3)은 정산기준일을 기준으로 계산하고(제2항), 상장된 주식의 가액도 정산기준일 현재
+법 제63조로 평가하므로(시행령 제31조의6 제3항 제1호) 정산기준일이다. 그 밖에는 상속개시일·증여일(법 제60조 제1항)이다. -/
+def ReferenceDate (w : World) (d : Date) : Prop :=
+  (w.listingGain = true ∧ w.settlementDate = some d) ∨ (w.listingGain = false ∧ d = w.baseDate)
+
+/-- 과세관청이 법이 정한 평가기준일로 법 제63조를 적용했다. -/
+def ReferenceDateRight (w : World) : Prop :=
+  NewLaw w ∧ ∃ d, w.valuedAsOf = some d ∧ ReferenceDate w d
+
+/-- 실권주 재배정에 따른 증여이익 산식(시행령 제29조 제2항 제1호, 1997. 1. 1.~)의 "증자 전의 1주당 평가가액"을 옳게 산정했다.
+[법리] 증자 직전 시점을 기준으로 시행령 제54조부터 제56조까지에 따라 산정한 금액이다. 바로 앞에 한 다른 증자 뒤의
+신주 가액을 그대로 쓰는 것이 아니다(2005두2063 [s12]). -/
+def PreIssueValueRight (w : World) : Prop :=
+  NewLaw w ∧ w.cause = .gift ∧ w.preIssueValue = some .supplementaryJustBefore
+
+/-- 특정법인에 대한 채무면제로 주주가 얻은 이익(법 제41조)을 잘못 계산했다.
+구 시행령 제31조 제5항(뒤에 제6항)은 "증가된 주식 1주당 가액"에 주식수를 곱하도록 했다(대통령령 제18177호로 바뀌기 전,
+2003. 12. 31.까지의 증여분). [법리] 그 가액은 거래 전후의 주식가액을 비교해 산정해야 하고, 채무면제액을 주식수로
+나눈 금액을 쓸 수 없다(2004두4727, 2004두4734, 2003두4249 [s8]). -/
+def ForgivenessMisvalued (w : World) : Prop :=
+  NewLaw w ∧ w.cause = .gift ∧ w.baseDate < 20040101 ∧ w.forgivenPerShare = true
+
+/-! ### 상속받은 재산의 취득가액 -/
+
+/-- 취득 당시의 시가를 확인할 수 있다: 그 평가액을 시가로 보는 재산이거나 시가인 가액 자료가 있다. -/
+def AcquisitionValueKnown (w : World) : Prop :=
+  DeemedMarket w ∨ ∃ e, e ∈ w.evidence ∧ MarketValue w e
+
+/-- 상속받은 재산의 취득가액으로 환산가액을 쓴 것이 위법하다. 매입하거나 만든 것이 아닌 자산의 취득가액은 취득 당시의
+시가이고(구 소득세법 시행령 제163조 제1항 제1호, 제89조 제1항 제3호), 환산가액은 취득 당시의 실지거래가액을 확인할 수
+없을 때에만 쓴다(구 소득세법 제97조 제1항 제1호 나목). -/
+def ConvertedCostBarred (w : World) : Prop :=
+  w.cause = .inheritance ∧ w.convertedCost = true ∧ AcquisitionValueKnown w
+
+/-- 상속세 결정 때 정한 가액이 취득가액으로 굳어지지 않아, 상속인이 상속개시 당시의 시가를 내세워 다툴 수 있다.
+[법리] 과세관청이 상속재산을 보충적 평가방법으로 평가했더라도 상속 당시의 시가가 증명되면 그 시가를 기준으로 하고,
+세무서장 등이 결정한 가액이 있다는 이유(소득세법 시행령 제163조 제9항 괄호)로 달라지지 않는다. 결정 가액이 객관성과
+합리성을 갖춘 시가로 인정될 때에만 그 괄호가 적용된다(2025두32147 [s22-s23, s27]). 실제로 다른 시가가 있는지는 따로다. -/
+def DeterminedValueContestable (w : World) : Prop :=
+  NewLaw w ∧ w.cause = .inheritance ∧ w.determinedCost = true ∧ w.method = .supplementary
+
+/-! ### 과세관청의 감정 의뢰 -/
+
+/-- 과세관청이 신고를 받은 뒤 스스로 감정을 의뢰해 시가를 확인하는 것이 허용된다.
+시행령 제49조 제1항 단서(대통령령 제29533호, 2019. 2. 12.)는 평가기간이 지난 뒤부터 법정결정기한까지의 감정가액도 시가에
+포함할 수 있게 하면서 감정을 의뢰하는 사람을 제한하지 않는다. [법리] 기존 감정가액이 없으면 과세관청이 의뢰한 감정에도
+적용되고 조세법률주의·조세평등주의에 어긋나지 않는다(2024두54348 [s23, s30-s31], 2024두61780 [s25, s32-s33]).
+그 감정가액이 시가인지(가격변동, 심의)는 `MarketValue`가 따로 가린다. -/
+def OfficeAppraisalAllowed (w : World) : Prop :=
+  NewLaw w ∧ 20190212 ≤ w.baseDate ∧ w.priorAppraisal = some false ∧
+    ∃ c, w.officeCommissionedOn = some c ∧ w.baseDate ≤ c ∧ c ≤ deadlineOf w.cause w.baseDate
+
+/-! ### 추가한 규칙의 점검 -/
+
+/-- 평가기준일 뒤에 설정된 근저당권으로는 담보 특례가 적용되지 않는다. -/
+theorem not_pledged_of_later {w : World} {d : Date} (h : w.pledge = some (.setOn d)) (hd : w.baseDate < d) :
+    ¬ PledgedProperty w := by
+  intro ⟨_, p, hp, hc⟩
+  rw [h] at hp
+  cases hp
+  exact absurd hc (Nat.not_le.mpr hd)
+
+/-- 같은 청약철회기간 안에서 지났다는 것과 지나지 않았다는 것이 함께 서지 않는다. -/
+theorem not_open_and_closed {w : World} (ho : WithdrawOpen w) (ha : w.policyAppliedOn = none) :
+    ¬ WithdrawClosed w := by
+  obtain ⟨e, he, h1⟩ := ho
+  rintro (⟨e', he', h2⟩ | ⟨a, n, h3, _⟩)
+  · rw [he] at he'
+    cases he'
+    exact absurd h1 (Nat.not_le.mpr h2)
+  · rw [ha] at h3
+    cases h3
+
+/-- 신고기간이 지난 다음 날보다 앞서서는 부과할 수 없다. -/
+theorem not_imposable_in_filing {w : World} {d : Date} (h : d ≤ monthsAfter w.baseDate 6) : ¬ ImposableOn w d :=
+  fun hi => absurd hi.2 (Nat.not_lt.mpr h)
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- `P`가 `Q`를 함의하면 `DatesIn`도 그렇다. -/
@@ -584,5 +988,44 @@ def World.base : World where
   unitPrice := none
   closingPrice := none
   reasonableTrade := False
+  pledge := none
+  claimUsed := false
+  claimMax := none
+  ordinaryValue := none
+  jointSince := none
+  pledgeVoid := False
+  claimOverstated := False
+  knownOn := none
+  valuedAsOf := none
+  zoneNoticeOn := none
+  zoneRatioUsed := false
+  hardshipShown := none
+  insurancePolicy := false
+  policyUsed := none
+  policyAppliedOn := none
+  withdrawDays := none
+  withdrawEnd := none
+  annuityLower := none
+  subsidiaryPermille := none
+  futureTax := none
+  dissolved := none
+  depositAtPresentValue := false
+  depositGapDeducted := false
+  preIssueValue := none
+  corpOwnsItem := none
+  itemCounted := false
+  claimInSuit := false
+  suitConfirmed := none
+  profitBasis := none
+  atypicalYears := False
+  otcCautionOn := none
+  listingGain := false
+  settlementDate := none
+  forgivenPerShare := false
+  convertedCost := false
+  determinedCost := false
+  officeCommissionedOn := none
+  priorAppraisal := none
+  fallen := fun _ => False
 
 end VJK.Gift.Valuation

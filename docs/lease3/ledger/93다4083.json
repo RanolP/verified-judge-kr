@@ -115,15 +115,33 @@
      "src": "s8",
      "quote": "이사건 주택은 원래 소외인의 소유로서 원고가 위 소외인으로부터 그 중 1층부분을 임차하여",
      "prop": "w.lessor = .owner"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "위 소외인이 피고와의 동업계약상의 채무를 담보하기 위하여 이 사건 주택에 관하여 피고 앞으로 소유권이전등기를 경료하였는데",
+     "prop": "w.acquired = some .security"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 판단한 것은 법 제3조 제2항(양수인의 임대인 지위 승계)의 '양수인'에 양도담보권자가 드는지다. 규칙은 제3조 제1항의 대항력(Opposable)만 담고 임대인 지위 승계와 양수인의 범위를 담지 않는다. 상대방 어휘(Rival)에도 양도담보권자가 없다. 인도일·전입신고일·소유권이전등기일도 판결문에 날짜가 없다.",
-   "note": "s8 앞부분의 사실은 원심 인정사실이고 s10이 '원심이 적법히 확정한 사실에 의하면'으로 받아들였다. 원심의 판단(피고가 양수인이다)은 대법원이 잘못이라고 했으므로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "채권담보를 위하여 이 사건 주택에 관하여 소유권이전등기를 경료한 양도담보권자에 불과하여",
+     "prop": "¬ w.securityMayLet"
+    }
+   ],
+   "doctrines_used": [
+    "security_transferee_not"
+   ],
+   "status": "proved",
+   "note": "이 판결의 일반 법리(s9)로 증명했다. a1은 법리의 예외(\"특별한 사정\")가 없다는 판단으로, 다툰 점(양도담보권자가 양수인인가)이 아니다.",
+   "same_case_doctrine": [
+    "security_transferee_not"
+   ],
+   "goal": "NotTransferee w",
+   "proof": "exact ⟨hf.f4, ha.a1⟩",
+   "model": "acquired := some .security"
   }
  ]
 }

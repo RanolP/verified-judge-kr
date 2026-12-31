@@ -21,25 +21,37 @@ namespace I1
 
 법원의 결론: 재화의 공급이 아니다
 [s10] 원문: "원심의 위와 같은 조처는 앞서 본 법리에 비추어 정당하고"
-
-**미증명** (rule_gap): 다툼은 공사비 청산 전 신축 중 건물의 지분 이전이 원고의 재화 공급인지다. 소유권이 수급인에게 있다는 법리(s9)를 지급 비율·특약 부재에서 끌어내는 규칙과 어휘가 없고, actor = other로 받으면 그 판단이 곧 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "일반업무시설" -/
   f1 : w.object = some .building
   /-- [s10] 원문: "원고는 단기금융업 등을 영위하는 법인" -/
   f2 : w.business = some .otherTaxable
+  /-- [s10] 원문: "신축중인 이 사건 건물을 4:6의 비율로 공동취득하기로 하되 위 비율에 따라 권리의무를 승계하고" -/
+  f3 : w.cause = some .unfinishedShare
+  /-- [s10] 원문: "지급한 공사대금 2,091,760,000원은 기성고에 따른 공사대금 19,765,011,684원(22,222,860,000원×0.8894, 원 미만 버림)의 약 10%에 불과하며" -/
+  f4 : w.contractPriceSettled = some false
+  /-- [s10] 원문: "신축중인 건물의 소유권을 원고에게 귀속시킨다는 취지의 특약을 찾아 볼 수 없으므로" -/
+  f5 : w.ownerVestingClause = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
+  exact not_supplied_of_contractor hf.f3 ⟨hf.f4, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
-    business := some .otherTaxable }
+    business := some .otherTaxable
+    cause := some .unfinishedShare
+    contractPriceSettled := some false
+    ownerVestingClause := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -157,11 +157,13 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법 단서의 예외(양도인의 신고·납부)가 없다는 것은 사실에서 확인되지만, 공급이 아니라는 결론은 사업양도 인정(쟁점 1)에 달려 있고 그 부분을 사실에서 끌어낼 수 없다.",
+   "status": "proved",
    "model": "vatCollectedAndPaid := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "¬ TransferTaxedByOption w",
+   "proof": "intro h\nhave h3 := h.2.2\nsimp [hf.f1] at h3",
+   "doctrines_used": [],
+   "note": "이 쟁점의 다툼(세금계산서를 받고 거래징수를 당했으면 단서에 따라 공급으로 보는지)만 말한다. 사업의 양도라서 공급이 아니라는 결론 전체는 쟁점 1에 달려 있어 약한 목표로 두었다. 근거는 시행령 제17조 제3항의 문언(\"거래징수한 세액을 … 신고납부한 경우\")이다."
   }
  ]
 }

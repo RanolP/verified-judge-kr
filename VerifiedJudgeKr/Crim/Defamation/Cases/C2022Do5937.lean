@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 그 죄가 성립하지 않는다
 [s82] 원문: "이러한 사실관계를 앞서 본 법리에 비추어 살펴보면, 피고인의 행위는 문서, 도화 또는 우상을 공시하거나 연설하는 것 또는 이에 상응하는 정도의 공연한 방법으로 상관을 모욕한 것이라고 볼 수 없어 군형법 제64조 제2항 상관모욕죄에 해당하지 않는다."
 
-**미증명** (rule_gap): 군형법 제64조 제2항(상관모욕, '공시·연설에 상응하는 공연한 방법') 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: superior_open_method
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s80] 원문: "상관인 대위 최○○에게" -/
+  f1 : w.victimSuperior
+  /-- [s80] 원문: "상관에 대한 불만이나 화난 감정을 충동적ㆍ단발적으로 내뱉거나 헤드셋을 집어 던져 표현하였고, 하사 윤○○ 등 3인은 피고인의 옆에서 각자 자신의 업무를 수행하던 중 우연히 피고인의 발언을 듣거나 피고인의 행동을 목격하였을 뿐이다" -/
+  f2 : w.delivery = some .unaddressed
+
+theorem holding (w : World) (hf : Findings w) : ¬ G64Insult w := by
+  simp [G64Insult, OpenMethod, hf.f2]
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    victimSuperior := True
+    delivery := some .unaddressed }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

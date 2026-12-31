@@ -92,15 +92,45 @@
     "src": "s10",
     "quote": "원고가 이 사건 각 보수 지급 결의의 취소를 구할 소의 이익이 없게 되었다"
    },
-   "findings": [],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "NoInterest는 임원 선임 결의(임원이 모두 물러나고 후임이 선임됨)만 다룬다. 하자 있는 종전 결의를 새 총회가 추인·재결의하면 종전 결의를 다툴 소의 이익이 없다는 법리(2017다260902)가 규칙에 없다.",
-   "note": "추인 결의일 2024. 2. 29.은 다투는 결의의 날이 아니므로 meetingDate로 옮기지 않았다. 추인 사실을 담을 필드도 없다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "원심 변론종결일 후인 2024. 2. 29. 열린 피고 회사의 임시주주총회에서 원고가 취소를 구하는 이 사건 각 보수 지급 결의를 추인하는 결의가 이루어진 사실",
+     "prop": "w.ratified = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 각 보수 지급 결의를 추인하는 결의",
+     "prop": "w.matter = some .officerPay"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고가 취소를 구하는 이 사건 각 보수 지급 결의",
+     "prop": "w.suitKind = some .cancel"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "위 새로운 주주총회결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상",
+     "prop": "¬ w.ratifyDefective"
+    }
+   ],
+   "doctrines_used": [
+    "reconfirmed"
+   ],
+   "model": "ratified := some true\nmatter := some .officerPay\nsuitKind := some .cancel",
+   "status": "proved",
+   "note": "법리의 출처인 2017다260902는 원문 미확인(s9의 인용).",
+   "same_case_doctrine": [
+    "reconfirmed"
+   ],
+   "goal": "Reconfirmed w",
+   "proof": "exact ⟨hf.f1, ha.a1⟩"
   }
  ]
 }

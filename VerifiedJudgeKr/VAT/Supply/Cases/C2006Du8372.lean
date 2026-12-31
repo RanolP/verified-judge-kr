@@ -21,25 +21,48 @@ namespace I3
 
 법원의 결론: 과세되는 재화의 공급이다
 [s22] 원문: "원고의 폐업시의 잔존재화라는 결론에 있어서는 정당하고"
-
-**미증명** (rule_gap): 다툼은 신축 중 건물이 원고의 폐업 시 잔존재화인지다. 법원은 분양형 토지신탁이 신축 도중 종료되고 귀속 약정이 없으면 신탁법 제60조에 따라 위탁자에게 귀속된다고 했는데(s20), 그 귀속 규칙이 규칙에 없다. '원고의 잔존재화'(heldAtClosure)를 전제로 받으면 순환이다. 원고의 과세사업(business)을 말하는 인정 문장도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 건물의 공사가 중단된 상태로 방치" -/
   f1 : w.object = some .building
   /-- [s9] 원문: "피고가 2001. 6. 30.자로 원고에 대하여 한 직권폐업 조치" -/
   f2 : w.closedOn = some 20010630
+  /-- [s9] 원문: "2001년 제1기 예정·확정 및 2001년 제2기 예정 부가가치세를 신고하지 아니한" -/
+  f3 : w.business = some .otherTaxable
+  /-- [s26] 원문: "원고의 폐업일인 2001. 6. 30." -/
+  f4 : w.date = 20010630
+  /-- [s12] 원문: "이 사건 건물의 공사가 중단된 상태로 방치되어 오다가 1998. 12. 31. 신탁기간이 만료하였고, 신탁기간의 연장신청도 없었음을 알 수 있으므로, 결국 이 사건 토지 위에 건물을 신축하여 이를 제3자에게 분양한다는 원고와 코레트신탁 사이의 신탁계약" -/
+  f5 : w.saleTrustUnfinished = some true
+  /-- [s12] 원문: "1998. 12. 31. 신탁기간이 만료하였고, 신탁기간의 연장신청도 없었음을" -/
+  f6 : w.trustTermExpiredOn = some 19981231
+  /-- [s21] 원문: "신축 중인 건물을 누구에게 귀속시킬 것인가에 대하여는 아무런 약정이 없음을" -/
+  f7 : w.reversionClause = some false
+  /-- [s26] 원문: "2004. 6. 17.에 이르러 주식회사 두앤캔 및 박배우에게 위 토지와 건물을" -/
+  f8 : w.contractedOn = some 20040617
+
+theorem holding (w : World) (hf : Findings w) : ClosureSupply w := by
+  exact ⟨by simp [Goods, hf.f1], ⟨_, hf.f3⟩, ⟨_, hf.f2⟩,
+    Or.inr ⟨hf.f5, hf.f7, _, _, _, hf.f6, hf.f2, hf.f8, by decide, by decide, by decide⟩,
+    fun h => absurd h (by rw [hf.f4]; decide), by simp [CausedBeforeClosure, hf.f8, hf.f2]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
-    closedOn := some 20010630 }
+    closedOn := some 20010630
+    business := some .otherTaxable
+    date := 20010630
+    saleTrustUnfinished := some true
+    trustTermExpiredOn := some 19981231
+    reversionClause := some false
+    contractedOn := some 20040617 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

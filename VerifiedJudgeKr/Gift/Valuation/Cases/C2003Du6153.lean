@@ -21,25 +21,34 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s10] 원문: "위와 같은 원심의 판단은 옳은 것으로 수긍이 가고, 거기에 비상장주식의 평가 또는 '소송 중의 권리'의 가액의 평가에 관한 법리를 오해한 위법 등이 있다고 할 수 없다"
-
-**미증명** (rule_gap): 쟁점은 비상장주식의 보충적 평가에서 법인의 순자산가액에 '소송 중의 권리'(상속개시 뒤 판결로 확정된 취득세환급금)를 포함해야 하는지다(구 상속세법 시행령 제5조 제6항 제1호 (다)목, 제7조 제4호). 순자산가액 산식과 소송 중의 권리 평가는 규칙으로 옮겨져 있지 않고 suppApplied(평가 전체를 법령대로 적용함)로만 받는데, 법원의 판단은 그 가운데 한 항목에 관한 것이어서 suppApplied 전체를 판단 전제로 둘 구절이 없다. 시가를 산정하기 어렵다는 점(HardToAssess), 상속개시일, 과세관청의 평가방법을 말하는 사실 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것) 제9조" -/
   f1 : w.act = some .old
   /-- [s10] 원문: "이 사건 상속세부과처분" -/
   f2 : w.cause = .inheritance
+  /-- [s10] 원문: "이 사건 상속개시 당시에 □□□□ 주식회사(이하 '소외 회사'라 한다)가 광주군수를 상대로 취득세부과처분취소소송을 제기하여 소송 계속중에 있다가" -/
+  f3 : w.claimInSuit = true
+  /-- [s10] 원문: "그 후 이 사건 상속세부과처분 이전에 취득세부과처분에 대한 취소판결이 확정되어 기왕에 납부한 취득세를 모두 환급받았다면" -/
+  f4 : w.suitConfirmed = some true
+
+theorem holding (w : World) (hf : Findings w) : SuitClaimCounts w := by
+  exact ⟨hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
-    cause := .inheritance }
+    cause := .inheritance
+    claimInSuit := true
+    suitConfirmed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

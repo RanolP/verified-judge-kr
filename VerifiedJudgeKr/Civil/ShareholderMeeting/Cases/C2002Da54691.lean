@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s18] 원문: "2000. 6. 21. 및 2001. 3. 2.의 임시주주총회 결의가 모두 존재하지 아니한다고 판단한 것은, 주주로서의 의결권 대리행사와 주주권 포기 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못을 저지른 것이고"
 
-**미증명** (rule_gap): 다툰 점은 1인 주주가 주주권을 포기하고 의결권을 위임하기로 약정한 뒤에도 직접 의결할 수 있는지인데, 규칙은 "특별한 사정"을 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: rights_kept
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고는 실질적인 주주가 소외 1 한 사람인 이른바 1인회사" -/
   f1 : w.soleShareholder = some true
@@ -33,22 +33,24 @@ structure Findings (w : World) : Prop where
   f2 : w.soleDecided = some true
   /-- [s12] 원문: "소외 1은 2000. 6. 21. 임시주주총회에서" -/
   f3 : w.meetingDate = some 20000621
+  /-- [s9] 원문: "소외 1이 향후 7년간 주주권 및 경영권을 포기하고 주식의 매매와 양도 등을 하지 아니하며 원고 1에게 주주로서의 의결권 행사권한을 위임한다는 내용의 합의를 하였다" -/
+  f4 : w.waivedByDeal = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.soleShareholder = some true ∧ Cured w := by
-  exact ⟨hf.f1, Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩⟩
+theorem holding (w : World) (hf : Findings w) : Cured w ∧ RightsKept w := by
+  exact ⟨Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩, hf.f4⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     soleShareholder := some true
     soleDecided := some true
-    meetingDate := some 20000621 }
+    meetingDate := some 20000621
+    waivedByDeal := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

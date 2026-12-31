@@ -143,14 +143,38 @@
      "src": "s12",
      "quote": "이 사건 신탁계약을 체결한 다음",
      "prop": "w.object = some .building"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "prop": "w.cause = some .saleGuaranteeRefund",
+     "quote": "대한주택보증은 분양계약자들에게 이미 납부된 계약금과 중도금을 환급한 후"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "prop": "w.guarantorHoldsTrust = some true",
+     "quote": "이 사건 토지에 관하여 대한주택보증 앞으로 신탁등기를 마쳐주었다"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "prop": "w.date < 20111110",
+     "quote": "2011. 11. 10. 원고에게 2010년 1기분 부가가치세 5,449,141,280원을 경정·고지하는"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 분양대금 환급 때 원고→대한주택보증의 별도 공급이 있었는지다. '환급 사정만으로는 신탁재산 이전과 구별되는 별도 공급이 없다'는 법리(s10)가 규칙에 없다. 수탁자가 나중에 제3자에게 처분한 사실(actor=trustee)로 ¬Supplied를 보이면 다툼이 된 환급 시점의 거래를 말하지 못한다.",
-   "model": "object := some .building",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\ncause := some .saleGuaranteeRefund\nguarantorHoldsTrust := some true\ndate := 20100630",
+   "same_case_doctrine": [
+    "sale_guarantee_refund"
+   ],
+   "goal": "¬ Supplied w",
+   "proof": "exact not_supplied_of_by hf.f2 fun h => h.1 ⟨hf.f3, Nat.lt_trans hf.f4 (by decide)⟩",
+   "doctrines_used": [
+    "sale_guarantee_refund"
+   ],
+   "note": "법리(s10)는 이 판결이 일반론으로 세운 것이다. 지목된 거래는 처분 사유인 2010년의 환급·상환청구이고, 날짜는 처분일(2011. 11. 10.) 전이라는 상한만 썼다. 위탁받은 보증회사가 나중에 제3자에게 처분한 것은 다른 거래다."
   }
  ]
 }

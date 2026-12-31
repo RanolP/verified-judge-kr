@@ -49,22 +49,25 @@ namespace I2
 
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s15] 원문: "소득의 귀속자임에 틀림이 없으니"
-
-**미증명** (rule_gap): 출자 비율이 달라도 약정·등기한 지분대로 귀속된다는 것이 결론인데, 판결에는 이 사건에 한정한 서술뿐이고 일반 법리나 조문이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "균등지분으로 공유하기로 하여 공유지분등기를 마쳤다" -/
-  f1 : .holder ∈ w.titled
-  /-- [s15] 원문: "원고는 4,400,000원" -/
-  f2 : .holder ∈ w.funded
+  /-- [s15] 원문: "원고와 위 소외인은 이 사건 임야를 균등지분으로 공유하기로 하여 공유지분등기를 마쳤다" -/
+  f1 : w.coOwned = true
+  /-- [s15] 원문: "원고와 위 소외인은 이 사건 임야를 균등지분으로 공유하기로 하여" -/
+  f2 : w.holderSharePct = some 50
+
+theorem holding (w : World) (hf : Findings w) : CoOwnerIncomeByShare w := by
+  exact ⟨50, by simp [coOwnerIncomePct, hf.f1, hf.f2], by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    titled := [.holder],
-    funded := [.holder] }
+    coOwned := true,
+    holderSharePct := some 50 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

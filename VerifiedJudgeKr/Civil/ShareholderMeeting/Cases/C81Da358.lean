@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 결의를 다투는 소가 적법하다(기간·적격·이익)
 [s14] 원문: "원고들이 피고 회사의 실질적 주주가 아니라는 이유만으로 이 사건 소를 제기할 이익이 없다고 한 원심조치는"
 
-**미증명** (rule_gap): 무효이거나 존재하지 않는 결의로 이사직을 해임당한 자는 주주인지와 관계없이 무효·부존재확인을 구할 수 있다는 법리가 규칙에 없다. StandingOk는 취소의 소의 원고적격이고, NoInterest는 후임 임원 선임의 경우만 다룬다.
+이 판결이 스스로 세운 법리로 증명함: removed_may_sue
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s14] 원문: "이 사건 무효확인을 구하는 주주총회의 결의" -/
+  f1 : w.suitKind = some .declare
+  /-- [s14] 원문: "이 사건 무효확인을 구하는 주주총회의 결의에 의하여 그 직을 박탈당한 이사로서 이 사건 청구를 하고 있음이 명백" -/
+  f2 : w.removedByThis = some true
+
+theorem holding (w : World) (hf : Findings w) : RemovedMaySue w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    suitKind := some .declare
+    removedByThis := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 
@@ -35,8 +58,40 @@ namespace I2
 법원의 결론: 결의를 다투는 소가 적법하다(기간·적격·이익)
 [s15] 원문: "과거의 사실확인을 구하는 것으로서 소의 이익이 없다고 한 원심판시는"
 
-**미증명** (rule_gap): 해산 전에 임기가 끝난 임원의 선임결의라도 그 이사가 청산인이 될 지위에 관련되면 확인의 이익이 있다는 법리(청산법인, 제386조)가 규칙에 없다. 새 결의로 후임이 선임되었는지 등 NoInterest의 사실도 적혀 있지 않다.
+이 판결이 스스로 세운 법리로 증명함: liquidator_office
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "원고들의 이 사건 주주총회결의 무효확인 청구도" -/
+  f1 : w.suitKind = some .declare
+  /-- [s15] 원문: "해산되기 이전에 이미 임기가 만료되어 버린 임원의 선임결의" -/
+  f2 : w.matter = some .directorElection
+  /-- [s12] 원문: "피고 회사는 1966.3.25 존립기간 만료로 인하여 당연히 해산되었다는 사실" -/
+  f3 : w.dissolvedBy = some .term
+  /-- [s15] 원문: "피고 회사의 청산인 선임결의의 무효를 다투는 청구가 포함되어 있어" -/
+  f4 : w.liquidatorClaim = some true
+  /-- [s15] 원문: "원고들의 이 사건 주주총회결의 무효확인 청구도 피고 회사의 주주 또는 이사로서" -/
+  f5 : w.claimsAs = some [.shareholder, .director]
+
+theorem holding (w : World) (hf : Findings w) : LiquidatorInterest w := by
+  exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    suitKind := some .declare
+    matter := some .directorElection
+    dissolvedBy := some .term
+    liquidatorClaim := some true
+    claimsAs := some [.shareholder, .director] }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

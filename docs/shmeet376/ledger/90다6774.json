@@ -108,16 +108,38 @@
      "src": "s9",
      "quote": "1985.4.16. 자 피고 회사 임시주주총회",
      "prop": "w.meetingDate = some 19850416"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "원고들이 피고 회사의 주주로서 이 사건 주주총회 및 이사회결의무효확인을 소구할 이익이 없다고 하여",
+     "prop": "w.claimsAs = some [.shareholder]"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고들은 위 주식 중 일부를 판시와 같은 경위로 전전 양도받았다는 이유로 주주로서의 권리를 주장하여",
+     "prop": "w.transferee = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고들이 원판시 기명주식에 관하여 피고회사의 주주명부에 명의개서를 한 사실이 있다고 인정할 증거가 없으므로",
+     "prop": "w.entry = some .notListed"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "meetingDate := some 19850416",
-   "note": "명의개서를 한 사실을 인정할 증거가 없다는 사실은 어휘에 없다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "명의개서를 하지 않은 주식양수인이 회사에 주주임을 주장할 수 없다는 법리(제337조)와 무효확인의 소의 확인의 이익이 규칙에 없다. 원고가 주주가 아니라는 것은 다투어진 점의 결론이라 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "register_entry"
+   ],
+   "status": "proved",
+   "model": "meetingDate := some 19850416\nclaimsAs := some [.shareholder]\ntransferee := some true\nentry := some .notListed",
+   "note": "주주가 아니라는 결론은 받지 않았다. 명의개서가 부당하게 거절되었는지는 판결문에 없어 약한 목표로 증명했다. 결론을 가르는 것은 제337조(구 상법)의 문언이다.",
+   "same_case_doctrine": [
+    "register_entry"
+   ],
+   "goal": "ClaimFails w",
+   "proof": "exact ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, hf.f3, hf.f4]⟩"
   },
   {
    "id": "90다6774-2",

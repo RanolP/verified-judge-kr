@@ -22,24 +22,35 @@ namespace I1
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s12] 원문: "납부의무불이행에 관하여 정당한 사유가 있다고 할 수는 없다"
 
-**미증명** (rule_gap): 다툼: 기한 전 징수유예 신청 후 결정을 기다리며 납부하지 않은 것에 정당한 사유가 있는가. 판결문에서 결론을 가르는 것은 정당한 사유에 관한 이 사건 판단 자체뿐이고, 그보다 낮은 사실·판단에서 결론을 끌어내는 일반 법리가 없다. 그 판단을 전제로 받으면 순환이다. "징수유예사유가 발생하였다고 하여 곧바로 … 볼 수 없을 뿐만 아니라"는 언제 정당한 사유가 아닌지를 정하지 않는다. 징수유예 통지서 발부일은 판결에 없어(결정일 1993.10.6.만 있다) 기한 당시 효력이 없었다는 부분 증명은 내렸다.
+이 판결이 스스로 세운 법리로 증명함: deferral_pending
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "유예신청한 신고세액을 납부하지 아니한 채 납부기한을 도과" -/
   f1 : w.reportedShort = true
   /-- [s11] 원문: "자진신고납부기한은 취득일로부터 30일 이내인 같은 해 9. 22." -/
   f2 : w.deadline = some 19930922
+  /-- [s11] 원문: "신고세액 중 금 2,741,542,000원에 대하여 징수유예신청을 하는 한편" -/
+  f3 : w.deferralRequested = true
+  /-- [s11] 원문: "피고는 위 자진신고납부기한이 경과한 1993. 10. 6. 원고의 징수유예신청을 받아들여" -/
+  f4 : w.deferralDecidedOn = some 19931006
+
+theorem holding (w : World) (hf : Findings w) : NotExcusing w .deferralRequest := by
+  exact .deferral hf.f3 hf.f2 hf.f4 (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     reportedShort := true
-    deadline := some 19930922 }
+    deadline := some 19930922
+    deferralRequested := true
+    deferralDecidedOn := some 19931006 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

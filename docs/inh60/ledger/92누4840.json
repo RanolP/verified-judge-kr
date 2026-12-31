@@ -179,15 +179,30 @@
      "src": "s8",
      "quote": "같은법시행령 제5조 제1항, 제2항 제1호에 규정된 보충적 평가방법에 의하여 이 사건 부동산의 가액을 평가하여 상속세 및 방위세를 부과한",
      "prop": "w.method = .supplementary"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "피고는 1987.5.21. 원고들에게 이 사건 부동산이 상속재산으로 적시된 상속세사전안내서를 보낸 바 있어 피고는 그 이전에 이미 이 사건 상속재산이 있음을 알았다고 볼 수 있고",
+     "prop": "∃ k, w.knownOn = some k ∧ k ≤ 19870521"
+    },
+    {
+     "name": "f7",
+     "src": "s11",
+     "quote": "피고는 1988.11.경을 기준으로 이사 건 상속재산가액을 평가하였으나",
+     "prop": "∃ u, w.valuedAsOf = some u ∧ 19881101 ≤ u"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 구 상속세법 제9조 제2항의 '상속세부과 당시의 가액'이 어느 시점의 가액인지다(과세관청이 상속재산이 있음을 알고 부과할 수 있었던 때). 법원은 과세관청이 1987.5.21. 전에 이미 상속재산을 알았는데도 1988.11.경을 기준으로 평가한 것이 잘못이라고 했다. 이 조항(신고하지 않은 상속재산을 상속 당시 가액과 부과 당시 가액 중 큰 것으로 평가)과 평가 기준시점은 규칙에 없고, World에는 과세관청이 평가의 기준으로 삼은 시점을 적을 필드가 없다. suppApplied(보충적 평가방법의 산식·기준을 법령대로 적용)는 평가방법의 산식에 관한 술어여서 기준시점의 잘못을 ¬ w.suppApplied로 받지 않았다.",
-   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19860216\nfiledOn := none\nmethod := .supplementary",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "imposable_time"
+   ],
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19860216\nmethod := .supplementary\nfiledOn := none\nknownOn := some 19870520\nvaluedAsOf := some 19881115",
+   "same_case_doctrine": [],
+   "goal": "ValuedTooLate w",
+   "proof": "obtain ⟨k, hk, hk1⟩ := hf.f6\nobtain ⟨u, hu, hu1⟩ := hf.f7\nrefine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩\nrw [hf.f3]\ndecide",
+   "note": "신고기간 6개월(1986. 8. 16.까지)은 91누4348 [s9]이 계산한 기간에 따랐다."
   }
  ]
 }

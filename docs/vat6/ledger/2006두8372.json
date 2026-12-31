@@ -189,14 +189,54 @@
      "src": "s9",
      "quote": "피고가 2001. 6. 30.자로 원고에 대하여 한 직권폐업 조치",
      "prop": "w.closedOn = some 20010630"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "prop": "w.business = some .otherTaxable",
+     "quote": "2001년 제1기 예정·확정 및 2001년 제2기 예정 부가가치세를 신고하지 아니한"
+    },
+    {
+     "name": "f4",
+     "src": "s26",
+     "prop": "w.date = 20010630",
+     "quote": "원고의 폐업일인 2001. 6. 30."
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "prop": "w.saleTrustUnfinished = some true",
+     "quote": "이 사건 건물의 공사가 중단된 상태로 방치되어 오다가 1998. 12. 31. 신탁기간이 만료하였고, 신탁기간의 연장신청도 없었음을 알 수 있으므로, 결국 이 사건 토지 위에 건물을 신축하여 이를 제3자에게 분양한다는 원고와 코레트신탁 사이의 신탁계약"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "prop": "w.trustTermExpiredOn = some 19981231",
+     "quote": "1998. 12. 31. 신탁기간이 만료하였고, 신탁기간의 연장신청도 없었음을"
+    },
+    {
+     "name": "f7",
+     "src": "s21",
+     "prop": "w.reversionClause = some false",
+     "quote": "신축 중인 건물을 누구에게 귀속시킬 것인가에 대하여는 아무런 약정이 없음을"
+    },
+    {
+     "name": "f8",
+     "src": "s26",
+     "prop": "w.contractedOn = some 20040617",
+     "quote": "2004. 6. 17.에 이르러 주식회사 두앤캔 및 박배우에게 위 토지와 건물을"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 신축 중 건물이 원고의 폐업 시 잔존재화인지다. 법원은 분양형 토지신탁이 신축 도중 종료되고 귀속 약정이 없으면 신탁법 제60조에 따라 위탁자에게 귀속된다고 했는데(s20), 그 귀속 규칙이 규칙에 없다. '원고의 잔존재화'(heldAtClosure)를 전제로 받으면 순환이다. 원고의 과세사업(business)을 말하는 인정 문장도 없다.",
-   "model": "object := some .building\nclosedOn := some 20010630",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\nclosedOn := some 20010630\nbusiness := some .otherTaxable\ndate := 20010630\nsaleTrustUnfinished := some true\ntrustTermExpiredOn := some 19981231\nreversionClause := some false\ncontractedOn := some 20040617",
+   "same_case_doctrine": [],
+   "goal": "ClosureSupply w",
+   "proof": "exact ⟨by simp [Goods, hf.f1], ⟨_, hf.f3⟩, ⟨_, hf.f2⟩,\n  Or.inr ⟨hf.f5, hf.f7, _, _, _, hf.f6, hf.f2, hf.f8, by decide, by decide, by decide⟩,\n  fun h => absurd h (by rw [hf.f4]; decide), by simp [CausedBeforeClosure, hf.f8, hf.f2]⟩",
+   "doctrines_used": [
+    "trust_reversion"
+   ],
+   "note": "원고의 잔존재화라는 판단은 전제로 받지 않고 신탁기간 만료·귀속 약정 없음·폐업 뒤 매각에서 구 신탁법 제55조·제60조로 끌어냈다. 과세사업(f3)은 부가가치세를 신고할 사업자였다는 구절에서 왔고 업종은 적지 않았다(s26에는 이 건물이 재고자산 \"미완성공사(분양)\"로 올라 있다). 신탁의 납세의무자를 위탁자로 본 부분(s16)은 2012두22485 전원합의체로 바뀌었으나 이 증명은 쓰지 않는다. 폐업 사실은 별개 상고이유로 확정됐다(s9). 인용된 2003두13427은 원문 미확인이고 2005다9685는 확인했다."
   }
  ]
 }

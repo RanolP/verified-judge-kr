@@ -50,10 +50,10 @@ namespace I2
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s16] 원문: "총회결의가 존재한다고 볼 수 없을 정도의 중대한 하자가 있는 경우에 해당하여 주주총회의 결의가 부존재한다고 할 것이고"
 
-**미증명** (rule_gap): 주주 아닌 사람들만 참석해 결의했다는 부존재사유가 규칙에 없다. ineligibleVoted로 옮기면 결의방법의 하자(취소사유)까지만 나온다. 진정한 주주에게 통지하지 않았다는 말은 없고 불참했다고만 하므로 noticeScope로 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: no_holder_meeting
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "위 1991.5.6.자 및 위 1992.12.30.자 각 임시주주총회는" -/
   f1 : w.meetingDate = some 19910506
@@ -65,12 +65,13 @@ structure Findings (w : World) : Prop where
   f4 : w.allAgreed = some false
   /-- [s15] 원문: "원고들 3인과 소외 7이 피고 회사의 총 발행주식 20,000주의 각 4분의 1인 5,000주씩을 소유하고 있었는데" -/
   f5 : w.soleShareholder = some false
+  /-- [s16] 원문: "주주들인 원고들과 소외 7은 전혀 참석하지 아니한 가운데 정당한 주주도 아닌 자들만이 참석하여 위와 같은 임원선임의 결의를 한 것" -/
+  f6 : w.holdersAttended = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : VotingDefect w ∧ Uncured w := by
-  exact ⟨Or.inr (Or.inl hf.f3), uncured w hf.f4 hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : NoHolderMeeting w ∧ Uncured w := by
+  exact ⟨hf.f6, uncured w hf.f4 hf.f5⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -79,10 +80,11 @@ def model : World :=
     matter := some .directorElection
     ineligibleVoted := some true
     allAgreed := some false
-    soleShareholder := some false }
+    soleShareholder := some false
+    holdersAttended := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

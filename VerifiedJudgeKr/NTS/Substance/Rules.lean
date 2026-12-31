@@ -57,6 +57,11 @@ structure World where
   lentToRelated : List Actor := []        -- 특수관계인에게 자금을 대여한 사람
   inherited : Bool := false               -- 상속인이 그 재산을 상속했다
   deemedGiftToThirdTaxed : Bool := false  -- 상속인이 넘긴 명의를 받은 제3자에게 증여의제 증여세가 확정됐다
+  coOwned : Bool := false                 -- 둘 이상이 그 자산을 공유하기로 하고 공유지분등기를 마쳤다
+  holderSharePct : Option Nat := none     -- 명의자의 공유지분(%)
+  holderFundedPct : Option Nat := none    -- 명의자가 취득 자금을 부담한 비율(%). 규칙이 쓰지 않는다는 것을 시험하려고 둔다
+  gainByStandardPrice : Bool := false     -- 처분이 양도차익을 기준시가로 산정했다
+  exchangeValued : Option Bool := none    -- 교환하면서 목적물 값을 시가감정 등 금전가치로 정하고 차액을 정산했는가(모름: none)
   -- 평가적 원시 술어
   holderIncapable : Prop                  -- 명의자가 지배·관리할 능력이 없다
   behindControls : Prop                   -- 배후자가 지배권 등으로 실질적으로 지배·관리한다
@@ -177,5 +182,25 @@ def InheritanceNotDoubleTaxed (w : World) : Prop :=
     공급받는 자가 알았거나 과실이 있으면 매입세액을 공제할 수 없다. -/
 def FalseSupplierNotDeductible (w : World) : Prop :=
   .holder ∈ w.titled ∧ .behind ∈ w.operated ∧ .behind ∈ w.received ∧ w.recipientAtFault
+
+/-- 구 소득세법 §56(1976. 12. 22. 법률 제2933호 뒤, 1980. 12. 13. 개정 뒤에는 §56②. 1994. 12. 22. 전부개정 전): 양도소득 등이 있는 거주자가
+    자산을 공유하면 "그 지분 … 의 비율에 의하여 분배되었거나 분배될 소득금액에 따라 각 거주자별로" 계산한다.
+    공유자 한 사람의 소득 몫(%)은 그 사람의 지분이다. 취득 자금의 부담 비율은 조문의 기준이 아니다. -/
+def coOwnerIncomePct (w : World) : Option Nat :=
+  if w.coOwned then w.holderSharePct else none
+
+/-- 위 조문: 공유자는 자기 지분만큼 소득의 귀속자다. 소득 몫의 계산 기준만 말하고 처분 전부의 적법은 말하지 않는다.
+    조문의 "합유"와 "공동으로 사업을 경영"(손익분배 비율) 갈래는 넣지 않았다(뒤의 것은 `JointBusinessTaxedByShare`).
+    등기한 지분이 명의신탁이라는 다툼이 남은 사안에는 `coOwned`를 쓸 수 없다. -/
+def CoOwnerIncomeByShare (w : World) : Prop :=
+  ∃ p, coOwnerIncomePct w = some p ∧ 0 < p
+
+/-- 국세기본법 §14② · 구 소득세법 §7② · [법리] 98두19841: 교환은 목적물의 금전가치를 표준으로 시가감정을 하고 차액을 정산하는 등의
+    가치적 교환일 때만 실지양도가액을 확인할 수 있고, "그렇지 아니한 단순한 교환인 경우에는 실지양도가액을 확인할 수 없다".
+    그러면 기준시가 양도차익이 실지양도가액을 넘는다는 상한 주장(`GainExceedsActualPrice`)은 설 수 없다. 상한 다툼 하나에 대한 결론이다.
+    2008두21614는 시장가격 등으로 값을 정하고 정산한 교환도 가치적 교환으로 본다(`exchangeValued`의 뜻에 넣었다).
+    실지양도가액이 달리 확정된 사안(`actualTransferPrice`)에는 쓰지 않는다. -/
+def SimpleExchangeNoPriceCap (w : World) : Prop :=
+  w.gainByStandardPrice = true ∧ w.exchanged = true ∧ w.exchangeValued = some false
 
 end VJK.NTS.Substance

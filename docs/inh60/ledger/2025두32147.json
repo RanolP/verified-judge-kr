@@ -325,15 +325,26 @@
      "src": "s11",
      "quote": "원고가 상속세를 신고하지 않자",
      "prop": "w.filedOn = none"
+    },
+    {
+     "name": "f8",
+     "src": "s14",
+     "quote": "이 사건 토지의 취득가액으로 반영하여 달라는 취지로 경정청구를 하였으나, 피고는 2022. 7. 4. 이를 거부하였다",
+     "prop": "w.determinedCost = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점은 소득세법 시행령 제163조 제9항 괄호(세무서장 등이 결정·경정한 가액을 취득 당시 실지거래가액으로 본다)의 적용 범위다. 법원은 결정 가액이 객관성과 합리성을 갖춘 경우에만 그 규정이 적용되므로 원고가 상속개시 당시 시가를 주장할 수 있다고 했다(s23, s27, s33). 규칙에는 이 규정과 그 제한 해석이 없다. 이 부분에서 법원은 시가의 존부를 판단하지 않았다(시가 판단은 쟁점 2).",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20141203\nasset := .land\nmethod := .supplementary\nassessedOn := some 20151124\nfiledOn := none",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20141203\nasset := .land\nmethod := .supplementary\nassessedOn := some 20151124\ndeterminedCost := true",
+   "same_case_doctrine": [
+    "determined_value_open"
+   ],
+   "goal": "DeterminedValueContestable w",
+   "proof": "exact ⟨by simp [NewLaw, hf.f1], hf.f2, hf.f8, hf.f5⟩",
+   "doctrines_used": [
+    "determined_value_open"
+   ],
+   "note": "상속세 결정가액이 취득가액으로 굳어지지 않아 시가를 내세울 수 있다는 것만이다. 시가가 따로 있는지는 쟁점 2에서 증명했다."
   },
   {
    "id": "2025두32147-2",

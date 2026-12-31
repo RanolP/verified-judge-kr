@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s9] 원문: "위 피고 회사에 대한 원고의 소는 더 나아가 살필 것도 없이 그 확인의 이익이 없어 부적법하다고 하였다"
 
-**미증명** (rule_gap): 총회가 소집된 바 없고 의사록 등 결의의 외관도 없으면 부존재확인을 구할 이익이 없다는 법리가 규칙에 없다. NoInterest는 후임 임원이 선임된 경우만 다룬다.
+이 판결이 스스로 세운 법리로 증명함: no_trace
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "원고의 피고 동아실업주식회사에 대한 주주총회 특별결의의 부존재확인을 구하는 소" -/
+  f1 : w.suitKind = some .declare
+  /-- [s9] 원문: "결의서 등 그 결의의 존재를 인정할 아무런 외관적인 징표도 찾아 볼 수 없으니" -/
+  f2 : w.trace = some false
+
+theorem holding (w : World) (hf : Findings w) : NoTrace w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    suitKind := some .declare
+    trace := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

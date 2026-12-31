@@ -1,7 +1,7 @@
 import VerifiedJudgeKr.Basic
 
 /-!
-# 명예훼손·모욕 (형법 제20조, 제307조~제311조, 정보통신망법 제61조·제70조)
+# 명예훼손·모욕 (형법 제20조, 제307조~제311조, 정보통신망법 제61조·제70조, 군형법 제64조 제2항)
 
 조문 원문은 싣지 않고 위치만 참조한다. 구성요건 문언은 형법 제정 뒤 그대로이고(법률 제5057호 등은 법정형만 바꿈),
 정보통신망 이용 명예훼손은 법률 제6360호 제61조(2001. 7. 1. 시행)가 뒤에 제70조가 되었다. 설계 이유와
@@ -51,6 +51,19 @@ inductive Recipient
   | nonJournalist
   deriving DecidableEq, Repr
 
+/-- 말이나 행동을 밖으로 낸 방식(군형법 제64조 제2항 "문서, 도화 또는 우상을 공시하거나 연설 또는 그 밖의 공연한 방법"). -/
+inductive Delivery
+  /-- 문서·도화·우상의 공시(공개적으로 게시하여 일반에게 널리 알림, 2022도5937 s41). -/
+  | posted
+  /-- 연설(여러 사람 앞에서 자기의 주의·주장·의견을 진술함, 2022도5937 s41). -/
+  | speech
+  /-- 불특정 또는 다수인에게 공개적으로 자기의 주의·주장·의견을 알리는 그 밖의 수단이나 방식. -/
+  | otherOpen
+  /-- 사람들에게 알리는 수단이나 방식을 쓰지 않은 언행. 사적인 대화, 또는 내뱉은 말이나 행동을 곁에 있던 사람이
+  우연히 듣거나 본 것(2022도5937 s29, s54, s55). -/
+  | unaddressed
+  deriving DecidableEq, Repr
+
 structure World where
   /-- 행위일. -/
   actDate : Nat
@@ -60,6 +73,18 @@ structure World where
   toldTo : Option Recipient
   /-- 말을 들은 기자가 기사화하여 보도하지 않았다(원자 사실). -/
   notReported : Prop
+  /-- 떠도는 불미스러운 소문의 진위를 확인하려고 남에게 물었다(원자 사실). -/
+  askedToVerify : Prop := False
+  /-- 문제의 말은 자기가 그 질문을 하는 과정에서 나왔다(원자 사실). -/
+  saidWhileAsking : Prop := False
+  /-- 자기가 그런 말을 하였는지, 그 말이 정말인지 확인을 요구받았다(원자 사실). -/
+  askedIfTrue : Prop := False
+  /-- 문제의 말은 그 확인요구에 답하려고, 대답하는 과정에서 나왔다(원자 사실). -/
+  saidInAnswer : Prop := False
+  /-- 피해자가 행위자의 상관이다(군형법 제2조 제1호의 상관, 원자 사실). -/
+  victimSuperior : Prop := False
+  /-- 말이나 행동을 밖으로 낸 방식(원자 사실). -/
+  delivery : Option Delivery := none
   -- 이하 평가적 원시 술어
   spreadLikely : Prop      -- 전파가능성(객관)
   reportExpected : Prop    -- 기사화를 특별히 부탁하였거나 기사화가 고도로 예상되는 특별한 사정
@@ -77,6 +102,7 @@ structure World where
   circulable : Prop        -- 등록·출판된 제본인쇄물에 준하는 유통성·통용성
   insulting : Prop         -- 사회적 평가를 저하시킬 만한 추상적 판단·경멸적 감정의 표현
   socialNormOk : Prop      -- 사회상규에 위배되지 않는 행위(형법 제20조)
+  comparableMethod : Prop := False -- 그 밖의 방식이 공시·연설에 상응하는 정도인지(군형법 제64조 제2항)
 
 def World.base : World :=
   { actDate := 20100101, reach := none, medium := none, victim := none, toldTo := none, notReported := False,
@@ -105,9 +131,18 @@ def False_ (w : World) : Prop := w.falsityProven ∧ ¬ w.mainPartTrue
 [법리] 진실의 증명이 없어도 진실이라고 믿을 상당한 이유가 있으면 된다. -/
 def Justified (w : World) : Prop := w.publicInterest ∧ (w.mainPartTrue ∨ w.beliefReason)
 
+/-- [법리] 소문의 진위를 확인하려고 질문하는 과정에서 한 말(85도588; 2018도4200 s7이 인용)과, 그런 말을 한 것이 정말이냐는
+질문에 대답하는 과정에서 하게 된 말(83도1017; 2008도6515 s36, 2010도2877 s12가 인용)에는 그 동기에 비추어
+명예훼손의 고의를 인정할 수 없다. 묻거나 대답했다는 것만으로는 모자라고, 문제의 말이 그 과정에서 나왔어야 한다. -/
+def QuestionTalk (w : World) : Prop :=
+  (w.askedToVerify ∧ w.saidWhileAsking) ∨ (w.askedIfTrue ∧ w.saidInAnswer)
+
+/-- 명예훼손의 고의. 모욕죄(제311조)의 고의에는 위 법리를 넓히지 않는다. -/
+def DefameIntent (w : World) : Prop := w.intent ∧ ¬ QuestionTalk w
+
 /-- 사실 적시 명예훼손에서 공연성을 뺀 공통 요건(제307조, 제20조). -/
 def Core (w : World) : Prop :=
-  w.identified ∧ Eligible w ∧ w.factStated ∧ w.defames ∧ w.intent ∧ ¬ w.socialNormOk
+  w.identified ∧ Eligible w ∧ w.factStated ∧ w.defames ∧ DefameIntent w ∧ ¬ w.socialNormOk
 
 /-- 제307조와 정보통신망법 제70조의 공통 요건. -/
 def Base (w : World) : Prop := Public w ∧ Core w
@@ -151,5 +186,16 @@ def G70False (w : World) : Prop :=
 /-- 제311조 모욕(제20조). 제310조는 적용하지 않는다. -/
 def G311 (w : World) : Prop :=
   Public w ∧ w.identified ∧ Eligible w ∧ w.insulting ∧ w.intent ∧ ¬ w.socialNormOk
+
+/-- 군형법 제64조 제2항 "문서, 도화 또는 우상을 공시하거나 연설 또는 그 밖의 공연한 방법".
+[법리] 공연한 방법은 불특정 또는 다수인에게 공개적으로 자기의 주의·주장·의견을 분명히 알리는 수단이나 방식이고,
+불특정 또는 다수인이 인식할 수 있는 상태("공연히")와 다르다. 공시·연설에 해당하거나 이에 상응하는 정도여야 한다
+(2022도5937 전원합의체 s29, s30, s44, s77. 99도3801 등을 변경). -/
+def OpenMethod (w : World) : Prop :=
+  w.delivery = some .posted ∨ w.delivery = some .speech ∨ (w.delivery = some .otherOpen ∧ w.comparableMethod)
+
+/-- 군형법 제64조 제2항 상관모욕. 문언은 1962. 1. 20. 제정 때부터 거의 같다(2022도5937 s64~s66). -/
+def G64Insult (w : World) : Prop :=
+  w.victimSuperior ∧ OpenMethod w ∧ w.identified ∧ w.insulting ∧ w.intent ∧ ¬ w.socialNormOk
 
 end VJK.Crim.DefamationLedger

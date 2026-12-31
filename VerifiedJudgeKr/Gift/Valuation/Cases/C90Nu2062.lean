@@ -21,25 +21,34 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s13] 원문: "옳다고 하지 않을 수 없고, 여기에 소론과 같은 위법이 없다"
-
-**미증명** (rule_gap): 쟁점은 구 상속세법 제9조 제4항, 시행령 제5조의2 제3호(근저당권이 설정된 재산은 채권최고액과 본래의 평가액 중 큰 금액으로 평가)의 효력과 그에 따라 채권최고액 합계 630,000,000원을 증여가액으로 본 것의 당부다. 규칙은 저당권 등이 설정된 재산의 평가 특례를 옮기지 않았고, World의 평가방법(market·supplementary)으로는 채권최고액에 의한 평가를 나타낼 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제9조 제4항" -/
   f1 : w.act = some .old
   /-- [s13] 원문: "근저당권의 피담보채권최고액 합계 630,000,000원을 증여가액으로 보면서" -/
   f2 : w.cause = .gift
+  /-- [s13] 원문: "원고 명의의 소유권이전등기가 경료될 당시 이 사건 부동산에 관하여 설정된 근저당권" -/
+  f3 : w.pledge = some .standing
+  /-- [s13] 원문: "근저당권의 피담보채권최고액 합계 630,000,000원을 증여가액으로 보면서" -/
+  f4 : w.claimMax = some 630000000
+
+theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
+  exact ⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f3, trivial⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
-    cause := .gift }
+    cause := .gift
+    pledge := some .standing
+    claimMax := some 630000000 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

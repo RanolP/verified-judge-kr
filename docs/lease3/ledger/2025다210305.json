@@ -236,16 +236,38 @@
      "src": "s15",
      "quote": "○○은행 주식회사는 2017. 12. 8. 이 사건 부동산에 관하여 이 사건 근저당권설정등기를 마쳤고",
      "prop": "w.rivalDate = some 20171208"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "주택임대차보호법 제3조 제2항에서 정한 법인인 피고는",
+     "prop": "w.corp = some .publicHousing"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "피고가 선정한 입주자인 소외 2는",
+     "prop": "w.occRole = some .designated"
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "2017. 12. 8. 소외 2 앞으로 소유권이전등기를 마쳐주었다",
+     "prop": "w.registrantOwned = some 20171208"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 법인 임차인(법 제3조 제2항)이 선정한 입주자가 2017. 12. 8. 주택의 소유권이전등기를 마친 뒤에는 그 주민등록이 임대차를 공시하지 못해 대항력이 소멸하고 우선변제권도 잃는다고 보았다. 규칙은 법인 임차인(입주자의 인도·주민등록으로 갖추는 대항요건)을 다루지 않고, 임차인 쪽의 소유권 취득으로 대항요건이 없어지는 사유도 없다. PriLost의 lostDate는 임차인이 스스로 주민등록을 옮기거나 점유를 그만둔 날이어서 여기에 맞지 않고 배당요구 종기도 판결문에 없다. NoNoticeBefore는 근저당권 등기일(같은 날) 전의 모든 날에 공시 효력이 없어야 하는데 법원은 그 전의 공시 효력을 부정하지 않았다. 인도·주민등록·확정일자의 날짜도 '그 무렵'으로만 적혀 있다.",
-   "model": "rival := .secured\nrivalDate := some 20171208",
-   "note": "원고는 근저당권을 2022. 4. 4. 이전받은 양수인이고 rivalDate는 그 근저당권의 설정등기일로 옮겼다. 입주자의 인도·주민등록·확정일자(s12)는 날짜가 '그 무렵'이고 임차인 본인의 것이 아니어서 옮기지 않았다. 목적물은 '이 사건 부동산'으로만 적혀 premises를 옮기지 않았다. 소유권이전등기 이후 주민등록의 공시 효력 부정(s25, s29)은 일반 법리 문장이어서 이 사건의 판단 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "owner_extinguishes"
+   ],
+   "status": "proved",
+   "model": "rival := .secured\nrivalDate := some 20171208\ncorp := some .publicHousing\noccRole := some .designated\nregistrantOwned := some 20171208",
+   "note": "임차인 본인이 소유자가 된 때의 법리는 2025다213466이 먼저 말했으나, 제3조 제2항의 입주자가 소유자가 된 때까지 넓힌 것은 이 판결(s25)이다.",
+   "same_case_doctrine": [
+    "owner_extinguishes"
+   ],
+   "goal": "OppBarred w ∧ PriBarred w",
+   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20171208, hf.f7⟩\nexact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩"
   }
  ]
 }

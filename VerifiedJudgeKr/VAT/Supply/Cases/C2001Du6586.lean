@@ -22,24 +22,32 @@ namespace I2
 법원의 결론: 재화의 공급이 아니다
 [s13] 원문: "원심의 위와 같은 인정 및 판단은 정당하고"
 
-**미증명** (rule_gap): 다툼은 할인 판매한 할인액 상당의 재화 가치를 면세사업에 직접 사용·소비한 것인지다. '판매는 직접 사용·소비가 아니다'를 용도 값에 담으면 답이 값의 정의에 숨는다. 할인 판매가 자가공급이 아님을 사실에서 끌어내는 조문·규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: use_or_consumption
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 단말기" -/
   f1 : w.object = some .movable
   /-- [s9] 원문: "이 사건 대리점과 이동전화제품 공급계약을 체결하여 이 사건 단말기를 공급하여 오다가" -/
   f2 : w.cause = some .sale
+  /-- [s12] 원문: "원고가 면세사업인 이동전화사업을 위하여 이 사건 단말기를 할인 판매하였다" -/
+  f3 : w.use = some .soldToOthers
+
+theorem holding (w : World) (hf : Findings w) : ¬ SelfSupply w := by
+  simp [SelfSupply, hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .movable
-    cause := some .sale }
+    cause := some .sale
+    use := some .soldToOthers }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

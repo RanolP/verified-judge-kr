@@ -22,20 +22,31 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s27] 원문: "피고들은 그 임차권이 대항력요건을 갖추고 있다고 하더라도 이를 들어 원고의 이 사건 퇴거청구에 대항할 수 없다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 법원은 건물 임차권의 대항력은 건물에 관한 것이어서, 건물 소유자가 토지사용권을 잃은 경우 대지 소유자는 제3조 제1항의 '제3자'가 아니고 임차인이 그 퇴거청구에 대항할 수 없다고 했다. 규칙의 상대방(Rival)에는 임차주택의 양수인·경매 매수인·담보물권자·채권자만 있고 대지 소유자가 없으며, 이 법리를 옮긴 규칙도 없다. 인도일·주민등록일도 판결문에 없다(법원은 대항요건을 갖췄다고 가정해도 같다고만 했다).
+이 판결이 스스로 세운 법리로 증명함: land_owner_not_third_party
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "소외인으로부터 이 사건 건물의 각 부분을 임차한 피고들" -/
   f1 : w.leased = true
+  /-- [s21] 원문: "이 사건 토지가 임의경매절차를 통하여 원고에게 매각되는 바람에" -/
+  f2 : w.rival = .landOwner
+  /-- [s22] 원문: "원고는 소외인에 대한 소송에서 이 사건 건물의 철거와 그 대지의 인도를 명하는 확정판결을 얻었다" -/
+  f3 : w.demolition = true
+
+theorem holding (w : World) (hf : Findings w) : OppBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    rival := .landOwner
+    demolition := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

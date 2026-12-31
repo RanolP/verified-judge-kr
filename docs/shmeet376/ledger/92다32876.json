@@ -132,15 +132,32 @@
     "src": "s9",
     "quote": "위 피고 회사에 대한 원고의 소는 더 나아가 살필 것도 없이 그 확인의 이익이 없어 부적법하다고 하였다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "원고의 피고 동아실업주식회사에 대한 주주총회 특별결의의 부존재확인을 구하는 소",
+     "prop": "w.suitKind = some .declare"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "결의서 등 그 결의의 존재를 인정할 아무런 외관적인 징표도 찾아 볼 수 없으니",
+     "prop": "w.trace = some false"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "s10이 원심 판단을 수긍했다. 총회가 소집된 바 없다는 것은 원고의 주장(s9 '원고의 주장 자체에 의하더라도')이라 held로 옮기지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "총회가 소집된 바 없고 의사록 등 결의의 외관도 없으면 부존재확인을 구할 이익이 없다는 법리가 규칙에 없다. NoInterest는 후임 임원이 선임된 경우만 다룬다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "no_trace"
+   ],
+   "model": "suitKind := some .declare\ntrace := some false",
+   "note": "s10이 원심 판단을 수긍했다. 총회가 소집된 바 없다는 것은 원고의 주장(s9 '원고의 주장 자체에 의하더라도')이라 held로 옮기지 않았다. s9의 원심 판단은 s10이 정당하다고 했다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "no_trace"
+   ],
+   "goal": "NoTrace w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩"
   }
  ]
 }

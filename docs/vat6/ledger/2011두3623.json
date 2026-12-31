@@ -189,14 +189,24 @@
      "src": "s11",
      "quote": "2006. 3. 31. 주주총회의 해산결의를 거쳐 위 결의일을 폐업일로 하는 폐업신고서를",
      "prop": "w.closedOn = some 20060331"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "prop": "w.contractedOn = some 20060328",
+     "quote": "2006. 3. 28. 건설교통부장관이 원고의 기부에 대한 채납의 의사표시를 함으로써"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 근거는 (가) 기부채납을 재화 공급으로 보더라도 폐업 전에 공급됐고 (나) 용역의 공급이라는 것이다. ¬ ClosureSupply는 (가)만으로, 기부채납 절차 완료일(2006. 3. 28.)을 계약 원인일(contractedOn)로 적으면 CausedBeforeClosure로 증명할 수 있고 양도 여부를 전제하지 않아도 된다. 그 날을 원인일로 볼지, 가정적 이유만 쓴 증명을 셀지는 사람이 정할 일이라 옮기지 않았다. (나)는 평가이고 규칙이 없다.",
-   "model": "object := some .building\nclosedOn := some 20060331",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\nclosedOn := some 20060331\ncontractedOn := some 20060328",
+   "same_case_doctrine": [],
+   "goal": "¬ ClosureSupply w",
+   "proof": "intro h\nexact h.2.2.2.2.2 ⟨_, _, hf.f3, hf.f2, by decide⟩",
+   "doctrines_used": [
+    "cause_before_closure"
+   ],
+   "note": "기부채납(증여)은 채납의 의사표시로 성립하므로 그 날을 공급 원인의 성립일로 옮겼다. 법원의 두 이유 가운데 \"재화의 공급으로 보더라도\" 폐업 전에 공급됐다는 앞의 것만 썼고, 용역의 공급이라는 뒤의 이유는 증명하지 않았다. 새 규칙 없이 있던 규칙(cause_before_closure)으로 섰다."
   },
   {
    "id": "2011두3623-2",

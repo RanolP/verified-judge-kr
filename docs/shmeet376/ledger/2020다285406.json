@@ -129,16 +129,26 @@
      "src": "s10",
      "quote": "원고에 대하여 상법 제385조 제1항에 따라 이루어진 이 사건 해임결의",
      "prop": "w.matter = some .directorRemoval"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "임기만료로 퇴임하였으나 후임이사가 선임될 때까지 이사로서의 직무를 수행하고 있는 원고",
+     "prop": "w.holdover = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "beforeTermEnd := some false\nmatter := some .directorRemoval",
-   "note": "결론은 원심 판단이고 대법원이 s12에서 정당하다고 했다. 임원연봉규정상 퇴직금 지급제한 사유(상고이유 제2점)는 제388조의 쟁점이 아니어서 넣지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임기만료 뒤 이사의 권리의무를 행사하는 퇴임이사는 제385조 제1항의 해임대상이 아니어서 그 해임결의는 효력이 없다는 법리가 규칙(Void 등)에 없다. 옮긴 사실에서는 결의의 무효가 나오지 않는다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "holdover_removal"
+   ],
+   "model": "beforeTermEnd := some false\nmatter := some .directorRemoval\nholdover := some true",
+   "note": "결론은 원심 판단이고 대법원이 s12에서 정당하다고 했다. 임원연봉규정상 퇴직금 지급제한 사유(상고이유 제2점)는 제388조의 쟁점이 아니어서 넣지 않았다. 이 판결이 세운 일반 법리(s9)로 증명했다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "holdover_removal"
+   ],
+   "goal": "HoldoverRemoval w",
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f1⟩"
   }
  ]
 }

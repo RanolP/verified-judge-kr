@@ -11,18 +11,58 @@
    "Lawful w",
    "HardToAssess w",
    "Lawful w ∧ ¬ CorpPriceExempt w",
-   "Lawful w ∧ ¬ w.reasonableTrade"
+   "Lawful w ∧ ¬ w.reasonableTrade",
+   "PledgedProperty w",
+   "ClaimTotalGoverns w",
+   "ZoneRatioTimely w",
+   "PriorAppraisalServes w",
+   "PolicyValuedRight w",
+   "SubsidiaryGoodwillCounts w",
+   "FutureTaxNotDebt w",
+   "NetAssetItemRight w",
+   "SuitClaimCounts w",
+   "ProfitBasisRight w",
+   "OtcPriceBarred w",
+   "ReferenceDateRight w",
+   "OfficeAppraisalAllowed w",
+   "DepositGapNotDebt w",
+   "PreIssueValueRight w"
   ],
   "unlawful": [
    "¬ Lawful w",
    "Excluded w",
-   "¬ HardToAssess w", "Misapplied w"
+   "¬ HardToAssess w",
+   "Misapplied w",
+   "PledgeMisused w",
+   "¬ ClaimValueApplies w",
+   "ValuedTooLate w",
+   "HardshipUnproved w",
+   "PolicyValuedWrong w",
+   "ForgivenessMisvalued w",
+   "ConvertedCostBarred w",
+   "DeterminedValueContestable w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "HardToAssess w",
-  "¬ HardToAssess w"
+  "¬ HardToAssess w",
+  "PledgedProperty w",
+  "ClaimTotalGoverns w",
+  "ZoneRatioTimely w",
+  "PriorAppraisalServes w",
+  "SubsidiaryGoodwillCounts w",
+  "FutureTaxNotDebt w",
+  "NetAssetItemRight w",
+  "SuitClaimCounts w",
+  "ProfitBasisRight w",
+  "OtcPriceBarred w",
+  "ReferenceDateRight w",
+  "OfficeAppraisalAllowed w",
+  "¬ ClaimValueApplies w",
+  "DeterminedValueContestable w",
+  "DepositGapNotDebt w",
+  "PreIssueValueRight w"
  ],
  "conclusion_ko": {
   "lawful": "과세관청의 평가방법이 적법하다",
@@ -40,7 +80,11 @@
   "unfit",
   "notAsIs",
   "insiderBuyer",
-  "reasonableTrade"
+  "reasonableTrade",
+  "pledgeVoid",
+  "claimOverstated",
+  "atypicalYears",
+  "fallen"
  ],
  "rule_predicates": [
   "OldLaw",
@@ -60,19 +104,73 @@
   "HardToAssess",
   "DeemedMarket",
   "Lawful",
-  "Excluded", "Misapplied", "CorpPriceExempt",
+  "Excluded",
+  "Misapplied",
+  "CorpPriceExempt",
   "isShare",
   "SmallLot",
   "monthsAfter",
   "monthsBefore",
   "monthsBack",
   "monthsFwd",
-  "deadlineOf"
+  "deadlineOf",
+  "PledgeLawCovers",
+  "PledgeCounts",
+  "PledgedProperty",
+  "ClaimValueApplies",
+  "PledgeMisused",
+  "JointlyPledged",
+  "ClaimTotalGoverns",
+  "ImposedTimeValue",
+  "ImposableOn",
+  "ValuedTooLate",
+  "ZoneRatioTimely",
+  "HardshipUnproved",
+  "PriorAppraisalServes",
+  "dayNumber",
+  "WithdrawOpen",
+  "WithdrawClosed",
+  "RefundBasis",
+  "PolicyValueIs",
+  "PolicyValuedRight",
+  "PolicyValuedWrong",
+  "SubsidiaryGoodwillCounts",
+  "TaxIsDebt",
+  "FutureTaxNotDebt",
+  "NetAssetItemRight",
+  "SuitClaimCounts",
+  "ProfitBasisRight",
+  "OtcPriceBarred",
+  "ReferenceDate",
+  "ReferenceDateRight",
+  "ForgivenessMisvalued",
+  "AcquisitionValueKnown",
+  "ConvertedCostBarred",
+  "DeterminedValueContestable",
+  "OfficeAppraisalAllowed",
+  "DepositGapNotDebt",
+  "PreIssueValueRight"
  ],
  "doctrines": {
-  "economic_rationality": {"text": "특수관계인과의 거래가액이 법령의 시가와 달라도, 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다고 볼 특별한 사정이 있으면 부당행위계산 부인을 적용하지 않는다", "sources": ["2016두43411"]},
-  "reserve_not_income": {"text": "조특법 제4조·제9조의 준비금 환입액은 가공의 익금이므로 비상장주식의 순손익가치를 산정할 때 순손익액에 가산할 수 없다", "sources": ["2011두22280"]},
-  "pledge_rule_not_for_net_asset": {"text": "담보재산 평가 규정(구 상속세법 제9조 제4항, 시행령 제5조의2)은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다", "sources": ["95누5301", "94누4783"]},
+  "economic_rationality": {
+   "text": "특수관계인과의 거래가액이 법령의 시가와 달라도, 건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다고 볼 특별한 사정이 있으면 부당행위계산 부인을 적용하지 않는다",
+   "sources": [
+    "2016두43411"
+   ]
+  },
+  "reserve_not_income": {
+   "text": "조특법 제4조·제9조의 준비금 환입액은 가공의 익금이므로 비상장주식의 순손익가치를 산정할 때 순손익액에 가산할 수 없다",
+   "sources": [
+    "2011두22280"
+   ]
+  },
+  "pledge_rule_not_for_net_asset": {
+   "text": "담보재산 평가 규정(구 상속세법 제9조 제4항, 시행령 제5조의2)은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다",
+   "sources": [
+    "95누5301",
+    "94누4783"
+   ]
+  },
   "objective_value": {
    "text": "시가는 일반적이고 정상적인 거래로 형성된 객관적 교환가격이다. 거래 실례가 있어도 그 가액이 객관적 교환가치를 적정하게 반영하지 않으면 시가가 아니다",
    "sources": [
@@ -120,6 +218,123 @@
    "sources": [
     "2003두5723",
     "2000두406"
+   ]
+  },
+  "pledge_at_base": {
+   "text": "'저당권·근저당권이 설정된 재산' 또는 '공동저당권이 설정된 재산'인지는 부과 당시가 아니라 상속개시(증여) 당시를 기준으로 가린다",
+   "sources": [
+    "86누361",
+    "90누1106"
+   ]
+  },
+  "mortgage_includes_ceiling": {
+   "text": "근저당권도 저당권의 일종이므로 근저당권이 설정된 재산을 채권최고액으로 평가하게 한 구 상속세법 시행령 제5조의2 제3호는 모법의 위임 범위 안이다",
+   "sources": [
+    "87누934",
+    "98두7060"
+   ]
+  },
+  "pledge_until_transfer": {
+   "text": "증여를 원인으로 한 이전등기와 같은 날 먼저 말소되었거나 그 바로 전날 변제로 말소된 근저당권도 근저당권이 설정된 재산에 넣는다",
+   "sources": [
+    "89누7481",
+    "91누5891"
+   ]
+  },
+  "pledge_same_day": {
+   "text": "증여일 당일에 근저당권이 설정되었으면 다른 특별한 사정이 없는 한 저당권이 설정된 재산에 해당한다",
+   "sources": [
+    "2013두1850"
+   ]
+  },
+  "void_pledge": {
+   "text": "원인무효로 말소되었거나 말소되어야 할 근저당권의 채권최고액을 상속재산의 가액으로 삼을 수 없다",
+   "sources": [
+    "89누6457",
+    "92누17365"
+   ]
+  },
+  "overstated_ceiling": {
+   "text": "채권최고액이 실제가액보다 크게 정해졌다는 예외적인 사정을 납세의무자가 증명하면 담보 특례의 적용에서 벗어난다",
+   "sources": [
+    "89누7481",
+    "91누2137"
+   ]
+  },
+  "imposable_time": {
+   "text": "구 상속세법 제9조 제2항의 '부과 당시의 가액'은 과세관청이 재산이 있음을 알고 세금을 부과할 수 있는 때의 가액이고, 신고기간 안에는 부과할 수 없다",
+   "sources": [
+    "90누6187",
+    "91누6931"
+   ]
+  },
+  "hardship_burden": {
+   "text": "시가를 산정하기 어려워 보충적 평가방법을 택할 수밖에 없었다는 점의 증명책임은 과세관청에 있다",
+   "sources": [
+    "86누862"
+   ]
+  },
+  "rising_market_appraisal": {
+   "text": "부동산 시가가 오르던 때에 평가기준일보다 앞서 한 감정가액은 그 사이 시가의 하락 같은 특별한 사정이 없으면 평가기준일의 시가로 본다",
+   "sources": [
+    "84누325",
+    "85누301",
+    "88누11544"
+   ]
+  },
+  "policy_highest_right": {
+   "text": "보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없으므로 거기서 나오는 양립할 수 없는 권리들의 가액 가운데 가장 높은 것을 기준으로 과세한다. 보험료 환급권의 가액은 청약철회기간 안이면 납입보험료, 지났으면 해지환급금이다",
+   "sources": [
+    "2015두49986",
+    "2015두53046",
+    "2015두51613",
+    "2015두59303"
+   ]
+  },
+  "goodwill_in_net_asset": {
+   "text": "비상장주식 산식의 법인 순자산가액에는 그 법인이 가지는 영업권도 당연히 포함된다",
+   "sources": [
+    "91누13205"
+   ]
+  },
+  "tax_debt_certain": {
+   "text": "순자산가액에서 부채로 공제하는 법인세 등은 상속개시일까지 재산평가액에 포함되는 소득에 대해 이미 부과되었거나 부과될 것이 확정적인 것을 뜻한다",
+   "sources": [
+    "96누16308"
+   ]
+  },
+  "suit_claim_confirmed": {
+   "text": "평가기준일에 소송 중이던 권리도 그 뒤 변론종결 전에 판결 등으로 내용과 범위가 확정되었으면 확정된 가액을 기초로 평가한다",
+   "sources": [
+    "92누10982",
+    "2002두110"
+   ]
+  },
+  "compare_before_after": {
+   "text": "특정법인에 대한 채무면제로 '증가된 주식 1주당 가액'은 거래 전후의 주식가액을 비교해 산정해야 하고 채무면제액을 주식수로 나눈 금액으로 할 수 없다",
+   "sources": [
+    "2004두4727",
+    "2004두4734",
+    "2003두4249"
+   ]
+  },
+  "determined_value_open": {
+   "text": "상속세 결정 때 세무서장 등이 정한 가액이 있어도 그 가액이 객관성과 합리성을 갖춘 시가로 인정되지 않는 한, 양도소득세 단계에서 상속 당시의 시가를 증명해 다툴 수 있다",
+   "sources": [
+    "2025두32147"
+   ]
+  },
+  "office_appraisal": {
+   "text": "기존 감정가액이 없으면 과세관청이 평가기간이 지난 뒤 법정결정기한까지 감정을 의뢰해 시가를 확인하는 것도 시행령 제49조 제1항 단서에 따라 허용되고 조세법률주의·조세평등주의에 어긋나지 않는다",
+   "sources": [
+    "2024두54348",
+    "2024두61780"
+   ]
+  },
+  "pre_issue_value": {
+   "text": "실권주 재배정 증여이익 산식의 '증자 전의 1주당 평가가액'은 증자 직전 시점을 기준으로 시행령 제54조 내지 제56조에 따라 산정한 금액이다",
+   "sources": [
+    "2005두2063"
    ]
   }
  },
@@ -184,6 +399,22 @@
   {
    "path": "docs/inh60/versions.md",
    "note": "개정 이력·부칙 적용례 정리. 구 상속세법(1996년 이전) 원문은 법령 저장소에 없다"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/법률.md",
+   "note": "제66조(담보 특례. 법률 제5582호 부칙 제2항: 1999. 1. 1. 이후 증여분부터 증여재산에도 적용), 제41조의3 제2항(정산기준일), 제63조 제3항(할증). 구 상속세법 제9조 제2항·제4항 원문은 저장소에 없어 판결문이 옮긴 내용에 따랐다"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/시행령.md",
+   "note": "제55조 제1항(순자산가액), 제56조 제1항(대통령령 제17039호~제25195호 전), 제31조 제5항·제6항(대통령령 제18177호 전), 제31조의6 제3항, 제49조 제1항 단서(대통령령 제29533호)"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/상속세및증여세법/시행규칙.md",
+   "note": "제17조의3 제1항(2001. 4. 3. 신설)"
+  },
+  {
+   "path": "/home/user/legalize-kr/legalize-kr/kr/소득세법/시행령.md",
+   "note": "제163조 제1항 제1호, 제89조 제1항 제3호(1999. 12. 31. 대통령령 제16664호로 개정되기 전), 제163조 제9항"
   }
  ]
 }

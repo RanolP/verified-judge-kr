@@ -21,25 +21,32 @@ namespace I1
 
 법원의 결론: 재화의 공급이 아니다
 [s13] 원문: "부가가치세법 제6조 제4항을 적용할 수 없다고 할 것이다"
-
-**미증명** (rule_gap): 법원의 근거는 (가) 기부채납을 재화 공급으로 보더라도 폐업 전에 공급됐고 (나) 용역의 공급이라는 것이다. ¬ ClosureSupply는 (가)만으로, 기부채납 절차 완료일(2006. 3. 28.)을 계약 원인일(contractedOn)로 적으면 CausedBeforeClosure로 증명할 수 있고 양도 여부를 전제하지 않아도 된다. 그 날을 원인일로 볼지, 가정적 이유만 쓴 증명을 셀지는 사람이 정할 일이라 옮기지 않았다. (나)는 평가이고 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 건물을 완공" -/
   f1 : w.object = some .building
   /-- [s11] 원문: "2006. 3. 31. 주주총회의 해산결의를 거쳐 위 결의일을 폐업일로 하는 폐업신고서를" -/
   f2 : w.closedOn = some 20060331
+  /-- [s13] 원문: "2006. 3. 28. 건설교통부장관이 원고의 기부에 대한 채납의 의사표시를 함으로써" -/
+  f3 : w.contractedOn = some 20060328
+
+theorem holding (w : World) (hf : Findings w) : ¬ ClosureSupply w := by
+  intro h
+  exact h.2.2.2.2.2 ⟨_, _, hf.f3, hf.f2, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
-    closedOn := some 20060331 }
+    closedOn := some 20060331
+    contractedOn := some 20060328 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

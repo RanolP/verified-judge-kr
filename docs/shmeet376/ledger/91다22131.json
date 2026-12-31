@@ -97,15 +97,44 @@
     "src": "s11",
     "quote": "결국 원고로서는 이 사건 각 결의의 무효확인을 구할 법률상 이익이 없다고 하지 않을 수 없다."
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "각 무효확인을 구한 데 대하여",
+     "prop": "w.suitKind = some .declare"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "원고가 자신 및 소외 1을 이사에서 해임하고",
+     "prop": "w.matter = some .directorRemoval"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "피고회사에 대하여 법원의 해산판결이 선고, 확정되어 해산등기가 마쳐졌고",
+     "prop": "w.dissolvedBy = some .court"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "법원이 적법하게 그 청산인을 선임하여 그 취임등기까지 경료된 이상",
+     "prop": "w.courtLiquidator = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "1991. 1. 11. 해산판결이 선고·확정되고 1991. 3. 2. 해산등기와 법원이 선임한 청산인의 등기가 되었다. 후임이 새 총회 결의로 선임된 것이 아니므로 successorsElected로 옮기지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 해산판결로 해산되고 법원이 청산인을 선임하면 해산 전 임원 해임·선임 결의의 무효확인을 구할 이익이 없다는 법리가 규칙에 없다. NoInterest는 새 결의로 후임이 선임된 경우만 다룬다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "liquidator_office"
+   ],
+   "model": "suitKind := some .declare\nmatter := some .directorRemoval\ndissolvedBy := some .court\ncourtLiquidator := some true",
+   "note": "1991. 1. 11. 해산판결이 선고·확정되고 1991. 3. 2. 해산등기와 법원이 선임한 청산인의 등기가 되었다. 후임이 새 총회 결의로 선임된 것이 아니므로 successorsElected로 옮기지 않았다. 1988. 7. 27.자 결의(이사 해임·선임)로 옮겼다. 1989. 12. 15.자 결의도 임원 선임이다. 결론을 가르는 것은 제542조 제1항·제252조이고 이익이 청산인의 지위에 관한 것이라는 법리는 81다358이다. 선임이 적법하다는 평가는 옮기지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "liquidator_office"
+   ],
+   "goal": "NoOfficeLeft w",
+   "proof": "exact ⟨hf.f1, Or.inr (Or.inl hf.f2), hf.f3, hf.f4⟩"
   }
  ]
 }

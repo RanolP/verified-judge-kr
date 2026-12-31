@@ -21,25 +21,37 @@ namespace I1
 
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s17] 원문: "명의개서를 하지 아니한 원고에 대하여 주주총회소집통지를 하지 아니하였다고 하여 주주총회결의에 절차상의 하자가 있다고 할 수 없다"
-
-**미증명** (rule_gap): 명의개서를 하지 않은 양수인에게는 통지하지 않아도 된다는 법리(제337조 제1항)가 규칙에 없다. 통지 범위를 주주 전원으로 옮기는 것은 다툰 점에 대한 법원의 결론을 받는 것이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상" -/
   f1 : w.held = some true
   /-- [s19] 원문: "그 주주총회가 소집권자에 의하여 소집되어 개최된 이상" -/
   f2 : w.convenor = some .authorized
+  /-- [s13] 원문: "원고는 피고 회사의 대주주인 소외 1로부터 피고 회사의 총발행주식 40,000주 중 36,000주를 양도담보로 취득하기로 약정하고" -/
+  f3 : w.transferee = some true
+  /-- [s17] 원문: "명의개서를 하지 아니한 원고에 대하여" -/
+  f4 : w.entry = some .notListed
+  /-- [s17] 원문: "원고에 대하여 주주총회소집통지를 하지 아니하였다고 하여" -/
+  f5 : w.unnotified = some true
+
+theorem holding (w : World) (hf : Findings w) : OmissionHarmless w := by
+  exact ⟨hf.f5, hf.f3, Or.inl hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     held := some true
-    convenor := some .authorized }
+    convenor := some .authorized
+    transferee := some true
+    entry := some .notListed
+    unnotified := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

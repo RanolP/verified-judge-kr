@@ -66,10 +66,10 @@ namespace I2
 법원의 결론: 결의를 다투는 소가 적법하다(기간·적격·이익)
 [s18] 원문: "위와 같은 원심의 판단은 정당한 것으로 수긍할 수 있고"
 
-**미증명** (rule_gap): 원고가 주주인지(명의만 빌려준 형식주주인지)가 다툰 바로 그 점이어서 plaintiff = shareholder를 법원의 결론에서 받을 수 없다. 원자 사실은 주주명부에 6,000주의 주주로 등재된 것이고, 등재로 주주가 추정되며 부인하는 쪽이 증명해야 한다는 법리는 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: register_presumed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2005. 4. 29. 개최된 피고 회사의 임시주주총회" -/
   f1 : w.meetingDate = some 20050429
@@ -77,16 +77,27 @@ structure Findings (w : World) : Prop where
   f2 : w.priorSuitFiled = some 20050629
   /-- [s10] 원문: "소외 1을 이사로 선임한 결의" -/
   f3 : w.matter = some .directorElection
+  /-- [s17] 원문: "피고 회사의 주주명부에는 원고가 총 발행주식 38,000주 중 6,000주를 소유한 주주로 등재되어 있는 사실을 인정한 다음" -/
+  f4 : w.entry = some .listed
+  /-- [s17] 원문: "원고는 위 주식에 관하여 명의를 대여한 형식주주에 불과하므로 이 사건 이사선임결의 취소를 구할 수 없다는 취지의 주장에 대하여, 그 주장사실을 인정할 만한 증거가 부족하다는 이유로 이를 배척하였다" -/
+  f5 : w.nomineeShown = some false
+
+theorem holding (w : World) (hf : Findings w) : RegisterStanding w := by
+  exact ⟨hf.f4, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     meetingDate := some 20050429
     priorSuitFiled := some 20050629
-    matter := some .directorElection }
+    matter := some .directorElection
+    entry := some .listed
+    nomineeShown := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

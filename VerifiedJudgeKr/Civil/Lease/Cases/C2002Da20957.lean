@@ -70,10 +70,10 @@ namespace I2
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s14] 원문: "피고에 대한 관계에서 원고의 대항력은 계속 유지되었다고 보아야 할 것이므로"
 
-**미증명** (rule_gap): 쟁점은 주민등록이 직권말소(1999. 4. 17.)되었다가 이의로 재등록(1999. 7. 9.)된 경우 대항력이 소급하여 유지되는가다. 규칙에는 직권말소와 재등록의 소급효가 없다(lostDate는 임차인이 스스로 옮긴 경우만 담고, rules_notes가 이 법리를 규칙 밖으로 적었다). 또 OppRequisites w에 필요한 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: cancel_restored
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 임차한 상층 부분인 502호" -/
   f1 : w.leased = true
@@ -85,24 +85,43 @@ structure Findings (w : World) : Prop where
   f4 : ∃ y : Nat, w.registered = some y
   /-- [s14] 원문: "피고는 직권말소 이전에 이 사건 건물 중 하층 부분에 대하여 임차권을 취득한 후순위 임차인으로서 재등록 후 이 사건 건물을 낙찰받은 사실" -/
   f5 : w.rival = .auctionBuyer
+  /-- [s12] 원문: "1999. 4. 17. 원고의 주민등록을 직권 말소한 사실" -/
+  f6 : w.cancelledOn = some 19990417
+  /-- [s12] 원문: "1999. 7. 9. 이 사건 건물로 재등록이 이루어진 사실" -/
+  f7 : w.restoredOn = some 19990709
+  /-- [s14] 원문: "원고가 주민등록이 직권말소된 후 이의를 제기하여 이 사건 건물에 재등록이 이루어졌고" -/
+  f8 : w.restoredOnObjection = true
+  /-- [s14] 원문: "피고는 직권말소 이전에 이 사건 건물 중 하층 부분에 대하여 임차권을 취득한 후순위 임차인으로서 재등록 후 이 사건 건물을 낙찰받은 사실" -/
+  f9 : ∃ i j : Nat, w.rivalInterests = [i, j] ∧ i < 19990417 ∧ 19990709 ≤ j
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : LeaseCovered w ∧ Perfected w := by
+theorem holding (w : World) (hf : Findings w) : Perfected w ∧ CancelCured w := by
   obtain ⟨x, hx⟩ := hf.f3
   obtain ⟨y, hy⟩ := hf.f4
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩
+  obtain ⟨i, j, hl, hi, hj⟩ := hf.f9
+  refine ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, 19990417, 19990709, hf.f6, hf.f7, hf.f8, ?_, ?_⟩
+  · rw [hl]; simp
+  · intro k hk
+    rw [hl] at hk
+    simp at hk
+    rcases hk with rfl | rfl
+    · exact Or.inl hi
+    · exact Or.inr hj
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    delivered := some 19990101
-    registered := some 19990101
-    rival := .auctionBuyer }
+    delivered := some 19970101
+    registered := some 19970101
+    rival := .auctionBuyer
+    cancelledOn := some 19990417
+    restoredOn := some 19990709
+    restoredOnObjection := true
+    rivalInterests := [19980101, 20000101] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨19980101, 20000101, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

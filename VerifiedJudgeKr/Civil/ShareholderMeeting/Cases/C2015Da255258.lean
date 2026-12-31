@@ -21,9 +21,41 @@ namespace I1
 
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s20] 원문: "위 원고 등이 피고 회사에 대하여 이 사건 각 결의의 취소를 구할 수 없다는 이유로 위 원고 등의 이 부분 소는 부적법하다고 판단하였다"
-
-**미증명** (rule_gap): 원고 등이 제376조의 주주인지가 바로 쟁점이라 plaintiff의 값을 법원의 결론에서 받을 수 없다. 원자 사실은 소 제기 당시 명의개서를 마쳤거나 회사가 명의개서청구를 부당하게 거절·지체했다고 인정할 증거가 없다는 것(s20)인데, 주주명부 기재를 적을 필드와 그것으로 주주권 행사 여부를 정하는 규칙이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s20] 원문: "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소에 대하여, 위 원고 등이 이 사건 소제기 당시 이 사건 후행양도에 관하여 명의개서를 마쳤다거나" -/
+  f1 : w.claimsAs = some [.shareholder]
+  /-- [s16] 원문: "망인이 2012. 8. 13. 원고 등에게 피고 회사 주식 일부를 양도한 것" -/
+  f2 : w.transferee = some true
+  /-- [s20] 원문: "위 원고 등이 이 사건 소제기 당시 이 사건 후행양도에 관하여 명의개서를 마쳤다거나, 피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로" -/
+  f3 : w.entry = some .notListed
+  /-- [s20] 원문: "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소" -/
+  f4 : w.suitKind = some .cancel
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로" -/
+  a1 : ¬ w.renameRefused
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ClaimFails w ∧ ¬ w.renameRefused := by
+  exact ⟨⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, hf.f2, hf.f3]⟩, ha.a1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    claimsAs := some [.shareholder]
+    transferee := some true
+    entry := some .notListed
+    suitKind := some .cancel }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

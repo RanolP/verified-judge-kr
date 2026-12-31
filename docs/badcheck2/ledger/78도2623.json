@@ -112,7 +112,7 @@
    "set": "holdout",
    "old_expect": null,
    "old_note": "제2조 제2항 죄의 성립시기(발행한 때)와 공소시효의 기산",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "discharge",
    "conclusion": {
     "src": "s13",
     "quote": "위 발행일로부터 5년이 경과함으로써 이 건 범죄의 공소시효가 완성된다고 할 것인 바"
@@ -123,20 +123,34 @@
      "src": "s11",
      "prop": "w.charge = .dishonor",
      "quote": "부정수표단속법 제2조 제2항 위반의 위 범죄"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "1970.10.20.13:00경 제시기일에 지급되지 아니할 것을 예상하면서 발행일자를 백지로 한 액면 5,000,000원의 이 건 당죄수표 1장을 발행하여 소외 이재수에게 교부하였다가",
+     "prop": "w.actDate = some 19701020"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "1978.4.10(제1심 판결에 1978.4.19이라 함은 오기임이 명백하다)에 제기되었음이 기록상 명백하니",
+     "prop": "w.prosecutedOn = some 19780410"
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "limitation_from_issue",
     "complete_at_issue"
    ],
-   "note": "법원은 발행한 때 죄가 성립하므로 공소시효가 완성되었다고 보아 면소를 유지했다. 결론은 있으나 이 영역의 결론 어휘에 면소가 없어 undetermined로 적었다. 발행일(1970. 10. 20.) 등은 공소사실로 소개된 것이어서 전제로 옮기지 않았다.",
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "죄가 발행한 때 성립한다는 법리는 규칙에 있으나 다른 죄의 확정판결과 비교하는 데만 쓰인다. 공소시효의 기산과 완성에 관한 규칙과 결론이 없다.",
+   "note": "[약한 목표] 결론을 \"undetermined\"에서 \"면소 사유가 있다\"로 고쳤다(법원은 면소를 수긍했다). 공소시효기간이 지났다는 것만 말하고 시효의 정지(형사소송법 제253조)가 없었다는 점은 구절이 없어 보지 않았다. 발행 사실(f2)은 공소사실에 적힌 것이다. 발행한 때 성립한다는 것은 65도324(이 판결이 참조), 시효기간은 당시 형사소송법 제249조 제1항 제4호다.",
+   "model": "actDate := some 19701020\nprosecutedOn := some 19780410",
+   "status": "proved",
    "same_case_doctrine": [
-    "complete_at_issue"
-   ]
+    "complete_at_issue",
+    "limitation_from_issue"
+   ],
+   "goal": "LimitationPassed w",
+   "proof": "exact ⟨hf.f1, 19701020, 19780410, hf.f2, hf.f3, by decide, by decide, by decide⟩"
   }
  ]
 }

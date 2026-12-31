@@ -21,22 +21,31 @@ namespace I1
 
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s13] 원문: "위 주주총회의 감자결의에는 결의방법상의 하자가 있고 이는 감자무효의 소의 원인이 된다"
-
-**미증명** (rule_gap): 신분증 사본이 없는 위임장을 낸 대리인이 의결권을 행사할 수 있는지가 다툼인데 eligibleRefused는 행사할 수 있는 대리인일 것을 이미 담고 있다. 위임장 원본을 냈고 신분증 사본을 붙이지 않아 접수를 거부했다는 원자 사실을 옮길 필드와, 대리권 증명의 요건을 가중할 수 없다는 법리가 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 주주총회에서의 감자안건에 관한 의결권을 위임받았음" -/
   f1 : w.matter = some .capitalReduction
+  /-- [s12] 원문: "신분증의 사본 등이 첨부되지 아니한 위임장(단 팩스로 출력된 위임장 제외)" -/
+  f2 : w.proxyPaper = some .original
+  /-- [s13] 원문: "다른 일부 소액주주들을 위한 원고 등의 대리권 증명에 신분증의 사본 등을 요구하면서 그 접수를 거부하여" -/
+  f3 : w.refusedForExtra = some true
+
+theorem holding (w : World) (hf : Findings w) : ProxyRefusal w := by
+  exact ⟨hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    matter := some .capitalReduction }
+    matter := some .capitalReduction
+    proxyPaper := some .original
+    refusedForExtra := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -50,21 +59,29 @@ namespace I2
 법원의 결론: 문제된 의결권은 행사할 수 없다
 [s19] 원문: "원본이 아닌 팩스본인 1,888,031주에 관한 위임장은 그 효력이 없음을 전제로 이 부분 주식을 출석주식 수에서 제외하여야 한다고 판단한 것은 위 법리를 따른 것으로서 옳고"
 
-**미증명** (rule_gap): 대리권을 증명하는 서면은 원본이어야 하고 팩스본은 해당하지 않는다는 법리(제368조의 대리행사)가 규칙과 어휘에 없다.
+이 판결이 스스로 세운 법리로 증명함: proxy_fax, proxy_original
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 주주총회에서의 감자안건에 관한 의결권을 위임받았음" -/
   f1 : w.matter = some .capitalReduction
+  /-- [s19] 원문: "원본이 아닌 팩스본인 1,888,031주에 관한 위임장" -/
+  f2 : w.proxyPaper = some .fax
+
+theorem holding (w : World) (hf : Findings w) : ProxyPaperLacking w := by
+  exact Or.inr hf.f2
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    matter := some .capitalReduction }
+    matter := some .capitalReduction
+    proxyPaper := some .fax }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

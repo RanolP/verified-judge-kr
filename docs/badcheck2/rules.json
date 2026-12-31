@@ -22,16 +22,27 @@
   "before_final": [
    "BeforePriorFinal w"
   ],
-  "undetermined": []
+  "undetermined": [],
+  "discharge": [
+   "Amnestied w",
+   "LimitationPassed w"
+  ],
+  "in_scope": [
+   "NoPlaceInScope w"
+  ]
  },
- "weak_goals": [],
+ "weak_goals": [
+  "LimitationPassed w"
+ ],
  "conclusion_ko": {
   "guilty": "그 조항의 죄가 성립한다(제2조 제4항의 소추조건은 따로 본다)",
   "not_guilty": "그 조항의 죄가 성립하지 않는다",
   "barred": "제2조 제4항에 따라 공소를 제기할 수 없다",
   "not_barred": "제2조 제4항의 공소기각 사유가 없다",
   "before_final": "그 죄는 다른 죄의 판결이 확정되기 전에 성립했다",
-  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
+  "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
+  "discharge": "면소 사유(일반사면, 공소시효 완성)가 있다",
+  "in_scope": "그 수표는 제2조 제2항의 적용대상에 든다"
  },
  "partial_goals_note": "요건 하나만 보인 것은 증명됨으로 세지 않고 미증명 쟁점의 partial에 적는다. 예: Drawer w, ¬ Drawer w, Issued w, PresentedInTime w, ¬ FillExpired w, ¬ OverAuthority w, Mens w, RefusedForListedCause w, Recovered w, ¬ Recovered w, HolderWish w, ¬ HolderWish w, BarApplies w, ReportSubject w, ForgedCheck w",
  "whole_text_fields": [
@@ -82,7 +93,12 @@
   "HolderWish",
   "Barred",
   "BeforePriorFinal",
-  "World"
+  "World",
+  "LateBeforeCorrection",
+  "Amnestied",
+  "LimitationPassed",
+  "NoPlaceInScope",
+  "not_offense_of_lateBeforeCorrection"
  ],
  "doctrines": {
   "issue_is_delivery": {
@@ -277,6 +293,28 @@
    "sources": [
     "83도1093",
     "83도340"
+   ]
+  },
+  "amnesty_by_issue_date": {
+   "text": "부정수표를 발행한 죄가 일반사면령에 의해 사면되었는지는 발행한 때를 기준으로 정한다",
+   "sources": [
+    "64도669",
+    "65도324"
+   ]
+  },
+  "limitation_from_issue": {
+   "text": "제2조 제2항의 죄의 공소시효는 수표를 발행한 때부터 진행한다",
+   "sources": [
+    "65도324",
+    "78도2623",
+    "85도2640",
+    "2003도3394"
+   ]
+  },
+  "unauthorized_correction": {
+   "text": "법인의 대표자가 발행한 수표를 다른 사람이 대표자의 위임이나 동의 없이 정정했으면 정정 전 발행일자부터 센 제시기간 안에 제시되지 않은 이상 대표자를 처벌할 수 없다",
+   "sources": [
+    "2007도727"
    ]
   }
  },

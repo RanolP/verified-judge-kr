@@ -35,21 +35,32 @@ namespace I2
 법원의 결론: 결의를 다투는 소가 부적법하거나 기간이 지났다
 [s19] 원문: "이러한 채권자의 지위만 가지고 이 사건 주주총회결의나 이사회결의의 부존재확인을 구할 소의이익이 있다고 할 수 없다"
 
-**미증명** (rule_gap): 채권자는 결의가 그 권리나 법적 지위를 구체적으로 침해하고 직접 영향을 미치는 때에만 부존재확인을 구할 이익이 있다는 법리가 규칙에 없다. StandingBad는 취소의 소를 낼 수 없는 사람에 관한 규칙이라 부존재확인의 소에 쓰면 안 된다.
+이 판결이 스스로 세운 법리로 증명함: creditor_interest
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고회사에 대하여 구상금채권을 보유하고 있는 사실은 인정되나" -/
   f1 : w.plaintiff = some .creditor
+  /-- [s19] 원문: "이러한 채권자의 지위만 가지고 이 사건 주주총회결의나 이사회결의의 부존재확인을 구할 소의이익" -/
+  f2 : w.claimsAs = some [.creditor]
+  /-- [s20] 원문: "어떠한 침해를 받았다는 주장과 입증이 없기 때문이다" -/
+  f3 : w.effectPleaded = some false
+
+theorem holding (w : World) (hf : Findings w) : ClaimFails w := by
+  exact ⟨_, hf.f2, by simp, by simp [CapacityFails, hf.f3]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    plaintiff := some .creditor }
+    plaintiff := some .creditor
+    claimsAs := some [.creditor]
+    effectPleaded := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

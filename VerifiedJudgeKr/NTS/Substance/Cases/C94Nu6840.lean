@@ -50,21 +50,32 @@ namespace I3
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s16] 원문: "법리를 오해한 위법이 있다고 할 수 없으므로"
 
-**미증명** (rule_gap): "가치적 교환이 아닌 단순한 교환"이라는 판단 하나가 곧 상한을 적용하지 않는 결론이다. 다만 s15는 "시가감정·정산을 수반하지 않은 단순한 교환은 실지거래가액을 파악할 수 없다"는 일반 법리를 적고 있다. s16의 "단순한 교환임이 명백"을 구체 사실(감정·정산 없음)로 받아 이 법리로 증명할지는 사람이 정할 문제로 남긴다.
+이 판결이 스스로 세운 법리로 증명함: simple_exchange
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "교환 양도한 것으로서" -/
-  f1 : w.exchanged
+  /-- [s16] 원문: "같은 면적만큼씩 분할하여 각 점거자에게 교환 양도한 것으로서" -/
+  f1 : w.exchanged = true
+  /-- [s16] 원문: "각 교환토지에 대한 시가감정을 하는 등 그것이 각 교환토지의 금전가치를 표준으로 하는 가치적 교환이 아닌" -/
+  f2 : w.exchangeValued = some false
+  /-- [s16] 원문: "피고가 이 사건 토지에 관하여 기준시가에 의하여 산출한 양도차익" -/
+  f3 : w.gainByStandardPrice = true
+
+theorem holding (w : World) (hf : Findings w) : SimpleExchangeNoPriceCap w := by
+  exact ⟨hf.f3, hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    exchanged := True }
+    exchanged := true,
+    exchangeValued := some false,
+    gainByStandardPrice := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

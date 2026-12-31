@@ -54,26 +54,37 @@ namespace I2
 /-!
 ## 쟁점 83도340-2 — hold-out(사후 검증)
 
-법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
+법원의 결론: 그 수표는 제2조 제2항의 적용대상에 든다
 [s43] 원문: "부정수표단속법 제2조 제2항의 적용대상에서 제외될 수 없으니 이 점에 관한 논지는 이유없다"
 
-**미증명** (rule_gap): 발행지 기재가 없는 국내수표도 제2조 제2항의 적용대상이라는 법리(s38, s39)가 규칙에 없고, 발행지 기재 여부와 국내수표인지를 적을 필드가 World에 없다.
+이 판결이 스스로 세운 법리로 증명함: place_not_needed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s36] 원문: "예금부족을 이유로 지급거절이 되었음을 알 수가 있다" -/
   f2 : w.refusal = some .shortFunds
+  /-- [s10] 원문: "발행지란을 백지로 하여 발행된 것으로서 그후 위 각 백지부분이 보충됨이 없이 지급제시되어" -/
+  f3 : w.placeBlank = some true
+  /-- [s36] 원문: "실제거래에 있어서도 국내수표인 이 사건 수표 2매는" -/
+  f4 : w.domestic = some true
+
+theorem holding (w : World) (hf : Findings w) : NoPlaceInScope w := by
+  exact ⟨hf.f3, hf.f4, Or.inl hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    refusal := some .shortFunds }
+    refusal := some .shortFunds
+    placeBlank := some true
+    domestic := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

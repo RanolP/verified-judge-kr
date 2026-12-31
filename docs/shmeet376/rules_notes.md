@@ -61,3 +61,29 @@
 
 재량기각(제379조), 부당결의 취소(제381조), 주주제안(제363조의2), 집중투표, 서면·전자투표, 상장회사 특례(제542조의4 이하),
 종류주주총회, 정관의 가중된 의결정족수, 과다 보수, 신주발행무효·합병·분할, 조합·집합건물 총회.
+
+## 2027-01 규칙 추가
+
+`rule_gap` 미증명 58건을 다시 보고 일반 규칙을 더해 35건을 증명했다(23건은 그대로). 기존 정의는 고치지 않았고 `PayBasis`에 `floor`를
+더했다. 규칙은 `Rules.lean`의 "2027-01에 더한 규칙", 반례는 `Boundary.lean`의 같은 이름 절, 출처는 `rules.json`의 `doctrines`에 있다.
+
+- 조문: 제337조(`Unregistered`, `OmissionHarmless`), 제336조 제1항(`NoCert`), 제363조 제4항(`WrittenDefect`), 제372조(`Continuation`),
+  제361조·제389조 제1항(`AgendaBarred`), 제542조 제1항·제252조(`NoOfficeLeft`), 제531조 제1항(`LiquidatorInterest`), 제408조 제1항(`ActingDefect`).
+  이 조문들의 원문은 legalize-kr 이력에서 읽었고 `data/statutes`와 `versions.md`에는 더하지 않았다.
+- 다른 판결의 법리: `CapacityFails`(채권자), `RegisterStanding`, `RegisterMinority`, `NoTrace`, `Reconfirmed`, `RemovedMaySue`, `BenefitRejected`,
+  `StrayMeeting`, `NoHolderMeeting`, `ChairReplaced`, `ProxyRefusal`.
+- 그 판결의 일반 법리뿐인 것(또는 섞인 것): `HolderStands`·`MajorHolderOmitted`(2018다261322), `ActingDefect`(2006다62362),
+  `ClassVoteOutside`(2004다44575), `HoldoverRemoval`(2020다285406), `ProxyPaperLacking`의 팩스본(2003다29616), `ProxyNotAcquisition`(2001다12973),
+  `RightsKept`의 행사 부분(2002다54691), `EnjoinedQuorum`(2009다3920), `PoolClauseVoid`·`PoolOverLimited`(2009다51820), `EitherRoute`(2003다41715),
+  `SeatTermUnset`(2020다285697), `PayFloor`(2022다223273).
+
+사람이 볼 점:
+
+1. `MajorHolderOmitted`의 "대부분"을 3분의 2 이상으로 둔 것은 해석이다. 판례에 수가 없고 이 판결은 70%였다.
+2. `SeatTermUnset`: 임기를 지위마다 본다는 것을 일반 법리로 말한 판결은 찾지 못했다. 2001다23928·2004다25123과 2020다285697의 판단(s18, s20)을 합친 것이다.
+3. 채권자의 이익(`effectPleaded`)은 "주장이 없다"는 절차상 사실로만 풀었다. 영향이 있는지를 평가한 것이 아니다.
+4. `Unregistered`의 `noRequest`: 명의개서 청구가 없었으면 명부에 이름이 있어도 적법하지 않다고 본 것(2024다321829-2). 대법원은 명부 작성 권한도 이유로 들었다.
+5. 2017다260902는 원문을 찾지 못해 2024다222861의 인용으로 적었다.
+6. 구 증권거래법 제191조의11의 개정 시행일(2000. 1. 21.)은 판결문으로만 확인했다(부칙 원문 없음). 개정일 자체는 대법원 판결문(s11)에 있다.
+7. 약한 목표가 많다. 부당한 명의개서 거절, 위임 사실의 의심, 특별한 사정처럼 판결문이 말하지 않은 예외는 결론에 넣지 않았다.
+8. 전원합의체로 바뀐 법리에 기댄 84다카319-1과 96다45818-1은 증명하지 않았다.

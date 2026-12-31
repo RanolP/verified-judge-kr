@@ -109,15 +109,26 @@
      "src": "s12",
      "quote": "경락인인 원고",
      "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "이 사건 임차보증금의 증액시기가 이 사건 건물에 관하여 다수의 압류등기가 마쳐진 후인 이상",
+     "prop": "∃ i s : Nat, w.raisedOn = some i ∧ w.encumberedOn = some s ∧ s < i"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 대항력을 갖춘 임차인이 압류등기 뒤에 증액한 보증금 부분으로는 경락인에게 대항할 수 없다고 했다. 규칙은 보증금 증액분의 대항을 담고 있지 않고(rules_notes '규칙에 없는 것'), World에 증액 시기를 적을 필드가 없다. 판결문에는 인도일·주민등록일·압류등기일·증액일의 날짜도 없다.",
-   "model": "rival := .auctionBuyer",
-   "note": "옛 추출의 delivered·registration = true, beforeSenior = false를 뒷받침하는 날짜 구절이 없다. 목적물은 '이 사건 건물'로만 적혀 premises를 옮기지 않았다. 증액 전 보증금 범위에서는 대항할 수 있다는 것이 일반론(s9)이다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "rival := .auctionBuyer\nraisedOn := some 20050102\nencumberedOn := some 20050101",
+   "note": "저당권 뒤의 증액은 90다카11377의 법리이고 체납처분 압류등기까지 넓힌 것은 이 판결(s11)이다. 판결문에 날짜가 없어 선후만 옮겼다. 모델의 날짜는 임의의 값이다.",
+   "same_case_doctrine": [
+    "increase_after_encumbrance"
+   ],
+   "goal": "IncreaseBar w",
+   "proof": "obtain ⟨i, s, hi, hs, hlt⟩ := hf.f3\nexact ⟨hf.f2, i, s, hi, hs, hlt⟩",
+   "doctrines_used": [
+    "increase_after_encumbrance"
+   ]
   }
  ]
 }

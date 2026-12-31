@@ -113,14 +113,31 @@
      "src": "s10",
      "quote": "이 사건 시식용 상품",
      "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "prop": "w.use = some .giftToCustomers",
+     "quote": "그 무상배포에 대한 실질적 공급대가는"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "prop": "w.tastingToConsumers = some true",
+     "quote": "원고 회사가 판매하려는 상품의 내용과 질을 소비자로 하여금 직접 시험케 하여"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 시식용 상품 배포가 주된 공급의 대가에 포함되는지다. 그 판단(priceInMainSupply) 하나가 곧 결론이고, 시식용·광고선전 배포에서 이를 끌어내는 조문·규칙이 없다.",
-   "model": "object := some .movable",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .movable\nuse := some .giftToCustomers\ntastingToConsumers := some true",
+   "same_case_doctrine": [],
+   "goal": "¬ BusinessGift w",
+   "proof": "simp [BusinessGift, hf.f3]",
+   "doctrines_used": [
+    "tasting_sample_in_price",
+    "selling_expense_in_price"
+   ],
+   "note": "대가가 유상 판매 상품의 대가에 포함된다는 판단과 광고선전비라는 판단은 전제로 받지 않았다. 팔려는 상품을 소비자에게 시식시키려고 무상 배포했다는 사실에 92누8293(전원합의체, 이 판결이 참조로 인용)의 법리를 대었다."
   }
  ]
 }

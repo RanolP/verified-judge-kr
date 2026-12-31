@@ -278,13 +278,32 @@
      "src": "s13",
      "quote": "해당 시험이 종료된 후에 피고 홈페이지 등에",
      "prop": "w.postedOnline"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "이용기간이 2009년부터 2019년까지 사이에 있는 게시행위",
+     "prop": "w.lastActBy = some 20191231",
+     "note": "구절은 해까지만 말한다. 그 해의 마지막 날로 옮겼고, 2020. 8. 5. 전이라는 점만 쓴다."
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "원고가 저작권자들로부터 저작권을 신탁받아 관리하는 저작물",
+     "prop": "w.managedByClaimant"
+    },
+    {
+     "name": "f4",
+     "src": "s36",
+     "quote": "원고로부터 이용허락을 받지 아니한 채",
+     "prop": "¬ w.holderLicense"
     }
    ],
-   "model": "postedOnline := True",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "시험 뒤 기간 제한 없는 게시가 제32조의 \"시험의 목적에 필요한 정당한 범위\"를 벗어난다는 일반 법리가 판결문에 없다. s15의 판단은 면책 배척 결론 자체다.",
-   "doctrines_used": [],
+   "model": "postedOnline := True\nlastActBy := some 20191231\nmanagedByClaimant := True\nworkUndisputed := True",
+   "status": "proved",
+   "doctrines_used": [
+    "exam_exemption_acts"
+   ],
    "same_case_doctrine": [],
    "act": {
     "acts": [
@@ -292,7 +311,19 @@
     ],
     "src": "s13",
     "quote": "게시하여 누구든지 다운로드받을 수 있는 상태에 두었다"
-   }
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "원고가 저작권자들로부터 저작권을 신탁받아 관리하는 저작물",
+     "prop": "w.workUndisputed",
+     "note": "저작물성은 상고이유로 다투어지지 않았다(다툼은 제32조·제28조·제35조의3 면책과 과실)."
+    }
+   ],
+   "goal": "Infringes w .interactiveTransmission ∧ ExamExemptionInapplicable w",
+   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f3, .posted hf.f1, .noLicense hf.f4⟩,\n  .transmissionBefore20200805 20191231 hf.f1 hf.f2 (by decide)⟩",
+   "note": "법원은 \"시험의 목적에 필요한 정당한 범위\"를 벗어났다는 이유(s15)를 들었다. 이 증명은 그 평가를 받지 않고, 당시 제32조가 복제·배포만 허용해 전송이 들지 않는다는 문언으로 같은 결론에 이른다. 인용·공정이용 항변(쟁점 2·3)은 말하지 않는다."
   },
   {
    "id": "2021다272001-2",

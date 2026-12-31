@@ -105,14 +105,44 @@
      "src": "s8",
      "quote": "위 시계 및 귀금속소매업을 경영하여",
      "prop": "w.business = some .retail"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "prop": "w.excluded = some []",
+     "quote": "귀금속소매업 부분의 재고품, 상품진열대등 비품, 가공임채무등 사업에 관한 권리, 의무일체를 포괄하여"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "prop": "19811001 ≤ w.date ∧ w.date ≤ 19811031",
+     "quote": "1981.10.중순경에 이르러 위 사업중 귀금속소매업 부분만은 분리하여 소외 2에게 양도하기로 방침을 세우게 되자"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "prop": "w.transfereeSameBusiness = some true",
+     "quote": "위 소외 2로부터 귀금속소매업의 신규등록증을 교부하게 된"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "prop": "w.transferUnit = some .separateLine",
+     "quote": "위 점포내부를 남북으로 구분하여 북쪽으로는 시계점포를 남쪽으로는 귀금속점포를 시설하여 놓고"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 사업의 양도인지다. 한 사업장 안의 한 종목 사업을 '권리, 의무일체를 포괄하여' 양도했다는 인정은 사업양도의 정의를 말하는 것이고 승계하지 않은 것의 목록이 아니다. 전제로 받으면 곧 결론이라 증명하지 않았다.",
-   "model": "object := some .movable\ncause := some .sale\nbusiness := some .retail",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .movable\ncause := some .sale\nbusiness := some .retail\nexcluded := some []\ndate := 19811031\ntransfereeSameBusiness := some true\ntransferUnit := some .separateLine",
+   "same_case_doctrine": [
+    "line_of_business_transfer"
+   ],
+   "goal": "Excluded w ∧ LineTransferOk w",
+   "proof": "have h1 : 19811001 ≤ w.date := hf.f5.1\nhave h2 : w.date ≤ 19811031 := hf.f5.2\nrefine ⟨Or.inl ⟨Or.inl ⟨[], hf.f4, by simp⟩, ?_, ?_, ?_, ?_, ?_⟩, hf.f7, Nat.lt_of_le_of_lt h2 (by decide)⟩\n· exact fun h => absurd (Nat.le_trans h.1 h2) (by decide)\n· exact fun h => absurd (Nat.le_trans h.1 h2) (by decide)\n· exact fun h => absurd (Nat.le_trans h h2) (by decide)\n· intro h\n  simp [hf.f6] at h\n· intro h\n  simp [hf.f1] at h",
+   "doctrines_used": [
+    "line_of_business_transfer"
+   ],
+   "note": "\"권리, 의무일체를 포괄하여 … 양도한 사실\"은 원심의 사실인정이고 대법원이 수긍했다(s8). 그것을 \"승계하지 않은 것이 없다\"로 옮겼다. 다툰 법률 문제는 한 사업장의 한 종목만 넘긴 것도 사업의 양도인지이고, 그 법리(s9)를 `LineTransferOk`로 따로 적었다. 이 판결 스스로의 법리다. 양도일은 1981. 10. 31.(\"같은달 31.\")이다."
   }
  ]
 }

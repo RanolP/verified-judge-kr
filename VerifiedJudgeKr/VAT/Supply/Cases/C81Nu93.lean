@@ -21,22 +21,34 @@ namespace I1
 
 법원의 결론: 재화의 공급이 아니다
 [s18] 원문: "부가가치세의 부과대상인 재화의 공급이라고 할 수 없다"
-
-**미증명** (rule_gap): 다툼은 용지 1매당 200원이 대가인지다. 법원은 특별회비 징수 방법일 뿐 무상 공급이라고 확정하고 구 시행령 제14조 각호에 해당하지 않는다고 했다. 1981년 전 '대가를 받고' 요건은 규칙에 없고, '대가가 아니다'가 곧 결론이라 전제로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "자동차매매계약서 용지" -/
   f1 : w.object = some .movable
+  /-- [s17] 원문: "원고가 소속회원에게 자동차매매계약서 용지를 무상으로 공급하고" -/
+  f2 : w.cause = some .gratuitous
+  /-- [s9] 원문: "용지의 대가로 징수한 것이 아니라 특별회비를 징수하는 한 방법으로서" -/
+  f3 : w.paid = some false
+  /-- [s15] 원문: "이 사건 과세원인 발생당시에 시행된 것으로 1980.12.31 대통령령 제10121호로 개정되기 전의 것" -/
+  f4 : w.date < 19810101
+
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
+  exact not_supplied_of_by hf.f2 fun h => absurd h.1 (Nat.not_le_of_lt hf.f4)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .movable }
+    object := some .movable
+    cause := some .gratuitous
+    paid := some false
+    date := 19800101 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

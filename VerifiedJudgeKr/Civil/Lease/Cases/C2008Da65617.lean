@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s30] 원문: "이 사건 분양계약의 해제에도 불구하고 자신의 임차권을 들어 원고의 명도청구에 대항할 수 있다 할 것이다"
 
-**미증명** (rule_gap): 상대방인 원고는 임차주택의 매도인(분양자, 소유자)이고, 쟁점은 임차인이 민법 제548조 제1항 단서의 제3자로서 매매(분양)계약 해제에도 불구하고 매도인의 명도청구에 대항할 수 있는지다. 규칙의 OppRequisites는 상대방의 권리 취득일(refDate)과 견주는 꼴이어서 계약을 해제한 매도인에 대한 대항을 담지 못하고, Rival에도 매도인이 없다. 본문 요건 가운데 법 적용 대상인 임대차, 대항요건 구비, 임대권한 없는 임대인이 아님은 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: rescission_third_party
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "소외 2는 2005. 8. 27.경 피고와 사이에 이 사건 아파트에 관하여 임대차기간을 2005. 9. 29.부터 2007. 9. 29.까지로 하여 임대차계약을 체결하였는바" -/
   f1 : w.leased = true
@@ -39,29 +39,32 @@ structure Findings (w : World) : Prop where
   f5 : w.lessor = .nonOwner
   /-- [s11] 원문: "포천시 소흘읍 송우리 725-6" -/
   f6 : w.site = some .gyeonggi
+  /-- [s30] 원문: "그 이후에 이루어진 이 사건 분양계약의 해제에도 불구하고" -/
+  f7 : ∃ r : Nat, w.rescindedOn = some r ∧ 20051019 < r
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s27] 원문: "원고로부터 그 임대권한을 묵시적으로 부여받았다고 봄이 상당하다" -/
   a1 : w.lessorAuthorized
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ Perfected w ∧ ¬ NoTitle w := by
-  obtain ⟨x, hx, hle⟩ := hf.f3
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨20051019, x, 20051019, hx, hf.f4, hle, Nat.le_refl _⟩, fun h => h.2 ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RescissionSafe w := by
+  obtain ⟨x, hx, hxl⟩ := hf.f3
+  obtain ⟨r, hr, hlt⟩ := hf.f7
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ha.a1, r, hr, effective_intro w r x 20051019 hx hf.f4 (Nat.lt_of_le_of_lt hxl hlt) hlt⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    lessor := .nonOwner
+    site := some .gyeonggi
     delivered := some 20050929
     registered := some 20051019
-    lessor := .nonOwner
-    site := some .gyeonggi }
+    rescindedOn := some 20070327 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

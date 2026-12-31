@@ -201,25 +201,50 @@
      "src": "s14",
      "quote": "이 사건 즉시연금보험의 계약상 권리",
      "prop": "w.asset = .other"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s19",
-     "quote": "그 자체의 시가를 곧바로 산정할 수 있는 적절한 방법이 없다",
-     "prop": "∀ e, e ∈ w.evidence → ¬ MarketValue w e",
-     "note": "대법원 스스로의 판단이다. 시가 후보로 든 어떤 가액 자료도 시가가 아니라는 뜻으로 옮겼다. 이 쟁점의 결론(평가방법의 적법 여부)이 아니라 그 전제가 되는 판단이다."
+     "name": "f5",
+     "src": "s14",
+     "quote": "이 사건 즉시연금보험의 계약상 권리를 포함한 소외 1의 재산을 상속하였다",
+     "prop": "w.insurancePolicy = true"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "이 사건 즉시연금보험의 가액을 납입보험료인 2,040,000,000원으로 평가하고",
+     "prop": "w.policyUsed = some .premium"
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "소외 1은 2012. 5. 30. 및 2012. 6. 5. 계약자 및 수익자를 소외 1로, 피보험자를 원고 1로, 일시납 보험료를 540,000,000원 및 500,000,000원으로 정한 즉시연금보험계약 2건을 체결하였고",
+     "prop": "w.policyAppliedOn = some 20120530"
+    },
+    {
+     "name": "f8",
+     "src": "s21",
+     "quote": "청약한 날부터 15일 이내에 청약을 철회하고 납입한 보험료 전액을 환급받거나",
+     "prop": "w.withdrawDays = some 15"
+    },
+    {
+     "name": "f9",
+     "src": "s24",
+     "quote": "그와 양립할 수 없는 이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상",
+     "prop": "w.annuityLower = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 보험계약상 지위는 그 자체의 시가를 곧바로 산정할 수 없고 달리 평가 규정도 없으므로 양립할 수 없는 권리들의 가액 가운데 가장 높은 것(청약철회기간 안이면 납입보험료, 지난 뒤면 해지환급금)을 기준으로 과세한다는 법리로 판단했다. 규칙(Lawful)은 시가 평가(매매등 가액)와 법 제61조~제65조의 보충적 평가만 담고 있어 이 법리가 없다. 과세관청이 납입보험료로 평가한 방법도 Method(market·supplementary)의 어느 쪽에도 들지 않는다.",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20120618\nasset := .other",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro e he hm\nexact not_market_of_not_sound (fun h => h) hm",
-   "note": "법원은 납입보험료 전액으로 평가한 처분이 전부 적법하다는 원심 판단을 법리오해라고 하면서, 청약철회기간이 지난 계약은 해지환급금 상당액으로 평가해야 한다는 제1심의 일부 취소 결론이 결과적으로 정당하다고 했다(s27, s28). 그래서 결론은 (일부) 위법이다. 과세관청이 납입보험료 2,040,000,000원으로 평가했다는 사실(s17)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다.",
-   "same_case_doctrine": []
+   "assessments": [],
+   "doctrines_used": [
+    "policy_highest_right"
+   ],
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20120618\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\npolicyAppliedOn := some 20120530\nwithdrawDays := some 15\nannuityLower := some true",
+   "note": "법원은 납입보험료 전액으로 평가한 처분이 전부 적법하다는 원심 판단을 법리오해라고 하면서, 청약철회기간이 지난 계약은 해지환급금 상당액으로 평가해야 한다는 제1심의 일부 취소 결론이 결과적으로 정당하다고 했다(s27, s28). 그래서 결론은 (일부) 위법이다. 과세관청이 납입보험료 2,040,000,000원으로 평가했다는 사실(s17)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 보험계약 4건 가운데 2012. 5. 30. 체결한 계약(보험료 540,000,000원)에 관한 것이다. 그 계약은 청약일부터 15일(늦어도 2012. 6. 14.)이 지난 뒤 상속이 개시되었다. 나머지 3건은 철회기간 안이어서 납입보험료가 옳은 기준이다(s27).",
+   "same_case_doctrine": [
+    "policy_highest_right"
+   ],
+   "goal": "PolicyValuedWrong w",
+   "proof": "refine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\ndecide"
   }
  ]
 }

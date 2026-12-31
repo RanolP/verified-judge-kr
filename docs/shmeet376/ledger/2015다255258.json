@@ -152,15 +152,49 @@
     "src": "s20",
     "quote": "위 원고 등이 피고 회사에 대하여 이 사건 각 결의의 취소를 구할 수 없다는 이유로 위 원고 등의 이 부분 소는 부적법하다고 판단하였다"
    },
-   "findings": [],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "s21이 원심의 이 판단을 수긍했다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원고 등이 제376조의 주주인지가 바로 쟁점이라 plaintiff의 값을 법원의 결론에서 받을 수 없다. 원자 사실은 소 제기 당시 명의개서를 마쳤거나 회사가 명의개서청구를 부당하게 거절·지체했다고 인정할 증거가 없다는 것(s20)인데, 주주명부 기재를 적을 필드와 그것으로 주주권 행사 여부를 정하는 규칙이 없다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s20",
+     "quote": "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소에 대하여, 위 원고 등이 이 사건 소제기 당시 이 사건 후행양도에 관하여 명의개서를 마쳤다거나",
+     "prop": "w.claimsAs = some [.shareholder]"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "망인이 2012. 8. 13. 원고 등에게 피고 회사 주식 일부를 양도한 것",
+     "prop": "w.transferee = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "위 원고 등이 이 사건 소제기 당시 이 사건 후행양도에 관하여 명의개서를 마쳤다거나, 피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로",
+     "prop": "w.entry = some .notListed"
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소",
+     "prop": "w.suitKind = some .cancel"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로",
+     "prop": "¬ w.renameRefused"
+    }
+   ],
+   "doctrines_used": [
+    "register_entry"
+   ],
+   "model": "claimsAs := some [.shareholder]\ntransferee := some true\nentry := some .notListed\nsuitKind := some .cancel",
+   "note": "선정자 3을 뺀 원고 등은 주식의 양수만을 근거로 했다(이사로서 낸 사람은 선정자 3뿐이고 2015다255258-2에서 본다).",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "ClaimFails w ∧ ¬ w.renameRefused",
+   "proof": "exact ⟨⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, hf.f2, hf.f3]⟩, ha.a1⟩"
   },
   {
    "id": "2015다255258-2",

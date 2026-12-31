@@ -154,14 +154,38 @@
      "src": "s10",
      "quote": "주택건설 및 부동산매매를 업으로 하여 설립된 회사",
      "prop": "w.business = some .realEstateDealing"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "prop": "w.use = some .exemptBusiness",
+     "quote": "미분양 42세대중 일부인 15세대분을 그 분양이 될 때까지 일시적으로 타에 임대하면서"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "prop": "w.builtForSale = some true",
+     "quote": "분양의 목적으로 이 사건 아파트 60세대분을 건축하여"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "prop": "w.saleContinuedInLease = some true",
+     "quote": "적당한 원매자가 나타나면 그 원매자에게 이를 분양하곤 하였다는 사실"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 분양 때까지의 임대가 면세사업 전용(자가공급)인지다. 일시·잠정 임대를 빼는 규칙(NoConversion의 leasedPendingSale)은 2026-12-25에 넣었다. leasedPendingSale은 평가이고 그 판단이 곧 결론이라 전제로 옮기지 않았다. 옮길지는 사람이 정할 일이다.",
-   "model": "object := some .building\nbusiness := some .realEstateDealing",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\nbusiness := some .realEstateDealing\nuse := some .exemptBusiness\nbuiltForSale := some true\nsaleContinuedInLease := some true",
+   "same_case_doctrine": [
+    "sale_kept_open_lease"
+   ],
+   "goal": "¬ SelfSupply w",
+   "proof": "simp [SelfSupply, NoConversion, IsBuilding, hf.f1, hf.f3, hf.f4, hf.f5]",
+   "doctrines_used": [
+    "sale_kept_open_lease"
+   ],
+   "note": "`use`는 주택을 임대했다는 모습만 말한다(주택임대는 면세사업, s15). 전용인지는 규칙이 정한다. 일시적·잠정적 임대라는 평가(`leasedPendingSale`)는 받지 않고 분양 목적 신축과 임대 중 분양 계속에서 끌어냈다. 그 연결은 이 판결(s18)과 90누2383(s20)의 판단에서 온다."
   }
  ]
 }

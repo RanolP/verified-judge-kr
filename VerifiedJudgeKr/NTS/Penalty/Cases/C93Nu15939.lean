@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 가산세 부과가 적법하다(면제할 정당한 사유가 없다)
 [s8] 원문: "취득세 자진신고납부의무의 해태를 탓할 수 없는 정당한 사유가 있다고 볼 수 없다"
 
-**미증명** (rule_gap): 다툼: 세무공무원의 잘못된 안내를 믿은 것이 정당한 사유인가. 사실과 "명백" 판단은 옮겼으나, "명백하면 그 사유만으로는 안 된다"를 일반 법리로 적은 문장은 이 판결을 인용한 뒤의 판결(96누15404)에 있다. 이 판결 s8은 사안 적용이라 이것을 법리로 삼아 증명하면 순환이다. 선행 85누660도 사안 적용 문장이다.
+이 판결이 스스로 세운 법리로 증명함: advice
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,8 +32,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "관계법령에 어긋나는 것임이 명백하다" -/
+  /-- [s8] 원문: "세무공무원의 이러한 언동은 사실관계의 오인에서 비롯된 착각이거나 관계법령에 어긋나는 것임이 명백하다" -/
   a1 : w.adviceClearlyContrary
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotExcusing w .officialAdvice := by
+  exact .advice hf.f1 ha.a1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

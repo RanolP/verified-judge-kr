@@ -246,15 +246,22 @@
      "quote": "피고가 위 감정가액을 기초로 하여 소외 회사의 순자산가액을 산정한 것",
      "prop": "w.method = .supplementary",
      "note": "과세관청이 소외 회사의 순자산가액을 산정해 주식을 평가했다는 사실이다(s12의 '순자산가치 및 순손익가치 등을 기초로 산정한 합병 전의 1주당 주식 가액'과 같은 평가). 순자산가액에 의한 주식 평가는 구 시행령 제5조 제6항의 보충적 평가방법이다."
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "이 사건 증여의제일의 직전 달인 1996. 11.에 월간 매매거래실적이 전혀 없다는 이유로 당시 증권업협회가 정하는 기준에 의하여 투자유의종목으로 지정·고시된 사실이 있으므로",
+     "prop": "∃ d, w.otcCautionOn = some d ∧ 19961101 ≤ d ∧ d ≤ 19961130"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 장외등록법인 주식을 증권업협회기준가격으로 평가할 수 없는 경우(구 상속세법 시행령 제5조 제6항 제1호 (가)목·(나)목, 구 시행규칙 제5조 제13항 제1호: 투자유의종목 지정·고시)와 그 시행규칙의 효력이다. 보충적 평가방법 안에서 어느 산식을 쓰는지는 규칙으로 옮겨져 있지 않고(suppApplied로만 받음), 투자유의종목으로 지정·고시된 사실(1996. 11.)을 옮길 어휘도 없다. 법원의 판단은 기준가격을 적용할 수 없다는 한 가지에 관한 것이어서 suppApplied 전체를 판단 전제로 둘 구절이 없다.",
-   "model": "act := some .old\nbaseDate := 19961202\ncause := .gift\nasset := .listedShare\nmethod := .supplementary",
-   "note": "옛 값(lawful)과 같다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .gift\nbaseDate := 19961202\nasset := .listedShare\nmethod := .supplementary\notcCautionOn := some 19961115",
+   "note": "옛 값(lawful)과 같다. 지정·고시일은 1996. 11.로 읽었다. 구 시행령 제5조 제6항 제1호 (나)목과 구 시행규칙 제5조 제13항 제1호의 문언은 s15가 옮긴 것이다. 시행규칙이 위임 범위 안이라는 판단은 규칙에 없다.",
+   "same_case_doctrine": [],
+   "goal": "OtcPriceBarred w",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f6\nrefine ⟨by simp [OldLaw, hf.f1], hf.f4, d, hd, ?_, ?_⟩\n· rw [hf.f2]\n  exact Nat.le_trans (by decide) h1\n· rw [hf.f2]\n  exact Nat.le_trans h2 (by decide)",
+   "doctrines_used": []
   },
   {
    "id": "2003두8838-4",

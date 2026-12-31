@@ -167,21 +167,34 @@
      "quote": "피고가 원고의 증여이익을 계산하면서 구 상증세법 제63조 제3항에 따른 할증률을 적용한 것",
      "prop": "w.method = .supplementary",
      "note": "법 제63조의 평가방법으로 평가했다는 처분 내용이다. 원심이 적은 것이고 대법원이 s20에서 수긍했다."
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "피고가 원고의 증여이익을 계산하면서 구 상증세법 제63조 제3항에 따른 할증률을 적용한 것",
+     "prop": "w.listingGain = true"
+    },
+    {
+     "name": "f5",
+     "src": "s20",
+     "quote": "이 사건 주식의 상장일부터 3월이 되는 날인 2010. 9. 30.",
+     "prop": "w.settlementDate = some 20100930"
+    },
+    {
+     "name": "f6",
+     "src": "s20",
+     "quote": "2010. 9. 30.을 기준으로 피고가 원고의 증여이익을 계산하면서",
+     "prop": "w.valuedAsOf = some 20100930"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 법 제41조의3(주식의 상장 등에 따른 이익의 증여)을 적용할 때 법 제63조 제3항 괄호(결손금 법인의 할증 제외)를 판정하는 기준시점이 정산기준일인지다. 규칙은 법 제63조의 산식과 할증, 법 제41조의3을 옮기지 않았고 w.suppApplied(판단 전제)로만 받는다. 그런데 할증률 적용이 적법하다는 판단을 말하는 구절은 결론 문장(s20)뿐이어서 w.suppApplied를 전제로 받으면 결론을 되풀이하게 된다.",
-   "partial": {
-    "goal": "DeemedMarket w",
-    "proof": "refine ⟨?_, hf.f2⟩\nsimp [NewLaw, hf.f1]"
-   },
-   "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
-   "note": "상장주식이어서 법 제63조 제1항 제1호 가목의 평가액을 시가로 보는 재산이라는 부분(DeemedMarket w)만 증명했다. 평가기준일(정산기준일 2010. 9. 30.)은 법원의 법률 해석으로 정해진 것이고 상속개시일·증여일이 아니어서 baseDate로 옮기지 않았다. 원인(cause)도 법 제41조의3의 증여이익이어서 옮기지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .ietga\ncause := .gift\nasset := .listedShare\nmethod := .supplementary\nlistingGain := true\nsettlementDate := some 20100930\nvaluedAsOf := some 20100930",
+   "note": "상장주식이어서 법 제63조 제1항 제1호 가목의 평가액을 시가로 보는 재산이라는 부분(DeemedMarket w)만 증명했다. 평가기준일(정산기준일 2010. 9. 30.)은 법원의 법률 해석으로 정해진 것이고 상속개시일·증여일이 아니어서 baseDate로 옮기지 않았다. 원인(cause)도 법 제41조의3의 증여이익이어서 옮기지 않았다. 할증 제외 여부를 판정하는 기준시점이 정산기준일이라는 것만 증명했다. 최대주주 해당, 결손금 요건은 다투어지지 않았고 말하지 않는다. 조문(법 제41조의3 제2항, 시행령 제31조의6 제3항 제1호)만으로 규칙을 썼다.",
+   "same_case_doctrine": [],
+   "goal": "ReferenceDateRight w",
+   "proof": "exact ⟨by simp [NewLaw, hf.f1], _, hf.f6, Or.inl ⟨hf.f4, hf.f5⟩⟩"
   }
  ]
 }

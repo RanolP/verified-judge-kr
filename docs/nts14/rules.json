@@ -17,7 +17,9 @@
    "SubsidiaryAssetSaleNotExempt w",
    "BondIssuerLentToRelated w",
    "InheritanceNotDoubleTaxed w",
-   "FalseSupplierNotDeductible w"
+   "FalseSupplierNotDeductible w",
+   "CoOwnerIncomeByShare w",
+   "SimpleExchangeNoPriceCap w"
   ],
   "unlawful": [
    "BonusShareNotDeemedGift w",
@@ -41,7 +43,9 @@
   "SubsidiaryAssetSaleNotExempt w",
   "BondIssuerLentToRelated w",
   "JointBusinessTaxedByShare w",
-  "InheritanceNotDoubleTaxed w"
+  "InheritanceNotDoubleTaxed w",
+  "CoOwnerIncomeByShare w",
+  "SimpleExchangeNoPriceCap w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(또는 과세관청의 처리)이 적법하다",
@@ -81,7 +85,10 @@
   "SubsidiaryAssetSaleNotExempt",
   "BondIssuerLentToRelated",
   "InheritanceNotDoubleTaxed",
-  "FalseSupplierNotDeductible"
+  "FalseSupplierNotDeductible",
+  "coOwnerIncomePct",
+  "CoOwnerIncomeByShare",
+  "SimpleExchangeNoPriceCap"
  ],
  "doctrines": {
   "control": {
@@ -222,6 +229,19 @@
     "96누617",
     "90누73"
    ]
+  },
+  "coowner_share": {
+   "text": "자산의 공유자는 지분의 비율에 따라 각자 소득금액을 계산한다(구 소득세법 §56). 양도소득에도 적용된다",
+   "sources": [
+    "82누22"
+   ]
+  },
+  "simple_exchange": {
+   "text": "시가감정과 차액 정산을 수반하지 않은 단순한 교환은 실지양도가액을 확인할 수 없다",
+   "sources": [
+    "98두19841",
+    "94누6840"
+   ]
   }
  },
  "statutes": [
@@ -239,6 +259,7 @@
   "구 소득세법 §4③ 양도의 정의: legalize-kr kr/소득세법/법률.md, 1974-12-24 법률 02705 (commit 9ef59f77d0f64e91c1dda96913c34e2683fefe4b, sha256 1923f1454cc29cda239a76d6f5ad4959105bfad152cefecce60fea8ab437f064), 1978-12-05 법률 03098 (commit 2b9a883603bfff5557aa91caf7d9549b7317fd96, sha256 8892170e8a4507adafce86636dbc97105e900907db23d7f2fdfd31e87392c187)",
   "구 소득세법 §7① 실질과세: 위 두 버전",
   "구 소득세법 §56 공동소유 등의 소득분배: legalize-kr kr/소득세법/법률.md, 1976-12-22 법률 02933 (commit 877a3b44d3315c255efea93cfffc3db6a99d2e09)",
-  "구 소득세법 시행령 §170③④ 기준시가 결정 사유와 예외: kr/소득세법/시행령.md, 1980-12-31 (commit d9641339fbdbe6b8fe6fdf4b2b57dbeec214f8a9, sha256 54425359fa405d72ce1e98415115e4be248bb244dfb4316c20233314a1f0378b)"
+  "구 소득세법 시행령 §170③④ 기준시가 결정 사유와 예외: kr/소득세법/시행령.md, 1980-12-31 (commit d9641339fbdbe6b8fe6fdf4b2b57dbeec214f8a9, sha256 54425359fa405d72ce1e98415115e4be248bb244dfb4316c20233314a1f0378b)",
+  "구 소득세법 §56(공동소유 등의 소득분배): kr/소득세법/법률.md, 1976-12-22 법률 02933 (commit 877a3b44d33) ~ 1994-03-24 (commit 57b5f42b11f). 1980-12-13 개정 (commit 79a33096429)으로 같은 문언이 ②가 되었다"
  ]
 }

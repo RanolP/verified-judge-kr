@@ -143,16 +143,30 @@
      "src": "s12",
      "quote": "이 사건 주주총회에서의 감자안건에 관한 의결권을 위임받았음",
      "prop": "w.matter = some .capitalReduction"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "신분증의 사본 등이 첨부되지 아니한 위임장(단 팩스로 출력된 위임장 제외)",
+     "prop": "w.proxyPaper = some .original"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "다른 일부 소액주주들을 위한 원고 등의 대리권 증명에 신분증의 사본 등을 요구하면서 그 접수를 거부하여",
+     "prop": "w.refusedForExtra = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "matter := some .capitalReduction",
-   "note": "청구는 감자무효의 소다. 하자는 인정했지만 재량으로 기각한 결론을 수긍했다(재량기각은 영역 밖). 접수가 거부된 위임장을 넣어 계산해도 정족수를 넘었다고 했으나 주식 수는 적혀 있지 않다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "신분증 사본이 없는 위임장을 낸 대리인이 의결권을 행사할 수 있는지가 다툼인데 eligibleRefused는 행사할 수 있는 대리인일 것을 이미 담고 있다. 위임장 원본을 냈고 신분증 사본을 붙이지 않아 접수를 거부했다는 원자 사실을 옮길 필드와, 대리권 증명의 요건을 가중할 수 없다는 법리가 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "proxy_extra_paper"
+   ],
+   "model": "matter := some .capitalReduction\nproxyPaper := some .original\nrefusedForExtra := some true",
+   "note": "청구는 감자무효의 소다. 하자는 인정했지만 재량으로 기각한 결론을 수긍했다(재량기각은 영역 밖). 접수가 거부된 위임장을 넣어 계산해도 정족수를 넘었다고 했으나 주식 수는 적혀 있지 않다. s12의 원심은 위임장 원본의 제시로 대리권이 일응 증명된다고 전제하고 팩스본을 뺀 위임장을 두고 판단했으므로 원본으로 옮겼다. 행사할 수 있는 대리인이라는 결론은 받지 않았다. 재량기각(s14·s15)은 이 쟁점이 아니다.",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "ProxyRefusal w",
+   "proof": "exact ⟨hf.f2, hf.f3⟩"
   },
   {
    "id": "2003다29616-2",
@@ -170,16 +184,28 @@
      "src": "s12",
      "quote": "이 사건 주주총회에서의 감자안건에 관한 의결권을 위임받았음",
      "prop": "w.matter = some .capitalReduction"
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "원본이 아닌 팩스본인 1,888,031주에 관한 위임장",
+     "prop": "w.proxyPaper = some .fax"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "matter := some .capitalReduction",
-   "note": "팩스본 위임장 1,888,031주다. 자기주식·상호주·특별이해관계의 제한이 아니라 대리권 증명의 문제다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "대리권을 증명하는 서면은 원본이어야 하고 팩스본은 해당하지 않는다는 법리(제368조의 대리행사)가 규칙과 어휘에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "proxy_original",
+    "proxy_fax"
+   ],
+   "model": "matter := some .capitalReduction\nproxyPaper := some .fax",
+   "note": "팩스본 위임장 1,888,031주다. 자기주식·상호주·특별이해관계의 제한이 아니라 대리권 증명의 문제다. 사본은 안 된다는 법리는 94다34579, 팩스본도 원본이 아니라는 것은 이 판결(s18)이다. 특별한 사정이 있는지는 판결문에 없어 약한 목표다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "proxy_fax",
+    "proxy_original"
+   ],
+   "goal": "ProxyPaperLacking w",
+   "proof": "exact Or.inr hf.f2"
   }
  ]
 }

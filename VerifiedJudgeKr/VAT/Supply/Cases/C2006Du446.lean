@@ -52,14 +52,19 @@ namespace I2
 
 법원의 결론: 재화의 공급이 아니다
 [s13] 원문: "같은 취지의 원심의 판단은 정당하고"
-
-**미증명** (rule_gap): 법 단서의 예외(양도인의 신고·납부)가 없다는 것은 사실에서 확인되지만, 공급이 아니라는 결론은 사업양도 인정(쟁점 1)에 달려 있고 그 부분을 사실에서 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외 회사가 위 세액을 신고ㆍ납부하지 아니한 이상" -/
   f1 : w.vatCollectedAndPaid = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ TransferTaxedByOption w := by
+  intro h
+  have h3 := h.2.2
+  simp [hf.f1] at h3
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

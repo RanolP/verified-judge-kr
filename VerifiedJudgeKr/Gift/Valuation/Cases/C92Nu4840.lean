@@ -61,11 +61,9 @@ namespace I3
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s11] 원문: "피고가 1988.11.경을 기준으로 상속재산가액을 평가한 것은 잘못된 것으로서 이 사건 과세처분은 이 사유만으로도 위법하다 아니할 수 없다"
-
-**미증명** (rule_gap): 쟁점은 구 상속세법 제9조 제2항의 '상속세부과 당시의 가액'이 어느 시점의 가액인지다(과세관청이 상속재산이 있음을 알고 부과할 수 있었던 때). 법원은 과세관청이 1987.5.21. 전에 이미 상속재산을 알았는데도 1988.11.경을 기준으로 평가한 것이 잘못이라고 했다. 이 조항(신고하지 않은 상속재산을 상속 당시 가액과 부과 당시 가액 중 큰 것으로 평가)과 평가 기준시점은 규칙에 없고, World에는 과세관청이 평가의 기준으로 삼은 시점을 적을 필드가 없다. suppApplied(보충적 평가방법의 산식·기준을 법령대로 적용)는 평가방법의 산식에 관한 술어여서 기준시점의 잘못을 ¬ w.suppApplied로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1988.12.26. 법률 제4022호로 개정되기 전의 것) 제9조 제2항" -/
   f1 : w.act = some .old
@@ -77,6 +75,19 @@ structure Findings (w : World) : Prop where
   f4 : w.filedOn = none
   /-- [s8] 원문: "같은법시행령 제5조 제1항, 제2항 제1호에 규정된 보충적 평가방법에 의하여 이 사건 부동산의 가액을 평가하여 상속세 및 방위세를 부과한" -/
   f5 : w.method = .supplementary
+  /-- [s11] 원문: "피고는 1987.5.21. 원고들에게 이 사건 부동산이 상속재산으로 적시된 상속세사전안내서를 보낸 바 있어 피고는 그 이전에 이미 이 사건 상속재산이 있음을 알았다고 볼 수 있고" -/
+  f6 : ∃ k, w.knownOn = some k ∧ k ≤ 19870521
+  /-- [s11] 원문: "피고는 1988.11.경을 기준으로 이사 건 상속재산가액을 평가하였으나" -/
+  f7 : ∃ u, w.valuedAsOf = some u ∧ 19881101 ≤ u
+
+theorem holding (w : World) (hf : Findings w) : ValuedTooLate w := by
+  obtain ⟨k, hk, hk1⟩ := hf.f6
+  obtain ⟨u, hu, hu1⟩ := hf.f7
+  refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩
+  rw [hf.f3]
+  decide
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -84,11 +95,13 @@ def model : World :=
     act := some .old
     cause := .inheritance
     baseDate := 19860216
+    method := .supplementary
     filedOn := none
-    method := .supplementary }
+    knownOn := some 19870520
+    valuedAsOf := some 19881115 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

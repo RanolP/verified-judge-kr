@@ -21,28 +21,31 @@ namespace I1
 
 법원의 결론: 그 죄가 성립하지 않는다
 [s28] 원문: "따라서 원심판단에는 명예훼손죄에서의 고의와 공연성 또는 전파가능성에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다."
-
-**미증명** (rule_gap): [판단만으로 닫힘] 명예훼손의 고의 부정(s23) 하나가 곧 결론이다. s25는 전파위험의 인식·용인(주관)에 관한 판단이라 객관 요건 ¬spreadLikely로 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "공소외인을 불러 단둘이 이야기를 하였던 점" -/
   f1 : w.reach = some .few
+  /-- [s22] 원문: "소문을 듣고 납품업체 직원인 공소외인을 불러 그 소문의 진위를 확인하면서 공소외인도 그와 같은 입점비를 피해자에게 주었는지 질문" -/
+  f2 : w.askedToVerify
+  /-- [s19] 원문: "“다 알고 물어보는 것이니 정확히 답하라, 피해자가 여러 업체로부터 뒷돈을 받아서 조사 중이니 솔직히 답하라.”라며 질문을 계속하였다" -/
+  f3 : w.saidWhileAsking
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "피고인에게 명예훼손의 고의를 인정하기 어렵다" -/
-  a1 : ¬ w.intent
+theorem holding (w : World) (hf : Findings w) : ¬ G307Fact w ∧ ¬ G307False w := by
+  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     reach := some .few
-    intent := False }
+    askedToVerify := True
+    saidWhileAsking := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

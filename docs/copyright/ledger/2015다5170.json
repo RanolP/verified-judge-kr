@@ -352,13 +352,40 @@
     "src": "s36",
     "quote": "이 사건 논문 중 소외 1의 선행 저술을 출처표시 없이 인용한 부분에는 표절이 성립하고, 소외 1이 이에 동의하였더라도 표절의 성립에 영향이 없으며, 설령 이 사건 논문에 인용된 소외 1의 저서가 원고와 소외 1의 공저이더라도 그 인용된 부분과 정도에 비추어 표절의 성립에 영향이 없다."
    },
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "표절(연구부정행위) 판정 기준([s9]~[s19])과 해고사유 해당을 다루는 규칙이 없다. 저작권 침해가 다툼이 아니다.",
-   "doctrines_used": [],
-   "note": "표절·자기표절 인정, 원심 파기환송.",
-   "same_case_doctrine": []
+   "model": "othersTextUncitedInBody := True\nguidelineThenBannedUncitedUse := True\nindistinguishablePartSubstantial := True",
+   "status": "proved",
+   "doctrines_used": [
+    "plagiarism_uncited"
+   ],
+   "note": "표절·자기표절 인정, 원심 파기환송. 증명한 것은 소외 1의 저술을 인용한 부분의 표절뿐이다. 자기표절과 해고사유 해당은 목표에 없다.",
+   "same_case_doctrine": [
+    "plagiarism_uncited"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s28",
+     "quote": "본문에서는 소외 1의 저서 4권을 출처표시 없이 인용하였고",
+     "prop": "w.othersTextUncitedInBody"
+    },
+    {
+     "name": "f2",
+     "src": "s27",
+     "quote": "‘표절’을 ‘타인의 아이디어, 연구내용·결과 등을 정당한 승인 또는 인용 없이 도용하는 행위’로 규정하고 있었고",
+     "prop": "w.guidelineThenBannedUncitedUse",
+     "note": "2008. 7. 28. 시행된 훈령이고 이 사건 논문은 2009. 6.경 학위를 받은 것이다([s21])."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s34",
+     "quote": "원고의 저술과 소외 1의 저술을 구별하기 어려운 부분이 상당한 정도에 이른다",
+     "prop": "w.indistinguishablePartSubstantial"
+    }
+   ],
+   "goal": "Plagiarism w",
+   "proof": "exact .uncitedInBody hf.f1 ha.a1 hf.f2"
   },
   {
    "id": "2015다5170-2",

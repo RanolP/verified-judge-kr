@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s41] 원문: "이러한 원심의 판단에 상고이유 주장과 같이 조세법률주의 및 조세평등주의 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 
-**미증명** (rule_gap): 규칙(Lawful)은 과세관청이 쓴 가액이 시가인지만 말한다. 과세관청이 평가기간 뒤에 스스로 감정을 의뢰하는 것이 허용되는지(조세법률주의·조세평등주의 위배 여부)는 규칙이 담고 있지 않다. 이 쟁점의 결론은 감정 의뢰가 허용된다는 것일 뿐이고, 이 사건 감정가액을 시가로 본 처분 자체는 다른 쟁점에서 위법하다고 판단되었으므로 Lawful w를 목표로 삼을 수도 없다.
+이 판결이 스스로 세운 법리로 증명함: office_appraisal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2020. 12. 22. 법률 제17654호로 개정되기 전의 것) 제60조" -/
   f1 : w.act = some .ietga
@@ -39,6 +39,20 @@ structure Findings (w : World) : Prop where
   f5 : ∃ e, e ∈ w.used ∧ e.kind = .appraisal ∧ e.own = true ∧ e.asOf = some 20191023 ∧ e.appraisers = 2 ∧ e.amount = 18236387650
   /-- [s15] 원문: "피고는 2020. 10. 5. 원고들의 상속세를 총 12,907,871,412원으로 결정한 후" -/
   f6 : w.assessedOn = some 20201005
+  /-- [s14] 원문: "2020. 5.경 2곳의 감정평가법인(주식회사 제일감정평가법인 및 감정평가법인 대일감정원)에 가격산정기준일을 2019. 10. 23.로 정하여 이 사건 부동산에 대한 감정평가를 의뢰하였고" -/
+  f7 : ∃ c, w.officeCommissionedOn = some c ∧ 20200501 ≤ c ∧ c ≤ 20200531
+  /-- [s40] 원문: "이는 기존 감정가액이 존재하지 아니한 상태에서 과세관청이 구 상증세법 시행령 제49조 제1항 단서에 따라 적극적으로 감정을 의뢰하는 경우" -/
+  f8 : w.priorAppraisal = some false
+
+theorem holding (w : World) (hf : Findings w) : OfficeAppraisalAllowed w := by
+  obtain ⟨c, hc, h1, h2⟩ := hf.f7
+  refine ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, hf.f8, c, hc, ?_, ?_⟩
+  · rw [hf.f3]
+    exact Nat.le_trans (by decide) h1
+  · rw [hf.f2, hf.f3]
+    exact Nat.le_trans h2 (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -46,12 +60,14 @@ def model : World :=
     act := some .ietga
     cause := .inheritance
     baseDate := 20190422
-    assessedOn := some 20201005
     method := .market
-    used := [{ kind := .appraisal, amount := 18236387650, date := none, own := true, asOf := some 20191023, appraisers := 2 }] }
+    used := [{ kind := .appraisal, amount := 18236387650, date := none, own := true, asOf := some 20191023, appraisers := 2 }]
+    assessedOn := some 20201005
+    officeCommissionedOn := some 20200515
+    priorAppraisal := some false }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

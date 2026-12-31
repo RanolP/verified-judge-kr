@@ -183,14 +183,38 @@
      "src": "s20",
      "quote": "분양목적으로 건축한 오륜빌라 4세대",
      "prop": "w.object = some .building"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "prop": "w.use = some .exemptBusiness",
+     "quote": "그 중 2세대를 임대기간 중 가옥을 매매하여도 이의가 없다는 조건을 붙여 분양될 때까지"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "prop": "w.builtForSale = some true",
+     "quote": "원고가 분양목적으로 건축한 오륜빌라 4세대"
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "prop": "w.saleContinuedInLease = some true",
+     "quote": "임대기간 중 가옥을 매매하여도 이의가 없다는 조건을 붙여"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 분양 목적 주택의 일시 임대가 면세사업에 직접 사용·소비인지다. 일시·잠정 임대를 빼는 규칙(leasedPendingSale)은 2026-12-25에 넣었다. 그 평가가 곧 결론이라 전제로 옮기지 않았다. 옮길지는 사람이 정할 일이다.",
-   "model": "object := some .building",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "object := some .building\nuse := some .exemptBusiness\nbuiltForSale := some true\nsaleContinuedInLease := some true",
+   "same_case_doctrine": [
+    "sale_kept_open_lease"
+   ],
+   "goal": "¬ SelfSupply w",
+   "proof": "simp [SelfSupply, NoConversion, IsBuilding, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "doctrines_used": [
+    "sale_kept_open_lease"
+   ],
+   "note": "`use`는 주택(빌라)을 임대했다는 모습만 말한다. 전용인지는 규칙이 정한다. 일시적·잠정적 임대라는 평가는 받지 않고 83누30의 법리로 끌어냈다. 임대 중 매매를 조건으로 붙인 경우는 이 판결에서 왔다."
   }
  ]
 }

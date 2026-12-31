@@ -359,7 +359,7 @@
    "set": "holdout",
    "old_expect": null,
    "old_note": "발행지 기재가 없는 국내수표도 제2조 제2항의 적용대상인지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "in_scope",
    "conclusion": {
     "src": "s43",
     "quote": "부정수표단속법 제2조 제2항의 적용대상에서 제외될 수 없으니 이 점에 관한 논지는 이유없다"
@@ -376,16 +376,32 @@
      "src": "s36",
      "quote": "예금부족을 이유로 지급거절이 되었음을 알 수가 있다",
      "prop": "w.refusal = some .shortFunds"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "발행지란을 백지로 하여 발행된 것으로서 그후 위 각 백지부분이 보충됨이 없이 지급제시되어",
+     "prop": "w.placeBlank = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s36",
+     "quote": "실제거래에 있어서도 국내수표인 이 사건 수표 2매는",
+     "prop": "w.domestic = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "refusal := some .shortFunds",
-   "note": "같은 수표 2매에 대한 전원합의체의 견해 표명(반대의견 있음). 이 수표들은 발행일의 흠결로 이미 죄가 되지 않으므로 발행지 쟁점만으로 성립·불성립의 결론이 나오지 않는다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "발행지 기재가 없는 국내수표도 제2조 제2항의 적용대상이라는 법리(s38, s39)가 규칙에 없고, 발행지 기재 여부와 국내수표인지를 적을 필드가 World에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "place_not_needed"
+   ],
+   "status": "proved",
+   "model": "refusal := some .shortFunds\nplaceBlank := some true\ndomestic := some true",
+   "note": "결론을 \"undetermined\"에서 \"적용대상에 든다\"로 고쳤다(법원은 발행지가 없다는 것만으로는 적용대상에서 빠지지 않는다고 했다). 같은 법리를 83도1093이 말한다. 이 수표들은 발행일 기재가 없어 결국 죄가 되지 않았고(쟁점 83도340-1), 이 증명은 발행지에 관한 점만 말한다.",
+   "same_case_doctrine": [
+    "place_not_needed"
+   ],
+   "goal": "NoPlaceInScope w",
+   "proof": "exact ⟨hf.f3, hf.f4, Or.inl hf.f2⟩"
   }
  ]
 }

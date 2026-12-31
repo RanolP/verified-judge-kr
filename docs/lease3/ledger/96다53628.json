@@ -197,28 +197,40 @@
      "src": "s15",
      "quote": "그 보증금 15,000,000원 전액에 대하여 배당요구를 하였으나",
      "prop": "w.deposit = some 15000000"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "그 보증금 15,000,000원 전액에 대하여 배당요구를 하였으나",
+     "prop": "w.demandedAll = true"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "배당받을 수 있었던 금액은 금 5,000,000원(실제로 배당받은 금액도 같은 금액이다)에 불과하였음을 알 수 있으므로",
+     "prop": "w.payable = some 5000000"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s15",
-     "quote": "법 제3조 제1항, 제3조의2 제1항, 제8조 제1항 규정의 요건을 갖춤으로써",
-     "prop": "Perfected w"
+     "quote": "법 제3조 제1항, 제3조의2 제1항, 제8조 제1항 규정의 요건을 갖춤으로써 위 두 가지 권리를 겸유하고 있던 임차인인 피고가",
+     "prop": "OppRequisites w"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 대항력과 우선변제권을 겸유한 임차인이 우선변제권을 선택해 보증금 전액을 배당요구했으나 일부(500만 원)만 배당받을 수 있었던 경우 잔액(1,000만 원)에 관해 경락인에게 임대차의 존속을 주장할 수 있는가이다. 배당요구와 그 뒤의 잔액에 관한 대항은 규칙에 없다. 본문 요건(OppRequisites)로 보더라도 판결문에 입주일·주민등록일·소멸한 최선순위 권리의 등기일이 없어 증명할 수 없다. 이 법이 적용되는 임대차이고 대항요건을 갖췄다는 부분만 증명했다.",
-   "partial": {
-    "goal": "LeaseCovered w ∧ Perfected w",
-    "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ha.a1⟩"
-   },
-   "model": "rival := .auctionBuyer\ndelivered := some 19900101\nregistered := some 19900101\ndeposit := some 15000000",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· exact ⟨19900101, 19900101, 19900101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩",
-   "note": "배당받을 수 있었던 금액(500만 원), 잔액(1,000만 원), 배당요구 사실은 World에 필드가 없어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "residual_opposable"
+   ],
+   "status": "proved",
+   "model": "deposit := some 15000000\nrival := .auctionBuyer\ndemandedAll := true\npayable := some 5000000\ndelivered := some 19950101\nregistered := some 19950101\nseniorDate := some 19950601",
+   "note": "[약한 목표] 막는 사유가 없다는 구절은 없어 요건과 잔액만 말한다. a1은 이 쟁점(배당요구 뒤의 잔액)이 아니라 그 전제인 대항력 겸유 판단이다. 날짜 구절이 없어 사실로 끌어내지 못했다. 선순위 전세권으로 대항력이 소멸했는지는 쟁점 96다53628-1에서 따로 다툰 점이다. 모델의 날짜는 임의의 값이다.",
+   "same_case_doctrine": [
+    "residual_opposable"
+   ],
+   "goal": "Residual w",
+   "proof": "exact ⟨ha.a1, hf.f3, hf.f5, 15000000, 5000000, hf.f4, hf.f6, by decide⟩",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· exact ⟨⟨rfl, Or.inl rfl⟩, 19950601, rfl, ⟨19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩, Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer _ rfl⟩"
   }
  ]
 }

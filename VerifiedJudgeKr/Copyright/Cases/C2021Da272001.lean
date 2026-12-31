@@ -21,22 +21,40 @@ namespace I1
 
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s16] 원문: "구 저작권법 제32조에 관한 법리를 오해하는 등으로 판결에 영향을 미친 잘못이 없다"
-
-**미증명** (rule_gap): 시험 뒤 기간 제한 없는 게시가 제32조의 "시험의 목적에 필요한 정당한 범위"를 벗어난다는 일반 법리가 판결문에 없다. s15의 판단은 면책 배척 결론 자체다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "해당 시험이 종료된 후에 피고 홈페이지 등에" -/
   f1 : w.postedOnline
+  /-- [s13] 원문: "이용기간이 2009년부터 2019년까지 사이에 있는 게시행위" -/
+  f2 : w.lastActBy = some 20191231
+  /-- [s11] 원문: "원고가 저작권자들로부터 저작권을 신탁받아 관리하는 저작물" -/
+  f3 : w.managedByClaimant
+  /-- [s36] 원문: "원고로부터 이용허락을 받지 아니한 채" -/
+  f4 : ¬ w.holderLicense
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "원고가 저작권자들로부터 저작권을 신탁받아 관리하는 저작물" -/
+  a1 : w.workUndisputed
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .interactiveTransmission ∧ ExamExemptionInapplicable w := by
+  exact ⟨⟨.undisputed ha.a1, .managed hf.f3, .posted hf.f1, .noLicense hf.f4⟩,
+    .transmissionBefore20200805 20191231 hf.f1 hf.f2 (by decide)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    postedOnline := True }
+    postedOnline := True
+    lastActBy := some 20191231
+    managedByClaimant := True
+    workUndisputed := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

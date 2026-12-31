@@ -21,22 +21,31 @@ namespace I1
 
 법원의 결론: 재화의 공급이 아니다
 [s10] 원문: "해당하는 것이라고 할 수 없는 것이다"
-
-**미증명** (rule_gap): 다툼은 시식용 상품 배포가 주된 공급의 대가에 포함되는지다. 그 판단(priceInMainSupply) 하나가 곧 결론이고, 시식용·광고선전 배포에서 이를 끌어내는 조문·규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 시식용 상품" -/
   f1 : w.object = some .movable
+  /-- [s10] 원문: "그 무상배포에 대한 실질적 공급대가는" -/
+  f2 : w.use = some .giftToCustomers
+  /-- [s10] 원문: "원고 회사가 판매하려는 상품의 내용과 질을 소비자로 하여금 직접 시험케 하여" -/
+  f3 : w.tastingToConsumers = some true
+
+theorem holding (w : World) (hf : Findings w) : ¬ BusinessGift w := by
+  simp [BusinessGift, hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .movable }
+    object := some .movable
+    use := some .giftToCustomers
+    tastingToConsumers := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,34 +22,33 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s10] 원문: "이 사건 대지에 관한 원고의 저당권 설정 후에 신축된 이 사건 건물의 소액임차인인 피고에게는 이 사건 대지의 환가대금에 대하여 우선변제권이 인정되지 않는다고 판단한 것은 옳고"
 
-**미증명** (rule_gap): 법원은 대지에 관한 저당권 설정 뒤에 건물이 신축된 경우 그 건물의 소액임차인은 대지의 환가대금에서 우선변제받을 수 없다는 법리로 권리를 부정했다. 규칙(SmallPriority, SmallDefeated)에는 대지만의 경매, 대지 저당권 설정 당시 건물의 존재 여부가 없다(rules_notes의 '규칙에 없는 것: 대지만의 경매'). 판결문에는 보증금, 소재지, 저당권 설정일, 대항요건을 갖춘 날, 경매신청 등기일도 없다.
+이 판결이 스스로 세운 법리로 증명함: land_mortgage_before_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 건물의 소액임차인인 피고" -/
   f1 : w.leased = true
   /-- [s10] 원문: "이 사건 대지에 관한 원고의 저당권" -/
   f2 : w.rival = .secured
+  /-- [s10] 원문: "이 사건 대지에 관한 원고의 저당권 설정 후에 신축된 이 사건 건물" -/
+  f3 : ∃ m b : Nat, w.landMortgage = some m ∧ w.builtOn = some b ∧ m < b
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 건물의 소액임차인인 피고" -/
-  a1 : SmallTenant w
+theorem holding (w : World) (hf : Findings w) : LandBar w := by
+  obtain ⟨m, b, hm, hb, hlt⟩ := hf.f3
+  exact ⟨hf.f2, m, b, hm, hb, hlt⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     rival := .secured
-    rivalDate := some 19900301
-    deposit := some 1
-    site := some .seoul }
+    landMortgage := some 19950101
+    builtOn := some 19960101 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact smallTenant_intro model 19900301 .seoul 1 20000000 rfl rfl (locIs_plain model .seoul .seoul rfl rfl) rfl (by decide) rfl (by decide)
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

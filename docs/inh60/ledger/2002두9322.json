@@ -121,15 +121,24 @@
      "src": "s11",
      "quote": "상속재산인 이 사건 비상장주식",
      "prop": "w.asset = .unlistedShare"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "펜타컴퓨터가 전액 출자한 펜타시스템",
+     "prop": "w.subsidiaryPermille = some 1000"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 비상장주식의 보충적 평가 산식(구 상속세법 시행령 제5조 제6항 제1호 (다)목, (아)목)에서 발행법인이 전액 출자한 다른 법인의 순자산가액에 그 법인의 영업권을 포함하는지다. 규칙은 보충적 평가방법의 산식을 옮기지 않고 suppApplied(판단 전제)로만 받는데, 판결문은 영업권 포함 한 가지만 판단했고 보충적 평가방법 전체를 법령대로 적용했다는 구절이 없다. 과세관청이 보충적 평가방법으로 평가했다는 사실 문장, 평가기준일, 시가를 산정하기 어렵다는 판단 구절도 없다.",
-   "model": "act := some .old\ncause := .inheritance\nasset := .unlistedShare",
-   "note": "s8·s9는 배우자 상속공제에 관한 것으로 이 쟁점과 관계없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "act := some .old\ncause := .inheritance\nasset := .unlistedShare\nsubsidiaryPermille := some 1000",
+   "note": "s8·s9는 배우자 상속공제에 관한 것으로 이 쟁점과 관계없다. 구 상속세법 시행령 제5조 제6항 제1호 (아)목의 문언은 s11이 옮긴 것이다.",
+   "same_case_doctrine": [],
+   "goal": "SubsidiaryGoodwillCounts w",
+   "proof": "exact ⟨by simp [OldLaw, hf.f1], hf.f3, _, hf.f4, by decide⟩",
+   "doctrines_used": [
+    "goodwill_in_net_asset"
+   ]
   }
  ]
 }

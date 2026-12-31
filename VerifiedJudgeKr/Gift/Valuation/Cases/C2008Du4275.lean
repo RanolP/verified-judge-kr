@@ -21,11 +21,9 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s15] 원문: "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고, 거기에 상고이유에서 주장하는 바와 같은 비상장주식의 평가에 관한 법리오해의 위법은 없다"
-
-**미증명** (rule_gap): 쟁점은 순손익가치를 시행령 제56조 제1항 제1호의 산식(평가기준일 전 3개 사업연도)으로 산정한 것이 적법한지다. 규칙은 시행령 제54조·제56조의 산식을 옮기지 않고 suppApplied 하나로만 받는다. 법원의 판단(s14: 제1호의 가액에 의한 순손익가치에 따라 평가한 것은 합리적인 방법으로서 적법하다)은 산식 선택에 관한 것이고, 같은 판결의 제3점은 같은 평가의 순손익액 산정(퇴직급여충당금 과소계상액)에 법리오해가 있다고 했으므로 '보충적 평가방법을 법령대로 적용했다'(suppApplied) 전체로 옮기면 구절보다 넓다. 시가를 산정하기 어렵다는 점을 말하는 인정사실·판단 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것) 제60조" -/
   f1 : w.act = some .ietga
@@ -37,6 +35,18 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s14] 원문: "피고는 상증법 시행령 제56조 제1항 제1호의 가액에 의한 순손익가치에 따라 이 사건 주식을 평가하여 이 사건 상속세 부과처분을 한 사실" -/
   f5 : w.method = .supplementary
+  /-- [s14] 원문: "피고는 상증법 시행령 제56조 제1항 제1호의 가액에 의한 순손익가치에 따라 이 사건 주식을 평가하여" -/
+  f6 : w.profitBasis = some .pastThreeYears
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "부관훼리가 상증법 시행규칙 제17조의3 제1항 각 호의 어느 하나에 해당한다고 볼 증거도 없으므로" -/
+  a1 : ¬ w.atypicalYears
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ProfitBasisRight w := by
+  exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, by rw [hf.f3]; decide, hf.f4, hf.f6, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -45,10 +55,11 @@ def model : World :=
     cause := .inheritance
     baseDate := 20020914
     asset := .unlistedShare
-    method := .supplementary }
+    method := .supplementary
+    profitBasis := some .pastThreeYears }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

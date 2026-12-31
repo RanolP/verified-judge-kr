@@ -21,11 +21,9 @@ namespace I2
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s12] 원문: "원심의 사실인정과 판단은 정당하고 거기에 상고이유에서 주장하는 바와 같은 비상장주식의 평가방법에 관한 법리오해 등의 위법이 있다고 할 수 없다"
-
-**미증명** (rule_gap): 쟁점은 비상장주식의 보충적 평가 산식(구 상속세법 시행령 제5조 제6항 제1호 (다)목, (아)목)에서 발행법인이 전액 출자한 다른 법인의 순자산가액에 그 법인의 영업권을 포함하는지다. 규칙은 보충적 평가방법의 산식을 옮기지 않고 suppApplied(판단 전제)로만 받는데, 판결문은 영업권 포함 한 가지만 판단했고 보충적 평가방법 전체를 법령대로 적용했다는 구절이 없다. 과세관청이 보충적 평가방법으로 평가했다는 사실 문장, 평가기준일, 시가를 산정하기 어렵다는 판단 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것) 제9조 제2항" -/
   f1 : w.act = some .old
@@ -33,16 +31,24 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .inheritance
   /-- [s11] 원문: "상속재산인 이 사건 비상장주식" -/
   f3 : w.asset = .unlistedShare
+  /-- [s11] 원문: "펜타컴퓨터가 전액 출자한 펜타시스템" -/
+  f4 : w.subsidiaryPermille = some 1000
+
+theorem holding (w : World) (hf : Findings w) : SubsidiaryGoodwillCounts w := by
+  exact ⟨by simp [OldLaw, hf.f1], hf.f3, _, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
     cause := .inheritance
-    asset := .unlistedShare }
+    asset := .unlistedShare
+    subsidiaryPermille := some 1000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

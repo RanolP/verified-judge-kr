@@ -243,20 +243,56 @@
      "src": "s19",
      "quote": "2015. 10. 13. 소외인 앞으로 소유권이전등기를 마쳐주었다",
      "prop": "w.rivalDate = some 20151013"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "주택임대차보호법 제3조 제2항에서 정한 법인인 원고는",
+     "prop": "w.corp = some .publicHousing"
+    },
+    {
+     "name": "f8",
+     "src": "s29",
+     "quote": "원고가 선정한 입주자인 제1심공동피고 3이",
+     "prop": "w.occRole = some .designated"
+    },
+    {
+     "name": "f9",
+     "src": "s18",
+     "quote": "제1심공동피고 3은 2015. 3. 27.경 피고 및 제1심공동피고 2로부터 이 사건 다가구주택 205호(이하 ‘이 사건 205호’라 한다)를 인도받아",
+     "prop": "∃ x : Nat, w.occDelivered = some x ∧ 20071104 ≤ x"
+    },
+    {
+     "name": "f10",
+     "src": "s29",
+     "quote": "이 사건 205호를 인도받고 전입신고를 마친 후 이 사건 다가구주택에서 계속 거주한",
+     "prop": "∃ y : Nat, w.occRegistered = some y"
+    },
+    {
+     "name": "f11",
+     "src": "s18",
+     "quote": "이 사건 다가구주택 205호",
+     "prop": "w.multiFamily = true"
+    },
+    {
+     "name": "f12",
+     "src": "s29",
+     "quote": "당초 이 사건 임대차계약서 및 이 사건 전대차계약서에 표시된 목적물이 이 사건 305호였다고 하더라도",
+     "prop": "w.occOtherUnit = true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임차인은 법 제3조 제2항의 법인이고, 법원은 법인이 선정한 입주자가 다가구주택의 다른 호실(205호)을 인도받고 전입신고를 마친 것으로 법인의 대항요건이 갖춰졌다고 보았다. 규칙은 법인 임차인(입주자의 인도·주민등록)을 다루지 않아 입주자의 인도·전입신고를 delivered·registered로 옮길 수 없다. 그 밖에 전입신고일이 판결문에 없고 인도일도 '2015. 3. 27.경'으로만 적혀 있어 Perfected·OppRequisites의 날짜 요건도 채울 수 없다.",
-   "model": "deposit := some 40000000\nrivalDate := some 20151013",
-   "note": "법원이 실제로 판단한 것은 계약서와 다른 호실의 인도도 '주택의 인도'가 된다는 점과 양수인의 임대인 지위 승계(양도인의 보증금반환채무 소멸)다. 상대방은 다가구주택의 양수인 소외인으로 옮겼다(피고는 양도인이다). 부분 증명: 이 법이 적용되는 임대차라는 점(f1·f2)과 대항력을 견줄 기준일이 양수인의 소유권이전등기일이라는 점(f5·f6)만 증명했다(검토에서 더함).",
-   "same_case_doctrine": [],
-   "partial": {
-    "goal": "LeaseCovered w ∧ refDate w = some 20151013",
-    "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, by simp [refDate, hf.f5, hf.f6]⟩"
-   }
+   "doctrines_used": [
+    "other_unit_multifamily"
+   ],
+   "status": "proved",
+   "model": "deposit := some 40000000\nrivalDate := some 20151013\ncorp := some .publicHousing\noccRole := some .designated\noccDelivered := some 20150327\noccRegistered := some 20150327\noccOtherUnit := true\nmultiFamily := true",
+   "note": "[약한 목표] 대항요건 구비만 말한다. 전입신고일이 없어 양수(2015. 10. 13.)와의 선후는 보지 않았다(법원도 \"대항력을 갖춘 후 양도되었다면\"이라고만 했다). 제3조 제2항은 조문이고, 다른 호실을 인도받아도 된다는 법리(s9)는 이 판결의 것이다.",
+   "same_case_doctrine": [
+    "other_unit_multifamily"
+   ],
+   "goal": "CorpPerfected w",
+   "proof": "obtain ⟨x, hx, hge⟩ := hf.f9\nobtain ⟨y, hy⟩ := hf.f10\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, hf.f8, Or.inr hf.f11, x, y, hx, hy, hge⟩"
   }
  ]
 }

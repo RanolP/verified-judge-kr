@@ -122,13 +122,26 @@
     "src": "s17",
     "quote": "위와 같은 원심판단에는 저작권법 위반죄의 죄수에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있고, 이 점을 지적하는 상고이유의 주장은 이유 있다."
    },
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "죄수(상습범·포괄일죄·경합범) 규칙이 없다.",
-   "doctrines_used": [],
-   "note": "원심이 전체를 포괄일죄로 본 것을 파기환송.",
-   "same_case_doctrine": []
+   "model": "infringedWorksDiffer := True",
+   "status": "proved",
+   "doctrines_used": [
+    "offense_per_work"
+   ],
+   "note": "원심이 전체를 포괄일죄로 본 것을 파기환송. 증명한 것은 전체가 하나의 포괄일죄가 아니라는 점이다(경합범 처단과 저작물마다의 죄수는 말하지 않음). 같은 법리를 2011도1957이 따랐다.",
+   "same_case_doctrine": [
+    "offense_per_work"
+   ],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "두 개의 사이트를 통해 유통된 다수 저작권자의 다수 저작물 전체",
+     "prop": "w.infringedWorksDiffer",
+     "note": "원심이 죄수를 판단한 대상이다. [s16]도 \"서로 다른 저작물에 대한 침해행위\"를 전제한다."
+    }
+   ],
+   "goal": "NotSingleOffense w",
+   "proof": "exact .differentWorks hf.f1"
   }
  ]
 }

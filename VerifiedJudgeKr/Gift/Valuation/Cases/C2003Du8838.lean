@@ -78,11 +78,9 @@ namespace I3
 
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s17] 원문: "앞서 본 법리와 관계 법령 및 기록에 비추어 정당한 것으로 수긍이 가고, 거기에 장외등록법인 주식의 가액 평가방법에 관한 법리를 오해한 위법 등이 있다고 할 수 없다"
-
-**미증명** (rule_gap): 쟁점은 장외등록법인 주식을 증권업협회기준가격으로 평가할 수 없는 경우(구 상속세법 시행령 제5조 제6항 제1호 (가)목·(나)목, 구 시행규칙 제5조 제13항 제1호: 투자유의종목 지정·고시)와 그 시행규칙의 효력이다. 보충적 평가방법 안에서 어느 산식을 쓰는지는 규칙으로 옮겨져 있지 않고(suppApplied로만 받음), 투자유의종목으로 지정·고시된 사실(1996. 11.)을 옮길 어휘도 없다. 법원의 판단은 기준가격을 적용할 수 없다는 한 가지에 관한 것이어서 suppApplied 전체를 판단 전제로 둘 구절이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1996. 12. 30. 법률 제5193호 상속세및증여세법으로 전문 개정되기 전의 것) 제9조" -/
   f1 : w.act = some .old
@@ -94,18 +92,31 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .listedShare
   /-- [s19] 원문: "피고가 위 감정가액을 기초로 하여 소외 회사의 순자산가액을 산정한 것" -/
   f5 : w.method = .supplementary
+  /-- [s17] 원문: "이 사건 증여의제일의 직전 달인 1996. 11.에 월간 매매거래실적이 전혀 없다는 이유로 당시 증권업협회가 정하는 기준에 의하여 투자유의종목으로 지정·고시된 사실이 있으므로" -/
+  f6 : ∃ d, w.otcCautionOn = some d ∧ 19961101 ≤ d ∧ d ≤ 19961130
+
+theorem holding (w : World) (hf : Findings w) : OtcPriceBarred w := by
+  obtain ⟨d, hd, h1, h2⟩ := hf.f6
+  refine ⟨by simp [OldLaw, hf.f1], hf.f4, d, hd, ?_, ?_⟩
+  · rw [hf.f2]
+    exact Nat.le_trans (by decide) h1
+  · rw [hf.f2]
+    exact Nat.le_trans h2 (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .old
-    baseDate := 19961202
     cause := .gift
+    baseDate := 19961202
     asset := .listedShare
-    method := .supplementary }
+    method := .supplementary
+    otcCautionOn := some 19961115 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
