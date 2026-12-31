@@ -16,7 +16,7 @@
    "ForfeiterRelated w",
    "DeemedByRelief w",
    "PaidAcquisition w",
-   "RelatedSalesReqs w ∧ NotSelfGift w",
+   "w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w)",
    "IndirectDominant w ∧ NotSelfGift w",
    "NotSelfGift w",
    "ConversionTaxed w",
@@ -44,7 +44,7 @@
   "ForfeiterRelated w",
   "DeemedByRelief w",
   "PaidAcquisition w",
-  "RelatedSalesReqs w ∧ NotSelfGift w",
+  "w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w)",
   "IndirectDominant w ∧ NotSelfGift w",
   "NotSelfGift w",
   "¬ NeedsStepDoctrine w",
@@ -75,7 +75,8 @@
   "exceptional",
   "certBefore",
   "relatedAtAcquisition",
-  "suspended"
+  "suspended",
+  "counterpartyExcluded"
  ],
  "rule_predicates": [
   "posPart",
@@ -107,7 +108,6 @@
   "SpecificPeriodOk",
   "ValueIncreaseOk",
   "Lawful",
-  "InvestorSeller",
   "NoLossCorp",
   "NoLossGiftOk",
   "ThreeYearAvgBarred",
@@ -246,13 +246,6 @@
     "2025두34494"
    ]
   },
-  "underwriter_purpose": {
-   "text": "인수인은 발행법인을 위하여 제3자에게 취득의 청약을 권유하여 취득시킬 목적으로 전환사채등을 취득하는 자이고, 그런 목적 없이 단순한 투자 목적으로 취득하는 자는 특별한 사정이 없는 한 인수인이 아니다",
-   "sources": [
-    "2017두49560",
-    "2018두33449"
-   ]
-  },
   "no_three_year_avg": {
    "text": "합병 이익을 셈하려고 합병당사법인의 주식을 평가하거나 최근 3년 안에 합병이 있으면 특별한 사정이 없는 한 최근 3년간 순손익액의 가중평균액으로 순손익가치를 산정할 수 없다",
    "sources": [
@@ -286,10 +279,16 @@
    ]
   },
   "art42_independent": {
-   "text": "제40조 제1항의 과세요건을 충족하지 않아도 제42조 제1항 제3호의 과세요건을 충족하면 과세할 수 있고, 전환 당시 특수관계가 있으면 제42조 제3항의 적용 대상이 아니다",
+   "text": "제40조 제1항의 과세요건을 충족하지 않아도 제42조 제1항 제3호의 과세요건을 충족하면 과세할 수 있다",
    "sources": [
     "2018두65538",
     "2022두51567"
+   ]
+  },
+  "relation_at_conversion": {
+   "text": "전환사채를 주식으로 전환할 당시 특수관계가 있으면 제42조 제3항의 ‘특수관계인이 아닌 자 간의 거래’가 아니다",
+   "sources": [
+    "2018두65538"
    ]
   },
   "single_deal": {

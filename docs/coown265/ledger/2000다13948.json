@@ -123,14 +123,32 @@
     "src": "s11",
     "quote": "피고는 일부 지분만의 공유자라고 하더라도 위 지하 1호의 전체 면적에 관한 부당이득을 반환할 의무가 있다"
    },
-   "findings": [],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "공동소유자가 함께 얻은 부당이득의 반환채무가 불가분채무라는 법리(s9)가 규칙에 없다. World에는 채무자 쪽이 여럿일 때의 채무 형태를 적는 필드도 없다.",
-   "model": "",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "피고와 소외 회사는 위 지하 1호의 공동소유자로서, 상가아파트 건물의 부지인 이 사건 토지의 일부를 위 건물 중 위 지하 1호의 면적이 차지하는 비율에 따라 점유·사용함으로써",
+     "prop": "w.jointlyUsed = some true"
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s11",
+     "quote": "차임 상당의 이득을 얻고 이 사건 토지의 공유자인 원고들에게 동액 상당의 손해를 가하였다고 할 것이므로",
+     "prop": "w.gainEstablished",
+     "note": "부당이득이 성립한다는 판단이며 쟁점 1의 결론이다. 이 쟁점에서 다툰 것은 일부 지분만의 공유자가 전부를 돌려주어야 하는지다."
+    }
+   ],
+   "doctrines_used": [
+    "indivisible_gain"
+   ],
+   "status": "proved",
+   "model": "jointlyUsed := some true\ngainEstablished := True",
+   "same_case_doctrine": [],
+   "goal": "JointGainWhole w",
+   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "note": "이 판결이 참조로 든 80다2587, 92누2202의 법리로 증명했다. \"특별한 사정\"은 규칙에 없다."
   }
  ]
 }

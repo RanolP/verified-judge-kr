@@ -112,6 +112,7 @@ structure World where
   -- 2027-01에 더한 필드. 모르면 none(평가는 False)이다.
   noMovement : Option Bool := none     -- 재화의 이동이 필요하지 않은가(권리 등)
   usablePeriod : Option Nat := none    -- 공급받은 자가 그 재화를 넘겨받아 실제로 쓰기 시작한 때가 속하는 과세기간
+  specialTiming : Option Bool := none  -- 할부·조건부·기한부 판매, 완성도기준·중간지급조건부 등 구 시행령 제21조가 공급시기를 따로 정한 거래인가
   numberOffice : Option Office := none -- 세금계산서에 적힌 등록번호가 어느 사업장의 것인가(번호가 사업장마다 따로 있을 때만 적는다)
   importContractBy : Option Office := none -- 수입재화의 구매계약을 맺은 사업장
   importPriceBy : Option Office := none    -- 수입재화의 대금을 지급한 사업장
@@ -119,7 +120,6 @@ structure World where
   rentalSite : Option Office := none   -- 매입이 관련된 임대용 부동산이 있는 사업장
   sameProprietor : Option Bool := none -- 두 사업장의 사업자가 같은가(단독 사업장과 공동 사업장이면 다르다)
   spentFor : Option SpendPurpose := none
-  bookedAsAsset : Option Bool := none  -- 지출을 자산의 취득으로 장부에 올렸는가. 규칙에 쓰지 않는다(어느 쪽이어도 같다)
   jointTie : Option JointTie := none
   jointByEquity : Option Bool := none  -- 출자에 의하여 특정 사업을 공동으로 영위하는가(구 법인세법 시행령 제48조 제1항 제1호)
   excessOver : Option JointShare := none -- 이 매입이, 어느 방법으로 계산한 분담금액을 넘어 지출한 부분인가
@@ -131,7 +131,7 @@ structure World where
   ownCreditPeriod : Option Nat := none      -- 다른 사람 명의의 납부액이 그 사업자의 납부세액으로 처리된 때가 속하는 과세기간
   earlierInvoiceStands : Option Bool := none -- 같은 거래에 먼저 교부된 세금계산서를 취소하거나 고치지 않고 그대로 두었는가
   afterDisallowance : Option Bool := none    -- 먼저 교부된 세금계산서의 매입세액이 불공제 처분(경정)된 뒤에 교부되었는가
-  amountAdjusted : Option Bool := none       -- 당초의 공급가액에 더하거나 뺄 금액이 생겨 교부한 것인가
+  otherAmendReason : Option Bool := none     -- 공급가액의 증감, 환입, 계약의 해제, 내국신용장 개설 등 착오·정정이 아닌 수정사유가 생겨 교부한 것인가
   runsTaxable : Option Bool := none    -- 과세사업을 하는가
   runsExempt : Option Bool := none     -- 면세사업을 하는가
   bothSupplied : Option Bool := none   -- 그 과세기간에 과세사업과 면세사업의 공급가액이 모두 있는가(어느 한쪽이라도 없으면 some false)
@@ -139,14 +139,10 @@ structure World where
   separatePurchases : Option Bool := none -- 공통매입가액을 뺀 매입가액이 있는가
   appliedBase : Option ApportionBase := none -- (과세관청이나 원심이) 실제로 적용한 안분기준
   servesUnitOnly : Option Bool := none -- 그 매입이 사업 가운데 구분되는 한 사업단위(사업장)를 유지·운영하는 데만 쓰였는가
-  unitExemptUnder5 : Option Bool := none -- 그 사업단위만으로 계산한 총공급가액 가운데 면세공급가액이 100분의 5 미만인가
+  unitExemptUnder5 : Option Bool := none -- 그 매입이 쓰인 범위(한 사업단위에만 쓰였으면 그 단위, 아니면 사업 전체)의 총공급가액 가운데 면세공급가액이 100분의 5 미만인가
   revenues : List Revenue := []
   numberInOtherName : Option Bool := none -- 세금계산서의 등록번호가, 그 사업장에 대하여 다른 사람의 이름으로 한 사업자등록의 번호인가
   vatFiledUnderIt : Option Bool := none   -- 실제 사업자가 그 등록에 따라 부가가치세를 신고·납부했는가
-  contractBuyer : Option Bool := none  -- 세금계산서의 공급받는 자가 그 재화의 매매계약에서 매수인인가
-  deliveredToBuyer : Option Bool := none -- 그 매수인이 매도인에게서 그 재화를 인도받았는가
-  ownShareOnly : Option Bool := none   -- 공동매수인이 각자의 대금 부담 부분만큼만 세금계산서를 받았는가
-  issuedBeforeDelivery : Option Bool := none -- 재화가 인도되기 전에 세금계산서를 교부했는가
   -- 평가적 원시 술어
   indivisible : Prop := False  -- 두 사업에 공통으로 사용되어 실지 귀속을 구분할 수 없다
   ownAccount : Prop := False   -- 다른 사람 이름으로 등록한 그 사업장을 온전히 자신의 계산과 책임으로 운영했다
@@ -278,9 +274,10 @@ def Excused (w : World) : Prop :=
 /-- 재화의 이동이 필요하지 않으면 이용가능하게 되는 때가 공급시기다(구법 제9조 제1항 제2호. 1993년~2010년
 판의 문언이 같음을 확인했다). 넘겨받아 실제로 쓰기 시작했으면 이용가능하게 된 것이다.
 작성연월일의 과세기간이 그보다 늦으면 공제하지 않는다([법리] 2002두5771 전원합의체, 90누9933). 공급시기 전에 미리 교부한
-경우는 제9조 제3항이 따로 정하므로(`EarlyIssued`) 넣지 않는다. -/
+경우는 제9조 제3항이 따로 정하므로 넣지 않는다. 할부·조건부·중간지급조건부 등 구 시행령 제21조 제1항이 공급시기를 따로 정한
+거래(제9조 제4항)는 뺀다. -/
 def WrongUsablePeriod (w : World) : Prop :=
-  w.noMovement = some true ∧ ∃ s v, w.usablePeriod = some s ∧ w.writtenPeriod = some v ∧ s < v
+  w.noMovement = some true ∧ w.specialTiming ≠ some true ∧ ∃ s v, w.usablePeriod = some s ∧ w.writtenPeriod = some v ∧ s < v
 
 /-- [법리] 2013두11796 s11: 수입세금계산서를 받을 '수입자'는 수입의 효과가 실질적으로 귀속되는 자이고, 재화를 직접
 사용·소비·판매할 사업장이 아니라 형식상 수입신고 명의인일 뿐인 다른 사업장의 등록번호를 적은 것은 사실과 다른 기재다.
@@ -300,32 +297,34 @@ def WrongRentalOffice (w : World) : Prop :=
   w.sameProprietor = some false ∧ ¬ MistakeExcused w ∧
     ∃ a b, w.rentalSite = some a ∧ w.numberOffice = some b ∧ a ≠ b
 
-/-- 구법 제17조 제2항 제3호의2(접대비 관련 매입세액, 1981년부터), 구 시행령 제60조 제5항, 구 법인세법 제25조 제5항(명목 여하에
+/-- 구법 제17조 제2항 제3호의2(접대비 관련 매입세액. 1980. 12. 13. 법률 제3273호로 신설되어 1981년 공급분부터만 쓴다), 구 시행령 제60조 제5항, 구 법인세법 제25조 제5항(명목 여하에
 불구하고). [법리] 2013두14887 s11·s12: 오로지 접대를 목적으로 취득했으면 자산으로 분류해 장부에 올렸어도 같다. -/
-def EntertainmentCost (w : World) : Prop := w.spentFor = some .entertainClients
+def EntertainmentCost (w : World) : Prop :=
+  (∃ y, w.supplyYear = some y ∧ 1981 ≤ y) ∧ w.spentFor = some .entertainClients
 
 /-- 구법 제17조 제2항 제2호, 구 시행령 제60조 제3항이 따르는 구 법인세법 시행령 제48조 제1항 제2호 가목: 특수관계(제87조 제1항,
 여기서는 제7호)에 있는 비출자 공동사업자는 직전 사업연도 매출액 비율에 의한 분담금액을 넘는 지출을 공제하지 못한다.
 2010. 2. 18. 대통령령 제22035호부터는 해당 사업연도를 고를 수 있으므로 그 전의 영에만 쓴다(1998. 12. 31. 제15970호의
 뒤. 2003년·2009년 판을 확인했다).
 [법리] 2016두57175 s16·s17: 매입세액에 준용할 때 분담의 기준이 되는 공동경비는 부가가치세 과세대상 지출에 한정된다.
-공동행사비·공동구매비 등의 단서는 옮기지 않았다. -/
+공동행사비·공동구매비 등의 단서와, 2007. 2. 28.~2008. 2. 21. 공동광고선전비를 따로 정한 제3호는 옮기지 않았다. -/
 def JointCostExcess (w : World) : Prop :=
   w.jointTie = some .groupAffiliate ∧ w.jointByEquity = some false ∧
     (∃ n, w.citDecreeBefore = some n ∧ 15970 < n ∧ n ≤ 22035) ∧ w.excessOver = some .taxablePrior
 
 /-- [법리] 2016두39849 s15·s19: 수입재화의 공급시기는 수입신고수리일이고, 수입세금계산서의 '납부 연월일'은 납세의무자가
 자신의 명의로 부가가치세를 낸 날이다. 그 날이 수입신고수리일과 같은 과세기간에 있지 않으면 사실과 다른 세금계산서다.
-다른 사람 명의의 납부는, 뒤에 기납부세액으로 처리되었어도 당초부터 낸 것이 되지 않는다. "특별한 사정이 없는 한"이다. -/
+다른 사람 명의의 납부는, 뒤에 기납부세액으로 처리되었어도 당초부터 낸 것이 되지 않는다. "특별한 사정이 없는 한"이다.
+납세의무자를 착오로 잘못 신고해 발급된 수정수입세금계산서(s18)는 다르므로 착오 기재 예외를 뺀다. -/
 def ImportVatMismatch (w : World) : Prop :=
-  w.imported = some true ∧ w.importVatPaidIn = some .other ∧
+  w.imported = some true ∧ ¬ MistakeExcused w ∧ w.importVatPaidIn = some .other ∧
     ∃ p q, w.lastImportPeriod = some p ∧ w.ownCreditPeriod = some q ∧ p < q
 
 /-- [법리] 2002두1717 s7·s8: 같은 거래에는 세금계산서 하나만 교부할 수 있고, 다시 교부한 것은 수정세금계산서의 요건을 갖추지
 않으면 효력이 없다. 그 요건은 구 시행령 제59조(1994. 12. 31. 대통령령 제14471호부터): 과세표준과 세액을 경정해 통지하기 전의
-교부. 공급가액이 늘거나 준 경우의 단서는 뺀다. -/
+교부. 공급가액이 늘거나 준 경우(단서)와 2007. 2. 28. 대통령령 제19892호부터의 환입·해제·내국신용장 등은 경정 뒤에도 교부할 수 있어 뺀다. -/
 def DuplicateInvoice (w : World) : Prop :=
-  w.earlierInvoiceStands = some true ∧ w.afterDisallowance = some true ∧ w.amountAdjusted ≠ some true
+  w.earlierInvoiceStands = some true ∧ w.afterDisallowance = some true ∧ w.otherAmendReason ≠ some true
 
 /-- 구 시행령 제61조가 정하는 안분기준. 두 사업의 공급가액이 모두 있으면 제1항, 어느 하나라도 없으면 제4항 각 호의 순서다.
 건물의 예정면적을 구분할 수 있으면 제3호가 앞선다(제4항 단서, 1995. 12. 30. 개정). 제2호·제3호로 내려가는 경우는 사실이
@@ -350,9 +349,10 @@ def SmallExemptShare (w : World) : Prop :=
 /-- 과세사업과 면세사업을 겸영하고 공통매입세액의 실지 귀속을 구분할 수 없어 구 시행령 제61조로 안분하며, 적용한 안분기준이
 그 조항의 것과 같다. 면세사업의 몫은 공제하지 않는다. [법리] 이 조항은 예시가 아니라 법규명령이라 현저히 불합리한
 특별한 사정이 없으면 다른 방법으로 안분하지 못한다(2010두4810, 2007두18017, 95누13319).
-면세 비율이 100분의 5 미만이어서 전액 공제하는 경우(제3항, `SmallExemptShare`)는 뺀다. 여기서는 기준만 정한다. -/
+면세 비율이 100분의 5 미만인 경우(제3항 제1호, `SmallExemptShare`)는 뺀다. 제3항 제2호(소액)·제3호와 제5항의 특례는 옮기지 않았다.
+여기서는 기준만 정한다. -/
 def ApportionedBy (w : World) : Prop :=
-  w.runsTaxable = some true ∧ w.runsExempt = some true ∧ w.indivisible ∧ ¬ SmallExemptShare w ∧
+  w.runsTaxable = some true ∧ w.runsExempt = some true ∧ w.indivisible ∧ w.unitExemptUnder5 ≠ some true ∧
     ∃ b, lawfulBase w = some b ∧ w.appliedBase = some b
 
 /-- 부가가치세 과세대상인 수입인가. 시설을 이용하게 한 대가는 용역 공급의 대가다(구법 제1조·제7조).
@@ -363,7 +363,8 @@ def TaxedRevenue : Revenue → Bool
   | .gamblingNet => false
 
 /-- 과세대상인 수입과 아닌 수입이 함께 있는 사업에 공통으로 쓰인 매입세액: 구 시행령 제61조를 준용해 안분하고 비과세사업의 몫은
-공제하지 않는다. [법리] 2013두19875 s11(2009두16268), 2004두13288 s9. 안분기준은 정하지 않는다. -/
+공제하지 않는다. [법리] 2013두19875 s11(2009두16268), 2004두13288 s9. 안분기준은 정하지 않고, 비과세 몫이 작을 때 제3항을
+준용하는지도 말하지 않는다. -/
 def MixedNonTaxable (w : World) : Prop :=
   w.indivisible ∧ (∃ r ∈ w.revenues, TaxedRevenue r = true) ∧ (∃ r ∈ w.revenues, TaxedRevenue r = false)
 
@@ -374,31 +375,23 @@ def MixedNonTaxable (w : World) : Prop :=
 def BorrowedNumber (w : World) : Prop :=
   w.numberInOtherName = some true ∧ w.vatFiledUnderIt = some true ∧ w.ownAccount
 
-/-- 재화의 공급은 계약상·법률상 원인에 의한 인도 또는 양도이므로(구법 제6조 제1항), 매매계약의 매수인으로서 인도받은 자가
-공급받은 자다. 공동매수인은 각자의 부담 부분만큼 공급받는다. -/
-def BuyerReceived (w : World) : Prop :=
-  w.contractBuyer = some true ∧ w.deliveredToBuyer = some true ∧ w.ownShareOnly = some true
-
-/-- 공급시기가 되기 전에 세금계산서를 교부하면 그 교부하는 때가 공급시기다(구법 제9조 제3항). 2004. 1. 1.부터는 대가를 받을 것을
-요구하므로(법률 제7007호) 2003년 제2기까지 교부한 것에만 쓴다. -/
-def EarlyIssued (w : World) : Prop :=
-  w.issuedBeforeDelivery = some true ∧ ∃ p, w.issuedPeriod = some p ∧ w.writtenPeriod = some p ∧ p ≤ 20032
-
-/-- 공급받는 자의 기재와 공급시기가 모두 사실과 다르지 않다. -/
-def BuyerInvoice (w : World) : Prop := BuyerReceived w ∧ EarlyIssued w
-
 section Tests
 
 /-- 아무것도 모르는 세계에서는 더한 규칙 가운데 어느 것도 서지 않는다. -/
 example : ¬ WrongUsablePeriod World.base ∧ ¬ WrongImportOffice World.base ∧ ¬ WrongRentalOffice World.base ∧
     ¬ EntertainmentCost World.base ∧ ¬ JointCostExcess World.base ∧ ¬ ImportVatMismatch World.base ∧
     ¬ DuplicateInvoice World.base ∧ ¬ ApportionedBy World.base ∧ ¬ MixedNonTaxable World.base ∧
-    ¬ SmallExemptShare World.base ∧ ¬ BorrowedNumber World.base ∧ ¬ BuyerInvoice World.base := by
+    ¬ SmallExemptShare World.base ∧ ¬ BorrowedNumber World.base := by
   simp [WrongUsablePeriod, WrongImportOffice, WrongRentalOffice, EntertainmentCost, JointCostExcess, ImportVatMismatch,
-    DuplicateInvoice, ApportionedBy, MixedNonTaxable, SmallExemptShare, BorrowedNumber, BuyerInvoice, BuyerReceived, World.base]
+    DuplicateInvoice, ApportionedBy, MixedNonTaxable, SmallExemptShare, BorrowedNumber, World.base]
 
 /-- 같은 과세기간에 넘겨받아 썼으면 공급시기 불일치가 아니다. -/
 example : ¬ WrongUsablePeriod { World.base with noMovement := some true, usablePeriod := some 19932, writtenPeriod := some 19932 } := by
+  simp [WrongUsablePeriod]
+
+/-- 중간지급조건부 등 공급시기를 따로 정한 거래에는 쓰지 않는다. -/
+example : ¬ WrongUsablePeriod { World.base with noMovement := some true, specialTiming := some true,
+                                                 usablePeriod := some 19932, writtenPeriod := some 19942 } := by
   simp [WrongUsablePeriod]
 
 /-- 계약·대금은 번호가 적힌 사업장이 하고 사용만 다른 사업장이 했으면(2007두4896의 모양) 수입자를 정하지 않는다. -/
@@ -411,9 +404,9 @@ example : ¬ WrongImportOffice
 example : ¬ WrongRentalOffice { World.base with sameProprietor := some true, rentalSite := some .second, numberOffice := some .main } := by
   simp [WrongRentalOffice]
 
-/-- 접대 목적이면 자산으로 올렸어도 같고, 다른 목적이면 서지 않는다. -/
-example (b : Bool) : EntertainmentCost { World.base with spentFor := some .entertainClients, bookedAsAsset := some b } := rfl
-example : ¬ EntertainmentCost { World.base with spentFor := some .otherPurpose, bookedAsAsset := some true } := by
+/-- 다른 목적이거나 제3호의2가 생기기 전이면 서지 않는다. -/
+example : ¬ EntertainmentCost { World.base with supplyYear := some 2009, spentFor := some .otherPurpose } ∧
+    ¬ EntertainmentCost { World.base with supplyYear := some 1980, spentFor := some .entertainClients } := by
   simp [EntertainmentCost]
 
 /-- 2010. 2. 18. 개정 뒤의 영이거나 해당 사업연도 기준의 초과분이면 서지 않는다. -/
@@ -429,9 +422,9 @@ example : ¬ ImportVatMismatch
                       lastImportPeriod := some 20131, ownCreditPeriod := some 20132 } := by
   simp [ImportVatMismatch]
 
-/-- 경정·통지 전에 다시 교부했거나 공급가액이 바뀌어 교부했으면 이중 교부로 보지 않는다. -/
+/-- 경정·통지 전에 다시 교부했거나 공급가액 증감 등 다른 수정사유로 교부했으면 이중 교부로 보지 않는다. -/
 example : ¬ DuplicateInvoice { World.base with earlierInvoiceStands := some true, afterDisallowance := some false } ∧
-    ¬ DuplicateInvoice { World.base with earlierInvoiceStands := some true, afterDisallowance := some true, amountAdjusted := some true } := by
+    ¬ DuplicateInvoice { World.base with earlierInvoiceStands := some true, afterDisallowance := some true, otherAmendReason := some true } := by
   simp [DuplicateInvoice]
 
 /-- 두 사업의 공급가액이 모두 있으면 매입가액이나 면적으로 안분한 것은 맞지 않는다. 한쪽이 없으면 공급가액으로 안분하지 못한다. -/
@@ -440,10 +433,12 @@ private def mixed (b : Bool) (a : ApportionBase) : World :=
                     separatePurchases := some true, appliedBase := some a }
 example : ApportionedBy (mixed true .supply) ∧ ¬ ApportionedBy (mixed true .purchases) ∧ ¬ ApportionedBy (mixed true .expectedArea) ∧
     ApportionedBy (mixed false .purchases) ∧ ¬ ApportionedBy (mixed false .supply) := by
-  simp [ApportionedBy, SmallExemptShare, lawfulBase, mixed, World.base]
+  simp [ApportionedBy, lawfulBase, mixed, World.base]
 
-/-- 전액 공제하는 경우와 안분해 면세 몫을 빼는 경우는 함께 서지 않는다. 미리 교부한 세금계산서는 공급시기 불일치가 아니다. -/
-example (w : World) : ¬ (SmallExemptShare w ∧ ApportionedBy w) := fun ⟨h, a⟩ => a.2.2.2.1 h
+/-- 전액 공제하는 경우와 안분해 면세 몫을 빼는 경우는 함께 서지 않는다(사업 전체의 비율이 100분의 5 미만인 경우도 같다). 미리 교부한 세금계산서는 공급시기 불일치가 아니다. -/
+example (w : World) : ¬ (SmallExemptShare w ∧ ApportionedBy w) := fun ⟨h, a⟩ => a.2.2.2.1 h.2.2.2.2.1
+example : ¬ ApportionedBy { mixed true .supply with unitExemptUnder5 := some true } := by
+  simp [ApportionedBy]
 example : ¬ WrongUsablePeriod { World.base with noMovement := some true, usablePeriod := some 19942, writtenPeriod := some 19932 } := by
   simp [WrongUsablePeriod]
 
@@ -465,13 +460,9 @@ example : SmallExemptShare (small true 21304) ∧ ¬ SmallExemptShare (small fal
 example : ¬ BorrowedNumber { World.base with numberInOtherName := some true, vatFiledUnderIt := some true } := by
   simp [BorrowedNumber, World.base]
 
-/-- 2004년부터는 미리 교부했다는 것만으로 교부한 때가 공급시기가 되지 않는다. -/
-example : ¬ EarlyIssued { World.base with issuedBeforeDelivery := some true, issuedPeriod := some 20041, writtenPeriod := some 20041 } := by
-  simp [EarlyIssued]
-
 /-- 넘겨받아 쓴 때를 공급시기로 옮기면 기존 규칙(`WrongPeriod`)과 같은 결론이다. -/
 example (w : World) (h : WrongUsablePeriod w) (hs : ∀ s, w.usablePeriod = some s → w.supplyPeriod = some s) : WrongPeriod w := by
-  obtain ⟨_, s, v, h1, h2, h3⟩ := h
+  obtain ⟨_, _, s, v, h1, h2, h3⟩ := h
   exact Or.inr (Or.inr ⟨s, v, hs s h1, h2, Nat.ne_of_lt h3⟩)
 
 end Tests

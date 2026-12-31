@@ -122,13 +122,33 @@
     "src": "s14",
     "quote": "위 수금수수료도 원고의 부가가치세과세표준에 포함된다고 판단한 것은 정당하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s14",
+     "quote": "출고가격과 대리점 이익을 합한 소비자 가격에 수금수수료를 가산한 금액으로 판매하고",
+     "prop": "w.agreedInPrice = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "다만 그 대금의 수금은 소외 회사가 대행하여 주고 있는 사실을 확정한 후 위 수금수수료",
+     "prop": "w.item = .keptByCollector",
+     "note": "수금수수료는 본사가 직접 수금해 자기 수입으로 하는 금액이다(s13, s14 끝의 \"위 수금수수료를 수입한 후\")."
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "doctrines_used": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "\"약정한 값을 냈다\"(agreedPrice)로 적으면 다툼이 된 배제가 없다는 답이 항목 선택에 숨어, 다툼이 된 판단 없이 성립한다. 본사가 직접 걷어 가져간 수금수수료가 대리점의 대가인지를 가르는 규칙이 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "collectorFee"
+   ],
+   "same_case_doctrine": [
+    "collectorFee"
+   ],
+   "goal": "Included w",
+   "note": "법리(s9, s13)는 이 판결이 적용 판단(s14)과 따로 일반론으로 말한 것이다.",
+   "proof": "simp only [Included, hf.f2]\nexact Or.inl hf.f1",
+   "model": "item := .keptByCollector\nagreedInPrice := some true"
   }
  ]
 }

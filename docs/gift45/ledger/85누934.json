@@ -145,16 +145,27 @@
      "src": "s9",
      "quote": "1983.5.6 그 명의로 소유권이전의 본등기를 마쳤는 바",
      "prop": "w.regDate = some 19830506"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "채권자들의 채권을 담보할 목적으로 채무자 소유의 이 사건 건물의 소유명의가 채권자대표인 원고 앞으로 이전된 것",
+     "prop": "w.securityTransfer = true",
+     "note": "원심이 확정한 사실이다(s9의 대여·가등기·본등기, s10의 '그 채권을 담보하기 위하여 위와 같은 등기를 경료한 것'). 대법원이 '원심이 확정한 바와 같이'(s12)라며 받아들였다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 채권 담보 목적으로 채무자 소유 건물의 소유명의가 채권자대표인 원고 앞으로 이전된 것이면 채권자들은 소유권(지분권)이 아니라 담보권을 가질 뿐이어서 제32조의2가 적용될 여지가 없다고 했다(s13~s15). 규칙에는 양도담보를 적용에서 빼는 법리가 없다(rules_notes.md '가져오지 않은 것'). 법원은 다른 채권자들이 실질소유자가 아니라고 했을 뿐 실제소유자가 명의자인 원고와 같다고 하지는 않았으므로(원심은 원고도 실질소유자가 아니라고 했다, s10~s11) ¬ w.ownerDiffers로 받을 수 없다.",
-   "model": "regDate := some 19830506\nasset := .building\nrecord := .landRegistry",
-   "note": "s9~s11은 원심 확정사실·판단의 소개이고 대법원이 '원심이 확정한 바와 같이'(s12)라며 받아들였다. 피고가 다른 채권자 20인을 실질소유자로 인정한 것은 과세관청의 평가라 전제로 쓰지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "security_transfer"
+   ],
+   "status": "proved",
+   "model": "regDate := some 19830506\nasset := .building\nrecord := .landRegistry\nsecurityTransfer := true",
+   "note": "s9~s11은 원심 확정사실·판단의 소개이고 대법원이 '원심이 확정한 바와 같이'(s12)라며 받아들였다. 피고가 다른 채권자 20인을 실질소유자로 인정한 것은 과세관청의 평가라 전제로 쓰지 않았다. 같은 건물의 다른 채권자대표에 관한 86누517이 같은 법리를 말한다. 등기가 담보 목적이었다는 원심 확정 사실에서 규칙으로 나온다.",
+   "same_case_doctrine": [
+    "security_transfer"
+   ],
+   "goal": "SecurityOnly w",
+   "proof": "exact ⟨Or.inr hf.f3, hf.f6⟩"
   }
  ]
 }

@@ -121,16 +121,33 @@
     {
      "name": "f1",
      "src": "s15",
+     "quote": "원고의 이 사건 각 수입 주류에 관한 납세신고일자가 2008. 8. 22.부터 2009. 1. 9.까지이고",
+     "prop": "w.customsDecl = some 20090109",
+     "note": "납세신고가 여럿이라 가장 늦은 날을 옮겼다(필드의 뜻). 가장 늦은 신고분의 기간이 지났으면 나머지도 지났다."
+    },
+    {
+     "name": "f2",
+     "src": "s15",
      "quote": "2011. 3. 11.에야 경정청구를 한 사실",
      "prop": "w.claimDate = some 20110311"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "피고가 2011. 4. 5. 그 경정청구를 거부하는 회신을 한 사실",
+     "prop": "w.refused = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 수입 주류의 주세에 대한 경정청구에는 국세기본법 제45조의2 제1항의 3년이 아니라 구 관세법 제38조의3 제2항의 '최초로 납세신고를 한 날부터 2년'이 적용된다고 하고(s13), 납세신고일(2008. 8. 22.~2009. 1. 9.)부터 2년이 지난 2011. 3. 11. 청구라서 부적법하다고 했다. 규칙의 OrdinaryTimely는 국세기본법 제45조의2 제1항의 기간(법정신고기한이 지난 후 1~5년)만 담고 있고 관세법 특례(국세기본법 제3조 제2항, 구 관세법 제4조 제1항)는 없다. 법원이 말한 '2년이 경과'는 관세법상 기간의 도과라서 ¬ OrdinaryTimely w(국세기본법상 기간 도과)로 옮기면 구절보다 더 말하게 되어 판단 전제로도 받지 않았다.",
-   "model": "claimDate := some 20110311",
-   "note": "f1의 출처 s15는 원심의 사실인정을 소개하는 문장이고 대법원이 s16에서 그대로 수긍했다. 납세신고일자는 '2008. 8. 22.부터 2009. 1. 9.까지'의 범위로만 적혀 있고 World에 납세신고일(관세법상 기산일) 필드가 없어 옮기지 않았다. 이를 법정신고기한(due)으로 옮기면 규칙은 3년 안이라고 계산하게 되어 법원과 반대가 된다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "customsDecl := some 20090109\nclaimDate := some 20110311\nrefused := some true",
+   "note": "s15는 원심의 사실인정을 소개하는 문장이고 대법원이 s16에서 그대로 수긍했다. 2년은 구 관세법 제38조의3 제2항의 문언으로 계산했고, 기간이 지난 청구의 거부가 거부처분이 아니라는 것은 2012두27183의 법리다.",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "RefusalNotDisposition w",
+   "proof": "exact ⟨hf.f3, Or.inr ⟨_, _, hf.f1, hf.f2, by decide, by decide, by decide⟩⟩",
+   "doctrines_used": [
+    "no_right_no_disposition"
+   ]
   }
  ]
 }

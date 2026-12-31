@@ -147,7 +147,7 @@
    "set": "validation",
    "old_expect": "liable",
    "old_note": "농지 외 부동산을 상속한 경우 상속등기를 마쳤는지를 따질 것 없이 취득세 납세의무가 성립한다고 하였다. 상속인들이 피상속인으로부터 매수인에게 직접 이전등기를 해주었어도 상속에 따른 납세의무가 성립함을 전제로 하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s19",
@@ -165,14 +165,28 @@
      "src": "s19",
      "quote": "상속을 원인으로",
      "prop": "w.cause = .inheritance"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "2013. 3. 28. 사망하였다",
+     "prop": "w.date = 20130328",
+     "note": "상속 개시일이다"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "지상 4층 다세대주택(이하 ‘이 사건 부동산’이라고 한다)",
+     "prop": "w.farmland = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "subject := .property\ncause := .inheritance",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 등기하지 않은 상속 취득에 적용할 세율이다. 세율 조문이 규칙에 없고, 상속 취득의 성립만 증명하면 다툼 없이 성립한다.",
-   "same_case_doctrine": []
+   "model": "subject := .property\ncause := .inheritance\ndate := 20130328\nfarmland := some false",
+   "same_case_doctrine": [],
+   "goal": "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, fun h => h.1 hf.f2⟩",
+   "note": "다툰 세율(등기를 마치지 않은 상속에도 1천분의 28인가, 중과기준세율 특례가 적용되는가)만 증명했다. 1가구 1주택 특례(제15조 제1항 제2호)는 다투어지지 않았고 말하지 않는다."
   }
  ]
 }

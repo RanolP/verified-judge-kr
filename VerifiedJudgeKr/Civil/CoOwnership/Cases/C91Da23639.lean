@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s13] 원문: "자신의 공유지분에 해당하는 보증금액의 지급을 피고에게 구할 수는 없다"
 
-**미증명** (rule_gap): 쟁점은 부당이득·불법행위의 성립이 아니라 반환 범위다. 법원은 차임 상당액은 구할 수 있어도 보증금 자체의 지분 비율 상당액은 구할 수 없다고 했다. UnjustGain은 차임 상당 이득의 반환 요건만 담고, 반환의 대상이 보증금인지 차임인지는 규칙과 어휘에 없다. ¬ UnjustGain은 법원이 차임 상당액에 관하여 인정한 바와 반대되는 말이어서 목표로 쓸 수 없다.
+이 판결이 스스로 세운 법리로 증명함: deposit_not_gain
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 6/7 지분을, 피고가 1/7 지분을 각 소유하고 있는" -/
   f1 : w.claimantCoOwner = some true
@@ -35,6 +35,17 @@ structure Findings (w : World) : Prop where
   f3 : w.party = some .coOwner
   /-- [s8] 원문: "피고가 1/7 지분을" -/
   f4 : w.backingShare = some (.frac 1 7)
+  /-- [s8] 원문: "지하실 부분을 소외 2에게 보증금 800만원에 각 임대하여 보증금을 각 수령한 사실" -/
+  f5 : w.leasedByParty = some true
+  /-- [s8] 원문: "피고가 원고의 동의없이" -/
+  f6 : w.leaseConsented = some false
+  /-- [s10] 원문: "위 임대차보증금 중 원고의 지분비율에 상응하는 부분인 금 2,400만원(2,800 X 6/7)을 부당이득반환 또는 불법행위로 인한 손해배상으로서 지급할 의무가 있다는 점" -/
+  f7 : w.moneySought = some .depositShare
+
+theorem holding (w : World) (hf : Findings w) : DepositBarred w := by
+  exact ⟨hf.f1, hf.f3, hf.f5, hf.f6, hf.f7⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +53,13 @@ def model : World :=
     claimantCoOwner := some true
     claimantShare := some (.frac 6 7)
     party := some .coOwner
-    backingShare := some (.frac 1 7) }
+    backingShare := some (.frac 1 7)
+    leasedByParty := some true
+    leaseConsented := some false
+    moneySought := some .depositShare }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

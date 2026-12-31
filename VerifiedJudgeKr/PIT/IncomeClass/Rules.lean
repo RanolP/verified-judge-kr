@@ -277,21 +277,9 @@ def BeyondPerformance : Prop :=
   w.payment = some .delayDamages ∨
   (w.payment = some .terminationSettlement ∧ w.beyondPerformanceLoss ∧ ¬ ReturnedWithinPaid w)
 
-/-- 이자의 성질을 가진 돈. [법리] 96누16315 s13: 수탁보증인의 구상권에 속하는 법정이자는 이자의 일종으로서
-채무불이행으로 인한 손해배상과 성격을 달리한다(민법 제425조 제2항·제441조 제2항도 "면책된 날 이후의 법정이자"를
-"손해배상"과 나누어 적는다). 변제기 이내의 약정이자와 채권·예금의 이자도 같다. -/
-def InterestNature : Prop :=
-  w.payment = some .statutoryInterest ∨ w.payment = some .agreedInterestWithinMaturity ∨
-  w.payment = some .bondOrDepositInterest
-
 /-- 위약 또는 해약으로 받는 위약금·배상금. 구 법 제25조 제1항 제9호·구 시행령 제49조 제3항(1975~1995),
 법 제21조 제1항 제10호·시행령 제41조 제3항(이후 제7항·제8항). -/
 def ContractDamages : Prop := w.era.isSome = true ∧ PropertyContract w ∧ BeyondPerformance w
-
-/-- 이자의 성질을 가진 돈은 위약금·배상금이 아니다. -/
-theorem not_damages_of_interest (h : InterestNature w) : ¬ ContractDamages w := by
-  intro ⟨_, _, hb⟩
-  rcases h with h | h | h <;> rcases hb with hb | ⟨hb, _⟩ <;> simp [h] at hb
 
 /-- 퇴직 전에 부여받은 주식매수선택권을 퇴직 후 행사해 얻은 이익.
 법 제21조 제1항 제22호(법률 제6292호, 2001. 1. 1. ~).

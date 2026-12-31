@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
 [s11] 원문: "감액경정청구 당시 주장하지 아니하였던 사항도 그 거부처분 취소소송에서 새로이 주장할 수 있다고 할 것이니"
 
-**미증명** (rule_gap): 이 쟁점은 감액경정청구 거부처분 취소소송의 심판 대상 범위(청구 때 주장하지 않은 위법사유를 소송에서 새로 주장할 수 있는가)다. 규칙은 경정청구의 적법 요건(청구권자·대상·기간·사유)만 담고 있고 심판 대상에 관한 명제가 없다. 법원은 청구권자·기간 등 적법 요건을 판단하지 않았고, 기한 내 신고 여부·법정신고기한·청구일을 말하는 인정사실 구절도 없다(s10의 요건 서술은 법령 내용이다).
+이 판결이 스스로 세운 법리로 증명함: new_plea
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "이 사건 거부처분 취소소송" -/
+  f1 : w.refusalSuit = some true
+  /-- [s8] 원문: "이 사건 거부처분 당시까지 원고가 주장하지 아니한 상속재산가액 산정의 위법 여부" -/
+  f2 : w.plea = some .notRaisedAtClaim
   /-- [s8] 원문: "원고들은 이 사건 감액경정청구를 하면서" -/
-  f1 : w.subject = .tax
+  f3 : w.subject = .tax
+
+theorem holding (w : World) (hf : Findings w) : PleaOpen w := by
+  exact ⟨hf.f1, Or.inl hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    refusalSuit := some true
+    plea := some .notRaisedAtClaim
     subject := .tax }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -103,15 +103,15 @@
     },
     {
      "name": "f3",
-     "src": "s9",
-     "quote": "상환 당시의 현재가치할인차금 미상각잔액 12,362,314,739원",
-     "prop": "w.markdownLeft = some 12362314739"
+     "src": "s10",
+     "quote": "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액",
+     "prop": "w.markdownGap = true"
     },
     {
      "name": "f4",
      "src": "s9",
-     "quote": "상환함으로써 그 채무를 모두 정산한 다음 법인세법상 그 채무의 상환에 따른 소득금액을 계산함에 있어",
-     "prop": "w.repaidIn = true"
+     "quote": "원고는 2001. 1. 9.경 서울은행과 합의하여 2001. 1. 11. 이후의 잔여 정리채무 합계액 45,192,536,037원에 관하여 연 11.75%의 할인율을 적용한 현재가치 평가액 28,244,555,283원을 2001. 7. 28.까지 상환함으로써 그 채무를 모두 정산",
+     "prop": "∃ d, w.repaidOn = some d ∧ 20010109 ≤ d ∧ d ≤ 20010728"
     }
    ],
    "assessments": [],
@@ -120,12 +120,12 @@
     "src": "s11",
     "quote": "피고의 상고이유의 주장은 이유 있다"
    },
-   "model": "disp := true\nmarkdown := some .gaapPresentValue\nmarkdownLeft := some 12362314739\nrepaidIn := true",
+   "model": "disp := true\nmarkdown := some .gaapPresentValue\nmarkdownGap := true\nrepaidOn := some 20010728",
    "same_case_doctrine": [
     "markdownIgnored"
    ],
    "goal": "UpheldX w",
-   "proof": "exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid hf.f2 ⟨_, hf.f3⟩ hf.f4)⟩",
+   "proof": "obtain ⟨d, hd, h1, _⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 hf.f3 hd (Nat.le_trans (by decide) h1))⟩",
    "doctrines_used": [
     "markdownIgnored"
    ],

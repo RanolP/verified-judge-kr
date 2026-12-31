@@ -199,6 +199,12 @@
      "src": "s15",
      "quote": "사건)을 병합, 심리하고",
      "prop": "w.consolidated = some true"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.laterCoversAll = none",
+     "note": "검사의 취지를 사실로 인정한 구절이 없다. '추가 보충하는 취지라고 볼 것'(s23)은 법리의 결론이다."
     }
    ],
    "status": "proved",
@@ -220,7 +226,7 @@
     "joint_parts"
    ],
    "goal": "JointlyTriedParts w",
-   "proof": "exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4⟩"
+   "proof": "exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩"
   }
  ]
 }

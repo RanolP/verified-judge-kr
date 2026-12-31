@@ -210,8 +210,8 @@ structure World where
   docFacts : Bool
   /-- 처분서 밖에서 처분 전까지(사전통지, 조사, 협의, 신청 과정 등) 그 사유를 당사자에게 알렸다. -/
   toldBefore : Bool
-  /-- 행정청이 상대방에게 그 직에 부적격한 사유가 있다고 밝히면서 한 처분이다(`act = .nominationExclusion`일 때만 뜻이 있다). -/
-  unfitStated : Bool
+  /-- 행정청이 상대방을 그 직에 부적격하다고 판단해 배제했다. 그 사유를 밝혔는지와는 관계없다(`act = .nominationExclusion`일 때만 뜻이 있다). -/
+  unfitExcluded : Bool
   -- 방식
   /-- 처분을 알린 방법. -/
   medium : Medium
@@ -473,10 +473,10 @@ def ReasonOk (w : World) : Prop :=
 /-- 제23조를 어겼다. 거부처분에도 적용된다. -/
 def ReasonUnlawful (w : World) : Prop := Covered w ∧ ¬ ReasonExcused w ∧ ¬ ReasonOk w
 
-/-- [법리 nomination_reason, 2016두57564 s31~s34] 부적격사유를 밝혀 배제한 것이 아니라 부적격사유가 없는 총장 후보자들 가운데 다른 사람을 더 적합하다고
+/-- [법리 nomination_reason, 2016두57564 s31~s34] 부적격하다고 판단해 배제한 것이 아니라 부적격사유가 없는 총장 후보자들 가운데 다른 사람을 더 적합하다고
 보아 임용제청한 것이면, 임용제청 행위 자체에 그 평가 결과가 들어 있어 이유 제시 의무를 다한 것이다. 부적격하다고 보아 배제했으면
-그 사유를 구체적으로 제시해야 하므로 여기에 들지 않는다. -/
-def NominationReason (w : World) : Prop := w.act = .nominationExclusion ∧ w.unfitStated = false
+그 사유를 구체적으로 제시해야 하므로(s31) 밝히지 않았어도 여기에 들지 않는다. -/
+def NominationReason (w : World) : Prop := w.act = .nominationExclusion ∧ w.unfitExcluded = false
 
 /-- 총장 임용제청 제외까지 넣은 제23조 위반. `ReasonUnlawful`은 그 법리를 모르므로 `act = .nominationExclusion`에는 이것을 쓴다. -/
 def ReasonUnlawfulX (w : World) : Prop := ReasonUnlawful w ∧ ¬ NominationReason w
@@ -549,7 +549,7 @@ def World.base : World where
   docLaw := false
   docFacts := false
   toldBefore := false
-  unfitStated := true
+  unfitExcluded := true
   medium := .paper
   eConsent := false
   eApplied := false
@@ -740,11 +740,11 @@ example (w : World) (h1 : w.act = .dutyRelief) (h2 : w.subject = .civilService) 
 example : ¬ ExcludedSubject { World.base with act := .benefitWithdrawal, subject := .civilService } := by
   simp [ExcludedSubject, World.base]
 
-/-- 총장 임용제청 제외: 부적격하다고 밝혀 배제했으면 이유 제시를 따로 해야 한다. 다른 불이익처분에는 이 갈래가 없다. -/
+/-- 총장 임용제청 제외: 부적격하다고 보아 배제했으면 이유 제시를 따로 해야 한다. 다른 불이익처분에는 이 갈래가 없다. -/
 example : ReasonUnlawfulX { World.base with act := .nominationExclusion } :=
   ⟨⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, by simp [ReasonExcused, World.base],
     by simp [ReasonOk, World.base]⟩, by simp [NominationReason, World.base]⟩
-example : ReasonUnlawfulX { World.base with act := .statusLoss, unfitStated := false } :=
+example : ReasonUnlawfulX { World.base with act := .statusLoss, unfitExcluded := false } :=
   ⟨⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, by simp [ReasonExcused, World.base],
     by simp [ReasonOk, World.base]⟩, by simp [NominationReason]⟩
 

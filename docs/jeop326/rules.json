@@ -54,7 +54,8 @@
   "signatureCured",
   "sameIndictment",
   "protectionRevoked",
-  "splitByOther"
+  "splitByOther",
+  "laterCoversAll"
  ],
  "evaluative": [
   "relation",

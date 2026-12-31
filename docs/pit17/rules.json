@@ -11,17 +11,20 @@
    "DeemedDividend w",
    "Dividend w",
    "BonusExcluded w",
-   "CostUpheld w"
+   "CostUpheld w",
+   "KrwBasis w"
   ],
   "unlawful": [
-   "BonusIncluded w"
+   "BonusIncluded w",
+   "PartnershipExitIncome w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "BonusExcluded w",
   "BonusIncluded w",
-  "CostUpheld w"
+  "CostUpheld w",
+  "KrwBasis w"
  ],
  "conclusion_ko": {
   "lawful": "과세(쟁점에 관한 처분·원심)를 지지한다",
@@ -49,7 +52,9 @@
   "BonusIncluded",
   "ParValued",
   "MarketValued",
-  "CostUpheld"
+  "CostUpheld",
+  "PartnershipExitIncome",
+  "KrwBasis"
  ],
  "doctrines": {
   "recharacterize": {
@@ -123,6 +128,7 @@
   "legalize-kr kr/소득세법/법률.md 제26조 제1항 제5호(법률 제4281호 판)·제17조 제2항 제5호(제4803·5580호 판): 단서 재원(자본준비금·재평가적립금)의 초과배정분 의제배당",
   "legalize-kr kr/소득세법/법률.md 법률 제4281호 부칙 제6조 제1항: 제2호·제5호는 1991. 1. 1. 뒤 전입 결정분부터",
   "legalize-kr kr/소득세법/시행령.md 제50조(대통령령 제14083호 판)",
-  "legalize-kr kr/법인세법/시행령.md 제14조(대통령령 제16810호 판)"
+  "legalize-kr kr/법인세법/시행령.md 제14조(대통령령 제16810호 판)",
+  "legalize-kr kr/소득세법/법률.md 제17조 제1항 제6호의3(법률 제8144호, 2007. 1. 1. 시행): 출자공동사업자의 손익분배액"
  ]
 }

@@ -118,7 +118,7 @@ structure World where
   otherCharityBp : Nat
   sincereCharity : Prop           -- 수증 공익법인이 성실공익법인등(법 §16②)
   -- 2027-01 규칙 추가
-  noIncome : Prop := False        -- 소득금액을 계산하면 과세할 소득이 없어 소득세가 과세되지 않음(법률의 비과세·감면이 아님)
+  noIncome : Prop := False        -- 소득금액을 계산하면 과세할 소득이 없어 소득세가 과세되지 않음(비과세·감면인지는 IncomeTaxBar의 법리가 답한다)
 
 /-! ## 증여 -/
 

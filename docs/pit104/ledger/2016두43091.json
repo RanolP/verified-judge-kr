@@ -388,16 +388,71 @@
       "how": "undisturbed",
       "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
      }
+    },
+    {
+     "name": "f3",
+     "src": "b9",
+     "quote": "○○○○아파트(동, 호수 생략)(이하 ‘이 사건 주택’이라 한다)를 2009. 2. 20. 양도한 후",
+     "prop": "w.asset = .realEstate",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f4",
+     "src": "b9",
+     "quote": "○○○○아파트(동, 호수 생략)(이하 ‘이 사건 주택’이라 한다)를 2009. 2. 20. 양도한 후",
+     "prop": "w.housing = true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f5",
+     "src": "b21",
+     "quote": "2006. 5. 24.에는 소외 2 명의의, 2011. 11. 9.에는 원고 명의의 각 소유권이전등기가 경료되어 있다",
+     "prop": "w.nomineeHouse (20060524, 20111109)",
+     "note": "소외 2는 명의수탁자다(b25)",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f6",
+     "src": "b22",
+     "quote": "2004. 10. 26.에는 소외 3 명의의, 2011. 11. 15.에는 원고 명의의 각 소유권이전등기가 경료되어 있다",
+     "prop": "w.nomineeHouse (20041026, 20111115)",
+     "note": "소외 3은 명의수탁자다(b25)",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "양도일(2009. 2. 20.)은 제1심에서 채웠다. 다툼은 3자 간 등기명의신탁한 주택을 명의신탁자의 주택 수에 넣는지인데(s14~s22) 이 주택 수 산정 법리가 규칙에 없다. 주택 수를 사실로 적으면 다툼이 값에 숨으므로 적지 않았다.",
-   "model": "applied := .multiHouse 3\ntransferDate := some 20090220",
-   "note": "f1: '이 사건 조항'은 s13이 구 소득세법 제104조 제1항 제2의3호(1세대 3주택 이상 60%)와 시행령 제167조의3 제1항이라고 정의한다. 원고가 이 사건 각 주택을 매수하면서 등기명의만 명의수탁자 앞으로 하였다는 원심 인정(s10, s11에서 수긍)은 주택의 소유 귀속에 관한 것으로 World에 옮길 어휘가 없다(reg는 양도 자산의 취득 등기 상태로 미등기양도 쟁점의 어휘다).",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "원고가 이 사건 각 매매계약의 당사자로서 이 사건 각 주택을 매수하면서 등기명의만을 명의수탁자들 앞으로 하였고",
+     "prop": "w.trustorIsBuyer",
+     "note": "원심의 판단이고 s11이 수긍했다. 계약당사자 확정도 다툼의 하나였다"
+    }
+   ],
+   "doctrines_used": [
+    "nominee_house_count",
+    "trustor_contract_party"
+   ],
+   "status": "proved",
+   "model": "applied := .multiHouse 3\ntransferDate := some 20090220\nasset := .realEstate\nhousing := true\nnomineeHouse := fun _ => True\ntrustorIsBuyer := True",
+   "note": "네 채 가운데 두 채만으로 3주택이 되어 두 채의 사실만 옮겼다. 계약당사자가 원고라는 판단(다툼 하나)은 전제로 받았고, 명의신탁자의 주택 수에 넣는다는 결론은 규칙에서 끌어냈다.",
+   "same_case_doctrine": [
+    "nominee_house_count"
+   ],
+   "goal": "NomineeMultiHouse w 3",
+   "proof": "refine ⟨hf.f3, hf.f4, ha.a1, 20090220, 2, hf.f2, ⟨[(20060524, 20111109), (20041026, 20111115)], by decide, rfl, ?_⟩, Or.inl ⟨rfl, Or.inl ⟨by decide, by decide⟩⟩, by decide⟩\nintro x hx\nsimp only [List.mem_cons, List.mem_nil_iff, or_false] at hx\nrcases hx with rfl | rfl\n· exact ⟨hf.f5, by decide, by decide⟩\n· exact ⟨hf.f6, by decide, by decide⟩"
   }
  ],
  "lower_sources": [

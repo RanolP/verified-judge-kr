@@ -314,8 +314,8 @@
    "old_note": "이자 약정이 있으면 인정이자 불가. 약정이율이 현저히 낮다는 증명 없음.",
    "court_conclusion": "noDeny",
    "conclusion": {
-    "src": "s21",
-    "quote": "제9호 소정의 부당행위계산에 해당한다고도 볼 수 없다고 할 것이다"
+    "src": "s17",
+    "quote": "구 법인세법시행령 제47조의 규정을 적용할 수는 없다고 할 것이다"
    },
    "findings": [
     {
@@ -338,24 +338,27 @@
      "quote": "원고 회사는 그 출자자인 소외 세계기독교통일신령협회 유지재단과의 사이에 이 사건 공사도급계약을 체결함에 있어서",
      "prop": "∃ h : Holding, Tie.shareholder h ∈ w.tiesFromTaxpayer",
      "note": "지분율과 상장 여부는 판결문에 없다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s16",
-     "quote": "원고 회사가 특수관계자인 위 재단으로부터",
-     "prop": "Related w",
-     "note": "출자자의 지분율이 없어 특수관계를 사실에서 끌어내지 못하고 법원의 표현을 받았다."
+     "quote": "그 공사대금의 지급을 3개월 이상 지체할 때에는 단자회사의 금리를 가산하여 지급받는 것으로 약정하였다는 것이므로",
+     "prop": "w.interestAgreed = some true"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 이자 약정(지체 시 단자회사 금리 가산)이 있어 무상대여로 볼 수 없고, 약정이율이 경제적 합리성을 무시할 정도로 낮다는 점에 관한 과세관청의 주장·입증이 없다는 이유로 부인하지 않았다. 규칙에는 주장·입증책임이 없어 '시가보다 낮지 않다'거나 '경제적 합리성이 있다'는 전제를 얻을 수 없다(법원도 그렇게 인정하지는 않았다). s33의 '정당한 사유'는 증자소득공제 배제(가지급금) 쟁점의 판단이라 부당행위계산의 경제적 합리성 전제로 쓰지 않았다. 약정이율의 수치도 판결문에 없다.",
-   "model": "decreeBefore := some 13541\nform := .nonCollection\ntiesFromTaxpayer := [.shareholder {}]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨Or.inl ⟨.shareholder {}, by simp [model], ?_⟩⟩⟩\nsimp [TieQualifies, NotSmall, UnlistedSmallOff, Art2Off, decreeLacks, model, World.base]",
-   "same_case_doctrine": []
+   "assessments": [],
+   "doctrines_used": [
+    "old_art47_free_loan"
+   ],
+   "status": "proved",
+   "model": "decreeBefore := some 13541\nform := .nonCollection\ntiesFromTaxpayer := [.shareholder {}]\ninterestAgreed := some true",
+   "same_case_doctrine": [
+    "old_art47_free_loan"
+   ],
+   "goal": "Art47Inapplicable w",
+   "proof": "exact ⟨by simp [decreeLacks, hf.f1], Or.inr hf.f2, hf.f4⟩",
+   "consistent_proof": "refine ⟨rfl, rfl, ⟨{}, by simp [model]⟩, rfl⟩",
+   "note": "2027-01 규칙 추가: 법원의 첫째 이유(이자 약정이 있어 제47조의 인정이자 규정을 적용할 수 없다, s16·s17)만 증명한다(약한 목표). 둘째 이유(약정이율이 경제적 합리성을 무시할 정도로 낮다는 주장·입증이 없다, s18~s21)는 증명 부족 판단이라 증명하지 않는다."
   }
  ]
 }

@@ -215,21 +215,50 @@
      "src": "s21",
      "quote": "그 압류 및 추심명령을 받았다",
      "prop": "w.order = some .collect"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "이 사건 제2순위 근저당권에 기한 물상대위권을 행사하여",
+     "prop": "w.subrogation = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s23",
+     "quote": "청구채권 중 부대채권의 범위를 각각 해당 신청일 무렵까지의 확정금액으로 기재하였다",
+     "prop": "w.accessoryFixed = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s24",
+     "quote": "이에 따라 배당절차가 개시되었다",
+     "prop": "w.distributionOpened = some true"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "court_conclusion": "undetermined",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s31",
+     "quote": "원고가 신청일까지의 부대채권액만 배당받겠다는 의사를 명확하게 표시하였다는 등의 특별한 사정이 있다고 보기 어렵다",
+     "prop": "¬ w.accessoryWaived"
+    }
+   ],
+   "doctrines_used": [
+    "accessory_priority"
+   ],
+   "court_conclusion": "full_accessory",
    "conclusion": {
     "src": "s32",
     "quote": "원래 우선변제권을 행사할 수 있는 범위 내에서 원고가 구하는 바에 따라 우선배당을 받을 수 있다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "영역 밖: 다툰 것은 물상대위권을 행사한 저당권자가 배당기일까지의 부대채권을 우선배당받을 수 있는지다. 규칙은 배당을 다루지 않는다.",
-   "model": "order := some .collect\nfiled := some 20141118\nordered := some 20141204",
-   "note": "원고의 두 명령 가운데 제2순위 근저당권에 기한 것을 옮겼다(제1순위는 2014. 12. 11. 신청, 2014. 12. 15. 명령). 추심명령 사건이어서, 전부명령을 받았다는 뜻이 든 priority는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "filed := some 20141118\nordered := some 20141204\norder := some .collect\nsubrogation := some true\naccessoryFixed := some true\ndistributionOpened := some true",
+   "note": "제2순위 근저당권에 기한 명령을 옮겼다(제1순위는 2014. 12. 11. 신청, 2014. 12. 15. 명령). 근거는 이 판결의 일반 법리(s10)뿐이다. 예외인 특별한 사정이 없다는 것은 판단 전제로 받았다. 배당액은 말하지 않는다.",
+   "same_case_doctrine": [
+    "accessory_priority"
+   ],
+   "goal": "FullAccessoryPriority w",
+   "proof": "exact ⟨hf.f4, hf.f5, hf.f6, ha.a1⟩"
   }
  ]
 }

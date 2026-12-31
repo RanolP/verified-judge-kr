@@ -59,5 +59,5 @@
 
 ## 2027-01 규칙 추가
 - `Act.dutyRelief`(군인사법 제17조 제3항이 적용되는 장교의 보직해임)와 `ExcludedSubject`의 갈래: 2012두5756 s13·s14, 군인사법 제17조 제3항(2005. 3. 31. 신설), 시행령 제17조의5. 직위해제(2012두26180) 갈래와 같은 방식이다.
-- `Act.nominationExclusion`, `NominationReason`, `ReasonUnlawfulX`: 2016두57564 s31~s34. `ReasonOk`를 바꾸면 처분 종류를 말하지 않는 옛 증명이 깨져 따로 두었다. 총장 임용제청 제외에는 `ReasonUnlawful`이 아니라 `ReasonUnlawfulX`를 쓴다.
+- `Act.nominationExclusion`, `NominationReason`, `ReasonUnlawfulX`: 2016두57564 s31~s34. `ReasonOk`를 바꾸면 처분 종류를 말하지 않는 옛 증명이 깨져 따로 두었다. 총장 임용제청 제외에는 `ReasonUnlawful`이 아니라 `ReasonUnlawfulX`를 쓴다. 검토에서 `unfitStated`(밝혔는지)를 `unfitExcluded`(부적격하다고 보아 배제했는지)로 바꿨다: 부적격하다고 보고 밝히지 않은 배제까지 적법해지는 것을 막는다. 2016두57564-1은 그 조건을 목표에 남긴 약한 증명이다.
 사람이 볼 점: 두 규칙 모두 한 판결의 법리이고 처분의 종류에서 바로 결론이 나온다. 보직해임이 든 분야·종류의 분류를 전제로 받는 것이 결론에 가까운지 본다.

@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s9] 원문: "그 귀속이 분명하지 않다면 법인세법 제32조 제5항 및 그 시행령 제94조의 2 제1항에 의하여 대표자에 대한 상여로 소득처분이 되는 것이라고 할 것이다"
 
-**미증명** (rule_gap): 다툼은 무효인 차입으로 들어온 현금이 법인의 익금(수익)인지다. 규칙에 익금 판단 층이 없고, omittedBorrowing 장부 처리만으로 Outflowed가 성립해 다툼을 건드리지 않는다.
+이 판결이 스스로 세운 법리로 증명함: invalid_cause_income, omitted_borrowing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "부외부채의 상대계정인 현금이 소외 회사의 장부에 기장되지 아니한 이상" -/
   f1 : w.booking = some .omittedBorrowing
+  /-- [s8] 원문: "소외 회사의 차입금 또는 부금 명목으로 모두 약112억 상당을 교부받아" -/
+  f2 : w.borrowedInName = some true
+  /-- [s8] 원문: "상호신용금고법 제17조 소정의 제한과 절차를 위배하여" -/
+  f3 : w.causeBreached = some true
+
+theorem holding (w : World) (hf : Findings w) : RevenueDespiteBreach w ∧ BookingOutflow w := by
+  exact ⟨⟨⟨hf.f2, hf.f1⟩, hf.f3⟩, Or.inr (Or.inl hf.f1)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    booking := some .omittedBorrowing }
+    booking := some .omittedBorrowing
+    borrowedInName := some true
+    causeBreached := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

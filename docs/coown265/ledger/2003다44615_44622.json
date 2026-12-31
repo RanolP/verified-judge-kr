@@ -97,14 +97,36 @@
     "src": "s12",
     "quote": "항소를 제기한 피고들만을 당사자로 취급하여 심리판단한 원심의 조치는 민사소송법 제67조에 정하여진 필수적 공동소송의 심판에 관한 법령위반의 위법이 있고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "공유물분할청구소송에서 공동소송인 중 항소를 제기한 피고들만을 당사자로 취급하여",
+     "prop": "w.partitionAction = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "피고(반소원고, 이하 '피고'라고 한다)들 중에서 피고들만이 항소를 제기하고, 제1심 공동피고(선정당사자) 37은 항소를 제기하지 아니하자",
+     "prop": "w.allAppealed = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고들과 피고들만을 당사자로 취급하여",
+     "prop": "w.nonAppellantsTried = some false"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 w.allParties = some false는 분할의 소에 공유자가 당사자로 빠진 경우다. 이 판결의 사안은 공동피고 한 사람이 항소하지 않자 항소심이 그를 빼고 심판한 것이고, 소에서 공유자가 빠졌다고 인정하지 않았다. 필수적 공동소송에서 일부의 상소가 전원에게 효력을 미친다는 법리는 규칙에 없다. PartitionBarred로 증명하면 분할청구 자체가 막힌다는 다른 결론이 된다.",
-   "note": "분할청구의 당부는 판단하지 않고 본소 부분을 파기환송했다. denied는 원심의 심판 방식이 위법하다는 뜻이다. 멸실회복등기의 추정력(s7, s8)은 이 영역의 쟁점이 아니어서 넣지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "partial_appeal"
+   ],
+   "status": "proved",
+   "note": "이 판결이 참조로 든 68다414와 99다31124(원문 미확인)의 법리로 증명했다. 분할청구의 당부는 판단하지 않고 본소 부분을 파기환송했다. 멸실회복등기의 추정력(s7, s8)은 이 영역의 쟁점이 아니어서 넣지 않았다.",
+   "same_case_doctrine": [],
+   "goal": "AppealTrialUnlawful w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "model": "partitionAction := some true\nallAppealed := some false\nnonAppellantsTried := some false"
   }
  ]
 }

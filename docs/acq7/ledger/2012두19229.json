@@ -92,7 +92,7 @@
    "set": "calibration",
    "old_expect": "liable",
    "old_note": "소외 회사는 2006. 12. 29.부터 2007. 4. 19.까지 잔금을 지급하였고 허가(2009. 1. 8., 2009. 1. 30.) 또는 허가구역 해제(2009. 1. 30.)로 매매계약이 소급 유효하게 되었으므로 취득시기는 잔금지급일이다. 따라서 원고가 51%에서 81.08%로 주식을 추가 취득할 당시 회사는 이미 토지를 취득한 상태였는데, 허가 ",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s11",
@@ -104,14 +104,38 @@
      "src": "s8",
      "quote": "원고는 소외 회사의 발행주식",
      "prop": "w.subject = .shares"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "2006. 12. 29.부터 2007. 4. 19.까지 매도인에게 잔금 총 177,107,748,105원을 지급한 사실",
+     "prop": "w.corpPaidDay = some 20070419"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "2007. 10. 9. 추가로 22,260주를 취득하여",
+     "prop": "w.shareDay = some 20071009",
+     "note": "s9·s10은 2007. 10. 7.이라고도 적었다. 어느 날이든 잔금 지급 뒤다"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "2009. 1. 8.과 2009. 1. 30.에 토지거래계약허가를 받았고, 그 나머지 부분은 2009. 1. 30. 토지거래계약허가구역에서 해제된 사실",
+     "prop": "w.corpPermit = some .laterCured"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .shares",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 토지거래허가구역 토지를 법인이 언제 취득했는지(잔금지급일 대 허가일)이다. 규칙에 법인의 취득시기(허가의 소급효) 조문이 없고 corpHasProperty를 받으면 곧 결론이다. 이전 최고비율 사실도 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "permit_zone_time"
+   ],
+   "model": "subject := .shares\nshareDay := some 20071009\ncorpPaidDay := some 20070419\ncorpPermit := some .laterCured",
+   "same_case_doctrine": [
+    "permit_zone_time"
+   ],
+   "goal": "CorpHeldAtShareDay w",
+   "proof": "exact ⟨⟨20070419, 20071009, hf.f2, hf.f3, by decide⟩, Or.inr hf.f4⟩",
+   "note": "다툰 쟁점(지분을 더 취득할 때 법인이 이미 토지를 취득한 상태였는가)만 증명했다. 이전 최고 지분율이 판결문에 없어 간주취득 전체는 말하지 않는다."
   }
  ]
 }

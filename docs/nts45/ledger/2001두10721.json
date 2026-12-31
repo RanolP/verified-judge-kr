@@ -93,18 +93,15 @@
    "doctrines_used": [
     "carryback"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원고는 제45조의2 제2항(후발적 사유)에 따라 결손금 소급공제 환급을 구한다고 주장했고(s7), 법원은 제45조의2의 경정청구 전체가 그 환급에는 적용되지 않는다고 했다(s8). 규칙은 이 법리를 제1항의 청구 대상(SubjectCovered)에만 담고 있고 제2항(SubsequentOk)에는 청구 대상 요건이 없어, 제2항 청구가 부적법하다는 결론(¬ SubsequentOk w, ¬ Lawful w)을 끌어낼 수 없다. 제2항의 청구권자·사유·기간에 관한 인정사실도 판결문에 없다. 제45조의2의 청구 대상이 아니라는 점(¬ SubjectCovered w)만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ SubjectCovered w",
-    "proof": "simp [SubjectCovered, hf.f1]"
-   },
+   "status": "proved",
    "model": "subject := .lossCarryback",
-   "note": "s7은 원고가 원심에서 그런 취지로 주장했음을 이 법원이 기록에서 확인한 문장이다. 청구로 구하는 것이 무엇인지(subject)는 그 구절에서 옮겼다. 옛 결론(denied)과 같다.",
+   "note": "s7은 원고가 원심에서 그런 취지로 주장했음을 이 법원이 기록에서 확인한 문장이다. 청구로 구하는 것이 무엇인지(subject)는 그 구절에서 옮겼다. 제45조의2 전체가 이 환급에 적용되지 않는다는 이 판결 자신의 법리(s8)로 증명했다. 제2항의 청구권자·사유·기간은 판단하지 않았다.",
    "same_case_doctrine": [
     "carryback"
-   ]
+   ],
+   "assessments": [],
+   "goal": "¬ ClaimUnderArticle w",
+   "proof": "exact not_claim_of_not_subject w (by simp [SubjectCovered, hf.f1])"
   }
  ]
 }

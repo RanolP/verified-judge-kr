@@ -64,14 +64,6 @@ inductive SaleCost
   | commission
   deriving Repr, DecidableEq
 
-/-- 연불 매입에서 매매대금을 정한 방법(사실). -/
-inductive PriceTerm
-  /-- 계약서에 금액을 적었다. -/
-  | amount
-  /-- 계약일을 기준으로 한 감정가액을 매매대금으로 하기로 했다. -/
-  | appraisalAtContract
-  deriving Repr, DecidableEq
-
 /-- 부채의 장부가액을 줄인 근거(사실). -/
 inductive Markdown
   /-- 기업회계기준에 따른 현재가치 평가. -/
@@ -169,7 +161,8 @@ structure World where
   -- 2027-01 규칙 추가에서 더한 원자 사실. 기본값은 모름(판결문이 말하지 않음)이다.
   /-- 문제된 사업연도의 이름: "1998 사업연도"의 연도 또는 "제100기"의 기수. 기간이 아니다. -/
   yName : Option Nat
-  /-- 익금·손금·자산을 처음에 잘못 계상한 사업연도의 이름(`yName`과 같은 방식의 이름). -/
+  /-- 익금이나 자산이 아닌 것을 장부나 신고에 넣은(과대 계상한 익금, 가공의 채권) 사업연도의 이름(`yName`과 같은 방식의 이름).
+  뒤 사업연도에 속할 익금·손금을 앞당겨 넣은 것은 여기에 옮기지 않는다. 그것은 뒤 사업연도에 속할 수 있다. -/
   errorName : Option Nat
   /-- 임차인이 빌린 토지에 건물을 신축해 쓰다가 임대차기간이 끝나면 그 소유권을 임대인에게 무상으로 이전하기로 한 임대차다. -/
   groundLease : Bool
@@ -183,57 +176,51 @@ structure World where
   saleRevenueIn : Option Bool
   /-- 할부판매한 대금의 회수기일이 이 사업연도에 오지 않았다. -/
   installmentNotDue : Bool
-  /-- 매입 계약에서 확정된 매입가액(원). -/
+  /-- 매입 계약에서 확정된 매입가액(원). 매매대금에서 공제하기로 한 부분은 뺀다. -/
   priceFixed : Option Nat
-  /-- 선급금을 준 상품을 공급받지 못했다. -/
+  /-- 선급금에 상당하는 상품을 공급받지 못했다(선급금을 실제로 주었는지는 말하지 않는다). -/
   notSupplied : Bool
   /-- 사업연도 말의 재고여서 인도하지 않은 제품이다. -/
   endStock : Bool
   /-- 거래처와 제품의 종류·규격·수량을 정하지 않아, 출하요구가 있어야 제품이 특정된다. -/
   unspecified : Bool
-  /-- 피합병법인의 주주로서 가지고 있던 주식에 갈음해 합병법인의 주식을 받았다. -/
-  mergerSwap : Bool
+  /-- 피합병법인의 주주로서 가지고 있던 주식에 갈음해 합병법인의 주식을 받은 합병의 날. -/
+  mergerSwapOn : Option Date
   /-- 합병구주의 취득가액(원). -/
   swapOldCost : Option Nat
   /-- 받은 합병신주의 수. -/
   swapShares : Option Nat
   /-- 합병신주의 1주당 시가(원). -/
   swapPrice : Option Nat
-  /-- 지급할 액수가 정해진 날(임금 인상 등). -/
-  amountFixedOn : Option Date
+  /-- 일정 기간의 근로에 대해 주는 상여금의 액수가 정해진 날(임금 인상 등). 다른 비용에는 쓰지 않는다. -/
+  bonusFixedOn : Option Date
   /-- 대금 지급이 장래의 조건에 달린 권리에서, 그 사업연도 안에 조건이 이루어졌는지. -/
   conditionMet : Option Bool
   /-- 기업회계에서 비용·부채로 잡았으나 세무조정에서 손금불산입(유보)한 부채다. -/
   retainedLiability : Bool
   /-- 그 부채가 이 사업연도에 한 사업양도로 장부에서 없어졌다. -/
   goneByTransfer : Bool
-  /-- 사채할인발행차금 가운데 이 사업연도 이후로 안분할 금액이다. -/
+  /-- 사채할인발행차금이고, 그 사채의 상환기간에 이 사업연도가 들어 있다. -/
   bondDiscountIn : Bool
   /-- 상환한 부채의 장부가액을 상환 전에 줄인 근거. -/
   markdown : Option Markdown
-  /-- 상환 때까지 상각하지 않고 남은 평가차액(원). -/
-  markdownLeft : Option Nat
-  /-- 그 부채를 이 사업연도에 상환했다. -/
-  repaidIn : Bool
+  /-- 상환 때까지 상각하지 않고 남은 평가차액이 평가 전 장부가액과 상환액의 차액에 해당한다(그만큼 덜 갚고 정산했다). -/
+  markdownGap : Bool
+  /-- 이 사업연도에 그 부채를 상환해 모두 정산한 날. -/
+  repaidOn : Option Date
   /-- 배당한 회사가 유동화전문회사다. -/
   spcPayer : Bool
   /-- 자산유동화계획·정관이 유동화증권의 원리금을 모두 상환한 뒤에 배당금을 지급하도록 정했다. -/
   payReserved : Bool
   /-- 배당을 받을 자가 법인세를 내는 법인이다. -/
   corpReceiver : Bool
-  /-- 주식을 연불조건으로 사면서 매매대금을 정한 방법. -/
-  priceTerm : Option PriceTerm
-  /-- 매매대금과 따로, 나중에 낼 대금에 일정률의 이자를 붙여 지급하기로 약정했다. -/
-  separateInterest : Bool
-  /-- 이 사업연도의 기간에 대한 그 약정 이자를 실제로 지급했다. -/
-  interestPaidIn : Bool
   /-- 계약이 해제된 사정. -/
   cancelGround : Option CancelGround
   /-- 해제된 계약의 종류. -/
   cancelContract : Option CancelContract
-  /-- 다른 사업연도의 것인데 이 사업연도 익금에 넣은 금액(원). -/
+  /-- 다른 사업연도의 것인데 이 사업연도 익금에 넣은 금액(원). 다른 사업연도의 것이라는 부분은 법원의 판단이므로 판단 전제로 받는다. -/
   wrongYearIncome : Option Nat
-  /-- 다른 사업연도의 것인데 이 사업연도 손금에 넣은 금액(원). -/
+  /-- 다른 사업연도의 것인데 이 사업연도 손금에 넣은 금액(원). 위와 같다. -/
   wrongYearCost : Option Nat
   /-- [평가] 경상적·반복적 상품판매계약의 해제를, 기업회계의 기준이나 관행에 따라 해제일이 속한 사업연도에서 차감하는 방식으로
   신고해 왔다. -/
@@ -284,24 +271,21 @@ def World.base : World where
   notSupplied := false
   endStock := false
   unspecified := false
-  mergerSwap := false
+  mergerSwapOn := none
   swapOldCost := none
   swapShares := none
   swapPrice := none
-  amountFixedOn := none
+  bonusFixedOn := none
   conditionMet := none
   retainedLiability := false
   goneByTransfer := false
   bondDiscountIn := false
   markdown := none
-  markdownLeft := none
-  repaidIn := false
+  markdownGap := false
+  repaidOn := none
   spcPayer := false
   payReserved := false
   corpReceiver := false
-  priceTerm := none
-  separateInterest := false
-  interestPaidIn := false
   cancelGround := none
   cancelContract := none
   wrongYearIncome := none
@@ -445,14 +429,16 @@ inductive InRule (w : World) : Prop
   /-- [법리 retainedReversal, 2017두169 s24] 기업회계의 부채를 손금불산입(유보)했다가 사업양도로 그 부채가 없어지면
   그 사업연도에 손금산입하면서 부(-)의 유보로 조정한다. -/
   | retainedReversal (hr : w.retainedLiability = true) (hg : w.goneByTransfer = true) : InRule w
-  /-- 구 시행령 제38조②6호(사채할인발행차금은 사채발행기간 안의 매 사업연도에 균등액을 상각). 1989 사업연도부터 1998 사업연도까지로
-  한정한다(대통령령 제12565호·제13803호에서 문언을 확인했다). 앞 사업연도에 더 많이 손금산입한 것이 있어도 줄지 않는다. -/
-  | bondDiscount (hb : w.bondDiscountIn = true) (hv : NameIn w 1989 1998) : InRule w
+  /-- 구 시행령 제38조②6호(사채할인발행차금은 사채발행기간 안의 매 사업연도에 균등액을 상각하여야 한다). 1994. 12. 31. 대통령령
+  제14468호가 이 호를 없앴고 1995. 1. 1. 이후 개시하는 사업연도분부터 적용하므로(부칙 제2조) 1989~1994 사업연도로 한정한다.
+  조문은 앞 사업연도에 더 많이 손금산입한 것이 있는 경우를 따로 정하지 않는다. -/
+  | bondDiscount (hb : w.bondDiscountIn = true) (hv : NameIn w 1989 1994) : InRule w
   /-- 법 제42조①(1999~)과 [법리 markdownIgnored, 2007두19683 s8, 2013두25344]: 기업회계기준에 따른 현재가치 평가로 부채의 장부가액을
-  줄였어도 법인세에서는 평가 전 가액이 장부가액이다. 그 부채를 상환하면 남은 평가차액은 상환한 사업연도의 익금이다.
+  줄였어도 법인세에서는 평가 전 가액이 장부가액이다. 그 부채를 평가 전 장부가액보다 적게 갚고 정산하면 그 차액에 해당하는 남은 평가차액은
+  상환한 사업연도의 익금이다. 평가 전 장부가액을 모두 갚았으면 이익이 없으므로 들지 않는다.
   제42조① 단서가 드는 평가(`listed`)는 들지 않는다. -/
-  | markdownRepaid (hm : w.markdown = some .gaapPresentValue) (ha : ∃ a, w.markdownLeft = some a)
-      (hr : w.repaidIn = true) : InRule w
+  | markdownRepaid (d) (hm : w.markdown = some .gaapPresentValue) (ha : w.markdownGap = true)
+      (hr : w.repaidOn = some d) (hv : 19990101 ≤ d) : InRule w
   /-- 시행령 제70조②와 소득세법 시행령 제46조(잉여금처분 배당은 처분결의일), [법리 spcDividend, 2012두16299 s16]: 유동화전문회사가
   유동화증권을 모두 상환한 뒤 배당금을 지급하도록 정관 등에 정했어도 수입시기는 처분결의일이다.
   예외(대손금으로 처리할 수 없는 납세자 등 특별한 사정)에 들지 않도록 받는 자를 법인으로 한정한다. 시행령 제70조② 단서
@@ -460,16 +446,12 @@ inductive InRule (w : World) : Prop
   | spcDividend (d) (hi : w.item = .dividend) (hs : w.spcPayer = true) (hp : w.payReserved = true)
       (hc : w.corpReceiver = true) (h : w.resolved = some d) (hy : InYear w d)
       (hv : FyFrom w 19990101) (hu : FyBefore w 20060101) : InRule w
-  /-- [법리 creditPriceInterest, 85누937·86누292·91누117] 주식을 연불조건으로 사면서 매매대금과 따로 일정률의 이자를 지급하기로 하고
-  실제로 지급한 이자는 취득원가가 아니라 당해 사업연도의 비용이다. 매매대금은 계약에서 정해져 있어야 한다: 금액을 적었거나,
-  계약일 기준 감정가액으로 하기로 했으면(92누13622 s19) 된다. -/
-  | creditPriceInterest (hi : w.item = .interestExpense) (hp : ∃ p, w.priceTerm = some p)
-      (hs : w.separateInterest = true) (hd : w.interestPaidIn = true) : InRule w
 
 /-- [법리 rescission, 2012두10611 s13·s14, 2016두60201 s8·s9] 해제권의 행사나 부득이한 사유로 계약이 해제되면 원칙적으로 당초 사업연도의
 소득에서 빠진다. 예외는 둘이다. (1) 해제일이 속하는 사업연도에서 조정하도록 따로 정한 경우: 작업진행률 손익은 시행령 제69조③이
 2012. 1. 1. 이후 개시하는 사업연도 분의 과세에 적용된다. (2) 경상적·반복적 상품판매계약의 해제를 기업회계의 기준이나 관행에 따라
-해제일 사업연도에서 차감해 신고해 온 경우. 아파트 등의 분양계약은 (2)의 상품판매계약이 아니다(2016두60201 s33). -/
+해제일 사업연도에서 차감해 신고해 온 경우. 아파트 등의 분양계약에는 (2)의 기준이나 관행이 있다고 볼 수 없다(2017두38119, 2016두60201 s33).
+작업진행률 조항이 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분에만 적용된다는 것도 두 판결이 같다. -/
 def Rescinded (w : World) : Prop :=
   (∃ d, w.cancelled = some d) ∧ (w.cancelGround = some .breach ∨ w.cancelGround = some .unavoidable) ∧
     (w.item ≠ .progress ∨ FyBefore w 20120101) ∧
@@ -479,12 +461,12 @@ def Rescinded (w : World) : Prop :=
 inductive OutRule (w : World) : Prop
   | rescinded (h : Rescinded w) : OutRule w
   /-- 시행령 제68조①1호("판매로 인한 익금 및 손금"은 인도한 날)와 [법리 matchedCommission, 89누5744 s10, 2008두12320 s26]: 판매에 대응하는
-  비용은 그 판매가 아직 매출로 잡히지 않은 사업연도의 손금이 아니다. -/
-  | saleNotRecognized (hc : ∃ c, w.saleCost = some c) (hr : w.saleRevenueIn = some false) : OutRule w
+  비용인 판매수수료는 그 판매가 아직 매출로 잡히지 않은 사업연도의 손금이 아니다. -/
+  | saleNotRecognized (hc : w.saleCost = some .commission) (hr : w.saleRevenueIn = some false) : OutRule w
   /-- 구법 제17조⑥(~1994 사업연도): 할부판매는 각 사업연도에 회수하였거나 회수할 금액과 이에 대응하는 비용을 그 사업연도에 넣는다.
-  회수기일이 오지 않은 매출에 대응하는 비용은 그 사업연도의 손금이 아니다. [법리 matchedCommission]. 1974년 전의 문언은 확인하지 않아
+  회수기일이 오지 않은 매출에 대응하는 판매수수료는 그 사업연도의 손금이 아니다. [법리 matchedCommission]. 1974년 전의 문언은 확인하지 않아
   1975 사업연도부터로 한정한다. -/
-  | installmentNotDue (hc : ∃ c, w.saleCost = some c) (hn : w.installmentNotDue = true) (hv : NameIn w 1975 1994) :
+  | installmentNotDue (hc : w.saleCost = some .commission) (hn : w.installmentNotDue = true) (hv : NameIn w 1975 1994) :
       OutRule w
   /-- [법리 notSupplied, 2007두1439 s17] 상품을 사려고 선급금을 주었으나 상품을 공급받지 못했으면 그 상품의 판매 수익이 없고
   이에 대응하는 매입가액도 생기지 않는다. -/
@@ -498,12 +480,12 @@ inductive OutRule (w : World) : Prop
   가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다. -/
   | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) : OutRule w
   /-- [법리 mergerSwap, 2008두2330 s13~s15] 합병으로 합병구주가 합병신주로 바뀐 때 신주의 시가가 구주의 취득가액에 못 미쳐도
-  그 차액은 평가차손일 뿐 손금이 아니다. -/
-  | mergerSwap (c k p) (hm : w.mergerSwap = true) (hc : w.swapOldCost = some c) (hk : w.swapShares = some k)
+  그 차액은 평가차손일 뿐 손금이 아니다. 근거가 전부 개정 전 구 법인세법에 손금산입 규정이 없다는 것도 들므로 1998. 12. 31.까지의 합병에만 쓴다. -/
+  | mergerSwap (d c k p) (hm : w.mergerSwapOn = some d) (hv : d < 19990101) (hc : w.swapOldCost = some c) (hk : w.swapShares = some k)
       (hp : w.swapPrice = some p) (hlt : k * p < c) : OutRule w
-  /-- 구법 제17조①("손금이 확정된 날")과 [법리 accruedBonus, 88누6412 s15]: 사업연도 안에 액수가 정해지지 않은 상여금 등은 경과한 기간의
+  /-- 구법 제17조①("손금이 확정된 날")과 [법리 accruedBonus, 88누6412 s15]: 사업연도 안에 액수가 정해지지 않은 상여금은 경과한 기간의
   몫이라도 그 사업연도의 손금이 아니다. -/
-  | amountLater (d) (hi : w.item = .cost) (h : w.amountFixedOn = some d) (he : ∃ e, w.yEnd = some e ∧ e < d) : OutRule w
+  | amountLater (d) (hi : w.item = .cost) (h : w.bonusFixedOn = some d) (he : ∃ e, w.yEnd = some e ∧ e < d) : OutRule w
   /-- [법리 exercisableYear, 73누113, 91누1684 s11] 익금은 법률상 권리를 행사할 수 있게 된 사업연도에 속한다. 장래의 조건에 달린 대금은
   조건이 이루어지지 않은 사업연도의 익금이 아니다(민법 제147조①). -/
   | conditionPending (hi : w.item = .asset ∨ w.item = .claim) (h : w.conditionMet = some false) : OutRule w

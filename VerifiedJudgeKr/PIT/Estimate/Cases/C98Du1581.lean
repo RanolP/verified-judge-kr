@@ -21,9 +21,33 @@ namespace I1
 
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지한다
 [s9] 원문: "실지조사방법에 의하였음에도 불구하고"
-
-**미증명** (rule_gap): 납세자가 확인서로 확인한 금액에 따른 과세는, 조사공무원이 비율로 산출한 것이라도 실지조사라는 일반 법리 문장이 없다. "실지조사방법에 의하였다"는 결론이다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "피고들은 위 확인서와 매출누락명세서 등에 기재된 수입금액을 근거로 기장 누락된 수입금액을 확정·합산하여" -/
+  f1 : w.revenueByConfirmation = true
+  /-- [s9] 원문: "원고가 확인서(을 제5호증의 3)와 매출누락명세서(을 제5호증의 4)로써 그 월별 수입금액을 확인해 주었으며" -/
+  f2 : w.confirmationItemized = true
+  /-- [s9] 원문: "원고 스스로 작성한 확인서 등에 근거하여" -/
+  f3 : w.confirmationOwn = true
+
+theorem holding (w : World) (hf : Findings w) : ConfirmationAudit w := by
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    revenueByConfirmation := true
+    confirmationItemized := true
+    confirmationOwn := true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

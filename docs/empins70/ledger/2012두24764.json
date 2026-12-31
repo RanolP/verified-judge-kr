@@ -197,7 +197,7 @@
    ],
    "assessments": [],
    "goal": "NoGround w",
-   "proof": "simp only [NoGround, hf.f7]\nexact Or.inl (Or.inl (by simp [Entitled, hf.f6, hf.f1]))"
+   "proof": "simp only [NoGround, hf.f7]\nexact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f6⟩))))"
   }
  ]
 }

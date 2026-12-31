@@ -75,14 +75,6 @@ inductive ShareOrigin
   | giftFunded
   deriving Repr, DecidableEq
 
-/-- 전환사채등을 판 자가 그것을 발행법인으로부터 취득한 목적으로 법원이 인정한 것(사실). -/
-inductive SellerPurpose
-  /-- 투자수익을 얻을 목적으로 취득했다(제3자에게 취득시키려 했다는 인정은 없다). -/
-  | investment
-  /-- 발행법인을 위해 제3자에게 청약을 권유하여 취득시킬 목적으로 취득했다. -/
-  | placement
-  deriving Repr, DecidableEq
-
 /-- 최대주주등으로부터 받은 주식의 대가(사실). -/
 inductive AcqFor
   /-- 증여(대가 없음). -/
@@ -104,9 +96,10 @@ inductive Office
 inductive IncomeTaxState
   /-- 소득세가 부과되었다. -/
   | imposed
-  /-- 과세소득은 있으나 법률이 비과세·감면한다. -/
+  /-- 과세할 소득이 있는데 법률이 비과세·감면한다. -/
   | exempted
-  /-- 소득금액을 계산하면 과세할 소득이 없어 과세되지 않았다. -/
+  /-- 소득금액을 계산하면 과세할 소득이 없어 과세되지 않았다. 이것이 비과세·감면이 아니라는 것은 사실이 아니라 `IncomeTaxBar`에 담은
+  2015두3096의 법리다. -/
   | noIncome
   deriving Repr, DecidableEq
 
@@ -217,8 +210,6 @@ structure World where
   -- 2027-01 규칙 추가
   /-- [평가] 법리가 남겨 둔 '특별한 사정'이 있다. 규칙은 이것이 없다고 정하지 않고 목표에 남긴다. -/
   exceptional : Prop := False
-  /-- 전환사채등을 판 자가 그것을 취득한 목적(법원의 인정). -/
-  sellerPurpose : Option SellerPurpose := none
   /-- 신주 인수를 포기한 자가 그 신주를 발행한 법인에 출자한 비율의 하한(%). -/
   forfeiterPct : Option Nat := none
   /-- 신주를 인수한 자가 그 발행 법인에서 가진 지위. -/
@@ -229,6 +220,8 @@ structure World where
   art41Before : Option Date := none
   /-- 납입일 전에, 실권주를 배정받은 자가 신주인수권증서를 교부받았다(영 제29조 제4항 괄호). -/
   certBefore : Prop := False
+  /-- 처분에 적용한 영 제29조가 이 날(공포일)의 개정 전의 것이다. -/
+  decree29Before : Option Date := none
   /-- 최대주주등에게서 받은 주식의 대가. -/
   acqFor : Option AcqFor := none
   -- 제45조의3 (특수관계법인과의 거래)
@@ -240,6 +233,9 @@ structure World where
   holdingBp : Option Nat := none
   /-- 수혜법인의 사업연도 매출액 가운데 그 상대방인 국내 법인에 대한 매출액의 비율(1/100 %). -/
   relatedSalesBp : Option Nat := none
+  /-- [평가] 매출 상대방이 영 제34조의2 제3항 단서(제23591호 판)가 특수관계법인에서 뺀 법인이다(수혜법인이 100분의 50 이상 출자한 법인과
+  그 자회사, 지주회사인 수혜법인의 자·손자회사, 다른 상호출자제한기업집단의 소속 기업). 규칙은 이것이 없다고 정하지 않고 목표에 남긴다. -/
+  counterpartyExcluded : Prop := False
   /-- 과세받은 사람이 매출 상대방 법인에 출자한 비율의 하한(%). -/
   takerPctInRelated : Option Nat := none
   -- 이익을 준 쪽과 받은 쪽
@@ -387,13 +383,8 @@ def ListingNewShare (w : World) : Prop :=
 def CauseOk (w : World) : Prop :=
   w.basis = some .reorg ∨ w.basis = some .useService → ¬ (¬ w.related ∧ w.justCause)
 
-/-- [법리: underwriter_purpose] 인수인은 발행법인을 위해 제3자에게 취득의 청약을 권유하여 취득시킬 목적으로 취득하는 자다.
-그런 목적 없이 투자 목적으로 취득한 자는 특별한 사정이 없는 한 인수인이 아니다(2017두49560, 구 자본시장법 제9조 제11·12항). -/
-def InvestorSeller (w : World) : Prop := w.sellerPurpose = some .investment ∧ ¬ w.exceptional
-
 /-- 법 제40조 제1항 제1호·제2호 (나)목의 취득 경로: 발행법인으로부터 취득했거나 인수인으로부터 취득했다. -/
-def UnderwriterRoute (w : World) : Prop :=
-  w.acquiredFromIssuer = some true ∨ (w.sellerUnderwriter ∧ ¬ InvestorSeller w)
+def UnderwriterRoute (w : World) : Prop := w.acquiredFromIssuer = some true ∨ w.sellerUnderwriter
 
 /-- (나)목을 근거로 한 과세는 그 취득 경로를 요구한다. -/
 def ConvertibleRouteOk (w : World) : Prop :=
@@ -403,13 +394,7 @@ theorem not_underwriterRoute_of {w : World} (h : w.acquiredFromIssuer = some fal
     ¬ UnderwriterRoute w := by
   rintro (h' | h')
   · rw [h] at h'; cases h'
-  · exact hu h'.1
-
-theorem not_underwriterRoute_of_investor {w : World} (h : w.acquiredFromIssuer = some false) (hi : InvestorSeller w) :
-    ¬ UnderwriterRoute w := by
-  rintro (h' | h')
-  · rw [h] at h'; cases h'
-  · exact h'.2 hi
+  · exact hu h'
 
 /-- 결손금이 없는 법인: 이월결손금이 없고, 사업연도 개시일부터 증여일까지의 손금이 익금을 넘지 않았다. [법리: loss_until_gift]
 2004. 1. 1.(완전포괄주의)부터 2013. 12. 31.까지의 증여분에만 쓴다(그 뒤에는 지배주주등이 지배하는 법인이 더해졌다). -/
@@ -488,9 +473,11 @@ def DeemedByRelief (w : World) : Prop :=
 
 /-- 증자 이익(법 제39조)을 셈하는 기준일은 주식대금 납입일이다. 영 제29조 제4항(제17828호, 2002. 12. 30.)의 문언이고, 그 전의 증자도 같다
 [법리: payment_date]. 예외는 납입일 전에 실권주를 배정받은 자가 신주인수권증서를 교부받은 때뿐이고, 주주가 아닌 자에 대한 직접
-배정에는 그 예외가 없다. 이사회 결의일이나 보호예수가 끝난 날은 기준일이 아니다. -/
+배정에는 그 예외가 없다. 이사회 결의일이나 보호예수가 끝난 날은 기준일이 아니다. 제26069호(2015. 2. 3.)부터는 상장법인이 주주에게 배정하는
+증자의 기준일이 권리락일로 바뀌었으므로, 제3자 직접 배정이 아니면 그 개정 전의 영을 적용한 처분에만 쓴다. -/
 def PaymentDateRight (w : World) : Prop :=
-  w.basis = some .capIncrease ∧ w.valBase = some .paymentDate ∧ (w.thirdPartyAllot = true ∨ ¬ w.certBefore)
+  w.basis = some .capIncrease ∧ w.valBase = some .paymentDate ∧
+    (w.thirdPartyAllot = true ∨ (¬ w.certBefore ∧ ∃ d, w.decree29Before = some d ∧ d ≤ 20150203))
 
 /-- [법리: labor_is_paid] 법 제41조의3 제1항의 '유상으로 취득한 경우'는 대가관계에 있는 반대급부의 이행으로 주식을 취득한
 경우다. 근로 제공의 대가로 받은 주식도 든다(2016두39726). -/
@@ -507,11 +494,12 @@ def IndirectDominant (w : World) : Prop :=
       (if d < 20130101 then 300 else 1000) < h
 
 /-- 법 제45조의3 제1항의 과세요건 가운데 이익의 액수를 뺀 것: 지배주주, 특수관계법인(지배주주가 30% 이상 출자한 법인), 정상거래비율
-30%를 넘는 매출(구 영 제34조의2 제4항). 과세제외매출액이 도입되기 전인 2012년 증여분에만 쓴다. 조문이 든 요건은 이것뿐이고
+30%를 넘는 매출(구 영 제34조의2 제4항). 상대방이 제3항 단서의 제외 법인이면 서지 않는다. 과세제외매출액이 도입되기 전인 2012년 증여분에만 쓴다. 조문이 든 요건은 이것뿐이고
 일방적인 이익 제공이나 변칙증여의 의도는 들어 있지 않다. 세후영업이익이 있는지, 이익이 얼마인지는 말하지 않는다. -/
 def RelatedSalesReqs (w : World) : Prop :=
   IndirectDominant w ∧ (∃ d, w.giftDate = some d ∧ d < 20130101) ∧
-    (∃ p, w.takerPctInRelated = some p ∧ 30 ≤ p) ∧ ∃ r, w.relatedSalesBp = some r ∧ 3000 < r
+    (∃ p, w.takerPctInRelated = some p ∧ 30 ≤ p) ∧ (∃ r, w.relatedSalesBp = some r ∧ 3000 < r) ∧
+    ¬ w.counterpartyExcluded
 
 /-- [법리: corp_not_holder] 법인은 그 주주와 구별되는 별개의 법적 주체이므로, 이익을 얻은 사람이 이익을 준 법인의 주주여도 증여자와 수증자가
 같다고 할 수 없다(자기증여가 아니다). 주식회사와 주주는 별개의 법인격이어서 동일인이 아니라는 일반 법리(2004도7027, 2011도5337)이고,
@@ -522,7 +510,8 @@ def NotSelfGift (w : World) : Prop :=
 
 /-- 구 법 제42조 제1항 제3호 전단·영 제31조의9(2004. 1. 1.~2015. 12. 31.): 전환사채등으로 주식을 전환·인수해 얻은 이익이 1억원 이상이면
 과세한다. 이익은 (전환 당시 주식가액 − 전환가액) × 주식 수다. 제40조에 따른 증여(취득 때 이미 특수관계 등이 있는 경우)는 제외되고,
-제3항은 특수관계인이 아닌 자 사이의 정당한 거래만 뺀다. 제40조의 요건은 이 조항의 요건이 아니다. [법리: art42_independent] -/
+제3항은 특수관계인이 아닌 자 사이의 정당한 거래만 빼는데, 특수관계는 전환할 때를 기준으로 본다[법리: relation_at_conversion].
+제40조의 요건은 이 조항의 요건이 아니다[법리: art42_independent]. -/
 def ConversionTaxed (w : World) : Prop :=
   w.basis = some .reorg ∧ w.cbConverted = true ∧ (∃ d, w.giftDate = some d ∧ 20040101 ≤ d ∧ d < 20160101) ∧
     ¬ w.relatedAtAcquisition ∧
@@ -578,12 +567,6 @@ structure Lawful (w : World) : Prop where
 
 /-! ## 시험(2027-01): 요건이 빠지면 결론이 서지 않는다 -/
 
-/-- 판 자의 취득 목적을 모르면 인수인이 아니라는 결론이 나오지 않는다. -/
-example : UnderwriterRoute { World.base with acquiredFromIssuer := some false, sellerUnderwriter := True } :=
-  Or.inr ⟨trivial, by simp [InvestorSeller, World.base]⟩
-/-- 특별한 사정이 있으면 투자 목적이어도 인수인일 수 있다. -/
-example : UnderwriterRoute { World.base with sellerPurpose := some .investment, sellerUnderwriter := True, exceptional := True } :=
-  Or.inr ⟨trivial, by simp [InvestorSeller, World.base]⟩
 /-- 출자비율이 29%면 특수관계인이 아니다. -/
 example : ¬ ForfeiterRelated { World.base with basis := some .capIncrease, forfeiterPct := some 29, takerOffice := some .director, resolvedOn := some 20181219 } := by
   rintro ⟨_, ⟨p, hp, h⟩, _⟩
@@ -597,12 +580,19 @@ example (w : World) (ha : w.valueBefore = some (-2440)) (hb : w.valueAfter = som
 /-- 이사회 결의일을 기준으로 셈한 것은 옳지 않다. -/
 example (w : World) (h : w.valBase = some .resolutionDate) : ¬ PaymentDateRight w := by
   rintro ⟨_, h', _⟩; rw [h] at h'; cases h'
+/-- 제3자 직접 배정이 아니면 2015년 개정 전의 영을 적용했다는 사실이 있어야 한다. -/
+example (w : World) (h : w.thirdPartyAllot = false) (h' : w.decree29Before = none) : ¬ PaymentDateRight w := by
+  rintro ⟨_, _, h1 | ⟨_, d, h2, _⟩⟩
+  · rw [h] at h1; cases h1
+  · rw [h'] at h2; cases h2
 /-- 증여로 받은 주식은 유상취득이 아니다. -/
 example (w : World) (h : w.acqFor = some .gift) : ¬ PaidAcquisition w := by
   rintro ⟨_, h' | h'⟩ <;> rw [h] at h' <;> cases h'
 /-- 매출 비율이 30%이면 넘지 않는다. -/
 example (w : World) (h : w.relatedSalesBp = some 3000) : ¬ RelatedSalesReqs w := by
-  rintro ⟨_, _, _, r, h', h2⟩; rw [h] at h'; cases h'; omega
+  rintro ⟨_, _, _, ⟨r, h', h2⟩, _⟩; rw [h] at h'; cases h'; omega
+/-- 상대방이 시행령이 뺀 법인이면 과세요건이 서지 않는다. -/
+example (w : World) (h : w.counterpartyExcluded) : ¬ RelatedSalesReqs w := fun h' => h'.2.2.2.2 h
 /-- 전환이익이 1억원에 못 미치면 제42조 제1항 제3호로 과세할 수 없다. -/
 example (w : World) (h1 : w.convMarket = some 1190) (h2 : w.convPrice = some 779) (h3 : w.convShares = some 200000) :
     ¬ ConversionTaxed w := by

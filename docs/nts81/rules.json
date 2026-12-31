@@ -14,7 +14,8 @@
    "SelectionDefect w",
    "CounterpartyDefect w",
    "WaitDefect w",
-   "NoticeDefect w"
+   "NoticeDefect w",
+   "ClawbackWaitDefect w"
   ],
   "lawful": [
    "¬ ReauditDefect w",
@@ -89,7 +90,12 @@
   "noticeThreshold",
   "NoticeTarget",
   "NoticeExcuse",
-  "NoticeDefect"
+  "NoticeDefect",
+  "monthDays",
+  "dayBefore",
+  "clawbackStart",
+  "clawbackEnd",
+  "ClawbackWaitDefect"
  ],
  "doctrines": {
   "reaudit_void": {
@@ -204,6 +210,12 @@
    "text": "과세처분은 과세전적부심사 결정이 있을 때까지만 유보하면 되고 결정의 송달까지는 아니다",
    "sources": [
     "2026두30542"
+   ]
+  },
+  "clawback_start": {
+   "text": "감면세액 추징의 기산일인 징수할 수 있는 사유가 발생한 날은 의무불이행이 있은 날이 아니라 과세관청이 징수절차에 나아갈 수 있게 된 날이다",
+   "sources": [
+    "2025두34254"
    ]
   }
  },

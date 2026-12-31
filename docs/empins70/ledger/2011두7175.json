@@ -864,7 +864,7 @@
    ],
    "assessments": [],
    "goal": "NoGround w",
-   "proof": "simp only [NoGround, hf.f4]\nexact Or.inl (Or.inr (Or.inr (Or.inr ⟨hf.f5, hf.f6⟩)))"
+   "proof": "simp only [NoGround, hf.f4]\nexact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6⟩))))"
   },
   {
    "id": "2011두7175-3",

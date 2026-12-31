@@ -25,19 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: settlement_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "제45조의5에 따라" -/
   f1 : w.basis = some .specificCorpDeemed
-  /-- [s12] 원문: "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며" -/
-  f2 : w.giftDate = some 20190517
   /-- [s12] 원문: "2019. 4. 10. 소외 1 회사에 이를 200억 원에 매도하고" -/
-  f3 : w.saleToCorp = true
+  f2 : w.saleToCorp = true
   /-- [s12] 원문: "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며" -/
-  f4 : w.settledOn = some 20190517
+  f3 : w.settledOn = some 20190517
 
 theorem holding (w : World) (hf : Findings w) : DeemedSaleDate w 20190517 := by
-  exact ⟨hf.f1, hf.f3, hf.f4, by decide, by decide⟩
+  exact ⟨hf.f1, hf.f2, hf.f3, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,12 +43,11 @@ theorem holding (w : World) (hf : Findings w) : DeemedSaleDate w 20190517 := by
 def model : World :=
   { World.base with
     basis := some .specificCorpDeemed
-    giftDate := some 20190517
     saleToCorp := true
     settledOn := some 20190517 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

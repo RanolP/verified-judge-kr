@@ -192,7 +192,7 @@
    "set": "calibration",
    "old_expect": "liable",
    "old_note": "원고 협동조합이 시공사와 도급계약을 체결하고 2003. 3. 12. 사용승인을 받은 건물 중 조합원 분양분에 대해 조합원들이 신축자금 일부를 제공하였다는 사정만으로 조합원이 원시취득한 것이 아니고, 제105조 제10항은 주택조합에만 적용되어 유추적용할 수 없으므로 원고가 원시취득하였다고 본 원심을 지지하여 상고기각.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s16",
@@ -210,14 +210,21 @@
      "src": "s14",
      "quote": "사용승인을 받은 사실",
      "prop": "w.usable"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "원고가 1991. 7. 10. 중소기업협동조합법에 의하여 설립인가를 받고 1991. 8. 1. 설립등기를 마친 협동조합으로서 법인인 사실",
+     "prop": "w.unionKind = some .smallBusinessCoop"
     }
    ],
    "assessments": [],
    "doctrines_used": [],
-   "model": "subject := .newBuilding\nusable := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 도급으로 신축한 건물의 조합원 분양분을 조합과 조합원 중 누가 원시취득했는지이다. 도급 신축의 원시취득자 귀속 법리(재료 제공, 규약·공사계약)가 규칙에 없고 builder는 곧 결론이다.",
-   "same_case_doctrine": []
+   "model": "subject := .newBuilding\nusable := True\nunionKind := some .smallBusinessCoop",
+   "same_case_doctrine": [],
+   "goal": "¬ DeemedMembers w",
+   "proof": "intro h\nhave h1 := h.1\nrw [hf.f3] at h1\ncases h1",
+   "note": "두 다툼 가운데 조합원 취득 간주(제105조 제10항)가 적용되지 않는다는 것만 증명했다. 도급 신축 건물의 원시취득자 확정은 규약·공사계약서를 살피는 판단이어서 말하지 않는다."
   }
  ]
 }

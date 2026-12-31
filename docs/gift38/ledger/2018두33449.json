@@ -253,9 +253,7 @@
    "old_expect": "unlawful",
    "old_note": "원심은 사모투자전문회사가 구 자본시장법상 인수인에 해당하고, 그렇지 않더라도 원고가 발행법인으로부터 직접 취득한 것과 다름없는 우회거래를 하였다고 보아 처분 중 정당세액 범위 내 부분이 적법하다고 하였다. 대법원은 사모투자전문회사가 인수수수료를 받지 않았고 투자수익을 얻으려는 투자자 지위에서 사채를 취득하였으므로 인수인이 아니며, 일련의 행위가 사업상 목적",
    "court_conclusion": "unlawful",
-   "doctrines_used": [
-    "underwriter_purpose"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s23",
     "quote": "인수인에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법"
@@ -264,37 +262,28 @@
     {
      "name": "f1",
      "src": "s22",
-     "quote": "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨",
+     "quote": "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨을 전제로 한 이 사건 처분",
      "prop": "w.basis = some .convertible"
     },
     {
      "name": "f2",
      "src": "s22",
-     "quote": "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨",
+     "quote": "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨을 전제로 한 이 사건 처분",
      "prop": "w.cbItemNa = true"
     },
     {
      "name": "f3",
      "src": "s16",
-     "quote": "이 사건 사모투자전문회사로부터 이 사건 신주인수권증권을 매수한",
+     "quote": "원고는 2012. 1. 11. 이 사건 사모투자전문회사로부터 이 사건 신주인수권증권을 매수",
      "prop": "w.acquiredFromIssuer = some false"
-    },
-    {
-     "name": "f4",
-     "src": "s18",
-     "quote": "웰크론한텍의 웰크론강원 경영권 인수에 참여하여 투자수익을 얻을 목적으로 이 사건 신주인수권부사채를 취득하였고",
-     "prop": "w.sellerPurpose = some .investment"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "basis := some .convertible\ncbItemNa := true\nacquiredFromIssuer := some false\nsellerPurpose := some .investment",
-   "same_case_doctrine": [
-    "underwriter_purpose"
-   ],
-   "goal": "w.exceptional ∨ ¬ Lawful w",
-   "proof": "by_cases he : w.exceptional\n· exact Or.inl he\n· exact Or.inr fun h => not_underwriterRoute_of_investor hf.f3 ⟨hf.f4, he⟩ (h.route hf.f1 hf.f2)",
-   "note": "판 자의 취득 목적은 대법원이 \"사실을 알 수 있다\"며 적은 인정사실(s13·s18)이다. \"인수인이 아니다\"(s21)는 받지 않았다. 법리가 남긴 \"특별한 사정이 없는 한\"은 목표에 남겼다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "인수인인지가 다툰 점이다. 인수인은 제3자에게 취득시킬 목적으로 취득한 자를 말하므로(2017두49560 s24, 이 판결 s12), 그런 목적 없이 투자 목적으로 취득했다는 것(s18·s21)은 다툰 평가를 다른 말로 한 것이다. 원심은 반대로 보았다. s18의 구절도 \"투자수익을 얻을 목적\"이라고만 하고 제3자에게 취득시킬 목적이 없었다고는 하지 않는다. 발행법인으로부터 직접 취득하지 않은 사실만 사실인정에 남긴다.",
+   "model": "basis := some .convertible\ncbItemNa := true\nacquiredFromIssuer := some false",
+   "same_case_doctrine": []
   },
   {
    "id": "2018두33449-2",

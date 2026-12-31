@@ -238,7 +238,7 @@
     "art659_excluded"
    ],
    "goal": "¬ IntentDefense w",
-   "proof": "rintro (h | ⟨_, h, _⟩)\n· exact h.1 hf.f1\n· rw [hf.f3] at h; cases h"
+   "proof": "rintro ⟨_, _, h | ⟨h, _⟩⟩\n· exact h\n· rw [hf.f3] at h; cases h"
   }
  ]
 }

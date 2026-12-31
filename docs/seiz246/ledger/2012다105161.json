@@ -136,25 +136,43 @@
      "src": "s7",
      "quote": "채권압류 및 전부명령(이하 ‘이 사건 각 전부명령’이라 한다)을 받아",
      "prop": "w.order = some .transfer"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "중도해지 시 해약반환금 채권에 관한 채권압류 및 추심명령(이하 ‘이 사건 추심명령’이라 한다)을 받았고",
+     "prop": "w.surrenderCollected = some true"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.terminationBarred = none"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "court_conclusion": "undetermined",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "송금요청서에는 추심권에 기초한 보험계약 해지의 의사가 담겨 있다",
+     "prop": "w.terminationNotice",
+     "note": "원심은 추심명령이 무효라고 했을 뿐 이 점을 판단하지 않았다. 다툰 핵심(전부명령 뒤에도 해지할 수 있는지)은 규칙이 정한다."
+    }
+   ],
+   "doctrines_used": [
+    "contract_termination",
+    "collector_terminates"
+   ],
+   "court_conclusion": "claim_gone",
    "conclusion": {
     "src": "s14",
     "quote": "이 사건 보험계약이 해지된 이상 그 계약에 의하여 발생한 보험금 채권은 소멸하게 될 것이다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "영역 밖: 다툰 것은 보험금 채권이 전부된 뒤에도 해약환급금 채권의 추심채권자가 보험계약을 해지할 수 있는지다. 규칙에는 압류가 기본 계약관계의 처분까지 구속하지 않는다는 법리와 추심채권자의 해지권 행사에 관한 법리가 없다.",
-   "partial": {
-    "goal": "w.order = some .transfer ∧ ServedThird w",
-    "proof": "exact ⟨hf.f4, Or.inr ⟨by simp [hf.f3], hf.f2⟩⟩"
-   },
-   "model": "order := some .transfer\nkind := some .insurance\nthirdServed := some true",
-   "note": "원고의 전부명령을 이 세계의 명령으로 보았다. s7은 원심의 사실인정이고 대법원이 s12에서 \"원심이 인정한 사실\"을 그대로 바탕으로 삼았다. 추심명령에 효력이 없다는 원심 판단(s8)은 파기되어 쓰지 않았다. 해약환급금 채권이 구법에서 압류금지재산이 아니라는 부분(s11)은 다툰 점이 아니라 법리의 전제다. 전부명령이 둘(2008. 4. 21., 2008. 10. 27.)이어서 날짜는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "kind := some .insurance\nthirdServed := some true\norder := some .transfer\nsurrenderCollected := some true\nterminationNotice := True",
+   "note": "원고의 전부명령을 이 세계의 명령으로 보았다. s7은 원심의 사실인정이고 대법원이 s12에서 그대로 바탕으로 삼았다. 압류가 계약의 해지를 막지 않는다는 법리는 2003다29456, 추심채권자의 해지권은 2007다26165에서 왔다. 전부명령이 둘(2008. 4. 21., 2008. 10. 27.)이어서 날짜는 옮기지 않았다. 해지 전에 이미 난 보험사고의 보험금은 규칙이 말하지 않는다.",
+   "same_case_doctrine": [],
+   "goal": "InsuranceClaimGone w",
+   "proof": "exact ⟨hf.f1, hf.f4, hf.f5, ha.a1, by simp [hf.f6]⟩"
   }
  ]
 }

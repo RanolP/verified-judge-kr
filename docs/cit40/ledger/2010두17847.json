@@ -125,8 +125,8 @@
     {
      "name": "f4",
      "src": "s10",
-     "quote": "이 사건 토지를 121억 원(= 계약금 18억 5,000만 원 + 잔금 102억 5,000만 원)에 매수하는 계약을 체결",
-     "prop": "w.priceFixed = some 12100000000"
+     "quote": "잔금 102억 5,000만 원)에 매수하는 계약을 체결",
+     "prop": "w.priceFixed = some 10250000000"
     }
    ],
    "assessments": [],
@@ -135,7 +135,7 @@
     "src": "s13",
     "quote": "2002 사업연도의 손금에 산입되어야 할 것이다"
    },
-   "model": "disp := false\nsaleCost := some .realEstatePrice\nsaleRevenueIn := some true\npriceFixed := some 12100000000",
+   "model": "disp := false\nsaleCost := some .realEstatePrice\nsaleRevenueIn := some true\npriceFixed := some 10250000000",
    "same_case_doctrine": [
     "realEstateCost"
    ],
@@ -144,7 +144,7 @@
    "doctrines_used": [
     "realEstateCost"
    ],
-   "note": "미지급 잔금 5,000만 원에 관한 쟁점이다. 나중에 공제된 계약금 18억 5,000만 원은 쟁점 2다(이 규칙의 매입가액으로 옮기지 않는다)."
+   "note": "미지급 잔금 5,000만 원에 관한 쟁점이다. 매매대금 121억 원 가운데 공제된 계약금 18억 5,000만 원은 2002 사업연도의 손금이 아니라고 했으므로(s12, 쟁점 2) 확정된 매입가액으로는 잔금 102억 5,000만 원만 옮긴다."
   },
   {
    "id": "2010두17847-2",

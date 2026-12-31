@@ -198,13 +198,12 @@ example : ¬ ProsecutionBarred { World.base with charge := some .bannedPaper, br
 /- 직접 거래가 아닌 금지행위에는 효력을 말하지 않는다 -/
 example (w : World) (hc : w.charge = some .dualAgency) : ¬ DealSurvives w := by rintro ⟨_, c, h, hn⟩; simp [hc] at h; subst h; cases hn
 /- 고의 사고를 유효하게 뺀 약관이면 거절할 수 있다 -/
-example : IntentDefense { World.base with defendant := some .association, memberIsCulprit := some true, poolCoversIntent := some false, intentClauseValid := True } := Or.inr ⟨rfl, rfl, trivial⟩
+example : IntentDefense { World.base with defendant := some .association, memberIsCulprit := some true, poolCoversIntent := some false, intentClauseValid := True } := ⟨rfl, rfl, Or.inr ⟨rfl, trivial⟩⟩
 /- 가담한 개업공인중개사에게는 더 가벼운 제한이 이 규칙으로 허용되지 않는다 -/
 example : ¬ LighterLimitAllowed { World.base with defendant := some .broker, victimCareless := True, brokerSharePct := some 60, employeeSharePct := some 70, defendantIsCulprit := some true } := by
   rintro ⟨_, _, b, e, hb, he, h | ⟨_, h⟩⟩ <;> simp [World.base] at hb he <;> subst hb he
   · exact absurd h (by decide)
   · simp at h
 example (w : World) (h : w.paperToOutsider = some false) : ¬ PaperForeseeable w := by rintro ⟨_, h1⟩; simp [h] at h1
-example (w : World) (h : w.ground = some .falseRegistration) (h2 : w.falseApplication = some false) : ¬ GroundMet w := by simp [GroundMet, h, h2]
 
 end VJK.Civil.Brokerage.Boundary

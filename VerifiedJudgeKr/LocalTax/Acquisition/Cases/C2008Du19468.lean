@@ -21,25 +21,34 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s16] 원문: "이와 같은 원심의 판단은 정당하고"
-
-**미증명** (rule_gap): 다툼은 도급으로 신축한 건물의 조합원 분양분을 조합과 조합원 중 누가 원시취득했는지이다. 도급 신축의 원시취득자 귀속 법리(재료 제공, 규약·공사계약)가 규칙에 없고 builder는 곧 결론이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 건물’이라 한다)에 대하여 사용승인을 받은 사실" -/
   f1 : w.subject = .newBuilding
   /-- [s14] 원문: "사용승인을 받은 사실" -/
   f2 : w.usable
+  /-- [s14] 원문: "원고가 1991. 7. 10. 중소기업협동조합법에 의하여 설립인가를 받고 1991. 8. 1. 설립등기를 마친 협동조합으로서 법인인 사실" -/
+  f3 : w.unionKind = some .smallBusinessCoop
+
+theorem holding (w : World) (hf : Findings w) : ¬ DeemedMembers w := by
+  intro h
+  have h1 := h.1
+  rw [hf.f3] at h1
+  cases h1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     subject := .newBuilding
-    usable := True }
+    usable := True
+    unionKind := some .smallBusinessCoop }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

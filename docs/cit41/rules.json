@@ -12,8 +12,7 @@
    "InterestIncluded w",
    "¬ GoodwillAcquired w",
    "¬ LossRealized w",
-   "RevaluationIgnored w",
-   "UnionHasIncome w"
+   "RevaluationIgnored w"
   ],
   "unlawful": [
    "OfficeWrong w",
@@ -26,8 +25,7 @@
  "weak_goals": [
   "OfficeRight w",
   "basis w = some .priorBookPlusDividend",
-  "ReserveDenialBarred w",
-  "UnionHasIncome w"
+  "ReserveDenialBarred w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다",
@@ -60,8 +58,7 @@
   "RevaluationIgnored",
   "RentSettled",
   "ExchangeDateWrong",
-  "ReserveDenialBarred",
-  "UnionHasIncome"
+  "ReserveDenialBarred"
  ],
  "doctrines": {
   "installment_nominal": {
@@ -107,12 +104,6 @@
    "text": "대손충당금은 결산조정사항이어서 피합병 여신전문금융회사가 설정하지 않은 것을 합병법인이 설정해 손금에 넣어도 실질과세·신의칙에 반하지 않는다",
    "sources": [
     "2012두4111"
-   ]
-  },
-  "union_income": {
-   "text": "재건축조합의 일반 분양 소득은 조합에 생기고, 조합원이 낼 건축비에 충당한 것은 조합원에 대한 분배다",
-   "sources": [
-    "2007두19799"
    ]
   },
   "surtax_interest": {

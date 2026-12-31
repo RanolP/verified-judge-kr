@@ -87,14 +87,37 @@
     "src": "s9",
     "quote": "실지조사방법에 의하였음에도 불구하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s9",
+     "quote": "피고들은 위 확인서와 매출누락명세서 등에 기재된 수입금액을 근거로 기장 누락된 수입금액을 확정·합산하여",
+     "prop": "w.revenueByConfirmation = true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고가 확인서(을 제5호증의 3)와 매출누락명세서(을 제5호증의 4)로써 그 월별 수입금액을 확인해 주었으며",
+     "prop": "w.confirmationItemized = true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고 스스로 작성한 확인서 등에 근거하여",
+     "prop": "w.confirmationOwn = true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "납세자가 확인서로 확인한 금액에 따른 과세는, 조사공무원이 비율로 산출한 것이라도 실지조사라는 일반 법리 문장이 없다. \"실지조사방법에 의하였다\"는 결론이다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "confirmation",
+    "account_audit"
+   ],
+   "model": "revenueByConfirmation := true\nconfirmationItemized := true\nconfirmationOwn := true",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "ConfirmationAudit w",
+   "note": "조사공무원이 비율로 산출한 금액을 제시한 것이라도, 과세의 근거는 원고가 확인해 준 금액이었다(s9). 원심은 추계라고 보아 처분을 취소했고 대법원이 파기했다. 확인서의 증거가치에 관한 96누14227·92누1438과 실지조사의 방법에 관한 97누9895에서 끌어냈다.",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
   }
  ]
 }

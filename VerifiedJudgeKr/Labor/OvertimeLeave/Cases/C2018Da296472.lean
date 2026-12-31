@@ -116,19 +116,22 @@ namespace I3
 
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
 [s39] 원문: "이는 근로기준법에서 말하는 임금에 해당하지 않고 그 결과 통상임금에도 해당하지 않는다고 봄이 타당하다"
-
-**미증명** (rule_gap): 근로의 대상이 아니어서 임금이 아닌 금품(복지포인트, 2016다48785)은 통상임금이 아니라는 법리가 규칙에 없다. 사용 용도와 기간이 제한되고 금전으로 청구할 수 없다는 사실을 담을 필드도 없다. 임금이 아니라는 구절에서 forWork의 부정을 받으면 순환이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s35] 원문: "연도별로 복지포인트를 배정받았다" -/
-  f1 : w.schedule = some .periodic
+  /-- [s35] 원문: "선택적 복지제도를 시행하여 왔고 이에 따라 피고 소속 근로자들은 직종과 근무연수 및 가족관계에 따라 연도별로 복지포인트를 배정받았다" -/
+  f1 : w.schedule = some .welfarePoints
+
+theorem holding (w : World) (hf : Findings w) : NotWage w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    schedule := some .periodic }
+    schedule := some .welfarePoints }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

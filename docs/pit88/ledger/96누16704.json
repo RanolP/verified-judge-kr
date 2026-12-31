@@ -115,12 +115,6 @@
      "src": "s9",
      "quote": "이 사건 토지 지분의 교환",
      "prop": "w.form = some .exchange"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "이 사건 토지 지분의 교환이 토지의 합병을 위한 것이었다 하더라도",
-     "prop": "w.exchangePurpose = some .mergeParcels"
     }
    ],
    "assessments": [],
@@ -129,16 +123,16 @@
     "quote": "원심이 같은 취지에서"
    },
    "status": "proved",
-   "model": "asset := some .realEstate\nform := some .exchange\nexchangePurpose := some .mergeParcels",
+   "model": "asset := some .realEstate\nform := some .exchange",
    "same_case_doctrine": [
     "merge_exchange"
    ],
-   "goal": "TransferMet w ∧ MergeExchange w",
-   "proof": "exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, hf.f2, hf.f3⟩",
+   "goal": "TransferMet w ∧ (w.exchangePurpose = some .mergeParcels → MergeExchange w)",
+   "proof": "exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, fun h => ⟨hf.f2, h⟩⟩",
    "doctrines_used": [
     "merge_exchange"
    ],
-   "note": "다툰 점(토지 합병을 위한 교환이 실질적 교환인가)의 법리는 85누756의 것이다. 교환계약이라는 형식은 다툼이 없다."
+   "note": "교환의 목적이 토지의 합병이었다는 것은 법원의 가정(\"위한 것이었다 하더라도\", s9)이라 사실로 받지 않고 목표의 조건으로 옮겼다. 그런 목적이 있어도 실질적인 교환이라는 법리는 85누756의 것이다. 교환계약이라는 형식은 다툼이 없다."
   }
  ]
 }

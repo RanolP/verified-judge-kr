@@ -513,14 +513,16 @@ def ActsDisjoint (w : World) : Prop :=
 /-- [법리] 2007도2595, 93도2178 s23: 별개의 범행으로 나누어 기소된 둘이 병합 심리되는 과정에서 (상습범이 아닌) 포괄일죄로 밝혀졌으면,
 추가기소는 누락된 부분을 추가·보충하는 취지로 보아 전부에 실체판단을 한다. 석명절차를 거치지 않았어도 같다. 이중기소가 아니다.
 상습범은 넣지 않았다(99도3929는 이미 상습범으로 기소한 뒤의 별도 기소를 이중기소로 본다).
-이 술어가 서는 사건에서는 `laterCoversAll := some false`를 사실로 적지 않는다(`not_double_of_joint`). -/
+추가기소가 보충하는 취지가 아니라고 법원이 인정한 경우(`laterCoversAll = some false`)는 뺀다. 그래서 `DoubleCharge`와 함께 서지 않는다
+(`not_double_of_joint`). -/
 def JointlyTriedParts (w : World) : Prop :=
-  w.relation = some .continuing ∧ ActsDisjoint w ∧ w.sameIndictment = some false ∧ w.consolidated = some true
+  w.relation = some .continuing ∧ ActsDisjoint w ∧ w.sameIndictment = some false ∧ w.consolidated = some true ∧
+    w.laterCoversAll ≠ some false
 
-theorem not_double_of_joint (w : World) (h : JointlyTriedParts w) (hc : w.laterCoversAll ≠ some false) : ¬ DoubleCharge w := by
+theorem not_double_of_joint (w : World) (h : JointlyTriedParts w) : ¬ DoubleCharge w := by
   rintro ⟨_, _, _, h1 | ⟨h2, _⟩⟩
   · rw [h.1] at h1; cases h1
-  · exact hc h2
+  · exact h.2.2.2.2 h2
 
 /-- [법리] 2023도6106 s7: 원심의 변호인은 피고인의 상소권을 대리할 뿐이라 피고인이 사망하면 상소하지 못하는 것이 원칙이지만
 (98도253, 2014도8268), 사실심 법원이 사망을 간과하고 유죄판결을 선고했으면 공소기각 결정을 구하는 취지로 상소할 수 있다. -/

@@ -21,9 +21,27 @@ namespace I1
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s11] 원문: "피고 3은 등기의무자가 아니므로, 피고 3에게 말소등기절차 이행을 명할 수 없다"
-
-**미증명** (rule_gap): 공유물분할의 소에서 법원의 재량으로도 등기의무자(등기명의인이나 그 포괄승계인)가 아닌 공유자에게 가등기 말소를 명할 수 없다는 법리가 규칙에 없다. World에는 지분에 마친 가등기와 그 명의인을 적을 필드도 없다. 가등기 말소를 명한 것이 위법한지는 MethodUnlawful이 다루는 분할 방법의 위법과 다른 문제다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "피고 3은, 2022. 1. 12. 소외 1 앞으로 이 사건 토지 중 1/36 지분에 관하여 가등기를 마쳐주고, 2022. 5. 6. 소외 2 회사 앞으로 이 사건 토지 중 2/36 지분에 관하여 가등기를 마쳐준 사실" -/
+  f1 : w.cancelTarget = some .grantor
+
+theorem holding (w : World) (hf : Findings w) : CancelOrderUnlawful w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    cancelTarget := some .grantor }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

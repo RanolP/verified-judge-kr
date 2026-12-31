@@ -25,8 +25,7 @@
    "¬ PreRegistration w",
    "¬ ChainBar w",
    "SmallExemptShare w",
-   "BorrowedNumber w",
-   "BuyerInvoice w"
+   "BorrowedNumber w"
   ],
   "undetermined": []
  },
@@ -37,8 +36,7 @@
   "ApportionedBy w",
   "MixedNonTaxable w",
   "SmallExemptShare w",
-  "BorrowedNumber w",
-  "BuyerInvoice w"
+  "BorrowedNumber w"
  ],
  "conclusion_ko": {
   "notDeductible": "매입세액을 공제하지 않는다",
@@ -47,9 +45,10 @@
  },
  "whole_text_fields": [
   "byMistake",
-  "amountAdjusted",
+  "otherAmendReason",
   "buildingAreaSplit",
-  "unitExemptUnder5"
+  "unitExemptUnder5",
+  "specialTiming"
  ],
  "evaluative": [
   "confirmed",
@@ -93,10 +92,7 @@
   "TaxedRevenue",
   "MixedNonTaxable",
   "SmallExemptShare",
-  "BorrowedNumber",
-  "BuyerReceived",
-  "EarlyIssued",
-  "BuyerInvoice"
+  "BorrowedNumber"
  ],
  "doctrines": {
   "wrong_period": {

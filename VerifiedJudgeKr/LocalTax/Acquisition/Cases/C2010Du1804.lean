@@ -22,21 +22,35 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s15] 원문: "산정 방법에 관한 법리를 오해한 위법이 있다"
 
-**미증명** (rule_gap): 다툼은 일반분양분 토지 중 제3자 매입 토지(이중신고 부분)의 면적 산정 방법이다. 규칙은 납세의무 성립만 다루고 과세 면적 산정이 없다.
+이 판결이 스스로 세운 법리로 증명함: third_party_land_first
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "조합원으로부터 신탁받은 토지와 제3자로부터 추가로 매입한" -/
   f1 : w.subject = .property
+  /-- [s8] 원문: "위 각 토지는 일단의 토지를 구성한 후 재건축사업이 추진되었고, 이후 아파트 및 상가 부분, 도로 및 학교용지 등으로 구획정리가 되었을 뿐만 아니라 아파트 및 상가의 대지 전체가 1필지의 토지로 환지된 점" -/
+  f2 : w.singleSite = some true
+  /-- [s7] 원문: "제3자로부터 추가로 매입한 24,187.8㎡의 토지" -/
+  f3 : w.thirdPartyArea = some 2418780
+  /-- [s7] 원문: "그중 일반분양분에 해당하는 대지면적은 30,773.68㎡인 사실" -/
+  f4 : w.nonMemberArea = some 3077368
+
+theorem holding (w : World) (hf : Findings w) : PurchasedAllNonMember w := by
+  exact ⟨hf.f2, 2418780, 3077368, hf.f3, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .property }
+    subject := .property
+    singleSite := some true
+    thirdPartyArea := some 2418780
+    nonMemberArea := some 3077368 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

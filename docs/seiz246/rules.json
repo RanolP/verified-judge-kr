@@ -23,7 +23,8 @@
    "PartOverlap w"
   ],
   "exempt": [
-   "Exempt w"
+   "Exempt w",
+   "NotEvasionObject w"
   ],
   "half_exempt": [
    "HalfExempt w"
@@ -55,9 +56,41 @@
   "appeal_closed": [
    "AppealClosed w"
   ],
+  "modify_barred": [
+   "ModifyBarred w"
+  ],
+  "modify_due": [
+   "TreatAsModification w"
+  ],
+  "co_creditor": [
+   "NoEffectOnCoCreditor w"
+  ],
+  "claim_gone": [
+   "InsuranceClaimGone w"
+  ],
+  "defence": [
+   "WageDefenceAvails w"
+  ],
+  "collection_dismissed": [
+   "CollectionDismissed w"
+  ],
+  "tax_shares": [
+   "TaxSeizerShares w"
+  ],
+  "reach_all": [
+   "SeizuresReachAll w"
+  ],
+  "full_accessory": [
+   "FullAccessoryPriority w"
+  ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "NotEvasionObject w",
+  "InsuranceClaimGone w",
+  "TaxSeizerShares w",
+  "SeizuresReachAll w"
+ ],
  "conclusion_ko": {
   "stands": "전부명령은 효력이 있다(판결이 판단한 무효 사유가 서지 않는다)",
   "fails": "압류·전부명령은 실체상 효력이 없다",
@@ -75,16 +108,29 @@
   "suspend": "항고법원은 항고에 관한 재판을 정지해야 한다",
   "cancel": "전부명령을 취소하고 신청을 기각해야 한다",
   "appeal_closed": "송달로 집행이 끝나 더 불복할 수 없다",
+  "modify_barred": "채무자의 신청이 없으면 생활 상황 등을 이유로 압류명령을 취소할 수 없다",
+  "modify_due": "채무자의 서면을 압류명령의 취소 신청으로 보아 판단해야 한다",
+  "co_creditor": "전부명령의 효력이 집행채무자가 아닌 다른 불가분채권자에게 미치지 않는다",
+  "claim_gone": "보험계약이 해지되어 압류·전부된 보험금 채권이 소멸한다",
+  "defence": "제3채무자는 압류 전의 항변사유로 전부채권자에게 대항할 수 있다",
+  "collection_dismissed": "압류금지채권이 아니라는 증명이 없는 부분의 추심금 청구는 받아들여지지 않는다",
+  "tax_shares": "체납처분 압류채권자는 집행공탁금의 배당절차에서 배당을 받을 지위에 있다",
+  "reach_all": "경합한 각 압류의 효력은 그 앞뒤에 발생한 계속적 수입채권 전부에 미친다",
+  "full_accessory": "물상대위권자는 배당기일까지의 부대채권을 포함해 우선배당받을 수 있다",
   "undetermined": "결론을 내지 않았거나 이 영역의 결론이 아니다"
  },
  "whole_text_fields": [
   "priority",
   "rectified",
   "planOtherwise",
-  "basicProperty"
+  "basicProperty",
+  "terminationBarred"
  ],
  "evaluative": [
-  "expected"
+  "expected",
+  "indivisible",
+  "terminationNotice",
+  "accessoryWaived"
  ],
  "rule_predicates": [
   "Before",
@@ -125,7 +171,17 @@
   "ProperGround",
   "MustSuspend",
   "MustCancel",
-  "AppealClosed"
+  "AppealClosed",
+  "NotEvasionObject",
+  "ModifyBarred",
+  "TreatAsModification",
+  "NoEffectOnCoCreditor",
+  "InsuranceClaimGone",
+  "WageDefenceAvails",
+  "CollectionDismissed",
+  "TaxSeizerShares",
+  "SeizuresReachAll",
+  "FullAccessoryPriority"
  ],
  "doctrines": {
   "overlap_sum": {
@@ -315,6 +371,88 @@
    "sources": [
     "84그4",
     "86그139"
+   ]
+  },
+  "state_grant": {
+   "text": "국가·지방자치단체가 특정한 지위의 사람에게만 공적 활동의 경비 명목으로 지급하는 지원금은 성질상 양도가 금지되어 압류하지 못하고, 용도 밖 사용을 금지하는 규정이 없어도 같다",
+   "sources": [
+    "2012다203461"
+   ]
+  },
+  "assign_ban": {
+   "text": "퇴직급여법이 양도를 금지한 퇴직연금채권은 피압류 적격이 없고, 그 법은 민사집행법 제246조 제1항 제4호의 특별법이어서 전액의 압류가 금지된다",
+   "sources": [
+    "2013다71180"
+   ]
+  },
+  "trustee_surrender": {
+   "text": "파산관재인이 보장성보험을 해지해 생긴 해약환급금은 시행령 제6조 제1항 제3호 가목이 아니라 나목에 해당해 150만 원까지 압류가 금지된다",
+   "sources": [
+    "2023다240466"
+   ]
+  },
+  "school_account": {
+   "text": "사립학교법 제29조 등 교비회계 규정은 내부관계를 규율하는 단속규정이어서 교비회계 수입을 예치한 예금도 압류할 수 있다",
+   "sources": [
+    "96마1302_1303",
+    "86다카2389",
+    "91마229"
+   ]
+  },
+  "evasion_object": {
+   "text": "강제집행면탈죄의 객체는 채권자가 강제집행·보전처분의 대상으로 삼을 수 있는 재산이어야 한다",
+   "sources": [
+    "2006도8721",
+    "2010도4129"
+   ]
+  },
+  "petition_substance": {
+   "text": "예금을 압류당한 채무자가 압류금지채권의 돈이 입금된 것이라며 낸 서면은 제목이 이의신청이나 즉시항고여도 압류명령의 취소 신청으로 보아 판단해야 한다",
+   "sources": [
+    "2008마1774"
+   ]
+  },
+  "contract_termination": {
+   "text": "압류는 피압류채권의 발생원인인 계약관계의 해지까지 막지 못하고, 해지되면 그 계약에서 생기는 채권은 소멸해 압류명령도 실효된다",
+   "sources": [
+    "2003다29456",
+    "2016다239840"
+   ]
+  },
+  "collector_terminates": {
+   "text": "해약환급금 채권의 추심채권자는 해지권 행사가 금지·제한되는 등의 특별한 사정이 없는 한 자기 이름으로 보험계약을 해지할 수 있다",
+   "sources": [
+    "2007다26165"
+   ]
+  },
+  "prior_defence": {
+   "text": "제3채무자는 압류 전에 채무자에 대해 가진 항변사유(임금 상당 공사대금의 직접지급 약정)로 전부채권자에게 대항할 수 있다",
+   "sources": [
+    "84다카545"
+   ]
+  },
+  "excess_burden": {
+   "text": "예금채권의 추심의 소에서 압류금지채권에 해당하지 않는다는 점은 채권자가 증명해야 한다",
+   "sources": [
+    "2013다40476"
+   ]
+  },
+  "tax_seizer_shares": {
+   "text": "압류 및 추심명령과 체납처분 압류가 경합한 뒤 집행공탁이 되면 체납처분 압류채권자는 배당요구를 따로 하지 않아도 배당절차에 참가할 수 있다",
+   "sources": [
+    "2013다203833"
+   ]
+  },
+  "periodic_reach": {
+   "text": "계속적 수입채권에 압류가 경합하면 발생 시기를 특별히 제한해 명시하지 않은 한 각 압류의 효력은 그 앞뒤에 발생한 채권 전부에 미친다",
+   "sources": [
+    "2010다78050"
+   ]
+  },
+  "accessory_priority": {
+   "text": "물상대위권을 행사한 저당권자가 부대채권을 신청일 무렵까지의 확정금액으로 적었어도 특별한 사정이 없으면 배당기일까지의 부대채권을 우선배당받을 수 있다",
+   "sources": [
+    "2017다256668"
    ]
   }
  },

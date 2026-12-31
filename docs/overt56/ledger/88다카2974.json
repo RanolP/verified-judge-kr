@@ -169,6 +169,13 @@
      "src": "s11",
      "quote": "1982.3.27.부터 같은해 12.14.까지 정규근무시작 시간보다1시간 또는 30분씩 일찍 출근하여 근무하였고",
      "prop": "w.workLast = some 19821214"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "상여금을 지급받는 직원에 대하여는 이를 지급하지 아니하기로 되어 있었던 사실, 위 원고들이 그 근무기간중 연 600퍼센트의 상여금을 지급받은 사실",
+     "prop": "w.extraPayRule = some false",
+     "note": "급여규정은 시간외 근무수당을 두면서 상여금을 받는 직원에게는 주지 않기로 했고, 원고들은 상여금을 받았다."
     }
    ],
    "assessments": [
@@ -188,20 +195,18 @@
     }
    ],
    "doctrines_used": [
-    "supervisor"
+    "supervisor",
+    "supervisor_no_extra_pay"
    ],
-   "status": "unproved",
-   "model": "workFirst := some 19820327\nworkLast := some 19821214\nunityWithManagement := True\nhoursDiscretion := True",
-   "note": "증명한 것은 적용 제외(Exempt63)까지다. 적용이 제외된다는 점은 원심도 같게 보았고(s11~s13), 대법원이 원심을 뒤집은 점, 곧 적용 제외자에게는 통상임금 상당의 시간외 근무수당도 줄 의무가 없다는 법리(s18)는 규칙에 없어 증명에 들어 있지 않다. 대법원의 설시는 '원심이 확정하고 있는 바와 같이 … 적용되지 아니하는 것이라면'이라는 조건 꼴이고 관리·감독자 해당을 새로 판단하지 않았다.",
+   "status": "proved",
+   "model": "workFirst := some 19820327\nworkLast := some 19821214\nunityWithManagement := True\nhoursDiscretion := True\nextraPayRule := some false",
+   "note": "적용이 제외된다는 점은 원심도 같게 보았고(s11~s13), 관리·감독자 해당은 다투지 않은 전제로 받았다. 대법원이 원심을 뒤집은 점, 곧 적용 제외자에게는 통상임금 상당의 시간외 근무수당도 줄 의무가 없다는 것(s18)이 규칙 NoExtraPay다. 대법원의 설시는 '원심이 확정하고 있는 바와 같이 … 적용되지 아니하는 것이라면'이라는 조건 꼴이다. 일반론 문장으로 볼지는 사람이 확인할 점이다.",
    "same_case_doctrine": [
-    "supervisor"
+    "supervisor",
+    "supervisor_no_extra_pay"
    ],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "적용 제외는 원심도 인정했고, 대법원이 원심을 뒤집은 점은 적용 제외자에게 가산금뿐 아니라 통상임금 상당의 수당도 줄 의무가 없다는 것이다. 그 법리가 규칙에 없다. 관리·감독자로서 제63조(당시 제49조)의 적용에서 제외된다는 데까지만 부분 증명했다.",
-   "partial": {
-    "goal": "SupervisorExempt w",
-    "proof": "exact ⟨ha.a1, ha.a2⟩"
-   }
+   "goal": "NoExtraPay w",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nexact ⟨⟨ha.a1, ha.a2⟩, hf.f3⟩"
   },
   {
    "id": "88다카2974-2",

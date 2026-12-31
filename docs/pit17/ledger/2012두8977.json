@@ -128,15 +128,26 @@
      "src": "s15",
      "quote": "원고는 동업관계에서 탈퇴하면서 그 지분의 계산으로 재고자산인 이 사건 부동산을 받았으므로",
      "prop": "w.payer = some .partnershipShare"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "원고는 2004. 2. 5. 위 동업관계에서 탈퇴하면서",
+     "prop": "w.date = some 20040205"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 조합 탈퇴 지분계산 소득이 제3호·제7호(수익분배 성격의 유사 소득) 배당인지인데, 규칙에 제7호 갈래가 없어 ¬Dividend가 공허하게 성립했다. 갈래를 넣으면 그 부정을 전제로 받아야 해 순환이다.",
-   "model": "payer := some .partnershipShare"
+   "doctrines_used": [
+    "partnership"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "partnership"
+   ],
+   "model": "payer := some .partnershipShare\ndate := some 20040205",
+   "goal": "PartnershipExitIncome w",
+   "proof": "exact ⟨hf.f1, Or.inl ⟨_, hf.f2, by decide⟩⟩",
+   "note": "같은 날 선고된 2013두21038도 같은 법리를 말하지만 어느 쪽도 다른 쪽을 인용하지 않아, 이 판결의 법리(s13, s14)로 증명한 것으로 센다. 사업소득인지는 말하지 않는다."
   }
  ]
 }

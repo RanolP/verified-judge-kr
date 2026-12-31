@@ -168,7 +168,9 @@
    "old_expect": "unlawful",
    "old_note": "원고(국내 교회)가 외국에서 신도를 모집하고 예배 등 종교활동을 하는 교회들에 송금한 금원에 대해, 피고는 수증자에게 증여세 납부의무가 있음을 전제로 증여자인 원고에게 연대납부의무를 지웠다. 대법원은 외국에서 '종교의 보급 기타 교화에 현저히 기여하는 사업'을 하는 비거주자, 외국 소재 비영리법인, 법인격 없는 단체도 공익법인 등에 해당하여 송금액이 과세가",
    "court_conclusion": "unlawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "foreign_entity"
+   ],
    "conclusion": {
     "src": "s26",
     "quote": "공익법인 등에 관한 법리를 오해하거나"
@@ -179,14 +181,31 @@
      "src": "s25",
      "quote": "예배 등 종교적 활동을 하고 있는 이 사건 교회들",
      "prop": "w.recipient = some .religious"
+    },
+    {
+     "name": "f2",
+     "src": "s25",
+     "quote": "외국에서 신도들을 모집하고",
+     "prop": "w.abroad = some true"
     }
    ],
-   "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "외국 교회가 공익법인등인지가 쟁점이다. ‘종교의 보급 기타 교화에 현저히 기여하는 사업’ 해당을 판단 전제로 받으면 결론의 정의를 반복하는 것이고, 원자 사실에서 끌어내는 규칙이 없다.",
-   "model": "recipient := some .religious",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "‘종교의 보급 기타 교화에 현저히 기여하는 사업’을 영위하는",
+     "prop": "w.religionPromoted",
+     "note": "활동의 성격만 받았다. 외국에서 하는 사업이나 외국 단체도 드는지(다툰 핵심)는 규칙이 정한다."
+    }
+   ],
+   "status": "proved",
+   "model": "recipient := some .religious\nabroad := some true\nreligionPromoted := True",
+   "same_case_doctrine": [
+    "foreign_entity"
+   ],
+   "goal": "ForeignReligiousExempt w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "note": "송금액이 증여세 과세가액에 산입되지 않는다는 데까지 증명한다. 근거는 이 판결의 일반 법리(s17~s23)다. 원고의 연대납부의무가 없다는 마지막 단계는 규칙에 없다."
   }
  ]
 }

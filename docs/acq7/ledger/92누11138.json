@@ -82,7 +82,7 @@
    "set": "holdout",
    "old_expect": "notLiable",
    "old_note": "정리절차개시(1989. 7. 19.) 후 1989. 9. 11. 주식 추가취득으로 과점주주가 된 원고들은 경영·재산관리처분권이 관리인에게 전속되어 주주권을 행사할 수 없어 법인 운영을 실질적으로 지배할 지위에 있지 않으므로 과점주주 요건에 해당하지 않는다. 사실상 지배가능성은 과세요건이 아니라고 본 원심을 배척하고 파기환송하였다.",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s8",
@@ -100,14 +100,32 @@
      "src": "s8",
      "quote": "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써",
      "prop": "w.sharesAcquired"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "소외 회사에 대하여는 1989.7.19. 회사정리법에 의하여 정리절차가 이미 개시되어 있었고",
+     "prop": "w.reorgDay = some 19890719"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써 비로소 소외 회사의 과점주주가 되었다",
+     "prop": "w.shareDay = some 19890911"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .shares\nsharesAcquired := True",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 정리절차 개시 뒤 과점주주가 된 자가 지배할 지위에 있는지이다. ¬canExercise는 그 판단이 곧 결론이고, 정리절차에서 지배 지위를 배제하는 규칙은 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "control",
+    "reorg_control"
+   ],
+   "model": "subject := .shares\nsharesAcquired := True\nreorgDay := some 19890719\nshareDay := some 19890911",
+   "same_case_doctrine": [
+    "control",
+    "reorg_control"
+   ],
+   "goal": "ReorgBlocked w",
+   "proof": "exact ⟨hf.f1, 19890719, 19890911, hf.f3, hf.f4, by decide⟩"
   }
  ]
 }

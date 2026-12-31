@@ -146,14 +146,39 @@
      "src": "s8",
      "quote": "피고가 1/7 지분을",
      "prop": "w.backingShare = some (.frac 1 7)"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "지하실 부분을 소외 2에게 보증금 800만원에 각 임대하여 보증금을 각 수령한 사실",
+     "prop": "w.leasedByParty = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "피고가 원고의 동의없이",
+     "prop": "w.leaseConsented = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "위 임대차보증금 중 원고의 지분비율에 상응하는 부분인 금 2,400만원(2,800 X 6/7)을 부당이득반환 또는 불법행위로 인한 손해배상으로서 지급할 의무가 있다는 점",
+     "prop": "w.moneySought = some .depositShare",
+     "note": "원고가 무엇을 구했는지만 옮겼다."
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 부당이득·불법행위의 성립이 아니라 반환 범위다. 법원은 차임 상당액은 구할 수 있어도 보증금 자체의 지분 비율 상당액은 구할 수 없다고 했다. UnjustGain은 차임 상당 이득의 반환 요건만 담고, 반환의 대상이 보증금인지 차임인지는 규칙과 어휘에 없다. ¬ UnjustGain은 법원이 차임 상당액에 관하여 인정한 바와 반대되는 말이어서 목표로 쓸 수 없다.",
-   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 6 7)\nparty := some .coOwner\nbackingShare := some (.frac 1 7)",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "deposit_not_gain"
+   ],
+   "status": "proved",
+   "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 6 7)\nparty := some .coOwner\nbackingShare := some (.frac 1 7)\nleasedByParty := some true\nleaseConsented := some false\nmoneySought := some .depositShare",
+   "same_case_doctrine": [
+    "deposit_not_gain"
+   ],
+   "assessments": [],
+   "goal": "DepositBarred w",
+   "proof": "exact ⟨hf.f1, hf.f3, hf.f5, hf.f6, hf.f7⟩",
+   "note": "이 판결이 처음 말한 법리다(뒤의 94다15318, 2018다261889가 따른다). 차임 상당액의 청구는 별론이라고 했다(s10)."
   },
   {
    "id": "91다23639-2",

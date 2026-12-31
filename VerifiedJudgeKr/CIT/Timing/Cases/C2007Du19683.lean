@@ -31,13 +31,14 @@ structure Findings (w : World) : Prop where
   f1 : w.disp = true
   /-- [s9] 원문: "당시 개정된 기업회계기준 제66조 및 제67조가 규정하는 유효이자율법에 따라 서울은행에 대한 정리채무의 장부가액 40,665,940,815원에 관하여 연 14%의 할인율을 적용한 현재가치평가액 24,001,714,611원과 위 장부가액과의 차액 16,664,226,204원을 현재가치할인차금으로 계상" -/
   f2 : w.markdown = some .gaapPresentValue
-  /-- [s9] 원문: "상환 당시의 현재가치할인차금 미상각잔액 12,362,314,739원" -/
-  f3 : w.markdownLeft = some 12362314739
-  /-- [s9] 원문: "상환함으로써 그 채무를 모두 정산한 다음 법인세법상 그 채무의 상환에 따른 소득금액을 계산함에 있어" -/
-  f4 : w.repaidIn = true
+  /-- [s10] 원문: "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액" -/
+  f3 : w.markdownGap = true
+  /-- [s9] 원문: "원고는 2001. 1. 9.경 서울은행과 합의하여 2001. 1. 11. 이후의 잔여 정리채무 합계액 45,192,536,037원에 관하여 연 11.75%의 할인율을 적용한 현재가치 평가액 28,244,555,283원을 2001. 7. 28.까지 상환함으로써 그 채무를 모두 정산" -/
+  f4 : ∃ d, w.repaidOn = some d ∧ 20010109 ≤ d ∧ d ≤ 20010728
 
 theorem holding (w : World) (hf : Findings w) : UpheldX w := by
-  exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid hf.f2 ⟨_, hf.f3⟩ hf.f4)⟩
+  obtain ⟨d, hd, h1, _⟩ := hf.f4
+  exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 hf.f3 hd (Nat.le_trans (by decide) h1))⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +47,8 @@ def model : World :=
   { World.base with
     disp := true
     markdown := some .gaapPresentValue
-    markdownLeft := some 12362314739
-    repaidIn := true }
+    markdownGap := true
+    repaidOn := some 20010728 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

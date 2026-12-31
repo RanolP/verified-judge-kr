@@ -786,7 +786,7 @@
     }
    ],
    "goal": "ApportionedBy w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [SmallExemptShare, hf.f7], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f7], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩",
    "doctrines_used": [
     "apportion_decree"
    ],

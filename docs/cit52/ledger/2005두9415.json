@@ -507,7 +507,7 @@
     "src": "s20",
     "quote": "당좌대월이자율보다 높은 수익률(할인율)로 이 사건 후순위사채 등을 매입한 원고의 거래행위는 구 법 시행령 제47조 제2항 단서 소정의 금전을 대여한 경우로서 상환기한을 정하여 당좌대월이자율로 이자를 수수하기로 약정한 때에 해당한다고 봄이 상당하다"
    },
-   "note": "쟁점의 거래는 셋(삼성증권 후순위사채 17.26%, 삼성종합화학 1997. 11. 14.자 기업어음 13.42%, 삼성에버랜드 기업어음 18%)인데 World는 거래 하나만 담으므로 삼성증권 후순위사채 매입을 옮겼다. 파기환송 판결이지만 이 쟁점의 법률 판단(단서 해당)은 법원이 직접 내렸다.",
+   "note": "쟁점의 거래는 셋(삼성증권 후순위사채 17.26%, 삼성종합화학 1997. 11. 14.자 기업어음 13.42%, 삼성에버랜드 기업어음 18%)인데 World는 거래 하나만 담으므로 삼성증권 후순위사채 매입을 옮겼다. 파기환송 판결이지만 이 쟁점의 법률 판단(단서 해당)은 법원이 직접 내렸다. 2027-01 규칙 추가: 목표는 구 시행령 제47조 제2항 단서의 약정에 든다는 것까지다(약한 목표). 특수관계(s13)는 증명에 쓰지 않아 전제에서 뺐다.",
    "findings": [
     {
      "name": "f1",
@@ -520,13 +520,6 @@
      "src": "m1",
      "quote": "구 법인세법 시행령(1998. 12. 31. 대통령령 제15970호로 전문 개정되기 전의 것) 제47조 제2항",
      "prop": "w.decreeBefore = some 15970"
-    },
-    {
-     "name": "f3",
-     "src": "s20",
-     "quote": "원고의 거래행위는 구 법 시행령 제47조 제2항 단서 소정의 금전을 대여한 경우",
-     "prop": "w.form = .lending",
-     "note": "법원이 후순위사채·기업어음 매입을 금전 대여로 보았다(s10, s20)."
     },
     {
      "name": "f4",
@@ -590,27 +583,24 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s13",
-     "quote": "원고와 삼성증권, 삼성종합화학, 삼성에버랜드와 사이에 구 법 시행령 제46조 제1항 소정의 특수관계가 있다고 보고 부당행위계산부인의 대상 여부를 판단한 것은 정당한 것으로 수긍이 가고",
-     "prop": "Related w",
-     "note": "어느 호의 특수관계인지 사실은 판결문에 없다."
+     "src": "s10",
+     "quote": "재무구조를 개선하고 시장의 지위를 강화하기 위한 자금의 대여로서 업무와 관련 없이 가지급금을 지급한 것에 해당한다고 판단한 것은 정당한 것으로 수긍이 가고",
+     "prop": "w.form = .lending",
+     "note": "후순위사채 매입을 자금의 대여로 본 것은 법적 평가다(원심 판단, 대법원 수긍). 이 쟁점에서 다툰 것은 제47조 제2항 단서의 적용이다."
     }
    ],
    "doctrines_used": [
+    "loan_proviso",
     "overdraft_agreed"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 상환기한을 정해 당좌대월이자율(12%)보다 높은 수익률(17.26%)로 약정했으므로 구 시행령 제47조 제2항 단서에 든다고 했다. 인정사실로 OverdraftAgreed와 '제47조(현행 제89조 제3항)의 시가 이자율은 어느 것도 약정 이자율을 넘지 않는다'까지는 증명된다. 그러나 규칙의 Market은 금전 대여에도 비교가격·감정가액·보충적 평가액 생성자를 열어 두고 있어, 그런 자료가 없다는 사실(판결문에 구절 없음)이 없으면 ¬ Below w, 따라서 ¬ Denied w를 끌어낼 수 없다. 경제적 합리성이 있다고 말하는 구절도 없다(원심의 '경제적 합리성을 결한' 판단은 파기된 부분이라 받지 않았다). [하급심 보강] 원심·제1심에도 원고와 삼성증권 사이 특수관계의 근거 사실(출자비율, 계열회사 등)은 없고 '특수관계자인'이라는 표현뿐이어서(a11, b9) Related w는 판단 전제로 남는다. 원심의 정상 수익률·할인율 인정(a33~a35)은 대법원이 파기한 '경제적 합리성 결여·단서 배제' 판단의 근거이고 대법원은 제47조 제2항 단서로 시가 이자율을 달리 보았으므로 비교가격으로 옮기지 않았다. 사업연도 개시일도 없다. 매입일(대여일)이 예탁일과 같은 날이라는 점만 원심 a11('당일')로 출처를 분명히 했다.",
-   "partial": {
-    "goal": "OverdraftAgreed w ∧ ∀ r, MarketRate w r → r ≤ w.price",
-    "proof": "have _ := ha\nhave hoa : OverdraftAgreed w := by simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]\nhave h11 : ¬ Rate2011On w := by simp [Rate2011On, decreeHas, hf.f2]\nhave h09 : ¬ Rate2009On w := by simp [Rate2009On, decreeHas, hf.f2]\nhave h07 : ¬ Rate2007On w := by simp [Rate2007On, decreeHas, hf.f2]\nrefine ⟨hoa, ?_⟩\nintro r hr\ncases hr <;> first | contradiction | simp [hf.f6, hf.f7]"
-   },
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntoBusiness := true\nfixedTerm := true\nprice := 1726\noverdraftRate := 1200\nloanDate := 19971230\nactDate := 19971230\nhigherBorrowingRate := some 2500\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩⟩⟩",
+   "status": "proved",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntoBusiness := true\nfixedTerm := true\nprice := 1726\noverdraftRate := 1200\nloanDate := 19971230\nactDate := 19971230\nhigherBorrowingRate := some 2500",
    "same_case_doctrine": [
+    "loan_proviso",
     "overdraft_agreed"
-   ]
+   ],
+   "goal": "LoanProviso w",
+   "proof": "refine ⟨by simp [OldDecree, hf.f2], ha.a1, ?_⟩\nsimp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]"
   }
  ],
  "lower_sources": [

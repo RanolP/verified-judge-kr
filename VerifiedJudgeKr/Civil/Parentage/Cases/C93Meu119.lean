@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 제소기간(제척기간)이 지났다
 [s91] 원문: "민법 제894조 소정의 6월의 취소기간이 경과함으로써 소멸하였다고 할 것이므로"
-
-**미증명** (rule_gap): 법원은 민법 부칙 제18조에 따라 시행 전 입양의 취소기간을 민법 시행일(1960. 1. 1.)부터 세어 제894조의 6월이 지났다고 했다. 규칙에는 부칙 제18조의 기산점이 없고, 이 사건 소는 입양취소의 소가 아니라 친생자관계부존재확인의 소여서 clockOf가 제894조의 기간을 주지 않는다. 소의 종류를 입양취소로 적으면 사실과 다르다. 옮긴 사실로는 이 확인의 소 자체에 기간 제한이 없다는 것만 나오는데, 이는 이 쟁점(입양취소권의 소멸)에 대한 답이 아니다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "망 소외 1과 피고 사이에 친생자관계가 존재하지 않음의 확인을 구하는 이 사건 소송을 제기한 사실" -/
   f1 : w.suit = some .nonParentage
@@ -33,6 +31,15 @@ structure Findings (w : World) : Prop where
   f2 : w.defendant = some .livingParty
   /-- [s32] 원문: "원고가 1990.5.22. 원고 및" -/
   f3 : w.filedFrom = some 19900522 ∧ w.filedBy = some 19900522
+  /-- [s22] 원문: "망 소외 1은 1954.7.29. 원고와" -/
+  f4 : w.adoptedOn = some 19540729
+  /-- [s62] 원문: "망 소외 1의 양자가 되는데 대하여 그의 부모와 호주의 동의를 얻었음을 인정할 만한 자료를 기록에서 찾아볼 수 없다" -/
+  f5 : w.adoptConsentLacking = some true
+
+theorem holding (w : World) (hf : Findings w) : OldAdoptionCancelLapsed w := by
+  exact ⟨hf.f5, _, _, hf.f4, by decide, hf.f3.1, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -40,10 +47,12 @@ def model : World :=
     suit := some .nonParentage
     defendant := some .livingParty
     filedFrom := some 19900522
-    filedBy := some 19900522 }
+    filedBy := some 19900522
+    adoptedOn := some 19540729
+    adoptConsentLacking := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

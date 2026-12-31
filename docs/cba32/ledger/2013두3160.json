@@ -137,22 +137,32 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "clauseVoid",
    "conclusion": {
     "src": "s17",
     "quote": "강행규정인 노동조합법 제32조 제3항 단서에 위반된다고 판단한 것은 정당하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s17",
+     "quote": "이 사건 각 단체협약 해지권 제한 조항은 단체협약 해지의 가능성을 원천적으로 배제함으로써",
+     "prop": "w.terminationBarred = some true",
+     "note": "조항이 해지를 할 수 없게 한다는 내용만 옮겼다."
+    }
+   ],
    "assessments": [],
    "doctrines_used": [
     "termination_mandatory"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 단체협약 해지권 제한 조항이 강행규정(제32조 제3항 단서)에 위반된다고 결론을 냈다. 그러나 이 결론(조항의 위법·시정명령의 적법)을 말하는 목표가 rules.json에 없고, 해지권 제한 약정을 담는 World 필드도 없다. 특정한 날의 효력이나 실효를 판단한 판결이 아니어서 inForce·lapsed로도 옮길 수 없다. court_conclusion의 undetermined는 법원이 미뤘다는 뜻이 아니라 이 영역의 다른 결론이라는 뜻이다.",
+   "status": "proved",
    "same_case_doctrine": [
     "termination_mandatory"
-   ]
+   ],
+   "goal": "TerminationClauseVoid w",
+   "proof": "exact hf.f1",
+   "model": "terminationBarred := some true",
+   "note": "시정명령의 근거가 된 조항의 위법만 말한다. 결론 목록에 clauseVoid를 더해 undetermined에서 옮겼다(2027-01)."
   }
  ]
 }

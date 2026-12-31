@@ -67,7 +67,7 @@ structure Findings (w : World) : Prop where
   f1 : w.fund = some .expropriation
   /-- [s11] 원문: "물상대위권을 행사하기 전에, 피고 산하 서대구세무서장이 국세징수법 제41조에 의하여 토지수용보상금지급청구권을 압류함으로써 소외인을 대위하여 추심권을 취득하고 이러한 추심권자의 자격으로 한국토지공사로부터 토지수용보상금을 지급받은" -/
   f2 : w.beforePayout = some false
-  /-- [s11] 원문: "서대구세무서장이 국세징수법 제41조에 의하여 토지수용보상금지급청구권을 압류함으로써 소외인을 대위하여 추심권을 취득하고 이러한 추심권자의 자격으로 한국토지공사로부터 토지수용보상금을 지급받은" -/
+  /-- [s11] 원문: "피고 산하 서대구세무서장이 위 보상금을 국세에 충당하는 것" -/
   f3 : w.taxDistribution = some true
 
 theorem holding (w : World) (hf : Findings w) : TaxDistributionExcluded w := by

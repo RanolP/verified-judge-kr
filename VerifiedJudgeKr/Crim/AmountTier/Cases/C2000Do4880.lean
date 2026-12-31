@@ -52,7 +52,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1168428655, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨by rw [hf.f8]; decide, 1997, hf.f5, by rw [hf.f3]; decide, by decide⟩
+    exact ⟨by simp [hf.f8], 1997, hf.f5, by rw [hf.f3]; decide, by decide⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 
@@ -116,7 +116,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 3107046186, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨by rw [hf.f8]; decide, 1998, hf.f5, by rw [hf.f3]; decide, by decide⟩
+    exact ⟨by simp [hf.f8], 1998, hf.f5, by rw [hf.f3]; decide, by decide⟩
   · simp only [Applies, hf.f1, hf.f6, hf.f7]
     exact ⟨by decide, by decide⟩
 

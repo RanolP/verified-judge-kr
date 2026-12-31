@@ -21,25 +21,34 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s19] 원문: "취득세의 세율은 이 사건 조항에 따른 세율이라고 봄이 타당하다"
-
-**미증명** (rule_gap): 다툼은 등기하지 않은 상속 취득에 적용할 세율이다. 세율 조문이 규칙에 없고, 상속 취득의 성립만 증명하면 다툼 없이 성립한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "이 사건 부동산" -/
   f1 : w.subject = .property
   /-- [s19] 원문: "상속을 원인으로" -/
   f2 : w.cause = .inheritance
+  /-- [s15] 원문: "2013. 3. 28. 사망하였다" -/
+  f3 : w.date = 20130328
+  /-- [s15] 원문: "지상 4층 다세대주택(이하 ‘이 사건 부동산’이라고 한다)" -/
+  f4 : w.farmland = some false
+
+theorem holding (w : World) (hf : Findings w) : InheritanceRate w 28 ∧ ¬ BaseRateSpecial w := by
+  exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, fun h => h.1 hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     subject := .property
-    cause := .inheritance }
+    cause := .inheritance
+    date := 20130328
+    farmland := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

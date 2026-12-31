@@ -21,9 +21,41 @@ namespace I1
 
 법원의 결론: 그 산정 방법은 위법하다
 [s23] 원문: "임대용역의 시가라고 단정할 수 없다"
-
-**미증명** (rule_gap): 전대료 상당액을 저가임대의 시가로 본 방법이 문제인데, 산정 방법 목록에 전대료 방식이 없고 "비용·책임 부담이 다른 거래의 가격은 유사한 상황의 가격이 아니다"를 가르는 규칙이 없다. 그 유사성 판단 자체가 결론이어서 평가 전제로도 받지 않는다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "원고 1이 특수관계인인 진미선개발에 시가보다 낮은 가격으로 이 사건 건물에 관한 임대용역을 제공하였다고 보고" -/
+  f1 : w.setting = .relatedLease
+  /-- [s13] 원문: "임대용역의 시가가 진미선개발이 받은 전대료 상당액이라는 전제하에" -/
+  f2 : w.basis = .otherDealPrice
+  /-- [s21] 원문: "종전과 달리 임차인인 진미선개발이 이 사건 건물의 시설보수ㆍ유지업무를 담당하고, 이 사건 건물에 관한 세금과 공과금 등을 부담하며, 세입자와의 분쟁을 해결하고 그에 따른 모든 책임을 지기로 약정한 사실" -/
+  f3 : w.otherDealDiffers = some true
+  /-- [s23] 원문: "이러한 비용과 책임 등에 대한 고려 없이" -/
+  f4 : w.differenceAdjusted = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
+  simp only [MethodAllowed, hf.f1, hf.f2]
+  intro h
+  rcases h with h | ⟨h, _⟩ | ⟨_, h⟩
+  · simp at h
+  · simp at h
+  · exact h.1 ⟨hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    setting := .relatedLease
+    basis := .otherDealPrice
+    otherDealDiffers := some true
+    differenceAdjusted := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

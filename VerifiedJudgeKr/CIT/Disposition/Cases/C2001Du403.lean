@@ -22,8 +22,37 @@ namespace I1
 법원의 결론: 처분(과세)을 적법하다고 보았다
 [s11] 원문: "원심의 사실인정 및 판단은 정당하고"
 
-**미증명** (rule_gap): 다툼은 행정규칙(작성요령)의 구속력·신의칙·과세관행이다. 규칙에 그 층이 없다. 금액이 사외유출되지 않았다는 점은 다투지 않는다.
+이 판결이 스스로 세운 법리로 증명함: form_instruction, rule_not_statement
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s20] 원문: "작성요령 제4호 단서에 따라 기타 사외유출로 처분한 이상" -/
+  f1 : w.filedKind = some .otherOutflow
+  /-- [s14] 원문: "법인세 신고시 위 소득금액조정합계표 작성요령 등에 의거한 서류 등을 첨부하는 것" -/
+  f2 : w.reliance = some .formInstruction
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "사외에 유출되지 아니한 이 사건 카드 수수료 등" -/
+  a1 : w.keptInside
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ RetainedIncomeDeductible w ∧ ¬ OfficialViewPossible w := by
+  exact ⟨fun h => h.2 ha.a1, by simp [OfficialViewPossible, hf.f2]⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    filedKind := some .otherOutflow
+    reliance := some .formInstruction
+    keptInside := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

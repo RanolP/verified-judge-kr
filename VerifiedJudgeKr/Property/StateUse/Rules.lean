@@ -356,10 +356,6 @@ structure World where
   occupiedArea : Option Nat := none
   /-- 변상금을 셀 때 쓴 면적(100분의 1 ㎡). -/
   chargedArea : Option Nat := none
-  /-- 행정재산인 철도자산의 관리를 구 철도산업발전기본법 제23조 제4항에 따라 관리청(국토해양부장관)에게서 위탁받은 철도시설공단이 부과했다. -/
-  railTrust : Bool := false
-  /-- 그 관리위탁 계약이 위탁 업무에 국유재산법의 변상금 징수를 넣었다. -/
-  trustCoversSurcharge : Bool := false
   /-- 옛 서울특별시공유재산관리조례 제23조의2(전년도보다 10% 이상 오른 대부료·사용료·변상금의 감액조정)의 적용이 문제 되었다. -/
   seoulAdjustClause : Bool := false
   /-- 변상금을 부과한 대상 연도. -/
@@ -733,7 +729,8 @@ def FeeFromHolder (w : World) : Prop :=
 /-- 도로의 무허가 점용에 대한 변상금은 감면하기 전의 점용료를 바탕으로 센다. 점용허가를 받은 사람에게 점용료를 감면할 사유(공익사업 등,
 옛 도로법 제44조)가 있어도 허가 없이 점용한 사람의 변상금은 감면하지 않는다.
 [법리] 옛 도로법(2008. 3. 21. 전부개정 전) 제80조의2의 '점용료'는 제43조의 점용료, 곧 제44조로 감면되기 전의 점용료다
-(2007두21853 s15). -/
+(2007두21853 s15). 2008년 전부개정법(제41조·제42조·제94조)과 2014년 전부개정법(제66조·제68조·제72조 제1항)도 감면은 점용허가를 받은 점용료에
+대해 정하고 변상금은 "점용료의 100분의 120"으로 적어 시기를 나누지 않았다. -/
 def FeeReductionBarred (w : World) : Prop :=
   w.regime = .road ∧ w.act = some .levySurcharge ∧ Unpermitted w
 
@@ -747,19 +744,11 @@ def RemainderDue (w : World) : Prop :=
 
 /-- 실제로 무단점유한 면적보다 넓은 면적으로 변상금을 셌다.
 공유재산법 제81조 제1항과 시행령 제81조 제1항: 변상금은 "그 재산을 무단으로 점유한 기간에 대하여" 제14조로 산정한 사용료의
-100분의 120이다. [법리] 면적은 실제 무단점유면적이다. 허가나 신고 수리를 전제로 최소 사용면적을 정한 조례의 사용료 기준으로 그보다
-넓은 면적을 점유한 것으로 의제하지 못한다(2018두48298 s60, s67). 국유·도로·하천은 보지 않아 넣지 않았다. -/
+100분의 120이다. [법리] 변상금은 무단점유면적에 비례하고(s47) 그 면적은 실제 무단점유면적이다. 허가나 신고 수리를 전제로 최소 사용면적을 정한 조례의 사용료 기준으로 그보다
+넓은 면적을 점유한 것으로 의제하지 못한다(2018두48298 s47, s60, s67). 요율의 기준은 말하지 않는다. 국유·도로·하천은 보지 않아 넣지 않았다. -/
 def AreaOvercharged (w : World) : Prop :=
   w.regime = .localGov ∧ w.act = some .levySurcharge ∧
     ∃ o c, w.occupiedArea = some o ∧ w.chargedArea = some c ∧ o < c
-
-/-- 행정재산인 철도자산의 관리를 위탁받은 철도시설공단에 변상금 부과 권한이 있다. 국유재산법은 일반재산의 수탁자만 적지만
-같은 법 제4조가 다른 법률의 특별한 규정을 앞세운다. 구 철도산업발전기본법(2013. 3. 23. 법률 제11690호 개정 전) 제19조 제2항·제3항은
-관리청의 업무를 대행하는 공단을 그 범위에서 관리청으로 보고, 시행령 제28조 제2호는 국가 소유 철도시설의 사용료 징수 등 관리업무를
-대행 업무로 적으며, 제23조 제4항은 철도자산의 관리업무를 공단에 위탁할 수 있게 한다.
-[법리] 그 위탁 계약이 변상금 징수를 위탁 업무로 정했으면 부과 권한이 공단에 위탁되어 이전된다(2012두23358, 2012두26791). -/
-def RailTrusteeAuthorized (w : World) : Prop :=
-  w.regime = .state ∧ w.levier = some .entrustedAdmin ∧ w.railTrust = true ∧ w.trustCoversSurcharge = true
 
 /-- 점유를 시작한 해의 변상금에는 옛 서울특별시공유재산관리조례 제23조의2의 감액조정을 하지 않는다.
 [법리] 그 조례는 2개년도 이상 계속 점유하는 경우에 전년도에 납부하였거나 납부하여야 할 금액과 견주어 조정한다. '전년도에
@@ -1109,10 +1098,6 @@ example : ¬ RemainderDue { World.base with demandsRemainder := true, civilPaid 
 example (n : Nat) : ¬ AreaOvercharged { World.base with regime := .localGov, act := some .levySurcharge, occupiedArea := some n, chargedArea := some n } := by
   rintro ⟨_, _, o, c, ho, hc, hlt⟩
   simp at ho hc; subst ho; subst hc; exact absurd hlt (Nat.lt_irrefl _)
-
-/-- 위탁 계약에 변상금 징수가 없으면 공단의 부과 권한을 인정하지 않는다. -/
-example : ¬ RailTrusteeAuthorized { World.base with levier := some .entrustedAdmin, railTrust := true } := by
-  simp [RailTrusteeAuthorized, World.base]
 
 /-- 점유를 시작한 다음 해의 변상금에는 첫해의 규칙이 서지 않는다. -/
 example : ¬ FirstYearUnadjusted { World.base with seoulAdjustClause := true, useFrom := some 19910601, chargedYear := some 1992 } := by

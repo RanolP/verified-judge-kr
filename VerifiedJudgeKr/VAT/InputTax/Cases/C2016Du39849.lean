@@ -25,7 +25,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: import_vat_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "명의로 중국산 남성용 의류를 수입한 거래" -/
   f1 : w.imported = some true
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.lastImportPeriod = some 20131
   /-- [s17] 원문: "2013. 11. 7.(원심판결의 ‘2014. 11. 7.’은 오기로 보인다) 일구상사 등의 명의로 납부된 부가가치세를 원고의 기납부세액으로 공제하면서" -/
   f4 : w.ownCreditPeriod = some 20132
+  /-- [s18] 원문: "관세조사결과 명의대여 사실이 확인됨에 따라 당초 잘못 발급된 일구상사 등 명의의 수입세금계산서를 취소하고" -/
+  f5 : w.byMistake = some false
 
 theorem holding (w : World) (hf : Findings w) : ImportVatMismatch w := by
-  exact ⟨hf.f1, hf.f2, 20131, 20132, hf.f3, hf.f4, by decide⟩
+  exact ⟨hf.f1, by simp [MistakeExcused, hf.f5], hf.f2, 20131, 20132, hf.f3, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     imported := some true
     importVatPaidIn := some .other
     lastImportPeriod := some 20131
-    ownCreditPeriod := some 20132 }
+    ownCreditPeriod := some 20132
+    byMistake := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

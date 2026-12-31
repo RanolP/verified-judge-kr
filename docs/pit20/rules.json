@@ -19,7 +19,7 @@
  },
  "whole_text_fields": [],
  "evaluative": ["laborConsideration", "closelyTied", "profitPurpose", "continuity", "silvicultureBusiness", "separateTradeObject", "fixedAssetTransfer", "providedByCounterparty", "beyondPerformanceLoss", "rootedInPropertyContract", "clearlyForBusiness", "specialCircumstance"],
- "rule_predicates": ["PaidForLabor", "BonusDisposed", "UnaccountedExpense", "DivertedByInsider", "InServiceOption", "EmploymentIncome", "Trade", "BusinessActivity", "FinanceInterest", "ClosureIncome", "CounterpartyIncentive", "BusinessIncome", "InterestIncome", "DividendIncome", "CapitalGain", "PropertyContract", "OfficialExpense", "ExpenseTitled", "IndirectIncentive", "InterestNature", "ReturnedWithinPaid", "BeyondPerformance", "ContractDamages", "StockOptionOther", "GamblingGain", "RelatedPartyBenefit"],
+ "rule_predicates": ["PaidForLabor", "BonusDisposed", "UnaccountedExpense", "DivertedByInsider", "InServiceOption", "EmploymentIncome", "Trade", "BusinessActivity", "FinanceInterest", "ClosureIncome", "CounterpartyIncentive", "BusinessIncome", "InterestIncome", "DividendIncome", "CapitalGain", "PropertyContract", "OfficialExpense", "ExpenseTitled", "IndirectIncentive", "ReturnedWithinPaid", "BeyondPerformance", "ContractDamages", "StockOptionOther", "GamblingGain", "RelatedPartyBenefit"],
  "doctrines": {
   "labor_scope": {"text": "근로소득은 근로와 대가관계 있는 경제적 이익과 근로를 전제로 밀접히 관련된 급여를 포함한다", "sources": ["2024두34122", "2023두59391", "2024두37459", "2024두37879", "2024두44631", "2007두1415", "2007두1941", "2007두5172", "2014두7992", "2016두39726", "2017두56575", "2003두4089", "2006두4967"]},
   "diverted_salary": {"text": "대표이사·실질적 경영자가 사외유출해 귀속시킨 금원 중 법인 사업 사용이 분명하지 않은 것은 근로소득이다", "sources": ["99두3324", "97누19151"]},
@@ -36,8 +36,7 @@
   "litigation_settlement": {"text": "소송상 화해는 재산권에 관한 계약을 원인으로 한 특별한 사정이 없으면 '계약'이 아니다", "sources": ["2012두3446"]},
   "slot_machine": {"text": "슬롯머신 이용은 외국·카지노라도 사행행위법이 규정하는 행위다", "sources": ["99두5368"]},
   "expense_title": {"text": "임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는 돈을 판공비 또는 업무추진비라 한다(시행령 제38조 제1항 제1호의 기밀비는 판공비를 포함한다)", "sources": ["2007도5899", "2011도524", "2014도3112"]},
-  "indirect_incentive_scope": {"text": "거래상대방이 제3자를 통해 간접으로 준 매입 장려금도 그 사업과 관련된 것이면 시행령 제51조 제3항 제2호의 장려금이다", "sources": ["2014두205"]},
-  "statutory_interest": {"text": "수탁보증인의 구상권에 속하는 법정이자는 이자의 일종이어서 채무불이행 손해배상과 성격을 달리하고 위약금·배상금에 해당하지 않는다", "sources": ["96누16315"]}
+  "indirect_incentive_scope": {"text": "거래상대방이 제3자를 통해 간접으로 준 매입 장려금도 그 사업과 관련된 것이면 시행령 제51조 제3항 제2호의 장려금이다", "sources": ["2014두205"]}
  },
  "statutes": [
   "data/statutes/소득세법/법률/제4조/index.tsv",

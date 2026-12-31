@@ -70,7 +70,6 @@ structure World where
   farmSupply : Option FarmSupply -- 농업·축산업용으로 공급한 물건
   buyerLivestock : Option Bool  -- 그 물건을 공급받은 사람이 축산업에 종사하는 사람인가
   invoiceRate : Option Rate     -- 공급자가 처음 발급한 세금계산서에 적용한 세율
-  agreedRate : Option Rate      -- 당사자가 적용하기로 약정한 세율
   -- 평가적 원시 술어(법원의 판단으로만 정해진다)
   exportConfirmed : Prop        -- 첨부서류 없이도 재화를 수출한 사실이 확인된다
   orderHarmRecognized : Prop    -- 부가가치세 징수질서를 해하는 특별한 사정이 인정된다
@@ -84,7 +83,7 @@ def World.base : World :=
   { supplyYear := none, decreeBefore := none, outbound := none, documentsSubmitted := none, localCredit := none,
     recipient := none, hasPE := none, directNotViaPE := none, payment := none, listed := none, creditWithinAmendDeadline := none, suppliedFrom20090326 := none, serviceAbroad := none,
     exporterDirect := none, processingByCredit := none, invoiceIssueYear := none,
-    farmSupply := none, buyerLivestock := none, invoiceRate := none, agreedRate := none,
+    farmSupply := none, buyerLivestock := none, invoiceRate := none,
     exportConfirmed := False, orderHarmRecognized := False, coreAbroad := False, quasiAgent := False,
     longNonTax := False, intentShown := False, generallyAccepted := False }
 
@@ -165,14 +164,8 @@ def SpecialZeroRated (w : World) : Prop :=
 /-- 세율을 잘못 적용하여 발급한 세금계산서(부가가치세법 시행령 제70조 제1항 제9호 본문): 영세율이 적용되는
 공급에 일반세율을 적용했다. 영세율은 법이 "적용한다"고 정한 것이고(부가가치세법 제22조 등), [법리] 조세채무는
 법률의 규정과 달리 당사자가 그 내용을 임의로 정할 수 없으므로(2017다242409, 2005다11848), 당사자가 일반세율로
-약정했는지(`agreedRate`)는 묻지 않는다. 같은 호 괄호의 제외 사유(경정할 것을 미리 알고 있는 경우)는 담지 않는다. -/
+약정했는지는 요건에 없고 `World`에도 두지 않았다. 같은 호 괄호의 제외 사유(경정할 것을 미리 알고 있는 경우)는 담지 않는다. -/
 def WrongRateInvoice (w : World) : Prop := ZeroRated w ∧ w.invoiceRate = some .general
-
-/-- 당사자가 어떤 세율로 약정했더라도 결론이 같다. -/
-theorem wrongRate_of_any_agreement (w : World) (r : Option Rate) (h : w.agreedRate = r)
-    (hz : OverseasService w) (hi : w.invoiceRate = some .general) : WrongRateInvoice w :=
-  have _ := h
-  ⟨Or.inr (Or.inr (Or.inl hz)), hi⟩
 
 /-- 국세기본법 제18조 제3항의 비과세관행. [법리] 90누10384·2005두2858. 영세율 사유가 아니어도 과세할 수 없다. -/
 def PracticeProtected (w : World) : Prop := w.longNonTax ∧ w.intentShown ∧ w.generallyAccepted

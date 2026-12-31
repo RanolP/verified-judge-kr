@@ -189,8 +189,6 @@ inductive Ground
   | noStatement
   /-- 확인·설명서나 거래계약서에 서명 및 날인을 하지 않음: 제39조 제1항 제7호·제9호. -/
   | noSignature
-  /-- 거짓이나 그 밖의 부정한 방법에 의한 개설등록(옛 법의 중개업 허가): 제38조 제1항 제2호(옛 제22조 제1항 제2호). -/
-  | falseRegistration
   /-- 그 밖의 사유. -/
   | other
   deriving Repr, DecidableEq
@@ -365,8 +363,6 @@ structure World where
   askedAsClient : Option Bool
   /-- 중개사무소의 대표자를 가리키는 명칭(사무소 상호에 "대표"를 붙인 것 등)을 자기 명함 등에 썼는지. -/
   usesHeadTitle : Option Bool
-  /-- 허위의 사실을 적은 신청으로 행정청을 믿게 하여 개설등록(옛 법의 중개업 허가와 그 갱신)을 받았는지. -/
-  falseApplication : Option Bool
   /-- 중개보조원 등 직접 손해를 입힌 사람 자신이 배상할 금액(과실상계 전 또는 그에 대한 과실상계 뒤의 금액). -/
   largerDebt : Option Won
   /-- 과실상계를 한 뒤 그를 고용한 개업공인중개사가 배상할 금액. -/
@@ -648,15 +644,29 @@ def PoolBarred (w : World) : Prop :=
 /-- 협회가 지급을 거절할 사유가 있다. -/
 def PoolDefense (w : World) : Prop := PoolVoid w ∨ RescissionBinds w ∨ PoolBarred w
 
-/-- 상법 제659조(보험계약자의 고의·중과실로 생긴 사고에 대한 보험자의 면책)로 지급을 거절할 수 있다.
-[법리] 협회의 공제는 중개업자의 불법행위·채무불이행으로 인한 손해배상책임을 보증하는 보증보험적 성격의 제도이므로 제659조의
-적용이 배제된다(94다47261 s17~s21. 보증보험적 성격은 2010다93035·2010다101776도 같다). -/
-def Art659Exempt (w : World) : Prop := w.defendant ≠ some .association ∧ w.memberIsCulprit = some true
+/-- 손해를 메우는 제도의 성격. -/
+inductive CoverKind
+  /-- 보증보험적 성격: 다른 사람의 불법행위·채무불이행으로 인한 배상책임을 보증한다. -/
+  | guarantee
+  /-- 그 밖의 보험. -/
+  | ordinary
+  deriving Repr, DecidableEq
 
-/-- 공제가입자의 고의로 인한 사고라는 이유로 지급을 거절할 수 있다: 상법 제659조 또는 고의 사고를 뺀 약관 조항.
-약관 조항이 유효한지는 `intentClauseValid`(평가)에 맡긴다. -/
+/-- [법리] 협회의 공제는 중개업자의 불법행위·채무불이행으로 인한 손해배상책임을 보증하는 보증보험적 성격의 제도다
+(94다47261 s19. 2010다93035·2010다101776도 같다). -/
+def associationCover : CoverKind := .guarantee
+
+/-- 상법 제659조(보험계약자의 고의·중과실로 생긴 사고에 대한 보험자의 면책)가 적용된다.
+[법리] 보증보험에는 적용이 배제된다(94다47261 s17·s18). -/
+def Art659Applies : CoverKind → Prop
+  | .guarantee => False
+  | .ordinary => True
+
+/-- 협회가, 공제가입자의 고의로 인한 사고라는 이유로 지급을 거절할 수 있다: 상법 제659조 또는 고의 사고를 뺀 약관 조항.
+약관 조항이 유효한지는 `intentClauseValid`(평가)에 맡긴다. 협회에 대한 청구에만 쓴다. -/
 def IntentDefense (w : World) : Prop :=
-  Art659Exempt w ∨ (w.memberIsCulprit = some true ∧ w.poolCoversIntent = some false ∧ w.intentClauseValid)
+  w.defendant = some .association ∧ w.memberIsCulprit = some true ∧
+    (Art659Applies associationCover ∨ (w.poolCoversIntent = some false ∧ w.intentClauseValid))
 
 /-! ## 일부 변제의 효력 -/
 
@@ -767,7 +777,8 @@ def JointlyGuilty (w : World) : Prop :=
 
 /-- 증서 중개죄(제33조 제1항 제5호, 제48조 제3호)의 공소시효가 완성된 뒤에 공소가 제기되었다.
 [법리] 시효는 거래당사자 사이의 매매·교환을 알선하는 행위를 종료한 때부터 진행한다(2011도6873 s13, 형사소송법 제252조 제1항).
-기간은 3년이다(2007. 12. 21. 법률 제8730호 전 형사소송법 제249조 제1항. 그 전에 끝난 행위에만 둔다). 첫날을 넣어 센다(같은 법 제66조). -/
+기간은 3년이다(2007. 12. 21. 법률 제8730호 전 형사소송법 제249조 제1항. 그 전에 끝난 행위에만 둔다). 첫날을 넣어 센다(같은 법 제66조).
+시효의 정지(같은 법 제253조)가 없었다는 것까지 말하지 않는다. -/
 def ProsecutionBarred (w : World) : Prop :=
   w.charge = some .bannedPaper ∧ ∃ e c, w.brokerageEnded = some e ∧ w.indictedOn = some c ∧ e < 20071221 ∧ e + 30000 ≤ c
 
@@ -800,8 +811,7 @@ def FinedUnderAct (w : World) : Prop :=
 
 /-- 처분사유가 있다.
 [법리] "서명 및 날인"은 둘 다 해야 하므로 어느 하나라도 빠지면 사유가 된다(2008두16698).
-서명·날인할 서류는 거래당사자에게 교부하는 것이다(2022두57381).
-부정한 방법에 의한 등록에는 [법리] 옛 법의 허가갱신을 허위의 신청으로 받은 것도 든다(92누2806). -/
+서명·날인할 서류는 거래당사자에게 교부하는 것이다(2022두57381). -/
 def GroundMet (w : World) : Prop :=
   match w.ground with
   | some .finedUnderAct => FinedUnderAct w
@@ -814,7 +824,6 @@ def GroundMet (w : World) : Prop :=
         w.charge = some .selfDeal ∨ w.charge = some .dualAgency ∨ w.charge = some .speculation)
   | some .noStatement => w.statementGiven = some false ∨ w.statementKept = some false
   | some .noSignature => w.signed = some false ∨ w.sealed = some false
-  | some .falseRegistration => w.falseApplication = some true
   | some .other => w.otherGround
   | none => False
 
@@ -824,7 +833,7 @@ def GroundMet (w : World) : Prop :=
 업무정지는 6개월을 넘지 못한다(제39조 제1항). -/
 def KindFits (w : World) : Prop :=
   match w.sanction, w.ground with
-  | some .mustRevoke, some g => g = .finedUnderAct ∨ g = .lending ∨ g = .workedWhileSuspended ∨ g = .other ∨ g = .falseRegistration
+  | some .mustRevoke, some g => g = .finedUnderAct ∨ g = .lending ∨ g = .workedWhileSuspended ∨ g = .other
   | some .mayRevoke, some g => g = .secondOffice ∨ g = .prohibitedAct ∨ g = .other
   | some .suspend, some g =>
       (g = .lending ∨ g = .workedWhileSuspended ∨ g = .secondOffice ∨ g = .prohibitedAct ∨ g = .noStatement ∨ g = .noSignature ∨ g = .other) ∧
@@ -996,7 +1005,6 @@ def World.base : World where
   resaleRestricted := none
   askedAsClient := none
   usesHeadTitle := none
-  falseApplication := none
   largerDebt := none
   smallerDebt := none
   paidByLarger := none

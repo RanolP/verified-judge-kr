@@ -13,12 +13,11 @@
    "TransferMet w ∧ ¬ VoidDefeats w",
    "TransferMet w ∧ ¬ TrustDefeats w",
    "w.evidentNonPayment = false → TransferMet w",
-   "TransferMet w ∧ MergeExchange w",
+   "TransferMet w ∧ (w.exchangePurpose = some .mergeParcels → MergeExchange w)",
    "TransferMet w ∧ SeparateBuyback w",
    "TransferMet w ∧ ¬ BasisMoved w",
    "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w",
-   "TransferMet w ∧ ¬ TaxedTwice w",
-   "InScope w ∧ MutualSettlement w"
+   "TransferMet w ∧ ¬ TaxedTwice w"
   ],
   "notTransfer": [
    "¬ Transfer w",
@@ -30,8 +29,7 @@
  "weak_goals": [
   "w.evidentNonPayment = false → TransferMet w",
   "w.excessSettled = false → ¬ Transfer w",
-  "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w",
-  "InScope w ∧ MutualSettlement w"
+  "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w"
  ],
  "conclusion_ko": {
   "transfer": "과세대상인 양도가 있다",
@@ -61,8 +59,7 @@
   "SeparateBuyback",
   "BasisMoved",
   "ResaleNotExempt",
-  "TaxedTwice",
-  "MutualSettlement"
+  "TaxedTwice"
  ],
  "doctrines": {
   "onerous_examples": {

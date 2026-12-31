@@ -167,7 +167,7 @@
    "set": "validation",
    "old_expect": "liable",
    "old_note": "발기설립 시 현물출자는 주주 지위 취득을 반대급부로 하므로 설립등기 시에 반대급부 전부 이행이 이루어지고, 발기인이 2020. 4. 14. 주식을 교부받은 것만으로는 사실상 취득이 아니며 설립등기일인 2020. 8. 12.에 납세의무가 성립한다고 하였다. 주식 인수일에 취득했다고 보아 개정 전 감면규정을 적용한 원심을 파기환송하였다(과세처분 적법 방향).",
-   "status": "unproved",
+   "status": "proved",
    "court_conclusion": "liable",
    "conclusion": {
     "src": "s24",
@@ -185,14 +185,44 @@
      "src": "s10",
      "quote": "현물출자하기로 하여",
      "prop": "w.cause = .sale"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "원고가 이 사건 부동산을 원고의 설립등기일인 2020. 8. 12.에 취득하였음을 전제로",
+     "prop": "w.date = 20200812",
+     "note": "처분이 취득일로 삼은 날이다(처분의 내용)."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이 사건 부동산을 현물출자하기로 하여, 원고의 발기인으로서 2020. 4. 1. 정관을 작성하고",
+     "prop": "w.timing = some .promoterContribution"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "원고는 2020. 8. 12. 이 사건 부동산 소재지를 본점소재지로, 부동산 임대업 등을 그 목적으로 하여 설립등기를 마치고",
+     "prop": "w.incorporationDay = some 20200812"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "2020. 9. 3. 피고에게 100분의 75가 경감된 취득세 등을 신고·납부하고, 같은 날 이 사건 부동산에 관하여 현물출자를 원인으로 한 소유권이전등기를 마쳤다",
+     "prop": "w.regDay = some 20200903"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property\ncause := .sale",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 발기설립 현물출자의 취득시기(주식 교부일 대 설립등기일)이다. 취득시기 조문이 규칙에 없고, 뒤의 등기로 성립만 증명하면 다툼 없이 성립한다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "promoter_contribution"
+   ],
+   "model": "subject := .property\ncause := .sale\ndate := 20200812\ntiming := some .promoterContribution\nincorporationDay := some 20200812\nregDay := some 20200903",
+   "same_case_doctrine": [
+    "promoter_contribution"
+   ],
+   "goal": "AcquiredOn w w.date",
+   "proof": "simp only [AcquiredOn, hf.f4, hf.f3]\nexact ⟨hf.f5, 20200903, hf.f6, by decide⟩",
+   "note": "다툰 취득 시기(설립등기일)만 증명했다. 경감 규정의 적용은 말하지 않는다."
   }
  ]
 }

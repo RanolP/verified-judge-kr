@@ -81,6 +81,47 @@ inductive Filing
   | actual
   deriving Repr, DecidableEq
 
+/-- 양도가액 또는 취득가액 한쪽에 쓴 값의 종류(2027-01 규칙 추가). -/
+inductive PriceSrc
+  /-- 실지거래가액. -/
+  | actual
+  /-- 매매사례가액. -/
+  | comparable
+  /-- 감정가액. -/
+  | appraisal
+  /-- 환산가액(양도 당시 가액에 취득 당시와 양도 당시 기준시가의 비율을 곱한 취득가액). -/
+  | converted
+  /-- 상속개시일·증여일 현재 상속세 및 증여세법 제60조~제66조에 따라 평가한 가액. -/
+  | inheritTaxValue
+  /-- 기준시가(1978년까지는 시가표준액). -/
+  | standard
+  deriving Repr, DecidableEq
+
+/-- 기준시가라고 내세운 값이 나온 곳. -/
+inductive StdSource
+  /-- 국세청장이 정하는 특정지역의 배율방법. -/
+  | multiplier
+  /-- 지방세법상의 과세시가표준액. -/
+  | localTaxBase
+  /-- 민간업자가 쓰는 자료(부동산소개업자의 전산자료 등). -/
+  | privateList
+  deriving Repr, DecidableEq
+
+/-- 자산을 취득한 원인. -/
+inductive AcqMode
+  | purchase
+  | inherit
+  | gift
+  deriving Repr, DecidableEq
+
+/-- 지정지역 안 부동산을 산 공익사업의 종류(구 조세특례제한법 제85조). -/
+inductive Project
+  /-- 관광지 조성사업(구 관광사업법·관광진흥법). -/
+  | tourism
+  /-- 토지등소유자가 시행하는 도시환경정비사업(구 도시 및 주거환경정비법 제8조). -/
+  | ownerRenewal
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
 structure World where
@@ -156,6 +197,51 @@ structure World where
   nonBusinessLand : Prop
   /-- [평가] 시행령 제176조의2의 추계 사유(증빙이 없거나 미비·거짓)와 방법의 순서를 갖췄다. -/
   estimable : Prop
+  -- 2027-01 규칙 추가에서 더한 사실
+  /-- 과세관청이 양도가액에 쓴 값. -/
+  transferUsed : Option PriceSrc := none
+  /-- 과세관청이 취득가액에 쓴 값. -/
+  acqUsed : Option PriceSrc := none
+  /-- 취득한 원인. -/
+  acqMode : Option AcqMode := none
+  /-- 취득 당시 그 토지의 개별공시지가가 고시되어 있었다. -/
+  landPriceNoticed : Bool := false
+  /-- 법원이 인정한 취득 당시의 정상가액(시가). -/
+  normalAcqValue : Option Int := none
+  /-- 취득한 때와 몇 달 안에 이루어진 그 자산의 매매대금. -/
+  nearSalePrice : Option Int := none
+  /-- 취득한 때와 그 매매 사이에 시가가 변동했다. -/
+  priceMoved : Option Bool := none
+  /-- [평가] 그 매매대금이 정상시가에 비해 특히 높게 정해졌다고 볼 사유가 있다. -/
+  nearSaleAbnormal : Prop := False
+  /-- 기준시가라고 내세운 값이 나온 곳. -/
+  stdSource : Option StdSource := none
+  /-- 과세관청이 실지거래가액으로 과세하면서 근거로 든 재산제세조사사무처리규정(국세청훈령 제980호) 제72조 제3항의 호. -/
+  citedItem : Option Nat := none
+  /-- 실지거래가액에 따른 양도차익이 기준시가에 의한 양도차익에 미치지 못한다(두 금액의 비교). -/
+  actualGainBelowStd : Bool := false
+  /-- 자산을 교환으로 양도했다. -/
+  exchange : Bool := false
+  /-- 교환할 때 각 목적물의 시가감정을 하고 그 차액을 정산하는 등 금전가치를 표준으로 삼는 절차를 밟았다. -/
+  exchangeAppraised : Option Bool := none
+  /-- 개량비의 액이 확인된다(`some true`) / 확인되지 않는다고 법원이 인정했다(`some false`). -/
+  improvementFound : Option Bool := none
+  /-- 확인된 개량비의 액. -/
+  improvement : Int := 0
+  /-- 증여자의 채무를 수증자가 인수하는 조건의 증여(부담부증여)로 이전했다. 채무 인수 말고 따로 정한 대금이 없다. -/
+  burdenedGift : Bool := false
+  /-- 자산이 속한 공익사업. -/
+  project : Option Project := none
+  /-- 그 사업의 예정지역 지정을 고시한 날(관광지 지정일, 정비구역 지정일). -/
+  zoneNotice : Option Nat := none
+  /-- 사업인정고시일(다른 법률이 사업인정으로 보는 고시 포함). -/
+  bizApproval : Option Nat := none
+  /-- 지정지역(투기지정지역)으로 지정된 날. -/
+  areaDesignated : Option Nat := none
+  /-- 그 사업의 시행자에게 양도했다(수용 포함). 토지등소유자가 시행하는 정비사업이면 `operatorFixed`로 본다. -/
+  toOperator : Bool := false
+  /-- 산 사람이 사업시행인가를 받거나 미리 사업시행자로 지정되어 시행자로 확정된 날. -/
+  operatorFixed : Option Nat := none
 
 /-! ## 조문 버전
 
@@ -449,6 +535,129 @@ def Unlawful (w : World) : Prop :=
     CeilingExceeded w
   | .estimated => LawHas w 6051 20000101 ∧ Found w
   | .mixed => (OldActualEra w ∧ DecHas w 9698 19800101) ∨ (EraB w ∧ DealKind w ∧ Found w)
+
+/-! ## 2027-01에 더한 규칙
+
+`Lawful`·`Unlawful`은 그대로 두고, 그것이 담지 않는 쟁점의 결론을 따로 정의했다. 모두 결론의 일부만 말한다(약한 목표). -/
+
+/-- 훈령 제980호 제72조 제3항 가운데 무효인 호. [법리] 제8호(공정과세위원회 자문을 거쳐 세무서장이 투기거래로 인정한 때)는
+식별 기준 없이 과세관청의 주관적 판단에 맡겨 조세법률주의에 위배되어 무효다(89누8149, 90누3768, 90누2543). 제1호·제5호는
+유효하다(91누10701). 나머지 호는 정하지 않는다. -/
+inductive ItemVoid : Nat → Prop
+  | eight : ItemVoid 8
+
+/-- 과세관청이 실지거래가액으로 과세하면서 근거로 든 지정 거래 사유가 무효인 규정이다. 구 시행령 제170조 제4항 제2호가
+국세청장에게 지정을 맡긴 시기(1989. 7. 31.까지 양도분)만 본다. 다른 사유가 있는지는 말하지 않는다. -/
+def CitedItemVoid (w : World) : Prop :=
+  StdEra w ∧ DecLacks w 12767 19890801 ∧ w.assessed = .actual ∧ ∃ n, w.citedItem = some n ∧ ItemVoid n
+
+/-- [법리] 1989. 8. 1. 전의 구 시행령 제170조 제4항 제1호·제2호는 증빙서류의 제출기한이나 원용할 수 있는 사람을 한정하지
+않았다. 그래서 신고를 하지 않은 양도자도 그 거래에 해당하면 사실심 변론종결 때까지 실지거래가액을 확인할 자료를 내서
+실지거래가액에 의한 산정을 구할 수 있다(92누7290, 91누10701). 1989. 8. 1. 이후의 제2호에는 적용되지 않는다(96누631). -/
+def ClaimableUntilTrial (w : World) : Prop := EraB w ∧ DecLacks w 12767 19890801 ∧ DealKind w
+
+/-- [법리] 1989. 8. 1. 이후의 구 시행령 제170조 제4항 제2호 유형에 해당해도, 실지거래가액에 따른 양도차익이 기준시가에 의한
+양도차익에 미치지 못하면 과세관청은 그 거래를 실지거래가액 적용대상에서 제외하고 기준시가로 과세할 수 있다
+(93누852, 93누15090). 신고 사유(제3호)가 있는지는 말하지 않는다. -/
+def StdDespiteSpec (w : World) : Prop :=
+  EraB w ∧ DecHas w 12767 19890801 ∧ w.assessed = .standard ∧ w.actualGainBelowStd = true
+
+/-- [법리] 단순한 교환이면 실지양도가액을 확인할 수 없다. 목적물의 금전가치를 표준으로 하는 가치적 교환으로서 시가감정과
+차액 정산을 한 때에는 확인할 수 있다(92누14472, 96누860, 98두19841). -/
+def PlainExchange (w : World) : Prop := w.exchange = true ∧ w.exchangeAppraised = some false
+
+/-- 기준시가 과세가 실지양도가액·실지 양도차익의 한도를 넘어 위법하다. 실지양도가액을 확인할 수 없는 단순한 교환에는
+한도를 댈 수 없다. -/
+def CeilingDue (w : World) : Prop := CeilingExceeded w ∧ ¬ PlainExchange w
+
+/-- 상속·증여로 취득한 자산의 취득 당시 정상가액이 확인된다.
+[법리] 취득한 때와 가까운 때의 매매대금은, 그 사이 시가 변동이 없고 특히 높게 정해졌다고 볼 사유가 없으면 취득 당시의
+정상가액이다(81누393). -/
+def NormalValueKnown (w : World) : Prop :=
+  (∃ v, w.normalAcqValue = some v) ∨
+  (∃ p, w.nearSalePrice = some p ∧ w.priceMoved = some false ∧ ¬ w.nearSaleAbnormal)
+
+/-- 실지거래가액 원칙 시기(1982년까지)에, 상속·증여로 취득한 자산의 취득가액을 기준시가(시가표준액)로 잡은 것이 잘못이다.
+매입·건설로 취득하지 않은 자산의 "취득에 소요된 실지거래가액"은 취득 당시의 정상가액이다(구 시행령 제94조 제1항 제1호,
+제86조 제1항 제3호. 84누494, 84누402, 81누393). 그것이 확인되고 실지양도가액도 확인되면 실지거래가액이 불분명한 경우가
+아니어서 기준시가를 쓸 수 없다(구 법 제23조 제4항, 제45조 제1항 제1호, 구 시행령 제170조 제1항 본문). -/
+def AcqStdWrong (w : World) : Prop :=
+  OldActualEra w ∧ (w.acqMode = some .inherit ∨ w.acqMode = some .gift) ∧ NormalValueKnown w ∧
+    (∃ p, w.transferPrice = some p) ∧ w.acqUsed = some .standard
+
+/-- 취득가액으로 쓴 값이 법령상 취득 당시의 실지거래가액으로 인정된다: 실지거래가액 자체이거나, 2000. 1. 1. 이후 양도분에서
+상속·증여받은 자산에 쓴 상속개시일·증여일 현재 상증법 평가액이다(시행령 제163조 제9항, 대통령령 제16664호. [법리] 이 조항은
+법 제97조 제5항의 위임에 따른 것으로 유효하다: 2006두1326). 단서(개별공시지가 고시 전에 취득한 토지 등은 다른 가액과
+비교한다) 때문에 취득 당시 개별공시지가가 고시되어 있던 토지만 본다. -/
+def AcqCountsActual (w : World) : Prop :=
+  w.acqUsed = some .actual ∨
+  (LawHas w 6051 20000101 ∧ (w.acqMode = some .inherit ∨ w.acqMode = some .gift) ∧ w.landPriceNoticed = true ∧
+    w.acqUsed = some .inheritTaxValue)
+
+/-- 양도가액과 취득가액에 쓴 값의 짝이 법 제100조 제1항(법률 제6051호, 2000. 1. 1. 이후 양도분)에 맞다: 양도가액을
+실지거래가액(기준시가가 아닌 추계가액 포함)에 의하면 취득가액도 실지거래가액(매매사례가액·감정가액·환산가액 포함)에 의하고,
+양도가액을 기준시가에 의하면 취득가액도 기준시가에 의한다. 추계방법의 순서는 보지 않는다. -/
+def PairOk (w : World) : Prop :=
+  LawHas w 6051 20000101 ∧
+  (((w.transferUsed = some .actual ∨ w.transferUsed = some .comparable ∨ w.transferUsed = some .appraisal) ∧
+      (AcqCountsActual w ∨ w.acqUsed = some .comparable ∨ w.acqUsed = some .appraisal ∨
+        w.acqUsed = some .converted)) ∨
+   (w.transferUsed = some .standard ∧ w.acqUsed = some .standard))
+
+/-- 부담부증여한 자산을 실지거래가액 사유가 있어도 추계로 결정할 수 있다(법 제114조 제5항, 법률 제6051호).
+[법리] 실지거래가액은 거래대금 그 자체나 급부의 대가로 약정한 금액이고(97누6629), 부담부증여에서 수증자가 인수한 채무액은
+그런 대금이 아니어서 실지양도가액을 확인할 수 없는 경우에 해당한다(2006두7171). 매매사례가액·감정가액이 있는지(시행령
+제176조의2 제3항의 순서)는 말하지 않는다. -/
+def GiftEstimateOpen (w : World) : Prop :=
+  w.assessed = .estimated ∧ LawHas w 6051 20000101 ∧ w.burdenedGift = true ∧
+    (NewActualEra w ∨ (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w))))
+
+/-- 기준시가라고 내세운 값이 법령이 정한 기준시가가 아니다. 1982년까지 토지·건물과 부동산을 취득할 수 있는 권리의 기준시가는
+국세청장이 정하는 특정지역의 배율방법에 의한 가액이거나 지방세법상의 과세시가표준액에 의한 가액이다(구 법 제60조,
+구 시행령 제115조 제1항 제1호, 대통령령 제10977호로 개정되기 전). -/
+def NotStdValue (w : World) : Prop :=
+  OldActualEra w ∧ (w.asset = .realty ∨ w.asset = .realtyRight) ∧
+    ∃ s, w.stdSource = some s ∧ s ≠ .multiplier ∧ s ≠ .localTaxBase
+
+/-- 양도가액에서 공제할 취득가액과 개량비의 합. 취득가액(구 법 제45조 제1항 제1호)과 설비비·개량비(제2호)는 따로 공제한다.
+[법리] 실지취득가액이 확인되면, 개량비의 액이 확인되지 않아도 취득가액만 공제하고 취득가액을 기준시가로 바꾸지 않는다
+(89누3717). 개량비가 확인되는지 모르면 정하지 않는다. -/
+def Costs (w : World) : Option Int :=
+  match w.acqPrice, w.improvementFound with
+  | some a, some true => some (a + w.improvement)
+  | some a, some false => some a
+  | _, _ => none
+
+/-- 실지취득가액이 그대로 공제되고 그것만 공제된다. -/
+def AcqOnlyCosts (w : World) : Prop := ∃ a, w.acqPrice = some a ∧ Costs w = some a
+
+/-- 구 조세특례제한법 제85조의 기준시가 과세기준일. 사업 예정지역의 지정을 고시한 날이 원칙이다.
+[법리] 관광지 조성사업에서는 조성계획 승인일이 아니라 관광지 지정일이다(2013두9618). 정비사업에서는 정비구역 지정일이다
+(구 조특법 시행령 제79조의2 제1항 별표 7, 2009두14088이 인용한 내용).
+고시한 날이 지정지역 지정 뒤면 지정지역 지정일, 사업인정고시일부터 소급해 2년 안이면 그 2년이 되는 날이다
+(둘이 겹치는 경우의 우선순위는 조문에 없어 지정지역 지정일을 앞세웠다). -/
+def BaseDay (w : World) : Option Nat :=
+  match w.project, w.zoneNotice with
+  | some _, some n =>
+    if w.areaDesignated.any (fun g => decide (g < n)) then w.areaDesignated
+    else if w.bizApproval.any (fun b => decide (b - 20000 < n)) then w.bizApproval.map (· - 20000)
+    else some n
+  | _, _ => none
+
+/-- 그 사업의 시행자에게 양도했다. [법리] 토지등소유자가 시행하는 도시환경정비사업에서는 양도 당시 이미 사업시행인가를
+받았거나 미리 사업시행자로 지정된 사람이어야 하고, 나중에 인가를 받은 것으로는 안 된다(2009두14088). -/
+def SoldToOperator (w : World) : Prop :=
+  match w.project with
+  | some .ownerRenewal => ∃ o t, w.operatorFixed = some o ∧ w.transferDate = some t ∧ o ≤ t
+  | some .tourism => w.toOperator = true
+  | none => False
+
+/-- 구 조세특례제한법 제85조(법률 제7322호, 2005. 1. 1. 시행. 법률 제8146호로 삭제)의 특례: 지정지역 안 부동산을 기준시가
+과세기준일 전에 취득하여 2006. 12. 31.까지 사업시행자에게 양도하면 기준시가에 의할 수 있다. 실지거래가액으로 신고한
+경우(단서)는 뺀다. -/
+def Special85 (w : World) : Prop :=
+  (∃ t, w.transferDate = some t ∧ 20050101 ≤ t ∧ t ≤ 20061231) ∧ w.inDesignatedArea = true ∧
+    (∃ a b, w.acqDate = some a ∧ BaseDay w = some b ∧ a < b) ∧ SoldToOperator w ∧ ¬ FilingGround w
 
 /-! ## 규칙에 관한 일반 정리 -/
 

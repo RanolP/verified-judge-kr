@@ -528,7 +528,7 @@
    ],
    "status": "proved",
    "model": "regime := .localGov\nact := some .levySurcharge\noccupiedArea := some 176\nchargedArea := some 50000",
-   "note": "법원은 산정 방법이 위법하다고 했을 뿐, 정당한 변상금 액수를 셈하거나 부과액이 그것을 넘는다고 하지는 않아 amount_over가 아니라 other로 적었다. 부과금액은 두 처분의 678,640원과 2,257,140원이다.",
+   "note": "법원은 산정 방법이 위법하다고 했을 뿐, 정당한 변상금 액수를 셈하거나 부과액이 그것을 넘는다고 하지는 않아 amount_over가 아니라 area_over로 적었다. 부과금액은 두 처분의 678,640원과 2,257,140원이다. 사용요율도 공유재산 조례의 것을 써야 한다는 부분(s78, s79)은 증명하지 않아 약한 목표다.",
    "same_case_doctrine": [
     "actual_area"
    ],

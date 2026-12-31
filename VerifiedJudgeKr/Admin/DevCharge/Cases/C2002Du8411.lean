@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 처분(또는 원심)이 삼은 부과 종료 시점이 옳다
 [s9] 원문: "이러한 원심의 사실인정과 판단은 정당하고"
-
-**미증명** (rule_gap): 순환: 다툰 것이 첫회 부불금 지급일·착공신고일에 사실상 개발이 끝났는지다. 규칙은 그 평가(developedThen)를 원시 술어로 두고 공구별 준공 무렵까지 기반시설 공사가 이어졌다는 사실에서 끌어내지 못하므로, 다툰 평가를 전제로 받아야 결론이 나온다. 토지만을 개발한 사업이라고 바로 말하는 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "위 각 공구별 공사준공일을 기준으로 그 각 공구에 해당하는 택지들에 대한 개발부담금의 부과종료시점을 산정하여야 한다고 판단하였다" -/
   f1 : w.assumedEnd = some .workDone
@@ -35,13 +33,17 @@ structure Findings (w : World) : Prop where
   f3 : w.saleEarlier = some true
   /-- [s8] 원문: "단계별 최종 준공일 이전인 각 공구별 공사준공일" -/
   f4 : w.workDoneEarlier = some true
+  /-- [s8] 원문: "이 사건 개발사업을 주택건설사업자 등과 합동개발방식에 의하여 시행하면서" -/
+  f5 : w.jointDevelopment = some true
+  /-- [s8] 원문: "위 택지를 분양한 후 첫 회 부불금을 지급받은 날 또는 건축착공신고일 이후에도 조성공사를 계속하여" -/
+  f6 : w.worksContinued = some true
+  /-- [s8] 원문: "공구별 준공검사를 받을 무렵에 이르러 전기, 가스, 상하수도 등 택지로서의 사용목적에 부합하는 제반 기반시설의 공사가 완료되고" -/
+  f7 : w.infraDone = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.works = some .landOnly → ¬ w.developedThen → EndSupported w := by
-  intro h1 h2
-  exact ⟨.workDone, hf.f1, h1, hf.f4, Or.inl hf.f3, h2⟩
+theorem holding (w : World) (hf : Findings w) : JointDevEnd w := by
+  exact ⟨hf.f1, hf.f5, hf.f4, Or.inl hf.f3, hf.f6, hf.f7⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -49,10 +51,13 @@ def model : World :=
     assumedEnd := some .workDone
     buyer := some .outsiders
     saleEarlier := some true
-    workDoneEarlier := some true }
+    workDoneEarlier := some true
+    jointDevelopment := some true
+    worksContinued := some true
+    infraDone := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

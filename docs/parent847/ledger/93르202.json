@@ -251,18 +251,14 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "analogy"
+    "prosecutor_defendant"
    ],
-   "note": "법원의 결론은 검사를 상대로 한 과거 사실혼관계 존재확인의 소가 적법하고 이유 있다는 것이다. goals 키에 꼭 맞는 것이 없어 가장 가까운 allowed(다툴 수 있다)로 적었다. 친생부인의 소와는 관계가 없다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 검사의 피고적격과 과거 신분관계의 확인의 이익이다. 규칙에는 사실혼관계존부확인의 소에 기간을 유추적용하는 것만 있고, 피고적격이나 확인의 이익이 있다는 결론을 내는 술어가 없다. 기간은 법원이 판단하지 않았고 소를 낸 날도 판결문에 없다.",
-   "partial": {
-    "goal": "clockOf w = some .death",
-    "proof": "simp [clockOf, hf.f1, hf.f2]"
-   },
+   "note": "검사에게 피고적격이 있다는 부분만 증명한다. 확인의 이익이 있다는 판단(s16, s21)과 사실혼이 있었다는 본안은 규칙에 없다. 94므1447은 이 판결의 상고심으로 같은 법리를 일반론으로 말했다. 81므76은 제척기간까지 유추적용한다고 했다. goals 키에 꼭 맞는 것이 없어 가장 가까운 allowed로 적었다.",
+   "status": "proved",
    "model": "suit := some .deFactoMarriage,\ndefendant := some .prosecutor,\neventOn := some 19920527",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "goal": "ProsecutorProper w",
+   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3⟩"
   }
  ]
 }

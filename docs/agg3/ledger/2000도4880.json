@@ -166,7 +166,7 @@
     "tax_completion"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1168428655, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by rw [hf.f8]; decide, 1997, hf.f5, by rw [hf.f3]; decide, by decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
+   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1168428655, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by simp [hf.f8], 1997, hf.f5, by rw [hf.f3]; decide, by decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
    "note": "다툰 점: 어느 포탈행위들을 한 해의 1죄로 묶는가(원심은 사업연도·과세기간별로, 대법원은 기수 연도별로 묶었다). 묶음 자체는 전제로 받지 않고, 원심이 인정하고 대법원이 옳다고 한 행위별 세액과 납부기한 경과일만 받아 규칙(yearSum)이 1997년분 1168428655원을 계산하게 했다. 본죄의 유죄는 s7에서 따로 확정했다. f3의 구절은 두 행위 사이의 다른 행위까지 걸쳐 있고, 이 쟁점의 연도에 기수가 된 두 행위만 적었다. f8은 피고인이 그 회사의 실질적 경영자로서 신고를 누락했다는 구절을 행위자(여러 납세의무자에게 가담한 신분 없는 공범이 아님)로 옮긴 것이고, 이 점은 다투어지지 않았다. 공소사실의 네 행위를 모두 acts에 적고, 어느 것이 이 연도에 드는지는 규칙(yearSum)이 기수일로 가린다.",
    "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 1070503770, .self, none, none, some (.on 19970331)⟩, ⟨.cash 2928526627, .self, none, none, some (.on 19980331)⟩, ⟨.cash 97924885, .self, none, none, some (.on 19970725)⟩, ⟨.cash 178519559, .self, none, none, some (.on 19980125)⟩]\nexhaustive := true\nyear := some 1997\nendedOn := some 19970725\nlowerOn := some 20001010\nbaseCrime := True\noutsider := some false",
    "same_case_doctrine": [
@@ -247,7 +247,7 @@
     "tax_completion"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 3107046186, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by rw [hf.f8]; decide, 1998, hf.f5, by rw [hf.f3]; decide, by decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
+   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 3107046186, ⟨1, 500000000, 2, 5⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by simp [hf.f8], 1998, hf.f5, by rw [hf.f3]; decide, by decide⟩\n· simp only [Applies, hf.f1, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
    "note": "다툰 점: 어느 포탈행위들을 한 해의 1죄로 묶는가(원심은 사업연도·과세기간별로, 대법원은 기수 연도별로 묶었다). 묶음 자체는 전제로 받지 않고, 원심이 인정하고 대법원이 옳다고 한 행위별 세액과 납부기한 경과일만 받아 규칙(yearSum)이 1998년분 3107046186원을 계산하게 했다. 본죄의 유죄는 s7에서 따로 확정했다. f3의 구절은 두 행위 사이의 다른 행위까지 걸쳐 있고, 이 쟁점의 연도에 기수가 된 두 행위만 적었다. f8은 피고인이 그 회사의 실질적 경영자로서 신고를 누락했다는 구절을 행위자(여러 납세의무자에게 가담한 신분 없는 공범이 아님)로 옮긴 것이고, 이 점은 다투어지지 않았다. 공소사실의 네 행위를 모두 acts에 적고, 어느 것이 이 연도에 드는지는 규칙(yearSum)이 기수일로 가린다.",
    "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 1070503770, .self, none, none, some (.on 19970331)⟩, ⟨.cash 2928526627, .self, none, none, some (.on 19980331)⟩, ⟨.cash 97924885, .self, none, none, some (.on 19970725)⟩, ⟨.cash 178519559, .self, none, none, some (.on 19980125)⟩]\nexhaustive := true\nyear := some 1998\nendedOn := some 19980331\nlowerOn := some 20001010\nbaseCrime := True\noutsider := some false",
    "same_case_doctrine": [

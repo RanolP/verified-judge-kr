@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.saleRevenueIn = some false
 
 theorem holding (w : World) (hf : Findings w) : UpheldX w := by
-  exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized ⟨_, hf.f2⟩ hf.f3)⟩
+  exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized hf.f2 hf.f3)⟩
 
 #assert_no_extra_axioms holding
 

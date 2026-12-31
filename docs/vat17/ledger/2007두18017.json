@@ -258,7 +258,7 @@
     }
    ],
    "goal": "ApportionedBy w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [SmallExemptShare, hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
    "doctrines_used": [
     "apportion_decree"
    ]

@@ -142,6 +142,11 @@
      "src": "s9",
      "quote": "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고",
      "prop": "w.writtenPeriod = some 19942"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.specialTiming = none"
     }
    ],
    "assessments": [],
@@ -152,7 +157,7 @@
    ],
    "same_case_doctrine": [],
    "goal": "WrongUsablePeriod w",
-   "proof": "exact ⟨hf.f1, 19932, 19942, hf.f2, hf.f3, by decide⟩",
+   "proof": "exact ⟨hf.f1, by simp [hf.f4], 19932, 19942, hf.f2, hf.f3, by decide⟩",
    "note": "법원의 공급시기 판단(1993. 11. 2.)을 전제로 받지 않고, 권리 일체를 넘겨받아 쓰기 시작했다는 사실에서 조문으로 끌어냈다."
   }
  ]

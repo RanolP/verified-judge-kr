@@ -191,10 +191,10 @@ namespace I4
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s81] 원문: "이러한 원심의 판단에 장기부과제척기간에 관한 법리를 오해하는 등의 잘못이 없다"
 
-**미증명** (rule_gap): 제1호의2 각 목 가산세의 기산일을 정하는 규칙이 없다(StartsOn.filing은 본세와 그에 딸린 신고·납부 가산세(Main w)에만 적용된다). 판결문에도 이 가산세의 기산일이나 과세기간별 신고기한 날짜가 없다. 본세 포탈과 무관하게 기간이 10년이라는 점(∀ d, Period w d 10)만 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: listed_penalty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "2011년 1기분부터 2017년 2기분까지의 부가가치세(가산세 포함) 합계 4,744,080,540원" -/
   f1 : w.tax = .vat
@@ -206,18 +206,29 @@ structure Findings (w : World) : Prop where
   f4 : 20190121 ≤ w.assessed ∧ w.assessed ≤ 20190401
   /-- [s17] 원문: "2011년부터 2017년까지, 원고 1 회사가 원고 2 회사로부터 라면스프 원료를 공급받았음에도 소외 3 회사 명의로 발급된 세금계산서(계산서 포함)를" -/
   f5 : 20110101 ≤ w.invoiceOn
+  /-- [s18] 원문: "세금계산서위장수취가산세 등으로 2011년 1기분부터 2017년 2기분까지의 부가가치세(가산세 포함)" -/
+  f6 : ∃ y h, w.vatPeriod = some (y, h) ∧ 2011 ≤ y ∧ y ≤ 2017
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.startShift = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s80] 원문: "원고 1 회사가 부정행위로 구 부가가치세법 제60조 제3항 제4호에 따른 위장세금계산서를 수취한 이상" -/
   a1 : w.fraudAct
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ d, Period w d 10 := by
-  intro d
-  exact .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
+  obtain ⟨y, h, hp, hy1, hy2⟩ := hf.f6
+  have hs : StartsOn w (nextDay (vatDueOn w y h)) :=
+    .penaltyVat y h hf.f3 (by simp [Main, hf.f2]) hf.f1 hf.f7 hp
+  have hlo : 20110726 ≤ nextDay (vatDueOn w y h) := by
+    have hy : y = 2011 ∨ y = 2012 ∨ y = 2013 ∨ y = 2014 ∨ y = 2015 ∨ y = 2016 ∨ y = 2017 := by omega
+    rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> cases h <;>
+      exact (vatStart_between w _ _ 20110726 20180209 (by decide)).1
+  refine ⟨_, 10, hs, .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1, ?_⟩
+  exact Nat.lt_of_le_of_lt hf.f4.2 (Nat.lt_of_lt_of_le (by decide : 20190401 < 20110726 + 10000 * 10)
+    (Nat.add_le_add_right hlo _))
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -226,10 +237,11 @@ def model : World :=
     levy := .listed
     assessed := 20190121
     invoiceOn := 20110101
-    fraudAct := True }
+    fraudAct := True
+    vatPeriod := some (2011, .first) }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, rfl, rfl, ⟨by decide, by decide⟩, by decide, ⟨2011, .first, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

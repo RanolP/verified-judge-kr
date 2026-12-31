@@ -22,24 +22,35 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s8] 원문: "과점주주의 요건에 해당되지 아니한다 할 것이다"
 
-**미증명** (rule_gap): 다툼은 정리절차 개시 뒤 과점주주가 된 자가 지배할 지위에 있는지이다. ¬canExercise는 그 판단이 곧 결론이고, 정리절차에서 지배 지위를 배제하는 규칙은 없다.
+이 판결이 스스로 세운 법리로 증명함: control, reorg_control
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써" -/
   f1 : w.subject = .shares
   /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써" -/
   f2 : w.sharesAcquired
+  /-- [s8] 원문: "소외 회사에 대하여는 1989.7.19. 회사정리법에 의하여 정리절차가 이미 개시되어 있었고" -/
+  f3 : w.reorgDay = some 19890719
+  /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써 비로소 소외 회사의 과점주주가 되었다" -/
+  f4 : w.shareDay = some 19890911
+
+theorem holding (w : World) (hf : Findings w) : ReorgBlocked w := by
+  exact ⟨hf.f1, 19890719, 19890911, hf.f3, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     subject := .shares
-    sharesAcquired := True }
+    sharesAcquired := True
+    reorgDay := some 19890719
+    shareDay := some 19890911 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

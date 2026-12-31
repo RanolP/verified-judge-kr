@@ -204,7 +204,7 @@ inductive TaxRole
   | taxpayer
   /-- 납세의무자인 법인의 대표자, 법인·개인의 대리인·사용인·종업원(조세범처벌법 제3조의 행위자). -/
   | actor
-  /-- 다른 사람(납세의무자)에게 소득을 지급하면서 그 사람의 조세를 원천징수할 의무를 지는 자. 납세의무자도 행위자도 아니다. -/
+  /-- 다른 사람(납세의무자)에게 소득을 지급하면서 그 사람의 조세를 원천징수할 의무를 지는 자. 납세의무자의 대표자·대리인·사용인·종업원으로 적히지 않은 경우다. -/
   | withholder
   deriving Repr, DecidableEq
 
@@ -381,12 +381,13 @@ def yearSum (y : Nat) : List Act → Option Won
     | _, _ => none
 
 /-- 하나의 죄의 액수가 `a`다. 판결문이 액수를 빠짐없이 적었을 때(`exhaustive`)만 선다.
-조세포탈은 연도마다 하나의 죄다(2000도4880). 신분이 없는 공범에게는 이 합산을 쓰지 않는다(97도2429).
+조세포탈은 연도마다 하나의 죄다(2000도4880). 신분이 없는 공범에게는 이 합산을 쓰지 않는다(97도2429). 원천징수의무자이고
+행위자의 신분이 있다는 것(`outsider = some false`)이 알려지지 않았으면 신분 없는 공범과 같이 본다.
 그 연도에 기수가 된 세액이 없으면(합계 0) 서지 않는다. -/
 def AmountIs (w : World) (a : Won) : Prop :=
   w.exhaustive = true ∧
   match w.law with
-  | .tax => w.outsider ≠ some true ∧ ∃ y, w.year = some y ∧ yearSum y w.acts = some a ∧ 0 < a
+  | .tax => ¬ (w.outsider = some true ∨ (w.outsider = none ∧ w.taxRole = some .withholder)) ∧ ∃ y, w.year = some y ∧ yearSum y w.acts = some a ∧ 0 < a
   | _ => OneCrime w ∧ DatesOk w ∧ sumActs (countedActs w) = a
 
 /-! ## 적용할 시행본 -/
@@ -459,11 +460,6 @@ def Excluded (w : World) : Prop :=
 def WithholderExcluded (w : World) : Prop :=
   w.law = .tax ∧ w.taxRole = some .withholder ∧ EachUnder w
 
-/-- 원천징수의무자이면 신분 없는 공범이라는 법리 아래에서 `WithholderExcluded`는 `Excluded`의 한 경우다. -/
-theorem excluded_of_withholder (w : World) (hr : w.taxRole = some .withholder → w.outsider = some true)
-    (h : WithholderExcluded w) : Excluded w :=
-  ⟨fun hb => (by rw [h.1] at hb; cases hb), Or.inr (Or.inl ⟨Or.inr (Or.inr (Or.inl ⟨h.1, hr h.2.1⟩)), h.2.2⟩)⟩
-
 /-- 특정범죄가중법 제2조 제2항(2008. 12. 26. 시행 법률 제9169호) 벌금의 기준 수뢰액.
 [법리] 시행 전후에 걸친 포괄일죄는 시행 뒤에 받은 액수만 기준이 된다(2011도4260). 벌금은 그 2배 이상 5배 이하다. -/
 def FineBasis (w : World) (a : Won) : Prop :=
@@ -503,7 +499,7 @@ theorem excluded_sound (w : World) (n : Nat) (h : Excluded w) : ¬ Aggravated w 
     · rcases hs with ⟨h', _⟩ | ⟨h', _⟩ | ⟨_, h'⟩ | ⟨h', _⟩
       · rw [h] at h'; cases h'
       · exact h' h
-      · exact ha.1 h'
+      · exact ha.1 (Or.inl h')
       · rw [h] at h'; cases h'
   · rw [ha.1] at h; cases h
   · obtain ⟨_, ha⟩ := ha
@@ -522,6 +518,17 @@ theorem excluded_sound (w : World) (n : Nat) (h : Excluded w) : ¬ Aggravated w 
     · rw [he] at he'; cases he'; exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 h1)
     · simp only [Applies, he, hj] at hb
       exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 hb.1))
+
+/-- 원천징수의무자의 갈래와 적극 결론도 함께 서지 않는다(행위자의 신분이 따로 알려진 경우는 말하지 않는다). -/
+theorem withholderExcluded_sound (w : World) (n : Nat) (h : WithholderExcluded w) (ho : w.outsider ≠ some false) :
+    ¬ Aggravated w n := by
+  rintro ⟨_, _, _, a, b, ⟨_, ha⟩, _⟩
+  simp only [h.1] at ha
+  refine ha.1 ?_
+  match hw : w.outsider with
+  | some true => exact Or.inl rfl
+  | some false => exact absurd hw ho
+  | none => exact Or.inr ⟨rfl, h.2.1⟩
 
 /-- 돌려준 액수나 누가 받았는지는 합계에 영향이 없다. -/
 theorem sumActs_ignores (a : Act) (t : Taker) (r : Option Won) (as : List Act) :
@@ -566,7 +573,7 @@ theorem base0_silent : ¬ Excluded World.base0 ∧ ∀ n, ¬ Aggravated World.ba
 
 #assert_no_extra_axioms excluded_sound
 #assert_no_extra_axioms base0_silent
-#assert_no_extra_axioms excluded_of_withholder
+#assert_no_extra_axioms withholderExcluded_sound
 
 /-! ## 경계와 반례의 확인 -/
 

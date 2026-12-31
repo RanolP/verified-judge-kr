@@ -26,7 +26,12 @@
    "LongExcluded w",
    "Interrupted w",
    "MinorTolled w",
-   "DefenseBarred w"
+   "DefenseBarred w",
+   "RefiledInterrupted w",
+   "JointInterrupted w",
+   "NotRunFromTort w",
+   "RefiledInTime w",
+   "¬ CommercialMayApply w"
   ],
   "undetermined": []
  },
@@ -34,7 +39,10 @@
   "LateAfterRelief w",
   "¬ ShortLapsed w",
   "¬ LongLapsed w",
-  "LongExcluded w"
+  "LongExcluded w",
+  "NotRunFromTort w",
+  "RefiledInTime w",
+  "¬ CommercialMayApply w"
  ],
  "conclusion_ko": {
   "lawful": "시효가 완성되어 청구권이 소멸했다",
@@ -53,7 +61,8 @@
   "specialDelay",
   "pastHistory34",
   "unconstApplies",
-  "waived"
+  "waived",
+  "serviceInjury"
  ],
  "rule_predicates": [
   "PublicMoney",
@@ -71,7 +80,16 @@
   "Timely",
   "DefenseBarred",
   "NoBarGround",
-  "LateAfterRelief"
+  "LateAfterRelief",
+  "JudicialClaim",
+  "RefiledInterrupted",
+  "JointInterrupted",
+  "Barred",
+  "ShortRuns",
+  "ShortDone",
+  "NotRunFromTort",
+  "RefiledInTime",
+  "CommercialMayApply"
  ],
  "doctrines": {
   "knew_concrete": {
@@ -158,6 +176,44 @@
    "sources": [
     "2012다202819",
     "2012다204273"
+   ]
+  },
+  "payment_order_claim": {
+   "text": "민법 제170조의 재판상 청구에는 이행의 소를 대신하는 지급명령의 신청도 포함되어, 각하된 뒤 6월 안에 소를 제기하면 지급명령 신청 때 시효가 중단된 것으로 본다",
+   "sources": [
+    "2011다54686"
+   ]
+  },
+  "joint_mining": {
+   "text": "공동광업권자는 광업권 침해로 인한 손해배상청구권을 준합유하므로 기존 공동광업권자의 소 제기로 청구권 전부의 시효가 중단되고, 뒤에 지분을 양수한 사람의 지분 부분만 따로 진행하지 않는다",
+   "sources": [
+    "96다1733"
+   ]
+  },
+  "exercisable_start": {
+   "text": "불법행위 손해배상청구권의 3년 단기시효에도 민법 제166조 제1항이 적용되어, 안 날에 더하여 권리를 행사할 수 있는 때가 도래해야 진행한다",
+   "sources": [
+    "98다7001",
+    "2009다33754",
+    "2023다285162"
+   ]
+  },
+  "abducted_no_run": {
+   "text": "납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로 납북상태가 지속되는 동안은 시효가 진행하지 않는다",
+   "sources": [
+    "2009다33754"
+   ]
+  },
+  "service_comp_bar": {
+   "text": "군인 등이 공상을 입은 경우 다른 법령에 따른 보상을 받을 수 없음이 판명될 때까지는 국가배상청구권을 행사할 수 없는 법률상 장애가 있다",
+   "sources": [
+    "98다7001"
+   ]
+  },
+  "no_commercial": {
+   "text": "상법 제64조의 상사시효는 상행위로 인한 채권에 적용되고 불법행위로 인한 손해배상채권에는 적용되지 않는다",
+   "sources": [
+    "84다카966"
    ]
   }
  },
@@ -280,6 +336,12 @@
    "source": null,
    "article": "헌법재판소 2018. 8. 30. 2014헌바148 등 결정",
    "note": "결정문 원문은 저장소에 없다. 판결문(2018다233686, 2019다231625)이 인용한 범위에서만 확인"
+  },
+  {
+   "path": null,
+   "source": "kr/민법/법률.md",
+   "article": "민법 제170조",
+   "note": "data/statutes에 없다. legalize-kr 본문과 이력으로 확인(제정 뒤 개정 없음). 재판상 청구의 각하·기각·취하와 6월 내 재청구"
   }
  ]
 }

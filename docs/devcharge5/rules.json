@@ -20,11 +20,14 @@
    "¬ Covered w",
    "¬ SizeMet w",
    "¬ KindMet w",
-   "BelowAlone w"
+   "BelowAlone w",
+   "PreparedLandHousing w",
+   "RentalLandOut w"
   ],
   "liable": [
    "Liable w",
-   "LiableByPosition w"
+   "LiableByPosition w",
+   "SuccessorBound w"
   ],
   "not_liable": [
    "¬ Liable w",
@@ -34,20 +37,25 @@
    "EndSupported w",
    "¬ EndsEarlyBy w .sale",
    "¬ EndsEarlyBy w .buildStart",
-   "¬ EndsEarlyBy w .tempUse"
+   "¬ EndsEarlyBy w .tempUse",
+   "JointDevEnd w"
   ],
   "end_wrong": [
    "EndWrong w"
   ],
   "price_actual": [
-   "ActualPriceBase w"
+   "ActualPriceBase w",
+   "TaxBasePurchase w",
+   "InPurchasePrice w"
   ],
   "price_public": [
    "¬ ActualPriceBase w",
-   "¬ NormalPurchase w"
+   "¬ NormalPurchase w",
+   "NoStatutoryDeal w"
   ],
   "cost_yes": [
-   "Deductible w"
+   "Deductible w",
+   "OthersLandRoadCost w"
   ],
   "cost_no": [
    "¬ Deductible w"
@@ -59,7 +67,8 @@
    "PeriodBar w"
   ],
   "exempt": [
-   "CoopExempt w"
+   "CoopExempt w",
+   "CoopLawFirst w"
   ],
   "not_exempt": [
    "¬ CoopExempt w"
@@ -72,7 +81,8 @@
   ],
   "school_no": [
    "¬ SchoolLevy w",
-   "ExcludedUnits w"
+   "ExcludedUnits w",
+   "FreeSupplyExempt w"
   ],
   "count_actual": [
    "CountRight w"
@@ -106,18 +116,26 @@
   "ExcludedUnits w",
   "CountWrong w",
   "CountRight w",
-  "¬ MustSubtractExisting w"
+  "¬ MustSubtractExisting w",
+  "PreparedLandHousing w",
+  "RentalLandOut w",
+  "SuccessorBound w",
+  "JointDevEnd w",
+  "TaxBasePurchase w",
+  "InPurchasePrice w",
+  "NoStatutoryDeal w",
+  "FreeSupplyExempt w"
  ],
  "conclusion_ko": {
   "covered": "개발부담금 부과 대상 사업의 요건을 갖췄다(또는 다툰 요건을 갖췄다)",
-  "not_covered": "개발부담금 부과 대상 사업의 요건을 갖추지 못했다",
+  "not_covered": "개발부담금 부과 대상 사업의 요건을 갖추지 못했다(또는 부과 대상에서 빠진다)",
   "not_levied": "인가 시기에 따라 개발부담금을 징수하지 않는다",
   "liable": "처분의 상대방이 납부 의무자다",
   "not_liable": "처분의 상대방은 납부 의무자가 아니다",
   "end_right": "처분(또는 원심)이 삼은 부과 종료 시점이 옳다",
   "end_wrong": "처분(또는 원심)이 삼은 부과 종료 시점이 잘못됐다",
-  "price_actual": "실제 매입가액으로 개시시점 지가를 산정한다",
-  "price_public": "실제 매입가액으로 산정하지 않는다",
+  "price_actual": "실제 매입가액으로 개시시점 지가를 산정한다(또는 다툰 요건을 갖췄거나 다툰 금액이 매입가액에 든다)",
+  "price_public": "실제 매입가액으로 산정하지 않는다(또는 다툰 단서의 취득이 아니다)",
   "cost_yes": "개발비용으로 공제한다",
   "cost_no": "개발비용으로 공제하지 않는다",
   "breach_harmless": "부과기간·예정통지 규정을 어겼다는 것만으로 위법하지 않다",
@@ -125,7 +143,7 @@
   "exempt": "다른 법률의 부과금 면제가 적용된다",
   "not_exempt": "다른 법률의 부과금 면제가 적용되지 않는다",
   "school_yes": "학교용지부담금을 부과할 수 있다(또는 다툰 요건을 갖췄다)",
-  "school_no": "학교용지부담금을 부과할 수 없다(그 분양분을 빼야 한다)",
+  "school_no": "학교용지부담금을 부과할 수 없다(그 분양분을 빼야 하거나 면제해야 한다)",
   "count_actual": "정비구역에 실제 거주하던 가구 수로 센다",
   "count_wrong": "기존 가구 수를 실제 거주와 다른 기준으로 센 처분은 잘못됐다",
   "no_forced_subtraction": "기존 세대 수를 반드시 빼야 하는 것은 아니다",
@@ -143,7 +161,9 @@
   "normalPrice",
   "publicDuty",
   "related",
-  "actListedThen"
+  "actListedThen",
+  "priorLeviable",
+  "benefitsOwnLand"
  ],
  "rule_predicates": [
   "OldAct",
@@ -187,7 +207,18 @@
   "HouseholdsMet",
   "MustSubtractExisting",
   "CountRight",
-  "CountWrong"
+  "CountWrong",
+  "PreparedLandHousing",
+  "RentalLandOut",
+  "SuccessorBound",
+  "JointDevEnd",
+  "TaxBasePurchase",
+  "InPurchasePrice",
+  "NoStatutoryDeal",
+  "OthersLandRoadCost",
+  "coopLawDate",
+  "CoopLawFirst",
+  "FreeSupplyExempt"
  ],
  "doctrines": {
   "law_at_completion": {
@@ -408,6 +439,67 @@
    "text": "부과 제외 단서는 열거 규정이고 주택법상 사업에서 기존 세대를 반드시 빼야 하는 것은 아니다",
    "sources": [
     "2023두48445"
+   ]
+  },
+  "prepared_land": {
+   "text": "부과대상 개발사업의 시행으로 조성이 끝난 토지는 그 사업이 완료된 토지면 되고 실제로 부담금이 부과됐는지는 묻지 않는다",
+   "sources": [
+    "2013두26507"
+   ]
+  },
+  "rental_separate": {
+   "text": "택지개발사업 속의 임대주택 건설사업은 별개의 사업이므로 그 토지를 뺀 나머지 토지의 지가로 개발이익을 산정한다",
+   "sources": [
+    "2014두2737"
+   ]
+  },
+  "succession_deal_possible": {
+   "text": "승계인의 납부의무 규정은 승계 당사자 사이에 약정이 가능함을 전제로 하고 약정이 불가능하면 적용하지 않는다",
+   "sources": [
+    "2000두2655"
+   ]
+  },
+  "joint_development_end": {
+   "text": "합동개발방식의 택지조성에서는 택지를 먼저 공급해 대금을 받거나 착공했어도 특별한 사정이 없는 한 개발이 사실상 끝난 것이 아니고 그 뒤 사실상 끝난 날이 종료 시점이다",
+   "sources": [
+    "99두8923"
+   ]
+  },
+  "completion_with_infra": {
+   "text": "사실상 개발이 완료됐다는 것은 사용목적에 맞는 기반시설 공사까지 끝난 상태를 말한다",
+   "sources": [
+    "2022두37493"
+   ]
+  },
+  "all_paid_to_seller": {
+   "text": "토지매입가격에는 토지를 취득하려고 매도인에게 지급한 모든 금액이 명목과 관계없이 들어간다",
+   "sources": [
+    "93누24209",
+    "2007두5103"
+   ]
+  },
+  "old_expropriation_procedure": {
+   "text": "2003. 1. 1. 전에 사업인정을 받은 사업에서 제4호의 협의 또는 수용에 의한 취득인지는 종전 토지수용법령의 절차를 기준으로 가린다",
+   "sources": [
+    "2010두18734"
+   ]
+  },
+  "road_on_others_land": {
+   "text": "부과대상토지의 소유자가 자기 비용으로 사업구역 안의 타인 토지에 진입로를 내어 자기 토지의 편익이 증진됐으면 그 비용은 개발비용이다",
+   "sources": [
+    "94누4981"
+   ]
+  },
+  "agri_coop_new_act": {
+   "text": "폐지된 옛 법률에 같은 조항이 있었더라도 새로 제정되어 2000. 7. 1. 시행된 농업협동조합법 제8조가 개발이익환수법의 감면 조항보다 신법이다",
+   "sources": [
+    "2006두13473"
+   ]
+  },
+  "free_supply_agreement": {
+   "text": "학교시설을 무상공급하는 경우에는 무상공급 협약을 맺은 경우도 들고, 부과 뒤에 요건을 갖춰도 면제나 환급을 신청할 수 있다",
+   "sources": [
+    "2010누32534"
    ]
   }
  },

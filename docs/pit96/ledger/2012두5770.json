@@ -297,22 +297,34 @@
     },
     {
      "name": "f3",
-     "src": "s36",
-     "quote": "이 사건 각 토지의 양도차익을 계산함에 있어서",
-     "prop": "w.asset = .realty"
+     "src": "s37",
+     "quote": "상속세의 과세표준에 해당하는 개별공시지가에 의하여 평가한 가액을 적용한",
+     "prop": "w.acqMode = some .inherit"
+    },
+    {
+     "name": "f4",
+     "src": "s37",
+     "quote": "상속세의 과세표준에 해당하는 개별공시지가에 의하여 평가한 가액을 적용한",
+     "prop": "w.landPriceNoticed = true",
+     "note": "상속세 과세표준이 개별공시지가로 정해졌으므로 상속 당시 개별공시지가가 고시되어 있었다."
+    },
+    {
+     "name": "f5",
+     "src": "s37",
+     "quote": "그 취득 당시의 실지거래가액으로 상속세의 과세표준에 해당하는 개별공시지가에 의하여 평가한 가액을 적용한 이 사건 처분",
+     "prop": "w.acqUsed = some .inheritTaxValue"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 상속받은 토지의 취득가액으로 상속개시일 현재의 상속세 및 증여세법상 평가액(개별공시지가)을 '취득 당시의 실지거래가액으로 보는' 구 소득세법 시행령 제163조 제9항이 유효한지, 그 적용이 법 제100조 제1항(양도가액과 취득가액의 기준 일치)에 반하는지다. 규칙에는 상속·증여로 취득한 자산의 취득가액 의제가 없고(rules_notes '규칙에 없는 것'), 이 처분의 기준(양도가액은 실지거래가액, 취득가액은 개별공시지가 평가액을 실지거래가액으로 간주)을 w.assessed의 actual·mixed 가운데 어느 것으로 옮길지가 바로 이 쟁점의 법적 판단이어서 사실로 둘 수 없다. 양도일도 판결문에 없다. 판결문의 법률 표기(제9270호로 개정되기 전의 것)로 새 실지거래가액 원칙 시기라는 점만 부분 증명했다(양도일 없이 Has 표기에 기댄 근사다).",
-   "partial": {
-    "goal": "NewActualEra w",
-    "proof": "exact Or.inl (by simp [LawHas, Has, hf.f1, hf.f2])"
-   },
-   "model": "lawBefore := some 9270",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "deemed_acq_valid"
+   ],
+   "status": "proved",
+   "model": "lawBefore := some 9270\nacqMode := some .inherit\nlandPriceNoticed := true\nacqUsed := some .inheritTaxValue",
+   "same_case_doctrine": [],
+   "goal": "NewActualEra w ∧ AcqCountsActual w",
+   "note": "시행령 제163조 제9항이 그 가액을 취득 당시의 실지거래가액으로 보므로, 양도가액을 실지거래가액으로 하는 시기에 취득가액에 써도 법 제100조 제1항의 짝이 어긋나지 않는다. 조항의 효력은 2006두1326의 법리다. 양도가액에 쓴 값은 판결문에 없어 PairOk w로 쓰지 않았다. 시기는 \"제9270호로 개정되기 전의 것\" 표기에 기댄 근사다(rules_notes.md).",
+   "proof": "exact ⟨Or.inl (by simp [LawHas, Has, hf.f1, hf.f2]),\n  Or.inr ⟨by simp [LawHas, Has, hf.f1, hf.f2], Or.inl hf.f3, hf.f4, hf.f5⟩⟩"
   }
  ]
 }

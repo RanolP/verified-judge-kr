@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.yName = some 1983
 
 theorem holding (w : World) (hf : Findings w) : Outside w := by
-  exact Or.inr (.installmentNotDue ⟨_, hf.f1⟩ hf.f2 ⟨1983, hf.f3, by decide, by decide⟩)
+  exact Or.inr (.installmentNotDue hf.f1 hf.f2 ⟨1983, hf.f3, by decide, by decide⟩)
 
 #assert_no_extra_axioms holding
 

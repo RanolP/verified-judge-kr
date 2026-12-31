@@ -230,20 +230,31 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "noMediationDuty",
    "conclusion": {
     "src": "s12",
     "quote": "피고인들이 노동위원회의 조정절차를 거치지 않은 채 쟁의행위를 하였다는 공소사실 부분에 관하여 무죄라고 판단하였는바"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s12",
+     "quote": "서울대병원지부는 노동조합 설립신고를 하지 않았으므로",
+     "prop": "w.unionRegistered = some false"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "조정절차를 거치지 않았다는 부분은 공소사실의 소개라서 사실로 옮기지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 설립신고를 하지 않은 지부는 노동조합법 제7조 제1항에 따라 조정신청을 할 수 없었으므로 조정절차를 거치지 않은 죄가 되지 않는다고 했다. 규칙에는 설립신고 여부나 조정신청 자격이 없다. 이는 처벌에 관한 결론이고 그 쟁의행위가 조정 절차에서 정당하다고 한 것은 아니어서 '이 영역의 다른 결론'(undetermined)으로 두었다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "registered_union_only"
+   ],
+   "model": "unionRegistered := some false",
+   "note": "조정신청을 할 수 없었다는 것까지만 증명했다. 그래서 죄가 되지 않는다는 것은 목표에 없다. 결론 목록에 noMediationDuty를 더해 undetermined에서 옮겼다(2027-01).",
+   "status": "proved",
+   "same_case_doctrine": [
+    "registered_union_only"
+   ],
+   "goal": "CannotApplyMediation w",
+   "proof": "exact hf.f1"
   }
  ]
 }

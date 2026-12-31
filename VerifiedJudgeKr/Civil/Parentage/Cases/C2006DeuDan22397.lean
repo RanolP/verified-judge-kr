@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 그 소(청구)는 허용되지 않는다
 [s41] 원문: "다시 피고에 대한 친생을 부인하는 것은 신의칙에 반한다"
-
-**미증명** (rule_gap): 법원은 남편이 제3자 정자에 의한 인공수정에 동의하고 책임을 지기로 했으므로 친생부인이 신의칙에 반한다고 했다. 규칙에는 인공수정 동의·승인(제852조)·신의칙으로 친생부인권을 막는 법리가 없다. 제소기간은 법원이 판단하지 않았고 소를 낸 날도 판결문에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s43] 원문: "피고에 대하여 친생부인의 소를 제기할 수 있음을 전제로 하는 원고의 이 사건 청구" -/
   f1 : w.suit = some .denial
@@ -43,12 +41,15 @@ structure Findings (w : World) : Prop where
   f7 : w.bornByWife = true
   /-- [s39] 원문: "원고와 피고 사이에 혈연에 의한 부자관계가 성립되지 않는다고 하더라도" -/
   f8 : w.geneticallyUnrelated = true
+  /-- [s33] 원문: "다른 사람의 정자를 공여받아 인공수정을 통하여 출생한 사실" -/
+  f9 : w.conception = some .donorInMarriage
+  /-- [s38] 원문: "소외인이 다른 사람의 정자를 공여받아 인공수정을 하는 것에 동의하면서" -/
+  f10 : w.donorConsent = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ConceivedInMarriage w := by
-  exact Or.inr ⟨hf.f7, 19811123, 19960504, hf.f4, hf.f6, by decide, Or.inr ⟨20021007, hf.f5, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : ConsentBarsDenial w := by
+  exact ⟨hf.f1, hf.f2, hf.f9, hf.f10⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -60,10 +61,12 @@ def model : World :=
     marriageEnded := some 20021007,
     childBorn := some 19960504,
     bornByWife := true,
-    geneticallyUnrelated := true }
+    geneticallyUnrelated := true,
+    conception := some .donorInMarriage,
+    donorConsent := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

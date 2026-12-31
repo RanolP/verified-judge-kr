@@ -394,7 +394,7 @@
     "matchedCommission"
    ],
    "goal": "UpheldX w",
-   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized ⟨_, hf.f2⟩ hf.f3)⟩",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized hf.f2 hf.f3)⟩",
    "doctrines_used": [
     "matchedCommission"
    ],

@@ -321,18 +321,12 @@
     },
     {
      "name": "f2",
-     "src": "s50",
-     "quote": "피고가 원고에게 부적격사유가 있다고 밝히면서 원고를 임용제청에서 제외한 것은 아니므로",
-     "prop": "w.unfitStated = false"
-    },
-    {
-     "name": "f3",
      "src": "s45",
      "quote": "○○대학교의 총장으로 임용제청하였고",
      "prop": "w.subject = .civilService"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s45",
      "quote": "2015. 10. 17.",
      "prop": "w.dispDate = 20151017"
@@ -343,13 +337,13 @@
     "nomination_reason"
    ],
    "status": "proved",
-   "model": "act := .nominationExclusion\nunfitStated := false\nsubject := .civilService\ndispDate := 20151017",
-   "note": "파기 사유는 처분성이고, 이유 제시는 대법원이 스스로 판단했다(s49). 재량권 일탈·남용은 말하지 않는다. 이유 제시가 충분하다는 평가(knowable)는 받지 않았다.",
+   "model": "act := .nominationExclusion\nunfitExcluded := false\nsubject := .civilService\ndispDate := 20151017",
+   "note": "파기 사유는 처분성이고, 이유 제시는 대법원이 스스로 판단했다(s49). 부적격하다고 판단해 배제한 것이 아니라는 조건을 목표에 남겼다. 판결문은 부적격사유를 \"밝히면서\" 제외한 것이 아니라고만 하고(s50), 부적격하다고 보고도 밝히지 않았으면 이유 제시 의무를 어긴 것이 된다(s31). 재량권 일탈·남용은 말하지 않는다. 이유 제시가 충분하다는 평가(knowable)는 받지 않았다.",
    "same_case_doctrine": [
     "nomination_reason"
    ],
-   "goal": "¬ ReasonUnlawfulX w",
-   "proof": "exact fun u => u.2 ⟨hf.f1, hf.f2⟩"
+   "goal": "w.unfitExcluded = false → ¬ ReasonUnlawfulX w",
+   "proof": "exact fun h u => u.2 ⟨hf.f1, h⟩"
   }
  ]
 }

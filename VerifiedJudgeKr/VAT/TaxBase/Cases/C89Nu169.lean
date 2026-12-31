@@ -120,9 +120,41 @@ namespace I4
 
 법원의 결론: 그 산정 방법은 위법하다
 [s49] 원문: "거기에 소론과 같은 법리오해의 위법이 있다 할 수 없으니"
-
-**미증명** (rule_gap): 위치·구조·용도·분양시기가 다른 점포의 거래가액을 특수관계 분양의 시가로 삼을 수 있는지의 문제인데, 산정 방법 목록에 비교점포 가액(권형)이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s49] 원문: "제2형 점포를 특수관계에 있는 원고 회사 대표이사의 딸, 사위 등에게 분양하였는데" -/
+  f1 : w.setting = .relatedSale
+  /-- [s49] 원문: "가장 인접한 점포의 거래가액을 적용하여 그 시가로 삼은 사실" -/
+  f2 : w.basis = .otherDealPrice
+  /-- [s49] 원문: "위 제2형 점포와 권형점포는 위치, 구조, 면적이 반드시 같지 아니하고 사용목적도 판이하며 분양시기도 차이가 있다는 사실" -/
+  f3 : w.otherDealDiffers = some true
+  /-- [s49] 원문: "가장 인접한 점포의 거래가액을 적용하여 그 시가로 삼은 사실" -/
+  f4 : w.differenceAdjusted = some false
+
+theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
+  simp only [MethodAllowed, hf.f1, hf.f2]
+  intro h
+  rcases h with h | ⟨_, h⟩ | ⟨_, h, _⟩
+  · simp at h
+  · exact h.1 ⟨hf.f3, hf.f4⟩
+  · exact h rfl
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    setting := .relatedSale
+    basis := .otherDealPrice
+    otherDealDiffers := some true
+    differenceAdjusted := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I4
 

@@ -128,8 +128,8 @@ structure World where
   /-- 과세관청이 면적비율 또는 기준시가로 일률 안분했다. -/
   officeAreaApportion : Bool
   agreementDate : Option Date
-  /-- 교환으로 받는 자산의 실질적 처분권을 얻은 날. -/
-  controlDate : Option Date
+  /-- 교환으로 받는 주식의 주권을 교부받은 날(주식이 아니거나 모르면 `none`). -/
+  certificateDate : Option Date
   /-- 보유 주식이 합병으로 합병신주로 대체된 것이다. -/
   replacedByMerger : Bool
   /-- 피합병법인이 그 채권에 대손충당금을 설정했다. -/
@@ -172,14 +172,6 @@ structure World where
   acquirerReserved : Bool := false
   /-- 과세관청이 실질과세나 신의칙을 들어 그 손금산입을 부인했다. -/
   deniedAsAvoidance : Bool := false
-  /-- 재건축조합이 조합원에게서 출자받은 땅에 아파트를 지었다. -/
-  unionBuiltOnContributed : Bool := false
-  /-- 조합이 그 일부를 조합원 아닌 사람에게 일반 분양했다. -/
-  soldToPublic : Bool := false
-  /-- 일반 분양의 수입을 조합원들이 낼 건축비에 충당했다. -/
-  proceedsForMembers : Bool := false
-  /-- 그 소득이 속하는 사업연도(개시 연도). -/
-  incomeYears : List Nat := []
 
 /-- 취득일이 속하는 시기. -/
 def eraOfDate (d : Date) : Era :=
@@ -327,9 +319,10 @@ def NotOverSupplementary (w : World) : Prop :=
 /-- 교환으로 취득한 자산의 시가를 취득일 아닌 날에 재어 그르다.
 익금인 자산의 양도금액은 교환으로 취득한 자산의 '취득 당시의 시가'다(영 제72조 제1항 제5호, [법리] 2007두18017).
 [법리] 교환으로 취득하는 자산의 취득시기는 특별한 사정이 없는 한 그 자산에 대한 실질적인 처분권을 취득한 때다
-(2008두5650 s12. 교환의 양도시기에 관한 95누7475를 이었다). '특별한 사정'은 옮기지 않았다. -/
+(2008두5650 s12. 교환의 양도시기에 관한 95누7475를 이었다). 주식의 양도에는 주권을 교부하여야 하므로(상법 제336조 제1항)
+주식은 주권을 교부받은 날(`certificateDate`)을 처분권을 얻은 날로 보고, 다른 자산에는 쓰지 않는다. '특별한 사정'은 옮기지 않았다. -/
 def ExchangeDateWrong (w : World) : Prop :=
-  w.method = .exchange ∧ ∃ c o, w.controlDate = some c ∧ w.officeValueDate = some o ∧ o ≠ c
+  w.method = .exchange ∧ ∃ c o, w.certificateDate = some c ∧ w.officeValueDate = some o ∧ o ≠ c
 
 /-- 여신전문금융회사를 합병한 법인이 피합병법인이 설정하지 않은 대손충당금을 스스로 설정해 손금에 넣은 것을 실질과세나
 신의칙으로 부인할 수 없다. 금전채권은 장부가액으로 승계한다(`basis`가 `predecessorBook`: 영 제72조 제1항 제3호 단서).
@@ -340,22 +333,13 @@ def ReserveDenialBarred (w : World) : Prop :=
   w.method = .mergedAsset ∧ w.creditFinance = true ∧ basis w = some .predecessorBook ∧
     w.reserveLeftOut = true ∧ w.acquirerReserved = true ∧ w.deniedAsAvoidance = true
 
-/-- 재건축조합이 일반 분양으로 얻은 소득은 조합의 소득이다. 자산의 양도금액은 양도한 법인의 익금이다(법 제15조 제1항,
-영 제11조 제2호). [법리] 분양대금에서 일반 분양분 토지 지분의 장부가액과 공사비 등을 뺀 소득이 조합에 생기고, 그 수입을 조합원이
-낼 건축비에 충당한 것은 조합의 소득이 조합원에게 분배된 것이다(2007두19799 s12). 분배(사외유출)의 때와 금액은 말하지 않는다.
-구 조세특례제한법 제104조의7 제1항은 2003. 12. 30.이 속하는 과세연도부터 전환정비사업조합과 조합원을 공동사업장·공동사업자로
-본다(법인세 과세표준을 신고한 조합은 제외). 신고 여부에 따라 갈리므로 2002년까지의 사업연도에만 쓴다. -/
-def UnionHasIncome (w : World) : Prop :=
-  w.unionBuiltOnContributed = true ∧ w.soldToPublic = true ∧ w.proceedsForMembers = true ∧
-    w.incomeYears ≠ [] ∧ ∀ y ∈ w.incomeYears, y ≤ 2002
-
 def World.base : World :=
   { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := unknownMeasure, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
     financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
-    agreementDate := none, controlDate := none, replacedByMerger := false, predecessorReserved := false,
+    agreementDate := none, certificateDate := none, replacedByMerger := false, predecessorReserved := false,
     transferDate := none, constructionInterest := false, inventory := false, officeUnitValue := none,
     officialUnitValue := none, unitValuesDiffer := False, spentToAcquire := False,
     avoidancePurposeOnly := False, thinlyTraded := False, tradingSuspended := False,
@@ -363,10 +347,10 @@ def World.base : World :=
 
 /-! ## 새 규칙의 반례 시험 -/
 
-/-- 처분권을 얻은 날의 시가로 쟀으면 그르다고 하지 않는다. 매입에는 쓰지 않는다. -/
+/-- 주권을 교부받은 날의 시가로 쟀으면 그르다고 하지 않는다. 매입에는 쓰지 않는다. -/
 example (d : Date) :
-    ¬ ExchangeDateWrong { World.base with method := .exchange, controlDate := some d, officeValueDate := some d } ∧
-    ¬ ExchangeDateWrong { World.base with method := .purchase, controlDate := some 20000726, officeValueDate := some 20000725 } := by
+    ¬ ExchangeDateWrong { World.base with method := .exchange, certificateDate := some d, officeValueDate := some d } ∧
+    ¬ ExchangeDateWrong { World.base with method := .purchase, certificateDate := some 20000726, officeValueDate := some 20000725 } := by
   constructor
   · rintro ⟨_, c, o, hc, ho, hne⟩
     simp at hc ho; exact hne (ho ▸ hc)
@@ -379,11 +363,5 @@ example :
   constructor
   · simp [ReserveDenialBarred, World.base]
   · simp [ReserveDenialBarred, World.base, basis, DivisionWindow]
-
-/-- 2003년 뒤의 사업연도(공동사업장으로 볼 수 있는 때)와 일반 분양이 없는 조합에는 서지 않는다. -/
-example :
-    ¬ UnionHasIncome { World.base with unionBuiltOnContributed := true, soldToPublic := true, proceedsForMembers := true, incomeYears := [2002, 2003] } ∧
-    ¬ UnionHasIncome { World.base with unionBuiltOnContributed := true, proceedsForMembers := true, incomeYears := [2002] } := by
-  constructor <;> simp [UnionHasIncome, World.base]
 
 end VJK.CIT.AssetCost

@@ -122,13 +122,25 @@
     "src": "s11",
     "quote": "피고 3은 등기의무자가 아니므로, 피고 3에게 말소등기절차 이행을 명할 수 없다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "피고 3은, 2022. 1. 12. 소외 1 앞으로 이 사건 토지 중 1/36 지분에 관하여 가등기를 마쳐주고, 2022. 5. 6. 소외 2 회사 앞으로 이 사건 토지 중 2/36 지분에 관하여 가등기를 마쳐준 사실",
+     "prop": "w.cancelTarget = some .grantor",
+     "note": "원심이 말소를 명한 상대가 피고 3이라는 것은 s12. 가등기의 명의인은 소외 1과 소외 2 회사다."
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "공유물분할의 소에서 법원의 재량으로도 등기의무자(등기명의인이나 그 포괄승계인)가 아닌 공유자에게 가등기 말소를 명할 수 없다는 법리가 규칙에 없다. World에는 지분에 마친 가등기와 그 명의인을 적을 필드도 없다. 가등기 말소를 명한 것이 위법한지는 MethodUnlawful이 다루는 분할 방법의 위법과 다른 문제다.",
-   "model": "",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "cancelTarget := some .grantor",
+   "same_case_doctrine": [],
+   "goal": "CancelOrderUnlawful w",
+   "proof": "exact hf.f1",
+   "doctrines_used": [
+    "cancel_obligor"
+   ],
+   "note": "이 판결이 참조로 든 2018다241410의 법리로 증명했다. 원심 판단(s12)은 파기되었고, 누구에게 말소를 명했는지만 옮겼다."
   }
  ]
 }

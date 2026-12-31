@@ -165,7 +165,7 @@
     "limitation_start"
    ],
    "model": "dealRole := some .intermediary\ncharge := some .bannedPaper\nbrokerageEnded := some 20070331\nindictedOn := some 20100423",
-   "note": "결론 분류 time_barred를 새로 두었다. 죄의 성립 여부는 판단하지 않았다.",
+   "note": "약한 목표: 3년이 지난 뒤 공소가 제기되었다는 것까지다. 시효의 정지 사유는 말하지 않는다. 결론 분류 time_barred를 새로 두었다. 죄의 성립 여부는 판단하지 않았다.",
    "status": "proved",
    "same_case_doctrine": [
     "limitation_start"

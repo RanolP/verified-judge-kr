@@ -110,6 +110,8 @@ inductive Basis
   | disposalPower
   /-- [법리] 소득이 성숙·확정된 때. -/
   | matured
+  /-- [법리] 주식회사의 잔여재산 분배결의가 있은 날. -/
+  | distribution
   deriving Repr, DecidableEq
 
 /-- 처분이 전제한 시기(사실). 처분서·판결문이 적은 것만 옮긴다. -/
@@ -209,6 +211,22 @@ structure World where
   incorporation : Option Date
   /-- 조합에 현물출자를 이행한 날. -/
   contributionDone : Option Date
+  /-- 계약이 계약금 뒤 중도금(그와 비슷한 금품)의 지급 없이 바로 잔금을 지급하기로 되어 있다. -/
+  noMiddlePay : Bool
+  /-- 주식회사의 청산절차에서 잔여재산을 주주에게 분배하는 결의가 실제로 성립한 날(결의서에 소급해 적은 날이 아니다). -/
+  distributionResolved : Option Date
+  /-- 재건축조합 조합원의 수분양권(입주자로 선정된 지위)을 그 조합원에게서 양수한 날. 신축주택 자체의 대금청산일(`paid`)로 적지 않는다. -/
+  unionRightBought : Option Date
+  /-- 완공된 신축주택에 그 양수인 앞으로 소유권보존(이전)등기를 한 날. -/
+  houseRegistered : Option Date
+  /-- 매매목적물의 범위를 뒤에 확정해 다시 분할하고 그에 따라 대금을 정산하기로 하고 팔았다. -/
+  scopeLater : Bool
+  /-- 그 범위가 그 뒤 확정되었는지. 확정되지 않았다고 인정되면 `some false`. -/
+  scopeFixed : Option Bool
+  /-- 잔금이 지급되었는지. 지급되지 않았다고 인정되면 `some false`. -/
+  balancePaid : Option Bool
+  /-- 다투는 것이 법인세법의 비업무용 부동산 지급이자 손금불산입에서 유예기간의 기산일이 되는 취득시기다(소득세법의 취득시기가 아니다). -/
+  corpInterest : Bool
   -- 처분의 전제
   /-- 처분이 전제한 시기. 판결문에 없으면 `none`. -/
   premise : Option Premise
@@ -409,6 +427,9 @@ inductive Timing (w : World) : Basis → Date → Prop
   /-- 구 법 제27조 제1항·제3항: 계약금 외 대가의 일부를 영수할 날(계약서에 정한 날).
   계약서에 명시가 없을 때의 "계약 체결일부터 30일이 되는 날"은 옮기지 않았다. -/
   | oldFirstPartDue (d : Date) : OldAct w d → w.firstPartDue = some d → Timing w .firstPartDue d
+  /-- [법리] 구 법 제27조: 계약이 중도금 지급 없이 바로 잔금을 지급하기로 되어 있으면 잔금을 영수할 날이 '대가의 일부를 영수할 날'이다.
+  제3항의 "계약 체결일부터 30일이 되는 날"은 중도금 약정 자체가 없는 경우에는 적용하지 않는다(83누78 s10). -/
+  | oldBalanceDue (d : Date) : OldAct w d → w.noMiddlePay = true → w.balanceDue = some d → Timing w .balanceDue d
   /-- 구 법 제27조 제1항 단서: 법인에 대한 현물출자는 계약을 체결한 날. -/
   | oldCorpContribution (d : Date) : OldAct w d → w.kind = .corpContribution → w.contract = some d →
       Timing w .contract d
@@ -491,6 +512,10 @@ inductive Timing (w : World) : Basis → Date → Prop
   /-- [법리] 재산분할로 이전받은 부동산의 취득가액은 최초의 취득시를 기준으로 정한다(2002두6422). -/
   | division (d : Date) : w.acquisition = true → w.kind = .propertyDivision → w.priorAcq = some d →
       Timing w .priorAcq d
+  /-- [법리] 양도·취득시기는 특별한 규정이 없는 한 소유권이전등기를 청구할 수 있는 시점을 기준으로 하고, 주식회사의 청산절차에서
+  잔여재산의 분배로 재산을 취득하는 경우 그때는 분배결의가 있는 날이다(94누14827 s8, 원심의 법리를 대법원이 s9에서 수긍). -/
+  | distribution (d : Date) : w.acquisition = true → NewAct w d → w.distributionResolved = some d →
+      Timing w .distribution d
   /-- [법리] 법 제98조·영 제162조 제1항의 양도시기는 예외 없는 일반원칙이 아니고, 소득이 실현 가능성에서 상당히
   높은 정도로 성숙·확정된 때를 귀속시기로 본다(2010두22597). 판단을 그대로 전제로 받는 생성자다. -/
   | matured (d : Date) : w.matured d → Timing w .matured d
@@ -507,6 +532,30 @@ def Lawful (w : World) : Prop := ∃ b d p, Timing w b d ∧ w.premise = some p 
 
 /-- 처분이 전제한 시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다). -/
 def Unlawful (w : World) : Prop := ∃ b d p, Timing w b d ∧ w.premise = some p ∧ ¬ p.Fits d
+
+/-- [법리] 재건축조합 조합원의 수분양권을 양수한 사람이 완공된 신축주택의 소유권을 취득해 양도하면 양도되는 자산은 신축주택이므로,
+보유기간은 신축주택의 취득일(여기서는 제4호의 사용승인일)부터 센다. 그 전에 수분양권(부동산을 취득할 수 있는 권리)을 양수한 날부터
+세지 않는다(2010두12033 s11·s14). 기존건물의 소유자였던 원조합원(영 제162조 제3항, 제166조 제5항)에게는 쓰지 않는다. -/
+def HouseHeldFrom (w : World) : Prop :=
+  ∃ r a o t, w.unionRightBought = some r ∧ Timing w .approval a ∧ w.houseRegistered = some o ∧ w.transferDate = some t ∧
+    r < a ∧ a ≤ t ∧ o ≤ t
+
+/-- 양도시기가 아직 도래하지 않았다(양도가 있었다고 볼 수 없다): 구 영 제53조 제2항·영 제162조 제2항은 확정되지 아니한 자산을 그 상태로
+양도하면 목적물이 확정된 날을 양도일로 한다. [법리] 확정되지 아니한 자산에는 권리의 범위가 확정되지 않은 자산도 들고, 잔금청산 전에
+지분소유권이전등기를 했더라도 같다(91누7439 s12). 범위를 뒤에 확정하기로 하고 팔았는데 확정도 잔금 지급도 되지 않은 경우만 말한다.
+조문의 판은 등기일로 가른다(영 제10977호부터). -/
+def NotArrived (w : World) : Prop :=
+  w.acquisition = false ∧ w.scopeLater = true ∧ w.scopeFixed = some false ∧ w.balancePaid = some false ∧
+    ∃ r, w.reg = some r ∧ NewAct w r
+
+/-- [법리] 법인의 비업무용 부동산에 관한 유예기간의 기산일이 되는 취득시기: 소득세법의 취득시기 규정을 그대로 적용할 수 없고, 유상승계취득은
+원칙적으로 대금을 청산한 날이다(94누3889, 98두1482). `Timing`과 섞지 않는다. -/
+def CorpAcquired (w : World) (d : Date) : Prop :=
+  w.corpInterest = true ∧ w.acquisition = true ∧ w.kind = .sale ∧ w.paid = some d
+
+/-- 그 부동산은 `y`년 사업연도에는 아직 취득 전이어서 비업무용 부동산이 될 수 없다. 사업연도는 1년을 넘지 않으므로 `y`년 사업연도는
+늦어도 `y + 1`년 안에 끝난다. -/
+def NotYetHeld (w : World) (y : Nat) : Prop := ∃ d, CorpAcquired w d ∧ y + 1 < d / 10000
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -565,6 +614,14 @@ def World.base : World where
   priorAcq := none
   incorporation := none
   contributionDone := none
+  noMiddlePay := false
+  distributionResolved := none
+  unionRightBought := none
+  houseRegistered := none
+  scopeLater := false
+  scopeFixed := none
+  balancePaid := none
+  corpInterest := false
   premise := none
   payUnclear := False
   regBeforePay := False
@@ -572,5 +629,39 @@ def World.base : World where
   nearlyPaid := fun _ => False
   disposalPower := fun _ => False
   matured := fun _ => False
+
+/-! ## 시험: 더한 규칙의 요건이 빠지면 결론이 서지 않는다 -/
+
+section Tests
+
+/-- 중도금 약정이 없다는 사실이 없으면 구법에서 잔금 약정일만으로 시기가 정해지지 않는다. -/
+example : ¬ At { World.base with balanceDue := some 19791231 } .balanceDue := by
+  rintro ⟨d, h⟩
+  cases h with
+  | oldBalanceDue _ _ h _ => simp [World.base] at h
+  | balanceDue _ _ _ h _ => exact h
+
+/-- 분배결의일을 모르면 잔여재산 분배의 취득시기가 정해지지 않는다. -/
+example : ¬ At { World.base with acquisition := true, reg := some 19901228 } .distribution := by
+  rintro ⟨d, h⟩
+  cases h with
+  | distribution _ _ _ h => simp [World.base] at h
+
+/-- 범위가 확정되었으면 `NotArrived`가 서지 않는다. -/
+example : ¬ NotArrived { World.base with scopeLater := true, scopeFixed := some true, balancePaid := some false, reg := some 19871106 } := by
+  simp [NotArrived, World.base]
+
+/-- 대금을 그 사업연도 안에 청산했으면 취득 전이라고 하지 않는다. -/
+example : ¬ NotYetHeld { World.base with corpInterest := true, acquisition := true, paid := some 19920509 } 1992 := by
+  rintro ⟨d, ⟨_, _, _, h⟩, hy⟩
+  simp [World.base] at h
+  subst h
+  revert hy; decide
+
+/-- 수분양권을 산 날이 없으면 `HouseHeldFrom`이 서지 않는다. -/
+example : ¬ HouseHeldFrom { World.base with acquisition := true, memberHousing := true, useApproval := some 20060127 } := by
+  simp [HouseHeldFrom, World.base]
+
+end Tests
 
 end VJK.PIT.TransferDate

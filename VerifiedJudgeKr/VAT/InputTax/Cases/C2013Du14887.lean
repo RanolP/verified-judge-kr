@@ -25,17 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: entertainment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 오로지 거래처의 접대를 목적으로 골프회원권을 구입한" -/
   f1 : w.spentFor = some .entertainClients
-  /-- [s10] 원문: "주식회사 엔씨비네트워크로부터 골프회원권을 270,000,000원(공급가액 245,454,545원, 부가가치세 24,545,455원)에 매입" -/
-  f2 : w.bookedAsAsset = some true
   /-- [s10] 원문: "2009. 1. 29. 주식회사 엔씨비네트워크로부터 골프회원권을" -/
-  f3 : w.supplyYear = some 2009
+  f2 : w.supplyYear = some 2009
 
 theorem holding (w : World) (hf : Findings w) : EntertainmentCost w := by
-  exact hf.f1
+  exact ⟨⟨2009, hf.f2, by decide⟩, hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,11 +41,10 @@ theorem holding (w : World) (hf : Findings w) : EntertainmentCost w := by
 def model : World :=
   { World.base with
     spentFor := some .entertainClients
-    bookedAsAsset := some true
     supplyYear := some 2009 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,22 +21,28 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s9] 원문: "이 사건 부과처분은 적법하다고 판시한 것은 정당하고"
-
-**미증명** (rule_gap): 다툼은 발행회사 직원이 특수관계자여서 원고가 그 전에 이미 과점주주였는지이다. 특수관계자의 범위(지방세법 시행령 제6조)가 규칙에 없어 취득 전 지분율을 정할 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 주식의 발행회사인 소외 성일철선주식회사" -/
   f1 : w.subject = .shares
+  /-- [s9] 원문: "이 사건 주식의 발행회사인 소외 성일철선주식회사의 직원인 소외인" -/
+  f2 : w.holderTie = some .employeeOfIssuer
+
+theorem holding (w : World) (hf : Findings w) : ¬ GroupedWithHolder w := by
+  simp [GroupedWithHolder, hf.f2]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .shares }
+    subject := .shares
+    holderTie := some .employeeOfIssuer }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

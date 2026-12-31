@@ -90,6 +90,22 @@ inductive Benefit
   | moneyItself
   deriving Repr, DecidableEq
 
+/-- 매출누락액을 소득처분할 때 과세관청이 처분액으로 삼은 범위(사실). -/
+inductive AmountBasis
+  /-- 원료매입비 등 대응원가를 빼지 않은 매출누락액 전액. -/
+  | gross
+  /-- 대응원가를 뺀 나머지. -/
+  | netOfCost
+  deriving Repr, DecidableEq
+
+/-- 납세자가 신고할 때 따른 것으로서 신뢰의 근거로 든 것(사실). -/
+inductive Reliance
+  /-- 신고서 서식의 작성요령(행정규칙)이나 법령의 규정 내용 자체. -/
+  | formInstruction
+  /-- 과세관청이 따로 한 회신·답변 등의 표시. 공적 견해 표명인지는 말하지 않는다. -/
+  | statement
+  deriving Repr, DecidableEq
+
 structure World where
   position : Option Position := none
   /-- 해당 지위의 직무(경영)를 실제로 수행했는가. -/
@@ -123,6 +139,16 @@ structure World where
   netIncome : Option Won := none
   /-- 사외유출된 금액의 귀속자로 밝혀진 사람의 지위. 처분 대상자의 `position`과 다를 수 있다. -/
   attributee : Option Position := none
+  /-- 매출누락액 상여처분에서 과세관청이 처분액으로 삼은 범위. -/
+  amountBasis : Option AmountBasis := none
+  /-- 법인 명의로 돈을 빌려(부금 수입 포함) 현금을 받았다. 그 차입이 유효한지는 말하지 않는다. -/
+  borrowedInName : Option Bool := none
+  /-- 그 수입의 원인행위가 법령이 정한 한도·절차를 어겼다. 사법상 무효인지는 말하지 않는다. -/
+  causeBreached : Option Bool := none
+  /-- 법인이 신고서(소득금액조정합계표)에서 스스로 한 처분의 종류. -/
+  filedKind : Option Kind := none
+  /-- 납세자가 신뢰의 근거로 든 것. -/
+  reliance : Option Reliance := none
   -- 평가적 원시 술어. 판례 파일에서는 Assessments에만 쓴다.
   /-- 귀속이 분명하지 않다. -/
   unattributed : Prop := False
@@ -152,6 +178,8 @@ structure World where
   foreknew : Prop := False
   /-- 소득세법 시행령상 특수관계에 있다. -/
   related : Prop := False
+  /-- 익금에 산입한 금액이 사외에 유출되지 않았다. -/
+  keptInside : Prop := False
 
 def World.base : World := {}
 
@@ -310,5 +338,56 @@ def PersonalDisposalAllowed (w : World) : Prop := w.shareExchange ≠ some true
 시행령은 자산을 무상·저가로 이용한 이익으로 정한다. -/
 def BenefitIncome (w : World) : Prop :=
   w.benefit = some .useOfAsset ∧ w.related
+
+/-! ## 2027-01 규칙 추가 -/
+
+/-- [법리] 매출누락액은 특별한 사정이 없으면 대응원가를 포함한 전액이 사외유출된 것으로 본다. 대응경비가 밝혀졌어도 같다
+(82누471 상고이유 제1점, 83누381; gross_amount). 그래서 원가를 빼지 않고 전액을 처분한 것은 범위를 잘못 잡은 것이 아니다.
+"특별한 사정"(`retained`)의 유무는 여기서 말하지 않는다. -/
+def GrossAmountProper (w : World) : Prop :=
+  w.booking = some .omittedSales ∧ w.amountBasis = some .gross
+
+/-- 법인의 수익(익금)인 부외 차입 현금. [법리] 법인 명의로 빌려 들어온 현금은 부채를 수반해도 법인의 수익이고, 장부에
+기장하지 않았으면 사외유출의 대상이 된다(89누152 2.(1); omitted_borrowing). -/
+def BorrowedRevenue (w : World) : Prop :=
+  w.borrowedInName = some true ∧ w.booking = some .omittedBorrowing
+
+/-- 차입이 법령의 한도·절차를 어겼어도 그 현금은 법인의 수익이다.
+[법리] 과세소득은 경제적으로 이득을 지배·관리·향수하면 족하고, 원인관계에 대한 법률적 평가가 적법·유효해야 하는 것은
+아니다(81누136, 83누123; 사법상 무효인 계약의 수입에 관한 79누188; invalid_cause_income). -/
+def RevenueDespiteBreach (w : World) : Prop :=
+  BorrowedRevenue w ∧ w.causeBreached = some true
+
+/-- 신고서에서 사외유출(배당·상여·기타소득·기타 사외유출)로 처분했다. -/
+def FiledAsOutflow (w : World) : Prop := ∃ k, w.filedKind = some k ∧ k ≠ .retained
+
+/-- 구 법 제22조의2(유보소득에 대한 법인세), 구 시행령 제70조 제1항 제4호: 유보소득에서 빼는 것은 구 시행령 제94조의2에 따라
+배당·상여·기타소득·기타 사외유출로 처분된 금액이다. 같은 조 제1항 제1호는 사외유출이 분명한 때만, 제2호는 유출되지 않은 금액을
+사내유보로 정한다. [법리] 신고서 작성요령은 행정규칙이어서, 그에 따라 기타 사외유출로 적었어도 유출되지 않은 금액은 뺄 수 없다
+(2001두403 s10; form_instruction). 제1항 제3호가 유출 여부와 상관없이 기타 사외유출로 정한 각 목의 금액은 다루지 않는다. -/
+def RetainedIncomeDeductible (w : World) : Prop := FiledAsOutflow w ∧ ¬ w.keptInside
+
+/-- 신뢰의 근거가 과세관청의 개별 표시여서 공적 견해 표명인지를 따질 수 있다.
+[법리] 법령의 규정 내용(88누8937)과 행정규칙 자체(2001두403 s13)는 공적 견해 표명이 아니다(rule_not_statement).
+신의칙의 나머지 요건은 두지 않았으므로 이것이 서도 신의칙 위반이라는 뜻은 아니다. -/
+def OfficialViewPossible (w : World) : Prop := w.reliance = some .statement
+
+/-! ### 시험 -/
+
+/-- 원가를 뺀 처분이거나 가공비용이면 서지 않는다. -/
+example : ¬ GrossAmountProper { booking := some .omittedSales, amountBasis := some .netOfCost } ∧
+    ¬ GrossAmountProper { booking := some .fakeExpense, amountBasis := some .gross } := by
+  simp [GrossAmountProper]
+
+/-- 법인 명의로 받은 현금이 아니거나 장부 누락이 아니면 서지 않고, 수익인지는 절차 위반에 기대지 않는다. -/
+example : ¬ BorrowedRevenue { booking := some .omittedBorrowing } ∧ ¬ BorrowedRevenue { borrowedInName := some true } ∧
+    (∀ (w : World) (b : Option Bool), BorrowedRevenue { w with causeBreached := b } ↔ BorrowedRevenue w) := by
+  simp [BorrowedRevenue]
+
+/-- 유출되지 않은 금액은 어떻게 신고했어도 빼지 않고, 유출된 금액을 기타 사외유출로 신고했으면 뺀다. -/
+example : ¬ RetainedIncomeDeductible { filedKind := some .otherOutflow, keptInside := True } ∧
+    RetainedIncomeDeductible { filedKind := some .otherOutflow } ∧
+    ¬ RetainedIncomeDeductible { filedKind := some .retained } := by
+  simp [RetainedIncomeDeductible, FiledAsOutflow]
 
 end VJK.CIT.Disposition

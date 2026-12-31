@@ -147,15 +147,33 @@
      "name": "f2",
      "src": "whole",
      "prop": "w.lawAs = none"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "명의신탁이 구 국제조세조정법 제21조 제1항의 증여 범위에 포함되지 않아 이를 처분 사유로 하는 이 사건 증여세 부과처분",
+     "prop": "w.intlLevyOnTrust = true",
+     "note": "처분사유가 구 국제조세조정법 제21조 제1항에 따른 명의신탁의 증여라는 처분 내용만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 국제조세조정에 관한 법률(2010. 1. 1. 법률 제9914호로 개정되기 전의 것) 제21조",
+     "prop": "w.intlLawBefore = some 9914"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 구 국제조세조정법 제21조 제3항이 명의신탁 증여의제 규정을 준용하지 않으므로 같은 조 제1항으로 명의신탁에 증여세를 부과할 수 없다고 했다(s15~s19). 규칙은 국제조세조정법의 준용 범위를 담고 있지 않다(rules_notes '가져오지 않은 것'). 명의신탁된 재산, 명의개서 등 본문 요건에 관한 인정사실도 판결문에 없다.",
-   "model": "",
-   "note": "판결문의 공포번호 표기(제9914호)는 국제조세조정법의 것이어서 lawBefore에 넣지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "intlLevyOnTrust := true\nintlLawBefore := some 9914",
+   "note": "판결문의 공포번호 표기(제9914호)는 국제조세조정법의 것이어서 lawBefore에 넣지 않았다. 구 국제조세조정법 제21조 제3항의 준용 목록을 조문(2009년 말 판)에서 확인했다. 상속세 및 증여세법에 따른 증여의제 요건(Deemed)은 이 쟁점의 다툼이 아니어서 말하지 않는다.",
+   "same_case_doctrine": [
+    "intl_act_scope"
+   ],
+   "goal": "IntlNotCovered w",
+   "proof": "exact ⟨hf.f3, 9914, hf.f4, by decide⟩",
+   "doctrines_used": [
+    "intl_act_scope"
+   ]
   }
  ]
 }

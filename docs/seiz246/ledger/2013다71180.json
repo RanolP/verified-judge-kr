@@ -118,21 +118,21 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 규칙의 special 조항은 다른 법률의 압류금지 조항이 시행 중일 것(banInForce)을 요구한다. 판결이 말하는 퇴직급여법 제7조의 문언은 양도 금지이고, 그것이 압류 금지도 뜻하는지가 원심과 갈린 바로 그 쟁점이다. banInForce = some true는 대법원의 결론에서만 나온다. 양도가 금지된 채권은 압류하지 못한다는 법리(s6, s7)가 규칙에 없다.",
-   "note": "파기환송이지만 대법원이 결론을 확정했다. 부분 증명은 banInForce를 가정으로 드러낸 조건부 명제다. 결론은 압류명령이 무효라는 것(fails)까지 이어진다.",
+   "doctrines_used": [
+    "assign_ban"
+   ],
+   "status": "proved",
+   "note": "파기환송이지만 대법원이 결론을 확정했다. 퇴직급여법 제7조가 당시 적은 것은 양도 금지이고, 그것이 전액의 압류 금지를 뜻한다는 것은 이 판결의 일반 법리(s6~s10)다. banInForce는 전제로 받지 않았다.",
    "conclusion": {
     "src": "s12",
     "quote": "소외인의 퇴직연금채권은 강행법규인 퇴직급여법에 의하여 피압류 적격이 부정되므로"
    },
    "model": "kind := some .retirementPension\norder := some .collect",
-   "partial": {
-    "goal": "w.banInForce = some true → Exempt w",
-    "proof": "intro h\nexact ExemptScope.special hf.f1 (by simp) h"
-   },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "assign_ban"
+   ],
+   "goal": "Exempt w",
+   "proof": "exact ExemptScope.retirementAssignBan hf.f1"
   }
  ]
 }

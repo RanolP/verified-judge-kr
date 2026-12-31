@@ -303,19 +303,31 @@
      "quote": "원고와 피고 사이에 혈연에 의한 부자관계가 성립되지 않는다고 하더라도",
      "prop": "w.geneticallyUnrelated = true",
      "note": "s16-s18의 정자 공여 인정과 함께 읽었다."
+    },
+    {
+     "name": "f9",
+     "src": "s33",
+     "quote": "다른 사람의 정자를 공여받아 인공수정을 통하여 출생한 사실",
+     "prop": "w.conception = some .donorInMarriage",
+     "note": "1995. 8. 8.의 시술이고(s32) 혼인은 1981. 11. 23.부터 2002. 10. 7.까지다(s11)."
+    },
+    {
+     "name": "f10",
+     "src": "s38",
+     "quote": "소외인이 다른 사람의 정자를 공여받아 인공수정을 하는 것에 동의하면서",
+     "prop": "w.donorConsent = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 남편이 제3자 정자에 의한 인공수정에 동의하고 책임을 지기로 했으므로 친생부인이 신의칙에 반한다고 했다. 규칙에는 인공수정 동의·승인(제852조)·신의칙으로 친생부인권을 막는 법리가 없다. 제소기간은 법원이 판단하지 않았고 소를 낸 날도 판결문에 없다.",
-   "partial": {
-    "goal": "ConceivedInMarriage w",
-    "proof": "exact Or.inr ⟨hf.f7, 19811123, 19960504, hf.f4, hf.f6, by decide, Or.inr ⟨20021007, hf.f5, by decide⟩⟩"
-   },
-   "model": "suit := some .denial,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19811123,\nmarriageEnded := some 20021007,\nchildBorn := some 19960504,\nbornByWife := true,\ngeneticallyUnrelated := true",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "consent_bars_denial"
+   ],
+   "status": "proved",
+   "model": "suit := some .denial,\nplaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19811123,\nmarriageEnded := some 20021007,\nchildBorn := some 19960504,\nbornByWife := true,\ngeneticallyUnrelated := true,\nconception := some .donorInMarriage,\ndonorConsent := some true",
+   "same_case_doctrine": [],
+   "goal": "ConsentBarsDenial w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f9, hf.f10⟩",
+   "note": "이 판결은 신의칙을 이유로 들었고, 규칙은 나중의 전원합의체 2016므2510이 말한 같은 결론의 법리다. 동의는 다투어졌으나 법원이 증거로 인정한 사실이다(s34~s38). 제소기간은 법원이 판단하지 않았다."
   }
  ]
 }

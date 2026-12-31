@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1차 세금계산서에 의한 매입세액이 불공제 처분된 후에" -/
   f2 : w.afterDisallowance = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.amountAdjusted = none
+  f3 : w.otherAmendReason = none
 
 theorem holding (w : World) (hf : Findings w) : DuplicateInvoice w := by
   exact ⟨hf.f1, hf.f2, by simp [hf.f3]⟩

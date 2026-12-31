@@ -325,10 +325,6 @@ structure World where
   avgBelowOrdinary : Option Bool := none
   /-- 보험료를 기준임금을 기준으로 납부했다(제35조 제3항 후단). -/
   paidOnStandard : Prop := False
-  /-- 다른 기업으로 적을 옮긴 날: 종전 기업에서 퇴직금을 받고 옮겨 간 기업과 새 근로계약을 맺었다. 여러 날이면 가장 늦은 날. -/
-  transferredOn : Option Date := none
-  /-- 종전 기업과의 근로관계를 승계하기로 하는 특약이나 근속기간을 통산하는 규정 등 특별한 사정이 있다. -/
-  succession : Prop := False
 
 /-! ## 거짓이나 그 밖의 부정한 방법: 제35조 제1항, 제61조 제1항, 제62조 제1항, 제73조 제4항
 
@@ -355,14 +351,11 @@ def Unqualified (w : World) : Prop :=
 
 /-- 받은 대로 지급받을 자격이 있었다. `Unqualified`의 부정이 아니라 따로 정한다(사실을 모르면 어느 쪽도 아니다).
 * 알선 전에 면접했다는 것만으로는 자격이 없어지지 않는다(2010두28373).
-* 사업자등록이 남아 있어도 사실상 폐업해 소득이 없으면 실업 상태다(2002두7494).
-* 인정받은 내용대로 훈련을 실제로 했으면, 보고 규정을 어기고 받았어도 거짓이나 부정한 방법으로 훈련비용을 받은 것이 아니다. 보고 규정
-  위반에는 따로 제재 사유가 있다(2012두24764). -/
+* 사업자등록이 남아 있어도 사실상 폐업해 소득이 없으면 실업 상태다(2002두7494). -/
 def Entitled (w : World) : Prop :=
   match w.reqFact with
   | some .interviewOnly => w.program = .subsidy
   | some .dormantBusiness => w.program = .jobseek
-  | some .trainedMisreported => w.program = .training
   | some .apartFromChild => w.program = .childcare ∧ w.caring
   | some .other => w.eligible
   | _ => False
@@ -393,8 +386,13 @@ def NotSanctionable (w : World) : Prop := w.recipient = some .contractor ∧ w.a
 /-- 거짓이나 그 밖의 부정한 방법으로 받았다(받으려 했다). 고의·과실은 요건이 아니다(2009두4272). -/
 def Fraud (w : World) : Prop := Addressee w ∧ Unqualified w ∧ Deceptive w
 
+/-- [법리] 인정받은 내용대로 훈련을 실제로 했으면, 보고 규정을 어기고 훈련비용을 받았어도 거짓이나 부정한 방법으로 받은 것이 아니다
+(2012두24764). 보고 규정 위반에는 따로 제재 사유가 있다. 지급받을 자격이 있었다(`Entitled`)고 말한 판결은 아니다. -/
+def TrainedMisreported (w : World) : Prop := w.program = .training ∧ w.reqFact = some .trainedMisreported
+
 /-- 거짓이나 그 밖의 부정한 방법으로 지원을 받은 자가 아니다. -/
-def NoFraud (w : World) : Prop := Entitled w ∨ NoDeceit w ∨ w.recipient = some .stolenName ∨ NotSanctionable w
+def NoFraud (w : World) : Prop :=
+  Entitled w ∨ NoDeceit w ∨ w.recipient = some .stolenName ∨ NotSanctionable w ∨ TrainedMisreported w
 
 /-! ## 부정수급액의 반환 범위: 제35조 제1항, 제62조 제1항 -/
 
@@ -557,12 +555,6 @@ def ShortInsured (w : World) : Prop := ∃ n, w.insuredDays = some n ∧ n < 180
 def BenefitYearOver (w : World) : Prop :=
   ∃ l c, w.leftOn = some l ∧ w.qualifiedClaimOn = some c ∧ OverMonths l 12 c
 
-/-- 이직은 피보험자와 사업주 사이의 고용관계가 끝나는 것이다(제2조 제2호). [법리] 다른 기업으로 적을 옮기는 전적은 종전 기업과의
-근로관계를 합의해지하고 옮겨 갈 기업과 새 근로계약을 맺는 것이어서, 승계하기로 하는 특약 등 특별한 사정이 없는 한 종전 기업과의 근로관계는
-단절된다(95다29970, 97누5435). 그래서 그날부터 수급기간을 센다. 이 정의는 특별한 사정을 묻지 않으므로 목표에 `succession`을 함께 적는다. -/
-def YearOverSinceTransfer (w : World) : Prop :=
-  ∃ t c, w.transferredOn = some t ∧ w.qualifiedClaimOn = some c ∧ OverMonths t 12 c
-
 /-- 제58조의 제한 사유가 있다. 자기 사정 이직은 근로조건 저하가 없고(`some 0`) 다른 정당한 사유도 없을 때다. -/
 def Disqualified (w : World) : Prop :=
   ((w.leaveKind = some .dismissed ∨ w.leaveKind = some .advised) ∧ w.graveFault) ∨
@@ -704,12 +696,13 @@ def Overridden (w : World) : Prop :=
 
 theorem noFraud_not_fraud (w : World) (h : NoFraud w) : ¬ Fraud w := by
   intro ⟨ha, hu, hd⟩
-  rcases h with h | h | h | h
+  rcases h with h | h | h | h | h
   · unfold Entitled at h; unfold Unqualified at hu
     split at h <;> simp_all
   · rcases h with h | ⟨h, h'⟩ <;> rcases hd with g | ⟨g, g'⟩ <;> simp_all
   · simp [Addressee, h] at ha
   · simp [Addressee, h.1] at ha
+  · simp [Unqualified, h.2] at hu
 
 theorem refundCap_unique (w : World) {a b : Won} (ha : RefundCap w a) (hb : RefundCap w b) : a = b := by
   unfold RefundCap at ha hb
@@ -940,7 +933,7 @@ example : leaveEnd World.base (20050913, 20060912) = none := by decide
 /-- 아무 사실도 모르는 세계에서는 처분사유가 있다고도 없다고도 나오지 않는다(처분의 종류마다). -/
 example (m : Measure) : ¬ Ground { World.base with measure := m } ∧ ¬ NoGround { World.base with measure := m } := by
   cases m <;>
-    simp [Ground, NoGround, Fraud, NoFraud, NotSanctionable, Unqualified, Entitled, Deceptive, NoDeceit, Addressee, RefundExceeds,
+    simp [Ground, NoGround, Fraud, NoFraud, NotSanctionable, TrainedMisreported, Unqualified, Entitled, Deceptive, NoDeceit, Addressee, RefundExceeds,
       BanExceeds, LevyExceeds, Mistaken, MistakeExceeds, MistakeOver, BanRefundOk, BanRefundBad, LaidOffInWindow, World.base]
 
 /-- 요건을 못 갖췄어도 사실대로 적었으면 부정이 아니다(반환은 잘못 지급된 급여로만 할 수 있다). -/
@@ -963,19 +956,16 @@ example : ¬ LevyWithin
 
 /-- 수탁자여도 개정 전 제35조가 적용된다는 사실이 없으면 처분사유가 없다고 하지 않는다. -/
 example : ¬ NoGround { World.base with measure := .withhold, recipient := some .contractor } := by
-  simp [NoGround, NoFraud, Entitled, NoDeceit, NotSanctionable, BanExceeds, World.base]
+  simp [NoGround, NoFraud, Entitled, NoDeceit, NotSanctionable, TrainedMisreported, BanExceeds, World.base]
+/-- 훈련비용을 잘못 지급된 급여로 돌려받는 처분에까지 사유가 없다고 하지는 않는다. -/
+example : ¬ NoGround { World.base with measure := .refundMistake, program := .training, reqFact := some .trainedMisreported } := by
+  simp [NoGround, Entitled, Unqualified, MistakeExceeds, World.base]
 /-- 자기 이름으로 지원받은 사업주는 개정 전 제35조의 대상이다. -/
 example : ¬ NotSanctionable { World.base with recipient := some .self, art35Old := some true } := by
   simp [NotSanctionable, World.base]
 /-- 평균임금이 통상임금보다 적은데 평균임금이나 기준임금, 장관이 정하는 바로 셈한 임금을 쓰면 옳지 않다. -/
 example (b : BaseWage) (h : b ≠ .ordinary) : ¬ BaseWageRight { World.base with avgBelowOrdinary := some true, baseWage := some b } := by
   simp [BaseWageRight, World.base, h]
-/-- 적을 옮긴 뒤 12개월 안의 신청이면 수급기간이 지나지 않았다. -/
-example : ¬ YearOverSinceTransfer { World.base with transferredOn := some 20101002, qualifiedClaimOn := some 20111002 } := by
-  rintro ⟨t, c, h1, h2, h3⟩
-  simp only [World.base, Option.some.injEq] at h1 h2
-  subst h1; subst h2; unfold OverMonths at h3; revert h3; decide
-
 /-- 받으려 한 자에게는 반환을 명할 수 없다. -/
 example (w : World) (h : w.recipient = some .applicant) (hm : w.measure = .refundFraud) : ¬ Fraud w := by
   simp [Fraud, Addressee, h, hm]

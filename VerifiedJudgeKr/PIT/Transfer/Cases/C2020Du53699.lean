@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "물상보증인인 원고가 담보로 제공한 이 사건 토지" -/
   f3 : w.taxpayerOwned = true
   /-- [s21] 원문: "주식회사 마아테크놀러지에 대하여 2020. 6. 30. 파산이 선고되었다" -/
-  f4 : w.laterEvent = some .recourseLost
+  f4 : w.laterEvent = some .debtorBankrupt
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ BasisMoved w := by
   exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩, by simp [BasisMoved, hf.f4]⟩
@@ -47,7 +47,7 @@ def model : World :=
     asset := some .realEstate
     form := some .auction
     taxpayerOwned := true
-    laterEvent := some .recourseLost }
+    laterEvent := some .debtorBankrupt }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

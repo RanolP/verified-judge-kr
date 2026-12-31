@@ -214,17 +214,29 @@
      "src": "s12",
      "quote": "2007년 귀속 종합소득세",
      "prop": "w.taxYear = some 2007"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "위 전원합의체 판결이 선고된 날부터 기산하였을 때",
+     "prop": "w.countedFrom = some .precedentChange",
+     "note": "원심이 기간을 어떻게 세었는지(사실)만 옮겼다. 그 판단은 이 법원이 파기했다."
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점은 '판례가 변경되었음을 안 날'을 기산점으로 삼을 수 없다는 법리(s9)다. 규칙은 이 법리를 knownDate 필드의 뜻(사유가 발생한 사실을 안 날)으로만 담고 있고, 판례 변경일을 기산점으로 한 계산을 배척하는 명제가 없다. 원고가 든 사유는 추징금 납부이고 법령 해석 변경 자체를 사유로 든 청구가 아니어서 event를 해석 변경으로 옮길 구절도 없다. 추징금 납부가 사유에 해당한다는 점과, 청구일(2015. 8. 19.)이 납부일(2014. 8. 26.)부터 센 2개월의 말일보다 뒤라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "Ground w ∧ subsequentLimit 20140826 < 20150819",
-    "proof": "refine ⟨?_, by decide⟩\nsimp only [Ground, hf.f1]"
-   },
-   "model": "event := .forfeiture\neventDate := some 20140826\nclaimDate := some 20150819\ndetermined := true\ntaxYear := some 2007",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "event := .forfeiture\neventDate := some 20140826\nclaimDate := some 20150819\ndetermined := true\ntaxYear := some 2007\ncountedFrom := some .precedentChange",
+   "same_case_doctrine": [
+    "forfeiture",
+    "known_date"
+   ],
+   "assessments": [],
+   "goal": "WrongStart w",
+   "proof": "refine ⟨?_, ?_, hf.f6⟩\n· simp only [Ground, hf.f1]\n· rw [hf.f1]; decide",
+   "doctrines_used": [
+    "known_date",
+    "forfeiture"
+   ],
+   "note": "약한 목표. 이 판결이 스스로 세운 법리(s9)로 증명했다. 청구가 실제로 기간을 넘겼다는 것은 쟁점 1의 문제이고 여기서는 말하지 않는다."
   }
  ]
 }

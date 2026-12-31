@@ -201,7 +201,7 @@
      "name": "f4",
      "src": "s16",
      "quote": "위 상여금은 같은해 4.15.의 임금인상을 거쳐 인상된 임금에 의하여 지불받기로 되어 있어",
-     "prop": "w.amountFixedOn = some 19820415"
+     "prop": "w.bonusFixedOn = some 19820415"
     }
    ],
    "assessments": [],
@@ -210,7 +210,7 @@
     "src": "s17",
     "quote": "손금부인을 한 피고의 조처를 정당하다고 판단한 것은 옳고"
    },
-   "model": "disp := false\nitem := .cost\nyEnd := some 19820331\namountFixedOn := some 19820415",
+   "model": "disp := false\nitem := .cost\nyEnd := some 19820331\nbonusFixedOn := some 19820415",
    "same_case_doctrine": [
     "accruedBonus"
    ],

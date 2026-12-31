@@ -170,6 +170,17 @@ structure World where
   -- 돌려놓기 전에 과세표준과 세액의 결정(부과처분)을 받았다.
   -- `= false`는 돌려놓은 뒤에야 결정을 받았다는 것이 판결문 구절에서 드러날 때만 인정사실로 적는다.
   assessedBeforeReturn : Bool
+  -- 그 명의 회복이 확정된 사해행위취소 판결에 따른 원상회복이다(`returnDate`가 회복된 날이다).
+  restoredByRescission : Bool
+  -- 명의신탁자가 아닌 제3자에게 그 주식을 매도했다.
+  soldToThird : Bool
+  -- 등기의 목적: 채권자의 채권을 담보할 목적으로 채무자 소유 재산의 명의를 채권자(여럿이면 그 대표) 앞으로 옮긴 것이다.
+  securityTransfer : Bool
+  -- 과세관청이 명의신탁을 처분사유로 하여 상속세 및 증여세법이 아니라 구 국제조세조정에 관한 법률 제21조 제1항
+  -- (국외 증여의 증여자 납세의무)에 따라 증여세를 부과했다(처분의 내용).
+  intlLevyOnTrust : Bool
+  -- 판결문이 "구 국제조세조정에 관한 법률(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n. 표기가 없으면 none.
+  intlLawBefore : Option Nat
   -- 평가적 원시 술어
   -- [평가] 신탁법에 따른 신탁이다(단순한 명의신탁이 아니다).
   statutoryTrust : Prop
@@ -189,6 +200,10 @@ structure World where
   -- [평가] 그 밖의 재산(`Asset.other`, `Record.otherLedger`)에서 그 등기등이 권리의 이전·행사의
   -- 효력발생요건 또는 대항요건으로 법률상 요구된다.
   legallyRegistrable : Prop
+  -- [평가] 명의자 앞으로 된 등기등이 강행법규 위반 등으로 원인무효다.
+  registrationVoid : Prop
+  -- [평가] 명의자가 그 무효를 주장하는 것이 신의성실의 원칙이나 금반언의 원칙에 어긋난다.
+  voidClaimBarred : Prop
 
 /-! ## 조문 버전
 
@@ -360,7 +375,7 @@ def Excepted (w : World) : Prop :=
 /-- 구 제2호 본문(제43조 제1항 제2호, 제41조의2 제1항 제2호, 제13557호로 삭제): 1997. 1. 1. 전에 타인 명의로
 명의개서된 주식등을 1998. 12. 31.까지 실제소유자 명의로 전환했다.
 [법리] 실제소유자 명의로 전환한다는 것은 명의신탁자 본인에게 명의를 돌려주는 것이고, 제3자에게 매도해 이전하는
-것은 포함하지 않는다(2003두4300). 그래서 `convertedToTrustor`만 본다.
+것은 포함하지 않는다(2003두4300). 그래서 `convertedToTrustor`만 본다(`ThirdPartySaleOnly`이면 전환이 아니다).
 단서(주주의 특수관계인 명의로 전환하는 경우 등의 제외)는 옮기지 않았다. -/
 def Converted (w : World) : Prop :=
   w.asset = .share ∧
@@ -370,6 +385,16 @@ def Converted (w : World) : Prop :=
     (match w.convertedToTrustor with
      | some c => 19970101 ≤ c ∧ c ≤ 19981231
      | none => False)
+
+/-- 명의신탁자 본인 명의로 되돌리지 않고 제3자에게 매도했을 뿐이다(2003두4300의 사실관계). -/
+def ThirdPartySaleOnly (w : World) : Prop :=
+  w.soldToThird = true ∧ w.convertedToTrustor = none
+
+/-- [법리] 제3자에게 매도했을 뿐이면 유예기간 실명전환이 아니다(2003두4300). -/
+theorem not_converted_of_third_party_sale (w : World) (h : ThirdPartySaleOnly w) : ¬ Converted w := by
+  intro c
+  have := c.2.2
+  simp [h.2] at this
 
 /-! ## 법리상 적용 배제 사유 -/
 
@@ -422,7 +447,45 @@ def Returned (w : World) : Prop :=
     w.assessedBeforeReturn = false ∧
     ∃ g r, w.regDate = some g ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ plus3Months g
 
+/-- [법리] 원인무효 등기의 배제: 실질소유자 아닌 제3자 명의로 된 등기가 원인무효이면 구 상속세법 제32조의2를 적용할 수
+없다(85누313, 89누8224). 명의자의 무효 주장이 신의칙·금반언에 어긋나면 그렇지 않다(89누8224).
+이 법리는 제4283호(1991. 1. 1. 시행)로 개정되기 전의 법에 관한 것이고, 그 뒤의 법에서는 등기등이 강행법규 위반 등으로
+무효라는 이유만으로 본문의 적용이 배제되지 않는다(2007두17175 s14·s15). -/
+def VoidExcluded (w : World) : Prop :=
+  Lacks w 4283 19910101 ∧ w.registrationVoid ∧ ¬ w.voidClaimBarred
+
+/-- [법리] 담보 목적 등기의 배제: 채권자들의 채권을 담보할 목적으로 채무자 소유 부동산의 소유명의가 채권자(대표) 앞으로
+이전된 것이면 채권자들은 소유권이 아니라 담보권을 가질 뿐이어서 증여의제 규정이 적용되지 않는다(86누517, 85누934).
+부동산에 관한 판결이므로 토지·건물에만 쓴다. 담보 목적이 있었는지 다투어지면 사실인정이 먼저다(90누530). -/
+def SecurityOnly (w : World) : Prop :=
+  (w.asset = .land ∨ w.asset = .building) ∧ w.securityTransfer = true
+
+/-- 구 국제조세조정에 관한 법률 제21조(국외 증여에 대한 증여세 과세특례)로는 명의신탁에 증여세를 부과할 수 없다.
+같은 조 제3항이 준용하는 상속세 및 증여세법 조문(제2조, 제47조, 제53조, 제56조~제58조, 제68조, 제69조 제2항, 제70조~제72조,
+제76조, 제78조, 제81조)에 명의신탁 증여의제 조문(제43조, 제41조의2, 제45조의2)이 없다(1996. 12. 30. 개정부터 2010. 1. 1. 법률
+제9914호 개정 전까지의 조문. 그 전 구 상속세법 준용 목록에도 제32조의2가 없다). 2018두35025 s15~s17이 같은 뜻이다.
+제9914호 이후의 조문은 여기서 다루지 않는다. -/
+def IntlNotCovered (w : World) : Prop :=
+  w.intlLevyOnTrust = true ∧ ∃ n, w.intlLawBefore = some n ∧ n ≤ 9914
+
+/-- [법리] 사해행위취소 판결에 따른 명의 회복: 사해행위취소 판결에는 소급효가 없으므로(2012두8151, 2014두46485),
+명의신탁에 따른 등기등이 이루어지고 그에 대한 증여세 부과처분이 있은 뒤 그 판결로 명의가 실제소유자 앞으로
+원상회복되었다고 하여 증여의제의 적용이 배제되지 않는다(2012두8151 s10). -/
+def RescissionKeeps (w : World) : Prop :=
+  w.restoredByRescission = true ∧ w.assessedBeforeReturn = true
+
 /-! ## 규칙에 관한 일반 정리 -/
+
+/-- 제4283호 이후의 법이 적용되면 원인무효라는 이유로 배제되지 않는다(2007두17175). -/
+theorem not_voidExcluded_of_new_law (w : World) (h : ¬ Lacks w 4283 19910101) : ¬ VoidExcluded w :=
+  fun v => h v.1
+
+/-- 부과처분이 명의 회복보다 앞섰으면 제31조 제4항의 반환이 아니다. -/
+theorem not_returned_of_assessed (w : World) (h : w.assessedBeforeReturn = true) : ¬ Returned w := by
+  intro r
+  have := r.2.2.1
+  simp [h] at this
+
 
 /-- 타인 명의 등기형의 본문 요건을 갖추면 증여의제 본문에 해당한다. -/
 theorem deemed_of_nameLent (w : World) (h : NameLent w) : Deemed w := Or.inl h
@@ -496,6 +559,13 @@ def World.base : World where
   returnKind := .none
   returnDate := none
   assessedBeforeReturn := false
+  restoredByRescission := false
+  soldToThird := false
+  securityTransfer := false
+  intlLevyOnTrust := false
+  intlLawBefore := none
+  registrationVoid := False
+  voidClaimBarred := False
   statutoryTrust := False
   financialTrust := False
   ownerDiffers := False

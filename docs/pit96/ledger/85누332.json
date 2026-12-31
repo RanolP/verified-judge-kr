@@ -92,38 +92,9 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "위 인정의 양도대금 금 5,500,000원을 양도가액으로 보아야 한다",
-     "prop": "w.transferPrice = some 5500000"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "그의 사위인 소외인에게 양도함에 있어",
-     "prop": "w.transferredTo = .individual"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "양도차익예정신고 또는 과세표준확정신고를 하지 아니하여",
-     "prop": "w.prelim = .none"
-    },
-    {
-     "name": "f5",
-     "src": "s9",
-     "quote": "양도차익예정신고 또는 과세표준확정신고를 하지 아니하여",
-     "prop": "w.final = .none"
-    },
-    {
-     "name": "f6",
-     "src": "m1",
-     "quote": "구 소득세법 (1982.12.31. 법률 제3576호로 개정되기 전의 것) 제23조 제4항",
-     "prop": "w.lawBefore = some 3576"
-    },
-    {
-     "name": "f7",
-     "src": "m1",
-     "quote": "구 소득세법 시행령 (1982.12.31. 대통령령 제10977호로 개정되기 전의 것) 제115조 제1항",
-     "prop": "w.decreeBefore = some 10977"
+     "quote": "일부 부동산소개업자들이 사용하고 있는 전산자표에 나타난 가액",
+     "prop": "w.stdSource = some .privateList",
+     "note": "다툼이 된 값의 출처만 옮겼다. 과세관청이 그 값을 기준시가로 삼았다는 점은 원심 판시에서 미루어 알 수 있을 뿐이다."
     }
    ],
    "assessments": [
@@ -132,18 +103,16 @@
      "src": "s9",
      "quote": "소득세법 제23조 제1항 제2호, 같은 법 시행령 제44조 제4항 제2호 소정의 부동산을 취득할 수 있는 권리를 양도한 경우에 해당된다고 판시하고",
      "prop": "w.asset = .realtyRight",
-     "note": "주택청약예금증서의 양도가 부동산을 취득할 수 있는 권리의 양도라는 것은 법적 평가여서 판단 전제로 받았다(대법원도 s8에서 같은 견해)."
+     "note": "주택청약예금증서의 양도가 부동산을 취득할 수 있는 권리의 양도라는 것은 법적 평가여서 판단 전제로 받았다(대법원도 s8에서 같은 견해이고, 이 쟁점의 다툼은 아니다)."
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 이유는 주택청약예금증서에 관하여 시행령이 정한 기준시가가 정해진 바 없으므로 부동산소개업자의 전산자료 가액을 기준시가로 삼을 수 없다는 것이다. 규칙은 기준시가 자체의 존부·적법성을 담지 않는다(rules_notes '규칙에 없는 것'). 그와 별개로 판결문에는 과세관청이 어떤 기준으로 과세했는지 직접 말하는 구절이 없고(전산자료 가액을 기준시가로 삼았다는 것은 원심 판시에서 미루어 짐작될 뿐이다), 실지취득가액을 인정한 구절도 없어(액면 5,000,000원·프리미엄 500,000원만 있음) Found w를 세울 수 없다. 실지거래가액 원칙 시기이고 신고가 없었으며 실지양도가액이 인정되었다는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "OldActualEra w ∧ NoFiling w ∧ ∃ p, w.transferPrice = some p",
-    "proof": "refine ⟨?_, ⟨hf.f4, hf.f5⟩, ⟨_, hf.f2⟩⟩\nsimp [OldActualEra, LawLacks, Lacks, hf.f1]"
-   },
-   "model": "transferDate := some 19820506\ntransferPrice := some 5500000\nlawBefore := some 3576\ndecreeBefore := some 10977\nasset := .realtyRight",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "transferDate := some 19820506\nstdSource := some .privateList\nasset := .realtyRight",
+   "same_case_doctrine": [],
+   "goal": "NotStdValue w",
+   "doctrines_used": [],
+   "note": "구 시행령 제115조 제1항 제1호(대통령령 제9698호 판을 legalize-kr에서 확인)가 정한 두 가지 말고는 기준시가가 될 수 없다는 문언에서 끌어냈다. 과세관청이 쓴 기준과 실지취득가액이 판결문에 없어 Unlawful w는 세우지 않았다.",
+   "proof": "exact ⟨by simp [OldActualEra, LawLacks, Lacks, hf.f1], Or.inr ha.a1, _, hf.f2, by decide, by decide⟩"
   }
  ]
 }

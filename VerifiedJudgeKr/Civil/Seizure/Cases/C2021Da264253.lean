@@ -19,13 +19,11 @@ namespace I1
 /-!
 ## 쟁점 2021다264253-1 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 이 영역의 결론이 아니다
+법원의 결론: 전부명령의 효력이 집행채무자가 아닌 다른 불가분채권자에게 미치지 않는다
 [s42] 원문: "원고들에게는 이 사건 압류 및 전부명령의 효력이 미치지 않으므로"
-
-**미증명** (rule_gap): 다툰 것은 불가분채권자 한 사람을 집행채무자로 한 전부명령의 효력이 다른 불가분채권자에게 미치는지다. 규칙은 한 채권자의 전부명령과 한 피압류채권만 보고, 집행채무자가 아닌 사람에 대한 효력 범위를 담고 있지 않다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "임대차보증금반환채권 중 43,404,524원에 관하여 압류 및 전부명령" -/
   f1 : w.seized = some 43404524
@@ -33,22 +31,30 @@ structure Findings (w : World) : Prop where
   f2 : w.final = some true
   /-- [s18] 원문: "압류 및 전부명령" -/
   f3 : w.order = some .transfer
+  /-- [s18] 원문: "소외 1의 채권자 소외 2는 2017. 12. 1. 대전지방법원 2017타채14602호로 소외 1의 피고에 대한 임대차보증금반환채권 중" -/
+  f4 : w.oneOfCreditors = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.order = some .transfer ∧ Settled w := by
-  exact ⟨hf.f3, Or.inl hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 임대차계약에 따른 임대차보증금반환채권(이하 ‘이 사건 임대차보증금반환채권’이라 한다)은 공동임차인인 원고들과 소외 1의 불가분채권이라고 판단하였다" -/
+  a1 : w.indivisible
 
-#assert_no_extra_axioms partial_holding
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoEffectOnCoCreditor w := by
+  exact ⟨hf.f3, hf.f4, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    order := some .transfer
     seized := some 43404524
-    final := some true }
+    final := some true
+    order := some .transfer
+    oneOfCreditors := some true
+    indivisible := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -150,17 +150,12 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "statutory_interest"
-   ],
+   "doctrines_used": [],
    "model": "payment := some .statutoryInterest",
-   "status": "proved",
-   "same_case_doctrine": [
-    "statutory_interest"
-   ],
-   "goal": "¬ ContractDamages w",
-   "proof": "exact not_damages_of_interest w (Or.inl hf.f1)",
-   "note": "구상권의 법정이자가 위약금·배상금인지라는 법률문제를 이 판결의 일반 법리(s13)로 풀었다. 원고가 법정이자를 얼마 받았는지는 판결문에 없다."
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법정이자가 위약금·배상금이 아니라는 문장(s13)이 곧 이 사건 결론이고, 이 사건의 사실은 법정이자라는 이름뿐이다. s13을 규칙으로 옮기면 결론을 규칙 모양으로 되풀이하는 것이라 두지 않았다. 법정이자를 배상 유형에서 빼는 일반 규칙은 조문이나 다른 판결에서 찾지 못했다."
   }
  ]
 }

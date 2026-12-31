@@ -90,12 +90,6 @@
      "src": "s9",
      "quote": "소송상 화해가 성립되었고",
      "prop": "w.form = some .settlement"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "quote": "이 사건 토지의 2분의 1 지분에 관하여 같은 날 약정을 원인으로 한 소유권이전등기절차를 이행하고 위 소외인은 나머지 청구를 포기하기로 하는 내용의 소송상 화해",
-     "prop": "w.mutualConcession = true"
     }
    ],
    "assessments": [],
@@ -103,17 +97,16 @@
     "src": "s9",
     "quote": "원심의 사실인정 및 판단은 앞서 본 법리에 따른 것으로서 정당"
    },
-   "note": "원칙(서로 양보한 화해는 유상)까지다. 명의신탁·증여라는 특별한 사정이 없다는 것은 증거가 없다는 판단이라 전제로 받지 않고 목표의 조건으로 남겼다.",
-   "status": "proved",
-   "model": "asset := some .realEstate\nform := some .settlement\nmutualConcession := true",
-   "same_case_doctrine": [
-    "settlement"
-   ],
-   "goal": "InScope w ∧ MutualSettlement w",
-   "proof": "refine ⟨by simp [InScope, hf.f1], hf.f2, hf.f3, fun h1 h2 => ⟨by simp [InScope, hf.f1], ?_⟩⟩\nsimp only [Onerous, hf.f2]\nexact ⟨h1, h2⟩",
-   "doctrines_used": [
-    "settlement"
-   ]
+   "note": "두 판단 전제는 \"인정할 증거가 없다\"는 배척 판단이다.",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 소송상 화해에 의한 이전이 명의 회복이나 무상 증여인지뿐이었다(s8, s9). 두 예외가 없다는 판단을 전제로 받으면 결론(유상양도)을 나눠 받는 것이다. 화해의 기초 관계를 원자 사실로 가르는 규칙이 없다.",
+   "model": "asset := some .realEstate\nform := some .settlement",
+   "partial": {
+    "goal": "InScope w",
+    "proof": "simp [InScope, hf.f1]"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

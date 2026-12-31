@@ -25,17 +25,15 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: merge_exchange
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지 지분" -/
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "이 사건 토지 지분의 교환" -/
   f2 : w.form = some .exchange
-  /-- [s9] 원문: "이 사건 토지 지분의 교환이 토지의 합병을 위한 것이었다 하더라도" -/
-  f3 : w.exchangePurpose = some .mergeParcels
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ MergeExchange w := by
-  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ (w.exchangePurpose = some .mergeParcels → MergeExchange w) := by
+  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, fun h => ⟨hf.f2, h⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,11 +41,10 @@ theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ MergeExchange 
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .exchange
-    exchangePurpose := some .mergeParcels }
+    form := some .exchange }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -192,17 +192,18 @@
      "prop": "w.ownerDiffers"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 타인 명의의 자기주식 취득이 강행법규 위반으로 무효여도 본문이 적용되는가이다. 규칙에는 등기등의 효력(무효)을 다루는 법리가 없고(rules_notes.md '가져오지 않은 것'), World에도 등기등이 무효라는 사실을 적을 어휘가 없다. 대법원도 이 쟁점과 조세회피 목적 쟁점에서 원심의 법리오해를 지적해 파기환송했을 뿐이다. 부분 증명한 NameLent w에서 Deemed w가 바로 나오지만, 다툰 무효 논점을 규칙이 판정하지 않으므로 증명으로 세지 않았다.",
-   "partial": {
-    "goal": "NameLent w",
-    "proof": "refine ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]"
-   },
+   "doctrines_used": [
+    "void_registration_old",
+    "share_register"
+   ],
+   "status": "proved",
    "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nreturnKind := .assetToTrustor\nreturnDate := some 20011109\nownerDiffers := True",
-   "note": "s10은 원심 인정사실 소개이고 s18에서 대법원이 '원심이 적법하게 인정한 사실관계'라고 했다. 원심의 결론(무효이므로 과세 불가)은 파기되었으나 사실인정은 그대로 쓰였다. 옛 값(deemed)과 방향은 같다.",
-   "same_case_doctrine": []
+   "note": "s10은 원심 인정사실 소개이고 s18에서 대법원이 '원심이 적법하게 인정한 사실관계'라고 했다. 원심의 결론(무효이므로 과세 불가)은 파기되었으나 사실인정은 그대로 쓰였다. 옛 값(deemed)과 방향은 같다. 원인무효 등기의 배제 법리(85누313)가 제4283호로 개정되기 전의 법에 한정된다는 이 판결의 법리(s14·s15)로 증명했다. 자기주식 취득이 무효인지는 대법원이 판단하지 않았고 증명에도 쓰지 않는다. 조세회피 목적은 쟁점 2에서 따로 다룬다.",
+   "same_case_doctrine": [
+    "void_registration_old"
+   ],
+   "goal": "Deemed w ∧ ¬ VoidExcluded w",
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_voidExcluded_of_new_law w ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· simp [Lacks, hf.f1]"
   },
   {
    "id": "2007두17175-2",

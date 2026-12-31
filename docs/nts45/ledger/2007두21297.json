@@ -175,17 +175,27 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s22",
+     "quote": "원고의 경정청구를 거부한 피고의 판시 처분",
+     "prop": "w.refused = some true"
+    },
+    {
+     "name": "f2",
      "src": "s11",
      "quote": "결손금액증액경정청구 거부처분",
      "prop": "w.subject = .loss"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원이 판단한 것은 결손금액 증액 경정청구에 대한 거부가 항고소송의 대상인 처분이라는 점(처분성)이다. 규칙은 경정청구의 적법 요건(청구권자·대상·기간·사유)만 담고 있고 거부의 처분성을 말하는 명제가 없다. 청구 대상이 결손금액의 증액이라는 사실(f1)만 옮겼다(이 사실에서 SubjectCovered w는 나오지만 법원이 그것을 쟁점으로 판단한 것은 아니다). 기한 내 신고 여부, 법정신고기한, 청구일을 적은 사실 구절은 없다(s10의 '법정신고기한 내에 과세표준신고서를 제출'은 조문 설명이다).",
-   "model": "subject := .loss",
-   "note": "old_expect(allowed)와 같은 방향이다. 제2점(수입배당금 익금불산입)은 본안이라 규칙 밖이다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "refused := some true\nsubject := .loss",
+   "note": "약한 목표. 2주 앞서 선고된 2007두1781의 법리로 증명했다. 기한 내 신고와 청구기간은 말하지 않는다. 제2점(수입배당금 익금불산입)은 본안이라 규칙 밖이다.",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "ReviewableSubject w",
+   "proof": "exact ⟨hf.f1, by simp [SubjectCovered, hf.f2]⟩",
+   "doctrines_used": [
+    "loss_refusal"
+   ]
   }
  ]
 }

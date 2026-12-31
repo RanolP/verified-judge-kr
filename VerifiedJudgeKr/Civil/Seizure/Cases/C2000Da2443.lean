@@ -19,27 +19,36 @@ namespace I1
 /-!
 ## 쟁점 2000다2443-1 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 이 영역의 결론이 아니다
+법원의 결론: 제3채무자는 압류 전의 항변사유로 전부채권자에게 대항할 수 있다
 [s9] 원문: "피고는 위 약정에 따른 지급으로 원고에게 대항할 수 있고"
-
-**미증명** (rule_gap): 영역 밖: 제3채무자(도급인)가 송달 전에 한 임금 직접지급 약정을 항변으로 전부채권자에게 대항할 수 있는지가 쟁점이다. 규칙은 제3채무자의 항변을 담지 않고, 전부명령의 효력 자체는 다투지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 채권압류 및 전부명령이 피고에게 송달된 1998. 4. 11." -/
   f1 : w.servedOn = some 19980411
   /-- [s9] 원문: "원고의 채권압류 및 전부명령" -/
   f2 : w.order = some .transfer
+  /-- [s9] 원문: "보다 전인 1998. 3. 28.에 이루어졌으므로" -/
+  f3 : w.directPayAgreed = some 19980328
+  /-- [s9] 원문: "피고가 대영방수의 근로자들에게 1998. 4. 11.과 1998. 4. 13. 지급한 임금상당액" -/
+  f4 : w.directPaid = some true
+
+theorem holding (w : World) (hf : Findings w) : WageDefenceAvails w := by
+  exact ⟨hf.f2, hf.f4, _, _, hf.f3, hf.f1, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    servedOn := some 19980411
     order := some .transfer
-    servedOn := some 19980411 }
+    directPayAgreed := some 19980328
+    directPaid := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

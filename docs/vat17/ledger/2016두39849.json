@@ -182,12 +182,19 @@
      "quote": "2013. 11. 7.(원심판결의 ‘2014. 11. 7.’은 오기로 보인다) 일구상사 등의 명의로 납부된 부가가치세를 원고의 기납부세액으로 공제하면서",
      "prop": "w.ownCreditPeriod = some 20132",
      "note": "2013. 11. 7.은 2013년 제2기다."
+    },
+    {
+     "name": "f5",
+     "src": "s18",
+     "quote": "관세조사결과 명의대여 사실이 확인됨에 따라 당초 잘못 발급된 일구상사 등 명의의 수입세금계산서를 취소하고",
+     "prop": "w.byMistake = some false",
+     "note": "착오 신고가 아니라 명의대여였다."
     }
    ],
    "assessments": [],
    "goal": "ImportVatMismatch w",
-   "proof": "exact ⟨hf.f1, hf.f2, 20131, 20132, hf.f3, hf.f4, by decide⟩",
-   "model": "imported := some true\nimportVatPaidIn := some .other\nlastImportPeriod := some 20131\nownCreditPeriod := some 20132",
+   "proof": "exact ⟨hf.f1, by simp [MistakeExcused, hf.f5], hf.f2, 20131, 20132, hf.f3, hf.f4, by decide⟩",
+   "model": "imported := some true\nimportVatPaidIn := some .other\nlastImportPeriod := some 20131\nownCreditPeriod := some 20132\nbyMistake := some false",
    "doctrines_used": [
     "import_vat_date"
    ],

@@ -265,15 +265,55 @@
      "prop": "w.timeChanged = some true",
      "quote": "피고인이 시기변경권을 행사하여 휴가를 부여하지 않은 것",
      "note": "다툼은 시기변경권 행사가 적법한지(막대한 지장)이고 행사했는지가 아니다. 대법원도 행사한 것으로 보았다(s30)."
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "시내버스 운송사업의 특성, 공익성 등에 비추어",
+     "prop": "w.routeBus = some true",
+     "note": "이 사건 회사는 노선을 정해 시내버스를 운행한다(s23·s28)."
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "체결한 단체협약은 ‘근로자는 휴가신청을 3일 전에 서면으로 제출하여야 한다.’고 규정하고 있다",
+     "prop": "w.claimDeadline = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "이 사건 근로자는 위 규정에서 정한 기한이 지나 휴가를 신청하였으므로",
+     "prop": "w.claimLate = some true",
+     "note": "원심 인정. 대법원도 기한을 지키지 못한 것으로 보았다(s37)."
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "model": "requested := some true\ntimeChanged := some true",
-   "unproved_reason": "노선버스처럼 정시성이 중요한 사업에서 단체협약의 청구 기한을 불가피한 사유 없이 넘긴 청구는 막대한 지장이 있는 경우라는 법리(s20)가 규칙에 없고, 청구 기한과 사유를 담는 필드도 없다. 막대한 지장(hindrance)은 바로 다툰 점이어서 그 평가를 전제로 받으면 순환이다.",
-   "note": "상시근로자 300명(s9)은 공소사실 소개에만 나와 인정사실로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "late_leave_claim"
+   ],
+   "status": "proved",
+   "model": "requested := some true\ntimeChanged := some true\nrouteBus := some true\nclaimDeadline := some true\nclaimLate := some true",
+   "note": "상시근로자 300명(s9)은 공소사실 소개에만 나와 인정사실로 옮기지 않았다. 막대한 지장이 있는지는 이 판결이 일반론으로 말한 법리(s18~s20)에서 나온다.",
+   "same_case_doctrine": [
+    "late_leave_claim"
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s37",
+     "quote": "이 사건 규정에서 정한 기한을 준수할 수 없었던 불가피한 사정이 있었음은 확인되지 않는다",
+     "prop": "¬ w.lateUnavoidable",
+     "note": "불가피한 사정이 확인되지 않는다는 판단을 없었다는 것으로 받았다."
+    },
+    {
+     "name": "a2",
+     "src": "s41",
+     "quote": "시기변경권 행사를 위법하다고 평가할 수 있는 특별한 사정이 인정된다고 보기도 어렵다",
+     "prop": "¬ w.changeAbusive",
+     "note": "예외에 해당하지 않는다는 판단만 받았다. 막대한 지장이 있다는 판단(hindrance)은 전제로 받지 않고 법리(s20)에서 끌어냈다."
+    }
+   ],
+   "goal": "NoGrant w",
+   "proof": "have _ := hf.f1\nexact Or.inr (Or.inr ⟨Or.inr ⟨hf.f3, hf.f4, hf.f5, ha.a1, ha.a2⟩, hf.f2⟩)"
   }
  ]
 }

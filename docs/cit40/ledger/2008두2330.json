@@ -157,8 +157,8 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주",
-     "prop": "w.mergerSwap = true"
+     "quote": "1998. 12. 31. 소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주",
+     "prop": "w.mergerSwapOn = some 19981231"
     },
     {
      "name": "f2",
@@ -185,12 +185,12 @@
     "src": "s16",
     "quote": "손금에 산입할 수 없다고 판단한 것은 정당하고"
    },
-   "model": "mergerSwap := true\nswapOldCost := some 19748517600\nswapShares := some 301293\nswapPrice := some 5980",
+   "model": "mergerSwapOn := some 19981231\nswapOldCost := some 19748517600\nswapShares := some 301293\nswapPrice := some 5980",
    "same_case_doctrine": [
     "mergerSwap"
    ],
    "goal": "Outside w",
-   "proof": "exact Or.inr (.mergerSwap _ _ _ hf.f1 hf.f2 hf.f3 hf.f4 (by decide))",
+   "proof": "exact Or.inr (.mergerSwap _ _ _ _ hf.f1 (by decide) hf.f2 hf.f3 hf.f4 (by decide))",
    "doctrines_used": [
     "mergerSwap"
    ],

@@ -265,17 +265,11 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며",
-     "prop": "w.giftDate = some 20190517"
-    },
-    {
-     "name": "f3",
-     "src": "s12",
      "quote": "2019. 4. 10. 소외 1 회사에 이를 200억 원에 매도하고",
      "prop": "w.saleToCorp = true"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s12",
      "quote": "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며",
      "prop": "w.settledOn = some 20190517"
@@ -283,12 +277,12 @@
    ],
    "assessments": [],
    "status": "proved",
-   "model": "basis := some .specificCorpDeemed\ngiftDate := some 20190517\nsaleToCorp := true\nsettledOn := some 20190517",
+   "model": "basis := some .specificCorpDeemed\nsaleToCorp := true\nsettledOn := some 20190517",
    "same_case_doctrine": [
     "settlement_date"
    ],
    "goal": "DeemedSaleDate w 20190517",
-   "proof": "exact ⟨hf.f1, hf.f3, hf.f4, by decide, by decide⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
    "note": "증여일이 매매계약일(4. 10.)이 아니라 대금청산일이라는 것만 증명했다. 수익권 금액으로 한 시가 평가와 중복조사의 다툼은 목표에 없다."
   }
  ]

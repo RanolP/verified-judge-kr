@@ -154,7 +154,7 @@
     "quote": "위 사업년도의 손금에서 제외한 것은 정당"
    },
    "goal": "Outside w",
-   "proof": "exact Or.inr (.installmentNotDue ⟨_, hf.f1⟩ hf.f2 ⟨1983, hf.f3, by decide, by decide⟩)",
+   "proof": "exact Or.inr (.installmentNotDue hf.f1 hf.f2 ⟨1983, hf.f3, by decide, by decide⟩)",
    "doctrines_used": [
     "matchedCommission"
    ],

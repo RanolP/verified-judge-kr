@@ -61,6 +61,16 @@ inductive Party
   | localGov
   deriving Repr, DecidableEq
 
+/-- 재판상 청구의 방법(민법 제170조의 '재판상의 청구'에 드는지를 가른다). -/
+inductive ClaimKind
+  /-- 소의 제기(반소, 청구의 추가·확장 포함). -/
+  | suit
+  /-- 지급명령의 신청. -/
+  | paymentOrder
+  /-- 그 밖(압류·가압류·가처분 신청 등). -/
+  | other
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점(한 청구권 또는 그 일부)의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만, `Assessments`는 `Prop` 필드와 이 파일의 규칙 술어를 말한다. -/
 structure World where
@@ -77,6 +87,26 @@ structure World where
   claimDate : Option Date
   /-- 재판 밖에서 이행을 청구(최고)한 날(민법 제174조). -/
   demandDate : Option Date
+  /-- `claimDate`에 한 재판상 행사의 방법. -/
+  claimKind : Option ClaimKind
+  /-- `claimDate`에 한 재판상 청구가 각하·기각·취하로 끝난 날(민법 제170조). -/
+  dismissedOn : Option Date
+  /-- 그 뒤에 같은 청구권으로 다시 소를 제기한 날. -/
+  refiledDate : Option Date
+  -- 공동광업권자의 손해배상청구권(96다1733)
+  /-- 공동광업권자들이 광업권 침해로 갖는 손해배상청구권이다. -/
+  jointMiningClaim : Bool
+  /-- 그때의 공동광업권자가 이 손해배상을 구하는 소를 제기한 날. -/
+  holdersSuit : Option Date
+  /-- 이 쟁점의 채권자는 그 소가 제기된 뒤에 광업권의 지분을 양수해 공동광업권자가 된 사람이다. -/
+  joinedAfterSuit : Bool
+  -- 권리를 행사할 수 없는 상태(민법 제166조 제1항)에 관한 사실
+  /-- 공무원의 직무수행 중 불법행위로 납북된 사람 본인이 그 납북을 원인으로 갖는 국가배상청구권이다. 가족 고유의 청구권은 아니다. -/
+  abductedSelf : Bool
+  /-- 그날 그 사람이 납북된 상태에 있었다. -/
+  inNorth : Date → Bool
+  /-- 국가유공자법 등 다른 법령에 따른 보상을 받을 수 없음이 판명된 날(보훈수혜 대상이 아니라는 통지를 받은 날 등). -/
+  pensionDeniedOn : Option Date
   -- 미성년자 성적 침해(민법 제766조 제3항)
   /-- 피해자가 미성년자일 때 성폭력·성추행·성희롱 등 성적 침해를 당해 생긴 손해의 배상청구다. -/
   minorSexual : Bool
@@ -125,6 +155,9 @@ structure World where
   unconstApplies : Prop
   /-- [평가] 채무자가 시효완성 후에 시효의 이익을 포기했다(민법 제184조 제1항의 반대해석). -/
   waived : Prop
+  /-- [평가] 군인·군무원·경찰공무원·예비군대원이 전투·훈련 등 직무집행과 관련하여 입은 공상으로 생긴 손해의 배상청구권이다
+  (국가배상법 제2조 제1항 단서의 앞부분). -/
+  serviceInjury : Prop
 
 /-! ## 기간 계산: 민법 제157조, 제160조 -/
 
@@ -192,6 +225,63 @@ def Interrupted (w : World) : Prop :=
   ∃ c, w.claimDate = some c ∧
     ((∃ a, Alive w a ∧ w.acknowledged a ∧ a ≤ c ∧ c ≤ addYears a 3) ∨
      (∃ d, w.demandDate = some d ∧ Alive w d ∧ d ≤ c ∧ c ≤ addMonths d 6))
+
+/-- 민법 제170조의 '재판상의 청구'다. [법리] 소의 제기에 한정되지 않고, 이행의 소를 대신하는 지급명령의 신청도 포함한다
+(2011다54686 s19). -/
+def JudicialClaim (k : ClaimKind) : Prop := k = .suit ∨ k = .paymentOrder
+
+/-- 민법 제170조 제2항(법률 제471호, 그 뒤 개정 없음): 재판상 청구가 각하·기각·취하로 끝났어도 그로부터 6월 안에 다시
+재판상 청구를 했으면 시효는 최초의 재판상 청구로 중단된 것으로 본다. 최초의 청구 때 시효가 완성되지 않았어야 한다. -/
+def RefiledInterrupted (w : World) : Prop :=
+  (∃ k, w.claimKind = some k ∧ JudicialClaim k) ∧
+    ∃ c x r, w.claimDate = some c ∧ w.dismissedOn = some x ∧ w.refiledDate = some r ∧
+      Alive w c ∧ c ≤ x ∧ x ≤ r ∧ r ≤ addMonths x 6
+
+/-- [법리] 공동광업권자는 조합계약을 한 것으로 보아(광업법 제34조, 제19조 제6항) 광업권 침해로 인한 손해배상청구권을 준합유하므로,
+기존 공동광업권자의 소 제기로 청구권 전부의 시효가 중단되고, 그 뒤에 지분을 양수한 공동광업권자의 지분 부분만 따로 시효가
+진행하지 않는다(96다1733 s20). 소 제기 때 시효가 완성되지 않았어야 한다. -/
+def JointInterrupted (w : World) : Prop :=
+  w.basis = .tort ∧ w.jointMiningClaim = true ∧ w.joinedAfterSuit = true ∧ ∃ d, w.holdersSuit = some d ∧ Alive w d
+
+/-! ## 단기시효의 진행: 민법 제166조 제1항
+
+[법리] 민법 제766조 제1항의 3년에도 제166조 제1항이 적용되어, '손해 및 가해자를 안 날'에 더하여 '권리를 행사할 수 있는 때'가
+도래해야 시효가 진행한다(98다7001 s15, 2009다33754 s11, 2023다285162 전원합의체 s55).
+`ShortRunOut`은 안 날만으로 세므로, 권리를 행사할 수 없었던 사유가 다투어진 쟁점은 아래 정의로 따로 말한다.
+그런 사유가 있는 세계에서는 `ShortRunOut`이 서더라도 시효가 완성되지 않은 것이다.
+
+권리를 행사할 수 없었는지를 '권리행사의 객관적·합리적 기대가능성'으로 두루 고려해 정하는 경우(2023다285162 s58~s60, 긴급조치 사건)는
+종합 평가여서 옮기지 않았다. 판례가 어떤 상태이면 행사할 수 없다고 일반적으로 말한 것만 `Barred`에 둔다. -/
+
+/-- [법리] `e`일에는 권리를 행사할 수 없었다(민법 제166조 제1항).
+* `abducted`: 납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로, 납북상태가 지속되는
+  동안은 시효가 진행하지 않는다(2009다33754 s11). 판결은 "다른 특별한 사정이 없는 한"이라고 했다.
+* `serviceComp`: 군인 등이 공상을 입은 경우 다른 법령에 따른 보상을 받을 수 없음이 판명되어 국가배상법 제2조 제1항 단서의
+  적용이 배제됨이 확정될 때까지는 법률상 장애가 있다(98다7001 s15). -/
+inductive Barred (w : World) (e : Date) : Prop
+  | abducted : w.basis = .tort → w.debtor = .state → w.abductedSelf = true → w.inNorth e = true → Barred w e
+  | serviceComp (n : Date) : w.basis = .tort → w.debtor ≠ .privateParty → w.serviceInjury →
+      w.pensionDeniedOn = some n → e < n → Barred w e
+
+/-- `d`일에 단기시효가 진행하고 있다: 그날까지 손해 및 가해자를 알았고, 그날 권리를 행사할 수 없는 사유가 없다. -/
+def ShortRuns (w : World) (d : Date) : Prop :=
+  w.basis = .tort ∧ (∃ k, w.knewOn k ∧ k ≤ d) ∧ ¬ Barred w d
+
+/-- `c`일 현재, 진행하기 시작한 날부터 3년이 지나 단기시효가 완성되었다(제166조 제1항까지 본 것). -/
+def ShortDone (w : World) (c : Date) : Prop := ∃ d, ShortRuns w d ∧ addYears d 3 < c
+
+/-- 불법행위를 한 날부터는 단기시효가 진행하지 않는다. 그날 손해 및 가해자를 알았더라도 같다. -/
+def NotRunFromTort (w : World) : Prop := ∃ t, w.tortOn t ∧ ¬ ShortRuns w t
+
+/-- 다시 제기한 소가 단기시효가 완성되기 전에 제기되었다. -/
+def RefiledInTime (w : World) : Prop := ∃ c, w.refiledDate = some c ∧ ¬ ShortDone w c
+
+/-! ## 상사시효 -/
+
+/-- 상법 제64조의 5년 상사시효가 적용되는 채권이다.
+[법리] 상사시효는 상행위로 인한 채권에 적용되고, 불법행위로 인한 손해배상채권에는 적용되지 않는다(84다카966, 2021다220642 s9).
+불법행위 청구가 아닌 채권이 상행위로 인한 것인지는 옮기지 않아, 이 정의는 필요조건만 말한다. -/
+def CommercialMayApply (w : World) : Prop := w.basis ≠ .tort
 
 /-! ## 재항변 2: 미성년자 성적 침해 (민법 제766조 제3항) -/
 
@@ -354,6 +444,16 @@ theorem not_timely_of_late (w : World) (d c : Date) (h : addYears d 3 < c) : ¬ 
 theorem relief_of_truth_finding (w : World) (d : Date) (hs : w.debtor = .state)
     (ht : w.truthFindingDate = some d) : ReliefOn w d := Or.inr (Or.inr ⟨hs, ht⟩)
 
+/-- 권리를 행사할 수 없었던 날은 단기시효가 진행하지 않는다. -/
+theorem not_runs_of_barred {w : World} {d : Date} (h : Barred w d) : ¬ ShortRuns w d := fun hr => hr.2.2 h
+
+/-- `n`일 전에는 권리를 행사할 수 없었고 `c`가 `n`일부터 3년 안이면 `c`일에 단기시효는 완성되지 않았다. -/
+theorem not_done_of_barred {w : World} {n c : Date} (h : ∀ e, e < n → Barred w e) (hc : c ≤ addYears n 3) :
+    ¬ ShortDone w c := by
+  intro ⟨d, hr, hlt⟩
+  have hd : n ≤ d := Nat.le_of_not_lt (fun hx => hr.2.2 (h d hx))
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le hd hc))
+
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
   basis := .tort
@@ -361,6 +461,15 @@ def World.base : World where
   creditor := .privateParty
   claimDate := none
   demandDate := none
+  claimKind := none
+  dismissedOn := none
+  refiledDate := none
+  jointMiningClaim := false
+  holdersSuit := none
+  joinedAfterSuit := false
+  abductedSelf := false
+  inNorth := fun _ => false
+  pensionDeniedOn := none
   minorSexual := false
   majorityDate := none
   pendingAtUnconst := false
@@ -379,5 +488,50 @@ def World.base : World where
   pastHistory34 := False
   unconstApplies := False
   waived := False
+  serviceInjury := False
+
+/-! ## 시험: 더한 규칙의 요건이 빠지면 결론이 서지 않는다 -/
+
+section Tests
+
+/-- 각하 뒤 6월을 넘겨 다시 소를 제기하면 최초의 청구로 중단된 것으로 보지 않는다(2007. 11. 13. 각하, 2008. 5. 14. 제소). -/
+example : ¬ RefiledInterrupted { World.base with claimKind := some .paymentOrder, claimDate := some 20070921, dismissedOn := some 20071113, refiledDate := some 20080514 } := by
+  rintro ⟨_, c, x, r, _, hx, hr, _, _, _, h⟩
+  simp [World.base] at hx hr
+  subst hx hr
+  revert h; decide
+
+/-- 지분을 소 제기 뒤에 양수했다는 사실이 없으면 이 법리가 서지 않는다. -/
+example : ¬ JointInterrupted { World.base with jointMiningClaim := true, holdersSuit := some 19940101 } := by
+  simp [JointInterrupted, World.base]
+
+/-- 납북된 본인이 아니라 가족 고유의 청구권이면 안 날부터 단기시효가 진행한다(2009다33754 쟁점 2). -/
+example : ShortRuns { World.base with debtor := .state, inNorth := (fun _ => true), knewOn := (fun d => d = 19771013) } 19771013 := by
+  refine ⟨rfl, ⟨19771013, rfl, Nat.le_refl _⟩, ?_⟩
+  intro h
+  cases h with
+  | abducted _ _ h _ => simp [World.base] at h
+  | serviceComp _ _ _ h _ _ => simp [World.base] at h
+
+/-- 보상을 받을 수 없음이 판명된 날부터는 진행한다. -/
+example : ShortRuns { World.base with debtor := .state, serviceInjury := True, pensionDeniedOn := some 19960307, knewOn := (fun d => d = 19920217) } 19960307 := by
+  refine ⟨rfl, ⟨19920217, rfl, by decide⟩, ?_⟩
+  intro h
+  cases h with
+  | abducted _ _ h _ => simp [World.base] at h
+  | serviceComp n _ _ _ hn hlt =>
+    simp [World.base] at hn
+    subst hn
+    exact Nat.lt_irrefl _ hlt
+
+/-- 장애 사유가 없으면 안 날부터 3년이 지나 완성된다. -/
+example : ShortDone { World.base with knewOn := (fun d => d = 19920217) } 19960918 := by
+  refine ⟨19920217, ⟨rfl, ⟨19920217, rfl, Nat.le_refl _⟩, ?_⟩, by decide⟩
+  intro h
+  cases h with
+  | abducted _ h _ _ => simp [World.base] at h
+  | serviceComp _ _ h _ _ _ => exact h rfl
+
+end Tests
 
 end VJK.Civil.TortLimitation

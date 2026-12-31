@@ -102,7 +102,8 @@
   "PoolBarred w",
   "DutyBreach w ∧ PaperForeseeable w",
   "SmallerReduction w 0",
-  "LighterLimitAllowed w"
+  "LighterLimitAllowed w",
+  "ProsecutionBarred w"
  ],
  "conclusion_ko": {
   "fee_void": "보수 약정의 전부 또는 한도를 넘는 부분이 무효다",
@@ -197,7 +198,8 @@
   "SanctionBase",
   "SuspensionBarred",
   "RegistrationLending",
-  "Art659Exempt",
+  "Art659Applies",
+  "associationCover",
   "IntentDefense",
   "SmallerReduction",
   "LighterLimitAllowed",
@@ -526,12 +528,6 @@
    "text": "중개사무소의 대표자를 가리키는 명칭은 공인중개사와 유사한 명칭이다",
    "sources": [
     "2006도9334"
-   ]
-  },
-  "false_renewal": {
-   "text": "허위의 신청으로 중개업 허가갱신을 받은 것도 허위 기타 부정한 방법으로 허가를 받은 경우다",
-   "sources": [
-    "92누2806"
    ]
   },
   "partial_payment": {

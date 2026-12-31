@@ -67,17 +67,19 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: payment_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s37] 원문: "주식대금 납입일을 기준으로 이 사건 제2차 유상증자로 인한 증여이익을 계산하여 증여세를 부과" -/
   f1 : w.valBase = some .paymentDate
   /-- [s37] 원문: "이 사건 제2차 유상증자로 인한 증여이익을 계산하여 증여세를 부과한 처분" -/
   f2 : w.basis = some .capIncrease
+  /-- [m1] 원문: "구 상속세 및 증여세법 시행령(2015. 2. 3. 대통령령 제26069호로 개정되기 전의 것) 제29조 제4항" -/
+  f3 : w.decree29Before = some 20150203
 
 theorem holding (w : World) (hf : Findings w) : w.certBefore ∨ PaymentDateRight w := by
   by_cases h : w.certBefore
   · exact Or.inl h
-  · exact Or.inr ⟨hf.f2, hf.f1, Or.inr h⟩
+  · exact Or.inr ⟨hf.f2, hf.f1, Or.inr ⟨h, _, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -85,10 +87,11 @@ theorem holding (w : World) (hf : Findings w) : w.certBefore ∨ PaymentDateRigh
 def model : World :=
   { World.base with
     basis := some .capIncrease
-    valBase := some .paymentDate }
+    valBase := some .paymentDate
+    decree29Before := some 20150203 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,34 +22,30 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s9] 원문: "원심의 사실인정 및 판단은 앞서 본 법리에 따른 것으로서 정당"
 
-이 판결이 스스로 세운 법리로 증명함: settlement
+**미증명** (rule_gap): 다툼은 소송상 화해에 의한 이전이 명의 회복이나 무상 증여인지뿐이었다(s8, s9). 두 예외가 없다는 판단을 전제로 받으면 결론(유상양도)을 나눠 받는 것이다. 화해의 기초 관계를 원자 사실로 가르는 규칙이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지의 2분의 1 지분" -/
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "소송상 화해가 성립되었고" -/
   f2 : w.form = some .settlement
-  /-- [s9] 원문: "이 사건 토지의 2분의 1 지분에 관하여 같은 날 약정을 원인으로 한 소유권이전등기절차를 이행하고 위 소외인은 나머지 청구를 포기하기로 하는 내용의 소송상 화해" -/
-  f3 : w.mutualConcession = true
 
-theorem holding (w : World) (hf : Findings w) : InScope w ∧ MutualSettlement w := by
-  refine ⟨by simp [InScope, hf.f1], hf.f2, hf.f3, fun h1 h2 => ⟨by simp [InScope, hf.f1], ?_⟩⟩
-  simp only [Onerous, hf.f2]
-  exact ⟨h1, h2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : InScope w := by
+  simp [InScope, hf.f1]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .settlement
-    mutualConcession := true }
+    form := some .settlement }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

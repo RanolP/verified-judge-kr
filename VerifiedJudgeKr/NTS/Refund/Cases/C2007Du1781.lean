@@ -22,21 +22,29 @@ namespace I1
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
 [s10] 원문: "결손금액증액경정청구 거부처분이 항고소송의 대상이 된다고 본 원심의 판단은 정당하고"
 
-**미증명** (rule_gap): 쟁점은 결손금액 증액 경정청구에 대한 거부가 항고소송의 대상인 처분인지다. 규칙에는 거부의 처분성을 말하는 명제가 없다. 법원이 그 근거로 든 것 가운데 결손금액의 증액이 제1항 제2호의 청구 대상이라는 점(SubjectCovered w)은 f1에서 나오지만, 그것은 이 쟁점의 결론(처분성)이 아니어서 목표로 삼지 않았다. 기한 내 신고, 법정신고기한, 청구일을 말하는 사실 구절은 없다(s9는 법리다).
+이 판결이 스스로 세운 법리로 증명함: loss_refusal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "피고가 이를 거부한 것은 위법하다고 판단하였는바" -/
+  f1 : w.refused = some true
   /-- [s10] 원문: "결손금액증액경정청구 거부처분이 항고소송의 대상이 된다고 본 원심의 판단은 정당하고" -/
-  f1 : w.subject = .loss
+  f2 : w.subject = .loss
+
+theorem holding (w : World) (hf : Findings w) : ReviewableSubject w := by
+  exact ⟨hf.f1, by simp [SubjectCovered, hf.f2]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    refused := some true
     subject := .loss }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

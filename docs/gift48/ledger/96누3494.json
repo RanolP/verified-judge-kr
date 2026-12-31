@@ -83,7 +83,10 @@
    "old_expect": "unlawful",
    "old_note": "대법원은 사용에 장기간을 요하는 사실을 주무부장관이 인정하면 증여세 부과대상에서 당연히 제외되고 세무서장 보고로 비로소 제외되는 것이 아니라고 하였다. 원고가 보건사회부장관이 연장승인한 사업추진 기간(1992. 8. 9.~1994. 8. 8.) 내에 출연재산을 전부 출연목적에 사용하였으므로 세무서장에게 보고하지 않았어도 과세대상에서 제외된다는 원심을 지지하",
    "court_conclusion": "unlawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "recognition_suffices",
+    "retro_extension"
+   ],
    "conclusion": {
     "src": "s9",
     "quote": "원심의 이와 같은 사실인정과 판단은 옳고"
@@ -100,18 +103,31 @@
      "src": "s9",
      "quote": "연장승인한 사업추진 기간 내에 출연받은 재산을 전부 출연목적에 사용하였으므로",
      "prop": "w.usedWithinRecognized = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소관 세무서장에게 보고하지 아니하였다 하더라도 증여세 부과대상에서 제외된다고 판단하였는바, 기록과 앞에서 살펴본 법리에 비추어 보면 원심의 이와 같은 사실인정과 판단은 옳고, 주무부장관이 사용기간을 사용기간 도과 이전으로 소급하여 연장하여 준 이상 연장승인신청을 사용기간 도과 후에 하였다고",
+     "prop": "w.extDisputes = [.notReported, .lateApplication]",
+     "note": "판결이 무엇을 판단했는지만 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "주무부장관이 사용기간을 사용기간 도과 이전으로 소급하여 연장하여 준",
+     "prop": "w.recognizedRetro = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 세무서장 보고가 제외의 요건인지와, 기간이 지난 뒤 신청한 소급 연장 승인이 유효한지다. 규칙에 두 개념이 없어 승인과 사용 사실만으로 목표가 서므로 증명을 취소했다.",
-   "model": "ministerRecognized := some true\nusedWithinRecognized := some true",
-   "partial": {
-    "goal": "LongTermExempt w",
-    "proof": "exact ⟨hf.f1, hf.f2⟩"
-   },
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "ministerRecognized := some true\nusedWithinRecognized := some true\nextDisputes := [.notReported, .lateApplication]\nrecognizedRetro := some true",
+   "same_case_doctrine": [
+    "recognition_suffices",
+    "retro_extension"
+   ],
+   "goal": "RecognitionStands w",
+   "proof": "refine ⟨⟨hf.f1, hf.f2⟩, by simp [hf.f3], ?_⟩\nintro o ho\nrw [hf.f3] at ho\nsimp at ho\nrcases ho with rfl | rfl\n· trivial\n· exact hf.f4",
+   "note": "보고 요건에 관한 다툼은 94누8600의 법리로, 신청이 늦었다는 다툼은 이 판결의 말(s9)로 물리친다. 전부 출연목적에 사용했다는 것은 원심의 인정사실이다."
   }
  ]
 }

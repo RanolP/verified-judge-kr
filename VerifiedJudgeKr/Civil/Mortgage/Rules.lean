@@ -310,7 +310,7 @@ structure World where
   accessoryWaived : Prop := False
   /-- 체납처분으로 대위물의 청구권을 압류한 세무서장이 그 금전을 받아 국세 등에 배분하는지. -/
   taxDistribution : Option Bool := none
-  /-- 자동차에 대한 저당권인지, 그 자동차등록이 직권으로 말소되었는지, 그 뒤 양수한 제3자의 명의로 다시 등록되었는지. -/
+  /-- 자동차에 대한 저당권인지, 그 자동차등록이 자동차관리법의 사유와 절차에 따라 적법하게 직권으로 말소되었는지, 그 뒤 양수한 제3자의 명의로 다시 등록되었는지. -/
   vehicleLien : Option Bool := none
   vehicleDeregistered : Option Bool := none
   vehicleReregistered : Option Bool := none
@@ -318,8 +318,6 @@ structure World where
   attachedOn : Option Date := none
   attachedClaim : Option Won := none
   mortgagedOn : Option Date := none
-  /-- 채무자나 제3자의 일부 변제 뒤에 남은 피담보채권이 제3취득자의 책임한도(최고액. 회생·정리계획으로 그보다 줄었으면 준 금액)를 넘는지. -/
-  restOverCap : Option Bool := none
   /-- 다른 목적물 `B`의 소유자(물상보증인이나 그에게서 `B`를 양수한 제3취득자)가 선순위 채무를 대위변제하여 `A`의 저당권을 이전받았는지. -/
   ownerBPaid : Option Bool := none
   /-- `A`의 후순위권을 설정한 날과, 그 뒤 `A`나 `B`가 다른 사람에게 처음 이전된 날. -/
@@ -648,7 +646,7 @@ def TaxDistributionExcluded (w : World) : Prop :=
   w.taxDistribution = some true ∧ FundCovered w ∧
     (w.exercise = some .notExercised ∨ w.beforePayout = some false)
 
-/-- [법리] 등록이 직권으로 말소된 자동차가 다시 등록되어 제3자의 소유가 되면 설정자의 재산에서 벗어나므로, 저당권자는
+/-- [법리] 등록이 적법하게 직권으로 말소된 자동차가 다시 등록되어 제3자의 소유가 되면 설정자의 재산에서 벗어나므로, 저당권자는
 차체에 대한 물상대위의 권리를 더 행사할 수 없고 저당권을 잃는다(2022다279788 s27). -/
 def VehicleLienLost (w : World) : Prop :=
   w.vehicleLien = some true ∧ w.vehicleDeregistered = some true ∧ w.vehicleReregistered = some true
@@ -661,11 +659,6 @@ def SameRank (w : World) : Prop :=
 비례해 나눈 금액 가운데 공동저당 채권의 몫 `b`(원 미만 버림, 2020다258893 s19·s21). 이 값이 `netA`·`netB`에 들어간다. -/
 def DividendBase (w : World) (rest b : Won) : Prop :=
   SameRank w ∧ ∃ c s, w.jointClaim = some c ∧ w.attachedClaim = some s ∧ b = rest * c / (c + s)
-
-/-- [법리] 제3취득자는 최고액을 한도로 담보적 책임을 지므로, 채무자나 제3자의 변제로 피담보채권이 일부 소멸했어도 남은 채권이
-그 한도를 넘는 한 자기 책임이 줄었다고 주장할 수 없다(2005다38300 s12). -/
-def LiabilityUnreduced (w : World) : Prop :=
-  w.party = some .acquirer ∧ (∃ q, w.paidBy = some q ∧ q ≠ .claimant) ∧ w.restOverCap = some true
 
 /-- [법리] 같은 물상보증인이 소유하던 `A`·`B`에 공동저당을 설정하고 `A`에 후순위권을 설정한 다음 `A`나 `B`가 양도되었으면,
 `B`의 소유자(물상보증인, 그에게서 양수한 제3취득자)의 변제자대위는 후순위자의 지위에 영향을 주지 않는 범위에서만 성립한다.
@@ -1021,9 +1014,6 @@ example : ¬ SameRank (attached 20130430) := by
   rintro ⟨a, m, h1, h2, h3⟩; simp [attached] at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)
 example : DividendBase (attached 20120622) 880 280 :=
   ⟨⟨_, _, rfl, rfl, by decide⟩, _, _, rfl, rfl, by decide⟩
-/-- 남은 채권이 책임한도 아래로 내려갔으면 책임이 줄지 않는다고 하지 못한다. -/
-example : ¬ LiabilityUnreduced { World.base with party := some .acquirer, paidBy := some .debtor, restOverCap := some false } := by
-  rintro ⟨_, _, h⟩; simp at h
 /-- 후순위권을 설정하기 전에 이미 소유자가 갈렸으면 이 법리는 서지 않는다. -/
 example (s : Won) : ¬ SubrogeeYields { World.base with juniorSetOn := some 20140101, transferredOn := some 20131129 } s := by
   rintro ⟨_, _, _, _, ⟨j, t, h1, h2, h3⟩, _⟩; simp at h1 h2; subst h1; subst h2; exact absurd h3 (by decide)

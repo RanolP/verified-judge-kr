@@ -21,25 +21,34 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s11] 원문: "원심의 위 사실인정과 법령의 해석 및 적용은 수긍이 가고"
-
-**미증명** (rule_gap): 다툼은 밀집해 식재된 나무가 제104조 제2호의3의 입목인지이다. 입목의 정의가 규칙에 없고, 대금 지급이나 등기 사실도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "매수한 경기도 신도읍" -/
   f1 : w.cause = .sale
   /-- [s9] 원문: "매수한 경기도 신도읍" -/
   f2 : w.buyerParty
+  /-- [s9] 원문: "그 자체가 밀집된 하나의 숲을 이루고있는 사실" -/
+  f3 : w.denseStand = some true
+  /-- [s9] 원문: "지상에 식재되어 있던 선향나무 외 27종, 도합 28,407본" -/
+  f4 : w.treesSoldApart = some true
+
+theorem holding (w : World) (hf : Findings w) : TaxableTrees w := by
+  exact ⟨hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     cause := .sale
-    buyerParty := True }
+    buyerParty := True
+    denseStand := some true
+    treesSoldApart := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -753,7 +753,8 @@ def ExcessOnly (w : World) : Prop :=
 
 /-! ## 본문과 따로 두는 규칙 (2027-01 추가)
 
-아래 술어는 `OneHouse`·`¬ OneHouse`와 따로 읽는다. `¬ OneHouse w`는 `OneHouseByHousehold w`가 아니라는 것까지 말하지 않고,
+아래 술어는 `OneHouse`·`¬ OneHouse`와 따로 읽는다. `¬ OneHouse w`는 `OneHouseByHousehold w`나
+`DeemedOwnerOther w`가 아니라는 것까지 말하지 않고,
 `OneHouse w`는 `SplitSoldFirst w`·`LandShort w`·`RightSaleDenied w`가 아니라는 것까지 말하지 않는다(고급주택·겸용주택과 같은 약속). -/
 
 /-- [법리] 1세대 1주택의 소유·거주요건은 1세대를 단위로 본다. 세대원 사이의 증여 등으로 소유자가 달라져도 그 전후를 통하여 1세대를
@@ -785,7 +786,8 @@ def DeemedOwner (l : List CoHeir) (h : CoHeir) : Prop :=
 /-- 양도한 공동상속주택의 소유자로 보는 사람이 양도자가 아니다. 이때 양도자를 그 주택과 다른 주택을 가진 2주택자로 볼 수 없다.
 구 시행령 제15조 제14항(영 제13896호, 1993. 5. 27. ~ 영 제14467호 전).
 [법리] 이 규정은 공동상속주택 외의 다른 주택을 양도할 때만이 아니라 공동상속주택 자체를 양도할 때에도 적용된다(97누13306 s8).
-영 제14860호 뒤의 제155조 제3항은 "외의 다른 주택을 양도하는 때"로 한정하므로 여기에 넣지 않는다. -/
+영 제14860호 뒤의 제155조 제3항은 "외의 다른 주택을 양도하는 때"로 한정하므로 여기에 넣지 않는다.
+주택 수를 세는 규칙(`Counts`·`Alone`)에는 반영하지 않았다: 이 술어가 서는 양도에서는 `¬ OneHouse w`를 과세의 근거로 쓰지 않는다. -/
 def DeemedOwnerOther (w : World) : Prop :=
   On w 13896 19930527 ∧ Off w 14467 19950101 ∧ w.subject = .house ∧
     ∃ h, DeemedOwner w.coHeirs h ∧ h.self = false

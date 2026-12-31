@@ -160,6 +160,25 @@
      "src": "s17",
      "quote": "각 상속분에 해당하는 부분까지 말소를 구하는 것",
      "prop": "w.solo = some .cancelVoidReg"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "피고가 망 소외 1로부터 이 사건 증여계약을 원인으로 주문 제1의 가항 기재 각 부동산 중 각 21/119 지분과 제1의 나항 기재 부동산 중 412,104/3,516,926 지분을 이전받은 사실",
+     "prop": "w.regHitsClaimant = some true",
+     "note": "망인의 지분 전부가 피고 앞으로 이전되어 공동상속인인 원고의 상속분에도 등기가 미친다. s20도 자신의 지분이 침해되지 않은 공유자의 사안과 다르다고 했다."
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "대습상속인들의 상속분에 관하여는",
+     "prop": "w.forOthersShare = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s16",
+     "quote": "대습상속인들에 대해서는 그 입장을 알 수 있는 자료가 보이지 아니한다",
+     "prop": "w.conflictShown = some false"
     }
    ],
    "assessments": [
@@ -171,12 +190,18 @@
      "note": "등기의 원인인 증여계약이 무효라는 판단. 증여의 효력은 별개의 상고이유이고 이 쟁점은 보존행위의 범위다."
     }
    ],
-   "doctrines_used": [],
-   "model": "claimantCoOwner := some true\nparty := some .coOwner\nsolo := some .cancelVoidReg\nregVoid := True",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "옮긴 전제로 나오는 것은 등기명의인 지분을 뺀 나머지 전부에 관한 약한 목표(SoloExceptElements)인데, 법원은 대습상속인들의 상속분에 관해서만 말소를 구할 수 있다고 했고 소외 2 등의 상속분은 결론을 내지 않았다(s17, s18). 규칙에는 어느 공유자의 지분에 관한 청구인지를 나타내는 필드가 없고, 대습상속인들의 이해와 충돌하지 않는다는 인정도 판결문에 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "cancel_all_but_registrant",
+    "preservation_conflict"
+   ],
+   "model": "claimantCoOwner := some true\nparty := some .coOwner\nsolo := some .cancelVoidReg\nregVoid := True\nregHitsClaimant := some true\nforOthersShare := some true\nconflictShown := some false",
+   "status": "proved",
+   "same_case_doctrine": [
+    "preservation_conflict"
+   ],
+   "goal": "SoloOthersPart w",
+   "proof": "exact ⟨⟨hf.f1, hf.f3, ha.a1⟩, hf.f4, hf.f2, hf.f5, hf.f6⟩",
+   "note": "약한 목표. 대습상속인들의 상속분에 관한 결론만이다. 이해가 충돌하지 않는다고 인정한 것이 아니라 충돌한다고 볼 자료가 없다는 것이어서, 충돌을 예외로 보는 규칙에 기댄다. 소외 2 등의 상속분은 법원이 결론을 내지 않았다(s18)."
   },
   {
    "id": "2014다49425-2",

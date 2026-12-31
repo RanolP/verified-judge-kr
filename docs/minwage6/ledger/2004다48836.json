@@ -371,11 +371,15 @@
    ],
    "model": "commissionOnly := some true\nhoursUnclear := True",
    "status": "proved",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "piecework_rate"
+   ],
    "goal": "NoticeRateOff w",
    "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "doctrines_used": [],
-   "note": "제5조 제3항과 시행령 제4조의 문언에서 끌어냈다. 법원이 제반 사정을 참작해 금액을 정해야 한다는 부분(s26)은 증명하지 않았다."
+   "doctrines_used": [
+    "piecework_rate"
+   ],
+   "note": "제5조 제3항과 시행령 제4조의 문언, 그리고 이 판결의 해석(따로 고시된 금액이 없어도 시간급을 그대로 쓰지 못한다)에서 끌어냈다. 법원이 제반 사정을 참작해 금액을 정해야 한다는 부분(s26)은 증명하지 않았다."
   },
   {
    "id": "2004다48836-2",

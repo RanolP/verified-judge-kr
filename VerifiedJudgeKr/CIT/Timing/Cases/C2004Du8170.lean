@@ -23,15 +23,15 @@ namespace I2
 [s12] 원문: "피고의 이 부분 법인세 부과처분은 적법하다고 판단"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한" -/
-  f1 : w.wrongYearIncome = some 3533990000
+  a1 : w.wrongYearIncome = some 3533990000
   /-- [s12] 원문: "3,533,990,000원은 1992 사업연도에 손금 및 익금으로 산입되어야 함에도, 이를 1993 사업연도 손금 및 익금에 산입한" -/
-  f2 : w.wrongYearCost = some 3533990000
+  a2 : w.wrongYearCost = some 3533990000
 
-theorem holding (w : World) (hf : Findings w) : BaseUnaffected w := by
-  exact ⟨_, _, hf.f1, hf.f2, fun income cost => by omega⟩
+theorem holding (w : World) (ha : Assessments w) : BaseUnaffected w := by
+  exact ⟨_, _, ha.a1, ha.a2, fun income cost => by omega⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +41,7 @@ def model : World :=
     wrongYearIncome := some 3533990000
     wrongYearCost := some 3533990000 }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

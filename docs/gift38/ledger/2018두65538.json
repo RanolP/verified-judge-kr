@@ -204,7 +204,8 @@
    "old_note": "대법원은 제40조 제1항의 과세요건을 충족하지 않더라도 제42조 제1항 제3호의 과세요건을 충족하면 그에 따라 과세할 수 있고, 원고가 코센의 특수관계인이 된 이후 전환사채를 주식으로 전환하여 얻은 전환이익은 제42조 제1항 제3호의 과세대상이라고 하였다. 전환 당시 원고가 코센과 특수관계에 있었으므로 '특수관계인이 아닌 자 간의 거래'가 아니어서 제42조",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "art42_independent"
+    "art42_independent",
+    "relation_at_conversion"
    ],
    "conclusion": {
     "src": "s25",
@@ -265,11 +266,12 @@
    "status": "proved",
    "model": "basis := some .reorg\ncbConverted := true\ngiftDate := some 20130213\nconvMarket := some 1190\nconvPrice := some 779\nconvShares := some 5648267\nrelated := True",
    "same_case_doctrine": [
-    "art42_independent"
+    "art42_independent",
+    "relation_at_conversion"
    ],
    "goal": "ConversionTaxed w",
    "proof": "exact ⟨hf.f1, hf.f2, ⟨_, hf.f3, by decide, by decide⟩, ha.a1, ⟨_, _, _, hf.f4, hf.f5, hf.f6, by decide⟩, Or.inl ha.a2⟩",
-   "note": "이익은 (1,190원 − 779원) × 5,648,267주 = 2,321,437,737원으로 셈했다(s22). 취득 때 특수관계가 없었다는 것은 원고 자신의 주장 전제이고, 전환 때의 특수관계는 원심이 최대주주·대표이사로서의 영향력에서 인정한 판단이다. 제42조의 요건을 다 적은 목표여서 제40조의 요건이 필요 없다는 답이 된다."
+   "note": "이익은 (1,190원 − 779원) × 5,648,267주 = 2,321,437,737원으로 셈했다(s22). 취득 때 특수관계가 없었다는 것은 원고 자신의 주장 전제이고, 전환 때의 특수관계는 원심이 최대주주·대표이사로서의 영향력에서 인정한 판단이다. 제42조의 요건을 다 적은 목표여서 제40조의 요건이 필요 없다는 답이 된다. 특수관계를 전환할 때를 기준으로 본다는 법리(s30)는 이 판결뿐이다."
   }
  ]
 }

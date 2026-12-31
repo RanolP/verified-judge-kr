@@ -58,7 +58,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Agg
   have hA : AmountIs w 34158843 := by
     refine ⟨hf.f4, ?_⟩
     simp only [hf.f1]
-    exact ⟨by rw [hf.f7]; decide, 1980, hf.f5, by rw [hacts]; simp [yearSum, TaxPeriod.due, Gain.value, hy]; decide, by decide⟩
+    exact ⟨by simp [hf.f7], 1980, hf.f5, by rw [hacts]; simp [yearSum, TaxPeriod.due, Gain.value, hy]; decide, by decide⟩
   refine ⟨⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 34158843, ⟨2, 20000000, 2, 3⟩, hA, ?_, rfl⟩, hA⟩
   simp only [Applies, hf.f1, he, hf.f6]
   have hj : (d : Nat) ≤ (19820218 : Nat) := by unfold Date at *; omega

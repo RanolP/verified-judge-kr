@@ -82,7 +82,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "변상금·사용료에 관한 주된 쟁점",
-   "court_conclusion": "adjust_barred",
+   "court_conclusion": "adjust_first_year",
    "conclusion": {
     "src": "s9",
     "quote": "위 조례 제23조의 2의 규정을 적용하여 감액조정하여야 한다는 원고의 주장을 배척한 조치는 옳고"
@@ -111,7 +111,7 @@
    ],
    "assessments": [],
    "model": "seoulAdjustClause := true\nuseFrom := some 19910601\nchargedYear := some 1991",
-   "note": "adjust_barred(변상금에는 조정을 하지 않는다)로 적으면 판결이 말하지 않은 일반 법리가 되므로 other로 했다. f3은 \"1991. 6. 1.경\"을 그날로 옮겼다.",
+   "note": "AdjustmentBarred(2006. 1. 1. 뒤 부과분의 일률 배제)와 다른 법리라서 결론 이름을 따로 두었다. f2는 \"1991. 6. 1.경\"을 그날로 옮겼다.",
    "status": "proved",
    "doctrines_used": [
     "first_year"

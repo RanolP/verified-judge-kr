@@ -39,8 +39,7 @@
   "not_discharged": [
    "¬ Discharged w",
    "¬ w.noRecourse → ¬ Discharged w",
-   "OverMax w ∧ ¬ LimitedToMax w",
-   "LiabilityUnreduced w"
+   "OverMax w ∧ ¬ LimitedToMax w"
   ],
   "standing": [
    "AcquirerStanding w"
@@ -162,8 +161,7 @@
   "AssigneeMustProveNotice w",
   "JeonseLienEnded w",
   "FundCovered w",
-  "AccessoryThroughDividend w",
-  "LiabilityUnreduced w"
+  "AccessoryThroughDividend w"
  ],
  "conclusion_ko": {
   "secured": "그 채권은 (판결이 든 확정 시점을 기준으로) 근저당권으로 담보된다",
@@ -281,7 +279,6 @@
   "VehicleLienLost",
   "SameRank",
   "DividendBase",
-  "LiabilityUnreduced",
   "SubrogeeYields"
  ],
  "doctrines": {
@@ -532,7 +529,7 @@
    ]
   },
   "vehicle_lost": {
-   "text": "등록이 직권말소된 자동차가 다시 등록되어 제3자에게 소유권이 귀속되면 저당권자는 물상대위의 권리를 더 행사할 수 없고 저당권을 상실한다",
+   "text": "등록이 적법하게 직권말소된 자동차가 다시 등록되어 제3자에게 소유권이 귀속되면 저당권자는 물상대위의 권리를 더 행사할 수 없고 저당권을 상실한다",
    "sources": [
     "2022다279788"
    ]
@@ -541,12 +538,6 @@
    "text": "공동저당권 설정등기 전에 가압류등기가 마쳐져 동순위로 배당받는 채권이 있으면, 제368조 제1항의 경매대가는 매각대금에서 경매비용·선순위채권과 동순위채권에 안분될 금액까지 뺀 잔액이다",
    "sources": [
     "2020다258893"
-   ]
-  },
-  "acquirer_cap": {
-   "text": "제3취득자는 최고액을 한도로 담보적 책임을 지므로, 채무자나 제3자의 변제로 피담보채권이 일부 소멸했어도 잔존 채권이 한도를 넘는 한 책임이 감축되었다고 주장할 수 없다",
-   "sources": [
-    "2005다38300"
    ]
   },
   "subrogee_yields": {

@@ -239,7 +239,7 @@
      "src": "s13",
      "quote": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것, 이하 같다) 제22조 제1항 제2호에 따른 명의위장등록가산세",
      "prop": "w.tax = .vat",
-     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다). 증명에는 쓰지 않는다."
+     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다)."
     },
     {
      "name": "f3",
@@ -253,34 +253,37 @@
      "src": "s14",
      "quote": "피고는 원고에게, 2014. 3. 10. 당초처분에 추가하여",
      "prop": "w.assessed = 20140310"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s21",
-     "quote": "이를 부과할 수 있는 날부터 5년이 경과하였음이 역수상 명백한 2014. 3. 10. 이루어졌으므로",
-     "prop": "∃ d, StartsOn w d ∧ d + 50000 ≤ w.assessed",
-     "note": "법원은 2008년 제1기분 명의위장등록가산세를 부과할 수 있는 날(기산일)을 날짜로 적지 않고, 처분일이 그날부터 5년이 지난 뒤라고만 판단했다. 기간이 5년이라는 점(Period)은 이 전제에 들어 있지 않다. 규칙의 StartsOn에는 별도 가산세의 기산일 생성자가 없어, 이 전제는 증명에 쓰이지 않고 모델도 startShift를 빌려 만든 것이다(기한 연장 사유가 있었다는 뜻이 아니다)."
+     "quote": "이 사건 제1처분 중 2008년 제1기분 및 제2기분 각 명의위장등록가산세 부과처분",
+     "prop": "w.vatPeriod = some (2008, .first)",
+     "note": "이 쟁점의 과세기간. 신고기한은 규칙(vatDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "2008년 제1기분 명의위장등록가산세. 규칙(StartsOn)에는 본세와 무관한 별도 가산세의 기산일을 정하는 생성자가 없고(rules_notes '규칙에 없는 것'), 판결문도 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 한다. 그래서 Period.separatePenalty가 요구하는 '기산일이 1995. 1. 1. 이후'를 보일 날짜가 없다. 법원 판단(부과할 수 있는 날부터 5년이 지난 2014. 3. 10. 처분)은 판단 전제로 옮겼고, 명의위장등록가산세의 기간이 5년이라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "∀ d, 19950101 ≤ d → Period w d 5",
-    "proof": "intro d h\nexact .separatePenalty (Or.inl hf.f1) h"
-   },
+   "assessments": [],
+   "status": "proved",
    "doctrines_used": [
     "separate_penalty",
+    "penalty_start",
     "void_after_period"
    ],
-   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nstartShift := some 20090101",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩",
+   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nvatPeriod := some (2008, .first)",
    "same_case_doctrine": [
+    "penalty_start",
     "separate_penalty",
     "void_after_period"
-   ]
+   ],
+   "goal": "Expired w",
+   "proof": "obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .first 20080726 20080809 (by decide)\nhave hs : StartsOn w (nextDay (vatDueOn w 2008 .first)) :=\n  .penaltyVat 2008 .first hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5\nrefine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다."
   },
   {
    "id": "2016두62726-2",
@@ -304,7 +307,7 @@
      "src": "s13",
      "quote": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것, 이하 같다) 제22조 제1항 제2호에 따른 명의위장등록가산세",
      "prop": "w.tax = .vat",
-     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다). 증명에는 쓰지 않는다."
+     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다)."
     },
     {
      "name": "f3",
@@ -318,34 +321,37 @@
      "src": "s14",
      "quote": "피고는 원고에게, 2014. 3. 10. 당초처분에 추가하여",
      "prop": "w.assessed = 20140310"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s21",
-     "quote": "이를 부과할 수 있는 날부터 5년이 경과하였음이 역수상 명백한 2014. 3. 10. 이루어졌으므로",
-     "prop": "∃ d, StartsOn w d ∧ d + 50000 ≤ w.assessed",
-     "note": "법원은 2008년 제2기분 명의위장등록가산세를 부과할 수 있는 날(기산일)을 날짜로 적지 않고, 처분일이 그날부터 5년이 지난 뒤라고만 판단했다. 기간이 5년이라는 점(Period)은 이 전제에 들어 있지 않다. 규칙의 StartsOn에는 별도 가산세의 기산일 생성자가 없어, 이 전제는 증명에 쓰이지 않고 모델도 startShift를 빌려 만든 것이다(기한 연장 사유가 있었다는 뜻이 아니다)."
+     "quote": "이 사건 제1처분 중 2008년 제1기분 및 제2기분 각 명의위장등록가산세 부과처분",
+     "prop": "w.vatPeriod = some (2008, .second)",
+     "note": "이 쟁점의 과세기간. 신고기한은 규칙(vatDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "2008년 제2기분 명의위장등록가산세. 규칙(StartsOn)에는 본세와 무관한 별도 가산세의 기산일을 정하는 생성자가 없고(rules_notes '규칙에 없는 것'), 판결문도 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 한다. 그래서 Period.separatePenalty가 요구하는 '기산일이 1995. 1. 1. 이후'를 보일 날짜가 없다. 법원 판단(부과할 수 있는 날부터 5년이 지난 2014. 3. 10. 처분)은 판단 전제로 옮겼고, 명의위장등록가산세의 기간이 5년이라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "∀ d, 19950101 ≤ d → Period w d 5",
-    "proof": "intro d h\nexact .separatePenalty (Or.inl hf.f1) h"
-   },
+   "assessments": [],
+   "status": "proved",
    "doctrines_used": [
     "separate_penalty",
+    "penalty_start",
     "void_after_period"
    ],
-   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nstartShift := some 20090101",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨20090101, .shifted _ rfl (by decide), by decide⟩⟩⟩",
+   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nvatPeriod := some (2008, .second)",
    "same_case_doctrine": [
+    "penalty_start",
     "separate_penalty",
     "void_after_period"
-   ]
+   ],
+   "goal": "Expired w",
+   "proof": "obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .second 20090126 20090209 (by decide)\nhave hs : StartsOn w (nextDay (vatDueOn w 2008 .second)) :=\n  .penaltyVat 2008 .second hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5\nrefine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다."
   },
   {
    "id": "2016두62726-3",
@@ -369,7 +375,7 @@
      "src": "s13",
      "quote": "구 부가가치세법(2013. 6. 7. 법률 제11873호로 전부 개정되기 전의 것, 이하 같다) 제22조 제1항 제2호에 따른 명의위장등록가산세",
      "prop": "w.tax = .vat",
-     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다). 증명에는 쓰지 않는다."
+     "note": "부가가치세법에 따른 가산세다(가산세는 해당 국세의 세목으로 한다)."
     },
     {
      "name": "f3",
@@ -383,24 +389,35 @@
      "src": "s14",
      "quote": "피고는 원고에게, 2014. 3. 10. 당초처분에 추가하여",
      "prop": "w.assessed = 20140310"
+    },
+    {
+     "name": "f5",
+     "src": "s26",
+     "quote": "2009년 제1기분 내지 2013년 제1기분 명의위장등록가산세 부과처분",
+     "prop": "∃ y h, w.vatPeriod = some (y, h) ∧ 2009 ≤ y ∧ y ≤ 2013",
+     "note": "2009년 제1기분부터 2013년 제1기분까지 어느 과세기간이든 해당한다. 증명은 그 모든 과세기간에 대해 선다."
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "2009년 제1기분~2013년 제1기분 명의위장등록가산세. 규칙(StartsOn)에는 본세와 무관한 별도 가산세의 기산일을 정하는 생성자가 없고, 판결문에도 이 과세기간들의 기산일(또는 신고기한)을 날짜로 적은 구절이 없다. 법원은 '부과제척기간이 도과하지 않은'이라고 결론만 말했으므로 이를 전제로 받을 수 없다. 명의위장등록가산세의 기간이 5년이라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "∀ d, 19950101 ≤ d → Period w d 5",
-    "proof": "intro d h\nexact .separatePenalty (Or.inl hf.f1) h"
-   },
+   "status": "proved",
    "doctrines_used": [
+    "separate_penalty",
+    "penalty_start"
+   ],
+   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310\nvatPeriod := some (2009, .first)",
+   "same_case_doctrine": [
+    "penalty_start",
     "separate_penalty"
    ],
-   "model": "levy := .falseRegistration\ntax := .vat\nassessed := 20140310",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": [
-    "separate_penalty"
-   ]
+   "goal": "Within w",
+   "proof": "obtain ⟨y, h, hp, hy1, hy2⟩ := hf.f5\nhave hs : StartsOn w (nextDay (vatDueOn w y h)) :=\n  .penaltyVat y h hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hp\nhave hlo : 20090726 ≤ nextDay (vatDueOn w y h) := by\n  have hy : y = 2009 ∨ y = 2010 ∨ y = 2011 ∨ y = 2012 ∨ y = 2013 := by omega\n  rcases hy with rfl | rfl | rfl | rfl | rfl <;> cases h <;>\n    exact (vatStart_between w _ _ 20090726 20140209 (by decide)).1\nrefine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩\nrw [hf.f4]\nexact Nat.lt_of_lt_of_le (by decide : 20140310 < 20090726 + 10000 * 5) (Nat.add_le_add_right hlo _)",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, ⟨2009, .first, rfl, by decide, by decide⟩, rfl⟩",
+   "note": "법원은 '부과제척기간이 도과하지 않은'이라고 결론만 말했으므로 그 말을 전제로 받지 않고, 과세기간과 처분일에서 규칙으로 끌어냈다."
   }
  ]
 }

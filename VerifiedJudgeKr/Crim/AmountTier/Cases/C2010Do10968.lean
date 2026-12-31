@@ -80,7 +80,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated 
   obtain ⟨e, hee, he⟩ := hf.f10
   refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 1380924480, ⟨1, 500000000, 2, 5⟩, ⟨hf.f8, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨by rw [hf.f12]; decide, 2003, hf.f9, key, by decide⟩
+    exact ⟨by simp [hf.f12], 2003, hf.f9, key, by decide⟩
   · simp only [Applies, hf.f1, hee, hf.f11]
     suffices big : ∀ e : Nat, e / 10000 = 2003 → e ≤ 20100806 ∧ some ⟨1, 500000000, 2, 5⟩ = lightest .tax e 20100806 1380924480 from big e he
     clear he hee e
@@ -159,7 +159,7 @@ theorem holding (w : World) (hf : Findings w) : Excluded w := by
   obtain ⟨t, rfl, ht⟩ := hp
   refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inl ⟨g, ⟨hf.f5, ?_⟩, ?_⟩⟩
   · simp only [hf.f1]
-    refine ⟨by rw [hf.f9]; decide, 2004, hf.f6, ?_, hg0⟩
+    refine ⟨by simp [hf.f9], 2004, hf.f6, ?_, hg0⟩
     rw [hacts]
     simp [yearSum, TaxPeriod.due, ht, Gain.value]
   · simp only [Applies, hf.f1, hee, hf.f8]
@@ -265,7 +265,7 @@ theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
       simp [yearSum, p1, p2, p3, TaxPeriod.due, Date.year, g0, g1, g2, Gain.value]
   refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 5626270683, ⟨1, 1000000000, 2, 5⟩, ⟨hf.f8, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
-    exact ⟨by rw [hf.f12]; decide, 2007, hf.f9, key, by decide⟩
+    exact ⟨by simp [hf.f12], 2007, hf.f9, key, by decide⟩
   · simp only [Applies, hf.f1, hf.f10, hf.f11]
     exact ⟨by decide, by decide⟩
 

@@ -159,20 +159,25 @@
      "src": "s12",
      "quote": "택지개발예정지구에서 제외하여 달라는 취지의 진정이유가 기재되어 있고",
      "prop": "w.docAsksReview = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "인천직할시장에게 진정서를 제출하였는데",
+     "prop": "w.docOffice = some .otherAgency",
+     "note": "처분청은 피고 건설부장관이고, 인천직할시장이 재결청이라는 구절은 없다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "form_free"
+    "any_office"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "처분청은 피고 건설부장관인데 진정서는 인천직할시장에게 냈다. 법원은 \"제출기관의 여하를 불문하고\"(s10) 심판청구로 본다고 했으나, 규칙 DocCounts는 처분청·재결청에 냈거나 그곳으로 보내졌을 것을 요구한다. 인천직할시장이 재결청이라거나 진정서가 처분청에 송부되었다는 구절은 없다.",
-   "model": "docOn := some 19930416\ndocAsksReview := some true",
-   "note": "\"같은 달\"은 1993년 4월(\"같은 해 4.경\")이다.",
-   "same_case_doctrine": [
-    "form_free"
-   ]
+   "status": "proved",
+   "model": "docOn := some 19930416\ndocAsksReview := some true\ndocOffice := some .otherAgency",
+   "note": "\"같은 달\"은 1993년 4월(\"같은 해 4.경\")이다. 2027-01 규칙 추가: 제출기관을 가리지 않는다는 법리(92누19194)로 진정서가 행정심판청구라는 것만 증명한다(약한 목표). 언제 청구한 것으로 보는지는 말하지 않는다. 95누5332는 국민고충처리위원회에 낸 고충민원에 관한 것으로 읽었다.",
+   "same_case_doctrine": [],
+   "goal": "DocIsAppeal w",
+   "proof": "exact Or.inr ⟨hf.f2, hf.f3, _, hf.f1⟩"
   },
   {
    "id": "94누12852-2",

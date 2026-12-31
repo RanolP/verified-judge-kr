@@ -360,17 +360,23 @@
      "src": "s37",
      "quote": "이 사건 제2차 유상증자로 인한 증여이익을 계산하여 증여세를 부과한 처분",
      "prop": "w.basis = some .capIncrease"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 상속세 및 증여세법 시행령(2015. 2. 3. 대통령령 제26069호로 개정되기 전의 것) 제29조 제4항",
+     "prop": "w.decree29Before = some 20150203"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "basis := some .capIncrease\nvalBase := some .paymentDate",
+   "model": "basis := some .capIncrease\nvalBase := some .paymentDate\ndecree29Before := some 20150203",
    "same_case_doctrine": [
     "payment_date"
    ],
    "goal": "w.certBefore ∨ PaymentDateRight w",
-   "proof": "by_cases h : w.certBefore\n· exact Or.inl h\n· exact Or.inr ⟨hf.f2, hf.f1, Or.inr h⟩",
-   "note": "다툰 점은 보호예수로 처분할 수 없는 주식에 납입일을 기준으로 과세하면 미실현이익 과세인지다. 시행령 제29조 제4항이 정한 예외는 신주인수권증서 교부뿐이고 보호예수는 들어 있지 않다. 그 예외가 없었다는 구절은 없어 목표에 남겼다."
+   "proof": "by_cases h : w.certBefore\n· exact Or.inl h\n· exact Or.inr ⟨hf.f2, hf.f1, Or.inr ⟨h, _, hf.f3, by decide⟩⟩",
+   "note": "다툰 점은 보호예수로 처분할 수 없는 주식에 납입일을 기준으로 과세하면 미실현이익 과세인지다. 시행령 제29조 제4항이 정한 예외는 신주인수권증서 교부뿐이고 보호예수는 들어 있지 않다. 그 예외가 없었다는 구절은 없어 목표에 남겼다. 2015. 2. 3. 개정으로 상장법인 주주배정의 기준일이 권리락일로 바뀌어, 그 개정 전의 영을 적용했다는 사실(f3)을 더했다."
   }
  ]
 }

@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.indivisible
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ApportionedBy w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, by simp [SmallExemptShare, hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩
 
 #assert_no_extra_axioms holding
 

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s17] 원문: "대습상속인들의 상속분에 관하여는 원고가 공유물의 보존행위로 그 말소를 청구할 수 있다고 할 것이나"
 
-**미증명** (rule_gap): 옮긴 전제로 나오는 것은 등기명의인 지분을 뺀 나머지 전부에 관한 약한 목표(SoloExceptElements)인데, 법원은 대습상속인들의 상속분에 관해서만 말소를 구할 수 있다고 했고 소외 2 등의 상속분은 결론을 내지 않았다(s17, s18). 규칙에는 어느 공유자의 지분에 관한 청구인지를 나타내는 필드가 없고, 대습상속인들의 이해와 충돌하지 않는다는 인정도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: preservation_conflict
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "망 소외 1의 공동상속인인 사실" -/
   f1 : w.claimantCoOwner = some true
@@ -33,11 +33,22 @@ structure Findings (w : World) : Prop where
   f2 : w.party = some .coOwner
   /-- [s17] 원문: "각 상속분에 해당하는 부분까지 말소를 구하는 것" -/
   f3 : w.solo = some .cancelVoidReg
+  /-- [s11] 원문: "피고가 망 소외 1로부터 이 사건 증여계약을 원인으로 주문 제1의 가항 기재 각 부동산 중 각 21/119 지분과 제1의 나항 기재 부동산 중 412,104/3,516,926 지분을 이전받은 사실" -/
+  f4 : w.regHitsClaimant = some true
+  /-- [s17] 원문: "대습상속인들의 상속분에 관하여는" -/
+  f5 : w.forOthersShare = some true
+  /-- [s16] 원문: "대습상속인들에 대해서는 그 입장을 알 수 있는 자료가 보이지 아니한다" -/
+  f6 : w.conflictShown = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "이 사건 증여계약이 무효라고 판단한 것은 정당하고" -/
   a1 : w.regVoid
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SoloOthersPart w := by
+  exact ⟨⟨hf.f1, hf.f3, ha.a1⟩, hf.f4, hf.f2, hf.f5, hf.f6⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -45,10 +56,13 @@ def model : World :=
     claimantCoOwner := some true
     party := some .coOwner
     solo := some .cancelVoidReg
-    regVoid := True }
+    regVoid := True
+    regHitsClaimant := some true
+    forOthersShare := some true
+    conflictShown := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

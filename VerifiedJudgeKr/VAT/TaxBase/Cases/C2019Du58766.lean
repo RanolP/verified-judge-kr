@@ -21,25 +21,30 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s28] 원문: "원심의 이러한 판단은 정당하고"
-
-**미증명** (rule_gap): 빠진 규칙: 1차 거래에서 적립해 준 점수의 할인과 제휴사가 고객 대신 낸 대금(복지포인트)을 가르는 요건. 같은 "대금에서 공제" 사실이 복지포인트에도 성립하는데 법원은 그쪽을 반대로 판단했다(쟁점 3). 구별이 항목 선택에 숨으면 공허한 증명이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "결제대금에서 제휴사들로부터 부여 또는 적립받은 포인트" -/
-  f1 : w.item = .deductedUnderTerms
-  /-- [s13] 원문: "상당액을 공제해 주었다" -/
-  f2 : w.directlyDeducted = some true
   /-- [s14] 원문: "적립한 포인트를 1포인트당 1원으로 환산하여 사용할 수 있다" -/
-  f3 : w.tiedToSupplyTerms = some true
+  f1 : w.item = .redeemedPoints
+  /-- [s25] 원문: "1차 거래 시 고객에게 포인트를 적립해 주고, 2차 거래 시 적립된 포인트를 사용하여 결제대금을 할인받을 수 있도록 하였다" -/
+  f2 : w.accruedInFirstTrade = some true
+  /-- [s19] 원문: "2011년 제2기부터 2016년 제1기까지의 부가가치세를 신고 및 납부하였다가" -/
+  f3 : 20110701 ≤ w.date ∧ w.date ≤ 20160630
+
+theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
+  simp only [Included, hf.f1]
+  intro h
+  exact h.1 ⟨hf.f2, Nat.lt_of_le_of_lt hf.f3.2 (by decide)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .deductedUnderTerms
-    directlyDeducted := some true
-    tiedToSupplyTerms := some true }
+    item := .redeemedPoints
+    accruedInFirstTrade := some true
+    date := 20150101 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

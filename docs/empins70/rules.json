@@ -18,8 +18,7 @@
    "Addressee w",
    "FiledLate w",
    "BenefitYearOver w",
-   "w.paidOnStandard ∨ BaseWageRight w",
-   "w.succession ∨ YearOverSinceTransfer w"
+   "w.paidOnStandard ∨ BaseWageRight w"
   ],
   "unlawful": [
    "NoGround w",
@@ -39,7 +38,6 @@
   "FiledLate w",
   "BenefitYearOver w",
   "w.paidOnStandard ∨ BaseWageRight w",
-  "w.succession ∨ YearOverSinceTransfer w",
   "SavedByPartClaim w"
  ],
  "conclusion_ko": {
@@ -58,8 +56,7 @@
   "specialReason",
   "graveFault",
   "justCause",
-  "paidOnStandard",
-  "succession"
+  "paidOnStandard"
  ],
  "rule_predicates": [
   "dayNum",
@@ -122,7 +119,7 @@
   "World",
   "NotSanctionable",
   "BaseWageRight",
-  "YearOverSinceTransfer"
+  "TrainedMisreported"
  ],
  "doctrines": {
   "fraud_def": {
@@ -233,6 +230,7 @@
    "sources": [
     "2017두45919",
     "2019두32764",
+    "2015두49481",
     "2015두48976",
     "2016두59683"
    ]
@@ -284,13 +282,6 @@
    "text": "기초일액은 이직일 기준 평균임금, 그것이 통상임금보다 적으면 통상임금으로 하고, 이 둘로 산정하기 곤란한 때에만 기준임금으로 한다. 근로기준법 시행령 제4조는 적용하지 않는다",
    "sources": [
     "2006두2121"
-   ]
-  },
-  "transfer_ends_employment": {
-   "text": "전적은 종전 기업과의 근로관계를 합의해지하고 새 근로계약을 맺는 것이므로 승계 특약 등 특별한 사정이 없는 한 종전 기업과의 근로관계는 단절된다",
-   "sources": [
-    "95다29970",
-    "97누5435"
    ]
   }
  },

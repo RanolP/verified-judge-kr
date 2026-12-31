@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : NoGround w := by
   simp only [NoGround, hf.f7]
-  exact Or.inl (Or.inl (by simp [Entitled, hf.f6, hf.f1]))
+  exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f6⟩))))
 
 #assert_no_extra_axioms holding
 

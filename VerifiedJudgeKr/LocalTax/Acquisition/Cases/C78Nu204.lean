@@ -22,24 +22,36 @@ namespace I1
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s17] 원문: "본건 과세처분은 적법한 것이며"
 
-**미증명** (rule_gap): 다툼은 납기개시 전 멸실에 도세조례의 부과 취소 규정이 적용되는지이다. 조례 규정과 멸실 예외가 규칙에 없어, 성립만 증명하면 다툼 없이 성립한다.
+이 판결이 스스로 세운 법리로 증명함: post_loss
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "제16 광덕호 선박을 1975.12.27. 준공 취득한 후" -/
   f1 : w.subject = .newBuilding
   /-- [s7] 원문: "1975.12.27. 준공 취득한" -/
   f2 : w.usable
+  /-- [s7] 원문: "폭풍으로 위 선박이 침몰되어 그가 멸실한 사실" -/
+  f3 : w.postEvent = some .loss
+  /-- [s7] 원문: "준공 취득한 후 그를 소유하다가 1976.12.17 동해상에서 폭풍으로 위 선박이 침몰되어" -/
+  f4 : w.postAfter = some true
+
+theorem holding (w : World) (hf : Findings w) : ClaimStands w := by
+  refine ⟨hf.f4, ?_⟩
+  simp only [hf.f3]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     subject := .newBuilding
-    usable := True }
+    usable := True
+    postEvent := some .loss
+    postAfter := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

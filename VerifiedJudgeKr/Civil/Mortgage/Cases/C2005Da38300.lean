@@ -64,35 +64,30 @@ namespace I2
 법원의 결론: 근저당권의 소멸(말소)을 구할 수 없다
 [s13] 원문: "위 배당으로 인하여 원고의 피고에 대한 정리계획에 따른 채무가 소멸되었다고는 볼 수 없다고 판단하였는바"
 
-이 판결이 스스로 세운 법리로 증명함: acquirer_cap
+**미증명** (rule_gap): 일반 법리(s12)는 남은 피담보채권이 채권최고액을 넘을 때를 말한다. 이 사건에서 넘는다고 한 것은 원고 자신의 정리계획으로 줄어든 책임한도(s13, s15)이고, 최고액 100억 원을 넘는다는 인정은 없다. 줄어든 한도에도 같은 법리를 쓰는 것은 이 사건 적용(s13)뿐이라 규칙으로 만들지 않았다. 채무자 재산의 배당으로 채무 일부가 소멸해도 잔존 채권이 책임한도를 넘는 한 제3취득자의 책임은 줄지 않는다는 법리와, 정리계획으로 감축된 책임한도(원금 35억 원과 이자)를 담는 규칙이 없다. 배당액과 잔존 채권액도 적혀 있지 않다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 그 중 일부 부동산(이하 ‘이 사건 부동산’이라고 한다)을 양수하였는바" -/
   f1 : w.party = some .acquirer
   /-- [s13] 원문: "종래 근저당권의 채권최고액인 100억 원" -/
   f2 : w.maxAmount = some 10000000000
-  /-- [s15] 원문: "피고가 동양정밀의 재산에 대한 경매절차에서 배당을 받아 피담보채무가 일부 소멸하기는 하였으나" -/
-  f3 : w.paidBy = some .debtor
-  /-- [s15] 원문: "피담보채무가 일부 소멸하기는 하였으나 아직 남아 있는 잔존 피담보채무가 원고의 책임범위를 초과하는" -/
-  f4 : w.restOverCap = some true
 
-theorem holding (w : World) (hf : Findings w) : LiabilityUnreduced w := by
-  exact ⟨hf.f1, ⟨_, hf.f3, by simp⟩, hf.f4⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.debtAssumed = some false → LimitedToMax w := by
+  exact fun h => Or.inr ⟨hf.f1, h⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     party := some .acquirer
-    maxAmount := some 10000000000
-    paidBy := some .debtor
-    restOverCap := some true }
+    maxAmount := some 10000000000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

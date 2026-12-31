@@ -22,37 +22,27 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s23] 원문: "인수인에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법"
 
-이 판결이 스스로 세운 법리로 증명함: underwriter_purpose
+**미증명** (rule_gap): 인수인인지가 다툰 점이다. 인수인은 제3자에게 취득시킬 목적으로 취득한 자를 말하므로(2017두49560 s24, 이 판결 s12), 그런 목적 없이 투자 목적으로 취득했다는 것(s18·s21)은 다툰 평가를 다른 말로 한 것이다. 원심은 반대로 보았다. s18의 구절도 "투자수익을 얻을 목적"이라고만 하고 제3자에게 취득시킬 목적이 없었다고는 하지 않는다. 발행법인으로부터 직접 취득하지 않은 사실만 사실인정에 남긴다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨" -/
+  /-- [s22] 원문: "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨을 전제로 한 이 사건 처분" -/
   f1 : w.basis = some .convertible
-  /-- [s22] 원문: "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨" -/
+  /-- [s22] 원문: "구 상증세법 제40조 제1항 제2호 (나)목이 적용됨을 전제로 한 이 사건 처분" -/
   f2 : w.cbItemNa = true
-  /-- [s16] 원문: "이 사건 사모투자전문회사로부터 이 사건 신주인수권증권을 매수한" -/
+  /-- [s16] 원문: "원고는 2012. 1. 11. 이 사건 사모투자전문회사로부터 이 사건 신주인수권증권을 매수" -/
   f3 : w.acquiredFromIssuer = some false
-  /-- [s18] 원문: "웰크론한텍의 웰크론강원 경영권 인수에 참여하여 투자수익을 얻을 목적으로 이 사건 신주인수권부사채를 취득하였고" -/
-  f4 : w.sellerPurpose = some .investment
-
-theorem holding (w : World) (hf : Findings w) : w.exceptional ∨ ¬ Lawful w := by
-  by_cases he : w.exceptional
-  · exact Or.inl he
-  · exact Or.inr fun h => not_underwriterRoute_of_investor hf.f3 ⟨hf.f4, he⟩ (h.route hf.f1 hf.f2)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .convertible
     cbItemNa := true
-    acquiredFromIssuer := some false
-    sellerPurpose := some .investment }
+    acquiredFromIssuer := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,9 +21,36 @@ namespace I1
 
 법원의 결론: 과세(쟁점에 관한 처분·원심)를 지지하지 않는다
 [s17] 원문: "합리성과 타당성을 결여한 추계과세처분으로서 위법하다 할 것이다"
-
-**미증명** (rule_gap): 높은 율을 장부 미비(계속 추계)만을 이유로 적용한 것이 합리적이지 않다는 일반 법리 문장이 없다. "합리적이라고 단정하기 어렵다"를 전제로 받으면 결론을 되풀이한다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s15] 원문: "차등율 50%를 가산한 높은 율인 46.5%에 따라 계산한 금액에서" -/
+  f1 : w.highRateUsed = true
+  /-- [s15] 원문: "3년간 계속하여 추계결정을 받는 법인으로서 소득금액실사 기피자에 해당한다 하여" -/
+  f2 : w.highRateOnlyForNoBooks = true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "그밖에 이를 인정할 만한 자료가 없으므로" -/
+  a1 : w.noOtherSupport
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HighRateUnsupported w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    highRateUsed := true
+    highRateOnlyForNoBooks := true
+    noOtherSupport := True }
+
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

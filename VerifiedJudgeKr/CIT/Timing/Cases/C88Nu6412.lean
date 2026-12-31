@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "1982.1.1.부터 같은 해 3.31.까지" -/
   f3 : w.yEnd = some 19820331
   /-- [s16] 원문: "위 상여금은 같은해 4.15.의 임금인상을 거쳐 인상된 임금에 의하여 지불받기로 되어 있어" -/
-  f4 : w.amountFixedOn = some 19820415
+  f4 : w.bonusFixedOn = some 19820415
 
 theorem holding (w : World) (hf : Findings w) : UpheldX w := by
   exact Or.inr ⟨hf.f1, Or.inr (.amountLater _ hf.f2 hf.f4 ⟨_, hf.f3, by decide⟩)⟩
@@ -47,7 +47,7 @@ def model : World :=
     disp := false
     item := .cost
     yEnd := some 19820331
-    amountFixedOn := some 19820415 }
+    bonusFixedOn := some 19820415 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

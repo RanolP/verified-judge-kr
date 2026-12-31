@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "증여를 원인으로 한 소유권이전등기를 마친 사실" -/
+  /-- [s7] 원문: "토지거래에 관한 규제를 잠탈하기 위하여 매도자와의 사이에 증여증서를 작성하고 이를 원인증서로 하여 소유권이전등기를 한 후, 피고의 이 사건 증여세부과처분에 대하여 이 사건 토지를 매수취득한 것이고 증여받은 것은 아니라고 주장하여 다투는 것" -/
   f1 : w.betrayalGrounds = [.evasiveRegistration, .laterContest]
 
 theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreachE w := by

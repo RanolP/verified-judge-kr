@@ -31,7 +31,9 @@
    "SoleOwnership w",
    "MortgageRemains w",
    "SpecificOwnership w",
-   "UnbackedExclusive w"
+   "UnbackedExclusive w",
+   "JointGainWhole w",
+   "SoloOthersPart w"
   ],
   "denied": [
    "¬ DeliveryAt 20200520 w",
@@ -53,7 +55,14 @@
    "PartitionBarred w",
    "SubrogationBarred 20200521 w",
    "MethodUnlawful w",
-   "StillCoOwned w"
+   "StillCoOwned w",
+   "OpponentPartKept w",
+   "CancelOrderUnlawful w",
+   "AppealTrialUnlawful w",
+   "PrescriberKeeps w",
+   "BeyondCommon w",
+   "DepositBarred w",
+   "AuctionUnavailable w"
   ],
   "undetermined": []
  },
@@ -70,7 +79,9 @@
   "SoloOwnShareOnly w",
   "BuyOutRefused w",
   "PartitionBarred w",
-  "SpecificOwnership w"
+  "SpecificOwnership w",
+  "PrescriberKeeps w",
+  "SoloOthersPart w"
  ],
  "conclusion_ko": {
   "allowed": "공유자(청구인)가 구하는 권리·행위의 효력이 인정된다",
@@ -90,7 +101,8 @@
   "severeLoss",
   "awardProper",
   "compensationFair",
-  "subrogationNeed"
+  "subrogationNeed",
+  "gainEstablished"
  ],
  "rule_predicates": [
   "ActEffective",
@@ -149,7 +161,16 @@
   "UnjustGain",
   "WaiverPending",
   "leap",
-  "noPartEnd"
+  "noPartEnd",
+  "OpponentPartKept",
+  "CancelOrderUnlawful",
+  "AppealTrialUnlawful",
+  "JointGainWhole",
+  "PrescriberKeeps",
+  "BeyondCommon",
+  "SoloOthersPart",
+  "DepositBarred",
+  "AuctionUnavailable"
  ],
  "doctrines": {
   "majority_manages": {
@@ -343,6 +364,59 @@
    "sources": [
     "2011두1917"
    ]
+  },
+  "specific_part_exclusive": {
+   "text": "구분소유적 공유의 지분권자는 내부관계에서 특정 부분에 한하여 소유권을 취득해 배타적으로 사용하고, 특정 부분을 처분하면서 그 표상으로 지분을 이전하면 그 관계가 승계된다",
+   "sources": [
+    "93다42986",
+    "2006다68810"
+   ]
+  },
+  "cancel_obligor": {
+   "text": "공유물분할의 소에서도 등기의무자(등기명의인이나 그 포괄승계인)가 아닌 사람에게 등기의 말소를 명할 수 없다",
+   "sources": [
+    "2018다241410"
+   ]
+  },
+  "partial_appeal": {
+   "text": "필수적 공동소송에서 공동소송인 일부의 상소는 전원에게 효력이 미치므로 상소심은 전원에 대하여 심리·판단해야 한다. 공유물분할의 소는 고유필수적 공동소송이다(99다31124, 원문 미확인)",
+   "sources": [
+    "68다414_68다415",
+    "99다31124"
+   ]
+  },
+  "indivisible_gain": {
+   "text": "여러 사람이 공동으로 법률상 원인 없이 남의 재산을 사용한 부당이득의 반환채무는 특별한 사정이 없는 한 불가분채무다",
+   "sources": [
+    "80다2587",
+    "92누2202"
+   ]
+  },
+  "prescriber_majority": {
+   "text": "시효완성 뒤에 과반수에 미치지 못하는 지분을 취득한 사람은 과반수 지분권자가 될 지위에 있는 시효완성 점유자에게 점유배제를 구할 수 없다",
+   "sources": [
+    "95다24586"
+   ]
+  },
+  "partition_object": {
+   "text": "분할의 대상이 되는 것은 어디까지나 공유물이다",
+   "sources": [
+    "98다17183"
+   ]
+  },
+  "cancel_all_but_registrant": {
+   "text": "공동상속인 한 사람은 등기명의인의 지분을 뺀 나머지 전부의 말소를 보존행위로 구할 수 있다",
+   "sources": [
+    "87다카961",
+    "81다464"
+   ]
+  },
+  "deposit_not_gain": {
+   "text": "동의 없이 공유물을 임대한 공유자가 반환·배상할 범위는 차임 상당액이고 임대차보증금 자체의 지분 비율 상당액은 구할 수 없다",
+   "sources": [
+    "91다23639",
+    "94다15318"
+   ]
   }
  },
  "statutes": [
@@ -482,6 +556,24 @@
    "path": "legalize-kr kr/민법/법률.md",
    "article": "제160조",
    "note": "기간 계산: 역에 의한 계산. 현행본만 보았다",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민사집행법/법률.md",
+   "article": "제81조",
+   "note": "제1항 제2호 단서: 미등기 건물의 강제경매신청에는 건축허가·신고를 증명할 서류를 붙인다. 법률 제6627호(2002. 7. 1. 시행)와 제10580호(2011. 10. 13. 시행) 판의 문언이 이 점에서 같다",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민사집행법/법률.md",
+   "article": "제268조, 제274조",
+   "note": "공유물분할을 위한 경매 등은 담보권 실행을 위한 경매의 예에 따르고 거기에 제79조~제162조를 준용한다",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민사소송법/법률.md",
+   "article": "제67조",
+   "note": "필수적 공동소송. 문언은 판결이 인용한 범위에서만 보았다",
    "versions": []
   }
  ]

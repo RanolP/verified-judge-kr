@@ -20,26 +20,45 @@ namespace I1
 ## 쟁점 2019구단1835-1 — hold-out(사후 검증)
 
 법원의 결론: 심판청구가 청구기간을 지나 부적법하다
-[s22] 원문: "원고는 그때로부터 180일 이내에 행정심판을 청구하거나 1년 이내에 취소소송을 제기하지 않았으므로"
-
-**미증명** (rule_gap): 원고가 낸 것은 산업재해보상보험법 제103조의 심사청구다. 그 기간은 보험급여 결정등이 있음을 안 날부터 90일이고(제3항), 보험급여 결정등에는 행정심판법에 따른 행정심판을 제기할 수 없다(제5항). 처분일(2018. 6. 5.)과 청구일(2019. 7. 8.)에 시행되던 두 항의 문언은 지금과 같다. 규칙에는 이 절차의 기간도, 행정심판법의 180일이 이 절차에 보충하여 적용되는지(제111조 제3항)도 없다. 그래서 있은 날부터 180일을 세는 규칙으로 증명하지 않는다.
+[s20] 원문: "그때로부터 90일 이내에 행정심판을 청구하지도 않고 취소소송을 제기하지도 않았으므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2019. 7. 8. 이 사건 처분의 취소를 구하는 심사청구를 하였으나" -/
   f1 : w.filed = some 20190708
   /-- [s22] 원문: "이 사건 처분은 2018. 6. 5.경에 있었다고" -/
   f2 : ∃ a, w.acted = some a ∧ 20180501 ≤ a ∧ a ≤ 20180731
+  /-- [s20] 원문: "원고는 늦어도 2018. 6. 14.경에는 이 사건 처분이 있음을 알았다고 할 것인데" -/
+  f3 : ∃ n : Nat, n ≤ 16 ∧ w.known = some (.atLatest (20180614 + n))
+  /-- [s19] 원문: "원고는 2019. 7. 8. 피고에게 심사청구를 하면서" -/
+  f4 : w.iacReview = some true
+  /-- [s10] 원문: "이 사건 처분의 취소를 구하는 심사청구" -/
+  f5 : w.kind = some .revoke
+  /-- [s19] 원문: "원고에게 장해등급결정통지서를 우편으로 발송한 사실" -/
+  f6 : w.delivery = some .paper
+
+theorem holding (w : World) (hf : Findings w) : IacPast w := by
+  obtain ⟨n, hn, hk⟩ := hf.f3
+  have key : ∀ x : Nat, x < 17 → dayNum (20180614 + x) + 90 + 10 < dayNum 20190708 := by decide
+  refine ⟨hf.f4, ⟨20190708, 20180614 + n, hf.f1, by decide, Or.inl (by simp [hk]), not_within_of w (key n (by omega))⟩, ?_, ?_⟩
+  · simp [NoPeriod, hf.f5]
+  · simp [NotRunning, hf.f6]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     filed := some 20190708
-    acted := some 20180605 }
+    acted := some 20180605
+    known := some (.atLatest 20180614)
+    iacReview := some true
+    kind := some .revoke
+    delivery := some .paper }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩⟩
+  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, ⟨0, by decide, rfl⟩, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

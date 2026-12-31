@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주" -/
-  f1 : w.mergerSwap = true
+  /-- [s9] 원문: "1998. 12. 31. 소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주" -/
+  f1 : w.mergerSwapOn = some 19981231
   /-- [s9] 원문: "주식 2,850,191주를 19,748,517,600원에 취득" -/
   f2 : w.swapOldCost = some 19748517600
   /-- [s9] 원문: "소외 2 주식회사의 주식 301,293주" -/
@@ -37,14 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.swapPrice = some 5980
 
 theorem holding (w : World) (hf : Findings w) : Outside w := by
-  exact Or.inr (.mergerSwap _ _ _ hf.f1 hf.f2 hf.f3 hf.f4 (by decide))
+  exact Or.inr (.mergerSwap _ _ _ _ hf.f1 (by decide) hf.f2 hf.f3 hf.f4 (by decide))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    mergerSwap := true
+    mergerSwapOn := some 19981231
     swapOldCost := some 19748517600
     swapShares := some 301293
     swapPrice := some 5980 }

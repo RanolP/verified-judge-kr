@@ -206,44 +206,73 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "소외 망 이상목이 1979.1.25 사망함으로써 원고들은 이 사건 과세대상인 서울 강서구 화곡동 소재 대지의 공유지분을 공동상속하였고",
-     "prop": "w.acqDate = some 19790125",
-     "note": "원심이 확정한 사실. 대법원이 s23에서 '원심이 인정한 바와 같이'라고 전제로 삼았다. 상속개시일을 취득일로 옮겼다."
+     "quote": "1979.3.24 이를 소외 김만원에게 금 11,258,000원에 매도하였는바",
+     "prop": "∃ d, w.transferDate = some d ∧ 19790324 ≤ d",
+     "note": "구절은 매도일이다. 양도시기가 매도일과 다를 수 있어 \"매도일 이후\"로만 옮겼다."
     },
     {
      "name": "f2",
-     "src": "s18",
-     "quote": "1979.3.24 이를 소외 김만원에게 금 11,258,000원에 매도하였는바",
-     "prop": "∃ d, w.transferDate = some d ∧ 19790324 ≤ d",
-     "note": "구절은 매도일이다. 양도시기가 매도일과 다를 수 있어 '매도일 이후'로만 옮겼다."
+     "src": "s14",
+     "quote": "피고는 당초 1980.2.14에 원고들 3인을 연대납세의무자로 하여 양도소득세금 1,482,953원",
+     "prop": "∃ d, w.transferDate = some d ∧ d ≤ 19800214",
+     "note": "그 양도에 양도소득세를 부과한 날이므로 양도는 그날 이전이다."
     },
     {
      "name": "f3",
+     "src": "s18",
+     "quote": "소외 망 이상목이 1979.1.25 사망함으로써 원고들은 이 사건 과세대상인 서울 강서구 화곡동 소재 대지의 공유지분을 공동상속하였고",
+     "prop": "w.acqMode = some .inherit"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "그후 불과 2개월만인 1979.3.24 이를 소외 김만원에게 금 11,258,000원에 매도하였는바",
+     "prop": "w.nearSalePrice = some 11258000"
+    },
+    {
+     "name": "f5",
      "src": "s18",
      "quote": "1979.3.24 이를 소외 김만원에게 금 11,258,000원에 매도하였는바",
      "prop": "w.transferPrice = some 11258000"
     },
     {
-     "name": "f4",
-     "src": "s14",
-     "quote": "피고는 당초 1980.2.14에 원고들 3인을 연대납세의무자로 하여 양도소득세금 1,482,953원 및 방위세 금 148,295원을 부과하는 처분을 하였다가",
-     "prop": "w.assessDate = some 19800214"
+     "name": "f6",
+     "src": "s18",
+     "quote": "그 상속 당시와 양도시까지의 사이에 시가가 변동되었다고 볼만한 사정도 보이지 않았으며",
+     "prop": "w.priceMoved = some false",
+     "note": "원심이 확정한 사실로 소개되었고 대법원도 s23에서 전제로 삼았다."
     },
     {
-     "name": "f5",
+     "name": "f7",
      "src": "s18",
-     "quote": "서울 강서구 화곡동 소재 대지의 공유지분",
-     "prop": "w.asset = .realty"
+     "quote": "그 취득에 소요된 실지거래가액을 상속 당시의 시가표준액인 금 9,065,277원으로 보아 이 사건 과세처분을 하였다는 것이고",
+     "prop": "w.acqUsed = some .standard",
+     "note": "과세관청이 취득가액에 쓴 값의 종류만 옮겼다."
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 상속으로 취득한 부동산의 '취득에 소요된 실지거래가액'(구 시행령 제94조 제1항 제1호·제86조 제1항 제3호의 취득 당시 정상가액)을 상속 당시 시가표준액으로 볼 수 있는지다. 법원은 상속 2개월 뒤의 매매대금이 곧 상속 당시의 정상시가이고 시가표준액을 정상시가로 볼 것이 아니라고 했다. 규칙에는 상속·증여로 취득한 자산의 취득가액(정상가액)이 없다(rules_notes '규칙에 없는 것'). 피고는 시가표준액 9,065,277원을 '실지거래가액으로 보아' 과세했으므로 처분의 기준을 w.assessed의 standard·mixed·actual 가운데 하나로 옮길 수도 없다.",
-   "model": "acqDate := some 19790125\ntransferDate := some 19790324\ntransferPrice := some 11258000\nassessDate := some 19800214",
-   "consistent_proof": "exact ⟨rfl, ⟨19790324, rfl, by decide⟩, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "그 매매대금이 곧 상속 당시의 정상시가라고 봄이 상당하고",
+     "prop": "¬ w.nearSaleAbnormal",
+     "note": "같은 문장의 \"특히 높게 책정되었다고 볼만한 사유가 없는 한\"이라는 예외가 없다는 부분만 받았다."
+    }
+   ],
+   "doctrines_used": [
+    "normal_acq_value",
+    "near_sale"
+   ],
+   "status": "proved",
+   "model": "transferDate := some 19790324\nacqMode := some .inherit\nnearSalePrice := some 11258000\ntransferPrice := some 11258000\npriceMoved := some false\nacqUsed := some .standard",
+   "consistent_proof": "refine ⟨⟨⟨19790324, by simp [model, World.base], by decide⟩, ⟨19790324, by simp [model, World.base], by decide⟩, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "near_sale",
+    "normal_acq_value"
+   ],
+   "goal": "AcqStdWrong w",
+   "note": "상속 재산의 취득 실지거래가액이 정상가액이라는 점은 구 시행령 제94조·제86조와 84누494·84누402에서, 두 달 뒤의 매매대금이 정상가액이라는 점은 이 판결의 법리(s23)에서 온다.",
+   "proof": "obtain ⟨d, hd, _⟩ := hf.f1\nobtain ⟨e, he, h2⟩ := hf.f2\nexact ⟨by simp only [OldActualEra, LawLacks, Lacks, he]; omega, Or.inl hf.f3,\n  Or.inr ⟨_, hf.f4, hf.f6, ha.a1⟩, ⟨_, hf.f5⟩, hf.f7⟩"
   }
  ]
 }

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: joint_parts
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "1991.6.9.부터 같은 해 11.27.까지" -/
   f1 : w.earlierActs = some (19910609, 19911127)
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.sameIndictment = some false
   /-- [s15] 원문: "사건)을 병합, 심리하고" -/
   f4 : w.consolidated = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.laterCoversAll = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -42,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.relation = some .continuing
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointlyTriedParts w := by
-  exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4⟩
+  exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,7 +59,7 @@ def model : World :=
     consolidated := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

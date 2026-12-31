@@ -741,7 +741,7 @@
     "src": "s81",
     "quote": "이러한 원심의 판단에 장기부과제척기간에 관한 법리를 오해하는 등의 잘못이 없다"
    },
-   "note": "원고 1 회사에 대한 세금계산서위장수취가산세 부분이다. 원심이 제1호의2 (다)목의 10년이 적용된다고 본 것(s80)을 대법원이 수긍했다.",
+   "note": "원고 1 회사에 대한 세금계산서위장수취가산세 부분이다. 원심이 제1호의2 (다)목의 10년이 적용된다고 본 것(s80)을 대법원이 수긍했다. 기산일은 판결문에 날짜가 없어 과세기간에서 규칙으로 셌다. 부정행위라는 원심 판단(a1)은 대법원이 수긍한 판단 전제다.",
    "findings": [
     {
      "name": "f1",
@@ -775,6 +775,18 @@
      "quote": "2011년부터 2017년까지, 원고 1 회사가 원고 2 회사로부터 라면스프 원료를 공급받았음에도 소외 3 회사 명의로 발급된 세금계산서(계산서 포함)를",
      "prop": "20110101 ≤ w.invoiceOn",
      "note": "세금계산서를 수수한 때가 2011년부터라고만 적혀 있어 하한만 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "quote": "세금계산서위장수취가산세 등으로 2011년 1기분부터 2017년 2기분까지의 부가가치세(가산세 포함)",
+     "prop": "∃ y h, w.vatPeriod = some (y, h) ∧ 2011 ≤ y ∧ y ≤ 2017",
+     "note": "2011년 1기분부터 2017년 2기분까지 어느 과세기간이든 해당한다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
    "assessments": [
@@ -787,19 +799,17 @@
     }
    ],
    "doctrines_used": [
-    "listed_penalty"
+    "listed_penalty",
+    "penalty_start"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "제1호의2 각 목 가산세의 기산일을 정하는 규칙이 없다(StartsOn.filing은 본세와 그에 딸린 신고·납부 가산세(Main w)에만 적용된다). 판결문에도 이 가산세의 기산일이나 과세기간별 신고기한 날짜가 없다. 본세 포탈과 무관하게 기간이 10년이라는 점(∀ d, Period w d 10)만 부분 증명했다.",
-   "partial": {
-    "goal": "∀ d, Period w d 10",
-    "proof": "intro d\nexact .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1"
-   },
-   "model": "tax := .vat\nlevy := .listed\nassessed := 20190121\ninvoiceOn := 20110101\nfraudAct := True",
+   "status": "proved",
+   "model": "tax := .vat\nlevy := .listed\nassessed := 20190121\ninvoiceOn := 20110101\nfraudAct := True\nvatPeriod := some (2011, .first)",
    "same_case_doctrine": [
     "listed_penalty"
-   ]
+   ],
+   "goal": "Within w",
+   "proof": "obtain ⟨y, h, hp, hy1, hy2⟩ := hf.f6\nhave hs : StartsOn w (nextDay (vatDueOn w y h)) :=\n  .penaltyVat y h hf.f3 (by simp [Main, hf.f2]) hf.f1 hf.f7 hp\nhave hlo : 20110726 ≤ nextDay (vatDueOn w y h) := by\n  have hy : y = 2011 ∨ y = 2012 ∨ y = 2013 ∨ y = 2014 ∨ y = 2015 ∨ y = 2016 ∨ y = 2017 := by omega\n  rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> cases h <;>\n    exact (vatStart_between w _ _ 20110726 20180209 (by decide)).1\nrefine ⟨_, 10, hs, .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1, ?_⟩\nexact Nat.lt_of_le_of_lt hf.f4.2 (Nat.lt_of_lt_of_le (by decide : 20190401 < 20110726 + 10000 * 10)\n  (Nat.add_le_add_right hlo _))",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨by decide, by decide⟩, by decide, ⟨2011, .first, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩"
   }
  ]
 }

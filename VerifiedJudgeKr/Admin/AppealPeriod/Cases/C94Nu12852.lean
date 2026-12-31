@@ -21,25 +21,31 @@ namespace I1
 
 법원의 결론: 그 서면은 행정심판청구다
 [s12] 원문: "위 진정서는 피고의 이 사건 변경지정처분 및 승인처분에 대한 행정심판청구로 보는 것이 옳다 할 것이다"
-
-**미증명** (rule_gap): 처분청은 피고 건설부장관인데 진정서는 인천직할시장에게 냈다. 법원은 "제출기관의 여하를 불문하고"(s10) 심판청구로 본다고 했으나, 규칙 DocCounts는 처분청·재결청에 냈거나 그곳으로 보내졌을 것을 요구한다. 인천직할시장이 재결청이라거나 진정서가 처분청에 송부되었다는 구절은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "같은 달 16. 인천직할시장에게 진정서를 제출하였는데" -/
   f1 : w.docOn = some 19930416
   /-- [s12] 원문: "택지개발예정지구에서 제외하여 달라는 취지의 진정이유가 기재되어 있고" -/
   f2 : w.docAsksReview = some true
+  /-- [s12] 원문: "인천직할시장에게 진정서를 제출하였는데" -/
+  f3 : w.docOffice = some .otherAgency
+
+theorem holding (w : World) (hf : Findings w) : DocIsAppeal w := by
+  exact Or.inr ⟨hf.f2, hf.f3, _, hf.f1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     docOn := some 19930416
-    docAsksReview := some true }
+    docAsksReview := some true
+    docOffice := some .otherAgency }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

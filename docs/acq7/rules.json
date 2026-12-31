@@ -17,13 +17,29 @@
    "w.valueIncreased ∧ w.ownsLand",
    "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
    "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
-   "Acquired w ∧ ¬ w.stateAcquirer"
+   "Acquired w ∧ ¬ w.stateAcquirer",
+   "Acquired w ∧ ClaimStands w",
+   "ClaimStands w",
+   "AcquiredOn w w.date",
+   "AcquiredOn w w.date ∧ WithinPeriod w",
+   "¬ GroupedWithHolder w",
+   "(w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ DischargedByFiling w",
+   "LuxuryAttributed w",
+   "CorpHeldAtShareDay w",
+   "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
+   "¬ DeemedMembers w",
+   "¬ VehicleNotEndUser w",
+   "TaxableTrees w"
   ],
   "notLiable": [
    "¬ Liable w",
    "¬ ByPayment w",
    "¬ TrustorLiable w",
-   "¬ TrustorLiable w ∧ ¬ ByPayment w"
+   "¬ TrustorLiable w ∧ ¬ ByPayment w",
+   "TimeBarred w",
+   "ReorgBlocked w",
+   "¬ Liable w ∧ ¬ InspectionTiming w",
+   "PurchasedAllNonMember w"
   ],
   "undetermined": []
  },
@@ -39,7 +55,20 @@
   "¬ TrustorLiable w",
   "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
   "Acquired w ∧ ¬ w.stateAcquirer",
-  "¬ TrustorLiable w ∧ ¬ ByPayment w"
+  "¬ TrustorLiable w ∧ ¬ ByPayment w",
+  "Acquired w ∧ ClaimStands w",
+  "ClaimStands w",
+  "AcquiredOn w w.date",
+  "AcquiredOn w w.date ∧ WithinPeriod w",
+  "¬ GroupedWithHolder w",
+  "(w.builder ∨ w.ownerAtUsable) ∧ w.usable ∧ ¬ DischargedByFiling w",
+  "LuxuryAttributed w",
+  "CorpHeldAtShareDay w",
+  "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
+  "¬ DeemedMembers w",
+  "¬ VehicleNotEndUser w",
+  "TaxableTrees w",
+  "PurchasedAllNonMember w"
  ],
  "conclusion_ko": {
   "liable": "다툼이 된 행위로 취득세 납세의무가 성립한다",
@@ -77,7 +106,23 @@
   "IncorporationExcluded",
   "CountedProperty",
   "AlreadyAcquired",
-  "ShareEvent"
+  "ShareEvent",
+  "ClaimStands",
+  "AcquiredOn",
+  "TimeBarred",
+  "WithinPeriod",
+  "GroupedWithHolder",
+  "ReorgBlocked",
+  "DischargedByFiling",
+  "LuxuryAttributed",
+  "CorpHeldAtShareDay",
+  "InheritanceRate",
+  "BaseRateSpecial",
+  "DeemedMembers",
+  "InspectionTiming",
+  "PurchasedAllNonMember",
+  "VehicleNotEndUser",
+  "TaxableTrees"
  ],
  "doctrines": {
   "form": {
@@ -225,6 +270,104 @@
    "sources": [
     "64누84"
    ]
+  },
+  "post_rescission": {
+   "text": "일단 적법하게 취득한 이상 그 뒤에 계약이 합의해제되거나 해제조건의 성취·해제권의 행사로 소급하여 실효되어도 이미 성립한 취득세 조세채권의 행사에 영향이 없다",
+   "sources": [
+    "98두14228",
+    "99두6651",
+    "87누377"
+   ]
+  },
+  "post_price_cut": {
+   "text": "등기를 마친 뒤 매매계약에서 정한 조건이 사후에 성취되어 대금이 감액되어도 취득 당시의 과세표준을 기준으로 성립한 취득세 조세채권에 영향이 없고 경정청구 사유도 아니다",
+   "sources": [
+    "2015두57345"
+   ]
+  },
+  "post_loss": {
+   "text": "취득세 조세채권은 취득행위로 당연히 발생하므로 그 뒤 납기 개시 전에 취득 물건이 소멸해도 영향이 없다",
+   "sources": [
+    "78누204"
+   ]
+  },
+  "promoter_contribution": {
+   "text": "발기설립에서 현물출자의 반대급부는 주주 지위를 얻는 설립등기 때 전부 이행되므로, 발기설립되는 회사는 설립등기를 마친 때 현물출자 부동산을 사실상 취득한다",
+   "sources": [
+    "98두7558",
+    "2025두33508"
+   ]
+  },
+  "renewal_facility_time": {
+   "text": "정비사업으로 용도폐지되는 정비기반시설을 사업시행자가 무상으로 양도받는 취득의 시기는 법률이 정한 소유권변동 시기인 준공인가통지 때다",
+   "sources": [
+    "2019두53075"
+   ]
+  },
+  "prescription_time": {
+   "text": "점유취득시효가 완성되면 그 자체로 취득세의 과세객체인 사실상의 취득행위가 있다",
+   "sources": [
+    "2003두13342"
+   ]
+  },
+  "reorg_control": {
+   "text": "정리절차개시결정이 있으면 경영·재산관리권이 관리인에게 전속하여 주주권을 행사할 수 없으므로 그 뒤 비로소 과점주주가 된 사람은 간주취득의 과점주주가 아니다",
+   "sources": [
+    "88누10961",
+    "92누11138"
+   ]
+  },
+  "filing_fixes_filer": {
+   "text": "신고납세 방식인 취득세는 신고로 신고인의 조세채무가 확정되고 납부는 그 확정된 채무의 이행이다. 남의 명의로 신고납부한 것은 그 명의인의 채무를 이행한 것이다",
+   "sources": [
+    "96다3807"
+   ]
+  },
+  "luxury_third_party": {
+   "text": "취득자에게서 사용승낙을 받은 제3자가 고급오락장을 설치한 경우에도 취득자는 중과세율에 의한 추징을 면할 수 없다",
+   "sources": [
+    "85누10",
+    "87누823",
+    "92누5621"
+   ]
+  },
+  "permit_zone_time": {
+   "text": "토지거래허가구역의 토지를 허가를 전제로 사서 대금을 지급하고 그 뒤 허가를 받거나 구역에서 해제되면 취득 시기는 잔금지급일이다",
+   "sources": [
+    "2012두19229",
+    "2015두60259"
+   ]
+  },
+  "union_money_land": {
+   "text": "주택조합 등이 신탁받은 금전으로 매수해 조합 명의로 등기한 비조합원용 토지는 잔금지급일·등기일에 취득한 것이고, 사용검사일을 취득 시기로 정한 개정 시행령 제73조 제5항은 신탁받아 취득한 토지에만 적용된다",
+   "sources": [
+    "2011두532"
+   ]
+  },
+  "third_party_land_first": {
+   "text": "신탁받은 토지와 매입한 토지가 하나의 사업부지로 쓰여 실지귀속을 구분할 수 없으면 비조합원용 토지는 제3자에게서 매입한 토지로 먼저 채워진 것으로 본다",
+   "sources": [
+    "2010두1804"
+   ]
+  },
+  "vehicle_end_user": {
+   "text": "실수요자란 제조회사·판매회사에 대응하는 수요자다. 판매 목적으로 취득한 것이 아니면 취득 목적과 관계없이 실수요자다",
+   "sources": [
+    "2004두6426"
+   ]
+  },
+  "taxable_trees": {
+   "text": "집단으로 심겨 밀집한 숲을 이룬 수목이 토지와 따로 거래되면 취득세 과세대상인 입목이다",
+   "sources": [
+    "2002두5955",
+    "2017두43999"
+   ]
+  },
+  "decree78_1_void": {
+   "text": "구 시행령 제78조 제1항(1993. 12. 31. 신설, 1997. 10. 1. 개정 전)이 설립 등으로 이미 갖고 있던 주식분까지 취득으로 본 것은 법률의 위임 없이 과세대상을 넓힌 것이어서 무효다. 간주취득은 주주로부터 취득한 주식에 한한다(법 제105조 제6항)",
+   "sources": [
+    "98두11731"
+   ]
   }
  },
  "statutes": [
@@ -232,6 +375,9 @@
   "data/statutes/지방세법/법률/제7조/index.tsv",
   "docs/acq7/versions.md",
   "legalize-kr kr/지방세법/법률.md 제105조 제9항 (상속받는 과세물건; 2000-12-29, 2009-12-30 개정본), 제7조 제7항 (2010-12-27, 2015-12-29 개정본)",
-  "legalize-kr kr/부동산실권리자명의등기에관한법률/법률.md 제4조 (명의신탁약정과 그에 따른 물권변동의 무효)"
+  "legalize-kr kr/부동산실권리자명의등기에관한법률/법률.md 제4조 (명의신탁약정과 그에 따른 물권변동의 무효)",
+  "legalize-kr kr/지방세법/법률.md 제112조의2 제1항(1984. 12. 24. 개정 전후), 제30조의2(1986. 12. 31.)·제30조의4·제120조(2002년 판), 제11조·제15조(2013년 판), 제105조 제10항",
+  "legalize-kr kr/지방세법/시행령.md 제6조(1981·1986년 판), 제73조(1981·2008. 12. 31. 판)",
+  "legalize-kr kr/도시및주거환경정비법/법률.md 제65조(2015. 8. 28. 판)"
  ]
 }

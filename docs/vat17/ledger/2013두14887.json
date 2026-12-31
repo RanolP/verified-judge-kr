@@ -108,25 +108,18 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "주식회사 엔씨비네트워크로부터 골프회원권을 270,000,000원(공급가액 245,454,545원, 부가가치세 24,545,455원)에 매입",
-     "prop": "w.bookedAsAsset = some true",
-     "note": "골프회원권의 취득이다. 규칙은 이 값을 쓰지 않는다."
-    },
-    {
-     "name": "f3",
-     "src": "s10",
      "quote": "2009. 1. 29. 주식회사 엔씨비네트워크로부터 골프회원권을",
      "prop": "w.supplyYear = some 2009"
     }
    ],
-   "model": "spentFor := some .entertainClients\nbookedAsAsset := some true\nsupplyYear := some 2009",
+   "model": "spentFor := some .entertainClients\nsupplyYear := some 2009",
    "status": "proved",
    "same_case_doctrine": [
     "entertainment"
    ],
    "assessments": [],
    "goal": "EntertainmentCost w",
-   "proof": "exact hf.f1",
+   "proof": "exact ⟨⟨2009, hf.f2, by decide⟩, hf.f1⟩",
    "doctrines_used": [
     "entertainment"
    ],

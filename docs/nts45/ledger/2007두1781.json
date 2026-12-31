@@ -125,17 +125,30 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s16",
+     "quote": "피고가 이를 거부한 것은 위법하다고 판단하였는바",
+     "prop": "w.refused = some true"
+    },
+    {
+     "name": "f2",
      "src": "s10",
      "quote": "결손금액증액경정청구 거부처분이 항고소송의 대상이 된다고 본 원심의 판단은 정당하고",
-     "prop": "w.subject = .loss"
+     "prop": "w.subject = .loss",
+     "note": "청구로 구한 것이 결손금액의 증액이라는 점만 옮겼다."
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 결손금액 증액 경정청구에 대한 거부가 항고소송의 대상인 처분인지다. 규칙에는 거부의 처분성을 말하는 명제가 없다. 법원이 그 근거로 든 것 가운데 결손금액의 증액이 제1항 제2호의 청구 대상이라는 점(SubjectCovered w)은 f1에서 나오지만, 그것은 이 쟁점의 결론(처분성)이 아니어서 목표로 삼지 않았다. 기한 내 신고, 법정신고기한, 청구일을 말하는 사실 구절은 없다(s9는 법리다).",
-   "model": "subject := .loss",
-   "note": "이 사건 청구가 결손금액 증액 경정청구라는 점은 s10이 원심 판단을 수긍하면서 거부처분의 대상을 그렇게 부른 구절에서 옮겼다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "refused := some true\nsubject := .loss",
+   "note": "약한 목표. 다툰 점은 세액이 아니라 결손금액을 다투는 청구라도 그 거부가 처분인지였다. 기한 내 신고와 청구기간은 말하지 않는다. 같은 법리가 제45조의2 제1항 제2호·제3항의 문언에서도 나오지만 이 판결이 처음 말한 것이라 이 판결의 법리로 센다.",
+   "same_case_doctrine": [
+    "loss_refusal"
+   ],
+   "assessments": [],
+   "goal": "ReviewableSubject w",
+   "proof": "exact ⟨hf.f1, by simp [SubjectCovered, hf.f2]⟩",
+   "doctrines_used": [
+    "loss_refusal"
+   ]
   },
   {
    "id": "2007두1781-2",

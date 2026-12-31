@@ -20,7 +20,8 @@
   ],
   "lawful": [
    "exemptAge w = some 36",
-   "exemptAge w = some 36 ∧ ¬ AgeExempt w"
+   "exemptAge w = some 36 ∧ ¬ AgeExempt w",
+   "CancelAfterCompletion w"
   ],
   "unlawful": [
    "¬ CancelLawful w",
@@ -35,7 +36,8 @@
   "¬ DayAbsent w",
   "¬ RetiredGround w",
   "¬ LateReturnGround w",
-  "exemptAge w = some 36"
+  "exemptAge w = some 36",
+  "CancelAfterCompletion w"
  ],
  "conclusion_ko": {
   "guilty": "죄가 성립한다고 보았거나 내세운 사정을 정당한 사유로 받아들이지 않았다",
@@ -94,7 +96,8 @@
   "extended",
   "exemptAge",
   "AgeExempt",
-  "World"
+  "World",
+  "CancelAfterCompletion"
  ],
  "doctrines": {
   "actual_receipt": {
@@ -287,6 +290,12 @@
    "text": "담당자가 구제조치를 하지 않았다는 것만으로는 안 되고 입영할 의사가 있었는지를 가려야 한다",
    "sources": [
     "2012도13318"
+   ]
+  },
+  "cancel_after_completion": {
+   "text": "해당 분야에 종사하지 않은 산업기능요원은 의무종사기간이 지났어도 36세가 되기 전까지 복무만료처분과 편입처분을 취소할 수 있다",
+   "sources": [
+    "2008두5414"
    ]
   }
  },

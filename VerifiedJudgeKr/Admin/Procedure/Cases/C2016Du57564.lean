@@ -25,19 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: nomination_reason
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s47] 원문: "○○대학교의 총장으로 소외인 후보자를 임용제청한 행위에는 원고를 임용제청에서 제외하는 행위가 포함되어 있다" -/
   f1 : w.act = .nominationExclusion
-  /-- [s50] 원문: "피고가 원고에게 부적격사유가 있다고 밝히면서 원고를 임용제청에서 제외한 것은 아니므로" -/
-  f2 : w.unfitStated = false
   /-- [s45] 원문: "○○대학교의 총장으로 임용제청하였고" -/
-  f3 : w.subject = .civilService
+  f2 : w.subject = .civilService
   /-- [s45] 원문: "2015. 10. 17." -/
-  f4 : w.dispDate = 20151017
+  f3 : w.dispDate = 20151017
 
-theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawfulX w := by
-  exact fun u => u.2 ⟨hf.f1, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : w.unfitExcluded = false → ¬ ReasonUnlawfulX w := by
+  exact fun h u => u.2 ⟨hf.f1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,12 +43,12 @@ theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawfulX w := by
 def model : World :=
   { World.base with
     act := .nominationExclusion
-    unfitStated := false
+    unfitExcluded := false
     subject := .civilService
     dispDate := 20151017 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

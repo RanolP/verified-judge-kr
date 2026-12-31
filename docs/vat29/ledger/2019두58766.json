@@ -233,29 +233,32 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "결제대금에서 제휴사들로부터 부여 또는 적립받은 포인트",
-     "prop": "w.item = .deductedUnderTerms"
+     "src": "s14",
+     "quote": "적립한 포인트를 1포인트당 1원으로 환산하여 사용할 수 있다",
+     "prop": "w.item = .redeemedPoints"
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "상당액을 공제해 주었다",
-     "prop": "w.directlyDeducted = some true"
+     "src": "s25",
+     "quote": "1차 거래 시 고객에게 포인트를 적립해 주고, 2차 거래 시 적립된 포인트를 사용하여 결제대금을 할인받을 수 있도록 하였다",
+     "prop": "w.accruedInFirstTrade = some true",
+     "note": "원심 인정이고 대법원이 s28에서 정당하다고 했다. 같은 내용이 대법원의 사실 정리(s14: 구입할 때 그 대금의 일정 비율을 포인트로 적립)에도 있다. 복지포인트는 적립할 수 없는 점수다(s16)."
     },
     {
      "name": "f3",
-     "src": "s14",
-     "quote": "적립한 포인트를 1포인트당 1원으로 환산하여 사용할 수 있다",
-     "prop": "w.tiedToSupplyTerms = some true"
+     "src": "s19",
+     "quote": "2011년 제2기부터 2016년 제1기까지의 부가가치세를 신고 및 납부하였다가",
+     "prop": "20110701 ≤ w.date ∧ w.date ≤ 20160630",
+     "note": "과세기간의 처음과 끝이다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "model": "item := .deductedUnderTerms\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true",
+   "status": "proved",
+   "model": "item := .redeemedPoints\naccruedInFirstTrade := some true\ndate := 20150101",
    "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "빠진 규칙: 1차 거래에서 적립해 준 점수의 할인과 제휴사가 고객 대신 낸 대금(복지포인트)을 가르는 요건. 같은 \"대금에서 공제\" 사실이 복지포인트에도 성립하는데 법원은 그쪽을 반대로 판단했다(쟁점 3). 구별이 항목 선택에 숨으면 공허한 증명이다."
+   "goal": "¬ Included w",
+   "note": "1차 거래에서 적립해 준 점수인지(accruedInFirstTrade)를 사실로 두어 쟁점 3의 복지포인트와 갈랐다. 제휴사가 원고에게 그 금액을 현금으로 준 사정(s15)은 2015두58959의 법리상 결론을 바꾸지 않는다.",
+   "proof": "simp only [Included, hf.f1]\nintro h\nexact h.1 ⟨hf.f2, Nat.lt_of_le_of_lt hf.f3.2 (by decide)⟩"
   },
   {
    "id": "2019두58766-3",

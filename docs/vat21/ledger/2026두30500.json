@@ -296,17 +296,11 @@
      "src": "s27",
      "quote": "일반세율(10%)로 적용하여 원고에게 이 사건 당초 세금계산서를 발급한 것",
      "prop": "w.invoiceRate = some .general"
-    },
-    {
-     "name": "f3",
-     "src": "s44",
-     "quote": "일반세율을 적용하여 부가가치세 상당액을 지급하여 주기로 약정하고",
-     "prop": "w.agreedRate = some .general"
     }
    ],
-   "proof": "exact wrongRate_of_any_agreement w _ hf.f3 (Or.inl hf.f1) hf.f2",
-   "model": "serviceAbroad := some true\ninvoiceRate := some .general\nagreedRate := some .general",
-   "note": "약정으로 영세율을 배제할 수 있는지(영세율 선택 가부)를 풀었다. 시행령 제70조 제1항 제9호 괄호의 제외 사유(경정할 것을 미리 알고 있었는지)는 상고심에서 다툰 평가라 받지 않았고 목표에 없다."
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl (Or.inl hf.f1))), hf.f2⟩",
+   "model": "serviceAbroad := some true\ninvoiceRate := some .general",
+   "note": "원고와 소외 회사가 일반세율로 약정한 사실(s44)이 있어도 결론이 같다는 것은, 영세율과 세율 오류의 요건에 약정이 없다는 규칙의 모양(법정채무 법리)에서 나온다. 수정세금계산서 발급의 제외 사유(경정할 것을 미리 안 경우, s28)는 목표에 없다."
   }
  ]
 }

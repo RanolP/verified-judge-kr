@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
   f3 : w.assessedOn = some 20180801
 
 theorem holding (w : World) (hf : Findings w) : PeriodFiveExpired w := by
-  exact ⟨hf.f1, 20130726, 20180801, hf.f2, hf.f3, by decide⟩
+  exact ⟨hf.f1, 20130726, 20180801, hf.f2, hf.f3, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 

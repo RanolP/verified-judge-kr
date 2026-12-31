@@ -98,7 +98,7 @@
     {
      "name": "f3",
      "src": "whole",
-     "prop": "w.amountAdjusted = none"
+     "prop": "w.otherAmendReason = none"
     }
    ],
    "model": "earlierInvoiceStands := some true\nafterDisallowance := some true",

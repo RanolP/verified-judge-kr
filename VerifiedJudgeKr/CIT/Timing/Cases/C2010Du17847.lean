@@ -33,8 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.saleCost = some .realEstatePrice
   /-- [s13] 원문: "이 사건 분양수익이 익금에 산입된 2002 사업연도" -/
   f3 : w.saleRevenueIn = some true
-  /-- [s10] 원문: "이 사건 토지를 121억 원(= 계약금 18억 5,000만 원 + 잔금 102억 5,000만 원)에 매수하는 계약을 체결" -/
-  f4 : w.priceFixed = some 12100000000
+  /-- [s10] 원문: "잔금 102억 5,000만 원)에 매수하는 계약을 체결" -/
+  f4 : w.priceFixed = some 10250000000
 
 theorem holding (w : World) (hf : Findings w) : StruckX w := by
   exact Or.inr ⟨hf.f1, Or.inr (.realEstateCost hf.f2 hf.f3 ⟨_, hf.f4⟩)⟩
@@ -47,7 +47,7 @@ def model : World :=
     disp := false
     saleCost := some .realEstatePrice
     saleRevenueIn := some true
-    priceFixed := some 12100000000 }
+    priceFixed := some 10250000000 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -22,21 +22,35 @@ namespace I1
 법원의 결론: 개발비용으로 공제한다
 [s10] 원문: "타인 소유의 위 7필지에 지출한 진입로 개설비용도 개발비용으로 보아야 할 것이다"
 
-**미증명** (rule_gap): 순환: 다툰 것은 타인 소유 토지에 진입로를 개설한 비용이 개발비용인가인데, 규칙은 공사비·그 밖의 비용을 평가 술어 related로만 정한다. 이 평가를 s10에서 전제로 받으면 결론을 되풀이한다. 타인 소유 토지에 지출했어도 부과대상토지의 편익이 증진되면 개발비용으로 본다는 법리(s9)는 규칙에 없다. 비용 항목(제1호인지 제3호인지)도 판결문이 말하지 않아 costKind는 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: road_on_others_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고가 자기의 비용으로 이 사건 개발사업구역 내에 있는 타인 소유의 7필지에 진입로를 개설하고" -/
   f1 : w.spent = some true
+  /-- [s10] 원문: "원고가 자기의 비용으로 이 사건 개발사업구역 내에 있는 타인 소유의 7필지에 진입로를 개설하고" -/
+  f2 : w.roadOnOthers = some true
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이로 인하여 원고 소유의 2필지의 토지의 편익을 증진시키게 되었음을 알 수 있으므로" -/
+  a1 : w.benefitsOwnLand
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OthersLandRoadCost w := by
+  exact ⟨hf.f1, hf.f2, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    spent := some true }
+    spent := some true
+    roadOnOthers := some true
+    benefitsOwnLand := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

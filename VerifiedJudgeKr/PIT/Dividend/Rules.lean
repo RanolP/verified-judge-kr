@@ -200,4 +200,41 @@ def CostUpheld (w : World) : Prop :=
   w.event = some .division ∧
     ∃ t r c, w.purchaseTotal = some t ∧ w.equityRatio = some r ∧ w.costUsed = some c ∧ c = t * r / 100000
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- [법리] 탈퇴한 조합원이 탈퇴 당시 지분의 계산으로 얻는 소득은 구 소득세법 제17조 제1항 제3호, 제7호(수익분배 성격의
+    유사 소득), 제2항 제1호의 배당소득이 아니다. 조합의 소득은 조합원 각자에게 곧바로 귀속되어 조합체로부터 수익분배를
+    받는다고 할 수 없기 때문이다(2012두8977 s13·s14, 2013두21038 s17·s18, 같은 날 선고).
+    두 판결은 구 소득세법(법률 제7837호 전)에 관한 것이다. 출자공동사업자의 손익분배액을 배당소득에 넣은 제17조 제1항
+    제6호의3(법률 제8144호, 2007. 1. 1. 시행) 전의 탈퇴로 한정한다. -/
+def PartnershipExitIncome (w : World) : Prop :=
+  w.payer = some .partnershipShare ∧ Before w 20070101
+
+/-- 조합 탈퇴 소득이면 이 파일의 배당소득이 아니다. -/
+theorem not_dividend_of_partnership (w : World) (h : PartnershipExitIncome w) : ¬ Dividend w := by
+  rintro ⟨hp | hp, _⟩ <;> rw [h.1] at hp <;> cases hp
+
+/-- [법리] 과세권의 행사는 원칙적으로 자국 통화를 기준으로 하므로, 비거주자인 외국법인의 국내원천소득인 의제배당소득금액은
+    조약이나 국내법에 특별한 규정이 없는 한 원화를 기준으로 산정한다(2000두3924 s7). 국제조세조정에관한법률 제17조가
+    시행된 1997. 1. 1. 전의 사유로 한정한다(같은 판결 s9). 조약에 특별한 규정이 없다는 것까지는 말하지 않는다(약한 목표). -/
+def KrwBasis (w : World) : Prop :=
+  w.foreignHolder = true ∧
+    (w.event = some .reduction ∨ w.event = some .liquidation ∨ w.event = some .merger) ∧
+    Before w 19970101
+
+/-- 반례 시험: 2007년 이후의 탈퇴, 법인이 준 소득에는 조합 규칙이 서지 않는다. -/
+example : ¬ PartnershipExitIncome { World.base with payer := some .partnershipShare, date := some 20070101 } := by
+  rintro ⟨_, ⟨x, hx, h⟩ | ⟨y, hy, _⟩⟩
+  · cases hx; exact absurd h (by decide)
+  · cases hy
+example : ¬ PartnershipExitIncome { World.base with payer := some .domesticCorp, date := some 20040101 } := by
+  simp [PartnershipExitIncome]
+/-- 반례 시험: 거주자 주주나 1997년의 사유에는 원화 규칙이 서지 않는다. -/
+example : ¬ KrwBasis { World.base with event := some .reduction, incomeYear := some 1995 } := by
+  simp [KrwBasis, World.base]
+example : ¬ KrwBasis { World.base with foreignHolder := true, event := some .reduction, incomeYear := some 1997 } := by
+  rintro ⟨_, _, ⟨x, hx, _⟩ | ⟨y, hy, h⟩⟩
+  · cases hx
+  · cases hy; exact absurd h (by decide)
+
 end VJK.PIT.Dividend

@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "양도대가로 원고 등 내국인 주주들과 에이아이지(AIG)그룹 소속사들은 현금 30%와 상장주식인 에스케이텔레콤 주식회사(이하 ‘에스케이텔레콤’이라 한다)의 주식 70%를" -/
   f1 : w.method = .exchange
   /-- [s13] 원문: "2000. 7. 26. 이 사건 주식의 주권을 케이티에 교부하고 케이티로부터 위 현금과 에스케이텔레콤 주식의 주권을 교부받은 사실" -/
-  f2 : w.controlDate = some 20000726
+  f2 : w.certificateDate = some 20000726
   /-- [제1심 서울행정법원 2007-07-13 선고 2007구합4735 · b14] 원문: "280,721,564,000원(2000. 7. 25. 증권거래소 종가 1주당 346,000원×811,334주)}로 하여 과세표준과 세액을 경정하는 결정"
   상급심에서 파기·배척되지 않음: 제1심이 다툼 없는 사실로 적은 처분의 내용(b16)이고 원심이 제1심 판결문의 기재를 인용했다(a11, a13). 대법원에서 다툰 것은 양도시기가 어느 날인가이다. -/
   f3 : w.officeValueDate = some 20000725
@@ -46,7 +46,7 @@ theorem holding (w : World) (hf : Findings w) : ExchangeDateWrong w := by
 def model : World :=
   { World.base with
     method := .exchange
-    controlDate := some 20000726
+    certificateDate := some 20000726
     officeValueDate := some 20000725 }
 
 theorem consistent : Findings model := by

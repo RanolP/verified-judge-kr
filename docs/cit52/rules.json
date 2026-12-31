@@ -8,12 +8,14 @@
  "base": "World.base",
  "goals": {
   "deny": ["Denied w"],
-  "noDeny": ["¬ Denied w", "Excepted w"],
+  "noDeny": ["¬ Denied w", "Excepted w",
+   "LoanProviso w", "Art47Inapplicable w", "UnitMismatch w", "EarningsValueBarred w"],
   "undetermined": []
  },
+ "weak_goals": ["LoanProviso w", "Art47Inapplicable w", "UnitMismatch w", "EarningsValueBarred w"],
  "conclusion_ko": {
   "deny": "부당행위계산으로 부인한다",
-  "noDeny": "부인하지 않는다",
+  "noDeny": "부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": ["lawBefore", "decreeBefore"],
@@ -23,7 +25,8 @@
   "NewControl", "AnyGroup", "UnlistedSmall", "UnlistedSmallOff", "Bidirectional", "ThresholdOn", "ThresholdOff", "Investee30", "Investee35", "InvesteeNoRatio",
   "NotSmall", "TieQualifies", "Related", "ComparableOk", "AppraisalAllowed", "Rate2007On", "Rate2007Off",
   "Rate2009On", "Rate2009Off", "Rate2011On", "Rate2011Off", "Over5yOn", "Over5yOff", "Housing2004On",
-  "OverdraftAgreed", "MarketRate", "Market", "GapOk", "Below", "Above", "AboveAny", "TypeMet", "Excepted", "Denied"],
+  "OverdraftAgreed", "MarketRate", "Market", "GapOk", "Below", "Above", "AboveAny", "TypeMet", "Excepted", "Denied",
+  "LoanProviso", "Art47Inapplicable", "UnitMismatch", "EarningsValueBarred"],
  "doctrines": {
   "rationality": {"text": "부당성은 경제적 합리성의 결여를 뜻한다", "sources": ["97누13184", "2002두1922", "2003두15249"]},
   "taxpayer_basis": {"text": "특수관계인은 납세의무자 법인을 기준으로 정한다", "sources": ["2008두150", "2011두1832"]},
@@ -34,7 +37,11 @@
   "listed_close": {"text": "상장주식의 시가는 특별한 사정이 없으면 거래일 종가다", "sources": ["2001두6715"]},
   "overdraft_agreed": {"text": "당좌대월이자율 이상으로 약정한 대여도 제3항 단서에 든다", "sources": ["2005두9415", "2006두1647"]},
   "rate_reset": {"text": "이자율을 다시 약정했으면 그 약정일을 기준으로 버전을 고른다", "sources": ["2014두4719"]},
-  "supplementary_lawful": {"text": "보충적 평가가 상증법이 정한 방법에 어긋나면 시가 증명이 없다", "sources": ["2007두17892"]}
+  "supplementary_lawful": {"text": "보충적 평가가 상증법이 정한 방법에 어긋나면 시가 증명이 없다", "sources": ["2007두17892"]},
+  "loan_proviso": {"text": "상환기한을 정해 당좌대월이자율 이상으로 약정한 대여(구 시행령 제47조 제2항 단서)에는 인정이자를 계산하지 않고, 그 뒤 당좌대월이자율이 올라도 같다", "sources": ["2005두9415", "2006두1647"]},
+  "old_art47_free_loan": {"text": "제13541호로 개정되기 전의 구 시행령 제47조는 무상 대여에 관한 규정이어서 이자에 관한 약정이 있으면 적용되지 않는다", "sources": ["95누3589"]},
+  "whole_deal_compare": {"text": "여러 자산을 포괄적으로 거래했으면 자산별이 아니라 전체 거래가격과 전체 시가를 비교한다", "sources": ["95누13296", "99두1731"]},
+  "sub_absorbed_like_merger": {"text": "완전모회사인 비상장회사가 자회사를 청산하여 모든 자산·부채를 승계했으면 합병처럼 최근 3년간의 순손익액으로 주식을 평가하지 않는다", "sources": ["2014두14228"]}
  },
  "statutes": [
   "data/statutes/법인세법/법률/제52조/index.tsv",

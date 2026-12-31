@@ -738,33 +738,42 @@
      "src": "s25",
      "quote": "미국의 비상장회사인 VI의 주식",
      "prop": "w.asset = .unlistedShare"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s24",
-     "quote": "이 사건 유상감자 당시의 VI 주식 가액을 그 순손익가치로 평가할 수 없으므로",
-     "prop": "¬ w.supplementaryLawful"
     },
     {
-     "name": "a2",
-     "src": "s17",
-     "quote": "법인세법상 원고의 특수관계자인 남영산업 주식회사",
-     "prop": "Related w",
-     "note": "기록에 의해 인정한 사실 문장 안의 법적 평가라 판단 전제로 받았다."
+     "name": "f6",
+     "src": "s24",
+     "quote": "CT의 완전모회사이자 사실상 유일한 채권자인 VI가 이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한",
+     "prop": "w.restructure = some .wholeSubAbsorbed",
+     "note": "법원이 s20~s22의 인정사실을 다시 적은 구절이다. 다툰 것은 합병 절차를 밟지 않은 이 승계를 합병처럼 볼지다."
+    },
+    {
+     "name": "f7",
+     "src": "s24",
+     "quote": "이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한",
+     "prop": "∃ d : Date, w.restructureDate = some d ∧ 20030616 ≤ d ∧ d ≤ 20030703",
+     "note": "하한은 이사회 결의일(s20), 상한은 유상감자일(s18)이다. 재무제표에는 2003. 6. 18.로 적혀 있다(s22)."
+    },
+    {
+     "name": "f8",
+     "src": "s24",
+     "quote": "VI 주식의 가액을 그 순손익가치인 1주당 미화 83.51달러로 평가한 것",
+     "prop": "w.earningsValued = some true",
+     "note": "피고가 처분의 기초로 삼은 평가다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "supplementary_lawful"
+    "sub_absorbed_like_merger"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 과세관청이 시가(VI 주식의 보충적 평가액 1주당 미화 83.51달러)를 증명하지 못했다는 이유로 처분을 위법하다고 했다. 규칙에서 자본거래(불균등 감자)의 유형 해당은 평가 술어 benefitToRelated 하나로 정해지고 시가(Market)와 이어져 있지 않으며, 시가 증명책임도 규칙에 없다. 법원은 이익 분여가 없다거나 경제적 합리성이 있다고 판단하지 않았으므로 ¬ Denied w를 끌어낼 수 없다.",
-   "model": "lawBefore := some 7908\ndecreeBefore := some 18174\nform := .capital\nactDate := 20030703\nasset := .unlistedShare\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨by simp [model, World.base], Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩",
-   "same_case_doctrine": [],
-   "note": " 하급심 보강: 원심·제1심에도 원고와 남영산업 사이의 출자비율·임원 관계를 말하는 인정사실이 없고(b9도 '법인세법상 원고의 특수관계자인'이라고만 함), 미증명의 원인은 규칙 공백이라 하급심 사실로 바뀌지 않는다. 원심의 '부당행위계산에 해당한다고 할 수 없다'(a37)는 대법원이 이유 설시가 부적절하다고 하고 다른 이유로 결론만 수긍했으므로(s26) 쓰지 않았다."
+   "status": "proved",
+   "model": "lawBefore := some 7908\ndecreeBefore := some 18174\nform := .capital\nactDate := 20030703\nasset := .unlistedShare\nrestructure := some .wholeSubAbsorbed\nrestructureDate := some 20030618\nearningsValued := some true",
+   "same_case_doctrine": [
+    "sub_absorbed_like_merger"
+   ],
+   "note": "하급심 보강: 원심·제1심에도 원고와 남영산업 사이의 출자비율·임원 관계를 말하는 인정사실이 없고(b9도 '법인세법상 원고의 특수관계자인'이라고만 함), 미증명의 원인은 규칙 공백이라 하급심 사실로 바뀌지 않는다. 원심의 '부당행위계산에 해당한다고 할 수 없다'(a37)는 대법원이 이유 설시가 부적절하다고 하고 다른 이유로 결론만 수긍했으므로(s26) 쓰지 않았다. 2027-01 규칙 추가: 과세관청이 시가로 삼은 순손익가치 평가를 쓸 수 없다는 첫째 이유(s24)만 증명한다(약한 목표). 외국 비상장법인에 보충적 평가방법을 쓰는 것이 부적당하지 않다는 증명이 없다는 둘째 이유(s25)는 증명책임 판단이라 증명하지 않는다. 특수관계는 증명에 쓰지 않아 전제에서 뺐다.",
+   "goal": "EarningsValueBarred w",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f7\nhave ha := hf.f4\nhave h3 : w.actDate ≤ d + 30000 := by rw [ha]; unfold Date at *; omega\nexact ⟨hf.f5, hf.f8, by rw [ha]; decide, by rw [ha]; decide, Or.inr hf.f6, d, hd, by rw [ha]; exact h2, h3⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨20030618, rfl, by decide, by decide⟩, rfl⟩"
   }
  ],
  "lower_sources": [

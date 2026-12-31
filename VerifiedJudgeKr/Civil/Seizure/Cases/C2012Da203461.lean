@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 채권 전부가 압류금지채권이다
 [s10] 원문: "전승지원금채권은 성질상 양도가 금지된 것으로서 강제집행의 대상이 될 수 없는 채권이라 할 것임에도"
 
-**미증명** (rule_gap): 규칙의 subsidy 조항은 근거 법령이 용도 밖의 사용을 금지할 것을 요구한다. 이 판결은 원심이 그런 금지 규정이 없다고 한 사건에서도, 금원의 목적·성질상 국가 등과 보유자 사이에서만 수수·결제되어야 한다는 이유로 압류를 금지했다. 이 넓은 법리가 규칙에 없다. useRestricted = some true를 말하는 구절도 없다.
+이 판결이 스스로 세운 법리로 증명함: state_grant
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원" -/
   f1 : w.kind = some .subsidy
+  /-- [s7] 원문: "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원" -/
+  f2 : w.grantOnlyTo = some true
+  /-- [s7] 원문: "중요무형문화재 전수 교육에 필요한 경비 명목으로 사용하도록" -/
+  f3 : w.grantEarmarked = some true
+
+theorem holding (w : World) (hf : Findings w) : Exempt w := by
+  exact ExemptScope.stateGrant hf.f1 hf.f2 hf.f3
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .subsidy }
+    kind := some .subsidy
+    grantOnlyTo := some true
+    grantEarmarked := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

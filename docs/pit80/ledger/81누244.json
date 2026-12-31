@@ -152,14 +152,38 @@
     "src": "s17",
     "quote": "합리성과 타당성을 결여한 추계과세처분으로서 위법하다 할 것이다"
    },
-   "findings": [],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "높은 율을 장부 미비(계속 추계)만을 이유로 적용한 것이 합리적이지 않다는 일반 법리 문장이 없다. \"합리적이라고 단정하기 어렵다\"를 전제로 받으면 결론을 되풀이한다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "차등율 50%를 가산한 높은 율인 46.5%에 따라 계산한 금액에서",
+     "prop": "w.highRateUsed = true"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "3년간 계속하여 추계결정을 받는 법인으로서 소득금액실사 기피자에 해당한다 하여",
+     "prop": "w.highRateOnlyForNoBooks = true",
+     "note": "대법원도 s17에서 \"손금에 관한 증빙을 제대로 구비하지 아니하여 추계결정을 받았다는 사실만으로\"라고 했다."
+    }
+   ],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s17",
+     "quote": "그밖에 이를 인정할 만한 자료가 없으므로",
+     "prop": "w.noOtherSupport"
+    }
+   ],
+   "doctrines_used": [
+    "high_rate"
+   ],
+   "model": "highRateUsed := true\nhighRateOnlyForNoBooks := true\nnoOtherSupport := True",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "HighRateUnsupported w",
+   "note": "다툼은 실사기피자로 분류된 사실만으로 높은 율을 쓸 수 있는가였고, 그 답은 다른 판결들(81누286, 83누163 등)의 법리에서 나온다. 다른 자료가 없다는 점은 과세관청의 증명에 관한 법원의 판단으로 받았다.",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩"
   }
  ]
 }

@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "원심의 위와 같은 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "항만시설관리권등록원부에 설정등록을 마친 다음" -/
   f1 : w.noMovement = some true
@@ -31,9 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.usablePeriod = some 19932
   /-- [s9] 원문: "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고" -/
   f3 : w.writtenPeriod = some 19942
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.specialTiming = none
 
 theorem holding (w : World) (hf : Findings w) : WrongUsablePeriod w := by
-  exact ⟨hf.f1, 19932, 19942, hf.f2, hf.f3, by decide⟩
+  exact ⟨hf.f1, by simp [hf.f4], 19932, 19942, hf.f2, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +47,7 @@ def model : World :=
     writtenPeriod := some 19942 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

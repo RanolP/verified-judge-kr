@@ -94,20 +94,36 @@
      "src": "s7",
      "quote": "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원",
      "prop": "w.kind = some .subsidy"
+    },
+    {
+     "name": "f2",
+     "src": "s7",
+     "quote": "국가나 지방자치단체가 중요무형문화재 보유자에게만 지급하는 금원",
+     "prop": "w.grantOnlyTo = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "중요무형문화재 전수 교육에 필요한 경비 명목으로 사용하도록",
+     "prop": "w.grantEarmarked = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 subsidy 조항은 근거 법령이 용도 밖의 사용을 금지할 것을 요구한다. 이 판결은 원심이 그런 금지 규정이 없다고 한 사건에서도, 금원의 목적·성질상 국가 등과 보유자 사이에서만 수수·결제되어야 한다는 이유로 압류를 금지했다. 이 넓은 법리가 규칙에 없다. useRestricted = some true를 말하는 구절도 없다.",
-   "note": "파기환송이지만 대법원이 결론을 확정했다. s7의 인정사실은 s10(원심이 인정한 사실을 위 법리에 비추어)이 받아들였다. 용도 외 사용금지 규정이 없다는 부분은 파기된 원심의 판단 근거라 옮기지 않았다.",
+   "doctrines_used": [
+    "state_grant"
+   ],
+   "status": "proved",
+   "note": "파기환송이지만 대법원이 결론을 확정했다. s7의 인정사실은 s10(원심이 인정한 사실을 위 법리에 비추어)이 받아들였다. 근거는 이 판결의 일반 법리(s9)뿐이다. \"그 사이에서만 수수·결제되어야 한다\"는 평가는 전제로 받지 않고, 특정 지위의 사람에게만 경비 명목으로 지급한다는 사실에서 규칙이 끌어낸다.",
    "conclusion": {
     "src": "s10",
     "quote": "전승지원금채권은 성질상 양도가 금지된 것으로서 강제집행의 대상이 될 수 없는 채권이라 할 것임에도"
    },
-   "model": "kind := some .subsidy",
-   "same_case_doctrine": []
+   "model": "kind := some .subsidy\ngrantOnlyTo := some true\ngrantEarmarked := some true",
+   "same_case_doctrine": [
+    "state_grant"
+   ],
+   "goal": "Exempt w",
+   "proof": "exact ExemptScope.stateGrant hf.f1 hf.f2 hf.f3"
   }
  ]
 }

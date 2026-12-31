@@ -670,7 +670,7 @@
      "name": "f2",
      "src": "s13",
      "quote": "2000. 7. 26. 이 사건 주식의 주권을 케이티에 교부하고 케이티로부터 위 현금과 에스케이텔레콤 주식의 주권을 교부받은 사실",
-     "prop": "w.controlDate = some 20000726"
+     "prop": "w.certificateDate = some 20000726"
     },
     {
      "name": "f3",
@@ -690,7 +690,7 @@
     "quote": "2000. 7. 26.의 시가를 합산하여 산정하여야 한다고 한 결론에 있어서는 정당하고"
    },
    "status": "proved",
-   "model": "method := .exchange\ncontrolDate := some 20000726\nofficeValueDate := some 20000725",
+   "model": "method := .exchange\ncertificateDate := some 20000726\nofficeValueDate := some 20000725",
    "doctrines_used": [
     "exchange_value",
     "exchange_control_date"
@@ -700,7 +700,8 @@
     "exchange_value"
    ],
    "goal": "ExchangeDateWrong w",
-   "proof": "exact ⟨hf.f1, 20000726, 20000725, hf.f2, hf.f3, by decide⟩"
+   "proof": "exact ⟨hf.f1, 20000726, 20000725, hf.f2, hf.f3, by decide⟩",
+   "note": "처분권을 얻은 날이 7. 26.이라는 평가는 받지 않고 주권을 교부받은 날만 받았다. 두 날을 잇는 것은 규칙이다(상법 제336조 제1항)."
   }
  ],
  "lower_sources": [

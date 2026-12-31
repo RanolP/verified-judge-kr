@@ -72,10 +72,8 @@ structure World where
   claimDate : Option Date
   litigationFinal : Option Date
   -- 2027-01 규칙 추가(사실 필드)
-  /-- 수용보상금이, 그 토지의 소유권이나 보상금 채권의 귀속에 관한 분쟁(처분금지가처분 포함) 때문에 받을 사람을 알 수 없다는 이유로
-  공탁되었다. 이때 `litigationFinal`은 그 분쟁에 관한 소송의 판결이 확정된 날이고, 공탁일은 `paid`에 적지 않는다. -/
-  payeeDispute : Bool
-  /-- 받은 이자가, 회수불능 채권이어서 회수금을 원금에 먼저 충당하느라(시행령 제51조⑦) 총수입금액에서 빼 두었던 이자다. -/
+  /-- 받은 이자가, 앞선 과세기간의 총수입금액 계산에서 시행령 제51조⑦에 따라 회수금을 원금에 먼저 충당하여 빼 두었던 이자다
+  (그렇게 계산되었다는 사실이다. 채권이 회수불능이라는 평가는 말하지 않는다). -/
   interestSetAside : Bool
   /-- 이자를 가집행선고부 판결에 따른 강제집행의 배당으로 받았다. -/
   byProvisionalExec : Bool
@@ -83,7 +81,7 @@ structure World where
   principal : Option Won
   /-- 회수 당시까지 생긴 이자채권의 금액. -/
   interestClaim : Option Won
-  /-- 원리금 가운데 회수한 금액. -/
+  /-- 배당·변제로 회수한 금액(비용의 몫을 빼지 않은 금액). -/
   recovered : Option Won
   -- 평가적 원시 술어
   /-- `d`가 청산·등기·사용수익 가운데 가장 먼저다. -/
@@ -115,7 +113,6 @@ def World.base : World where
   depositForfeited := false
   claimDate := none
   litigationFinal := none
-  payeeDispute := false
   interestSetAside := false
   byProvisionalExec := false
   principal := none
@@ -144,11 +141,6 @@ inductive Ref (w : World) : Date → Prop
   | capitalReg (d p) (hi : w.item = .capital) (h : w.registered = some d) (hp : w.paid = some p) (hlt : d < p) :
       Ref w d
   | capitalFirst (d) (hi : w.item = .capital) (h : w.registered = some d) (hf : w.firstEvent d) : Ref w d
-  /-- [법리 payeeDisputeDeposit] 소유권 분쟁으로 보상금 채권의 귀속에 다툼이 있어 받을 사람을 알 수 없다는 이유로 수용보상금이
-  공탁되었으면, 그 분쟁의 판결이 확정된 때 양도소득이 실현 가능성이 높은 정도로 성숙·확정된다(2010두22597 s11·s13·s14,
-  같은 취지로 2010두9372를 인용). 현행 시행령 제162조① 제7호 단서("소유권에 관한 소송으로 보상금이 공탁된 경우에는 소유권 관련
-  소송 판결 확정일")와 같다. 공탁일은 대금 청산일로 보지 않는다. -/
-  | capitalDeposit (d) (hi : w.item = .capital) (hp : w.payeeDispute = true) (h : w.litigationFinal = some d) : Ref w d
   /-- 시행령 제48조 1호: 상품 등은 인도한 날. -/
   | goods (d) (hi : w.item = .goods) (h : w.delivered = some d) : Ref w d
   /-- 시행령 제48조 11호: 자산 매매는 청산일, 청산 전 등기·사용수익하면 그 날. -/
@@ -175,7 +167,7 @@ inductive Ref (w : World) : Date → Prop
   | interestNoDue (d) (hi : w.item = .loanInterest) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
   /-- 시행령 제45조 9의2호 단서의 뒷부분: 제51조⑦에 따라 총수입금액에서 뺐던 이자를 지급받는 경우에는 그 지급일.
   [법리 provisionalDividend] 가집행선고부 판결에 따라 배당받은 것도 그날 지급받은 것이다. 뒤에 판결이 취소되어 반환할 수 있어도
-  같다(2008두20871 s12·s13). 제51조⑦은 1999년 과세기간부터 있다. 다투어지지 않는 보통의 변제는 여기에 옮기지 않았다. -/
+  같다(2008두20871의 원심 a56이 말한 법리를 대법원이 s13에서 받아들였다). 제51조⑦은 1999년 과세기간부터 있다. 다투어지지 않는 보통의 변제는 여기에 옮기지 않았다. -/
   | provisionalDividend (d) (hi : w.item = .loanInterest) (hs : w.interestSetAside = true)
       (hx : w.byProvisionalExec = true) (h : w.received = some d) (hv : 19990101 ≤ d) : Ref w d
   /-- 시행령 제48조 10호: 어음 만기일. -/
@@ -219,7 +211,8 @@ def Attributed (w : World) : Prop := ∃ d, Ref w d ∧ InYear w d
 def NotAttributed (w : World) : Prop := (∃ d, Ref w d ∧ OutYear w d) ∨ w.uncollectible
 
 /-- [법리 principalFirst] 원리금 채권의 일부만 회수되고 나머지의 회수불능이 객관적으로 명백하면, 민법의 변제충당과 관계없이 회수금에서
-원금을 먼저 빼고 남는 금액 `n`만 이자소득이다(97누10369 s8, 91누3420. 원금에 못 미치면 이자소득이 없다). -/
+원금을 먼저 빼고 남는 금액 `n`의 한도에서만 이자소득이 있다(97누10369 s8. 원금에 못 미치면 이자소득이 없다는 부분은 91누3420도 같다).
+비용의 몫은 빼지 않으므로 `n`은 상한이다. -/
 def RealizedInterest (w : World) (n : Won) : Prop :=
   w.item = .loanInterest ∧ w.restUncollectible ∧ ∃ p r, w.principal = some p ∧ w.recovered = some r ∧ n = max 0 (r - p)
 

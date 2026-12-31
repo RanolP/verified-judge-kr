@@ -66,24 +66,33 @@ namespace I2
 /-!
 ## 쟁점 99마4857-2 — 보정용
 
-법원의 결론: 결론을 내지 않았거나 이 영역의 결론이 아니다
+법원의 결론: 채무자의 신청이 없으면 생활 상황 등을 이유로 압류명령을 취소할 수 없다
 [s20] 원문: "채무자의 신청이 없음에도 불구하고 채권자와 채무자의 생활 상황 등 기타의 사정을 고려하여 이 사건 압류명령의 일부를 취소한 조치는 위 민사소송법 규정에 관한 법리를 오해하여"
-
-**미증명** (rule_gap): 압류금지 범위의 변경(구 민사소송법 제579조의2)은 채무자의 신청이 있어야 한다는 쟁점이다. 법원은 신청이 없어 취소할 수 없다고 결론을 냈으나 규칙에 범위 변경 재판이 없고 결론 목록에도 맞는 것이 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "당시 이 사건 예금은 금 162,117,401원이 남아 있었다" -/
   f1 : w.kind = some .deposit
+  /-- [s20] 원문: "채권자와 채무자의 생활 상황 등 기타의 사정을 고려하여 이 사건 압류명령의 일부를 취소한" -/
+  f2 : w.modifiedForHardship = some true
+  /-- [s19] 원문: "그러한 취지의 집행법원에 대한 채무자의 신청이 있었던 흔적을 찾아볼 수 없다" -/
+  f3 : w.modRequested = some false
+
+theorem holding (w : World) (hf : Findings w) : ModifyBarred w := by
+  exact ⟨hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .deposit }
+    kind := some .deposit
+    modifiedForHardship := some true
+    modRequested := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

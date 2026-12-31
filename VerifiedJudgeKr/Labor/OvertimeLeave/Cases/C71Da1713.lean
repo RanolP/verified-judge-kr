@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
 # 대법원 1971-12-28 선고 71다1713 (임금등)
 
 원문: precedent-kr `민사/대법원/대법원_1971-12-28_71다1713.md` (sha256 `e928ccfeb1014b19…`).
+원심: 서울고등법원 1971-06-23 선고 70나2264, precedent-kr `민사/하급심/서울고등법원_1971-06-23_70나2264.md` (sha256 `1cd8e81b9e825d24…`).
 문장 대장: `docs/overt56/ledger/71다1713.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -35,21 +36,34 @@ namespace I2
 법원의 결론: 야간근로 가산임금을 지급해야 한다
 [s13] 원문: "원심이 원고에 대한 야간근로수당으로서 47.97불을 인정한 것은 기본임금을 제외한 가산금만의 산정액이므로 정당하고"
 
-**미증명** (rule_gap): 다툼은 야간근로수당을 줄 의무가 있는지가 아니라 그 금액(기본임금을 뺀 가산금만 산정한 것이 맞는지)이다. 규칙에는 야간근로수당의 금액이나 가산율이 없다. NightPremium은 이 다툼의 결론이 아니므로 증명하지 않았다.
+이 판결이 스스로 세운 법리로 증명함: night_surcharge_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원심이 원고에 대한 야간근로수당으로서 47.97불을 인정한 것" -/
   f1 : w.atNight = some true
+  /-- [원심 서울고등법원 1971-06-23 선고 70나2264 · a41] 원문: "320시간의 격일제 야간근로시간은 모두 117시간임을 인정할 수 있다"
+  상급심이 수긍함: [s13] "원심이 원고에 대한 야간근로수당으로서 47.97불을 인정한 것은 기본임금을 제외한 가산금만의 산정액이므로 정당하고" -/
+  f2 : w.nightHours = some 117
+  /-- [원심 서울고등법원 1971-06-23 선고 70나2264 · a42] 원문: "1시간당 0.82불(213.6불/260시간, 소수점 셋째자리 이하는 원고가 버림)"
+  상급심이 수긍함: [s13] "원심이 원고에 대한 야간근로수당으로서 47.97불을 인정한 것은 기본임금을 제외한 가산금만의 산정액이므로 정당하고" -/
+  f3 : w.hourlyWage100 = some 82
+
+theorem holding (w : World) (hf : Findings w) : NightSurcharge w 4797 := by
+  refine ⟨hf.f1, 117, 82, hf.f2, hf.f3, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    atNight := some true }
+    atNight := some true
+    nightHours := some 117
+    hourlyWage100 := some 82 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

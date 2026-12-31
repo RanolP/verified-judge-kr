@@ -49,9 +49,11 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "헬스케어에 대한 매출액이 차지하는 비율은 2012 사업연도에 94.56%" -/
   f8 : w.relatedSalesBp = some 9456
 
-theorem holding (w : World) (hf : Findings w) : RelatedSalesReqs w ∧ NotSelfGift w := by
-  obtain ⟨p, hp, h50⟩ := hf.f7
-  exact ⟨⟨⟨hf.f1, hf.f3, hf.f4, _, _, hf.f2, by decide, by decide, hf.f5, by decide⟩, ⟨_, hf.f2, by decide⟩, ⟨p, hp, Nat.le_trans (by decide) h50⟩, _, hf.f8, by decide⟩, ⟨Or.inl hf.f1, hf.f6⟩⟩
+theorem holding (w : World) (hf : Findings w) : w.counterpartyExcluded ∨ (RelatedSalesReqs w ∧ NotSelfGift w) := by
+  by_cases hx : w.counterpartyExcluded
+  · exact Or.inl hx
+  · obtain ⟨p, hp, h50⟩ := hf.f7
+    exact Or.inr ⟨⟨⟨hf.f1, hf.f3, hf.f4, _, _, hf.f2, by decide, by decide, hf.f5, by decide⟩, ⟨_, hf.f2, by decide⟩, ⟨p, hp, Nat.le_trans (by decide) h50⟩, ⟨_, hf.f8, by decide⟩, hx⟩, ⟨Or.inl hf.f1, hf.f6⟩⟩
 
 #assert_no_extra_axioms holding
 

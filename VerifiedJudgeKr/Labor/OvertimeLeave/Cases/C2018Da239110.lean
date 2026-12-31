@@ -35,8 +35,28 @@ namespace I2
 법원의 결론: 1년 근로에 따른 연차휴가권(또는 그 수당 청구권)이 생겼다
 [s37] 원문: "피고가 원고들에게 지급할 연차휴가수당은 통상임금을 기초로 산정하여야 한다"
 
-**미증명** (rule_gap): 연차휴가수당의 산정 기초(취업규칙 등에 정함이 없으면 통상임금, s34·s35)를 정하는 규칙이 없다. 산정 기준을 정하지 않았다는 사실(s36)을 담는 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: leave_pay_on_ordinary
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s36] 원문: "취업규칙 등에서 원고들에게 지급할 연차휴가수당의 산정 기준을 정하지 않았음" -/
+  f1 : w.leaveBasisSet = some false
+
+theorem holding (w : World) (hf : Findings w) : LeavePayOnOrdinary w := by
+  exact hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    leaveBasisSet := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

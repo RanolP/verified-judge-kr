@@ -117,8 +117,8 @@ inductive ExchangePurpose
 
 /-- 양도 뒤에 생긴 사정(사실). -/
 inductive LaterEvent
-  /-- 경매된 물건의 소유자(물상보증인)가 채무자의 파산 등으로 구상권을 행사할 수 없게 되었다. -/
-  | recourseLost
+  /-- 물상보증인이 담보로 준 물건의 채무자에게 파산이 선고되었다. 구상권을 행사할 수 없게 되었는지는 말하지 않는다. -/
+  | debtorBankrupt
   /-- 양도의 원인이 된 계약이 해제권의 행사로 해제되었다. -/
   | contractRescinded
   deriving Repr, DecidableEq
@@ -193,8 +193,6 @@ structure World where
   hardshipMove : Bool
   /-- 같은 자산에 관하여 이미 세금을 낸 소득의 종류. -/
   taxedAlready : Option TaxedIncome
-  /-- 화해에서 한쪽은 자산의 일부를 넘기고 다른 쪽은 나머지 청구를 포기했다(서로 양보). -/
-  mutualConcession : Bool
 
 /-! ## 법령 규칙 -/
 
@@ -298,11 +296,11 @@ def SeparateBuyback (w : World) : Prop :=
 /-- 양도 뒤의 사정이 양도소득세의 과세표준과 세액의 근거에 변동을 가져온다(국세기본법 제45조의2 제2항, 시행령 제25조의2).
 * 원인이 된 계약이 해제권의 행사로 해제되면 그렇다(시행령 제25조의2 제2호).
 * [법리 recourse_lost, 2020두53699 s13·s14, 85누968] 물상보증인의 구상권은 경매의 대가가 아니라 대위변제의 효과로 생기므로, 채무자의 파산 등으로
-  구상권을 행사할 수 없게 되어도 변동이 없다. -/
+  구상권을 행사할 수 없게 되어도 변동이 없다. 그러므로 파산이 선고되었으면 행사할 수 있는지와 관계없이 변동이 없다. -/
 def BasisMoved (w : World) : Prop :=
   match w.laterEvent with
   | some .contractRescinded => True
-  | some .recourseLost => False
+  | some .debtorBankrupt => False
   | none => False
 
 /-- [법리 own_exemption, 92누18191, 95누4599 s16·s18] 위자료로 받은 주택을 다시 판 것은 별개의 양도이고, 1세대 1주택 비과세 요건은 전 배우자와
@@ -316,12 +314,6 @@ def ResaleNotExempt (w : World) : Prop :=
 /-- [법리 separate_income, 83누665 s10·s11] 소득세법은 양도소득과 사업소득을 따로 나누어(구법 제4조 제1항 제1호·제3호) 각각 과세한다.
 같은 토지에 관하여 사업소득에 대한 종합소득세를 냈어도 그 토지의 양도소득이 두 번 과세되는 것은 아니다. -/
 def TaxedTwice (w : World) : Prop := w.taxedAlready = some .transferIncome
-
-/-- [법리 settlement, 98두199 s8] 서로 양보한 화해는 유상계약이다. 명의의 회복일 뿐이거나 실질이 무상이라는 특별한 사정이 없으면 화해에 의한
-자산의 이전은 유상양도다. -/
-def MutualSettlement (w : World) : Prop :=
-  w.form = some .settlement ∧ w.mutualConcession = true ∧
-    (¬ w.nameRecoveryOnly → ¬ w.substantivelyGratuitous → TransferMet w)
 
 /-- 모델을 만들 때의 바탕값. 사실이 아니다. -/
 def World.base : World where
@@ -358,6 +350,5 @@ def World.base : World where
   resoldOn := Option.none
   hardshipMove := false
   taxedAlready := Option.none
-  mutualConcession := false
 
 end VJK.PIT.Transfer

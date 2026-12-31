@@ -378,9 +378,10 @@
     },
     {
      "name": "f3",
-     "src": "s18",
-     "quote": "이 사건 각 자동차에 관한 자동차등록이 모두 직권으로 말소되었다",
-     "prop": "w.vehicleDeregistered = some true"
+     "src": "s33",
+     "quote": "이 사건 각 저당권 대상 자동차에 관한 자동차등록이 자동차관리법이 정한 사유와 절차에 따라 적법하게 직권으로 말소되었지만",
+     "prop": "w.vehicleDeregistered = some true",
+     "note": "말소가 적법했다는 것은 다투어지지 않았다(s22 \"적법하게 직권 말소된\"). 말소의 경위는 s16~s18"
     },
     {
      "name": "f4",

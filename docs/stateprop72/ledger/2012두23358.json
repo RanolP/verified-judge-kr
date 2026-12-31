@@ -161,36 +161,19 @@
     },
     {
      "name": "f2",
-     "src": "s15",
-     "quote": "행정재산인 이 사건 토지들",
-     "prop": "w.levier = some .entrustedAdmin",
-     "note": "피고가 그 관리를 위탁받은 사실은 s14."
-    },
-    {
-     "name": "f3",
      "src": "s14",
      "quote": "국토해양부장관과 피고는 구 철도기본법 제23조 제4항에 따라 철도자산의 효율적이고 체계적인 관리를 위하여 국토해양부장관이 피고에게 이 사건 토지들을 비롯한 철도자산의 관리를 위탁하는 내용의 이 사건 관리위탁 계약(을 제1호증)을 체결한 사실",
-     "prop": "w.railTrust = true"
-    },
-    {
-     "name": "f4",
-     "src": "s14",
-     "quote": "위 관리위탁 계약 제3조 제1항 카호에서 관리위탁 업무로서 국유재산법 제72조에 따른 변상금 징수 업무를 규정하고 있는 사실",
-     "prop": "w.trustCoversSurcharge = true"
+     "prop": "w.levier = some .entrustedAdmin"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "regime := .state\nlevier := some .entrustedAdmin\nrailTrust := true\ntrustCoversSurcharge := true",
-   "doctrines_used": [
-    "rail_trustee"
-   ],
+   "status": "unproved",
+   "model": "levier := some .entrustedAdmin",
+   "doctrines_used": [],
    "note": "관리위탁 계약이 변상금 징수 업무를 담고 있다는 사실(s14)은 있다. 토지의 귀속 쟁점은 옮기지 않았다.",
-   "same_case_doctrine": [
-    "rail_trustee"
-   ],
-   "goal": "RailTrusteeAuthorized w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩"
+   "same_case_doctrine": [],
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 행정재산의 관리를 위탁받은 피고에게 변상금 부과 권한이 있는지가 다툰 점이다. 국유재산법은 일반재산의 수탁자만 적는다. 이 판결은 구 철도산업발전기본법과 위탁계약에서 권한을 끌어냈는데 그 법은 이 영역 밖이다. levierEmpowered로 받으면 결론을 전제로 받는 것이다. 같은 날의 2012두26791도 같은 말을 하지만 두 판결 모두 그 사건 토지에 관해 여러 사정을 종합한 적용 문장(s15)이고, 대행 범위에서 관리청으로 본다는 조문(제19조 제3항)은 철도에 관한 법률의 적용에 관한 것이어서 국유재산법의 변상금까지 바로 끌어내지 못한다. 위탁 계약이 있으면 권한이 옮겨 간다고 규칙으로 적으면 다툰 결론을 옮긴 것이 된다."
   }
  ]
 }

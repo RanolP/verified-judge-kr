@@ -21,25 +21,34 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s11] 원문: "파기를 면할 수 없다"
-
-**미증명** (rule_gap): 빠진 규칙: 공급자와 독립된 사업자(캐디)의 대가를 대신 받아 전달한 돈의 배제. 그것이 다툼이었고(원심은 전달이라고 봄) 대법원은 원고의 용역 대가라고 판단했는데, 봉사료 항목에 구분 기재만 따지면 그 판단 없이 성립한다. 그 판단 자체는 곧 결론이라 전제로 받지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "정액의 봉사료를 회비에 가산하여 시설이용료와 함께 그 총액을 골프연습장 사용자로부터 일괄하여 납부받았고" -/
-  f1 : w.item = .tip
+  f1 : w.item = .collectedForWorkers
+  /-- [s9] 원문: "시설이용료와 봉사료를 구분하여 납부받지 않았던 사실" -/
+  f2 : w.billedApartFromPrice = some false
   /-- [s9] 원문: "그 영수증에는 봉사료를 별도로 기재하지 않는 사실이 인정되는바" -/
-  f2 : w.statedSeparately = some false
+  f3 : w.statedSeparately = some false
+
+theorem holding (w : World) (hf : Findings w) : Included w := by
+  simp only [Included, hf.f1]
+  refine ⟨?_, Or.inl ?_⟩
+  · intro h; have := h.2.1; simp [hf.f3] at this
+  · simp [SeparatelyCollected, hf.f2]
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .tip
+    item := .collectedForWorkers
+    billedApartFromPrice := some false
     statedSeparately := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,28 +21,37 @@ namespace I1
 
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
 [s16] 원문: "원고는 이 사건 거부처분 취소소송에서 그와 같은 주장을 새로이 할 수 있다고 할 것이다"
-
-**미증명** (rule_gap): 법원이 판단한 것은 감액경정청구 당시 주장하지 않은 사유(이월결손금의 채무면제이익 보전 충당)도 거부처분 취소소송에서 새로 주장할 수 있다는 점(심판 대상의 범위)이다. 규칙은 경정청구의 적법 요건만 담고 있고 소송에서의 주장 범위를 말하는 명제가 없다. 기한 내 신고 여부, 법정신고기한, 청구일을 적은 구절도 없어 제1항 요건도 끌어낼 수 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
+  /-- [s16] 원문: "원고는 이 사건 거부처분 취소소송에서" -/
+  f1 : w.refusalSuit = some true
+  /-- [s16] 원문: "감액경정청구를 할 당시에 이 사건 이월결손금을 이 사건 할인차금 중 12,263,948,087원의 채무면제이익의 보전에 충당하여 달라는 주장을 하지 않았더라도" -/
+  f2 : w.plea = some .notRaisedAtClaim
   /-- [s16] 원문: "원고가 2001 사업연도 법인세에 대한 감액경정청구를 할 당시에" -/
-  f1 : w.taxYear = some 2001
+  f3 : w.taxYear = some 2001
   /-- [s16] 원문: "원고가 2001 사업연도 법인세에 대한 감액경정청구를 할 당시에" -/
-  f2 : w.levy = .corporate
+  f4 : w.levy = .corporate
   /-- [s16] 원문: "원고가 2001 사업연도 법인세에 대한 감액경정청구를 할 당시에" -/
-  f3 : w.subject = .tax
+  f5 : w.subject = .tax
+
+theorem holding (w : World) (hf : Findings w) : PleaOpen w := by
+  exact ⟨hf.f1, Or.inl hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    refusalSuit := some true
+    plea := some .notRaisedAtClaim
     taxYear := some 2001
     levy := .corporate
     subject := .tax }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

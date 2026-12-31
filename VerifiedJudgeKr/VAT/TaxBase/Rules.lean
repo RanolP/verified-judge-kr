@@ -53,6 +53,20 @@ inductive Item
   | bondedImportBase
   /-- 특수관계자에게 공급한 대가와 시가의 차액. -/
   | gapToRelatedParty
+  /-- 고객이 점수(포인트)를 쓰고 그만큼 덜 낸 금액. 누가 언제 적립해 준 점수인지는 `accruedInFirstTrade`가 말한다. -/
+  | redeemedPoints
+  /-- 골프회원권 등 시설이용권을 넘기고 받은 대금 가운데 일정기간 뒤 발행회사에서 돌려받을 입회보증금에 상당하는 금액. -/
+  | depositPartOfMembershipPrice
+  /-- 공급받는 자가 낸 대금 가운데, 공급자의 부탁으로 수금을 대행한 제3자가 공급자와의 약정에 따라 가진 금액. -/
+  | keptByCollector
+  /-- 공급자가 이용객에게서 시설 이용료와 함께 받은, 그 시설에서 일하는 사람(캐디 등) 몫의 돈.
+  그 사람이 공급자의 종업원인지 독립한 사업자인지는 적지 않는다. -/
+  | collectedForWorkers
+  /-- 공급자가 부담금 등에 상당하는 금액을 판매대금에 덧붙여 받은 돈. 누가 낼 부담금인지는 `levyOwedBySupplier`가 말한다. -/
+  | levyAddedToPrice
+  /-- 임대하면서 미리 한꺼번에 받은 돈에서 다달이 떼어 내는 금액. 임대가 끝나면 남은 돈을 돌려주는지는
+  `refundedAtEnd`가 말한다. -/
+  | monthlyOffsetOfLumpSum
   deriving Repr, DecidableEq
 
 /-! ## 산정 방법 -/
@@ -65,6 +79,8 @@ inductive Setting
   | landWithBuilding
   /-- 특수관계자에게 토지 등을 낮은 대가로 또는 거저 빌려주어 시가를 정해야 한다. -/
   | relatedLease
+  /-- 특수관계자에게 부동산을 팔아(분양해) 시가를 정해야 한다. -/
+  | relatedSale
   deriving Repr, DecidableEq
 
 /-- 과세관청 또는 납세자가 쓴 산정 방법. -/
@@ -81,6 +97,8 @@ inductive Basis
   | buildingRentFormula
   /-- 감정평가법인의 감정가액. -/
   | appraisal
+  /-- 다른 거래(다른 점포의 분양, 전대차 등) 하나의 가격을 그대로 가져온 것. -/
+  | otherDealPrice
   deriving Repr, DecidableEq
 
 /-! ## 사실 -/
@@ -149,6 +167,23 @@ structure World where
   recordShownFalse : Prop
   /-- [평가] 조세 부담을 부당하게 감소시킬 것으로 인정되는, 시가보다 낮은 대가다(영 제52조 제1항, 2002-01-01 전에는 "현저하게 낮은"; 현행 법 제29조 제4항). -/
   unfairlyLow : Prop
+  -- 2027-01 규칙 추가에서 더한 사실
+  /-- 그 점수는 공급자 또는 공급자와 업무제휴를 맺은 사업자가 앞선(1차) 거래에서 고객에게 적립해 준 것이고, 그 약정에 따라
+  다음(2차) 거래의 결제대금에서 뺐다. 거래와 상관없이 준 점수면 `some false`. -/
+  accruedInFirstTrade : Option Bool := none
+  /-- 시설이용권을 넘긴 사람이 그것을 분양받거나 사들였던 사람이다(시설을 운영하는 발행회사가 아니다). -/
+  resoldByHolder : Option Bool := none
+  /-- 공급자와 공급받는 자가 그 금액을 대금에 넣어 값을 정했다. -/
+  agreedInPrice : Option Bool := none
+  /-- 그 부담금을 법령상 내야 하는 사람이 공급자다(`some true`) / 공급받는 자다(`some false`). -/
+  levyOwedBySupplier : Option Bool := none
+  /-- 임대가 끝나면 미리 받은 돈(의 남은 부분)을 돌려준다. -/
+  refundedAtEnd : Option Bool := none
+  /-- 가격을 가져온 다른 거래가 위치·구조·면적·용도·시기 또는 임차인이 지는 비용과 책임에서 문제된 거래와 다르다
+  (구체적인 차이가 있다는 인정). -/
+  otherDealDiffers : Option Bool := none
+  /-- 다른 거래의 가격을 가져오면서 그 차이를 반영해 고쳤다. 가격을 그대로 썼으면 `some false`. -/
+  differenceAdjusted : Option Bool := none
 
 /-- 뒤 개정 때문에 이 규칙이 결론을 모르는 부분. 값이 감춰져 있어 긍정도 부정도 증명되지 않는다(공리가 아니다).
 `amendment`는 그 개정의 공포번호다. 사건의 가정으로 받지 않는다. -/
@@ -192,6 +227,11 @@ def TipExcluded (w : World) : Prop :=
 def MileageRuleInForce (w : World) : Prop :=
   20180101 ≤ w.date
 
+/-- 구분해 대신 받은 돈: 거래상대방이 낼 돈을 대가와 구분해 받았다. [법리 `passThrough`]는 공공요금에 관한 것이고
+"그가 부담하는" 공공요금일 것과 "대가와 구분하여" 받을 것을 요구한다. 다른 돈에도 이 두 요건은 적어도 필요하다고 본다
+(포함 여부의 원칙은 영 제48조 제1항: 명목 여하에 불구하고 대가관계에 있는 모든 금전적 가치). -/
+def SeparatelyCollected (w : World) : Prop := w.billedApartFromPrice = some true
+
 /-- 다툼이 된 금액을 과세표준(공급가액)에 넣는다. 각 갈래의 근거:
 * 약정한 값: 법 제13조 제1항 제1호, 영 제48조 제1항(명목 여하에 불구하고).
   공급자가 그 값에서 따로 쓴 비용(경품 등)은 빼지 않는다: 비용 공제 규정이 없고, 장려금 등은
@@ -206,7 +246,19 @@ def MileageRuleInForce (w : World) : Prop :=
 * 할인 회수 [법리 `clawback`], 공공요금 [법리 `passThrough`].
 * 수입 과세표준: 영 제48조 제7항(→ 제8항). 2001-01-01 시행 대통령령 17041호부터 세관장의 징수를 요건으로 한다.
 * 특수관계 저가 공급의 차액: 부당하게 낮은 대가면 시가가 과세표준이다(법 제13조 제1항 제3호).
-* 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호). -/
+* 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호).
+* 점수를 써서 덜 낸 금액 [법리 `pointDiscount`]: 1차 거래에서 적립해 준 점수면 에누리액이다. 2018-01-01부터의 공급에는
+  쓰지 않는다(법률 15223호의 제3자적립 마일리지). 그 밖의 점수(복지포인트 등)는 이 규칙이 정하지 않는다.
+* 회원권 대금 속 입회보증금 [법리 `membershipResale`]: 분양받거나 양수한 자가 다시 넘기면 대금 총액이 과세표준이다.
+  발행회사가 받는 입회보증금은 정하지 않는다.
+* 수금 대행자가 가진 금액 [법리 `collectorFee`]: 대금에 넣어 값을 정했으면 공급자가 받을 대가다. 대행자가 가진 것은 공급자가
+  수금 용역의 값을 치른 것이다. 대금에 넣지 않은 돈은 정하지 않는다.
+* 일하는 사람 몫의 돈: 영 제48조 제1항이 원칙이다. 봉사료 제외(`TipExcluded`)도, 구분해 대신 받은 것(`SeparatelyCollected`)도
+  아니면 넣는다. 구분해 받았으면 넣지 않는다는 뜻이 아니라 넣는다고 말하지 않는 것이어서, 그때는 정하지 않는다.
+* 덧붙여 받은 부담금: [법리 `passThrough`]의 예외는 상대방이 낼 돈을 대신 받은 때다. 공급자 자신이 낼 부담금이면 영 제48조
+  제1항에 따라 넣는다. 상대방이 낼 부담금은 정하지 않는다.
+* 한꺼번에 받은 돈에서 다달이 떼는 금액: 돌려주지 않으면 전세금·임대보증금이 아니어서 영 제49조의2 제1항(건설비 상당액을
+  보증금으로 보지 않는 후문 포함)이 아니라 법 제13조 제1항 제1호에 따른다. 돌려주는 돈은 정하지 않는다. -/
 def Included (w : World) : Prop :=
   match w.item with
   | .agreedPrice => True
@@ -224,8 +276,20 @@ def Included (w : World) : Prop :=
   | .bondedImportBase =>
       ¬ (w.recipientImports = some true ∧ (w.date < 20010101 ∨ w.customsCollected = some true))
   | .gapToRelatedParty => w.unfairlyLow
+  | .redeemedPoints =>
+      ¬ (w.accruedInFirstTrade = some true ∧ w.date < 20180101) ∧ Undetermined "점수" w
+  | .depositPartOfMembershipPrice => w.resoldByHolder = some true ∨ Undetermined "입회보증금" w
+  | .keptByCollector => w.agreedInPrice = some true ∨ Undetermined "수금 대행" w
+  | .collectedForWorkers => ¬ TipExcluded w ∧ (¬ SeparatelyCollected w ∨ Undetermined "대신 받은 돈" w)
+  | .levyAddedToPrice => w.levyOwedBySupplier = some true ∨ Undetermined "부담금" w
+  | .monthlyOffsetOfLumpSum => w.refundedAtEnd = some false ∨ Undetermined "보증금" w
 
 /-! ## 산정 방법이 허용되는가 -/
+
+/-- 다른 거래의 가격을 시가로 쓸 여지가 있다(필요조건): 조건이 다른데도 차이를 반영하지 않은 것이 아니어야 한다.
+이것만으로 시가가 된다고 말하지는 않는다. -/
+def OtherDealUsable (w : World) : Prop :=
+  ¬ (w.otherDealDiffers = some true ∧ w.differenceAdjusted = some false) ∧ Undetermined "다른 거래의 가격" w
 
 /-- * 금전 외 대가: 공급한 것의 시가(법 제13조 제1항 제2호). 2012-02-02부터(대통령령 23595호, 영 제50조 제1항
   제2호) 공급한 것의 거래가격이 없으면 대가로 받은 것의 가격도 시가다. 그 다음 순위의 산식·감정가(제3호)는 옮기지 않았다. [법리 `constructionValue`] 대가를 금전 외로 받은
@@ -236,7 +300,10 @@ def Included (w : World) : Prop :=
 * 특수관계 임대: 시가는 정상거래에서 형성되는 가격이다(영 제50조 제1항, 제52조).
   [법리 `appraisalFallback`] 그런 거래 실례가 없으면 위치·환경 등을 참작해 객관적이고 합리적인 방법으로 산정한
   감정가액도 시가로 볼 수 있다.
-  [법리 `rentFormula`] 건물 임대료에 비례하는 산식은 그 가격을 구하는 합리적 방법이 아니다. -/
+  [법리 `rentFormula`] 건물 임대료에 비례하는 산식은 그 가격을 구하는 합리적 방법이 아니다.
+* 다른 거래의 가격(특수관계 임대·매매): [법리 `otherDeal`] 시가는 위치·용도·면적·이용상황 등을 참작해 정한다. 조건이 다른
+  거래의 가격을 그 차이를 전혀 반영하지 않고 그대로 쓰면 허용되지 않는다. 차이가 없거나 반영했으면 시가로 볼 수 있는지는
+  정하지 않는다(다른 요건이 남는다). -/
 def MethodAllowed (w : World) : Prop :=
   match w.setting with
   | .nonMoneyConsideration =>
@@ -249,7 +316,11 @@ def MethodAllowed (w : World) : Prop :=
   | .relatedLease =>
       w.basis = .suppliedValue ∨
       (w.basis = .appraisal ∧ w.noComparable ∧ w.appraisalUsedLocalFactors = some true ∧
-        w.appraisalReasonable)
+        w.appraisalReasonable) ∨
+      (w.basis = .otherDealPrice ∧ OtherDealUsable w)
+  | .relatedSale =>
+      w.basis = .suppliedValue ∨ (w.basis = .otherDealPrice ∧ OtherDealUsable w) ∨
+      (w.basis ≠ .suppliedValue ∧ w.basis ≠ .otherDealPrice ∧ Undetermined "특수관계 매매" w)
 
 /-- 가정의 무모순 확인에 쓰는 바탕 모델. -/
 def World.base : World where

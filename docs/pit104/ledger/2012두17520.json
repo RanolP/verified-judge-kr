@@ -393,22 +393,40 @@
       "how": "undisturbed",
       "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "이 사건 양도주식은 구 소득세법 제104조 제1항 제4호 (나)목에 의한 중소기업의 주식에 해당하여",
-     "prop": "w.sme"
+     "name": "f4",
+     "src": "b14",
+     "quote": "중소기업으로 있다가 2004년부터 중소기업 기준을 초과하여",
+     "prop": "w.smeOutgrownYear = some 2004",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
+    },
+    {
+     "name": "f5",
+     "src": "b17",
+     "quote": "2007년 귀속 양도소득세를 신고·납부하였다",
+     "prop": "w.shareYear = some 2007",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
+     }
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "처분이 적용한 세율 구분(주식 일반세율)은 제1심에서 채웠다. 다툼은 중소기업 유예기간 중의 기업이 중소기업을 흡수합병하면 유예가 실효되는지이고, 이것이 곧 sme의 당부다(s9~s12). 구 중소기업기본법 제2조 제3항·시행령 제9조 제1호의 유예·실효 규칙이 없으므로, 판단 전제 sme 하나로 ¬ ShareGeneral w를 세우는 증명은 결론을 전제로 받는 것이라 하지 않았다.",
-   "model": "lawBefore := some 8825\nsme := True\napplied := .shareGeneral",
-   "note": "a1은 원심 판단(s11)이고 s12가 수긍하였다. 원심은 100분의 10의 세율이 적용되어야 한다고 하였고 피고들의 상고가 기각되었으므로 결론은 unlawful로 적었으나, 처분의 내용을 말하는 구절은 없다. f1은 참조조문(m1)의 표기이고 같은 표기가 법령 문장 s8에도 있다. 발행법인이 '주식회사 네오위즈'라는 것만으로 내국법인 주식(asset = .domesticShare)이라고 옮기지는 않았다.",
-   "same_case_doctrine": []
+   "assessments": [],
+   "status": "proved",
+   "model": "lawBefore := some 8825\napplied := .shareGeneral\nsmeOutgrownYear := some 2004\nshareYear := some 2007",
+   "note": "직전 사업연도(2006년) 종료일 현재 유예기간(2005~2007년) 안이라는 것이다. 2006. 12. 27. 흡수합병(b34)은 규칙이 유예를 끊는 사유로 보지 않는다(이 판결의 법리).",
+   "same_case_doctrine": [
+    "grace_not_lost_by_merger"
+   ],
+   "goal": "GraceLowRate w",
+   "proof": "exact ⟨2004, 2007, hf.f4, hf.f5, by decide, by decide, by decide, by decide⟩",
+   "doctrines_used": [
+    "grace_not_lost_by_merger"
+   ]
   }
  ],
  "lower_sources": [

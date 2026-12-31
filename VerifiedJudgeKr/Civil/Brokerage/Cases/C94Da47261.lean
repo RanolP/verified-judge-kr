@@ -65,8 +65,8 @@ structure Findings (w : World) : Prop where
   f3 : w.poolCoversIntent = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ IntentDefense w := by
-  rintro (h | ⟨_, h, _⟩)
-  · exact h.1 hf.f1
+  rintro ⟨_, _, h | ⟨h, _⟩⟩
+  · exact h
   · rw [hf.f3] at h; cases h
 
 #assert_no_extra_axioms holding
