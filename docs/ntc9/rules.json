@@ -9,7 +9,10 @@
  "goals": {
   "unlawful": [
    "Defective w",
-   "Omitted w"
+   "Omitted w",
+   "LateSupplyUncured w",
+   "DueDateImproper w",
+   "NoDisposition w"
   ],
   "lawful": [
    "Stated w",
@@ -22,7 +25,8 @@
    "BasisByTotals w",
    "PerPersonSpecified w",
    "NotDisputable w",
-   "NotInherited w"
+   "NotInherited w",
+   "ReductionNoticeOk w"
   ],
   "undetermined": []
  },
@@ -37,7 +41,10 @@
   "NotDisputable w",
   "NotInherited w",
   "OmissionNotVoid w .basis",
-  "Omitted w"
+  "Omitted w",
+  "LateSupplyUncured w",
+  "DueDateImproper w",
+  "ReductionNoticeOk w"
  ],
  "conclusion_ko": {
   "unlawful": "고지의 하자 때문에 처분이 위법하다",
@@ -65,7 +72,11 @@
   "PerPersonSpecified",
   "NotDisputable",
   "NotInherited",
-  "BasisOmissible"
+  "BasisOmissible",
+  "LateSupplyUncured",
+  "DueDateImproper",
+  "NoDisposition",
+  "ReductionNoticeOk"
  ],
  "doctrines": {
   "per_person_heirs": {
@@ -150,10 +161,42 @@
    "sources": [
     "2001두1543"
    ]
+  },
+  "late_supply": {
+   "text": "세액산출근거가 빠진 고지의 하자는 항고소송이 계속 중인 단계의 보정통지로 치유되지 않는다",
+   "sources": [
+    "83누404",
+    "84누333",
+    "83누393",
+    "82누420"
+   ]
+  },
+  "individual_notice": {
+   "text": "연대납세의무자라도 각자에게 고지해야 하고, 고지서에 이름이 없어 누구인지 알 수 없는 사람에게는 과세처분이 없다(상속세의 대표 통지 제외)",
+   "sources": [
+    "94누2077",
+    "85누81",
+    "88누11"
+   ]
+  },
+  "donor_notice": {
+   "text": "증여자의 증여세 연대납세의무는 국세징수법 제9조의 납세고지가 있어야 확정되고, 상속세법 시행령 제39조의 납부통지만으로는 과세처분이 없다",
+   "sources": [
+    "88누2120",
+    "88누3741",
+    "89누4871"
+   ]
+  },
+  "reduction_notice": {
+   "text": "당초 고지서에 필요한 사항을 빠짐없이 적어 고지했으면 감액경정결정은 납세고지서가 아닌 서면으로 알려도 통지방법이 위법하지 않다",
+   "sources": [
+    "97누18479"
+   ]
   }
  },
  "statutes": [
   "data/statutes/국세징수법/법률/제9조/ (1975-01-01 ~ 2020-12-31)",
+  "legalize-kr kr/국세징수법/법률.md 제11조 (1975-01-01 시행 전부개정 법률 제2680호부터 2020-12-31까지. 납부기한은 고지하는 날부터 15일 또는 30일 내로 지정)",
   "data/statutes/국세징수법/법률/제6조/ (2021-01-01 ~)",
   "legalize-kr kr/소득세법/시행령.md 제183조 (1975-01-01 시행, 대통령령 7458, 1995-12-31까지 같은 문언)",
   "legalize-kr kr/소득세법/시행령.md 제177조 (1996-01-01 시행, 대통령령 14467부터)",

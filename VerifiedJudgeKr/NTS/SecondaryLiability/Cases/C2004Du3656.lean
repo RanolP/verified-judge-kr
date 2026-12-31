@@ -112,10 +112,8 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: law_at_accrual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
-  /-- [s33] 원문: "구 국세기본법(1998. 12. 28. 법률 제5579호로 개정된 것, 이하 ‘개정 국세기본법’이라 한다)" -/
-  f1 : w.lawBefore = none
   /-- [s33] 원문: "납세고지서에 의하여 지정한 납기일인 1999. 7. 15." -/
   f2 : w.primaryDue = 19990715
   /-- [s13] 원문: "이 사건 각 부가가치세 납세의무 성립일인 1997. 12. 31. 및 1998. 6. 30. 현재" -/
@@ -146,10 +144,16 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShareCapped
       · exact absurd h.symm hne
       · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))
   have hT : ThresholdMet w 6500 := by
-    refine Or.inl ⟨?_, by decide⟩
-    simp only [Thr51, hf.f1]
-    rcases hf.f3 with h | h <;> simp [h]
-  refine ⟨by simp [CapLaw, hf.f1, hf.f2], Or.inl hf.f4, ?_⟩
+    cases hl : w.lawBefore with
+    | none =>
+      rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h
+      · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
+      · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
+    | some n =>
+      rcases Nat.lt_or_ge 8139 n with h | h
+      · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
+      · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
+  refine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f4, ?_⟩
   rcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h
   · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
     intro x hx
@@ -175,7 +179,7 @@ def model : World :=
     holders := [{ rel := .self, bp := 3500, status := .registered }, { rel := .spouse, bp := 3000, status := .registered }, { rel := .affinity 2, bp := 3500, status := .registered }] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

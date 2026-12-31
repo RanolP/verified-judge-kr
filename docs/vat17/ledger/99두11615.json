@@ -91,15 +91,52 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "원고의 면세사업인 의료업과 과세사업인 주차장업에 공통으로 사용되어",
-     "prop": "Use.common ∈ w.usedFor"
+     "quote": "과세사업인 주차장업",
+     "prop": "w.runsTaxable = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "원고의 면세사업인 의료업",
+     "prop": "w.runsExempt = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "주차장업에 대한 공급가액과 의료업에 대한 수입금액의 합계액 중 의료업에 대한 수입금액이 차지하는 비율",
+     "prop": "w.bothSupplied = some true",
+     "note": "두 사업의 공급가액이 모두 있어 그 비율을 냈다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "의료업에 대한 수입금액이 차지하는 비율에 따라 공통매입세액을 안분하여 계산하여야 한다고 판단함",
+     "prop": "w.appliedBase = some .supply",
+     "note": "원심이 적용한 기준이 무엇인지만 옮겼다. 그것이 맞는지는 규칙이 정한다."
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "prop": "w.unitExemptUnder5 = none"
     }
    ],
-   "model": "usedFor := [Use.common]",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 공통매입세액 중 면세분을 어떤 비율(총공급가액 비율 / 유료·무료 주차 환산액 비율)로 안분하는가이다. 규칙은 안분 산식(시행령 제61조)을 담지 않는다. 면세사업에 쓰였다는 것만으로 결론을 증명하면 다툼과 무관한 증명이 된다.",
-   "same_case_doctrine": []
+   "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nbothSupplied := some true\nappliedBase := some .supply",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "공통으로 사용되어 실지귀속을 구분할 수 없는 공통매입세액에 해당하므로",
+     "prop": "w.indivisible"
+    }
+   ],
+   "goal": "ApportionedBy w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [SmallExemptShare, hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
+   "doctrines_used": [
+    "apportion_decree"
+   ],
+   "note": "다툰 점은 유료·무료 주차분의 비율로 안분할지다. 규칙은 두 사업의 공급가액이 있으면 총공급가액 기준이라고 한다."
   }
  ]
 }

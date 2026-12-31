@@ -107,26 +107,38 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한 것",
-     "prop": "w.item = .lossClaim"
+     "quote": "피고가 이를 손금불산입한 것",
+     "prop": "w.disp = false"
     },
     {
      "name": "f2",
      "src": "s8",
-     "quote": "피고가 이를 손금불산입한 것",
-     "prop": "w.disp = false"
+     "quote": "허위의 자산을 계상한 다음 1980.부터 1990.까지 이에 대한 인정이자를 가산하여 온 것",
+     "prop": "∃ e, w.errorName = some e ∧ 1980 ≤ e ∧ e ≤ 1990"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한 것",
+     "prop": "w.yName = some 1998"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s13",
     "quote": "1998 사업년도의 손금에 산입할 것이 아니라"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "전기오류수정손익은 기업회계를 배제하는 규칙(구 시행령 제37조의2①5호)과 가공채권 정리손실의 귀속 규칙이 없다. 1998 사업연도의 기간도 없다.",
-   "model": "item := .lossClaim\ndisp := false",
-   "same_case_doctrine": []
+   "model": "disp := false\nerrorName := some 1980\nyName := some 1998",
+   "same_case_doctrine": [
+    "priorError"
+   ],
+   "goal": "UpheldX w",
+   "proof": "obtain ⟨e, he, _, h2⟩ := hf.f2\nexact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)))⟩",
+   "doctrines_used": [
+    "priorError"
+   ],
+   "note": "기업회계를 배제하는 조문은 구 시행령 제37조의2①5호다. 가공의 채권이라는 것은 원심 인정이다."
   }
  ]
 }

@@ -263,7 +263,9 @@
    "old_expect": "lawful",
    "old_note": "대법원은 증여자인 특수관계법인이 주주와 별개의 법적 주체이므로 수혜법인과 특수관계법인에 대한 지분율이 동일한 범위에서도 자기증여가 성립하지 않고 해당 이익이 과세대상에서 제외되지 않는다고 하였다. 세후영업이익 기준 계산(가공이익), 미실현이익 과세·이중과세, 정상거래비율 30% 단일비율에 관한 시행령 위헌·위법 주장과 과세형평 주장을 배척한 원심을 수긍하여",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "corp_not_holder"
+   ],
    "conclusion": {
     "src": "s24",
     "quote": "원심의 결론은 정당"
@@ -274,14 +276,23 @@
      "src": "s11",
      "quote": "구 상증세법 제45조의3 제1항에 따른 이익을 증여받았다고 보아",
      "prop": "w.basis = some .relatedSales"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "제34조의2(이하 ‘이 사건 시행령규정’이라 한다) 제1항이 정한 지배주주이다",
+     "prop": "w.takerIsHolder = some true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 수혜법인·특수관계법인 지분이 겹치면 자기증여로서 제외되는지, 시행령의 계산방법이 위헌·위법인지다. 증여자가 별개의 법적 주체라는 법리에서 결론이 바로 나와 원자 사실에서 끌어낼 요건이 없다.",
-   "model": "basis := some .relatedSales",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .relatedSales\ntakerIsHolder := some true",
+   "same_case_doctrine": [
+    "corp_not_holder"
+   ],
+   "goal": "NotSelfGift w",
+   "proof": "exact ⟨Or.inl hf.f1, hf.f2⟩",
+   "note": "자기증여라는 다툼에만 답한다. 시행령의 계산방법(가공이익·미실현이익·이중과세·정상거래비율)이 유효하다는 다툼은 목표에 없다. 법리는 2017두52795·2020두52214(2022. 11. 10.)에 먼저 나온다."
   }
  ]
 }

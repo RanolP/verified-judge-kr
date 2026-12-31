@@ -19,27 +19,35 @@ namespace I1
 /-!
 ## 쟁점 2007두21853-1 — 검증용(사후 검증)
 
-법원의 결론: 규칙이 다루지 않는 결론
+법원의 결론: 무단점용의 변상금은 감면하기 전의 점용료를 바탕으로 세고 감면하지 않는다
 [s16] 원문: "도로점용료가 감면되는 자에 대해서는 무단점용에 따른 변상금을 산정할 때에도 감면된 도로점용료를 기준으로 하여야 한다는 원고의 주장을 배척한 것은 정당하고"
 
-**미증명** (rule_gap): 변상금의 바탕이 되는 점용료가 감면하기 전의 점용료라는 법리(s15)가 규칙에 없다. properFee는 정당한 점용료의 금액만 담아 감면 전후를 가리지 못하고, 판결문에 금액도 없다.
+이 판결이 스스로 세운 법리로 증명함: unreduced_fee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 도로법" -/
   f1 : w.regime = .road
-  /-- [s9] 원문: "이 사건 처분서에서도 처분의 근거 법령, 불복에 관한 사항, 점용내역, 지번, 납부금액, 납부기한, 산출근거, 지목 등 변상금 부과와 관련한 가능한 모든 사항을 적시하였던 점" -/
-  f3 : w.basisShown = some true
+  /-- [s12] 원문: "이 사건 변상금부과처분의 대상이 된 도로점용부분" -/
+  f2 : w.act = some .levySurcharge
+  /-- [s12] 원문: "적법한 점용허가가 없었다고 인정한 것은 정당하다" -/
+  f3 : w.permit = some .never
+
+theorem holding (w : World) (hf : Findings w) : FeeReductionBarred w := by
+  exact ⟨hf.f1, hf.f2, by simp [Unpermitted, hf.f3]⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     regime := .road
-    basisShown := some true }
+    act := some .levySurcharge
+    permit := some .never }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

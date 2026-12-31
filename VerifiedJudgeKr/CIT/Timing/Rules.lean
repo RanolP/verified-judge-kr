@@ -46,6 +46,59 @@ inductive Item
   | other
   deriving Repr, DecidableEq
 
+/-- 후불 임대료(만료 때 이전받는 건물)를 처분이 익금에 넣은 방식(사실). -/
+inductive RentIncluded
+  /-- 만료 시의 건물 시가를 전체 임대차기간 중 그 사업연도의 비율로 안분한 금액. -/
+  | endValueProrated
+  /-- 만료 시의 건물 시가를 현재가치로 할인해 안분한 금액. -/
+  | endValueDiscounted
+  /-- 건물의 신축가액을 안분한 금액. -/
+  | buildCostProrated
+  deriving Repr, DecidableEq
+
+/-- 특정한 판매에 들어간 비용(사실). -/
+inductive SaleCost
+  /-- 상품으로 판 부동산의 매입가액. -/
+  | realEstatePrice
+  /-- 판매계약이 있어야 지급되고 판매단가나 받은 계약금으로 액수가 정해지는 판매원 수수료. -/
+  | commission
+  deriving Repr, DecidableEq
+
+/-- 연불 매입에서 매매대금을 정한 방법(사실). -/
+inductive PriceTerm
+  /-- 계약서에 금액을 적었다. -/
+  | amount
+  /-- 계약일을 기준으로 한 감정가액을 매매대금으로 하기로 했다. -/
+  | appraisalAtContract
+  deriving Repr, DecidableEq
+
+/-- 부채의 장부가액을 줄인 근거(사실). -/
+inductive Markdown
+  /-- 기업회계기준에 따른 현재가치 평가. -/
+  | gaapPresentValue
+  /-- 법 제42조 제1항 단서가 드는 평가. -/
+  | listed
+  deriving Repr, DecidableEq
+
+/-- 계약이 해제된 사정(사실). -/
+inductive CancelGround
+  /-- 상대방이 대금 지급 등 계약상 의무를 이행하지 않았다(해제권의 행사). -/
+  | breach
+  /-- 계약 성립 뒤 생긴 부득이한 사유. -/
+  | unavoidable
+  /-- 그 밖의 합의해제. -/
+  | agreed
+  deriving Repr, DecidableEq
+
+/-- 해제된 계약의 종류(사실). -/
+inductive CancelContract
+  /-- 아파트·상가 등의 분양계약. -/
+  | presale
+  /-- 경상적·반복적으로 해제가 생기는 상품판매계약. -/
+  | routineGoods
+  | other
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   /-- 문제된 사업연도의 개시일. -/
@@ -113,6 +166,78 @@ structure World where
   uncollectible : Prop
   /-- 후발적 사유(해제, 사업상 정당한 사유의 감액 등)로 그 소득이 실현되지 않는 것으로 확정되었다. -/
   unrealized : Prop
+  -- 2027-01 규칙 추가에서 더한 원자 사실. 기본값은 모름(판결문이 말하지 않음)이다.
+  /-- 문제된 사업연도의 이름: "1998 사업연도"의 연도 또는 "제100기"의 기수. 기간이 아니다. -/
+  yName : Option Nat
+  /-- 익금·손금·자산을 처음에 잘못 계상한 사업연도의 이름(`yName`과 같은 방식의 이름). -/
+  errorName : Option Nat
+  /-- 임차인이 빌린 토지에 건물을 신축해 쓰다가 임대차기간이 끝나면 그 소유권을 임대인에게 무상으로 이전하기로 한 임대차다. -/
+  groundLease : Bool
+  /-- 만료 때까지의 임대차기간(후불 임대료의 지급기간)이 1년을 넘는다. -/
+  rentTermOverYear : Bool
+  /-- 처분이 후불 임대료를 익금에 넣은 방식. -/
+  rentIncluded : Option RentIncluded
+  /-- 특정한 판매에 들어간 비용이면 그 종류. -/
+  saleCost : Option SaleCost
+  /-- 그 판매의 매출이 이 사업연도의 익금으로 잡혔으면 `some true`, 인도 전이라 아직 매출로 잡히지 않았으면 `some false`. -/
+  saleRevenueIn : Option Bool
+  /-- 할부판매한 대금의 회수기일이 이 사업연도에 오지 않았다. -/
+  installmentNotDue : Bool
+  /-- 매입 계약에서 확정된 매입가액(원). -/
+  priceFixed : Option Nat
+  /-- 선급금을 준 상품을 공급받지 못했다. -/
+  notSupplied : Bool
+  /-- 사업연도 말의 재고여서 인도하지 않은 제품이다. -/
+  endStock : Bool
+  /-- 거래처와 제품의 종류·규격·수량을 정하지 않아, 출하요구가 있어야 제품이 특정된다. -/
+  unspecified : Bool
+  /-- 피합병법인의 주주로서 가지고 있던 주식에 갈음해 합병법인의 주식을 받았다. -/
+  mergerSwap : Bool
+  /-- 합병구주의 취득가액(원). -/
+  swapOldCost : Option Nat
+  /-- 받은 합병신주의 수. -/
+  swapShares : Option Nat
+  /-- 합병신주의 1주당 시가(원). -/
+  swapPrice : Option Nat
+  /-- 지급할 액수가 정해진 날(임금 인상 등). -/
+  amountFixedOn : Option Date
+  /-- 대금 지급이 장래의 조건에 달린 권리에서, 그 사업연도 안에 조건이 이루어졌는지. -/
+  conditionMet : Option Bool
+  /-- 기업회계에서 비용·부채로 잡았으나 세무조정에서 손금불산입(유보)한 부채다. -/
+  retainedLiability : Bool
+  /-- 그 부채가 이 사업연도에 한 사업양도로 장부에서 없어졌다. -/
+  goneByTransfer : Bool
+  /-- 사채할인발행차금 가운데 이 사업연도 이후로 안분할 금액이다. -/
+  bondDiscountIn : Bool
+  /-- 상환한 부채의 장부가액을 상환 전에 줄인 근거. -/
+  markdown : Option Markdown
+  /-- 상환 때까지 상각하지 않고 남은 평가차액(원). -/
+  markdownLeft : Option Nat
+  /-- 그 부채를 이 사업연도에 상환했다. -/
+  repaidIn : Bool
+  /-- 배당한 회사가 유동화전문회사다. -/
+  spcPayer : Bool
+  /-- 자산유동화계획·정관이 유동화증권의 원리금을 모두 상환한 뒤에 배당금을 지급하도록 정했다. -/
+  payReserved : Bool
+  /-- 배당을 받을 자가 법인세를 내는 법인이다. -/
+  corpReceiver : Bool
+  /-- 주식을 연불조건으로 사면서 매매대금을 정한 방법. -/
+  priceTerm : Option PriceTerm
+  /-- 매매대금과 따로, 나중에 낼 대금에 일정률의 이자를 붙여 지급하기로 약정했다. -/
+  separateInterest : Bool
+  /-- 이 사업연도의 기간에 대한 그 약정 이자를 실제로 지급했다. -/
+  interestPaidIn : Bool
+  /-- 계약이 해제된 사정. -/
+  cancelGround : Option CancelGround
+  /-- 해제된 계약의 종류. -/
+  cancelContract : Option CancelContract
+  /-- 다른 사업연도의 것인데 이 사업연도 익금에 넣은 금액(원). -/
+  wrongYearIncome : Option Nat
+  /-- 다른 사업연도의 것인데 이 사업연도 손금에 넣은 금액(원). -/
+  wrongYearCost : Option Nat
+  /-- [평가] 경상적·반복적 상품판매계약의 해제를, 기업회계의 기준이나 관행에 따라 해제일이 속한 사업연도에서 차감하는 방식으로
+  신고해 왔다. -/
+  cancelYearPractice : Prop
 
 def World.base : World where
   yStart := none
@@ -147,6 +272,41 @@ def World.base : World where
   progressUnknown := True
   uncollectible := True
   unrealized := True
+  yName := none
+  errorName := none
+  groundLease := false
+  rentTermOverYear := false
+  rentIncluded := none
+  saleCost := none
+  saleRevenueIn := none
+  installmentNotDue := false
+  priceFixed := none
+  notSupplied := false
+  endStock := false
+  unspecified := false
+  mergerSwap := false
+  swapOldCost := none
+  swapShares := none
+  swapPrice := none
+  amountFixedOn := none
+  conditionMet := none
+  retainedLiability := false
+  goneByTransfer := false
+  bondDiscountIn := false
+  markdown := none
+  markdownLeft := none
+  repaidIn := false
+  spcPayer := false
+  payReserved := false
+  corpReceiver := false
+  priceTerm := none
+  separateInterest := false
+  interestPaidIn := false
+  cancelGround := none
+  cancelContract := none
+  wrongYearIncome := none
+  wrongYearCost := none
+  cancelYearPractice := True
 
 /-! ## 사업연도 -/
 
@@ -260,5 +420,116 @@ def Upheld (w : World) : Prop := (w.disp = true ∧ Attributed w) ∨ (w.disp = 
 
 /-- 처분이 전제한 귀속이 틀리다. -/
 def Struck (w : World) : Prop := (w.disp = true ∧ NotAttributed w) ∨ (w.disp = false ∧ Attributed w)
+
+/-! ## 2027-01 규칙 추가: 기준일의 날짜 없이 정해지는 귀속
+
+위 `Ref`는 기준일의 날짜와 사업연도의 기간이 모두 있어야 쓸 수 있다. 여기서는 판결문이 "그 사업연도에 …했다"라고 직접 말하는 사실이나
+사업연도의 이름만으로 정해지는 규칙을 더한다. 위의 정의는 바꾸지 않았다. -/
+
+/-- 사업연도 이름이 `a` 이상 `b` 이하의 연도다. -/
+def NameIn (w : World) (a b : Nat) : Prop := ∃ n, w.yName = some n ∧ a ≤ n ∧ n ≤ b
+
+/-- 이 사업연도에 속한다고 보는 규칙. -/
+inductive InRule (w : World) : Prop
+  /-- 시행령 제71조① 단서(대통령령 제17457호, 2002 사업연도부터): 임대료 지급기간이 1년을 넘으면 이미 경과한 기간에 대응하는
+  임대료 상당액이 그 사업연도의 익금이다. [법리 deferredRent, 2008두18939] 임차인이 신축한 건물을 만료 때 무상으로 이전받기로 했으면
+  만료 시의 건물 시가(시행령 제72조, 취득 당시의 시가)가 후불 임대료이고 그 가운데 그 사업연도에 대응하는 부분을 익금에 넣는다.
+  법인세법에서 현재가치 평가는 이를 인정하는 규정이 따로 있어야 하므로(같은 날 선고된 2017두52719 s21, 2017두51983 s29, 2018두39027 s23)
+  현재가치로 할인한 금액을 안분한 것은 들지 않는다. 신축가액을 안분한 것도 들지 않는다(2008두18939). -/
+  | deferredRent (hi : w.item = .lease) (hg : w.groundLease = true) (ht : w.rentTermOverYear = true)
+      (hr : w.rentIncluded = some .endValueProrated) (hv : ∃ n, w.yName = some n ∧ 2002 ≤ n) : InRule w
+  /-- 시행령 제68조①3호("양도로 인한 익금 및 손금"의 귀속은 같다)와 [법리 realEstateCost, 2010두17847 s9]: 상품으로 판 부동산의
+  매입가액은 확정되었으면 대금을 실제로 치르지 않았어도 그 양도금액이 익금으로 귀속되는 사업연도의 손금이다. -/
+  | realEstateCost (hc : w.saleCost = some .realEstatePrice) (hr : w.saleRevenueIn = some true)
+      (hp : ∃ p, w.priceFixed = some p) : InRule w
+  /-- [법리 retainedReversal, 2017두169 s24] 기업회계의 부채를 손금불산입(유보)했다가 사업양도로 그 부채가 없어지면
+  그 사업연도에 손금산입하면서 부(-)의 유보로 조정한다. -/
+  | retainedReversal (hr : w.retainedLiability = true) (hg : w.goneByTransfer = true) : InRule w
+  /-- 구 시행령 제38조②6호(사채할인발행차금은 사채발행기간 안의 매 사업연도에 균등액을 상각). 1989 사업연도부터 1998 사업연도까지로
+  한정한다(대통령령 제12565호·제13803호에서 문언을 확인했다). 앞 사업연도에 더 많이 손금산입한 것이 있어도 줄지 않는다. -/
+  | bondDiscount (hb : w.bondDiscountIn = true) (hv : NameIn w 1989 1998) : InRule w
+  /-- 법 제42조①(1999~)과 [법리 markdownIgnored, 2007두19683 s8, 2013두25344]: 기업회계기준에 따른 현재가치 평가로 부채의 장부가액을
+  줄였어도 법인세에서는 평가 전 가액이 장부가액이다. 그 부채를 상환하면 남은 평가차액은 상환한 사업연도의 익금이다.
+  제42조① 단서가 드는 평가(`listed`)는 들지 않는다. -/
+  | markdownRepaid (hm : w.markdown = some .gaapPresentValue) (ha : ∃ a, w.markdownLeft = some a)
+      (hr : w.repaidIn = true) : InRule w
+  /-- 시행령 제70조②와 소득세법 시행령 제46조(잉여금처분 배당은 처분결의일), [법리 spcDividend, 2012두16299 s16]: 유동화전문회사가
+  유동화증권을 모두 상환한 뒤 배당금을 지급하도록 정관 등에 정했어도 수입시기는 처분결의일이다.
+  예외(대손금으로 처리할 수 없는 납세자 등 특별한 사정)에 들지 않도록 받는 자를 법인으로 한정한다. 시행령 제70조② 단서
+  (대통령령 제19328호, 2006. 2. 9.)가 생기기 전에 개시한 사업연도에만 쓴다. -/
+  | spcDividend (d) (hi : w.item = .dividend) (hs : w.spcPayer = true) (hp : w.payReserved = true)
+      (hc : w.corpReceiver = true) (h : w.resolved = some d) (hy : InYear w d)
+      (hv : FyFrom w 19990101) (hu : FyBefore w 20060101) : InRule w
+  /-- [법리 creditPriceInterest, 85누937·86누292·91누117] 주식을 연불조건으로 사면서 매매대금과 따로 일정률의 이자를 지급하기로 하고
+  실제로 지급한 이자는 취득원가가 아니라 당해 사업연도의 비용이다. 매매대금은 계약에서 정해져 있어야 한다: 금액을 적었거나,
+  계약일 기준 감정가액으로 하기로 했으면(92누13622 s19) 된다. -/
+  | creditPriceInterest (hi : w.item = .interestExpense) (hp : ∃ p, w.priceTerm = some p)
+      (hs : w.separateInterest = true) (hd : w.interestPaidIn = true) : InRule w
+
+/-- [법리 rescission, 2012두10611 s13·s14, 2016두60201 s8·s9] 해제권의 행사나 부득이한 사유로 계약이 해제되면 원칙적으로 당초 사업연도의
+소득에서 빠진다. 예외는 둘이다. (1) 해제일이 속하는 사업연도에서 조정하도록 따로 정한 경우: 작업진행률 손익은 시행령 제69조③이
+2012. 1. 1. 이후 개시하는 사업연도 분의 과세에 적용된다. (2) 경상적·반복적 상품판매계약의 해제를 기업회계의 기준이나 관행에 따라
+해제일 사업연도에서 차감해 신고해 온 경우. 아파트 등의 분양계약은 (2)의 상품판매계약이 아니다(2016두60201 s33). -/
+def Rescinded (w : World) : Prop :=
+  (∃ d, w.cancelled = some d) ∧ (w.cancelGround = some .breach ∨ w.cancelGround = some .unavoidable) ∧
+    (w.item ≠ .progress ∨ FyBefore w 20120101) ∧
+    ∃ k, w.cancelContract = some k ∧ (k = .presale ∨ ¬ w.cancelYearPractice)
+
+/-- 이 사업연도에 속하지 않는다고 보는 규칙. -/
+inductive OutRule (w : World) : Prop
+  | rescinded (h : Rescinded w) : OutRule w
+  /-- 시행령 제68조①1호("판매로 인한 익금 및 손금"은 인도한 날)와 [법리 matchedCommission, 89누5744 s10, 2008두12320 s26]: 판매에 대응하는
+  비용은 그 판매가 아직 매출로 잡히지 않은 사업연도의 손금이 아니다. -/
+  | saleNotRecognized (hc : ∃ c, w.saleCost = some c) (hr : w.saleRevenueIn = some false) : OutRule w
+  /-- 구법 제17조⑥(~1994 사업연도): 할부판매는 각 사업연도에 회수하였거나 회수할 금액과 이에 대응하는 비용을 그 사업연도에 넣는다.
+  회수기일이 오지 않은 매출에 대응하는 비용은 그 사업연도의 손금이 아니다. [법리 matchedCommission]. 1974년 전의 문언은 확인하지 않아
+  1975 사업연도부터로 한정한다. -/
+  | installmentNotDue (hc : ∃ c, w.saleCost = some c) (hn : w.installmentNotDue = true) (hv : NameIn w 1975 1994) :
+      OutRule w
+  /-- [법리 notSupplied, 2007두1439 s17] 상품을 사려고 선급금을 주었으나 상품을 공급받지 못했으면 그 상품의 판매 수익이 없고
+  이에 대응하는 매입가액도 생기지 않는다. -/
+  | notSupplied (h : w.notSupplied = true) : OutRule w
+  /-- 구법 제17조②과 구 시행규칙 제14조 1호(1975. 3. 3.~1987. 12. 30.의 문언): 인도하지 않은 제품은 대금의 일부를 받고 "당해 물품"을 보관하고 있는 때에만
+  인도할 수 있는 상태다. 아직 어느 제품인지 특정되지 않았으면 당해 물품을 보관한다고 할 수 없다. 1987. 12. 31. 개정으로
+  "그에 상당한 물품"이 되었으므로 그 전에 끝난 사업연도에만 쓴다. -/
+  | notReady (hi : w.item = .goods) (hs : w.endStock = true) (hu : w.unspecified = true)
+      (hv : ∃ s, w.yStart = some s ∧ 19750303 ≤ s) (he : ∃ e, w.yEnd = some e ∧ e < 19871231) : OutRule w
+  /-- 구법 제17조①과 [법리 priorError, 83누11 s12, 90누943 s10, 2003두6870 s12·s13]: 앞 사업연도에 잘못 계상한 것(과대 계상한 익금,
+  가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다. -/
+  | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) : OutRule w
+  /-- [법리 mergerSwap, 2008두2330 s13~s15] 합병으로 합병구주가 합병신주로 바뀐 때 신주의 시가가 구주의 취득가액에 못 미쳐도
+  그 차액은 평가차손일 뿐 손금이 아니다. -/
+  | mergerSwap (c k p) (hm : w.mergerSwap = true) (hc : w.swapOldCost = some c) (hk : w.swapShares = some k)
+      (hp : w.swapPrice = some p) (hlt : k * p < c) : OutRule w
+  /-- 구법 제17조①("손금이 확정된 날")과 [법리 accruedBonus, 88누6412 s15]: 사업연도 안에 액수가 정해지지 않은 상여금 등은 경과한 기간의
+  몫이라도 그 사업연도의 손금이 아니다. -/
+  | amountLater (d) (hi : w.item = .cost) (h : w.amountFixedOn = some d) (he : ∃ e, w.yEnd = some e ∧ e < d) : OutRule w
+  /-- [법리 exercisableYear, 73누113, 91누1684 s11] 익금은 법률상 권리를 행사할 수 있게 된 사업연도에 속한다. 장래의 조건에 달린 대금은
+  조건이 이루어지지 않은 사업연도의 익금이 아니다(민법 제147조①). -/
+  | conditionPending (hi : w.item = .asset ∨ w.item = .claim) (h : w.conditionMet = some false) : OutRule w
+
+/-- 넓힌 규칙에서 이 사업연도에 속한다. -/
+def Inside (w : World) : Prop := Attributed w ∨ InRule w
+
+/-- 넓힌 규칙에서 이 사업연도에 속하지 않는다. -/
+def Outside (w : World) : Prop := NotAttributed w ∨ OutRule w
+
+/-- 넓힌 규칙에서 처분이 전제한 귀속이 맞다. -/
+def UpheldX (w : World) : Prop := (w.disp = true ∧ Inside w) ∨ (w.disp = false ∧ Outside w)
+
+/-- 넓힌 규칙에서 처분이 전제한 귀속이 틀리다. -/
+def StruckX (w : World) : Prop := (w.disp = true ∧ Outside w) ∨ (w.disp = false ∧ Inside w)
+
+theorem upheldX_of_upheld {w : World} (h : Upheld w) : UpheldX w :=
+  h.imp (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩) (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩)
+
+theorem struckX_of_struck {w : World} (h : Struck w) : StruckX w :=
+  h.imp (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩) (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩)
+
+/-- 구법 제9조①(현행 제14조①): 소득은 익금 총액에서 손금 총액을 뺀 금액이다. 다른 사업연도의 것을 익금과 손금에 같은 금액씩 잘못 넣었으면
+둘을 모두 빼도 그 사업연도의 소득이 같다. 과세처분은 정당한 세액을 넘을 때 위법하다([법리 properTax, 2015두56120]). -/
+def BaseUnaffected (w : World) : Prop :=
+  ∃ a b, w.wrongYearIncome = some a ∧ w.wrongYearCost = some b ∧
+    ∀ income cost : Int, (income - a) - (cost - b) = income - cost
 
 end VJK.CIT.Timing

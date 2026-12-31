@@ -7,11 +7,11 @@
  "world": "World",
  "base": "World.base",
  "goals": {
-  "liable": ["Liable39 w", "Liable41 w", "Obligor39 w", "Scope41 w", "ShareCapped w", "CapLaw w", "NoShareLimit w", "WithinAssets41 w"],
+  "liable": ["Liable39 w", "Liable41 w", "Obligor39 w", "Scope41 w", "ShareCapped w", "CapLaw w", "WithinAssets41 w"],
   "notLiable": ["¬ Liable39 w", "¬ Liable41 w"],
   "undetermined": []
  },
- "weak_goals": ["Obligor39 w", "Scope41 w", "ShareCapped w", "CapLaw w", "NoShareLimit w", "WithinAssets41 w"],
+ "weak_goals": ["Obligor39 w", "Scope41 w", "ShareCapped w", "CapLaw w", "WithinAssets41 w"],
  "conclusion_ko": {
   "liable": "제2차 납세의무를 진다",
   "notLiable": "제2차 납세의무를 지지 않는다",
@@ -19,7 +19,7 @@
  },
  "whole_text_fields": ["lawBefore", "decreeBefore"],
  "evaluative": ["nominal", "specialRel", "insufficient", "exercises", "controlsMgmt", "dominant", "principalCovered", "specialExtension", "comprehensive", "taxOfBusiness", "relatedToTransferor", "avoidancePurpose", "formalPartner"],
- "rule_predicates": ["Pre1993", "Post1993", "Y1994", "Y1999", "Y2012", "Y2021", "Y2025", "Thr51", "Thr50", "ThresholdMet", "OldRel", "NewRel", "Kin2012", "RelOk", "Counts", "bpSum", "Majority", "EligibleRole", "Oligo", "Largest", "Obligor39", "Liable39", "KospiOut", "KosdaqOut", "ListedExcluded", "SecondTier", "Decree2019", "Decree2019Off", "Transferee", "FixedBy", "Timing41", "Scope41", "Liable41", "CapLaw", "ShareCapped", "NoShareLimit", "WithinAssets41"],
+ "rule_predicates": ["Pre1993", "Post1993", "Y1994", "Y1999", "Y2012", "Y2021", "Y2025", "Thr51", "Thr50", "ThresholdMet", "OldRel", "NewRel", "Kin2012", "RelOk", "Counts", "bpSum", "Majority", "EligibleRole", "Oligo", "Largest", "Obligor39", "Liable39", "KospiOut", "KosdaqOut", "ListedExcluded", "SecondTier", "Decree2019", "Decree2019Off", "Transferee", "FixedBy", "Timing41", "Scope41", "Liable41", "CapLaw", "ShareCapped", "WithinAssets41"],
  "doctrines": {
   "formal_partner": {"text": "제39조 제1호의 무한책임사원은 성립일 현재 실질적으로 법인의 운영에 관여할 수 있는 위치에 있어야 하고, 등기부에 형식상 올라 있다는 사유만으로는 부족하다. 조문 문언에는 없는 판례 법리다. 직접 근거는 90누4235다. 그 판결이 참조한 89누1414·88누9909는 제2호 주주 사건의 같은 취지 법리이고 제1호를 판단하지 않았다", "sources": ["90누4235"]},
   "group_member": {"text": "1993년 개정 전 제39조 제2호의 과점주주인지는 과반수 주식 소유집단의 일원인지로 판단하고 구체적으로 경영에 관여했는지는 묻지 않는다. 형식상 주주명부에 올라 있을 뿐인 자는 과점주주가 아니다", "sources": ["85누63", "86누105", "94누7997", "95누14770", "97누5930"]},
@@ -34,7 +34,6 @@
   "comprehensive": {"text": "사업의 포괄적 승계란 사업시설·영업권·채권·채무 등 일체의 인적·물적 권리와 의무를 양수하여 양도인과 동일시되는 정도로 법률상 지위를 그대로 승계하는 것이다", "sources": ["82누311", "84누674", "87누36", "2000두4095"]},
   "already_imposed": {"text": "1993년 개정 전 제41조에서 사업양수인이 책임지는 국세는 사업의 양도·양수 당시 이미 양도인에게 부과된 것이어야 한다", "sources": ["80누150", "91누8999", "92누10210"]},
   "fixed_by_return": {"text": "예정신고를 한 부가가치세는 그때 확정되고, 납부불성실가산세는 부과처분으로, 가산금·중가산금은 납부기한이 지난 때 확정된다", "sources": ["2010두3428"]},
-  "full_amount": {"text": "제39조 단서가 신설되기 전에는 제2호의 과점주주가 여럿이어도 각자가 법인의 체납세액 전액에 대하여 책임지고, 책임이 주식 점유비율로 한정되거나 분별의 이익이 생기지 않는다", "sources": ["87누1070", "90누1083", "95누14770", "2003두13083"]},
   "transferee_asset_cap": {"text": "법률 제4672호 전 제41조의 사업양수인 책임도 양수한 재산의 가액을 한도로 한다", "sources": ["95누15704"]}
  },
  "statutes": [

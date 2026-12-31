@@ -198,17 +198,32 @@
    "old_expect": "unlawful",
    "old_note": "피고 상고 기각(과세관청 패소). 피고는 원고 은행이 6개월을 사업연도로 한다는 이유로 자본금액 최고한도 50억 원의 2분의 1인 25억 원을 기준으로 접대비 용인한도액을 계산하고 초과부분을 익금가산하였다. 대법원은 접대비는 기업체의 영업규모와 비례관계에 있는 필요경비로서 위 규정을 엄격하게 해석하여야 한다며 이를 위법하다고 본 원심을 수긍하였다. 구체적 ",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s24",
+     "quote": "위 규정의 최고한도액인 50억원",
+     "prop": "w.ceilingOnQuotient = true",
+     "note": "\"위 규정\"은 s23이 옮긴 문언(\"12로 나눈 금액(50억원을 한도로 한다)\")이다. 그 문언은 법률 제2686호·제2792호 판과 같고 1977. 1. 1. 시행 제2931호부터 다르다."
+    },
+    {
+     "name": "f2",
+     "src": "s24",
+     "quote": "50억원의 2분의 1인 25억원을 접대비용인 한도액으로 계산하여",
+     "prop": "w.capitalCeilingUsed = some 2500000000"
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s24",
     "quote": "위 조치는 모두 수긍이 가고"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 6개월 사업연도이면 자본금 한도 50억 원을 절반으로 하는가이다(법문 해석). 판결에 자본금·접대비 금액이 없어 한도를 비교할 수 없고(전문 확인), 해석 자체를 규칙으로 쓰면 사실과 무관하게 성립한다.",
-   "model": "",
-   "same_case_doctrine": []
+   "model": "ceilingOnQuotient := true\ncapitalCeilingUsed := some 2500000000",
+   "same_case_doctrine": [],
+   "goal": "CapitalCeilingWrong w",
+   "proof": "exact .lowered 2500000000 hf.f1 hf.f2 (by decide)",
+   "doctrines_used": []
   },
   {
    "id": "80누527-3",

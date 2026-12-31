@@ -301,12 +301,6 @@ structure World where
   quasiMedic : Option QuasiMedic := none
   /-- 그가 한 시술. -/
   quasiAct : Option QuasiAct := none
-  /-- 간호사가 환자의 사망 징후를 확인했다. -/
-  nurseCheckedDeath : Option Bool := none
-  /-- 그 간호사가 확인한 것을 바탕으로 사망진단서 등을 작성해 유족에게 내주었다. -/
-  nurseIssuedDeathCert : Option Bool := none
-  /-- 그때 의사가 입회했다. -/
-  doctorPresent : Option Bool := none
   /-- 문서에 의사 자신이 직접 처방·조제한 의약품임을 나타냈다. -/
   selfDispensedNote : Option Bool := none
   /-- 처방전 형식이고 '환자보관용'이라고 표기했다. -/
@@ -660,13 +654,6 @@ def QuasiScope : QuasiMedic → QuasiAct
 재량은 보지 않는다. -/
 def QuasiBeyond (w : World) : Prop :=
   ∃ q a, w.quasiMedic = some q ∧ w.quasiAct = some a ∧ a ≠ QuasiScope q
-
-/-- [법리] 간호사가 사망의 진단을 했다(제27조 제1항 위반인 무면허 의료행위). 사망의 진단은 의사 등이 직접 환자를 대면하여 하는
-의료행위이고, 간호사는 의사의 개별적 지도·감독이 있어도 할 수 없다(2017도10007 s15). 사망진단서는 사망의 진단 결과에 관한
-판단을 표시하는 문서여서 의사 등만 작성·교부할 수 있으므로(제17조 제1항, 같은 판결 s16), 의사의 입회 없이 사망 징후를 확인하고
-그것을 바탕으로 사망진단서를 내준 것을 사망의 진단으로 본다. 사망 징후의 확인만으로는 서지 않는다(진료 보조, s14). -/
-def NurseDeathDx (w : World) : Prop :=
-  w.nurseCheckedDeath = some true ∧ w.nurseIssuedDeathCert = some true ∧ w.doctorPresent = some false
 
 /-- 제17조 제1항의 증명서다. [법리] 의사가 자신이 직접 처방·조제한 의약품임을 나타내고 '환자보관용'이라고 표기한 처방전 형식의
 문서를 교정시설 반입용으로 작성했으면, 처방전이 아니라 증명서다(2014도12608 s23-s24). -/

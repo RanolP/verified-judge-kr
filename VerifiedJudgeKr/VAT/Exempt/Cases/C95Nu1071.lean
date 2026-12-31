@@ -21,24 +21,19 @@ namespace I4
 
 법원의 결론: 면세 대상이 아니다
 [s31] 원문: "면세대상인 인적 용역에 해당하지 아니한다"
+
+**미증명** (rule_gap): 기술감독이 기자재 공급(과세사업)에 '필수적으로 부수되지 아니하는 용역의 독립 공급'이 아니라는 판단이 곧 결론이다. 함께 공급했다는 사실만으로 독립성이 없다고 끌어내는 기준이 없다. 참조로 든 92누9715의 문장도 "…공급한 것이라면 … 볼 수 없다"는 그 사건의 적용 문장이다. 함께 공급하면 언제나 독립한 사업이 아니라고 하면 시행령 제35조 본문 괄호(겸영 사업자가 필수적으로 부수되지 아니하는 용역을 독립하여 공급하는 경우)의 예외가 빠진다(2027-01 검토).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s27] 원문: "원고가 소외 포항종합제철주식회사 등과의 사이에 플랜트공급계약을 체결하고 각종 기자재 등을 공급함에 있어 그 기술감독 등의 인적 용역도 공급한 것" -/
-  f1 : w.serviceWithPlantSupply = some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ QualifiedTechBusiness w := by
-  intro h
-  exact h.2.2.2.2 hf.f1
-
-#assert_no_extra_axioms holding
+  /-- [s27] 원문: "각종 기자재 등을 공급함에 있어 그 기술감독 등의 인적 용역도 공급한 것" -/
+  f1 : w.activity = .supervisionWithPlant
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    activity := .technicalService
-    serviceWithPlantSupply := some true }
+    activity := .supervisionWithPlant }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

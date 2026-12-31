@@ -149,14 +149,33 @@
      "src": "s18",
      "quote": "주주배정 방식에 의한 신주발행",
      "prop": "w.basis = some .capIncrease"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "신주발행 당시 소외 2 회사 발행주식총수의 100분의 30 이상을 출자하고 있는 상태",
+     "prop": "∃ p, w.forfeiterPct = some p ∧ 30 ≤ p"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "원고는 당시 소외 2 회사의 이사였으므로",
+     "prop": "w.takerOffice = some .director"
+    },
+    {
+     "name": "f4",
+     "src": "s18",
+     "quote": "2018. 12. 19. 결의한 주주배정 방식에 의한 신주발행",
+     "prop": "w.resolvedOn = some 20181219"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "신주 인수를 포기한 법인이 30% 이상 출자한 법인의 이사가 특수관계인인지(영 제2조의2), 비자발적 포기도 포함되는지가 쟁점이다. 특수관계인 범위 규칙이 없고, 특수관계를 전제로 받으면 결론을 그대로 받는 것이 된다.",
-   "model": "basis := some .capIncrease",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .capIncrease\nforfeiterPct := some 30\ntakerOffice := some .director\nresolvedOn := some 20181219",
+   "same_case_doctrine": [],
+   "goal": "ForfeiterRelated w",
+   "proof": "exact ⟨hf.f1, hf.f2, ⟨_, hf.f3⟩, _, hf.f4, by decide⟩",
+   "note": "특수관계인이라는 판단은 받지 않고 출자비율과 이사 지위에서 끌었다. 의결권 제한 약정, 비자발적 포기는 조문의 요건이 아니어서 규칙에 없다. 저가 발행과 이익의 액수는 목표에 없다."
   }
  ]
 }

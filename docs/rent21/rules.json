@@ -37,7 +37,7 @@
   ],
   "not_lapsed": [
    "Governs w .act2008 ∧ ¬ Lapsed w",
-   "w.lossGround ≠ none ∧ ¬ LostBy w"
+   "w.lossGround = some .listedAsWaived ∧ ¬ LostBy w"
   ],
   "sell_claim": [
    "SellClaim w"
@@ -76,7 +76,7 @@
    "EstimateHarmless w"
   ],
   "land_item_out": [
-   "w.land = some .supplied ∧ ¬ LandAddable w"
+   "w.land = some .supplied ∧ w.landItem ≠ none ∧ ¬ LandAddable w"
   ],
   "cost_item_in": [
    "CostItemsIn w"
@@ -95,8 +95,7 @@
    "w.over85 = some true ∧ ¬ AppraisalProcedure w"
   ],
   "approval_ok": [
-   "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
-   "DefaultApprovalGround w"
+   "w.objection ≠ none ∧ ¬ ObjectionRelevant w"
   ],
   "no_title": [
    "OperatorBuyerNoTitle w"
@@ -118,8 +117,7 @@
   "PriceRegulated w",
   "EstimateHarmless w",
   "¬ w.reappraisalUnfit → UseReappraisal w",
-  "DefaultApprovalGround w",
-  "w.lossGround ≠ none ∧ ¬ LostBy w"
+  "w.lossGround = some .listedAsWaived ∧ ¬ LostBy w"
  ],
  "conclusion_ko": {
   "eligible": "우선 분양전환 대상자다",
@@ -216,7 +214,6 @@
   "AppraisalProcedure",
   "Reviewed",
   "ObjectionRelevant",
-  "DefaultApprovalGround",
   "LostBy",
   "OperatorBuyerNoTitle",
   "FirstComeMethod",
@@ -462,12 +459,6 @@
     "2025두31007"
    ]
   },
-  "approval_again": {
-   "text": "제21조 제1항에 기초한 승인이 있었어도 부도 등이 생겼으면 제2항에 기초해 다시 승인할 수 있다",
-   "sources": [
-    "2025두31007"
-   ]
-  },
   "no_advance_waiver": {
    "text": "승인 신청 전에 분양포기 명부에 든 것은 우선 분양전환권을 잃게 하지 않는다. 승인 뒤 불응으로 소멸하기 전까지는 권리가 있다",
    "sources": [
@@ -475,10 +466,16 @@
    ]
   },
   "operator_registration": {
-   "text": "임대주택을 산 사람은 그 주택에 관하여 임대사업자 등록을 마쳐야 소유권을 얻는다. 등록은 주택별로 본다",
+   "text": "임대의무기간 중에 임대사업을 하려고 임대주택을 산 사람은 그 주택에 관하여 임대사업자 등록을 마쳐야 소유권을 얻는다. 등록은 주택별로 본다",
    "sources": [
     "2017다48218",
     "2024다214396"
+   ]
+  },
+  "operator_registration_after_duty": {
+   "text": "임대의무기간이 지난 공공건설임대주택을 임대사업을 하려고 산 사람도 임대사업자 등록을 마쳐야 소유권을 얻는다",
+   "sources": [
+    "2017다48218"
    ]
   },
   "first_come_procedure": {

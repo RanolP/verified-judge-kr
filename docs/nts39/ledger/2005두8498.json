@@ -174,13 +174,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s14",
-     "quote": "국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)",
-     "prop": "w.lawBefore = none",
-     "note": "법원이 적용된다고 한 법에는 '개정되기 전의 것' 표기가 없다. '제5579호로 개정되기 전의 것' 표기(s9)는 원심이 잘못 적용한 법을 가리키므로 옮기지 않았다."
-    },
-    {
      "name": "f2",
      "src": "s14",
      "quote": "각 해당 납세고지서에서 지정한 납기일인 2000. 1. 30.",
@@ -214,8 +207,8 @@
    "model": "primaryDue := 20000130\naccrualDate := 19981231\nrole := .shareholder\nholders := [{ rel := .self, bp := 4900 }, { rel := .spouse, bp := 5100 }]",
    "same_case_doctrine": [],
    "goal": "ShareCapped w",
-   "proof": "have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 10000 := by\n  cases hl : w.lawBefore with\n  | none =>\n    rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n  | some n =>\n    rcases Nat.lt_or_ge 8139 n with h | h\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\nrefine ⟨by simp [CapLaw, hf.f1, hf.f2], Or.inl hf.f3, ?_⟩\nrcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩",
-   "note": "주된 부가가치세·법인세의 납부기한이 2000. 1. 30.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되며, 원고의 책임은 제39조 제1항 단서에 따라 소유주식 비율에 따른 금액으로 제한된다고 하였다. 개정 전 법을 적용한 원심의 법령적용을 잘못이라 하였다. 개정법이 적용된다는 판단(s15)은 받지 않고 납부기한(2000. 1. 30.)에서 끌어냈다. 책임에 소유주식 비율의 한도가 있다는 것까지이고, 금액은 말하지 않는다."
+   "proof": "have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 10000 := by\n  cases hl : w.lawBefore with\n  | none =>\n    rcases Nat.lt_or_ge w.accrualDate 20070101 with h | h\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n  | some n =>\n    rcases Nat.lt_or_ge 8139 n with h | h\n    · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩\n    · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩\nrefine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f3, ?_⟩\nrcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl <;> exact ⟨Or.inl rfl, Or.inl trivial⟩",
+   "note": "주된 부가가치세·법인세의 납부기한이 2000. 1. 30.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되며, 원고의 책임은 제39조 제1항 단서에 따라 소유주식 비율에 따른 금액으로 제한된다고 하였다. 개정 전 법을 적용한 원심의 법령적용을 잘못이라 하였다. 개정법이 적용된다는 판단(s15)은 받지 않고 납부기한(2000. 1. 30.)에서 끌어냈고, 법원이 인용한 법률의 표기도 전제로 받지 않았다. 책임에 소유주식 비율의 한도가 있다는 것까지이고, 금액은 말하지 않는다."
   },
   {
    "id": "2005두8498-2",

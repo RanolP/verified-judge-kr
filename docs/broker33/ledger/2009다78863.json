@@ -203,20 +203,29 @@
      "src": "s31",
      "quote": "피고가 전세계약을 중개하지 아니하였으면서 위 각 전세계약서를 작성하여 준 사실",
      "prop": "w.paperedWithoutDeal = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "소외 3이 피고로부터 위와 같은 전세계약서를 교부받아 이를 소외 1에게 넘겼고",
+     "prop": "w.paperToOutsider = some true",
+     "note": "소외 1 명의의 전세계약서에 관한 사실이다. 소외 3은 계약서에 적힌 임대인(소외 2)도 임차인(소외 1)도 아니다."
     }
    ],
    "doctrines_used": [
+    "paper_without_deal",
+    "paper_foreseeable"
+   ],
+   "status": "proved",
+   "model": "paperedWithoutDeal := some true\npaperToOutsider := some true",
+   "note": "약한 목표: 주의의무 위반과 예견가능성의 추정까지다. 추정을 깨는 특별한 사정이 있는지와 손해배상책임의 나머지 요건은 말하지 않는다. 소외 4 명의의 계약서(s16)는 따로 옮기지 않았다.",
+   "assessments": [],
+   "same_case_doctrine": [
+    "paper_foreseeable",
     "paper_without_deal"
    ],
-   "status": "unproved",
-   "model": "paperedWithoutDeal := some true",
-   "note": "독립 검토에서 증명을 미증명으로 내렸다.",
-   "assessments": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다투어진 점은 작성해 준 계약서가 위법하게 쓰일 것을 알 수 있었는지(예견가능성)인데 규칙에 그 요건이 없다. 중개 없이 계약서를 작성·교부했다는 사실은 원심도 인정해 다투어지지 않았다.",
-   "same_case_doctrine": [
-    "paper_without_deal"
-   ]
+   "goal": "DutyBreach w ∧ PaperForeseeable w",
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl hf.f1)), hf.f1, hf.f2⟩"
   }
  ]
 }

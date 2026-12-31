@@ -153,7 +153,8 @@ inductive Circumstance
   | earlierJudgment
   /-- 그 밖의 경위로 피보전권리가 소멸했거나 처음부터 없었다. -/
   | claimGone
-  /-- 피보전권리로 특정된 채권을 채무자가 모두 변제했다(채권자에게 다른 권리가 남았는지는 묻지 않는다). -/
+  /-- 피보전권리로 특정된 채권을 채무자가 모두 변제했다(채권자에게 다른 권리가 남았는지는 묻지 않는다).
+  원금이나 그 지연손해금이 남았으면 여기에 적지 않는다(`EffectRemains`가 본다). -/
   | securedPaid
   /-- 본안에서 채권자의 청구를 실체법상 이유로 기각한 판결이 확정되었고, 판결 이유가 이렇다.
   `base`: 피보전권리가 생길 기초인 계약 등의 법률관계는 인정했다.
@@ -164,8 +165,6 @@ inductive Circumstance
   | saleRescinded (attached rescinded : Date)
   /-- 토지거래허가구역 안의 토지 매수인이 허가를 받기 전에 처분금지가처분을 집행했다. 그 뒤 허가를 받았는지는 `granted`. -/
   | unpermittedLand (granted : Bool)
-  /-- 채권자가 소유권이전등기를 명하는 집행권원을 얻었으나 농지취득자격증명을 발급받지 못해 이전등기를 하지 못하고 있다. -/
-  | titleNoCertificate
   deriving Repr, DecidableEq
 
 /-- 가처분 신청서에 특정된 피보전권리. -/
@@ -524,9 +523,7 @@ def NoSuit (w : World) : Prop :=
 * 해제는 제3자의 권리를 해하지 못한다(민법 제548조 제1항 단서). 해제 전에 채무자의 책임재산이 된 목적물을 가압류한 채권자도
   제3자다(99다40937). 말소청구권을 보전하는 가처분이 앞서 있으면 다르고(2003다33004), 해제 뒤에 집행했으면 제3자인지를 따로 본다.
 * 토지거래허가 전의 매매에 기한 소유권이전등기청구권은 가처분의 피보전권리가 될 수 없고(96다54164), 나중에 허가를 받아도 그 가처분이
-  온전해지지 않아 피보전권리 없음이 분명한 경우다(2010마818).
-* 즉시 집행에 착수할 수 없는 법률상 장애가 있으면 본집행을 하지 않은 것만으로 보전의 필요성이 소멸하지 않는다(84다카2331, 2006다24568).
-  농지의 소유권이전등기를 신청하려면 관할관청이 발급하는 농지취득자격증명을 붙여야 한다(농지법 제8조). 보전의사를 포기했으면 해당한다(97다47637). -/
+  온전해지지 않아 피보전권리 없음이 분명한 경우다(2010마818). -/
 def Changed (w : World) : Prop :=
   match w.circumstance with
   | some .lostFinal => ¬ w.notYetAccrued
@@ -543,14 +540,14 @@ def Changed (w : World) : Prop :=
   | some (.saleRescinded attached rescinded) =>
     (w.injunctionFirst = true ∨ rescinded ≤ attached) ∧ w.rescissionBinds
   | some (.unpermittedLand _) => w.securedRight = some .transferRegistration
-  | some .titleNoCertificate => w.abandoned
   | none => False
 
 /-- 보전처분의 효력이 남은 채권에 미친다. 보전처분에 피보전채권액으로 적힌 액의 범위 안에서다.
 [법리] 본안에서 피보전채권의 일부만 인정돼도, 인정되는 나머지와 청구기초가 같은 채권에는 보전의 효력이 미친다(95다22788, 2006다24568).
-원금채권과 그 지연손해금채권은 청구기초가 같다(95다22788). 신청인이 든 다른 사정까지 없다는 말은 아니므로 약한 목표다. -/
+원금채권과 그 지연손해금채권은 청구기초가 같다(95다22788). 피보전채권으로 적힌 원금이 일부라도 남은 때로 한정한다
+(모두 변제됐으면 유용할 수 없다, 93므1259). "특별한 사정"은 보지 않는다. 신청인이 든 다른 사정까지 없다는 말은 아니므로 약한 목표다. -/
 def EffectRemains (w : World) : Prop :=
-  w.leftParts ≠ [] ∧ ∀ p ∈ w.leftParts, p = .namedPrincipal ∨ p = .delayInterest ∨ w.sameBasis
+  .namedPrincipal ∈ w.leftParts ∧ ∀ p ∈ w.leftParts, p = .namedPrincipal ∨ p = .delayInterest ∨ w.sameBasis
 
 /-! ## 특별사정: 제307조, 구 민사소송법 제720조 -/
 
@@ -617,7 +614,8 @@ def NoInterest (w : World) : Prop :=
   | none => False
 
 /-- 보전처분의 단계만으로 취소를 구할 이익이 없어진다.
-[법리] 가압류등기가 직권말소돼도 가압류결정의 효력은 그대로 남아, 집행의 존속 여부에 관계없이 취소를 신청할 수 있다(2018마1006).
+[법리] 가압류등기가 직권말소돼도 가압류결정의 효력은 그대로 남아, 집행의 존속 여부에 관계없이 취소를 신청할 수 있다(2018마1006은 경매 매각으로
+말소된 때다. 그 밖의 사유로 직권말소된 때까지는 2020카단50162 s26의 말이다).
 다른 특별한 사정(`otherMoot`)은 보지 않으므로 부정은 약한 목표다. -/
 def StageMoots (w : World) : Prop :=
   match w.stage with
@@ -781,17 +779,14 @@ example : Changed { World.base with circumstance := some (.saleRescinded 1990043
 example : ¬ Changed { World.base with circumstance := some (.unpermittedLand true), securedRight := some .permitCooperation } := by
   simp [Changed]
 
-/-- 농지취득자격증명: 보전의사를 포기했으면 사정변경이다. -/
-example : ¬ ∀ w : World, w.circumstance = some .titleNoCertificate → ¬ Changed w := fun h =>
-  h { World.base with circumstance := some .titleNoCertificate, abandoned := True } rfl trivial
-
 /-- 개시결정의 취소가 확정됐으면 취소를 구할 이익이 없다고 할 수 없다. -/
 example : ¬ NoInterest { World.base with stage := some .mergedRevoked, revocation := some .final } ∧
     NoInterest { World.base with stage := some .mergedRevoked, revocation := some .overturned } := by
   simp [NoInterest, World.base]
 
-/-- 보전의 효력: 청구기초가 다른 채권이 섞이면 서지 않고, 남은 채권이 없어도 서지 않는다. -/
-example : ¬ EffectRemains { World.base with leftParts := [.namedPrincipal, .other] } ∧ ¬ EffectRemains World.base := by
+/-- 보전의 효력: 청구기초가 다른 채권이 섞이면 서지 않고, 남은 원금이 없어도 서지 않는다. -/
+example : ¬ EffectRemains { World.base with leftParts := [.namedPrincipal, .other] } ∧ ¬ EffectRemains World.base ∧
+    ¬ EffectRemains { World.base with leftParts := [.other], sameBasis := True } := by
   simp [EffectRemains, World.base]
 
 /-- 송달: 다른 사람에게 한 송달은 이 법리로 적법하지 않다. -/

@@ -345,9 +345,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s35",
-     "quote": "공공건설임대주택의 분양전환시 택지비의 산정에 관한 법리",
-     "prop": "w.publicBuilt = some true"
+     "src": "s24",
+     "quote": "주공은 이 사건 택지에 아파트를 신축한 뒤 원고들에게 이를 임대하고",
+     "prop": "w.publicBuilt = some true",
+     "note": "주공이 토공에게서 산 공공택지에 지어 임대했다. 법원은 이 사건 임대주택에 공공건설임대주택의 산정기준을 적용했다(s35)."
     },
     {
      "name": "f2",
@@ -413,8 +414,8 @@
    "same_case_doctrine": [
     "installment_interest"
    ],
-   "goal": "w.land = some .supplied ∧ ¬ LandAddable w",
-   "proof": "exact ⟨hf.f1, by simp [LandAddable, hf.f2]⟩",
+   "goal": "w.land = some .supplied ∧ w.landItem ≠ none ∧ ¬ LandAddable w",
+   "proof": "exact ⟨hf.f1, by simp [hf.f2], by simp [LandAddable, hf.f2]⟩",
    "model": "land := some .supplied\nlandItem := some .installmentInterest",
    "note": "이 판결이 스스로 세운 법리(s34) 하나에 기댄 한 걸음 증명이다."
   }

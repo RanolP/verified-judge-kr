@@ -112,7 +112,7 @@ namespace I4
 이 판결이 스스로 세운 법리로 증명함: delegated_to_governor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 도시계획법" -/
   f1 : w.law = some .old
@@ -120,9 +120,11 @@ structure Findings (w : World) : Prop where
   f2 : w.approverOffice = some .governor
   /-- [s22] 원문: "이 사건에서와 같이 행정청이 아닌 자에 대한 도시계획사업시행허가의 변경이나 실시계획 변경인가에 대한" -/
   f3 : w.implementerOffice = some .nonAgency
+  /-- [m2] 원문: "구 도시계획법(1993. 3. 6. 법률 제4541호로 개정되기 전의 것)" -/
+  f4 : w.lawBefore = some 4541
 
 theorem holding (w : World) (hf : Findings w) : ApproverCompetent w := by
-  exact ⟨hf.f1, hf.f2, .nonAgency, hf.f3, by decide⟩
+  exact ⟨hf.f1, ⟨4541, hf.f4, by decide, by decide⟩, hf.f2, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -130,11 +132,12 @@ theorem holding (w : World) (hf : Findings w) : ApproverCompetent w := by
 def model : World :=
   { World.base with
     law := some .old
+    lawBefore := some 4541
     approverOffice := some .governor
     implementerOffice := some .nonAgency }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

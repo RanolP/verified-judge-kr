@@ -22,27 +22,35 @@ namespace I1
 법원의 결론: 이유 제시(제23조) 절차를 어기지 않았다
 [s49] 원문: "행정절차법상 이유제시의무를 위반하였다고 볼 수는 없다"
 
-**미증명** (rule_gap): 이유 제시가 충분한지가 다툼이고, w.knowable은 그 결론이라 받지 않는다. 대법원의 근거는 '총장으로 임용제청하는 행위 자체에 더 적합하다는 정성적 평가 결과가 포함되어 있어 그것으로 이유 제시 의무를 다한 것'이라는 법리인데, 규칙의 ReasonOk에는 이 갈래가 없다. 처분서에 무엇을 적었는지도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: nomination_reason
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s45] 원문: "소외인을 ○○대학교의 총장으로 임용제청하였고" -/
-  f1 : w.act = .other
+  /-- [s47] 원문: "○○대학교의 총장으로 소외인 후보자를 임용제청한 행위에는 원고를 임용제청에서 제외하는 행위가 포함되어 있다" -/
+  f1 : w.act = .nominationExclusion
+  /-- [s50] 원문: "피고가 원고에게 부적격사유가 있다고 밝히면서 원고를 임용제청에서 제외한 것은 아니므로" -/
+  f2 : w.unfitStated = false
   /-- [s45] 원문: "○○대학교의 총장으로 임용제청하였고" -/
-  f2 : w.subject = .civilService
+  f3 : w.subject = .civilService
   /-- [s45] 원문: "2015. 10. 17." -/
-  f3 : w.dispDate = 20151017
+  f4 : w.dispDate = 20151017
+
+theorem holding (w : World) (hf : Findings w) : ¬ ReasonUnlawfulX w := by
+  exact fun u => u.2 ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := .other
+    act := .nominationExclusion
+    unfitStated := false
     subject := .civilService
     dispDate := 20151017 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

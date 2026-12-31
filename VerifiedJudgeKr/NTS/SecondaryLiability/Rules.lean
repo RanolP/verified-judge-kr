@@ -20,7 +20,7 @@ import VerifiedJudgeKr.Basic
 `Obligor39 w`·`Scope41 w`(요건 일부, 따로 센다)를 증명한다. 사람 검토 전이다.
 
 책임의 한도(제39조 단서의 지분비율 한도, 제41조의 양수한 재산의 가액)는 `Liable39`·`Liable41`에 넣지 않고,
-한도가 있는지·고지세액이 한도 안인지만 따로 정의했다(`CapLaw`, `ShareCapped`, `NoShareLimit`, `WithinAssets41`).
+한도가 있는지·고지세액이 한도 안인지만 따로 정의했다(`CapLaw`, `ShareCapped`, `WithinAssets41`).
 -/
 
 namespace VJK.NTS.SecondaryLiability
@@ -407,24 +407,13 @@ def Liable39 (w : World) : Prop :=
 
 /-- 과점주주의 책임을 소유주식(출자액) 비율로 한정하는 단서가 있는 법이 적용된다. 단서는 법률 제5579호(1999. 1. 1. 시행)가 신설했다.
 제5579호 부칙에는 적용례가 없다. [법리] 그런 때에는 제2차 납세의무가 성립한 당시의 법을 적용하고 그 성립 시기는 적어도 주된 납세의무의
-납부기한이 지난 뒤다(2003두13083, 2004두3656). 그래서 표기가 없으면 납부기한이 1998. 12. 31. 이후일 때로 한정한다. -/
+납부기한이 지난 뒤다(2003두13083, 2004두3656). 그래서 납부기한이 1998. 12. 31. 이후면 판결문이 어느 법을 인용했는지와 관계없이 그렇다
+(원심이 옛 법을 잘못 적용한 사건에서 인용 표기에 기대면 다툰 점을 전제로 받게 된다). 납부기한이 그 전이면 여기서는 말하지 않는다. -/
 def CapLaw (w : World) : Prop :=
-  match w.lawBefore with
-  | some n => 5579 < n
-  | none => 19981231 ≤ w.primaryDue
+  19981231 ≤ w.primaryDue ∨ ∃ n, w.lawBefore = some n ∧ 5579 < n
 
 /-- 그 과점주주의 책임은 소유주식 비율에 따른 금액을 한도로 한다: 제2호의 과점주주에게만 단서가 적용된다(무한책임사원은 한도가 없다). -/
 def ShareCapped (w : World) : Prop := CapLaw w ∧ Oligo w
-
-/-- 단서가 신설되기 전(법률 제5579호로 개정되기 전)의 법이 적용되는 주주·유한책임사원이다. 이때 제39조 제2호에 해당하면
-[법리] 각자가 다른 과점주주와 독립하여 법인의 체납세액 전액에 대하여 책임지고, 책임이 주식 점유비율로 한정되거나
-민법 제408조의 분별의 이익이 생기지 않는다(87누1070, 90누1083, 95누14770). 과점주주에 해당하는지는 따로다(`Obligor39`). -/
-def NoShareLimit (w : World) : Prop := (∃ n, w.lawBefore = some n ∧ n ≤ 5579) ∧ EligibleRole w
-
-/-- 한도가 있는 법과 없는 법이 함께 적용되지 않는다. -/
-theorem not_capLaw_of_noShareLimit (w : World) (h : NoShareLimit w) : ¬ CapLaw w := by
-  obtain ⟨⟨n, hn, hle⟩, _⟩ := h
-  simp only [CapLaw, hn]; omega
 
 /-! ## 사업양수인: 제41조, 시행령 제22조 -/
 
@@ -662,8 +651,9 @@ example : ¬ ShareCapped { World.base with
     primaryDue := 19990715, role := .shareholder, holders := [{ rel := .self, bp := 3500 }] } := by
   rintro ⟨_, _, h⟩
   exact not_majority_of_total _ (by simp [ThresholdMet, bpSum, World.base]) h
-/- 개정 뒤의 법이면 한도가 없다고 하지 않는다. -/
-example : ¬ NoShareLimit { World.base with lawBefore := some 11124, role := .shareholder } := by simp [NoShareLimit]
+/- 납부기한이 1999년이면 옛 법의 표기가 있어도 개정법이고, 납부기한이 그 전이면 옛 법의 표기에서 한도가 나오지 않는다. -/
+example : CapLaw { World.base with lawBefore := some 5579, primaryDue := 19990331 } := by simp [CapLaw]
+example : ¬ CapLaw { World.base with lawBefore := some 5579, primaryDue := 19980630 } := by simp [CapLaw]
 /- 고지세액이 양수한 재산의 가액을 넘으면 한도 안이 아니다. -/
 example : ¬ WithinAssets41 { World.base with assetValue := some 100, noticedTax := some 101 } := by simp [WithinAssets41]
 

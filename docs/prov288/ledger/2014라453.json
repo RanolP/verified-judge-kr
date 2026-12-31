@@ -127,25 +127,30 @@
      "name": "f1",
      "src": "s13",
      "quote": "그 보전의 필요성이 소멸되었다는 이유로 이 사건 가처분결정을 취소하는 결정(제1심 결정)을 하였다",
-     "prop": "w.ground = some .changed"
+     "prop": "w.ground = some .changed",
+     "note": "보전의 필요성 소멸은 사정변경 사유다(s17)."
     },
     {
      "name": "f2",
      "src": "s17",
-     "quote": "그 결정이 2004. 2. 26. 확정되긴 하였으나, 피신청인이 농지취득자격증명을 발급받지 못하여",
-     "prop": "w.circumstance = some .titleNoCertificate"
+     "quote": "본안소송에서 위 화해권고결정이 확정된 후 피신청인이 아직까지 그 본집행을 하지 아니한 것",
+     "prop": "w.circumstance = some .titleUnused",
+     "note": "집행권원을 얻고 본집행을 하지 않았다는 사정만 옮겼다. 즉시 집행할 수 있었는지는 다툼이고 obstacle의 문제로 남긴다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "legal_obstacle"
+    "title_unused"
    ],
-   "status": "proved",
-   "model": "ground := some .changed\ncircumstance := some .titleNoCertificate",
-   "same_case_doctrine": [],
-   "goal": "¬ w.abandoned → ¬ CancelGround w",
-   "proof": "intro ha h\nsimp only [CancelGround, hf.f1, Changed, hf.f2] at h\nexact ha h",
-   "note": "장애사유가 있었다는 판단은 전제로 받지 않고, 농지취득자격증명을 받지 못했다는 사실과 농지법 제8조에서 끌어냈다. 보전의사를 포기했는지는 평가라 조건으로 남긴 약한 목표다. 확정된 화해권고결정이 이전등기를 명한 것이라는 점은 같은 문장 앞부분에 있다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "[순환] 결론은 본집행을 하지 못할 장애사유가 있었다는 판단(s17)에 달려 있는데 바로 그 점이 다툼이다. w.obstacle을 전제로 받지 않으면 규칙에서 부정 결론이 나오지 않는다. 농지취득자격증명을 받지 못한 것을 장애로 보는 규칙은 근거가 이 결정의 적용 문장(s17)뿐이고, 84다카2331은 채권자가 정당한 이유 없이 게을리한 때를 빼는데 그 점의 인정이 없어 쓰지 않는다.",
+   "partial": {
+    "goal": "CancelGround w ↔ ¬ w.obstacle",
+    "proof": "simp only [CancelGround, Changed, hf.f1, hf.f2]"
+   },
+   "model": "ground := some .changed\ncircumstance := some .titleUnused",
+   "same_case_doctrine": []
   }
  ]
 }

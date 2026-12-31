@@ -432,7 +432,7 @@ def StatementDuty (w : World) : Prop :=
   IssuerWithholds w ∧ (∃ d, w.stockSoldOn = some d ∧ 20020101 ≤ d) ∧ ¬ StatementExempt w
 
 /-- 지급명세서 미제출 가산세: 구 법인세법 제76조 제7항. 산출세액이 없는 때에도 징수하므로(같은 항 단서) 본세가 있는지는
-요건이 아니다. -/
+요건이 아니다. 의무 해태를 탓할 수 없는 정당한 사유가 있으면 가산세를 매기지 않는다는 예외는 여기서 판단하지 않는다. -/
 def StatementPenalty (w : World) : Prop := StatementDuty w ∧ w.statementFiled = some false
 
 /-! ## 증여받은 주식의 취득가액 -/
@@ -440,7 +440,8 @@ def StatementPenalty (w : World) : Prop := StatementDuty w ∧ w.statementFiled 
 /-- 증여자의 취득가액으로 양도차익을 셈한다: 구 법인세법 제92조 제2항 제1호 단서, 시행령 제129조 제3항 제2호 본문. 단서(수증
 당시의 시가)는 수증소득이 "과세된 경우"에만 쓴다(2000. 12. 29. 신설, 2001. 1. 1.부터).
 [법리: gift_basis] 조세조약에 따라 비과세되어 실제 과세된 바 없으면 단서를 쓸 수 없고, 본문은 원천지국에 과세권이 있는
-양도소득의 범위를 정한 것이어서 수증소득을 거주지국에서만 과세하는 조약 조항에 어긋나지 않는다(2016두39290 s12·s14). -/
+양도소득의 범위를 정한 것이어서 수증소득을 거주지국에서만 과세하는 한·룩 조세조약 제21조 제1호에 어긋나지 않는다
+(2016두39290 s12·s14). 이 정의는 국내법의 취득가액만 말하고 다른 조약과의 관계는 말하지 않는다. -/
 def DonorCostBasis (w : World) : Prop :=
   w.giftedSharesSold = true ∧ (∃ d, w.stockSoldOn = some d ∧ 20010101 ≤ d) ∧
   ∃ g, w.giftIncomeTax = some g ∧ g ≠ .taxed

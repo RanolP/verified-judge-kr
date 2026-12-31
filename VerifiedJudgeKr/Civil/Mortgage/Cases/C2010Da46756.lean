@@ -58,24 +58,32 @@ namespace I2
 법원의 결론: 물상대위로 우선변제를 받지 못한다
 [s16] 원문: "‘압류재산에 관계되는 저당권에 의하여 담보된 채권’으로 볼 수는 없다"
 
-**미증명** (rule_gap): 물상대위권을 행사하지 않은 채권이 국세징수법 제81조 제1항 제3호의 "압류재산에 관계되는 저당권에 의하여 담보된 채권"에 드는지는 체납처분 청산의 배분 규정 해석이고, 규칙은 이 규정을 담고 있지 않다. 물상대위 우선변제권 상실만으로는 이 쟁점의 결론이 되지 않는다.
+이 판결이 스스로 세운 법리로 증명함: tax_distribution
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "저당목적물인 이 사건 부동산이 수용됨으로써 저당목적물의 변형물인 소외인의 토지수용보상금지급청구권" -/
   f1 : w.fund = some .expropriation
   /-- [s11] 원문: "물상대위권을 행사하기 전에, 피고 산하 서대구세무서장이 국세징수법 제41조에 의하여 토지수용보상금지급청구권을 압류함으로써 소외인을 대위하여 추심권을 취득하고 이러한 추심권자의 자격으로 한국토지공사로부터 토지수용보상금을 지급받은" -/
   f2 : w.beforePayout = some false
+  /-- [s11] 원문: "서대구세무서장이 국세징수법 제41조에 의하여 토지수용보상금지급청구권을 압류함으로써 소외인을 대위하여 추심권을 취득하고 이러한 추심권자의 자격으로 한국토지공사로부터 토지수용보상금을 지급받은" -/
+  f3 : w.taxDistribution = some true
+
+theorem holding (w : World) (hf : Findings w) : TaxDistributionExcluded w := by
+  exact ⟨hf.f3, ⟨_, hf.f1, trivial⟩, Or.inr hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     fund := some .expropriation
-    beforePayout := some false }
+    beforePayout := some false
+    taxDistribution := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

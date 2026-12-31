@@ -356,29 +356,26 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "피고가 운영하는 철도역 구내매점에서",
-     "prop": "w.taxi = some false"
-    },
-    {
-     "name": "f2",
-     "src": "s16",
      "quote": "기본급 없이 상품판매액수에 소정의 성과급율을 곱하여 산출한 성과급을 지급받는",
-     "prop": "w.item = some ⟨.output, none, none⟩",
-     "note": "지급 주기와 지급률의 근거 규정은 이 구절에 없어 none으로 두었다."
-    },
-    {
-     "name": "f3",
-     "src": "s26",
-     "quote": "최저임금법(2005. 5. 31. 법률 7563호로 개정되기 전의 것)",
-     "prop": "w.statedEra = some .old"
+     "prop": "w.commissionOnly = some true"
     }
    ],
-   "assessments": [],
-   "model": "taxi := some false\nitem := some ⟨.output, none, none⟩\nstatedEra := some .old",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "도급제 등으로 근로시간 파악이 어려운 경우의 최저임금액 특례(제5조 제3항, 시행령 제4조)를 담은 규칙이 없다. 규칙의 RateIs는 고시된 시간급만 쓴다. 이 판결은 고시 금액을 그대로 쓸 수 없고 법원이 제반 사정을 참작해 월 최저임금액을 정해야 한다고 했으며, 얼마인지는 심리하라고 환송했다.",
-   "status": "unproved",
-   "same_case_doctrine": []
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "정확한 실근로시간을 산출하는 것이 어려우며",
+     "prop": "w.hoursUnclear",
+     "note": "원심이 확정한 사실로 적혀 있으나 평가가 섞여 판단으로 받았다."
+    }
+   ],
+   "model": "commissionOnly := some true\nhoursUnclear := True",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "NoticeRateOff w",
+   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "doctrines_used": [],
+   "note": "제5조 제3항과 시행령 제4조의 문언에서 끌어냈다. 법원이 제반 사정을 참작해 금액을 정해야 한다는 부분(s26)은 증명하지 않았다."
   },
   {
    "id": "2004다48836-2",
@@ -393,23 +390,22 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s16",
-     "quote": "피고가 운영하는 철도역 구내매점에서",
-     "prop": "w.taxi = some false"
-    },
-    {
-     "name": "f2",
-     "src": "s26",
-     "quote": "최저임금법(2005. 5. 31. 법률 7563호로 개정되기 전의 것)",
-     "prop": "w.statedEra = some .old"
+     "src": "s48",
+     "quote": "월급제인 이 사건의 경우",
+     "prop": "w.payTermMonths = some 1"
     }
    ],
    "assessments": [],
-   "model": "taxi := some false\nstatedEra := some .old",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "미달 여부를 임금산정 기준기간(월급제이면 1개월, 상한 1개월)의 평균으로 견준다는 법리가 규칙에 따로 없다. 규칙의 Counted는 단위기간의 금액을 그 기간의 시간으로 나누어 이 법리와 어긋나지 않지만, 어느 기간을 써야 하는지를 결론으로 내지 않는다.",
-   "status": "unproved",
-   "same_case_doctrine": []
+   "model": "payTermMonths := some 1",
+   "status": "proved",
+   "same_case_doctrine": [
+    "compare_term"
+   ],
+   "goal": "ComparedMonthly w",
+   "proof": "exact ⟨1, hf.f1, by decide⟩",
+   "doctrines_used": [
+    "compare_term"
+   ]
   }
  ]
 }

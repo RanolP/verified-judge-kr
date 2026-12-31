@@ -15,8 +15,7 @@
    "DupClinic w",
    "MustClose w",
    "ClinicBarred w",
-   "QuasiBeyond w",
-   "NurseDeathDx w"
+   "QuasiBeyond w"
   ],
   "no_ground": [
    "¬ SuspGroundMet w",
@@ -43,7 +42,6 @@
  },
  "weak_goals": [
   "QuasiBeyond w",
-  "NurseDeathDx w",
   "¬ RetentionBreach w",
   "CertHandedBreach w"
  ],
@@ -107,7 +105,6 @@
   "RetentionBreach",
   "QuasiScope",
   "QuasiBeyond",
-  "NurseDeathDx",
   "IsCertificate",
   "CertHandedBreach",
   "DoublePunished"
@@ -263,12 +260,6 @@
    "text": "의료법 시행규칙 제15조 제1항 각 호의 보존 대상 기록은 한정적으로 열거한 것이다",
    "sources": [
     "2009구합28766"
-   ]
-  },
-  "death_diagnosis": {
-   "text": "사망의 진단은 의사 등이 직접 환자를 대면하여 하는 의료행위이고, 간호사는 의사의 개별적 지도·감독이 있어도 할 수 없다. 사망진단서는 그 진단 결과를 표시하는 문서다",
-   "sources": [
-    "2017도10007"
    ]
   },
   "self_dispensed_certificate": {

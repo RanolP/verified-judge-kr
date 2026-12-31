@@ -22,23 +22,35 @@ namespace I1
 법원의 결론: 부과한 자에게 부과 권한이 있다
 [s16] 원문: "피고의 이 사건 처분은 권한이 있는 자에 의한 처분으로서 적법하다"
 
-**미증명** (rule_gap): 순환: 행정재산의 관리를 위탁받은 피고에게 변상금 부과 권한이 있는지가 다툰 점이다. 국유재산법은 일반재산의 수탁자만 적는다. 이 판결은 구 철도산업발전기본법과 위탁계약에서 권한을 끌어냈는데 그 법은 이 영역 밖이다. levierEmpowered로 받으면 결론을 전제로 받는 것이다.
+이 판결이 스스로 세운 법리로 증명함: rail_trustee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 국유재산법(2011. 3. 30. 법률 제10485호로 개정되기 전의 것) 제72조 제1항" -/
   f1 : w.regime = .state
-  /-- [s14] 원문: "국토해양부장관과 피고는 구 철도기본법 제23조 제4항에 따라 철도자산의 효율적이고 체계적인 관리를 위하여 국토해양부장관이 피고에게 이 사건 토지들을 비롯한 철도자산의 관리를 위탁하는 내용의 이 사건 관리위탁 계약(을 제1호증)을 체결한 사실" -/
+  /-- [s15] 원문: "행정재산인 이 사건 토지들" -/
   f2 : w.levier = some .entrustedAdmin
+  /-- [s14] 원문: "국토해양부장관과 피고는 구 철도기본법 제23조 제4항에 따라 철도자산의 효율적이고 체계적인 관리를 위하여 국토해양부장관이 피고에게 이 사건 토지들을 비롯한 철도자산의 관리를 위탁하는 내용의 이 사건 관리위탁 계약(을 제1호증)을 체결한 사실" -/
+  f3 : w.railTrust = true
+  /-- [s14] 원문: "위 관리위탁 계약 제3조 제1항 카호에서 관리위탁 업무로서 국유재산법 제72조에 따른 변상금 징수 업무를 규정하고 있는 사실" -/
+  f4 : w.trustCoversSurcharge = true
+
+theorem holding (w : World) (hf : Findings w) : RailTrusteeAuthorized w := by
+  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    levier := some .entrustedAdmin }
+    regime := .state
+    levier := some .entrustedAdmin
+    railTrust := true
+    trustCoversSurcharge := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -87,7 +87,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": null,
-   "court_conclusion": "undetermined",
+   "court_conclusion": "deal_valid",
    "conclusion": {
     "src": "s9",
     "quote": "위 규정은 강행규정이 아니라 단속규정이라고 보아야 한다"
@@ -121,18 +121,17 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "self_deal"
+    "self_deal",
+    "self_deal_regulatory"
    ],
    "model": "charge := some .selfDeal\nisBrokerEtc := some true\nrequested := some true\ndealRole := some .principal",
-   "note": "법원은 직접 거래 금지 위반만으로 매매계약이 무효가 되지 않는다고 분명히 말했으나, 결론 분류에 거래계약의 효력이 없어 undetermined로 둠",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "직접 거래 금지 규정이 단속규정이어서 이를 위반한 매매계약도 무효가 아니라는 법리가 규칙에 없다. 결론 분류에도 거래계약의 효력에 관한 것이 없다. 직접 거래에 해당한다는 부분만 증명된다.",
-   "partial": {
-    "goal": "Violation w ∧ w.dealRole = some .principal",
-    "proof": "refine ⟨?_, hf.f4⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩"
-   },
-   "same_case_doctrine": []
+   "note": "결론 분류 deal_valid를 새로 두었다. 파기환송이지만 직접 거래 금지규정이 단속규정이라고 분명히 말했다. 다른 무효 사유는 말하지 않는다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "self_deal_regulatory"
+   ],
+   "goal": "DealSurvives w",
+   "proof": "refine ⟨?_, .selfDeal, hf.f1, rfl⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩"
   }
  ]
 }

@@ -59,35 +59,24 @@ namespace I2
 법원의 결론: 수용할 수 있다(다툰 요건을 갖췄다)
 [s17] 원문: "권한 있는 관할청에 의한 적법한 인가·고시가 없었다는 원고의 주장을 배척한 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: governor_no_approval
+**미증명** (rule_gap): 순환: 다툰 점은 실시계획의 작성·인가·고시가 권한 있는 관할청이 한 것인지다. 구청장이 조례에 따라 위임받았다는 것(s15)과 인가가 필요 없다는 것(s16)이 그 답이라 전제로 받지 않았다. 위임의 근거(옛 도시계획법 제98조 제2항, 서울특별시 도시계획조례 별표 3)는 원문이 없어 규칙으로 옮기지 못했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 도시계획시설사업의 시행자인 서울특별시장" -/
-  f1 : w.implementerOffice = some .governor
+  f1 : w.selfExecuting = some true
   /-- [s14] 원문: "이를 각 고시한 것" -/
   f2 : w.planNoticed = some true
-  /-- [s15] 원문: "서울특별시장으로부터 실시계획 작성, 인가 및 고시에 관한 사무’를 위임받아 행한 것임을 알 수 있으므로" -/
-  f3 : w.noticeDelegated = some true
-  /-- [s14] 원문: "이 사건 도시계획시설사업의 시행자인 서울특별시장" -/
-  f4 : w.selfExecuting = some true
-
-theorem holding (w : World) (hf : Findings w) : PlanByOffice w := by
-  exact ⟨Or.inr hf.f1, hf.f2, hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    implementerOffice := some .governor
     selfExecuting := some true
-    planNoticed := some true
-    noticeDelegated := some true }
+    planNoticed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

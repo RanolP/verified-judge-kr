@@ -29,7 +29,8 @@
    "ReasonUnlawful w"
   ],
   "reason_lawful": [
-   "¬ ReasonUnlawful w"
+   "¬ ReasonUnlawful w",
+   "¬ ReasonUnlawfulX w"
   ],
   "form_unlawful": [
    "FormUnlawful w"
@@ -128,7 +129,9 @@
   "LeadDays",
   "HearingStatute",
   "HearingByOther",
-  "StartedFrom"
+  "StartedFrom",
+  "NominationReason",
+  "ReasonUnlawfulX"
  ],
  "doctrines": {
   "item9_partial": {
@@ -229,6 +232,18 @@
    "text": "교육·훈련 목적의 적용 제외에는 신분을 박탈하는 퇴학처분이 들지 않는다",
    "sources": [
     "2016두33339"
+   ]
+  },
+  "duty_relief": {
+   "text": "군인사법상 보직해임은 잠정적 조치이고 법령이 심의위원회 의결·사전 통보·소명 기회·서면 통보를 정하고 있어 행정절차법의 처분 절차가 적용되지 않는다",
+   "sources": [
+    "2012두5756"
+   ]
+  },
+  "nomination_reason": {
+   "text": "부적격사유가 없는 총장 후보자들 가운데 더 적합한 사람을 임용제청한 경우에는 임용제청 행위 자체로 이유 제시 의무를 다한 것이다",
+   "sources": [
+    "2016두57564"
    ]
   }
  },

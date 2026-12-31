@@ -106,27 +106,35 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s11",
-     "quote": "원고가 1990.부터 1995.까지 사채를 할인발행하면서",
-     "prop": "w.item = .cost"
+     "src": "s8",
+     "quote": "당초 처분보다 손금산입액을 감소시켜서 1993 사업연도 법인세를 1,871,976,611원 증액하는 처분",
+     "prop": "w.disp = false"
     },
     {
      "name": "f2",
      "src": "s11",
-     "quote": "이 사건 처분을 한 사실",
-     "prop": "w.disp = false"
+     "quote": "상환기간에 안분하여 손금처리하는 사채할인발행차금 내지는 선지급이자인 사실, 피고는 원고가 이 사건 사채인수수수료를 사채발행비로 계상한 잘못을 1993 사업연도부터 바로잡음에 있어, 이미 국세부과권의 제척기간이 경과한 1990 사업연도부터 1992 사업연도까지 발생한 사채인수수수료를 사채할인발행차금으로 계상하여 월할 상각한 총금액 중 1992 사업연도까지 사채발행비로 계상되어 이미 손금산입된 금액은 그대로 두고, 나머지 금액을 1993. 1. 1. 이후로 안분하여",
+     "prop": "w.bondDiscountIn = true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "1993 사업연도 법인세를",
+     "prop": "w.yName = some 1993"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s12",
     "quote": "원심의 위와 같은 인정과 판단은 옳은 것으로 수긍이 가고"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "사채할인발행차금을 상환기간에 안분해 손금산입하는 규칙이 없다. 사업연도 기간도 적혀 있지 않다.",
-   "model": "item := .cost\ndisp := false",
-   "same_case_doctrine": []
+   "model": "disp := false\nbondDiscountIn := true\nyName := some 1993",
+   "same_case_doctrine": [],
+   "goal": "StruckX w",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.bondDiscount hf.f2 ⟨1993, hf.f3, by decide, by decide⟩)⟩",
+   "doctrines_used": [],
+   "note": "사채인수수수료가 사채할인발행차금이라는 것은 원심이 인정했고 피고도 그렇게 처리했다. 다툰 점(제척기간이 지난 앞 사업연도에 더 많이 손금산입한 것을 이유로 상각액을 줄일 수 있는가)은 조문이 매 사업연도에 균등액을 상각하게 할 뿐 그런 예외를 두지 않았다는 데서 답이 나온다."
   }
  ]
 }

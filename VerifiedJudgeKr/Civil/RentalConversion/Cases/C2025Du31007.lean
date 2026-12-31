@@ -50,31 +50,8 @@ namespace I2
 법원의 결론: 그 사정으로는 분양전환승인이 위법하지 않다(승인할 수 있다)
 [s45] 원문: "구 임대주택법 제21조 제2항에 기초한 이 사건 처분을 할 수 있다고 판단하였다"
 
-이 판결이 스스로 세운 법리로 증명함: approval_again
+**미증명** (rule_gap): 다툰 점은 임대의무기간 경과에 기초한 승인이 이미 있었는데도 부도 등을 이유로 다시 승인할 수 있는지다. 앞선 승인을 말하지 않는 목표(부도 등의 사유와 적용 법)는 그 다툼과 떨어져 있다. 또 부도 등에 해당한다는 것은 쟁점 3에서 다툰 평가여서 사실로 받을 수 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "[2] 구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것) 제21조" -/
-  f1 : w.basis = some (.cited .act2008)
-  /-- [s48] 원문: "원고가 1년 6개월을 초과하여 이 사건 융자금에 대한 이자를 내지 아니하여" -/
-  f2 : w.landlordDefault = some true
-
-theorem holding (w : World) (hf : Findings w) : DefaultApprovalGround w := by
-  exact ⟨hf.f2, Or.inl (by simp [Governs, basisLaw, hf.f1])⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    basis := some (.cited .act2008)
-    landlordDefault := some true }
-
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

@@ -146,34 +146,28 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "이 사건 보직해임 처분",
-     "prop": "w.act = .benefitWithdrawal"
+     "quote": "원고에 대한 이 사건 보직해임 처분은",
+     "prop": "w.act = .dutyRelief"
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "원고에 대한 이 사건 보직해임 처분",
-     "prop": "w.person = .addressee"
-    },
-    {
-     "name": "f3",
      "src": "s9",
      "quote": "원고는 공군사관학교의 중국어 조교수로서",
      "prop": "w.subject = .civilService"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 보직해임이 제3조 제2항 제9호에 따라 제외되는지가 다툰 점이어서 w.unfit, w.equivalent를 받지 않았다. 규칙의 사실 갈래는 처분사유 설명서와 소청 같은 사후 심사(2012두26180)인데, 이 판결이 든 것은 처분 전 보직해임심의위원회의 통보·출석 소명·의결의 서면 통보(s14)여서 그 갈래에 맞지 않는다.",
-   "model": "act := .benefitWithdrawal\nsubject := .civilService",
-   "partial": {
-    "goal": "Adverse w ∧ Party w",
-    "proof": "exact ⟨by simp [Adverse, hf.f1], Or.inl hf.f2⟩"
-   },
-   "note": "징계가 아닌 인사 처분이다. 이유 제시(제23조) 주장은 적용 제외를 이유로 배척되었다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "duty_relief"
+   ],
+   "status": "proved",
+   "model": "act := .dutyRelief\nsubject := .civilService",
+   "note": "보직해임이 제3조 제2항 제9호의 두 유형 가운데 하나에 든다는 판단(s15)은 전제로 받지 않았고, 처분의 종류에서 규칙으로 끌었다. 규칙의 근거는 군인사법령의 절차와 이 판결 s13·s14다. 처분일은 본문에 없다. 적용 법률(2011. 5. 24. 개정 전 군인사법)은 보직해임심의위원회가 생긴 뒤의 것이다.",
+   "same_case_doctrine": [
+    "duty_relief"
+   ],
+   "goal": "¬ Covered w",
+   "proof": "exact fun c => c.2.2.1 (by simp [ExcludedSubject, hf.f1, hf.f2])"
   }
  ]
 }

@@ -471,7 +471,8 @@ def ProvisionalExcluded (w : World) : Prop :=
 def FirstDesignated (w : World) (d : Date) : Prop :=
   .designated d ∈ w.replotActs ∧ ∀ e, .designated e ∈ w.replotActs → d ≤ e
 
-/-- 환지 관련 처분들에서 지정일을 골라 `ProvisionalExcluded`의 기간(조특법 3년, 구 소득세법 1년)을 센 제외 사유. -/
+/-- 환지 관련 처분들에서 지정일을 골라 `ProvisionalExcluded`의 기간(조특법 3년, 구 소득세법 1년)을 센 제외 사유.
+당초의 지정일을 쓰지 않을 특별한 사정이 없다는 것까지는 말하지 않는 약한 목표다. -/
 def ExcludedByFirstDesignation (w : World) : Prop :=
   ∃ p, FirstDesignated w p ∧ ProvisionalExcluded { w with provisional := some p }
 

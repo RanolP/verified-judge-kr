@@ -143,7 +143,9 @@
    "old_expect": "lawful",
    "old_note": "대법원은 근로제공의 대가로 최대주주(웅진홀딩스)로부터 2008. 12. 2. 취득한 주식도 '유상으로 취득한 경우'에 해당하고, 정산기준일(상장일부터 3월이 되는 날인 2010. 9. 30.)을 기준으로 제63조 제3항 할증률을 적용하여 증여이익을 계산한 것이 적법하다는 원심을 지지하여 원고 상고를 기각하였다. 상장일 자체는 판결문에 날짜로 적혀 있지 않다",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "labor_is_paid"
+   ],
    "conclusion": {
     "src": "s20",
     "quote": "유상으로 취득한 경우’에 해당하고"
@@ -154,14 +156,23 @@
      "src": "s10",
      "quote": "2008. 12. 2. 이사회 결의를 거쳐 원고에게 웅진에너지 경영성과에 대한 보상으로 웅진에너지의 비상장주식 76,000주",
      "prop": "w.basis = some .listing"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "원고가 근로제공의 대가로 이 사건 주식을 취득한 것",
+     "prop": "w.acqFor = some .labor"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "근로 대가로 받은 주식이 \"유상 취득\"인지와 할증률 판정 기준일(정산기준일)의 해석 쟁점이다. 근로 대가 취득 사실에서 유상취득을 말하는 것은 법리를 되풀이할 뿐이고, 할증률 요건은 규칙에 없다.",
-   "model": "basis := some .listing",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .listing\nacqFor := some .labor",
+   "same_case_doctrine": [
+    "labor_is_paid"
+   ],
+   "goal": "PaidAcquisition w",
+   "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
+   "note": "근로의 대가라는 사실은 쟁점 1에서 다투어져 확정된 것이고 이 쟁점에서는 원고도 같은 전제에 선다. 할증률 판정 기준일(정산기준일)은 이 목표에 없다(inh60의 2016두39726-3이 증명)."
   }
  ]
 }

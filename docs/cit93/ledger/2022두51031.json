@@ -359,7 +359,7 @@
     "shipping_not_other"
    ],
    "goal": "¬ ShippingAllSource w",
-   "proof": "rintro ⟨_, h | h⟩\n· simp [TransportSource, hf.f1, hf.f2] at h\n· exact h.1 (Or.inr (Or.inr hf.f4))",
+   "proof": "rintro ⟨_, h | h⟩\n· simp [TransportSource, hf.f1, hf.f2] at h\n· rw [hf.f1] at h; cases h.2",
    "note": "매출수익 전부를 국내원천소득으로 볼 수 없다는 것까지다. 국내 선적분이 얼마인지, 상호면세 공제의 증명책임은 말하지 않는다(파기환송). (차)목 부분의 규칙은 이 판결의 법리(s26)에서 왔다."
   }
  ]

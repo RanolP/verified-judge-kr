@@ -10,8 +10,7 @@
   "lawful": [
    "Denied w",
    "Denied w ∧ ¬ CorpPriceExempt w",
-   "GiftDenied w",
-   "Denied w ∧ AppraisalFitsDeal w"
+   "GiftDenied w"
   ],
   "unlawful": [
    "¬ Denied w",
@@ -60,7 +59,6 @@
   "Window",
   "GiftDenied",
   "ValuationDefective",
-  "AppraisalFitsDeal",
   "NetAssetFloor"
  ],
  "doctrines": {
@@ -141,12 +139,6 @@
    "text": "증여 후 양도 부인의 증여는 실지로 존재해야 한다",
    "sources": [
     "88누5228"
-   ]
-  },
-  "deal_time": {
-   "text": "정상적인 거래인지, 시가보다 낮은지는 거래 당시를 기준으로 판단한다",
-   "sources": [
-    "88누5273"
    ]
   },
   "net_asset_floor": {

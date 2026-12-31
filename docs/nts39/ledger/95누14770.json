@@ -210,26 +210,14 @@
      "src": "m1",
      "quote": "구 국세기본법시행령(1994. 12. 31. 대통령령 제14473호로 개정되기 전의 것) 제20조",
      "prop": "w.decreeBefore = some 14473"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "주주로 등재된 것",
-     "prop": "w.role = .shareholder"
     }
    ],
-   "status": "proved",
-   "model": "lawBefore := some 4672\ndecreeBefore := some 14473\nrole := .shareholder",
-   "note": "법리 문장 s18~s19와 이를 수긍한 s20이 전부이고 이 쟁점에 따로 인정된 사실은 없다. 다툰 점은 과점주주가 여럿일 때 분별의 이익이 있는지라는 법리이고, 이 판결이 참조한 87누1070의 법리로 증명했다. 원고들이 과점주주인지는 쟁점 1이고 여기서 말하지 않는다(약한 목표).",
-   "same_case_doctrine": [
-    "full_amount"
-   ],
-   "assessments": [],
-   "goal": "NoShareLimit w",
-   "proof": "exact ⟨⟨4672, hf.f1, by decide⟩, Or.inl hf.f3⟩",
-   "doctrines_used": [
-    "full_amount"
-   ]
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "이 쟁점은 과점주주가 여럿일 때 각자가 법인의 체납세액 전액에 대하여 책임을 지는지(민법 제408조의 분별의 이익이 있는지)라는 책임의 범위·액수 문제다. 규칙은 제2차 납세의무의 성립 요건만 옮겼고 책임의 범위는 담고 있지 않다(Rules.lean 머리말: 한도는 액수 문제라 없다). 옛 법이 적용되는 주주라는 것만으로 \"한도가 없다\"고 하는 목표는 전제를 되풀이할 뿐 분별의 이익에 관한 다툼에 답하지 않아 쓰지 않는다.",
+   "model": "lawBefore := some 4672\ndecreeBefore := some 14473",
+   "note": "법리 문장 s18~s19와 이를 수긍한 s20이 전부이고 이 쟁점에 따로 인정된 사실은 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

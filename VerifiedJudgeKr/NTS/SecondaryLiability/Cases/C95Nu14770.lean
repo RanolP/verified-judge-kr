@@ -67,32 +67,24 @@ namespace I4
 법원의 결론: 제2차 납세의무를 진다
 [s20] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: full_amount
+**미증명** (rule_gap): 이 쟁점은 과점주주가 여럿일 때 각자가 법인의 체납세액 전액에 대하여 책임을 지는지(민법 제408조의 분별의 이익이 있는지)라는 책임의 범위·액수 문제다. 규칙은 제2차 납세의무의 성립 요건만 옮겼고 책임의 범위는 담고 있지 않다(Rules.lean 머리말: 한도는 액수 문제라 없다). 옛 법이 적용되는 주주라는 것만으로 "한도가 없다"고 하는 목표는 전제를 되풀이할 뿐 분별의 이익에 관한 다툼에 답하지 않아 쓰지 않는다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 국세기본법(1993. 12. 31. 법률 제4672호로 개정되기 전의 것) 제39조 제2호" -/
   f1 : w.lawBefore = some 4672
   /-- [m1] 원문: "구 국세기본법시행령(1994. 12. 31. 대통령령 제14473호로 개정되기 전의 것) 제20조" -/
   f2 : w.decreeBefore = some 14473
-  /-- [s10] 원문: "주주로 등재된 것" -/
-  f3 : w.role = .shareholder
-
-theorem holding (w : World) (hf : Findings w) : NoShareLimit w := by
-  exact ⟨⟨4672, hf.f1, by decide⟩, Or.inl hf.f3⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 4672
-    decreeBefore := some 14473
-    role := .shareholder }
+    decreeBefore := some 14473 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

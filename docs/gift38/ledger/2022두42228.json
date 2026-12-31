@@ -231,14 +231,27 @@
      "src": "s12",
      "quote": "2016. 7. 29.",
      "prop": "w.giftDate = some 20160729"
+    },
+    {
+     "name": "f4",
+     "src": "s29",
+     "quote": "이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실",
+     "prop": "w.passedToDonor = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s29",
+     "quote": "2016. 12. 31. 이 사건 주식을",
+     "prop": "w.passedOn = some 20161231"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법 제4조 제4항의 증여재산 반환 비과세 요건(신고기한 안에 증여자에게 반환)이 쟁점이다. 규칙에 반환 비과세가 없고, ‘요건을 충족하지 못했다’를 전제로 받으면 결론의 반복이 된다.",
-   "model": "basis := some .capIncrease\nthirdPartyAllot := true\ngiftDate := some 20160729",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .capIncrease\nthirdPartyAllot := true\ngiftDate := some 20160729\npassedToDonor := some false\npassedOn := some 20161231",
+   "same_case_doctrine": [],
+   "goal": "¬ ReturnExempt w",
+   "proof": "rintro ⟨h, _⟩\nrw [hf.f4] at h\ncases h",
+   "note": "요건 하나(증여자인 기존 주주에게 반환)가 없는 것만으로 선다. 넘긴 날(12. 31.)도 신고기한(10월 말)을 지났다. 2016. 10. 12. 합의로 이미 반환했다는 원고 주장은 대법원이 받아들이지 않았다. 주식 평가(보충적 평가방법)의 다툼은 목표에 없다."
   }
  ]
 }

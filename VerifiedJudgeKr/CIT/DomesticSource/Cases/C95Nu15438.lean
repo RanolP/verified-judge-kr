@@ -22,34 +22,21 @@ namespace I1
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s13] 원문: "원심판결은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: damages_claim_not_asset
+**미증명** (rule_gap): 법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 지급액이 "국내에 있는 자산과 관련하여" 받은 것인지가 쟁점인데, 판결은 "할 수 없음이 분명"하다고만 하고 관련 자산이 무엇인지 정하는 법리를 적지 않았다. 손해배상청구권이 국내 자산이 아니라는 일반 법리는 뒤의 97누966에서 적혔다. 그 법리를 쓰려면 관련 자산이 손해배상청구권뿐이라는 사실이 있어야 하는데, "손해배상 청구소송을 제기하여"(s8)는 다른 국내 자산과 관련이 없다는 것까지 말하지 않는다(2027-01 검토).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "손해배상금 합계" -/
   f1 : w.asserted = .assetDamages
-  /-- [s8] 원문: "원고를 상대로 국내에 손해배상 청구소송을 제기하여" -/
-  f2 : w.relatedAsset = .damagesClaim
-  /-- [s8] 원문: "국내에는 사업장을 두고 있지 아니한 외국법인" -/
-  f3 : w.hasKRPE = some false
-
-theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
-  apply not_taxable_of_source
-  intro h
-  simp [Source, AssetDamagesSource, hf.f1, hf.f2] at h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asserted := .assetDamages
-    relatedAsset := .damagesClaim
-    hasKRPE := some false }
+    asserted := .assetDamages }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

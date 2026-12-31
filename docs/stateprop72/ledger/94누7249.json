@@ -82,7 +82,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "변상금·사용료에 관한 주된 쟁점",
-   "court_conclusion": "other",
+   "court_conclusion": "adjust_barred",
    "conclusion": {
     "src": "s9",
     "quote": "위 조례 제23조의 2의 규정을 적용하여 감액조정하여야 한다는 원고의 주장을 배척한 조치는 옳고"
@@ -90,31 +90,37 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "지방재정법 제87조",
-     "prop": "w.regime = .localGov"
+     "src": "s9",
+     "quote": "위 조례 제23조의 2의 규정을 적용하여 감액조정하여야 한다는",
+     "prop": "w.seoulAdjustClause = true",
+     "note": "그 조례의 적용이 다투어졌다는 사실만 옮긴다. 조정해야 한다는 원고의 주장은 배척되었다."
     },
     {
      "name": "f2",
      "src": "s9",
-     "quote": "이 사건 토지상에 무허가로 스레트브럭조 건물 1동을 축조하여",
-     "prop": "w.use = some .ownsStructure"
+     "quote": "1991. 6. 1.경부터 계속 사용함으로써",
+     "prop": "w.useFrom = some 19910601",
+     "note": "\"경\"이지만 그해에 점유를 시작했다는 데는 영향이 없다."
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "1991. 6. 1.경부터 계속 사용함으로써",
-     "prop": "w.useFrom = some 19910601"
+     "quote": "이 사건 1991년도 변상금부과처분",
+     "prop": "w.chargedYear = some 1991"
     }
    ],
    "assessments": [],
-   "model": "regime := .localGov\nuse := some .ownsStructure\nuseFrom := some 19910601",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "조례가 변상금에도 대부료 인상 조정을 두고 있었고, 전년도에 납부의무가 생기지 않은 첫해라서 조정하지 않는다는 결론이다. 규칙에는 조정의 요건(전년도에 납부하였거나 납부하여야 할 금액)이 없다. AdjustmentBarred는 2006. 1. 1. 뒤 부과분의 일률 배제여서 이 사건과 다른 법리다.",
+   "model": "seoulAdjustClause := true\nuseFrom := some 19910601\nchargedYear := some 1991",
    "note": "adjust_barred(변상금에는 조정을 하지 않는다)로 적으면 판결이 말하지 않은 일반 법리가 되므로 other로 했다. f3은 \"1991. 6. 1.경\"을 그날로 옮겼다.",
-   "status": "unproved",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "first_year"
+   ],
+   "same_case_doctrine": [
+    "first_year"
+   ],
+   "goal": "FirstYearUnadjusted w",
+   "proof": "exact ⟨hf.f1, 19910601, 1991, hf.f2, hf.f3, by decide⟩"
   }
  ]
 }

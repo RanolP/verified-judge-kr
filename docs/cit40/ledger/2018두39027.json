@@ -271,23 +271,57 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s14",
+     "quote": "감액되지 않고 남은 부분을 ‘이 사건 거부처분’",
+     "prop": "w.disp = true"
+    },
+    {
+     "name": "f2",
      "src": "s9",
      "quote": "매년 토지사용료를 지급",
      "prop": "w.item = Item.lease"
     },
     {
-     "name": "f2",
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고 소유의 토지(이하 ‘이 사건 토지’라 한다)에 각각 건축물을 신축하여 일정한 기간 동안 사용하면서 매년 토지사용료를 지급하고 토지사용기간 만료 후에는 원고에게 해당 건축물의 소유권을 무상으로 이전하기로 한 것",
+     "prop": "w.groundLease = true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "일정한 기간 동안 사용하면서 매년 토지사용료를 지급",
+     "prop": "w.rentTermOverYear = true"
+    },
+    {
+     "name": "f5",
      "src": "s14",
-     "quote": "감액되지 않고 남은 부분을 ‘이 사건 거부처분’",
-     "prop": "w.disp = true"
+     "quote": "이 사건 각 건축물의 토지사용기간 만료 시 가액을 토지사용기간으로 안분한 금액을 기초로",
+     "prop": "w.rentIncluded = some .endValueProrated"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "2008 사업연도부터 2012 사업연도까지의 각 법인세",
+     "prop": "∃ n, w.yName = some n ∧ 2008 ≤ n ∧ n ≤ 2012"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "시행령 제71조① 단서(경과 기간 안분) 규칙이 없다. 사업연도 기간도 판결문에 없다.",
-   "model": "item := Item.lease\ndisp := true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "disp := true\nitem := .lease\ngroundLease := true\nrentTermOverYear := true\nrentIncluded := some .endValueProrated\nyName := some 2008",
+   "same_case_doctrine": [
+    "deferredRent"
+   ],
+   "conclusion": {
+    "src": "s29",
+    "quote": "피고의 상고이유 주장은 정당하다"
+   },
+   "goal": "UpheldX w",
+   "proof": "exact Or.inl ⟨hf.f1, Or.inr (.deferredRent hf.f2 hf.f3 hf.f4 hf.f5 (by obtain ⟨n, h, h1, _⟩ := hf.f6; exact ⟨n, h, Nat.le_trans (by decide) h1⟩))⟩",
+   "doctrines_used": [
+    "deferredRent"
+   ],
+   "note": "법인세 경정거부 부분(파기)에 관한 쟁점이다. 토지사용기간이 1년을 넘는다는 것은 매년 사용료를 낸다는 약정에서 옮겼고, s21도 지급기간이 1년을 초과한다고 말한다. 감정가액 자체가 맞는지는 말하지 않는다."
   }
  ]
 }

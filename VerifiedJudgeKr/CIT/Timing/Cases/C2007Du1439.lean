@@ -22,18 +22,23 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s18] 원문: "원심의 위와 같은 판단은 정당하고"
 
-**미증명** (rule_gap): 상품을 공급받지 못해 손금이 생기지 않는다는 판단이다. '인도 없음'에서 결론을 내는 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: notSupplied
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "원고가 2002 사업연도에 소외 1 주식회사에게 의류매입을 위하여 선급금을 지급하였다" -/
-  f1 : w.item = .cost
+  /-- [s18] 원문: "선급금 244,000,000원에 상당하는 의류를 공급받지 못한 이상" -/
+  f1 : w.notSupplied = true
+
+theorem holding (w : World) (hf : Findings w) : Outside w := by
+  exact Or.inr (.notSupplied hf.f1)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .cost }
+    notSupplied := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

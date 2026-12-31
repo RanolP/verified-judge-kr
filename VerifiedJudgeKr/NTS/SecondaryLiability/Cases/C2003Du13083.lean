@@ -25,15 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: law_at_accrual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "개정 국세기본법의 시행일인 1999. 1. 1. 이후에 성립한 것이고" -/
-  f1 : w.lawBefore = none
   /-- [s8] 원문: "소외 회사의 위 부가가치세 납세의무의 납부기한은 피고가 1999. 3. 15.경 납세고지서에 의하여 지정한 납기일인 1999. 3. 31.이라고 할 것이므로" -/
   f2 : w.primaryDue = 19990331
 
 theorem holding (w : World) (hf : Findings w) : CapLaw w := by
-  simp [CapLaw, hf.f1, hf.f2]
+  exact Or.inl (by rw [hf.f2]; decide)
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +41,7 @@ def model : World :=
     primaryDue := 19990331 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

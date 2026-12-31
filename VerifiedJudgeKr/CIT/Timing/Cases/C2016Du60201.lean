@@ -24,10 +24,10 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s34] 원문: "법리를 오해함으로써 판결에 영향을 미친 위법이 있다"
 
-**미증명** (rule_gap): 분양계약 해제의 사정(수분양자의 잔금 미지급 등)에서 후발적 사유로 소득이 실현되지 않는다는 `unrealized`를 끌어내는 규칙이 없다. 이 법원의 판단은 2009 사업연도의 후발적 경정청구사유가 된다는 결론(s34)뿐이라 전제로 받지 않았다. 사업연도 개시일은 원심 a16에서 얻었다(f4).
+이 판결이 스스로 세운 법리로 증명함: rescission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "피고는 2013. 5. 8. 이를 거부하였다" -/
   f1 : w.disp = true
@@ -38,12 +38,16 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2016-10-26 선고 2016누34426 · a16] 원문: "사업연도를 매년 1. 1.부터 12. 31.까지로 정하고 있다"
   상급심에서 파기·배척되지 않음: 정관상 사업연도 사실이다. 원심은 파기됐지만 파기 사유는 시행령 제69조③의 적용시기와 특별한 사정의 법리(s34)이고 이 사실은 다투어지지 않았다. -/
   f4 : w.yStart = some 20090101
+  /-- [s16] 원문: "이 사건 아파트 등의 분양계약은 수분양자들의 잔금 미지급 등으로 인하여" -/
+  f5 : w.cancelGround = some .breach
+  /-- [s16] 원문: "이 사건 아파트 등의 분양계약은" -/
+  f6 : w.cancelContract = some .presale
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.unrealized → Struck w := by
-  intro h; obtain ⟨d, hd⟩ := hf.f3; exact Or.inl ⟨hf.f1, Or.inr ⟨⟨d, hd, h⟩, Or.inr ⟨20090101, hf.f4, by decide⟩⟩⟩
+theorem holding (w : World) (hf : Findings w) : StruckX w := by
+  obtain ⟨d, hd⟩ := hf.f3
+  exact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩)⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +55,12 @@ def model : World :=
     disp := true
     item := .progress
     cancelled := some 20120101
-    yStart := some 20090101 }
+    yStart := some 20090101
+    cancelGround := some .breach
+    cancelContract := some .presale }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

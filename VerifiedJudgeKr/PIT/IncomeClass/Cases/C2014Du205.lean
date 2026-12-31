@@ -22,8 +22,37 @@ namespace I2
 법원의 결론: 과세(원천징수)의 소득 구분이 적법하다
 [s25] 원문: "사업소득의 총수입금액에 해당한다고 본 결론은 앞서 본 법리에 따른 것으로서 정당하고"
 
-**미증명** (rule_gap): 제3자를 통해 받은 적립금을 거래상대방 장려금으로 잇는 규칙이 없다. 카드수수료 부담 사실(s18~s21)은 있으나, 제공자가 도매상이라는 판단은 원심 문장(s24)뿐이고 대법원은 원심 이유가 일부 부적절하다며 결론만 유지했다(s25).
+이 판결이 스스로 세운 법리로 증명함: indirect_incentive_scope
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "약국을 운영하는 원고" -/
+  f1 : w.industry = some .retail
+  /-- [s21] 원문: "결제대금의 3%에 해당하는 합계 170,979,255원 상당의 마일리지 또는 캐시백포인트" -/
+  f2 : w.payment = some .purchaseReward
+  /-- [s21] 원문: "의약품 도매상으로부터 의약품을 구매하면서 그 결제대금의 3%에 해당하는" -/
+  f3 : w.rewardOnBusinessPurchase = some true
+  /-- [s20] 원문: "현대카드사가 신덕약품 등으로부터 3.5%의 가맹점 수수료를 받아 그중 3% 상당을 원고에게 포인트로 적립해주는 것" -/
+  f4 : w.paidThroughThirdParty = some true
+
+theorem holding (w : World) (hf : Findings w) : BusinessIncome w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f2, hf.f3, hf.f4⟩)))
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    industry := some .retail
+    payment := some .purchaseReward
+    rewardOnBusinessPurchase := some true
+    paidThroughThirdParty := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

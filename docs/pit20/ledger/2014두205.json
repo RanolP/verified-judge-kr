@@ -177,14 +177,44 @@
     "src": "s25",
     "quote": "사업소득의 총수입금액에 해당한다고 본 결론은 앞서 본 법리에 따른 것으로서 정당하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s18",
+     "quote": "약국을 운영하는 원고",
+     "prop": "w.industry = some .retail"
+    },
+    {
+     "name": "f2",
+     "src": "s21",
+     "quote": "결제대금의 3%에 해당하는 합계 170,979,255원 상당의 마일리지 또는 캐시백포인트",
+     "prop": "w.payment = some .purchaseReward"
+    },
+    {
+     "name": "f3",
+     "src": "s21",
+     "quote": "의약품 도매상으로부터 의약품을 구매하면서 그 결제대금의 3%에 해당하는",
+     "prop": "w.rewardOnBusinessPurchase = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s20",
+     "quote": "현대카드사가 신덕약품 등으로부터 3.5%의 가맹점 수수료를 받아 그중 3% 상당을 원고에게 포인트로 적립해주는 것",
+     "prop": "w.paidThroughThirdParty = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "제3자를 통해 받은 적립금을 거래상대방 장려금으로 잇는 규칙이 없다. 카드수수료 부담 사실(s18~s21)은 있으나, 제공자가 도매상이라는 판단은 원심 문장(s24)뿐이고 대법원은 원심 이유가 일부 부적절하다며 결론만 유지했다(s25).",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "indirect_incentive_scope"
+   ],
+   "model": "industry := some .retail\npayment := some .purchaseReward\nrewardOnBusinessPurchase := some true\npaidThroughThirdParty := some true",
+   "status": "proved",
+   "same_case_doctrine": [
+    "indirect_incentive_scope"
+   ],
+   "goal": "BusinessIncome w",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [hf.f1], hf.f2, hf.f3, hf.f4⟩)))",
+   "note": "대구은행 카드도 석원약품이 가맹점 수수료를 부담하고 적립률을 정한 같은 구조다(s18·s19). 실질적 제공자가 도매상이라는 원심 판단(s24)은 쓰지 않았다. 약국은 의약품 소매업으로 옮겼다."
   }
  ]
 }

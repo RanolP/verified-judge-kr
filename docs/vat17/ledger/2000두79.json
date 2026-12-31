@@ -87,12 +87,56 @@
     "src": "s9",
     "quote": "원심의 위와 같은 인정 및 판단은 정당하고"
    },
-   "findings": [],
-   "model": "supplyYear := none",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 지분을 나눠 산 원고들이 세금계산서상 공급받는 자가 맞는지와 공급 전 교부 시 공급시기(법 제9조 제3항)이다. 규칙에는 공급받는 자 판정과 공급시기 의제가 없고, \"공급받는 자를 사실과 다르게 기재한 것이라고 할 수 없다\"를 전제로 받으면 순환이다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "소외 2로부터 이 사건 기중기 11대를 대금 1,620,000,000원에 구입하면서",
+     "prop": "w.contractBuyer = some true",
+     "note": "매수인은 원고들과 소외 1(원고 등)이고 세금계산서의 공급받는 자도 이들 각자다."
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원고 등은 소외 2로부터 이 사건 기중기 11대 중 3대는 1995. 10. 30. 및 10. 31. 먼저 인도받고, 나머지 8대는 그 후 1996년까지 모두 인도받았으며",
+     "prop": "w.deliveredToBuyer = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고 등의 위 각 부담부분에 대응하여 원고 1은 400,000,000원, 원고 2는 420,000,000원, 소외 1은 800,000,000원을 각 공급가액으로 하는 각 세금계산서를 발행·교부받은",
+     "prop": "w.ownShareOnly = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "이 사건 기중기 11대 중 일부를 위 각 세금계산서 작성일이 속하는 과세기간이 경과한 1996년에 이르러 비로소 인도받았다",
+     "prop": "w.issuedBeforeDelivery = some true",
+     "note": "늦게 인도된 8대에 관한 것이다. 먼저 인도된 3대는 작성일과 같은 과세기간이라 다툼이 없다."
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "1995. 10. 31. 소외 2로부터 이 사건 기중기 11대에 대한",
+     "prop": "w.issuedPeriod = some 19952",
+     "note": "교부일 1995. 10. 31.은 1995년 제2기다."
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "1995. 10. 31. 소외 2로부터 이 사건 기중기 11대에 대한",
+     "prop": "w.writtenPeriod = some 19952",
+     "note": "같은 문장이 '작성일이 속하는 과세기간이 경과한 1996년'이라고 한다."
+    }
+   ],
+   "model": "contractBuyer := some true\ndeliveredToBuyer := some true\nownShareOnly := some true\nissuedBeforeDelivery := some true\nissuedPeriod := some 19952\nwrittenPeriod := some 19952",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "BuyerInvoice w",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3⟩, hf.f4, 19952, hf.f5, hf.f6, by decide⟩",
+   "doctrines_used": [],
+   "note": "'공급받는 자를 사실과 다르게 기재한 것이라고 할 수 없다'는 판단은 전제로 받지 않았다. 나중에 제일 앞으로 직접 이전등록한 것은 인도가 끝난 뒤의 일이다."
   }
  ]
 }

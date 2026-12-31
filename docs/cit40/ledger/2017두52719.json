@@ -181,23 +181,57 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s12",
+     "quote": "해당 사업연도 익금에 추가로 산입하여",
+     "prop": "w.disp = true"
+    },
+    {
+     "name": "f2",
      "src": "s8",
      "quote": "20년간 사용하면서 매년 토지 임대료를 지급",
      "prop": "w.item = Item.lease"
     },
     {
-     "name": "f2",
-     "src": "s12",
-     "quote": "해당 사업연도 익금에 추가로 산입하여",
-     "prop": "w.disp = true"
+     "name": "f3",
+     "src": "s8",
+     "quote": "건물을 신축하여 20년간 사용하면서 매년 토지 임대료를 지급하고 임대차기간 만료 후에는 원고에게 건물의 소유권을 무상으로 이전하기로 하는 내용의 임대차계약",
+     "prop": "w.groundLease = true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "20년간 사용",
+     "prop": "w.rentTermOverYear = true"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "임대차기간 만료 시점의 이 사건 건물의 시가를 감정평가한 금액(이하 ‘이 사건 감정가액’이라 한다)을 전체 임대차기간으로 안분한 금액을 기준으로 법인세 과세표준을 재산정하여",
+     "prop": "w.rentIncluded = some .endValueProrated"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "2008 사업연도 및 2009 사업연도 법인세를 감액경정·고지하였다",
+     "prop": "∃ n, w.yName = some n ∧ 2008 ≤ n ∧ n ≤ 2009"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "시행령 제71조① 단서(경과 기간 안분) 규칙이 없다. 사업연도 기간도 판결문에 없다.",
-   "model": "item := Item.lease\ndisp := true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "disp := true\nitem := .lease\ngroundLease := true\nrentTermOverYear := true\nrentIncluded := some .endValueProrated\nyName := some 2008",
+   "same_case_doctrine": [
+    "deferredRent"
+   ],
+   "conclusion": {
+    "src": "s28",
+    "quote": "피고의 상고이유 주장은 이유 있다"
+   },
+   "goal": "UpheldX w",
+   "proof": "exact Or.inl ⟨hf.f1, Or.inr (.deferredRent hf.f2 hf.f3 hf.f4 hf.f5 (by obtain ⟨n, h, h1, _⟩ := hf.f6; exact ⟨n, h, Nat.le_trans (by decide) h1⟩))⟩",
+   "doctrines_used": [
+    "deferredRent"
+   ],
+   "note": "감액하고 남은 처분에 관한 쟁점이다. 감정가액 자체가 맞는지는 말하지 않는다."
   }
  ]
 }

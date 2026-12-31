@@ -22,8 +22,28 @@ namespace I1
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s17] 원문: "증여세를 과세하더라도 구 상증세법 제2조 제2항이나 그 단서에 위반되지 않는다"
 
-**미증명** (rule_gap): [규칙 공백] 의제배당이 계산상 없는 것이 "비과세"에 해당하는지가 다툼 그 자체다. "비과세에도 해당하지 않는다"를 전제로 받으면 곧 결론이고, 이를 사실로 풀 규칙 어휘(법정 비과세의 범위)가 없다.
+이 판결이 스스로 세운 법리로 증명함: no_income_no_bar
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s18] 원문: "합병으로 인한 의제배당소득이 존재하지 않아 소득세가 과세되지 않으며" -/
+  f1 : w.noIncome
+
+theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by
+  exact fun h => h.2 hf.f1
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    noIncome := True }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

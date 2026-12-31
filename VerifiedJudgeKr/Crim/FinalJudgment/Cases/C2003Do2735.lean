@@ -22,27 +22,32 @@ namespace I1
 법원의 결론: 다툰 공소기각 사유가 없다
 [s17] 원문: "추후 제출된 공소장에 의한 적법한 공소제기에 기하여 실체심리를 진행하였으므로 이에 기하여 유·무죄의 실체판단을 하였어야 할 것임에도 불구하고"
 
-**미증명** (rule_gap): 법원이 뒤집은 것은 "기록송부만으로 한 공소제기가 제327조 제2호의 무효"라는 판단이다. 규칙은 공소제기의 불성립(Unfiled)만 두고 불성립과 무효의 관계를 정하지 않는다. 뒤에 공소장이 제출되어 공소제기가 성립했다는 점만 부분 증명한다.
+이 판결이 스스로 세운 법리로 증명함: late_filing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "검사는 2003. 1. 21. 피고인에 대하여 벌금 50,000원의 형을 구하는 약식명령을 청구하는 공소장을 제출하였고" -/
   f1 : w.indictmentFiled = some true
+  /-- [s8] 원문: "검사는 2002. 11. 16. 이 사건에 관하여 피고인으로부터 정식재판청구가 있다고 오인하여 그대로 사건기록을 제1심법원에 송부한 사실" -/
+  f2 : w.recordsOnlyOn = some 20021116
+  /-- [s15] 원문: "검사는 2003. 1. 21. 피고인에 대하여 벌금 50,000원의 형을 구하는 약식명령을 청구하는 공소장을 제출하였고" -/
+  f3 : w.indictmentOn = some 20030121
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ Unfiled w := by
-  simp [Unfiled, hf.f1]
+theorem holding (w : World) (hf : Findings w) : LateFiling w := by
+  exact ⟨hf.f1, 20021116, 20030121, hf.f2, hf.f3, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    indictmentFiled := some true }
+    indictmentFiled := some true
+    recordsOnlyOn := some 20021116
+    indictmentOn := some 20030121 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

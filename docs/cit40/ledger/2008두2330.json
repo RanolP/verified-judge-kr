@@ -157,20 +157,44 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "1998. 12. 31. 소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라",
-     "prop": "w.item = .lossClaim"
+     "quote": "소외 1 주식회사가 소외 2 주식회사에 흡수합병됨에 따라 위 소외 1 주식회사 주식에 갈음하여 소외 2 주식회사의 주식 301,293주",
+     "prop": "w.mergerSwap = true"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "주식 2,850,191주를 19,748,517,600원에 취득",
+     "prop": "w.swapOldCost = some 19748517600"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소외 2 주식회사의 주식 301,293주",
+     "prop": "w.swapShares = some 301293"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "소외 2 주식회사 주식의 최종시세가액은 주당 5,980원",
+     "prop": "w.swapPrice = some 5980"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s16",
     "quote": "손금에 산입할 수 없다고 판단한 것은 정당하고"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "합병에 따른 주식 교체는 평가차손이라 손실이 실현되지 않는다는 판단이다. 실현 여부 규칙이 없다.",
-   "model": "item := .lossClaim",
-   "same_case_doctrine": []
+   "model": "mergerSwap := true\nswapOldCost := some 19748517600\nswapShares := some 301293\nswapPrice := some 5980",
+   "same_case_doctrine": [
+    "mergerSwap"
+   ],
+   "goal": "Outside w",
+   "proof": "exact Or.inr (.mergerSwap _ _ _ hf.f1 hf.f2 hf.f3 hf.f4 (by decide))",
+   "doctrines_used": [
+    "mergerSwap"
+   ],
+   "note": "차액이 손금이 아니라는 것까지다. 기업회계기준·관행(상고이유 제2점)과 가산세는 말하지 않는다. 신주의 시가 합계는 5,980 × 301,293 = 1,801,732,140원이다."
   }
  ]
 }

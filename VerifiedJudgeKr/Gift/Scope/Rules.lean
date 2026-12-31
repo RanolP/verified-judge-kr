@@ -117,6 +117,8 @@ structure World where
   heldBeforeBp : Nat
   otherCharityBp : Nat
   sincereCharity : Prop           -- 수증 공익법인이 성실공익법인등(법 §16②)
+  -- 2027-01 규칙 추가
+  noIncome : Prop := False        -- 소득금액을 계산하면 과세할 소득이 없어 소득세가 과세되지 않음(법률의 비과세·감면이 아님)
 
 /-! ## 증여 -/
 
@@ -147,8 +149,9 @@ def NotTaxpayer (w : World) : Prop :=
 def ReturnReliefPossible (w : World) : Prop :=
   ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
 
-/-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다. -/
-def IncomeTaxBar (w : World) : Prop := w.reliedTaxPayer = some .recipient
+/-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다.
+[법리] 소득금액을 계산하면 과세할 소득이 없어 과세되지 않은 것은 부과도 비과세·감면도 아니다(2015두3096). -/
+def IncomeTaxBar (w : World) : Prop := w.reliedTaxPayer = some .recipient ∧ ¬ w.noIncome
 
 /-! ## 개별 규정 -/
 
@@ -255,5 +258,10 @@ def World.base : World :=
     capitalChange := False, ownershipRestructure := False, gain := none,
     justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,
     sincereCharity := False }
+
+/-! ## 시험(2027-01) -/
+
+/-- 소득이 없었다는 사실이 없으면, 수증자에게 소득세가 부과된 때의 이중과세 배제는 그대로다. -/
+example : IncomeTaxBar { World.base with reliedTaxPayer := some .recipient } := ⟨rfl, fun h => h⟩
 
 end VJK.Gift.ScopeLedger

@@ -272,6 +272,33 @@ structure World where
   -- 규칙이 값을 정하지 않는 부분
   /-- 범행일이 기준일과 같은 날이거나 범행 기간이 기준일에 걸친 경우 등의 앞뒤. 전제로 적을 수 없다. -/
   undeterminedTiming : Prop
+  -- 2027-01에 더한 필드. 모르면 none(평가는 False)이다.
+  /-- 검사가 공소장 없이 사건기록만 법원에 보낸 날. -/
+  recordsOnlyOn : Option Date := none
+  /-- 검사가 공소장을 법원에 낸 날. -/
+  indictmentOn : Option Date := none
+  /-- 공소장의 장 사이에 검사의 간인이 빠졌는지. -/
+  sealMissing : Option Bool := none
+  /-- 공소장 전부를 같은 검사가 작성했는지. -/
+  sameAuthor : Option Bool := none
+  /-- [평가] 공소장의 형식과 내용이 연속된 것으로 일체성이 인정된다. -/
+  unified : Prop := False
+  /-- 먼저 기소된 공소사실의 범행 기간(시작일, 종료일). 달까지만 적혔으면 그 달의 첫날. -/
+  earlierActs : Option (Date × Date) := none
+  /-- 나중에 기소된 공소사실의 범행 기간. -/
+  laterActs : Option (Date × Date) := none
+  /-- 두 공소사건이 병합되어 하나의 절차에서 심리되었는지. -/
+  consolidated : Option Bool := none
+  /-- 피고인이 사망한 날. -/
+  diedOn : Option Date := none
+  /-- 상소의 대상인 사실심 판결의 선고일. -/
+  appealedRulingOn : Option Date := none
+  /-- 그 판결이 유죄판결인지. -/
+  appealedGuilty : Option Bool := none
+  /-- 그 심급의 변호인이 상소했는지. -/
+  appealByCounsel : Option Bool := none
+  /-- 상소가 피고인의 사망에 따른 공소기각 결정을 구하는 취지인지. -/
+  appealSeeksDismissal : Option Bool := none
 
 /-! ## 확정판결의 효력을 갖는 처분: 형사소송법 제326조 제1호 -/
 
@@ -463,6 +490,46 @@ def Dismiss328 (w : World) : Prop :=
   w.withdrawnNow = some true ∨
   (w.inRetrial = some false ∧ (w.defendantDied = some true ∨ CorpGone w)) ∨
   w.noCrimeOnFace
+
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- [법리] 2003도2735 s11~s14: 공소장의 제출은 공소제기의 본질적 요소다. 검사가 공소장 없이 기록만 보낸 것은 공소제기가
+성립하지 않은 것이지 성립했으나 무효인 것(제327조 제2호)이 아니고, 뒤에 공소장을 내면 그때 공소제기가 성립한다.
+그래서 기록만 보냈다는 이유로 공소를 기각할 수 없고 뒤의 공소장에 따라 실체를 판단한다.
+뒤에 낸 공소장에 다른 흠이 없다는 것까지 말하지는 않는다. -/
+def LateFiling (w : World) : Prop :=
+  w.indictmentFiled = some true ∧ ∃ a b, w.recordsOnlyOn = some a ∧ w.indictmentOn = some b ∧ a < b
+
+/-- [법리] 2019도16259 s7~s11: 공소장에는 간인하거나 이에 준하는 조치를 해야 하지만(형사소송법 제57조 제2항), 간인이 없더라도
+형식과 내용이 연속된 것으로 일체성이 인정되고 같은 검사가 작성했다고 인정되면 효력이 없는 서류가 아니고, 공소제기는
+제327조 제2호의 무효가 아니다. 기명날인·서명이 없는 경우(`SignatureVoid`)는 다르다. -/
+def SealMissingOk (w : World) : Prop :=
+  w.sealMissing = some true ∧ w.unified ∧ w.sameAuthor = some true ∧ ¬ SignatureVoid w
+
+/-- 두 범행 기간이 겹치지 않는다. -/
+def ActsDisjoint (w : World) : Prop :=
+  ∃ p q, w.earlierActs = some p ∧ w.laterActs = some q ∧ (p.2 < q.1 ∨ q.2 < p.1)
+
+/-- [법리] 2007도2595, 93도2178 s23: 별개의 범행으로 나누어 기소된 둘이 병합 심리되는 과정에서 (상습범이 아닌) 포괄일죄로 밝혀졌으면,
+추가기소는 누락된 부분을 추가·보충하는 취지로 보아 전부에 실체판단을 한다. 석명절차를 거치지 않았어도 같다. 이중기소가 아니다.
+상습범은 넣지 않았다(99도3929는 이미 상습범으로 기소한 뒤의 별도 기소를 이중기소로 본다).
+이 술어가 서는 사건에서는 `laterCoversAll := some false`를 사실로 적지 않는다(`not_double_of_joint`). -/
+def JointlyTriedParts (w : World) : Prop :=
+  w.relation = some .continuing ∧ ActsDisjoint w ∧ w.sameIndictment = some false ∧ w.consolidated = some true
+
+theorem not_double_of_joint (w : World) (h : JointlyTriedParts w) (hc : w.laterCoversAll ≠ some false) : ¬ DoubleCharge w := by
+  rintro ⟨_, _, _, h1 | ⟨h2, _⟩⟩
+  · rw [h.1] at h1; cases h1
+  · exact hc h2
+
+/-- [법리] 2023도6106 s7: 원심의 변호인은 피고인의 상소권을 대리할 뿐이라 피고인이 사망하면 상소하지 못하는 것이 원칙이지만
+(98도253, 2014도8268), 사실심 법원이 사망을 간과하고 유죄판결을 선고했으면 공소기각 결정을 구하는 취지로 상소할 수 있다. -/
+def CounselAppealOk (w : World) : Prop :=
+  w.appealByCounsel = some true ∧ w.appealSeeksDismissal = some true ∧ w.appealedGuilty = some true ∧
+    ∃ d r, w.diedOn = some d ∧ w.appealedRulingOn = some r ∧ d < r
+
+/-- 변호인의 그 상소가 적법하고 제328조 제1항의 공소기각 사유가 있다. -/
+def DismissOnCounselAppeal (w : World) : Prop := CounselAppealOk w ∧ Dismiss328 w
 
 /-! ## 규칙에 관한 일반 정리 -/
 
@@ -685,6 +752,34 @@ example : Dismiss328 (died (some false)) ∧ ¬ Dismiss328 (died none) := by
 example : itemNo .procedureVoid 20261001 = 2 ∧ itemNo .procedureVoid 20261002 = 8 ∧
     itemNo .doubleCharge 20261001 = 3 ∧ itemNo .doubleCharge 20261002 = 4 ∧
     itemNo .reindictment 20261001 = 4 ∧ itemNo .reindictment 20261002 = 5 := by decide
+
+/-- 2027-01에 더한 규칙: 아무것도 모르는 세계에서는 어느 것도 서지 않는다. -/
+example : ¬ LateFiling World.base ∧ ¬ SealMissingOk World.base ∧ ¬ JointlyTriedParts World.base ∧
+    ¬ DismissOnCounselAppeal World.base := by
+  simp [LateFiling, SealMissingOk, JointlyTriedParts, DismissOnCounselAppeal, CounselAppealOk, World.base]
+/-- 기록만 보내고 공소장을 끝내 내지 않았으면 서지 않는다. -/
+example : ¬ LateFiling { World.base with recordsOnlyOn := some 20021116, indictmentFiled := some false } := by
+  simp [LateFiling]
+/-- 간인뿐 아니라 기명날인·서명도 없으면 서지 않는다. -/
+example : ¬ SealMissingOk { World.base with sealMissing := some true, unified := True, sameAuthor := some true,
+                                            prosecutorSigned := some false } := by
+  simp [SealMissingOk, SignatureVoid, World.base]
+/-- 범행 기간이 겹치거나 병합 심리되지 않았으면 서지 않는다. -/
+example : ¬ JointlyTriedParts { World.base with
+    relation := some .continuing, coherent := by simp, sameIndictment := some false, consolidated := some true,
+    earlierActs := some (19910609, 19911127), laterActs := some (19911101, 19921007) } := by
+  simp [JointlyTriedParts, ActsDisjoint]
+example : ¬ JointlyTriedParts { World.base with
+    relation := some .continuing, coherent := by simp, sameIndictment := some false, consolidated := some false,
+    earlierActs := some (19910609, 19911127), laterActs := some (19920101, 19921007) } := by
+  simp [JointlyTriedParts]
+/-- 유죄판결 선고 뒤에 사망했거나 무죄판결에 대한 상소이면 변호인의 예외적 상소가 아니다. -/
+example : ¬ CounselAppealOk { World.base with appealByCounsel := some true, appealSeeksDismissal := some true,
+                                              appealedGuilty := some true, diedOn := some 20230428, appealedRulingOn := some 20230427 } := by
+  simp [CounselAppealOk]
+example : ¬ CounselAppealOk { World.base with appealByCounsel := some true, appealSeeksDismissal := some true,
+                                              appealedGuilty := some false, diedOn := some 20230426, appealedRulingOn := some 20230427 } := by
+  simp [CounselAppealOk]
 
 end Tests
 

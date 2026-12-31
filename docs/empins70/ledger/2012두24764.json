@@ -172,15 +172,32 @@
      "src": "s8",
      "quote": "피고가 2010. 10. 28. 원고에게",
      "prop": "w.receivedTo = some 20101028"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "이 사건 훈련과정을 인정받은 내용대로 실시한 사실, ② 그런데 이 사건 훈련과정 실시 전후로 그에 관한 훈련실시신고 및 수료자보고를 하지 못한",
+     "prop": "w.reqFact = some .trainedMisreported"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "부정수급액의 반환",
+     "prop": "w.measure = .refundFraud"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 인정받은 내용대로 훈련을 실제로 한 이상 훈련기간을 실제와 다르게 신고해 훈련보고 규정을 어겼어도 부정수급이 아니라고 했다(s16, s18). 규칙에 이 법리가 없고, `ReqFact`에도 훈련을 실제로 했으나 보고 규정을 어긴 유형이 없다. 순환: `reqFact = some .other`로 옮기고 자격이 있었다는 `w.eligible`을 받으면 증명되지만, 그것이 다툰 점에 대한 법원의 결론이어서 받지 않았다. 거짓 신고가 지급요건을 정하는 사실에 관한 것인지도 같은 다툼이어서 `act`도 옮기지 않았다.",
-   "model": "program := .training\nrecipient := some .self\ngrossPaid := some 4753700\nreceivedFrom := some 20101028\nreceivedTo := some 20101028",
-   "doctrines_used": [],
-   "note": "파기환송이지만 대법원이 처분사유가 없다고 분명히 말해 결론을 unlawful로 적었다. 훈련비용 부정수급을 이유로 한 제1처분(인정취소·인정제한), 제3처분(지원제한), 제4처분(반환·추가징수)을 법원이 한 이유로 판단해 한 쟁점으로 두었고, 처분이 여럿이어서 `measure`는 적지 않았다. 제2처분은 인정받은 내용 위반을 이유로 한 것이어서 쟁점으로 두지 않았다. s8의 사실은 원심이 인정했고 대법원이 s18에서 그대로 전제로 삼았다. 처분일과 반환을 명한 금액은 이 판결문에 없어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "program := .training\nrecipient := some .self\ngrossPaid := some 4753700\nreceivedFrom := some 20101028\nreceivedTo := some 20101028\nreqFact := some .trainedMisreported\nmeasure := .refundFraud",
+   "doctrines_used": [
+    "trained_misreported"
+   ],
+   "note": "여러 처분 가운데 부정수급을 사유로 한 반환 처분을 담았다. 인정취소·지원제한·추가징수도 사유가 같다. 구 직업능력개발법의 다른 사유(\"인정받은 내용을 위반하여 훈련을 실시한 경우\")는 이 영역의 규칙 밖이고 목표에 없다. 훈련을 실제로 했다는 사실은 다툼이 없다.",
+   "same_case_doctrine": [
+    "trained_misreported"
+   ],
+   "assessments": [],
+   "goal": "NoGround w",
+   "proof": "simp only [NoGround, hf.f7]\nexact Or.inl (Or.inl (by simp [Entitled, hf.f6, hf.f1]))"
   }
  ]
 }

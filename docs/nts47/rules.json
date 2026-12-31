@@ -14,13 +14,15 @@
    "Imposable w",
    "PenaltyPeriodTen w",
    "NoFilingAmount w 41587371",
-   "SurvivesExemption w"
+   "SurvivesExemption w",
+   "NomineePaymentExcluded w"
   ],
   "unlawful": [
    "¬ Lawful w",
    "¬ HeavyLawful w",
    "¬ SecondaryLiable w",
-   "¬ MethodCorrect w"
+   "¬ MethodCorrect w",
+   "PeriodFiveExpired w"
   ],
   "undetermined": []
  },
@@ -32,7 +34,8 @@
   "NoFilingAmount w 41587371",
   "SurvivesExemption w",
   "¬ HeavyLawful w",
-  "¬ SecondaryLiable w"
+  "¬ SecondaryLiable w",
+  "NomineePaymentExcluded w"
  ],
  "conclusion_ko": {
   "lawful": "적법",
@@ -74,7 +77,10 @@
   "NoFilingAmount",
   "ReportPenaltyAt",
   "SecondaryLiable",
-  "PenaltyPeriodTen"
+  "PenaltyPeriodTen",
+  "TobaccoReleaseBreach",
+  "PeriodFiveExpired",
+  "NomineePaymentExcluded"
  ],
  "doctrines": {
   "prelimNoDischarge": {
@@ -197,6 +203,18 @@
    "sources": [
     "2023두41314",
     "2024두54935"
+   ]
+  },
+  "zeroRatePenaltyFiveYears": {
+   "text": "영세율과세표준 부정과소신고가산세는 본세와 무관한 별도의 가산세이고 10년 제척기간이 적용되는 별도의 가산세에도 들어 있지 않으므로 부과제척기간은 5년이다",
+   "sources": [
+    "2024두57262"
+   ]
+  },
+  "nomineePaymentNotOwn": {
+   "text": "명의신탁된 부동산의 양도소득세를 명의수탁자 이름으로 신고·납부했어도 납세의무자인 명의신탁자의 적법한 신고·납부로 볼 수 없다",
+   "sources": [
+    "96누6387"
    ]
   }
  },
@@ -641,6 +659,15 @@
    "공포번호": "09911",
    "공포일자": "2010-01-01",
    "sha256": "59334ab3fa1161613cb972e9743d9a11be8812e43ab23d52f65c8a96c574c35a"
+  },
+  {
+   "path": "kr/지방세법/법률.md",
+   "article": "233·233의7 (담배소비세 반출신고·가산세)",
+   "as_of": "1996-02-01",
+   "commit": "cb9701bcd03",
+   "공포번호": "05109",
+   "공포일자": "1995-12-29",
+   "sha256": "835125f148318b9ff92e91ab1565be23cea95668094954847eabe588f1533076"
   }
  ]
 }

@@ -167,7 +167,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "변상금·사용료에 관한 주된 쟁점",
-   "court_conclusion": "other",
+   "court_conclusion": "remainder_due",
    "conclusion": {
     "src": "s18",
     "quote": "나머지 변상금 및 연체료에 관하여 내린 이 사건 처분은 위법하지 않다고 할 것이다"
@@ -175,31 +175,42 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s11",
-     "quote": "대한민국 소유인 이 사건 부동산",
-     "prop": "w.property = some .stateOwned"
+     "src": "m1",
+     "quote": "국유재산법",
+     "prop": "w.regime = .state"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "종래의 부과처분에 의한 전체 변상금 중 나머지 원금 7,868,825원과 연체료 4,800,311원 합계 12,669,136원을 2011. 12. 26.까지 납부하라는 내용의 독촉처분",
+     "prop": "w.demandsRemainder = true"
     },
     {
      "name": "f3",
-     "src": "s11",
-     "quote": "이 사건 부동산을 허가 없이 점유·사용하였고",
-     "prop": "w.use = some .direct"
+     "src": "s13",
+     "quote": "부당이득금 및 변제일까지의 지연손해금으로 24,419,417원(이하 ‘이 사건 변제금’이라 한다)을 지급하였다",
+     "prop": "w.civilPaid = some 24419417"
     },
     {
      "name": "f4",
-     "src": "s11",
-     "quote": "2002. 12. 3.부터 2010. 2. 6.까지",
-     "prop": "w.useFrom = some 20021203 ∧ w.useTo = some 20100206"
+     "src": "s18",
+     "quote": "이를 원래의 변상금 액수에서 공제하였으나",
+     "prop": "w.surchargeCredited = some 24419417",
+     "note": "\"이를\"은 이 사건 변제금(s13의 24,419,417원)이다. 사용료 상당 21,291,885원은 변상금에서, 지연손해금 3,127,532원은 연체료에서 뺐고(s14, s15) 그 합이 변제금과 같다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 민사상 부당이득금을 변제받으면 변상금 부과·징수권이 어느 범위에서 소멸하는지와 나머지 변상금의 독촉처분이 적법한지다. 규칙에는 두 권리가 같은 금액 범위에서 경합하고 변제된 금액만큼만 소멸한다는 법리가 없고, 변제금·독촉처분을 담는 필드도 없다.",
-   "model": "property := some .stateOwned\nuse := some .direct\nuseFrom := some 20021203\nuseTo := some 20100206",
+   "doctrines_used": [
+    "concurrent_claims"
+   ],
+   "status": "proved",
+   "model": "regime := .state\ndemandsRemainder := true\ncivilPaid := some 24419417\nsurchargeCredited := some 24419417",
    "note": "무단점유로 부과 대상이라는 점은 다투어지지 않았고 이 쟁점의 결론이 아니다. 법원은 독촉처분이 신뢰보호의 원칙에 반한다는 원심 판단도 잘못이라고 했다(s24, s25). 이 법리도 규칙 밖이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "concurrent_claims"
+   ],
+   "goal": "RemainderDue w",
+   "proof": "exact ⟨hf.f1, hf.f2, 24419417, 24419417, hf.f3, hf.f4, by decide⟩"
   }
  ]
 }

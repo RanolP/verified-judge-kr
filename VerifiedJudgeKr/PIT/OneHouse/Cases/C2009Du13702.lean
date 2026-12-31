@@ -23,8 +23,6 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s10] 원문: "원심의 위와 같은 판단은 정당하고"
-
-**미증명** (rule_gap): 제1심에서 양도일(2006. 12. 11.), 배우자의 조합원입주권과 인가일(2006. 1. 25.)을 가져와 그 입주권이 주택 수에 들어간다는 것(¬ Alone w)까지 부분 증명했다. 결론(¬ OneHouse w)은 끌어낼 수 없다. 일시적 2주택 특례(TempOk)는 조합원입주권에 적용되지 않지만, 그 밖의 특례(SpecialOk, 시행령 제156조의2 등)가 적용되지 않는다는 것은 평가 술어 specialApplies의 부정이 필요하고, 그것만 따로 말하는 구절이 판결문에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -42,16 +40,14 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s10] "원심의 위와 같은 판단은 정당하고" -/
   f5 : ∃ o, o ∈ w.others ∧ o.kind = .memberRight ∧ o.owner = .spouse ∧ o.approval = some 20060125 ∧ o.acquired = some 20060125 ∧ o.disposed = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ Alone w := by
-  intro h
+theorem holding (w : World) (hf : Findings w) : RightDenied w := by
   obtain ⟨o, ho, hk, how, hap, hacq, hdis⟩ := hf.f5
-  refine h o ho ⟨Or.inr (Or.inl how), by simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap], fun t ht => ?_⟩
+  refine ⟨hf.f4, by simp [LawOn, hf.f1, hf.f3], o, ho, hk, Or.inr (Or.inl how), by simp [IsHouse, LawOn, hk, hf.f1, hf.f3, hap], fun t ht => ?_⟩
   rw [hf.f3] at ht
   cases ht
   simp [Holding.heldAt, hacq, hdis]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

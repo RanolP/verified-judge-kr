@@ -12,14 +12,17 @@
    "IsDonation w",
    "NotDonation w",
    "NotStatutory w",
-   "OutsideRevenueBase w"
+   "OutsideRevenueBase w",
+   "IsDesignated w",
+   "LimitBaseRight w"
   ],
   "unlawful": [
    "NotEntertainment w",
    "NotDonation w",
    "IsStatutory w",
    "SublimitDisallowanceUnlawful w",
-   "InRevenueBase w"
+   "InRevenueBase w",
+   "CapitalCeilingWrong w"
   ],
   "undetermined": []
  },
@@ -34,7 +37,9 @@
   "IsDonation w",
   "InRevenueBase w",
   "OutsideRevenueBase w",
-  "NotStatutory w"
+  "NotStatutory w",
+  "IsDesignated w",
+  "LimitBaseRight w"
  ],
  "evaluative": [
   "aimGoodwill",
@@ -54,7 +59,11 @@
   "IsDonation",
   "NotDonation",
   "IsStatutory",
-  "NotStatutory"
+  "NotStatutory",
+  "capitalCeiling",
+  "CapitalCeilingWrong",
+  "LimitBaseRight",
+  "IsDesignated"
  ],
  "doctrines": {
   "entertainment": {
@@ -120,6 +129,12 @@
    "text": "국가에 실질적으로 기증한 것만 국가 기부금이다",
    "sources": [
     "80누289"
+   ]
+  },
+  "insurer_fund_donation": {
+   "text": "생명보험업 법인이 재평가적립금 가운데 과거 계약자의 몫으로 계리한 공익사업출연기금의 운용수익을 공익사업에 출연한 것은 배당·이자·신탁·보험료의 대가가 아니라 업무와 관련 없이 무상으로 지급한 기부금이다",
+   "sources": [
+    "96누10119"
    ]
   }
  },

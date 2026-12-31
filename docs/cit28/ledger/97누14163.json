@@ -109,37 +109,19 @@
      "name": "f2",
      "src": "s9",
      "quote": "이 사건 부동산(토지 및 그 지상 건물)",
-     "prop": "w.graceMonths = some 6"
+     "prop": "w.buildingOnLand = some true"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "원고 법인의 업무에 직접 사용하지 아니하다가",
-     "prop": "w.ground = .unused"
+     "quote": "사업연도 종료일인 1994. 6. 30.",
+     "prop": "w.fiscalYear = some 1994"
     },
     {
      "name": "f4",
      "src": "s9",
-     "quote": "근저당권을 실행하여 이를 취득한 후",
-     "prop": "w.foreclosedByFinancial = true"
-    },
-    {
-     "name": "f5",
-     "src": "s9",
-     "quote": "1994. 3. 9. 성업공사에 그 매각을 위임",
-     "prop": "w.saleEntrusted = some 19940309"
-    },
-    {
-     "name": "f6",
-     "src": "s12",
-     "quote": "1993. 12. 30.부터 1994. 3. 8.까지의 69일간",
-     "prop": "w.spanFrom = some 19931230"
-    },
-    {
-     "name": "f7",
-     "src": "s12",
-     "quote": "1993. 12. 30.부터 1994. 3. 8.까지의 69일간",
-     "prop": "w.spanTo = some 19940308"
+     "quote": "원고 법인의 업무에 직접 사용하지 아니하다가",
+     "prop": "w.ground = .unused"
     }
    ],
    "assessments": [
@@ -154,15 +136,12 @@
     "src": "s13",
     "quote": "이와 결론을 같이 한 원심 판단은 정당하고"
    },
-   "status": "proved",
-   "model": "acquired := some 19921229\ngraceMonths := some 6\nground := .unused\nforeclosedByFinancial := true\nsaleEntrusted := some 19940309\nspanFrom := some 19931230\nspanTo := some 19940308\ndirectlyUsed := False",
-   "note": "유예기간 6월은 \"건물이 있는 부동산이라 구 규칙 제18조 제3항 제1호의 원칙 기간\"이라는 포섭이다(1년이어도 결론이 같다). 직접 사용하지 않은 점은 다툼이 없다. 정당한 사유·투기 목적 없음 주장은 제외사유가 아니어서 규칙에 없다. 소유권 소송 계류(나목 뒷부분)는 목표에 없다.",
-   "same_case_doctrine": [],
-   "goal": "NonBusinessSpan w",
-   "proof": "refine ⟨19931230, 19940308, hf.f6, hf.f7, by decide, ?_⟩\nintro d h1 h2\nhave g1 : addMonths 19921229 6 = 19930629 := by decide\nhave g2 : addMonths 19921229 12 = 19931229 := by decide\nrefine ⟨hf.f3, ha.a1, ⟨19921229, 6, hf.f1, hf.f2, ?_⟩, ?_⟩\n· rw [g1]; exact Nat.lt_of_lt_of_le (by decide) h1\n· rintro ⟨_, ⟨a, ha', hd⟩ | ⟨t, ht, hd⟩⟩\n  · rw [hf.f1] at ha'\n    cases ha'\n    rw [g2] at hd\n    exact absurd (Nat.le_trans h1 hd) (by decide)\n  · rw [hf.f5] at ht\n    cases ht\n    exact absurd (Nat.le_trans hd h2) (by decide)",
-   "doctrines_used": [
-    "daily_judgment"
-   ]
+   "status": "unproved",
+   "model": "acquired := some 19921229\nbuildingOnLand := some true\nfiscalYear := some 1994\nground := .unused\ndirectlyUsed := False",
+   "note": "2027-01 검토에서 내림: 앞서 graceMonths = 6으로 증명했으나 구절(\"토지 및 그 지상 건물\")보다 더 말하는 명제였다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "유예기간이 지났다는 사실이 없다. 구 규칙 제18조 제3항 제1호의 유예기간은 6월이 원칙이고 공장용 부지는 2년인데, 판결문은 이 부동산에 붙는 기간도 공장용 부지가 아니라는 것도 적지 않았다(건물이 있다는 것만으로 6월이라고 할 수 없다). 다툼인 저당권 실행 취득의 제외 기간(같은 조 제4항 제11호 (가)·(나)목)과 사업연도 중간의 판정은 규칙으로 쓸 수 있다.",
+   "same_case_doctrine": []
   }
  ]
 }

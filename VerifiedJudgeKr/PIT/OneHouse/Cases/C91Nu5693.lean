@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 비과세하지 않는다(과세)
 [s15] 원문: "토지의 양도로 인한 소득은 비과세소득이라고 할 수 없다고 판단한 것은 수긍할 수 있고"
 
-**미증명** (rule_gap): 법원은 주택과 부수토지를 각 1년 이상 소유해야 하므로 취득 후 1년 이내에 양도한 토지의 소득은 비과세가 아니라고 판단했다(이 판결의 법리). 규칙은 부수토지 자체의 소유기간 요건을 담고 있지 않다: SubjectOk는 토지에 대해 appurtenant와 RemnantOk만 보고, PeriodBy의 w.acquired는 양도 주택의 취득일이다(rules_notes: 부수토지 1년 소유는 옮기지 않음). 토지의 취득일도 판결문에 특정되어 있지 않다(1987.10.26. 매수계약, 1987.12.23. 잔대금 지급).
+이 판결이 스스로 세운 법리로 증명함: land_one_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법 (1988.12.26. 법률 제4019호로 개정되기 전의 것) 제5조 제6호 (자)목" -/
   f1 : w.lawBefore = some 4019
@@ -35,6 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.transfer = some 19871223
   /-- [s15] 원문: "원고가 이 사건 토지는 취득하여 1년 이내에 양도한 것이므로" -/
   f4 : w.subject = .land
+  /-- [s19] 원문: "원고는 1987.10.26. 이 사건 토지를 서울특별시로부터 매수하는 계약을 체결하고 계약금만 지급한 상태에서" -/
+  f5 : ∃ a, w.landAcquired = some a ∧ 19871026 ≤ a
+
+theorem holding (w : World) (hf : Findings w) : LandShort w := by
+  obtain ⟨a, ha, hle⟩ := hf.f5
+  refine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, a, 19871223, ha, hf.f3, ?_⟩
+  exact Nat.lt_of_lt_of_le (by decide) (Nat.add_le_add_right hle 10000)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,10 +51,11 @@ def model : World :=
     lawBefore := some 4019
     decreeBefore := some 12509
     transfer := some 19871223
-    subject := .land }
+    subject := .land
+    landAcquired := some 19871223 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

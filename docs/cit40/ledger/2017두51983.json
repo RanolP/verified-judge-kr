@@ -611,23 +611,57 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "이 사건 임차인들이 인천국제공항 국제업무지역 내 원고 소유의 토지",
-     "prop": "w.item = Item.lease"
-    },
-    {
-     "name": "f2",
      "src": "s15",
      "quote": "법인세 익금에 가산하여 이 사건 처분을 하였다",
      "prop": "w.disp = true"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "원고 소유의 토지(이하 ‘이 사건 토지’라 한다)에 각각 건축물을 신축하여 일정한 기간 동안 사용하면서 매년 토지사용료를 지급",
+     "prop": "w.item = Item.lease"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "각각 건축물을 신축하여 일정한 기간 동안 사용하면서 매년 토지사용료를 지급하고 토지사용기간 만료 후에는 원고에게 해당 건축물의 소유권을 무상으로 이전하기로 하는 내용의 실시협약",
+     "prop": "w.groundLease = true"
+    },
+    {
+     "name": "f4",
+     "src": "s27",
+     "quote": "임대료 지급기간이 1년을 초과하므로",
+     "prop": "w.rentTermOverYear = true"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "토지사용기간 만료 시점의 이 사건 각 건축물의 시가를 감정평가한 금액을 전체 토지사용기간으로 안분한 금액을",
+     "prop": "w.rentIncluded = some .endValueProrated"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "2005 내지 2007 사업연도 법인세를 증액경정·고지",
+     "prop": "∃ n, w.yName = some n ∧ 2005 ≤ n ∧ n ≤ 2007"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "지급기간 1년 초과 임대료(후불임대료)를 경과 기간 비율로 안분하는 시행령 제71조① 단서 규칙이 없다. 사업연도 기간도 판결문에 없다.",
-   "model": "item := Item.lease\ndisp := true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "disp := true\nitem := .lease\ngroundLease := true\nrentTermOverYear := true\nrentIncluded := some .endValueProrated\nyName := some 2005",
+   "same_case_doctrine": [
+    "deferredRent"
+   ],
+   "conclusion": {
+    "src": "s35",
+    "quote": "피고의 상고이유 주장은 이유 있다"
+   },
+   "goal": "UpheldX w",
+   "proof": "exact Or.inl ⟨hf.f1, Or.inr (.deferredRent hf.f2 hf.f3 hf.f4 hf.f5 (by obtain ⟨n, h, h1, _⟩ := hf.f6; exact ⟨n, h, Nat.le_trans (by decide) h1⟩))⟩",
+   "doctrines_used": [
+    "deferredRent"
+   ],
+   "note": "감정가액 자체가 맞는지는 말하지 않는다."
   },
   {
    "id": "2017두51983-7",

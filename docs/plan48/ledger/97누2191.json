@@ -161,7 +161,7 @@
     "part_taking"
    ],
    "goal": "PartTakingAllowed w",
-   "proof": "exact ⟨⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩"
+   "proof": "exact ⟨hf.f1, ⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩"
   }
  ]
 }

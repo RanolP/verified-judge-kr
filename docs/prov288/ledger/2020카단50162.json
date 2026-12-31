@@ -286,11 +286,13 @@
     "erased_not_moot"
    ],
    "status": "proved",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "erased_not_moot"
+   ],
    "goal": "¬ StageMoots w",
    "proof": "simp [StageMoots, hf.f1]",
    "model": "stage := some .erasedByRegistrar",
-   "note": "등기가 말소되어 이익이 없다는 다툼(s22)에 대한 답까지다. 다른 특별한 사정이 없다는 구절이 없어 NoInterest의 부정은 증명하지 않은 약한 목표다. 2018마1006은 경매 매각으로 말소된 사건이나 \"가압류집행의 존속 여부에 관계없이\"라고 일반론으로 말했고, 이 결정(s26)도 직권말소 일반에 관하여 같은 말을 했다."
+   "note": "등기가 말소되어 이익이 없다는 다툼(s22)에 대한 답까지다. 다른 특별한 사정이 없다는 구절이 없어 NoInterest의 부정은 증명하지 않은 약한 목표다. 2018마1006은 다른 경매절차의 매각으로 말소된 때를 말했고 \"가압류집행의 존속 여부에 관계없이\" 신청할 수 있다고 했다. 가등기에 기한 본등기로 직권말소된 때에도 같다는 것은 이 결정(s26)의 말이라 근거를 같은 판결로 본다."
   }
  ]
 }

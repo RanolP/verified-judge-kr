@@ -50,24 +50,36 @@ namespace I2
 법원의 결론: 처분이 위법하다(반환청구가 이유 없다)
 [s26] 원문: "지급제한 1년의 처분은 위법하다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 법원은 옛 고용보험법 제35조 제1항의 제재 대상이 같은 법 제3장의 지원을 받은 자(받으려는 자)이고, 위탁계약으로 훈련비용을 받은 수탁자는 대상이 아니라고 했다(s25, s26). 규칙의 `Addressee`는 받은 사람의 명의만 보고 돈이 제3장의 지원인지는 보지 않으며, `NoGround`에도 제재 대상이 아니라는 사유가 없다.
+이 판결이 스스로 세운 법리로 증명함: contractor_not_target
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "고용보험기금 지원사업에 대한 지급제한 1년의 처분" -/
   f1 : w.measure = .withhold
   /-- [s26] 원문: "지급제한 1년의 처분" -/
   f2 : w.banMonths = some 12
+  /-- [s19] 원문: "그들에 대한 훈련비용을 지급받은 것은 위탁계약을 위반하여 직업능력개발훈련을 실시한 경우에 해당" -/
+  f3 : w.recipient = some .contractor
+  /-- [s26] 원문: "구 고용보험법 제35조 제1항에 규정된 제재처분" -/
+  f4 : w.art35Old = some true
+
+theorem holding (w : World) (hf : Findings w) : NoGround w := by
+  simp only [NoGround, hf.f1]
+  exact Or.inl (Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     measure := .withhold
-    banMonths := some 12 }
+    banMonths := some 12
+    recipient := some .contractor
+    art35Old := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

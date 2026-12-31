@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s34] 원문: "구 상증세법 제42조 제1항 제3호에 따라 증여재산가액을 산정하여 증여세를 과세할 수 있다"
 
-**미증명** (rule_gap): 제42조 제1항 제3호 과세에 제4조의2(경제적 실질) 요건까지 필요한지와 제40조와의 관계라는 법리 쟁점이다. 규칙에 제4조의2가 없고, 제42조 과세요건 전체를 닫지 않았다.
+이 판결이 스스로 세운 법리로 증명함: single_deal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "제42조 제1항 제3호에 따른 증여세(가산세 포함)를 각 부과·고지" -/
   f1 : w.basis = some .reorg
+  /-- [s14] 원문: "이 사건 신주인수권을 이 사건 주식으로 전환하는 거래로" -/
+  f2 : w.cbConverted = true
+  /-- [s13] 원문: "2015. 12. 17. 이를 ○○○ 주식으로 전환하였다" -/
+  f3 : w.giftDate = some 20151217
+
+theorem holding (w : World) (hf : Findings w) : ¬ NeedsStepDoctrine w := by
+  exact fun h => h ⟨hf.f1, hf.f2, _, hf.f3, by decide, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .reorg }
+    basis := some .reorg
+    cbConverted := true
+    giftDate := some 20151217 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

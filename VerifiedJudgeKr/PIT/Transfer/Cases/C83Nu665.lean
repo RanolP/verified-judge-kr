@@ -20,32 +20,34 @@ namespace I1
 ## 쟁점 83누665-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s13] 원문: "상고를 기각"
+[s12] 원문: "이중과세가 되지 아니한다고 판단한 것은 정당"
 
-**미증명** (rule_gap): 다툼은 종합소득세(공동사업)를 낸 토지에 양도소득세를 다시 부과하는 것이 이중과세인지였다(s11, s12). 규칙에 사업소득과의 관계가 없어 매도 사실만으로는 그 판단 없이 성립한다.
+이 판결이 스스로 세운 법리로 증명함: separate_income
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지" -/
   f1 : w.asset = some .realEstate
   /-- [s9] 원문: "소외 보민건설주식회사에게 매도하여" -/
   f2 : w.form = some .sale
+  /-- [s9] 원문: "공동으로 위 연립주택을 신축 분양하였다 하여 그에 따른 종합소득세와 방위세를 자진신고, 납부하였고" -/
+  f3 : w.taxedAlready = some .business
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Onerous w := by
-  simp [Onerous, hf.f2]
+theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ TaxedTwice w := by
+  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [TaxedTwice, hf.f3]⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .sale }
+    form := some .sale
+    taxedAlready := some .business }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -10,18 +10,30 @@
   "lawful": [
    "Upheld w",
    "Attributed w",
-   "NotAttributed w"
+   "NotAttributed w",
+   "UpheldX w",
+   "Inside w",
+   "Outside w",
+   "w.errorName = some 1983 → Outside w",
+   "BaseUnaffected w"
   ],
   "unlawful": [
    "Struck w",
    "Attributed w",
-   "NotAttributed w"
+   "NotAttributed w",
+   "StruckX w",
+   "Inside w",
+   "Outside w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "Attributed w",
-  "NotAttributed w"
+  "NotAttributed w",
+  "Inside w",
+  "Outside w",
+  "w.errorName = some 1983 → Outside w",
+  "BaseUnaffected w"
  ],
  "conclusion_ko": {
   "lawful": "처분(귀속 판단)이 적법하다",
@@ -36,7 +48,8 @@
   "fairPractice",
   "progressUnknown",
   "uncollectible",
-  "unrealized"
+  "unrealized",
+  "cancelYearPractice"
  ],
  "rule_predicates": [
   "InYear",
@@ -48,7 +61,16 @@
   "Struck",
   "FyFrom",
   "FyBefore",
-  "Voided"
+  "Voided",
+  "NameIn",
+  "InRule",
+  "Rescinded",
+  "OutRule",
+  "Inside",
+  "Outside",
+  "UpheldX",
+  "StruckX",
+  "BaseUnaffected"
  ],
  "doctrines": {
   "disputedClaim": {
@@ -118,6 +140,102 @@
    "text": "가집행선고부 판결에 따라 실제로 금전을 수령하면 본안 확정 전이라도 실현가능성이 성숙·확정된다",
    "sources": [
     "2022두47629"
+   ]
+  },
+  "deferredRent": {
+   "text": "임차인이 신축한 건물을 임대차기간 만료 때 무상으로 이전받기로 했으면 만료 시의 건물 시가 가운데 그 사업연도에 대응하는 부분을 익금에 넣는다",
+   "sources": [
+    "2008두18939",
+    "2017두51983",
+    "2017두52719",
+    "2018두39027"
+   ]
+  },
+  "realEstateCost": {
+   "text": "상품으로 판 부동산의 매입가액은 확정되었으면 실제로 지출하지 않았어도 그 양도금액이 익금으로 귀속되는 사업연도의 손금이다",
+   "sources": [
+    "2010두17847"
+   ]
+  },
+  "retainedReversal": {
+   "text": "손금불산입(유보)한 부채가 사업양도로 소멸하면 그 사업연도에 손금산입하면서 부(-)의 유보로 조정한다",
+   "sources": [
+    "2017두169"
+   ]
+  },
+  "markdownIgnored": {
+   "text": "자산·부채의 평가에 따른 미실현 손익은 반영하지 않고 처분·상환으로 실현되는 때에 반영한다",
+   "sources": [
+    "2007두19683",
+    "2013두25344"
+   ]
+  },
+  "spcDividend": {
+   "text": "유동화전문회사가 정관 등으로 지급을 유보했어도 잉여금처분 배당의 수입시기는 특별한 사정이 없는 한 처분결의일이다",
+   "sources": [
+    "2012두16299"
+   ]
+  },
+  "creditPriceInterest": {
+   "text": "주식을 연불조건으로 매입하며 매매대금과 따로 약정해 실제로 지급한 이자는 취득원가가 아니라 당해 사업연도의 비용이다",
+   "sources": [
+    "85누937",
+    "86누292",
+    "91누117",
+    "92누13622"
+   ]
+  },
+  "rescission": {
+   "text": "해제권의 행사나 부득이한 사유로 인한 계약의 해제는 원칙적으로 후발적 경정청구사유가 되고, 따로 정한 규정이나 상품판매계약의 회계관행은 예외다",
+   "sources": [
+    "2012두10611",
+    "2016두60201"
+   ]
+  },
+  "matchedCommission": {
+   "text": "판매에 따라 지급하는 판매수수료는 그 매출이 귀속하는 사업연도의 손금이다",
+   "sources": [
+    "89누5744",
+    "2008두12320"
+   ]
+  },
+  "notSupplied": {
+   "text": "선급금을 주고도 상품을 공급받지 못했으면 그 상품의 매입가액은 손금이 되지 않는다",
+   "sources": [
+    "2007두1439"
+   ]
+  },
+  "priorError": {
+   "text": "앞 사업연도에 잘못 계상한 것은 그 앞 사업연도의 소득금액을 바로잡을 일이고 뒤 사업연도의 손금이나 익금 공제가 아니다",
+   "sources": [
+    "83누11",
+    "90누943",
+    "2003두6870"
+   ]
+  },
+  "mergerSwap": {
+   "text": "합병구주가 합병신주로 바뀐 때 신주의 시가가 구주의 취득가액에 못 미치는 차액은 평가차손이어서 손금이 아니다",
+   "sources": [
+    "2008두2330"
+   ]
+  },
+  "accruedBonus": {
+   "text": "사업연도 안에 액수가 가분적으로 확정되지 않은 상여금은 경과한 기간의 몫이라도 그 사업연도의 손금이 아니다",
+   "sources": [
+    "88누6412"
+   ]
+  },
+  "exercisableYear": {
+   "text": "법인소득의 귀속사업연도는 법률상 그 권리를 행사할 수 있게 된 연도다",
+   "sources": [
+    "73누113",
+    "91누1684"
+   ]
+  },
+  "properTax": {
+   "text": "과세처분의 적법 여부는 과세액이 정당한 세액을 초과하는지에 따라 판단한다",
+   "sources": [
+    "2015두56120"
    ]
   }
  },

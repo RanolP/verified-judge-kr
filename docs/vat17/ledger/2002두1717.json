@@ -82,12 +82,37 @@
     "src": "s9",
     "quote": "매입세액을 공제하여야 한다고 판단한 원심판결에는 세금계산서에 관한 법리를 오해하여"
    },
-   "findings": [],
-   "model": "supplied := none",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "수정세금계산서 요건을 갖추지 못한 이중발행 세금계산서는 효력이 없다는 법리(s8, 시행령 제59조)가 규칙에 없다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s8",
+     "quote": "그 기재 내용을 취소하거나 수정하지 아니하고 이를 그대로 둔 채 동일한 거래에 대하여 당초와는 과세기간을 달리하여 다시 발행·교부된 것",
+     "prop": "w.earlierInvoiceStands = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "1차 세금계산서에 의한 매입세액이 불공제 처분된 후에",
+     "prop": "w.afterDisallowance = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.amountAdjusted = none"
+    }
+   ],
+   "model": "earlierInvoiceStands := some true\nafterDisallowance := some true",
+   "status": "proved",
+   "same_case_doctrine": [
+    "duplicate_invoice"
+   ],
+   "assessments": [],
+   "goal": "DuplicateInvoice w",
+   "proof": "exact ⟨hf.f1, hf.f2, by simp [hf.f3]⟩",
+   "doctrines_used": [
+    "duplicate_invoice"
+   ],
+   "note": "'부적법한 세금계산서에 해당한다'(s8)는 판단은 전제로 받지 않았다."
   }
  ]
 }

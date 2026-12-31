@@ -124,15 +124,34 @@
      "quote": "1993. 8. 10. 다른 주택을 취득하고",
      "prop": "w.others = [{ acquired := some 19930810 }]",
      "note": "원고가 취득한 다른 주택 하나. 취득 경위는 '취득'이라고만 되어 있어 .unstated."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "상속지분이 원고, 소외 1 및 소외 2가 동일하나, 소외 1만이 이 사건 주택에 거주한 이상",
+     "prop": "∃ a b c d e g, w.coHeirs = [{ share := 1, self := true, resident := false, headHeir := a, eldest := b }, { share := 1, self := false, resident := true, headHeir := c, eldest := d }, { share := 1, self := false, resident := false, headHeir := e, eldest := g }]",
+     "note": "원고, 소외 1(모친), 소외 2(동생)의 순서. 지분은 각 3분의 1이다. 호주승계인·최연장자가 누구인지는 정하지 않고 열어 두었다."
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "1994. 12. 23. 소외 1 등과 함께 이 사건 주택을 매도하였는데",
+     "prop": "∀ t, w.transfer = some t → 19941223 ≤ t",
+     "note": "양도일은 매도한 날보다 앞서지 않는다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 구 시행령 제15조 제14항(공동상속주택은 지분이 같으면 그 주택에 거주하는 상속인만을 소유자로 본다)을 양도하는 공동상속주택 자체에 적용해, 원고를 이 사건 주택의 소유자로 보지 않으므로 1세대 2주택 전제의 과세가 위법하다고 했다. 규칙의 Single은 다른 주택(1993. 8. 10. 취득)이 있으면 일시적 2주택·SpecialOk(다른 주택이 상속주택 등인 경우)만 두고 있어, 양도 주택이 공동상속주택이고 양도자가 그 소유자로 의제되지 않는 경우를 담고 있지 않다. 법원은 일시적 2주택 요건도 따로 갖출 필요가 없다고 했다(s10). 원심 인정사실의 매도일 1994. 12. 23.(s9)을 인정사실에 넣으면 반대 결론(¬ OneHouse w)이 증명된다(원인은 위의 규칙 공백). 지금 대장에는 양도일이 없다.",
-   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquired := some 19840404\nothers := [{ acquired := some 19930810 }]",
-   "note": "1994. 12. 23.은 '매도'한 날로만 적혀 있어 양도일(transfer)로 옮기지 않았다. 상속지분(각 3분의 1), 모친만 거주한 사실은 World 어휘에 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquired := some 19840404\nothers := [{ acquired := some 19930810 }]\ncoHeirs := [{ share := 1, self := true, resident := false, headHeir := false, eldest := false }, { share := 1, self := false, resident := true, headHeir := false, eldest := true }, { share := 1, self := false, resident := false, headHeir := false, eldest := false }]",
+   "note": "약한 목표: 원고를 양도 주택의 소유자로 보지 않는다는 것까지다. 처분은 원고의 2주택을 전제로 했으므로 이것으로 처분사유가 무너진다. 비과세의 다른 요건은 법원도 따로 판단하지 않았다.",
+   "same_case_doctrine": [
+    "co_heir_house_sold"
+   ],
+   "goal": "DeemedOwnerOther w",
+   "proof": "obtain ⟨a, b, c, d, e, g, hl⟩ := hf.f6\nrefine ⟨?_, ?_, hf.f3, { share := 1, self := false, resident := true, headHeir := c, eldest := d }, ⟨⟨by simp [hl], ?_⟩, Or.inr (Or.inl ⟨rfl, ?_⟩)⟩, rfl⟩\n· simp only [On, hf.f2]\n  split\n  · next n t h1 h2 => cases h1; exact ⟨by decide, Nat.le_trans (by decide) (hf.f7 _ h2)⟩\n  · next n h1 h2 => cases h1; decide\n  · next h1 _ => cases h1\n  · next h1 _ => cases h1\n· simp only [Off, hf.f2]\n  split\n  · next n t h1 h2 => cases h1; exact Or.inl (by decide)\n  · next n h1 h2 => cases h1; decide\n  · next h1 _ => cases h1\n  · next h1 _ => cases h1\n· intro k hk\n  simp [hl] at hk\n  rcases hk with h | h | h <;> subst h <;> simp\n· intro k hk hr\n  have hm := hk.1\n  simp [hl] at hm\n  rcases hm with h | h | h <;> subst h <;> simp_all",
+   "doctrines_used": [
+    "co_heir_house_sold"
+   ]
   }
  ]
 }

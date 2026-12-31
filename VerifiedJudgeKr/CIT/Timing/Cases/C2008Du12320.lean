@@ -22,24 +22,32 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s27] 원문: "원심의 판단은 정당한 것으로 수긍할 수 있다"
 
-**미증명** (rule_gap): 수익에 대응하는 비용은 수익이 귀속하는 사업연도의 손금이라는 수익비용대응 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: matchedCommission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "상품의 인도가 이루어지지 아니하여 매출이 실현되지 않은 상태에서" -/
-  f1 : w.item = .cost
   /-- [s26] 원문: "손금불산입하여 한 피고의 이 사건 각 법인세 부과처분" -/
-  f2 : w.disp = false
+  f1 : w.disp = false
+  /-- [s26] 원문: "판매원들에게 계약금을 기준으로 매월 판매수수료를 지급하고 이를 비용으로 계상" -/
+  f2 : w.saleCost = some .commission
+  /-- [s26] 원문: "아직 상품의 인도가 이루어지지 아니하여 매출이 실현되지 않은 상태에서" -/
+  f3 : w.saleRevenueIn = some false
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized ⟨_, hf.f2⟩ hf.f3)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .cost
-    disp := false }
+    disp := false
+    saleCost := some .commission
+    saleRevenueIn := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

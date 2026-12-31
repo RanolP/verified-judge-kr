@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 전심·기간 요건을 갖추어 적법하다(다투어진 요건만 판단한 쟁점은 그 요건을 갖추었다)
 [s8] 원문: "원고들은 이 사건 정기과세처분에 대하여는 별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다"
 
-**미증명** (rule_gap): 위법사유가 공통되고 당초 처분에 전심절차를 거쳤으면 별도 전심절차가 필요 없다는 법리(s7)는 규칙의 Excused.superseding이다. 빠진 것은 그 요건인 supersedes(전심을 거친 당초 처분의 증액경정처분이거나 소송 계속 중 변경한 처분)다. 정기과세처분이 그에 해당한다고 말하는 구절이 없고 s7은 예정과세처분과 정기과세처분을 각기 독립한 처분이라고 한다. Excused.general에 필요한 opportunity·harsh는 s7의 조건부 일반 법리에만 있어 판단 전제로 받지 않았다. 이 사건에 대한 적용(s8 '별도의 전심절차를 거치지 아니하고 그 취소를 구할 수 있다')은 결론 문장이다.
+이 판결이 스스로 세운 법리로 증명함: interim_regular
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로" -/
   f1 : w.tax = .national
@@ -37,11 +37,20 @@ structure Findings (w : World) : Prop where
   f4 : w.suitFiled = some 19921106
   /-- [s6] 원문: "원고들은 1996. 1. 22. 종전의 청구에 갈음하여 위 각 정기과세처분의 취소를 구하는 것으로 청구를 변경하였으며" -/
   f5 : w.suitAmended = some 19960122
+  /-- [s6] 원문: "정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로 원고 1에게 금 63,447,243원을, 원고 2에 대하여 금 20,404,155원을 각 부과고지하였고" -/
+  f6 : w.regularLandGain = true
+  /-- [s6] 원문: "1992. 11. 6. 위 각 예정과세처분의 취소를 구하는 이 사건 소송을 제기한 사실, 그 후 피고가 이 사건 소송 계속중인 1995. 12. 5. 정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로" -/
+  f7 : w.duringInterimSuit = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "그 후 청구를 변경하여 이 사건 정기과세처분의 취소를 구하면서도 종전의 주장을 그대로 유지하고 있으므로" -/
   a1 : w.commonGround
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterimExcused w := by
+  exact ⟨hf.f1, hf.f6, hf.f7, hf.f3, ha.a1⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -50,10 +59,12 @@ def model : World :=
     priorMerits := true
     suitFiled := some 19921106
     suitAmended := some 19960122
-    commonGround := True }
+    commonGround := True
+    regularLandGain := true
+    duringInterimSuit := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

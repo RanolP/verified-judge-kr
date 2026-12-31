@@ -108,7 +108,7 @@ inductive Land
 
 /-- 별표 1에서 택지비가 되는 금액의 종류. -/
 inductive LandCost
-  /-- 택지공급자에게 실제로 납부한 대금(선납해서 할인받았으면 할인금을 뺀 금액). -/
+  /-- 택지공급자에게 실제로 납부한 대금(선납해서 할인받았으면 할인금을 뺀 금액). 택지공급가격 기준에 어긋나지 않는 범위에서다. -/
   | paidPrice
   /-- 조성원가에 택지개발업무처리지침의 비율을 적용한 택지공급가격. -/
   | discountedSupply
@@ -608,7 +608,7 @@ def CostOk (w : World) : Prop :=
 `CapApplies`가 따로 정한다. 별표 원문은 자료에 없어 판결이 옮겨 적은 문장으로 확인했다. -/
 
 /-- 그 법에 조성한 택지의 공급가격 기준이 있다: 택지개발촉진법 제18조와 그 위임을 받은 택지개발업무처리지침(2009다97079 s38).
-구 주택건설촉진법과 구 임시조치법에는 없다(2013다211193 s17, 2013다202601, 2014다225793). -/
+구 임시조치법(2013다202601, 2014다225793)과 구 주택건설촉진법(2013다211193 s17뿐이고 옛 법은 보지 못했다)에는 없다. -/
 def LandAct.HasSupplyPrice : LandAct → Prop
   | .landPromotion => True
   | .housingConstruction | .slumImprovement => False
@@ -702,14 +702,6 @@ def Objection.Reviewed : Objection → Prop
 사정이 실제로 있었는지는 말하지 않으므로 이 술어가 서도 승인이 위법하다는 뜻은 아니다. -/
 def ObjectionRelevant (w : World) : Prop := ∃ o, w.objection = some o ∧ o.Reviewed
 
-/-- 옛 제21조 제2항(부도 등)에 기초한 승인의 사유가 있다.
-[법리] 같은 주택에 제1항(임대의무기간 경과)에 기초한 승인이 이미 있었어도 다시 승인할 수 있다(2025두31007 s44). 그래서 앞선 승인은 요건으로
-나오지 않는다. 공공주택사업자가 아닌 자의 주택에는 2021. 3. 23. 뒤에도 이 제도가 남는다(같은 판결 s37).
-공공건설임대주택인지, 가격이 맞는지, 신청 절차를 갖췄는지 같은 승인의 다른 요건은 말하지 않는다(약한 목표). -/
-def DefaultApprovalGround (w : World) : Prop :=
-  w.landlordDefault = some true ∧
-  (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false))
-
 /-- 그 사정으로 우선 분양전환권을 잃었다.
 [법리] 임차인은 승인 뒤 정해진 기간까지 응할지 고를 수 있고 승인 신청 전에 미리 포기할 수 없다. 분양포기 명부에 들고 일반 공급 세대로 분류돼
 승인이 났어도 옛 제21조 제7항에 따라 소멸하기 전까지는 권리를 가진다(2012두20304 s16·s17). -/
@@ -720,9 +712,11 @@ def LostBy (w : World) : Prop :=
 
 /-- 임대사업을 하려고 임대주택을 산 사람이 소유권을 얻지 못했다.
 [법리] 임대사업자 사이의 매매에서 매수인은 등기를 마쳤어도 그 주택에 관하여 임대사업자 등록을 하지 않았으면 소유권을 얻지 못하고, 등록하면
-그때 얻는다. 임대의무기간이 지난 공공건설임대주택도 같다(2017다48218, 2024다214396). 원문을 확인한 2008년 법에만 쓴다. -/
+그때 얻는다. 임대의무기간 중의 매매(2017다48218 s35·s36, 2024다214396)와 그 기간이 지난 공공건설임대주택의 매매(2017다48218 s48·s49뿐)가
+그렇다. 기간이 지난 민간건설·매입임대주택은 상대방의 자격 없이 팔 수 있어(2017다48218 s43·s44) 여기에 들지 않는다.
+원문을 확인한 2008년 법에만 쓴다. -/
 def OperatorBuyerNoTitle (w : World) : Prop :=
-  Governs w .act2008 ∧ w.boughtToRent = some true ∧ w.buyerRegistered = some false
+  Governs w .act2008 ∧ (WithinDuty w ∨ w.publicBuilt = some true) ∧ w.boughtToRent = some true ∧ w.buyerRegistered = some false
 
 /-- 구 주택공급규칙 제10조 제6항의 "선착순의 방법"으로 공급했다: 공개모집과 순위 절차로 입주자를 모집하고도 남은 세대를 자격을 가리지 않고
 공급했다([법리] 2014다75462, 2020다239823, 2023다33). 남은 세대를 공급할 때 다시 공개모집을 하는 것은 요건이 아니다. 반대로 처음의
@@ -1026,9 +1020,6 @@ example : ¬ CapBasisOk { World.base with capBuild := some .actualCost, capDepBa
 /-- 가격 산정의 흠은 승인을 위법하게 할 수 있다. 문제 된 사정이 없으면 아무것도 서지 않는다. -/
 example : ObjectionRelevant { World.base with objection := some .priceComputation } := ⟨_, rfl, trivial⟩
 example : ¬ ObjectionRelevant World.base := by simp [ObjectionRelevant, World.base]
-/-- 부도 등이 없으면 제2항에 기초한 승인의 사유가 없다. -/
-example (w : World) (h : w.landlordDefault = some false) : ¬ DefaultApprovalGround w := by
-  rintro ⟨k, -⟩; simp [h] at k
 /-- 승인 뒤 6개월 넘게 응하지 않았으면 권리를 잃는다. 명부에 든 것만으로는 잃지 않는다. -/
 example : LostBy { lapse 20120603 with lossGround := some .declinedAfterApproval } :=
   ⟨.act2008, 20111202, 20120603, rfl, rfl, rfl, rfl, by decide, by simp [NoticeOk, ApprovedBefore, lapse]⟩
@@ -1036,7 +1027,14 @@ example : ¬ LostBy { lapse 20120603 with lossGround := some .listedAsWaived } :
 /-- 등록을 마친 매수인이나 등록 여부를 모르는 매수인에게는 소유권이 없다는 결론이 서지 않는다. -/
 example (r : Option Bool) (h : r ≠ some false) :
     ¬ OperatorBuyerNoTitle { World.base with basis := some (.cited .act2008), boughtToRent := some true, buyerRegistered := r } := by
-  rintro ⟨-, -, k⟩; exact h k
+  rintro ⟨-, -, -, k⟩; exact h k
+/-- 임대의무기간이 지난 민간 임대주택에서는 등록이 없어도 소유권이 없다는 결론이 서지 않는다. -/
+example : ¬ OperatorBuyerNoTitle
+    { World.base with
+      basis := some (.cited .act2008), publicBuilt := some false, soldWithinDuty := some false,
+      boughtToRent := some true, buyerRegistered := some false } := by
+  rintro ⟨-, h, -⟩
+  simp [WithinDuty] at h
 /-- 처음의 공개모집을 건너뛴 공급은 선착순의 방법이 아니다(2020다239823). -/
 example : ¬ FirstComeMethod { World.base with openRecruit := some false, leftoverUnit := some true, openToAll := some true } := by
   simp [FirstComeMethod]

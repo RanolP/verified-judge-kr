@@ -345,6 +345,29 @@ structure World where
   expiredAsUnpermitted : Prop
   /-- [평가] 기준으로 삼은 토지의 용도가 점용의 주된 사용 목적과 같거나 비슷하다. -/
   refSimilarUse : Prop
+  -- 2027-01에 더한 원자 사실(기본값은 '판결문이 말하지 않음')
+  /-- 그 점유 기간에 대한 민사상 부당이득금(지연손해금 포함)으로 실제 변제받은 금액. -/
+  civilPaid : Option Won := none
+  /-- 같은 기간의 변상금·연체료에서 그 변제를 이유로 뺀 금액. -/
+  surchargeCredited : Option Won := none
+  /-- 종래의 부과처분에 따른 변상금 가운데 위 금액을 빼고 남은 것만 독촉했다. -/
+  demandsRemainder : Bool := false
+  /-- 점유자가 실제로 차지한 면적(100분의 1 ㎡). -/
+  occupiedArea : Option Nat := none
+  /-- 변상금을 셀 때 쓴 면적(100분의 1 ㎡). -/
+  chargedArea : Option Nat := none
+  /-- 행정재산인 철도자산의 관리를 구 철도산업발전기본법 제23조 제4항에 따라 관리청(국토해양부장관)에게서 위탁받은 철도시설공단이 부과했다. -/
+  railTrust : Bool := false
+  /-- 그 관리위탁 계약이 위탁 업무에 국유재산법의 변상금 징수를 넣었다. -/
+  trustCoversSurcharge : Bool := false
+  /-- 옛 서울특별시공유재산관리조례 제23조의2(전년도보다 10% 이상 오른 대부료·사용료·변상금의 감액조정)의 적용이 문제 되었다. -/
+  seoulAdjustClause : Bool := false
+  /-- 변상금을 부과한 대상 연도. -/
+  chargedYear : Option Nat := none
+  /-- 옛 철도청소관국유재산관리규정(1996. 7. 31. 개정 전) 제30조 제1항 제4호 (나)목 '역 재산을 다방, 휴게소로 사용하는 경우'의 요율을 적용했다. -/
+  stationShopRate : Bool := false
+  /-- 다방·음식점 등으로 쓰는 그 건물이 국유재산인지. -/
+  shopBuildingPublic : Option Bool := none
 
 /-! ## 날짜 -/
 
@@ -705,6 +728,51 @@ def FeeWithoutPermit (w : World) : Prop :=
 def FeeFromHolder (w : World) : Prop :=
   w.regime = .road ∧ w.act = some .levyFee ∧ w.permit = some .valid ∧ ¬ FeeWithoutPermit w
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- 도로의 무허가 점용에 대한 변상금은 감면하기 전의 점용료를 바탕으로 센다. 점용허가를 받은 사람에게 점용료를 감면할 사유(공익사업 등,
+옛 도로법 제44조)가 있어도 허가 없이 점용한 사람의 변상금은 감면하지 않는다.
+[법리] 옛 도로법(2008. 3. 21. 전부개정 전) 제80조의2의 '점용료'는 제43조의 점용료, 곧 제44조로 감면되기 전의 점용료다
+(2007두21853 s15). -/
+def FeeReductionBarred (w : World) : Prop :=
+  w.regime = .road ∧ w.act = some .levySurcharge ∧ Unpermitted w
+
+/-- 부당이득금을 변제받은 뒤에도 나머지 변상금을 독촉할 수 있다.
+[법리] 변상금 부과·징수권과 민사상 부당이득반환청구권은 동일한 금액 범위 안에서 경합하여 병존하고, 부당이득반환청구권이 만족을
+얻어 소멸하면 그 범위 안에서만 변상금 부과·징수권도 소멸한다(2012두5688 s9. 경합·병존은 2015두41371도 같다).
+그래서 변제받은 금액을 모두 뺀 나머지는 남는다. 신뢰보호 등 다른 다툼은 말하지 않는다. -/
+def RemainderDue (w : World) : Prop :=
+  w.regime = .state ∧ w.demandsRemainder = true ∧
+    ∃ p c, w.civilPaid = some p ∧ w.surchargeCredited = some c ∧ p ≤ c
+
+/-- 실제로 무단점유한 면적보다 넓은 면적으로 변상금을 셌다.
+공유재산법 제81조 제1항과 시행령 제81조 제1항: 변상금은 "그 재산을 무단으로 점유한 기간에 대하여" 제14조로 산정한 사용료의
+100분의 120이다. [법리] 면적은 실제 무단점유면적이다. 허가나 신고 수리를 전제로 최소 사용면적을 정한 조례의 사용료 기준으로 그보다
+넓은 면적을 점유한 것으로 의제하지 못한다(2018두48298 s60, s67). 국유·도로·하천은 보지 않아 넣지 않았다. -/
+def AreaOvercharged (w : World) : Prop :=
+  w.regime = .localGov ∧ w.act = some .levySurcharge ∧
+    ∃ o c, w.occupiedArea = some o ∧ w.chargedArea = some c ∧ o < c
+
+/-- 행정재산인 철도자산의 관리를 위탁받은 철도시설공단에 변상금 부과 권한이 있다. 국유재산법은 일반재산의 수탁자만 적지만
+같은 법 제4조가 다른 법률의 특별한 규정을 앞세운다. 구 철도산업발전기본법(2013. 3. 23. 법률 제11690호 개정 전) 제19조 제2항·제3항은
+관리청의 업무를 대행하는 공단을 그 범위에서 관리청으로 보고, 시행령 제28조 제2호는 국가 소유 철도시설의 사용료 징수 등 관리업무를
+대행 업무로 적으며, 제23조 제4항은 철도자산의 관리업무를 공단에 위탁할 수 있게 한다.
+[법리] 그 위탁 계약이 변상금 징수를 위탁 업무로 정했으면 부과 권한이 공단에 위탁되어 이전된다(2012두23358, 2012두26791). -/
+def RailTrusteeAuthorized (w : World) : Prop :=
+  w.regime = .state ∧ w.levier = some .entrustedAdmin ∧ w.railTrust = true ∧ w.trustCoversSurcharge = true
+
+/-- 점유를 시작한 해의 변상금에는 옛 서울특별시공유재산관리조례 제23조의2의 감액조정을 하지 않는다.
+[법리] 그 조례는 2개년도 이상 계속 점유하는 경우에 전년도에 납부하였거나 납부하여야 할 금액과 견주어 조정한다. '전년도에
+납부하여야 할 변상금'은 전년도분의 납부의무가 생긴 경우를 뜻하고, 그해에 비로소 점유를 시작한 경우는 들지 않는다(94누7249 s8). -/
+def FirstYearUnadjusted (w : World) : Prop :=
+  w.seoulAdjustClause = true ∧ ∃ d y, w.useFrom = some d ∧ w.chargedYear = some y ∧ d / 10000 = y
+
+/-- 국유지 위의 사유 건물에 역 재산을 다방·휴게소로 쓰는 경우의 요율을 적용하여 그르다.
+[법리] 그 요율은 국유재산인 건물을 그 부지와 함께 그런 용도로 쓰는 경우의 것이고, 국유 토지 위에 사인이 지은 건물을 그렇게 쓰는
+경우는 들지 않는다(98두7831 s10). -/
+def StationRateWrong (w : World) : Prop :=
+  w.regime = .state ∧ w.stationShopRate = true ∧ w.shopBuildingPublic = some false
+
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 허가·계약이 유효하면 대상이 아니다. -/
@@ -1026,5 +1094,33 @@ example (r : Regime) :
     ¬ AmountWithin { World.base with regime := r, properFee := some 100, levied := some 110 } ∧
     ¬ AmountOver { World.base with regime := r, properFee := some 100, levied := some 110 } := by
   constructor <;> rintro ⟨_, _, _, _, _, h, _⟩ <;> cases r <;> simp [surchargeRate, World.base] at h
+
+/-- 점용허가를 받은 사람의 점용료에는 감면 배제가 서지 않는다. -/
+example : ¬ FeeReductionBarred { World.base with regime := .road, act := some .levySurcharge, permit := some .valid } ∧
+    ¬ FeeReductionBarred { World.base with regime := .road, act := some .levyFee, permit := some .never } := by
+  constructor <;> simp [FeeReductionBarred, Unpermitted, World.base]
+
+/-- 변제받은 금액보다 적게 뺐으면 나머지 독촉이 옳다고 하지 않는다. -/
+example : ¬ RemainderDue { World.base with demandsRemainder := true, civilPaid := some 100, surchargeCredited := some 99 } := by
+  rintro ⟨_, _, p, c, hp, hc, hle⟩
+  simp at hp hc; subst hp; subst hc; exact absurd hle (by decide)
+
+/-- 실제 점유면적대로 셌으면 넓게 셌다고 하지 않는다. -/
+example (n : Nat) : ¬ AreaOvercharged { World.base with regime := .localGov, act := some .levySurcharge, occupiedArea := some n, chargedArea := some n } := by
+  rintro ⟨_, _, o, c, ho, hc, hlt⟩
+  simp at ho hc; subst ho; subst hc; exact absurd hlt (Nat.lt_irrefl _)
+
+/-- 위탁 계약에 변상금 징수가 없으면 공단의 부과 권한을 인정하지 않는다. -/
+example : ¬ RailTrusteeAuthorized { World.base with levier := some .entrustedAdmin, railTrust := true } := by
+  simp [RailTrusteeAuthorized, World.base]
+
+/-- 점유를 시작한 다음 해의 변상금에는 첫해의 규칙이 서지 않는다. -/
+example : ¬ FirstYearUnadjusted { World.base with seoulAdjustClause := true, useFrom := some 19910601, chargedYear := some 1992 } := by
+  rintro ⟨_, d, y, hd, hy, h⟩
+  simp at hd hy; subst hd; subst hy; exact absurd h (by decide)
+
+/-- 국유 건물을 다방으로 썼으면 그 요율이 그르다고 하지 않는다. -/
+example : ¬ StationRateWrong { World.base with stationShopRate := true, shopBuildingPublic := some true } := by
+  simp [StationRateWrong, World.base]
 
 end VJK.Property.StateUse

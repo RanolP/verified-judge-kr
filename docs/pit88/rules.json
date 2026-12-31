@@ -12,7 +12,13 @@
    "TransferMet w ∧ ¬ Undone w",
    "TransferMet w ∧ ¬ VoidDefeats w",
    "TransferMet w ∧ ¬ TrustDefeats w",
-   "w.evidentNonPayment = false → TransferMet w"
+   "w.evidentNonPayment = false → TransferMet w",
+   "TransferMet w ∧ MergeExchange w",
+   "TransferMet w ∧ SeparateBuyback w",
+   "TransferMet w ∧ ¬ BasisMoved w",
+   "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w",
+   "TransferMet w ∧ ¬ TaxedTwice w",
+   "InScope w ∧ MutualSettlement w"
   ],
   "notTransfer": [
    "¬ Transfer w",
@@ -23,7 +29,9 @@
  },
  "weak_goals": [
   "w.evidentNonPayment = false → TransferMet w",
-  "w.excessSettled = false → ¬ Transfer w"
+  "w.excessSettled = false → ¬ Transfer w",
+  "w.hardshipMove = false → TransferMet w ∧ ResaleNotExempt w",
+  "InScope w ∧ MutualSettlement w"
  ],
  "conclusion_ko": {
   "transfer": "과세대상인 양도가 있다",
@@ -48,7 +56,13 @@
   "VoidDefeats",
   "TrustDefeats",
   "Transfer",
-  "TransferPre2011"
+  "TransferPre2011",
+  "MergeExchange",
+  "SeparateBuyback",
+  "BasisMoved",
+  "ResaleNotExempt",
+  "TaxedTwice",
+  "MutualSettlement"
  ],
  "doctrines": {
   "onerous_examples": {
@@ -181,6 +195,38 @@
    "sources": [
     "2002두6149",
     "99두7791"
+   ]
+  },
+  "merge_exchange": {
+   "text": "교환의 목적이 토지의 합병(합필)이었어도 실질적인 교환이 아니라고 할 수 없다",
+   "sources": [
+    "85누756",
+    "96누16704"
+   ]
+  },
+  "guaranteed_buyback": {
+   "text": "투자금 회수·수익 보장 약정에 따라 당초 대금에 수익금을 가산해 주식을 되산 것은 별개의 매매이고 당초의 양도는 없어지지 않는다",
+   "sources": [
+    "2013두12652"
+   ]
+  },
+  "recourse_lost": {
+   "text": "채무자의 파산 등으로 물상보증인이 구상권을 행사할 수 없게 되어도 후발적 경정청구사유가 아니다",
+   "sources": [
+    "2020두53699"
+   ]
+  },
+  "own_exemption": {
+   "text": "위자료로 받은 주택을 다시 판 양도가 1세대 1주택 비과세인지는 전 배우자와 관계없이 받은 사람만을 기준으로 판단한다",
+   "sources": [
+    "92누18191",
+    "95누4599"
+   ]
+  },
+  "separate_income": {
+   "text": "양도소득과 사업소득은 과세소득이 달라 함께 과세해도 이중과세가 아니다",
+   "sources": [
+    "83누665"
    ]
   }
  },

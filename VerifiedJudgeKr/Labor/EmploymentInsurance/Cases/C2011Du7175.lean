@@ -60,10 +60,10 @@ namespace I2
 법원의 결론: 처분이 위법하다(반환청구가 이유 없다)
 [s32] 원문: "지급제한 처분 및 이를 전제로 한 반환명령은 위법하다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 법원은 옛 고용보험법 제35조 제1항의 제재 대상이 같은 법 제3장의 지원을 받은 자(받으려는 자)이고, 위탁계약으로 훈련비용을 받은 수탁자는 대상이 아니라고 했다(s30, s32). 규칙의 `Addressee`는 받은 사람의 명의만 보고 돈이 제3장의 지원인지는 보지 않으며, `NoGround`에도 제재 대상이 아니라는 사유가 없다.
+이 판결이 스스로 세운 법리로 증명함: contractor_not_target
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2011-02-16 선고 2010누29774 · a79] 원문: "직업능력 개발사업 1년 간 지급제한"
   상급심에서 파기·배척되지 않음: 처분 목록의 내용이다. 다툼 없는 처분 경위이고, 대법원은 처분의 적법 여부만 판단했으며 이 부분을 파기하지 않았다. -/
@@ -74,16 +74,31 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2011-02-16 선고 2010누29774 · a20] 원문: "2010. 2. 22."
   상급심에서 파기·배척되지 않음: 처분 목록의 내용이다. 다툼 없는 처분 경위이고, 대법원은 처분의 적법 여부만 판단했으며 이 부분을 파기하지 않았다. -/
   f3 : w.disposedOn = some 20100222
+  /-- [s32] 원문: "고용보험기금 지원사업에 대한 지급제한 처분" -/
+  f4 : w.measure = .withhold
+  /-- [s14] 원문: "훈련과정(이하 ‘이 사건 훈련과정’이라 한다)을 위탁받아 직업능력개발 훈련을 함에 있어" -/
+  f5 : w.recipient = some .contractor
+  /-- [s32] 원문: "구 고용보험법 제35조 제1항에 규정된 제재처분" -/
+  f6 : w.art35Old = some true
+
+theorem holding (w : World) (hf : Findings w) : NoGround w := by
+  simp only [NoGround, hf.f4]
+  exact Or.inl (Or.inr (Or.inr (Or.inr ⟨hf.f5, hf.f6⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     banMonths := some 12
     ordered := some 127716260
-    disposedOn := some 20100222 }
+    disposedOn := some 20100222
+    measure := .withhold
+    recipient := some .contractor
+    art35Old := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

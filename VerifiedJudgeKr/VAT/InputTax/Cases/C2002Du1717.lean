@@ -22,8 +22,33 @@ namespace I1
 법원의 결론: 매입세액을 공제하지 않는다
 [s9] 원문: "매입세액을 공제하여야 한다고 판단한 원심판결에는 세금계산서에 관한 법리를 오해하여"
 
-**미증명** (rule_gap): 수정세금계산서 요건을 갖추지 못한 이중발행 세금계산서는 효력이 없다는 법리(s8, 시행령 제59조)가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: duplicate_invoice
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s8] 원문: "그 기재 내용을 취소하거나 수정하지 아니하고 이를 그대로 둔 채 동일한 거래에 대하여 당초와는 과세기간을 달리하여 다시 발행·교부된 것" -/
+  f1 : w.earlierInvoiceStands = some true
+  /-- [s8] 원문: "1차 세금계산서에 의한 매입세액이 불공제 처분된 후에" -/
+  f2 : w.afterDisallowance = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.amountAdjusted = none
+
+theorem holding (w : World) (hf : Findings w) : DuplicateInvoice w := by
+  exact ⟨hf.f1, hf.f2, by simp [hf.f3]⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    earlierInvoiceStands := some true
+    afterDisallowance := some true }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

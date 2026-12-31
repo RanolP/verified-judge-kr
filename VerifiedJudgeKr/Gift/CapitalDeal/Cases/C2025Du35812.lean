@@ -21,22 +21,34 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s20] 원문: "원심의 판단에 상고이유 주장과 같이 이 사건 법률 규정과 이 사건 시행령 규정에 관한 법리를 오해하거나 판단을 누락한 잘못이 없다"
-
-**미증명** (rule_gap): 신주 인수를 포기한 법인이 30% 이상 출자한 법인의 이사가 특수관계인인지(영 제2조의2), 비자발적 포기도 포함되는지가 쟁점이다. 특수관계인 범위 규칙이 없고, 특수관계를 전제로 받으면 결론을 그대로 받는 것이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "주주배정 방식에 의한 신주발행" -/
   f1 : w.basis = some .capIncrease
+  /-- [s18] 원문: "신주발행 당시 소외 2 회사 발행주식총수의 100분의 30 이상을 출자하고 있는 상태" -/
+  f2 : ∃ p, w.forfeiterPct = some p ∧ 30 ≤ p
+  /-- [s18] 원문: "원고는 당시 소외 2 회사의 이사였으므로" -/
+  f3 : w.takerOffice = some .director
+  /-- [s18] 원문: "2018. 12. 19. 결의한 주주배정 방식에 의한 신주발행" -/
+  f4 : w.resolvedOn = some 20181219
+
+theorem holding (w : World) (hf : Findings w) : ForfeiterRelated w := by
+  exact ⟨hf.f1, hf.f2, ⟨_, hf.f3⟩, _, hf.f4, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .capIncrease }
+    basis := some .capIncrease
+    forfeiterPct := some 30
+    takerOffice := some .director
+    resolvedOn := some 20181219 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

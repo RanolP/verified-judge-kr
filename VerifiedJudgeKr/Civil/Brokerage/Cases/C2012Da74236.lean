@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 제30조에 따른 손해배상책임(공제금 지급책임) 또는 중개보조원 자신의 불법행위책임이 있다
 [s68] 원문: "소외 3의 변제에 의하여 피고의 손해배상책임에서 소멸되는 부분은 없다"
 
-**미증명** (rule_gap): 쟁점은 중개보조원의 일부 변제가 과실상계로 줄어든 중개업자의 책임을 얼마나 소멸시키는지다. 규칙에는 부진정연대채무와 일부 변제의 효력이 없다.
+이 판결이 스스로 세운 법리로 증명함: partial_payment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 아파트를 소외 2에게 임대하기로 하는 임대차계약을 체결" -/
   f1 : w.object = some .building
@@ -39,12 +39,17 @@ structure Findings (w : World) : Prop where
   f5 : w.misappropriated = some true
   /-- [s8] 원문: "제1심 원고인 소외 1은 개업공인중개사인 피고의 중개로 이 사건 아파트를 소외 2에게 임대하기로 하는 임대차계약을 체결" -/
   f6 : w.victim = some .party
+  /-- [s12] 원문: "소외 3은 자신의 불법행위로 인하여 원고가 입은 전체 손해액 218,432,332원" -/
+  f7 : w.largerDebt = some 218432332
+  /-- [s12] 원문: "과실상계에 의하여 그중 50%인 109,216,166원에 대하여만 손해배상책임을 부담한다" -/
+  f8 : w.smallerDebt = some 109216166
+  /-- [s11] 원문: "임대차보증금 잔금 중 97,222,343원을 변제하였다" -/
+  f9 : w.paidByLarger = some 97222343
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ObjectOk w ∧ Fault w ∧ w.victim = some .party := by
-  exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inl hf.f5, hf.f6⟩
+theorem holding (w : World) (hf : Findings w) : SmallerReduction w 0 := by
+  exact ⟨hf.f2, hf.f4, 218432332, 109216166, 97222343, hf.f7, hf.f8, hf.f9, by decide, by decide, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,10 +59,13 @@ def model : World :=
     dealRole := some .intermediary
     actor := some .employee
     misappropriated := some true
-    victim := some .party }
+    victim := some .party
+    largerDebt := some 218432332
+    smallerDebt := some 109216166
+    paidByLarger := some 97222343 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

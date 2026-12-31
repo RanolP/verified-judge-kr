@@ -22,24 +22,35 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s13] 원문: "2002 사업연도의 손금에 산입되어야 할 것이다"
 
-**미증명** (rule_gap): 부동산 매입가액은 그 양도 익금이 귀속하는 사업연도의 손금이라는 대응 규칙이 없다. 2002 사업연도의 기간도 없다.
+이 판결이 스스로 세운 법리로 증명함: realEstateCost
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "2002. 2. 19. 매도인 소외인 등과 이 사건 토지를 121억 원" -/
-  f1 : w.item = .cost
   /-- [s10] 원문: "그 중 실제 지급하지 아니한 금액을 20억 원으로 보아 이를 손금불산입" -/
-  f2 : w.disp = false
+  f1 : w.disp = false
+  /-- [s10] 원문: "이 사건 토지의 매매대금 121억 원을 이 사건 토지 등에 신축한 상가건물의 분양수익에 대한 손금으로 계상" -/
+  f2 : w.saleCost = some .realEstatePrice
+  /-- [s13] 원문: "이 사건 분양수익이 익금에 산입된 2002 사업연도" -/
+  f3 : w.saleRevenueIn = some true
+  /-- [s10] 원문: "이 사건 토지를 121억 원(= 계약금 18억 5,000만 원 + 잔금 102억 5,000만 원)에 매수하는 계약을 체결" -/
+  f4 : w.priceFixed = some 12100000000
+
+theorem holding (w : World) (hf : Findings w) : StruckX w := by
+  exact Or.inr ⟨hf.f1, Or.inr (.realEstateCost hf.f2 hf.f3 ⟨_, hf.f4⟩)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := .cost
-    disp := false }
+    disp := false
+    saleCost := some .realEstatePrice
+    saleRevenueIn := some true
+    priceFixed := some 12100000000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

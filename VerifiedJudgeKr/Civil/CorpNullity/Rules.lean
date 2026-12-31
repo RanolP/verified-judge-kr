@@ -565,7 +565,8 @@ def FreeOfNullitySuit (w : World) : Prop := w.form = some .indirect ∧ Issuance
 /-- 등기한 합병·분할의 무효는 소만으로 주장할 수 있어 다른 소송의 항변으로는 주장할 수 없다: 제529조 제1항("소만으로"),
 제530조의11 제1항(분할·분할합병에 준용), 제234조(등기로 효력이 생긴다). 합병등기 뒤에 합병결의 무효확인만을 독립한 소로 구할 수
 없다는 92누14908도 같은 취지다. 회생계획에 따른 것에는 제529조가 적용되지 않아(채무자회생법 제271조·제272조) 당사회사의 계약으로
-한 것만 본다. 합병·분할이 존재하지 않는 정도의 흠이 있는 경우는 다룬 판결을 확인하지 못해 말하지 않는다. -/
+한 것만 본다. 조문에는 예외가 없어 그대로 옮겼다. 신주발행처럼(`graveDefect`) 존재하지 않는 정도의 흠이 있으면 달리 볼지는
+확인한 판결이 없어 반영하지 않았으므로, 그런 흠을 다툰 쟁점에는 쓰지 않는다. -/
 def ReorgImproperForm (w : World) : Prop :=
   ReorgAct w ∧ w.byContract = some true ∧ w.form = some .indirect ∧ w.registered = some true
 

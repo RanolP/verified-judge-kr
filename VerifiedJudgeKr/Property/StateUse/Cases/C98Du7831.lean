@@ -63,27 +63,35 @@ namespace I2
 /-!
 ## 쟁점 98두7831-2 — 보정용
 
-법원의 결론: 규칙이 다루지 않는 결론
+법원의 결론: 적용한 사용요율의 구분이 그르다
 [s11] 원문: "해당한다고 한 원심의 판단에는 위 규정의 해석에 관한 법리오해의 위법이 있다"
 
-**미증명** (rule_gap): 철도청소관국유재산관리규정 제30조의 사용요율 구분을 해석한 쟁점이다. 규칙은 요율 구간을 다루지 않는다.
+이 판결이 스스로 세운 법리로 증명함: station_rate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "국유 행정재산인 이 사건 철도용지" -/
-  f1 : w.property = some .stateOwned
+  f1 : w.regime = .state
+  /-- [s7] 원문: "제30조 제1항 제4호 (나)목의 역(驛) 재산을 다방, 휴게소로 사용하는 경우에 해당하므로 150/1,000의 비율에 의한 사용요율에 따라 변상금을 산정하여 부과한 피고의 이 사건 처분" -/
+  f2 : w.stationShopRate = true
   /-- [s11] 원문: "국유재산인 이 사건 토지 상에 건축된 원고 소유의 이 사건 건물" -/
-  f2 : w.use = some .ownsStructure
+  f3 : w.shopBuildingPublic = some false
+
+theorem holding (w : World) (hf : Findings w) : StationRateWrong w := by
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    property := some .stateOwned
-    use := some .ownsStructure }
+    regime := .state
+    stationShopRate := true
+    shopBuildingPublic := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

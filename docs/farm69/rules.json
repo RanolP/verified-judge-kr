@@ -23,7 +23,8 @@
  "weak_goals": [
   "Requisite w",
   "Years w",
-  "FarmlandAt w"
+  "FarmlandAt w",
+  "ExcludedByFirstDesignation w"
  ],
  "conclusion_ko": {
   "qualifies": "비과세·감면 요건을 갖추었다",

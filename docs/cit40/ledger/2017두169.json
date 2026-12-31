@@ -178,13 +178,42 @@
    "old_expect": "unlawful",
    "old_note": "원고는 2002~2006년 기업회계상 비용으로 인식한 주식보상비용을 손금불산입(유보)했고, 2007년 사업양도로 남은 부채가 소멸했다. 원심은 그 부분을 손금불산입(기타)으로 처리해 손금산입을 부인했으나, 대법원은 세무회계상 부채가 아닌 이상 소멸 효과를 부인하고 해당 사업연도에 손금산입하며 부(-)의 유보로 조정해야 한다고 보았다. 그러지 않으면 양도차익",
    "court_conclusion": "unlawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "이 사건 주식매수선택권 비용 전부를 손금에 산입하여 달라는 취지로 경정청구를 하였으나, 피고는 이를 거부하는 이 사건 처분",
+     "prop": "w.disp = false"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "기업회계기준에 따라 주식보상비용(장기미지급비용)으로 인식하였으나, 법인세 과세표준을 계산함에 있어서는 이를 손금에 산입하지 아니하고 손금불산입(유보)으로 세무조정을 하였다",
+     "prop": "w.retainedLiability = true"
+    },
+    {
+     "name": "f3",
+     "src": "s17",
+     "quote": "2007. 10. 1. 엘지카드 주식회사에 사업을 양도하면서 기업회계상 부채로 계상되어 있던 잔여 2,931,736,175원의 장기미지급비용(이하 ‘이 사건 양도액’이라고 한다)도 함께 양도하였다",
+     "prop": "w.goneByTransfer = true"
+    }
+   ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "사업양도로 유보 처리된 부채가 소멸할 때 그 손금산입(세무조정)의 귀속을 정하는 규칙이 없다. 2007 사업연도의 기간도 판결문에 없다.",
-   "model": "",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "disp := false\nretainedLiability := true\ngoneByTransfer := true",
+   "same_case_doctrine": [
+    "retainedReversal"
+   ],
+   "conclusion": {
+    "src": "s28",
+    "quote": "원고의 상고이유 주장은 이유 있다"
+   },
+   "goal": "StruckX w",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.retainedReversal hf.f2 hf.f3)⟩",
+   "doctrines_used": [
+    "retainedReversal"
+   ],
+   "note": "문제된 사업연도는 사업을 양도한 2007 사업연도다(s18)."
   }
  ]
 }

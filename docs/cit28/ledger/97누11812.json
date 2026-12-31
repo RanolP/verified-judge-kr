@@ -108,30 +108,18 @@
    "old_expect": "lawful",
    "old_note": "원심이 1992. 12. 31. 대통령령 제13803호로 개정된 시행령 제43조의2 제8항이 원고의 1992 사업연도에 적용되지 않는다고 본 것은 잘못이나(부칙상 시행 후 최초 신고분부터 적용), 수신자금은 예금 수입, 유가증권·채무증서 발행으로 불특정 다수인으로부터 채무를 부담하여 획득한 자금을 말하고 콜머니 자금은 이에 해당하지 않으며 열거된 개별 차입",
    "court_conclusion": "lawful",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s11",
-     "quote": "금융기관 상호 간에 이루어지는 초단기 거래자금인 이른바 콜머니 자금",
-     "prop": "w.lender = some .institution"
-    }
-   ],
+   "findings": [],
    "assessments": [],
    "conclusion": {
     "src": "s13",
     "quote": "콜머니 자금은 이러한 수신자금에 해당하지 아니할 뿐만 아니라"
    },
-   "status": "proved",
-   "model": "lender := some .institution",
-   "note": "다툰 점(콜머니가 수신자금인가)만 증명했다. 구 영 제43조의2 제8항이 따로 드는 재정자금·한국은행·기금·외화 차입금이 아니라는 점(s13)은 목표에 없다.",
-   "same_case_doctrine": [
-    "deposit_funds"
-   ],
-   "goal": "¬ DepositFunds w",
-   "proof": "intro h\nunfold DepositFunds at h\nrw [hf.f1] at h\ncases h",
-   "doctrines_used": [
-    "deposit_funds"
-   ]
+   "status": "unproved",
+   "model": "",
+   "note": "2027-01 검토에서 내림(¬ DepositFunds). 전의 fromSpecificLender = true도 같은 주장 구절에서 왔으므로 뺐다. 영 제43조의2 제8항이 따로 빼는 재정자금·기금·외화차입금 해당 여부(s13)도 규칙에 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "콜머니를 누구에게서 어떻게 조달했는지에 관한 법원의 인정 구절이 없다. \"금융기관 상호 간에 이루어지는 초단기 거래자금\"은 원심이 소개한 원고 주장 안에 있다(s11). 다툼은 금융기관 간 차입이 불특정 다수인에 대한 채무(수신자금)인지인데, 빌려준 쪽을 금융기관과 불특정 다수인으로 나누는 어휘는 그 답을 뜻풀이에 숨긴다.",
+   "same_case_doctrine": []
   }
  ]
 }

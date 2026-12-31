@@ -123,15 +123,32 @@
      "src": "s15",
      "quote": "각 구직급여일액을 산정한 피고의 이 사건 처분",
      "prop": "w.program = .jobseek"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "나머지 원고들의 각 평균임금은 대부분 평소 평균임금의 각 25%, 통상임금의 각 50% 정도로 줄어든 사실",
+     "prop": "w.avgBelowOrdinary = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "나머지 원고들에 대하여는 통상임금을 기초일액으로 산정하고",
+     "prop": "w.baseWage = some .ordinary"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙이 구직급여의 기초일액을 정하는 법리를 담고 있지 않다. 다툰 점은 이직 직전 임금이 크게 줄었을 때 평균임금·통상임금을 기초일액으로 할지, 구 근로기준법 시행령 제4조나 기준임금(구 고용보험법 제35조 제3항, 현행 제45조)에 따를지다. 처분은 구직급여일액을 정한 것이어서 Measure의 어느 종류에도 맞지 않고, 통상임금·기준임금을 담을 필드도 없다.",
-   "note": "판결의 구 고용보험법 제35조는 현행 제45조(기초일액)이고, 규칙의 제35조(지원금 제재)와 다른 조문이다. measure를 옮기지 않았다. 모델의 measure는 기본값일 뿐이다.",
-   "model": "program := .jobseek",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "base_wage_order"
+   ],
+   "status": "proved",
+   "note": "원고 26을 뺀 나머지 원고들을 담았다. 원고 26은 평균임금이 통상임금보다 많고 평균임금을 썼으므로 같은 규칙의 첫째 갈래로 선다. \"산정하는 것이 곤란한 경우가 아니다\"는 판단은 받지 않고 평균임금이 실제로 셈해졌다는 사실에서 끌었다. 보험료를 기준임금으로 납부했는지는 구절이 없어 목표에 남겼다. 최저기초일액·상한액은 말하지 않는다.",
+   "model": "program := .jobseek\navgBelowOrdinary := some true\nbaseWage := some .ordinary",
+   "same_case_doctrine": [
+    "base_wage_order"
+   ],
+   "assessments": [],
+   "goal": "w.paidOnStandard ∨ BaseWageRight w",
+   "proof": "exact Or.inr (Or.inr ⟨hf.f2, hf.f3⟩)"
   }
  ]
 }

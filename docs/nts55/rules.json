@@ -13,7 +13,9 @@
    "SuitTimely w",
    "ClaimTimely w .objection",
    "ClaimTimely w .review",
-   "ClaimTimely w .tribunal"
+   "ClaimTimely w .tribunal",
+   "InterimExcused w",
+   "TreatedAsRejected w .review"
   ],
   "unlawful": [
    "Unlawful w"
@@ -71,6 +73,8 @@
   "Proper",
   "Exhausted",
   "Excused",
+  "InterimExcused",
+  "TreatedAsRejected",
   "ExhaustOk",
   "NotExhausted",
   "Final",
@@ -152,6 +156,18 @@
     "2011두25005"
    ]
   },
+  "interim_regular": {
+   "text": "토지초과이득세 예정과세처분에 대한 소송 중에 정기과세처분이 있고 위법사유가 공통되며 예정과세처분에 적법한 전심절차를 거쳤으면 정기과세처분에 다시 전심절차를 거치지 않아도 된다",
+   "sources": [
+    "96누17998"
+   ]
+  },
+  "evidence_dismissal": {
+   "text": "실질적 요건에 관한 증빙 보정요구에 응하지 않았다는 이유로 한 심사청구 각하결정은 기각결정이 있었던 것으로 본다(국세)",
+   "sources": [
+    "88누3758"
+   ]
+  },
   "corrected_claim": {
    "text": "위법사유가 공통된 증액경정처분으로 청구취지를 바로잡은 경우 제소기간은 당초의 소 제기 시를 기준으로 한다",
    "sources": [
@@ -201,6 +217,8 @@
   "SuitTimely w",
   "ClaimTimely w .objection",
   "ClaimTimely w .review",
-  "ClaimTimely w .tribunal"
+  "ClaimTimely w .tribunal",
+  "InterimExcused w",
+  "TreatedAsRejected w .review"
  ]
 }

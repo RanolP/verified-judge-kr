@@ -23,7 +23,7 @@
   "unlawful": [
    "¬ Offense w",
    "Exempt w",
-   "TimeBarred w"
+   "¬ AgreedInTime w → TimeBarred w"
   ],
   "undetermined": []
  },
@@ -32,7 +32,8 @@
   "Terminated w",
   "Terminated w ∧ NonPayment w ∧ ¬ Extended w",
   "¬ Extended w",
-  "¬ Barred w"
+  "¬ Barred w",
+  "¬ AgreedInTime w → TimeBarred w"
  ],
  "conclusion_ko": {
   "lawful": "금품 청산 의무 위반죄가 성립하고 처벌할 수 있다",

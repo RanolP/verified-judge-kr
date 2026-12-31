@@ -36,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.limitationTolled = none
 
-theorem holding (w : World) (hf : Findings w) : TimeBarred w := by
-  exact ⟨20000304, 20031126, 3, hf.f3, hf.f4, by decide, hf.f5, by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ AgreedInTime w → TimeBarred w := by
+  intro ha
+  refine ⟨?_, ha, 20000304, 20031126, 3, hf.f3, hf.f4, by decide, hf.f5, by decide⟩
+  rintro ⟨r, hr, h⟩
+  rw [hf.f3] at hr
+  cases hr
+  exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
 

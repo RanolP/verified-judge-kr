@@ -112,16 +112,6 @@ inductive Office
   | nonAgency
   deriving Repr, DecidableEq
 
-/-- 실시계획인가의 고시사항(옛 도시계획법 시행령 제27조 각 호). -/
-inductive NoticeItem
-  /-- 사업시행지의 위치, 사업의 종류ㆍ명칭, 면적ㆍ규모, 시행자, 시행기간(제1호~제5호). -/
-  | main
-  /-- 수용ㆍ사용할 토지ㆍ건물의 세목(제6호). -/
-  | landSchedule
-  /-- 소유자ㆍ관계인의 주소ㆍ성명(제7호). -/
-  | owners
-  deriving Repr, DecidableEq
-
 /-- 시행자라고 내세우는 근거. -/
 inductive StatusBasis
   /-- 자기 앞으로 된 시행자 지정(변경지정, 자기가 받은 승인에 따른 의제 포함). -/
@@ -286,16 +276,8 @@ structure World where
   implementerOffice : Option Office := none
   /-- 실시계획(변경)인가나 시행(변경)허가를 한 행정청. -/
   approverOffice : Option Office := none
-  /-- 실시계획의 작성ㆍ고시를 한 행정청이 그 사무를 시ㆍ도지사에게서 위임받았는지. -/
-  noticeDelegated : Option Bool := none
   /-- 인가받은 실시계획이 새로 설치하는 도로들의 길이(m). -/
   planRoads : Option (List Nat) := none
-  /-- 기간이 끝난 뒤의 변경인가 고시가 빠뜨린 고시사항 전부. -/
-  omittedItems : Option (List NoticeItem) := none
-  /-- 종전 시행자에서 다른 사람으로 시행자를 바꾸는 변경지정이 고시됐는지. -/
-  movedToOther : Option Bool := none
-  /-- 그 변경지정 뒤에 시행자를 다시 정하는 내용의 고시(처분)가 있었는지. -/
-  laterRedesignation : Option Bool := none
   /-- 시행자라고 내세우는 근거. -/
   statusBasis : Option StatusBasis := none
   /-- [평가] 회원제 골프장이지만 운영방식에 달리 볼 특별한 사정이 있어 일반인의 이용에 제공하는 시설이다. -/
@@ -474,10 +456,6 @@ def Implementer (w : World) : Prop :=
 /-- 스스로 시행하는 행정청이거나 지정을 받았다. 지정이 당연무효인지는 묻지 않는다(약한 목표). -/
 def Designated (w : World) : Prop := w.selfExecuting = some true ∨ w.designated = some true
 
-/-- 시행자를 다른 사람으로 바꾸는 변경지정으로 종전 시행자의 지위가 넘어갔고 그 뒤 시행자를 다시 정하지 않았다.
-[법리] 지정은 특정인에게 시행 권한을 주는 처분이고, 시행자 지위는 변경지정과 그 고시로 이전된다(2024두49933). -/
-def StatusMovedAway (w : World) : Prop := w.movedToOther = some true ∧ w.laterRedesignation = some false
-
 /-- 내세운 근거로 시행자 지위가 선다.
 [법리] 별도의 (변경)지정 없이 시행자에게서 부지를 넘겨받은 것만으로는 지위를 승계하지 않는다(2024두49933).
 승인에 따라 의제된 지정도 승인을 받은 시행자에게만 미치고 부지를 분양받은 자에게 승계되지 않는다(2015두39590 s18).
@@ -520,15 +498,19 @@ def SportsClauseApplies (w : World) : Prop :=
 /-- 도로 신설을 이유로 한 환경영향평가의 대상이 아니다(옛 환경ㆍ교통ㆍ재해 등에 관한 영향평가법 시행령 별표 1 제1호 (마)목:
 국토계획법에 따른 4㎞ 이상의 도로 신설. 비고 제1호: 규모는 인가를 받으려는 사업의 규모).
 [법리] 시설결정의 도로를 나누어 시행해도 인가받는 실시계획의 길이로 정한다(2007두19317 s24~s26).
+비고 제4호에 따라 규모를 합칠 다른 사업이 있으면 `planRoads`에 함께 적는다.
 대통령령 제19317호(2006. 2. 3.) 개정 전의 문언만 옮겼다. 다른 사업 유형이나 지역에 따른 대상 여부는 말하지 않는다. -/
 def RoadEiaNotDue (w : World) : Prop :=
   w.law = some .land ∧ (∃ d, w.planOn = some d ∧ d < 20060203) ∧ ∃ rs, w.planRoads = some rs ∧ rs.sum < 4000
 
 /-- 옛 도시계획법에서 그 (변경)인가ㆍ허가를 한 행정청이 권한을 위임받은 시ㆍ도지사다(제10조 제1항, 시행령 제6조 제1항).
 [법리] 건설부장관이 스스로 시행하는 사업 등 단서의 예외를 빼고는 실시계획인가ㆍ변경인가와 행정청 아닌 자에 대한 시행허가의
-변경 권한이 시ㆍ도지사에게 위임돼 있다(93누24230 s10, 2003두9312 s22). -/
+변경 권한이 시ㆍ도지사에게 위임돼 있다(93누24230 이유 1: 군수가 시행하는 사업, 2003두9312 s22: 행정청이 아닌 자의 사업).
+시행령 원문을 보지 못했으므로 두 판결이 말한 시행자(시장ㆍ군수, 행정청이 아닌 자)와 두 판결이 적용한 판
+(법률 제4427호 개정 전, 제4541호 개정 전)에만 둔다. -/
 def ApproverCompetent (w : World) : Prop :=
-  w.law = some .old ∧ w.approverOffice = some .governor ∧ ∃ o, w.implementerOffice = some o ∧ o ≠ .minister
+  w.law = some .old ∧ (∃ n, w.lawBefore = some n ∧ 4427 ≤ n ∧ n ≤ 4541) ∧ w.approverOffice = some .governor ∧
+    (w.implementerOffice = some .mayor ∨ w.implementerOffice = some .nonAgency)
 
 /-- 실시계획 인가가 당연무효다.
 [법리] 시행자 지정 또는 시설결정이 당연무효면 그것을 전제로 한 인가도 무효다(2016두35120, 2016두49938).
@@ -546,18 +528,11 @@ def DefectCarries (w : World) : Prop := w.decisionUnlawful ∧ (w.decisionVoid �
 def PlanInPlace (w : World) : Prop :=
   (w.planApproved = some true ∨ w.approvalExempt = some true) ∧ w.planNoticed = some true
 
-/-- 시ㆍ도지사가 시행자라 실시계획의 인가가 따로 필요 없고(옛 도시계획법 제61조 제2항, 국토계획법 제88조 제2항),
-그 작성ㆍ고시는 사무를 위임받은 행정청이 했다(옛 도시계획법 제98조 제2항). `PlanInPlace`와 달리 인가를 묻지 않는 까닭을
-시행자의 지위에서 끌어낸다. -/
-def PlanByOffice (w : World) : Prop :=
-  (w.implementerOffice = some .minister ∨ w.implementerOffice = some .governor) ∧
-    w.planNoticed = some true ∧ w.noticeDelegated = some true
-
 /-- 인가ㆍ고시된 토지의 일부만 수용한다.
 [법리] 시행자는 수용권을 설정받을 뿐 인가ㆍ고시에 포함된 토지를 모두 수용할 의무를 지지 않는다(97누2191 s9.
 옛 도시계획법 제29조 제1항은 필요한 토지를 "수용할 수 있다"고 한다). 필요성 등 다른 요건은 말하지 않는다. -/
 def PartTakingAllowed (w : World) : Prop :=
-  PlanInPlace w ∧ ∃ a b, w.parcelDm2 = some a ∧ w.takenDm2 = some b ∧ b ≤ a
+  w.law = some .old ∧ PlanInPlace w ∧ ∃ a b, w.parcelDm2 = some a ∧ w.takenDm2 = some b ∧ b ≤ a
 
 /-- 시행기간 안에 재결신청이 없어 그 토지에 대한 당초 실시계획 인가가 효력을 잃었다.
 재결신청을 시행기간 안에 해야 한다는 것은 제96조 제2항 단서(옛 도시계획법 제30조 제2항 단서)다.
@@ -571,17 +546,6 @@ def PlanExpired (w : World) : Prop :=
 def Renewed (w : World) : Prop :=
   ∃ n e a, w.reapprovedOn = some n ∧ w.reapprovedEnd = some e ∧ w.appliedOn = some a ∧ n ≤ a ∧ a ≤ e ∧
     w.reapprovalMeets
-
-/-- [법리] 변경인가 고시의 흠이 토지세목(제6호)과 소유자ㆍ관계인(제7호)의 누락뿐이면 절차상의 위법으로 취소사유에 지나지 않고
-당연무효가 아니다(87누1141: 토지세목의 누락, 90누9971 s16: 두 호의 누락). 빠뜨린 사항 전부를 알아야 선다. -/
-def OmissionOnlyVoidable (w : World) : Prop :=
-  w.law = some .old ∧ ∃ os, w.omittedItems = some os ∧ os ≠ [] ∧ ∀ i ∈ os, i = .landSchedule ∨ i = .owners
-
-/-- 기간이 끝난 뒤의 변경인가가 고시사항의 누락 말고는 고시를 갖췄고, 재결신청이 그 새 기간 안에 있었다.
-새 인가로서의 요건(`reapprovalMeets`)을 고시사항의 사실에서 푼 것이다. 그 밖의 인가 요건은 말하지 않는다. -/
-def TimelyByRenewal (w : World) : Prop :=
-  OmissionOnlyVoidable w ∧ ∃ n e a, w.reapprovedOn = some n ∧ w.reapprovedEnd = some e ∧ w.appliedOn = some a ∧
-    n ≤ a ∧ a ≤ e
 
 /-- 재결신청이 늦었다: 당초 인가가 실효했고 새 인가로 볼 변경인가도 없다. -/
 def AppliedLate (w : World) : Prop := PlanExpired w ∧ ¬ Renewed w
@@ -895,27 +859,11 @@ example : ¬ RoadEiaNotDue { World.base with law := some .land, planOn := some 2
   simp [RoadEiaNotDue]
 /- 구청장이 한 인가, 건설부장관이 시행하는 사업에는 위임을 말하지 않는다. -/
 example : ¬ ApproverCompetent { World.base with
-    law := some .old, approverOffice := some .district,
+    law := some .old, lawBefore := some 4541, approverOffice := some .district,
     implementerOffice := some .nonAgency } := by simp [ApproverCompetent]
 example : ¬ ApproverCompetent { World.base with
-    law := some .old, approverOffice := some .governor,
+    law := some .old, lawBefore := some 4541, approverOffice := some .governor,
     implementerOffice := some .minister } := by simp [ApproverCompetent]
-/- 시장·군수가 시행자이면 인가가 필요 없다고 하지 않는다. -/
-example : ¬ PlanByOffice { World.base with
-    implementerOffice := some .mayor, planNoticed := some true,
-    noticeDelegated := some true } := by simp [PlanByOffice]
-/- 시행기간 같은 본질적 고시사항이 빠졌거나 무엇이 빠졌는지 모르면 취소사유뿐이라고 하지 않는다. -/
-example : ¬ OmissionOnlyVoidable { World.base with law := some .old, omittedItems := some [.main, .owners] } := by
-  simp [OmissionOnlyVoidable]
-example : ¬ OmissionOnlyVoidable { World.base with law := some .old } := by simp [OmissionOnlyVoidable, World.base]
-/- 변경인가 전이나 새 기간 뒤의 신청은 `TimelyByRenewal`이 아니다. -/
-example : ¬ TimelyByRenewal { World.base with
-    law := some .old, omittedItems := some [.owners],
-    reapprovedOn := some 19880420, reapprovedEnd := some 19880930, appliedOn := some 19881001 } := by
-  simp [TimelyByRenewal]
-/- 변경지정 뒤 다시 지정됐으면 종전 시행자의 지위가 넘어갔다고 하지 않는다. -/
-example : ¬ StatusMovedAway { World.base with movedToOther := some true, laterRedesignation := some true } := by
-  simp [StatusMovedAway]
 /- 부지를 산 사람도 자기 앞으로 지정을 받았으면 지위가 선다. -/
 example : StatusByBasis { World.base with statusBasis := some .ownDesignation } := by
   simp [StatusByBasis, DesignationVoid, DesignationDefect, World.base]

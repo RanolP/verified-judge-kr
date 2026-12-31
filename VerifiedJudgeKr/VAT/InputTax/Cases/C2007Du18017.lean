@@ -22,21 +22,43 @@ namespace I1
 법원의 결론: 매입세액을 공제하지 않는다
 [s32] 원문: "안분계산하여야 한다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 다툼은 공통매입세액을 공급가액 비율로 안분해야 하는지(시행령 제61조 제1항)이다. 안분 산식과 적용 요건은 규칙에 없다. 면세사업에도 쓰였다는 것만으로 증명하면 다툼과 무관하다.
+이 판결이 스스로 세운 법리로 증명함: apportion_decree
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s32] 원문: "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액은 과세사업과 면세사업의 공급가액이 있는 경우" -/
-  f1 : Use.common ∈ w.usedFor
+  /-- [s32] 원문: "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로" -/
+  f1 : w.runsTaxable = some true
+  /-- [s32] 원문: "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로" -/
+  f2 : w.runsExempt = some true
+  /-- [s32] 원문: "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로" -/
+  f3 : w.bothSupplied = some true
+  /-- [s32] 원문: "부가가치세법 시행령 제61조 제1항에 따라 안분계산하여야 한다고 판단" -/
+  f4 : w.appliedBase = some .supply
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.unitExemptUnder5 = none
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s32] 원문: "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액" -/
+  a1 : w.indivisible
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ApportionedBy w := by
+  exact ⟨hf.f1, hf.f2, ha.a1, by simp [SmallExemptShare, hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    usedFor := [Use.common] }
+    runsTaxable := some true
+    runsExempt := some true
+    indivisible := True
+    bothSupplied := some true
+    appliedBase := some .supply }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

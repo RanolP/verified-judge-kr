@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s18] 원문: "법리를 오해하여 판결에 영향을 미친 위법이 있다"
 
-**미증명** (rule_gap): 배당 수입시기는 시행령상 처분결의일이지만, 다툼은 정관상 지급 유보가 이를 배제하는지다. 규칙에 그 개념이 없어 다툼을 쓰지 않고 결론이 나오며, 법원의 "법률상 제한이 없어 확정"을 전제로 받으면 순환이다.
+이 판결이 스스로 세운 법리로 증명함: spcDividend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "2001. 4. 1.부터 2002. 3. 31.까지인 원고의 2002 사업연도" -/
   f1 : w.yStart = some 20010401
@@ -37,13 +37,18 @@ structure Findings (w : World) : Prop where
   f4 : w.item = Item.dividend
   /-- [s8] 원문: "원고의 2002 사업연도 익금에 산입되어야 한다고 보아" -/
   f5 : w.disp = true
+  /-- [s8] 원문: "한빛프라임유동화전문 유한회사가" -/
+  f6 : w.spcPayer = true
+  /-- [s9] 원문: "자산유동화계획 및 정관상 선순위 및 후순위 유동화증권 원리금을 전부 상환한 이후에 비로소 구성원에 대한 배당금을 지급하도록 규정" -/
+  f7 : w.payReserved = true
+  /-- [s8] 원문: "원고에게 2002 사업연도 법인세를 부과" -/
+  f8 : w.corpReceiver = true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∃ d, Ref w d ∧ 20010401 ≤ d ∧ d ≤ 20020331 := by
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f3
-  exact ⟨d, Ref.dividend d hf.f4 hd ⟨_, hf.f1, by decide⟩, h1, h2⟩
+  exact Or.inl ⟨hf.f5, Or.inr (.spcDividend d hf.f4 hf.f6 hf.f7 hf.f8 hd ⟨_, _, hf.f1, hf.f2, h1, h2⟩ ⟨_, hf.f1, by decide⟩ ⟨_, hf.f1, by decide⟩)⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -52,10 +57,13 @@ def model : World :=
     yEnd := some 20020331
     item := .dividend
     disp := true
-    resolved := some 20010501 }
+    resolved := some 20010501
+    spcPayer := true
+    payReserved := true
+    corpReceiver := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

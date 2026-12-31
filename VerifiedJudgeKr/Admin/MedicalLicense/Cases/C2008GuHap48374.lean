@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.dispDate = some 20080918
   /-- [s13] 원문: "의료법 제66조 제1항 제4호" -/
   f2 : w.ground = some .delegate
-  /-- [s11] 원문: "침(鍼) 시술행위를 하는 침사(鍼士)로" -/
+  /-- [s62] 원문: "원고는 침사로서의 자격만 있을 뿐 구사로서의 자격이 없을 뿐" -/
   f3 : w.quasiMedic = some .acupuncturist
   /-- [s11] 원문: "해당 경혈에 쑥으로 0.3㎝의 뜸을 놓아 구(灸) 시술행위를 하였다" -/
   f4 : w.quasiAct = some .moxa

@@ -107,28 +107,38 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "제100기 사업년도(1979.1.1 - 같은해 12.31)",
-     "prop": "w.yStart = some 19790101"
+     "quote": "피고가 이를 손금 부인",
+     "prop": "w.disp = false"
     },
     {
      "name": "f2",
-     "src": "s12",
-     "quote": "제100기 사업년도(1979.1.1 - 같은해 12.31)",
-     "prop": "w.yEnd = some 19791231"
+     "src": "s11",
+     "quote": "제91기 사업년도(1974.4.1-1974.9.30)의 법인세과세표준을 신고함에 있어서",
+     "prop": "w.errorName = some 91"
     },
     {
      "name": "f3",
      "src": "s12",
-     "quote": "피고가 이를 손금 부인",
-     "prop": "w.disp = false"
+     "quote": "제100기 사업년도(1979.1.1 - 같은해 12.31)의 법인세 및 방위세를 자진신고 납부함에 있어서",
+     "prop": "w.yName = some 100"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "착오로 익금 신고해 유보한 금액은 이후 사업연도의 손금이 아니라 당초 사업연도를 경정할 문제라는 규칙이 없다.",
-   "model": "yStart := some 19790101\nyEnd := some 19791231\ndisp := false",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "disp := false\nerrorName := some 91\nyName := some 100",
+   "same_case_doctrine": [
+    "priorError"
+   ],
+   "conclusion": {
+    "src": "s13",
+    "quote": "원심의 판단조치는 정당하고"
+   },
+   "goal": "UpheldX w",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide))⟩",
+   "doctrines_used": [
+    "priorError"
+   ],
+   "note": "사업연도의 이름은 기수(제91기, 제100기)로 옮겼다. 처음에 잘못 넣은 것은 익금이나 손금에 산입될 성질이 아닌 금액을 익금란에 적은 것이다(s12)."
   }
  ]
 }

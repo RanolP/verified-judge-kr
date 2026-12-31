@@ -22,32 +22,29 @@ namespace I1
 법원의 결론: 행정절차법의 처분 절차가 적용되지 않는다
 [s15] 원문: "처분의 근거와 이유 제시 등에 관한 구 행정절차법의 규정이 별도로 적용되지 아니한다고 봄이 상당하다"
 
-**미증명** (rule_gap): 순환: 보직해임이 제3조 제2항 제9호에 따라 제외되는지가 다툰 점이어서 w.unfit, w.equivalent를 받지 않았다. 규칙의 사실 갈래는 처분사유 설명서와 소청 같은 사후 심사(2012두26180)인데, 이 판결이 든 것은 처분 전 보직해임심의위원회의 통보·출석 소명·의결의 서면 통보(s14)여서 그 갈래에 맞지 않는다.
+이 판결이 스스로 세운 법리로 증명함: duty_relief
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 보직해임 처분" -/
-  f1 : w.act = .benefitWithdrawal
-  /-- [s9] 원문: "원고에 대한 이 사건 보직해임 처분" -/
-  f2 : w.person = .addressee
+  /-- [s9] 원문: "원고에 대한 이 사건 보직해임 처분은" -/
+  f1 : w.act = .dutyRelief
   /-- [s9] 원문: "원고는 공군사관학교의 중국어 조교수로서" -/
-  f3 : w.subject = .civilService
+  f2 : w.subject = .civilService
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : Adverse w ∧ Party w := by
-  exact ⟨by simp [Adverse, hf.f1], Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Covered w := by
+  exact fun c => c.2.2.1 (by simp [ExcludedSubject, hf.f1, hf.f2])
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := .benefitWithdrawal
+    act := .dutyRelief
     subject := .civilService }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

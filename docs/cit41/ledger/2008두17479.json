@@ -197,14 +197,26 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "조합원들로부터 대지와 주택 등을 출자받아",
-     "prop": "w.method = .contributedAsset"
+     "quote": "원고가 조합원들로부터 대지와 주택 등을 출자받아 이 사건 재건축아파트 1개동 78세대를 건축하여",
+     "prop": "w.unionBuiltOnContributed = true"
     },
     {
      "name": "f2",
-     "src": "m1",
-     "quote": "구 법인세법 시행령(2007. 2. 28. 대통령령 제19891호로 개정되기 전의 것) 제11조 제2호, 제72조 제1항 제3호",
-     "prop": "w.era = some .r1999"
+     "src": "s15",
+     "quote": "나머지 34세대는 일반 분양하여",
+     "prop": "w.soldToPublic = true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "그로 인한 수입금을 조합원들에게 지분비율에 따라 배분하되 각 조합원이 납부할 건축비에 충당한 사실",
+     "prop": "w.proceedsForMembers = true"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "원고가 2001 내지 2002 사업연도에 얻은 소득",
+     "prop": "w.incomeYears = [2001, 2002]"
     }
    ],
    "assessments": [],
@@ -212,12 +224,14 @@
     "src": "s16",
     "quote": "그와 같이 한 원심의 결론은 결국 정당하고"
    },
-   "status": "unproved",
-   "model": "method := .contributedAsset\nera := some .r1999",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 재건축조합에 일반 분양 소득이 생겨 귀속·분배되는가다. 원가 측정치는 다투지 않아 증명해도 다툼을 가르지 못한다. 판결문은 장부가액이 시가를 넘는지(영 제72조 제1항 제3호 단서)도 적지 않았다.",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "unionBuiltOnContributed := true\nsoldToPublic := true\nproceedsForMembers := true\nincomeYears := [2001, 2002]",
+   "doctrines_used": [
+    "union_income"
+   ],
+   "same_case_doctrine": [],
+   "goal": "UnionHasIncome w",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, by simp [hf.f4], by simp [hf.f4]⟩"
   }
  ]
 }

@@ -22,24 +22,35 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s40] 원문: "이러한 원심의 판단은 정당하다"
 
-**미증명** (rule_gap): 제45조의5 제2항 제2호 거래의 증여일이 대금청산일인지, 담보신탁 수익권 금액으로 시가를 평가할 수 있는지, 중복조사인지가 쟁점이다. 증여일 판단과 재산평가 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: settlement_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "제45조의5에 따라" -/
   f1 : w.basis = some .specificCorpDeemed
   /-- [s12] 원문: "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며" -/
   f2 : w.giftDate = some 20190517
+  /-- [s12] 원문: "2019. 4. 10. 소외 1 회사에 이를 200억 원에 매도하고" -/
+  f3 : w.saleToCorp = true
+  /-- [s12] 원문: "2019. 5. 17. 소외 1 회사로부터 잔금을 지급받았으며" -/
+  f4 : w.settledOn = some 20190517
+
+theorem holding (w : World) (hf : Findings w) : DeemedSaleDate w 20190517 := by
+  exact ⟨hf.f1, hf.f3, hf.f4, by decide, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .specificCorpDeemed
-    giftDate := some 20190517 }
+    giftDate := some 20190517
+    saleToCorp := true
+    settledOn := some 20190517 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

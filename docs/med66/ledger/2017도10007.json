@@ -182,39 +182,14 @@
     "src": "s27",
     "quote": "간호사인 피고인들의 행위가 전체적으로 의사 등이 하여야 하는 사망의 진단에 해당한다고 보아 피고인들을 유죄로 인정한 조치는 정당하다"
    },
-   "status": "proved",
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s26",
-     "quote": "환자의 사망의 징후를 확인하고",
-     "prop": "w.nurseCheckedDeath = some true",
-     "note": "주어는 \"간호사인 피고인들이\"다. 원심이 인정하고 대법원이 수긍했다(s27)"
-    },
-    {
-     "name": "f2",
-     "src": "s26",
-     "quote": "이를 바탕으로 환자의 유족들에게 사망진단서 등을 작성·발급한 행위",
-     "prop": "w.nurseIssuedDeathCert = some true"
-    },
-    {
-     "name": "f3",
-     "src": "s26",
-     "quote": "의사인 피고인 1이 입회하지 아니한 채",
-     "prop": "w.doctorPresent = some false"
-    }
-   ],
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "간호사가 의사의 입회 없이 사망의 징후를 확인하고 이를 바탕으로 사망진단서를 발급한 것이 \"사망의 진단\"인지가 다툼이다. 일반 법리(s14~s16)는 간호사가 사망의 진단을 할 수 없고 사망진단서는 의사 등만 작성·교부할 수 있다는 데까지다. 징후 확인과 발급을 합쳐 사망의 진단으로 보는 것은 이 사건에 대한 적용 문장(s26·s27의 \"전체적으로\")뿐이어서 규칙으로 만들지 않는다. 의사가 시켰다는 인정 구절도 없다.",
+   "findings": [],
    "assessments": [],
-   "doctrines_used": [
-    "death_diagnosis"
-   ],
-   "same_case_doctrine": [
-    "death_diagnosis"
-   ],
-   "goal": "NurseDeathDx w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
-   "model": "nurseCheckedDeath := some true\nnurseIssuedDeathCert := some true\ndoctorPresent := some false",
-   "note": "간호사들의 무면허 의료행위만 증명했다. 의사의 교사는 시켰다는 인정 구절이 판결 이유에 없어 증명하지 않았다."
+   "doctrines_used": [],
+   "same_case_doctrine": [],
+   "note": "2027-01 검토에서 내림: 앞서 쓴 NurseDeathDx는 적용 문장을 규칙 모양으로 옮긴 것이었다."
   },
   {
    "id": "2017도10007-2",

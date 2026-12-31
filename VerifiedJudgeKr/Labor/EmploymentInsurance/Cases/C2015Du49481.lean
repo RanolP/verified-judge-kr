@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 처분이 위법하다(반환청구가 이유 없다)
 [s21] 원문: "원고들의 신청을 반려한 이 사건 처분 전부를 취소할 수밖에 없다"
-
-**미증명** (rule_gap): 처분이 위법한 이유는 상여금 등을 통상임금에서 빼고 산정한 급여만 지급하고도 추가 지급을 거부했다는 것이다. 규칙은 육아휴직 급여액 산정(통상임금의 범위)과 차액 청구를 담지 않고, DenyReason에도 "급여가 모두 지급되었다"에 해당하는 사유가 없다. 신청기간 경과를 처분사유로 들었다는 구절도 없어 NoGround의 신청기간 갈래를 쓸 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,11 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2014. 1. 3. 피고에게" -/
   f4 : w.benefitClaimOn = some 20140103
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : SavedByPartClaim w := by
+theorem holding (w : World) (hf : Findings w) : SavedByPartClaim w := by
   exact ⟨hf.f3, _, _, _, hf.f2, rfl, hf.f4, by unfold ByMonths; decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

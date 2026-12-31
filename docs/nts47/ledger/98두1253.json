@@ -118,17 +118,44 @@
    "old_expect": "lawful",
    "old_note": "반출신고 불이행에 높은 가산세율(30%)을 적용하는 것은 반출신고 이행 확보라는 합리적 이유가 있어 조세평등주의에 반하지 않는다. 이 규정을 조세포탈 목적이 있는 경우로 제한해석하자는 주장은 독자적 견해로 배척했다. 원고는 1996. 1. 21.~31. 반출분을 기한(1996. 2. 5.) 경과 후인 1996. 2. 7. 신고했으며, 원심 판단을 지지했다.",
    "court_conclusion": "lawful",
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "담배소비세 가산세 180,918,000원을 부과한 사실",
+     "prop": "w.kind = some .tobaccoRelease"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "원고가 담배 1,371,000갑을 수입하여 1996. 1. 21.부터 1996. 1. 31.까지 사이에 부산세관 보세구역에서 반출하고도",
+     "prop": "w.tobaccoReleased = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "반출신고기한인 1996. 2. 5.",
+     "prop": "w.releaseReportDue = some 19960205"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "1996. 2. 7.에야 부산시장에게 반출신고를 하였고",
+     "prop": "w.releaseReportedOn = some 19960207"
+    }
+   ],
    "assessments": [],
    "doctrines_used": [],
    "conclusion": {
     "src": "s12",
     "quote": "같은 취지의 원심 판단은 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "지방세법 제233조의7②(담배소비세 반출신고 불이행 30% 가산세) 규칙이 없고, 다툼인 조세평등주의·제한해석 주장을 가를 규칙도 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "Imposable w",
+   "proof": "unfold Imposable\nsimp only [hf.f1]\nexact ⟨hf.f2, 19960205, 19960207, hf.f3, hf.f4, by decide⟩",
+   "model": "kind := some .tobaccoRelease\ntobaccoReleased := some true\nreleaseReportDue := some 19960205\nreleaseReportedOn := some 19960207",
+   "note": "두 다툼 가운데 \"조세포탈 목적으로 반출신고를 하지 않은 때에만 적용된다\"는 제한해석 주장(s11)을 조문의 요건으로 풀었다. 가산세율이 조세공평주의에 반하지 않는다는 판단(s10)은 목표에 없다. 정당한 사유는 쟁점 2다."
   }
  ]
 }

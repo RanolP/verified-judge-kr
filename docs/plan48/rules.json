@@ -40,7 +40,6 @@
   ],
   "implementer_no": [
    "¬ Implementer w",
-   "StatusMovedAway w",
    "¬ StatusByBasis w"
   ],
   "plan_unlawful": [
@@ -51,8 +50,7 @@
    "PlanVoid w"
   ],
   "plan_not_void": [
-   "¬ PlanVoid w",
-   "OmissionOnlyVoidable w"
+   "¬ PlanVoid w"
   ],
   "defect_not_carried": [
    "¬ DefectCarries w",
@@ -61,9 +59,7 @@
   "taking_ok": [
    "TakingReqMet w ∧ ¬ TakingBarred w",
    "TakingReqMet w",
-   "PlanByOffice w",
-   "PartTakingAllowed w",
-   "TimelyByRenewal w"
+   "PartTakingAllowed w"
   ],
   "taking_barred": [
    "TakingBarred w"
@@ -99,16 +95,12 @@
   "InPermitScope w",
   "Unpermitted w",
   "Designated w",
-  "StatusMovedAway w",
   "¬ StatusByBasis w",
   "UnlawfulUnlessSpecial w",
   "SportsClauseApplies w",
   "RoadEiaNotDue w",
   "ApproverCompetent w",
-  "PlanByOffice w",
-  "PartTakingAllowed w",
-  "TimelyByRenewal w",
-  "OmissionOnlyVoidable w"
+  "PartTakingAllowed w"
  ],
  "conclusion_ko": {
   "lapse_yes": "도시계획시설결정이 효력을 잃었다",
@@ -201,7 +193,6 @@
   "PermitExempt",
   "Unpermitted",
   "RatioNotRequired",
-  "StatusMovedAway",
   "StatusByBasis",
   "RoadKindMissing",
   "MembersGolfUnfit",
@@ -209,10 +200,7 @@
   "SportsClauseApplies",
   "RoadEiaNotDue",
   "ApproverCompetent",
-  "PlanByOffice",
-  "PartTakingAllowed",
-  "OmissionOnlyVoidable",
-  "TimelyByRenewal"
+  "PartTakingAllowed"
  ],
  "doctrines": {
   "duty_fixed": {
@@ -343,12 +331,6 @@
     "2016두38792"
    ]
   },
-  "status_moves_by_redesignation": {
-   "text": "시행자 지정은 특정인에게 시행 권한을 주는 처분이고 시행자 지위는 변경지정과 그 고시로 이전된다",
-   "sources": [
-    "2024두49933"
-   ]
-  },
   "deemed_status_not_inherited": {
    "text": "지구계획 승인으로 의제된 시행자 지정·실시계획인가의 효력은 승인을 받은 시행자에게만 미치고 부지를 분양받은 자에게 승계되지 않는다",
    "sources": [
@@ -389,23 +371,10 @@
     "2003두9312"
    ]
   },
-  "governor_no_approval": {
-   "text": "시·도지사가 시행자이면 실시계획의 인가가 따로 필요 없다(옛 도시계획법 제61조 제2항, 국토계획법 제88조 제2항)",
-   "sources": [
-    "2005두9583"
-   ]
-  },
   "part_taking": {
    "text": "시행자는 실시계획인가·고시에 포함된 모든 토지를 수용할 의무를 지지 않는다",
    "sources": [
     "97누2191"
-   ]
-  },
-  "notice_omission": {
-   "text": "토지세목의 고시를 누락한 것은 취소사유에 지나지 않고 당연무효가 아니다. 소유자·관계인의 누락까지 같다고 본 것은 90누9971이다",
-   "sources": [
-    "87누1141",
-    "90누9971"
    ]
   }
  },

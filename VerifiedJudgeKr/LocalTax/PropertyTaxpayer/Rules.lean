@@ -59,8 +59,6 @@ inductive Holding
   | unionForMemberUnits
   /-- 도시개발법의 환지 방식 사업에서 환지예정지가 지정된 종전 토지의 소유자다. 이때 과세대상 재산은 그 환지예정지다. -/
   | replotPriorOwner
-  /-- 무상으로 넘겨받는 계약(증여·무상양여)을 맺었다(등기 전이라도). 상속은 들지 않는다. -/
-  | donee
   deriving Repr, DecidableEq
 
 /-- 연부 매수인이 받은 토지 사용 승낙의 범위. -/
@@ -104,10 +102,6 @@ structure World where
   uses : Option Bool
   /-- 환지예정지 지정의 효력이 발생한 날. -/
   replotEffectiveDate : Option Date := none
-  /-- 무상으로 넘겨받는 계약(증여·무상양여)을 맺은 날. -/
-  giftContractDate : Option Date := none
-  /-- 등기 없이 시행령이 정한 기간(30일) 안에 그 계약이 해제된 사실이 화해조서·공정증서 등으로 입증되었다. -/
-  giftRescinded : Option Bool := none
   -- 평가적 원시 술어
   /-- 분양받은 사람이 과세기준일 현재 잔금을 다 치렀다. -/
   buyerPaidInFull : Prop
@@ -157,10 +151,6 @@ inductive ActualOwner (w : World) : Prop
   같은 내용의 권리를 행사한다. 공고 뒤에는 환지가 종전 토지로 보이므로(제42조 제1항) 끝나는 날을 요건으로 두지 않았다. -/
   | replotPriorOwner (h : w.holding = some .replotPriorOwner) (d : Date) (hp : w.replotEffectiveDate = some d)
       (hd : d ≤ w.taxDate)
-  /-- [법리 acquisition_time] 시행령 제73조 제2항: 무상승계취득은 그 계약일(1976. 12. 31. 판부터 같은 문언 확인).
-  대통령령 제17052호(2001. 1. 1. 시행)의 단서: 등기 없이 30일 안에 계약이 해제된 사실이 입증되면 취득으로 보지 않는다. -/
-  | donee (h : w.holding = some .donee) (d : Date) (hp : w.giftContractDate = some d) (hd : d ≤ w.taxDate)
-      (hr : d < 20010101 ∨ w.giftRescinded = some false)
 
 /-- 과세대장과 무관하게 사실상 소유만으로 납세의무가 생기는 갈래. 1987년 전 재산세는 대장에 오른 재산이어야 한다
 (구 제182조 각호 단서는 대장 등재자의 권리 변동만 말한다). -/

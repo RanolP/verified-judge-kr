@@ -178,12 +178,6 @@
      "prop": "w.law = some .old"
     },
     {
-     "name": "f2",
-     "src": "s16",
-     "quote": "(5) 사업시행기간을 제외한 나머지 (6), (7)의 사항은 위 제983호의 고시와 같다는 취지에서 그 기재를 생략한 것임을 알 수 있으므로",
-     "prop": "w.omittedItems = some [.landSchedule, .owners]"
-    },
-    {
      "name": "f3",
      "src": "s11",
      "quote": "1988.4.20. 인천직할시고시 제1302호로",
@@ -197,17 +191,13 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "notice_omission"
-   ],
-   "status": "proved",
-   "model": "law := some .old\nomittedItems := some [.landSchedule, .owners]\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930",
-   "note": "시행기간이 지난 뒤의 변경인가도 요건을 갖추면 새 인가의 효력이 있고, 토지 명세 등의 고시를 생략한 흠은 취소사유일 뿐이다. 흠이 중대·명백하지 않다는 판단(s16)은 받지 않고, 빠진 고시사항이 제6호·제7호뿐이라는 사실에서 끌어냈다. 토지세목의 누락은 87누1141의 법리이고 소유자·관계인까지 넓힌 것은 이 판결이다. 그 밖의 무효 사유가 없다는 것은 말하지 않는다.",
-   "same_case_doctrine": [
-    "notice_omission"
-   ],
-   "goal": "OmissionOnlyVoidable w",
-   "proof": "refine ⟨hf.f1, _, hf.f2, by simp, ?_⟩\nintro i hi\nsimpa using hi"
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := some .old\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930",
+   "note": "시행기간이 지난 뒤의 변경인가도 요건을 갖추면 새 인가의 효력이 있고, 토지 명세 등의 고시를 생략한 흠은 취소사유일 뿐이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 고시 사항을 빠뜨린 변경인가가 새 인가의 요건을 갖췄는지(reapprovalMeets), 그 흠이 중대·명백한지가 다툰 점이라 전제로 받지 않았다. 87누1141은 토지세목의 누락만 말하고, 소유자·관계인까지 빠진 흠을 취소사유로 본 것은 당초 고시와 같다는 취지로 생략했다는 이 사건 사정에 대한 적용 문장(s16)뿐이라 규칙으로 옮기지 않았다.",
+   "same_case_doctrine": []
   },
   {
    "id": "90누9971-3",
@@ -249,28 +239,16 @@
      "src": "s11",
      "quote": "1986.6.부터 1987.12.20.까지로 한 도시계획사업실시계획인가 고시",
      "prop": "w.periodEnd = some 19871220"
-    },
-    {
-     "name": "f6",
-     "src": "s16",
-     "quote": "(5) 사업시행기간을 제외한 나머지 (6), (7)의 사항은 위 제983호의 고시와 같다는 취지에서 그 기재를 생략한 것임을 알 수 있으므로",
-     "prop": "w.omittedItems = some [.landSchedule, .owners]"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "renewal",
-    "notice_omission"
-   ],
-   "status": "proved",
-   "model": "law := some .old\nomittedItems := some [.landSchedule, .owners]\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930\nappliedOn := some 19880506\nperiodEnd := some 19871220",
-   "note": "당연무효가 아닌 변경인가를 쟁송기간 안에 다투지 않았으므로 수용재결 단계에서 그 흠을 들어 재결의 취소를 구할 수 없다. 새 인가의 요건을 갖췄다는 평가(reapprovalMeets)는 받지 않았다. 재결신청이 새 인가의 기간 안에 있었다는 것만 증명했고 필요성 등 수용의 다른 요건은 말하지 않는다.",
-   "same_case_doctrine": [
-    "notice_omission",
-    "renewal"
-   ],
-   "goal": "TimelyByRenewal w",
-   "proof": "refine ⟨⟨hf.f1, _, hf.f6, by simp, ?_⟩, 19880420, 19880930, 19880506, hf.f3, hf.f4, hf.f2, by decide, by decide⟩\nintro i hi\nsimpa using hi"
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "law := some .old\nappliedOn := some 19880506\nreapprovedOn := some 19880420\nreapprovedEnd := some 19880930\nperiodEnd := some 19871220",
+   "note": "당연무효가 아닌 변경인가를 쟁송기간 안에 다투지 않았으므로 수용재결 단계에서 그 흠을 들어 재결의 취소를 구할 수 없다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 기간이 끝난 뒤의 변경인가(1988. 4. 20.)가 새 인가로서 효력이 있는지가 원심과 갈린 점이라 reapprovalMeets를 전제로 받지 않았다. 고시 누락이 취소사유에 그친다는 규칙은 이 사건 적용 문장(s16)뿐이고, 불가쟁력이 생긴 인가의 흠은 재결 단계에서 다툴 수 없다는 법리(s17)도 규칙에 없다.",
+   "same_case_doctrine": []
   }
  ]
 }

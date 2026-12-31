@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 경매대가에 비례해 분담한다
 [s26] 원문: "반소원고의 피담보채권에 각 안분된 금액을 각 경매대가로 삼아 그 경매대가에 비례하여"
 
-**미증명** (rule_gap): 쟁점은 제368조 제1항의 경매대가에서 동순위 가압류채권에 안분할 금액까지 빼는지이다. 규칙의 경매대가(netA·netB)는 경매비용과 선순위 채권만 뺀 값이고 동순위채권을 다루지 않는다. ProRata w는 증명되지만 비례 분담이 적용된다는 말일 뿐 다툰 점이 아니어서 결론으로 삼지 않았다.
+이 판결이 스스로 세운 법리로 증명함: same_rank_base
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "반소원고의 공동근저당권의 목적물인 (호수 2 생략), (호수 3 생략), (호수 4 생략)" -/
   f1 : w.jointLien = some true
@@ -37,12 +37,17 @@ structure Findings (w : World) : Prop where
   f4 : w.ownerB = some .debtor
   /-- [s11] 원문: "채권최고액 2억 8,000만 원" -/
   f5 : w.maxAmount = some 280000000
+  /-- [s10] 원문: "2012. 6. 22. 청구금액을 6억 원으로 하여 소외인 소유 서울 영등포구 (주소 생략)(건물명 생략)(호수 1 생략), (호수 2 생략), (호수 3 생략), (호수 4 생략)(이하 ‘이 사건 건물’이라 한다)에 대한 가압류결정을 받아 가압류등기를 마쳤다" -/
+  f6 : w.attachedOn = some 20120622
+  /-- [s10] 원문: "청구금액을 6억 원으로 하여" -/
+  f7 : w.attachedClaim = some 600000000
+  /-- [s11] 원문: "반소원고는 2013. 4. 29. 이 사건 건물 중 (호수 2 생략), (호수 3 생략), (호수 4 생략)에 대하여 채권최고액 2억 8,000만 원, 채무자 소외인으로 하는 근저당권설정등기를 마쳤다" -/
+  f8 : w.mortgagedOn = some 20130429
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : SameSide w ∧ w.dist = some .simultaneous := by
-  exact ⟨Or.inl ⟨hf.f3, hf.f4⟩, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ProRata w ∧ ∀ rest c, w.jointClaim = some c → DividendBase w rest (rest * c / (c + 600000000)) := by
+  exact ⟨⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩, fun _ c hc => ⟨⟨_, _, hf.f6, hf.f8, by decide⟩, c, _, hc, hf.f7, rfl⟩⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -51,10 +56,13 @@ def model : World :=
     dist := some .simultaneous,
     ownerA := some .debtor,
     ownerB := some .debtor,
-    maxAmount := some 280000000 }
+    maxAmount := some 280000000,
+    attachedOn := some 20120622,
+    attachedClaim := some 600000000,
+    mortgagedOn := some 20130429 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

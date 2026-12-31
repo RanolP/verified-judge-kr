@@ -255,15 +255,6 @@ example : ¬ QuasiBeyond { World.base with quasiMedic := some .acupuncturist, qu
 example : QuasiBeyond { World.base with quasiMedic := some .moxibustionist, quasiAct := some .needle } :=
   ⟨_, _, rfl, rfl, by decide⟩
 
-/-- 간호사가 사망 징후만 확인하고 사망진단서를 내주지 않았으면 서지 않는다. -/
-example : ¬ NurseDeathDx { World.base with nurseCheckedDeath := some true, doctorPresent := some false } := by
-  rintro ⟨_, ⟨⟩, _⟩
-
-/-- 의사가 입회했으면 서지 않는다. -/
-example : ¬ NurseDeathDx { World.base with
-    nurseCheckedDeath := some true, nurseIssuedDeathCert := some true, doctorPresent := some true } := by
-  rintro ⟨_, _, ⟨⟩⟩
-
 /-- '환자보관용' 표기가 없으면 증명서라고 하지 않는다. -/
 example : ¬ IsCertificate { World.base with forPrison := some true, selfDispensedNote := some true } := by
   rintro (⟨⟨⟩⟩ | ⟨_, _, ⟨⟩⟩)

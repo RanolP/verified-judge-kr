@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f6 : w.takenDm2 = some 2417
 
 theorem holding (w : World) (hf : Findings w) : PartTakingAllowed w := by
-  exact ⟨⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩
+  exact ⟨hf.f1, ⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩
 
 #assert_no_extra_axioms holding
 

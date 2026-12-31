@@ -58,7 +58,13 @@
    "MeetsMin w",
    "NoIntent w"
   ],
-  "other": [],
+  "other": [
+   "EvasionTestWrong w",
+   "MonthHoursConfirmed w",
+   "NoticeRateOff w",
+   "ComparedMonthly w",
+   "SeveranceCutWrong w"
+  ],
   "undetermined": [],
   "supplement": [
    "SupplementNeeded w"
@@ -81,7 +87,9 @@
   "CompareAfterDeduction w",
   "CompareBeforeDeduction w",
   "SupplementNeeded w",
-  "HoursWrong w"
+  "HoursWrong w",
+  "EvasionTestWrong w",
+  "NoticeRateOff w"
  ],
  "conclusion_ko": {
   "below": "최저임금액에 미달한다(차액을 지급할 의무가 있다)",
@@ -116,7 +124,8 @@
   "mismatch",
   "sham",
   "disputable",
-  "knew"
+  "knew",
+  "hoursUnclear"
  ],
  "rule_predicates": [
   "taxiFrom",
@@ -161,7 +170,13 @@
   "HolidayTimeWrong",
   "CompareAfterDeduction",
   "CompareBeforeDeduction",
-  "NoCountable"
+  "NoCountable",
+  "EvasionTestWrong",
+  "monthDeci",
+  "MonthHoursConfirmed",
+  "NoticeRateOff",
+  "ComparedMonthly",
+  "SeveranceCutWrong"
  ],
  "doctrines": {
   "tenure_counts": {
@@ -300,6 +315,25 @@
    "text": "생기지 않은 최저임금 차액 채권의 사전 포기·부제소 약정은 특별한 사정이 없는 한 무효다",
    "sources": [
     "2024다235027"
+   ]
+  },
+  "evasion_divisor": {
+   "text": "2018. 12. 31.까지의 기간에는 단축 합의가 탈법행위인지 판단하면서 최저임금과 견줄 때에도 주휴시간을 뺀다",
+   "sources": [
+    "2023다237460",
+    "2023다292955"
+   ]
+  },
+  "compare_term": {
+   "text": "최저임금 미달 여부는 근로계약에서 정한 임금산정 기준기간의 평균으로 견주고, 그 기간은 특별한 사정이 없는 한 1개월을 넘지 못한다",
+   "sources": [
+    "2004다48836"
+   ]
+  },
+  "severance_full": {
+   "text": "특례조항에 따른 최저임금에 미달하는 임금을 받아온 근로자의 퇴직금은 미지급액을 넣은 평균임금으로 산정하고, 형평을 이유로 줄일 수 없다",
+   "sources": [
+    "2012다70388"
    ]
   }
  }

@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "위 원고들은 그 명부에 포함되었고, 분양신청 포기세대는 이 사건 분양전환 승인신청서의 일반 공급 세대수에 포함된 사실" -/
   f1 : w.lossGround = some .listedAsWaived
 
-theorem holding (w : World) (hf : Findings w) : w.lossGround ≠ none ∧ ¬ LostBy w := by
-  exact ⟨by simp [hf.f1], by simp [LostBy, hf.f1]⟩
+theorem holding (w : World) (hf : Findings w) : w.lossGround = some .listedAsWaived ∧ ¬ LostBy w := by
+  exact ⟨hf.f1, by simp [LostBy, hf.f1]⟩
 
 #assert_no_extra_axioms holding
 

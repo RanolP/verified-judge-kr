@@ -101,6 +101,17 @@ inductive Disposition
   | dividend
   deriving Repr, DecidableEq
 
+/-- 업무에 쓰라고 준 돈의 이름(사실). -/
+inductive ExpenseName
+  /-- 기밀비 -/
+  | confidential
+  /-- 판공비 또는 업무추진비 -/
+  | businessPromotion
+  /-- 교제비 -/
+  | entertainment
+  | other
+  deriving Repr, DecidableEq
+
 structure World where
   era : Option Era := none
   -- 지급받은 사람이 지급 법인에 근로를 제공했는가
@@ -109,8 +120,8 @@ structure World where
   insider : Option Bool := none
   -- 법인의 돈을 유출·횡령해 자신에게 귀속시켰는가(자신에게 지급되게 한 것 포함)
   divertedToSelf : Option Bool := none
-  -- 기밀비·교제비 기타 이와 유사한 명목으로 받았는가
-  expenseNamed : Option Bool := none
+  -- 업무에 쓰라고 받은 돈의 이름들(여러 이름으로 받았으면 모두 적는다)
+  expenseNames : List ExpenseName := []
   -- 업무를 위해 사용한 것을 보이는 자료가 있는가
   workUseShown : Option Bool := none
   disposition : Option Disposition := none
@@ -123,6 +134,10 @@ structure World where
   payment : Option Payment := none
   -- 물건이 영위하는 사업에 제공되던 것인가
   usedInBusiness : Option Bool := none
+  -- 장려금·적립금이 그 사업에서 파는 물건을 사들이면서 매입대금에 비례해 붙은 것인가
+  rewardOnBusinessPurchase : Option Bool := none
+  -- 물건을 판 거래상대방이 제3자(카드회사 등)에게 수수료를 내고, 그 제3자가 장려금·적립금을 주었는가
+  paidThroughThirdParty : Option Bool := none
   shareholder : Option Bool := none
   -- 거래가 가장행위라는 과세관청의 주장이 증거가 없어 받아들여지지 않았다(소송상 사실)
   shamNotProven : Bool := false
@@ -160,10 +175,21 @@ def PaidForLabor : Prop := w.laborProvided = some true ∧ (w.laborConsideration
 /-- 「법인세법」에 따라 상여로 처분된 금액. 구 법 제21조 제1항 제1호 (다)목(1975~), 법 제20조 제1항. -/
 def BonusDisposed : Prop := w.disposition = some .bonus
 
-/-- 기밀비·교제비 명목으로 받고 업무 사용이 분명하지 아니한 급여.
+/-- 시행령 제38조 제1항 제1호의 "기밀비(판공비를 포함한다)·교제비 기타 이와 유사한 명목"에 드는 이름.
+업무추진비는 판공비의 다른 이름이다: 임직원에게 업무를 수행하는 데 드는 비용 명목으로 주는
+"이른바 판공비 또는 업무추진비"(2007도5899, 2011도524, 2014도3112). -/
+def OfficialExpense : ExpenseName → Prop
+  | .confidential | .businessPromotion | .entertainment => True
+  | .other => False
+
+/-- 받은 돈이 모두 기밀비·교제비 기타 이와 유사한 명목이다. -/
+def ExpenseTitled : Prop :=
+  w.expenseNames ≠ [] ∧ ∀ n ∈ w.expenseNames, OfficialExpense n
+
+/-- 기밀비·교제비 기타 이와 유사한 명목으로 받고 업무 사용이 분명하지 아니한 급여.
 시행령 제38조 제1항 제1호(1996~), 구 시행령 제43조 제1호(1975~1995). -/
 def UnaccountedExpense : Prop :=
-  w.era.isSome = true ∧ w.laborProvided = some true ∧ w.expenseNamed = some true ∧ w.workUseShown = some false
+  w.era.isSome = true ∧ w.laborProvided = some true ∧ ExpenseTitled w ∧ w.workUseShown = some false
 
 /-- [법리] 대표이사·실질적 경영자가 사외유출해 자신에게 귀속시킨 금원 중 법인 사업에 쓴 것이 분명하지
 아니한 것은 상여 내지 임시적 급여다. "특별한 사정이 없는 한"은 담지 않는다. -/
@@ -202,8 +228,15 @@ def ClosureIncome : Prop := w.industry.isSome = true ∧ w.payment = some .closu
 def CounterpartyIncentive : Prop :=
   w.industry.isSome = true ∧ w.payment = some .purchaseReward ∧ w.providedByCounterparty
 
+/-- [법리] 2014두205 s16: 시행령 제51조 제3항 제2호는 사업과 관련된 수입금액(제5호)의 한 경우를 정한 것이므로,
+거래상대방에게서 직접 받는 장려금뿐 아니라 제3자를 통하여 간접으로 받는 것도 그 사업과 관련된 것인 이상 든다.
+"사업과 관련된 것"은 그 사업에서 파는 물건을 사들이면서 매입대금에 비례해 받은 때에만 인정한다. -/
+def IndirectIncentive : Prop :=
+  w.industry.isSome = true ∧ w.payment = some .purchaseReward ∧ w.rewardOnBusinessPurchase = some true ∧
+  w.paidThroughThirdParty = some true
+
 def BusinessIncome : Prop :=
-  BusinessActivity w ∨ FinanceInterest w ∨ ClosureIncome w ∨ CounterpartyIncentive w
+  BusinessActivity w ∨ FinanceInterest w ∨ ClosureIncome w ∨ CounterpartyIncentive w ∨ IndirectIncentive w
 
 /-! ## 이자·배당·양도 -/
 
@@ -244,9 +277,21 @@ def BeyondPerformance : Prop :=
   w.payment = some .delayDamages ∨
   (w.payment = some .terminationSettlement ∧ w.beyondPerformanceLoss ∧ ¬ ReturnedWithinPaid w)
 
+/-- 이자의 성질을 가진 돈. [법리] 96누16315 s13: 수탁보증인의 구상권에 속하는 법정이자는 이자의 일종으로서
+채무불이행으로 인한 손해배상과 성격을 달리한다(민법 제425조 제2항·제441조 제2항도 "면책된 날 이후의 법정이자"를
+"손해배상"과 나누어 적는다). 변제기 이내의 약정이자와 채권·예금의 이자도 같다. -/
+def InterestNature : Prop :=
+  w.payment = some .statutoryInterest ∨ w.payment = some .agreedInterestWithinMaturity ∨
+  w.payment = some .bondOrDepositInterest
+
 /-- 위약 또는 해약으로 받는 위약금·배상금. 구 법 제25조 제1항 제9호·구 시행령 제49조 제3항(1975~1995),
 법 제21조 제1항 제10호·시행령 제41조 제3항(이후 제7항·제8항). -/
 def ContractDamages : Prop := w.era.isSome = true ∧ PropertyContract w ∧ BeyondPerformance w
+
+/-- 이자의 성질을 가진 돈은 위약금·배상금이 아니다. -/
+theorem not_damages_of_interest (h : InterestNature w) : ¬ ContractDamages w := by
+  intro ⟨_, _, hb⟩
+  rcases h with h | h | h <;> rcases hb with hb | ⟨hb, _⟩ <;> simp [h] at hb
 
 /-- 퇴직 전에 부여받은 주식매수선택권을 퇴직 후 행사해 얻은 이익.
 법 제21조 제1항 제22호(법률 제6292호, 2001. 1. 1. ~).

@@ -20,25 +20,43 @@ namespace I1
 ## 쟁점 2017두52719-1 — 검증용(사후 검증)
 
 법원의 결론: 처분(귀속 판단)이 적법하다
+[s28] 원문: "피고의 상고이유 주장은 이유 있다"
 
-**미증명** (rule_gap): 시행령 제71조① 단서(경과 기간 안분) 규칙이 없다. 사업연도 기간도 판결문에 없다.
+이 판결이 스스로 세운 법리로 증명함: deferredRent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "20년간 사용하면서 매년 토지 임대료를 지급" -/
-  f1 : w.item = Item.lease
   /-- [s12] 원문: "해당 사업연도 익금에 추가로 산입하여" -/
-  f2 : w.disp = true
+  f1 : w.disp = true
+  /-- [s8] 원문: "20년간 사용하면서 매년 토지 임대료를 지급" -/
+  f2 : w.item = Item.lease
+  /-- [s8] 원문: "건물을 신축하여 20년간 사용하면서 매년 토지 임대료를 지급하고 임대차기간 만료 후에는 원고에게 건물의 소유권을 무상으로 이전하기로 하는 내용의 임대차계약" -/
+  f3 : w.groundLease = true
+  /-- [s8] 원문: "20년간 사용" -/
+  f4 : w.rentTermOverYear = true
+  /-- [s13] 원문: "임대차기간 만료 시점의 이 사건 건물의 시가를 감정평가한 금액(이하 ‘이 사건 감정가액’이라 한다)을 전체 임대차기간으로 안분한 금액을 기준으로 법인세 과세표준을 재산정하여" -/
+  f5 : w.rentIncluded = some .endValueProrated
+  /-- [s13] 원문: "2008 사업연도 및 2009 사업연도 법인세를 감액경정·고지하였다" -/
+  f6 : ∃ n, w.yName = some n ∧ 2008 ≤ n ∧ n ≤ 2009
+
+theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+  exact Or.inl ⟨hf.f1, Or.inr (.deferredRent hf.f2 hf.f3 hf.f4 hf.f5 (by obtain ⟨n, h, h1, _⟩ := hf.f6; exact ⟨n, h, Nat.le_trans (by decide) h1⟩))⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.lease
-    disp := true }
+    disp := true
+    item := .lease
+    groundLease := true
+    rentTermOverYear := true
+    rentIncluded := some .endValueProrated
+    yName := some 2008 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

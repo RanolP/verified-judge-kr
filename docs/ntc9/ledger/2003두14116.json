@@ -98,23 +98,41 @@
    "old_expect": "lawful",
    "old_note": "당초처분은 과세표준과 세율·세액 및 산출근거, 납부기한 등을 기재한 납세고지서로 적법하게 통지되었고, 감액경정결정 통지서에도 과세표준과 세율·세액 등이 기재되어 있으므로 '납세고지서'라는 제목의 서면이 아니더라도 통지가 적법하다는 원심을 지지하였다. 국세징수법 제10조 제2호(징수결정 즉시 발부)는 훈시규정이어서 2개월여 뒤 통지하였더라도 효력에 영향이 없",
    "court_conclusion": "lawful",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "당초 처분의 고지가 적법하면 감액경정 통지는 \"납세고지서\"라는 제목이 아니어도 된다는 판단과, 징수결정 즉시 발부 규정(국세징수법 제10조 제2호)이 훈시규정이라는 해석이 쟁점이다. 일반 법리로 적혀 있지 않아 규칙이 없다.",
+   "status": "proved",
    "findings": [
     {
      "name": "f1",
      "src": "s8",
      "quote": "1997. 및 1998. 귀속 종합소득세를 고지함에 있어서",
      "prop": "w.tax = some .income"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "과세표준과 세율·세액 및 그 산출근거, 납부기한 등을 기재한 납세고지서에 의하여 적법하게 통지하였고",
+     "prop": "w.originalWritten = [.base, .rate, .amount, .basis, .dueDate]",
+     "note": "'적법하게'라는 평가는 옮기지 않았다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "과세표준과 세율·세액 등이 기재된 \"소송사건의 경정결정 통지\"라는 제목의 서면에 의하여 통지하였는바",
+     "prop": "w.reductionNotice = [.base, .rate, .amount]"
     }
    ],
    "conclusion": {
     "src": "s9",
     "quote": "감액경정결정의 통지에 관한 법리오해 등의 위법이 있다고 할 수 없다"
    },
-   "model": "tax := some .income",
-   "same_case_doctrine": []
+   "model": "tax := some .income\noriginalWritten := [.base, .rate, .amount, .basis, .dueDate]\nreductionNotice := [.base, .rate, .amount]",
+   "same_case_doctrine": [],
+   "goal": "ReductionNoticeOk w",
+   "proof": "refine ⟨hf.f1, ?_, by simp [hf.f3]⟩\nrw [hf.f2]\ndecide",
+   "doctrines_used": [
+    "reduction_notice"
+   ],
+   "note": "납세고지서라는 제목이 아닌 서면으로 통지한 점만 증명한다. 국세징수법 제10조 제2호가 훈시규정이라는 점(통지 지연)은 증명하지 않았다.",
+   "assessments": []
   }
  ]
 }

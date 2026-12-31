@@ -213,7 +213,10 @@
    "old_expect": "unlawful",
    "old_note": "대법원은 이월결손금이 없는 법인은 사업연도 개시일부터 증여일까지의 손금이 익금을 초과하여야 '결손금이 있는 법인'에 해당한다고 보고, 법인이 2006 사업연도 종료일 기준 익금산입 전 결손금 7,896,809원이 있었으나 2006. 1. 1.~2006. 3. 3. 손금이 익금을 초과하였다고 볼 수 없어 특정법인이 아니라는 원심을 수긍하였다(current_y",
    "court_conclusion": "unlawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "loss_until_gift",
+    "complete_limit"
+   ],
    "conclusion": {
     "src": "s33",
     "quote": "위와 같은 원고의 이익에 대하여는 법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
@@ -236,14 +239,36 @@
      "src": "s32",
      "quote": "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부",
      "prop": "w.corpTaxPaid = true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이 사건 부동산을 증여받을 당시 이월결손금이 없었으나",
+     "prop": "w.carriedLoss = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "증여일인 2006. 3. 3.까지 약 2개월 동안의 손금이 같은 기간의 익금을 초과하였다고 볼 수 없다",
+     "prop": "w.lossUntilGift = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "2006. 3. 3. 이 사건 부동산을 증여받을 당시",
+     "prop": "w.giftDate = some 20060303"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "상고이유 제1점은 이월결손금이 없는 법인이 증여일까지의 손익으로 결손법인인지인데, 손금·익금에서 이를 끌어내는 규칙이 없다. 상고이유 제2점(완전포괄주의의 한계)은 제1점의 결론(‘결손금이 없는 법인’)을 전제로 판단하므로, 그 결론을 판단 전제로 받는 증명은 같은 사건의 다툼을 그대로 옮기게 된다. 두 점을 쟁점으로 나눌지는 사람이 정한다.",
-   "model": "basis := some .general\nassetGiftToCorp := true\ncorpTaxPaid := true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .general\nassetGiftToCorp := true\ncorpTaxPaid := true\ncarriedLoss := some false\nlossUntilGift := some false\ngiftDate := some 20060303",
+   "same_case_doctrine": [
+    "complete_limit",
+    "loss_until_gift"
+   ],
+   "goal": "w.suspended ∨ ¬ Lawful w",
+   "proof": "by_cases hs : w.suspended\n· exact Or.inl hs\n· exact Or.inr fun h => h.noLossGift hf.f1 ⟨hf.f2, hf.f3, ⟨hf.f4, hf.f5, _, hf.f6, by decide, by decide⟩, hs⟩",
+   "note": "\"결손금이 없는 법인\"이라는 결론을 받지 않고 손금·익금의 사실에서 끌었다. f5는 원심이 여러 사정에서 미루어 한 사실인정이고 상고이유 제1점이 다투었으나 대법원이 \"사실인정과 판단은 정당\"(s11)하다고 했으며, 스스로 \"사실\"이라고 부른다(s32 ⑤). 휴업·폐업 법인이 아니라는 구절이 없어 그 조건을 목표에 남겼다."
   }
  ]
 }

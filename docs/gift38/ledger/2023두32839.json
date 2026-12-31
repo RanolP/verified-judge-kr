@@ -183,7 +183,9 @@
    "old_expect": "unlawful",
    "old_note": "원고 회사가 평가기준일 전 3년 내에 제1차 합병을 하였으므로 시행규칙 제17조의3 제1항 제3호·제4호 사유에 해당하여, 시행령 제56조 제1항의 '1주당 최근 3년간 순손익액의 가중평균액'을 기초로 합병 직전 주식가액을 산정할 수 없다고 보았다. 그 가액을 기초로 증여재산가액을 계산한 처분은 위법하다는 원심의 결론을 정당하다고 하여 상고를 기각하였다(원",
    "court_conclusion": "unlawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_three_year_avg"
+   ],
    "conclusion": {
     "src": "s28",
     "quote": "이 사건 각 처분이 위법하다고 판단한 원심의 결론은 정당"
@@ -194,14 +196,35 @@
      "src": "s16",
      "quote": "원고 2에게 증여세",
      "prop": "w.basis = some .merger"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "원고 회사는 2016. 10. 1. 비상장법인인 주식회사 삼아디엔씨(이하 ‘삼아디엔씨’라 한다)를 흡수합병하였는데",
+     "prop": "w.giftDate = some 20161001"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "원고 회사는 2015. 9. 4. 비상장법인인 주식회사 선우디엔엠(이하 ‘선우디엔엠’이라 한다)을 흡수합병하였다",
+     "prop": "w.priorMergerOn = some 20150904"
+    },
+    {
+     "name": "f4",
+     "src": "s28",
+     "quote": "구 상증세법 시행령 제56조 제1항의 가액을 기초로 하여 증여재산가액, 합병으로 인하여 분여받은 이익 등을 계산한 이 사건 각 처분",
+     "prop": "w.usedThreeYearAvg = true"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "합병이 있는 경우 최근 3년 순손익액 가중평균액(영 제56조 제1항)을 쓸 수 있는지 가르는 주식 평가방법 규칙이 없다. 원심 2022누11246 a65도 법리를 '특별한 사정이 없는 한'으로만 말하고 특별한 사정의 부재를 따로 판단하지 않았다.",
-   "model": "basis := some .merger",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .merger\ngiftDate := some 20161001\npriorMergerOn := some 20150904\nusedThreeYearAvg := true",
+   "same_case_doctrine": [
+    "no_three_year_avg"
+   ],
+   "goal": "w.exceptional ∨ ¬ Lawful w",
+   "proof": "by_cases he : w.exceptional\n· exact Or.inl he\n· exact Or.inr fun h => he (h.profitBasis ⟨hf.f1, _, hf.f2, by decide, by decide, _, hf.f3, by decide, by decide⟩ hf.f4)",
+   "note": "증여세 처분에 관한 것이다(법인세 처분은 같은 산식을 준용한다). 법리가 남긴 \"특별한 사정이 없는 한\"은 목표에 남겼다. 원심이 그 부재를 따로 판단하지 않았다."
   }
  ]
 }

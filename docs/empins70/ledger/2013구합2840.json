@@ -206,19 +206,24 @@
      "src": "s10",
      "quote": "원고는 2013. 5. 6. 피고에게 고용보험 수급자격 인정신청을 하였으나",
      "prop": "w.qualifiedClaimOn = some 20130506"
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "소외 2 회사로 전출되면서 소외 1 회사로부터 퇴직금 2,954,790원을 지급받았고, 2010. 10. 2. 소외 2 회사와 근로계약을 체결하였으며",
+     "prop": "w.transferredOn = some 20101002"
     }
    ],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 다툰 점은 이직일이 관계사 전출일(2010. 10. 1.)인지 해외법인 퇴직일(2012. 11. 30.)인지다. 이직일(leftOn)을 2010. 10. 1.로 말하는 구절은 법원의 결론(s24, s25)뿐이다. 퇴직금 지급, 새 근로계약, 피보험자격 상실신고(s19, s20)에서 고용관계가 끝났다는 결론을 끌어내는 규칙이 없다. 수급기간이 늘어나는 사유가 없다는 구절도 없어 Ground는 어느 경우에도 나오지 않는다. 이직일이 2010. 10. 1.이면 수급기간이 지났다는 조건부 명제만 부분 증명했다.",
-   "partial": {
-    "goal": "w.leftOn = some 20101001 → BenefitYearOver w",
-    "proof": "intro h\nexact ⟨20101001, 20130506, h, hf.f4, by unfold OverMonths; decide⟩"
-   },
-   "model": "program := .jobseek\nmeasure := .denyQualification\ndenyReason := some .benefitYear\nqualifiedClaimOn := some 20130506",
-   "note": "f3은 행정청이 든 거부 사유가 무엇인지만 옮긴 것이다. 부분 증명은 조건부 명제이고, 조건(이직일)은 인정사실로 옮기지 않았다. 처분 사유와 이직확인서는 이직일을 2010. 9. 30.로, 법원은 2010. 10. 1.로 적었다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "transfer_ends_employment"
+   ],
+   "status": "proved",
+   "model": "program := .jobseek\nmeasure := .denyQualification\ndenyReason := some .benefitYear\nqualifiedClaimOn := some 20130506\ntransferredOn := some 20101002",
+   "note": "\"2010. 10. 1. 고용관계가 끝났다\"(s24·s25)는 판단은 받지 않고 퇴직금 수령과 새 근로계약에서 끌었다. 승계 특약 등 특별한 사정이 없다는 구절은 없어 목표에 남겼다. 원고는 실질적으로 고용관계가 이어졌다고 다투었다. 날은 두 사실 가운데 늦은 날(새 근로계약)로 적었다.",
+   "same_case_doctrine": [],
+   "assessments": [],
+   "goal": "w.succession ∨ YearOverSinceTransfer w",
+   "proof": "exact Or.inr ⟨_, _, hf.f5, hf.f4, by unfold OverMonths; decide⟩"
   }
  ]
 }

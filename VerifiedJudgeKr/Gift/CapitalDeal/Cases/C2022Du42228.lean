@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s30] 원문: "이 사건 처분이 적법하다는 원심의 결론은 정당"
-
-**미증명** (rule_gap): 법 제4조 제4항의 증여재산 반환 비과세 요건(신고기한 안에 증여자에게 반환)이 쟁점이다. 규칙에 반환 비과세가 없고, ‘요건을 충족하지 못했다’를 전제로 받으면 결론의 반복이 된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "제39조 제1항 제1호 (다)목(이하 ‘이 사건 과세조항’이라 한다)에 따라" -/
   f1 : w.basis = some .capIncrease
@@ -33,16 +31,29 @@ structure Findings (w : World) : Prop where
   f2 : w.thirdPartyAllot = true
   /-- [s12] 원문: "2016. 7. 29." -/
   f3 : w.giftDate = some 20160729
+  /-- [s29] 원문: "이 사건 회사의 기존 주주가 아닌 소외 4, 소외 5에게 인수가액의 1/10에 해당하는 가액으로 양도한 사실" -/
+  f4 : w.passedToDonor = some false
+  /-- [s29] 원문: "2016. 12. 31. 이 사건 주식을" -/
+  f5 : w.passedOn = some 20161231
+
+theorem holding (w : World) (hf : Findings w) : ¬ ReturnExempt w := by
+  rintro ⟨h, _⟩
+  rw [hf.f4] at h
+  cases h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     basis := some .capIncrease
     thirdPartyAllot := true
-    giftDate := some 20160729 }
+    giftDate := some 20160729
+    passedToDonor := some false
+    passedOn := some 20161231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

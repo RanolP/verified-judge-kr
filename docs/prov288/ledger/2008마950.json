@@ -317,7 +317,8 @@
      "name": "f1",
      "src": "s33",
      "quote": "그에 따라 이 사건 가압류는 본압류로 이행되었다",
-     "prop": "w.stage = some .mergedRevoked"
+     "prop": "w.stage = some .mergedRevoked",
+     "note": "그 뒤 2007. 12. 3. 경매법원이 강제경매개시결정을 취소했다(s35, s36). 취소결정의 결과는 f2에 적었다."
     },
     {
      "name": "f2",

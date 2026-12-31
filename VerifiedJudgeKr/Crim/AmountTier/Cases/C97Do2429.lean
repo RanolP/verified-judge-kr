@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 가중처벌 조항에 해당하지 않는다
 [s12] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고"
 
-**미증명** (rule_gap): 순환: 규칙의 '신분 없는 공범은 납세의무자별로 죄가 선다'는 갈래를 쓰려면 피고인이 납세의무자도 행위자도 아닌 공범이라는 것(outsider)이 필요하다. 그런데 검사가 다툰 점이 바로 원천징수의무자가 조세포탈의 주체인가 공범에 불과한가이고(s12의 '원천징수에 있어서의 조세포탈의 주체'), 판결은 원천징수의무자라는 사실에서 공범에 불과하다는 평가를 s9의 법리로 끌어냈다. 규칙에는 원천징수의무자를 공범으로 보는 단계가 없어 이 평가를 사실로 적지 않고는 끌어낼 수 없다.
+이 판결이 스스로 세운 법리로 증명함: outsider_per_taxpayer, withholder_not_principal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "특가법 제8조 제1항 제2호의 적용 하한" -/
   f1 : w.law = .tax
@@ -43,15 +43,15 @@ structure Findings (w : World) : Prop where
   f7 : w.lowerOn = some 19970909
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.endedOn = none
+  /-- [s11] 원문: "결국 위 각 영화의 수입과 관련한 원천징수 법인세의 포탈행위는" -/
+  f9 : w.taxRole = some .withholder
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.outsider = some true → Excluded w := by
-  intro ho
-  refine ⟨(by unfold DomesticOk; rw [hf.f1]; intro h; cases h), Or.inr (Or.inl ⟨Or.inr (Or.inr (Or.inl ⟨hf.f1, ho⟩)), 200000000, hf.f4, ?_⟩)⟩
+theorem holding (w : World) (hf : Findings w) : WithholderExcluded w := by
+  refine ⟨hf.f1, hf.f9, 200000000, hf.f4, ?_⟩
   simp only [Applies, hf.f1, hf.f6, hf.f7, hf.f8]
   exact ⟨by decide, by decide, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -62,10 +62,11 @@ def model : World :=
     eachBelow := some 200000000
     multi := some true
     endedNotBefore := some 19920101
-    lowerOn := some 19970909 }
+    lowerOn := some 19970909
+    taxRole := some .withholder }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 

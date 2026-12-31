@@ -71,14 +71,6 @@ inductive Restriction
   | administrative
   deriving Repr, DecidableEq
 
-/-- 돈을 빌려준 쪽(사실). -/
-inductive Lender
-  /-- 다른 금융기관(금융기관 상호 간의 차입). -/
-  | institution
-  /-- 불특정 다수인(예금자, 공모한 증권의 취득자 등). -/
-  | public
-  deriving Repr, DecidableEq
-
 /-- 건물을 다른 사람에게 쓰게 한 모습(사실). -/
 inductive LetKind
   /-- 대가를 받고 임대했다. -/
@@ -236,13 +228,6 @@ structure World where
   totalFloorArea : Option Nat := none
   /-- 차입금 과다법인의 부동산(구 법 제18조의3 제2항 제3호)으로 정한 용도에 들게 된 날. -/
   listedSince : Option Date := none
-  /-- 영 제37조의2의 금융기관이 저당권을 실행하여 취득했다. -/
-  foreclosedByFinancial : Bool := false
-  /-- 성업공사에 매각을 위임한 날. -/
-  saleEntrusted : Option Date := none
-  /-- 과세관청이 비업무용으로 본(다투어진) 기간의 첫날과 끝날. -/
-  spanFrom : Option Date := none
-  spanTo : Option Date := none
   /-- 부동산매매업을 주업으로 하는 법인이다(다툼 없는 사실로 적은 때만 쓴다). -/
   realtyDealer : Bool := false
   /-- 매매용부동산이다. -/
@@ -268,8 +253,6 @@ structure World where
   revaluationBonusShare : Bool := false
   /-- 그 주식을 가진 법인이 자산재평가법에 의하여 그 주식을 재평가한 가액. -/
   shareRevaluedTo : Option Won := none
-  /-- 차입한 상대방. -/
-  lender : Option Lender := none
 
 /-! ## 가지급금: 법 제28조 제1항 제4호 나목·영 제53조 제1항; 구 법 제18조의3 제1항 제3호(1994~1998)·
 구 영 제43조의2 제2항 제2호("명칭여하에 불구하고 당해 법인의 업무와 관련이 없는 자금의 대여액") -/
@@ -480,7 +463,7 @@ def LeasedBareLand (w : World) : Prop :=
 
 /-- 임대에 쓰이는 부동산으로 1년간 수입금액이 기준 비율에 미달하는 것(구 규칙 제18조 제3항 제11호. 1991. 2. 28.부터 가목)에서
 빠지는 '법령의 규정 또는 법령에 의한 주무부장관의 승인 등에 의하여 임대료가 제한된 부동산'.
-[법리] 법령에 의한 주무부장관의 승인으로 임대차계약의 체결을 법적 강제력 있게 제한함으로써 임대료를 제한한 경우도 든다(97누10154 s12).
+[법리] 법령에 의한 주무부장관의 승인으로 임대차계약의 체결을 법적 강제력 있게 제한함으로써 임대료를 제한한 경우도 든다(97누10154 s12, 이 동의가 그런 승인이라는 해석은 s13).
 공업용지 임대는 원칙적으로 금지되고 관리기관의 동의를 받아야 하며 어기면 처벌된다(구 공업단지관리법 제12조 제4항, 제25조 제1호).
 동의를 받지 못한 가격과 낮추어 동의받은 가격이 있을 때에만 임대료가 제한되었다고 본다. -/
 def RentLimited (w : World) : Prop :=
@@ -523,23 +506,6 @@ def HeavyDebtLeaseOnly (w : World) : Prop :=
 def Transition1991 (w : World) : Prop :=
   ∃ a l, w.acquired = some a ∧ w.listedSince = some l ∧ a ≤ 19891231 ∧ l ≤ a ∧ ∀ y, w.fiscalYear = some y → y ≤ 1991
 
-/-- 금융기관이 저당권을 실행해 취득한 자산의 제외(구 규칙 제18조 제4항 제11호): 취득일부터 1년이 지나지 않은 동안(가목)과 성업공사에
-매각을 위임한 뒤(나목). 나목의 소유권 소송 계류는 담지 않았다. -/
-def ForeclosureExemptOn (w : World) (d : Date) : Prop :=
-  w.foreclosedByFinancial = true ∧
-  ((∃ a, w.acquired = some a ∧ d ≤ addMonths a 12) ∨ ∃ t, w.saleEntrusted = some t ∧ t ≤ d)
-
-/-- 그날 제3항 제1호의 비업무용 부동산이다: 유예기간이 지나도록 업무에 쓰지 않았고 저당권 실행 취득의 제외에도 들지 않는다.
-비업무용 부동산의 가액은 적수(날짜별 합계)로 계산하므로(구 영 제43조의2 제8항, 97누3736 s8) 날마다 본다. 정당한 사유는 1994. 3. 12.
-재무부령 제1968호 전에는 제외사유가 아니다(93누13469). 사용 제한 등 제4항의 다른 제외는 담지 않았다. -/
-def NonBusinessDay (w : World) (d : Date) : Prop :=
-  w.ground = .unused ∧ ¬ w.directlyUsed ∧
-  (∃ a m, w.acquired = some a ∧ w.graceMonths = some m ∧ addMonths a m < d) ∧ ¬ ForeclosureExemptOn w d
-
-/-- 다투어진 기간의 모든 날이 비업무용이다. -/
-def NonBusinessSpan (w : World) : Prop :=
-  ∃ s e, w.spanFrom = some s ∧ w.spanTo = some e ∧ s ≤ e ∧ ∀ d, s ≤ d → d ≤ e → NonBusinessDay w d
-
 /-- 부동산매매업을 주업으로 하는 법인이 매매용부동산을 양도했다.
 [법리] 그 양도 자체가 업무에 직접 사용한 것이다. 규칙 제26조 제3항 제2호(유예기간 안의 양도)를 들어 달리 볼 수 없다(2014두44342 s25). -/
 def SoldAsBusiness (w : World) : Prop :=
@@ -576,11 +542,6 @@ def RevaluedBookValue (w : World) : Prop :=
 
 /-- 재평가로 장부가액이 생긴 다른 법인의 주식이다(시행령이 빼는 주식인지는 말하지 않는다). -/
 def CountedRevaluedShare (w : World) : Prop := w.beneficialOwner ∧ RevaluedBookValue w ∧ ShareRule w
-
-/-- 차입금에서 빠지는 수신자금: 불특정 다수인으로부터 채무를 부담해 얻은 자금(1993년 당시 은행법 제3조 제1항의 문언, 2007두20867).
-예금·증권 발행 등 조달 형태는 따로 적지 않았으므로 부정 목표에만 쓴다. 구 영 제43조의2 제8항이 함께 드는
-재정자금·한국은행·기금·외화 차입금은 담지 않았다. -/
-def DepositFunds (w : World) : Prop := w.lender = some .public
 
 /-! ## 기본값 -/
 

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s35] 원문: "공공건설임대주택의 분양전환시 택지비의 산정에 관한 법리" -/
+  /-- [s24] 원문: "주공은 이 사건 택지에 아파트를 신축한 뒤 원고들에게 이를 임대하고" -/
   f1 : w.publicBuilt = some true
   /-- [s24] 원문: "토공이 개발·조성한 대구 북구 구암동 786 칠곡택지개발사업지구 내의 3지구 8블록 대 45,556㎡(이하 ‘이 사건 택지’라고 한다)를 19,921,010,000원에 매수하기로 하는" -/
   f2 : w.land = some .supplied
@@ -74,8 +74,8 @@ structure Findings (w : World) : Prop where
   /-- [s35] 원문: "나머지 금액을 6차례에 걸쳐 분할하여 지급함에 따라 토공에 추가로 지급한 약정이자" -/
   f2 : w.landItem = some .installmentInterest
 
-theorem holding (w : World) (hf : Findings w) : w.land = some .supplied ∧ ¬ LandAddable w := by
-  exact ⟨hf.f1, by simp [LandAddable, hf.f2]⟩
+theorem holding (w : World) (hf : Findings w) : w.land = some .supplied ∧ w.landItem ≠ none ∧ ¬ LandAddable w := by
+  exact ⟨hf.f1, by simp [hf.f2], by simp [LandAddable, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

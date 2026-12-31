@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 포기한 한도에서 후순위자에게 우선하지 못한다
 [s40] 원문: "피고는 위 금액의 범위에서는 원고보다 우선하여 배당받을 수 없으므로"
 
-**미증명** (rule_gap): 법원은 채무를 대위변제한 제3취득자의 변제자대위가 후순위자의 대위 지위에 영향을 주지 않는 범위에서만 성립한다는 이유로 우선배당을 부정했다. 규칙에는 변제자대위를 하는 제3취득자와 후순위자의 순위를 정하는 법리가 없다. PriorityLostByRelease는 변제받기 전의 포기를 요구하는데, 제2부동산의 근저당권은 피고가 5억 5,000만 원을 대위변제한 날(2016. 3. 23.) 포기로 말소되어 그 요건의 사실이 없고 법원의 이유도 아니다.
+이 판결이 스스로 세운 법리로 증명함: same_surety, subrogee_yields
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "이 사건 상가 전체에 관하여 채무자 소외 2, 근저당권자 도림신협, 채권최고액 715,000,000원인 근저당권" -/
   f1 : w.jointLien = some true
@@ -39,12 +39,25 @@ structure Findings (w : World) : Prop where
   f5 : w.sameSurety = some true
   /-- [s27] 원문: "일부포기를 원인으로 제2 부동산에 관한 이 사건 근저당권이 말소되었다" -/
   f6 : w.released = some true
+  /-- [s36] 원문: "도림신협의 채권액은 550,000,000원" -/
+  f7 : w.jointClaim = some 550000000
+  /-- [s36] 원문: "제1 부동산 485,000,000원" -/
+  f8 : w.netA = some 485000000
+  /-- [s36] 원문: "제2 부동산 1,150,000,000원" -/
+  f9 : w.netB = some 1150000000
+  /-- [s23] 원문: "제1 부동산’이라 한다)에 관하여 전세금 230,000,000원인 전세권" -/
+  f10 : w.juniorClaim = some 230000000
+  /-- [s23] 원문: "원고는 2013. 4. 23. 이 사건 상가 3층 4개 호실" -/
+  f11 : w.juniorSetOn = some 20130423
+  /-- [s24] 원문: "피고는 2013. 11. 29.과 2013. 12. 2. 매매를 원인으로 이 사건 상가 중 제1 부동산을 제외한 나머지 호실(이하 ‘제2 부동산’이라 한다)에 관하여 각 소유권이전등기를 하였고" -/
+  f12 : w.transferredOn = some 20131129
+  /-- [s26] 원문: "피고는 2016. 3. 23. 소외 2의 도림신협에 대한 이 사건 근저당권 채무 550,000,000원을 대위변제하였다" -/
+  f13 : w.ownerBPaid = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : SameSide w := by
-  exact Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)
+theorem holding (w : World) (hf : Findings w) : SubrogeeYields w 230000000 := by
+  exact ⟨hf.f13, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f11, hf.f12, by decide⟩, ⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, _, hf.f7, hf.f8, hf.f9, hf.f10, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,10 +67,17 @@ def model : World :=
     ownerA := some .surety
     ownerB := some .surety
     sameSurety := some true
-    released := some true }
+    released := some true
+    jointClaim := some 550000000
+    netA := some 485000000
+    netB := some 1150000000
+    juniorClaim := some 230000000
+    juniorSetOn := some 20130423
+    transferredOn := some 20131129
+    ownerBPaid := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

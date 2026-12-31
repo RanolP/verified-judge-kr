@@ -20,11 +20,12 @@ namespace I1
 ## 쟁점 2010두22597-1 — 이전 시험(사후 검증)
 
 법원의 결론: 처분(귀속 판단)이 위법하다
+[s14] 원문: "이 사건 수용보상금의 공탁일인 2004. 12. 2.이 아니라 위 판결의 확정일인 2010. 5. 13.로 보아야 한다"
 
-**미증명** (rule_gap): 대법원은 판결 확정 전에는 공탁금 권리자로 인정받을 수 없었다는 이유를 들었다. 이를 담은 생성자가 없고, disputedClaim의 요건(분쟁이 명백히 부당하지 않음)은 판결문에 없어 전제로 받지 않았다.
+이 판결이 스스로 세운 법리로 증명함: payeeDisputeDeposit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 토지를 수용하면서" -/
   f1 : w.item = Item.capital
@@ -34,17 +35,25 @@ structure Findings (w : World) : Prop where
   f3 : w.disp = true
   /-- [s15] 원문: "2005. 5. 1.부터 5. 31.까지 이 사건 토지의 양도로 인한 양도소득과세표준 확정신고" -/
   f4 : w.year = some 2004
+  /-- [s12] 원문: "이에 한국토지공사는 2004. 12. 2. 위 가처분결정이 있다는 이유로 이 사건 수용보상금을 공탁하고" -/
+  f5 : w.payeeDispute = true
+
+theorem holding (w : World) (hf : Findings w) : Struck w := by
+  exact Or.inl ⟨hf.f3, Or.inl ⟨20100513, .capitalDeposit _ hf.f1 hf.f5 hf.f2, 2004, hf.f4, by decide⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     item := Item.capital
     litigationFinal := some 20100513
+    payeeDispute := true
     disp := true
     year := some 2004 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

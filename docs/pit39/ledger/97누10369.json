@@ -90,17 +90,50 @@
      "src": "s9",
      "quote": "1993. 12. 16. 그 담보 부동산에 대한 경매절차에서 배당받아야 할",
      "prop": "w.received = some 19931216"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "소외인에게 판시와 같이 금 950,000,000원을 대여하였다가",
+     "prop": "w.principal = some 950000000"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원금 950,000,000원＋이자 금 327,808,218원＋비용 금 2,145,070원",
+     "prop": "w.interestClaim = some 327808218"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "금 1,223,075,600원만 배당받았을 뿐",
+     "prop": "w.recovered = some 1223075600"
     }
    ],
-   "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 일부 회수금을 원금에 먼저 충당하는지(금액 계산)인데 그 규칙이 없다. 나머지 채권의 회수불능 판단은 uncollectible 그 자체라 전제로 받지 않았다.",
-   "doctrines_used": [
-    "uncollectible"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "나머지 채권에 대하여는 채무자인 소외인이 그의 유일한 재산이던 담보 부동산이 경매처분된 후 행방불명되어 이를 회수할 가능성이 없는 사실을 인정하고 나서, 나머지 채권의 회수불능이 객관적으로 명백한 이상",
+     "prop": "w.restUncollectible",
+     "note": "상고이유는 변제충당과 이자소득 실현의 법리였고 회수불능 자체는 다투지 않았다."
+    }
    ],
-   "model": "item := Item.loanInterest\nreceived := some 19931216",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "principalFirst"
+   ],
+   "model": "item := Item.loanInterest\nreceived := some 19931216\nprincipal := some 950000000\ninterestClaim := some 327808218\nrecovered := some 1223075600",
+   "same_case_doctrine": [
+    "principalFirst"
+   ],
+   "conclusion": {
+    "src": "s9",
+    "quote": "원심의 이러한 판단은 정당하고"
+   },
+   "goal": "InterestReduced w",
+   "proof": "exact ⟨273075600, 327808218, ⟨hf.f1, ha.a1, 950000000, 1223075600, hf.f3, hf.f5, by decide⟩, hf.f4, by decide⟩",
+   "note": "약한 목표: 이자채권 327,808,218원 전부가 아니라 273,075,600원(회수금−원금) 한도에서만 이자소득이라는 것까지다. 처분이 정한 이자소득액은 판결문에 없고, 배당금 가운데 비용 2,145,070원은 빼지 않았다(빼면 이자소득은 더 적다)."
   }
  ]
 }

@@ -313,22 +313,37 @@
     },
     {
      "name": "f2",
+     "src": "s8",
+     "quote": "5필지 토지를 소외인 명의로 취득하였다가",
+     "prop": "w.nomineeUse = some true"
+    },
+    {
+     "name": "f3",
      "src": "s9",
      "quote": "소외인 명의로 2010년, 2011년 및 2014년 귀속 양도소득세를 신고·납부하였다",
-     "prop": "w.nomineeUse = some true"
+     "prop": "w.taxPaidUnder = some .nominee"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "2016. 6. 8. 2010년 및 2014년 귀속 각 양도소득세의 경우 부정무신고가산세를",
+     "prop": "w.assessedOn = some 20160608"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "nomineePaymentNotOwn"
+   ],
    "conclusion": {
     "src": "s36",
     "quote": "기납부세액이 아니라고 본 원심의 결론은 정당하고"
    },
-   "model": "kind := some .noReturn\nnomineeUse := some true",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "명의수탁자 이름으로 낸 세액이 구 국세기본법 제47조의2⑤의 기납부세액인지를 정하는 규칙이 없다. 판결은 결론만 말했다(s36).",
-   "same_case_doctrine": []
+   "model": "kind := some .noReturn\nnomineeUse := some true\ntaxPaidUnder := some .nominee\nassessedOn := some 20160608",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "NomineePaymentExcluded w",
+   "proof": "exact ⟨hf.f3, 20160608, hf.f4, by decide⟩",
+   "note": "다툼(소외인 이름으로 낸 세액이 기납부세액인지)만 풀었다. 무신고가산세의 부과요건은 목표에 없다. 규칙의 근거는 같은 사안의 96누6387이고, 원심 이유 가운데 무엇이 부적절했는지(s36)는 대법원이 말하지 않았다."
   }
  ]
 }

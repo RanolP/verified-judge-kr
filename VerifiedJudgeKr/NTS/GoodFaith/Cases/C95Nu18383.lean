@@ -22,13 +22,18 @@ namespace I1
 법원의 결론: 원칙 위반이 아니다
 [s22] 원문: "신의성실의 원칙이나 금반언의 원칙에 위반되는 것이라 할 수는 없다"
 
-**미증명** (rule_gap): 모순 행태에는 뒤늦은 다툼 말고 토지거래허가를 잠탈한 등기가 있고, 이것이 심한 배신행위인지가 다수·반대의견의 다툼이다. 잠탈 등기를 다루는 규칙이 없다(다수의견 s21·s25는 원상복구 여부와 벌칙을 말할 뿐이다).
+이 판결이 스스로 세운 법리로 증명함: mismatched_registration
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "증여를 원인으로 한 소유권이전등기를 마친 사실" -/
   f1 : w.betrayalGrounds = [.evasiveRegistration, .laterContest]
+
+theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreachE w := by
+  exact no_taxpayerE_of_harmless w (by simp [hf.f1, Conduct.harmless])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

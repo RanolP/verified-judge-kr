@@ -50,21 +50,35 @@ namespace I2
 법원의 결론: 물상대위로 우선변제를 받지 못한다
 [s34] 원문: "그때에 저당권자인 원고로서는 저당권을 상실하는 손해를 입게 되었다고 봄이 타당하다"
 
-**미증명** (rule_gap): 제3자 명의의 신규등록으로 자동차가 설정자의 재산에서 벗어나 저당권을 잃는다는 판단이다. 규칙의 SubrogationLost는 지급·배당요구 종기와 행사 시기만 다루고, 대위물이 제3자에게 귀속되어 권리를 잃는 경우와 자동차등록을 다루지 않는다.
+이 판결이 스스로 세운 법리로 증명함: vehicle_lost
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 각 대출채권을 담보하기 위해 2015. 11. 11. 소외 회사 소유이던 (차량번호 1 생략) 자동차에 대해 채권가액 9,800만 원의 저당권을" -/
   f1 : w.kind = some .ordinary
+  /-- [s12] 원문: "자동차에 대해 채권가액 5,860만 원의 저당권을 설정하여 각 자동차에 대한 저당권등록을 마쳤다" -/
+  f2 : w.vehicleLien = some true
+  /-- [s18] 원문: "이 사건 각 자동차에 관한 자동차등록이 모두 직권으로 말소되었다" -/
+  f3 : w.vehicleDeregistered = some true
+  /-- [s19] 원문: "소외 회사로부터 이 사건 각 자동차를 취득한 성명불상자가 이 사건 각 자동차에 대한 자동차 신규등록을 신청하였는데, 그 신청을 받은 피고 소속 공무원은 원고의 저당권 및 가압류에 관한 권리관계가 소멸되었음을 증명하는 서류 등이 제출되지 않았음에도 이 사건 각 자동차에 대한 자동차 신규등록을 모두 마쳐주었다" -/
+  f4 : w.vehicleReregistered = some true
+
+theorem holding (w : World) (hf : Findings w) : VehicleLienLost w := by
+  exact ⟨hf.f2, hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .ordinary }
+    kind := some .ordinary
+    vehicleLien := some true
+    vehicleDeregistered := some true
+    vehicleReregistered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -443,14 +443,16 @@
    "status": "proved",
    "model": "publicBuilt := some true\ndutyYears := some 5\nsoldWithinDuty := some false\nbasis := some (.cited .act2008)\nboughtToRent := some true\nbuyerRegistered := some false",
    "same_case_doctrine": [
-    "operator_registration"
+    "operator_registration",
+    "operator_registration_after_duty"
    ],
    "goal": "OperatorBuyerNoTitle w",
-   "proof": "exact ⟨by simp [Governs, basisLaw, hf.f4], hf.f5, hf.f6⟩",
+   "proof": "exact ⟨by simp [Governs, basisLaw, hf.f4], Or.inr hf.f3, hf.f5, hf.f6⟩",
    "doctrines_used": [
-    "operator_registration"
+    "operator_registration",
+    "operator_registration_after_duty"
    ],
-   "note": "원고에 관한 쟁점이다. 법원은 등록 사실을 \"인정할 증거가 없다\"고도 말했다. 증명책임이 아니라 등록증 목록에 이 호실이 없다는 사실을 옮겼다. 같은 법리를 2024다214396이 다시 말한다."
+   "note": "원고에 관한 쟁점이다. 법원은 등록 사실을 \"인정할 증거가 없다\"고도 말했다. 증명책임이 아니라 등록증 목록에 이 호실이 없다는 사실을 옮겼다. 임대의무기간이 지난 뒤의 매매에도 등록이 필요하다는 것은 이 판결(s49)뿐이다. 2024다214396은 기간 중의 매매에 관하여 같은 법리를 다시 말한다."
   }
  ]
 }

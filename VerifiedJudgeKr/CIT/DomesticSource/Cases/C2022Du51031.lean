@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ ShippingAllSource w := by
   rintro ⟨_, h | h⟩
   · simp [TransportSource, hf.f1, hf.f2] at h
-  · exact h.1 (Or.inr (Or.inr hf.f4))
+  · rw [hf.f1] at h; cases h.2
 
 #assert_no_extra_axioms holding
 

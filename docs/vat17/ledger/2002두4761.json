@@ -126,28 +126,34 @@
     {
      "name": "f1",
      "src": "s9",
+     "quote": "항만시설관리권등록원부에 설정등록을 마친 다음",
+     "prop": "w.noMovement = some true",
+     "note": "공급한 것은 등록원부에 설정등록한 항만시설의 관리권이라 옮길 물건이 없다."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "경기벌크는 그 변경등록 무렵 이 사건 관리권에 관한 권리 일체를 이전 받아 항만운송사업을 영위하면서 하역운송료 등의 수입을 올린 점",
+     "prop": "w.usablePeriod = some 19932",
+     "note": "변경등록일은 같은 문장의 '같은 해 11. 2.'(1993년)이다. 1993년 제2기."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
      "quote": "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고",
      "prop": "w.writtenPeriod = some 19942"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 관리권의 공급시기는 법 제9조 제1항 제2호에 따라 그 명의이전등록을 마친 1993. 11. 2.로 보아야 하고",
-     "prop": "w.supplyPeriod = some 19932"
-    }
-   ],
-   "model": "writtenPeriod := some 19942\nsupplyPeriod := some 19932",
-   "status": "unproved",
+   "assessments": [],
+   "model": "noMovement := some true\nusablePeriod := some 19932\nwrittenPeriod := some 19942",
+   "status": "proved",
    "doctrines_used": [
-    "wrong_period"
+    "usable_period"
    ],
-   "same_case_doctrine": [
-    "wrong_period"
-   ],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 관리권의 공급시기(법 제9조 제1항: 명의이전등록일 1993. 11. 2.인지 작성연월일로 적은 1994. 7. 26.인지)다. 공급시기를 정하는 조문이 규칙에 없어 법원의 공급시기 판단을 전제로 받았는데, 그 판단 하나가 곧 결론이다."
+   "same_case_doctrine": [],
+   "goal": "WrongUsablePeriod w",
+   "proof": "exact ⟨hf.f1, 19932, 19942, hf.f2, hf.f3, by decide⟩",
+   "note": "법원의 공급시기 판단(1993. 11. 2.)을 전제로 받지 않고, 권리 일체를 넘겨받아 쓰기 시작했다는 사실에서 조문으로 끌어냈다."
   }
  ]
 }

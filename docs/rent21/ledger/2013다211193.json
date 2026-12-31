@@ -295,7 +295,7 @@
    ],
    "goal": "LandCostIs w .actualDevCost",
    "proof": "exact ⟨hf.f1, Or.inr ⟨.housingConstruction, hf.f5, Or.inr ⟨by simp [LandAct.HasSupplyPrice], rfl⟩⟩⟩",
-   "note": "같은 법리를 2013다202601(같은 날 선고)과 2014다225793이 말한다. 별표가 이 계약을 규율하는지(CapApplies)는 이 목표가 말하지 않는다."
+   "note": "같은 법리를 2013다202601(같은 날 선고)과 2014다225793이 말한다. 다만 구 주택건설촉진법에 공급가격 기준이 없다는 것은 이 판결(s17)뿐이다. 별표가 이 계약을 규율하는지(CapApplies)는 이 목표가 말하지 않는다."
   },
   {
    "id": "2013다211193-2",

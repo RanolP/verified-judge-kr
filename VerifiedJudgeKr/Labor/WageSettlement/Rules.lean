@@ -375,8 +375,11 @@ def limitationYears (r : Date) : Option Nat :=
 
 /-- 공소시효가 완성된 뒤에 공소가 제기됐다(면소, 형사소송법 제326조 제3호).
 죄가 성립한 날부터 그 기간이 지나야 한다. 지급사유 발생일의 같은 날에서 세므로 윤일 때문에 하루가 어긋날 수 있어 하루를 더 요구한다.
-시효가 정지된 사정이 있다고 인정되면 말하지 않는다. `Exempt`에는 넣지 않았다(기존 결론의 뜻을 바꾸지 않으려고). -/
+시효가 정지된 사정이 있다고 인정되면 말하지 않는다. `Exempt`에는 넣지 않았다(기존 결론의 뜻을 바꾸지 않으려고).
+성립일을 지급사유 발생일부터 14일로 세므로, 청산 요구를 기준으로 하던 시기(`ClaimRegime`)와 기일 연장 합의가 있는 경우(성립일이 늦어진다.
+2023도188)에는 서지 않는다. 합의가 없었다는 구절이 없는 판결에서는 `¬ AgreedInTime w`를 조건으로 단 약한 목표만 증명한다. -/
 def TimeBarred (w : World) : Prop :=
+  ¬ ClaimRegime w ∧ ¬ AgreedInTime w ∧
   ∃ r i y, w.endDate = some r ∧ w.indictedOn = some i ∧ limitationYears r = some y ∧ w.limitationTolled = none ∧
     dayNum (r + y * 10000) + 16 ≤ dayNum i
 
@@ -494,9 +497,13 @@ def barred (r i : Date) : World := { World.base with endDate := some r, indicted
 
 /-- 2000. 3. 4. 퇴직: 성립일은 2000. 3. 19.이고 3년 뒤 같은 날의 다음 날부터 선다. 2002년의 공소는 시효 안이다. -/
 example : TimeBarred (barred 20000304 20030320) :=
-  ⟨20000304, 20030320, 3, rfl, rfl, by decide, rfl, by decide⟩
+  ⟨by rintro ⟨r, h, k⟩; cases h; exact absurd k (by decide), by simp [AgreedInTime, barred, World.base],
+    20000304, 20030320, 3, rfl, rfl, by decide, rfl, by decide⟩
+/-- 청산 요구를 기준으로 하던 시기의 퇴직이나 기한 안의 연장 합의가 있으면 서지 않는다. -/
+example : ¬ TimeBarred (barred 19750101 19801201) := fun h => h.1 ⟨19750101, rfl, by decide⟩
+example : ¬ TimeBarred { barred 20000304 20030320 with extAgreed := some true } := fun h => h.2.1 (by simp [AgreedInTime])
 example : ¬ TimeBarred (barred 20000304 20030318) := by
-  rintro ⟨r, i, y, hr, hi, hy, -, h⟩
+  rintro ⟨-, -, r, i, y, hr, hi, hy, -, h⟩
   cases hr; cases hi
   have : y = 3 := by have e : limitationYears 20000304 = some 3 := by decide
                      rw [e] at hy; exact (Option.some.inj hy).symm

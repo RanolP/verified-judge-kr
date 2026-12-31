@@ -25,7 +25,8 @@
    "¬ LetForDisaster w"
   ],
   "authorized": [
-   "Authorized w"
+   "Authorized w",
+   "RailTrusteeAuthorized w"
   ],
   "notice_defect": [
    "NoticeDefect w"
@@ -49,7 +50,8 @@
    "RefWrong w"
   ],
   "adjust_barred": [
-   "AdjustmentBarred w"
+   "AdjustmentBarred w",
+   "FirstYearUnadjusted w"
   ],
   "in_time": [
    "InTime w"
@@ -93,10 +95,24 @@
   "fee_lawful": [
    "FeeFromHolder w"
   ],
+  "reduction_barred": [
+   "FeeReductionBarred w"
+  ],
+  "remainder_due": [
+   "RemainderDue w"
+  ],
+  "area_over": [
+   "AreaOvercharged w"
+  ],
+  "rate_wrong": [
+   "StationRateWrong w"
+  ],
   "other": [],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "RemainderDue w"
+ ],
  "conclusion_ko": {
   "target": "무단점유자로서 변상금 부과 대상의 본문 요건에 해당한다",
   "target_no_exclusion": "부과 대상이고, 다툰 제외 사유에 해당하지 않는다",
@@ -125,6 +141,10 @@
   "mandatory": "재량이 없는 기속행위다",
   "fee_unlawful": "용도폐지로 허가가 소멸해 사용료·점용료를 부과할 수 없다",
   "fee_lawful": "실제로 점용하지 않았다는 사정만으로는 점용료 부과가 위법하지 않다",
+  "reduction_barred": "무단점용의 변상금은 감면하기 전의 점용료를 바탕으로 세고 감면하지 않는다",
+  "remainder_due": "부당이득금으로 변제된 금액만큼만 변상금이 소멸하여 나머지를 독촉할 수 있다",
+  "area_over": "실제 무단점유면적보다 넓은 면적으로 변상금을 산정하여 그르다",
+  "rate_wrong": "적용한 사용요율의 구분이 그르다",
   "other": "규칙이 다루지 않는 결론",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
@@ -185,7 +205,13 @@
   "PrivateAct",
   "Mandatory",
   "FeeWithoutPermit",
-  "FeeFromHolder"
+  "FeeFromHolder",
+  "FeeReductionBarred",
+  "RemainderDue",
+  "AreaOvercharged",
+  "RailTrusteeAuthorized",
+  "FirstYearUnadjusted",
+  "StationRateWrong"
  ],
  "doctrines": {
   "expired_not_covered": {
@@ -425,6 +451,44 @@
    "text": "변상금 연체료 부과권은 날마다 발생하고 시효도 각 발생일부터 따로 진행한다",
    "sources": [
     "2012두16787"
+   ]
+  },
+  "unreduced_fee": {
+   "text": "변상금의 바탕인 점용료는 감면되기 전의 점용료이고, 허가받은 점용자의 감면 사유는 무단점용자의 변상금을 감면할 근거가 되지 않는다",
+   "sources": [
+    "2007두21853"
+   ]
+  },
+  "concurrent_claims": {
+   "text": "변상금 부과·징수권과 부당이득반환청구권은 동일한 금액 범위에서 경합하여 병존하고, 부당이득반환청구권이 만족을 얻으면 그 범위에서만 변상금 부과·징수권도 소멸한다",
+   "sources": [
+    "2012두5688",
+    "2015두41371"
+   ]
+  },
+  "actual_area": {
+   "text": "무단점유의 변상금은 실제 무단점유면적으로 세고, 허가를 전제로 최소 사용면적을 둔 조례의 사용료 기준을 적용하지 않는다",
+   "sources": [
+    "2018두48298"
+   ]
+  },
+  "rail_trustee": {
+   "text": "철도산업발전기본법에 따라 행정재산인 철도자산의 관리를 위탁받고 그 계약이 변상금 징수를 위탁 업무로 정했으면 변상금 부과 권한이 이전된다",
+   "sources": [
+    "2012두23358",
+    "2012두26791"
+   ]
+  },
+  "first_year": {
+   "text": "조례의 '전년도에 납부하여야 할 변상금'은 전년도분의 납부의무가 생긴 경우를 뜻하고 그해에 점유를 시작한 경우는 들지 않는다",
+   "sources": [
+    "94누7249"
+   ]
+  },
+  "station_rate": {
+   "text": "관리규정의 '역 재산을 다방, 휴게소로 사용하는 경우'는 국유재산인 건물을 그 부지와 함께 그런 용도로 쓰는 경우다",
+   "sources": [
+    "98두7831"
    ]
   }
  },

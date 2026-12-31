@@ -282,5 +282,22 @@ inductive Deductible (w : World) : Prop
   /-- [법리] 소멸시효가 완성된 어음채권은 대손금이다(구 시행규칙 제9조 제2항 제2호). 다른 호의 요건을
   겹쳐 갖출 필요는 없다. 시효가 완성된 사업연도의 손금이다. -/
   | limitationLoss : ¬ ExcludedAdvance w → w.billLimitationExpired = true → w.fixedThisYear → Deductible w
+  /-- 제2차 납세의무를 이행하면 본래의 납세의무자에게 구상권을 얻는다([법리], 2003다36904). 그 구상채권을 채무자의 사업 폐지로
+  회수할 수 없으면 대손금이다(구 시행령 제21조 제1호, 현행 시행령 제19조의2 제1항 제8호). 채권 전부의 회수불능이 그 사업연도에
+  객관적으로 확정되어야 한다([법리], 2006두1098). 구상채권은 보증이나 가지급금에서 생긴 것이 아니어서 `BeforeGuaranteeBan`과
+  `ExcludedAdvance`를 묻지 않는다. (2027-01 규칙 추가) -/
+  | secondaryTaxLoss : w.secondaryTaxPaid = true → w.debtorClosed = true → w.debtorNoAssets = true → w.fixedThisYear →
+      Deductible w
+
+/-! ## 2027-01 규칙의 반례 시험 -/
+
+/-- 회수불능이 그 사업연도에 확정되지 않았으면 제2차 납세의무로 생긴 구상채권은 손금에 들지 않는다. -/
+example : ¬ Deductible { World.base with secondaryTaxPaid := true, debtorClosed := true, debtorNoAssets := true } := by
+  intro h
+  cases h <;> simp_all [World.base]
+/-- 채무자에게 재산이 남아 있어도 들지 않는다. -/
+example : ¬ Deductible { World.base with secondaryTaxPaid := true, debtorClosed := true, fixedThisYear := True } := by
+  intro h
+  cases h <;> simp_all [World.base]
 
 end VJK.CIT.Deduction

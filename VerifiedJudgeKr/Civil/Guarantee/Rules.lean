@@ -169,7 +169,8 @@ structure World where
   equityPrice : Won := 0
   /-- 주채무자의 회생절차에서 신고·목록 기재가 없어 채권이 실권된 날(회생계획인가일). -/
   forfeitedOn : Option Date := none
-  /-- 다투는 부분은 주채무 가운데 정리계획인가로 이미 면제된 부분이다. -/
+  /-- 다투는 부분은 주채무 가운데 정리계획인가로 이미 면제된 부분이다. 그 부분이 줄어든 원인은 정리계획이므로 이때 `cut`은
+  `.agreement`로 적지 않는다(적으면 `CutReaches`와 어긋난다). -/
   exemptedByPlan : Bool := false
   /-- 회사정리절차가 끝난 뒤 채권자와 주채무자가 합의나 조정으로 주채무를 줄였다. -/
   settledAfter : Bool := false
@@ -368,7 +369,7 @@ def Extinguished (w : World) : Prop := w.changed = true ∧ w.identityLost
 시가를 평가해 갈음하기로 한 액을 한도로 그 평가액만큼 변제된 것으로 본다(2002다12703, 한도는 2009다47739). -/
 def equityPaid (w : World) : Won := (w.equity.map fun c => min (c.1 * w.equityPrice) c.2).sum
 
-/-- 보증인이 신주의 시가 상당액을 변제된 금액으로 공제하라고 주장할 수 있다. [법리] 2002다12703, 96다6943.
+/-- 보증인이 신주의 시가 상당액을 변제된 금액으로 공제하라고 주장할 수 있다. [법리] 2002다12703, 2009다47739.
 정리계획의 효력 범위(`PlanException`)와 별개로, 계획의 감면이 아니라 변제로 보는 부분이다. 공제한 뒤의 잔액은 말하지 않으므로 약한 목표다. -/
 def EquityDeducts (w : World) : Prop := 0 < equityPaid w
 

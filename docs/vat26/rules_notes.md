@@ -101,15 +101,3 @@
 
 `VerifiedJudgeKr/VAT/Exempt.lean`(옛 구조)은 같은 namespace `VJK.VAT.Exempt`를 쓴다. 새 파일은 옛 파일을 import하지 않으므로
 지금은 충돌하지 않지만, 둘을 함께 import하면 이름이 겹칠 수 있다. 옛 파일 삭제와 루트 import 교체는 하지 않았다.
-
-## 2027-01 규칙 추가
-
-- `World.serviceWithPlantSupply`와 `QualifiedTechBusiness`의 새 조건(95누1071-4): 설비공급계약에 따라 기자재를 공급하면서 그
-  설치·기술감독 등 인적용역도 아울러 공급한 것은 시행령 제35조 본문의 독립된 사업으로 공급한 경우가 아니다. 근거는 95누1071이
-  참조로 든 92누9715다. 함께 든 92누8866은 자료에 없어 확인하지 못했다.
-
-사람이 볼 점:
-- 92누9715의 문장은 "…공급한 것이라면 이는 … 해당한다고 볼 수 없다"는 적용 문장이다. 95누1071이 같은 말로 따라 써서 법리로 받았다.
-- 같은 요건은 제35조의 다른 갈래(`PersonalService`, `TechServiceExempt`, `ForeignTechExempt`)에도 걸리지만 넣지 않았다.
-  넣으면 기존 긍정 증명에 없는 사실이 필요해진다. `IndividualTechService`는 `suppliesMain = false`로 이미 막힌다.
-- 98두2713·99두10131은 설비공급계약에 딸린 설치·감독인지 사실이 분명하지 않고 "부수하여"가 다툼이라 이 규칙을 쓰지 않았다.

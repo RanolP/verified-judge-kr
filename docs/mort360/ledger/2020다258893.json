@@ -239,19 +239,39 @@
      "src": "s11",
      "quote": "채권최고액 2억 8,000만 원",
      "prop": "w.maxAmount = some 280000000"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "2012. 6. 22. 청구금액을 6억 원으로 하여 소외인 소유 서울 영등포구 (주소 생략)(건물명 생략)(호수 1 생략), (호수 2 생략), (호수 3 생략), (호수 4 생략)(이하 ‘이 사건 건물’이라 한다)에 대한 가압류결정을 받아 가압류등기를 마쳤다",
+     "prop": "w.attachedOn = some 20120622",
+     "note": "적힌 날짜는 가압류결정일로도 읽힌다. 등기일이 며칠 뒤여도 2013. 4. 29.보다 앞선다는 결론은 같다(s25 \"동순위의 채권자로서 존재한다\")"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "청구금액을 6억 원으로 하여",
+     "prop": "w.attachedClaim = some 600000000"
+    },
+    {
+     "name": "f8",
+     "src": "s11",
+     "quote": "반소원고는 2013. 4. 29. 이 사건 건물 중 (호수 2 생략), (호수 3 생략), (호수 4 생략)에 대하여 채권최고액 2억 8,000만 원, 채무자 소외인으로 하는 근저당권설정등기를 마쳤다",
+     "prop": "w.mortgagedOn = some 20130429"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "jointLien := some true,\ndist := some .simultaneous,\nownerA := some .debtor,\nownerB := some .debtor,\nmaxAmount := some 280000000",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 제368조 제1항의 경매대가에서 동순위 가압류채권에 안분할 금액까지 빼는지이다. 규칙의 경매대가(netA·netB)는 경매비용과 선순위 채권만 뺀 값이고 동순위채권을 다루지 않는다. ProRata w는 증명되지만 비례 분담이 적용된다는 말일 뿐 다툰 점이 아니어서 결론으로 삼지 않았다.",
-   "partial": {
-    "goal": "SameSide w ∧ w.dist = some .simultaneous",
-    "proof": "exact ⟨Or.inl ⟨hf.f3, hf.f4⟩, hf.f2⟩"
-   },
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "same_rank_base"
+   ],
+   "model": "jointLien := some true,\ndist := some .simultaneous,\nownerA := some .debtor,\nownerB := some .debtor,\nmaxAmount := some 280000000,\nattachedOn := some 20120622,\nattachedClaim := some 600000000,\nmortgagedOn := some 20130429",
+   "status": "proved",
+   "same_case_doctrine": [
+    "same_rank_base"
+   ],
+   "goal": "ProRata w ∧ ∀ rest c, w.jointClaim = some c → DividendBase w rest (rest * c / (c + 600000000))",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, Or.inl ⟨hf.f3, hf.f4⟩⟩, fun _ c hc => ⟨⟨_, _, hf.f6, hf.f8, by decide⟩, c, _, hc, hf.f7, rfl⟩⟩",
+   "note": "결론은 각 목적물의 경매대가가 (경매비용·선순위채권을 뺀 잔여금액) × 피담보채권액 ÷ (피담보채권액 + 6억 원)이라는 것이다. 피담보채권액과 잔여금액은 대법원 판결문에 없어 임의의 값으로 두었다. 목적물은 셋이지만 규칙은 둘(A·B)로 적는다."
   },
   {
    "id": "2020다258893-2",

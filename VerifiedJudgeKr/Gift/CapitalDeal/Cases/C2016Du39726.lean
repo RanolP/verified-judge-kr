@@ -22,21 +22,29 @@ namespace I2
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s20] 원문: "유상으로 취득한 경우’에 해당하고"
 
-**미증명** (rule_gap): 근로 대가로 받은 주식이 "유상 취득"인지와 할증률 판정 기준일(정산기준일)의 해석 쟁점이다. 근로 대가 취득 사실에서 유상취득을 말하는 것은 법리를 되풀이할 뿐이고, 할증률 요건은 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: labor_is_paid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2008. 12. 2. 이사회 결의를 거쳐 원고에게 웅진에너지 경영성과에 대한 보상으로 웅진에너지의 비상장주식 76,000주" -/
   f1 : w.basis = some .listing
+  /-- [s20] 원문: "원고가 근로제공의 대가로 이 사건 주식을 취득한 것" -/
+  f2 : w.acqFor = some .labor
+
+theorem holding (w : World) (hf : Findings w) : PaidAcquisition w := by
+  exact ⟨hf.f1, Or.inr hf.f2⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := some .listing }
+    basis := some .listing
+    acqFor := some .labor }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

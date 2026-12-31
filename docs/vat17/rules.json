@@ -9,30 +9,54 @@
  "goals": {
   "notDeductible": [
    "Barred w",
-   "WrongPeriod w ∧ ¬ ProvisoExcused w"
+   "WrongPeriod w ∧ ¬ ProvisoExcused w",
+   "WrongUsablePeriod w",
+   "WrongImportOffice w",
+   "WrongRentalOffice w",
+   "EntertainmentCost w",
+   "JointCostExcess w",
+   "ImportVatMismatch w",
+   "DuplicateInvoice w",
+   "ApportionedBy w",
+   "MixedNonTaxable w"
   ],
   "deductible": [
    "Excused w",
    "¬ PreRegistration w",
-   "¬ ChainBar w"
+   "¬ ChainBar w",
+   "SmallExemptShare w",
+   "BorrowedNumber w",
+   "BuyerInvoice w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "Excused w",
   "¬ PreRegistration w",
-  "¬ ChainBar w"
+  "¬ ChainBar w",
+  "ApportionedBy w",
+  "MixedNonTaxable w",
+  "SmallExemptShare w",
+  "BorrowedNumber w",
+  "BuyerInvoice w"
  ],
  "conclusion_ko": {
   "notDeductible": "매입세액을 공제하지 않는다",
   "deductible": "매입세액을 공제한다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
- "whole_text_fields": [],
+ "whole_text_fields": [
+  "byMistake",
+  "amountAdjusted",
+  "buildingAreaSplit",
+  "unitExemptUnder5"
+ ],
  "evaluative": [
   "confirmed",
   "noFaultRecognized",
-  "knewOrGross"
+  "knewOrGross",
+  "indivisible",
+  "ownAccount"
  ],
  "rule_predicates": [
   "WrongPeriod",
@@ -56,7 +80,23 @@
   "OtherUsersExpense",
   "NonOwnerLand",
   "IssueSpecialExcused",
-  "ProvisoExcused"
+  "ProvisoExcused",
+  "WrongUsablePeriod",
+  "WrongImportOffice",
+  "WrongRentalOffice",
+  "EntertainmentCost",
+  "JointCostExcess",
+  "ImportVatMismatch",
+  "DuplicateInvoice",
+  "lawfulBase",
+  "ApportionedBy",
+  "TaxedRevenue",
+  "MixedNonTaxable",
+  "SmallExemptShare",
+  "BorrowedNumber",
+  "BuyerReceived",
+  "EarlyIssued",
+  "BuyerInvoice"
  ],
  "doctrines": {
   "wrong_period": {
@@ -132,6 +172,84 @@
    "text": "면세재화인 토지를 재고자산으로 취득하면서 지출한 취득가액·부대비용의 매입세액은 면세사업 관련 매입세액이다",
    "sources": [
     "2012두28056"
+   ]
+  },
+  "usable_period": {
+   "text": "재화의 이동이 필요하지 않으면 이용가능하게 되는 때가 공급시기이고(구법 제9조 제1항 제2호), 세금계산서 작성연월일의 과세기간이 그와 다르면 매입세액을 공제하지 않는다",
+   "sources": [
+    "2002두5771",
+    "90누9933"
+   ]
+  },
+  "import_office": {
+   "text": "수입재화를 직접 사용·소비·판매할 사업장이 아니라 형식상 수입신고 명의인일 뿐인 다른 사업장의 등록번호를 적은 수입세금계산서는 사실과 다르다",
+   "sources": [
+    "2013두11796"
+   ]
+  },
+  "rental_office": {
+   "text": "부가가치세는 사업장마다 신고·납부하고 임대용 부동산은 그 소재지가 사업장이므로, 새 임대용 부동산에 관한 매입에 다른 사업장의 등록번호를 적으면 사실과 다르다(사업자가 같으면 예규에 따른 예외)",
+   "sources": [
+    "2005두14608"
+   ]
+  },
+  "entertainment": {
+   "text": "오로지 접대를 목적으로 지출했으면 자산의 취득으로 분류했어도 접대비 관련 매입세액으로 공제하지 않는다",
+   "sources": [
+    "2013두14887"
+   ]
+  },
+  "joint_cost_taxable": {
+   "text": "공동경비 분담금액을 넘는 지출의 매입세액을 가릴 때 분담의 기준이 되는 공동경비는 부가가치세 과세대상 지출에 한정된다",
+   "sources": [
+    "2016두57175"
+   ]
+  },
+  "import_vat_date": {
+   "text": "수입세금계산서의 '납부 연월일'은 납세의무자가 자신의 명의로 낸 날이고, 수입신고수리일과 같은 과세기간이 아니면 사실과 다른 세금계산서다",
+   "sources": [
+    "2016두39849"
+   ]
+  },
+  "duplicate_invoice": {
+   "text": "같은 거래에 다시 교부한 세금계산서는 수정세금계산서의 요건을 갖추지 않으면 이중으로 발행된 것으로 효력이 없다",
+   "sources": [
+    "2002두1717"
+   ]
+  },
+  "apportion_decree": {
+   "text": "공통매입세액은 특별한 사정이 없는 한 구 시행령 제61조가 정한 안분기준과 순서에 따라 안분해야 한다",
+   "sources": [
+    "95누13319",
+    "2007두18017",
+    "2010두4810"
+   ]
+  },
+  "gambling_nontaxable": {
+   "text": "도박은 부가가치를 창출하는 것이 아니어서 고객이 건 판돈은 부가가치세 과세대상이 아니다",
+   "sources": [
+    "2016도19704",
+    "2004두13288"
+   ]
+  },
+  "nontaxable_apportion": {
+   "text": "과세사업과 비과세사업에 공통으로 쓰인 매입세액도 시행령 제61조를 준용해 안분하고 비과세사업의 몫은 공제하지 않는다",
+   "sources": [
+    "2013두19875",
+    "2009두16268",
+    "2004두13288"
+   ]
+  },
+  "unit_ratio": {
+   "text": "어느 과세사업과 면세사업에만 관련된 공통매입세액으로 나눌 수 있으면 그 사업단위만의 공급가액 비율로 계산한다",
+   "sources": [
+    "82누170"
+   ]
+  },
+  "borrowed_number": {
+   "text": "다른 사람 이름으로 등록한 사업장을 온전히 자신의 계산과 책임으로 운영하고 부가가치세를 신고·납부했으면 그 등록번호는 실제 사업자의 번호로 기능한다",
+   "sources": [
+    "2016두62726"
    ]
   }
  },

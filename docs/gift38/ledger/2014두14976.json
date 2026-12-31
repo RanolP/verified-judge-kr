@@ -341,7 +341,9 @@
    "old_expect": "lawful",
    "old_note": "신주 저가발행으로 인한 증여이익은 신주 발행시점에 이미 실현된 자본이득이므로 주식대금 납입일 기준으로 증여이익을 계산해 과세해도 미실현이익 과세가 아니고 보호예수되어 양도할 수 없더라도 마찬가지라고 하여, 처분이 위법하지 않다는 원심을 지지하였다. 제2차 유상증자의 배정 방식·일자·금액은 대법원 판결문에 구체적으로 적혀 있지 않다.",
    "court_conclusion": "lawful",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "payment_date"
+   ],
    "conclusion": {
     "src": "s38",
     "quote": "원심의 위 판단은 앞에서 본 법리에 비추어 정당"
@@ -352,14 +354,23 @@
      "src": "s37",
      "quote": "주식대금 납입일을 기준으로 이 사건 제2차 유상증자로 인한 증여이익을 계산하여 증여세를 부과",
      "prop": "w.valBase = some .paymentDate"
+    },
+    {
+     "name": "f2",
+     "src": "s37",
+     "quote": "이 사건 제2차 유상증자로 인한 증여이익을 계산하여 증여세를 부과한 처분",
+     "prop": "w.basis = some .capIncrease"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "납입일 기준 계산이 미실현이익 과세인지의 법률 쟁점이다. 규칙에는 미실현이익 금지 요건이 없고, 납입일 기준 사실을 되풀이하는 목표는 두지 않는다.",
-   "model": "valBase := some .paymentDate",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "basis := some .capIncrease\nvalBase := some .paymentDate",
+   "same_case_doctrine": [
+    "payment_date"
+   ],
+   "goal": "w.certBefore ∨ PaymentDateRight w",
+   "proof": "by_cases h : w.certBefore\n· exact Or.inl h\n· exact Or.inr ⟨hf.f2, hf.f1, Or.inr h⟩",
+   "note": "다툰 점은 보호예수로 처분할 수 없는 주식에 납입일을 기준으로 과세하면 미실현이익 과세인지다. 시행령 제29조 제4항이 정한 예외는 신주인수권증서 교부뿐이고 보호예수는 들어 있지 않다. 그 예외가 없었다는 구절은 없어 목표에 남겼다."
   }
  ]
 }

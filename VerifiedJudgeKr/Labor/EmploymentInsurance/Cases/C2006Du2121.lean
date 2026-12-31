@@ -22,21 +22,32 @@ namespace I1
 법원의 결론: 처분(부지급·불인정·제한·반환·추가징수, 반환청구)이 적법하다(이유 있다)
 [s15] 원문: "각 구직급여일액을 산정한 피고의 이 사건 처분은 정당하다"
 
-**미증명** (rule_gap): 규칙이 구직급여의 기초일액을 정하는 법리를 담고 있지 않다. 다툰 점은 이직 직전 임금이 크게 줄었을 때 평균임금·통상임금을 기초일액으로 할지, 구 근로기준법 시행령 제4조나 기준임금(구 고용보험법 제35조 제3항, 현행 제45조)에 따를지다. 처분은 구직급여일액을 정한 것이어서 Measure의 어느 종류에도 맞지 않고, 통상임금·기준임금을 담을 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: base_wage_order
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "각 구직급여일액을 산정한 피고의 이 사건 처분" -/
   f1 : w.program = .jobseek
+  /-- [s13] 원문: "나머지 원고들의 각 평균임금은 대부분 평소 평균임금의 각 25%, 통상임금의 각 50% 정도로 줄어든 사실" -/
+  f2 : w.avgBelowOrdinary = some true
+  /-- [s15] 원문: "나머지 원고들에 대하여는 통상임금을 기초일액으로 산정하고" -/
+  f3 : w.baseWage = some .ordinary
+
+theorem holding (w : World) (hf : Findings w) : w.paidOnStandard ∨ BaseWageRight w := by
+  exact Or.inr (Or.inr ⟨hf.f2, hf.f3⟩)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    program := .jobseek }
+    program := .jobseek
+    avgBelowOrdinary := some true
+    baseWage := some .ordinary }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -19,27 +19,39 @@ namespace I1
 /-!
 ## 쟁점 2011도6873-1 — 보정용
 
-법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
-[s13] 원문: "그 공소시효는 중개업자등이 거래당사자 간의 매매·교환을 알선하는 행위를 종료한 때로부터 진행한다"
+법원의 결론: 공소시효가 완성되었다(면소)
+[s15] 원문: "3년의 공소시효가 지난 2010. 4. 23. 제기되었음을 이유로 면소를 선고한 제1심판결을 그대로 유지한 조치는 정당하고"
 
-**미증명** (rule_gap): 금지행위 위반죄의 공소시효가 알선행위를 종료한 때부터 진행한다는 법리와 공소시효가 규칙에 없다. 면소여서 죄의 성립 여부에 관한 결론도 없다.
+이 판결이 스스로 세운 법리로 증명함: limitation_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고인들의 중개행위가 종료된 2007. 3.경" -/
   f1 : w.dealRole = some .intermediary
   /-- [s16] 원문: "제48조 제3호 위반죄의 공소시효에 관한 법리를" -/
   f2 : w.charge = some .bannedPaper
+  /-- [s15] 원문: "피고인들의 중개행위가 종료된 2007. 3.경" -/
+  f3 : ∃ e, w.brokerageEnded = some e ∧ e ≤ 20070331
+  /-- [s15] 원문: "2010. 4. 23. 제기되었음" -/
+  f4 : w.indictedOn = some 20100423
+
+theorem holding (w : World) (hf : Findings w) : ProsecutionBarred w := by
+  obtain ⟨e, he, hle⟩ := hf.f3
+  exact ⟨hf.f2, e, 20100423, he, hf.f4, Nat.lt_of_le_of_lt hle (by decide), Nat.le_trans (Nat.add_le_add_right hle 30000) (by decide)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dealRole := some .intermediary
-    charge := some .bannedPaper }
+    charge := some .bannedPaper
+    brokerageEnded := some 20070331
+    indictedOn := some 20100423 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

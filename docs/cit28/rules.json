@@ -26,11 +26,9 @@
    "JudgedPerBuilding w",
    "HeavyDebtLeaseOnly w",
    "LetOut w",
-   "NonBusinessSpan w",
    "¬ Transition1991 w",
    "GolfBody w ∧ ¬ MandatoryArea w",
-   "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w",
-   "¬ DepositFunds w"
+   "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w"
   ],
   "unlawful": [
    "¬ LoanTarget w",
@@ -65,11 +63,9 @@
   "JudgedPerBuilding w",
   "HeavyDebtLeaseOnly w",
   "LetOut w",
-  "NonBusinessSpan w",
   "¬ Transition1991 w",
   "GolfBody w ∧ ¬ MandatoryArea w",
   "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w",
-  "¬ DepositFunds w",
   "¬ LeasedBareLand w",
   "¬ WholeHoldingCounted w",
   "¬ LowRentRealty w"
@@ -147,17 +143,13 @@
   "HeavyDebtRule",
   "HeavyDebtLeaseOnly",
   "Transition1991",
-  "ForeclosureExemptOn",
-  "NonBusinessDay",
-  "NonBusinessSpan",
   "SoldAsBusiness",
   "WholeHoldingCounted",
   "DeemedGolfMain",
   "GolfBody",
   "CourtUseBanned",
   "RevaluedBookValue",
-  "CountedRevaluedShare",
-  "DepositFunds"
+  "CountedRevaluedShare"
  ],
  "doctrines": {
   "quasi_loan": {
@@ -334,12 +326,6 @@
     "97누3736"
    ]
   },
-  "daily_judgment": {
-   "text": "사업연도 가운데 비업무용 부동산에 해당하는 기간은 가액의 적수 계산으로 반영한다",
-   "sources": [
-    "97누3736"
-   ]
-  },
   "dealer_sale": {
    "text": "부동산매매업을 주업으로 하는 법인이 매매용부동산을 양도하는 것 자체가 업무에 직접 사용한 것이다",
    "sources": [
@@ -362,13 +348,6 @@
    "text": "다른 법인 주식의 장부가액은 익금·손금 규정과 같이 보아 익금이 된 금액이 장부가액이 된다",
    "sources": [
     "96누17011"
-   ]
-  },
-  "deposit_funds": {
-   "text": "수신자금은 예금의 수입, 유가증권이나 채무증서의 발행으로 불특정 다수인으로부터 채무를 부담해 얻은 자금이다",
-   "sources": [
-    "2007두20867",
-    "97누11812"
    ]
   }
  },

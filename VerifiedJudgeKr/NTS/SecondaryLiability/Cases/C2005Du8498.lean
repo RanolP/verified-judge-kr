@@ -23,10 +23,8 @@ namespace I1
 [s25] 원문: "개정 국세기본법 제39조 제1항 단서에 따라 원고의 소유주식 비율에 따른 금액을 한도로 제한된다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "국세기본법(1998. 12. 28. 법률 제5579호로 개정되어 1999. 1. 1.부터 시행된 것, 이하 ‘개정 국세기본법’이라 한다)" -/
-  f1 : w.lawBefore = none
   /-- [s14] 원문: "각 해당 납세고지서에서 지정한 납기일인 2000. 1. 30." -/
   f2 : w.primaryDue = 20000130
   /-- [s18] 원문: "태천건설의 발행주식총수의 100분의 49에 해당하는 주식을 소유하고 있으면서" -/
@@ -55,7 +53,7 @@ theorem holding (w : World) (hf : Findings w) : ShareCapped w := by
       rcases Nat.lt_or_ge 8139 n with h | h
       · exact Or.inr ⟨by simpa [Thr50, hl] using h, by decide⟩
       · exact Or.inl ⟨by simpa [Thr51, hl] using h, by decide⟩
-  refine ⟨by simp [CapLaw, hf.f1, hf.f2], Or.inl hf.f3, ?_⟩
+  refine ⟨Or.inl (by rw [hf.f2]; decide), Or.inl hf.f3, ?_⟩
   rcases key w.holders _ _ hf.f4 hf.f5 (by decide) with h | h
   · refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩
     intro x hx
@@ -77,7 +75,7 @@ def model : World :=
     holders := [{ rel := .self, bp := 4900 }, { rel := .spouse, bp := 5100 }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -14,7 +14,6 @@
   "keep": [
    "¬ CancelGround w",
    "w.injunctionFirst = false → ¬ CancelGround w",
-   "¬ w.abandoned → ¬ CancelGround w",
    "EffectRemains w"
   ],
   "standing": [
@@ -41,7 +40,6 @@
  "weak_goals": [
   "ServiceValid w ∧ ProofMissed w",
   "w.injunctionFirst = false → ¬ CancelGround w",
-  "¬ w.abandoned → ¬ CancelGround w",
   "EffectRemains w",
   "¬ StageMoots w"
  ],
@@ -401,13 +399,6 @@
     "2010마818"
    ]
   },
-  "legal_obstacle": {
-   "text": "집행권원을 얻었어도 즉시 집행에 착수할 수 없는 법률상 장애가 있으면 본집행을 하지 않은 것만으로 보전의 필요성이 소멸하지 않는다",
-   "sources": [
-    "84다카2331",
-    "2006다24568"
-   ]
-  },
   "same_basis_effect": {
    "text": "본안에서 피보전채권의 일부만 인정돼도 인정된 나머지와 청구기초가 같은 채권(원금의 지연손해금 등)에 보전의 효력이 미친다",
    "sources": [
@@ -418,7 +409,8 @@
   "erased_not_moot": {
    "text": "가압류등기가 직권말소돼도 가압류결정의 효력은 남아 집행의 존속 여부에 관계없이 취소를 신청할 수 있다",
    "sources": [
-    "2018마1006"
+    "2018마1006",
+    "2020카단50162"
    ]
   },
   "merged_revocation": {

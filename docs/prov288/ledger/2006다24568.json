@@ -233,7 +233,7 @@
     "same_basis_effect"
    ],
    "goal": "EffectRemains w",
-   "proof": "refine ⟨by rw [hf.f1]; simp, ?_⟩\nrw [hf.f1]\nintro p hp\nsimp at hp\nexact hp.elim Or.inl fun h => Or.inr (Or.inl h)",
+   "proof": "refine ⟨by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩\nrw [hf.f1]\nintro p hp\nsimp at hp\nexact hp.elim Or.inl fun h => Or.inr (Or.inl h)",
    "note": "남은 원금과 지연손해금에 가압류의 보전 효력이 미친다는 것까지인 약한 목표다. 신청인이 이 부분에 든 취소사유를 특정하는 구절이 없어 ¬ CancelGround로 적지 않았다. 지연손해금의 청구기초가 원금과 같다는 것은 원심 판단을 전제로 받지 않고 95다22788의 법리에서 끌어냈다."
   }
  ]

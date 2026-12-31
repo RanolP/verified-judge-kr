@@ -192,16 +192,28 @@
      "quote": "그 심사청구를 각하한 결정을 한 것",
      "prop": "∃ d, (w.claim .review).decided = some d",
      "note": "결정일은 판결문에 없다. 각하결정이 있었다는 것만 옮겼다(각하인지 기각인지는 어휘에 없다)."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "이 사건 비과세농지에 관한 판시 서류 등의 보정을 명하고 이에 응하지 아니하였다 하여 그 심사청구를 각하한 결정을 한 것",
+     "prop": "(w.claim .review).dismissed = some .evidenceUnsubmitted",
+     "note": "비과세 여부에 관한 서류의 제출 요구다. 그 보정요구가 허용되는지, 각하가 옳은지는 옮기지 않았다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "쟁점은 실질적 요건에 관한 보정요구 불응을 이유로 한 각하결정을 기각결정으로 보아 전심절차를 거친 것으로 볼 수 있는가이다. 규칙에는 각하결정과 기각결정을 가르는 어휘도, 잘못된 각하결정을 기각결정으로 보는 법리도 없다(rules_notes: 79누51, 88누3758의 법리는 규칙 밖). 그 밖에 Exhausted에 필요한 청구기간 준수(처분 통지일·심사청구일), 심판청구 여부, 제소일에 관한 문장도 판결문에 없다.",
-   "model": "claim := fun s => match s with\n  | .review => { made := true, decided := some 19860101 }\n  | _ => {}",
-   "consistent_proof": "exact ⟨rfl, rfl, ⟨_, rfl⟩⟩",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "evidence_dismissal"
+   ],
+   "status": "proved",
+   "model": "claim := fun s => match s with\n  | .review => { made := true, decided := some 19860101, dismissed := some .evidenceUnsubmitted }\n  | _ => {}",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩",
+   "same_case_doctrine": [
+    "evidence_dismissal"
+   ],
+   "goal": "TreatedAsRejected w .review",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f4⟩",
+   "note": "전심 경유 전체(청구기간 준수, 심판청구)가 아니라 다툰 점(각하결정을 기각결정으로 볼 수 있는지)만 증명했다."
   }
  ]
 }

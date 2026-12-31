@@ -62,7 +62,7 @@ namespace I2
 법원의 결론: 임대주택을 산 사람이 소유권을 얻지 못했다
 [s53] 원문: "원고가 이 사건 호실의 소유권을 취득하였다고 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: operator_registration
+이 판결이 스스로 세운 법리로 증명함: operator_registration, operator_registration_after_duty
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -81,7 +81,7 @@ structure Findings (w : World) : Prop where
   f6 : w.buyerRegistered = some false
 
 theorem holding (w : World) (hf : Findings w) : OperatorBuyerNoTitle w := by
-  exact ⟨by simp [Governs, basisLaw, hf.f4], hf.f5, hf.f6⟩
+  exact ⟨by simp [Governs, basisLaw, hf.f4], Or.inr hf.f3, hf.f5, hf.f6⟩
 
 #assert_no_extra_axioms holding
 

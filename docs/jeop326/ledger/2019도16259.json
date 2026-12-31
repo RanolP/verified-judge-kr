@@ -255,18 +255,44 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s13",
+     "quote": "2쪽 뒷면부터 별지 [범죄일람표 2] 마지막 장까지 간인이 없다",
+     "prop": "w.sealMissing = some true",
+     "note": "원심의 인정이고 이 법원도 간인이 없음을 전제로 판단했다(s39)."
+    },
+    {
+     "name": "f2",
+     "src": "s25",
+     "quote": "동일한 공소제기 검사가 공소장을 작성한 것으로 보이고",
+     "prop": "w.sameAuthor = some true"
+    },
+    {
+     "name": "f3",
      "src": "s24",
-     "prop": "w.prosecutorSigned = some true",
-     "quote": "공소제기 검사의 기명날인 및 서명이 되어 있다."
+     "quote": "공소제기 검사의 기명날인 및 서명이 되어 있다.",
+     "prop": "w.prosecutorSigned = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툰 사유는 공소장의 간인 누락이다. 간인이 없어도 일체성이 인정되고 같은 검사가 작성했다고 인정되면 유효하다는 법리와 그 사실(간인, 쪽수의 연속, 별지의 일치)을 담을 필드·술어가 없다. 기명날인·서명이 있으므로 ¬ SignatureVoid는 증명되지만 다툰 사유가 아니어서 결론으로 쓰지 않았다.",
-   "model": "prosecutorSigned := some true",
-   "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "sealMissing := some true\nunified := True\nsameAuthor := some true\nprosecutorSigned := some true",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s38",
+     "quote": "이 사건 공소장의 형식과 내용은 연속된 것으로 일체성이 인정되고",
+     "prop": "w.unified",
+     "note": "쪽수의 연속(s23), 누락 없음(s22), 별지의 일치(s34, s36)에서 내린 판단이다. 원심이 다르게 본 것은 간인 누락의 효과다."
+    }
+   ],
+   "doctrines_used": [
+    "missing_seal"
+   ],
+   "same_case_doctrine": [
+    "missing_seal"
+   ],
+   "goal": "SealMissingOk w",
+   "proof": "exact ⟨hf.f1, ha.a1, hf.f2, by simp [SignatureVoid, hf.f3]⟩",
+   "note": "간인이 없으면 무효인지가 다툰 점이고, 그 답은 이 판결의 법리(s10, s11)다. 일체성은 판단으로 받았다."
   }
  ]
 }

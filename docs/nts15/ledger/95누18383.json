@@ -426,11 +426,18 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "모순 행태에는 뒤늦은 다툼 말고 토지거래허가를 잠탈한 등기가 있고, 이것이 심한 배신행위인지가 다수·반대의견의 다툼이다. 잠탈 등기를 다루는 규칙이 없다(다수의견 s21·s25는 원상복구 여부와 벌칙을 말할 뿐이다).",
+   "status": "proved",
    "model": "betrayalGrounds := [.evasiveRegistration, .laterContest]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "mismatched_registration"
+   ],
+   "goal": "¬ TaxpayerBreachE w",
+   "proof": "exact no_taxpayerE_of_harmless w (by simp [hf.f1, Conduct.harmless])",
+   "doctrines_used": [
+    "mismatched_registration",
+    "later_contest"
+   ],
+   "note": "전원합의체 다수의견의 법리로 증명한다. 반대의견(4인)은 잠탈 목적의 등기를 심한 배신행위로 보았다."
   }
  ]
 }

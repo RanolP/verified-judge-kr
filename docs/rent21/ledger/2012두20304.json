@@ -225,8 +225,8 @@
    "same_case_doctrine": [
     "no_advance_waiver"
    ],
-   "goal": "w.lossGround ≠ none ∧ ¬ LostBy w",
-   "proof": "exact ⟨by simp [hf.f1], by simp [LostBy, hf.f1]⟩"
+   "goal": "w.lossGround = some .listedAsWaived ∧ ¬ LostBy w",
+   "proof": "exact ⟨hf.f1, by simp [LostBy, hf.f1]⟩"
   },
   {
    "id": "2012두20304-2",
@@ -258,7 +258,7 @@
    ],
    "goal": "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
    "proof": "refine ⟨by simp [hf.f1], ?_⟩\nrintro ⟨o, ho, hr⟩\nrw [hf.f1] at ho\ncases ho\nexact hr",
-   "note": "뒤의 판결 2015두48129·2025두31007도 같은 심사 대상을 말한다. 행정절차법의 흠은 이 술어가 말하지 않는다."
+   "note": "심사 대상의 법리는 이 판결(s16)이 세웠고 뒤의 2015두48129·2025두31007이 따랐다. 협의·합의의 흠이 심사 대상이 아니라는 적용은 이 판결(s32·s33)뿐이다. 행정절차법의 흠은 이 술어가 말하지 않는다."
   }
  ]
 }

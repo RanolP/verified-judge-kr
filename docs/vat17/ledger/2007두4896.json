@@ -151,12 +151,55 @@
     "src": "s17",
     "quote": "위와 같은 원심의 판단은 정당하고"
    },
-   "findings": [],
-   "model": "supplied := none",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 공통매입세액의 면세비율을 그 사업장만으로 계산할지다. 안분 범위와 100분의 5 미만 전액공제 규칙이 없고, \"비율이 100분의 5 미만\"은 다툼이 된 계산 방법의 결과라 전제로 받지 않는다.",
-   "same_case_doctrine": []
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s16",
+     "quote": "이 사건 사업장 내에서의 과세사업과 면세사업간의",
+     "prop": "w.runsTaxable = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "이 사건 사업장 내에서의 과세사업과 면세사업간의",
+     "prop": "w.runsExempt = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것",
+     "prop": "w.servesUnitOnly = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "이 사건 사업장만의 총공급가액에 대한 면세공급가액의 비율에 의하여 안분계산하여야 한다고 전제한 다음, 그 비율이 100분의 5 미만이므로",
+     "prop": "w.unitExemptUnder5 = some true",
+     "note": "이 사업장만으로 낸 비율의 크기(산술)만 옮겼다. 이 사업장만으로 계산해야 하는지가 다툰 점이고, 그것은 규칙(82누170)이 정한다."
+    },
+    {
+     "name": "f5",
+     "src": "m1",
+     "quote": "구 부가가치세법 시행령(2009. 2. 4. 대통령령 제21304호로 개정되기 전의 것) 제61조 제1항, 제3항 제1호",
+     "prop": "w.vatDecreeBefore = some 21304"
+    }
+   ],
+   "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nservesUnitOnly := some true\nunitExemptUnder5 := some true\nvatDecreeBefore := some 21304",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "실지귀속만이 구분되지 아니한다는",
+     "prop": "w.indivisible"
+    }
+   ],
+   "goal": "SmallExemptShare w",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f3, hf.f4, 21304, hf.f5, by decide⟩",
+   "doctrines_used": [
+    "unit_ratio"
+   ]
   }
  ]
 }

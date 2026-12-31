@@ -157,53 +157,22 @@
     },
     {
      "name": "f2",
-     "src": "s10",
-     "quote": "호주국에 본점을 두고 국내에 지점(이하 ‘원고 지점’이라고 한다)을 개설하여 금융업을 영위",
-     "prop": "w.branchBorrower = true"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "원고 본점으로부터 차입한 돈",
-     "prop": "w.lenderHeadOffice = true"
-    },
-    {
-     "name": "f4",
      "src": "s11",
      "quote": "원고 본점의 출자지분의 6배를 초과한 부분에 대한 각 지급이자",
-     "prop": "w.overDebtMultiple = true"
-    },
-    {
-     "name": "f5",
-     "src": "s21",
-     "quote": "한·호주 조세조약 제11조 제6항 단서에 따라",
-     "prop": "w.claimed = some .australia"
-    },
-    {
-     "name": "f6",
-     "src": "s21",
-     "quote": "이 사건 지급이자는 원고 지점이 차입금에 대한 이자로 원고 본점에 지급한 것",
-     "prop": "w.interestPaidByPE = true"
+     "prop": "w.excessShareholderDebtInterest = true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "branch_thin_cap",
-    "pe_bears_interest"
-   ],
-   "model": "asserted := .dividend\nbranchBorrower := true\nlenderHeadOffice := true\noverDebtMultiple := true\nclaimed := some .australia\ninterestPaidByPE := true",
+   "doctrines_used": [],
+   "model": "asserted := .dividend\nexcessShareholderDebtInterest := true",
    "conclusion": {
     "src": "s17",
     "quote": "법리 등을 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "status": "proved",
-   "same_case_doctrine": [
-    "branch_thin_cap",
-    "pe_bears_interest"
-   ],
-   "goal": "HeadOfficeInterestSource w",
-   "proof": "exact ⟨⟨hf.f2, hf.f3, hf.f4⟩, hf.f5, hf.f6⟩",
-   "note": "국내법(과소자본세제)과 조약의 원천 규정 어느 쪽으로도 국내원천이라는 것까지다. 조약의 이자에 해당한다는 원심 판단(s20)은 목표에 넣지 않았다. 세율은 말하지 않는다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 지점에 과소자본세제가 적용되는지와 한·호주 조약 제11조 제6항의 원천 판정이다. 규칙에 둘 다 없어, 배수 초과 이자의 배당 간주만으로 원천을 증명하면 다툼 없이 성립한다. 지점 적용은 구 국조법 제14조 제1항과 2015두2710으로 규칙을 쓸 수 있으나, \"지점이 차입금 이자로 지급했으면 고정사업장이 부담한 것\"이라는 단계는 s21의 이 사건 적용 문장에만 있고 상고이유 제2점의 다툼 자체다(2027-01 검토).",
+   "same_case_doctrine": []
   }
  ]
 }

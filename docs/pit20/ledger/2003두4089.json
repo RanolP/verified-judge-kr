@@ -113,8 +113,8 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "이 사건 기밀비",
-     "prop": "w.expenseNamed = some true"
+     "quote": "이 사건 기밀비와 업무추진비",
+     "prop": "w.expenseNames = [.confidential, .businessPromotion]"
     },
     {
      "name": "f4",
@@ -124,16 +124,15 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "era := some .y2001\nlaborProvided := some true\nexpenseNamed := some true\nworkUseShown := some false",
-   "status": "unproved",
+   "doctrines_used": [
+    "expense_title"
+   ],
+   "model": "era := some .y2001\nlaborProvided := some true\nexpenseNames := [.confidential, .businessPromotion]\nworkUseShown := some false",
+   "status": "proved",
    "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "업무추진비가 시행령 제38조 제1항 제1호의 \"기밀비·교제비 기타 이와 유사한 명목\"이라고 법원이 말하지 않았다. 법원은 근로 대가·밀접 관련으로 설명했는데 그 판단은 정의라 받지 않는다. 조문이 이름을 든 기밀비 부분만 부분 증명했다.",
-   "partial": {
-    "goal": "UnaccountedExpense w",
-    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩"
-   }
+   "goal": "EmploymentIncome w",
+   "proof": "refine Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, ⟨by simp [hf.f3], ?_⟩, hf.f4⟩))\nintro n hn\nsimp only [hf.f3, List.mem_cons, List.not_mem_nil, or_false] at hn\nrcases hn with rfl | rfl <;> trivial",
+   "note": "법원은 근로의 대가·밀접 관련으로 설명했고, 여기서는 그 판단을 받지 않고 시행령 제38조 제1항 제1호로 끌었다. 업무추진비가 판공비와 같은 이름이라는 것은 2007도5899 등에서 왔다."
   }
  ]
 }

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분이 위법하다(반환청구가 이유 없다)
 [s18] 원문: "‘거짓이나 그 밖의 부정한 방법으로 훈련비용을 받은 경우’라거나 구 직능개발법에서 정한 제재처분 사유인 ‘인정받은 내용을 위반하여 직업능력개발훈련을 실시한 경우’라고 볼 수는 없다"
 
-**미증명** (rule_gap): 법원은 인정받은 내용대로 훈련을 실제로 한 이상 훈련기간을 실제와 다르게 신고해 훈련보고 규정을 어겼어도 부정수급이 아니라고 했다(s16, s18). 규칙에 이 법리가 없고, `ReqFact`에도 훈련을 실제로 했으나 보고 규정을 어긴 유형이 없다. 순환: `reqFact = some .other`로 옮기고 자격이 있었다는 `w.eligible`을 받으면 증명되지만, 그것이 다툰 점에 대한 법원의 결론이어서 받지 않았다. 거짓 신고가 지급요건을 정하는 사실에 관한 것인지도 같은 다툼이어서 `act`도 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: trained_misreported
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 훈련과정에 관한 훈련비용 4,753,700원을 지원한 사실" -/
   f1 : w.program = .training
@@ -37,6 +37,16 @@ structure Findings (w : World) : Prop where
   f4 : w.receivedFrom = some 20101028
   /-- [s8] 원문: "피고가 2010. 10. 28. 원고에게" -/
   f5 : w.receivedTo = some 20101028
+  /-- [s8] 원문: "이 사건 훈련과정을 인정받은 내용대로 실시한 사실, ② 그런데 이 사건 훈련과정 실시 전후로 그에 관한 훈련실시신고 및 수료자보고를 하지 못한" -/
+  f6 : w.reqFact = some .trainedMisreported
+  /-- [s8] 원문: "부정수급액의 반환" -/
+  f7 : w.measure = .refundFraud
+
+theorem holding (w : World) (hf : Findings w) : NoGround w := by
+  simp only [NoGround, hf.f7]
+  exact Or.inl (Or.inl (by simp [Entitled, hf.f6, hf.f1]))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -45,10 +55,12 @@ def model : World :=
     recipient := some .self
     grossPaid := some 4753700
     receivedFrom := some 20101028
-    receivedTo := some 20101028 }
+    receivedTo := some 20101028
+    reqFact := some .trainedMisreported
+    measure := .refundFraud }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

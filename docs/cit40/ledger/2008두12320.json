@@ -367,26 +367,38 @@
     {
      "name": "f1",
      "src": "s26",
-     "quote": "상품의 인도가 이루어지지 아니하여 매출이 실현되지 않은 상태에서",
-     "prop": "w.item = .cost"
+     "quote": "손금불산입하여 한 피고의 이 사건 각 법인세 부과처분",
+     "prop": "w.disp = false"
     },
     {
      "name": "f2",
      "src": "s26",
-     "quote": "손금불산입하여 한 피고의 이 사건 각 법인세 부과처분",
-     "prop": "w.disp = false"
+     "quote": "판매원들에게 계약금을 기준으로 매월 판매수수료를 지급하고 이를 비용으로 계상",
+     "prop": "w.saleCost = some .commission"
+    },
+    {
+     "name": "f3",
+     "src": "s26",
+     "quote": "아직 상품의 인도가 이루어지지 아니하여 매출이 실현되지 않은 상태에서",
+     "prop": "w.saleRevenueIn = some false"
     }
    ],
    "assessments": [],
-   "status": "unproved",
+   "status": "proved",
    "conclusion": {
     "src": "s27",
     "quote": "원심의 판단은 정당한 것으로 수긍할 수 있다"
    },
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "수익에 대응하는 비용은 수익이 귀속하는 사업연도의 손금이라는 수익비용대응 규칙이 없다.",
-   "model": "item := .cost\ndisp := false",
-   "same_case_doctrine": []
+   "model": "disp := false\nsaleCost := some .commission\nsaleRevenueIn := some false",
+   "same_case_doctrine": [
+    "matchedCommission"
+   ],
+   "goal": "UpheldX w",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.saleNotRecognized ⟨_, hf.f2⟩ hf.f3)⟩",
+   "doctrines_used": [
+    "matchedCommission"
+   ],
+   "note": "판매수수료가 매출에 대응하는 비용이라는 법리는 89누5744에도 있다. \"수익과 비용이 대응되지 아니하였다\"는 판단은 받지 않았다."
   }
  ]
 }

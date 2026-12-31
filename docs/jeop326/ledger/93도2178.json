@@ -175,27 +175,52 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s15",
-     "prop": "w.earlierPending = some true",
-     "quote": "사건)을 병합, 심리하고",
-     "note": "먼저 기소된 93노1312 사건(s17)이 나중 기소된 93노49 사건과 항소심에서 병합 심리되었으므로 나중 공소제기 때 계속 중이었다. 소송 경과이고 다투어지지 않았다."
+     "src": "s14",
+     "quote": "1991.6.9.부터 같은 해 11.27.까지",
+     "prop": "w.earlierActs = some (19910609, 19911127)",
+     "note": "먼저 기소된 93노1312 사건(s15, s17)의 공소사실이다."
     },
     {
      "name": "f2",
+     "src": "s11",
+     "quote": "1992.1.부터 같은 해 10.7.까지",
+     "prop": "w.laterActs = some (19920101, 19921007)",
+     "note": "나중에 기소된 93노49 사건(s13, s19)의 공소사실이다. 시작은 달까지만 적혀 그 달의 첫날로 적었다."
+    },
+    {
+     "name": "f3",
      "src": "s19",
-     "prop": "w.sameIndictment = some false",
      "quote": "위 93노49 사건으로 공소제기된 사실",
+     "prop": "w.sameIndictment = some false",
      "note": "먼저 기소된 93노1312 사건(s17, s18)과 다른 사건으로 \"다시\" 공소제기되었다."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "사건)을 병합, 심리하고",
+     "prop": "w.consolidated = some true"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 포괄일죄의 일부에 대한 추가기소를 누락된 부분을 추가 보충하는 취지로 보아 이중기소가 아니라고 했다(s23). 규칙의 예외(laterCoversAll)는 나중 공소장이 먼저 기소된 사실까지 합쳐 전부의 심판을 구하는 경우여서 이 법리를 담지 못한다. 나중 공소장이 앞 사실까지 합쳤다는 사실은 판결문에 없고, 보충 취지라는 평가는 다툰 결론이므로 그 필드로 옮기지 않았다.",
-   "model": "earlierPending := some true\nsameIndictment := some false",
-   "note": "포괄일죄(영업범) 관계(s21)는 원심의 경합범 판단을 뒤집은 다툰 점이므로 전제로 받지 않았다. 파기 이유는 죄수이고, 이 영역의 쟁점은 이중기소다.",
-   "assessments": [],
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "relation := some .continuing\ncoherent := by simp\nearlierActs := some (19910609, 19911127)\nlaterActs := some (19920101, 19921007)\nsameIndictment := some false\nconsolidated := some true",
+   "note": "'보충하는 취지'(s23)라는 평가는 전제로 받지 않고 법리(2007도2595)로 끌어냈다. 파기 이유는 죄수이고, 이 영역의 쟁점은 이중기소다.",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "포괄적 일죄의 하나인 영업범에 해당한다고 봄이 상당하다",
+     "prop": "w.relation = some .continuing",
+     "note": "원심의 경합범 판단을 뒤집은 점이지만 이중기소 쟁점의 결론은 아니다. 경합범이면 별개의 죄라 이중기소가 될 수 없다."
+    }
+   ],
+   "doctrines_used": [
+    "joint_parts"
+   ],
+   "same_case_doctrine": [
+    "joint_parts"
+   ],
+   "goal": "JointlyTriedParts w",
+   "proof": "exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4⟩"
   }
  ]
 }

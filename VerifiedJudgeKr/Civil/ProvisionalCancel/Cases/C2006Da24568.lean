@@ -65,7 +65,7 @@ structure Findings (w : World) : Prop where
   f1 : w.leftParts = [.namedPrincipal, .delayInterest]
 
 theorem holding (w : World) (hf : Findings w) : EffectRemains w := by
-  refine ⟨by rw [hf.f1]; simp, ?_⟩
+  refine ⟨by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩
   rw [hf.f1]
   intro p hp
   simp at hp

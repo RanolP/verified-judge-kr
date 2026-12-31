@@ -21,9 +21,33 @@ namespace I1
 
 법원의 결론: 영세율을 적용한다(과세관행으로 보호하는 경우 포함)
 [s30] 원문: "원심의 이러한 판단에 상고이유 주장과 같이 부가가치세 납세의무자의 영세율 선택 가부"
-
-**미증명** (rule_gap): 국외 제공을 말하는 문장은 있다(1심 b47, 2심 a42, 수긍 s30, 대법원 s37). 다툼은 영세율을 합의로 배제할 수 있는지와 수정세금계산서를 발급할 수 있는지(제한 사유 포함)인데 규칙에 둘 다 없다. 국외 제공만으로 영세율 목표를 증명하면 다툼이 된 판단을 지나지 않고 성립해 두지 않았다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s37] 원문: "이 사건 용역이 국외공급 용역으로서" -/
+  f1 : w.serviceAbroad = some true
+  /-- [s27] 원문: "일반세율(10%)로 적용하여 원고에게 이 사건 당초 세금계산서를 발급한 것" -/
+  f2 : w.invoiceRate = some .general
+  /-- [s44] 원문: "일반세율을 적용하여 부가가치세 상당액을 지급하여 주기로 약정하고" -/
+  f3 : w.agreedRate = some .general
+
+theorem holding (w : World) (hf : Findings w) : WrongRateInvoice w := by
+  exact wrongRate_of_any_agreement w _ hf.f3 (Or.inl hf.f1) hf.f2
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    serviceAbroad := some true
+    invoiceRate := some .general
+    agreedRate := some .general }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 
