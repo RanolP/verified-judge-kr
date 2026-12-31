@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Labor.OvertimeLeave.Rules
 # 대법원 2013-12-26 선고 2011다4629 (임금)
 
 원문: precedent-kr `민사/대법원/대법원_2013-12-26_2011다4629.md` (sha256 `d911eed3d373b203…`).
+원심: 서울고등법원 2010-12-10 선고 2010나70676, precedent-kr `민사/하급심/서울고등법원_2010-12-10_2010나70676.md` (sha256 `543e8ebe9ec637dc…`).
 문장 대장: `docs/overt56/ledger/2011다4629.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -61,21 +62,31 @@ namespace I2
 법원의 결론: 그 기간은 소정근로일수에서 뺀다
 [s15] 원문: "원심의 위와 같은 판단은 정당하고"
 
-**미증명** (no_facts): 육아휴직을 신청한 날이나 휴직한 때를 적은 구절이 없다. Counted의 childcareOld에는 2018. 5. 29. 전의 신청일이나 휴직 시작일이 필요하다. 선고일에서 미루어 짐작한 날짜는 전제로 쓰지 않았다.
+이 판결이 스스로 세운 법리로 증명함: childcare_old
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "남녀고용평등법에 의한 육아휴직기간" -/
   f1 : w.absence = some .childcareLeave
+  /-- [원심 서울고등법원 2010-12-10 선고 2010나70676 · a37] 원문: "2008. 12. 1.부터 2009. 11. 30.까지(이하 ‘이 사건 산정기간’이라 한다) 근로한 것에 대한 연차유급휴가(이하 ‘연차휴가’라고만 한다)일수를 산정함에 있어, 일반적으로 근로의무가 있는 이른바 ‘정상 소정근로일수’에서 파업기간과 육아휴직기간을 제외한"
+  상급심이 수긍함: [s15] "원심의 위와 같은 판단은 정당하고" -/
+  f2 : ∃ d, w.childcareStart = some d ∧ d ≤ 20091130
+
+theorem holding (w : World) (hf : Findings w) : Counted w .excluded := by
+  obtain ⟨d, hd, hle⟩ := hf.f2
+  exact .childcareOld hf.f1 ⟨d, Or.inr hd, Nat.lt_of_le_of_lt hle (by decide)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    absence := some .childcareLeave }
+    absence := some .childcareLeave
+    childcareStart := some 20081201 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, 20081201, rfl, by decide⟩
 
 #assert_no_extra_axioms consistent
 

@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.RentalConversion.Rules
 # 대법원 2020-08-27 선고 2017다211481 (부당이득금[공공 임대주택의 분양전환 시 법령에 따른 정당한 분양전환가격을 초과하여 지급한 분양대금에 대하여 부당이득반환을 구하는 사건])
 
 원문: precedent-kr `민사/대법원/대법원_2020-08-27_2017다211481.md` (sha256 `db31a5ac95a97d32…`).
+원심: 서울고등법원 2016-12-28 선고 2015나2072413, precedent-kr `민사/하급심/서울고등법원_2016-12-28_2015나2072413.md` (sha256 `d35a62e655772698…`).
 문장 대장: `docs/rent21/ledger/2017다211481.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -34,22 +35,37 @@ namespace I2
 
 법원의 결론: 산정기준을 넘는 범위에서 분양계약이 무효다(초과분 반환)
 [s64] 원문: "피고가 우선분양전환권자인 원고들로부터 지급받은 분양대금이 구 임대주택법 등 관련 법령에 따라 산정한 분양전환가격을 초과한다면 그 초과하는 범위에서 분양계약은 무효이고"
-
-**미증명** (no_facts): 공공건설임대주택이고 전용면적이 85제곱미터 이하라는 사실을 이 아파트에 대해 적은 구절과 분양전환일이 없어 `PriceRegulated`가 서지 않는다. 원심 판단도 "초과한다면"이라는 가정이고, 정당한 가격의 산정이 다툰 점이며 그 부분이 파기환송되어 초과 판단을 `exceedsJudged`로 받을 수 없다(순환).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s64] 원문: "우선분양전환권자인 원고들로부터 지급받은 분양대금" -/
   f1 : w.priorityBuyer = some true
+  /-- [원심 서울고등법원 2016-12-28 선고 2015나2072413 · a57] 원문: "이 사건 아파트와 같이 임대의무기간이 5년인 공공건설임대주택의 분양전환가격은, 구 임대주택법(2012. 1. 26. 법률 제11242호로 개정되기 전의 것, 이하 같다) 제21조 제1항"
+  상급심이 수긍함: [s65] "이러한 원심의 판단에 상고이유와 같이 구 임대주택법 등 관련 규정의 효력, 판례의 적용 범위, 임대주택 분양전환계약의 일부 무효에 관한 법리를 오해하거나" -/
+  f2 : w.publicBuilt = some true
+  /-- [원심 서울고등법원 2016-12-28 선고 2015나2072413 · a57] 원문: "이 사건 아파트와 같이 임대의무기간이 5년인 공공건설임대주택의 분양전환가격은, 구 임대주택법(2012. 1. 26. 법률 제11242호로 개정되기 전의 것, 이하 같다) 제21조 제1항"
+  상급심이 수긍함: [s65] "이러한 원심의 판단에 상고이유와 같이 구 임대주택법 등 관련 규정의 효력, 판례의 적용 범위, 임대주택 분양전환계약의 일부 무효에 관한 법리를 오해하거나" -/
+  f3 : w.basis = some (.cited .act2008)
+  /-- [원심 서울고등법원 2016-12-28 선고 2015나2072413 · a24] 원문: "32평형84.984220.8091105.7933"
+  상급심에서 파기·배척되지 않음: 원심의 기초사실(면적표)이고 대법원이 파기한 것은 건축비·감정평가금액에 관한 판단이다. 면적은 다투어지지 않았다. -/
+  f4 : w.over85 = some false
+
+theorem holding (w : World) (hf : Findings w) : PriceRegulated w := by
+  exact Or.inl ⟨hf.f2, hf.f4, hf.f1, Or.inl ⟨.act2008, by simp [Governs, basisLaw, hf.f3], by decide⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorityBuyer := some true }
+    priorityBuyer := some true
+    publicBuilt := some true
+    basis := some (.cited .act2008)
+    over85 := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

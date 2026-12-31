@@ -4,6 +4,8 @@ import VerifiedJudgeKr.Labor.MinimumWage.Rules
 # 대법원 2024-07-25 선고 2021다246545 (임금[주휴수당이 최저임금 지급대상인지 여부가 문제된 사건])
 
 원문: precedent-kr `민사/대법원/대법원_2024-07-25_2021다246545.md` (sha256 `ce61b98b450993ee…`).
+원심: 대전지방법원 2021-05-26 선고 2020나103656, precedent-kr `민사/하급심/대전지방법원_2021-05-26_2020나103656.md` (sha256 `1a562dff0a07089e…`).
+제1심: 대전지방법원 천안지원 2020-01-22 선고 2017가단105902, precedent-kr `민사/하급심/대전지방법원 천안지원_2020-01-22_2017가단105902.md` (sha256 `e449cb477e72957c…`).
 문장 대장: `docs/minwage6/ledger/2021다246545.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -85,22 +87,45 @@ namespace I3
 
 법원의 결론: 최저임금액에 미달한다(차액을 지급할 의무가 있다)
 [s18] 원문: "피고가 원고들에게 최저임금에 해당하는 주휴수당을 지급할 의무가 있다고 판단하였다"
-
-**미증명** (no_facts): 받은 것이 초과운송수입금뿐이라는 사실(s9)은 있으나, 특례조항의 적용(TaxiRule)에 필요한 사업장 소재지와 근로 기간이 대법원 판결문에 없다. "초과운송수입금을 제외하면 비교대상 임금이 전혀 없어"(s22)는 산입 제외 판단이 섞인 말이어서 전제로 받지 않았다. 같은 사건의 제1심(2017가단105902-3)에서는 증명된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "나머지 운송수입금(이하 ‘초과운송수입금’이라 한다)은 원고들이 수령하며 피고로부터 별도의 급여를 받지 않는 내용의 이른바 ‘도급제’ 방식으로 임금을 지급받았다고 인정하였다" -/
   f1 : w.onlyOutput = some true
+  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b10] 원문: "택시운전근로자들이다"
+  상급심에서 파기·배척되지 않음: 제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다. -/
+  f2 : w.taxi = some true
+  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b10] 원문: "피고는 아산시에서 택시운송사업을 영위하는 회사이고"
+  상급심에서 파기·배척되지 않음: 제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다. -/
+  f3 : w.region = some .city
+  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b14] 원문: "2014. 4. ~ 2015. 3."
+  상급심에서 파기·배척되지 않음: 제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다. -/
+  f4 : ∃ d : Nat, w.workFrom = some d ∧ 20140401 ≤ d
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b10] 원문: "피고에게 고용되어 재직하고 있거나 퇴직한 택시운전근로자들이다"
+  상급심에서 파기·배척되지 않음: 제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다. -/
+  a1 : w.worker
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
+  obtain ⟨d, hd, hb⟩ := hf.f4
+  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩)⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    onlyOutput := some true }
+    onlyOutput := some true
+    taxi := some true
+    region := some .city
+    workFrom := some 20140411
+    worker := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -114,8 +139,14 @@ namespace I4
 법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
 [s13] 원문: "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고"
 
-**미증명** (no_facts): 2008년 임금협정이 정한 1일 소정근로시간의 수가 대법원 판결문에 없다(원심 대전지법 2020나103656에는 1일 6시간으로 적혀 있다). priorDayMin·assertedDayMin을 적을 수 없다.
+**미증명** (other): 순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축의 효력은 같은 상고이유(s12, s13)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 또 피고는 2008년 임금협정의 소정근로시간 합의도 무효라고 다투었다(a33, a40~a42). priorDayMin은 유효한 종전 정함만 적고 그 효력을 다퉜으면 적지 않는 필드여서, 원심이 유효하다고 판단한 1일 6시간(b16)을 사실로 옮기지 않았다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b46] 원문: "2008년 임금협정 상의 소정근로시간인 1일 6시간을 곱하여"
+  상급심이 수긍함: [s13] "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고" -/
+  f1 : w.assertedDayMin = some 360
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -125,10 +156,11 @@ structure Assessments (w : World) : Prop where
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    assertedDayMin := some 360
     sham := True }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base, ClauseVoid]
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl⟩, ⟨Or.inl trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

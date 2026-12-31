@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.TortLimitation.Rules
 # 대법원 2008-01-18 선고 2005다65579 (손해배상(기))
 
 원문: precedent-kr `민사/대법원/대법원_2008-01-18_2005다65579.md` (sha256 `6ec1bf192149cf81…`).
+원심: 서울고등법원 2005-10-14 선고 2005나1096, precedent-kr `민사/하급심/서울고등법원_2005-10-14_2005나1096.md` (sha256 `e6bb8565dd228ac1…`).
 문장 대장: `docs/tort766/ledger/2005다65579.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -57,22 +58,29 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s23] 원문: "피고 2, 피고 3, 피고 5의 주장을 배척한 것은 정당하고"
-
-**미증명** (no_facts): not_short_of_basis로 증명하려면 피고 2, 3, 5에 대한 청구가 상법 제401조에 기한 것(w.basis = .directorThirdParty)이라는 인정사실 구절이 필요하다. 상법 제401조를 말하는 곳은 법리 문장(s22)과 s23 가운데 피고들의 주장을 소개한 구절뿐이어서(당사자 주장은 전제가 될 수 없다) 청구원인을 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "이 사건 소 제기일임이 기록상 명백한 2002. 12. 7." -/
   f1 : w.claimDate = some 20021207
+  /-- [원심 서울고등법원 2005-10-14 선고 2005나1096 · a168] 원문: "상법 제401조 제1항에 기한 것임은 앞서 본 바와 같은바"
+  상급심이 수긍함: [s23] "원심이 같은 취지에서 상법 제401조에 기한 이사의 제3자에 대한 손해배상책임은 민법 제766조 제1항의 단기소멸시효가 적용되어야 한다는 피고 2, 피고 3, 피고 5의 주장을 배척한 것은 정당하고" -/
+  f2 : w.basis = .directorThirdParty
+
+theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
+  exact not_short_of_basis w (by simp [hf.f2])
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    basis := .directorThirdParty
     claimDate := some 20021207 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

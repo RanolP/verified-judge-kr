@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Lease.Rules
 # 대법원 2010-06-10 선고 2009다101275 (배당이의)
 
 원문: precedent-kr `민사/대법원/대법원_2010-06-10_2009다101275.md` (sha256 `f4f900682a47c870…`).
+원심: 대전고등법원 2009-11-20 선고 2009나2024, precedent-kr `민사/하급심/대전고등법원_2009-11-20_2009나2024.md` (sha256 `161690566ed6bc17…`).
 문장 대장: `docs/lease3/ledger/2009다101275.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -63,11 +64,9 @@ namespace I2
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s12] 원문: "위 2005. 3. 21.을 기준으로 3,000만 원 이하의 임차인 중 1,200만 원을 소액임차인으로서 우선하여 변제받을 수 있다고 판단한 것은 위 법리에 따른 것으로 정당하고"
-
-**미증명** (no_facts): SmallTenant에는 보증금 액수가 필요한데 판결문에는 판시 원고들의 보증금을 말하는 사실 구절이 없다('3,000만 원 이하의 임차인'은 기준을 말한 것이다). 임대차계약 체결을 말하는 사실 구절도 없다. 경매신청 등기 전 대항요건 구비(SmallTiming)와 기준 금액(2005. 3. 21. 담보물권, 천안시: 3,000만 원 이하)은 부분 증명했다. 우선변제받는 금액(1,200만 원)과 대지 환가대금 제외는 규칙 밖이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "이 사건 태영아파트에 관한 피고 명의의 근저당권 설정일인 2005. 3. 21." -/
   f1 : w.rival = .secured
@@ -77,17 +76,17 @@ structure Findings (w : World) : Prop where
   f3 : w.site = some .other
   /-- [s12] 원문: "이 사건 태영아파트" -/
   f4 : w.premises = .dwelling
+  /-- [원심 대전고등법원 2009-11-20 선고 2009나2024 · a121] 원문: "각 해당 아파트에 관하여 임대차보증금 1,300만 원으로 하는 각 임대차계약을 체결하고"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실)로 인정했고, 피고의 상고이유는 소액임차인 범위의 기준 시점, 임차권 양도·전대의 적법성을 다투었을 뿐 최초 임차인의 임대차계약과 보증금은 다투지 않았다. 대법원은 상고를 기각했다. -/
+  f5 : w.leased = true
+  /-- [원심 대전고등법원 2009-11-20 선고 2009나2024 · a121] 원문: "임대차보증금 1,300만 원으로 하는 각 임대차계약을 체결하고"
+  상급심에서 파기·배척되지 않음: 원심이 기초사실(다툼 없는 사실)로 인정했고, 피고의 상고이유는 소액임차인 범위의 기준 시점, 임차권 양도·전대의 적법성을 다투었을 뿐 최초 임차인의 임대차계약과 보증금은 다투지 않았다. 대법원은 상고를 기각했다. -/
+  f6 : w.deposit = some 13000000
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "이 사건 태영아파트에 대한 경매신청의 등기 전부터 배당요구의 종기까지 대항요건을 유지한" -/
-  a1 : AuctionTimely w
+theorem holding (w : World) (hf : Findings w) : SmallTenant w := by
+  exact smallTenant_intro w 20050321 .other 13000000 30000000 hf.f1 hf.f2 (locIs_plain w .other .other hf.f3 rfl) hf.f6 (by decide) rfl (by decide)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : SmallTiming w ∧ LocIs w .other ∧ limitAt 20050321 .other = some 30000000 := by
-  exact ⟨Or.inl ha.a1, locIs_plain w .other .other hf.f3 rfl, by decide⟩
-
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -95,17 +94,10 @@ def model : World :=
     rival := .secured
     rivalDate := some 20050321
     site := some .other
-    delivered := some 20050101
-    registered := some 20050101
-    auctionReg := some 20060101 }
+    deposit := some 13000000 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact ⟨20060101, 20050101, rfl, by decide, 20050101, 20050101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

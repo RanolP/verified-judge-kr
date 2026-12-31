@@ -4,6 +4,8 @@ import VerifiedJudgeKr.Civil.RehabFiling.Rules
 # 대법원 2019-03-14 선고 2018다281159 (채무부존재확인)
 
 원문: precedent-kr `민사/대법원/대법원_2019-03-14_2018다281159.md` (sha256 `8f9f8a35e9d60831…`).
+원심: 서울고등법원 2018-10-05 선고 2018나2021492, precedent-kr `민사/하급심/서울고등법원_2018-10-05_2018나2021492.md` (sha256 `6bf44251ce2d25a3…`).
+제1심: 서울중앙지방법원 2018-04-04 선고 2016가합534601, precedent-kr `민사/하급심/서울중앙지방법원_2018-04-04_2016가합534601.md` (sha256 `45d8c1c01986a9f5…`).
 문장 대장: `docs/rehab152/ledger/2018다281159.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -21,11 +23,9 @@ namespace I1
 
 법원의 결론: 인가결정으로 실권(면책)되었다
 [s21] 원문: "위 면책된 회생채권의 존부나 효력이 다투어지고"
-
-**미증명** (no_facts): 신고기간 안에 신고하지 않았다고만 하여(s17) 그 뒤 심리 관계인집회가 끝나기 전까지 추완신고도 없었다는 구절이 없다. 인가결정이 있었고, 개시 전에 완료한 공사의 하자로 인한 채권이어서 회생채권이라는 것까지만 증명된다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "2017. 1. 26. 원고에 대한 회생절차가 개시되고" -/
   f1 : w.commence = some 20170126
@@ -41,15 +41,20 @@ structure Findings (w : World) : Prop where
   f6 : w.terminatedOn = some 20180524
   /-- [s14] 원문: "원고는 2013. 6. 30.경 이 사건 공사를 완료하였는데" -/
   f7 : ∃ d, w.causeOn = some d ∧ d < 20170126
+  /-- [제1심 서울중앙지방법원 2018-04-04 선고 2016가합534601 · b27] 원문: "피고가 회생채권에 해당하는 위 각 손해배상채권을 회생채권으로 신고하지 않았고, 그 채권이 회생채권자목록에 기재되지 않은 상태로 회생계획인가결정이 내려진 사실"
+  상급심에서 파기·배척되지 않음: 제1심이 인정사실(b14)을 받아 적은 문장이고 원심이 고치지 않고 인용했다(a11, 고친 곳은 라항과 확인의 이익뿐이다). 대법원도 신고기간 내 미신고와 목록에 없는 채 인가된 사실을 적고(s17) 면책을 전제로 판단했다(s21). -/
+  f8 : w.filed = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.filedOn = none
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.confirmed = some true ∧ Rehab118 w ∧ w.listed = some false := by
+theorem holding (w : World) (hf : Findings w) : ForfeitBase w := by
   obtain ⟨d, hd, hlt⟩ := hf.f7
-  refine ⟨hf.f2, ?_, hf.f5⟩
-  simp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]
-  exact Or.inl hlt
+  refine ⟨hf.f2, ?_, Or.inr hf.f5, Or.inl ?_⟩
+  · simp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]
+    exact Or.inl hlt
+  · simp only [NotFiled, hf.f9, hf.f8]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -60,10 +65,11 @@ def model : World :=
     causeOn := some 20130630
     filedInPeriod := some false
     listed := some false
-    terminatedOn := some 20180524 }
+    terminatedOn := some 20180524
+    filed := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

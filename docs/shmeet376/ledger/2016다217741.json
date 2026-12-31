@@ -226,24 +226,26 @@
      "src": "s19",
      "quote": "2014. 8. 18. 이사 4명 선임안건 등을 결의하기 위하여",
      "prop": "w.meetingDate = some 20140818"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "소외 1만이 집중투표의 방법으로 투표하였다",
+     "prop": "w.statutoryQuorum = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "charter_quorum"
    ],
-   "model": "charterAttend := some (1, 2)\nmatter := some .directorElection\nmeetingDate := some 20140818",
-   "note": "f2는 주주 전원이 참석했다는 사실을 \"총수·의결권 없는 주식·출석 의결권의 수가 얼마이든 의결권 있는 주식이 모두 출석했다\"로 옮긴 것이다. 투표하지 않은 6인도 회의장 안에 있었으므로(s21) 출석이다. 소집권한(제386조)과 신의칙은 이 영역이 아니고, 토론권 침해·현저한 불공정(s31)은 증거가 부족하다는 원심 판단에 판단누락이 없다고만 했으므로 쟁점으로 넣지 않았다.",
-   "status": "unproved",
-   "unproved_kind": "no_facts",
-   "unproved_reason": "발행주식총수, 출석 의결권 수, 집중투표에서의 찬성 수를 말하는 구절이 없어 법정 정족수까지 포함한 ¬ QuorumFail은 증명하지 못한다. 다투어진 정관의 의사정족수를 채운 것은 주주 전원 참석에서 부분 증명했다.",
-   "partial": {
-    "goal": "∀ t e p, w.total = some t → w.nonvoting = some e → w.present = some p → CharterAttendMet w (t - e) p",
-    "proof": "intro t e p ht he hp a b hab\nrw [hf.f1] at hab\ncases hab\nhave h := hf.f2 t e p ht he hp\nomega"
-   },
+   "model": "charterAttend := some (1, 2)\nmatter := some .directorElection\nmeetingDate := some 20140818\nstatutoryQuorum := some false",
+   "note": "f2는 주주 전원이 참석했다는 사실을 \"총수·의결권 없는 주식·출석 의결권의 수가 얼마이든 의결권 있는 주식이 모두 출석했다\"로 옮긴 것이다. 투표하지 않은 6인도 회의장 안에 있었으므로(s21) 출석이다. 소집권한(제386조)과 신의칙은 이 영역이 아니고, 토론권 침해·현저한 불공정(s31)은 증거가 부족하다는 원심 판단에 판단누락이 없다고만 했으므로 쟁점으로 넣지 않았다. 이사 선임을 집중투표(제382조의2)로 했다는 사실(s21)을 statutoryQuorum = some false로 옮겼다. 그 필드의 뜻이 집중투표처럼 법정 요건을 낮추는 사정이 없다는 것이기 때문이다. 그래서 ¬ QuorumFail의 법정 정족수 부분은 \"그대로 적용되지 않는다\"는 것일 뿐 채웠다는 것이 아니다. 이 판결이 정한 정관의 의사정족수 충족은 주주 전원 참석(f2)에서 나온다. 새 사실은 대법원 판결문에 있어 하급심 문장은 쓰지 않았다(원심도 발행주식총수 54,000주와 집중투표 실시를 인정했다).",
+   "status": "proved",
    "same_case_doctrine": [
     "charter_quorum"
-   ]
+   ],
+   "goal": "¬ QuorumFail w",
+   "proof": "rintro (⟨_, _, _, _, _, _, _, _, _, _, _, _, hs, _⟩ | ⟨_, _, t, e, p, ht, he, hp, hn⟩)\n· rw [hf.f5] at hs\n  cases hs\n· refine hn ?_\n  intro a b hab\n  rw [hf.f1] at hab\n  cases hab\n  have h := hf.f2 t e p ht he hp\n  omega"
   }
  ]
 }

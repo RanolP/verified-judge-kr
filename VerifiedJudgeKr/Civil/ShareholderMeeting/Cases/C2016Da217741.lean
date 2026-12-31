@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s24] 원문: "피고 정관 제22조에 규정된 의사정족수는 충족되었다"
 
-**미증명** (no_facts): 발행주식총수, 출석 의결권 수, 집중투표에서의 찬성 수를 말하는 구절이 없어 법정 정족수까지 포함한 ¬ QuorumFail은 증명하지 못한다. 다투어진 정관의 의사정족수를 채운 것은 주주 전원 참석에서 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: charter_quorum
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "발행주식총수의 과반수에 해당하는 주식을 가진 주주의 출석을 요구하는 피고 정관 제22조의 의사정족수 규정" -/
   f1 : w.charterAttend = some (1, 2)
@@ -35,26 +35,32 @@ structure Findings (w : World) : Prop where
   f3 : w.matter = some .directorElection
   /-- [s19] 원문: "2014. 8. 18. 이사 4명 선임안건 등을 결의하기 위하여" -/
   f4 : w.meetingDate = some 20140818
+  /-- [s21] 원문: "소외 1만이 집중투표의 방법으로 투표하였다" -/
+  f5 : w.statutoryQuorum = some false
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ∀ t e p, w.total = some t → w.nonvoting = some e → w.present = some p → CharterAttendMet w (t - e) p := by
-  intro t e p ht he hp a b hab
-  rw [hf.f1] at hab
-  cases hab
-  have h := hf.f2 t e p ht he hp
-  omega
+theorem holding (w : World) (hf : Findings w) : ¬ QuorumFail w := by
+  rintro (⟨_, _, _, _, _, _, _, _, _, _, _, _, hs, _⟩ | ⟨_, _, t, e, p, ht, he, hp, hn⟩)
+  · rw [hf.f5] at hs
+    cases hs
+  · refine hn ?_
+    intro a b hab
+    rw [hf.f1] at hab
+    cases hab
+    have h := hf.f2 t e p ht he hp
+    omega
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     charterAttend := some (1, 2)
     matter := some .directorElection
-    meetingDate := some 20140818 }
+    meetingDate := some 20140818
+    statutoryQuorum := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

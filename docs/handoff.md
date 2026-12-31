@@ -9,6 +9,7 @@
   - 영역마다 남은 일과 사람이 정할 문제는 `docs/<영역>/`의 `followup.md`, `rules_notes.md`, `ledger_gaps.txt` 가운데 있는 파일을 본다.
   - `docs/results.md`의 조문 커버리지(127개 조문)는 이 29개를 세지 않았다.
   - `VerifiedJudgeKr/Admin/AppealPeriod/Tests.lean`은 어느 파일도 import하지 않아 `lake build`가 확인하지 않는다.
+- **하급심 보강(2027-01-01)**: 지금 precedent-kr에 원심이 있는 사실 부족 299쟁점을 다시 보아 49건을 새로 증명했다(판단 전제 없음 37). 목록과 미증명 까닭은 `docs/lower_court_2027-01.md`.
 - 2026-12-23 세션(브랜치 `claude/sweet-heisenberg-fr52pz`): 판례 theorem을 "판결문 문장 → 명제 → theorem" 구조로 바꾸기 시작했다. 사용자 결정: (1) 모든 문장을 대장에 남기고 쟁점에 쓰이는 문장만 Lean 명제로, (2) 판례 법리는 법령 규칙과 따로 표시하고 같은 판결의 법리로 증명한 경우를 따로 셈, (3) 조문 원문 대신 참조만, (4) 영역 이전이 끝나면 이전 판례 파일·TSV 삭제, (5) 다중 에이전트, (6) cit52 뒤 멈춰 확인.
 - **나머지 60개 영역 이전(2026-12-23 사용자 지시, 2026-12-25 완료)**: cit52와 같은 구조·기준으로 모든 영역을 옮겼다. 당시 지시는 "숫자·날짜 영역부터, 머지하지 않는다(PR #8)"였고, PR #8은 그 뒤 main에 머지됐다.
   - 진행 상황은 `docs/ledger_progress.md`(영역·세트별 쟁점, 옛 재현, 증명됨, 판단 전제 없이, 판단 전제 수, 미증명, 상태)에 있다. `python3 scripts/ledger/progress.py`로 다시 만든다.
