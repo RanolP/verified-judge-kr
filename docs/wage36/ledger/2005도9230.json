@@ -1022,7 +1022,7 @@
    "model": "endKind := some .retire\nendDate := some 20030430\npaidWithin14 := some false\nrole := some .owner\nworker := True\nowed := True",
    "note": "옛 추출과 결론(lawful)은 같다. 원심(a)이 파기자판하며 적은 범죄사실이 퇴직(f2)·퇴직일(f3)·14일 이내 미지급(f4)과 근로자(a2)·사용자(a3)·임금 및 퇴직금(a4)을 채웠고, 대법원은 s13에서 '원심 판시 범죄사실을 유죄로 인정한 것은 정당하다'고 했다. 세계는 범죄사실 1항에 이름이 나온 근로자(공소외 30)를 대표로 옮긴 것이다. 피고인은 등기된 대표이사가 아니라 '실제 경영자'라서 role로 옮기지 않고 '사용자인바'라는 판단을 Employer w로 받았다(다투어지지 않았다). 책임조각의 배척을 변제노력이 없었다는 평가(a1)에서 끌어낸 증명은 다툰 점을 되풀이하는 순환이라 독립 검토에서 내렸다. 모델의 role := some .owner는 가정이 모순되지 않음을 보이는 값일 뿐이다. 원심이 공소기각한 25명(처벌불원)은 이 쟁점에 들지 않는다.",
    "same_case_doctrine": [],
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "unproved_kind": "other",
    "unproved_reason": "순환: 상고심에서 다툰 것은 책임조각(임금 지급을 위해 최선의 노력을 다했는데도 피할 수 없었는지) 하나다(s13, s14, a44). 그 배척을 증명하려면 바로 그 평가의 부정(¬ bestEfforts)을 전제로 받아야 하고, s12의 '변제노력이 있었다거나 변제계획이 제시된 바 없고'를 옮길 원자 사실 필드가 없다. 다투지 않은 본문 요건은 원심 범죄사실로 서지만(근로자·사용자·지급의무는 판단 전제) 결론을 가르는 점이 아니어서, 사실에서 나오는 퇴직과 14일 이내 미지급만 부분 증명했다.",
    "partial": {

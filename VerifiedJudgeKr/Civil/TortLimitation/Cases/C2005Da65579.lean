@@ -31,21 +31,24 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "2002. 12. 7.로부터 역산하여 3년이 되는 1999. 12. 7. 이전에 피고 1, 피고 4가 대우자동차의 제26기 재무제표에 대한 분식회계에 가담한 사실을 원고가 알았다고 볼 자료가 없다고 판단하여" -/
-  a1 : ∀ k, w.knewOn k → 19991207 ≤ k
+  /-- [s25] 원문: "1999. 12. 7. 이전에 피고 1, 피고 4가 대우자동차의 제26기 재무제표에 대한 분식회계에 가담한 사실을 원고가 알았다고 볼 자료가 없다고 판단하여" -/
+  a1 : ∀ d, w.knewWrongdoer d → 19991207 ≤ d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 20021207 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortInTime w := by
+  refine ⟨20021207, hf.f1, not_done_of_unknown (n := 19991207) (fun e he => ?_) (by decide)⟩
+  exact .wrongdoerUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimDate := some 20021207 }
+    claimDate := some 20021207
+    knewWrongdoer := fun d => 20000918 ≤ d }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨rfl⟩, ⟨fun d hd => ?_⟩⟩
+  exact Nat.le_trans (by decide) hd
 
 #assert_no_extra_axioms consistent
 

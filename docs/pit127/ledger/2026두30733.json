@@ -191,7 +191,10 @@
    "model": "accountingSurplusCapitalized := true\nbonusSharesIssued := true",
    "same_case_doctrine": [
     "accounting_surplus"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

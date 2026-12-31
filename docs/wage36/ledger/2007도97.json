@@ -170,8 +170,9 @@
     {
      "name": "a1",
      "src": "s16",
-     "quote": "퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다고 할 것이고",
-     "prop": "w.disputable"
+     "quote": "퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다",
+     "prop": "w.believedNoDuty",
+     "disputed": true
     },
     {
      "name": "a2",
@@ -182,13 +183,18 @@
    ],
    "goal": "Exempt w",
    "doctrines_used": [
-    "dispute_ground"
+    "no_intent_or_blame"
    ],
    "status": "proved",
-   "proof": "exact exempt_of_noIntent w ha.a1",
-   "model": "endKind := some .retire\ndisputable := True\nworker := True",
-   "note": "법원은 s9의 법리(지급의무의 존부에 다툴 만한 근거가 있으면 고의를 인정하기 어렵다)를 든 뒤 '퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다'고 한 원심 판단을 수긍했다. 이 구절을 다툴 만한 근거가 있다는 판단(disputable)으로 옮겼다. 글자가 '다툴 만한 근거'와 같지는 않다는 점을 검토자가 본다. '따로 퇴직금을 지급할 것을 기대할 수 없다'(s17)는 기대가능성 판단은 Excused(성의와 노력을 다함 + 불가피한 사정)의 어휘와 맞지 않아 옮기지 않았다. s12~s15의 사실은 '…사실이 없다면'이라는 꼴로 적힌 원심 인정사실의 요약이다.",
-   "same_case_doctrine": []
+   "proof": "exact exempt_of_noIntent w (Or.inr (Or.inl ha.a1))",
+   "model": "endKind := some .retire\nbelievedNoDuty := True\nworker := True",
+   "note": "원심은 '퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다'고 했고 대법원이 수긍했다. 전에는 이것을 '다툴 만한 근거가 있다'(disputable)로 옮겼는데 구절과 말이 달라, 구절 그대로의 판단(believedNoDuty)으로 바꾸고 이 판결이 먼저 든 98도1260의 법리(고의가 없거나 비난할 수 없으면 죄가 되지 않는다)로 끌어냈다(2027-01). '따로 퇴직금을 지급할 것을 기대할 수 없다'(s17)는 판단은 Excused(성의와 노력을 다함 + 불가피한 사정)의 어휘와 맞지 않아 옮기지 않았다. s12~s15의 사실에서 이 판단을 끌어내는 규칙은 없다.",
+   "same_case_doctrine": [
+    "no_intent_or_blame"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -89,9 +89,11 @@ namespace I2
 
 법원의 결론: 과세관청이 쓴 기준을 받아들이지 않았다(처분이 그 범위에서 위법하다)
 [s13] 원문: "이 경우에는 위 확정신고기간 경과 후에 실지의 양도가액이 확인되었다 하더라도 실지거래가액으로 양도차익을 계산할 수 없고 기준시가에 의하여 양도차익을 계산하여야 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: false_doc
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.transferDate = none
@@ -109,14 +111,11 @@ structure Findings (w : World) : Prop where
   f7 : w.asset = .realty
   /-- [s13] 원문: "양도차익예정신고를 하면서 취득시와 양도시의 실지거래가액에 관한 증빙서류를 제출한 바는 있으나" -/
   f8 : w.docsByFinalDeadline = true
+  /-- [s13] 원문: "그 중 양도가액에 관한 증빙서류는 허위로 작성된 것이어서" -/
+  f9 : w.saleDoc = some .falseContent
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "그 중 양도가액에 관한 증빙서류는 허위로 작성된 것이어서 이것으로서는 실지의 양도가액을 확인할 수 없다는 것이고 그외 원고가 과세표준확정신고시까지 실지의 양도가액을 확인할 수 있는 증빙서류를 제출하였다는 자료는 기록상 보이지 아니하므로" -/
-  a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ FilingGround w := by
+  refine not_filing_of_unprovable w ?_ (.saleDoc _ hf.f9)
   intro h
   have h2 := h.2
   simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h2
@@ -128,10 +127,11 @@ def model : World :=
   { World.base with
     lawBefore := some 4281
     decreeBefore := some 12767
-    docsByFinalDeadline := true }
+    docsByFinalDeadline := true
+    saleDoc := some .falseContent }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

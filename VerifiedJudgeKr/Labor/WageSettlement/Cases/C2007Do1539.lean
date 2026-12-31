@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.owed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inl ha.a1)
 
 #assert_no_extra_axioms holding
 

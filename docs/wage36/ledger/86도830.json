@@ -129,22 +129,41 @@
     {
      "name": "f4",
      "src": "s10",
-     "quote": "회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된 이상 그 회사의 대표이사인 피고인은 정리절차개시이후에 퇴직한 근로자에 대하여",
+     "quote": "피고인은 정리절차개시이후에 퇴직한 근로자에 대하여",
      "prop": "w.endAfterAuthLost = true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "회사가 회사정리법에 의한 정리절차개시결정을 받게 됨에 따라",
+     "prop": "w.authEvent = some .reorganization"
     }
    ],
    "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
-    "left_before_retirement"
+    "left_before_retirement",
+    "loss_by_law"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nexact exempt_of_lostAuthority w (Or.inl hf.f4)",
-   "model": "role := some .corpRep\nendKind := some .retire\nendAfterAuthLost := true",
-   "note": "법원(원심 판단을 수긍)은 정리절차개시결정으로 경영·재산 관리처분 권한이 관리인에게 전속하게 되어 대표이사인 피고인이 그 뒤 퇴직한 근로자에 대하여 제30조의 사용자가 아니라고 했다. 규칙은 대표이사를 지위만으로 사업경영담당자로 보므로(97도813) ¬ Offense w(사용자 아님)로는 끌어낼 수 없고, 같은 법리를 옮긴 LostAuthority(지급권한을 잃은 뒤 퇴직, 법리 left_before_retirement의 출처가 이 판결)로 Exempt w를 증명했다. 법원의 표현(사용자 불해당)과 증명의 경로(지급권한 상실)가 다르다. 정리절차개시결정일과 퇴직일은 판결문에 없다. 출처 문장 s8·s10은 원심 판단을 소개한 문장이고 대법원이 s12에서 수긍했다.",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nexact exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inl hf.f4⟩",
+   "model": "role := some .corpRep\nendKind := some .retire\nendAfterAuthLost := true\nauthEvent := some .reorganization",
+   "note": "법원(원심 판단을 수긍)은 정리절차개시결정으로 경영·재산 관리처분 권한이 관리인에게 전속하게 되어 대표이사인 피고인이 그 뒤 퇴직한 근로자에 대하여 제30조의 사용자가 아니라고 했다. 규칙은 대표이사를 지위만으로 사업경영담당자로 보므로(97도813) ¬ Offense w(사용자 아님)로는 끌어낼 수 없고, 같은 법리를 옮긴 LostAuthority(지급권한을 잃은 뒤 퇴직, 법리 left_before_retirement의 출처가 이 판결)로 Exempt w를 증명했다. 법원의 표현(사용자 불해당)과 증명의 경로(지급권한 상실)가 다르다. 정리절차개시결정일과 퇴직일은 판결문에 없다. 출처 문장 s8·s10은 원심 판단을 소개한 문장이고 대법원이 s12에서 수긍했다. [2027-01] 전에는 \"지급권한을 잃은 뒤 퇴직\"을 한 사실로 받아 다툰 점(개시결정으로 대표이사가 의무를 벗는가)이 사실에 들어 있었다. 이제 개시결정과 그 뒤 퇴직만 사실로 받고 권한 상실은 구 회사정리법 제53조와 법리로 끌어낸다. 같은 결론의 다른 판결 89도426이 있다.",
    "same_case_doctrine": [
-    "left_before_retirement"
-   ]
+    "left_before_retirement",
+    "loss_by_law"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "회사정리법",
+      "article": "제53조",
+      "quote": "위 법 제53조에 의하여 회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된",
+      "via": "86도830 s10"
+     }
+    ]
+   }
   }
  ]
 }

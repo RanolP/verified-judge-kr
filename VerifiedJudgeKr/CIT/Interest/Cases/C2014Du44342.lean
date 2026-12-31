@@ -32,11 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "순차적으로 매매용부동산(이하 ‘이 사건 토지’라 한다)을 취득하여 보유하다가" -/
   f2 : w.tradingProperty = true
   /-- [s29] 원문: "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할을 하여 주식회사 부영주택(이하 ‘부영주택’이라 한다)을 설립한 다음, 이 사건 토지를 회사분할을 원인으로 부영주택에 이전" -/
-  f3 : w.disposed = some 20091230
+  f3 : w.splitOffOn = some 20091230
 
 theorem holding (w : World) (hf : Findings w) : ¬ WholeHoldingCounted w := by
   rintro ⟨_, _, h⟩
-  exact h ⟨hf.f1, hf.f2, 20091230, hf.f3⟩
+  exact h ⟨hf.f1, hf.f2, Or.inr ⟨20091230, hf.f3⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +45,7 @@ def model : World :=
   { World.base with
     realtyDealer := true
     tradingProperty := true
-    disposed := some 20091230 }
+    splitOffOn := some 20091230 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

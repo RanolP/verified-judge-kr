@@ -142,22 +142,35 @@
      "name": "a1",
      "src": "s8",
      "quote": "특수관계 있는 자인 사실",
-     "prop": "w.relatedFound"
+     "prop": "w.relatedFound",
+     "disputed": false
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "합리적인 경제인이 취할 정상적인 거래가액이라고는 도저히 볼 수 없다",
+     "prop": "¬ w.rational",
+     "note": "원심 판단. 수긍: s9",
+     "disputed": true
     }
    ],
    "doctrines_used": [
-    "appraisal_market"
+    "appraisal_market",
+    "no_purpose_needed"
    ],
-   "model": "basis := .art55\nactDate := some 19860623\ndeal := .sale\nprice := 81600000\nincome := .transfer\nappraisals := [509544000]\nasset := .realEstate\nrelatedFound := True",
+   "model": "basis := .art55\nactDate := some 19860623\ndeal := .sale\nprice := 81600000\nincome := .transfer\nappraisals := [509544000]\nasset := .realEstate\nrelatedFound := True\nrational := False",
    "conclusion": {
     "src": "s9",
     "quote": "부당행위계산에 해당한다고 본 원심의 판단은 정당"
    },
-   "note": "지상에 회사 건물이 있는 사정에 관한 원심의 합리성 평가는 담지 않음(영의 저가양도 정의로 증명).",
+   "note": "지상에 회사 건물이 있는 사정은 합리성 판단(a2)에 들어 있다.",
    "status": "proved",
    "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩\nsimp only [TypeMet, hf.f1, hf.f3]\nexact ⟨509544000, .appraisal 509544000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, ha.a2⟩\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩\nsimp only [TypeMet, hf.f1, hf.f3]\nexact ⟨509544000, .appraisal 509544000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

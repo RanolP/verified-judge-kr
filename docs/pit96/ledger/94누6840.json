@@ -165,10 +165,16 @@
    ],
    "status": "proved",
    "model": "exchange := true\nexchangeAppraised := some false",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "plain_exchange"
+   ],
    "goal": "¬ CeilingDue w",
    "note": "단순한 교환이면 실지양도가액을 확인할 수 없다는 법리는 92누14472(s15가 참조), 96누860, 98두19841에도 있다. 기준시가 과세 자체의 적법(Lawful w)은 양도일이 없어 세우지 않았다.",
-   "proof": "exact fun h => h.2 ⟨hf.f2, hf.f3⟩"
+   "proof": "rintro (⟨_, h⟩ | ⟨_, h, _⟩) <;> exact h ⟨hf.f2, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16이 물리친 논지는 기준시가에 의한 양도차익이 실지양도가액에 훨씬 미달하는지 심리하지 않았다는 것(양도차익의 범위) 하나뿐이다."
+   }
   }
  ]
 }

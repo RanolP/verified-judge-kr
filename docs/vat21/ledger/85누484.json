@@ -162,7 +162,10 @@
    ],
    "same_case_doctrine": [
     "pe_direct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

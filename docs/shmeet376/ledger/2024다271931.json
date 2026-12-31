@@ -196,11 +196,13 @@
     "one_person",
     "whole_meeting"
    ],
-   "assessments": [],
    "model": "held := some false\nallAgreed := some false\nsoleShareholder := some false",
    "same_case_doctrine": [
     "one_person"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2024다271931-2",

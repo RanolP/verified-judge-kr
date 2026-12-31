@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: tax_after_accusation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "조세범칙행위에 대하여 통고처분(이하 ‘이 사건 통고처분’이라 한다)을 한 사실" -/
   f1 : w.prior = some .taxNotice
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.noticeAfterAccusation = some true
   /-- [s11] 원문: "이 사건 통고처분에서 정한 기한 내에 그 벌금상당액을 납부한 사실" -/
   f3 : w.noticePaid = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.specialCircumstance = none
 
 theorem holding (w : World) (hf : Findings w) : ¬ FinalBar w := by
-  exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1, hf.f2])
+  exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1, hf.f2, hf.f4])
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +49,7 @@ def model : World :=
     noticePaid := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

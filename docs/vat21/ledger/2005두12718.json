@@ -95,7 +95,7 @@
    "court_conclusion": "notZero",
    "conclusion": {
     "src": "s12",
-    "quote": "영세율 적용대상이라는 원심의 판단은 영세율 적용대상에 관한 위 각 구 부가가치세법 시행령 규정의 해석적용에 관한 법리오해로 판결에 영향을 미친 위법이 있고"
+    "quote": "이 사건 거래가 구 부가가치세법 시행령 제26조 제1항 제1호에서 정한 영세율 적용대상이라는 원심의 판단은 영세율 적용대상에 관한 위 각 구 부가가치세법 시행령 규정의 해석적용에 관한 법리오해로 판결에 영향을 미친 위법이 있고"
    },
    "findings": [
     {
@@ -116,11 +116,17 @@
    "goal": "¬ ForeignEarning w",
    "proof": "intro h\nhave h2 := h.2.1\nsimp [ReceiptByBank, hf.f1, hf.f2] at h2",
    "doctrines_used": [
-    "strict_payment"
+    "strict_payment",
+    "offset_not_receipt"
    ],
    "same_case_doctrine": [
+    "offset_not_receipt",
     "strict_payment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원이 판단한 것은 이 사건 거래가 시행령 제26조 제1항 제1호의 영세율 적용대상인지뿐이고, 원심이 근거로 든 것도 그 조항뿐이다(s7, s10, s12)."
+   }
   }
  ]
 }

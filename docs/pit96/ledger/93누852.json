@@ -143,7 +143,11 @@
     "std_despite_spec"
    ],
    "goal": "StdDespiteSpec w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nexact ⟨⟨hS, by simp [Dec1996Off, hf.f4]⟩, by simp only [DecHas, Has, hd]; omega, hf.f3, hf.f5⟩"
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nexact ⟨⟨hS, by simp [Dec1996Off, hf.f4]⟩, by simp only [DecHas, Has, hd]; omega, hf.f3, hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11·s12의 결론은 실지 양도차익이 기준시가 양도차익에 못 미치면 과세관청이 실지거래가액 적용대상에서 제외할 수 있는데 이를 달리 본 원심이 법리를 오해했다는 데까지이고, 처분이 적법하다고 맺지 않고 환송했다."
+   }
   }
  ]
 }

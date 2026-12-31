@@ -25,25 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: admin_restriction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1990.1.22.부터 같은 해 7.18.까지 사이에 전후 4회에 걸쳐" -/
   f1 : w.acquired = some 19900718
   /-- [s9] 원문: "경기도지사가 1990.11.10. 도시기반시설확충으로" -/
   f2 : w.restrictedFrom = some 19901110
-  /-- [s9] 원문: "1993.10.29. 원고가 신청한 공동주택사업계획승인 신청에 대하여도 위와 같은 사유로 반려" -/
+  /-- [s9] 원문: "경기도지사가 1990.11.10. 도시기반시설확충으로 도민의 주거생활안정을 도모한다는 목적으로 공동주택사업계획승인기준을 마련하여 각 시.군에 시달" -/
   f3 : w.restriction = some .administrative
   /-- [s9] 원문: "1992사업연도에 있어서는" -/
   f4 : w.fiscalYear = some 1992
+  /-- [s9] 원문: "이 사건 토지 10필을 주택건설용 토지로 각 취득" -/
+  f5 : w.boughtToBuild = true
+  /-- [s9] 원문: "1993.10.29. 원고가 신청한 공동주택사업계획승인 신청에 대하여도 위와 같은 사유로 반려한 바 있는 사실" -/
+  f6 : w.plannedBuildRefused = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.priorRestrictionUntil = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고가 위 화성군수로부터 이 사건 토지상에 공동주택건설사업승인을 받을 수 없게 되었다" -/
-  a1 : w.blocksPurpose
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ RealtyTarget w := by
+theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.1 ⟨by simp [hf.f3], ha.a1, 19900718, 19901110, 1992, hf.f1, hf.f2, hf.f4, by decide, by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
+  exact h.2.2.2.1 ⟨by simp [hf.f3], Or.inr ⟨hf.f5, hf.f6⟩, 19900718, 19901110, 1992, hf.f1, hf.f2, hf.f4, by decide, by simp [hf.f7], by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +55,11 @@ def model : World :=
     restrictedFrom := some 19901110
     restriction := some .administrative
     fiscalYear := some 1992
-    blocksPurpose := True }
+    boughtToBuild := true
+    plannedBuildRefused := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

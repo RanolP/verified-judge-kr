@@ -207,9 +207,7 @@
    "note": "파기환송이지만 다툰 점(주주 전원의 동의가 총회 결의를 갈음하는지)의 판단은 했으므로 pay_barred로 두었다. 1인회사가 아니라는 것은 지분(s9)에서 옮겼다.",
    "unproved_kind": "no_facts",
    "unproved_reason": "지급금이 직무집행의 대가라는 구절이 파기된 원심 판단을 소개하는 문장뿐이다.",
-   "same_case_doctrine": [
-    "pay_sole_owner"
-   ],
+   "same_case_doctrine": [],
    "partial": {
     "goal": "NoStatutoryBasis w ∧ w.soleShareholder = some false",
     "proof": "exact ⟨⟨Or.inl hf.f2, Or.inl hf.f3⟩, hf.f4⟩"

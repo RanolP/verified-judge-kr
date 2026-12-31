@@ -230,22 +230,42 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s23",
-     "quote": "당좌계좌에서 해당 기업어음의 액면액을 인출하여 어음금을 지급대행",
-     "prop": "w.basis = .paymentAgent"
+     "src": "s18",
+     "quote": "원고들은 기업어음 발행기업들과 당좌예금계약을 체결하고, 기업어음 발행기업들에게 기업어음용지를 교부한 지급은행들이다",
+     "prop": "w.basis = some .draweeBank"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "지급은행들은 당좌계좌의 잔액을 확인한 후 어음금을 인출하여 어음교환소의 전산 이체로 제시은행에 어음금을 지급한다",
+     "prop": "w.paidBy = some .plaintiff"
     }
    ],
    "assessments": [],
-   "goal": "¬ PayerOfIncome w",
+   "goal": "w.special ≠ some true → ¬ PayerOfIncome73 w",
    "doctrines_used": [
     "own_obligation"
    ],
    "status": "proved",
-   "proof": "intro h\nrcases h.2 with e | e <;> rw [hf.f1] at e <;> cases e",
-   "model": "basis := .paymentAgent",
+   "proof": "intro hs h\nrcases h with ⟨_, h | h⟩ | h\n· rw [hf.f1] at h; cases h\n· rw [hf.f1] at h; cases h\n· exact hs h",
+   "model": "paidBy := some .plaintiff\nbasis := some .draweeBank",
    "same_case_doctrine": [
     "own_obligation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23·s24가 판단한 것은 원고들이 제73조 제1항의 \"지급하는 자\"가 아니라는 것뿐이다(제73조 제5항은 -2). 목표 앞의 가정은 법리(s10)의 유보를 드러낸 것이고, 법원은 이 사건에 특별한 사정을 들지 않았다.",
+    "basis_law": [
+     {
+      "law": "어음법",
+      "article": "제78조 제1항",
+      "quote": "약속어음의 발행인은 환어음의 인수인과 같은 의무를 부담한다",
+      "file": "kr/어음법/법률.md",
+      "promulgation": "10198"
+     }
+    ]
+   },
+   "note": "어음금은 발행기업의 채무이고 원고들은 그 당좌계좌에서 내준 지급은행이라는 사실만 쓴다. \"지급대행하는 사실행위\"라는 원심의 평가(s23)는 전제로 쓰지 않는다."
   },
   {
    "id": "2017두48543-2",

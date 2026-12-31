@@ -276,7 +276,33 @@
    "proof": "simp only [Unlawful, hf.f6]\nhave hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f5⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f7]⟩\nexact Or.inr ⟨hB, .public hB (by simp [DecLacks, Lacks, hf.f1]) (Or.inr ⟨by simp [hf.f4], _, hf.f2⟩), ⟨_, hf.f2⟩, ⟨_, hf.f3⟩⟩",
    "model": "transferDate := some 19840223\ntransferPrice := some 157000000\nacqPrice := some 148500000\ntransferredTo := .corporation\nassessed := .mixed\nassessDate := some 19850322\nacqDate := some 19820411\ndocsByFinalDeadline := true",
    "note": "s29의 제3호(신고 사유) 판단은 '산정받을 수도 있다고 보여진다'는 덧붙임이어서 판단 전제로 받지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 그 자산의 양도당시의 기준시가에 의한다. 다만, 대통령령이 정하는 경우에는 그 자산의 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3576"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제1호",
+      "quote": "국가 지방자치단체 기타 법인과의 거래에 있어서 양도 또는 취득당시의 실지거래가액이 확인된 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제1항",
+      "quote": "제4항제1호 및 제2호의 경우로서 양도가액 또는 취득가액중 어느 하나의 실지거래가액을 확인할 수 없는 때에는 실지거래가액을 확인할 수 있는 것은 실지거래가액에 의하고 실지거래가액을 확인할 수 없는 다른 하나는 제115조제1항제1호다목의 규정에 의한 기준시가에 의하여 결정하여야 한다.",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     }
+    ]
+   }
   }
  ]
 }

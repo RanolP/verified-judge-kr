@@ -43,8 +43,9 @@ structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "포괄적 일죄의 하나인 영업범에 해당한다고 봄이 상당하다" -/
   a1 : w.relation = some .continuing
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointlyTriedParts w := by
-  exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointlyTriedParts w ∧ ¬ DoubleCharge w := by
+  have h : JointlyTriedParts w := ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩
+  exact ⟨h, not_double_of_joint w h⟩
 
 #assert_no_extra_axioms holding
 

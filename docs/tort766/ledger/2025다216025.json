@@ -124,13 +124,15 @@
    "assessments": [],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "art401_2_basis"
    ],
    "status": "proved",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
    "model": "basis := .other",
    "note": "결론은 옛 값(unlawful)과 같다. 판결문에 송금일, 안 날, 소 제기일이 없어 단기시효가 적용되지 않는다는 점(요건 목표 ¬ ShortLapsed w)만 증명했다. 대법원은 상법 제401조의2 제1항의 책임에 민법 제766조 제1항이 적용되지 않는다는 법리(s11, 2020다236848)를 들었는데, 규칙은 같은 내용을 2004다63354·2005다51471의 법리(not_tort_basis)로 담고 있다. 원심이 함께 든 공동불법행위 책임에 대한 시효 판단은 판결문에 없다. 검토에서 basis를 mandateBreach에서 other로 고쳤다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "art401_2_basis"
+   ]
   }
  ]
 }

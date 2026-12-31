@@ -36,8 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "실질적으로 소외 1이 그 주식 전부를 소유하고 있는" -/
   f4 : w.soleShareholder = some true
 
-theorem holding (w : World) (hf : Findings w) : Cured w := by
-  exact Or.inr ⟨⟨hf.f4, Or.inr ⟨_, hf.f1, by decide⟩⟩, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ∨ Cured w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨Or.inr ⟨⟨hf.f4, Or.inr ⟨_, hf.f1, by decide⟩⟩, hf.f3⟩, h⟩
 
 #assert_no_extra_axioms holding
 

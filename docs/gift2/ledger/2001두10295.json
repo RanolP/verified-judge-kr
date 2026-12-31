@@ -99,19 +99,37 @@
      "src": "s7",
      "quote": "1996. 7. 8. 반환하였고",
      "prop": "w.returnedDate = some 19960708"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "제29조의2 제1항, 제4항, 제5항의 규정에 따라 증여세의 부과대상이 되므로",
+     "prop": "w.grounds = [.civil]",
+     "note": "반환을 증여로 보아 과세한 처분의 근거 조항이다. 부과대상이라는 판단은 받지 않는다."
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "소외 1로부터 1992. 12. 31. 증여받은 이 사건 임야를 그로부터 1년 이상 경과한 1996. 7. 8. 반환하였고",
+     "prop": "w.freeTitle",
+     "note": "과세된 것은 반환이다. 증여받은 재산을 증여자에게 돌려준 것이라 대가가 없다."
     }
    ],
    "assessments": [],
-   "goal": "¬ ReturnReliefPossible w",
-   "proof": "rintro ⟨_, _, d, hd, hle⟩\nrw [hf.f2] at hd\ncases hd\nrw [hf.f1] at hle\nexact absurd hle (by decide)",
-   "model": "receivedDate := 19921231, returnedDate := some 19960708",
+   "goal": "Charged w ∧ ¬ ReturnReliefPossible w",
+   "proof": "refine ⟨⟨.civil, by simp [hf.f3], Or.inl hf.f4⟩, ?_⟩\nrintro ⟨_, _, d, hd, hle⟩\nrw [hf.f2] at hd\ncases hd\nrw [hf.f1] at hle\nexact absurd hle (by decide)",
+   "model": "receivedDate := 19921231, returnedDate := some 19960708, grounds := [.civil], freeTitle := True",
    "doctrines_used": [
     "return_after_year"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "return_after_year"
-   ]
+   ],
+   "note": "수증자는 재산을 돌려받은 소외 1이다. receivedDate는 처음 증여일, returnedDate는 반환일이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

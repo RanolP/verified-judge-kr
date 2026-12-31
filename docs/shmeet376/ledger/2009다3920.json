@@ -1389,7 +1389,6 @@
      }
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "enjoined_vote"
    ],
@@ -1400,7 +1399,11 @@
     "enjoined_vote"
    ],
    "goal": "EnjoinedQuorum w",
-   "proof": "refine ⟨hf.f3, 20070813, .directorElection, 160000, 160000, 84000, hf.f1, hf.f2, hf.f6, hf.f5, hf.f4, ?_, ?_⟩\n· simp only [Meets, level, base]\n  rw [if_neg (by decide)]\n  omega\n· intro a b h\n  rw [hf.f7] at h\n  cases h\n  decide"
+   "proof": "refine ⟨hf.f3, 20070813, .directorElection, 160000, 160000, 84000, hf.f1, hf.f2, hf.f6, hf.f5, hf.f4, ?_, ?_⟩\n· simp only [Meets, level, base]\n  rw [if_neg (by decide)]\n  omega\n· intro a b h\n  rw [hf.f7] at h\n  cases h\n  decide",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유가 다툰 것은 가처분을 어긴 의결권 행사를 넣은 결의에 정족수 미달의 하자가 있는지뿐이고 결론 문장이 그것이다(s8·s9)"
+   }
   }
  ],
  "lower_sources": [

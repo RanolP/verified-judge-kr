@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "원심이 실지거래가액에 의한 양도차익을 산정하여야 한다는 원고의 주장을 배척한 조치는 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고가 스스로 기준시가에 의하여 양도차익 예정신고를 하고" -/
   f1 : w.prelim = .standard
@@ -37,16 +37,26 @@ structure Findings (w : World) : Prop where
   f5 : w.transferDate = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.lawAsOf = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.assessDate = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.decreeAsOf = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "원고가 스스로 기준시가에 의하여 양도차익 예정신고를 하고, 위 양도차익 예정신고를 함에 있어 이 사건 부동산의 취득 및 양도 당시의 실지거래가액을 확인할 수 있는 증빙서류를 제출하였다는 점을 인정할 만한 아무런 증거가 없는" -/
-  a1 : ¬ w.filingConfirmed
+  /-- [s10] 원문: "위 양도차익 예정신고를 함에 있어 이 사건 부동산의 취득 및 양도 당시의 실지거래가액을 확인할 수 있는 증빙서류를 제출하였다는 점을 인정할 만한 아무런 증거가 없는" -/
+  a1 : w.docsByFinalDeadline = false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
-  intro ⟨_, h⟩
-  simp [LawHas, Has, hf.f5, hf.f2, hf.f6] at h
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : StdBasis w := by
+  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f2, hf.f6], by simp [LawLacks, Lacks, hf.f5, hf.f2, hf.f6], Or.inl hf.f4⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f5, hf.f2, hf.f6] at h2
+  refine ⟨hS, ?_, not_binds w hD (Or.inr (by simp [LawLacks, Lacks, hf.f5, hf.f2, hf.f6]))⟩
+  intro g
+  cases g with
+  | docs _ _ hd _ => simp [ha.a1] at hd
+  | filed94 _ h _ _ => simp [DecHas, Has, hf.f5, hf.f3, hf.f8] at h
+  | filed96 h _ _ => have h' := h.2.1; simp [Dec1996, hf.f7, DecHas, Has, hf.f5, hf.f3, hf.f8] at h'
+  | filed00 h _ _ => exact hD h
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +68,7 @@ def model : World :=
     decreeBefore := some 14083 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

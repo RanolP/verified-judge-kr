@@ -179,16 +179,18 @@
      "prop": "w.unnotified = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "register_entry"
    ],
    "model": "held := some true\nconvenor := some .authorized\ntransferee := some true\nentry := some .notListed\nunnotified := some true",
-   "note": "원고는 총발행주식 40,000주 중 16,956주(43%)를 양도담보로 취득했으나 명의개서를 하지 않았다. 명의개서를 거부당했더라도 무효·부존재 사유가 아니라고 했다(s18). 주주명부상 주주에게만 통지했다는 구절은 \"하였다고 하더라도\"라는 가정이다. 원고가 1990년경부터 명의개서를 요구했으나 회사가 응하지 않은 사정(s18)은 무효·부존재사유가 아니라고만 했다. 그 예외를 보지 않은 약한 목표다. 결론을 가르는 것은 제337조 제1항이다.",
+   "note": "원고는 총발행주식 40,000주 중 16,956주(43%)를 양도담보로 취득했으나 명의개서를 하지 않았다. 명의개서를 거부당했더라도 무효·부존재 사유가 아니라고 했다(s18). 주주명부상 주주에게만 통지했다는 구절은 \"하였다고 하더라도\"라는 가정이다. 원고가 1990년경부터 명의개서를 요구했으나 회사가 응하지 않은 사정(s18)은 무효·부존재사유가 아니라고만 했다. 그 예외를 보지 않은 약한 목표다. 결론을 가르는 것은 제337조 제1항이다. 원고가 1990년경부터 명의개서를 요구했는데 회사가 응하지 않은 사정(s18)이 있어 부당한 거절의 예외를 `w.renameRefused`로 드러냈다. s18은 그 사정이 무효·부존재사유가 아니라고만 했다.",
    "status": "proved",
    "same_case_doctrine": [],
-   "goal": "OmissionHarmless w",
-   "proof": "exact ⟨hf.f5, hf.f3, hf.f4⟩"
+   "goal": "w.renameRefused ∨ OmissionHarmless w",
+   "proof": "by_cases h : w.renameRefused\n· exact Or.inl h\n· exact Or.inr ⟨hf.f5, ⟨hf.f3, hf.f4⟩, Or.inr h⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "96다32768_32775_32782-2",

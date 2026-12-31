@@ -163,19 +163,21 @@
      "prop": "w.waivedByDeal = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "one_person",
     "rights_kept"
    ],
    "status": "proved",
    "model": "soleShareholder := some true\nsoleDecided := some true\nmeetingDate := some 20000621\nwaivedByDeal := some true",
-   "note": "소외 1이 의결권을 행사할 수 있다는 결론(s17)은 받지 않았다. 2000. 6. 21.자 결의로 옮겼고 2001. 3. 2.자 결의도 같다. 주주권을 잃지 않는다는 법리는 99다14808, 행사가 제한되지 않는다는 부분은 이 판결(s16)이다.",
+   "note": "소외 1이 의결권을 행사할 수 있다는 결론(s17)은 받지 않았다. 2000. 6. 21.자 결의로 옮겼고 2001. 3. 2.자 결의도 같다. 주주권을 잃지 않는다는 법리는 99다14808, 행사가 제한되지 않는다는 부분은 이 판결(s16)이다. 법리가 남긴 \"특별한 사정\"이 없다는 말이 판결문에 없어 `w.special ∨ …`로 적었다(약한 목표).",
    "same_case_doctrine": [
     "rights_kept"
    ],
-   "goal": "Cured w ∧ RightsKept w",
-   "proof": "exact ⟨Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩, hf.f4⟩"
+   "goal": "w.special ∨ (Cured w ∧ RightsKept w)",
+   "proof": "by_cases h : w.special\n· exact Or.inl h\n· exact Or.inr ⟨⟨Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩, h⟩, hf.f4, h⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

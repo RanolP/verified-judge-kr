@@ -119,13 +119,18 @@
    },
    "status": "proved",
    "model": "sameBoundary := some true\nbuildingsAdjacent := some false",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "per_building"
+   ],
    "goal": "JudgedPerBuilding w",
    "proof": "exact Or.inl hf.f2",
    "doctrines_used": [
     "per_building"
    ],
-   "note": "다툰 점(건물별로 판정하는가)만 증명했다. 가·나동의 직접 사용 비율과 차입금 과다 법인 요건은 판결문에 없어 목표에 넣지 않았다."
+   "note": "다툰 점(건물별로 판정하는가)만 증명했다. 가·나동의 직접 사용 비율과 차입금 과다 법인 요건은 판결문에 없어 목표에 넣지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

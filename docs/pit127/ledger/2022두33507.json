@@ -317,16 +317,9 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "미화 210만 달러에 양수",
-     "prop": "w.lumpSumPrice = some 2100000"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s26",
-     "quote": "장래에 일정한 불확정적인 조건의 성취를 전제로 지급을 약정한 ‘조건부 변동대가’에 해당한다고 볼 수 없음",
-     "prop": "¬ w.contingentConsideration"
+     "quote": "미화 210만 달러에 양수하였고, 2018. 9. 10. 미국법인에 위 금원(이하 ‘이 사건 소득’이라 한다)을 지급하면서",
+     "prop": "w.consideration = some (.fixed 2100000)",
+     "note": "문제 된 소득이 계약에서 정한 그 금액이다. 조건부 변동대가가 아니라는 원심의 판단(s26)은 전제로 쓰지 않는다."
     }
    ],
    "goal": "¬ TransferRoyaltyB w",
@@ -334,11 +327,15 @@
     "variable_consideration"
    ],
    "status": "proved",
-   "proof": "intro h\nexact ha.a1 h.2",
-   "model": "asset := some .trademark\nlumpSumPrice := some 2100000",
+   "proof": "rintro ⟨_, h⟩\nrw [hf.f2] at h; cases h",
+   "model": "asset := some .trademark\nconsideration := some (.fixed 2100000)",
    "same_case_doctrine": [
     "variable_consideration"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s26·s27이 판단한 것은 이 소득이 제14조 제4항 제b호의 사용료가 아니라는 것뿐이다(과세권이 있는지는 -2)."
+   }
   },
   {
    "id": "2022두33507-2",
@@ -362,6 +359,12 @@
      "src": "s10",
      "quote": "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수하였고",
      "prop": "w.asset = some .trademark"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "미국 법률에 따라 설립된 △△△[(영문명 생략), 이하 ‘미국법인’이라 한다]",
+     "prop": "w.payeeForm = some .corporation"
     }
    ],
    "assessments": [],
@@ -370,11 +373,15 @@
     "capital_asset"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
-   "model": "payeeUsLaw := true\nasset := some .trademark",
+   "proof": "exact ⟨Or.inl ⟨hf.f3, hf.f1⟩, Or.inl hf.f2⟩",
+   "model": "payeeUsLaw := true\npayeeForm := some .corporation\nasset := some .trademark",
    "same_case_doctrine": [
     "capital_asset"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s43·s44의 결론은 상표가 제16조 제1항의 자본적 자산이어서 그 양도소득에 우리나라의 과세권이 없다는 것이고, 목표도 그것이다."
+   }
   }
  ]
 }

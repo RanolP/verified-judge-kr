@@ -25,14 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: return_after_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1992. 12. 31. 증여받은" -/
   f1 : w.receivedDate = 19921231
   /-- [s7] 원문: "1996. 7. 8. 반환하였고" -/
   f2 : w.returnedDate = some 19960708
+  /-- [s7] 원문: "제29조의2 제1항, 제4항, 제5항의 규정에 따라 증여세의 부과대상이 되므로" -/
+  f3 : w.grounds = [.civil]
+  /-- [s7] 원문: "소외 1로부터 1992. 12. 31. 증여받은 이 사건 임야를 그로부터 1년 이상 경과한 1996. 7. 8. 반환하였고" -/
+  f4 : w.freeTitle
 
-theorem holding (w : World) (hf : Findings w) : ¬ ReturnReliefPossible w := by
+theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPossible w := by
+  refine ⟨⟨.civil, by simp [hf.f3], Or.inl hf.f4⟩, ?_⟩
   rintro ⟨_, _, d, hd, hle⟩
   rw [hf.f2] at hd
   cases hd
@@ -44,10 +49,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ ReturnReliefPossible w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    receivedDate := 19921231, returnedDate := some 19960708 }
+    receivedDate := 19921231, returnedDate := some 19960708, grounds := [.civil], freeTitle := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

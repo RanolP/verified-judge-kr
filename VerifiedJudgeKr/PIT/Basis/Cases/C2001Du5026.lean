@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.assessed = .standard
   /-- [s9] 원문: "기준시가에 의하여 산정한 양도소득세 67,275,720원(가산세 11,212,620원 포함)" -/
   f2 : ∃ t, w.standardTax = some t ∧ t + 11212620 = 67275720
-  /-- [s12] 원문: "이 사건 부동산의 실지양도가액은 2억 원 그대로 변함없다" -/
-  f3 : w.transferPrice = some 200000000
+  /-- [s9] 원문: "소외 1에게 이를 2억 원에 매도하되 그 대금을 같은 해 5. 25. 일시에 지급받기로 하는 내용으로 매매계약을 체결하고" -/
+  f3 : w.saleAgreed = some 200000000
   /-- [s9] 원문: "175,110,000원에 경락받아 취득하였다가" -/
   f4 : w.acqPrice = some 175110000
   /-- [s9] 원문: "원고가 양도소득세 과세표준확정신고시 실지양도가액에 대해 사실과 다른 내용의 거래사실확인서를 첨부하여 신고하였으므로" -/
@@ -47,7 +47,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : Unlawful w := by
   simp only [Unlawful, hf.f1]
   obtain ⟨t, ht, hsum⟩ := hf.f2
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨t, 200000000, 175110000, ht, hf.f3, hf.f4, by omega⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inl (Or.inr ⟨t, 200000000, 175110000, ht, Or.inr hf.f3, hf.f4, by omega⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -56,12 +56,12 @@ def model : World :=
   { World.base with
     assessed := .standard
     standardTax := some 56063100
-    transferPrice := some 200000000
     acqPrice := some 175110000
     final := .actual
     lawBefore := some 5994
     decreeBefore := some 16556
-    assessDate := some 20000111 }
+    assessDate := some 20000111
+    saleAgreed := some 200000000 }
 
 theorem consistent : Findings model := by
   exact ⟨rfl, ⟨56063100, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩

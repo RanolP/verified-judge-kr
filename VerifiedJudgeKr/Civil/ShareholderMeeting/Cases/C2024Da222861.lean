@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: reconfirmed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원심 변론종결일 후인 2024. 2. 29. 열린 피고 회사의 임시주주총회에서 원고가 취소를 구하는 이 사건 각 보수 지급 결의를 추인하는 결의가 이루어진 사실" -/
   f1 : w.ratified = some true
@@ -33,14 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.matter = some .officerPay
   /-- [s10] 원문: "원고가 취소를 구하는 이 사건 각 보수 지급 결의" -/
   f3 : w.suitKind = some .cancel
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "위 새로운 주주총회결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상" -/
-  a1 : ¬ w.ratifyDefective
+  f4 : w.ratifyFlawShown = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Reconfirmed w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : Reconfirmed w := by
+  exact ⟨hf.f1, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +46,11 @@ def model : World :=
   { World.base with
     ratified := some true
     matter := some .officerPay
-    suitKind := some .cancel }
+    suitKind := some .cancel
+    ratifyFlawShown := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

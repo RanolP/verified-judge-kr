@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(또는 그 쟁점 부분)은 위법하다
 [s26] 원문: "특허권의 속지주의 원칙 및 국내법에 의한 조약배제에 관한 법리를 오해하는 등의 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: us_patent
+**미증명** (other): 이 판결의 법리(미국법인의 국내 미등록 특허권 대가는 한·미 조세조약상 국내원천소득이 될 수 없다)는 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 2019두47100 판결을 들어 변경했다. 변경된 법리로는 특허기술이 국내 제조·판매에 사실상 쓰인 대가인지에 따라 결론이 달라지는데 그 인정사실이 없다. 폐기된 법리로 결론을 끌어내지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,11 +31,6 @@ structure Findings (w : World) : Prop where
   f1 : w.payeeUsLaw = true
   /-- [s25] 원문: "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료" -/
   f2 : w.patentUnregisteredInKorea = true
-
-theorem holding (w : World) (hf : Findings w) : UnregisteredPatentNotDomestic w := by
-  exact ⟨hf.f1, hf.f2⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

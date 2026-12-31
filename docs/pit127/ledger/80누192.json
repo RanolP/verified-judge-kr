@@ -158,11 +158,18 @@
    ],
    "assessments": [],
    "goal": "ArisesAfterReorganization w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "notice_arises"
+   ],
    "status": "proved",
    "proof": "exact ⟨19780527, 19780807, hf.f1, hf.f2, by decide⟩",
    "model": "reorganizationStart := some 19780527\nnoticeReceived := some 19780807",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "notice_arises"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

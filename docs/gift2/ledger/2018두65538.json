@@ -231,20 +231,24 @@
      "src": "s21",
      "quote": "원고는 2013. 2. 13. 1주당 779원을 전환가액으로 하여",
      "prop": "w.taxDate = 20130213"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s24",
-     "quote": "코센의 특수관계인이 된 이후인 2013. 2. 13.",
-     "prop": "w.relatedToCounterparty",
-     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+     "name": "f5",
+     "src": "s31",
+     "quote": "이 사건 전환사채를 전환할 당시 코센의 최대주주이자 대표이사로서",
+     "prop": "w.officerOfCounterparty",
+     "note": "원심이 인정한 지위다(대표이사 취임은 s20). 법원은 사실상의 영향력을 들어 특수관계라고 했지만, 대표이사이면 시행령 제12조의2의 사용인(임원)이라 바로 특수관계인이다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s33",
+      "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이"
+     }
     }
    ],
+   "assessments": [],
    "goal": "Charged w",
-   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨by rw [hf.f4]; decide, hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 ha.a1⟩",
-   "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, relatedToCounterparty := True, taxDate := 20130213",
+   "proof": "refine ⟨.capitalTxn, by simp [hf.f1], ?_⟩\nexact ⟨by rw [hf.f4]; decide, hf.f2, ⟨_, hf.f3, by decide⟩, fun h => h.1 (Or.inr hf.f5)⟩",
+   "model": "grounds := [.capitalTxn], capitalChange := True, gain := some 2321437737, officerOfCounterparty := True, taxDate := 20130213",
    "doctrines_used": [
     "art42_independent",
     "relatedness_at_conversion"
@@ -253,7 +257,27 @@
    "same_case_doctrine": [
     "art42_independent",
     "relatedness_at_conversion"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제12조의2",
+      "quote": "\"사용인\"이란 임원, 상업사용인, 그 밖에 고용계약관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "23591",
+      "note": "제1항 제2호가 사용인을 특수관계인으로 든다"
+     },
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제31조의9",
+      "quote": "법 제42조제3항에서 \"대통령령으로 정하는 특수관계인\"이란 이익을 얻은 자와 제12조의2제1항 각 호의 어느 하나에 해당하는 관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "23591"
+     }
+    ]
+   }
   },
   {
    "id": "2018두65538-2",
@@ -265,26 +289,52 @@
     "src": "s33",
     "quote": "제42조 제3항의 해석·적용에 관한 법리를 오해한 잘못이 없다"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s31",
-     "quote": "코센과 특수관계에 있었다고 인정",
-     "prop": "w.relatedToCounterparty",
-     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+     "quote": "이 사건 전환사채를 전환할 당시 코센의 최대주주이자 대표이사로서",
+     "prop": "w.officerOfCounterparty",
+     "note": "원심이 인정한 지위다(대표이사 취임은 s20). 법원은 사실상의 영향력을 들어 특수관계라고 했지만, 대표이사이면 시행령 제12조의2의 사용인(임원)이라 바로 특수관계인이다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s33",
+      "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이"
+     }
     }
    ],
+   "assessments": [],
    "goal": "¬ PracticeException w",
-   "proof": "exact fun h => h.1 ha.a1",
-   "model": "relatedToCounterparty := True",
+   "proof": "exact fun h => h.1 (Or.inr hf.f1)",
+   "model": "officerOfCounterparty := True",
    "doctrines_used": [
     "relatedness_at_conversion"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "relatedness_at_conversion"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(상고이유 제2점)의 판단은 제42조 제3항을 적용할 수 없다는 것뿐이다(s29~s33).",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제12조의2",
+      "quote": "\"사용인\"이란 임원, 상업사용인, 그 밖에 고용계약관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "23591",
+      "note": "제1항 제2호가 사용인을 특수관계인으로 든다"
+     },
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제31조의9",
+      "quote": "법 제42조제3항에서 \"대통령령으로 정하는 특수관계인\"이란 이익을 얻은 자와 제12조의2제1항 각 호의 어느 하나에 해당하는 관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "23591"
+     }
+    ]
+   }
   }
  ]
 }

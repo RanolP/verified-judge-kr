@@ -146,7 +146,6 @@
      "prop": "w.trace = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "no_trace"
    ],
@@ -157,7 +156,10 @@
     "no_trace"
    ],
    "goal": "NoTrace w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

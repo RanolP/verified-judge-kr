@@ -74,15 +74,15 @@ structure Findings (w : World) : Prop where
   /-- [제1심 수원지방법원 2020-10-22 선고 2020구합62380 · b15] 원문: "추가 취득지분에 지급한 배당금에 대해서는 한·스웨덴 조세조약상 배당에 대한 제한세율을 적용하였다"
   상급심에서 파기·배척되지 않음: 원심이 제1심의 처분 경위를 그대로 인용했고(a14), 대법원은 세액 산정 방법의 법리만 판단해 상고를 기각했다(s5, s24, s25). 스웨덴 법인인 투자가에게 제한세율이 적용되는 것은 원고와 과세관청이 같이 전제했고, 다툰 것은 곱하는 대상이다. -/
   f3 : w.treatyRateInvestor = true
-  /-- [원심 수원고등법원 2021-12-17 선고 2020누15129 · a52] 원문: "이 경과규정에 따라 이 사건 감면규정 제3항이 적용되는 이 사건"
-  상급심이 수긍함: [s24] "이러한 원심의 판단은 정당하다" -/
-  f4 : w.oldReliefApplies = true
+  /-- [제1심 수원지방법원 2020-10-22 선고 2020구합62380 · b11] 원문: "2001 사업연도부터 2007사업연도까지는 100%, 2008사업연도부터 2010사업연도까지는 50%의 법인세를 감면하는 것으로 법인세를 신고하였다"
+  상급심에서 파기·배척되지 않음: 원심이 제1심의 처분 경위를 그대로 인용했고(a14), 대법원은 세액 산정 방법의 법리만 판단해 상고를 기각했다(s5, s24, s25). -/
+  f4 : w.reliefTakenFrom = some 2001
   /-- [제1심 수원지방법원 2020-10-22 선고 2020구합62380 · b17] 원문: "각 귀속년도별 이 사건 배당금 금액 전부에 제한세율을 곱한 금액과, 이 사건 배당금에서 100% 또는 50% 감면을 적용한 후 원천징수세율을 곱한 금액을 비교하여 둘 중 낮은 금액인"
   상급심에서 파기·배척되지 않음: 과세관청이 처분의 세액을 셈한 방식이다(b18 이에 따라 이 사건 처분). 원심이 제1심의 처분 경위를 그대로 인용했고(a14), 대법원은 세액 산정 방법의 법리만 판단해 상고를 기각했다(s5, s24, s25). -/
   f5 : w.reliefMethod = some .lesserOfWhole
 
 theorem holding (w : World) (hf : Findings w) : CombinedReliefTax w := by
-  exact ⟨⟨_, hf.f1⟩, hf.f3, hf.f4, ⟨_, hf.f2, by decide⟩, hf.f5⟩
+  exact ⟨⟨_, hf.f1⟩, hf.f3, ⟨_, hf.f4, by decide⟩, ⟨_, hf.f2, by decide⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -92,7 +92,7 @@ def model : World :=
     exemptionDecidedPct := some 65
     dividendPaidOn := some 20130724
     treatyRateInvestor := true
-    oldReliefApplies := true
+    reliefTakenFrom := some 2001
     reliefMethod := some .lesserOfWhole }
 
 theorem consistent : Findings model := by

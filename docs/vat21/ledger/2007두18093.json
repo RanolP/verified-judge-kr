@@ -147,27 +147,41 @@
      "name": "f1",
      "src": "s16",
      "quote": "그 구매승인서에 의하여 이루어진 재화의 공급",
-     "prop": "w.localCredit = some .byDocument"
+     "prop": "w.localCredit = some .byDocument",
+     "note": "구매승인서의 발급과정에 하자가 있었다(같은 문장). 하자만으로 당연무효가 아니라는 원심 판단을 이 법원이 수긍했다."
+    },
+    {
+     "name": "f2",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.otherHarm = none"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s16",
-     "quote": "알았거나 알 수 있었다고 인정할 증거가 부족하다",
-     "prop": "¬ w.orderHarmRecognized"
+     "quote": "원고가 구매자와 공모하여 이른바 순환거래를 하였다거나 이 사건 구매승인서 발급의 하자와 공급한 지금(地金)이 수출에 제공되지 않을 것이라는 사정을 알았거나 알 수 있었다고 인정할 증거가 부족하다",
+     "prop": "w.harmProven = some false",
+     "disputed": true,
+     "note": "증거가 부족하다는 판단이고 상고이유(채증법칙, 증명책임)로 다툰 점이라 인정사실로 적지 않았다. 종전에는 \"징수질서를 해하는 특별한 사정이 없다\"로 넓게 받았는데 구절이 말하는 데까지로 낮췄다. 그래서 영세율이라는 것은 법리(s13, s15)로 끌어낸다."
     }
    ],
-   "model": "localCredit := some .byDocument",
+   "model": "localCredit := some .byDocument\nharmProven := some false",
    "status": "proved",
    "goal": "ZeroRated w",
-   "proof": "have h : LocalCreditSupply w := ⟨Or.inl hf.f1, ha.a1⟩\nsimp [ZeroRated, h]",
+   "proof": "have h : LocalCreditSupply w := ⟨Or.inl hf.f1, by simp [OrderHarm, hf.f2, ha.a1]⟩\nsimp [ZeroRated, h]",
    "doctrines_used": [
-    "order_harm"
+    "order_harm",
+    "harm_burden"
    ],
    "same_case_doctrine": [
+    "harm_burden",
     "order_harm"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

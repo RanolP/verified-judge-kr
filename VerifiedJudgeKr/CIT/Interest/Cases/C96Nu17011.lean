@@ -22,21 +22,20 @@ namespace I1
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s10] 원문: "이 사건 처분이 적법하다고 한 원심 판단은 옳고"
 
-이 판결이 스스로 세운 법리로 증명함: taxed_bonus_share
+이 판결이 스스로 세운 법리로 증명함: book_value_income
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이익잉여금의 자본 전입에 따른 무상주를 취득하여" -/
   f1 : w.taxedBonusShare = true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "무상주를 취득하여 보유중인 원고" -/
-  a1 : w.beneficialOwner
+  f2 : w.sharesHeld = true
+  /-- [m1] 원문: "구 법인세법시행령(1993. 12. 31. 대통령령 제14080호로 개정되기 전의 것) 제43조의2" -/
+  f3 : w.decreeBefore = some 14080
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CountedShare w := by
-  exact ⟨ha.a1, Or.inr hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : CountedShare w := by
+  exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, Or.inr ⟨14080, hf.f3, by decide, by decide⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CountedShar
 def model : World :=
   { World.base with
     taxedBonusShare := true
-    beneficialOwner := True }
+    sharesHeld := true
+    decreeBefore := some 14080 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

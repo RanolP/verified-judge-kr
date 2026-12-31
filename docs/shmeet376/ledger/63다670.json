@@ -114,9 +114,10 @@
      "prop": "w.soleShareholder = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
-    "stray_meeting"
+    "stray_meeting",
+    "whole_meeting",
+    "one_person"
    ],
    "model": "held := some true\nheldAsNoticed := some false\nreconvened := some false\nallAgreed := some false\nsoleShareholder := some false",
    "note": "소집통지는 오전 10시 총회에 관해 각 주주에게 발송되었다. 다툰 것은 유회된 뒤 같은 날 오후 4시 30분에 주주 두 사람이 연 회합이 총회인지다. 두 사람만 참여했고 원고(대표이사)와 이사 소외 1은 구속되어 있었다. held는 회합이 있었다는 사실만 뜻한다. 법원은 그 뒤의 두 사람의 회합을 총회로 보지 않았다. 유회라는 평가(s8)는 받지 않았다. reconvened는 새 소집절차도 앞 총회의 결의도 찾아볼 수 없다는 것이다. held는 그 모임이 실제로 있었다는 뜻이다. 법리는 92다28235(산회 뒤 일부만 모인 결의)에도 있다.",
@@ -125,7 +126,10 @@
     "stray_meeting"
    ],
    "goal": "StrayMeeting w ∧ Uncured w",
-   "proof": "exact ⟨⟨hf.f2, hf.f3, hf.f4⟩, uncured w hf.f4 hf.f5⟩"
+   "proof": "exact ⟨⟨hf.f2, hf.f3, hf.f4⟩, uncured w hf.f4 hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

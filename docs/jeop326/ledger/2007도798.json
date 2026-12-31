@@ -132,7 +132,11 @@
    ],
    "assessments": [],
    "goal": "¬ FinalBar w",
-   "proof": "exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1])"
+   "proof": "exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1])",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 부분에서 판단한 것은 확정된 약식명령을 이유로 한 면소가 맞는지뿐이고(s12) 공소기각 여부는 환송 뒤 심리하라고 했다(s13)."
+   }
   }
  ]
 }

@@ -197,7 +197,7 @@
    "unproved_reason": "후임 선임 결의에 하자가 없다는 등 특별한 사정이 없다고 인정한 구절이 없다. 판결문은 '특별한 사정이 없는 한'이라고만 했으므로 ¬ successorDefective를 전제로 받지 않았다.",
    "partial": {
     "goal": "¬ w.successorDefective → NoInterest w",
-    "proof": "intro h\nexact ⟨hf.f1, hf.f2, h⟩"
+    "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inr h⟩"
    },
    "same_case_doctrine": []
   },
@@ -219,7 +219,6 @@
      "prop": "w.defendantCompany = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "defendant_company"
    ],
@@ -230,7 +229,11 @@
    "proof": "exact hf.f1",
    "same_case_doctrine": [
     "defendant_company"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 개인 피고들에 대한 소만 부적법하다고 각하한 것이고, 회사에 대한 소는 다른 쟁점이다(s14-s17·s25)"
+   }
   }
  ]
 }

@@ -115,22 +115,26 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s11",
-     "quote": "원고는 이를 실제로 지급한 바 없으므로",
-     "prop": "w.paid = some false"
+     "src": "s10",
+     "quote": "소외 2 회사는 원고의 동의를 얻어 2006. 3. 15. 피공탁자를 소외 1 회사로 하여 원고의 소외 1 회사에 대한 대여원리금 채무 등 합계 16,834,659,269원(이하 위 금액에 포함된 이자 9,409,443,917원을 ‘이 사건 소득금액’이라 한다)을 공탁함으로써 원고의 위 채무를 대위변제하였고",
+     "prop": "w.paidBy = some .subrogator"
     }
    ],
    "assessments": [],
-   "goal": "¬ PayerOfIncome w",
+   "goal": "w.special ≠ some true → ¬ PayerOfIncome73 w",
    "doctrines_used": [
     "own_obligation"
    ],
    "status": "proved",
-   "proof": "intro h\nhave h1 := h.1\nrw [hf.f1] at h1\nsimp at h1",
-   "model": "paid := some false",
+   "proof": "intro hs h\nrcases h with ⟨h, _⟩ | h\n· rw [hf.f1] at h; cases h\n· exact hs h",
+   "model": "paidBy := some .subrogator",
    "same_case_doctrine": [
     "own_obligation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11·s13이 판단한 것은 원고가 제73조 제1항의 \"지급하는 자\"가 아니라는 것뿐이다. 목표 앞의 가정은 법리(s9)의 유보를 드러낸 것이고, 법원은 이 사건에 특별한 사정을 들지 않았다."
+   }
   }
  ]
 }

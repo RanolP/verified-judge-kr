@@ -21,38 +21,37 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s15] 원문: "원심의 위와 같은 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: already_restricted, enumerated_exceptions
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1988. 2. 12. 및 같은 해 3. 2.에 취득한 토지" -/
   f1 : w.acquired = some 19880302
-  /-- [s11] 원문: "취득 후 2년 이내에 주택신축공사에 착공하지 아니하였음" -/
-  f2 : w.graceMonths = some 24
   /-- [s11] 원문: "1990사업연도와 1991사업연도의 차입금 지급이자" -/
   f3 : w.fiscalYear = some 1991
-  /-- [s10] 원문: "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로" -/
-  f4 : w.ground = .unused
+  /-- [s10] 원문: "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로 1986. 6. 13.과 1988. 2. 12. 및 같은 해 3. 2. 시흥시" -/
+  f4 : w.ground = .trading
   /-- [s12] 원문: "1986. 9. 11. 시흥군수는" -/
   f5 : w.restrictedFrom = some 19860911
+  /-- [s10] 원문: "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로" -/
+  f6 : w.homeBuilder = true
+  /-- [s10] 원문: "그 중 일부 토지에 대하여만 공사를 착공하여 아파트를 건축하였고, 일부는 도로에 편입되었으며, 나머지 토지들은 1991. 4. 24. 택지개발사업지구로 지정고시되면서 1992. 8. 24.과 10. 21.에 시흥시에 협의양도되었다" -/
+  f7 : w.buildingStarted = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "당국으로부터 주택건설사업승인을 받지 못하여 주택건축을 하지 못하다가" -/
-  a1 : ¬ w.directlyUsed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w := by
+theorem holding (w : World) (hf : Findings w) : RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w := by
   refine ⟨?_, ?_, ?_⟩
   · simp only [RealtyBody, hf.f4]
-    exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩
+    exact Or.inl ⟨hf.f6, hf.f7, 19880302, 1991, Or.inl hf.f1, hf.f3, by decide, by decide, by decide⟩
   · rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩
     rw [hf.f1, Option.some.injEq] at h1
     rw [hf.f5, Option.some.injEq] at h2
     subst h1 h2
     exact absurd h4 (by decide)
-  · rintro ⟨_, _, y, hy, h⟩
-    rw [hf.f3, Option.some.injEq] at hy
-    omega
+  · rintro ⟨h, _⟩
+    rw [hf.f4] at h
+    cases h
 
 #assert_no_extra_axioms holding
 
@@ -60,14 +59,14 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RealtyBody 
 def model : World :=
   { World.base with
     acquired := some 19880302
-    graceMonths := some 24
     fiscalYear := some 1991
-    ground := .unused
-    directlyUsed := False
+    ground := .trading
+    homeBuilder := true
+    buildingStarted := some false
     restrictedFrom := some 19860911 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -24,7 +24,7 @@ namespace I3
 [s14] 원문: "동법 제142조 제1항은 갑종에 의한 근로소득금액에 대한 소득세의 원천징수의무를 규정하고 있을 뿐"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고법인의 본사가 수표로 근로자들에게 직접 지급하였으며" -/
   f1 : w.wagePayer = some .foreignOffice
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   /-- [원심 대구고등법원 1984-03-15 선고 82구277 · a27] 원문: "그 나머지 금액(1976년 금 29,415,462원, 1977년 금 30,744,940원)은 원고의 외국인 근로자들에 대한 급여, 상여금 부분"
   상급심이 수긍함: [s12] "원심의 위 사실인정은 정당하게 시인되고" -/
   f3 : w.incomeYear = some 1976
+  /-- [s12] 원문: "이 사건 원고에 대한 갑종 근로소득세등 원천제세부과처분" -/
+  f4 : w.collected = true
 
-theorem holding (w : World) (hf : Findings w) : ClassBWage w := by
-  exact ⟨hf.f1, 1976, hf.f3, by decide⟩
+theorem holding (w : World) (hf : Findings w) : CollectionUnlawful w := by
+  exact .classB hf.f4 ⟨hf.f1, 1976, hf.f3, by decide⟩ (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     wagePayer := some .foreignOffice
     wageExpensedAtBranch := true
-    incomeYear := some 1976 }
+    incomeYear := some 1976
+    collected := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

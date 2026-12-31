@@ -9,7 +9,7 @@ import VerifiedJudgeKr.Basic
 
 이 파일은 세 가지를 구분한다.
 
-1. **원자 사실**(`World`의 값 필드): 판결문의 인정사실 문장이 직접 말하는 것. 퇴직일, 지급권한을 잃은 날,
+1. **원자 사실**(`World`의 값 필드. `evaluative` 목록에 있는 것은 빼고): 판결문의 인정사실 문장이 직접 말하는 것. 퇴직일, 지급권한을 잃은 날,
    14일 안에 지급했는지, 연장 합의가 있었는지, 처벌불원 의사표시가 있었는지 등.
 2. **평가적 원시 술어**(`World`의 `Prop` 필드와 `docs/wage36/rules.json`의 `evaluative` 목록):
    근로자성, 지급의무의 존재, 다툴 만한 근거, 불가피한 사정처럼 원자 사실로 풀지 못한 판단.
@@ -54,8 +54,22 @@ inductive EndKind
 inductive Role
   /-- 피고인이 자기 사업으로 그 사업(장)을 경영하는 사업주다(개인 사업주). -/
   | owner
-  /-- 피고인이 사업주인 법인의 대표이사(대표권 있는 이사 등 대표자)로 선임되어 있다. -/
+  /-- 피고인이 법인의 대표이사(대표권 있는 이사 등 대표자)로 선임되어 있다. 그 자리를 떠났으면 `authEvent`에 적는다.
+  그 법인이 이 근로자에 대한 관계에서 사업주인지는 말하지 않는다(`ownStaff`, `staffInSubstance`). -/
   | corpRep
+  /-- 피고인이 회사정리절차의 관리인으로 선임되어 있다. 지위만으로 사용자로 보지 않는다(`BusinessManager`의 설명).
+  지급권한을 잃은 사람이 책임을 지지 않는다는 규칙(`LostAuthority`)에서만 쓴다. -/
+  | trustee
+  deriving Repr, DecidableEq
+
+/-- 법인의 대표자(관리인)에게 생긴 사건(사실). 그 사건으로 지급권한을 잃는지는 `AuthorityLost`가 정한다. -/
+inductive AuthEvent
+  /-- 해임·사임 등으로 그 자리를 떠났다. -/
+  | leftOffice
+  /-- 회사에 대하여 회사정리절차 개시결정이 있었다. -/
+  | reorganization
+  /-- 회사가 파산선고를 받았다. -/
+  | bankruptcy
   deriving Repr, DecidableEq
 
 /-- 처벌불원 의사표시(처벌희망 의사의 철회)의 시기(사실). -/
@@ -87,9 +101,9 @@ structure World where
   -- 피고인의 지위
   /-- 피고인의 지위. 판결문에 없으면 `none`. -/
   role : Option Role
-  /-- 피고인이 해임·사임·회사정리절차 개시결정·파산선고 등으로 지급권한을 잃은 날. 없으면 `none`. -/
+  /-- `authEvent`가 있은 날(해임·사임한 날, 회사정리절차 개시결정일, 파산선고일). 없으면 `none`. -/
   authLost : Option Date
-  /-- 근로자가 피고인이 그 지위(지급권한)를 잃은 뒤에 퇴직했다. -/
+  /-- 근로자가 `authEvent`가 있은 뒤에 퇴직했다. -/
   endAfterAuthLost : Bool
   -- 지급
   /-- 지급사유 발생일부터 14일 이내에 지급했는지. `some false`는 법원이 14일 이내에 지급하지 않았다고 인정한 것이다. -/
@@ -134,8 +148,8 @@ structure World where
   /-- [평가] 해고가 효력이 있다(정당한 이유, 서면 통지 등 효력 요건을 갖췄다). -/
   dismissalEffective : Prop
   /-- [평가][법리] 피고인이 사업경영 일반에 관하여 책임을 지는 자로서 사업주로부터 사업경영의 전부 또는 일부를
-  포괄적으로 위임받아 대외적으로 사업을 대표하거나 대리한다(97도813). 등기된 대표자가 아닌 실질적 경영자,
-  회사정리(회생)절차의 관리인처럼 지위만으로 정해지지 않는 사람이 여기에 든다. -/
+  포괄적으로 위임받아 대외적으로 사업을 대표하거나 대리한다(97도813). 회사정리(회생)절차의 관리인처럼 지위만으로
+  정해지지 않는 사람이 여기에 든다. 실제로 경영했다는 사실이 적혀 있으면 `ActualManager`로 끌어낸다. -/
   manages : Prop
   /-- [평가] 피고인이 근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자다(제2조 제1항 제2호 뒷부분). -/
   actsForOwner : Prop
@@ -154,11 +168,59 @@ structure World where
   /-- 공소시효가 정지된 사정(공범에 대한 공소제기, 형사처분을 피하려고 국외에 있던 것, 먼저 한 공소제기. 형사소송법 제253조)이 있는지.
   판결문 전체에 그런 표기가 없으면 `none`. -/
   limitationTolled : Option Bool := none
+  -- 2027-01 강도 점검에서 더함
+  /-- 법인의 대표자(관리인)인 피고인에게 생긴 사건. 판결문에 없으면 `none`. -/
+  authEvent : Option AuthEvent := none
+  /-- `authEvent`가 있은 때까지 지급사유 발생일부터 아직 14일이 지나지 않았다고 법원이 인정했다(퇴직일을 적지 않은 판결의 날짜 사실). -/
+  lostInPeriod : Bool := false
+  /-- 14일이 지나기 전에 지급권한을 잃었는데도 책임을 져야 할 특별한 사정이 있는지. 판결문 전체에 그런 사정의 표기가 없으면 `none`. -/
+  blameSpecial : Option Bool := none
+  /-- 대표자로 선임되었지만 사용자로 볼 수 없는 특별한 사정(탈법적인 목적으로 명목상으로만 등기되고 모든 업무집행에서 배제되어
+  실질적으로 아무 업무도 집행하지 않은 것 등. 99도2910)이 있는지. 판결문 전체에 그런 사정의 표기가 없으면 `none`. -/
+  repExcluded : Option Bool := none
+  /-- 그 근로자가 피고인이 대표하는 법인(사업)의 소속 근로자다. 누구에게 고용됐는지 다투어진 사건에서는 쓰지 않는다. -/
+  ownStaff : Bool := false
+  /-- [평가] 다른 사업주와 맺은 계약의 형식과 달리 실질적으로는 피고인이 대표하는 법인에 고용되어 있다. -/
+  staffInSubstance : Prop := False
+  /-- 피고인이 그 사업의 운영 전반을 관장했다(회사·병원·조합을 직접 경영했거나 운영에 관한 중요 사항의 결정을 주도했다). -/
+  runsBusiness : Bool := false
+  /-- 피고인이 그 사업에서 근로자의 채용·면직, 급여의 결정·지급, 주요 근로조건을 정했다. -/
+  setsLabor : Bool := false
+  /-- 피고인이 자기 명의로 사업자등록을 하고 그 사업장의 근로자를 직접 채용했다. -/
+  ownName : Bool := false
+  /-- 그 사람과 사용자(그 사업) 사이에 근로계약이 맺어졌다고 법원이 인정했다. 계약의 성질(근로자성)이 다투어진 사건에서는
+  쓰지 않고 `worker` 판단으로 받는다. -/
+  hired : Bool := false
+  /-- 근로를 시작한 날. -/
+  hiredOn : Option Date := none
+  /-- 미지급으로 지목된 돈이 퇴직금이다. -/
+  claimIsSeverance : Bool := false
+  /-- 퇴직금 규정이 적용되지 않는 사정(1주 소정근로시간 15시간 미만, 2010. 12. 1. 전의 상시 4명 이하 사업장 등)이 있는지.
+  판결문 전체에 그런 표기가 없으면 `none`. -/
+  severanceExcluded : Option Bool := none
+  /-- 미지급으로 지목된 수당을 합한 금액을 월급여액(일당)으로 정해 지급하기로 계약했다. -/
+  inLumpPay : Bool := false
+  /-- [평가] 그 포괄임금 약정이 근로자에게 불리하거나 제반 사정에 비추어 부당하다고 볼 수 없다. -/
+  lumpFair : Prop := False
+  /-- 사용자가 해고한 날. -/
+  dismissedOn : Option Date := none
+  /-- 해고사유와 해고시기를 서면으로 통지했는지. -/
+  dismissalInWriting : Option Bool := none
+  /-- 서면 통지 조항이 적용되지 않는 사정(상시 4명 이하 사업장 등)이 있는지. 판결문 전체에 그런 표기가 없으면 `none`. -/
+  noticeRuleExcluded : Option Bool := none
+  /-- [평가] 미지급으로 지목된 임금채권의 소멸시효 기간이 죄가 성립하기 전에 지난 것으로 보인다. -/
+  prescriptionRun : Prop := False
+  /-- [평가] 피고인이 지급의무가 없다고 믿은 데 정당한(상당한) 이유가 있다. -/
+  believedNoDuty : Prop := False
+  /-- [평가] 피고인이 자신이 그 근로자의 사용자라는 것을 인식하지 못했다(다른 회사가 사용자라고 알고 있었다). -/
+  unawareEmployer : Prop := False
+  /-- 그 죄에 적용된 법에 이미 반의사불벌 조항이 있었다(판결문이 적은 적용 법조의 판이나 그 조항을 적용한 구절). -/
+  barInApplied : Bool := false
 
 /-! ## 기간 계산
 
 민법 제157조(초일 불산입)·제159조(기간 말일의 종료로 만료)에 따라 14일의 말일은 지급사유 발생일의 14일 뒤 날이다.
-[법리] 죄는 지급사유 발생일부터 14일이 경과하는 때에 성립한다(94도1477, 2002도5044, 2022도742). -/
+[법리 accrual] 죄는 지급사유 발생일부터 14일이 경과하는 때에 성립한다(94도1477, 2002도5044, 2022도742). -/
 
 /-- `YYYYMMDD` 날짜의 일련번호(그레고리력). 날짜 사이의 일수 차이를 구하는 데만 쓴다. -/
 def dayNum (d : Date) : Nat :=
@@ -191,24 +253,54 @@ def AccruedOnOrAfter (w : World) (d : Date) : Prop :=
 
 근로자퇴직급여 보장법 제2조 제2호는 사용자를 근로기준법 제2조 제1항 제2호에 따른 사용자로 정한다. -/
 
+/-- 피고인이 대표하는 법인이 이 근로자에 대한 관계에서 사업주다. 소속이 다투어지지 않았으면 사실(`ownStaff`)로,
+다른 사업주와 맺은 계약의 형식이 문제 된 사건이면 실질에 관한 판단(`staffInSubstance`)으로 선다. -/
+def BodyIsOwner (w : World) : Prop := w.ownStaff = true ∨ w.staffInSubstance
+
+/-- 실제 경영자다.
+[법리 actual_manager] 형식상의 지위와 관계없이 회사를 사실상 경영하여 온 사람은 임금 지급에 관한 실질적 권한과 책임을 가지므로
+사용자다(2001도3889, 97도813, 2020도10392, 2024도20470). "사실상 경영"은 운영 전반을 관장했다는 사실과 근로자의 채용·급여·근로조건을
+정했다는 사실이 모두 있을 때만 선다. 맡은 분야의 업무만 한 임원(88도1162)은 들지 않는다. -/
+def ActualManager (w : World) : Prop := w.runsBusiness = true ∧ w.setsLabor = true
+
 /-- 사업경영담당자다.
-* [법리] 주식회사의 대표이사는 선임됨으로써 제도적으로 근로기준법을 이행할 권한과 책임이 부여되므로
-  현실적으로 그 권한을 행사하지 않았더라도 사업경영담당자다(97도813).
+* [법리 rep_is_manager] 주식회사의 대표이사는 선임됨으로써 제도적으로 근로기준법을 이행할 권한과 책임이 부여되므로
+  현실적으로 그 권한을 행사하지 않았더라도 사업경영담당자다(97도813). 명목상으로만 등기되고 모든 업무집행에서 배제되는 등
+  특별한 사정이 있으면 아니다(99도2910, `repExcluded`). 그 법인이 사업주여야 한다(`BodyIsOwner`).
+* 실제 경영자(`ActualManager`).
 * 그 밖의 사람은 `manages` 판단을 전제로 받는다. 회사정리절차의 관리인을 지위만으로 사업경영담당자로 본다고
   말한 판결문은 없어(83도1850은 "실질상 회사를 위하여 직무를 집행"한 사실을 들어 사용자로 인정했다)
   규칙으로 두지 않았다. -/
 def BusinessManager (w : World) : Prop :=
-  w.role = some .corpRep ∨ w.manages
+  (w.role = some .corpRep ∧ w.repExcluded ≠ some true ∧ BodyIsOwner w) ∨ ActualManager w ∨ w.manages
 
-/-- 피고인이 사용자다: 사업주, 사업경영담당자, 그 밖에 근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자. -/
+/-- 대외적으로 의무를 지는 사업주다.
+[법리 outward_owner] 자기 명의로 사업자등록을 하고 근로자를 채용해 경영했으면, 동업자가 내부적으로 수입금을 관리했더라도
+대외적으로는 그 사람만이 의무를 진다(2002도5721, 96다14838). -/
+def OutwardOwner (w : World) : Prop := w.role = some .owner ∨ w.ownName = true
+
+/-- 피고인이 사용자다: 사업주, 사업경영담당자, 그 밖에 근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자
+(근로기준법 제2조 제1항 제2호, 2007. 4. 11. 전 제15조). -/
 def Employer (w : World) : Prop :=
-  w.role = some .owner ∨ BusinessManager w ∨ w.actsForOwner
+  OutwardOwner w ∨ BusinessManager w ∨ w.actsForOwner
+
+/-- 상대방이 근로자다. 근로계약이 맺어졌다고 법원이 인정했고 그 성질이 다투어지지 않았으면 그 사실로 선다
+(근로기준법 제2조 제1항 제4호: 근로계약은 근로자가 사용자에게 근로를 제공하고 임금을 받는 계약). 다투어졌으면 `worker` 판단을 받는다. -/
+def Worker (w : World) : Prop := w.worker ∨ w.hired = true
 
 /-! ## 사망 또는 퇴직: 근로기준법 제36조 본문, 근로자퇴직급여 보장법 제9조 본문 -/
 
+/-- 서면 통지가 없어 효력이 없는 해고다: 근로기준법 제27조 제1항·제2항(해고는 사유와 시기를 서면으로 통지하여야 효력이 있다).
+2007. 7. 1. 시행 법률 제8293호로 생겼다. 상시 4명 이하 사업장에는 적용되지 않으므로(제11조 제2항, 시행령 별표 1)
+그런 사정이 있으면 말하지 않는다(`noticeRuleExcluded`). -/
+def UnwrittenDismissal (w : World) : Prop :=
+  w.dismissalInWriting = some false ∧ w.noticeRuleExcluded ≠ some true ∧
+  ∃ d, w.dismissedOn = some d ∧ 20070701 ≤ d
+
 /-- 근로자가 사망 또는 퇴직했다.
-[법리] 퇴직은 근로관계의 적법한 종료를 뜻한다. 해고가 효력이 없거나 사용자가 해고를 취소해 근로계약이
-유효하게 존속하면 지급의무가 생기지 않는다(2009도7908, 2015도15317).
+[법리 lawful_termination] 퇴직은 근로관계의 적법한 종료를 뜻한다. 해고가 효력이 없어 근로계약이 유효하게 존속하면
+지급의무가 생기지 않는다(2009도7908, 2015도15317).
+[법리 dismissal_revoked] 사용자가 해고를 취소하면 해고의 효력이 소급해 없어지고, 14일이 지난 뒤의 취소여도 같다(2009도7908).
 
 근로기준법 제36조는 "사망 또는 퇴직한 경우", 근로자퇴직급여 보장법 제9조는 "퇴직한 경우"라고만 적는다.
 그래서 사망은 근로기준법 제36조 위반에서만 지급사유로 본다. 퇴직급여법 위반에서 사망을 퇴직으로 볼 것인지는
@@ -217,7 +309,7 @@ def Terminated (w : World) : Prop :=
   match w.endKind with
   | some .death => w.charge = .lsa
   | some .retire => True
-  | some .dismissal => w.dismissalRevoked = false ∧ w.dismissalEffective
+  | some .dismissal => w.dismissalRevoked = false ∧ w.dismissalEffective ∧ ¬ UnwrittenDismissal w
   | none => False
 
 /-! ## 14일 이내 미지급: 근로기준법 제36조 본문, 근로자퇴직급여 보장법 제9조 본문 -/
@@ -244,6 +336,23 @@ theorem nonPayment_since1981 (w : World) {r : Date} (hr : w.endDate = some r) (h
   Or.inr ⟨fun ⟨r', hr', h'⟩ => by
     rw [hr] at hr'; cases hr'; exact absurd h' (Nat.not_lt.mpr h), hu⟩
 
+/-! ## 지급하여야 할 금품 -/
+
+/-- 퇴직금을 지급할 의무가 있다: 근로자퇴직급여 보장법 제4조 제1항, 제8조 제1항. 근로자가 퇴직했고 계속근로기간이 1년 이상이다.
+1년은 역에 따라 세어 입사일의 1년 뒤 전날에 찬다. 제4조 제1항 단서 등으로 적용되지 않는 사정이 있으면 서지 않는다.
+2005. 12. 1.(법률 제7379호 시행) 전의 퇴직은 말하지 않는다. -/
+def SeveranceDue (w : World) : Prop :=
+  w.claimIsSeverance = true ∧ Worker w ∧ Terminated w ∧ w.severanceExcluded ≠ some true ∧
+  ∃ s r, w.hiredOn = some s ∧ w.endDate = some r ∧ 20051201 ≤ r ∧ dayNum (s + 10000) ≤ dayNum r + 1
+
+/-- 지목된 수당이 포괄임금에 이미 들어 있어 따로 지급할 것이 없다.
+[법리 lump_sum] 여러 수당(주휴·연월차휴가수당도 된다)을 합한 금액을 월급여액이나 일당으로 정해 지급하기로 한 약정은,
+근로자에게 불이익이 없고 제반 사정에 비추어 정당하면 유효하다(96다24699, 91다30828, 2009도2357). -/
+def InLumpSum (w : World) : Prop := w.inLumpPay = true ∧ w.lumpFair
+
+/-- 지급하여야 할 금품이 있다: 퇴직금이 발생했거나(`SeveranceDue`), 지급의무가 있다는 판단(`owed`)이 있고 포괄임금에 들어 있지 않다. -/
+def Due (w : World) : Prop := SeveranceDue w ∨ (w.owed ∧ ¬ InLumpSum w)
+
 /-! ## 본문 요건 -/
 
 /-- 금품 청산 의무 위반의 본문 요건(객관적 구성요건)을 갖췄다.
@@ -251,8 +360,8 @@ theorem nonPayment_since1981 (w : World) {r : Date} (hr : w.endDate = some r) (h
 구 근로기준법 제30조·제109조), 근로자퇴직급여 보장법 제9조 본문과 벌칙(제44조 제1호, 2012. 7. 26. 전 제31조,
 2026. 9. 17.부터 제43조 제1호).
 
-* 상대방이 근로자이고(`worker`), 피고인이 사용자이며(`Employer`), 근로자가 사망 또는 퇴직했고(`Terminated`),
-  지급하여야 할 금품이 있으며(`owed`), 14일 이내에 지급하지 않았다(`NonPayment`).
+* 상대방이 근로자이고(`Worker`), 피고인이 사용자이며(`Employer`), 근로자가 사망 또는 퇴직했고(`Terminated`),
+  지급하여야 할 금품이 있으며(`Due`), 14일 이내에 지급하지 않았다(`NonPayment`).
 
 단서(기일 연장 합의)와 고의 부정·책임조각·지급권한 상실·반의사불벌은 여기에 넣지 않는다(`Exempt`).
 그런 사유가 없다는 것은 판결문에 문장이 없는 한 전제할 수 없기 때문이다. 따라서 `Offense w`는 유죄의 확정이 아니라
@@ -261,33 +370,54 @@ theorem nonPayment_since1981 (w : World) {r : Date} (hr : w.endDate = some r) (h
 마지막 항은 시기 조건이다. 퇴직일이 없으면 묻지 않는다. 근로자퇴직급여 보장법 위반은 그 법 시행
 (법률 제7379호 부칙 제1조, 2005. 12. 1.) 뒤의 퇴직에만 선다. 청산 요구 요건은 `NonPayment`에 있다. -/
 def Offense (w : World) : Prop :=
-  w.worker ∧ Employer w ∧ Terminated w ∧ w.owed ∧ NonPayment w ∧
+  Worker w ∧ Employer w ∧ Terminated w ∧ Due w ∧ NonPayment w ∧
   (w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r)
 
 /-! ## 처벌되지 않는 사유 -/
 
+/-- 법인의 대표자(관리인)인 피고인이 지급권한을 잃었다.
+* 대표자·관리인이 해임·사임 등으로 그 자리를 떠났다[법리 authority_at_due].
+* 회사정리절차 개시결정: 회사 사업의 경영과 재산의 관리·처분을 하는 권한이 관리인에게 전속한다(구 회사정리법 제53조).
+* 파산선고: 파산재단을 관리·처분하는 권한이 파산관재인에게 속한다(채무자 회생 및 파산에 관한 법률 제384조, 제382조).
+[법리 loss_by_law] 지급권한 상실의 원인에는 이렇게 법령에 따라 권한을 잃는 것도 들어간다(94도1477, 89도426, 86도830, 2009도7722).
+[법리 trustee_head] 정리절차의 관리인은 회사의 대표업무집행과 재산의 관리·처분권을 넘겨받으므로 지급권한을 가진 대표자의 자리에 있다
+(89도426, 94도1477). 그래서 관리인이 사임하면 대표자가 사임한 것과 같이 본다.
+개인 사업주에게는 서지 않는다. -/
+def AuthorityLost (w : World) : Prop :=
+  (w.role = some .corpRep ∧ ∃ e, w.authEvent = some e) ∨ (w.role = some .trustee ∧ w.authEvent = some .leftOffice)
+
 /-- 14일이 경과할 당시 피고인에게 지급권한이 없었다.
-[법리] 죄는 14일이 경과하는 때에 성립하므로 그때 지급권한을 가진 대표자가 죄책을 지고, 14일이 경과하기 전에
-해임·사임·회사정리절차 개시·파산선고 등으로 지급권한을 잃은 대표자는 특별한 사정이 없으면 죄책을 지지 않는다
-(94도1477, 2002도5044, 2009도7722). 지위를 잃은 뒤에 퇴직한 근로자에 대해서도 같다(86도830, 94도1724).
-"특별한 사정"은 옮기지 않았다. -/
+[법리 accrual] 죄는 지급사유 발생일부터 14일이 경과하는 때에 성립한다(94도1477).
+[법리 authority_at_due] 그래서 사업주가 법인이면 그때 지급권한을 가진 대표자가 죄책을 지고, 14일이 경과하기 전에 지급권한을 잃은
+대표자는 특별한 사정이 없으면 죄책을 지지 않는다(94도1477, 2002도5044, 2009도7722). 특별한 사정은 `blameSpecial`이다.
+[법리 left_before_retirement] 지위를 잃은 뒤에 퇴직한 근로자에 대해서도 죄책을 지지 않는다(86도830, 94도1724).
+날짜 계산은 기한이 지급사유 발생일부터 14일인 시기(1980. 12. 31. 이후)에만 한다. -/
 def LostAuthority (w : World) : Prop :=
-  w.endAfterAuthLost = true ∨
-  (match w.authLost with
-   | some l => WithinPeriod w l
-   | none => False)
+  AuthorityLost w ∧
+  (w.endAfterAuthLost = true ∨
+   (w.blameSpecial ≠ some true ∧
+    (w.lostInPeriod = true ∨
+     (¬ ClaimRegime w ∧
+      (match w.authLost with
+       | some l => WithinPeriod w l
+       | none => False)))))
 
-/-- [법리] 고의가 부정된다: 지급의무의 존부·범위에 관하여 다툴 만한 근거가 있으면 지급하지 않은 데 상당한 이유가
-있어 고의를 인정하기 어렵다(2007도1539, 2022도742). 형법 제13조. -/
-def NoIntent (w : World) : Prop := w.disputable
+/-- 고의가 부정된다. 형법 제13조(죄의 성립요소인 사실을 인식하지 못한 행위는 벌하지 아니한다).
+* [법리 dispute_ground] 지급의무의 존부·범위에 관하여 다툴 만한 근거가 있으면 지급하지 않은 데 상당한 이유가 있어
+  고의를 인정하기 어렵다(2007도1539, 2022도742).
+* [법리 no_intent_or_blame] 지급의무가 없다고 믿은 데 정당한 이유가 있으면 고의가 없거나 비난할 수 없어 죄가 되지 않는다(98도1260, 2007도97).
+* [법리 prescribed_claim] 죄가 성립하기 전에 임금채권의 소멸시효 기간이 지났으면 그 부분의 지급의무 존부에 다툴 만한 근거가 있다(2022도742).
+* 자신이 그 근로자의 사용자라는 것을 인식하지 못했으면 형법 제13조로 고의가 없다. -/
+def NoIntent (w : World) : Prop :=
+  w.disputable ∨ w.believedNoDuty ∨ w.prescriptionRun ∨ w.unawareEmployer
 
-/-- [법리] 책임이 조각된다: 모든 성의와 노력을 다했어도 체불을 막을 수 없었다는 것이 사회통념상 긍정될 정도여서
+/-- [법리 unavoidable] 책임이 조각된다: 모든 성의와 노력을 다했어도 체불을 막을 수 없었다는 것이 사회통념상 긍정될 정도여서
 적법행위를 기대할 수 없는 불가피한 사정이 있다(2005도157, 94도1477, 2001도204).
 기업이 불황이라는 사유만으로는 안 된다. -/
 def Excused (w : World) : Prop := w.bestEfforts ∧ w.impossible
 
 /-- 기일 연장 합의가 기한 안에 있었다.
-[법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다. 그 뒤의 합의는 죄의 성립에 영향이 없다(97도1091).
+[법리 extension_within14] 합의는 지급사유 발생일부터 14일 이내에 해야 한다. 그 뒤의 합의는 죄의 성립에 영향이 없다(97도1091).
 법원이 직접 인정했으면(`extAgreed`) 그에 따른다. 아니면 1980. 12. 31. 이후의 퇴직은 합의한 날(`extAgreedOn`)이
 14일의 말일 이전인지 계산한다. 그 전의 퇴직은 구 근로기준법 제30조의 기한이 청산 요구일부터 시작한다.
 1961. 12. 4.~1980. 12. 30. 퇴직은 요구가 퇴직보다 이를 수 없으므로, 퇴직일부터 14일 안의 합의는 요구 뒤
@@ -304,9 +434,9 @@ def AgreedInTime (w : World) : Prop :=
 
 /-- 단서: 당사자 사이의 합의로 기일을 연장했다(근로기준법 제36조 단서, 구 근로기준법 제30조 단서,
 근로자퇴직급여 보장법 제9조 단서).
-* [법리] 합의는 지급사유 발생일부터 14일 이내에 해야 한다(`AgreedInTime`, 97도1091).
-* [법리] 연장 기간에는 한도가 없다. 3월로 제한한 구 시행령 제12조는 무효다(98도1759).
-* [법리] 연장한 기일까지 지급하지 않으면 죄가 성립한다(2023도188).
+* [법리 extension_within14] 합의는 지급사유 발생일부터 14일 이내에 해야 한다(`AgreedInTime`, 97도1091).
+* [법리 extension_no_limit] 연장 기간에는 한도가 없다. 3월로 제한한 구 시행령 제12조는 무효다(98도1759).
+* [법리 extension_default] 연장한 기일까지 지급하지 않으면 죄가 성립한다(2023도188).
 * 단서의 "특별한 사정"은 따로 요건으로 두지 않았다. 98도1759가 합의가 있는 이상 처벌 대상에서 제외된다고 했다.
 * 단서는 1961. 12. 4.(법률 제791호)에 생겼다. 1953년 법률 제286호 제30조에는 없다. 그 전 퇴직에도 새 단서가
   미치는지(요구가 그 뒤인 경우, 형법 제1조 제2항)는 제791호 부칙이 정하지 않아 `extensionBefore1961`로 받는다.
@@ -318,16 +448,17 @@ def Extended (w : World) : Prop :=
 /-- 반의사불벌 조항이 적용된다.
 * 근로기준법 제36조 위반: 2005. 7. 1. 시행 법률 제7465호 제112조 제2항 → 2007. 4. 11. 법률 제8372호 제109조 제2항
   → 2026. 10. 8. 시행 법률 제21533호 제107조 제2항.
-  [법리] 시행 전의 행위에도 형법 제1조 제2항에 따라 적용한다(2005도4462).
+  조항이 이미 있던 때의 죄(`barInApplied`, 또는 성립일이 시행일 이후)에는 그대로 적용한다.
+  [법리 bar_retroactive] 시행 전의 행위에도 형법 제1조 제2항에 따라 적용한다(2005도4462, `barInForceAtRuling`).
 * 근로자퇴직급여 보장법 제9조 위반: 2012. 7. 26. 시행 법률 제10967호 제44조 단서
   → 2026. 9. 17. 시행 법률 제21475호 제43조 단서. 그 전(구 제31조)에는 없다. -/
 def BarRegime (w : World) : Prop :=
   match w.charge with
-  | .lsa => AccruedOnOrAfter w 20050701 ∨ w.barInForceAtRuling = true
+  | .lsa => AccruedOnOrAfter w 20050701 ∨ w.barInApplied = true ∨ w.barInForceAtRuling = true
   | .rba => AccruedOnOrAfter w 20120726
 
 /-- 처벌불원 의사표시가 있다.
-[법리] 상위 수급인에 대한 처벌불원 의사표시에 하수급인·직상 수급인에 대한 것이 들어 있는지는 여러 사정을
+[법리 wish_covers] 상위 수급인에 대한 처벌불원 의사표시에 하수급인·직상 수급인에 대한 것이 들어 있는지는 여러 사정을
 참작해 본다(2018도2720). -/
 def WishMade (w : World) : Prop :=
   w.noPunishWish = true ∨ (w.wishToUpper = true ∧ w.wishCovers)
@@ -363,7 +494,7 @@ def Exempt (w : World) : Prop :=
 
 /-! ## 공소시효: 형사소송법 제249조 제1항 제5호, 제252조, 제253조 (2027-01에 더함) -/
 
-/-- 공소시효 기간(년). 죄가 성립하는 날(지급사유 발생일의 15일 뒤, 94도1477)에 시행되던 법에 따른다.
+/-- 공소시효 기간(년, 형사소송법 제249조 제1항 제5호). [법리 accrual] 죄가 성립하는 날(지급사유 발생일의 15일 뒤, 94도1477)에 시행되던 법에 따른다.
 이 죄의 벌칙은 장기 5년 미만의 징역이라 제5호다.
 * 2007. 12. 21. 전: 3년. 그날 시행된 법률 제8730호가 5년으로 늘렸고, 부칙 제3조에 따라 시행 전에 범한 죄에는 종전 규정을 적용한다.
 * 2026. 9. 17.(근로자퇴직급여 보장법, 법률 제21475호)·2026. 10. 8.(근로기준법, 법률 제21533호)부터 벌칙이 5년 이하의 징역 등으로 바뀌는
@@ -386,12 +517,12 @@ def TimeBarred (w : World) : Prop :=
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 요건을 모두 갖추면 본문 요건이 충족된다. -/
-theorem offense_intro (w : World) (hw : w.worker) (he : Employer w) (ht : Terminated w) (ho : w.owed)
+theorem offense_intro (w : World) (hw : Worker w) (he : Employer w) (ht : Terminated w) (ho : Due w)
     (hn : NonPayment w) (hr : w.charge = .rba → ∀ r, w.endDate = some r → 20051201 ≤ r) : Offense w :=
   ⟨hw, he, ht, ho, hn, hr⟩
 
 /-- 근로자가 아니면 본문 요건이 충족되지 않는다. -/
-theorem not_offense_of_not_worker (w : World) (h : ¬ w.worker) : ¬ Offense w :=
+theorem not_offense_of_not_worker (w : World) (h : ¬ Worker w) : ¬ Offense w :=
   fun o => h o.1
 
 /-- 피고인이 사용자가 아니면 본문 요건이 충족되지 않는다. -/
@@ -403,7 +534,7 @@ theorem not_offense_of_not_terminated (w : World) (h : ¬ Terminated w) : ¬ Off
   fun o => h o.2.2.1
 
 /-- 지급하여야 할 금품이 아니면 본문 요건이 충족되지 않는다. -/
-theorem not_offense_of_not_owed (w : World) (h : ¬ w.owed) : ¬ Offense w :=
+theorem not_offense_of_not_due (w : World) (h : ¬ Due w) : ¬ Offense w :=
   fun o => h o.2.2.2.1
 
 /-- 14일 이내에 지급하지 않은 것이 아니면 본문 요건이 충족되지 않는다. -/
@@ -419,6 +550,11 @@ theorem not_terminated_of_revoked (w : World) (hk : w.endKind = some .dismissal)
 theorem not_terminated_of_void (w : World) (hk : w.endKind = some .dismissal)
     (hv : ¬ w.dismissalEffective) : ¬ Terminated w := by
   simp [Terminated, hk, hv]
+
+/-- 해고사유와 해고시기를 서면으로 통지하지 않은 해고는 퇴직이 아니다(근로기준법 제27조, 2015도15317). -/
+theorem not_terminated_of_unwritten (w : World) (hk : w.endKind = some .dismissal)
+    (hu : UnwrittenDismissal w) : ¬ Terminated w := by
+  simp [Terminated, hk, hu]
 
 /-- 14일 이내의 연장 합의가 없으면 단서에 해당하지 않는다(97도1091). -/
 theorem not_extended_of_no_agreement (w : World) (h : w.extAgreed = some false) : ¬ Extended w := by
@@ -513,5 +649,38 @@ example : limitationYears 20071205 = some 3 ∧ limitationYears 20071206 = some 
 /-- 시효가 정지된 사정이 있으면 서지 않는다. 공소제기일을 모르면 서지 않는다. -/
 example : ¬ TimeBarred { barred 20000304 20031126 with limitationTolled := some true } := by simp [TimeBarred]
 example : ¬ TimeBarred { World.base with endDate := some 20000304 } := by simp [TimeBarred, World.base]
+
+/-! ## 2027-01에 더한 규칙의 경계와 반례 -/
+
+def sev (s r : Date) : World :=
+  { World.base with endKind := some .retire, endDate := some r, hired := true, hiredOn := some s, claimIsSeverance := true }
+
+/-- 2009도2357: 2006. 8. 23.부터 2007. 8. 22.까지면 계속근로기간이 1년이다. 하루 모자라면 아니다. -/
+example : SeveranceDue (sev 20060823 20070822) :=
+  ⟨rfl, Or.inr rfl, by simp [Terminated, sev], by simp [sev, World.base], 20060823, 20070822, rfl, rfl, by decide, by decide⟩
+example : ¬ SeveranceDue (sev 20060823 20070821) := by
+  rintro ⟨-, -, -, -, s, r, hs, hr, -, h⟩
+  cases hs; cases hr; exact absurd h (by decide)
+
+def lost (w : World) (l : Date) (e : AuthEvent) : World :=
+  { w with endDate := some 20080405, authLost := some l, authEvent := some e }
+
+/-- 2009도7722: 2008. 4. 5. 퇴직이면 2008. 4. 19.까지 권한을 잃은 대표자는 책임을 지지 않는다. 다음 날이면 진다. -/
+example : LostAuthority (lost { World.base with role := some .corpRep } 20080419 .bankruptcy) :=
+  ⟨Or.inl ⟨rfl, _, rfl⟩, Or.inr ⟨by simp [lost, World.base],
+    Or.inr ⟨by rintro ⟨r, h, k⟩; cases h; exact absurd k (by decide), by simp only [lost, WithinPeriod]; decide⟩⟩⟩
+example : ¬ LostAuthority (lost { World.base with role := some .corpRep } 20080420 .bankruptcy) := by
+  rintro ⟨-, h | ⟨-, h | ⟨-, h⟩⟩⟩
+  · simp [lost, World.base] at h
+  · simp [lost, World.base] at h
+  · simp only [lost, WithinPeriod] at h; exact absurd h (by decide)
+/-- 개인 사업주는 파산해도 이 규칙으로 책임을 벗지 않는다. 특별한 사정이 있는 대표자도 같다. -/
+example : ¬ LostAuthority (lost { World.base with role := some .owner } 20080410 .bankruptcy) := by
+  simp [LostAuthority, AuthorityLost, lost]
+example : ¬ LostAuthority (lost { World.base with role := some .corpRep, blameSpecial := some true } 20080410 .bankruptcy) := by
+  simp [LostAuthority, AuthorityLost, lost, World.base]
+/-- 명목상으로만 등기된 대표자(99도2910)는 대표자라는 것만으로 사용자가 되지 않는다. -/
+example : ¬ Employer { World.base with role := some .corpRep, ownStaff := true, repExcluded := some true } := by
+  simp [Employer, OutwardOwner, BusinessManager, ActualManager, World.base]
 
 end VJK.Labor.WageSettlement

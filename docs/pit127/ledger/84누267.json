@@ -321,14 +321,41 @@
       "quote": "원심의 위 사실인정은 정당하게 시인되고"
      },
      "note": "1976·1977년도 두 해분 급여다. 1976년분으로 적었고 1977년분도 같은 구조다."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "이 사건 원고에 대한 갑종 근로소득세등 원천제세부과처분",
+     "prop": "w.collected = true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "same_case_doctrine": [],
-   "model": "wagePayer := some .foreignOffice\nwageExpensedAtBranch := true\nincomeYear := some 1976",
-   "goal": "ClassBWage w",
-   "proof": "exact ⟨hf.f1, 1976, hf.f3, by decide⟩"
+   "model": "wagePayer := some .foreignOffice\nwageExpensedAtBranch := true\nincomeYear := some 1976\ncollected := true",
+   "goal": "CollectionUnlawful w",
+   "proof": "exact .classB hf.f4 ⟨hf.f1, 1976, hf.f3, by decide⟩ (by decide)",
+   "doctrines_used": [],
+   "note": "이 급여 부분에 대한 원천징수 처분이 위법하다는 것이다. 국내지점이 비용으로 계상했다는 사정(f2)은 증명에 쓰지 않는다. 1988년까지의 급여에만 맞다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제21조 제1항 제2호",
+      "quote": "(나)국외에 있는 외국인 또는 외국법인(國內支店 또는 國內營業所를 제외한다)으로부터 받는 급여",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "2796"
+     },
+     {
+      "law": "소득세법",
+      "article": "제142조 제1항",
+      "quote": "4\\. 갑종에 속하는 근로소득금액",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "2796"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

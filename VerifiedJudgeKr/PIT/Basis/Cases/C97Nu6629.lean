@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s11] 원문: "원심이 이 사건 부동산의 실지취득가액을 확인할 수 없는 것으로 보아 기준시가에 의하여 양도차익을 산정한 이 사건 과세처분을 유지한 조치는 결과적으로 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: real_price
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -31,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .realty
   /-- [s9] 원문: "소외 2에게 이 사건 부동산을 대금 513,860,000원에 매도하고" -/
   f3 : w.transferPrice = some 513860000
-  /-- [s13] 원문: "이 사건 부동산의 실지취득가액을 확인할 수 없는 이상" -/
-  f4 : w.acqPrice = none
   /-- [s9] 원문: "이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 평가하여 1996. 9. 16. 원고에 대하여 양도소득세 금 59,943,210원(가산세 포함)의 부과처분" -/
   f5 : w.assessed = .standard
   /-- [s9] 원문: "이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 평가하여 1996. 9. 16. 원고에 대하여 양도소득세 금 59,943,210원(가산세 포함)의 부과처분" -/
@@ -43,18 +43,15 @@ structure Findings (w : World) : Prop where
   f8 : w.lawBefore = some 4520
   /-- [m1] 원문: "구 소득세법시행령(1992. 12. 31. 대통령령 제13802호로 개정되기 전의 것) 제94조 제1항 제1호" -/
   f9 : w.decreeBefore = some 13802
+  /-- [s11] 원문: "위 양도약정 당시 원고와 소외 1이 이 사건 부동산의 가액은 물론 그 대가인 위자료와 양육비의 액수도 정하지 아니하였음을 알 수 있고" -/
+  f10 : w.acqUnfixed = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "취득 당시의 감정가액을 실지취득가액으로 볼 수도 없으므로" -/
-  a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
+theorem holding (w : World) (hf : Findings w) : Lawful w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f1
   have hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp only [LawHas, Has, hd] at h2; omega
   simp only [Lawful, hf.f5]
-  exact Or.inl ⟨hS, not_filing_of_not_confirmed w (fun hD => by have := hD.2; simp only [LawHas, Has, hd] at this; omega) ha.a1,
-    not_public_of_date w d hd (by omega)⟩
+  exact Or.inl ⟨hS, not_filing_of_unprovable w hD (.noAcqPrice hf.f10), not_binds w hD (Or.inl (by simp only [DecLacks, Lacks, hd]; omega))⟩
 
 #assert_no_extra_axioms holding
 
@@ -65,10 +62,11 @@ def model : World :=
     transferPrice := some 513860000
     assessDate := some 19960916
     lawBefore := some 4520
-    decreeBefore := some 13802 }
+    decreeBefore := some 13802
+    acqUnfixed := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨⟨19921020, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

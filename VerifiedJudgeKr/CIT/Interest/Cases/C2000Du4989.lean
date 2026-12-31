@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s14] 원문: "원심의 위와 같은 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: rescinded_holding
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1993. 8. 20. 소유권이전등기를 경료" -/
   f1 : w.acquired = some 19930820
@@ -35,14 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.ground = .excessLand
   /-- [s13] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3" -/
   f5 : w.lawBefore = some 5581
+  /-- [s9] 원문: "광주광역시로부터 토지사용승낙을 받고 그 명의로 소유권이전등기를 경료하여" -/
+  f6 : w.couldUse = true
+  /-- [s9] 원문: "1995. 9. 21. 쟁점토지에 대한 원고 명의의 소유권이전등기를 말소하여 이를 광주광역시에 반환한 사실" -/
+  f7 : w.disposed = some 19950921
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고가 이를 취득한 1993. 8. 20.경부터 반환할 때까지는 쟁점토지를 취득, 보유하고 있었던 것이므로" -/
-  a1 : w.titleValid
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Held w ∧ RealtyBody w := by
-  refine ⟨ha.a1, ?_⟩
+theorem holding (w : World) (hf : Findings w) : Held w ∧ RealtyBody w := by
+  refine ⟨Or.inr ⟨hf.f6, 19930820, 19950921, hf.f1, hf.f7, by decide⟩, ?_⟩
   simp only [RealtyBody, hf.f4]
   exact Or.inl ⟨Or.inr ⟨5581, hf.f5, by decide⟩, ⟨66116, 27671, hf.f2, hf.f3, by omega⟩⟩
 
@@ -55,11 +56,12 @@ def model : World :=
     area := some 66116
     baseArea := some 27671
     ground := .excessLand
-    titleValid := True
-    lawBefore := some 5581 }
+    lawBefore := some 5581
+    couldUse := true
+    disposed := some 19950921 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 제388조의 근거가 없어 보수를 청구(보유)할 수 없다
 [s18] 원문: "이러한 원심의 판단에는 상법 제388조 및 이사의 보수청구권에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: pay_sole_owner
+이 판결이 스스로 세운 법리로 증명함: pay_consent, pay_scope
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고는 소외 1과 함께 원고 회사의 공동대표이사 겸 사내이사로서" -/
   f1 : w.office = some .director
@@ -35,16 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.meetingPay = some .absent
   /-- [s8] 원문: "각 25% 및 50% 비율의 주식을, 소외 2는 사내이사로서 25% 비율의 주식을 각 소유하고 있다" -/
   f4 : w.soleShareholder = some false
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고 회사로부터 총 4억 1,700만 원을 보수 명목으로 지급받았다" -/
-  a1 : w.payForOffice
+  f5 : w.paidAs = some .salary
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
-  refine ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨?_, ?_⟩, Or.inl hf.f4⟩
-  · exact Or.inl hf.f2
-  · exact Or.inl hf.f3
+theorem holding (w : World) (hf : Findings w) : w.special ∨ PayBarred w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · refine Or.inr ⟨⟨Or.inl hf.f1, Or.inr hf.f5⟩, ⟨?_, ?_⟩, Or.inl ⟨hf.f4, h⟩⟩
+    · exact Or.inl hf.f2
+    · exact Or.inl hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +54,10 @@ def model : World :=
     charterPay := some .absent
     meetingPay := some .absent
     soleShareholder := some false
-    payForOffice := True }
+    paidAs := some .salary }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

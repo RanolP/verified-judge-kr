@@ -239,7 +239,8 @@
      "src": "s26",
      "quote": "발행 법인 최대주주의 특수관계인이 아닌 자가",
      "prop": "¬ w.relatedToMajor",
-     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2).",
+     "disputed": false
     }
    ],
    "goal": "NotChargeable w",
@@ -251,7 +252,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "limit_cb_unrelated"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

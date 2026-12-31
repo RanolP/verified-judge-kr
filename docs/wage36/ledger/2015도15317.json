@@ -119,27 +119,50 @@
      "src": "s11",
      "quote": "공소외 2는 2013. 4. 16.경 공소외 1을 해고하면서",
      "prop": "w.endKind = some .dismissal"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s11",
-     "quote": "위 해고는 근로기준법 제27조에 위배되어 효력이 없다고 보아야 한다",
-     "prop": "¬ w.dismissalEffective"
+     "quote": "2013. 4. 16.경 공소외 1을 해고하면서",
+     "prop": "w.dismissedOn = some 20130416"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "그 해고사유와 해고시기를 서면으로 통지하지 않은 사실",
+     "prop": "w.dismissalInWriting = some false"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.noticeRuleExcluded = none"
     }
    ],
+   "assessments": [],
    "goal": "¬ Offense w",
    "doctrines_used": [
     "lawful_termination"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_offense_of_not_terminated w (not_terminated_of_void w hf.f2 ha.a1)",
-   "model": "charge := .lsa\nendKind := some .dismissal",
-   "note": "옛 값(unlawful)과 같다. 근로관계가 끝난 경위는 법원이 인정한 해고(s11)로 옮겼다. 법원은 그 해고 말고는 공소사실의 퇴직 일자에 근로관계가 끝났다고 인정할 증거가 없다고 했다(s12). 해고사유와 해고시기를 서면으로 통지하지 않았다는 인정사실(s11)은 해고의 효력 판단(dismissalEffective)의 재료라서 따로 옮기지 않고, 효력이 없다는 법원 판단을 전제로 받았다. 해고일(2013. 4. 16.경)은 지급사유 발생일이 아니므로(법원은 지급사유가 발생하지 않았다고 봄) endDate로 옮기지 않았다. 피고인이 식당을 운영했다는 것은 공소사실 요지(s10)에만 있어 role로 옮기지 않았다.",
+   "proof": "have _ := hf.f1\nexact not_offense_of_not_terminated w\n  (not_terminated_of_unwritten w hf.f2 ⟨hf.f4, by simp [hf.f5], 20130416, hf.f3, by decide⟩)",
+   "model": "charge := .lsa\nendKind := some .dismissal\ndismissedOn := some 20130416\ndismissalInWriting := some false",
+   "note": "옛 값(unlawful)과 같다. 해고가 효력이 없다는 것은 전에 법원 판단으로 받았으나, 서면으로 통지하지 않았다는 인정사실(f4)과 근로기준법 제27조 제2항으로 끌어냈다(2027-01). 제27조는 상시 4명 이하 사업장에는 적용되지 않는데 판결문에 근로자 수의 표기가 없어 그런 사정이 없다는 것(f5)으로 드러냈다. 법원은 그 해고 말고는 공소사실의 퇴직 일자에 근로관계가 끝났다고 인정할 증거가 없다고 했다(s12). 피고인이 식당을 운영했다는 것은 공소사실 요지(s10)에만 있어 role로 옮기지 않았다.",
    "same_case_doctrine": [
     "lawful_termination"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제27조",
+      "quote": "근로자에 대한 해고는 제1항에 따라 서면으로 통지하여야 효력이 있다",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "11270"
+     }
+    ]
+   }
   },
   {
    "id": "2015도15317-2",
@@ -163,27 +186,50 @@
      "src": "s11",
      "quote": "공소외 2는 2013. 4. 16.경 공소외 1을 해고하면서",
      "prop": "w.endKind = some .dismissal"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s11",
-     "quote": "위 해고는 근로기준법 제27조에 위배되어 효력이 없다고 보아야 한다",
-     "prop": "¬ w.dismissalEffective"
+     "quote": "2013. 4. 16.경 공소외 1을 해고하면서",
+     "prop": "w.dismissedOn = some 20130416"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "그 해고사유와 해고시기를 서면으로 통지하지 않은 사실",
+     "prop": "w.dismissalInWriting = some false"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.noticeRuleExcluded = none"
     }
    ],
+   "assessments": [],
    "goal": "¬ Offense w",
    "doctrines_used": [
     "lawful_termination"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_offense_of_not_terminated w (not_terminated_of_void w hf.f2 ha.a1)",
-   "model": "charge := .rba\nendKind := some .dismissal",
-   "note": "옛 값(unlawful)과 같다. 근로관계가 끝난 경위는 법원이 인정한 해고(s11)로 옮겼다. 법원은 그 해고 말고는 공소사실의 퇴직 일자에 근로관계가 끝났다고 인정할 증거가 없다고 했다(s12). 해고사유와 해고시기를 서면으로 통지하지 않았다는 인정사실(s11)은 해고의 효력 판단(dismissalEffective)의 재료라서 따로 옮기지 않고, 효력이 없다는 법원 판단을 전제로 받았다. 해고일(2013. 4. 16.경)은 지급사유 발생일이 아니므로(법원은 지급사유가 발생하지 않았다고 봄) endDate로 옮기지 않았다. 피고인이 식당을 운영했다는 것은 공소사실 요지(s10)에만 있어 role로 옮기지 않았다.",
+   "proof": "have _ := hf.f1\nexact not_offense_of_not_terminated w\n  (not_terminated_of_unwritten w hf.f2 ⟨hf.f4, by simp [hf.f5], 20130416, hf.f3, by decide⟩)",
+   "model": "charge := .rba\nendKind := some .dismissal\ndismissedOn := some 20130416\ndismissalInWriting := some false",
+   "note": "옛 값(unlawful)과 같다. 해고가 효력이 없다는 것은 전에 법원 판단으로 받았으나, 서면으로 통지하지 않았다는 인정사실(f4)과 근로기준법 제27조 제2항으로 끌어냈다(2027-01). 제27조는 상시 4명 이하 사업장에는 적용되지 않는데 판결문에 근로자 수의 표기가 없어 그런 사정이 없다는 것(f5)으로 드러냈다. 법원은 그 해고 말고는 공소사실의 퇴직 일자에 근로관계가 끝났다고 인정할 증거가 없다고 했다(s12). 피고인이 식당을 운영했다는 것은 공소사실 요지(s10)에만 있어 role로 옮기지 않았다.",
    "same_case_doctrine": [
     "lawful_termination"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제27조",
+      "quote": "근로자에 대한 해고는 제1항에 따라 서면으로 통지하여야 효력이 있다",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "11270"
+     }
+    ]
+   }
   }
  ]
 }

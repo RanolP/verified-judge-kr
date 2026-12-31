@@ -64,9 +64,9 @@ namespace I3
 [s22] 원문: "비업무용 부동산으로 본 원심판결에는 비업무용 부동산에 관한 법리오해의 위법이 있으므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "신문로구역 제1재개발사업지구 내에 있는 이 사건 신문로 토지의 소유자" -/
+  /-- [s24] 원문: "이로써 그 토지가 원고의 고유업무에 사용되었다고 할 수는 없다고 판단하였다" -/
   f1 : w.ground = .unused
   /-- [s20] 원문: "1986. 12. 1. 신문로구역 제1지구 재개발사업의 건물신축공사에 착공" -/
   f2 : w.constructionStart = some 19861201
@@ -74,10 +74,12 @@ structure Findings (w : World) : Prop where
   f3 : w.constructionContinued = true
   /-- [s21] 원문: "1990, 1991 각 사업연도" -/
   f4 : w.fiscalYear = some 1991
+  /-- [s20] 원문: "원고가 취득할 건물의 용도를 원고의 사옥으로 결정하고" -/
+  f5 : w.constructionForBusiness = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩
+  exact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f5, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -87,10 +89,11 @@ def model : World :=
     ground := .unused
     constructionStart := some 19861201
     constructionContinued := true
+    constructionForBusiness := true
     fiscalYear := some 1991 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

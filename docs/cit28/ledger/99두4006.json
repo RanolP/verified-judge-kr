@@ -560,18 +560,33 @@
    ],
    "assessments": [],
    "conclusion": {
-    "src": "s17",
+    "src": "s13",
     "quote": "같은 취지의 원심판결은 정당하고"
    },
    "status": "proved",
    "model": "ground := .forest\nownershipSuit := true\ncourtMeasure := some .noticeRegistration",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "enumerated_exceptions"
+   ],
    "goal": "¬ CourtUseBanned w ∧ ¬ JustifiedExcuse w",
    "proof": "constructor\n· rintro ⟨_, h⟩\n  rw [hf.f3] at h\n  cases h\n· rintro ⟨h, _⟩\n  rw [hf.f1] at h\n  cases h",
    "doctrines_used": [
+    "enumerated_exceptions",
     "notice_registration"
    ],
-   "note": "다툰 제외사유 둘(법원에 의한 사용 금지, 정당한 사유)이 서지 않는다는 것만 증명했다. 임업이 주업이 아니라는 문장은 원고 주장(a22)뿐이라 본문 요건은 목표에 없다. 규칙의 위임 한계·과세권 남용·신의칙 다툼도 목표에 없다. 예고등기의 효력은 94다21740(원심 a59가 인용, 원문 확인)에서 왔다."
+   "note": "다툰 제외사유 둘(법원에 의한 사용 금지, 정당한 사유)이 서지 않는다는 것만 증명했다. 임업이 주업이 아니라는 문장은 원고 주장(a22)뿐이라 본문 요건은 목표에 없다. 규칙의 위임 한계·과세권 남용·신의칙 다툼도 목표에 없다. 예고등기의 효력은 94다21740(원심 a59가 인용, 원문 확인)에서 왔다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "당해부동산 취득후 소유권에 관한 소송이 계속중인 부동산으로서 법원에 의하여 사용이 금지된 것",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

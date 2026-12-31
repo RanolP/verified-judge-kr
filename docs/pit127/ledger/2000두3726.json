@@ -111,7 +111,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "이를 장차 반제할 채무를 부담하는 것으로서",
-     "prop": "w.repayableDebt"
+     "prop": "w.repayableDebt",
+     "disputed": true
     }
    ],
    "goal": "OutflowToRepresentative w",
@@ -123,7 +124,11 @@
    "model": "salesOmitted := true\nbookedAsLoanFromRep := true",
    "same_case_doctrine": [
     "omitted_sales"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원이 이 쟁점에서 판단한 것은 매출누락액이 사외로 유출되어 대표이사에게 귀속되었다는 것뿐이고(s9), 이를 부정한 원심을 사외유출의 법리 오해로 파기했다(s10)."
+   }
   }
  ]
 }

@@ -124,8 +124,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "Unlawful w는 과세관청이 쓴 기준(w.assessed)에 따라 갈리는데, 판결문에 피고가 기준시가로 과세했다는 구절이 없다('실지거래가액을 확인할 수 없다는 이유로 한 … 부과처분'에서 짐작될 뿐이다). 또 과세관청의 결정일과 시행령 개정 표기가 없어 구 시행령 제170조 제4항 적용 시기(Dec1996Off w)를 세울 수 없다. 그 시기임을 가정하면 기준시가 원칙 시기이고 제3호의 신고 사유를 갖췄다는 점을 부분 증명했다(증빙서류로 실지거래가액이 확인되지 않는다고 할 수 없다는 판단 1개를 전제로 받음. 이중부정을 푸는 데 고전논리를 썼다).",
    "partial": {
-    "goal": "Dec1996Off w → StdEra w ∧ FilingGround w",
-    "proof": "intro hD\nobtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f4⟩\nexact ⟨hS, .docs ⟨hS, hD⟩ (by simp only [DecLacks, Lacks, hd]; omega) hf.f3 (Classical.not_not.mp ha.a1)⟩"
+    "goal": "¬ Unprovable w → Dec1996Off w → StdEra w ∧ FilingGround w",
+    "proof": "intro hU hD\nobtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f4⟩\nexact ⟨hS, .docs ⟨hS, hD⟩ (by simp only [DecLacks, Lacks, hd]; omega) hf.f3 ⟨Classical.not_not.mp ha.a1, hU⟩⟩"
    },
    "model": "transferDate := some 19830524\nprelim := .actual\ndocsByFinalDeadline := true\nfilingConfirmed := True",
    "consistent_proof": "exact ⟨⟨⟨19830524, rfl, by decide, by decide⟩, rfl, rfl, rfl⟩, ⟨fun h => h trivial⟩⟩",

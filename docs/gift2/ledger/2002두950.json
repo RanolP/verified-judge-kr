@@ -120,7 +120,7 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "소외 2에게 양도소득세를 부과하였다가",
+     "quote": "소외 2에게 양도소득세를 부과하였다가 소외 1로부터 원고에게 소유권이 이전되자 다시 원고가 이를 소외 2로부터 증여받은 것으로 보아 원고에게 증여세를 부과하였다",
      "prop": "w.reliedTaxPayer = some .otherPerson"
     }
    ],
@@ -132,7 +132,11 @@
     "income_tax_recipient_only"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 판단은 이중과세가 아니라는 것뿐이다(s11·s12). 증여인지와 과세가액은 따로 판단했다(s7·s8, s9·s10)."
+   }
   }
  ]
 }

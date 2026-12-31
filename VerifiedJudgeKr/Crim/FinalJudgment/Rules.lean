@@ -136,8 +136,9 @@ inductive Relation
 
 /-- 처분의 종류에 맞는 기준일이면 그날.
 * 판결: [법리] 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(82도2829: 항소심이 열렸으면 항소심 판결 선고시. 93도836: 항소이유서 미제출로 항소가 결정 기각되었으면 그 결정시).
-* 재심판결: [법리] 재심대상판결 뒤의 후행범죄에는 미치지 않는다(2018도20698).
-* 약식명령: [법리] 고지일이 아니라 발령시(84도1129).
+* 재심판결: [법리 retrial_cutoff] 상습범으로 유죄의 확정판결을 받은 사람의 재심판결은 재심대상판결 뒤의 (같은 습벽의) 후행범죄에
+  미치지 않는다(2018도20698, 2016도756). 상습범이 아닌 포괄일죄는 이 판결들이 말하지 않아 `Covered`에서 정하지 않는다.
+* 약식명령: [법리 cutoff_order] 고지일이 아니라 발령시(84도1129).
 * 즉결심판: 선고시. 이를 말한 판결을 찾지 못했다. 판결·약식명령의 법리(심리할 수 있었던 최후의 때)를 옮긴 해석이다.
 * 소년 보호처분: 결정일. 역시 같은 법리를 옮긴 해석이다. -/
 def cutoff : Option Prior → Option RefDate → Option Date
@@ -205,7 +206,7 @@ structure World where
   prosecutorIndicted : Option Bool
   /-- 경찰서장이 임의로 통고처분을 취소했는지. 규칙에 쓰지 않는다(취소해도 같다). -/
   noticeCancelled : Option Bool
-  /-- 범칙자가 통고처분에 이의를 신청했는지. 규칙에 쓰지 않는다(`NoticeBar`의 설명). -/
+  /-- 범칙자가 통고처분에 이의를 신청했는지(`NoticeBar`의 설명). -/
   noticeObjected : Option Bool
   /-- 통고 불이행에 따른 즉결심판 청구를 판사가 기각했는지. -/
   quickClaimRejected : Option Bool
@@ -299,6 +300,12 @@ structure World where
   appealByCounsel : Option Bool := none
   /-- 상소가 피고인의 사망에 따른 공소기각 결정을 구하는 취지인지. -/
   appealSeeksDismissal : Option Bool := none
+  /-- 통고처분이 이 공소사실에 적힌 바로 그 범행을 이유로 한 것인지(사실). 다른 행위와의 동일성 평가(`relation`)가 아니다. -/
+  noticeActCharged : Option Bool := none
+  /-- 법리가 "특별한 사정이 없는 한"이라고 남겨 둔 특별한 사정을 법원이 인정했는지. -/
+  specialCircumstance : Option Bool := none
+  /-- 특별한 사정의 효과처럼 판결이 말하지 않아 규칙이 답을 정하지 않는 부분. 전제로 적을 수 없다. -/
+  undeterminedOther : Prop := False
 
 /-! ## 확정판결의 효력을 갖는 처분: 형사소송법 제326조 제1호 -/
 
@@ -308,17 +315,19 @@ structure World where
   그 전의 조문은 확인하지 못했다. `docs/jeop326/versions.md`).
 * 도로교통법의 범칙금 납부: 제164조 제3항(2006. 6. 1. 법률 제7545호 시행 전 제119조 제3항).
 * 경범죄 처벌법의 범칙금 납부: 제8조 제3항(2013. 3. 22. 법률 제11401호 시행 전 제7조 제3항, 더 앞서는 제7조 제2항).
-* 조세범 처벌절차법의 통고 이행: 제15조 제3항(2012. 7. 1. 시행본). [법리] 고발한 뒤의 통고처분은 권한이 없어진 뒤의 것이라
-  효력이 없고, 이행해도 일사부재리의 효력이 없다(2014도10748).
+* 조세범 처벌절차법의 통고 이행: 제15조 제3항(2012. 7. 1. 시행본). [법리 tax_after_accusation] 고발한 뒤의 통고처분은
+  권한이 없어진 뒤의 것이라 "특별한 사정이 없는 한" 효력이 없고, 이행해도 일사부재리의 효력이 없다(2014도10748).
+  특별한 사정이 인정된 때의 효과는 정하지 않는다(`undeterminedOther`).
 * 그 밖의 처분은 확정판결이 아니다: 외국판결(83도2366), 과태료(91도2536), 교정시설의 징벌(2000도3874),
-  정식재판청구권 회복결정이 확정된 약식명령([법리] 확정력이 없어진다, 2007도798),
-  소년·가정 보호처분(85도21. 공소기각 사유는 `ProtectionBar`), 가정폭력 불처분결정(2016도5423),
+  정식재판청구권 회복결정이 확정된 약식명령([법리 reopened_order] 확정력이 없어진다, 2007도798),
+  소년·가정 보호처분(85도21. 공소기각 사유는 `ProtectionBar`), 가정폭력 불처분결정([법리 no_disposition] 2016도5423),
   불기소처분, 공소기각의 재판. -/
 def HasFinalForce (w : World) : Prop :=
   match w.prior with
   | some .judgment | some .retrial | some .summaryOrder | some .quickTrial => w.priorFinal = some true
   | some .trafficNotice | some .minorNotice => w.noticePaid = some true
-  | some .taxNotice => w.noticePaid = some true ∧ w.noticeAfterAccusation ≠ some true
+  | some .taxNotice => w.noticePaid = some true ∧
+      (w.noticeAfterAccusation ≠ some true ∨ (w.specialCircumstance = some true ∧ w.undeterminedOther))
   | _ => False
 
 /-- 범행이 기준시 뒤다. -/
@@ -348,19 +357,21 @@ def HabitualOk (w : World) : Prop := w.convictedAsHabitual = some true
 def Split (w : World) : Prop := w.splitByOther = some true
 
 /-- 확정된 처분의 효력이 이 공소사실에 미친다.
-* 통고처분: [법리] 통고처분 때까지의 행위 가운데 통고 이유에 적힌 범칙행위 자체와 그와 동일성이 인정되는 행위에만
+* 통고처분: [법리 penalty_scope, penalty_after] 통고처분 때까지의 행위 가운데 통고 이유에 적힌 범칙행위 자체와 그와 동일성이 인정되는 행위에만
   미친다(2009도12249, 2022도10024). 같은 때와 곳의 행위라도 별개의 형사범죄행위에는 미치지 않는다(2006도4322).
   그래서 포괄일죄·상상적 경합으로는 넓히지 않았다(해석).
 * 재판: 기본적 사실관계가 같거나, [법리] 상상적 경합인 죄이거나(2017도11687), 포괄일죄이면서 기준시 전의 범행이다
   (`Split`이 아니어야 하고, 상습범이면 `HabitualOk`도). 별개의 범죄에는 미치지 않는다.
-  같은 사실이라도 범행이 기준시 뒤까지 이어졌으면 전부에 미친다고 하지 못한다(`undeterminedTiming`). -/
+  같은 사실이라도 범행이 기준시 뒤까지 이어졌으면 전부에 미친다고 하지 못한다(`undeterminedTiming`).
+  재심판결이 상습범을 처벌한 것이 아니면 포괄일죄의 후행범죄에 미치는지 정하지 않는다(`undeterminedOther`). -/
 def Covered (w : World) : Prop :=
   match w.prior with
   | some .trafficNotice | some .minorNotice | some .taxNotice => w.relation = some .sameFact
   | _ =>
     match w.relation with
     | some .sameFact | some .oneAct => ¬ EndsAfterOf w.prior w.act w.ref ∨ w.undeterminedTiming
-    | some .continuing => ¬ Split w ∧ BeforeCutoff w
+    | some .continuing => ¬ Split w ∧ (BeforeCutoff w ∨
+        (w.prior = some .retrial ∧ w.convictedAsHabitual ≠ some true ∧ w.undeterminedOther))
     | some .habitual => HabitualOk w ∧ ¬ Split w ∧ BeforeCutoff w
     | some .separate | none => False
 
@@ -369,7 +380,7 @@ def Covered (w : World) : Prop :=
 /-- 제1호: 확정판결(또는 같은 효력의 처분)이 있고 그 효력이 이 공소사실에 미친다. -/
 def FinalBar (w : World) : Prop := HasFinalForce w ∧ Covered w
 
-/-- 제2호: 사면. [법리] 일반사면만 말한다(99도2983). 사면법 제5조 제1항 제1호·제2호. -/
+/-- 제2호: 사면. [법리 general_amnesty] 일반사면만 말한다(99도2983, 2011도1932 전원합의체). 사면법 제5조 제1항 제1호·제2호. -/
 def AmnestyBar (w : World) : Prop := w.amnesty = some .general ∧ w.amnestyCovers
 
 /-- 제4호: 범죄 후의 법령개폐로 형이 폐지되었다.
@@ -409,19 +420,22 @@ def itemNo (g : Ground327) (d : Date) : Nat :=
     | .reindictment => 5
     | .procedureVoid => 8
 
-/-- [법리] 통고처분을 받고 범칙금을 내지 않은 범칙행위에는 납부기간 전후를 불문하고 검사가 바로 공소를 제기할 수 없다.
+/-- [법리 notice_blocks] 통고처분을 받고 범칙금을 내지 않은 범칙행위에는 납부기간 전후를 불문하고 검사가 바로 공소를 제기할 수 없다.
 경찰서장의 즉결심판 청구 절차를 거쳐야 하고, 경찰서장이 통고처분을 임의로 취소해도 같다(2017도13409, 2020도15194,
 2021도15467). 범칙자가 즉결심판 청구 절차를 거쳐 공판에 온 사건과, 즉결심판 청구가 기각되어 송치된 사건(즉결심판에 관한 절차법 제5조)은
-다르다. 범칙자가 이의를 신청하면 경찰서장이 납부기간 전에도 즉결심판을 청구할 수 있다(2021도15467). 그 판결은 검사가
-바로 기소할 수 있다고 하지는 않았으므로 이의신청만으로 이 제한을 풀지 않는다. 통고 뒤의 행위와 동일성이 없는 행위에는 미치지 않는다(2022도10024). -/
+다르다. 2021도15467은 이 법리가 범칙자의 이의신청이 없었던 사안의 것이고, 이의를 신청했으면 경찰서장이 납부기간 전에도
+즉결심판을 청구할 수 있다고 했다. 이의를 신청한 때 검사가 바로 기소할 수 있는지는 말하지 않아 정하지 않는다(`undeterminedOther`).
+[법리 penalty_scope] 제한은 통고 이유에 적힌 그 범칙행위(`noticeActCharged`)와 그와 동일성이 인정되는 행위(`relation`)에만 미치고,
+[법리 penalty_after] 통고 뒤의 행위에는 미치지 않는다(2022도10024, 2023도751). -/
 def NoticeBar (w : World) : Prop :=
   (w.prior = some .trafficNotice ∨ w.prior = some .minorNotice) ∧
   w.noticeIssued = some true ∧ w.noticePaid ≠ some true ∧
   w.prosecutorIndicted = some true ∧ w.quickClaimRejected ≠ some true ∧
-  w.relation = some .sameFact
+  (w.noticeObjected ≠ some true ∨ w.undeterminedOther) ∧
+  (w.relation = some .sameFact ∨ (w.noticeActCharged = some true ∧ ¬ AfterCutoff w))
 
 /-- 확정된 보호처분을 받은 사건을 다시 기소했다: 소년법 제53조, 가정폭력처벌법 제16조.
-[법리] 확정판결이 아니므로 면소가 아니라 공소기각이고, 포괄일죄인 사건도 같다(85도21). 보호처분이 취소되어 송치된
+[법리 protection_dismissal] 확정판결이 아니므로 면소가 아니라 공소기각이고, 포괄일죄인 사건도 같다(소년: 85도21, 96도47. 가정폭력: 2016도5423). 보호처분이 취소되어 송치된
 경우(두 조의 단서)는 뺀다. 상상적 경합인 사건은 말한 판결을 찾지 못했다(이 술어의 부정을 증명하지 않는다). 확정 요건은 가정폭력 쪽에만 조문에 있다. -/
 def ProtectionBar (w : World) : Prop :=
   (w.prior = some .juvenileProtection ∨ (w.prior = some .familyProtection ∧ w.priorFinal = some true)) ∧
@@ -430,11 +444,12 @@ def ProtectionBar (w : World) : Prop :=
     (w.prior = some .juvenileProtection ∧ (w.relation = some .habitual ∨ w.relation = some .continuing) ∧
       BeforeCutoff w))
 
-/-- [법리] 검사의 기명날인 또는 서명이 없는 공소장으로 한 공소제기는, 뒤에 보완하지 않으면 무효다
-(2019도17150, 2007도4961). 형사소송법 제57조 제1항, 제254조 제1항. 제57조 제1항은 2008. 1. 1. 시행 법률 제8496호
+/-- [법리 signature] 검사의 기명날인 또는 서명이 없는 공소장으로 한 공소제기는 "특별한 사정이 없는 한" 무효이고, 공소를 제기한 검사가
+뒤에 보완하면 유효하게 될 수 있다(2019도17150, 2007도4961, 2010도17052). 보완 밖의 특별한 사정은 정하지 않는다(`undeterminedOther`). 형사소송법 제57조 제1항, 제254조 제1항. 제57조 제1항은 2008. 1. 1. 시행 법률 제8496호
 (2007. 6. 1. 공포) 전에는 서명날인을 요구하고 기명날인으로 갈음하게 했다(`docs/jeop326/versions.md`). -/
 def SignatureVoid (w : World) : Prop :=
-  w.prosecutorSigned = some false ∧ w.signatureCured ≠ some true
+  w.prosecutorSigned = some false ∧ w.signatureCured ≠ some true ∧
+    (w.specialCircumstance ≠ some true ∨ w.undeterminedOther)
 
 /-- 검사가 공소장을 끝내 내지 않아 공소제기가 성립하지 않았다. [법리] 공소장의 제출은 공소제기의 본질적 요소이고,
 뒤에 내면 그때 공소제기가 성립한다(2003도2735). 공소제기가 무효인 경우(제327조)와 다르므로 `Dismiss327`에 넣지 않는다. -/
@@ -445,7 +460,7 @@ def Entrapment (w : World) : Prop :=
   w.inducerIsAgent = some true ∧ w.inducedIntent
 
 /-- 공소가 제기된 사건에 같은 법원에 다시 공소가 제기되었다.
-* [법리] 별개의 공소장으로 다시 기소한 경우만 말한다(82도1199).
+* [법리 separate_indictment] 별개의 공소장으로 다시 기소한 경우만 말한다(82도1199).
 * [법리] 먼저 기소된 사실까지 합쳐 전부를 포괄일죄로 심판해 달라는 추가기소는 공소장변경과 같이 보아
   실체판단을 한다(96도1698, 93도2178, 상상적 경합은 2012도2087). 그런 취지가 아니라고 인정된 때에만 사유로 본다.
 * 같은 사건이 여러 개의 법원에 계속되면 제12조·제13조에 따라 심판할 법원이 정해지고, 재판할 수 없게 된 법원은
@@ -493,14 +508,14 @@ def Dismiss328 (w : World) : Prop :=
 
 /-! ## 2027-01에 더한 규칙 -/
 
-/-- [법리] 2003도2735 s11~s14: 공소장의 제출은 공소제기의 본질적 요소다. 검사가 공소장 없이 기록만 보낸 것은 공소제기가
+/-- [법리 late_filing] 2003도2735 s11~s14(앞부분은 2015도3682도 같다): 공소장의 제출은 공소제기의 본질적 요소다. 검사가 공소장 없이 기록만 보낸 것은 공소제기가
 성립하지 않은 것이지 성립했으나 무효인 것(제327조 제2호)이 아니고, 뒤에 공소장을 내면 그때 공소제기가 성립한다.
 그래서 기록만 보냈다는 이유로 공소를 기각할 수 없고 뒤의 공소장에 따라 실체를 판단한다.
-뒤에 낸 공소장에 다른 흠이 없다는 것까지 말하지는 않는다. -/
+뒤에 낸 공소장에 다른 흠이 없다는 것, 그래서 법원이 실체판단을 해야 한다는 것까지 말하지는 않는다(약한 목표). -/
 def LateFiling (w : World) : Prop :=
   w.indictmentFiled = some true ∧ ∃ a b, w.recordsOnlyOn = some a ∧ w.indictmentOn = some b ∧ a < b
 
-/-- [법리] 2019도16259 s7~s11: 공소장에는 간인하거나 이에 준하는 조치를 해야 하지만(형사소송법 제57조 제2항), 간인이 없더라도
+/-- [법리 missing_seal] 2019도16259 s7~s11: 공소장에는 간인하거나 이에 준하는 조치를 해야 하지만(형사소송법 제57조 제2항), 간인이 없더라도
 형식과 내용이 연속된 것으로 일체성이 인정되고 같은 검사가 작성했다고 인정되면 효력이 없는 서류가 아니고, 공소제기는
 제327조 제2호의 무효가 아니다. 기명날인·서명이 없는 경우(`SignatureVoid`)는 다르다. -/
 def SealMissingOk (w : World) : Prop :=
@@ -510,9 +525,10 @@ def SealMissingOk (w : World) : Prop :=
 def ActsDisjoint (w : World) : Prop :=
   ∃ p q, w.earlierActs = some p ∧ w.laterActs = some q ∧ (p.2 < q.1 ∨ q.2 < p.1)
 
-/-- [법리] 2007도2595, 93도2178 s23: 별개의 범행으로 나누어 기소된 둘이 병합 심리되는 과정에서 (상습범이 아닌) 포괄일죄로 밝혀졌으면,
+/-- [법리 joint_parts] 2007도2595, 93도2178 s23: 별개의 범행으로 나누어 기소된 둘이 병합 심리되는 과정에서 (상습범이 아닌) 포괄일죄로 밝혀졌으면,
 추가기소는 누락된 부분을 추가·보충하는 취지로 보아 전부에 실체판단을 한다. 석명절차를 거치지 않았어도 같다. 이중기소가 아니다.
-상습범은 넣지 않았다(99도3929는 이미 상습범으로 기소한 뒤의 별도 기소를 이중기소로 본다).
+상습범은 넣지 않았다(99도3929는 이미 상습범으로 기소한 뒤의 별도 기소를 이중기소로 본다. 단순일죄를 먼저 기소한 때는 2011도15356이 같은 법리를
+상습범에도 썼다).
 추가기소가 보충하는 취지가 아니라고 법원이 인정한 경우(`laterCoversAll = some false`)는 뺀다. 그래서 `DoubleCharge`와 함께 서지 않는다
 (`not_double_of_joint`). -/
 def JointlyTriedParts (w : World) : Prop :=
@@ -524,7 +540,7 @@ theorem not_double_of_joint (w : World) (h : JointlyTriedParts w) : ¬ DoubleCha
   · rw [h.1] at h1; cases h1
   · exact h.2.2.2.2 h2
 
-/-- [법리] 2023도6106 s7: 원심의 변호인은 피고인의 상소권을 대리할 뿐이라 피고인이 사망하면 상소하지 못하는 것이 원칙이지만
+/-- [법리 counsel_appeal] 2023도6106 s7: 원심의 변호인은 피고인의 상소권을 대리할 뿐이라 피고인이 사망하면 상소하지 못하는 것이 원칙이지만
 (98도253, 2014도8268), 사실심 법원이 사망을 간과하고 유죄판결을 선고했으면 공소기각 결정을 구하는 취지로 상소할 수 있다. -/
 def CounselAppealOk (w : World) : Prop :=
   w.appealByCounsel = some true ∧ w.appealSeeksDismissal = some true ∧ w.appealedGuilty = some true ∧
@@ -553,8 +569,9 @@ theorem not_before_of_after (w : World) (h : AfterCutoff w) : ¬ BeforeCutoff w 
     | stated b => simp only [ha] at h ⊢; simp [h]
     | dates b e => simp only [ha] at h ⊢; exact fun x => x.1 h
 
-/-- 기준시 뒤의 범행에는 확정판결의 효력이 미치지 않는다. -/
-theorem not_finalBar_of_after (w : World) (h : AfterCutoff w) : ¬ FinalBar w := by
+/-- 기준시 뒤의 범행에는 확정판결의 효력이 미치지 않는다. 재심판결이면 상습범을 처벌한 것이어야 한다. -/
+theorem not_finalBar_of_after (w : World) (h : AfterCutoff w)
+    (hr : w.prior = some .retrial → w.convictedAsHabitual = some true) : ¬ FinalBar w := by
   intro ⟨_, hc⟩
   have hs := not_same_of_after w h
   have hb := not_before_of_after w h
@@ -566,7 +583,9 @@ theorem not_finalBar_of_after (w : World) (h : AfterCutoff w) : ¬ FinalBar w :=
   · split at hc
     · exact hs.1 (by assumption)
     · exact hs.2 (by assumption)
-    · exact hb hc.2
+    · rcases hc.2 with h1 | ⟨h1, h2, _⟩
+      · exact hb h1
+      · exact h2 (hr h1)
     · exact hb hc.2.2
     · exact hc
     · exact hc
@@ -583,7 +602,7 @@ theorem finalBar_of_same (w : World) (hf : HasFinalForce w) (h : w.relation = so
   split <;> simp_all
 /-- 통고처분 뒤의 행위에는 통고처분에 따른 공소제기의 제한이 미치지 않는다. -/
 theorem not_noticeBar_of_after (w : World) (h : AfterCutoff w) : ¬ NoticeBar w :=
-  fun b => (not_same_of_after w h).1 b.2.2.2.2.2
+  fun b => b.2.2.2.2.2.2.elim (not_same_of_after w h).1 fun x => x.2 h
 theorem dismiss_of_notice (w : World) (h : NoticeBar w) : Dismiss327 w := Or.inl h
 theorem dismiss_of_protection (w : World) (h : ProtectionBar w) : Dismiss327 w := Or.inr (Or.inl h)
 theorem dismiss_of_signature (w : World) (h : SignatureVoid w) : Dismiss327 w := Or.inr (Or.inr (Or.inl h))
@@ -653,7 +672,7 @@ example (u : Prop) : FinalBar (order (.orderIssued 19830818) 19830817 u) := by
   simp [order, FinalBar, HasFinalForce, Covered, Split, World.base, BeforeCutoff, afterRef, cutoff]
 /-- 발령 다음 날(고지·확정 전)의 범행에는 미치지 않는다. -/
 example (u : Prop) : ¬ FinalBar (order (.orderIssued 19830818) 19830819 u) :=
-  not_finalBar_of_after _ (by simp [order, AfterCutoff, AfterCutoffOf, afterRef, cutoff])
+  not_finalBar_of_after _ (by simp [order, AfterCutoff, AfterCutoffOf, afterRef, cutoff]) (by simp [order])
 /-- 발령 당일의 범행은 날짜만으로 정해지지 않는다(어느 쪽도 증명되지 않는다). -/
 example : ¬ (∀ u, FinalBar (order (.orderIssued 19830818) 19830818 u)) ∧
     ¬ (∀ u, ¬ FinalBar (order (.orderIssued 19830818) 19830818 u)) := by
@@ -677,10 +696,15 @@ example : FinalBar { order (.orderIssued 19830818) 19830817 False with
 example : ¬ FinalBar { order (.orderIssued 19830818) 19830817 False with
     relation := some .habitual, convictedAsHabitual := some true, splitByOther := some true, coherent := by simp } := by
   simp [order, FinalBar, Covered, Split]
-/-- 재심대상판결 뒤의 범행에는 재심판결의 효력이 미치지 않는다. -/
+/-- 상습범의 재심대상판결 뒤의 범행에는 재심판결의 효력이 미치지 않는다. -/
 example : ¬ FinalBar { order (.originalRuling 20150101) 20150601 False with
-    prior := some .retrial, coherent := by simp [order] } :=
-  not_finalBar_of_after _ (by simp [order, AfterCutoff, AfterCutoffOf, afterRef, cutoff])
+    prior := some .retrial, relation := some .habitual, convictedAsHabitual := some true, coherent := by simp } :=
+  not_finalBar_of_after _ (by simp [order, AfterCutoff, AfterCutoffOf, afterRef, cutoff]) (by simp)
+/-- 상습범이 아닌 포괄일죄의 재심판결이면 어느 쪽도 증명되지 않는다. -/
+example : ¬ (∀ u, ¬ FinalBar { order (.originalRuling 20150101) 20150601 False with
+    prior := some .retrial, undeterminedOther := u, coherent := by simp [order] }) := by
+  simp [order, FinalBar, HasFinalForce, Covered, Split, World.base, BeforeCutoff, afterRef, cutoff]
+  exact ⟨True, trivial⟩
 /-- 과태료를 냈고 사실이 같아도 면소 사유가 아니다. -/
 example : ¬ FinalBar { World.base with
     prior := some .adminFine, priorFinal := some true, relation := some .sameFact,
@@ -721,6 +745,21 @@ example : ¬ ProtectionBar { World.base with
 /-- 납부기간이 지나 즉결심판 청구를 거쳐 공판에 온 사건은 막히지 않는다. -/
 example : ¬ NoticeBar { notice false with prosecutorIndicted := some false } := by
   simp [NoticeBar]
+/-- 이의를 신청했으면 어느 쪽도 증명되지 않는다. -/
+example : ¬ (∀ u, NoticeBar { notice false with noticeObjected := some true, undeterminedOther := u }) ∧
+    ¬ (∀ u, ¬ NoticeBar { notice false with noticeObjected := some true, undeterminedOther := u }) := by
+  simp [notice, NoticeBar, World.base]
+  exact ⟨⟨False, id⟩, ⟨True, trivial⟩⟩
+/-- 통고처분이 공소사실의 그 범행을 이유로 한 것이면 동일성 평가 없이도 막힌다. 통고 뒤의 행위이면 막히지 않는다. -/
+example : NoticeBar { World.base with
+    prior := some .minorNotice, noticeIssued := some true, prosecutorIndicted := some true,
+    act := some (.dates 20200223 20200223), noticeActCharged := some true, coherent := by simp [World.base] } := by
+  simp [NoticeBar, World.base, AfterCutoff, AfterCutoffOf, afterRef, cutoff]
+/-- 서명이 없는 공소장이라도 다른 특별한 사정이 인정되면 어느 쪽도 증명되지 않는다. -/
+example : ¬ (∀ u, SignatureVoid { World.base with
+    prosecutorSigned := some false, specialCircumstance := some true, undeterminedOther := u }) := by
+  simp [SignatureVoid, World.base]
+  exact ⟨False, id⟩
 /-- 고치기 전의 `DoubleCharge`. 법원이 같은지 묻지 않아 아래 반례에서 잘못된 결론이 섰다. -/
 private def oldDoubleCharge (w : World) : Prop :=
   w.earlierPending = some true ∧ w.sameIndictment ≠ some true ∧

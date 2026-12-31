@@ -148,7 +148,11 @@
    "same_case_doctrine": [],
    "goal": "CitedItemVoid w",
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nexact ⟨⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩,\n  by simp only [DecLacks, Lacks, hd]; omega, hf.f3, 8, hf.f4, .eight⟩",
-   "consistent_proof": "refine ⟨⟨19880601, by simp [model, World.base], by decide, by decide⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
+   "consistent_proof": "refine ⟨⟨19880601, by simp [model, World.base], by decide, by decide⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10은 제8호가 무효이고 그것이 유효함을 전제로 처분이 적법하다고 본 원심이 잘못이라는 데까지만 말하고 환송했다. 다른 사유로도 위법한지는 말하지 않는다."
+   }
   },
   {
    "id": "90누3102-2",
@@ -219,15 +223,35 @@
      "src": "s13",
      "quote": "피고가 위 국세청훈령 제72조 제3항 제5호에 따라서 원고의 위 토지거래를 투기거래로 인정한 것도 정당한 것으로 수긍이 된다",
      "prop": "w.directiveDeal",
-     "note": "1987.1.26. 훈령 제980호로 개정되기 전의 규정 제72조 제3항 제5호다. 그 내용은 판결문에 없어 국세청장 지정 거래 해당이라는 판단으로만 받았다."
+     "note": "1987.1.26. 훈령 제980호로 개정되기 전의 규정 제72조 제3항 제5호다. 그 내용은 판결문에 없어 국세청장 지정 거래 해당이라는 판단으로만 받았다. [강도 점검] 90누2543·90누3768에 따르면 제5호는 \"제1호 내지 제4호에 준하는 투기거래로 판명된 거래\"다.",
+     "disputed": true
     }
    ],
    "goal": "Lawful w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩\nsimp only [Lawful, hf.f3]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.directive hB (by simp only [DecLacks, Lacks, hd]; omega) ha.a1, fun _ => ⟨hf.f4, hf.f5⟩⟩, ?_⟩⟩)\nintro ⟨_, h, _⟩\nsimp only [DecHas, Has, hd] at h\nomega",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩\nsimp only [Lawful, hf.f3]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.directive hB (by simp only [DecLacks, Lacks, hd]; omega) ha.a1, fun _ => Or.inl ⟨hf.f4, hf.f5⟩⟩, ?_⟩⟩)\nintro ⟨_, h, _⟩\nsimp only [DecHas, Has, hd] at h\nomega",
    "model": "transferDate := some 19850601\nacqDate := some 19830601\nassessed := .actual\ntransferPrice := some 2\nacqPrice := some 1\ndecreeBefore := some 12767\ndirectiveDeal := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 그 자산의 양도당시의 기준시가에 의한다. 다만, 대통령령이 정하는 경우에는 그 자산의 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3576"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제2호",
+      "quote": "국세청장이 지정하는 거래에 있어서 양도 또는 취득당시의 실지거래가액을 확인할 수 있는 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     }
+    ]
+   }
   }
  ]
 }

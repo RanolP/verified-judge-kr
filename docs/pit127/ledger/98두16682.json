@@ -169,6 +169,12 @@
      "src": "s12",
      "quote": "피고가 사실심 변론종결시까지 소득처분에 의한 상여와는 별도로",
      "prop": "w.changedBeforeFactClose = true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "소득세법 제21조 제1항 제1호 (가)목 소정의 근로소득 또는 제25조 제1항 제12호 소정의 기타소득으로서 각 현실적으로 귀속되었다고 주장함으로써 처분사유를 변경하는 것은",
+     "prop": "w.newGroundKinds = [.wageA, .otherIncome]"
     }
    ],
    "assessments": [],
@@ -177,11 +183,15 @@
     "ground_change"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "sameIncomeAmount := true\nchangedBeforeFactClose := true",
+   "proof": "refine ⟨hf.f1, hf.f2, by simp [hf.f3], ?_⟩\nrw [hf.f3]; decide",
+   "model": "sameIncomeAmount := true\nchangedBeforeFactClose := true\nnewGroundKinds := [.wageA, .otherIncome]",
    "same_case_doctrine": [
     "ground_change"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12가 이 쟁점에서 판단한 것은 처분사유의 변경이 허용된다는 것뿐이다(바뀐 사유가 옳은지는 -2)."
+   }
   },
   {
    "id": "98두16682-2",
@@ -198,16 +208,29 @@
      "name": "f1",
      "src": "s17",
      "quote": "원고로부터 위 영업권 취득자금의 반환 명목으로 각 지급받은 이 사건 금원 자체이므로",
-     "prop": "w.receivedMoneyItself = true"
+     "prop": "w.benefit = some .cash"
     }
    ],
    "assessments": [],
-   "goal": "NotAssetUseBenefit w",
+   "goal": "¬ MayBeItem12Income w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact hf.f1",
-   "model": "receivedMoneyItself := true",
-   "same_case_doctrine": []
+   "proof": "intro h\nunfold MayBeItem12Income at h\nrw [hf.f1] at h; cases h",
+   "model": "benefit := some .cash",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17·s18이 판단한 것은 이 돈이 소득세법 제25조 제1항 제12호의 기타소득이 아니라는 것뿐이다.",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제49조 제4항",
+      "quote": "무상 또는 저가로 이용하므로 인하여 개인이 받는 이익으로서 그 자산의 이용으로 인하여 통상 지급하여야 할 사용료 기타 이용의 대가로 하되",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12154"
+     }
+    ]
+   }
   },
   {
    "id": "98두16682-3",
@@ -233,7 +256,20 @@
    "status": "proved",
    "proof": "exact ⟨.realEstate, hf.f1, by decide⟩",
    "model": "baseIncludes := [.realEstate]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22·s23이 이 쟁점에서 말한 것은 원천징수 대상이 아닌 소득이 과세표준에 합산되었는데 원심이 증거가 없다며 배척했다는 것뿐이고, 처분 전체가 위법하다고는 하지 않았다.",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제142조 제1항",
+      "quote": "3\\. 대통령령이 정하는 자유직업에서 발생하는 사업소득에 대한 수입금액\n  4\\. 갑종에 속하는 근로소득금액\n  5\\. 기타 소득금액\n  6\\. 갑종에 속하는 퇴직소득금액",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3874"
+     }
+    ]
+   }
   }
  ]
 }

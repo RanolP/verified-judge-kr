@@ -287,7 +287,8 @@
      "src": "s31",
      "quote": "원고의 이 사건 소 제기일인 1993. 5. 6. 이전까지는 원고 등이 피고의 이 사건 불법행위로 인한 손해를 현실적이고도 구체적으로 인식하지 못하였다고 할 것이라고 하여",
      "prop": "∀ k, w.knewOn k → 19930506 ≤ k",
-     "note": "원심의 판단. 대법원이 같은 문장에서 '원심의 위와 같은 사실인정과 판단은 정당하고'라고 수긍했다."
+     "note": "원심의 판단. 대법원이 같은 문장에서 '원심의 위와 같은 사실인정과 판단은 정당하고'라고 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "¬ ShortLapsed w",
@@ -298,7 +299,20 @@
    "proof": "exact not_short_of_knew w 19930506 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
    "model": "claimDate := some 19930506\nknewOn := fun d => d = 19930506",
    "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nintro k hk\nsimp [model, World.base] at hk\nsubst hk\ndecide",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제3점에 관한 법리(s30)와 판단(s31)이 모두 민법 제766조 제1항의 안 날에 관한 것이고 장기 기간은 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   },
   {
    "id": "2000다16893-2",

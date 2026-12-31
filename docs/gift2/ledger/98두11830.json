@@ -117,7 +117,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "현저히 저렴한 가액의 대가로써 주식을 양수한",
-     "prop": "w.muchLower"
+     "prop": "w.muchLower",
+     "disputed": false
     }
    ],
    "model": "grounds := [.relativeCheap], fromRelative := True, muchLower := True, reliedTaxPayer := some .otherPerson",
@@ -129,7 +130,10 @@
     "income_tax_recipient_only"
    ],
    "goal": "Charged w ∧ ¬ IncomeTaxBar w",
-   "proof": "refine ⟨⟨.relativeCheap, by simp [hf.f2], hf.f1, ha.a1⟩, ?_⟩\nsimp [IncomeTaxBar, hf.f3]"
+   "proof": "refine ⟨⟨.relativeCheap, by simp [hf.f2], hf.f1, ha.a1⟩, ?_⟩\nsimp [IncomeTaxBar, hf.f3]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

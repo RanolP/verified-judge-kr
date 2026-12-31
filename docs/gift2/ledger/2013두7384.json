@@ -179,26 +179,56 @@
      "src": "s22",
      "quote": "합계 32억 1,000만 원의 이 사건 금전을 정치자금으로 기부받은 사실",
      "prop": "w.isMoney"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s23",
-     "quote": "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은",
-     "prop": "w.illegalPoliticalMoney"
+     "name": "f3",
+     "src": "s22",
+     "quote": "이 사건 금전을 정치자금으로 기부받은 사실",
+     "prop": "w.politicalMoney"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "공직선거에 있어서 특정인을 후보자로 추천하는 일과 관련하여 기부받은 정치자금에 해당한다",
+     "prop": "w.forNomination",
+     "note": "원심의 사실인정이다. 이 법원은 이를 다투는 상고이유가 사실심의 사실인정을 탓하는 것에 불과하다고 했다(s11).",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s11",
+      "quote": "이에 기초한 사실인정을 탓하는 것에 불과하다"
+     }
     }
    ],
+   "assessments": [],
    "goal": "Charged w ∧ ¬ ReturnReliefPossible w",
-   "proof": "exact ⟨⟨.politicalMoney, by simp [hf.f1], ha.a1⟩, fun h => h.1 hf.f2⟩",
-   "model": "grounds := [.politicalMoney], illegalPoliticalMoney := True, isMoney := True",
+   "proof": "exact ⟨⟨.politicalMoney, by simp [hf.f1], hf.f3, hf.f4⟩, fun h => h.1 hf.f2⟩",
+   "model": "grounds := [.politicalMoney], politicalMoney := True, forNomination := True, isMoney := True",
    "doctrines_used": [
     "money_return_political"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "money_return_political"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "정치자금법",
+      "article": "제32조",
+      "quote": "공직선거에 있어서 특정인을 후보자로 추천하는 일",
+      "file": "kr/정치자금법/법률.md",
+      "promulgation": "8880"
+     },
+     {
+      "law": "조세특례제한법",
+      "article": "제76조",
+      "quote": "제1항의 규정에 의한 정치자금외의 정치자금에 대하여는",
+      "file": "kr/조세특례제한법/법률.md",
+      "promulgation": "8966"
+     }
+    ]
+   }
   }
  ]
 }

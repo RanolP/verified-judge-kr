@@ -23,22 +23,23 @@ namespace I1
 [s10] 원문: "근로기준법 제32조, 제36조 소정의 의무를 부담하는 사용자에 해당한다고 할 것이며"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "근로기준법 제32조, 제36조 소정의 의무" -/
   f1 : w.charge = .lsa
   /-- [s10] 원문: "위 농협의 대표자인 피고인" -/
   f2 : w.role = some .corpRep
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.repExcluded = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "실질적으로 위 조합에 고용되어 그 지휘·감독을 받는 근로자에 해당하고" -/
-  a1 : w.worker
+  a1 : w.staffInSubstance
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w := by
   have _ := hf.f1
-  have _ := ha.a1
-  exact Or.inr (Or.inl (Or.inl hf.f2))
+  exact Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f3], Or.inr ha.a1⟩))
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +47,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w 
 def model : World :=
   { World.base with
     role := some .corpRep
-    worker := True }
+    staffInSubstance := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

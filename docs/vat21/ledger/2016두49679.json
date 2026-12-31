@@ -153,13 +153,43 @@
      "src": "s12",
      "quote": "내국신용장이나 구매확인서를 교부받지는 아니한 사실",
      "prop": "w.localCredit = some .absent"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "‘특수용담배’를 주식회사 유일마린 등 도매업체들(이하 ‘이 사건 거래업체들’이라 한다)에 ‘수출용’으로 판매한 사실",
+     "prop": "w.goods = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "주식회사 유일마린 등 도매업체들",
+     "prop": "w.recipient = some .domesticDealer",
+     "note": "s13이 \"국내업체인 이 사건 거래업체들\"이라고 한다. 산 담배를 거래업체들이 수출하거나 국내에 유통시켰다(s12)."
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "국내업체인 이 사건 거래업체들에",
+     "prop": "w.outbound = some .domestic",
+     "note": "원고는 국내업체에 공급했고, 일부를 중국으로 수출한 것은 거래업체들이다(s12). \"수출용\"으로 판매했다는 것은 용도의 표시다."
     }
    ],
-   "model": "localCredit := some .absent",
+   "model": "localCredit := some .absent\ngoods := some true\nrecipient := some .domesticDealer\noutbound := some .domestic",
    "status": "proved",
-   "goal": "¬ LocalCreditSupply w",
-   "proof": "intro h\nsimp [LocalCreditSupply, hf.f1] at h",
-   "same_case_doctrine": []
+   "goal": "¬ ZeroRated w",
+   "proof": "simp [ZeroRated, ExportSupply, LocalCreditSupply, OverseasService, ForeignEarning, RecipientQualifies, GovSupply,\n  ProcessingService, OtherGround, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "same_case_doctrine": [
+    "domestic_needs_lc"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "assessments": [],
+   "doctrines_used": [
+    "domestic_needs_lc"
+   ],
+   "note": "종전에는 내국신용장에 의한 공급이 아니라는 데까지만 증명했다. 이제 규칙이 아는 부가가치세법의 영세율 사유 전부를 부정한다. 규칙에 옮기지 않은 사유는 이 판결의 법리(s11)로 닫았다."
   }
  ]
 }

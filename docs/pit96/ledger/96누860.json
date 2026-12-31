@@ -157,7 +157,9 @@
    },
    "model": "transferDate := some 19911119\ntransferredTo := .corporation\ntransferPrice := some 113375000\nlawBefore := some 4661\ndecreeBefore := some 14467",
    "consistent_proof": "exact ⟨⟨19911119, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "ceiling"
+   ]
   }
  ]
 }

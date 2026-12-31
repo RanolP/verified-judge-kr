@@ -488,9 +488,9 @@
     "quote": "상법 제368조 제3항에 따라 의결권 행사가 제한되는 특별이해관계인에 해당함에도"
    },
    "status": "proved",
-   "goal": "VoteBlocked w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨_, hf.f1⟩))",
-   "note": "주주(\"자신의 주식\")인 대표이사가 이사 보수한도액 결의에서 의결권을 행사했다는 사실에서 tie를 옮겼다. \"특별이해관계인에 해당\"이라는 결론 구절은 쓰지 않았다. 의결권을 행사할 다른 주주가 있었는지는 판결문이 말하지 않아 ¬ BlockWaived는 넣지 못했다.",
+   "goal": "VoteBarred w",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f1⟩, fun b => by simp [BlockWaived, hf.f3] at b⟩))",
+   "note": "주주(\"자신의 주식\")인 대표이사가 이사 보수한도액 결의에서 의결권을 행사했다는 사실에서 tie를 옮겼다. \"특별이해관계인에 해당\"이라는 결론 구절은 쓰지 않았다. 소외인을 빼면 의결권을 행사할 주주가 없다는 예외(BlockWaived)가 없다는 것은 제1심 b20(24%를 가진 원고의 반대)에서 나온다. 그래서 목표를 예외까지 본 VoteBarred로 올렸다.",
    "findings": [
     {
      "name": "f1",
@@ -503,17 +503,29 @@
      "src": "s11",
      "quote": "이사 보수한도액을 정하는 이 사건 주주총회 결의",
      "prop": "w.matter = some .officerPay"
+    },
+    {
+     "name": "f3",
+     "src": "b20",
+     "quote": "원고(발행주식 총수의 24%)의 반대에도 불구하고, 소외인의 찬성(발행주식 총수의 76%)으로 승인결의가 이루어졌다",
+     "prop": "w.noOtherVoter = some false",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s12",
+      "quote": "원심의 판단은 정당하고"
+     }
     }
    ],
    "doctrines_used": [
-    "special_interest",
     "own_pay"
    ],
-   "assessments": [],
-   "model": "tie := some .ownPay\nmatter := some .officerPay",
+   "model": "tie := some .ownPay\nmatter := some .officerPay\nnoOtherVoter := some false",
    "same_case_doctrine": [
     "own_pay"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2025다219931-2",
@@ -526,7 +538,7 @@
     "quote": "이 사건 주주총회 결의는 위법하여 취소되어야 한다"
    },
    "status": "proved",
-   "note": "소외인을 빼면 의결권을 행사할 주주가 없다는 사정(BlockWaived)이 없다는 것은 제1심(b20)이 채웠다. 24%를 가진 원고가 그 안건에 반대했다. 전원 동의도 1인회사도 아니라는 것은 b20과 b16이 채웠다. 원심은 제1심의 이 부분을 그대로 인용했다(a16. 고쳐 쓴 부분이 아니다). 제1심 b45는 원심이 바꾼 부분이라 쓰지 않았다. Cancelable은 내지 않았다: 총회일과 제소일(b18, b21)은 있으나 원고가 변론종결까지 주주였다는 것(lostShares)을 바로 말하는 구절이 없다.",
+   "note": "소외인을 빼면 의결권을 행사할 주주가 없다는 사정(BlockWaived)이 없다는 것은 제1심(b20)이 채웠다. 원심은 제1심의 이 부분을 그대로 인용했다(a16). 제1심 b45는 원심이 바꾼 부분이라 쓰지 않았다. 취소의 소의 기간·적격까지 채워 목표를 Cancelable로 올렸다: 결의일(f8)부터 2월 안에 소를 냈고(f9), 원고는 제1심 변론종결 때도 주주다(b14가 현재형으로 적었고 원심이 인용했다. f10·f11). 예비적 청구인 취소의 소가 처음부터 있었는지는 b21이 \"2개월 내\"라고 한 데서 읽었고, 주위적 부존재확인의 소가 같은 날 있었으므로 결론은 같다. 재량기각과 소의 이익은 보지 않는다(약한 목표).",
    "findings": [
     {
      "name": "f1",
@@ -558,38 +570,64 @@
      }
     },
     {
-     "name": "f5",
-     "src": "b20",
-     "quote": "원고(발행주식 총수의 24%)의 반대에도 불구하고",
-     "prop": "w.allAgreed = some false",
+     "name": "f7",
+     "src": "s11",
+     "quote": "이 사건 주주총회 결의는 위법하여 취소되어야 한다고 판단하였다",
+     "prop": "w.suitKind = some .cancel"
+    },
+    {
+     "name": "f8",
+     "src": "b16",
+     "quote": "피고의 정기주주총회가 개최된 2024. 3. 29. 당시",
+     "prop": "w.meetingDate = some 20240329",
      "accepted": {
-      "how": "affirmed",
-      "src": "s12",
-      "quote": "원심의 판단은 정당하고"
+      "how": "undisturbed",
+      "note": "원심이 제1심의 기초사실을 그대로 인용했고(a16), 상고이유는 의결권 제한의 법리만 다투었다(s10-s12)."
      }
     },
     {
-     "name": "f6",
-     "src": "b16",
-     "quote": "피고의 총주식 10,000주 중 원고가 2,400주, 소외인이 7,600주를 각 보유하고 있었다",
-     "prop": "w.soleShareholder = some false",
+     "name": "f9",
+     "src": "b21",
+     "quote": "원고는 이 사건 결의가 있었던 날로부터 2개월 내인 2024. 5. 27. 이 사건 소를 제기하였다",
+     "prop": "w.suitFiled = some 20240527",
      "accepted": {
-      "how": "affirmed",
-      "src": "s12",
-      "quote": "원심의 판단은 정당하고"
+      "how": "undisturbed",
+      "note": "원심이 제1심의 기초사실을 그대로 인용했고(a16), 상고이유는 의결권 제한의 법리만 다투었다(s10-s12)."
+     }
+    },
+    {
+     "name": "f10",
+     "src": "b14",
+     "quote": "원고는 아래와 같이 피고의 주식을 보유한 피고의 주주이다",
+     "prop": "w.plaintiff = some .shareholder",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 제1심의 기초사실을 그대로 인용했고(a16), 상고이유는 의결권 제한의 법리만 다투었다(s10-s12)."
+     }
+    },
+    {
+     "name": "f11",
+     "src": "b14",
+     "quote": "원고는 아래와 같이 피고의 주식을 보유한 피고의 주주이다",
+     "prop": "w.lostShares = some false",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 제1심의 기초사실을 그대로 인용했고(a16), 상고이유는 의결권 제한의 법리만 다투었다(s10-s12)."
      }
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "own_pay"
    ],
-   "model": "tie := some .ownPay\nmatter := some .officerPay\nlimitedVoted := some true\nnoOtherVoter := some false\nallAgreed := some false\nsoleShareholder := some false",
+   "model": "tie := some .ownPay\nmatter := some .officerPay\nlimitedVoted := some true\nnoOtherVoter := some false\nsuitKind := some .cancel\nmeetingDate := some 20240329\nsuitFiled := some 20240527\nplaintiff := some .shareholder\nlostShares := some false",
    "same_case_doctrine": [
     "own_pay"
    ],
-   "goal": "CancelGround w ∧ Uncured w",
-   "proof": "refine ⟨Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f1⟩, fun b => by simp [BlockWaived, hf.f4] at b⟩))⟩)))), ?_⟩\nexact uncured w hf.f5 hf.f6"
+   "goal": "Cancelable w",
+   "proof": "refine ⟨hf.f7, ⟨_, hf.f9⟩, ?_, ?_, Or.inl hf.f10, ?_⟩\n· exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f1⟩, fun b => by simp [BlockWaived, hf.f4] at b⟩))⟩))))\n· exact ⟨_, hf.f8, Or.inl ⟨_, hf.f9, Or.inl (by decide)⟩⟩\n· rintro ⟨_, hl⟩\n  rw [hf.f11] at hl\n  cases hl",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

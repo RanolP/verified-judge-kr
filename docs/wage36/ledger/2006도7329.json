@@ -211,16 +211,20 @@
      "src": "s16",
      "quote": "공소외인 등은 지입차주들로서 근로자로 볼 수 없고",
      "prop": "¬ w.worker",
-     "note": "원심의 판단이고 대법원이 s17에서 '판단한 조치는 정당하고'라고 했다. 대법원 스스로도 s15에서 '지입차주들이 근로자의 지위로 전환된다고 단정할 수는 없고'라고 했다."
+     "note": "원심의 판단이고 대법원이 s17에서 '판단한 조치는 정당하고'라고 했다. 대법원 스스로도 s15에서 '지입차주들이 근로자의 지위로 전환된다고 단정할 수는 없고'라고 했다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ Offense w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_offense_of_not_worker w ha.a1",
+   "status": "unproved",
    "model": "",
    "note": "세계는 지입차주들(공소외인 등)에 대한 부분이다. 판결문은 제36조와 함께 제42조(정기지급) 위반도 적용 법조로 적었으나 이 영역은 제36조만 다룬다. 옛 추출과 결론(unlawful)은 같다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(지입차주들이 근로자인가)에 대한 판단 ¬ w.worker를 그대로 전제로 받아야만 ¬ Offense w가 나온다. 근로자성은 여러 사정을 종합한 판단이고, 판결문에는 지입제로 운영되던 회사를 직영제로 바꾸려 했다는 사실만 있다(s15).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006도7329-2",
@@ -245,13 +249,15 @@
      "name": "a1",
      "src": "s15",
      "quote": "피고인이 그 지급을 위하여 최선의 노력을 다하였으나",
-     "prop": "w.bestEfforts"
+     "prop": "w.bestEfforts",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "지급기일 내에 지급할 수 없었던 불가피한 사정이 있었다고 볼 수 있으므로",
-     "prop": "w.impossible"
+     "prop": "w.impossible",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -262,7 +268,12 @@
    "proof": "have _ := hf.f1\nexact exempt_of_excused w ⟨ha.a1, ha.a2⟩",
    "model": "bestEfforts := True\nimpossible := True",
    "note": "세계는 지입차주들을 제외한 나머지 근로자들에 대한 부분이다. 판결문은 미지급을 '지급하지 않았다고 하더라도'라고 가정으로만 적어 사실로 옮기지 않았다. 노력과 불가피한 사정의 근거는 '원심이 설시하고 있는 판시와 같은 사정들'이라고만 되어 있어 두 판단을 전제로 받았다. 옛 추출과 결론(unlawful)은 같다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unavoidable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

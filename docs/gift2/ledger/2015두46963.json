@@ -311,13 +311,15 @@
      "name": "a1",
      "src": "s29",
      "quote": "증여세 부담을 줄이려는 목적 아래 그 자체로는 합당한 이유를 찾을 수 없는 이 사건 교차증여",
-     "prop": "w.onlyTaxPurpose"
+     "prop": "w.onlyTaxPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s28",
      "quote": "직계후손에게 단암산업 주식을 직접 증여하는 것과 동일한 효과를 얻으면서도",
-     "prop": "w.sameAsDirectGift"
+     "prop": "w.sameAsDirectGift",
+     "disputed": true
     }
    ],
    "goal": "Charged w",
@@ -329,7 +331,11 @@
    "status": "proved",
    "same_case_doctrine": [
     "recon_requirement"
-   ]
+   ],
+   "note": "교차증여 약정과 같은 수(16,000주)의 교환은 사실이지만, 합당한 이유가 없고 직접 증여와 같다는 평가는 종합 판단이라 전제로 받았다. 규칙은 두 요소가 갖추어지면 제2조 제4항으로 재구성한다는 것만 더한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

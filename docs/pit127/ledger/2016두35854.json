@@ -424,19 +424,35 @@
      "src": "s23",
      "quote": "룩셈부르크의 집합투자기구에 관한 법에 의하여 법인세가 면제된다",
      "prop": "w.luxExemptByFundLaw = true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "룩셈부르크의 집합투자기구에 관한 법에 의하여 설립된 회사 형태의 집합투자기구들인",
+     "prop": "w.luxIncorporated = true"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "이 사건 SICAV가 한·룩 조세조약 제4조에서 정한 룩셈부르크의 거주자나",
+     "prop": "DenialReason.notResident ∈ w.denialReasons"
     }
    ],
    "assessments": [],
-   "goal": "LuxResident w",
+   "goal": "DenialReasonFails w .notResident",
    "doctrines_used": [
     "exempt_still_resident"
    ],
    "status": "proved",
-   "proof": "exact hf.f1",
-   "model": "luxTaxpayer := true\nluxExemptByFundLaw := true",
+   "proof": "exact ⟨hf.f4, hf.f3, hf.f1⟩",
+   "model": "luxTaxpayer := true\nluxExemptByFundLaw := true\nluxIncorporated := true\ndenialReasons := [.notResident]",
    "same_case_doctrine": [
     "exempt_still_resident"
-   ]
+   ],
+   "note": "\"거주자가 아니다\"라는 처분 이유가 틀렸다는 것까지다. 결론 문장은 처분이 위법하다고 하지만, 다른 이유(수익적 소유자)는 -2에서 미증명이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2016두35854-2",
@@ -479,19 +495,29 @@
      "src": "s57",
      "quote": "이 사건 SICAV에 대하여 법인세를 면제하였는데",
      "prop": "w.luxExemptByFundLaw = true"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "같은 조약 제28조에서 정한 지주회사에 해당한다는 이유로",
+     "prop": "DenialReason.art28Holding ∈ w.denialReasons"
     }
    ],
    "assessments": [],
-   "goal": "¬ Art28Holding w",
+   "goal": "DenialReasonFails w .art28Holding",
    "doctrines_used": [
     "art28_holding"
    ],
    "status": "proved",
-   "proof": "intro h\nhave h1 := h.1\nrw [hf.f1] at h1\nsimp at h1",
-   "model": "solePurpose := some .investmentReturns\nluxExemptByFundLaw := true",
+   "proof": "refine ⟨hf.f3, ?_⟩\nrintro ⟨h, _⟩\nrw [hf.f1] at h; cases h",
+   "model": "solePurpose := some .investmentReturns\nluxExemptByFundLaw := true\ndenialReasons := [.art28Holding]",
    "same_case_doctrine": [
     "art28_holding"
-   ]
+   ],
+   "note": "\"제28조의 지주회사다\"라는 처분 이유가 틀렸다는 것까지다. 결론 문장은 처분이 위법하다고 하지만, 다른 이유(수익적 소유자)는 -2에서 미증명이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

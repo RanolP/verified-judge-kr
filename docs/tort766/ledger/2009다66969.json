@@ -270,15 +270,19 @@
      "note": "결론 문장 안에서 채무이행 거절이 현저히 부당하다고 한 판단 구절. 결론(신의칙에 반하여 허용될 수 없다)의 이유가 되는 유형 판단이다. DefenseBarred의 이 유형은 판단 하나로 바로 성립하므로 이 증명은 법원의 판단을 그대로 받은 것이다."
     }
    ],
-   "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types"
    ],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inl ha.a2)",
+   "status": "unproved",
    "model": "debtor := .state\nclaimDate := some 20080710\ntruthFindingDate := some 20070626\nbarLiftedOn := fun d => d = 20070626\ngrosslyUnfair := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, trivial⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "채무이행 거절이 현저히 부당하다는 다툰 판단(s32)을 그대로 받아야만 증명된다. 전제 a2는 결론 문장 안의 구절이고, 거기서 결론까지는 `DefenseBarred`의 한 갈래를 고르는 것뿐이다. 게다가 이 유형은 2012다202819 전원합의체(s83)가 채무자가 같은 처지의 다른 채권자에게는 변제하면서 이 채권자에게만 시효를 주장하는 것과 같은 정도의 사정이 있는 경우로 좁혔는데 판결문에 그런 사정이 없다. 법원이 중심으로 든 객관적 장애사유로 가려면 진실규명결정일부터 상당한 기간 안에 제소했다는 판단이나, 결정 뒤 국가가 아무 조치를 하지 않았다는 사실이 있어야 하는데 둘 다 문장이 없다. 신뢰가 부여된 날이 있다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "ReliefOn w 20070626",
+    "proof": "exact relief_of_truth_finding w 20070626 hf.f1 hf.f3"
+   }
   },
   {
    "id": "2009다66969-2",
@@ -312,7 +316,8 @@
      "src": "s36",
      "quote": "모두 문경학살 사건 직후나 1960년 무렵에 이루어졌으므로",
      "prop": "∃ t, w.tortOn t ∧ t ≤ 19611231",
-     "note": "원심의 판단을 대법원이 s37에서 정당하다고 했다. '1960년 무렵'이 한 날짜가 아니고 같은 문장에 '1961년경' 수배 사실도 있어, 구절보다 넓게 '늦어도 1961년 말까지'로만 옮겼다."
+     "note": "원심의 판단을 대법원이 s37에서 정당하다고 했다. '1960년 무렵'이 한 날짜가 아니고 같은 문장에 '1961년경' 수배 사실도 있어, 구절보다 넓게 '늦어도 1961년 말까지'로만 옮겼다.",
+     "disputed": true
     }
    ],
    "goal": "Lapsed w",
@@ -321,7 +326,19 @@
    "proof": "obtain ⟨t, ht, hle⟩ := ha.a1\nexact lapsed_of_long w (long_lapsed_of_ten w t 20080710 hf.f1 ht hf.f2 (addYears_lt_of_le hle (by decide)))",
    "model": "claimDate := some 20080710\ntortOn := fun d => d = 19600101",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨19600101, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   }
  ]
 }

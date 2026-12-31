@@ -41,7 +41,9 @@ inductive Income
   | superficiesRent
   /-- 소비대차의 변제기까지의 약정이율에 의한 돈. -/
   | agreedRateBeforeMaturity
-  /-- 금전채무 이행지체의 약정 지연손해금(변제기 후의 약정이율에 의한 돈 포함). -/
+  /-- 소비대차의 변제기가 (연장되지 않은 채) 지난 뒤의 약정이율에 의한 돈. 무엇이라 부르는지는 말하지 않는다. -/
+  | agreedRateAfterMaturity
+  /-- 금전채무 이행지체의 약정 지연손해금. -/
   | delayDamages
   deriving Repr, DecidableEq
 
@@ -57,7 +59,8 @@ inductive Deal
   | borrow
   /-- 자산을 증여했고 수증자가 다시 타인에게 양도했다. -/
   | giftThenResale
-  /-- 자산을 양도했고 상대방이 다시 타인에게 양도했는데, 앞의 양도는 상속세법 제34조 제1항으로 증여가 의제될 뿐이다. -/
+  /-- 자산을 양도했고(당사자의 거래는 양도다) 상대방이 다시 타인에게 양도했는데, 과세관청이 앞의 양도를 상속세법
+  제34조 제1항으로 증여로 의제했다. 그 의제가 제55조 제2항의 증여가 되는지는 `GiftDenied`가 답한다. -/
   | saleDeemedGift
   /-- 그 밖의 거래(수수료 지급 등). -/
   | otherDeal
@@ -83,7 +86,7 @@ inductive Asset
 
 /-- 과세관청이 시가(또는 임대료)를 산정한 방법(사실). -/
 inductive Method
-  /-- 국세청 업무지시·예규의 산식. -/
+  /-- 정상적인 거래의 실제가격이나 적정거래가격에 의하지 않고 곧바로 국세청 업무지시·예규의 산식으로 산출함. -/
   | instructionFormula
   /-- 지상건물 임대료를 시가표준액 비율로 안분. -/
   | buildingApportion
@@ -117,7 +120,7 @@ structure World where
   -- 예외의 사실
   /-- 직계존비속에게 주택을 무상 사용하게 했고 그 직계존비속이 실제 거주한다. -/
   familyHome : Bool
-  /-- 상대방과 공동으로 경영하는 사업장(1거주자로 보는 공동사업장)에 자산을 제공했다. -/
+  /-- 상대방과 공동으로 경영하는 사업장에 자산을 제공했다. -/
   jointBusiness : Bool
   /-- 사업자가 무주택 사용인에게 국민주택규모 이하 주택의 취득·임차자금을 대부했다. -/
   employeeHousingLoan : Bool
@@ -141,8 +144,7 @@ structure World where
   /-- 증여일부터 수증자의 양도일까지의 개월 수(판결문이 말하는 상한). -/
   resaleMonths : Option Nat
   -- 평가적 원시 술어
-  /-- [평가][법리] 거래에 경제적 합리성이 있다. 시행령 제111조 제2항·제98조 제2항 제5호(그 밖의 거래)와
-  거래 유형 목록이 없던 `art55Pre1982`에 쓴다. -/
+  /-- [평가][법리] 거래에 경제적 합리성이 있다(합리적인 경제인이 취할 정상적인 거래다). -/
   rational : Prop
   /-- [평가] 상대방이 특수관계 있는 자라고 법원이 인정했으나 그 관계를 이루는 사실은 적지 않았다. -/
   relatedFound : Prop
@@ -166,19 +168,23 @@ def Before (w : World) (d : Date) : Prop :=
   | some a => a < d
   | none => False
 
-/-- 지료는 기타소득이다. [법리 2007두7505] 지상권을 설정하고 받는 지료는 법 제21조 제1항 제9호의 기타소득.
-금전채무의 지연손해금도 기타소득이다. [법리 95누7406·99두11936]
-변제기 안의 약정이율에 의한 돈은 이자소득이라 어느 시기에도 열거되지 않는다. [법리 99두11936] -/
+/-- 지료는 기타소득이다. [법리 income_kind] 지상권을 설정하고 받는 지료는 법 제21조 제1항 제9호의 기타소득(2007두7505).
+금전채무의 지연손해금은 기타소득이고, 소비대차의 변제기가 지난 뒤의 약정이율에 의한 돈은 지연손해금이다.
+[법리 delay_damages] (95누7406, 2013다26562. 변제기를 연장한 사정이 있으면 `agreedRateBeforeMaturity`다.)
+변제기 안의 약정이율에 의한 돈은 이자소득이라 어느 시기에도 열거되지 않는다. [법리 interest_before_maturity]
+(99두11936, 98두16149). 구 제55조 제1항, 제41조 제1항. -/
 def IncomeCovered (w : World) : Prop :=
   match w.basis, w.income with
   -- 법 제55조 제1항(법률 제3175호 판으로 대조): 부동산·사업·기타·양도·산림소득
   | .art55, .realEstateRent | .art55, .business | .art55, .otherIncome | .art55, .superficiesRent
-  | .art55, .delayDamages | .art55, .transfer | .art55, .forestry => True
+  | .art55, .delayDamages | .art55, .agreedRateAfterMaturity | .art55, .transfer | .art55, .forestry => True
   | .art55Pre1982, .realEstateRent | .art55Pre1982, .business | .art55Pre1982, .otherIncome
-  | .art55Pre1982, .superficiesRent | .art55Pre1982, .delayDamages | .art55Pre1982, .transfer
+  | .art55Pre1982, .superficiesRent | .art55Pre1982, .delayDamages | .art55Pre1982, .agreedRateAfterMaturity
+  | .art55Pre1982, .transfer
   | .art55Pre1982, .forestry => True
   -- 제41조 제1항: 사업·기타는 전 기간
-  | .art41, .business | .art41, .otherIncome | .art41, .superficiesRent | .art41, .delayDamages => True
+  | .art41, .business | .art41, .otherIncome | .art41, .superficiesRent | .art41, .delayDamages
+  | .art41, .agreedRateAfterMaturity => True
   -- 부동산임대소득은 2009. 12. 31.까지(법률 제9897호로 사업소득에 통합)
   | .art41, .realEstateRent => Before w 20100101
   -- 일시재산·산림소득은 2006. 12. 31.까지(법률 제8144호)
@@ -212,12 +218,14 @@ def Related (w : World) : Prop :=
 
 /-- `m`이 시가(적정 대가)다. -/
 inductive Market (w : World) : Int → Prop
-  /-- [법리 87누136·91누7637] 특수관계 없는 자와의 정상적인 거래의 가격. -/
+  /-- [법리 comparable_market] 특수관계 없는 자와의 정상적인 거래의 가격(87누136, 91누7637). -/
   | comparable (m : Int) : m ∈ w.comparables → w.comparableFit m → Market w m
-  /-- [법리 99두1731] 공신력 있는 감정기관의 감정가격. 비상장주식은 제외한다
+  /-- [법리 appraisal_market] 공신력 있는 감정기관의 감정가격. 거래 뒤의 소급감정이라도 같다(99두1731, 2007두24364).
+  비상장주식은 제외한다
   (상속세및증여세법 시행령 제49조 제1항 제2호, 2008두1849). -/
   | appraisal (m : Int) : m ∈ w.appraisals → w.asset ≠ .unlistedShare → Market w m
-  /-- 상장주식: 시행령 제167조 제5항이 준용하는 상속세및증여세법 제60조 제1항 후문, 제63조. -/
+  /-- [법리 listed_market] 상장주식·협회등록주식: 시행령 제167조 제5항이 준용하는 상속세및증여세법 제60조 제1항 후문, 제63조
+  제1항 제1호 가목·나목, 제3항(2008두4770, 2010두4421, 2016두63439). 제60조 제1항 후문은 그 평가액을 "시가로 본다"고 정한다. -/
   | listed (m : Int) : w.asset = .listedShare → w.listedValuation = some m → Market w m
   /-- 비상장주식: 상속세및증여세법 제60조 제3항, 제63조 제1항 제1호 다목의 보충적 평가. 시가를 산정하기 어려울 때만. -/
   | supplementary (m : Int) : w.asset = .unlistedShare → w.supplementaryValue = some m → w.marketHardToFind →
@@ -254,26 +262,27 @@ def TypeMet (w : World) : Prop :=
   -- 앞의 거래는 양도다. 저가양도 여부가 다툼이면 `.sale`로 적는다.
   | _, .saleDeemedGift => False
 
-/-- 부당행위계산 부인(법 제55조 제1항, 제41조 제1항, 제101조 제1항)의 요건.
-시행령(구 제111조 제2항, 제98조 제2항, 제167조 제3항)은 `TypeMet`의 거래에 해당하는 때를 곧
-"조세의 부담을 부당하게 감소시킨 것으로 인정되는 때"로 정의하므로 부당성을 따로 전제로 받지 않는다.
-조세회피 목적이나 경제적 손실은 요건이 아니다(91누7637, 2000두1799).
-`art55Pre1982`에는 이 정의가 없어 부당성(`¬ rational`)이 따로 필요하다.
-[법리] "경제적 합리성을 무시한 경우에 한한다"는 제한(95누8751, 2016두50686)은 담지 않는다. 합리성 자체가 다툼인
-쟁점은 이 목표로 증명하지 않는다(rules_notes.md). -/
-def Denied (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w
+/-- 시행령이 적은 부당 유형에 해당한다(법 제55조 제1항, 제41조 제1항, 제101조 제1항과 시행령 구 제111조, 제98조, 제167조).
+시행령은 이 유형의 거래를 "조세의 부담을 부당하게 감소시킨 것으로 인정되는 때"로 정의한다.
+판례가 함께 요구하는 경제적 합리성의 결여는 말하지 않으므로 부인의 결론보다 약하다. -/
+def DeniedType (w : World) : Prop := IncomeCovered w ∧ Related w ∧ TypeMet w
+
+/-- 부당행위계산 부인의 요건. 시행령의 유형(`DeniedType`)에 해당하고, [법리 no_purpose_needed] 사회통념이나 거래관행에 비추어
+합리적인 경제인이 취할 정상적인 거래로 볼 수 없어 조세의 부담을 부당하게 감소시킨 것이어야 한다(91누7637, 99두1731, 2010두4421).
+조세회피 목적이나 경제적 손실은 요건이 아니다. -/
+def Denied (w : World) : Prop := DeniedType w ∧ ¬ w.rational
 
 /-- 시행령 제167조 제6항(대통령령 제18173호부터): 개인과 법인 사이의 양도 대가가 법인세법 시행령 제89조의
 시가이면 법 제101조 제1항을 적용하지 않는다. -/
 def CorpPriceExempt (w : World) : Prop := ∃ c, w.corpMarketPrice = some c ∧ w.price = c
 
-/-- 부인하지 못하는 사유. 본문 요건과 따로 둔다('없음'을 전제로 삼지 않는다). -/
+/-- 부인하지 못하는 사유([법리 joint_business]는 셋째 갈래다. 2004두1261, 법 제43조·제87조). 본문 요건과 따로 둔다('없음'을 전제로 삼지 않는다). -/
 def Excepted (w : World) : Prop :=
   -- 시행령 제98조 제2항 제2호 단서
   w.familyHome = true ∨
   -- 구 시행령 제111조 제2항 제2호 단서
   w.employeeHousingLoan = true ∨
-  -- [법리 2004두1261] 공동사업장은 1거주자로 소득금액을 계산해 분배한다(법 제43조, 제87조)
+  -- [법리 joint_business] 공동사업장은 1거주자로 소득금액을 계산해 분배한다(법 제43조, 제87조, 2004두1261)
   w.jointBusiness = true ∨
   -- [법리 2003두15287] 시가의 증명책임은 과세관청에 있다
   w.marketNotAsserted = true
@@ -290,14 +299,17 @@ def Window (w : World) (months : Nat) : Prop :=
         (5191 < n ∧ n ≤ 9897 ∧ (∃ d, w.actDate = some d ∧ 20070101 ≤ d) ∧ months ≤ 60)
     | none => False
 
+/-- 구 법 제55조 제2항, 법 제101조 제2항. [법리 actual_gift] 증여는 실지로 존재해야 하고, 양도가 상속세법 제34조 제1항으로
+증여로 의제된다는 것만으로는 부족하다(88누5228). -/
 def GiftDenied (w : World) : Prop :=
-  -- `.giftThenResale`은 실제 증여다. 증여의제만으로는 부족하다[법리 88누5228].
+  -- `.giftThenResale`은 실제 증여다.
   w.deal = .giftThenResale ∧ Related w ∧
     (∃ n, w.resaleMonths = some n ∧ Window w n) ∧ w.giftToAvoid
 
 /-! ## 산정 방법의 위법 -/
 
-/-- 과세관청의 시가(임대료) 산정이 위법하다. -/
+/-- 과세관청의 시가(임대료) 산정이 위법하다. 첫 갈래는 [법리 formula_rejected](87누136, 87누499, 87누819), 둘째는
+[법리 reasonable_estimate](85누353, 86누863)이다. -/
 def ValuationDefective (w : World) : Prop :=
   -- [법리 87누136·87누499] 실제·적정 거래가격에 의하지 않고 곧바로 업무지시 산식으로 산출할 수 없다
   w.usedMethod = some .instructionFormula ∨
@@ -311,7 +323,7 @@ def ValuationDefective (w : World) : Prop :=
 
 /-- 순자산가액이 0원 이하이면 0원으로 본다는 규정(상속세및증여세법 시행령 제55조 제1항, 대통령령 제21292호)이 적용된다.
 2009. 2. 4. 시행이고 부칙 제3조는 "이 영 시행 후 최초로 비상장주식을 평가하는 분부터" 적용한다고 정한다.
-[법리] 평가기준일(양도일)이 시행 뒤인 경우를 말한다. 그 전의 양도에 대한 과세처분이 시행 뒤에 있었어도 적용되지 않는다(2014두44847 s62·s66).
+[법리 net_asset_floor] 평가기준일(양도일)이 시행 뒤인 경우를 말한다. 그 전의 양도에 대한 과세처분이 시행 뒤에 있었어도 적용되지 않는다(2014두44847 s62·s66).
 규정이 없던 때에는 부수를 0원으로 볼 수 없다(같은 판결 s61). -/
 def NetAssetFloor (w : World) : Prop := ∃ d, w.actDate = some d ∧ 20090204 ≤ d
 

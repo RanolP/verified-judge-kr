@@ -100,7 +100,8 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심이 제1심판결의 이유를 그대로 인용했고(a15·a16), 대법원은 원심의 사실관계를 적법하게 인정한 것으로 보았으며(s11) 주식의 수는 다투어지지 않았다. -/
   f10 : w.allowedVotes = some 302389
 
-theorem holding (w : World) (hf : Findings w) : PoolOverLimited w := by
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  refine (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_)))))))
   obtain ⟨hs, hhs, hx⟩ := hf.f8
   obtain ⟨hs', hhs', hy⟩ := hf.f9
   rw [hhs] at hhs'

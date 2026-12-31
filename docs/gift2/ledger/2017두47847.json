@@ -190,7 +190,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s17",
-    "quote": "원심의 이러한 판단에 상고이유 주장과 같이"
+    "quote": "원심의 이러한 판단에 상고이유 주장과 같이 구 상증세법 제40조 제1항 제2호 (나)목"
    },
    "findings": [
     {
@@ -212,7 +212,8 @@
      "src": "s14",
      "quote": "50인 이상의 투자자를 상대로 매도의 청약을 하거나 매수의 청약을 권유하려는 ‘매출’ 목적을 가졌다고 보기 어렵다",
      "prop": "¬ w.resellPurpose",
-     "note": "원심 판단. 수긍: s17"
+     "note": "원심 판단. 수긍: s17",
+     "disputed": true
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
@@ -222,7 +223,11 @@
     "underwriter_meaning"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심 판단(s10~s15)과 이를 수긍한 s17은 제40조 제1항 제2호 (나)목을 과세 근거로 삼을 수 없다는 것뿐이고, 제42조 제1항 제3호는 쟁점 2에서 따로 판단했다(s19~s30)."
+   }
   },
   {
    "id": "2017두47847-2",

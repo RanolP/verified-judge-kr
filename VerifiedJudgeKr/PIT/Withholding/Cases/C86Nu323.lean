@@ -25,16 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: recipient_alive
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "원고법인이 피고의 소득변동통지를 받기전인 1983.11.15에 이미 사망하였다" -/
   f1 : w.recipientDied = some 19831115
   /-- [s18] 원문: "원고법인이 피고의 소득변동통지를 받기전인 1983.11.15에 이미 사망" -/
   f2 : ∃ n, w.noticeReceived = some n ∧ 19831115 < n
+  /-- [s18] 원문: "갑종근로소득세를 원천징수납부하지 아니한다 하여 이 사건 과세처분을 하였으나" -/
+  f3 : w.collected = true
 
-theorem holding (w : World) (hf : Findings w) : RecipientDeadBeforeDeemedPayment w := by
+theorem holding (w : World) (hf : Findings w) : CollectionUnlawful w := by
   obtain ⟨n, h1, h2⟩ := hf.f2
-  exact ⟨19831115, n, hf.f1, h1, h2⟩
+  exact .recipientDead hf.f3 ⟨19831115, n, hf.f1, h1, h2⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : RecipientDeadBeforeDeemedPayment
 def model : World :=
   { World.base with
     recipientDied := some 19831115
-    noticeReceived := some 19840724 }
+    noticeReceived := some 19840724
+    collected := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

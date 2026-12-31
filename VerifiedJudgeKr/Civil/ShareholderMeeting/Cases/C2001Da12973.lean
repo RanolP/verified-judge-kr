@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: chair_replaced
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고 회사는 1999. 3. 27. 제39차 정기주주총회(이하 '이 사건 주주총회'라고 한다)를 개최한 바 있고" -/
   f1 : w.meetingDate = some 19990327
@@ -43,9 +43,11 @@ structure Findings (w : World) : Prop where
   f7 : w.chairLeft = some true
   /-- [s10] 원문: "594,015주의 주주가 속회를 결의하여 임시의장으로 시그마창투의 대표이사인 소외 5(현재 피고 회사의 대표이사)를 선출하고 회의를 진행하여" -/
   f8 : w.remainingContinued = some true
+  /-- [s21] 원문: "의사진행을 방해하였다는 점을 인정하기에 부족하고" -/
+  f9 : w.obstructed = some false
 
 theorem holding (w : World) (hf : Findings w) : ChairReplaced w ∧ QuorumMet w := by
-  refine ⟨⟨hf.f7, hf.f8⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩
+  refine ⟨⟨hf.f7, hf.f8, hf.f9⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩
   simp only [Meets, level, base]
   rw [if_neg (by decide)]
   omega
@@ -62,10 +64,11 @@ def model : World :=
     matter := some .directorElection
     held := some true
     chairLeft := some true
-    remainingContinued := some true }
+    remainingContinued := some true
+    obstructed := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -84,7 +87,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "이 사건에서와 같이 특정 주주총회에 한정하여 각 주주들로부터 개별안건에 대한 의견을 표시하게 하여 의결권을 위임받아 의결권을 대리행사하는 경우" -/
+  /-- [s9] 원문: "이 사건 주주총회의 개별안건에 대한 찬·부의 의견을 표시할 수 있는 위임장에 주주들의 의견을 기재하도록 하여 의결권의 대리행사를 권유한 결과" -/
   f1 : w.proxyForMeeting = some true
   /-- [s9] 원문: "이 사건 주주총회의 개별안건에 대한 찬·부의 의견을 표시할 수 있는 위임장에 주주들의 의견을 기재하도록 하여 의결권의 대리행사를 권유한 결과 위 111명의 주주로부터 의결권 대리행사를 위임받았다" -/
   f2 : w.proxyWithViews = some true

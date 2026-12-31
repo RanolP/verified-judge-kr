@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "그 사직서에 기하여 의원면직의 형식으로 해임발령을 하였다" -/
   f1 : w.removedByMeeting = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ RemovedInTerm w := by
-  rintro ⟨h, _⟩
+theorem holding (w : World) (hf : Findings w) : ¬ RemovalDamages w := by
+  rintro ⟨⟨h, _⟩, _⟩
   simp [hf.f1] at h
 
 #assert_no_extra_axioms holding

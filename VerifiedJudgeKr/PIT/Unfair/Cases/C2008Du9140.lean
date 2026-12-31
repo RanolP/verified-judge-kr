@@ -35,11 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.deal = .sale
   /-- [s35] 원문: "9,900원" -/
   f4 : w.price = 9900
-  /-- [s35] 원문: "주식회사 로커스홀딩스의 주식" -/
+  /-- [s35] 원문: "거래일 직전일의 협회중개시장 종가인 9,900원" -/
   f5 : w.asset = .listedShare
   /-- [s35] 원문: "이 사건 주식을 장외거래를 통하여" -/
   f6 : w.income = .transfer
-  /-- [s38] 원문: "할증률 20%의 최대주주 할증가액을 가산한 11,938원이 된다" -/
+  /-- [s38] 원문: "양도일 이전·이후 각 2월간에 공표된 매일의 증권업협회 기준가격의 평균액 9,949원에 할증률 20%의 최대주주 할증가액을 가산한 11,938원" -/
   f7 : w.listedValuation = some 11938
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
@@ -47,7 +47,7 @@ structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "특수관계자인 주식회사 로커스" -/
   a1 : w.relatedFound
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeniedType w := by
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f6], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩
   simp only [TypeMet, hf.f1, hf.f3]
   exact ⟨11938, .listed 11938 hf.f5 hf.f7, by rw [hf.f4]; decide, Or.inr (Or.inr (by rw [hf.f4]; decide))⟩

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
 [s10] 원문: "법 제55조 제1항의 부당행위계산 부인의 대상이 되지 않는다"
 
-이 판결이 스스로 세운 법리로 증명함: income_kind
+이 판결이 스스로 세운 법리로 증명함: interest_before_maturity
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Denied w := by
   intro h
-  have hi := h.1
+  have hi := h.1.1
   simp [IncomeCovered, hf.f1, hf.f2] at hi
 
 #assert_no_extra_axioms holding

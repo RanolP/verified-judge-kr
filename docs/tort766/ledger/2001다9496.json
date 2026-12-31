@@ -105,6 +105,13 @@
      "quote": "위 승용차를 운전하다가 그 당시 35세 1월 남짓된 원고에게 중증(重症)의 뇌좌상 등을 입게 한 이 사건 사고를 낸 사실",
      "prop": "w.basis = .tort",
      "note": "교통사고(불법행위)로 인한 손해의 배상청구다. 증명에는 쓰이지 않는다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고의 여명이 1998. 4. 30.까지로 단축되었다는 사실",
+     "prop": "w.predictedLifeEnd = some 19980430",
+     "note": "전소가 인정한 예측 여명. 이 소는 그 여명기간이 지나 생존해 추가로 생긴 치료비·개호비 등의 배상을 구한다(같은 문장)"
     }
    ],
    "assessments": [
@@ -112,21 +119,34 @@
      "name": "a1",
      "src": "s10",
      "quote": "기록상 위 합의 이후에 있어서도 이 사건 소제기일부터 역산하여 3년 이전에 이 사건 후발손해를 예상할 수 있는 사정이 생겼었다고 볼 만한 자료가 없는 이 사건에 있어서",
-     "prop": "∀ k, w.knewOn k → 19960415 ≤ k",
-     "note": "후발손해를 안 날(그 사유가 판명된 날)이 소 제기일의 3년 전보다 앞서지 않는다는 법원의 판단. 19960415는 소 제기일 1999. 4. 15.(s9)에서 3년을 거꾸로 센 날이다(계산). '자료가 없다'는 증명책임에 따른 판단을 '그 전에는 알지 못했다'로 받은 것이어서 검토가 필요하다."
+     "prop": "∀ d, w.overrunForeseen d → 19960415 ≤ d",
+     "note": "소 제기일의 3년 전(1999. 4. 15.에서 거꾸로 센 1996. 4. 15.)보다 앞서서는 후발손해를 예상할 수 있는 사정이 없었다는 판단. 안 날이 아니라 예상가능성만 받는다. 안 날로 이어지는 걸음은 규칙 `NotYetKnown.lifeOverrun`(2016다11257)이 한다. '자료가 없다'는 증명책임에 따른 판단이다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "later_damage"
+    "life_overrun"
    ],
    "status": "proved",
-   "proof": "exact not_short_of_knew w 19990415 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19990415\nknewOn := fun d => d = 19980430",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nintro k hk\nsimp [model, World.base] at hk\nsubst hk\ndecide",
+   "proof": "refine ⟨19990415, hf.f1, not_done_of_unknown (n := 19960415) (fun e he => ?_) (by decide)⟩\nexact .lifeOverrun _ hf.f3 (Nat.lt_trans he (by decide)) (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 19990415\npredictedLifeEnd := some 19980430\nknewOn := fun d => d = 19980430",
    "same_case_doctrine": [
-    "later_damage"
-   ]
+    "life_overrun"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론이 '3년 소멸시효가 완성되었다고 보기는 어렵다'는 것이고 장기 기간은 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

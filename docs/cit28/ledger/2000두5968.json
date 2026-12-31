@@ -549,7 +549,34 @@
    "proof": "refine ⟨⟨hf.f1, Or.inr ⟨5581, hf.f2, by decide⟩, ?_⟩, ?_⟩\n· rintro ⟨h | h, _⟩\n  · rw [hf.f3] at h\n    cases h\n  · have h2 := h.2.1\n    rw [hf.f4] at h2\n    cases h2\n· intro h\n  have h1 := h.1\n  rw [hf.f5] at h1\n  cases h1",
    "doctrines_used": [
     "separate_books"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 제1점(부칙 제6조의 주업 간주)과 제2점(제14호의 의무보유 부동산)뿐이고(s8, s17) 둘 다 배척되어 상고가 기각되었다. 목표는 두 점과 본문을 모두 담는다.",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "골프장업을 주업으로 하는 법인이 소유하는 골프장용 부동산으로서 1년간의 수입금액이 당해부동산가액의 100분의 7",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1818"
+     },
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "기타 사업의 경우에는 수입금액이 큰 사업을 주업으로 한다",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     },
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "사업의 인가ㆍ허가ㆍ면허등에 관한 법령의 규정에 의하여 의무적으로 보유하도록 되어 있는 부동산",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

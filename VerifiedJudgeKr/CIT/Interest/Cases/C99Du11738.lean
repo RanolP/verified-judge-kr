@@ -25,16 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: insurer_holding
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 재산을 운용하는 방법의 하나로 총자산의 15%를 초과하지 않는 범위 내에서 보유한" -/
   f1 : w.insurerHolding = true
   /-- [s10] 원문: "법시행규칙 제18조 제3항 제1호에 의한" -/
   f2 : w.ground = .unused
+  /-- [m1] 원문: "구 법인세법(1990. 12. 31. 법률 제4282호로 개정되어 1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3 제1항 제1호" -/
+  f3 : w.lawBefore = some 5581
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.2.2.2.2.2.1 ⟨hf.f2, hf.f1⟩
+  exact h.2.2.2.2.2.2.2.2.1 ⟨hf.f2, hf.f1, Or.inr ⟨5581, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
 def model : World :=
   { World.base with
     insurerHolding := true
-    ground := .unused }
+    ground := .unused
+    lawBefore := some 5581 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

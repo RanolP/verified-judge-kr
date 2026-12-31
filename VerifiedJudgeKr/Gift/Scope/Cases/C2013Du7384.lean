@@ -25,30 +25,29 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: money_return_political
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "구 조세특례제한법 제76조 제3항을 적용하여" -/
   f1 : w.grounds = [.politicalMoney]
   /-- [s22] 원문: "합계 32억 1,000만 원의 이 사건 금전을 정치자금으로 기부받은 사실" -/
   f2 : w.isMoney
+  /-- [s22] 원문: "이 사건 금전을 정치자금으로 기부받은 사실" -/
+  f3 : w.politicalMoney
+  /-- [s10] 원문: "공직선거에 있어서 특정인을 후보자로 추천하는 일과 관련하여 기부받은 정치자금에 해당한다" -/
+  f4 : w.forNomination
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "정치자금법 제32조 제1호를 위반하여 정치자금으로 기부받은" -/
-  a1 : w.illegalPoliticalMoney
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w ∧ ¬ ReturnReliefPossible w := by
-  exact ⟨⟨.politicalMoney, by simp [hf.f1], ha.a1⟩, fun h => h.1 hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Charged w ∧ ¬ ReturnReliefPossible w := by
+  exact ⟨⟨.politicalMoney, by simp [hf.f1], hf.f3, hf.f4⟩, fun h => h.1 hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.politicalMoney], illegalPoliticalMoney := True, isMoney := True }
+    grounds := [.politicalMoney], politicalMoney := True, forNomination := True, isMoney := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

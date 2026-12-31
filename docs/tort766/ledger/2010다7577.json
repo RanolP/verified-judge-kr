@@ -219,7 +219,8 @@
      "src": "s20",
      "quote": "원고로서는 빨라도 2006. 7. 26. 위 형사사건의 항소심에서 피고의 공모를 인정하여 유죄판결을 한 때에 이르러서야 비로소 피고가 배임 및 상호저축은행법 위반의 공범자로서 이 사건 불법행위의 가해자임을 현실적이고 구체적으로 인식하였다고 봄이 상당하다",
      "prop": "∀ k, w.knewOn k → 20060726 ≤ k",
-     "note": "'빨라도 2006. 7. 26.에 이르러서야 비로소 인식'을 안 날이 그날 이후라는 하한으로 옮겼다."
+     "note": "'빨라도 2006. 7. 26.에 이르러서야 비로소 인식'을 안 날이 그날 이후라는 하한으로 옮겼다.",
+     "disputed": true
     }
    ],
    "goal": "¬ ShortLapsed w",
@@ -231,7 +232,20 @@
    "proof": "exact not_short_of_knew w 20080707 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
    "model": "claimDate := some 20080707\nknewOn := fun d => d = 20060726",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨fun k hk => Nat.le_of_eq (Eq.symm hk)⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24의 결론이 '민법 제766조 제1항의 단기소멸시효가 완성되지 아니하였다'는 것이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

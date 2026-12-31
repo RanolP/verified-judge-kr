@@ -129,25 +129,26 @@
      "src": "s12",
      "quote": "그 후 새로운 주주총회 결의에 의하여 후임 감사가 선출되어 그 선임등기까지 마친 사실",
      "prop": "w.successorsElected = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s12",
      "quote": "위 새로운 주주총회 결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상",
-     "prop": "¬ w.successorDefective"
+     "prop": "w.successorFlawShown = some false"
     }
    ],
    "doctrines_used": [
     "interest_lost"
    ],
-   "model": "officersLeft := some true\nsuccessorsElected := some true",
-   "note": "다툰 결의로 선임된 사람은 감사 소외인이다(s11 \"이 사건 주주총회 결의에서 선임된 감사\"에 이어진다). 새 결의의 하자는 다투어진 흔적이 없어 법원의 판단을 전제로 받았다.",
+   "model": "officersLeft := some true\nsuccessorsElected := some true\nsuccessorFlawShown := some false",
+   "note": "다툰 결의로 선임된 사람은 감사 소외인이다(s11 \"이 사건 주주총회 결의에서 선임된 감사\"에 이어진다). 새 결의의 하자는 다투어진 흔적이 없다. 하자가 없다는 평가가 아니라 하자를 볼 자료가 없다는 사실로 옮겼다. 94다50427도 하자를 인정할 증거가 없다는 이유로 이익이 없다고 했다.",
    "goal": "NoInterest w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

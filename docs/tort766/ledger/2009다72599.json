@@ -184,15 +184,19 @@
      "note": "결론 문장 안에서 채무이행 거절이 현저히 부당하다고 한 판단 구절. 결론(신의성실의 원칙에 반하여 허용될 수 없다)의 이유가 되는 유형 판단이다. DefenseBarred의 이 유형은 판단 하나로 바로 성립하므로 이 증명은 법원의 판단을 그대로 받은 것이다."
     }
    ],
-   "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types"
    ],
-   "status": "proved",
-   "proof": "exact Or.inr (Or.inl ha.a2)",
+   "status": "unproved",
    "model": "debtor := .state\nclaimDate := some 20080617\ntruthFindingDate := some 20071127\nbarLiftedOn := fun d => d = 20071127\ngrosslyUnfair := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨rfl, trivial⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "채무이행 거절이 현저히 부당하다는 다툰 판단(s20)을 그대로 받아야만 증명된다. 전제 a2는 결론 문장 안의 구절이고, 거기서 결론까지는 `DefenseBarred`의 한 갈래를 고르는 것뿐이다. 게다가 이 유형은 2012다202819 전원합의체(s83)가 채무자가 같은 처지의 다른 채권자에게는 변제하면서 이 채권자에게만 시효를 주장하는 것과 같은 정도의 사정이 있는 경우로 좁혔는데 판결문에 그런 사정이 없다. 법원이 중심으로 든 객관적 장애사유로 가려면 진실규명결정일부터 상당한 기간 안에 제소했다는 판단이나, 결정 뒤 국가가 아무 조치를 하지 않았다는 사실이 있어야 하는데 둘 다 문장이 없다. 신뢰가 부여된 날이 있다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "ReliefOn w 20071127",
+    "proof": "exact relief_of_truth_finding w 20071127 hf.f1 hf.f3"
+   }
   }
  ]
 }

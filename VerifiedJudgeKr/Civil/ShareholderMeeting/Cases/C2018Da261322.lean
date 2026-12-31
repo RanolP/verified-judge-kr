@@ -25,9 +25,9 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: most_unnotified, prior_register
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
-  /-- [s59] 원문: "설립 당시 발행한 10,000주뿐이다" -/
+  /-- [s20] 원문: "피고 설립 당시 피고가 발행한 주식 10,000주" -/
   f1 : w.total = some 10000
   /-- [s41] 원문: "2014. 12. 3. 원고에 대한 소집통지 없이 임시주주총회를 개최하였다" -/
   f2 : w.held = some true
@@ -43,9 +43,13 @@ structure Findings (w : World) : Prop where
   f7 : w.unnotified = some true
   /-- [s57] 원문: "그 주주명부는 피고 설립 시 주식인수에 따른 주주를 기재한 것" -/
   f8 : w.transferee = some false
+  /-- [s42] 원문: "당시 피고의 주주명부에 주주로 기재되어 있던 소외 1, 피고 보조참가인이 참석하여" -/
+  f9 : w.holderAttended = some false
+  /-- [s34] 원문: "원고가 이 사건 주식을, 소외 1이 3,000주를 각 보유한 것으로 기재되어 있었다" -/
+  f10 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) : MajorHolderOmitted w := by
-  exact ⟨⟨hf.f8, hf.f4, hf.f5⟩, hf.f7, 7000, 10000, hf.f6, hf.f1, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : HolderOmittedNonexistent w := by
+  exact ⟨⟨⟨hf.f8, hf.f4, hf.f5⟩, hf.f7, 7000, 10000, hf.f6, hf.f1, by decide, by decide⟩, hf.f9, hf.f10⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +63,12 @@ def model : World :=
     renamedUnproven := some true
     holderShares := some 7000
     transferee := some false
-    unnotified := some true }
+    unnotified := some true
+    holderAttended := some false
+    soleShareholder := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

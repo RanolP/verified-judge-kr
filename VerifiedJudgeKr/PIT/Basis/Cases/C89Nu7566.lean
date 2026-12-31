@@ -56,7 +56,7 @@ theorem partial_holding (w : World) (hf : Findings w) : StdEra w → Lawful w :=
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f10, hf.f8]⟩
   have hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f9, hf.f8]
   simp only [Lawful, hf.f1]
-  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inr ⟨by simp [hf.f4], hf.f2⟩), fun _ => ⟨hf.f2, hf.f3⟩⟩, ?_⟩⟩)
+  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inr ⟨by simp [hf.f4], hf.f2⟩), fun _ => Or.inl ⟨hf.f2, hf.f3⟩⟩, ?_⟩⟩)
   intro ⟨_, hH, _⟩
   simp [DecHas, Has, hf.f9, hf.f8, hf.f11] at hH
 

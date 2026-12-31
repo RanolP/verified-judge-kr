@@ -156,7 +156,11 @@
    "assessments": [],
    "same_case_doctrine": [
     "separate_indictment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 하나의 공소장 안의 중복 기재가 이중기소(제327조 제3호)인지뿐이다(s10, s12, s15)."
+   }
   }
  ]
 }

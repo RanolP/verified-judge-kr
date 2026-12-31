@@ -115,14 +115,25 @@
      "prop": "w.removedByMeeting = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "model": "removedByMeeting := some false",
-   "note": "사직서에 기한 해임발령이라는 해임의 방식(사실)을 주주총회 결의로 해임한 것이 아니라고 옮겼다. 제385조 제1항 단서의 요건 가운데 주주총회 결의에 의한 해임이 없다. 불법행위 책임, 소멸시효, 임금채권 해당 여부는 이 영역의 쟁점이 아니어서 넣지 않았다. s10이 \"총회의 특별결의로 해임된 경우\"와 이 사건처럼 의원면직의 형식으로 해임된 경우를 나눈다. 증명은 제385조 제1항 단서의 직접 적용 요건이 안 된다는 것만 말한다(약한 목표).",
+   "note": "사직서에 기한 해임발령이라는 해임의 방식(사실)을 주주총회 결의로 해임한 것이 아니라고 옮겼다. 제385조 제1항 단서는 앞 문장의 해임, 곧 주주총회 결의로 한 해임에만 적용되므로 단서의 배상책임(RemovalDamages)이 없다. s10이 말한 결론이 그것이다. 불법행위 책임, 소멸시효, 임금채권 해당 여부는 이 영역의 쟁점이 아니어서 넣지 않았다.",
    "status": "proved",
-   "goal": "¬ RemovedInTerm w",
-   "proof": "rintro ⟨h, _⟩\nsimp [hf.f1] at h",
-   "same_case_doctrine": []
+   "goal": "¬ RemovalDamages w",
+   "proof": "rintro ⟨⟨h, _⟩, _⟩\nsimp [hf.f1] at h",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제385조 제1항",
+      "quote": "이사는 언제든지 제434조의 규정에 의한 주주총회의 결의로 이를 해임할 수 있다. 그러나 이사의 임기를 정한 경우에 정당한 이유없이 그 임기만료전에 이를 해임한 때에는 그 이사는 회사에 대하여 해임으로 인한 손해의 배상을 청구할 수 있다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "1212"
+     }
+    ]
+   }
   }
  ]
 }

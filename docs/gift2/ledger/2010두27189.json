@@ -110,33 +110,54 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s15",
-    "quote": "이 사건 처분이 적법하다고 판단한 데에는"
+    "quote": "이 사건 처분이 적법하다고 판단한 데에는 미성년자의 법정대리인이 한 이해상반행위의 성립 및 그 효력에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "s14",
-     "quote": "미성년자의 법정대리인이 그 미성년자의 재산을 자신에게 처분한 행위",
-     "prop": "w.parentIsCounterparty"
+     "src": "s10",
+     "quote": "원고의 모 소외 2가 미성년자인 원고의 법정대리인으로서",
+     "prop": "w.guardianOfMinor"
     },
     {
      "name": "f2",
+     "src": "s14",
+     "quote": "원고의 모 소외 2가 그 지분을 소외 2 자신의 명의로 이전한 행위",
+     "prop": "w.wardPropertyToSelf",
+     "note": "그 지분이 원고의 것이라는 인정은 s12다. 이해상반인지는 규칙이 답한다."
+    },
+    {
+     "name": "f3",
      "src": "s14",
      "quote": "특별대리인에 의하여 행하지 아니한 이상",
      "prop": "¬ w.specialRepresentative"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "특별대리인에 의하여 행하지 아니한 이상 무효라고 할 것이다",
+     "prop": "¬ w.wardRatified",
+     "note": "s9의 '특별한 사정이 없는 한'에 해당하는 추인 등의 사정이 없다는 판단. 상고심에서 다투지 않았다.",
+     "disputed": false
+    }
+   ],
    "goal": "NotChargeable w",
-   "proof": "exact Or.inr (Or.inl (Or.inl ⟨hf.f1, hf.f2⟩))",
-   "model": "parentIsCounterparty := True",
+   "proof": "exact Or.inr (Or.inl (Or.inl ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩))",
+   "model": "guardianOfMinor := True, wardPropertyToSelf := True",
    "doctrines_used": [
-    "void_gift"
+    "void_gift",
+    "self_dealing_parent"
    ],
    "status": "proved",
    "same_case_doctrine": [
+    "self_dealing_parent",
     "void_gift"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

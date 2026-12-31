@@ -34,8 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "다른 일부 소액주주들을 위한 원고 등의 대리권 증명에 신분증의 사본 등을 요구하면서 그 접수를 거부하여" -/
   f3 : w.refusedForExtra = some true
 
-theorem holding (w : World) (hf : Findings w) : ProxyRefusal w := by
-  exact ⟨hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ∨ CancelGround w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, h⟩)))))))
 
 #assert_no_extra_axioms holding
 
@@ -71,8 +73,10 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원본이 아닌 팩스본인 1,888,031주에 관한 위임장" -/
   f2 : w.proxyPaper = some .fax
 
-theorem holding (w : World) (hf : Findings w) : ProxyPaperLacking w := by
-  exact Or.inr hf.f2
+theorem holding (w : World) (hf : Findings w) : w.special ∨ ProxyPaperLacking w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨Or.inr hf.f2, h⟩
 
 #assert_no_extra_axioms holding
 

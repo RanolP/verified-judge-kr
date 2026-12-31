@@ -157,18 +157,20 @@
      "prop": "w.refusedForExtra = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "proxy_extra_paper"
    ],
    "model": "matter := some .capitalReduction\nproxyPaper := some .original\nrefusedForExtra := some true",
-   "note": "청구는 감자무효의 소다. 하자는 인정했지만 재량으로 기각한 결론을 수긍했다(재량기각은 영역 밖). 접수가 거부된 위임장을 넣어 계산해도 정족수를 넘었다고 했으나 주식 수는 적혀 있지 않다. s12의 원심은 위임장 원본의 제시로 대리권이 일응 증명된다고 전제하고 팩스본을 뺀 위임장을 두고 판단했으므로 원본으로 옮겼다. 행사할 수 있는 대리인이라는 결론은 받지 않았다. 재량기각(s14·s15)은 이 쟁점이 아니다. 추가 서류 없이도 대리권을 부정할 수 없다는 법리는 2005다22701에도 있으나 위임의 진정을 달리 증명할 수 있을 때라고 했다. 원본이면 족하다는 부분은 이 판결(s12·s13)이므로 같은 판결의 법리로 센다. 위임을 의심할 사정은 보지 않는 약한 목표다.",
+   "note": "청구는 감자무효의 소다. 하자는 인정했지만 재량으로 기각한 결론을 수긍했다(재량기각은 영역 밖). 접수가 거부된 위임장을 넣어 계산해도 정족수를 넘었다고 했으나 주식 수는 적혀 있지 않다. s12의 원심은 위임장 원본의 제시로 대리권이 일응 증명된다고 전제하고 팩스본을 뺀 위임장을 두고 판단했으므로 원본으로 옮겼다. 행사할 수 있는 대리인이라는 결론은 받지 않았다. 재량기각(s14·s15)은 이 쟁점이 아니다. 추가 서류 없이도 대리권을 부정할 수 없다는 법리는 2005다22701에도 있으나 위임의 진정을 달리 증명할 수 있을 때라고 했다. 원본이면 족하다는 부분은 이 판결(s12·s13)이므로 같은 판결의 법리로 센다. 위임을 의심할 사정은 보지 않는 약한 목표다. 목표를 결의방법의 하자(CancelGround)로 올렸다. 원심이 \"특별한 사정이 없는 한\" 위임장 원본으로 일응 증명된다고 했으므로 그 예외를 `w.special`로 드러냈다.",
    "status": "proved",
    "same_case_doctrine": [
     "proxy_extra_paper"
    ],
-   "goal": "ProxyRefusal w",
-   "proof": "exact ⟨hf.f2, hf.f3⟩"
+   "goal": "w.special ∨ CancelGround w",
+   "proof": "by_cases h : w.special\n· exact Or.inl h\n· exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, h⟩)))))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003다29616-2",
@@ -194,20 +196,22 @@
      "prop": "w.proxyPaper = some .fax"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "proxy_original",
     "proxy_fax"
    ],
    "model": "matter := some .capitalReduction\nproxyPaper := some .fax",
-   "note": "팩스본 위임장 1,888,031주다. 자기주식·상호주·특별이해관계의 제한이 아니라 대리권 증명의 문제다. 사본은 안 된다는 법리는 94다34579, 팩스본도 원본이 아니라는 것은 이 판결(s18)이다. 특별한 사정이 있는지는 판결문에 없어 약한 목표다.",
+   "note": "팩스본 위임장 1,888,031주다. 자기주식·상호주·특별이해관계의 제한이 아니라 대리권 증명의 문제다. 사본은 안 된다는 법리는 94다34579, 팩스본도 원본이 아니라는 것은 이 판결(s18)이다. 특별한 사정이 있는지는 판결문에 없어 약한 목표다. 특별한 사정(94다34579)은 `w.special`로 드러냈다.",
    "status": "proved",
    "same_case_doctrine": [
     "proxy_fax",
     "proxy_original"
    ],
-   "goal": "ProxyPaperLacking w",
-   "proof": "exact Or.inr hf.f2"
+   "goal": "w.special ∨ ProxyPaperLacking w",
+   "proof": "by_cases h : w.special\n· exact Or.inl h\n· exact Or.inr ⟨Or.inr hf.f2, h⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

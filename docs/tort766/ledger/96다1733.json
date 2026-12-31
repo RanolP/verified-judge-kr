@@ -260,7 +260,7 @@
    "goal": "JointInterrupted w",
    "proof": "obtain ⟨d, hd⟩ := hf.f3\nexact ⟨hf.f1, hf.f2, hf.f4, d, hd, ha.a1 d hd⟩",
    "model": "jointMiningClaim := true\nholdersSuit := some 19930101\njoinedAfterSuit := true",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => .running d ?_ ?_⟩⟩\n· intro ⟨_, k, hk, _⟩; exact hk\n· intro ⟨_, k, hk, _⟩; exact hk"
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => alive_of_not_runOut ?_ ?_⟩⟩\n· intro ⟨_, k, hk, _⟩; exact hk\n· intro ⟨_, k, hk, _⟩; exact hk"
   }
  ]
 }

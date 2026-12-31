@@ -218,8 +218,9 @@
     {
      "name": "f7",
      "src": "s26",
-     "quote": "1주당 11,478원을 이 사건 주식의 시가로 보아",
-     "prop": "w.listedValuation = some 11478"
+     "quote": "‘양도일 이전ㆍ이후 각 2개월 동안 공표된 매일의 종가 평균액 9,565원에 최대주주 등 할증률 20%를 가산한 금액’인 1주당 11,478원",
+     "prop": "w.listedValuation = some 11478",
+     "note": "계산한 금액만 받는다. 그것이 시가인지는 규칙이 답한다."
     },
     {
      "name": "f8",
@@ -233,7 +234,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "특수관계에 있는 에스디와이 주식회사",
-     "prop": "w.relatedFound"
+     "prop": "w.relatedFound",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -245,9 +247,15 @@
     "quote": "이 사건 처분이 적법하다고 판단한 것은 앞서 본 규정과 법리에 따른 것으로 정당"
    },
    "status": "proved",
-   "goal": "Denied w ∧ ¬ CorpPriceExempt w",
+   "goal": "DeniedType w ∧ ¬ CorpPriceExempt w",
    "proof": "refine ⟨⟨by simp [IncomeCovered, hf.f1, hf.f6], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩, ?_⟩\n· simp only [TypeMet, hf.f1, hf.f3]\n  exact ⟨11478, .listed 11478 hf.f5 hf.f7, by rw [hf.f4]; decide, Or.inr (Or.inr (by rw [hf.f4]; decide))⟩\n· intro ⟨c, hc, hp⟩\n  rw [hf.f8] at hc\n  rw [hf.f4, ← Option.some.inj hc] at hp\n  exact absurd hp (by decide)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "listed_market"
+   ],
+   "note": "판결문에 합리적인 경제인의 거래로 볼 수 없다는 판단 구절이 없어 시행령의 유형 해당까지만 증명한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

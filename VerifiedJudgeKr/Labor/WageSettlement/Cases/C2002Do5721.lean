@@ -21,18 +21,20 @@ namespace I1
 
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s12] 원문: "대외적으로는 피고인만이 권리를 취득하고 의무를 부담하는 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: outward_owner
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "근로기준법 제36조의 책임" -/
   f1 : w.charge = .lsa
-  /-- [s12] 원문: "피고인은 1997. 3. 25. 그 소유의 건물에서 ‘B’라는 상호로 스포츠센타를 개업한 이래 2000. 1. 31. 폐업신고를 할 때까지 자신의 명의로 사업자등록을 유지하였고, 이 사건 근로자들을 자신이 채용하였으며" -/
-  f2 : w.role = some .owner
   /-- [s15] 원문: "이 사건 근로자들은 피고인과의 합의에 의하여 2000. 2. 3. 퇴직하였다고 볼 것이므로" -/
   f3 : w.endKind = some .retire
   /-- [s15] 원문: "이 사건 근로자들은 피고인과의 합의에 의하여 2000. 2. 3. 퇴직하였다고 볼 것이므로" -/
   f4 : w.endDate = some 20000203
+  /-- [s12] 원문: "자신의 명의로 사업자등록을 유지하였고, 이 사건 근로자들을 자신이 채용하였으며" -/
+  f2 : w.ownName = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -44,14 +46,14 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w 
   have _ := hf.f3
   have _ := hf.f4
   have _ := ha.a1
-  exact Or.inl hf.f2
+  exact Or.inl (Or.inr hf.f2)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := some .owner
+    ownName := true
     endKind := some .retire
     endDate := some 20000203
     owed := True }

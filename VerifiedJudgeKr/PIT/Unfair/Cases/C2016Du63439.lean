@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s28] 원문: "이 사건 처분이 적법하다고 판단한 것은 앞서 본 규정과 법리에 따른 것으로 정당"
+
+이 판결이 스스로 세운 법리로 증명함: listed_market
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -37,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.asset = .listedShare
   /-- [s10] 원문: "양도소득세" -/
   f6 : w.income = .transfer
-  /-- [s26] 원문: "1주당 11,478원을 이 사건 주식의 시가로 보아" -/
+  /-- [s26] 원문: "‘양도일 이전ㆍ이후 각 2개월 동안 공표된 매일의 종가 평균액 9,565원에 최대주주 등 할증률 20%를 가산한 금액’인 1주당 11,478원" -/
   f7 : w.listedValuation = some 11478
   /-- [s9] 원문: "종가’라 한다)은 1주당 9,200원" -/
   f8 : w.corpMarketPrice = some 9200
@@ -47,7 +49,7 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "특수관계에 있는 에스디와이 주식회사" -/
   a1 : w.relatedFound
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w ∧ ¬ CorpPriceExempt w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeniedType w ∧ ¬ CorpPriceExempt w := by
   refine ⟨⟨by simp [IncomeCovered, hf.f1, hf.f6], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩, ?_⟩
   · simp only [TypeMet, hf.f1, hf.f3]
     exact ⟨11478, .listed 11478 hf.f5 hf.f7, by rw [hf.f4]; decide, Or.inr (Or.inr (by rw [hf.f4]; decide))⟩

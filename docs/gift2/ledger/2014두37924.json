@@ -180,7 +180,11 @@
    "status": "proved",
    "same_case_doctrine": [
     "loan_not_service"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(상고이유 제2점)의 판단은 제42조 제1항 제2호의 용역 제공 이익에 해당하지 않는다는 것뿐이다(s9~s12). 다른 근거 조항은 상고이유 제1점에서 판단했다."
+   }
   },
   {
    "id": "2014두37924-2",
@@ -212,14 +216,8 @@
      "src": "s22",
      "quote": "특수관계에 있지 아니한 소외인",
      "prop": "¬ w.lenderRelated",
-     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
-    },
-    {
-     "name": "a2",
-     "src": "s22",
-     "quote": "특수관계에 있지 아니한 소외인",
-     "prop": "¬ w.relatedToCounterparty",
-     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2)."
+     "note": "'특수관계'는 법적 성격 규정이라 판단 전제로 둔다(지침 절대 규칙 2).",
+     "disputed": false
     }
    ],
    "goal": "NotChargeable w",
@@ -233,7 +231,10 @@
    "same_case_doctrine": [
     "limit_loan",
     "loan_not_service"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

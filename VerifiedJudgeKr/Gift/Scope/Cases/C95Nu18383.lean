@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세할 수 없다
 [s14] 원문: "이에 대한 증여세 납부의무도 있다 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: good_faith, void_gift
+이 판결이 스스로 세운 법리로 증명함: good_faith, no_permit_void, void_gift
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/

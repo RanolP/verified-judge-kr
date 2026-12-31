@@ -36,8 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 1이 향후 7년간 주주권 및 경영권을 포기하고 주식의 매매와 양도 등을 하지 아니하며 원고 1에게 주주로서의 의결권 행사권한을 위임한다는 내용의 합의를 하였다" -/
   f4 : w.waivedByDeal = some true
 
-theorem holding (w : World) (hf : Findings w) : Cured w ∧ RightsKept w := by
-  exact ⟨Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : w.special ∨ (Cured w ∧ RightsKept w) := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨⟨Or.inr ⟨⟨hf.f1, Or.inr ⟨_, hf.f3, by decide⟩⟩, hf.f2⟩, h⟩, hf.f4, h⟩
 
 #assert_no_extra_axioms holding
 

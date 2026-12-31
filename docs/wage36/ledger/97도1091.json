@@ -158,16 +158,19 @@
    "assessments": [],
    "goal": "Terminated w ∧ NonPayment w ∧ ¬ Extended w",
    "doctrines_used": [
-    "extension_within14",
-    "accrual"
+    "extension_within14"
    ],
    "status": "proved",
    "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine ⟨?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4), not_extended_of_no_agreement w hf.f5⟩\nsimp [Terminated, hf.f2]",
    "model": "endKind := some .retire\nendDate := some 19950215\npaidWithin14 := some false\nextAgreed := some false",
-   "note": "법원은 14일이 지난 뒤의 합의가 죄의 성립에 영향이 없다는 점만 판단했다. 피고인이 사용자라는 점, 근로자성, 지급의무를 따로 인정한 구절은 없어(‘근로자들’, ‘체불임금’이라는 표현뿐) Offense w 전체가 아니라 약한 목표만 증명했다.",
+   "note": "법원은 14일이 지난 뒤의 합의가 죄의 성립에 영향이 없다는 점만 판단했다. 피고인이 사용자라는 점, 근로자성, 지급의무를 따로 인정한 구절은 없어(‘근로자들’, ‘체불임금’이라는 표현뿐) Offense w 전체가 아니라 약한 목표만 증명했다. [2027-01] accrual은 이 증명이 쓰지 않아 뺐다.",
    "same_case_doctrine": [
     "extension_within14"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단은 14일이 지난 뒤의 합의가 죄의 성립에 영향이 있는가뿐이고(s12~s15), 결론 문장 s14도 \"성립에는 영향이 없다\"까지다. 목표가 그 범위(기한 안의 미지급과 기한 안의 연장 합의가 없음)다."
+   }
   }
  ]
 }

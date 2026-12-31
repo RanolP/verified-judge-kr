@@ -93,7 +93,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w :=
   have hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩
   simp only [Lawful, hf.f3]
-  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.directive hB (by simp only [DecLacks, Lacks, hd]; omega) ha.a1, fun _ => ⟨hf.f4, hf.f5⟩⟩, ?_⟩⟩)
+  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.directive hB (by simp only [DecLacks, Lacks, hd]; omega) ha.a1, fun _ => Or.inl ⟨hf.f4, hf.f5⟩⟩, ?_⟩⟩)
   intro ⟨_, h, _⟩
   simp only [DecHas, Has, hd] at h
   omega

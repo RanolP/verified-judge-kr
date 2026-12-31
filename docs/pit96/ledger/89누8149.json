@@ -547,7 +547,10 @@
    "goal": "CitedItemVoid w",
    "note": "제8호가 무효라는 법리는 이 판결(s11)이 처음 말했고 90누3768, 90누2543이 같은 법리를 말한다. 다른 지정 거래 사유(제1호~제7호)나 신고 사유가 없다는 점은 말하지 않으므로 Unlawful w가 아니라 약한 목표다. 과세관청이 근거로 든 호는 원심 판결문에서 가져왔다.",
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nexact ⟨⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩,\n  by simp only [DecLacks, Lacks, hd]; omega, hf.f3, 8, hf.f4, .eight⟩",
-   "consistent_proof": "refine ⟨⟨19870720, by simp [model, World.base], by decide, by decide⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
+   "consistent_proof": "refine ⟨⟨19870720, by simp [model, World.base], by decide, by decide⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

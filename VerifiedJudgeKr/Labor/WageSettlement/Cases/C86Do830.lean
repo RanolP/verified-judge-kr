@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s12] 원문: "원심의 위와 같은 판단은 정당하게 수긍이 되고"
 
-이 판결이 스스로 세운 법리로 증명함: left_before_retirement
+이 판결이 스스로 세운 법리로 증명함: left_before_retirement, loss_by_law
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
@@ -33,14 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.role = some .corpRep
   /-- [s10] 원문: "정리절차개시이후에 퇴직한 근로자" -/
   f3 : w.endKind = some .retire
-  /-- [s10] 원문: "회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된 이상 그 회사의 대표이사인 피고인은 정리절차개시이후에 퇴직한 근로자에 대하여" -/
+  /-- [s10] 원문: "피고인은 정리절차개시이후에 퇴직한 근로자에 대하여" -/
   f4 : w.endAfterAuthLost = true
+  /-- [s9] 원문: "회사가 회사정리법에 의한 정리절차개시결정을 받게 됨에 따라" -/
+  f5 : w.authEvent = some .reorganization
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have _ := hf.f1
-  have _ := hf.f2
   have _ := hf.f3
-  exact exempt_of_lostAuthority w (Or.inl hf.f4)
+  exact exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +50,11 @@ def model : World :=
   { World.base with
     role := some .corpRep
     endKind := some .retire
-    endAfterAuthLost := true }
+    endAfterAuthLost := true
+    authEvent := some .reorganization }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

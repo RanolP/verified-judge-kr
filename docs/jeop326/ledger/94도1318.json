@@ -181,11 +181,13 @@
    "unproved_reason": "약식명령의 발령일을 법원이 인정하지 않았다. '소론과 같이 … 발령일이 1991.11.1.이라면'이라고 피고인의 주장을 가정했을 뿐이어서 발령일을 인정사실로 받지 않았다. 법원의 논리 그대로 발령일이 1991. 11. 1.이면 효력이 미치지 않는다는 조건부 명제만 증명했다.",
    "partial": {
     "goal": "w.ref = some (.orderIssued 19911101) → ¬ FinalBar w",
-    "proof": "intro h\nexact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, h])"
+    "proof": "intro h\nexact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, h]) (by simp [hf.f1])"
    },
    "model": "prior := some .summaryOrder\npriorFinal := some true\nact := some (.dates 19911102 19930615)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "상고이유가 여럿(증거능력, 범죄단체조직죄의 성립, 기판력)이다. 이 영역의 쟁점인 (4) 기판력의 기준시만 골랐다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "cutoff_order"
+   ]
   }
  ]
 }

@@ -478,14 +478,18 @@
    ],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "mandate_basis"
    ],
    "status": "proved",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
    "model": "basis := .mandateBreach",
    "same_case_doctrine": [
-    "not_tort_basis"
-   ]
+    "mandate_basis"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 상고이유(s52 '단기소멸시효가 적용되는지 여부')와 s57의 결론이 민법 제766조 제1항이 적용되는지뿐이다"
+   }
   }
  ]
 }

@@ -740,7 +740,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s18",
-    "quote": "원심의 위와 같은 판단에"
+    "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이 구 상증세법 제40조 제1항 제1호 (나)목과 같은 항 제2호 (나)목의 해석·적용에 관한 법리를 오해하는 등의 잘못이 없다"
    },
    "findings": [
     {
@@ -762,7 +762,8 @@
      "src": "s16",
      "quote": "단지 이자수익 및 매도차익을 얻기 위한 투자자의 지위에서 신주인수권부사채를 취득하였다",
      "prop": "¬ w.resellPurpose",
-     "note": "원심 판단. 수긍: s18"
+     "note": "원심 판단. 수긍: s18",
+     "disputed": true
     }
    ],
    "goal": "¬ Holds w .cbOverAllot",
@@ -772,7 +773,11 @@
     "underwriter_meaning"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심 판단(s10~s16)과 이를 수긍한 s18은 제40조 제1항 제1호·제2호의 (나)목을 과세 근거로 삼을 수 없다는 것뿐이고, 다른 근거는 쟁점 2에서 따로 판단했다(s20~s44)."
+   }
   },
   {
    "id": "2017두57899-2",
@@ -797,7 +802,7 @@
      "name": "a2",
      "src": "a79",
      "quote": "거래상대방 모두 구 상증세법 제42조 제3항의 특수관계자가 아니라고 할 것이다",
-     "prop": "¬ w.relatedToCounterparty",
+     "prop": "¬ RelatedToCounterparty w",
      "accepted": {
       "how": "affirmed",
       "src": "s44",
@@ -829,7 +834,8 @@
     "goal": "¬ Holds w .reconstructed ∧ ¬ Holds w .capitalTxn",
     "proof": "exact ⟨fun h => ha.a1 h.2.1, fun h => h.2.2.2 ⟨ha.a2, ha.a3⟩⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "constructor <;> simp [model, World.base, RelatedToCounterparty]"
   }
  ],
  "lower_sources": [

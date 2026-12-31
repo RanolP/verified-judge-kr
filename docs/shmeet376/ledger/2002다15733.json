@@ -157,16 +157,18 @@
      "prop": "w.meetingDate = some 20000413"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "whole_meeting"
    ],
    "model": "boardDecided := some false\nallAgreed := some true\nmeetingDate := some 20000413",
-   "note": "f1·f2는 결론과 반대로 작용하는 사실(부존재사유)이다. 원고가 주주인지(주식양도가 가장인지)는 원심이 허위의 계약서 작성 사실을 인정해 물리쳤고 s14가 수긍했다. 전원출석으로 하자가 치유되어 유효하다.",
+   "note": "f1·f2는 결론과 반대로 작용하는 사실(부존재사유)이다. 원고가 주주인지(주식양도가 가장인지)는 원심이 허위의 계약서 작성 사실을 인정해 물리쳤고 s14가 수긍했다. 전원출석으로 하자가 치유되어 유효하다. 법리가 남긴 \"특별한 사정\"이 없다는 말이 판결문에 없어 `w.special ∨ …`로 적었다(약한 목표).",
    "status": "proved",
-   "goal": "Cured w",
-   "proof": "exact Or.inl hf.f3",
-   "same_case_doctrine": []
+   "goal": "w.special ∨ Cured w",
+   "proof": "by_cases h : w.special\n· exact Or.inl h\n· exact Or.inr ⟨Or.inl hf.f3, h⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

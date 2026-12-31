@@ -86,8 +86,8 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "임기를 정하지 않은 채 피고 회사의 이사로 선임되었다가 주주총회의 특별결의로 해임되었다고 본 원심의 사실인정과 판단은 정당한 것으로 수긍이 되고, 상법 제383조 제2항과 동일하게 \"이사의 임기는 3년을 초과하지 못한다.\"고 규정하고 있는 피고 회사의 정관",
-     "prop": "w.term = some .capOnly"
+     "quote": "임기를 정하지 않은 채 피고 회사의 이사로 선임되었다가 주주총회의 특별결의로 해임되었다고 본 원심의 사실인정과 판단은 정당한 것으로 수긍이 되고",
+     "prop": "w.termAtElection = some false"
     },
     {
      "name": "f2",
@@ -100,20 +100,30 @@
      "src": "s8",
      "quote": "피고 회사의 이사로 선임되었다가 주주총회의 특별결의로 해임되었다",
      "prop": "w.removedFrom = some .board"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "\"이사의 임기는 3년을 초과하지 못한다.\"고 규정하고 있는 피고 회사의 정관",
+     "prop": "w.termClause = some .notOver"
     }
    ],
-   "assessments": [],
    "goal": "NoRemovalDamages w",
    "doctrines_used": [
-    "term_fixed"
+    "term_fixed",
+    "term_cap_clause"
    ],
    "status": "proved",
-   "model": "term := some .capOnly\nremovedByMeeting := some true\nremovedFrom := some .board",
-   "note": "임기를 정했는지가 다투어졌다. capOnly는 선임할 때 임기를 정하지 않았다는 것과 정관에 상한만 있다는 것을 함께 말하므로 두 사실을 모두 담은 구절을 달았다. 앞의 것은 원심의 사실인정을 대법원이 수긍한 것이고, 뒤의 것은 정관의 문구다. 정관이 임기를 3년으로 정한 취지가 아니라는 해석은 전제로 받지 않고, 상한은 임기를 정한 것이 아니라는 법리(이 판결)를 적용했다.",
-   "proof": "exact Or.inl hf.f1",
+   "model": "termAtElection := some false\ntermClause := some .notOver\nremovedByMeeting := some true\nremovedFrom := some .board",
+   "note": "임기를 정했는지가 다투어졌다. 선임할 때 임기를 정하지 않았다는 사실(f1)과 정관의 문구(f4)를 나누어 옮겼다. 정관이 임기를 3년으로 정한 취지가 아니라는 해석은 받지 않고 법리(term_cap_clause)로 끌어냈는데, 그 법리는 이 판결에만 있다.",
+   "proof": "exact Or.inl ⟨hf.f1, hf.f4⟩",
    "same_case_doctrine": [
+    "term_cap_clause",
     "term_fixed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

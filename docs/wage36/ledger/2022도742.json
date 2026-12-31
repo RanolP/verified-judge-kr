@@ -729,7 +729,7 @@
     "proof": "refine ⟨ha.a1, ha.a2, ?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩\nsimp [Terminated, hf.f2]"
    },
    "model": "charge := .rba\nendKind := some .retire\nendDate := some 20180627\nworker := True\nactsForOwner := True\npaidWithin14 := some false",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "note": "퇴직급여법 위반 부분의 유죄 판단은 수긍되었으나 근로기준법 위반 부분과 상상적 경합이어서 원심판결은 전부 파기되었다. 퇴직일은 대법원이 근로기준법 위반죄의 성립일을 따지면서 기록에서 인정한 사실(s17)이고 같은 근로자의 같은 퇴직이므로 이 쟁점에도 옮겼다. 고의가 인정된다는 판단(s12·s13)은 다툴 만한 근거가 없다는 구절이 따로 없어 ¬ w.disputable로 옮기지 않았다.",
    "same_case_doctrine": []
   },
@@ -766,22 +766,29 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s18",
-     "quote": "위 임금 부분과 연차유급휴가 미사용 수당 부분의 지급의무 존부에 관하여 다툴 만한 근거가 있어",
-     "prop": "w.disputable"
+     "src": "s17",
+     "quote": "근로기준법 제49조가 정한 3년의 소멸시효 기간이 이미 경과한 것으로 보인다",
+     "prop": "w.prescriptionRun",
+     "note": "임금의 지급기일이 판결문에 없어 날짜로 계산하지 못했다. 대법원이 기록에서 본 것이고 상고심에서 소멸시효 자체가 다투어졌다는 구절은 없다.",
+     "disputed": false
     }
    ],
    "goal": "Exempt w",
    "doctrines_used": [
+    "prescribed_claim",
     "dispute_ground"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact exempt_of_noIntent w ha.a1",
-   "model": "endKind := some .retire\nendDate := some 20180627\ndisputable := True",
-   "note": "이 쟁점은 공소사실 가운데 소멸시효 기간이 지난 것으로 보이는 임금·연차수당 부분(2013. 7.~2015. 6. 수당차액, 2013. 10. 7.~2014. 10. 6. 연차유급휴가 미사용 수당)에 한한다. 증명은 '다툴 만한 근거가 있다'는 법원의 판단 하나를 전제로 받아 법리(dispute_ground: 이 판결 s15)로 고의 부정(NoIntent)을 끌어낸 것이다. NoIntent의 정의가 disputable 하나이므로 판단 전제와 결론 사이의 거리가 한 단계뿐이다(검토 필요). 그 판단의 근거 사실(3년의 소멸시효 기간 경과)은 World에 어휘가 없어 사실에서 끌어내지 못했다. 퇴직·퇴직일 인정사실은 옮겼으나 증명에는 쓰이지 않는다. 대법원은 '단정하기 어렵다'고 하고 심리미진으로 파기환송했다.",
+   "proof": "have _ := hf.f1\nexact exempt_of_noIntent w (Or.inr (Or.inr (Or.inl ha.a1)))",
+   "model": "endKind := some .retire\nendDate := some 20180627\nprescriptionRun := True",
+   "note": "이 쟁점은 공소사실 가운데 소멸시효 기간이 지난 것으로 보이는 임금·연차수당 부분(2013. 7.~2015. 6. 수당차액, 2013. 10. 7.~2014. 10. 6. 연차유급휴가 미사용 수당)에 한한다. 전에는 다툰 점의 답인 '다툴 만한 근거가 있다'를 전제로 받았다. 이제 그보다 낮은 '소멸시효 기간이 이미 경과한 것으로 보인다'(s17)를 받고, 그러면 다툴 만한 근거가 있다는 것(prescribed_claim)은 이 판결 s17~s18의 법리로 둔다(2027-01). 그 법리를 말한 다른 판결은 찾지 못했다. 퇴직·퇴직일은 증명에 쓰이지 않는다. 대법원은 '단정하기 어렵다'고 하고 심리미진으로 파기환송했다.",
    "same_case_doctrine": [
-    "dispute_ground"
-   ]
+    "dispute_ground",
+    "prescribed_claim"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

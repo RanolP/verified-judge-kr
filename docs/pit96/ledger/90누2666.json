@@ -153,12 +153,6 @@
      "quote": "그해 6.29. 수정신고시에 이 사건 토지의 취득 및 양도에 관한 거래확인서에 및 매매계약서 등을 지출하였음이 명백하므로",
      "prop": "w.docsByFinalDeadline = true",
      "note": "대법원은 이 서류를 '일응 위 소득세법시행령 제170조 제4항 제3호 소정의 증빙서류 제출기한내에 제출된 증빙서류로 볼 수 있'다고 했다(s13). 서류의 신빙성은 a1에서 따로 받는다."
-    },
-    {
-     "name": "f6",
-     "src": "s17",
-     "quote": "취득당시의 실지거래가액이 확인되지 않는 이상",
-     "prop": "w.acqPrice = none"
     }
    ],
    "assessments": [
@@ -167,7 +161,8 @@
      "src": "s16",
      "quote": "원심이 그 취득당시의 실지거래가액을 확인할 수 있는 신빙성 있는 증빙자료가 되지 못한다고 판단하였음은 정당하다",
      "prop": "¬ w.filingConfirmed",
-     "note": "filingConfirmed는 취득 및 양도 양쪽이 제출 증빙으로 확인된다는 뜻이다. 취득 쪽이 확인되지 않는다는 판단이므로 부정으로 받았다."
+     "note": "filingConfirmed는 취득 및 양도 양쪽이 제출 증빙으로 확인된다는 뜻이다. 취득 쪽이 확인되지 않는다는 판단이므로 부정으로 받았다.",
+     "disputed": true
     }
    ],
    "goal": "¬ FilingGround w",
@@ -176,7 +171,19 @@
    "note": "판결문에 피고가 기준시가로 과세했다는 처분 내용 구절이 없고(법원이 '기준시가에 의하여 산정할 수 밖에 없다'고 했을 뿐), 양도일과 법률 개정 번호 표기도 없어('소득세법(1982.12.21. 개정)'이라고만 적음) StdEra를 세울 수 없다. 그래서 Lawful w가 아니라 신고 사유 없음(¬ FilingGround w)만 증명했다. ¬ EraD w는 양도일·법률 번호 표기가 없다는 whole 전제에 기댄다. 예정신고(1988.5.30.)·수정신고에서 취득가액을 평당 250원·10원으로 신고했다는 사실은 신고 종류(prelim)로 옮기지 않았다.",
    "proof": "refine not_filing_of_not_confirmed w ?_ ha.a1\nintro h\nhave h2 := h.2\nsimp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h2",
    "model": "docsByFinalDeadline := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제3호",
+      "quote": "양도자가 법 제95조 또는 법 제100조의 규정에 의한 신고시 제출한 증빙서류에 의하여 취득 및 양도당시의 실지거래가액을 확인할 수 있는 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     }
+    ]
+   }
   }
  ]
 }

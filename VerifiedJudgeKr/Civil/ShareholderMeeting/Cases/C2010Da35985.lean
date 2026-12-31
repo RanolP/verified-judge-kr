@@ -34,8 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "임시주주총회에서 피고 2에 대한 해임 안이 부결되었으므로" -/
   f3 : w.removalRejected = some true
 
-theorem holding (w : World) (hf : Findings w) : Misconduct w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : w.special ∨ Misconduct w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr (Or.inl ⟨hf.f1, h⟩)
 
 #assert_no_extra_axioms holding
 

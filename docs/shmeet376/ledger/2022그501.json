@@ -101,7 +101,6 @@
      "prop": "w.charterGivesRep = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "agenda_power"
    ],
@@ -110,7 +109,11 @@
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "AgendaBarred w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장과 이유(s10)가 정한 것은 적힌 목적사항이 총회의 결의사항이 아니라는 것까지이고, 허가 여부는 환송해 다시 심리하게 했다"
+   }
   }
  ]
 }

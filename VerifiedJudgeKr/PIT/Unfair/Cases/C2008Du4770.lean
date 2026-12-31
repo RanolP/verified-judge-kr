@@ -41,10 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : w.asset = .listedShare
   /-- [s13] 원문: "이 사건 주식’이라 한다)를 신고대량매매를 통하여" -/
   f7 : w.income = .transfer
-  /-- [s13] 원문: "최대주주 할증가액을 가산한 4,760원" -/
+  /-- [s13] 원문: "평균액 3,892원에 할증률 20%의 최대주주 할증가액을 가산한 4,760원" -/
   f8 : w.listedValuation = some 4760
 
-theorem holding (w : World) (hf : Findings w) : Denied w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "경제적 합리성을 무시한 비정상적인 거래에 해당하므로" -/
+  a1 : ¬ w.rational
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a1⟩
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f7], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩
   simp only [TypeMet, hf.f1, hf.f4]
   exact ⟨4760, .listed 4760 hf.f6 hf.f8, by rw [hf.f5]; decide, Or.inr (Or.inr (by rw [hf.f5]; decide))⟩
@@ -61,10 +67,11 @@ def model : World :=
     price := 3450
     asset := .listedShare
     income := .transfer
-    listedValuation := some 4760 }
+    listedValuation := some 4760
+    rational := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

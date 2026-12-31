@@ -27,23 +27,27 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 소득금액변동통지의 구체적 내용만을 다투고 있을 뿐" -/
-  f1 : w.onlyNoticeContentDisputed = true
+  /-- [s10] 원문: "징수처분의 고유한 하자에 관하여는 아무런 주장도 하지 아니한 채 이 사건 소득금액변동통지의 구체적 내용만을 다투고 있을 뿐" -/
+  f1 : w.challenges = some [.noticeContent]
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "그 다투는 사유는 이 사건 소득금액변동통지의 당연무효 사유에 해당한다고 볼 수 없다" -/
   a1 : ¬ w.noticeVoid
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoticeDefectNotInherited w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CollectionStands w := by
+  refine ⟨_, hf.f1, ?_⟩
+  intro c hc
+  simp only [List.mem_singleton] at hc
+  subst hc
+  exact ha.a1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    onlyNoticeContentDisputed := true }
+    challenges := some [.noticeContent] }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

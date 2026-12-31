@@ -181,15 +181,30 @@
      "src": "s13",
      "quote": "원고들이 부부로서 대외합작은행의 설립을 공동으로 추진하면서",
      "prop": "w.jointlyConducted = true"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "그 소요자금을 마련하고자 원심판시와 같은 어음거래를 하였다면",
+     "prop": "w.taxFromJointFunding = true",
+     "note": "\"원심이 인정하는 바와 같이\"로 시작하는 문장이고, 이 법원이 그 인정을 받아들여 결론을 냈다(s14)."
     }
    ],
    "assessments": [],
    "goal": "JointLiability w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "joint_undertaking"
+   ],
    "status": "proved",
-   "proof": "exact hf.f1",
-   "model": "jointlyConducted := true",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "model": "jointlyConducted := true\ntaxFromJointFunding := true",
+   "same_case_doctrine": [
+    "joint_undertaking"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14가 이 쟁점에서 판단한 것은 원고들이 공동사업자로서 이 세금을 연대해 납부할 의무가 있다는 것뿐이다."
+   }
   }
  ]
 }

@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.prior = some .minorNotice
   /-- [s14] 원문: "피고인이 위 음주소란행위로 범칙금의 통고처분을 받은" -/
   f2 : w.noticeIssued = some true
-  /-- [s14] 원문: "통고처분을 받은 후에 행한 것이어서" -/
+  /-- [s13] 원문: "범칙금 납부 통고서를 발부한 다음 집으로 돌아가도록 조치한 사실, 피고인은 ○○ 식당으로 다시 돌아가 2021. 9. 2. 17:02경부터 17:10경까지" -/
   f3 : w.act = some (.stated false)
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoticeBar w := by

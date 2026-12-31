@@ -21,22 +21,24 @@ namespace I2
 
 법원의 결론: 과세관청이 쓴 기준을 받아들이지 않았다(처분이 그 범위에서 위법하다)
 [s9] 원문: "일부 부동산소개업자들이 사용하고 있는 전산자표에 나타난 가액을 주택청약예금증서의 양도에 관한 기준시가로 삼을 수는 없고 오히려 위 인정의 양도대금 금 5,500,000원을 양도가액으로 보아야 한다고 판시하고 있는바, 원심의 증거취사와 사실인정 및 그 판단의 과정을 검토해보니 원심의 위 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: subscription_right
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "주택청약예금통장을 1982.5.6 프레미엄 500,000원을 붙여 5,500,000원에 그의 사위인 소외인에게 양도함에 있어" -/
   f1 : w.transferDate = some 19820506
   /-- [s9] 원문: "일부 부동산소개업자들이 사용하고 있는 전산자표에 나타난 가액" -/
   f2 : w.stdSource = some .privateList
+  /-- [s9] 원문: "원고가 액면 금 5,000,000원짜리 주택청약예금통장을" -/
+  f3 : w.asset = .housingSubscription
+  /-- [s9] 원문: "프레미엄 500,000원을 붙여 5,500,000원에 그의 사위인 소외인에게 양도함에 있어" -/
+  f4 : w.transferPrice = some 5500000
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "소득세법 제23조 제1항 제2호, 같은 법 시행령 제44조 제4항 제2호 소정의 부동산을 취득할 수 있는 권리를 양도한 경우에 해당된다고 판시하고" -/
-  a1 : w.asset = .realtyRight
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotStdValue w := by
-  exact ⟨by simp [OldActualEra, LawLacks, Lacks, hf.f1], Or.inr ha.a1, _, hf.f2, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : NotStdValue w ∧ SaleByActual w := by
+  have hO : OldActualEra w := by simp [OldActualEra, LawLacks, Lacks, hf.f1]
+  exact ⟨⟨hO, Or.inr (Or.inr hf.f3), _, hf.f2, by decide, by decide⟩, hO, _, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
   { World.base with
     transferDate := some 19820506
     stdSource := some .privateList
-    asset := .realtyRight }
+    asset := .housingSubscription
+    transferPrice := some 5500000 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

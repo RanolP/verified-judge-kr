@@ -165,12 +165,16 @@
     "cutoff_order"
    ],
    "status": "proved",
-   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f2, hf.f4])",
+   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f2, hf.f4]) (by simp [hf.f1])",
    "model": "prior := some .summaryOrder\npriorFinal := some true\nref := some (.orderIssued 19830818)\nact := some (.dates 19830907 19830907)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
-   "note": "다툰 점은 약식명령의 기준시가 고지시인가 발령시인가이다. 증명은 이 판결이 세운 법리(발령시)에 기댄다. 상습폭력의 포괄일죄 관계는 원심의 전제이고 증명에 필요 없어 받지 않았다.",
+   "note": "다툰 점은 약식명령의 기준시가 고지시인가 발령시인가이다. 발령시라는 법리는 앞선 81도1437과 뒤의 94도1318도 말하고 적용했다. 상습폭력의 포괄일죄 관계는 원심의 전제이고 증명에 필요 없어 받지 않았다.",
    "same_case_doctrine": [
     "cutoff_order"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "판단한 것은 약식명령의 기판력이 이 공소사실에 미쳐 면소인지뿐이다(s10, s17)."
+   }
   }
  ]
 }

@@ -137,10 +137,10 @@
     },
     {
      "name": "f7",
-     "src": "s10",
-     "quote": "피고가 위 부동산의 실지양도가액을 정함에 있어 토지와 건물을 일괄하여 매도한 양도대금을 위와 같은 기준으로 안분 계산한 것이 정당하다고 본 원심판단은 옳다고 할 것이며",
-     "prop": "∃ p, w.transferPrice = some p",
-     "note": "일괄 양도대금 13억원을 기준시가 비율로 안분한 토지분 가액을 토지의 실지양도가액으로 본 것을 법원이 받아들였다. 안분한 금액은 판결문에 없어 존재만 옮겼다. 안분 계산(구 시행령 제170조 제2항) 자체는 규칙에 없다."
+     "src": "s8",
+     "quote": "1987.4.3. 이 토지와 건물을 일괄하여 대금 13억원에 타에 양도하였고",
+     "prop": "w.lumpTotal = some 1300000000",
+     "note": "토지와 건물을 하나의 대금으로 넘겼다는 사실만 옮겼다. 안분한 금액이 토지의 실지양도가액이라는 판단(s10, 원고가 다툼)은 구 시행령 제170조 제2항을 옮긴 규칙에서 끌어낸다."
     },
     {
      "name": "f8",
@@ -173,9 +173,28 @@
     "confirm_until_trial"
    ],
    "status": "proved",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f5⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f11, hf.f9]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f1]\nsimp only [Lawful, hf.f6]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inl ⟨by simp [hf.f3], 56694400, hf.f4⟩), fun _ => ⟨hf.f7, 56694400, hf.f4⟩⟩, ?_⟩⟩)\nintro ⟨_, h, _⟩\nsimp [DecHas, Has, hf.f1] at h",
-   "model": "transferDate := some 19870403\nacqDate := some 19780418\nacquiredFrom := .localGov\nacqPrice := some 56694400\ntransferPrice := some 1\nprelim := .standard\nassessed := .actual\ndecreeBefore := some 12767\nlawBefore := some 4281",
-   "same_case_doctrine": []
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f5⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f11, hf.f9]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f1]\nsimp only [Lawful, hf.f6]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inl ⟨by simp [hf.f3], 56694400, hf.f4⟩),\n  fun _ => Or.inr ⟨⟨_, hf.f7⟩, by simp [DecHas, Has, hf.f1], _, hf.f4⟩⟩, ?_⟩⟩)\nintro ⟨_, h, _⟩\nsimp [DecHas, Has, hf.f1] at h",
+   "model": "transferDate := some 19870403\nacqDate := some 19780418\nacquiredFrom := .localGov\nacqPrice := some 56694400\nprelim := .standard\nassessed := .actual\ndecreeBefore := some 12767\nlawBefore := some 4281\nlumpTotal := some 1300000000",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제1호",
+      "quote": "국가 지방자치단체 기타 법인과의 거래에 있어서 양도 또는 취득당시의 실지거래가액이 확인된 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제2항",
+      "quote": "토지와 건물등의 가액의 구분이 불분명한 때에는 취득 또는 양도당시의 기준시가에 의하여 계산한 가액에 비례하여 안분계산한다.",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     }
+    ]
+   }
   }
  ]
 }

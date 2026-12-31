@@ -21,7 +21,7 @@ namespace I1
 ## 쟁점 2017두57899-1 — 검증용(사후 검증)
 
 법원의 결론: 과세할 수 없다
-[s18] 원문: "원심의 위와 같은 판단에"
+[s18] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이 구 상증세법 제40조 제1항 제1호 (나)목과 같은 항 제2호 (나)목의 해석·적용에 관한 법리를 오해하는 등의 잘못이 없다"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -73,7 +73,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.onlyTaxPurpose
   /-- [원심 서울고등법원 2017-07-14 선고 2016누40933 · a79] 원문: "거래상대방 모두 구 상증세법 제42조 제3항의 특수관계자가 아니라고 할 것이다"
   상급심이 수긍함: [s44] "해석과 적용에 관한 법리를 오해한 잘못이 없다" -/
-  a2 : ¬ w.relatedToCounterparty
+  a2 : ¬ RelatedToCounterparty w
   /-- [원심 서울고등법원 2017-07-14 선고 2016누40933 · a81] 원문: "‘거래의 관행상 정당한 사유’가 있었다고 할 것이다"
   상급심이 수긍함: [s44] "해석과 적용에 관한 법리를 오해한 잘못이 없다" -/
   a3 : w.justifiedByPractice
@@ -90,7 +90,7 @@ def model : World :=
     justifiedByPractice := True }
 
 theorem consistent : Assessments model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  constructor <;> simp [model, World.base, RelatedToCounterparty]
 
 #assert_no_extra_axioms consistent
 

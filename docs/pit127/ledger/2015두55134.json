@@ -382,33 +382,31 @@
      "name": "f3",
      "src": "s56",
      "quote": "이 사건 최종투자자들은 모두 미국 거주자인 점",
-     "prop": "w.shareMembersUsResident = true"
+     "prop": "w.shareResidence = some .usa"
     },
     {
      "name": "f4",
      "src": "s21",
-     "quote": "발행주식 중 51.02%인 329,042,672주",
-     "prop": "w.asset = some .stock"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s56",
-     "quote": "이 사건 최종투자자들은 미국 거주자로서 미국에서 납세의무를 부담한다고 봄이 타당하므로",
-     "prop": "w.membersComprehensivelyLiable"
+     "quote": "외환은행 총 발행주식 중 51.02%인 329,042,672주",
+     "prop": "w.asset = some (.stock .bank)"
     }
    ],
    "goal": "UsResidentToMembersExtent w ∧ ExemptCapitalGain w",
    "doctrines_used": [
-    "transparent_resident"
+    "transparent_resident",
+    "resident_liable",
+    "us_stock_gain"
    ],
    "status": "proved",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, ha.a1⟩, hf.f2, Or.inr hf.f4⟩",
-   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareMembersUsResident := true\nasset := some .stock",
+   "proof": "have hr : UsResidentToMembersExtent w := ⟨hf.f1, hf.f2, _, hf.f3, rfl⟩\nexact ⟨hr, Or.inr hr, Or.inr ⟨.bank, hf.f4, by decide⟩⟩",
+   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareResidence := some .usa\nasset := some (.stock .bank)",
    "same_case_doctrine": [
-    "transparent_resident"
-   ]
+    "transparent_resident",
+    "us_stock_gain"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

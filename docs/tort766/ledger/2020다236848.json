@@ -199,7 +199,7 @@
    "assessments": [],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "mandate_basis"
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 민법 제766조 제1항의 단기시효가 적용되지 않는다는 점뿐이다. 요건 목표 ¬ ShortLapsed w를 증명했다.",
@@ -229,13 +229,15 @@
    "assessments": [],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "art401_2_basis"
    ],
    "status": "proved",
    "note": "상법 제401조의2 제1항의 책임에 민법 제766조 제1항이 적용되지 않는다는 법리(s24)는 이 판결이 세운 것이고 rules.json의 not_tort_basis(2004다63354, 2005다51471)와 같은 방향이다. 규칙에서는 basis ≠ .tort이면 ShortRunOut이 성립하지 않는다는 것만 쓴다. s25는 소멸시효 항변 전체를 배척했다고 하나 법원이 이유로 든 것은 단기시효 불적용뿐이어서 ¬ ShortLapsed w만 증명했다.",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
    "model": "basis := .other",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "art401_2_basis"
+   ]
   }
  ]
 }

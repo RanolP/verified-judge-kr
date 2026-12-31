@@ -144,7 +144,8 @@
      "name": "f2",
      "src": "s9",
      "quote": "변제기까지의 이자를 받지 않기로 다시 약정",
-     "prop": "w.income = .agreedRateBeforeMaturity"
+     "prop": "w.income = .agreedRateBeforeMaturity",
+     "note": "변제기까지의 약정이율에 의한 돈이다. 이것이 이자소득인지는 규칙이 답한다."
     },
     {
      "name": "f3",
@@ -155,7 +156,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "income_kind"
+    "interest_before_maturity"
    ],
    "model": "basis := .art55\nincome := .agreedRateBeforeMaturity\ndeal := .provide",
    "conclusion": {
@@ -164,10 +165,23 @@
    },
    "status": "proved",
    "goal": "¬ Denied w",
-   "proof": "intro h\nhave hi := h.1\nsimp [IncomeCovered, hf.f1, hf.f2] at hi",
+   "proof": "intro h\nhave hi := h.1.1\nsimp [IncomeCovered, hf.f1, hf.f2] at hi",
    "same_case_doctrine": [
-    "income_kind"
-   ]
+    "interest_before_maturity"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제55조",
+      "quote": "부동산소득ㆍ사업소득ㆍ기타소득ㆍ양도소득 또는 산림소득이 있는 거주자의",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4744",
+      "note": "이자소득이 열거되어 있지 않다"
+     }
+    ]
+   }
   }
  ]
 }

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s11] 원문: "이들 주장을 배척한 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: plain_exchange
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "기준시가에 의하여 양도소득세를 부과한 것으로서" -/
   f2 : w.assessed = .standard
@@ -31,27 +33,35 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = .realty
   /-- [m1] 원문: "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것) 제23조 제4항 제1호" -/
   f4 : w.lawBefore = some 4661
+  /-- [s10] 원문: "원고와 소외인은 원고 소유의 이 사건 토지와 소외인이 신축한 다세대주택 5세대를 교환하되" -/
+  f5 : w.exchange = true
+  /-- [s10] 원문: "기록상 이 사건 토지나 다세대주택의 가액을 평가하면서 시가감정을 하였다는 자료를 찾아볼 수 없으므로" -/
+  f6 : w.exchangeAppraised = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.transferDate = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.lawAsOf = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다" -/
-  a1 : w.transferPrice = none
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CeilingExceeded w := by
-  intro h
-  rcases h with ⟨g, p, _, hp, _⟩ | ⟨t, p, a, _, hp, _, _⟩
-  · simp [ha.a1] at hp
-  · simp [ha.a1] at hp
+theorem holding (w : World) (hf : Findings w) : Lawful w ∧ ¬ CeilingDue w := by
+  have hE : PlainExchange w := ⟨hf.f5, hf.f6⟩
+  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f7, hf.f4, hf.f8], by simp [LawLacks, Lacks, hf.f7, hf.f4, hf.f8], Or.inl hf.f3⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f7, hf.f4, hf.f8] at h2
+  constructor
+  · simp only [Lawful, hf.f2]
+    exact Or.inl ⟨hS, not_filing_of_unprovable w hD (.plainExchange hE), not_binds w hD (Or.inr (by simp [LawLacks, Lacks, hf.f7, hf.f4, hf.f8]))⟩
+  · rintro (⟨_, h⟩ | ⟨_, h, _⟩) <;> exact h hE
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    lawBefore := some 4661 }
+    lawBefore := some 4661
+    exchange := true
+    exchangeAppraised := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

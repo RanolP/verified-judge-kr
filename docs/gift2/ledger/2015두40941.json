@@ -167,7 +167,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "limit_listing"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

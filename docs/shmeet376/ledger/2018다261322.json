@@ -350,8 +350,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s59",
-     "quote": "설립 당시 발행한 10,000주뿐이다",
+     "src": "s20",
+     "quote": "피고 설립 당시 피고가 발행한 주식 10,000주",
      "prop": "w.total = some 10000"
     },
     {
@@ -395,22 +395,36 @@
      "src": "s57",
      "quote": "그 주주명부는 피고 설립 시 주식인수에 따른 주주를 기재한 것",
      "prop": "w.transferee = some false"
+    },
+    {
+     "name": "f9",
+     "src": "s42",
+     "quote": "당시 피고의 주주명부에 주주로 기재되어 있던 소외 1, 피고 보조참가인이 참석하여",
+     "prop": "w.holderAttended = some false"
+    },
+    {
+     "name": "f10",
+     "src": "s34",
+     "quote": "원고가 이 사건 주식을, 소외 1이 3,000주를 각 보유한 것으로 기재되어 있었다",
+     "prop": "w.soleShareholder = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "prior_register",
     "most_unnotified"
    ],
-   "model": "total := some 10000\nheld := some true\nmeetingDate := some 20141203\npriorRegistered := some true\nrenamedUnproven := some true\nholderShares := some 7000\ntransferee := some false\nunnotified := some true",
-   "note": "별지 제1항 결의(2014. 12. 3.)로 사실을 적었다. 제2항·제3항·제5항 결의도 이유가 같다. 원고는 설립 때 주주명부에 7,000주(70%)의 주주로 적혀 있었고, 그 뒤의 주주명부에는 다른 사람이 적혀 있었다. 주주권을 행사할 주주가 원고라는 결론(s58)은 받지 않았다. 2014. 12. 3.자 결의로 옮겼고, 다른 결의(s44·s47·s49)도 같은 이유다. \"대부분\"을 3분의 2로 둔 것과 총수에서 납입 없는 신주를 뺀 것(s59)은 사람이 확인할 점이다. 바로 앞 명부의 법리(s30)는 2024다321829도 따랐다. \"대부분\"의 경계는 해석이다. 92다40952는 68%에 통지하지 않은 총회를 부존재로 보았다.",
+   "model": "total := some 10000\nheld := some true\nmeetingDate := some 20141203\npriorRegistered := some true\nrenamedUnproven := some true\nholderShares := some 7000\ntransferee := some false\nunnotified := some true\nholderAttended := some false\nsoleShareholder := some false",
+   "note": "별지 제1항 결의(2014. 12. 3.)로 사실을 적었다. 제2항·제3항·제5항 결의(s44·s47·s49)도 이유가 같다. 주주권을 행사할 주주가 원고라는 결론(s58)과 총수에서 납입 없는 신주를 빼야 한다는 판단(s59)은 받지 않았다. 이 결의가 발행할 주식의 총수를 10,000주에서 늘리는 것이었으므로(s42) 그때까지 발행된 주식은 설립 때의 10,000주(f1)다. 출석한 사람은 소외 1과 참가인뿐이어서(f9) 원고는 나오지 않았고, 주식은 원고와 소외 1에게 나뉘어 있었다(f10). 그래서 전원출석·1인회사의 예외가 없다. 바로 앞 명부의 법리(s30)는 2024다321829도 따랐다. \"대부분\"의 하한은 92다40952의 68%로 두었다.",
    "status": "proved",
    "same_case_doctrine": [
     "most_unnotified",
     "prior_register"
    ],
-   "goal": "MajorHolderOmitted w",
-   "proof": "exact ⟨⟨hf.f8, hf.f4, hf.f5⟩, hf.f7, 7000, 10000, hf.f6, hf.f1, by decide, by decide⟩"
+   "goal": "HolderOmittedNonexistent w",
+   "proof": "exact ⟨⟨⟨hf.f8, hf.f4, hf.f5⟩, hf.f7, 7000, 10000, hf.f6, hf.f1, by decide, by decide⟩, hf.f9, hf.f10⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018다261322-2",
@@ -442,7 +456,6 @@
      "prop": "w.trace = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "no_trace"
    ],
@@ -453,7 +466,10 @@
     "no_trace"
    ],
    "goal": "NoTrace w",
-   "proof": "exact ⟨hf.f2, hf.f3⟩"
+   "proof": "exact ⟨hf.f2, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

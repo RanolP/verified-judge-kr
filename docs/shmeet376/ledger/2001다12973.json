@@ -195,20 +195,29 @@
      "src": "s10",
      "quote": "594,015주의 주주가 속회를 결의하여 임시의장으로 시그마창투의 대표이사인 소외 5(현재 피고 회사의 대표이사)를 선출하고 회의를 진행하여",
      "prop": "w.remainingContinued = some true"
+    },
+    {
+     "name": "f9",
+     "src": "s21",
+     "quote": "의사진행을 방해하였다는 점을 인정하기에 부족하고",
+     "prop": "w.obstructed = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "chair_replaced"
    ],
-   "model": "meetingDate := some 19990327\ntotal := some 1340000\npresent := some 549015\nvotesFor := some 549015\nmatter := some .directorElection\nheld := some true\nchairLeft := some true\nremainingContinued := some true",
-   "note": "개회 선언과 제3호 안건의 처리 전 퇴장도 같은 문장(s10)에 있다. 의사진행 방해와 위임의 하자가 없다는 판단(s21·s22)은 받지 않았고 약한 목표다. 근거는 83도748이다. 이 판결 가운데 전원합의체로 변경된 부분(명의개서 안 한 주주의 인정)은 쓰지 않는다.",
+   "model": "meetingDate := some 19990327\ntotal := some 1340000\npresent := some 549015\nvotesFor := some 549015\nmatter := some .directorElection\nheld := some true\nchairLeft := some true\nremainingContinued := some true\nobstructed := some false",
+   "note": "개회 선언과 제3호 안건의 처리 전 퇴장도 같은 문장(s10)에 있다. 83도748이 요구하는 \"의사를 진행할 수 있는 상태\"는 주주들이 폭력·점거로 진행을 방해했다고 인정되지 않는다는 사실(f9)로 옮겼다. 정족수는 s10의 수로 센 것이다(위임의 하자는 s22에서 인정되지 않았다). 이 판결 가운데 전원합의체로 변경된 부분(명의개서 안 한 주주의 인정)은 쓰지 않는다.",
    "status": "proved",
    "same_case_doctrine": [
     "chair_replaced"
    ],
    "goal": "ChairReplaced w ∧ QuorumMet w",
-   "proof": "refine ⟨⟨hf.f7, hf.f8⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩\nsimp only [Meets, level, base]\nrw [if_neg (by decide)]\nomega"
+   "proof": "refine ⟨⟨hf.f7, hf.f8, hf.f9⟩, 19990327, .directorElection, 1340000, 549015, 549015, hf.f1, hf.f5, hf.f2, hf.f3, hf.f4, ?_⟩\nsimp only [Meets, level, base]\nrw [if_neg (by decide)]\nomega",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20·s21이 판단한 것은 의장이 퇴장한 뒤 임시의장을 뽑아 이어 간 총회가 적법한지뿐이고 결론 문장도 거기까지다. 위임장·명의개서 다툼은 다른 상고이유다"
+   }
   },
   {
    "id": "2001다12973-2",
@@ -223,8 +232,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "이 사건에서와 같이 특정 주주총회에 한정하여 각 주주들로부터 개별안건에 대한 의견을 표시하게 하여 의결권을 위임받아 의결권을 대리행사하는 경우",
+     "src": "s9",
+     "quote": "이 사건 주주총회의 개별안건에 대한 찬·부의 의견을 표시할 수 있는 위임장에 주주들의 의견을 기재하도록 하여 의결권의 대리행사를 권유한 결과",
      "prop": "w.proxyForMeeting = some true"
     },
     {
@@ -234,7 +243,6 @@
      "prop": "w.proxyWithViews = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "proxy_not_acquisition"
    ],
@@ -245,7 +253,11 @@
     "proxy_not_acquisition"
    ],
    "goal": "ProxyNotAcquisition w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "제1점이 다툰 것은 제342조의3의 통지의무를 대리행사의 위임에 유추적용하는지뿐이고 결론 문장이 바로 그것이다(s12·s13)"
+   }
   }
  ]
 }

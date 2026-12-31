@@ -115,17 +115,21 @@
      "name": "a1",
      "src": "s9",
      "quote": "근로기준법 제30조 소정의 금품을 지급하여야 할 사용자라고 할 수는 없을 것",
-     "prop": "¬ Employer w"
+     "prop": "¬ Employer w",
+     "disputed": true
     }
    ],
-   "goal": "¬ Offense w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nexact not_offense_of_not_employer w ha.a1",
+   "status": "unproved",
    "model": "charge := .lsa",
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, BusinessManager, model, World.base]",
+   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, OutwardOwner, BusinessManager, ActualManager, model, World.base]",
    "note": "법원이 인정한 사실(다른 회사 사원으로 퇴근 뒤에만 대리점 경리를 도와주었고, 경영주 김형원이 부도를 내고 행방을 감춘 1986. 12. 13.경부터 1987. 1. 10.경까지 운영에 관여했다)은 World의 어휘(사업주·법인 대표자)로 옮길 수 없다. 그래서 '사용자라고 할 수 없다'는 법원의 판단을 전제로 받았고, 증명은 사용자가 아니면 본문 요건이 충족되지 않는다는 한 단계뿐이다. 사실상 경영 주체가 아니라는 판단(s11)은 manages·actsForOwner의 부정으로 나누어 옮길 수도 있으나, 피고인이 사업주·대표자가 아니라는 것을 role 필드로 적을 수 없어 사용자 부정 전체를 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(피고인이 사용자인가)에 대한 판단 ¬ Employer w를 그대로 전제로 받아야만 ¬ Offense w가 나온다. 대리점의 경영자가 따로 있고 피고인은 퇴근 뒤 경리를 도와주다 약 한 달 운영에 관여했다는 인정사실(s7, s8)은 있으나, 업무 보조와 사무관리의 범위를 넘지 않는다는 것은 경위·범위·기간을 종합한 판단이라(s11) 사실에서 끌어내는 규칙이 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

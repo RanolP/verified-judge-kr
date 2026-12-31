@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: directive_one_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고는 1987.8.22. 원심판결의 별지 1 내지 25의 토지를 소외 1 등으로부터 금 535,000,000원에 매수 취득하였다가 같은 해 9.25. 그 중 (1) 내지 (23) 토지를 소외 2 등에게 금 914,085,000원에 양도하고" -/
   f1 : w.acqDate = some 19870822
@@ -41,12 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : w.decreeBefore = some 12767
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.assessDate = none
+  /-- [s8] 원문: "그 중 (1) 내지 (23) 토지를 소외 2 등에게 금 914,085,000원에 양도하고" -/
+  f8 : ∃ p, w.transferPrice = some p
+  /-- [s8] 원문: "원심판결의 별지 1 내지 25의 토지를 소외 1 등으로부터 금 535,000,000원에 매수 취득하였다가" -/
+  f9 : ∃ a, w.acqPrice = some a
 
-theorem holding (w : World) (hf : Findings w) : DealKind w := by
+theorem holding (w : World) (hf : Findings w) : DealGround w := by
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩
-  exact .directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨19870925, hf.f2, by decide⟩ hf.f3
-    ⟨19870822, 19870925, hf.f1, hf.f2, by decide, by decide⟩
+  exact ⟨.directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨_, hf.f2, by decide⟩ hf.f3
+    ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩, fun _ => Or.inl ⟨hf.f8, hf.f9⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,12 +59,12 @@ def model : World :=
   { World.base with
     acqDate := some 19870822
     transferDate := some 19870925
-    acqPrice := some 535000000
+    decreeBefore := some 12767
     transferPrice := some 914085000
-    decreeBefore := some 12767 }
+    acqPrice := some 535000000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

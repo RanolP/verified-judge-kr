@@ -89,7 +89,7 @@
     {
      "name": "f3",
      "src": "s7",
-     "quote": "소외인과 공동으로 이 사건 토지와 건물을 일괄하여 임대하는 사업을 영위",
+     "quote": "소외인과 공동으로 이 사건 토지와 건물을 일괄하여 임대하는 사업을 영위함에 있어 원고가 특수관계자인 소외인에게 이 사건 토지 중 1/2을 무상으로 사용하게 한 것",
      "prop": "w.jointBusiness = true"
     }
    ],
@@ -100,14 +100,17 @@
    "model": "basis := .art41\nkin := some .sibling\njointBusiness := true",
    "conclusion": {
     "src": "s8",
-    "quote": "원심의 위와 같은 인정 및 판단은 정당"
+    "quote": "원심의 위와 같은 인정 및 판단은 정당한 것으로 수긍이 가고"
    },
    "status": "proved",
    "goal": "Excepted w",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f3))",
    "same_case_doctrine": [
     "joint_business"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

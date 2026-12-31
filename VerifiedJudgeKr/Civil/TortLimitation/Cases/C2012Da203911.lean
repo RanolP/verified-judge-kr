@@ -23,21 +23,18 @@ namespace I2
 [s23] 원문: "피고가 원고들에 대하여 소멸시효의 완성을 주장하는 것은 신의성실의 원칙에 반하는 권리남용에 해당하여 허용할 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "피고 산하 정리위원회도 망인을 희생자로 확인하는 진실규명결정을 한 사실" -/
   f1 : w.debtor = .state
   /-- [s24] 원문: "이 사건 진실규명결정일부터 약 2년 7개월이 지난 시점에서 비로소 원고들이 피고를 상대로 개별적으로 손해배상청구의 소를 제기하게 되었음" -/
   f2 : ∃ d c, w.truthFindingDate = some d ∧ w.claimDate = some c ∧ c ≤ addYears d 3
+  /-- [s24] 원문: "피고가 아무런 적극적 조치를 취하지 아니하자" -/
+  f3 : w.noRedress = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "피고가 입법을 통하여 망인의 명예회복과 피해보상 등을 위한 적절한 조치를 취하리라고 원고들이 기대할 만한 특수한 사정이 있었고" -/
-  a1 : w.specialDelay
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
   obtain ⟨d, c, hd, hc, h⟩ := hf.f2
-  exact Or.inr (Or.inr ⟨d, c, relief_of_truth_finding w d hf.f1 hd, hc, .special ha.a1 h⟩)
+  exact Or.inr (Or.inr ⟨d, c, relief_of_truth_finding w d hf.f1 hd, hc, .awaitedRedress hd hf.f3 h⟩)
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +44,10 @@ def model : World :=
     debtor := .state
     truthFindingDate := some 20090601
     claimDate := some 20120101
-    specialDelay := True }
+    noRedress := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, ⟨20090601, 20120101, rfl, rfl, by decide⟩⟩, ⟨trivial⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨20090601, 20120101, rfl, rfl, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

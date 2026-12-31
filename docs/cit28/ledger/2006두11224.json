@@ -204,6 +204,12 @@
      "src": "s22",
      "quote": "원고가 국민은행 등에 대한 정기예금을 담보로 제공",
      "prop": "w.pay = .collateral"
+    },
+    {
+     "name": "f2",
+     "src": "s16",
+     "quote": "소외 회사들은 위 각 정기예금 예치 후 곧바로 이를 담보로 국민은행 등으로부터 담보제공액과 동일한 금액을 각 대출받은 사실",
+     "prop": "w.lentByBank = true"
     }
    ],
    "assessments": [],
@@ -213,14 +219,18 @@
    },
    "status": "proved",
    "goal": "¬ LoanTarget w",
-   "proof": "intro h\nexact (by simp [LendingLike, hf.f1] : ¬ LendingLike w) h.1.2.1",
-   "model": "pay := .collateral",
+   "proof": "intro h\nhave h1 := h.1.2.1\nsimp only [LendingLike, hf.f1] at h1\nexact h1.1 hf.f2",
+   "model": "pay := .collateral\nlentByBank := true",
    "doctrines_used": [
     "collateral"
    ],
    "same_case_doctrine": [
     "collateral"
-   ]
+   ],
+   "note": "담보를 제공한 사실과 은행이 상대방에게 대출한 사실에서 끌었다. \"별개의 법률행위\"라는 말은 전제로 받지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

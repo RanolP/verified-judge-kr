@@ -187,7 +187,6 @@
      "prop": "w.effectPleaded = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "creditor_interest"
    ],
@@ -198,7 +197,10 @@
     "creditor_interest"
    ],
    "goal": "ClaimFails w",
-   "proof": "exact ⟨_, hf.f2, by simp, by simp [CapacityFails, hf.f3]⟩"
+   "proof": "exact ⟨_, hf.f2, by simp, by simp [CapacityFails, hf.f3]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

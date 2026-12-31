@@ -128,18 +128,20 @@
      "prop": "w.entry = some .notListed"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "register_entry"
    ],
    "status": "proved",
    "model": "meetingDate := some 19850416\nclaimsAs := some [.shareholder]\ntransferee := some true\nentry := some .notListed",
-   "note": "주주가 아니라는 결론은 받지 않았다. 명의개서가 부당하게 거절되었는지는 판결문에 없어 약한 목표로 증명했다. 결론을 가르는 것은 제337조(구 상법)의 문언이다.",
+   "note": "주주가 아니라는 결론은 받지 않았다. 명의개서가 부당하게 거절되었다는 예외(2015다248342)에 관한 말이 판결문에 없어 `w.renameRefused ∨ …`로 드러낸 약한 목표다.",
    "same_case_doctrine": [
     "register_entry"
    ],
-   "goal": "ClaimFails w",
-   "proof": "exact ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, hf.f3, hf.f4]⟩"
+   "goal": "w.renameRefused ∨ ClaimFails w",
+   "proof": "by_cases h : w.renameRefused\n· exact Or.inl h\n· exact Or.inr ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, RefusalExcluded, hf.f3, hf.f4, h]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90다6774-2",

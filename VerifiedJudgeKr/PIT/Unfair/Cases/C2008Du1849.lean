@@ -48,7 +48,7 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "이 사건 비상장주식에 대한 시가를 산정하기 어렵다고 보아" -/
   a1 : w.marketHardToFind
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DeniedType w := by
   have hm : Market w 24456 := Market.supplementary 24456 hf.f2 hf.f7 ha.a1
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.sibling, hf.f4, trivial⟩, ?_⟩
   unfold TypeMet

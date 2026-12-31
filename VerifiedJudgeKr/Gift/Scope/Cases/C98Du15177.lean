@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: separate_property
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 증여세의 부과요건인 재산의 증여사실이 입증된 것으로 인정한 조치는 수긍이 가고" -/
+  /-- [s13] 원문: "이 사건 증여세의 부과요건인 재산의 증여사실" -/
   f1 : w.grounds = [.civil]
-  /-- [s13] 원문: "다른 일방이 형식적인 재판절차를 통하여 명의신탁해지를 원인으로 한 소유권이전등기를 경료받았다고 한다면" -/
-  f2 : w.spousePropertyMoved
+  /-- [s10] 원문: "남편인 소외인과 부부생활을 시작한지 2년 여 또는 5년 여만에 위 소외인의 명의로 취득한 합계 면적 5,477㎡의 이 사건 농지" -/
+  f2 : w.spouseNamedProperty
+  /-- [s13] 원문: "다른 일방이 형식적인 재판절차를 통하여 명의신탁해지를 원인으로 한 소유권이전등기를 경료받았다" -/
+  f3 : w.movedToOtherSpouse
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -39,17 +41,17 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Charged w := by
   refine ⟨.civil, by simp [hf.f1], ?_⟩
-  exact Or.inr (Or.inr ⟨hf.f2, ha.a1⟩)
+  exact Or.inr (Or.inr ⟨hf.f2, hf.f3, ha.a1⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    grounds := [.civil], spousePropertyMoved := True }
+    grounds := [.civil], spouseNamedProperty := True, movedToOtherSpouse := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

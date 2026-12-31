@@ -905,7 +905,8 @@
       "src": "s35",
       "quote": "원심의 이러한 판단은 정당하고"
      },
-     "note": "제1호·제6호는 규칙이 가른다. 이 전제는 다투지 않은 나머지 호에만 쓴다."
+     "note": "제1호·제6호는 규칙이 가른다. 이 전제는 다투지 않은 나머지 호에만 쓴다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -918,7 +919,10 @@
    ],
    "goal": "StatementPenalty w",
    "proof": "refine ⟨⟨⟨hf.f4, hf.f1, hf.f3⟩, ⟨_, hf.f2, by decide⟩, ?_⟩, hf.f7⟩\nrintro (h | h | h)\n· rw [hf.f5] at h; cases h\n· rw [hf.f6] at h; cases h\n· exact ha.a1 h",
-   "note": "다툼은 시행령 제162조의2 제3항의 효력과, 조약상 비과세로 처리된 41.8%에 신청 없이도 제출의무가 면제되는지다. 가산세액의 크기와 과세되는 나머지 부분은 이 증명이 따로 말하지 않는다."
+   "note": "다툼은 시행령 제162조의2 제3항의 효력과, 조약상 비과세로 처리된 41.8%에 신청 없이도 제출의무가 면제되는지다. 가산세액의 크기와 과세되는 나머지 부분은 이 증명이 따로 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

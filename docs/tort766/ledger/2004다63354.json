@@ -842,7 +842,11 @@
    "goal": "¬ ShortLapsed w",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
    "model": "basis := .directorThirdParty",
-   "note": "원심 a72~a77이 피고 1, 2의 책임이 상법 제401조 제1항에 따른 것임을 말해 basis를 채웠다. 법원은 단기시효의 적용 여부만 판단했으므로 요건 목표다. 규칙의 법리(not_tort_basis)가 이 판결에서 나온 것이어서 같은 판결 법리로 표시된다."
+   "note": "원심 a72~a77이 피고 1, 2의 책임이 상법 제401조 제1항에 따른 것임을 말해 basis를 채웠다. 법원은 단기시효의 적용 여부만 판단했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제2점과 s19의 결론이 민법 제766조 제1항의 단기소멸시효가 적용되어야 한다는 항변의 당부뿐이다"
+   }
   }
  ],
  "lower_sources": [

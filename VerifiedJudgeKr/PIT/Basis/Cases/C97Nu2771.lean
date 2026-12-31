@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s9] 원문: "기준시가에 의한 양도차액을 산정한 피고의 조치를 적법하다고 한 것은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: false_doc
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고가 1985. 1. 15. 취득한 이 사건 토지를 1992. 10. 2. 양도하고" -/
   f1 : w.transferDate = some 19921002
@@ -37,17 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.lawBefore = some 4661
   /-- [m1] 원문: "구 소득세법시행령(1993. 12. 31. 대통령령 제14083호로 개정되기 전의 것) 제170조 제4항 제3호" -/
   f6 : w.decreeBefore = some 14083
+  /-- [s20] 원문: "취득가액에 대한 증빙서류로 제출한 매매계약서의 기재내용이 사실과 다르다는 것을 원고 스스로 인정하고 있으므로" -/
+  f7 : w.acqDoc = some .falseContent
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "과세표준확정신고시 제출된 증빙서류에 의하면, 취득당시의 실지거래가액을 확인할 수 없다" -/
-  a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
-  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Lawful w := by
   simp only [Lawful, hf.f4]
-  exact Or.inl ⟨hS, not_filing_of_not_confirmed w (fun hD => by have := hD.2; simp [LawHas, Has, hf.f1] at this) ha.a1,
-    not_public_of_date w 19921002 hf.f1 (by decide)⟩
+  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2
+  exact Or.inl ⟨hS, not_filing_of_unprovable w hD (.acqDoc _ hf.f7), not_binds w hD (Or.inl (by simp [DecLacks, Lacks, hf.f1]))⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +56,11 @@ def model : World :=
     transferDate := some 19921002
     acqDate := some 19850115
     lawBefore := some 4661
-    decreeBefore := some 14083 }
+    decreeBefore := some 14083
+    acqDoc := some .falseContent }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,26 +21,31 @@ namespace I2
 
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s30] 원문: "이 사건 공소는 그로부터 3년이 지나 제기되어 공소시효가 완성된 때에 해당하므로, 형사소송법 제326조 제3호에 의하여 면소를 선고한다"
+
+이 판결이 스스로 세운 법리로 증명함: accrual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제36조" -/
   f1 : w.charge = .lsa
   /-- [s22] 원문: "공소외 1이 피고인의 사업장에서 퇴직한" -/
   f2 : w.endKind = some .retire
-  /-- [s22] 원문: "공소외 1이 피고인의 사업장에서 퇴직한 2000. 3. 4.경" -/
-  f3 : w.endDate = some 20000304
   /-- [s22] 원문: "이 사건 공소는 그로부터 3년이 지난 2003. 11. 26. 제기되었으므로" -/
   f4 : w.indictedOn = some 20031126
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.limitationTolled = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ AgreedInTime w → TimeBarred w := by
-  intro ha
-  refine ⟨?_, ha, 20000304, 20031126, 3, hf.f3, hf.f4, by decide, hf.f5, by decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s22] 원문: "공소외 1이 피고인의 사업장에서 퇴직한 2000. 3. 4.경" -/
+  a1 : w.endDate = some 20000304
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AgreedInTime w → TimeBarred w := by
+  intro hx
+  refine ⟨?_, hx, 20000304, 20031126, 3, ha.a1, hf.f4, by decide, hf.f5, by decide⟩
   rintro ⟨r, hr, h⟩
-  rw [hf.f3] at hr
+  rw [ha.a1] at hr
   cases hr
   exact absurd h (by decide)
 
@@ -53,8 +58,8 @@ def model : World :=
     endDate := some 20000304
     indictedOn := some 20031126 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

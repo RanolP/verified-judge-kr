@@ -49,10 +49,12 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "재산제세사무처리규정(국세청훈령 제1026호 1988. 11. 8.) 제72조 제3항 제2호는 위 소득세법시행령 제170조 제4항 제2호가 정하는 경우의 하나로서 부동산을 취득할 수 있는 권리를 양도한 때를 규정하고 있으므로" -/
   a1 : w.directiveDeal
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DealGround w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inr (Or.inl hf.f2)⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f3]⟩
-  exact not_deal_of_unclear w hB (Or.inr hf.f5)
+  simp only [Unlawful, hf.f4]
+  exact Or.inr ⟨hS, not_filing_of_unprovable w hD (.unclear (Or.inr hf.f5)), Or.inl (not_deal_of_acq w hB hf.f5)⟩
 
 #assert_no_extra_axioms holding
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s10] 원문: "이와 같은 취지의 원심판단은 정당하다"
+
+**미증명** (circular): 다툰 점(피고인이 사용자인가)에 대한 판단 ¬ Employer w를 그대로 전제로 받아야만 ¬ Offense w가 나온다. 대리점의 경영자가 따로 있고 피고인은 퇴근 뒤 경리를 도와주다 약 한 달 운영에 관여했다는 인정사실(s7, s8)은 있으나, 업무 보조와 사무관리의 범위를 넘지 않는다는 것은 경위·범위·기간을 종합한 판단이라(s11) 사실에서 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -33,19 +35,13 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "근로기준법 제30조 소정의 금품을 지급하여야 할 사용자라고 할 수는 없을 것" -/
   a1 : ¬ Employer w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
-  have _ := hf.f1
-  exact not_offense_of_not_employer w ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     charge := .lsa }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, BusinessManager, model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, OutwardOwner, BusinessManager, ActualManager, model, World.base]
 
 #assert_no_extra_axioms consistent
 

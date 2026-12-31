@@ -35,26 +35,24 @@ namespace I3
 법원의 결론: 처분(또는 그 쟁점 부분)은 위법하다
 [s23] 원문: "원천징수의무자라고 판단한 것은 구 법인세법 제98조 제1항(제59조 제1항)에 정한 ‘외국법인의 국내원천 이자소득의 원천징수의무자’에 관한 법리를 오해"
 
-이 판결이 스스로 세운 법리로 증명함: own_obligation
+이 판결이 스스로 세운 법리로 증명함: own_obligation_foreign
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s23] 원문: "원고가 실제 이자를 지급하지 아니하였음에도" -/
-  f1 : w.paid = some false
+  /-- [s22] 원문: "내국법인인 신한은행이 위 보증서에 따른 채무의 이행으로서 외국법인인 체이스 맨하탄에게 이 사건 이자를 실제 지급한" -/
+  f1 : w.paidBy = some .guarantor
 
-theorem holding (w : World) (hf : Findings w) : ¬ PayerOfIncome w := by
-  intro h
-  have h1 := h.1
-  rw [hf.f1] at h1
-  simp at h1
+theorem holding (w : World) (hf : Findings w) : ¬ PayerOfIncome98 w := by
+  rintro ⟨h, _⟩
+  rw [hf.f1] at h; cases h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    paid := some false }
+    paidBy := some .guarantor }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

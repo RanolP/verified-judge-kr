@@ -165,7 +165,7 @@
    "unproved_reason": "Lawful w(실지거래가액 과세)와 DealKind w는 모두 기준시가 원칙 시기(StdEra w)를 요구한다. 판결문에는 양도일이 없고 소득세법에는 개정 표기가 없어(시행령에만 '대통령령 제12767호로 개정되기 전의 것' 표기가 있다) 1983. 1. 1. 이후 양도분이라는 점을 세울 수 없다. 나머지 요건(법인과의 거래에서 실지거래가액 확인, 양쪽 실지거래가액 확인, 제12767호 전 시행령, 투기성 제외 사유 없음)은 사실에서 끌어내어 'StdEra w → Lawful w'를 부분 증명했다.",
    "partial": {
     "goal": "StdEra w → Lawful w",
-    "proof": "intro hS\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f10, hf.f8]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f9, hf.f8]\nsimp only [Lawful, hf.f1]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inr ⟨by simp [hf.f4], hf.f2⟩), fun _ => ⟨hf.f2, hf.f3⟩⟩, ?_⟩⟩)\nintro ⟨_, hH, _⟩\nsimp [DecHas, Has, hf.f9, hf.f8, hf.f11] at hH"
+    "proof": "intro hS\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f10, hf.f8]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f9, hf.f8]\nsimp only [Lawful, hf.f1]\nrefine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inr ⟨by simp [hf.f4], hf.f2⟩), fun _ => Or.inl ⟨hf.f2, hf.f3⟩⟩, ?_⟩⟩)\nintro ⟨_, hH, _⟩\nsimp [DecHas, Has, hf.f9, hf.f8, hf.f11] at hH"
    },
    "model": "assessed := .actual\ntransferPrice := some 1\nacqPrice := some 1\ntransferredTo := .corporation\ndecreeBefore := some 12767",
    "consistent_proof": "exact ⟨rfl, ⟨1, rfl⟩, ⟨1, rfl⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",

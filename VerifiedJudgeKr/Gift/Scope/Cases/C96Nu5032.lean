@@ -25,23 +25,30 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: unsettled_contribution
 -/
 
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "건축비는 연립주택의 분양대금으로 충당하기로 하여 이를 건축한 후 원고들 등 6인 공유로 보존등기를 마쳤는데" -/
+  f1 : w.costFromSales
+  /-- [s11] 원문: "이 사건 처분 당시까지 일부가 분양되고 일부가 임대되었으며 이후에도 임대 및 분양이 계속되었음이 인정되는바" -/
+  f2 : w.salesOngoing
+
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "이 사건 건축비의 실제 출자액은 확정되지 않았다" -/
-  a1 : w.contributionUnsettled
+  a1 : ¬ w.contributionFixed
 
-theorem holding (w : World) (ha : Assessments w) : NotChargeable w := by
-  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr ha.a1))))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
+  exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2, ha.a1⟩))))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    contributionUnsettled := True }
+    costFromSales := True, salesOngoing := True }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

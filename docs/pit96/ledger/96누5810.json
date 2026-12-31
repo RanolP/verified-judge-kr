@@ -178,36 +178,56 @@
      "prop": "w.assessed = .standard"
     },
     {
-     "name": "f8",
-     "src": "s16",
-     "quote": "위 계약서의 기재만으로는 이 사건 토지의 실지양도가액을 확인할 수 없고",
-     "prop": "w.transferPrice = none",
-     "note": "원심 인정. 대법원이 \"원심의 사실인정과 판단은 정당하고\"라고 수긍했다(s16)."
-    },
-    {
      "name": "f9",
      "src": "s16",
      "quote": "원고가 이 사건 토지의 양도에 관한 과세표준확정신고시 제출한 증빙서류",
      "prop": "w.final ≠ .none",
      "note": "확정신고가 있었다는 것만 옮겼다. 기준시가 신고인지 실지거래가액 신고인지는 구절에 없다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f10",
      "src": "s16",
-     "quote": "위 계약서의 기재만으로는 이 사건 토지의 실지양도가액을 확인할 수 없고, 그 밖에 달리 실지양도가액을 확인할 만한 증빙서류가 제출되지 아니하였으므로",
-     "prop": "¬ w.filingConfirmed",
-     "note": "원심 판단. 대법원이 \"원심의 사실인정과 판단은 정당하고\"라고 수긍했다(s16)."
+     "quote": "그 증빙서류로 부동산매매계약서(갑 제7호증)를 제출하고 있으나, 위 계약서의 진정성립을 인정할 증거가 없고",
+     "prop": "w.saleDoc = some .unauthenticated",
+     "note": "양도 쪽 증빙으로 낸 것이 이 계약서뿐이라는 점은 같은 문장의 \"그 밖에 달리 실지양도가액을 확인할 만한 증빙서류가 제출되지 아니하였으므로\"가 말한다."
     }
    ],
+   "assessments": [],
    "goal": "Lawful w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "spec_not_for_taxpayer"
+   ],
    "status": "proved",
    "note": "양도일이 판결문에 없어 기준시가 원칙 시기(StdEra)를 '법률 제4661호로 개정되기 전의 것' 표기로 세웠다(rules_notes.md가 적은 근사: 표기를 직전 판으로 읽는다). 법인 등과의 거래 사유(구 시행령 제170조 제4항 제1호)는 시행령 표기(제12994호로 개정된, 제14083호로 개정되기 전)로 배제했다.",
-   "proof": "simp only [Lawful, hf.f7]\nhave hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1, hf.f2], by simp [LawLacks, Lacks, hf.f1, hf.f2], Or.inl hf.f6⟩\nrefine Or.inl ⟨hS, not_filing_of_not_confirmed w ?_ ha.a1, ?_⟩\n· intro ⟨_, h⟩\n  simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h\n· intro ⟨_, h, _⟩\n  simp [DecLacks, Lacks, hf.f1, hf.f4, hf.f5] at h",
-   "model": "lawBefore := some 4661\nlawAsOf := some 3098\ndecreeBefore := some 14083\ndecreeAsOf := some 12994\nfinal := .actual",
-   "same_case_doctrine": []
+   "proof": "simp only [Lawful, hf.f7]\nhave hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1, hf.f2, hf.f3], by simp [LawLacks, Lacks, hf.f1, hf.f2, hf.f3], Or.inl hf.f6⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h2\nexact Or.inl ⟨hS, not_filing_of_unprovable w hD (.saleDoc _ hf.f10), not_binds w hD (Or.inl (by simp [DecLacks, Lacks, hf.f1, hf.f4, hf.f5]))⟩",
+   "model": "lawBefore := some 4661\nlawAsOf := some 3098\ndecreeBefore := some 14083\ndecreeAsOf := some 12994\nfinal := .actual\nsaleDoc := some .unauthenticated",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 그 자산의 양도당시의 기준시가에 의한다. 다만, 대통령령이 정하는 경우에는 그 자산의 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3902"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제3호",
+      "quote": "양도자가 법 제95조 또는 법 제100조의 규정에 의한 신고시 제출한 증빙서류에 의하여 취득 및 양도당시의 실지거래가액을 확인할 수 있는 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12994"
+     },
+     {
+      "law": "민사소송법",
+      "article": "제328조",
+      "quote": "사문서는 그 진정한 것임을 증명하여야 한다.",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5002"
+     }
+    ]
+   }
   }
  ]
 }

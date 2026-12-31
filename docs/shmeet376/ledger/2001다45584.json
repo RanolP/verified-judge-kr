@@ -176,10 +176,22 @@
      "prop": "w.plaintiff = some .shareholder"
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "model": "plaintiff := some .shareholder",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 참석권을 침해받지 않은 주주도 취소의 소를 낼 수 있는지(제소자격)뿐이고 결론 문장이 그것이다(s16)",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제376조 제1항",
+      "quote": "주주ㆍ이사 또는 감사는 결의의 날로부터 2월내에 결의취소의 소를 제기할 수 있다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6086"
+     }
+    ]
+   }
   },
   {
    "id": "2001다45584-3",

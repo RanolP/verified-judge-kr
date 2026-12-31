@@ -148,7 +148,26 @@
    "model": "lawAsOf := some 3472\ndecreeAsOf := some 10120",
    "same_case_doctrine": [
     "presumption_rebuttable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 실지거래가액에 의하되 대통령령이 정하는 경우에는 그 자산의 양도당시의 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3472"
+     },
+     {
+      "law": "소득세법",
+      "article": "제45조 제1항 제1호",
+      "quote": "당해 자산의 취득에 소요된 실지거래가액. 다만, 대통령령이 정하는 경우에는 그 자산의 취득당시의 기준시가에 의한 금액으로 한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3472"
+     }
+    ]
+   }
   }
  ]
 }

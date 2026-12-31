@@ -154,7 +154,7 @@
    ],
    "status": "proved",
    "model": "indictmentFiled := some true\nrecordsOnlyOn := some 20021116\nindictmentOn := some 20030121",
-   "note": "즉결심판청구 기각(s8)은 통고 불이행에 따른 청구인지 판결문에 없어 quickClaimRejected로 옮기지 않았다.",
+   "note": "즉결심판청구 기각(s8)은 통고 불이행에 따른 청구인지 판결문에 없어 quickClaimRejected로 옮기지 않았다. 결론(s17)은 실체판단을 해야 한다는 것까지 말하는데 목표는 뒤의 공소장으로 공소제기가 성립했다는 데까지다(약한 목표).",
    "assessments": [],
    "doctrines_used": [
     "late_filing"
@@ -163,7 +163,10 @@
     "late_filing"
    ],
    "goal": "LateFiling w",
-   "proof": "exact ⟨hf.f1, 20021116, 20030121, hf.f2, hf.f3, by decide⟩"
+   "proof": "exact ⟨hf.f1, 20021116, 20030121, hf.f2, hf.f3, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

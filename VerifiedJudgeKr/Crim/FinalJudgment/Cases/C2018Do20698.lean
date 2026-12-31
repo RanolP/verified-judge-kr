@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.convictedAsHabitual = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ FinalBar w := by
-  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, hf.f4])
+  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, hf.f4]) fun _ => hf.f5
 
 #assert_no_extra_axioms holding
 

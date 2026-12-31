@@ -141,7 +141,6 @@
      "prop": "w.removedByThis = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "removed_may_sue"
    ],
@@ -152,7 +151,11 @@
     "removed_may_sue"
    ],
    "goal": "RemovedMaySue w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정한 것은 해임된 이사의 소를 주주가 아니라는 이유만으로 물리칠 수 없다는 것까지다(s14). 소가 적법하다고까지는 하지 않고 파기환송했다(s16)"
+   }
   },
   {
    "id": "81다358-2",
@@ -196,7 +199,6 @@
      "prop": "w.claimsAs = some [.shareholder, .director]"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "liquidator_office"
    ],
@@ -207,7 +209,11 @@
     "liquidator_office"
    ],
    "goal": "LiquidatorInterest w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩"
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정한 것은 해산 전 임원의 선임결의라는 이유로 소의 이익이 없다고 한 원심이 잘못이라는 것까지다(s15). 나머지는 환송해 심리하게 했다"
+   }
   }
  ]
 }

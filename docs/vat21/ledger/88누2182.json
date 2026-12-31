@@ -146,11 +146,12 @@
     {
      "name": "f1",
      "src": "s20",
-     "quote": "소외 세방산업이 다른 종합무역상사에게 내국신용장에 의하여 공급하는",
-     "prop": "w.exporterDirect = some false"
+     "quote": "무역거래법에 의하여 수출업자로 등록된 소외 세방산업이 다른 종합무역상사에게 내국신용장에 의하여 공급하는 이 사건 재화",
+     "prop": "w.contractor = some .suppliesOther",
+     "note": "세방산업이 원고에게 임가공을 맡긴 도급인이다. 이런 도급인이 \"수출업자\"가 아니라는 것은 규칙(법리)이 끌어낸다."
     }
    ],
-   "model": "exporterDirect := some false",
+   "model": "contractor := some .suppliesOther",
    "status": "proved",
    "goal": "¬ DirectProcessing w",
    "proof": "intro h\nsimp [DirectProcessing, hf.f1] at h",
@@ -159,7 +160,11 @@
    ],
    "same_case_doctrine": [
     "exporter_direct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론은 영세율이 적용될 수 없다는 것인데, 원고 자신이 내국신용장에 의하여 임가공용역을 공급했는지(제2호 뒷부분)는 판결문에 없어 직접 도급 사유의 부정까지만 증명했다(약한 목표)."
   }
  ]
 }

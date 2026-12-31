@@ -191,31 +191,32 @@
      "src": "s16",
      "quote": "2012. 3. 14. 원고들이 피고를 상대로 이 사건 손해배상청구의 소를 제기한 사실",
      "prop": "w.claimDate = some 20120314"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s17",
-     "quote": "이 사건 진실규명결정일부터 상당한 기간 내에 권리행사를 한 것으로 보이고",
-     "prop": "∃ c, w.claimDate = some c ∧ Timely w 20090818 c",
-     "note": "법원이 상당한 기간 안의 권리행사라고 한 판단을 그대로 받았다."
+     "name": "f4",
+     "src": "s16",
+     "quote": "피고가 아무런 적극적 조치를 하지 아니하자",
+     "prop": "w.noRedress = true"
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
     "reasonable_period",
-    "truth_finding_trust"
+    "truth_finding_trust",
+    "await_redress"
    ],
    "status": "proved",
-   "proof": "obtain ⟨c, hc, ht⟩ := ha.a1\nexact Or.inr (Or.inr ⟨20090818, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)",
-   "model": "debtor := .state\ntruthFindingDate := some 20090818\nclaimDate := some 20120314\nspecialDelay := True",
+   "proof": "exact Or.inr (Or.inr ⟨20090818, 20120314, relief_of_truth_finding w _ hf.f2 hf.f1, hf.f3, .awaitedRedress hf.f1 hf.f4 (by decide)⟩)",
+   "model": "debtor := .state\ntruthFindingDate := some 20090818\nclaimDate := some 20120314\nnoRedress := true",
    "same_case_doctrine": [
     "truth_finding_trust"
    ],
-   "note": "[전제 인용 검토] 전에는 '피고가 조치를 하지 아니하자'라는 사정만 인용해 `specialDelay`(기간을 늘릴 매우 특수한 사정)를 받았다. 법원은 그 말을 하지 않았으므로 '상당한 기간 내'라는 법원의 판단(Timely)으로 바꿨다. 요건 판단 하나를 받으면 결론이 한 걸음이다(순환 기준).",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨20120314, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩"
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2012다204273-2",
@@ -259,7 +260,10 @@
    "model": "debtor := .state\ntruthFindingDate := some 20090818\nclaimDate := some 20121030",
    "same_case_doctrine": [
     "truth_finding_trust"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

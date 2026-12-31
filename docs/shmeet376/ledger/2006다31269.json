@@ -179,8 +179,8 @@
      "prop": "w.parentShare = some (92, 100)"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
+    "cross_date",
     "cross_actual"
    ],
    "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nparentShare := some (92, 100)",
@@ -189,8 +189,12 @@
    "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)",
    "note": "다툼은 기준일 뒤에 취득했고 명의개서를 하지 않은 주식도 세는지였다. 규칙은 이 판결의 법리(총회일의 실제 소유)를 쓴다. 자회사라는 것(92%)은 다투지 않았다. 총회일(3. 18.)까지 계속 가졌다는 것은 s14가 1. 26.경 양수로 소유하게 되었다고 하고 총회의 의결권을 부정한 데서 읽었다. 이해관계(tie)를 말하는 구절이 없어 ¬ BlockWaived는 증명하지 않았다.",
    "same_case_doctrine": [
-    "cross_actual"
-   ]
+    "cross_actual",
+    "cross_date"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006다31269-2",
@@ -240,18 +244,22 @@
      "prop": "w.limitedVoted = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
+    "cross_date",
     "cross_actual"
    ],
    "model": "meetingDate := some 20050318\ncrossHolder := some .subsidiary\ncrossHeld := some 297172\ncrossTotal := some 1090000\nparentShare := some (92, 100)\nlimitedVoted := some true",
    "status": "proved",
    "note": "구절에서 옮긴 것은 그 주식의 의결권이 인정되어 행사되었다는 사실뿐이다. 의결권이 없다는 것은 주식 수에서 끌어냈다. 재량기각을 하지 않은 판단은 규칙 밖이다.",
    "same_case_doctrine": [
-    "cross_actual"
+    "cross_actual",
+    "cross_date"
    ],
    "goal": "CancelGround w",
-   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f6, Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)⟩))))"
+   "proof": "exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inl ⟨hf.f6, Or.inr (Or.inl ⟨Or.inr ⟨hf.f2, Or.inr ⟨92, 100, hf.f5, Or.inl (by decide)⟩⟩, ⟨297172, 1090000, hf.f3, hf.f4, by decide⟩, ⟨20050318, hf.f1, by decide⟩⟩)⟩))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -226,7 +226,20 @@
    "model": "returnedToDonor := False",
    "doctrines_used": [],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "결론 문장은 처분이 적법하다고까지 말하지만, 신주의 시가가 판결문에 없어 과세요건은 목표에 넣지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법",
+      "article": "제4조",
+      "quote": "제68조에 따른 증여세 과세표준 신고기한이 지난 후 3개월 이내에 증여자에게 반환하거나 증여자에게 다시 증여하는 경우에는 그 반환하거나 다시 증여하는 것에 대해서는 증여세를 부과하지 아니한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "13557"
+     }
+    ]
+   }
   }
  ]
 }

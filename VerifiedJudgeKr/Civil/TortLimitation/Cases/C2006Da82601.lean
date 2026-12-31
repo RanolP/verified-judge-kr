@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s20] 원문: "원고의 이 사건 손해배상채권의 시효기간이 10년이라고 한 원심의 판단은 위 법리에 따른 것이어서 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: audit_act_excluded
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,8 +32,8 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s20] "원고의 이 사건 손해배상채권의 시효기간이 10년이라고 한 원심의 판단은 위 법리에 따른 것이어서 정당하고" -/
   f1 : w.basis = .directorThirdParty
 
-theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
-  exact not_short_of_basis w (by simp [hf.f1])
+theorem holding (w : World) (hf : Findings w) : TenYearClaim w ∧ ¬ ShortLapsed w := by
+  exact ⟨hf.f1, not_short_of_basis w (by simp [hf.f1])⟩
 
 #assert_no_extra_axioms holding
 

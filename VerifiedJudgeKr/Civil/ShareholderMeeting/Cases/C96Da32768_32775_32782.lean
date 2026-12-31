@@ -36,8 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고에 대하여 주주총회소집통지를 하지 아니하였다고 하여" -/
   f5 : w.unnotified = some true
 
-theorem holding (w : World) (hf : Findings w) : OmissionHarmless w := by
-  exact ⟨hf.f5, hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : w.renameRefused ∨ OmissionHarmless w := by
+  by_cases h : w.renameRefused
+  · exact Or.inl h
+  · exact Or.inr ⟨hf.f5, ⟨hf.f3, hf.f4⟩, Or.inr h⟩
 
 #assert_no_extra_axioms holding
 

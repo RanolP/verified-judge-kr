@@ -46,7 +46,8 @@ inductive Basis
   | tort
   /-- 상법 제401조·제401조의2에 기한 이사·업무집행지시자 등의 제3자에 대한 손해배상청구. -/
   | directorThirdParty
-  /-- 이사·감사의 회사에 대한 임무해태 책임(상법 제399조·제414조) 등 위임관계의 채무불이행책임 청구. -/
+  /-- 이사·감사의 회사에 대한 임무해태를 이유로 한 손해배상청구(상법 제399조·제414조). 이 책임이 불법행위책임이 아니라
+  위임관계의 채무불이행책임이라는 것은 법리(`ShortRunOut`의 mandate_basis)가 말한다. -/
   | mandateBreach
   /-- 그 밖의 근거. -/
   | other
@@ -83,7 +84,9 @@ structure World where
   creditor : Party
   -- 권리행사의 사실(민법 제168조 제1호·제2호)
   /-- 권리자가 이 청구권을 재판상 청구(소 제기, 청구의 추가·확장, 지급명령 신청)나 압류·가압류·가처분 신청으로
-  행사한 날. 여럿이면 판결문이 인정한 가장 이른 날. -/
+  행사한 날. 여럿이면 판결문이 인정한 가장 이른 날.
+  [법리 separate_claims] 같은 목적을 위한 여러 채권 가운데 하나로 청구한 것은 다른 채권을 행사한 것이 아니어서, 특별한 사정이
+  없는 한 다른 청구권으로 낸 소의 날은 적지 않는다(2001다6145). -/
   claimDate : Option Date
   /-- 재판 밖에서 이행을 청구(최고)한 날(민법 제174조). -/
   demandDate : Option Date
@@ -93,6 +96,17 @@ structure World where
   dismissedOn : Option Date
   /-- 그 뒤에 같은 청구권으로 다시 소를 제기한 날. -/
   refiledDate : Option Date
+  -- 가해행위와 손해에 관한 사실
+  /-- 가해행위(또는 손해를 낳은 사고)가 있은 날. 민법 제766조 제2항의 '불법행위를 한 날'(`tortOn`)에 해당하는지는 따로 평가한다. -/
+  actDate : Option Date
+  /-- 이 손해가 조세채권자가 부가가치세 등 조세를 부과징수할 수 없게 되어 입은 손해일 때, 그 부과처분을 취소하는 판결이 확정된 날. -/
+  taxLostOn : Option Date
+  /-- 피해자가 가해자를 그 가해행위로 고소했다가 도리어 그 일로 무고 등으로 기소되었을 때, 그 무죄판결이 확정된 날. -/
+  counterAcquittedOn : Option Date
+  /-- 이 청구가 종전 소송 등에서 예측된 여명기간을 지나 생존해 생긴 추가손해의 배상청구일 때, 그 예측된 여명기간이 끝나는 날. -/
+  predictedLifeEnd : Option Date
+  /-- 고엽제법에 따른 고엽제후유증환자 등록일. -/
+  registeredOn : Option Date
   -- 공동광업권자의 손해배상청구권(96다1733)
   /-- 공동광업권자들이 광업권 침해로 갖는 손해배상청구권이다. -/
   jointMiningClaim : Bool
@@ -118,6 +132,8 @@ structure World where
   -- 과거사정리법에 따른 진실규명결정(2012다202819)
   /-- 진실·화해를 위한 과거사정리위원회가 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 한 날. -/
   truthFindingDate : Option Date
+  /-- 진실규명결정 뒤 이 권리행사 때까지 국가가 피해회복을 위한 입법 등 적극적 조치를 하지 않았다. -/
+  noRedress : Bool
   -- 재심 무죄판결 뒤의 형사보상(2013다201844)
   /-- 재심 무죄판결이 확정된 날. -/
   acquittalFinalDate : Option Date
@@ -127,11 +143,16 @@ structure World where
   compFinalDate : Option Date
   -- 평가적 원시 술어
   /-- [평가] `d`가 민법 제766조 제1항의 '피해자나 그 법정대리인이 그 손해 및 가해자를 안 날'이다.
-  [법리] 손해의 발생, 가해자, 가해행위가 불법행위로서 손해배상을 청구할 수 있다는 것을 현실적·구체적으로 인식한 날이다
+  [법리 knew_concrete] 손해의 발생, 가해자, 가해행위가 불법행위로서 손해배상을 청구할 수 있다는 것을 현실적·구체적으로 인식한 날이다
   (98다30285 등). 후발손해는 그것이 판명된 날이다(2001다9496). -/
   knewOn : Date → Prop
+  /-- [평가] `d`일 현재 피해자가 이 채무자가 그 가해행위에 가담했다는 것을 알고 있었다. '손해 및 가해자를 안 날'(`knewOn`)의
+  한 요소인 가해자 인식만 말한다. -/
+  knewWrongdoer : Date → Prop
+  /-- [평가] `d`일 현재 피해자가 예측된 여명기간을 지나 생존하리라고 예상할 수 있는 사정이 생겨 있었다. -/
+  overrunForeseen : Date → Prop
   /-- [평가] `d`가 민법 제766조 제2항의 '불법행위를 한 날'이다.
-  [법리] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 날이다(2005다55312, 97다36613). -/
+  [법리 realized] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 날이다(2005다55312, 97다36613). -/
   tortOn : Date → Prop
   /-- [평가] 채무자가 `d`일에 채무를 승인했다(민법 제168조 제3호. 승인의 뜻은 2009다99105). -/
   acknowledged : Date → Prop
@@ -183,15 +204,16 @@ instance (w : World) : Decidable (PublicMoney w) := by unfold PublicMoney; exact
 
 /-- 객관적 기산점('불법행위를 한 날')부터 세는 장기 시효기간의 햇수.
 민법 제766조 제2항은 10년, 국가·지방자치단체에 대한(또는 국가·지방자치단체의) 금전채권은 5년이다.
-[법리] 10년을 정한 민법 제766조 제2항은 예산회계법 제96조의 '다른 법률의 규정'이 아니므로 5년이 적용된다(2000다57856). -/
+[법리 state_5y] 10년을 정한 민법 제766조 제2항은 예산회계법 제96조의 '다른 법률의 규정'이 아니므로 5년이 적용된다(2000다57856). -/
 def longYears (w : World) : Nat := if PublicMoney w then 5 else 10
 
 /-! ## 시효 항변의 본문 요건: 민법 제766조 제1항·제2항 -/
 
 /-- `d`일 현재 단기 시효기간이 지났다: 손해 및 가해자를 안 날부터 3년(민법 제766조 제1항, 법률 제471호, 1960. 1. 1. 시행).
 * 불법행위로 인한 손해배상청구권이어야 한다.
-  [법리] 상법 제401조의 책임(2004다63354), 이사·감사의 회사에 대한 임무해태 책임(2005다51471)에는 적용되지 않는다.
-* [법리] 국가배상청구권에도 민법 제766조 제1항이 적용된다(2011다54709). -/
+  [법리 not_tort_basis] 상법 제401조의 책임(2004다63354)에는 적용되지 않는다.
+  [법리 mandate_basis] 이사·감사의 회사에 대한 임무해태 책임(2005다51471, 84다카1954)에는 적용되지 않는다.
+* [법리 state_short] 국가배상청구권에도 민법 제766조 제1항이 적용된다(2011다54709). -/
 def ShortRunOut (w : World) (d : Date) : Prop :=
   w.basis = .tort ∧ ∃ k, w.knewOn k ∧ addYears k 3 < d
 
@@ -210,14 +232,86 @@ def LongLapsed (w : World) : Prop := ∃ c, w.claimDate = some c ∧ LongRunOut 
 민법 제766조 제2항의 "전항과 같다"는 제1항과 따로 시효로 소멸한다는 뜻이다. -/
 def Lapsed (w : World) : Prop := ShortLapsed w ∨ LongLapsed w
 
+/-! ## 단기시효의 진행: 민법 제166조 제1항
+
+[법리 exercisable_start] 민법 제766조 제1항의 3년에도 제166조 제1항이 적용되어, '손해 및 가해자를 안 날'에 더하여 '권리를 행사할 수 있는 때'가
+도래해야 시효가 진행한다(98다7001 s15, 2009다33754 s11, 2023다285162 전원합의체 s55).
+`ShortRunOut`은 안 날만으로 세므로, 권리를 행사할 수 없었던 사유가 다투어진 쟁점은 아래 정의로 따로 말한다.
+그런 사유가 있는 세계에서는 `ShortRunOut`이 서더라도 시효가 완성되지 않은 것이다.
+
+권리를 행사할 수 없었는지를 '권리행사의 객관적·합리적 기대가능성'으로 두루 고려해 정하는 경우(2023다285162 s58~s60, 긴급조치 사건)는
+종합 평가여서 옮기지 않았다. 판례가 어떤 상태이면 행사할 수 없다고 일반적으로 말한 것만 `Barred`에 둔다. -/
+
+/-- [법리 abducted_no_run] [법리 service_comp_bar] `e`일에는 권리를 행사할 수 없었다(민법 제166조 제1항).
+* `abducted`: 납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로, 납북상태가 지속되는
+  동안은 시효가 진행하지 않는다(2009다33754 s11). 판결의 "다른 특별한 사정이 없는 한"이라는 유보를 `abductedSpecial`로 둔다.
+* `serviceComp`: 군인 등이 공상을 입은 경우 다른 법령에 따른 보상을 받을 수 없음이 판명되어 국가배상법 제2조 제1항 단서의
+  적용이 배제됨이 확정될 때까지는 법률상 장애가 있다(98다7001 s15). -/
+inductive Barred (w : World) (e : Date) : Prop
+  | abducted : w.basis = .tort → w.debtor = .state → w.abductedSelf = true → w.inNorth e = true →
+      ¬ w.abductedSpecial → Barred w e
+  | serviceComp (n : Date) : w.basis = .tort → w.debtor ≠ .privateParty → w.serviceInjury →
+      w.pensionDeniedOn = some n → e < n → Barred w e
+
+/-- `e`일에는 아직 민법 제766조 제1항의 '손해 및 가해자를 안 날'이 왔다고 볼 수 없다. 판례가 어떤 사실이 있으면 그렇다고 말한 것만 둔다.
+* `counterProsecuted`: [법리 counter_prosecution] 피해자가 가해자를 고소했다가 도리어 그 일로 무고 등으로 기소되었으면, 유죄가 되면 배상을
+  받을 수 없고 오히려 배상해야 할 처지가 되므로 무죄판결이 확정된 때에야 배상청구가 사실상 가능하고 그때부터 시효가 진행한다
+  (2010다71592 s10, 2011다54686 s13·s14, 89다카6584).
+* `lifeOverrun`: [법리 life_overrun] 예측된 여명기간을 지나 생존해 생긴 추가손해는, 그 전에 예상할 수 있었던 사정이 없는 이상 예측된
+  여명기간이 지난 때 예견할 수 있었던 것이다(2016다11257 s25, 2001다9496 s10).
+* `wrongdoerUnknown`: [법리 knew_concrete] '안 날'은 손해가 그 가해자의 불법행위로 생겼다는 것까지 안 날이므로, 채무자가 가해행위에
+  가담했음을 알지 못한 날은 안 날이 아니다(98다30285, 2000다22249 s9). -/
+inductive NotYetKnown (w : World) (e : Date) : Prop
+  | counterProsecuted (x : Date) : w.counterAcquittedOn = some x → e < x → NotYetKnown w e
+  | lifeOverrun (p : Date) : w.predictedLifeEnd = some p → e < p → ¬ w.overrunForeseen e → NotYetKnown w e
+  | wrongdoerUnknown : ¬ w.knewWrongdoer e → NotYetKnown w e
+
+/-- `d`일에 단기시효가 진행하고 있다: 그날까지 손해 및 가해자를 알았고, 그날 아직 알았다고 볼 수 없는 사유(`NotYetKnown`)나
+권리를 행사할 수 없는 사유(`Barred`)가 없다. -/
+def ShortRuns (w : World) (d : Date) : Prop :=
+  w.basis = .tort ∧ (∃ k, w.knewOn k ∧ k ≤ d) ∧ ¬ Barred w d ∧ ¬ NotYetKnown w d
+
+/-- `c`일 현재, 진행하기 시작한 날부터 3년이 지나 단기시효가 완성되었다(제166조 제1항까지 본 것). -/
+def ShortDone (w : World) (c : Date) : Prop := ∃ d, ShortRuns w d ∧ addYears d 3 < c
+
+/-- 불법행위가 있은 날부터는 단기시효가 진행하지 않는다. 그날 손해 및 가해자를 알았더라도 같다. -/
+def NotRunFromTort (w : World) : Prop := ∃ t, w.actDate = some t ∧ ¬ ShortRuns w t
+
+/-- 단기시효가 완성되기 전에 권리를 행사했다(민법 제766조 제1항, 제166조 제1항).
+`¬ ShortLapsed`와 달리 안 날을 평가로 받지 않고도, 안 날이 될 수 없는 날(`NotYetKnown`)과 행사할 수 없던 날(`Barred`)에서 말할 수 있다. -/
+def ShortInTime (w : World) : Prop := ∃ c, w.claimDate = some c ∧ ¬ ShortDone w c
+
+/-! ## 장기시효의 진행: 손해의 현실화 -/
+
+/-- `e`일에는 아직 민법 제766조 제2항의 '불법행위를 한 날'이 왔다고 볼 수 없다.
+* `beforeAct`: 가해행위가 있기 전의 날은 '불법행위를 한 날'이 될 수 없다(민법 제766조 제2항의 문언).
+* `taxSuit`: [법리 tax_loss_final] 부과처분 취소소송에서 져 조세를 부과징수할 수 없게 된 손해는, 부과징수할 수 없는지가 그 소송의 결과로
+  비로소 가려지므로 취소판결이 확정된 때 현실화한다(2010다54566 s14). 소유권 상실이 등기말소 소송의 결과에 달린 경우에 같은 취지: 2007다36445. -/
+inductive HarmUnrealized (w : World) (e : Date) : Prop
+  | beforeAct (a : Date) : w.actDate = some a → e < a → HarmUnrealized w e
+  | taxSuit (x : Date) : w.taxLostOn = some x → e < x → HarmUnrealized w e
+
+/-- `d`일에 장기시효가 진행하고 있다: 그날까지 불법행위를 한 날이 왔고, 그날 손해가 아직 현실화하지 않았다고 볼 사유가 없다.
+[법리 realized] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 때가 기산점이다(2005다55312, 97다36613).
+권리를 행사할 수 없던 날(`Barred`)은 장기시효에 관해서는 옮기지 않았다. -/
+def LongRuns (w : World) (d : Date) : Prop :=
+  w.basis = .tort ∧ (∃ t, w.tortOn t ∧ t ≤ d) ∧ ¬ HarmUnrealized w d
+
+/-- `c`일 현재, 진행하기 시작한 날부터 장기 기간(`longYears`)이 지나 장기시효가 완성되었다. -/
+def LongDone (w : World) (c : Date) : Prop := ∃ d, LongRuns w d ∧ addYears d (longYears w) < c
+
+/-- 장기시효가 완성되기 전에 권리를 행사했다(민법 제766조 제2항, 국가재정법 제96조 등). -/
+def LongInTime (w : World) : Prop := ∃ c, w.claimDate = some c ∧ ¬ LongDone w c
+
 /-! ## 재항변 1: 시효중단 (민법 제168조, 제174조, 제178조) -/
 
 /-- `d`일 현재 시효가 완성되지 않았다(그 전의 승인에 따른 중단을 반영).
-* `running`: 어느 기간도 지나지 않았다.
+* `running`: 어느 기간도 지나지 않았다. 아직 알았다고 볼 수 없거나 행사할 수 없던 날(`ShortRuns`), 손해가 현실화하지 않은 날(`LongRuns`)은
+  세지 않는다. 안 날·불법행위를 한 날만으로 세어도(`ShortRunOut`, `LongRunOut`) 지나지 않았으면 이 조건을 채운다(`alive_of_not_runOut`).
 * `afterAck`: 완성 전인 `a`일에 채무자가 승인했고(제168조 제3호) 그때부터 새로 진행한 기간(제178조 제1항) 안이다.
   새 기간은 짧은 쪽인 3년으로 센다(장기 기간만 문제되는 사안에서는 충분조건일 뿐이다). -/
 inductive Alive (w : World) : Date → Prop
-  | running (d : Date) : ¬ ShortRunOut w d → ¬ LongRunOut w d → Alive w d
+  | running (d : Date) : ¬ ShortDone w d → ¬ LongDone w d → Alive w d
   | afterAck (a d : Date) : Alive w a → w.acknowledged a → a ≤ d → d ≤ addYears a 3 → Alive w d
 
 /-- 시효가 중단되어 완성되지 않았다.
@@ -228,12 +322,13 @@ def Interrupted (w : World) : Prop :=
     ((∃ a, Alive w a ∧ w.acknowledged a ∧ a ≤ c ∧ c ≤ addYears a 3) ∨
      (∃ d, w.demandDate = some d ∧ Alive w d ∧ d ≤ c ∧ c ≤ addMonths d 6))
 
-/-- 민법 제170조의 '재판상의 청구'다. [법리] 소의 제기에 한정되지 않고, 이행의 소를 대신하는 지급명령의 신청도 포함한다
+/-- 민법 제170조의 '재판상의 청구'다. [법리 payment_order_claim] 소의 제기에 한정되지 않고, 이행의 소를 대신하는 지급명령의 신청도 포함한다
 (2011다54686 s19). -/
 def JudicialClaim (k : ClaimKind) : Prop := k = .suit ∨ k = .paymentOrder
 
 /-- 민법 제170조 제2항(법률 제471호, 그 뒤 개정 없음): 재판상 청구가 각하·기각·취하로 끝났어도 그로부터 6월 안에 다시
-재판상 청구를 했으면 시효는 최초의 재판상 청구로 중단된 것으로 본다. 최초의 청구 때 시효가 완성되지 않았어야 한다. -/
+재판상 청구를 했으면 시효는 최초의 재판상 청구로 중단된 것으로 본다. 최초의 청구 때 시효가 완성되지 않았어야 한다.
+2011다54686 s20은 지급명령 신청에 관해 '특별한 사정이 없는 한'이라고 유보하지만 어떤 사정인지 말하지 않고 조문에도 없어 옮기지 않았다. -/
 def RefiledInterrupted (w : World) : Prop :=
   (∃ k, w.claimKind = some k ∧ JudicialClaim k) ∧
     ∃ c x r, w.claimDate = some c ∧ w.dismissedOn = some x ∧ w.refiledDate = some r ∧
@@ -245,39 +340,16 @@ def RefiledInterrupted (w : World) : Prop :=
 def JointInterrupted (w : World) : Prop :=
   w.basis = .tort ∧ w.jointMiningClaim = true ∧ w.joinedAfterSuit = true ∧ ∃ d, w.holdersSuit = some d ∧ Alive w d
 
-/-! ## 단기시효의 진행: 민법 제166조 제1항
-
-[법리] 민법 제766조 제1항의 3년에도 제166조 제1항이 적용되어, '손해 및 가해자를 안 날'에 더하여 '권리를 행사할 수 있는 때'가
-도래해야 시효가 진행한다(98다7001 s15, 2009다33754 s11, 2023다285162 전원합의체 s55).
-`ShortRunOut`은 안 날만으로 세므로, 권리를 행사할 수 없었던 사유가 다투어진 쟁점은 아래 정의로 따로 말한다.
-그런 사유가 있는 세계에서는 `ShortRunOut`이 서더라도 시효가 완성되지 않은 것이다.
-
-권리를 행사할 수 없었는지를 '권리행사의 객관적·합리적 기대가능성'으로 두루 고려해 정하는 경우(2023다285162 s58~s60, 긴급조치 사건)는
-종합 평가여서 옮기지 않았다. 판례가 어떤 상태이면 행사할 수 없다고 일반적으로 말한 것만 `Barred`에 둔다. -/
-
-/-- [법리] `e`일에는 권리를 행사할 수 없었다(민법 제166조 제1항).
-* `abducted`: 납북된 사람 본인이 납북을 원인으로 국가배상청구권을 행사하는 것은 객관적으로도 불가능하므로, 납북상태가 지속되는
-  동안은 시효가 진행하지 않는다(2009다33754 s11). 판결의 "다른 특별한 사정이 없는 한"이라는 유보를 `abductedSpecial`로 둔다.
-* `serviceComp`: 군인 등이 공상을 입은 경우 다른 법령에 따른 보상을 받을 수 없음이 판명되어 국가배상법 제2조 제1항 단서의
-  적용이 배제됨이 확정될 때까지는 법률상 장애가 있다(98다7001 s15). -/
-inductive Barred (w : World) (e : Date) : Prop
-  | abducted : w.basis = .tort → w.debtor = .state → w.abductedSelf = true → w.inNorth e = true →
-      ¬ w.abductedSpecial → Barred w e
-  | serviceComp (n : Date) : w.basis = .tort → w.debtor ≠ .privateParty → w.serviceInjury →
-      w.pensionDeniedOn = some n → e < n → Barred w e
-
-/-- `d`일에 단기시효가 진행하고 있다: 그날까지 손해 및 가해자를 알았고, 그날 권리를 행사할 수 없는 사유가 없다. -/
-def ShortRuns (w : World) (d : Date) : Prop :=
-  w.basis = .tort ∧ (∃ k, w.knewOn k ∧ k ≤ d) ∧ ¬ Barred w d
-
-/-- `c`일 현재, 진행하기 시작한 날부터 3년이 지나 단기시효가 완성되었다(제166조 제1항까지 본 것). -/
-def ShortDone (w : World) (c : Date) : Prop := ∃ d, ShortRuns w d ∧ addYears d 3 < c
-
-/-- 불법행위를 한 날부터는 단기시효가 진행하지 않는다. 그날 손해 및 가해자를 알았더라도 같다. -/
-def NotRunFromTort (w : World) : Prop := ∃ t, w.tortOn t ∧ ¬ ShortRuns w t
-
 /-- 다시 제기한 소가 단기시효가 완성되기 전에 제기되었다. -/
 def RefiledInTime (w : World) : Prop := ∃ c, w.refiledDate = some c ∧ ¬ ShortDone w c
+
+/-! ## 이사의 제3자에 대한 책임: 일반 채권의 10년 -/
+
+/-- 민법 제162조 제1항의 10년 시효가 적용되는, 상법 제401조에 기한 손해배상채권이다.
+[법리 art401_ten_years] 별도로 시효를 정한 규정이 없는 이상 일반 채권으로서 10년이다(2004다63354 s18).
+[법리 audit_act_excluded] 제3자가 상법 제401조의 책임만 묻는 소송에는 주식회사의 외부감사에 관한 법률 제17조 제7항의 단기시효도
+적용되지 않는다(2006다82601 s19, 2005다60369 s73). -/
+def TenYearClaim (w : World) : Prop := w.basis = .directorThirdParty
 
 /-! ## 상사시효 -/
 
@@ -312,35 +384,42 @@ def LongExcluded (w : World) : Prop :=
 
 /-! ## 재항변 4: 신의성실의 원칙에 따른 시효 항변의 배척 (민법 제2조) -/
 
-/-- [법리] 장애가 해소되거나 신뢰가 부여된 날 `d`부터 '상당한 기간' 안인 `c`일에 권리를 행사했다.
+/-- [법리 reasonable_period] 장애가 해소되거나 신뢰가 부여된 날 `d`부터 '상당한 기간' 안인 `c`일에 권리를 행사했다.
 * `within6`: 특별한 사정이 없는 한 민법상 시효정지에 준하는 단기간(6개월) 안이어야 한다(2012다202819, 2013다201844).
   어느 경로든 3년을 넘을 수 없다는 조건을 함께 적는다(올바른 날짜에서는 6개월 조건이 3년 조건을 포함한다).
 * `special`: 매우 특수한 사정이 있어 기간을 늘리더라도 민법 제766조 제1항의 3년을 넘을 수 없다(2012다202819).
 * `criminalComp`: 재심 무죄판결 확정일(`d`)부터 6개월 안에 형사보상을 청구했으면 형사보상결정 확정일부터 6개월 안에
   소를 제기하면 된다. 이때도 재심 무죄판결 확정일부터 3년을 넘을 수 없다(2013다201844).
-  이 경로는 `d`가 재심 무죄판결 확정일일 때만 쓸 수 있다(진실규명결정일 등 다른 날에는 이 법리가 없다). -/
+  이 경로는 `d`가 재심 무죄판결 확정일일 때만 쓸 수 있다(진실규명결정일 등 다른 날에는 이 법리가 없다).
+* `awaitedRedress`: [법리 await_redress] 진실규명결정(`d`) 뒤 국가가 피해회복을 위한 입법 등 적극적 조치를 하지 않자 결정일부터 3년이 지나기 전에
+  소를 제기했으면 상당한 기간 안의 권리행사다(2013다23464 s28, 2012다202819 s75·s76). 과거사정리법의 진실규명결정일에만 쓸 수 있다.
+  군의문사 진상규명결정 등에는 3년 안이면 당연히 상당한 기간이라는 법리가 없다(2013다206429 s12, 2013다212646 s9). -/
 inductive Timely (w : World) (d c : Date) : Prop
   | within6 : c ≤ addMonths d 6 → c ≤ addYears d 3 → Timely w d c
   | special : w.specialDelay → c ≤ addYears d 3 → Timely w d c
   | criminalComp (q f : Date) : w.acquittalFinalDate = some d → w.compClaimDate = some q → q ≤ addMonths d 6 →
       w.compFinalDate = some f → c ≤ addMonths f 6 → c ≤ addYears d 3 → Timely w d c
+  | awaitedRedress : w.truthFindingDate = some d → w.noRedress = true → c ≤ addYears d 3 → Timely w d c
 
-/-- [법리] `d`일에 권리행사의 장애가 해소되었거나 채무자가 시효를 원용하지 않을 것이라는 신뢰를 주었다.
+/-- [법리 truth_finding_trust] `d`일에 권리행사의 장애가 해소되었거나 채무자가 시효를 원용하지 않을 것이라는 신뢰를 주었다.
 * 객관적 장애사유의 해소(`barLiftedOn`), 신뢰 부여(`trustGivenOn`)는 법원의 판단으로 받는다.
 * 국가가 과거사정리법의 적용 대상인 피해자를 희생자로 확인 또는 추정하는 진실규명결정을 했으면, 피해자나 유족이
   상당한 기간 안에 권리를 행사할 때 국가가 시효 완성을 주장하지 않을 것이라고 신뢰할 만한 특별한 사정이 있다
-  (2012다202819, 2012다204273). 이 경우는 채무자가 국가라는 사실과 결정일에서 바로 나온다. -/
+  (2012다202819, 2012다204273). 이 경우는 채무자가 국가라는 사실과 결정일에서 바로 나온다.
+  [법리 ex_officio_finding] 신청이 아니라 직권으로 한 진실규명결정도 같다(2013다16602, 2012다203652). -/
 def ReliefOn (w : World) (d : Date) : Prop :=
   w.barLiftedOn d ∨ w.trustGivenOn d ∨ (w.debtor = .state ∧ w.truthFindingDate = some d)
 
-/-- [법리] 채무자의 시효완성 주장이 신의성실의 원칙에 반하는 권리남용이어서 허용되지 않는다(민법 제2조).
+/-- [법리 abuse_types] 채무자의 시효완성 주장이 신의성실의 원칙에 반하는 권리남용이어서 허용되지 않는다(민법 제2조).
 판례가 드는 네 유형이다(2011다36091).
 * 채무자가 시효완성 전에 권리행사나 시효중단을 불가능·현저히 곤란하게 했다(`obstructed`).
 * 채무이행의 거절이 현저히 부당하거나 불공평하다(`grosslyUnfair`).
 * 객관적 장애사유가 있었거나, 시효완성 후 채무자가 시효를 원용하지 않을 것 같은 신뢰를 주었다(`ReliefOn`).
   이 두 유형은 그때부터 상당한 기간(`Timely`) 안에 권리를 행사해야 한다(2012다202819, 2013다201844).
 
-앞의 두 유형은 평가적 원시 술어 하나로 바로 성립한다. 그 판단을 원자 사실로 푸는 법리가 판결문에 없기 때문이다. -/
+앞의 두 유형은 평가적 원시 술어 하나로 바로 성립한다. 그 판단을 원자 사실로 푸는 법리가 판결문에 없기 때문이다.
+`grosslyUnfair`는 채무자가 같은 처지의 다른 채권자에게는 임의로 변제하면서 이 채권자에게만 시효를 주장하는 것과 같은 정도의
+특별한 사정이 있는 경우를 말한다(2012다202819 전원합의체 s83). 불법의 중대성만으로는 이 유형이 아니다. -/
 def DefenseBarred (w : World) : Prop :=
   w.obstructed ∨ w.grosslyUnfair ∨
     ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ Timely w d c
@@ -351,7 +430,7 @@ def DefenseBarred (w : World) : Prop :=
 def NoBarGround (w : World) : Prop :=
   ¬ w.obstructed ∧ ¬ w.grosslyUnfair ∧ ∀ d, ¬ w.barLiftedOn d ∧ ¬ w.trustGivenOn d
 
-/-- [법리] 장애가 해소되거나 신뢰가 부여된 날부터 3년을 넘겨 권리를 행사했다.
+/-- [법리 reasonable_period] 장애가 해소되거나 신뢰가 부여된 날부터 3년을 넘겨 권리를 행사했다.
 이때는 상당한 기간 안의 권리행사가 아니어서 그 사정으로는 시효 항변을 막지 못한다(2012다202819). -/
 def LateAfterRelief (w : World) : Prop :=
   ∃ d c, ReliefOn w d ∧ w.claimDate = some c ∧ addYears d 3 < c
@@ -442,20 +521,52 @@ theorem not_timely_of_late (w : World) (d c : Date) (h : addYears d 3 < c) : ¬ 
   | within6 _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
   | special _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
   | criminalComp _ _ _ _ _ _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
+  | awaitedRedress _ _ h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3)
 
 /-- 국가가 진실규명결정을 한 날은 신뢰가 부여된 날이다. -/
 theorem relief_of_truth_finding (w : World) (d : Date) (hs : w.debtor = .state)
     (ht : w.truthFindingDate = some d) : ReliefOn w d := Or.inr (Or.inr ⟨hs, ht⟩)
 
 /-- 권리를 행사할 수 없었던 날은 단기시효가 진행하지 않는다. -/
-theorem not_runs_of_barred {w : World} {d : Date} (h : Barred w d) : ¬ ShortRuns w d := fun hr => hr.2.2 h
+theorem not_runs_of_barred {w : World} {d : Date} (h : Barred w d) : ¬ ShortRuns w d := fun hr => hr.2.2.1 h
 
 /-- `n`일 전에는 권리를 행사할 수 없었고 `c`가 `n`일부터 3년 안이면 `c`일에 단기시효는 완성되지 않았다. -/
 theorem not_done_of_barred {w : World} {n c : Date} (h : ∀ e, e < n → Barred w e) (hc : c ≤ addYears n 3) :
     ¬ ShortDone w c := by
   intro ⟨d, hr, hlt⟩
+  have hd : n ≤ d := Nat.le_of_not_lt (fun hx => hr.2.2.1 (h d hx))
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le hd hc))
+
+/-- `n`일 전에는 안 날이 왔다고 볼 수 없었고 `c`가 `n`일부터 3년 안이면 `c`일에 단기시효는 완성되지 않았다. -/
+theorem not_done_of_unknown {w : World} {n c : Date} (h : ∀ e, e < n → NotYetKnown w e) (hc : c ≤ addYears n 3) :
+    ¬ ShortDone w c := by
+  intro ⟨d, hr, hlt⟩
+  have hd : n ≤ d := Nat.le_of_not_lt (fun hx => hr.2.2.2 (h d hx))
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le hd hc))
+
+/-- `n`일 전에는 손해가 현실화하지 않았고 `c`가 `n`일부터 장기 기간 안이면 `c`일에 장기시효는 완성되지 않았다. -/
+theorem not_longDone_of_unrealized {w : World} {n c : Date} (h : ∀ e, e < n → HarmUnrealized w e)
+    (hc : c ≤ addYears n (longYears w)) : ¬ LongDone w c := by
+  intro ⟨d, hr, hlt⟩
   have hd : n ≤ d := Nat.le_of_not_lt (fun hx => hr.2.2 (h d hx))
   exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le hd hc))
+
+/-- 장기 기간은 짧아야 5년이다. -/
+theorem five_le_longYears (w : World) : 5 ≤ longYears w := by
+  unfold longYears
+  split <;> decide
+
+/-- 안 날부터 센 3년이 지나지 않았으면 단기시효는 완성되지 않았다. -/
+theorem not_done_of_not_runOut {w : World} {c : Date} (h : ¬ ShortRunOut w c) : ¬ ShortDone w c :=
+  fun ⟨_, ⟨hb, ⟨k, hk, hle⟩, _⟩, hlt⟩ => h ⟨hb, k, hk, addYears_lt_of_le hle hlt⟩
+
+/-- 불법행위를 한 날부터 센 장기 기간이 지나지 않았으면 장기시효는 완성되지 않았다. -/
+theorem not_longDone_of_not_runOut {w : World} {c : Date} (h : ¬ LongRunOut w c) : ¬ LongDone w c :=
+  fun ⟨_, ⟨hb, ⟨t, ht, hle⟩, _⟩, hlt⟩ => h ⟨hb, t, ht, addYears_lt_of_le hle hlt⟩
+
+/-- 두 기간이 모두 지나지 않았으면 시효가 완성되지 않았다. -/
+theorem alive_of_not_runOut {w : World} {d : Date} (hs : ¬ ShortRunOut w d) (hl : ¬ LongRunOut w d) : Alive w d :=
+  .running d (not_done_of_not_runOut hs) (not_longDone_of_not_runOut hl)
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -467,6 +578,11 @@ def World.base : World where
   claimKind := none
   dismissedOn := none
   refiledDate := none
+  actDate := none
+  taxLostOn := none
+  counterAcquittedOn := none
+  predictedLifeEnd := none
+  registeredOn := none
   jointMiningClaim := false
   holdersSuit := none
   joinedAfterSuit := false
@@ -477,10 +593,13 @@ def World.base : World where
   majorityDate := none
   pendingAtUnconst := false
   truthFindingDate := none
+  noRedress := false
   acquittalFinalDate := none
   compClaimDate := none
   compFinalDate := none
   knewOn := fun _ => False
+  knewWrongdoer := fun _ => True
+  overrunForeseen := fun _ => False
   tortOn := fun _ => False
   acknowledged := fun _ => False
   obstructed := False
@@ -511,7 +630,7 @@ example : ¬ JointInterrupted { World.base with jointMiningClaim := true, holder
 
 /-- 납북된 본인이 아니라 가족 고유의 청구권이면 안 날부터 단기시효가 진행한다(2009다33754 쟁점 2). -/
 example : ShortRuns { World.base with debtor := .state, inNorth := (fun _ => true), knewOn := (fun d => d = 19771013) } 19771013 := by
-  refine ⟨rfl, ⟨19771013, rfl, Nat.le_refl _⟩, ?_⟩
+  refine ⟨rfl, ⟨19771013, rfl, Nat.le_refl _⟩,?_, by intro h; cases h <;> simp_all [World.base]⟩
   intro h
   cases h with
   | abducted _ _ h _ _ => simp [World.base] at h
@@ -519,7 +638,7 @@ example : ShortRuns { World.base with debtor := .state, inNorth := (fun _ => tru
 
 /-- 납북된 본인이어도 특별한 사정이 있으면 이 규칙이 서지 않아 안 날부터 진행한다. -/
 example : ShortRuns { World.base with debtor := .state, abductedSelf := true, inNorth := (fun _ => true), abductedSpecial := True, knewOn := (fun d => d = 19771012) } 19771012 := by
-  refine ⟨rfl, ⟨19771012, rfl, Nat.le_refl _⟩, ?_⟩
+  refine ⟨rfl, ⟨19771012, rfl, Nat.le_refl _⟩,?_, by intro h; cases h <;> simp_all [World.base]⟩
   intro h
   cases h with
   | abducted _ _ _ _ h => exact h trivial
@@ -527,7 +646,7 @@ example : ShortRuns { World.base with debtor := .state, abductedSelf := true, in
 
 /-- 보상을 받을 수 없음이 판명된 날부터는 진행한다. -/
 example : ShortRuns { World.base with debtor := .state, serviceInjury := True, pensionDeniedOn := some 19960307, knewOn := (fun d => d = 19920217) } 19960307 := by
-  refine ⟨rfl, ⟨19920217, rfl, by decide⟩, ?_⟩
+  refine ⟨rfl, ⟨19920217, rfl, by decide⟩,?_, by intro h; cases h <;> simp_all [World.base]⟩
   intro h
   cases h with
   | abducted _ _ h _ _ => simp [World.base] at h
@@ -538,11 +657,58 @@ example : ShortRuns { World.base with debtor := .state, serviceInjury := True, p
 
 /-- 장애 사유가 없으면 안 날부터 3년이 지나 완성된다. -/
 example : ShortDone { World.base with knewOn := (fun d => d = 19920217) } 19960918 := by
-  refine ⟨19920217, ⟨rfl, ⟨19920217, rfl, Nat.le_refl _⟩, ?_⟩, by decide⟩
+  refine ⟨19920217, ⟨rfl, ⟨19920217, rfl, Nat.le_refl _⟩, ?_, by intro h; cases h <;> simp_all [World.base]⟩, by decide⟩
   intro h
   cases h with
   | abducted _ h _ _ _ => simp [World.base] at h
   | serviceComp _ _ h _ _ _ => exact h rfl
+
+/-- 국가가 적극적 조치를 하지 않았다는 사실이 없으면, 진실규명결정일부터 3년 안이라는 것만으로는 상당한 기간 안이 아니다(2013다206429 s12와 같은 방향). -/
+example : ¬ Timely { World.base with debtor := .state, truthFindingDate := some 20090818 } 20090818 20120314 := by
+  intro h
+  cases h with
+  | within6 h _ => revert h; decide
+  | special h _ => exact h
+  | criminalComp _ _ h _ _ _ _ _ => simp [World.base] at h
+  | awaitedRedress _ h _ => simp [World.base] at h
+
+/-- 진실규명결정일부터 3년을 넘기면 국가가 아무 조치를 하지 않았어도 상당한 기간 안이 아니다. -/
+example : ¬ Timely { World.base with debtor := .state, truthFindingDate := some 20090818, noRedress := true } 20090818 20121030 :=
+  not_timely_of_late _ _ _ (by decide)
+
+/-- 무죄판결이 확정된 날부터는 단기시효가 진행한다. -/
+example : ShortDone { World.base with counterAcquittedOn := some 20040924, knewOn := (fun d => d = 20000221) } 20080318 := by
+  refine ⟨20040924, ⟨rfl, ⟨20000221, rfl, by decide⟩, ?_, ?_⟩, by decide⟩
+  · intro h
+    cases h with
+    | abducted _ h _ _ _ => simp [World.base] at h
+    | serviceComp _ _ h _ _ _ => exact h rfl
+  · intro h
+    cases h with
+    | counterProsecuted x hx hlt => simp [World.base] at hx; subst hx; exact Nat.lt_irrefl _ hlt
+    | lifeOverrun _ h _ _ => simp [World.base] at h
+    | wrongdoerUnknown h => exact h trivial
+
+/-- 예측된 여명기간이 지나기 전이라도 더 살 것을 예상할 수 있었으면 그때부터 진행한다(99다42797). -/
+example : ShortRuns { World.base with predictedLifeEnd := some 19980430, overrunForeseen := (fun _ => True), knewOn := (fun d => d = 19950101) } 19950101 := by
+  refine ⟨rfl, ⟨19950101, rfl, Nat.le_refl _⟩, ?_, ?_⟩
+  · intro h
+    cases h with
+    | abducted _ h _ _ _ => simp [World.base] at h
+    | serviceComp _ _ h _ _ _ => exact h rfl
+  · intro h
+    cases h with
+    | counterProsecuted _ h _ => simp [World.base] at h
+    | lifeOverrun _ _ _ h => exact h trivial
+    | wrongdoerUnknown h => exact h trivial
+
+/-- 가해행위가 있은 날 손해도 현실화했으면 그날부터 5년이 지나 완성된다(국가 채무자). -/
+example : LongDone { World.base with debtor := .state, actDate := some 19801126, tortOn := (fun d => d = 19801126) } 20090605 := by
+  refine ⟨19801126, ⟨rfl, ⟨19801126, rfl, Nat.le_refl _⟩, ?_⟩, by decide⟩
+  intro h
+  cases h with
+  | beforeAct a ha hlt => simp [World.base] at ha; subst ha; exact Nat.lt_irrefl _ hlt
+  | taxSuit _ h _ => simp [World.base] at h
 
 end Tests
 

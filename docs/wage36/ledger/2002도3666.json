@@ -90,13 +90,15 @@
      "name": "a1",
      "src": "s7",
      "quote": "상여금을 지급하기 위하여 최선의 노력을 다하였으나",
-     "prop": "w.bestEfforts"
+     "prop": "w.bestEfforts",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s7",
      "quote": "경영부진으로 인한 자금사정 등으로 지급기일 안에 상여금을 지급할 수 없었던 피할 수 없는 사정이 인정된다",
-     "prop": "w.impossible"
+     "prop": "w.impossible",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -107,7 +109,12 @@
    "proof": "have _ := hf.f1\nexact exempt_of_excused w ⟨ha.a1, ha.a2⟩",
    "model": "bestEfforts := True\nimpossible := True",
    "note": "대법원 판결문은 원심의 판단(최선의 노력을 다했고 피할 수 없는 사정이 인정된다)을 옳다고 한 구절만 있고 그 바탕이 된 사실을 적지 않았다. 그래서 책임조각의 두 요소를 모두 판단 전제로 받았고, 결론(Exempt)은 2001도204 법리(책임조각)로 끌어냈다. 판단 전제 2개에 기댄 증명이다. 근로자성·퇴직·미지급 등 본문 요건에 관한 구절은 없다(상여금이 퇴직에 따른 청산 대상인지도 적혀 있지 않다).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unavoidable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

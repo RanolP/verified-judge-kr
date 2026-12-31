@@ -176,25 +176,26 @@
      "src": "s20",
      "quote": "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소",
      "prop": "w.suitKind = some .cancel"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s20",
      "quote": "피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로",
-     "prop": "¬ w.renameRefused"
+     "prop": "w.refusalShown = some false"
     }
    ],
    "doctrines_used": [
     "register_entry"
    ],
-   "model": "claimsAs := some [.shareholder]\ntransferee := some true\nentry := some .notListed\nsuitKind := some .cancel",
-   "note": "선정자 3을 뺀 원고 등은 주식의 양수만을 근거로 했다(이사로서 낸 사람은 선정자 3뿐이고 2015다255258-2에서 본다).",
+   "model": "claimsAs := some [.shareholder]\ntransferee := some true\nentry := some .notListed\nsuitKind := some .cancel\nrefusalShown := some false",
+   "note": "선정자 3을 뺀 원고 등은 주식의 양수만을 근거로 했다(이사로서 낸 사람은 선정자 3뿐이고 2015다255258-2에서 본다). 부당한 거절의 예외는 평가로 받지 않고, 그런 사실을 인정할 증거가 없다는 원심의 사실인정(s20, s21이 수긍)으로 옮겼다.",
    "status": "proved",
    "same_case_doctrine": [],
-   "goal": "ClaimFails w ∧ ¬ w.renameRefused",
-   "proof": "exact ⟨⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, hf.f2, hf.f3]⟩, ha.a1⟩"
+   "goal": "ClaimFails w",
+   "proof": "exact ⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, RefusalExcluded, hf.f2, hf.f3, hf.f5]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2015다255258-2",

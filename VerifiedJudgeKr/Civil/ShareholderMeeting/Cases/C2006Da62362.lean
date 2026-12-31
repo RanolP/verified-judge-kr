@@ -34,8 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "새로운 이사 선임안" -/
   f3 : w.matter = some .directorElection
 
-theorem holding (w : World) (hf : Findings w) : ActingDefect w := by
-  exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ∨ CancelGround w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2, h, Or.inl hf.f3⟩)))))))))
 
 #assert_no_extra_axioms holding
 

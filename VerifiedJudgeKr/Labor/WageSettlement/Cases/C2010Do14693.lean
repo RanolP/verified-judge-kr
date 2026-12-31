@@ -29,7 +29,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.disputable
 
 theorem holding (w : World) (ha : Assessments w) : Exempt w := by
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inl ha.a1)
 
 #assert_no_extra_axioms holding
 

@@ -60,7 +60,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.l
   have hH : DecHas w 12767 19890801 := by simp only [DecHas, Has, hd]; omega
   simp only [Lawful, hf.f5]
   have hF : Found w := ⟨⟨250000000, hf.f3⟩, ⟨6978000, hf.f4⟩⟩
-  have hG : DealGround w := ⟨.specUnfair hB hH hL ha.a1, fun _ => hF⟩
+  have hG : DealGround w := ⟨.specUnfair hB hH hL ha.a1, fun _ => Or.inl hF⟩
   have hE : ¬ DealExcluded w := fun h => ha.a2 h.2.2
   exact Or.inr (Or.inr ⟨hS, Or.inr ⟨hG, hE⟩⟩)
 

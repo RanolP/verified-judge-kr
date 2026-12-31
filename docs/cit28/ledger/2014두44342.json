@@ -235,7 +235,7 @@
      "name": "f3",
      "src": "s29",
      "quote": "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할을 하여 주식회사 부영주택(이하 ‘부영주택’이라 한다)을 설립한 다음, 이 사건 토지를 회사분할을 원인으로 부영주택에 이전",
-     "prop": "w.disposed = some 20091230"
+     "prop": "w.splitOffOn = some 20091230"
     }
    ],
    "assessments": [],
@@ -244,16 +244,35 @@
     "quote": "유예기간이 지난 다음 날부터 양도를 통하여 직접 사용하기 전까지의 기간만을 업무와 관련이 없는 기간으로 보아야 한다"
    },
    "status": "proved",
-   "model": "realtyDealer := true\ntradingProperty := true\ndisposed := some 20091230",
+   "model": "realtyDealer := true\ntradingProperty := true\nsplitOffOn := some 20091230",
    "same_case_doctrine": [
     "dealer_sale"
    ],
    "goal": "¬ WholeHoldingCounted w",
-   "proof": "rintro ⟨_, _, h⟩\nexact h ⟨hf.f1, hf.f2, 20091230, hf.f3⟩",
+   "proof": "rintro ⟨_, _, h⟩\nexact h ⟨hf.f1, hf.f2, Or.inr ⟨20091230, hf.f3⟩⟩",
    "doctrines_used": [
     "dealer_sale"
    ],
-   "note": "다툰 점(유예기간까지 업무무관 기간에 넣는가)만 부정했다. 유예기간이 지난 뒤부터 양도 전까지는 업무무관이고 원고도 그렇게 신고했다. 물적분할로 인한 이전이 양도라는 점은 s18(법 제47조 제1항)이다."
+   "note": "다툰 점(유예기간까지 업무무관 기간에 넣는가)만 부정했다. 유예기간이 지난 뒤부터 양도 전까지는 업무무관이고 원고도 그렇게 신고했다. 물적분할로 이전한 것이 양도라는 법적 단계(s18, 법 제47조 제1항)는 규칙에 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툼은 규칙 제26조 제9항 제1호 단서(취득일부터 양도일까지 전부)가 적용되는가 하나이고(s30~s33) 결론(s34)도 전부가 아니라는 것이다. 본문의 기간은 원고가 신고한 그대로다(s31).",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제26조",
+      "quote": "당해 부동산을 취득한 후 계속하여 업무에 사용하지 아니하고 양도하는 경우",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "10"
+     },
+     {
+      "law": "법인세법",
+      "article": "제47조 제1항",
+      "quote": "물적분할로 인하여 발생한 자산의 양도차익에 상당한 금액",
+      "via": "2014두44342 s15"
+     }
+    ]
+   }
   }
  ]
 }

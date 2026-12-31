@@ -159,6 +159,12 @@
      "src": "s11",
      "quote": "피고인은 공소외 1 주식회사(이하 ‘공소외 1 회사’라 한다)의 대표이사로서",
      "prop": "w.role = some .corpRep"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.repExcluded = none"
     }
    ],
    "assessments": [
@@ -166,7 +172,8 @@
      "name": "a1",
      "src": "s15",
      "quote": "그 소속 근로자는 사실상 공소외 1 회사의 관리·감독 아래 공소외 1 회사에 근로를 제공하고 임금도 공소외 1 회사로부터 지급받는 사용종속관계에 있다",
-     "prop": "w.worker"
+     "prop": "w.staffInSubstance",
+     "disputed": true
     },
     {
      "name": "a2",
@@ -180,10 +187,13 @@
     "rep_is_manager"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := ha.a1\nhave _ := ha.a2\nexact Or.inr (Or.inl (Or.inl hf.f2))",
-   "model": "role := some .corpRep\nworker := True",
-   "note": "법원은 유죄를 유지했지만 판결문은 공소사실(누가 언제 퇴직했고 무엇을 지급하지 않았는지)을 적지 않아 퇴직(Terminated), 지급의무(owed), 14일 내 미지급(NonPayment)의 구절이 없다. 그래서 Offense w ∧ ¬ Excused w는 끌어낼 수 없고, 상고이유 제1점의 쟁점인 사용자 지위(Employer w)만 약한 목표로 증명했다. f2는 피고인이 공소외 1 회사의 대표이사라는 사실이고, 소사장 법인 소속 근로자들이 공소외 1 회사의 근로자라는 점은 법원의 판단(a1)으로 받았다. Employer w의 증명에는 f2만 쓰인다(대표이사는 사업경영담당자, 97도813). a2(최선의 노력을 다하지 않음)에서 ¬ Excused w가 나오지만(not_excused_of_no_efforts) 목표에 넣지 못했다. 참조조문(m1)과 s19는 제36조와 제42조를 함께 적는다. 공소사실에 제36조 위반이 들어 있다는 것은 참조조문과 '임금 및 퇴직금 등'(s20)에 기댄 것이다.",
-   "same_case_doctrine": []
+   "proof": "have _ := hf.f1\nhave _ := ha.a2\nexact Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f3], Or.inr ha.a1⟩))",
+   "model": "role := some .corpRep\nstaffInSubstance := True",
+   "note": "법원은 유죄를 유지했지만 판결문은 공소사실(누가 언제 퇴직했고 무엇을 지급하지 않았는지)을 적지 않아 퇴직(Terminated), 지급의무, 14일 내 미지급(NonPayment)의 구절이 없다. 그래서 상고이유 제1점의 쟁점인 사용자 지위(Employer w)만 약한 목표로 증명했다. 다툰 점은 소사장 법인 소속 근로자들이 실질적으로 공소외 1 회사의 근로자인가이다. 전에는 '대표이사'라는 사실(f2)만 써서 이 다툼이 증명에 드러나지 않았다(2027-01에 고침). 이제 그 판단(a1)을 전제로 받고 대표이사가 사업경영담당자라는 법리로 사용자를 끌어낸다. a2(최선의 노력을 다하지 않음)는 목표에 쓰지 않는다. 참조조문(m1)과 s19는 제36조와 제42조를 함께 적는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

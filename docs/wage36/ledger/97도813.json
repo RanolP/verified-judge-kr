@@ -590,6 +590,20 @@
      "quote": "피고인 4은 위 회사의 대표이사로 선임됨으로써",
      "prop": "w.role = some .corpRep",
      "note": "피고인 2, 3, 4(s59~s61) 모두에 대한 인정이다. 원심 인정(s18, s20의 대표이사 취임)이고 대법원이 s48에서 사실인정을 옳다고 했다."
+    },
+    {
+     "name": "f3",
+     "src": "s24",
+     "quote": "위 회사 소속 모든 근로자들",
+     "prop": "w.ownStaff = true",
+     "note": "원심 인정이고 대법원이 s48에서 사실인정을 옳다고 했다. 어느 회사의 근로자인지는 다투지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "s37",
+     "quote": "월급을 받으면서 맡은 바의 소속 임무만을 수행하는",
+     "prop": "w.repExcluded = some false",
+     "note": "각 사업본부의 책임자로 업무를 맡아 했다는 원심 인정(s18~s22, s37)이라 명목상으로만 등기되어 모든 업무에서 배제된 경우(99도2910)가 아니다."
     }
    ],
    "assessments": [],
@@ -598,12 +612,16 @@
     "rep_is_manager"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact Or.inr (Or.inl (Or.inl hf.f2))",
-   "model": "role := some .corpRep",
-   "note": "피고인 2, 3, 4에 대한 쟁점이다. 대법원은 사용자 해당 여부만 판단하고 파기환송했다. 근로자의 퇴직, 미지급 등은 판단하지 않아 약한 목표(Employer w)만 증명했다. 피고인 3의 구 근로기준법 제36조(임금지불) 위반 부분은 이 영역의 어휘 밖이다.",
+   "proof": "have _ := hf.f1\nexact Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f4], Or.inl hf.f3⟩))",
+   "model": "role := some .corpRep\nownStaff := true\nrepExcluded := some false",
+   "note": "피고인 2, 3, 4에 대한 쟁점이다. 대법원은 사용자 해당 여부만 판단하고 파기환송했다. 근로자의 퇴직, 미지급 등은 판단하지 않아 약한 목표(Employer w)만 증명했다. 피고인 3의 구 근로기준법 제36조(임금지불) 위반 부분은 이 영역의 어휘 밖이다. [2027-01] 명목상 대표이사의 예외(99도2910)를 규칙에 넣고 그 예외가 아니라는 사실(f4)을 더했다. 독립한 근거는 99도2910이다.",
    "same_case_doctrine": [
     "rep_is_manager"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대법원은 피고인 2, 3, 4가 사용자에 해당하는지만 판단하고(s59~s66) 파기환송했다. 결론 문장 s65도 \"책임을 부담하여야 할 사용자에 해당한다\"까지다."
+   }
   },
   {
    "id": "97도813-2",
@@ -653,7 +671,7 @@
    "unproved_reason": "근로자들이 퇴직했다는 사실과 퇴직일, 14일 이내에 지급하지 않았다는 사실을 인정한 구절이 없다(판결문은 ‘임금, 상여금 및 퇴직금 등을 지급하지 아니하였다’고만 한다). 지급의무(owed)를 따로 판단한 구절도 없다. 그래서 Terminated w, NonPayment w를 끌어낼 수 없어 Offense w가 증명되지 않는다. 사용자 해당, 근로자, 불가피한 사정 부정은 판단 전제로 옮겼고 책임조각 불해당(¬ Excused w)은 판단 전제 하나를 되풀이하는 것이어서(rules_notes.md) 부분 증명으로 두지 않았다(검토).",
    "model": "manages := True\nworker := True",
    "note": "모델의 manages := True는 Employer w를 만족시키려는 값일 뿐 판결문에서 옮긴 전제가 아니다.",
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer, BusinessManager]",
+   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "same_case_doctrine": []
   }
  ]

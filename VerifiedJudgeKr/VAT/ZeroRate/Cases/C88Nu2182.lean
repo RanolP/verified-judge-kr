@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "소외 세방산업이 다른 종합무역상사에게 내국신용장에 의하여 공급하는" -/
-  f1 : w.exporterDirect = some false
+  /-- [s20] 원문: "무역거래법에 의하여 수출업자로 등록된 소외 세방산업이 다른 종합무역상사에게 내국신용장에 의하여 공급하는 이 사건 재화" -/
+  f1 : w.contractor = some .suppliesOther
 
 theorem holding (w : World) (hf : Findings w) : ¬ DirectProcessing w := by
   intro h
@@ -39,7 +39,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ DirectProcessing w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    exporterDirect := some false }
+    contractor := some .suppliesOther }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

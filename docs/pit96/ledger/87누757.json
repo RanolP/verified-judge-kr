@@ -180,8 +180,8 @@
    "unproved_reason": "판결문에 양도일도, 과세관청의 결정일도, 법령의 개정 표기도 없어 구 시행령 제170조 제4항 제3호가 적용되는 시기(EraB w, 대통령령 제14083호 개정 전)를 세울 수 없다. 그 시기라면 실지거래가액 과세가 적법하다는 점(확정신고기한 전 증빙서류 제출 + 그 서류로 실지거래가액이 확인된다는 판단)은 부분 증명했다.",
    "note": "실지취득가액은 옮기지 않았다. 판결문은 분양계약금 9,770,000원과 채권 매입·매각 차액을 합한 18,047,000원이 '소요'되었다고 하고 그 차액이 취득원가에 포함된다고 판단했는데(s15·s16), 이는 취득원가의 범위에 관한 법적 판단이어서 w.acqPrice로 옮기지 않았다. 원고의 예정신고·확정신고 여부를 말하는 인정사실 구절은 없다(s11은 일반 법리).",
    "partial": {
-    "goal": "EraB w → DecLacks w 14083 19940101 → Lawful w",
-    "proof": "intro hB hD\nsimp only [Lawful, hf.f1]\nexact Or.inr (Or.inr ⟨hB.1, Or.inl (.docs hB hD hf.f3 ha.a1)⟩)"
+    "goal": "¬ Unprovable w → EraB w → DecLacks w 14083 19940101 → Lawful w",
+    "proof": "intro hU hB hD\nsimp only [Lawful, hf.f1]\nexact Or.inr (Or.inr ⟨hB.1, Or.inl (.docs hB hD hf.f3 ⟨ha.a1, hU⟩)⟩)"
    },
    "model": "assessed := .actual\nasset := .realtyRight\ndocsByFinalDeadline := true\ntransferPrice := some 18047000\nfilingConfirmed := True",
    "same_case_doctrine": []

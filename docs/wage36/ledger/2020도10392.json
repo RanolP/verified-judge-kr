@@ -98,25 +98,35 @@
      "src": "m1",
      "quote": "제36조",
      "prop": "w.charge = .lsa"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s8",
-     "quote": "의료법인 ○○의료재단의 사업경영에 관한 책임과 권한을 실질적으로 행사한 피고인",
-     "prop": "w.manages"
+     "name": "f2",
+     "src": "s7",
+     "quote": "그 산하에 있는 △△요양병원의 운영 전반을 관장하면서",
+     "prop": "w.runsBusiness = true"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "근로자들을 채용하고 급여를 지급하는 등 그 사업을 경영하여 온 사실",
+     "prop": "w.setsLabor = true"
     }
    ],
+   "assessments": [],
    "goal": "Employer w",
    "doctrines_used": [
-    "rep_is_manager"
+    "actual_manager"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nexact Or.inr (Or.inl (Or.inr ha.a1))",
-   "model": "manages := True",
-   "note": "대법원은 피고인이 사용자인지만 판단했다. 근로자, 퇴직, 지급의무, 14일 이내 미지급에 관한 구절은 판결문에 없어 약한 목표 Employer w만 증명했다. 법원은 s7에서 피고인이 '대표권 있는 이사로 취임한' 사실을 인정했지만, 그 선임 결의가 뒤에 무효로 확인되었고(s8) 법원도 대표자 지위가 아니라 사업경영에 관한 책임과 권한의 실질적 행사를 근거로 사업경영담당자라고 했다. 그래서 role = some .corpRep(대표자로 선임되어 있다)로 옮기지 않고, 실질적 경영자라는 판단(manages)을 전제로 받았다. s7의 사실(요양병원 운영 전반 관장, 근로자 채용, 급여 지급)은 manages 판단의 근거이지만 그에 대응하는 원자 사실 필드가 없다. 법리 rep_is_manager(97도813)는 그 가운데 사업경영담당자의 뜻(사업경영 일반에 관하여 책임을 지는 자)을 쓴 것이다.",
-   "same_case_doctrine": []
+   "proof": "have _ := hf.f1\nexact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))",
+   "model": "runsBusiness := true\nsetsLabor := true",
+   "note": "대법원은 피고인이 사용자인지만 판단했다. 근로자, 퇴직, 지급의무, 14일 이내 미지급에 관한 구절은 판결문에 없어 약한 목표 Employer w만 증명했다. 결론 문장(s9)은 유죄로 인정한 것이 정당하다는 데까지 말하므로 목표가 결론보다 약하다. '대표권 있는 이사로 취임한' 사실(s7)은 그 선임 결의가 뒤에 무효로 확인되어(s8) 쓰지 않았다. 운영 전반을 관장하고 근로자 채용·급여 지급을 했다는 인정사실(f2, f3)에서 실제 경영자 법리(2001도3889)로 사용자를 끌어냈다(2027-01. 전에는 manages 판단을 전제로 받았다).",
+   "same_case_doctrine": [
+    "actual_manager"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

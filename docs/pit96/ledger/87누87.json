@@ -202,7 +202,9 @@
    },
    "model": "acqDate := some 19821227\ntransferDate := some 19830414\nacquiredFrom := .localGov\nassessed := .mixed\nacqPrice := some 1\ntransferPrice := some 1",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨1, rfl⟩, ⟨1, rfl⟩⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "confirm_until_trial"
+   ]
   }
  ]
 }

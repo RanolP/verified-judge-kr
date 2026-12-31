@@ -289,8 +289,21 @@
     "owner_operator"
    ],
    "goal": "¬ Special85 w",
-   "note": "법리(s21)는 이 판결이 말한 것이다. 처분은 경정청구 거부여서 과세관청이 쓴 기준으로 옮길 구절이 없어 Lawful w는 함께 세우지 않았다.",
-   "proof": "intro ⟨_, _, _, hs, _⟩\nsimp only [SoldToOperator, hf.f2] at hs\nobtain ⟨o, t, ho, ht, h⟩ := hs\nrw [hf.f3] at ho; rw [hf.f1] at ht\ncases ho; cases ht; omega"
+   "note": "처분은 경정청구 거부여서 과세관청이 쓴 기준으로 옮길 구절이 없어 Lawful w는 함께 세우지 않았다. 사업시행인가 전의 토지등소유자는 사업시행자가 아니라는 것은 2011두19994(뒤의 판결)가 따로 말한다. 나중에 인가를 받아도 안 된다는 것은 조문이 \"사업시행자에게 양도하는 경우\"라고 한 데서 나온다.",
+   "proof": "intro ⟨_, _, _, hs, _⟩\nsimp only [SoldToOperator, hf.f2] at hs\nobtain ⟨o, t, ho, ht, h⟩ := hs\nrw [hf.f3] at ho; rw [hf.f1] at ht\ncases ho; cases ht; omega",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24의 결론은 \"이 사건 양도가 이 사건 과세특례규정의 적용대상이 아니라\"는 것이고, 처분 전체의 적법은 말하지 않고 환송했다(s27).",
+    "basis_law": [
+     {
+      "law": "조세특례제한법",
+      "article": "제85조",
+      "quote": "그 밖의 법률에 의하여 당해 사업시행자에게 양도(수용되는 경우를 포함한다. 이하 이 조에서 같다)하는 경우",
+      "file": "kr/조세특례제한법/법률.md",
+      "promulgation": "7839"
+     }
+    ]
+   }
   }
  ]
 }

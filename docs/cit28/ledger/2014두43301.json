@@ -281,9 +281,15 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s35",
-     "quote": "법인이 주주인 임원에게 거주용 주택을 무상 또는 유상으로 사용하도록 한 것",
+     "src": "s34",
+     "quote": "대주주이자 고문으로 재직 중인 소외인에게 처음 약 18개월 동안은 무상으로, 그 이후로는 저가의 임료를 받고 이 사건 부동산을 그의 질병 요양을 위하여 일시적인 주거지로 제공하였다",
      "prop": "w.officerHousing = true"
+    },
+    {
+     "name": "f2",
+     "src": "s29",
+     "quote": "2007 내지 2010 사업연도",
+     "prop": "w.fiscalYear = some 2010"
     }
    ],
    "assessments": [],
@@ -293,15 +299,18 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact absurd h.2.2.2.2.2.2 (by simp [hf.f1])",
-   "model": "officerHousing := true",
-   "note": "사택 제공 사실은 s34(소외인에게 주거지로 제공)에 있고, 그가 주주인 임원이라는 포섭은 s35가 말한다.",
+   "proof": "intro h\nexact h.2.2.2.2.2.2.1 ⟨hf.f1, 2010, hf.f2, by decide⟩",
+   "model": "officerHousing := true\nfiscalYear := some 2010",
+   "note": "재직 중인 대주주에게 주거로 제공한 사실(s34)에서 끌었다. 판결이 말한 직함은 \"고문\"이고, \"임원\"이라는 포섭(s35)은 전제로 받지 않았다. s33의 법리는 법인의 사택이면 된다.",
    "doctrines_used": [
     "officer_housing"
    ],
    "same_case_doctrine": [
     "officer_housing"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

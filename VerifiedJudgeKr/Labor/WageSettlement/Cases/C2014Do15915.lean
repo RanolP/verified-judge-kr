@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s19] 원문: "피고인을 이 사건 퇴직근로자들의 사용자로 판단하여 이 사건 공소사실을 유죄로 인정한 제1심의 판단을 정당하다고 판단한 것은"
+
+**미증명** (circular): 다툰 점(피고인이 퇴직근로자들의 사용자인가)에 대한 판단 ¬ Employer w를 그대로 전제로 받아야만 ¬ Offense w가 나온다. 인정사실(지하층 공사만 하도급, 근로계약서의 사용자 기재 등 s12~s16)에서 사용자가 아니라는 것을 끌어내려면 사업주·사업경영담당자·사업주를 위하여 행위하는 자가 모두 아니라는 것이 필요한데 판결문은 셋째를 따로 판단하지 않았다. 심리미진으로 파기환송한 사건이기도 하다(s19).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -33,19 +35,13 @@ structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건 퇴직근로자들에게 임금의 지급의무를 부담하는 사용자라고 하기 어렵고" -/
   a1 : ¬ Employer w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
-  have _ := hf.f1
-  exact not_offense_of_not_employer w ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     charge := .lsa }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, BusinessManager, model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [Employer, OutwardOwner, BusinessManager, ActualManager, model, World.base]
 
 #assert_no_extra_axioms consistent
 

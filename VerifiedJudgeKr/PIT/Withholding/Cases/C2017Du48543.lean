@@ -25,24 +25,30 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: own_obligation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s23] 원문: "당좌계좌에서 해당 기업어음의 액면액을 인출하여 어음금을 지급대행" -/
-  f1 : w.basis = .paymentAgent
+  /-- [s18] 원문: "원고들은 기업어음 발행기업들과 당좌예금계약을 체결하고, 기업어음 발행기업들에게 기업어음용지를 교부한 지급은행들이다" -/
+  f1 : w.basis = some .draweeBank
+  /-- [s16] 원문: "지급은행들은 당좌계좌의 잔액을 확인한 후 어음금을 인출하여 어음교환소의 전산 이체로 제시은행에 어음금을 지급한다" -/
+  f2 : w.paidBy = some .plaintiff
 
-theorem holding (w : World) (hf : Findings w) : ¬ PayerOfIncome w := by
-  intro h
-  rcases h.2 with e | e <;> rw [hf.f1] at e <;> cases e
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ¬ PayerOfIncome73 w := by
+  intro hs h
+  rcases h with ⟨_, h | h⟩ | h
+  · rw [hf.f1] at h; cases h
+  · rw [hf.f1] at h; cases h
+  · exact hs h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := .paymentAgent }
+    paidBy := some .plaintiff
+    basis := some .draweeBank }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

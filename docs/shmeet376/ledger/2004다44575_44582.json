@@ -766,7 +766,6 @@
      "prop": "w.alleged = some .noClassVote"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "class_vote_outside"
    ],
@@ -777,7 +776,11 @@
     "class_vote_outside"
    ],
    "goal": "ClassVoteOutside w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 상고이유가 다툰 것은 종류주주총회의 결의가 없는 것이 주주총회결의의 하자인지뿐이고 결론 문장이 그것이다(s11·s12)"
+   }
   }
  ],
  "lower_sources": [

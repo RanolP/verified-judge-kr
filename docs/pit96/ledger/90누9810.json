@@ -112,12 +112,6 @@
      "prop": "w.asset = .realty"
     },
     {
-     "name": "f4",
-     "src": "s11",
-     "quote": "같은 해 12.5. 소외 3에게 금 72,000,000원에 양도한 사실",
-     "prop": "w.transferPrice = some 72000000"
-    },
-    {
      "name": "f5",
      "src": "m1",
      "quote": "구 소득세법시행령(1988.8.25. 대통령령 제12509호로 개정되기 전의 것) 제170조 제4항 제2호",
@@ -134,20 +128,46 @@
      "src": "whole",
      "quote": "",
      "prop": "w.assessDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "s11",
+     "quote": "같은 해 12.5. 소외 3에게 금 72,000,000원에 양도한 사실",
+     "prop": "∃ p, w.transferPrice = some p"
+    },
+    {
+     "name": "f9",
+     "src": "s11",
+     "quote": "이 사건 임야의 3분의 1 지분을 평당 금 8,200원씩에 취득하여",
+     "prop": "∃ a, w.acqPrice = some a",
+     "note": "총액은 적혀 있지 않아 존재만 옮겼다."
     }
    ],
    "assessments": [],
-   "goal": "DealKind w",
+   "goal": "DealGround w",
    "doctrines_used": [
     "directive_one_year"
    ],
    "status": "proved",
-   "note": "판결문에 과세관청이 실지거래가액으로 과세했다는 구절과 실지취득가액 총액이 없어(평당 8,200원만 있음) Lawful w 전체가 아니라 거래 유형 해당(DealKind w)만 증명했다.",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f5]⟩\nexact .directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨19871205, hf.f2, by decide⟩ hf.f3\n  ⟨19870619, 19871205, hf.f1, hf.f2, by decide, by decide⟩",
-   "model": "acqDate := some 19870619\ntransferDate := some 19871205\ntransferPrice := some 72000000\ndecreeBefore := some 12509\nlawBefore := some 4281",
+   "note": "판결문에 과세관청이 실지거래가액으로 과세했다는 구절이 없어 Lawful w로 쓰지 않았다.",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f5]⟩\nexact ⟨.directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨_, hf.f2, by decide⟩ hf.f3\n  ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩, fun _ => Or.inl ⟨hf.f8, hf.f9⟩⟩",
+   "model": "acqDate := some 19870619\ntransferDate := some 19871205\ndecreeBefore := some 12509\nlawBefore := some 4281\ntransferPrice := some 72000000\nacqPrice := some 8200",
    "same_case_doctrine": [
     "directive_one_year"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 투기 목적을 심리하지 않아도 1년 이내 양도로서 실지거래가액 사유가 된다는 것뿐이고, 피고의 처분이 적법하다고 따로 말하지 않는다.",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제2호",
+      "quote": "국세청장이 지정하는 거래에 있어서 양도 또는 취득당시의 실지거래가액을 확인할 수 있는 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "10977"
+     }
+    ]
+   }
   }
  ]
 }

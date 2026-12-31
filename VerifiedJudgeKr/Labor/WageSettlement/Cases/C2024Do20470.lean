@@ -21,24 +21,28 @@ namespace I1
 
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s58] 원문: "근로기준법상 사용자에 해당한다"
+
+이 판결이 스스로 세운 법리로 증명함: actual_manager
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "제36조" -/
   f1 : w.charge = .lsa
+  /-- [s54] 원문: "운영에 관한 중요 사항의 의사결정은 피고인이 주도하였다" -/
+  f2 : w.runsBusiness = true
+  /-- [s55] 원문: "주요 근로조건의 내용도 피고인이 큰 틀과 기준을 정하여 지시하면" -/
+  f3 : w.setsLabor = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s59] 원문: "이 사건 직원들은 모두 이 사건 조합의 근로자이고" -/
   a1 : w.worker
-  /-- [s58] 원문: "실질적으로는 이 사건 조합을 사실상 경영하여 온 사업 경영 담당자에 해당한다고 볼 수 있으므로" -/
-  a2 : w.manages
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w := by
   have _ := hf.f1
   have _ := ha.a1
-  exact Or.inr (Or.inl (Or.inr ha.a2))
+  exact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +50,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w 
 def model : World :=
   { World.base with
     worker := True
-    manages := True }
+    runsBusiness := true
+    setsLabor := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

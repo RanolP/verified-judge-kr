@@ -219,7 +219,26 @@
    "status": "proved",
    "proof": "simp only [Unlawful, hf.f4]\nexact Or.inl ⟨Or.inl (by simp [OldActualEra, LawLacks, Lacks, hf.f1]), ⟨_, hf.f2⟩, ⟨_, hf.f3⟩⟩",
    "model": "transferDate := some 19790711\ntransferPrice := some 12200000\nacqPrice := some 11480000\nassessed := .standard\nlawBefore := some 3168\ndecreeBefore := some 9698",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 실지거래가액에 의하되 그 실지거래가액이 불분명한 경우에는 그 자산의 양도당시의 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     },
+     {
+      "law": "소득세법",
+      "article": "제45조 제1항 제1호",
+      "quote": "당해 자산의 취득에 소요된 실지거래가액(實地去來價額이 不分明한 경우에는 그 資産의 取得당시의 基準時價에 의한 金額)",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     }
+    ]
+   }
   }
  ]
 }

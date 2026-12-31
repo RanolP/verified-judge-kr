@@ -21,39 +21,31 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s16] 원문: "이와 달리 그 소멸시효의 기산점을 모나코 또는 진도가 에스엔통상 또는 네오코퍼레이션에게 물품을 공급한 때로 본 원심판결에는 민법 제766조 제2항의 소멸시효의 기산점에 관한 법리 등을 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: tax_loss_final
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고 산하 각 관할 세무서장" -/
-  f1 : w.creditor = .state
   /-- [s10] 원문: "이 사건 소를 2006. 8. 31. 제기한 사실" -/
   f2 : w.claimDate = some 20060831
+  /-- [s10] 원문: "그에 대한 취소판결이 모나코에 대하여는 2004. 8. 30., 진도에 대하여는 2005. 2. 18. 각 확정되어 원고가 그 부가가치세를 부과 징수할 수 없게 된 사실" -/
+  f3 : w.taxLostOn = some 20040830
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "손해의 결과 발생이 현실화된 시점은 모나코의 경우에는 2004. 8. 30., 진도의 경우에는 2005. 2. 18.이라고 할 것이므로, 원고의 피고 국민은행 및 피고 우리은행에 대한 각 손해배상청구권의 소멸시효의 기산점 역시 위 각 판결 확정일이라고 보아야 한다" -/
-  a1 : w.tortOn 20040830
-  /-- [s15] 원문: "손해의 결과 발생이 현실화된 시점은 모나코의 경우에는 2004. 8. 30., 진도의 경우에는 2005. 2. 18.이라고 할 것이므로, 원고의 피고 국민은행 및 피고 우리은행에 대한 각 손해배상청구권의 소멸시효의 기산점 역시 위 각 판결 확정일이라고 보아야 한다" -/
-  a2 : ∀ t, w.tortOn t → 20040830 ≤ t
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
-  apply not_long_of_tort w 20060831 hf.f2
-  intro t ht
-  rw [longYears_of_public_creditor w (by simp [hf.f1])]
-  exact Nat.le_trans (by decide) (Nat.add_le_add_right (ha.a2 t ht) 50000)
+theorem holding (w : World) (hf : Findings w) : LongInTime w := by
+  refine ⟨20060831, hf.f2, not_longDone_of_unrealized (n := 20040830) (fun e he => .taxSuit _ hf.f3 he) ?_⟩
+  exact Nat.le_trans (by decide : (20060831 : Nat) ≤ addYears 20040830 5) (Nat.add_le_add_left (Nat.mul_le_mul_right _ (five_le_longYears w)) _)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    creditor := .state
     claimDate := some 20060831
-    tortOn := fun d => d = 20040830 }
+    taxLostOn := some 20040830 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -66,39 +58,31 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s16] 원문: "이와 달리 그 소멸시효의 기산점을 모나코 또는 진도가 에스엔통상 또는 네오코퍼레이션에게 물품을 공급한 때로 본 원심판결에는 민법 제766조 제2항의 소멸시효의 기산점에 관한 법리 등을 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: tax_loss_final
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고 산하 각 관할 세무서장" -/
-  f1 : w.creditor = .state
   /-- [s10] 원문: "이 사건 소를 2006. 8. 31. 제기한 사실" -/
   f2 : w.claimDate = some 20060831
+  /-- [s10] 원문: "그에 대한 취소판결이 모나코에 대하여는 2004. 8. 30., 진도에 대하여는 2005. 2. 18. 각 확정되어 원고가 그 부가가치세를 부과 징수할 수 없게 된 사실" -/
+  f3 : w.taxLostOn = some 20050218
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "손해의 결과 발생이 현실화된 시점은 모나코의 경우에는 2004. 8. 30., 진도의 경우에는 2005. 2. 18.이라고 할 것이므로, 원고의 피고 국민은행 및 피고 우리은행에 대한 각 손해배상청구권의 소멸시효의 기산점 역시 위 각 판결 확정일이라고 보아야 한다" -/
-  a1 : w.tortOn 20050218
-  /-- [s15] 원문: "손해의 결과 발생이 현실화된 시점은 모나코의 경우에는 2004. 8. 30., 진도의 경우에는 2005. 2. 18.이라고 할 것이므로, 원고의 피고 국민은행 및 피고 우리은행에 대한 각 손해배상청구권의 소멸시효의 기산점 역시 위 각 판결 확정일이라고 보아야 한다" -/
-  a2 : ∀ t, w.tortOn t → 20050218 ≤ t
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
-  apply not_long_of_tort w 20060831 hf.f2
-  intro t ht
-  rw [longYears_of_public_creditor w (by simp [hf.f1])]
-  exact Nat.le_trans (by decide) (Nat.add_le_add_right (ha.a2 t ht) 50000)
+theorem holding (w : World) (hf : Findings w) : LongInTime w := by
+  refine ⟨20060831, hf.f2, not_longDone_of_unrealized (n := 20050218) (fun e he => .taxSuit _ hf.f3 he) ?_⟩
+  exact Nat.le_trans (by decide : (20060831 : Nat) ≤ addYears 20050218 5) (Nat.add_le_add_left (Nat.mul_le_mul_right _ (five_le_longYears w)) _)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    creditor := .state
     claimDate := some 20060831
-    tortOn := fun d => d = 20050218 }
+    taxLostOn := some 20050218 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
