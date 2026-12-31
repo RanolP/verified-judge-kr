@@ -3112,12 +3112,6 @@
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s41",
-     "quote": "공소사실을 유죄로 인정하였는데, 원심의 이러한 판단은 위 법리에 따른 것으로 정당하고",
-     "prop": "w.baseCrime"
-    },
-    {
      "name": "a2",
      "src": "a403",
      "quote": "○○ China 법인자금 횡령의 점, 포괄하여",
@@ -3142,12 +3136,16 @@
     "continuous",
     "one_crime_sum"
    ],
-   "status": "proved",
-   "note": "이 쟁점의 세계는 피고인 1의 ○○ China 법인자금 횡령이다(원심 공동피고인 5 명의와 피고인 2 명의 급여). 원심 범죄사실(a389)이 피해자별 액수, 시작·종료 월, 행위의 방법을 채웠고 법령의 적용(a403)이 \"포괄하여\"를 채웠다. ○○I 부분(3,624,877,167원, 제2호)은 피해자가 달라 넣지 않았다. 다툰 점은 횡령의 성립과 불법영득의사, 원천징수세액 등의 공제인데, 유죄는 s41·s44·s50에서, 공제하지 않은 액수는 s47에서 수긍했다. 규칙은 유출된 돈 전액을 본다. 죄수는 다투지 않았으므로 \"포괄하여\"와 방법 구절을 singleIntent·sameMethod로 나누어 받았다. 끝난 날은 \"2013. 6.경\"이라 그 달의 어느 날로만 옮겼다(모델의 30일은 모순이 없음을 보이는 값이다). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐 판단은 수긍되었다.",
-   "model": "base := some .embezzlement\nacts := [⟨.cash 7885498788, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedNotBefore := some 20100501\nendedOn := some 20130630\nlowerOn := some 20140912\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
+   "status": "unproved",
+   "note": "이 쟁점의 세계는 피고인 1의 ○○ China 법인자금 횡령이다(원심 공동피고인 5 명의와 피고인 2 명의 급여). 원심 범죄사실(a389)이 피해자별 액수, 시작·종료 월, 행위의 방법을 채웠고 법령의 적용(a403)이 \"포괄하여\"를 채웠다. ○○I 부분(3,624,877,167원, 제2호)은 피해자가 달라 넣지 않았다. 다툰 점은 횡령의 성립과 불법영득의사, 원천징수세액 등의 공제인데, 유죄는 s41·s44·s50에서, 공제하지 않은 액수는 s47에서 수긍했다. 규칙은 유출된 돈 전액을 본다. 죄수는 다투지 않았으므로 \"포괄하여\"와 방법 구절을 singleIntent·sameMethod로 나누어 받았다. 끝난 날은 \"2013. 6.경\"이라 그 달의 어느 날로만 옮겼다(모델의 30일은 모순이 없음을 보이는 값이다). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐 판단은 수긍되었다. 검토에서 내림: baseCrime은 다툰 점 자체여서 받지 않고, 다투지 않은 죄수 평가(singleIntent, sameMethod)만 남겨 Meets w 1까지 부분 증명으로 둔다.",
+   "model": "base := some .embezzlement\nacts := [⟨.cash 7885498788, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedNotBefore := some 20100501\nendedOn := some 20130630\nlowerOn := some 20140912\nsingleIntent := True\nsameMethod := True",
    "same_case_doctrine": [],
-   "goal": "Aggravated w 1",
-   "proof": "obtain ⟨e, hee, h1, h2⟩ := hf.f9\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 7885498788, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f5, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f6, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f7)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f8, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),\n    by simp [countedActs, hf.f1, hf.f4, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hee, hf.f3]\n  have l1 : (19840101 : Nat) ≤ e := by unfold Date at *; omega\n  have m1 : ¬ e < (19840101 : Nat) := by unfold Date at *; omega\n  have l2 : (19901231 : Nat) ≤ e := by unfold Date at *; omega\n  have m2 : ¬ e < (19901231 : Nat) := by unfold Date at *; omega\n  refine ⟨by unfold Date at *; omega, ?_⟩\n  simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, *]"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 상고심에서 다툰 것은 횡령죄의 성립(제3자 영득, 불법영득의사)이다(s39~s44, s48~s50). 원천징수세액 등을 빼야 한다는 주장은 적법한 상고이유도 아니었다(s46). 유죄 판단(s41)을 baseCrime으로 받으면 다툰 점의 답을 받는 것이 된다. 횡령의 성립을 사실에서 끌어내는 규칙은 없다. 본죄의 성립을 뺀 액수 요건(하나의 죄의 액수가 제1호에 든다)은 부분 증명했다.",
+   "partial": {
+    "goal": "Meets w 1",
+    "proof": "obtain ⟨e, hee, h1, h2⟩ := hf.f9\nrefine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 7885498788, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f5, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f6, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f7)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f8, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),\n    by simp [countedActs, hf.f1, hf.f4, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hee, hf.f3]\n  have l1 : (19840101 : Nat) ≤ e := by unfold Date at *; omega\n  have m1 : ¬ e < (19840101 : Nat) := by unfold Date at *; omega\n  have l2 : (19901231 : Nat) ≤ e := by unfold Date at *; omega\n  have m2 : ¬ e < (19901231 : Nat) := by unfold Date at *; omega\n  refine ⟨by unfold Date at *; omega, ?_⟩\n  simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, *]"
+   }
   },
   {
    "id": "2014도12619-3",
@@ -3242,25 +3240,22 @@
      }
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s33",
-     "quote": "원심의 위와 같은 판단은 정당하고",
-     "prop": "w.baseCrime"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "annual_sum",
     "taxpayer_sum"
    ],
-   "status": "proved",
-   "note": "이 쟁점의 세계는 피고인 1이 2004년에 기수에 이른 조세포탈(2003귀속년도분)이다. 원심 범죄사실이 세액과 기한을 채웠다: 차명주식 관련 양도소득세·종합소득세 1,587,730,118원(a374), 부외자금 관련 법인세 12억 6,360만 원(a383), 합계 2,851,330,118원(a386). 합계는 전제로 받지 않고 규칙(yearSum)이 두 세액에서 계산하며 a386의 합계와 같다. 원심이 고쳐 인정한 세액이며(a145), 다툰 점(무상주, 필요경비, 손금 산입, 부정한 행위)은 s15·s20·s24·s33이 모두 배척했다. 법인세의 납부기한은 \"2004. 3.경 … 그 무렵\"이라 2004년의 어느 날로만 옮겼다(모델의 3. 31.은 모순이 없음을 보이는 값이다). 피고인 1은 양도·종합소득세의 납세의무자이고 공소외 2 ㈜의 공동대표이사다(a366). 다른 연도분은 넣지 않았다. 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐 판단은 수긍되었다.",
-   "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 1587730118, .self, none, none, some (.on 20040531)⟩, ⟨.cash 1263600000, .self, none, none, some (.on 20040331)⟩]\nexhaustive := true\nyear := some 2004\noutsider := some false\nendedOn := some 20040531\nlowerOn := some 20140912\nbaseCrime := True",
+   "status": "unproved",
+   "note": "이 쟁점의 세계는 피고인 1이 2004년에 기수에 이른 조세포탈(2003귀속년도분)이다. 원심 범죄사실이 세액과 기한을 채웠다: 차명주식 관련 양도소득세·종합소득세 1,587,730,118원(a374), 부외자금 관련 법인세 12억 6,360만 원(a383), 합계 2,851,330,118원(a386). 합계는 전제로 받지 않고 규칙(yearSum)이 두 세액에서 계산하며 a386의 합계와 같다. 원심이 고쳐 인정한 세액이며(a145), 다툰 점(무상주, 필요경비, 손금 산입, 부정한 행위)은 s15·s20·s24·s33이 모두 배척했다. 법인세의 납부기한은 \"2004. 3.경 … 그 무렵\"이라 2004년의 어느 날로만 옮겼다(모델의 3. 31.은 모순이 없음을 보이는 값이다). 피고인 1은 양도·종합소득세의 납세의무자이고 공소외 2 ㈜의 공동대표이사다(a366). 다른 연도분은 넣지 않았다. 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐 판단은 수긍되었다. 검토에서 내림: baseCrime은 다툰 점 자체여서 받지 않고 Meets w 1까지 부분 증명으로 둔다.",
+   "model": "law := .tax\nbase := some .taxEvasion\nacts := [⟨.cash 1587730118, .self, none, none, some (.on 20040531)⟩, ⟨.cash 1263600000, .self, none, none, some (.on 20040331)⟩]\nexhaustive := true\nyear := some 2004\noutsider := some false\nendedOn := some 20040531\nlowerOn := some 20140912",
    "same_case_doctrine": [],
-   "goal": "Aggravated w 1",
-   "proof": "have key : yearSum 2004 w.acts = some 2851330118 := by\n  obtain ⟨x, hx⟩ := hf.f4\n  obtain ⟨y, t, hy, ht⟩ := hf.f5\n  rw [hx] at hy ⊢\n  simp only [List.cons.injEq, and_true] at hy\n  rw [hy.2]\n  simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by rw [hf.f9]; decide, 2004, hf.f7, key, by decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f3]\n  exact ⟨by decide, by decide⟩",
-   "consistent_proof": "refine ⟨⟨by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], ⟨_, rfl⟩, ⟨_, 20040331, rfl, by decide⟩, by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0]⟩, ⟨by simp [model, World.base0]⟩⟩"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 상고심에서 다툰 것은 조세포탈죄의 성립(부정한 행위, 손금 인정)과 포탈세액의 범위다(s12~s33). \"원심의 위와 같은 판단은 정당하고\"(s33)를 baseCrime으로 받으면 다툰 점의 답을 받는 것이 된다. 포탈죄의 성립을 사실에서 끌어내는 규칙은 없다. 본죄의 성립을 뺀 액수 요건(2004년에 기수가 된 세액의 합계가 제1호에 든다)은 부분 증명했다.",
+   "partial": {
+    "goal": "Meets w 1",
+    "proof": "have key : yearSum 2004 w.acts = some 2851330118 := by\n  obtain ⟨x, hx⟩ := hf.f4\n  obtain ⟨y, t, hy, ht⟩ := hf.f5\n  rw [hx] at hy ⊢\n  simp only [List.cons.injEq, and_true] at hy\n  rw [hy.2]\n  simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]\nrefine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨by rw [hf.f9]; decide, 2004, hf.f7, key, by decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f3]\n  exact ⟨by decide, by decide⟩"
+   },
+   "consistent_proof": "refine ⟨by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], ⟨_, rfl⟩, ⟨_, 20040331, rfl, by decide⟩, by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0]⟩"
   }
  ],
  "lower_sources": [

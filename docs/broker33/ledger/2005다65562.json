@@ -2050,10 +2050,15 @@
     },
     {
      "name": "f4",
-     "src": "s10",
-     "quote": "이 사건 현대아파트 분양권 매수",
+     "src": "a79",
+     "quote": "분양권을 매수하여 같은 해 8. 2. 그 명의로 수분양자 명의변경절차를 완료하였는데",
      "prop": "w.object = some .designatedUnit",
-     "note": "분양권 매매다. 동·호수가 정해졌는지는 판결문이 따로 말하지 않는다"
+     "note": "원고가 사려던 분양권이다(a80~a82). 특정 동·호수(a78, 공개본에서 가림)의 수분양자 명의가 이미 있었으므로 피분양자가 선정된 뒤의 목적물이다. 대법원 구절(s10)은 \"분양권\"이라고만 적어 원심의 인정으로 바꿨다(독립 검토).",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s10",
+      "quote": "원심에서의 증거취사와 사실인정 및 판단은 정당한 것으로 수긍할 수 있고"
+     }
     },
     {
      "name": "f5",
@@ -2105,7 +2110,7 @@
    "doctrines_used": [],
    "status": "proved",
    "model": "defendant := some .broker\nplaceProvided := some true\nactor := some .outsider\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming\nvictim := some .party\ndamage := True\ncausation := True\nactDate := some 20020728",
-   "note": "효성아파트에 관한 사용자책임(민법 제756조)은 영역 밖이라 쟁점으로 두지 않았다. 분양권을 동·호수가 정해진 것으로 옮긴 것은 해석의 여지가 있다. 중개한 날은 원심(a251)이 채웠다. 원심은 산 분양권의 동·호수를 특정해 적었다(a77·a78, 공개본에서 가려짐).",
+   "note": "효성아파트에 관한 사용자책임(민법 제756조)은 영역 밖이라 쟁점으로 두지 않았다. 중개한 날은 원심(a251)이, 분양권의 동·호수가 정해져 수분양자가 있었다는 점은 원심(a78·a79)이 채웠다.",
    "same_case_doctrine": [],
    "goal": "BrokerLiable w",
    "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2, 20020728, hf.f8, by decide⟩⟩"

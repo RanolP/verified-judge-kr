@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s25] 원문: "이러한 원심의 판단에는 불법행위책임에 있어서 단기소멸시효의 기산점에 관한 법리를 오해하여 판결 결과에 영향을 미친 위법이 있으므로"
+
+**미증명** (other): 순환: 손해 및 가해자를 안 날이 언제인가가 상고이유 제2점의 핵심이고 원심(1999. 11. 이전)과 대법원(적어도 2000. 9. 18.경 이후)이 갈렸다(s23, s24). 대법원의 평가를 knewOn의 전제로 받으면 ¬ ShortLapsed w는 날짜 계산만 남는다. 안 날을 사실에서 끌어내는 규칙은 없다. 소 제기일(2002. 12. 13.)은 원심 a178에서 옮겼다. 안 날 판단을 받았을 때 2003. 9. 1.까지는 단기 기간이 지나지 않는다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -37,25 +39,22 @@ structure Assessments (w : World) : Prop where
   /-- [s23] 원문: "안 시점은 적어도 위 회계감사에 대한 별도의 감리 결과를 기초로 피고 회계법인 및 그 소속 피고 공인회계사들에 대한 증권선물위원회의 징계건의가 있었던 2000. 9. 18.경 내지는 그에 따른 재경부장관의 징계처분이 있었던 2001. 1. 2.경 이후로 봄이 상당하다" -/
   a1 : ∀ k, w.knewOn k → 20000901 ≤ k
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 20021213 hf.f2 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ c, c ≤ 20030901 → ¬ ShortRunOut w c := by
+  intro c hc ⟨_, k, hk, hlt⟩
+  have h : c ≤ addYears k 3 := Nat.le_trans hc (Nat.add_le_add_right (ha.a1 k hk) 30000)
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimDate := some 20021213
-    knewOn := fun d => d = 20000918 }
+    knewOn := fun d => d = 20010102
+    claimDate := some 20021213 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · intro k hk
-    have h : k = 20000918 := hk
-    subst h
-    decide
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

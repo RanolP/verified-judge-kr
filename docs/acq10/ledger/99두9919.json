@@ -529,28 +529,18 @@
      "note": "판단 문장 안에서 처분의 내용을 말하는 구절만 집었다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "이 사건 입목의 구입 및 식재비용이 골프장 조성에 들인 비용으로서 골프장용 토지의 취득을 위한 것이므로",
-     "prop": "w.forChange",
-     "note": "s9가 골프장 조성에 들인 비용은 모두 지목변경으로 인한 가액증가에 소요된 비용이라고 했다. 그 환원 규칙이 Rules에 없어 판단 전제로 받았다."
-    },
-    {
-     "name": "a2",
-     "src": "s11",
-     "quote": "이 사건 입목을 그 지반인 토지와 구분하여 독립된 물건으로 하여 그 소유권을 공시하는 이른바 명인방법을 취한 것으로 볼 수는 없으므로",
-     "prop": "¬ w.otherObject"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "model": "lawBefore := some 4794\ndecreeBefore := some 14481\ncause := some .landChange\nforChange := True\ncostInBase := some true",
+   "status": "unproved",
+   "model": "lawBefore := some 4794\ndecreeBefore := some 14481\ncause := some .landChange\ncostInBase := some true",
    "same_case_doctrine": [],
-   "goal": "CostGrounded w",
-   "proof": "exact ⟨hf.f4, .change, hf.f3, ha.a1⟩",
-   "note": "하급심 보강: 처분이 입목 구입·식재비를 과세표준에 넣었다는 사실(costInBase)을 원심 a42로 채웠다. 지급원인이 취득시기(지목변경) 이전에 생겼다는 구절은 원심에도 없어 CostLawful w가 아니라 약한 목표 CostGrounded w만 증명했다. a1은 다툰 점에 대한 법원의 답을 받은 것이다(같은 영역 2009두5343-1 등과 같은 처리)."
+   "note": "하급심 보강: 처분이 입목 구입·식재비를 과세표준에 넣었다는 사실(costInBase)을 원심 a42로 채웠다. 검토에서 내림: 증명의 나머지가 다툰 점에 대한 법원의 답(s10) 하나뿐이어서 순환이다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 입목 구입·식재비가 골프장 조성(지목변경)에 든 비용인지, 토지와 별개의 물건에 관한 것인지가 상고심에서 다툰 점이다(s10, s11). 법원의 그 판단을 forChange·¬ otherObject로 받으면 결론을 받는 것이 된다. \"골프장 조성에 들인 비용은 모두 가액증가에 소요된 비용\"(s9)이라는 환원 규칙은 규칙에 없다. 비용의 지급원인이 취득시기 이전에 생겼다는 구절도 없다. 지목변경으로 증가한 가액에 든 비용이라면 포함 근거가 있다는 조건문까지만 부분 증명했다.",
+   "partial": {
+    "goal": "w.forChange → CostGrounded w",
+    "proof": "intro h\nexact ⟨hf.f4, .change, hf.f3, h⟩"
+   }
   },
   {
    "id": "99두9919-2",

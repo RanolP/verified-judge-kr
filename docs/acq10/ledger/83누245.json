@@ -310,25 +310,22 @@
      "note": "취득일은 1981. 3. 23.(f3)이다. 연체이자는 잔대금 지급기일(1980. 12. 6., a10) 뒤 그날까지의 지체로 생겼고 취득일에 잔대금과 함께 지급되었다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s21",
-     "quote": "그 명목은 비록 연체료이나 취득자인 원고가 실질적으로 그 부동산의 취득을 위하여 지급한 금액이라 할 것이니",
-     "prop": "w.paidAsPrice"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "real_payment"
    ],
-   "status": "proved",
-   "model": "acqDate := 19810323\nfromState := some true\ncause := some .sale\ncostKind := some .lateFee\npaidAsPrice := True\ncostInBase := some true\ncostBeforeAcq := some true",
-   "note": "판결문의 법 표기는 '지방세법(1979.12.28 법 제3174호)'로 그 개정까지 포함한 판을 가리키고 '개정되기 전의 것' 표기는 없다(lawBefore = none). 대법원은 피고의 상고를 받아들여 파기환송했으나 연체료가 사실상의 취득가격에 포함된다는 점은 스스로 결론을 냈으므로 lawful로 적었다. 서울특별시를 지방자치단체로 옮겼다(f4). 하급심 보강: 처분이 연체이자를 과세표준에 넣었다는 사실(costInBase)은 원심 a13, 지급원인이 취득시기 이전에 생겼다는 사실(costBeforeAcq)은 원심 a11로 채웠다. 연체이자가 취득가격에 들지 않는다는 원심 판단(a14)은 파기되어 쓰지 않았다. 실질적으로 취득을 위하여 지급한 금액이라는 판단(a1)은 다툰 점에 대한 대법원의 답을 받은 것이다(같은 영역 82누151-1과 같은 처리).",
+   "status": "unproved",
+   "model": "acqDate := 19810323\nfromState := some true\ncause := some .sale\ncostKind := some .lateFee\ncostInBase := some true\ncostBeforeAcq := some true",
+   "note": "판결문의 법 표기는 '지방세법(1979.12.28 법 제3174호)'로 그 개정까지 포함한 판을 가리키고 '개정되기 전의 것' 표기는 없다(lawBefore = none). 대법원은 피고의 상고를 받아들여 파기환송했으나 연체료가 사실상의 취득가격에 포함된다는 점은 스스로 결론을 냈으므로 lawful로 적었다. 서울특별시를 지방자치단체로 옮겼다(f4). 하급심 보강: 처분이 연체이자를 과세표준에 넣었다는 사실(costInBase)은 원심 a13, 지급원인이 취득시기 이전에 생겼다는 사실(costBeforeAcq)은 원심 a11로 채웠다. 연체이자가 취득가격에 들지 않는다는 원심 판단(a14)은 파기되어 쓰지 않았다. 검토에서 내림: 증명의 나머지가 다툰 점에 대한 대법원의 답(s21) 하나뿐이어서 순환이다.",
    "same_case_doctrine": [
     "real_payment"
    ],
-   "goal": "CostLawful w",
-   "proof": "refine costLawful_of_in w .asPrice hf.f7 hf.f8 ha.a1 ?_\nsimp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 연체료가 실질적으로 취득을 위하여 지급한 금액이어서 사실상의 취득가격에 드는지가 피고의 상고이유이자 유일한 다툼이다(s17~s23). 대법원의 그 판단(s21)을 paidAsPrice로 받으면 결론을 받는 것이 된다. 매매대금 지급의 지체로 가산해 지급한 돈이라는 사실에서 이를 끌어내는 규칙은 없다. 제5항 제1호 사유가 충족된다는 것과, 실질적으로 취득을 위하여 지급한 금액이라면 과세표준에 넣은 것이 적법하다는 조건문까지만 부분 증명했다.",
+   "partial": {
+    "goal": "GroundMet w .state ∧ (w.paidAsPrice → CostLawful w)",
+    "proof": "refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 h ?_⟩\n· simp [lawOn, hf.f1, hf.f3]\n· simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]"
+   }
   }
  ],
  "lower_sources": [

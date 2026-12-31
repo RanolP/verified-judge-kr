@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 그 죄가 성립하지 않는다
 [s15] 원문: "피고인이 유포한 사실이 불특정 또는 다수인에게 전파될 가능성이 없다는 이유로 이 사건 명예훼손의 공소사실에 대하여 무죄라고 판단한 것은 정당하고"
+
+**미증명** (other): 순환: 검사의 상고이유는 전파가능성(공연성)뿐이고, 그것을 부정한 판단 a1이 곧 결론이다(s14, s15). 말을 들은 사람이 한 사람이라는 사실(a67)은 채웠으나, 원심이 든 사정(이미 난 소문, 듣는 사람이 피해자 쪽에 가까움 등, a68~a94)에서 전파가능성이 없다는 것을 끌어내는 규칙이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "불특정 또는 다수인에게 전파될 가능성이 없다" -/
   a1 : ¬ w.spreadLikely
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G307Fact w := by
-  simp [G307Fact, Base, Core, Public, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

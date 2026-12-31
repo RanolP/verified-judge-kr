@@ -977,8 +977,8 @@
      "name": "f4",
      "src": "b14",
      "quote": "2014. 4. ~ 2015. 3.",
-     "prop": "w.workFrom = some 20140401",
-     "note": "차종별 월별 운행 표의 가장 이른 달이 2014. 4.이어서 그 달 1일을 첫날로 적었다(2017가단105902-3과 같은 방식). 원심은 표 앞의 문장만 \"월별 운행 현황은 아래 표와 같다\"로 고쳐 썼다(a16).",
+     "prop": "∃ d : Nat, w.workFrom = some d ∧ 20140401 ≤ d",
+     "note": "차종별 월별 운행 표에서 가장 이른 달이 2014. 4.이다. 날짜는 못박지 않고 그 뒤라는 것만 옮겼다. 원고들이 최저임금 미달액을 구한 기간은 2014. 4. 11.(원고 2는 2014. 8.)부터다(b46). 원심은 표 앞의 문장만 \"월별 운행 현황은 아래 표와 같다\"로 고쳐 썼다(a16).",
      "accepted": {
       "how": "undisturbed",
       "note": "제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다."
@@ -1000,11 +1000,12 @@
    ],
    "doctrines_used": [],
    "status": "proved",
-   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140401\nworker := True",
-   "note": "대법원 판결문에 없던 사업장 소재지와 근로 기간을 원심이 인용한 제1심의 인정사실(b10, b14)로 채웠다. 받은 것이 초과운송수입금뿐이라는 사실은 대법원이 옮긴 원심 인정(s9)이다. \"비교대상 임금이 전혀 없어\"(s22)는 전제로 쓰지 않았다. 규칙이 말하는 것은 최저임금 미달이고, 주휴시간이 지급 대상 시간인지는 쟁점 2에서 따로 증명했다.",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140411\nworker := True",
+   "note": "대법원 판결문에 없던 사업장 소재지와 근로 기간을 원심이 인용한 제1심의 인정사실(b10, b14)로 채웠다. 받은 것이 초과운송수입금뿐이라는 사실은 대법원이 옮긴 원심 인정(s9)이다. \"비교대상 임금이 전혀 없어\"(s22)는 전제로 쓰지 않았다. 규칙이 말하는 것은 최저임금 미달이고, 주휴시간이 지급 대상 시간인지는 쟁점 2에서 따로 증명했다. (검토) 첫날을 2014. 4. 1.로 못박은 것을 고쳤다. 쟁점의 기간은 2014. 4. 11.부터다(b46).",
    "same_case_doctrine": [],
    "goal": "OwesGap w",
-   "proof": "exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩"
+   "proof": "obtain ⟨d, hd, hb⟩ := hf.f4\nexact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩)⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩⟩, ⟨trivial⟩⟩"
   },
   {
    "id": "2021다246545-4",
@@ -1019,18 +1020,6 @@
    "findings": [
     {
      "name": "f1",
-     "src": "b16",
-     "quote": "2008년 노동조합과 사이에 임금협정을 체결하여 소정근로시간을 1일 6시간으로 합의하였다(2008년 임금협정 제5조)",
-     "prop": "w.priorDayMin = some 360",
-     "note": "6시간 = 360분. 원심도 1일 6시간의 합의로 보았고 그 합의가 유효하다고 했다(a41, a42).",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s13",
-      "quote": "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고"
-     }
-    },
-    {
-     "name": "f2",
      "src": "b46",
      "quote": "2008년 임금협정 상의 소정근로시간인 1일 6시간을 곱하여",
      "prop": "w.assertedDayMin = some 360",
@@ -1051,16 +1040,14 @@
      "note": "단축의 효력은 쟁점 1에서 따로 판단이 끝났고, 여기서는 적용할 시간만 문제 된다."
     }
    ],
-   "doctrines_used": [
-    "fallback_prior"
-   ],
-   "status": "proved",
-   "model": "priorDayMin := some 360\nassertedDayMin := some 360\nsham := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩",
+   "doctrines_used": [],
+   "status": "unproved",
+   "model": "assertedDayMin := some 360\nsham := True",
+   "consistent_proof": "exact ⟨⟨rfl⟩, ⟨Or.inl trivial⟩⟩",
    "same_case_doctrine": [],
-   "goal": "HoursConfirmed w",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩",
-   "note": "대법원 판결문에 없던 2008년 임금협정의 1일 시간(b16)과 법원이 적용한 시간(b46)을 원심이 인용한 제1심에서 채웠다. 단축의 무효(a1)는 쟁점 1의 판단이고 이 쟁점은 무효인 뒤에 적용할 시간이다."
+   "note": "법원이 적용한 1일 6시간(b46)만 옮겼다. (검토) 종전 협정의 시간(b16)을 priorDayMin으로 옮긴 전제를 빼고 증명을 내렸다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축의 효력은 같은 상고이유(s12, s13)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 또 피고는 2008년 임금협정의 소정근로시간 합의도 무효라고 다투었다(a33, a40~a42). priorDayMin은 유효한 종전 정함만 적고 그 효력을 다퉜으면 적지 않는 필드여서, 원심이 유효하다고 판단한 1일 6시간(b16)을 사실로 옮기지 않았다."
   }
  ],
  "lower_sources": [

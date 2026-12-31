@@ -36,32 +36,9 @@ namespace I2
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s23] 원문: "저작물의 실질적 유사성과 저작권 침해에 관한 법리를 오해하고 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 없다"
+
+**미증명** (other): 순환: 상고이유 제2·3점에서 다툰 것이 바로 두 번역문의 실질적 유사성이다. 규칙의 두 요건(sharedPartsCommonplace, distinctivePartsDiffer)은 그 대비의 결론을 나누어 말한 평가이고 이를 떠받치는 원자 사실 필드가 없다. 원심의 대비(a69~a94)에서 두 평가만 받으면 결론을 되풀이하는 증명이 된다. 또 원심은 닮은 점이 모두 불가피한 표현이라고 하지 않고 복제된 창작적 표현의 양적·질적 비중이 높지 않다고 했으며(a92), "표현이 다른 부분은 번역자의 창조적 특성"(a94)은 원고 번역의 개성 있는 부분이 서로 다르다는 말이 아니어서 구절도 요건에 모자란다.
 -/
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [원심 서울고등법원 2019-08-29 선고 2019나2007790 · a76] 원문: "일부 단어가 소외인본과 동일한 표현이 나오는 부분이 있지만 이는 원문을 직역한데 따른 불가피한 측면으로 보여 역자만이 가진 독창적인 표현이라고 볼 수 없고"
-  상급심이 수긍함: [s23] "저작물의 실질적 유사성과 저작권 침해에 관한 법리를 오해하고 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 없다" -/
-  a1 : w.sharedPartsCommonplace
-  /-- [원심 서울고등법원 2019-08-29 선고 2019나2007790 · a94] 원문: "표현이 다른 부분은 번역자의 창조적 특성이 들어난 부분으로 볼 수 있어"
-  상급심이 수긍함: [s23] "저작물의 실질적 유사성과 저작권 침해에 관한 법리를 오해하고 필요한 심리를 다하지 않아 판결에 영향을 미친 잘못이 없다" -/
-  a2 : w.distinctivePartsDiffer
-
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .distribution := by
-  exact ⟨.notSimilar (.onlyCommonShared ha.a1 ha.a2), .notSimilar (.onlyCommonShared ha.a1 ha.a2)⟩
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    sharedPartsCommonplace := True
-    distinctivePartsDiffer := True }
-
-theorem consistent : Assessments model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I2
 

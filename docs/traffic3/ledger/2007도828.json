@@ -572,16 +572,17 @@
      "note": "문을 연 채 출발시킨 과실로 내리던 승객이 넘어져 다쳤다는 인정을 그 위반이 사고의 직접 원인이라는 판단으로 받았다."
     }
    ],
-   "doctrines_used": [
-    "passenger_duty",
-    "direct_cause"
-   ],
-   "status": "proved",
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "accidentDate := some 20050330\nraised := some [.clause .passenger]\nvictimRole := .passenger\nfallDutyViolated := True\ndirectCause := fun _ => True",
-   "note": "s15의 사실은 원심 인정이고 대법원이 '정당하다'고 수긍했다. 공소장변경 없이 특례법 위반죄를 인정할 수 있는지(s12~s14)는 어휘에 없는 절차 문제다. 원심 a63(범죄사실)이 빠졌던 사고일을 채워 제10호 신설(1993. 7. 1.) 뒤의 사고임이 증명된다.",
+   "note": "s15의 사실은 원심 인정이고 대법원이 '정당하다'고 수긍했다. 공소장변경 없이 특례법 위반죄를 인정할 수 있는지(s12~s14)는 어휘에 없는 절차 문제다. 원심 a63(범죄사실)이 빠졌던 사고일을 채워 제10호 신설(1993. 7. 1.) 뒤의 사고임이 증명된다. (검토) 다툰 판단 a1·a2를 전제로 쓴 증명을 내렸다. 부분 증명은 a1·a2를 쓰지 않는다.",
    "same_case_doctrine": [],
-   "goal": "Excluded3 w",
-   "proof": "refine excluded3_of_clause w .passenger ⟨hf.f1, ⟨⟨?_, ?_⟩, hf.f4, ha.a1⟩, ha.a2⟩\n· simp [lawHas, hf.f6]\n· simp [AccidentOnOrAfter, hf.f7]"
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 상고이유는 피고인이 승객추락방지의무를 위반해 뒷문이 열린 상태로 출발한 과실로 피해자가 넘어졌는지를 사실오인으로 다투었다(s15, a16). 제10호의 행위(fallDutyViolated)와 직접 원인(directCause)이 바로 그 판단이고, 이를 전제로 받으면 결론이 그대로 나온다. 문이 열려 있었다는 사실에서 의무 위반을 끌어내는 규칙은 없다. 죄명, 제10호가 시행된 뒤의 사고라는 것, 피해자가 승객이라는 것만 부분 증명했다. 공소장변경 없이 인정할 수 있는지(s12~s14)는 규칙 밖의 절차 문제다.",
+   "partial": {
+    "goal": "w.charge = .injury ∧ Since w 4548 19930701 ∧ w.victimRole = .passenger",
+    "proof": "refine ⟨hf.f1, ⟨?_, ?_⟩, hf.f4⟩\n· simp [lawHas, hf.f6]\n· simp [AccidentOnOrAfter, hf.f7]"
+   }
   }
  ],
  "lower_sources": [

@@ -23,7 +23,7 @@ namespace I2
 법원의 결론: 처분(신고)이 삼은 과세표준이 적법하다
 [s21] 원문: "이는 위에서 말하는 사실상의 취득가격의 일부를 이루는 것으로 봄이 상당하다 할 것인바"
 
-이 판결이 스스로 세운 법리로 증명함: real_payment
+**미증명** (rule_gap): 순환: 연체료가 실질적으로 취득을 위하여 지급한 금액이어서 사실상의 취득가격에 드는지가 피고의 상고이유이자 유일한 다툼이다(s17~s23). 대법원의 그 판단(s21)을 paidAsPrice로 받으면 결론을 받는 것이 된다. 매매대금 지급의 지체로 가산해 지급한 돈이라는 사실에서 이를 끌어내는 규칙은 없다. 제5항 제1호 사유가 충족된다는 것과, 실질적으로 취득을 위하여 지급한 금액이라면 과세표준에 넣은 것이 적법하다는 조건문까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -47,16 +47,13 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 처분의 경위와 매매·지급 사실로 원심이 "당사자 사이에 다툼이 없고 … 각 인정할 수 있고"라며 인정했다. 상고심은 연체료가 사실상의 취득가격에 드는지라는 법리만 달리 보아 파기했고 이 사실은 그대로 두었다. -/
   f8 : w.costBeforeAcq = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "그 명목은 비록 연체료이나 취득자인 원고가 실질적으로 그 부동산의 취득을 위하여 지급한 금액이라 할 것이니" -/
-  a1 : w.paidAsPrice
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : GroundMet w .state ∧ (w.paidAsPrice → CostLawful w) := by
+  refine ⟨⟨?_, hf.f4⟩, fun h => costLawful_of_in w .asPrice hf.f7 hf.f8 h ?_⟩
+  · simp [lawOn, hf.f1, hf.f3]
+  · simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostLawful w := by
-  refine costLawful_of_in w .asPrice hf.f7 hf.f8 ha.a1 ?_
-  simp [NamedOut, hf.f6, decOn, hf.f2, hf.f3]
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -65,12 +62,11 @@ def model : World :=
     fromState := some true
     cause := some .sale
     costKind := some .lateFee
-    paidAsPrice := True
     costInBase := some true
     costBeforeAcq := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

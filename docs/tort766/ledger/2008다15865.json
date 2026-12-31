@@ -406,30 +406,15 @@
      }
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "a34",
-     "quote": "재임용 거부처분일인 1976. 2. 29. 및 원고의 정년퇴직 예정일인 1999. 8. 31.로부터 3년이 훨씬 경과한",
-     "prop": "∃ k, w.knewOn k ∧ k ≤ 19990831",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s13",
-      "quote": "거기에 상고이유 주장과 같은 소멸시효의 기산점에 관한 법리 오해의 위법이 없다"
-     },
-     "note": "원심은 날마다 생기는 손해를 '안 때'부터 각별로 3년이 진행한다고 하면서(a34 앞부분) 거부처분일부터 정년퇴직 예정일까지를 기산점으로 세었다. 그래서 가장 늦은 손해도 늦어도 1999. 8. 31.에는 안 것으로 본 판단으로 옮겼다. 2005. 1. 27.부터 진행한다는 원고 주장은 배척되었다(s12)."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "abuse_types"
    ],
-   "status": "proved",
-   "model": "claimDate := some 20070323\nknewOn := fun d => d = 19760229",
-   "same_case_doctrine": [],
-   "goal": "Lapsed w",
-   "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20070323 hf.f1 hk hf.f2 (addYears_lt_of_le hle (by decide)))",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨19760229, rfl, by decide⟩",
-   "note": "원심 a34가 소 제기일(2007. 3. 23.)과 기산점 판단을 채웠다. 법률상 장애 주장을 배척한 것은 기산점을 뒤로 미루지 않았다는 판단으로만 반영되었다. 신의칙 주장 배척(s22)은 원고가 든 사유에 한정된 것이라 목표에 넣지 않았다(Lapsed w는 시효 항변의 본문 요건만 말한다)."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "상고심에서 다툰 것은 종전 대법원 견해가 법률상 장애사유여서 기산점이 2005. 1. 27.로 늦춰지는가와 신의칙 위반이다(s12, s22). 규칙은 '권리를 행사할 수 있는 때'(민법 제166조 제1항)에 따른 기산점을 담지 않아(rules_notes), 안 날만으로 Lapsed w를 증명하면 다툰 점을 건너뛴다. 원심 a34를 늦어도 1999. 8. 31.에는 알았다는 전제로 받는 것은 다툰 기산점을 그대로 받는 순환이고, a34는 그 날짜들부터 3년이 지났다고만 할 뿐 안 날이라고 적지도 않았다. 소 제기일(2007. 3. 23.)은 원심 a34에서 옮겼다.",
+   "model": "claimDate := some 20070323",
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

@@ -23,6 +23,8 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s14] 원문: "원심의 판단은 위 법리에 따른 것으로서 정당하고"
+
+**미증명** (no_facts): 대항요건을 갖춘 날이 '2018. 2. 3.경'(b11)으로만 적혀 있고 근저당권 등기일은 닷새 뒤인 2018. 2. 8.(b15)이다. '경'을 그 날짜로 못박아야만 근저당권보다 앞선다는 결론이 나오는데, 그것은 구절보다 더 말하는 것이다. 그 근저당권이 경매로 소멸하는 최선순위 권리라고 말하는 구절도 없다. '대항력을 취득'(s13, b47)은 결론 자체여서 전제로 받지 않았다. 다툰 점(보증금반환채권을 양수한 금융기관이 배당요구를 하여 일부만 배당받은 경우의 대항력 유지, 법 제3조의2 제7항)은 규칙에 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -33,10 +35,10 @@ structure Findings (w : World) : Prop where
   f2 : w.premises = .dwelling
   /-- [제1심 서울중앙지방법원 2021-03-23 선고 2020가단5221504 · b11] 원문: "2018. 2. 3.경 인도 및 전입신고 절차를 마쳤다"
   상급심에서 파기·배척되지 않음: 원심이 민사소송법 제420조로 제1심 이유를 그대로 인용했다(a14). 다툼 없는 사실로 인정되었고, 상고이유는 배당요구 뒤에도 대항력이 유지되는지(법리)만 다투었으며 대법원은 상고를 기각했다. -/
-  f3 : w.delivered = some 20180203
+  f3 : ∃ x : Nat, w.delivered = some x ∧ x ≤ 20180228
   /-- [제1심 서울중앙지방법원 2021-03-23 선고 2020가단5221504 · b11] 원문: "2018. 2. 3.경 인도 및 전입신고 절차를 마쳤다"
   상급심에서 파기·배척되지 않음: 원심이 민사소송법 제420조로 제1심 이유를 그대로 인용했다(a14). 다툼 없는 사실로 인정되었고, 상고이유는 배당요구 뒤에도 대항력이 유지되는지(법리)만 다투었으며 대법원은 상고를 기각했다. -/
-  f4 : w.registered = some 20180203
+  f4 : ∃ x : Nat, w.registered = some x ∧ x ≤ 20180228
   /-- [제1심 서울중앙지방법원 2021-03-23 선고 2020가단5221504 · b17] 원문: "피고 5 및 소외 5 5인이 이 사건 주택을 매각대금 37,980,000원에 공동으로 낙찰받아 소유권을 취득하였고"
   상급심에서 파기·배척되지 않음: 원심이 민사소송법 제420조로 제1심 이유를 그대로 인용했다(a14). 다툼 없는 사실로 인정되었고, 상고이유는 배당요구 뒤에도 대항력이 유지되는지(법리)만 다투었으며 대법원은 상고를 기각했다. -/
   f5 : w.rival = .auctionBuyer
@@ -44,10 +46,13 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심이 민사소송법 제420조로 제1심 이유를 그대로 인용했다(a14). 다툼 없는 사실로 인정되었고, 상고이유는 배당요구 뒤에도 대항력이 유지되는지(법리)만 다투었으며 대법원은 상고를 기각했다. -/
   f6 : w.seniorDate = some 20180208
 
-theorem holding (w : World) (hf : Findings w) : OppRequisites w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20180208, by simp [refDate, hf.f5, hf.f6], effective_intro w 20180208 20180203 20180203 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f5⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : LeaseCovered w ∧ Perfected w := by
+  obtain ⟨x, hx, hxb⟩ := hf.f3
+  obtain ⟨y, hy, hyb⟩ := hf.f4
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 20180228, x, y, hx, hy, hxb, hyb⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -58,7 +63,7 @@ def model : World :=
     seniorDate := some 20180208 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, ⟨20180203, rfl, by decide⟩, ⟨20180203, rfl, by decide⟩, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

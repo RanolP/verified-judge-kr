@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s13] 원문: "원심의 위와 같은 판단은 수긍할 수 있다"
+
+**미증명** (other): 순환: 다툰 핵심이 바로 보행신호가 적색일 때 먼저 횡단보도에 들어간 운전자가 일시정지하지 않은 것이 보행자 보호의무 위반인지다(제1심은 아니라고, 원심·대법원은 그렇다고 했다. s12~s14, a10, a21, a32). failedToYield가 그 판단이고 directCause도 함께 판단된 것이어서 전제로 받으면 결론이 그대로 나온다. 피해자가 보호 대상인 보행자였다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -46,11 +48,12 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "위와 같은 피고인의 과실과 피해자가 입은 상해 사이에 상당인과관계도 인정된다" -/
   a2 : w.directCause .crosswalk
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded3 w := by
-  refine excluded3_of_clause w .crosswalk ⟨hf.f1, ⟨⟨hf.f4, by simp [hf.f3], ?_⟩, ha.a1⟩, ha.a2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.charge = .injury ∧ PedProtected w := by
+  refine ⟨hf.f1, hf.f4, by simp [hf.f3], ?_⟩
   simp [hf.f5]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s20] 원문: "합계 1,105,924,630원을 증여받았다고 판단하였는바, 위 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍할 수 있다"
+
+**미증명** (rule_gap): 순환: 상고이유 제1점에서 다툰 것은 증여가 있었는지 하나이고, giftMade(f1)를 옮긴 구절이 결론 문장(s20)과 같은 문장이다. 법원은 예금의 실제 소유자와 자금 사용 경위에서 경험칙으로 증여를 추정했는데(s9, s14~s20), 그 추정과 입증책임의 법리가 규칙에 없다. 다투지 않은 합산기간 요건은 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -43,12 +45,13 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심이 다툼 없는 사실 등으로 인정한 사망일·매매대금 지급 시기다. 상고이유는 증여가 있었는지(입증책임)와 채무 공제 등을 다투었을 뿐 이 날짜들은 다투지 않았고, 대법원은 s20에서 원심의 사실인정을 수긍했다. -/
   f6 : w.giftTiming = .within 2
 
-theorem holding (w : World) (hf : Findings w) : GiftAdded w := by
-  refine ⟨hf.f1, .heir, hf.f5, Or.inr (Or.inl ⟨?_, ?_⟩)⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : GiftInPeriod w := by
+  refine ⟨.heir, hf.f5, Or.inr (Or.inl ⟨?_, ?_⟩)⟩
   · simp [Gift53, verIn, hf.f3]
   · simp [InYears, hf.f6, oldYears, Donee.isHeir]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

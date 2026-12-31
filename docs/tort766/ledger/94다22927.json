@@ -521,13 +521,17 @@
     }
    ],
    "doctrines_used": [],
-   "status": "proved",
-   "note": "원심 a20·a24·a50이 청구의 근거, 5년이 지난 뒤의 소 제기, 불법행위일을 채워 시효 항변의 본문 요건을 증명했다. 시효이익 포기가 아니라는 부분(a3)은 이 쟁점의 다툼 자체로, 대법원의 판단을 그대로 받아 목표에 함께 적은 것이다(92다2011-1과 같은 처리). 대법원은 파기환송했고 신의칙 주장은 판단하지 않았다. 모델의 소 제기일은 가정을 만족하는 임의의 날짜이고 판결문의 날짜가 아니다.",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 상고이유 제2점이 다툰 것은 대통령·국방부장관의 담화가 채무 승인이나 시효이익의 포기인가이고 원심과 대법원이 갈렸다(s15~s17). ¬ w.waived는 그 다툼에 대한 대법원의 결론이라 전제로 받아 목표에 넣으면 결론의 되풀이다. 담화의 경위와 취지에서 포기가 아니라는 것을 끌어내는 규칙은 없다. 다투지 않은 본문 요건(불법행위일부터 5년이 지난 뒤의 제소, 원심 a20·a24·a50)만 부분 증명했다.",
+   "note": "옛 값(lawful)을 따랐다. 다만 대법원은 승인·포기 재항변을 받아들인 원심을 파기환송했을 뿐 시효 완성을 확정하는 문장은 없다. s19-s33은 보충의견·반대의견이어서 other로 분류하고 전제의 출처로 쓰지 않았다. 모델의 소 제기일은 가정을 만족하는 임의의 날짜이고 판결문의 날짜가 아니다.",
    "model": "debtor := .state\nclaimDate := some 19911224\ntortOn := fun d => d = 19801012",
    "same_case_doctrine": [],
-   "goal": "Lapsed w ∧ ¬ w.waived",
-   "proof": "refine ⟨?_, ha.a3⟩\nobtain ⟨c, hc, h⟩ := hf.f3\nrefine lapsed_of_long w (long_lapsed_intro w 19801012 c hf.f2 ha.a4 hc ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f1])]\nexact h",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨19911224, rfl, by decide⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]"
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨19911224, rfl, by decide⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]",
+   "partial": {
+    "goal": "LongLapsed w",
+    "proof": "obtain ⟨c, hc, h⟩ := hf.f3\nrefine long_lapsed_intro w 19801012 c hf.f2 ha.a4 hc ?_\nrw [longYears_of_public_debtor w (by simp [hf.f1])]\nexact h"
+   }
   }
  ],
  "lower_sources": [

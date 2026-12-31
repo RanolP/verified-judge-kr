@@ -638,18 +638,27 @@
      "quote": "원고로서는 피고의 위 성폭력행위에 관한 형사재판에서 유죄판결이 선고된 때 비로소 불법행위의 요건사실을 현실적이고도 구체적으로 인식하게 되었다고 봄이 타당하므로, 피고의 불법행위로 인한 손해배상청구권의 단기소멸시효는 위 형사재판의 제1심판결 선고일인 2018. 9. 20.부터 진행된다고 판단하여",
      "prop": "∀ k, w.knewOn k → 20180920 ≤ k",
      "note": "'유죄판결이 선고된 때 비로소 인식'했다는 원심 판단(대법원이 s18에서 수긍). 그 선고일이 2018. 9. 20.임을 함께 말하는 데까지 구절을 넓혔다(검토). 안 날이 그날보다 앞서지 않는다는 뜻으로 옮겼다."
+    },
+    {
+     "name": "a2",
+     "src": "s9",
+     "quote": "피고의 불법행위로 인한 손해배상청구권의 단기소멸시효는 위 형사재판의 제1심판결 선고일인 2018. 9. 20.부터 진행된다고 판단하여",
+     "prop": "w.knewOn 20180920",
+     "note": "단기 시효의 기산일(안 날)이 2018. 9. 20.이라는 원심 판단. 대법원이 s18에서 수긍했다."
     }
    ],
    "doctrines_used": [
     "knew_concrete"
    ],
-   "status": "proved",
-   "model": "claimDate := some 20190517\nknewOn := fun d => d = 20180920",
-   "same_case_doctrine": [],
-   "goal": "¬ ShortLapsed w",
-   "proof": "exact not_short_of_knew w 20190517 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· intro k hk\n  exact Nat.le_of_eq hk.symm",
-   "note": "제1심 b52의 소 제기일(2019. 5. 17.)이 claimDate를 채웠다. 안 날 판단은 대법원이 수긍한 원심 판단(s9)이다. 법원은 단기시효만 판단했으므로 요건 목표다."
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 안 날이 성년이 된 2013. 4. 2.인가 형사 제1심 유죄판결 선고일인 2018. 9. 20.인가가 상고심까지 다툰 핵심이다(s8, s9, s18). 2018. 9. 20.에 비로소 알았다는 평가를 knewOn의 전제로 받으면 ¬ ShortLapsed w는 날짜 계산만 남는다. 여러 사정을 종합해 안 날을 정하는 판단이라 사실에서 끌어내는 규칙이 없다. 소 제기일(2019. 5. 17.)은 원심이 인용한 제1심 b52에서 옮겼다. 2021. 9. 20.까지는 단기 시효기간이 지나지 않는다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ c, c ≤ 20210920 → ¬ ShortRunOut w c",
+    "proof": "intro c hc ⟨_, k, hk, hlt⟩\nhave h : c ≤ addYears k 3 := Nat.le_trans hc (Nat.add_le_add_right (ha.a1 k hk) 30000)\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h)"
+   },
+   "model": "knewOn := fun d => d = 20180920\nclaimDate := some 20190517",
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

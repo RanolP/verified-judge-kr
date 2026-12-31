@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s12] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍할 수 있고"
+
+**미증명** (other): 순환: 법정대리인이 손해 및 가해자를 알았는가, 그래서 성년이 된 2005. 4. 25.경까지 단기시효가 진행하지 않았는가가 상고이유(s10)로 다툰 점이다. s12의 그 판단을 knewOn의 전제로 받으면 ¬ ShortLapsed w는 날짜 계산만 남는다. 미성년 피해자의 안 날을 법정대리인의 인식으로 정하는 법리(s11)는 규칙에 없다. 소 제기일(2007. 9. 20.)은 원심 a37에서 옮겼다. 제766조 제3항(MinorTolled)은 2020. 10. 20. 시행이라 이 판결의 근거가 아니다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -41,20 +43,15 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "원고의 법정대리인이 원고의 피해사실 및 그 가해자를 알았다고 볼 만한 증거가 없으므로, 원고가 성년이 된 2005. 4. 25.경까지는 원고의 피고에 대한 손해배상청구권의 소멸시효는 진행되지 않았다고 판단하여" -/
   a1 : ∀ k, w.knewOn k → 20050425 ≤ k
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 20070920 hf.f4 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimDate := some 20070920
     minorSexual := true
-    majorityDate := some 20050425 }
+    majorityDate := some 20050425
+    claimDate := some 20070920 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun _ h => h.elim⟩⟩
 
 #assert_no_extra_axioms consistent
 

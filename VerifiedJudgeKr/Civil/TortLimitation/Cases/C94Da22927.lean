@@ -22,6 +22,8 @@ namespace I3
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s17] 원문: "원심판결에는 채무의 승인이나 시효이익의 포기의 점에 관하여 심리를 다하지 아니하거나 이에 관한 법리를 오해한 위법이 있다 할 것이고"
+
+**미증명** (other): 순환: 상고이유 제2점이 다툰 것은 대통령·국방부장관의 담화가 채무 승인이나 시효이익의 포기인가이고 원심과 대법원이 갈렸다(s15~s17). ¬ w.waived는 그 다툼에 대한 대법원의 결론이라 전제로 받아 목표에 넣으면 결론의 되풀이다. 담화의 경위와 취지에서 포기가 아니라는 것을 끌어내는 규칙은 없다. 다투지 않은 본문 요건(불법행위일부터 5년이 지난 뒤의 제소, 원심 a20·a24·a50)만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -47,14 +49,14 @@ structure Assessments (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 불법행위일 인정은 상고이유로 다투어지지 않았고 파기 사유가 아니다. -/
   a4 : w.tortOn 19801012
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w ∧ ¬ w.waived := by
-  refine ⟨?_, ha.a3⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LongLapsed w := by
   obtain ⟨c, hc, h⟩ := hf.f3
-  refine lapsed_of_long w (long_lapsed_intro w 19801012 c hf.f2 ha.a4 hc ?_)
+  refine long_lapsed_intro w 19801012 c hf.f2 ha.a4 hc ?_
   rw [longYears_of_public_debtor w (by simp [hf.f1])]
   exact h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

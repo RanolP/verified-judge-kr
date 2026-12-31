@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s18] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): 순환: 이 조합운영비가 판매비용 또는 그에 준하는 비용인지가 상고심에서 다툰 바로 그 점이다(피고의 상고이유, s18). 원심의 "…비용으로 봄이 타당하다"(s16)를 forSale ∨ equivOut으로 받으면 결론을 그대로 받는 것이 된다. 지출의 사실(a40의 임금·회의비 등)에서 그 성격을 끌어내는 규칙이 없다. 신고가 이 비용을 과세표준에 넣었다는 사실에서, 판매비용이거나 그에 준하는 비용이라면 위법하다는 조건문까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,30 +36,26 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s18] "위와 같은 원심의 판단은 정당하고" -/
   f3 : w.costInBase = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "‘취득하는 물건의 판매를 위한 광고선전비 등의 판매비용과 그와 관련한 부대비용’ 또는 ‘그에 준하는 비용’으로 봄이 타당하다" -/
-  a1 : w.forSale ∨ w.equivOut
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostUnlawful w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : (w.forSale ∨ w.equivOut) → CostUnlawful w := by
+  intro h
   have hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]
   refine costUnlawful_of_out w hf.f3 ?_
-  cases ha.a1 with
+  cases h with
   | inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))
   | inr h => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hd, h⟩)))
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 16855
     decreeBefore := some 30318
-    forSale := True
     costInBase := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -70,6 +68,8 @@ namespace I2
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s18] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): 순환: 이 판매비가 시행령 제18조 제2항 제1호·제5호의 비용이어서 취득가격에서 빠지는지가 상고심에서 다툰 점이다(s16, s18). "아파트 분양을 위해 … 지출한 판시 판매비"를 forSale로 받으면 그 요건을 법원의 평가로 그대로 받는 것이 되고, 신문광고·광고대행 지출이라는 사실에서 forSale을 끌어내는 규칙이 없다. 판매를 위한 비용이라면 위법하다는 조건문까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -82,26 +82,22 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s18] "위와 같은 원심의 판단은 정당하고" -/
   f3 : w.costInBase = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "원고가 아파트 분양을 위해 신문광고를 하고 광고대행업자를 선정하는 과정에서 지출한 판시 판매비" -/
-  a1 : w.forSale
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.forSale → CostUnlawful w := by
+  intro h
+  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl h))))
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostUnlawful w := by
-  exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl ha.a1))))
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 16855
     decreeBefore := some 30318
-    forSale := True
     costInBase := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -114,6 +110,8 @@ namespace I3
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s18] 원문: "위와 같은 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): 순환: 음향시설·주방시설이 건축물과 일체를 이루는지, 별개의 물건인지가 상고심에서 다툰 바로 그 점이다(s16, s18). 원심의 그 판단(s16, a64)을 ¬ attachedFacility·otherObject로 받으면 결론을 받는 것이 된다. 분리해 옮길 수 있는지 등의 사정에서 이를 끌어내는 규칙이 없다. 시행령이 이름을 들어 포함한 비용이 아니라는 것과, 취득 대상이 아닌 물건에 관한 비용이라면 위법하다는 조건문까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -128,18 +126,12 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s18] "위와 같은 원심의 판단은 정당하고" -/
   f4 : w.costInBase = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "이 사건 음향시설 및 이 사건 주방시설이 이 사건 건축물과 분리할 수 없을 정도로 부착ㆍ합체되어 일체로서 효용가치를 이루고 있다고 볼 수 없는 이상" -/
-  a1 : ¬ w.attachedFacility
-  /-- [원심 서울행정법원 2025-05-16 선고 2024누63122 · a64] 원문: "이 사건 음향시설 및 주방시설의 대부분은 건축물인 커뮤니티시설과 확연히 구별되는 별개의 동산으로 구성되어 있고, 이 사건 건축물로부터 분리하여 다른 장소에 설치하더라도 그 용법에 따라 사용하는 것이 충분히 가능해 보인다(그 중 배관 및 배선공사가 필요한 천장 스피커 등을 이 사건 건축물에서 분리하게 되면 기존의 효용가치가 저감될 것으로 보이기는 하나, 그 물리적 구조ㆍ용도ㆍ기능 등에 비추어 이 사건 건축물과 도저히 분리할 수 없을 정도로 부착ㆍ합체되어 있다고 단정하기는 어렵고, 오히려 이와 독립하여 별개의 거래상 객체가 되거나 경제적 효용을 가질 수 있다고 봄이 상당하다)"
-  상급심이 수긍함: [s18] "위와 같은 원심의 판단은 정당하고" -/
-  a2 : w.otherObject
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : ¬ CostGroundMet w .named ∧ (w.otherObject → CostUnlawful w) := by
+  refine ⟨?_, fun h => costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inl h)))⟩
+  simp [CostGroundMet, NamedIn, hf.f3, decOn, hf.f2]
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostUnlawful w := by
-  exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inl ha.a2)))
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -147,11 +139,10 @@ def model : World :=
     lawBefore := some 16855
     decreeBefore := some 30318
     costKind := some .fixture
-    costInBase := some true
-    otherObject := True }
+    costInBase := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

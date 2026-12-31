@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 적법하다
 [s10] 원문: "지목변경에 의한 간주취득의 과세표준에 포함됨은 물론 중과세율이 적용된다고 한 원심의 판단은 정당하고"
+
+**미증명** (rule_gap): 순환: 입목 구입·식재비가 골프장 조성(지목변경)에 든 비용인지, 토지와 별개의 물건에 관한 것인지가 상고심에서 다툰 점이다(s10, s11). 법원의 그 판단을 forChange·¬ otherObject로 받으면 결론을 받는 것이 된다. "골프장 조성에 들인 비용은 모두 가액증가에 소요된 비용"(s9)이라는 환원 규칙은 규칙에 없다. 비용의 지급원인이 취득시기 이전에 생겼다는 구절도 없다. 지목변경으로 증가한 가액에 든 비용이라면 포함 근거가 있다는 조건문까지만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,17 +38,12 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s10] "과세표준에 포함됨은 물론 중과세율이 적용된다고 한 원심의 판단은 정당하고" -/
   f4 : w.costInBase = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 입목의 구입 및 식재비용이 골프장 조성에 들인 비용으로서 골프장용 토지의 취득을 위한 것이므로" -/
-  a1 : w.forChange
-  /-- [s11] 원문: "이 사건 입목을 그 지반인 토지와 구분하여 독립된 물건으로 하여 그 소유권을 공시하는 이른바 명인방법을 취한 것으로 볼 수는 없으므로" -/
-  a2 : ¬ w.otherObject
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : w.forChange → CostGrounded w := by
+  intro h
+  exact ⟨hf.f4, .change, hf.f3, h⟩
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostGrounded w := by
-  exact ⟨hf.f4, .change, hf.f3, ha.a1⟩
-
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,11 +51,10 @@ def model : World :=
     lawBefore := some 4794
     decreeBefore := some 14481
     cause := some .landChange
-    forChange := True
     costInBase := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -65,6 +65,8 @@ namespace I2
 
 법원의 결론: 가중처벌 조항에 해당한다
 [s47] 원문: "특정경제범죄법 제3조의 이득액에 관한 법리를 오해하거나 논리와 경험의 법칙을 위반하여 자유심증주의의 한계를 벗어나는 등의 위법이 없다"
+
+**미증명** (rule_gap): 순환: 상고심에서 다툰 것은 횡령죄의 성립(제3자 영득, 불법영득의사)이다(s39~s44, s48~s50). 원천징수세액 등을 빼야 한다는 주장은 적법한 상고이유도 아니었다(s46). 유죄 판단(s41)을 baseCrime으로 받으면 다툰 점의 답을 받는 것이 된다. 횡령의 성립을 사실에서 끌어내는 규칙은 없다. 본죄의 성립을 뺀 액수 요건(하나의 죄의 액수가 제1호에 든다)은 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -94,10 +96,8 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 죄수(포괄일죄)는 상고이유로 다투지 않았고 대법원도 문제 삼지 않았다. 다툰 것은 횡령죄의 성립, 불법영득의사, 원천징수세액 등의 공제이고 모두 배척됐다(s41, s44, s47, s50). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐이다(s84). -/
   f9 : ∃ e, w.endedOn = some e ∧ 20130601 ≤ e ∧ e ≤ 20130630
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s41] 원문: "공소사실을 유죄로 인정하였는데, 원심의 이러한 판단은 위 법리에 따른 것으로 정당하고" -/
-  a1 : w.baseCrime
   /-- [원심 서울고등법원 2014-09-12 선고 2014노668 · a403] 원문: "○○ China 법인자금 횡령의 점, 포괄하여"
   상급심에서 파기·배척되지 않음: 죄수(포괄일죄)는 상고이유로 다투지 않았고 대법원도 문제 삼지 않았다. 다툰 것은 횡령죄의 성립, 불법영득의사, 원천징수세액 등의 공제이고 모두 배척됐다(s41, s44, s47, s50). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐이다(s84). -/
   a2 : w.singleIntent
@@ -105,9 +105,10 @@ structure Assessments (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 죄수(포괄일죄)는 상고이유로 다투지 않았고 대법원도 문제 삼지 않았다. 다툰 것은 횡령죄의 성립, 불법영득의사, 원천징수세액 등의 공제이고 모두 배척됐다(s41, s44, s47, s50). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐이다(s84). -/
   a3 : w.sameMethod
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Meets w 1 := by
   obtain ⟨e, hee, h1, h2⟩ := hf.f9
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 7885498788, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f5, ?_⟩, ?_, rfl⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 7885498788, ⟨1, 5000000000, 2, 5⟩, ⟨hf.f5, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨Or.inr ⟨hf.f6, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f7)⟩⟩, Or.inr (Or.inr ⟨_, Or.inr hf.f8, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),
       by simp [countedActs, hf.f1, hf.f4, sumActs, Gain.value] <;> decide⟩
@@ -119,7 +120,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated 
     refine ⟨by unfold Date at *; omega, ?_⟩
     simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, *]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -132,12 +133,11 @@ def model : World :=
     startedNotBefore := some 20100501
     endedOn := some 20130630
     lowerOn := some 20140912
-    baseCrime := True
     singleIntent := True
     sameMethod := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base0]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base0]
 
 #assert_no_extra_axioms consistent
 
@@ -150,6 +150,8 @@ namespace I3
 
 법원의 결론: 가중처벌 조항에 해당한다
 [s33] 원문: "원심의 위와 같은 판단은 정당하고"
+
+**미증명** (rule_gap): 순환: 상고심에서 다툰 것은 조세포탈죄의 성립(부정한 행위, 손금 인정)과 포탈세액의 범위다(s12~s33). "원심의 위와 같은 판단은 정당하고"(s33)를 baseCrime으로 받으면 다툰 점의 답을 받는 것이 된다. 포탈죄의 성립을 사실에서 끌어내는 규칙은 없다. 본죄의 성립을 뺀 액수 요건(2004년에 기수가 된 세액의 합계가 제1호에 든다)은 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -179,12 +181,8 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 피고인 1이 납세의무자이고 신고기한이 다음 해 5. 31.이라는 점은 상고이유로 다투지 않았다. 다툰 것은 부정한 행위와 포탈세액의 범위(무상주, 필요경비, 손금)이고 모두 배척됐다(s15, s20, s24, s33). 피고인 1의 이 부분은 배임죄와 경합범이라 함께 파기되었을 뿐이다(s84). -/
   f9 : w.outsider = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s33] 원문: "원심의 위와 같은 판단은 정당하고" -/
-  a1 : w.baseCrime
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated w 1 := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) : Meets w 1 := by
   have key : yearSum 2004 w.acts = some 2851330118 := by
     obtain ⟨x, hx⟩ := hf.f4
     obtain ⟨y, t, hy, ht⟩ := hf.f5
@@ -192,13 +190,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Aggravated 
     simp only [List.cons.injEq, and_true] at hy
     rw [hy.2]
     simp [yearSum, TaxPeriod.due, ht, Gain.value, show Date.year 20040531 = 2004 from by decide]
-  refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩
+  refine ⟨by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 2851330118, ⟨1, 500000000, 2, 5⟩, ⟨hf.f6, ?_⟩, ?_, rfl⟩
   · simp only [hf.f1]
     exact ⟨by rw [hf.f9]; decide, 2004, hf.f7, key, by decide⟩
   · simp only [Applies, hf.f1, hf.f8, hf.f3]
     exact ⟨by decide, by decide⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -210,11 +208,10 @@ def model : World :=
     year := some 2004
     outsider := some false
     endedOn := some 20040531
-    lowerOn := some 20140912
-    baseCrime := True }
+    lowerOn := some 20140912 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], ⟨_, rfl⟩, ⟨_, 20040331, rfl, by decide⟩, by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0]⟩, ⟨by simp [model, World.base0]⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], ⟨_, rfl⟩, ⟨_, 20040331, rfl, by decide⟩, by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0], by simp [model, World.base0]⟩
 
 #assert_no_extra_axioms consistent
 

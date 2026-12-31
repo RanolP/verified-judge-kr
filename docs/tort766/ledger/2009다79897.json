@@ -355,12 +355,12 @@
     }
    ],
    "doctrines_used": [],
-   "status": "proved",
-   "model": "claimDate := some 20070920\nminorSexual := true\nmajorityDate := some 20050425",
-   "same_case_doctrine": [],
-   "goal": "¬ ShortLapsed w",
-   "proof": "exact not_short_of_knew w 20070920 hf.f4 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "note": "원심 a37의 소 제기일(2007. 9. 20.)이 claimDate를 채웠다. 안 날이 성년이 된 2005. 4. 25.경보다 앞서지 않는다는 것은 대법원이 수긍한 판단(s12)이다. 법원은 단기시효만 판단했으므로 요건 목표다."
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 법정대리인이 손해 및 가해자를 알았는가, 그래서 성년이 된 2005. 4. 25.경까지 단기시효가 진행하지 않았는가가 상고이유(s10)로 다툰 점이다. s12의 그 판단을 knewOn의 전제로 받으면 ¬ ShortLapsed w는 날짜 계산만 남는다. 미성년 피해자의 안 날을 법정대리인의 인식으로 정하는 법리(s11)는 규칙에 없다. 소 제기일(2007. 9. 20.)은 원심 a37에서 옮겼다. 제766조 제3항(MinorTolled)은 2020. 10. 20. 시행이라 이 판결의 근거가 아니다.",
+   "model": "minorSexual := true\nmajorityDate := some 20050425\nclaimDate := some 20070920",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun _ h => h.elim⟩⟩",
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

@@ -566,31 +566,33 @@
     {
      "name": "a1",
      "src": "s20",
-     "quote": "위 소송의 판결이 확정된 때에 비로소 손해의 결과발생이 현실화되었다고 볼 것이고, 원고 명의의 소유권이전등기의 말소를 명하는 판결이 2000. 9. 8. 확정되었음은 앞서 본 바와 같으므로",
-     "prop": "∀ t, w.tortOn t → 20000908 ≤ t",
-     "note": "'확정된 때에 비로소 현실화되었다'를 '그 전에는 불법행위를 한 날이 없다'로 옮겼다."
+     "quote": "‘불법행위를 한 날’은 위 판결이 확정된 2000. 9. 8.이고",
+     "prop": "w.tortOn 20000908",
+     "note": "원심 판단이고 대법원이 같은 문장에서 '판단한 것은 정당하고'라고 수긍했다."
     },
     {
      "name": "a2",
      "src": "s20",
-     "quote": "‘원고가 그로 인한 손해 및 가해자를 안 날’ 역시 그 무렵이라고 판단한 것은 정당하고",
-     "prop": "∀ k, w.knewOn k → 20000901 ≤ k ∧ k ≤ 20000930",
-     "note": "'그 무렵'은 2000. 9. 8. 무렵이다. 한 날짜로 못박지 않고 2000년 9월 안의 어느 날이라는 범위로 옮겼다."
+     "quote": "위 소송의 판결이 확정된 때에 비로소 손해의 결과발생이 현실화되었다고 볼 것이고, 원고 명의의 소유권이전등기의 말소를 명하는 판결이 2000. 9. 8. 확정되었음은 앞서 본 바와 같으므로",
+     "prop": "∀ t, w.tortOn t → 20000908 ≤ t",
+     "note": "'확정된 때에 비로소 현실화되었다'를 '그 전에는 불법행위를 한 날이 없다'로 옮겼다."
     }
    ],
    "doctrines_used": [
     "realized",
     "state_5y"
    ],
-   "status": "proved",
-   "model": "debtor := .localGov\nclaimDate := some 20020220\ntortOn := fun d => d = 20000908\nknewOn := fun d => d = 20000908",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 피고의 상고이유 제2점(s18)이 다툰 것은 '불법행위를 한 날'(시효의 기산점)이 언제인가이고, 2000. 9. 8.에 비로소 손해가 현실화되었다는 s20은 바로 그에 대한 법원의 평가다. 그 평가를 tortOn의 전제로 받으면 ¬ Lapsed w는 날짜 계산만 남는다. 손해가 언제 현실화되었는지를 판결 확정 같은 사실에서 끌어내는 규칙은 없다. 소 제기일(2002. 2. 20.)은 원심 a60에서 옮겼다. 기산점 판단을 받았을 때 2005. 9. 8.까지는 장기 기간이 지나지 않는다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ c, c ≤ 20050908 → ¬ LongRunOut w c",
+    "proof": "intro c hc ⟨_, t, ht, hlt⟩\nrw [longYears_of_public_debtor w hf.f2] at hlt\nhave h : c ≤ addYears t 5 := Nat.le_trans hc (Nat.add_le_add_right (ha.a2 t ht) 50000)\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h)"
+   },
+   "model": "debtor := .localGov\ntortOn := fun d => d = 20000908\nclaimDate := some 20020220",
    "same_case_doctrine": [
     "realized"
-   ],
-   "goal": "¬ Lapsed w",
-   "proof": "refine not_lapsed_intro w ?_ ?_\n· exact not_short_of_knew w 20020220 hf.f3 (fun k hk => le_addYears_of_le (ha.a2 k hk).1 (by decide))\n· refine not_long_of_tort w 20020220 hf.f3 (fun t ht => ?_)\n  rw [longYears_of_public_debtor w hf.f2]\n  exact le_addYears_of_le (ha.a1 t ht) (by decide)",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· intro t ht\n  exact Nat.le_of_eq ht.symm\n· intro k hk\n  have h : k = 20000908 := hk\n  subst h\n  decide",
-   "note": "원심 a60의 소 제기일(2002. 2. 20.)이 claimDate를 채웠다. 기산점 판단(불법행위를 한 날 2000. 9. 8., 안 날도 그 무렵)은 대법원이 s20에서 수긍한 그대로다. 청구취지는 원심에서 확장되었으나(a11) 법원은 소 제기일만으로 시효를 판단했다."
+   ]
   }
  ],
  "lower_sources": [

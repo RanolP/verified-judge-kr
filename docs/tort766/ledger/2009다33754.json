@@ -1058,13 +1058,16 @@
     "state_short",
     "knew_concrete"
    ],
-   "status": "proved",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 고유채권의 상고이유는 손해 및 가해자를 안 날(단기시효의 기산점)과 권리남용이다(s15~s20). 1977. 10. 13.경에 알았다는 원심의 인정(s16)을 knewOn의 전제로 받으면 Lapsed w는 날짜 계산만 남고, 권리남용 배척은 목표에 드러나지 않는다. 안 날을 사실에서 끌어내는 규칙은 없다. 소 제기일(2007. 11. 22.)은 원심 a107에서 옮겼다. 안 날 판단을 받았을 때 3년이 1980. 10. 14. 현재 지났다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "ShortRunOut w 19801014",
+    "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact ⟨hf.f1, k, hk, addYears_lt_of_le hle (by decide)⟩"
+   },
    "model": "debtor := .state\nknewOn := fun d => d = 19771013\nclaimDate := some 20071122",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨19771013, rfl, by decide⟩, fun h => h, fun _ _ h => h⟩⟩",
-   "same_case_doctrine": [],
-   "goal": "Lapsed w",
-   "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20071122 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))",
-   "note": "원심 a107의 소 제기일(2007. 11. 22.)이 claimDate를 채웠다. 권리남용 재항변 배척(a2, a3)은 대법원이 1980. 10. 14.까지로 한정해 판단한 것이라 목표에 넣지 않았고 증명에도 쓰지 않았다. 원심은 제1심의 인정사실을 인용했으나 이 증명에는 제1심 문장을 쓰지 않아 붙이지 않았다."
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

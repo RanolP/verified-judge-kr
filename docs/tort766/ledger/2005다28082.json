@@ -1103,13 +1103,15 @@
    "doctrines_used": [
     "knew_concrete"
    ],
-   "status": "proved",
-   "model": "claimDate := some 20021213\nknewOn := fun d => d = 20000918",
-   "same_case_doctrine": [],
-   "goal": "¬ ShortLapsed w",
-   "proof": "exact not_short_of_knew w 20021213 hf.f2 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· intro k hk\n  have h : k = 20000918 := hk\n  subst h\n  decide",
-   "note": "원심 a178의 소 제기일(2002. 12. 13.)이 claimDate를 채웠다. 같은 문장의 안 날 판단(1999. 11. 2. 또는 11. 4. 이전)은 대법원이 파기했으므로 쓰지 않았고, 안 날은 대법원의 판단(s23)을 받았다. 법원은 단기시효만 판단했으므로 요건 목표다."
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 손해 및 가해자를 안 날이 언제인가가 상고이유 제2점의 핵심이고 원심(1999. 11. 이전)과 대법원(적어도 2000. 9. 18.경 이후)이 갈렸다(s23, s24). 대법원의 평가를 knewOn의 전제로 받으면 ¬ ShortLapsed w는 날짜 계산만 남는다. 안 날을 사실에서 끌어내는 규칙은 없다. 소 제기일(2002. 12. 13.)은 원심 a178에서 옮겼다. 안 날 판단을 받았을 때 2003. 9. 1.까지는 단기 기간이 지나지 않는다는 점만 부분 증명했다.",
+   "partial": {
+    "goal": "∀ c, c ≤ 20030901 → ¬ ShortRunOut w c",
+    "proof": "intro c hc ⟨_, k, hk, hlt⟩\nhave h : c ≤ addYears k 3 := Nat.le_trans hc (Nat.add_le_add_right (ha.a1 k hk) 30000)\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h)"
+   },
+   "model": "knewOn := fun d => d = 20010102\nclaimDate := some 20021213",
+   "same_case_doctrine": []
   }
  ],
  "lower_sources": [

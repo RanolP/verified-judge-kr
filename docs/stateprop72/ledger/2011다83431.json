@@ -833,8 +833,8 @@
      "name": "f4",
      "src": "a25",
      "quote": "2005년부터 2010년까지 피고들이 취득한 대부료 내역은 아래 표 기재와 같다",
-     "prop": "∃ d, w.valuedDate = some d ∧ 20050101 ≤ d ∧ d ≤ 20101231",
-     "note": "그 표(a26)에 제2부동산(별지3 목록 부동산)의 2005년부터 2010년까지 해마다의 대부료가 있다. 대부계약을 해마다 갱신하며 그때의 이용상태로 재산가액을 정했다. 정확한 날은 없어 이 여섯 해 안이라는 것만 옮겼다.",
+     "prop": "∃ d, w.valuedDate = some d ∧ d ≤ 20101231",
+     "note": "그 표(a26)에 제2부동산(별지3 목록 부동산)의 2005년부터 2010년까지 해마다의 대부료가 있다. 대부계약을 해마다 갱신하며 그때의 이용상태로 재산가액을 정했으므로 재산가액을 정한 날은 2010년이 끝나기 전이다. 2005년분의 가액은 2004년에 정했을 수도 있어 하한은 옮기지 않았다.",
      "accepted": {
       "how": "affirmed",
       "src": "s22",
@@ -851,8 +851,8 @@
    "note": "원심 a25(표 a26)가 공유재산 대부료의 기간(2005~2010년)을 채워 재산가액 결정일이 2013. 6. 21. 전임이 섰다. 선고일로 짐작하지 않았다. 법원의 결론은 점유 개시 당시 상태를 기준으로 해야 한다는 것이다. 소유자가 그대로라는 것(ownerChanged = some false)은 광주시가 점유 개시 때 점용허가를 주고 그 뒤 대부계약을 맺은 자라는 s19에서 읽었다.",
    "same_case_doctrine": [],
    "goal": "ValuationWrong w",
-   "proof": "obtain ⟨d, hd, _, hle⟩ := hf.f4\nhave hlt : d < 20130621 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hf.f3], by decide⟩",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, 20050101, rfl, by decide, by decide⟩"
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f4\nhave hlt : d < 20130621 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hf.f3], by decide⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, 20050101, rfl, by decide⟩"
   }
  ],
  "lower_sources": [

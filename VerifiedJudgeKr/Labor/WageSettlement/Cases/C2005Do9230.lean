@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s13] 원문: "임금 등 체불의 면책에 관한 피고인의 주장을 배척하고 원심 판시 범죄사실을 유죄로 인정한 것은 정당하다"
+
+**미증명** (other): 순환: 상고심에서 다툰 것은 책임조각(임금 지급을 위해 최선의 노력을 다했는데도 피할 수 없었는지) 하나다(s13, s14, a44). 그 배척을 증명하려면 바로 그 평가의 부정(¬ bestEfforts)을 전제로 받아야 하고, s12의 '변제노력이 있었다거나 변제계획이 제시된 바 없고'를 옮길 원자 사실 필드가 없다. 다투지 않은 본문 요건은 원심 범죄사실로 서지만(근로자·사용자·지급의무는 판단 전제) 결론을 가르는 점이 아니어서, 사실에서 나오는 퇴직과 14일 이내 미지급만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -52,13 +54,12 @@ structure Assessments (w : World) : Prop where
   상급심이 수긍함: [s13] "원심 판시 범죄사실을 유죄로 인정한 것은 정당하다" -/
   a4 : w.owed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Offense w ∧ ¬ Excused w := by
-  refine ⟨offense_intro w ha.a2 ha.a3 ?_ ha.a4 ?_ ?_, not_excused_of_no_efforts w ha.a1⟩
-  · simp [Terminated, hf.f2]
-  · exact nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)
-  · simp [hf.f1]
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Terminated w ∧ NonPayment w := by
+  refine ⟨?_, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩
+  simp [Terminated, hf.f2]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

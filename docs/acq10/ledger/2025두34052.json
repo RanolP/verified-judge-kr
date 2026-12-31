@@ -518,21 +518,18 @@
      "note": "경정거부처분 사건이라 다투어지는 것은 원고의 신고다. 같은 문장이 ① 나머지 조합운영비, ② 음향시설 및 주방시설 설치비, ③ 판매비를 \"해당 부분\"이라고 부른다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "‘취득하는 물건의 판매를 위한 광고선전비 등의 판매비용과 그와 관련한 부대비용’ 또는 ‘그에 준하는 비용’으로 봄이 타당하다",
-     "prop": "w.forSale ∨ w.equivOut"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [],
-   "status": "proved",
-   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\nforSale := True\ncostInBase := some true",
-   "note": "원심의 판단(s16)을 대법원이 s18에서 수긍했다. 판단 전제는 시행령 제18조 제2항 제1호(판매비용) 또는 제5호(그에 준하는 비용)라는 원심의 선택적 판단 그대로 논리합으로 받았다. 하급심 보강: 신고가 이 비용을 과세표준에 넣었다는 사실(costInBase)을 원심 a66으로 채웠다. 제외 사유는 여전히 법원의 판단(a1)을 받은 것이다(같은 영역 2009두12150-1·2009두22034-1의 forSale과 같은 처리).",
+   "status": "unproved",
+   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\ncostInBase := some true",
+   "note": "하급심 보강: 신고가 이 비용을 과세표준에 넣었다는 사실(costInBase)을 원심 a66으로 채웠다. 검토에서 내림: 증명의 나머지가 다툰 점에 대한 법원의 답(s16을 s18이 수긍) 하나뿐이어서 순환이다.",
    "same_case_doctrine": [],
-   "goal": "CostUnlawful w",
-   "proof": "have hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]\nrefine costUnlawful_of_out w hf.f3 ?_\ncases ha.a1 with\n| inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))\n| inr h => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hd, h⟩)))"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 이 조합운영비가 판매비용 또는 그에 준하는 비용인지가 상고심에서 다툰 바로 그 점이다(피고의 상고이유, s18). 원심의 \"…비용으로 봄이 타당하다\"(s16)를 forSale ∨ equivOut으로 받으면 결론을 그대로 받는 것이 된다. 지출의 사실(a40의 임금·회의비 등)에서 그 성격을 끌어내는 규칙이 없다. 신고가 이 비용을 과세표준에 넣었다는 사실에서, 판매비용이거나 그에 준하는 비용이라면 위법하다는 조건문까지만 부분 증명했다.",
+   "partial": {
+    "goal": "(w.forSale ∨ w.equivOut) → CostUnlawful w",
+    "proof": "intro h\nhave hd : decOn w 21975 20100101 := by simp [decOn, hf.f2]\nrefine costUnlawful_of_out w hf.f3 ?_\ncases h with\n| inl h => exact Or.inr (Or.inr (Or.inr (Or.inl h)))\n| inr h => exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hd, h⟩)))"
+   }
   },
   {
    "id": "2025두34052-2",
@@ -570,21 +567,17 @@
      "note": "경정거부처분 사건이라 다투어지는 것은 원고의 신고다. 같은 문장이 ① 나머지 조합운영비, ② 음향시설 및 주방시설 설치비, ③ 판매비를 \"해당 부분\"이라고 부른다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "원고가 아파트 분양을 위해 신문광고를 하고 광고대행업자를 선정하는 과정에서 지출한 판시 판매비",
-     "prop": "w.forSale",
-     "note": "종전에는 '취득가격에 포함된다고 볼 수 없고'까지 인용해 forSale ∨ equivOut으로 받았다. 결론에 가까워 지출의 성격(분양을 위한 비용)을 말하는 앞 구절만 받는 것으로 좁혔다."
-    }
-   ],
-   "status": "proved",
-   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\nforSale := True\ncostInBase := some true",
-   "note": "원심의 판단(s16)을 대법원이 s18에서 수긍했다. 하급심 보강: 신고가 이 비용을 과세표준에 넣었다는 사실(costInBase)을 원심 a66으로 채웠다.",
+   "assessments": [],
+   "status": "unproved",
+   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\ncostInBase := some true",
+   "note": "하급심 보강: 신고가 이 비용을 과세표준에 넣었다는 사실(costInBase)을 원심 a66으로 채웠다. 검토에서 내림: 증명의 나머지가 판매를 위한 비용이라는 법원의 평가 하나뿐이어서 순환이다.",
    "same_case_doctrine": [],
-   "goal": "CostUnlawful w",
-   "proof": "exact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl ha.a1))))"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 이 판매비가 시행령 제18조 제2항 제1호·제5호의 비용이어서 취득가격에서 빠지는지가 상고심에서 다툰 점이다(s16, s18). \"아파트 분양을 위해 … 지출한 판시 판매비\"를 forSale로 받으면 그 요건을 법원의 평가로 그대로 받는 것이 되고, 신문광고·광고대행 지출이라는 사실에서 forSale을 끌어내는 규칙이 없다. 판매를 위한 비용이라면 위법하다는 조건문까지만 부분 증명했다.",
+   "partial": {
+    "goal": "w.forSale → CostUnlawful w",
+    "proof": "intro h\nexact costUnlawful_of_out w hf.f3 (Or.inr (Or.inr (Or.inr (Or.inl h))))"
+   }
   },
   {
    "id": "2025두34052-3",
@@ -629,32 +622,17 @@
      "note": "경정거부처분 사건이라 다투어지는 것은 원고의 신고다. 같은 문장이 ① 나머지 조합운영비, ② 음향시설 및 주방시설 설치비, ③ 판매비를 \"해당 부분\"이라고 부른다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "이 사건 음향시설 및 이 사건 주방시설이 이 사건 건축물과 분리할 수 없을 정도로 부착ㆍ합체되어 일체로서 효용가치를 이루고 있다고 볼 수 없는 이상",
-     "prop": "¬ w.attachedFacility"
-    },
-    {
-     "name": "a2",
-     "src": "a64",
-     "quote": "이 사건 음향시설 및 주방시설의 대부분은 건축물인 커뮤니티시설과 확연히 구별되는 별개의 동산으로 구성되어 있고, 이 사건 건축물로부터 분리하여 다른 장소에 설치하더라도 그 용법에 따라 사용하는 것이 충분히 가능해 보인다(그 중 배관 및 배선공사가 필요한 천장 스피커 등을 이 사건 건축물에서 분리하게 되면 기존의 효용가치가 저감될 것으로 보이기는 하나, 그 물리적 구조ㆍ용도ㆍ기능 등에 비추어 이 사건 건축물과 도저히 분리할 수 없을 정도로 부착ㆍ합체되어 있다고 단정하기는 어렵고, 오히려 이와 독립하여 별개의 거래상 객체가 되거나 경제적 효용을 가질 수 있다고 봄이 상당하다)",
-     "prop": "w.otherObject",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s18",
-      "quote": "위와 같은 원심의 판단은 정당하고"
-     },
-     "note": "취득의 대상은 건축물이고 이 시설은 별개의 거래상 객체라는 원심 판단이다. 나머지 부분(천장 스피커 등)까지 괄호 안에서 판단했다."
-    }
-   ],
-   "status": "proved",
-   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\ncostKind := some .fixture\ncostInBase := some true\notherObject := True",
-   "note": "원심의 판단(s16)을 대법원이 s18에서 수긍했다. 붙박이 설비·시설 설치비의 이름 규칙은 대통령령 제30318호(2020. 1. 1.)부터여서 이 사건 시행령(제30318호 전)에는 없다. 하급심 보강: costInBase는 원심 a66, 별개의 물건이라는 판단(otherObject)은 원심 a64로 채웠다. a2는 다툰 점(건축물과 일체인지)에 대한 법원의 답을 받은 것이다(같은 영역 2000두6404-1과 같은 처리).",
+   "assessments": [],
+   "status": "unproved",
+   "model": "lawBefore := some 16855\ndecreeBefore := some 30318\ncostKind := some .fixture\ncostInBase := some true",
+   "note": "붙박이 설비·시설 설치비의 이름 규칙은 대통령령 제30318호(2020. 1. 1.)부터여서 이 사건 시행령(제30318호 전)에는 없다. 하급심 보강: costInBase는 원심 a66으로 채웠다. 검토에서 내림: 별개의 물건이라는 원심 판단(a64)은 다툰 점에 대한 답이어서 받지 않는다.",
    "same_case_doctrine": [],
-   "goal": "CostUnlawful w",
-   "proof": "exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inl ha.a2)))"
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "순환: 음향시설·주방시설이 건축물과 일체를 이루는지, 별개의 물건인지가 상고심에서 다툰 바로 그 점이다(s16, s18). 원심의 그 판단(s16, a64)을 ¬ attachedFacility·otherObject로 받으면 결론을 받는 것이 된다. 분리해 옮길 수 있는지 등의 사정에서 이를 끌어내는 규칙이 없다. 시행령이 이름을 들어 포함한 비용이 아니라는 것과, 취득 대상이 아닌 물건에 관한 비용이라면 위법하다는 조건문까지만 부분 증명했다.",
+   "partial": {
+    "goal": "¬ CostGroundMet w .named ∧ (w.otherObject → CostUnlawful w)",
+    "proof": "refine ⟨?_, fun h => costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inl h)))⟩\nsimp [CostGroundMet, NamedIn, hf.f3, decOn, hf.f2]"
+   }
   },
   {
    "id": "2025두34052-4",

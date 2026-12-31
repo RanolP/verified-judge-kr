@@ -57,6 +57,8 @@ namespace I2
 
 법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
 [s8] 원문: "종전 단체협약인 2010년 임금협정에서 정한 소정근로시간을 기준으로 최저임금 미달액을 산정하여야 한다"
+
+**미증명** (other): 순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축 합의의 효력은 같은 상고이유(s8, s9)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 그것을 전제로 받으면 목표의 절반이 전제 자체다. 종전 협정의 시간이 법원이 적용한 시간과 같다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -73,10 +75,11 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "탈법행위에 해당하여 무효이고" -/
   a1 : ClauseVoid w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursConfirmed w := by
-  exact ⟨ha.a1, Or.inl ⟨400, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∃ m, fallbackDayMin w = some m ∧ w.assertedDayMin = some m := by
+  exact ⟨400, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

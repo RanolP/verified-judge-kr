@@ -52,6 +52,8 @@ namespace I2
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s17] 원문: "원심의 이러한 판단은 수긍할 수 있고"
+
+**미증명** (other): 순환: 고유채권의 상고이유는 손해 및 가해자를 안 날(단기시효의 기산점)과 권리남용이다(s15~s20). 1977. 10. 13.경에 알았다는 원심의 인정(s16)을 knewOn의 전제로 받으면 Lapsed w는 날짜 계산만 남고, 권리남용 배척은 목표에 드러나지 않는다. 안 날을 사실에서 끌어내는 규칙은 없다. 소 제기일(2007. 11. 22.)은 원심 a107에서 옮겼다. 안 날 판단을 받았을 때 3년이 1980. 10. 14. 현재 지났다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -73,11 +75,12 @@ structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "원고들이 위 1980. 10. 14. 소멸시효기간이 도과할 때까지 객관적으로 그 권리를 행사할 수 없는 장애사유가 있었다고 보기도 어렵다" -/
   a3 : ∀ d, d ≤ 19801014 → ¬ w.barLiftedOn d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortRunOut w 19801014 := by
   obtain ⟨k, hk, hle⟩ := ha.a1
-  exact lapsed_of_short w (short_lapsed_intro w k 20071122 hf.f1 hk hf.f3 (addYears_lt_of_le hle (by decide)))
+  exact ⟨hf.f1, k, hk, addYears_lt_of_le hle (by decide)⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -32,7 +32,8 @@ structure Findings (w : World) : Prop where
   f2 : w.placeProvided = some true
   /-- [s10] 원문: "소외인에게 위 사무소를 중개행위의 장소로 제공함" -/
   f3 : w.actor = some .outsider
-  /-- [s10] 원문: "이 사건 현대아파트 분양권 매수" -/
+  /-- [원심 서울고등법원 2005-09-27 선고 2004나93036 · a79] 원문: "분양권을 매수하여 같은 해 8. 2. 그 명의로 수분양자 명의변경절차를 완료하였는데"
+  상급심이 수긍함: [s10] "원심에서의 증거취사와 사실인정 및 판단은 정당한 것으로 수긍할 수 있고" -/
   f4 : w.object = some .designatedUnit
   /-- [s10] 원문: "이 사건 현대아파트 분양권 매수의 중개" -/
   f5 : w.dealRole = some .intermediary

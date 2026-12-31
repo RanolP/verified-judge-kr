@@ -637,7 +637,7 @@
     "src": "s37",
     "quote": "이러한 원심의 판단에는 국가배상청구권의 소멸시효에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
    },
-   "note": "원심 a52가 위헌결정 선고 전에 소가 계속 중이었다는 사실(pendingAtUnconst)을 채웠다. 중대한 인권침해·조작의혹사건 해당은 대법원의 판단(s35)을 전제로 받았다. 불법구금 부분의 안 날에 관한 판단은 하급심에도 없어(a55는 수사결과 발표 부분) 단기시효는 증명하지 않은 요건 목표다.",
+   "note": "대법원은 불법구금도 중대한 인권침해사건·조작의혹사건의 일부라고 보아(s35) 시효 완성을 인정한 원심을 법리오해로 파기했다(s37). 장기시효가 적용되지 않는다는 방향의 판단이어서 unlawful로 적었다. 단기시효에 관한 판단은 판결문에 없다.",
    "findings": [
     {
      "name": "f1",
@@ -680,12 +680,12 @@
    "doctrines_used": [
     "unconst"
    ],
-   "status": "proved",
-   "model": "debtor := .state\nclaimDate := some 20180602\npendingAtUnconst := true\npastHistory34 := True",
+   "status": "unproved",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 불법구금이 중대한 인권침해사건·조작의혹사건에 해당하는가(pastHistory34)가 바로 상고심에서 다툰 점이고 원심과 대법원이 갈렸다(s30, s32~s37). s35의 평가를 전제로 받으면 LongExcluded w가 한 걸음에 나온다. 사건의 사실에서 제4호 해당을 끌어내는 규칙은 없다. 위헌결정 당시 소가 계속 중이었다는 사실은 원심 a52에서 옮겼다.",
+   "model": "debtor := .state\npastHistory34 := True\npendingAtUnconst := true\nclaimDate := some 20180602",
    "same_case_doctrine": [],
-   "review_note": "검토: 결론 구절을 원심 판단 소개 문장(s36)에서 대법원의 판단 문장(s37)으로 바꿨다. 부분 증명(pastHistory34 ∧ longYears w = 5)은 판단 전제의 되풀이와 법원이 적용을 배제한 5년 기간이어서 지웠다.",
-   "goal": "LongExcluded w",
-   "proof": "exact ⟨ha.a1, Or.inl hf.f2⟩"
+   "review_note": "검토: 결론 구절을 원심 판단 소개 문장(s36)에서 대법원의 판단 문장(s37)으로 바꿨다. 부분 증명(pastHistory34 ∧ longYears w = 5)은 판단 전제의 되풀이와 법원이 적용을 배제한 5년 기간이어서 지웠다."
   }
  ],
  "lower_sources": [

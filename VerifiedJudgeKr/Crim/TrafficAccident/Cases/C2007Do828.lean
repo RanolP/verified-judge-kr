@@ -22,6 +22,8 @@ namespace I2
 
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s15] 원문: "이 사건 공소사실 중 교통사고처리특례법 위반의 점을 유죄로 판단한 것은 정당하고"
+
+**미증명** (other): 순환: 상고이유는 피고인이 승객추락방지의무를 위반해 뒷문이 열린 상태로 출발한 과실로 피해자가 넘어졌는지를 사실오인으로 다투었다(s15, a16). 제10호의 행위(fallDutyViolated)와 직접 원인(directCause)이 바로 그 판단이고, 이를 전제로 받으면 결론이 그대로 나온다. 문이 열려 있었다는 사실에서 의무 위반을 끌어내는 규칙은 없다. 죄명, 제10호가 시행된 뒤의 사고라는 것, 피해자가 승객이라는 것만 부분 증명했다. 공소장변경 없이 인정할 수 있는지(s12~s14)는 규칙 밖의 절차 문제다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -49,12 +51,13 @@ structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "뒷문이 열린 상태에서 시내버스를 출발시킨 업무상 과실로 시내버스에서 내리던 피해자로 하여금 몸의 균형을 잃고 땅바닥에 넘어지게 하여 상해를 입게 하였다" -/
   a2 : w.directCause .passenger
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded3 w := by
-  refine excluded3_of_clause w .passenger ⟨hf.f1, ⟨⟨?_, ?_⟩, hf.f4, ha.a1⟩, ha.a2⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.charge = .injury ∧ Since w 4548 19930701 ∧ w.victimRole = .passenger := by
+  refine ⟨hf.f1, ⟨?_, ?_⟩, hf.f4⟩
   · simp [lawHas, hf.f6]
   · simp [AccidentOnOrAfter, hf.f7]
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

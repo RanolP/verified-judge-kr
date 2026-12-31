@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 분할 전 채무를 갚을 책임이 있다
 [s22] 원문: "공익채권자인 원고의 동의가 없는 이상 그 규정이 원고에게 효력이 없다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: rehab_public
+**미증명** (no_facts): 순환: 피고들이 책임진다는 결론에는 용역대금채권이 공익채권이라는 전제(claimPublic)가 필요한데, 피고들은 같은 상고심의 상고이유 제1점에서 그 근거인 미이행 쌍무계약인지를 다투었다(s11~s14, 원심 a46~a47·a55~a58). 공익채권이 되는 요건은 어휘에 없어 사실에서 끌어낼 수 없다(2013나31696-1과 같은 처리). 피고 2·3 회사가 분할신설회사라는 것(a39)과 계약이 분할 전에 체결되었다는 것(a24)은 원심에서 옮겼다. 공익채권이라는 판단을 받았을 때 회생계획의 책임 제한이 원고에게 미치지 않는다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -44,10 +44,11 @@ structure Assessments (w : World) : Prop where
   /-- [s22] 원문: "공익채권자인 원고" -/
   a1 : w.claimPublic = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SplitLiable w := by
-  exact ⟨Or.inr (Or.inl hf.f4), .recipient, hf.f3, Or.inr (not_limited_of_public w hf.f1 ha.a1 hf.f2)⟩
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Limited w := by
+  exact not_limited_of_public w hf.f1 ha.a1 hf.f2
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

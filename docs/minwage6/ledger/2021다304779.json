@@ -1080,19 +1080,21 @@
      "src": "s8",
      "quote": "탈법행위에 해당하여 무효이고",
      "prop": "ClauseVoid w",
-     "note": "효력은 쟁점 1에서 따로 판단이 끝났다. 이 쟁점에서 다툰 것은 무효인 뒤에 적용할 시간이므로 순환이 아니다."
+     "note": "효력은 같은 상고심에서 다투었고(s9) 쟁점 1에서 증명되지 않았다. 부분 증명에는 쓰지 않았다."
     }
    ],
-   "status": "proved",
+   "status": "unproved",
    "model": "priorDayMin := some 400\nassertedDayMin := some 400\nsham := True",
-   "doctrines_used": [
-    "fallback_prior"
-   ],
+   "doctrines_used": [],
    "same_case_doctrine": [],
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩",
-   "goal": "HoursConfirmed w",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨400, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩",
-   "note": "대법원 판결문에 없던 회사의 2010년 임금협정의 1일 시간(b43)과 법원이 적용한 1일 시간(b89)을 원심이 인용한 제1심에서 채웠다. 월별 근로일수 부분은 파기되었으므로 쓰지 않았다."
+   "note": "대법원 판결문에 없던 회사의 2010년 임금협정의 1일 시간(b43)과 법원이 적용한 1일 시간(b89)을 원심이 인용한 제1심에서 채웠다. 월별 근로일수 부분은 파기되었으므로 쓰지 않았다. (검토) 다툰 효력 판단을 전제로 받은 증명을 부분 증명으로 내렸다.",
+   "unproved_kind": "other",
+   "unproved_reason": "순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축 합의의 효력은 같은 상고이유(s8, s9)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 그것을 전제로 받으면 목표의 절반이 전제 자체다. 종전 협정의 시간이 법원이 적용한 시간과 같다는 것만 부분 증명했다.",
+   "partial": {
+    "goal": "∃ m, fallbackDayMin w = some m ∧ w.assertedDayMin = some m",
+    "proof": "exact ⟨400, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩"
+   }
   },
   {
    "id": "2021다304779-3",

@@ -22,6 +22,8 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s37] 원문: "이러한 원심의 판단에는 국가배상청구권의 소멸시효에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
+
+**미증명** (other): 순환: 불법구금이 중대한 인권침해사건·조작의혹사건에 해당하는가(pastHistory34)가 바로 상고심에서 다툰 점이고 원심과 대법원이 갈렸다(s30, s32~s37). s35의 평가를 전제로 받으면 LongExcluded w가 한 걸음에 나온다. 사건의 사실에서 제4호 해당을 끌어내는 규칙은 없다. 위헌결정 당시 소가 계속 중이었다는 사실은 원심 a52에서 옮겼다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -40,18 +42,13 @@ structure Assessments (w : World) : Prop where
   /-- [s35] 원문: "원고 1에 대한 수사발표 및 보도자료 배포, 지명수배, 불법구금은 모두 중대한 인권침해사건·조작의혹사건을 구성하는 일부분이고" -/
   a1 : w.pastHistory34
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inl hf.f2⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     debtor := .state
-    claimDate := some 20180602
+    pastHistory34 := True
     pendingAtUnconst := true
-    pastHistory34 := True }
+    claimDate := some 20180602 }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

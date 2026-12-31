@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s20] 원문: "‘불법행위를 한 날’은 위 판결이 확정된 2000. 9. 8.이고, ‘원고가 그로 인한 손해 및 가해자를 안 날’ 역시 그 무렵이라고 판단한 것은 정당하고, 거기에 상고이유의 주장과 같은 법리오해 등의 위법이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: realized
+**미증명** (other): 순환: 피고의 상고이유 제2점(s18)이 다툰 것은 '불법행위를 한 날'(시효의 기산점)이 언제인가이고, 2000. 9. 8.에 비로소 손해가 현실화되었다는 s20은 바로 그에 대한 법원의 평가다. 그 평가를 tortOn의 전제로 받으면 ¬ Lapsed w는 날짜 계산만 남는다. 손해가 언제 현실화되었는지를 판결 확정 같은 사실에서 끌어내는 규칙은 없다. 소 제기일(2002. 2. 20.)은 원심 a60에서 옮겼다. 기산점 판단을 받았을 때 2005. 9. 8.까지는 장기 기간이 지나지 않는다는 점만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -38,39 +38,29 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "‘불법행위를 한 날’은 위 판결이 확정된 2000. 9. 8.이고" -/
+  a1 : w.tortOn 20000908
   /-- [s20] 원문: "위 소송의 판결이 확정된 때에 비로소 손해의 결과발생이 현실화되었다고 볼 것이고, 원고 명의의 소유권이전등기의 말소를 명하는 판결이 2000. 9. 8. 확정되었음은 앞서 본 바와 같으므로" -/
-  a1 : ∀ t, w.tortOn t → 20000908 ≤ t
-  /-- [s20] 원문: "‘원고가 그로 인한 손해 및 가해자를 안 날’ 역시 그 무렵이라고 판단한 것은 정당하고" -/
-  a2 : ∀ k, w.knewOn k → 20000901 ≤ k ∧ k ≤ 20000930
+  a2 : ∀ t, w.tortOn t → 20000908 ≤ t
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lapsed w := by
-  refine not_lapsed_intro w ?_ ?_
-  · exact not_short_of_knew w 20020220 hf.f3 (fun k hk => le_addYears_of_le (ha.a2 k hk).1 (by decide))
-  · refine not_long_of_tort w 20020220 hf.f3 (fun t ht => ?_)
-    rw [longYears_of_public_debtor w hf.f2]
-    exact le_addYears_of_le (ha.a1 t ht) (by decide)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ c, c ≤ 20050908 → ¬ LongRunOut w c := by
+  intro c hc ⟨_, t, ht, hlt⟩
+  rw [longYears_of_public_debtor w hf.f2] at hlt
+  have h : c ≤ addYears t 5 := Nat.le_trans hc (Nat.add_le_add_right (ha.a2 t ht) 50000)
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt h)
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     debtor := .localGov
-    claimDate := some 20020220
     tortOn := fun d => d = 20000908
-    knewOn := fun d => d = 20000908 }
+    claimDate := some 20020220 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · intro t ht
-    exact Nat.le_of_eq ht.symm
-  · intro k hk
-    have h : k = 20000908 := hk
-    subst h
-    decide
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

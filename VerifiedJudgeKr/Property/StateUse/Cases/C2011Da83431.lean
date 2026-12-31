@@ -115,10 +115,10 @@ structure Findings (w : World) : Prop where
   f3 : w.ownerChanged = some false
   /-- [원심 서울고등법원 2011-08-17 선고 2010나105121 · a25] 원문: "2005년부터 2010년까지 피고들이 취득한 대부료 내역은 아래 표 기재와 같다"
   상급심이 수긍함: [s22] "같은 취지로 판단한 원심은 정당하고" -/
-  f4 : ∃ d, w.valuedDate = some d ∧ 20050101 ≤ d ∧ d ≤ 20101231
+  f4 : ∃ d, w.valuedDate = some d ∧ d ≤ 20101231
 
 theorem holding (w : World) (hf : Findings w) : ValuationWrong w := by
-  obtain ⟨d, hd, _, hle⟩ := hf.f4
+  obtain ⟨d, hd, hle⟩ := hf.f4
   have hlt : d < 20130621 := Nat.lt_of_le_of_lt hle (by decide)
   exact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hf.f3], by decide⟩
 
@@ -133,7 +133,7 @@ def model : World :=
     valuedDate := some 20050101 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, 20050101, rfl, by decide, by decide⟩
+  exact ⟨rfl, rfl, rfl, 20050101, rfl, by decide⟩
 
 #assert_no_extra_axioms consistent
 

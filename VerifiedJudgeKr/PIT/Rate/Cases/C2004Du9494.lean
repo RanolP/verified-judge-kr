@@ -22,8 +22,6 @@ namespace I1
 
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s12] 원문: "원심의 위와 같은 판단은 옳고"
-
-이 판결이 스스로 세운 법리로 증명함: unavoidable
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -38,12 +36,10 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 처분의 내용으로 원심이 '처분의 경위'에 적은 사실이다. 상고이유는 그 양도가 미등기양도자산에 해당하는지와 감면 주장의 판단유탈을 다투었을 뿐 처분이 미등기양도로 과세했다는 점은 다투지 않았고, 대법원은 상고를 기각했다. -/
   f4 : w.applied = .unregistered
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고들 명의로 소유권이전등기를 경료할 수 있었음에도 불구하고" -/
   a1 : ¬ RegImpossible w
-  /-- [s11] 원문: "원고들에게 취득세 등 조세회피목적이 없었다거나 그 자산의 취득에 관한 등기를 하지 아니한 것에 부득이한 사정이 있었다고 인정되지 아니하므로" -/
-  a2 : ¬ (w.noEvasionPurpose ∧ w.harshToBlame)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by
   rw [applies_unregistered hf.f4]
@@ -60,7 +56,7 @@ def model : World :=
     asset := .realEstate }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, RegImpossible]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, RegImpossible]
 
 #assert_no_extra_axioms consistent
 

@@ -101,7 +101,7 @@ structure Findings (w : World) : Prop where
   f3 : w.region = some .city
   /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b14] 원문: "2014. 4. ~ 2015. 3."
   상급심에서 파기·배척되지 않음: 제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다. -/
-  f4 : w.workFrom = some 20140401
+  f4 : ∃ d : Nat, w.workFrom = some d ∧ 20140401 ≤ d
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -110,7 +110,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.worker
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩
+  obtain ⟨d, hd, hb⟩ := hf.f4
+  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -120,11 +121,11 @@ def model : World :=
     onlyOutput := some true
     taxi := some true
     region := some .city
-    workFrom := some 20140401
+    workFrom := some 20140411
     worker := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -137,36 +138,29 @@ namespace I4
 
 법원의 결론: 합의가 무효일 때 적용할 소정근로시간을 정했다(원심의 시간을 받아들이거나 배척했다)
 [s13] 원문: "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고"
+
+**미증명** (other): 순환: 목표 HoursConfirmed는 ClauseVoid w를 그대로 품고 있는데, 소정근로시간 단축의 효력은 같은 상고이유(s12, s13)에서 다툰 핵심이고 쟁점 1에서도 증명되지 않았다. 또 피고는 2008년 임금협정의 소정근로시간 합의도 무효라고 다투었다(a33, a40~a42). priorDayMin은 유효한 종전 정함만 적고 그 효력을 다퉜으면 적지 않는 필드여서, 원심이 유효하다고 판단한 1일 6시간(b16)을 사실로 옮기지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b16] 원문: "2008년 노동조합과 사이에 임금협정을 체결하여 소정근로시간을 1일 6시간으로 합의하였다(2008년 임금협정 제5조)"
-  상급심이 수긍함: [s13] "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고" -/
-  f1 : w.priorDayMin = some 360
   /-- [제1심 대전지방법원 천안지원 2020-01-22 선고 2017가단105902 · b46] 원문: "2008년 임금협정 상의 소정근로시간인 1일 6시간을 곱하여"
   상급심이 수긍함: [s13] "2008년 임금협정상 소정근로시간이 적용된다는 원심의 결론은 정당한 것으로 받아들일 수 있고" -/
-  f2 : w.assertedDayMin = some 360
+  f1 : w.assertedDayMin = some 360
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "모든 원고들에 대하여 소정근로시간 단축의 효력이 없고" -/
   a1 : ClauseVoid w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursConfirmed w := by
-  exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorDayMin := some 360
     assertedDayMin := some 360
     sham := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩
+  exact ⟨⟨rfl⟩, ⟨Or.inl trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 
