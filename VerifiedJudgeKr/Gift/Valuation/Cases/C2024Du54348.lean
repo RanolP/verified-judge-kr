@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: office_appraisal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2020. 12. 22. 법률 제17654호로 개정되기 전의 것) 제60조" -/
   f1 : w.act = some .ietga
@@ -41,14 +41,17 @@ structure Findings (w : World) : Prop where
   f6 : w.assessedOn = some 20201005
   /-- [s14] 원문: "2020. 5.경 2곳의 감정평가법인(주식회사 제일감정평가법인 및 감정평가법인 대일감정원)에 가격산정기준일을 2019. 10. 23.로 정하여 이 사건 부동산에 대한 감정평가를 의뢰하였고" -/
   f7 : ∃ c, w.officeCommissionedOn = some c ∧ 20200501 ≤ c ∧ c ≤ 20200531
-  /-- [s40] 원문: "이는 기존 감정가액이 존재하지 아니한 상태에서 과세관청이 구 상증세법 시행령 제49조 제1항 단서에 따라 적극적으로 감정을 의뢰하는 경우" -/
-  f8 : w.priorAppraisal = some false
 
-theorem holding (w : World) (hf : Findings w) : OfficeAppraisalAllowed w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s40] 원문: "이는 기존 감정가액이 존재하지 아니한 상태에서 과세관청이 구 상증세법 시행령 제49조 제1항 단서에 따라 적극적으로 감정을 의뢰하는 경우" -/
+  a1 : w.priorAppraisal = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeAppraisalAllowed w := by
   obtain ⟨c, hc, h1, h2⟩ := hf.f7
-  refine ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, hf.f8, c, hc, ?_, ?_⟩
-  · rw [hf.f3]
-    exact Nat.le_trans (by decide) h1
+  refine ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, ha.a1, c, hc, ?_, ?_⟩
+  · rw [hf.f2, hf.f3]
+    exact Nat.lt_of_lt_of_le (by decide) h1
   · rw [hf.f2, hf.f3]
     exact Nat.le_trans h2 (by decide)
 
@@ -66,8 +69,8 @@ def model : World :=
     officeCommissionedOn := some 20200515
     priorAppraisal := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

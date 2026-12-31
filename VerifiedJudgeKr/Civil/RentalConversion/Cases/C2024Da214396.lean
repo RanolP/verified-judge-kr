@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 법이 적용된다
 [s54] 원문: "구 임대주택법 제2조 제2호의2에 따른 공공건설임대주택으로서 종전의 규정이 계속 적용된다고 보아야 한다"
 
-**미증명** (rule_gap): 이 매각은 분양전환이 아니어서 basis에 적을 날이 없고, 적용 법이 다툰 점이라 적용 조문을 받으면 순환이다. 국토교통부장관의 지정을 받지 않았다는 사실에서 매각일(2017. 6. 30.)에 시행되던 규율이 옛 임대주택법(2008년 법)이라는 데까지만 증명했다.
+이 판결이 스스로 세운 법리로 증명함: operator_designated
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "공공사업으로 조성된 택지인" -/
   f1 : w.publicBuilt = some true
@@ -35,12 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.saleDate = some 20170630
   /-- [s52] 원문: "국토교통부장관으로부터 위와 같은 지정을 받은 적이 없음을 알 수 있다" -/
   f4 : w.publicOperator = some false
+  /-- [s17] 원문: "원고는 2017. 6. 30. 피고 1 회사와 ‘원고가 피고 1 회사에 이 사건 임대주택을 매도하는’ 매매계약" -/
+  f5 : w.basis = some (.saleDated 20170630)
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : lawAt w 20170630 = some .act2008 := by
-  simp [lawAt, hf.f4]
+theorem holding (w : World) (hf : Findings w) : Governs w .act2008 := by
+  simp [Governs, basisLaw, lawAt, hf.f5, hf.f4]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -48,10 +49,11 @@ def model : World :=
     publicBuilt := some true
     dutyYears := some 10
     saleDate := some 20170630
-    publicOperator := some false }
+    publicOperator := some false
+    basis := some (.saleDated 20170630) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

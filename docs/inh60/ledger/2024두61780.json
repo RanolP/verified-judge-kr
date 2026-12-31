@@ -489,22 +489,24 @@
      "src": "s13",
      "quote": "2020. 6.경 주식회사 ○○감정평가법인(이하 ‘○○감정평가법인’이라 한다)과 감정평가법인 △△감정원(이하 ‘△△감정원’이라 한다)에 가격산정기준일을 2019. 10. 10.로 정하여 이 사건 토지에 관한 감정평가(이하 ‘피고 측 감정평가’라 한다)를 의뢰하였다",
      "prop": "∃ c, w.officeCommissionedOn = some c ∧ 20200601 ≤ c ∧ c ≤ 20200630"
-    },
-    {
-     "name": "f10",
-     "src": "s42",
-     "quote": "이는 기존 감정가액이 존재하지 아니한 상태에서 과세관청이 구 상증세법 시행령 제49조 제1항 단서에 따라 감정을 의뢰하는 경우",
-     "prop": "w.priorAppraisal = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s42",
+     "quote": "이는 기존 감정가액이 존재하지 아니한 상태에서 과세관청이 구 상증세법 시행령 제49조 제1항 단서에 따라 감정을 의뢰하는 경우",
+     "prop": "w.priorAppraisal = some false",
+     "note": "원심이 이 사건을 기존 감정가액이 없는 경우로 보고 한 판단이고 대법원이 수긍했다. 인정사실로 따로 적은 문장은 없어 판단 전제로 받았다. 다툰 점은 아니다."
+    }
+   ],
    "status": "proved",
    "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20190409\nasset := .land\nmethod := .market\nused := [{ kind := .appraisal, amount := 11549988450, date := none, own := true, asOf := some 20191010, appraisers := 4 }]\nassessedOn := some 20201201\nofficeCommissionedOn := some 20200615\npriorAppraisal := some false",
    "same_case_doctrine": [
     "office_appraisal"
    ],
    "goal": "OfficeAppraisalAllowed w",
-   "proof": "obtain ⟨c, hc, h1, h2⟩ := hf.f9\nrefine ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, hf.f10, c, hc, ?_, ?_⟩\n· rw [hf.f3]\n  exact Nat.le_trans (by decide) h1\n· rw [hf.f2, hf.f3]\n  exact Nat.le_trans h2 (by decide)",
+   "proof": "obtain ⟨c, hc, h1, h2⟩ := hf.f9\nrefine ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, ha.a1, c, hc, ?_, ?_⟩\n· rw [hf.f2, hf.f3]\n  exact Nat.lt_of_lt_of_le (by decide) h1\n· rw [hf.f2, hf.f3]\n  exact Nat.le_trans h2 (by decide)",
    "doctrines_used": [
     "office_appraisal"
    ],

@@ -112,8 +112,8 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "규모변경 인가에 의하여 정류장 면적에서 제외된",
-     "prop": "w.ground = .otherListed"
+     "quote": "당초 면허에서 정한 정류장 면적에 포함되어 있다가 규모변경 인가에 의하여 정류장 면적에서 제외된 이 사건 토지",
+     "prop": "w.inTerminalArea = some false"
     }
    ],
    "assessments": [],
@@ -121,11 +121,17 @@
     "src": "s10",
     "quote": "정류장용 토지에 해당하지 아니한다고 판단한 것은 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "주차장용 토지와 정류장용 토지 예외(구 규칙 제18조 제3항 제3호 (마)목)를 담은 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 참·거짓이 정해지지 않는다.",
-   "model": "ground := .otherListed",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "inTerminalArea := some false",
+   "same_case_doctrine": [
+    "terminal_area"
+   ],
+   "goal": "¬ TerminalExempt w",
+   "proof": "rintro ⟨_, h⟩\nrw [hf.f1] at h\ncases h",
+   "doctrines_used": [
+    "terminal_area"
+   ],
+   "note": "다툰 점(정류장용 토지 예외에 드는가)만 증명했다. 주차장용 토지라는 본문과 나머지 예외(가~라목), 휴·폐업 제외(쟁점 2)는 목표에 없다."
   },
   {
    "id": "97누4036-2",

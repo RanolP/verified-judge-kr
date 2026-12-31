@@ -106,31 +106,29 @@
     },
     {
      "name": "f2",
-     "src": "s6",
-     "quote": "청구 기각의 판결(위 법원 2001가합13307호, 이하 '이 사건 확정 판결'이라 한다)을 선고하여, 위 판결이 2002. 2. 25. 그대로 확정된 사실",
-     "prop": "w.circumstance = some .lostFinal"
+     "src": "s10",
+     "quote": "이 사건 부동산의 소유권이전의무가 이행불능 상태에 빠질 경우에 발생할 매매 계약금 반환 및 위약금 지급 청구권을 피보전권리로 삼아 이 사건 가압류를 신청한 사실",
+     "prop": "w.securedOnEvent = true"
     },
     {
      "name": "f3",
-     "src": "s6",
-     "quote": "채권(1996. 10. 23. 자 양도 약정이 유효함을 전제로 하는 양도대금채권 및 민사 조정의 성립을 전제로 하는 합의금 기타 일체의 금전채권)의 가압류를 신청하였고, 위 법원은 그 다음날 이를 인용하는 결정",
-     "prop": "w.measure = some .attachment"
-    },
-    {
-     "name": "f4",
-     "src": "s6",
-     "quote": "채권(1996. 10. 23. 자 양도 약정이 유효함을 전제로 하는 양도대금채권 및 민사 조정의 성립을 전제로 하는 합의금 기타 일체의 금전채권)의 가압류를 신청하였고, 위 법원은 그 다음날 이를 인용하는 결정",
-     "prop": "w.form = some .decision"
+     "src": "s10",
+     "quote": "이 사건 확정 판결이 이 사건 매매 계약의 체결 사실 자체는 인정하면서도, 그에 따른 신청인의 소유권이전등기의무가 아직 이행 불능 상태에 빠졌다고는 볼 수 없다는 이유를 들어, 이행 불능을 전제로 이 사건 매매 계약에 따라 교부된 계약금의 배액 상환을 구하는 피신청인의 청구를 기각하는 취지인 사실",
+     "prop": "w.circumstance = some (.lostFinalFor true true)"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[순환] 본안 패소가 장래 청구권의 발생이 아직 확정되지 않았다는 이유뿐인지(notYetAccrued)가 원심과 대법원의 결론을 가른 점이라 s10의 판단을 전제로 받지 않았다. 매매계약이 유효하게 존속해 이행이 아직 불가능하지 않다는 기각 이유(s6)를 옮길 어휘가 없다.",
-   "model": "ground := some .changed\ncircumstance := some .lostFinal\nmeasure := some .attachment\nform := some .decision",
-   "note": "파기환송이나 대법원이 확정판결만으로 사정변경이 있었다고 보아서는 안 된다고 했으므로 keep으로 적었다. 환송 뒤 다른 사정이 새로 인정될 수 있는지는 별개다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "future_claim_reason"
+   ],
+   "status": "proved",
+   "model": "ground := some .changed\nsecuredOnEvent := true\ncircumstance := some (.lostFinalFor true true)",
+   "note": "확정판결의 기각 이유를 판결 내용 그대로 옮기고, 장래 청구권에 관한 판결에 해당한다는 판단(s10 끝)은 전제로 받지 않았다. 법리(s9)는 이 판결이 세웠다. 파기환송이나 대법원이 확정판결만으로 사정변경이 있었다고 보아서는 안 된다고 했으므로 keep으로 적었다. 환송 뒤 다른 사정이 새로 인정될 수 있는지는 별개다.",
+   "same_case_doctrine": [
+    "future_claim_reason"
+   ],
+   "goal": "¬ CancelGround w",
+   "proof": "intro h\nsimp only [CancelGround, hf.f1, Changed, hf.f3] at h\nexact h (by simp [hf.f2])"
   }
  ]
 }

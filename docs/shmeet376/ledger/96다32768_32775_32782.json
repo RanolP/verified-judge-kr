@@ -188,7 +188,7 @@
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "OmissionHarmless w",
-   "proof": "exact ⟨hf.f5, hf.f3, Or.inl hf.f4⟩"
+   "proof": "exact ⟨hf.f5, hf.f3, hf.f4⟩"
   },
   {
    "id": "96다32768_32775_32782-2",

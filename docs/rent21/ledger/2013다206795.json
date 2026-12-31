@@ -153,7 +153,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "구 임시조치법에 따라 스스로 개발한 택지의 택지비가 실제 조성원가인지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "land_cost",
    "conclusion": {
     "src": "s16",
     "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
@@ -164,15 +164,25 @@
      "src": "s17",
      "quote": "임대사업자인 피고가 스스로 택지를 개발하여 공공건설임대주택을 건설한 이 사건",
      "prop": "w.publicBuilt = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s15",
+     "quote": "구 임시조치법을 근거 법률로 하여 공공기관인 피고가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우",
+     "prop": "w.land = some (.selfDeveloped .slumImprovement)",
+     "note": "원심이 \"이 사건과 같이\"라고 적은 부분. 대법원이 s16·s17에서 받아들였다."
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean \"다루지 않는 것\"). 법원의 결론은 택지비가 공고한 추정 택지비가 아니라 실제 지출한 조성원가라는 것이다(s15의 원심 판단을 수긍).",
-   "doctrines_used": [],
-   "model": "publicBuilt := some true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "doctrines_used": [
+    "land_self_no_price"
+   ],
+   "model": "publicBuilt := some true\nland := some (.selfDeveloped .slumImprovement)",
+   "same_case_doctrine": [],
+   "goal": "LandCostIs w .actualDevCost",
+   "proof": "exact ⟨hf.f1, Or.inr ⟨.slumImprovement, hf.f2, Or.inr ⟨by simp [LandAct.HasSupplyPrice], rfl⟩⟩⟩",
+   "note": "같은 법률의 사건인 2013다202601·2014다225793이 말한 법리로 증명했다."
   }
  ]
 }

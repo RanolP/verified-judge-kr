@@ -22,8 +22,34 @@ namespace I1
 법원의 결론: 제재·처분의 사유(위반)가 있다
 [s27] 원문: "간호사인 피고인들의 행위가 전체적으로 의사 등이 하여야 하는 사망의 진단에 해당한다고 보아 피고인들을 유죄로 인정한 조치는 정당하다"
 
-**미증명** (rule_gap): 순환: 간호사들이 의사의 입회 없이 사망의 징후를 확인하고 사망진단서를 발급한 행위가 무면허 의료행위(제27조 제1항)인지가 다투어졌다. 규칙에는 사망의 진단이 의사가 직접 대면하여 해야 하는 의료행위이고 간호사는 할 수 없다는 법리(s15)가 없고, 의료인(간호사)에게 면허 밖 행위를 하게 한 경우를 Delegated가 다루지 않는다. 의료행위인지는 평가 술어(medicalAct·beyondLicense)로만 받을 수 있다. 의사가 시켰다는 사실은 판결 이유에 직접 적혀 있지 않아 옮기지 않았다.
+이 판결이 스스로 세운 법리로 증명함: death_diagnosis
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s26] 원문: "환자의 사망의 징후를 확인하고" -/
+  f1 : w.nurseCheckedDeath = some true
+  /-- [s26] 원문: "이를 바탕으로 환자의 유족들에게 사망진단서 등을 작성·발급한 행위" -/
+  f2 : w.nurseIssuedDeathCert = some true
+  /-- [s26] 원문: "의사인 피고인 1이 입회하지 아니한 채" -/
+  f3 : w.doctorPresent = some false
+
+theorem holding (w : World) (hf : Findings w) : NurseDeathDx w := by
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    nurseCheckedDeath := some true
+    nurseIssuedDeathCert := some true
+    doctorPresent := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

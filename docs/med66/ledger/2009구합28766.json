@@ -645,15 +645,27 @@
      "quote": "의료법 제66조 제1항 제8호",
      "prop": "w.ground = some .other",
      "note": "당시 제8호는 \"그 밖에 이 법 또는 이 법에 따른 명령을 위반한 때\"다(s38). 처분서의 \"제3호\"는 법원이 오기로 보았다(s17)"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "초음파사진을 보존하지 아니하였다고 하여",
+     "prop": "w.recordKind = some .ultrasound",
+     "note": "처분이 보존하지 않았다고 든 기록이 초음파사진이라는 것만 옮겼다. 보존하지 않았다는 사실은 처분사유로 적혀 있어 옮기지 않았다(결론에 필요 없다)"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 초음파 사진이 시행규칙 제15조 제1항의 보존 대상인지가 다투어졌고, ¬ otherBreach를 전제로 받으면 법원의 결론을 그대로 받는 것이다. 진료기록 보존의무(제22조 제2항)와 그 목록이 한정적 열거라는 법리는 규칙에 없다.",
-   "model": "dispDate := some 20090714\nground := some .other",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "retention_exhaustive"
+   ],
+   "status": "proved",
+   "model": "dispDate := some 20090714\nground := some .other\nrecordKind := some .ultrasound",
+   "same_case_doctrine": [
+    "retention_exhaustive"
+   ],
+   "goal": "¬ RetentionBreach w",
+   "proof": "rintro ⟨_, k, hk, h⟩\nrw [hf.f3] at hk\ncases hk\nrcases h with h | ⟨h, _⟩\n· exact h\n· exact absurd (h _ hf.f1) (by decide)",
+   "note": "처분이 든 위반(진료기록 보존의무)이 없다는 것까지 증명했다. 목록이 한정적 열거라는 법리는 이 판결 자신의 것이다. 방사선사진에 준용할 수 없다는 판단(s108-s110)은 한정적 열거에서 따라 나오는 것으로 보았다."
   }
  ]
 }

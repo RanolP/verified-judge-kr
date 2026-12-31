@@ -18,8 +18,7 @@
    "BondIssuerLentToRelated w",
    "InheritanceNotDoubleTaxed w",
    "FalseSupplierNotDeductible w",
-   "CoOwnerIncomeByShare w",
-   "SimpleExchangeNoPriceCap w"
+   "CoOwnerIncomeByShare w"
   ],
   "unlawful": [
    "BonusShareNotDeemedGift w",
@@ -44,8 +43,7 @@
   "BondIssuerLentToRelated w",
   "JointBusinessTaxedByShare w",
   "InheritanceNotDoubleTaxed w",
-  "CoOwnerIncomeByShare w",
-  "SimpleExchangeNoPriceCap w"
+  "CoOwnerIncomeByShare w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(또는 과세관청의 처리)이 적법하다",
@@ -87,8 +85,7 @@
   "InheritanceNotDoubleTaxed",
   "FalseSupplierNotDeductible",
   "coOwnerIncomePct",
-  "CoOwnerIncomeByShare",
-  "SimpleExchangeNoPriceCap"
+  "CoOwnerIncomeByShare"
  ],
  "doctrines": {
   "control": {
@@ -234,13 +231,6 @@
    "text": "자산의 공유자는 지분의 비율에 따라 각자 소득금액을 계산한다(구 소득세법 §56). 양도소득에도 적용된다",
    "sources": [
     "82누22"
-   ]
-  },
-  "simple_exchange": {
-   "text": "시가감정과 차액 정산을 수반하지 않은 단순한 교환은 실지양도가액을 확인할 수 없다",
-   "sources": [
-    "98두19841",
-    "94누6840"
    ]
   }
  },

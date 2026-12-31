@@ -225,7 +225,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "전용면적 85㎡ 초과 주택의 분양전환에 감정평가법인 선정·이의절차 규정이 적용되는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "no_appraisal",
    "conclusion": {
     "src": "s29",
     "quote": "구 「공공주택 특별법」 제50조의3 제3항 및 구 「공공주택 특별법 시행령」 제56조 제1항, 제4항, 제5항, 제6항이 적용되지 않는다고 판단하였다"
@@ -246,11 +246,17 @@
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 85㎡ 초과 주택에 감정평가법인 선정과 이의절차 규정이 적용되지 않는다고 결론을 냈다. 규칙에는 가격 상한만 있고 감정평가 절차가 없다.",
-   "model": "over85 := some true\npublicBuilt := some true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "publicBuilt := some true\nover85 := some true",
+   "same_case_doctrine": [
+    "large_no_appraisal"
+   ],
+   "goal": "w.over85 = some true ∧ ¬ AppraisalProcedure w",
+   "proof": "refine ⟨hf.f1, ?_⟩\nrintro ⟨-, -, h⟩\nsimp [hf.f1] at h",
+   "doctrines_used": [
+    "large_no_appraisal"
+   ],
+   "note": "이 판결이 스스로 세운 법리(s10·s28) 하나에 기댄 증명이다. 시행령 제56조 제7항의 괄호는 산정기준만 뺀다."
   }
  ]
 }

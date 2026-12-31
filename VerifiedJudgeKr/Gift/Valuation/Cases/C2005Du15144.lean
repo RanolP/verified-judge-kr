@@ -35,7 +35,8 @@ structure Findings (w : World) : Prop where
   f4 : w.convertedCost = true
 
 theorem holding (w : World) (hf : Findings w) : ConvertedCostBarred w := by
-  exact ⟨hf.f2, hf.f4, Or.inl ⟨by simp [NewLaw, hf.f1], hf.f3⟩⟩
+  have hn : NewLaw w := by simp [NewLaw, hf.f1]
+  exact ⟨hn, hf.f2, hf.f4, Or.inl ⟨hn, hf.f3⟩⟩
 
 #assert_no_extra_axioms holding
 

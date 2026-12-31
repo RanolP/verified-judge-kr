@@ -83,42 +83,31 @@ namespace I3
 
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s26] 원문: "이용허락의 범위를 벗어난 것으로 판단한 것은 정당하고"
+
+**미증명** (rule_gap): 인터넷 사이트에서의 이용이 1998. 5. 15.자 이용허락의 범위 밖인지가 다툼이고, 이는 처분문서 해석이다([s26]). 원심은 허락이 "노래반주기 전체"에 대한 것이라고 인정했지만([a38]) 인터넷 이용을 뺀다는 문언은 적지 않았고, 노래반주기에서의 이용을 넘어서는 새로운 이용이라는 평가로 결론을 냈다([a78]). 범위가 명백하지 않으면 여러 사정을 종합해 해석하므로([a40]) 매체가 다르면 곧 범위 밖이라는 일반 규칙은 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2004. 4. 6.자로 해지되었다" -/
   f1 : w.trustTerminated
   /-- [s28] 원문: "인터넷 사이트의 음악서비스에 제공하면서" -/
   f2 : w.postedOnline
-  /-- [원심 서울고등법원 2011-10-27 선고 2011나6870 · a38] 원문: "이 사건 음악저작물에 관하여 ‘노래반주기 전체’에 대하여 ‘정액제’로 포괄적 이용허락을 한 사실"
-  상급심이 수긍함: [s26] "1998. 5. 15.자 이용허락의 범위를 벗어난 것으로 판단한 것은 정당하고" -/
-  f3 : w.licensedMedium = some .karaokeMachine
-  /-- [s26] 원문: "피고 금영의 인터넷 사이트상 이 사건 음악저작물 이용행위" -/
-  f4 : w.usedMedium = some .internetSite
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .interactiveTransmission := by
-  exact ⟨.undisputed ha.a1, .reverted hf.f1, .posted hf.f2,
-    .outsideMedium .karaokeMachine .internetSite hf.f3 hf.f4 (by decide)⟩
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     trustTerminated := True
     postedOnline := True
-    licensedMedium := some .karaokeMachine
-    usedMedium := some .internetSite
     workUndisputed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

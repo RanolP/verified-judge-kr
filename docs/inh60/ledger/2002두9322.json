@@ -132,12 +132,15 @@
    "assessments": [],
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nasset := .unlistedShare\nsubsidiaryPermille := some 1000",
-   "note": "s8·s9는 배우자 상속공제에 관한 것으로 이 쟁점과 관계없다. 구 상속세법 시행령 제5조 제6항 제1호 (아)목의 문언은 s11이 옮긴 것이다.",
-   "same_case_doctrine": [],
+   "note": "s8·s9는 배우자 상속공제에 관한 것으로 이 쟁점과 관계없다. 구 상속세법 시행령 제5조 제6항 제1호 (아)목의 문언은 s11이 옮긴 것이다. (검토) 100분의 10을 넘으면 (다)목의 산식에 따르고 그때 다른 법인의 영업권도 넣는다는 것은 (아)목의 반대해석으로 이 판결에만 있는 말이다. 91누13205는 발행법인 자신의 영업권에 관한 판결이다.",
+   "same_case_doctrine": [
+    "subsidiary_over_ten_percent"
+   ],
    "goal": "SubsidiaryGoodwillCounts w",
    "proof": "exact ⟨by simp [OldLaw, hf.f1], hf.f3, _, hf.f4, by decide⟩",
    "doctrines_used": [
-    "goodwill_in_net_asset"
+    "goodwill_in_net_asset",
+    "subsidiary_over_ten_percent"
    ]
   }
  ]

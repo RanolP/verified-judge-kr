@@ -172,8 +172,20 @@
     {
      "name": "f1",
      "src": "s18",
+     "quote": "재평가적립금을 자본전입하면서 무상으로 교부한 엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고",
+     "prop": "w.revaluationBonusShare = true"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
      "quote": "1995. 1. 1. 자산재평가법에 의하여 이를 57억 9천만 원으로 재평가한 사실",
-     "prop": "w.bookValue = some 5790000000"
+     "prop": "w.shareRevaluedTo = some 5790000000"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3 제2항 제1호",
+     "prop": "w.lawBefore = some 5581"
     }
    ],
    "assessments": [
@@ -188,12 +200,15 @@
     "src": "s20",
     "quote": "제18조의3 제2항 제1호에서 정한 ‘다른 법인의 주식’에 해당한다"
    },
-   "status": "unproved",
-   "model": "bookValue := some 5790000000\nbeneficialOwner := True",
-   "note": "당초 장부가액 0인 무상주의 재평가차액이 장부가액이 된다는 판단(s17, s20)에 따라 재평가액을 장부가액으로 옮겼다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 재평가한 무상주에 장부가액이 있는지인데 bookValue := 재평가액이 그 판단 자체다(결론이 필드 값에 숨음). 재평가차액을 장부가액으로 보는 자산재평가 규칙이 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "revaluationBonusShare := true\nshareRevaluedTo := some 5790000000\nbeneficialOwner := True\nlawBefore := some 5581",
+   "note": "다툰 점(재평가한 무상주에 장부가액이 있는가)을 재평가 사실과 익금 규정에서 끌었다. 시행령이 빼는 주식인지, 차입금 과다 법인인지는 목표에 없다.",
+   "same_case_doctrine": [],
+   "goal": "CountedRevaluedShare w",
+   "proof": "exact ⟨ha.a1, ⟨hf.f1, 5790000000, hf.f2, by decide⟩, Or.inl (Or.inr ⟨5581, hf.f3, by decide⟩)⟩",
+   "doctrines_used": [
+    "book_value_income"
+   ]
   }
  ]
 }

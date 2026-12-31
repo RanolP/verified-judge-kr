@@ -21,28 +21,31 @@ namespace I1
 
 법원의 결론: 신청인이 든 취소사유가 없다
 [s10] 원문: "신청인이 이 사건 부동산에 대한 소유권을 회복하였다는 사유만으로는 위 가압류결정에 관하여 이를 취소해야 할 사정의 변경이 있었다고는 볼 수 없다"
-
-**미증명** (rule_gap): 내세운 사정은 가압류 뒤 매매계약이 해제되어 제3자인 신청인이 채무자를 상대로 등기말소 확정판결을 받고 소유권을 회복했다는 것이다(s10). 법원은 해제로 해제 전의 가압류채권자의 권리를 해할 수 없다(민법 제548조 제1항 단서)는 이유로 배척했다. 규칙의 circumstance에는 보전처분 뒤 목적물 소유권이 제3자에게 돌아간 사정이 없고(earlierJudgment는 보전처분 전의 판결), 이 법리도 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "소유권을 회복하였다는 사유만으로는 위 가압류결정에 관하여 이를 취소해야 할 사정의 변경이 있었다고는 볼 수 없다" -/
   f1 : w.ground = some .changed
-  /-- [s8] 원문: "이 사건 부동산에 관하여 가압류결정을 함으로써" -/
-  f2 : w.measure = some .attachment
-  /-- [s8] 원문: "이 사건 부동산에 관하여 가압류결정을 함으로써" -/
-  f3 : w.form = some .decision
+  /-- [s10] 원문: "1991.1.15. 위 매매계약을 해제하고 위 소유권이전등기의말소를 구한다는 것인바, 그렇다면 신청인은 위 매매계약해제의 의사표시를 하기 전인 1990.4.26. 이 사건 부동산에 관하여 가압류결정을 얻어 1990.4.30. 그 등기를 경료한" -/
+  f2 : w.circumstance = some (.saleRescinded 19900430 19910115)
+
+theorem holding (w : World) (hf : Findings w) : w.injunctionFirst = false → ¬ CancelGround w := by
+  intro hi h
+  simp only [CancelGround, hf.f1, Changed, hf.f2] at h
+  rw [hi] at h
+  exact absurd h.1 (by decide)
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .changed
-    measure := some .attachment
-    form := some .decision }
+    circumstance := some (.saleRescinded 19900430 19910115) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

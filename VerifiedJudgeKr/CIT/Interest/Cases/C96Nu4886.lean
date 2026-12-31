@@ -22,27 +22,30 @@ namespace I1
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s10] 원문: "비업무용 부동산에 해당하지 아니한다고 판단하였는바, 원심의 위와 같은 판단은 앞서 본 법리에 비추어 정당하다"
 
-**미증명** (rule_gap): '의무적으로 확보하지 않으면 안 되는 범위'라는 법원의 결론을 mandatoryHolding으로, 그 문장의 일부를 noMinimumAreaRule = false로 받아야 성립한다(순환). 인가 조건에 따른 의무 보유를 끌어내는 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: permit_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "허가 등의 기준으로 정한 바에 따라" -/
-  f1 : w.noMinimumAreaRule = false
+  /-- [s10] 원문: "이 사건 토지들을 1개월 내에 매수할 것을 조건으로 한 입지지정 및 입주계약 통보를 받고, 그에 따라" -/
+  f1 : w.permitConditionLand = true
+  /-- [m1] 원문: "구 법인세법(1990. 12. 31. 법률 제4282호로 개정되기 전의 것)" -/
+  f2 : w.lawBefore = some 4282
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "의무적으로 확보하지 아니하면 안 되는 범위 내의 토지라고 봄이 상당" -/
-  a1 : w.mandatoryHolding
+theorem holding (w : World) (hf : Findings w) : ¬ RealtyTargetExceptPermit w := by
+  intro h
+  exact h.2 ⟨hf.f1, Or.inr ⟨4282, hf.f2, by decide⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    noMinimumAreaRule := false
-    mandatoryHolding := True }
+    permitConditionLand := true
+    lawBefore := some 4282 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

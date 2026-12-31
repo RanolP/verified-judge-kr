@@ -148,7 +148,7 @@
     "pay_floor"
    ],
    "goal": "PayFloor w",
-   "proof": "exact ⟨Or.inl hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f3, hf.f4⟩"
   }
  ]
 }

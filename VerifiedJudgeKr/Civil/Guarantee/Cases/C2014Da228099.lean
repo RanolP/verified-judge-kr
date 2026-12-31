@@ -22,8 +22,31 @@ namespace I1
 법원의 결론: 주채무의 감소가 보증채무에 미치지 않는다
 [s11] 원문: "원심이 중재판정과 달리 피고의 보증채무를 감축하지 아니하고"
 
-**미증명** (rule_gap): 법원은 채권자와 주채무자 사이의 판결·중재판정의 기판력이 보증인에게 미치지 않는다는 법리로 결론을 냈다. 규칙에는 기판력의 법리가 없고, 재판으로 감축된 경우를 담는 감면 원인(Cut)도 없다. 중재판정으로 감축되었다는 것도 이 판결에는 주장으로만 나온다.
+이 판결이 스스로 세운 법리로 증명함: ruling_not_bind
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "원고와 소외 회사 사이의 중재판정" -/
+  f1 : w.ruling = some .creditorDebtor
+
+theorem holding (w : World) (hf : Findings w) : ¬ RulingBinds w := by
+  intro h
+  unfold RulingBinds at h
+  rw [hf.f1] at h
+  cases h
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    ruling := some .creditorDebtor }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

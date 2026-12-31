@@ -30,7 +30,7 @@
    "Perfected w ∧ CancelCured w",
    "CancelCured w",
    "ViaRequisites w",
-   "Perfected w ∧ KeptBySublet w",
+   "KeptBySublet w",
    "RescissionSafe w",
    "CoTenantPerfected w",
    "CorpPerfected w",
@@ -50,7 +50,8 @@
    "OppBarred w ∧ PriBarred w",
    "LandBar w",
    "IncreaseBar w",
-   "NotTransferee w"
+   "NotTransferee w",
+   "NoResidual w"
   ],
   "undetermined": []
  },
@@ -74,11 +75,12 @@
   "Perfected w ∧ CancelCured w",
   "CancelCured w",
   "ViaRequisites w",
-  "Perfected w ∧ KeptBySublet w",
+  "KeptBySublet w",
   "RescissionSafe w",
   "CoTenantPerfected w",
   "CorpPerfected w",
-  "RehabSurvive w"
+  "RehabSurvive w",
+  "NoResidual w"
  ],
  "conclusion_ko": {
   "lawful": "임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다",
@@ -99,7 +101,8 @@
   "againstWill",
   "denialBarred",
   "buyerReliedOnDemand",
-  "securityMayLet"
+  "securityMayLet",
+  "payable"
  ],
  "rule_predicates": [
   "Housing",
@@ -286,9 +289,7 @@
   "full_payment_no_residual": {
    "text": "우선변제권을 선택해 보증금 전액에 관해 배당요구를 했고 순위에 따라 전액을 배당받을 수 있으면 매수인에게 보증금 반환 때까지 임대차의 존속을 주장할 수 없다(배당표가 확정될 때까지는 임차권이 소멸하지 않는다)",
    "sources": [
-    "97다11195",
-    "96다53628",
-    "2003다23885"
+    "97다11195"
    ]
   },
   "residual_opposable": {
@@ -332,7 +333,7 @@
    ]
   },
   "owner_extinguishes": {
-   "text": "임차인(제3조 제2항의 입주자 포함)이 임차주택의 소유권이전등기를 마치면 그 주민등록은 임대차의 공시방법이 될 수 없고 대항력은 소유권 취득 시에 소멸한다",
+   "text": "대항력을 갖춘 임차인(제3조 제2항의 입주자 포함)이 그 뒤 임차주택의 소유권이전등기를 마치면 그 주민등록은 임대차의 공시방법이 될 수 없고 대항력은 소유권 취득 시에 소멸한다(우선변제권도 잃는다)",
    "sources": [
     "2025다213466",
     "2025다210305"
@@ -404,7 +405,8 @@
    "text": "임차주택의 양수인은 주택을 임대할 권리나 이를 수반하는 권리를 종국적·확정적으로 이전받는 사람이고, 매매·증여·경매·상속·공용징수로 소유권을 취득한 사람이 여기에 든다",
    "sources": [
     "93다4083",
-    "2000다70460"
+    "2000다70460",
+    "2016다255361"
    ]
   },
   "trustee_full_owner": {

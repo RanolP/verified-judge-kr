@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LessorSucceeds w := by
   obtain ⟨r, hr, he⟩ := ha.a1
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, hr, he⟩
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.trust, hf.f5, by decide⟩, r, by simp [hf.f5, hr], he⟩
 
 #assert_no_extra_axioms holding
 

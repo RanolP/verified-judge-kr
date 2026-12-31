@@ -199,7 +199,7 @@
     }
    ],
    "goal": "PriorAppraisalServes w",
-   "proof": "obtain ⟨e, he, hk, ho, hd⟩ := hf.f5\nrefine ⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, ?_, hf.f4, e, he, hk, ho, ⟨_, hd, by rw [hf.f3]; decide⟩, ha.a1 e he hd⟩\ncases hf.f6 with\n| inl h => exact Or.inl h\n| inr h => exact Or.inr (Or.inl h)",
+   "proof": "obtain ⟨e, he, hk, ho, hd⟩ := hf.f5\nrefine ⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, ?_, hf.f4, e, he, hk, ho, ⟨_, hd, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩, ha.a1 e he hd⟩\ncases hf.f6 with\n| inl h => exact Or.inl h\n| inr h => exact Or.inr (Or.inl h)",
    "doctrines_used": [
     "rising_market_appraisal"
    ]

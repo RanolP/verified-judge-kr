@@ -22,37 +22,8 @@ namespace I1
 법원의 결론: 저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)
 [s36] 원문: "이 사건 논문 중 소외 1의 선행 저술을 출처표시 없이 인용한 부분에는 표절이 성립하고, 소외 1이 이에 동의하였더라도 표절의 성립에 영향이 없으며, 설령 이 사건 논문에 인용된 소외 1의 저서가 원고와 소외 1의 공저이더라도 그 인용된 부분과 정도에 비추어 표절의 성립에 영향이 없다."
 
-이 판결이 스스로 세운 법리로 증명함: plagiarism_uncited
+**미증명** (rule_gap): 본문에 출처표시 없이 인용해 구별하기 어려운 부분이 상당하면 표절이라는 일반론([s12])은 "특별한 사정이 없는 한" 인식과 의사가 추단된다는 추정이다. 이 법원은 원고와 소외 1의 관계 등을 더 종합해 추단했고([s35]), 특별한 사정이 없다는 구절이 없다. 남는 전제인 "구별하기 어려운 부분이 상당한 정도"([s34])도 원심과 갈린 평가의 핵심이다. 해고사유 해당을 다루는 규칙도 없다.
 -/
-
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
-  /-- [s28] 원문: "본문에서는 소외 1의 저서 4권을 출처표시 없이 인용하였고" -/
-  f1 : w.othersTextUncitedInBody
-  /-- [s27] 원문: "‘표절’을 ‘타인의 아이디어, 연구내용·결과 등을 정당한 승인 또는 인용 없이 도용하는 행위’로 규정하고 있었고" -/
-  f2 : w.guidelineThenBannedUncitedUse
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s34] 원문: "원고의 저술과 소외 1의 저술을 구별하기 어려운 부분이 상당한 정도에 이른다" -/
-  a1 : w.indistinguishablePartSubstantial
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Plagiarism w := by
-  exact .uncitedInBody hf.f1 ha.a1 hf.f2
-
-#assert_no_extra_axioms holding
-
-/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
-def model : World :=
-  { World.base with
-    othersTextUncitedInBody := True
-    guidelineThenBannedUncitedUse := True
-    indistinguishablePartSubstantial := True }
-
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
-
-#assert_no_extra_axioms consistent
 
 end I1
 

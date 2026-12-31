@@ -25,7 +25,8 @@
   "desig_ok": [
    "DesignationReqMet w",
    "ConsentOk w",
-   "ShareOk w"
+   "ShareOk w",
+   "RatioNotRequired w"
   ],
   "desig_defect": [
    "DesignationDefect w"
@@ -38,23 +39,31 @@
    "Designated w"
   ],
   "implementer_no": [
-   "¬ Implementer w"
+   "¬ Implementer w",
+   "StatusMovedAway w",
+   "¬ StatusByBasis w"
   ],
   "plan_unlawful": [
-   "PlanUnlawful w"
+   "PlanUnlawful w",
+   "UnlawfulUnlessSpecial w"
   ],
   "plan_void": [
    "PlanVoid w"
   ],
   "plan_not_void": [
-   "¬ PlanVoid w"
+   "¬ PlanVoid w",
+   "OmissionOnlyVoidable w"
   ],
   "defect_not_carried": [
-   "¬ DefectCarries w"
+   "¬ DefectCarries w",
+   "SportsClauseApplies w"
   ],
   "taking_ok": [
    "TakingReqMet w ∧ ¬ TakingBarred w",
-   "TakingReqMet w"
+   "TakingReqMet w",
+   "PlanByOffice w",
+   "PartTakingAllowed w",
+   "TimelyByRenewal w"
   ],
   "taking_barred": [
    "TakingBarred w"
@@ -73,7 +82,10 @@
   "plan_expired": [
    "PlanExpired w"
   ],
-  "plan_lawful": [],
+  "plan_lawful": [
+   "RoadEiaNotDue w",
+   "ApproverCompetent w"
+  ],
   "desig_not_void": [
    "¬ DesignationVoid w"
   ]
@@ -86,14 +98,24 @@
   "TakingReqMet w",
   "InPermitScope w",
   "Unpermitted w",
-  "Designated w"
+  "Designated w",
+  "StatusMovedAway w",
+  "¬ StatusByBasis w",
+  "UnlawfulUnlessSpecial w",
+  "SportsClauseApplies w",
+  "RoadEiaNotDue w",
+  "ApproverCompetent w",
+  "PlanByOffice w",
+  "PartTakingAllowed w",
+  "TimelyByRenewal w",
+  "OmissionOnlyVoidable w"
  ],
  "conclusion_ko": {
   "lapse_yes": "도시계획시설결정이 효력을 잃었다",
   "lapse_no": "도시계획시설결정이 효력을 잃지 않았다",
   "purchase_yes": "매수를 청구할 수 있다(또는 거부 뒤 허가를 받아 건축할 수 있는 상태다)",
   "purchase_no": "매수를 청구할 수 없다",
-  "desig_ok": "시행자 지정의 소유·동의 요건을 갖췄다",
+  "desig_ok": "시행자 지정의 소유·동의 요건을 갖췄다(또는 그 요건을 묻지 않는다)",
   "desig_defect": "시행자 지정의 소유·동의 요건을 갖추지 못했다",
   "desig_void": "시행자 지정 처분이 당연무효다",
   "implementer_yes": "도시계획시설사업의 시행자다",
@@ -129,7 +151,8 @@
   "reapprovalMeets",
   "oldActCovered",
   "hardToRestore",
-  "farmingProper"
+  "farmingProper",
+  "golfSpecial"
  ],
  "rule_predicates": [
   "addYears",
@@ -176,7 +199,20 @@
   "Grandfathered",
   "JudgmentSplit",
   "PermitExempt",
-  "Unpermitted"
+  "Unpermitted",
+  "RatioNotRequired",
+  "StatusMovedAway",
+  "StatusByBasis",
+  "RoadKindMissing",
+  "MembersGolfUnfit",
+  "UnlawfulUnlessSpecial",
+  "SportsClauseApplies",
+  "RoadEiaNotDue",
+  "ApproverCompetent",
+  "PlanByOffice",
+  "PartTakingAllowed",
+  "OmissionOnlyVoidable",
+  "TimelyByRenewal"
  ],
  "doctrines": {
   "duty_fixed": {
@@ -293,6 +329,83 @@
    "sources": [
     "92누15949",
     "96누7519"
+   ]
+  },
+  "void_judgment": {
+   "text": "시행자 지정이 무효임을 확인하는 판결이 확정되면 그 지정은 당사자 아닌 사람에 대한 관계에서도 무효다(행정소송법 제38조 제1항, 제29조 제1항)",
+   "sources": [
+    "2020다280890"
+   ]
+  },
+  "free_reversion_road": {
+   "text": "도로처럼 관리청에 무상귀속되는 공공시설을 설치하려는 자에게는 소유·동의 요건을 묻지 않는다(국토계획법 제2조 제13호, 제65조, 제99조, 시행령 제96조 제4항 제3호)",
+   "sources": [
+    "2016두38792"
+   ]
+  },
+  "status_moves_by_redesignation": {
+   "text": "시행자 지정은 특정인에게 시행 권한을 주는 처분이고 시행자 지위는 변경지정과 그 고시로 이전된다",
+   "sources": [
+    "2024두49933"
+   ]
+  },
+  "deemed_status_not_inherited": {
+   "text": "지구계획 승인으로 의제된 시행자 지정·실시계획인가의 효력은 승인을 받은 시행자에게만 미치고 부지를 분양받은 자에게 승계되지 않는다",
+   "sources": [
+    "2015두39590"
+   ]
+  },
+  "road_kind_first": {
+   "text": "1971년 전부개정 뒤의 도시계획법에서 도로의 실시계획을 인가하려면 도로의 종류를 정한 시설결정이 앞서야 하고, 폭과 연장만 정한 결정으로는 부족하다",
+   "sources": [
+    "93누9927"
+   ]
+  },
+  "members_golf": {
+   "text": "골프장의 시설결정은 일반인의 이용에 제공하는 체육시설인 범위에서만 적법하고, 회원제 골프장은 달리 볼 특별한 사정이 없으면 여기에 들지 않는다",
+   "sources": [
+    "2012두12884",
+    "2012두15784"
+   ]
+  },
+  "sports_clause_interim": {
+   "text": "체육시설 정의조항은 헌법불합치결정이 정한 시한(2012. 12. 31.)까지 계속 적용되므로 그 전의 시설결정과 실시계획인가에 적용된다",
+   "sources": [
+    "2011두16124",
+    "2012두15784",
+    "2012두21796"
+   ]
+  },
+  "eia_by_plan_scale": {
+   "text": "도로 신설 사업이 환경영향평가 대상인지는 나누어 시행하더라도 인가받는 실시계획상의 규모로 정한다",
+   "sources": [
+    "2007두19317"
+   ]
+  },
+  "delegated_to_governor": {
+   "text": "옛 도시계획법에서 실시계획(변경)인가와 행정청 아닌 자의 시행허가 변경 권한은 단서의 예외를 빼고 시·도지사에게 위임돼 있다",
+   "sources": [
+    "93누24230",
+    "2003두9312"
+   ]
+  },
+  "governor_no_approval": {
+   "text": "시·도지사가 시행자이면 실시계획의 인가가 따로 필요 없다(옛 도시계획법 제61조 제2항, 국토계획법 제88조 제2항)",
+   "sources": [
+    "2005두9583"
+   ]
+  },
+  "part_taking": {
+   "text": "시행자는 실시계획인가·고시에 포함된 모든 토지를 수용할 의무를 지지 않는다",
+   "sources": [
+    "97누2191"
+   ]
+  },
+  "notice_omission": {
+   "text": "토지세목의 고시를 누락한 것은 취소사유에 지나지 않고 당연무효가 아니다. 소유자·관계인의 누락까지 같다고 본 것은 90누9971이다",
+   "sources": [
+    "87누1141",
+    "90누9971"
    ]
   }
  },

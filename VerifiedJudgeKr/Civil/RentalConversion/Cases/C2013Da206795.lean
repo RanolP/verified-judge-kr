@@ -47,24 +47,30 @@ namespace I2
 /-!
 ## 쟁점 2013다206795-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 분양전환가격의 택지비로 볼 금액은 그 기준에 따른 금액이다
 [s16] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
-
-**미증명** (rule_gap): 규칙은 택지비의 항목별 산정을 다루지 않는다(Rules.lean "다루지 않는 것"). 법원의 결론은 택지비가 공고한 추정 택지비가 아니라 실제 지출한 조성원가라는 것이다(s15의 원심 판단을 수긍).
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "임대사업자인 피고가 스스로 택지를 개발하여 공공건설임대주택을 건설한 이 사건" -/
   f1 : w.publicBuilt = some true
+  /-- [s15] 원문: "구 임시조치법을 근거 법률로 하여 공공기관인 피고가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우" -/
+  f2 : w.land = some (.selfDeveloped .slumImprovement)
+
+theorem holding (w : World) (hf : Findings w) : LandCostIs w .actualDevCost := by
+  exact ⟨hf.f1, Or.inr ⟨.slumImprovement, hf.f2, Or.inr ⟨by simp [LandAct.HasSupplyPrice], rfl⟩⟩⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicBuilt := some true }
+    publicBuilt := some true
+    land := some (.selfDeveloped .slumImprovement) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

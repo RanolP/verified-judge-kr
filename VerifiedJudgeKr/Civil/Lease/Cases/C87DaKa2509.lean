@@ -49,7 +49,7 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "판시 주택에 관하여 주택임대차보호법에 의한 대항력을 갖추고 있던 임차인인 소외 정현도" -/
   a2 : Perfected w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ KeptBySublet w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : KeptBySublet w := by
   obtain ⟨y, l, hy, hl, hle⟩ := hf.f6
   exact ⟨ha.a2, hf.f4, hf.f5, hf.f7, y, l, hy, hl, hle⟩
 

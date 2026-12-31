@@ -351,23 +351,62 @@
      "quote": "이 사건 각 부가가치세 납세의무 성립일인 1997. 12. 31. 및 1998. 6. 30. 현재",
      "prop": "w.accrualDate = 19971231 ∨ w.accrualDate = 19980630",
      "note": "세계 하나가 국세 하나를 나타내므로 두 성립일을 논리합으로 적었다."
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "소외 주식회사 삼신종합상사(이하 ‘소외 회사’라 한다)의 총발행주식 20,000주 중 원고가 7,000주(35%)",
+     "prop": "w.role = .shareholder"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "총발행주식 20,000주 중 원고가 7,000주(35%)",
+     "prop": "({ rel := .self, bp := 3500, status := .registered } : Holder) ∈ w.holders",
+     "note": "'각 소유하는 것으로 주주명부상 등재되어 있고'(s15)라서 보유 모습을 registered로 옮겼다. 문장이 s13~s15로 잘려 있다."
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "1이 6,000주(30%)",
+     "prop": "({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∈ w.holders",
+     "note": "'그의 처인 선정자'(s13 끝) 1. 등재 구절은 s15."
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "2가 7,000주(35%)를 각 소유하는 것으로 주주명부상 등재되어 있고",
+     "prop": "({ rel := .affinity 2, bp := 3500, status := .registered } : Holder) ∈ w.holders",
+     "note": "'그의 처남인 선정자'(s14 끝) 2. 처남(처의 형제)을 인척 2촌으로 옮겼다. 증명에는 쓰지 않는다."
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "비상장법인인 소외 주식회사 삼신종합상사",
+     "prop": "w.listing = .unlisted"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "law_at_accrual"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s28",
+     "quote": "달리 이를 인정할 증거가 없다는 이유로 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 조치는 옳다고 여겨지고",
+     "prop": "¬ w.nominal ({ rel := .self, bp := 3500, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .spouse, bp := 3000, status := .registered } : Holder) ∧ ¬ w.nominal ({ rel := .affinity 2, bp := 3500, status := .registered } : Holder)",
+     "note": "배척된 주장은 '원고등은 명목상의 주주에 불과할 뿐 실제 주주가 아니라는 취지'(s24)다. 명의만의 주주라는 사정은 명의자가 증명해야 하므로(register_proof) 그 주장의 배척을 ¬nominal로 옮겼다."
+    }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점의 결론은 책임의 한도(개정 국세기본법의 소유주식 비율 한도)가 적용된다는 것인데, 한도는 액수 문제라 규칙에 없다. 개정법(법률 제5579호 뒤)이 적용된다는 부분만 납부기한에서 부분 증명했다.",
-   "partial": {
-    "goal": "Y1999 w",
-    "proof": "simp only [Y1999, hf.f1]\nrefine ⟨by simp [hf.f2], ?_⟩\nrcases hf.f3 with h | h <;> simp [h]"
-   },
-   "model": "primaryDue := 19990715\naccrualDate := 19971231",
+   "doctrines_used": [
+    "law_at_accrual",
+    "register_proof"
+   ],
+   "status": "proved",
+   "model": "primaryDue := 19990715\naccrualDate := 19971231\nrole := .shareholder\nholders := [{ rel := .self, bp := 3500, status := .registered }, { rel := .spouse, bp := 3000, status := .registered }, { rel := .affinity 2, bp := 3500, status := .registered }]",
    "same_case_doctrine": [
     "law_at_accrual"
-   ]
+   ],
+   "goal": "ShareCapped w",
+   "proof": "have key : ∀ (l : List Holder) (a b : Holder), a ∈ l → b ∈ l → a ≠ b → [a, b].Sublist l ∨ [b, a].Sublist l := by\n  intro l a b hma hmb hne\n  obtain ⟨s, t, rfl⟩ := List.append_of_mem hma\n  rcases List.mem_append.mp hmb with h | h\n  · exact Or.inr ((List.singleton_sublist.mpr h).append (List.singleton_sublist.mpr (List.mem_cons_self a t)))\n  · rcases List.mem_cons.mp h with h | h\n    · exact absurd h.symm hne\n    · exact Or.inl (((List.singleton_sublist.mpr h).cons₂ a).trans (List.sublist_append_right s _))\nhave hT : ThresholdMet w 6500 := by\n  refine Or.inl ⟨?_, by decide⟩\n  simp only [Thr51, hf.f1]\n  rcases hf.f3 with h | h <;> simp [h]\nrefine ⟨by simp [CapLaw, hf.f1, hf.f2], Or.inl hf.f4, ?_⟩\nrcases key w.holders _ _ hf.f5 hf.f6 (by decide) with h | h\n· refine ⟨_, h, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n· refine ⟨_, h, ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self _ _), rfl⟩, ?_, hT⟩\n  intro x hx\n  simp at hx\n  rcases hx with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1.2.1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a1.1⟩, Or.inl trivial⟩",
+   "note": "주된 부가가치세의 납부기한이 1999. 7. 15.이므로 제2차 납세의무는 개정법 시행 후 성립하여 개정 국세기본법이 적용되고, 원고등의 책임은 각 소유주식 비율에 따른 금액으로 제한된다고 보아, 개정 전 법을 적용해 체납액 전부 책임을 인정한 원심을 파기환송하였다. 개정법이 적용된다는 결론(s34)은 받지 않고 납부기한에서 끌어냈다. 이 쟁점의 다툼은 적용 법률과 책임의 범위다. 명의만의 주주가 아니라는 판단(a1)은 쟁점 1·2에서 판단된 것을 받았다."
   }
  ]
 }

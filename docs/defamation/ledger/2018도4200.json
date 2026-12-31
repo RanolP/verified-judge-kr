@@ -208,10 +208,12 @@
     "rumor_check"
    ],
    "model": "reach := some .few\naskedToVerify := True\nsaidWhileAsking := True",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "rumor_check"
+   ],
    "goal": "¬ G307Fact w ∧ ¬ G307False w",
    "proof": "simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3]",
-   "note": "원심이 본 의도(자신도 입점비를 받아 유용하려 함)가 무엇이든 진위 확인을 위한 질문 과정에서 말한 것은 분명하다고 했다(s24). 고의 부정(s23)은 전제로 받지 않고 85도588의 법리로 끌어냈다. 공연성에 관한 s25의 판단은 쓰지 않았다."
+   "note": "원심이 본 의도(자신도 입점비를 받아 유용하려 함)가 무엇이든 진위 확인을 위한 질문 과정에서 말한 것은 분명하다고 했다(s24). 고의 부정(s23)은 전제로 받지 않고 이 판결 s7의 일반론(85도588 참조)으로 끌어냈다. 85도588은 소문 자체를 물은 사안이고 \"질문을 하는 과정에서\" 한 발언까지 말한 것은 이 판결이다. 공연성에 관한 s25의 판단은 쓰지 않았다."
   }
  ]
 }

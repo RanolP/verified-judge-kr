@@ -248,28 +248,15 @@
      "src": "s24",
      "quote": "이 사건 비상장주식의 상속개시일 당시의 가액을 법 시행령상의 보충적 평가방법에 의하여 평가하면서",
      "prop": "w.method = .supplementary"
-    },
-    {
-     "name": "f6",
-     "src": "s16",
-     "quote": "이 사건 토지를 제외한 나머지 소외회사의 자산만을 기준으로",
-     "prop": "w.corpOwnsItem = some true"
-    },
-    {
-     "name": "f7",
-     "src": "s11",
-     "quote": "생전 증여재산인 이 사건 토지를 포함한 소외회사의 순자산가액을 기준으로 이 사건 주식의 1주당 가액을 평가하는 한편",
-     "prop": "w.itemCounted = true"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20000928\nasset := .unlistedShare\nmethod := .supplementary\ncorpOwnsItem := some true\nitemCounted := true",
-   "note": "옛 값(lawful)과 같다. 시행령 제55조 제1항에 따라 순자산가액에 넣는다는 것까지다. 중복과세금지·실질과세 원칙에 어긋나지 않는다는 판단은 규칙에 없다. 토지가 사망 당시에도 소외회사의 자산이었다는 것은 s23이 가정형으로 적었고, 1999. 12. 29. 증여(s8)와 s16의 표현에서 옮겼다.",
-   "same_case_doctrine": [],
-   "goal": "NetAssetItemRight w",
-   "proof": "exact ⟨by simp [NewLaw, hf.f1], hf.f4, hf.f7, hf.f6⟩",
-   "doctrines_used": []
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툰 점은 상속세 과세가액에 가산한 생전 증여재산(토지)을 비상장주식 평가에서 법인의 순자산가액에 다시 넣는 것이 중복과세금지·실질과세 원칙에 어긋나는지다(s13-s16, s24). 이 원칙에 관한 규칙이 없고, 법원의 판단은 이 사건 적용 문장(s24)뿐이다. 법인의 자산이면 순자산가액에 넣는다는 시행령 제55조 제1항만으로는 다툰 점에 답하지 못한다. 토지가 사망 당시 소외회사의 자산이었다는 것도 \"자산이었다면\"(s23)이라는 가정형으로만 적혀 있다.",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20000928\nasset := .unlistedShare\nmethod := .supplementary",
+   "note": "옛 값(lawful)과 같다.",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -194,15 +194,30 @@
     "src": "s22",
     "quote": "대외적으로는 여전히 원고만이 이 사건 도시계획시설사업의 시행자일 뿐이다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s17",
+     "quote": "시행자를 김해시장에서 원고로 변경하여 지정하는 내용의 ‘김해도시계획시설(도로: 대1-2호선) 사업 사업시행자 변경지정’을 고시하였다",
+     "prop": "w.movedToOther = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s20",
+     "quote": "이 사건 도로계획시설사업의 시행자가 누구인지와는 관련이 없는 내용의 고시이고, 그 내용 자체에 사업시행자는 변경이 없음을 전제로 하고 있다",
+     "prop": "w.laterRedesignation = some false"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "",
-   "note": "도로 확·포장사업의 시행자가 누구인지(김해시장 쪽): 원고로 변경지정된 뒤에는 김해시장은 시행자가 아니다. 원심은 둘 다 시행자라고 보았다(s12).",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "순환: 김해시장이 스스로 시행하는 행정청인지가 다툰 점이고 s22는 그 결론이라 `selfExecuting = some false`로 받지 않았다. 다른 사람으로 변경지정되면 종전 시행자가 지위를 잃는다는 규칙이 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "status_moves_by_redesignation"
+   ],
+   "model": "movedToOther := some true\nlaterRedesignation := some false",
+   "note": "도로 확·포장사업의 시행자가 누구인지(김해시장 쪽): 원고로 변경지정된 뒤에는 김해시장은 시행자가 아니다. 원심은 둘 다 시행자라고 보았다(s12). 세계의 사람은 종전 시행자인 김해시장이다. 원고만이 시행자라는 결론(s22)은 받지 않았다. f2는 2011·2014·2016년 고시가 준공예정일 등을 바꾸는 내용이라는 사실(s20)이다. 사업비 부담 합의(s22)는 지정이 아니어서 적지 않았다.",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "StatusMovedAway w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩"
   }
  ]
 }

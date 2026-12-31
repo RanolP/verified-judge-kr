@@ -4,6 +4,7 @@ import VerifiedJudgeKr.CIT.Interest.Rules
 # 대법원 1992-02-25 선고 91누1950 (법인세등부과처분취소)
 
 원문: precedent-kr `세무/대법원/대법원_1992-02-25_91누1950.md` (sha256 `ced3bbb9228a36da…`).
+원심: 서울고등법원 1991-01-18 선고 90구11204, precedent-kr `세무/하급심/서울고등법원_1991-01-18_90구11204.md` (sha256 `4e9c55607efcf36f…`).
 문장 대장: `docs/cit28/ledger/91누1950.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -22,8 +23,44 @@ namespace I1
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s9] 원문: "같은 취지에서 나온 원심판단은 정당하고"
 
-**미증명** (rule_gap): "임대에 쓰이고 있는 건축물이 없는 토지"(구 규칙 제18조 제3항 제11호)의 요건 규칙이 없다(ground의 otherListed는 요건 규칙이 없어 ¬RealtyBody가 공허하게 성립하므로 쓰지 않는다). 원심(90구11204)을 읽었다: 원고가 부동산임대업 법인이고 대지를 임대했으며 임차인이 승낙을 받아 건물을 신축했다는 다툼 없는 사실(a7~a10)이 있다. World에는 건축물 유무를 담을 필드도 없다.
+이 판결이 스스로 세운 법리로 증명함: leased_land_building
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+structure Findings (w : World) : Prop where
+  /-- [원심 서울고등법원 1991-01-18 선고 90구11204 · a7] 원문: "이 사건 대지라고 한다)를 소외 조양물산 주식회사에게 임대한 사실"
+  상급심이 수긍함: [s9] "같은 취지에서 나온 원심판단은 정당하고" -/
+  f1 : w.landLeased = true
+  /-- [원심 서울고등법원 1991-01-18 선고 90구11204 · a7] 원문: "이 사건 대지상에 지하 3층 지상 12층의 철근콘크리트조 슬라브 업무시설용 건물을 신축"
+  상급심이 수긍함: [s9] "같은 취지에서 나온 원심판단은 정당하고" -/
+  f2 : w.buildingOnLand = some true
+  /-- [원심 서울고등법원 1991-01-18 선고 90구11204 · a7] 원문: "소외회사는 1984.1.14. 원고의 승낙을 받고 이 사건 대지상에 지하 3층 지상 12층의 철근콘크리트조 슬라브 업무시설용 건물을 신축"
+  상급심이 수긍함: [s9] "같은 취지에서 나온 원심판단은 정당하고" -/
+  f3 : w.buildingOwnerDiffers = true
+  /-- [원심 서울고등법원 1991-01-18 선고 90구11204 · a7] 원문: "1988사업년도에 지급한 이자 중 이 사건 대지에 해당하는"
+  상급심이 수긍함: [s9] "같은 취지에서 나온 원심판단은 정당하고" -/
+  f4 : w.fiscalYear = some 1988
+
+theorem holding (w : World) (hf : Findings w) : ¬ LeasedBareLand w := by
+  rintro ⟨_, h | ⟨_, h⟩⟩
+  · rw [hf.f2] at h
+    cases h
+  · exact absurd (h 1988 hf.f4) (by decide)
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    landLeased := true
+    buildingOnLand := some true
+    buildingOwnerDiffers := true
+    fiscalYear := some 1988 }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

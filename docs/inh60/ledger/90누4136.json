@@ -125,7 +125,9 @@
    "assessments": [],
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19880501\nasset := .unlistedShare\nmethod := .supplementary\nfutureTax := some .notYetIncome",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "tax_debt_certain"
+   ],
    "goal": "FutureTaxNotDebt w",
    "proof": "exact ⟨by simp [OldLaw, hf.f1], _, hf.f5, fun h => h⟩",
    "doctrines_used": [

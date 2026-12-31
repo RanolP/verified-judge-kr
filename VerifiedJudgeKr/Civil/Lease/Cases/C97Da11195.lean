@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: full_payment_no_residual
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고가 1994. 6. 2. 이 사건 건물의 명의수탁자인 소외 1로부터 이 사건 건물을 임대차보증금은 금 80,000,000원, 임차기간은 1994. 6. 16.부터 12개월로 정하여 임차한 다음" -/
   f1 : w.leased = true
@@ -39,11 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.rival = .auctionBuyer
   /-- [s11] 원문: "위 임대차보증금 80,000,000원에 대하여 배당요구를 하였고" -/
   f6 : w.demandedAll = true
-  /-- [s15] 원문: "그 순위에 따른 배당이 실시될 경우 보증금 80,000,000원 전액을 배당받을 수 있음을 알 수 있으므로" -/
-  f7 : w.payable = some 80000000
 
-theorem holding (w : World) (hf : Findings w) : OppBarred w := by
-  exact Or.inl ⟨hf.f5, hf.f6, 80000000, 80000000, hf.f2, hf.f7, Nat.le_refl _⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "그 순위에 따른 배당이 실시될 경우 보증금 80,000,000원 전액을 배당받을 수 있음을 알 수 있으므로" -/
+  a1 : w.payable = some 80000000
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoResidual w := by
+  exact ⟨hf.f5, hf.f6, 80000000, 80000000, hf.f2, ha.a1, Nat.le_refl _⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,8 +60,8 @@ def model : World :=
     demandedAll := true
     payable := some 80000000 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

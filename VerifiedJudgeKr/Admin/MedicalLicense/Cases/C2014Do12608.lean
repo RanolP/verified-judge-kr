@@ -60,8 +60,40 @@ namespace I2
 법원의 결론: 규칙 밖의 쟁점에 대한 결론(처분 권한, 소의 이익, 절차 등)
 [s26] 원문: "원심이 이 사건 문서가 구 의료법 제17조 제1항에서 정한 증명서에 해당한다고 판단한 것은 위 법리에 따른 것으로 정당하다"
 
-**미증명** (rule_gap): 순환: '환자보관용' 처방전 형식의 문서가 '증명서'인지, 환자가 아닌 교도관에게 준 것도 '교부'인지가 다투어졌다. 규칙은 문서의 종류를 사실 값(docKind)으로만 받고, 직접 처방·조제한 의약품임을 증명하는 문서는 증명서라는 법리(s23)와 교부 상대방이 환자가 아니어도 된다는 법리(s25)를 담고 있지 않다.
+이 판결이 스스로 세운 법리로 증명함: certificate_any_receiver, self_dispensed_certificate
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "교도관들이 수용자를 대신하여 피고인의 병원에 찾아오면 종전의 처방전이나 진료기록만 보고" -/
+  f1 : w.examined = some false
+  /-- [s15] 원문: "이 사건 의약품이 ○○교도소에 반입될 수 있도록" -/
+  f2 : w.forPrison = some true
+  /-- [s15] 원문: "자신이 처방·조제한 의약품임을 밝히고" -/
+  f3 : w.selfDispensedNote = some true
+  /-- [s15] 원문: "‘환자보관용’ 처방전 1부씩(이하 ‘이 사건 문서’라 한다)을 작성·교부하였다" -/
+  f4 : w.patientCopyForm = some true
+  /-- [s15] 원문: "교도관들에게 ‘환자보관용’ 처방전 1부씩" -/
+  f5 : w.handedTo = some .other
+
+theorem holding (w : World) (hf : Findings w) : CertHandedBreach w := by
+  exact ⟨Or.inr ⟨hf.f2, hf.f3, hf.f4⟩, Or.inl hf.f1, _, hf.f5⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    examined := some false
+    forPrison := some true
+    selfDispensedNote := some true
+    patientCopyForm := some true
+    handedTo := some .other }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

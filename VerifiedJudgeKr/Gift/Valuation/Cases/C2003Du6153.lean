@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.suitConfirmed = some true
 
 theorem holding (w : World) (hf : Findings w) : SuitClaimCounts w := by
-  exact ⟨hf.f3, hf.f4⟩
+  exact ⟨by simp [OldLaw, hf.f1], hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 

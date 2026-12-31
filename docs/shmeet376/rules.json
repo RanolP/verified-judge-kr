@@ -19,7 +19,6 @@
    "StrayMeeting w ∧ Uncured w",
    "NoHolderMeeting w ∧ Uncured w",
    "MajorHolderOmitted w",
-   "WrittenDefect w",
    "HoldoverRemoval w",
    "ActingDefect w",
    "ProxyRefusal w",
@@ -61,7 +60,7 @@
    "NoTrace w",
    "Reconfirmed w",
    "NoOfficeLeft w",
-   "BenefitRejected w .wealthOfOwned ∧ BenefitRejected w .exchangeRatio"
+   "BenefitRejected w .wealthOfOwned"
   ],
   "vote_blocked": [
    "VoteBarred w",
@@ -96,8 +95,7 @@
   ],
   "removal_not_liable": [
    "NoRemovalDamages w",
-   "¬ RemovedInTerm w",
-   "SeatTermUnset w"
+   "¬ RemovedInTerm w"
   ],
   "removal_granted": [
    "RemovalSuit w",
@@ -171,14 +169,15 @@
   "RemovedMaySue w",
   "LiquidatorInterest w",
   "ClaimFails w",
-  "BenefitRejected w .wealthOfOwned ∧ BenefitRejected w .exchangeRatio",
+  "BenefitRejected w .wealthOfOwned",
   "ProxyPaperLacking w",
   "PoolClauseVoid w",
   "ProxyNotAcquisition w",
   "RegisterMinority w",
   "EitherRoute w ∧ ¬ SecuritiesRoute w",
   "AgendaBarred w",
-  "PayFloor w"
+  "PayFloor w",
+  "NoOfficeLeft w"
  ],
  "conclusion_ko": {
   "defect": "결의에 하자(취소·부존재·무효 사유)가 있다",
@@ -295,7 +294,6 @@
   "ChairReplaced",
   "ActingDefect",
   "ClassVoteOutside",
-  "WrittenDefect",
   "HoldoverRemoval",
   "ProxyRefusal",
   "ProxyPaperLacking",
@@ -309,7 +307,6 @@
   "SecuritiesRoute",
   "EitherRoute",
   "AgendaBarred",
-  "SeatTermUnset",
   "PayFloor"
  ],
  "doctrines": {
@@ -351,6 +348,7 @@
    "text": "대부분의 주주에게 통지하지 않은 총회의 결의는 부존재한다",
    "sources": [
     "78다1269",
+    "92다40952",
     "2018다261322"
    ]
   },
@@ -544,10 +542,9 @@
    ]
   },
   "economic_interest": {
-   "text": "주주는 회사의 재산관계에 사실상·경제상의 이해관계만 가지고, 확인의 이익은 확인판결이 가장 유효·적절한 수단일 때에만 있다",
+   "text": "주주는 회사의 재산관계에 사실상·경제상의 이해관계만 가진다. 주주로 있을 뿐인 회사의 재산이 느는 것은 부존재확인을 구할 법률상 이익이 아니다",
    "sources": [
     "2000마7839",
-    "2009다67115",
     "2015다66397"
    ]
   },
@@ -600,7 +597,8 @@
   "proxy_extra_paper": {
    "text": "회사가 위임장에 더해 요구한 서류가 없다는 이유로 대리권을 부정할 수 없다. 위임장의 진정이나 위임의 사실을 증명할 수 있어야 한다",
    "sources": [
-    "2005다22701"
+    "2005다22701",
+    "2003다29616"
    ]
   },
   "proxy_original": {
@@ -645,12 +643,6 @@
    "text": "구 증권거래법 제191조의13 제5항은 상법 제366조의 적용을 배제하지 않는다. 6월 보유 요건을 못 갖춘 주주도 제366조의 요건으로 소집을 청구할 수 있다",
    "sources": [
     "2003다41715"
-   ]
-  },
-  "seat_term": {
-   "text": "임기를 정한 경우인지는 해임된 지위마다 본다. 대표이사의 임기를 정한 정관은 이사의 임기를 정한 것이 아니다",
-   "sources": [
-    "2020다285697"
    ]
   },
   "pay_floor": {

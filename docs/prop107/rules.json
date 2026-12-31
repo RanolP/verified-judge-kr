@@ -14,14 +14,16 @@
    "¬ Liable w",
    "¬ ActualOwner w",
    "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
-   "¬ LedgerTaxable w ∧ ¬ ActualRoute w"
+   "¬ LedgerTaxable w ∧ ¬ ActualRoute w",
+   "¬ UserLiable w"
   ],
   "undetermined": []
  },
  "weak_goals": [
   "¬ ActualOwner w",
   "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
-  "¬ LedgerTaxable w ∧ ¬ ActualRoute w"
+  "¬ LedgerTaxable w ∧ ¬ ActualRoute w",
+  "¬ UserLiable w"
  ],
  "conclusion_ko": {
   "liable": "지목된 사람이 납세의무자다(파기환송은 그 방향)",
@@ -46,6 +48,7 @@
   "TrusteeLiable",
   "InstallmentBuyerLiable",
   "OperatorLiable",
+  "TemporaryManager",
   "UserLiable",
   "UnionTrusteeLiable",
   "Liable"
@@ -98,6 +101,18 @@
   "operator_not_owner": {
    "text": "환지처분 공고 전 체비지예정지를 일시 관리하는 시행자는 사실상 소유자가 아니다",
    "sources": ["93누1022"]
+  },
+  "replot_prior_owner": {
+   "text": "환지 방식 도시개발사업에서 환지예정지 지정의 효력이 발생하면 종전 토지 소유자가 과세기준일 당시 환지예정지를 사실상 소유하고 있는 자다",
+   "sources": ["2023두30529"]
+  },
+  "operator_temporary_manager": {
+   "text": "토지구획정리사업 시행자는 환지처분 공고일까지 체비지예정지를 일시 관리하는 지위에 있을 뿐이다",
+   "sources": ["93누1022", "93누2094"]
+  },
+  "temporary_manager_not_user": {
+   "text": "재산을 일시 관리하는 자는 소유권 귀속이 분명하지 않은 재산의 납세의무자인 사용자에 해당하지 않는다",
+   "sources": ["2014두2980", "93누2094"]
   }
  },
  "statutes": [

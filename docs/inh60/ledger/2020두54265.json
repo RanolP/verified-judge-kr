@@ -1224,11 +1224,15 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "deposit_gap_not_debt"
+   ],
    "status": "proved",
    "model": "act := some .ietga\nbaseDate := 20131001\nasset := .unlistedShare\nmethod := .supplementary\ndepositAtPresentValue := true\ndepositGapDeducted := true",
-   "note": "평가기준일(2013. 6. 30., s34)은 □□□리조트의 유형자산 감정에 관한 문장에만 나오고 두 리조트 회사 주식 전체의 평가기준일이라고 적은 문장은 없어 이 쟁점에는 옮기지 않았다. 원인(cause)은 상속도 증여도 아니어서(합병에 따른 법인세 부당행위계산) 옮기지 않았다. 차액(선수수익)을 부채로 뺄 수 없다는 것만이다. 합병비율 산정 때 그렇게 계상한 것은 원고 측(합병 당사 법인)이다. 평가기준일은 제1심의 합병기일 기준 평가일을 썼다(s34는 감정의 평가기준일을 2013. 6. 30.로 적었다. 어느 날이든 규칙의 시기 조건을 만족한다).",
-   "same_case_doctrine": [],
+   "note": "평가기준일(2013. 6. 30., s34)은 □□□리조트의 유형자산 감정에 관한 문장에만 나오고 두 리조트 회사 주식 전체의 평가기준일이라고 적은 문장은 없어 이 쟁점에는 옮기지 않았다. 원인(cause)은 상속도 증여도 아니어서(합병에 따른 법인세 부당행위계산) 옮기지 않았다. 차액(선수수익)을 부채로 뺄 수 없다는 것만이다. 합병비율 산정 때 그렇게 계상한 것은 원고 측(합병 당사 법인)이다. 평가기준일은 제1심의 합병기일 기준 평가일을 썼다(s34는 감정의 평가기준일을 2013. 6. 30.로 적었다. 어느 날이든 규칙의 시기 조건을 만족한다). (검토) 시행령은 채무가액의 평가방법만 말하고, 차액이 별개의 부채(용역채무)도 아니라는 것은 이 판결과 하급심의 판단이다.",
+   "same_case_doctrine": [
+    "deposit_gap_not_debt"
+   ],
    "goal": "DepositGapNotDebt w",
    "proof": "exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f4]; decide, hf.f2, hf.f5, hf.f6⟩"
   },

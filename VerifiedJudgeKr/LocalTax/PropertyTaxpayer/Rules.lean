@@ -57,6 +57,10 @@ inductive Holding
   | reservedLandOperator
   /-- 조합원용 주택을 신축한 주택조합(재건축조합 포함). -/
   | unionForMemberUnits
+  /-- 도시개발법의 환지 방식 사업에서 환지예정지가 지정된 종전 토지의 소유자다. 이때 과세대상 재산은 그 환지예정지다. -/
+  | replotPriorOwner
+  /-- 무상으로 넘겨받는 계약(증여·무상양여)을 맺었다(등기 전이라도). 상속은 들지 않는다. -/
+  | donee
   deriving Repr, DecidableEq
 
 /-- 연부 매수인이 받은 토지 사용 승낙의 범위. -/
@@ -98,6 +102,12 @@ structure World where
   ownerUnascertainable : Option Bool
   /-- 납세의무자로 지목된 사람이 그 재산을 사용한다. -/
   uses : Option Bool
+  /-- 환지예정지 지정의 효력이 발생한 날. -/
+  replotEffectiveDate : Option Date := none
+  /-- 무상으로 넘겨받는 계약(증여·무상양여)을 맺은 날. -/
+  giftContractDate : Option Date := none
+  /-- 등기 없이 시행령이 정한 기간(30일) 안에 그 계약이 해제된 사실이 화해조서·공정증서 등으로 입증되었다. -/
+  giftRescinded : Option Bool := none
   -- 평가적 원시 술어
   /-- 분양받은 사람이 과세기준일 현재 잔금을 다 치렀다. -/
   buyerPaidInFull : Prop
@@ -142,6 +152,15 @@ inductive ActualOwner (w : World) : Prop
   | unpaidSeller (h : w.holding = some .seller) (hn : ¬ w.buyerPaidInFull)
   /-- [법리 union_not_owner] 조합원용 주택의 조합은 특별한 사정이 있어야 소유자다. -/
   | union (h : w.holding = some .unionForMemberUnits) (hs : w.unionSpecialCircumstance)
+  /-- [법리 replot_prior_owner] 환지예정지 지정의 효력이 발생하면 종전 토지 소유자가 환지예정지를 사실상 소유한다
+  (2023두30529 s9). 도시개발법 제36조 제1항(제11186호·제12641호 판에서 확인): 효력발생일부터 환지처분 공고일까지 종전과
+  같은 내용의 권리를 행사한다. 공고 뒤에는 환지가 종전 토지로 보이므로(제42조 제1항) 끝나는 날을 요건으로 두지 않았다. -/
+  | replotPriorOwner (h : w.holding = some .replotPriorOwner) (d : Date) (hp : w.replotEffectiveDate = some d)
+      (hd : d ≤ w.taxDate)
+  /-- [법리 acquisition_time] 시행령 제73조 제2항: 무상승계취득은 그 계약일(1976. 12. 31. 판부터 같은 문언 확인).
+  대통령령 제17052호(2001. 1. 1. 시행)의 단서: 등기 없이 30일 안에 계약이 해제된 사실이 입증되면 취득으로 보지 않는다. -/
+  | donee (h : w.holding = some .donee) (d : Date) (hp : w.giftContractDate = some d) (hd : d ≤ w.taxDate)
+      (hr : d < 20010101 ∨ w.giftRescinded = some false)
 
 /-- 과세대장과 무관하게 사실상 소유만으로 납세의무가 생기는 갈래. 1987년 전 재산세는 대장에 오른 재산이어야 한다
 (구 제182조 각호 단서는 대장 등재자의 권리 변동만 말한다). -/
@@ -186,10 +205,15 @@ def InstallmentBuyerLiable (w : World) : Prop :=
 def OperatorLiable (w : World) : Prop :=
   w.holding = some .reservedLandOperator ∧ 19971001 ≤ w.taxDate
 
-/-- 사용자 납세의무. 토지는 1968. 1. 1.부터(1967. 11. 29. 개정), 건축물은 1977. 1. 1.부터(제2945호). -/
+/-- [법리 operator_temporary_manager] 토지구획정리사업 시행자는 환지처분 공고일까지 체비지예정지를 일시 관리하는
+지위에 있을 뿐이다(93누1022 s20~s22, 93누2094). 일시 관리자의 다른 예는 옮기지 않았다. -/
+def TemporaryManager (w : World) : Prop := w.holding = some .reservedLandOperator
+
+/-- 사용자 납세의무. 토지는 1968. 1. 1.부터(1967. 11. 29. 개정), 건축물은 1977. 1. 1.부터(제2945호).
+[법리 temporary_manager_not_user] 재산을 일시 관리하는 자는 여기의 '사용자'가 아니다(2014두2980 s24, 93누2094). -/
 def UserLiable (w : World) : Prop :=
   w.ownerUnascertainable = some true ∧ w.uses = some true ∧ 19680101 ≤ w.taxDate ∧
-    (19770101 ≤ w.taxDate ∨ w.kind = some .land)
+    (19770101 ≤ w.taxDate ∨ w.kind = some .land) ∧ ¬ TemporaryManager w
 
 def Liable (w : World) : Prop :=
   ActualRoute w ∨ LedgerTaxable w ∨ TrusterLiable w ∨ TrusteeLiable w ∨ InstallmentBuyerLiable w ∨ OperatorLiable w ∨
@@ -225,5 +249,11 @@ theorem not_owner_of_installmentBuyer (w : World) (h : w.holding = some .install
 theorem not_owner_of_reservedLandOperator (w : World) (h : w.holding = some .reservedLandOperator) :
     ¬ ActualOwner w := by
   intro o; cases o <;> simp_all
+
+/-- [법리 temporary_manager_not_user, operator_temporary_manager] 환지처분 공고 전 체비지예정지의 시행자는 사용자로서의
+납세의무도 지지 않는다. 1997. 10. 1.부터의 시행자 과세(`OperatorLiable`)는 따로 본다. -/
+theorem not_user_of_reservedLandOperator (w : World) (h : w.holding = some .reservedLandOperator) :
+    ¬ UserLiable w :=
+  fun hu => hu.2.2.2.2 h
 
 end VJK.LocalTax.PropertyTaxpayer

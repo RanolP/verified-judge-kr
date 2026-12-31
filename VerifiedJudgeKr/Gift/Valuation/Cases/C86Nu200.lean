@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorAppraisalServes w := by
   obtain ⟨e, he, hk, ho, hd⟩ := hf.f5
-  refine ⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, ?_, hf.f4, e, he, hk, ho, ⟨_, hd, by rw [hf.f3]; decide⟩, ha.a1 e he hd⟩
+  refine ⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, ?_, hf.f4, e, he, hk, ho, ⟨_, hd, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩, ha.a1 e he hd⟩
   cases hf.f6 with
   | inl h => exact Or.inl h
   | inr h => exact Or.inr (Or.inl h)

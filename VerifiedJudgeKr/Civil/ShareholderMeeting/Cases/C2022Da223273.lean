@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f4 : w.charterPay = some .floor
 
 theorem holding (w : World) (hf : Findings w) : PayFloor w := by
-  exact ⟨Or.inl hf.f3, hf.f4⟩
+  exact ⟨hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 

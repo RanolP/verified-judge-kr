@@ -7,11 +7,11 @@
  "world": "World",
  "base": "World.base",
  "goals": {
-  "lawful": ["Taxable .territorial w", "Taxable .factualUse w", "Source .territorial w", "Source .factualUse w", "¬ Shielded w"],
-  "unlawful": ["¬ Taxable .territorial w", "¬ Taxable .factualUse w", "Shielded w"],
+  "lawful": ["Taxable .territorial w", "Taxable .factualUse w", "Source .territorial w", "Source .factualUse w", "¬ Shielded w", "HeadOfficeInterestSource w"],
+  "unlawful": ["¬ Taxable .territorial w", "¬ Taxable .factualUse w", "Shielded w", "¬ ShippingAllSource w"],
   "undetermined": []
  },
- "weak_goals": ["Source .territorial w", "Source .factualUse w", "¬ Shielded w", "Shielded w"],
+ "weak_goals": ["Source .territorial w", "Source .factualUse w", "¬ Shielded w", "Shielded w", "HeadOfficeInterestSource w", "¬ ShippingAllSource w"],
  "conclusion_ko": {
   "lawful": "과세(원천징수 포함)가 적법하다",
   "unlawful": "과세(원천징수 포함)가 적법하지 않다",
@@ -23,7 +23,7 @@
   "ownerState"],
  "rule_predicates": ["Has", "UsePlaceTreaty", "UsedInKorea", "MerchandiseSoftware", "RoyaltyObject", "RoyaltySource",
   "InterestSource", "DividendSource", "BusinessSource", "TransportSource", "SecuritiesSource", "RealEstateShareSource",
-  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "OtherSource", "Source", "Disregarded", "CapitalAssetUS",
+  "PenaltySource", "AssetDamagesSource", "BusinessBenefitSource", "CapitalIncreaseSource", "IntangibleSaleSource", "OtherSource", "CarryingChargeAbroad", "ListedRightFee", "InEarlierItem", "ShippingAllSource", "BranchThinCap", "PEBearsInterest", "HeadOfficeInterestSource", "Source", "Disregarded", "CapitalAssetUS",
   "Relief", "PassiveIncome", "TreatyExcluded", "Entitled", "Shielded", "ProperTaxpayer", "Taxable"],
  "doctrines": {
   "territorial_patent": {"text": "사용지 기준 조약(한·미) 아래에서 국내 미등록 특허권은 국내에서 사용하거나 사용대가를 지급하는 것을 관념할 수 없다(종전 법리).", "sources": ["91누6887", "2005두8641", "2012두18356", "2013두9670", "2016두42883", "2018두36592", "2019두47100", "2019두50946"]},
@@ -38,17 +38,23 @@
   "subsidiary_not_branch": {"text": "내국법인의 해외 자회사는 별개의 법인이므로 그 차입금 이자에 국외사업장 직접 차용의 예외를 적용하지 않는다.", "sources": ["2013두10267"]},
   "delay_interest": {"text": "지연손해금은 조약의 이자소득에 해당하지 않는다.", "sources": ["2014두39784"]},
   "essential_service": {"text": "용역의 중요하고 본질적인 부분이 국내에서 이루어지면 국내원천소득이고, 국내지점 경유 여부는 상관없다.", "sources": ["95누8904"]},
-  "damages_claim_not_asset": {"text": "외국법인이 내국법인에 가지는 손해배상청구권은 국내에 있는 자산이 아니다.", "sources": ["97누966"]},
+  "damages_claim_not_asset": {"text": "외국법인이 내국법인에 가지는 손해배상청구권은 국내에 있는 자산이 아니다.", "sources": ["97누966", "95누15438"]},
   "own_business": {"text": "기타소득의 '국내에서 행하는 사업'은 소득자인 외국법인 자신의 사업이다.", "sources": ["2004두2059"]},
   "merger_transfer": {"text": "합병에 따른 주식 이전도 주식의 양도다.", "sources": ["2010두7208", "2015두1984"]},
   "capital_tx": {"text": "시행령이 든 자본거래에 제3자 직접배정 저가발행은 포함되지 않는다.", "sources": ["2015두50085"]},
   "contingent_royalty": {"text": "한·미 협약상 양도대가가 사용료가 되는 것은 조건부 변동대가뿐이다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
   "capital_asset_us": {"text": "한·미 협약 제16조의 자본적 자산은 1976년 미국 내국세법 §1221 기준이며 사업용 감가상각 자산은 빠진다.", "sources": ["2022두33507", "2022두66002", "2023두54761", "2024두65607"]},
-  "entity": {"text": "분배형 영리단체는 1거주자로 과세할 수 없고, 별개의 권리·의무 주체면 단체에, 아니면 구성원에게 과세한다.", "sources": ["2010두5950", "2011두4411", "2011두7311"]}
+  "entity": {"text": "분배형 영리단체는 1거주자로 과세할 수 없고, 별개의 권리·의무 주체면 단체에, 아니면 구성원에게 과세한다.", "sources": ["2010두5950", "2011두4411", "2011두7311"]},
+  "carrying_charge": {"text": "국내사업장이 없는 외국법인 판매자가 국내에 있지 않은 물건의 수입계약에서 약정에 따라 받은 캐링차지는 국내 자산·사업 관련 배상금이나 경제적 이익이 아니다.", "sources": ["85누880", "95누15438"]},
+  "listed_right_fee": {"text": "사용료 호가 이름을 들어 정한 권리(2009년부터 국외 등록 특허권 포함)의 대가는 '앞선 호 외의 소득'인 포괄 기타소득이 아니다.", "sources": ["2019두47100", "2019두50946"]},
+  "shipping_not_other": {"text": "선박 국제운송업 소득은 국내 승선·선적분만 국내원천 사업소득이고, 포괄 기타소득을 근거로 그 전부를 국내원천으로 볼 수 없다.", "sources": ["2022두51031"]},
+  "branch_thin_cap": {"text": "외국법인의 국내사업장이 국외지배주주에게서 빌린 돈의 배수 초과분 이자도 배당으로 보아 국내원천소득이고, 조약상 이자이면 이자의 규정으로 과세권을 정한다.", "sources": ["2015두2710", "2018두58332"]},
+  "pe_bears_interest": {"text": "고정사업장이 자기 차입금의 이자로 지급했으면 손금에 산입되지 않았더라도 한·호주 조약 제11조 제6항의 고정사업장이 부담하는 이자다.", "sources": ["2018두58332"]}
  },
  "statutes": [
   {"law": "법인세법", "article": "제93조", "note": "1999. 1. 1.~. data/statutes/법인세법/법률/제93조/index.tsv"},
   {"law": "법인세법", "article": "구 제55조", "note": "1968~1998. data/statutes/법인세법/법률/제55조/index.tsv"},
-  {"law": "법인세법 시행령", "article": "구 제122조, 제132조", "note": "data/statutes/법인세법/시행령/제132조/index.tsv"}
+  {"law": "법인세법 시행령", "article": "구 제122조, 제132조", "note": "data/statutes/법인세법/시행령/제132조/index.tsv"},
+  {"law": "국제조세조정에 관한 법률", "article": "구 제2조 제1항 제11호, 제14조", "note": "제6779호, 제8860호, 제11126호 판의 문언 확인"}
  ]
 }

@@ -89,32 +89,14 @@
      "src": "s8",
      "quote": "부동산임대업 등을 경영",
      "prop": "w.business = some .rental"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "prop": "w.use = some .exemptBusiness",
-     "quote": "원고법인의 보험업용 실사용 면적이 2,315.83평으로 증가됨으로써"
-    },
-    {
-     "name": "f4",
-     "src": "s8",
-     "prop": "w.exemptBeforeCompletion = true",
-     "quote": "그 준공취득이전에 같은 신축건물로 이전하기로 예정된 특허청이 입주치 않기로 확정되어 원고법인의 보험업용 실사용 면적이 2,315.83평으로 증가됨으로써"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "object := some .building\nbusiness := some .rental\nuse := some .exemptBusiness\nexemptBeforeCompletion := true",
-   "same_case_doctrine": [
-    "exempt_before_completion"
-   ],
-   "goal": "¬ SelfSupply w",
-   "proof": "simp [SelfSupply, NoConversion, IsBuilding, hf.f1, hf.f3, hf.f4]",
-   "doctrines_used": [
-    "exempt_before_completion"
-   ],
-   "note": "2026-12-25에 있던 규칙으로 섰다. 그 규칙의 직접 근거는 이 판결이 수긍한 원심 판단이고, 일반론은 자가공급 의제가 \"과세사업을 위하여 취득\"한 재화의 전용을 겨냥한다는 91누13229다. 전용이 아니라는 판단은 전제로 받지 않았고, 준공 전에 용도가 확정됐다는 사실만 썼다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 준공 전에 면세사업용으로 바꾼 부분이 '과세사업용으로 취득해 면세사업에 전용'한 것인지다. 준공취득 전에 면세사업용으로 확정한 건물을 빼는 규칙(NoConversion의 exemptBeforeCompletion)은 2026-12-25에 넣었다. 이 대장에는 그 사실을 옮기지 않았고 상태를 바꾸지 않았다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 있던 규칙(exemptBeforeCompletion)의 직접 근거가 이 판결의 사건 적용 문장(s8)뿐이고, 91누13229는 준공 전 확정을 말하지 않는다. 법원의 둘째 이유(면적비율로 세액을 재계산해 납부)도 규칙에 없다. 옮길지는 앞선 검토대로 사람이 정한다.",
+   "model": "object := some .building\nbusiness := some .rental",
+   "same_case_doctrine": []
   }
  ]
 }

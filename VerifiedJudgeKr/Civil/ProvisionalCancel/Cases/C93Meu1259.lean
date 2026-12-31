@@ -22,36 +22,29 @@ namespace I1
 법원의 결론: 신청인이 든 취소사유가 있다
 [s11] 원문: "피보전권리인 위 위자료청구채권의 변제로 더 이상 유지할 필요가 없는 사정변경이 생겼다고 판단하고 있는바, 기록과 위의 법리에 비추어 보면 원심의 이러한 판단은 정당하다고 수긍이 되고"
 
-**미증명** (rule_gap): [순환] 다툼은 피보전권리에 재산분할청구권이 들어가거나 가압류를 그 권리에 유용할 수 있어 변제 뒤에도 피보전권리가 남는지이다(s8·s11). claimExtinguished는 그 결론이고 그것 하나로 취소사유가 정해진다. 피보전권리가 위자료청구권뿐이고 그 채권이 모두 변제됐다는 사실에서 소멸을 끌어낼 어휘(피보전권리의 범위, 변제, 유용 금지)가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: paid_no_diversion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "위 위자료청구채권의 변제로 더 이상 유지할 필요가 없는 사정변경이 생겼다고 판단" -/
   f1 : w.ground = some .changed
-  /-- [s11] 원문: "그 채권을 모두 변제받음으로써 강제집행을 취하한 이 사건에 있어서" -/
-  f2 : w.circumstance = some .claimGone
-  /-- [s11] 원문: "이 사건 부동산가압류" -/
-  f3 : w.measure = some .attachment
-  /-- [s11] 원문: "이 사건 가압류결정" -/
-  f4 : w.form = some .decision
+  /-- [s11] 원문: "위자료청구채권에 대하여 피신청인 일부승소의 가집행선고부 판결을 받은 후 위 가압류에 기한 본압류절차인 강제집행에 착수하였다가 그 채권을 모두 변제받음으로써 강제집행을 취하한 이 사건에 있어서, 위 가압류의 효력은 그 피보전권리로 특정된 위자료청구채권" -/
+  f2 : w.circumstance = some .securedPaid
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : CancelGround w ↔ w.claimExtinguished := by
-  simp only [CancelGround, hf.f1, Changed, hf.f2]
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  simp [CancelGround, hf.f1, Changed, hf.f2]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .changed
-    circumstance := some .claimGone
-    measure := some .attachment
-    form := some .decision }
+    circumstance := some .securedPaid }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

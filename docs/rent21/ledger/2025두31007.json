@@ -328,19 +328,38 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "임대의무기간 경과에 기초한 승인 뒤 부도 등을 이유로 다시 승인할 수 있는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "approval_ok",
    "conclusion": {
     "src": "s45",
     "quote": "구 임대주택법 제21조 제2항에 기초한 이 사건 처분을 할 수 있다고 판단하였다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "[2] 구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것) 제21조",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "개정 뒤에도 이 조가 적용되는지는 쟁점 1에서 따로 다투었고, 이 쟁점은 적용을 전제로 한다."
+    },
+    {
+     "name": "f2",
+     "src": "s48",
+     "quote": "원고가 1년 6개월을 초과하여 이 사건 융자금에 대한 이자를 내지 아니하여",
+     "prop": "w.landlordDefault = some true"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대의무기간 경과에 기초한 승인이 있은 뒤 부도 등을 이유로 다시 승인할 수 있는지는 승인 처분의 문제이고, 규칙이 다루지 않는다.",
-   "model": "",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "approval_again"
+   ],
+   "status": "proved",
+   "model": "basis := some (.cited .act2008)\nlandlordDefault := some true",
+   "same_case_doctrine": [
+    "approval_again"
+   ],
+   "goal": "DefaultApprovalGround w",
+   "proof": "exact ⟨hf.f2, Or.inl (by simp [Governs, basisLaw, hf.f1])⟩",
+   "note": "약한 목표다. 제2항에 기초한 승인의 사유가 있다는 것만 말한다. 앞선 제1항 승인이 걸림돌이 아니라는 것은 이 판결의 법리(s44)다."
   },
   {
    "id": "2025두31007-3",
@@ -366,19 +385,32 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "일부 임차인이 제21조 제2항의 임차인이 아니면 승인이 위법한지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "approval_ok",
    "conclusion": {
     "src": "s52",
     "quote": "임차인이 아니라고 하여 이 사건 처분이 위법하게 되는 것은 아니라고 판단하였다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s52",
+     "quote": "임차인 중 일부가 구 임대주택법 제21조 제2항에 해당하는 임차인이 아니라고 하여",
+     "prop": "w.objection = some .tenantNotEligible",
+     "note": "무엇이 문제 된 사정인지만 옮겼다."
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "승인이 개별 임차인의 우선 분양전환권 존부를 심사하지 않는다는 승인 처분의 성질에 관한 판단이다. 규칙이 다루지 않고, 법원은 어느 임차인의 자격도 결론내지 않았다.",
-   "model": "",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "approval_scope"
+   ],
+   "status": "proved",
+   "model": "objection := some .tenantNotEligible",
+   "same_case_doctrine": [
+    "approval_scope"
+   ],
+   "goal": "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
+   "proof": "refine ⟨by simp [hf.f1], ?_⟩\nrintro ⟨o, ho, hr⟩\nrw [hf.f1] at ho\ncases ho\nexact hr",
+   "note": "앞선 판결 2012두20304의 법리로 증명했다."
   }
  ]
 }

@@ -67,11 +67,9 @@ namespace I2
 
 법원의 결론: 무효의 소가 아닌 방법으로 다툴 수 없다
 [s98] 원문: "앞서 본 바와 같이 분할합병의 무효는 소로서만 주장할 수 있으므로, 피고 회사의 위 주장은 이유 없다"
-
-**미증명** (rule_gap): ImproperForm은 신주·사채 발행(IssuanceAct)만 다룬다. 분할합병의 무효도 등기 뒤에는 소로만 주장할 수 있다는 법리(상법 제530조의11 제1항, 제529조)가 규칙에 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s46] 원문: "회사분할 및 분할합병등기를 경료하였고" -/
   f1 : w.act = some .split
@@ -79,16 +77,28 @@ structure Findings (w : World) : Prop where
   f2 : w.splitMerger = some true
   /-- [s98] 원문: "피고 회사는 이 사건 분할합병계약이 통정허위표시에 해당하여 무효라고 주장하나" -/
   f3 : w.form = some .indirect
+  /-- [s28] 원문: "소외 4 명의로 주식을 소유하고 있던 휴면회사인 피고 회사에 신화이앤아이의 전기공사부분을 분할합병하기로 하고, 아래와 같은 내용의 2006. 11. 28.자 분할합병계약서" -/
+  f4 : w.byContract = some true
+  /-- [s46] 원문: "2007. 3. 12. 신화이앤아이의 일부(전기공사업)를 피고 회사에게 분할합병하는 내용의 회사분할 및 분할합병등기를 경료하였고" -/
+  f5 : w.registered = some true
+
+theorem holding (w : World) (hf : Findings w) : ReorgImproperForm w := by
+  have _ := hf.f2
+  exact ⟨Or.inr hf.f1, hf.f4, hf.f3, hf.f5⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     act := some .split
     splitMerger := some true
-    form := some .indirect }
+    form := some .indirect
+    byContract := some true
+    registered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

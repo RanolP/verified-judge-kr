@@ -148,29 +148,14 @@
      "src": "s9",
      "quote": "부동산임대업을 계속 영위하는",
      "prop": "w.business = some .rental"
-    },
-    {
-     "name": "f3",
-     "src": "s9",
-     "prop": "w.otherBusinessAtPlace = some true",
-     "quote": "이 사건 점포양도 이후에도 나머지 미분양점포들로 부동산임대업을 계속 영위하는"
-    },
-    {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.closedOn = none"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "object := some .building\nbusiness := some .rental\notherBusinessAtPlace := some true",
-   "same_case_doctrine": [],
-   "goal": "NoClosure w",
-   "proof": "exact ⟨hf.f3, hf.f4⟩",
-   "doctrines_used": [
-    "partial_closure"
-   ],
-   "note": "원고는 한 건물에서 건설업과 부동산임대업으로 사업자등록을 했고(s8) 건설업만 말소했다. 일부 사업의 폐지는 폐업이 아니라는 법리는 뒤 판결(2010두29192)이 같은 조문(법 제5조, 시행규칙 제6조①)을 풀이한 것이다. `closedOn = none`은 다른 규칙과 맞추기 위한 것이고 결론은 임대업을 계속한 사실에서 온다. 최종소비자의 지위에 있지 않다는 둘째 이유는 쓰지 않았다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "건설업 등록을 말소했어도 임대업을 계속하므로 폐업이 아니라는 판단이 곧 결론이다. 업종 일부 폐지가 폐업인지 정하는 규칙이 없고, closedOn을 비우는 것을 그 판단의 대용으로 쓰지 않는다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 목표(NoClosure)가 임대업을 계속한 사실과 closedOn = none을 그대로 되풀이했고, closedOn = none은 판결문의 침묵에서 온 것이었다. 일부 사업의 폐지는 폐업이 아니라는 법리(2010두29192)는 있으나, 그것으로 ¬ ClosureSupply를 끌어내려면 closedOn의 뜻을 고쳐야 한다.",
+   "model": "object := some .building\nbusiness := some .rental",
+   "same_case_doctrine": []
   }
  ]
 }

@@ -285,18 +285,22 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.activity = .supervisionWithPlant",
      "src": "s27",
-     "quote": "각종 기자재 등을 공급함에 있어 그 기술감독 등의 인적 용역도 공급한 것"
+     "quote": "원고가 소외 포항종합제철주식회사 등과의 사이에 플랜트공급계약을 체결하고 각종 기자재 등을 공급함에 있어 그 기술감독 등의 인적 용역도 공급한 것",
+     "prop": "w.serviceWithPlantSupply = some true",
+     "note": "바로 앞 구절(s26 끝)이 \"원심이 적법히 확정한 바와 같이\"라고 한다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "activity := .supervisionWithPlant",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "기술감독이 기자재 공급(과세사업)에 '필수적으로 부수되지 아니하는 용역의 독립 공급'이 아니라는 판단이 곧 결론이다. 함께 공급했다는 사실만으로 독립성이 없다고 끌어내는 기준이 없다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "serviceWithPlant"
+   ],
+   "model": "activity := .technicalService\nserviceWithPlantSupply := some true",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "¬ QualifiedTechBusiness w",
+   "proof": "intro h\nexact h.2.2.2.2 hf.f1",
+   "note": "시행령 제35조 제2호 (다)목 갈래의 부정(약한 목표)이다. 독립된 사업이 아니라는 법리는 이 판결이 참조로 든 92누9715의 판단이다. 함께 든 92누8866은 원문 미확인."
   }
  ]
 }

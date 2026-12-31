@@ -196,53 +196,40 @@
     },
     {
      "name": "f2",
-     "src": "s17",
-     "quote": "제2크레인을 배차받아 운전기사로 종사하다가 2002. 7. 11.경 퇴직한 사실",
+     "src": "s22",
+     "quote": "공소외 1이 피고인의 사업장에서 퇴직한",
      "prop": "w.endKind = some .retire"
     },
     {
      "name": "f3",
-     "src": "s17",
-     "quote": "제2크레인을 배차받아 운전기사로 종사하다가 2002. 7. 11.경 퇴직한 사실",
-     "prop": "w.endDate = some 20020711",
-     "note": "판결문은 '2002. 7. 11.경'이라고 적었다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s18",
-     "quote": "피고인을 제2크레인의 영업에 대하여 사업주 또는 사업경영담당자라고 할 수는 없다",
-     "prop": "w.role ≠ some .owner"
+     "src": "s22",
+     "quote": "공소외 1이 피고인의 사업장에서 퇴직한 2000. 3. 4.경",
+     "prop": "w.endDate = some 20000304",
+     "note": "판결문은 '2000. 3. 4.경'이라고 적었다. 시효 완성까지 8개월이 넘는 차이가 있어 '경'의 폭은 결론을 바꾸지 않는다."
     },
     {
-     "name": "a2",
-     "src": "s18",
-     "quote": "피고인을 제2크레인의 영업에 대하여 사업주 또는 사업경영담당자라고 할 수는 없다",
-     "prop": "¬ BusinessManager w"
+     "name": "f4",
+     "src": "s22",
+     "quote": "이 사건 공소는 그로부터 3년이 지난 2003. 11. 26. 제기되었으므로",
+     "prop": "w.indictedOn = some 20031126"
     },
     {
-     "name": "a3",
-     "src": "s19",
-     "quote": "근로조건의 결정 또는 업무상의 명령이나 지휘감독을 하는 등의 사항에 대하여 일정한 권한과 책임을 부여받았다는 점을 인정할 만한 증거도 없을 뿐만 아니라",
-     "prop": "¬ w.actsForOwner"
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.limitationTolled = none"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "rep_is_manager",
     "accrual"
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 결론은 면소다. 피고인 사업장에서의 퇴직(2000. 3. 4.경)으로 2000. 3. 18.경 성립한 죄의 공소시효(3년)가 공소제기(2003. 11. 26.) 전에 완성되었다는 것인데, 규칙에는 공소시효가 없다(rules_notes '옮기지 않은 것'). 공소제기일과 공소시효 기간을 옮길 어휘도 없다. 그 전제가 된 판단, 곧 공소외 1이 (업체명 생략)건설로 옮긴 뒤(공소사실이 지급사유로 삼은 2002. 7. 11. 퇴직 당시)에는 피고인이 사용자가 아니라는 점만 부분 증명했다.",
-   "partial": {
-    "goal": "¬ Employer w",
-    "proof": "intro h\nrcases h with h | h | h\n· exact ha.a1 h\n· exact ha.a2 h\n· exact ha.a3 h"
-   },
-   "model": "endKind := some .retire\nendDate := some 20020711",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, BusinessManager]",
-   "note": "이 쟁점의 세계는 공소사실이 지급사유로 삼은 2002. 7. 11. 퇴직(제2크레인 운전 기간의 근로관계)이다. 법원은 그와 별개로 피고인 사업장에서의 퇴직일을 2000. 3. 4.경으로 보고 그때를 기준으로 한 죄는 2000. 3. 18.경 성립했다고 했다(s22). 두 퇴직일을 한 세계에 함께 둘 수 없어 뒤의 것은 옮기지 않았다. 사업주·사업경영담당자가 아니라는 것은 법원의 평가라서 판단 전제로 받았다. 옛 추출과 결론(unlawful)은 같다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "endKind := some .retire\nendDate := some 20000304\nindictedOn := some 20031126",
+   "note": "면소. 이 쟁점의 세계는 피고인 사업장에서의 퇴직(2000. 3. 4.경)이다. 공소사실이 적은 2002. 7. 11.의 퇴직은 다른 사업주(공소외 3)의 사업장에서 한 것으로 대법원이 직접 인정했다(s17~s20, 파기자판). 그 뒤에도 피고인이 사용자였는지가 다툰 점이었으므로, 퇴직일은 그 판단을 거친 인정사실이다. 전에는 2002. 7. 11.의 세계에서 사용자가 아니라는 것만 부분 증명했다. 대법원은 성립일을 2000. 3. 18.경으로 적었고 규칙은 3. 19.로 센다.",
+   "same_case_doctrine": [],
+   "goal": "TimeBarred w",
+   "proof": "exact ⟨20000304, 20031126, 3, hf.f3, hf.f4, by decide, hf.f5, by decide⟩"
   }
  ]
 }

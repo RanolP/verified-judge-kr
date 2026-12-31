@@ -43,8 +43,7 @@ structure Findings (w : World) : Prop where
   f8 : w.zoneRatioUsed = true
 
 theorem holding (w : World) (hf : Findings w) : ZoneRatioTimely w := by
-  refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f5]; decide, hf.f6⟩, hf.f8, _, hf.f7, fun d hd => ?_⟩
-  have h := hd.2
+  refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f5]; decide, hf.f6⟩, hf.f8, _, hf.f7, fun d h _ => ?_⟩
   rw [hf.f5] at h
   exact Nat.le_of_lt (Nat.lt_trans (by decide) h)
 

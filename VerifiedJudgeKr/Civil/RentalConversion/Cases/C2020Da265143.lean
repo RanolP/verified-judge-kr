@@ -59,24 +59,38 @@ namespace I2
 /-!
 ## 쟁점 2020다265143-2 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 조문과 다른 자격 약정은 효력이 없고 조문의 요건을 내세워도 신의칙에 반하지 않는다
 [s23] 원문: "피고가 임대차계약의 내용과 달리 구 임대주택법 제21조 제1항을 근거로 우선 분양전환의 요건을 주장하더라도 신의성실의 원칙에 반하는 것이라고 볼 수는 없다"
 
-**미증명** (rule_gap): 대법원은 법과 달리 정한 우선 분양전환 약정은 효력이 없고 임대사업자가 법정 요건을 주장해도 신의칙에 반하지 않는다고 결론을 냈다. 규칙은 약정으로 정한 자격 요건의 효력과 신의칙을 다루지 않으며 이에 맞는 목표도 없다.
+이 판결이 스스로 세운 법리로 증명함: agreement_ineffective
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f1 : w.publicBuilt = some true
+  /-- [m1] 원문: "구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것)" -/
+  f2 : w.basis = some (.cited .act2008)
+  /-- [s15] 원문: "분양전환 당시까지 거주한 무주택자인 임차인에 해당하는 경우 우선 분양전환 자격을 얻을 수 있도록 정하였다" -/
+  f3 : w.agreedStandard = some true
+  /-- [s17] 원문: "제21조 제1항 위반을 이유로 그 이행을 거절하는 것" -/
+  f4 : w.invokesStatute = some true
+
+theorem holding (w : World) (hf : Findings w) : AgreementYields w := by
+  exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicBuilt := some true }
+    publicBuilt := some true
+    basis := some (.cited .act2008)
+    agreedStandard := some true
+    invokesStatute := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

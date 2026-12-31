@@ -22,7 +22,8 @@
   ],
   "unlawful": [
    "¬ Offense w",
-   "Exempt w"
+   "Exempt w",
+   "TimeBarred w"
   ],
   "undetermined": []
  },
@@ -39,7 +40,8 @@
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)"
  },
  "whole_text_fields": [
-  "listed"
+  "listed",
+  "limitationTolled"
  ],
  "evaluative": [
   "worker",
@@ -76,7 +78,9 @@
   "WishMade",
   "Barred",
   "ListedException",
-  "Exempt"
+  "Exempt",
+  "limitationYears",
+  "TimeBarred"
  ],
  "doctrines": {
   "accrual": {
@@ -457,6 +461,12 @@
    "path": "legalize-kr kr/형사소송법/법률.md",
    "article": "제232조, 제327조",
    "note": "처벌불원 의사표시의 시한, 공소기각. data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/형사소송법/법률.md",
+   "article": "형사소송법 제249조 제1항 제5호, 제253조, 법률 제8730호 부칙 제3조",
+   "note": "공소시효 5년(2007. 12. 21.부터). 그 전 3년은 부칙 제3조와 2005도8364 s21·s30의 인용으로 확인. 본문은 data/statutes에 옮기지 않음",
    "versions": []
   }
  ]

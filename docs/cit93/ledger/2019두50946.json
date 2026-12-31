@@ -353,19 +353,49 @@
      "src": "s36",
      "quote": "기타소득으로서 국내원천소득에 해당한다고 주장하였으나",
      "prop": "w.asserted = .other"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 법인세법(2015. 12. 15. 법률 제13555호로 개정되기 전의 것)",
+     "prop": "w.lawBefore = some 13555"
+    },
+    {
+     "name": "f3",
+     "src": "s33",
+     "quote": "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료",
+     "prop": "w.object = .patent"
+    },
+    {
+     "name": "f4",
+     "src": "s33",
+     "quote": "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료",
+     "prop": "w.patentUnregisteredInKR = true"
+    },
+    {
+     "name": "f5",
+     "src": "s33",
+     "quote": "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료",
+     "prop": "w.rightFee = true",
+     "note": "이 금액은 국내 미등록 특허권의 대가로 준 부분이다. 계약의 내용은 s9: \"스마트폰과 태블릿에 대하여 기기당 일정액(이하 ‘이 사건 사용료’라 한다)을 지급받기로 하는 계약\". 어느 호의 소득인지는 여기에 넣지 않고 규칙(ListedRightFee)에서 끌어낸다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "asserted := .other",
+   "doctrines_used": [
+    "listed_right_fee"
+   ],
+   "model": "asserted := .other\nlawBefore := some 13555\nobject := .patent\npatentUnregisteredInKR := true\nrightFee := true",
    "conclusion": {
     "src": "s38",
     "quote": "법인세법상 기타소득에 관한 법리를 오해한 잘못이 없다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "규칙의 `.other`는 (차)목 요건(앞선 호에 들지 않음 ∧ (국내 관련 경제적 이익 ∨ 시행령 유사 소득))을 요구한다. 법원이 배척한 근거는 '8호 사용료소득에 해당함이 명백'과 '기타소득 요건의 증거 없음'이다. 앞의 것을 `inEarlierItem`으로 받으면 다툰 소득 구분을 전제로 받는 것이고, 뒤의 것은 반대 사실로 바꿀 수 없어 증명하지 않는다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "listed_right_fee"
+   ],
+   "goal": "¬ Taxable .territorial w",
+   "proof": "apply not_taxable_of_source\nintro h\nsimp only [Source, hf.f1] at h\nexact h.1 (Or.inr (Or.inl ⟨hf.f5, Or.inr ⟨hf.f3, Or.inr (by simp [Has, hf.f2])⟩⟩))",
+   "note": "특허권의 대가는 제93조 제8호 (가)목과 후문(국외 등록 특허권)의 문언상 사용료 호의 소득이어서, \"제1호부터 제9호까지의 소득 외의 소득\"인 제10호 (차)목에 들지 않는다. 법원의 \"사용료소득에 해당함이 명백\"이라는 판단은 전제로 받지 않았다. 미등록 특허의 사용지 해석(2021두59908로 바뀐 부분)에는 기대지 않는다."
   }
  ]
 }

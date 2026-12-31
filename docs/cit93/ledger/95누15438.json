@@ -109,19 +109,37 @@
      "src": "s8",
      "quote": "손해배상금 합계",
      "prop": "w.asserted = .assetDamages"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "원고를 상대로 국내에 손해배상 청구소송을 제기하여",
+     "prop": "w.relatedAsset = .damagesClaim",
+     "note": "받은 돈이 관련된 것으로 판결문에 나오는 것은 원고에 대한 손해배상청구권이다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "국내에는 사업장을 두고 있지 아니한 외국법인",
+     "prop": "w.hasKRPE = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "asserted := .assetDamages",
+   "doctrines_used": [
+    "damages_claim_not_asset"
+   ],
+   "model": "asserted := .assetDamages\nrelatedAsset := .damagesClaim\nhasKRPE := some false",
    "conclusion": {
     "src": "s13",
     "quote": "원심판결은 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원의 판단 하나가 곧 결론이라 전제로 받으면 순환이 된다. 지급액이 \"국내에 있는 자산과 관련하여\" 받은 것인지가 쟁점인데, 판결은 \"할 수 없음이 분명\"하다고만 하고 관련 자산이 무엇인지 정하는 법리를 적지 않았다. 손해배상청구권이 국내 자산이 아니라는 일반 법리는 뒤의 97누966에서 적혔다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "same_case_doctrine": [
+    "damages_claim_not_asset"
+   ],
+   "goal": "¬ Taxable .territorial w",
+   "proof": "apply not_taxable_of_source\nintro h\nsimp [Source, AssetDamagesSource, hf.f1, hf.f2] at h",
+   "note": "손해배상청구권이 국내에 있는 자산이 아니라는 법리는 뒤의 97누966 [s11]이 이 판결을 참조로 들어 적은 것이다. 국내에서 영위하는 사업에 관련된 배상금인지는 규칙(AssetDamagesSource)이 따로 보지 않는다."
   }
  ]
 }

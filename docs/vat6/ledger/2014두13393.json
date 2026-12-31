@@ -140,8 +140,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s12",
-     "quote": "이 사건 신탁계약을 체결한 다음",
+     "src": "s16",
+     "quote": "이 사건 토지 위에 건축 중이던 미완성건물(이하 ‘이 사건 건물’이라 한다)",
      "prop": "w.object = some .building"
     },
     {

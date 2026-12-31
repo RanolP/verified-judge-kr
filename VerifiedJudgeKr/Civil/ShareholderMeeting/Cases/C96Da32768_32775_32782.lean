@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f5 : w.unnotified = some true
 
 theorem holding (w : World) (hf : Findings w) : OmissionHarmless w := by
-  exact ⟨hf.f5, hf.f3, Or.inl hf.f4⟩
+  exact ⟨hf.f5, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 

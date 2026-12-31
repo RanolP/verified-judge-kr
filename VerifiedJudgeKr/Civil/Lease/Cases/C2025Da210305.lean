@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: owner_extinguishes
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고는 2012. 1. 12. 소외 1과 그 소유인 이 사건 부동산에 관하여 이 사건 임대차계약을 체결하였다" -/
   f1 : w.leased = true
@@ -41,10 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.occRole = some .designated
   /-- [s14] 원문: "2017. 12. 8. 소외 2 앞으로 소유권이전등기를 마쳐주었다" -/
   f7 : w.registrantOwned = some 20171208
+  /-- [s12] 원문: "소외 2는 그 무렵 피고 및 소외 1로부터 이 사건 부동산을 인도받아 주민등록을 마쳤고" -/
+  f8 : ∃ y : Nat, w.occRegistered = some y ∧ y < 20171208
 
 theorem holding (w : World) (hf : Findings w) : OppBarred w ∧ PriBarred w := by
-  have hb : OwnerExtinguished w := ⟨hf.f1, 20171208, hf.f7⟩
-  exact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩
+  obtain ⟨y, hy, hlt⟩ := hf.f8
+  have hb : OwnerExtinguished w := ⟨hf.f1, 20171208, y, hf.f7, Or.inr hy, hlt⟩
+  exact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +58,11 @@ def model : World :=
     rivalDate := some 20171208
     corp := some .publicHousing
     occRole := some .designated
-    registrantOwned := some 20171208 }
+    registrantOwned := some 20171208
+    occRegistered := some 20120112 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -8,10 +8,14 @@
  "base": "World.base",
  "goals": {
   "cancel": [
-   "CancelGround w"
+   "CancelGround w",
+   "ServiceValid w ∧ ProofMissed w"
   ],
   "keep": [
-   "¬ CancelGround w"
+   "¬ CancelGround w",
+   "w.injunctionFirst = false → ¬ CancelGround w",
+   "¬ w.abandoned → ¬ CancelGround w",
+   "EffectRemains w"
   ],
   "standing": [
    "Standing w"
@@ -23,7 +27,8 @@
    "NoInterest w"
   ],
   "not_moot": [
-   "¬ NoInterest w"
+   "¬ NoInterest w",
+   "¬ StageMoots w"
   ],
   "exec_late": [
    "ExecLate w"
@@ -33,7 +38,13 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "ServiceValid w ∧ ProofMissed w",
+  "w.injunctionFirst = false → ¬ CancelGround w",
+  "¬ w.abandoned → ¬ CancelGround w",
+  "EffectRemains w",
+  "¬ StageMoots w"
+ ],
  "conclusion_ko": {
   "cancel": "신청인이 든 취소사유가 있다",
   "keep": "신청인이 든 취소사유가 없다",
@@ -61,7 +72,8 @@
   "otherMoot",
   "noSuitThroughout",
   "cannotRefile",
-  "coversBefore1990"
+  "coversBefore1990",
+  "rescissionBinds"
  ],
  "rule_predicates": [
   "dayNum",
@@ -89,7 +101,10 @@
   "Standing",
   "NoInterest",
   "ExecStarts",
-  "ExecLate"
+  "ExecLate",
+  "ServiceValid",
+  "EffectRemains",
+  "StageMoots"
  ],
  "doctrines": {
   "proof_in_period": {
@@ -346,6 +361,70 @@
    "text": "보전처분 절차의 화해권고결정에는 2주의 집행기간이 적용되지 않는다",
    "sources": [
     "2022마5873"
+   ]
+  },
+  "order_counsel_service": {
+   "text": "보전처분 신청절차의 소송위임은 제소명령 신청사건에도 미쳐, 그 대리인에게 한 제소명령의 송달은 적법하다",
+   "sources": [
+    "2003마1209"
+   ]
+  },
+  "title_no_suit": {
+   "text": "이미 집행권원이 있으면 제소명령을 받고 다시 본안의 소를 제기할 필요가 없다(구법, 하급심)",
+   "sources": [
+    "95카단8516"
+   ]
+  },
+  "paid_no_diversion": {
+   "text": "피보전권리가 변제로 소멸하면 사정변경이고, 가압류를 다른 권리의 보전에 유용할 수 없다",
+   "sources": [
+    "93므1259"
+   ]
+  },
+  "future_claim_reason": {
+   "text": "장래 발생할 권리를 피보전권리로 한 가압류는, 본안판결이 기초 법률관계를 인정하면서 청구권이 아직 발생하지 않았다는 이유로 기각한 것만으로 취소할 수 없다",
+   "sources": [
+    "2003다18005"
+   ]
+  },
+  "rescission_third_party": {
+   "text": "해제 전에 매매 목적물을 가압류한 채권자는 민법 제548조 제1항 단서의 제3자이고, 말소청구권을 보전하는 가처분이 앞서 있으면 다르다",
+   "sources": [
+    "99다40937",
+    "2003다33004"
+   ]
+  },
+  "land_permit_claim": {
+   "text": "토지거래허가 전의 매매에 기한 소유권이전등기청구권은 처분금지가처분의 피보전권리가 될 수 없고, 나중에 허가를 받아도 그 가처분이 온전해지지 않는다",
+   "sources": [
+    "96다54164",
+    "2010마818"
+   ]
+  },
+  "legal_obstacle": {
+   "text": "집행권원을 얻었어도 즉시 집행에 착수할 수 없는 법률상 장애가 있으면 본집행을 하지 않은 것만으로 보전의 필요성이 소멸하지 않는다",
+   "sources": [
+    "84다카2331",
+    "2006다24568"
+   ]
+  },
+  "same_basis_effect": {
+   "text": "본안에서 피보전채권의 일부만 인정돼도 인정된 나머지와 청구기초가 같은 채권(원금의 지연손해금 등)에 보전의 효력이 미친다",
+   "sources": [
+    "95다22788",
+    "2006다24568"
+   ]
+  },
+  "erased_not_moot": {
+   "text": "가압류등기가 직권말소돼도 가압류결정의 효력은 남아 집행의 존속 여부에 관계없이 취소를 신청할 수 있다",
+   "sources": [
+    "2018마1006"
+   ]
+  },
+  "merged_revocation": {
+   "text": "경매개시결정의 취소결정은 확정되어야 효력이 생기므로, 그 결정이 뒤집혔으면 본압류로 이행된 본집행은 유효하게 진행 중이다",
+   "sources": [
+    "2008마950"
    ]
   }
  }

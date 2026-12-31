@@ -21,46 +21,35 @@ namespace I2
 
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s30] 원문: "이 사건 공소는 그로부터 3년이 지나 제기되어 공소시효가 완성된 때에 해당하므로, 형사소송법 제326조 제3호에 의하여 면소를 선고한다"
-
-**미증명** (rule_gap): 법원의 결론은 면소다. 피고인 사업장에서의 퇴직(2000. 3. 4.경)으로 2000. 3. 18.경 성립한 죄의 공소시효(3년)가 공소제기(2003. 11. 26.) 전에 완성되었다는 것인데, 규칙에는 공소시효가 없다(rules_notes '옮기지 않은 것'). 공소제기일과 공소시효 기간을 옮길 어휘도 없다. 그 전제가 된 판단, 곧 공소외 1이 (업체명 생략)건설로 옮긴 뒤(공소사실이 지급사유로 삼은 2002. 7. 11. 퇴직 당시)에는 피고인이 사용자가 아니라는 점만 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제36조" -/
   f1 : w.charge = .lsa
-  /-- [s17] 원문: "제2크레인을 배차받아 운전기사로 종사하다가 2002. 7. 11.경 퇴직한 사실" -/
+  /-- [s22] 원문: "공소외 1이 피고인의 사업장에서 퇴직한" -/
   f2 : w.endKind = some .retire
-  /-- [s17] 원문: "제2크레인을 배차받아 운전기사로 종사하다가 2002. 7. 11.경 퇴직한 사실" -/
-  f3 : w.endDate = some 20020711
+  /-- [s22] 원문: "공소외 1이 피고인의 사업장에서 퇴직한 2000. 3. 4.경" -/
+  f3 : w.endDate = some 20000304
+  /-- [s22] 원문: "이 사건 공소는 그로부터 3년이 지난 2003. 11. 26. 제기되었으므로" -/
+  f4 : w.indictedOn = some 20031126
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.limitationTolled = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "피고인을 제2크레인의 영업에 대하여 사업주 또는 사업경영담당자라고 할 수는 없다" -/
-  a1 : w.role ≠ some .owner
-  /-- [s18] 원문: "피고인을 제2크레인의 영업에 대하여 사업주 또는 사업경영담당자라고 할 수는 없다" -/
-  a2 : ¬ BusinessManager w
-  /-- [s19] 원문: "근로조건의 결정 또는 업무상의 명령이나 지휘감독을 하는 등의 사항에 대하여 일정한 권한과 책임을 부여받았다는 점을 인정할 만한 증거도 없을 뿐만 아니라" -/
-  a3 : ¬ w.actsForOwner
+theorem holding (w : World) (hf : Findings w) : TimeBarred w := by
+  exact ⟨20000304, 20031126, 3, hf.f3, hf.f4, by decide, hf.f5, by decide⟩
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Employer w := by
-  intro h
-  rcases h with h | h | h
-  · exact ha.a1 h
-  · exact ha.a2 h
-  · exact ha.a3 h
-
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     endKind := some .retire
-    endDate := some 20020711 }
+    endDate := some 20000304
+    indictedOn := some 20031126 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, BusinessManager]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

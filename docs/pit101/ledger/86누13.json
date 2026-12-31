@@ -135,28 +135,60 @@
      "prop": "w.income = .transfer"
     },
     {
+     "name": "f6",
+     "src": "s10",
+     "quote": "한국감정원에 시가감정을 의뢰한 결과 동 대지의 같은해 6.23 현재의 시가가 금 100,000원으로 감정평가되었음",
+     "prop": "w.appraisals = [100000]",
+     "note": "평당 가액. 원고도 인정했다고 한 부분이다."
+    },
+    {
      "name": "f7",
      "src": "s11",
      "quote": "이 사건 토지",
      "prop": "w.asset = .realEstate"
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "동 대지의 같은해 6.23 현재의 시가",
+     "prop": "w.appraisedAsOf = some 19820623",
+     "note": "\"같은해\"는 1982년이다(s8·s10)."
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "이건 토지중 대지화 된 부분의 싯가가 평당 금100,000원 상당이었음",
+     "prop": "w.appraisedChanged = some true"
+    },
+    {
+     "name": "f10",
+     "src": "s8",
+     "quote": "같은해 7.3 이건 토지에 대하여 위 약정대로 평당 금 1,350원에 매매계약이 체결된 사실",
+     "prop": "w.contractDate = some 19820703",
+     "note": "\"같은해\"는 1982년이다(s10에 \"계약당일인 1982.7.3\")."
+    },
+    {
+     "name": "f11",
+     "src": "s10",
+     "quote": "그 제한이 모두 해제되고 그중 일부는 이미 대지로 조성된 뒤에 이건 매매계약이 체결된 것",
+     "prop": "w.changedBeforeContract = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "basis := .art55\ntaxpayerRepresents := true\ndeal := .sale\nprice := 1350\nincome := .transfer\nasset := .realEstate",
+   "doctrines_used": [
+    "appraisal_market",
+    "deal_time"
+   ],
+   "model": "basis := .art55\ntaxpayerRepresents := true\ndeal := .sale\nprice := 1350\nincome := .transfer\nasset := .realEstate\nappraisals := [100000]\nappraisedAsOf := some 19820623\nappraisedChanged := some true\ncontractDate := some 19820703\nchangedBeforeContract := some true",
    "conclusion": {
     "src": "s12",
     "quote": "조세의 부담을 부당하게 감소시킨 거래행위에 해당된다"
    },
-   "note": "평당 가액. 대지화된 598.18평분.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툼은 시가를 어느 시점·현황(약정 당시 임야, 계약 체결 당시 대지)으로 보는지다. 감정가액을 시가로 보는 규칙에 평가 기준시점이 없어 그 판단 없이 성립한다.",
-   "partial": {
-    "goal": "IncomeCovered w ∧ Related w",
-    "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2)))⟩"
-   },
-   "same_case_doctrine": []
+   "note": "평당 가액. 대지화된 598.18평분. 다툰 점(약정 당시의 임야가 아니라 계약 당시의 대지로 본다)은 AppraisalFitsDeal이 정한다. 거래 당시를 기준으로 한다는 법리는 88누5273에서 가져왔다.",
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "Denied w ∧ AppraisalFitsDeal w",
+   "proof": "refine ⟨⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2))), ?_⟩, ⟨19820623, 19820703, hf.f8, hf.f10, by decide⟩, true, hf.f11, hf.f9⟩\nsimp only [TypeMet, hf.f1, hf.f3]\nexact ⟨100000, .appraisal 100000 (by simp [hf.f6]) (by simp [hf.f7]), by simp [hf.f4], Or.inl (Or.inl hf.f1)⟩"
   }
  ]
 }

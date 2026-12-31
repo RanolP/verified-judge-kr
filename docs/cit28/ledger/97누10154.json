@@ -117,8 +117,26 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "관리기관인 상공부장관이 이를 반려함으로 인하여",
-     "prop": "w.ground = .otherListed"
+     "quote": "임대동의신청을 하였으나, 관리기관인 상공부장관이 이를 반려함으로 인하여",
+     "prop": "w.leaseConsent = some .industrialPark"
+    },
+    {
+     "name": "f2",
+     "src": "s14",
+     "quote": "당초 이 사건 부동산에 관하여 임대보증금을 금 600,000,000원으로 하여 임대동의신청을 하였으나, 관리기관인 상공부장관이 이를 반려",
+     "prop": "w.leasePriceRefused = some 600000000"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "임대보증금을 금 450,000,000원으로 감액하여 신청함으로써 비로소 임대동의를 받게 되었다",
+     "prop": "w.leasePriceApproved = some 450000000"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "부동산가액의 일정비율에 미달하는 이 사건에",
+     "prop": "w.rentBelowRatio = some true"
     }
    ],
    "assessments": [],
@@ -126,11 +144,17 @@
     "src": "s15",
     "quote": "비업무용 부동산에서 제외된다고 한 원심의 판단은 위와 같은 법리를 따른 것으로서 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대용 부동산 수입금액 비율(구 규칙 제18조 제3항 제11호)과 임대료 제한 제외 단서를 담은 규칙이 없다. otherListed의 본문 요건은 옮기지 않아 부정 목표도 증명되지 않는다.",
-   "model": "ground := .otherListed",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "leaseConsent := some .industrialPark\nleasePriceRefused := some 600000000\nleasePriceApproved := some 450000000\nrentBelowRatio := some true",
+   "same_case_doctrine": [
+    "rent_limited"
+   ],
+   "goal": "¬ LowRentRealty w",
+   "proof": "rintro ⟨_, _, h⟩\nexact h ⟨hf.f1, 600000000, 450000000, hf.f2, hf.f3, by decide⟩",
+   "doctrines_used": [
+    "rent_limited"
+   ],
+   "note": "\"임대료를 제한하는 승인에 해당한다\"는 판단(s13)은 전제로 받지 않고, 반려된 가격과 낮추어 동의받은 가격에서 끌었다. 제11호 전단만 부정했다."
   }
  ]
 }

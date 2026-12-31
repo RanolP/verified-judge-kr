@@ -96,25 +96,21 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "이 사건 부동산에 관하여 가압류결정을 함으로써",
-     "prop": "w.measure = some .attachment"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "이 사건 부동산에 관하여 가압류결정을 함으로써",
-     "prop": "w.form = some .decision"
+     "src": "s10",
+     "quote": "1991.1.15. 위 매매계약을 해제하고 위 소유권이전등기의말소를 구한다는 것인바, 그렇다면 신청인은 위 매매계약해제의 의사표시를 하기 전인 1990.4.26. 이 사건 부동산에 관하여 가압류결정을 얻어 1990.4.30. 그 등기를 경료한",
+     "prop": "w.circumstance = some (.saleRescinded 19900430 19910115)"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "ground := some .changed\nmeasure := some .attachment\nform := some .decision",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "내세운 사정은 가압류 뒤 매매계약이 해제되어 제3자인 신청인이 채무자를 상대로 등기말소 확정판결을 받고 소유권을 회복했다는 것이다(s10). 법원은 해제로 해제 전의 가압류채권자의 권리를 해할 수 없다(민법 제548조 제1항 단서)는 이유로 배척했다. 규칙의 circumstance에는 보전처분 뒤 목적물 소유권이 제3자에게 돌아간 사정이 없고(earlierJudgment는 보전처분 전의 판결), 이 법리도 규칙에 없다.",
-   "note": "신청인은 가압류 채무자가 아니지만 법원이 신청인 적격은 판단하지 않아 쟁점으로 만들지 않았다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "rescission_third_party"
+   ],
+   "status": "proved",
+   "model": "ground := some .changed\ncircumstance := some (.saleRescinded 19900430 19910115)",
+   "note": "매매(1990. 1. 5.)로 신청외 회사에 등기를 넘긴 뒤 가압류가 되었고 그 뒤에 해제했다는 사실, 말소판결이 확정됐다는 사실도 s10에 있다. 말소청구권을 보전하는 가처분이 가압류에 앞서 있었는지는 판결문에 말이 없어 조건으로 남긴 약한 목표다. 신청인은 가압류 채무자가 아니지만 법원이 신청인 적격은 판단하지 않아 쟁점으로 만들지 않았다.",
+   "same_case_doctrine": [],
+   "goal": "w.injunctionFirst = false → ¬ CancelGround w",
+   "proof": "intro hi h\nsimp only [CancelGround, hf.f1, Changed, hf.f2] at h\nrw [hi] at h\nexact absurd h.1 (by decide)"
   }
  ]
 }

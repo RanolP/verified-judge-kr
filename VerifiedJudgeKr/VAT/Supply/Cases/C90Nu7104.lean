@@ -61,33 +61,25 @@ namespace I2
 
 법원의 결론: 재화의 공급이 아니다
 [s9] 원문: "사업폐지시 잔존재화의 자가공급으로 의제할 수는 없는 것이다"
+
+**미증명** (rule_gap): 건설업 등록을 말소했어도 임대업을 계속하므로 폐업이 아니라는 판단이 곧 결론이다. 업종 일부 폐지가 폐업인지 정하는 규칙이 없고, closedOn을 비우는 것을 그 판단의 대용으로 쓰지 않는다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 목표(NoClosure)가 임대업을 계속한 사실과 closedOn = none을 그대로 되풀이했고, closedOn = none은 판결문의 침묵에서 온 것이었다. 일부 사업의 폐지는 폐업이 아니라는 법리(2010두29192)는 있으나, 그것으로 ¬ ClosureSupply를 끌어내려면 closedOn의 뜻을 고쳐야 한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "분양목적으로 아파트 및 점포용건물 1동을 신축하고" -/
   f1 : w.object = some .building
   /-- [s9] 원문: "부동산임대업을 계속 영위하는" -/
   f2 : w.business = some .rental
-  /-- [s9] 원문: "이 사건 점포양도 이후에도 나머지 미분양점포들로 부동산임대업을 계속 영위하는" -/
-  f3 : w.otherBusinessAtPlace = some true
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f4 : w.closedOn = none
-
-theorem holding (w : World) (hf : Findings w) : NoClosure w := by
-  exact ⟨hf.f3, hf.f4⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
-    business := some .rental
-    otherBusinessAtPlace := some true }
+    business := some .rental }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -219,23 +219,22 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "이 사건 가압류결정의 피보전채권",
-     "prop": "w.measure = some .attachment"
-    },
-    {
-     "name": "f2",
-     "src": "s17",
-     "quote": "이 사건 가압류결정의 피보전채권",
-     "prop": "w.form = some .decision"
+     "quote": "제2판결에 기한 원금 5,000만 원 및 이에 대한 지연손해금 채권을 제외한 나머지 피보전채권은 변제 등으로 소멸",
+     "prop": "w.leftParts = [.namedPrincipal, .delayInterest]"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "피보전채권 일부가 인정되지 않아도 청구기초가 같은 채권에는 가압류의 보전 효력이 미친다는 법리가 규칙에 없다. 이 부분에 대해 신청인이 든 취소사유를 특정하는 구절도 없다.",
-   "model": "measure := some .attachment\nform := some .decision",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "same_basis_effect"
+   ],
+   "status": "proved",
+   "model": "leftParts := [.namedPrincipal, .delayInterest]",
+   "same_case_doctrine": [
+    "same_basis_effect"
+   ],
+   "goal": "EffectRemains w",
+   "proof": "refine ⟨by rw [hf.f1]; simp, ?_⟩\nrw [hf.f1]\nintro p hp\nsimp at hp\nexact hp.elim Or.inl fun h => Or.inr (Or.inl h)",
+   "note": "남은 원금과 지연손해금에 가압류의 보전 효력이 미친다는 것까지인 약한 목표다. 신청인이 이 부분에 든 취소사유를 특정하는 구절이 없어 ¬ CancelGround로 적지 않았다. 지연손해금의 청구기초가 원금과 같다는 것은 원심 판단을 전제로 받지 않고 95다22788의 법리에서 끌어냈다."
   }
  ]
 }

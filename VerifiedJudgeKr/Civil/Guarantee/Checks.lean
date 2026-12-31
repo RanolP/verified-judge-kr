@@ -151,4 +151,34 @@ example : ¬ Reduced { fund with principal := 100, uncutPrincipal := 100, burden
   simp [Reduced, PlanException, fund, World.base, fundFrom]
 example : ¬ CutReaches { fund with cut := .reorgPlan } := not_cutReaches_of_reorg _ rfl
 
+/-! ## 2027-01에 더한 규칙 -/
+
+-- 출자전환: 시가가 갈음하기로 한 액보다 크면 그 액까지만 변제로 본다. 신주나 시가가 없으면 공제가 없다.
+example : equityPaid { World.base with equity := [(227, 170805853), (80, 60705206)], equityPrice := 5000 } = 1535000 := by decide
+example : equityPaid { World.base with equity := [(10, 30)], equityPrice := 5 } = 30 := by decide
+example : ¬ EquityDeducts { World.base with equity := [(10, 30)], equityPrice := 0 } := by unfold EquityDeducts; decide
+example : ¬ EquityDeducts World.base := by simp [EquityDeducts, equityPaid, World.base]
+-- 실권: 기금 특칙이 미치는 경우가 아니면 보증채무에 미치지 않는다. 특칙이 미치면 부정은 서지 않는다.
+example : ¬ ForfeitureReaches { World.base with forfeitedOn := some 20200101 } := by simp [ForfeitureReaches, World.base]
+example : ForfeitureReaches { World.base with forfeitedOn := some 20130528, nationalFund := true, fundReduction := True } := by
+  simp [ForfeitureReaches, fundFrom]
+example : ¬ ForfeitureReaches { World.base with forfeitedOn := some 20130527, nationalFund := true, fundReduction := True } := by
+  simp [ForfeitureReaches, fundFrom]
+-- 절차 종결 뒤의 합의: 이미 면제된 부분이 아니면 미친다.
+example : LaterCutReaches { World.base with settledAfter := true } := by simp [LaterCutReaches, World.base]
+example : ¬ LaterCutReaches { World.base with settledAfter := true, exemptedByPlan := true } := by simp [LaterCutReaches]
+-- 보증인의 회생계획: 인가 전의 변제만 있으면 이 법리가 아니다.
+example : ¬ GuarantorPlanCapped { World.base with guarantorPlanOn := some 20150122, debtPaidFrom := some 20150121 } := by
+  simp [GuarantorPlanCapped]
+-- 기판력: 보증인이 당사자였으면 부정이 서지 않는다.
+example : RulingBinds { World.base with ruling := some .withGuarantor } := rfl
+-- 이행기 연장: 동의 약정이 있으면 확정채무라도 부정이 서지 않는다. 확정채무가 아니면 규칙이 정하지 않는다.
+example : ExtensionDischarges { World.base with maturityExtended := true, extensionNeedsConsent := true, fixedDebt := True } := by
+  simp [ExtensionDischarges]
+example : ¬ ∀ w : World, w.extensionNeedsConsent = false → ¬ ExtensionDischarges w := fun h =>
+  h { World.base with maturityExtended := true, extensionRelieves := True } rfl ⟨rfl, Or.inr ⟨id, trivial⟩⟩
+-- 연장된 이행기: 보증기간 말일까지면 기간 안이다. 그런 약정이 없으면 이 법리가 아니다.
+example : ¬ ExtendedDueOutside { World.base with mutualGuarantee := true, periodAgreed := true, accidentInPeriod := true, periodEnd := 19980118, dueExtendedTo := some 19980118 } := by simp [ExtendedDueOutside]
+example : ¬ ExtendedDueOutside { World.base with mutualGuarantee := true, periodAgreed := true, periodEnd := 19980118, dueExtendedTo := some 19980520 } := by simp [ExtendedDueOutside, World.base]
+
 end VJK.Civil.Guarantee.Checks

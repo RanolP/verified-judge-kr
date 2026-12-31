@@ -111,7 +111,7 @@
     "pledge_until_transfer"
    ],
    "goal": "PledgedProperty w",
-   "proof": "exact ⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f3, hf.f2, by decide⟩",
+   "proof": "have ho : OldLaw w := by simp [OldLaw, hf.f1]\nexact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩",
    "doctrines_used": [
     "pledge_until_transfer"
    ]

@@ -351,6 +351,9 @@ structure World where
   contractDate : Option Date := none
   /-- [평가] 체결일이 판결에 없는 그 임대 계약이 그 기준일 전에 체결되었다. -/
   undatedContractBefore : Date → Prop := unknownContractBefore
+  /-- 설비·기자재 공급계약을 맺고 그 기자재를 공급하면서 그 설치·기술감독 등 인적용역도 아울러 공급하였다.
+  `none`은 판결문에 없음. -/
+  serviceWithPlantSupply : Option Bool := none
 
 def World.base : World := {}
 
@@ -620,10 +623,13 @@ def IndividualTechService (w : World) : Prop :=
     StartedBefore1999 w
 
 /-- 기술사업·설계제도사업 등. [법리 95누7376, 98두2119] 기술사·건축사 또는 동급 이상의 자격이 있어야 하고,
-[법리 98두2713] 과세사업에 부수되지 않아야 한다. -/
+[법리 98두2713] 과세사업에 부수되지 않아야 한다.
+제35조 본문은 독립된 사업으로 공급하는 용역일 것을 요구한다. [법리 serviceWithPlant: 92누9715, 95누1071이 참조로 인용] 설비공급계약에 따라 기자재를
+공급하면서 그 설치감독 등 인적용역도 아울러 공급한 것은 독립한 사업으로 기술사업 등을 영위하며 용역을 공급한 경우가 아니다. -/
 def QualifiedTechBusiness (w : World) : Prop :=
   (w.activity = .engineeringDesign ∨ w.activity = .technicalService) ∧
-    w.technicalQualification = some true ∧ ¬ Incidental w ∧ StartedBefore1999 w
+    w.technicalQualification = some true ∧ ¬ Incidental w ∧ StartedBefore1999 w ∧
+    w.serviceWithPlantSupply ≠ some true
 
 /-! ## 법 제12조 제1항 제7호: 방송 (광고 제외) -/
 

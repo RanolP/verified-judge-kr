@@ -74,7 +74,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: residual_opposable
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "임차인인 피고가 이 사건 건물에 대하여 진행되고 있던 경매절차에서" -/
   f1 : w.leased = true
@@ -86,16 +86,16 @@ structure Findings (w : World) : Prop where
   f4 : w.deposit = some 15000000
   /-- [s15] 원문: "그 보증금 15,000,000원 전액에 대하여 배당요구를 하였으나" -/
   f5 : w.demandedAll = true
-  /-- [s15] 원문: "배당받을 수 있었던 금액은 금 5,000,000원(실제로 배당받은 금액도 같은 금액이다)에 불과하였음을 알 수 있으므로" -/
-  f6 : w.payable = some 5000000
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "법 제3조 제1항, 제3조의2 제1항, 제8조 제1항 규정의 요건을 갖춤으로써 위 두 가지 권리를 겸유하고 있던 임차인인 피고가" -/
   a1 : OppRequisites w
+  /-- [s15] 원문: "배당받을 수 있었던 금액은 금 5,000,000원(실제로 배당받은 금액도 같은 금액이다)에 불과하였음을 알 수 있으므로" -/
+  a2 : w.payable = some 5000000
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Residual w := by
-  exact ⟨ha.a1, hf.f3, hf.f5, 15000000, 5000000, hf.f4, hf.f6, by decide⟩
+  exact ⟨ha.a1, hf.f3, hf.f5, 15000000, 5000000, hf.f4, ha.a2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -111,8 +111,7 @@ def model : World :=
     seniorDate := some 19950601 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩
-  · rfl
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, rfl⟩⟩
   · rfl
   · rfl
   · rfl

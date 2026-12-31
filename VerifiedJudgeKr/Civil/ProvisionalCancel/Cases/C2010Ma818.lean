@@ -61,31 +61,32 @@ namespace I2
 법원의 결론: 신청인이 든 취소사유가 있다
 [s21] 원문: "사정변경으로 인한 가처분 취소신청을 통해 이 사건 가처분의 취소를 구할 수 있다고 봄이 상당하므로"
 
-**미증명** (rule_gap): [순환] 피보전권리가 없음이 분명한지(허가 전 매매계약에 기한 청구권인지, 나중에 받은 허가로 보완되는지)가 다툼이라 s20의 판단을 claimExtinguished로 받으면 결론을 받는 셈이다. 가처분 당시 토지거래허가가 없었고 2008. 11. 28.에야 받았다는 사실(s9, s13)에서 끌어낼 어휘와 규칙이 없다.
+이 판결이 스스로 세운 법리로 증명함: land_permit_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "신청인은 사정변경에 의한" -/
   f1 : w.ground = some .changed
-  /-- [s19] 원문: "가처분결정 당시 피보전권리가 존재하지 않았다는 등의 신청인의 주장" -/
-  f2 : w.circumstance = some .claimGone
+  /-- [s13] 원문: "매수인인 피신청인들이 매매계약 체결 및 가처분 기입등기 경료 후 2008. 11. 28. 화성시장으로부터 토지거래계약에 관한 허가를 받아" -/
+  f2 : w.circumstance = some (.unpermittedLand true)
+  /-- [s15] 원문: "이 사건 가처분신청서에 피보전권리로 ‘소유권이전등기청구권’이 특정되어 있고" -/
+  f3 : w.securedRight = some .transferRegistration
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.claimExtinguished → CancelGround w := by
-  intro h
-  simpa [CancelGround, Changed, hf.f1, hf.f2] using h
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  simp only [CancelGround, hf.f1, Changed, hf.f2, hf.f3]
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     ground := some .changed
-    circumstance := some .claimGone }
+    circumstance := some (.unpermittedLand true)
+    securedRight := some .transferRegistration }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

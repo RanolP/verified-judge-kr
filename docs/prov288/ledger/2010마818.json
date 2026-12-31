@@ -199,23 +199,30 @@
     },
     {
      "name": "f2",
-     "src": "s19",
-     "quote": "가처분결정 당시 피보전권리가 존재하지 않았다는 등의 신청인의 주장",
-     "prop": "w.circumstance = some .claimGone",
-     "note": "circumstance는 신청인이 내세운 사정이다. 내세웠다는 것만 옮기고 피보전권리가 없다는 평가는 옮기지 않는다."
+     "src": "s13",
+     "quote": "매수인인 피신청인들이 매매계약 체결 및 가처분 기입등기 경료 후 2008. 11. 28. 화성시장으로부터 토지거래계약에 관한 허가를 받아",
+     "prop": "w.circumstance = some (.unpermittedLand true)"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "이 사건 가처분신청서에 피보전권리로 ‘소유권이전등기청구권’이 특정되어 있고",
+     "prop": "w.securedRight = some .transferRegistration"
     }
    ],
    "assessments": [],
-   "model": "ground := some .changed\ncircumstance := some .claimGone",
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[순환] 피보전권리가 없음이 분명한지(허가 전 매매계약에 기한 청구권인지, 나중에 받은 허가로 보완되는지)가 다툼이라 s20의 판단을 claimExtinguished로 받으면 결론을 받는 셈이다. 가처분 당시 토지거래허가가 없었고 2008. 11. 28.에야 받았다는 사실(s9, s13)에서 끌어낼 어휘와 규칙이 없다.",
-   "partial": {
-    "goal": "w.claimExtinguished → CancelGround w",
-    "proof": "intro h\nsimpa [CancelGround, Changed, hf.f1, hf.f2] using h"
-   },
-   "same_case_doctrine": []
+   "model": "ground := some .changed\ncircumstance := some (.unpermittedLand true)\nsecuredRight := some .transferRegistration",
+   "doctrines_used": [
+    "claim_gone",
+    "land_permit_claim"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [
+    "land_permit_claim"
+   ],
+   "goal": "CancelGround w",
+   "proof": "simp only [CancelGround, hf.f1, Changed, hf.f2, hf.f3]",
+   "note": "피보전권리가 없음이 분명하다는 판단(s20)은 전제로 받지 않았다. 허가 전에는 그런 가처분이 허용되지 않는다는 것은 인용한 96다54164의 법리(원문 미확인)이고, 나중의 허가로 보완되지 않는다는 것은 이 결정(s13)이 세운 법리다."
   }
  ]
 }

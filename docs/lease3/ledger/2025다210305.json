@@ -254,6 +254,13 @@
      "src": "s14",
      "quote": "2017. 12. 8. 소외 2 앞으로 소유권이전등기를 마쳐주었다",
      "prop": "w.registrantOwned = some 20171208"
+    },
+    {
+     "name": "f8",
+     "src": "s12",
+     "quote": "소외 2는 그 무렵 피고 및 소외 1로부터 이 사건 부동산을 인도받아 주민등록을 마쳤고",
+     "prop": "∃ y : Nat, w.occRegistered = some y ∧ y < 20171208",
+     "note": "\"그 무렵\"은 전대차계약일인 2012. 1. 12.(s11) 무렵이다. 소유권이전등기(2017. 12. 8.) 전이라는 것만 옮겼다."
     }
    ],
    "assessments": [],
@@ -261,13 +268,13 @@
     "owner_extinguishes"
    ],
    "status": "proved",
-   "model": "rival := .secured\nrivalDate := some 20171208\ncorp := some .publicHousing\noccRole := some .designated\nregistrantOwned := some 20171208",
-   "note": "임차인 본인이 소유자가 된 때의 법리는 2025다213466이 먼저 말했으나, 제3조 제2항의 입주자가 소유자가 된 때까지 넓힌 것은 이 판결(s25)이다.",
+   "model": "rival := .secured\nrivalDate := some 20171208\ncorp := some .publicHousing\noccRole := some .designated\nregistrantOwned := some 20171208\noccRegistered := some 20120112",
+   "note": "임차인 본인이 소유자가 된 때의 법리는 2025다213466이 먼저 말했으나, 제3조 제2항의 입주자가 소유자가 된 때까지 넓힌 것은 이 판결(s25)이다. 모델의 주민등록일은 임의의 값이다.",
    "same_case_doctrine": [
     "owner_extinguishes"
    ],
    "goal": "OppBarred w ∧ PriBarred w",
-   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20171208, hf.f7⟩\nexact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩"
+   "proof": "obtain ⟨y, hy, hlt⟩ := hf.f8\nhave hb : OwnerExtinguished w := ⟨hf.f1, 20171208, y, hf.f7, Or.inr hy, hlt⟩\nexact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩"
   }
  ]
 }

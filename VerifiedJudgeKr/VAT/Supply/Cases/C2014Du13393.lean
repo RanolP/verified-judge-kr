@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "이 사건 신탁계약을 체결한 다음" -/
+  /-- [s16] 원문: "이 사건 토지 위에 건축 중이던 미완성건물(이하 ‘이 사건 건물’이라 한다)" -/
   f1 : w.object = some .building
   /-- [s15] 원문: "대한주택보증은 분양계약자들에게 이미 납부된 계약금과 중도금을 환급한 후" -/
   f2 : w.cause = some .saleGuaranteeRefund

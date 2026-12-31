@@ -52,9 +52,30 @@ namespace I2
 
 법원의 결론: 도시계획시설사업의 시행자가 아니다
 [s22] 원문: "대외적으로는 여전히 원고만이 이 사건 도시계획시설사업의 시행자일 뿐이다"
-
-**미증명** (rule_gap): 순환: 김해시장이 스스로 시행하는 행정청인지가 다툰 점이고 s22는 그 결론이라 `selfExecuting = some false`로 받지 않았다. 다른 사람으로 변경지정되면 종전 시행자가 지위를 잃는다는 규칙이 없다.
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s17] 원문: "시행자를 김해시장에서 원고로 변경하여 지정하는 내용의 ‘김해도시계획시설(도로: 대1-2호선) 사업 사업시행자 변경지정’을 고시하였다" -/
+  f1 : w.movedToOther = some true
+  /-- [s20] 원문: "이 사건 도로계획시설사업의 시행자가 누구인지와는 관련이 없는 내용의 고시이고, 그 내용 자체에 사업시행자는 변경이 없음을 전제로 하고 있다" -/
+  f2 : w.laterRedesignation = some false
+
+theorem holding (w : World) (hf : Findings w) : StatusMovedAway w := by
+  exact ⟨hf.f1, hf.f2⟩
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    movedToOther := some true
+    laterRedesignation := some false }
+
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I2
 

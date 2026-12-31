@@ -13,13 +13,11 @@
    "Lawful w ∧ ¬ CorpPriceExempt w",
    "Lawful w ∧ ¬ w.reasonableTrade",
    "PledgedProperty w",
-   "ClaimTotalGoverns w",
    "ZoneRatioTimely w",
    "PriorAppraisalServes w",
    "PolicyValuedRight w",
    "SubsidiaryGoodwillCounts w",
    "FutureTaxNotDebt w",
-   "NetAssetItemRight w",
    "SuitClaimCounts w",
    "ProfitBasisRight w",
    "OtcPriceBarred w",
@@ -48,12 +46,10 @@
   "HardToAssess w",
   "¬ HardToAssess w",
   "PledgedProperty w",
-  "ClaimTotalGoverns w",
   "ZoneRatioTimely w",
   "PriorAppraisalServes w",
   "SubsidiaryGoodwillCounts w",
   "FutureTaxNotDebt w",
-  "NetAssetItemRight w",
   "SuitClaimCounts w",
   "ProfitBasisRight w",
   "OtcPriceBarred w",
@@ -119,8 +115,6 @@
   "PledgedProperty",
   "ClaimValueApplies",
   "PledgeMisused",
-  "JointlyPledged",
-  "ClaimTotalGoverns",
   "ImposedTimeValue",
   "ImposableOn",
   "ValuedTooLate",
@@ -137,7 +131,6 @@
   "SubsidiaryGoodwillCounts",
   "TaxIsDebt",
   "FutureTaxNotDebt",
-  "NetAssetItemRight",
   "SuitClaimCounts",
   "ProfitBasisRight",
   "OtcPriceBarred",
@@ -227,22 +220,15 @@
     "90누1106"
    ]
   },
-  "mortgage_includes_ceiling": {
-   "text": "근저당권도 저당권의 일종이므로 근저당권이 설정된 재산을 채권최고액으로 평가하게 한 구 상속세법 시행령 제5조의2 제3호는 모법의 위임 범위 안이다",
-   "sources": [
-    "87누934",
-    "98두7060"
-   ]
-  },
   "pledge_until_transfer": {
-   "text": "증여를 원인으로 한 이전등기와 같은 날 먼저 말소되었거나 그 바로 전날 변제로 말소된 근저당권도 근저당권이 설정된 재산에 넣는다",
+   "text": "증여를 원인으로 한 이전등기와 같은 날 먼저 말소되었거나 그 바로 전날 변제로 말소된 근저당권도 특별한 사정이 없는 한 근저당권이 설정된 재산에 넣는다(구 상속세법 제9조 제4항)",
    "sources": [
     "89누7481",
     "91누5891"
    ]
   },
   "pledge_same_day": {
-   "text": "증여일 당일에 근저당권이 설정되었으면 다른 특별한 사정이 없는 한 저당권이 설정된 재산에 해당한다",
+   "text": "상속세 및 증여세법 제66조에서 증여일 당일에 근저당권이 설정되었으면 다른 특별한 사정이 없는 한 저당권이 설정된 재산에 해당한다",
    "sources": [
     "2013두1850"
    ]
@@ -275,7 +261,7 @@
    ]
   },
   "rising_market_appraisal": {
-   "text": "부동산 시가가 오르던 때에 평가기준일보다 앞서 한 감정가액은 그 사이 시가의 하락 같은 특별한 사정이 없으면 평가기준일의 시가로 본다",
+   "text": "부동산 시가가 오르던 때에 평가기준일에 가까운 앞선 날 한 감정가액은 그 사이 시가의 하락 같은 특별한 사정이 없으면 평가기준일의 시가로 본다",
    "sources": [
     "84누325",
     "85누301",
@@ -300,6 +286,7 @@
   "tax_debt_certain": {
    "text": "순자산가액에서 부채로 공제하는 법인세 등은 상속개시일까지 재산평가액에 포함되는 소득에 대해 이미 부과되었거나 부과될 것이 확정적인 것을 뜻한다",
    "sources": [
+    "90누4136",
     "96누16308"
    ]
   },
@@ -335,6 +322,24 @@
    "text": "실권주 재배정 증여이익 산식의 '증자 전의 1주당 평가가액'은 증자 직전 시점을 기준으로 시행령 제54조 내지 제56조에 따라 산정한 금액이다",
    "sources": [
     "2005두2063"
+   ]
+  },
+  "subsidiary_over_ten_percent": {
+   "text": "구 상속세법 시행령 제5조 제6항 제1호 (아)목의 반대해석상, 상속재산인 주식의 발행법인이 다른 법인 주식을 100분의 10 넘게 가졌으면 그 주식은 (다)목의 산식으로 평가하고 그 법인의 영업권도 넣는다",
+   "sources": [
+    "2002두9322"
+   ]
+  },
+  "deposit_gap_not_debt": {
+   "text": "입회금·보증금 채무는 시행령 제58조 제2항에 따라 현재가치로 할인한 가액만 부채로 빼고, 원금과의 차액(선수수익)을 따로 부채로 뺄 수 없다",
+   "sources": [
+    "2020두54265"
+   ]
+  },
+  "settlement_reference_date": {
+   "text": "상장이익(법 제41조의3)에서 할증률 적용 제외 여부를 가리는 평가기준일은 법 제60조 제1항 전단에도 불구하고 정산기준일이다",
+   "sources": [
+    "2016두39726"
    ]
   }
  },

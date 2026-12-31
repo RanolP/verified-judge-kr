@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s12] 원문: "조세의 부담을 부당하게 감소시킨 거래행위에 해당된다"
-
-**미증명** (rule_gap): 다툼은 시가를 어느 시점·현황(약정 당시 임야, 계약 체결 당시 대지)으로 보는지다. 감정가액을 시가로 보는 규칙에 평가 기준시점이 없어 그 판단 없이 성립한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1982.12.21 법률 제3576호로 개정되기 전의 것) 제55조 제1항" -/
   f1 : w.basis = .art55
@@ -37,14 +35,25 @@ structure Findings (w : World) : Prop where
   f4 : w.price = 1350
   /-- [s10] 원문: "양도차익산정" -/
   f5 : w.income = .transfer
+  /-- [s10] 원문: "한국감정원에 시가감정을 의뢰한 결과 동 대지의 같은해 6.23 현재의 시가가 금 100,000원으로 감정평가되었음" -/
+  f6 : w.appraisals = [100000]
   /-- [s11] 원문: "이 사건 토지" -/
   f7 : w.asset = .realEstate
+  /-- [s10] 원문: "동 대지의 같은해 6.23 현재의 시가" -/
+  f8 : w.appraisedAsOf = some 19820623
+  /-- [s10] 원문: "이건 토지중 대지화 된 부분의 싯가가 평당 금100,000원 상당이었음" -/
+  f9 : w.appraisedChanged = some true
+  /-- [s8] 원문: "같은해 7.3 이건 토지에 대하여 위 약정대로 평당 금 1,350원에 매매계약이 체결된 사실" -/
+  f10 : w.contractDate = some 19820703
+  /-- [s10] 원문: "그 제한이 모두 해제되고 그중 일부는 이미 대지로 조성된 뒤에 이건 매매계약이 체결된 것" -/
+  f11 : w.changedBeforeContract = some true
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : IncomeCovered w ∧ Related w := by
-  exact ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2)))⟩
+theorem holding (w : World) (hf : Findings w) : Denied w ∧ AppraisalFitsDeal w := by
+  refine ⟨⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inl (Or.inl hf.f2))), ?_⟩, ⟨19820623, 19820703, hf.f8, hf.f10, by decide⟩, true, hf.f11, hf.f9⟩
+  simp only [TypeMet, hf.f1, hf.f3]
+  exact ⟨100000, .appraisal 100000 (by simp [hf.f6]) (by simp [hf.f7]), by simp [hf.f4], Or.inl (Or.inl hf.f1)⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -54,10 +63,15 @@ def model : World :=
     deal := .sale
     price := 1350
     income := .transfer
-    asset := .realEstate }
+    asset := .realEstate
+    appraisals := [100000]
+    appraisedAsOf := some 19820623
+    appraisedChanged := some true
+    contractDate := some 19820703
+    changedBeforeContract := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

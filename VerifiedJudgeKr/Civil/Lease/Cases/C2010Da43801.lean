@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.demolition = true
 
 theorem holding (w : World) (hf : Findings w) : OppBarred w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))
+  exact Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩))
 
 #assert_no_extra_axioms holding
 

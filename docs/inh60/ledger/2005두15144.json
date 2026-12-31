@@ -145,7 +145,7 @@
    "same_case_doctrine": [],
    "assessments": [],
    "goal": "ConvertedCostBarred w",
-   "proof": "exact ⟨hf.f2, hf.f4, Or.inl ⟨by simp [NewLaw, hf.f1], hf.f3⟩⟩",
+   "proof": "have hn : NewLaw w := by simp [NewLaw, hf.f1]\nexact ⟨hn, hf.f2, hf.f4, Or.inl ⟨hn, hf.f3⟩⟩",
    "doctrines_used": [],
    "note": "구 소득세법 시행령 제163조 제1항 제1호·제89조 제1항 제3호와 법 제60조 제1항 후단에서 끌어냈다."
   }

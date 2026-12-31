@@ -18,8 +18,7 @@
    "UnlawfulAct w .performance",
    "UnlawfulAct w .reproduction",
    "Infringes w .interactiveTransmission ∧ ExamExemptionInapplicable w",
-   "NotNewDerivativeRecord w",
-   "Infringes w .interactiveTransmission"
+   "NotNewDerivativeRecord w"
   ],
   "noInfringe": [
    "CompilationRightNotInfringed w",
@@ -121,8 +120,7 @@
   ],
   "other": [
    "NotSingleOffense w",
-   "OldRecordTransmissionRight w ∧ NoRentalRight w",
-   "Plagiarism w"
+   "OldRecordTransmissionRight w ∧ NoRentalRight w"
   ],
   "undetermined": []
  },
@@ -145,8 +143,7 @@
   "FalseAttributionPublication w",
   "NotNewDerivativeRecord w",
   "NotSingleOffense w",
-  "OldRecordTransmissionRight w ∧ NoRentalRight w",
-  "Plagiarism w"
+  "OldRecordTransmissionRight w ∧ NoRentalRight w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -222,8 +219,7 @@
   "principalInfringementOngoing",
   "similarPartsFromOriginal",
   "copiedCoreVerbatim",
-  "recordCopyrightSubsists",
-  "indistinguishablePartSubstantial"
+  "recordCopyrightSubsists"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -279,8 +275,7 @@
   "NotSingleOffense",
   "OldRecordTransmissionRight",
   "NoRentalRight",
-  "NotNewDerivativeRecord",
-  "Plagiarism"
+  "NotNewDerivativeRecord"
  ],
  "doctrines": {
   "prior_copy": {
@@ -582,9 +577,7 @@
   },
   "exam_exemption_acts": {
    "text": "2020. 8. 5. 전의 저작권법 제32조는 시험을 위한 복제(·배포)만 허용하고 전송은 허용하지 않는다(제8101호·제9625호 제32조, 제16933호로 공중송신 추가)",
-   "sources": [
-    "2006도4334"
-   ]
+   "sources": []
   },
   "offense_per_work": {
    "text": "저작재산권 침해는 저작물별로 별개의 죄이고, 상습성이 있어도 서로 다른 저작물에 대한 침해를 포괄일죄로 볼 수 없다",
@@ -604,19 +597,6 @@
    "text": "아날로그 음반을 디지털화하면서 잡음 제거 등으로 실제 연주에 가깝게 한 정도로는 2차적저작물이 되지 않는다",
    "sources": [
     "2003다41555"
-   ]
-  },
-  "plagiarism_uncited": {
-   "text": "본문에 출처표시 없이 타인의 저술을 인용해 구별하기 어려운 부분이 상당하면 포괄적 표시나 동의가 있어도 표절이다",
-   "sources": [
-    "2015다5170"
-   ]
-  },
-  "license_medium_scope": {
-   "text": "이용자는 허락받은 이용 방법 및 조건의 범위 안에서만 이용할 수 있어, 허락이 대상으로 한 매체가 아닌 매체에서의 이용은 허락이 없는 이용이다(제46조 제2항, 구법 제42조 제2항)",
-   "sources": [
-    "2020도17863",
-    "2016다20916"
    ]
   }
  },

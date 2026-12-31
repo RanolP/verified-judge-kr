@@ -118,7 +118,7 @@
     "pledge_until_transfer"
    ],
    "goal": "PledgedProperty w",
-   "proof": "exact ⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f3, hf.f2, by decide⟩",
+   "proof": "have ho : OldLaw w := by simp [OldLaw, hf.f1]\nexact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩",
    "note": "89누7481(같은 날 말소)을 바로 전날 말소까지 넓힌 것은 이 판결이 스스로 말한 법리다. 특별한 사정이 없다는 점은 목표에 넣지 않았다."
   }
  ]

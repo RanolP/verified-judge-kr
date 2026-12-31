@@ -22,35 +22,21 @@ namespace I4
 법원의 결론: 재화의 공급이 아니다
 [s20] 원문: "자기 사업을 위하여 직접 사용소비하는 경우에 해당한다고 할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: sale_kept_open_lease
+**미증명** (rule_gap): 다툼은 분양 목적 주택의 일시 임대가 면세사업에 직접 사용·소비인지다. 일시·잠정 임대를 빼는 규칙(leasedPendingSale)은 2026-12-25에 넣었다. 그 평가가 곧 결론이라 전제로 옮기지 않았다. 옮길지는 사람이 정할 일이다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 임대 중에도 팔 수 있게 해 두면 일시적·잠정적 임대라는 규칙은 83누30(s18)과 이 판결(s20)의 사건 적용 문장에서 만든 것이고, 일반 법리로 말한 판결을 찾지 못했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "분양목적으로 건축한 오륜빌라 4세대" -/
   f1 : w.object = some .building
-  /-- [s20] 원문: "그 중 2세대를 임대기간 중 가옥을 매매하여도 이의가 없다는 조건을 붙여 분양될 때까지" -/
-  f2 : w.use = some .exemptBusiness
-  /-- [s20] 원문: "원고가 분양목적으로 건축한 오륜빌라 4세대" -/
-  f3 : w.builtForSale = some true
-  /-- [s20] 원문: "임대기간 중 가옥을 매매하여도 이의가 없다는 조건을 붙여" -/
-  f4 : w.saleContinuedInLease = some true
-
-theorem holding (w : World) (hf : Findings w) : ¬ SelfSupply w := by
-  simp [SelfSupply, NoConversion, IsBuilding, hf.f1, hf.f2, hf.f3, hf.f4]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    object := some .building
-    use := some .exemptBusiness
-    builtForSale := some true
-    saleContinuedInLease := some true }
+    object := some .building }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -228,7 +228,7 @@
     "owner_extinguishes"
    ],
    "goal": "OppBarred w ∧ PriBarred w",
-   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, hf.f8⟩\nexact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩"
+   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, 20180412, hf.f8, Or.inl hf.f6, by decide⟩\nexact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩"
   }
  ]
 }

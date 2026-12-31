@@ -309,16 +309,62 @@
      "src": "s36",
      "quote": "위 신주발행에 관한 이사회 결의에 대하여",
      "prop": "w.form = some .indirect"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "1973.6.27. 원고 이대곤은 대표이사직에서 사임하고 소외 여달용이 그 후임 대표이사로 선임되면서 위 원고는 그 소유주식 6,000주(을제5호증의 1의 양도증에는 “본인의 지분주식”이라고 기재되어 있는데 당시 위 원고는 6,000주만을 소유하고 있었으므로 이를 양도한 것으로 보인다)를 주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한 사실",
+     "prop": "w.transferOn = some 19730830"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "주권미발행인 채로 같은 해 8.30. 위 여달용에게 대금 10,000,000원에 양도한",
+     "prop": "w.certIssued = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "같은 해 5.6.에 이르러 처음으로 원시주식 20,000주와 위 신주 180,000주에 대하여 기명주권을 발행하여 원시주주들에게 당초의 해당 인수주식들에 대한 각 주권을 교부하고",
+     "prop": "w.era = some .issuedBefore"
+    },
+    {
+     "name": "f6",
+     "src": "s33",
+     "quote": "위 여달용이 원고 이대곤으로부터 원시주식 20,000주 전부를 양도받은 것으로 하여 그 중 소외 김재경에게 5,000주를, 위 여달용에게 6,000주를 각 양도한 다음, 같은 달 29. 위 여말용은 위 법원으로부터 임시주주총회소집 등을 내용으로 하는 대표이사직무대행자의 상무외 행위의 허가결정을 받고 같은 달 31. 종전주주인 원고들에게 통지하거나 동인들의 참석없이 위 여달용, 김재경, 여말용 등 3인이 주주자격으로 모여 임시주주총회를 개최하여",
+     "prop": "w.onlyTransfereesMet = some true"
+    },
+    {
+     "name": "f7",
+     "src": "s33",
+     "quote": "같은 날 위 신임이사들로 구성된 이사회에서 신주 300,000주를 보통주식으로 납입기일 같은 해 9.5.로 하여 발행하기로 결의한 사실",
+     "prop": "w.boardFromMeeting = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s35",
+     "quote": "그 이사들에 의하여 선임된 대표이사도 역시 부존재한 이사회에서 선임된 자이어서",
+     "prop": "w.repFromBoard = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "act := some .shares\nform := some .indirect",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원고들이 낸 것은 발행부존재 확인의 소가 아니라 신주발행을 정한 이사회 결의와 정관변경 결의의 부존재확인의 소다(indirect). 규칙의 Timely는 무효의 소와 발행부존재 확인의 소만 다루고, 발행이 존재하지 않을 때 결의 부존재확인의 소를 기간에 관계없이 낼 수 있다는 이 판결의 법리를 담지 않는다. 발행이 존재하지 않는다거나 그 방법으로 다툴 수 있다는 결론에 맞는 목표도 없다.",
-   "note": "가장 가까운 결론 키가 timely여서 그렇게 적었다. 법원은 신주발행이 존재하지 않는다고 보았고, 그 평가는 다툰 점이라 전제로 받지 않았다. 규칙이 반대 결론을 내지는 않는다(납입·등기 사실이 없어 ImproperForm이 서지 않는다).",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "era_limit",
+    "meeting_nonexistent",
+    "issuance_nonexistent",
+    "exclusive_suit"
+   ],
+   "model": "act := some .shares\nform := some .indirect\ntransferOn := some 19730830\ncertIssued := some false\nera := some .issuedBefore\nonlyTransfereesMet := some true\nboardFromMeeting := some true\nrepFromBoard := some true",
+   "status": "proved",
+   "note": "가장 가까운 결론 키가 timely여서 그렇게 적었다. 총회에 모인 사람들이 주주가 아니라는 것은 여달용의 양수가 회사에 효력이 없다는 것(쟁점 1과 같은 사실)에서 끌어냈다. 김재경과 여말용은 여달용에게서 주식을 넘겨받은 사람들이다(s33, s35. s33은 \"위 여달용에게 6,000주\"라고 적었으나 앞뒤로 보아 여말용의 오기다). f8의 구절에는 이사회가 부존재한다는 판단이 섞여 있으나 옮긴 것은 그 이사들이 대표이사를 선임했다는 사실뿐이다. 신주발행이 존재하지 않는다는 평가(graveDefect)는 전제로 받지 않았다.",
+   "same_case_doctrine": [
+    "era_limit",
+    "exclusive_suit",
+    "issuance_nonexistent",
+    "meeting_nonexistent"
+   ],
+   "goal": "FreeOfNullitySuit w",
+   "proof": "refine ⟨hf.f2, hf.f1, ⟨hf.f6, ?_⟩, hf.f7, hf.f8⟩\nexact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f3 (by decide) h.2"
   }
  ]
 }

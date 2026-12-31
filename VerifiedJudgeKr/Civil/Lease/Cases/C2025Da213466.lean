@@ -45,8 +45,8 @@ structure Findings (w : World) : Prop where
   f8 : w.registrantOwned = some 20191216
 
 theorem holding (w : World) (hf : Findings w) : OppBarred w ∧ PriBarred w := by
-  have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, hf.f8⟩
-  exact ⟨Or.inr (Or.inr (Or.inl hb)), Or.inr (Or.inr (Or.inl hb))⟩
+  have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, 20180412, hf.f8, Or.inl hf.f6, by decide⟩
+  exact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩
 
 #assert_no_extra_axioms holding
 

@@ -214,46 +214,14 @@
      "quote": "이 사건에서 문제된 상속재산(부산진구 부전동 194-7 대 403평방미터)",
      "prop": "w.asset = .land",
      "note": "원심이 확정한 사실이고 대법원이 그대로 전제했다."
-    },
-    {
-     "name": "f5",
-     "src": "s17",
-     "quote": "13개의 근저당권설정등기가 상속개시당시에 마쳐져 있었고",
-     "prop": "w.pledge = some .standing"
-    },
-    {
-     "name": "f6",
-     "src": "s17",
-     "quote": "채권최고액의 합계 360,000,000원이 되는 13개의 근저당권설정등기",
-     "prop": "w.claimMax = some 360000000"
-    },
-    {
-     "name": "f7",
-     "src": "s17",
-     "quote": "그 과세시가표준액이 위 채권최고액의 합계액에 미치지 못한다면",
-     "prop": "∃ o, w.ordinaryValue = some o ∧ o < 360000000"
     }
    ],
-   "status": "proved",
-   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19820402\nasset := .land\npledge := some .standing\nclaimMax := some 360000000\nordinaryValue := some 100000000\njointSince := some 19820710",
-   "note": "근저당권 설정 사실(채권최고액 합계 360,000,000원, 13개 근저당권)과 과세시가표준액이 그에 못 미친다는 사실은 World 어휘로 옮길 수 없다. 과세관청이 실제로 어떤 방법으로 평가했는지 말하는 사실 문장은 없다(s17~s19는 '평가하여야 할 것이다'). s17의 \"미치지 못한다면\"은 \"원심이 확정한 바와 같이\"에 걸리는 확정 사실로 읽었다. 다툰 점은 상속개시 뒤에 건물이 추가담보가 되면 채권최고액을 안분해야 하는지, 곧 공동저당 여부의 기준시점이다. a1은 상속개시 당시에 공동담보가 없었다는 것이고 원고 주장 자체도 그 뒤에 추가담보로 냈다는 것이어서 다툰 점이 아니다.",
-   "same_case_doctrine": [
-    "pledge_at_base"
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s29",
-     "quote": "상속개시당시에 공동저당권이 설정된 재산이라고는 볼 수 없을 것이니",
-     "prop": "∀ d, w.jointSince = some d → w.baseDate < d"
-    }
-   ],
-   "goal": "ClaimTotalGoverns w",
-   "proof": "obtain ⟨o, ho, hlt⟩ := hf.f7\nrefine ⟨⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f5, trivial⟩, ?_, _, o, hf.f6, ho, hlt⟩\nrintro ⟨d, hd, hle⟩\nexact absurd hle (Nat.not_le.mpr (ha.a1 d hd))",
-   "doctrines_used": [
-    "pledge_at_base",
-    "mortgage_includes_ceiling"
-   ]
+   "status": "unproved",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "다툰 점은 상속개시 뒤에 신축건물이 추가담보가 된 경우 채권최고액을 안분해야 하는지, 곧 공동저당 여부의 기준시점이다. 상속개시 당시를 기준으로 가린다는 법리(s22-s28)는 있으나, 다른 재산이 언제 공동담보가 되었는지를 법원이 인정한 구절이 없다. 원고 주장(s20)과 \"주장하는 바와 같다 하더라도\"라는 가정(s29)만 있고, \"상속개시당시에 공동저당권이 설정된 재산이라고는 볼 수 없을 것\"(s29)은 다툰 점에 대한 판단 자체여서 전제로 두면 순환이다. 과세시가표준액이 채권최고액에 못 미친다는 것도 \"미치지 못한다면\"(s17)으로 적혀 있다.",
+   "model": "act := some .old\ncause := .inheritance\nbaseDate := 19820402\nasset := .land",
+   "note": "근저당권 설정 사실(채권최고액 합계 360,000,000원, 13개 근저당권)과 과세시가표준액이 그에 못 미친다는 사실은 World 어휘로 옮길 수 없다. 과세관청이 실제로 어떤 방법으로 평가했는지 말하는 사실 문장은 없다(s17~s19는 '평가하여야 할 것이다').",
+   "same_case_doctrine": []
   }
  ]
 }

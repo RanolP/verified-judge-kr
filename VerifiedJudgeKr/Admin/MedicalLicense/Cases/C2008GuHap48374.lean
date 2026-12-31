@@ -21,8 +21,6 @@ namespace I1
 
 법원의 결론: 제재·처분의 사유(위반)가 있다
 [s57] 원문: "침사가 그 자격 받은 침 시술행위 이외의 구 시술행위를 하는 것은 허용될 수 없다"
-
-**미증명** (rule_gap): 순환: 침사에게 의료법 제27조 제1항이 적용되는지, 뜸 시술이 침사의 자격 밖인지가 다투어졌고, 이를 받는 술어 beyondLicense는 법원의 결론 그대로다. 침사·구사(의료유사업자)의 자격과 의료인 규정 준용(제81조)도 규칙에 없다. 또 처분이 든 제4호(delegate)의 규칙은 무자격자에게 시킨 경우만 담고 있어, 자신이 면허 밖의 행위를 한 이 사건은 beyondLicense를 받아도 서지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -31,24 +29,23 @@ structure Findings (w : World) : Prop where
   f1 : w.dispDate = some 20080918
   /-- [s13] 원문: "의료법 제66조 제1항 제4호" -/
   f2 : w.ground = some .delegate
-  /-- [s11] 원문: "뜸을 놓아 구(灸) 시술행위를 하였다" -/
-  f3 : w.actor = some .self
-  /-- [s11] 원문: "2008. 6. 18. 위 시술소를 방문한" -/
-  f4 : w.actDate = some 20080618
+  /-- [s11] 원문: "침(鍼) 시술행위를 하는 침사(鍼士)로" -/
+  f3 : w.quasiMedic = some .acupuncturist
+  /-- [s11] 원문: "해당 경혈에 쑥으로 0.3㎝의 뜸을 놓아 구(灸) 시술행위를 하였다" -/
+  f4 : w.quasiAct = some .moxa
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : OwnAct w := by
-  exact Or.inl hf.f3
+theorem holding (w : World) (hf : Findings w) : QuasiBeyond w := by
+  exact ⟨.acupuncturist, .moxa, hf.f3, hf.f4, by decide⟩
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     dispDate := some 20080918
     ground := some .delegate
-    actor := some .self
-    actDate := some 20080618 }
+    quasiMedic := some .acupuncturist
+    quasiAct := some .moxa }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

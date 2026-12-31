@@ -106,6 +106,68 @@ inductive Convicted
   | corpRep
   deriving Repr, DecidableEq
 
+/-- 진료에 관한 기록의 종류(사실). 이름은 의료법 시행규칙 제15조 제1항 각 호와 판결문이 부른 대로다. -/
+inductive RecordKind
+  /-- 제1호 환자 명부. -/
+  | patientList
+  /-- 제2호 진료기록부. -/
+  | chart
+  /-- 제3호 처방전. -/
+  | prescription
+  /-- 제4호 수술기록. -/
+  | surgery
+  /-- 제5호 검사소견기록. -/
+  | labReport
+  /-- 제6호 방사선사진 및 그 소견서. -/
+  | radiograph
+  /-- 제7호 간호기록부. -/
+  | nursing
+  /-- 제8호 조산기록부. -/
+  | midwifery
+  /-- 제9호 진단서 등의 부본. -/
+  | certificateCopy
+  /-- 초음파 검사 사진. 어느 호에도 이름이 없다. 방사선사진으로 볼지는 여기서 정하지 않는다(`RecordListed`). -/
+  | ultrasound
+  deriving Repr, DecidableEq
+
+/-- 의료유사업자의 자격(사실, 제81조 제1항). -/
+inductive QuasiMedic
+  /-- 침사. -/
+  | acupuncturist
+  /-- 구사(뜸). -/
+  | moxibustionist
+  /-- 접골사. -/
+  | bonesetter
+  deriving Repr, DecidableEq
+
+/-- 의료유사업자가 한 시술(사실). -/
+inductive QuasiAct
+  /-- 환자의 경혈에 침을 놓았다. -/
+  | needle
+  /-- 환자의 경혈에 뜸을 놓았다(구 시술). -/
+  | moxa
+  /-- 접골 시술. -/
+  | bone
+  deriving Repr, DecidableEq
+
+/-- 문서를 건네받은 사람(사실). -/
+inductive Receiver
+  /-- 환자. -/
+  | patient
+  /-- 환자가 아닌 사람(교도관 등). -/
+  | other
+  deriving Repr, DecidableEq
+
+/-- 국가가 한 제재의 종류(사실). -/
+inductive Sanction
+  /-- 형사재판에서 선고된 형. -/
+  | criminal
+  /-- 의료인 면허의 취소·자격정지 처분. -/
+  | license
+  /-- 의료기관에 대한 처분(개설 허가 취소, 업무정지, 과징금). -/
+  | clinic
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점의 세계. 값 필드는 원자 사실(`none`은 판결문이 말하지 않음), `Prop` 필드는 평가적 원시 술어다. -/
 structure World where
   -- 처분
@@ -230,6 +292,33 @@ structure World where
   corpAbused : Prop
   /-- [평가] 그 밖의 의료법 조항이나 명령을 위반했다. -/
   otherBreach : Prop
+  -- 2027-01에 더한 사실(판결문이 말하지 않으면 none)
+  /-- 처분이 보존하지 않았다고 든 기록의 종류. -/
+  recordKind : Option RecordKind := none
+  /-- 그 기록을 보존기간 안에 보존하지 않았다. -/
+  notKept : Option Bool := none
+  /-- 시술한 의료유사업자가 가진 자격(둘 이상이면 적지 않는다). -/
+  quasiMedic : Option QuasiMedic := none
+  /-- 그가 한 시술. -/
+  quasiAct : Option QuasiAct := none
+  /-- 간호사가 환자의 사망 징후를 확인했다. -/
+  nurseCheckedDeath : Option Bool := none
+  /-- 그 간호사가 확인한 것을 바탕으로 사망진단서 등을 작성해 유족에게 내주었다. -/
+  nurseIssuedDeathCert : Option Bool := none
+  /-- 그때 의사가 입회했다. -/
+  doctorPresent : Option Bool := none
+  /-- 문서에 의사 자신이 직접 처방·조제한 의약품임을 나타냈다. -/
+  selfDispensedNote : Option Bool := none
+  /-- 처방전 형식이고 '환자보관용'이라고 표기했다. -/
+  patientCopyForm : Option Bool := none
+  /-- 교정시설 밖에서 조제한 의약품을 교정시설에 반입하는 데 쓰는 문서다. -/
+  forPrison : Option Bool := none
+  /-- 문서를 건네받은 사람. -/
+  handedTo : Option Receiver := none
+  /-- 같은 행위로 먼저 받은 제재. -/
+  earlierSanction : Option Sanction := none
+  /-- 같은 행위로 뒤에 받은(다투는) 제재. -/
+  laterSanction : Option Sanction := none
 
 /-- 모델의 바탕. 아무것도 말하지 않은 세계. -/
 def World.base : World where
@@ -540,6 +629,61 @@ def NoDiscretion (w : World) : Prop := MustRevoke w ∨ MustClose w
 def ClinicBarred (w : World) : Prop :=
   ∃ a b c, w.openerSuspFrom = some a ∧ w.openerSuspTo = some b ∧ w.clinicDate = some c ∧ a ≤ c ∧ c ≤ b ∧
     w.stillOpener = some true
+
+/-! ## 2027-01에 더한 규칙
+
+자격정지 사유(`SuspGroundMet`)에 잇지 않고 따로 둔다. 이 술어로 증명한 것은 처분사유 전체가 아니라 다툰 위반 하나다. -/
+
+/-- 의료법 시행규칙 제15조 제1항(제22조 제2항의 위임) 각 호가 이름을 든 기록이다. -/
+def RecordListed : RecordKind → Prop
+  | .ultrasound => False
+  | _ => True
+
+/-- 진료기록 보존의무(제22조 제2항, 시행규칙 제15조 제1항) 위반: 각 호의 기록을 보존기간 안에 보존하지 않았다.
+[법리] 각 호는 한정적 열거다(2009구합28766 s101-s107). 그래서 이름이 없는 초음파 사진은 보존 대상이 아니다.
+목록의 문언은 2008. 4. 11. 전부개정된 시행규칙에서 확인했다. 2016. 10. 6. 개정이 제6호를 "방사선 사진(영상물을 포함한다)"으로
+고쳤으므로, 그 사이의 처분이 아니면 초음파 사진은 정하지 않고 평가(`otherBreach`)에 맡긴다. -/
+def RetentionBreach (w : World) : Prop :=
+  w.notKept = some true ∧ ∃ k, w.recordKind = some k ∧
+    (RecordListed k ∨ ((∀ d, w.dispDate = some d → d < 20080411 ∨ 20161006 ≤ d) ∧ w.otherBreach))
+
+/-- 의료유사업자의 업무(의료유사업자에 관한 규칙 제2조 제2항~제4항. 옛 이름은 간호조무사 및 의료유사업자에 관한 규칙이고, 제81조
+제3항의 위임이다. 원문은 2025. 6. 20. 개정판만 보았고, 2008년의 같은 내용은 2008구합48374 s37-s39로 확인했다):
+침사는 침 시술, 구사는 구 시술, 접골사는 접골 시술이다. -/
+def QuasiScope : QuasiMedic → QuasiAct
+  | .acupuncturist => .needle
+  | .moxibustionist => .moxa
+  | .bonesetter => .bone
+
+/-- 의료유사업자가 자격 받은 것 이외의 시술을 했다. 제81조 제2항이 의료인에 관한 규정을 준용하면서 "면허"를 "자격"으로 읽게
+하므로 제27조 제1항 후단(면허된 것 이외의 의료행위 금지)에 어긋난다. 처벌·제재에서 위법성이 조각되는지(사회상규)와
+재량은 보지 않는다. -/
+def QuasiBeyond (w : World) : Prop :=
+  ∃ q a, w.quasiMedic = some q ∧ w.quasiAct = some a ∧ a ≠ QuasiScope q
+
+/-- [법리] 간호사가 사망의 진단을 했다(제27조 제1항 위반인 무면허 의료행위). 사망의 진단은 의사 등이 직접 환자를 대면하여 하는
+의료행위이고, 간호사는 의사의 개별적 지도·감독이 있어도 할 수 없다(2017도10007 s15). 사망진단서는 사망의 진단 결과에 관한
+판단을 표시하는 문서여서 의사 등만 작성·교부할 수 있으므로(제17조 제1항, 같은 판결 s16), 의사의 입회 없이 사망 징후를 확인하고
+그것을 바탕으로 사망진단서를 내준 것을 사망의 진단으로 본다. 사망 징후의 확인만으로는 서지 않는다(진료 보조, s14). -/
+def NurseDeathDx (w : World) : Prop :=
+  w.nurseCheckedDeath = some true ∧ w.nurseIssuedDeathCert = some true ∧ w.doctorPresent = some false
+
+/-- 제17조 제1항의 증명서다. [법리] 의사가 자신이 직접 처방·조제한 의약품임을 나타내고 '환자보관용'이라고 표기한 처방전 형식의
+문서를 교정시설 반입용으로 작성했으면, 처방전이 아니라 증명서다(2014도12608 s23-s24). -/
+def IsCertificate (w : World) : Prop :=
+  w.docKind = some .certificate ∨
+    (w.forPrison = some true ∧ w.selfDispensedNote = some true ∧ w.patientCopyForm = some true)
+
+/-- 직접 진찰하지 않고 증명서를 작성해 내주었다(제17조 제1항 본문). [법리] 누구에게 내주었는지는 묻지 않는다. 환자가 아닌 사람에게
+내주어도 된다(2014도12608 s25). 단서는 보지 않는다. -/
+def CertHandedBreach (w : World) : Prop :=
+  IsCertificate w ∧ NotExamined w ∧ ∃ r, w.handedTo = some r
+
+/-- 같은 행위로 거듭 처벌받았다(헌법 제13조 제1항의 이중처벌). [법리] 여기의 "처벌"은 범죄에 대한 국가의 형벌권 실행이고, 국가가 하는
+제재나 불이익처분이 모두 드는 것은 아니다(2013두23935, 2006두4554). 의료인 면허에 대한 처분은 형벌과 보호법익·목적이 다른
+행정처분이다(2007두10051 s16). -/
+def DoublePunished (w : World) : Prop :=
+  w.earlierSanction = some .criminal ∧ w.laterSanction = some .criminal
 
 /-! ## 규칙에 관한 일반 정리 -/
 

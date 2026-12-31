@@ -154,6 +154,17 @@ structure World where
   methodReasonable : Prop
   /-- [평가] 양도소득세를 부당하게 감소시키기 위한 증여다. -/
   giftToAvoid : Prop
+  -- 평가의 기준시점(2027-01에 더함)
+  /-- 매매계약을 맺은 날. 매매계약에 앞서 "나중에 계약하자"고 한 약정의 날이 아니다. -/
+  contractDate : Option Date := none
+  /-- `appraisals`의 감정가액이 어느 날 현재의 가격인지. -/
+  appraisedAsOf : Option Date := none
+  /-- 자산의 현황(개발 제한의 해제, 대지 조성 등)이 바뀐 뒤에 매매계약을 맺었다. `some false`는 계약 뒤에 바뀐 것이다. -/
+  changedBeforeContract : Option Bool := none
+  /-- 그 감정이 바뀐 뒤의 현황을 대상으로 했다. `some false`는 바뀌기 전의 현황을 대상으로 한 것이다. -/
+  appraisedChanged : Option Bool := none
+  /-- 비상장주식의 보충적 평가에서 그 법인의 순자산가액이 부수(-)이고, 그것을 0원으로 볼 수 있는지가 문제 됐다. -/
+  negativeNetAsset : Option Bool := none
 
 /-! ## 대상 소득: 구 법 제55조 제1항, 법 제41조 제1항, 제101조 제1항 -/
 
@@ -304,6 +315,22 @@ def ValuationDefective (w : World) : Prop :=
   -- 시행령 제167조 제5항 → 상속세및증여세법 제60조 제3항: 보충적 평가는 시가를 산정하기 어려울 때만
   (w.usedMethod = some .supplementary ∧ ∃ m ∈ w.comparables, w.comparableFit m)
 
+/-! ## 평가의 기준시점 (2027-01에 더함) -/
+
+/-- 감정가액이 거래 당시의 현황을 반영한다: 감정이 매매계약을 맺을 때와 같은 현황을 대상으로 했고, 계약일보다 늦지 않은 날의 가격이다.
+[법리] 정상적인 거래인지는 거래 당시를 기준으로 판단한다(88누5273 s11). 그래서 현황이 바뀌기 전의 가격도, 대금을 확정한 뒤의 가격도 바로 쓸 수 없다
+(같은 판결 s12는 대금 확정 뒤의 감정을 가격변동이 없었다는 증명 없이 쓴 것을 잘못이라고 했다).
+현황이 언제 바뀌었는지 모르면 이 술어는 서지 않는다. 감정한 날과 계약한 날 사이의 시세 변동은 말하지 않는다. -/
+def AppraisalFitsDeal (w : World) : Prop :=
+  (∃ a c, w.appraisedAsOf = some a ∧ w.contractDate = some c ∧ a ≤ c) ∧
+  ∃ b, w.changedBeforeContract = some b ∧ w.appraisedChanged = some b
+
+/-- 순자산가액이 0원 이하이면 0원으로 본다는 규정(상속세및증여세법 시행령 제55조 제1항, 대통령령 제21292호)이 적용된다.
+2009. 2. 4. 시행이고 부칙 제3조는 "이 영 시행 후 최초로 비상장주식을 평가하는 분부터" 적용한다고 정한다.
+[법리] 평가기준일(양도일)이 시행 뒤인 경우를 말한다. 그 전의 양도에 대한 과세처분이 시행 뒤에 있었어도 적용되지 않는다(2014두44847 s62·s66).
+규정이 없던 때에는 부수를 0원으로 볼 수 없다(같은 판결 s61). -/
+def NetAssetFloor (w : World) : Prop := ∃ d, w.actDate = some d ∧ 20090204 ≤ d
+
 /-! ## 기본값 -/
 
 def World.base : World where
@@ -336,5 +363,23 @@ def World.base : World where
   marketHardToFind := False
   methodReasonable := True
   giftToAvoid := False
+
+/-! ## 2027-01에 더한 규칙의 반례 시험 -/
+
+/-- 대지가 된 뒤 1982. 7. 3.에 계약한 땅: 대지를 대상으로 한 6. 23. 현재의 감정은 맞고, 대지가 되기 전의 임야를 대상으로 한 감정이나 계약
+뒤의 감정은 맞지 않는다. -/
+def landDeal (a : Date) (changed : Bool) : World :=
+  { World.base with
+    contractDate := some 19820703, changedBeforeContract := some true, appraisedAsOf := some a, appraisedChanged := some changed }
+example : AppraisalFitsDeal (landDeal 19820623 true) := ⟨⟨19820623, 19820703, rfl, rfl, by decide⟩, true, rfl, rfl⟩
+example : ¬ AppraisalFitsDeal (landDeal 19820623 false) := by
+  rintro ⟨-, b, h, k⟩; cases h; cases k
+example : ¬ AppraisalFitsDeal (landDeal 19840614 true) := by
+  rintro ⟨⟨a, c, ha, hc, h⟩, -⟩
+  cases ha; cases hc; exact absurd h (by decide)
+/-- 시행일 앞뒤. -/
+example : NetAssetFloor { World.base with actDate := some 20090204 } := ⟨20090204, rfl, by decide⟩
+example : ¬ NetAssetFloor { World.base with actDate := some 20090203 } := by
+  rintro ⟨d, hd, h⟩; cases hd; exact absurd h (by decide)
 
 end VJK.PIT.Unfair

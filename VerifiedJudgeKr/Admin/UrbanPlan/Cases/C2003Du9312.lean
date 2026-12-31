@@ -109,21 +109,32 @@ namespace I4
 법원의 결론: 실시계획 인가가 위법하지 않다
 [s22] 원문: "서울특별시장이 권한의 위임 없이 도시계획사업의 시행허가를 변경하거나 실시계획을 변경인가하고 이를 고시하였다는 원고들의 주장을 배척하였다"
 
-**미증명** (rule_gap): 인가 권한의 위임과 무권한의 흠은 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: delegated_to_governor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 도시계획법" -/
   f1 : w.law = some .old
+  /-- [s14] 원문: "서울특별시장이 오랜 기간에 걸쳐 사업시행기간을 연장 변경하는 과정에서" -/
+  f2 : w.approverOffice = some .governor
+  /-- [s22] 원문: "이 사건에서와 같이 행정청이 아닌 자에 대한 도시계획사업시행허가의 변경이나 실시계획 변경인가에 대한" -/
+  f3 : w.implementerOffice = some .nonAgency
+
+theorem holding (w : World) (hf : Findings w) : ApproverCompetent w := by
+  exact ⟨hf.f1, hf.f2, .nonAgency, hf.f3, by decide⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    law := some .old }
+    law := some .old
+    approverOffice := some .governor
+    implementerOffice := some .nonAgency }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

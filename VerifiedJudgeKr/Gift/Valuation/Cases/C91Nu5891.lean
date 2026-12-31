@@ -35,7 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.pledge = some (.goneBefore 1)
 
 theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
-  exact ⟨Or.inl (by simp [OldLaw, hf.f1]), _, hf.f3, hf.f2, by decide⟩
+  have ho : OldLaw w := by simp [OldLaw, hf.f1]
+  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 

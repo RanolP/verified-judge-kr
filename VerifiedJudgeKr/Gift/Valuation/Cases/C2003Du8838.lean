@@ -93,7 +93,7 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고가 위 감정가액을 기초로 하여 소외 회사의 순자산가액을 산정한 것" -/
   f5 : w.method = .supplementary
   /-- [s17] 원문: "이 사건 증여의제일의 직전 달인 1996. 11.에 월간 매매거래실적이 전혀 없다는 이유로 당시 증권업협회가 정하는 기준에 의하여 투자유의종목으로 지정·고시된 사실이 있으므로" -/
-  f6 : ∃ d, w.otcCautionOn = some d ∧ 19961101 ≤ d ∧ d ≤ 19961130
+  f6 : ∃ d, w.otcCautionOn = some d ∧ 19961101 ≤ d ∧ d ≤ 19961231
 
 theorem holding (w : World) (hf : Findings w) : OtcPriceBarred w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f6

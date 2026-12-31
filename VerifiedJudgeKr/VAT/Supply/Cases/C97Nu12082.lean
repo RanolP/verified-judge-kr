@@ -55,40 +55,25 @@ namespace I2
 
 법원의 결론: 과세되는 재화의 공급이다
 [s13] 원문: "이는 재화의 공급에 해당한다고 판단하고"
+
+**미증명** (rule_gap): 공유물분할 자체는 공급이 아니고 실질이 출자지분의 현물반환이면 공급이라는 판단이다. 현물반환을 뜻하는 원인 값과 규칙이 없고, 실질 판단이 곧 결론이다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 현물반환의 공급을 말하는 문장이 이 판결(s13)과 97누6100(s8)의 사건 적용 문장뿐이다. 2004두534는 처음부터 분양 대상이 아니던 부분을 동업자에게 넘긴 것은 공급이 아니라고 하므로, '공동사업의 재화를 나누면 공급'이라는 규칙은 근거보다 넓고 어느 쪽인지가 곧 다툰 판단이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 지상에 건물을 신축하여 분양하는 사업" -/
   f1 : w.object = some .building
   /-- [s10] 원문: "사업종목을 부동산매매로 하는" -/
   f2 : w.business = some .realEstateDealing
-  /-- [s10] 원문: "그 지상에 건물을 신축하여 분양하는 사업을 동업하기로 약정한 뒤" -/
-  f3 : w.usedInBusiness = some true
-  /-- [s10] 원문: "3등분하여 각자에게 공유물분할을 원인으로 한 각 소유권이전등기를 경료하고" -/
-  f4 : w.cause = some .partitionToPartners
-  /-- [s10] 원문: "원고 등 3인은 1994. 12. 28. 이 사건 건물 전체에 관하여 원고 등 3인 공유의 소유권보존등기를 경료한 후 1994. 12. 31. 그 중 미분양 부분을" -/
-  f5 : w.actor = some .supplier
-  /-- [s10] 원문: "사업종목을 부동산매매로 하는 공동 명의의 사업자등록을 마치고 분양사업을 시작한 사실" -/
-  f6 : w.jointBusinessAsset = some true
-
-theorem holding (w : World) (hf : Findings w) : Supplied w := by
-  exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, Or.inl hf.f6⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     object := some .building
-    business := some .realEstateDealing
-    usedInBusiness := some true
-    cause := some .partitionToPartners
-    actor := some .supplier
-    jointBusinessAsset := some true }
+    business := some .realEstateDealing }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

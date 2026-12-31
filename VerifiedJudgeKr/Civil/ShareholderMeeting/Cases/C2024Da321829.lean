@@ -49,42 +49,25 @@ namespace I2
 
 법원의 결론: 결의에 하자(취소·부존재·무효 사유)가 있다
 [s52] 원문: "주주 전원의 서면결의로써 한 이 사건 제2 결의 역시 유효하다고 보기 어렵다"
+
+**미증명** (rule_gap): 서면결의를 한 소외 11·12가 의결권을 행사할 주주인지가 바로 다툼이다. 두 사람을 주주로 적은 2022. 2. 11.자 주주명부가 있고, 대법원은 작성 권한 없는 사람이 만들었으므로 적법하지 않다고 했다(s53). 이 판단은 앞선 결의들의 효력에 기대고 있어 규칙으로 옮기지 못했다. 명의개서를 청구한 적이 없으면(s54) 명부에 이름이 있어도 적법하지 않다는 법리를 일반론으로 말한 판결도 찾지 못했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "2022. 2. 11. 소외 7, 소외 8, 소외 9, 소외 10을 피고의 사내이사에서, 소외 7을 피고의 대표이사에서 각각 해임하고, 원고 2, 원고 3을 피고의 사내이사로, 원고 2를 피고의 대표이사로 각각 선임하는 내용 등의 주주전원 서면결의서를 작성하였고" -/
   f1 : w.meetingDate = some 20220211
   /-- [s20] 원문: "피고의 주식 총 100주" -/
   f2 : w.total = some 100
-  /-- [s29] 원문: "2022. 2. 11. 소외 7, 소외 8, 소외 9, 소외 10을 피고의 사내이사에서, 소외 7을 피고의 대표이사에서 각각 해임하고, 원고 2, 원고 3을 피고의 사내이사로, 원고 2를 피고의 대표이사로 각각 선임하는 내용 등의 주주전원 서면결의서를 작성하였고" -/
-  f3 : w.writtenAll = some true
-  /-- [s29] 원문: "망인의 자녀들인 소외 11, 소외 12 3인은 자신들이 피고의 주주임을 전제로" -/
-  f4 : w.transferee = some true
-  /-- [s54] 원문: "소외 11과 소외 12가 망인 사망 이후 피고에 대하여 망인이 주주로 기재되어 있던 이 사건 주식 중 50주에 관한 명의개서를 청구하였다고 볼 자료는 없고" -/
-  f5 : w.entry = some .noRequest
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s54] 원문: "이 사건 제2 결의 당시 소외 11과 소외 12에게 주주명부에의 기재 또는 명의개서청구가 부당하게 지연되거나 거절되었다는 등의 극히 예외적인 사정이 있었다고 보기도 어렵다" -/
-  a1 : ¬ w.renameRefused
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : WrittenDefect w := by
-  exact ⟨hf.f3, ⟨hf.f4, Or.inr hf.f5⟩, ha.a1⟩
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     meetingDate := some 20220211
-    total := some 100
-    writtenAll := some true
-    transferee := some true
-    entry := some .noRequest }
+    total := some 100 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -192,12 +192,6 @@
      "src": "s17",
      "quote": "이 사건 주주총회결의에 근거한 배당액이 모두 피고에게 반환됨으로써 피고의 완전모회사인 소외 회사에 이익이 된다고 하더라도, 이로 인하여 소외 회사의 주주인 원고들이 갖는 이익",
      "prop": "w.benefit .wealthOfOwned = some true"
-    },
-    {
-     "name": "f6",
-     "src": "s19",
-     "quote": "설령 이 사건 주주총회결의가 이 사건 주식교환비율의 결정에 영향을 미쳤다고 하더라도",
-     "prop": "w.benefit .exchangeRatio = some true"
     }
    ],
    "assessments": [],
@@ -205,13 +199,13 @@
     "economic_interest"
    ],
    "status": "proved",
-   "model": "plaintiff := some .shareholder\nlostShares := some true\nmeetingDate := some 20110331\nsuitKind := some .declare\nbenefit := fun b => match b with\n  | .other => none\n  | _ => some true",
-   "note": "StandingBad는 취소의 소(제376조)의 원고적격이므로 이 쟁점의 증명에 쓰지 않았다. 이익이 사실상·경제상의 것이라는 평가(s17)와 유효·적절한 수단이 아니라는 평가(s19)는 받지 않고, 이익의 내용만 옮겨 규칙에서 끌어냈다. 다른 이익이 없다는 구절은 없어 약한 목표다.",
+   "model": "plaintiff := some .shareholder\nlostShares := some true\nmeetingDate := some 20110331\nsuitKind := some .declare\nbenefit := fun b => match b with\n  | .wealthOfOwned => some true\n  | .other => none",
+   "note": "StandingBad는 취소의 소(제376조)의 원고적격이므로 이 쟁점의 증명에 쓰지 않았다. 완전모회사의 재산이 느는 이익이 사실상·경제상의 것이라는 평가(s17)는 받지 않고, 이익의 내용만 옮겨 규칙(2000마7839)에서 끌어냈다. 주식교환비율을 다투는 데 가장 유효·적절한 수단이 아니라는 부분(s18·s19)은 이 사건에 대한 적용 문장뿐이어서 증명하지 않았다. 그래서 약한 목표다.",
    "same_case_doctrine": [
     "economic_interest"
    ],
-   "goal": "BenefitRejected w .wealthOfOwned ∧ BenefitRejected w .exchangeRatio",
-   "proof": "exact ⟨⟨hf.f4, hf.f5, .wealth⟩, hf.f4, hf.f6, .ratio⟩"
+   "goal": "BenefitRejected w .wealthOfOwned",
+   "proof": "exact ⟨hf.f4, hf.f5, .wealth⟩"
   },
   {
    "id": "2015다66397-2",

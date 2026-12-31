@@ -222,7 +222,19 @@
     {
      "name": "f1",
      "src": "s29",
-     "quote": "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할",
+     "quote": "부동산매매업을 주업으로 하는 법인으로",
+     "prop": "w.realtyDealer = true"
+    },
+    {
+     "name": "f2",
+     "src": "s29",
+     "quote": "순차적으로 매매용부동산(이하 ‘이 사건 토지’라 한다)을 취득하여 보유하다가",
+     "prop": "w.tradingProperty = true"
+    },
+    {
+     "name": "f3",
+     "src": "s29",
+     "quote": "2009. 12. 30. 주택건설사업 부문 등에 관한 물적분할을 하여 주식회사 부영주택(이하 ‘부영주택’이라 한다)을 설립한 다음, 이 사건 토지를 회사분할을 원인으로 부영주택에 이전",
      "prop": "w.disposed = some 20091230"
     }
    ],
@@ -231,11 +243,17 @@
     "src": "s34",
     "quote": "유예기간이 지난 다음 날부터 양도를 통하여 직접 사용하기 전까지의 기간만을 업무와 관련이 없는 기간으로 보아야 한다"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다투어진 것은 업무무관으로 보는 기간(규칙 제26조 제9항 제1호 본문·단서)이다. 이 영역의 술어는 자산의 해당 여부만 담고 기간을 담지 않는다. 유예기간 경과 뒤의 기간은 업무무관이므로 \"대상이 아니다\"를 증명하면 틀린 명제가 된다.",
-   "model": "disposed := some 20091230",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "realtyDealer := true\ntradingProperty := true\ndisposed := some 20091230",
+   "same_case_doctrine": [
+    "dealer_sale"
+   ],
+   "goal": "¬ WholeHoldingCounted w",
+   "proof": "rintro ⟨_, _, h⟩\nexact h ⟨hf.f1, hf.f2, 20091230, hf.f3⟩",
+   "doctrines_used": [
+    "dealer_sale"
+   ],
+   "note": "다툰 점(유예기간까지 업무무관 기간에 넣는가)만 부정했다. 유예기간이 지난 뒤부터 양도 전까지는 업무무관이고 원고도 그렇게 신고했다. 물적분할로 인한 이전이 양도라는 점은 s18(법 제47조 제1항)이다."
   }
  ]
 }

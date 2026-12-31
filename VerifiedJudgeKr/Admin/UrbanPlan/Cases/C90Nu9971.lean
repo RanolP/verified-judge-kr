@@ -61,27 +61,37 @@ namespace I2
 법원의 결론: 실시계획 인가가 당연무효는 아니다
 [s16] 원문: "중대하고 명백한 것이라고 볼 수 없어 이는 취소사유에 지나지 아니한다"
 
-**미증명** (rule_gap): 순환: 고시 사항을 빠뜨린 변경인가가 새 인가의 요건을 갖췄는지(reapprovalMeets), 그 흠이 중대·명백한지가 다툰 점이라 전제로 받지 않았다.
+이 판결이 스스로 세운 법리로 증명함: notice_omission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "도시계획법 제25조" -/
   f1 : w.law = some .old
+  /-- [s16] 원문: "(5) 사업시행기간을 제외한 나머지 (6), (7)의 사항은 위 제983호의 고시와 같다는 취지에서 그 기재를 생략한 것임을 알 수 있으므로" -/
+  f2 : w.omittedItems = some [.landSchedule, .owners]
   /-- [s11] 원문: "1988.4.20. 인천직할시고시 제1302호로" -/
   f3 : w.reapprovedOn = some 19880420
   /-- [s11] 원문: "1988.9.30.까지로 변경고시하였고" -/
   f4 : w.reapprovedEnd = some 19880930
 
+theorem holding (w : World) (hf : Findings w) : OmissionOnlyVoidable w := by
+  refine ⟨hf.f1, _, hf.f2, by simp, ?_⟩
+  intro i hi
+  simpa using hi
+
+#assert_no_extra_axioms holding
+
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .old
+    omittedItems := some [.landSchedule, .owners]
     reapprovedOn := some 19880420
     reapprovedEnd := some 19880930 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -95,10 +105,10 @@ namespace I3
 법원의 결론: 수용할 수 있다(다툰 요건을 갖췄다)
 [s17] 원문: "이 사건 수용재결처분의 취소를 구할 수는 없다"
 
-**미증명** (rule_gap): 순환: 기간이 끝난 뒤의 변경인가(1988. 4. 20.)가 새 인가로서 효력이 있는지가 원심과 갈린 점이라 reapprovalMeets를 전제로 받지 않았다. 불가쟁력이 생긴 인가의 흠은 재결 단계에서 다툴 수 없다는 법리도 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: notice_omission, renewal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "도시계획법 제25조" -/
   f1 : w.law = some .old
@@ -110,18 +120,28 @@ structure Findings (w : World) : Prop where
   f4 : w.reapprovedEnd = some 19880930
   /-- [s11] 원문: "1986.6.부터 1987.12.20.까지로 한 도시계획사업실시계획인가 고시" -/
   f5 : w.periodEnd = some 19871220
+  /-- [s16] 원문: "(5) 사업시행기간을 제외한 나머지 (6), (7)의 사항은 위 제983호의 고시와 같다는 취지에서 그 기재를 생략한 것임을 알 수 있으므로" -/
+  f6 : w.omittedItems = some [.landSchedule, .owners]
+
+theorem holding (w : World) (hf : Findings w) : TimelyByRenewal w := by
+  refine ⟨⟨hf.f1, _, hf.f6, by simp, ?_⟩, 19880420, 19880930, 19880506, hf.f3, hf.f4, hf.f2, by decide, by decide⟩
+  intro i hi
+  simpa using hi
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .old
-    appliedOn := some 19880506
+    omittedItems := some [.landSchedule, .owners]
     reapprovedOn := some 19880420
     reapprovedEnd := some 19880930
+    appliedOn := some 19880506
     periodEnd := some 19871220 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

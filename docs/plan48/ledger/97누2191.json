@@ -136,20 +136,32 @@
      "src": "s10",
      "quote": "당초 실시계획인가·고시에 포함된",
      "prop": "w.planNoticed = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "대 269.8㎡ 중 241.7㎡",
+     "prop": "w.parcelDm2 = some 2698"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "241.7㎡(이하 이 사건 토지라 한다)만을 수용하고",
+     "prop": "w.takenDm2 = some 2417"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "law := some .old\ntarget := some .land\nplanApproved := some true\nplanNoticed := some true",
-   "note": "시행자는 실시계획 인가·고시에 든 토지를 모두 수용할 의무가 없으므로 일부만 수용해도 위법하지 않다.",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "인가·고시된 토지 가운데 일부만 수용해도 된다는 법리가 규칙에 없다. 필요성 판단과 시행자가 행정청인지 지정받은 자인지를 말하는 구절도 없다.",
-   "partial": {
-    "goal": "PlanInPlace w ∧ ∃ x, w.target = some x",
-    "proof": "exact ⟨⟨Or.inl hf.f3, hf.f4⟩, _, hf.f2⟩"
-   },
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "part_taking"
+   ],
+   "status": "proved",
+   "model": "law := some .old\ntarget := some .land\nplanApproved := some true\nplanNoticed := some true\nparcelDm2 := some 2698\ntakenDm2 := some 2417",
+   "note": "시행자는 실시계획 인가·고시에 든 토지를 모두 수용할 의무가 없으므로 일부만 수용해도 위법하지 않다. 일부만 수용한 것 자체는 위법하지 않다는 것만 증명했다. 필요성과 시행자 지위는 구절이 없어 말하지 않는다.",
+   "same_case_doctrine": [
+    "part_taking"
+   ],
+   "goal": "PartTakingAllowed w",
+   "proof": "exact ⟨⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩"
   }
  ]
 }

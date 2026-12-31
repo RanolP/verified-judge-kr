@@ -22,24 +22,38 @@ namespace I1
 법원의 결론: 실시계획 인가가 위법하다
 [s19] 원문: "보행자전용도로를 설치하는 도시계획사업 실시계획을 인가한 것은 위법하다 할 것이므로"
 
-**미증명** (rule_gap): 순환: 다툰 점이 실시계획이 선행 도시계획결정에 맞는지 자체라 ¬ planFits를 받으면 순환이다. 도로의 폭과 연장만 정한 구법 결정으로는 부족하고 도로 종류를 정한 변경결정이 앞서야 한다는 법리(s18)와 그 사실(결정이 도로 종류를 정했는지, 변경결정이 있었는지)을 담는 규칙·필드가 없다.
+이 판결이 스스로 세운 법리로 증명함: road_kind_first
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "도시계획법(1991. 12. 14. 법률 제4427호로 개정되기 전의 것 이하 "법"이라 한다)" -/
   f1 : w.law = some .old
+  /-- [s13] 원문: "도시계획법(1991. 12. 14. 법률 제4427호로 개정되기 전의 것 이하 "법"이라 한다)" -/
+  f2 : w.lawBefore = some 4427
+  /-- [s13] 원문: "이 사건 도시계획으로 결정된 도로는 폭 8m, 연장 432m" -/
+  f3 : w.facility = some .road
+  /-- [s19] 원문: "사전에 도시계획변경결정을 하지 아니한 채 도로의 폭과 연장만을 결정하여 둔 구법상의 도시계획결정에 기하여" -/
+  f4 : w.roadKindDecided = some false
   /-- [s19] 원문: "보행자전용도로를 설치하는 도시계획사업 실시계획을 인가한 것" -/
-  f2 : w.planApproved = some true
+  f5 : w.planApproved = some true
+
+theorem holding (w : World) (hf : Findings w) : PlanUnlawful w := by
+  exact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f1, ⟨4427, hf.f2, by decide⟩, hf.f3, hf.f4⟩)))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     law := some .old
+    lawBefore := some 4427
+    facility := some .road
+    roadKindDecided := some false
     planApproved := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

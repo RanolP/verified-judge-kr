@@ -59,6 +59,34 @@ inductive Purpose
   | investmentReturns
   deriving Repr, DecidableEq
 
+/-- 비과세·면제의 근거. -/
+inductive ExemptBasis
+  /-- 조세조약. -/
+  | treaty
+  /-- 법인세법·조세특례제한법. -/
+  | domesticLaw
+  deriving Repr, DecidableEq
+
+/-- 외국법인이 국내 자산을 증여받아 생긴 소득(구 법인세법 제93조 제10호 (다)목)에 세금이 매겨졌는지. -/
+inductive GiftIncomeTax
+  /-- 법인세가 실제로 과세되었다. -/
+  | taxed
+  /-- 조세조약에 따라 과세되지 않았다(비과세·면제). -/
+  | exemptByTreaty
+  /-- 그 밖의 이유로 과세되지 않았다. -/
+  | notTaxed
+  deriving Repr, DecidableEq
+
+/-- 과세관청이 조세특례제한법의 감면과 조약의 제한세율이 겹치는 배당의 세액을 셈한 방식. -/
+inductive ReliefMethod
+  /-- 전체 배당금에서 감면을 적용한 뒤 국내세율로 셈한 세액과 전체 배당금에 제한세율을 곱한 세액 가운데 적은 금액. -/
+  | lesserOfWhole
+  /-- 감면되지 않은 배당금에만 제한세율을 곱한 금액. -/
+  | treatyRateOnTaxed
+  /-- 감면결정을 받은 지분의 배당만 위의 적은 금액으로 셈하고, 나머지 지분의 배당에는 제한세율만 곱한 금액. -/
+  | splitByShare
+  deriving Repr, DecidableEq
+
 structure World where
   -- 지급과 지급자
   /-- 원고가 그 소득을 지급했다(`some false`: 지급하지 않았다). -/
@@ -149,6 +177,31 @@ structure World where
   /-- 잉여금 가운데 기업회계상 잉여금을 자본에 전입해 주주가 무상주를 받았다. -/
   accountingSurplusCapitalized : Bool := false
   bonusSharesIssued : Bool := false
+  -- 외국법인의 주식 양도와 지급명세서
+  /-- 외국법인이 국내 주식을 양도한 날. -/
+  stockSoldOn : Option Date := none
+  /-- 주식을 상장하면서 이미 발행된 주식을 외국법인이 판 것이다(구주매각). -/
+  listedOldSharesSold : Bool := false
+  /-- 원고가 그 주식을 발행한 내국법인이다. -/
+  isIssuer : Bool := false
+  /-- 쟁점이 다루는 소득이 과세되지 않거나 면제된 근거. -/
+  exemptBasis : Option ExemptBasis := none
+  /-- 구 법인세법 제98조의4의 비과세·면제신청을 했다. -/
+  treatyExemptionApplied : Option Bool := none
+  /-- 그 소득의 지급명세서를 냈다. -/
+  statementFiled : Option Bool := none
+  /-- 국내사업장이 없는 외국법인이 증여받은 내국법인 발행 주식을 양도했다. -/
+  giftedSharesSold : Bool := false
+  /-- 그 주식을 증여받아 생긴 소득에 세금이 매겨졌는지. -/
+  giftIncomeTax : Option GiftIncomeTax := none
+  -- 감면과 제한세율이 겹치는 배당
+  /-- 감면받는 외국투자가에게 배당금을 지급한 날(여럿이면 가장 이른 날). -/
+  dividendPaidOn : Option Date := none
+  /-- 그 외국투자가의 배당에 조세조약의 제한세율이 적용된다. -/
+  treatyRateInvestor : Bool := false
+  /-- 2014. 1. 1. 전에 조세감면을 신청해 종전 감면규정이 적용된다(법률 제12173호 부칙 제64조). -/
+  oldReliefApplies : Bool := false
+  reliefMethod : Option ReliefMethod := none
   -- 평가적 원시 술어
   /-- [평가] 장차 반제해야 할 채무다(반제를 예정하지 않은 명목상 가공채무가 아니다). -/
   repayableDebt : Prop
@@ -164,6 +217,8 @@ structure World where
   voluntaryPayment : Prop
   /-- [평가] 양도대가에 장래 생산성·사용·처분에 따라 정해지는 부분이 있다. -/
   contingentConsideration : Prop
+  /-- [평가] 구 법인세법 시행령 제162조의2 제1항 단서가 든 제1호·제6호 밖의 제출 면제 사유에 해당한다. -/
+  otherStatementException : Prop
 
 def World.base : World where
   repayableDebt := True
@@ -173,6 +228,7 @@ def World.base : World where
   membersComprehensivelyLiable := True
   voluntaryPayment := False
   contingentConsideration := False
+  otherStatementException := False
 
 /-! ## 지급자 -/
 
@@ -355,5 +411,79 @@ def ExemptCapitalGain (w : World) : Prop := w.payeeUsLaw = true ∧ (w.asset = s
 /-- 구 소득세법 제17조 제2항 제2호 본문, 제127조 제1항 제2호. [법리: accounting_surplus] 여기의 잉여금은 기업회계상
 잉여금이다(과세이연 여부와 무관). 같은 호 단서의 제외(자본준비금 등)는 이 정의에서 판단하지 않는다. -/
 def DeemedDividendMain (w : World) : Prop := w.accountingSurplusCapitalized = true ∧ w.bonusSharesIssued = true
+
+/-! ## 외국법인의 구주매각과 지급명세서 -/
+
+/-- 원천징수의무자인 발행법인: 구 법인세법 제98조 제6항 단서(주식을 상장하는 경우로서 이미 발행된 주식을 양도하면 그 주식을
+발행한 법인이 원천징수한다). -/
+def IssuerWithholds (w : World) : Prop :=
+  w.isIssuer = true ∧ w.listedOldSharesSold = true ∧ w.sellerIsForeignCorp = true
+
+/-- 지급명세서 제출이 면제되는 소득: 구 법인세법 제120조의2 제1항 단서, 시행령 제162조의2 제1항 단서. 제1호는 법인세법·
+조세특례제한법에 따라 과세되지 않거나 면제되는 소득, 제6호는 법 제98조의4의 비과세·면제신청을 한 소득이다.
+조세조약에 따른 비과세·면제는 제1호가 아니라 신청이 있어야 하는 제6호로만 면제된다. -/
+def StatementExempt (w : World) : Prop :=
+  w.exemptBasis = some .domesticLaw ∨ w.treatyExemptionApplied = some true ∨ w.otherStatementException
+
+/-- 발행법인의 지급명세서 제출의무: 구 법인세법 제120조의2 제1항, 시행령 제162조의2 제3항(제98조 제6항에 따라 원천징수하는
+경우에는 그 원천징수의무자가 제출한다. 2001. 12. 31. 신설, 2002. 1. 1.부터). 모법은 원천징수의무자를 제출의무자로 보므로
+시행령 제3항은 이를 명시한 것이다(2014두8650 s25). -/
+def StatementDuty (w : World) : Prop :=
+  IssuerWithholds w ∧ (∃ d, w.stockSoldOn = some d ∧ 20020101 ≤ d) ∧ ¬ StatementExempt w
+
+/-- 지급명세서 미제출 가산세: 구 법인세법 제76조 제7항. 산출세액이 없는 때에도 징수하므로(같은 항 단서) 본세가 있는지는
+요건이 아니다. -/
+def StatementPenalty (w : World) : Prop := StatementDuty w ∧ w.statementFiled = some false
+
+/-! ## 증여받은 주식의 취득가액 -/
+
+/-- 증여자의 취득가액으로 양도차익을 셈한다: 구 법인세법 제92조 제2항 제1호 단서, 시행령 제129조 제3항 제2호 본문. 단서(수증
+당시의 시가)는 수증소득이 "과세된 경우"에만 쓴다(2000. 12. 29. 신설, 2001. 1. 1.부터).
+[법리: gift_basis] 조세조약에 따라 비과세되어 실제 과세된 바 없으면 단서를 쓸 수 없고, 본문은 원천지국에 과세권이 있는
+양도소득의 범위를 정한 것이어서 수증소득을 거주지국에서만 과세하는 조약 조항에 어긋나지 않는다(2016두39290 s12·s14). -/
+def DonorCostBasis (w : World) : Prop :=
+  w.giftedSharesSold = true ∧ (∃ d, w.stockSoldOn = some d ∧ 20010101 ≤ d) ∧
+  ∃ g, w.giftIncomeTax = some g ∧ g ≠ .taxed
+
+/-! ## 감면과 제한세율이 겹치는 배당 -/
+
+/-- 구 조세특례제한법 시행령 제116조의2 제13항(대통령령 제24368호, 2013. 2. 15. 이후 배당분부터. 2014. 2. 21. 삭제되었으나
+2014. 1. 1. 전에 감면을 신청한 분에는 계속 쓴다): 제한세율이 적용되는 외국투자가에게는 감면을 적용한 후의 전체 배당금에 대한
+세액과 전체 배당금에 제한세율을 적용한 세액 가운데 적은 금액을 납부할 세액으로 한다. 두 비교 대상이 모두 "전체 배당금"이라고
+적혀 있으므로 감면결정을 받지 않은 지분의 배당을 떼어 내지 않는다. 세액의 크기는 보지 않는다(판결에 과세분 금액이 없다). -/
+def CombinedReliefTax (w : World) : Prop :=
+  (∃ a, w.exemptionDecidedPct = some a) ∧ w.treatyRateInvestor = true ∧ w.oldReliefApplies = true ∧
+  (∃ d, w.dividendPaidOn = some d ∧ 20130215 ≤ d) ∧ w.reliefMethod = some .lesserOfWhole
+
+/-! ## 더한 규칙의 반례 -/
+
+/-- 조약상 비과세라도 신청이 있었으면 제출의무가 없다. -/
+example (w : World) (h : w.treatyExemptionApplied = some true) : ¬ StatementPenalty w :=
+  fun ⟨⟨_, _, hn⟩, _⟩ => hn (Or.inr (Or.inl h))
+
+/-- 국내법에 따른 비과세이면 신청이 없어도 제출의무가 없다. -/
+example (w : World) (h : w.exemptBasis = some .domesticLaw) : ¬ StatementPenalty w :=
+  fun ⟨⟨_, _, hn⟩, _⟩ => hn (Or.inl h)
+
+/-- 신청 여부가 인정되지 않은 세계에서도 제출했으면 가산세가 없다. -/
+example (w : World) (h : w.statementFiled = some true) : ¬ StatementPenalty w := by
+  rintro ⟨_, h'⟩; rw [h] at h'; cases h'
+
+/-- 수증소득에 실제로 과세되었으면 증여자의 취득가액을 쓰지 않는다. -/
+example (w : World) (h : w.giftIncomeTax = some .taxed) : ¬ DonorCostBasis w := by
+  rintro ⟨_, _, g, hg, hn⟩; rw [h] at hg; cases hg; exact hn rfl
+
+/-- 과세 여부가 인정되지 않으면 어느 쪽 취득가액인지 말하지 않는다. -/
+example (w : World) (h : w.giftIncomeTax = none) : ¬ DonorCostBasis w := by
+  rintro ⟨_, _, g, hg, _⟩; rw [h] at hg; cases hg
+
+/-- 감면되지 않은 배당에만 제한세율을 곱한 방식이나 지분별로 나눈 방식은 이 규정에 맞지 않는다. -/
+example (w : World) (h : w.reliefMethod = some .treatyRateOnTaxed ∨ w.reliefMethod = some .splitByShare) :
+    ¬ CombinedReliefTax w := by
+  rintro ⟨_, _, _, _, hm⟩; rcases h with h | h <;> rw [h] at hm <;> cases hm
+
+/-- 2013. 2. 15. 전의 배당에는 이 규정이 없다. -/
+example (w : World) (h : w.dividendPaidOn = some 20130214) : ¬ CombinedReliefTax w := by
+  rintro ⟨_, _, _, ⟨d, hd, hle⟩, _⟩; rw [h] at hd; cases hd; exact absurd hle (by decide)
 
 end VJK.PIT.Withholding

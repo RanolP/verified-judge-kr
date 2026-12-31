@@ -394,7 +394,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "임대사업자 등록 없이 소유권이전등기를 마친 매수인이 소유권을 취득하는지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "no_title",
    "conclusion": {
     "src": "s53",
     "quote": "원고가 이 사건 호실의 소유권을 취득하였다고 볼 수 없다"
@@ -418,14 +418,39 @@
      "src": "s10",
      "quote": "공공건설임대주택인 이 사건 아파트",
      "prop": "w.publicBuilt = some true"
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것)",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "적용 법은 다툼이 없다."
+    },
+    {
+     "name": "f5",
+     "src": "s51",
+     "quote": "임대사업을 하기 위하여 이를 순차적으로 매수한 소외인과 원고",
+     "prop": "w.boughtToRent = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s53",
+     "quote": "원고의 임대사업자 등록증의 임대주택 목록에는 이 사건 호실이 포함되어 있지 않다",
+     "prop": "w.buyerRegistered = some false"
     }
    ],
    "assessments": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "임대주택을 매수한 사람은 그 주택에 관한 임대사업자 등록을 마쳐야 소유권을 취득한다는 법리와 등록 사실의 어휘가 규칙에 없다.",
-   "model": "soldWithinDuty := some false\ndutyYears := some 5\npublicBuilt := some true",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "publicBuilt := some true\ndutyYears := some 5\nsoldWithinDuty := some false\nbasis := some (.cited .act2008)\nboughtToRent := some true\nbuyerRegistered := some false",
+   "same_case_doctrine": [
+    "operator_registration"
+   ],
+   "goal": "OperatorBuyerNoTitle w",
+   "proof": "exact ⟨by simp [Governs, basisLaw, hf.f4], hf.f5, hf.f6⟩",
+   "doctrines_used": [
+    "operator_registration"
+   ],
+   "note": "원고에 관한 쟁점이다. 법원은 등록 사실을 \"인정할 증거가 없다\"고도 말했다. 증명책임이 아니라 등록증 목록에 이 호실이 없다는 사실을 옮겼다. 같은 법리를 2024다214396이 다시 말한다."
   }
  ]
 }

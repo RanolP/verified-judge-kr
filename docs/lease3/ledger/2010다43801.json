@@ -210,7 +210,7 @@
     "land_owner_not_third_party"
    ],
    "goal": "OppBarred w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩))",
    "doctrines_used": [
     "land_owner_not_third_party"
    ]

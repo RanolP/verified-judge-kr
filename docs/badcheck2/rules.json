@@ -42,7 +42,7 @@
   "before_final": "그 죄는 다른 죄의 판결이 확정되기 전에 성립했다",
   "undetermined": "결론을 내지 않았다(심리 미진 등으로 파기환송)",
   "discharge": "면소 사유(일반사면, 공소시효 완성)가 있다",
-  "in_scope": "그 수표는 제2조 제2항의 적용대상에 든다"
+  "in_scope": "발행지가 적히지 않았다는 것만으로는 제2조 제2항의 적용대상에서 빠지지 않는다"
  },
  "partial_goals_note": "요건 하나만 보인 것은 증명됨으로 세지 않고 미증명 쟁점의 partial에 적는다. 예: Drawer w, ¬ Drawer w, Issued w, PresentedInTime w, ¬ FillExpired w, ¬ OverAuthority w, Mens w, RefusedForListedCause w, Recovered w, ¬ Recovered w, HolderWish w, ¬ HolderWish w, BarApplies w, ReportSubject w, ForgedCheck w",
  "whole_text_fields": [
@@ -305,7 +305,6 @@
   "limitation_from_issue": {
    "text": "제2조 제2항의 죄의 공소시효는 수표를 발행한 때부터 진행한다",
    "sources": [
-    "65도324",
     "78도2623",
     "85도2640",
     "2003도3394"

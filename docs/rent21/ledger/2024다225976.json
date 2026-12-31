@@ -474,7 +474,7 @@
    "set": "validation",
    "old_expect": null,
    "old_note": "(라)목의 선착순 선정에 공개모집절차가 필요한지",
-   "court_conclusion": "undetermined",
+   "court_conclusion": "first_come_ok",
    "conclusion": {
     "src": "s66",
     "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이 구 주택공급규칙 제10조 제6항의 ‘선착순의 방법’에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
@@ -485,15 +485,42 @@
      "src": "s13",
      "quote": "공공건설임대주택인 ○○○ 아파트",
      "prop": "w.publicBuilt = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s48",
+     "quote": "이 사건 입주자모집공고에 따른 특별공급이나 일반공급을 한 후",
+     "prop": "w.openRecruit = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s48",
+     "quote": "잔여세대에 관하여 임의 분양을 하였다",
+     "prop": "w.leftoverUnit = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s58",
+     "quote": "잔여세대를 자격제한을 두지 않고 임의로 분양하면서",
+     "prop": "w.openToAll = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s52",
+     "quote": "별도의 공개모집절차 없이 실시한 임의 분양에 의해 해당 임대주택을 공급받았다",
+     "prop": "w.leftoverCall = some false"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "원심은 선착순의 방법으로 선정할 때 구 주택공급규칙 제8조의 공개모집을 거칠 필요가 없다고 했고 대법원이 수긍했다. 규칙은 선착순 경로인지를 사실(route)로만 받고 선정 절차의 요건을 담고 있지 않으며 이에 맞는 목표도 없다.",
-   "model": "publicBuilt := some true",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "first_come_procedure"
+   ],
+   "status": "proved",
+   "model": "publicBuilt := some true\nopenRecruit := some true\nleftoverUnit := some true\nopenToAll := some true\nleftoverCall := some false",
+   "same_case_doctrine": [],
+   "goal": "w.leftoverCall = some false ∧ FirstComeMethod w",
+   "proof": "exact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩",
+   "note": "앞선 판결 2014다75462·2020다239823·2023다33의 법리로 증명했다. \"임의 분양\"을 자격을 가리지 않는 공급으로 옮겼다."
   },
   {
    "id": "2024다225976-4",

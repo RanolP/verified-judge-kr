@@ -212,8 +212,8 @@
     {
      "name": "f1",
      "src": "s26",
-     "quote": "원고 배달센터에게 무상으로 사용하게 한 부분",
-     "prop": "w.ground = .otherListed"
+     "quote": "원고가 보유한 건물 등을 업무와 관련하여 독립된 사업자인 원고 배달센터에게 무상으로 사용하게 한 부분",
+     "prop": "w.letKind = some .freeForBusiness"
     }
    ],
    "assessments": [],
@@ -221,11 +221,17 @@
     "src": "s26",
     "quote": "해당한다고 판단한 것은 정당하고"
    },
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "차입금 과다법인의 임대전용 부동산(구 법 제18조의3 제2항 제3호, 구 규칙 제18조 제21항 제8호: 임대 + 임대법인이 연면적 10% 이상 직접 사용하지 않음) 요건 규칙이 없다. 다툼은 무상사용이 \"임대\"에 드는지이고, 판결문에는 직접 사용 비율이나 차입금 과다 사실 문장도 없다.",
-   "model": "ground := .otherListed",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "letKind := some .freeForBusiness",
+   "same_case_doctrine": [
+    "free_use_let"
+   ],
+   "goal": "LetOut w",
+   "proof": "exact Or.inr hf.f1",
+   "doctrines_used": [
+    "free_use_let"
+   ],
+   "note": "다툰 점(무상 사용이 임대한 경우에 드는가)만 증명했다. 직접 사용 비율과 차입금 과다 법인 요건은 목표에 없다."
   }
  ]
 }

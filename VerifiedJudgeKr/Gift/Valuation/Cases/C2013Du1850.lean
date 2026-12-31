@@ -37,10 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.pledge = some (.setOn 20080403)
 
 theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
-  refine ⟨Or.inr ⟨by simp [NewLaw, hf.f1], Or.inr (by rw [hf.f3]; decide)⟩, _, hf.f4, ?_⟩
-  show 20080403 ≤ w.baseDate
-  rw [hf.f3]
-  exact Nat.le_refl _
+  have hn : NewLaw w := by simp [NewLaw, hf.f1]
+  exact ⟨Or.inr ⟨hn, Or.inr (by rw [hf.f3]; decide)⟩, _, hf.f4, Or.inr ⟨hf.f3.symm, hf.f2, hn⟩⟩
 
 #assert_no_extra_axioms holding
 

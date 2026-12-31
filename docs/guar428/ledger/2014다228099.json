@@ -92,14 +92,26 @@
     "src": "s11",
     "quote": "원심이 중재판정과 달리 피고의 보증채무를 감축하지 아니하고"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s10",
+     "quote": "원고와 소외 회사 사이의 중재판정",
+     "prop": "w.ruling = some .creditorDebtor"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "법원은 채권자와 주채무자 사이의 판결·중재판정의 기판력이 보증인에게 미치지 않는다는 법리로 결론을 냈다. 규칙에는 기판력의 법리가 없고, 재판으로 감축된 경우를 담는 감면 원인(Cut)도 없다. 중재판정으로 감축되었다는 것도 이 판결에는 주장으로만 나온다.",
-   "note": "부종성에 따른 감축을 주장한 다툼이지만 결론의 근거는 기판력이다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "ruling_not_bind"
+   ],
+   "status": "proved",
+   "note": "중재판정의 당사자가 채권자(원고)와 주채무자(소외 회사)라는 사실만 옮겼다. 중재판정이 주채무를 감축했다는 것은 주장으로만 나와 옮기지 않았다. 주채무가 실체법상 줄었는지는 말하지 않는 약한 목표다. 법리(s9)는 이 판결이 세웠다.",
+   "same_case_doctrine": [
+    "ruling_not_bind"
+   ],
+   "goal": "¬ RulingBinds w",
+   "proof": "intro h\nunfold RulingBinds at h\nrw [hf.f1] at h\ncases h",
+   "model": "ruling := some .creditorDebtor"
   }
  ]
 }

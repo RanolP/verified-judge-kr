@@ -15,14 +15,6 @@ import VerifiedJudgeKr.Basic
 
 namespace VJK.Copyright.Ledger
 
-/-- 이용허락이 정하는 이용 매체. 저장매체의 차이(롬, 하드디스크 등)는 여기서 나누지 않는다. -/
-inductive Medium
-  /-- 노래반주기(업소용·가정용·차량용을 가리지 않는다) -/
-  | karaokeMachine
-  /-- 인터넷 사이트의 음악·노래방 서비스 -/
-  | internetSite
-  deriving DecidableEq
-
 structure World where
   -- 문제된 이용행위의 날짜
   actDate : Option Date
@@ -235,14 +227,6 @@ structure World where
   digitizedFromAnalog : Prop
   -- 그 작업은 실제 연주에 가깝게 하려고 잡음을 없애고 손상된 부분을 되살린 것이고, 연주의 속도·리듬·가락 등은 바꾸지 않았다
   digitizingOnlyCleanedSound : Prop
-  -- 저술의 본문에서 타인의 저술을 출처표시 없이 인용했다(참고문헌 등 본문 밖에 포괄적으로 적은 것은 출처표시로 세지 않는다)
-  othersTextUncitedInBody : Prop
-  -- 저술 당시 시행되던 연구윤리 지침이 타인의 연구내용·결과를 인용 없이 도용하는 행위를 표절로 정하고 있었다
-  guidelineThenBannedUncitedUse : Prop
-  -- 이용자가 내세우는 이용허락이 대상으로 삼은 이용 매체
-  licensedMedium : Option Medium
-  -- 문제된 이용이 이루어진 매체
-  usedMedium : Option Medium
   -- ## 평가적 원시 술어
   -- 다툼 없는 요건: 법원이 대상을 저작물이라 부르고 저작물성은 다투어지지 않았다
   workUndisputed : Prop
@@ -306,8 +290,6 @@ structure World where
   completedPartBenefitsOwner : Prop
   -- 음반에 관한 저작권이 보호기간 만료 등으로 소멸하지 않고 존속한다
   recordCopyrightSubsists : Prop
-  -- 저자의 저술과 타인의 저술을 구별하기 어려운 부분이 상당한 정도에 이른다
-  indistinguishablePartSubstantial : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -445,12 +427,7 @@ def World.base : World where
   recordSoldCommercially := False
   digitizedFromAnalog := False
   digitizingOnlyCleanedSound := False
-  othersTextUncitedInBody := False
-  guidelineThenBannedUncitedUse := False
-  licensedMedium := none
-  usedMedium := none
   recordCopyrightSubsists := False
-  indistinguishablePartSubstantial := False
 
 /-! ## 이용 행위 -/
 
@@ -587,10 +564,6 @@ inductive Unpermitted (w : World) : Act → Prop
   -/
   | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess →
       Unpermitted w .reproduction
-  /-- 이용자는 허락받은 이용 방법 및 조건의 범위 안에서만 저작물을 이용할 수 있다(제46조 제2항, 구법 제42조 제2항).
-  허락이 어떤 매체를 대상으로 한 것이면 다른 매체에서의 이용은 허락이 없는 이용이다(같은 조항의 적용: 허락 지역 밖의 판매
-  2020도17863, 최대 동시사용자 수를 넘는 복제 2016다20916). 허락이 무엇을 대상으로 했는지는 사실로 받는다. -/
-  | outsideMedium {a} (m n : Medium) : w.licensedMedium = some m → w.usedMedium = some n → m ≠ n → Unpermitted w a
 
 /-! ## 침해를 용이하게 함(방조의 객관적 행위) -/
 
@@ -825,7 +798,7 @@ inductive NotExhausted (w : World) : Prop
 inductive ConsentNotRevocable (w : World) : Prop
   | assignedUnpublished : w.rightsAssignedBeforePublication → ConsentNotRevocable w
 
-/-! ## 죄수, 옛 음반의 권리, 디지털화한 음반, 표절 (2027-01 추가) -/
+/-! ## 죄수, 옛 음반의 권리, 디지털화한 음반 (2027-01 추가) -/
 
 /-- 저작재산권 침해(방조)의 전부가 하나의 포괄일죄로 되지는 않는다. 상상적 경합 여부와 개별 저작물 안의 죄수는 말하지 않는다. -/
 inductive NotSingleOffense (w : World) : Prop
@@ -858,15 +831,6 @@ inductive NotNewDerivativeRecord (w : World) : Prop
   연주에 가깝게 한 정도로는 부족하고 재구성하거나 새로운 내용을 첨삭하는 등 독자적인 표현을 부가해야 한다(2003다41555 s9).
   작업이 소리를 깨끗하게 한 것에 그치고 연주 내용은 바꾸지 않은 경우에만 선다. -/
   | digitizedOnly : w.digitizedFromAnalog → w.digitizingOnlyCleanedSound → NotNewDerivativeRecord w
-
-/-- 타인의 저술에 대한 표절(연구부정행위)이다. 저작권 침해나 해고사유인지는 말하지 않는다. -/
-inductive Plagiarism (w : World) : Prop
-  /-- [법리] 본문에 출처표시 없이 타인의 저술을 인용해 두 저술을 구별하기 어려운 부분이 상당한 정도에 이르면, 참고문헌 등 본문
-  밖에 포괄적으로 표시했더라도 특별한 사정이 없는 한 자기 것처럼 하려는 인식과 의사가 추단되고(2015다5170 s12), 그런 사용은
-  표절이다(s9). 타인의 동의는 영향이 없다(s13). 표절인지는 저술 당시의 연구윤리로 정한다(s17). '특별한 사정'의 예외는
-  두지 않았다. -/
-  | uncitedInBody : w.othersTextUncitedInBody → w.indistinguishablePartSubstantial →
-      w.guidelineThenBannedUncitedUse → Plagiarism w
 
 /-! ## 결론 -/
 

@@ -94,22 +94,15 @@
     {
      "name": "a1",
      "src": "s8",
-     "quote": "세무공무원의 이러한 언동은 사실관계의 오인에서 비롯된 착각이거나 관계법령에 어긋나는 것임이 명백하다",
-     "prop": "w.adviceClearlyContrary",
-     "note": "구절은 \"착각이거나 어긋남\"이 명백하다고 한다. 같은 문장이 중과대상에 해당함은 규정상 의문이 없다고 했으므로 일반세율이 적용된다는 설명은 어느 쪽이든 법령에 어긋남이 명백하다. 중과대상이라는 점은 상고심에서 다투지 않았고, 다툰 것은 공무원의 말을 믿은 것이 정당한 사유인지다."
+     "quote": "관계법령에 어긋나는 것임이 명백하다",
+     "prop": "w.adviceClearlyContrary"
     }
    ],
-   "status": "proved",
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼: 세무공무원의 잘못된 안내를 믿은 것이 정당한 사유인가. 사실과 \"명백\" 판단은 옮겼으나, \"명백하면 그 사유만으로는 안 된다\"를 일반 법리로 적은 문장은 이 판결을 인용한 뒤의 판결(96누15404)에 있다. 이 판결 s8은 사안 적용이라 이것을 법리로 삼아 증명하면 순환이다. 선행 85누660도 사안 적용 문장이다.",
    "model": "advisedByOfficial := true\nadviceClearlyContrary := True",
-   "same_case_doctrine": [
-    "advice"
-   ],
-   "goal": "NotExcusing w .officialAdvice",
-   "proof": "exact .advice hf.f1 ha.a1",
-   "doctrines_used": [
-    "advice"
-   ],
-   "note": "증명한 것은 공무원의 잘못된 설명을 믿었다는 사정만으로는 정당한 사유가 아니라는 것까지다(약한 목표). \"명백\" 판단 하나를 전제로 받는다. 일반 법리 문장은 이 판결 뒤의 96누15404(s13)·2001두7886·2003두10350에 있고, 이 판결 s8은 사안 적용이다."
+   "same_case_doctrine": []
   }
  ]
 }

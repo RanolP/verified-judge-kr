@@ -161,24 +161,12 @@ inductive ProxyPaper
   | fax
   deriving Repr, DecidableEq
 
-/-- 주주명부에서 문제된 사람의 상태(사실). 셋은 함께 있을 수 없다. -/
+/-- 주주명부에서 문제된 사람의 상태(사실). 둘은 함께 있을 수 없다. 이름이 적힌 명부가 적법하게 작성된 것인지 다툼이면 어느 쪽으로도 적지 않는다. -/
 inductive Entry
-  /-- 그 주식의 주주로 올라 있다(청구한 적 없는 기재라는 것이 드러나지 않았다). -/
+  /-- 그 주식의 주주로 올라 있다. -/
   | listed
   /-- 주주로 올라 있지 않다. 명의개서를 했다고 인정되지 않은 것을 포함한다. -/
   | notListed
-  /-- 회사에 명의개서를 청구한 적이 없다(청구했다고 인정되지 않은 것을 포함한다). 그 이름이 적힌 명부가 있어도 이것으로 적는다. -/
-  | noRequest
-  deriving Repr, DecidableEq
-
-/-- 정관·총회 결의가 임기를 정한 지위, 해임된 지위(사실). -/
-inductive Seat
-  /-- 대표이사의 지위. -/
-  | rep
-  /-- 상임(사내)이사의 지위. -/
-  | standing
-  | nonStanding
-  | auditor
   deriving Repr, DecidableEq
 
 /-- 회사가 해산한 사유(사실). -/
@@ -193,8 +181,6 @@ inductive Dissolution
 inductive Benefit
   /-- 원고가 주주로 있을 뿐인 회사(다투는 결의를 한 회사의 완전모회사 등)의 재산이 느는 것. -/
   | wealthOfOwned
-  /-- 이미 끝난 주식교환의 교환비율을 다투는 데 쓰는 것. -/
-  | exchangeRatio
   /-- 그 밖의 이익. 규칙은 판단하지 않는다. -/
   | other
   deriving Repr, DecidableEq
@@ -424,8 +410,6 @@ structure World where
   /-- 종류주주총회의 결의가 있었다. -/
   classVote : Option Bool := none
   alleged : Option Alleged := none
-  /-- 총회를 열지 않고 주주 전원이 서면으로 동의했다는 형식으로 한 결의다(제363조 제4항). -/
-  writtenAll : Option Bool := none
   -- 의결권의 행사
   proxyPaper : Option ProxyPaper := none
   /-- 신분증 사본·인감증명서·참석장처럼 회사가 위임장에 더해 요구한 서류가 없다는 이유로 회사가 대리행사를 거부했다. -/
@@ -456,12 +440,6 @@ structure World where
   /-- 정관이 대표이사의 선임·해임을 주주총회의 결의사항으로 정했다. -/
   charterGivesRep : Option Bool := none
   -- 해임
-  /-- 총회의 결의로 해임된 지위 전부. -/
-  removedSeats : Option (List Seat) := none
-  /-- 정관이 임기를 정한 지위 전부. 임기를 지위별로 적을 때에는 `term`을 적지 않는다. -/
-  charterSeats : Option (List Seat) := none
-  /-- 총회의 결의가 임기를 정한 지위 전부. -/
-  meetingSeats : Option (List Seat) := none
   /-- 임기만료·사임으로 퇴임했으나 후임이 취임할 때까지 이사의 권리의무를 행사하고 있는 사람이다(제386조 제1항). -/
   holdover : Option Bool := none
 
@@ -802,10 +780,10 @@ def PayBarred (w : World) : Prop :=
 /-! ### 주주명부와 주주권 -/
 
 /-- 문제된 사람은 취득한 주식을 회사에 대항하지 못한다: 취득자의 이름이 주주명부에 없으면 회사에 대항하지 못한다
-(제337조 제1항, 1984. 9. 1. 전에는 제337조). 명의개서는 취득자의 청구에 따라 하므로 청구한 적이 없으면 명부에 이름이 있어도 적법한
-명의개서가 아니다([법리] 2017다231980, 2018다261322 s27). 부당한 거절의 예외(2015다248342 전원합의체)는 `renameRefused`로 따로 본다. -/
+(제337조 제1항, 1984. 9. 1. 전에는 제337조). 이름이 적힌 명부가 적법한지(작성 권한, 청구의 유무)는 말하지 않는다.
+부당한 거절의 예외(2015다248342 전원합의체)는 `renameRefused`로 따로 본다. -/
 def Unregistered (w : World) : Prop :=
-  w.transferee = some true ∧ (w.entry = some .notListed ∨ w.entry = some .noRequest)
+  w.transferee = some true ∧ w.entry = some .notListed
 
 /-- 주권이 발행된 주식을 산 사람이 주권을 교부받지 않았다: 주식을 취득하지 못했다(제336조 제1항). -/
 def NoCert (w : World) : Prop := w.certIssued = some true ∧ w.certGiven = some false
@@ -838,7 +816,7 @@ def HolderStands (w : World) : Prop :=
   w.transferee = some false ∧ w.priorRegistered = some true ∧ w.renamedUnproven = some true
 
 /-- 주주권을 행사할 주주이면서 총수의 3분의 2 이상을 가진 사람에게 통지하지 않았다. "대부분의 주주"(78다1269)를 수로 정한 판례가 없어
-3분의 2로 둔 것은 해석이다(2018다261322는 70%). 전원출석 등으로 치유되는지는 보지 않는다. -/
+3분의 2로 둔 것은 해석이다(부존재로 본 것: 2018다261322의 70%, 92다40952의 68%. 부존재가 아니라고 한 것: 92다11008의 41%). 전원출석 등으로 치유되는지는 보지 않는다. -/
 def MajorHolderOmitted (w : World) : Prop :=
   HolderStands w ∧ w.unnotified = some true ∧
   ∃ h t, w.holderShares = some h ∧ w.total = some t ∧ 0 < t ∧ 2 * t ≤ 3 * h
@@ -859,7 +837,7 @@ def OfficerMatter (w : World) : Prop :=
   w.matter = some .auditorElection ∨ w.matter = some .auditorRemoval
 
 /-- 법원의 재판으로 해산한 회사에서는 이사가 청산인이 되지 않고 법원이 청산인을 선임한다(제542조 제1항, 제252조, 제227조 제6호).
-[법리] 해산 전 임원 결의를 다투는 이익은 청산인이 될 지위에 관한 것이므로(81다358), 법원이 청산인을 선임했으면 그 이익이 없다. -/
+[법리] 해산 전 임원 결의를 다투는 이익은 청산인이 될 지위에 관한 것이므로(81다358), 법원이 청산인을 선임했으면 그 이익이 없다(91다22131 s8·s9). -/
 def NoOfficeLeft (w : World) : Prop :=
   w.suitKind = some .declare ∧ OfficerMatter w ∧ w.dissolvedBy = some .court ∧ w.courtLiquidator = some true
 
@@ -870,16 +848,15 @@ def LiquidatorInterest (w : World) : Prop :=
   ∃ l, w.claimsAs = some l ∧ (.shareholder ∈ l ∨ .director ∈ l)
 
 /-- [법리] 다투는 결의로 이사직에서 해임된 사람은 주주인지와 관계없이 그 부존재·무효확인을 구할 수 있다
-(4294민상525, 66다980, 82다카957). 후임이 새로 뽑혔는지(`NoInterest`)는 보지 않는다. -/
+(4294민상525, 66다980, 82다카957). 후임이 새로 뽑혔는지(`NoInterest`), 법원의 재판으로
+해산했는지(`NoOfficeLeft`), 뒤에 추인되었는지(`Reconfirmed`)는 보지 않으므로 이것만으로 이익이 있다고 하지 않는다(약한 목표). -/
 def RemovedMaySue (w : World) : Prop := w.suitKind = some .declare ∧ w.removedByThis = some true
 
 /-- 원고가 내세운 이익이 부존재확인의 이익이 되지 못한다.
 * [법리] 주주는 회사의 재산관계에 사실상·경제상의 이해관계만 가진다(2000마7839). 자기가 주주로 있을 뿐인 회사의 재산이 느는 것은
-  법률상 이익이 아니다.
-* [법리] 확인의 이익은 확인판결이 가장 유효·적절한 수단일 때에만 있다(2009다67115). 주식교환은 그 무효의 소로만 다툰다(제360조의14 제1항). -/
+  법률상 이익이 아니다. -/
 inductive IndirectInterest : Benefit → Prop
   | wealth : IndirectInterest .wealthOfOwned
-  | ratio : IndirectInterest .exchangeRatio
 
 /-- 원고가 내세운 이익 `b`는 부존재확인의 이익이 되지 못한다. 내세운 이익이 그것뿐인지는 말하지 않는다(약한 목표). -/
 def BenefitRejected (w : World) (b : Benefit) : Prop :=
@@ -901,7 +878,7 @@ def Continuation (w : World) : Prop :=
   w.continued = some true ∧ w.sameAgenda = some true ∧ w.votedEarlier = some false ∧ w.gapReasonable
 
 /-- [법리] 의장이 의안을 다 다루지 않은 채 주주들의 의사에 반해 스스로 퇴장해도 총회는 끝나지 않고, 남은 주주들이 임시의장을 뽑아 한 결의도
-적법하다(83도748). -/
+적법하다(83도748). 법률상·사실상 의사를 진행할 수 있는 상태였는지는 보지 않는다(약한 목표). -/
 def ChairReplaced (w : World) : Prop := w.chairLeft = some true ∧ w.remainingContinued = some true
 
 /-- 직무대행자는 법원의 허가 없이 회사의 상무에 속하지 않는 행위를 하지 못한다(제408조 제1항). [법리] 이사회의 구성을 바꾸는 안건이나
@@ -915,10 +892,6 @@ def ActingDefect (w : World) : Prop :=
 정관변경을 결의한 주주총회결의에는 그것으로 인한 하자가 없다(2004다44575). -/
 def ClassVoteOutside (w : World) : Prop :=
   w.matter = some .charterAmend ∧ w.classVote = some false ∧ w.alleged = some .noClassVote
-
-/-- 서면결의(제363조 제4항·제5항)는 주주 전원의 동의가 있어야 한다. 동의했다는 사람 가운데 회사에 주주권을 행사할 수 없는 취득자가 있으면
-(부당한 거절의 예외도 없으면) 주주 전원의 동의가 아니다. -/
-def WrittenDefect (w : World) : Prop := w.writtenAll = some true ∧ Unregistered w ∧ ¬ w.renameRefused
 
 /-- 후임 취임 때까지 권리의무를 행사할 뿐인 퇴임이사(제386조 제1항)를 제385조 제1항으로 해임한 결의다. [법리] 해임할 '이사'에 들지 않아 효력이
 없다(2020다285406). -/
@@ -1007,19 +980,12 @@ def EitherRoute (w : World) : Prop := MinorityShare w ∨ SecuritiesRoute w
 기회를 주어야 하는지(`ConveneRefused`)와 이사회가 없는 회사(제383조 제6항)는 보지 않는다. -/
 def AgendaBarred (w : World) : Prop := w.agendaRep = some true ∧ w.charterGivesRep = some false
 
-/-! ### 해임과 보수 -/
-
-/-- 해임된 지위 가운데 제385조 제1항 단서의 배상을 구할 것이 없다. [법리] 임기를 정한 경우란 정관이나 총회의 결의로 정한 경우다(2001다23928).
-대표이사의 해임에는 유추적용하지 않는다(2004다25123). 임기는 지위마다 본다: 대표이사의 임기를 정한 것은 이사의 임기를 정한 것이 아니다
-(2020다285697). -/
-def SeatTermUnset (w : World) : Prop :=
-  w.removedByMeeting = some true ∧ ∃ l c m, w.removedSeats = some l ∧ w.charterSeats = some c ∧ w.meetingSeats = some m ∧
-    l ≠ [] ∧ ∀ s ∈ l, s = .rep ∨ (s ∉ c ∧ s ∉ m)
+/-! ### 보수 -/
 
 /-- [법리] 정관이 이사의 퇴직금의 하한을 구체적으로 정했으면, 총회가 지급규정을 만들지 않았거나 결의하지 않았어도 회사는 그 하한의 범위에서
 지급을 거절할 수 없다(2022다223273). 하한을 넘는 부분은 말하지 않는다. -/
 def PayFloor (w : World) : Prop :=
-  (w.office = some .director ∨ w.office = some .auditor) ∧ w.charterPay = some .floor
+  w.office = some .director ∧ w.charterPay = some .floor
 
 /-! ## 일반 정리 -/
 

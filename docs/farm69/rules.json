@@ -15,7 +15,8 @@
   ],
   "notQualifies": [
    "¬ Requisite w",
-   "Excluded w"
+   "Excluded w",
+   "ExcludedByFirstDesignation w"
   ],
   "undetermined": []
  },
@@ -83,7 +84,9 @@
   "VersionOff",
   "ym",
   "months",
-  "total"
+  "total",
+  "FirstDesignated",
+  "ExcludedByFirstDesignation"
  ],
  "doctrines": {
   "hired_labor": {

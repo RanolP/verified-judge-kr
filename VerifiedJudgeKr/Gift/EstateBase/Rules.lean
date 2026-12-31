@@ -341,6 +341,13 @@ def ThresholdMet (w : World) : Prop :=
   ((Act97 w ∨ Act2000 w) ∧ ∃ n, Net1 w n ∧ 200000000 ≤ n) ∨
   (Act2000 w ∧ ∃ n, Net2 w n ∧ 500000000 ≤ n)
 
+/-- 상속개시일 전 2년 이내의 인출금 합계를 그대로 산입하는 것은 잘못이다: 처분가액은 인출 후 입금액을 뺀 금액이고 그것이
+합계보다 적다. 구 상속세법 제7조의2 제1항(1991~1996년 상속개시분). [법리] 2000두1232, 2004두3625, 97누5480.
+입금액이 인출금과 관계없이 따로 조성된 것으로 확인되면 빼지 않는다는 예외는 `redeposit2y`의 뜻에 들어 있다. -/
+def GrossWithdrawalOvercounts (w : World) : Prop :=
+  Old1 w ∧ w.source = .withdrawal ∧ ActWithin w w.actTiming 2 ∧
+    ∃ a n, w.amt2y = some a ∧ Net2 w n ∧ n < a
+
 /-- 제15조 제1항 본문: 기준을 채우고 용도가 객관적으로 명백하지 않으면 상속받은 것으로 추정해 과세가액에 산입한다.
 시행령 제11조 제4항의 미달 사유(`SmallShortfall`)는 여기에 넣지 않는다. -/
 def Presumed (w : World) : Prop :=

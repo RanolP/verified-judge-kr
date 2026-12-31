@@ -49,7 +49,7 @@ inductive CapitalTx
 
 /-- 조세조약 상대국(또는 거주지국). -/
 inductive State
-  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | malaysia | hungary | other
+  | us | uk | japan | germany | belgium | netherlands | ireland | italy | luxembourg | malaysia | hungary | australia | other
   deriving Repr, DecidableEq
 
 /-- 과세관청이 누구를 납세의무자로 삼았는가. -/
@@ -122,6 +122,15 @@ structure World where
   -- 납세의무자
   taxedAs : TaxedAs
   distributes : Bool            -- 단체가 얻은 이익을 구성원에게 분배하는 영리단체
+  -- 2027-01에 더한 원자 사실. 기본값은 모두 '그런 인정이 없다'다
+  rightFee : Bool               -- 계약이 그 지급금을 `object`의 권리를 쓰게 하거나 넘기는 대가로 정했다
+  shippingIncome : Bool         -- 그 소득이 선박에 의한 국제운송업에서 생겼다
+  carryingCharge : Bool         -- 국내 수입업자가 수입계약의 약정에 따라 신용장 개설 지연일수로 셈해 외국법인 판매자에게 준 돈(캐링차지)
+  soldGoodsInKR : Option Bool   -- 그 매매의 목적물이 국내에 있다
+  branchBorrower : Bool         -- 차입한 곳이 외국법인의 국내사업장(지점)이다
+  lenderHeadOffice : Bool       -- 빌려준 곳이 그 외국법인의 본점이다
+  overDebtMultiple : Bool       -- 지급이자가 그 차입금 중 본점 출자지분의 법정 배수(금융업 6배)를 넘는 부분의 것이다
+  interestPaidByPE : Bool       -- 그 국내사업장이 자기 차입금의 이자로 지급했다
   -- 평가적 원시 술어
   inEarlierItem : Prop          -- [평가] 소득이 §93의 앞선 호(사용료 등 따로 열거한 구분)에 든다
   domesticBenefit : Prop        -- [평가] 국내 사업·국내 제공 인적용역·국내 자산과 관련해 받은 경제적 이익이다(외화표시채권 상환차익은 제외)
@@ -156,6 +165,8 @@ def World.base : World :=
     claimed := none, recipientState := none, ownerState := none, usCorporation := false,
     contingentPrice := none, usedInBusiness := false, trademarkSold := false, delayDamages := false,
     taxedAs := .recipient, distributes := false,
+    rightFee := false, shippingIncome := false, carryingCharge := false, soldGoodsInKR := none,
+    branchBorrower := false, lenderHeadOffice := false, overDebtMultiple := false, interestPaidByPE := false,
     inEarlierItem := False, domesticBenefit := False, similarDecreeIncome := False,
     loanInSubstance := False, recipientBizInKR := False, secretInfo := False, ordinaryService := False, isImplement := False,
     coreServiceInKR := False, beyondActualLoss := False, nominalLacksControl := False,
@@ -245,12 +256,18 @@ def RealEstateShareSource (w : World) : Prop :=
 본래 지급 자체의 손해를 넘는 부분. -/
 def PenaltySource (w : World) : Prop := w.contractBreachDamages = true ∧ w.beyondActualLoss
 
+/-- 캐링차지로서 국내원천이 아닌 것. [법리] 판매자인 외국법인에게 국내사업장이 없고 판매한 물건도 국내에 있지 않으면,
+수입계약의 약정에 따라 받은 캐링차지는 구 시행령 §122⑤ 1호(국내 자산·국내 영위 사업 관련 배상금)에도
+7호(국내 사업·인적용역·자산 관련 경제적 이익)에도 들지 않는다(85누880 [s9-s12]. 95누15438이 참조로 인용). -/
+def CarryingChargeAbroad (w : World) : Prop :=
+  w.carryingCharge = true ∧ w.hasKRPE = some false ∧ w.soldGoodsInKR = some false
+
 /-- 국내 자산 관련 손해배상금·경제적 이익(구 시행령 §122④·⑦·⑧, 법 §93 기타소득 가목·카목).
 [법리] 내국법인에 대한 손해배상청구권은 국내에 있는 자산이 아니다(95누15438, 97누966). -/
-def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic
+def AssetDamagesSource (w : World) : Prop := w.relatedAsset = .domestic ∧ ¬ CarryingChargeAbroad w
 
 /-- 국내에서 행하는 사업 관련 경제적 이익. [법리] 사업은 소득자 자신의 것이다(2004두2059). -/
-def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR
+def BusinessBenefitSource (w : World) : Prop := w.recipientBizInKR ∧ ¬ CarryingChargeAbroad w
 
 /-- 자본거래로 인한 주식가치 증가(기타소득 자목). [법리] 시행령이 든 자본거래만이고, 제3자 직접배정
 저가발행은 들어 있지 않았다(2015두50085). 2009. 2. 4. 시행령 제21302호가 §88① 8의2호 거래를 더해,
@@ -264,9 +281,39 @@ def CapitalIncreaseSource (w : World) : Prop :=
 def IntangibleSaleSource (w : World) : Prop :=
   RoyaltyObject w ∧ (w.usedInKR = true ∨ w.paidInKR = true)
 
+/-- §93 8호(구 9호) 가목이 이름을 들어 정한 권리를 쓰거나 넘기는 대가. 국내원천인지와 상관없이
+소득의 구분은 사용료 호에 속한다. 국외에만 등록된 특허권은 그 호 후문(법률 제9267호, 2009. 1. 1. 이후 발생 소득)이 그 호의 권리로
+다루므로 그 뒤의 것만 넣는다. 그 전의 미등록 특허권은 이 정의로 정하지 않는다. -/
+def ListedRightFee (w : World) : Prop :=
+  w.rightFee = true ∧
+    (w.object = .right ∨ (w.object = .patent ∧ (w.patentUnregisteredInKR = false ∨ Has w 9267 20090101)))
+
+/-- §93 10호(구 11호)의 "앞선 호의 소득 외의 소득"에서 빠지는 것. 법원의 판단으로 받거나, 권리의 대가(위) 또는
+국제운송업 소득에서 끌어낸다. [법리] 선박 국제운송업의 소득은 5호와 시행령 §132②7호의 사업소득으로만 국내원천을 가리고,
+기타소득 (차)목으로 그 소득 전부를 국내원천으로 넓힐 수 없다(2022두51031 [s25-s26]). -/
+def InEarlierItem (w : World) : Prop := w.inEarlierItem ∨ ListedRightFee w ∨ w.shippingIncome = true
+
 /-- 포괄 기타소득(§93 10호 차목): 앞선 호에 들지 않고, 국내 사업·인적용역·자산 관련 경제적 이익이거나 시행령이 정한
 유사 소득이다. 같은 문언을 2000-12-29 ~ 2015-12-15 판에서 확인했다. -/
-def OtherSource (w : World) : Prop := ¬ w.inEarlierItem ∧ (w.domesticBenefit ∨ w.similarDecreeIncome)
+def OtherSource (w : World) : Prop := ¬ InEarlierItem w ∧ (w.domesticBenefit ∨ w.similarDecreeIncome)
+
+/-- 선박 국제운송업의 매출 전부가 국내원천소득이다: 사업소득(5호)으로든 포괄 기타소득((차)목)으로든. -/
+def ShippingAllSource (w : World) : Prop := w.shippingIncome = true ∧ (TransportSource w ∨ OtherSource w)
+
+/-- 과소자본세제가 외국법인의 국내지점과 본점 사이의 차입에도 적용된다. 구 국제조세조정에 관한 법률 §14①은 내국법인에
+외국법인의 국내사업장을 넣고, §2① 11호 나목은 그 본점을 국외지배주주로 든다. 배수를 넘는 부분의 이자는 배당으로
+처분된 것으로 보아 법인세법 §93 2호의 국내원천소득이 된다(2015두2710). 2004~2012년 판(제6779호, 제8860호, 제11126호)의
+문언을 확인했다. §14③(통상의 차입 조건임을 납세자가 증명한 경우)의 예외는 여기에 넣지 않았다. -/
+def BranchThinCap (w : World) : Prop :=
+  w.branchBorrower = true ∧ w.lenderHeadOffice = true ∧ w.overDebtMultiple = true
+
+/-- 한·호주 조약 §11⑥ 단서: 국내 고정사업장이 부담하는 이자는 국내에서 발생한 것으로 본다. 배당으로 간주된 이자도
+조약에서 이자이면 이자의 규정으로 과세권을 정한다(2015두2710). [법리] '부담'은 경제적 관점의 부담이어서, 고정사업장이 자기
+차입금의 이자로 지급했으면 손금에 산입되지 않았더라도 든다(2018두58332 [s21-s22]). -/
+def PEBearsInterest (w : World) : Prop := w.claimed = some .australia ∧ w.interestPaidByPE = true
+
+/-- 국내지점이 본점에 준 배수 초과 이자가 국내법과 조약 어느 쪽으로도 국내원천이다. -/
+def HeadOfficeInterestSource (w : World) : Prop := BranchThinCap w ∧ PEBearsInterest w
 
 def Source (v : PatentView) (w : World) : Prop :=
   match w.asserted with

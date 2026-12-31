@@ -198,17 +198,17 @@ example : ¬ Subsidiary { World.base with parentShare := some (50, 100), meeting
 example : ¬ ClaimFails World.base ∧ ¬ RegisterStanding World.base ∧ ¬ OmissionHarmless World.base ∧ ¬ MajorHolderOmitted World.base ∧
     ¬ NoTrace World.base ∧ ¬ Reconfirmed World.base ∧ ¬ NoOfficeLeft World.base ∧ ¬ LiquidatorInterest World.base ∧
     ¬ RemovedMaySue World.base ∧ ¬ StrayMeeting World.base ∧ ¬ NoHolderMeeting World.base ∧ ¬ Continuation World.base ∧
-    ¬ ChairReplaced World.base ∧ ¬ ActingDefect World.base ∧ ¬ ClassVoteOutside World.base ∧ ¬ WrittenDefect World.base ∧
+    ¬ ChairReplaced World.base ∧ ¬ ActingDefect World.base ∧ ¬ ClassVoteOutside World.base ∧
     ¬ HoldoverRemoval World.base := by
   simp [ClaimFails, RegisterStanding, OmissionHarmless, MajorHolderOmitted, HolderStands, NoTrace, Reconfirmed, NoOfficeLeft,
     LiquidatorInterest, RemovedMaySue, StrayMeeting, NoHolderMeeting, Continuation, ChairReplaced, ActingDefect, ClassVoteOutside,
-    WrittenDefect, HoldoverRemoval, World.base]
+    HoldoverRemoval, World.base]
 example : ¬ ProxyRefusal World.base ∧ ¬ ProxyPaperLacking World.base ∧ ¬ ProxyNotAcquisition World.base ∧ ¬ RightsKept World.base ∧
     ¬ EnjoinedQuorum World.base ∧ ¬ PoolClauseVoid World.base ∧ ¬ PoolOverLimited World.base ∧ ¬ RegisterMinority World.base ∧
-    ¬ EitherRoute World.base ∧ ¬ AgendaBarred World.base ∧ ¬ SeatTermUnset World.base ∧ ¬ PayFloor World.base ∧
+    ¬ EitherRoute World.base ∧ ¬ AgendaBarred World.base ∧ ¬ PayFloor World.base ∧
     ∀ b, ¬ BenefitRejected World.base b := by
   simp [ProxyRefusal, ProxyPaperLacking, ProxyNotAcquisition, RightsKept, EnjoinedQuorum, PoolClauseVoid, PoolOverLimited,
-    RegisterMinority, EitherRoute, SecuritiesRoute, MinorityShare, AgendaBarred, SeatTermUnset, PayFloor, BenefitRejected, World.base]
+    RegisterMinority, EitherRoute, SecuritiesRoute, MinorityShare, AgendaBarred, PayFloor, BenefitRejected, World.base]
 
 /-- 내세운 지위 가운데 하나라도 규칙이 물리치지 못하면 소의 이익이 없다고 하지 않는다(채권자가 영향을 주장한 경우). -/
 example : ¬ ClaimFails { World.base with
@@ -224,7 +224,7 @@ example : ¬ Unregistered { World.base with transferee := some false, entry := s
 example : ¬ NoCert { World.base with certIssued := some true } := by simp [NoCert, World.base]
 /-- 주주명부로 적격이 있다는 결론과 명의개서가 없다는 결론은 함께 서지 않는다. -/
 example (w : World) (h : RegisterStanding w) : ¬ Unregistered w := by
-  rintro ⟨_, h' | h'⟩ <;> rw [h.1] at h' <;> cases h'
+  rintro ⟨_, h'⟩; rw [h.1] at h'; cases h'
 /-- 인수인으로서 주주권을 행사할 사람에게 통지하지 않은 것은 하자 없는 누락이 아니다. -/
 example (w : World) (h : HolderStands w) : ¬ OmissionHarmless w := by
   rintro ⟨_, h', _⟩; rw [h.1] at h'; cases h'
@@ -235,11 +235,6 @@ example : ¬ MajorHolderOmitted { World.base with
   rintro ⟨_, _, h, t, hh, ht, _, hle⟩
   simp only [Option.some.injEq] at hh ht
   omega
-/-- 부당한 거절이 있었으면 서면결의의 하자라고 하지 않는다. -/
-example : ¬ WrittenDefect { World.base with
-    writtenAll := some true, transferee := some true, entry := some .notListed, renameRefused := True } := by
-  simp [WrittenDefect]
-
 /-- 새 결의에 하자가 있으면 앞 결의를 다툴 이익이 없다고 하지 않는다. -/
 example : ¬ Reconfirmed { World.base with ratified := some true, ratifyDefective := True } := by simp [Reconfirmed]
 /-- 청산인이 될 길이 있는 해산과 없는 해산은 함께 서지 않는다. 법원이 청산인을 선임했다는 사실이 없으면 이익이 없다고 하지 않는다. -/
@@ -294,17 +289,6 @@ example (w : World) (h : ¬ MinorityShare w) : ¬ EitherRoute w := by
 /-- 정관이 대표이사의 선임을 총회에 맡겼으면 목적사항이 될 수 없다고 하지 않는다(제389조 제1항 단서). -/
 example : ¬ AgendaBarred { World.base with agendaRep := some true, charterGivesRep := some true } := by simp [AgendaBarred]
 
-/-- 정관이 상임이사의 임기도 정했으면 배상을 구할 것이 없다고 하지 않는다. 총회의 결의를 모를 때도 같다. -/
-example : ¬ SeatTermUnset { World.base with
-    removedByMeeting := some true, removedSeats := some [.standing, .rep]
-    charterSeats := some [.rep, .standing], meetingSeats := some [] } := by
-  rintro ⟨_, l, c, m, hl, hc, hm, _, h⟩
-  cases hl; cases hc; cases hm
-  have := h .standing (by simp)
-  simp at this
-example : ¬ SeatTermUnset { World.base with
-    removedByMeeting := some true, removedSeats := some [.standing], charterSeats := some [.rep] } := by
-  rintro ⟨_, l, c, m, _, _, hm, _⟩; cases hm
 /-- 하한을 정한 정관이면 보수의 근거가 없다는 결론은 서지 않는다. 총회에 맡기기만 한 정관(blanket)이면 하한의 규칙이 서지 않는다. -/
 example (w : World) (h : PayFloor w) : ¬ PayBarred w := by
   rintro ⟨_, ⟨hc, _⟩, _⟩

@@ -19,6 +19,7 @@
    "ExcessIgnoredWrongly w",
    "¬ Presumed w",
    "SmallShortfall w",
+   "GrossWithdrawalOvercounts w",
    "Deductible w",
    "ResidentDeduction w",
    "LaterCorrection w"
@@ -26,7 +27,8 @@
   "undetermined": []
  },
  "weak_goals": [
-  "ResidentDeduction w"
+  "ResidentDeduction w",
+  "GrossWithdrawalOvercounts w"
  ],
  "conclusion_ko": {
   "lawful": "그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)",
@@ -50,6 +52,7 @@
   "laterNoRecourse"
  ],
  "rule_predicates": [
+  "GrossWithdrawalOvercounts",
   "verIn",
   "Within",
   "ActWithin",
@@ -129,7 +132,9 @@
    "text": "인출금 합계에서 인출 후 입금액 합계를 뺀 금액이 처분가액이고, 인출금과 관계없이 따로 조성된 입금액은 빼지 않는다",
    "sources": [
     "97누5480",
-    "2001두5255"
+    "2001두5255",
+    "2000두1232",
+    "2004두3625"
    ]
   },
   "unexplained_only": {

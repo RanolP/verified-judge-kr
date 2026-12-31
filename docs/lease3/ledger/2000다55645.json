@@ -157,7 +157,7 @@
     "indirect_possessor_registration"
    ],
    "goal": "OppBarred w ∧ PriBarred w",
-   "proof": "have hb : IndirectUnregistered w := ⟨hf.f6, hf.f7⟩\nexact ⟨Or.inr (Or.inr (Or.inr (Or.inr hb))), Or.inr (Or.inr (Or.inr (Or.inl hb)))⟩"
+   "proof": "have hb : IndirectUnregistered w := ⟨hf.f6, hf.f7⟩\nexact ⟨Or.inr (Or.inr (Or.inr hb)), Or.inr (Or.inr (Or.inr (Or.inl hb)))⟩"
   }
  ]
 }

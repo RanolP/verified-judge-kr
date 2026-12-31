@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s80] 원문: "상관인 대위 최○○에게" -/
   f1 : w.victimSuperior
   /-- [s80] 원문: "상관에 대한 불만이나 화난 감정을 충동적ㆍ단발적으로 내뱉거나 헤드셋을 집어 던져 표현하였고, 하사 윤○○ 등 3인은 피고인의 옆에서 각자 자신의 업무를 수행하던 중 우연히 피고인의 발언을 듣거나 피고인의 행동을 목격하였을 뿐이다" -/
-  f2 : w.delivery = some .unaddressed
+  f2 : w.delivery = some .overheard
 
 theorem holding (w : World) (hf : Findings w) : ¬ G64Insult w := by
   simp [G64Insult, OpenMethod, hf.f2]
@@ -41,7 +41,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ G64Insult w := by
 def model : World :=
   { World.base with
     victimSuperior := True
-    delivery := some .unaddressed }
+    delivery := some .overheard }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

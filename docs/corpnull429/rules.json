@@ -8,7 +8,8 @@
  "base": "World.base",
  "goals": {
   "timely": [
-   "Timely w"
+   "Timely w",
+   "FreeOfNullitySuit w"
   ],
   "late": [
    "Late w"
@@ -23,7 +24,8 @@
    "GroundBarred w"
   ],
   "improper_form": [
-   "ImproperForm w"
+   "ImproperForm w",
+   "ReorgImproperForm w"
   ],
   "exists": [
    "ExistenceShown w"
@@ -59,7 +61,8 @@
    "¬ TransferOk w"
   ],
   "holds": [
-   "HoldsShares w"
+   "HoldsShares w",
+   "ReturnsToTransferor w"
   ],
   "not_holds": [
    "¬ HoldsShares w"
@@ -74,11 +77,14 @@
    "Prior w"
   ],
   "loses": [
-   "Loses w"
+   "Loses w",
+   "AttachmentReaches w"
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "AttachmentReaches w"
+ ],
  "conclusion_ko": {
   "timely": "제소기간을 지켰다",
   "late": "제소기간이 지났다",
@@ -164,7 +170,16 @@
   "HoldsShares",
   "Prior",
   "Loses",
-  "Coherent"
+  "Coherent",
+  "AttachmentReaches",
+  "MeetingNonexistent",
+  "IssuanceNonexistent",
+  "FreeOfNullitySuit",
+  "ReorgImproperForm",
+  "Rescinded",
+  "NoProtectedBuyer",
+  "ReturnsToTransferor",
+  "NoticeCoherent"
  ],
  "doctrines": {
   "bond_analogy": {
@@ -207,7 +222,8 @@
    "text": "발행의 효력이 생긴 뒤에는 존재하지 않는 정도의 흠이 아니면 무효의 소로만 다툴 수 있다",
    "sources": [
     "87다카2316",
-    "2003다9636"
+    "2003다9636",
+    "2003다20060"
    ]
   },
   "succession": {
@@ -331,6 +347,62 @@
     "94다36421",
     "2009다88631",
     "2017다221501"
+   ]
+  },
+  "attachment_whole": {
+   "text": "가압류목적물의 범위에 특별한 제한을 두지 않았으면 가압류의 효력은 목적물 전부에 미친다",
+   "sources": [
+    "2021다238711",
+    "91다12233"
+   ]
+  },
+  "attachment_before_notice": {
+   "text": "대항요건을 갖추기 전에 가압류되면 양수인은 가압류로 권리가 제한된 상태의 채권·주식을 양수한다",
+   "sources": [
+    "2001다59033",
+    "99다23888",
+    "2021다238711"
+   ]
+  },
+  "meeting_nonexistent": {
+   "text": "주주들은 참석하지 않고 주주 아닌 사람들만 모여 한 총회 결의는 존재하지 않는다",
+   "sources": [
+    "93다61338",
+    "87다카2316"
+   ]
+  },
+  "issuance_nonexistent": {
+   "text": "존재하지 않는 총회에서 선임된 이사들의 이사회 결의에 의한 신주발행은 흠이 극히 중대하여 존재하지 않는다",
+   "sources": [
+    "92다21692",
+    "2024다321829",
+    "87다카2316"
+   ]
+  },
+  "reorg_exclusive_suit": {
+   "text": "등기한 합병의 무효는 합병무효의 소로만 다툴 수 있고 합병결의 무효확인만을 독립한 소로 구할 수 없다(제529조 제1항, 분할은 제530조의11 제1항이 준용)",
+   "sources": [
+    "92누14908"
+   ]
+  },
+  "rescission": {
+   "text": "약정해제권의 유보는 법정해제권에 영향이 없고, 최고에 기간을 밝히지 않아도 상당한 기간이 지나면 해제권이 생긴다",
+   "sources": [
+    "89다카14110",
+    "94다35930"
+   ]
+  },
+  "rescission_returns": {
+   "text": "회사 성립 뒤 6월이 지난 주권발행 전 주식의 양도계약이 해제되면 이전된 주식은 당연히 양도인에게 돌아온다",
+   "sources": [
+    "2002다29411"
+   ]
+  },
+  "rescission_third_party": {
+   "text": "민법 제548조 제1항 단서의 제3자는 해제 전에 완전한 권리를 취득한 사람이고, 주권발행 전 주식의 재양수인은 확정일자 있는 통지·승낙을 갖추어야 한다",
+   "sources": [
+    "2002다33502",
+    "2009다88631"
    ]
   }
  },

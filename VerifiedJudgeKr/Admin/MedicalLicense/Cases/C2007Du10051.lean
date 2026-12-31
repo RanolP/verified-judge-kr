@@ -65,21 +65,34 @@ namespace I2
 법원의 결론: 규칙 밖의 쟁점에 대한 결론(처분 권한, 소의 이익, 절차 등)
 [s16] 원문: "다시 의사면허취소처분을 하더라도 이를 이중처벌이라고 할 수 없고"
 
-**미증명** (rule_gap): 이중처벌 금지에 관한 법리가 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: penal_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "징역형의 집행유예를 선고받고" -/
+  /-- [s14] 원문: "징역형의 집행유예를 선고받고 그 형이 확정된 사실" -/
   f1 : w.sentence = some .suspended
+  /-- [s14] 원문: "경합범으로 처벌되어 징역형의 집행유예를 선고받고" -/
+  f2 : w.earlierSanction = some .criminal
+  /-- [s14] 원문: "피고의 원고들에 대한 이 사건 면허취소처분" -/
+  f3 : w.laterSanction = some .license
+
+theorem holding (w : World) (hf : Findings w) : ¬ DoublePunished w := by
+  rintro ⟨_, h⟩
+  rw [hf.f3] at h
+  cases h
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    sentence := some .suspended }
+    sentence := some .suspended
+    earlierSanction := some .criminal
+    laterSanction := some .license }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

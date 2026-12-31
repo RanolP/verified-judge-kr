@@ -87,24 +87,39 @@ namespace I3
 /-!
 ## 쟁점 2024다225976-3 — 검증용(사후 검증)
 
-법원의 결론: 결론을 내지 않았거나 규칙이 다루지 않는 결론이다
+법원의 결론: 선착순의 방법에 의한 공급이다(남은 세대에 다시 공개모집을 할 필요가 없다)
 [s66] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이 구 주택공급규칙 제10조 제6항의 ‘선착순의 방법’에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
-
-**미증명** (rule_gap): 원심은 선착순의 방법으로 선정할 때 구 주택공급규칙 제8조의 공개모집을 거칠 필요가 없다고 했고 대법원이 수긍했다. 규칙은 선착순 경로인지를 사실(route)로만 받고 선정 절차의 요건을 담고 있지 않으며 이에 맞는 목표도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "공공건설임대주택인 ○○○ 아파트" -/
   f1 : w.publicBuilt = some true
+  /-- [s48] 원문: "이 사건 입주자모집공고에 따른 특별공급이나 일반공급을 한 후" -/
+  f2 : w.openRecruit = some true
+  /-- [s48] 원문: "잔여세대에 관하여 임의 분양을 하였다" -/
+  f3 : w.leftoverUnit = some true
+  /-- [s58] 원문: "잔여세대를 자격제한을 두지 않고 임의로 분양하면서" -/
+  f4 : w.openToAll = some true
+  /-- [s52] 원문: "별도의 공개모집절차 없이 실시한 임의 분양에 의해 해당 임대주택을 공급받았다" -/
+  f5 : w.leftoverCall = some false
+
+theorem holding (w : World) (hf : Findings w) : w.leftoverCall = some false ∧ FirstComeMethod w := by
+  exact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    publicBuilt := some true }
+    publicBuilt := some true
+    openRecruit := some true
+    leftoverUnit := some true
+    openToAll := some true
+    leftoverCall := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

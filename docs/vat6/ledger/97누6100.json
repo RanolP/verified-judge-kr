@@ -105,39 +105,14 @@
      "src": "s8",
      "quote": "조합의 사업용 자산인 이 사건 상가건물",
      "prop": "w.usedInBusiness = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s6",
-     "prop": "w.cause = some .partitionToPartners",
-     "quote": "조합원들의 각 해당 점포에 관하여 공유물 분할을 원인으로 한 소유권이전등기를 경료한"
-    },
-    {
-     "name": "f5",
-     "src": "s8",
-     "prop": "w.actor = some .supplier",
-     "quote": "조합원들에게 공유물 분할의 형식을 빌어 각 점포를 분양하고"
-    },
-    {
-     "name": "f6",
-     "src": "s8",
-     "prop": "w.jointBusinessAsset = some true",
-     "quote": "조합 자체의 독립한 계산하에 지하 2층 지상 5층 연면적 2,494.77㎡의 대규모로 이 사건 상가건물을 신축하는 한편"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "object := some .building\nbusiness := some .rental\nusedInBusiness := some true\ncause := some .partitionToPartners\nactor := some .supplier\njointBusinessAsset := some true",
-   "same_case_doctrine": [
-    "partition_among_partners"
-   ],
-   "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, Or.inl hf.f6⟩",
-   "doctrines_used": [
-    "any_transferee",
-    "partition_among_partners"
-   ],
-   "note": "원심은 조합원의 원시취득이라고 보았고 대법원이 파기했다. 조합이 자기 계산으로 지어 임대하던 건물이라는 사실(s8)에서 끌어냈다. \"조합 자체의 독립한 계산\"은 대법원이 기록에서 확인한 사정이지만 다툼과 가까우니 사람이 볼 것. 지목된 공급자는 조합이고 원고들은 양수인이다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "다툼은 조합원이 점포를 원시취득한 것인지 조합이 분양(인도)한 것인지다. 원인을 sale, 공급자를 조합으로 적으면 그 다툼의 판단이 전제가 되고, 공동신축 건물의 귀속을 사실에서 정하는 규칙이 없다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 조합이 '자체의 독립한 계산하에' 지었다는 구절(s8)은 원심의 원시취득 판단을 뒤집은 대법원의 평가여서 전제로 받으면 순환이고, 공동사업 재화의 분할을 공급으로 보는 규칙의 근거도 이 사건 적용 문장뿐이다(2004두534는 예외를 인정했다).",
+   "model": "object := some .building\nbusiness := some .rental\nusedInBusiness := some true",
+   "same_case_doctrine": []
   }
  ]
 }

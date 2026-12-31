@@ -215,9 +215,11 @@ structure World where
   -- 배당요구와 앞선 경매
   -- 임차인이 (상대방이 매수한) 그 경매절차에서 보증금 전액에 관해 배당요구를 했다.
   demandedAll : Bool
-  -- 그 배당요구의 순위에 따라 배당이 실시될 경우 임차인이 배당받을 수 있는(있었던) 보증금액(원).
+  -- [평가] 그 배당요구의 순위에 따라 배당이 실시될 경우 임차인이 배당받을 수 있는(있었던) 보증금액(원).
+  -- 권리의 순위에 관한 판단이 든 값이어서 판례 파일에서는 `Assessments`로만 받는다.
   payable : Option Nat
-  -- 이 쟁점의 경매보다 앞선 경매절차에서 보증금 전액에 관해 우선변제권을 행사한 방법.
+  -- 이 쟁점의 경매보다 앞선 경매절차에서 (같은 임대차의) 보증금 전액에 관해 우선변제권을 행사한 방법.
+  -- 매각 뒤 매수인과 새로 맺은 임대차의 우선변제권을 보는 쟁점에는 적지 않는다.
   priorExercise : Option Exercise
   -- 그 앞선 경매절차에서 임차주택이 매각(경락)되었다.
   priorSold : Bool
@@ -233,7 +235,8 @@ structure World where
   occOtherUnit : Bool
   -- 임차주택이 있는 건물이 다가구용 단독주택(하나의 단독주택)이다.
   multiFamily : Bool
-  -- 대항요건인 주민등록을 한 사람(임차인 본인, 법 제3조 제2항의 입주자)이 그 주택의 소유권이전등기를 마친 날.
+  -- 대항요건인 주민등록을 한 사람(임차인 본인, 법 제3조 제2항의 입주자)이 대항요건을 갖춘 뒤 그 주택의 소유권이전등기를 마친 날.
+  -- 임차하기 전의 소유(집을 팔고 임차한 경우)와 배당요구의 종기가 지난 뒤의 취득은 넣지 않는다.
   registrantOwned : Option Date
   -- 대지
   -- 상대방(대지 소유자)이 건물소유자를 상대로 건물 철거와 대지 인도를 명하는 확정판결을 받았다.
@@ -241,7 +244,8 @@ structure World where
   -- 대지에 관한 상대방의 저당권이 설정된 날과, 임차주택인 건물이 신축된 날.
   landMortgage : Option Date
   builtOn : Option Date
-  -- 보증금을 증액하기로 합의하고 지급한 날과, 그 매각의 바탕이 된 저당권설정등기·체납처분 압류등기의 날.
+  -- 보증금을 증액하기로 합의하고 지급한 날과, 매수인에게 증액분으로 대항할 수 있는지를 가를 기준이 되는
+  -- 저당권설정등기·체납처분 압류등기의 날(매각 전에 말소된 등기는 넣지 않는다).
   raisedOn : Option Date
   encumberedOn : Option Date
   -- 상대방이 소유권이전등기를 받은 원인.
@@ -451,10 +455,10 @@ def OppDefeated (w : World) : Prop :=
 따로 모은다. 두 묶음 모두 `Opposable` 등을 막는다. -/
 
 /-- [법리] 대항력과 우선변제권을 겸유한 임차인이 우선변제권을 선택해 보증금 전액에 관해 배당요구를 했고 그 순위에
-따라 전액을 배당받을 수 있으면, 매수인에게 보증금을 반환받을 때까지 임대차의 존속을 주장할 수 없다
-(96다53628: 배당받을 수 있었던 금액을 뺀 잔액에 관해서만 주장할 수 있다, 97다11195, 2003다23885).
+따라 전액을 배당받을 수 있으면, 매수인에게 보증금을 반환받을 때까지 임대차의 존속을 주장할 수 없다(97다11195).
 임차권은 임차인에 대한 배당표가 확정될 때까지는 소멸하지 않아 그때까지 명도를 거절할 수 있다
-(97다11195, 2003다23885). 이 술어는 그 유예를 말하지 않는다. -/
+(97다11195, 2003다23885). 이 술어는 그 유예를 말하지 않는다. 그래서 `OppBarred`에 넣지 않는다
+(넣으면 배당표가 확정되기 전에도 `Opposable`이 거짓이 되어 위 법리와 어긋난다). 목표로 쓰면 약한 목표다. -/
 def NoResidual (w : World) : Prop :=
   w.rival = .auctionBuyer ∧ w.demandedAll = true ∧
     ∃ dep p : Nat, w.deposit = some dep ∧ w.payable = some p ∧ dep ≤ p
@@ -480,8 +484,11 @@ def CorpBar (w : World) : Prop := (∃ k : CorpKind, w.corp = some k) ∧ ¬ Cor
 
 /-- [법리] 대항력을 갖춘 임차인이 임차주택의 소유자가 되면 그 주민등록은 소유권이전등기가 마쳐진 뒤에는 임대차의
 공시방법이 될 수 없고 대항력은 소유권 취득 시에 소멸한다. 우선변제권도 잃는다(2025다213466).
-제3조 제2항의 입주자가 소유자가 된 때도 같다(2025다210305). -/
-def OwnerExtinguished (w : World) : Prop := w.leased = true ∧ ∃ o : Nat, w.registrantOwned = some o
+제3조 제2항의 입주자가 소유자가 된 때도 같고, 이때 법인은 대항력과 우선변제권을 잃는다(2025다210305).
+주민등록을 마친 뒤에 소유권을 취득한 경우만 말한다. 집을 팔고 임차한 사람은 여기에 들지 않는다. -/
+def OwnerExtinguished (w : World) : Prop :=
+  w.leased = true ∧ ∃ o y : Nat, w.registrantOwned = some o ∧
+    (w.registered = some y ∨ w.occRegistered = some y) ∧ y < o
 
 /-- [법리] 건물 임차권의 대항력은 건물에 관한 것이다. 건물이 토지사용권을 갖추지 못해 토지소유자가 건물 철거와 대지
 인도를 구할 수 있으면, 임차인은 대항력을 들어 토지소유자의 퇴거청구에 대항할 수 없다(2010다43801).
@@ -500,7 +507,7 @@ def AssigneeBar (w : World) : Prop := ∃ d : Nat, w.claimAssignedOn = some d �
 
 /-- 대항력을 막는 그 밖의 사유가 있다. -/
 def OppBarred (w : World) : Prop :=
-  NoResidual w ∨ CorpBar w ∨ OwnerExtinguished w ∨ LandOwnerBar w ∨ IndirectUnregistered w
+  CorpBar w ∨ OwnerExtinguished w ∨ LandOwnerBar w ∨ IndirectUnregistered w
 
 /-- 확정일자 우선변제권을 막는 그 밖의 사유가 있다. -/
 def PriBarred (w : World) : Prop :=
@@ -613,9 +620,10 @@ def ViaRequisites (w : World) : Prop :=
 
 /-- [법리] 대항력을 갖춘 임차인이 임대인의 동의를 얻어 전대·양도한 경우, 전차인·양수인에게 점유가 승계되고 주민등록이
 단절된 것으로 볼 수 없는 기간 안에 전입신고가 되었으면 원래의 대항력은 동일성을 유지하며 존속한다
-(87다카2509, 2009다101275, 2005다64255). 임차인의 퇴거 전에 전입신고를 마쳐 단절이 전혀 없는 경우만 말한다. -/
+(87다카2509, 2009다101275, 2005다64255). 임차인의 퇴거 전에 전입신고를 마쳐 단절이 전혀 없는 경우만 말한다.
+전대·양도 전에 임차인이 대항요건을 갖췄어야 한다(`Perfected`). -/
 def KeptBySublet (w : World) : Prop :=
-  w.viaOther = true ∧ w.viaConsent = true ∧ (∃ x : Nat, w.viaDelivered = some x) ∧
+  Perfected w ∧ w.viaOther = true ∧ w.viaConsent = true ∧ (∃ x : Nat, w.viaDelivered = some x) ∧
     ∃ y l : Nat, w.viaRegistered = some y ∧ w.leftOnSublet = some l ∧ y ≤ l
 
 /-- [조문·법리] 임대인의 임대권원이 된 계약이 해제되기 전에 임차해 대항요건을 갖춘 임차인은 민법 제548조 제1항 단서의
@@ -650,9 +658,11 @@ def IsTransferee (w : World) : Prop := ∃ t : Acquisition, w.acquired = some t 
 아니어서 임대인의 지위를 승계하지 않는다(93다4083). -/
 def NotTransferee (w : World) : Prop := w.acquired = some .security ∧ ¬ w.securityMayLet
 
-/-- 제3조 제4항: 대항요건을 갖춘 뒤에 임차주택을 양수한 사람은 임대인의 지위를 승계한 것으로 본다. -/
+/-- 제3조 제4항: 대항요건을 갖춘 뒤에 임차주택을 양수한 사람은 임대인의 지위를 승계한 것으로 본다.
+경매로 취득했으면 `refDate`와 같이 매각으로 소멸하는 최선순위 권리의 등기일보다 앞서야 한다(99다59306). -/
 def LessorSucceeds (w : World) : Prop :=
-  LeaseCovered w ∧ IsTransferee w ∧ ∃ r : Nat, w.rivalDate = some r ∧ EffectiveBefore w r
+  LeaseCovered w ∧ IsTransferee w ∧
+    ∃ r : Nat, (if w.acquired = some .auction then w.seniorDate else w.rivalDate) = some r ∧ EffectiveBefore w r
 
 /-! ## 권리가 미치는 범위 (2027-01 추가) -/
 
@@ -852,7 +862,7 @@ def SmallDefeated (w : World) : Prop :=
 
 /-- [법리] 1989. 12. 30.(법률 제4188호 시행)부터 1990. 2. 18.까지 설정된 담보물권에 대해서는 새 시행령(제12930호)을
 소급해 적용할 수 없고 종전 시행령(제12283호)이 새 시행령이 시행될 때까지 효력을 유지한다(2001다84824).
-종전 시행령의 어느 지역 상한도 넘는 보증금이면 소액임차인이 아니다(소재지를 몰라도 정해지는 경우만 말한다). -/
+종전 시행령은 새 법의 취지에 반하지 않는 범위에서 효력을 유지한다. 종전 시행령의 어느 지역 상한도 넘는 보증금이면 소액임차인이 아니다(소재지를 몰라도 정해지는 경우만 말한다). -/
 def GapOver (w : World) : Prop :=
   w.rival = .secured ∧ ∃ r dep : Nat, w.rivalDate = some r ∧ w.deposit = some dep ∧
     19891230 ≤ r ∧ r < 19900219 ∧ ∀ (l : Loc) (lim : Nat), limit .k2 l = some lim → lim < dep
@@ -1101,9 +1111,18 @@ theorem via_excl (w : World) (h : ViaRequisites w) : ¬ IndirectUnregistered w :
   intro b; rw [b.2] at hy; cases hy
 
 example : ¬ OppBarred World.base := by
-  simp [OppBarred, NoResidual, CorpBar, OwnerExtinguished, LandOwnerBar, IndirectUnregistered, World.base]
+  simp [OppBarred, CorpBar, OwnerExtinguished, LandOwnerBar, IndirectUnregistered, World.base]
 example : ¬ PriBarred World.base := by
   simp [PriBarred, PriExtinguished, CorpBar, OwnerExtinguished, IndirectUnregistered, AssigneeBar, World.base]
+/-- 집을 팔고 임차한 사람(소유권 취득이 주민등록보다 앞선 사람)은 소유권 취득으로 막히지 않는다. -/
+example : ¬ OwnerExtinguished { World.base with registered := some 20180412, registrantOwned := some 20100101 } := by
+  simp [OwnerExtinguished, World.base]
+/-- 매각으로 소멸하는 선순위 권리보다 늦게 대항요건을 갖췄으면 경매 매수인은 임대인의 지위를 승계하지 않는다. -/
+example : ¬ LessorSucceeds { World.base with rival := .auctionBuyer, acquired := some .auction, seniorDate := some 20000101, rivalDate := some 20020101, delivered := some 20010101, registered := some 20010101 } := by
+  intro ⟨_, _, r, hr, d, hd, x, y, hx, _, hxd, _⟩
+  rw [if_pos rfl] at hr
+  cases hr; cases hx
+  exact absurd (Nat.lt_of_le_of_lt hxd hd) (by decide)
 /-- 앞선 경매에서 매각되지 않았으면 우선변제권은 소멸하지 않는다. -/
 example : ¬ PriExtinguished { World.base with priorExercise := some .demand } := by
   simp [PriExtinguished, World.base]

@@ -22,44 +22,24 @@ namespace I1
 법원의 결론: 제385조 제1항 단서의 손해배상 책임이 없다
 [s21] 원문: "상법 제385조 제1항 단서에 따른 손해배상을 청구할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: seat_term
+**미증명** (rule_gap): 임기가 정해졌는지가 다툰 점이다. 정관은 상임이사를 뺀 지위의 임기만 정했고 총회의 결의도 없었다는 사실(s13·s14)은 있으나, 겸직한 대표이사의 임기를 상임이사의 임기로 볼 수 없다는 것은 이 사건에 대한 적용 문장(s20)에만 있고 일반 법리로 말한 판결을 찾지 못했다. 법원의 결론("임기를 정하지 않았다")을 전제로 받으면 순환이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "피고의 2019. 1. 24. 자 주주총회의 결의를 통하여 피고의 상임이사 및 대표이사직에서 해임되었다" -/
   f2 : w.removedByMeeting = some true
   /-- [s15] 원문: "피고의 상임이사 및 대표이사직에서 해임되었다" -/
   f3 : w.removedFrom = some .board
-  /-- [s15] 원문: "피고의 상임이사 및 대표이사직에서 해임되었다" -/
-  f4 : w.removedSeats = some [.standing, .rep]
-  /-- [s13] 원문: "상임이사를 제외한 대표이사, 비상임이사 및 비상임감사의 임기만을 정하고 있을 뿐이다" -/
-  f5 : w.charterSeats = some [.rep, .nonStanding, .auditor]
-  /-- [s14] 원문: "피고의 주주총회에서 상임이사의 임기를 정하는 결의를 한 바도 없다" -/
-  f6 : ∃ m, w.meetingSeats = some m ∧ .standing ∉ m
-
-theorem holding (w : World) (hf : Findings w) : SeatTermUnset w := by
-  obtain ⟨m, hm, hs⟩ := hf.f6
-  refine ⟨hf.f2, _, _, m, hf.f4, hf.f5, hm, by simp, ?_⟩
-  intro s h
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at h
-  rcases h with rfl | rfl
-  · exact Or.inr ⟨by simp, hs⟩
-  · exact Or.inl rfl
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     removedByMeeting := some true
-    removedFrom := some .board
-    removedSeats := some [.standing, .rep]
-    charterSeats := some [.rep, .nonStanding, .auditor]
-    meetingSeats := some [] }
+    removedFrom := some .board }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

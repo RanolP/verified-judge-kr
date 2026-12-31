@@ -90,51 +90,29 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s6",
-     "quote": "피신청인이 이 사건 제소명령을 송달받고도 소정의 기간 안에 본안의 소를 제기하고 이를 증명하는 서류를 제출하지 아니하였다는 이유로 이 사건 가처분 결정의 취소를 구하는 신청인의 이 사건 신청",
-     "prop": "w.ground = some .order"
+     "src": "s9",
+     "quote": "피신청인이 이 사건 제소명령에서 지정된 기간 내에 소를 제기하고 그 사실을 증명하는 서류를 제출하지 아니한 이상",
+     "prop": "w.proofInTime = some false"
     },
     {
      "name": "f2",
      "src": "s9",
-     "quote": "이 사건 가처분 신청사건에서",
-     "prop": "w.measure = some .injunction"
-    },
-    {
-     "name": "f3",
-     "src": "s6",
-     "quote": "이 사건 가처분 결정",
-     "prop": "w.form = some .decision"
-    },
-    {
-     "name": "f4",
-     "src": "s9",
-     "quote": "피신청인이 이 사건 제소명령에서 지정된 기간 내에 소를 제기하고 그 사실을 증명하는 서류를 제출하지 아니한 이상",
-     "prop": "w.proofInTime = some false",
-     "note": "서류를 내지 않은 사실은 다투지 않았다. 기간이 진행했는지(대리인에 대한 송달의 효력)는 다툼이고 이 전제로 풀리지 않는다."
-    },
-    {
-     "name": "f5",
-     "src": "m1",
-     "quote": "민사집행법 제287조",
-     "prop": "w.citedAct = some .execution"
+     "quote": "채권자(이 사건의 피신청인)의 소송위임을 받은 법무법인 겨레에 대하여 한 이 사건 제소명령 결정의 송달",
+     "prop": "w.orderServedTo = some .applicationCounsel"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "proof_in_period"
+    "order_counsel_service"
    ],
-   "model": "ground := some .order\nmeasure := some .injunction\nform := some .decision\nproofInTime := some false\ncitedAct := some .execution",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "다툰 것은 가처분 신청을 대리한 소송대리인에게 한 제소명령 송달이 적법한지인데 규칙에 그 법리와 어휘가 없다. 제소명령이 정한 기간의 길이(ValidOrder)와 취소신청일도 판결문에 없다.",
-   "partial": {
-    "goal": "ProofMissed w",
-    "proof": "simp [ProofMissed, hf.f4]"
-   },
+   "model": "proofInTime := some false\norderServedTo := some .applicationCounsel",
+   "status": "proved",
    "same_case_doctrine": [
-    "proof_in_period"
-   ]
+    "order_counsel_service"
+   ],
+   "goal": "ServiceValid w ∧ ProofMissed w",
+   "proof": "exact ⟨Or.inr hf.f2, Or.inl hf.f1⟩",
+   "note": "다툰 점(가처분 신청을 대리한 소송대리인에게 한 송달이 적법한지)과 서류를 기간 안에 내지 않았다는 데까지다. 제소명령이 정한 기간의 길이가 판결문에 없어 취소사유 전체(CancelGround)는 증명하지 않은 약한 목표다. 법리(s8)는 이 결정이 세웠다."
   }
  ]
 }

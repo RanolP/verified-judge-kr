@@ -16,7 +16,8 @@
    "¬ Ground w .amended"
   ],
   "reduce": [
-   "ReducedThroughout w"
+   "ReducedThroughout w",
+   "ReducibleAtDisposition w"
   ],
   "no_reduce": [
    "NowhereReduced w"
@@ -25,7 +26,8 @@
    "Withheld w"
   ],
   "not_withheld": [
-   "¬ Withheld w"
+   "¬ Withheld w",
+   "¬ Withheld w ∧ ¬ MilitaryClawback w"
   ],
   "barred": [
    "Expired w",
@@ -49,14 +51,16 @@
   ],
   "undetermined": []
  },
- "weak_goals": [],
+ "weak_goals": [
+  "ReducibleAtDisposition w"
+ ],
  "conclusion_ko": {
   "ground": "급여 감액사유에 해당한다",
   "no_ground": "급여 감액사유에 해당하지 않는다",
   "reduce": "문제된 급여분을 감액할 수 있다",
   "no_reduce": "문제된 급여분을 감액할 수 없다",
   "withheld": "급여 전액을 지급하지 않는 사유에 해당한다",
-  "not_withheld": "급여 전액을 지급하지 않는 사유에 해당하지 않는다",
+  "not_withheld": "급여 전액을 지급하지 않는 사유에 해당하지 않는다(이미 지급한 급여를 환수할 근거도 없다)",
   "barred": "급여를 받을 권리가 시효로 소멸했다",
   "not_barred": "급여를 받을 권리가 시효로 소멸했다고 할 수 없다",
   "counted": "문제된 기간 전부가 재직기간에 합산·산입된다",
@@ -125,7 +129,9 @@
   "Counted",
   "VoidDismissal",
   "RepaymentDuty",
-  "DisciplineReached"
+  "DisciplineReached",
+  "ReducibleAtDisposition",
+  "MilitaryClawback"
  ],
  "doctrines": {
   "service_related_or_not": {
@@ -344,6 +350,19 @@
    "text": "퇴직급여를 지급한 뒤에 금고 이상의 형이 확정되어도 감액사유가 되고 초과 지급분을 환수한다. 지급 전에 수사나 재판이 시작되었을 것을 요구하지 않는다",
    "sources": [
     "94구20503"
+   ]
+  },
+  "law_at_disposition": {
+   "text": "처분이 위법한지는 특별한 사정이 없으면 처분 당시의 법령을 기준으로 판단한다",
+   "sources": [
+    "2020두39297",
+    "2019다264700"
+   ]
+  },
+  "no_military_clawback": {
+   "text": "1994. 7. 1. 전에 전역한 사람의 군인연금법상 급여는 종전 규정에 따르고, 종전 제15조는 부정한 방법으로 받은 급여만 환수하므로 전역한 뒤의 형을 이유로 이미 지급한 급여를 환수할 수 없다(구 군인연금법 제15조·제33조 제1항, 법률 제4705호 부칙 제2항)",
+   "sources": [
+    "99두7258"
    ]
   }
  },

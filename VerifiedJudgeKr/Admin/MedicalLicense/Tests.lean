@@ -231,4 +231,50 @@ example : ¬ TimeBarred World.base := by simp [TimeBarred, World.base]
 example : ¬ WithinLimit World.base := by simp [WithinLimit, World.base]
 example : ¬ MustClose World.base := by simp [MustClose, World.base]
 
+/-! ## 2027-01에 더한 규칙 -/
+
+/-- 방사선사진을 보존하지 않았으면 위반이다. -/
+example : RetentionBreach { World.base with
+    dispDate := some 20090714, recordKind := some .radiograph, notKept := some true } :=
+  ⟨rfl, _, rfl, Or.inl trivial⟩
+
+/-- 기록의 종류를 모르면 위반이 서지 않는다. -/
+example : ¬ RetentionBreach { World.base with dispDate := some 20090714, notKept := some true } := by
+  rintro ⟨_, _, ⟨⟩, _⟩
+
+/-- 2016. 10. 6. 뒤의 처분이면 초음파 사진은 정하지 않는다: 평가를 받으면 위반이 선다. -/
+example : RetentionBreach { World.base with
+    dispDate := some 20170101, recordKind := some .ultrasound, notKept := some true, otherBreach := True } :=
+  ⟨rfl, _, rfl, Or.inr ⟨by rintro _ ⟨⟩; exact Or.inr (by decide), trivial⟩⟩
+
+/-- 침사가 침을 놓은 것은 자격 밖이 아니다. -/
+example : ¬ QuasiBeyond { World.base with quasiMedic := some .acupuncturist, quasiAct := some .needle } := by
+  rintro ⟨_, _, ⟨⟩, ⟨⟩, h⟩; exact h rfl
+
+/-- 구사가 침을 놓은 것은 자격 밖이다. -/
+example : QuasiBeyond { World.base with quasiMedic := some .moxibustionist, quasiAct := some .needle } :=
+  ⟨_, _, rfl, rfl, by decide⟩
+
+/-- 간호사가 사망 징후만 확인하고 사망진단서를 내주지 않았으면 서지 않는다. -/
+example : ¬ NurseDeathDx { World.base with nurseCheckedDeath := some true, doctorPresent := some false } := by
+  rintro ⟨_, ⟨⟩, _⟩
+
+/-- 의사가 입회했으면 서지 않는다. -/
+example : ¬ NurseDeathDx { World.base with
+    nurseCheckedDeath := some true, nurseIssuedDeathCert := some true, doctorPresent := some true } := by
+  rintro ⟨_, _, ⟨⟩⟩
+
+/-- '환자보관용' 표기가 없으면 증명서라고 하지 않는다. -/
+example : ¬ IsCertificate { World.base with forPrison := some true, selfDispensedNote := some true } := by
+  rintro (⟨⟨⟩⟩ | ⟨_, _, ⟨⟩⟩)
+
+/-- 진찰하고 내준 증명서는 위반이 아니다. -/
+example : ¬ CertHandedBreach { World.base with
+    docKind := some .certificate, examined := some true, handedTo := some .other } := by
+  rintro ⟨_, h, _⟩; simp [NotExamined, NotThatPatient, World.base] at h
+
+/-- 형을 두 번 받은 것은 거듭 처벌이다. 규칙이 언제나 부정되는 것은 아니다. -/
+example : DoublePunished { World.base with
+    earlierSanction := some .criminal, laterSanction := some .criminal } := ⟨rfl, rfl⟩
+
 end VJK.Admin.MedicalLicense.Tests

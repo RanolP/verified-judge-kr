@@ -22,8 +22,30 @@ namespace I1
 법원의 결론: 도시계획시설사업의 시행자가 아니다
 [s22] 원문: "이 사건 지구계획 승인에 의하여 엘에스디 또는 피고 참가인에 대한 도시계획시설사업 시행자 지정·실시계획인가가 의제되지 않는다고 판단한 것은 정당하고"
 
-**미증명** (rule_gap): 순환: 분양받은 자가 지정을 받지 않았다는 것은 다툰 결론(s21) 자체라 `designated = some false`로 받지 않았다. 다른 법률에 따른 시행자 지정·실시계획 인가의 의제와 그 효력의 승계 범위(s16·s18)는 규칙에 없다.
+이 판결이 스스로 세운 법리로 증명함: deemed_status_not_inherited
 -/
+
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s19] 원문: "에스에이치공사로부터 이 사건 주차장용지를 분양받은 후" -/
+  f1 : w.statusBasis = some .landPurchase
+
+theorem holding (w : World) (hf : Findings w) : ¬ StatusByBasis w := by
+  rintro ⟨h, _⟩
+  rw [hf.f1] at h
+  cases h
+
+#assert_no_extra_axioms holding
+
+/-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
+def model : World :=
+  { World.base with
+    statusBasis := some .landPurchase }
+
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
+
+#assert_no_extra_axioms consistent
 
 end I1
 

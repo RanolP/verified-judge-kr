@@ -105,14 +105,32 @@
      "src": "s9",
      "quote": "사업의 양도·양수 전에 양도인의 자진신고에 의하여 이미 확정된 것이어서",
      "prop": "∃ d, w.returnDate = some d ∧ d < w.transferDate"
+    },
+    {
+     "name": "f4",
+     "src": "s7",
+     "quote": "원고가 이 사건 사업의 양수로 인하여 취득한 재산의 가액이 금 74,992,436원이고",
+     "prop": "w.assetValue = some 74992436"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "원고에게 납부고지된 세금이 금 43,838,110원이라면",
+     "prop": "w.noticedTax = some 43838110"
     }
    ],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "(1) 이 쟁점에서 법원이 판단한 것은 사업양수인의 책임이 양수한 재산의 가액(74,992,436원)을 한도로 하고 고지세액(43,838,110원)이 그 범위 안이라는 액수 문제인데, 규칙에는 한도가 없다. (2) 법률 제4672호 전 제41조에 대한 규칙(Timing41의 Pre1993 가지)은 양도·양수 당시 이미 양도인에게 '부과'된 국세(assessDate)만 인정하는데, 이 사건 본세는 양도·양수 전에 양도인의 자진신고로 확정된 것이라고만 인정되어(부과일 구절 없음) 시기 요건이 증명되지 않는다. (3) 포괄적 승계(comprehensive)와 그 사업에 관한 국세(taxOfBusiness)라는 판단 구절도 판결문에 없다.",
-   "model": "lawBefore := some 4672\ntaxKind := .selfReturned\nreturnDate := some 19930425\ntransferDate := 19930601",
-   "note": "f2·f3은 제2항(가산세 부분)에서 원심 판단을 소개하며 대법원이 '정당하고'라고 수긍한 구절이고, 본세(1993. 1기 예정 부가가치세, 같은 해 4월분 특별소비세·교육세)에 관한 것이다. 신고일·양도일의 날짜는 판결문에 없어 선후관계만 옮겼다. 모델의 날짜(1993. 4. 25., 1993. 6. 1.)는 임의의 값이다. 가산세·가산금에 대한 책임 부정(s9)은 이 대장의 쟁점 목록에 없다.",
-   "same_case_doctrine": []
+   "status": "proved",
+   "model": "lawBefore := some 4672\ntaxKind := .selfReturned\nreturnDate := some 19930425\ntransferDate := 19930601\nassetValue := some 74992436\nnoticedTax := some 43838110",
+   "note": "f2·f3은 제2항(가산세 부분)에서 원심 판단을 소개하며 대법원이 '정당하고'라고 수긍한 구절이고, 본세(1993. 1기 예정 부가가치세, 같은 해 4월분 특별소비세·교육세)에 관한 것이다. 신고일·양도일의 날짜는 판결문에 없어 선후관계만 옮겼다. 모델의 날짜(1993. 4. 25., 1993. 6. 1.)는 임의의 값이다. 가산세·가산금에 대한 책임 부정(s9)은 이 대장의 쟁점 목록에 없다. f4·f5의 \"이라면\"은 \"원심이 적법하게 확정한 바와 같이\"에 걸리는 확정 사실이다. 고지세액이 한도 안이라는 것만 증명했고(약한 목표), 사업양수인에 해당하는지 등 다른 요건은 구절이 없어 말하지 않는다.",
+   "same_case_doctrine": [
+    "transferee_asset_cap"
+   ],
+   "assessments": [],
+   "goal": "WithinAssets41 w",
+   "proof": "exact ⟨74992436, 43838110, hf.f4, hf.f5, by decide⟩",
+   "doctrines_used": [
+    "transferee_asset_cap"
+   ]
   }
  ]
 }

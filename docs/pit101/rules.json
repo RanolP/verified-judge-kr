@@ -10,18 +10,21 @@
   "lawful": [
    "Denied w",
    "Denied w ∧ ¬ CorpPriceExempt w",
-   "GiftDenied w"
+   "GiftDenied w",
+   "Denied w ∧ AppraisalFitsDeal w"
   ],
   "unlawful": [
    "¬ Denied w",
    "Excepted w",
    "¬ GiftDenied w",
-   "ValuationDefective w"
+   "ValuationDefective w",
+   "w.negativeNetAsset = some true ∧ w.actDate ≠ none ∧ ¬ NetAssetFloor w"
   ],
   "undetermined": []
  },
  "weak_goals": [
-  "ValuationDefective w"
+  "ValuationDefective w",
+  "w.negativeNetAsset = some true ∧ w.actDate ≠ none ∧ ¬ NetAssetFloor w"
  ],
  "conclusion_ko": {
   "lawful": "부당행위계산 부인 처분이 적법하다",
@@ -56,7 +59,9 @@
   "Excepted",
   "Window",
   "GiftDenied",
-  "ValuationDefective"
+  "ValuationDefective",
+  "AppraisalFitsDeal",
+  "NetAssetFloor"
  ],
  "doctrines": {
   "no_purpose_needed": {
@@ -136,6 +141,18 @@
    "text": "증여 후 양도 부인의 증여는 실지로 존재해야 한다",
    "sources": [
     "88누5228"
+   ]
+  },
+  "deal_time": {
+   "text": "정상적인 거래인지, 시가보다 낮은지는 거래 당시를 기준으로 판단한다",
+   "sources": [
+    "88누5273"
+   ]
+  },
+  "net_asset_floor": {
+   "text": "순자산가액이 0원 이하이면 0원으로 본다는 2009. 2. 4. 개정 규정은 평가기준일이 그 시행 뒤인 경우에만 적용하고, 그 전에는 부수의 순자산가액을 0원으로 볼 수 없다",
+   "sources": [
+    "2014두44847"
    ]
   }
  },

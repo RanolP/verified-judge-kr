@@ -404,24 +404,30 @@
      "src": "s20",
      "quote": "4촌 부계혈족",
      "prop": "w.kin = some (.paternal 4)"
+    },
+    {
+     "name": "f7",
+     "src": "s60",
+     "quote": "이 사건 회사의 순자산가액이 부수(-)이더라도 이를 0원으로 평가할 수는 없고",
+     "prop": "w.negativeNetAsset = some true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "basis := .art101\nactDate := some 20050331\ndeal := .sale\nprice := 10\nincome := .transfer\nkin := some (.paternal 4)",
+   "doctrines_used": [
+    "net_asset_floor"
+   ],
+   "model": "basis := .art101\nactDate := some 20050331\ndeal := .sale\nprice := 10\nincome := .transfer\nkin := some (.paternal 4)\nnegativeNetAsset := some true",
    "conclusion": {
     "src": "s66",
     "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이"
    },
-   "note": "양쪽 상고 모두 기각. 부인 요건은 충족하나 쟁점 값은 주식 평가 부분의 위법.",
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "위법 부분은 순자산가액이 음수일 때의 평가(0원 의제 불가) 쟁점인데 규칙에 보충적 평가의 계산이 없다. 특수관계는 부분 증명했다.",
-   "partial": {
-    "goal": "IncomeCovered w ∧ Related w",
-    "proof": "exact ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.paternal 4, hf.f6, by simp [IsKin]⟩⟩"
-   },
-   "same_case_doctrine": []
+   "note": "약한 목표다. 양쪽 상고 모두 기각. 부인 요건은 충족하나 쟁점 값은 주식 평가 부분의 위법이다. 0원으로 보는 규정이 적용되지 않는다는 것만 말하고 세액은 말하지 않는다. 평가기준일은 양도일(s63)이다.",
+   "status": "proved",
+   "same_case_doctrine": [
+    "net_asset_floor"
+   ],
+   "goal": "w.negativeNetAsset = some true ∧ w.actDate ≠ none ∧ ¬ NetAssetFloor w",
+   "proof": "refine ⟨hf.f7, by simp [hf.f2], ?_⟩\nrintro ⟨d, hd, h⟩\nrw [hf.f2] at hd\ncases hd\nexact absurd h (by decide)"
   }
  ]
 }

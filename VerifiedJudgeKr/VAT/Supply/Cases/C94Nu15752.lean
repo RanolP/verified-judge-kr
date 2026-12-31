@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
   f9 : w.vestingClause = some false
 
 theorem holding (w : World) (hf : Findings w) : Supplied w := by
-  exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f3⟩, hf.f4⟩, hf.f6, _, hf.f5, Or.inl ⟨hf.f7, hf.f8, hf.f9⟩⟩
+  exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f3⟩, hf.f4⟩, hf.f6, _, hf.f5, Or.inl ⟨⟨hf.f7, hf.f8, hf.f9⟩, by rw [hf.f2]; decide⟩⟩
 
 #assert_no_extra_axioms holding
 

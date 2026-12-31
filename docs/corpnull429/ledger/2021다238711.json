@@ -286,16 +286,52 @@
      "src": "s13",
      "quote": "이 사건 주식가압류 결정을 받았고, 위 결정은 제3채무자인 피고에게 2017. 5. 23. 송달되었다",
      "prop": "w.rivalOn = some 20170523"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "소외 1은 주권이 발행되지 않은 피고 주식 29,500주를 보유하고 있었다",
+     "prop": "w.certIssued = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "피고는 소외 1에 대한 채권자로서, 3억 원을 청구금액으로 하여 위 29,500주 전부에 대하여 이 사건 주식가압류 결정을 받았고",
+     "prop": "w.rivalIsTransferee = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "위 29,500주 전부에 대하여 이 사건 주식가압류 결정을 받았고",
+     "prop": "w.attachedWhole = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "위 29,500주 중 7,500주를 양수하는 내용의 이 사건 주식 양도양수계약을 체결하였다",
+     "prop": "w.boughtFromAttached = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s14",
+     "quote": "원고는 피고에게 이 사건 주식 양도양수계약 사실을 내용증명우편으로 통지하였고, 위 통지는 피고에게 2017. 8. 14. 송달되었다",
+     "prop": "w.noticeArrivedOn = some 20170814"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "model": "rivalOn := some 20170523",
-   "note": null,
-   "same_case_doctrine": [],
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "이 쟁점에서 다툰 것은 가압류의 효력이 목적물 전부에 미치는지 일부에만 미치는지이고, 법원은 그 범위를 이유로 결론을 냈다. 규칙은 송달의 앞뒤만 본다. 원고의 통지가 적법한 대항요건인지는 이 판결의 다른 쟁점에서 다툰 점이라 perfectedOn도 받지 않았다."
+   "doctrines_used": [
+    "attachment_whole",
+    "attachment_before_notice"
+   ],
+   "status": "proved",
+   "model": "certIssued := some false\nrivalOn := some 20170523\nrivalIsTransferee := some false\nattachedWhole := some true\nboughtFromAttached := some true\nnoticeArrivedOn := some 20170814",
+   "note": "가압류의 효력이 양수한 7,500주에도 미친다는 것까지다. 원고의 통지가 적법한 대항요건인지(쟁점 2의 다툼)는 전제로 받지 않았다. 그 통지가 유효하더라도 가압류 송달보다 늦다. 가압류가 있어도 명의개서 이행의 소를 낼 수 있다는 판단(s31)은 이 증명이 다루지 않는다.",
+   "same_case_doctrine": [
+    "attachment_before_notice",
+    "attachment_whole"
+   ],
+   "goal": "AttachmentReaches w",
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f4, hf.f5, _, _, hf.f1, hf.f6, by decide⟩"
   }
  ]
 }

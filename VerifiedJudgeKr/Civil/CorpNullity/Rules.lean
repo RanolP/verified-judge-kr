@@ -232,6 +232,38 @@ structure World where
   rivalPerfected : Option Bool
   /-- 경합하는 양수인이 먼저 명의개서를 마쳤다. -/
   rivalRegisteredFirst : Option Bool
+  -- 가압류·압류의 범위
+  /-- 가압류·압류 결정이 양도인이 가진 주식 전부를 목적물로 적었고, 그 가운데 일부로 범위를 제한하지 않았다. -/
+  attachedWhole : Option Bool := none
+  /-- 양수한 주식이 그 목적물로 적힌 주식 가운데 일부다. -/
+  boughtFromAttached : Option Bool := none
+  /-- 양수인 쪽의 양도통지가 처음 회사에 도달한 날. 그 통지가 적법한 대항요건인지는 말하지 않는다(그것은 `perfectedOn`). -/
+  noticeArrivedOn : Option Date := none
+  -- 신주발행의 결의와 대표
+  /-- 문제 된 양도의 양수인과 그에게서 다시 주식을 넘겨받은 사람들만 모여 주주총회를 열었고, 종전 주주들에게는
+  통지하지 않았으며 그들은 참석하지 않았다. -/
+  onlyTransfereesMet : Option Bool := none
+  /-- 그 총회에서 이사로 선임된 사람들로 구성된 이사회가 신주 발행을 결의했다. -/
+  boardFromMeeting : Option Bool := none
+  /-- 신주를 발행한 대표이사도 그 이사들이 선임했다. -/
+  repFromBoard : Option Bool := none
+  /-- 회생계획이 아니라 당사회사가 맺은 계약으로 한 합병·분할합병이다. -/
+  byContract : Option Bool := none
+  -- 주식 양도계약의 해제
+  /-- 양수인이 (일부) 대금을 지급하기로 한 날. -/
+  priceDueOn : Option Date := none
+  /-- 양도인이 그 대금의 지급을 청구한 것이 양수인에게 닿은 날. -/
+  demandOn : Option Date := none
+  /-- 계약이 불이행을 바로잡을 기간으로 정한 날수. -/
+  cureDays : Option Nat := none
+  /-- 계약을 해제한다는 의사표시가 양수인에게 닿은 날. -/
+  rescindedOn : Option Date := none
+  /-- 해제할 때까지 그 대금이 지급되지 않았다. -/
+  priceUnpaid : Option Bool := none
+  /-- 양수인이 해제 전에 그 주식을 다시 넘겼다. -/
+  resold : Option Bool := none
+  /-- 그 재양도에 확정일자 있는 통지·승낙이 있었다고 인정되었다(`some false`: 그렇게 볼 증거가 없다고 법원이 판단했다). -/
+  resalePerfected : Option Bool := none
 
 /-! ## 기간 계산: 민법 제157조·제159조·제160조·제161조 -/
 
@@ -503,7 +535,81 @@ theorem not_prior_and_loses (w : World) (hc : Coherent w) : ¬ (Prior w ∧ Lose
     · rw [hb] at hb'; cases hb'; exact absurd h (Nat.not_lt.mpr (Nat.le_of_lt hlt))
   · rw [hc.1 hp] at ha; cases ha
 
+/-- 가압류·압류가 양수한 주식에 미친다. [법리: attachment_whole] 목적물의 범위에 특별한 제한을 두지 않았으면 효력은 그 전부에 미치고
+(금전채권의 압류 91다12233, 주식 가압류 2021다238711 s23. 청구금액이 목적물의 가액보다 적어도 같다),
+[법리: attachment_before_notice] 양도의 합의가 먼저 있었어도 대항요건을 갖추기 전에 가압류되면 양수인은 권리가 제한된 상태로
+양수한다(채권 2001다59033, 주식 2021다238711 s25). 효력은 회사에 송달된 때 생긴다(민사집행법 제227조 제3항, 제251조, 제291조).
+처음 도달한 양도통지가 송달보다 늦으면 그 통지가 적법한 대항요건인지와 상관없이 결론이 같다. -/
+def AttachmentReaches (w : World) : Prop :=
+  w.certIssued = some false ∧ w.rivalIsTransferee = some false ∧
+  w.attachedWhole = some true ∧ w.boughtFromAttached = some true ∧
+  ∃ b n, w.rivalOn = some b ∧ w.noticeArrivedOn = some n ∧ b < n
+
+/-! ## 존재하지 않는 신주발행 -/
+
+/-- [법리: meeting_nonexistent] 주주들은 참석하지 않고 주주 아닌 사람들만 모여 한 총회 결의는 존재하지 않는다(93다61338).
+모인 사람들이 주주가 아니라는 것은 그들이 기댄 양도에서 양수인이 주주가 되지 못했다는 것(`¬ HoldsShares`)으로 끌어낸다. -/
+def MeetingNonexistent (w : World) : Prop := w.onlyTransfereesMet = some true ∧ ¬ HoldsShares w
+
+/-- [법리: issuance_nonexistent] 존재하지 않는 총회에서 선임된 이사들의 이사회는 존재하지 않고, 그 이사회의 결의와 그들이 선임한
+대표이사에 의한 신주발행은 흠이 극히 중대하여 존재하지 않는다(92다21692, 2024다321829, 87다카2316). -/
+def IssuanceNonexistent (w : World) : Prop :=
+  w.act = some .shares ∧ MeetingNonexistent w ∧ w.boardFromMeeting = some true ∧ w.repFromBoard = some true
+
+/-- [법리: exclusive_suit] 신주발행이 존재하지 않으면 그 전제인 결의의 부존재 확인을 무효의 소나 6월의 기간에 매이지 않고 구할 수
+있다(87다카2316. 존재하지 않는 정도의 흠이 있으면 무효의 소로만 다툴 수 있다는 제한이 풀린다는 법리는 2003다20060·2003다9636에도 있다). -/
+def FreeOfNullitySuit (w : World) : Prop := w.form = some .indirect ∧ IssuanceNonexistent w
+
+/-! ## 합병·분할의 무효를 주장하는 방법 -/
+
+/-- 등기한 합병·분할의 무효는 소만으로 주장할 수 있어 다른 소송의 항변으로는 주장할 수 없다: 제529조 제1항("소만으로"),
+제530조의11 제1항(분할·분할합병에 준용), 제234조(등기로 효력이 생긴다). 합병등기 뒤에 합병결의 무효확인만을 독립한 소로 구할 수
+없다는 92누14908도 같은 취지다. 회생계획에 따른 것에는 제529조가 적용되지 않아(채무자회생법 제271조·제272조) 당사회사의 계약으로
+한 것만 본다. 합병·분할이 존재하지 않는 정도의 흠이 있는 경우는 다룬 판결을 확인하지 못해 말하지 않는다. -/
+def ReorgImproperForm (w : World) : Prop :=
+  ReorgAct w ∧ w.byContract = some true ∧ w.form = some .indirect ∧ w.registered = some true
+
+/-! ## 주식 양도계약의 해제 -/
+
+/-- 양도인이 이행지체로 양도계약을 해제했다: 민법 제544조, 제543조 제1항. 양도인은 자기 의무(주식의 양도)를 이미 이행했다
+(`HoldsShares`에서 본다). [법리: rescission] 약정해제권을 두었어도 법정해제권에 영향이 없고, 최고에 기간을 밝히지 않아도 상당한
+기간이 지나면 해제권이 생긴다(89다카14110, 94다35930). "상당한 기간"은 계약이 스스로 불이행을 바로잡을 기간으로 정한 날수로만
+읽는다. 그런 정함이 없는 계약에서는 이 규칙이 서지 않는다. -/
+def Rescinded (w : World) : Prop :=
+  ∃ p m k r, w.priceDueOn = some p ∧ w.demandOn = some m ∧ w.cureDays = some k ∧ w.rescindedOn = some r ∧
+    p < m ∧ dayNum m + k < dayNum r ∧ w.priceUnpaid = some true
+
+/-- 해제 전에 다시 양수한 사람이 있어도 양도인에게 맞설 수 없다. [법리: rescission_third_party] 민법 제548조 제1항 단서의 제3자는
+해제 전에 완전한 권리를 취득한 사람이고(2002다33502), 주권발행 전 주식에서는 확정일자 있는 통지·승낙을 갖추어야 한다(2009다88631).
+그것은 보호를 주장하는 쪽이 보일 사정이므로 인정할 증거가 없으면 보호되지 않는 것으로 본다(해석). -/
+def NoProtectedBuyer (w : World) : Prop := w.resold = some false ∨ w.resalePerfected = some false
+
+/-- 양도인이 다시 주주다. [법리: rescission_returns] 회사 성립 뒤 6월이 지난 주권발행 전 주식의 양도계약이 해제되면 이전된 주식은
+당연히 양도인에게 돌아온다(2002다29411). `HoldsShares`는 해제 전에 양도로 양수인이 주주가 되었다는 것만 말하고, 해제 뒤의 귀속은
+이 정의가 말한다. -/
+def ReturnsToTransferor (w : World) : Prop :=
+  w.certIssued = some false ∧ HoldsShares w ∧ Rescinded w ∧ NoProtectedBuyer w
+
 /-! ## 일반 정리 -/
+
+/-- 대항요건을 갖춘 날은 통지가 처음 도달한 날보다 이르지 않다. -/
+def NoticeCoherent (w : World) : Prop := ∀ a n, w.perfectedOn = some a → w.noticeArrivedOn = some n → n ≤ a
+
+/-- 어긋나지 않는 사실에서는 가압류·압류가 미친다는 것과 양수인이 앞선다는 것이 함께 서지 않는다. -/
+theorem not_prior_of_attachment (w : World) (hc : NoticeCoherent w) (h : AttachmentReaches w) : ¬ Prior w := by
+  obtain ⟨_, hr, _, _, b, n, hb, hn, hlt⟩ := h
+  rintro ⟨_, a, ha, ⟨h', _⟩ | ⟨b', hb', hab⟩⟩
+  · rw [hr] at h'; cases h'
+  · rw [hb] at hb'; cases hb'
+    exact absurd (Nat.lt_of_le_of_lt (hc a n ha hn) hab) (Nat.not_lt.mpr (Nat.le_of_lt hlt))
+
+/-- 존재하지 않는 발행을 흠이 극히 중대한 것으로 적은 세계에서는, 무효의 소로만 다툴 수 있다는 결론과 함께 서지 않는다. -/
+theorem not_improper_of_free (w : World) (hg : IssuanceNonexistent w → w.graveDefect) (h : FreeOfNullitySuit w) :
+    ¬ ImproperForm w := fun h' => h'.2.2.2 (hg h.2)
+
+/-- 양수인이 주주이면 그들만 모인 총회라도 이 사유로는 부존재가 아니다. -/
+theorem not_free_of_holds (w : World) (h : HoldsShares w) : ¬ FreeOfNullitySuit w := fun h' => h'.2.2.1.2 h
+
 
 /-- 법률 제3724호 시행 전에 양도하고 주권도 시행 전에 다른 사람에게 발행되었으면 6월 경과 단서가 없다(87다카2316).
 양수인이 뒤에 주권을 교부받으면 새 양도(`certIssued = some true`)로 적는다. -/
@@ -735,5 +841,50 @@ example : InfringesPreemption { World.base with
 /-- 아무 사실도 없는 세계에서는 어느 쪽 기간 결론도 서지 않는다. -/
 example : ¬ Timely World.base ∧ ¬ Late World.base ∧ ¬ GroundBarred World.base := by
   simp [Timely, Late, GroundBarred, GroundLate, GroundMisplaced, World.base]
+
+/-- 양도통지가 가압류 송달보다 먼저 도달했으면 이 규칙으로 가압류가 미친다고 하지 않는다. -/
+example : ¬ AttachmentReaches { World.base with
+    certIssued := some false, rivalIsTransferee := some false, attachedWhole := some true, boughtFromAttached := some true,
+    rivalOn := some 20170523, noticeArrivedOn := some 20170522 } := by
+  rintro ⟨_, _, _, _, b, n, hb, hn, h⟩
+  cases hb; cases hn; exact absurd h (by decide)
+
+/-- 목적물의 범위를 일부로 제한했으면 전부에 미친다고 하지 않는다. -/
+example (w : World) (h : w.attachedWhole = some false) : ¬ AttachmentReaches w := by
+  rintro ⟨_, _, h', _⟩; rw [h] at h'; cases h'
+
+/-- 등기 전의 합병·분할에는 소로만 주장할 수 있다는 제한을 말하지 않는다. 회생계획에 따른 것도 같다. -/
+example (w : World) (h : w.registered = some false ∨ w.byContract = some false) : ¬ ReorgImproperForm w := by
+  rintro ⟨_, hb, _, hr⟩; rcases h with h | h
+  · rw [h] at hr; cases hr
+  · rw [h] at hb; cases hb
+
+/-- 무효의 소를 낸 경우에는 방법이 잘못되었다고 하지 않는다. -/
+example (w : World) (h : w.form = some .nullity) : ¬ ReorgImproperForm w ∧ ¬ ImproperForm w := by
+  constructor
+  · rintro ⟨_, _, h', _⟩; rw [h] at h'; cases h'
+  · rintro ⟨_, h', _⟩; rw [h] at h'; cases h'
+
+/-- 청구한 날부터 계약이 정한 7일이 되는 날의 해제는 아직 서지 않고, 다음 날부터 선다. -/
+example : ¬ Rescinded { World.base with
+    priceDueOn := some 20160922, demandOn := some 20161011, cureDays := some 7,
+    rescindedOn := some 20161018, priceUnpaid := some true } := by
+  rintro ⟨p, m, k, r, hp, hm, hk, hr, _, h, _⟩
+  cases hp; cases hm; cases hk; cases hr; exact absurd h (by decide)
+example : Rescinded { World.base with
+    priceDueOn := some 20160922, demandOn := some 20161011, cureDays := some 7,
+    rescindedOn := some 20161019, priceUnpaid := some true } :=
+  ⟨_, _, _, _, rfl, rfl, rfl, rfl, by decide, by decide, rfl⟩
+
+/-- 재양수인이 확정일자 있는 통지·승낙을 갖추었으면 주식이 돌아온다고 하지 않는다. -/
+example (w : World) (h1 : w.resold = some true) (h2 : w.resalePerfected = some true) : ¬ ReturnsToTransferor w := by
+  rintro ⟨_, _, _, h | h⟩
+  · rw [h1] at h; cases h
+  · rw [h2] at h; cases h
+
+/-- 아무 사실도 없는 세계에서는 더한 결론이 서지 않는다. -/
+example : ¬ AttachmentReaches World.base ∧ ¬ FreeOfNullitySuit World.base ∧ ¬ ReorgImproperForm World.base ∧
+    ¬ ReturnsToTransferor World.base := by
+  simp [AttachmentReaches, FreeOfNullitySuit, ReorgImproperForm, ReturnsToTransferor, World.base]
 
 end VJK.Civil.CorpNullity

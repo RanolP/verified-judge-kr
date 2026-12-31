@@ -56,21 +56,41 @@ namespace I2
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s29] 원문: "원심의 이러한 판단에 상고이유 주장과 같이"
 
-**미증명** (rule_gap): 규칙의 `.other`는 (차)목 요건(앞선 호에 들지 않음 ∧ (국내 관련 경제적 이익 ∨ 시행령 유사 소득))을 요구한다. 법원이 배척한 근거는 '8호 사용료소득에 해당함이 명백'과 '기타소득 요건의 증거 없음'이다. 앞의 것을 `inEarlierItem`으로 받으면 다툰 소득 구분을 전제로 받는 것이고, 뒤의 것은 반대 사실로 바꿀 수 없어 증명하지 않는다.
+이 판결이 스스로 세운 법리로 증명함: listed_right_fee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "기타소득으로서 국내원천소득에 해당한다는 피고의 주장" -/
   f1 : w.asserted = .other
+  /-- [m1] 원문: "구 법인세법(2015. 12. 15. 법률 제13555호로 개정되기 전의 것)" -/
+  f2 : w.lawBefore = some 13555
+  /-- [s25] 원문: "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료" -/
+  f3 : w.object = .patent
+  /-- [s25] 원문: "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료" -/
+  f4 : w.patentUnregisteredInKR = true
+  /-- [s25] 원문: "이 사건 사용료 중 국내 미등록 특허권에 대한 사용료" -/
+  f5 : w.rightFee = true
+
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
+  apply not_taxable_of_source
+  intro h
+  simp only [Source, hf.f1] at h
+  exact h.1 (Or.inr (Or.inl ⟨hf.f5, Or.inr ⟨hf.f3, Or.inr (by simp [Has, hf.f2])⟩⟩))
+
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asserted := .other }
+    asserted := .other
+    lawBefore := some 13555
+    object := .patent
+    patentUnregisteredInKR := true
+    rightFee := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

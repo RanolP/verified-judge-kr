@@ -64,25 +64,28 @@
 
 ## 2027-01 규칙 추가
 
-`rule_gap` 미증명 58건을 다시 보고 일반 규칙을 더해 35건을 증명했다(23건은 그대로). 기존 정의는 고치지 않았고 `PayBasis`에 `floor`를
+`rule_gap` 미증명 58건을 다시 보고 일반 규칙을 더해 33건을 증명했다(25건은 그대로. 작업자는 35건을 증명했으나 검토에서 2건을 내렸다). 기존 정의는 고치지 않았고 `PayBasis`에 `floor`를
 더했다. 규칙은 `Rules.lean`의 "2027-01에 더한 규칙", 반례는 `Boundary.lean`의 같은 이름 절, 출처는 `rules.json`의 `doctrines`에 있다.
 
-- 조문: 제337조(`Unregistered`, `OmissionHarmless`), 제336조 제1항(`NoCert`), 제363조 제4항(`WrittenDefect`), 제372조(`Continuation`),
-  제361조·제389조 제1항(`AgendaBarred`), 제542조 제1항·제252조(`NoOfficeLeft`), 제531조 제1항(`LiquidatorInterest`), 제408조 제1항(`ActingDefect`).
+- 조문: 제337조(`Unregistered`, `OmissionHarmless`), 제336조 제1항(`NoCert`), 제372조(`Continuation`),
+  제361조·제389조 제1항(`AgendaBarred`), 제531조 제1항(`LiquidatorInterest`), 제408조 제1항(`ActingDefect`).
   이 조문들의 원문은 legalize-kr 이력에서 읽었고 `data/statutes`와 `versions.md`에는 더하지 않았다.
 - 다른 판결의 법리: `CapacityFails`(채권자), `RegisterStanding`, `RegisterMinority`, `NoTrace`, `Reconfirmed`, `RemovedMaySue`, `BenefitRejected`,
-  `StrayMeeting`, `NoHolderMeeting`, `ChairReplaced`, `ProxyRefusal`.
+  `StrayMeeting`, `NoHolderMeeting`, `ChairReplaced`.
 - 그 판결의 일반 법리뿐인 것(또는 섞인 것): `HolderStands`·`MajorHolderOmitted`(2018다261322), `ActingDefect`(2006다62362),
   `ClassVoteOutside`(2004다44575), `HoldoverRemoval`(2020다285406), `ProxyPaperLacking`의 팩스본(2003다29616), `ProxyNotAcquisition`(2001다12973),
   `RightsKept`의 행사 부분(2002다54691), `EnjoinedQuorum`(2009다3920), `PoolClauseVoid`·`PoolOverLimited`(2009다51820), `EitherRoute`(2003다41715),
-  `SeatTermUnset`(2020다285697), `PayFloor`(2022다223273).
+  `PayFloor`(2022다223273), `NoOfficeLeft`(91다22131. 청산인 선임은 제542조 제1항·제252조), `ProxyRefusal`(2003다29616. 비슷한 법리는 2005다22701).
 
 사람이 볼 점:
 
-1. `MajorHolderOmitted`의 "대부분"을 3분의 2 이상으로 둔 것은 해석이다. 판례에 수가 없고 이 판결은 70%였다.
-2. `SeatTermUnset`: 임기를 지위마다 본다는 것을 일반 법리로 말한 판결은 찾지 못했다. 2001다23928·2004다25123과 2020다285697의 판단(s18, s20)을 합친 것이다.
-3. 채권자의 이익(`effectPleaded`)은 "주장이 없다"는 절차상 사실로만 풀었다. 영향이 있는지를 평가한 것이 아니다.
-4. `Unregistered`의 `noRequest`: 명의개서 청구가 없었으면 명부에 이름이 있어도 적법하지 않다고 본 것(2024다321829-2). 대법원은 명부 작성 권한도 이유로 들었다.
+1. `MajorHolderOmitted`의 "대부분"을 3분의 2 이상으로 둔 것은 해석이다. 판례에 수로 정한 기준은 없고, 부존재로 본 것은 70%(2018다261322)와
+   68%(92다40952), 부존재가 아니라고 한 것은 41%(92다11008)다.
+2. 채권자의 이익(`effectPleaded`)은 "주장이 없다"는 절차상 사실로만 풀었다. 영향이 있는지를 평가한 것이 아니다.
+3. `RemovedMaySue`는 `NoInterest`·`NoOfficeLeft`·`Reconfirmed`와 함께 설 수 있다. 이익을 막는 다른 사정을 보지 않는 약한 목표다.
+4. 검토에서 내리거나 줄인 것: 2020다285697-1(임기를 지위마다 본다는 규칙의 근거가 적용 문장 s20뿐), 2024다321829-2(청구 없는 명부 기재는
+   적법하지 않다는 규칙을 말한 판결이 없고, 대법원의 이유는 작성 권한이었다), 2015다66397-1(교환비율에 관한 이익은 적용 문장 s19뿐이어서
+   목표에서 뺐다). `PayFloor`는 법리가 말하는 이사로 좁혔다(감사 제외).
 5. 2017다260902는 원문을 찾지 못해 2024다222861의 인용으로 적었다.
 6. 구 증권거래법 제191조의11의 개정 시행일(2000. 1. 21.)은 판결문으로만 확인했다(부칙 원문 없음). 개정일 자체는 대법원 판결문(s11)에 있다.
 7. 약한 목표가 많다. 부당한 명의개서 거절, 위임 사실의 의심, 특별한 사정처럼 판결문이 말하지 않은 예외는 결론에 넣지 않았다.

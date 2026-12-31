@@ -113,15 +113,31 @@
      "src": "s8",
      "quote": "납세기준일인 2003. 6. 1.",
      "prop": "w.taxDate = 20030601"
+    },
+    {
+     "name": "f2",
+     "src": "s12",
+     "quote": "원고가 소외 1 회사와 사이에 이 사건 건물에 관하여 무상양여계약을 체결하는 한편",
+     "prop": "w.holding = some .donee",
+     "note": "대법원이 받은 계약 체결 사실이다. 담보 목적이라 증여의 실질이 없다는 원심 판단은 파기되었다(s13)."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고는 1999. 1. 25. 소외 1 회사와 사이에 이 사건 토지상에 있는 이 사건 건물에 대한 무상양여계약서를 작성하고",
+     "prop": "w.giftContractDate = some 19990125"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "무상양여계약을 체결하고 소유권이전청구권 가등기를 마친 사람이 사실상 소유자가 되는 일반 규칙이 판결문에 없다. 판결은 사실 적용 문장에서 사용·수익·처분권이 원고에게 있다고 판단했고, 그 판단을 전제로 받으면 결론과 같다.",
-   "model": "taxDate := 20030601",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "acquisition_time"
+   ],
+   "status": "proved",
+   "model": "taxDate := 20030601\nholding := some .donee\ngiftContractDate := some 19990125",
+   "same_case_doctrine": [],
+   "goal": "Liable w",
+   "proof": "refine Or.inl ⟨Or.inl ?_, .donee hf.f2 19990125 hf.f3 ?_ (Or.inl (by decide))⟩\n· rw [hf.f1]; decide\n· rw [hf.f1]; decide",
+   "note": "판결의 이유(사용·수익·처분권이 원고에게 있다)와 길이 다르다. 시행령 제73조 제2항(무상승계취득은 계약일)과 사실상 소유의 취득시기에 제73조를 준용한다는 94누13831·98두14549로 증명했다. 두 판결은 종합토지세 사건이다. 가등기 사실은 쓰지 않았다."
   }
  ]
 }

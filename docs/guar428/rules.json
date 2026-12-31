@@ -40,7 +40,8 @@
    "w.renewed = false → ¬ SpecialRegime w"
   ],
   "period_over": [
-   "AfterPeriod w"
+   "AfterPeriod w",
+   "ExtendedDueOutside w"
   ],
   "period_no_bar": [
    "¬ AfterPeriod w",
@@ -57,17 +58,23 @@
   ],
   "cut_reaches": [
    "CutReaches w",
-   "Reduced w"
+   "Reduced w",
+   "EquityDeducts w",
+   "GuarantorPlanCapped w"
   ],
   "cut_not": [
    "¬ CutReaches w",
-   "¬ Reduced w"
+   "¬ Reduced w",
+   "¬ ForfeitureReaches w",
+   "¬ LaterCutReaches w",
+   "¬ RulingBinds w"
   ],
   "extinguished": [
    "Extinguished w"
   ],
   "not_extinguished": [
-   "¬ Extinguished w"
+   "¬ Extinguished w",
+   "w.extensionNeedsConsent = false → ¬ ExtensionDischarges w"
   ],
   "undetermined": []
  },
@@ -88,7 +95,12 @@
   "Reduced w",
   "¬ Reduced w",
   "InvokeBarred w",
-  "AfterPeriod w"
+  "AfterPeriod w",
+  "EquityDeducts w",
+  "GuarantorPlanCapped w",
+  "¬ RulingBinds w",
+  "w.extensionNeedsConsent = false → ¬ ExtensionDischarges w",
+  "ExtendedDueOutside w"
  ],
  "conclusion_ko": {
   "form_void": "방식을 갖추지 못해 보증의 효력이 없다",
@@ -127,7 +139,8 @@
   "invokeBarredBefore2016",
   "fixedDebt",
   "overAfterOldRenewal",
-  "eSigned"
+  "eSigned",
+  "extensionRelieves"
  ],
  "rule_predicates": [
   "CivilRegime",
@@ -162,7 +175,15 @@
   "FromDate",
   "yearsEnd",
   "leap",
-  "ElectronicWriting"
+  "ElectronicWriting",
+  "equityPaid",
+  "EquityDeducts",
+  "ForfeitureReaches",
+  "LaterCutReaches",
+  "GuarantorPlanCapped",
+  "RulingBinds",
+  "ExtensionDischarges",
+  "ExtendedDueOutside"
  ],
  "doctrines": {
   "form_by_purpose": {
@@ -238,6 +259,52 @@
    "sources": [
     "2004다46601"
    ]
+  },
+  "equity_as_payment": {
+   "text": "정리계획의 출자전환으로 변제에 갈음하기로 하면, 갈음하기로 한 액을 한도로 신주의 효력발생일 당시 시가만큼 변제된 것으로 보고 보증인이 그 공제를 주장할 수 있다",
+   "sources": [
+    "2002다12703",
+    "96다6943",
+    "2009다47739"
+   ]
+  },
+  "forfeiture_not_reach": {
+   "text": "회생채권(정리채권)이 신고되지 않아 실권된 때에도 보증인에 대한 권리에는 영향이 없다",
+   "sources": [
+    "2003다18685"
+   ]
+  },
+  "exempted_part_gone": {
+   "text": "정리계획인가로 이미 면제된 주채무 부분은 절차 종결 뒤의 합의로 다시 줄어들 수 없어, 그 합의로 줄어드는 보증채무에 포함되지 않는다",
+   "sources": [
+    "2006다83130"
+   ]
+  },
+  "guarantor_plan_cap": {
+   "text": "보증인의 회생계획인가 뒤 주채무자의 변제 등으로 주채무가 일부 소멸하면, 보증인은 회생계획에 따른 변제금액 중 남은 주채무를 한도로 변제할 의무가 있다",
+   "sources": [
+    "2019다227190"
+   ]
+  },
+  "ruling_not_bind": {
+   "text": "채권자와 주채무자 사이의 확정판결의 기판력은 보증인에게 미치지 않아, 보증인이 주채무자의 승소판결을 원용해 이행을 거절할 수 없다",
+   "sources": [
+    "2014다228099"
+   ]
+  },
+  "extension_fixed_debt": {
+   "text": "확정채무의 보증인은 동의 없이 이행기가 연장되어도 보증채무를 진다. 동의가 필요하다는 약정이 있으면 다르다",
+   "sources": [
+    "97다2726",
+    "2002다14853",
+    "2009다90924"
+   ]
+  },
+  "extended_due_outside": {
+   "text": "건설공제조합의 보증에서 이행기를 연기해 주어도 보증기간은 당연히 바뀌지 않고, 연기된 이행기가 보증기간 뒤이면 그 불이행은 보증기간 이후의 보증사고다",
+   "sources": [
+    "2000다5961"
+   ]
   }
  },
  "statutes": [
@@ -287,6 +354,18 @@
    "path": "자료 없음",
    "article": "회사정리법 제240조 제2항",
    "note": "판결의 인용으로만 확인",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/채무자회생및파산에관한법률/법률.md",
+   "article": "제251조",
+   "note": "회생계획인가에 따른 실권·면책. 현행본에서 확인(2027-01 규칙 추가). data/statutes에 없음",
+   "versions": []
+  },
+  {
+   "path": "legalize-kr kr/민사소송법/법률.md, kr/중재법/법률.md",
+   "article": "민사소송법 제218조, 중재법 제35조",
+   "note": "기판력의 주관적 범위, 중재판정의 효력. 현행본에서 확인(2027-01 규칙 추가). data/statutes에 없음",
    "versions": []
   }
  ]

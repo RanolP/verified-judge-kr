@@ -161,43 +161,14 @@
      "src": "s10",
      "quote": "사업종목을 부동산매매로 하는",
      "prop": "w.business = some .realEstateDealing"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "prop": "w.usedInBusiness = some true",
-     "quote": "그 지상에 건물을 신축하여 분양하는 사업을 동업하기로 약정한 뒤"
-    },
-    {
-     "name": "f4",
-     "src": "s10",
-     "prop": "w.cause = some .partitionToPartners",
-     "quote": "3등분하여 각자에게 공유물분할을 원인으로 한 각 소유권이전등기를 경료하고"
-    },
-    {
-     "name": "f5",
-     "src": "s10",
-     "prop": "w.actor = some .supplier",
-     "quote": "원고 등 3인은 1994. 12. 28. 이 사건 건물 전체에 관하여 원고 등 3인 공유의 소유권보존등기를 경료한 후 1994. 12. 31. 그 중 미분양 부분을"
-    },
-    {
-     "name": "f6",
-     "src": "s10",
-     "prop": "w.jointBusinessAsset = some true",
-     "quote": "사업종목을 부동산매매로 하는 공동 명의의 사업자등록을 마치고 분양사업을 시작한 사실"
     }
    ],
    "assessments": [],
-   "status": "proved",
-   "model": "object := some .building\nbusiness := some .realEstateDealing\nusedInBusiness := some true\ncause := some .partitionToPartners\nactor := some .supplier\njointBusinessAsset := some true",
-   "same_case_doctrine": [],
-   "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f2⟩, hf.f3⟩, hf.f5, _, hf.f4, Or.inl hf.f6⟩",
-   "doctrines_used": [
-    "any_transferee",
-    "partition_among_partners"
-   ],
-   "note": "\"실질은 출자지분의 현물반환\"이라는 판단(s13)은 전제로 받지 않았다. 나눈 건물이 공동사업체가 분양하려고 지은 것이라는 사실과, 공동사업체가 사업용 재화를 동업자에게 넘긴 것도 공급이라는 97누6100의 법리로 끌어냈다. 공급자는 공동사업체다. 사업양도 여부는 쟁점 1이다."
+   "status": "unproved",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "공유물분할 자체는 공급이 아니고 실질이 출자지분의 현물반환이면 공급이라는 판단이다. 현물반환을 뜻하는 원인 값과 규칙이 없고, 실질 판단이 곧 결론이다. 2027-01 규칙 추가에서 증명했다가 검토에서 내렸다: 현물반환의 공급을 말하는 문장이 이 판결(s13)과 97누6100(s8)의 사건 적용 문장뿐이다. 2004두534는 처음부터 분양 대상이 아니던 부분을 동업자에게 넘긴 것은 공급이 아니라고 하므로, '공동사업의 재화를 나누면 공급'이라는 규칙은 근거보다 넓고 어느 쪽인지가 곧 다툰 판단이다.",
+   "model": "object := some .building\nbusiness := some .realEstateDealing",
+   "same_case_doctrine": []
   }
  ]
 }

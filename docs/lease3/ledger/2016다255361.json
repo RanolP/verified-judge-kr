@@ -478,12 +478,6 @@
      "prop": "∃ y : Nat, w.registered = some y"
     },
     {
-     "name": "f5",
-     "src": "s16",
-     "quote": "대한주택보증 주식회사 앞으로 2012. 3. 23. 신탁을 원인으로 소유권이전등기를 하였다",
-     "prop": "w.rival = .transferee"
-    },
-    {
      "name": "f6",
      "src": "s16",
      "quote": "피고는 이 사건 임대아파트에 관하여 2012. 3. 30. 국제신탁에서 피고 앞으로 2012. 3. 27. 신탁재산 귀속을 원인으로 소유권이전등기를 하고, 같은 날 대한주택보증 주식회사 앞으로 2012. 3. 23. 신탁을 원인으로 소유권이전등기를 하였다",
@@ -504,11 +498,12 @@
    "status": "proved",
    "model": "delivered := some 20120201\nregistered := some 20120201\nrivalDate := some 20120330\nacquired := some .trust",
    "same_case_doctrine": [
+    "transferee_final",
     "trustee_full_owner"
    ],
    "goal": "IsTransferee w ∧ Perfected w",
    "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨.trust, hf.f7, by decide⟩, max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩",
-   "note": "[약한 목표] 다툰 점인 수탁자의 양수인 해당과 대항요건 구비만 말한다. 전입신고가 신탁등기(2012. 3. 30.)보다 앞섰다는 구절이 없어 LessorSucceeds w는 증명하지 못했다. s67·s70은 원심 인정사실이고 대법원이 s76에서 수긍했다. 모델의 인도·전입일은 임의의 값이다."
+   "note": "[약한 목표] 다툰 점인 수탁자의 양수인 해당과 대항요건 구비만 말한다. 전입신고가 신탁등기(2012. 3. 30.)보다 앞섰다는 구절이 없어 LessorSucceeds w는 증명하지 못했다. s67·s70은 원심 인정사실이고 대법원이 s76에서 수긍했다. 모델의 인도·전입일은 임의의 값이다. 상대방이 양수인(Rival.transferee)이라는 값은 바로 다툰 점이라 사실로 옮기지 않는다."
   }
  ]
 }

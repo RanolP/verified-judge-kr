@@ -42,14 +42,14 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "2020. 2. 18. 전입신고를 마친 다음" -/
   f7 : w.occRegistered = some 20200218
 
-theorem holding (w : World) (hf : Findings w) : OppBarred w ∧ PriBarred w := by
+theorem holding (w : World) (hf : Findings w) : OppBarred w := by
   have hb : CorpBar w := by
     refine ⟨⟨.company, hf.f4⟩, ?_⟩
     intro ⟨_, h⟩
     rcases h with ⟨hk, _⟩ | ⟨_, hr⟩
     · rw [hf.f4] at hk; cases hk
     · rw [hf.f5] at hr; cases hr
-  exact ⟨Or.inr (Or.inl hb), Or.inr (Or.inl hb)⟩
+  exact Or.inl hb
 
 #assert_no_extra_axioms holding
 

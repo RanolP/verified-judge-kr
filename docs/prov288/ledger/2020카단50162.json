@@ -273,13 +273,24 @@
     "src": "s26",
     "quote": "이 사건 신청은 적법하다"
    },
-   "findings": [],
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s15",
+     "quote": "이 사건 본등기로 인하여 2005. 10. 24. 이 사건 가압류등기에 대한 직권말소등기가 마쳐졌다",
+     "prop": "w.stage = some .erasedByRegistrar"
+    }
+   ],
    "assessments": [],
-   "doctrines_used": [],
-   "status": "unproved",
-   "unproved_kind": "rule_gap",
-   "unproved_reason": "[순환] 가등기에 기한 본등기로 가압류등기가 직권말소되었다는 사실(s15)을 옮길 단계가 `Stage`에 없다. `erasedBySale`은 경매 매각으로 말소된 때이다. 보전처분의 효력에 영향이 없다는 판단은 이 쟁점에서 다툰 결론이므로 `stage = standing`으로 받으면 순환이다.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "erased_not_moot"
+   ],
+   "status": "proved",
+   "same_case_doctrine": [],
+   "goal": "¬ StageMoots w",
+   "proof": "simp [StageMoots, hf.f1]",
+   "model": "stage := some .erasedByRegistrar",
+   "note": "등기가 말소되어 이익이 없다는 다툼(s22)에 대한 답까지다. 다른 특별한 사정이 없다는 구절이 없어 NoInterest의 부정은 증명하지 않은 약한 목표다. 2018마1006은 경매 매각으로 말소된 사건이나 \"가압류집행의 존속 여부에 관계없이\"라고 일반론으로 말했고, 이 결정(s26)도 직권말소 일반에 관하여 같은 말을 했다."
   }
  ]
 }
