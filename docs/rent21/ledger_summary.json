@@ -13,10 +13,15 @@
    "assessments": 0,
    "proved_pure": 28,
    "proved_weak": 7,
+   "strong": 0,
+   "weak:법리": 22,
+   "weak:목표": 7,
+   "weak:미점검": 28,
    "same_case": 17,
    "unproved:rule_gap": 13,
    "unproved:no_facts": 16,
    "partial": 8,
+   "weak:근거없음": 6,
    "unproved:vocab_gap": 6
   },
   "calibration": {
@@ -30,10 +35,15 @@
    "proved": 15,
    "assessments": 0,
    "proved_pure": 15,
+   "strong": 0,
+   "weak:법리": 13,
+   "weak:미점검": 15,
    "same_case": 12,
    "unproved:other": 4,
    "unproved:no_facts": 8,
+   "weak:근거없음": 2,
    "proved_weak": 6,
+   "weak:목표": 6,
    "unproved:rule_gap": 2
   }
  }

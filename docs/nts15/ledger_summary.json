@@ -13,6 +13,10 @@
    "assessments": 0,
    "proved_pure": 20,
    "proved_weak": 19,
+   "strong": 0,
+   "weak:법리": 20,
+   "weak:목표": 19,
+   "weak:미점검": 20,
    "same_case": 10,
    "unproved:court_undetermined": 2
   },
@@ -25,6 +29,9 @@
    "proved": 1,
    "assessments": 0,
    "proved_pure": 1,
+   "strong": 0,
+   "weak:법리": 1,
+   "weak:미점검": 1,
    "same_case": 1
   },
   "holdout": {
@@ -37,6 +44,10 @@
    "assessments": 0,
    "proved_pure": 18,
    "proved_weak": 18,
+   "strong": 0,
+   "weak:법리": 18,
+   "weak:목표": 18,
+   "weak:미점검": 18,
    "unproved:no_facts": 13,
    "same_case": 11,
    "unproved:rule_gap": 2,

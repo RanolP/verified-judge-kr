@@ -9,6 +9,10 @@
    "proved": 8,
    "assessments": 5,
    "with_assess": 5,
+   "strong": 0,
+   "weak:판단": 5,
+   "weak:법리": 8,
+   "weak:미점검": 8,
    "same_case": 7,
    "unproved": 94,
    "unproved:no_facts": 39,
@@ -27,10 +31,14 @@
    "proved": 4,
    "assessments": 1,
    "proved_pure": 3,
+   "strong": 0,
+   "weak:법리": 4,
+   "weak:미점검": 4,
    "same_case": 4,
    "unproved:court_undetermined": 3,
    "unproved:rule_gap": 39,
    "with_assess": 1,
+   "weak:판단": 1,
    "unproved:vocab_gap": 3
   }
  }

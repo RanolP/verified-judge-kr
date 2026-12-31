@@ -12,6 +12,11 @@
    "proved": 9,
    "assessments": 9,
    "with_assess": 7,
+   "strong": 0,
+   "weak:판단": 7,
+   "weak:근거없음": 3,
+   "weak:미점검": 9,
+   "weak:법리": 6,
    "same_case": 6,
    "unproved:vocab_gap": 1,
    "proved_pure": 2,
@@ -29,6 +34,9 @@
    "proved": 3,
    "assessments": 2,
    "with_assess": 1,
+   "strong": 0,
+   "weak:법리": 3,
+   "weak:미점검": 3,
    "same_case": 3,
    "proved_pure": 2
   },
@@ -43,9 +51,13 @@
    "proved": 3,
    "assessments": 3,
    "proved_pure": 2,
+   "strong": 0,
+   "weak:법리": 2,
+   "weak:미점검": 3,
    "same_case": 2,
    "unproved:court_undetermined": 1,
-   "with_assess": 1
+   "with_assess": 1,
+   "weak:근거없음": 1
   }
  }
 }

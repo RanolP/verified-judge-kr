@@ -10,17 +10,21 @@
   assessments     받은 판단 전제의 개수(증명된 쟁점 기준)
   same_case       그중 같은 판결이 세운 법리로 증명한 쟁점 수
   proved_weak     그중 결론보다 약한 목표인 쟁점 수(rules.json의 weak_goals. 요건 일부만 증명했거나, 막는 사유가 없다는 것까지는 증명하지 않음)
+  strong          그중 약점이 하나도 없는 쟁점 수(strength.py의 등급)
+  weak:<약점>     약점별 쟁점 수(겹칠 수 있다)
   unproved        미증명(종류별)
 """
 import sys
 from collections import Counter
 from common import *
+from strength import used_table, weaknesses
 
 
 def summarize(area):
     """영역의 (집계, rules.json, 옮긴 판결의 모듈 이름)."""
     rules = load_json(ROOT / 'docs' / area / 'rules.json')
     stats, mods, pending = {}, [], []
+    used = used_table(ROOT, area)
     for lp in sorted((ROOT / 'docs' / area / 'ledger').glob('*.json')):
         led = load_json(lp)
         if any(s.get('class') is None for s in led['sentences']):
@@ -40,6 +44,10 @@ def summarize(area):
                 s['with_assess' if n else 'proved_pure'] += 1
                 if it.get('goal') in rules.get('weak_goals', []):
                     s['proved_weak'] += 1
+                weak = weaknesses(led['case'], it, rules, used.get(it['id']))
+                s['strong'] += not weak
+                for k in weak:
+                    s['weak:' + k] += 1
                 if it.get('same_case_doctrine'):  # proved only
                     s['same_case'] += 1
             else:

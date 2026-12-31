@@ -15,8 +15,14 @@
    "assessments": 15,
    "with_assess": 9,
    "proved_weak": 10,
+   "strong": 0,
+   "weak:판단": 9,
+   "weak:법리": 12,
+   "weak:목표": 10,
+   "weak:미점검": 13,
    "proved_pure": 4,
-   "same_case": 8
+   "same_case": 8,
+   "weak:근거없음": 1
   },
   "validation": {
    "issues": 4,
@@ -29,8 +35,13 @@
    "proved": 2,
    "assessments": 1,
    "proved_pure": 1,
+   "strong": 0,
+   "weak:법리": 1,
+   "weak:미점검": 2,
    "same_case": 1,
-   "with_assess": 1
+   "with_assess": 1,
+   "weak:판단": 1,
+   "weak:근거없음": 1
   },
   "holdout": {
    "issues": 102,
@@ -44,7 +55,13 @@
    "assessments": 60,
    "with_assess": 54,
    "proved_weak": 3,
+   "strong": 0,
+   "weak:판단": 53,
+   "weak:법리": 53,
+   "weak:목표": 3,
+   "weak:미점검": 65,
    "proved_pure": 11,
+   "weak:근거없음": 12,
    "unproved:rule_gap": 5,
    "partial": 19,
    "same_case": 8
