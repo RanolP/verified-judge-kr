@@ -40,8 +40,8 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "피고인의 폐활량은 0.71ℓ에 불과하여" -/
   f6 : w.flowMax = some 710
 
-theorem holding (w : World) (hf : Findings w) : RefusalExcepted w := by
-  exact Or.inr (Or.inr ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩)
+theorem holding (w : World) (hf : Findings w) : BreathImpossible w := by
+  exact ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

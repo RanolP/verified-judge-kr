@@ -130,12 +130,6 @@
      "prop": "w.assessed = .actual"
     },
     {
-     "name": "f5",
-     "src": "s12",
-     "quote": "달리 기록상 실지취득가액을 확인할 수도 없는",
-     "prop": "w.acqPrice = none"
-    },
-    {
      "name": "f6",
      "src": "s8",
      "quote": "권리금 15,000,000원을 합한 금 23,000,000원에 양도한 사실",
@@ -170,15 +164,23 @@
      "prop": "w.directiveDeal",
      "note": "국세청장 지정 거래 해당. 증명에는 쓰지 않았다.",
      "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "달리 기록상 실지취득가액을 확인할 수도 없는",
+     "prop": "w.acqPrice = none",
+     "note": "피고가 실지취득가액으로 본 분양대금 8,000,000원은 분양권의 대가가 아니라는 대법원의 평가(s11)가 들어 있는 말이어서 판단 전제로 받는다.",
+     "disputed": true
     }
    ],
    "goal": "Unlawful w",
    "doctrines_used": [],
    "status": "proved",
    "note": "분양권은 실지거래가액 대상 유형이지만 실지취득가액을 확인할 수 없어 양쪽을 실지거래가액으로 산정할 사유가 없고, 같은 까닭으로 신고 사유도 설 수 없다. 기준시가 자료가 없어 처분 전부가 취소된다는 부분은 규칙 밖이다.",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inr (Or.inl hf.f2)⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f3]⟩\nsimp only [Unlawful, hf.f4]\nexact Or.inr ⟨hS, not_filing_of_unprovable w hD (.unclear (Or.inr hf.f5)), Or.inl (not_deal_of_acq w hB hf.f5)⟩",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inr (Or.inl hf.f2)⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f3]⟩\nsimp only [Unlawful, hf.f4]\nexact Or.inr ⟨hS, not_filing_of_unprovable w hD (.unclear (Or.inr ha.a2)), Or.inl (not_deal_of_acq w hB ha.a2)⟩",
    "model": "transferDate := some 19890211\nasset := .realtyRight\nassessDate := some 19940727\nassessed := .actual\ntransferPrice := some 23000000\nacqDate := some 19880526\ndecreeBefore := some 12767\nlawBefore := some 4803\ndirectiveDeal := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨19880526, rfl, by decide, by decide⟩, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19880526, rfl, by decide, by decide⟩, rfl, rfl⟩, ⟨trivial, rfl⟩⟩",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",

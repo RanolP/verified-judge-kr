@@ -28,8 +28,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고에 대한 회사정리절차는 정리계획안이 관계인집회에서 부결되어 1998. 3. 17. 정리절차 폐지결정이 되고 1998. 4. 6. 위 결정이 확정된 사실을 인정할 수 있는바" -/
   f1 : w.confirmed = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Forfeited w := by
-  exact not_forfeited_of_unconfirmed w hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ ForfeitBase w := by
+  intro f; have := f.1; simp [hf.f1] at this
 
 #assert_no_extra_axioms holding
 

@@ -272,7 +272,8 @@ structure World where
   regExcused : Prop
   -- [평가][법리] 종전부터 있던 다른 법인의 사무소를 소속만 바꾸어 그대로 유지·존속시킨 것이다(89누466).
   continuedExisting : Prop
-  -- [평가][법리] 등기부상 소재지와 달리 실질적으로 본점·주사무소가 옮겨 왔다(2006두2503).
+  -- [평가][법리] 등기부상 소재지와 달리 실질적으로 본점·주사무소가 옮겨 왔다(2006두2503). 종전 본점에 일부 부서와 직원이 남아 있어도
+  -- 실질적 전입이 될 수 있다고 했으므로(같은 판결), 종전 본점을 계속 썼다는 사실만으로 아니라고 끌어내지 않는다.
   deFactoMove : Prop
   -- [평가] 서울에서 부산·대구로 옮긴 것이 구 시행령 제102조 제4항의 전입 제외
   -- (대통령령 제11751호~제14753호 전, 1985. 8. 26.~1995. 8. 20. 서울→부산·대구 본점 전입. 1991년부터는 서울 설립 후 2년 경과 법인)에
@@ -321,8 +322,6 @@ structure World where
   -- 옮겨 왔다는 본점의 종전 자리에 (옮기기 전에) 인적·물적 영업설비가 있었고 그것을 새 자리로 옮겼다(some true) /
   -- 종전 자리에는 처음부터 설비가 없었다(some false).
   oldHqEquipped : Option Bool := none
-  -- 옮겼다는 날 뒤에도 종전 본점 사무실을 계속 임차해 사업장으로 썼다.
-  oldHqKept : Option Bool := none
   -- 처분이 지점 설치로 본 곳이 이미 있던 지점을 옮긴 곳이다(지점이전 절차와 이전등기). 종전 위치는 `fromPlace`.
   branchMoved : Option Bool := none
   -- 그 지점을 처음 설치한 날.
@@ -462,14 +461,6 @@ def BeforeOfficeRule (w : World) : Prop :=
   | some .handsOff | some .internalOnly => False
   | none => w.branchSubstance
 
-/-- 등기부와 달리 실질적으로 본점이 옮겨 왔다.
-[법리 hq_move_requires_closing] 종전 본점을 폐쇄하고 그 인적·물적 설비를 철수해 옮긴 경우라야 한다(98두11786). 옮겼다는 날 뒤에도
-종전 본점 사무실을 사업장으로 계속 썼으면 옮긴 것이 아니다. -/
-@[simp] def DeFactoMove (w : World) : Prop :=
-  match w.oldHqKept with
-  | some true => False
-  | _ => w.deFactoMove
-
 /-- [법리 continued_office] 다른 법인의 영업을 넘겨받으면서 그 법인이 두고 있던 사무소를 소속만 바꾸어 자기 지점으로 유지하고, 그 사무소의
 부동산을 함께 취득한 것은 새로운 지점 설치가 아니다(89누466, 92누12742). 합병 뒤에 그와 무관하게 다른 부동산을 취득한 경우에는
 미치지 않는다(2003두6566). 설립 후 5년 이내의 취득에도 미치지 않는다(2005두13162). -/
@@ -592,7 +583,7 @@ def OtherMetroMove (w : World) (f p : Place) : Prop :=
 /-- 지점으로 본 곳이 옮겨 온 본점이고, 그 이전이 지점 설치로 세울 수 없는 것이다:
 같은 대도시 안 이전이거나([법리 moved_hq_not_branch] 89누7207, 98두11786), 1985. 8. 26.~1995. 8. 20.에 다른 대도시에서 옮겨 온 것이다
 (구 시행령 제102조 제4항의 문제).
-[법리 hq_move_requires_closing] 종전 본점의 설비를 철수해 옮긴 것이어야 하므로 종전 본점에 설비가 처음부터 없었으면 이에 들지 않는다(98두11786). -/
+[법리 hq_move_requires_closing] 지점 설치라는 등기 형식과 달리 본점을 옮긴 것이라고 하려면 종전 본점의 설비를 철수해 옮긴 것이어야 하므로 종전 본점에 설비가 처음부터 없었으면 이에 들지 않는다(98두11786). -/
 def MovedHqNotBranch (w : World) : Prop :=
   w.branchIsMovedHq = some true ∧ w.oldHqEquipped ≠ some false ∧
     ∃ f p, w.fromPlace = some f ∧ w.eventPlace = some p ∧ (SameMetroMove w f p ∨ OtherMetroMove w f p)
@@ -618,7 +609,7 @@ def TriggerMet (w : World) : Prop :=
   했어도 사실상 본점을 그곳으로 옮긴 것이면 지점 설치가 아니다(89누7207, 98두11786). -/
   | .branch => (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ BranchOk w ∧ ¬ MovedHqNotBranch w ∧ ¬ MovedBranchNotNew w
   /- [법리] 실질적인 본점 전입도 전입이다(2006두2503). -/
-  | .relocation => RouteOk w ∧ (w.moved = some true ∨ DeFactoMove w)
+  | .relocation => RouteOk w ∧ (w.moved = some true ∨ w.deFactoMove)
 
 /-! ## 부동산의 소재지 -/
 
@@ -666,7 +657,7 @@ def OffB (w : World) (n : Nat) (d : Date) : Prop :=
   [법리] 당해 법인(본점) 또는 당해 지점 등과 관계되어 취득하는 부동산등기를 뜻한다(2003두7620).
 * 대통령령 제8697호(1977. 9. 20.)~제11751호 전: 5년 이내의 취득등기로서 사업용에 공하기(그 사업에 사용하기) 위한 것
   (제10663호 1982. 1. 1.~, 제11399호 1984. 4. 6.~). 1977. 9. 20.~1981. 12. 31. 문언에는 용도 요건이 없으나
-  [법리] 설립 등의 전후를 막론하고 법인의 업무수행에 쓰이는 부동산의 취득등기다(84누3, 80누98, 82누42).
+  [법리 use_before_and_after] 설립 등의 전후를 막론하고 법인의 업무수행에 쓰이는 부동산의 취득등기다(84누3, 80누98, 82누42).
 * 대통령령 제8697호 전(1977. 1. 1.~9. 19.): 직접 그 업무에 사용하기 위하여 취득한 부동산등기로서 설립 등 이후의 등기
   (5년 제한 없음. 79누73). -/
 def AfterScope (w : World) : Prop :=
@@ -817,7 +808,7 @@ def FactoryTakeover (w : World) : Prop :=
 
 /-- 공장의 신설·증설에서 빠지는 승계취득 또는 업종변경이다(구 시행령 제84조의2 제2항 제1호·제3호, 등록세는 제102조 제3항·
 구 시행규칙 제55조로 준용. 구 시행규칙 제47조 제7호·제8호). 업종변경은 자기 공장의 영업종류를 바꾸거나 승계취득한
-공장의 업종을 바꾸는 것이다(제8호 괄호). 기존 공장을 양수한 경우에는 승계취득일 때만 업종변경도 빠진다.
+공장의 업종을 바꾸는 것이다(제8호 괄호). [법리 line_change_takeover] 기존 공장을 양수한 경우에는 승계취득일 때만 업종변경도 빠진다(88누7149).
 제2호(당해 대도시 안 공장 이전)는 옮기지 않았다. -/
 def FactoryExclusion (w : World) : Prop :=
   FactoryTakeover w ∨

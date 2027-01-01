@@ -112,12 +112,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "quasiLoanFinance"
+   ],
    "model": "runsFinanceBusiness := true\nactivity := .quasiLoanInterest",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : QuasiLoanInterestExempt w := ⟨hf.f2, hf.f1⟩\nsimp [Exempt, MainExempt, h]",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "quasiLoanFinance"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

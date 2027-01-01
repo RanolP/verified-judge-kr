@@ -108,6 +108,7 @@
   "¬ KindMet w",
   "LiableByPosition w",
   "NotLiableByPosition w",
+  "¬ Liable w",
   "EndSupported w",
   "¬ EndsEarlyBy w .sale",
   "¬ EndsEarlyBy w .buildStart",

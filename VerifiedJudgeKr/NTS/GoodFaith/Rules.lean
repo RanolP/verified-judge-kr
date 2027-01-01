@@ -81,8 +81,10 @@ inductive Tax
   deriving DecidableEq, Repr
 
 /-- 세목에서 과세 방식을 정한다.
-- 종합소득세·법인세: 과세기간(사업연도)이 끝나는 때 과세요건이 완성되고 그때의 법에 따른다. [법리 period_end]
-  (국세기본법 제21조 제1항 제1호, 95누13067, 2005두50, 2000두8608).
+- 법인세: 사업연도가 끝나는 때 과세요건이 완성되고 그때의 법에 따른다. [법리 period_end]
+  (국세기본법 제21조 제1항 제1호, 95누13067, 2005두50).
+- 종합소득세: 과세기간이 끝나는 때 과세요건이 완성되고 그때의 법령에 따른다. [법리 period_end_income]
+  (국세기본법 제21조 제1항 제1호, 2000두8608).
 - 양도소득세·특별부가세: 양도행위를 과세요건으로 하므로 양도시기를 기준으로 한다. [법리 transfer_event]
   (94누6871, 99두8268, 2001두11168). 국세기본법 제21조가 정한 납세의무 성립시기(과세기간 종료)는 이보다 늦다.
 - 증여세: 증여에 의하여 재산을 취득하는 때. [법리 gift_event] (국세기본법 제21조 제1항 제3호). -/
@@ -134,6 +136,8 @@ inductive Conduct
   | evasiveRegistration
   /-- 확정판결에 재심사유가 있어 재심의 소를 제기함 -/
   | retrialSuit
+  /-- 세무조사를 받으며 종전 신고와 같은 내용(실질과 다른 내용)의 경위서를 냄 -/
+  | investigationStatement
   | other
   deriving DecidableEq, Repr
 
@@ -290,11 +294,14 @@ def PracticeBreach (w : World) : Prop :=
   농가나 자경의사를 적극적으로 가장해 관청의 증명까지 받은 경우는 신의칙 위반이라고 한 판결(89누8224)이 있고 명시적으로 폐기되지
   않았으므로 `other`로 적는다. 95누18383은 2010두23644 전원합의체가 "저촉되는 범위에서" 변경했으나, 바뀐 것은 매도인의 양도소득세
   과세대상 여부이고 신의칙 부분이 아니다.
-- 재심사유가 있어 재심의 소를 제기한 것: 재판청구권의 정당한 행사다. [법리 retrial_suit] (2000두2952 s9). -/
+- 재심사유가 있어 재심의 소를 제기한 것: 재판청구권의 정당한 행사다. [법리 retrial_suit] (2000두2952 s9).
+- 세무조사 때 종전 신고와 같은 내용의 경위서를 낸 것: 그 사정을 보태어도 신의칙 위반이 아니다. [법리 investigation_statement]
+  (2003두3468 s13. 다른 판결의 근거는 없다). -/
 def Conduct.harmless : Conduct → Bool
   | .laterContest => true
   | .evasiveRegistration => true
   | .retrialSuit => true
+  | .investigationStatement => true
   | .other => false
 
 /-- 심한 배신행위: 그 자체로 해롭지 않은 행위(`Conduct.harmless`) 말고 심한 배신행위가 따로 있어야 한다. -/

@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "연대납세의무자별 고지세액 명세서에 기재된 각 세액의 부과처분을 제외한 나머지 부분의 처분은 아예 존재하지 아니하는 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과한 납세고지절차상의 위법이 있다고 하여 그 처분의 취소를 구하고" -/
   f1 : w.act = some (.determination .first)
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.shareSchedule = some true
   /-- [s9] 원문: "80억 80,326,326원의 상속세를 일괄 부과한 납세고지절차상의 위법이 있다고 하여 그 처분의 취소를 구하고" -/
   f4 : w.claimed = some 8080326326
+  /-- [s8] 원문: "원고 2는 7억 81,943,838원" -/
+  f5 : w.noticeShare = some 781943838
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .totalOnSlip 8080326326 hf.f1 hf.f2 hf.f3 hf.f4
+theorem holding (w : World) (hf : Findings w) : ExcessOverShareBarred w := by
+  exact ⟨hf.f1, hf.f3, 8080326326, 781943838, hf.f2, hf.f4, hf.f5, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
     act := some (.determination .first)
     noticeTotal := some 8080326326
     shareSchedule := some true
-    claimed := some 8080326326 }
+    claimed := some 8080326326
+    noticeShare := some 781943838 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

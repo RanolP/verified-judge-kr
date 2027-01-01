@@ -2020,9 +2020,9 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .specificCorp\ngaveToCorp := true\nvalueBefore := some (-2440)\nvalueAfter := some 1924\nunlisted := true\ncontinuousLoss := some true\ngiverKin := true\ngroupShares := some 638800\notherMaxShares := some 321210\ngiftDate := some 19980528",
-   "goal": "DebtReliefTaxed w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f6, hf.f7, by decide⟩, ⟨_, _, hf.f8, hf.f9, by decide, by decide⟩, _, hf.f10, by decide, by decide⟩",
-   "note": "다툰 점(증여의사·증여세 회피 목적이 필요한가)은 1998년의 조문이 요건으로 적지 않았다는 것으로 답한다. \"특수관계\", \"특정법인\"이라는 판단은 받지 않고 친족관계·결손금·주식 수에서 끌었다. 이익의 액수는 쟁점 3이다.",
+   "goal": "w.otcRegistered = some true ∨ DebtReliefTaxed w",
+   "proof": "by_cases hx : w.otcRegistered = some true\n· exact Or.inl hx\n· exact Or.inr ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f6, hf.f7, by decide⟩, ⟨_, _, hf.f8, hf.f9, by decide, by decide⟩, ⟨_, hf.f10, by decide, by decide⟩, hx⟩",
+   "note": "다툰 점(증여의사·증여세 회피 목적이 필요한가)은 1998년의 조문이 요건으로 적지 않았다는 것으로 답한다. \"특수관계\", \"특정법인\"이라는 판단은 받지 않고 친족관계·결손금·주식 수에서 끌었다. 이익의 액수는 쟁점 3이다. 영 제31조 제1항 괄호는 장외등록법인을 특정법인에서 빼는데 아니라는 구절이 없어 그 조건을 목표에 남겼다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -2068,7 +2068,8 @@
       "file": "kr/상속세및증여세법/시행령.md",
       "promulgation": "15604"
      }
-    ]
+    ],
+    "goal_matches": "s10~s12는 증여의사나 회피목적이 있어야 과세대상이 되는지만 판단했다. 영 제31조 제1항이 특정법인에서 뺀 장외등록법인이라는 것은 주장되지도 판단되지도 않았다"
    },
    "same_case_doctrine": []
   },

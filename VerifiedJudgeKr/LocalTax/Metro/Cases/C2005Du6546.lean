@@ -78,9 +78,11 @@ namespace I2
 
 법원의 결론: 중과하지 않는다
 [s16] 원문: "원심의 사실인정과 판단은 정당하고"
+
+**미증명** (circular): 다툰 점(본점이 실질적으로 서울로 옮겨 왔는가)에 대한 판단을 그대로 전제로 받아야만 전입에 따른 중과가 아니라는 결론이 나온다. 종전 본점 사무실을 계속 임차해 사업장으로 썼다는 사실(s16)만으로 전입이 아니라고 하는 법리는 없다. 2006두2503은 종전 본점에 총무부와 직원 21명이 남아 있어도 실질적 전입이라고 했고, 98두11786의 폐쇄 요건은 지점 설치가 형식일 뿐인 본점 이전에 관한 것이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 지방세법(2002. 12. 30. 법률 제6842호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 6842
@@ -92,30 +94,21 @@ structure Findings (w : World) : Prop where
   f4 : w.eventKind = .relocation
   /-- [s16] 원문: "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고" -/
   f5 : w.moved = some false
-  /-- [s16] 원문: "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고, 2002. 9.분까지 그에 대한 임대료를 지급하여 왔으며, 부천시 오정구 원종동 372를 사업장으로 하여 각종 부가가치세, 법인세, 근로소득세 등을 납부하여 온 사실" -/
-  f8 : w.oldHqKept = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
-  apply not_heavy_of_not_trigger w hf.f2
-  simp only [TriggerMet, hf.f4]
-  intro ⟨_, hm⟩
-  rcases hm with hm | hm
-  · rw [hf.f5] at hm
-    cases hm
-  · simp [hf.f8] at hm
-
-#assert_no_extra_axioms holding
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "업무의 상당 부분이 서울지점에서 수행되었을 것으로 보인다는 사정만으로는 원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다" -/
+  a1 : ¬ w.deFactoMove
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 6842
     eventKind := .relocation
-    moved := some false
-    oldHqKept := some true }
+    moved := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

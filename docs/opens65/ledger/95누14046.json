@@ -458,10 +458,9 @@
    ],
    "goal": "ReducibleAtDisposition w",
    "proof": "obtain ⟨fl, hc⟩ := hf.f6\nrefine ⟨⟨_, hf.f10, by decide⟩, hf.f3, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩), ?_, ⟨198910, ⟨_, hf.f8, by decide⟩, Or.inl hf.f9⟩, ?_⟩\n· exact ⟨hf.f4, Or.inr ⟨_, hf.f5⟩, ⟨_, hc, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f2, hf.f1⟩)⟩\n· rintro m ⟨⟨x, hx, hm⟩, _⟩\n  rw [hf.f8] at hx; cases hx\n  exact Or.inl ⟨hf.f7, _, hf.f5, Nat.lt_of_lt_of_le (by decide) hm⟩",
-   "note": "처분 당시의 문언으로 퇴직연금 전부(장래분 포함)를 감액할 수 있다는 것이다. 2009년 뒤의 급여분이 뒤의 법 변경으로 어떻게 되는지는 말하지 않는 약한 목표다. 일시금 부분과 환수·공제(파기된 부분)는 이 세계에 넣지 않았다.",
+   "note": "처분 당시의 문언으로 퇴직연금 전부(장래분 포함)를 감액할 수 있다는 것이다. 2009년 뒤의 급여분이 뒤의 법 변경으로 어떻게 되는지는 말하지 않는 약한 목표다. 일시금 부분과 환수·공제(파기된 부분)는 이 세계에 넣지 않았다. 직무와 관련 없는 사유까지 감액하는 규정이 평등권에 반하지 않는다는 판단(s24~s28)도 같은 상고이유에 대한 것인데 목표에 없다.",
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "결론 문장(s23)은 직무와 관련이 있는지에 관계없이 퇴직급여 감액사유에 해당한다는 데까지만 말한다. 목표는 그 감액사유에 더해 처분 당시의 문언으로 연금 전부를 감액할 수 있었다는 것까지 말하므로 결론보다 좁지 않다. 2009년 뒤의 급여분은 이 판결이 판단하지 않았다."
+    "reviewed": "2027-01"
    }
   }
  ]

@@ -115,12 +115,13 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "피고가 소재한 아산시 지역에 시행되어" -/
   f3 : w.region = some .city
   /-- [s14] 원문: "2014. 4. ~ 2015. 3." -/
-  f4 : w.workFrom = some 20140401
+  f4 : ∃ d : Nat, w.workFrom = some d ∧ 20140401 ≤ d
   /-- [s10] 원문: "피고에게 고용되어 재직하고 있거나 퇴직한 택시운전근로자들이다" -/
   f5 : w.employed = some true
 
 theorem holding (w : World) (hf : Findings w) : OwesGap w ∧ NoCountable w := by
-  have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩
+  obtain ⟨d, hd, hb⟩ := hf.f4
+  have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩
   exact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩
 
 #assert_no_extra_axioms holding
@@ -131,11 +132,11 @@ def model : World :=
     onlyOutput := some true
     taxi := some true
     region := some .city
-    workFrom := some 20140401
+    workFrom := some 20140411
     employed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

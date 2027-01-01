@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
   f1 : w.byWill = true
   /-- [s19] 원문: "재단법인 담오장학회를 설립" -/
   f2 : w.foundationEstablished = true
-  /-- [s19] 원문: "가지고 있던 대여금 1,931,346,095원의 채권" -/
+  /-- [s19] 원문: "위 채권을 그 출연재산에 포함시킴에 있어서" -/
   f3 : w.willAsset = some .claim
 
 theorem holding (w : World) (hf : Findings w) : NotInEstate w := by

@@ -366,13 +366,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "facilityNotLand"
+   ],
    "model": "activity := .facilityDonation",
    "status": "proved",
    "goal": "¬ LandExempt w",
    "proof": "simp [LandExempt, hf.f1]",
    "note": "s11: 부두 안벽상부공·도등시설물(항만시설)을 국가에 기부채납했다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "facilityNotLand"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "이 쟁점에서 판단한 것은 제12호의 토지의 공급인지뿐이다(s33 뒷부분, s34). 무상 공급인지는 -2가 다룬다",

@@ -856,18 +856,6 @@
     },
     {
      "name": "f4",
-     "src": "a73",
-     "quote": "원고나 소외 2는 소외 3으로부터 위 임대차계약에서 정한 보증금이나 차임의 1/2을 수령한 적이 없다",
-     "prop": "w.claimantUsesNone = some true",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s26",
-      "quote": "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
-     },
-     "note": "건물 1, 2층은 피고가 소외 3에게 임대하여 음식점으로 쓰였다(a33). 그 임대에서 원고가 얻은 것이 없다는 것이어서, 1, 2층을 원고가 쓰지도 수익하지도 못했다는 뜻으로만 옮겼다."
-    },
-    {
-     "name": "f5",
      "src": "a71",
      "quote": "원고와 합의 없이 배타적으로 점유·사용하였고",
      "prop": "w.claimantConsented = some false",
@@ -880,14 +868,14 @@
     }
    ],
    "assessments": [],
-   "goal": "UnjustGain w",
+   "goal": "GainElements w",
    "doctrines_used": [
     "coowner_gain"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f5, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
    "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true\nclaimantConsented := some false",
-   "note": "공유관계 인정(s20)이 건물에 관한 것이어서 별지 목록 제1항 부동산이 아니라 건물 1, 2층 부분만 옮겼다. f3은 원심의 인정이고 이 법원이 지급을 명한 판단을 수긍하였다(s26). 원고가 쓰지 못했다는 것과 합의가 없었다는 것은 원심 판결문에서 가져왔다.",
+   "note": "약한 목표다. 원심이 말한 것은 원고가 1, 2층 차임의 절반을 받은 적이 없다는 것(a73)이고, 원고가 공유물을 전혀 쓰지 못했다고 인정한 구절은 없다. 지하 1층은 원고의 앞사람과 피고가 함께 임대했다(a86). 공유관계 인정(s20)이 건물에 관한 것이어서 건물 1, 2층 부분만 옮겼고, 지급을 명한 금액에 든 별지 목록 제1항 부동산은 말하지 않는다. 이 법원은 원심의 이유 설시에 일부 적절하지 않은 부분이 있다고 했다(s26).",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"

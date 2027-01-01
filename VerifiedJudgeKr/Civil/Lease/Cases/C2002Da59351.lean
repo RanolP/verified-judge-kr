@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s11] 원문: "위 주민등록이 이 사건 임대차의 공시방법으로 유효하지 않다고 판단한 데에는 심리미진 또는 주택임대차보호법상의 임대차 공시방법에 대한 법리를 오해한 위법이 있고"
+
+**미증명** (circular): 다툰 점은 '가동'으로 한 주민등록으로 등기부상 '에이동'에 주소를 가진 것으로 인식할 수 있는지 하나다. 그 판단(a1, regPublic)을 전제로 받으면 목표의 RegNotice는 같은 말이 되고 규칙이 하는 일이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -47,11 +49,12 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "통상적인 주의력을 가진 사람이라면 어렵지 않게 위 주민등록상의 '가동 □□□호'가 이 사건 부동산인 등기부상의 '에이동 □□□호'를 의미함을 인식할 수 있다고 봄이 상당하다" -/
   a1 : w.regPublic 19961217
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : LeaseCovered w ∧ Perfected w := by
   obtain ⟨x, hx, hle⟩ := hf.f6
-  exact ⟨⟨19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩, 19961217, hf.f7, ha.a1⟩
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, 19961217, x, 19961217, hx, hf.f7, hle, Nat.le_refl _⟩
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

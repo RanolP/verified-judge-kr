@@ -156,9 +156,10 @@
     },
     {
      "name": "f2",
-     "src": "s19",
-     "quote": "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다",
-     "prop": "w.basis = some (.dated 20151112)"
+     "src": "s21",
+     "quote": "구 임대주택법 제21조 제1항에 따라 우선분양전환권을 가지는 임차인에 해당하지 아니하므로",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "적용 법은 다투어지지 않았다."
     },
     {
      "name": "f3",
@@ -177,7 +178,7 @@
    ],
    "assessments": [],
    "status": "proved",
-   "model": "publicBuilt := some true\nbasis := some (.dated 20151112)\nresided := some false\nentityTenant := some false",
+   "model": "publicBuilt := some true\nbasis := some (.cited .act2008)\nresided := some false\nentityTenant := some false",
    "same_case_doctrine": [],
    "goal": "Governs w .act2008 ∧ ¬ HomelessTrack w ∧ ¬ OtherTrack w",
    "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f2]\nrefine ⟨hg, ?_, not_other_of_person w hg hf.f4⟩\nrintro ⟨L, hL, -, -, hc | hd | hx⟩\n· have := hc.1; simp [hf.f3] at this\n· have := hd.1; simp [hf.f3] at this\n· cases governs_unique w hL hg\n  have := hx.2.1; simp [hf.f3] at this",

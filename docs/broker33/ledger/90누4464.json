@@ -147,13 +147,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "no_gain_needed"
+   ],
    "model": "actor := some .employee\nrequested := some true\ndealRole := some .intermediary\nsalePrice := some 34300000\nobject := some .realEstate\nground := some .prohibitedAct\ncharge := some .speculation\nisBrokerEtc := some true\nevasionResale := some true\nstage := some .forming",
    "status": "proved",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "no_gain_needed"
+   ],
    "goal": "GroundMet w",
    "proof": "simp only [GroundMet, hf.f6, Violation, hf.f7]\nexact ⟨⟨hf.f8, Or.inl hf.f9, brokerageAct_of_forming w (objectOk_of w hf.f5 (by simp [Obj.Covered])) hf.f3 hf.f10⟩, by simp⟩",
-   "note": "약한 목표: 처분사유(금지행위)가 있다는 것까지다. 처분의 종류와 원고에 대한 귀속(중개보조원의 업무상 행위)은 판결문이 다투지 않아 옮기지 않았다. 전매차익이 생기지 않았다는 사정은 조문의 요건이 아니다.",
+   "note": "약한 목표: 처분사유(금지행위)가 있다는 것까지다. 처분의 종류와 원고에 대한 귀속(중개보조원의 업무상 행위)은 판결문이 다투지 않아 옮기지 않았다. 전매차익이 생기지 않았다는 사정은 조문의 요건이 아니다. [강도 검토] 다툰 점은 전매차익이 생기지 않았어도 투기조장 행위인지다. 조문은 이를 따로 말하지 않아 이 판결의 해석으로 적었다.",
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "s8이 소개한 원심의 판단은 그 전매중개가 옛 제15조 제6호의 금지행위에 해당한다는 것뿐이고 s9가 그것을 수긍하였다. 처분의 종류와 재량은 판결문에 없다",

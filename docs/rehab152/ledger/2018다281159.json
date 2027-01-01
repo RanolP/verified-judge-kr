@@ -531,7 +531,7 @@
    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f7\nrefine ⟨hf.f2, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]\n  exact Or.inl hlt\n· simp only [NotFiled, hf.f9, hf.f8]",
    "strength": {
     "reviewed": "2027-01",
-    "goal_matches": "실권은 원심 판단(s18)을 전제로 삼았을 뿐이고(s21), 공익채권 등 예외는 주장도 판단도 없다. 다툰 것은 확인의 이익이다"
+    "goal_matches": "실권은 원심 판단(s18)을 전제로 삼았을 뿐이고(s21), 공익채권 등 예외나 완공한 공사의 하자에 관한 법리의 \"특별한 사정\"은 주장도 판단도 없다. 다툰 것은 확인의 이익이다"
    }
   }
  ],

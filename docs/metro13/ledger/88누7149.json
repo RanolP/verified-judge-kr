@@ -204,11 +204,15 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "line_change_takeover"
+   ],
    "status": "proved",
    "note": "다툰 제외 사유(승계취득·업종변경)에 해당하지 않는다는 부분만 증명했다. 공장의 신설·증설에 해당한다는 본문 요건은 판결문에 적극적으로 말한 구절이 없어 증명하지 않았다.",
    "model": "basis := .factory\nacqDate := some 19820308\nfactoryOrigin := some .part",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "line_change_takeover"
+   ],
    "goal": "¬ FactoryExclusion w",
    "proof": "rintro ((h | h) | ⟨_, h | h | h⟩) <;> simp [hf.f6] at h",
    "strength": {

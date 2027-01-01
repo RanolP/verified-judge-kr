@@ -316,8 +316,6 @@ structure World where
   usedAsHome : Bool
   -- 상대방의 담보물권이 설정된 뒤에 그 건물이 주거용으로 개조(용도 변경)되었다.
   convertedAfterLien : Bool
-  -- 임대인이 소유권이전등기를 받지 않은 매수인(수분양자)이고, 매매·분양계약의 이행으로 주택을 인도받았다.
-  lessorIsBuyer : Bool
   -- 임차주택이 미등기다. 임대차가 성립할 때 대지가 임대인의 소유였다. 주택이 아니라 대지만 경매되었다.
   unregisteredHouse : Bool
   landByLessor : Bool
@@ -486,7 +484,6 @@ def World.base : World where
   debtLease := false
   usedAsHome := false
   convertedAfterLien := false
-  lessorIsBuyer := false
   unregisteredHouse := false
   landByLessor := false
   landOnlySale := false
@@ -702,9 +699,11 @@ def OwnerUnnoticed (w : World) (r : Nat) : Prop := ∃ t : Nat, w.ownerUntil = s
 
 /-- [법리 re_registration] 대항요건을 갖춘 임차인이 잠시라도 주민등록을 다른 곳으로 옮겼으면 대항력은 그때 소멸하고, 다시
 전입해도 소급하여 회복되지 않으며 재전입한 때부터 새로운 대항력이 생긴다(97다43468, 98다34584). 그래서 재전입한 날까지
-권리를 얻은 상대방에게는 주장할 수 없다. 확정일자를 언제 갖췄는지는 묻지 않는다. -/
+권리를 얻은 상대방에게는 주장할 수 없다. 확정일자를 언제 갖췄는지는 묻지 않는다. 다만 주민등록을 옮기기 전에 소유권을 취득한
+양수인·매수인은 이미 임대인의 지위를 승계했으므로 여기에 들지 않는다(`OppLost`도 취득 전에 잃은 경우만 말한다). -/
 def MovedBackLate (w : World) (r : Nat) : Prop :=
-  ∃ m b : Nat, w.movedAway = some m ∧ w.movedBack = some b ∧ m < b ∧ r ≤ b
+  ∃ m b : Nat, w.movedAway = some m ∧ w.movedBack = some b ∧ m < b ∧ r ≤ b ∧
+    (w.rival = .transferee ∨ w.rival = .auctionBuyer → ∃ p : Nat, w.rivalDate = some p ∧ m < p)
 
 /-- 기준일 `r`의 상대방에게 주민등록의 기재만으로 공시 효력이 없다고 정해진다. -/
 def EntryUnnoticed (w : World) (r : Nat) : Prop :=
@@ -922,11 +921,11 @@ def KeptBySublet (w : World) : Prop :=
 /-- [조문·법리] 임대인의 임대권원이 된 계약이 해제되기 전에 임차해 대항요건을 갖춘 임차인은 민법 제548조 제1항 단서의
 제3자에 해당하여 해제에도 불구하고 임차권을 주장할 수 있다(96다17653, 2003다12717, 2008다65617).
 [법리 rescission_third_party]
-임대인에게 적법한 임대권한이 있었어야 한다. [법리 buyer_may_let] 매매계약의 이행으로 주택을 인도받은 매수인은 등기를 받기
-전에도 적법하게 임대할 수 있다(2007다38908). 해제를 해제조건으로 임대권한을 받은 경우처럼 권한이 소급해 없어지면
-`lessorAuthorized`가 거짓이다(95다32037). -/
+임대인에게 적법한 임대권한이 있었어야 한다. 매매계약의 이행으로 주택을 인도받은 매수인은 등기를 받기 전에도 적법하게 임대할 수
+있지만(2007다38908), 해제를 해제조건으로 임대권한을 받았으면 해제로 권한을 잃어 대항할 수 없으므로(95다32037) 인도받았다는 것만으로
+권한이 있다고 보지 않고 `lessorAuthorized`로 받는다. -/
 def RescissionSafe (w : World) : Prop :=
-  LeaseCovered w ∧ (w.lessor = .owner ∨ w.lessorAuthorized ∨ w.lessorIsBuyer = true) ∧
+  LeaseCovered w ∧ (w.lessor = .owner ∨ w.lessorAuthorized) ∧
     ∃ r : Nat, w.rescindedOn = some r ∧ EffectiveBefore w r
 
 /-- [법리 cotenant_whole] 공동임차인 가운데 한 사람이라도 대항력 요건을 갖추면 그 대항력은 임대차 전체에 미친다. 공동임차인의 보증금
@@ -1522,6 +1521,9 @@ example : ¬ PriLost { World.base with lostDate := some 19980709, paidSaleDate :
 example : ¬ OwnerUnnoticed { World.base with ownerUntil := some 19960507 } 19960508 := by simp [OwnerUnnoticed]
 example : ¬ MovedBackLate { World.base with movedAway := some 19950605, movedBack := some 19950614 } 19951013 := by
   simp [MovedBackLate]
+/-- 임차인이 주민등록을 옮기기 전에 소유권을 얻은 양수인에게는 이 사유로 막히지 않는다. -/
+example : ¬ MovedBackLate { World.base with rivalDate := some 19950601, movedAway := some 19950605, movedBack := some 19950614 } 19950601 := by
+  simp [MovedBackLate, World.base]
 /-- 동·호수가 적혀 있고 특별한 사정이 있으면 표시가 달라졌어도 막지 않는다. 다가구용 단독주택이면 지번만 적었어도 같다. -/
 example : ¬ RelabelUnnoticed { World.base with registered := some 19941018, relabeledOn := some 19950503, relabelFixedOn := some 19950525, unitEntry := some .notWritten, labelStillClear := True } 19950523 := by
   intro ⟨_, h⟩

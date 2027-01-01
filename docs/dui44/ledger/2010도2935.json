@@ -233,14 +233,14 @@
      "note": "원심이 인정한 사정이고 대법원이 s20에서 수긍했다. 0.71ℓ = 710ml."
     }
    ],
-   "goal": "RefusalExcepted w",
+   "goal": "BreathImpossible w",
    "doctrines_used": [
     "unable_to_blow"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩)",
+   "proof": "exact ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩",
    "model": "lawBefore := some 9580\npenalty := some .art150\nrequest := some .breathalyzer\nflowNeeded := some 1251\nflowMax := some 710",
-   "note": "결론의 둘째 근거(혈액채취 요구에 응하지 않은 것은 측정 불응이 아니다, breath_only)는 이 증명에 담기지 않았다. 증명은 호흡측정 요구에 관한 부분이다.",
+   "note": "결론의 둘째 근거(혈액채취 요구에 응하지 않은 것은 측정 불응이 아니다, breath_only)는 이 증명에 담기지 않았다. 원심도 대법원도(s19, s20) 그 부분까지 판단했으므로, 호흡측정 요구에 관한 부분만 말하는 약한 목표로 두었다.",
    "same_case_doctrine": [
     "unable_to_blow"
    ],

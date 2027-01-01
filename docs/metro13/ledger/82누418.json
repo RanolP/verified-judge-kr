@@ -282,7 +282,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "loan_recovery"
+    "loan_recovery",
+    "use_before_and_after"
    ],
    "status": "proved",
    "note": "자기 대여금의 담보권을 실행해 경락취득했다는 인정사실에서 직접 업무용이 아니라는 것을 규칙이 끌어낸다. 설립일·경락취득일은 원심 판결문에서 가져왔다.",

@@ -421,7 +421,7 @@
    ],
    "goal": "w.planWithdrawn ≠ some true → ¬ ExcessVoid w",
    "proof": "intro h\nhave hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1, h]\nhave hr := not_regulated_of_nonpriority w hf.f4 (not_thirdRule_of_before2008 w hg (Or.inr rfl))\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)",
-   "note": "우선분양전환하고 남은 세대를 선착순으로 산 사람들이라는 사실과 부칙 제3조로 증명했다. 계획서를 낸 사실(s38)에 부칙 제3조 본문을 적용했다. 시행 뒤 6개월 안에 취소했으면 달라지는데(단서, s32) 취소했는지는 판결문에 말이 없어 가정으로 드러냈다.",
+   "note": "우선분양전환하고 남은 세대를 선착순으로 산 사람들이라는 사실과 부칙 제3조로 증명했다. 계획서를 낸 사실(s38)에 부칙 제3조 본문을 적용했다. 시행 뒤 6개월 안에 취소했으면 달라지는데(단서, s32) 취소했는지는 판결문에 말이 없어 가정으로 드러냈다. 우선권 없는 매수인이 산정기준을 주장하지 못한다는 법리를 2008년 전부 개정 전의 법에서 말하는 다른 판결은 찾지 못했다.",
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "부칙 제3조 단서의 취소는 법령을 옮긴 s32에만 나오고 주장도 판단도 없다. 결론 문장(s43)도 말하지 않는다."

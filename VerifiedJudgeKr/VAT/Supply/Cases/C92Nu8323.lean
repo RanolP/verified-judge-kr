@@ -40,10 +40,11 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1990.2.15. 위 건물과 대지를 소외 금강공업 주식회사에게 대금 1,752,160,000원에 매도하면서" -/
   f6 : w.contractedOn = some 19900215
   /-- [s7] 원문: "사실상 1990.3.5.경의 폐업과 동시에 건물을 양도한 것이어서" -/
-  f7 : w.closedOn = some 19900305
+  f7 : ∃ d : Nat, w.closedOn = some d ∧ 19900301 ≤ d
 
 theorem holding (w : World) (hf : Findings w) : Supplied w ∧ CausedBeforeClosure w := by
-  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩
+  obtain ⟨d, hd, hb⟩ := hf.f7
+  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, d, hf.f6, hd, Nat.le_trans (by decide) hb⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +60,7 @@ def model : World :=
     closedOn := some 19900305 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨19900305, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

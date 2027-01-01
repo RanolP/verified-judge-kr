@@ -147,27 +147,31 @@
     "src": "s13",
     "quote": "면세대상에 해당한다고 한 것은 위와 같은 법리를 오해하여"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
+     "src": "s11",
+     "quote": "김치의 가공용역에 대하여는 이를 면세대상으로 한다는 아무런 규정이 없으므로",
      "prop": "w.activity = .materialsProcessing",
-     "src": "s8",
-     "quote": "국방부로부터 공급받은 배추, 무우, 고추가루, 마늘, 젓갈류등에 생강, 천일염, 제제염, 설탕, 화학조미료등을 첨가하여 만든 김치를 국방부에 납품하고"
+     "note": "원고도 생강·천일염·제제염·설탕·화학조미료를 보탰으므로(s8) 주요 자재를 부담하지 않은 가공이라는 것은 법원의 평가다.",
+     "disputed": false
     },
     {
-     "name": "f2",
+     "name": "a2",
+     "src": "s11",
+     "quote": "면세재화인 채소류를 재료로 하여 역시 면세재화인 김치를 제조하는 중간과정에서 발생한 거래",
      "prop": "w.mainIsProcessedGoods = true",
-     "src": "s8",
-     "quote": "국방부로부터 공급받은 배추, 무우, 고추가루, 마늘, 젓갈류등에 생강, 천일염, 제제염, 설탕, 화학조미료등을 첨가하여 만든 김치를 국방부에 납품하고"
+     "note": "그 용역이 딸렸다고 할 주된 재화가 원고가 가공한 바로 그 김치다. 주요 자재를 국방부가 댔다는 평가를 a1과 함께 받는다.",
+     "disputed": false
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "model": "activity := .materialsProcessing\nmainIsProcessedGoods := true",
    "status": "proved",
    "goal": "¬ FoodExempt w ∧ ¬ IncidentalExempt w",
-   "proof": "simp [FoodExempt, FoodGoodsSupply, IncidentalExempt, hf.f1, hf.f2]",
-   "note": "식료품 면세는 재화의 공급이다. 주요 자재를 국방부가 댄 가공은 용역이고(시행령 제18조 제2항), 원고가 김치라는 재화를 공급한 것이 아니므로 그에 부수하는 공급일 수도 없다. '별도로 공급된다'는 평가(s11)를 전제로 받지 않는다. 원고가 더한 생강·소금·설탕·조미료가 주요 자재가 아니라는 점은 원심과 대법원이 모두 '가공용역'으로 본 데 따른다.",
+   "proof": "simp [FoodExempt, FoodGoodsSupply, IncidentalExempt, ha.a1, ha.a2]",
+   "note": "식료품 면세는 재화의 공급이다. 주요 자재를 국방부가 댄 가공은 용역이고(시행령 제18조 제2항), 원고가 김치라는 재화를 공급한 것이 아니므로 그에 부수하는 공급일 수도 없다. '별도로 공급된다'는 평가(s11)를 전제로 받지 않는다. 원고가 더한 생강·소금·설탕·조미료가 주요 자재가 아니라는 점은 원심과 대법원이 모두 '가공용역'으로 본 데 따른다. 이 평가는 상고심에서 다투지 않았으나 판결문의 사실만으로 정해지지 않아 판단 전제로 둔다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",

@@ -111,7 +111,8 @@ inductive FiledDoc
   | ownStatement
   /-- 내용이 사실과 다르게 작성된 계약서. [법리 false_doc] 그것으로는 실지거래가액을 확인할 수 없다(97누2771, 90누8558). -/
   | falseContent
-  /-- 진정하게 성립했다고 인정할 증거가 없는 사문서. 사문서는 진정한 것임을 증명하여야 한다(구 민사소송법 제328조). -/
+  /-- 진정하게 성립했다고 인정할 증거가 없는 사문서. [법리 unauth_doc] 그것으로는 실지거래가액을 확인할 수 없다(96누5810). 사문서는
+  진정한 것임을 증명하여야 한다는 구 민사소송법 제328조는 소송에서의 증거력에 관한 조문이다. -/
   | unauthenticated
   deriving Repr, DecidableEq
 
@@ -476,7 +477,8 @@ inductive DealKind (w : World) : Prop
 def DealGround (w : World) : Prop := DealKind w ∧ (EraB w → Found w ∨ LumpFound w)
 
 /-- 단순한 교환이면 실지양도가액을 확인할 수 없다. [법리 plain_exchange] 목적물의 금전가치를 표준으로 하는 가치적 교환으로서
-시가감정과 차액 정산을 한 때에는 확인할 수 있다(92누14472, 96누860, 94누6840, 98두19841). -/
+시가감정과 차액 정산을 한 때에는 확인할 수 있다(92누14472, 96누860, 94누6840, 98두19841).
+[법리 valued_exchange] 당사자가 가액을 쳐서 차액을 정산했어도 시가감정이 없었으면 단순한 교환이다(98두19841 s10). -/
 def PlainExchange (w : World) : Prop := w.exchange = true ∧ w.exchangeAppraised = some false
 
 /-- 신고한 가액이나 제출한 증빙서류로 취득 및 양도 당시의 실지거래가액이 확인된다고 할 수 없는 사정. 조문은 "취득 및 양도 당시의

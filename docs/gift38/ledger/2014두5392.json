@@ -215,7 +215,7 @@
    "court_conclusion": "unlawful",
    "doctrines_used": [
     "complete_limit",
-    "limit_corp_gift"
+    "limit_corp_threshold"
    ],
    "conclusion": {
     "src": "s33",
@@ -264,8 +264,7 @@
     "goal_matches": "s32~s33은 결손금이 없는 법인에 대한 증여에 과세할 수 있는지를 판단했다. 휴업·폐업 법인이라는 것은 주장되지도 판단되지도 않았다"
    },
    "same_case_doctrine": [
-    "complete_limit",
-    "limit_corp_gift"
+    "complete_limit"
    ]
   }
  ]

@@ -23,16 +23,19 @@ namespace I1
 [s10] 원문: "필요한 사항의 기재가 누락된 납세고지서에 의한 과세처분으로서 위법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 납세고지서(갑 제1호증)에는 과세되는 법인세 및 농특세" -/
   f1 : w.tax = some .agricultural
-  /-- [s9] 원문: "위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고" -/
-  f2 : .basis ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "위 각 농특세의 세액 및 과세표준 등 그 세액의 산출근거를 도저히 알 수도 없으므로" -/
+  a1 : .basis ∈ w.missing
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoCure w → Unlawful w := by
   intro h
-  exact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl hf.f2, h .basis⟩
+  exact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl ha.a1, h .basis⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,8 +45,8 @@ def model : World :=
     tax := some .agricultural
     missing := [.basis] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

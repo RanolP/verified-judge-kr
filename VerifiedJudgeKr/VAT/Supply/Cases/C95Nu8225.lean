@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: business_asset_disposal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "나머지 부분은 1986년부터 임대하여 임대업을 영위하여 오던" -/
   f1 : w.business = some .rental
@@ -39,11 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.actor = some .supplier
   /-- [s10] 원문: "1991.10.14. 위 대지 및 그 지상의 이 사건 건물을" -/
   f6 : w.contractedOn = some 19911014
+  /-- [s10] 원문: "임대업을 영위하여 오던 중 1991.10.14. 위 대지 및 그 지상의 이 사건 건물을 소외 영중농업협동조합에" -/
+  f7 : ∀ d : Nat, w.closedOn = some d → 19911014 ≤ d
   /-- [s10] 원문: "같은 해 12.23. 임대업의 폐업신고를 하였으며" -/
-  f7 : w.closedOn = some 19911223
+  f8 : ∃ d : Nat, w.closedOn = some d ∧ d ≤ 19911223
 
 theorem holding (w : World) (hf : Findings w) : Supplied w ∧ CausedBeforeClosure w := by
-  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩
+  obtain ⟨d, hd, _⟩ := hf.f8
+  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, d, hf.f6, hd, hf.f7 d hd⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +62,7 @@ def model : World :=
     closedOn := some 19911223 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, fun d h => by cases h; decide, ⟨19911223, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -159,7 +159,9 @@
   "Unpermitted w .reproduction",
   "w.relianceRebutted ≠ some true → NotInfringes w .reproduction",
   "w.takedownDutyAnyway ≠ some true → NoOmissionAiding w",
-  "UnlawfulAct w .performance ∧ IndirectPrincipal w"
+  "UnlawfulAct w .performance ∧ IndirectPrincipal w",
+  "NotInfringes w .link",
+  "AidingOffense w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -234,7 +236,8 @@
   "creativityCarriedOver",
   "originallyClaimants",
   "plannerIsRecordAuthor",
-  "transmissionUnsuitable"
+  "transmissionUnsuitable",
+  "publishedByOthersWithoutDefendant"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -1700,8 +1703,8 @@
     {
      "case": "2004마639",
      "quote": "각본, 악곡, 가사, 안무, 무대미술 등이 결합된 종합예술의 분야에 속하고 복수의 저작자에 의하여 외관상 하나의 저작물이 작성된 경우이기는 하나, 그 창작에 관여한 복수의 저작자들 각자의 이바지한 부분이 분리되어 이용될 수도 있다는 점에서",
-     "scope": "full",
-     "note": "뮤지컬에 관한 원심 판단이고 대법원이 정당하다고 했다. 악곡과 가사를 각자 이바지한 부분으로 든다"
+     "scope": "partial",
+     "note": "뮤지컬(종합예술)이 결합저작물이라는 원심 판단이고 대법원이 정당하다고 했다. 악곡과 가사를 각자 이바지한 부분으로 들지만, 노래 한 곡의 가사와 편곡을 분리하여 이용할 수 있다고 한 것은 2013다58460뿐이다"
     },
     {
      "case": "2013다58460",
@@ -1813,6 +1816,19 @@
      "quote": "이러한 법리는 이른바 모바일 애플리케이션(Mobile application)에서 인터넷 링크(Internet link)와 유사하게 제3자가 관리·운영하는 모바일 웹페이지로 이동하도록 연결하는 경우에도 마찬가지이다",
      "scope": "full",
      "note": "2차적저작물 작성이 아니라는 것은 바로 앞 문장(s7)에 있다"
+    }
+   ]
+  },
+  "approval_copy_for_profit": {
+   "text": "제품의 원료 인정을 받아 판매 이익을 얻으려고 회사 일로 논문을 복제해 관청에 낸 것은 영리를 목적으로 하지 않은 개인적·가정적 이용이 아니다",
+   "sources": [
+    "2011도5835"
+   ],
+   "grounds": [
+    {
+     "case": "2011도5835",
+     "quote": "피고인의 이 사건 논문 복제행위는 영리를 목적으로 기업 내부에서 업무상 이용하기 위하여 이루어진 것으로서 가정 및 이에 준하는 한정된 범위 안에서 이용하는 것이라고 할 수 없으므로",
+     "scope": "full"
     }
    ]
   }

@@ -532,7 +532,8 @@ def AssignedTogether (w : World) : Prop :=
 /-- [법리 assign_lag] 채권과 함께 넘겼으면 이전등기가 늦어 채권만 먼저 넘어갔어도 근저당권은 소멸하지 않는다(2001다77888, 2017다233795). -/
 def MortgageSurvives (w : World) : Prop := AssignedTogether w
 
-/-- [법리 notice_burden] 채무자가 대항요건의 흠을 다투면 저당권을 실행하는 양수인이 대항요건을 증명해야 한다. -/
+/-- [법리 notice_burden] 채무자가 대항요건의 흠을 다투면 저당권을 실행하는 양수인이 대항요건을 증명해야 한다
+(경매개시결정에 대한 이의는 2019마71, 매각허가결정에 대한 즉시항고는 2024마6339 s19). -/
 def AssigneeMustProveNotice (w : World) : Prop :=
   w.claimAssigned = some true ∧ w.debtorObjects = some true
 
@@ -639,7 +640,7 @@ def RemainingMaxTwo (w : World) (m : Won) : Prop :=
     ∃ x a b, w.maxAmount = some x ∧ w.received = some a ∧ w.received2 = some b ∧ m = max 0 (x - a - b)
 
 /-- [법리 max_exhausted] 다른 목적물에서 최고액을 모두 우선변제받았으면 물상보증인이 내놓은 나머지 목적물 `B`의 공동근저당권은
-소멸한다(95다36596, 2011다68012 s24). 뒤에 `B`를 양수한 제3취득자도 이를 주장할 수 있다. 채무자 소유의 `B`는 정하지 않는다. -/
+소멸한다(2011다68012 s24. 95다36596은 근저당권자가 스스로 경매를 신청해 나머지 목적물도 확정된 때다). 뒤에 `B`를 양수한 제3취득자도 이를 주장할 수 있다. 채무자 소유의 `B`는 정하지 않는다. -/
 def JointLienGone (w : World) : Prop := RemainingMax w 0 ∧ w.ownerB = some .surety
 
 /-! ## 물상대위(제370조, 제342조) -/

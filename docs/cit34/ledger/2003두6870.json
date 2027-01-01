@@ -120,20 +120,16 @@
    "goal": "¬ LossDeductible w",
    "proof": "intro h\nhave h1 := h.1\nrw [hf.f1] at h1\ncases h1",
    "model": "fictitious := true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "fictitious_claim"
+   ],
    "strength": {
-    "reviewed": "2027-01",
-    "basis_law": [
-     {
-      "law": "법인세법 시행령",
-      "article": "제21조",
-      "quote": "채무자의 파산, 강제집행, 형의 집행 또는 사업의 폐지로 인하여 회수할 수 없는 채권",
-      "file": "kr/법인세법/시행령.md",
-      "promulgation": "14468"
-     }
-    ]
+    "reviewed": "2027-01"
    },
-   "doctrines_used": []
+   "doctrines_used": [
+    "fictitious_claim"
+   ],
+   "note": "가공의 채권이 대손금에서 빠진다는 것은 조문의 문언이 아니라 해석이고, 이 판결 밖의 근거는 적지 못했다."
   }
  ]
 }

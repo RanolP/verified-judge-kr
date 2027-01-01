@@ -141,7 +141,7 @@ def TimingOk (w : World) : Prop := w.ground = .extinct ∨ w.booked = true
 def LossBody (w : World) : Prop := GroundMet w ∧ TimingOk w
 
 /-- 그 법인의 그 사업연도 손금에 산입되는 대손금. 대손금은 법인이 가진 채권 가운데 회수할 수 없는 것이므로(구 영 제21조, 법 제34조 제2항,
-제19조의2 제1항) 처음부터 없는 채권을 허위로 계상한 것은 들지 않는다. -/
+제19조의2 제1항) [법리 fictitious_claim] 처음부터 없는 채권을 허위로 계상한 것은 들지 않는다(2003두6870). -/
 def LossDeductible (w : World) : Prop :=
   w.fictitious = false ∧ ¬ GuaranteeExcluded w ∧ ¬ AdvanceExcluded w ∧ ¬ MergerExcluded w ∧
   ¬ ((w.ground = .dishonor ∨ w.ground = .taxDeficit) ∧ w.mortgage = true) ∧ LossBody w

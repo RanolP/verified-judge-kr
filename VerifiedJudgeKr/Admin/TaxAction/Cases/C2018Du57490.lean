@@ -110,7 +110,7 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s41] 원문: "2012. 3. 2.자 2006년 법인세 부과처분에 대하여는" -/
   f1 : w.act = some (.determination .second)
-  /-- [s20] 원문: "원고에 대하여 2006 사업연도 귀속분 법인세(가산세 포함) 부과처분" -/
+  /-- [s24] 원문: "납세고지서에 구체적인 가산세의 내역과 산출근거를 적시하지 아니하는 하자가 있다는 이유로 2006년 법인세 부과처분 중 가산세" -/
   f2 : w.second.noticed = some true
   /-- [s38] 원문: "2,431,933,071원의 증액경정처분" -/
   f3 : w.itemIncrease = some 2431933071

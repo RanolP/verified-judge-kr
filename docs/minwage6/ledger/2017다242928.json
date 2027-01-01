@@ -294,11 +294,12 @@
    "same_case_doctrine": [
     "deduction_after"
    ],
-   "goal": "CompareAfterDeduction w",
-   "proof": "intro gross cut unpaid\nsimp [comparedPay, hf.f1]",
-   "note": "운송수입금 전액을 납부받았다는 것도 같은 문장에 있다. 운송수입금을 내지 않아 생긴 공제액은 비교대상 임금 계산에 반영한다는 단서(s43)까지 목표에 들어 있다. 그런 공제액이 있었는지는 법원도 정하지 않았다.",
+   "goal": "¬ w.special → CompareAfterDeduction w",
+   "proof": "intro hs\nrefine ⟨hs, ?_⟩\nintro gross cut unpaid\nsimp [comparedPay, hf.f1]",
+   "note": "운송수입금 전액을 납부받았다는 것도 같은 문장에 있다. 운송수입금을 내지 않아 생긴 공제액은 비교대상 임금 계산에 반영한다는 단서(s43)까지 목표에 들어 있다. 그런 공제액이 있었는지는 법원도 정하지 않았다. (검토) 법리의 \"등의 특별한 사정이 없는 한\"이 규칙에서 빠져 있어 가정으로 드러냈다.",
    "strength": {
-    "reviewed": "2027-01"
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 공제한 뒤의 급여로 견주고 운송수입금을 내지 않아 생긴 공제액만 달리 본다고 했고(s42·s43) 그 밖의 특별한 사정은 주장도 판단도 없다."
    },
    "consistent_proof": "exact ⟨rfl⟩"
   }

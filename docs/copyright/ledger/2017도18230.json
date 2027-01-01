@@ -247,19 +247,11 @@
     "src": "s23",
     "quote": "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s20",
-     "quote": "출판사의 영업직원들이 피고인들과 무관하게 개정판을 발행한 것으로 보인다",
-     "prop": "w.publishedByOthersWithoutDefendant",
-     "note": "원심 인정. [s23]에서 수긍."
-    }
-   ],
+   "findings": [],
    "model": "publishedByOthersWithoutDefendant := True",
    "status": "proved",
    "goal": "NoFalseAttributionPublication w",
-   "proof": "exact .othersPublished hf.f1",
+   "proof": "exact .othersPublished ha.a1",
    "doctrines_used": [],
    "note": "두 개정판은 2012. 3. 10.과 2013. 9. 10.에 발행되어(s17) 조문 번호가 다르다. 승낙·용인을 인정할 자료가 없다는 부분([s22])은 전제로 쓰지 않았다. 피고인과 무관하게 발행했다는 원심 인정을 대법원이 받아들였으므로 승낙·용인이 있는 경우는 이 사실에 들지 않는다.",
    "strength": {
@@ -281,7 +273,17 @@
      }
     ]
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "출판사의 영업직원들이 피고인들과 무관하게 개정판을 발행한 것으로 보인다",
+     "prop": "w.publishedByOthersWithoutDefendant",
+     "note": "원심이 s18~s22의 사정에서 미루어 \"…것으로 보인다\"고 한 판단이고, 범의를 다툰 검사의 상고이유가 겨눈 바로 그 점이다. [s23]에서 수긍.",
+     "disputed": true
+    }
+   ]
   },
   {
    "id": "2017도18230-2",

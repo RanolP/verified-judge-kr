@@ -118,12 +118,15 @@
    "goal": "MethodUnlawful w",
    "doctrines_used": [
     "sole_each",
-    "leave_if_unwilling"
+    "leave_if_unwilling",
+    "no_forced_coownership"
    ],
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inr ⟨hf.f2, hf.f3⟩⟩)))",
    "model": "method := some .inKind\nsameSideLeft := some true\nleftOpposed := some true",
-   "same_case_doctrine": [],
-   "note": "이 판결이 말한 법리(반대하는 원고들을 공유로 남길 수 없다)에 기대지 않고 앞선 93다27819의 두 법리에서 끌어냈다: 현물분할이면 각 공유자의 단독소유권을 인정해야 하고, 공유로 남길 수 있는 것은 분할을 원하지 않는 공유자다.",
+   "same_case_doctrine": [
+    "no_forced_coownership"
+   ],
+   "note": "앞선 93다27819는 각 공유자의 단독소유가 원칙이고 분할을 원하지 않는 공유자는 공유로 남길 수도 있다고만 했다. 원하지 않는 원고들을 공유로 남길 수 없다는 마지막 한 걸음은 이 판결이 말했으므로(원심은 허용된다고 보았다) 그 법리로 센다.",
    "strength": {
     "reviewed": "2027-01"
    }

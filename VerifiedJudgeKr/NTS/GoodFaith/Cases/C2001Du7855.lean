@@ -58,13 +58,13 @@ namespace I2
 [s20] 원문: "비과세관행이 성립하였다고 볼 수 없다고 판단한 것은 옳고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "피고들은 1999. 6. 8.부터 같은 해 7. 14.까지 사이에, 이 사건 회사의 수입으로 계상한 변리사업무 수입금액을 원고들의 사업수입으로 보아, 원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과(이하 ‘이 사건 처분’이라 한다)" -/
-  f1 : w.practiceGrounds = [.nonTaxation]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "피고들이 이 사건 처분시까지 원고들에게 종합소득세를 부과하지 아니하였다 하더라도" -/
+  a1 : w.practiceGrounds = [.nonTaxation]
 
-theorem holding (w : World) (hf : Findings w) : ¬ PracticeBreach w := by
-  exact no_practice_of_omission w (by simp [hf.f1])
+theorem holding (w : World) (ha : Assessments w) : ¬ PracticeBreach w := by
+  exact no_practice_of_omission w (by simp [ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -73,7 +73,7 @@ def model : World :=
   { World.base with
     practiceGrounds := [.nonTaxation] }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

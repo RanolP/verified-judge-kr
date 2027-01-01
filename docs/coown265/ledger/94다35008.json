@@ -114,14 +114,13 @@
    "status": "proved",
    "proof": "intro h\nexact ⟨hf.f1, h⟩",
    "model": "solo := some .assertOthersShare",
-   "note": "원고들이 공유자임은 인정되지 않았지만(s11) 이 쟁점은 공유자라고 하더라도 구할 수 없다는 것이다.",
+   "note": "원고들이 공유자임은 인정되지 않았지만(s11) 이 쟁점은 공유자라고 하더라도 구할 수 없다는 것이다. 약한 목표로 센다. 목표 앞의 가정(자기의 권리관계에 영향을 미치는 경우가 아님)은 법원이 특별한 사정이 없다고 판단한 점이다(s9).",
    "same_case_doctrine": [
     "confirm_interest",
     "others_share_not_preservation"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s10의 결론은 다른 공유자의 지분확인 청구에 확인의 이익이 없다는 것이고 목표도 같다. 목표 앞의 가정은 법리(s9)의 유보이고, 법원은 이 사건이 아무런 특별한 사정이 없이 지분의 확인을 구하는 경우라고 했다(s9)."
+    "reviewed": "2027-01"
    }
   }
  ]

@@ -592,13 +592,12 @@
    "status": "proved",
    "proof": "intro h1 h2\nexact ⟨hf.f1, hf.f2, Or.inr ⟨hf.f4, hf.f3, hf.f6⟩, hf.f5, hf.f3, hf.f6, h2, h1⟩",
    "model": "claimantCoOwner := some true\nsolo := some .cancelVoidReg\nparty := some .coOwner\nregForged := some true\nregHitsClaimant := some true\nforOthersShare := some true",
-   "note": "파기 사유는 판단유탈이지만, 이 법리에 비추어 판단유탈이 판결결과에 영향을 미쳤다고 하였으므로(s94) 인정(allowed)으로 적었다. 등기가 원인무효라는 원심의 판단(s60)은 받지 않고, 산 것처럼 관계서류를 위조해 마친 등기라는 사실과 그 부분이 다른 공유자의 지분이라는 데서 끌어냈다. 채권자대위권과 의제자백 판단은 이 영역 밖이라 옮기지 않았다.",
+   "note": "파기 사유는 판단유탈이지만, 이 법리에 비추어 판단유탈이 판결결과에 영향을 미쳤다고 하였으므로(s94) 인정(allowed)으로 적었다. 등기가 원인무효라는 원심의 판단(s60)은 받지 않고, 산 것처럼 관계서류를 위조해 마친 등기라는 사실과 그 부분이 다른 공유자의 지분이라는 데서 끌어냈다. 채권자대위권과 의제자백 판단은 이 영역 밖이라 옮기지 않았다. 약한 목표로 센다. 이 법원은 보존행위 주장을 판단하지 않은 것이 결과에 영향을 미쳤다고 했을 뿐(s94) 충돌이 없으니 말소를 구할 수 있다고 결론짓지는 않았다.",
    "same_case_doctrine": [
     "cancel_all_but_registrant"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "이 쟁점에서 법원이 말한 것은 상속인 한 사람이 단독명의로 등기한 다른 상속인에게 그 고유지분을 뺀 나머지의 말소를 보존행위로 구할 수 있고(s87), 그래서 이를 판단하지 않은 것이 판결결과에 영향을 미쳤다는 것이다(s94). 목표 앞의 가정은 93다54736이 말한 유보이고, 다른 공유자의 이해와 충돌한다는 주장이나 판단은 없다."
+    "reviewed": "2027-01"
    }
   }
  ]

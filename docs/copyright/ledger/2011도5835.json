@@ -286,7 +286,9 @@
    "status": "proved",
    "goal": "PrivateCopyInapplicable w",
    "proof": "exact .forProductApproval hf.f1 hf.f2",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "approval_copy_for_profit"
+   ],
    "assessments": [],
    "strength": {
     "reviewed": "2027-01",
@@ -301,8 +303,10 @@
      }
     ]
    },
-   "note": "법원은 기업 내부의 업무상 이용이라는 법리(s24)와 영리 목적(s25)을 함께 들었다. 증명은 제30조 문언과 영리 목적을 보이는 사실만 쓴다.",
-   "same_case_doctrine": []
+   "note": "법원은 기업 내부의 업무상 이용이라는 법리(s24)와 영리 목적(s25)을 함께 들었다. 증명은 원료 인정과 판매 이익을 위한 복제라는 사실을 영리 목적으로 읽는데, 그 읽기는 제30조 문언만으로 정해지지 않고 이 판결의 판단이다(`approval_copy_for_profit`).",
+   "same_case_doctrine": [
+    "approval_copy_for_profit"
+   ]
   }
  ]
 }

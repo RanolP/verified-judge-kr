@@ -139,7 +139,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "이 사건 건물에 설치된 원고의 사무소로 실질적인 본점 전입이 이루어진 것으로 보아야 한다" -/
-  a1 : DeFactoMove w
+  a1 : w.deFactoMove
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

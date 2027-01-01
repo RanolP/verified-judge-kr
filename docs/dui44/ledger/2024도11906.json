@@ -283,7 +283,7 @@
     "later_reading",
     "rising_open",
     "late_gap",
-    "slight_excess"
+    "slight_excess_other"
    ],
    "status": "proved",
    "proof": "refine not_drunk_of_std03 w (by simp [Std05, byVersion, hf.f1]) ?_\nexact not_bacAtLeast_of_late w 31 30 hf.f4 ⟨⟨30, hf.f5, by decide⟩, ⟨187, hf.f6, by decide⟩, by decide, by decide⟩",
@@ -292,7 +292,8 @@
    "note": "유죄 판단을 파기환송한 판결이다. 운전 장소는 '공소사실 기재 장소'라고만 적혀 w.place는 옮기지 않았다.",
    "same_case_doctrine": [
     "later_reading",
-    "rising_open"
+    "rising_open",
+    "slight_excess_other"
    ],
    "strength": {
     "reviewed": "2027-01"

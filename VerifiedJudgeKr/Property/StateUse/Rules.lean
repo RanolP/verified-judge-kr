@@ -437,7 +437,8 @@ def ExpiryCovered (w : World) : Prop :=
 /-- 이 법이나 다른 법률의 허가·대부계약 등을 받지 않은 점유다(국유 제72조·제2조 제9호, 공유 제81조·제2조 제9호,
 도로 제72조 제1항, 하천 제37조 제3항). 허가 범위를 넘은 부분도 허가 없는 점유다(도로법 제72조 제1항은 명문).
 [법리 third_party_no_effect] 권한 없는 제3자에게서 빌린 것은 관리청에 효력이 없다(94누4318).
-[법리 permittee_transfer_no_effect] 허가나 사용 허락을 받은 사람에게서 관리청의 승인 없이 점유를 넘겨받은 것도 같다(98두7831 s8, 97누8021 s7·s8). -/
+[법리 permittee_transfer_no_effect] 허가나 사용 허락을 받은 사람에게서 관리청의 승인 없이 점유를 넘겨받은 것도 같다(98두7831 s8. 97누8021 s7·s8은 국가가 무상으로 쓰게 한
+이재민에게서 양수한 경우다). -/
 def Unpermitted (w : World) : Prop :=
   match w.permit with
   | some .never => True
@@ -610,8 +611,8 @@ def ValuationWrong (w : World) : Prop :=
   w.special ≠ some true ∧ ∃ c p, w.valuedOn = some c ∧ properCondition w = some p ∧ c ≠ p
 
 /-- [법리 excess_rent_unjust] 점유를 시작할 당시의 상태로 평가해야 하는데 점유자가 가치를 증가시켜 바뀐 상태로 평가해 산정한 대부료를 지급받았으면,
-지급받은 대부료에서 바르게 산정한 대부료를 뺀 나머지는 법률상 원인이 없는 부당이득이다(2011다83431 s21, 2012다23818 s17, 2011다109333,
-2011다83349). 나머지가 얼마인지는 말하지 않는다. -/
+지급받은 대부료에서 바르게 산정한 대부료를 뺀 나머지는 법률상 원인이 없는 부당이득이다(국유: 2011다83431 s21, 2012다23818 s17, 2011다109333,
+2011다83349). [법리 excess_rent_unjust_local] 공유 대부료도 같다는 것은 2011다83431 s21만 말한다. 나머지가 얼마인지는 말하지 않는다. -/
 def ExcessRentUnjust (w : World) : Prop :=
   w.rentPaid = some true ∧ w.special ≠ some true ∧ w.valuedOn = some .altered ∧ properCondition w = some .atStart
 

@@ -54,8 +54,10 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심 a12~a14가 제1심 이유 제1항(처분 경위)을 그대로 인용했고, 상고이유는 증여의사·회피목적이 필요한지와 감정가액만 다투었다 -/
   f10 : w.giftDate = some 19980528
 
-theorem holding (w : World) (hf : Findings w) : DebtReliefTaxed w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f6, hf.f7, by decide⟩, ⟨_, _, hf.f8, hf.f9, by decide, by decide⟩, _, hf.f10, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : w.otcRegistered = some true ∨ DebtReliefTaxed w := by
+  by_cases hx : w.otcRegistered = some true
+  · exact Or.inl hx
+  · exact Or.inr ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f6, hf.f7, by decide⟩, ⟨_, _, hf.f8, hf.f9, by decide, by decide⟩, ⟨_, hf.f10, by decide, by decide⟩, hx⟩
 
 #assert_no_extra_axioms holding
 

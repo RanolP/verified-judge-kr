@@ -244,16 +244,18 @@
      "src": "s12",
      "quote": "임대의무기간 5년인 공공건설임대주택",
      "prop": "w.dutyYears = some 5"
-    },
-    {
-     "name": "f3",
-     "src": "s12",
-     "quote": "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실",
-     "prop": "w.land = some (.selfDeveloped .landPromotion)",
-     "note": "택지개발계획은 택지개발촉진법의 용어다. 원심은 택지개발촉진법에 따른 개발이 아니라고 보았으나 대법원이 s13·s14에서 달리 보았다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이 사건 각 아파트는 대한주택공사가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우에 해당하므로",
+     "prop": "w.land = some (.selfDeveloped .landPromotion)",
+     "disputed": true,
+     "note": "피고가 택지개발사업의 택지개발계획승인을 받은 사실(s12)만으로 정해지지 않는다. 원심은 이미 조성되어 있던 부지를 취득한 것에 불과하다고 보았고(s14) 대법원이 달리 판단했다."
+    }
+   ],
    "status": "proved",
    "doctrines_used": [
     "land_self_discount",
@@ -265,8 +267,8 @@
     "land_self_discount"
    ],
    "goal": "LandCostIs w .discountedSupply ∧ RateAtFirstApproval w",
-   "proof": "exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, hf.f3, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, hf.f3⟩",
-   "note": "최초 사업계획승인과 뒤의 변경승인(s12) 사이에서 어느 때의 지침인지는 2014다207764·2017다241635도 같은 법리로 말한다. 2012다109521은 원문 미확인.",
+   "proof": "exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, ha.a1, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, ha.a1⟩",
+   "note": "최초 사업계획승인과 뒤의 변경승인(s12) 사이에서 어느 때의 지침인지는 2014다207764·2017다241635도 같은 법리로 말한다. 2012다109521은 원문 미확인. 스스로 개발한 택지라는 것은 원심과 갈린 판단(s13·s14)이라 전제로 받는다.",
    "strength": {
     "reviewed": "2027-01"
    }
@@ -297,23 +299,26 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실",
-     "prop": "w.land = some (.selfDeveloped .landPromotion)"
-    },
-    {
-     "name": "f4",
-     "src": "s12",
      "quote": "미집행 분담금을 공제하지 아니한 추정 조성원가 전액을 택지비로 산정한 다음 이를 기초로 하여 분양전환가격을 산정한 사실",
      "prop": "w.estimateUsed = some true"
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s12",
      "quote": "최초 입주자모집공고를 하였는데, 이 사건 토지의 추정 조성원가 전액을 택지비로 산정하여 주택가격을 공고한 사실",
      "prop": "w.estimateAnnounced = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이 사건 각 아파트는 대한주택공사가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우에 해당하므로",
+     "prop": "w.land = some (.selfDeveloped .landPromotion)",
+     "disputed": false,
+     "note": "쟁점 1에서 원심과 갈린 판단이다. 이 쟁점(피고의 상고이유)에서는 다투지 않았다."
+    }
+   ],
    "status": "proved",
    "doctrines_used": [
     "estimate_self"
@@ -323,7 +328,7 @@
     "estimate_self"
    ],
    "goal": "EstimateHarmless w",
-   "proof": "exact ⟨hf.f1, hf.f4, Or.inr ⟨hf.f3, hf.f5⟩⟩",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inr ⟨ha.a1, hf.f4⟩⟩",
    "note": "추정 조성원가라는 사유만 다룬다. 할인율을 적용하지 않은 것은 쟁점 1에서 기준에 어긋난다. 뒤의 2014다207764(2016. 12. 1.)는 같은 유형에서 실제 조성원가를 기준으로 한 원심을 수긍해 이 법리와 긴장이 있고, 2017다241635(2019)는 이 법리를 따랐다.",
    "strength": {
     "reviewed": "2027-01",

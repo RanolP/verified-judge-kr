@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s15] 원문: "원자재를 제공한 것은 위에서 본 바와 같이 재화의 공급에 해당하지 않으므로"
 
-이 판결이 스스로 세운 법리로 증명함: consignment_no_transfer
+이 판결이 스스로 세운 법리로 증명함: consigned_goods_consumed, consignment_no_transfer
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

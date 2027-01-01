@@ -109,7 +109,8 @@
    "old_note": "재화의 인도·양도는 소비세의 성격상 궁극적으로 사용·소비할 권한의 이전이 수반되어야 하므로 임가공계약에 따른 원자재 제공은 재화의 공급이 아니고, 임가공업자가 보관 중 임의로 소비했다고 성질이 변하지 않는다며 부과처분을 취소한 원심을 지지했다.",
    "goal": "¬ Supplied w",
    "doctrines_used": [
-    "consignment_no_transfer"
+    "consignment_no_transfer",
+    "consigned_goods_consumed"
    ],
    "proof": "exact not_supplied_of_cause hf.f2 (by simp [TransferCause])",
    "court_conclusion": "notSupply",
@@ -135,6 +136,7 @@
    "status": "proved",
    "model": "object := some .movable\ncause := some .materialsToProcessor",
    "same_case_doctrine": [
+    "consigned_goods_consumed",
     "consignment_no_transfer"
    ],
    "strength": {
@@ -148,7 +150,8 @@
       "promulgation": "3273"
      }
     ]
-   }
+   },
+   "note": "(검토) 실제로 다툰 것은 임가공업자가 임의로 써 버린 원자재(s14)도 공급이 아닌지였다. 그 마지막 한 걸음(s13)은 이 판결에만 있어 법리로 따로 드러냈다."
   }
  ]
 }

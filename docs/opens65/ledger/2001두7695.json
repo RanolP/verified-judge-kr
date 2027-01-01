@@ -185,13 +185,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "cancel_notice_no_restart"
+   ],
    "status": "proved",
    "goal": "¬ Counted w",
    "proof": "simp only [Counted, hf.f1]\nrintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩\n· rw [hf.f2] at ha\n  cases ha\n  simp [hf.f3] at h\n· rw [hf.f2] at ha\n  cases ha\n  exact absurd h (by decide)",
    "model": "service := some .prior\nappliedOn := some 20000314\nrehiredOn := some 19880701",
-   "note": "s20이 원심의 사실인정과 판단을 수긍했다. 다툰 점은 1999. 11. 30. 통지로 재임용일이나 기산점이 달라지는지였고 법원은 이를 배척했다(s16-s18). 이 증명은 인정된 재임용일로 기한만 계산한다.",
-   "same_case_doctrine": [],
+   "note": "s20이 원심의 사실인정과 판단을 수긍했다. 다툰 점은 1999. 11. 30. 통지로 재임용일이나 기산점이 달라지는지였고 법원은 이를 배척했다(s16-s18). 이 증명은 인정된 재임용일로 기한만 계산한다. 통지가 재임용일과 기한을 바꾸지 않는다는 판단(s17, s18)은 조문에 없고 이 판결에만 있어 법리 `cancel_notice_no_restart`로 적었다.",
+   "same_case_doctrine": [
+    "cancel_notice_no_restart"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -253,13 +257,15 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "conscript_in_prior"
+    "conscript_in_prior",
+    "cancel_notice_no_restart"
    ],
    "status": "proved",
    "goal": "¬ Counted w",
    "proof": "simp only [Counted, ConscriptCounted, hf.f1, hf.f4, if_true]\nrintro ⟨⟨_, ⟨_, a, ha, h⟩ | ⟨_, a, ha, h, _⟩⟩, _⟩\n· rw [hf.f2] at ha\n  cases ha\n  simp [hf.f3] at h\n· rw [hf.f2] at ha\n  cases ha\n  exact absurd h (by decide)",
    "model": "service := some .conscript\nappliedOn := some 20000314\nrehiredOn := some 19880701\nconscriptInPrior := some true",
    "same_case_doctrine": [
+    "cancel_notice_no_restart",
     "conscript_in_prior"
    ],
    "strength": {

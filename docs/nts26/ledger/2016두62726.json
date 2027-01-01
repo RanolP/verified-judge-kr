@@ -286,7 +286,7 @@
    "goal": "Void w",
    "proof": "obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .first 20080726 20080809 (by decide)\nhave hs : StartsOn w (nextDay (vatDueOn w 2008 .first)) :=\n  .penaltyVat 2008 .first hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5\nrefine ⟨⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩, not_rulingSpecial_of_none w hf.f7⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
-   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다.",
+   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다. [강도 검토 2027-01] 이 가산세가 본세와 무관한 별도의 가산세라는 결정적인 걸음은 이 판결만 말한다. 다른 두 판결은 다른 가산세에 관한 것이어서 일부 근거로 낮췄다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -397,7 +397,7 @@
    "goal": "Void w",
    "proof": "obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .second 20090126 20090209 (by decide)\nhave hs : StartsOn w (nextDay (vatDueOn w 2008 .second)) :=\n  .penaltyVat 2008 .second hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5\nrefine ⟨⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩, not_rulingSpecial_of_none w hf.f7⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
-   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다.",
+   "note": "법원은 기산일을 날짜로 적지 않고 '역수상 명백'하다고만 했다. 규칙이 부가가치세 신고기한(과세기간 종료 후 25일, 공휴일이면 다음 날)에서 기산일을 센다. 증명은 신고기한이 공휴일로 며칠(14일까지) 밀렸는지와 상관없이 선다. 그래서 '부과할 수 있는 날부터 5년이 경과하였음'이라는 법원 판단을 전제에서 뺐다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다. [강도 검토 2027-01] 이 가산세가 본세와 무관한 별도의 가산세라는 결정적인 걸음은 이 판결만 말한다. 다른 두 판결은 다른 가산세에 관한 것이어서 일부 근거로 낮췄다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -501,7 +501,7 @@
    "goal": "Within w",
    "proof": "obtain ⟨y, h, hp, hy1, hy2⟩ := hf.f5\nhave hs : StartsOn w (nextDay (vatDueOn w y h)) :=\n  .penaltyVat y h hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hp\nhave hlo : 20090726 ≤ nextDay (vatDueOn w y h) := by\n  have hy : y = 2009 ∨ y = 2010 ∨ y = 2011 ∨ y = 2012 ∨ y = 2013 := by omega\n  rcases hy with rfl | rfl | rfl | rfl | rfl <;> cases h <;>\n    exact (vatStart_between w _ _ 20090726 20140209 (by decide)).1\nrefine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩\nrw [hf.f4]\nexact Nat.lt_of_lt_of_le (by decide : 20140310 < 20090726 + 10000 * 5) (Nat.add_le_add_right hlo _)",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, ⟨2009, .first, rfl, by decide, by decide⟩, rfl⟩",
-   "note": "법원은 '부과제척기간이 도과하지 않은'이라고 결론만 말했으므로 그 말을 전제로 받지 않고, 과세기간과 처분일에서 규칙으로 끌어냈다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다.",
+   "note": "법원은 '부과제척기간이 도과하지 않은'이라고 결론만 말했으므로 그 말을 전제로 받지 않고, 과세기간과 처분일에서 규칙으로 끌어냈다. 기산일은 조문(가산세는 그 국세의 세목, 신고하는 국세는 신고기한 다음 날, 부가가치세 확정신고기한)에서 서므로 법리에서 뺐다. [강도 검토 2027-01] 이 가산세가 본세와 무관한 별도의 가산세라는 결정적인 걸음은 이 판결만 말한다. 다른 두 판결은 다른 가산세에 관한 것이어서 일부 근거로 낮췄다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

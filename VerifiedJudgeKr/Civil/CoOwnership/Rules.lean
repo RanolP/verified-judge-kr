@@ -476,7 +476,8 @@ def UnjustGain (w : World) : Prop :=
    (w.party = some .licensee ∧ BackedByMinority w ∧ w.decidedForParty = some false) ∨
    (w.party = some .stranger ∧ ¬ w.partyTitle))
 
-/-- 청구인이 전혀 쓰지 못했는지와 동의했는지는 묻지 않은 부당이득의 나머지 요건(약한 목표). -/
+/-- 청구인이 전혀 쓰지 못했는지와 동의했는지는 묻지 않은 부당이득의 나머지 요건(약한 목표).
+[법리 coowner_gain] `UnjustGain`에서 온 것이다(2000다13948, 2002다9738). -/
 def GainElements (w : World) : Prop :=
   w.claimantCoOwner = some true ∧ w.exclusive = some true ∧
   (w.party = some .coOwner ∨
@@ -698,7 +699,7 @@ def CompensationAllowed (w : World) : Prop := w.awardProper ∧ w.compensationFa
 * [법리] 현물분할인데 현물로 나눌 수 없거나 현저한 감손 염려가 있다(92다30603).
 * 가격배상인데 상당성이나 공평의 요건이 없다(2004다30583).
 * [법리] 분할을 구한 공유자의 지분 일부를 상대방과의 공유로 남겼다. 반대했는지는 묻지 않는다(2009다79811).
-* 한쪽 사람들이 원하지 않는데 그들끼리 공유로 남겼다(청구인들 2014다88888, 상대방들 2014다233428). 두 법리에서 끌어낸다.
+* [법리 no_forced_coownership] 한쪽 사람들이 원하지 않는데 그들끼리 공유로 남겼다(청구인들 2014다88888, 상대방들 2014다233428). 바탕은 두 법리다.
   [법리 sole_each] 현물분할이면 각 공유자의 단독소유권을 인정하는 판결을 해야 한다(93다27819).
   [법리 leave_if_unwilling] 공유로 남길 수 있는 것은 분할을 원하지 않는 나머지 공유자다(91다27228, 93다27819).
 * [법리] 현물분할의 결과가 지분 비율의 가치와 맞지 않는데 돈으로 조정하지도 않았다(92다30603, 91다27228). -/
@@ -798,7 +799,8 @@ def PrescriptionMet (w : World) : Prop :=
 
 /-- 과반수 지분의 시효를 완성한 점유자에게 점유배제(인도·철거)를 구할 수 없다.
 [법리 prescriber_majority] 시효완성 당시의 공유자 일부로부터 과반수에 미치지 못하는 지분을 취득한 사람은, 나머지 과반수 지분에 관하여
-이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586).
+이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586. 청구인이 완성 당시 나머지 지분의
+등기명의인이기도 한 경우까지는 2000다33638만 말한다).
 과반수 지분권자라도 관리의 범위를 넘어 쓸 수는 없으므로(2000다33638) 그렇지 않을 것을 요구한다. -/
 def PrescriberKeeps (w : World) : Prop :=
   w.exclusive = some true ∧ PrescriptionMet w ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧

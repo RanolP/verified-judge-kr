@@ -520,7 +520,7 @@ def InTerm (w : World) : Prop :=
 그 전의 통고(부칙 제2조로 종전 규정에 따른다)는 조문을 보지 못해 정하지 않는다. -/
 def noticeMonths (n : Date) : Option Nat := if 19980501 ≤ n then some 6 else none
 
-/-- 해지 통고로 `t`에 이미 실효되었다. 6월 뒤 응당일부터 효력이 없다(2012다71138: 2010. 2. 1. 통고 → 2010. 8. 1. 실효).
+/-- 해지 통고로 `t`에 이미 실효되었다. [법리 ext_not_2y] 6월 뒤 응당일부터 효력이 없다(2012다71138: 2010. 2. 1. 통고 → 2010. 8. 1. 실효).
 28일 이후의 통고는 응당일이 달에 따라 갈릴 수 있어 6월이 다 끝난 다음 날부터로 본다. -/
 def NoticeDone (w : World) (t : Date) : Prop :=
   ∃ n m, w.noticeOn = some n ∧ noticeMonths n = some m ∧

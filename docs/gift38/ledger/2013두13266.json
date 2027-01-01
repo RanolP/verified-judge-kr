@@ -211,7 +211,7 @@
    "doctrines_used": [
     "gift_not_reorg",
     "complete_limit",
-    "limit_corp_gift"
+    "limit_corp_threshold"
    ],
    "conclusion": {
     "src": "s33",
@@ -262,7 +262,7 @@
    "same_case_doctrine": [
     "complete_limit",
     "gift_not_reorg",
-    "limit_corp_gift"
+    "limit_corp_threshold"
    ]
   }
  ]

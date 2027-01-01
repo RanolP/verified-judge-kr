@@ -22,23 +22,23 @@ namespace I1
 법원의 결론: 원칙 위반이 아니다
 [s13] 원문: "신의성실의 원칙이나 금반언의 원칙에 위배된다고 할 수 없다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: later_contest_deed
+이 판결이 스스로 세운 법리로 증명함: investigation_statement, later_contest_deed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "증여세를 신고납부하면서 소외 1 등 2인 앞으로 증여를 원인으로 한 소유권이전등기를 경료하였고, 위 증여세에 대한 과세관청의 증액경정처분을 다투는 소송에서도 명의신탁 사실을 밝히지 않았으며, 세무조사를 받는 과정에서 소외 1 등 2인 앞으로의 증여사실을 확인하는 내용의 경위서를 작성하여 제출한 바 있다고 하더라도, 위와 같은 사정만으로는" -/
-  f1 : w.betrayalGrounds = [.laterContest]
+  f1 : w.betrayalGrounds = [.laterContest, .investigationStatement]
 
 theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreach w := by
-  exact no_taxpayer_of_laterContest w (by simp [hf.f1])
+  exact no_taxpayer_of_harmless w (by simp [hf.f1, Conduct.harmless])
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    betrayalGrounds := [.laterContest] }
+    betrayalGrounds := [.laterContest, .investigationStatement] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

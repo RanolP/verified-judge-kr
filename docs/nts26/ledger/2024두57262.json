@@ -556,7 +556,7 @@
    "goal": "Void w",
    "proof": "refine ⟨?_, not_rulingSpecial_of_none w hf.f8⟩\nrcases hf.f5 with hp | hp\n· have hs : StartsOn w (nextDay (vatDueOn w 2012 .first)) :=\n    .penaltyVat 2012 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp\n  rw [vatDueOn_open w 2012 .first hf.f6.1] at hs\n  exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩\n· have hs : StartsOn w (nextDay (vatDueOn w 2013 .first)) :=\n    .penaltyVat 2013 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp\n  rw [vatDueOn_open w 2013 .first hf.f6.2] at hs\n  exact ⟨_, 5, hs, .separatePenalty (Or.inr (Or.inr hf.f1)) (by decide), by rw [hf.f3]; decide⟩",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, Or.inl rfl, ⟨rfl, rfl⟩, rfl, rfl⟩",
-   "note": "처분일과 과세기간은 원고 회사(원고 2)의 것으로 옮겼다. 원고 1(2012년 2기, 2013년 1기)의 처분일은 청구취지 문장에만 있어 따로 증명하지 않았다. 기산일은 조문에서 서므로 법리에서 뺐다. f6은 달력 사실(2012. 7. 25.과 2013. 7. 25.이 쉬는 날이 아님)이고, 원심이 신고기한 다음 날을 7. 26.로 센 것과 맞는다. 원고 1에 대한 처분(2012년 2기·2013년 1기, 2018. 8. 1.)은 제1심판결문(서울행정법원 2019구합89159)에만 사실로 적혀 있어 옮기지 않았고, 같은 규칙으로 같은 결론이 된다.",
+   "note": "처분일과 과세기간은 원고 회사(원고 2)의 것으로 옮겼다. 원고 1(2012년 2기, 2013년 1기)의 처분일은 청구취지 문장에만 있어 따로 증명하지 않았다. 기산일은 조문에서 서므로 법리에서 뺐다. f6은 달력 사실(2012. 7. 25.과 2013. 7. 25.이 쉬는 날이 아님)이고, 원심이 신고기한 다음 날을 7. 26.로 센 것과 맞는다. 원고 1에 대한 처분(2012년 2기·2013년 1기, 2018. 8. 1.)은 제1심판결문(서울행정법원 2019구합89159)에만 사실로 적혀 있어 옮기지 않았고, 같은 규칙으로 같은 결론이 된다. [강도 검토 2027-01] 이 가산세가 본세와 무관한 별도의 가산세라는 결정적인 걸음은 이 판결만 말한다. 다른 두 판결은 다른 가산세에 관한 것이어서 일부 근거로 낮췄다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

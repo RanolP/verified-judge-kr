@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: correction_not_retro
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "위 조사지침 제12조의3에 근거하여 위법한 당초의 개별지가결정을 취소하고 새로운 개별지가를 결정한 것" -/
-  f1 : w.ruleKind = .valuationCorrection
+  a1 : w.ruleKind = .valuationCorrection
 
-theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
-  exact no_retro_of_kind w (by simp [hf.f1])
+theorem holding (w : World) (ha : Assessments w) : ¬ RetroBreach w := by
+  exact no_retro_of_kind w (by simp [ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     ruleKind := .valuationCorrection }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

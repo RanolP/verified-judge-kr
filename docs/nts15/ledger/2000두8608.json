@@ -156,7 +156,7 @@
    "assessments": [],
    "doctrines_used": [
     "not_retroactive",
-    "period_end"
+    "period_end_income"
    ],
    "note": "1993년과 1994년 귀속분을 함께 증명한다. 효력 발생일은 부칙이 정한 적용 기준일(공포일)로 잡았다.",
    "status": "proved",
@@ -164,7 +164,7 @@
    "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nrw [hf.f3] at he\ncases he\nexact hf.f2 c hc",
    "model": "tax := some .income\nperiodEnd := some 19931231\neffectiveFrom := some 19931231",
    "same_case_doctrine": [
-    "period_end"
+    "period_end_income"
    ],
    "strength": {
     "reviewed": "2027-01",

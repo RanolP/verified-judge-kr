@@ -749,7 +749,8 @@ def TimeBarred (w : World) : Prop :=
   w.suitKind = some .cancel ∧ ∃ d f g, w.meetingDate = some d ∧ w.suitFiled = some f ∧ w.priorSuitFiled = some g ∧
     ¬ WithinMonths w 2 d f ∧ ¬ WithinMonths w 2 d g
 
-/-- 취소의 소를 낼 수 있는 사람이다(제376조 제1항): 주주·이사, 1984. 9. 1.(법률 제3724호)부터 감사. -/
+/-- 취소의 소를 낼 수 있는 사람이다(제376조 제1항): 주주·이사, 1984. 9. 1.(법률 제3724호)부터 감사.
+[법리 any_shareholder_sues] 참석권을 침해받지 않은 주주도 다른 주주에 대한 소집절차의 하자를 이유로 낼 수 있다(2001다45584). -/
 def StandingOk (w : World) : Prop :=
   w.plaintiff = some .shareholder ∨ w.plaintiff = some .director ∨
   (w.plaintiff = some .auditor ∧ ∃ d, w.meetingDate = some d ∧ 19840901 ≤ d)
@@ -829,8 +830,8 @@ def JustCause (w : World) : Prop := w.breach ∨ w.incapable ∨ w.competenceLos
 def NoJustCause (w : World) : Prop := w.discordOnly
 
 /-- 해임으로 인한 손해배상 청구의 요건 가운데 정당한 이유를 뺀 것(제385조 제1항 단서).
-[법리] 정관이나 총회 결의로 임기를 정한 경우여야 하고(2001다23928), 의원면직의 형식으로 물러난 것은 총회의 해임결의가 아니다(제385조 제1항이
-말하는 "이를 해임한 때"는 주주총회 결의로 해임한 때다). -/
+[법리] 정관이나 총회 결의로 임기를 정한 경우여야 한다(2001다23928). [법리 removal_by_meeting] 단서는 주주총회 결의로 해임한 경우에만 적용되고,
+의원면직의 형식으로 해임된 경우에는 적용되지 않는다(92다3298). -/
 def RemovedInTerm (w : World) : Prop :=
   w.removedByMeeting = some true ∧ w.removedFrom = some .board ∧ w.term = some .fixed ∧ w.beforeTermEnd = some true
 

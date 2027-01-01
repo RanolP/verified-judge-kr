@@ -118,7 +118,7 @@
 
 바꾼 규칙
 - `OwnUse`(용도 `usePurpose`): 사무소·사택·임대·분양·채권회수 가운데 무엇으로 취득했는지에서 시기별로 정한다. `builtToSell`은 이것으로 합쳤다.
-- `Related`(`acqLink`), `Substance`(`officeFacts`), `ContinuedOffice`(`officeTakenOver`), `HqOfficeUse`(`hqUse`), `FromMerger`(`mergerBranch`), `DeFactoMove`(`oldHqKept`).
+- `Related`(`acqLink`), `Substance`(`officeFacts`), `ContinuedOffice`(`officeTakenOver`), `HqOfficeUse`(`hqUse`), `FromMerger`(`mergerBranch`).
 - `ExemptIndustry`·`DirectUse`(`industry`, `useMode`): 업종마다 시행령에 있던 기간 안에서만 든다. `Exempt`의 추징 배제에 기한 내 사용(`UsedInTime`)과 임대 매장의 간주(`LeaseDeemed`)를 더했다.
 - `MovedBranchNotNew`: 처음 설치한 때부터 5년이 지나 옮긴 지점은 지점 설치로 보지 않는다(90누127, 85누636). 그래서 지점 계기의 증명은 `branchMoved`를 밝혀야 한다.
 - `MovedHqNotBranch`: 종전 본점에 설비가 처음부터 없었으면 들지 않는다(98두11786).
@@ -132,3 +132,10 @@
 - 2005두166: 시설의 "운영"이 제외 업종에 든다는 것은 이 판결뿐이고, 그때 법률 문언에는 운영이 없었다.
 - 82누293-2(주된 사용목적), 2003두7620-1(취득일)은 다툰 판단을 전제로 받는다.
 - 89누7207: 새 본점이 서울인지 서울 밖 수도권인지 판결문에 없어 둘 다에서 성립함을 보였다.
+
+검토에서 고친 것
+- `DeFactoMove`(종전 본점을 계속 쓰면 실질적 전입이 아니다)를 지웠다. 2006두2503은 종전 본점에 총무부와 직원이 남아 있어도 실질적 전입이라고 했다.
+  2005두6546-2는 다툰 판단을 그대로 받아야 해서 미증명(`circular`)으로 내렸다.
+- 88누7149: 일부만 양수한 공장의 업종변경이 빠지지 않는다는 것은 시행규칙 제47조 제8호 문언만이 아니라 이 판결의 해석이다. 법리 `line_change_takeover`로 적어 약함이 되었다.
+- 92누12742: 89누466은 재무부장관의 계약이전결정에 따른 승계만 말하므로 일부 근거로 낮췄다. 85누630: 87누191 s17은 상고이유의 전제를 받은 말이라 일부 근거로 낮췄다.
+- 82누293·82누418: 설립 등 이후의 등기에도 업무용일 것을 요구하는 법리(`use_before_and_after`)에 기대고 있어 적었다.

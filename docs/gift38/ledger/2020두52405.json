@@ -174,7 +174,7 @@
    "old_note": "구 상증세법 제41조의3 제6항의 '신주'에는 자기자금으로 취득한 주식에 기초한 유상신주로서 최대주주 등으로부터 증여받은 재산으로 인수한 것이 당연히 포함된다고 보아, 이 사건 신주가 합병상장이익 과세대상이라는 원심 판단을 지지하였다. 유상증자 시 구주에서 신주로 이전된 자기증여 이익을 공제해야 한다는 주장도, 그런 이익을 인정하기 어렵고 시행령 문언상 공",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "new_share_included"
+    "gift_funded_new_share"
    ],
    "conclusion": {
     "src": "s22",
@@ -222,7 +222,7 @@
     "goal_matches": "s20~s22는 증여받은 돈으로 인수한 신주가 과세대상 신주에 드는지만 판단했다"
    },
    "same_case_doctrine": [
-    "new_share_included"
+    "gift_funded_new_share"
    ]
   }
  ]

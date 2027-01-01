@@ -185,7 +185,7 @@
    "status": "proved",
    "proof": "intro h\nexact not_assignment_of_registered w hf.f1 h",
    "model": "assigneeRegistered := some true",
-   "note": "**조건부 결론.** 대법원이 단 조건(\"특별한 사정이 없는 한\")을 목표의 가정으로 드러냈다. 전제는 등기부에 소유자로 적혀 있었다는 사실이고, 무주택 세대구성원이 아니라는 평가는 규칙에서 나온다.",
+   "note": "**조건부 결론.** 대법원이 단 조건(\"특별한 사정이 없는 한\")을 목표의 가정으로 드러냈다. 전제는 등기부에 소유자로 적혀 있었다는 사실이고, 무주택 세대구성원이 아니라는 평가는 규칙에서 나온다. 임차권 양수인의 주택 소유를 등기부로 정한다는 것은 이 판결뿐이다(93다58271은 주택 청약에 관한 것).",
    "same_case_doctrine": [
     "assign_mandatory",
     "owner_by_registry"

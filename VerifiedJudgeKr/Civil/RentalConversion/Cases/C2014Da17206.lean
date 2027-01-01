@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: land_rate_first_approval, land_self_discount
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 아파트를 임대의무기간 5년인 공공건설임대주택으로 건설한 사실" -/
   f1 : w.publicBuilt = some true
   /-- [s12] 원문: "임대의무기간 5년인 공공건설임대주택" -/
   f2 : w.dutyYears = some 5
-  /-- [s12] 원문: "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실" -/
-  f3 : w.land = some (.selfDeveloped .landPromotion)
 
-theorem holding (w : World) (hf : Findings w) : LandCostIs w .discountedSupply ∧ RateAtFirstApproval w := by
-  exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, hf.f3, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "이 사건 각 아파트는 대한주택공사가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우에 해당하므로" -/
+  a1 : w.land = some (.selfDeveloped .landPromotion)
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LandCostIs w .discountedSupply ∧ RateAtFirstApproval w := by
+  exact ⟨⟨hf.f1, Or.inr ⟨.landPromotion, ha.a1, Or.inl ⟨trivial, rfl⟩⟩⟩, hf.f1, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     dutyYears := some 5
     land := some (.selfDeveloped .landPromotion) }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -64,21 +67,24 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: estimate_self
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 아파트를 임대의무기간 5년인 공공건설임대주택으로 건설한 사실" -/
   f1 : w.publicBuilt = some true
   /-- [s12] 원문: "임대의무기간 5년인 공공건설임대주택" -/
   f2 : w.dutyYears = some 5
-  /-- [s12] 원문: "피고는 1995. 11. 6. 양주덕정1지구 택지개발사업에 대한 택지개발계획승인을 받은 사실" -/
-  f3 : w.land = some (.selfDeveloped .landPromotion)
   /-- [s12] 원문: "미집행 분담금을 공제하지 아니한 추정 조성원가 전액을 택지비로 산정한 다음 이를 기초로 하여 분양전환가격을 산정한 사실" -/
-  f4 : w.estimateUsed = some true
+  f3 : w.estimateUsed = some true
   /-- [s12] 원문: "최초 입주자모집공고를 하였는데, 이 사건 토지의 추정 조성원가 전액을 택지비로 산정하여 주택가격을 공고한 사실" -/
-  f5 : w.estimateAnnounced = some true
+  f4 : w.estimateAnnounced = some true
 
-theorem holding (w : World) (hf : Findings w) : EstimateHarmless w := by
-  exact ⟨hf.f1, hf.f4, Or.inr ⟨hf.f3, hf.f5⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "이 사건 각 아파트는 대한주택공사가 스스로 개발한 택지 위에 직접 공공건설임대주택을 건설한 경우에 해당하므로" -/
+  a1 : w.land = some (.selfDeveloped .landPromotion)
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : EstimateHarmless w := by
+  exact ⟨hf.f1, hf.f3, Or.inr ⟨ha.a1, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -91,8 +97,8 @@ def model : World :=
     estimateUsed := some true
     estimateAnnounced := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

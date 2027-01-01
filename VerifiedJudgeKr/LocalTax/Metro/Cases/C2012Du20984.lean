@@ -49,7 +49,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "그 본점을 법인등기부상 소재지인 용인시 수지구 (주소 생략)에서 성남시 내에 있는 이 사건 커뮤니티시설 및 요양시설 가운데 일부인 이 사건 사무실로 사실상 이전하여 그곳에서 본점 업무를 수행하였다" -/
-  a1 : DeFactoMove w
+  a1 : w.deFactoMove
   /-- [s12] 원문: "원고가 대도시에 속하는 성남시 내로 본점을 전입하면서" -/
   a2 : RouteOk w
   /-- [s12] 원문: "본점의 직접적 용도인 그 사무소로 사용하기 위하여 취득한 이 사건 사무실 부분" -/
@@ -124,7 +124,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "그 본점을 법인등기부상 소재지인 용인시 수지구 (주소 생략)에서 성남시 내에 있는 이 사건 커뮤니티시설 및 요양시설 가운데 일부인 이 사건 사무실로 사실상 이전하여 그곳에서 본점 업무를 수행하였다" -/
-  a1 : DeFactoMove w
+  a1 : w.deFactoMove
   /-- [s12] 원문: "원고가 대도시에 속하는 성남시 내로 본점을 전입하면서" -/
   a2 : RouteOk w
 

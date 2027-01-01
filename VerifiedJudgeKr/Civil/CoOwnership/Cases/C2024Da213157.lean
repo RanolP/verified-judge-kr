@@ -60,7 +60,7 @@ namespace I2
 [s26] 원문: "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고와 피고는 이 사건 건물을 1/2의 지분 비율로 공유하고 있다" -/
   f1 : w.claimantCoOwner = some true
@@ -68,15 +68,12 @@ structure Findings (w : World) : Prop where
   f2 : w.party = some .coOwner
   /-- [s25] 원문: "이 사건 건물 중 지상 1, 2층을 독점적으로 사용한 것" -/
   f3 : w.exclusive = some true
-  /-- [원심 부산지방법원 2024-01-12 선고 2022나52324 · a73] 원문: "원고나 소외 2는 소외 3으로부터 위 임대차계약에서 정한 보증금이나 차임의 1/2을 수령한 적이 없다"
-  상급심이 수긍함: [s26] "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다" -/
-  f4 : w.claimantUsesNone = some true
   /-- [원심 부산지방법원 2024-01-12 선고 2022나52324 · a71] 원문: "원고와 합의 없이 배타적으로 점유·사용하였고"
   상급심이 수긍함: [s26] "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다" -/
-  f5 : w.claimantConsented = some false
+  f4 : w.claimantConsented = some false
 
-theorem holding (w : World) (hf : Findings w) : UnjustGain w := by
-  exact ⟨hf.f1, hf.f3, Or.inl hf.f5, Or.inl ⟨hf.f2, hf.f4⟩⟩
+theorem holding (w : World) (hf : Findings w) : GainElements w := by
+  exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -90,7 +87,7 @@ def model : World :=
     claimantConsented := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

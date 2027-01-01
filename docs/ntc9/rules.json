@@ -55,7 +55,8 @@
   "OmissionNotVoid w .basis",
   "OmissionNotVoid w .basis ∧ OmissionNotVoid w .issueDate",
   "NotDisputable w",
-  "NotInherited w .perPerson"
+  "NotInherited w .perPerson",
+  "Stated w"
  ],
  "conclusion_ko": {
   "unlawful": "고지의 하자 때문에 처분이 위법하다",

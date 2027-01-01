@@ -203,7 +203,7 @@
     "liquidator_office"
    ],
    "model": "suitKind := some .declare\nmatter := some .directorElection\ndissolvedBy := some .term\nliquidatorClaim := some true\nclaimsAs := some [.shareholder, .director]",
-   "note": "해산의 사실(s12)은 원심이 확정했고 대법원도 해산법인임을 전제로 판단했다(s15). 법리는 91다22131 s8이 다시 적었다.",
+   "note": "해산의 사실(s12)은 원심이 확정했고 대법원도 해산법인임을 전제로 판단했다(s15). 법리는 91다22131 s8이 다시 적었다. (검토) 91다22131은 이 법리를 다시 적었을 뿐 자기 사건에서는 이익을 부정해, 독립한 근거로 세지 않는다.",
    "status": "proved",
    "same_case_doctrine": [
     "liquidator_office"

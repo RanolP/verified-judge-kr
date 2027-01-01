@@ -122,22 +122,23 @@
     "src": "s14",
     "quote": "소급과세의 문제와는 아무런 관련이 없고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s14",
      "quote": "위 조사지침 제12조의3에 근거하여 위법한 당초의 개별지가결정을 취소하고 새로운 개별지가를 결정한 것",
      "prop": "w.ruleKind = .valuationCorrection",
-     "note": "당초 결정의 잘못(비준치를 잘못 적용)은 s12에 있다."
+     "note": "당초 결정에 잘못이 있어 이를 바로잡은 것인지는 s15·s16이 더 심리하라고 했다. 그래서 인정사실로 받지 않는다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "correction_not_retro"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_kind w (by simp [hf.f1])",
+   "proof": "exact no_retro_of_kind w (by simp [ha.a1])",
    "model": "ruleKind := .valuationCorrection",
    "same_case_doctrine": [
     "correction_not_retro"

@@ -216,6 +216,8 @@ structure World where
   giverKin : Bool := false
   /-- 상장되지 않은 법인이다. -/
   unlisted : Bool := false
+  /-- 장외등록법인(구 영 제53조 제1항)이다. 규칙은 이것이 아니라고 정하지 않고 목표에 남긴다. -/
+  otcRegistered : Option Bool := none
   /-- 이익을 얻은 주주와 그 친족이 가진 주식 수의 합계. -/
   groupShares : Option Nat := none
   /-- 그 밖의 주주(특수관계로 묶이는 무리가 있으면 그 합계) 가운데 가장 많은 주식 수. -/
@@ -391,7 +393,8 @@ def ListingOriginOk (w : World) : Prop :=
 5년 이내에 상장(제41조의5는 상장법인과의 합병)되었다. 증여받은 재산으로 인수한 유상신주도 같다
 (2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). 제6780호 판의 제41조의5는 기간이 3년이었고(제7010호부터 5년),
 2003년 취득분의 3년 제한은 합병 상장(제41조의5)에만 둔다. 직접 상장(제41조의3)은 처음부터 5년이다.
-상장 종류를 모르면 2003년 취득분의 3년 뒤 상장은 어느 쪽도 증명되지 않는다. [법리 new_share_included]
+상장 종류를 모르면 2003년 취득분의 3년 뒤 상장은 어느 쪽도 증명되지 않는다. 취득한 주식에 기초한 신주가 드는 것은
+[법리 new_share_included], 증여받은 재산으로 인수한 신주가 드는 것은 [법리 gift_funded_new_share]이다.
 최대주주등의 자녀는 영 제31조의6 제1항·제19조 제2항 제1호의 친족이어서 특수관계에 있는 자다(`giverKin`).
 이익이 기준 금액(영 제31조의6 제3항) 이상인지는 말하지 않는다. -/
 def ListingNewShare (w : World) : Prop :=
@@ -419,13 +422,14 @@ theorem not_underwriterRoute_of {w : World} (h : w.acquiredFromIssuer = some fal
 
 /-- 특정법인 과세의 바깥(구 법 제41조 제1항, 영 제31조 제1항·제6항. 2004. 1. 1.~2013. 12. 31. 증여분): 휴업·폐업 법인이 아니고, 결손금이 없거나
 결손금이 1억원에 못 미친다. 이익은 결손금을 한도로 셈하고 1억원 이상이어야 하므로, 결손금이 1억원 미만이면 지분비율과 관계없이 과세대상에
-이르지 않는다. 결손금을 넘는 이익과 결손금이 없는 법인에서 얻은 이익을 과세하지 않는다는 한계는 [법리 limit_corp_gift]이다. -/
+이르지 않는다. 결손금을 넘는 이익과 결손금이 없는 법인에서 얻은 이익을 과세하지 않는다는 한계는 [법리 limit_corp_gift]이고, 1억원에 못 미치는 범위도 한계 밖이라는 것은
+[법리 limit_corp_threshold](2013두13266, 2013두15224. 같은 증여의 연작)이다. -/
 def OutsideSpecificCorp (w : World) : Prop :=
   ¬ w.suspended ∧ (∃ l, w.lossCap = some l ∧ l < 100000000) ∧ ∃ d, w.giftDate = some d ∧ 20040101 ≤ d ∧ d < 20140101
 
 /-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계. 개별 가액산정규정이 과세의 범위와 한계를 정한 거래에서 그 한계 밖의 이익은
 제2조 제3항으로도 과세할 수 없다[법리 complete_limit]. 한계를 정한 규정으로 네 가지를 적었다: 법인세를 부담한 법인에 대한 재산 증여(구 법 제41조,
-[법리 limit_corp_gift]), 특수관계 없는 자 사이의 금전 무상대여(제41조의4, [법리 loan_limit]), 전환사채등의 제40조 제1항 제2호 (다)목
+[법리 limit_corp_gift][법리 limit_corp_threshold]), 특수관계 없는 자 사이의 금전 무상대여(제41조의4, [법리 loan_limit]), 전환사채등의 제40조 제1항 제2호 (다)목
 [법리 limit_cb_da]과 (나)목[법리 limit_cb_na]. 뒤의 둘은 제4조 제1항 제6호로도 과세할 수 없다[법리 limit_item6]. 판결들이 붙인
 '별도의 규정이 있는 등의 특별한 사정'은 다른 과세규정이 있는 경우를 말하고, 그때는 `basis`가 그 규정이 된다. -/
 def GeneralClauseOk (w : World) : Prop :=
@@ -499,7 +503,7 @@ def DeemedByRelief (w : World) : Prop :=
     ∃ d, w.art41Before = some d ∧ d ≤ 20021218
 
 /-- 1998년 증여분의 채무면제에 의한 증여의제(구 법 제41조 제1항, 영 제31조. 영은 제15604호, 1997. 12. 31.~1998. 12. 31.)의 요건 전부:
-상장되지 않은 법인이고 증여일 전 2년 내의 사업연도부터 계속 결손금이 있으며(제1항 제1호), 지배주주등의 친족이 그 법인의 채무를 면제하고(제2항 제1호·제4항,
+상장되지 않은 법인(장외등록법인은 뺀다)이고 증여일 전 2년 내의 사업연도부터 계속 결손금이 있으며(제1항 제1호), 지배주주등의 친족이 그 법인의 채무를 면제하고(제2항 제1호·제4항,
 영 제19조 제2항 제1호), 1주당 가액이 늘었다(제5항. 전후 가액의 어느 쪽 셈법으로도 0보다 큰 증가분이 있다). 지배주주등은 친족 등과 합한 주식이 가장 많은 주주와
 그 특수관계자다(영 제13조 제5항 제1호). 이 판의 영에는 이익의 최저 금액이 없다. 조문은 이익을 '증여받은 것으로 본다'고 하고 증여의사나 증여세 회피 목적을
 요건으로 적지 않았다. 이익의 액수는 말하지 않는다. -/
@@ -507,7 +511,7 @@ def DebtReliefTaxed (w : World) : Prop :=
   w.basis = some .specificCorp ∧ w.unlisted = true ∧ w.continuousLoss = some true ∧ w.gaveToCorp = true ∧ w.giverKin = true ∧
     (∃ g o, w.groupShares = some g ∧ w.otherMaxShares = some o ∧ o < g) ∧
     (∃ a b, w.valueBefore = some a ∧ w.valueAfter = some b ∧ a < b ∧ 0 < b) ∧
-    ∃ d, w.giftDate = some d ∧ 19971231 ≤ d ∧ d < 19990101
+    (∃ d, w.giftDate = some d ∧ 19971231 ≤ d ∧ d < 19990101) ∧ w.otcRegistered ≠ some true
 
 /-- 증자 이익(법 제39조)을 셈하는 기준일은 주식대금 납입일이다. 영 제29조 제4항(제17828호, 2002. 12. 30.)의 문언이고, 그 전의 증자도 같다
 [법리 payment_date]. 그 전의 판결은 '특별한 사정이 없는 한', '원칙적으로'라고 했으므로 시행령이 기준일을 적기 전의 증자에는 그 사정(`exceptional`)이
@@ -624,6 +628,8 @@ example (w : World) (h : w.thirdPartyAllot = false) (h' : w.decree29Before = non
   rintro ⟨_, _, ⟨h1, _⟩ | ⟨_, d, h2, _⟩⟩
   · rw [h] at h1; cases h1
   · rw [h'] at h2; cases h2
+/-- 장외등록법인이면 이 규정의 특정법인이 아니다. -/
+example (w : World) (h : w.otcRegistered = some true) : ¬ DebtReliefTaxed w := fun h' => h'.2.2.2.2.2.2.2.2 h
 /-- 다른 주주가 더 많이 가지면 친족의 채무면제라도 지배주주등의 이익이 아니다. -/
 example (w : World) (h1 : w.groupShares = some 100) (h2 : w.otherMaxShares = some 200) : ¬ DebtReliefTaxed w := by
   rintro ⟨_, _, _, _, _, ⟨g, o, a, b, c⟩, _⟩; rw [h1] at a; rw [h2] at b; cases a; cases b; revert c; decide

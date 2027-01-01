@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s36] 원문: "증여세 과세의 한계를 벗어난 것으로서 위법"
 
-이 판결이 스스로 세운 법리로 증명함: complete_limit, gift_not_reorg, limit_corp_gift
+이 판결이 스스로 세운 법리로 증명함: complete_limit, gift_not_reorg, limit_corp_threshold
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/

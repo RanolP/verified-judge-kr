@@ -191,23 +191,24 @@
     "src": "s20",
     "quote": "비과세관행이 성립하였다고 볼 수 없다고 판단한 것은 옳고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
-     "src": "s9",
-     "quote": "피고들은 1999. 6. 8.부터 같은 해 7. 14.까지 사이에, 이 사건 회사의 수입으로 계상한 변리사업무 수입금액을 원고들의 사업수입으로 보아, 원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과(이하 ‘이 사건 처분’이라 한다)",
+     "name": "a1",
+     "src": "s20",
+     "quote": "피고들이 이 사건 처분시까지 원고들에게 종합소득세를 부과하지 아니하였다 하더라도",
      "prop": "w.practiceGrounds = [.nonTaxation]",
-     "note": "s20의 \"부과하지 아니하였다 하더라도\"는 가정문이라 부과 사실을 인용한다. 1994~1997년분을 1999년에 처음 부과했으므로 그때까지 과세하지 않았다."
+     "note": "과세하지 않은 것 말고 다른 사정이 없다는 것은 법원의 판단이다. 판결문에는 회사의 사업자등록신청을 받아 주고 법인세와 근로소득세를 납부받았다는 사정(s9, s16)도 있다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "omission_not_intent"
    ],
-   "note": "f1은 s9의 부과 사실(1994~1997년분을 1999년에 부과)을 인용한다.",
+   "note": "종전에는 부과 사실(s9)에서 내세운 사정이 과세누락뿐이라는 명제를 사실로 받았으나, 그 구절은 다른 사정이 없다고까지 말하지 않는다.",
    "status": "proved",
    "goal": "¬ PracticeBreach w",
-   "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
+   "proof": "exact no_practice_of_omission w (by simp [ha.a1])",
    "model": "practiceGrounds := [.nonTaxation]",
    "same_case_doctrine": [],
    "strength": {

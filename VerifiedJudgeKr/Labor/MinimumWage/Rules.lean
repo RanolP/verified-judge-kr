@@ -483,9 +483,9 @@ def HourPayable (w : World) : Prop :=
   w.hourKind = some .scheduled ∨ w.hourKind = some .weeklyHoliday ∨ w.hourKind = some .statutoryPaid
 
 /-- 그 시간은 최저임금액 이상의 임금을 지급해야 하는 시간이 아니다.
-[법리 beyond_not_payable] 1일 8시간·1주 40시간을 넘는 부분은 소정근로시간이 아니다(2023다223744, 2022다257238; 근로기준법 제2조 제1항
+[법리 beyond_not_payable] 1일 8시간·1주 40시간을 넘는 부분은 소정근로시간이 아니다(2023다223744, 2022다257238. 격일제도 같다, 2024다229794; 근로기준법 제2조 제1항
 제8호·제50조). 약정으로만 유급 처리한 시간([법리 contractual_paid_not] 2023다223744)과 소정근로일이 아닌 날의 근로시간
-([법리 extra_day_not] 2021다304779)도 같다. 판결들은 여기에 "특별한 사정이 없는 한"이라는 단서를 두므로 `w.special`이 없을 것을 요구한다.
+([법리 extra_day_not] 2021다304779)도 같다. 노사가 정한 만근일수를 월 소정근로일수로 보는 것은 [법리 full_days]다. 판결들은 여기에 "특별한 사정이 없는 한"이라는 단서를 두므로 `w.special`이 없을 것을 요구한다.
 근로자 사정 등으로 근로하지 않은 시간은 제6조 제6항에 따른다. -/
 def HourNotPayable (w : World) : Prop :=
   ((w.hourKind = some .beyondStatutory ∨ w.hourKind = some .contractualPaid ∨ w.hourKind = some .extraDay) ∧ ¬ w.special) ∨
@@ -570,9 +570,9 @@ def comparedPay (w : World) (gross cut unpaid : Nat) : Option Nat :=
   | none => none
 
 /-- 공제한 뒤의 급여로 비교대상 임금을 계산하되, 운송수입금을 내지 않아 생긴 공제액은 도로 더한다. 그런 공제액이 있었는지는
-정하지 않는다. -/
+정하지 않는다. 판결들은 운송수입금을 내지 않은 경우를 "등의 특별한 사정" 가운데 하나로 들므로(2017다242928 s36), 그 밖의 사정은 `w.special`로 뺀다. -/
 def CompareAfterDeduction (w : World) : Prop :=
-  ∀ gross cut unpaid, comparedPay w gross cut unpaid = some (gross - (cut - unpaid))
+  ¬ w.special ∧ ∀ gross cut unpaid, comparedPay w gross cut unpaid = some (gross - (cut - unpaid))
 
 /-- 공제하기 전의 급여로 비교대상 임금을 계산한다(2017다242928 s34의 원칙. 예외는 옮기지 않아 약한 목표다). -/
 def CompareBeforeDeduction (w : World) : Prop := ∀ gross cut unpaid, comparedPay w gross cut unpaid = some gross
@@ -918,7 +918,7 @@ example : ¬ (∀ w : World, w.waiver = some .advanceWaiver → WaiverVoid w) :=
 example : comparedPay { World.base with deduction := some .quotaShortfall } 1500000 500000 200000 = some 1200000 ∧
     comparedPay { World.base with deduction := some .other } 1500000 500000 200000 = some 1500000 := by decide
 example : ¬ CompareAfterDeduction { World.base with deduction := some .other } := by
-  intro h; exact absurd (h 1 1 0) (by simp [comparedPay])
+  intro h; exact absurd (h.2 1 1 0) (by simp [comparedPay])
 
 /-- 1일 8시간, 월 만근일 13일(2월 12일)이면 1년 155일이고 유급 주휴시간은 4.75시간이다. 주 5일이면 1일 소정근로시간과 같다. -/
 example : HolidayTimeIs { World.base with shiftMin := some 480, fullDays := some (13, 12) } 475 :=

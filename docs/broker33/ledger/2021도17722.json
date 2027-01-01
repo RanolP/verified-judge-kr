@@ -307,17 +307,20 @@
    "assessments": [],
    "model": "charge := some .bannedPaper\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming",
    "doctrines_used": [
-    "not_paper"
+    "not_paper",
+    "contract_paper"
    ],
    "status": "proved",
    "goal": "¬ Violation w",
    "proof": "simp [Violation, hf.f1, hf.f2]",
    "same_case_doctrine": [
+    "contract_paper",
     "not_paper"
    ],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "note": "[강도 검토] 원심이 유죄로 본 까닭은 분양계약서가 함께 넘어갔다는 것이다. 그래도 분양권의 매매라는 걸음은 이 판결에만 있다."
   }
  ]
 }

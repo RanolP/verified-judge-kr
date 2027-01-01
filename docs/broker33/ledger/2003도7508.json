@@ -118,18 +118,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "second_office"
+    "office_sufficient"
    ],
    "model": "charge := some .secondOffice\nsignShown := some true\nenclosed := some true\nfurnished := some true\nregistered := some true",
    "status": "proved",
    "goal": "Violation w",
    "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f5, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩",
    "same_case_doctrine": [
-    "second_office"
+    "office_sufficient"
    ],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "note": "[강도 검토] 2004도7264는 적어도 셋을 갖추어야 한다고만 한다. 셋을 갖추면 사무소라는 걸음은 이 판결뿐이어서 법리를 나눴다."
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s17] 원문: "취득당시의 실지거래가액이 확인되지 않는 이상 위 소득세법시행령 제170조 제4항 제3호를 적용할 수 없고 기준시가에 의하여 양도차익을 산정할 수 밖에 없으므로"
+
+**미증명** (circular): 신고 사유가 없다는 목표는 취득 증빙을 믿을 수 없다는 다툰 증거 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다(88누6559-1, 92누7887-3과 같다). 한쪽만 확인되지 않아도 안 된다는 걸음은 a1을 받을 때 이미 들어갔다. 양도일·거래 상대방이 없어 더 나아간 결론도 세울 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,14 +42,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "원심이 그 취득당시의 실지거래가액을 확인할 수 있는 신빙성 있는 증빙자료가 되지 못한다고 판단하였음은 정당하다" -/
   a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
-  intro h
-  have h2 := h.2
-  simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

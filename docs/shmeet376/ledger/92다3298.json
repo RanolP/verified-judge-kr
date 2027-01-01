@@ -115,13 +115,17 @@
      "prop": "w.removedByMeeting = some false"
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "removal_by_meeting"
+   ],
    "model": "removedByMeeting := some false",
-   "note": "사직서에 기한 해임발령이라는 해임의 방식(사실)을 주주총회 결의로 해임한 것이 아니라고 옮겼다. 제385조 제1항 단서는 앞 문장의 해임, 곧 주주총회 결의로 한 해임에만 적용되므로 단서의 배상책임(RemovalDamages)이 없다. s10이 말한 결론이 그것이다. 불법행위 책임, 소멸시효, 임금채권 해당 여부는 이 영역의 쟁점이 아니어서 넣지 않았다.",
+   "note": "사직서에 기한 해임발령이라는 해임의 방식(사실)을 주주총회 결의로 해임한 것이 아니라고 옮겼다. 제385조 제1항 단서는 앞 문장의 해임, 곧 주주총회 결의로 한 해임에만 적용되므로 단서의 배상책임(RemovalDamages)이 없다. s10이 말한 결론이 그것이다. 불법행위 책임, 소멸시효, 임금채권 해당 여부는 이 영역의 쟁점이 아니어서 넣지 않았다. (검토) 단서가 총회 결의로 한 해임에 한한다는 것은 조문의 풀이이고(2004다25123의 원심은 달리 보았다), 의원면직의 형식이면 적용되지 않는다는 말은 이 판결에만 있어 법리로 적었다.",
    "status": "proved",
    "goal": "¬ RemovalDamages w",
    "proof": "rintro ⟨⟨h, _⟩, _⟩\nsimp [hf.f1] at h",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "removal_by_meeting"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

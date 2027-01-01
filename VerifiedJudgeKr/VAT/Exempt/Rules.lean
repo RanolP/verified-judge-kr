@@ -628,7 +628,7 @@ def BrinedFoodExempt (w : World) : Prop :=
 
 /-! ## 시행령 제33조 제2항과 제1항: 금전 대여의 이자 -/
 
-/-- 준소비대차(민법 제605조)는 소비대차이므로, 금융업(시행령 제33조 제1항)을 하는 자가 받는 그 이자는 대출의 대가다. -/
+/-- [법리 quasiLoanFinance: 86누707] 외상 판매대금을 대여금으로 바꾸기로 한 준소비대차(민법 제605조)는 소비대차이므로, 금융업(시행령 제33조 제1항)을 하는 자가 받는 그 이자는 대출의 대가다. -/
 def QuasiLoanInterestExempt (w : World) : Prop :=
   w.activity = .quasiLoanInterest ∧ w.runsFinanceBusiness = true
 
@@ -669,7 +669,8 @@ def PaidConstruction (w : World) : Prop :=
 
 /-! ## 법 제12조 제1항: 토지의 공급 -/
 
-/-- 법 제12조 제1항 제12호의 '토지': 토지라는 재화의 공급. 시설을 지어 바치는 것은 건설용역이다. -/
+/-- 법 제12조 제1항 제12호의 '토지': 토지라는 재화의 공급. [법리 facilityNotLand: 90누7272] 시설을 지어 바치는 것은 건설업자가 아닌 자가
+도급을 주어 했어도 용역의 공급이라 토지의 공급이 아니다. -/
 def LandExempt (w : World) : Prop := w.activity = .landSupply
 
 /-! ## 법 제12조 제1항: 주택 임대 (시행령 제34조) -/

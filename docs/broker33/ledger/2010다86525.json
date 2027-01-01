@@ -109,13 +109,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "우연한 기회에 친구의 부탁으로 친구들 사이의 부동산중개를 한 차례 하게 된 것",
-     "prop": "w.pattern = some .casualOnce",
-     "note": "판단 문장(s12) 안의 사실 구절이다. 경위의 바탕이 된 원심 인정사실(친구의 부탁)은 f4가 인용한다"
-    },
-    {
      "name": "f2",
      "src": "s11",
      "quote": "중개사무소 개설등록을 하지 아니한 채",
@@ -135,16 +128,27 @@
      "note": "친구의 부탁으로 하게 된 일이라는 사실이다. 한 차례뿐이라는 것은 이 구절이 말하지 않으므로 f1에만 적는다. 증명에는 쓰이지 않는다"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "우연한 기회에 친구의 부탁으로 친구들 사이의 부동산중개를 한 차례 하게 된 것",
+     "prop": "w.pattern = some .casualOnce",
+     "note": "\"우연한 기회에\"는 업으로 했는지(반복할 의사가 있었는지, s9)라는 다툰 점을 대법원이 s11의 사실에서 평가한 말이어서 판단 전제로 받는다.",
+     "disputed": true
+    }
+   ],
    "goal": "¬ AgreementVoid w",
    "doctrines_used": [
+    "casual_not_business",
     "casual_once"
    ],
    "status": "proved",
    "model": "pattern := some .casualOnce\nregistered := some false\nlicensed := some false\nrequested := some true",
-   "proof": "exact not_agreementVoid_of_once w hf.f1",
-   "note": "업으로 했는지가 다투어졌다. 업이라는 평가가 아니라 횟수와 경위의 사실만 받았다.",
+   "proof": "exact not_agreementVoid_of_once w ha.a1",
+   "note": "업으로 했는지가 다투어졌다. 우연한 한 번의 중개라는 평가(s12)를 판단 전제로 받고, 업이 아니고 약정이 무효가 아니라는 결론은 규칙에서 끌어냈다.",
    "same_case_doctrine": [
+    "casual_not_business",
     "casual_once"
    ],
    "strength": {

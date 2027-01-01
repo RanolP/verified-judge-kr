@@ -52,7 +52,9 @@
   "NewTrust w ∧ ¬ NoAvoidance w",
   "¬ w.severed → Repeated w",
   "Deemed w ∧ NewTrust w",
-  "Deemed w ∧ OldReturnKeeps w"
+  "Deemed w ∧ OldReturnKeeps w",
+  "Unilateral w",
+  "Unilateral w ∧ ¬ OldTrust w"
  ],
  "conclusion_ko": {
   "deemed": "증여의제가 성립한다(과세 적법)",

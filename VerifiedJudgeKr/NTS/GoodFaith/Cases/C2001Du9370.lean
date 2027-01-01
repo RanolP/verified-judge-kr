@@ -28,20 +28,29 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "과세관청이 납세의무자에게 면세사업자등록증을 교부하고, 수년간 면세사업자로서 한 부가가치세 예정신고 및 확정신고를 받아들였다" -/
-  f1 : w.reliedActs = [.bizRegistration]
+  f1 : w.reliedActs = [.bizRegistration, .other]
 
-theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by
-  exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "원고가 상고이유에서 내세우는 사유를 보태어 보더라도 마찬가지이므로" -/
+  a1 : ¬ w.expressesView .other
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AuthorityBreach w := by
+  rintro ⟨⟨a, ha1, hm, hv⟩, _⟩
+  simp [hf.f1] at ha1
+  rcases ha1 with rfl | rfl
+  · cases hm
+  · exact ha.a1 hv
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reliedActs := [.bizRegistration] }
+    reliedActs := [.bizRegistration, .other] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

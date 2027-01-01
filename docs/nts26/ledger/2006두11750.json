@@ -868,47 +868,30 @@
      "src": "s20",
      "quote": "과점주주로서 제2차 납세의무자인 원고에 대한 이 사건 부과처분",
      "prop": "w.liable = .secondary"
-    },
-    {
-     "name": "f2",
-     "src": "b15",
-     "quote": "2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편, 같은 날 1차 부과처분과 동일한 사유로 원고 교회를 소외 회사의 1996년 귀속 법인세의 제2차 납세의무자로 지정하여 소외 회사의 위 체납세액을 부과·고지하는 이 사건 부과처분을 하였다",
-     "prop": "w.assessed = 20031202",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s20",
-      "quote": "원심이 적법하게 확정한 사실에 의하면"
-     }
-    },
-    {
-     "name": "f3",
-     "src": "b15",
-     "quote": "피고는 위 각 부과처분을 취소한 다음날인 2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편",
-     "prop": "∃ d0 d1 d2, w.mains = [⟨d0, d1, true⟩, ⟨20031202, d2, false⟩]",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s20",
-      "quote": "원심이 적법하게 확정한 사실에 의하면"
-     },
-     "note": "취소한 앞의 부과처분은 2001. 3. 2. 것이다(b12·b13). 그 날짜와 두 처분의 납부기한은 이 구절에 없어 d0·d1·d2로 열어 두었다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "이 사건 부과처분은 이 사건 제2차 납세의무가 성립한 날로부터 5년이 경과하기 전에 이루어진 사실",
+     "prop": "∃ m, standing w = some m ∧ w.assessed < secondaryFrom w m + 50000",
+     "note": "성립일이 언제인지는 판결문에 없다. 법원의 비교(성립일부터 5년이 지나기 전)를 그대로 받았다. 성립일부터 5년이라는 것은 규칙이 말한다.",
+     "disputed": false
+    }
+   ],
    "goal": "Within w",
    "doctrines_used": [
-    "secondary_liability",
-    "secondary_after_due",
-    "withdrawn_levy"
-   ],
-   "status": "proved",
-   "proof": "obtain ⟨d0, d1, d2, hm⟩ := hf.f3\nhave hst : standing w = some ⟨20031202, d2, false⟩ := by simp [standing, hm]\nrefine ⟨_, 5, .secondary _ hf.f1 hst, .secondary hf.f1, ?_⟩\nrw [hf.f2]\nexact Nat.lt_of_lt_of_le (secondaryFrom_after w ⟨20031202, d2, false⟩).1 (Nat.le_add_right _ _)",
-   "model": "liable := .secondary\nassessed := 20031202\nmains := [⟨20010302, 20010331, true⟩, ⟨20031202, 20031231, false⟩]",
-   "consistent_proof": "exact ⟨rfl, rfl, ⟨20010302, 20010331, 20031231, rfl⟩⟩",
-   "same_case_doctrine": [
-    "secondary_after_due",
     "secondary_liability"
    ],
-   "note": "'성립한 날로부터 5년이 경과하기 전에 이루어진 사실'(s20)은 법원의 비교라서 전제에서 빼고, 주된 부과처분과 이 사건 처분의 날짜(제1심이 인정하고 원심이 인용한 사실)에서 규칙으로 끌어냈다.",
+   "status": "proved",
+   "proof": "obtain ⟨m, hm, hlt⟩ := ha.a1\nexact ⟨_, 5, .secondary m hf.f1 hm, .secondary hf.f1, hlt⟩",
+   "model": "liable := .secondary\nassessed := 20031202\nmains := [⟨20010302, 20010331, true⟩, ⟨20031202, 20031231, false⟩]",
+   "consistent_proof": "exact ⟨⟨rfl⟩, ⟨⟨⟨20031202, 20031231, false⟩, rfl, by decide⟩⟩⟩",
+   "same_case_doctrine": [
+    "secondary_liability"
+   ],
+   "note": "[강도 검토 2027-01] 주된 부과처분 둘과 이 처분의 날짜에서 끌어냈던 증명을 되돌리고 법원의 비교를 판단 전제로 받았다. 이 사건 처분은 주된 부과처분과 같은 날(2003. 12. 2.)이어서 그 납부기한 뒤에 성립한다는 규칙으로 세면 성립하기 전의 처분이 되고, 이미 성립한 뒤 5년 안이라고 한 법원의 말과 어긋난다. 1997. 1. 16.의 수시부과(b11)도 주된 부과처분 목록에서 빠져 있었다.",
    "strength": {
     "reviewed": "2027-01"
    }

@@ -27,8 +27,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 아파트는 국민주택기금의 자금을 지원받아 건설된 건설임대주택으로" -/
   f1 : w.publicBuilt = some true
-  /-- [s19] 원문: "2015. 11. 12. 피고와 사이에 분양대금을 9,900만 원으로 하여 이 사건 아파트에 관한 일반분양계약을 체결하였다" -/
-  f2 : w.basis = some (.dated 20151112)
+  /-- [s21] 원문: "구 임대주택법 제21조 제1항에 따라 우선분양전환권을 가지는 임차인에 해당하지 아니하므로" -/
+  f2 : w.basis = some (.cited .act2008)
   /-- [s17] 원문: "피고는 제3자에게 이 사건 아파트를 전대한 후 2014. 12. 3.에 비로소 이 사건 아파트에 주민등록을 하고 입주하는 등" -/
   f3 : w.resided = some false
   /-- [s17] 원문: "이 사건 아파트에 주민등록을 하고 입주하는 등" -/
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : Governs w .act2008 ∧ ¬ Homele
 def model : World :=
   { World.base with
     publicBuilt := some true
-    basis := some (.dated 20151112)
+    basis := some (.cited .act2008)
     resided := some false
     entityTenant := some false }
 

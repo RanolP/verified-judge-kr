@@ -85,8 +85,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "국유재산법 제51조",
+     "src": "s8",
+     "quote": "변상금 및 그 기준이 되는 사용료의 산정을 위한 국유재산가액의 평가",
      "prop": "w.regime = .state"
     },
     {

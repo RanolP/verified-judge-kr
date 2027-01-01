@@ -156,17 +156,23 @@
      "quote": "80억 80,326,326원의 상속세를 일괄 부과한 납세고지절차상의 위법이 있다고 하여 그 처분의 취소를 구하고",
      "prop": "w.claimed = some 8080326326",
      "name": "f4"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "원고 2는 7억 81,943,838원",
+     "prop": "w.noticeShare = some 781943838"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "total_on_slip"
    ],
-   "model": "act := some (.determination .first)\nnoticeTotal := some 8080326326\nshareSchedule := some true\nclaimed := some 8080326326",
+   "model": "act := some (.determination .first)\nnoticeTotal := some 8080326326\nshareSchedule := some true\nclaimed := some 8080326326\nnoticeShare := some 781943838",
    "status": "proved",
-   "goal": "Barred w",
-   "proof": "exact .totalOnSlip 8080326326 hf.f1 hf.f2 hf.f3 hf.f4",
-   "note": "상고이유가 아니라 직권 판단이다. s8은 93누10316 전합을 따른다. f1·f4는 원고가 무엇의 취소를 얼마만큼 구하는지만 옮긴다(일괄 부과가 있었다는 것은 원고의 말이고 법원은 그 처분이 없다고 했다).",
+   "goal": "ExcessOverShareBarred w",
+   "proof": "exact ⟨hf.f1, hf.f3, 8080326326, 781943838, hf.f2, hf.f4, hf.f5, by decide⟩",
+   "note": "상고이유가 아니라 직권 판단이다. s8은 93누10316 전합을 따른다. f1·f4는 원고가 무엇의 취소를 얼마만큼 구하는지만 옮긴다(일괄 부과가 있었다는 것은 원고의 말이고 법원은 그 처분이 없다고 했다). 법원이 존재하지 않는다고 한 것은 명세서의 각 세액을 뺀 나머지 부분이므로 그 부분만 목표로 한다. 명세서의 세액은 원고 2의 것을 적었고 다른 원고도 총세액보다 적다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"

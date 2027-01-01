@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 그 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다
 [s19] 원문: "산업별·직종별·지역별 단위노동조합이 가지는 고유한 단체교섭권이나 단체협약 체결권이 제한된다고 할 수는 없다"
 
-이 판결이 스스로 세운 법리로 증명함: extension_no_limit, industrial_not_plural
+이 판결이 스스로 세운 법리로 증명함: before_single_channel, extension_no_limit, industrial_not_plural
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

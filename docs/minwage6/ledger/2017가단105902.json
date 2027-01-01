@@ -596,7 +596,8 @@
      "name": "f4",
      "src": "s14",
      "quote": "2014. 4. ~ 2015. 3.",
-     "prop": "w.workFrom = some 20140401"
+     "prop": "∃ d : Nat, w.workFrom = some d ∧ 20140401 ≤ d",
+     "note": "차종별 운행 표에서 가장 이른 달이 2014. 4.이다. 미달액을 구한 기간은 2014. 4. 11.(원고 2는 2014. 8.)부터다(s46). 날짜는 못박지 않고 그 뒤라는 것만 옮겼다."
     },
     {
      "name": "f5",
@@ -612,9 +613,9 @@
     "fare_is_output"
    ],
    "status": "proved",
-   "proof": "have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩\nexact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩",
-   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140401\nemployed := some true",
-   "note": "s14 표의 가장 이른 달이 2014. 4.이어서 그 달 1일을 첫날로 적었다. 추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82). (2027-01) 결론 문장의 연차수당은 이 쟁점이 아니다.",
+   "proof": "obtain ⟨d, hd, hb⟩ := hf.f4\nhave hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩\nexact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140411\nemployed := some true",
+   "note": "추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82). (2027-01) 결론 문장의 연차수당은 이 쟁점이 아니다. (검토) 첫날을 2014. 4. 1.로 못박은 것을 고쳤다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",
@@ -655,7 +656,8 @@
       "promulgation": "12325"
      }
     ]
-   }
+   },
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩, rfl⟩"
   }
  ]
 }

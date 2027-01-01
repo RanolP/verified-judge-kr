@@ -252,15 +252,17 @@
    ],
    "goal": "ReducedThroughout w",
    "doctrines_used": [
-    "installments_after_2010"
+    "installments_after_2010",
+    "pension_cut_equal"
    ],
    "status": "proved",
    "proof": "refine reducedThroughout_new w hf.f3 (Or.inr (Or.inl ⟨hf.f2, hf.f1⟩)) hf.f6 hf.f8 hf.f4 (by decide) (by decide) (Or.inl hf.f5) ?_\nrefine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, ?_⟩, Or.inr (Or.inr ⟨Or.inl ⟨hf.f2, hf.f1⟩, Or.inl hf.f10⟩)⟩\nintro _ h\nsimp [ExemptNegligence] at h",
    "model": "scheme := some .school\npart := some .whole\nreason := some .sentence\ndueFrom := some 201001\ndueTo := some .onward\npay := some .pension\npenalty := some .imprisonment\nfinalOn := some 20090312\ncrimes := some [⟨.inService, .intent, false⟩]\nschoolRole := some .teacher",
    "same_case_doctrine": [
-    "installments_after_2010"
+    "installments_after_2010",
+    "pension_cut_equal"
    ],
-   "note": "평등·소급입법 위반 여부(s14)는 규칙에 없다. 재직 중 범행은 재직 중 동료교사에 대한 범행으로 선고받았다는 s11에서 읽었다. 퇴직수당은 이 쟁점에 넣지 않았다.",
+   "note": "평등 위반이 아니라는 판단(s14, s15)은 이 판결에만 있어 법리 `pension_cut_equal`로 적었다. 재직 중 범행은 재직 중 동료교사에 대한 범행으로 선고받았다는 s11에서 읽었다. 퇴직수당은 이 쟁점에 넣지 않았다.",
    "strength": {
     "reviewed": "2027-01"
    }

@@ -113,7 +113,8 @@
     "quote": "인터넷 링크와 유사하게"
    },
    "strength": {
-    "reviewed": "2027-01"
+    "reviewed": "2027-01",
+    "goal_matches": "s9·s10이 판단한 것은 앱의 연결이 복제·전시·2차적저작물 작성이 아니라는 것뿐이고 규칙(`NoUse.appLink`)이 셋을 다 말한다. 방조는 판단하지 않았다."
    },
    "same_case_doctrine": [
     "app_link",

@@ -30,7 +30,9 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "기준 운송수입금’이라 한다)에 미치지 못하는 운송수입금을 입금하였을 때는 그 차액만큼 ‘가불금’이라는 명목으로 급여에서 공제" -/
   f1 : w.deduction = some .quotaShortfall
 
-theorem holding (w : World) (hf : Findings w) : CompareAfterDeduction w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → CompareAfterDeduction w := by
+  intro hs
+  refine ⟨hs, ?_⟩
   intro gross cut unpaid
   simp [comparedPay, hf.f1]
 

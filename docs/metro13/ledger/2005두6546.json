@@ -301,27 +301,28 @@
      "quote": "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고",
      "prop": "w.moved = some false",
      "note": "1999. 1. 5.에 본점 소재지는 부천시였고 2003. 3. 7.까지 그대로였다. \"전입되었다고 단정하기에 부족하다\"는 판단 구절에서 옮기지 않았다."
-    },
-    {
-     "name": "f8",
-     "src": "s16",
-     "quote": "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고, 2002. 9.분까지 그에 대한 임대료를 지급하여 왔으며, 부천시 오정구 원종동 372를 사업장으로 하여 각종 부가가치세, 법인세, 근로소득세 등을 납부하여 온 사실",
-     "prop": "w.oldHqKept = some true"
     }
    ],
-   "assessments": [],
-   "goal": "¬ Heavy w",
-   "doctrines_used": [
-    "hq_move_requires_closing"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "업무의 상당 부분이 서울지점에서 수행되었을 것으로 보인다는 사정만으로는 원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다",
+     "prop": "¬ w.deFactoMove",
+     "note": "피고는 실질적 전입을 주장했고 법원은 이를 인정하지 않았다.",
+     "disputed": true
+    }
    ],
-   "status": "proved",
-   "note": "피고는 1999. 1. 5.에 본점이 서울지점 자리로 실질적으로 옮겨 왔다고 보았다. 종전 본점 사무실을 그 뒤 4년 넘게 임차해 사업장으로 썼다는 인정사실에서, 종전 본점을 폐쇄하고 옮긴 경우라야 한다는 법리로 전입이 아님을 끌어낸다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, hm⟩\nrcases hm with hm | hm\n· rw [hf.f5] at hm\n  cases hm\n· simp [hf.f8] at hm",
-   "model": "lawBefore := some 6842\neventKind := .relocation\nmoved := some false\noldHqKept := some true",
+   "doctrines_used": [],
+   "status": "unproved",
+   "note": "피고는 1999. 1. 5.에 본점이 서울지점 자리로 실질적으로 옮겨 왔다고 보았다. 종전 본점 사무실을 2003. 3. 7.까지 임차하고 그곳을 사업장으로 세금을 냈다는 인정사실이 있으나 법원은 여러 사정을 함께 보고 전입을 인정하지 않았다.",
+   "model": "lawBefore := some 6842\neventKind := .relocation\nmoved := some false",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(본점이 실질적으로 서울로 옮겨 왔는가)에 대한 판단을 그대로 전제로 받아야만 전입에 따른 중과가 아니라는 결론이 나온다. 종전 본점 사무실을 계속 임차해 사업장으로 썼다는 사실(s16)만으로 전입이 아니라고 하는 법리는 없다. 2006두2503은 종전 본점에 총무부와 직원 21명이 남아 있어도 실질적 전입이라고 했고, 98두11786의 폐쇄 요건은 지점 설치가 형식일 뿐인 본점 이전에 관한 것이다."
   },
   {
    "id": "2005두6546-3",

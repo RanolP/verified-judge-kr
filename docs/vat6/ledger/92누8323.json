@@ -83,7 +83,7 @@
    "old_expect": "supply",
    "old_note": "원심은 건물 양도가 일시적·우발적 공급이 아니고 폐업 후 잔존재화 자가공급으로 의제할 수도 없어 과세대상이 아니라고 하였다. 대법원은 사업자가 사업폐지 목적으로 계약상 원인에 의해 재화를 공급한 이상 그 목적이 청산·정리이든 과세대상이라 하여 원심을 파기환송하였다. 판결문에 신축일과 매도일이 모두 1990.2.15.로 적혀 있어 날짜가 불명확하므로 even",
    "goal": "Supplied w ∧ CausedBeforeClosure w",
-   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩",
+   "proof": "obtain ⟨d, hd, hb⟩ := hf.f7\nexact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, d, hf.f6, hd, Nat.le_trans (by decide) hb⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s8",
@@ -130,8 +130,8 @@
      "name": "f7",
      "src": "s7",
      "quote": "사실상 1990.3.5.경의 폐업과 동시에 건물을 양도한 것이어서",
-     "prop": "w.closedOn = some 19900305",
-     "note": "원심이 본 사실상의 폐업일이다. 대법원도 양도로 비로소 임대사업을 폐지했다고 받았다(s8)"
+     "prop": "∃ d : Nat, w.closedOn = some d ∧ 19900301 ≤ d",
+     "note": "원심이 본 사실상의 폐업일이다. '3. 5.경'이라 날짜를 못박지 않고 그 달이거나 그 뒤라는 것만 옮겼다(폐업신고는 8. 27.). 대법원도 양도로 비로소 임대사업을 폐지했다고 받았다(s8)"
     }
    ],
    "assessments": [],
@@ -157,7 +157,8 @@
     "business_asset_disposal",
     "cause_before_closure"
    ],
-   "note": "판결문에는 신축일과 매도일이 모두 1990. 2. 15.로 적혀 있다. 대금을 같은 해 2. 28.까지 받기로 했고 3. 5.에 이전등기와 명도를 했으므로 매도일은 맞고 신축일이 잘못 적힌 것으로 읽었다."
+   "note": "판결문에는 신축일과 매도일이 모두 1990. 2. 15.로 적혀 있다. 대금을 같은 해 2. 28.까지 받기로 했고 3. 5.에 이전등기와 명도를 했으므로 매도일은 맞고 신축일이 잘못 적힌 것으로 읽었다.",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨19900305, rfl, by decide⟩⟩"
   }
  ]
 }

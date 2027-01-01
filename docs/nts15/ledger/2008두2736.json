@@ -388,7 +388,7 @@
     "not_retroactive",
     "transfer_event"
    ],
-   "note": "효력일은 거주요건을 처음 둔 2002. 10. 1. 개정의 날짜다.",
+   "note": "효력일은 거주요건을 처음 둔 2002. 10. 1. 개정의 날짜다. s12가 수긍한 원심의 조치에는 거주요건이 평등권을 침해하지 않는다는 판단도 들어 있으나 목표는 소급과세가 아니라는 것만 말한다.",
    "status": "proved",
    "goal": "¬ RetroBreach w",
    "proof": "exact no_retro_of_dates w 20051229 20021001 (by simp [completion, Tax.kind, hf.f1, hf.f2]) hf.f3 (by decide)",
@@ -397,8 +397,7 @@
     "not_retroactive"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "이 쟁점은 상고이유 제1점 가운데 조세법령불소급 부분(s9, s11 앞부분)이고 s12가 수긍한 결론은 그 원칙에 반하지 않는다는 것이다. 같은 문장의 평등권 부분은 이 영역의 원칙이 아니며 목표가 말하지 않는다"
+    "reviewed": "2027-01"
    }
   }
  ]

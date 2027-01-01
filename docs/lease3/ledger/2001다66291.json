@@ -178,12 +178,6 @@
      "prop": "w.rivalDate = some 19960429"
     },
     {
-     "name": "f5",
-     "src": "s8",
-     "quote": "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로",
-     "prop": "∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x"
-    },
-    {
      "name": "f6",
      "src": "s8",
      "quote": "피고 1은 1996. 4. 23., 피고 2는 1996. 4. 26. 각 이 사건 주택에 전입신고를 마치기는 하였지만",
@@ -205,12 +199,21 @@
    "goal": "¬ Priority w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := hf.f5\nexact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4\n  (not_effective_of_delivered_late w 19960429 x hx hle)",
+   "proof": "obtain ⟨x, hx, hle⟩ := ha.a1\nexact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4\n  (not_effective_of_delivered_late w 19960429 x hx hle)",
    "model": "rival := .secured\nrivalDate := some 19960429\ndelivered := some 19960429\nregistered := some 19960423\ndeposit := some 65000000",
-   "consistent_proof": "refine ⟨rfl, rfl, rfl, rfl, ⟨19960429, rfl, Nat.le_refl _⟩, rfl, rfl, rfl⟩",
-   "note": "피고 1의 전입신고일은 근저당권설정등기일(1996. 4. 29.)보다 앞서지만, 원심이 인도 시기를 '적어도 1996. 4. 29. 이후'로 인정했고 대법원이 그 사실인정을 수긍했다. 인도가 근저당권 취득일 이후이므로 제3조 제1항의 효력이 그 전에 생기지 않아 근저당권자보다 우선하지 못한다. 법원의 결론은 '대지 부분에 관하여' 원고가 선순위라는 것이고, 건물 부분(1996. 7. 30. 준공)의 순위와 확정일자는 판결문에 없다. 여기의 상대방 권리는 1996. 4. 29.자 근저당권이다. 옛 추출의 beforeSenior = false는 f4·f5에서 끌어냈다. s8은 원심의 인정·판단을 소개하고 대법원이 정당하다고 한 문장이다. [강도 점검 2027-01] \"적어도 1996. 4. 29. 이후 인도\"는 채증법칙 위반으로 다투었으나 대법원이 원심의 사실인정을 정당하다고 했다(s8). 결론도 근저당권자가 선순위라는 것이어서 목표와 범위가 같다.",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨19960429, rfl, Nat.le_refl _⟩⟩⟩",
+   "note": "피고 1의 전입신고일은 근저당권설정등기일(1996. 4. 29.)보다 앞서지만, 원심이 인도 시기를 '적어도 1996. 4. 29. 이후'로 인정했고 대법원이 그 사실인정을 수긍했다. 인도가 근저당권 취득일 이후이므로 제3조 제1항의 효력이 그 전에 생기지 않아 근저당권자보다 우선하지 못한다. 법원의 결론은 '대지 부분에 관하여' 원고가 선순위라는 것이고, 건물 부분(1996. 7. 30. 준공)의 순위와 확정일자는 판결문에 없다. 여기의 상대방 권리는 1996. 4. 29.자 근저당권이다. 옛 추출의 beforeSenior = false는 f4·f5에서 끌어냈다. s8은 원심의 인정·판단을 소개하고 대법원이 정당하다고 한 문장이다. [강도 검토 2027-01] \"적어도 1996. 4. 29. 이후 인도받은 것으로 봄이 상당하다\"는 날짜를 인정한 것이 아니라 여러 점을 들어 근저당권등기일과의 선후를 판단한 것이고, 이 쟁점에서 다툰 바로 그 점이다. 인정사실에서 판단 전제로 옮겼다(2017다212194와 같은 처리).",
    "same_case_doctrine": [],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로",
+     "prop": "∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x",
+     "note": "신축중이던 건물 상태, 보증금을 다 냈다는 증거가 없다는 점 등을 종합한 원심 판단이고 대법원이 정당하다고 했다. 채증법칙 위반으로 다투었다.",
+     "disputed": true
+    }
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -267,12 +270,6 @@
      "prop": "w.rivalDate = some 19960429"
     },
     {
-     "name": "f5",
-     "src": "s8",
-     "quote": "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로",
-     "prop": "∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x"
-    },
-    {
      "name": "f6",
      "src": "s8",
      "quote": "피고 1은 1996. 4. 23., 피고 2는 1996. 4. 26. 각 이 사건 주택에 전입신고를 마치기는 하였지만",
@@ -294,12 +291,21 @@
    "goal": "¬ Priority w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := hf.f5\nexact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4\n  (not_effective_of_delivered_late w 19960429 x hx hle)",
+   "proof": "obtain ⟨x, hx, hle⟩ := ha.a1\nexact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4\n  (not_effective_of_delivered_late w 19960429 x hx hle)",
    "model": "rival := .secured\nrivalDate := some 19960429\ndelivered := some 19960429\nregistered := some 19960426\ndeposit := some 70000000",
-   "consistent_proof": "refine ⟨rfl, rfl, rfl, rfl, ⟨19960429, rfl, Nat.le_refl _⟩, rfl, rfl, rfl⟩",
-   "note": "피고 2의 전입신고일은 근저당권설정등기일(1996. 4. 29.)보다 앞서지만, 원심이 인도 시기를 '적어도 1996. 4. 29. 이후'로 인정했고 대법원이 그 사실인정을 수긍했다. 인도가 근저당권 취득일 이후이므로 제3조 제1항의 효력이 그 전에 생기지 않아 근저당권자보다 우선하지 못한다. 법원의 결론은 '대지 부분에 관하여' 원고가 선순위라는 것이고, 건물 부분(1996. 7. 30. 준공)의 순위와 확정일자는 판결문에 없다. 여기의 상대방 권리는 1996. 4. 29.자 근저당권이다. 옛 추출의 beforeSenior = false는 f4·f5에서 끌어냈다. s8은 원심의 인정·판단을 소개하고 대법원이 정당하다고 한 문장이다. [강도 점검 2027-01] \"적어도 1996. 4. 29. 이후 인도\"는 채증법칙 위반으로 다투었으나 대법원이 원심의 사실인정을 정당하다고 했다(s8). 결론도 근저당권자가 선순위라는 것이어서 목표와 범위가 같다.",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨19960429, rfl, Nat.le_refl _⟩⟩⟩",
+   "note": "피고 2의 전입신고일은 근저당권설정등기일(1996. 4. 29.)보다 앞서지만, 원심이 인도 시기를 '적어도 1996. 4. 29. 이후'로 인정했고 대법원이 그 사실인정을 수긍했다. 인도가 근저당권 취득일 이후이므로 제3조 제1항의 효력이 그 전에 생기지 않아 근저당권자보다 우선하지 못한다. 법원의 결론은 '대지 부분에 관하여' 원고가 선순위라는 것이고, 건물 부분(1996. 7. 30. 준공)의 순위와 확정일자는 판결문에 없다. 여기의 상대방 권리는 1996. 4. 29.자 근저당권이다. 옛 추출의 beforeSenior = false는 f4·f5에서 끌어냈다. s8은 원심의 인정·판단을 소개하고 대법원이 정당하다고 한 문장이다. [강도 검토 2027-01] \"적어도 1996. 4. 29. 이후 인도받은 것으로 봄이 상당하다\"는 날짜를 인정한 것이 아니라 여러 점을 들어 근저당권등기일과의 선후를 판단한 것이고, 이 쟁점에서 다툰 바로 그 점이다. 인정사실에서 판단 전제로 옮겼다(2017다212194와 같은 처리).",
    "same_case_doctrine": [],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로",
+     "prop": "∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x",
+     "note": "신축중이던 건물 상태, 보증금을 다 냈다는 증거가 없다는 점 등을 종합한 원심 판단이고 대법원이 정당하다고 했다. 채증법칙 위반으로 다투었다.",
+     "disputed": true
+    }
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

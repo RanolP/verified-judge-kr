@@ -42,7 +42,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Priority w := by
   refine not_priority_of_barred w (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19951216, hf.f5, ?_⟩)))))
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19960126, 19960227, hf.f6, hf.f7, by decide, by decide⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19960126, 19960227, hf.f6, hf.f7, by decide, by decide, fun h => by simp [hf.f4] at h⟩)))
 
 #assert_no_extra_axioms holding
 

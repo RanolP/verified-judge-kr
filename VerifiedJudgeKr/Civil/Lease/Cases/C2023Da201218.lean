@@ -58,7 +58,7 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RescissionSafe w ∧ OppRequisites w := by
   obtain ⟨x, hx, hxb⟩ := hf.f5
   obtain ⟨r, hr, hrb⟩ := hf.f11
-  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr (Or.inl ha.a1), r, hr, effective_intro w r x 20180302 hx hf.f6 (by omega) (by omega)⟩,
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ha.a1, r, hr, effective_intro w r x 20180302 hx hf.f6 (by omega) (by omega)⟩,
     ⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide), Or.inr (Or.inr (by decide)), fun _ p hp => Nat.le_trans (by decide) (hf.f10 p hp)⟩
 
 #assert_no_extra_axioms holding

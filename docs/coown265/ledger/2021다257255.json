@@ -270,13 +270,12 @@
    "status": "proved",
    "proof": "intro h\nexact ⟨hf.f2, hf.f1, hf.f5, h, 1, 2, 3300000, hf.f3, hf.f4, by decide, by decide⟩",
    "model": "solo := some .money\nclaimantCoOwner := some true\nclaimantShare := some (.frac 1 2)\nmonthlyGain := some 3300000\nclaimsForOthers := some false",
-   "note": "원고가 혼자 한 청구 가운데 금전 청구 부분만 옮겼다. 다툰 점(불가분채권인지)은 전제로 받지 않고 법리로 끌어냈다.",
+   "note": "원고가 혼자 한 청구 가운데 금전 청구 부분만 옮겼다. 다툰 점(불가분채권인지)은 전제로 받지 않고 법리로 끌어냈다. 약한 목표로 센다. 목표 앞의 가정은 의사표시로 불가분채권이 된 경우가 아니라는 것인데, 원심은 차임 수령의 위임 등을 들어 불가분채권이라고 보았고 이 법원은 그 점을 판단했다(s25, s26, s30).",
    "same_case_doctrine": [
     "money_divided"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s28의 결론은 월 1,650,000원만큼만 반환을 청구할 수 있다는 것이고 목표도 같다. 원심이 든 사정(차임 수령의 위임, 부부 사이)은 나눌 수 없는 채권이 되는 사유가 아니라고 물리쳤고(s26, s29, s30), 목표 앞의 가정인 나누지 않기로 한 의사표시는 주장도 판단도 없다."
+    "reviewed": "2027-01"
    }
   }
  ]

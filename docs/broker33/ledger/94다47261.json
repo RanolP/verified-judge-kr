@@ -240,10 +240,12 @@
    "assessments": [],
    "doctrines_used": [
     "guarantee_659",
-    "pool_is_guarantee"
+    "pool_is_guarantee",
+    "pool_659"
    ],
    "same_case_doctrine": [
     "guarantee_659",
+    "pool_659",
     "pool_is_guarantee"
    ],
    "goal": "¬ IntentDefense w",

@@ -70,7 +70,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: temp_use_decree_valid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "부과종료시점이 그 사용검사일인 1994. 1. 24.이라고" -/
   f1 : w.assumedEnd = some .approval
@@ -80,13 +80,16 @@ structure Findings (w : World) : Prop where
   f3 : w.tempUseEarlier = some false
   /-- [s9] 원문: "개발이익환수에관한법률(1993. 6. 11. 법률 제4563호로 개정된 법률" -/
   f4 : w.oldActApplied = some false
-  /-- [s10] 원문: "건축법상의 건축허가를 받아 창고를 건축하면서 이 사건 토지의 형질을 변경하여" -/
-  f5 : w.works = some .landAndBuilding
 
-theorem holding (w : World) (hf : Findings w) : ApprovalEnd w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s13] 원문: "'토지의 개발과 건축물의 건축을 함께 행하는 개발사업'에 해당한다고 할 것이므로" -/
+  a1 : w.works = some .landAndBuilding
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ApprovalEnd w := by
   have ho : ¬ OldAct w := by simp [OldAct, hf.f2, hf.f4]
   refine ⟨hf.f1, fun e => ?_⟩
-  cases e <;> simp [EndsEarlyBy, ho, hf.f3, hf.f5]
+  cases e <;> simp [EndsEarlyBy, ho, hf.f3, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -99,8 +102,8 @@ def model : World :=
     oldActApplied := some false
     works := some .landAndBuilding }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

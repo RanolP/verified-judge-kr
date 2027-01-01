@@ -98,27 +98,31 @@
      "src": "s9",
      "quote": "이 사건 납세고지서(갑 제1호증)에는 과세되는 법인세 및 농특세",
      "prop": "w.tax = some .agricultural"
-    },
-    {
-     "name": "f2",
-     "src": "s9",
-     "quote": "위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고",
-     "prop": ".basis ∈ w.missing"
     }
    ],
    "status": "proved",
    "goal": "NoCure w → Unlawful w",
-   "proof": "intro h\nexact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl hf.f2, h .basis⟩",
+   "proof": "intro h\nexact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl ha.a1, h .basis⟩",
    "model": "tax := some .agricultural\nmissing := [.basis]",
    "doctrines_used": [
     "omission_unlawful"
    ],
    "same_case_doctrine": [],
-   "note": "농특세의 과세표준·산출세액·합산내역이 고지서에 없다는 사실(s9)은 국세징수법 제9조가 요구하는 세액의 산출근거가 빠진 것이다(s10도 산출근거를 알 수 없다는 것을 이유로 든다. 법인세와 특별부가세를 합친 산출근거란은 있었으나 농특세의 것은 아니다, 사람이 다시 볼 점). 그래서 농특세의 과세단위가 둘이라는 법원의 성격 판단(s8)은 전제로 받지 않는다. 농특세법시행령 제7조 제2항 위반이라는 이유는 쓰지 않았다. 고지서의 흠이 있으면 과세처분이 위법하다는 데까지 증명한다. 흠을 메울 사정이 없다는 말은 판결에 없어 목표의 가정으로 드러냈다.",
+   "note": "농특세의 과세표준·산출세액·합산내역이 고지서에 없다는 사실(s9)을 세액의 산출근거가 빠진 것이라고 본 것은 법원의 평가(s10)라 판단 전제로 받는다(합친 산출근거란은 있었다). 농특세의 과세단위가 둘이라는 성격 판단(s8)과 농특세법시행령 제7조 제2항 위반이라는 이유는 쓰지 않았다. 흠을 메울 사정이 없다는 말은 판결에 없어 목표의 가정으로 드러냈다.",
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "결론 문장(s10)은 기재 누락 때문에 농특세부과처분이 위법하다는 것이다. 목표 앞의 가정(흠을 메울 사정이 없다)은 법리의 유보를 드러낸 것이고, 이 판결문에는 사전 서면이나 보완 통지로 치유되었다는 주장도 판단도 없다."
-   }
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "위 각 농특세의 세액 및 과세표준 등 그 세액의 산출근거를 도저히 알 수도 없으므로",
+     "prop": ".basis ∈ w.missing",
+     "disputed": true,
+     "note": "고지서에는 법인세와 특별부가세를 합친 '세액산출근거'란이 있었다(s9). 그 기재로는 농특세의 산출근거를 적은 것이 아니라고 본 것은 법원의 평가다."
+    }
+   ]
   }
  ]
 }

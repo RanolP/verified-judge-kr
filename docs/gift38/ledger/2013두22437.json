@@ -459,10 +459,9 @@
    "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate\ngiftDate := some 20051202",
    "goal": "PaymentDateRight w",
    "proof": "exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inl ⟨_, Or.inl hf.f4, by decide⟩⟩⟩",
-   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다.",
+   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다. 법원이 말한 것은 신주가 저가로 발행되었는지를 판단하는 시가의 기준일(s14·s16)이고 목표는 이익을 셈하는 기준일이다. 둘을 잇는 걸음은 이 판결의 종합 해석(s14)에만 있어 약한 목표로 둔다.",
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s14~s16은 시가의 평가기준일이 주금납입일인지만 판단했다"
+    "reviewed": "2027-01"
    },
    "same_case_doctrine": [
     "payment_date"

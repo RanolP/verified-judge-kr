@@ -226,13 +226,14 @@
     "later_reading",
     "rising_open",
     "late_gap",
-    "slight_excess"
+    "slight_excess_other"
    ],
    "status": "proved",
    "proof": "exact fun h => not_bacAtLeast_of_both w 200 80 (.later 201) hf.f3\n  (fun p => p.1 ⟨⟨23, hf.f4, by decide⟩, ⟨35, hf.f5, by decide⟩, by decide, by decide⟩) (fun p => absurd p.1 (by decide)) h.2.2",
    "model": "actDate := some 20120708\noperation := some .drove\nbac := some (.withOther (.later 201) 80)\nsinceDrink := some 23\nsinceDrive := some 35",
    "same_case_doctrine": [
-    "later_reading"
+    "later_reading",
+    "slight_excess_other"
    ],
    "strength": {
     "reviewed": "2027-01"

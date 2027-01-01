@@ -23,7 +23,7 @@ namespace I1
 [s8] 원문: "증여를 은폐하여 증여세를 회피할 목적으로 한 것이라고 할 수 없을 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,15 +37,18 @@ structure Findings (w : World) : Prop where
   f5 : w.asset = .land
   /-- [s8] 원문: "원고 앞으로 지분소유권이전등기를 경료하는 한편" -/
   f6 : w.record = .landRegistry
-  /-- [s8] 원문: "위 토지의 매도인측에서 양도소득세 관계로 법인인 소외회사 명의로 소유권이전등기를 하여 줄 수 없다고 완강히 주장하고 있었을 뿐 아니라 농지인 위 토지에 관하여는 법률상 소외회사 명의로 소유권이전등기를 경유할 수 없는 것으로 잘못 알고 원고 등에게 명의신탁하여 원고 앞으로 지분소유권이전등기를 경료하는" -/
-  f7 : w.lentBecause = .transferorRefused
 
-theorem holding (w : World) (hf : Findings w) : Excepted w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "위 토지의 매도인측에서 양도소득세 관계로 법인인 소외회사 명의로 소유권이전등기를 하여 줄 수 없다고 완강히 주장하고 있었을 뿐 아니라 농지인 위 토지에 관하여는 법률상 소외회사 명의로 소유권이전등기를 경유할 수 없는 것으로 잘못 알고 원고 등에게 명의신탁하여 원고 앞으로 지분소유권이전등기를 경료하는" -/
+  a1 : w.lentBecause = .transferorRefused
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
   obtain ⟨d, hd, hge⟩ := hf.f3
   obtain ⟨d', hd', hlt⟩ := hf.f4
   rw [hd] at hd'
   cases hd'
-  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl hf.f7⟩)))
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)))
   · simp only [Has, hf.f1, hf.f2, hd]
     exact Or.inr (Nat.le_trans (by decide) hge)
   · simp only [Lacks, hf.f1, hd]
@@ -61,8 +64,8 @@ def model : World :=
     record := .landRegistry
     lentBecause := .transferorRefused }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, ⟨19820209, rfl, by decide⟩, ⟨19820209, rfl, by decide⟩, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  exact ⟨⟨rfl, rfl, ⟨19820209, rfl, by decide⟩, ⟨19820209, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

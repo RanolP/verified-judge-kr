@@ -100,7 +100,7 @@
    "status": "proved",
    "proof": "refine not_covered_of_done w ⟨Or.inr hf.f1, fun d hd => ?_⟩\nrw [hf.f2] at hd\ncases hd\ndecide",
    "model": "usedBeforeAct := some true\npermitDate := some 19891010",
-   "note": "시행 전에 완료됐다는 평가가 아니라 공장용지로 조성해 쓰고 있었다는 인정사실만 전제로 받고, 완료는 규칙에서 끌어냈다. 이 규칙은 이 판결의 법리다.",
+   "note": "시행 전에 완료됐다는 평가가 아니라 공장용지로 조성해 쓰고 있었다는 인정사실만 전제로 받고, 완료는 규칙에서 끌어냈다. 93누7495도 같은 법리를 적용했다.",
    "same_case_doctrine": [
     "used_before_act"
    ],

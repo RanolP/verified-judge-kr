@@ -228,8 +228,6 @@ structure World where
   knewInfringementWhileLinking : Prop
   -- 광고로 수익을 얻는 자기 사이트에 그런 링크를 계속적으로 제공했다
   postedInfringingLinksForProfit : Prop
-  -- 개정판은 출판사 직원들이 피고인과 무관하게 발행했다
-  publishedByOthersWithoutDefendant : Prop
   -- 인쇄해 창고에 넣은 직후 압수되어 시중에 출고되지 않았다
   copiedButNeverReleased : Prop
   -- 권리를 주장하는 쪽이 자기 기획과 비용부담으로 음반을 제작했다
@@ -357,6 +355,8 @@ structure World where
   plannerIsRecordAuthor : Prop
   -- 그 음반의 성격상 전송권이 인정될 여지가 없다는 특별한 사정이 있다
   transmissionUnsuitable : Prop
+  -- 개정판은 출판사 직원들이 피고인과 무관하게(승낙·용인 없이) 발행했다
+  publishedByOthersWithoutDefendant : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -744,7 +744,7 @@ inductive NotDistribution (w : World) : Prop
   공유폴더에 담아 둔 것은 배포가 아니다(2005도872). -/
   | sharedFolder : w.placedInSharedFolder → NotDistribution w
 
-/-- [법리 aiding_reproduction] 복제권 침해의 방조: 정범의 침해를 용이하게 하고, 장래의 침해를 예상하면서 한 경우도 포함하며
+/-- [법리 aiding_reproduction] 복제권 침해의 방조(사적이용 같은 제한사유는 말하지 않는다): 정범의 침해를 용이하게 하고, 장래의 침해를 예상하면서 한 경우도 포함하며
 미필적 고의로 충분하다(2005도872, 2017도19025 s85·s86). 정범의 침해는 복제이고 허락이 없어야 한다. -/
 def AidingOffense (w : World) : Prop :=
   Facilitates w ∧ w.foresawInfringingUse ∧ IsReproduction w ∧ ¬ w.holderLicense
@@ -901,7 +901,7 @@ inductive QuotationInapplicable (w : World) : Prop
   | wholeAttachment : w.copiedWholeAsAttachment → QuotationInapplicable w
 
 inductive PrivateCopyInapplicable (w : World) : Prop
-  /-- 제30조는 '영리를 목적으로 하지 아니하고 개인적으로 이용하거나 가정 및 이에 준하는 한정된 범위 안에서 이용하는 경우'만
+  /-- [법리 approval_copy_for_profit] 제30조는 '영리를 목적으로 하지 아니하고 개인적으로 이용하거나 가정 및 이에 준하는 한정된 범위 안에서 이용하는 경우'만
   허용한다. 회사 제품의 원료 인정을 받아 판매 이익을 얻으려고 복제해 관청에 낸 것은 영리를 목적으로 하지 않은 개인적·가정적
   이용이 아니다(2011도5835 s25). -/
   | forProductApproval : w.copiedForProductApproval → w.approvalMeansSalesProfit → PrivateCopyInapplicable w

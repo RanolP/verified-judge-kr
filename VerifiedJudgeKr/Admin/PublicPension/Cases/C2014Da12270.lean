@@ -69,7 +69,7 @@ namespace I2
 법원의 결론: 문제된 급여분을 감액할 수 있다
 [s15] 원문: "같은 취지의 원심판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: installments_after_2010
+이 판결이 스스로 세운 법리로 증명함: installments_after_2010, pension_cut_equal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/

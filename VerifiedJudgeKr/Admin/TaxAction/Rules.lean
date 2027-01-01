@@ -146,6 +146,8 @@ structure World where
   -- 납세고지서에 적힌 총세액과, 납세의무자별 세액 명세서가 붙었는지.
   noticeTotal : Option Nat := none
   shareSchedule : Option Bool := none
+  -- 그 명세서에 적힌 원고 한 사람의 세액.
+  noticeShare : Option Nat := none
   request : Option Request := none
   claimBasis : Option ClaimBasis := none
   -- 서면에 감액경정을 청구한다는 취지가 적혀 있는가.
@@ -182,7 +184,7 @@ inductive Raises (w : World) : Prop where
       (h1 : w.first.year = some y) (h2 : w.second.year = some y) (hn : w.first.objects ≠ [])
       (hc : ∀ o ∈ w.first.objects, o ∈ w.second.objects)
   /-- [법리 addition_slip] 차액만 고지해도 증액경정이다(2010두4599, 97누16329). [법리 slip_meaning] 고지는 고지서의 객관적
-  의미대로 효력이 난다(98두5811). [법리 unnotified] 통지되지 않은 중간 결정은 처분이 아니므로 고지한 추가분은 먼저 결정에
+  의미대로 효력이 난다(98두5811). 통지되지 않은 중간 결정과의 차액을 적은 고지를 먼저 결정에 대한 추가로 읽은 것은 97누16329다. [법리 unnotified] 통지되지 않은 중간 결정은 처분이 아니므로 고지한 추가분은 먼저 결정에
   더해진다. -/
   | additionOnSlip (n : Nat) (ha : w.secondAddition = some n) (hn : 0 < n)
       (hm : w.middleNoticed = some false)
@@ -222,7 +224,7 @@ inductive Barred (w : World) : Prop where
       (hl : Lowers w)
   /-- [법리 raised_item] 신고로 확정되는 세금에서 증액과 감액을 함께 해 전체 세액이 줄었으면 그 감액경정을, 따라서 그 가운데
   증액된 부분만 떼어서도 다툴 소의 이익이 없다(95누8904). 2022두65160은 "특별한 사정이 없는 한"을 붙였으나 95누8904에는 없고,
-  어떤 사정인지 말한 판결을 찾지 못했다. -/
+  어떤 사정인지 말한 판결을 찾지 못했다. 95누8904는 당초 신고한 내용대로 세액이 확정된 뒤의 직권 경정을 말한다. 규칙은 그 조건을 보지 않는다. -/
   | raisedItemOfDecrease (t : Tax) (ht : w.tax = some t) (hb : t.byReturn = true)
       (ha : w.act = some (.determination .second)) (hf : w.secondForm = some .correction)
       (hl : Lowers w) (ho : w.onlyRaisedItem = some true)
@@ -230,10 +232,6 @@ inductive Barred (w : World) : Prop where
   국세징수법 제9조. [법리 unnotified] 80누527·2016두60898·84누134). -/
   | unnotified (which : Which) (ha : w.act = some (.determination which))
       (hn : (match which with | .first => w.first.noticed | .second => w.second.noticed) = some false)
-  /-- [법리 total_on_slip] (93누10316 전합, 96누68) 연대납세의무자별 명세서를 붙인 납세고지서의 총세액은 징수세액의 표시일 뿐이고
-  그 금액의 부과처분은 존재하지 않는다. -/
-  | totalOnSlip (t : Nat) (ha : w.act = some (.determination .first)) (ht : w.noticeTotal = some t)
-      (hs : w.shareSchedule = some true) (hc : w.claimed = some t)
   /-- [법리 no_reason_claim] 세법에 명문이 없으면 조리상 경정청구권은 없고, 그런 청구의 거절은 거부처분이 아니다
   (85누565, 98두9608). -/
   | noClaimRight (b : ClaimBasis) (ha : w.act = some .refusalReply) (hq : w.request = some .correctionClaim)
@@ -249,7 +247,7 @@ inductive Barred (w : World) : Prop where
   | writeoffCancelAfter2000 (ha : w.act = some .writeoffCancel) (hn : w.writeoffDates ≠ [])
       (hd : ∀ d ∈ w.writeoffDates, 20000101 ≤ d)
   /-- [법리 auction_notice] 공매통지는 상대방의 법적 지위나 권리·의무에 직접 영향을 주지 않아 그 자체는 처분이 아니다(2006두8464).
-  2007두18154 전합은 공매통지가 공매의 절차적 요건이라고 바꾸었으나, 처분이 아니라는 점은 2010두25527이 그대로 두었다.
+  2007두18154 전합은 공매통지가 공매의 절차적 요건이라고 바꾸었으나, 절차적 요건인데도 처분이 아니라는 것은 2010두25527이 말한다.
   그 판결의 "다른 특별한 사정이 없는 한"은 어떤 사정인지 말하지 않아 옮기지 않았다. -/
   | auctionNotice (ha : w.act = some .auctionNotice)
   /-- [법리 rate_rule] (2005두15168) 다른 집행행위 없이 그 자체로 원고의 권리의무를 바꾸지 않는 일반적·추상적 법령은
@@ -326,6 +324,13 @@ def RemainderReviewable (w : World) : Prop :=
 /-- [법리 cancelled_gone] (2009두16879, 2018두62928) 직권취소된 부분은 소멸해 다툴 소의 이익이 없다. -/
 def CancelledPartBarred (w : World) : Prop :=
   w.claimsCancelled = some true ∧ ∃ n, w.cancelledByOffice = some n ∧ 0 < n
+
+/-- [법리 total_on_slip] (93누10316 전합, 96누68) 연대납세의무자별 명세서를 붙인 납세고지서의 총세액은 징수세액의 표시일 뿐이고,
+부과처분은 명세서에 적힌 각자의 세액뿐이다. 총세액의 취소를 구하는 청구 가운데 그 세액을 넘는 부분은 존재하지 않는 처분을 다툰다.
+명세서에 적힌 세액 부분의 청구가 부적법하다는 뜻은 아니다. -/
+def ExcessOverShareBarred (w : World) : Prop :=
+  w.act = some (.determination .first) ∧ w.shareSchedule = some true ∧
+    ∃ t s, w.noticeTotal = some t ∧ w.claimed = some t ∧ w.noticeShare = some s ∧ s < t
 
 /-- [법리 excess_over_net] (2012두12822, 2011두4855, 2008두22280) 국세기본법 제22조의2 제1항(2002. 12. 18. 뒤 최초 경정분부터): 확정된 당초 세액은 다툴 수 없고
 증액경정으로 늘어난 세액 한도에서만 취소를 구할 수 있다. 그 한도를 넘는 청구 부분은 부적법하다. -/

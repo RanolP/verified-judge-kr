@@ -335,7 +335,7 @@
      "name": "a1",
      "src": "s21",
      "quote": "이 사건 건물에 설치된 원고의 사무소로 실질적인 본점 전입이 이루어진 것으로 보아야 한다",
-     "prop": "DeFactoMove w"
+     "prop": "w.deFactoMove"
     }
    ],
    "doctrines_used": [
