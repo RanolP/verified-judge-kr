@@ -674,11 +674,11 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Heavy w",
+   "goal": "w.eventKind = .establishment ∧ ¬ Heavy w",
    "doctrines_used": [],
    "status": "proved",
-   "note": "설립일과 매수 시기는 원심 판결문(a34)에서 가져왔다. 본점 기준으로는 5년이 지난 취득이라는 것을 날짜로 계산한다.",
-   "proof": "apply not_heavy_of_not_scope w hf.f4\nobtain ⟨a, haq, hlt⟩ := hf.f9\nexact not_scope_of_over w ⟨19810915, a, hf.f8, haq, hlt⟩ (on_not_off ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960810, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩ hf.f3)",
+   "note": "설립일과 매수 시기는 원심 판결문(a34)에서 가져왔다. 본점 기준으로는 5년이 지난 취득이라는 것을 날짜로 계산한다. 같은 등기가 일산지점 기준으로는 중과대상이므로 목표에 본점(법인 설립) 기준이라는 것을 드러냈다. 상고심에서 다툰 것은 중과대상이 일산지점이 관계되는 부분에 한정되는지(s8, s9)이고 이 목표는 그것을 말하지 않아 약한 목표다.",
+   "proof": "refine ⟨hf.f7, ?_⟩\napply not_heavy_of_not_scope w hf.f4\nobtain ⟨a, haq, hlt⟩ := hf.f9\nexact not_scope_of_over w ⟨19810915, a, hf.f8, haq, hlt⟩ (on_not_off ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960810, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩ hf.f3)",
    "model": "lawBefore := some 5615\ndecreeBefore := some 17052\nregDate := some 19960810\neventDate := some 19810915\nacqDate := some 19960801",
    "same_case_doctrine": [],
    "strength": {

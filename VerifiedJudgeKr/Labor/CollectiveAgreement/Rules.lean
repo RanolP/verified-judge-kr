@@ -420,7 +420,7 @@ def FormMet (w : World) : Prop :=
   (∃ s, w.unionSigner = some s ∧ SignerOk s) ∧ (∃ s, w.employerSigner = some s ∧ SignerOk s)
 
 /-- 사용자 쪽의 서명·날인이 사용자가 아닌 사람의 것이다.
-* 학교의 장: 학교법인은 이사장이 대표한다(사립학교법 제19조 제1항). 학교의 장이 그 명의로만 한 기명날인은 학교법인의 것이 아니다.
+* 학교의 장: 학교법인은 이사장이 대표한다(사립학교법 제19조 제1항). [법리 school_head_signature] 학교의 장이 그 명의로만 한 기명날인은 학교법인의 것이 아니다(95다24821 s27).
   학교법인의 위임을 받아 그 이름으로 했으면 `schoolHead`로 적지 않는다.
 * 다른 지방자치단체의 장: 지방자치단체마다 따로 사용자이므로, 그 사용자를 구성원으로 하는 사용자단체로서 체결한 것이 아니면 그 사용자의 것이 아니다. -/
 def OtherPartySigned (w : World) : Prop :=

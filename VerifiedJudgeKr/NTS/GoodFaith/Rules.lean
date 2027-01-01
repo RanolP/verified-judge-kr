@@ -113,7 +113,7 @@ inductive RuleKind
   | limitationPeriod
   /-- 지가산정의 잘못을 바로잡은 개별공시지가(개별토지가격)의 경정. 경정이 적법한지는 따로 본다 -/
   | valuationCorrection
-  /-- 행정규칙(기본통칙 등)을 해석 자료로 참작 -/
+  /-- 과세관청 내부의 세법 해석기준·집행기준을 시달한 행정규칙(기본통칙) -/
   | internalGuidance
   deriving DecidableEq, Repr
 

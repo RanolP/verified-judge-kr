@@ -449,7 +449,8 @@ def HouseholderReq (w : World) (L : Law) : Prop := L = .act1994 → w.householde
 /-- 옛 제21조 제1항 제1호: 입주일(양도일) 이후부터 분양전환 당시까지 거주한 무주택자인 임차인. 적법한 양수인(제3호)도 같은 꼴이다. -/
 def Continuous (w : World) : Prop := w.resided = some true ∧ HomelessThroughout w
 
-/-- 옛 제21조 제1항 제2호: 입주한 뒤 상속·판결·혼인으로 다른 주택을 소유하게 됐으나 분양전환 전에 처분해 무주택자가 됐고 계속 거주한 임차인. -/
+/-- 옛 제21조 제1항 제2호: 입주한 뒤 상속·판결·혼인으로 다른 주택을 소유하게 됐으나 분양전환 전에 처분해 무주택자가 됐고 계속 거주한 임차인.
+[법리 residence_from_entry] 거주는 입주일부터 계속한 것이어야 한다(2017다250127). -/
 def Disposed (w : World) : Prop :=
   w.resided = some true ∧ w.ownedAtStart = some false ∧ w.ownedAtConv = some false ∧
   (w.acquiredBy = some .inheritance ∨ w.acquiredBy = some .judgment ∨ w.acquiredBy = some .marriage)
@@ -464,6 +465,7 @@ def EntryStandardMet (w : World) : Prop :=
 * 2008. 6. 22. 전: 분양전환(매각) 당시 무주택. 거주는 조문에 적혀 있지 않다.
 * 2008. 6. 22.부터: 분양전환 당시까지 거주하고 분양전환 당시 무주택.
 * 2021. 3. 23.부터: 계속 거주하고 분양전환 시점에 입주 시 자격요건 가운데 주택소유기준을 충족.
+[법리 residence_from_entry] 2008. 6. 22.부터의 문언은 "분양전환 당시까지 거주한"뿐이다. 이를 입주일부터 계속 거주한 것으로 읽는 것은 2017다250127의 해석이다.
 [법리 first_come_scope] 부적격 당첨이 취소된 주택에 새로 선정된 사람은 선착순 입주자가 아니다(2021다271909). -/
 def FirstComeOk (w : World) (L : Law) : Prop :=
   w.route = some .firstCome ∧

@@ -180,12 +180,16 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "covenant_irrelevant"
+   ],
    "status": "proved",
    "goal": "Liable w",
    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f4, Or.inl\n  ⟨Nat.le_trans (by decide) hf.f1, Nat.lt_of_le_of_lt hf.f2 (by decide)⟩,\n  fun g => absurd (Nat.le_trans g.2 hf.f2) (by decide)⟩))",
    "model": "taxDate := 20090601\nholding := some .truster\ntrustRegistered := some true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "covenant_irrelevant"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [
@@ -198,7 +202,7 @@
      }
     ]
    },
-   "note": "제183조 제2항 제5호의 문언만으로 선다. 다툼은 매매에 가까운 특약이 있으면 달라지는지였고, 이 법원은 법문이 명확하므로 달라지지 않는다고 했다(s7, s14). 규칙도 특약을 묻지 않는다."
+   "note": "신탁등기된 재산의 납세의무자가 위탁자라는 것은 제183조 제2항 제5호의 문언이다. 다툼은 실질적으로 매매에 가까운 특약이 있으면 달라지는지였고(s15), 달라지지 않는다는 것(s14)은 법리 covenant_irrelevant로 기댄다. 그 근거는 이 판결뿐이다. 특약이 있었다는 사실은 옮기지 않았고, 규칙은 특약을 묻지 않는다."
   }
  ]
 }

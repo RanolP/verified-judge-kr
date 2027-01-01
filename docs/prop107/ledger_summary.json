@@ -24,14 +24,14 @@
    "proved": 5,
    "assessments": 0,
    "proved_pure": 5,
-   "strong": 4,
-   "same_case": 4,
+   "strong": 3,
+   "same_case": 5,
    "unproved": 6,
    "unproved:rule_gap": 3,
    "unproved:no_facts": 2,
    "partial": 1,
    "unproved:court_undetermined": 1,
-   "weak:법리": 1
+   "weak:법리": 2
   },
   "validation": {
    "issues": 9,

@@ -25,13 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: guidance_reference
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "국세청의 기본통칙은 과세관청 내부에 있어서 세법의 해석기준 및 집행기준을 시달한 행정규칙" -/
-  f1 : w.ruleKind = .internalGuidance
+  a1 : w.ruleKind = .internalGuidance
 
-theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
-  exact no_retro_of_kind w (by simp [hf.f1])
+theorem holding (w : World) (ha : Assessments w) : ¬ RetroBreach w := by
+  exact no_retro_of_kind w (by simp [ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +40,7 @@ def model : World :=
   { World.base with
     ruleKind := .internalGuidance }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

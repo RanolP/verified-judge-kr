@@ -112,7 +112,8 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s9] "원심의 이러한 판단은 옳고" -/
   f9 : ∃ a, w.acqDate = some a ∧ 19860915 < a
 
-theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : w.eventKind = .establishment ∧ ¬ Heavy w := by
+  refine ⟨hf.f7, ?_⟩
   apply not_heavy_of_not_scope w hf.f4
   obtain ⟨a, haq, hlt⟩ := hf.f9
   exact not_scope_of_over w ⟨19810915, a, hf.f8, haq, hlt⟩ (on_not_off ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19960810, by simp [taxDate, hf.f5, hf.f6], by decide⟩⟩ hf.f3)

@@ -104,7 +104,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "partition"
+    "partition",
+    "partition_bulk"
    ],
    "model": "form := some .coOwnedPartition\nexcessSettled := false",
    "conclusion": {
@@ -115,7 +116,8 @@
    "goal": "¬ Transfer w",
    "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1, hf.f2] at h1",
    "same_case_doctrine": [
-    "partition"
+    "partition",
+    "partition_bulk"
    ],
    "strength": {
     "reviewed": "2027-01"

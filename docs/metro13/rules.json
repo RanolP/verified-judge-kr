@@ -24,7 +24,8 @@
    "Removed w",
    "FactoryExclusion w",
    "ForeignInvested w",
-   "¬ w.regExcused → ¬ Heavy w"
+   "¬ w.regExcused → ¬ Heavy w",
+   "w.eventKind = .establishment ∧ ¬ Heavy w"
   ],
   "undetermined": []
  },
@@ -38,7 +39,8 @@
   "FactoryExclusion w",
   "ForeignInvested w",
   "¬ w.regExcused → ¬ Heavy w",
-  "¬ Exempt w → Heavy w"
+  "¬ Exempt w → Heavy w",
+  "w.eventKind = .establishment ∧ ¬ Heavy w"
  ],
  "conclusion_ko": {
   "heavy": "중과한다(중과 처분이 적법하다)",
