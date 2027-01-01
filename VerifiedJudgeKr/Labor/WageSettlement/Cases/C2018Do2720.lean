@@ -29,8 +29,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 근로기준법(2018. 3. 20. 법률 제15513호로 개정되기 전의 것) 제36조" -/
   f1 : w.charge = .lsa
-  /-- [s17] 원문: "피해자의 명시한 의사에 반하여 공소를 제기할 수 없는 사건" -/
-  f2 : w.barInForceAtRuling = true
+  /-- [m1] 원문: "구 근로기준법(2018. 3. 20. 법률 제15513호로 개정되기 전의 것) 제36조, 제44조, 제109조" -/
+  f2 : w.barInApplied = true
   /-- [s17] 원문: "근로자 공소외 1 등이 상위 수급인 공소외 2에 대하여 처벌을 희망하지 아니하는 의사를 표시한" -/
   f3 : w.wishToUpper = true
   /-- [s17] 원문: "제1심판결 선고 전에 처벌을 희망하지 아니하는 의사표시가 있는 때에 해당한다고 보아" -/
@@ -52,7 +52,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w :=
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    barInForceAtRuling := true
+    barInApplied := true
     wishToUpper := true
     wishTiming := some .beforeFirstJudgment
     wishCovers := True }

@@ -105,31 +105,43 @@
      "src": "s9",
      "quote": "1996. 6. 20.경 발행일란에 '1996. 6. 20.'이라고 보충기재하고도",
      "prop": "w.filledOn = some 19960620"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "1개월이 지난 1995. 11. 20. 이후에는 이 사건 수표에 관한 백지보충권을 행사할 수 있었던 것으로 보이는바",
-     "prop": "w.fillableFrom = some 19951120"
+     "name": "f3",
+     "src": "s9",
+     "quote": "1995. 10. 20.경 공소외인에게 액면 4,000만 원으로 된 이 사건 당좌수표를 발행 교부하여 월 3%의 선이자 120만 원을 공제한 3,880만 원을 할인받으면서 수표금을 1개월 후까지 갚지 않으면 발행일을 보충하여 지급제시하라고 하였는데",
+     "prop": "w.fillAgreedOn = some 19951120",
+     "note": "1995. 10. 20.의 1개월 뒤다. 법원도 s10에서 1995. 11. 20.로 계산했다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "피고인이 수표금을 갚지 아니하였는데도",
+     "prop": "w.debtPaid = some false"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
+    "fill_right_start",
     "fill_right_6months"
    ],
-   "model": "filledOn := some 19960620\nfillableFrom := some 19951120",
+   "model": "filledOn := some 19960620\nfillAgreedOn := some 19951120\ndebtPaid := some false",
    "conclusion": {
     "src": "s10",
     "quote": "피고인에게 부정수표단속법위반의 죄책을 물을 수도 없다"
    },
    "status": "proved",
-   "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_expired w hf.f1 ⟨_, _, ha.a1, hf.f2, by decide⟩",
-   "note": "보충일은 \"1996. 6. 20.경\"이다. 6개월의 끝은 1996. 5. 20.이고 법원도 \"7개월 뒤\", \"6개월이 경과한 뒤에\" 보충했다고 했으므로 \"경\"은 결론에 영향이 없다. 1997. 12. 26.의 발행일 정정은 쓰지 않았다.",
+   "goal": "w.newFillRight ≠ some true → ¬ Offense w",
+   "proof": "intro hn\nexact not_offense_of_expired w hf.f1 ⟨hn, _, _, ⟨hf.f3, hf.f4⟩, hf.f2, by decide⟩",
+   "note": "보충권을 행사할 수 있게 된 날(1995. 11. 20.)을 법원의 판단(s10)으로 받지 않고 보충 약정과 미변제 사실에서 끌어냈다. 보충일은 \"1996. 6. 20.경\"이다. 6개월의 끝은 1996. 5. 20.이고 법원도 \"7개월 뒤\"에 보충했다고 했으므로 \"경\"은 결론에 영향이 없다. 1997. 12. 26.의 발행일 정정은 쓰지 않았다.",
    "same_case_doctrine": [
-    "fill_right_6months"
-   ]
+    "fill_right_6months",
+    "fill_right_start"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s10이 \"피고인이 공소외인에게 새로이 그 보충권을 수여하였다는 등의 다른 사정이 없는 한\"이라는 조건을 달아 죄책이 없다고 했고, 새 보충권을 주었다는 주장이나 인정은 판결문에 없다"
+   }
   }
  ]
 }

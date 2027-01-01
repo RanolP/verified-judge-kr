@@ -141,7 +141,11 @@
    "model": "taxDate := 19970501\nholding := some .purchasedThenRevoked",
    "same_case_doctrine": [
     "cancel_relative"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "상대적 효력이라는 일반 법리는 민사 판결(2015다217980)에도 있으나, 재산세의 사실상 소유자로 이은 판결은 이 판결뿐이다."
   }
  ]
 }

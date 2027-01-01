@@ -522,13 +522,15 @@
      "name": "a1",
      "src": "s79",
      "quote": "피고인이 이 사건 근로자들에 대한 각 퇴직금 지급의무의 존부에 관하여 다툴 만한 근거가 있다고 볼 수 있어",
-     "prop": "w.disputable"
+     "prop": "w.disputable",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s73",
      "quote": "이 사건 근로자들에게 퇴직금을 지급하였어야 함에도 이를 지급하지 아니한 것은 사실이나",
-     "prop": "w.owed"
+     "prop": "w.owed",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -536,10 +538,13 @@
     "dispute_ground"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nhave _ := ha.a2\nexact exempt_of_noIntent w ha.a1",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nhave _ := ha.a2\nexact exempt_of_noIntent w (Or.inl ha.a1)",
    "model": "charge := .rba\nrole := some .corpRep\nendKind := some .retire\ndisputable := True\nowed := True",
    "note": "결론(고의를 단정하기 어렵다)은 '다툴 만한 근거가 있다'는 법원의 판단(a1) 하나와 2007도1539 법리(NoIntent)에서 나온다. 다툴 만한 근거를 이루는 사정(근로자 요구에 따른 퇴직금 분할 약정과 퇴직금 명목 금원의 구분 지급, 퇴직 뒤 7개월여 동안 지급요구·이의가 없었던 점, 퇴직 뒤 전별금·생활비 등 지급, 민사 조정 결과)은 World 어휘로 옮길 수 없어 판단 전제로만 받았다. 근로자 5명의 퇴직일이 2006. 5. 31.부터 2006. 9. 12. 사이로 서로 달라(공소외 2: 6. 4., 공소외 5·1: 8. 31., 공소외 4: 9. 12.) 지급사유 발생일 하나로 옮기지 않았다. '지급하지 아니한 것은 사실'이라는 구절은 14일 이내 미지급이나 특정 날짜까지의 미지급을 말하지 않아 paidWithin14·unpaidThrough로 옮기지 않았다. 대법원은 법리오해 또는 심리미진을 이유로 파기환송했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

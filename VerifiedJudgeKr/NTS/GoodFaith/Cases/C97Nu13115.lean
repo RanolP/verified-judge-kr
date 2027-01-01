@@ -20,26 +20,29 @@ namespace I1
 ## 쟁점 97누13115-1 — hold-out(사후 검증)
 
 법원의 결론: 원칙 위반이 아니다
-[s17] 원문: "비과세 관행에 저촉된다고 볼 수 없다고 판단한 것은 옳고"
+[s17] 원문: "신의성실의 원칙에 위배되거나 이미 성립한 비과세 관행에 저촉된다고 볼 수 없다고 판단한 것은 옳고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고 회사가 전달매체만의 가격으로 수입신고를 한 데 대하여 아무런 조치를 취하지 않았다는" -/
   f1 : w.practiceGrounds = [.nonTaxation]
+  /-- [s17] 원문: "원고 회사가 전달매체만의 가격으로 수입신고를 한 데 대하여 아무런 조치를 취하지 않았다는 사정만으로는" -/
+  f2 : w.reliedActs = [.omission]
 
-theorem holding (w : World) (hf : Findings w) : ¬ PracticeBreach w := by
-  exact no_practice_of_omission w (by simp [hf.f1])
+theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w ∧ ¬ PracticeBreach w := by
+  exact ⟨no_authority_of_ministerial w (by simp [hf.f2, Act.ministerial]), no_practice_of_omission w (by simp [hf.f1])⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    practiceGrounds := [.nonTaxation] }
+    practiceGrounds := [.nonTaxation]
+    reliedActs := [.omission] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

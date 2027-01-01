@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s11] 원문: "위 공부상의 대지면적 전체가 위 건물에 부속된 대지라 할 것이니 이런 취지에서 한 원심판시는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: site_area
+이 판결이 스스로 세운 법리로 증명함: site_neglected
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 부동산은 주거용 건물로서" -/
   f1 : w.dwelling = true
@@ -33,24 +33,25 @@ structure Findings (w : World) : Prop where
   f2 : w.date = some 19820610
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.decreeBefore = none
-  /-- [s9] 원문: "지적도상의 면적은 1041평방미터이나" -/
-  f4 : Area.m2 10410000 ∈ w.landParts
+  /-- [s9] 원문: "위 건물의 대지로서 실제 사용되고 있는 면적 부분은 984평방미터(약 298평)인 사실" -/
+  f4 : Area.m2 9840000 ∈ w.landParts ∧ (Area.m2 9840000, LandUse.homeSite) ∈ w.landUses
   /-- [s9] 원문: "건물에 대한 과세시가표준액은 위 지하실부분을 제외하더라도 금 18,998,000원이 된다" -/
   f5 : ∃ v, w.bldgValue = some v ∧ 18998000 ≤ v
+  /-- [s11] 원문: "그 사용하지 아니하는 부분이 법령상의 제한 때문이 아니라 원고의 권리행사의 태만이나 타인의 침범 내지 잠식을 묵인 방임함에 의한 것임이 분명한" -/
+  f6 : Area.m2 570000 ∈ w.landParts ∧ (Area.m2 570000, LandUse.neglected) ∈ w.landUses
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 공부상의 대지면적 전체가 위 건물에 부속된 대지라 할 것이니" -/
-  a1 : w.landCounts (.m2 10410000)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HouseAreaMet w := by
-  refine ⟨hf.f1, std80, .v80 ?_, Or.inr (Or.inl ?_)⟩
+theorem holding (w : World) (hf : Findings w) : HouseListed w := by
+  refine ⟨hf.f1, std80, .v80 ?_, Or.inr (Or.inl ⟨?_, ?_, ?_⟩)⟩
   · simp [DecreeV, inForce, hf.f3, hf.f2]
-  · refine Or.inr ⟨[.m2 10410000], by decide, ?_, by decide⟩
+  · refine Or.inr ⟨[.m2 9840000, .m2 570000], by decide, ?_, by decide⟩
     intro a hm
     simp at hm
-    subst hm
-    exact ⟨hf.f4, ha.a1⟩
+    rcases hm with rfl | rfl
+    · exact ⟨hf.f4.1, Or.inr (Or.inl hf.f4.2)⟩
+    · exact ⟨hf.f6.1, Or.inr (Or.inr (Or.inr hf.f6.2))⟩
+  · obtain ⟨v, hv, hle⟩ := hf.f5
+    exact ⟨v, hv, by show (15000000 : Int) < v; omega⟩
+  · simp [ValueOver, std80, std75]
 
 #assert_no_extra_axioms holding
 
@@ -59,12 +60,12 @@ def model : World :=
   { World.base with
     date := some 19820610
     dwelling := true
-    landParts := [.m2 10410000]
     bldgValue := some 18998000
-    landCounts := fun _ => True }
+    landParts := [.m2 9840000, .m2 570000]
+    landUses := [(.m2 9840000, .homeSite), (.m2 570000, .neglected)] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

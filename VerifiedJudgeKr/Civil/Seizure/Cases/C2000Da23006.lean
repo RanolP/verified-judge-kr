@@ -23,10 +23,10 @@ namespace I1
 [s9] 원문: "원고가 무효인 이 사건 전부명령의 채권자인 피고에게 위 금원을 지급한 데에 과실이 없다고 할 수는 없을 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "합계 금 516,027,634원에 관하여 채권가압류 또는 압류 및 추심명령을 받아 그 결정이 제3채무자인 원고에게 그 무렵 송달되고, 피고가 같은 해 7월 30일" -/
-  f1 : ∀ r, r ∈ w.rivals → (r.kind = .provisional ∨ r.kind = .attachment) ∧ r.timing = some .before ∧ r.lapse = none
+  f1 : ∀ r, r ∈ w.rivals → (r.kind = .provisional ∨ r.kind = .attachment) ∧ r.timing = some .before
   /-- [s8] 원문: "이 사건 공사대금채권 중 합계 금 516,027,634원에 관하여 채권가압류 또는 압류 및 추심명령" -/
   f2 : (w.rivals.map (fun r => r.amount.getD 0)).sum = 516027634
   /-- [s8] 원문: "채권자인 소외 1, 소외 2, 주식회사 보람상호신용금고, 소외 3 등이" -/
@@ -41,6 +41,8 @@ structure Findings (w : World) : Prop where
   f7 : w.priority = none
   /-- [s8] 원문: "금 7,500,130,780원에 관하여 채권압류 및 전부명령(이하 '이 사건 전부명령'이라 한다)을 받아" -/
   f8 : w.order = some .transfer
+  /-- [s8] 원문: "이 사건 전부명령이 송달됨으로써 압류 또는 가압류된 채권의 총액이 금 8,016,158,414원이 되어" -/
+  f9 : ∀ r, r ∈ w.rivals → r.lapse = none
 
 theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
   have hs : ∀ rs : List Rival, (∀ r, r ∈ rs → r.live w = some true) →
@@ -55,7 +57,8 @@ theorem holding (w : World) (hf : Findings w) : OverlapVoid w := by
       simp [liveSum, h1, h2]
   have hl : ∀ r, r ∈ w.rivals → r.live w = some true := by
     intro r hr
-    obtain ⟨_, ht, hp⟩ := hf.f1 r hr
+    obtain ⟨_, ht⟩ := hf.f1 r hr
+    have hp := hf.f9 r hr
     simp [Rival.live, Rival.arrived, Rival.lapsed, ht, hp]
   obtain ⟨r, hr⟩ := List.exists_mem_of_ne_nil _ hf.f3
   refine ⟨hf.f8, by simp [hf.f7], Or.inr ⟨⟨r, hr, hl r hr⟩, ?_, _, _, hf.f6, hf.f4, ?_⟩⟩
@@ -76,7 +79,7 @@ def model : World :=
     rivals := [{ kind := .provisional, amount := some 516027634, timing := some .before }] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

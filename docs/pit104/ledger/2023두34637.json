@@ -337,33 +337,50 @@
      "src": "s46",
      "quote": "망인은 이 사건 각 토지가 도시지역에 편입되기 전에 이를 매수하였고, 이후 망인과 원고들은 이 사건 각 농지의 소재지에 거주하거나 스스로 경작하지 않았으며",
      "prop": "w.absenteeThroughout = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s37",
-     "quote": "이 사건 각 농지는 비사업용 토지 제외사유로서 구 소득세법 제104조의3 제2항, 같은 법 시행령 제168조의14 제1항 제1호에서 규정한 ‘법령에 따라 사용이 금지 또는 제한된 토지’에 해당한다고 보기 어렵다",
-     "prop": "¬ w.useRestricted"
     },
     {
-     "name": "a2",
-     "src": "s48",
-     "quote": "그 나머지 기간에 의하더라도 구 소득세법 시행령 제168조의6 제1호에서 정한 비사업용 토지의 기간기준을 전부 충족하므로",
-     "prop": "¬ w.periodShort"
+     "name": "f6",
+     "src": "s42",
+     "quote": "원고들이 2004. 4. 27. 망인으로부터 농지 2필지씩 증여받은 후 2016. 4. 29. 이를 각 양도할 때까지",
+     "prop": "w.acqDate = some 20040427",
+     "note": "원고들이 증여받은 농지의 취득일이다. 망인 소유분은 1980년대에 취득하여(s9) 소유기간이 더 길고, 직전 5년·3년과 100분의 40 기준을 마찬가지로 넘는다"
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "2014. 6. 13. 환지예정지가 지정·공고되었으며",
+     "prop": "w.replotDay = some 20140613"
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "도시개발구역(일반주거지역 또는 준주거지역)으로 지정·고시되었다",
+     "prop": "w.devZone = some true"
+    },
+    {
+     "name": "f9",
+     "src": "s42",
+     "quote": "농지를 실제 다른 용도로 사용하기 위하여 그 형질을 변경하거나 지상에 건축물을 신축하려는 어떠한 시도나 노력을 하였다고 볼 만한 뚜렷한 사정이 없는바",
+     "prop": "w.convertAttempt = some false"
     }
    ],
-   "goal": "Applies w",
+   "assessments": [],
+   "goal": "Applies w ∧ FarmPeriodMet w ∧ ¬ RestrictedExcuse w",
    "doctrines_used": [
-    "use_restricted"
+    "use_restricted",
+    "dev_zone_farming"
    ],
    "status": "proved",
-   "proof": "rw [applies_nonBusiness hf.f1]\nrefine ⟨?_, hf.f3, Or.inl ⟨hf.f4, hf.f5⟩⟩\nsimp [Since, hf.f2]",
-   "model": "applied := .nonBusinessLand\ntransferDate := some 20160429\nasset := .realEstate\nlandUse := .farmland\nabsenteeThroughout := true",
-   "note": "농지 부분(피고들 상고). 대법원은 원심(농지 부분 처분 위법)을 파기환송하면서 이 사건 각 농지가 제외사유에 해당한다고 보기 어렵고(s37) 여전히 비사업용 토지로 볼 수 있다(s48)고 스스로 판단하였으므로 결론을 lawful로 적었다. 다만 주문은 파기환송이고 처분이 적법하다고 확정해 말한 문장은 없다(검토자가 볼 곳). 증명은 규칙의 FarmAbsentee(제104조의3 제1항 제1호 가목: 재촌·자경하지 않은 농지)를 탄다. 그런데 법원이 든 근거는 같은 호 나목(도시지역 안의 농지, s39)과 기간기준 충족(s48)이고 규칙에는 나목이 없다. 가목 요건의 사실(망인이 매수한 뒤 망인과 원고들이 소재지에 거주하거나 스스로 경작하지 않았다)은 s46이 사정으로 적고 있어 그것을 옮겼다. s46의 문장 끝 '볼 여지가 충분하다'는 재산증식 수단으로 보유하였다는 평가에 걸리는 말이다. s48의 기간기준 충족 구절은 itemPeriod로 받을 수도 있으나 결론을 되풀이하는 데 가까워 받지 않았다. a1·a2(제외사유 부정)는 기록이고 증명에 쓰지 않았다. 이 쟁점의 농지에는 망인 소유분과 원고들이 2004. 4. 27. 증여받은 분이 섞여 있다.",
+   "proof": "refine ⟨?_, ⟨⟨hf.f4, hf.f5⟩, 20040427, 20140613, 20160429, hf.f6, hf.f7, hf.f2, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩, fun h => h.2 ⟨hf.f4, hf.f8, hf.f9⟩⟩\nrw [applies_nonBusiness hf.f1]\nrefine ⟨?_, hf.f3, Or.inl ⟨hf.f4, hf.f5⟩⟩\nsimp [Since, hf.f2]",
+   "model": "applied := .nonBusinessLand\ntransferDate := some 20160429\nasset := .realEstate\nlandUse := .farmland\nabsenteeThroughout := true\nacqDate := some 20040427\nreplotDay := some 20140613\ndevZone := some true\nconvertAttempt := some false",
+   "note": "농지 부분(피고들 상고). 대법원은 원심(농지 부분 처분 위법)을 파기환송하면서 이 사건 각 농지가 제외사유에 해당한다고 보기 어렵고(s37) 여전히 비사업용 토지로 볼 수 있다(s48)고 스스로 판단하였으므로 결론을 lawful로 적었다. 다만 주문은 파기환송이고 처분이 적법하다고 확정해 말한 문장은 없다(검토자가 볼 곳). 증명은 규칙의 FarmAbsentee(제104조의3 제1항 제1호 가목: 재촌·자경하지 않은 농지)를 탄다. 그런데 법원이 든 근거는 같은 호 나목(도시지역 안의 농지, s39)과 기간기준 충족(s48)이고 규칙에는 나목이 없다. 가목 요건의 사실(망인이 매수한 뒤 망인과 원고들이 소재지에 거주하거나 스스로 경작하지 않았다)은 s46이 사정으로 적고 있어 그것을 옮겼다. s46의 문장 끝 '볼 여지가 충분하다'는 재산증식 수단으로 보유하였다는 평가에 걸리는 말이다. s48의 기간기준 충족 구절은 itemPeriod로 받을 수도 있으나 결론을 되풀이하는 데 가까워 받지 않았다. a1·a2(제외사유 부정)는 기록이고 증명에 쓰지 않았다. 이 쟁점의 농지에는 망인 소유분과 원고들이 2004. 4. 27. 증여받은 분이 섞여 있다. [2027-01 점검] 쓰지 않던 a1·a2를 지우고, 환지예정지 지정 뒤를 빼고 세어도 기간 기준을 넘는다는 것(s48)과 도시개발구역 지정이 경작의 제한이 아니라는 것(s45)을 날짜와 사실에서 증명해 목표에 넣었다.",
    "same_case_doctrine": [
+    "dev_zone_farming",
     "use_restricted"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2023두34637-2",

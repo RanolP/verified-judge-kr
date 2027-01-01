@@ -196,17 +196,30 @@
      "src": "s15",
      "quote": "주된 표현력을 발휘하는 중심적인 촬영의 대상 중 하나로 보인다",
      "prop": "¬ w.onlyIncidentalInclusion",
-     "note": "[s11] 법리의 부수적 이용에 해당하지 않는다는 판단."
+     "note": "[s11] 법리의 부수적 이용에 해당하지 않는다는 판단.",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s14",
+     "quote": "그 창조적 개성이 그대로 옮겨져 있다",
+     "prop": "w.creativityCarriedOver",
+     "disputed": true,
+     "note": "[s17]가 \"창작적인 표현형식이 그대로 느껴지는\"이라고 되풀이한다. 원심은 직접 감득하기 곤란하다고 보았다."
     }
    ],
-   "model": "workProminentInPhoto := True\nonlyIncidentalInclusion := False",
+   "model": "workProminentInPhoto := True\nonlyIncidentalInclusion := False\ncreativityCarriedOver := True",
    "status": "proved",
    "goal": "SimilarByPhotographing w",
-   "proof": "exact .prominent hf.f1 ha.a1",
+   "proof": "exact .prominent hf.f1 ha.a2 ha.a1",
    "doctrines_used": [
     "photographed_similarity"
    ],
    "note": "원심 파기환송. 침해사진에 관한 유사성만 증명하며 유죄 전체는 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s17)이 말한 것은 침해사진들과 저작물 사이에 실질적 유사성이 있다는 것이고 목표도 그것이다(인용 해당 여부는 -2)."
+   },
    "same_case_doctrine": [
     "photographed_similarity"
    ]

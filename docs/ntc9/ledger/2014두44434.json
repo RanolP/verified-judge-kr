@@ -244,22 +244,28 @@
      "name": "f3",
      "src": "s30",
      "quote": "과세예고통지서 등에 의하더라도 이 사건 신고불성실가산세와 납부불성실가산세가 종류별로 구분기재되어 있지 아니하므로",
-     "prop": ".separation ∈ w.priorLacks"
+     "prop": "∀ k has, .priorDoc k has ∈ w.cureFacts → .separation ∉ has"
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
-   "proof": "exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, hf.f3⟩",
-   "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]\npriorLacks := [.separation]",
+   "goal": "(∀ c ∈ w.cureFacts, c = .ownKnowledge ∨ ∃ k has, c = .priorDoc k has) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), Or.inl hf.f2, ?_⟩\nrintro ⟨c, hc, hx⟩\nrcases h c hc with rfl | ⟨k, has, rfl⟩\n· exact hx\n· exact hf.f3 k has hc hx.2",
+   "model": "penalties := [.underReport, .underPayment]\nmissing := [.separation]\ncureFacts := [.priorDoc .preNotice [.base, .basis]]",
    "doctrines_used": [
-    "separate",
-    "prior_doc_cure"
+    "omission_unlawful",
+    "separate_penalties",
+    "prior_doc_must_state",
+    "own_knowledge"
    ],
    "same_case_doctrine": [
-    "prior_doc_cure",
-    "separate"
+    "prior_doc_must_state",
+    "separate_penalties"
    ],
-   "note": "순환 표시: 치유 여부를 `priorLacks`로 받아 `Defective`가 선다. 원심은 치유를 인정했고 대법원이 s30에서 배척했다."
+   "note": "과세예고통지서 등에도 종류별 구분이 적혀 있지 않다는 사실(s30)에서 치유되지 않는다는 것을 끌어낸다. 전에는 \"보완되지 않았다\"를 그대로 받았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s29~s31의 결론은 가산세가 종류별로 구분되지 않은 고지가 위법하고 과세예고통지서 등으로도 치유되지 않는다는 것이다. 원심이 든 치유 사정은 처분에 앞선 과세예고통지와, 원고가 내용을 알고 과세전적부심사를 청구했다는 것뿐이고(s25) 목표가 그 둘을 다 물리친다. 그 밖의 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

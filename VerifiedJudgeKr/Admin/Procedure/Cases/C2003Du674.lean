@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고 인천광역시장은 1998. 8. 31." -/
   f2 : w.dispDate = 19980831
 
-theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w := by
-  exact not_notice_of_not_adverse w (by simp [Adverse, hf.f1])
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialRefusal → ¬ NoticeUnlawful w := by
+  exact fun hs => not_notice_of_not_adverse w (by simp [Adverse, hf.f1, hs])
 
 #assert_no_extra_axioms holding
 

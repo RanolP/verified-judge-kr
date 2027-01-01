@@ -213,7 +213,10 @@
    "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩))",
    "doctrines_used": [
     "land_owner_not_third_party"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

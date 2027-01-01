@@ -125,10 +125,16 @@
      "src": "s12",
      "quote": "주유소시설이 신축됨으로써 그 지목이 잡종지로 변경되었으나",
      "prop": "w.categoryChanged = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "주유소시설이 신축됨으로써",
+     "prop": "w.buildingUse = some .gasStation"
     }
    ],
    "assessments": [],
-   "model": "kind := some .landCategory\nbuilt := some true\ncategoryChanged := some true",
+   "model": "kind := some .landCategory\nbuilt := some true\ncategoryChanged := some true\nbuildingUse := some .gasStation",
    "doctrines_used": [
     "no_physical_work"
    ],
@@ -137,10 +143,12 @@
    "unproved_reason": "사업의 인가(건축허가)일과 토지 전체의 면적·지역을 판결문이 적지 않았다. 지목변경 사업은 1993. 8. 12. 신설돼 KindMet에도 인가일이 필요하다. 인가일이 그 이후라면 종류 요건을 갖춘다는 조건부 결론만 부분 증명했다. 지목변경만으로 개발이익 유무를 따져 일부 토지를 빼서는 안 된다는 법리도 규칙에 없다.",
    "partial": {
     "goal": "(∀ d, w.permitDate = some d → 19930812 ≤ d) → KindMet w",
-    "proof": "intro h\nsimp only [KindMet, hf.f1]\nexact ⟨hf.f2, hf.f3, h⟩"
+    "proof": "intro h\nsimp only [KindMet, hf.f1]\nexact ⟨hf.f2, Or.inr (Or.inr (Or.inl hf.f4)), hf.f3, h⟩"
    },
    "note": "대법원은 계쟁토지를 포함한 사업이 제10호의 개발사업에 해당한다고 하고 계쟁토지를 뺀 원심을 파기했다. 개발이익이 실제로 생겼는지는 건축까지 고려해 다시 판단하라고 환송해 정해지지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "no_physical_work"
+   ]
   }
  ]
 }

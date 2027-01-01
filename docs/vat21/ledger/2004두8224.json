@@ -93,27 +93,35 @@
      "src": "s9",
      "quote": "일본에 있는 거래처로 수출한 다음, 그 수출대금은",
      "prop": "w.outbound = some .sale"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s9",
      "quote": "재화를 일본으로 수출한 사실이 확인되므로",
-     "prop": "w.exportConfirmed",
-     "note": "s9는 원심 판단이다. 대법원이 s10에서 그 사실인정과 판단을 수긍했다."
+     "prop": "w.exportProven = some true",
+     "note": "송품장, 납품서, 예금통장, 외국환신고필증 등의 증거로 원심이 인정한 사실이고 이 법원이 그 사실인정을 수긍했다(s10). 첨부서류가 없어도 영세율이라는 것은 법리(s8)이고 이 구절은 수출 사실의 인정까지다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "영세율 첨부서류를 제출하지 아니한 채",
+     "prop": "w.documentsSubmitted = some false"
     }
    ],
-   "model": "outbound := some .sale\nexportConfirmed := True",
+   "assessments": [],
+   "model": "outbound := some .sale\nexportProven := some true\ndocumentsSubmitted := some false",
    "status": "proved",
    "goal": "ZeroRated w",
-   "proof": "have h : ExportSupply w := ⟨hf.f1, Or.inr ha.a1⟩\nsimp [ZeroRated, h]",
+   "proof": "have h : ExportSupply w := Or.inl ⟨hf.f1, Or.inr hf.f2⟩\nsimp [ZeroRated, h]",
    "doctrines_used": [
     "docs_not_required"
    ],
    "same_case_doctrine": [
     "docs_not_required"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

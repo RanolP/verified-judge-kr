@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: kept_by_sublet
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임차인인 소외 정현도가 임대인인 소외 현성호의 동의를 얻어 그 주택을 피고에게 판시와 같은 내용으로 전대하여" -/
   f1 : w.leased = true
@@ -41,17 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : ∃ y l : Nat, w.viaRegistered = some y ∧ w.leftOnSublet = some l ∧ y ≤ l
   /-- [s12] 원문: "주택을 인도받아 점유를 계속해 오고있는 사실을 확정한 다음" -/
   f7 : ∃ x : Nat, w.viaDelivered = some x
+  /-- [s12] 원문: "위 정현도의 전대에 따른 주민등록의 퇴거와 점유의 이전" -/
+  f8 : ∃ x : Nat, w.delivered = some x
+  /-- [s12] 원문: "위 정현도의 전대에 따른 주민등록의 퇴거와 점유의 이전" -/
+  f9 : ∃ y : Nat, w.registered = some y
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "위 정현도에 대한 임대는그 주택을 적법하게 관리처분할 수 있는 권원에 의하여 한 것이라고 추인하지 못할바 아니므로" -/
-  a1 : w.lessorAuthorized
-  /-- [s12] 원문: "판시 주택에 관하여 주택임대차보호법에 의한 대항력을 갖추고 있던 임차인인 소외 정현도" -/
-  a2 : Perfected w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : KeptBySublet w := by
+theorem holding (w : World) (hf : Findings w) : KeptBySublet w := by
   obtain ⟨y, l, hy, hl, hle⟩ := hf.f6
-  exact ⟨ha.a2, hf.f4, hf.f5, hf.f7, y, l, hy, hl, hle⟩
+  obtain ⟨a, ha⟩ := hf.f8
+  obtain ⟨b, hb⟩ := hf.f9
+  exact ⟨⟨max a b, a, b, ha, hb, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, hf.f4, hf.f5, hf.f7, y, l, hy, hl, hle⟩
 
 #assert_no_extra_axioms holding
 
@@ -67,10 +66,8 @@ def model : World :=
     viaRegistered := some 19860101
     leftOnSublet := some 19860102 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19860101, 19860102, rfl, rfl, by decide⟩, ⟨_, rfl⟩⟩, ⟨?_, ?_⟩⟩
-  · simp [model, World.base]
-  · exact ⟨19850101, 19850101, 19850101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩
+theorem consistent : Findings model := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, ⟨19860101, 19860102, rfl, rfl, by decide⟩, ⟨_, rfl⟩, ⟨_, rfl⟩, ⟨_, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -23,12 +23,10 @@ namespace I1
 [s9] 원문: "이러한 원심의 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "위 각 공구별 공사준공일을 기준으로 그 각 공구에 해당하는 택지들에 대한 개발부담금의 부과종료시점을 산정하여야 한다고 판단하였다" -/
   f1 : w.assumedEnd = some .workDone
-  /-- [s8] 원문: "주택건설업자 등에게 위 택지를 분양한 후" -/
-  f2 : w.buyer = some .outsiders
   /-- [s8] 원문: "위 택지를 분양한 후 첫 회 부불금을 지급받은 날 또는 건축착공신고일 이후에도 조성공사를 계속하여" -/
   f3 : w.saleEarlier = some true
   /-- [s8] 원문: "단계별 최종 준공일 이전인 각 공구별 공사준공일" -/
@@ -49,7 +47,6 @@ theorem holding (w : World) (hf : Findings w) : JointDevEnd w := by
 def model : World :=
   { World.base with
     assumedEnd := some .workDone
-    buyer := some .outsiders
     saleEarlier := some true
     workDoneEarlier := some true
     jointDevelopment := some true
@@ -57,7 +54,7 @@ def model : World :=
     infraDone := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

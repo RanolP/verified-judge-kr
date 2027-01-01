@@ -76,33 +76,24 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: future_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "이 사건 2005. 7. 7.자 분양계약의 중개행위를 하였다" -/
-  f1 : w.dealRole = some .intermediary
-  /-- [s11] 원문: "분양계약의 중개행위를 하였다" -/
-  f2 : w.stage = some .forming
-  /-- [s11] 원문: "2005. 7. 7.자 분양계약" -/
-  f3 : w.actDate = some 20050707
   /-- [원심 서울고등법원 2011-08-25 선고 2010나123181 · a110] 원문: "이미 동, 호수가 특정되어 분양계약이 체결된 것"
   상급심이 수긍함: [s16] "같은 취지의 원심판단은 정당하고" -/
   f4 : w.object = some .designatedUnit
 
-theorem holding (w : World) (hf : Findings w) : BrokerageAct w := by
-  exact brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : ObjectOk w := by
+  exact objectOk_of w hf.f4 (by simp [Obj.Covered])
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    dealRole := some .intermediary
-    stage := some .forming
-    actDate := some 20050707
     object := some .designatedUnit }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

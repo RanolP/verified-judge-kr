@@ -104,28 +104,52 @@
      "name": "f2",
      "src": "s8",
      "quote": "같은 달 14. 경 좌상완신경총 손상 및 좌상지 완전마비 상태에 이르러 더 이상 이를 회복할 수 없게 된 사실",
-     "prop": "∃ d, w.disabledOn = some d ∧ 19851101 ≤ d ∧ d ≤ 19851130",
-     "note": "\"같은 달\"은 1985. 11.이다. \"14. 경\"이므로 그 달 안이라고만 적었다. s9가 적법히 확정된 사실관계라고 했다."
+     "prop": "∃ d, w.disabledOn = some d ∧ 19851104 ≤ d ∧ d ≤ 19851130",
+     "note": "\"같은 달\"은 1985. 11.이다. \"14. 경\"이고 퇴직(11. 4.) 뒤이므로 그 달의 퇴직일 이후라고만 적었다. s9가 적법히 확정된 사실관계라고 했다."
     },
     {
      "name": "f3",
      "src": "s8",
      "quote": "1991.10.2. 에 이 사건 장해보상금청구를 하였으므로",
      "prop": "w.acts = some [.claim 19911002]",
-     "note": "판결이 말하는 급여청구는 이것 하나다."
+     "note": "법원이 인정한 급여청구는 이것 하나다."
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "같은 해 11. 4. 퇴직하였고",
+     "prop": "w.exit = some (.actual 19851104)",
+     "note": "\"같은 해\"는 1985년이다. 폐질상태에 이른 날(f2)은 퇴직한 뒤다."
     }
    ],
    "goal": "Expired w",
    "doctrines_used": [
-    "accrual_disability"
+    "interruption_burden"
    ],
    "status": "proved",
-   "proof": "obtain ⟨a, haa, h1, h2⟩ := hf.f2\nrefine ⟨a, by simp [AccruedOn, hf.f1, haa], _, hf.f3, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_le_of_lt (Nat.add_le_add_right h2 50000) (by decide)",
-   "model": "right := some (.abstract .disability)\ndisabledOn := some 19851114\nacts := some [.claim 19911002]",
-   "same_case_doctrine": [
-    "accrual_disability"
-   ],
-   "note": "장해연금 청구로 보아야 한다거나 매달 생긴다는 주장(s10)에 대한 판단은 들어 있지 않다."
+   "proof": "obtain ⟨a, haa, h1, h2⟩ := hf.f2\nrefine ⟨a, by simp [AccruedOn, hf.f1, haa, hf.f4, Exit.date, h1], _, hf.f3, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_le_of_lt (Nat.add_le_add_right h2 50000) (by decide)",
+   "model": "right := some (.abstract .disability)\nexit := some (.actual 19851104)\ndisabledOn := some 19851114\nacts := some [.claim 19911002]",
+   "same_case_doctrine": [],
+   "note": "장해연금 청구로 보아야 한다거나 매달 생긴다는 주장(s10)에 대한 판단은 들어 있지 않다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제51조 제1항",
+      "quote": "퇴직후 3년이내에 그 질병 또는 부상으로 인하여 폐질상태로 된 때에는 대통령령이 정하는 폐질의 정도에 따라 본인이 원하는 바에 의하여 장해연금 또는 장해보상금을 지급한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "3735"
+     },
+     {
+      "law": "공무원연금법",
+      "article": "제81조 제1항",
+      "quote": "장기급여에 있어서는 5년간 이를 행사하지 아니할 때에는 시효로 인하여 소멸한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "3735"
+     }
+    ]
+   }
   }
  ]
 }

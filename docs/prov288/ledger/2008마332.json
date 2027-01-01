@@ -200,7 +200,10 @@
    "proof": "simp only [CancelGround, hf.f1]\nexact Or.inl ⟨⟨hf.f6, _, Or.inr hf.f7, by decide⟩, by simp [ValidOrder, hf.f2], Or.inl hf.f8,\n  Or.inl (by simp [NoLiveSuit, hf.f4])⟩",
    "same_case_doctrine": [
     "withdrawal_refile"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -129,7 +129,8 @@
      "src": "s10",
      "quote": "원고는 긴급구속을 당한 그 때 자신이 범죄사실 및 구속이유를 고지받지 못하였다는 점과, 변호인에게 전화하는 것을 거절당함으로써 변호인의 조력을 받을 권리를 침해받았다는 것을 알았다고 보아야 할 것이므로, 원고의 손해배상청구권의 소멸시효는 그 때부터 진행된다고 할 것이고",
      "prop": "w.knewOn 19920422",
-     "note": "대법원의 판단. '긴급구속을 당한 그 때'의 날짜는 s8의 '피고 1이 원고를 긴급구속한 1992. 4. 22.'에서 가져왔다."
+     "note": "대법원의 판단. '긴급구속을 당한 그 때'의 날짜는 s8의 '피고 1이 원고를 긴급구속한 1992. 4. 22.'에서 가져왔다.",
+     "disputed": true
     }
    ],
    "goal": "Lapsed w",
@@ -140,7 +141,19 @@
    "proof": "obtain ⟨c, hc, hlt⟩ := hf.f2\nexact lapsed_of_short w (short_lapsed_intro w 19920422 c hf.f1 ha.a1 hc hlt)",
    "model": "claimDate := some 19960101\nknewOn := fun d => d = 19920422",
    "consistent_proof": "exact ⟨⟨rfl, ⟨19960101, rfl, by decide⟩⟩, ⟨rfl⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

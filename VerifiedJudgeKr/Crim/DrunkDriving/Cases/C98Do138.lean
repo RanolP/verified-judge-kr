@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s20] 원문: "이 점에 관하여 피고인에게 무죄를 선고하였는바, 기록에 의하여 관계 증거를 살펴보면 원심의 이러한 판단은 옳고"
+
+**미증명** (circular): 다툰 것은 0.18%로 운전했다는 증거를 믿을 수 있는지 하나다(채증법칙 위배, s20). 증거를 배척하고 "달리 범죄의 증명이 없다"고 한 사실판단(¬ OverLimit w)을 전제로 받으면 결론까지 규칙이 하는 일이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -33,21 +35,13 @@ structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "피고인이 이 사건 교통사고 당시 혈중알코올농도 0.18%의 주취상태로 운전하였다는 점에 부합하는 증거들은 믿기 어렵고, 달리 범죄의 증명이 없다" -/
   a1 : ¬ OverLimit w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     penalty := some .art107_2 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · intro ⟨b, hb, _⟩
-    simp [model, World.base] at hb
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]
 
 #assert_no_extra_axioms consistent
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s10] 원문: "원심의 판단은 정당한 것으로 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: avoidance_incidental
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,14 +32,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 주식의 명의신탁은" -/
   f2 : w.asset = .share
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 주식의 명의신탁은 조세회피 목적이 아니라 종전의 명의신탁을 해지하고 명의신탁자인 소외 1 앞으로 명의를 회복하는 데 따른 번잡한 절차를 회피하고자 하는 목적이 있었다고 볼 것이고" -/
-  a1 : ¬ w.avoidance
+  /-- [s9] 원문: "종전의 명의신탁을 해지하고 명의신탁자인 소외 1 앞으로 명의를 회복하는 데 따른 번잡한 절차를 회피하고자 하는 목적이 있었다고 볼 것이고" -/
+  a1 : w.reason = .other
+  /-- [s9] 원문: "그 명의신탁에 부수하여 소외 1이 회피할 수 있는 조세는 양도소득세 정도인데 그 액수가 미미한" -/
+  a2 : w.saving = .minor
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
-  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1
+  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +48,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w 
 def model : World :=
   { World.base with
     lawBefore := some 8828
-    asset := .share }
+    asset := .share
+    reason := .other
+    saving := .minor }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

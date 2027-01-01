@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s15] 원문: "이러한 원심의 판단은 옳은 것으로 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: control_sale_price
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -35,17 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .unlistedShare
   /-- [s13] 원문: "피고가 이 사건 처분을 하면서 상속재산에 포함된 주식회사 흥농종묘(이하 '소외 회사'라 한다)의 비상장주식 298,801주의 시가로 본 위 주식의 양도가액" -/
   f5 : w.method = .market
-  /-- [s13] 원문: "비상장주식 298,801주의 시가로 본 위 주식의 양도가액" -/
-  f6 : ∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true
+  /-- [s13] 원문: "비상장주식 298,801주의 시가로 본 위 주식의 양도가액에는 소외 회사의 경영권 이전에 대한 대가가 포함되어 있으므로" -/
+  f6 : ∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true ∧ e.withControl = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "위 주식의 양도가액에는 소외 회사의 경영권 이전에 대한 대가가 포함되어 있으므로 그 양도가액을 시가로 볼 수 없다" -/
-  a1 : ∀ e, e ∈ w.used → e.kind = .sale → ¬ w.sound e
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  obtain ⟨e, hu, hk, ho⟩ := hf.f6
-  exact not_lawful_market_of_not_market hf.f5 hu (not_market_of_not_sound (ha.a1 e hu hk))
+theorem holding (w : World) (hf : Findings w) : ControlPriceMisused w := by
+  exact ⟨hf.f5, Or.inr hf.f4, hf.f6⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,12 +53,10 @@ def model : World :=
     baseDate := 19980326
     asset := .unlistedShare
     method := .market
-    used := [{ kind := .sale, amount := 0, date := none, own := true }] }
+    used := [{ kind := .sale, amount := 0, date := none, own := true, withControl := true }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩
-  intro e _ _ h
-  exact h
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

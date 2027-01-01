@@ -29,17 +29,17 @@ structure Findings (w : World) : Prop where
   f1 : w.transfer = some 19881228
   /-- [s7] 원문: "소득세법시행령(1988.12.31. 대통령령 제12564호로 개정되기 전의 것) 제15조 제3항" -/
   f2 : w.decreeBefore = some 12564
-  /-- [s9] 원문: "이 사건 건물은 그 양도 당시 주거용부분의 면적이 비주거용의 면적보다 작은 사실을 알 수 있으므로" -/
-  f3 : ∃ d o, w.dwellingArea = some d ∧ w.otherArea = some o ∧ d < o
+  /-- [s9] 원문: "건물 본체의 전부와 별체의 상당부분은 병원용도인 상태에서 빈집으로 방치되어 있어서" -/
+  f4 : w.partUse = some .business
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "건물 본체의 전부와 별체의 상당부분은 병원용도인 상태에서 빈집으로 방치되어 있어서" -/
-  a1 : w.otherPurpose
+  /-- [s9] 원문: "이 사건 건물은 그 양도 당시 주거용부분의 면적이 비주거용의 면적보다 작은 사실을 알 수 있으므로" -/
+  a1 : ∃ d o, w.dwellingArea = some d ∧ w.otherArea = some o ∧ d < o
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MixedExcluded w := by
-  obtain ⟨d, o, hd, ho, h⟩ := hf.f3
-  exact ⟨ha.a1, d, o, hd, ho, Nat.le_of_lt h⟩
+  obtain ⟨d, o, hd, ho, h⟩ := ha.a1
+  exact ⟨Or.inr hf.f4, d, o, hd, ho, Nat.le_of_lt h⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +50,10 @@ def model : World :=
     decreeBefore := some 12564
     dwellingArea := some 1
     otherArea := some 2
-    otherPurpose := True }
+    partUse := some .business }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ⟨1, 2, ?_, ?_, ?_⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨⟨1, 2, ?_, ?_, ?_⟩⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

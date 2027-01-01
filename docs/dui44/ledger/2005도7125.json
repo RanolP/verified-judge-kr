@@ -105,7 +105,8 @@
      "src": "s7",
      "quote": "피고인은 이 사건 음주측정 당시 통증으로 인하여 깊은 호흡을 하기 어려웠고 그 결과 음주측정이 제대로 되지 아니하였던 것으로 보이므로",
      "prop": "w.unableToBlow",
-     "note": "원심의 판단이고 s8이 수긍했다. s6의 법리(신체 이상 등으로 호흡측정이 불가능 내지 심히 곤란한 경우)를 적용한 판단이다."
+     "note": "원심의 판단이고 s8이 수긍했다. s6의 법리(신체 이상 등으로 호흡측정이 불가능 내지 심히 곤란한 경우)를 적용한 판단이다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
@@ -113,11 +114,14 @@
     "unable_to_blow"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_complied w ?_\nsimp [NotComplied, hf.f2, hf.f3, ha.a1]",
+   "proof": "refine not_refusal_of_complied w ?_\nsimp [NotComplied, UnableToBlow, hf.f2, hf.f3, ha.a1]",
    "model": "lawBefore := some 7545\nrequest := some .breathalyzer\nresponse := some .insufficient\nunableToBlow := True",
    "same_case_doctrine": [
     "unable_to_blow"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

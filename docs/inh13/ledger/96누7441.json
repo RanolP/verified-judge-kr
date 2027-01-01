@@ -163,21 +163,19 @@
      "prop": "w.giftTiming = .within 3"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s15",
-     "quote": "상속개시 전 3년 이내에 망 소외 2가 원고에게 증여한 재산을 상속세법(1990. 12. 31. 법률 제4283호로 개정되기 전의 것, 이하 같다) 제4조 제1항에 의하여",
-     "prop": "w.inStatutoryPeriod"
-    }
+   "assessments": [],
+   "doctrines_used": [
+    "old_gift_years"
    ],
-   "doctrines_used": [],
    "status": "proved",
    "goal": "GiftAdded w",
-   "proof": "refine ⟨hf.f1, .heir, hf.f2, Or.inl ⟨?_, ha.a1⟩⟩\nsimp [GiftOld0, verIn, hf.f3]",
-   "model": "giftMade := true\ndonee := some .heir\nlawBefore := some 4283\ngiftTiming := .within 3\ninStatutoryPeriod := True",
-   "note": "법률 제4283호 개정 전 구 상속세법 제4조 제1항의 합산기간은 조문 원문이 없어 규칙이 계산하지 않는다. 법원이 '상속개시 전 3년 이내'의 증여를 그 조항에 의하여 산입한 것이 옳다고 한 판단을 법정 기간 안이라는 판단 전제(a1)로 받았다. 증여일·상속개시일·금액은 판결문에 없다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨hf.f1, .heir, hf.f2, Or.inl ⟨by simp [GiftOld0, verIn, hf.f3], Or.inl ⟨hf.f3, ?_⟩⟩⟩\nsimp [InYears, hf.f4, years31, Donee.isHeir]",
+   "model": "giftMade := true\ndonee := some .heir\nlawBefore := some 4283\ngiftTiming := .within 3",
+   "note": "법률 제4283호 개정 전 구 상속세법 제4조 제1항의 합산기간은 조문 원문이 없어 규칙이 계산하지 않는다. 법원이 '상속개시 전 3년 이내'의 증여를 그 조항에 의하여 산입한 것이 옳다고 한 판단을 법정 기간 안이라는 판단 전제(a1)로 받았다. 증여일·상속개시일·금액은 판결문에 없다. (2027-01 강도 점검) 합산기간 안이라는 판단 전제를 빼고, 92누1230·93누8092가 옮긴 조문(상속인 3년)에서 계산했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "96누7441-4",
@@ -212,7 +210,7 @@
    "assessments": [],
    "doctrines_used": [
     "disposal_date",
-    "old_law_quoted"
+    "old_law_1y50m"
    ],
    "status": "proved",
    "goal": "¬ Presumed w",
@@ -221,7 +219,10 @@
    "note": "s18의 '상속세법 제7조의2 제1항'은 s15의 '(1990. 12. 31. 법률 제4283호로 개정되기 전의 것, 이하 같다)'를 이어받는다(참조조문 [4]도 같다). 그 판은 1년 이내 처분이 요건이고, 매매계약일이 1년 이전이어서 기간 요건을 채우지 못한다. '1년 이전'을 '1년 전보다 앞선다'(.before 1)로 옮겼다.",
    "same_case_doctrine": [
     "disposal_date"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

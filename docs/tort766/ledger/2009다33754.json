@@ -999,30 +999,32 @@
      "src": "s9",
      "quote": "1977. 10. 12. 피고 소속 군무원 소외 1의 그 판시와 같은 직무수행 중의 불법행위로 인하여 소외 2가 납북된 사고가 발생한 사실",
      "prop": "w.inNorth 19771012 = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "이 사건 불법행위일인 위 1977. 10. 12.",
-     "prop": "w.tortOn 19771012"
+     "name": "f5",
+     "src": "s9",
+     "quote": "1977. 10. 12. 피고 소속 군무원 소외 1의 그 판시와 같은 직무수행 중의 불법행위로 인하여 소외 2가 납북된 사고가 발생한 사실",
+     "prop": "w.actDate = some 19771012"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "exercisable_start",
     "abducted_no_run"
    ],
    "status": "proved",
-   "model": "debtor := .state\nabductedSelf := true\ninNorth := fun _ => true\ntortOn := fun d => d = 19771012",
+   "model": "debtor := .state\nabductedSelf := true\ninNorth := fun _ => true\nactDate := some 19771012",
    "same_case_doctrine": [
     "abducted_no_run",
     "exercisable_start"
    ],
    "goal": "¬ w.abductedSpecial → NotRunFromTort w",
-   "proof": "exact fun hs => ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
-   "note": "s11의 '다른 특별한 사정이 없는 한'이라는 유보는 판결문에 그런 사정이 없다는 구절이 따로 없어 전제로 받지 않고 목표의 조건으로 남겼다. 환송 판결이라 시효 완성 여부의 최종 결론은 아니다."
+   "proof": "exact fun hs => ⟨19771012, hf.f5, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "s11의 '다른 특별한 사정이 없는 한'이라는 유보는 판결문에 그런 사정이 없다는 구절이 따로 없어 전제로 받지 않고 목표의 조건으로 남겼다. 환송 판결이라 시효 완성 여부의 최종 결론은 아니다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2009다33754-2",

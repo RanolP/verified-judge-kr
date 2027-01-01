@@ -166,15 +166,50 @@
      "src": "s13",
      "quote": "감액경정하여 줄 것을 청구하였으나",
      "prop": "w.subject = .tax"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "추가신고기한 내인 2012. 9. 28. 2002년 내지 2010년 귀속 종합소득세 추가신고서를 제출하였으므로",
+     "prop": "∃ d, w.addlDue = some d ∧ 20120928 ≤ d",
+     "note": "추가신고기한의 날짜는 적혀 있지 않다. 그 기한 안인 날이 2012. 9. 28.이라는 만큼만 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "2002년 내지 2010년 귀속 종합소득세",
+     "prop": "∃ y, w.taxYear = some y ∧ 2002 ≤ y ∧ y ≤ 2010",
+     "note": "어느 귀속연도든 같은 증명이 선다."
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "2002년 내지 2010년 귀속 종합소득세",
+     "prop": "w.levy = .other"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.increaseDate = none",
+     "note": "소득처분과 소득금액변동통지가 있었을 뿐 원고의 종합소득세를 증액한 처분은 나오지 않는다."
     }
    ],
-   "goal": "Standing1 w",
-   "doctrines_used": [],
+   "goal": "OrdinaryOk w",
+   "doctrines_used": [
+    "addl_due",
+    "addl_full_scope"
+   ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nhave _ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inl hf.f2⟩",
-   "model": "filing := some .onTime\nclaimDate := some 20121031",
-   "note": "쟁점은 소득처분에 따라 추가신고한 원천납세의무자가 제1항 제1호의 경정청구권을 (실제 납부한 세액 한도가 아니라 추가신고 대상 전부에 대하여) 행사할 수 있는지이고, 법원은 '경정청구를 할 수 있다'는 원심 판단(s14)을 수긍했다. 청구권자 판단이므로 목표를 Standing1 w로 했다. 인정사실은 모두 원심 인정사실을 소개한 s13에서 왔고 대법원이 s16에서 수긍했다(사실인정을 다툰 상고이유 제2점도 s19·s20에서 배척). 규칙에는 '경정청구권의 범위가 실제 납부세액으로 제한되지 않는다'(s11)는 법리와 환급청구권자 구분(s12)이 따로 없고, Standing1은 본인 청구·기한 내 신고만 본다. 기간(OrdinaryTimely)은 법원이 판단하지 않았다. 추가신고·자진납부 기한(addlDue)은 판결문에 날짜로 적혀 있지 않다(s14 '추가신고기한 내인 2012. 9. 28.'만 있다). s10의 법령 문언(통지서를 받은 날이 속하는 달의 다음다음 달 말일)과 통지일(2012. 7. 1., 7. 2.)로 계산하면 2012. 9. 30.이 되지만, 재료가 법령 문장과 달력에 걸쳐 있어 인정사실로 옮기지 않았고 그래서 OrdinaryOk w까지 가지 않았다. 귀속연도가 2002~2010년 여럿이라 taxYear·due도 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨d, hd, hl⟩ := hf.f5\nobtain ⟨y, hy, h1, _⟩ := hf.f6\nrefine ⟨Or.inl ⟨hf.f1, Or.inl hf.f2⟩, by simp only [SubjectCovered, hf.f4], ?_, ?_⟩\n· exact ⟨d, 20121031, Or.inl hd, hf.f3, Or.inl ⟨not_proviso_of_no_increase w hf.f8, Or.inl (Nat.le_trans (by decide) (Nat.add_le_add_right hl _))⟩⟩\n· exact ⟨by simp [hf.f7], by simp [hf.f7], by simp [hf.f7], Or.inl ⟨y, hy, Nat.le_trans (by decide) h1⟩⟩",
+   "model": "filing := some .onTime\nclaimDate := some 20121031\naddlDue := some 20120930\ntaxYear := some 2002",
+   "note": "결론은 추가신고를 한 원천납세의무자가 제1항 제1호의 경정청구를 할 수 있다는 원심(s14)을 수긍한 것이다. 목표를 청구권자에서 제1항의 요건 전부(청구권자·대상·기간)로 올렸다. 청구한 금액은 원고가 실제로 낸 19,035,100원을 훨씬 넘는데 규칙에는 납부세액을 한도로 하는 요건이 없다. 그런 한도가 없다는 것(s11)이 상고심에서 다툰 점이고 이 판결만 말했다. 환급청구권자가 누구인지(s12)는 말하지 않는다.",
+   "same_case_doctrine": [
+    "addl_due",
+    "addl_full_scope"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

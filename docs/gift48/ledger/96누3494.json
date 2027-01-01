@@ -99,12 +99,6 @@
      "prop": "w.ministerRecognized = some true"
     },
     {
-     "name": "f2",
-     "src": "s9",
-     "quote": "연장승인한 사업추진 기간 내에 출연받은 재산을 전부 출연목적에 사용하였으므로",
-     "prop": "w.usedWithinRecognized = some true"
-    },
-    {
      "name": "f3",
      "src": "s9",
      "quote": "소관 세무서장에게 보고하지 아니하였다 하더라도 증여세 부과대상에서 제외된다고 판단하였는바, 기록과 앞에서 살펴본 법리에 비추어 보면 원심의 이와 같은 사실인정과 판단은 옳고, 주무부장관이 사용기간을 사용기간 도과 이전으로 소급하여 연장하여 준 이상 연장승인신청을 사용기간 도과 후에 하였다고",
@@ -116,18 +110,38 @@
      "src": "s9",
      "quote": "주무부장관이 사용기간을 사용기간 도과 이전으로 소급하여 연장하여 준",
      "prop": "w.recognizedRetro = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "토지와 현금 등을 출연하여 1990. 9. 3. 설립등기를 마친",
+     "prop": "∃ d, w.donationDate = some d ∧ d ≤ 19900903",
+     "note": "출연한 날은 설립등기일보다 늦지 않다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "연장승인한 사업추진 기간 내에 출연받은 재산을 전부 출연목적에 사용하였으므로",
+     "prop": "w.usedWithinRecognized = some true",
+     "disputed": false,
+     "note": "원심이 인정한 사실은 현금 등을 새 사업지의 매수대금에 쓰고 목왕리 토지를 기본재산으로 편입했다는 것이고, 그것이 출연목적의 사용이라는 것은 판단이라 판단 전제로 옮겼다. 대법원이 따로 판단한 것은 보고와 신청 시기뿐이다."
+    }
+   ],
    "status": "proved",
-   "model": "ministerRecognized := some true\nusedWithinRecognized := some true\nextDisputes := [.notReported, .lateApplication]\nrecognizedRetro := some true",
+   "model": "ministerRecognized := some true\nusedWithinRecognized := some true\nextDisputes := [.notReported, .lateApplication]\nrecognizedRetro := some true\ndonationDate := some 19900903",
    "same_case_doctrine": [
     "recognition_suffices",
     "retro_extension"
    ],
    "goal": "RecognitionStands w",
-   "proof": "refine ⟨⟨hf.f1, hf.f2⟩, by simp [hf.f3], ?_⟩\nintro o ho\nrw [hf.f3] at ho\nsimp at ho\nrcases ho with rfl | rfl\n· trivial\n· exact hf.f4",
-   "note": "보고 요건에 관한 다툼은 94누8600의 법리로, 신청이 늦었다는 다툼은 이 판결의 말(s9)로 물리친다. 전부 출연목적에 사용했다는 것은 원심의 인정사실이다."
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f5\nrefine ⟨⟨⟨d, hd, Nat.lt_of_le_of_lt hle (by decide)⟩, hf.f1, ha.a1⟩, by simp [hf.f3], ?_⟩\nintro o ho\nrw [hf.f3] at ho\nsimp at ho\nrcases ho with rfl | rfl\n· trivial\n· exact hf.f4",
+   "note": "보고 요건에 관한 다툼은 94누8600의 법리로, 신청이 늦었다는 다툼은 이 판결의 말(s9)로 물리친다. 전부 출연목적에 사용했다는 것은 원심의 인정사실이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "수긍한 판단은 연장승인 기간 안에 사용했으므로 과세대상에서 빠진다는 것이고, 막는 사유로 판단한 것은 보고를 안 한 것과 신청이 늦은 것뿐이다(s9). 목표가 그 전부다"
+   }
   }
  ]
 }

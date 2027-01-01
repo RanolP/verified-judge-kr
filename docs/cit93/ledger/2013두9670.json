@@ -145,21 +145,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "territorial_patent"
-   ],
+   "doctrines_used": [],
    "model": "patentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s17",
     "quote": "이러한 원심의 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nsimp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, hf.f5, hf.f2, hf.f3]",
-   "note": "종전 법리(.territorial)로 증명했다. 2021두59908이 이 해석을 변경했으므로 .factualUse에서는 국내 사실상 사용 여부가 남는다.",
-   "same_case_doctrine": [
-    "territorial_patent"
-   ]
+   "status": "unproved",
+   "note": "2027-01 강도 점검에서 내렸다. 종전에는 등록국 밖의 특허 사용을 관념할 수 없다는 해석으로 증명했다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결의 법리(미국법인의 국내 미등록 특허권 대가는 한·미 조세조약상 국내원천소득이 될 수 없다)는 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 2013두9670 판결을 들어 변경했다. 변경된 법리로는 특허기술이 국내 제조·판매에 사실상 쓰인 대가인지에 따라 결론이 달라지는데 그 인정사실이 없다. 폐기된 법리로 결론을 끌어내지 않는다."
   }
  ]
 }

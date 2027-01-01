@@ -156,14 +156,18 @@
    "same_case_doctrine": [
     "retrial_suit"
    ],
-   "goal": "¬ TaxpayerBreachE w",
-   "proof": "exact no_taxpayerE_of_harmless w (by simp [hf.f1, Conduct.harmless])",
+   "goal": "¬ TaxpayerBreach w",
+   "proof": "exact no_taxpayer_of_harmless w (by simp [hf.f1, Conduct.harmless])",
    "model": "betrayalGrounds := [.retrialSuit, .laterContest]",
    "doctrines_used": [
     "retrial_suit",
     "later_contest"
    ],
-   "note": "재심의 소 제기에 관한 법리 문장은 원심의 것이고, 대법원이 \"그 판시와 같은 이유로\" 배척한 원심을 수긍했다(s21)."
+   "note": "재심의 소 제기에 관한 법리 문장은 원심의 것이고, 대법원이 \"그 판시와 같은 이유로\" 배척한 원심을 수긍했다(s21).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21의 결론은 피고의 신의칙 위반 주장을 받아들이지 않은 것뿐이다"
+   }
   }
  ]
 }

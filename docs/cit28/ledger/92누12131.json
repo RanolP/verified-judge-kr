@@ -227,11 +227,14 @@
    "proof": "intro h\nexact h.2.2.1 ⟨hf.f1, 1989, hf.f2, by omega⟩",
    "model": "freeShare := true\nfiscalYear := some 1989",
    "doctrines_used": [
-    "bonus_share"
+    "free_share_pre1990"
    ],
    "same_case_doctrine": [
-    "bonus_share"
-   ]
+    "free_share_pre1990"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

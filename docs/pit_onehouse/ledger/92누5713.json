@@ -131,34 +131,29 @@
      "prop": "w.acquired = some 19871224"
     },
     {
-     "name": "f8",
-     "src": "s7",
-     "quote": "그 주택에서 1년 9개월 정도 거주하다가",
-     "prop": "w.resMonths = some 21",
-     "note": "1년 9개월 = 21개월. 판결문은 '정도'라고 적었다. 증명에는 쓰지 않는다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
+     "name": "f9",
      "src": "s9",
      "quote": "신·구주택의 거주기간을 통산하면 3년 이상이 됨이 역수상 명백하여",
-     "prop": "Res w 36",
-     "note": "구주택 거주기간의 개월 수가 판결문에 없어(취득하여 거주하다가 헐었다고만 인정) 통산 3년 이상이라는 법원의 계산 판단을 전제로 받는다."
+     "prop": "∃ r p, w.resMonths = some r ∧ w.priorResMonths = some p ∧ 36 ≤ r + p",
+     "note": "두 주택에서 산 기간을 더한 값이다. 개월 수는 적지 않아 합이 36개월 이상이라는 것만 옮겼다. 다툰 것은 더해도 되는지(통산)이고 그 답은 규칙(Res)이 한다."
     }
    ],
-   "goal": "PeriodOk w",
+   "assessments": [],
+   "goal": "Alone w → OneHouse w",
    "doctrines_used": [
     "rebuild_aggregate"
    ],
    "status": "proved",
-   "proof": "refine ⟨19890930, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f4])⟩, ?_⟩\nright; right; left\nrefine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨ha.a1, 19720306, Or.inr ⟨hf.f5, hf.f6⟩, by decide⟩⟩",
+   "proof": "intro h1\nobtain ⟨r, p, hr, hp, hsum⟩ := hf.f9\nrefine ⟨by simp [SubjectOk, hf.f4], single_of_alone w h1, 19890930, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f4])⟩, ?_⟩\nrefine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, 19720306, Or.inr ⟨hf.f5, hf.f6⟩, by decide⟩⟩))\nexact Or.inr ⟨hf.f5, p, hp, Or.inr ⟨r, hr, hsum⟩⟩",
    "model": "decreeBefore := some 13194\ntransfer := some 19890930\nrebuilt := true\npriorAcquired := some 19720306\nacquired := some 19871224\nresMonths := some 21\npriorResMonths := some 36",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Res]",
-   "note": "법원이 판단한 것은 거주기간 요건(신·구주택 통산 3년 이상)이므로 약한 목표 PeriodOk w를 증명했다. 세대에 다른 주택이 없다는 인정사실 구절은 따로 없다(s8의 '원심이 확정한 바와 같이 1세대가 … 1개의 주택을 보유하고서'는 법리 문장). 규칙상으로는 구주택 취득일(1972. 3. 6.)부터 보유기간을 통산한 5년 보유로도 PeriodOk가 나오지만 법원의 이유(3년 거주)를 따랐다. 대상은 (주소 1) 대지와 그 지상 건물 부분이다.",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨21, 36, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]",
+   "note": "대상은 (주소 1) 대지와 그 지상 건물 부분이다. 원심이 확정한 사실 가운데 세대에 다른 주택이 없다는 구절은 따로 없고, s8이 \"원심이 확정한 바와 같이 1세대가 일정한 대지 위에 1개의 주택을 보유하고서\"라고 법리 속에서 말할 뿐이라, 다른 주택이 없다는 것은 목표의 가정(Alone w)으로 두었다. 2027-01: 통산 3년 이상이라는 판단 전제를 두 주택의 거주기간을 더한 값이라는 사실로 낮추고, 목표를 기간 요건에서 비과세 요건 전체로 올렸다.",
    "same_case_doctrine": [
     "rebuild_aggregate"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "92누5713-2",

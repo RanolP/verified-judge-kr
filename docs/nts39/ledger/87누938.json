@@ -125,41 +125,41 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.role = .shareholder",
      "src": "s15",
-     "quote": "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고"
+     "quote": "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고",
+     "prop": "w.role = .shareholder"
     },
     {
      "name": "f2",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
      "src": "s15",
-     "quote": "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고"
+     "quote": "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
     },
     {
      "name": "f3",
      "src": "s15",
-     "quote": "위 소외회사는 현재까지 주권을 발행한 일이 없는 비상장법인으로서",
-     "prop": "w.listing = .unlisted"
-    }
-   ],
-   "assessments": [
+     "quote": "일부주식을 원고 모르게 원고의 이름으로 인수한 것으로 서류를 정리하여 법인세등에 관한 세무신고를 할 때에 원고를 주주로 신고하였는데",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true"
+    },
     {
-     "name": "a1",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "name": "f4",
      "src": "s15",
-     "quote": "원고가 주주로 주주명부등에 올라있기는 하였으나 그의 의사에 기해 이루어진 것이 아니었고 원고는 그 자신이 주주로 올라있는 사실도알지 못하여 원고가 주주라고 볼 수도 없을 뿐더러"
+     "quote": "위 소외회사의 주주로 되어 있는 사실도 모르고 있었고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정을 대법원이 '원심의 위와 같은 사실인정과 판단은 정당하고'라고 수긍했다. 주식이동상황명세서·주주명부에 올라 있다는 것은 인정사실(registered)로, 본인 의사에 기하지 않아 주주라고 볼 수 없다는 판단은 평가(nominal)로 받았다. 비상장법인(f3)은 증명에 쓰이지 않는다. 1984.6.23. 원고 명의 주식 전부가 양도됐다는 인정은 체납 국세 가운데 일부(1985년 9월 수시분 제외)의 성립일에만 관계되는 덧붙인 이유이고 성립일 날짜가 없어 옮기지 않았다. 원고 명의 지분율과 동생 곽운영의 보유(1980.8.2경 50% 인수, 그 뒤 증자)는 성립일 현재 값이 판결문에 없다. 모델의 bp := 0은 임의의 값이다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 다른 사람이 원고 모르게 원고 이름을 주주로 올렸다는 인정사실에서 명의 도용 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 1984.6.23. 원고 명의 주식이 양도됐다는 덧붙인 이유는 일부 세액에만 관계되어 쓰지 않았다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

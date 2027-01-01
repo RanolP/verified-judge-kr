@@ -246,19 +246,24 @@
      "src": "s21",
      "quote": "이 사건 공정증서에 표시된 권리인 공사대금 3억 4,968만 원의 채권은 이 사건 가압류의 피보전권리와 청구기초의 동일성이 인정되므로",
      "prop": "w.sameBasis",
-     "note": "판결문에 드러난 다툼은 소송 밖에서 얻은 집행증서로 제3호 사유를 막을 수 있는지다(s22). 청구기초의 동일성을 다퉜다는 문장은 없다."
+     "note": "판결문에 드러난 다툼은 소송 밖에서 얻은 집행증서로 제3호 사유를 막을 수 있는지다(s22). 청구기초의 동일성을 다퉜다는 문장은 없다.",
+     "disputed": false
     }
    ],
-   "goal": "¬ CancelGround w",
+   "goal": "¬ w.willUnclear → ¬ CancelGround w",
    "doctrines_used": [
     "other_title"
    ],
    "status": "proved",
-   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrcases hp.1 with h | h\n· revert h; decide\n· exact h ha.a1",
+   "proof": "intro hc\nsimp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f3] at hp\nrw [suitYears_three w (by decide) hf.f4] at hp\nrcases hp.1 with h | h | h\n· revert h; decide\n· exact h ha.a1\n· exact hc h",
    "model": "ground := some .noSuit\nstart := some (.executed 20080521)\naction := some (.title 20110223)\nform := some .decision\nsameBasis := True",
    "same_case_doctrine": [
     "other_title"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "법리(s17)는 채권의 실현·회수의사가 명백할 것을 요건으로 드는데, 이 사건에서 그 의사가 명백했다고 인정하는 문장은 없다. 그래서 조건으로 남긴 약한 목표다."
   }
  ]
 }

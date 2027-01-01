@@ -110,12 +110,6 @@
      "src": "m1",
      "quote": "개발이익환수에관한법률(1993. 6. 11. 법률 제4563호로 개정된 것) 제10조 제3항",
      "prop": "w.priceRegime = some .y1993"
-    },
-    {
-     "name": "f3",
-     "src": "s12",
-     "quote": "사인으로부터 매입하였던 원심 판시 제1토지 내지 제9토지",
-     "prop": "w.acquisition = some .privateSale"
     }
    ],
    "doctrines_used": [
@@ -124,10 +118,13 @@
    "goal": "ActualPriceBase w",
    "status": "proved",
    "proof": "simp [ActualPriceBase, hf.f1, hf.f2]",
-   "model": "priceShown := some true\npriceRegime := some .y1993\nacquisition := some .privateSale",
+   "model": "priceShown := some true\npriceRegime := some .y1993",
    "same_case_doctrine": [
     "price_unconstitutional"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

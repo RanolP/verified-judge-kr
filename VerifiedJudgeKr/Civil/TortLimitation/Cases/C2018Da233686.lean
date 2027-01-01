@@ -22,10 +22,10 @@ namespace I3
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s45] 원문: "이 사건 위헌결정에 따라 원고들의 손해배상청구권에 대해서는 장기소멸시효가 적용되지 않으므로, 피고의 소멸시효 항변을 배척한 원심은 결론에 있어서는 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: unconst
+이 판결이 스스로 세운 법리로 증명함: unconst, unconst_effect
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s39] 원문: "원고들은 2013. 5. 22. 피고를 상대로" -/
   f1 : w.claimDate = some 20130522
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.basis = .tort
   /-- [s24] 원문: "피고 산하 영등포구청장" -/
   f3 : w.debtor = .state
-  /-- [s35] 원문: "위 재심판결은 2011. 12. 7. 확정되었다" -/
-  f4 : w.acquittalFinalDate = some 20111207
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -44,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inr ha.a2⟩
+  exact ⟨Or.inl ha.a1, Or.inr (Or.inr ha.a2)⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +56,7 @@ def model : World :=
     unconstApplies := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -147,30 +147,59 @@
     "src": "s13",
     "quote": "면세대상에 해당한다고 한 것은 위와 같은 법리를 오해하여"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "prop": "w.activity = .materialsProcessing",
-     "src": "s8",
-     "quote": "국방부로부터 공급받은 배추, 무우, 고추가루, 마늘, 젓갈류등에 생강, 천일염, 제제염, 설탕, 화학조미료등을 첨가하여 만든 김치를 국방부에 납품하고"
-    }
-   ],
+   "findings": [],
    "assessments": [
     {
      "name": "a1",
-     "prop": "w.suppliesMain = false",
      "src": "s11",
-     "quote": "그 용역이 이 사건과 같이 별도로 공급되는 때에는",
-     "note": "원심은 가공용역이 면세재화인 김치의 공급에 포함된다고 했다(s8). 대법원은 주된 재화에 포함되는 경우가 아니라고 판단했다."
+     "quote": "김치의 가공용역에 대하여는 이를 면세대상으로 한다는 아무런 규정이 없으므로",
+     "prop": "w.activity = .materialsProcessing",
+     "note": "원고도 생강·천일염·제제염·설탕·화학조미료를 보탰으므로(s8) 주요 자재를 부담하지 않은 가공이라는 것은 법원의 평가다.",
+     "disputed": false
+    },
+    {
+     "name": "a2",
+     "src": "s11",
+     "quote": "면세재화인 채소류를 재료로 하여 역시 면세재화인 김치를 제조하는 중간과정에서 발생한 거래",
+     "prop": "w.mainIsProcessedGoods = true",
+     "note": "그 용역이 딸렸다고 할 주된 재화가 원고가 가공한 바로 그 김치다. 주요 자재를 국방부가 댔다는 평가를 a1과 함께 받는다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [],
-   "model": "activity := .materialsProcessing\nsuppliesMain := false",
+   "model": "activity := .materialsProcessing\nmainIsProcessedGoods := true",
    "status": "proved",
-   "goal": "¬ FoodExempt w ∧ ¬ Incidental w",
-   "proof": "simp [FoodExempt, Incidental, hf.f1, ha.a1]",
-   "note": "식료품 면세는 재화의 공급이다. 주요 자재를 국방부가 댄 가공은 용역이다(시행령 제18조 제2항). s11: 가공용역을 면세로 하는 규정이 없다.",
-   "same_case_doctrine": []
+   "goal": "¬ FoodExempt w ∧ ¬ IncidentalExempt w",
+   "proof": "simp [FoodExempt, FoodGoodsSupply, IncidentalExempt, ha.a1, ha.a2]",
+   "note": "식료품 면세는 재화의 공급이다. 주요 자재를 국방부가 댄 가공은 용역이고(시행령 제18조 제2항), 원고가 김치라는 재화를 공급한 것이 아니므로 그에 부수하는 공급일 수도 없다. '별도로 공급된다'는 평가(s11)를 전제로 받지 않는다. 원고가 더한 생강·소금·설탕·조미료가 주요 자재가 아니라는 점은 원심과 대법원이 모두 '가공용역'으로 본 데 따른다. 이 평가는 상고심에서 다투지 않았으나 판결문의 사실만으로 정해지지 않아 판단 전제로 둔다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "판단한 것은 김치의 가공용역이 제1호의 식료품 공급이거나 그에 부수하는 공급으로서 면세되는지뿐이고(s11~s13) 목표가 둘을 모두 부정한다",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제18조 제2항",
+      "quote": "상대방으로부터 인도받은 재화에 주요자재를 전혀 부담하지 아니하고 단순히 가공만 하여 주는 것은 용역의 공급으로 본다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "13284"
+     },
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제1항 제1호",
+      "quote": "가공되지 아니한 식료품",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     },
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제3항",
+      "quote": "제1항의 규정에 의하여 면세되는 재화 또는 용역의 공급에 필수적으로 부수되는 재화 또는 용역의 공급은",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     }
+    ]
+   }
   }
  ]
 }

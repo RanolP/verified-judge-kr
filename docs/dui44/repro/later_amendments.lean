@@ -7,7 +7,7 @@ import VerifiedJudgeKr.Crim.DrunkDriving.Rules
 open VJK.Crim.DrunkDriving
 
 def onRoad (v : Vehicle) (o : Operation) (d : Option VJK.Date) : World :=
-  { World.base with actDate := d, vehicle := some v, operation := some o, place := some .road, bac := some 100 }
+  { World.base with actDate := d, vehicle := some v, operation := some o, place := some .road, bac := some (.found 100) }
 
 macro "dui" : tactic =>
   `(tactic| simp [onRoad, World.base, DrunkDriving, Driver, CoveredVehicle, Driving, PlaceOk, OnRoad, OverLimit,

@@ -29,11 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "소득처분을 하여 인정된 의제소득임을 알 수 있으므로" -/
   f1 : w.deemedByDisposition = some true
-  /-- [s17] 원문: "1991년 귀속분 근로소득 금 24,760,000원" -/
-  f2 : w.fiscalYear = some 1991
+  /-- [m1] 원문: "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것) 제32조 제5항" -/
+  f2 : w.lawBefore = some 4804
 
 theorem holding (w : World) (hf : Findings w) : Voided w := by
-  exact ⟨hf.f1, 1991, hf.f2, by decide⟩
+  exact ⟨hf.f1, 4804, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +41,7 @@ theorem holding (w : World) (hf : Findings w) : Voided w := by
 def model : World :=
   { World.base with
     deemedByDisposition := some true
-    fiscalYear := some 1991 }
+    lawBefore := some 4804 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

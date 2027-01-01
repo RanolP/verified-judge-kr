@@ -137,19 +137,25 @@
     },
     {
      "name": "f3",
-     "src": "s14",
-     "quote": "이 사건 5차 처분은 1998. 12. 7.에 이루어진 것으로서",
-     "prop": "w.increaseDate = some 19981207"
+     "src": "s13",
+     "quote": "6차 처분은 이 사건 상속세의 부과제척기간이 만료되는 1997. 6. 11.이 지난 후에 이루어진 것",
+     "prop": "∃ d, w.increaseDate = some d ∧ 19970611 < d"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "이미 확정된 당초 처분",
+     "prop": "w.originalSettled = true"
     }
    ],
    "status": "proved",
    "goal": "NotDisputable w",
-   "proof": "exact ⟨ha.a1, _, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩",
-   "model": "originalDate := some 19970501\nexpiry := some 19970611\nincreaseDate := some 19981207\noriginalVoid := False",
+   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nexact ⟨ha.a1, hf.f4, _, _, d, hf.f1, hf.f2, hd, by decide, hlt⟩",
+   "model": "originalDate := some 19970501\nexpiry := some 19970611\nincreaseDate := some 19981207\noriginalSettled := true\noriginalVoid := False",
    "doctrines_used": [
     "after_expiry"
    ],
-   "note": "하자의 유무는 판단하지 않았다. 당초 처분(4차)으로 확정된 부분의 하자를 다툴 수 없다는 것만 말한다. 원고들은 당초 처분의 하자가 당연무효라고 다퉜다. a1은 그 다툼에 대한 대법원의 판단을 그대로 받은 것이다(표시).",
+   "note": "다투는 처분은 6차 처분이라 그 시점(제척기간 만료 뒤, s13)을 쓴다. 전에는 5차 처분일을 썼다. 당초 처분의 하자가 당연무효라는 주장에 대한 대법원의 판단(a1)은 어떤 하자인지가 판결에 없어 끌어내지 못한다.",
    "same_case_doctrine": [
     "after_expiry"
    ],
@@ -158,9 +164,14 @@
      "name": "a1",
      "src": "s10",
      "quote": "당초 처분에 관한 하자가 처분의 당연무효 사유라고 할 수도 없으므로",
-     "prop": "¬ w.originalVoid"
+     "prop": "¬ w.originalVoid",
+     "disputed": true
     }
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10이 이 쟁점에서 말한 것은 이미 확정된 당초 처분 부분의 납세고지절차 하자 등을 다툴 수 없다는 것과 그 하자가 당연무효 사유가 아니라는 것뿐이고, 하자가 있는지는 판단하지 않았다."
+   }
   }
  ]
 }

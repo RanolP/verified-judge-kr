@@ -224,13 +224,6 @@
      "note": "피고인의 죄로 인정된 것을 전제로 몰수를 판단했고 상고기각으로 확정됐다(s6, s28). ‘유죄’라는 말은 따로 없다."
     },
     {
-     "name": "f5",
-     "src": "s15",
-     "quote": "범죄수익은닉규제법에 정한 중대범죄에 해당한다",
-     "prop": "w.predicate = some .listed",
-     "note": "[별표] 제1호 (사)목과 제24호에 적힌 죄라는 뜻이다(s14)."
-    },
-    {
      "name": "f6",
      "src": "s19",
      "quote": "비트코인을 대가로 지급받아",
@@ -255,29 +248,42 @@
      "src": "s26",
      "quote": "피고인으로부터 임의제출받아 압수한",
      "prop": "w.state = some .present"
+    },
+    {
+     "name": "f10",
+     "src": "s18",
+     "quote": "비트코인은 경제적인 가치를 디지털로 표상하여 전자적으로 이전, 저장 및 거래가 가능하도록 한",
+     "prop": "w.tradableToken = some true",
+     "note": "비트코인의 성질에 관한 사실이다. 여기서 재산적 가치가 있다는 것은 규칙(token_value)으로 끌어낸다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s16",
-     "quote": "취득한 비트코인은 재산적 가치가 있는 무형의 재산이라고 보아야 한다",
-     "prop": "w.hasValue",
-     "note": "비트코인에 재산적 가치가 있다는 판단만 받았다. 무형재산이 몰수 대상에 든다는 것은 규칙(PocaProperty)이 정한다. 법원은 s18·s19의 사실을 이유로 들었으나 그 사실에서 재산적 가치를 끌어내는 규칙은 없다."
+     "src": "s15",
+     "quote": "범죄수익은닉규제법에 정한 중대범죄에 해당한다",
+     "prop": "w.predicate = some .listed",
+     "disputed": false,
+     "note": "[별표] 제1호 (사)목과 제24호에 적힌 죄라는 판단이다. 별표의 내용은 s14에 있으나 죄명에서 별표 해당을 끌어내는 규칙은 없다. 상고이유는 무형의 비트코인을 몰수할 수 있는지와 몰수·추징액을 다투었다(s9, s22)."
     }
    ],
    "doctrines_used": [
     "intangible",
+    "token_value",
     "acquired_included"
    ],
    "status": "proved",
    "goal": "Confiscable w",
-   "proof": "have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => ha.a1⟩\nsimp [Confiscable, InForce, ObjectOk, PocaObject, hp, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,\n  hf.f1, hf.f2, hf.f4, hf.f5, hf.f6, hf.f7, hf.f8, hf.f9]",
-   "model": "basis := .poca\nasset := some .virtual\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .other\nowner := some .defendant\nstate := some .present\nhasValue := True",
-   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다. 다툰 점(무형의 비트코인이 몰수 대상인가)은 가상자산이라는 사실(f3), 재산적 가치가 있다는 판단(a1), 무형재산도 든다는 규칙으로 들어 있다. 그 규칙은 이 판결이 세운 법리다. 범행일이 판결문에 없어 시행일은 확인하지 못했다.",
+   "proof": "have hp : PocaProperty w := ⟨.virtual, hf.f3, fun _ => Or.inr ⟨rfl, hf.f10⟩⟩\nsimp [Confiscable, InForce, ObjectOk, PocaObject, hp, MajorCrime, OwnerOk, NexusOk, VictimBar, SpecialExcludes,\n  hf.f1, hf.f2, hf.f4, ha.a1, hf.f6, hf.f7, hf.f8, hf.f9]",
+   "model": "basis := .poca\nasset := some .virtual\ncrimeFact := some .convicted\npredicate := some .listed\nlink := some .acquired\nsourceCrime := some .other\nowner := some .defendant\nstate := some .present\ntradableToken := some true",
+   "note": "몫은 몰수된 191.32333418비트코인이다. 압수한 나머지 비트코인과 추징한 현금은 다른 몫이다. 다툰 점(무형의 비트코인이 몰수 대상인가)은 전자적으로 거래할 수 있는 가상자산이라는 사실(f3, f10)과 규칙(intangible, token_value)으로 끌어낸다. 무형재산도 몰수 대상에 든다는 법리는 이 판결이 세운 것이다. 범행일이 판결문에 없어 시행일은 확인하지 못했다.",
    "same_case_doctrine": [
-    "intangible"
-   ]
+    "intangible",
+    "token_value"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

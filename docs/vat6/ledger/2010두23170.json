@@ -212,8 +212,8 @@
    "set": "calibration",
    "old_expect": "notSupply",
    "old_note": "판매목적 타사업장 반출도 본래 법 제6조 제1항의 재화의 공급이 아니고 시행령 제15조 제2항이 사업장 과세원칙에 따라 공급으로 의제할 뿐이므로, 원료·자재로 사용하기 위한 반출이 공급으로 의제되지 않는다고 하여 그 재화가 비과세사업에 사용된 것이라고 할 수 없다. 반출이 공급이 아니라는 이유로 수원지점이 과세·비과세 겸영사업장이라고 본 원심을 파기환송하였",
-   "goal": "¬ SelfSupply w",
-   "proof": "simp [SelfSupply, hf.f1]",
+   "goal": "¬ Supplied w ∧ ¬ SelfSupply w",
+   "proof": "refine ⟨not_supplied_of_cause hf.f2 id, ?_⟩\nsimp [SelfSupply, hf.f1]",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s31",
@@ -225,12 +225,35 @@
      "src": "s17",
      "quote": "그 설치공사 등의 시공에 사용하기 위하여 본점으로 반출하는 것",
      "prop": "w.use = some .otherSiteMaterial"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "quote": "원고가 수원지점에서 제조한 방화문 등을 그 설치공사 등의 시공에 사용하기 위하여 본점으로 반출하는 것",
+     "prop": "w.cause = some .interSite"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "use := some .otherSiteMaterial",
-   "same_case_doctrine": []
+   "model": "use := some .otherSiteMaterial\ncause := some .interSite",
+   "same_case_doctrine": [
+    "inter_site_not_supply"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제15조 제2항",
+      "quote": "취득한 재화를 타인에게 직접 판매할 목적으로 다른 사업장에 반출하는 것은 재화의 공급으로 본다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "20720"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "inter_site_not_supply"
+   ]
   }
  ]
 }

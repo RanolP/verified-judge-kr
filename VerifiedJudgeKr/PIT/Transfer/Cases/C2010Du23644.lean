@@ -25,7 +25,7 @@ namespace I1
 **미증명** (no_facts): 원고가 받은 대금을 반환하지 않고 보유한다는 것을 법원이 "보유하고 있다면"이라는 가정형(s18)으로만 말했다. 가정형을 사실로 받지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 각 토지" -/
   f1 : w.asset = some .realEstate
@@ -33,17 +33,17 @@ structure Findings (w : World) : Prop where
   f2 : w.form = some .sale
   /-- [s15] 원문: "최종매수인들 명의로 각 소유권이전등기를 마쳐 주었다" -/
   f4 : w.registeredToBuyer = true
+  /-- [s15] 원문: "최종매수인들과 위 망인을 직접 당사자로 하는 토지거래허가를 받아" -/
+  f5 : w.voidCause = some .permitForOtherContract
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "토지거래허가를 배제하거나 잠탈하는 내용의 계약" -/
   a1 : w.permitEvasion
-  /-- [s18] 원문: "모두 확정적으로 무효" -/
-  a2 : w.void = true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.priceKept = true → TransferMet w ∧ ¬ VoidDefeats w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, ha.a2, hf.f4, ha.a1]
+  intro h; exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [VoidDefeats, hf.f5, ha.a1, hf.f4, h]⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -52,12 +52,12 @@ def model : World :=
   { World.base with
     asset := some .realEstate
     form := some .sale
-    void := true
+    voidCause := some .permitForOtherContract
     registeredToBuyer := true
     permitEvasion := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

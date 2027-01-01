@@ -137,7 +137,10 @@
    "proof": "exact not_barred_of_late w (Or.inl hf.f1) (Or.inl hf.f2)",
    "same_case_doctrine": [
     "bar_before_first_judgment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

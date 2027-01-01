@@ -186,29 +186,36 @@
      "src": "m1",
      "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3 제2항 제1호",
      "prop": "w.lawBefore = some 5581"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s20",
-     "quote": "원고가 보유하던 엘지칼텍스 주식회사의 위 무상주",
-     "prop": "w.beneficialOwner"
+     "name": "f4",
+     "src": "s18",
+     "quote": "엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고",
+     "prop": "w.sharesHeld = true"
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s20",
     "quote": "제18조의3 제2항 제1호에서 정한 ‘다른 법인의 주식’에 해당한다"
    },
    "status": "proved",
-   "model": "revaluationBonusShare := true\nshareRevaluedTo := some 5790000000\nbeneficialOwner := True\nlawBefore := some 5581",
-   "note": "다툰 점(재평가한 무상주에 장부가액이 있는가)을 재평가 사실과 익금 규정에서 끌었다. 시행령이 빼는 주식인지, 차입금 과다 법인인지는 목표에 없다.",
-   "same_case_doctrine": [],
+   "model": "revaluationBonusShare := true\nshareRevaluedTo := some 5790000000\nsharesHeld := true\nlawBefore := some 5581",
+   "note": "다툰 점(재평가한 무상주에 장부가액이 있는가)을 재평가 사실과 규칙에서 끌었다. 주식을 가진 사실은 다투어지지 않았다. 재평가차액이 익금이라는 것은 이 판결만 말하고 96누16308과는 결이 다르다.",
+   "same_case_doctrine": [
+    "book_value_income",
+    "revalued_bonus_share"
+   ],
    "goal": "CountedRevaluedShare w",
-   "proof": "exact ⟨ha.a1, ⟨hf.f1, 5790000000, hf.f2, by decide⟩, Or.inl (Or.inr ⟨5581, hf.f3, by decide⟩)⟩",
+   "proof": "exact ⟨Or.inl hf.f4, ⟨hf.f1, 5790000000, hf.f2, by decide⟩, Or.inl (Or.inr ⟨5581, hf.f3, by decide⟩)⟩",
    "doctrines_used": [
-    "book_value_income"
-   ]
+    "book_value_income",
+    "revalued_bonus_share"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 이 상고이유는 재평가한 무상주에 장부가액이 있어 '다른 법인의 주식'에 드는가 하나이고(s17~s20) 결론 문장도 그것만 말한다. 제외 주식인지, 차입금 과다 법인인지는 다투어지지 않았다."
+   }
   }
  ]
 }

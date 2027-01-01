@@ -155,7 +155,7 @@
      "name": "f4",
      "src": "s14",
      "quote": "피고가 1988.7.5. 기존지입차량을 확보할 것등을 조건으로 정한 개별면허 처분",
-     "prop": "w.acted = some 19880705"
+     "prop": "∃ a, w.acted = some a ∧ 19880705 ≤ a"
     },
     {
      "name": "f5",
@@ -167,10 +167,30 @@
    "doctrines_used": [],
    "status": "proved",
    "goal": "Timely w",
-   "proof": "exact timely_of_unnotified w (Or.inl hf.f1) ⟨hf.f2, hf.f3⟩ (Or.inl ⟨19880705, hf.f4, Or.inl ⟨hf.f5, within_of w (by decide)⟩⟩)",
+   "proof": "obtain ⟨a, ha', hle⟩ := hf.f4\nhave hmono : ∀ x : Nat, 19880705 ≤ x → dayNum 19881028 ≤ dayNum x + 180 := by\n  intro x hx\n  have e : dayNum 19881028 = 2479508 := by decide\n  rw [e]\n  have hy : x / 10000 = 1988 ∨ x / 10000 = 1989 ∨ 1990 ≤ x / 10000 := by omega\n  have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega\n  have hc : x / 100 / 100 = x / 10000 := by omega\n  rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega\nexact timely_of_unnotified w (Or.inl hf.f1) ⟨hf.f2, hf.f3⟩ (acted_ok_of_lower w hf.f5 ha' hle hmono)",
    "model": "filed := some 19881028\nnotice := some .missing\nthirdParty := some false\nacted := some 19880705",
-   "note": "1988. 7. 5. 면허처분(조건)에 대한 심판청구의 기간이다. 이 사건 실효처분에는 심판청구가 없었고, 내용상 관련되는 처분이라 전심절차가 필요 없다는 판단은 행정소송법 제18조 문제여서 옮기지 않았다. \"같은 해\"는 1988년이다.",
-   "same_case_doctrine": []
+   "note": "1988. 7. 5. 면허처분(조건)에 대한 심판청구의 기간이다. 이 사건 실효처분에는 심판청구가 없었고, 내용상 관련되는 처분이라 전심절차가 필요 없다는 판단은 행정소송법 제18조 문제여서 옮기지 않았다. \"같은 해\"는 1988년이다. 2027-01 점검: 면허처분이 고지된 날은 판결문에 없어 처분일보다 이르지 않다고만 옮겼다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "행정심판법",
+      "article": "제18조 제6항",
+      "quote": "행정청이 심판청구기간을 알리지 아니한 때에는 제3항의 기간내에 심판청구를 할 수 있다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "3755"
+     },
+     {
+      "law": "행정심판법",
+      "article": "제18조 제3항",
+      "quote": "심판청구는 처분이 있은 날로부터 180일을 경과하면 제기하지 못한다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "3755"
+     }
+    ],
+    "goal_matches": "면허처분의 전심절차가 적법한지에서 법원이 따진 것은 불고지일 때의 청구기간뿐이고(s14~s16) 재결을 받은 것은 다툼 없이 인정했다",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -50,7 +50,7 @@ namespace I2
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s65] 원문: "그 부과처분은 위법하다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: separate
+이 판결이 스스로 세운 법리로 증명함: omission_unlawful, separate_penalties
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -63,10 +63,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s65] 원문: "달리 그 하자가 보완되거나 치유되었다고 볼 사정도 없으므로" -/
-  a1 : .separation ∈ w.priorLacks
+  a1 : ¬ Cured w .separation
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
-  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
+  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), Or.inl hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -74,11 +74,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w
 def model : World :=
   { World.base with
     penalties := [.underReport, .underPayment]
-    missing := [.separation]
-    priorLacks := [.separation] }
+    missing := [.separation] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Cured]
 
 #assert_no_extra_axioms consistent
 

@@ -22,20 +22,22 @@ namespace I1
 법원의 결론: 시행자 지정의 소유·동의 요건을 갖추지 못했다
 [s24] 원문: "면적의 3분의 2 이상을 소유할 것이라는 요건을 충족하지 못하였으므로 이 사건 사업시행자 지정 처분이 위법하다고 판단한 것은 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: ownership_civil
+이 판결이 스스로 세운 법리로 증명함: judged_at_display
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
-  f3 : w.ownShare = some (591, 1000)
+  /-- [s38] 원문: "참가인은 사업 대상 토지 면적의 59.1%를 소유하나" -/
+  f3 : w.ownShare 20121018 = some (591, 1000)
+  /-- [s20] 원문: "2012. 10. 18. 참가인을 사업시행자로 지정 고시하기로 하는 내부문서를 결재하였고, 같은 날 담당 공무원은 담양군 인터넷 홈페이지의 고시공고란에 이 사건 사업시행자 지정 처분의 내용을 고시하는 고시문안을 게재하였다" -/
+  f4 : w.displayedOn = some 20121018
 
 theorem holding (w : World) (hf : Findings w) : DesignationDefect w := by
-  exact ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
+  exact ⟨hf.f1, hf.f2, Or.inl ⟨_, 591, 1000, hf.f4, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     law := some .land
     applicant := some .priv
-    ownShare := some (591, 1000) }
+    displayedOn := some 20121018
+    ownShare := fun _ => some (591, 1000) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -64,18 +67,20 @@ namespace I2
 **미증명** (rule_gap): 순환: 흠이 중대하고 명백한지가 다툰 점이다. `¬ desigSpecial`(s40)과 `desigClear`(s42·s44)는 그 결론 자체라 전제로 받지 않았고, 명백성을 사실에서 끌어내는 규칙이 없다. 소유 비율 미달만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
-  f3 : w.ownShare = some (591, 1000)
+  /-- [s38] 원문: "참가인은 사업 대상 토지 면적의 59.1%를 소유하나" -/
+  f3 : w.ownShare 20121018 = some (591, 1000)
+  /-- [s20] 원문: "2012. 10. 18. 참가인을 사업시행자로 지정 고시하기로 하는 내부문서를 결재하였고, 같은 날 담당 공무원은 담양군 인터넷 홈페이지의 고시공고란에 이 사건 사업시행자 지정 처분의 내용을 고시하는 고시문안을 게재하였다" -/
+  f4 : w.displayedOn = some 20121018
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ DesignationReqMet w := by
-  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
+  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨_, 591, 1000, hf.f4, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -84,10 +89,11 @@ def model : World :=
   { World.base with
     law := some .land
     applicant := some .priv
-    ownShare := some (591, 1000) }
+    displayedOn := some 20121018
+    ownShare := fun _ => some (591, 1000) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -104,18 +110,20 @@ namespace I3
 **미증명** (rule_gap): 순환: 규칙은 `DesignationVoid`에서 `PlanVoid`를 끌어내지만, 지정의 당연무효를 세우려면 이 사건에서 다툰 중대·명백 판단(s40·s44)을 전제로 받아야 한다. 소유 비율 미달만 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f1 : w.law = some .land
   /-- [s40] 원문: "국토계획법령이 정한 사업시행자 지정을 위한 소유 요건" -/
   f2 : w.applicant = some .priv
-  /-- [s40] 원문: "59.1%만을 소유하고 있는데도" -/
-  f3 : w.ownShare = some (591, 1000)
+  /-- [s38] 원문: "참가인은 사업 대상 토지 면적의 59.1%를 소유하나" -/
+  f3 : w.ownShare 20121018 = some (591, 1000)
+  /-- [s20] 원문: "2012. 10. 18. 참가인을 사업시행자로 지정 고시하기로 하는 내부문서를 결재하였고, 같은 날 담당 공무원은 담양군 인터넷 홈페이지의 고시공고란에 이 사건 사업시행자 지정 처분의 내용을 고시하는 고시문안을 게재하였다" -/
+  f4 : w.displayedOn = some 20121018
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ DesignationReqMet w := by
-  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨591, 1000, hf.f3, by decide⟩⟩
+  exact not_reqMet_of_defect w ⟨hf.f1, hf.f2, Or.inl ⟨_, 591, 1000, hf.f4, hf.f3, by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -124,10 +132,11 @@ def model : World :=
   { World.base with
     law := some .land
     applicant := some .priv
-    ownShare := some (591, 1000) }
+    displayedOn := some 20121018
+    ownShare := fun _ => some (591, 1000) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

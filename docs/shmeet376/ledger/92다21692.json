@@ -178,7 +178,7 @@
    "unproved_reason": "순환: 후임을 선임한 제2차결의에 부존재·무효 사유가 있는지가 바로 다툼(상고이유 제3점)이어서 ¬ successorDefective를 법원의 판단에서 받지 않았다. 제2차결의의 하자를 원자 사실로 풀어(쟁점 2) 여기에 이을 규칙이 없다.",
    "partial": {
     "goal": "¬ w.successorDefective → NoInterest w",
-    "proof": "intro h\nexact ⟨hf.f3, hf.f4, h⟩"
+    "proof": "intro h\nexact ⟨hf.f3, hf.f4, Or.inr h⟩"
    },
    "note": "World는 제1차결의다. 이사들은 임기만료·사임이 아니라 제2차결의로 해임되어 지위를 잃었다.",
    "same_case_doctrine": []
@@ -211,21 +211,41 @@
      "src": "s16",
      "quote": "피고 회사의 종전의 발행주식 총수 40,000주 중 3,500주의 보유자인 원고와 위 증자결의에 의하여 발행된 신주 50,000주의 보유자중 위 소외 7 및 소외 9에게는 총회소집통지를 하지 아니하여",
      "prop": "w.noticeScope = some .someOmitted"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "이 사건 제2차결의 당시 피고 회사의 적법한 발행주식 총수는 40,000주",
+     "prop": "w.total = some 40000"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "36,500주의 보유자들인 위 소외 1 등 주주 6인과 판시와 같이 위 소외 7로부터 주식 18,000주를 신탁적으로 양수받은 소외 14가 소집통지를 받고 출석한 가운데",
+     "prop": "w.present = some 36500"
+    },
+    {
+     "name": "f6",
+     "src": "s16",
+     "quote": "출석주주들의 만장일치로 위와 같은 내용의 제2차결의가 이루어지고",
+     "prop": "w.votesFor = some 36500"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
-    "no_meeting",
-    "no_authority",
-    "most_unnotified",
     "minor_defects"
    ],
-   "model": "held := some true\nconvenor := some .courtPermitted\nnoticeScope := some .someOmitted",
+   "model": "held := some true\nconvenor := some .courtPermitted\nnoticeScope := some .someOmitted\ntotal := some 40000\npresent := some 36500\nvotesFor := some 36500",
    "status": "proved",
-   "goal": "¬ NonexistGround w",
-   "proof": "simp [NonexistGround, hf.f1, hf.f2, hf.f3]",
-   "note": "World는 1988. 6. 4.의 제2차결의다. 신주 50,000주의 발행은 존재하지 않아 총수는 40,000주이고(s16), 통지를 받지 못한 진정한 주주는 3,500주의 원고뿐이며 36,500주의 주주는 통지받고 출석했으므로 someOmitted다. 신주발행이 유효하다면 달라질 수 있으나 그 점은 원심의 사실(허위의 제1차결의로 선임된 이사들의 결의)에서 정해졌다. 개최 여부와 소집허가결정은 다투었지만 법원이 증거로 인정한 원자 사실이다. 통지 누락 때문에 취소사유(CancelGround)는 따로 선다. 결론 표시의 기준(rules_notes.md): 쟁점이 묻는 종류의 하자가 있으면 defect, 없으면 no_defect. 이 쟁점은 부존재확인의 소에서 부존재사유가 있는지를 묻고 법원이 없다고 했으므로 no_defect다. 취소사유가 남는다는 것과 어긋나지 않는다.",
-   "same_case_doctrine": []
+   "goal": "MinorDefectOnly w",
+   "proof": "exact ⟨Or.inr hf.f2, hf.f1, hf.f3, 40000, 36500, hf.f4, hf.f5, hf.f6, by decide⟩",
+   "note": "World는 1988. 6. 4.의 제2차결의다. 예전 목표(¬ NonexistGround)는 규칙이 아는 부존재사유가 없다는 것뿐이어서, 적법한 소집권자의 소집, 과반수 출석, 출석주주 전원의 찬성이라는 요건(80다2745)으로 취소사유일 뿐이라는 결론을 내는 목표로 바꾸었다. 신주 50,000주의 발행은 존재하지 않아 총수는 40,000주이고(s16), 통지를 받지 못한 주주는 3,500주의 원고뿐이다. 출석 주식은 존재하지 않는 신주 18,000주를 빼고 36,500주로 적었다(신주를 모두 넣어 90,000주 가운데 54,500주로 세어도 과반수다). 정족수 미달과 총회 불개최의 주장은 증거로 배척되었다.",
+   "same_case_doctrine": [
+    "minor_defects"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 통지 누락은 부존재·무효사유가 아니라 취소사유일 뿐이라는 것 자체다(s17)"
+   }
   },
   {
    "id": "92다21692-3",
@@ -267,7 +287,9 @@
     "proof": "intro h\nsimp [NonexistGround, hf.f1, hf.f2, h]"
    },
    "note": "World는 제3차(1989. 10. 17.)·제4차(1989. 11. 8.) 결의 각각이다. 총수 40,000주(s16) 중 3,500주를 가진 원고에게만 통지하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "minor_defects"
+   ]
   }
  ]
 }

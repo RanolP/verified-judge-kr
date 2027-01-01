@@ -162,16 +162,30 @@
      "name": "a1",
      "src": "s10",
      "quote": "소외인이 이 사건 토지의 완전한 소유권을 취득하였고",
-     "prop": "w.decedentOwned"
+     "prop": "w.decedentOwned ∧ w.decedentNominee ≠ some true",
+     "note": "원심의 판단이고 대법원이 s11에서 수긍. 실질과세 상고이유가 이 소유 판단을 겨눈다고 보아 다툰 것으로 적는다",
+     "disputed": true
     }
    ],
    "goal": "Acquired w",
    "doctrines_used": [
     "form"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, ha.a1]",
+   "proof": "simp only [Acquired, hf.f2]\nexact Or.inr ⟨ha.a1.1, fun h => ha.a1.2 h.1⟩",
    "model": "subject := .property\ncause := .inheritance\ndecedentOwned := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제7조 제7항",
+      "quote": "상속인 각자가 상속받는 취득물건(지분을 취득하는 경우에는 그 지분에 해당하는 취득물건을 말한다)을 취득한 것으로 본다",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "12153"
+     }
+    ]
+   }
   },
   {
    "id": "2015두52296-3",
@@ -196,22 +210,56 @@
      "src": "s19",
      "quote": "원고가 소외인의 상속인",
      "prop": "w.cause = .inheritance"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "상속등기를 마치지도 아니하였으므로",
+     "prop": "¬ w.registeredOwn"
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다",
+     "prop": "w.decedentNominee = some true",
+     "note": "원심이 정한 사실이고 상고이유는 명의수탁자의 납세의무라는 법리만 다투었다(s20)"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s19",
-     "quote": "위 유치원 건물의 소유권자인 ○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다",
-     "prop": "¬ w.decedentOwned"
+     "quote": "부동산 실권리자명의 등기에 관한 법률에 따라",
+     "prop": "w.registryActApplies = some true",
+     "note": "그 보존등기에 법을 적용한 원심의 판단이다. 등기한 날이 판결문에 없어 끌어내지 못한다. 상고이유는 명의수탁자의 납세의무라는 법리만 다투었다(s20)",
+     "disputed": false
     }
    ],
    "doctrines_used": [],
-   "model": "subject := .property\ncause := .inheritance",
+   "model": "subject := .property\ncause := .inheritance\ndecedentNominee := some true\nregistryActApplies := some true",
    "same_case_doctrine": [],
    "goal": "¬ Liable w",
-   "proof": "intro h\nsimp [Liable, hf.f1, PropertyLiable, Acquired, hf.f2, ha.a1] at h",
-   "note": "순환 표시: 다툼이 된 요건(명의수탁자였던 피상속인이 건물을 가졌는가)을 원심의 소유 판단(대법원이 s20에서 수긍)으로 받는다. a1의 구절은 소유자가 교회이고 피상속인은 명의수탁자라는 것까지이고 납세의무가 없다는 결론 문장은 아니다. 보존등기가 부동산실명법상 무효라는 점에서 `¬ decedentOwned`를 규칙으로 끌어내지는 않는다."
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nhave hq := h.2.1\nsimp only [Acquired, hf.f2] at hq\nrcases hq with hq | hq\n· exact hf.f3 hq.1\n· exact hq.2 ⟨hf.f4, ha.a1⟩",
+   "note": "피상속인이 소유자가 아니라는 것은 부동산실명법 제4조에서, 상속인은 상속받는 물건만 취득한 것으로 본다는 것은 지방세법 제7조 제7항에서 온다. 그 보존등기에 부동산실명법이 적용된다는 것은 원심의 판단이라 판단 전제(a1)로 받는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부동산 실권리자명의 등기에 관한 법률",
+      "article": "제4조 제2항",
+      "quote": "명의신탁약정에 따라 행하여진 등기에 의한 부동산에 관한 물권변동은 무효로 한다.",
+      "file": "kr/부동산실권리자명의등기에관한법률/법률.md",
+      "promulgation": "4944"
+     },
+     {
+      "law": "지방세법",
+      "article": "제7조 제7항",
+      "quote": "상속인 각자가 상속받는 취득물건(지분을 취득하는 경우에는 그 지분에 해당하는 취득물건을 말한다)을 취득한 것으로 본다",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "12153"
+     }
+    ]
+   }
   }
  ]
 }

@@ -27,21 +27,21 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "원고는 이를 실제로 지급한 바 없으므로" -/
-  f1 : w.paid = some false
+  /-- [s10] 원문: "소외 2 회사는 원고의 동의를 얻어 2006. 3. 15. 피공탁자를 소외 1 회사로 하여 원고의 소외 1 회사에 대한 대여원리금 채무 등 합계 16,834,659,269원(이하 위 금액에 포함된 이자 9,409,443,917원을 ‘이 사건 소득금액’이라 한다)을 공탁함으로써 원고의 위 채무를 대위변제하였고" -/
+  f1 : w.paidBy = some .subrogator
 
-theorem holding (w : World) (hf : Findings w) : ¬ PayerOfIncome w := by
-  intro h
-  have h1 := h.1
-  rw [hf.f1] at h1
-  simp at h1
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ¬ PayerOfIncome73 w := by
+  intro hs h
+  rcases h with ⟨h, _⟩ | h
+  · rw [hf.f1] at h; cases h
+  · exact hs h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    paid := some false }
+    paidBy := some .subrogator }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

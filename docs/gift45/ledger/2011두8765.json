@@ -838,7 +838,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 8828\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 8828\nasset := .share\nownerOverall := True",
    "same_case_doctrine": []
   },
   {
@@ -875,8 +875,8 @@
      "name": "f4",
      "src": "s15",
      "quote": "소외인은 2007. 1. 12. 원고 5에게 유시디파크 주식 12,000주를 명의신탁하였다가",
-     "prop": "w.regDate = some 20070112",
-     "note": "판결문은 ‘명의신탁하였다’고만 적고 명의개서라는 말은 쓰지 않았다. 법원이 이 날을 증여의제일로 삼아 신고기한 3개월을 따졌으므로(s16) 명의자로 등기등을 한 날로 옮겼다. 검토자가 볼 점이다."
+     "prop": "w.trustDate = some 20070112",
+     "note": "판결문은 명의신탁한 날만 적었다. 법원도 이 날부터 3개월을 따졌다(s16)."
     },
     {
      "name": "f5",
@@ -902,13 +902,25 @@
     "return_within_period"
    ],
    "status": "proved",
-   "model": "lawBefore := some 8828\nasset := .share\nreturnKind := .assetToThirdParty\nregDate := some 20070112\nreturnDate := some 20070131\nassessedBeforeReturn := false",
+   "model": "lawBefore := some 8828\nasset := .share\nreturnKind := .assetToThirdParty\nreturnDate := some 20070131\nassessedBeforeReturn := false\ntrustDate := some 20070112",
    "note": "한 세계에 날짜를 하나만 담을 수 있어 원고 5의 거래(2007. 1. 12. 명의신탁, 같은 달 31일 변경)를 옮겼다. 원고 2의 거래(2007. 5. 2.·같은 달 8일 명의신탁, 같은 달 31일 변경)도 같은 구조다.",
+   "goal": "Returned w",
+   "proof": "exact ⟨by simp [Has, hf.f1], Or.inr hf.f3, hf.f6, 20070112, 20070131, Or.inr hf.f4, hf.f5, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제31조 제4항",
+      "quote": "제68조의 규정에 의한 신고기한 이내에 반환하는 경우에는 처음부터 증여가 없었던 것으로 본다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8139"
+     }
+    ]
+   },
    "same_case_doctrine": [
     "return_within_period"
-   ],
-   "goal": "Returned w",
-   "proof": "exact ⟨by simp [Has, hf.f1], Or.inr hf.f3, hf.f6, 20070112, 20070131, hf.f4, hf.f5, by decide, by decide⟩"
+   ]
   }
  ],
  "lower_sources": [

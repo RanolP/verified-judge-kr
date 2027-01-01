@@ -179,26 +179,40 @@
      "src": "s22",
      "quote": "이에 불복하여 항소를 제기하는 한편 같은달 10. 위 판결에서 지급을 명한 금액을 전액 위 소외인에게 지급하였는데",
      "prop": "w.paidAfterAppealUnderProvisionalExecution = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
+     "src": "s22",
+     "quote": "서울민사지방법원에 퇴직금등 청구소송을 제기하여",
+     "prop": "w.disputedRetirementPay = true"
+    },
+    {
+     "name": "f4",
      "src": "s22",
      "quote": "이는 가집행의 모면을 위하여 지급된 것으로",
-     "prop": "¬ w.voluntaryPayment"
+     "prop": "w.paymentMotive = some .avoidExecution",
+     "note": "원심이 인정하고 이 법원이 수긍한 지급의 동기다. 임의변제가 아니라는 것은 규칙이 끌어낸다."
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "이 사건 원천소득세등부과처분을 한 사실",
+     "prop": "w.collected = true"
     }
    ],
-   "goal": "NotIncomePayment w",
+   "goal": "CollectionUnlawful w",
    "doctrines_used": [
     "provisional_execution"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
-   "model": "disputeInCourt := true\npaidAfterAppealUnderProvisionalExecution := true",
+   "proof": "exact .notIncome hf.f5 ⟨hf.f1, hf.f3, hf.f2, _, hf.f4, by decide⟩",
+   "model": "disputeInCourt := true\npaidAfterAppealUnderProvisionalExecution := true\ndisputedRetirementPay := true\npaymentMotive := some .avoidExecution\ncollected := true",
    "same_case_doctrine": [
     "provisional_execution"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "위 부칙 규정의 적용대상이 아니라고 판단하였는바" -/
-  a1 : ¬ w.exemptIndustry
+  a1 : ¬ ExemptIndustry w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Exempt w := by

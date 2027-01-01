@@ -503,13 +503,6 @@
     },
     {
      "name": "f3",
-     "src": "s33",
-     "quote": "그들의 보유주식(100분의 68)이 발행주식총수의 100분의 51 이상에 해당하므로",
-     "prop": "∃ s a b : Nat, s + a + b = 6800 ∧ [({ rel := .self, bp := s } : Holder), { rel := .paternalBlood 3, bp := a }, { rel := .blood 1, bp := b }].Sublist w.holders",
-     "note": "'그들'은 원고와 '소외 2(원고의 큰아버지)'(s30), '소외 3(원고의 어머니)'(s31)이다. 세 사람의 개별 지분율을 모두 적은 구절은 없어 합계 68%만 옮겼다. 큰아버지는 부계혈족 3촌, 어머니는 혈족 1촌(부계·모계를 가르지 않음)으로 옮겼다. 원심의 인정이고 대법원이 수긍했다(s36). 성립일 현재라는 점은 s74~s77."
-    },
-    {
-     "name": "f4",
      "src": "s37",
      "quote": "자신의 주식보유비율(17/100)",
      "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.bp = 1700",
@@ -519,32 +512,27 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s77",
-     "quote": "자신들의 소유주식에 관한 권리를 실질적으로 행사하였거나 행사할 지위에 있었다고 봄이 상당하고",
-     "prop": "w.exercises"
-    },
-    {
-     "name": "a2",
-     "src": "s29",
-     "quote": "소외 1에 의하여 주주명의를 도용당하였거나 명의상 주주에 불과하다는 원고의 주장을 배척하고",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h",
-     "note": "원심의 판단이고 대법원이 수긍했다(s36). 증명에는 쓰지 않는다(보유를 owned로 옮겼다)."
+     "src": "s33",
+     "quote": "그들의 보유주식(100분의 68)이 발행주식총수의 100분의 51 이상에 해당하므로",
+     "prop": "∃ s a b : Nat, s + a + b = 6800 ∧ [({ rel := .self, bp := s } : Holder), { rel := .paternalBlood 3, bp := a }, { rel := .blood 1, bp := b }].Sublist w.holders",
+     "disputed": true,
+     "note": "'그들'은 원고와 '소외 2(원고의 큰아버지)'(s30), '소외 3(원고의 어머니)'(s31)이다. 세 사람의 개별 지분율을 모두 적은 구절은 없어 합계 68%만 옮겼다. 큰아버지는 부계혈족 3촌, 어머니는 혈족 1촌(부계·모계를 가르지 않음)으로 옮겼다. 원심의 인정이고 대법원이 수긍했다(s36). 성립일 현재라는 점은 s74~s77. 원고는 명의를 도용당했거나 명의상 주주라고 다투었고 원심이 그 주장을 배척했다(s29, 대법원 s36). 실제 소유(owned)라는 것이 다툰 점의 답이어서 사실이 아니라 판단 전제로 적었다(2027-01)."
     }
    ],
-   "goal": "Obligor39 w",
+   "goal": "EligibleRole w ∧ Majority w",
    "doctrines_used": [
-    "exercise_status",
-    "register_proof"
+    "group_member"
    ],
    "status": "proved",
-   "note": "이 쟁점에서 법원이 직접 말한 결론은 제2항의 과점주주(Oligo) 해당이다. 허용 목표인 Obligor39는 각 목 요건까지 요구하므로, 같은 판결 제2항 부분의 권리 행사 판단(s77)을 판단 전제로 함께 받았다. 법인 재산의 부족을 말하는 구절은 없다. 모델의 큰아버지·어머니 지분(26%, 25%)은 합계 68%를 채우는 임의의 값이다.",
-   "proof": "obtain ⟨s, a, b, hsum, hsub⟩ := hf.f3\nhave hY : Y1999 w := by simp [Y1999, hf.f1]\nhave hO : OldRel w := Or.inr (Or.inr hY)\nrefine .exercise1999 hY ⟨Or.inl hf.f2, ?_⟩ ha.a1\nrefine ⟨_, hsub, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, ?_⟩\n· intro x hx\n  simp at hx\n  rcases hx with rfl | rfl | rfl\n  · exact ⟨Or.inl rfl, Or.inl trivial⟩\n  · exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨hO, by decide⟩)⟩\n  · exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨hO, by decide⟩)⟩\n· refine Or.inl ⟨by simp [Thr51, hf.f1], ?_⟩\n  simp only [bpSum]\n  omega",
-   "model": "lawBefore := some 7930\nrole := .shareholder\nholders := [{ rel := .self, bp := 1700 }, { rel := .paternalBlood 3, bp := 2600 }, { rel := .blood 1, bp := 2500 }]\nexercises := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ⟨1700, 2600, 2500, by decide, List.Sublist.refl _⟩, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": [
-    "exercise_status",
-    "register_proof"
-   ]
+   "note": "전에는 각 목까지 요구하는 Obligor39를 목표로 삼아 다음 쟁점의 판단(권리 행사)을 끌어다 썼다. 법원이 이 쟁점에서 판단한 제39조 제2항의 과점주주로 목표를 맞추고 그 전제를 뺐다(2027-01). 규칙이 하는 일은 큰아버지·어머니가 시행령 제20조의 친족이고 합계 68%가 51%를 넘는다는 것이다. 모델의 큰아버지·어머니 지분(26%, 25%)은 합계를 채우는 임의의 값이다.",
+   "proof": "obtain ⟨s, a, b, hsum, hsub⟩ := ha.a1\nhave hY : Y1999 w := by simp [Y1999, hf.f1]\nhave hO : OldRel w := Or.inr (Or.inr hY)\nhave hOwn : OwnMajority w := by\n  refine ⟨_, hsub, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, ?_⟩\n  · intro x hx\n    simp at hx\n    rcases hx with rfl | rfl | rfl\n    · exact ⟨rfl, trivial⟩\n    · exact ⟨rfl, Or.inl ⟨hO, by decide⟩⟩\n    · exact ⟨rfl, Or.inl ⟨hO, by decide⟩⟩\n  · refine Or.inl ⟨by simp [Thr51, hf.f1], ?_⟩\n    simp only [bpSum]\n    omega\nexact ⟨Or.inl hf.f2, majority_of_own w hOwn⟩",
+   "model": "lawBefore := some 7930\nrole := .shareholder\nholders := [{ rel := .self, bp := 1700 }, { rel := .paternalBlood 3, bp := 2600 }, { rel := .blood 1, bp := 2500 }]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨⟨1700, 2600, 2500, by decide, List.Sublist.refl _⟩⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s36)은 원고가 법 제39조 제2항의 과점주주(특수관계에 있는 51% 이상 소유집단의 일원)에 해당한다는 것이고, 각 목에 해당하는지는 다음 상고이유(s37 이하)에서 따로 판단했다."
+   }
   },
   {
    "id": "2008두983-2",
@@ -572,48 +560,61 @@
     },
     {
      "name": "f3",
-     "src": "s33",
-     "quote": "그들의 보유주식(100분의 68)이 발행주식총수의 100분의 51 이상에 해당하므로",
-     "prop": "∃ s a b : Nat, s + a + b = 6800 ∧ [({ rel := .self, bp := s } : Holder), { rel := .paternalBlood 3, bp := a }, { rel := .blood 1, bp := b }].Sublist w.holders",
-     "note": "'그들'은 원고와 '소외 2(원고의 큰아버지)'(s30), '소외 3(원고의 어머니)'(s31)이다. 세 사람의 개별 지분율을 모두 적은 구절은 없어 합계 68%만 옮겼다. 큰아버지는 부계혈족 3촌, 어머니는 혈족 1촌(부계·모계를 가르지 않음)으로 옮겼다. 원심의 인정이고 대법원이 수긍했다(s36). 성립일 현재라는 점은 s74~s77."
-    },
-    {
-     "name": "f4",
      "src": "s37",
      "quote": "자신의 주식보유비율(17/100)",
      "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.bp = 1700",
      "note": "원심 판단 문장 안의 수치다. 대법원이 고친 것은 (가)목·(다)목 해당 판단이고 원고의 보유비율은 달리 보지 않았다. 증명에는 쓰지 않는다."
+    },
+    {
+     "name": "f4",
+     "src": "s74",
+     "quote": "원고 명의의 인장이 각 날인되어 있음을 알 수 있는바",
+     "prop": "Act.meeting ∈ w.acts",
+     "note": "2004. 3. 29.자 정기주주총회의사록(s71~s73)에 의장 대표이사로 소외 3, 이사로 원고의 이름이 적히고 날인돼 있다."
+    },
+    {
+     "name": "f5",
+     "src": "s68",
+     "quote": "소외 2는 각 이사로 각 등재되어 있으며",
+     "prop": "Act.officer ∈ w.acts",
+     "note": "원고와 소외 2가 이사, 소외 3이 대표이사다(s66~s68)."
+    },
+    {
+     "name": "f6",
+     "src": "s69",
+     "quote": "2003년 720만 원을 급여 형식으로 지급받는 외에",
+     "prop": "Act.paid ∈ w.acts",
+     "note": "원고의 일이다. 증명에는 쓰지 않는다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s77",
-     "quote": "자신들의 소유주식에 관한 권리를 실질적으로 행사하였거나 행사할 지위에 있었다고 봄이 상당하고",
-     "prop": "w.exercises"
-    },
-    {
-     "name": "a2",
-     "src": "s29",
-     "quote": "소외 1에 의하여 주주명의를 도용당하였거나 명의상 주주에 불과하다는 원고의 주장을 배척하고",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ¬ w.nominal h",
-     "note": "원심의 판단이고 대법원이 수긍했다(s36). 증명에는 쓰지 않는다(보유를 owned로 옮겼다)."
+     "src": "s33",
+     "quote": "그들의 보유주식(100분의 68)이 발행주식총수의 100분의 51 이상에 해당하므로",
+     "prop": "∃ s a b : Nat, s + a + b = 6800 ∧ [({ rel := .self, bp := s } : Holder), { rel := .paternalBlood 3, bp := a }, { rel := .blood 1, bp := b }].Sublist w.holders",
+     "disputed": true,
+     "note": "'그들'은 원고와 '소외 2(원고의 큰아버지)'(s30), '소외 3(원고의 어머니)'(s31)이다. 세 사람의 개별 지분율을 모두 적은 구절은 없어 합계 68%만 옮겼다. 큰아버지는 부계혈족 3촌, 어머니는 혈족 1촌(부계·모계를 가르지 않음)으로 옮겼다. 원심의 인정이고 대법원이 수긍했다(s36). 성립일 현재라는 점은 s74~s77. 원고는 명의를 도용당했거나 명의상 주주라고 다투었고 원심이 그 주장을 배척했다(s29, 대법원 s36). 실제 소유(owned)라는 것이 다툰 점의 답이어서 사실이 아니라 판단 전제로 적었다(2027-01)."
     }
    ],
    "goal": "Obligor39 w",
    "doctrines_used": [
     "exercise_status",
-    "register_proof"
+    "joint_exercise"
    ],
    "status": "proved",
-   "note": "법원은 원심의 (다)목 적용을 법리오해라고 하면서 (가)목 해당을 스스로 판단했다. 법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 모델의 큰아버지·어머니 지분(26%, 25%)은 합계 68%를 채우는 임의의 값이다.",
-   "proof": "obtain ⟨s, a, b, hsum, hsub⟩ := hf.f3\nhave hY : Y1999 w := by simp [Y1999, hf.f1]\nhave hO : OldRel w := Or.inr (Or.inr hY)\nrefine .exercise1999 hY ⟨Or.inl hf.f2, ?_⟩ ha.a1\nrefine ⟨_, hsub, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, ?_⟩\n· intro x hx\n  simp at hx\n  rcases hx with rfl | rfl | rfl\n  · exact ⟨Or.inl rfl, Or.inl trivial⟩\n  · exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨hO, by decide⟩)⟩\n  · exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨hO, by decide⟩)⟩\n· refine Or.inl ⟨by simp [Thr51, hf.f1], ?_⟩\n  simp only [bpSum]\n  omega",
-   "model": "lawBefore := some 7930\nrole := .shareholder\nholders := [{ rel := .self, bp := 1700 }, { rel := .paternalBlood 3, bp := 2600 }, { rel := .blood 1, bp := 2500 }]\nexercises := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ⟨1700, 2600, 2500, by decide, List.Sublist.refl _⟩, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
+   "note": "법원은 원심의 (다)목 적용을 법리오해라고 하면서 (가)목 해당을 스스로 판단했다. \"권리를 실질적으로 행사하였거나 행사할 지위\"라는 판단을 전제에서 빼고, 소유와 이사 등재, 주주총회 의사록 날인 사실에서 끌어냈다(ExerciseShown, 2027-01). 남은 a1은 명의 도용 주장이 배척된 소유다.",
+   "proof": "obtain ⟨s, a, b, hsum, hsub⟩ := ha.a1\nhave hY : Y1999 w := by simp [Y1999, hf.f1]\nhave hO : OldRel w := Or.inr (Or.inr hY)\nhave hOwn : OwnMajority w := by\n  refine ⟨_, hsub, ⟨_, List.mem_cons_self _ _, rfl⟩, ?_, ?_⟩\n  · intro x hx\n    simp at hx\n    rcases hx with rfl | rfl | rfl\n    · exact ⟨rfl, trivial⟩\n    · exact ⟨rfl, Or.inl ⟨hO, by decide⟩⟩\n    · exact ⟨rfl, Or.inl ⟨hO, by decide⟩⟩\n  · refine Or.inl ⟨by simp [Thr51, hf.f1], ?_⟩\n    simp only [bpSum]\n    omega\nexact .exerciseShown1999 hY ⟨Or.inl hf.f2, majority_of_own w hOwn⟩ ⟨hOwn, hf.f5, Or.inl hf.f4⟩",
+   "model": "lawBefore := some 7930\nrole := .shareholder\nholders := [{ rel := .self, bp := 1700 }, { rel := .paternalBlood 3, bp := 2600 }, { rel := .blood 1, bp := 2500 }]\nacts := [.meeting, .officer, .paid]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨⟨1700, 2600, 2500, by decide, List.Sublist.refl _⟩⟩⟩ <;> simp [model, World.base]",
    "same_case_doctrine": [
     "exercise_status",
-    "register_proof"
-   ]
+    "joint_exercise"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 법원이 판단한 것은 원고가 (가)목의 제2차 납세의무를 지는 과점주주에 해당하는지이고 결론(s81)도 그것이다. 처분의 적법이나 재산의 부족은 이 문장이 말하지 않는다."
+   }
   }
  ]
 }

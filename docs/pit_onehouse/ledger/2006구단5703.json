@@ -829,18 +829,17 @@
      "name": "a1",
      "src": "s127",
      "quote": "언제든지 원고나 제3자가 주택으로 사용할 수 있는 상태에 있었다 할 것이므로 이는 주택으로 봄이 상당하다",
-     "prop": "w.dwelling { kind := .building, how := .built, acquired := some 19760714 }"
+     "prop": "w.dwelling { kind := .building, how := .built, acquired := some 19760714 }",
+     "disputed": true
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [
-    "dwelling_structure"
-   ],
-   "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building, how := .built, acquired := some 19760714 }\n· refine ⟨by simp [hf.f5], ?_, ?_⟩\n  · refine ⟨Or.inl rfl, ?_, ?_⟩\n    · simpa [IsHouse] using ha.a1\n    · simp [Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f5] using ho'\n· simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "lawBefore := some 7837\ntransfer := some 20041029\nacquired := some 19830623\nothers := [{ kind := .building, how := .built, acquired := some 19760714 }]\nprice := some 800000000\napartment := true\nresMonths := some 24",
    "note": "계쟁주택이 주택이라는 법원의 판단(구조·기능이 주거용에 적합하고 언제든지 주택으로 쓸 수 있는 상태, 2004두14960 인용)을 판단 전제로 받았다. 그 판단이 서면 양도일 현재 세대의 다른 주택이 하나 있고, 1976년에 신축한 것이어서 일시적 2주택 등 특례가 성립하지 않는다. 법원은 예규에 따르더라도 별장으로 인정하기 부족하다고 덧붙였다(s135).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결은 항소심 서울고등법원 2007누19630(2008. 2. 12.)이 취소했다. 항소심은 계쟁주택이 구조·기능상 주택이라고 보면서도, 별장은 1세대1주택을 판정할 때 주택으로 보지 않는다는 비과세 관행이 있었고 계쟁주택은 별장이라고 하여 이 처분이 위법하다고 했다. 1세대1주택의 양도가 아니어서 처분이 적법하다는 이 판결의 결론은 유지되지 않은 것이라 증명을 내렸다. 규칙에는 비과세 관행이 없다."
   }
  ]
 }

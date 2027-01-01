@@ -220,7 +220,7 @@
    "unproved_reason": "원고들이 절차를 알지 못해 신고하지 못했다(unaware)는 구절과 관리인이 채권을 알았거나 쉽게 알 수 있었다(trusteeKnew)는 구절이 없다. 판결은 \"원심 판시와 같은 이유\"로만 적고, 참가할 기회를 얻지 못했다(s21)고만 한다.",
    "partial": {
     "goal": "w.unaware = some true → w.trusteeKnew → DueProcess w",
-    "proof": "intro hu hk\nexact ⟨hf.f1, hu, hk, hf.f7⟩"
+    "proof": "intro hu hk\nexact ⟨hf.f1, hu, Or.inl hk, hf.f7⟩"
    },
    "note": "파기 사유는 실권이 아니라 제252조의 권리변경 효력이다(s20~s25). 이 쟁점(실권 여부)의 원심 판단은 수긍되었고, 권리변경은 규칙에 없다.",
    "same_case_doctrine": []

@@ -28,12 +28,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "여관건물을 신축하여 일반과세자로 등록한 후 ‘○○○모텔’이라는 상호로 숙박업소를 경영하다가" -/
   f1 : w.business = some .lodging
   /-- [s9] 원문: "위 부동산 및 ○○○모텔 내의 집기, 비품 등 일체의 시설" -/
-  f2 : w.object = some .building
+  f2 : w.object = some .realEstate
   /-- [s9] 원문: "‘○○○모텔’이라는 상호로 숙박업소를 경영" -/
   f3 : w.usedInBusiness = some true
   /-- [s9] 원문: "일체의 시설을 소외인에게 양도한" -/
   f4 : w.cause = some .transfer
-  /-- [s9] 원문: "원고들이 충북 청원군" -/
+  /-- [s9] 원문: "위 부동산 및 ○○○모텔 내의 집기, 비품 등 일체의 시설을 소외인에게 양도한" -/
   f5 : w.actor = some .supplier
   /-- [s9] 원문: "2002. 5. 10. 위 부동산" -/
   f6 : w.date = 20020510
@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
   f7 : w.transfereeSimplified = some true
 
 theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransfer w := by
-  refine ⟨⟨Or.inl hf.f2, Or.inl ⟨⟨_, hf.f1⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩, Or.inl ⟨by simp [hf.f6], by simp [hf.f6], hf.f7⟩⟩
+  refine ⟨⟨by simp [Goods, hf.f2], Or.inl ⟨⟨_, hf.f1⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩, Or.inl ⟨by simp [hf.f6], by simp [hf.f6], hf.f7⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransf
 def model : World :=
   { World.base with
     business := some .lodging
-    object := some .building
+    object := some .realEstate
     usedInBusiness := some true
     cause := some .transfer
     actor := some .supplier

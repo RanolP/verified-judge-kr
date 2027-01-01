@@ -125,16 +125,34 @@
      "prop": "w.effectPleaded = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "creditor_interest"
    ],
    "status": "proved",
    "model": "meetingDate := some 19760225\nclaimsAs := some [.shareholder, .director, .creditor]\ncertIssued := some true\ncertGiven := some false\nelected := some false\neffectPleaded := some false",
-   "note": "주주도 이사도 아니라는 원심의 결론은 전제로 받지 않고 주권 교부가 없었다는 것(당시 제336조 제1항)과 의사록을 임의로 만들었다는 것에서 끌어냈다.",
+   "note": "주주도 이사도 아니라는 원심의 결론은 전제로 받지 않고 주권 교부가 없었다는 것(당시 제336조 제1항)과 의사록을 임의로 만들었다는 것에서 끌어냈다. 채권자 부분은 79다2267·91다45141의 법리, 주주 부분은 제336조 제1항, 이사 부분은 제382조 제1항에 기댄다. 명의개서의 예외는 이 증명에 끼어들지 않는다(주권을 받지 못해 주식 자체를 취득하지 못했다).",
    "same_case_doctrine": [],
    "goal": "ClaimFails w",
-   "proof": "refine ⟨_, hf.f2, by simp, ?_⟩\nintro c hc\nsimp only [List.mem_cons, List.mem_nil_iff, or_false] at hc\nrcases hc with rfl | rfl | rfl\n· exact Or.inr ⟨hf.f3, hf.f4⟩\n· exact hf.f5\n· exact hf.f6"
+   "proof": "refine ⟨_, hf.f2, by simp, ?_⟩\nintro c hc\nsimp only [List.mem_cons, List.mem_nil_iff, or_false] at hc\nrcases hc with rfl | rfl | rfl\n· exact Or.inr ⟨hf.f3, hf.f4⟩\n· exact hf.f5\n· exact hf.f6",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제336조 제1항",
+      "quote": "기명주식의 양도는 주권의 배서 또는 주권과 이에 주주로 표시된 자의 기명날인 있는 양도증서의 교부에 의하여서만 이를 한다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "1212"
+     },
+     {
+      "law": "상법",
+      "article": "제382조 제1항",
+      "quote": "이사는 주주총회에서 선임한다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "1212"
+     }
+    ]
+   }
   }
  ]
 }

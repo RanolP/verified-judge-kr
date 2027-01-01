@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 증여로 추정할 수 없다(요건이 없거나 양도가 없거나 적용 제외에 해당한다)
 [s11] 원문: "원심의 위와 같은 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: trust_return, void_cause
+이 판결이 스스로 세운 법리로 증명함: double_registration, trust_return, void_registration
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "상속세법 제34조 제1항" -/
   f1 : w.statute = .inheritanceTaxAct
@@ -35,16 +35,22 @@ structure Findings (w : World) : Prop where
   f3 : w.transferDate = 19841002
   /-- [s10] 원문: "위 강대석명의의 제2등기에 터잡아 같은해 10.2, 같은해 9.29자 매매를 원인으로 하여 원고명의의 소유권이전등기를 경료하자" -/
   f4 : w.conveyed = true
+  /-- [s10] 원문: "1975.12.29 의정부시 명의의 소유권보존등기(이하 제1등기라고 한다)를 마친 사실" -/
+  f5 : w.builderRegOn = some 19751229
+  /-- [s10] 원문: "1977.10.7 위 강대석명의의 소유권보존등기(이하 제2등기라고 한다)가 마쳐진 사실" -/
+  f6 : w.transferorRegOn = some 19771007
+  /-- [s10] 원문: "말소되지 아니한 채 남아 있는 위 강대석명의의 제2등기에 터잡아" -/
+  f7 : w.onTransferorReg = some true
+  /-- [s13] 원문: "그 분양대금을 납부하여 오다가" -/
+  f8 : w.transfereeFunded = some true
+  /-- [s13] 원문: "원고가 애초부터 이 사건 건물을 그 남편인 강대석 명의로 분양을 받고" -/
+  f9 : w.trustedToTransferor = some true
+  /-- [s13] 원문: "그 분양자명의를 다시 원고앞으로 환원한 것" -/
+  f10 : w.trustEnded = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "제2등기에 터잡아 이루어진 원고명의의 소유권이전등기 역시 그 효력이 없다 할 것이니" -/
-  a1 : w.transferVoid
-  /-- [s10] 원문: "이는 원고가 분양명의를 위 강대석에게 신탁하였다가 이를 해지하여 원고앞으로 되돌려 놓은 것에 불과하다고 보아야 할 것이므로" -/
-  a2 : w.trustReturn
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoTransfer w := by
-  exact noTransfer_of_void w (Or.inl ha.a1)
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable44 w ∧ Void w ∧ TrustReturned w := by
+  have v : Void w := Or.inr (Or.inl ⟨_, _, hf.f5, hf.f6, by decide, hf.f7⟩)
+  exact ⟨not_taxable44_of_noTransfer w (noTransfer_of_void w v), v, hf.f1, Or.inr ⟨hf.f8, hf.f9, hf.f10⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,11 +61,15 @@ def model : World :=
     transferee := .spouse
     transferDate := 19841002
     conveyed := true
-    transferVoid := True
-    trustReturn := True }
+    builderRegOn := some 19751229
+    transferorRegOn := some 19771007
+    onTransferorReg := some true
+    transfereeFunded := some true
+    trustedToTransferor := some true
+    trustEnded := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

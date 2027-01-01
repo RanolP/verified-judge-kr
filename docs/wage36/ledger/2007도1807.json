@@ -195,17 +195,21 @@
      "name": "a1",
      "src": "s22",
      "quote": "피고인이 임금체불에 관한 근로기준법 소정의 사용자에 해당한다는 취지의 판시 증거들은 믿을 수 없고 그 외 검사가 제출한 증거만으로는 이를 인정하기에 부족하고 달리 이를 인정할 증거가 없어",
-     "prop": "¬ Employer w"
+     "prop": "¬ Employer w",
+     "disputed": true
     }
    ],
-   "goal": "¬ Offense w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_offense_of_not_employer w ha.a1",
+   "status": "unproved",
    "model": "",
-   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Employer, BusinessManager]",
+   "consistent_proof": "refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "note": "법원(원심 판단을 수긍)은 피고인이 사용자라는 점이 증명되지 않았다고 판단했다. 형사재판에서 요건의 증명이 없다는 판단을 '사용자가 아니다'(¬ Employer w)라는 판단 전제로 옮겼다. 구절은 '증명 부족'을 말하고 '사용자가 아님'을 적극적으로 말하지는 않는다는 점을 검토자가 본다. 원심이 든 '판시와 같은 사정들'은 대법원 판결문에 없어 원자 사실로 옮기지 못했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(피고인이 사용자인가)에 대한 판단 ¬ Employer w를 그대로 전제로 받아야만 ¬ Offense w가 나온다. 그 뒤에 규칙이 하는 일은 본문 요건 하나가 빠졌다는 것뿐이다. 원심이 든 \"판시와 같은 사정들\"은 판결문에 없어 더 낮은 사실로 바꿀 수 없고, 구절도 \"인정하기에 부족하다\"는 증명 부족이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

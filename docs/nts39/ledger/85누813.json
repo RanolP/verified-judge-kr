@@ -93,27 +93,34 @@
      "name": "f2",
      "src": "s8",
      "quote": "동 소외인이 원고들을 주주인양 형식적인 주주명부를 작성하는 한편",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
-    }
-   ],
-   "assessments": [
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s8",
-     "quote": "동 소외인이 원고들을 주주인양 형식적인 주주명부를 작성하는 한편 원고 1을 이사로, 원고 2를 감사인 것처럼 회사 등기부에 등재하였을 뿐 원고들이 위 소외 회사에 출자하거나, 경영에 참여하거나 주주로서의 권리 또는 임원으로서의 권한을 행사도 한 일이 없어, 원고들은 위 소외 회사의 주주가 아니라고 인정",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "quote": "소외인이 자기의 계산과 책임아래 소외 극동종합전공주식회사를 설립하면서",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true",
+     "note": "\"자기의 계산과 책임아래\" 설립했다는 것은 그 주금을 그 사람이 댔다는 뜻으로 읽었다."
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "원고들이 위 소외 회사에 출자하거나, 경영에 참여하거나 주주로서의 권리 또는 임원으로서의 권한을 행사도 한 일이 없어",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "note": "s8은 법리(선례 인용), 원심 인정 소개, 대법원의 수긍이 한 문장이라 judgment로 분류했다. 원심 인정을 대법원이 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 주주명부에 주주로 적혀 있다는 것은 인정사실(registered)로, 형식적인 명부일 뿐 주주가 아니라는 인정은 평가(nominal)로 받았다. 원고 1·2가 이사·감사인 것처럼 등기부에 올라 있었다는 점은 \"인 것처럼 등재하였을 뿐\"이라는 인정이라 officerPost = true로 옮기지 않았다(1993년 전 조문에서는 쓰이지도 않는다). 소외인이 자기 계산과 책임으로 설립했다는 사실, 출자·경영참여·권한행사가 없었다는 사실은 World에 값 필드가 없다. 조문 버전과 지분율은 판결문에 없으나 증명은 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
-   "same_case_doctrine": []
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }]",
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -28,13 +28,15 @@ structure Findings (w : World) : Prop where
   /-- [s47] 원문: "2가 그들이 보유한 위 회사 주식 전부를" -/
   f1 : w.role = .shareholder
   /-- [s49] 원문: "소외 4 등에게 위 회사 주식을 모두 양도한 사실" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel ≠ .self
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 20030811
   /-- [s23] 원문: "그 중 2003. 8. 11. 후 납세의무가 성립한 부분을 ‘제1차 처분’이라 한다" -/
   f3 : 20030811 < w.accrualDate
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
+  intro x hx hs
+  exact not_counts_of_sold w x _ (hf.f2 x hx hs) hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +44,8 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
 def model : World :=
   { World.base with
     role := .shareholder
-    accrualDate := 20041231 }
+    holders := [{ rel := .self, bp := 7000, status := .sold 20030811 }]
+    accrualDate := 20030812 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

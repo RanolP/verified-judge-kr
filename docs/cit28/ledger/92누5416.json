@@ -166,11 +166,15 @@
    "proof": "exact Or.inl hf.f1",
    "model": "fromSpecificLender := true",
    "doctrines_used": [
-    "private_placement"
+    "interbank_borrowing"
    ],
    "same_case_doctrine": [
-    "private_placement"
-   ]
+    "interbank_borrowing"
+   ],
+   "note": "상호신용금고가 다른 금융기관에서 당좌차월로 빌린 사실에서 끌었다. 손금불산입액의 계산은 목표에 없다. 이 법원은 비업무용 부동산을 보유한 법인의 이자라서 손금산입이 제한된다는 데까지 말한다(s17). 목표는 차입금에 든다는 데까지다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

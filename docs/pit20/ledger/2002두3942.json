@@ -85,7 +85,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s9",
-    "quote": "원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 손해배상금으로 보는 것이 상당하다"
+    "quote": "기타소득에 해당한다기보다는 원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 손해배상금으로 보는 것이 상당하다"
    },
    "findings": [
     {
@@ -93,22 +93,39 @@
      "src": "s8",
      "quote": "소외 2 회사로부터 계약금 상당액인 3억 원을 손해배상금으로 지급받기로 약정한 사실",
      "prop": "w.payment = some .terminationSettlement"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "계약금 상당액인 3억 원을 손해배상금으로 지급받기로 약정한 사실",
+     "prop": "w.received = some 300000000"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "원고들이 입은 현실적인 손해를 전보하기 위하여 지급된 손해배상금",
-     "prop": "¬ w.beyondPerformanceLoss"
+     "src": "s8",
+     "quote": "원고들의 손해를 합계 금 682,186,300원으로 산정",
+     "prop": "w.creditedLoss = some 682186300",
+     "disputed": true,
+     "note": "갑 제11호증(정산내역)에 적힌 손해액이다. 원심은 배척했고 대법원은 같은 문장에서 신빙성이 인정된다고 했다. 손해액의 입증이 쉽지 않았다고도 적었으므로 인정사실로 두지 않는다."
     }
    ],
-   "doctrines_used": [],
-   "model": "payment := some .terminationSettlement",
+   "doctrines_used": [
+    "actual_loss"
+   ],
+   "model": "payment := some .terminationSettlement\ncreditedLoss := some 682186300\nreceived := some 300000000",
    "status": "proved",
    "goal": "¬ ContractDamages w",
-   "proof": "intro h\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact ha.a1 h1.2.1",
-   "same_case_doctrine": []
+   "proof": "intro h\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact h1.2.2.2 ⟨_, _, ha.a1, hf.f2, by decide⟩",
+   "same_case_doctrine": [
+    "actual_loss"
+   ],
+   "strength": {
+    "goal_matches": "원심은 제10호의 위약금·배상금이라고만 보았고(s6) 대법원도 그 호에 해당하지 않는다고만 판단했다(s9, s10).",
+    "reviewed": "2027-01"
+   },
+   "note": "결론과 같은 말이던 \"현실적 손해 전보\" 전제를 빼고, 대법원이 믿을 만하다고 본 정산내역의 손해액이 받은 3억 원보다 크다는 데서 끌어냈다."
   }
  ]
 }

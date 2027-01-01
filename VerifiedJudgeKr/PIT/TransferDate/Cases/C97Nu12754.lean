@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s10] 원문: "원심의 이와 같은 인정과 판단은 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: permit_retroactive
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -33,13 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.acquisition = false
   /-- [s10] 원문: "원고가 1990. 7. 29. 소외인에게 이 사건 각 토지를 대금 24,200,000원에 매도하기로 하는 매매계약을 체결" -/
   f4 : w.contract = some 19900729
-  /-- [s10] 원문: "같은 해 8. 29. 잔금 20,000,000원을 각 수령하였다고 하여 이 사건 각 토지의 양도시기는 대금청산일인 1990. 8. 29." -/
+  /-- [s10] 원문: "같은 해 8. 29. 잔금 20,000,000원을 각 수령하였다" -/
   f5 : w.paid = some 19900829
   /-- [s10] 원문: "매도하기로 하는 매매계약을 체결" -/
   f6 : w.kind = .sale
 
-theorem holding (w : World) (hf : Findings w) : At w .payment := by
-  exact (Timing.payment 19900829 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f5).toAt
+theorem holding (w : World) (hf : Findings w) : ¬ PaymentExcepted w → Timing w .payment 19900829 := by
+  exact fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19900829 hf.f5)
 
 #assert_no_extra_axioms holding
 

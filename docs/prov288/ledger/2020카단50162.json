@@ -255,13 +255,19 @@
    "assessments": [],
    "goal": "Standing w",
    "doctrines_used": [
-    "transferee"
+    "transferee",
+    "erased_not_moot"
    ],
    "status": "proved",
    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
    "model": "applicant := some .transferee\nremedy := some .cancel\nground := some .noSuit",
-   "note": "대법원 2020마7039는 취소사유에 관해서만 원심을 파기했고 신청인 적격은 다루지 않았다. 가압류등기 직권말소로 신청이 부적법하다는 항변(s26)은 이 증명의 범위 밖이다.",
-   "same_case_doctrine": []
+   "note": "대법원 2020마7039는 취소사유에 관해서만 원심을 파기했고 신청인 적격은 다루지 않았다. 신청인들은 가압류등기가 직권말소된 뒤에 목적물을 취득했다. 2014마1413은 보전처분의 대항을 받는 물권을 취득한 양수인을 말하므로, 말소된 뒤의 양수인도 그렇다는 걸음은 이 결정(s26)에만 있다.",
+   "same_case_doctrine": [
+    "erased_not_moot"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2020카단50162-3",
@@ -292,7 +298,10 @@
    "goal": "¬ StageMoots w",
    "proof": "simp [StageMoots, hf.f1]",
    "model": "stage := some .erasedByRegistrar",
-   "note": "등기가 말소되어 이익이 없다는 다툼(s22)에 대한 답까지다. 다른 특별한 사정이 없다는 구절이 없어 NoInterest의 부정은 증명하지 않은 약한 목표다. 2018마1006은 다른 경매절차의 매각으로 말소된 때를 말했고 \"가압류집행의 존속 여부에 관계없이\" 신청할 수 있다고 했다. 가등기에 기한 본등기로 직권말소된 때에도 같다는 것은 이 결정(s26)의 말이라 근거를 같은 판결로 본다."
+   "note": "등기가 말소되어 이익이 없다는 다툼(s22)에 대한 답까지다. 다른 특별한 사정이 없다는 구절이 없어 NoInterest의 부정은 증명하지 않은 약한 목표다. 2018마1006은 다른 경매절차의 매각으로 말소된 때를 말했고 \"가압류집행의 존속 여부에 관계없이\" 신청할 수 있다고 했다. 가등기에 기한 본등기로 직권말소된 때에도 같다는 것은 이 결정(s26)의 말이라 근거를 같은 판결로 본다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

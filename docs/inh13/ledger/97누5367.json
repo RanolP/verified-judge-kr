@@ -126,22 +126,24 @@
      "name": "a1",
      "src": "s11",
      "quote": "주채무자인 소외 신라코포레이션, 이오에스회사가 상속개시 당시 변제불능의 무자력 상태에 있었고",
-     "prop": "w.principalInsolvent"
+     "prop": "w.principalInsolvent",
+     "disputed": true
     }
    ],
    "goal": "ResidentDeduction w",
    "doctrines_used": [
-    "guaranty",
-    "certain_debt"
+    "guaranty"
    ],
    "status": "proved",
    "proof": "simp only [ResidentDeduction, hf.f1]\nexact ⟨hf.f2, ha.a1⟩",
    "model": "item := .guaranty\nowed := true\nprincipalInsolvent := True",
-   "note": "피상속인이 거주자인지 말하는 문장이 없어 Deductible w 전체가 아니라 제14조 제1항(구 상속세법 제4조 제1항 제3호) 항목 요건만 증명했다(약한 목표). 구 상속세법 조문 원문은 대조하지 못했다.",
+   "note": "피상속인이 거주자인지 말하는 문장이 없어 Deductible w 전체가 아니라 제14조 제1항(구 상속세법 제4조 제1항 제3호) 항목 요건만 증명했다(약한 목표). 구 상속세법 조문 원문은 대조하지 못했다. (2027-01 강도 점검) 결론 문장(s9)은 사망 뒤에 발생한 계속적 보증채무도 공제된다는 것까지 말하는데 목표는 그 점을 말하지 않는다.",
    "same_case_doctrine": [
-    "certain_debt",
     "guaranty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "97누5367-2",
@@ -172,13 +174,15 @@
      "name": "a1",
      "src": "s11",
      "quote": "주채무자인 소외 신라코포레이션, 이오에스회사가 상속개시 당시 변제불능의 무자력 상태에 있었고",
-     "prop": "w.principalInsolvent"
+     "prop": "w.principalInsolvent",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s14",
      "quote": "주식회사 신라상사가 변제불능의 무자력 상태에 있어서 구상하여 변제를 받을 가능성이 없으므로",
-     "prop": "w.coGuarantorInsolvent"
+     "prop": "w.coGuarantorInsolvent",
+     "disputed": false
     }
    ],
    "goal": "ResidentDeduction w",
@@ -193,7 +197,11 @@
    "same_case_doctrine": [
     "co_guarantor",
     "guaranty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14가 판단한 것은 다른 연대보증인의 부담 부분이 구 상속세법 제4조 제1항 제3호의 공제될 채무라는 것뿐이고, 피상속인이 비거주자라는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

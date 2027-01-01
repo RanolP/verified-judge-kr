@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 회생채권(정리채권)이다
 [s11] 원문: "원고들의 이 사건 클럽 회원권에 기한 입회금반환채권은 피고에 대한 정리절차 개시 전의 원인에 기한 것으로 모두 정리채권에 해당한다고 판단하였다"
+
+이 판결이 스스로 세운 법리로 증명함: trivial_remainder
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고들의 이 사건 클럽 회원권에 관한 각 회원권계약" -/
   f1 : w.cause = some .contract
@@ -31,9 +33,13 @@ structure Findings (w : World) : Prop where
   f2 : w.causeBefore = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.causeOn = none
+  /-- [s12] 원문: "미납된 입회금 1,000원은 원고들의 이 사건 클럽 회원권 입회금 125,000,000원의" -/
+  f4 : w.openState = some (.remainder 1000 125000000)
 
-theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2]
+theorem holding (w : World) (hf : Findings w) : Rehab118 w ∧ ¬ Bilateral w := by
+  refine ⟨by simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2], ?_⟩
+  rintro ⟨_, hb, _⟩
+  simp [BothOpen, hf.f4] at hb
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +47,11 @@ theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
 def model : World :=
   { World.base with
     cause := some .contract
-    causeBefore := some true }
+    causeBefore := some true
+    openState := some (.remainder 1000 125000000) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

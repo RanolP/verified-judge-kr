@@ -200,19 +200,22 @@
      "name": "a1",
      "src": "s21",
      "quote": "원고가 무도유흥주점으로 사용되던 이 사건 부동산을 제2종 근린생활시설 등으로 사용할 목적으로 취득하였고, 취득 후 이 사건 부동산에 관한 용도변경공사 도급계약을 체결하고",
-     "prop": "w.promptOtherUse"
+     "prop": "w.promptOtherUse",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s23",
      "quote": "용도변경공사를 착공하지 못한 데에는 원고에게 책임지울 수 없는 장애가 있었다고 할 것이고",
-     "prop": "w.blockedByObstacle"
+     "prop": "w.blockedByObstacle",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s23",
      "quote": "그러한 장애가 해소되자마자 곧바로 용도변경공사를 착공하려고 한 이상",
-     "prop": "w.startOnRemoval"
+     "prop": "w.startOnRemoval",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -224,7 +227,10 @@
    "model": "lawBefore := some 14475\ndate := some 20160419\npromptOtherUse := True\nblockedByObstacle := True\nstartOnRemoval := True",
    "same_case_doctrine": [
     "venue_obstacle"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017두56681-2",
@@ -262,6 +268,13 @@
      "src": "s20",
      "quote": "재산세 과세기준일인 2016. 6. 1.",
      "prop": "w.date = some 20160601"
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "2016. 11. 22. 이 사건 부동산에 관하여 위 부동산인도명령 결정에 따른 인도집행을 완료하였고",
+     "prop": "w.occupiedUntil = some 20161122",
+     "note": "취득 때부터 소외 1이 유치권을 주장하며 점유해 영업했고(s15), 인도집행이 끝난 이 날까지 넘겨받지 못했다."
     }
    ],
    "assessments": [
@@ -269,31 +282,29 @@
      "name": "a1",
      "src": "s21",
      "quote": "원고가 무도유흥주점으로 사용되던 이 사건 부동산을 제2종 근린생활시설 등으로 사용할 목적으로 취득하였고, 취득 후 이 사건 부동산에 관한 용도변경공사 도급계약을 체결하고",
-     "prop": "w.promptOtherUse"
+     "prop": "w.promptOtherUse",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s23",
      "quote": "용도변경공사를 착공하지 못한 데에는 원고에게 책임지울 수 없는 장애가 있었다고 할 것이고",
-     "prop": "w.blockedByObstacle"
+     "prop": "w.blockedByObstacle",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s23",
      "quote": "그러한 장애가 해소되자마자 곧바로 용도변경공사를 착공하려고 한 이상",
-     "prop": "w.startOnRemoval"
+     "prop": "w.startOnRemoval",
+     "disputed": true
     },
     {
      "name": "a4",
      "src": "s24",
-     "quote": "취득세 중과세율을 적용할 수 없는 장애가 취득 시점에 연이은 재산세 과세기준일까지 계속되었고",
-     "prop": "w.obstacleAtBaseDate"
-    },
-    {
-     "name": "a5",
-     "src": "s24",
      "quote": "그러한 장애사유가 없었다면 재산세 과세기준일에 용도변경공사가 이루어졌을 것으로 보이는 특별한 사정이 존재하므로",
-     "prop": "w.wouldHaveConverted"
+     "prop": "w.wouldHaveConverted",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -301,11 +312,15 @@
     "venue_obstacle"
    ],
    "status": "proved",
-   "proof": "exact .venueObstacleProperty hf.f3 hf.f2 (by simp [LawV, inForce, hf.f1]) ha.a1 ha.a2 ha.a3 ha.a4 ha.a5",
-   "model": "lawBefore := some 14475\ntax := .property\ndate := some 20160601\npromptOtherUse := True\nblockedByObstacle := True\nstartOnRemoval := True\nobstacleAtBaseDate := True\nwouldHaveConverted := True",
+   "proof": "exact .venueObstacleProperty hf.f3 hf.f2 (by simp [LawV, inForce, hf.f1]) ha.a1 ha.a2 ha.a3 (Or.inr ⟨_, _, hf.f4, hf.f5, by decide⟩) ha.a4",
+   "model": "lawBefore := some 14475\ntax := .property\ndate := some 20160601\npromptOtherUse := True\nblockedByObstacle := True\nstartOnRemoval := True\nwouldHaveConverted := True\noccupiedUntil := some 20161122",
    "same_case_doctrine": [
     "venue_obstacle"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "장애가 재산세 과세기준일까지 계속되었다는 판단은 전제에서 빼고 날짜(과세기준일 2016. 6. 1., 인도집행 2016. 11. 22.)에서 끌어냈다."
   }
  ]
 }

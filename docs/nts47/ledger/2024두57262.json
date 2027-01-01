@@ -511,9 +511,29 @@
     "zeroRatePenaltyFiveYears"
    ],
    "goal": "PeriodFiveExpired w",
-   "proof": "exact ⟨hf.f1, 20130726, 20180801, hf.f2, hf.f3, by decide, by decide⟩",
+   "proof": "exact ⟨⟨_, hf.f1, rfl⟩, 20130726, 20180801, hf.f2, hf.f3, by decide, by decide⟩",
    "model": "kind := some .zeroRateBase\ndayAfterFilingDeadline := some 20130726\nassessedOn := some 20180801",
-   "note": "원고 회사의 두 과세기간 가운데 기산일이 늦은 2013년 1기분을 옮겼다(2012년 1기분은 더 일찍 지난다). 원고 1에 대한 처분도 같은 날이고 과세기간은 2012년 2기·2013년 1기다(a11). 원심의 \"만료되었다\"는 판단은 받지 않고 날짜만 받았다."
+   "note": "원고 회사의 두 과세기간 가운데 기산일이 늦은 2013년 1기분을 옮겼다(2012년 1기분은 더 일찍 지난다). 원고 1에 대한 처분도 같은 날이고 과세기간은 2012년 2기·2013년 1기다(a11). 원심의 \"만료되었다\"는 판단은 받지 않고 날짜만 받았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호ㆍ제1호의2 및 제2호에 해당하지 아니하는 경우에는 해당 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "11124"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제47조의3 제2항 제2호",
+      "quote": "그 과소신고분 영세율과세표준의 1천분의 5에 상당하는 금액을 합한 금액으로 한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "11124",
+      "note": "이 부분은 본세액이 아니라 영세율과세표준으로 계산한다"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

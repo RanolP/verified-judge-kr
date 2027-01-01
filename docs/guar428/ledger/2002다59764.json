@@ -344,16 +344,27 @@
      "prop": "w.dueExtendedTo = some 19980520"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "그 채무불이행은 제1심공동피고 회사가 최종 부도처리되어 연장된 공사기한까지 완공할 가능성이 없음이 명백해진 시점인 1998. 1. 24.에 발생한 것으로 보아야 할 것이므로",
+     "prop": "w.defaultOn = some 19980124",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [
     "extended_due_outside"
    ],
    "status": "proved",
-   "model": "mutualGuarantee := true\nperiodAgreed := true\nperiodEnd := 19980118\naccidentInPeriod := true\ndueExtendedTo := some 19980520",
-   "note": "연장된 이행기(1998. 5. 20.)의 불이행이 보증기간 뒤의 보증사고라는 부분만 증명한 약한 목표다. 보증기간 안의 부도·공사 중단이 채무불이행인지(원심은 1998. 1. 24.에야 채무불이행이 생겼다고 보았다)는 평가라 증명하지 않았다. 법리는 이 판결이 참조한 2000다5961의 것이다. 같은 판결의 지체상금 감액 기준과 기성금 과다 지급에 따른 면책은 이 영역의 규칙이 다루지 않아 등록하지 않았다.",
+   "model": "mutualGuarantee := true\nperiodAgreed := true\nperiodEnd := 19980118\naccidentInPeriod := true\ndueExtendedTo := some 19980520\ndefaultOn := some 19980124",
+   "note": "연장된 이행기의 불이행이 보증기간 뒤의 보증사고라는 것과, 보증기간 안의 1·2차 부도와 공사 중단은 채무불이행이 아니고 1998. 1. 24.에야 생겼다는 판단(a1, s23이 옳다고 했다)에서 보증기간 뒤의 사고라는 것을 함께 증명한다. a1은 상고이유가 다툰 점이다. 같은 판결의 지체상금 감액 기준과 기성금 과다 지급에 따른 면책은 이 영역의 규칙이 다루지 않아 등록하지 않았다.",
    "same_case_doctrine": [],
-   "goal": "ExtendedDueOutside w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f4, 19980520, hf.f5, by rw [hf.f3]; decide⟩"
+   "goal": "ExtendedDueOutside w ∧ DefaultAfterPeriod w",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f4, 19980520, hf.f5, by rw [hf.f3]; decide⟩, hf.f2, hf.f4, 19980124, ha.a1, by rw [hf.f3]; decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

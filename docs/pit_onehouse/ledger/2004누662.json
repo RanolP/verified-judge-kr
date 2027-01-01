@@ -287,7 +287,20 @@
    "proof": "exact ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, _, hf.f7, by decide⟩",
    "doctrines_used": [
     "spouse_same_household"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론 문장(s32)은 제155조 제2항에 해당하지 않는다는 것뿐이고, 비과세 여부는 제7항에 관한 다른 쟁점에서 정했다(s37, s39)",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제2항",
+      "quote": "1주택을 소유한 1세대(상속개시일 현재 무주택세대를 포함한다)가 상속에 의하여",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17456"
+     }
+    ]
+   }
   },
   {
    "id": "2004누662-2",
@@ -326,26 +339,56 @@
      "name": "f5",
      "src": "s16",
      "quote": "1999. 3. 12. 화성시 비봉면 삼화리 586 건물(이하 ‘③주택’이라 한다)을 취득하고, 1999. 3. 22. 위 백성훈과 결혼하였으며, 1999. 8. 14. 위 백성훈의 사망으로 위 ①주택 및 ②주택을 상속받은 다음, 2002. 1. 3. 위 ③주택을 양도하였으나",
-     "prop": "w.others = [{ how := .inherited, acquired := some 19990814 }, { acquired := some 19990312, disposed := some 20020103 }]",
-     "note": "앞 것이 ②주택(원고가 1999. 8. 14. 상속으로 취득, 소유자는 양도자 본인), 뒤 것이 ③주택(1999. 3. 12. 취득, 2002. 1. 3. 양도)이다. ②주택은 남편이 1995. 9. 11. 영농 목적으로 취득한 주택(s15)이지만, 양도자 본인의 취득 경위·취득일(상속, 1999. 8. 14.)로 적었다. ③주택의 취득 경위는 '취득'이라고만 되어 있어 기본값이다."
+     "prop": "∃ r, w.others = [{ how := .inherited, acquired := some 19990814, ruralHouse := r }, { acquired := some 19990312, disposed := some 20020103 }]",
+     "note": "앞 것이 ②주택(원고가 1999. 8. 14. 상속으로 취득, 소유자는 양도자 본인), 뒤 것이 ③주택(1999. 3. 12. 취득, 2002. 1. 3. 양도)이다. ②주택은 남편이 1995. 9. 11. 영농 목적으로 취득한 주택(s15)이지만, 양도자 본인의 취득 경위·취득일(상속, 1999. 8. 14.)로 적었다. ③주택의 취득 경위는 '취득'이라고만 되어 있어 기본값이다. 농어촌주택인지는 f6에 따로 적는다."
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "1995. 9. 11. 영농의 목적으로 아산시 영인면 성내리 804-2 주택(대지 408㎡, 연면적 189.34㎡, 이하 ‘②주택’이라 한다)을 취득하였으며",
+     "prop": "∀ o, o ∈ w.others → o.how = .inherited → o.ruralHouse = true",
+     "note": "수도권 밖의 면 지역(아산시 영인면)에 있는 주택이다. 판결은 s37에서 '농촌주택인 ②주택'이라고 했다."
+    },
+    {
+     "name": "f7",
+     "src": "s37",
+     "quote": "그 양도 당시 1세대 3주택인 상태였으므로",
+     "prop": "w.priorSales = some [3]",
+     "note": "귀농(1995. 9. 6. 전입) 뒤 이 양도보다 먼저 양도한 일반주택은 ③주택 하나다(2002. 1. 3.). 그때 원고는 ①·②·③주택을 가지고 있었다(s16)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s37",
-     "quote": "양도 당시 원고는 농촌주택(②주택)과 일반주택(①주택)을 각각 1개씩 소유한 1세대이었으며, 원고는 그 전의 주택(③주택) 양도에 대하여 위 제7항의 비과세 혜택을 적용받은 바 없으므로 ①주택의 양도는 위 제7항에 의하여 비과세 대상이 된다",
-     "prop": "w.specialApplies { how := .inherited, acquired := some 19990814 }",
-     "note": "제155조 제7항(귀농주택)·제11항의 요건은 규칙에 옮겨져 있지 않아 ②주택에 특례가 적용된다는 법원의 판단을 그대로 받았다. 넓은 평가 술어이고 결론과 가깝다. 사람이 따로 볼 것."
+     "quote": "농촌주택인 ②주택을 취득하고 귀농하였으며",
+     "prop": "∀ o, o ∈ w.others → o.how = .inherited → w.returnFarm o",
+     "note": "②주택이 제155조 제7항 제3호의 귀농주택이라는 점이다. 피고는 귀농 후 최초의 양도가 아니라고만 다투었고(s24) 귀농주택인지는 다투지 않았다. 제10항의 세부 요건(연고지 등)은 판결문이 따로 말하지 않는다.",
+     "disputed": false
     }
    ],
    "goal": "Single w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "return_first_sale"
+   ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨{ how := .inherited, acquired := some 19990814 }, ⟨by simp [hf.f5], ?_, ?_⟩, Or.inr (Or.inl ⟨Or.inl rfl, ha.a1⟩)⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n· intro o' ho' hc\n  simp [hf.f5] at ho'\n  rcases ho' with h | h\n  · exact h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f3] at hc",
-   "model": "transfer := some 20020204\nothers := [{ how := .inherited, acquired := some 19990814 }, { acquired := some 19990312, disposed := some 20020103 }]\nspecialApplies := fun _ => True",
-   "note": "약한 목표(양도일 현재 1주택으로 봄)만 증명했다. ③주택은 양도일 전인 2002. 1. 3. 처분되어 세지 않고, 남은 ②주택에 특례가 적용된다는 법원 판단으로 Single이 나온다. 보유기간 요건(PeriodOk)은 법원이 따로 판단하지 않았고, 양도자의 ①주택 취득일은 상속일(1999. 8. 14.)이어서 같은 세대원이던 피상속인의 보유기간(1993. 4. 27.부터)을 통산하는 규칙·어휘가 없어 OneHouse 전체는 증명하지 않았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, ho⟩ := hf.f5\nhave hm : ({ how := .inherited, acquired := some 19990814, ruralHouse := r } : Holding) ∈ w.others := by simp [ho]\nhave hr : r = true := hf.f6 _ hm rfl\nsubst hr\nrefine Or.inr ⟨{ how := .inherited, acquired := some 19990814, ruralHouse := true }, ⟨hm, ?_, ?_⟩, Or.inr (Or.inl ⟨Or.inl rfl, Or.inr ⟨Or.inr rfl, ?_, hf.f4, ha.a1 _ hm rfl, [3], hf.f7, by simp⟩⟩)⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n· intro o' ho' hc\n  simp [ho] at ho'\n  rcases ho' with h | h\n  · exact h\n  · subst h\n    simp [Counts, Holding.heldAt, hf.f3] at hc\n· simp [On, hf.f2, hf.f3]",
+   "model": "transfer := some 20020204\nothers := [{ how := .inherited, acquired := some 19990814, ruralHouse := true }, { acquired := some 19990312, disposed := some 20020103 }]\npriorSales := some [3]\nreturnFarm := fun _ => True",
+   "note": "약한 목표(양도일 현재 1주택으로 봄)만 증명했다. 다툰 점(3주택 상태에서 먼저 판 ③주택이 '귀농 후 최초의 양도'인지)은 앞선 양도 당시의 주택 수와 제155조 제11항의 해석(return_first_sale)에서 끌어냈다. 보유기간 요건(PeriodOk)은 법원이 따로 판단하지 않았고, 양도자의 ①주택 취득일은 상속일(1999. 8. 14.)이어서 피상속인의 보유기간을 통산하는 규칙이 없으면 3년이 되지 않으므로 OneHouse 전체는 증명하지 않았다.",
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ⟨true, ?_⟩, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제7항",
+      "quote": "을 국내에 각각 1개씩 소유하고 있는 1세대가 일반주택을 양도하는 경우에는 국내에 1개의 주택을 소유하고 있는 것으로 보아",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17456"
+     }
+    ]
+   }
   }
  ]
 }

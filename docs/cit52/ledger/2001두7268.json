@@ -209,20 +209,23 @@
      "src": "s15",
      "quote": "특수관계 있는 자인 소외인",
      "prop": "Related w",
-     "note": "어느 호의 특수관계인지 사실은 판결문에 없다(s25의 '한보그룹 총회장'은 구 시행령 호에 대응하는 원자 사실이 아니다)."
+     "note": "어느 호의 특수관계인지 사실은 판결문에 없다(s25의 '한보그룹 총회장'은 구 시행령 호에 대응하는 원자 사실이 아니다).",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s15",
-     "quote": "시가 19억여 원의 광업권을 540억 원에 매입하고",
-     "prop": "AboveAny w",
-     "note": "시가 '19억여 원'은 정확한 수치가 아니어서 비교가격 사실로 옮기지 않고 '시가보다 높다'는 판단으로 받았다."
+     "quote": "시가 19억여 원의 광업권",
+     "prop": "∃ m, Market w m ∧ m < 2000000000",
+     "note": "시가가 '19억여 원'이라는 원심의 인정(시가의 근거인 태백광업권 거래가격은 다툼이 없었다). 정확한 수치가 아니어서 20억 원 미만이라고만 받았다. '시가보다 높다'는 판단은 매입가액(f4)에서 끌어낸다.",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s15",
      "quote": "모두 경제적 합리성이 없는 비정상적인 거래",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -230,11 +233,14 @@
     "rationality"
    ],
    "status": "proved",
-   "note": "세 요건 모두 법원의 판단을 전제로 받았다(특수관계, 시가 초과, 합리성 결여). 사실에서 끌어낸 것은 유형(매입)과 차액 기준 미적용(구 시행령)뿐이다.",
-   "proof": "obtain ⟨m, hm, hlt⟩ := ha.a2\nrefine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ⟨m, hm, hlt, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩",
+   "note": "고가매입(시가 초과)은 시가 19억여 원과 매입가액 540억 원에서 끌어냈다. 특수관계와 합리성 결여는 법원의 판단을 전제로 받았다.",
+   "proof": "obtain ⟨m, hm, hlt⟩ := ha.a2\nrefine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ⟨m, hm, by rw [hf.f4]; omega, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .purchase\nprice := 54000000000\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True\ntiesFromTaxpayer := [.officerOrEmployee]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2001두7268-2",
@@ -297,13 +303,15 @@
      "src": "s15",
      "quote": "특수관계 있는 자인 소외인",
      "prop": "Related w",
-     "note": "대여 상대방 한보상사는 소외인이 경영하는 개인업체다. 어느 호의 특수관계인지 사실은 판결문에 없다."
+     "note": "대여 상대방 한보상사는 소외인이 경영하는 개인업체다. 어느 호의 특수관계인지 사실은 판결문에 없다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "모두 경제적 합리성이 없는 비정상적인 거래",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -311,10 +319,13 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "obtain ⟨h, hh, hlt⟩ := hf.f6\nrefine ⟨ha.a1, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨h, .rate h (Or.inl hf.f3) (.higher h ?_ ?_ ?_ hh (Int.le_of_lt hlt) ?_ ?_), by rw [hf.f5]; exact hlt, ?_⟩\n· simp [Rate2011Off, decreeLacks, hf.f2]\n· simp [Rate2009Off, decreeLacks, hf.f2]\n· simp [Rate2007Off, decreeLacks, hf.f2]\n· simp [OverdraftAgreed, hf.f4]\n· simp [Housing2004On, decreeHas, hf.f2]\n· simp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
+   "proof": "obtain ⟨h, hh, hlt⟩ := hf.f6\nrefine ⟨ha.a1, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨h, .higher h ?_ ?_ ?_ hh (Int.le_of_lt hlt) ?_ ?_, by rw [hf.f5]; exact hlt, ?_⟩\n· simp [Rate2011Off, decreeLacks, hf.f2]\n· simp [Rate2009Off, decreeLacks, hf.f2]\n· simp [Rate2007Off, decreeLacks, hf.f2]\n· simp [OverdraftAgreed, hf.f4]\n· simp [Housing2004On, decreeHas, hf.f2]\n· simp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\nhigherBorrowingRate := some 1\ntoBusiness := true\ntiesFromTaxpayer := [.officerOrEmployee]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨1, rfl, by decide⟩, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

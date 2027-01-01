@@ -598,7 +598,7 @@
     "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩"
    },
    "model": "endKind := some .retire\nendDate := some 20180627\npaidWithin14 := some false\nworker := True\nowed := True\nactsForOwner := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "note": "항소심이 스스로 사실을 인정하고 유죄를 선고한 판결이다. 퇴직(사직)과 퇴직일은 인정사실 s37, 14일 이내 미지급은 이 법원이 다시 쓴 범죄사실 s85에서 옮겼다. 근로자성, 사용자 지위, 지급의무는 s59의 판단을 전제로 받았다. 사용자 지위는 법원이 '사용자'라고만 하고 사업주·사업경영담당자 가운데 어느 것인지 밝히지 않아 Employer w로 받았다(s36의 '피고인을 사업주로 하여 사업자등록이 마쳐져 있다'는 등록 사실이어서 role = some .owner로 옮기지 않았다). 피고인이 고의를 다투었으나(s27) 이 쟁점(근로기준법 위반)의 고의 판단은 상고심 2022도742가 파기 사유로 삼았다(2022도742 s18: 소멸시효가 지난 임금·수당 부분은 다툴 만한 근거가 있어 고의를 단정하기 어렵다). 그래서 고의 판단(¬ NoIntent)을 전제와 목표에 넣지 않았다. 부분 증명 Offense w는 고의를 말하지 않으므로 유죄를 뜻하지 않는다. a3(w.owed)는 상고심이 시효 완성으로 보인다고 한 임금·수당까지 한 명제로 담는다. [독립 검토 2026-12-25] 근로자가 처벌을 원한다는 사실(f5)은 양형의 이유에 있다. ¬ Barred w까지는 증명하지 않았다(상위 수급인에 대한 의사표시가 없다는 구절이 없다). 모델의 actsForOwner는 Employer w를 만족시키는 한 가지 경우일 뿐이다. 부분 증명의 목표는 Offense w를 정의대로 풀어 쓴 것이다. build.py가 허용 목표와 글자가 같은 partial(Offense w)을 거부한다.",
    "same_case_doctrine": []
   },
@@ -642,6 +642,36 @@
      "src": "s98",
      "quote": "근로자가 피고인에 대한 처벌을 원하고 있다",
      "prop": "w.noPunishWish = false"
+    },
+    {
+     "name": "f6",
+     "src": "s37",
+     "quote": "2012. 10. 7. 피고인에 의한 임명을 거쳐 이 사건 교회에 전도사로 채용된 이후",
+     "prop": "w.hiredOn = some 20121007"
+    },
+    {
+     "name": "f7",
+     "src": "s59",
+     "quote": "퇴직금",
+     "prop": "w.claimIsSeverance = true"
+    },
+    {
+     "name": "f8",
+     "src": "s83",
+     "quote": "위 교회 운영을 총괄하는",
+     "prop": "w.runsBusiness = true"
+    },
+    {
+     "name": "f9",
+     "src": "s62",
+     "quote": "교역자들의 채용뿐만 아니라 그 면직에 관하여도 최종적인 권한을 행사할 수 있었다",
+     "prop": "w.setsLabor = true"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.severanceExcluded = none"
     }
    ],
    "assessments": [
@@ -649,35 +679,25 @@
      "name": "a1",
      "src": "s59",
      "quote": "공소외 1은 근로기준법상 근로자에 해당하고",
-     "prop": "w.worker"
-    },
-    {
-     "name": "a2",
-     "src": "s59",
-     "quote": "피고인은 공소외 1의 사용자로서",
-     "prop": "Employer w"
-    },
-    {
-     "name": "a3",
-     "src": "s59",
-     "quote": "시간외 근로수당, 연차유급휴가 미사용 수당과 퇴직금을 지급할 의무가 있음에도",
-     "prop": "w.owed"
-    },
-    {
-     "name": "a4",
-     "src": "s59",
-     "quote": "고의가 인정된다고 봄이 타당하다",
-     "prop": "¬ NoIntent w"
+     "prop": "w.worker",
+     "disputed": true
     }
    ],
-   "goal": "Offense w ∧ ¬ NoIntent w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f5\nexact ⟨⟨ha.a1, ha.a2, by simp [Terminated, hf.f2], ha.a3, nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4),\n  fun _ r h => by rw [hf.f3] at h; cases h; decide⟩, ha.a4⟩",
-   "model": "charge := .rba\nendKind := some .retire\nendDate := some 20180627\npaidWithin14 := some false\nworker := True\nowed := True\nactsForOwner := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base, NoIntent, Employer]",
-   "note": "항소심이 스스로 사실을 인정하고 유죄를 선고한 판결이다. 퇴직(사직)과 퇴직일은 인정사실 s37, 14일 이내 미지급은 이 법원이 다시 쓴 범죄사실 s85에서 옮겼다. 근로자성, 사용자 지위, 지급의무는 s59의 판단을 전제로 받았다. 사용자 지위는 법원이 '사용자'라고만 하고 사업주·사업경영담당자 가운데 어느 것인지 밝히지 않아 Employer w로 받았다(s36의 '피고인을 사업주로 하여 사업자등록이 마쳐져 있다'는 등록 사실이어서 role = some .owner로 옮기지 않았다). 피고인이 고의를 다투었으므로(s27) 목표를 Offense w ∧ ¬ NoIntent w로 두었다. 고의 부분은 법원의 판단(a4)을 받은 것이다. 다툰 내용(근로자인 줄 몰랐다)은 NoIntent의 정의(disputable)보다 좁게 옮길 어휘가 없다. 근로자가 처벌을 원한다는 사실(f5)은 양형의 이유에 있다. ¬ Barred w까지는 증명하지 않았다(상위 수급인에 대한 의사표시가 없다는 구절이 없다). 모델의 actsForOwner는 Employer w를 만족시키는 한 가지 경우일 뿐이다. [독립 검토 2026-12-25] 상고심 2022도742는 근로자성 판단(s10)과 퇴직급여법 위반 부분의 판단(s13, 고의 포함)을 수긍했다. 원심 전부 파기는 상상적 경합 때문이다(s24).",
-   "same_case_doctrine": []
+   "status": "unproved",
+   "model": "charge := .rba\nendKind := some .retire\nendDate := some 20180627\npaidWithin14 := some false\nworker := True\nhiredOn := some 20121007\nclaimIsSeverance := true\nrunsBusiness := true\nsetsLabor := true",
+   "consistent_proof": null,
+   "note": "항소심이 스스로 사실을 인정하고 유죄를 선고한 판결이다. 퇴직(사직)과 퇴직일은 인정사실 s37, 14일 이내 미지급은 이 법원이 다시 쓴 범죄사실 s85에서 옮겼다. 근로자성, 사용자 지위, 지급의무는 s59의 판단을 전제로 받았다. 사용자 지위는 법원이 '사용자'라고만 하고 사업주·사업경영담당자 가운데 어느 것인지 밝히지 않아 Employer w로 받았다(s36의 '피고인을 사업주로 하여 사업자등록이 마쳐져 있다'는 등록 사실이어서 role = some .owner로 옮기지 않았다). 피고인이 고의를 다투었으므로(s27) 목표를 Offense w ∧ ¬ NoIntent w로 두었다. 고의 부분은 법원의 판단(a4)을 받은 것이다. 다툰 내용(근로자인 줄 몰랐다)은 NoIntent의 정의(disputable)보다 좁게 옮길 어휘가 없다. 근로자가 처벌을 원한다는 사실(f5)은 양형의 이유에 있다. ¬ Barred w까지는 증명하지 않았다(상위 수급인에 대한 의사표시가 없다는 구절이 없다). 모델의 actsForOwner는 Employer w를 만족시키는 한 가지 경우일 뿐이다. [독립 검토 2026-12-25] 상고심 2022도742는 근로자성 판단(s10)과 퇴직급여법 위반 부분의 판단(s13, 고의 포함)을 수긍했다. 원심 전부 파기는 상상적 경합 때문이다(s24). [2027-01] 증명에서 내렸다: 고의의 인정(전의 a4)은 결론 문장과 같은 구절이었다. 부분 증명에서는 사용자 지위와 퇴직금 지급의무를 판단으로 받지 않고 사실(운영 총괄, 채용·면직 권한, 입사일과 퇴직일)에서 끌어냈다. 남은 판단은 근로자성 하나다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "결론 문장(s59)은 퇴직급여법 위반죄의 고의가 인정된다는 것이다. 피고인이 고의를 다투었으므로(s27) 목표에 ¬ NoIntent w가 있어야 하는데, 그것은 결론 문장 자체를 전제로 받아야만 나온다. 본문 요건(고의를 뺀 객관적 요건)만 부분 증명했다. 같은 다툼의 상고심 2022도742-1도 같은 까닭으로 미증명이다.",
+   "partial": {
+    "goal": "Worker w ∧ Employer w ∧ Terminated w ∧ Due w ∧ NonPayment w",
+    "proof": "have _ := hf.f1\nhave _ := hf.f5\nhave ht : Terminated w := by simp [Terminated, hf.f2]\nexact ⟨Or.inl ha.a1, Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f8, hf.f9⟩))), ht,\n  Or.inl ⟨hf.f7, Or.inl ha.a1, ht, by simp [hf.f10], 20121007, 20180627, hf.f6, hf.f3, by decide, by decide⟩,\n  nonPayment_since1981 w hf.f3 (by decide) (Or.inl hf.f4)⟩"
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

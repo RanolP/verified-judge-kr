@@ -130,7 +130,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers ∧ ¬ w.giftTaxAvoidance",
     "proof": "exact ⟨by simp [Recorded, hf.f4], ha.a2, ha.a1⟩"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩",
    "note": "s9는 원심 인정사실을 소개하고 '원심의 사실인정은 옳고'라고 받아 판단한 문장이다. 결론 구절의 '제34조의2'는 원문 그대로다(제32조의2의 오기로 보인다). '명의를 신탁하기로 하여'가 누구와 누구의 합의인지 분명하지 않아 consent는 옮기지 않았다.",
    "same_case_doctrine": []

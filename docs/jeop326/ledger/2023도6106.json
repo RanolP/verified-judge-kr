@@ -138,7 +138,10 @@
     "counsel_appeal"
    ],
    "goal": "DismissOnCounselAppeal w",
-   "proof": "exact ⟨⟨hf.f3, hf.f4, hf.f5, 20230426, 20230427, hf.f1, hf.f6, by decide⟩, Or.inr (Or.inl ⟨hf.f7, Or.inl hf.f2⟩)⟩"
+   "proof": "exact ⟨⟨hf.f3, hf.f4, hf.f5, 20230426, 20230427, hf.f1, hf.f6, by decide⟩, Or.inr (Or.inl ⟨hf.f7, Or.inl hf.f2⟩)⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

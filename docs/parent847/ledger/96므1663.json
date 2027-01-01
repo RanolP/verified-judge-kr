@@ -268,7 +268,10 @@
    "same_case_doctrine": [
     "burden_apart",
     "denial_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -239,7 +239,8 @@
    "old_note": "원심은 포인트 사용액이 에누리액이어서 과세표준에 포함되지 않는다고 보아 경정거부처분을 위법하다고 하였고, 대법원은 위 시행령 조항이 무효라는 전원합의체 판결(2025두33035, 2025두34707)을 따라 원심 결론이 정당하다고 하여 피고들의 상고를 기각하였다(원심 이유 설시 일부는 부적절하다고 지적). 멤버십 운영사가 월별로 적립·사용 포인트 차액을 계",
    "court_conclusion": "exclude",
    "doctrines_used": [
-    "mileageDelegation"
+    "mileageDelegation",
+    "pointDiscount"
    ],
    "conclusion": {
     "src": "s39",
@@ -256,15 +257,26 @@
      "name": "f2",
      "src": "s16",
      "quote": "2017. 4. 1.부터 2017. 6. 30.까지 사용한",
-     "prop": "w.date = 20170401"
+     "prop": "20170401 ≤ w.date ∧ w.date ≤ 20170630"
+    },
+    {
+     "name": "f3",
+     "src": "s12",
+     "quote": "구매금액의 일정 비율을 점수화한 “(명칭 생략)POINT(이하 ‘(명칭 생략)포인트’라 한다)”라는 명칭의 포인트를 고객에게 적립해 주고, 그 후 고객이 ○○그룹 계열사들이 운영하는 영업점에서 재화 또는 용역을 구매하는 2차 거래를 할 때 포인트를 사용하면 결제대금에서 해당 포인트 상당액을 차감한 잔액만 지급할 수 있도록 하는",
+     "prop": "w.accruedInFirstTrade = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp only [Included, hf.f1, MileageRuleInForce]\nrintro (h | ⟨h, _⟩)\n· exact absurd (Nat.le_trans h hf.f2.2) (by decide)\n· exact h hf.f3",
    "goal": "¬ Included w",
-   "model": "item := .reimbursedThirdPartyPoints\ndate := 20170401",
-   "same_case_doctrine": []
+   "model": "item := .reimbursedThirdPartyPoints\ndate := 20170401\naccruedInFirstTrade := some true",
+   "same_case_doctrine": [
+    "pointDiscount"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

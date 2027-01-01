@@ -563,14 +563,14 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "1998. 8. 31. 임용기간 만료와 재임용거부처분으로 인하여 대학교원의 신분을 일단 상실하였다가",
-     "prop": "w.statusLostOn = some 19980831",
-     "note": "원심의 사실인정이고 대법원이 정당하다고 했다(s10). 재임용거부처분 취소판결로 신분이 소급해 회복되지 않는다는 점은 이 판결의 법리다(s8)."
+     "quote": "1994. 9. 1. ○○대학교의 기간제 조교수로 임용된 후 1998. 8. 31. 임용기간 만료",
+     "prop": "w.termEndedOn = some 19980831",
+     "note": "임용기간이 끝난 날만 옮겼다. 그래서 신분을 잃었고 재임용거부처분이 취소되어도 소급해 돌아오지 않는다는 것은 규칙 `NoStatus`(법리)가 정한다."
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "2005. 3. 3. 자로 재임용됨으로써 대학교원의 신분을 재취득한 사실",
+     "quote": "2005. 3. 3. 자로 재임용됨으로써",
      "prop": "w.rehiredOn = some 20050303"
     },
     {
@@ -590,16 +590,31 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "no_status"
+    "term_expiry",
+    "renewal_refusal_annulled"
    ],
-   "model": "service := some .own\nstatusLostOn := some 19980831\nrehiredOn := some 20050303\nperiodFrom := some 19980831\nperiodTo := some 20050303",
+   "model": "service := some .own\ntermEndedOn := some 19980831\nrehiredOn := some 20050303\nperiodFrom := some 19980831\nperiodTo := some 20050303",
    "note": "원심은 합산신청기한을 넘긴 점도 들었으나 대법원은 신분 상실 기간이라는 이유로 판단했다. 이 판결이 세운 법리로 증명된다.",
-   "goal": "¬ Counted w",
+   "goal": "¬ w.termSpecial → ¬ Counted w",
    "status": "proved",
-   "proof": "intro h\nsimp only [Counted, hf.f1] at h\nobtain ⟨f, hf1, hf2⟩ := hf.f4\nobtain ⟨t, ht1, ht2⟩ := hf.f5\nexact h.1 (Or.inr (Or.inr ⟨f, t, _, _, hf1, ht1, hf.f2, hf.f3, hf2, ht2⟩))",
+   "proof": "intro hsp h\nsimp only [Counted, hf.f1] at h\nobtain ⟨f, hf1, hf2⟩ := hf.f4\nobtain ⟨t, ht1, ht2⟩ := hf.f5\nexact h.1 (Or.inr (Or.inr (Or.inr ⟨f, t, _, _, hf1, ht1, Or.inr ⟨hf.f2, hsp⟩, hf.f3, hf2, ht2⟩)))",
    "same_case_doctrine": [
-    "no_status"
-   ]
+    "renewal_refusal_annulled",
+    "term_expiry"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "가정은 s8의 \"특별한 사정이 없는 한\"뿐이다. 원고가 든 사정(재임용거부 취소판결, 사실상 강의, 호봉 재획정)은 s8·s9가 신분을 돌려놓지 않는다고 보아 규칙에 들어 있고, 그 밖의 특별한 사정은 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제23조 제1항",
+      "quote": "공무원의 재직기간은 공무원으로 임명된 날이 속하는 달로부터 퇴직한 날의 전날 또는 사망한 날이 속하는 달까지의 년월수에 의한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "8541"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

@@ -21,12 +21,14 @@ namespace I1
 
 법원의 결론: 개시 전의 원인으로 생긴 회생채권(정리채권)이 아니다
 [s14] 원문: "이 사건 횡령금에 대한 원천징수분 근로소득세 채권은 회사정리절차개시 이후에 성립·확정된 조세채권으로서 구 회사정리법상 정리채권에 해당하지 않는다고 판단하고"
+
+이 판결이 스스로 세운 법리로 증명함: bonus_notice
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "이 사건 횡령금에 대한 원천징수분 근로소득세 채권" -/
-  f1 : w.cause = some .taxWithheld
+  /-- [s14] 원문: "이 사건 횡령금을 소외 1에 대한 상여로 소득처분" -/
+  f1 : w.cause = some .bonusNotice
   /-- [s14] 원문: "1999. 1. 8. 정리회사 소외 8 회사(소외 2 회사가 2002. 7. 23. 소외 8 회사로 상호가 변경되었다)에 대한 회사정리절차가 개시되었는데" -/
   f2 : w.commence = some 19990108
   /-- [s14] 원문: "2005. 4. 4. 소외 8 회사에게 소득금액변동통지(이하 ‘이 사건 소득금액변동통지’라 한다)를 하였으므로" -/
@@ -45,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Rehab118 w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    cause := some .taxWithheld
+    cause := some .bonusNotice
     commence := some 19990108
     causeOn := some 20050404 }
 

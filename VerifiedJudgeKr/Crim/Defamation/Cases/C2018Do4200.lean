@@ -25,17 +25,16 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rumor_check
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s25] 원문: "공소외인을 불러 단둘이 이야기를 하였던 점" -/
-  f1 : w.reach = some .few
   /-- [s22] 원문: "소문을 듣고 납품업체 직원인 공소외인을 불러 그 소문의 진위를 확인하면서 공소외인도 그와 같은 입점비를 피해자에게 주었는지 질문" -/
   f2 : w.askedToVerify
   /-- [s19] 원문: "“다 알고 물어보는 것이니 정확히 답하라, 피해자가 여러 업체로부터 뒷돈을 받아서 조사 중이니 솔직히 답하라.”라며 질문을 계속하였다" -/
   f3 : w.saidWhileAsking
 
-theorem holding (w : World) (hf : Findings w) : ¬ G307Fact w ∧ ¬ G307False w := by
-  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ w.talkWithIntent → ¬ G307Fact w ∧ ¬ G307False w := by
+  intro h
+  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3, h]
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +46,7 @@ def model : World :=
     saidWhileAsking := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

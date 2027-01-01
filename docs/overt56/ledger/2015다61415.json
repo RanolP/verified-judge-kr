@@ -1152,9 +1152,13 @@
    "status": "proved",
    "model": "dayKind := some .legalHoliday\nsubstituteBasis := some true\nsubstituteNotice := some true",
    "same_case_doctrine": [],
-   "goal": "NotHolidayWork w",
-   "proof": "exact Or.inr (Or.inr ⟨Or.inl ⟨Or.inl hf.f1, hf.f2⟩, hf.f3⟩)",
-   "note": "제1심 b36이 dayKind를, b69가 substituteBasis와 substituteNotice를 채웠다. 원심은 이 부분을 고치지 않고 인용했고(a17), 대법원이 수긍했다(s34). 관공서 공휴일이 아니라 주휴일의 대체다. 휴일이 적법하게 대체되었다는 결론은 규칙(Substituted)으로 끌어냈다."
+   "goal": "w.substituteSpecial ≠ some true → NotHolidayWork w",
+   "proof": "intro h\nexact Or.inr (Or.inr ⟨Or.inl ⟨Or.inl hf.f1, hf.f2⟩, hf.f3, h⟩)",
+   "note": "제1심 b36이 dayKind를, b69가 substituteBasis와 substituteNotice를 채웠다. 원심은 이 부분을 고치지 않고 인용했고(a17), 대법원이 수긍했다(s34). 관공서 공휴일이 아니라 주휴일의 대체다. 휴일이 적법하게 대체되었다는 결론은 규칙(Substituted)으로 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제3점과 결론(s33·s34)은 휴일대체가 적법해 휴일근로수당을 줄 의무가 없다는 것뿐이다. 목표 앞의 가정은 법리(s32)의 유보를 드러낸 것이고, 달리 보아야 할 사정은 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

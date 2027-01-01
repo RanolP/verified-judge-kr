@@ -27,11 +27,11 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "이 사건 교환계약에 의하여 완전모회사가 되는 원고에게" -/
+  /-- [s17] 원문: "이 사건 교환계약에 의하여 완전모회사가 되는 원고에게 법인세법상 부당행위계산 부인에 따른 소득금액변동통지를 한" -/
   f1 : w.shareExchange = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ PersonalDisposalAllowed w := by
-  simp [PersonalDisposalAllowed, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
+  exact fun h => h.2 (by simp [Blocked, PersonalDisposalAllowed, hf.f1])
 
 #assert_no_extra_axioms holding
 

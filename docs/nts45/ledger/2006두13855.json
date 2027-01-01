@@ -122,24 +122,31 @@
      "name": "f1",
      "src": "s15",
      "quote": "회사정리계획인가의 결정 지연으로 인하여 정리채권의 대손 확정 여부가 지체되었다는 사유",
-     "prop": "w.event = .other"
-    }
-   ],
-   "assessments": [
+     "prop": "w.event = .badDebtDelayed"
+    },
     {
-     "name": "a1",
-     "src": "s15",
-     "quote": "회사정리계획인가의 결정 지연으로 인하여 정리채권의 대손 확정 여부가 지체되었다는 사유는 구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것) 제45조의2 제2항 소정의 후발적 경정청구 사유에 해당하지 않는다고 판단하였는바, 관계 법령에 비추어 살펴보면, 원심의 위와 같은 판단은 옳고",
-     "prop": "¬ w.similar"
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 국세기본법(2007. 12. 31. 법률 제8830호로 개정되기 전의 것) 제45조의2 제2항, 부가가치세법 제17조의2 제1항",
+     "prop": "w.levy = .valueAdded",
+     "note": "후발적 사유 쟁점([2])의 참조조문이다. 부가가치세 경정청구를 다툰 사건이다(사건명)."
     }
    ],
+   "assessments": [],
    "goal": "¬ SubsequentOk w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "bad_debt_period"
+   ],
    "status": "proved",
-   "proof": "apply not_subsequent_of_not_ground\nintro hg\nsimp only [Ground, hf.f1] at hg\nexact ha.a1 hg.1",
-   "model": "event := .other",
-   "note": "사유로 든 사건(회사정리계획인가 결정의 지연으로 대손 확정이 늦어짐)은 Event의 어느 종류에도 맞지 않아 .other로 옮겼다(판결·해제·처분 취소·채무자 도산 자체가 아니라 '지연'을 사유로 들었다). 법원은 이유를 따로 적지 않고 '제2항 소정의 사유에 해당하지 않는다'는 원심 판단을 수긍했다. .other에서 규칙이 남기는 사유는 시행령 제4호(similar ∧ AfterDue)뿐이라 그 판단을 ¬ similar로 받았다. 구절은 엄밀히는 사유 전체의 부정이므로 검토자가 볼 곳이다. 청구권자·날짜 구절은 없다.",
-   "same_case_doctrine": []
+   "proof": "apply not_subsequent_of_not_ground\nsimp [Ground, hf.f1, hf.f2]",
+   "model": "event := .badDebtDelayed\nlevy := .valueAdded",
+   "note": "전에는 결론과 같은 말인 \"준하는 사유가 아니다\"를 전제로 받았다. 이제는 대손세액을 대손이 확정된 과세기간의 매출세액에서 차감한다는 조문(s12)과, 그렇게 따로 정한 대손금은 당초 납세의무에 영향이 없다는 다른 판결의 법리로 끌어냈다. 이 판결은 이유를 적지 않고 \"관계 법령에 비추어\" 원심을 수긍했으므로 이 경로는 판결이 직접 말한 것이 아니다. 사람이 볼 곳이다. 청구권자·날짜 구절은 없다.",
+   "same_case_doctrine": [
+    "bad_debt_period"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

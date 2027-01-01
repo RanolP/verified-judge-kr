@@ -41,8 +41,9 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "위 소외 1과 소외 2는 동일직장관계에 있었을 뿐 아니라 그 등기이전의 경위에 비추어 두 사람이 친한 사실이 객관적으로 명백한 때에 해당한다고 보기에 충분하다" -/
   a1 : w.closeAtTransfer
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Presumed44 w := by
-  exact Or.inr ⟨Or.inr ⟨hf.f1, ha.a1⟩, by simp [hf.f4, SpouseOrLineal], by simp [Within3y, hf.f2, hf.f3]⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.securityTransfer → Presumed44 w := by
+  intro hs
+  exact Or.inr ⟨Or.inr ⟨hf.f1, ha.a1⟩, by simp [hf.f4, SpouseOrLineal], by simp [Within3y, hf.f2, hf.f3], hs⟩
 
 #assert_no_extra_axioms holding
 

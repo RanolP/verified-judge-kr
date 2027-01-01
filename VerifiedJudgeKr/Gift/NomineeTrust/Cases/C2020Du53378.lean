@@ -44,12 +44,14 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "위 주식에 대하여는 명의신탁 증여의제 규정에 의하여만 증여세를 부과할 수 있고" -/
-  a1 : w.priorDeemable
+  /-- [s22] 원문: "원고와 소외 1 사이에 1992. 5. 12. 이 사건 주식 중 소외 1 명의 주식에 대한 명의신탁 합의가 있었다고 인정한 다음" -/
+  a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Repeated w := by
-  have _ := hf.f7
-  exact Or.inr ⟨hf.f4, Or.inr ha.a1⟩
+  refine Or.inr ⟨hf.f4, Or.inr ⟨?_, ?_, ?_, ha.a1⟩⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f3]
+  · simp [Recorded, hf.f4, hf.f7]
 
 #assert_no_extra_axioms holding
 
@@ -63,7 +65,7 @@ def model : World :=
     unregisteredUntil := some 20170331
     acquiredHow := .purchase
     consent := some true
-    priorDeemable := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -102,12 +104,14 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s29] 원문: "위 주식에 대하여 명의신탁 증여의제 규정이 적용되어 증여세가 과세되었거나 과세될 수 있는 이상" -/
-  a1 : PriorCovered w
+  /-- [s28] 원문: "원고와 소외 2, 소외 3 사이에 새로운 명의신탁 합의를 한 사실" -/
+  a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Repeated w := by
-  have _ := hf.f7
-  exact Or.inr ⟨hf.f4, ha.a1⟩
+  refine Or.inr ⟨hf.f4, Or.inr ⟨?_, ?_, ?_, ha.a1⟩⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f3]
+  · simp [Recorded, hf.f4, hf.f7]
 
 #assert_no_extra_axioms holding
 
@@ -121,10 +125,10 @@ def model : World :=
     unregisteredUntil := some 20170331
     acquiredHow := .purchase
     consent := some true
-    priorDeemable := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, PriorCovered]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

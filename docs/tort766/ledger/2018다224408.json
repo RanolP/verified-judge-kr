@@ -239,20 +239,6 @@
      "quote": "이 사건 위헌결정 선고 전에 계속된 원고들의 이 사건 소",
      "prop": "w.pendingAtUnconst = true",
      "note": "위헌결정 선고 전에 계속되어 그 효력이 미친다고 한 구절이다. 앞의 법리(s31, 위헌결정 당시까지 법원에 계속되어 있는 경우)에 맞춘 사실 구절로 읽었다."
-    },
-    {
-     "name": "f2",
-     "src": "s33",
-     "quote": "국가배상청구에 해당하고",
-     "prop": "w.basis = .tort",
-     "note": "국가배상청구는 Basis.tort에 든다(Rules.lean)."
-    },
-    {
-     "name": "f3",
-     "src": "s33",
-     "quote": "국가배상청구에 해당하고",
-     "prop": "w.debtor = .state",
-     "note": "국가배상청구라는 구절에서 채무자가 국가임을 옮겼다. 당사자 표시(s4)는 절차 문장이라 출처로 쓰지 않았다."
     }
    ],
    "assessments": [
@@ -261,18 +247,24 @@
      "src": "s33",
      "quote": "원고들의 이 사건 손해배상청구는 과거사정리법 제2조 제1항 제4호에서 말하는 중대한 인권침해사건·조작의혹사건에서 공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구에 해당하고",
      "prop": "w.pastHistory34",
-     "note": "과거사정리법 제2조 제1항 제3호·제4호 사건 해당 여부는 법원의 평가다."
+     "note": "과거사정리법 제2조 제1항 제3호·제4호 사건 해당 여부는 법원의 평가다.",
+     "disputed": false
     }
    ],
    "goal": "LongExcluded w",
    "doctrines_used": [
-    "unconst"
+    "unconst",
+    "unconst_effect"
    ],
    "status": "proved",
    "note": "옛 값(unlawful)과 같다. 대법원은 원심의 권리남용 판단이 아니라 장기시효 배제를 이유로 결론을 유지했으므로 요건 목표 LongExcluded w를 증명했다. 단기시효는 판단되지 않았다. 원심이 적은 '늦어도 1980년대까지는 종료된' 가해행위와 '5년이 지난 뒤' 소 제기(s35)는 날짜가 없어 옮기지 않았다.",
-   "proof": "exact ⟨ha.a1, Or.inl hf.f1⟩",
-   "model": "debtor := .state\npendingAtUnconst := true\npastHistory34 := True",
-   "same_case_doctrine": []
+   "proof": "exact ⟨Or.inl ha.a1, Or.inl hf.f1⟩",
+   "model": "pendingAtUnconst := true\npastHistory34 := True",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s36)은 장기소멸시효가 적용되지 않아 장기소멸시효 항변을 배척한 결론이 정당하다는 것뿐이다"
+   }
   }
  ]
 }

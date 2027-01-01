@@ -174,34 +174,30 @@
      "src": "s9",
      "quote": "1977.4.15 원고는 위 토지들에 대한 명의를 위 한용범앞으로 돌려준 사실",
      "prop": "w.returnDate = some 19770415"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s11",
-     "quote": "신탁법 제1조 제2항에 규정하는 신탁법상의 신탁이라고 할 수 없고",
-     "prop": "¬ w.statutoryTrust",
-     "note": "원심 판단 소개이고 s14에서 정당하다고 했다."
     },
     {
-     "name": "a2",
-     "src": "s10",
-     "quote": "그 신탁관계는 이른바 명의신탁 또는 수동신탁이라고 할 것이고",
-     "prop": "w.ownerDiffers",
-     "note": "원심 판단 소개이고 s14에서 정당하다고 했다. 증명에는 쓰지 않았다."
+     "name": "f9",
+     "src": "s9",
+     "quote": "수탁자인 원고는 그 소유권의 명의가 자기에게 있음을 기화로 동 토지들을 처분하여서는 아니되고 언제든지 그 신탁계약해지와 동시에 소유권의 명의를 환원하여 주기로 하는 약정을 한 사실",
+     "prop": "w.nameOnly = true"
     }
    ],
+   "assessments": [],
    "goal": "¬ Deemed w",
    "doctrines_used": [
-    "simple_trust_1982"
+    "simple_trust_before_1982"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f6\nobtain ⟨d, hd, hle⟩ := hf.f3\nintro h\nrcases h with h | h | h\n· have h1 := h.1\n  simp only [Has, hf.f1, hf.f2, hd] at h1\n  rcases h1 with h1 | h1\n  · exact h1\n  · exact absurd (Nat.le_trans h1 hle) (by decide)\n· have h2 := h.2.2.1\n  simp [hf.f5] at h2\n· exact ha.a1 h.2.1",
-   "model": "regDate := some 19770415\nasset := .land\nrecord := .landRegistry\nconsent := some true\nreturnKind := .assetToTrustor\nreturnDate := some 19770415\nownerDiffers := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19770415, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩",
-   "note": "s9~s13은 원심 인정·판단 소개이고 s14에서 대법원이 '위와 같은 사실이 적법히 인정되며 … 원심의 위 판단은 정당'하다고 했다. 참조조문에 공포번호 표기가 없어 등기일의 상한으로 1982년 전 구법 사건임을 끌어냈다. 신탁등기를 하지 않았다는 점(s12)은 가정적 서술이라 옮기지 않았다. 상속세법 제34조의4(무상 양수) 판단은 이 영역 밖이다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nintro h\nrcases h with h | h | h\n· have h1 := h.1\n  simp only [Has, hf.f1, hf.f2, hd] at h1\n  rcases h1 with h1 | h1\n  · exact h1\n  · exact absurd (Nat.le_trans h1 hle) (by decide)\n· have h2 := h.2.2.1\n  simp [hf.f5] at h2\n· have h3 := h.2.1\n  simp [hf.f9] at h3",
+   "model": "regDate := some 19770415\nasset := .land\nrecord := .landRegistry\nconsent := some true\nreturnKind := .assetToTrustor\nreturnDate := some 19770415\nnameOnly := true",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨19770415, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "s9~s13은 원심 인정·판단 소개이고 s14에서 대법원이 '위와 같은 사실이 적법히 인정되며 … 원심의 위 판단은 정당'하다고 했다. 참조조문에 공포번호 표기가 없어 등기일의 상한으로 1982년 전 구법 사건임을 끌어냈다. 신탁등기를 하지 않았다는 점(s12)은 가정적 서술이라 옮기지 않았다. 상속세법 제34조의4(무상 양수) 판단은 이 영역 밖이다. (2027-01) 신탁법상 신탁이 아니라는 다툰 판단(s11)을 전제에서 빼고, 명의만 옮기고 처분할 수 없게 한 약정(f9)에서 끌어낸다.",
+   "same_case_doctrine": [
+    "simple_trust_before_1982"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -25,18 +25,18 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "국세청장이 이 사건 과세처분 이후인 1996. 4. 30." -/
-  f1 : w.statementAfterDisposition = true
+  /-- [s13] 원문: "이 사건과 직접적 관련이 없는 사례에 관하여 질의하고 이에 대하여 국세청장이 이 사건 과세처분 이후인 1996. 4. 30. 기술사업용역의 부가가치세 면제에 관한 일반적인 법규해석을 회신한 사실을 인정" -/
+  f1 : w.reliedActs = [.generalReply]
 
 theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by
-  exact no_authority_of_later_statement w hf.f1
+  exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    statementAfterDisposition := true }
+    reliedActs := [.generalReply] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -184,7 +184,7 @@
    "old_note": "에누리액에는 공급조건에 따라 공급이 이루어지지 않았음을 이유로 공급 후에 당초 공급가액에서 차감되는 금액도 포함된다. 유치권 행사로 임대용역을 제대로 공급하지 못해 면제한 차임 2,010만 원은 에누리액이고 면제합의일이 속하는 2005년 제2기 공급가액에서 차감되어야 하므로 이를 포함한 처분 부분은 위법하다고 하여 원심을 파기환송하였다.",
    "court_conclusion": "exclude",
    "doctrines_used": [
-    "discountAnyTime"
+    "laterReduction"
    ],
    "conclusion": {
     "src": "s21",
@@ -194,48 +194,58 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "㉮ 2005. 11. 30. 소외 3과 2005. 9. 15.부터 10. 30.까지의 연체 차임 13,350,000원",
-     "prop": "w.item = .reducedByLaterEvent"
+     "quote": "2005. 9. 15.부터 10. 30.까지의 연체 차임 13,350,000원(= 8,900,000원 × 1.5)을 면제하기로",
+     "prop": "w.item = .reducedByLaterEvent",
+     "note": "소외 4의 연체 차임 6,750,000원도 2005. 12. 1. 같은 까닭으로 면제했다(같은 문장)."
     },
     {
      "name": "f2",
-     "src": "s18",
-     "quote": "부동산임대차계약에서 정한 차임에서 이 사건 임차인들이 연체한 이 사건 차임 상당액 등을 차감",
+     "src": "s17",
+     "quote": "연체 차임 13,350,000원(= 8,900,000원 × 1.5)을 면제하기로",
      "prop": "w.directlyDeducted = some true"
     },
     {
      "name": "f3",
      "src": "s17",
-     "quote": "유치권 행사로 영업에 지장이 있었던 사정을 고려하여",
-     "prop": "w.tiedToSupplyTerms = some true"
+     "quote": "2005. 11. 30. 소외 3과",
+     "prop": "w.reasonPeriod = 20052",
+     "note": "소외 4와의 합의일 2005. 12. 1.도 같은 과세기간이다."
     },
     {
      "name": "f4",
-     "src": "s17",
-     "quote": "2005. 11. 30.",
-     "prop": "w.reasonPeriod = 20052"
-    },
-    {
-     "name": "f5",
      "src": "s19",
      "quote": "2005년 제2기분",
      "prop": "w.taxPeriod = 20052"
     },
     {
-     "name": "f6",
+     "name": "f5",
      "src": "s17",
      "quote": "유치권 행사로 영업에 지장이 있었던 사정을 고려하여",
-     "prop": "w.settlementDiscount = some false"
+     "prop": "w.settlementDiscount = some false",
+     "note": "미수금을 결제받거나 약정기일 전에 받으면서 깎은 것이 아니라 차임을 면제한 것이다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "부동산 임대용역을 제대로 공급하지 못하였음을 이유로 그 공급 후에 면제된 것",
+     "prop": "w.tiedToSupplyTerms = some true",
+     "disputed": false,
+     "note": "사실(s17)은 유치권 행사로 영업에 지장이 있었던 사정을 고려했다는 데까지다. 그것이 약정한 대로 공급하지 못한 것이라는 점은 이 법원의 평가다. 상고심의 다툼은 공급 뒤의 면제도 에누리액인가였다."
+    }
+   ],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6] <;> omega",
-   "goal": "¬ Included w",
+   "proof": "intro hs\nsimp only [Included, hf.f1, ReducedLater]\nrintro (⟨h, _⟩ | ⟨_, _, h⟩)\n· exact hs h\n· exact h ⟨⟨hf.f2, ha.a1, Or.inl hf.f5⟩, by rw [hf.f3, hf.f4]⟩",
+   "goal": "w.periodSpecial ≠ some true → ¬ Included w",
    "model": "item := .reducedByLaterEvent\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nreasonPeriod := 20052\ntaxPeriod := 20052\nsettlementDiscount := some false",
    "same_case_doctrine": [
-    "discountAnyTime"
-   ]
+    "laterReduction"
+   ],
+   "strength": {
+    "goal_matches": "s22의 결론은 소외 3, 소외 4의 면제 차임을 2005년 제2기 과세표준에서 차감하지 않은 부분이 위법하다는 것이고 목표도 같다. 목표 앞의 가정은 s12의 \"특별한 사정이 없는 한\"을 드러낸 것이고, 그런 사정은 주장도 판단도 없다.",
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011두8178-2",
@@ -244,7 +254,7 @@
    "old_note": "이 차임도 에누리액이지만 면제합의일인 2006. 12. 20.이 속하는 2006년 제2기의 총공급가액에서 차감되어야 한다고 하여, 2005년 제2기 처분 중 이 부분에 관한 원고의 상고이유는 받아들이지 않았다.",
    "court_conclusion": "include",
    "doctrines_used": [
-    "discountAnyTime"
+    "laterReduction"
    ],
    "conclusion": {
     "src": "s21",
@@ -254,13 +264,13 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "아로마와는 2006. 12. 20.",
+     "quote": "연체 차임 175,000,000원(= 70,000,000원 × 2.5)을 면제하기로 합의하였다",
      "prop": "w.item = .reducedByLaterEvent"
     },
     {
      "name": "f2",
      "src": "s17",
-     "quote": "2006. 12. 20.",
+     "quote": "아로마와는 2006. 12. 20.",
      "prop": "w.reasonPeriod = 20062"
     },
     {
@@ -268,16 +278,28 @@
      "src": "s19",
      "quote": "2005년 제2기분",
      "prop": "w.taxPeriod = 20052"
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "2005. 9. 1.부터 11. 15.까지의 연체 차임",
+     "prop": "w.supplyPeriod = 20052",
+     "note": "면제한 차임에 대응하는 임대용역을 공급한 기간이다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
-   "goal": "Included w",
-   "model": "item := .reducedByLaterEvent\nreasonPeriod := 20062\ntaxPeriod := 20052",
+   "proof": "intro hs\nsimp only [Included, hf.f1, ReducedLater]\nexact Or.inr ⟨hs, by rw [hf.f4, hf.f3], fun h => absurd h.2 (by rw [hf.f2, hf.f3]; decide)⟩",
+   "goal": "w.periodSpecial ≠ some true → Included w",
+   "model": "item := .reducedByLaterEvent\nreasonPeriod := 20062\ntaxPeriod := 20052\nsupplyPeriod := 20052",
    "same_case_doctrine": [
-    "discountAnyTime"
-   ]
+    "laterReduction"
+   ],
+   "strength": {
+    "goal_matches": "s21의 결론은 아로마의 면제 차임을 2005년 제2기가 아니라 2006년 제2기에서 차감한다는 것이고 목표도 같다. 목표 앞의 가정은 s12의 \"특별한 사정이 없는 한\"을 드러낸 것이고, 그런 사정은 주장도 판단도 없다.",
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s21)은 금액을 195,100,000원으로 적었지만 사실(s17)의 아로마 면제 차임은 175,000,000원이고 195,100,000원은 면제 차임 전체의 합계다."
   },
   {
    "id": "2011두8178-3",
@@ -286,7 +308,8 @@
    "old_note": "보증금 잔액은 임차인의 원상회복의무 이행에 갈음하여 손해배상금 명목으로 받은 것이고 원고 등이 임차인에게 철거용역을 제공한 바도 없으므로 이를 2007년 제1기 과세표준에 포함한 처분은 위법하다는 원심을 지지하였다(과세관청 상고 기각).",
    "court_conclusion": "exclude",
    "doctrines_used": [
-    "notConsideration"
+    "notConsideration",
+    "inLieuPayment"
    ],
    "conclusion": {
     "src": "s29",
@@ -296,8 +319,9 @@
     {
      "name": "f1",
      "src": "s27",
-     "quote": "아로마의 임대차목적물 원상회복의무의 이행에 갈음하여 손해배상금 명목으로 받은 것",
-     "prop": "w.item = .inLieuOfObligation"
+     "quote": "원고 등이 임대차목적물에 대한 원상복구비로 사용하고, 원상복구비가 이 사건 잔액을 초과하더라도 추가로 비용을 청구하지 않기로 한다",
+     "prop": "w.item = .inLieuOfObligation",
+     "note": "합의의 내용이다. 원심이 인정했고 대법원이 s29에서 수긍했다."
     },
     {
      "name": "f2",
@@ -308,10 +332,15 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [Included, hf.f1, hf.f2]",
    "goal": "¬ Included w",
    "model": "item := .inLieuOfObligation\nrenderedForIt := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "inLieuPayment"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

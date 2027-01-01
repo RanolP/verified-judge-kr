@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: apportion_decree
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [원심 대전고등법원 2010-01-28 선고 2009누2588 · a16] 원문: "과세사업(골프장 운영을 통한 수익사업)"
   상급심에서 파기·배척되지 않음: 원심이 당사자 사이에 다툼이 없는 사실로 인정했고, 이 법원은 쌍방의 상고를 모두 기각했다. 상고이유는 안분계산 규정의 법적 성질과 면세 관련 매입가액의 범위만 다투었다. -/
@@ -46,6 +46,8 @@ structure Findings (w : World) : Prop where
   f6 : w.appliedBase = some .purchases
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.unitExemptUnder5 = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.apportionUnfit = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -54,7 +56,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.indivisible
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ApportionedBy w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f7], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f7], by simp [hf.f8], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩
 
 #assert_no_extra_axioms holding
 
@@ -69,7 +71,7 @@ def model : World :=
     appliedBase := some .purchases }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 단체협약의 방식과 체결권한 요건을 갖췄다
 [s25] 원문: "위 부속합의서는 단체협약으로서 유효하게 성립한 것이라고 보아야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: council_agreement, name_sign
+이 판결이 스스로 세운 법리로 증명함: cba_def, council_agreement, name_sign
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "피고 회사 노동조합이 1997. 12. 24. 피고 회사와 사이에 한" -/
   f1 : w.concludedOn = some 19971224
@@ -39,9 +39,18 @@ structure Findings (w : World) : Prop where
   f3 : w.unionSign = some .nameSign
   /-- [s22] 원문: "로 기명되어 있는 옆에 각 서명을 한 사실" -/
   f4 : w.employerSign = some .nameSign
+  /-- [s22] 원문: "단체협약사항도 노사협의회의 협의사항으로 되어 있으며, 실제 관행적으로 노사협의회에서 단체협약사항도 협의하여 온 사실, 이 사건 부속합의서는" -/
+  f7 : w.forum = some .council
+  /-- [s22] 원문: "보충협약 제46조에서 규정하고 있는 평균임금을 보수규정상의 퇴직금산정기준임금으로 명확히 하여" -/
+  f8 : w.clause = some .severance
 
-theorem holding (w : World) (hf : Findings w) : FormMet w := by
-  exact ⟨hf.f2, ⟨_, hf.f3, by simp [SignOk]⟩, ⟨_, hf.f4, by simp [SignOk]⟩, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "이를 단체협약으로 할 의사로 문서로 작성하여 서명한 것으로서" -/
+  a1 : w.asCba = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : IsCba w := by
+  exact ⟨⟨_, hf.f8⟩, ⟨hf.f2, ⟨_, hf.f3, by simp [SignOk]⟩, ⟨_, hf.f4, by simp [SignOk]⟩, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩, Or.inr ⟨hf.f7, ha.a1⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +62,13 @@ def model : World :=
     unionSign := some .nameSign
     employerSign := some .nameSign
     unionSigner := some .representative
-    employerSigner := some .representative }
+    employerSigner := some .representative
+    forum := some .council
+    clause := some .severance
+    asCba := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

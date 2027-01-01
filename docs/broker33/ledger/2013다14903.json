@@ -143,7 +143,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "future_building"
+    "chance_not_object"
    ],
    "status": "unproved",
    "model": "object := some .chance\nauctionAid := some false",
@@ -151,7 +151,7 @@
    "unproved_kind": "vocab_gap",
    "unproved_reason": "순환: 목적물이 분양 세대인지 조합원으로 충원될 수 있는 지위인지가 바로 다툼이어서 목적물의 종류를 사실로 받을 수 없다.",
    "same_case_doctrine": [
-    "future_building"
+    "chance_not_object"
    ]
   },
   {

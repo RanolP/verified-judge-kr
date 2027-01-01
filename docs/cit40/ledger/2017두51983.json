@@ -661,7 +661,10 @@
    "doctrines_used": [
     "deferredRent"
    ],
-   "note": "감정가액 자체가 맞는지는 말하지 않는다."
+   "note": "감정가액 자체가 맞는지는 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017두51983-7",

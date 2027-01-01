@@ -21,11 +21,13 @@ namespace I1
 
 법원의 결론: 과세할 수 없다
 [s18] 원문: "법률상의 근거가 없이 행하여진 위법한 처분이 되었다"
+
+이 판결이 스스로 세운 법리로 증명함: unconstitutional_division
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "법'이라 한다) 제29조의2 제1항 제1호에 의하여" -/
+  /-- [s10] 원문: "제29조의2 제1항 제1호에 의하여 이 사건 제1부동산의 가액 중 배우자공제액을 초과하는 부분이 증여된 것이라고 보아" -/
   f1 : w.grounds = [.divisionExcess]
 
 theorem holding (w : World) (hf : Findings w) : NotChargeable w := by
@@ -56,11 +58,13 @@ namespace I2
 
 법원의 결론: 과세할 수 없다
 [s22] 원문: "증여세를 부과할 수 있는 법적 근거가 없어지게 된 이상"
+
+이 판결이 스스로 세운 법리로 증명함: unconstitutional_division
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "법'이라 한다) 제29조의2 제1항 제1호에 의하여" -/
+  /-- [s10] 원문: "제29조의2 제1항 제1호에 의하여 이 사건 제1부동산의 가액 중 배우자공제액을 초과하는 부분이 증여된 것이라고 보아" -/
   f1 : w.grounds = [.divisionExcess]
 
 theorem holding (w : World) (hf : Findings w) : NotChargeable w := by

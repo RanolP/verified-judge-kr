@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 촬영물과 원저작물의 실질적 유사성 인정
 [s23] 원문: "위 사진들과 이 사건 저작물 사이에 실질적 유사성이 있다고 보아야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: photographed_similarity
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,13 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 저작물의 원래 모습이 온전히 또는 대부분 인식이 가능한 크기와 형태로 사진의 중심부에 위치하여" -/
   f1 : w.workProminentInPhoto
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "주된 표현력을 발휘하는 중심적인 촬영의 대상 중 하나로 보인다" -/
   a1 : ¬ w.onlyIncidentalInclusion
+  /-- [s20] 원문: "그 창조적 개성이 그대로 옮겨져 있다" -/
+  a2 : w.creativityCarriedOver
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SimilarByPhotographing w := by
-  exact .prominent hf.f1 ha.a1
+  exact .prominent hf.f1 ha.a2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SimilarByPh
 def model : World :=
   { World.base with
     workProminentInPhoto := True
-    onlyIncidentalInclusion := False }
+    onlyIncidentalInclusion := False
+    creativityCarriedOver := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

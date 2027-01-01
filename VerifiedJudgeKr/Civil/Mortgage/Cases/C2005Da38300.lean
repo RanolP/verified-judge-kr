@@ -25,20 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accessory, fix_reorg
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "동양정밀에 대한 회사정리절차가 개시되어" -/
   f1 : w.happened .reorganization = some true
   /-- [s11] 원문: "회사정리절차가 개시되어 그 원본채권이 확정되었더라도" -/
   f2 : w.arisenAfter .reorganization = some false
+  /-- [s11] 원문: "위 회사채지급보증계약에 따른 채무 등 동양정밀과 피고 사이의 계속적 거래관계에서 발생하는 채무를 담보하기 위하여 동양정밀 소유의 부동산들에 대하여 근저당권을 설정해 주었고" -/
+  f3 : w.securedFor = some true
+  /-- [s11] 원문: "회사정리절차가 개시되어 그 원본채권이 확정되었더라도, 이 사건 부동산에 대한 피고의 근저당권은 원칙적으로 위 원본채권뿐만 아니라 그에 대한 이자 및 지연손해금 채권까지" -/
+  f4 : w.accessoryAfterFix = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 회사채지급보증계약에 따른 채무 등 동양정밀과 피고 사이의 계속적 거래관계에서 발생하는 채무를 담보하기 위하여" -/
-  a1 : w.covered
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SecuredAt w .reorganization := by
-  exact ⟨ha.a1, Or.inr hf.f1, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.reorgKeepsOpen → AccessorySecuredAt w .reorganization := by
+  exact fun hn => ⟨hf.f4, Or.inl hf.f3, ⟨Or.inr hf.f1, hn⟩, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +46,11 @@ def model : World :=
   { World.base with
     happened := fun c => if c = .reorganization then some true else none
     arisenAfter := fun c => if c = .reorganization then some false else none
-    covered := True }
+    securedFor := some true
+    accessoryAfterFix := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -23,25 +23,22 @@ namespace I1
 [s25] 원문: "위 확정판결의 심판대상이었던 210,630,000원을 청구채권으로 하는 부분은 더 이상 이를 유지할 수 없는 사정의 변경이 생겼다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "사정변경에 따라 이를 취소하여야 할 것이므로, 신청인의 이 사건 신청은 위 인정 범위 내에서 이유 있어 이를 인용하고, 나머지 신청은 이유 없어 이를 기각하여야 할 것인바" -/
   f1 : w.ground = some .changed
   /-- [s25] 원문: "위 확정판결에서 피신청인이 패소한 부분은 그 패소판결의 확정으로" -/
-  f2 : w.circumstance = some .lostFinal
+  f2 : ∃ base pending, w.circumstance = some (.lostFinalFor base pending)
   /-- [s17] 원문: "부동산에 관하여 가압류결정" -/
   f3 : w.measure = some .attachment
   /-- [s17] 원문: "부동산에 관하여 가압류결정" -/
   f4 : w.form = some .decision
+  /-- [s25] 원문: "대출에 관하여 저지른 배임행위로 인한 부분인 210,630,000원만을 일부 청구하는 것으로" -/
+  f5 : w.securedOnEvent = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "위 확정판결에서 피신청인이 패소한 부분은 그 패소판결의 확정으로, 피신청인이 승소한 부분은 신청인의 변제공탁으로 각 보전의 필요성 및 피보전권리가 소멸하여" -/
-  a1 : ¬ w.notYetAccrued
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGround w := by
-  simp only [CancelGround, hf.f1, Changed, hf.f2]
-  exact ha.a1
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  obtain ⟨b, p, h⟩ := hf.f2
+  simp [CancelGround, hf.f1, Changed, h, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -49,13 +46,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGroun
 def model : World :=
   { World.base with
     ground := some .changed
-    circumstance := some .lostFinal
+    circumstance := some (.lostFinalFor true false)
     measure := some .attachment
     form := some .decision
-    notYetAccrued := False }
+    securedOnEvent := false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨true, false, rfl⟩, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -74,21 +71,15 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "사정변경에 따라 이를 취소하여야 할 것이므로, 신청인의 이 사건 신청은 위 인정 범위 내에서 이유 있어 이를 인용하고, 나머지 신청은 이유 없어 이를 기각하여야 할 것인바" -/
   f1 : w.ground = some .changed
-  /-- [s25] 원문: "신청인이 위 확정판결에 따른 금액을 변제공탁한 사실은 위에서 본 바와 같은바" -/
-  f2 : w.circumstance = some .claimGone
+  /-- [s20] 원문: "신청인은 2005. 2. 23. 피신청인의 수령거절을 이유로, 위 확정판결에서 지급을 명한 4,000만 원 및 이에 대한 그 때까지의 지연손해금 7,989,040원, 합계 47,989,040원을 변제공탁하였다" -/
+  f2 : w.circumstance = some .securedDeposited
   /-- [s17] 원문: "부동산에 관하여 가압류결정" -/
   f3 : w.measure = some .attachment
   /-- [s17] 원문: "부동산에 관하여 가압류결정" -/
   f4 : w.form = some .decision
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "피신청인이 승소한 부분은 신청인의 변제공탁으로 각 보전의 필요성 및 피보전권리가 소멸하여" -/
-  a1 : w.claimExtinguished
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGround w := by
-  simp only [CancelGround, hf.f1, Changed, hf.f2]
-  exact ha.a1
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  simp [CancelGround, hf.f1, Changed, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -96,13 +87,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGroun
 def model : World :=
   { World.base with
     ground := some .changed
-    circumstance := some .claimGone
+    circumstance := some .securedDeposited
     measure := some .attachment
-    form := some .decision
-    claimExtinguished := True }
+    form := some .decision }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

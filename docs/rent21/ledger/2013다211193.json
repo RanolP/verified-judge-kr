@@ -287,15 +287,20 @@
    "assessments": [],
    "status": "proved",
    "doctrines_used": [
-    "land_self_no_price"
+    "land_self_no_price",
+    "housing_act_no_price"
    ],
    "model": "publicBuilt := some true\nover85 := some false\npriorityBuyer := some true\ndutyYears := some 5\nland := some (.selfDeveloped .housingConstruction)",
    "same_case_doctrine": [
+    "housing_act_no_price",
     "land_self_no_price"
    ],
    "goal": "LandCostIs w .actualDevCost",
    "proof": "exact ⟨hf.f1, Or.inr ⟨.housingConstruction, hf.f5, Or.inr ⟨by simp [LandAct.HasSupplyPrice], rfl⟩⟩⟩",
-   "note": "같은 법리를 2013다202601(같은 날 선고)과 2014다225793이 말한다. 다만 구 주택건설촉진법에 공급가격 기준이 없다는 것은 이 판결(s17)뿐이다. 별표가 이 계약을 규율하는지(CapApplies)는 이 목표가 말하지 않는다."
+   "note": "같은 법리를 2013다202601(같은 날 선고)과 2014다225793이 말한다. 다만 구 주택건설촉진법에 공급가격 기준이 없다는 것은 이 판결(s17)뿐이다. 별표가 이 계약을 규율하는지(CapApplies)는 이 목표가 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2013다211193-2",
@@ -365,7 +370,10 @@
    ],
    "goal": "CapAreaOk w",
    "proof": "exact ⟨335247988, 5017800, 340265788, hf.f5, hf.f6, hf.f7, by decide⟩",
-   "note": "면적으로 셈한 상한이 기준과 같다는 것만 말한다. 1제곱미터당 상한가격 630,300원은 양쪽에 똑같이 곱하므로 나오지 않는다. 실제 건축비 금액이 없어 CostOk는 여전히 말하지 못한다."
+   "note": "면적으로 셈한 상한이 기준과 같다는 것만 말한다. 1제곱미터당 상한가격 630,300원은 양쪽에 똑같이 곱하므로 나오지 않는다. 실제 건축비 금액이 없어 CostOk는 여전히 말하지 못한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2013다211193-3",
@@ -418,7 +426,10 @@
    "same_case_doctrine": [],
    "goal": "CostItemsIn w",
    "proof": "refine ⟨by simp [hf.f5], ?_⟩\nintro i hi\nsimp [hf.f5] at hi\nsubst hi\ntrivial",
-   "note": "항목의 종류만 옮겼다. 얼마를 투입했는지는 판결문에 없다."
+   "note": "항목의 종류만 옮겼다. 얼마를 투입했는지는 판결문에 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2013다211193-4",

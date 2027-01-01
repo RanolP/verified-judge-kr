@@ -63,8 +63,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원심 판결선고일에 가까운 2020. 2. 10. 기준 원/유로 환율" -/
   f2 : w.valuedAt = some .nearRuling
 
-theorem holding (w : World) (hf : Findings w) : TimeRight w := by
-  exact Or.inr (Or.inl hf.f2)
+theorem holding (w : World) (hf : Findings w) : ¬ w.timeSpecial → TimeRight w := by
+  exact fun hs => Or.inl ⟨hs, Or.inr hf.f2⟩
 
 #assert_no_extra_axioms holding
 

@@ -24,7 +24,7 @@ namespace I1
 [s8] 원문: "증여로 볼 수 없다고 판단하고 있는바, 기록에 의하여 살펴보면, 원심의 위와 같은 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,18 +37,13 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1990-05-18 선고 90구1436 · a9] 원문: "1985.8.28. 원고 박봉철 명의로, 위 목록 제15 내지 제27 기재의 각 토지에 관하여는 같은날 원고 이순무 명의로, 위 목록 제28 내지 제42 기재 각 토지에 관하여는 같은해 9.2. 원고 천성호명의로"
   상급심이 수긍함: [s8] "원심의 위와 같은 사실인정과 판단은 정당하고" -/
   f5 : w.regDate = some 19850828 ∨ w.regDate = some 19850902
+  /-- [s8] 원문: "농지개혁법상 사단법인인 소외 구락부 명의로는 농지인 위 각 부동산의 소유권이전등기를 받을 수 없는 관계로 그 판시와 같이 자회사인 한양관광주식회사의 직원인 소외인에게 명의신탁하여 소유권이전등기를 경료하였다가 위 소외인의 퇴사로 같은 회사의 직원인 원고들 개인에게 명의신탁하여 원고들 앞으로 각 소유권이전등기를 경료하는" -/
+  f6 : w.lentBecause = .legalBar
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "원고들 개인에게 명의신탁하여 원고들 앞으로 각 소유권이전등기를 경료" -/
-  a1 : w.ownerDiffers
-  /-- [s8] 원문: "증여세를 회피할 목적으로 한 것이라고 할 수 없으므로" -/
-  a2 : ¬ w.giftTaxAvoidance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
   have hH : Has w 3474 19820101 ∧ Lacks w 4283 19910101 := by
     rcases hf.f5 with h | h <;> constructor <;> simp [Has, Lacks, hf.f1, hf.f2, h]
-  exact Or.inl (Or.inr ⟨hH.1, hH.2, Or.inl ha.a2⟩)
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hH.1, hH.2, Or.inr (Or.inl hf.f6)⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -57,11 +52,11 @@ def model : World :=
   { World.base with
     asset := .land
     record := .landRegistry
-    ownerDiffers := True
-    regDate := some 19850828 }
+    regDate := some 19850828
+    lentBecause := .legalBar }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

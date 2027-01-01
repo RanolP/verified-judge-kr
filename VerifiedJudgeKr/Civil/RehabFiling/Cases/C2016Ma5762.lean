@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.commence = some 20141119
   /-- [s14] 원문: "관리인인 피신청인이 위 소송절차를 수계하였으나" -/
   f4 : w.suitTakenOver = some true
-  /-- [s17] 원문: "신청인은 2016. 1. 22. 피신청인을 상대로 이 사건 본안소송 제1심의 소송비용액 확정을 구하는 이 사건 신청을 하였다" -/
+  /-- [s11] 원문: "소송비용 중 4/5는 유니온앤이씨가, 나머지는 신청인이 각 부담하도록 정하였다" -/
   f5 : w.opponentCosts = some true
 
 theorem holding (w : World) (hf : Findings w) : CommonClaim w := by

@@ -20,9 +20,9 @@ namespace I1
 ## 쟁점 99두1731-1 — 보정용
 
 법원의 결론: 부당행위계산 부인 처분이 적법하다
-[s29] 원문: "저가양도인지 여부에 관하여는"
+[s21] 원문: "감정가격을 이 사건 각 부동산의 시가로 보아 저가양도 인정의 기준으로 삼은 조치는 정당"
 
-이 판결이 스스로 세운 법리로 증명함: appraisal_market
+이 판결이 스스로 세운 법리로 증명함: appraisal_market, no_purpose_needed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -46,7 +46,13 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "이 사건 각 부동산" -/
   f9 : w.asset = .realEstate
 
-theorem holding (w : World) (hf : Findings w) : Denied w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s11] 원문: "합리적인 경제인이 취할 정상적인 거래 가액이라고는 도저히 볼 수 없어" -/
+  a1 : ¬ w.rational
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a1⟩
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f5, ?_⟩))), ?_⟩
   · rw [hf.f6]
     exact Or.inl (by decide)
@@ -66,10 +72,11 @@ def model : World :=
     groupBp := some 5638
     price := 51
     appraisals := [100]
-    asset := .realEstate }
+    asset := .realEstate
+    rational := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -132,6 +132,12 @@
      "src": "s12",
      "quote": "착공신고 이후에도 주택건축공사와 병행하여 상당한 정도의 절토 및 성토작업을 하였고",
      "prop": "w.landWork = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "위 착공신고 이후에도 주택건축공사와 병행하여 상당한 정도의 절토 및 성토작업을 하였고",
+     "prop": "w.gradedBeforeStart = some false"
     }
    ],
    "status": "unproved",
@@ -139,9 +145,9 @@
    "unproved_reason": "순환: 다툰 것이 착공신고일에 토지의 개발이 사실상 끝나 있었는지다. 규칙은 그 평가(developedThen)를 원시 술어로 두고 착공 뒤에도 절토·성토를 했다는 사실에서 끌어내지 못한다. 법원의 \"사실상 완료되지 아니하였다\"를 전제로 받으면 결론을 풀어 쓴 것이 된다.",
    "partial": {
     "goal": "¬ w.developedThen → EndWrong w",
-    "proof": "intro h\nexact ⟨.buildStart, hf.f1, Or.inr ⟨by decide, fun e => h e.2.1⟩⟩"
+    "proof": "intro h\nrefine ⟨.buildStart, hf.f1, Or.inr ⟨by decide, fun e => ?_⟩⟩\nrcases e.2 with ⟨_, g | g⟩ | g\n· exact h g\n· rw [hf.f5] at g\n  cases g\n· exact h g.2.2"
    },
-   "model": "assumedEnd := some .buildStart\npermitDate := some 19930715\nkind := some .housing\nlandWork := some true",
+   "model": "assumedEnd := some .buildStart\npermitDate := some 19930715\nkind := some .housing\nlandWork := some true\ngradedBeforeStart := some false",
    "same_case_doctrine": []
   }
  ]

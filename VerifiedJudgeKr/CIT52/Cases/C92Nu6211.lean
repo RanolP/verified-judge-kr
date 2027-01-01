@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "법인의 소득에 대한 조세의 부담을 부당히 감소시킨 경우에 해당하는 것으로 볼 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -37,11 +37,13 @@ structure Findings (w : World) : Prop where
   f5 : ∃ h : Holding, Tie.shareholderRelative h ∈ w.tiesFromTaxpayer ∧ h.permille = some 402
   /-- [s8] 원문: "1989년 1년 동안 제조회사인 위 동양시멘트주식회사로부터는 계약물량보다도 48,200톤이나 적은 31,800톤만을 구입한 반면에 위 주성시멘트상사로부터는 계약물량보다도 많은 97,374.59톤을 구입한 사실" -/
   f6 : 19890101 ≤ w.actDate ∧ w.actDate ≤ 19891231
+  /-- [s8] 원문: "시멘트 97,374.59톤을 시멘트제조회사로부터의 구입가격보다 톤당 2,181.82원 높은 가격으로 구입한 사실" -/
+  f7 : ∃ c, c ∈ w.comparables ∧ c.amount < w.price
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "출자자로부터 자산을 시가를 초과하여 매입하여" -/
-  a1 : AboveAny w
+  /-- [s9] 원문: "그보다 고가인 대리점판매가격으로 시멘트를 구입하였다면, 이는 경제적 합리성을 무시한 비정상적인 거래로서 법인세법 제20조, 같은법시행령 제46조 제2항 제4호 소정의 출자자로부터 자산을 시가를 초과하여 매입하여" -/
+  a1 : ∀ c ∈ w.comparables, c.unrelated = true ∧ w.comparableFit c
   /-- [s9] 원문: "이는 경제적 합리성을 무시한 비정상적인 거래로서" -/
   a2 : ¬ w.rational
 
@@ -50,9 +52,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w :=
   · obtain ⟨h, hmem, hp⟩ := hf.f4
     exact ⟨.shareholder h, hmem, by simp [TieQualifies, NotSmall, hp]⟩
   · simp only [TypeMet, hf.f3]
-    obtain ⟨m, hm, hlt⟩ := ha.a1
-    have hd := hf.f6.2
-    exact Or.inl ⟨m, hm, hlt, Or.inl (Or.inr (Nat.lt_of_le_of_lt hd (by decide)))⟩
+    obtain ⟨c, hc, hlt⟩ := hf.f7
+    exact Or.inl ⟨c.amount, .comparable c ⟨hc, (ha.a1 c hc).1, (ha.a1 c hc).2⟩, hlt, Or.inl (Or.inr (Nat.lt_of_le_of_lt hf.f6.2 (by decide)))⟩
 
 #assert_no_extra_axioms holding
 
@@ -67,8 +68,10 @@ def model : World :=
     comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, ⟨{ permille := some 81 }, by simp [model, World.base], rfl⟩, ⟨{ permille := some 402 }, by simp [model, World.base], rfl⟩, by simp [model, World.base]⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by simp [model, World.base]⟩, ?_⟩⟩
-  simp [model, World.base]
+  refine ⟨⟨rfl, rfl, rfl, ⟨{ permille := some 81 }, by simp [model, World.base], rfl⟩, ⟨{ permille := some 402 }, by simp [model, World.base], rfl⟩, by simp [model, World.base], ⟨{ amount := 1 }, by simp [model], by decide⟩⟩, ⟨?_, by simp [model, World.base]⟩⟩
+  intro c hc
+  simp [model] at hc
+  simp [hc, model]
 
 #assert_no_extra_axioms consistent
 

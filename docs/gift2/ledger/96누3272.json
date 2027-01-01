@@ -131,7 +131,8 @@
      "name": "a1",
      "src": "s14",
      "quote": "특별한 사정에 대한 입증이 없음",
-     "prop": "¬ w.presumptionRebutted"
+     "prop": "¬ w.presumptionRebutted",
+     "disputed": true
     }
    ],
    "goal": "Charged w",
@@ -143,7 +144,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "deposit_presumption"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

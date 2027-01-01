@@ -611,12 +611,14 @@
      "src": "s44",
      "quote": "이 사건 가처분결정은 2006. 7. 3. 집행이 되었으므로",
      "prop": "w.execAtNotice",
-     "note": "송달로 집행됐다는 점은 다투지 않았다."
+     "note": "송달로 집행됐다는 점은 다투지 않았다.",
+     "disputed": false
     }
    ],
    "goal": "CancelGround w",
    "doctrines_used": [
     "period_by_start",
+    "inaction_notice",
     "no_cure",
     "admin_suit_not_main"
    ],
@@ -626,7 +628,10 @@
    "note": "이 법원은 취소신청일(2009. 9. 28.)이 개정법 시행 뒤라는 이유로 3년을 적용했다. 규칙은 재항고심(2010마1987)에 따라 기간이 시작한 날로 정한다. 재항고심은 이 법원의 설시가 다소 부적절하나 결론은 정당하다고 했다. 기간을 정하는 법리(period_by_start)는 이 사건의 재항고심 2010마1987이 말한 것이다. 이 법원은 취소신청일을 이유로 3년을 적용했다.",
    "same_case_doctrine": [
     "admin_suit_not_main"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

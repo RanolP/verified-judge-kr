@@ -157,36 +157,28 @@
     {
      "name": "a1",
      "src": "s9",
-     "quote": "적정한 비교표준지를 선정하고 당시의 부동산시세의 하락추세를 적절히 반영하고 있으며 비교표준지와의 품등비교 등도 적정한 것으로 보여",
-     "prop": "∀ e, e ∈ w.evidence → e.asOf = some 19981230 → w.sound e",
-     "note": "원심 판단이고 대법원이 s10에서 수긍했다(감정평가의 취사에 위법이 없다)."
-    },
-    {
-     "name": "a2",
-     "src": "s9",
      "quote": "증여일 무렵인 1998. 12. 30.을 기준으로 증여재산을 감정평가한 가격은 적정한 비교표준지를 선정하고 당시의 부동산시세의 하락추세를 적절히 반영하고 있으며 비교표준지와의 품등비교 등도 적정한 것으로 보여 이를 시가로 봄이 상당하다",
      "prop": "∀ e, e ∈ w.evidence → e.asOf = some 19981230 → MarketValue w e",
-     "note": "원심 판단이고 대법원이 s10에서 수긍했다. (검토) 가격산정기준일(1998. 12. 30.)이 증여일(1998. 12. 28.)과 이틀 다른데, 판결문에는 그 사이에 가격변동이 없다는 구절이 없다. 작업자가 w.stable e로 옮긴 것은 구절보다 더 말하는 것이어서, 구절 그대로 '이를 시가로 봄이 상당하다'(MarketValue w e)로 받았다. 결론(¬ Lawful w) 자체는 아니다."
-    },
-    {
-     "name": "a3",
-     "src": "s9",
-     "quote": "이들 감정평가들은 그 판시와 같은 점에서 객관적이고 합리적으로 평가된 것으로 볼 수 없고",
-     "prop": "∀ e, e ∈ w.evidence → e.appraisers = 2 → ¬ w.sound e",
-     "note": "원고가 신고에 쓴 2개 감정평가법인의 감정에 대한 원심 판단이다. 증명에는 쓰이지 않는다."
+     "note": "원심 판단이고 대법원이 s10에서 수긍했다. (검토) 가격산정기준일(1998. 12. 30.)이 증여일(1998. 12. 28.)과 이틀 다른데, 판결문에는 그 사이에 가격변동이 없다는 구절이 없다. 작업자가 w.stable e로 옮긴 것은 구절보다 더 말하는 것이어서, 구절 그대로 '이를 시가로 봄이 상당하다'(MarketValue w e)로 받았다. 결론(¬ Lawful w) 자체는 아니다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
    "doctrines_used": [
-    "illustrative",
-    "retrospective"
+    "supplementary_only_if_hard",
+    "market_proved_in_suit"
    ],
    "status": "proved",
-   "proof": "obtain ⟨e, he, hk, ho, hd⟩ := hf.f6\nrefine not_lawful_supp_of_market hf.f5 (not_hard_of_market he (ha.a2 e he hd)) ?_\nintro h\nhave h2 := h.2\nrw [hf.f4] at h2\ncases h2",
+   "proof": "obtain ⟨e, he, hk, ho, hd⟩ := hf.f6\nrefine not_lawful_supp_of_market hf.f5 (not_hard_of_market he (ha.a1 e he hd)) ?_\nintro h\nhave h2 := h.2\nrw [hf.f4] at h2\ncases h2",
    "model": "act := some .ietga\ncause := .gift\nbaseDate := 19981228\nasset := .land\nmethod := .supplementary\nfiledOn := some 19990325\nevidence := [{ kind := .appraisal, amount := 0, date := none, own := true, asOf := some 19981230 }, { kind := .appraisal, amount := 0, date := none, own := true, appraisers := 2 }]\nsound := fun e => e.asOf = some 19981230\nstable := fun e => e.asOf = some 19981230",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, rfl, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_, ?_⟩⟩\n· intro e _ h\n  exact h\n· intro e he h\n  simp [model, World.base] at he\n  rcases he with rfl | rfl\n  · exact .general _ rfl rfl (Or.inr rfl)\n  · simp at h\n· intro e he h2 hs\n  simp [model, World.base] at he hs\n  rcases he with rfl | rfl\n  · simp at h2\n  · simp at hs",
-   "note": "보충적 평가방법으로 한 처분에 대해 소급감정가액이 시가로 인정되어 정당한 세액을 넘는 부분이 취소되었다. (검토) 법원이 그 감정가격을 시가로 본 판단(a2)을 구절 그대로 MarketValue로 받았다. 가격산정기준일이 증여일과 이틀 달라 general 생성자의 Stable을 사실에서 끌어낼 수 없고, 가격변동이 없다는 구절도 없기 때문이다. a1·a3은 증명에 쓰이지 않는다. 모델의 감정가액 금액(0)은 판결문에 금액이 없어 임의로 둔 값이고 전제에는 금액이 없다.",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, rfl, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e he h\nsimp [model, World.base] at he\nrcases he with rfl | rfl\n· exact .general _ rfl rfl (Or.inr rfl)\n· simp at h",
+   "note": "보충적 평가방법으로 한 처분에 대해 소급감정가액이 시가로 인정되어 정당한 세액을 넘는 부분이 취소되었다. 법원이 그 감정가격을 시가로 본 판단(a1)을 구절 그대로 MarketValue로 받았다. 가격산정기준일이 증여일과 이틀 달라 general 생성자의 Stable을 사실에서 끌어낼 수 없고, 가격변동이 없다는 구절도 없기 때문이다. 증명에 쓰이지 않던 판단 전제 둘(감정이 적정하다, 신고 때의 두 감정은 객관적이지 않다)은 지웠다. 모델의 감정가액 금액(0)은 판결문에 금액이 없어 임의로 둔 값이고 전제에는 금액이 없다.",
+   "same_case_doctrine": [
+    "market_proved_in_suit"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

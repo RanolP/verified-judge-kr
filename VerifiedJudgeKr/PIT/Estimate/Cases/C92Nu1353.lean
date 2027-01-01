@@ -27,21 +27,21 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "실지조사한 다른 3개월분의 수입" -/
-  f1 : w.sameObjectPartActual = true
-  /-- [s17] 원문: "위와 같이 추계한 3개월분의 수입을 같은 1987. 제1기분 과세기간의" -/
-  f2 : w.sameObjectPartEstimated = true
+  /-- [s17] 원문: "같은 1987. 제1기분 과세기간의 실지조사한 다른 3개월분의 수입" -/
+  f1 : (⟨.incomeTax, 1987, 1⟩ : TaxObject) ∈ w.auditedParts
+  /-- [s17] 원문: "피고가 위와 같이 추계한 3개월분의 수입을" -/
+  f2 : (⟨.incomeTax, 1987, 1⟩ : TaxObject) ∈ w.estimatedParts
 
 theorem holding (w : World) (hf : Findings w) : Mixed w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨_, hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    sameObjectPartActual := true
-    sameObjectPartEstimated := true }
+    auditedParts := [⟨.incomeTax, 1987, 1⟩]
+    estimatedParts := [⟨.incomeTax, 1987, 1⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

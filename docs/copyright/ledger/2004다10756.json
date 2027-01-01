@@ -125,8 +125,8 @@
     {
      "name": "f4",
      "src": "s9",
-     "quote": "그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채",
-     "prop": "¬ w.holderLicense"
+     "quote": "이 사건 음악저작물의 저작권자들이나 그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채",
+     "prop": "w.noDirectLicense"
     }
    ],
    "assessments": [
@@ -135,20 +135,22 @@
      "src": "s9",
      "quote": "원고들이 제출한 증거만으로는 이를 인정하기 부족하고",
      "prop": "¬ w.specialGrantRecognized",
-     "note": "특별한 권한 부여 주장 배척. [s10]에서 수긍."
+     "note": "특별한 권한 부여 주장 배척. [s10]에서 수긍.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "이 사건 음악저작물에 대한 피고의 저작권",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 다투어지지 않았다."
+     "note": "저작물성은 다투어지지 않았다.",
+     "disputed": false
     }
    ],
-   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nspecialGrantRecognized := False\nworkUndisputed := True",
+   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nnoDirectLicense := True\nspecialGrantRecognized := False\nworkUndisputed := True",
    "status": "proved",
    "goal": "Infringes w .reproduction ∧ Infringes w .distribution",
-   "proof": "exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩",
+   "proof": "exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩",
    "doctrines_used": [
     "producer_scope"
    ],
@@ -162,6 +164,9 @@
     ],
     "src": "s9",
     "quote": "이 사건 편집음반을 복제·배포한 것"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   },
   {
@@ -196,8 +201,8 @@
     {
      "name": "f4",
      "src": "s9",
-     "quote": "그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채",
-     "prop": "¬ w.holderLicense"
+     "quote": "이 사건 음악저작물의 저작권자들이나 그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채",
+     "prop": "w.noDirectLicense"
     }
    ],
    "assessments": [
@@ -205,19 +210,21 @@
      "name": "a1",
      "src": "s9",
      "quote": "원고들이 제출한 증거만으로는 이를 인정하기 부족하고",
-     "prop": "¬ w.specialGrantRecognized"
+     "prop": "¬ w.specialGrantRecognized",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "이 사건 음악저작물에 대한 피고의 저작권",
-     "prop": "w.workUndisputed"
+     "prop": "w.workUndisputed",
+     "disputed": false
     }
    ],
-   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nspecialGrantRecognized := False\nworkUndisputed := True",
+   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nnoDirectLicense := True\nspecialGrantRecognized := False\nworkUndisputed := True",
    "status": "proved",
    "goal": "(Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution)",
-   "proof": "have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩\nhave hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩\nexact ⟨⟨hr, .againstInfringer hr⟩, ⟨hd, .againstInfringer hd⟩⟩",
+   "proof": "have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩\nhave hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩\nexact ⟨⟨hr, .againstInfringer hr⟩, ⟨hd, .againstInfringer hd⟩⟩",
    "doctrines_used": [
     "producer_scope",
     "registration_third"
@@ -233,6 +240,9 @@
     ],
     "src": "s9",
     "quote": "이 사건 편집음반을 복제·배포한 것"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   }
  ]

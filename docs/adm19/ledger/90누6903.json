@@ -120,15 +120,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "unnotified"
+    "unnotified_decrease"
    ],
    "model": "act := some (.determination .first)\nfirst := { amount := some 796993029 }\nsecond := { amount := some 225316344, noticed := some false }",
    "status": "proved",
    "goal": "Reviewable w",
    "proof": "exact .originalUnnotifiedDecrease hf.f1 (.amounts 796993029 225316344 hf.f2 hf.f3 (by decide)) hf.f4",
    "same_case_doctrine": [
-    "unnotified"
-   ]
+    "unnotified_decrease"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

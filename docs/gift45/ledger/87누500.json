@@ -229,22 +229,27 @@
      "name": "a1",
      "src": "s7",
      "quote": "원고들 명의의 위 각 주식의 실질소유자는 위 박해선이라 할 것이고",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": true
     }
    ],
    "goal": "Deemed w",
    "doctrines_used": [
-    "target_legal_registry",
-    "simple_trust_1982"
+    "uncertificated_share",
+    "simple_trust_after_1982"
    ],
    "status": "proved",
    "proof": "have _ := hf.f6\nobtain ⟨d, hd, hge⟩ := hf.f3\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr (Nat.le_trans (by decide) hge)\n· simp [Target, hf.f4]\n· simp [Recorded, hf.f5]",
-   "model": "regDate := some 19830829\nasset := .share\nrecord := .shareRegister\nconsent := some true\nownerDiffers := True",
+   "model": "regDate := some 19830829\nasset := .share\nrecord := .shareRegister\nconsent := some true\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19830829, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
    "note": "s7·s8은 원심 인정·판단 소개이고 s9에서 대법원이 '원심의 위와 같은 사실인정과 판단은 정당'하다고 했다. 판결은 가액 평가 문제로 파기환송되었으나 증여의제 해당 여부는 원심을 수긍했다. 조세회피 목적은 다투어지지 않았다.",
    "same_case_doctrine": [
-    "target_legal_registry"
-   ]
+    "uncertificated_share"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s11)은 주권이 발행되지 않았어도 증여의제에 해당한다는 것이고, 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s7~s11). 뒤의 파기 사유(s26)는 주식의 가액 평가다"
+   }
   }
  ]
 }

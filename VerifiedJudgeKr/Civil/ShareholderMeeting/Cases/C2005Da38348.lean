@@ -23,7 +23,7 @@ namespace I1
 [s13] 원문: "무효라고 할 수 없다고 하여 이 부분 원고의 청구를 기각한 제1심판결을 유지하였는바, 기록에 비추어 이러한 원심의 사실인정 및 판단은 정당한 것으로 수긍할 수 있고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 주주총회에 참석하여 총회개최에 대해서 아무런 이의를 제기함이 없이 공동대표이사제도를 폐지하고 원고를 이사직에서 해임하기로 만장일치의 결의를 한 사실" -/
   f1 : w.allAgreed = some true
@@ -31,17 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.meetingDate = some 20030519
   /-- [s9] 원문: "전체 발행주식 5,000주" -/
   f3 : w.total = some 5000
-  /-- [s9] 원문: "전체 발행주식 5,000주 중 3,000주를" -/
-  f4 : w.allAgreed = some true
-  /-- [s10] 원문: "소외 1이, 2,000주를" -/
-  f5 : w.allAgreed = some true
-  /-- [s11] 원문: "소외 2가 각 소유하고 있었던 사실" -/
-  f6 : w.allAgreed = some true
-  /-- [s12] 원문: "소외 1과" -/
-  f7 : w.allAgreed = some true
 
-theorem holding (w : World) (hf : Findings w) : Cured w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : w.special ∨ Cured w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨Or.inl hf.f1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +47,7 @@ def model : World :=
     total := some 5000 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -210,8 +210,8 @@
     "will_property"
    ],
    "conclusion": {
-    "src": "s22",
-    "quote": "원심판결에 민법 제48조의 법리를 오해한 위법이 있다는 논지는 이유없다"
+    "src": "s20",
+    "quote": "위 망인의 재산상속인들인 원고들에게 상속되었다고 볼 여지가 없다"
    },
    "findings": [
     {
@@ -225,16 +225,35 @@
      "src": "s19",
      "quote": "재단법인 담오장학회를 설립",
      "prop": "w.foundationEstablished = true"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "위 채권을 그 출연재산에 포함시킴에 있어서",
+     "prop": "w.willAsset = some .claim",
+     "note": "채권은 망인이 소외회사에 대해 가지고 있던 대여금채권이다(같은 문장)."
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "NotInEstate w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "byWill := true\nfoundationEstablished := true",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "model": "byWill := true\nfoundationEstablished := true\nwillAsset := some .claim",
    "same_case_doctrine": [
     "will_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제48조 제2항",
+      "quote": "유언으로 재단법인을 설립하는 때에는 출연재산은 유언의 효력이 발생한 때 즉 출연자가 사망한 때로부터 법인에 귀속한다",
+      "via": "83누578 s17"
+     }
+    ]
+   },
+   "note": "대법원이 상속재산이 아니라고 한 것은 유언대로 회사의 손실금을 먼저 채우고 남은 1,915,456,442원의 채권이고(s20), 평가액을 영으로 적은 것과 상속인이 일부를 썼다는 주장도 물리쳤다(s21, s29). 그 범위와 배척된 주장은 어휘에 없어 목표가 말하지 않으므로 약한 목표로 둔다."
   }
  ]
 }

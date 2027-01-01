@@ -135,7 +135,11 @@
    "model": "devLaw := some .oldUrbanPlanningAct",
    "same_case_doctrine": [
     "dev_act_only"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s13이 정당하다고 한 것은 이 토지가 제132조 제5항 제24호의 분리과세대상 토지가 아니라는 판단뿐이다. 신뢰보호(s14 이하)는 따로 판단했다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

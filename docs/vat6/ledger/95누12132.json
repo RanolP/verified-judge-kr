@@ -112,8 +112,8 @@
    "set": "holdout",
    "old_expect": "supply",
    "old_note": "사업자가 계약상 원인으로 재화를 공급하면 면세·비과세 규정이 없는 한 과세대상이고, 주된 사업과 관련된 우발적·일시적 공급이나 사업 청산·폐지를 위한 공급도 마찬가지라며 원고 주장을 배척한 원심을 지지했다.",
-   "goal": "Supplied w ∧ OpenAtSupply w",
-   "proof": "refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, ⟨_, hf.f7, by rw [hf.f6]; decide⟩⟩",
+   "goal": "Supplied w ∧ CausedBeforeClosure w",
+   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s10",
@@ -147,14 +147,14 @@
     {
      "name": "f5",
      "src": "s10",
-     "quote": "소외 금고에게 위 건물을 명도하였으며",
+     "quote": "1992. 6. 17. 소외 금고 명의로 위 토지 및 건물에 관하여 소유권이전등기를 마치고",
      "prop": "w.actor = some .supplier"
     },
     {
      "name": "f6",
      "src": "s10",
-     "quote": "1991. 6. 26. 위 대지 및 건물을",
-     "prop": "w.date = 19910626"
+     "quote": "1991. 6. 26. 위 대지 및 건물을 소외 전주상호신용금고(이하 소외 금고라고 한다)에 금 2,500,000,000원에 매도하기로 매매계약을 체결",
+     "prop": "w.contractedOn = some 19910626"
     },
     {
      "name": "f7",
@@ -165,9 +165,29 @@
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ndate := 19910626\nclosedOn := some 19920529",
-   "same_case_doctrine": [],
-   "note": "1991. 6. 26.은 계약금을 받은 날로, 중간지급조건부 공급의 첫 공급시기다. 나머지 대금도 1992. 5. 29.(폐업일)까지 받았다. 명도는 폐업 뒤(6. 13.)다."
+   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 19910626\nclosedOn := some 19920529",
+   "same_case_doctrine": [
+    "business_asset_disposal",
+    "cause_before_closure"
+   ],
+   "note": "계약은 1991. 6. 26., 폐업은 1992. 5. 29., 명도와 등기는 폐업 뒤다. 중간지급조건부 공급의 공급시기(시행령 제21조 제1항 제4호)는 규칙에 없어 계약이 폐업 전이라는 것까지만 말한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10은 임대사업을 폐지하려는 건물의 양도가 과세대상인 재화의 공급인지만 판단했다. 처분 사유와 경정 근거(s14, s15)는 다른 점이고, 면세·비과세·사업양도는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal",
+    "cause_before_closure"
+   ]
   },
   {
    "id": "95누12132-2",
@@ -210,7 +230,11 @@
    "doctrines_used": [
     "cause_before_closure"
    ],
-   "note": "폐업일 전에 매매계약(중간지급조건부)이 성립했다. 목표는 잔존재화가 아니라는 것뿐이다. `heldAtClosure`의 뜻과 무관하게 선다."
+   "note": "폐업일 전에 매매계약(중간지급조건부)이 성립했다. 목표는 잔존재화가 아니라는 것뿐이다. `heldAtClosure`의 뜻과 무관하게 선다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11은 사업폐지 때의 잔존재화로 보아 법 제6조 제4항을 적용할 여지가 없다는 것만 말한다"
+   }
   }
  ]
 }

@@ -169,12 +169,6 @@
      "quote": "현금청산분까지 포함하여 부담금을 부과하는 이 사건 제4처분을 한 사실",
      "prop": "w.unitKind = some .renewalCashOut",
      "note": "다툼이 된 분양분이 현금청산분이라는 뜻이다. 처분에는 다른 분양분도 들어 있다."
-    },
-    {
-     "name": "f2",
-     "src": "s24",
-     "quote": "2014. 9. 29. 원고에 대하여",
-     "prop": "w.schoolImposed = some 20140929"
     }
    ],
    "goal": "¬ SchoolLevy w",
@@ -183,11 +177,14 @@
    ],
    "status": "proved",
    "proof": "exact not_school_of_excluded w (Or.inr (Or.inr (Or.inr (Or.inl hf.f1))))",
-   "model": "unitKind := some .renewalCashOut\nschoolImposed := some 20140929",
+   "model": "unitKind := some .renewalCashOut",
    "note": "상고이유는 처분의 당연무효였다. 무효 여부(중대·명백)는 규칙이 다루지 않고, 현금청산분을 부과 대상에서 빼야 한다는 부분만 증명했다.",
    "same_case_doctrine": [
     "cash_out"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

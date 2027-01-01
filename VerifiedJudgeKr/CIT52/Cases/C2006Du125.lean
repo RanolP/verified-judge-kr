@@ -40,7 +40,7 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고와 특수관계에 있던 소외 회사" -/
   a1 : Related w
   /-- [s10] 원문: "법 시행령 제88조 제9호 소정의" -/
-  a2 : w.benefitConferred
+  a2 : Benefit w
   /-- [s10] 원문: "경제적 합리성이 결여된 비정상적인 행위" -/
   a3 : ¬ w.rational
 
@@ -61,7 +61,7 @@ def model : World :=
     benefitConferred := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, ⟨some true, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.groupAffiliate (some true), by simp [model, World.base], ?_⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, ⟨some true, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.groupAffiliate (some true), by simp [model, World.base], ?_⟩, by simp [Benefit, model, World.base], by simp [model, World.base]⟩⟩
   simp [TieQualifies, NewDecree, model, World.base]
 
 #assert_no_extra_axioms consistent

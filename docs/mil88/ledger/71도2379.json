@@ -79,19 +79,28 @@
      "src": "s7",
      "quote": "제2차 시험에 응시하기 위한 1969.9.1 08:00까지 기술교육단에 입교하라는 공군현역 복무채용 통지서를 받았으나",
      "prop": "w.examCallOnly = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "1969.9.1 08:00까지 기술교육단에 입교하라는",
+     "prop": "w.enlistOn = some 19690901"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "volunteer"
    ],
-   "model": "volunteerNotEnrolled := some true\nexamCallOnly := some true",
+   "model": "volunteerNotEnrolled := some true\nexamCallOnly := some true\nenlistOn := some 19690901",
    "status": "proved",
    "goal": "¬ Evasion w",
-   "proof": "exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
+   "proof": "exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2, 19690901, hf.f3, by decide⟩))",
    "same_case_doctrine": [
     "volunteer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

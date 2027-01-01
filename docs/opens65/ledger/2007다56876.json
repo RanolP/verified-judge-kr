@@ -502,7 +502,7 @@
     "src": "s10",
     "quote": "원고의 전체 재직기간에 대한 퇴직급여의 지급을 제한할 수 있다고 보아, 재임용 후의 재직기간에 대하여만 퇴직급여를 감액할 수 있다는 원고의 주장을 배척하였는바, 이와 같은 원심의 판단은 앞서 본 법리와 기록에 비추어 정당하고"
    },
-   "note": "다툰 부분은 재임용 전 기간분이므로 part를 그 부분으로 두었다. 퇴직수당 환수도 같은 결론이나 한 세계에 지급 방식은 하나뿐이어서 연금만 옮겼다. 2009년분은 이 사건의 청구에 들지 않는다.",
+   "note": "다툰 부분은 재임용 전 기간분이므로 part를 그 부분으로 두었다. 문제된 급여분은 퇴직연금이거나 퇴직수당이고, 둘 다에 대해 증명했다. 합산제외신청이 있었다는 사정은 없다(s11은 합산제외신청을 하지 않고 퇴직한 경우로 보았다). 2009년분은 이 사건의 청구에 들지 않는다.",
    "findings": [
     {
      "name": "f1",
@@ -557,25 +557,40 @@
     },
     {
      "name": "f8",
-     "src": "s10",
-     "quote": "퇴직연금을 2분의 1로 감액하기로",
-     "prop": "w.pay = some .pension"
+     "src": "a25",
+     "quote": "2005. 8.부터 월 퇴직연금액의 1/2에 해당하는 금액을 제한 지급하기로 하면서, 원고에게, 이미 지급된 퇴직수당 및 퇴직연금의 1/2에 해당하는 금액 및 환수이자를 반환할 것을 통고하고",
+     "prop": "w.pay = some .pension ∨ w.pay = some .lump",
+     "note": "처분의 대상은 퇴직연금과 퇴직수당이다. 문제된 급여분이 어느 쪽이든 같은 결론이 나온다는 뜻으로 적었다.",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 다툼 없는 사실 등으로 인정했고(a12), 상고심은 재임용 전 기간분까지 감액할 수 있는지만 다루며 원심의 인정사실을 그대로 전제로 상고를 기각했다."
+     }
     },
     {
      "name": "f9",
      "src": "s10",
      "quote": "2005. 8.부터 퇴직연금을 2분의 1로 감액하기로",
-     "prop": "w.dueFrom = some 200508"
+     "prop": "w.pay = some .pension → w.dueFrom = some 200508"
     },
     {
      "name": "f10",
      "src": "a26",
      "quote": "피고에게 2006. 10. 30. 47,634,130원, 2007. 4. 16. 7,552,500원 합계 55,186,630원을 반환하였다",
-     "prop": "∃ b, w.dueTo = some (.until_ b) ∧ 200508 ≤ b ∧ b ≤ 200704",
+     "prop": "w.pay = some .pension → ∃ b, w.dueTo = some (.until_ b) ∧ 200508 ≤ b ∧ b ≤ 200704",
      "note": "다툼 없는 전제에서 나온 추론이다. 문제된 급여분의 끝 달을 말하는 문장은 없다. 청구는 반환한 돈의 일부와 2005. 12.분·2006. 1.분 연금이다(a9, a10). 반환한 돈은 2005. 8.분부터 이미 지급된 연금 등에 관한 것이므로(a25) 문제된 급여분의 끝은 마지막 반환일이 속한 2007. 4.을 넘지 않는다. 정확한 끝 달은 적혀 있지 않아 범위로만 적었다.",
      "accepted": {
       "how": "undisturbed",
       "note": "원심이 다툼 없는 사실 등으로 인정했고(a12), 상고심은 재임용 전 기간분까지 감액할 수 있는지만 다루며 원심의 인정사실을 그대로 전제로 상고를 기각했다."
+     }
+    },
+    {
+     "name": "f11",
+     "src": "a15",
+     "quote": "2004. 12. 30. 퇴직수당으로 76,346,070원을 지급받고",
+     "prop": "w.pay = some .lump → w.dueFrom = some 200412 ∧ w.dueTo = some (.until_ 200412)",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 다툼 없는 사실 등으로 인정했고(a12), 상고심은 원심의 인정사실을 그대로 전제로 상고를 기각했다."
      }
     }
    ],
@@ -584,11 +599,14 @@
     "merged_is_continuous"
    ],
    "status": "proved",
-   "proof": "obtain ⟨b, hb, h1, h2⟩ := hf.f10\nrefine reducedThroughout_old w hf.f4 (Or.inr (Or.inr hf.f2)) hf.f8 hf.f6 (by decide) hf.f9 (by decide) hb h1 (Nat.lt_of_le_of_lt h2 (by decide)) ?_\nrefine ⟨hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_singleton.mpr rfl, Or.inr ⟨_, hf.f2, Or.inl hf.f1⟩, ?_⟩, Or.inr (Or.inr ⟨Or.inr hf.f2, Or.inl hf.f3⟩)⟩\nintro h\ncases h",
+   "proof": "have hs : SentenceGround w .old :=\n  ⟨hf.f5, Or.inr ⟨_, hf.f6⟩, ⟨_, hf.f7, _, List.mem_singleton.mpr rfl, Or.inr ⟨_, hf.f2, Or.inl hf.f1⟩, fun h => by cases h⟩,\n    Or.inr (Or.inr ⟨Or.inr hf.f2, Or.inl hf.f3⟩)⟩\nhave hg : Governs w .civil ∨ Governs w .school := Or.inr (Or.inr hf.f2)\nrcases hf.f8 with hp | hp\n· obtain ⟨b, hb, h1, h2⟩ := hf.f10 hp\n  exact reducedThroughout_old w hf.f4 hg hp hf.f6 (by decide) (hf.f9 hp) (by decide) hb h1 (Nat.lt_of_le_of_lt h2 (by decide)) hs\n· obtain ⟨ha, hb⟩ := hf.f11 hp\n  refine ⟨⟨200412, ⟨_, ha, Nat.le_refl _⟩, Or.inr ⟨_, hb, Nat.le_refl _⟩⟩, ?_⟩\n  rintro m ⟨_, h | ⟨b, hb', hmb⟩⟩\n  · rw [hb] at h; cases h\n  · rw [hb] at hb'; cases hb'\n    exact Or.inr ⟨hg, Or.inl ⟨hf.f4, Or.inr ⟨hp, Or.inr ⟨_, hf.f6⟩⟩,\n      Or.inl ⟨Nat.lt_of_le_of_lt hmb (by decide), hs, Or.inl ⟨_, hf.f6, by decide⟩⟩⟩⟩",
    "model": "scheme := some .school\npart := some (.prior .school)\nschoolRole := some .teacher\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20050706\ncrimes := some [⟨.inService, .intent, false⟩]\npay := some .pension\ndueFrom := some 200508\ndueTo := some (.until_ 200601)",
    "same_case_doctrine": [
     "merged_is_continuous"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

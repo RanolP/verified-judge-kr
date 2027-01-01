@@ -3292,7 +3292,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 종전 판례를 바꾸어 국내 미등록 특허의 특허기술이 국내에서 사실상 사용되었다면 국내원천이라고 했고, 실제 사용 여부를 심리하라며 파기환송했다. 사용 여부 사실이 정해지지 않았다.",
-   "note": "변경된 법리는 `PatentView.factualUse`로 규칙에 들어 있다. 반대·보충의견 문장은 other로 분류했고 근거로 쓰지 않았다.",
+   "note": "변경된 법리는 규칙 `UsedInKorea`에 들어 있다. 반대·보충의견 문장은 other로 분류했고 근거로 쓰지 않았다.",
    "same_case_doctrine": []
   }
  ]

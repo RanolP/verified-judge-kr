@@ -23,20 +23,17 @@ namespace I1
 [s12] 원문: "원고가 이 사건 주주총회 결의의 취소를 구할 소의 이익이 없게 되었고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "소외인이 원심의 변론종결일 이후인 2008. 3. 27. 사임하고" -/
   f1 : w.officersLeft = some true
   /-- [s12] 원문: "그 후 새로운 주주총회 결의에 의하여 후임 감사가 선출되어 그 선임등기까지 마친 사실" -/
   f2 : w.successorsElected = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "위 새로운 주주총회 결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상" -/
-  a1 : ¬ w.successorDefective
+  f3 : w.successorFlawShown = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoInterest w := by
-  exact ⟨hf.f1, hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : NoInterest w := by
+  exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoInterest 
 def model : World :=
   { World.base with
     officersLeft := some true
-    successorsElected := some true }
+    successorsElected := some true
+    successorFlawShown := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

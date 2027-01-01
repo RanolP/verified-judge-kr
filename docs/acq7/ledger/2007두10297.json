@@ -122,7 +122,10 @@
    "model": "subject := .shares\nratioBefore := 7000\nratioAfter := 7000",
    "same_case_doctrine": [
     "group_ratio"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

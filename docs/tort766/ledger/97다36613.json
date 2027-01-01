@@ -218,36 +218,41 @@
      "quote": "위 사망한 사람들과 원고 7 및 그와 앞서 본 가족관계에 있는 나머지 원고들이 입은 손해",
      "prop": "w.creditor = .privateParty",
      "note": "채권자는 사망한 사람들과 그 가족인 원고들이다. 검토가 필요하다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "위 부실시공으로 인한 손해의 발생이 현실화된 시점은 이 사건 사고가 발생한 1993. 1. 7.이라고 할 것이고",
-     "prop": "w.tortOn 19930107",
-     "note": "원심의 판단. 대법원이 같은 문장에서 '옳다'고 수긍했다."
     },
     {
-     "name": "a2",
+     "name": "f4",
      "src": "s16",
-     "quote": "소멸시효의 기산점이 되는 불법행위를 한 날이라 함은 외견상의 가해행위가 이루어진 날이 아니라 그로 인한 손해의 발생이 객관적으로 현실화되었을 때를 가리키는 것으로 보아야 할 것인데, 이 사건에 있어서 위 부실시공으로 인한 손해의 발생이 현실화된 시점은 이 사건 사고가 발생한 1993. 1. 7.이라고 할 것이고",
-     "prop": "∀ t, w.tortOn t → 19930107 ≤ t",
-     "note": "'불법행위를 한 날'은 외견상의 가해행위(부실시공)일이 아니라 손해가 현실화된 1993. 1. 7.이라는 판단. (검토: '그날 말고는 기산일이 없다'(등식)보다 약한 '그날보다 이른 기산일은 없다'로 고쳤다. 증명에는 이것으로 충분하다.)"
+     "quote": "이 사건 사고가 발생한 1993. 1. 7.",
+     "prop": "w.bodyHarmOn = some 19930107",
+     "note": "건물이 무너진 이 사고로 사람들이 사망하고 원고 7이 다쳤다. 청구는 그 사망·상해로 생긴 손해의 배상이다(s12)."
     }
    ],
-   "goal": "¬ LongLapsed w",
+   "assessments": [],
+   "goal": "LongInTime w",
    "doctrines_used": [
     "realized"
    ],
    "status": "proved",
-   "proof": "obtain ⟨c, hc, hle⟩ := hf.f1\nrefine not_long_of_tort w c hc (fun t ht => ?_)\nrw [longYears_of_private w hf.f2 hf.f3]\nexact le_addYears_of_le (ha.a2 t ht) hle",
-   "note": "법원은 10년의 장기 기간만 판단했으므로 요건 목표 ¬ LongLapsed w를 증명했다.",
-   "model": "claimDate := some 19940101\ntortOn := fun d => d = 19930107",
-   "consistent_proof": "exact ⟨⟨⟨19940101, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl, fun t ht => Nat.le_of_eq ht.symm⟩⟩",
+   "proof": "obtain ⟨c, hc, hle⟩ := hf.f1\nrefine ⟨c, hc, not_longDone_of_unrealized (n := 19930107) (fun e he => .beforeHarm _ hf.f4 he) ?_⟩\nrw [longYears_of_private w hf.f2 hf.f3]\nexact hle",
+   "note": "법원은 10년의 장기 기간만 판단했다. 기산점이 사고일이라는 다툰 판단을, 사망·상해가 그날 생겼다는 사실과 다른 판결들도 말한 법리에서 끌어냈다(2027-01).",
+   "model": "claimDate := some 19940101\nbodyHarmOn := some 19930107",
+   "consistent_proof": "exact ⟨⟨19940101, rfl, by decide⟩, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "realized"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16의 결론이 불법행위를 한 날부터 10년이 경과하지 않았다는 이유로 항변을 배척한 것이 옳다는 것뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   }
  ]
 }

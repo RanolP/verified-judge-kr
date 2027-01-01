@@ -111,51 +111,64 @@
     {
      "name": "f6",
      "src": "s8",
-     "quote": "그 과세처분의 효력이 미치지 아니하는 원고에 대한 이 사건 양도소득세부과처분",
-     "prop": "w.rulingParty = false",
-     "note": "심판결정은 소외인에게 부과된 증여세부과처분에 대한 것이고 원고는 그 쟁송의 당사자가 아니다. 원심 판단이고 대법원이 수긍했다."
-    },
-    {
-     "name": "f7",
-     "src": "s8",
      "quote": "소외인에게 부과·고지된 증여세부과처분에 대한 심판결정",
-     "prop": "w.rulingSamePeriod = false",
-     "note": "심판결정의 대상은 증여세이고 이 처분은 양도소득세다."
-    },
-    {
-     "name": "f8",
-     "src": "s8",
-     "quote": "1993. 11. 10. 자 부담부증여로 인하여 성립한 이 사건 양도소득세납세의무",
-     "prop": "w.regime = some .burdenedGift",
-     "note": "증명에는 쓰지 않는다(1995. 1. 1. 전 기산분 규칙은 Plain을 요구하지 않는다)."
+     "prop": "w.rulingParty = false",
+     "note": "심판결정은 소외인에게 부과된 증여세부과처분에 대한 것이고 원고는 그 쟁송의 당사자가 아니다."
     },
     {
      "name": "f9",
      "src": "whole",
      "quote": "",
      "prop": "w.permitValidYear = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f10",
      "src": "s8",
-     "quote": "확정신고기한은 구 소득세법 제102조 제1항이 정하는 바에 따라 1994. 5. 13.이 되고",
-     "prop": "w.filingDue = 19940513",
-     "note": "구 소득세법 제102조 제1항(상속개시일부터 6월)을 적용해 원심이 정한 신고기한이고 대법원이 수긍했다. 상속개시일을 적은 구절은 없다."
+     "quote": "1993. 11. 10. 자 부담부증여로 인하여 성립한 이 사건 양도소득세납세의무",
+     "prop": "w.incomeYear = some 1993",
+     "note": "1993. 11. 10.의 양도이므로 1993년 귀속이다. 신고기한은 규칙이 센다."
     }
    ],
-   "goal": "Expired w ∧ ¬ RulingSpecial w",
+   "assessments": [],
+   "goal": "Void w",
    "doctrines_used": [
-    "ruling_party"
+    "ruling_party",
+    "void_after_period"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f7\nhave _ := hf.f8\nrefine ⟨⟨19940514, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_not_party w hf.f6⟩\n· exact startsOn_filing w 19940513 19940514 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f9) ha.a1 (by decide)\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)\n· rw [hf.f4]\n  decide",
-   "model": "filingDue := 19940513\nassessed := 20020419\nregime := some .burdenedGift",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_any w 1993 19930601 19941215 (by decide) (by decide +kernel)\nrefine ⟨⟨_, 5, .incomeYear 1993 hf.f3 (Or.inl hf.f2) hf.f1 hf.f5 hf.f9 hf.f10 (by decide), ?_, ?_⟩, not_rulingSpecial_of_not_party w hf.f6⟩\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (Nat.le_trans (by decide) hlo) (Nat.lt_of_le_of_lt hhi (by decide))\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "incomeYear := some 1993\nassessed := 20020419\nregime := some .burdenedGift",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "ruling_party"
-   ]
+   ],
+   "note": "원심은 상속인의 신고기한(구 소득세법 제102조 제1항)을 1994. 5. 13.로 보았다. 사망일을 적은 구절이 없어 사망일이 언제이든(본인이 신고하는 경우까지) 같은 결론이 나오도록 증명했고, 법원이 정한 신고기한(옛 a1)은 전제에서 뺐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "소득세ㆍ법인세ㆍ토지초과이득세ㆍ재평가세ㆍ부당이득세ㆍ부가가치세ㆍ증권거래세 및 교육세",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4672"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제102조 제1항",
+      "quote": "그 상속인은 그 상속개시일부터 6월이 되는 날",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4608"
+     }
+    ]
+   }
   }
  ]
 }

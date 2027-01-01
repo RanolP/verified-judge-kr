@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)
 [s13] 원문: "이와 다른 주장을 내세우는 나머지 상고이유 주장은 모두 받아들일 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: prior_count
+이 판결이 스스로 세운 법리로 증명함: prior_before_law, prior_expired
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
   f3 : ∃ n, w.priorDrunk = some n ∧ 2 ≤ n
   /-- [원심 서울고등법원 2012-08-09 선고 2012노1259 · a26] 원문: "혈중알콜농도 0.122%의 술에 취한 상태로 자동차를 운전하였다"
   상급심에서 파기·배척되지 않음: 대법원에서 다툰 것은 위반 전력에 개정 전 전과와 실효된 전과가 들어가는지와 양형뿐이고(s8, s10~s13), 원심이 인정한 전과·운전 사실은 다투어지지 않은 채 상고가 기각됐다(s6). -/
-  f4 : w.bac = some 122
+  f4 : w.bac = some (.found 122)
   /-- [원심 서울고등법원 2012-08-09 선고 2012노1259 · a26] 원문: "자동차를 운전하였다"
   상급심에서 파기·배척되지 않음: 대법원에서 다툰 것은 위반 전력에 개정 전 전과와 실효된 전과가 들어가는지와 양형뿐이고(s8, s10~s13), 원심이 인정한 전과·운전 사실은 다투어지지 않은 채 상고가 기각됐다(s6). -/
   f5 : w.vehicle = some .automobile
@@ -49,7 +49,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : Repeat w := by
   have hr : RepeatSubject w := Or.inl ⟨by simp [Era2011, byVersion, hf.f1], hf.f3⟩
   have hp : PlaceOk w := Or.inl (by simp [OffRoadIncluded, byVersion, hf.f1])
-  have ho : OverLimit w := ⟨122, hf.f4, Or.inl ⟨by simp [Std05, byVersion, hf.f1], by decide⟩⟩
+  have ho : OverLimit w := overLimit_of_std05 w 122 (by simp [Std05, byVersion, hf.f1]) hf.f4 (by decide)
   exact ⟨hr, by simp [hf.f5], Or.inl ⟨⟨Or.inl hf.f5, Or.inl hf.f6, hp⟩, ho⟩⟩
 
 #assert_no_extra_axioms holding
@@ -60,9 +60,9 @@ def model : World :=
     actDate := some 20120223
     penalty := some .art148_2
     priorDrunk := some 3
-    bac := some 122
     vehicle := some .automobile
-    operation := some .drove }
+    operation := some .drove
+    bac := some (.found 122) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

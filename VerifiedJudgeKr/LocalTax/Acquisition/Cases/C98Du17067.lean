@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s10] 원문: "이 사건 부동산에 관한 원고의 취득세 납세의무가 성립되었다고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: registration_needed
+이 판결이 스스로 세운 법리로 증명함: kind_registration
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : ¬ w.registeredOwn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  simp [Liable, PropertyLiable, Acquired, ByTitle, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

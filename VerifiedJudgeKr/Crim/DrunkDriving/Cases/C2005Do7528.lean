@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s11] 원문: "원심의 증거취사와 사실인정 및 판단은 수긍할 수 있고"
+
+**미증명** (circular): 다툰 것은 측정치 0.058%로 0.05% 이상을 인정할 수 있는지 하나다(s10, s11). 물로 입을 헹구게 하지 않은 점, 불대 하나로 5회 연속 측정한 점, 두 수치가 0.021% 차이 난 점을 종합해 부족하다고 했는데, 기준치를 0.008% 넘는 수치에 대해 말하는 규칙이 없다(입 헹구기 규칙은 기준치 이하의 수치에만 선다). 그 판단(¬ OverLimit w)을 전제로 받으면 결론까지 규칙이 하는 일이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -35,20 +37,13 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "피고인이 음주운전의 법정 최저 기준치인 혈중알코올농도 0.05% 이상의 상태에서 자동차를 운전하였다고 단정할 수 없고, 달리 이를 인정할 만한 증거가 없다" -/
   a1 : ¬ OverLimit w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
-
-#assert_no_extra_axioms holding
-
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
     lawBefore := some 7545 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩
-  intro ⟨b, hb, _⟩
-  simp [model, World.base] at hb
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]
 
 #assert_no_extra_axioms consistent
 

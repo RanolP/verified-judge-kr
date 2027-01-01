@@ -232,7 +232,11 @@
    "status": "proved",
    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
    "model": "applicant := some .transferee\nremedy := some .cancel\nground := some .changed",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "이 결정은 항고심(2014라453)에서 보전의 필요성에 관한 판단 때문에 취소됐다. 신청인 적격은 거기서 달리 보지 않았다."
   },
   {
    "id": "2014카단718-2",

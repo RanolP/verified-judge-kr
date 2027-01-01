@@ -140,12 +140,15 @@
     "unverified_report"
    ],
    "status": "proved",
-   "note": "다투어진 '처분'은 원고 자신의 신고(시가표준액을 과세표준으로 한 신고)이고 원심은 그것이 무효가 아니라고 했으며 대법원이 s12에서 수긍했다. 법원은 제5항 제5호 사유만 판단했으므로 요건 하나짜리 목표(DefaultKeptOn)를 썼다. 다른 제5항 사유가 없다는 문장은 없어 DefaultBaseOk는 증명하지 않았다. f5는 원심이 '검증이 이루어졌다고 볼 수 없다'고 인정한 것을 reportVerified = some false로 옮긴 것이다(증거 부족에 따른 사실인정). 매수일 2008. 6. 5.은 계약일이라 취득일로 옮기지 않았다. s11은 원심 소개 문장이고 s12가 그대로 받아들였다.",
+   "note": "다투어진 '처분'은 원고 자신의 신고(시가표준액을 과세표준으로 한 신고)이고 원심은 그것이 무효가 아니라고 했으며 대법원이 s12에서 수긍했다. 법원은 제5항 제5호 사유만 판단했으므로 요건 하나짜리 목표(DefaultKeptOn)를 썼다. 다른 제5항 사유가 없다는 문장은 없어 DefaultBaseOk는 증명하지 않았다. f5는 원심이 '검증이 이루어졌다고 볼 수 없다'고 인정한 것을 reportVerified = some false로 옮긴 것이다(증거 부족에 따른 사실인정). 매수일 2008. 6. 5.은 계약일이라 취득일로 옮기지 않았다. s11은 원심 소개 문장이고 s12가 그대로 받아들였다. (2027-01 강도 점검) 결론은 시가표준액으로 한 처분이 무효가 아니라는 것이어서 제5호 불해당만 말하는 목표는 약한 채로 둔다.",
    "proof": "refine ⟨?_, Or.inr hf.f3.1, report_unmet_of_unverified w hf.f5⟩\nsimp [OldRegime, lawOff, hf.f1]",
    "model": "lawBefore := some 9302\ncause := some .sale\nbasis := some .standard\nbasisAmount := some 2318177720\nstandardAmt := some 2318177720\nreportFiled := some true\nreportVerified := some false",
    "same_case_doctrine": [
     "unverified_report"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

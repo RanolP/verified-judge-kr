@@ -20,13 +20,13 @@ namespace I1
 ## 쟁점 95누9815-1 — hold-out(사후 검증)
 
 법원의 결론: 원칙 위반이 아니다
-[s13] 원문: "신의성실의 원칙에 위배되거나 비과세관행이 성립하였다고 볼 수 없다"
+[s13] 원문: "이 사건 부과처분이 신의성실의 원칙에 위배되거나"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "피고가 원고의 면세사업자용 사업자등록증을 교부하고 수차에 걸쳐 이를 검열한 사실" -/
-  f1 : w.reliedActs = [.bizRegistration]
+  /-- [s13] 원문: "면세사업자용 사업자등록증을 교부하고 수차에 걸쳐 이를 검열한 사실이 있다거나 원고의 사업개시 이후 부가가치세를 과세하지 아니하였다는" -/
+  f1 : w.reliedActs = [.bizRegistration, .omission]
 
 theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by
   exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])
@@ -36,7 +36,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reliedActs := [.bizRegistration] }
+    reliedActs := [.bizRegistration, .omission] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

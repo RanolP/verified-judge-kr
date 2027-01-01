@@ -804,8 +804,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "법원은 제88조 제1항 제2호(무수익 자산)만 판단했다. 규칙의 매입 유형은 고가매입(제1호)도 포함하는데, 하급심에서 매입가액(주당 88,114원)은 찾았으나 시가(비교 거래가격·감정가액·보충적 평가액)를 말하는 구절은 대법원·원심·제1심 어디에도 없어 고가매입이 아니라는 점을 끌어낼 수 없다. 경제적 합리성에 관한 법원의 판단 구절도 없다(b25는 원고 주장). 특수관계는 제1심 인정사실(주주의 배우자)에서 끌어냈으나 결론(부인하지 않음)에는 도움이 되지 않는다.",
    "partial": {
-    "goal": "Related w ∧ (TypeMet w → Above w)",
-    "proof": "refine ⟨Or.inl ?_, ?_⟩\n· obtain ⟨h, p, hm, hp, hge⟩ := hf.f4\n  refine ⟨.shareholderRelative h, hm, Or.inr (Or.inr ?_)⟩\n  simp only [hp]\n  omega\n· intro h\n  simp only [TypeMet, hf.f3] at h\n  exact h.resolve_right ha.a1"
+    "goal": "Related w ∧ (TypeMet w → Above w ∨ Benefit w)",
+    "proof": "refine ⟨Or.inl ?_, ?_⟩\n· obtain ⟨h, p, hm, hp, hge⟩ := hf.f4\n  refine ⟨.shareholderRelative h, hm, Or.inr (Or.inr ?_)⟩\n  simp only [hp]\n  omega\n· intro h\n  simp only [TypeMet, hf.f3] at h\n  exact h.imp_right (fun h => h.resolve_left ha.a1)"
    },
    "model": "lawBefore := some 16008\ndecreeBefore := some 29529\nform := .purchase\ntiesFromTaxpayer := [.shareholderRelative { permille := some 500 }]\nprice := 88114\nqty := 37430",
    "same_case_doctrine": [],

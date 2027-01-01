@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고는 개인이 아닌 영리단체로서 그 구성원들에게 약정에 따라 이익을 분배하므로" -/
   f2 : w.distributes = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable w := by
   refine not_taxable_of_taxpayer ?_
   simp [ProperTaxpayer, hf.f1, hf.f2]
 

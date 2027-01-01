@@ -167,7 +167,10 @@
    "goal": "Included w",
    "note": "결론을 가르는 법리는 대법원 2001. 10. 9. 선고 2000두6961 판결의 것이다(s13~s15에서 참조 인용). 그 판결은 자료에 없어 원문을 확인하지 못했다.",
    "proof": "simp only [Included, hf.f2]\nexact Or.inl hf.f1",
-   "model": "item := .depositPartOfMembershipPrice\nresoldByHolder := some true"
+   "model": "item := .depositPartOfMembershipPrice\nresoldByHolder := some true",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

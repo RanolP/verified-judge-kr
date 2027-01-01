@@ -317,9 +317,18 @@
     {
      "name": "a1",
      "src": "s40",
-     "quote": "열림기술이 코스닥 시장 상장심사를 통과할 수 있도록 하기 위한 뚜렷한 이유에서 이루어졌다고 인정할 수 있고, 그 명의신탁에 부수하여 사소한 조세경감이 생긴 것에 불과하다고 봄이 타당하다",
-     "prop": "¬ w.avoidance",
-     "note": "법원은 s13에서 ‘조세회피 목적이 아닌 다른 이유에서 이루어졌음이 인정되고 부수하여 사소한 조세경감이 생기는 것에 불과한 경우에는 조세회피 목적이 있었다고 볼 수 없다’는 법리를 적고 s40에서 그 두 요소를 모두 인정했다. 이를 조세회피 목적이 없다는 판단으로 받았다. s43~s45도 개별 세목에 대해 목적을 인정하기 어렵다고 했다."
+     "quote": "열림기술이 코스닥 시장 상장심사를 통과할 수 있도록 하기 위한 뚜렷한 이유에서 이루어졌다고 인정할 수 있고",
+     "prop": "w.reason = .other",
+     "note": "",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s40",
+     "quote": "그 명의신탁에 부수하여 사소한 조세경감이 생긴 것에 불과하다고 봄이 타당하다",
+     "prop": "w.saving = .minor",
+     "note": "",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -327,9 +336,12 @@
     "avoidance_incidental"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nhave _ := hf.f4\nrefine excepted_of_no_avoidance w ?_ ha.a1\nsimp [Has, hf.f1]",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nconsent := some true",
+   "proof": "exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nconsent := some true\nreason := .other\nsaving := .minor",
    "note": "파기환송 판결이지만 법원이 조세회피 목적에 관해 스스로 판단했다(s40 ‘봄이 타당하다’). 명의신탁자가 원고 2가 아니라 C.C.C.라는 판단(s32)은 어휘에 명의신탁자가 누구인지를 담는 필드가 없어 옮기지 않았다. 명의개서일은 ‘2007. 12. 21.경’으로만 적혀 있어 regDate로 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": []
   }
  ]

@@ -27,11 +27,11 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "신탁해지로 실질적 소유자인 위 유성수에게 그 부동산을 되돌려 주기 위한 것" -/
+  /-- [s9] 원문: "편의상 원고앞으로 소유권이전등기를 하여 두었던 것이고 1979.2.8 원고로부터 위 유성수 앞으로의 소유권이전등기를 한 것은 신탁해지로 실질적 소유자인 위 유성수에게 그 부동산을 되돌려 주기 위한 것" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

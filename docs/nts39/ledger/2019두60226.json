@@ -170,7 +170,11 @@
    "model": "lawBefore := some 16097\nrole := .coopMember",
    "same_case_doctrine": [
     "commercial_concepts"
-   ]
+   ],
+   "note": "영어조합법인의 출자자(coopMember)가 제39조 제2호의 \"주주 또는 유한책임사원\"에 들지 않는다는 규칙(EligibleRole)은 이 판결이 처음 세웠고 다른 대법원 판결을 찾지 못했다(2027-01). 그 뒤 법률 제20611호가 제3호(과점조합원)를 신설했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 인가결정으로 실권(면책)되었다
 [s14] 원문: "회사정리계획 인가결정시에 실권되어 소멸하였다고 판단하였다"
+
+이 판결이 스스로 세운 법리로 증명함: withheld_accrual
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -40,7 +42,7 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "같은 해 9. 15.의 회사정리계획 인가결정시에" -/
   f7 : w.confirmed = some true
   /-- [s18] 원문: "납부기한은 특별징수의무자가 특별징수세액을 소득세와 동시에 징수하였거나 징수할 날이 속하는 달의 다음달 10일이라고 해석되므로" -/
-  f8 : ∃ d, w.dueOn = some d ∧ d ≤ 19980110
+  f8 : ∃ d, w.dueOn = some (.statutory d) ∧ d ≤ 19980110
 
 theorem holding (w : World) (hf : Findings w) : ForfeitBase w ∧ ¬ TaxCommon w := by
   obtain ⟨d, hd, _, hle⟩ := hf.f3
@@ -50,7 +52,7 @@ theorem holding (w : World) (hf : Findings w) : ForfeitBase w ∧ ¬ TaxCommon w
   · simp only [NotFiled, hf.f6, hf.f5]
   · rintro ⟨_, hn⟩
     obtain ⟨e, he, hle2⟩ := hf.f8
-    simp only [NotDue, he, hf.f4] at hn
+    simp only [NotDue, he, hf.f4, Due.date] at hn
     rcases hn with h | ⟨h, _⟩
     · exact absurd (Nat.lt_of_lt_of_le h hle2) (by decide)
     · subst h; exact absurd hle2 (by decide)
@@ -66,7 +68,7 @@ def model : World :=
     commence := some 19980218
     filed := some false
     confirmed := some true
-    dueOn := some 19970710 }
+    dueOn := some (.statutory 19970710) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

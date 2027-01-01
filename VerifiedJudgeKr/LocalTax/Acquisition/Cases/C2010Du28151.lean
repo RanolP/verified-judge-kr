@@ -29,13 +29,15 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 각 부동산을 매수한 후" -/
   f1 : w.subject = .property
-  /-- [s12] 원문: "이 사건 각 부동산을 매수한 후" -/
-  f2 : w.cause = .sale
-  /-- [s12] 원문: "그 매매대금을 모두 지급하여" -/
+  /-- [s12] 원문: "1981. 6. 23.에는 그 매매대금을 모두 지급하여" -/
   f3 : w.paidEarlier
+  /-- [s12] 원문: "위 매매를 원인으로 하여 원고 명의로 소유권이전등기를 마쳤다" -/
+  f4 : w.sameDeal = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  intro h
+  simp only [Liable, hf.f1] at h
+  exact h.1 (Or.inl ⟨hf.f3, hf.f4⟩)
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +45,8 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     subject := .property
-    cause := .sale
-    paidEarlier := True }
+    paidEarlier := True
+    sameDeal := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

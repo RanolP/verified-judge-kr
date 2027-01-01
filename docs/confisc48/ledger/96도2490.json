@@ -222,13 +222,18 @@
    "assessments": [],
    "goal": "¬ AmountRight w",
    "doctrines_used": [
-    "share_only"
+    "share_attorney"
    ],
    "status": "proved",
    "proof": "apply not_right_of_mismatch\nsimp [AmountMatches, DueAmount, Discretionary, hf.f1, hf.f2, hf.f3, hf.f4]",
    "model": "basis := .attorney116\nsplit := some (.known 1700000)\nordered := some 2600000\ntotal := some 2000000",
    "note": "원심의 추징액을 `ordered`로 두었다. 이 법원은 직접 1,700,000원을 추징했다. 원심이 명한 260만 원이 총액 200만 원보다 큰 것은, 이 법원이 원심의 수수액 인정을 배척하고 200만 원으로 다시 인정했기 때문이다(s21, s25).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "share_attorney"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

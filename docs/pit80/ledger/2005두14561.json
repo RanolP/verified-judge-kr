@@ -147,13 +147,14 @@
      "name": "f1",
      "src": "s14",
      "quote": "신고한 각 사업연도의 매출액에 관하여는 실지조사하여",
-     "prop": "w.sameObjectPartActual = true"
+     "prop": "∀ y ∈ [1999, 2000, 2001], (⟨.corpTax, y, 1⟩ : TaxObject) ∈ w.auditedParts",
+     "note": "\"각 사업연도\"는 s11의 1999~2001 사업연도다."
     },
     {
      "name": "f2",
      "src": "s13",
-     "quote": "매출누락액에 관하여는 당해 사업연도의 매매총이익률을 적용하여 추계하고",
-     "prop": "w.sameObjectPartEstimated = true"
+     "quote": "각 사업연도의 매출누락액에 관하여는 당해 사업연도의 매매총이익률을 적용하여 추계하고",
+     "prop": "∀ y ∈ [1999, 2000, 2001], (⟨.corpTax, y, 1⟩ : TaxObject) ∈ w.estimatedParts"
     }
    ],
    "assessments": [],
@@ -162,12 +163,15 @@
    ],
    "status": "proved",
    "goal": "Mixed w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "누락 비율이 작다거나 산정 결과가 같다는 주장(s17)은 규칙에 예외가 없어 반영할 곳이 없다.",
-   "model": "sameObjectPartActual := true\nsameObjectPartEstimated := true",
+   "proof": "exact ⟨⟨.corpTax, 1999, 1⟩, hf.f1 1999 (by decide), hf.f2 1999 (by decide)⟩",
+   "note": "누락 비율이 작다거나 산정 결과가 같다는 주장(s17)은 규칙에 예외가 없어 반영할 곳이 없다. \"단일한 과세목적물\"이라는 말은 전제로 받지 않고, 같은 세목·사업연도의 과세표준 일부씩을 정했다는 사실에서 끌어냈다.",
+   "model": "auditedParts := [⟨.corpTax, 1999, 1⟩, ⟨.corpTax, 2000, 1⟩, ⟨.corpTax, 2001, 1⟩]\nestimatedParts := [⟨.corpTax, 1999, 1⟩, ⟨.corpTax, 2000, 1⟩, ⟨.corpTax, 2001, 1⟩]",
    "same_case_doctrine": [
     "mixed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

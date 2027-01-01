@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s14] 원문: "명의수탁자인 원고가 아니라 위 종중"
 
-이 판결이 스스로 세운 법리로 증명함: nominal_transfer
+이 판결이 스스로 세운 법리로 증명함: truster_own_sale
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -31,15 +31,15 @@ structure Findings (w : World) : Prop where
   f1 : .holder ∈ w.titled
   /-- [s8] 원문: "종중결의를 거쳐 위 각 임야를 매각하게 된" -/
   f2 : .behind ∈ w.disposed
-  /-- [s8] 원문: "이 매도대금으로 위 종중 명의로 다른 곳에 위 종중 소유의 토지를 구입하였던" -/
-  f3 : .behind ∈ w.received
+  /-- [s8] 원문: "위 종중의 소유인데 1972.4.12 그 소유권보존등기를 함에 있어서 편의상 위 종중 대표자인 원고 명의로 등기부상 등재되었던" -/
+  f3 : w.nameAgreement = true
   /-- [s8] 원문: "1977.9.5" -/
   f4 : w.date = some 19770905
   /-- [s15] 원문: "양도소득세를 원고에 부과한 피고의 본건 처분" -/
   f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
+  exact ⟨hf.f1, .truster hf.f3 hf.f2, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,9 +48,9 @@ def model : World :=
   { World.base with
     titled := [.holder],
     disposed := [.behind],
-    received := [.behind],
     date := some 19770905,
-    taxed := some .holder }
+    taxed := some .holder,
+    nameAgreement := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

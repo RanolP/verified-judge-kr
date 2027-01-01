@@ -29,11 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 건물" -/
   f1 : w.asset = some .realEstate
-  /-- [s15] 원문: "이 사건 건물 시가 상당의 보상금 지급이 포함된 이 사건 약정" -/
+  /-- [s15] 원문: "이 사건 건물 시가 상당의 보상금 지급이 포함된 이 사건 약정에 의하여, 공익사업의 사업시행자인 경기지방공사는 위 건물에 대한 소유권이전등기청구권가등기를 경료함과 아울러 위 건물을 철거할 수 있게 되었고" -/
   f2 : w.form = some .obstacleCompensation
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

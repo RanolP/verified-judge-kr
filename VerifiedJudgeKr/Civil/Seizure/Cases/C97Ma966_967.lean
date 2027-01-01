@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "이 사건 예금채권이 압류금지채권이라는 재항고인의 위 주장을 배척한 원심의 조처는 위에 밝힌 법리에 따른 것으로서 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "재항고인이 주식회사 충북은행 서원대학교 출장소에 가지고 있는 보통예금채권" -/
   f1 : w.kind = some .deposit
@@ -33,11 +33,14 @@ structure Findings (w : World) : Prop where
   f3 : w.ordered = some 19970201
   /-- [s6] 원문: "위 예금채권에 대한 채권압류 및 추심명령을 발한 사실" -/
   f4 : w.order = some .collect
-  /-- [s6] 원문: "위 예금채권이 이러한 기본재산에 해당한다고 볼 아무런 자료가 없으며" -/
-  f5 : w.basicShown = some false
 
-theorem holding (w : World) (hf : Findings w) : NotExempt w := by
-  exact ExemptScope.schoolDeposit hf.f1 hf.f5 (Or.inl ⟨_, hf.f2, by decide⟩)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s6] 원문: "위 예금채권이 이러한 기본재산에 해당한다고 볼 아무런 자료가 없으며" -/
+  a1 : w.basicShown = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotExempt w := by
+  exact ExemptScope.schoolDeposit hf.f1 ha.a1 (Or.inl ⟨_, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -50,8 +53,8 @@ def model : World :=
     order := some .collect
     basicShown := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

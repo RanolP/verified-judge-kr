@@ -77,7 +77,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: venue_obstacle
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2016. 12. 27. 법률 제14475호로 개정되기 전의 것) 제13조 제5항 제4호" -/
   f1 : w.lawBefore = some 14475
@@ -87,8 +87,10 @@ structure Findings (w : World) : Prop where
   f3 : w.ground = .entertainment
   /-- [s20] 원문: "재산세 과세기준일인 2016. 6. 1." -/
   f4 : w.date = some 20160601
+  /-- [s19] 원문: "2016. 11. 22. 이 사건 부동산에 관하여 위 부동산인도명령 결정에 따른 인도집행을 완료하였고" -/
+  f5 : w.occupiedUntil = some 20161122
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "원고가 무도유흥주점으로 사용되던 이 사건 부동산을 제2종 근린생활시설 등으로 사용할 목적으로 취득하였고, 취득 후 이 사건 부동산에 관한 용도변경공사 도급계약을 체결하고" -/
   a1 : w.promptOtherUse
@@ -96,13 +98,11 @@ structure Assessments (w : World) : Prop where
   a2 : w.blockedByObstacle
   /-- [s23] 원문: "그러한 장애가 해소되자마자 곧바로 용도변경공사를 착공하려고 한 이상" -/
   a3 : w.startOnRemoval
-  /-- [s24] 원문: "취득세 중과세율을 적용할 수 없는 장애가 취득 시점에 연이은 재산세 과세기준일까지 계속되었고" -/
-  a4 : w.obstacleAtBaseDate
   /-- [s24] 원문: "그러한 장애사유가 없었다면 재산세 과세기준일에 용도변경공사가 이루어졌을 것으로 보이는 특별한 사정이 존재하므로" -/
-  a5 : w.wouldHaveConverted
+  a4 : w.wouldHaveConverted
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  exact .venueObstacleProperty hf.f3 hf.f2 (by simp [LawV, inForce, hf.f1]) ha.a1 ha.a2 ha.a3 ha.a4 ha.a5
+  exact .venueObstacleProperty hf.f3 hf.f2 (by simp [LawV, inForce, hf.f1]) ha.a1 ha.a2 ha.a3 (Or.inr ⟨_, _, hf.f4, hf.f5, by decide⟩) ha.a4
 
 #assert_no_extra_axioms holding
 
@@ -115,11 +115,11 @@ def model : World :=
     promptOtherUse := True
     blockedByObstacle := True
     startOnRemoval := True
-    obstacleAtBaseDate := True
-    wouldHaveConverted := True }
+    wouldHaveConverted := True
+    occupiedUntil := some 20161122 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

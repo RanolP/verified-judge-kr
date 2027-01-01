@@ -23,13 +23,13 @@ namespace I1
 [s23] 원문: "법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "출판사의 영업직원들이 피고인들과 무관하게 개정판을 발행한 것으로 보인다" -/
-  f1 : w.publishedByOthersWithoutDefendant
+  a1 : w.publishedByOthersWithoutDefendant
 
-theorem holding (w : World) (hf : Findings w) : NoFalseAttributionPublication w := by
-  exact .othersPublished hf.f1
+theorem holding (w : World) (ha : Assessments w) : NoFalseAttributionPublication w := by
+  exact .othersPublished ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -38,7 +38,7 @@ def model : World :=
   { World.base with
     publishedByOthersWithoutDefendant := True }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

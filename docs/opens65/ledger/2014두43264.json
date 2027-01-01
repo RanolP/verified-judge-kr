@@ -548,7 +548,10 @@
    "same_case_doctrine": [
     "apply_in_office"
    ],
-   "consistent_proof": "refine ⟨rfl, rfl, ?_⟩\nintro a h\nsimp [model, World.base] at h"
+   "consistent_proof": "refine ⟨rfl, rfl, ?_⟩\nintro a h\nsimp [model, World.base] at h",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

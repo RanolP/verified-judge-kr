@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "업무상 사용한 사람은" -/
+  /-- [s22] 원문: "피고인 1 주식회사의 직원들이고" -/
   f1 : w.employeesUsedCopy
   /-- [s24] 원문: "직접 설치하거나 업무상 사용한 것은 아니라는 것" -/
   f2 : ¬ w.accusedUsedDirectly

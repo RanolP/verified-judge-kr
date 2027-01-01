@@ -111,14 +111,21 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "이 사건 증여세의 부과요건인 재산의 증여사실이 입증된 것으로 인정한 조치는 수긍이 가고",
+     "quote": "이 사건 증여세의 부과요건인 재산의 증여사실",
      "prop": "w.grounds = [.civil]"
     },
     {
      "name": "f2",
+     "src": "s10",
+     "quote": "남편인 소외인과 부부생활을 시작한지 2년 여 또는 5년 여만에 위 소외인의 명의로 취득한 합계 면적 5,477㎡의 이 사건 농지",
+     "prop": "w.spouseNamedProperty"
+    },
+    {
+     "name": "f3",
      "src": "s13",
      "quote": "다른 일방이 형식적인 재판절차를 통하여 명의신탁해지를 원인으로 한 소유권이전등기를 경료받았다고 한다면",
-     "prop": "w.spousePropertyMoved"
+     "prop": "w.movedToOtherSpouse",
+     "note": "가정하는 모양의 문장이지만 이 사건의 등기를 말한다. \"대가 없이\"는 구절에 없고, 명의신탁해지를 내세웠을 뿐 대가를 말하지 않는 데서 읽었다."
     }
    ],
    "assessments": [
@@ -126,19 +133,23 @@
      "name": "a1",
      "src": "s10",
      "quote": "제출된 증거만으로는 이러한 명의신탁관계를 인정하기에 부족하다",
-     "prop": "¬ w.presumptionRebutted"
+     "prop": "¬ w.presumptionRebutted",
+     "disputed": true
     }
    ],
    "goal": "Charged w",
-   "proof": "refine ⟨.civil, by simp [hf.f1], ?_⟩\nexact Or.inr (Or.inr ⟨hf.f2, ha.a1⟩)",
-   "model": "grounds := [.civil], spousePropertyMoved := True",
+   "proof": "refine ⟨.civil, by simp [hf.f1], ?_⟩\nexact Or.inr (Or.inr ⟨hf.f2, hf.f3, ha.a1⟩)",
+   "model": "grounds := [.civil], spouseNamedProperty := True, movedToOtherSpouse := True",
    "doctrines_used": [
     "separate_property"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "separate_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

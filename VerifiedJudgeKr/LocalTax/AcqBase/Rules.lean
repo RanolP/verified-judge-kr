@@ -54,6 +54,9 @@ inductive Cause
   | landChange
   /-- 과점주주가 되어 법인의 부동산 등을 취득한 것으로 보는 경우(간주취득). -/
   | majorShareholder
+  /-- 양쪽이 금전이 아닌 재산권을 서로 이전하기로 한 약정(한쪽이 돈을 보태는 것 포함)으로 취득한 것.
+  법원이 약정의 이름이 아니라 내용을 사실로 적은 경우에 쓴다. 교환인지는 `IsExchange`가 정한다. -/
+  | mutualTransfer
   /-- 그 밖. -/
   | other
   deriving Repr, DecidableEq
@@ -124,7 +127,7 @@ inductive Cost
   | constructionInterest
   /-- 할부·연부 계약에 따른 이자 상당액. -/
   | installmentInterest
-  /-- 연체료. -/
+  /-- 연체료(취득 원인이 매매이면 매매대금 지급을 지체하여 매도인에게 지급한 것). -/
   | lateFee
   /-- 소개수수료, 공인중개사 중개보수. -/
   | brokerage
@@ -154,6 +157,23 @@ inductive Cost
   | discount
   /-- 그 밖. -/
   | other
+  deriving Repr, DecidableEq
+
+/-- 이자가 나온 차입금(사실). -/
+inductive LoanUse
+  /-- 그 물건을 취득(건설)할 목적으로 직접 차입한 돈이다. -/
+  | direct
+  /-- 그 물건의 취득 대금을 위하여 차입한 돈이 없고, 차입한 건설자금의 이자로 지급한 것도 없다.
+  다른 목적의 차입금 이자를 납세의무자가 자본화하여 취득가격에 반영했는지(2014두46935의 예외)는 이 값이 말하지 않는다. -/
+  | notForAcq
+  deriving Repr, DecidableEq
+
+/-- 비용이 나온 계약 가운데 분양(판매)을 위한 것(사실: 계약의 종류). -/
+inductive PresaleContract
+  /-- 분양보증. -/
+  | guarantee
+  /-- 건축물의 분양에 관한 법률에 따라 신탁회사와 맺은 대리사무계약·분양관리신탁계약. -/
+  | trustAgency
   deriving Repr, DecidableEq
 
 /-- 비용이 취득가격에 들어가는 근거. -/
@@ -231,6 +251,8 @@ structure World where
   usedPriorYear : Option Bool
   -- 과점주주: 처분이 쓴 장부가액이 취득의제 당시(과점주주가 된 때)의 장부가액이다.
   bookAsOfDeemed : Option Bool
+  -- 과점주주: 처분이 쓴 가액이 취득의제 당시 감가상각비가 반영되지 않은 재무제표상 취득가액이다.
+  bookGrossAtDeemed : Option Bool
   -- 문제된 비용
   -- 비용의 이름.
   costKind : Option Cost
@@ -240,6 +262,12 @@ structure World where
   costInBase : Option Bool
   -- 조건 부담액·채무인수액이 당사자의 약정에 따른 것이다.
   byAgreement : Option Bool
+  -- 이자가 나온 차입금.
+  loanUse : Option LoanUse
+  -- 비용이 나온 분양 관련 계약.
+  presale : Option PresaleContract
+  -- 그 금액은 계약에서 거래 상대방에게 무상으로 출연(증여)하기로 정한 돈이다.
+  giftToSeller : Option Bool
   -- 평가적 원시 술어: 과세표준의 종류
   -- [평가] 판결문에 의하여 당해 물건의 사실상의 취득가격이 입증된다(구 제111조 제5항 제3호).
   judgmentProves : Prop
@@ -338,10 +366,14 @@ def NonCorp (w : World) : Prop := w.acquirerCorp = some false
 def Gratuitous (w : World) : Prop :=
   w.cause = some .gift ∨ w.cause = some .donation ∨ w.cause = some .inheritance ∨ w.cause = some .merger
 
-/-- [법리] 시가감정과 차액 정산절차 없이 당사자 합의로 가액 차이만 정한 단순교환이다.
+/-- 교환으로 취득했다. [법리 exchange_def] 당사자 쌍방이 금전이 아닌 재산권을 서로 이전하기로 약정한 것은 교환이고
+(민법 제596조), 한쪽이 돈을 보태 지급하기로 해도 같다(민법 제597조). -/
+def IsExchange (w : World) : Prop := w.cause = some .exchange ∨ w.cause = some .mutualTransfer
+
+/-- [법리 simple_exchange] 시가감정과 차액 정산절차 없이 당사자 합의로 가액 차이만 정한 단순교환이다.
 이 경우 사실상의 취득가격을 확인할 수 없다(2013두11680). -/
 def SimpleExchange (w : World) : Prop :=
-  w.cause = some .exchange ∧ w.exchangeAppraised = some false
+  IsExchange w ∧ w.exchangeAppraised = some false
 
 /-- 제5항 제3호의 '판결문'이다. 구 시행령 제82조의2 제1항 제1호(2010년 구 제82조의3, 2011년~ 제18조 제3항 제1호):
 민사소송·행정소송으로 확정된 판결문. 화해·포기·인낙은 제외(대통령령 제9702호, 1980. 1. 1. 판부터 문언에 있다),
@@ -406,7 +438,7 @@ def Para5 (w : World) : Prop := OldRegime w ∧ ∃ g, GroundMet w g
 * 소득세법 제101조 제1항의 거래: 법률 제7843호(2006. 1. 1.). 법인세법 제52조 제1항의 거래: 법률 제9302호(2009. 1. 1.). -/
 def Para5Excluded (w : World) : Prop :=
   (lawOn w 2593 19730401 ∧ Gratuitous w) ∨
-  (lawOn w 2593 19730401 ∧ lawOff w 4415 19920101 ∧ w.cause = some .exchange) ∨
+  (lawOn w 2593 19730401 ∧ lawOff w 4415 19920101 ∧ IsExchange w) ∨
   (lawOn w 7843 20060101 ∧ w.unfairIncomeTax) ∨
   (lawOn w 9302 20090101 ∧ w.unfairCorpTax)
 
@@ -485,14 +517,16 @@ def InstallmentBarred (w : World) : Prop :=
 
 /-- 구 제111조 제4항(제10조 제4항, 2023년~ 제10조의6 제4항): 과점주주의 과세표준은 법인의 결산서 그 밖의 장부에 따른
 부동산 등의 총가액을 주식 총수로 나눈 가액에 취득한 주식 수를 곱한 금액이다.
-[법리] 장부에 의할 때에는 취득의제 당시의 장부가액을 기준으로 한다(2007두11399). -/
+[법리 book_at_deemed] 장부에 의할 때에는 취득의제 당시의 장부가액을 기준으로 한다(83누103, 2007두11399).
+[법리 book_gross] 감가상각비가 반영되지 않은 재무제표상 취득가액도 취득의제 당시의 장부가액이다(2007두11399). -/
 def ShareholderOk (w : World) : Prop :=
-  w.cause = some .majorShareholder ∧ w.basis = some .bookTotal ∧ w.bookAsOfDeemed = some true
+  w.cause = some .majorShareholder ∧ w.basis = some .bookTotal ∧
+    (w.bookAsOfDeemed = some true ∨ w.bookGrossAtDeemed = some true)
 
 /-- 과점주주 간주취득인데 장부상 총가액 기준이 아니거나, 취득의제 당시의 장부가액이 아니다. -/
 def ShareholderBarred (w : World) : Prop :=
   w.cause = some .majorShareholder ∧
-    ((∃ b, w.basis = some b ∧ b ≠ .bookTotal) ∨ w.bookAsOfDeemed = some false)
+    ((∃ b, w.basis = some b ∧ b ≠ .bookTotal) ∨ (w.bookAsOfDeemed = some false ∧ w.bookGrossAtDeemed ≠ some true))
 
 /-- (요건 하나) 구 시행령 제80조의2 제1항(대통령령 제14878호, 1996. 1. 1.~, 2011년~ 시행령 제2조):
 시가표준액은 취득일 현재 공시된 가격으로 하고, 취득일 현재 그 해 가격이 결정·고시되지 않았으면 직전 연도 가격을 적용한다.
@@ -552,19 +586,42 @@ def NewBaseBarred (w : World) : Prop :=
 
 /-! ## 취득가격의 범위: 구 시행령 제82조의3(2010년 구 제82조의2), 시행령 제18조 제1항·제2항 -/
 
+/-- [법리 construction_interest] 이자가 나온 차입금이 그 물건의 취득(건설)에 충당되었다. 취득할 목적으로 직접 차입한 돈이면
+그 이자는 취득에 소요되는 비용이고(2014두46935), 취득을 위하여 차입한 것도 그 이자로
+지급한 것도 없으면 충당된 것이 아니다(86누811). 그 사실을 알 수 없으면 "취득을 위하여 실질적으로 투자되었다"는 판단
+(`loanForAcq`)으로 받는다(2014두46935).
+[법리 preuse_interest] 취득할 목적으로 직접 차입한 돈을 실제로 쓰기 전에 생긴 이자도 제외하지 않는다(2013두5517). -/
+def LoanForAcq (w : World) : Prop :=
+  match w.loanUse with
+  | some .direct => True
+  | some .notForAcq => False
+  | none => w.loanForAcq
+
+/-- 취득하는 물건의 판매(분양)를 위한 비용이다.
+[법리 presale_condition] 분양보증은 건물의 취득이 아니라 분양계약의 이행을 보증하는 제도이고, 착공과 동시에 분양하기 위한 요건일 뿐
+그것이 없다고 건물을 취득할 수 없는 것이 아니므로, 그 수수료는 본질상 분양을 위한 비용이다(2009두12150). 분양법에 따라 신탁회사와 맺는
+대리사무계약·분양관리신탁계약의 보수도 분양에 관한 비용이다(2009두22034). 그 밖의 비용은 판단(`forSale`)으로 받는다. -/
+def ForSale (w : World) : Prop := w.forSale ∨ ∃ c, w.presale = some c
+
+/-- [법리 real_payment] 명목이 취득가격이 아니어도 취득자가 실질적으로 그 취득을 위하여 지급한 금액이다.
+매매대금 지급을 지체하여 매도인에게 지급한 연체료는 그런 금액이다(83누245, 82누151, 82누94). 그 밖의 금액은 판단(`paidAsPrice`)으로 받는다. -/
+def PaidAsPrice (w : World) : Prop :=
+  w.paidAsPrice ∨ (w.costKind = some .lateFee ∧ w.cause = some .sale)
+
 /-- 시행령이 이름을 들어 포함한 간접비용이다.
 * 건설자금에 충당한 금액의 이자, 소개수수료, 설계비: 대통령령 제13536호(1992. 1. 1.). 소개수수료·설계비는 제21975호(2010. 1. 1.)
   부터 이름이 빠지고 "취득에 필요한 용역의 대가"(용역비·수수료)가 들어왔다. 중개보수는 제29437호(2019. 1. 1.)로 다시 들어왔다.
   [법리] 차입금 이자는 그 차입금이 취득을 위하여 (직접 또는 실질적으로) 투자된 것이어야 한다(85누430, 86누811, 2014두46935).
 * 연체료·할부이자: 대통령령 제14753호(1995. 8. 21.).
-* 의무적 부담금, 용역비·수수료, 약정에 따른 취득자 조건 부담액·채무인수액: 대통령령 제21975호(2010. 1. 1.).
+* 의무적 부담금(구 시행령 제82조의2 제1항 제3호, 제18조 제1항 제3호), 용역비·수수료, 약정에 따른 취득자 조건 부담액·채무인수액:
+  대통령령 제21975호(2010. 1. 1.).
   [법리] 조건 부담액·채무인수액은 당사자의 약정에 따른 것만이다(문언, 2022두42402).
 * 국민주택채권 매각차손: 대통령령 제22942호(2011. 5. 30., 부칙 제2조: 시행 후 최초 취득분부터).
 * 붙박이 설비·시설 설치비, 정원·부속시설물 조성·설치비: 대통령령 제30318호(2020. 1. 1.).
 법인 아닌 자에 대한 제외는 `NamedOut`에 따로 둔다. -/
 def NamedIn (w : World) : Prop :=
   match w.costKind with
-  | some .constructionInterest => decOn w 13536 19920101 ∧ w.loanForAcq
+  | some .constructionInterest => decOn w 13536 19920101 ∧ LoanForAcq w
   | some .brokerage => (decOn w 13536 19920101 ∧ decOff w 21975 20100101) ∨ decOn w 29437 20190101
   | some .design => decOn w 13536 19920101 ∧ decOff w 21975 20100101
   | some .installmentInterest | some .lateFee => decOn w 14753 19950821
@@ -596,13 +653,14 @@ def NamedOut (w : World) : Prop :=
 /-- 비용이 취득가격에 들어가는 근거 하나가 충족된다.
 [법리] 취득가격에는 당해 물건 자체의 가격(직접비용)은 물론 실제로 당해 물건 자체의 가격으로 지급되었다고 볼 수 있거나
 그에 준하는 취득절차비용도 간접비용으로 포함된다(95누4155, 2009두5343, 2009두12150, 2012두1600).
+[법리 contract_price] 건물 신축을 도급계약으로 한 경우 도급계약상 공사대금이 원칙이다(98두6364, 2007두17373).
 [법리] 명목이 취득가격이 아니어도 취득자가 실질적으로 그 취득을 위하여 지급한 금액이면 포함된다(82누151, 85누23).
 [법리] 건축물에 부합되거나 부수되는 시설물의 설치비용도 포함된다(2012두1600).
 [법리] 취득에 필요불가결한 준비행위·수반행위에 든 비용은 포함된다(2009두5343, 2009두22034).
 지목변경: 그 변경으로 증가한 가액(제10조의6 제1항, 구 제111조 제3항). -/
 def CostGroundMet (w : World) : CostGround → Prop
   | .direct => w.costKind = some .price ∨ w.ownPrice
-  | .asPrice => w.paidAsPrice
+  | .asPrice => PaidAsPrice w
   | .procedure => w.procedureCost
   | .named => NamedIn w
   | .equivalent => decOn w 21975 20100101 ∧ w.equivIn
@@ -622,10 +680,15 @@ def CostIn (w : World) : Prop := w.costBeforeAcq = some true ∧ ∃ g, CostGrou
   취득시기 이전에 지급원인이 발생·확정된 것이라도 포함되지 않는다(95누4155, 2009두12150, 2009두22034).
 * 판매를 위한 비용: 시행령 제18조 제2항 제1호(구 제82조의2 제2항 제1호, 2010. 1. 1.~).
   [법리] 그 전에도 건축물의 취득(건축)이 아니라 분양에 관한 비용은 취득가격에 포함되지 않는다
-  (2009두22034, 2009두12150. 두 판결 모두 그렇게 본 원심 판단을 수긍한 것이고 일반 법리 문장은 아니다). -/
+  (2009두22034, 2009두12150. 두 판결 모두 그렇게 본 원심 판단을 수긍한 것이고 일반 법리 문장은 아니다).
+* [법리 construction_interest] 취득을 위한 차입금의 이자가 아닌데 건설자금이자로 계산한 금액: 과세표준에 합산할 수 없다(86누811, 2014두46935).
+* [법리 gift_not_cost] 교환하면서 감정평가 차액을 상대방에게 무상으로 출연(증여)하기로 한 금액: 그 물건을 취득하는 데 든 것이
+  아니어서 직접비용도 조건 부담액(제18조 제1항 제5호)도 준하는 비용(제7호)도 아니다(2019두45074). -/
 def CostOut (w : World) : Prop :=
-  w.costBeforeAcq = some false ∨ NamedOut w ∨ w.otherObject ∨ w.forSale ∨
-    (decOn w 21975 20100101 ∧ w.equivOut)
+  w.costBeforeAcq = some false ∨ NamedOut w ∨ w.otherObject ∨ ForSale w ∨
+    (decOn w 21975 20100101 ∧ w.equivOut) ∨
+    (w.costKind = some .constructionInterest ∧ w.loanUse = some .notForAcq) ∨
+    (IsExchange w ∧ w.giftToSeller = some true)
 
 /-- 그 비용을 과세표준에 넣은(뺀) 것이 조문과 맞다(적법).
 시행령이 이름을 들어 뺀 비용(`NamedOut`)은 "포함하지 아니한다"는 문언대로 본문보다 앞선다. 비용의 이름과 버전으로
@@ -767,10 +830,14 @@ def World.base : World where
   thisYearNotice := none
   usedPriorYear := none
   bookAsOfDeemed := none
+  bookGrossAtDeemed := none
   costKind := none
   costBeforeAcq := none
   costInBase := none
   byAgreement := none
+  loanUse := none
+  presale := none
+  giftToSeller := none
   judgmentProves := False
   booksProve := False
   deedProves := False

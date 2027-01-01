@@ -160,7 +160,7 @@
    "unproved_reason": "법원은 원고가 대명도기 발행주식의 30%(삼명캐닝은 28% 정도)를 가진 주주라는 사실에서 대명도기·삼명캐닝을 '특수관계 있는 자'로 보았다. 규칙의 TieQualifies는 납세의무자 자신의 30% 출자(investee의 byBase)를 2012. 2. 2. 이후 거래에만 인정하고, 상대방 기준 관계(원고가 상대방의 주주)는 2012년 이후 개시 사업연도에만 인정하므로 f5·f6에서 Related w가 나오지 않는다. 구 시행령 제46조 제1항 아래에서 법인이 출자한 법인을 특수관계자로 본 당시 법리가 규칙에 없다. 법원의 특수관계 판단(a3)을 전제로 쓰면 결론이 나오지만, 그 판단의 근거 사실이 판결문에 있고 규칙이 그것을 받아내지 못하는 것이므로 증명으로 세지 않았다. 또 이 쟁점에는 상대방이 둘(대명도기, 삼명캐닝)인데 World는 상대방 하나만 담으므로 대명도기 거래만 옮겼다.",
    "partial": {
     "goal": "TypeMet w ∧ ¬ w.rational",
-    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a1"
+    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl hf.f4)"
    },
    "model": "form := .lending\nprice := 0\nactDate := 19820901\ntiesFromTaxpayer := [.investee none 300, .officerOrEmployee]\ntiesFromCounterparty := [.shareholder { permille := some 300 }]\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base], ⟨{ permille := some 300 }, rfl, by simp [model, World.base]⟩, by decide⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩, ?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩⟩⟩\nsimp [model, World.base]",

@@ -121,10 +121,10 @@
    "findings": [
     {
      "name": "f3",
-     "src": "s13",
-     "quote": "1992. 10. 9. 항소를 취하",
-     "prop": "w.litigationFinal = some 19921009",
-     "note": "s15가 원심 확정 사실을 받아 1992년도에 채권 범위가 판결로 확정되었다고 했다."
+     "src": "s15",
+     "quote": "소송으로 나아가 판결로써 1992년도에 그 채권의 범위가 확정되었으며",
+     "prop": "∃ d, w.litigationFinal = some d ∧ Date.year d = 1992",
+     "note": "소외 회사가 1992. 10. 9. 항소를 취하했다(s13). 항소가 취하되면 제1심판결이 확정되는 날이 그날이 아닐 수 있어 연도만 옮겼다."
     },
     {
      "name": "f4",
@@ -144,7 +144,8 @@
      "name": "a1",
      "src": "s15",
      "quote": "명백히 부당한 분쟁이라고 보이지도 않으므로",
-     "prop": "w.disputeReasonable"
+     "prop": "w.disputeReasonable",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -156,11 +157,15 @@
     "disputedClaim"
    ],
    "goal": "Struck w",
-   "proof": "exact Or.inl ⟨hf.f5, Or.inl ⟨19921009, Ref.disputed _ hf.f3 ha.a1, 1990, hf.f4, by decide⟩⟩",
+   "proof": "obtain ⟨d, hd, hy⟩ := hf.f3\nexact Or.inl ⟨hf.f5, Or.inl ⟨d, Ref.disputed _ hd ha.a1, 1990, hf.f4, by omega⟩⟩",
    "conclusion": {
     "src": "s15",
     "quote": "위 채권이 원고가 위 분양대행사무를 종료한 1990. 5. 31.에 이미 확정되었다고 볼 수는 없다"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨⟨19921009, rfl, by decide⟩, rfl, rfl⟩, ⟨?_⟩⟩\nsimp [model, World.base]"
   }
  ]
 }

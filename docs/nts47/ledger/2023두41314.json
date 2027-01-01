@@ -508,27 +508,14 @@
    "court_conclusion": "lawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s67",
-     "quote": "일반과소신고가산세",
-     "prop": "w.kind = some .underReport"
-    },
-    {
      "name": "f2",
      "src": "s67",
-     "quote": "2011, 2012사업연도 및 원고 3 회사에 대한 2008사업연도부터 2012사업연도까지의 각 일반과소신고가산세",
-     "prop": "w.penaltyOnSameBase = some true"
+     "quote": "원고 2 회사에 대한 2011, 2012사업연도 및 원고 3 회사에 대한 2008사업연도부터 2012사업연도까지의 각 일반과소신고가산세",
+     "prop": "w.penaltyOnSameBase = some true",
+     "note": "이어서 부당과소신고가산세와 납부불성실가산세를 든다. 본세인 법인세의 같은 사업연도에 관한 것이다(s71, s84)"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s84",
-     "quote": "일련의 부정행위를 저질러 국가의 조세수입 감소를 초래하였을 뿐만 아니라 법인세 포탈의 목적도 있었으므로",
-     "prop": "w.baseFraud",
-     "note": "본세(별도 쟁점)에 관한 원심 판단, 수긍: s85"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "penaltyFollowsBasePeriod"
    ],
@@ -536,13 +523,17 @@
     "src": "s71",
     "quote": "각 가산세에 대해서도 마찬가지로 10년의 부과제척기간이 적용된다고 보아야 한다"
    },
-   "model": "kind := some .underReport\npenaltyOnSameBase := some true\nbaseFraud := True",
+   "model": "penaltyOnSameBase := some true",
    "status": "proved",
-   "goal": "PenaltyPeriodTen w",
-   "proof": "exact ⟨hf.f2, ha.a1⟩",
+   "goal": "PenaltyPeriodFollows w [.underReport, .unpaid]",
+   "proof": "intro k hk hb\nsimp at hk\nrcases hk with rfl | rfl <;> exact ⟨by simp, hf.f2, hb⟩",
    "same_case_doctrine": [
     "penaltyFollowsBasePeriod"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s71) 자체가 \"본세에 대해 10년의 부과제척기간이 적용된다면, 각 가산세에 대해서도 마찬가지\"라는 조건문이다. 본세에 부정행위가 있었는지는 s82~s85가 따로 판단했다."
+   }
   },
   {
    "id": "2023두41314-4",

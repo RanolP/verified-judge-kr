@@ -207,7 +207,10 @@
    "note": "처분이 위법하다는 결론은 공정거래법 제49조·제52조 위반에 따른 것으로 이 영역 밖이다.",
    "same_case_doctrine": [
     "fair_trade"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

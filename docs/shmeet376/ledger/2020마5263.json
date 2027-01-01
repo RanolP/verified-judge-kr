@@ -172,7 +172,6 @@
      "prop": "w.registeredHolding = some 21300"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "register_collateral"
    ],
@@ -183,7 +182,10 @@
     "register_collateral"
    ],
    "goal": "RegisterMinority w",
-   "proof": "exact ⟨21300, 30000, hf.f4, hf.f2, by decide, Or.inl (by decide)⟩"
+   "proof": "exact ⟨21300, 30000, hf.f4, hf.f2, by decide, Or.inl (by decide)⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2020마5263-2",

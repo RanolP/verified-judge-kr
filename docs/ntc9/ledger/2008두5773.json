@@ -264,20 +264,23 @@
      "name": "f3",
      "src": "s18",
      "quote": "피고가 이 사건 제1 부과처분 이전에 보낸 과세예고통지서에 과세표준과 세율, 세액 등이 기재되어 있어",
-     "prop": "(⟨.preNotice, [.base, .rate, .amount]⟩ : Doc) ∈ w.priorDocs"
+     "prop": ".priorDoc .preNotice [.base, .rate, .amount] ∈ w.cureFacts"
     }
    ],
    "status": "proved",
-   "goal": "PriorCured w .rate",
-   "proof": "exact ⟨_, hf.f3, Or.inl rfl, by simp⟩",
-   "model": "tax := some .local\nmissing := [.rate]\npriorDocs := [(⟨.preNotice, [.base, .rate, .amount]⟩ : Doc)]",
+   "goal": "(∀ i, Lacks w i → i = .rate) → ¬ Unlawful w",
+   "proof": "rintro h ⟨i, _, hl, hn⟩\nhave hi := h i hl\nsubst hi\nexact hn ⟨_, hf.f3, Or.inl rfl, by simp⟩",
+   "model": "tax := some .local\nmissing := [.rate]\ncureFacts := [.priorDoc .preNotice [.base, .rate, .amount]]",
    "doctrines_used": [
     "prior_doc_cure"
    ],
-   "note": "세율 누락의 치유만 말한다. 근거 법령의 총괄 기재(s14)는 따로 증명하지 않았다. 과세예고통지서는 제1 부과처분 전의 것이다.",
+   "note": "빠진 것이 세율뿐이면 위법하지 않다는 것까지 증명한다. 판결은 근거 법령의 총괄 기재도 판단했고(s14·s18), 과세예고통지서는 제1 부과처분 전의 것이라 제2 부과처분에는 다른 사정(s18의 감면 신청 등)을 함께 들었다. 그 부분은 남는다.",
    "same_case_doctrine": [
     "prior_doc_cure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 87누819-1 — hold-out(사후 검증)
 
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
-[s10] 원문: "위법하다고 판시한 것에"
+[s10] 원문: "이 사건 과세처분을 한 것은 위법하다고 판시한 것에"
 
 이 판결이 스스로 세운 법리로 증명함: formula_rejected
 -/
@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제55조 제1항" -/
   f1 : w.basis = .art55
-  /-- [s10] 원문: "곧바로 국세청 업무지시가 규정한 산식에 따라" -/
+  /-- [s10] 원문: "정상적인 거래로 인한 실제거래가격이나 적정거래가격에 의하지 아니하고 곧바로 국세청 업무지시가 규정한 산식에 따라" -/
   f2 : w.usedMethod = some .instructionFormula
 
 theorem holding (w : World) (hf : Findings w) : ValuationDefective w := by

@@ -186,17 +186,12 @@
      "note": "법원이 사용료를 국내 등록 특허분과 나머지로 나누었다. 이 쟁점이 다루는 것은 나머지(국내 미등록분)다."
     }
    ],
-   "assessments": [],
-   "goal": "UnregisteredPatentNotDomestic w",
-   "doctrines_used": [
-    "us_patent"
-   ],
-   "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "payeeUsLaw := true\npatentUnregisteredInKorea := true",
-   "same_case_doctrine": [
-    "us_patent"
-   ]
+   "doctrines_used": [],
+   "status": "unproved",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결의 법리(미국법인의 국내 미등록 특허권 대가는 한·미 조세조약상 국내원천소득이 될 수 없다)는 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 2016두42883 판결을 들어 변경했다. 변경된 법리로는 특허기술이 국내 제조·판매에 사실상 쓰인 대가인지에 따라 결론이 달라지는데 그 인정사실이 없다. 폐기된 법리로 결론을 끌어내지 않는다.",
+   "model": "payeeUsLaw := true\npatentUnregisteredInKorea := true"
   }
  ]
 }

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: pay_allocation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 2015. 3. 16.경 피고의 사내이사 및 대표이사로 취임하였고" -/
   f1 : w.office = some .director
@@ -35,19 +35,21 @@ structure Findings (w : World) : Prop where
   f3 : w.meetingPay = some .absent ∨ w.meetingPay = some .cap
   /-- [s24] 원문: "제3조에 따라 자신의 급여를 월 20,000,000원 및 월 25,000,000원으로 각 증액한 것" -/
   f5 : w.allocator = some .notBoard
+  /-- [s17] 원문: "매월 20,000,000원, 2019. 1.부터 2021. 4.까지는 매월 25,000,000원의 급여를 지급받았고" -/
+  f8 : w.paidAs = some .salary
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "원고가 각 정관, 임원급여지급규정 및 임원보수지급규정 제3조에 따라 자신의 급여를" -/
-  a1 : w.payForOffice
   /-- [s27] 원문: "피고는 소외인의 1인 회사라고 보기 어렵고" -/
   a2 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
-  refine ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inl hf.f2), ?_⟩, Or.inl ha.a2⟩
-  rcases hf.f3 with h | h
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.special ∨ PayBarred w := by
+  by_cases h : w.special
   · exact Or.inl h
-  · exact Or.inr (Or.inr ⟨h, hf.f5⟩)
+  · refine Or.inr ⟨⟨Or.inl hf.f1, Or.inr hf.f8⟩, ⟨Or.inr (Or.inl hf.f2), ?_⟩, Or.inl ⟨ha.a2, h⟩⟩
+    rcases hf.f3 with h3 | h3
+    · exact Or.inl h3
+    · exact Or.inr (Or.inr ⟨h3, hf.f5⟩)
 
 #assert_no_extra_axioms holding
 
@@ -58,11 +60,11 @@ def model : World :=
     charterPay := some .blanket
     soleShareholder := some false
     allocator := some .notBoard
-    payForOffice := True
+    paidAs := some .salary
     meetingPay := some .absent }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -79,7 +81,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: pay_allocation
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 2015. 3. 16.경 피고의 사내이사 및 대표이사로 취임하였고" -/
   f1 : w.office = some .director
@@ -89,19 +91,21 @@ structure Findings (w : World) : Prop where
   f4 : w.charterPay = some .cap
   /-- [s24] 원문: "제3조에 따라 자신의 급여를 월 20,000,000원 및 월 25,000,000원으로 각 증액한 것" -/
   f7 : w.allocator = some .notBoard
+  /-- [s17] 원문: "매월 20,000,000원, 2019. 1.부터 2021. 4.까지는 매월 25,000,000원의 급여를 지급받았고" -/
+  f8 : w.paidAs = some .salary
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "원고가 각 정관, 임원급여지급규정 및 임원보수지급규정 제3조에 따라 자신의 급여를" -/
-  a1 : w.payForOffice
   /-- [s27] 원문: "피고는 소외인의 1인 회사라고 보기 어렵고" -/
   a2 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PayBarred w := by
-  refine ⟨⟨Or.inl hf.f1, ha.a1⟩, ⟨Or.inr (Or.inr ⟨hf.f4, hf.f7⟩), ?_⟩, Or.inl ha.a2⟩
-  rcases hf.f3 with h | h
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.special ∨ PayBarred w := by
+  by_cases h : w.special
   · exact Or.inl h
-  · exact Or.inr (Or.inr ⟨h, hf.f7⟩)
+  · refine Or.inr ⟨⟨Or.inl hf.f1, Or.inr hf.f8⟩, ⟨Or.inr (Or.inr ⟨hf.f4, hf.f7⟩), ?_⟩, Or.inl ⟨ha.a2, h⟩⟩
+    rcases hf.f3 with h3 | h3
+    · exact Or.inl h3
+    · exact Or.inr (Or.inr ⟨h3, hf.f7⟩)
 
 #assert_no_extra_axioms holding
 
@@ -112,11 +116,11 @@ def model : World :=
     charterPay := some .cap
     soleShareholder := some false
     allocator := some .notBoard
-    payForOffice := True
+    paidAs := some .salary
     meetingPay := some .absent }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

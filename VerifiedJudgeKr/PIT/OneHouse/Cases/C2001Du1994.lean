@@ -30,16 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정되기 전의 것) 제15조 제3항" -/
   f2 : w.decreeBefore = some 14467
   /-- [s10] 원문: "원고는 이 사건 건물의 양도 당시 이 사건 건물 이외에도 강원 양양군 현남면 원포리 81 위의 목조함석 주택 39.67㎡(이하 '원포리 주택'이라 한다)를 아울러 소유하고 있었던 사실이 인정되어" -/
-  f3 : w.others = [{}]
+  f3 : ∃ o, o ∈ w.others ∧ o.kind = .house ∧ o.owner = .self ∧ ∀ t, w.transfer = some t → (∀ a, o.acquired = some a → a ≤ t) ∧ (∀ x, o.disposed = some x → t < x)
 
-theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_single
-  apply not_single_of_only w {}
-  · refine ⟨by simp [hf.f3], ?_, ?_⟩
-    · simp [Counts, InHousehold, IsHouse, Holding.heldAt]
-    · intro o' ho' _
-      simpa [hf.f3] using ho'
-  · simp [TempOk, SpecialOk, MarriageOk, MergeOk]
+theorem holding (w : World) (hf : Findings w) : ¬ TwoHouseExcused w → ¬ OneHouse w := by
+  intro hx
+  obtain ⟨o, ho, hk, hw, hh⟩ := hf.f3
+  exact not_oneHouse_of_other w ho ⟨Or.inl hw, by simp [IsHouse, hk], fun t ht => heldAt_of (hh t ht).1 (hh t ht).2⟩ hx
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +47,7 @@ def model : World :=
     others := [{}] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ⟨{}, ?_, rfl, rfl, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

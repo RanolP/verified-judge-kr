@@ -233,37 +233,27 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "일본 기업의 반인도적인 불법행위를 전제로 하는 강제동원 피해자의 일본 기업에 대한 위자료청구권",
-     "prop": "w.basis = .tort",
-     "note": "원심의 전제. 대법원이 s16에서 그 판단에 잘못이 없다고 했다."
-    },
-    {
-     "name": "f3",
-     "src": "s15",
      "quote": "강제동원 피해자의 일본 기업에 대한 위자료청구권",
-     "prop": "w.debtor = .privateParty",
-     "note": "채무자가 일본 기업(국가·지방자치단체가 아님)이라는 구절. 원심의 전제. 대법원이 s16에서 그 판단에 잘못이 없다고 했다."
+     "prop": "w.forcedLabor = true",
+     "note": "원심의 전제이고 대법원이 그 판단에 잘못이 없다고 했다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s30",
-     "quote": "망인들에게는 2018년 전원합의체 판결이 선고될 때까지는 객관적으로 권리를 사실상 행사할 수 없는 장애사유가 있었다고 봄이 상당하다",
-     "prop": "w.barLiftedOn 20181030",
-     "note": "'2018년 전원합의체 판결'의 선고일 2018. 10. 30.은 s27에 적혀 있다(\"2018. 10. 30. 전원합의체 판결(이하 ‘2018년 전원합의체 판결’\"). 소 제기 뒤까지 장애가 이어졌다고 본 사안이라 Rules.lean의 barLiftedOn 설명대로 장애가 해소된 것으로 본 날을 적었다."
-    }
-   ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
-    "reasonable_period"
+    "reasonable_period",
+    "forced_labor_bar"
    ],
    "status": "proved",
    "note": "옛 값(unlawful)과 같다. 강제동원 일시(불법행위를 한 날)와 시효기간 경과 여부는 판결문에 없고 이 쟁점의 목표도 아니다. 재항변(객관적 장애사유에 따른 항변 배척)만 증명했다. 소 제기일이 장애 해소일보다 앞서므로 상당한 기간(6개월·3년) 조건은 날짜 비교로 채워진다.",
-   "proof": "refine Or.inr (Or.inr ⟨20181030, 20130311, Or.inl ha.a1, hf.f1, ?_⟩)\nexact .within6 (by decide) (by decide)",
-   "model": "claimDate := some 20130311\nbarLiftedOn := fun d => d = 20181030",
-   "same_case_doctrine": []
+   "proof": "refine Or.inr (Or.inr ⟨20181030, 20130311, relief_of_ruled (.forcedLabor hf.f2 rfl), hf.f1, ?_⟩)\nexact .within6 (by decide) (by decide)",
+   "model": "claimDate := some 20130311\nforcedLabor := true",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -1662,7 +1662,7 @@
    "unproved_reason": "특수관계(Related)를 끌어낼 사실이 없다. 판결문은 엠비씨아카데미를 '원고의 자회사'라고만 하고 출자비율을 적지 않았고, 특수관계를 판단한 구절도 없다(s22의 '부당행위계산 부인 대상에 해당한다고 보고'는 피고의 평가). 유형 해당(감정가액 시가 대비 무상 제공)과 경제적 합리성 결여만 부분 증명했다. 원심(2016누75946)과 제1심(2015구합78571)의 인정사실도 엠비씨아카데미를 \"원고의 자회사\"라고만 적고(a41, b49) 출자비율이나 임원 관계를 적지 않았다(지분 100%라는 b117은 다른 회사인 엠비씨프로덕션에 관한 것). 그래서 하급심 문장으로도 특수관계를 끌어낼 수 없어 그대로 미증명으로 둔다.",
    "partial": {
     "goal": "TypeMet w ∧ ¬ w.rational",
-    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨1583739000, .appraisal 1583739000 ha.a1 (by simp [AppraisalAllowed, hf.f5]) hf.f6, by simp [hf.f4], ?_⟩\nrefine Or.inr (Or.inr (Or.inr ?_))\nsimp [hf.f4]"
+    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl hf.f4)"
    },
    "model": "lawBefore := some 11128\ndecreeBefore := some 23589\nform := .lending\nprice := 0\nasset := .other\nappraisals := [1583739000]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· intro c h\n  simp [ComparableOk, model, World.base] at h\n· simp [model, World.base]",

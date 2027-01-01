@@ -24,29 +24,32 @@ namespace I1
 법원의 결론: 면세 대상이 아니다
 [s12] 원문: "부가가치세 면제 대상에 해당한다고 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: stateNameAccount
+이 판결이 스스로 세운 법리로 증명함: ownAccountByRevenue, stateNameAccount
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "자신의 명의와 계산으로 용역을 공급하는 것일 뿐" -/
-  a1 : w.account = some .own
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [제1심 서울행정법원 2009-06-04 선고 2008구합46231 · b9] 원문: "원고 산하 전국 26개 지방사무소가 각 국립공원 내에 주차장을 설치하여 사용료를 직접 징수하면서"
+  상급심에서 파기·배척되지 않음: 원심이 제1심 이유를 그대로 인용했고(a10) 징수 사실은 상고이유로 다투지 않았다. 다툼은 그것이 국가의 공급인지였다(s12). -/
+  f1 : w.collectsFeesItself = true
+  /-- [제1심 서울행정법원 2009-06-04 선고 2008구합46231 · b25] 원문: "그에 따른 수익이 전액 원고에게 귀속되고"
+  상급심이 수긍함: [s13] "같은 취지의 원심판단은 정당하고" -/
+  f2 : w.keepsAllRevenue = true
 
-theorem holding (w : World) (ha : Assessments w) : ¬ GovernmentSupply w := by
+theorem holding (w : World) (hf : Findings w) : ¬ GovernmentSupply w := by
   intro hg
-  have h := ha.a1
-  rw [hg.1] at h
-  cases h
+  exact hg.2.1 ⟨hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    account := some .own }
+    collectsFeesItself := true
+    keepsAllRevenue := true }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

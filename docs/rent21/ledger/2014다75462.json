@@ -172,7 +172,11 @@
    ],
    "goal": "¬ HomelessTrack w",
    "proof": "exact not_track_of_owned w (L := .act2008) (by simp [Governs, basisLaw, hf.f2]) (by decide) hf.f1",
-   "note": "적용 법은 다투어지지 않았다. 다툰 점은 배우자의 소유가 임차인의 무주택 요건에 미치는지다. 필드 ownedAtConv가 세대원의 소유를 함께 보는 것이 이 판결의 법리다."
+   "note": "적용 법은 다투어지지 않았다. 다툰 점은 배우자의 소유가 임차인의 무주택 요건에 미치는지다. 필드 ownedAtConv가 세대원의 소유를 함께 보는 것이 이 판결의 법리다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18은 제21조 제1항 제1호, 제4호에 따른 우선 분양전환 대상자가 될 수 없다고만 했다. 이 목표는 제1호부터 제4호까지를 모두 부정한다."
+   }
   },
   {
    "id": "2014다75462-2",
@@ -216,8 +220,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "다툰 점은 멸실시킨 주택이 구 주택공급규칙 제6조 제3항 제7호(소유하지 않은 것으로 보는 경우)에 해당하는지인데 규칙에 그 예외가 없다. 또 원고 5가 선착순 입주자가 아니라는 것은 다툰 점(75462-2)이어서 전제로 받으면 순환이라 제4호 경로를 닫지 못한다. 입주 당시 소유 사실로 제1호·제2호에 들지 않음만 부분 증명했다.",
    "partial": {
-    "goal": "¬ Continuous w ∧ ¬ Disposed w",
-    "proof": "constructor\n· intro h\n  have := h.2.1\n  simp [hf.f1] at this\n· intro h\n  have := h.2.1\n  simp [hf.f1] at this"
+    "goal": "¬ w.vacatedExcused → ¬ Continuous w ∧ ¬ Disposed w",
+    "proof": "intro e\nconstructor\n· intro h\n  rcases h.2.1 with k | ⟨-, k⟩\n  · simp [hf.f1] at k\n  · exact e k\n· intro h\n  have := h.2.1\n  simp [hf.f1] at this"
    },
    "model": "ownedAtStart := some true",
    "same_case_doctrine": []

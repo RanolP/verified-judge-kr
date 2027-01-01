@@ -110,7 +110,11 @@
    "proof": "simp [IncidentalExempt, Incidental, hf.f1]",
    "same_case_doctrine": [
     "incidentalOwnMain"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "쟁점은 법 제12조 제3항의 부수 재화로서 면세되는 범위이고(s7), s8의 결론은 '따라서'로 이어져 밀기울의 부수생산물 면세가 전매 단계까지 미치지 않는다는 것뿐이다(s10도 '면세대상 부수재화의 범위'만 든다)"
+   }
   }
  ]
 }

@@ -37,6 +37,8 @@ structure World where
   aimGoodwill : Prop := False
   /-- [평가] 지출 목적이 구매의욕을 자극하여 판매를 촉진하는 데(이미지 개선 포함) 있다. -/
   aimPromotion : Prop := False
+  /-- 고객에게 선물(사은품)을 준다고 신문광고·안내문으로 미리 널리 알리고 그대로 주었다. -/
+  giftAdvertised : Bool := false
   /-- 일의 실적에 따라 주기로 미리 약정하고 그 실적에 따라 지급했다. -/
   paidByAgreedPerformance : Bool := false
   -- 접대비 한도
@@ -58,16 +60,19 @@ structure World where
   gratuitous : Bool := false
   /-- 직접 받은 상대방이 국가 또는 지방자치단체다. -/
   recipientIsGov : Option Bool := none
+  /-- 받은 국가·지방자치단체가 그 금품을 예산이나 재무회계 규정에 따라 스스로 관리·집행했다. -/
+  managedByGov : Bool := false
   /-- 받은 자가 그 금품을 다시 국가·지방자치단체에 넘겼다(`some false`: 스스로 썼다). -/
   sameAssetRelayed : Option Bool := none
   /-- 사업의 승인·면허에 붙은 조건에 따라 국가·지방자치단체에 기부채납했다. -/
   contributionAsApprovalCondition : Bool := false
-  /-- [평가] 그 기부채납이 주택건설사업의 분양토지 이용편의에 제공할 도로다. -/
-  roadForSoldLots : Prop := False
+  /-- 기부채납한 것이 그 사업을 하면서 만든 시설이나 그 사업지의 토지다. -/
+  contributedFromProject : Bool := false
   /-- 용역을 제공받고 그 대가로 지급했다. -/
   paidForServices : Bool := false
-  /-- [평가] 그 대가를 포함한 총비용이 다른 거래보다 현저히 높지 않다. -/
-  priceNotExcessive : Prop := False
+  /-- 그 용역 거래에 든 총비용과, 다른 사람이 같은 용역 거래에 든 총비용(누구나 내는 기본 요금을 100으로 둔 값). -/
+  serviceCost : Option Nat := none
+  serviceCostNormal : Option Nat := none
   -- 저가양도·고가매입
   /-- 자산을 양도한 가액, 그 정상가액의 아래 끝(원의 10분의 1 단위). -/
   salePrice : Option Nat := none
@@ -109,15 +114,19 @@ def IsEntertainment (w : World) : Prop := w.toBusinessContacts = true ∧ w.aimG
 
 /-- 접대비에 해당하지 않는 근거. -/
 inductive NotEntertainment (w : World) : Prop
-  /-- [법리] 상대방이 불특정 다수인이고 목적이 구매의욕 자극이면 광고선전비다. -/
+  /-- [법리 advertising] 상대방이 불특정 다수인이고 목적이 구매의욕 자극이면 광고선전비다(88누933, 2000두2990). -/
   | advertising : w.toPublicAtLarge = true → w.aimPromotion → NotEntertainment w
-  /-- [법리] 접대비는 무상으로 지출한 것이다. 실적에 따른 약정 대가는 접대비가 아니다. -/
+  /-- [법리 advertised_gift] 불특정 고객에게 선물을 준다고 미리 홍보하고 그대로 주었으면 그 목적은 구매의욕을 자극하여 판매를 촉진하는
+  데 있어 광고선전비다(2000두2990). -/
+  | advertisedGift : w.toPublicAtLarge = true → w.giftAdvertised = true → NotEntertainment w
+  /-- [법리 performance_pay] 판매·알선 실적에 따라 주기로 미리 약정하고 그 약정대로 지급한 수수료는 판매와 관련된 부대비용이지 접대비가
+  아니다(92누8293, 91누9473. 접대비는 무상으로 지출한 것이다: 97누14194). 약정을 넘겨 임의로 준 것에는 쓰지 않는다. -/
   | performancePay : w.paidByAgreedPerformance = true → NotEntertainment w
 
 /-- 시행령의 비목별 한도를 넘었다는 이유의 손금불산입이 위법하다(구 법 제18조의2 제1항, 구 시행령 제44조의2). -/
 inductive SublimitDisallowanceUnlawful (w : World) : Prop
-  /-- [법리] 법률은 접대비와 유사한 금액의 합계에만 한도를 둔다. 합계가 그 한도 안이면, 위임 없는 시행령의
-  비목별 한도로는 부인하지 못한다. -/
+  /-- [법리 sublimit_void] 법률은 접대비와 유사한 금액의 합계에만 한도를 둔다. 합계가 그 한도 안이면, 위임 없는 시행령의
+  비목별 한도로는 부인하지 못한다(79누403, 82누361). -/
   | withinStatutory (t l : Nat) : w.disallowedUnderDecreeSublimit = true → w.entertainmentTotal = some t →
       w.statutoryLimit = some l → t ≤ l → SublimitDisallowanceUnlawful w
 
@@ -142,10 +151,10 @@ def LimitBaseRight (w : World) : Prop :=
 
 /-- 접대비 한도의 기준이 되는 '유가증권매각대금'에 든다(법 제25조 제1항 제2호, 구 시행령 제40조 제1항). -/
 inductive InRevenueBase (w : World) : Prop
-  /-- [법리] 매매수익을 목적으로 하지 않은 매매(당일 같은 가격 매각)의 대금도 든다. -/
+  /-- [법리 same_day_sale] 매매수익을 목적으로 하지 않은 매매(당일 같은 가격 매각)의 대금도 든다. -/
   | sameDaySale : w.securitiesSale = true → w.sameDaySamePrice = true → InRevenueBase w
 
-/-- [법리] 유가증권지수 선물거래의 대금은 '유가증권매각대금'이 아니다. -/
+/-- [법리 index_futures] 유가증권지수 선물거래의 대금은 '유가증권매각대금'이 아니다(2005두8924). -/
 def OutsideRevenueBase (w : World) : Prop := w.indexFutures = true
 
 /-- 의제기부금에 해당하는 근거(구 법인세법 시행령 제40조 제1항 제2호, 시행령 제35조 제2호).
@@ -158,11 +167,15 @@ inductive IsDonation (w : World) : Prop
 
 /-- 기부금(의제기부금 포함)이 아닌 근거. -/
 inductive NotDonation (w : World) : Prop
-  /-- [법리] 주택건설사업 승인조건에 따라 분양토지 이용편의를 위한 도로를 기부채납한 비용은 수익에 직접 관련된
-  필요경비다(2001두1918). 다른 사업의 인가·면허 조건에는 넓혀 쓰지 않는다. -/
-  | approvalCondition : w.contributionAsApprovalCondition = true → w.roadForSoldLots → NotDonation w
-  /-- 용역의 대가는 무상 지출이 아니고, 현저히 비싸지 않으면 고가매입도 아니다(구 시행령 제40조 제1항). -/
-  | services : w.paidForServices = true → w.priceNotExcessive → NotDonation w
+  /-- 기부금은 "사업과 직접 관계없이 무상으로 지출하는" 것이다(구 시행령 제40조 제1항 제1호).
+  [법리 approval_condition] 사업의 승인·면허에 붙은 조건에 따라 그 사업으로 만든 시설이나 그 사업지의 토지를 국가·지방자치단체에 기부채납한
+  비용은 그 사업과 직접 관련된 비용이어서 기부금이 아니다(87누108, 2001두1918, 94누4530). 사업지 밖의 재산을 준 경우는 말하지 않는다. -/
+  | approvalCondition : w.contributionAsApprovalCondition = true → w.contributedFromProject = true → NotDonation w
+  /-- 용역의 대가는 무상 지출이 아니고(구 시행령 제40조 제1항 제1호), 값이 정상가액(시가의 130%까지)을 넘지 않으면 제2호의 고가매입에
+  견줄 것도 아니다. [법리 service_total_cost] 자산 매입에 관한 제2호를 용역에도 대 보되, 수수료만이 아니라 그 거래에 든 총비용을 다른
+  거래의 총비용과 견준다(87누245). -/
+  | services (p m : Nat) : w.paidForServices = true → w.serviceCost = some p → w.serviceCostNormal = some m →
+      p * 100 ≤ m * 130 → NotDonation w
   /-- 매입가액이 시가의 130% 이하면 고가매입이 아니다(같은 호).
   [법리] 정상적인 매매실례가 있으면 그 가액이 시가다. -/
   | withinNormal (p m : Nat) : w.purchasePrice = some p → w.comparablePrice = some m → w.comparableNormal →
@@ -170,7 +183,7 @@ inductive NotDonation (w : World) : Prop
 
 /-- 지정기부금이다(구 법 제18조 제1항, 구 시행령 제42조). 한도를 넘었는지는 말하지 않는다. -/
 inductive IsDesignated (w : World) : Prop
-  /-- [법리] 생명보험업 법인이 재평가적립금 가운데 과거 계약자의 몫이라 하여 공익사업출연기금으로 계리한 자산의 운용수익을
+  /-- [법리 insurer_fund_donation] 생명보험업 법인이 재평가적립금 가운데 과거 계약자의 몫이라 하여 공익사업출연기금으로 계리한 자산의 운용수익을
   공익사업에 출연한 것은 보험계약자에 대한 배당이나 그 이자도, 신탁재산의 지급도, 보험료의 대가도, 법률상 강제된 출연도 아니고,
   업무와 관련 없이 무상으로 지급한 것이다(96누10119 s11). 시행령 제42조 제1호: 받은 자가 사회복지법인이면 지정기부금이다.
   계약자에게 실제로 배당한 것(손금 산입이 원칙)에는 쓰지 않는다. -/
@@ -178,15 +191,18 @@ inductive IsDesignated (w : World) : Prop
       w.recipientWelfareCorp = true → IsDesignated w
 
 /-- 법정기부금(국가·지방자치단체에 무상 기증)이다(구 법 제18조 제2항·제3항 제1호, 법 제24조 제2항).
+[법리 gov_recipient_is_donee] 기증의 상대방이 국가·지방자치단체이고 받은 쪽이 공금으로 관리·집행했으면, 그 뒤 다른 단체에 넘겨 기증 목적에
+쓰게 했어도 달라지지 않는다(85누379). 국가기관을 명목상 거치기만 한 경우(90누5504)를 넣지 않으려고 `managedByGov`를 요구한다.
 1999년부터의 기부금품법 접수 단서는 담지 않는다. -/
-def IsStatutory (w : World) : Prop := w.recipientIsGov = some true ∧ w.gratuitous = true
+def IsStatutory (w : World) : Prop := w.recipientIsGov = some true ∧ w.gratuitous = true ∧ w.managedByGov = true
 
 /-- 국가·지방자치단체 기증의 법정기부금이 아닌 근거. -/
 inductive NotStatutory (w : World) : Prop
-  /-- 받은 자가 국가·지방자치단체가 아니고 그 금품을 다시 넘기지도 않았다(구 시행령 제41조의2 제1항). -/
+  /-- 받은 자가 국가·지방자치단체가 아니고 그 금품을 다시 넘기지도 않았다. 구 법 제18조 제2항 제1호는 국가·지방자치단체에 기증한 것만
+  들고, 구 시행령 제41조의2 제1항은 받은 자가 지체 없이 다시 국가·지방자치단체에 기증한 금품만 더한다. -/
   | notRelayed : w.recipientIsGov = some false → w.sameAssetRelayed = some false → NotStatutory w
-  /-- [법리] 주택건설사업 승인조건의 분양토지 도로 기부채납은 '무상 기증'이 아니다(2001두1918). -/
-  | approvalCondition : w.contributionAsApprovalCondition = true → w.roadForSoldLots → NotStatutory w
+  /-- [법리 approval_condition] 사업의 승인·면허 조건에 따라 그 사업으로 만든 시설·토지를 기부채납한 것은 '무상 기증'이 아니다(2001두1918). -/
+  | approvalCondition : w.contributionAsApprovalCondition = true → w.contributedFromProject = true → NotStatutory w
 
 /-! ## 새 규칙의 반례 시험 -/
 
@@ -200,6 +216,25 @@ example : ¬ LimitBaseRight { limitYears := [2012], limitAddBack := some [.statu
   rintro ⟨_, _, l, h, ha⟩
   simp at h; subst h
   exact absurd ((ha .ownPurposeReserve).1 (by simp)) (by simp)
+
+/-- 국가기관을 거치기만 하고 공금으로 관리하지 않았으면 법정기부금이라고 하지 않는다(90누5504의 사안). -/
+example : ¬ IsStatutory { recipientIsGov := some true, gratuitous := true } := by simp [IsStatutory]
+
+/-- 총비용이 다른 거래의 131%면 이 규칙으로는 기부금이 아니라고 하지 않는다. -/
+example : ¬ NotDonation { paidForServices := true, serviceCost := some 131, serviceCostNormal := some 100 } := by
+  intro h
+  cases h with
+  | approvalCondition h1 _ => simp at h1
+  | services p m _ h2 h3 h4 => simp at h2 h3; omega
+  | withinNormal p m h1 _ _ _ => simp at h1
+
+/-- 사업의 조건에 따른 것이어도 사업지 밖의 재산이면 말하지 않는다. -/
+example : ¬ NotDonation { contributionAsApprovalCondition := true } := by
+  intro h
+  cases h with
+  | approvalCondition _ h2 => simp at h2
+  | services p m h1 _ _ _ => simp at h1
+  | withinNormal p m h1 _ _ _ => simp at h1
 
 /-- 받은 자가 사회복지법인이라는 인정이 없으면 지정기부금이라고 하지 않는다. -/
 example : ¬ IsDesignated { policyholderFundIncome := true, paidForPublicWork := true } := by

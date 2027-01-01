@@ -352,7 +352,10 @@
    "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])",
    "same_case_doctrine": [
     "date_needed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "83도340-2",
@@ -401,7 +404,10 @@
     "place_not_needed"
    ],
    "goal": "NoPlaceInScope w",
-   "proof": "exact ⟨hf.f3, hf.f4, Or.inl hf.f2⟩"
+   "proof": "exact ⟨hf.f3, hf.f4, Or.inl hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

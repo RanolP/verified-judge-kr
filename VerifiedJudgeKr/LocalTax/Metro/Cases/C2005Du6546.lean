@@ -42,16 +42,16 @@ structure Findings (w : World) : Prop where
   /-- [s24] 원문: "서울 양천구 신정동 소재 이 사건 건물을 취득하고, 주택건축을 위한 부지로 같은 구 목동 소재 이 사건 대지를 취득하였을" -/
   f7 : w.propPlace = some .seoul
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "서울지점이 사업자등록을 마쳤다고 볼 증거가 없다는 이유로 서울지점이 ‘지점의 설치 이후의 부동산등기’에 있어서의 지점에 해당하지 아니하고" -/
-  a1 : ¬ BranchOk w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.regExcused → ¬ Heavy w := by
+  intro hx
   apply not_heavy_of_not_trigger w hf.f2
   simp only [TriggerMet, hf.f4]
-  intro ⟨_, hb, _⟩
-  exact ha.a1 hb
+  intro ⟨_, ⟨_, hb⟩, _⟩
+  rcases hb with h | h | h
+  · rw [hf.f5] at h
+    cases h
+  · exact hx h
+  · exact absurd (h.2 _ hf.f6) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -64,8 +64,8 @@ def model : World :=
     eventDate := some 19990105
     propPlace := some .seoul }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨fun h => h.1⟩⟩
+theorem consistent : Findings model := by
+  constructor <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -78,6 +78,8 @@ namespace I2
 
 법원의 결론: 중과하지 않는다
 [s16] 원문: "원심의 사실인정과 판단은 정당하고"
+
+**미증명** (circular): 다툰 점(본점이 실질적으로 서울로 옮겨 왔는가)에 대한 판단을 그대로 전제로 받아야만 전입에 따른 중과가 아니라는 결론이 나온다. 종전 본점 사무실을 계속 임차해 사업장으로 썼다는 사실(s16)만으로 전입이 아니라고 하는 법리는 없다. 2006두2503은 종전 본점에 총무부와 직원 21명이 남아 있어도 실질적 전입이라고 했고, 98두11786의 폐쇄 요건은 지점 설치가 형식일 뿐인 본점 이전에 관한 것이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -90,24 +92,13 @@ structure Findings (w : World) : Prop where
   f3 : w.tax = .registration
   /-- [s16] 원문: "원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고" -/
   f4 : w.eventKind = .relocation
-  /-- [s16] 원문: "원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다" -/
+  /-- [s16] 원문: "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고" -/
   f5 : w.moved = some false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "업무의 상당 부분이 서울지점에서 수행되었을 것으로 보인다는 사정만으로는 원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다" -/
   a1 : ¬ w.deFactoMove
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
-  apply not_heavy_of_not_trigger w hf.f2
-  simp only [TriggerMet, hf.f4]
-  intro ⟨_, hm⟩
-  rcases hm with hm | hm
-  · rw [hf.f5] at hm
-    cases hm
-  · exact ha.a1 hm
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -158,12 +149,12 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "이 사건 건물 및 대지의 등기와 원고의 본점 전입 사이에 관련성이 있다고 볼 수는 없다" -/
-  a1 : ¬ w.related
+  a1 : ¬ Related w
   /-- [s24] 원문: "그 이후 원고의 본점 또한 이 사건 건물이나 대지가 아닌 서울 영등포구 여의도동 44-27 소재 건물로 전입한 사실" -/
   a2 : BeforeEvent w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Within5y w ∧ ¬ (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ w.related) := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Within5y w ∧ ¬ (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ Related w) := by
   refine ⟨?_, fun h => ha.a1 h.2.2.2⟩
   intro ⟨e, a, he, hq, h1, _⟩
   obtain ⟨e2, a2, he2, hq2, h2⟩ := ha.a2

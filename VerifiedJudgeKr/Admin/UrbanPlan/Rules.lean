@@ -163,11 +163,13 @@ structure World where
   selfExecuting : Option Bool
   /-- 시행자 지정(변경지정 포함)을 받았는지. -/
   designated : Option Bool
-  /-- 지정 처분 당시 사업 대상 토지(국공유지 제외) 면적 가운데 신청인이 소유한 비율(분자, 분모).
-  [법리] 소유는 민법상 소유권 취득을 기준으로 한다(2016두35120). -/
-  ownShare : Option (Nat × Nat)
+  /-- 시행자 지정 결정의 내용을 외부에 맨 먼저 내보인 날(처분의 통지, 행정청 인터넷 홈페이지 게재, 공보 고시 가운데 앞선 것). -/
+  displayedOn : Option Date
+  /-- 그날 현재 사업 대상 토지(국공유지 제외) 면적 가운데 신청인이 소유한 비율(분자, 분모).
+  [법리 ownership_civil] 소유는 민법상 소유권 취득을 기준으로 한다(2016두35120). 사실상 소유하거나 넘겨받기로 한 토지는 넣지 않는다. -/
+  ownShare : Date → Option (Nat × Nat)
   /-- 지정 처분 당시 (동의한 토지 소유자 수, 토지 소유자 총수).
-  [법리] 처분 시를 기준으로 공유자는 각각 한 사람으로 센다(2013두7025). -/
+  [법리 consent_count] 처분 시를 기준으로 공유자는 각각 한 사람으로 센다(2013두7025). -/
   consent : Option (Nat × Nat)
   -- 실시계획
   /-- 실시계획 인가가 필요 없는 시행자(국토교통부장관, 시ㆍ도지사, 대도시 시장)가 작성했는지. -/
@@ -335,7 +337,8 @@ def YearsPassed (d : Date) (n : Nat) (t : Date) : Prop := addYears d n < t
 /-- 고시일이 `d`인 시설결정의 실효일이 `t`이거나 그 전이다(사업이 시행되지 않았을 때).
 * 2000. 7. 2. 이후 고시: 고시일부터 20년이 되는 날의 다음 날.
 * 2000. 7. 1. 이전 고시: 기산일이 2000. 7. 1.이다(법률 제6655호 부칙 제16조 제1항 제1호).
-  기산일 당일을 넣어 20년이 되는 날은 2020. 6. 30., 실효일은 2020. 7. 1.로 본다. -/
+  기산일은 세기 시작하는 날이므로 당일을 넣어 20년이 되는 날은 2020. 6. 30., 실효일(제48조 제1항: 20년이 되는 날의 다음 날)은
+  2020. 7. 1.로 본다(2025누3738 s45, 2022두46312 s18). -/
 def LapseDue (d t : Date) : Prop :=
   (d ≤ 20000701 ∧ 20200701 ≤ t) ∨ (20000701 < d ∧ YearsPassed d 20 t)
 
@@ -410,10 +413,14 @@ def BuildAfterRefusal (w : World) : Prop :=
 
 /-! ## 민간 시행자 지정: 국토계획법 제86조 제5항·제7항, 시행령 제96조 제2항 -/
 
-/-- 소유 비율이 3분의 2 이상이다. -/
-def ShareOk (w : World) : Prop := ∃ a b, w.ownShare = some (a, b) ∧ 0 < b ∧ 2 * b ≤ 3 * a
-/-- 소유 비율이 3분의 2에 못 미친다. -/
-def ShareShort (w : World) : Prop := ∃ a b, w.ownShare = some (a, b) ∧ 3 * a < 2 * b
+/-- 지정 처분 당시 소유 비율이 3분의 2 이상이다(시행령 제96조 제2항).
+[법리 judged_at_display, 2016두35120 s14·s18·s22~s24] 지정 처분은 고시가 아니라 행정의사가 공식적인 방법으로 외부에 표시된 때 성립하고,
+행정청 인터넷 홈페이지에 게재하는 것도 그 방법이다. 소유 요건은 성립한 날을 기준으로 본다. -/
+def ShareOk (w : World) : Prop :=
+  ∃ d a b, w.displayedOn = some d ∧ w.ownShare d = some (a, b) ∧ 0 < b ∧ 2 * b ≤ 3 * a
+/-- 지정 처분 당시 소유 비율이 3분의 2에 못 미친다(시행령 제96조 제2항). 기준일은 `ShareOk`와 같다([법리 judged_at_display, 2016두35120]). -/
+def ShareShort (w : World) : Prop :=
+  ∃ d a b, w.displayedOn = some d ∧ w.ownShare d = some (a, b) ∧ 3 * a < 2 * b
 /-- 동의자가 토지 소유자 총수의 2분의 1 이상이다. -/
 def ConsentOk (w : World) : Prop := ∃ a b, w.consent = some (a, b) ∧ 0 < b ∧ b ≤ 2 * a
 /-- 동의자가 토지 소유자 총수의 2분의 1에 못 미친다. -/
@@ -436,7 +443,7 @@ def RatioNotRequired (w : World) : Prop :=
 def DesignationReqMet (w : World) : Prop :=
   w.law = some .land ∧ (RatioExempt w ∨ (ShareOk w ∧ ConsentOk w))
 
-/-- 민간인데 소유 또는 동의 요건을 갖추지 못했다. 둘 가운데 하나만 못 갖춰도 흠이다. -/
+/-- 민간인데 소유 또는 동의 요건(시행령 제96조 제2항)을 갖추지 못했다. 둘 가운데 하나만 못 갖춰도 흠이다. -/
 def DesignationDefect (w : World) : Prop :=
   w.law = some .land ∧ w.applicant = some .priv ∧ (ShareShort w ∨ ConsentShort w)
 
@@ -453,7 +460,7 @@ def DesignationVoid (w : World) : Prop :=
 def Implementer (w : World) : Prop :=
   w.selfExecuting = some true ∨ (w.designated = some true ∧ ¬ DesignationVoid w)
 
-/-- 스스로 시행하는 행정청이거나 지정을 받았다. 지정이 당연무효인지는 묻지 않는다(약한 목표). -/
+/-- 스스로 시행하는 행정청이거나 지정을 받았다(제86조 제1항~제5항). 지정이 당연무효인지는 묻지 않는다(약한 목표). -/
 def Designated (w : World) : Prop := w.selfExecuting = some true ∨ w.designated = some true
 
 /-- 내세운 근거로 시행자 지위가 선다.
@@ -495,9 +502,9 @@ def UnlawfulUnlessSpecial (w : World) : Prop := ¬ w.golfSpecial → PlanUnlawfu
 def SportsClauseApplies (w : World) : Prop :=
   w.law = some .land ∧ w.facility = some .sports ∧ ∃ n, w.lawBefore = some n ∧ n ≤ 10599
 
-/-- 도로 신설을 이유로 한 환경영향평가의 대상이 아니다(옛 환경ㆍ교통ㆍ재해 등에 관한 영향평가법 시행령 별표 1 제1호 (마)목:
-국토계획법에 따른 4㎞ 이상의 도로 신설. 비고 제1호: 규모는 인가를 받으려는 사업의 규모).
-[법리] 시설결정의 도로를 나누어 시행해도 인가받는 실시계획의 길이로 정한다(2007두19317 s24~s26).
+/-- 도로 신설을 이유로 한 환경영향평가의 대상이 아니다(옛 환경ㆍ교통ㆍ재해 등에 관한 영향평가법 시행령 제2조 제3항과 별표 1
+제1호 (마)목: 국토계획법에 따른 4㎞ 이상의 도로 신설. 비고 제1호: 규모는 "인가ㆍ허가ㆍ승인 등을 받고자 하는 사업의 규모").
+[법리 eia_by_plan_scale] 시설결정의 도로를 나누어 시행해도 이번에 인가받는 실시계획의 길이로 정한다(2007두19317 s24~s26).
 비고 제4호에 따라 규모를 합칠 다른 사업이 있으면 `planRoads`에 함께 적는다.
 대통령령 제19317호(2006. 2. 3.) 개정 전의 문언만 옮겼다. 다른 사업 유형이나 지역에 따른 대상 여부는 말하지 않는다. -/
 def RoadEiaNotDue (w : World) : Prop :=
@@ -649,8 +656,8 @@ theorem not_lapsed_of_not_due (w : World) {d t : Date} (hd : w.decidedOn = some 
 
 /-- 소유 요건을 갖춘 것과 못 갖춘 것은 함께 서지 않는다. -/
 theorem share_exclusive (w : World) : ¬ (ShareOk w ∧ ShareShort w) := by
-  rintro ⟨⟨a, b, h1, _, h2⟩, ⟨a', b', h3, h4⟩⟩
-  rw [h1] at h3; cases h3; omega
+  rintro ⟨⟨d, a, b, hd, h1, _, h2⟩, ⟨d', a', b', hd', h3, h4⟩⟩
+  rw [hd] at hd'; cases hd'; rw [h1] at h3; cases h3; omega
 
 /-- 동의 요건도 같다. -/
 theorem consent_exclusive (w : World) : ¬ (ConsentOk w ∧ ConsentShort w) := by
@@ -700,7 +707,8 @@ def World.base : World where
   applicant := none
   selfExecuting := none
   designated := none
-  ownShare := none
+  displayedOn := none
+  ownShare := fun _ => none
   consent := none
   approvalExempt := none
   planApproved := none
@@ -777,8 +785,13 @@ example : LapseDue 20000702 20200703 := by simp [LapseDue, YearsPassed, addYears
 example : ¬ YearsPassed 20040229 10 20140228 := by simp [YearsPassed, addYears]
 example : YearsPassed 20040229 10 20140301 := by simp [YearsPassed, addYears]
 /- 비율의 경계: 꼭 3분의 2와 꼭 2분의 1은 요건을 갖춘다. -/
-example : ShareOk { World.base with ownShare := some (2, 3) } := ⟨2, 3, rfl, by decide, by decide⟩
-example : ShareShort { World.base with ownShare := some (6666, 10000) } := ⟨6666, 10000, rfl, by decide⟩
+example : ShareOk { World.base with displayedOn := some 20100101, ownShare := fun _ => some (2, 3) } :=
+  ⟨_, 2, 3, rfl, rfl, by decide, by decide⟩
+example : ShareShort { World.base with displayedOn := some 20100101, ownShare := fun _ => some (6666, 10000) } :=
+  ⟨_, 6666, 10000, rfl, rfl, by decide⟩
+/- 외부에 표시한 날 모자랐으면 고시일에 채웠어도 흠이다. -/
+example : ShareShort { World.base with displayedOn := some 20121018, ownShare := fun d => if d < 20121025 then some (591, 1000) else some (725, 1000) } :=
+  ⟨_, 591, 1000, rfl, by decide, by decide⟩
 example : ConsentOk { World.base with consent := some (5, 10) } := ⟨5, 10, rfl, by decide, by decide⟩
 example : ConsentShort { World.base with consent := some (5, 11) } := ⟨5, 11, rfl, by decide⟩
 /- 반례: 사업이 시행됐는지 판결문에 없으면 실효도 불실효도 이 규칙에서 나오지 않는다. -/
@@ -813,8 +826,8 @@ example : ∃ w : World, w.byPlanProject = some false ∧ w.emergency = some fal
    rfl, rfl, by simp [PermitExempt]⟩
 /- 반례: 소유 비율만 알면 지정 요건 충족은 나오지 않는다. -/
 example : ∃ w : World, w.law = some .land ∧ w.applicant = some .priv ∧ ShareOk w ∧ ¬ DesignationReqMet w :=
-  ⟨{ World.base with law := some .land, applicant := some .priv, ownShare := some (3, 4) },
-   rfl, rfl, ⟨3, 4, rfl, by decide, by decide⟩, by simp [DesignationReqMet, RatioExempt, ConsentOk, World.base]⟩
+  ⟨{ World.base with law := some .land, applicant := some .priv, displayedOn := some 20100101, ownShare := fun _ => some (3, 4) },
+   rfl, rfl, ⟨_, 3, 4, rfl, rfl, by decide, by decide⟩, by simp [DesignationReqMet, RatioExempt, ConsentOk, World.base]⟩
 /- 재결신청 기한: 끝 날 당일 신청은 기간 안이고 다음 날은 늦다. -/
 example : AppliedInTime { World.base with periodEnd := some 19871220, appliedOn := some 19871220 } :=
   Or.inl ⟨_, _, rfl, rfl, by decide⟩

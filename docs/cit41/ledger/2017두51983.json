@@ -627,7 +627,8 @@
      "name": "a1",
      "src": "s17",
      "quote": "실질적으로 이 사건 토지에 대한 임대료의 일부를 후불로 지급받는 것에 해당한다고 보고",
-     "prop": "w.transferIsRent"
+     "prop": "w.transferIsRent",
+     "disputed": true
     }
    ],
    "conclusion": {
@@ -640,11 +641,17 @@
    "model": "method := .deferredRent\nofficeBasis := some .expiryValue\ntransferIsRent := True",
    "note": "법인세의 측정치만이다. 안분 비율·감정의 당부는 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1(원심의 판단 s17, s18에서 수긍)이다.",
    "doctrines_used": [
+    "deferred_rent_value",
     "no_implicit_pv"
    ],
    "same_case_doctrine": [
+    "deferred_rent_value",
     "no_implicit_pv"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s32은 만료 때의 시가 자체를 기간으로 안분해 익금에 넣어야 한다는 것, 곧 처분이 쓴 측정치가 맞다는 것뿐이다. 부과처분 전체의 적법은 정하지 않고 환송했다"
+   }
   },
   {
    "id": "2017두51983-3",

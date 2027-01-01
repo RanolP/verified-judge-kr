@@ -152,8 +152,8 @@
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "종래 기숙사 건물이 임대에 제공된 바 없는 이상",
+     "src": "s12",
+     "quote": "기숙사 건물은 이를 전혀 임대한 바 없음을 알 수 있다",
      "prop": "w.letKind = some .notProvided"
     }
    ],
@@ -172,7 +172,19 @@
    "doctrines_used": [
     "per_building"
    ],
-   "note": "기숙사 건물에 관한 쟁점이다. 원심의 전체 단위 판정은 파기되었다."
+   "note": "기숙사 건물에 관한 쟁점이다. 원심의 전체 단위 판정은 파기되었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "건물 기타 지상정착물을 임대한 경우로서 임대한 법인이 임대건물등의 연면적의 100분의 10이상을 직접 사용하지 아니하는 경우",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     }
+    ]
+   }
   },
   {
    "id": "98두2539-2",
@@ -214,10 +226,29 @@
    "status": "proved",
    "model": "letKind := some .paid\ndirectUseArea := some 0\ndebtOverTwiceEquity := some true\nlawBefore := some 4804",
    "same_case_doctrine": [],
-   "goal": "HeavyDebtLeaseOnly w",
-   "proof": "exact ⟨Or.inr ⟨4804, hf.f4, by decide, by decide⟩, hf.f3, Or.inl hf.f1, 0, hf.f2, Or.inl rfl⟩",
+   "goal": "w.leaseMain ≠ some true → HeavyDebtLeaseOnly w",
+   "proof": "intro hm\nexact ⟨Or.inr ⟨4804, hf.f4, by decide, by decide⟩, hf.f3, Or.inl hf.f1, ⟨0, hf.f2, Or.inl rfl⟩, fun h => absurd h hm⟩",
    "doctrines_used": [],
-   "note": "공장·창고 건물에 관한 쟁점이다. 1994. 6. 30. 뒤 일부를 창고로 직접 썼다는 원고 주장은 원심이 배척했고 대법원은 \"일시 빈 공간\"이라고 보았다. 임대업을 주업으로 하는 법인의 제외(1993. 2. 27.부터)는 목표에 없다."
+   "note": "공장·창고 건물에 관한 쟁점이다. 1994. 6. 30. 뒤 일부를 창고로 직접 썼다는 원고 주장은 원심이 배척했고 대법원은 \"일시 빈 공간\"이라고 보았다. 1993. 2. 27.부터 임대업을 주업으로 하는 법인의 부동산은 빠지는데 원고의 주업을 정할 수입금액이 판결문에 없어, 임대업이 주업이 아니라는 것을 가정으로 드러냈다. 그만큼 결론보다 약하다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "임대한 법인이 임대건물등의 연면적의 100분의 10이상을 직접 사용하지 아니하는 경우 당해건물등과 그 부속토지를 포함한다). 다만, 임대업을 주업으로 하는 법인이 소유하고 있는 부동산",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     },
+     {
+      "law": "법인세법시행령",
+      "article": "제43조의2",
+      "quote": "차입금(제13항의 규정에 의하여 지급이자가 이미 부인된 차입금을 제외한다)이 자기자본의 2배",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "13195"
+     }
+    ]
+   }
   }
  ]
 }

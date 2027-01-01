@@ -162,11 +162,11 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "법원은 고의(다툴 만한 근거)만 판단하고 파기환송했다. Offense w에 필요한 근로자성(worker), 지급하여야 할 퇴직금이라는 판단(owed), 14일 이내 미지급(NonPayment)을 법원이 인정한 구절이 없다. 퇴직일(2005. 10. 1.)·퇴직금 액수·14일 이내 미지급은 공소사실 요지(s7)에만 있고, 원심 인정사실(s9)도 '퇴직금을 지급하지 않은 사실'이라고만 한다. 다툴 만한 근거가 없다는 판단만으로 ¬ NoIntent w를 결론으로 삼는 것은 순환이라 목표에 없다.",
    "partial": {
-    "goal": "Terminated w ∧ Employer w ∧ ¬ NoIntent w",
+    "goal": "Terminated w ∧ Employer w ∧ ¬ w.disputable",
     "proof": "exact ⟨by simp [Terminated, hf.f2], ha.a2, ha.a1⟩"
    },
    "model": "endKind := some .retire\nrole := some .owner",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]",
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]",
    "note": "피고인의 지위는 '피고인이 운영한 이 사건 사업장'(s9, 원심 인정)과 '사용자인 피고인'(s15)으로만 나온다. 개인 사업주인지 법인 대표인지 구절이 없어 role로 옮기지 않고 법원이 피고인을 사용자로 부른 구절을 판단 전제(Employer w)로 받았다. 모델의 role := some .owner는 가정이 모순되지 않음을 보이는 값일 뿐이다.",
    "same_case_doctrine": []
   }

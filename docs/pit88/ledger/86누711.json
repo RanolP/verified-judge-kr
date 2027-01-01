@@ -163,7 +163,7 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "대금 58,289,760원에 경락",
+     "quote": "위 채권자가 이 사건 부동산을 임의경매를 신청하고 소외 정순용, 박효봉 앞으로 대금 58,289,760원에 경락되고 그 대금이 납부되어",
      "prop": "w.form = some .auction"
     },
     {
@@ -184,8 +184,11 @@
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -167,16 +167,28 @@
      "src": "s13",
      "prop": "w.failedToYield",
      "quote": "피고인이 이를 게을리한 것은 도로교통법 제27조 제1항에서 정한 ‘횡단보도에서의 보행자 보호의무’를 위반한 것이라고 판단하였다",
-     "note": "원심의 판단. 대법원이 s15에서 정당하다고 했다."
+     "note": "원심의 판단. 대법원이 s15에서 정당하다고 했다.",
+     "disputed": true
     }
    ],
    "goal": "AnyClauseAct w",
    "doctrines_used": [],
    "status": "proved",
    "note": "판결문 본문에는 공소사실의 죄명(치상)을 말하는 구절도, 의무 위반이 사고의 직접 원인이라는 구절도 없다(원심은 공소기각 판결을 파기해 제1심으로 환송했을 뿐이다). Excluded3는 끌어낼 수 없어 법원이 판단한 행위 요건(단서 제6호의 보행자 보호의무 위반)만 증명했다. 원자 사실(신호기 없는 횡단보도를 뛰어 건너던 보행자)과 판단 전제(failedToYield)가 함께 쓰였다.",
-   "proof": "exact ⟨.crosswalk, ⟨hf.f3, by simp [hf.f5], by simp [hf.f4]⟩, ha.a1⟩",
+   "proof": "exact ⟨.crosswalk, ⟨hf.f3, by simp [hf.f5], by simp [hf.f4]⟩, Or.inl ha.a1⟩",
    "model": "raised := some [.clause .crosswalk]\npedOnCrosswalk := true\nfailedToYield := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "도로교통법",
+      "article": "제27조 제1항",
+      "quote": "보행자의 횡단을 방해하거나 위험을 주지 아니하도록 그 횡단보도 앞(정지선이 설치되어 있는 곳에서는 그 정지선을 말한다)에서 일시정지하여야 한다",
+      "via": "2020도8675 s9"
+     }
+    ]
+   }
   }
  ]
 }

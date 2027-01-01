@@ -866,12 +866,16 @@
    ],
    "status": "proved",
    "model": "lawBefore := some 8144\ndecreeBefore := some 19890\nacquisition := true\nuseApproval := some 20060127\ntransferDate := some 20060522\nmemberHousing := true\nunionRightBought := some 20031222\nhouseRegistered := some 20060328\npremise := some (.on 20060127)",
-   "note": "쟁점은 신축주택의 취득시기를 수분양권 양수일로 앞당길 수 있는가이고, 법원은 환지·원조합원 특칙(영 제162조 제3항, 제166조 제5항)이 양수인에게 미치지 않는다고 했다. 이 법리는 규칙에 없다.",
+   "note": "수분양권 양수일(2003. 12. 22.)이 아니라 신축주택의 사용승인일(2006. 1. 27.)부터 보유기간을 센다는 결론을 증명했다. 제4호 단서의 사정과 \"특별한 사정\"이 없다는 것은 목표의 가정으로 드러냈다.",
    "same_case_doctrine": [
     "union_right_buyer"
    ],
-   "goal": "Lawful w ∧ HouseHeldFrom w",
-   "proof": "have ht : Timing w .approval 20060127 :=\n  .built 20060127 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f6) hf.f4\nexact ⟨ht.lawful hf.f9 rfl, 20031222, 20060127, 20060328, 20060522, hf.f7, ht, hf.f8, hf.f5, by decide, by decide, by decide⟩"
+   "goal": "¬ Clause4Else w → ¬ w.special → Lawful w ∧ HouseHeldFrom w",
+   "proof": "intro hc hs\nhave ht : Timing w .approval 20060127 := .built 20060127 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (Or.inr hf.f6) hc hf.f4\nexact ⟨ht.lawful hf.f9 rfl, hs, 20031222, 20060127, 20060328, 20060522, hf.f7, ht, hf.f8, hf.f5, by decide, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s16은 보유기간을 신축아파트의 취득일부터 센 처분이 적법하다는 원심(s15)을 수긍한 것이고 목표도 같다. 사용승인 전의 사용이나 완공 뒤의 잔금, s11의 \"특별한 사정\"은 주장도 판단도 없다(환지·원조합원 특칙은 s14가, 평등원칙은 별개의 상고이유로 s19가 배척했다)."
+   }
   }
  ],
  "lower_sources": [

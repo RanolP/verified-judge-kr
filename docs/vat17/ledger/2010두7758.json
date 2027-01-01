@@ -226,7 +226,8 @@
      "name": "f1",
      "src": "s27",
      "quote": "국내의 과세거래에 관련된 매입세액의 공제·환급에 대하여도 이를 거부하는 내용이 포함되어 있는 사실",
-     "prop": "w.zeroRatedSales = some false"
+     "prop": "w.zeroRatedSales = some false",
+     "note": "이 쟁점은 처분 가운데 국내 과세거래에 관련된 부분이다. 수출·구매확인서 부분은 다른 쟁점이다."
     }
    ],
    "model": "zeroRatedSales := some false",
@@ -234,11 +235,15 @@
    "goal": "¬ ChainBar w",
    "proof": "intro h\nhave := h.1\nsimp [hf.f1] at this",
    "doctrines_used": [
-    "chain_bar"
+    "chain_bar_scope"
    ],
    "same_case_doctrine": [
-    "chain_bar"
-   ]
+    "chain_bar_scope"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "국내 과세거래분에 관한 이 법원의 말은 신의칙이 적용될 수 없다는 것뿐이고(s25), 심리하라고 한 것은 영세율 부분이다(s28). 공제세액은 정하지 않았다."
+   }
   }
  ]
 }

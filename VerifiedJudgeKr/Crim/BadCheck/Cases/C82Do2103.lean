@@ -25,30 +25,28 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: impersonated_not_drawer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "부정수표단속법 제2조 제2항 위반으로 기소된" -/
   f1 : w.charge = .dishonor
   /-- [s18] 원문: "피고인 모르게 위 16매의 수표중 이 사건 7매의 수표에 액면금액을 기재하고 보관중이던 위 대표이사 직인을 날인하여 피고인 명의의 이 사건 7매의 수표를 발행한 사실" -/
   f2 : w.role = some .impersonated
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "위 정영식 등은 피고인 모르게" -/
-  a1 : ¬ w.conspired
+  f3 : w.unawareOfIssue = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
-  exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, ha.a1])
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
+  exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, hf.f3])
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := some .impersonated }
+    role := some .impersonated
+    unawareOfIssue := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

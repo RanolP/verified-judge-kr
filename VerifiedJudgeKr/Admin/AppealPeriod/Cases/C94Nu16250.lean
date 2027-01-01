@@ -73,12 +73,21 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고에게 이 사건 처분을 철회하여 달라는 취지의 진정서를 제출한 사실이 인정되는바" -/
   f3 : w.docToAgency = some true
   /-- [s7] 원문: "피고가 1991.11.16. 소외인에 대하여 이 사건 일반목욕장업허가처분을 한 사실" -/
-  f4 : w.acted = some 19911116
+  f4 : ∃ a, w.acted = some a ∧ 19911116 ≤ a
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.actedMonths = none
 
 theorem holding (w : World) (hf : Findings w) : TimelyActed w := by
-  exact ⟨19920514, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩), Or.inl ⟨19911116, hf.f4, Or.inl ⟨hf.f5, within_of w (by decide)⟩⟩⟩
+  obtain ⟨a, ha', hle⟩ := hf.f4
+  have hmono : ∀ x : Nat, 19911116 ≤ x → dayNum 19920514 ≤ dayNum x + 180 := by
+    intro x hx
+    have e : dayNum 19920514 = 2480802 := by decide
+    rw [e]
+    have hy : x / 10000 = 1991 ∨ x / 10000 = 1992 ∨ 1993 ≤ x / 10000 := by omega
+    have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega
+    have hc : x / 100 / 100 = x / 10000 := by omega
+    rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega
+  exact ⟨19920514, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩), acted_ok_of_lower w hf.f5 ha' hle hmono⟩
 
 #assert_no_extra_axioms holding
 

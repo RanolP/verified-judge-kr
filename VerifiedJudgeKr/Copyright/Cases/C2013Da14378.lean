@@ -32,8 +32,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점" -/
   a2 : w.similarityShownForReliance
 
-theorem holding (w : World) (ha : Assessments w) : Reliance w := by
-  exact .presumed ha.a1 ha.a2
+theorem holding (w : World) (ha : Assessments w) : w.relianceRebutted ≠ some true → Reliance w := by
+  exact fun h => .presumed ha.a1 ha.a2 h
 
 #assert_no_extra_axioms holding
 

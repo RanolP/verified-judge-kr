@@ -152,7 +152,7 @@
    "unproved_reason": "판결문에 처분이 연체료를 과세표준에 넣었다는 문장(costInBase)과 연체료의 지급원인이 취득시기 이전에 생겼다는 문장(costBeforeAcq)이 없다. 취득일·매도인도 적혀 있지 않다. 연체료에 포함 근거(실질적으로 취득을 위하여 지급한 금액)가 있다는 점만 부분 증명했다.",
    "partial": {
     "goal": "∃ g, CostGroundMet w g",
-    "proof": "exact ⟨.asPrice, ha.a1⟩"
+    "proof": "exact ⟨.asPrice, Or.inl ha.a1⟩"
    },
    "model": "cause := some .sale\ncostKind := some .lateFee\npaidAsPrice := True",
    "note": "a1은 원심의 판단이고 대법원이 s12에서 '정당하고'라고 수긍했다.",

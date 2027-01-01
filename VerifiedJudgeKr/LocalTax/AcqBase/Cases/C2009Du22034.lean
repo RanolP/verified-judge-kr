@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s14] 원문: "원심판단 중 대리사무보수 및 신탁보수에 대한 부분은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: for_sale
+이 판결이 스스로 세운 법리로 증명함: for_sale, presale_condition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 지방세법(2008. 12. 31. 법률 제9302호로 개정되기 전의 것) 제111조 제5항 제3호" -/
   f1 : w.lawBefore = some 9302
@@ -37,14 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.costInBase = some true
   /-- [s13] 원문: "케이비부동산신탁에게 대리사무보수와 신탁보수로 합계 5억 4,600만 원을 지급하였고" -/
   f5 : w.costKind = some .serviceFee
+  /-- [s13] 원문: "이 사건 대리사무계약 및 신탁계약에 따라 케이비부동산신탁에게 대리사무보수와 신탁보수로 합계 5억 4,600만 원을 지급하였고" -/
+  f6 : w.presale = some .trustAgency
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 건축물의 건축에 관한 비용이라기보다는 그 분양에 관한 비용이라고 봄이 상당하고" -/
-  a1 : w.forSale
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostUnlawful w := by
-  exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inr (Or.inl ha.a1))))
+theorem holding (w : World) (hf : Findings w) : CostUnlawful w := by
+  exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr ⟨_, hf.f6⟩)))))
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +53,10 @@ def model : World :=
     cause := some .construction
     costInBase := some true
     costKind := some .serviceFee
-    forSale := True }
+    presale := some .trustAgency }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

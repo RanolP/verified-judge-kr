@@ -25,28 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: comprehensive
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 1981.8.4 소외 주식회사 동양건재상사로부터 그 공장부지와 건물 및 기계설비만을 매수하였지" -/
   f1 : w.transferDate = 19810804
+  /-- [s9] 원문: "그 공장부지와 건물 및 기계설비만을 매수하였지, 그 이외에 위 소외회사의 인적, 물적 권리의무를 포괄적으로 인수한 바는 없는 사실" -/
+  f2 : w.takenOnly = some [.facility]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "그 이외에 위 소외회사의 인적, 물적 권리의무를 포괄적으로 인수한 바는 없는 사실이 인정되므로" -/
-  a1 : ¬ w.comprehensive
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f2, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    takenOnly := some [.facility]
     transferDate := 19810804 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

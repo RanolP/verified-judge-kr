@@ -104,10 +104,14 @@
    "status": "proved",
    "goal": "GamblingGain w",
    "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "약한 목표: 다툼은 외국 카지노 슬롯머신도 사행행위법의 행위인가였고, 규칙은 이 판결의 일반 법리(s8)에 기댄다.",
+   "note": "다툼은 외국 카지노의 슬롯머신도 사행행위법의 행위인가였고, 규칙은 이 판결의 일반 법리(s8)에 기댄다.",
    "same_case_doctrine": [
     "slot_machine"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "다툰 것은 제21조 제1항 제3호의 기타소득인지뿐이고 그렇다는 원심을 수긍했다(s8, s9).",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -213,28 +213,27 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s25",
-     "quote": "조세회피의 목적이 없이 그렇게 된 것이라 할 것이므로",
-     "prop": "¬ w.avoidance"
-    },
-    {
-     "name": "a2",
-     "src": "s23",
-     "quote": "재산보전의 목적에서 일시 명의신탁을 한 것에 불과하다",
-     "prop": "w.ownerDiffers"
+     "src": "s24",
+     "quote": "이 사건 부동산을 원고앞으로 이전등기함으로써 실질소유자와 명의자가 다르게 된 경위가 위와 같은사정에 의한 것이라면",
+     "prop": "w.similarNecessity",
+     "note": "남편에게 재산을 빼앗길 것 같아 보전하려고 명의를 옮긴 것(s16·s23)이 양도인의 거부·법령상 제한과 비슷한 부득이한 사정(s22)이라는 원심의 평가이고, s26에서 대법원이 옳다고 했다.",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
    "doctrines_used": [
-    "avoidance_gift_tax_old"
+    "forced_circumstance"
    ],
    "status": "proved",
-   "proof": "refine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a1⟩)\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Lacks, hf.f1, hf.f3]",
-   "model": "regDate := some 19850216\nrecord := .landRegistry\nasset := .land\nconsent := some true\nownerDiffers := True",
-   "note": "s9~s25는 원심의 인정·판단을 소개한 것이고 s26에서 대법원이 '원심의 위와 같은 사실인정 및 판단은 옳고'라고 수긍했다. 판결문에 공포번호 표기가 없어 등기일(1985.2.16.)로 1982년 시행법~1990년 개정 전 법을 골랐다. 조세회피 목적 부존재는 원심 판단(s25)을 판단 전제로 받았다. 상속세법 제34조 제1항(직계존비속 간 양도의 증여의제) 부분은 이 영역의 규칙 밖이라 옮기지 않았다.",
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inr (Or.inr ha.a1)⟩)))\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Lacks, hf.f1, hf.f3]",
+   "model": "regDate := some 19850216\nrecord := .landRegistry\nasset := .land\nconsent := some true\nsimilarNecessity := True",
+   "note": "s9~s25는 원심의 인정·판단을 소개한 것이고 s26에서 대법원이 '원심의 위와 같은 사실인정 및 판단은 옳고'라고 수긍했다. 판결문에 공포번호 표기가 없어 등기일(1985.2.16.)로 1982년 시행법~1990년 개정 전 법을 골랐다. 상속세법 제34조 제1항(직계존비속 간 양도의 증여의제) 부분은 이 영역의 규칙 밖이라 옮기지 않았다. (2027-01) 조세회피 목적이 없다는 판단 대신 그 앞 단계인 부득이한 사정이라는 평가를 받는다. 재산 보전이 비슷한 사정인지를 정하는 더 낮은 규칙은 없다.",
    "same_case_doctrine": [
-    "avoidance_gift_tax_old"
-   ]
+    "forced_circumstance"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

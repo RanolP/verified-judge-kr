@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "비영리법인인 원고는 위 규정 소정의 정부출자법인에 해당한다고 볼 수 없다" -/
-  a1 : ¬ w.exemptIndustry
+  a1 : ¬ ExemptIndustry w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ExemptUse w := by
@@ -90,7 +90,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "원고가 이 사건 건물 중 1층 내지 8층을 금융기관 등에 임대한 것을 그 목적 사업에 해당한다고 보기 어려울" -/
-  a1 : ¬ w.directUse
+  a1 : ¬ DirectUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ExemptUse w := by

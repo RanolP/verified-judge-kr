@@ -164,12 +164,12 @@
      "name": "f3",
      "src": "s16",
      "quote": "82드198 사건의 심판을 취소하고",
-     "prop": "w.priorMarriageSubsisting = some true"
+     "prop": "w.priorDivorceUndone = some true"
     }
    ],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "suit := some .marriageCancel\npriorMarriageSubsisting := some true",
+   "model": "suit := some .marriageCancel\npriorDivorceUndone := some true",
    "note": "82드198 사건은 청구인과 피청구인 1(1975. 11. 27. 혼인신고, s10)의 이혼심판이다(s12). 재심심판이 그 심판을 취소하고 이혼심판청구를 기각하여(s16, s17) 확정되었다(s18).",
    "same_case_doctrine": [],
    "unproved_kind": "no_facts",

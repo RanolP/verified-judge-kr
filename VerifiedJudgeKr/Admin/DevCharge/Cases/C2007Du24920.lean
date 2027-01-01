@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 개발부담금 부과 대상 사업의 요건을 갖추지 못했다(또는 부과 대상에서 빠진다)
 [s14] 원문: "그 면적은 660㎡에 미달하는 331㎡에 지나지 아니하므로 위 법령에 따른 개발부담금 부과대상에 해당하지 아니한다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: changed_area
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "지목변경이 이루어진 것은 이 사건 토지뿐" -/
   f1 : w.kind = some .landCategory
@@ -31,13 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.permitDate = some 20021223
   /-- [s14] 원문: "도시계획구역 중 일반주거지역인 서울 마포구 상수동 156-2" -/
   f3 : w.zone = some .metroUrban
-  /-- [s14] 원문: "지목변경이 이루어진 것은 이 사건 토지뿐" -/
+  /-- [s14] 원문: "잡종지 331㎡(이하 ‘이 사건 토지’라 한다)" -/
   f4 : w.changedArea = some 33100
-  /-- [s14] 원문: "서울 마포구 상수동 156-2" -/
-  f5 : w.capitalRegion = some true
 
-theorem holding (w : World) (hf : Findings w) : BelowAlone w := by
-  exact ⟨66000, 33100, ⟨20021223, hf.f2, Or.inr ⟨.metroUrban, hf.f3, by simp [threshold, ordinaryThreshold]⟩⟩, by simp [baseArea, hf.f1, hf.f4], by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Combined w → ¬ Covered w := by
+  exact not_covered_of_below w ⟨66000, 33100, ⟨20021223, hf.f2, Or.inr ⟨.metroUrban, hf.f3, by simp [threshold, ordinaryThreshold]⟩⟩, by simp [baseArea, hf.f1, hf.f4], by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +47,10 @@ def model : World :=
     kind := some .landCategory
     permitDate := some 20021223
     zone := some .metroUrban
-    changedArea := some 33100
-    capitalRegion := some true }
+    changedArea := some 33100 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

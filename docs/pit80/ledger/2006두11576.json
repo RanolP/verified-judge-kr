@@ -147,13 +147,20 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "standard_rate_only"
+   ],
    "status": "proved",
    "goal": "UnauthorizedAddition w",
    "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "법원의 이유 가운데 \"근거규정이 없다\"를 규칙으로 옮겼다. 표준소득률이 외환손익을 이미 반영한다는 이중 반영 이유는 옮기지 않았다.",
+   "note": "법원의 이유 가운데 \"근거규정이 없다\"를 규칙으로 옮겼다. 표준소득률이 외환손익을 이미 반영한다는 이중 반영 이유는 옮기지 않았다. 조문은 계산식만 정하고, 더하면 위법하다는 것은 이 판결이 여러 사정을 종합해 해석한 것이어서 법리로 적었다.",
    "model": "usedStandardRate := true\nfxGainsAdded := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "standard_rate_only"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

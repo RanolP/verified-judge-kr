@@ -134,7 +134,7 @@
    "unproved_reason": "(1) 조문 버전을 고를 수 없다. '개정되기 전의 것' 표기가 없고, 과세된 취득(증축으로 고급주택이 된 때)의 날짜를 특정한 구절이 없다(차고 신축은 '1980.4.'로 달까지만 적혔고 어느 취득이 과세 대상인지도 적히지 않았다). 그래서 HouseVer를 보일 수 없어 HouseAreaMet도 증명되지 않는다. (2) 이 사건 건물의 과세시가표준액(w.bldgValue)과 세목·처분 근거를 사실로 적은 구절이 없다(100평·1,500만원은 법리 문장 s7에만 있다). 주거용 건물이고 1구의 연면적이 100평을 넘는다는 것만 부분 증명했다.",
    "partial": {
     "goal": "w.dwelling = true ∧ FloorOver w (pyeongT 100)",
-    "proof": "refine ⟨hf.f1, Or.inr ⟨[.pyeong 9348, .pyeong 3060], by decide, ?_, by decide⟩⟩\nintro a hm\nsimp at hm\nrcases hm with rfl | rfl\n· exact ⟨hf.f2, ha.a2⟩\n· exact ⟨hf.f3, ha.a1⟩"
+    "proof": "refine ⟨hf.f1, Or.inr ⟨[.pyeong 9348, .pyeong 3060], by decide, ?_, by decide⟩⟩\nintro a hm\nsimp at hm\nrcases hm with rfl | rfl\n· exact ⟨hf.f2, Or.inl ha.a2⟩\n· exact ⟨hf.f3, Or.inl ha.a1⟩"
    },
    "model": "dwelling := true\nfloorParts := [.pyeong 9348, .pyeong 3060]\nfloorCounts := fun _ => True",
    "same_case_doctrine": [

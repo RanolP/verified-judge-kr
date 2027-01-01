@@ -153,16 +153,16 @@
      "prop": "¬ ¬ w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22951\nform := .borrowing\nprice := 2000\ntiesFromTaxpayer := [.shareholder {}]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨{}, by simp [model, World.base]⟩⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
    "note": "old_expect(noDeny)와 같다. 원심의 판단(s11~s14)을 이 법원이 s15에서 받아들였다. 과세관청이 전제한 시가 연 13.15%는 과세관청의 평가이고 법원이 시가로 인정한 것이 아니므로 옮기지 않았다. 검토: s11은 합리성이 없는 것이라고 \"볼 수 없다\"고 했으므로 a1을 w.rational이 아니라 ¬ ¬ w.rational로 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 후순위차입금 이자율을 연 20%로 정한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 과세관청이 든 시가를 배척한 둘째 이유는 시가가 얼마인지 말하지 않는다."
   }
  ]
 }

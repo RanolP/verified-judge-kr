@@ -27,11 +27,11 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "실근로시간이 격일로 1일 20시간이라고 인정하였다" -/
+  /-- [s26] 원문: "근로기준법 제50조에서 정한 기준근로시간을 초과하는 시간까지 포함하여 실근로시간 전부를 기초로" -/
   f1 : w.hourKind = some .beyondStatutory
 
-theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → HourNotPayable w := by
+  exact fun hs => Or.inl ⟨Or.inl hf.f1, hs⟩
 
 #assert_no_extra_axioms holding
 

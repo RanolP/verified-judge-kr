@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 2001다63599-1 — 검증용(사후 검증)
 
-법원의 결론: 단체협약이 비조합원에게 적용되지 않는다
+법원의 결론: 단체협약이 그 근로자에게 적용되지 않는다(조합원 범위에서 빠졌거나 일반적 구속력이 미치지 않는다)
 [s12] 원문: "피고 회사의 단체협약의 일반적 구속력이 미치는 동종의 근로자라고 볼 수 없고"
 
 이 판결이 스스로 세운 법리로 증명함: same_kind
@@ -28,19 +28,20 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "단체협약 제5조 제1호에서 일반직 사원은 조합원의 범위에서 제외하도록 규정되어 있고" -/
-  f1 : w.eligible = some false
-  /-- [s12] 원문: "일반직 사원인 위 23 내지 37 원고들은 피고 회사의 단체협약에 의하여 조합원가입자격이 없어" -/
-  f2 : w.eligible = some false
+  f1 : w.excluded = some .generalStaff
+  /-- [s12] 원문: "일반직 사원인 위 23 내지 37 원고들" -/
+  f2 : w.workers = some [.generalStaff]
 
 theorem holding (w : World) (hf : Findings w) : NotExtended w := by
-  exact Or.inr hf.f1
+  exact Or.inr (Or.inr ⟨_, _, hf.f1, hf.f2, by simp, by simp⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    eligible := some false }
+    excluded := some .generalStaff
+    workers := some [.generalStaff] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

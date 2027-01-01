@@ -86,20 +86,20 @@ namespace I3
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "구 최저임금법 시행령(2018. 12. 31. 대통령령 제29469호로 개정되기 전의 것) 제5조 제1항 제2호, 제3호" -/
-  f1 : w.statedEra = some .old
+  /-- [s20] 원문: "2013년부터 2015년까지의 법정 시간당 최저임금" -/
+  f1 : w.workTo = some 20151231
   /-- [s13] 원문: "그 직전의 소정근로시간(주휴시간 포함)을 기준으로 시간급 비교대상 임금으로 환산한 결과가 모두 당해 연도에 정해진 최저임금에 미치지 못하는" -/
   f2 : w.evasionTestHoliday = some true
 
-theorem holding (w : World) (hf : Findings w) : EvasionTestWrong w := by
-  exact ⟨Or.inr hf.f1, hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → EvasionTestWrong w := by
+  exact fun hs => ⟨Or.inl ⟨_, hf.f1, by decide⟩, hf.f2, hs⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    statedEra := some .old
+    workTo := some 20151231
     evasionTestHoliday := some true }
 
 theorem consistent : Findings model := by

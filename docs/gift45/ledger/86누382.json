@@ -188,7 +188,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ha.a1⟩\nsimp [Recorded, hf.f3]"
    },
-   "model": "lawAs := some 3474\nasset := .land\nrecord := .landRegistry\nregDate := some 19830722\nreturnKind := .assetToTrustor\nreturnDate := some 19841108\nassessedBeforeReturn := true\nownerDiffers := True",
+   "model": "lawAs := some 3474\nasset := .land\nrecord := .landRegistry\nregDate := some 19830722\nreturnKind := .assetToTrustor\nreturnDate := some 19841108\nassessedBeforeReturn := true\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨19830722, rfl, by decide, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
    "note": "옛 값(deemed)과 다르다. 판결문은 성립을 판단하지 않고 사실인정 잘못을 이유로 파기환송했으므로 undetermined로 적었다. s7의 '아무 상의도 없이' 인정은 파기되어 전제로 쓰지 않았다. s16의 '등기명의를 빌려주었다는 사실을 자인'은 서증의 기재 내용을 말한 것이어서 consent = some true로 옮기지 않았다.",
    "same_case_doctrine": []

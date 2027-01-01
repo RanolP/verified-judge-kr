@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s18] 원문: "원심의 사실인정과 판단은 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: old_return_keeps, simple_trust_after_1982
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -45,16 +47,12 @@ structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "이 사건 건물의 실질소유자인 원고가 이에 관하여 위 김옥란 명의로 소유권보존등기를 경료하므로써 그 실질소유자와 명의자가 달라지게 된" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Returned w := by
-  refine ⟨?_, ?_⟩
-  · have _ := hf.f6
-    have _ := hf.f7
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-    · simp [Has, hf.f1, hf.f2, hf.f5]
-    · simp [Target, hf.f3, Lacks, hf.f1, hf.f5]
-    · simp [Recorded, hf.f4]
-  · intro h
-    simp [Returned, Has, hf.f1, hf.f2, hf.f5] at h
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ OldReturnKeeps w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_, hf.f6, 19841029, 19841101, hf.f5, hf.f7, by decide, by decide⟩
+  · simp [Has, hf.f1, hf.f2, hf.f5]
+  · simp [Target, hf.f3, Lacks, hf.f1, hf.f5]
+  · simp [Recorded, hf.f4]
+  · simp [Lacks, hf.f1, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -66,7 +64,7 @@ def model : World :=
     regDate := some 19841029
     returnKind := .assetToTrustor
     returnDate := some 19841101
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

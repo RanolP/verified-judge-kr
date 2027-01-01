@@ -58,8 +58,8 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "아직 구체적으로 발생하지 않는 최저임금 미달액 채권에 대하여 사전에 포기하거나 그에 관한 민사상 소송을 제기하지 않겠다는 것" -/
   f1 : w.waiver = some .advanceWaiver
 
-theorem holding (w : World) (hf : Findings w) : WaiverVoid w := by
-  exact Or.inr (Or.inr (Or.inr hf.f1))
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → WaiverVoid w := by
+  exact fun hs => Or.inr (Or.inr (Or.inr ⟨hf.f1, hs⟩))
 
 #assert_no_extra_axioms holding
 

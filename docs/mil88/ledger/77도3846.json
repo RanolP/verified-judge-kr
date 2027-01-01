@@ -121,7 +121,10 @@
    "proof": "exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))))",
    "same_case_doctrine": [
     "policy"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

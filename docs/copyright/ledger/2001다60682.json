@@ -105,7 +105,7 @@
      "name": "f4",
      "src": "s8",
      "quote": "이 사건 각 저작자들 및 원고협회로부터는 저작물이용허락을 받지 아니한 채",
-     "prop": "¬ w.holderLicense"
+     "prop": "w.noDirectLicense"
     }
    ],
    "assessments": [
@@ -114,13 +114,14 @@
      "src": "s8",
      "quote": "각 음악저작물",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 상고이유에서 다투지 않았다(쟁점은 이용허락의 범위)."
+     "note": "저작물성은 상고이유에서 다투지 않았다(쟁점은 이용허락의 범위).",
+     "disputed": false
     }
    ],
-   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nholderLicense := False\nworkUndisputed := True",
+   "model": "managedByClaimant := True\ncopiedAndDistributed := True\nproducerLicenseOnly := True\nnoDirectLicense := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "Infringes w .reproduction ∧ Infringes w .distribution",
-   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a1, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 hf.f4 (Or.inr rfl)⟩⟩",
+   "goal": "¬ w.specialGrantRecognized → (Infringes w .reproduction ∧ Infringes w .distribution)",
+   "proof": "exact fun h => ⟨⟨.undisputed ha.a1, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 h hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a1, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 h hf.f4 (Or.inr rfl)⟩⟩",
    "doctrines_used": [
     "producer_scope"
    ],
@@ -134,6 +135,10 @@
     ],
     "src": "s8",
     "quote": "이 사건 각 음반을 복제·배포한 것"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 결론은 음반제작자의 허락만 받은 복제·배포가 저작권 침해라는 것이고 목표도 같다. 목표 앞의 가정은 법리(s7)의 유보를 드러낸 것이고, 저작권자가 음반제작자에게 처분·재허락 권한을 주었다는 사정은 상고이유에도 판단에도 없다(s8, s9)."
    }
   }
  ]

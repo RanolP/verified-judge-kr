@@ -430,7 +430,8 @@
      "name": "a1",
      "src": "s19",
      "quote": "뒤늦게 다툰다는 것만으로 심한 배신행위를 하였다고 할 수도 없을 것이다",
-     "prop": "¬ w.graveBetrayal"
+     "prop": "¬ w.graveBetrayal",
+     "disputed": true
     }
    ],
    "goal": "NotChargeable w",
@@ -438,13 +439,18 @@
    "model": "saleWithoutPermit := True",
    "doctrines_used": [
     "void_gift",
+    "no_permit_void",
     "good_faith"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "good_faith",
+    "no_permit_void",
     "void_gift"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

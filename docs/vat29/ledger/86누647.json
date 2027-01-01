@@ -158,22 +158,24 @@
      "src": "s12",
      "quote": "안분계산법을 적용하여 위 건물의 공급가액을 추계결정",
      "prop": "w.basis = .apportionByStandardValue"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s12",
      "quote": "그 기재의 각 가액은 실지거래가액으로 인정된다",
-     "prop": "¬ w.recordShownFalse",
-     "note": "원심 평가의 수긍: s18 \"원심이 위와 같은 취지에서 … 취소한 조처는 정당하고\"(s17에서 이어지는 문장)"
+     "prop": "w.recordedPriceIsActual = some true",
+     "note": "원심이 증거로 인정한 사실이고 대법원이 s18에서 수긍했다. 상고이유는 법리 오해였다."
     }
    ],
+   "assessments": [],
    "status": "proved",
-   "model": "recordedSeparately := some true\nsetting := .landWithBuilding\nbasis := .apportionByStandardValue",
+   "model": "recordedSeparately := some true\nbasis := .apportionByStandardValue\nsetting := .landWithBuilding\nrecordedPriceIsActual := some true",
    "same_case_doctrine": [],
    "goal": "¬ MethodAllowed w",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega"
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

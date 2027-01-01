@@ -23,26 +23,32 @@ namespace I1
 [s10] 원문: "원심의 위 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고들은 형식상 소외 동양정밀주식회사의 주주로 등재되어 있지만" -/
   f1 : w.role = .shareholder
-  /-- [s9] 원문: "1982.7.14(이 사건 납세의무 성립일로부터 약 3개월전), 위 회사에 관한 원고들의 주식 전부와 그 경영권 그리고 원고들이 역시 과점주주로 되어 있는 소외 한륭물산주식회사의 주식전부 및 그 경영권 일체를 대금 83,773,050원에 양도한 사실" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel ≠ .self
+  /-- [s9] 원문: "1982.7.14(이 사건 납세의무 성립일로부터 약 3개월전), 위 회사에 관한 원고들의 주식 전부와 그 경영권" -/
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 19820714
+  /-- [s9] 원문: "1982.7.14(이 사건 납세의무 성립일로부터 약 3개월전)" -/
+  f3 : 19820714 < w.accrualDate
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
+  intro x hx hs
+  exact not_counts_of_sold w x _ (hf.f2 x hx hs) hf.f3
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := .shareholder }
+    role := .shareholder
+    holders := [{ rel := .self, bp := 0, status := .sold 19820714 }]
+    accrualDate := 19821231 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

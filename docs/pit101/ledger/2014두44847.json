@@ -408,7 +408,7 @@
     {
      "name": "f7",
      "src": "s60",
-     "quote": "이 사건 회사의 순자산가액이 부수(-)이더라도 이를 0원으로 평가할 수는 없고",
+     "quote": "이 사건 회사의 순자산가액이 부수(-)이더라도",
      "prop": "w.negativeNetAsset = some true"
     }
    ],
@@ -419,7 +419,7 @@
    "model": "basis := .art101\nactDate := some 20050331\ndeal := .sale\nprice := 10\nincome := .transfer\nkin := some (.paternal 4)\nnegativeNetAsset := some true",
    "conclusion": {
     "src": "s66",
-    "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이"
+    "quote": "원심의 위와 같은 판단에 상고이유 주장과 같이 조세법규의 해석, 소급과세금지의 원칙에 관한 법리를 오해한 잘못이 없다"
    },
    "note": "약한 목표다. 양쪽 상고 모두 기각. 부인 요건은 충족하나 쟁점 값은 주식 평가 부분의 위법이다. 0원으로 보는 규정이 적용되지 않는다는 것만 말하고 세액은 말하지 않는다. 평가기준일은 양도일(s63)이다.",
    "status": "proved",
@@ -427,7 +427,11 @@
     "net_asset_floor"
    ],
    "goal": "w.negativeNetAsset = some true ∧ w.actDate ≠ none ∧ ¬ NetAssetFloor w",
-   "proof": "refine ⟨hf.f7, by simp [hf.f2], ?_⟩\nrintro ⟨d, hd, h⟩\nrw [hf.f2] at hd\ncases hd\nexact absurd h (by decide)"
+   "proof": "refine ⟨hf.f7, by simp [hf.f2], ?_⟩\nrintro ⟨d, hd, h⟩\nrw [hf.f2] at hd\ncases hd\nexact absurd h (by decide)",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 부수인 순자산가액을 0원으로 볼 수 있는지뿐이고(s58~s64), 결론도 '0원으로 평가할 수는 없고 개정 규정이 적용될 수도 없다'(s60·s66)까지다. 부인 요건과 다른 평가 다툼은 따로 판단했다(s20·s24·s53·s56)."
+   }
   }
  ]
 }

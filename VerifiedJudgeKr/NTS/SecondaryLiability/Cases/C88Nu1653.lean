@@ -23,22 +23,22 @@ namespace I1
 [s15] 원문: "국세기본법 제41조 소정의 사업양수인으로 볼 수 없다고 판단한 것도 옳고"
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "면허권과 노후차 8대 그리고 여섯명의 인원만으로는 위에서 본 경제적 목적을 달성할 수 있는 인적, 물적 수단의 조직적 경영단위로서 담세력이 있다고 인정되는 정도의 기업체라고 볼 수는 없으니" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "전세여객자동차운송사업면허권(면허대수 21대)과 노후차 8대를 대금 370,000,000원에 양도받음에 있어 같은 소외회사의 채무 가운데 같은 회사에 의하여 확인된 제세공과금과 근로자의 인건비를 원고가 위 대금의 범위 내에서 직접 지급하되 나머지 채무는 같은 소외회사가 그대로 책임지기로 하였고 같은 소외회사의 운전기사, 안내원, 사무원 등 도합 46명의 종업원 가운데 운전기사 5명과 안내원 1명만을 원고가 신규채용의 형식으로 인수했을 뿐인 사실" -/
+  f1 : w.takenOnly = some [.license, .vehicle, .someDebts, .staff]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    comprehensive := False }
+    takenOnly := some [.license, .vehicle, .someDebts, .staff] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

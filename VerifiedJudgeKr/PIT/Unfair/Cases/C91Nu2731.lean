@@ -40,12 +40,15 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 토지" -/
   f7 : w.asset = .realEstate
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "특수관계 있는 자인 사실" -/
   a1 : w.relatedFound
+  /-- [s8] 원문: "합리적인 경제인이 취할 정상적인 거래가액이라고는 도저히 볼 수 없다" -/
+  a2 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a2⟩
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inr (Or.inr (Or.inr ha.a1)), ?_⟩
   simp only [TypeMet, hf.f1, hf.f3]
   exact ⟨509544000, .appraisal 509544000 (by simp [hf.f6]) (by simp [hf.f7]), by rw [hf.f4]; decide, Or.inl (Or.inl hf.f1)⟩
@@ -62,10 +65,11 @@ def model : World :=
     income := .transfer
     appraisals := [509544000]
     asset := .realEstate
-    relatedFound := True }
+    relatedFound := True
+    rational := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

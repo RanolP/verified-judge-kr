@@ -199,7 +199,19 @@
    "proof": "simp [Governs, basisLaw, hf.f1]",
    "note": "대법원은 개정 공공주택특별법 제50조의3 제1항 제1호 (라)목을 적용해 판단했다(s27, s28). 그 법이 적용된다고 직접 말한 문장은 원심의 것(s15)뿐이고, 원심판결은 (라)목의 해석 때문에 파기됐다. 그래서 결론은 대법원 문장에서 인용했다.",
    "model": "basis := some .pending2021,\npublicOperator := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공공주택 특별법",
+      "article": "법률 제17734호 부칙 제6조 제1항",
+      "quote": "제50조의3, 제57조의3 및 제60조의 개정규정은 분양전환이 완료되지 아니한 법률 제13499호 임대주택법 전부개정법률 부칙 제6조제2항에 따라 공공건설임대주택으로 보는 주택에 대해서도 적용한다",
+      "file": "kr/공공주택특별법/법률.md",
+      "promulgation": "17734"
+     }
+    ]
+   }
   },
   {
    "id": "2022다224740-2",

@@ -157,7 +157,8 @@
      "name": "f1",
      "src": "s8",
      "quote": "원고가 고철을 수집하여 인천제철공업주식회사에 도합 금 2,909,472,810원 상당의 고철을 납품 매도함에 있어서 그 납품명의를 사단법인 국민문고 북부지부의 명의를 빌어서 거래하였다",
-     "prop": "w.supplier = some .underOtherName"
+     "prop": "w.supplier = some .borrowedName",
+     "note": "거래한 사람이 원고라는 것은 원심의 사실인정이고 대법원이 수긍했다."
     },
     {
      "name": "f2",
@@ -171,22 +172,28 @@
      }
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "위 거래는 실질상 및 사실상 원고에게 귀속된다",
-     "prop": "w.substantivelyOwn",
-     "note": "원심의 평가를 이 법원이 수긍함: s9"
-    }
+   "model": "supplier := some .borrowedName\nrunsSameLine := true",
+   "doctrines_used": [
+    "self_supply"
    ],
-   "model": "supplier := some .underOtherName\nsubstantivelyOwn := True\nrunsSameLine := true",
-   "doctrines_used": [],
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Supplies.substance hf.f1 ha.a1, InBusiness.sameLine hf.f2⟩",
-   "note": "고물상 경영을 고철 판매를 업으로 함(runsSameLine)으로 읽었다. 사업자성은 이 사건의 다툼이 아니었다(원고는 납품 사실과 이중과세를 다투었다, a9·a11)."
+   "proof": "exact Or.inl ⟨Supplies.borrowed hf.f1, InBusiness.sameLine hf.f2⟩",
+   "note": "사실상 원고에게 귀속된다는 판단(s9)을 전제로 받지 않고, 원고가 명의를 빌려 스스로 납품했다는 사실에서 국세기본법 제14조 제1항으로 끌어낸다. 고물상 경영을 고철 판매를 업으로 함(runsSameLine)으로 읽었다. 사업자라는 점은 다투지 않았다(원고는 납품 사실과 이중과세를 다투었다, a9·a11).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 그 거래에 따른 부가가치세의 납부의무가 원고에게 있다는 것뿐이다. 세액과 면세는 다투지 않았다",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제14조 제1항",
+      "quote": "거래의 귀속이 명의일 뿐이고 사실상 귀속되는 자가 따로 있는 때에는 사실상 귀속되는 자를 납세의무자로 하여 세법을 적용한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "2679"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

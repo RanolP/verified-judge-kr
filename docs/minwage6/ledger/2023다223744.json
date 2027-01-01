@@ -337,9 +337,9 @@
     }
    ],
    "assessments": [],
-   "goal": "HourNotPayable w",
+   "goal": "¬ w.special → HourNotPayable w",
    "status": "proved",
-   "proof": "exact Or.inl hf.f1",
+   "proof": "exact fun hs => Or.inl ⟨Or.inl hf.f1, hs⟩",
    "model": "hourKind := some .beyondStatutory",
    "doctrines_used": [
     "beyond_not_payable"
@@ -347,7 +347,11 @@
    "note": "원심은 44시간 전부를 기준으로 삼았고, 대법원이 1주 40시간을 넘는 부분을 뺐다. 다툰 점은 그 초과 부분이 소정근로시간 수에 드는지이고 규칙(HourNotPayable)이 답한다. 이 판결이 세운 법리로 증명한 것이다. 단축합의 뒤에 입사한 원고에게도 종전 시간이 적용된다는 판단(s30)은 규칙에 없어 옮기지 않았다.",
    "same_case_doctrine": [
     "beyond_not_payable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 40시간을 넘는 부분은 소정근로시간 수에 포함될 수 없다고 단서 없이 말했고(s33, s34) 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2023다223744-4",

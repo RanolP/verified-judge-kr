@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s11] 원문: "무죄를 선고한 조처는 그 이유의 일부에 적절하지 못한 설시가 있기는 하나 그 판단결과는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: partly_on_road
+이 판결이 스스로 세운 법리로 증명함: street_parking
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.lawBefore = none
   /-- [s11] 원문: "피고인이 혈중알콜농도 0.31%의 주취상태에서" -/
-  f3 : w.bac = some 310
+  f3 : w.bac = some (.found 310)
   /-- [s11] 원문: "노상주차장에 주차하여 놓은 승용차에 승차하여" -/
   f4 : w.vehicle = some .automobile
   /-- [s11] 원문: "서서히 출발하여 약 1m정도를 운전하여 나가던중" -/
@@ -51,11 +51,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    bac := some 310
     vehicle := some .automobile
     operation := some .drove
     place := some .streetParking
-    citesArt41 := true }
+    citesArt41 := true
+    bac := some (.found 310) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

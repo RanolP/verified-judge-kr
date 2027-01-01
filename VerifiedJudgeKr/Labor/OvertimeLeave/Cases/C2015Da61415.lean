@@ -87,8 +87,9 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s34] "원심의 위와 같은 판단에 상고이유 주장과 같이 휴일대체에 관한 법리를 오해하는 등의 잘못이 없다" -/
   f3 : w.substituteNotice = some true
 
-theorem holding (w : World) (hf : Findings w) : NotHolidayWork w := by
-  exact Or.inr (Or.inr ⟨Or.inl ⟨Or.inl hf.f1, hf.f2⟩, hf.f3⟩)
+theorem holding (w : World) (hf : Findings w) : w.substituteSpecial ≠ some true → NotHolidayWork w := by
+  intro h
+  exact Or.inr (Or.inr ⟨Or.inl ⟨Or.inl hf.f1, hf.f2⟩, hf.f3, h⟩)
 
 #assert_no_extra_axioms holding
 

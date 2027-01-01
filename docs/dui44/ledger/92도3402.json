@@ -191,7 +191,8 @@
      "src": "s16",
      "quote": "교통의 안전과 위험방지를 위한 음주측정의 필요성이 없고",
      "prop": "¬ w.safetyNeed",
-     "note": "원심의 판단이고 대법원이 s17에서 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다."
+     "note": "원심의 판단이고 대법원이 s17에서 '원심의 위와 같은 사실인정과 판단은 옳고'라고 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
@@ -203,7 +204,10 @@
    "model": "lawBefore := some 4518\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\ninCustody := true\nresponse := some .refused",
    "same_case_doctrine": [
     "evidence_request"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

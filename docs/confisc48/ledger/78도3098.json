@@ -161,7 +161,10 @@
    "model": "mainSuspended := some false",
    "same_case_doctrine": [
     "suspend_with_main"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

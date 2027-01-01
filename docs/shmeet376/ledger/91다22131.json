@@ -123,18 +123,21 @@
      "prop": "w.courtLiquidator = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
-    "liquidator_office"
+    "court_liquidator"
    ],
    "model": "suitKind := some .declare\nmatter := some .directorRemoval\ndissolvedBy := some .court\ncourtLiquidator := some true",
    "note": "1991. 1. 11. 해산판결이 선고·확정되고 1991. 3. 2. 해산등기와 법원이 선임한 청산인의 등기가 되었다. 후임이 새 총회 결의로 선임된 것이 아니므로 successorsElected로 옮기지 않았다. 1988. 7. 27.자 결의(이사 해임·선임)로 옮겼다. 1989. 12. 15.자 결의도 임원 선임이다. 결론을 가르는 것은 제542조 제1항·제252조이고 이익이 청산인의 지위에 관한 것이라는 법리는 81다358이다. 선임이 적법하다는 평가는 옮기지 않았다. 이익이 없어지는 까닭을 일반론으로 말한 것은 이 판결의 s8·s9이므로 같은 판결의 법리로 센다(81다358은 이익이 있을 수 있는 경우만 말했다).",
    "status": "proved",
    "same_case_doctrine": [
-    "liquidator_office"
+    "court_liquidator"
    ],
    "goal": "NoOfficeLeft w",
-   "proof": "exact ⟨hf.f1, Or.inr (Or.inl hf.f2), hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f1, Or.inr (Or.inl hf.f2), hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 해산판결과 법원의 청산인 선임 때문에 확인의 이익이 없다는 것 자체이고, 원고가 주주라 해도 같다고 했다(s11)"
+   }
   }
  ]
 }

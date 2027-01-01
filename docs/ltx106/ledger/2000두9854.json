@@ -105,13 +105,15 @@
      "name": "a1",
      "src": "s8",
      "quote": "이를 완공된 건축물로 볼 수는 없고",
-     "prop": "¬ w.completed"
+     "prop": "¬ w.completed",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "정당한 사유가 있는 경우에 해당한다고 볼 수 없다",
-     "prop": "¬ w.haltJustified"
+     "prop": "¬ w.haltJustified",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
@@ -119,7 +121,19 @@
    "goal": "¬ AggBuilding w",
    "proof": "intro ⟨h, _, _⟩\nrcases h with hc | ⟨_, hn⟩\n· exact ha.a1 hc\n· exact hn ⟨⟨6, hf.f1, by omega⟩, ha.a2⟩",
    "model": "haltedMonths := some 6",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "goal_matches": "s8·s10이 판단한 것은 이 사건 건물이 완공된 건축물이 아니고 공사 중단에 정당한 사유도 없어 제194조의14 제1항의 건축물에 들지 않는다는 것뿐이다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제194조의14 제1항",
+      "quote": "건축중인 건축물에 대하여 정당한 사유 없이 공사가 6월 이상 중단된 경우 그 부속토지는 이에 해당하지 아니한다",
+      "via": "2000두9854 s7"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

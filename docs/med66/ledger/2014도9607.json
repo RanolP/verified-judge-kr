@@ -149,7 +149,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "phone_exam"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

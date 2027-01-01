@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.subject = .property
   /-- [s10] 원문: "이 사건 토지대금을 지급한" -/
   f2 : w.cause = .sale
-  /-- [s14] 원문: "이 사건 취득행위의 당사자들" -/
+  /-- [s10] 원문: "1주택조합원들의 소외 ◇◇◇ 주식회사(이하 ‘소외 회사’라 한다)에 대한 대여금 채무를 승계하는 방법으로 이 사건 토지대금을 지급한" -/
   f3 : w.buyerParty
   /-- [s10] 원문: "이 사건 토지대금을 지급한 후" -/
   f4 : w.paidInFull

@@ -87,14 +87,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "guard_complete"
+    "guard_complete",
+    "guard_no_penalty"
    ],
    "model": "guardAbsentFrom := some 19701026",
    "status": "proved",
    "goal": "¬ GuardAbsence w",
    "proof": "exact fun g => g.1 (Or.inr ⟨19701026, hf.f1, by decide⟩)",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -469,14 +469,17 @@
     "forced_move_other_city"
    ],
    "status": "proved",
-   "note": "s16의 '제1 부동산 중 주택 부분의 양도는 구 소득세법 시행령 제167조의10 제1항 제3호의 사유에 해당하지 않는다'는 판단은 transferredExcluded(시행령 제167조의3 제1항 각 호의 제외 주택)와 조문이 달라 그 부정으로 옮기지 않았다. '한꺼번에 취득하여 1세대 2주택이 될 필요가 없었던 이상'(s16)은 양도 당시 주택 수를 말하는 구절이 아니어서 houses로 옮기지 않았다. 옮긴 전제가 없다.",
+   "note": "s16의 '제1 부동산 중 주택 부분의 양도는 구 소득세법 시행령 제167조의10 제1항 제3호의 사유에 해당하지 않는다'는 판단은 transferredExcluded(시행령 제167조의3 제1항 각 호의 제외 주택)와 조문이 달라 그 부정으로 옮기지 않았다. '한꺼번에 취득하여 1세대 2주택이 될 필요가 없었던 이상'(s16)은 양도 당시 주택 수를 말하는 구절이 아니어서 houses로 옮기지 않았다. 옮긴 전제가 없다. [2027-01 점검] 목표를 처분이 적용한 세율 구분(f1)과 묶었다. 앞의 \"옮긴 전제가 없다\"는 옛 기록이다.",
    "same_case_doctrine": [
     "forced_move_other_city"
    ],
    "model": "applied := .multiHouse 2\ninRegulatedArea := some true\nhouses := some 2\nasset := .realEstate\nhousing := true\ntransferDate := some 20210430\notherCity := some false",
-   "goal": "MultiHouse w 2 ∧ ¬ ForcedMoveTwoHouses w",
-   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f6\nrefine ⟨⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩\nhave h3 := h.1\nrw [hf.f7] at h3\ncases h3",
-   "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨20210430, rfl, by decide, by decide⟩, by simp [model, World.base]⟩"
+   "goal": "Applies w ∧ ¬ ForcedMoveTwoHouses w",
+   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f6\nrefine ⟨(applies_multiHouse hf.f1).mpr ⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩\nhave h3 := h.1\nrw [hf.f7] at h3\ncases h3",
+   "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨20210430, rfl, by decide, by decide⟩, by simp [model, World.base]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

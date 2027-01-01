@@ -378,10 +378,10 @@
     },
     {
      "name": "f3",
-     "src": "s33",
-     "quote": "이 사건 각 저당권 대상 자동차에 관한 자동차등록이 자동차관리법이 정한 사유와 절차에 따라 적법하게 직권으로 말소되었지만",
+     "src": "s18",
+     "quote": "이 사건 각 자동차에 관한 자동차등록이 모두 직권으로 말소되었다",
      "prop": "w.vehicleDeregistered = some true",
-     "note": "말소가 적법했다는 것은 다투어지지 않았다(s22 \"적법하게 직권 말소된\"). 말소의 경위는 s16~s18"
+     "note": "말소의 경위는 s16, s17"
     },
     {
      "name": "f4",
@@ -390,17 +390,28 @@
      "prop": "w.vehicleReregistered = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s33",
+     "quote": "자동차관리법이 정한 사유와 절차에 따라 적법하게 직권으로 말소되었지만",
+     "prop": "w.deregistrationLawful",
+     "disputed": false
+    }
+   ],
    "doctrines_used": [
     "vehicle_lost"
    ],
-   "model": "kind := some .ordinary\nvehicleLien := some true\nvehicleDeregistered := some true\nvehicleReregistered := some true",
+   "model": "kind := some .ordinary\nvehicleLien := some true\nvehicleDeregistered := some true\nvehicleReregistered := some true\nderegistrationLawful := True",
    "status": "proved",
    "same_case_doctrine": [
     "vehicle_lost"
    ],
    "goal": "VehicleLienLost w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f2, hf.f3, ha.a1, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

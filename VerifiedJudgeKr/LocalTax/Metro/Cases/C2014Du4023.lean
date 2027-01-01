@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: branch_staff
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2013. 3. 23. 법률 제11690호로 개정되기 전의 것) 제13조 제2항 제1호" -/
   f1 : w.lawBefore = some 11690
@@ -39,16 +39,15 @@ structure Findings (w : World) : Prop where
   f5 : w.eventKind = .branch
   /-- [s12] 원문: "대도시인 인천 서구 (주소 2 생략) 등에 있는 이 사건 골프장 용지와 건물" -/
   f6 : w.propPlace = some .capital
+  /-- [s19] 원문: "이 사건 골프장의 운영관리를 위하여 이루어지는 인사보직 및 재무집행 등에 관한 각종 기안 및 결재에 관하여는 소외 2 회사의 대표이사가 최종 결정권한을 가질 뿐 원고가 이를 승인하는 등으로 관여할 수 있는 구조가 아니며 실제로 원고가 이에 관여한 흔적도 찾아볼 수 없다" -/
+  f7 : w.officeFacts = some .handsOff
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고가 소외 2 회사를 통하여 이 사건 골프장을 자신의 사업 또는 사무를 처리하기 위한 지점으로 사용하고 있다고 볼 수 없다" -/
-  a1 : ¬ BranchOk w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Heavy w := by
   apply not_heavy_of_not_trigger w hf.f3
   simp only [TriggerMet, hf.f5]
-  exact fun h => ha.a1 h.2.1
+  intro h
+  have hs := h.2.1.1
+  simp [hf.f7] at hs
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +58,11 @@ def model : World :=
     decreeBefore := some 24425
     tax := .acquisition
     eventKind := .branch
-    propPlace := some .capital }
+    propPlace := some .capital
+    officeFacts := some .handsOff }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -798,16 +798,16 @@
      "note": "법원은 '합리성이 없다고 단정할 수 없다'고만 했으므로 합리성이 있다(w.rational)가 아니라 합리성 결여의 부정으로 옮겼다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro ⟨_, _, hn⟩\nexact ha.a2 hn",
+   "status": "unproved",
    "model": "nonprofit := true\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, by simp [model, World.base]⟩⟩",
    "note": "거래보증금 지급이라는 행위 형태(form)는 판결문이 어느 호의 유형인지 말하지 않아 옮기지 않았다. 하급심 보강: 원심 인정사실에도 특수관계의 근거가 되는 지분율·임원 지위는 없다. 원심은 원고가 소외 1의 현금 출연으로 설립되었다고 인정했으나(a18), 소외 1이 소외 회사의 주주이고 출연금을 100% 출연했다는 부분은 피고가 특수관계자로 본 이유를 적은 처분 경위 문장의 괄호(a27·a28)에만 있고 소외 1의 소외 회사 지분율은 어디에도 없다. 그래서 Related w는 그대로 판단 전제로 둔다. 거래보증금 약정일(a100, 2003. 2. 27.)은 있으나 지급일은 피고가 본 내용(a27, 2003년 4월경)에만 있고 날짜가 특정되지 않아 actDate로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 거래보증금을 지급한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   },
   {
    "id": "2007두26711-2-②",
@@ -867,16 +867,16 @@
      "note": "법원은 '합리성이 없다고 단정할 수 없다'고만 했으므로 합리성이 있다(w.rational)가 아니라 합리성 결여의 부정으로 옮겼다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro ⟨_, _, hn⟩\nexact ha.a2 hn",
+   "status": "unproved",
    "model": "nonprofit := true\nactDate := 20000531\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, by simp [model, World.base]⟩⟩",
    "note": "예술품 설치라는 행위 형태(form)는 판결문이 어느 호의 유형인지 말하지 않아 옮기지 않았다. 하급심 보강: 원심 인정사실(a105)은 종로어학원을 '원고의 특수관계자'라고만 하고 근거 사실(지분율·임원 지위)을 적지 않았다. Related w는 그대로 판단 전제로 둔다. 구입·전시일(a106·a107)만 인정사실로 더했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 예술품을 설치한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ],
  "lower_sources": [

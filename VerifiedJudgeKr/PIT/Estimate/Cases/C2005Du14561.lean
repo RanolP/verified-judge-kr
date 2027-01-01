@@ -28,20 +28,20 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "신고한 각 사업연도의 매출액에 관하여는 실지조사하여" -/
-  f1 : w.sameObjectPartActual = true
-  /-- [s13] 원문: "매출누락액에 관하여는 당해 사업연도의 매매총이익률을 적용하여 추계하고" -/
-  f2 : w.sameObjectPartEstimated = true
+  f1 : ∀ y ∈ [1999, 2000, 2001], (⟨.corpTax, y, 1⟩ : TaxObject) ∈ w.auditedParts
+  /-- [s13] 원문: "각 사업연도의 매출누락액에 관하여는 당해 사업연도의 매매총이익률을 적용하여 추계하고" -/
+  f2 : ∀ y ∈ [1999, 2000, 2001], (⟨.corpTax, y, 1⟩ : TaxObject) ∈ w.estimatedParts
 
 theorem holding (w : World) (hf : Findings w) : Mixed w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨⟨.corpTax, 1999, 1⟩, hf.f1 1999 (by decide), hf.f2 1999 (by decide)⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    sameObjectPartActual := true
-    sameObjectPartEstimated := true }
+    auditedParts := [⟨.corpTax, 1999, 1⟩, ⟨.corpTax, 2000, 1⟩, ⟨.corpTax, 2001, 1⟩]
+    estimatedParts := [⟨.corpTax, 1999, 1⟩, ⟨.corpTax, 2000, 1⟩, ⟨.corpTax, 2001, 1⟩] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

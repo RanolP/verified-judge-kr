@@ -283,24 +283,28 @@
      "name": "a1",
      "src": "s37",
      "quote": "한·헝가리 조세조약의 거주자로서",
-     "prop": "w.liable"
+     "prop": "w.liable",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s37",
      "quote": "타인에게 이전할 법적 또는 계약상의 의무를 부담한 바 없이",
-     "prop": "¬ w.obligedToPass"
+     "prop": "¬ w.obligedToPass",
+     "disputed": true
     },
     {
      "name": "a3",
-     "src": "s40",
-     "quote": "명의와 실질 간에 괴리가 있다고 볼 수 없다",
-     "prop": "¬ w.nominalLacksControl"
+     "src": "s39",
+     "quote": "배당 소득을 실질적으로 지배·관리하였다고 봄이 타당하다",
+     "prop": "¬ w.nominalLacksControl",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "beneficial_owner",
-    "substance"
+    "nominal_owner",
+    "treaty_resident"
    ],
    "model": "asserted := .dividend\nclaimed := some .hungary\nrecipientState := some .hungary\nliable := True\nobligedToPass := False\nnominalLacksControl := False",
    "conclusion": {
@@ -312,9 +316,21 @@
    "proof": "refine ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩\nsimp [Relief, TreatyExcluded, hf.f1]",
    "same_case_doctrine": [
     "beneficial_owner",
-    "substance"
+    "nominal_owner"
    ],
-   "note": "법원은 조약의 제한세율 적용을 인정했을 뿐이어서 처분 전부가 위법한지는 말하지 않는다(약한 목표)."
+   "note": "법원은 조약의 제한세율 적용을 부인할 수 없다고 했을 뿐 처분 전부가 위법한지는 말하지 않는다.",
+   "strength": {
+    "goal_matches": "s41의 결론은 이 배당 소득에 한·헝가리 조약의 적용을 부인할 수 없다는 것이고, 대법원은 그 잘못만으로 파기했다(s43). 처분의 적법 여부는 환송심에 맡겼다.",
+    "basis_law": [
+     {
+      "law": "한·헝가리 조세조약",
+      "article": "제10조 제2항 (가)목",
+      "quote": "배당에 대한 원천지국 과세가 총 배당액의 5%를 초과할 수 없도록 규정하고 있다",
+      "via": "2018두38376 s15"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

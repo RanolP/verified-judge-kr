@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: construction_interest
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "구 지방세법(1984.12.31. 법률 제3757호로 개정되기 전의 것) 제111조 제1항" -/
   f1 : w.lawBefore = some 3757
@@ -37,17 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.costKind = some .constructionInterest
   /-- [s31] 원문: "차입한 건설자금의 이자로 지급된 것이 있음을 전제로 하여 과세표준으로 삼은 이 사건 과세처분" -/
   f5 : w.costInBase = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s31] 원문: "그 경락대금 430,000,000원의 지급을 위하여 특별히 금원을 차입하거나 차입한 건설자금의 이자로 지급한 것이 없다는 사실을 인정한 다음" -/
-  a1 : ¬ w.loanForAcq
+  f6 : w.loanUse = some .notForAcq
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostBarredOn w .named := by
-  refine ⟨hf.f5, ?_⟩
-  intro h
-  simp only [CostGroundMet, NamedIn, hf.f4] at h
-  exact ha.a1 h.2
+theorem holding (w : World) (hf : Findings w) : CostUnlawful w := by
+  exact costUnlawful_of_out w hf.f5 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f4, hf.f6⟩))))))
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +51,11 @@ def model : World :=
     lawBefore := some 3757
     cause := some .sale
     costKind := some .constructionInterest
-    costInBase := some true }
+    costInBase := some true
+    loanUse := some .notForAcq }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

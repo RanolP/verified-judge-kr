@@ -91,7 +91,20 @@
    "status": "proved",
    "goal": "¬ AdmissionService w",
    "proof": "simp [AdmissionService, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제1항 제15호",
+      "quote": "도서관ㆍ과학관ㆍ박물관ㆍ미술관ㆍ동물원 또는 식물원에의 입장",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5032"
+     }
+    ]
+   },
+   "note": "s8은 부수용역에 관한 상고이유도 배척했으나 그 부분은 증명하지 않는다(식사 편의 등이 무엇에 부수하는지 정할 사실이 없다)."
   }
  ]
 }

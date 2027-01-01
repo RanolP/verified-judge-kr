@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trust_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제34조 제1항" -/
   f1 : w.statute = .inheritanceTaxAct
@@ -33,14 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.transferDate = 19880616
   /-- [s9] 원문: "그 남편인 원고의 명의로 지분이전등기가 경료되었으나" -/
   f3 : w.transferee = .spouse
+  /-- [s9] 원문: "이 사건 부동산은 원래 원고가 자신의 자금으로 이를 매수 또는 신축한 것인데" -/
+  f4 : w.transfereeFunded = some true
+  /-- [s9] 원문: "그중 일부지분을 그의 처인 위 소외인에게 명의신탁하여 두었던 것이고" -/
+  f5 : w.trustedToTransferor = some true
+  /-- [s9] 원문: "명의신탁계약을 해지하여 소유 명의를 환원한 것" -/
+  f6 : w.trustEnded = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "그중 일부지분을 그의 처인 위 소외인에게 명의신탁하여 두었던 것이고, 그 지분이전등기는 그러한 명의신탁계약을 해지하여 소유 명의를 환원한 것에 불과하다는 사실을 확정" -/
-  a1 : w.trustReturn
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoTransfer w := by
-  exact noTransfer_of_trustReturn w hf.f1 ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable44 w := by
+  exact not_taxable44_of_noTransfer w (Or.inr (Or.inr ⟨hf.f1, Or.inr ⟨hf.f4, hf.f5, hf.f6⟩⟩))
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +51,12 @@ def model : World :=
     statute := .inheritanceTaxAct
     transferDate := 19880616
     transferee := .spouse
-    trustReturn := True }
+    transfereeFunded := some true
+    trustedToTransferor := some true
+    trustEnded := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: interim_regular
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로" -/
   f1 : w.tax = .national
@@ -41,14 +41,11 @@ structure Findings (w : World) : Prop where
   f6 : w.regularLandGain = true
   /-- [s6] 원문: "1992. 11. 6. 위 각 예정과세처분의 취소를 구하는 이 사건 소송을 제기한 사실, 그 후 피고가 이 사건 소송 계속중인 1995. 12. 5. 정기과세기간(1990. 1. 1.부터 1992. 12. 31.까지)에 대한 토지초과이득세로" -/
   f7 : w.duringInterimSuit = true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "그 후 청구를 변경하여 이 사건 정기과세처분의 취소를 구하면서도 종전의 주장을 그대로 유지하고 있으므로" -/
-  a1 : w.commonGround
+  f8 : w.pleaCarried = true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterimExcused w := by
-  exact ⟨hf.f1, hf.f6, hf.f7, hf.f3, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : InterimExcused w := by
+  exact ⟨hf.f1, hf.f6, hf.f7, hf.f3, Or.inr hf.f8⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,12 +56,12 @@ def model : World :=
     priorMerits := true
     suitFiled := some 19921106
     suitAmended := some 19960122
-    commonGround := True
+    pleaCarried := true
     regularLandGain := true
     duringInterimSuit := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -251,7 +251,10 @@
    "proof": "simp [Imposable, hf.f1, UnpaidBreach, hf.f2]",
    "same_case_doctrine": [
     "amendmentKeepsDuty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

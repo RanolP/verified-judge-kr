@@ -7,11 +7,11 @@ import VerifiedJudgeKr.Crim.DrunkDriving.Rules
 open VJK.Crim.DrunkDriving
 
 def onRoad (v : Vehicle) (d : VJK.Date) : World :=
-  { World.base with actDate := some d, vehicle := some v, operation := some .drove, place := some .road, bac := some 250 }
+  { World.base with actDate := some d, vehicle := some v, operation := some .drove, place := some .road, bac := some (.found 250) }
 
 macro "dui" : tactic =>
   `(tactic| simp [onRoad, World.base, DrunkDriving, Driver, CoveredVehicle, Driving, PlaceOk, OnRoad, OverLimit,
-    Std05, Std03, SinceAmended, byVersion, OldPenalty, Tier, TierInForce, Since2011, Era2011, VJK.Date])
+    Std05, Std03, SinceAmended, byVersion, OldPenalty, Tier, TierInForce, BacAtLeast, Proves, Since2011, Era2011, VJK.Date])
 
 -- 자전거: 음주운전은 서지만 구간은 서지 않는다
 example : DrunkDriving (onRoad .bicycle 20210101) := by dui

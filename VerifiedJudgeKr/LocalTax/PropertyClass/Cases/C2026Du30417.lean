@@ -57,6 +57,8 @@ namespace I2
 
 법원의 결론: 과세관청이 적용한 구분이 적법하다(파기환송은 그 방향)
 [s35] 원문: "이 사건 토지는 공장용 건축물의 부속토지에 해당하지 않으므로 이에 대해서는 분리과세를 적용할 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: permit_at_base_date
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -66,10 +68,12 @@ structure Findings (w : World) : Prop where
   /-- [s35] 원문: "해당 과세기준일인 2022. 6. 1." -/
   f2 : w.taxDate = 20220601
 
-theorem holding (w : World) (hf : Findings w) : ¬ PermittedConstruction w := by
-  intro ⟨⟨p, hp, hle⟩, _⟩
-  rw [hf.f1] at hp; injection hp with hp; subst hp
-  rw [hf.f2] at hle; exact absurd hle (by decide)
+theorem holding (w : World) (hf : Findings w) : ¬ w.completed → ¬ BuildingExists w := by
+  intro hc h
+  rcases h with h | ⟨⟨p, hp, hle⟩, _⟩
+  · exact hc h
+  · rw [hf.f1] at hp; injection hp with hp; subst hp
+    rw [hf.f2] at hle; exact absurd hle (by decide)
 
 #assert_no_extra_axioms holding
 

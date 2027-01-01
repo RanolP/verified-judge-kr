@@ -21,6 +21,8 @@ namespace I4
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s45] 원문: "원심의 판단에 상고이유 주장과 같이 소멸시효기간에 관한 법리를 오해하거나 그 기산점에 관하여 필요한 심리를 다하지 않은 등으로 판결에 영향을 미친 잘못이 없다"
+
+**미증명** (circular): 전제 a1의 날짜(2015. 1. 18.)는 법원이 소 제기일에서 3년을 거꾸로 센 날이다(s44). '그날까지는 손해 및 가해자를 알았다고 볼 수 없다'는 것은 다툰 점 그 자체이고 '소 제기 때 3년이 지나지 않았다'는 목표와 사실상 같은 말이어서, 규칙이 하는 일이 없다. 안 날을 사실에서 끌어낼 규칙이나 더 낮은 판단(가해자 인식, 인과관계 인식 등)도 판결문에 따로 없다(2027-01 검토에서 내림).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -32,11 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s44] 원문: "이 사건 소 제기일로부터 역산하여 3년이 되는 2015. 1. 18. 당시 피고가 원고에 대하여 차별적 처우의 불법행위를 하고 있다는 사실을 인식하였다고 인정하기 어렵다고 보아" -/
   a1 : ∀ k, w.knewOn k → 20150118 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w _ hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (Nat.le_refl _))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

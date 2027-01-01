@@ -139,15 +139,47 @@
      "src": "s9",
      "quote": "이 사건 주택을 보증금 8,000만 원",
      "prop": "w.deposit = some 80000000"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "위 확정판결에 기하여 2011. 7. 6. 대전지방법원 2011타경13739호로 이 사건 주택에 대한 강제경매(이하 ‘이 사건 경매’라 한다)를 신청하여 경매절차가 개시된 사실",
+     "prop": "w.ownAuction = true"
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "원고가 대항요건과 확정일자를 갖춘 임차인이라는 내용이 현황조사보고서와 매각물건명세서에 기재된 상태에서 이 사건 경매절차가 진행되어 이 사건 주택이 매각되었으므로",
+     "prop": "w.tenantOnRecord = true"
     }
    ],
-   "goal": "PriRequisites w",
-   "doctrines_used": [],
+   "goal": "PriRequisites w ∧ OwnAuctionClaim w",
+   "doctrines_used": [
+    "own_auction_is_exercise",
+    "own_auction_no_demand"
+   ],
    "status": "proved",
-   "proof": "exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩",
-   "model": "delivered := some 20080910\nregistered := some 20080910\nfixedDate := some 20080910\nrival := .unsecured\ndeposit := some 80000000",
+   "proof": "exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩, hf.f8, hf.f9⟩",
+   "model": "delivered := some 20080910\nregistered := some 20080910\nfixedDate := some 20080910\nrival := .unsecured\ndeposit := some 80000000\nownAuction := true\ntenantOnRecord := true",
    "note": "대법원이 실제로 다룬 것은 스스로 강제경매를 신청한 임차인에게 별도의 배당요구가 필요한지다. 배당요구는 이 영역의 규칙에 없으므로, 여기서 증명한 것은 제3조의2 제2항의 본문 요건(대항요건 + 확정일자, 상대방은 일반채권자)뿐이다. 파기환송 판결이지만 대법원이 우선 배당했어야 한다고 판단했으므로 결론을 lawful로 두었다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "own_auction_is_exercise",
+    "own_auction_no_demand"
+   ],
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 판단한 것은 배당요구 서류를 내지 않은 원고가 일반채권자보다 우선하여 배당받는지뿐이다. 막는 사유(통정허위표시 등)는 주장도 판단도 없고 결론 문장(s10)도 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제3조의2 제2항",
+      "quote": "임차주택(대지를 포함한다)의 환가대금(換價代金)에서 후순위권리자(後順位權利者)나 그 밖의 채권자보다 우선하여 보증금을 변제(辨濟)받을 권리가 있다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "8923"
+     }
+    ]
+   }
   }
  ]
 }

@@ -2776,6 +2776,13 @@
       "src": "s28",
       "quote": "원심의 위와 같은 판단은 정당하고"
      }
+    },
+    {
+     "name": "f3",
+     "src": "s28",
+     "quote": "임차건물을 전대한 것",
+     "prop": "w.moneyLoan = some false",
+     "note": "빌려준 것이 금전이 아니라 건물이다."
     }
    ],
    "assessments": [
@@ -2800,10 +2807,10 @@
    "unproved_reason": "판결문에 저가전대가 경제적 합리성을 결여했다는 판단 구절이 없다(원심이 인용한 제1심 b193도 '특수관계자에 대한 저가 임대로 부당행위계산에 해당한다'고만 했다). 특수관계: 제1심 인정사실(b183)에 전차인이 원고의 계열회사라는 사실은 있으나, 1999년 거래에서 계열회사가 특수관계인이 되려면 대규모기업집단이어야 하는데 그 사실이나 출자비율은 하급심에도 없어 Related w를 끌어낼 수 없다. 판단 전제로 둔다. 저가: 제1심에 평당 전대료(756,000원·324,000원)와 원고의 임차단가가 있으나 전차인별로 값이 둘이고, 비교 기준인 원고의 임차료가 특수관계인 아닌 자와의 거래라는 인정이 없어 시가(Market)를 규칙으로 끌어낼 수 없다. Below w도 판단 전제로 둔다.",
    "partial": {
     "goal": "Related w ∧ TypeMet w",
-    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f1]\nexact ha.a2"
+    "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [TypeMet, hf.f1]\nexact Or.inr (Or.inr ⟨by simp [hf.f3], ha.a2⟩)"
    },
-   "model": "form := .lending\nfyStart := 20020101\ntiesFromTaxpayer := [.groupAffiliate none]\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.groupAffiliate none, by simp [model, World.base], by simp [TieQualifies, NewDecree, AnyGroup, decreeHas, model, World.base]⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩⟩⟩",
+   "model": "form := .lending\nfyStart := 20020101\ntiesFromTaxpayer := [.groupAffiliate none]\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True\nmoneyLoan := some false",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.groupAffiliate none, by simp [model, World.base], by simp [TieQualifies, NewDecree, AnyGroup, decreeHas, model, World.base]⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩⟩⟩",
    "same_case_doctrine": []
   },
   {

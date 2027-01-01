@@ -64,18 +64,20 @@ namespace I2
 [s14] 원문: "위 2차 신체감정결과 추가로 밝혀진 후유정도에 따른 손해에 관한 한 원심의 위와 같은 판단은 그 결론에 있어서 정당한 것으로 수긍되고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 소송이 제기된 날임이 기록상 분명한 1985.2.2" -/
   f1 : w.claimDate = some 19850202
+  /-- [s9] 원문: "1982.11.15자 신체감정촉탁결과(이하 2차 감정결과라 한다)" -/
+  f2 : w.laterFoundOn = some 19821115
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "1982.11.15자 신체감정촉탁결과(이하 2차 감정결과라 한다)에 의하여 비로소 위 손해를 알게 된" -/
-  a1 : ∀ k, w.knewOn k → 19821115 ≤ k
+  /-- [s14] 원문: "2차 신체감정결과 밝혀진 원고의 후유증은 1차 신체감정결과만으로는 도저히 예견할 수 없을 정도로 현저히 무거운 것으로 보여지므로" -/
+  a1 : w.laterUnforeseen
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 19850202 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortInTime w := by
+  exact ⟨19850202, hf.f1, not_done_of_unknown (n := 19821115) (fun e he => .laterDamage _ hf.f2 ha.a1 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -83,10 +85,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19850202
-    knewOn := fun d => d = 19821115 }
+    laterFoundOn := some 19821115
+    laterUnforeseen := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

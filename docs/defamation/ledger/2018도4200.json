@@ -180,12 +180,6 @@
    "court_conclusion": "notGuilty",
    "findings": [
     {
-     "name": "f1",
-     "src": "s25",
-     "quote": "공소외인을 불러 단둘이 이야기를 하였던 점",
-     "prop": "w.reach = some .few"
-    },
-    {
      "name": "f2",
      "src": "s22",
      "quote": "소문을 듣고 납품업체 직원인 공소외인을 불러 그 소문의 진위를 확인하면서 공소외인도 그와 같은 입점비를 피해자에게 주었는지 질문",
@@ -211,9 +205,13 @@
    "same_case_doctrine": [
     "rumor_check"
    ],
-   "goal": "¬ G307Fact w ∧ ¬ G307False w",
-   "proof": "simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3]",
-   "note": "원심이 본 의도(자신도 입점비를 받아 유용하려 함)가 무엇이든 진위 확인을 위한 질문 과정에서 말한 것은 분명하다고 했다(s24). 고의 부정(s23)은 전제로 받지 않고 이 판결 s7의 일반론(85도588 참조)으로 끌어냈다. 85도588은 소문 자체를 물은 사안이고 \"질문을 하는 과정에서\" 한 발언까지 말한 것은 이 판결이다. 공연성에 관한 s25의 판단은 쓰지 않았다."
+   "goal": "¬ w.talkWithIntent → ¬ G307Fact w ∧ ¬ G307False w",
+   "proof": "intro h\nsimp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f2, hf.f3, h]",
+   "note": "원심이 본 의도(자신도 입점비를 받아 유용하려 함)가 무엇이든 진위 확인을 위한 질문 과정에서 말한 것은 분명하다고 했다(s24). 고의 부정(s23)은 전제로 받지 않고 이 판결 s7의 일반론(85도588 참조)으로 끌어냈다. 85도588은 소문 자체를 물은 사안이고 \"질문을 하는 과정에서\" 한 발언까지 말한 것은 이 판결이다. 공연성에 관한 s25의 판단은 쓰지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "고의를 인정할 다른 사정으로 나온 것은 원심이 든 의도(자신도 입점비를 받아 유용하려 했다, s12)뿐인데, 대법원은 그 의도가 무엇이든 고의를 판단하는 데 영향을 미칠 수 없다고 했다(s24). 그 밖의 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

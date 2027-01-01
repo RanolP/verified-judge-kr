@@ -61,6 +61,8 @@ inductive Asset
   | otherAsset
   /-- 그 밖의 자산(기타자산이 아닌 것). -/
   | other
+  /-- 주택청약예금증서(주택청약예금통장): 장래 아파트 분양에 당첨되면 명의를 넘겨받기로 하고 거래한 것. -/
+  | housingSubscription
   deriving Repr, DecidableEq
 
 /-- 거래 상대방. -/
@@ -95,6 +97,23 @@ inductive PriceSrc
   | inheritTaxValue
   /-- 기준시가(1978년까지는 시가표준액). -/
   | standard
+  deriving Repr, DecidableEq
+
+/-- 확정신고기한까지(또는 신고 때) 한쪽 가액의 증빙이라며 낸 서류가 어떤 것인가. 그런 서류뿐일 때만 적는다.
+법원이 그것만으로는 실지거래가액을 확인할 수 없다고 본 종류만 둔다. 믿을 수 있는지를 두고 다툰 계약서는 여기에 넣지 않고
+`filingConfirmed`(판단)로 받는다. -/
+inductive FiledDoc
+  /-- 신분·상속 관계만 증명하는 서류(호적등본, 주민등록등본). [법리 status_doc] 이런 서류만으로는 취득가액을 확인할 수 있는
+  증빙서류를 낸 것이 아니다(92누15352). -/
+  | statusRecord
+  /-- 양도자 자신의 주장내용을 적은 서류(원가보고서 등). [법리 own_statement] 지급사실을 확인할 수 있는 서류가 아니어서
+  증빙서류로 볼 수 없다(88누6245). -/
+  | ownStatement
+  /-- 내용이 사실과 다르게 작성된 계약서. [법리 false_doc] 그것으로는 실지거래가액을 확인할 수 없다(97누2771, 90누8558). -/
+  | falseContent
+  /-- 진정하게 성립했다고 인정할 증거가 없는 사문서. [법리 unauth_doc] 그것으로는 실지거래가액을 확인할 수 없다(96누5810). 사문서는
+  진정한 것임을 증명하여야 한다는 구 민사소송법 제328조는 소송에서의 증거력에 관한 조문이다. -/
+  | unauthenticated
   deriving Repr, DecidableEq
 
 /-- 기준시가라고 내세운 값이 나온 곳. -/
@@ -234,6 +253,28 @@ structure World where
   toOperator : Bool := false
   /-- 산 사람이 사업시행인가를 받거나 미리 사업시행자로 지정되어 시행자로 확정된 날. -/
   operatorFixed : Option Nat := none
+  -- 2027-01 강도 점검에서 더한 사실
+  /-- 취득 쪽 증빙이라며 낸 서류(그것뿐일 때). -/
+  acqDoc : Option FiledDoc := none
+  /-- 양도 쪽 증빙이라며 낸 서류(그것뿐일 때). -/
+  saleDoc : Option FiledDoc := none
+  /-- 취득할 때 그 자산의 가액도, 대가로 친 것의 액수도 당사자가 정하지 않았다. 이 값이 참이면서 `acqPrice`가 있는 사실관계는 없다. -/
+  acqUnfixed : Bool := false
+  /-- 함께 양도한 자산 가운데 일부의 실지취득가액을 인정할 증거가 없다. -/
+  partAcqUnknown : Bool := false
+  /-- 토지와 건물을 함께 넘기고 받은 하나의 대금으로 확인된 금액(각각의 가액은 나뉘어 있지 않다). 그런 대금이 확인되지 않으면
+  `none`이다. 이 값이 있으면서 `transferPrice = none`(확인할 수 없다는 인정)인 사실관계는 없다(아래 `LumpFound`). -/
+  lumpTotal : Option Int := none
+  /-- 매매계약을 맺고 계약금 말고 대가의 일부(중도금 등)를 받은 날. -/
+  partPaidDate : Option Nat := none
+  /-- 매매계약에서 대금으로 약정한 금액. -/
+  saleAgreed : Option Int := none
+  /-- 그 토지의 소재지가 국세청장이 정하는 특정지역(배율방법)에 든 날. -/
+  multiplierZone : Option Nat := none
+  /-- 과세관청이 처분에 쓴 (환산)취득가액. -/
+  acqUsedAmount : Option Int := none
+  /-- 법령의 산식대로 계산한 (환산)취득가액. -/
+  acqRightAmount : Option Int := none
 
 /-! ## 조문 버전
 
@@ -273,8 +314,11 @@ def DecLacks (w : World) (amend : Nat) (eff : Nat) : Prop :=
   Lacks w.transferDate w.decreeBefore w.decreeAsOf amend eff
 
 /-- 실지거래가액 원칙 시기(1975~1982년 양도분): 구 소득세법 제23조 제4항·제45조 제1항 제1호
-(법률 제3576호로 개정되기 전의 것). 제3576호 부칙 제3조: 1983. 1. 1. 이후 최초 양도분부터 새 법. -/
-def OldActualEra (w : World) : Prop := LawLacks w 3576 19830101
+(법률 제3576호로 개정되기 전의 것). 제3576호 부칙 제3조: 1983. 1. 1. 이후 최초 양도분부터 새 법. 다만 시행 전에 종전
+규정에 따라 양도시기가 도래한 것은 뺀다. 종전 규정(구 소득세법 제27조 제1항·제2항)은 매매계약을 맺고 계약금 말고 대가의
+일부를 받은 날을 양도시기로 한다. 그래서 그날이 1983년 전이면 등기가 그 뒤여도 이 시기의 양도다. -/
+def OldActualEra (w : World) : Prop :=
+  LawLacks w 3576 19830101 ∨ ∃ d, w.partPaidDate = some d ∧ d < 19830101
 
 /-- 그 가운데 법률이 "실지거래가액이 불분명한 경우" 기준시가(시가표준액)라고 정한 시기
 (법률 제3271호로 개정되기 전의 것). 제3271호 부칙 제3조: 공포(1980. 12. 13.) 후 최초 양도분부터 새 법. -/
@@ -332,6 +376,12 @@ def Found (w : World) : Prop := (∃ p, w.transferPrice = some p) ∧ (∃ a, w.
 
 /-- 취득 또는 양도 당시의 실지거래가액 가운데 어느 하나가 확인되지 않는다. -/
 def Unclear (w : World) : Prop := w.transferPrice = none ∨ w.acqPrice = none
+
+/-- 토지와 건물을 하나의 대금으로 함께 양도했고 취득가액이 확인된다. 가액의 구분이 불분명하면 기준시가에 비례하여 안분한 금액이
+각각의 실지양도가액이다(구 소득세법 시행령 제170조 제2항, 1979. 1. 1. 시행된 대통령령 제9229호부터). 함께 양도한 자산 가운데 하나만
+실지거래가액으로 산정하는 때에도 같다(90누7142). -/
+def LumpFound (w : World) : Prop :=
+  (∃ t, w.lumpTotal = some t) ∧ DecHas w 9229 19790101 ∧ ∃ a, w.acqPrice = some a
 
 /-- 한쪽의 실지거래가액만 확인된다. -/
 def OneSideFound (w : World) : Prop :=
@@ -407,7 +457,9 @@ inductive DealKind (w : World) : Prop
   /-- 같은 항 제7호, 시행령 제162조의2 제5항(대통령령 제17751호, 2002. 10. 1. 이후 양도분):
   3주택 이상을 소유한 1세대의 주택 양도. 부칙 제4조 제2항은 시행 전에 매매계약을 맺고 시행일부터 2월이 되는
   날까지 양도한 것에 종전 규정을 적용한다. 계약일을 담는 어휘가 없어 그 기간(2002. 12. 1.까지)의 양도분에는
-  이 규칙을 쓰지 않는다. -/
+  이 규칙을 쓰지 않는다.
+  소유한 주택에는 임대주택도 센다. 임대주택을 소유주택으로 보지 않는 구 조세특례제한법 제97조 제2항은 소득세법 제89조 제3호(1세대
+  1주택 비과세)를 적용할 때만의 조문이다. -/
   | threeHouses (n : Nat) : EraD w → DecHas w 17751 20021202 → w.isHouse = true → w.housesOwned = some n →
       3 ≤ n → DealKind w
   /-- 법 제96조 제2항 제9호, 시행령 제162조의2 제5항(대통령령 제19254호, 2006. 1. 1. 이후 양도분):
@@ -419,22 +471,49 @@ inductive DealKind (w : World) : Prop
 
 /-- 거래의 성질에 따른 실지거래가액 사유를 갖췄다.
 구 시행령 제170조 제4항 제1호·제2호는 실지거래가액을 확인할 수 있는 경우여야 한다.
-[법리] 과세관청의 조사나 사실심 변론종결 때까지 제출된 자료로 확인되면 된다(89누3717, 87누767). -/
-def DealGround (w : World) : Prop := DealKind w ∧ (EraB w → Found w)
+양쪽을 모두 실지거래가액으로 하려면 양쪽이 확인되어야 한다(같은 조 제1항 본문·단서).
+[법리 confirm_until_trial] 과세관청의 조사나 사실심 변론종결 때까지 제출된 자료로 확인되면 된다(89누3717, 87누767, 87누87).
+[법리 no_guess] 실지거래가액이 밝혀지지 않으면 추정한 금액을 실지거래가액으로 삼을 수 없다(93누23930, 91누7668). -/
+def DealGround (w : World) : Prop := DealKind w ∧ (EraB w → Found w ∨ LumpFound w)
+
+/-- 단순한 교환이면 실지양도가액을 확인할 수 없다. [법리 plain_exchange] 목적물의 금전가치를 표준으로 하는 가치적 교환으로서
+시가감정과 차액 정산을 한 때에는 확인할 수 있다(92누14472, 96누860, 94누6840, 98두19841).
+[법리 valued_exchange] 당사자가 가액을 쳐서 차액을 정산했어도 시가감정이 없었으면 단순한 교환이다(98두19841 s10). -/
+def PlainExchange (w : World) : Prop := w.exchange = true ∧ w.exchangeAppraised = some false
+
+/-- 신고한 가액이나 제출한 증빙서류로 취득 및 양도 당시의 실지거래가액이 확인된다고 할 수 없는 사정. 조문은 "취득 및 양도 당시의
+실지거래가액"을 요구하므로(구 시행령 제170조 제4항 제3호) 어느 한쪽만 그래도 사유가 서지 않는다. -/
+inductive Unprovable (w : World) : Prop
+  /-- 법원이 어느 증거로도 한쪽의 실지거래가액을 확인할 수 없다고 인정했다. 신고 때 낸 서류로도 확인되지 않는다. -/
+  | unclear : Unclear w → Unprovable w
+  /-- 취득 쪽 증빙이 `FiledDoc`에 적은 서류뿐이다. -/
+  | acqDoc (d : FiledDoc) : w.acqDoc = some d → Unprovable w
+  /-- 양도 쪽 증빙이 `FiledDoc`에 적은 서류뿐이다. -/
+  | saleDoc (d : FiledDoc) : w.saleDoc = some d → Unprovable w
+  /-- [법리 real_price] 실지거래가액은 시가가 아니라 거래 당시 급부의 대가로 실지 약정된 금액이다(97누6629, 92누14472).
+  취득할 때 가액도 대가의 액수도 정하지 않았으면 그런 금액이 없다. -/
+  | noAcqPrice : w.acqUnfixed = true → Unprovable w
+  /-- 양도한 자산 가운데 일부의 실지취득가액을 인정할 증거가 없다. -/
+  | partAcq : w.partAcqUnknown = true → Unprovable w
+  /-- 단순한 교환이어서 실지양도가액을 확인할 수 없다. -/
+  | plainExchange : PlainExchange w → Unprovable w
+
+/-- 신고한 가액 또는 제출한 증빙서류로 취득 및 양도 당시의 실지거래가액이 확인된다. -/
+def FilingProves (w : World) : Prop := w.filingConfirmed ∧ ¬ Unprovable w
 
 /-- 납세자의 신고에 따른 실지거래가액 사유를 갖췄다. -/
 inductive FilingGround (w : World) : Prop
   /-- 구 시행령 제170조 제4항 제3호(대통령령 제10977호, 제14083호 개정 전): 양도자가 신고 때 제출한 증빙서류로
   취득 및 양도 당시의 실지거래가액을 확인할 수 있는 경우.
   [법리] 확정신고기한까지 증빙서류를 제출했으면 신고가 없어도 된다(90누5429). -/
-  | docs : EraB w → DecLacks w 14083 19940101 → w.docsByFinalDeadline = true → w.filingConfirmed →
+  | docs : EraB w → DecLacks w 14083 19940101 → w.docsByFinalDeadline = true → FilingProves w →
       FilingGround w
   /-- 같은 호(대통령령 제14083호, 1994. 1. 1. 이후 양도분): 양도자가 실지거래가액으로 신고한 경우.
   [법리] 신고한 가액이 실지거래가액으로 확인되어야 한다(99두7227). -/
-  | filed94 : EraB w → DecHas w 14083 19940101 → FiledActual w → w.filingConfirmed → FilingGround w
+  | filed94 : EraB w → DecHas w 14083 19940101 → FiledActual w → FilingProves w → FilingGround w
   /-- 시행령 제166조 제4항 제3호(대통령령 제14860호): 양도자가 증빙서류를 갖추어 실지거래가액을 신고한 경우.
   제5항 제3호: 신고한 실지거래가액이 확인되지 않으면 제외할 수 있다. -/
-  | filed96 : EraC w → FiledActual w → w.filingConfirmed → FilingGround w
+  | filed96 : EraC w → FiledActual w → FilingProves w → FilingGround w
   /-- 법 제96조 제1항 제6호(법률 제6051호): 양도자가 증빙서류와 함께 확정신고기한까지 실지거래가액을 신고한 경우.
   신고가액이 사실과 다르면 확인된 가액으로 경정한다(법 제114조 제4항 단서).
   [법리] 확정신고기한까지 그 신고의 효력이 유지되어야 한다(2009두5237). -/
@@ -453,6 +532,26 @@ def DealExcluded (w : World) : Prop :=
 (양쪽이 확인되면 양쪽 모두, 한쪽만 확인되면 그쪽만: 제170조 제1항 단서), 양쪽을 모두 기준시가로 할 수 없다
 (87누767, 89누3717). -/
 def PublicGround (w : World) : Prop := EraB w ∧ DecLacks w 12767 19890801 ∧ PublicConfirmed w
+
+/-- 같은 항 제2호(제12767호 개정 전)의 사유가 있다: 국세청장이 지정하는 거래에서 양도 또는 취득 당시의 실지거래가액을
+확인할 수 있다. [법리 claim_until_trial] 이때도 제1호처럼 신고가 없어도 납세자가 실지거래가액에 의한 산정을 구할 수 있다
+(92누7290, 91누10701). -/
+def DirectiveGround (w : World) : Prop :=
+  EraB w ∧ DecLacks w 12767 19890801 ∧
+    (w.directiveDeal ∨ ((∃ t, w.transferDate = some t ∧ 19870126 ≤ t) ∧ w.asset = .realty ∧ WithinYear w)) ∧
+    ((∃ p, w.transferPrice = some p) ∨ ∃ a, w.acqPrice = some a)
+
+/-- 거래의 성질 때문에 과세관청이 양쪽을 모두 기준시가로 산정할 수 없다. 납세자도 이 사유를 내세워 실지거래가액에 의한 산정을 구할 수
+있다는 뜻이다.
+* 1989. 7. 31.까지 양도분: 구 시행령 제170조 제4항 제1호·제2호의 거래에서 실지거래가액이 확인된다. 1989. 8. 1. 전의 양도는
+  1991. 1. 1. 전의 양도이므로, 양도일이 없을 때는 법률 표기로도 가른다(법률 제4281호 전).
+* 2000. 1. 1. 이후 양도분: 법 제96조 제1항 각 호(제1호~제5호, 제6호의2, 제7호)의 거래는 실지거래가액에 "의한다".
+* 1989. 8. 1. 이후의 구 시행령 제170조 제4항 제2호는 넣지 않는다. [법리 spec_not_for_taxpayer] 투기거래를 불리하게 규율하려는
+  것이어서, 제3호 요건을 못 갖춘 납세자가 내세울 수 없다(96누631, 93누852).
+* 1996년 이후 결정분의 시행령 제166조 제4항 제1호·제2호도 같은 까닭으로 넣지 않았다. [법리 spec96_not_for_taxpayer] 이 조문을
+  두고 그렇게 말한 판결은 찾지 못했다(96누631은 제170조 사안이다). -/
+def DealBinds (w : World) : Prop :=
+  (LawLacks w 4281 19910101 ∧ (PublicGround w ∨ DirectiveGround w)) ∨ (EraD w ∧ DealKind w)
 
 /-! ## 실지거래가액 원칙 시기의 기준시가 사유 -/
 
@@ -475,13 +574,23 @@ def ShareUnclear (w : World) : Prop :=
 확인되면 확인된 쪽은 실지거래가액, 다른 쪽은 기준시가(1990. 9. 1.부터 환산가액)로 한다. -/
 def MixedOk (w : World) : Prop := EraB w ∧ DealKind w ∧ OneSideFound w
 
-/-- [법리] 기준시가로 양도차익을 산정해야 하는 경우에도
-* 그 양도차익은 실지양도가액을 넘을 수 없고(92누15352),
-* 그에 기초해 산출한 세액은 실지거래가액에 의한 양도차익을 넘을 수 없다(2001두5026).
-넘는 부분의 과세는 위법하다. 실지 양도차익은 실지양도가액에서 실지취득가액을 뺀 금액으로 본다. -/
-def CeilingExceeded (w : World) : Prop :=
-  (∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ p < g) ∨
-  (∃ t p a, w.standardTax = some t ∧ w.transferPrice = some p ∧ w.acqPrice = some a ∧ p - a < t)
+/-- [법리 ceiling] 기준시가로 산정한 양도차익이 확인된 실지양도가액을 넘는다(83누106, 87누483, 92누15352). -/
+def GainOver (w : World) : Prop :=
+  ∃ g p, w.standardGain = some g ∧ w.transferPrice = some p ∧ p < g
+
+/-- 실지양도가액. 법원이 인정한 금액이거나, 매매계약에서 대금으로 약정한 금액이다. [법리 real_price] 실지거래가액은 거래 당시 급부의
+대가로 실지 약정된 금액이다(97누6629, 92누14472). 그래서 약정한 대금을 나중에 다른 물건으로 대물변제받았는지는 묻지 않는다. -/
+def ActualSale (w : World) (p : Int) : Prop := w.transferPrice = some p ∨ w.saleAgreed = some p
+
+/-- [법리 ceiling] 기준시가에 의한 양도차익에 기초한 세액이 실지거래가액에 의한 양도차익을 넘는다(98두8827, 97누16190, 2001두5026).
+실지 양도차익은 실지양도가액에서 실지취득가액을 뺀 금액으로 본다. -/
+def TaxOver (w : World) : Prop :=
+  ∃ t p a, w.standardTax = some t ∧ ActualSale w p ∧ w.acqPrice = some a ∧ p - a < t
+
+/-- [법리 ceiling] 기준시가로 양도차익을 산정해야 하는 경우에도 그 양도차익은 실지양도가액을, 그에 기초해 산출한 세액은 실지거래가액에
+의한 양도차익을 넘을 수 없다(96누860이 둘을 함께 말한다). 넘는 부분의 과세는 위법하다. 넘는다는 것은 납세자가 증명한다(97누14187,
+98두8827). -/
+def CeilingExceeded (w : World) : Prop := GainOver w ∨ TaxOver w
 
 /-! ## 2000년부터의 추계 -/
 
@@ -494,37 +603,37 @@ def EstimateOpen (w : World) : Prop :=
 
 /-! ## 결론 -/
 
+/-- 양도차익을 기준시가로 산정하여야 한다(납세자가 실지거래가액에 의한 산정을 구할 수 없다): 기준시가 원칙 시기에 신고 사유도 없고,
+거래의 성질에 따라 양쪽 기준시가를 막는 사유(`DealBinds`)도 없다. 처분이 무엇을 썼는지는 말하지 않는다. -/
+def StdBasis (w : World) : Prop := StdEra w ∧ ¬ FilingGround w ∧ ¬ DealBinds w
+
 /-- 과세관청이 쓴 기준이 법령에 맞다.
 * 실지거래가액: 1975~1982년 양도분은 실지거래가액이 모두 확인된다. 새 실지거래가액 원칙 시기다. 기준시가 원칙
   시기에는 신고 사유가 있거나, 거래 사유가 있고 투기성 없는 거래로 제외되지 않는다.
-* 기준시가: 기준시가 원칙 시기에 신고 사유도 없고 법인 등과의 거래 사유도 없다. 또는 실지거래가액 원칙 시기에
-  기준시가 사유를 갖췄다.
-  ([법리] 1989. 8. 1. 이후의 구 시행령 제170조 제4항 제2호는 투기거래를 불리하게 다루려는 규정이어서 납세자가 이를
-  내세워 실지거래가액 산정을 구할 수 없다: 96누631. 같은 취지의 그 전 제2호(국세청장 지정 거래)도 기준시가 과세를
-  막는 사유로 두지 않았다.)
+* 기준시가: 기준시가로 산정하여야 한다(`StdBasis`). 또는 실지거래가액 원칙 시기에 기준시가 사유를 갖췄다.
 * 혼합: 구 시행령 제170조 제1항 단서. -/
 def Lawful (w : World) : Prop :=
   match w.assessed with
   | .actual =>
     (OldActualEra w ∧ Found w) ∨ NewActualEra w ∨
     (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w)))
-  | .standard => (StdEra w ∧ ¬ FilingGround w ∧ ¬ PublicGround w) ∨ OldStandardGround w ∨ ShareUnclear w
+  | .standard => StdBasis w ∨ OldStandardGround w ∨ ShareUnclear w
   | .mixed => MixedOk w
   | .estimated => EstimateOpen w ∧ w.estimable
 
 /-- 과세관청이 쓴 기준을 쓸 수 없다(또는 세액이 한도를 넘는다).
 * 실지거래가액으로 과세했으나: 실지거래가액 원칙 시기에 기준시가 사유가 있다. 또는 기준시가 원칙 시기에
-  신고 사유가 없고, 거래 사유도 없거나 투기성이 없어 제외된다.
+  신고 사유가 없고, 거래 사유도 없거나 투기성이 없어 제외되거나 취득할 때 가액을 정하지 않아 실지취득가액이 없다.
 * 기준시가로 과세했으나: 실지거래가액 원칙 시기에 실지거래가액이 모두 확인된다. 또는 기준시가 원칙 시기에
-  신고 사유를 갖췄다. 또는 법인 등과의 거래 사유가 있다(`PublicGround`). 또는 세액이 한도를 넘는다.
+  신고 사유를 갖췄다. 또는 1989. 8. 1. 전의 거래 사유가 있다(`PublicGround`, `DirectiveGround`). 또는 세액이 한도를 넘는다.
 * 혼합으로 과세했으나: 1980~1982년 양도분이다([법리] 1982년까지의 구 시행령 제170조 제1항 단서(대통령령 제9698호로
   신설)는 모법에 근거가 없어 무효다: 83누738). 또는 양쪽 실지거래가액이 모두 확인된다(89누3717). -/
 def Unlawful (w : World) : Prop :=
   match w.assessed with
-  | .actual => OldStandardGround w ∨ (StdEra w ∧ ¬ FilingGround w ∧ (¬ DealGround w ∨ DealExcluded w))
+  | .actual => OldStandardGround w ∨ (StdEra w ∧ ¬ FilingGround w ∧ (¬ DealGround w ∨ DealExcluded w ∨ w.acqUnfixed = true))
   | .standard =>
     ((OldActualEra w ∨ NewActualEra w) ∧ Found w) ∨ (StdEra w ∧ FilingGround w) ∨ PublicGround w ∨
-    CeilingExceeded w
+    CeilingExceeded w ∨ DirectiveGround w
   | .estimated => LawHas w 6051 20000101 ∧ Found w
   | .mixed => (OldActualEra w ∧ DecHas w 9698 19800101) ∨ (EraB w ∧ DealKind w ∧ Found w)
 
@@ -554,13 +663,13 @@ def ClaimableUntilTrial (w : World) : Prop := EraB w ∧ DecLacks w 12767 198908
 def StdDespiteSpec (w : World) : Prop :=
   EraB w ∧ DecHas w 12767 19890801 ∧ w.assessed = .standard ∧ w.actualGainBelowStd = true
 
-/-- [법리] 단순한 교환이면 실지양도가액을 확인할 수 없다. 목적물의 금전가치를 표준으로 하는 가치적 교환으로서 시가감정과
-차액 정산을 한 때에는 확인할 수 있다(92누14472, 96누860, 98두19841). -/
-def PlainExchange (w : World) : Prop := w.exchange = true ∧ w.exchangeAppraised = some false
+/-- 기준시가 과세의 세액이 실지 양도차익의 한도를 넘어 위법하다. 실지양도가액을 확인할 수 없는 단순한 교환에는 한도를 댈 수 없다.
+[법리 joint_compare] 같은 과세연도에 여러 자산을 양도했으면 자산마다 견주지 않고, 모두 합쳐 정산한 실지 양도차익과 견준다
+(97누11829, 98두8827). 그래서 함께 양도한 자산 가운데 일부의 실지취득가액을 모르면 견줄 금액이 없고, 한도를 넘는다고 할 수 없다. -/
+def TaxCeilingDue (w : World) : Prop := TaxOver w ∧ ¬ PlainExchange w ∧ w.partAcqUnknown = false
 
-/-- 기준시가 과세가 실지양도가액·실지 양도차익의 한도를 넘어 위법하다. 실지양도가액을 확인할 수 없는 단순한 교환에는
-한도를 댈 수 없다. -/
-def CeilingDue (w : World) : Prop := CeilingExceeded w ∧ ¬ PlainExchange w
+/-- 기준시가 과세가 실지양도가액·실지 양도차익의 한도를 넘어 위법하다. -/
+def CeilingDue (w : World) : Prop := (GainOver w ∧ ¬ PlainExchange w) ∨ TaxCeilingDue w
 
 /-- 취득가액으로 쓴 값이 법령상 취득 당시의 실지거래가액으로 인정된다: 실지거래가액 자체이거나, 2000. 1. 1. 이후 양도분에서
 상속받은 자산에 쓴 상속개시일 현재 상증법 평가액이다(시행령 제163조 제9항, 대통령령 제16664호. [법리] 이 조항은
@@ -591,12 +700,32 @@ def GiftEstimateOpen (w : World) : Prop :=
   LawHas w 6051 20000101 ∧ DecLacks w 20618 20080222 ∧ w.burdenedGift = true ∧
     (NewActualEra w ∨ (StdEra w ∧ (FilingGround w ∨ (DealGround w ∧ ¬ DealExcluded w))))
 
+/-- 부동산을 취득할 수 있는 권리다(구 시행령 제44조 제4항 제2호). [법리 subscription_right] 주택청약예금증서의 양도는 당첨되면
+아파트를 분양받을 수 있는 권리의 양도여서 여기에 든다(85누424, 85누332). -/
+def IsRealtyRight (w : World) : Prop := w.asset = .realtyRight ∨ w.asset = .housingSubscription
+
 /-- 기준시가라고 내세운 값이 법령이 정한 기준시가가 아니다. 1982년까지 토지·건물과 부동산을 취득할 수 있는 권리의 기준시가는
 국세청장이 정하는 특정지역의 배율방법에 의한 가액이거나 지방세법상의 과세시가표준액에 의한 가액이다(구 법 제60조,
 구 시행령 제115조 제1항 제1호, 대통령령 제10977호로 개정되기 전). -/
 def NotStdValue (w : World) : Prop :=
-  OldActualEra w ∧ (w.asset = .realty ∨ w.asset = .realtyRight) ∧
+  OldActualEra w ∧ (w.asset = .realty ∨ IsRealtyRight w) ∧
     ∃ s, w.stdSource = some s ∧ s ≠ .multiplier ∧ s ≠ .localTaxBase
+
+/-- 1982년까지의 양도에서 양도가액은 확인된 실지양도가액으로 한다(구 소득세법 제23조 제4항). [법리 presumption_rebuttable] 신고가 없어도
+자료로 실지거래가액이 밝혀지면 그에 의한다(83누553). -/
+def SaleByActual (w : World) : Prop := OldActualEra w ∧ ∃ p, w.transferPrice = some p
+
+/-- 토지의 기준시가를 배율방법이 아니라 양도·취득가액 모두 지방세법상의 과세시가표준액으로 정하여야 한다. 1980. 1. 1.부터
+1987. 5. 7.까지 양도한 토지로서 구 시행령 제115조 제1항 제1호·제3항의 해석이다. [법리 zone_at_acq] 양도 당시 특정지역에
+들었어도 취득 당시에 들지 않았으면 배율방법도 제3항의 환산방법도 쓸 수 없다(86누576, 90누8558, 84누244). -/
+def StdByLocalTax (w : World) : Prop :=
+  DecHas w 9698 19800101 ∧ DecLacks w 12154 19870508 ∧ w.asset = .realty ∧
+    ∃ a z, w.acqDate = some a ∧ w.multiplierZone = some z ∧ a < z
+
+/-- 처분이 쓴 취득가액이 바른 취득가액보다 적지 않다. [법리 no_harm] 과세처분의 적법 여부는 정당한 세액을 넘는지로 가린다(97누19687).
+취득가액을 바른 금액보다 높게 잡은 잘못은 양도차익과 세액을 줄일 뿐이어서 처분을 취소할 사유가 아니다(92누4710). -/
+def AcqNotShort (w : World) : Prop :=
+  ∃ u r, w.acqUsedAmount = some u ∧ w.acqRightAmount = some r ∧ r ≤ u
 
 /-- 양도가액에서 공제할 취득가액과 개량비의 합. 취득가액(구 법 제45조 제1항 제1호)과 설비비·개량비(제2호)는 따로 공제한다.
 [법리] 실지취득가액이 확인되면, 개량비의 액이 확인되지 않아도 취득가액만 공제하고 취득가액을 기준시가로 바꾸지 않는다
@@ -624,8 +753,9 @@ def BaseDay (w : World) : Option Nat :=
   | _, _ => none
 
 /-- 그 사업의 시행자에게 양도했다. 사업의 종류를 모르면(`project = none`) 서지 않으므로, 그때 `¬ Special85 w`를 결론으로
-쓰면 안 된다. [법리] 토지등소유자가 시행하는 도시환경정비사업에서는 양도 당시 이미 사업시행인가를
-받았거나 미리 사업시행자로 지정된 사람이어야 하고, 나중에 인가를 받은 것으로는 안 된다(2009두14088). -/
+쓰면 안 된다. 조문은 "당해 사업시행자에게 양도"할 것을 요구한다(구 조세특례제한법 제85조). [법리 owner_operator] 토지등소유자가
+직접 시행하는 도시환경정비사업에서는 사업시행인가를 받아야 비로소 사업을 시행할 권한이 있으므로(2011두19994), 양도 당시 이미
+인가를 받았거나 미리 사업시행자로 지정된 사람이어야 하고, 나중에 인가를 받은 것으로는 안 된다(2009두14088). -/
 def SoldToOperator (w : World) : Prop :=
   match w.project with
   | some .ownerRenewal => ∃ o t, w.operatorFixed = some o ∧ w.transferDate = some t ∧ o ≤ t
@@ -652,10 +782,28 @@ theorem lacks_of_date (d : Nat) (b a : Option Nat) (amend : Nat) (eff : Nat) (h 
 theorem not_filing_of_not_confirmed (w : World) (hD : ¬ EraD w) (h : ¬ w.filingConfirmed) : ¬ FilingGround w := by
   intro g
   cases g with
-  | docs _ _ _ hc => exact h hc
-  | filed94 _ _ _ hc => exact h hc
-  | filed96 _ _ hc => exact h hc
+  | docs _ _ _ hc => exact h hc.1
+  | filed94 _ _ _ hc => exact h hc.1
+  | filed96 _ _ hc => exact h hc.1
   | filed00 hd _ _ => exact hD hd
+
+/-- 증빙으로 확인될 수 없는 사정이 있으면 1999년까지의 신고 사유는 없다. -/
+theorem not_filing_of_unprovable (w : World) (hD : ¬ EraD w) (h : Unprovable w) : ¬ FilingGround w := by
+  intro g
+  cases g with
+  | docs _ _ _ hc => exact hc.2 h
+  | filed94 _ _ _ hc => exact hc.2 h
+  | filed96 _ _ hc => exact hc.2 h
+  | filed00 hd _ _ => exact hD hd
+
+/-- 1989. 8. 1. 이후(또는 법률 제4281호 이후)의 2000년 전 양도에는 양쪽 기준시가를 막는 거래 사유가 없다. -/
+theorem not_binds (w : World) (hD : ¬ EraD w)
+    (h : ¬ DecLacks w 12767 19890801 ∨ ¬ LawLacks w 4281 19910101) : ¬ DealBinds w := by
+  intro g
+  rcases g with ⟨hl, hp | hp⟩ | ⟨hd, _⟩
+  · exact h.elim (fun x => x hp.2.1) (fun x => x hl)
+  · exact h.elim (fun x => x hp.2.1) (fun x => x hl)
+  · exact hD hd
 
 /-- 실지거래가액으로 신고한 적이 없고 기한 안에 증빙도 내지 않았으면 신고 사유는 없다. -/
 theorem not_filing_of_unfiled (w : World) (h1 : w.prelim ≠ .actual) (h2 : w.final ≠ .actual)
@@ -667,13 +815,18 @@ theorem not_filing_of_unfiled (w : World) (h1 : w.prelim ≠ .actual) (h2 : w.fi
   | filed96 _ hf _ => exact hf.elim h1 h2
   | filed00 _ hf _ => exact hf.elim h2 (fun h => h1 h.1)
 
-/-- 1983~1995년에는 실지거래가액이 한쪽이라도 확인되지 않으면 거래 사유를 갖추지 못한다. -/
-theorem not_deal_of_unclear (w : World) (hB : EraB w) (h : Unclear w) : ¬ DealGround w := by
+/-- 1983~1995년에는 실지취득가액이 확인되지 않으면 양쪽을 실지거래가액으로 할 거래 사유를 갖추지 못한다. -/
+theorem not_deal_of_acq (w : World) (hB : EraB w) (h : w.acqPrice = none) : ¬ DealGround w := by
   intro ⟨_, hf⟩
-  obtain ⟨⟨p, hp⟩, ⟨a, ha⟩⟩ := hf hB
-  cases h with
-  | inl h => simp [hp] at h
-  | inr h => simp [ha] at h
+  rcases hf hB with ⟨_, ⟨a, ha⟩⟩ | ⟨_, _, ⟨a, ha⟩⟩ <;> simp [ha] at h
+
+/-- 실지양도가액이 확인되지 않아도(함께 양도한 대금을 나눌 경우가 아니면) 같다. -/
+theorem not_deal_of_sale (w : World) (hB : EraB w) (h : w.transferPrice = none) (hl : w.lumpTotal = none) :
+    ¬ DealGround w := by
+  intro ⟨_, hf⟩
+  rcases hf hB with ⟨⟨p, hp⟩, _⟩ | ⟨⟨t, h1⟩, _⟩
+  · simp [hp] at h
+  · simp [hl] at h1
 
 /-- 1989. 8. 1. 이후 양도분에는 법인 등과의 거래 사유(구 시행령 제170조 제4항 제1호)가 없다. -/
 theorem not_public_of_date (w : World) (d : Nat) (hd : w.transferDate = some d) (h : 19890801 ≤ d) :

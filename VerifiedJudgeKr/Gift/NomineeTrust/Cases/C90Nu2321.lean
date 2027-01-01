@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 def model : World :=
   { World.base with
     asset := .land
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩

@@ -136,14 +136,14 @@
     },
     {
      "name": "f2",
-     "src": "s15",
-     "quote": "원고는 2004. 7. 31.",
+     "src": "s11",
+     "quote": "당초처분일인 2004. 7. 31.",
      "prop": "w.originalOn = some 20040731"
     },
     {
      "name": "f3",
-     "src": "s15",
-     "quote": "피고는 2005. 6. 10.",
+     "src": "s11",
+     "quote": "2005. 6. 10. 피고의 증액경정처분이 있었음",
      "prop": "w.increaseOn = some 20050610"
     },
     {
@@ -158,12 +158,18 @@
    "goal": "OriginalClosed w",
    "proof": "exact OriginalClosed.localPaid 20040731 20050610 hf.f1 hf.f4 hf.f2 hf.f3 (by decide)",
    "doctrines_used": [
-    "closed_original"
+    "closed_original",
+    "local_applies"
    ],
    "model": "originalForm := some .localSelfPayment\noriginalOn := some 20040731\nincreaseOn := some 20050610\nappealedOriginal := some false",
    "same_case_doctrine": [
-    "closed_original"
-   ]
+    "closed_original",
+    "local_applies"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s11-s12)은 당초처분세액의 취소를 구하는 부분이 부적법하다는 것뿐이다. 증액된 세액의 당부는 s15-s17이 따로 판단한다."
+   }
   }
  ]
 }

@@ -215,7 +215,7 @@
    "court_conclusion": "lawful",
    "conclusion": {
     "src": "s24",
-    "quote": "망인이 상속개시일 전에 비상장법인인 소외회사에게 증여한 이 사건 토지의 증여일 당시의 시가로 평가한 가액을 상속세 과세가액에 산입하고"
+    "quote": "그것이 중복과세금지 또는 실질과세의 원칙에 반한다고 할 수는 없다 할 것이다"
    },
    "findings": [
     {
@@ -250,13 +250,25 @@
     }
    ],
    "assessments": [],
-   "goal": "GiftAdded w",
+   "goal": "GiftAddedPart w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine ⟨hf.f3, .nonHeir, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩\n· simp [Gift105, verIn, hf.f1]\n· simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]",
+   "proof": "show GiftAdded w\nrefine ⟨hf.f3, .nonHeir, hf.f5, Or.inr (Or.inr ⟨?_, ?_⟩)⟩\n· simp [Gift105, verIn, hf.f1]\n· simp [InYears, Within, Donee.isHeir, oldYears, newYears, hf.f4, hf.f2]",
    "model": "lawBefore := some 6301\ndeath := some 20000928\ngiftMade := true\ngiftTiming := .on 19991229\ndonee := some .nonHeir",
-   "note": "s8은 원심 인정사실이고 대법원은 s24에서 같은 사실을 전제로 판단한 뒤 s25에서 원심 판단을 정당하다고 했다. 수증자는 법인(소외회사)이어서 상속인이 아닌 자다. 증명한 것은 가산 요건(상속인 아닌 자에 대한 5년 이내 증여)뿐이다. 법원이 실제로 다툰 것은 가산한 토지를 그 회사 비상장주식의 순자산가액에 다시 넣어 평가한 것이 중복과세인지인데, 이는 주식 평가(제63조) 문제여서 이 영역 규칙과 목표에 없다.",
-   "same_case_doctrine": []
+   "note": "s8은 원심 인정사실이고 대법원은 s24에서 같은 사실을 전제로 판단한 뒤 s25에서 원심 판단을 정당하다고 했다. 수증자는 법인(소외회사)이어서 상속인이 아닌 자다. 증명한 것은 가산 요건(상속인 아닌 자에 대한 5년 이내 증여)뿐이다. 법원이 실제로 다툰 것은 가산한 토지를 그 회사 비상장주식의 순자산가액에 다시 넣어 평가한 것이 중복과세인지인데, 이는 주식 평가(제63조) 문제여서 이 영역 규칙과 목표에 없다. (2027-01 강도 점검) 법원의 결론은 토지를 가산하고 그 법인 주식 평가에도 넣은 것이 중복과세가 아니라는 것이라, 가산 요건만 말하는 이 목표를 약한 목표로 옮겼다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제13조 제1항 제2호",
+      "quote": "상속개시일전 5년이내에 피상속인이 상속인이 아닌 자에게 증여한 재산가액",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6124"
+     }
+    ]
+   }
   }
  ]
 }

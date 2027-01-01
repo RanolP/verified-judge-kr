@@ -250,7 +250,27 @@
    "goal": "Deductible w",
    "proof": "exact .wages hf.f1\n",
    "model": "wages := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제12조 제2항",
+      "quote": "제9조제3항에서 \"손비\"라 함은 법에 규정한 것을 제외하고 다음 각호에 게기하는 것으로 한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "9794"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제12조 제2항 제3호",
+      "quote": "3\\. 인건비. 4\\. 고정자산의 수선비.",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "9794"
+     }
+    ]
+   }
   }
  ]
 }

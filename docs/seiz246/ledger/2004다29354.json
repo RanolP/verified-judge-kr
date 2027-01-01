@@ -175,8 +175,7 @@
    "goal": "Stands w",
    "doctrines_used": [
     "prior_transfer",
-    "conditional_claim",
-    "overlap_at_service"
+    "conditional_claim"
    ],
    "status": "proved",
    "proof": "refine ⟨⟨hf.f1, Or.inl ⟨19971124, by simp [serviceDate, hf.f8, hf.f2]⟩, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, by simp [hf.f7], ?_⟩\nintro o ho\nsimp [hf.f7] at ho\nsubst ho\nhave hl := (List.take_append_drop 2 w.rivals).symm\nrw [hf.f5, hf.f6] at hl\nrefine ⟨by simp [hl], Or.inr (Or.inl ?_)⟩\nintro r hr\nrw [hl] at hr\nsimp at hr\nrcases hr with h | h | h | h | h | h <;> subst h <;>\n  simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, hf.f2, hf.f8, precedes]",
@@ -185,7 +184,19 @@
    "assessments": [],
    "same_case_doctrine": [
     "prior_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제563조 제5항",
+      "quote": "전부명령이 제3채무자에게 송달될 때까지 그 금전채권에 관하여 다른 채권자가 압류ㆍ가압류 또는 배당요구를 한 때에는 전부명령은 효력이 없다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5454"
+     }
+    ]
+   }
   }
  ]
 }

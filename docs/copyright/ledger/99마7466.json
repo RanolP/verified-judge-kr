@@ -160,6 +160,9 @@
     "publish_consent_irrevocable"
    ],
    "note": "s12의 법리(이 판결이 세움, 자기 법리)와 제11조 제2항의 추정에 따른다. 결론 가운데 공표 동의 철회 불가만 다룬다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "publish_consent_irrevocable"
    ]

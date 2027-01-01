@@ -169,14 +169,16 @@
      "src": "s16",
      "quote": "원심판결이 인정한 매매사례들은 모두 실제에 있어서는 소외 1이 당사자가 되어 제3자를 내세우는 등의 방법으로 소외 회사의 경영권을 확보하기 위하여 체결한 매매계약에서 형성된 가격들이어서 이를 소외 회사 주식의 객관적 교환가치를 적정하게 반영하는 정상적인 거래로 인하여 형성된 가격이라고 하기는 어렵고",
      "prop": "∀ e, e ∈ w.evidence → (e.date = some 19991218 ∨ e.date = some 19991205 ∨ e.date = some 19991221) → ¬ w.sound e",
-     "note": "원심이 인정한 매매사례 3건(1999. 12. 18., 12. 5., 12. 21.)에 대한 판단이다."
+     "note": "원심이 인정한 매매사례 3건(1999. 12. 18., 12. 5., 12. 21.)에 대한 판단이다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "달리 이 사건 주식의 시가를 인정할 자료도 없으므로",
      "prop": "∀ e, e ∈ w.evidence → ¬ (e.date = some 19991218 ∨ e.date = some 19991205 ∨ e.date = some 19991221) → ¬ MarketValue w e",
-     "note": "원심 판단이고 대법원이 s16에서 수긍했다. '달리 시가를 인정할 자료가 없다'는 것은 법원의 판단이므로 닫힌 목록(인정사실)이 아니라 판단 전제로 받았다."
+     "note": "원심 판단이고 대법원이 s16에서 수긍했다. '달리 시가를 인정할 자료가 없다'는 것은 법원의 판단이므로 닫힌 목록(인정사실)이 아니라 판단 전제로 받았다.",
+     "disputed": false
     }
    ],
    "goal": "HardToAssess w",
@@ -187,10 +189,13 @@
    "proof": "intro e he\ncases Classical.em (e.date = some 19991218 ∨ e.date = some 19991205 ∨ e.date = some 19991221) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h)\n| inr h => exact ha.a2 e he h",
    "model": "act := some .ietga\nbaseDate := 19991226\ncause := .gift\nasset := .unlistedShare\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 40511, date := some 19991218, own := true }, { kind := .sale, amount := 19000, date := some 19991205, own := true }, { kind := .sale, amount := 26000, date := some 19991221, own := true }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by simp [model, World.base], by simp [model, World.base]⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ h\n  exact h\n· intro e he hn hm\n  exact not_market_of_not_sound (fun h => h) hm",
-   "note": "상고이유 제1점은 비상장주식의 시가 인정만 다투었고 보충적 평가방법의 산식 적용은 다투어지지 않았다. 보충적 평가방법을 법령대로 적용했다는 판단 구절이 따로 없어 결론 전체(Lawful w)가 아니라 '시가를 산정하기 어려운 경우'(HardToAssess w)만 증명했다. (검토) 닫힌 목록 등식 w.evidence = […]을 인정사실에서 빼고, 매매사례 3건은 원소 사실로, '달리 시가를 인정할 자료도 없다'는 판단 전제(a2)로 옮겼다.",
+   "note": "상고이유 제1점은 비상장주식의 시가 인정만 다투었고 보충적 평가방법의 산식 적용은 다투어지지 않았다. 보충적 평가방법을 법령대로 적용했다는 판단 구절이 따로 없어 결론 전체(Lawful w)가 아니라 '시가를 산정하기 어려운 경우'(HardToAssess w)만 증명했다. (검토) 닫힌 목록 등식 w.evidence = […]을 인정사실에서 빼고, 매매사례 3건은 원소 사실로, '달리 시가를 인정할 자료도 없다'는 판단 전제(a2)로 옮겼다. 결론 문장(s16)이 정당하다고 한 원심 판단에는 보충적 평가방법에 따라 가액을 산정한 처분이 적법하다는 것까지 들어 있어 goal_matches를 적지 않았다.",
    "same_case_doctrine": [
     "objective_value"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -474,7 +474,11 @@
    "assessments": [],
    "goal": "LeavePayOnOrdinary w",
    "proof": "exact hf.f1",
-   "model": "leaveBasisSet := some false"
+   "model": "leaveBasisSet := some false",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제2점에 관한 결론(s37)은 연차휴가수당을 통상임금을 기초로 산정하여야 한다는 것뿐이고 목표가 그것이다. 수당 청구권이 있는지는 다투지 않았다."
+   }
   }
  ]
 }

@@ -49,7 +49,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "연립주택을 건축하기 위하여 이 사건 토지 및 건물을 취득하고" -/
-  a1 : w.related
+  a1 : Related w
   /-- [s10] 원문: "취득세 및 등록세 중과의 각 유예기간 내에 주택건설에 착공 내지 사용하지 못한 데에 정당한 사유가 있다고 볼 수 없고" -/
   a2 : ¬ w.justCause
   /-- [s10] 원문: "1990. 2. 9. 대도시 내에서 주택건설업 등을 목적으로 하여 설립된 원고 회사가" -/

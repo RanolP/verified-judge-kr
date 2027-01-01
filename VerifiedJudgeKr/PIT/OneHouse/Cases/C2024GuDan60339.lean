@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s36] 원문: "이 사건 종전 주택의 양도에 따른 소득이 구 소득세법 제89조 제1항 제3호 (나)목, 구 소득세법 시행령 제154조 제11항, 제155조 제1항에 따라 비과세 양도소득에 해당한다고 봄이 타당하다"
+
+**미증명** (other): 이 사건의 상고심 2026두30078(2026. 6. 5.)이 이 판단을 뒤집었다. 대법원은 신규 주택을 취득한 뒤 임차인과 연장한 임대차의 종료일은 전입기한이 될 수 없다고 했다. 이 증명은 뒤집힌 바로 그 판단(임대차기간이 끝나는 날이 2022. 6. 7.이다)을 전제로 받은 것이어서 내렸다. 인정사실인 계약상 종료일(2021. 10. 9.)을 넣으면 규칙은 법원과 반대 결론을 낸다. 양도 자산과 기간 요건만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -49,27 +51,13 @@ structure Assessments (w : World) : Prop where
   /-- [s68] 원문: "‘그 임대차기간이 끝나는 날’을 임대인의 지위를 승계한 원고와 이 사건 신규 주택 임차인간의 약정에 따라 이 사건 신규 주택의 기존 임대차계약에서 정한 임대차기간이 별도의 계약갱신 없이 연장된 2022. 6. 7.로 해석함이 타당하다" -/
   a1 : ∀ o, o ∈ w.others → o.tenantUntil = some 20220607
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OneHouse w := by
-  obtain ⟨c, mv, tu, ba, ho⟩ := hf.f6
-  have h7 := hf.f7 _ (by rw [ho]; exact List.Mem.head _)
-  have h8 := hf.f8 _ (by rw [ho]; exact List.Mem.head _)
-  have h9 := hf.f9 _ (by rw [ho]; exact List.Mem.head _)
-  have h10 := ha.a1 _ (by rw [ho]; exact List.Mem.head _)
-  simp only at h7 h8 h9 h10
-  subst h7 h8 h9 h10
-  refine ⟨by simp [SubjectOk, hf.f3], Or.inr ⟨{ how := .bought, acquired := some 20201102, contract := some 20200907, movedIn := some 20220607, tenantUntil := some 20220607, bothAdjusted := true }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, 20201102, 20201223, rfl, hf.f5, ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩⟩, 20201223, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩, ?_⟩
-  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f5]
-  · intro o' ho' _
-    simpa [ho] using ho'
-  · intro o' ho'
-    exact Or.inl (by simpa [ho] using ho')
-  · simp [TempWindow, Gap, HoldBy, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f4, hf.f5]
-    exact Or.inl ⟨19991229, Or.inl rfl, by decide⟩
-  · refine Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [On, hf.f2, hf.f5], ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩)))
-    · exact Or.inr (Or.inr (Or.inl ⟨19991229, hf.f4, by decide⟩))
-    · exact Or.inl (by simp [Off, hf.f2, hf.f5])
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : SubjectOk w ∧ PeriodOk w := by
+  refine ⟨by simp [SubjectOk, hf.f3], 20201223, Or.inl ⟨hf.f5, Or.inl (by simp [hf.f3])⟩, Or.inr (Or.inr (Or.inr (Or.inr ⟨by simp [On, hf.f2, hf.f5], ⟨19991229, Or.inl hf.f4, by decide⟩, ?_, ?_⟩)))⟩
+  · exact Or.inr (Or.inr (Or.inl ⟨19991229, hf.f4, by decide⟩))
+  · exact Or.inl (by simp [Off, hf.f2, hf.f5])
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

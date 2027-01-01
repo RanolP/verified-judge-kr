@@ -272,7 +272,10 @@
    "model": "residentialOfficetel := true\nnonResidentialRate := true",
    "same_case_doctrine": [
     "officetel"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

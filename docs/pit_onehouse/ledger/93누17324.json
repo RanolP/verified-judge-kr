@@ -147,16 +147,21 @@
    "doctrines_used": [
     "member_right_house",
     "member_right_temp",
-    "temp_move_in"
+    "temp_text_only"
    ],
    "status": "proved",
    "proof": "obtain ⟨a0, ha0, hacq⟩ := hf.f5\nobtain ⟨a, m, ha1, ha2, hm, ho⟩ := hf.f6\nrefine ⟨by simp [SubjectOk, hf.f4], Or.inr ⟨{ acquired := some a, movedIn := some m }, ⟨by simp [ho], ?_, ?_⟩, Or.inl ⟨by simp, a, 19880317, rfl, hf.f3, ?_, ?_, ?_⟩⟩, 19880317, ?_, ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  exact ha2\n· intro o' ho' _\n  simpa [ho] using ho'\n· exact ⟨a0, Or.inl hacq, by simp only [Date] at *; omega⟩\n· intro o' ho'\n  left\n  simpa [ho] using ho'\n· refine Or.inr (Or.inr (Or.inl ⟨by simp [Off, hf.f2, hf.f3], by decide, by decide, ?_, m, rfl, ?_⟩))\n  · simp only [plusYears, Date] at *\n    omega\n  · simp only [plusYears, Date] at *\n    omega\n· exact Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩\n· simp only [PeriodBy]\n  refine Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inr ⟨a0, Or.inl hacq, ?_⟩⟩)\n  simp only [plusYears, Date] at *\n  omega",
    "model": "lawBefore := some 4019\ndecreeBefore := some 12509\ntransfer := some 19880317\nsubject := .memberRight\nacquired := some 19850123\nothers := [{ acquired := some 19870930, movedIn := some 19870930 }]",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ⟨19850123, ?_, ?_⟩, ⟨19870930, 19870930, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "조합원 분양권을 종전 주택과 부수토지로 보고(이 판결의 법리), 양도 시(1988. 3. 17.)까지 3년 이상 보유(영 제12509호 전 구 시행령 제15조 제1항 제2호), 다른 주택 취득 후 2년 안 양도(재무부령 제1760호 전 구 시행규칙 제6조 제1항)로 증명했다. 규칙은 그 기간 안 주거 이전도 요구하는데 판결문이 '주거를 이전한 후 … 양도'라고 인정했다. 모델의 날짜(1985. 1. 23., 1987. 9. 30.)는 구절의 범위를 만족시키는 예시다.",
+   "note": "조합원 분양권을 종전 주택과 부수토지로 보고(이 판결의 법리), 양도 시(1988. 3. 17.)까지 3년 이상 보유(영 제12509호 전 구 시행령 제15조 제1항 제2호), 다른 주택 취득 후 2년 안 양도(재무부령 제1760호 전 구 시행규칙 제6조 제1항)로 증명했다. 규칙은 그 기간 안 주거 이전도 요구하는데 판결문이 '주거를 이전한 후 … 양도'라고 인정했다. 모델의 날짜(1985. 1. 23., 1987. 9. 30.)는 구절의 범위를 만족시키는 예시다. 2027-01: 다른 주택을 취득할 때(1987. 9.)에는 종전 주택의 보유가 3년이 안 되었으므로, 기간 요건을 양도 시까지 갖추면 된다는 법리(temp_text_only)에 기댄다.",
    "same_case_doctrine": [
-    "member_right_house"
-   ]
+    "member_right_house",
+    "member_right_temp",
+    "temp_text_only"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

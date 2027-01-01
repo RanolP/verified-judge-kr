@@ -230,7 +230,7 @@
     "goal": "NameLent w",
     "proof": "refine ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f4]\n· simp [Target, Lacks, hf.f2, hf.f1, hf.f4]\n· simp [Recorded, hf.f3]"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True\nregDate := some 19911114",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True\nregDate := some 19911114",
    "note": "s12에서 대법원이 원심의 조치를 정당하다고 했다. 옛 값의 avoidance := some true는 입증책임에 따른 결과일 뿐 법원이 목적이 있다고 인정한 구절이 없어 전제로 넣지 않았다.",
    "same_case_doctrine": [
     "avoidance_any_tax"

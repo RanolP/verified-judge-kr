@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) : Past 19880804 20030601 120 ∧ NotExercisedBefore w 20030601 ∧ (w.delivered.by_ = some 19880816 → Prescribed w) := by
   have _ := hf.f2
   have hn : NotExercisedBefore w 20030601 := ⟨20030601, 20030601, hf.f3, hf.f4, by decide, by decide, Or.inl rfl⟩
-  exact ⟨by decide, hn, fun hd => ⟨Or.inl hf.f1, 19880816, hd, by decide, Or.inr ⟨20030601, hn, by decide⟩⟩⟩
+  exact ⟨by decide, hn, fun hd => ⟨hf.f1, 19880816, hd, by decide, Or.inr ⟨20030601, hn, by decide⟩⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

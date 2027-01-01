@@ -131,7 +131,7 @@
     "goal": "∀ d, w.regDate = some d → 19820101 ≤ d → d < 19910101 → Excepted w",
     "proof": "intro d hd h1 h2\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inl ha.a2⟩)\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr h1\n· simp only [Lacks, hf.f1, hd]\n  exact h2"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "옛 값(notDeemed)과 결론은 같다. s9 앞부분은 원심 인정·판단 소개이고 뒷부분에서 대법원이 수긍했다. 부분 증명은 '등기일이 1982. 1. 1. 이후 1991. 1. 1. 전이면 Excepted w'라는 조건부 명제로, 모자란 전제가 등기일뿐임을 보인다. 매도인의 등기이전 거부, 법령상 등기할 수 없다고 잘못 안 사정, 법인 자산 계상 등은 목적 판단의 근거 사정이어서 따로 옮기지 않았다.",
    "same_case_doctrine": [
     "avoidance_gift_tax_old"

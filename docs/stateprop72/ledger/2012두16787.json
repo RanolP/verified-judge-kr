@@ -167,11 +167,14 @@
    "status": "proved",
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f4\nrefine ⟨20080703, 20100318, .again d ⟨.paymentNotice, .overdue, 20080703, none⟩ (.start d hd) hf.f2 ⟨hf.f1, (by decide : Claim.overdue ≠ .refund)⟩ ?_ ?_ (Nat.le_refl _), hf.f3, by decide, by decide⟩\n· show d ≤ 20080703\n  exact Nat.le_trans h2 (by decide)\n· show 20080703 ≤ d + 50000\n  exact Nat.le_trans (by decide) (Nat.add_le_add_right h1 50000)",
    "model": "claim := some .overdue\naccrued := some 20050101\nexercised := some 20100318\ninterrupts := [⟨.paymentNotice, .overdue, 20080703, none⟩]",
-   "note": "연체료 부과권은 overdue로 옮겼다. 다시 진행한 날은 판결문에 없어 none으로 두었다. 기산일 범위는 이 쟁점이 다루는 연체 기간의 범위다.",
+   "note": "연체료 부과권은 overdue로 옮겼다. 다시 진행한 날은 판결문에 없어 none으로 두었다. 기산일 범위는 이 쟁점이 다루는 연체 기간의 범위다. 2027-01 점검: 날마다 발생한다는 법리를 말한 다른 판결은 찾지 못했다. 2003. 7. 3.분이 2008. 7. 3.의 부과로 살아 있다는 것은 첫날을 세지 않는 계산에 기댄다(95누12804의 셈과 하루가 다르다).",
    "same_case_doctrine": [
     "notice_interrupts",
     "overdue_accrues_daily"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2012두16787-2",

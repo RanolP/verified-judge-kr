@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ w.successorDefective → NoInterest w := by
   intro h
-  exact ⟨hf.f3, hf.f4, h⟩
+  exact ⟨hf.f3, hf.f4, Or.inr h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -65,9 +65,11 @@ namespace I2
 
 법원의 결론: 결의에 그런 하자가 없거나 치유되었다
 [s17] 원문: "주주총회소집절차상의 하자는 주주총회결의의 부존재 또는 무효사유가 아니라 단순한 취소사유에 불과하다"
+
+이 판결이 스스로 세운 법리로 증명함: minor_defects
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "제2차주주총회가 개최되어 출석주주들의 만장일치로 위와 같은 내용의 제2차결의가 이루어지고" -/
   f1 : w.held = some true
@@ -75,9 +77,15 @@ structure Findings (w : World) : Prop where
   f2 : w.convenor = some .courtPermitted
   /-- [s16] 원문: "피고 회사의 종전의 발행주식 총수 40,000주 중 3,500주의 보유자인 원고와 위 증자결의에 의하여 발행된 신주 50,000주의 보유자중 위 소외 7 및 소외 9에게는 총회소집통지를 하지 아니하여" -/
   f3 : w.noticeScope = some .someOmitted
+  /-- [s16] 원문: "이 사건 제2차결의 당시 피고 회사의 적법한 발행주식 총수는 40,000주" -/
+  f4 : w.total = some 40000
+  /-- [s16] 원문: "36,500주의 보유자들인 위 소외 1 등 주주 6인과 판시와 같이 위 소외 7로부터 주식 18,000주를 신탁적으로 양수받은 소외 14가 소집통지를 받고 출석한 가운데" -/
+  f5 : w.present = some 36500
+  /-- [s16] 원문: "출석주주들의 만장일치로 위와 같은 내용의 제2차결의가 이루어지고" -/
+  f6 : w.votesFor = some 36500
 
-theorem holding (w : World) (hf : Findings w) : ¬ NonexistGround w := by
-  simp [NonexistGround, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : MinorDefectOnly w := by
+  exact ⟨Or.inr hf.f2, hf.f1, hf.f3, 40000, 36500, hf.f4, hf.f5, hf.f6, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +94,13 @@ def model : World :=
   { World.base with
     held := some true
     convenor := some .courtPermitted
-    noticeScope := some .someOmitted }
+    noticeScope := some .someOmitted
+    total := some 40000
+    present := some 36500
+    votesFor := some 36500 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

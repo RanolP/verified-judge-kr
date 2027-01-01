@@ -164,14 +164,29 @@
      "note": "이런 절차는 추심권의 포기를 법원에 서면으로 신고하고 등본을 송달하는 절차다. 청구액의 감축은 s8의 인정사실이다."
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "overlap_void"
+   ],
    "status": "proved",
    "model": "rivals := [{ kind := .attachment, whole := some true, timing := some .before, lapse := some .waiverUnfiled }]\norder := some .transfer",
    "note": "대상은 원고의 전부명령(1981. 9. 29.)이다. 김용백의 압류는 1979. 12. 12.의 것이고 집행채권 518만 원이 피압류채권 350만 원보다 커 전부에 대한 압류다(s9). 송달일은 적혀 있지 않아 선후는 두 명령의 날짜에서 옮겼다. 압류가 이어진다는 결론은 전제로 받지 않았다. 청구액을 줄였을 뿐 포기 신고와 송달이 없다는 사실에, 포기의 방식을 정한 구 민사소송법 제573조 제2항을 적용해 끌어낸다.",
    "assessments": [],
    "same_case_doctrine": [],
    "goal": "OverlapVoid w",
-   "proof": "have h1 := hf.f1\nhave h4 := hf.f4\ncases hr : w.rivals with\n| nil => rw [hr] at h1; simp at h1\n| cons r rs =>\n  rw [hr] at h1 h4\n  simp only [List.map_cons, List.cons.injEq, Prod.mk.injEq] at h1 h4\n  obtain ⟨⟨_, hw, ht⟩, _⟩ := h1\n  refine ⟨hf.f3, by simp [hf.f2], Or.inl ⟨r, by rw [hr]; exact List.mem_cons_self _ _, ?_, Or.inl hw⟩⟩\n  simp [Rival.live, Rival.arrived, Rival.lapsed, ht, h4.1]"
+   "proof": "have h1 := hf.f1\nhave h4 := hf.f4\ncases hr : w.rivals with\n| nil => rw [hr] at h1; simp at h1\n| cons r rs =>\n  rw [hr] at h1 h4\n  simp only [List.map_cons, List.cons.injEq, Prod.mk.injEq] at h1 h4\n  obtain ⟨⟨_, hw, ht⟩, _⟩ := h1\n  refine ⟨hf.f3, by simp [hf.f2], Or.inl ⟨r, by rw [hr]; exact List.mem_cons_self _ _, ?_, Or.inl hw⟩⟩\n  simp [Rival.live, Rival.arrived, Rival.lapsed, ht, h4.1]",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제573조 제2항",
+      "quote": "전항의 포기는 법원에 서면으로 신고하여야 한다. 법원서기관 또는 서기는 그 등본을 제삼채무자와 채무자에게 송달하여야 한다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "1499"
+     }
+    ],
+    "goal_matches": "결론 문장 s13이 압류가 경합된 상태에서 나온 전부명령은 효력이 없다는 것이고 파기 이유(s15)도 그것뿐이다."
+   }
   }
  ]
 }

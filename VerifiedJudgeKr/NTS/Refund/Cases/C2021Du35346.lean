@@ -25,24 +25,32 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: embezzlement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고는 위 횡령 범행으로 형사재판을 받게 되었고, 그 항소심이 진행 중이던 2015. 5.경 채권양도 및 변제공탁의 방법으로 이 사건 사용료 상당액의 대부분(이하 ‘이 사건 금원’이라고 한다)을 이 사건 회사들에 지급하였다" -/
   f1 : w.event = .embezzlementRepaid
+  /-- [s9] 원문: "이 사건 회사들을 실질적으로 지배·경영한 부친 등과 공모하여 이 사건 회사들로부터 상표권 사용료 명목의 돈(이하 ‘이 사건 사용료’라고 한다)을 지급받아 횡령하였다" -/
+  f2 : w.controllerInvolved = some true
+  /-- [s10] 원문: "그 사용료 상당액이 사외유출된 것으로 보아 2014. 6.~10.경 원고의 기타소득으로 소득처분하였다" -/
+  f3 : w.incomeDisposed = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ SubsequentOk w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.exceptional → ¬ SubsequentOk w := by
+  intro hx
   apply not_subsequent_of_not_ground
-  simp [Ground, hf.f1]
+  simp only [Ground, hf.f1]
+  exact fun h => hx (h.2 ⟨hf.f2, hf.f3⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    event := .embezzlementRepaid }
+    event := .embezzlementRepaid
+    controllerInvolved := some true
+    incomeDisposed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

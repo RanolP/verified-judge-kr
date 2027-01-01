@@ -209,28 +209,39 @@
      "src": "s23",
      "quote": "피고를 상대로 다시 손해배상을 청구하는 소를 제기하였다",
      "prop": "w.basis = .tort",
-     "note": "교통사고(s18)로 입은 상해의 손해배상을 구하는 소이고 법원은 이 청구권에 민법 제766조 제1항을 적용했다(s25). 다만 피고는 가해 차량의 보험자다(s19). 보험자에 대한 청구를 Basis.tort로 옮긴 것이 맞는지 검토가 필요하다."
-    }
-   ],
-   "assessments": [
+     "note": "교통사고(s18)로 입은 상해의 손해배상을 구하는 소다. 피고는 가해 차량의 보험자(s19)이고, 보험자에 대한 직접청구권도 제766조 제1항이 적용되는 손해배상청구권이다(법리 insurer_direct)."
+    },
     {
-     "name": "a1",
-     "src": "s25",
-     "quote": "종전에 예측된 여명기간이 지난 때 장래 새로이 발생할 손해를 예견할 수 있었다고 봄이 타당하므로",
-     "prop": "∃ k, w.knewOn k ∧ k ≤ 20070416",
-     "note": "예측된 여명기간은 사고일 2002. 4. 16.(s18)부터 4.982년(s21)이다. 4.982년은 5년보다 짧으므로 여명기간이 지난 때는 2007. 4. 16.보다 늦지 않다. 정확한 날을 계산하지 않고 이 상한만 썼다. '손해를 예견할 수 있을 때'가 안 날에 포함된다는 것은 s11의 법리다."
+     "name": "f3",
+     "src": "s18",
+     "quote": "소외 2는 2002. 4. 16. 05:50경",
+     "prop": "w.actDate = some 20020416"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "이 사건 사고일부터 4.982년의 여명이 기대된다",
+     "prop": "∃ a p, w.actDate = some a ∧ w.predictedLifeEnd = some p ∧ p ≤ addYears a 5",
+     "note": "4.982년은 5년보다 짧으므로 사고일부터 5년 안에 끝난다. 정확한 날은 계산하지 않았다."
     }
    ],
-   "goal": "Lapsed w",
+   "assessments": [],
+   "goal": "OverrunLapsed w",
    "doctrines_used": [
-    "later_damage"
+    "life_overrun",
+    "insurer_direct"
    ],
    "status": "proved",
-   "note": "대법원은 기산점을 정하고 원심(날마다 따로 진행한다고 보아 항변을 배척)을 파기환송했을 뿐 '시효가 완성되었다'는 문장을 쓰지는 않았다. 기산점 판단과 소 제기일에서 Lapsed w(본문 요건)가 나오므로 lawful로 두었다. 검토가 필요하다.",
-   "proof": "obtain ⟨k, hk, hle⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20120716 hf.f2 hk hf.f1 (addYears_lt_of_le hle (by decide)))",
-   "model": "claimDate := some 20120716\nknewOn := fun d => d = 20070410",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨20070410, by simp [model, World.base], by decide⟩",
-   "same_case_doctrine": []
+   "note": "대법원은 기산점을 정하고 원심(날마다 따로 진행한다고 보아 항변을 배척)을 파기환송했을 뿐 '시효가 완성되었다'는 문장을 쓰지는 않았다. 늦어도 예측된 여명기간이 지난 때부터 진행한다는 규칙과 소 제기일에서 3년이 지난 뒤의 행사(OverrunLapsed)가 나오므로 lawful로 두었다.",
+   "proof": "obtain ⟨a, p, ha, hp, hle⟩ := hf.f4\nhave e : a = 20020416 := by rw [hf.f3] at ha; exact (Option.some.inj ha).symm\nsubst e\nexact ⟨hf.f2, p, 20120716, hp, hf.f1, addYears_lt_of_le hle (by decide)⟩",
+   "model": "claimDate := some 20120716\nactDate := some 20020416\npredictedLifeEnd := some 20070410",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨20020416, 20070410, rfl, rfl, by decide⟩⟩",
+   "same_case_doctrine": [
+    "life_overrun"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

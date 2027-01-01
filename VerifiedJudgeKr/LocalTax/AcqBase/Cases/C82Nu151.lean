@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: real_payment
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,14 +39,16 @@ structure Findings (w : World) : Prop where
   f5 : w.fromState = some true
   /-- [s8] 원문: "대금 190억원에 매수함에 있어" -/
   f6 : w.cause = some .sale
+  /-- [s8] 원문: "위 대지 134,559평방미터에 관한 대금 상당액 금 7,304,208,258원 및 그 연체료 상당액 금 1,066,491,543원을 지급하고 위 대지에 관하여 원고명의로 소유권이전등기를 경료함에 있어" -/
+  f7 : w.costBeforeAcq = some true
+  /-- [s8] 원문: "금 7,678,739원을 1981.4.15자로 원고에게 추징부과처분한 사실" -/
+  f8 : w.acqDate ≤ 19810415
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "그 명목은 연체료이나 취득자인 원고가 실질적으로 그 토지의 취득을 위하여 지급한 금액이라 할 것이므로" -/
-  a1 : w.paidAsPrice
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostGrounded w := by
-  exact ⟨hf.f3, .asPrice, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : CostLawful w := by
+  refine costLawful_of_in w .asPrice hf.f3 hf.f7 (Or.inr ⟨hf.f4, hf.f6⟩) ?_
+  simp only [NamedOut, hf.f4, decOn, hf.f2]
+  intro h
+  exact absurd (Nat.le_trans h.1 hf.f8) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +59,11 @@ def model : World :=
     costKind := some .lateFee
     fromState := some true
     cause := some .sale
-    paidAsPrice := True }
+    costBeforeAcq := some true
+    acqDate := 19810122 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

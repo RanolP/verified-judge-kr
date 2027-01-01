@@ -360,14 +360,14 @@
    "court_conclusion": "notViolated",
    "conclusion": {
     "src": "s12",
-    "quote": "정당하고"
+    "quote": "원심의 위와 같은 조치는 정당하고"
    },
    "findings": [
     {
      "name": "f1",
      "src": "s11",
-     "quote": "양도라는 과세요건",
-     "prop": "w.taxKind = some .event"
+     "quote": "이 사건 아파트의 양도라는 과세요건",
+     "prop": "w.tax = some .transferGain"
     },
     {
      "name": "f2",
@@ -377,23 +377,28 @@
     },
     {
      "name": "f3",
-     "src": "s52",
-     "quote": "2차 개정 부칙의 시행일인 2004. 4. 1.",
-     "prop": "w.effectiveFrom = some 20040401"
+     "src": "s11",
+     "quote": "거주요건이 처음 도입된 2002. 10. 1.자 소득세법 시행령 개정시",
+     "prop": "w.effectiveFrom = some 20021001",
+     "note": "다툰 것은 거주요건을 부가한 개정규정(1차 개정)이다. 종전에는 s52의 2차 개정 부칙 시행일(2004. 4. 1.)을 썼으나, 그 날짜는 공포 제18127호 부칙의 시행일(2004. 1. 1.)과 다르고 다툰 규정의 날짜도 아니다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "transfer_event"
    ],
-   "note": "효력일은 판결이 \"시행일\"이라고 적은 2차 개정 부칙 시행일(s52)을 씀.",
+   "note": "효력일은 거주요건을 처음 둔 2002. 10. 1. 개정의 날짜다. s12가 수긍한 원심의 조치에는 거주요건이 평등권을 침해하지 않는다는 판단도 들어 있으나 목표는 소급과세가 아니라는 것만 말한다.",
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_dates w 20051229 20040401 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)",
-   "model": "taxKind := some .event\neventDate := some 20051229\neffectiveFrom := some 20040401",
+   "proof": "exact no_retro_of_dates w 20051229 20021001 (by simp [completion, Tax.kind, hf.f1, hf.f2]) hf.f3 (by decide)",
+   "model": "tax := some .transferGain\neventDate := some 20051229\neffectiveFrom := some 20021001",
    "same_case_doctrine": [
     "not_retroactive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

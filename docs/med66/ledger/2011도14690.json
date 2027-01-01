@@ -133,7 +133,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "named_patient"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

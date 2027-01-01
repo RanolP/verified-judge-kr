@@ -176,7 +176,20 @@
    "model": "object := some .movable\nsellingExpenseDeducted := some true",
    "same_case_doctrine": [
     "selling_expense_in_price"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12~s16은 칫솔진열대의 공급이 법 제6조 제3항의 사업상 증여인지만 판단했다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제3항",
+      "quote": "자기의 고객이나 불특정다수인에게 증여하는 경우에 대통령령이 정하는 것은 재화의 공급으로 본다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     }
+    ]
+   }
   }
  ]
 }

@@ -193,27 +193,36 @@
      "src": "s25",
      "quote": "국외자산인 이 사건 주식예탁증서를 해외 인수단에 양도한 것으로 보고 소득세법 제118조의5 제1항 제3호에 따른 세율인 100분의 20을 적용하여 2009. 3.경부터 2009. 7.경까지 사이에 원고들에게 이 사건 양도소득세를 각 부과하였다",
      "prop": "w.applied = .foreignAsset"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s26",
-     "quote": "원고들은 이 사건 주식예탁증서가 아니라 그 발행의 기초가 된 이 사건 주식을 해외 예탁기관인 미국 씨티은행에 양도하였다고 보는 것이 타당하다",
-     "prop": "w.asset = .domesticShare"
+     "name": "f2",
+     "src": "s22",
+     "quote": "증권예탁결제원에 인도되어 해외 예탁기관인 미국 씨티은행 명의로 개설된 계좌에 예탁되었고",
+     "prop": "w.depositedAbroad = some true",
+     "note": "지마켓은 내국법인으로서 비상장법인이다(s13)"
+    },
+    {
+     "name": "f3",
+     "src": "s23",
+     "quote": "미국 씨티은행은 2006. 7. 6. 이 사건 주식을 원주로 하여 이 사건 주식예탁증서를 발행하여 해외 인수단에 인도하였다",
+     "prop": "w.drByDepositary = some true"
     }
    ],
+   "assessments": [],
    "goal": "¬ Applies w",
    "doctrines_used": [
     "depositary_receipt"
    ],
    "status": "proved",
-   "proof": "rw [applies_foreignAsset hf.f1]\nsimp [ForeignShare, ha.a1]",
-   "model": "applied := .foreignAsset\nasset := .domesticShare",
-   "note": "a1은 원고들이 내놓은 자산이다(Rules.lean: asset은 양도자가 내놓은 자산으로 적는다). 양도한 것이 주식예탁증서인지 그 기초인 국내 주식인지가 이 사건의 다툼이고 s26이 법원의 판단이므로 인정사실이 아니라 판단으로 받는다. 이 판단 하나가 사실상 결론이다. 지마켓은 내국법인으로서 비상장법인이다(s13: '내국법인으로서 비상장법인인 주식회사 인터파크지마켓'). 주식예탁증서는 미국 씨티은행이 이 주식을 원주로 발행해 해외 인수단에 인도하였다(s23). 양도일은 증명에 쓰이지 않아 옮기지 않았다. 옛 값(unlawful)과 같다.",
+   "proof": "rw [applies_foreignAsset hf.f1]\nexact fun h => h.2 ⟨hf.f2, hf.f3⟩",
+   "model": "applied := .foreignAsset\ndepositedAbroad := some true\ndrByDepositary := some true",
+   "note": "a1은 원고들이 내놓은 자산이다(Rules.lean: asset은 양도자가 내놓은 자산으로 적는다). 양도한 것이 주식예탁증서인지 그 기초인 국내 주식인지가 이 사건의 다툼이고 s26이 법원의 판단이므로 인정사실이 아니라 판단으로 받는다. 이 판단 하나가 사실상 결론이다. 지마켓은 내국법인으로서 비상장법인이다(s13: '내국법인으로서 비상장법인인 주식회사 인터파크지마켓'). 주식예탁증서는 미국 씨티은행이 이 주식을 원주로 발행해 해외 인수단에 인도하였다(s23). 양도일은 증명에 쓰이지 않아 옮기지 않았다. 옛 값(unlawful)과 같다. [2027-01 점검] \"양도한 자산은 국내 주식이다\"라는 판단 전제(결론과 거의 같았다)를 빼고, 예탁(f2)과 예탁기관의 증서 발행·인도(f3)에서 끌어냈다. 앞의 note가 말하는 a1은 이제 없다.",
    "same_case_doctrine": [
     "depositary_receipt"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

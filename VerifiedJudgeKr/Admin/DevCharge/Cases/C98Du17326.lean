@@ -25,21 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: changed_area
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "같은 날 그 지목이 전(田)에서 대(垈)로 변경된 사실" -/
   f1 : w.kind = some .landCategory
   /-- [s8] 원문: "원고가 1995. 5. 18. 건축법 제8조의 규정에 의하여" -/
   f2 : w.permitDate = some 19950518
   /-- [s8] 원문: "도시계획구역인 판시 토지들" -/
-  f3 : w.zone = some .metroUrban
+  f3 : w.zone = some .metroUrban ∨ w.zone = some .otherUrban
   /-- [s8] 원문: "전 623㎡를 말함, 이하 같음]의 지목변경을 신청하여 같은 날 그 지목이 전(田)에서 대(垈)로 변경된 사실" -/
   f4 : w.changedArea = some 62300
-  /-- [s8] 원문: "그 건축을 완료한 다음" -/
-  f5 : w.built = some true
 
-theorem holding (w : World) (hf : Findings w) : BelowAlone w := by
-  exact ⟨66000, 62300, ⟨19950518, hf.f2, Or.inr ⟨.metroUrban, hf.f3, by simp [threshold, ordinaryThreshold]⟩⟩, by simp [baseArea, hf.f1, hf.f4], by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Combined w → ¬ Covered w := by
+  have hb : baseArea w = some 62300 := by simp [baseArea, hf.f1, hf.f4]
+  rcases hf.f3 with hz | hz
+  · exact not_covered_of_below w ⟨66000, 62300, ⟨19950518, hf.f2, Or.inr ⟨_, hz, by simp [threshold, ordinaryThreshold]⟩⟩, hb, by decide⟩
+  · exact not_covered_of_below w ⟨99000, 62300, ⟨19950518, hf.f2, Or.inr ⟨_, hz, by simp [threshold, ordinaryThreshold]⟩⟩, hb, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +50,10 @@ def model : World :=
     kind := some .landCategory
     permitDate := some 19950518
     zone := some .metroUrban
-    changedArea := some 62300
-    built := some true }
+    changedArea := some 62300 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

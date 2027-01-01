@@ -362,7 +362,10 @@
    "note": "피고 1에 관한 쟁점이다. 구 부동산중개업법 제19조 제1항의 책임만 본다",
    "same_case_doctrine": [
     "broker_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2007다44156-2",

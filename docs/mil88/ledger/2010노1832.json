@@ -248,20 +248,24 @@
     {
      "name": "f3",
      "src": "s24",
-     "quote": "피고인은 2009. 5. 8. 수원지방법원 안산지원에서",
+     "quote": "피고인은 2009. 5. 8. 수원지방법원 안산지원에서 ‘2008. 12. 9.경부터 2008. 12. 12.경까지 4일간, 2008. 12. 15.경부터 2008. 12. 18.경까지 4일간 등 통산 8일간의 기간 동안 정당한 사유 없이 공익근무요원으로서 복무를 이탈하였다’는 내용의 병역법위반죄로 징역 6월, 집행유예 2년의 판결을 선고받아",
      "prop": "w.priorRuledOn = some 20090508"
     }
    ],
    "assessments": [],
    "doctrines_used": [
+    "one_crime",
     "split_final"
    ],
    "model": "absences := some [(20090917, 20090921, 3), (20090923, 20090924, 2), (20090113, 20090115, 3)]\npriorFinalOn := some 20090516\npriorRuledOn := some 20090508",
    "status": "proved",
    "goal": "¬ Absence w",
    "proof": "intro h\nhave h8 := h.1\nsimp [EightDays, hf.f1, hf.f2, hf.f3, totalDays] at h8",
-   "note": "대법원 2010도9317의 원심이다. 쓴 법리는 그 상고심의 것이다.",
-   "same_case_doctrine": []
+   "note": "대법원 2010도9317의 원심이다. 법리의 독립 근거는 2005도7032와 2017도3373·2008도1857이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010노1832-2",
@@ -283,7 +287,7 @@
     {
      "name": "f2",
      "src": "s24",
-     "quote": "피고인은 2009. 5. 8. 수원지방법원 안산지원에서",
+     "quote": "피고인은 2009. 5. 8. 수원지방법원 안산지원에서 ‘2008. 12. 9.경부터 2008. 12. 12.경까지 4일간, 2008. 12. 15.경부터 2008. 12. 18.경까지 4일간 등 통산 8일간의 기간 동안 정당한 사유 없이 공익근무요원으로서 복무를 이탈하였다’는 내용의 병역법위반죄로 징역 6월, 집행유예 2년의 판결을 선고받아",
      "prop": "w.priorRuledOn = some 20090508"
     },
     {
@@ -295,13 +299,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "split_final"
+    "one_crime",
+    "covered_final"
    ],
    "model": "absences := some [(20090113, 20090115, 3)]\npriorRuledOn := some 20090508\npriorFinalOn := some 20090516",
    "status": "proved",
    "goal": "CoveredByFinal w",
    "proof": "refine ⟨[(20090113, 20090115, 3)], 20090508, 20090516, hf.f1, by simp, hf.f2, hf.f3, by decide, ?_⟩\nintro p hp\nsimp at hp\nsubst hp\ndecide",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "대법원 2010도9317의 원심이다. 법리의 독립 근거는 2005도7032와 2011도9549·2006도1252다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

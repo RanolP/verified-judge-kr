@@ -112,7 +112,7 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "혼인 중에 형성한 재산을 분할하기로 하면서",
+     "quote": "혼인 중에 형성한 재산을 분할하기로 하면서 원고들 각자의 단독 명의로 되어 있던 이 사건 각 부동산을 위와 같이 상대방에게 이전하여 주기로 약정하고 그 약정에 따라 각 소유권이전등기를 거친 사실",
      "prop": "w.form = some .propertyDivision"
     }
    ],
@@ -128,10 +128,14 @@
    "note": "분할 비율 초과·정산이 없었다는 사실 구절이 없어 조건부.",
    "status": "proved",
    "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
+   "proof": "intro hx h; have h1 := h.1.2; simp [Onerous, hf.f1, hx] at h1",
    "same_case_doctrine": [
     "division"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 \"청산범위를 넘어서는 것이라거나 … 정산을 하였다는 등의 특별한 사정\"은 일반론이고 그런 사정은 주장도 판단도 없다(s8의 원심 인정은 교환·위자료라는 주장을 배척하고 재산분할이라고 했을 뿐이다)."
+   }
   }
  ]
 }

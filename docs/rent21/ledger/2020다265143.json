@@ -192,16 +192,48 @@
      "src": "s22",
      "quote": "이 사건 아파트에 입주 당시는 물론 그 이후에도 주택을 소유하고 있었으므로",
      "prop": "w.ownedBetween = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "구 임대주택법 제21조 제1항이 정한 분양전환 요건을 충족하지 못하였다",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "판결이 적용한 조문. 2021년 부칙에 따른 적용 여부는 다투어지지 않았다(rules_notes 5번)."
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "원고와 같이 입주자모집공고 당시 1세대 1주택을 소유하고 있는 이전기관 특별공급 제2순위 입주자격을 갖춘 자들",
+     "prop": "w.entityTenant = some false",
+     "note": "세대를 이룬 자연인이다. 국가기관이나 법인이 아니다."
     }
    ],
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
-   "goal": "¬ HomelessTrack w",
-   "proof": "exact not_track_of_startOwned w hf.f2 (by decide) hf.f3",
-   "note": "약한 목표다. 부도 등·85제곱미터 초과·법인 경로가 없다는 사실은 판결문에 없다. 분양전환 당시 소유 여부는 원심이 무주택으로 보았고 대법원 문장도 분양전환 당시를 특정하지 않아 옮기지 않았다.",
-   "model": "publicBuilt := some true,\nroute := some .recruited,\nownedAtStart := some true,\nownedBetween := some true",
-   "same_case_doctrine": []
+   "goal": "Governs w .act2008 ∧ ¬ HomelessTrack w ∧ ¬ OtherTrack w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f5]\nexact ⟨hg, not_track_of_startOwned w hf.f2 (by decide) (fun h => nomatch h) hf.f3, not_other_of_person w hg hf.f6⟩",
+   "note": "제21조 제1항 각 호의 자격이 없다는 데까지 증명한다. 분양전환 당시 소유 여부는 원심이 무주택으로 보았고 대법원 문장도 분양전환 당시를 특정하지 않아 옮기지 않았다.",
+   "model": "publicBuilt := some true,\nroute := some .recruited,\nownedAtStart := some true,\nownedBetween := some true\nbasis := some (.cited .act2008)\nentityTenant := some false",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22·s23은 제21조 제1항이 정한 분양전환 요건을 충족하지 못해 대상자가 될 수 없다고 했다. 이 목표는 제21조 제1항 각 호를 모두 부정한다(제2항의 부도 등은 주장도 판단도 없다).",
+    "basis_law": [
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항 제1호",
+      "quote": "입주일 이후부터 분양전환 당시까지 해당 임대주택에 거주한 무주택자인 임차인",
+      "via": "2014다75462 s10"
+     },
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항 제4호",
+      "quote": "선착순의 방법으로 입주자로 선정된 경우에는 분양전환 당시까지 거주한 무주택자인 임차인",
+      "via": "2014다75462 s10"
+     }
+    ]
+   }
   },
   {
    "id": "2020다265143-2",
@@ -222,8 +254,8 @@
     },
     {
      "name": "f2",
-     "src": "m1",
-     "quote": "구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것)",
+     "src": "s22",
+     "quote": "구 임대주택법 제21조 제1항이 정한 분양전환 요건을 충족하지 못하였다",
      "prop": "w.basis = some (.cited .act2008)",
      "note": "판결이 적용한 조문. 2021년 부칙에 따른 적용 여부는 다투어지지 않았다(rules_notes 5번)."
     },
@@ -251,7 +283,10 @@
    ],
    "goal": "AgreementYields w",
    "proof": "exact ⟨by simp [Governs, basisLaw, hf.f2], hf.f3, hf.f4⟩",
-   "note": "앞선 판결 2020다265129의 법리로 증명했다."
+   "note": "앞선 2020다265129의 법리와 같다. 다만 그 판결은 같은 임대사업자의 같은 아파트에 관한 연작이라 독립한 근거로 세지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

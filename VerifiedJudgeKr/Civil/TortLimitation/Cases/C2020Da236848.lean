@@ -52,12 +52,14 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s26] 원문: "원심의 이러한 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: art401_2_basis
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "피고 1의 상법 제401조의2 제1항 제1호, 제3호, 제399조 제1항에 따른 손해배상채권" -/
-  f1 : w.basis = .other
+  f1 : w.basis = .deemedDirector
 
 theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
   exact not_short_of_basis w (by simp [hf.f1])
@@ -67,7 +69,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := .other }
+    basis := .deemedDirector }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

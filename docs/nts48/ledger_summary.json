@@ -32,6 +32,8 @@
    "assessments": 0,
    "proved_pure": 1,
    "proved_weak": 1,
+   "strong": 0,
+   "weak:법리": 1,
    "same_case": 1
   }
  }

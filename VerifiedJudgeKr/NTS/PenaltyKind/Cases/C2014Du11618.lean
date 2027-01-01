@@ -52,6 +52,8 @@ namespace I3
 
 법원의 결론: 적법
 [s22] 원문: "납부불성실가산세 부과처분이 적법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: falseInvoiceCredit
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -69,7 +71,7 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.innocentBuyerShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Upheld w := by
-  refine ⟨?_, ha.a1⟩
+  refine ⟨?_, fun h => ha.a1 h.1⟩
   simp [Imposable, hf.f1, UnpaidBreach, hf.f2, ha.a2]
 
 #assert_no_extra_axioms holding

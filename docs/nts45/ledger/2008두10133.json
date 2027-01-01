@@ -141,45 +141,61 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "판결(이하 ‘이 사건 민사판결’이라고 한다)을 선고받았고, 2004. 9. 13. 위 판결이 그대로 확정된 사실",
+     "quote": "2004. 9. 13. 위 판결이 그대로 확정된 사실",
      "prop": "w.event = .ruling .judgment"
     },
     {
      "name": "f2",
      "src": "s15",
-     "quote": "2004. 9. 13. 위 판결이 그대로 확정된 사실",
-     "prop": "w.eventDate = some 20040913"
+     "quote": "주채무자인 소외 주식회사가 변제자력도 있었기 때문에 원고들은 1998. 3. 12. 상속세 과세표준 및 세액을 신고하면서 망인의 위 연대보증채무를 상속재산의 가액에서 공제하지 아니하였고, 피고도 1999. 8. 5. 이를 토대로 원고들에게 당초 상속세 부과처분을 한 사실",
+     "prop": "w.taxedDeal = some \"이 사건 제1, 2 대출금채무의 연대보증\"",
+     "note": "계산에 넣지 않은 채무다(필드의 뜻)."
     },
     {
      "name": "f3",
      "src": "s15",
-     "quote": "피고도 1999. 8. 5. 이를 토대로 원고들에게 당초 상속세 부과처분을 한 사실",
-     "prop": "w.determined = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s16",
-     "quote": "이 사건 민사판결에 의하여 이 사건 제1, 2 대출금에 대한 망인의 연대보증채무의 원금 중 적어도 망인의 부담 부분은 당초 상속세 부과처분 당시와는 달리",
-     "prop": "w.aboutBasis"
+     "quote": "망인의 상속인들인 원고들에게 이 사건 제1, 2 대출금채무의 원금 합계 149,670,545원 및 그에 대한 지연손해금의 지급을 구하는 민사소송을 제기하여",
+     "prop": "w.suitDeal = some \"이 사건 제1, 2 대출금채무의 연대보증\"",
+     "note": "망인은 그 대출금채무를 연대보증했다(같은 문장 앞부분)."
     },
     {
-     "name": "a2",
-     "src": "s16",
-     "quote": "당초 상속세 부과처분 당시와는 달리 망인이 종국적으로 부담하여 이행하여야 할 채무로 사실상 확정되었다고 볼 수 있고",
-     "prop": "w.fixedOtherwise"
+     "name": "f4",
+     "src": "s15",
+     "quote": "당시 이 사건 제1, 2 대출금채무는 아직 변제기가 도래하지 아니하였고 주채무자인 소외 주식회사가 변제자력도 있었기 때문에 원고들은 1998. 3. 12. 상속세 과세표준 및 세액을 신고하면서 망인의 위 연대보증채무를 상속재산의 가액에서 공제하지 아니하였고, 피고도 1999. 8. 5. 이를 토대로 원고들에게 당초 상속세 부과처분을 한 사실",
+     "prop": "w.suretyExcluded = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "그 후 소외 주식회사가 2000. 9. 30. 부도를 내고 폐업하여 변제불능의 무자력 상태가 되자",
+     "prop": "w.principalInsolvent = some true",
+     "note": "무자력은 평가가 섞인 말이지만 대법원이 원심 인정사실로 적었고 다투지 않았다."
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "내용의 판결(이하 ‘이 사건 민사판결’이라고 한다)을 선고받았고, 2004. 9. 13. 위 판결이 그대로 확정된 사실",
+     "prop": "w.heirsOrdered = some true",
+     "note": "판결 주문은 같은 문장에 있다(상속인별로 돈을 지급하라). 원고 2에 대한 부분은 2003. 9.경 확정되었다."
     }
    ],
+   "assessments": [],
    "goal": "Ground w",
    "doctrines_used": [
-    "ruling_meaning"
+    "ruling_meaning",
+    "surety_fixed"
    ],
    "status": "proved",
-   "proof": "simp only [Ground, hf.f1]\nexact Or.inl ⟨ha.a1, Or.inl ha.a2⟩",
-   "model": "event := .ruling .judgment\neventDate := some 20040913\ndetermined := true\naboutBasis := True\nfixedOtherwise := True",
-   "note": "법원은 사유 해당만 판단하고 파기환송했다(공제할 채무액은 환송 후 심리, s19). 그래서 목표는 Ground w다. 경정청구일과 안 날을 적은 구절이 없어 기간(SubsequentTimely)은 옮기지 못했다. 신고는 '1998. 3. 12. 신고'만 있고 기한 내인지 적은 구절이 없어 filing은 옮기지 않았다. f2의 확정일 2004. 9. 13.은 원고 2를 뺀 원고들에 대한 것이다(원고 2 부분은 2003. 9.경 확정, 같은 문장 괄호). f2·f3은 증명에 쓰이지 않는다. a1(aboutBasis)은 판결이 '그에 관한 소송'이라는 말을 직접 쓰지 않아 약하다: s16은 민사판결이 확정한 연대보증채무가 당초 상속세 부과처분 당시 달리 취급된 바로 그 채무임을 말하고(s15: 그 채무를 공제하지 않은 신고를 토대로 부과처분), 이를 계산 근거가 된 행위에 관한 판결이라는 판단으로 받았다. 검토자가 볼 것.",
-   "same_case_doctrine": []
+   "proof": "simp only [Ground, hf.f1]\nexact Or.inl ⟨Or.inr ⟨_, hf.f2, hf.f3⟩, Or.inr (Or.inr (Or.inl ⟨hf.f4, hf.f5, hf.f6⟩))⟩",
+   "model": "event := .ruling .judgment\ntaxedDeal := some \"이 사건 제1, 2 대출금채무의 연대보증\"\nsuitDeal := some \"이 사건 제1, 2 대출금채무의 연대보증\"\nsuretyExcluded := some true\nprincipalInsolvent := some true\nheirsOrdered := some true",
+   "note": "전에는 \"다른 것으로 확정되었다\"는 다툰 판단을 전제로 받았다. 이제는 s15의 인정사실(공제하지 않은 까닭, 주채무자의 무자력, 상속인들에 대한 확정판결)에서 s14의 법리로 끌어냈다. 그 법리는 이 판결이 처음 말했다. s14가 함께 든 \"구상권을 행사하더라도 변제받을 가능성이 없다\"는 요건은 주채무자의 무자력으로만 보았고, 다른 연대보증인(원고 2)의 자력은 망인의 부담 부분을 넘는 금액의 문제라 말하지 않는다(s16·s19).",
+   "same_case_doctrine": [
+    "surety_fixed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s16)은 연대보증채무의 확정이 제2항 제1호의 사유에 해당한다는 것이고 파기환송의 이유도 그것뿐이다(s17). 공제할 금액은 환송 뒤에 심리한다(s19)"
+   }
   }
  ]
 }

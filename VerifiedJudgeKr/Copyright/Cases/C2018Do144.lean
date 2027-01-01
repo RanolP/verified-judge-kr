@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 저작자 허위표시 공표죄 성립
 [s17] 원문: "법리를 오해한 잘못이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: false_attribution
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,8 +35,8 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s17] "저작권법 위반죄의 성립 등에 관한 법리를 오해한 잘못이 없다" -/
   f2 : w.publishedAsBook
 
-theorem holding (w : World) (hf : Findings w) : FalseAttributionPublication w := by
-  exact .listed hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w := by
+  exact fun h => .listed hf.f1 hf.f2 h
 
 #assert_no_extra_axioms holding
 

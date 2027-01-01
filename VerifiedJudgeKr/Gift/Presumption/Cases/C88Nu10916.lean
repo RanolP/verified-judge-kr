@@ -42,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 1986.12.2. 이 사건에서 문제가 된 부동산을 그의 처인 소외 최정옥 명의로 매매를 원인으로 한 소유권이전등기를마쳤다가" -/
   f7 : w.transferDate = 19861202
 
-theorem holding (w : World) (hf : Findings w) : NoTransfer w := by
-  exact noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4])
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable44 w := by
+  exact not_taxable44_of_noTransfer w (noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4]) (by simp [hf.f3]))
 
 #assert_no_extra_axioms holding
 

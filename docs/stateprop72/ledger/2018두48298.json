@@ -520,20 +520,32 @@
      "src": "s11",
      "quote": "‘서울광장의 최소 사용면적 500㎡’에 관한 사용료를 먼저 산정한 다음 거기에 변상금 부과요율 120%를 곱하는 방식으로 산정하였다",
      "prop": "w.chargedArea = some 50000"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "서울광장조례 제10조 제1항 [별표] ‘광장사용료 기준’에 따라 납부하여야 하는 ‘서울광장의 최소 사용면적 500㎡’에 관한 사용료를 먼저 산정한 다음 거기에 변상금 부과요율 120%를 곱하는 방식으로 산정하였다",
+     "prop": "w.permitTableRate = some true",
+     "note": "그 기준은 광장사용신고의 수리를 받아 쓰는 경우를 가정한 것이라고 같은 문장이 적었다. 그 기준을 써도 되는지는 법원의 판단이어서 옮기지 않았다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "actual_area"
+    "actual_area",
+    "permit_rate"
    ],
    "status": "proved",
-   "model": "regime := .localGov\nact := some .levySurcharge\noccupiedArea := some 176\nchargedArea := some 50000",
-   "note": "법원은 산정 방법이 위법하다고 했을 뿐, 정당한 변상금 액수를 셈하거나 부과액이 그것을 넘는다고 하지는 않아 amount_over가 아니라 area_over로 적었다. 부과금액은 두 처분의 678,640원과 2,257,140원이다. 사용요율도 공유재산 조례의 것을 써야 한다는 부분(s78, s79)은 증명하지 않아 약한 목표다.",
+   "model": "regime := .localGov\nact := some .levySurcharge\noccupiedArea := some 176\nchargedArea := some 50000\npermitTableRate := some true",
+   "note": "법원은 산정 방법이 위법하다고 했을 뿐, 정당한 변상금 액수를 셈하거나 부과액이 그것을 넘는다고 하지는 않아 amount_over가 아니라 area_over로 적었다. 부과금액은 두 처분의 678,640원과 2,257,140원이다. 2027-01 점검: 사용요율도 허가를 전제로 한 기준의 것을 쓸 수 없다는 부분(s77~s79)을 더해 결론 문장 전체를 말하게 했다. 두 법리 모두 이 판결에만 있다.",
    "same_case_doctrine": [
-    "actual_area"
+    "actual_area",
+    "permit_rate"
    ],
-   "goal": "AreaOvercharged w",
-   "proof": "exact ⟨hf.f1.1, hf.f1.2, 176, 50000, hf.f2, hf.f3, by decide⟩"
+   "goal": "AreaOvercharged w ∧ PermitRateMisused w",
+   "proof": "exact ⟨⟨hf.f1.1, hf.f1.2, 176, 50000, hf.f2, hf.f3, by decide⟩, hf.f1.1, hf.f1.2, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

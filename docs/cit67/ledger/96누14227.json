@@ -201,9 +201,9 @@
     },
     {
      "name": "f2",
-     "src": "s17",
-     "quote": "1991년 귀속분 근로소득 금 24,760,000원",
-     "prop": "w.fiscalYear = some 1991"
+     "src": "m1",
+     "quote": "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것) 제32조 제5항",
+     "prop": "w.lawBefore = some 4804"
     }
    ],
    "assessments": [],
@@ -212,12 +212,15 @@
     "unconstitutional"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, 1991, hf.f2, by decide⟩",
-   "model": "deemedByDisposition := some true\nfiscalYear := some 1991",
-   "note": "fiscalYear는 귀속연도(1991, 1992)를 옮겼다.",
+   "proof": "exact ⟨hf.f1, 4804, hf.f2, by decide⟩",
+   "model": "deemedByDisposition := some true\nlawBefore := some 4804",
+   "note": "위헌결정의 범위를 귀속연도가 아니라 판결이 적은 법의 판(제4804호로 개정되기 전의 것)으로 정한다.",
    "same_case_doctrine": [
     "unconstitutional"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

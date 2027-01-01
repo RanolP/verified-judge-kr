@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
-  /-- [s13] 원문: "수표발행일을 '97년 1106월 6일'로 기재하여 한 지급제시" -/
+  /-- [s11] 원문: "발행일을 '97년 1106월 6일'로 만들어 다시 지급제시하여" -/
   f2 : w.faceDate = some .notADate
 
 theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by

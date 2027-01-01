@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "원고 명의의 조흥은행 예금계좌(을 제3호증의 1)를 조사한 결과" -/
+  /-- [s12] 원문: "이를 토대로 원고의 1998. 1기분 매출액은 209,082,181원" -/
   f1 : w.revenueFromAccounts = true
   /-- [s12] 원문: "원고도 예금계좌에 의하여 확인된 입금액은 모두 인정하고 있다" -/
   f2 : w.depositsAdmitted = true

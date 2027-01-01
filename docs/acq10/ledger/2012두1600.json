@@ -158,7 +158,8 @@
      "name": "a1",
      "src": "s15",
      "quote": "이 사건 각 터널은 이 사건 지하발전소에 부합되었거나 그에 부수되는 시설물에 해당한다고 봄이 타당하다",
-     "prop": "w.attachedFacility"
+     "prop": "w.attachedFacility",
+     "disputed": true
     }
    ],
    "goal": "CostGrounded w",
@@ -171,7 +172,10 @@
    "model": "lawBefore := some 8974\ndecreeBefore := some 21975\ncostInBase := some true\ncause := some .construction\nattachedFacility := True",
    "same_case_doctrine": [
     "attached"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

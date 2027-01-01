@@ -1302,10 +1302,13 @@
    "status": "proved",
    "proof": "exact Or.inl ⟨by simp [hf.f2], hf.f4, _, hf.f1, by decide⟩",
    "model": "dayMin := some 240\ndayKind := some .agreedHoliday\npartTime := some false",
-   "note": "규칙이 이 판결의 결론을 법리로 담고 있어 증명은 하루 4시간이라는 사실만 쓴다. 독립된 재현이 아니다. 결론을 적은 s61은 일반 판시이고 s64·s65가 이 사건에 적용했다.",
+   "note": "규칙이 이 판결의 결론을 법리로 담고 있어 증명은 하루 4시간이라는 사실과 단시간·연소 근로자가 아니라는 것만 쓴다. 다른 사건의 판결(2018다206899)도 같은 법리를 말하고 적용했다. 결론을 적은 s61은 일반 판시이고 s64·s65가 이 사건에 적용했다.",
    "same_case_doctrine": [
     "no_overlap_within8"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

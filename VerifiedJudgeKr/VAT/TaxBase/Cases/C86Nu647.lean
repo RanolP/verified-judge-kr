@@ -23,7 +23,7 @@ namespace I1
 [s18] 원문: "과세표준의 산정방법을 그르친 것으로서 위법하다고 하여 이를 취소한 조처는 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "갑 제5호증의 1 내지 41(각 분양계약서)에 의하면, 토지평수 및 공급가액이 특별히 따로 표시되어 있어" -/
   f1 : w.recordedSeparately = some true
@@ -31,14 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.setting = .landWithBuilding
   /-- [s12] 원문: "안분계산법을 적용하여 위 건물의 공급가액을 추계결정" -/
   f3 : w.basis = .apportionByStandardValue
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "그 기재의 각 가액은 실지거래가액으로 인정된다" -/
-  a1 : ¬ w.recordShownFalse
+  f4 : w.recordedPriceIsActual = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega
+theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
+  simp [MethodAllowed, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +43,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAl
 def model : World :=
   { World.base with
     recordedSeparately := some true
+    basis := .apportionByStandardValue
     setting := .landWithBuilding
-    basis := .apportionByStandardValue }
+    recordedPriceIsActual := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

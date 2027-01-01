@@ -175,7 +175,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "알지 못한 데에 과실이 없다고 인정되지 아니한다",
-     "prop": "¬ w.noFaultRecognized"
+     "prop": "¬ w.noFaultRecognized",
+     "disputed": true
     }
    ],
    "model": "differs := [Item.supplier]",
@@ -187,7 +188,10 @@
    ],
    "same_case_doctrine": [
     "good_faith_supplier"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2009두1808-2",

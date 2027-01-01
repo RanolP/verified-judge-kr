@@ -124,13 +124,20 @@
     }
    ],
    "goal": "OverlapVoid w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "overlap_void",
+    "unlimited_whole"
+   ],
    "status": "proved",
    "proof": "have _ := hf.f3\nrefine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
    "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before, date := some 19770627 }]\nordered := some 19770628",
    "note": "대상은 피고가 변제한 상대인 이석일의 전부명령(1977. 6. 28.)이다. 원심의 판단을 대법원이 s10에서 수긍했다. 경합한 집행은 이윤호의 압류·전부명령으로 1977. 6. 27. 피고에게 송달되었다. 이석일의 명령은 그 다음 날 나왔으므로 송달은 그보다 뒤다(timing = before). \"위 채권을 압류함\"은 액수를 한정하지 않아 whole로 옮겼다. 원고의 압류명령(1977. 7. 22.)은 이 명령의 무효 사유로 들지 않아 목록에 넣지 않았다. 이윤호의 전부명령도 이석일의 가압류 때문에 무효라고 했다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10이 압류가 경합된 상태에서 나온 이석일의 전부명령은 효력이 없다는 판단을 정당하다고 했고 목표가 그것이다."
+   }
   }
  ]
 }

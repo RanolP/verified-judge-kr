@@ -180,7 +180,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "noBaseNoPenalty"
+    "cancelledBaseNoPenalty"
    ],
    "conclusion": {
     "src": "s26",
@@ -189,10 +189,13 @@
    "model": "kind := some .underReport\nbaseCancelled := some true",
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2",
+   "proof": "intro h\nhave b := h.2.1\nsimp only [BaseDue, hf.f1] at b\nexact b.1 hf.f2",
    "same_case_doctrine": [
-    "noBaseNoPenalty"
-   ]
+    "cancelledBaseNoPenalty"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

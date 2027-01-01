@@ -34,13 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고에게 사전통지나 승낙을 받음이 없이 자기 마음대로 주주명부상에 위 각 주식의 소유명의를 원고명의로 등재" -/
   f3 : w.consent = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "위 각 주식의 실질소유자인 명성그룹회장 소외 김철호" -/
-  a1 : w.ownerDiffers
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unilateral w := by
-  exact hf.f3
+theorem holding (w : World) (hf : Findings w) : Unilateral w ∧ ¬ OldTrust w := by
+  exact ⟨hf.f3, by simp [OldTrust, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +44,10 @@ def model : World :=
   { World.base with
     asset := .share
     record := .shareRegister
-    consent := some false
-    ownerDiffers := True }
+    consent := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

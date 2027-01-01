@@ -211,7 +211,11 @@
    ],
    "same_case_doctrine": [
     "strict_payment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원이 판단한 것은 구 시행령 제26조 제1항 제4호의 대금수령 요건을 갖추지 않아도 영세율인지뿐이다(s15, s20, s26)."
+   }
   }
  ]
 }

@@ -29,9 +29,9 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지" -/
   f1 : w.asset = some .realEstate
-  /-- [s9] 원문: "소외 보민건설주식회사에게 매도하여" -/
+  /-- [s9] 원문: "이 사건 토지 중 698.48평을 대금 188,590,000원에 소외 보민건설주식회사에게 매도하여 소외 회사로부터 같은 해 12.6까지 그 대금 전액을 수령하였고" -/
   f2 : w.form = some .sale
-  /-- [s9] 원문: "공동으로 위 연립주택을 신축 분양하였다 하여 그에 따른 종합소득세와 방위세를 자진신고, 납부하였고" -/
+  /-- [s9] 원문: "원고는 위 소외 회사와 공동으로 위 연립주택을 신축 분양하였다 하여 그에 따른 종합소득세와 방위세를 자진신고, 납부하였고" -/
   f3 : w.taxedAlready = some .business
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ TaxedTwice w := by

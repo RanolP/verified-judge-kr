@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : PriBarred w := by
   obtain ⟨d, hd⟩ := hf.f4
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨d, hd, by rw [hf.f5 d hd]; decide⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨d, hd, by rw [hf.f5 d hd]; decide⟩))))
 
 #assert_no_extra_axioms holding
 

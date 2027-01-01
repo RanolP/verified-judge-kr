@@ -115,17 +115,38 @@
      "src": "s9",
      "quote": "이 사건 과세처분의 통지를 받은 날인 1984.4.2",
      "prop": "w.dispNotice = some 19840402"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "위 소득금액변동통지만 받은 상태에서 위 변동통지 내지는 상여 및 배당간주결정을 독립된 행정처분으로 보고 이에 대하여 피고에게 이의신청을 하고",
+     "prop": "w.priorPair = some .incomeNotice"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "국세청장도 이에 관해서만 당부를 판단하였고, 그 후의 심판청구에 있어서도 사정은 전혀 동일한 사실",
+     "prop": "w.reviewedNext = some false"
     }
    ],
    "assessments": [],
-   "goal": "Unlawful w",
-   "doctrines_used": [],
+   "goal": "Unlawful w ∧ ¬ Excused w",
+   "doctrines_used": [
+    "two_stage",
+    "excuse",
+    "income_notice_pair"
+   ],
    "status": "proved",
-   "proof": "exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)",
-   "model": "dispDate := some 19840402\ndispNotice := some 19840402",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl⟩",
+   "proof": "have hi : IndependentPair w := Or.inr (Or.inr ⟨hf.f6, hf.f7, 19840402, hf.f4, by decide⟩)\nrefine ⟨unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3), ?_⟩\nintro h\ncases h with\n| general _ _ _ hn => exact hn hi\n| superseding _ _ _ hn _ => exact hn hi",
+   "model": "dispDate := some 19840402\ndispNotice := some 19840402\npriorPair := some .incomeNotice\nreviewedNext := some false",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "note": "소득금액변동통지·상여배당간주결정이 독립한 처분이 아니라는 판단(처분성)은 규칙 밖이라 옮기지 않았다. 그 결정에 대한 이의신청·심사청구·심판청구(국세청장의 당부 판단 포함)는 다투는 처분에 대한 청구가 아니어서 claim 필드에 넣지 않았고, priorMerits로도 옮기지 않았다(법원이 '처분'이 아니라고 한 대상에 대한 결정이다).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "income_notice_pair"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

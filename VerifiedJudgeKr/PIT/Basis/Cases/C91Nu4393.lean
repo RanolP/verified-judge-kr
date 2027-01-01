@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s8] 원문: "기록에 의하면 원심의 사실인정은 정당하고 거기에 소론과 같은 심리미진, 채증법칙 위배"
+
+**미증명** (circular): 상고이유는 심리미진·채증법칙 위배뿐이고, 다툰 점은 신고 때 낸 매매계약서로 실지양도가액이 확인되는가다. 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다. 양도일과 법령 표기가 없어 더 나아간 결론도 세울 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,14 +42,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고가 위 신고시 제출한 매매계약서 등의 내용에 의하여 그 매도한 실지양도가액이 확인된다고 볼 수 없으므로" -/
   a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
-  intro h
-  have h2 := h.2
-  simp [LawHas, Has, hf.f3, hf.f4, hf.f5] at h2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -122,22 +122,26 @@
      "name": "f1",
      "src": "s11",
      "quote": "판시 아파트당첨권이",
-     "prop": "w.asset = .contractualClaim",
-     "note": "과세 대상 재산이 아파트당첨권이다. Asset.contractualClaim의 설명(아파트 분양권·당첨권)에 그대로 해당한다."
+     "prop": "w.asset = .presaleRight",
+     "note": "과세 대상 재산이 아파트당첨권이다."
     }
    ],
    "assessments": [],
    "goal": "¬ NameLent w",
    "doctrines_used": [
-    "target_legal_registry"
+    "presale_right"
    ],
    "status": "proved",
    "proof": "intro h\nhave ht := h.2.1\nsimp [Target, hf.f1] at ht",
-   "model": "asset := .contractualClaim",
+   "model": "asset := .presaleRight",
    "note": "법원은 대상 재산 요건만 판단했으므로 약한 목표 ¬ NameLent w로 증명했다. ¬ Deemed w 전체는 1982년 전 구법(OldTrust) 불해당까지 보여야 하는데, 판결문에 명의변경일과 공포번호 표기가 없어 ¬ Lacks w 3474 19820101을 끌어낼 수 없다. 분양자명부·분양계약서상 명의변경(record)은 법리 문장(s8)에만 나오고 이 사건에서 그렇게 했다는 인정사실 문장이 없어 옮기지 않았다. s11의 '계약금 및 중도금을 증여받지 아니한 사실'은 World에 대응하는 어휘가 없고 증명에 필요하지 않다.",
    "same_case_doctrine": [
-    "target_legal_registry"
-   ]
+    "presale_right"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s12)은 아파트당첨권이 상속세법 제32조의2 제1항의 등기등을 요하는 재산에 해당하지 않는다는 것뿐이다"
+   }
   }
  ]
 }

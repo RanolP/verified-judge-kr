@@ -161,7 +161,11 @@
     "part_taking"
    ],
    "goal": "PartTakingAllowed w",
-   "proof": "exact ⟨hf.f1, ⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩"
+   "proof": "exact ⟨hf.f1, ⟨Or.inl hf.f3, hf.f4⟩, 2698, 2417, hf.f5, hf.f6, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론은 나머지 28.1㎡를 \"수용하지 않았더라도 위법하지 않다\"는 것뿐이다. 잔여지(s12)와 보상액(s15)은 다른 상고이유다."
+   }
   }
  ]
 }

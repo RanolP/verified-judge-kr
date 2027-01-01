@@ -113,15 +113,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "actual_outlay"
+    "actual_outlay_capital"
    ],
    "status": "proved",
    "goal": "BonusExcluded w",
    "proof": "exact Or.inl ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩",
    "model": "bonusSource := some .capitalReserve\ndate := some 19861231",
    "same_case_doctrine": [
-    "actual_outlay"
-   ]
+    "actual_outlay_capital"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 사유(s10)는 무상주의 액면가액이 주식 취득에 소요된 금액에 든다고 본 것뿐이고 목표가 그것이다. 세액과 처분의 당부는 환송했다."
+   }
   },
   {
    "id": "92누4116-2",
@@ -157,7 +161,11 @@
    "model": "bonusSource := some .revaluationUnspecified\ndate := some 19861231",
    "same_case_doctrine": [
     "actual_outlay"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 사유(s10)는 무상주의 액면가액이 주식 취득에 소요된 금액에 든다고 본 것뿐이고 목표가 그것이다. 세액과 처분의 당부는 환송했다."
+   }
   },
   {
    "id": "92누4116-3",
@@ -199,7 +207,11 @@
    "model": "bonusSource := some .earnedReserve\nholder := true\nbonusShares := true",
    "same_case_doctrine": [
     "earned_bonus"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이익준비금분에 관한 결론(s12)은 무상주의 액면금액을 취득비용으로 인정하여야 한다는 것이고 목표가 그것이다."
+   }
   }
  ]
 }

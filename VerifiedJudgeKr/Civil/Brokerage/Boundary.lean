@@ -17,18 +17,19 @@ def shop (fee : Won) : World :=
 
 /-- 1천분의 9 바로 그 금액(90만원)은 한도 안이다. -/
 example : ¬ ExcessVoid (shop 900000) := by
-  rintro ⟨_, _, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩⟩
+  rintro ⟨_, _, f, hf, hc | ⟨_, a, t, ha, _, _, hlt⟩ | ⟨a, t, _, ht, _, hlt, _⟩⟩
   · obtain ⟨c, hc, _⟩ := hc; simp [shop, World.base] at hc
   · simp [shop, World.base] at hf
     rcases ha with ha | ⟨_, d, m, t, hd, _⟩
     · simp [shop, World.base] at ha; subst ha; subst hf; revert hlt; decide
     · simp [shop, World.base] at hd
+  · simp [shop, World.base] at ht; subst ht; exact absurd hlt (by decide)
 
 /-- 1원이라도 넘으면 넘는 부분이 무효다. -/
 example : ExcessVoid (shop 900001) :=
   ⟨by simp [ObjectOk, shop, Obj.Covered],
     Or.inl (brokerageAct_of_forming _ (by simp [ObjectOk, shop, Obj.Covered]) rfl rfl), 900001, Or.inr rfl,
-    Or.inr ⟨rfl, 100000000, 20100101, Or.inl rfl, rfl, by decide, by decide⟩⟩
+    Or.inr (Or.inl ⟨rfl, 100000000, 20100101, Or.inl rfl, rfl, by decide, by decide⟩)⟩
 
 /-- 권리금만의 거래에는 한도가 없다. -/
 example (f : Won) : ¬ ExcessVoid { shop f with object := some .goodwill } :=
@@ -108,7 +109,7 @@ example (w : World) (h : w.victimCareless) (hd : w.defendant = some .broker) (hc
     Offset w := offset_of_innocent w h hc hd (by decide)
 example (w : World) (hd : w.defendant = some .broker) (hc : w.defendantIsCulprit = some true)
     (he : w.exploitedCarelessness) : ¬ Offset w :=
-  fun o => o.2 ⟨Or.inr ⟨by rw [hd]; decide, hc⟩, he⟩
+  fun o => o.2 (Or.inl ⟨Or.inr ⟨by rw [hd]; decide, hc⟩, he⟩)
 
 /-- 정지기간 중의 업무를 이유로 한 업무정지를 "사유에 맞지 않는 처분"으로 보지 않는다. -/
 example : KindFits { World.base with
@@ -199,6 +200,24 @@ example : ¬ ProsecutionBarred { World.base with charge := some .bannedPaper, br
 example (w : World) (hc : w.charge = some .dualAgency) : ¬ DealSurvives w := by rintro ⟨_, c, h, hn⟩; simp [hc] at h; subst h; cases hn
 /- 고의 사고를 유효하게 뺀 약관이면 거절할 수 있다 -/
 example : IntentDefense { World.base with defendant := some .association, memberIsCulprit := some true, poolCoversIntent := some false, intentClauseValid := True } := ⟨rfl, rfl, Or.inr ⟨rfl, trivial⟩⟩
+/- 청구인이 그 고의 행위에 공모했으면 보증보험적 공제라도 상법 제659조로 거절할 수 있다 -/
+example : IntentDefense { World.base with defendant := some .association, memberIsCulprit := some true, claimantColluded := some true } := ⟨rfl, rfl, Or.inl rfl⟩
+/- 중개업자가 청구인을 속였으면 협회의 과실상계는 막히고, 사용자인 중개업자에 대한 청구에는 이 규칙이 닿지 않는다 -/
+example (w : World) (hd : w.defendant = some .association) (hc : w.memberIsCulprit = some true) (hf : w.memberDefrauded = some true) :
+    ¬ Offset w := not_offset_of_fraud w hd hc hf
+example : Offset { World.base with defendant := some .broker, defendantIsCulprit := some false, memberDefrauded := some true, victimCareless := True } :=
+  offset_of_innocent _ trivial rfl rfl (by decide)
+/- 차단된 공간이 아니어도 특별한 사정이 있으면 다른 사무소가 될 수 있다: 그 사정을 모르면 말하지 않는다 -/
+example : SecondOffice { World.base with registered := some true, signShown := some true, enclosed := some false, officeDespite := True } :=
+  ⟨rfl, Or.inr trivial⟩
+/- 옛 시행규칙의 매매 한도(0.9%): 꼭 0.9%이면 넘지 않는다 -/
+example : OverCap { World.base with salePrice := some 100000000, actDate := some 20030114 } 900001 :=
+  Or.inr (Or.inr ⟨100000000, 20030114, rfl, rfl, by decide, by decide, by decide⟩)
+example : ¬ OverCap { World.base with salePrice := some 100000000, actDate := some 20030114 } 900000 := by
+  rintro (⟨c, h, _⟩ | ⟨h, _⟩ | ⟨a, t, ha, _, _, _, h⟩)
+  · simp [World.base] at h
+  · simp [World.base] at h
+  · simp at ha; subst ha; exact absurd h (by decide)
 /- 가담한 개업공인중개사에게는 더 가벼운 제한이 이 규칙으로 허용되지 않는다 -/
 example : ¬ LighterLimitAllowed { World.base with defendant := some .broker, victimCareless := True, brokerSharePct := some 60, employeeSharePct := some 70, defendantIsCulprit := some true } := by
   rintro ⟨_, _, b, e, hb, he, h | ⟨_, h⟩⟩ <;> simp [World.base] at hb he <;> subst hb he

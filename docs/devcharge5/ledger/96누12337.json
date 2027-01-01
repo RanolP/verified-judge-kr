@@ -121,8 +121,8 @@
      "name": "f4",
      "src": "s8",
      "quote": "도시계획구역 내에 있는",
-     "prop": "w.zone = some .otherUrban",
-     "note": "부천시장이 부과한 사건이라 특별시·광역시가 아니다(s2)."
+     "prop": "w.zone = some .metroUrban ∨ w.zone = some .otherUrban",
+     "note": "특별시·직할시 안인지는 이 구절이 말하지 않는다. 어느 쪽이든 992㎡는 기준을 넘는다."
     },
     {
      "name": "f5",
@@ -135,31 +135,24 @@
      "src": "s8",
      "quote": "이 사건 토지의 형상을 창고의 부지로 변경한 후",
      "prop": "w.landWork = some true"
-    },
-    {
-     "name": "f7",
-     "src": "s8",
-     "quote": "1994. 12. 12. 피고로부터 준공검사를 받은 사실",
-     "prop": "w.doneBeforeAct ≠ some true",
-     "note": "1994. 12. 12. 준공된 사업이므로 1990. 1. 1. 전에 끝난 사업이 아니다."
-    },
-    {
-     "name": "f9",
-     "src": "s8",
-     "quote": "토지형질변경허가를 받아 이 사건 토지의 형상을 창고의 부지로 변경한 후, 1994. 12. 12. 피고로부터 준공검사를 받은 사실",
-     "prop": "w.usedBeforeAct ≠ some true",
-     "note": "1994. 5. 16. 허가를 받은 뒤 조성했다."
     }
    ],
    "assessments": [],
    "model": "kind := some .landForming\npermitDate := some 19940516\npermitArea := some 99200\nzone := some .otherUrban\nlandPermit := some true\nlandWork := some true",
    "goal": "Covered w",
    "doctrines_used": [
-    "permit_area"
+    "permit_area",
+    "land_forming_kind"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨.otherUrban, hf.f4, by simp [threshold, ordinaryThreshold]⟩⟩, ?_, Or.inl (by decide)⟩, Or.inr ⟨19940516, hf.f2, by decide⟩, by simp [FinishedBeforeAct, hf.f7, hf.f9], by simp [hf.f1]⟩\n· simp [KindMet, hf.f1, hf.f5, hf.f6]\n· simp [baseArea, hf.f1, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "have hs : SizeMet w := by\n  have hb : baseArea w = some 99200 := by simp [baseArea, hf.f1, hf.f3]\n  rcases hf.f4 with hz | hz\n  · exact ⟨66000, 99200, ⟨19940516, hf.f2, Or.inr ⟨_, hz, by simp [threshold, ordinaryThreshold]⟩⟩, hb, Or.inl (by decide)⟩\n  · exact ⟨99000, 99200, ⟨19940516, hf.f2, Or.inr ⟨_, hz, by simp [threshold, ordinaryThreshold]⟩⟩, hb, Or.inl (by decide)⟩\nexact ⟨by simp [KindMet, hf.f1, hf.f5, hf.f6], hs, Or.inr ⟨19940516, hf.f2, by decide⟩, by simp [FinishedBeforeAct, hf.f2], by simp [hf.f1]⟩",
+   "same_case_doctrine": [
+    "land_forming_kind",
+    "permit_area"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

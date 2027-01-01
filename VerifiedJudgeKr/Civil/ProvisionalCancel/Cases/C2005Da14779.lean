@@ -28,20 +28,21 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "피신청인이 2003. 4. 4. 이 사건 가처분결정에 터잡아 이 사건 토지 전부에 관하여 피신청인 앞으로 소유권이전등기를 마친 사실" -/
-  f1 : w.stage = some .achieved
+  f1 : ∃ excess, w.stage = some (.registered true excess)
 
 theorem holding (w : World) (hf : Findings w) : NoInterest w := by
-  simp [NoInterest, hf.f1]
+  obtain ⟨x, h⟩ := hf.f1
+  simp [NoInterest, h]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    stage := some .achieved }
+    stage := some (.registered true true) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  exact ⟨⟨true, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

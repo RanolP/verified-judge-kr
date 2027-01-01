@@ -139,13 +139,6 @@
      "note": "원심 인정사실. 양도가액은 다투어지지 않았다."
     },
     {
-     "name": "f4",
-     "src": "s13",
-     "quote": "이 사건 부동산의 실지취득가액을 확인할 수 없는 이상",
-     "prop": "w.acqPrice = none",
-     "note": "대법원 자신의 판단 구절이다. 양도약정 때 부동산의 가액도 위자료·양육비의 액수도 정하지 않았다는 인정(s11)에 터잡았다."
-    },
-    {
      "name": "f5",
      "src": "s9",
      "quote": "이 사건 부동산의 양도가액 및 취득가액을 기준시가에 의하여 평가하여 1996. 9. 16. 원고에 대하여 양도소득세 금 59,943,210원(가산세 포함)의 부과처분",
@@ -174,25 +167,40 @@
      "src": "m1",
      "quote": "구 소득세법시행령(1992. 12. 31. 대통령령 제13802호로 개정되기 전의 것) 제94조 제1항 제1호",
      "prop": "w.decreeBefore = some 13802"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f10",
      "src": "s11",
-     "quote": "취득 당시의 감정가액을 실지취득가액으로 볼 수도 없으므로",
-     "prop": "¬ w.filingConfirmed",
-     "note": "원고가 수정신고한 취득가액은 소급 감정가액이었고(s9), 법원은 그것을 실지취득가액으로 볼 수 없다고 했다. 신고한 가액으로 실지거래가액이 확인되지 않는다는 판단으로 받았다."
+     "quote": "위 양도약정 당시 원고와 소외 1이 이 사건 부동산의 가액은 물론 그 대가인 위자료와 양육비의 액수도 정하지 아니하였음을 알 수 있고",
+     "prop": "w.acqUnfixed = true",
+     "note": "대법원이 기록에서 인정한 사실이다. 감정가액을 실지취득가액으로 볼 수 없다는 판단은 규칙(실지거래가액의 뜻)에서 끌어낸다."
     }
    ],
+   "assessments": [],
    "goal": "Lawful w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "real_price",
+    "spec96_not_for_taxpayer"
+   ],
    "status": "proved",
-   "note": "기준시가로 예정신고한 뒤 실지거래가액으로 수정신고한 것(s9)은 w.prelim의 한 값으로 옮기기 어려워 넣지 않았다. 결정일이 1996. 9. 16.이어서 규칙상으로는 시행령 제166조 제4항 시기(EraC)에 들지만, 증명은 시기 구분과 무관하게 신고한 가액으로 실지거래가액이 확인되지 않는다는 판단 전제에 기댄다.",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nsimp only [Lawful, hf.f5]\nexact Or.inl ⟨hS, not_filing_of_not_confirmed w (fun hD => by have := hD.2; simp only [LawHas, Has, hd] at this; omega) ha.a1,\n  not_public_of_date w d hd (by omega)⟩",
-   "model": "transferDate := some 19921020\ntransferPrice := some 513860000\nassessDate := some 19960916\nlawBefore := some 4520\ndecreeBefore := some 13802",
-   "consistent_proof": "exact ⟨⟨⟨19921020, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
-   "same_case_doctrine": []
+   "note": "기준시가로 예정신고한 뒤 실지거래가액으로 수정신고한 것(s9)은 w.prelim의 한 값으로 옮기기 어려워 넣지 않았다. 결정일이 1996. 9. 16.이어서 규칙상 시행령 제166조 제4항 시기(EraC)에 들지만 판결문은 구 시행령 조문만 든다.",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nhave hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f2⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp only [LawHas, Has, hd] at h2; omega\nsimp only [Lawful, hf.f5]\nexact Or.inl ⟨hS, not_filing_of_unprovable w hD (.noAcqPrice hf.f10), not_binds w hD (Or.inl (by simp only [DecLacks, Lacks, hd]; omega))⟩",
+   "model": "transferDate := some 19921020\ntransferPrice := some 513860000\nassessDate := some 19960916\nlawBefore := some 4520\ndecreeBefore := some 13802\nacqUnfixed := true",
+   "same_case_doctrine": [
+    "real_price"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항 제1호",
+      "quote": "당해 자산의 양도당시의 기준시가. 다만, 대통령령이 정하는 경우에는 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4281"
+     }
+    ]
+   }
   }
  ]
 }

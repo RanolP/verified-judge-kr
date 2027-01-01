@@ -58,7 +58,7 @@ namespace I2
 법원의 결론: 신청할 자격이 있다
 [s29] 원문: "이 사건 가압류의 취소를 구할 당사자적격은 있다"
 
-이 판결이 스스로 세운 법리로 증명함: subrogation
+이 판결이 스스로 세운 법리로 증명함: subrogation_former_owner
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -68,7 +68,7 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "이 사건 가압류의 취소를 구할" -/
   f2 : w.remedy = some .cancel
   /-- [s29] 원문: "신청외 1을 대위하여 사정변경을 이유로" -/
-  f3 : w.applicant = some .subrogee
+  f3 : w.applicant = some .subrogeeOfFormerOwner
 
 theorem holding (w : World) (hf : Findings w) : Standing w := by
   simp [Standing, hf.f1, hf.f2, hf.f3]
@@ -80,7 +80,7 @@ def model : World :=
   { World.base with
     ground := some .changed
     remedy := some .cancel
-    applicant := some .subrogee }
+    applicant := some .subrogeeOfFormerOwner }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

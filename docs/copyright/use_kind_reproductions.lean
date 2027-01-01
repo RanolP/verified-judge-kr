@@ -9,7 +9,9 @@ namespace VJK.Copyright.Ledger
   { World.base with
     actDate := some d
     managedByClaimant := True
-    fixedOnlyForStoreService := True
+    savedForStoreMusicService := True
+    encryptedForStoreDevices := True
+    forSaleRecordClause := True
     playedMusicInStore := True
     holderLicense := False
     workUndisputed := True }

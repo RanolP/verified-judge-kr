@@ -35,6 +35,8 @@ namespace I2
 
 법원의 결론: 산정기준을 넘는 범위에서 분양계약이 무효다(초과분 반환)
 [s64] 원문: "피고가 우선분양전환권자인 원고들로부터 지급받은 분양대금이 구 임대주택법 등 관련 법령에 따라 산정한 분양전환가격을 초과한다면 그 초과하는 범위에서 분양계약은 무효이고"
+
+이 판결이 스스로 세운 법리로 증명함: price_after_approval
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -51,8 +53,9 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심의 기초사실(면적표)이고 대법원이 파기한 것은 건축비·감정평가금액에 관한 판단이다. 면적은 다투어지지 않았다. -/
   f4 : w.over85 = some false
 
-theorem holding (w : World) (hf : Findings w) : PriceRegulated w := by
-  exact Or.inl ⟨hf.f2, hf.f4, hf.f1, Or.inl ⟨.act2008, by simp [Governs, basisLaw, hf.f3], by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : Exceeds w → ExcessVoid w := by
+  intro h
+  exact Or.inl ⟨⟨hf.f2, hf.f4, hf.f1, Or.inl ⟨.act2008, by simp [Governs, basisLaw, hf.f3], by decide⟩⟩, h⟩
 
 #assert_no_extra_axioms holding
 

@@ -124,7 +124,10 @@
    "note": "건물의 거래이지 증서의 거래가 아니라는 규칙은 이 판결 자신의 법리다.",
    "same_case_doctrine": [
     "not_paper"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

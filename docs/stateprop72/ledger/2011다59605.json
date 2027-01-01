@@ -139,9 +139,14 @@
    ],
    "status": "proved",
    "note": "원심이 쓴 산정 방법(조정대부료)은 다툼 없는 사실이고, 그것이 그르다는 법리는 전원합의체 2011다76402에서 왔다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "unjust_measure"
+   ],
    "goal": "MeasureWrong w",
-   "proof": "exact ⟨Or.inl hf.f2, hf.f1, Or.inl hf.f3⟩"
+   "proof": "exact ⟨hf.f2, hf.f1, Or.inl hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w :=
   have _ := hf.f2
   have _ := hf.f3
   have _ := ha.a2
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inl ha.a1)
 
 #assert_no_extra_axioms holding
 

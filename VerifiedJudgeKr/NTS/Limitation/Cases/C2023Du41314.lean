@@ -61,7 +61,7 @@ def model : World :=
     tax := .corporate
     assessed := 20190118
     fraudAct := True
-    evaded := True }
+    evasion := .assessed True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
@@ -117,7 +117,7 @@ def model : World :=
     tax := .corporate
     assessed := 20190118
     fraudAct := True
-    evaded := True }
+    evasion := .assessed True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
@@ -174,7 +174,7 @@ def model : World :=
     levy := .filingPenalty
     assessed := 20190118
     fraudAct := True
-    evaded := True }
+    evasion := .assessed True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

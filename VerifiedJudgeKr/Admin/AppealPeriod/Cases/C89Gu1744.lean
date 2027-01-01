@@ -32,12 +32,21 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고가 원고에 대하여 운송사업면허를 함에 있어" -/
   f3 : w.thirdParty = some false
   /-- [s14] 원문: "피고가 1988.7.5. 기존지입차량을 확보할 것등을 조건으로 정한 개별면허 처분" -/
-  f4 : w.acted = some 19880705
+  f4 : ∃ a, w.acted = some a ∧ 19880705 ≤ a
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.actedMonths = none
 
 theorem holding (w : World) (hf : Findings w) : Timely w := by
-  exact timely_of_unnotified w (Or.inl hf.f1) ⟨hf.f2, hf.f3⟩ (Or.inl ⟨19880705, hf.f4, Or.inl ⟨hf.f5, within_of w (by decide)⟩⟩)
+  obtain ⟨a, ha', hle⟩ := hf.f4
+  have hmono : ∀ x : Nat, 19880705 ≤ x → dayNum 19881028 ≤ dayNum x + 180 := by
+    intro x hx
+    have e : dayNum 19881028 = 2479508 := by decide
+    rw [e]
+    have hy : x / 10000 = 1988 ∨ x / 10000 = 1989 ∨ 1990 ≤ x / 10000 := by omega
+    have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega
+    have hc : x / 100 / 100 = x / 10000 := by omega
+    rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega
+  exact timely_of_unnotified w (Or.inl hf.f1) ⟨hf.f2, hf.f3⟩ (acted_ok_of_lower w hf.f5 ha' hle hmono)
 
 #assert_no_extra_axioms holding
 

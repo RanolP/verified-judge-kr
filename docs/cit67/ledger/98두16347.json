@@ -166,17 +166,31 @@
      "prop": "w.gain = some .personalUse"
     }
    ],
-   "assessments": [],
-   "goal": "ActualChargeable w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "소외 1에게 귀속된 금액 중에서 지출된 것이라는 점에 관한 입증이 없으므로",
+     "prop": "w.fundUse = some .unproven",
+     "disputed": true
+    }
+   ],
+   "goal": "w.specialShown ≠ some true → ActualChargeable w",
    "doctrines_used": [
-    "actual_attribution"
+    "actual_attribution",
+    "manager_misappropriation"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩",
-   "model": "position := some .registeredRep\ngain := some .personalUse",
+   "proof": "exact fun h => ⟨Or.inl hf.f1, Or.inl hf.f2, by simp [ActualExempt, CompanyUse, ha.a1, h]⟩",
+   "model": "position := some .registeredRep\ngain := some .personalUse\nfundUse := some .unproven",
    "same_case_doctrine": [
     "actual_attribution"
-   ]
+   ],
+   "note": "그 돈에서 법인의 대여금·경비를 지출했다는 증명이 없다는 것은 상고이유가 다툰 증거판단이라 판단 전제다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17·s18의 결론은 재임기간분이 소외 1의 근로소득으로 현실귀속되었다는 것이고, 다툰 점 가운데 그 돈에서 법인의 지출을 했다는 것은 a1로, 가지급금이라는 것은 규칙으로 답한다. 가정은 s17 스스로 단 \"특별한 사정이 없는 한\"이고 다른 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "98두16347-2",

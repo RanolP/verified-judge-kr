@@ -132,13 +132,20 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Opposable w",
-   "doctrines_used": [],
+   "goal": "¬ InterestedTenant w",
+   "doctrines_used": [
+    "interested_tenant"
+   ],
    "status": "proved",
-   "proof": "intro ⟨⟨_, r, _, ⟨d, _, x, y, _, hy, _⟩, _⟩, _⟩\nrw [hf.f1] at hy\ncases hy",
+   "proof": "exact fun h => not_perfected_of_no_registration w hf.f1 h.2",
    "model": "delivered := some 1",
-   "note": "쟁점은 재항고인 4(전차인)가 낙찰허가결정에 항고할 수 있는 이해관계인(제3조 제1항의 인도와 주민등록을 마친 임차인)인지다. 법원은 주민등록을 이전한 바 없다는 사실로 부정했다. 주민등록이 없으면 어느 기준일에 대해서도 대항요건이 없으므로 상대방의 종류·권리 취득일 없이 ¬ Opposable이 증명된다. 인도일은 판결문에 없어 '인도받았다'는 것만 옮겼다(모델의 날짜 1은 임의 값). 전차 계약은 임대인과 맺은 임대차계약이 아니고(전대는 규칙 밖) 증명에도 쓰이지 않아 leased로 옮기지 않았다(검토에서 뺌). 재항고인 4가 1994.1.1. 구리시의 다른 주소에 전입신고를 했다는 s10의 원심 인정은 이 사건 건물의 주민등록이 아니어서 쓰지 않았다.",
-   "same_case_doctrine": []
+   "note": "쟁점은 재항고인 4(전차인)가 낙찰허가결정에 항고할 수 있는 이해관계인(제3조 제1항의 인도와 주민등록을 마친 임차인)인지다. 법원은 주민등록을 이전한 바 없다는 사실로 부정했다. 주민등록이 없으면 어느 기준일에 대해서도 대항요건이 없으므로 상대방의 종류·권리 취득일 없이 ¬ Opposable이 증명된다. 인도일은 판결문에 없어 '인도받았다'는 것만 옮겼다(모델의 날짜 1은 임의 값). 전차 계약은 임대인과 맺은 임대차계약이 아니고(전대는 규칙 밖) 증명에도 쓰이지 않아 leased로 옮기지 않았다(검토에서 뺌). 재항고인 4가 1994.1.1. 구리시의 다른 주소에 전입신고를 했다는 s10의 원심 인정은 이 사건 건물의 주민등록이 아니어서 쓰지 않았다. [강도 점검 2027-01] 대항할 수 없다는 목표를 실제 결론(이해관계인이 아니다)으로 바꿨다",
+   "same_case_doctrine": [
+    "interested_tenant"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94마2134-3",
@@ -174,18 +181,30 @@
      "src": "s15",
      "quote": "재항고인 5는 자신의 처와 가족들의 주민등록을 1991.6.8. 이 사건 건물로 이전하였을 뿐만 아니라",
      "prop": "w.registered = some 19910608"
+    },
+    {
+     "name": "f5",
+     "src": "s16",
+     "quote": "주민등록을 마친 주택임차인으로서",
+     "prop": "w.premises = .dwelling"
     }
    ],
    "assessments": [],
-   "goal": "Perfected w",
+   "goal": "InterestedTenant w",
    "doctrines_used": [
+    "interested_tenant",
     "family_registration"
    ],
    "status": "proved",
-   "proof": "obtain ⟨x, hx⟩ := hf.f3\nexact ⟨max x 19910608, x, 19910608, hx, hf.f4, Nat.le_max_left _ _, Nat.le_max_right _ _⟩",
+   "proof": "obtain ⟨x, hx⟩ := hf.f3\nexact ⟨⟨hf.f1, Or.inl hf.f5⟩, max x 19910608, x, 19910608, hx, hf.f4, Nat.le_max_left _ _, Nat.le_max_right _ _⟩",
    "model": "delivered := some 19910630\nregistered := some 19910608",
-   "note": "법원이 판단한 것은 재항고인 5가 제3조 제1항의 인도와 주민등록을 마친 임차인인지뿐이고 특정 상대방에 대한 대항력이 아니므로 약한 목표 Perfected w로 두었다. 주민등록은 처와 가족의 것이다(법리 family_registration, s12). 인도일은 '1991. 6. 30. 임차하고 이를 인도받은'이라고만 되어 있어 날짜를 특정하지 않고 인도받았다는 것만 옮겼다(모델의 19910630은 임의 값). 전차인들(재항고인 1, 2)의 주민등록 이전은 쓰지 않았다. 목적물은 '이 사건 건물'로만 적혀 있어 premises는 옮기지 않았다. 재항고 자체는 불이익변경금지로 기각되었다.",
-   "same_case_doctrine": []
+   "note": "법원이 판단한 것은 재항고인 5가 제3조 제1항의 인도와 주민등록을 마친 임차인인지뿐이고 특정 상대방에 대한 대항력이 아니므로 약한 목표 Perfected w로 두었다. 주민등록은 처와 가족의 것이다(법리 family_registration, s12). 인도일은 '1991. 6. 30. 임차하고 이를 인도받은'이라고만 되어 있어 날짜를 특정하지 않고 인도받았다는 것만 옮겼다(모델의 19910630은 임의 값). 전차인들(재항고인 1, 2)의 주민등록 이전은 쓰지 않았다. 목적물은 '이 사건 건물'로만 적혀 있어 premises는 옮기지 않았다. 재항고 자체는 불이익변경금지로 기각되었다. [강도 점검 2027-01] 날짜를 묻지 않는 대항요건만 보던 목표를 이해관계인인 임차인(InterestedTenant)으로 바꿨다",
+   "same_case_doctrine": [
+    "interested_tenant"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -98,7 +98,26 @@
    "status": "proved",
    "goal": "ProperGround w",
    "proof": "exact ⟨hf.f2, Or.inr (Or.inl hf.f1)⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제510조 제1호",
+      "quote": "집행할 판결 또는 그 가집행을 취소하는 취지나 강제집행을 허가하지 아니하거나 그 정지를 명하는 취지 또는 집행처분의 취소를 명한 취지를 기재한 집행력있는 재판의 정본",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5454"
+     },
+     {
+      "law": "구 민사소송법",
+      "article": "제511조 제1항",
+      "quote": "제510조제1호, 제3호, 제5호와 제6호의 경우에는 이미 실시한 집행처분을 취소하여야 하며",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5454"
+     }
+    ]
+   }
   }
  ]
 }

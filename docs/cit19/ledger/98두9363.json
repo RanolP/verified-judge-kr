@@ -120,7 +120,34 @@
    "model": "liquidationSurtax := true",
    "same_case_doctrine": [
     "liquidation_tax"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제43조 제7항",
+      "quote": "제9조 내지 제21조의 규정에 준용한다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     },
+     {
+      "law": "법인세법",
+      "article": "제16조 제3호",
+      "quote": "각 사업연도에 납부하였거나 납부할 법인세",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     },
+     {
+      "law": "법인세법",
+      "article": "제1조 제5항",
+      "quote": "이 법에 의한 특별부가세를 법인세로서 납부할 의무가 있다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     }
+    ]
+   },
+   "note": "조문은 각 사업연도의 법인세를 손금에 넣지 않는다고만 한다. 미지급법인세를 청산소득의 자산총액에서 공제하지 않는다는 것과 특별부가세가 그 법인세와 구별되지 않는다는 것은 규정 취지의 해석이다(s10)."
   }
  ]
 }

@@ -148,11 +148,36 @@
    "goal": "Lawful w",
    "doctrines_used": [],
    "status": "proved",
-   "note": "양도일이 판결문에 없어 조문 버전을 \"제7837호·제18173호로 개정되기 전의 것\" 표기로 골랐다(Has 쪽 근사: rules_notes.md가 사람 재검토 대상으로 적은 방식). 특히 3주택 규칙의 DecHas w 17751 20021202(경과조치 기간 뒤 양도)는 양도일이 아니라 표기에서 나온 것이다. 법원이 시행령 제162조의2 제5항(3주택)을 적용했다는 점(s8, s10)이 이를 뒷받침할 뿐이다.",
+   "note": "양도일이 판결문에 없어 조문 버전을 \"제7837호·제18173호로 개정되기 전의 것\" 표기로 골랐다(Has 쪽 근사: rules_notes.md가 사람 재검토 대상으로 적은 방식). 특히 3주택 규칙의 DecHas w 17751 20021202(경과조치 기간 뒤 양도)는 양도일이 아니라 표기에서 나온 것이다. 법원이 시행령 제162조의2 제5항(3주택)을 적용했다는 점(s8, s10)이 이를 뒷받침할 뿐이다. [강도 점검] 다툰 것은 임대주택을 빼고 셀지다. 빼는 의제는 소득세법 제89조 제3호를 적용할 때만의 조문이어서(s8) 규칙은 빼지 않는다. 양도일은 표기로만 정했다.",
    "proof": "obtain ⟨n, hn, h3⟩ := hf.f3\nhave hS : StdEra w := ⟨by simp [LawHas, Has, hf.f7, hf.f5], by simp [LawLacks, Lacks, hf.f7, hf.f5], Or.inl hf.f4⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f7, hf.f5]⟩\nhave hnB : ¬ EraB w := by\n  intro hB\n  have h := hB.2\n  simp [Dec1996Off, Lacks, hf.f8, hf.f6, hf.f9] at h\nsimp only [Lawful, hf.f1]\nexact Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.threeHouses n hD (by simp [DecHas, Has, hf.f7, hf.f6]) hf.f2 hn h3, fun hB => absurd hB hnB⟩, fun hE => hnB hE.1⟩⟩)",
    "model": "assessed := .actual\nisHouse := true\nhousesOwned := some 3\nlawBefore := some 7837\ndecreeBefore := some 18173",
    "consistent_proof": "exact ⟨rfl, rfl, ⟨3, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제96조 제1항 제7호",
+      "quote": "기타 당해 자산의 종류ㆍ보유기간ㆍ보유수(數)ㆍ거래규모 및 거래방법 등을 감안하여 대통령령이 정하는 경우",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "6781"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제162조의2 제5항",
+      "quote": "법 제96조제1항제7호에서 \"대통령령이 정하는 경우\"라 함은 3주택 이상을 소유한 1세대가 주택을 양도하는 경우를 말한다.",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17751"
+     },
+     {
+      "law": "조세특례제한법",
+      "article": "제97조 제2항",
+      "quote": "소득세법 제89조 제3호의 규정을 적용함에 있어서 임대주택은 당해 거주자의 소유주택으로 보지 아니한다.",
+      "via": "2006두16182 s8"
+     }
+    ]
+   }
   }
  ]
 }

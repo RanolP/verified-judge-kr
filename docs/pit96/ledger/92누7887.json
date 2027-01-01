@@ -413,16 +413,17 @@
      "src": "s37",
      "quote": "위 각 매매계약서가 모두 정당하게 작성된 문서라고 볼 수 없으므로, 피고가 취득 및 양도 당시의 실지거래가액을 확인할 수 있는 경우에 해당하지 아니한다고 보아",
      "prop": "¬ w.filingConfirmed",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고'라고 했다."
+     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고'라고 했다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ FilingGround w",
    "doctrines_used": [],
-   "status": "proved",
+   "status": "unproved",
    "note": "약한 목표만 증명했다. Lawful w에는 법인 등과의 거래 사유가 없다는 점(¬ PublicGround w)이 더 필요한데, 판결문에 양도일도 거래 상대방도 없고, 실지거래가액은 '확인할 수 있는 경우에 해당하지 아니한다'고만 되어 있어 취득·양도 양쪽 모두 확인되지 않는다고 옮기지 못했다. ¬ EraD w는 양도일이 없어 법률 표기(제4281호로 개정되기 전의 것)로 세웠다.",
-   "proof": "refine not_filing_of_not_confirmed w ?_ ha.a1\nintro h\nhave h2 := h.2\nsimp [LawHas, Has, hf.f6, hf.f3, hf.f7] at h2",
    "model": "assessed := .standard\ndocsByFinalDeadline := true\nlawBefore := some 4281\ndecreeBefore := some 12767",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "이 쟁점의 다툼은 확정신고기한 전에 낸 매매계약서들로 실지거래가액이 확인되는가이고, 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다. 양도일과 거래 상대방이 없어 기준시가 과세의 적법(Lawful)도 세울 수 없다."
   }
  ]
 }

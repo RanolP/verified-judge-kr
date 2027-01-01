@@ -37,7 +37,6 @@ structure Findings (w : World) : Prop where
   f5 : w.disqEnded = some true
 
 theorem holding (w : World) (hf : Findings w) : MustRevoke w := by
-  have _ := hf.f5
   exact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)
 
 #assert_no_extra_axioms holding
@@ -81,7 +80,6 @@ structure Findings (w : World) : Prop where
   f5 : w.disqEnded = some true
 
 theorem holding (w : World) (hf : Findings w) : NoDiscretion w := by
-  have _ := hf.f5
   exact Or.inl (mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4))
 
 #assert_no_extra_axioms holding

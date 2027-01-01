@@ -161,38 +161,48 @@
      "note": "원심이 기록상 명백하다고 한 소 제기일이다. 대법원이 파기한 것은 기산점에 관한 원심 판단이고 소 제기일은 다투어지지 않았다. 파기된 원심 판단 문장 안의 구절이므로 검토가 필요하다."
     },
     {
-     "name": "f2",
-     "src": "s23",
-     "quote": "불법행위로 인한 손해배상청구권의 단기시효의 기산점에 관한 법리오인의 위법",
-     "prop": "w.basis = .tort"
+     "name": "f3",
+     "src": "s10",
+     "quote": "피고 1이 원고 조합의 조합장으로서 원고 조합의 직원들인 피고 8, 피고 2, 피고 6이 조합원들로부터 위탁받아 관리하던 대출 담보물인 이 사건 인삼을 대출금의 상환 없이 부당 출고하는 정을 알면서도 이를 방지하는 제반 조치를 취하지 아니한 채 묵인 내지 방치한 사실을 인정한 다음, 공동불법행위를 한 당사자로서",
+     "prop": "w.repComplicit = true",
+     "note": "조합장은 원고 조합의 대표자다(s22). 대법원이 같은 문장에서 원심의 사실인정과 판단을 정당하다고 했다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s22",
-     "quote": "자체 감사의 종료시점인 1993. 11. 30.부터 이 사건 손해배상청구권의 단기시효가 진행된다고 봄이 상당할 것이다",
-     "prop": "w.knewOn 19931130",
-     "note": "단기시효의 기산일은 제766조 제1항의 '안 날'이다."
-    },
-    {
-     "name": "a2",
-     "src": "s22",
-     "quote": "원고 조합의 감사들은 그 동안 피고들의 비리를 모르고 지내다가",
-     "prop": "∀ k, w.knewOn k → 19931130 ≤ k",
-     "note": "감사들이 감사(1993. 11. 30. 종료) 전에는 비리를 모르고 지냈다는 인정과, 같은 문장 끝의 '자체 감사의 종료시점인 1993. 11. 30.부터 … 단기시효가 진행된다'(a1의 구절)는 판단을 합쳐, 그날보다 이른 안 날은 없다는 뜻으로 옮겼다. 법원은 조합장이 부당 출고 당시 알았으니 조합도 그때 알았다는 원심 판단을 배척했다(s23). (검토: 등식 '안 날은 그날뿐'보다 약한 명제로 고치고 구절을 줄였다.)"
+     "quote": "원고 조합의 감사들은 그 동안 피고들의 비리를 모르고 지내다가 1993. 11. 중순경 처음으로 당시 원고 조합의 조합장이던 피고 1로부터 자체 비리에 대한 감사요청을 받고",
+     "prop": "∀ d, w.guardKnew d → 19931101 ≤ d",
+     "note": "감사들이 1993. 11. 중순 전에는 몰랐다는 대법원의 인정이다. 조합의 이익을 보전할 다른 직원·조합원이 그 전에 알았다는 말은 없고, 법원은 감사들이 적발한 때를 기준으로 삼았다. '중순경'이어서 그 달 첫날을 하한으로 썼다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "rep_complicit"
    ],
    "status": "proved",
-   "proof": "refine not_short_of_knew w 19950509 hf.f1 (fun k hk => ?_)\nexact le_addYears_of_le (ha.a2 k hk) (by decide)",
-   "note": "법원은 단기시효의 기산점만 판단하고 파기환송했다. 시효가 완성되지 않았다는 문장은 따로 없으나, 시효소멸을 이유로 청구를 배척한 원심을 기산점 법리오해로 파기했으므로 요건 목표 ¬ ShortLapsed w를 증명했다. 법인의 대표자가 가담한 경우의 '안 날' 법리(s21)는 rules.json의 법리 목록에 없어 판단 전제로 받았다.",
-   "model": "claimDate := some 19950509\nknewOn := fun d => d = 19931130",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨rfl, fun k hk => Nat.le_of_eq hk.symm⟩⟩",
-   "same_case_doctrine": []
+   "proof": "refine ⟨19950509, hf.f1, not_done_of_unknown (n := 19931101) (fun e he => ?_) (by decide)⟩\nexact .repComplicit hf.f3 (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "note": "법원은 단기시효의 기산점만 판단하고 파기환송했다. 조합장이 부당 출고 당시 알았으니 조합도 그때 알았다는 원심 판단을 배척한 걸음을, 2002다11441 등도 말한 규칙이 한다(2027-01).",
+   "model": "claimDate := some 19950509\nrepComplicit := true\nguardKnew := fun d => 19931101 ≤ d",
+   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨fun _ h => h⟩⟩",
+   "same_case_doctrine": [
+    "rep_complicit"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22·s23의 결론이 단기시효의 기산점에 관한 법리오인뿐이고 장기 기간은 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

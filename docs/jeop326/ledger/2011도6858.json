@@ -289,10 +289,10 @@
     },
     {
      "name": "f4",
-     "src": "s29",
-     "quote": "이 사건 공무집행방해죄의 범죄행위 사실은 위 통고처분 후에 행한 공무집행방해행위라고 할 것인바",
+     "src": "s23",
+     "quote": "범칙금 납부통고서를 발부한 다음 집으로 돌아가도록 조치한 사실, 이후 피고인은 경위",
      "prop": "w.act = some (.stated false)",
-     "note": "납부통고서를 발부하고 돌아가도록 조치한 \"이후\" 경찰관들을 폭행했다는 인정사실(s22~s27)에서 나온 앞뒤 관계다. 다툰 점인 동일성 판단은 전제로 받지 않았다."
+     "note": "통고서를 발부하고 돌아가도록 조치한 \"이후\"의 폭행이다(s23~s27의 인정사실). s29도 \"위 통고처분 후에 행한 공무집행방해행위\"라고 한다. 다툰 점인 동일성 판단은 전제로 받지 않았다."
     }
    ],
    "assessments": [],
@@ -302,12 +302,16 @@
    ],
    "status": "proved",
    "goal": "¬ FinalBar w",
-   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, hf.f4])",
+   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, hf.f4]) (by simp [hf.f1])",
    "model": "prior := some .minorNotice\nnoticeIssued := some true\nnoticePaid := some true\nact := some (.stated false)\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "통고처분 때까지의 행위에만 효력이 미친다는 법리는 이 판결 자신도 s16에서 말한다. 동일성이 없다는 s29의 판단은 쓰지 않고 통고 뒤의 행위라는 사실로 증명했다.",
    "same_case_doctrine": [
     "penalty_after"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(상고이유 1)에서 판단한 것은 범칙금 납부의 효력이 이 공소사실에 미쳐 이중처벌이 되는지뿐이다(s29, s30)."
+   }
   }
  ]
 }

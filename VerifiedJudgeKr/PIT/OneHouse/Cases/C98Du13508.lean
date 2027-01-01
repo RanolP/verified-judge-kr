@@ -38,18 +38,19 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1989. 11. 1. 같은 구 (주소 2 생략) 소재 상아아파트 2동 902호를 취득하였다가" -/
   f5 : w.subject = .house ∧ w.apartment = true
   /-- [s8] 원문: "원고는 1976. 8. 6. 서울 강남구 (주소 1 생략) 소재 단독주택을 취득하여 소유하다가 1995. 9. 27. 이를 헐고 그 곳에 다가구주택을 신축하여 1996. 2. 6. 사용검사를 마쳤고" -/
-  f6 : ∃ a, a ≤ 19960206 ∧ w.others = [{ how := .rebuiltOwn, acquired := some a }]
+  f6 : ∃ a, a ≤ 19960206 ∧ w.others = [{ how := .rebuiltOwn, priorAcquired := some 19760806, acquired := some a }]
 
 theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
   obtain ⟨a, hle, ho⟩ := hf.f6
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .rebuiltOwn, acquired := some a }
+  apply not_single_of_only w { how := .rebuiltOwn, priorAcquired := some 19760806, acquired := some a }
   · refine ⟨by simp [ho], ?_, ?_⟩
     · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]
       exact Nat.le_trans hle (by decide)
     · intro o' ho' _
       simpa [ho] using ho'
-  · simp [TempOk, SpecialOk, MarriageOk, MergeOk]
+  · have ht := not_temp_of_late (w := w) (o := { how := .rebuiltOwn, priorAcquired := some 19760806, acquired := some a }) (a := 19760806) rfl hf.f3 (by decide) (by decide) (by decide)
+    simp [ht, SpecialOk, MarriageOk, MergeOk]
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +60,7 @@ def model : World :=
     transfer := some 19960228
     acquired := some 19891101
     apartment := true
-    others := [{ how := .rebuiltOwn, acquired := some 19760806 }] }
+    others := [{ how := .rebuiltOwn, priorAcquired := some 19760806, acquired := some 19960206 }] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

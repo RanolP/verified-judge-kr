@@ -179,19 +179,22 @@
      "src": "s13",
      "quote": "원고 회사의 출자자로서 위 법령 소정의 특수관계자의 지위에 있는 소외 주식회사 화성사",
      "prop": "Related w",
-     "note": "출자자의 지분율·상장 여부가 없어 소액주주가 아님을 사실에서 끌어내지 못하고, 특수관계자라는 법원의 판단을 받았다."
+     "note": "출자자의 지분율·상장 여부가 없어 소액주주가 아님을 사실에서 끌어내지 못하고, 특수관계자라는 법원의 판단을 받았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s13",
      "quote": "이자 상당액만큼 소외 회사에 이익을 주는 반면 원고 회사로서는 그에 상응하는 손실을 입게 됨이 명백한 경우",
-     "prop": "w.benefitConferred"
+     "prop": "w.benefitConferred",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s13",
      "quote": "원고 회사가 그와 같은 손실을 입을 경제적 합리성을 인정할 수 없으므로",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -199,10 +202,13 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2",
    "model": "form := .other\ntiesFromTaxpayer := [.shareholder {}]\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨{}, by simp [model]⟩⟩, ⟨Or.inl ⟨.shareholder {}, by simp [model], ?_⟩, ?_, ?_⟩⟩\n· simp [TieQualifies, NotSmall, UnlistedSmallOff, Art2Off, decreeLacks, model, World.base]\n· simp [model]\n· simp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -25,10 +25,8 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: free_supply_agreement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "2006. 12. 21. 남양주시 진접읍 부평리 579 외 17필지" -/
-  f1 : w.schoolApproval = some 20061221
   /-- [s18] 원문: "원고는 2009. 3. 31. 남양주교육청과의 사이에 부평초등학교의 시설규모를 종전의 24학급 규모에서 12학급 규모로 변경하는 내용의 ‘부평초등학교 설립 및 기부채납 협약서’(갑 제6호증의 19)을 다시 작성하였다" -/
   f2 : w.freeSupplyAgreed = some 20090331
   /-- [s20] 원문: "2010. 3. 23. 원고 명의로 소유권보존등기를 마침과 동시에 경기도 명의로 소유권이전등기를 마쳐줌으로써 기부채납협약을 이행하였다" -/
@@ -44,13 +42,12 @@ theorem holding (w : World) (hf : Findings w) : FreeSupplyExempt w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    schoolApproval := some 20061221
     freeSupplyAgreed := some 20090331
     freeSupplyDone := some 20100323
     exemptionDecided := some 20090928 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

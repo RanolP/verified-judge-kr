@@ -44,10 +44,18 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.filedOn = none
 
-theorem holding (w : World) (hf : Findings w) : ForfeitBase w := by
-  refine ⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "원고가 회생절차에 참가할 기회를 전혀 얻지 못하였다는 등의 특별한 사정도 보이지 않으므로" -/
+  a1 : w.unaware = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ForfeitBase w ∧ ¬ DueProcess w := by
+  refine ⟨⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩, ?_⟩
   · simp only [Rehab118, hf.f1, CauseBefore, hf.f4, hf.f3]
   · simp only [NotFiled, hf.f8, hf.f7]
+  · intro h
+    have := h.2.1
+    simp [ha.a1] at this
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +67,11 @@ def model : World :=
     causeBefore := some true
     confirmed := some true
     listed := some false
-    filed := some false }
+    filed := some false
+    unaware := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

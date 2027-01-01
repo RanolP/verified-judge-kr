@@ -222,7 +222,11 @@
    ],
    "same_case_doctrine": [
     "year_third"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 채무자가 제360조의 제한을 주장할 수 없다는 것뿐이고(s9) 목표와 같다."
+   }
   }
  ]
 }

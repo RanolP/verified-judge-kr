@@ -164,29 +164,54 @@
      "quote": "그 돈을 이자소득으로 보고 종전처분의 부과세액을 한도로 하여 다시 원고들에게 이 사건 종합소득세 등 부과처분을 하였으므로",
      "prop": "w.rulingSamePeriod = true",
      "note": "종전처분(1988~1992년 귀속 종합소득세 등)에서 과세한 같은 돈을 소득 종류만 바꿔 종전처분 세액 한도로 다시 과세했다. 이 사건 처분의 귀속연도를 따로 적은 구절은 없고 '다시'·'종전처분의 부과세액을 한도로'에서 같은 세목·과세기간으로 읽었다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "확정판결에 나온 위법사유를 보완하여 한 과세처분이므로",
-     "prop": "w.followsRuling",
-     "note": "원심 판단. 대법원이 같은 문장에서 옳다고 했다. s10의 법리(취소판결 확정 후 1년 내에 그 잘못을 바로잡아 다시 한 과세처분)에 해당한다는 판단이다."
+     "name": "f5",
+     "src": "s8",
+     "quote": "원고들이 소외 1로부터 받은 돈이 부동산임대소득이 아니라 이자소득이라는 이유로 종전처분을 전부 취소하는 판결이 확정되고",
+     "prop": "w.rulingGround = some .incomeKind",
+     "note": "취소판결이 종전처분을 취소한 이유(소득의 종류를 잘못 봄)를 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "그 돈을 이자소득으로 보고 종전처분의 부과세액을 한도로 하여 다시 원고들에게",
+     "prop": "w.redoneAsRuled = true",
+     "note": "판결이 말한 종류(이자소득)로 보고 종전처분 세액을 한도로 다시 과세했다."
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "원고들이 소외 1로부터 받은 돈이 부동산임대소득이 아니라 이자소득이라는 이유로 종전처분을 전부 취소하는 판결이 확정되고, 그에 따라 피고들이 그 돈을 이자소득으로 보고",
+     "prop": "w.sameBase = true",
+     "note": "종전처분과 이 사건 처분이 모두 원고들이 소외 1로부터 받은 같은 돈을 과세했다."
     }
    ],
+   "assessments": [],
    "goal": "RulingSpecial w",
    "doctrines_used": [
-    "ruling_follows",
-    "ruling_party",
-    "ruling_same_period"
+    "ruling_cures_kind"
    ],
    "status": "proved",
-   "proof": "obtain ⟨r, hr, h1⟩ := hf.f1\nexact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, ha.a1⟩",
-   "model": "rulingFinal := some 20000101\nrulingGranted := true\nrulingParty := true\nrulingSamePeriod := true\nfollowsRuling := True",
-   "consistent_proof": "exact ⟨⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
-   "note": "원고 2 부분은 납세고지 하자(자산소득합산 기재 누락)로 파기환송됐으나 제척기간 쟁점의 상고이유는 원고들 모두에 대해 배척됐다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, hr, h1⟩ := hf.f1\nexact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, Or.inr ⟨hf.f7, Or.inr ⟨hf.f5, hf.f6⟩⟩⟩",
+   "model": "rulingFinal := some 20000101\nrulingGranted := true\nrulingParty := true\nrulingSamePeriod := true\nrulingGround := some .incomeKind\nredoneAsRuled := true\nsameBase := true",
+   "consistent_proof": "exact ⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "원고 2 부분은 납세고지 하자(자산소득합산 기재 누락)로 파기환송됐으나 제척기간 쟁점의 상고이유는 원고들 모두에 대해 배척됐다. 판결에 따른 처분이라는 판단(옛 a1)은 취소 이유와 다시 한 처분의 내용에서 규칙으로 끌어내고 전제에서 뺐다.",
+   "same_case_doctrine": [
+    "ruling_cures_kind"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제2항",
+      "quote": "당해 결정ㆍ판결 또는 상호합의에 따라 경정결정 기타 필요한 처분을 할 수 있다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     }
+    ]
+   }
   }
  ]
 }

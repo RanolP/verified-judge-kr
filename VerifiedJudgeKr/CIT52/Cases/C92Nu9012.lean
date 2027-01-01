@@ -23,14 +23,12 @@ namespace I1
 [s12] 원문: "이는 경제적으로 합리성을 결여한 행위로서 원고들 법인의 조세부담을 부당하게 감소시키는 행위라고 보아야 할 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.decreeBefore = none
-  /-- [s12] 원문: "정상배당의 경우 원고들이 그 소유주식비율에 따라 응당 배당받았을 주식 78,320(76,120 + 2,200)주를 그 소유주식비율보다 초과 배당받은 금 48,400,000원(440,000,000 - 391,600,000)에 양도한 셈이 되어" -/
-  f3 : w.form = .transfer
   /-- [s9] 원문: "소외 회사는 1988.3.19. 1987. 사업년도에 관한 정기주주총회에서 전주주의 찬성으로" -/
   f4 : w.actDate = 19880319
   /-- [s12] 원문: "그 1주당 양도가액을 산정하면 금 618원 정도에 불과하고" -/
@@ -44,17 +42,17 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "소외 1, 소외 2, 소외 3, 소외 4가 원고 화천기공과 법인세법시행령 제46조 제1항 제1호 소정의 특수관계에 있고" -/
   a1 : Related w
-  /-- [s12] 원문: "이 사건 주식의 1주당 평가액인 금 27,540원에는 물론 액면가액인 금 5,000원에도 못미치는 현저하게 낮은 가액임을 알 수 있는바" -/
-  a2 : Below w
   /-- [s9] 원문: "피고가 같은 규정에 따라 위 주식의 시가를 산정한 것도 정당하다" -/
-  a3 : w.supplementaryLawful
+  a2 : Market w 27540
+  /-- [s12] 원문: "다른 주주들에게 양도하기로 하는 합의에 기초하여 그와같은 거래의 수단으로 위 배당결의를 이용한 것임이 인정되므로" -/
+  a3 : w.form = .transfer
   /-- [s12] 원문: "경제적으로 합리성을 결여한 행위" -/
   a4 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨ha.a1, ?_, ha.a4⟩
-  simp only [TypeMet, hf.f3]
-  exact ha.a2
+  simp only [TypeMet, ha.a3]
+  exact ⟨27540, ha.a2, by rw [hf.f5]; decide, Or.inl (Or.inr (by rw [hf.f4]; decide))⟩
 
 #assert_no_extra_axioms holding
 
@@ -70,7 +68,8 @@ def model : World :=
     supplementaryLawful := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, ⟨27540, .supplementary 27540 (by simp [ComparableOk, model, World.base]) (Or.inl rfl) rfl (by simp [model, World.base]), by simp [model, World.base], Or.inl (Or.inr (by simp [model, World.base]))⟩, by simp [model, World.base], by simp [model, World.base]⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, ?_, rfl, by simp [model, World.base]⟩⟩
+  exact .supplementary 27540 (by simp [ComparableOk, model, World.base]) (Or.inl rfl) rfl (by simp [model, World.base])
 
 #assert_no_extra_axioms consistent
 

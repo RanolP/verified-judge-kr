@@ -25,7 +25,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "통관절차도 거치지 아니한 채 도피함으로써 수입허가는 실효되고 보세구역 장치기간의 경과로 세관당국이 매각 처분" -/
+  /-- [s16] 원문: "소외 주식회사 대흥조선과 재차 유조선 건조도급계약을 체결하고 동 회사에서 다시 수입허가를 얻어 통관을 마쳐 원고가 이를 공급받게 된 사실" -/
   f1 : w.actor = some .other
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by

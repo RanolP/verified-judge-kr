@@ -23,10 +23,8 @@ namespace I1
 [s21] 원문: "원고는 위 임차권으로서 위 경매절차에서의 낙찰인 및 그 승계인에게 대항할 수 있다 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "원고와 소외 2 사이에 원고가 이 사건 주택 부분에 계속 거주하고 소외 2가 소외 1의 위 임대차보증금을 인수하여 대신 지급하기로 하는 묵시적 합의가 성립되어 있었다고 봄이 상당하고, 이는 실질적으로 원고와 소외 2가 새로운 임대차계약을 체결한 경우와 같다고 판단하였는바" -/
-  f1 : w.leased = true
   /-- [s9] 원문: "이 사건 주택 부분을 임대차보증금 3,500만 원을 지급하고 임차하여 현재까지 이 사건 주택 부분에 거주하면서" -/
   f2 : w.premises = .dwelling
   /-- [s9] 원문: "임대차보증금 3,500만 원" -/
@@ -44,13 +42,15 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "임대차계약서상의 확정일자는 1994. 10. 10. 마쳤고" -/
   f9 : w.fixedDate = some 19941010
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "위 주민등록은 소외 2의 소유권취득 이전부터 소외 2와 원고 사이의 임대차 관계를 공시하는 기능을 수행하고 있었다고 할 것이고" -/
   a1 : w.regPublic 19971009
+  /-- [s16] 원문: "원고와 소외 2 사이에 원고가 이 사건 주택 부분에 계속 거주하고 소외 2가 소외 1의 위 임대차보증금을 인수하여 대신 지급하기로 하는 묵시적 합의가 성립되어 있었다고 봄이 상당하고, 이는 실질적으로 원고와 소외 2가 새로운 임대차계약을 체결한 경우와 같다고 판단하였는바" -/
+  a2 : w.leased = true
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ Noticed w := by
-  refine ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 19971010, by simp [refDate, hf.f6, hf.f7], ?_⟩, 19971010, by simp [refDate, hf.f6, hf.f7], 19971009, by decide, ha.a1⟩
+  refine ⟨⟨⟨ha.a2, Or.inl hf.f2⟩, 19971010, by simp [refDate, hf.f6, hf.f7], ?_⟩, 19971010, by simp [refDate, hf.f6, hf.f7], 19971009, by decide, ha.a1⟩
   obtain ⟨x, hx, hle⟩ := hf.f4
   exact ⟨effective_intro w 19971010 x 19960703 hx hf.f5 (by omega) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f6⟩
 
@@ -68,7 +68,7 @@ def model : World :=
     seniorDate := some 19971010 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

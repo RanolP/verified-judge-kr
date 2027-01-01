@@ -21,6 +21,8 @@ namespace I3
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s16] 원문: "기준시가를 적용한 이 사건 처분은 적법하다고 판단하고 있는바, 기록과 관계 법령에 비추어 보면 원심의 사실인정과 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: unauth_doc
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -39,24 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : w.asset = .realty
   /-- [s18] 원문: "기준시가를 적용하여 그 양도차익을 산정함에 있어서" -/
   f7 : w.assessed = .standard
-  /-- [s16] 원문: "위 계약서의 기재만으로는 이 사건 토지의 실지양도가액을 확인할 수 없고" -/
-  f8 : w.transferPrice = none
   /-- [s16] 원문: "원고가 이 사건 토지의 양도에 관한 과세표준확정신고시 제출한 증빙서류" -/
   f9 : w.final ≠ .none
+  /-- [s16] 원문: "그 증빙서류로 부동산매매계약서(갑 제7호증)를 제출하고 있으나, 위 계약서의 진정성립을 인정할 증거가 없고" -/
+  f10 : w.saleDoc = some .unauthenticated
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "위 계약서의 기재만으로는 이 사건 토지의 실지양도가액을 확인할 수 없고, 그 밖에 달리 실지양도가액을 확인할 만한 증빙서류가 제출되지 아니하였으므로" -/
-  a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
+theorem holding (w : World) (hf : Findings w) : Lawful w := by
   simp only [Lawful, hf.f7]
-  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1, hf.f2], by simp [LawLacks, Lacks, hf.f1, hf.f2], Or.inl hf.f6⟩
-  refine Or.inl ⟨hS, not_filing_of_not_confirmed w ?_ ha.a1, ?_⟩
-  · intro ⟨_, h⟩
-    simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h
-  · intro ⟨_, h, _⟩
-    simp [DecLacks, Lacks, hf.f1, hf.f4, hf.f5] at h
+  have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1, hf.f2, hf.f3], by simp [LawLacks, Lacks, hf.f1, hf.f2, hf.f3], Or.inl hf.f6⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h2
+  exact Or.inl ⟨hS, not_filing_of_unprovable w hD (.saleDoc _ hf.f10), not_binds w hD (Or.inl (by simp [DecLacks, Lacks, hf.f1, hf.f4, hf.f5]))⟩
 
 #assert_no_extra_axioms holding
 
@@ -67,10 +61,11 @@ def model : World :=
     lawAsOf := some 3098
     decreeBefore := some 14083
     decreeAsOf := some 12994
-    final := .actual }
+    final := .actual
+    saleDoc := some .unauthenticated }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

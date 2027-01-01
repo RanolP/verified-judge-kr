@@ -21,17 +21,15 @@ namespace I1
 
 법원의 결론: 기간의 도과나 검사·통지의 해태로 막히지 않는다(기간 안의 행사, 기간 규정의 부적용, 상계 허용 포함)
 [s11] 원문: "위 제척기간의 적용이 없다 할 것이므로 피고들의 위 항변은 더 나아가 살펴볼 필요없이 이유없다"
-
-이 판결이 스스로 세운 법리로 증명함: whole_right_no_period
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이 건은 원고가 위 가처분권자에게 대항할 수 없음으로 인하여 위 경락허가 결정으로 취득한 소유권 전부를 상실한 경우이어서" -/
-  a1 : w.basis = some .wholeRight
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "경락인인 원고가 위 경락허가 결정에 의한 소유권취득으로써 가처분권리자인 소외 3에게 대항할 수 없어 그 소유권을 상실하게 되자" -/
+  f1 : w.basis = some .wholeRight
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Lapsed w := by
-  exact not_lapsed_of_noPeriod w (Or.inl ha.a1)
+theorem holding (w : World) (hf : Findings w) : ¬ Lapsed w := by
+  exact not_lapsed_of_noPeriod w (Or.inl hf.f1)
 
 #assert_no_extra_axioms holding
 
@@ -40,7 +38,7 @@ def model : World :=
   { World.base with
     basis := some .wholeRight }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

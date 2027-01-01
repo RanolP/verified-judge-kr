@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s9] 원문: "원고가 주장하는 이 사건 부동산의 매도가액은 이를 믿기가 어렵다 할 것인데도 원심이 위 매매계약서 내용에 의하여 그 매도한 실지매도가액이 확인된다 하여 원결정을 취소한 것은 경험칙에 어긋난 증거판단으로 판결결과에 영향을 미쳤다 하겠으므로"
+
+**미증명** (circular): 상고심의 다툼은 신고 때 낸 매매계약서로 실지양도가액이 확인되는가 하나이고, 대법원의 결론(s9)도 믿기 어렵다는 증거 판단이다. 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,15 +42,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고가 주장하는 이 사건 부동산의 매도가액은 이를 믿기가 어렵다 할 것인데도 원심이 위 매매계약서 내용에 의하여 그 매도한 실지매도가액이 확인된다 하여 원결정을 취소한 것은 경험칙에 어긋난 증거판단" -/
   a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  obtain ⟨d, hd, h1, h2⟩ := hf.f1
-  refine not_filing_of_not_confirmed w ?_ ha.a1
-  intro ⟨_, h⟩
-  simp only [LawHas, Has, hd] at h
-  omega
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

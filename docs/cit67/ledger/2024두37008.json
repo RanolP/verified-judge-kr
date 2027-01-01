@@ -240,19 +240,24 @@
      "name": "a1",
      "src": "s35",
      "quote": "이 사건 지분의 가액이 이 사건 각 토지의 시가와 크게 다르지 않아",
-     "prop": "¬ w.exchangeGain"
+     "prop": "¬ w.exchangeGain",
+     "disputed": true
     }
    ],
-   "goal": "InKindRetention w",
+   "goal": "¬ Upheld w",
    "doctrines_used": [
     "in_kind"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
+   "proof": "exact fun h => h.2 (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))",
    "model": "booking := some .inKindContribution",
    "same_case_doctrine": [
     "in_kind"
-   ]
+   ],
+   "note": "교환차익이 없다는 전제는 지분의 가액을 다툰 상고이유(s34)에 대한 판단이다. 법리는 이 판결에만 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

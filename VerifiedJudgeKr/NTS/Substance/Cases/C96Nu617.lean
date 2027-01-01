@@ -22,25 +22,22 @@ namespace I1
 법원의 결론: 과세처분(또는 과세관청의 처리)이 적법하다
 [s23] 원문: "판결에 영향을 미친 위법"
 
-이 판결이 스스로 세운 법리로 증명함: false_invoice
+이 판결이 스스로 세운 법리로 증명함: actual_builder, false_invoice
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "공급자를 동산으로 한 세금계산서" -/
   f1 : .holder ∈ w.titled
-  /-- [s20] 원문: "경남이 공사를 시작하자" -/
+  /-- [s20] 원문: "경남이 공사를 시작하자 원고는 그 선급금과 기성고에 따른 공사대금을 경남에" -/
   f2 : .behind ∈ w.operated
   /-- [s20] 원문: "원고는 그 선급금과 기성고에 따른 공사대금을 경남에" -/
   f3 : .behind ∈ w.received
+  /-- [s20] 원문: "1989. 11.경 원고 등 3자가 공사속행의 합의를 함에 있어 경남이 동산의 건설업면허를 빌려 공사를 속행하되 세금계산서는 동산 명의로 교부하기로 약정하면서 그 합의서의 작성일을 당초 계약일인 같은 해 7. 26.로 함과 동시에 그 내용을 소급적용하기로 하고, 이에 따라 원고가 1989. 12. 31. 공급자를 동산으로, 공급가액을 200,000,000원으로 한 세금계산서 1매와" -/
+  f4 : w.agreedNomineeInvoice = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "알지 못한 점에 과실이 없다고 할 수 없을 것" -/
-  a1 : w.recipientAtFault
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : FalseSupplierNotDeductible w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : FalseSupplierNotDeductible w := by
+  exact ⟨hf.f1, hf.f2, hf.f3, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +47,10 @@ def model : World :=
     titled := [.holder],
     operated := [.behind],
     received := [.behind],
-    recipientAtFault := True }
+    agreedNomineeInvoice := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

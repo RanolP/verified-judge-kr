@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.plansToPractise = some false
 
 theorem holding (w : World) (hf : Findings w) : NoScopeInterest w := by
-  exact ⟨by simp [hf.f1], Or.inr (Or.inl ⟨hf.f1, hf.f2, by simp [hf.f3]⟩)⟩
+  exact ⟨by simp [hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, by simp [hf.f3]⟩)))⟩
 
 #assert_no_extra_axioms holding
 

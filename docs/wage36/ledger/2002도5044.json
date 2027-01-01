@@ -101,6 +101,18 @@
      "src": "s7",
      "quote": "각 퇴직 근로자의 경우 그 지급 사유 발생일인 각 퇴직일",
      "prop": "w.endKind = some .retire"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "같은 해 10월 4일 위 대표이사직에서 해임되었는데",
+     "prop": "w.authEvent = some .leftOffice"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "피고인이 위 공소사실 부분에 대하여도 임금 체불에 대한 책임을 져야 될 사정이 있음을 인정할 만한 증거가 없다",
+     "prop": "w.blameSpecial = some false"
     }
    ],
    "assessments": [],
@@ -110,13 +122,16 @@
     "authority_at_due"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f4\nrefine exempt_of_lostAuthority w (Or.inr ?_)\nsimp only [hf.f2, WithinPeriod, hf.f3]\ndecide",
-   "model": "role := some .corpRep\nauthLost := some 19991004\nendDate := some 19990930\nendKind := some .retire",
-   "note": "해임일 1999. 10. 4.은 14일의 말일(1999. 10. 14.) 이전이다. 판결문은 14일이 경과된 날을 1999. 10. 15.로 적었다.",
+   "proof": "have _ := hf.f4\nrefine exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f1, _, hf.f5⟩, Or.inr ⟨by simp [hf.f6], Or.inr ⟨?_, ?_⟩⟩⟩\n· rintro ⟨r, hr, h⟩\n  rw [hf.f3] at hr\n  cases hr\n  exact absurd h (by decide)\n· simp only [hf.f2, WithinPeriod, hf.f3]\n  decide",
+   "model": "role := some .corpRep\nauthLost := some 19991004\nendDate := some 19990930\nendKind := some .retire\nauthEvent := some .leftOffice\nblameSpecial := some false",
+   "note": "해임일 1999. 10. 4.은 14일의 말일(1999. 10. 14.) 이전이다. 판결문은 14일이 경과된 날을 1999. 10. 15.로 적었다. [2027-01] 규칙에 법리의 예외(특별한 사정)와 법인의 대표자라는 조건을 넣고, 그 사정이 없다는 인정(f6)을 전제로 더했다.",
    "same_case_doctrine": [
     "accrual",
     "authority_at_due"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

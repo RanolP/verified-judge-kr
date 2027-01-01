@@ -523,12 +523,24 @@
    },
    "status": "proved",
    "model": "kind := some .insurance\nprotective := some true\nsurrenderBy := some .trustee\nestateOn := some 20210430\nrefund := some 18729250",
-   "note": "150만 원을 공제할 것이 아니라는 원심 판단(s28, a41)은 파기되어 쓰지 않았다. 나목은 시행령 문언이고, 파산관재인의 해지가 가목이 아니라 나목이라는 점은 이 판결의 일반 법리(s16·s17)다.",
+   "note": "150만 원을 공제할 것이 아니라는 원심 판단(s28, a41)은 파기되어 쓰지 않았다. 나목은 시행령 문언이고, 파산관재인의 해지가 가목이 아니라 나목이라는 점은 이 판결의 일반 법리(s16·s17)다. 2027-01 점검: 목표를 금액(150만 원)까지 말하는 것으로 올렸다.",
    "same_case_doctrine": [
     "trustee_surrender"
    ],
-   "goal": "PartExempt w",
-   "proof": "exact ⟨1500000, ExemptScope.surrenderOther hf.f1 hf.f2 hf.f3 (Or.inr hf.f4) (by decide) (by decide) hf.f5 (by decide)⟩"
+   "goal": "ExemptScope w (.upTo 1500000)",
+   "proof": "exact ExemptScope.surrenderOther hf.f1 hf.f2 hf.f3 (Or.inr hf.f4) (by decide) (by decide) hf.f5 (by decide)",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민사집행법 시행령",
+      "article": "제6조 제1항 제3호 나목",
+      "quote": "가목에서 규정한 해약사유 외의 사유로 발생하는 해약환급금 중 150만원 이하의 금액",
+      "file": "kr/민사집행법/시행령.md",
+      "promulgation": "29603"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

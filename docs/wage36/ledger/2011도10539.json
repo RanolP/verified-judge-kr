@@ -415,6 +415,18 @@
      "src": "m2",
      "quote": "근로기준법 제36조",
      "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f3",
+     "src": "s23",
+     "quote": "급여체불로 대다수의 직원들이 퇴사하는 상황에서",
+     "prop": "w.ownStaff = true"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.repExcluded = none"
     }
    ],
    "assessments": [
@@ -435,9 +447,9 @@
    "unproved_reason": "본문 요건(Offense) 가운데 상대방이 근로자라는 판단, 공소가 제기된 근로자들의 퇴직, 지급하여야 할 금품의 존재, 14일 이내 미지급을 말하는 인정사실·판단 구절이 판결문에 없다. 판결문은 '급여체불로 대다수의 직원들이 퇴사하는 상황'이라고만 적었고 책임조각 주장의 배척만 판단했다. 피고인이 사용자라는 것(대표이사)과 책임이 조각되지 않는다는 것(노력을 다하지 않음)만 부분 증명했다.",
    "partial": {
     "goal": "Employer w ∧ ¬ Excused w",
-    "proof": "have _ := hf.f2\nexact ⟨Or.inr (Or.inl (Or.inl hf.f1)), not_excused_of_no_efforts w ha.a1⟩"
+    "proof": "have _ := hf.f2\nexact ⟨Or.inr (Or.inl (Or.inl ⟨hf.f1, by simp [hf.f4], Or.inl hf.f3⟩)), not_excused_of_no_efforts w ha.a1⟩"
    },
-   "model": "role := some .corpRep",
+   "model": "role := some .corpRep\nownStaff := true",
    "note": "'구체적인 임금지급계획에 대해 설명하거나 직원들과 합의에 이른 적은 없는 사실'(s24)은 14일 이내 지급기일 연장 합의가 없었다는 인정과 같은 말인지 분명하지 않아 extAgreed로 옮기지 않았다. 제43조(정기지급) 위반 부분은 이 영역의 규칙 밖이다.",
    "same_case_doctrine": []
   }

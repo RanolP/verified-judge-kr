@@ -155,15 +155,8 @@
      "name": "f3",
      "src": "s20",
      "quote": "이 사건 뇌물을 제공자에게 반환한 점",
-     "prop": "w.flow = some .returnedSame ∨ w.flow = some .returnedEquivalent",
-     "note": "직접 판결하면서 형의 양정에서 인정한 사실이다. 돌려주었다는 것까지만 말하고 받은 그것인지는 말하지 않는다."
-    },
-    {
-     "name": "f4",
-     "src": "s12",
-     "quote": "피고인이 수수한 위 금원을 소비하였다고 볼 아무런 자료를 발견할 수 없다",
-     "prop": "w.flow ≠ some .returnedEquivalent",
-     "note": "써 버린 뒤 같은 금액을 돌려준 것이 아니라는 뜻으로 옮겼다. 소비를 적극적으로 부정한 인정이 아니라 소비했다고 볼 자료가 없다는 말이다."
+     "prop": "w.flow = some .returnedSame",
+     "note": "직접 판결하면서 형의 양정에서 인정한 사실이다. 돌려준 것이 \"이 사건 뇌물\"이라고 적었다. 쓴 뒤 같은 금액을 돌려준 경우를 대법원은 \"동액의 금원을 반환\"이라고 따로 적는다(86도1189)."
     }
    ],
    "assessments": [],
@@ -172,12 +165,15 @@
     "returned_same"
    ],
    "status": "proved",
-   "proof": "have h : w.flow = some .returnedSame := hf.f3.resolve_right hf.f4\nsimp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, h]",
+   "proof": "simp [Collectible, Attributed, TakerKeeps, hf.f1, hf.f2, hf.f3]",
    "model": "basis := .bribe134\nside := some .taker\nflow := some .returnedSame",
-   "note": "s13은 \"반환하였다면\"이라는 조건문이라 전제로 쓰지 않았다. 돌려주었다는 것은 s20에서, 써 버린 뒤 돌려준 것이 아니라는 것은 s12에서 받아 둘을 합쳐 원물의 반환이 된다. \"그대로\"라는 말은 피고인의 진술(s12)과 조건문(s13)에만 있다. 이 법원은 직접 판결하면서 추징을 명하지 않았다(s6-s8).",
+   "note": "s13은 \"반환하였다면\"이라는 조건문이라 전제로 쓰지 않았다. 뇌물 그것을 돌려주었다는 것은 s20에서 받는다. 소비하였다고 볼 자료가 없다는 말(s12)은 증거가 없다는 것일 뿐이라 사실로 옮기지 않았다. 이 법원은 직접 판결하면서 추징을 명하지 않았다(s6-s8).",
    "same_case_doctrine": [
     "returned_same"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

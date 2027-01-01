@@ -131,14 +131,19 @@
    },
    "model": "disp := false\nerrorName := some 1980\nyName := some 1998",
    "same_case_doctrine": [
+    "gaapPriorError",
     "priorError"
    ],
    "goal": "UpheldX w",
-   "proof": "obtain ⟨e, he, _, h2⟩ := hf.f2\nexact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)))⟩",
+   "proof": "obtain ⟨e, he, _, h2⟩ := hf.f2\nexact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)) (by decide))⟩",
    "doctrines_used": [
-    "priorError"
+    "priorError",
+    "gaapPriorError"
    ],
-   "note": "기업회계를 배제하는 조문은 구 시행령 제37조의2①5호다. 가공의 채권이라는 것은 원심 인정이다."
+   "note": "기업회계를 배제하는 조문은 구 시행령 제37조의2①5호다. 가공의 채권이라는 것은 원심 인정이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

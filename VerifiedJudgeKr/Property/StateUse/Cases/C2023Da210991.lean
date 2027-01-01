@@ -21,10 +21,10 @@ namespace I1
 /-!
 ## 쟁점 2023다210991-1 — 보정용
 
-법원의 결론: 변상금 부과 대상이 아니다
+법원의 결론: 변상금 부과 대상이 아니다(부과처분이 위법하거나 당연무효라고 한 판결은 그것까지 목표로 한다)
 [s24] 원문: "쟁점 토지의 점유를 이유로 한 원고에 대한 변상금 부과처분은 점유나 사용·수익을 정당화할 법적 지위에 있는 자에 대하여 이루어진 것으로서 당연무효이다"
 
-이 판결이 스스로 세운 법리로 증명함: planned_transferee
+이 판결이 스스로 세운 법리로 증명함: justified_levy_void, planned_transferee
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,10 +40,11 @@ structure Findings (w : World) : Prop where
   f4 : w.approvedOn = some 20160404
   /-- [제1심 부산지방법원 동부지원 2022-01-12 선고 2021가단204239 · b55] 원문: "이 사건 제2토지는 일반재산이고, 그에 관하여 부과된 변상금은 2016. 4. 4.부터 2018. 12. 3.까지에 대한 것인바"
   상급심에서 파기·배척되지 않음: 원심이 제1심 이유를 인용했고(a15) 이 부분은 고치지 않았다. 상고이유는 행정재산인지, 점유할 지위가 있는지, 반환 주체가 누구인지였고(s9, s24, s27) 이 날짜는 다투어지지 않았다. -/
-  f5 : w.useFrom = some 20160404 ∧ w.useTo = some 20181203
+  f5 : w.useFrom = some 20160404
 
-theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact excluded_of_planned w hf.f3 hf.f1 hf.f4 hf.f5.1 (Nat.le_refl _)
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → LevyVoid w := by
+  intro hs
+  exact ⟨hf.f2, justified_of_planned w hf.f3 hs hf.f1 hf.f4 hf.f5 (Nat.le_refl _)⟩
 
 #assert_no_extra_axioms holding
 

@@ -99,15 +99,19 @@
    "assessments": [],
    "goal": "¬ Offense w",
    "doctrines_used": [
-    "issue_is_delivery"
+    "issue_is_delivery",
+    "filling_not_drawing"
    ],
    "status": "proved",
    "model": "act := some .filled",
    "note": "공소가 제2조의 어느 항인지 적혀 있지 않아 제2조 제1항~제3항의 세 경우를 모두 전제로 두었고, 어느 경우에도 발행이 없어 죄가 되지 않는다. 원심의 사실인정은 s9에서 수긍되었다.",
    "proof": "intro ⟨_, o⟩\nrcases hf.f1 with hc | hc | hc <;> simp [hc, UnpaidCheck, Issued, hf.f2] at o",
    "same_case_doctrine": [
-    "issue_is_delivery"
-   ]
+    "filling_not_drawing"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

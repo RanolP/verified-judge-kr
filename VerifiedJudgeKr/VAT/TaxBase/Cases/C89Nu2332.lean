@@ -70,7 +70,7 @@ structure Findings (w : World) : Prop where
   f1 : w.item = .materialFromCounterparty
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega
+  simp [Included, hf.f1]
 
 #assert_no_extra_axioms holding
 

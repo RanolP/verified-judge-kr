@@ -251,7 +251,10 @@
    "model": "lateUnder14 := some true\nover5Years := some false",
    "same_case_doctrine": [
     "directory_period"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

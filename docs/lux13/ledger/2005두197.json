@@ -136,7 +136,8 @@
      "src": "s9",
      "quote": "손님들이 춤을 추는 것은 부수적인 것에 불과한 점",
      "prop": "¬ w.danceMain",
-     "note": "원심(제1심 인용)의 판단이고 s10이 정당하다고 수긍했다. 같은 문장의 '그 규모가 미미하고'도 같은 판단을 뒷받침한다."
+     "note": "원심(제1심 인용)의 판단이고 s10이 정당하다고 수긍했다. 같은 문장의 '그 규모가 미미하고'도 같은 판단을 뒷받침한다.",
+     "disputed": true
     }
    ],
    "goal": "¬ DanceVenue w",
@@ -148,7 +149,11 @@
    "model": "decreeBefore := some 17849\nlawBefore := some 6838\ntax := .property\nvenue := .bar\ndanceSpace := true\nvenueArea := some (.m2 5119200)",
    "same_case_doctrine": [
     "dance_main"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9~s10은 이 주점이 재산세 중과 대상인 '무도유흥주점 영업장소'에 해당하지 않는다는 판단만 수긍했다."
+   }
   }
  ]
 }

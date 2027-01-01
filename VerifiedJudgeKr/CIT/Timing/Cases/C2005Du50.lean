@@ -23,10 +23,10 @@ namespace I3
 법원의 결론: 처분(귀속 판단)이 위법하다
 [s33] 원문: "법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: dueInterest
+이 판결이 스스로 세운 법리로 증명함: interestOffset
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "이 사건 선납금이자를 1997 사업연도의 익금에 산입한 피고의 처분" -/
   f1 : w.disp = true
@@ -35,12 +35,14 @@ structure Findings (w : World) : Prop where
   /-- [원심 부산고등법원 2004-12-03 선고 2004누305 · a10] 원문: "사업연도를 매년 1. 1.부터 같은 해 12. 31.까지로 정하고 있다"
   상급심에서 파기·배척되지 않음: 원고의 사업연도 기간은 다툼 없는 사실(a32)이고 상고이유(소급과세, 가산세, 선납금이자의 익금산입시기)로 다투어지지 않았다. 대법원이 파기한 것은 이자의 익금산입시기에 관한 법리 판단이다(s33). -/
   f3 : w.yEnd = some 19971231
-  /-- [s32] 원문: "그 약정지급일인 정산일이 속한 사업연도의 익금으로 산입하는 것은 별론으로 하고, 정산 전인 1997 사업연도" -/
-  f4 : ∃ d, w.dueDate = some d ∧ 19971231 < d
+  /-- [s32] 원문: "정산 전인 1997 사업연도" -/
+  f4 : ∃ d, w.offsetOn = some d ∧ 19971231 < d
+  /-- [s25] 원문: "택지공급대금으로 대체하고, 그 과부족액은 공급계약체결 즉시 환급 또는 납부하도록 되어 있는바" -/
+  f5 : w.interestOffset = true
 
 theorem holding (w : World) (hf : Findings w) : Struck w := by
   obtain ⟨d, hd, hlt⟩ := hf.f4
-  exact Or.inl ⟨hf.f1, Or.inl ⟨d, .interest d (Or.inl hf.f2) hd, Or.inr ⟨19971231, hf.f3, hlt⟩⟩⟩
+  exact Or.inl ⟨hf.f1, Or.inl ⟨d, .interestSettled d hf.f2 hf.f5 hd, Or.inr ⟨19971231, hf.f3, hlt⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,11 @@ def model : World :=
     yEnd := some 19971231
     disp := true
     item := .interest
-    dueDate := some 19980101 }
+    offsetOn := some 19980101
+    interestOffset := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

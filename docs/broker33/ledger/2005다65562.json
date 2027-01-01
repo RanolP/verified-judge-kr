@@ -2097,23 +2097,38 @@
      "src": "s10",
      "quote": "원고에게 재산상 손해가 발생한",
      "prop": "w.damage",
-     "note": "다투어진 것은 중개의 장소와 제19조 제2항의 적용이다"
+     "note": "다투어진 것은 중개의 장소와 제19조 제2항의 적용이다",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "위 사무소를 중개행위의 장소로 제공함으로 인하여",
      "prop": "w.causation",
-     "note": "인과관계를 따로 다투었다는 말이 없다"
+     "note": "상고이유가 제19조 제2항의 해석적용(사무소를 중개의 장소로 제공했는지 등)을 다투어, 그 제공으로 말미암았다는 점까지 다툰 것으로 보았다.",
+     "disputed": true
     }
    ],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "future_building"
+   ],
    "status": "proved",
    "model": "defendant := some .broker\nplaceProvided := some true\nactor := some .outsider\nobject := some .designatedUnit\ndealRole := some .intermediary\nstage := some .forming\nvictim := some .party\ndamage := True\ncausation := True\nactDate := some 20020728",
    "note": "효성아파트에 관한 사용자책임(민법 제756조)은 영역 밖이라 쟁점으로 두지 않았다. 중개한 날은 원심(a251)이, 분양권의 동·호수가 정해져 수분양자가 있었다는 점은 원심(a78·a79)이 채웠다.",
    "same_case_doctrine": [],
    "goal": "BrokerLiable w",
-   "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2, 20020728, hf.f8, by decide⟩⟩"
+   "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3, Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f5 hf.f6), hf.f7, ha.a1, ha.a2, 20020728, hf.f8, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부동산중개업법",
+      "article": "제19조 제2항",
+      "quote": "자기의 중개사무소를 다른 사람의 중개행위의 장소로 제공함으로써 거래당사자에게 재산상의 손해를 발생하게 한 때에는 그 손해를 배상할 책임이 있다",
+      "via": "2011다23682 s13"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

@@ -51,7 +51,8 @@ structure Assessments (w : World) : Prop where
   a2 : w.evaded
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
-  refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),
+  refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7
+    ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩ hf.f6 (by decide),
     ?_, by rw [hf.f4]; decide⟩
   exact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])
     (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)
@@ -64,7 +65,7 @@ def model : World :=
     tax := .corporate
     assessed := 20100408
     fraudAct := True
-    evaded := True
+    evasion := .assessed True
     filingDue := 20020331 }
 
 theorem consistent : Findings model ∧ Assessments model := by
@@ -109,7 +110,8 @@ structure Assessments (w : World) : Prop where
   a2 : w.evaded
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
-  refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),
+  refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7
+    ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩ hf.f6 (by decide),
     ?_, by rw [hf.f4]; decide⟩
   exact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])
     (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)
@@ -122,7 +124,7 @@ def model : World :=
     tax := .corporate
     assessed := 20100408
     fraudAct := True
-    evaded := True
+    evasion := .assessed True
     filingDue := 20050331 }
 
 theorem consistent : Findings model ∧ Assessments model := by

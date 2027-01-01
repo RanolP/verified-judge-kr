@@ -32,8 +32,10 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2000. 4. 13. 소외 1 등 피고의 주주 전원이 출석하여 총회를 개최한 뒤" -/
   f4 : w.meetingDate = some 20000413
 
-theorem holding (w : World) (hf : Findings w) : Cured w := by
-  exact Or.inl hf.f3
+theorem holding (w : World) (hf : Findings w) : w.special ∨ Cured w := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨Or.inl hf.f3, h⟩
 
 #assert_no_extra_axioms holding
 

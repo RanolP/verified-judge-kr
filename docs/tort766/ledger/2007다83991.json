@@ -401,15 +401,23 @@
      "quote": "원고의 예비적 청구는 이 사건 사고일로부터 3년이 넘은 2007. 2. 1.에 제기된 것으로서",
      "prop": "w.claimDate = some 20070201",
      "note": "원심 인정을 대법원이 같은 문장에서 수긍했다."
+    },
+    {
+     "name": "f3",
+     "src": "s30",
+     "quote": "이 사건 사고일로부터 3년이 넘은 2007. 2. 1.에 제기된 것",
+     "prop": "∃ t, w.actDate = some t ∧ addYears t 3 < 20070201",
+     "note": "t는 사고일이다(날짜는 판결문에 없다). 원심 인정을 대법원이 같은 문장에서 수긍했다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s30",
-     "quote": "이 사건 사고가 일어난 때에 원고가 ‘손해 및 가해자를 알았다’고 보고, 피고 소유의 크레인 106호기의 설치·보존상의 하자로 인한 공작물책임을 묻는 원고의 예비적 청구는 이 사건 사고일로부터 3년이 넘은 2007. 2. 1.에 제기된",
-     "prop": "∃ k, w.knewOn k ∧ addYears k 3 < 20070201",
-     "note": "판결문에 사고일의 날짜가 없다. '사고가 일어난 때에 알았다'(평가)와 '2007. 2. 1.은 사고일로부터 3년이 넘은 날'(날짜 관계)을 사고일을 k로 두어 한 명제로 옮겼다. 날짜 관계 부분은 사실이지만 기준일이 이름 없는 사고일이라 판단 전제와 따로 떼어 적을 수 없었다. 검토 필요: 이 전제는 단기 기간 경과(ShortRunOut)에서 청구 근거 요건만 뺀 것과 같다."
+     "quote": "이 사건 사고가 일어난 때에 원고가 ‘손해 및 가해자를 알았다’고 보고",
+     "prop": "∀ t, w.actDate = some t → w.knewOn t",
+     "note": "사고일에 알았다는 원심의 판단이고 대법원이 같은 문장에서 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "Lapsed w",
@@ -417,10 +425,22 @@
     "knew_concrete"
    ],
    "status": "proved",
-   "proof": "obtain ⟨k, hk, hlt⟩ := ha.a1\nexact lapsed_of_short w (short_lapsed_intro w k 20070201 hf.f1 hk hf.f2 hlt)",
-   "model": "claimDate := some 20070201\nknewOn := fun d => d = 20030101",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨20030101, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨t, ht, hlt⟩ := hf.f3\nexact lapsed_of_short w (short_lapsed_intro w t 20070201 hf.f1 (ha.a1 t ht) hf.f2 hlt)",
+   "model": "claimDate := some 20070201\nactDate := some 20030912\nknewOn := fun d => d = 20030912",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨20030912, rfl, by decide⟩⟩, ⟨fun t ht => (Option.some.inj ht).symm⟩⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

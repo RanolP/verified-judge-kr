@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: volunteer
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "공군병적에 편입되지 못한 사실" -/
   f1 : w.volunteerNotEnrolled = some true
   /-- [s7] 원문: "제2차 시험에 응시하기 위한 1969.9.1 08:00까지 기술교육단에 입교하라는 공군현역 복무채용 통지서를 받았으나" -/
   f2 : w.examCallOnly = some true
+  /-- [s7] 원문: "1969.9.1 08:00까지 기술교육단에 입교하라는" -/
+  f3 : w.enlistOn = some 19690901
 
 theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
-  exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))
+  exact not_evasion_of_void w (Or.inr (Or.inl ⟨hf.f1, hf.f2, 19690901, hf.f3, by decide⟩))
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Evasion w := by
 def model : World :=
   { World.base with
     volunteerNotEnrolled := some true
-    examCallOnly := some true }
+    examCallOnly := some true
+    enlistOn := some 19690901 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

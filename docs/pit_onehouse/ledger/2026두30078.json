@@ -261,8 +261,8 @@
      "name": "f4",
      "src": "s11",
      "quote": "원고와 그 배우자인 ○○○은 2020. 9. 7. 서울 마포구 공덕동 소재 아파트 1호실(이하 ‘이 사건 신규 주택’이라고 한다)을 매매대금 16억 3,000만 원으로 하되 이 사건 신규 주택에 관한 기존 임대차계약(임대차기간 2019. 10. 10.부터 2021. 10. 9.까지)을 승계하는 조건으로 다른 이로부터 매수하였다",
-     "prop": "∃ a m b, w.others = [{ how := .bought, acquired := a, movedIn := m, tenantUntil := some 20211009, bothAdjusted := b }]",
-     "note": "판결문이 인정한 세대의 다른 주택은 신규 주택 하나다. 취득일·전입일·조정대상지역은 f5~f7에 따로 적었다. contract(매매계약을 맺고 계약금을 낸 날)는 적지 않았다: 매수일(2020. 9. 7.)은 있으나 계약금 지급일을 말하는 구절이 없다(검토자가 뺌; 취득일이 2019. 12. 16. 뒤여서 결론에는 영향이 없다). tenantUntil은 취득 당시 존속하던 기존 임대차계약의 임대차기간 종료일(2021. 10. 9.)이다. 취득 뒤 약정(2021. 3. 13.)으로 정한 명도일 2022. 6. 7.은 대법원이 \"그 임대차기간이 끝나는 날\"이 아니라고 했다(s33, s34). 원고와 배우자가 함께 매수했으므로 소유자는 기본값(본인)이다."
+     "prop": "∃ a m b e, w.others = [{ how := .bought, acquired := a, movedIn := m, tenantUntil := some 20211009, bothAdjusted := b, tenantExtended := e }]",
+     "note": "판결문이 인정한 세대의 다른 주택은 신규 주택 하나다. 취득일·전입일·조정대상지역·늘어난 종료일은 f5~f7·f10에 따로 적었다. contract는 적지 않았다: 매수일(2020. 9. 7.)은 있으나 계약금 지급일을 말하는 구절이 없다(취득일이 2019. 12. 16. 뒤여서 결론에는 영향이 없다). tenantUntil은 취득 당시 존속하던 기존 임대차계약의 종료일이다. 원고와 배우자가 함께 매수했으므로 소유자는 기본값(본인)이다."
     },
     {
      "name": "f5",
@@ -294,17 +294,40 @@
      "src": "s9",
      "quote": "매매대금은 총 14억 5,000만 원으로 하되",
      "prop": "w.price = some 1450000000"
+    },
+    {
+     "name": "f10",
+     "src": "s14",
+     "quote": "기존 임차인은 2021. 3. 13. ‘임차인은 기존 임대차기간 만료일(2021. 10. 10.) 이후 계약갱신 청구 없이 2022. 6. 7. 원고와 ○○○에게 이 사건 신규 주택을 명도한다.’라는 내용의 약정",
+     "prop": "∀ o, o ∈ w.others → o.tenantExtended = some 20220607",
+     "note": "취득(2020. 11. 2.) 뒤 임차인과 맺은 약정으로 정한 날이다. 다툰 것은 이 날을 기한으로 볼 수 있는지인데, 그 답은 규칙(TempWindow)이 한다."
     }
    ],
    "assessments": [],
    "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "tenant_original_term"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨a, m, b, ho⟩ := hf.f4\nhave h5 := hf.f5\nhave h6 := hf.f6\nhave h7 := hf.f7\nsimp [ho] at h5 h6 h7\nsubst h5\nsubst h6\nsubst h7\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 20201102, movedIn := some 20220607, tenantUntil := some 20211009, bothAdjusted := true }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [ho] using ho'\n· rintro (⟨_, a, t, ha, ht, _, _, hw⟩ | ⟨h, _⟩ | ⟨_, h | h⟩)\n  · simp at ha\n    subst ha\n    simp [hf.f3] at ht\n    subst ht\n    simp [TempWindow, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f3] at hw\n  · simp at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
-   "model": "lawBefore := some 18578\ndecreeBefore := some 31380\ntransfer := some 20201223\napartment := true\nprice := some 1450000000\nothers := [{ how := .bought, acquired := some 20201102, movedIn := some 20220607, tenantUntil := some 20211009, bothAdjusted := true }]",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨some 20201102, some 20220607, true, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
-   "note": "파기환송 판결이다. 대법원은 과세가 적법하다고 직접 말하지 않았고, 취득 뒤 약정으로 연장된 2022. 6. 7.을 전입 기한으로 본 원심 판단이 법리오해라고 했다(s33~s38). 대법원이 든 법리(기존 임대차계약의 종료일 기준)와 인정사실로는 기존 임대차 종료일(2021. 10. 9.)이 신규 주택 취득일부터 1년 뒤(2021. 11. 2. 뒤)가 아니어서 단서가 적용되지 않고, 취득일부터 1년 안(2021. 11. 2.까지)에 전입하지 않았으므로(전입 2022. 6. 7.) 일시적 2주택 특례가 성립하지 않는다. 2007두26544(법리오해 파기환송을 taxable로 옮김)와 같이 taxable로 옮겼다. 결론 분류(taxable인지 undetermined인지)는 검토 필요. 종전 주택의 취득일은 매수일(1999. 12. 27.)과 등기일(12. 29.)만 있고 대금청산일이 없어 옮기지 않았다(증명에 쓰이지 않는다). 양도가액 14억 5,000만 원은 옮겼으나 고가주택 판단은 판결문에 없다. [검토자] 결론 분류는 taxable로 두었다: 대법원은 심리 미진이 아니라 법리오해로 파기했고, 전입 기한을 정하는 사실(기존 임대차기간 2021. 10. 9.까지, 취득 2020. 11. 2., 전입 2022. 6. 7.)은 모두 대법원이 '알 수 있다'고 적은 사실이어서 판시 법리를 적용하면 전입요건 불충족이 바로 나온다. 다만 대법원이 '과세가 적법하다'고 직접 말한 구절은 없으므로 사람 검토가 필요하다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨a, m, b, e, ho⟩ := hf.f4\nhave h5 := hf.f5\nhave h6 := hf.f6\nhave h7 := hf.f7\nhave h10 := hf.f10\nsimp [ho] at h5 h6 h7 h10\nsubst h5\nsubst h6\nsubst h7\nsubst h10\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 20201102, movedIn := some 20220607, tenantUntil := some 20211009, bothAdjusted := true, tenantExtended := some 20220607 }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [ho] using ho'\n· rintro (⟨_, a, t, ha, ht, _, _, hw⟩ | ⟨h, _⟩ | ⟨_, h | h⟩)\n  · simp at ha\n    subst ha\n    simp [hf.f3] at ht\n    subst ht\n    simp [TempWindow, On, Off, MovedBy, BeforeCut, AfterCut, plusYears, plusMonths, hf.f2, hf.f3] at hw\n  · simp at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
+   "model": "lawBefore := some 18578\ndecreeBefore := some 31380\ntransfer := some 20201223\napartment := true\nprice := some 1450000000\nothers := [{ how := .bought, acquired := some 20201102, movedIn := some 20220607, tenantUntil := some 20211009, bothAdjusted := true, tenantExtended := some 20220607 }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨some 20201102, some 20220607, true, some 20220607, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "파기환송 판결이다. 대법원은 과세가 적법하다고 직접 말하지 않았고, 취득 뒤 약정으로 연장된 2022. 6. 7.을 전입 기한으로 본 원심 판단이 법리오해라고 했다(s33~s38). 대법원이 든 법리(기존 임대차계약의 종료일 기준)와 인정사실로는 기존 임대차 종료일(2021. 10. 9.)이 신규 주택 취득일부터 1년 뒤(2021. 11. 2. 뒤)가 아니어서 단서가 적용되지 않고, 취득일부터 1년 안(2021. 11. 2.까지)에 전입하지 않았으므로(전입 2022. 6. 7.) 일시적 2주택 특례가 성립하지 않는다. 2007두26544(법리오해 파기환송을 taxable로 옮김)와 같이 taxable로 옮겼다. 결론 분류(taxable인지 undetermined인지)는 검토 필요. 종전 주택의 취득일은 매수일(1999. 12. 27.)과 등기일(12. 29.)만 있고 대금청산일이 없어 옮기지 않았다(증명에 쓰이지 않는다). 양도가액 14억 5,000만 원은 옮겼으나 고가주택 판단은 판결문에 없다. [검토자] 결론 분류는 taxable로 두었다: 대법원은 심리 미진이 아니라 법리오해로 파기했고, 전입 기한을 정하는 사실(기존 임대차기간 2021. 10. 9.까지, 취득 2020. 11. 2., 전입 2022. 6. 7.)은 모두 대법원이 '알 수 있다'고 적은 사실이어서 판시 법리를 적용하면 전입요건 불충족이 바로 나온다. 다만 대법원이 '과세가 적법하다'고 직접 말한 구절은 없으므로 사람 검토가 필요하다. 2027-01: 취득 뒤 약정으로 늘어난 종료일(2022. 6. 7.)을 사실(tenantExtended)로 드러내고, 그 날을 보지 않는다는 답은 규칙과 조문이 내게 했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제1항 제2호",
+      "quote": "신규 주택의 취득일부터 1년 이내에",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "30395"
+     }
+    ]
+   },
+   "same_case_doctrine": [
+    "tenant_original_term"
+   ]
   }
  ]
 }

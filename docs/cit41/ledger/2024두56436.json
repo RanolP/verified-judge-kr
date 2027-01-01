@@ -233,8 +233,25 @@
    "goal": "OfficeWrong w",
    "proof": "refine ⟨fun h => by simp [hf.f1] at h, .givenBookValue, .marketValue, hf.f4, ?_, by decide⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3]",
    "model": "method := .contributionShare\nera := some (eraOfDate 20161124)\nacqDate := some 20161124\nofficeBasis := some .givenBookValue",
-   "note": "예비적 처분사유만. 국제조세조정법상 정상가격(주위적 처분사유)은 목표에 없다. 756억 원이 장부가액과 같다는 것은 s11.",
-   "same_case_doctrine": []
+   "note": "예비적 처분사유만. 국제조세조정법상 정상가격(주위적 처분사유)은 다른 쟁점이다. 처분이 쓴 756억 원(계약서의 출자주식 가액)이 원고의 장부가액과 같다는 것은 s11. 취득한 주식의 시가가 얼마인지는 말하지 않는다.",
+   "same_case_doctrine": [
+    "contribution_value"
+   ],
+   "doctrines_used": [
+    "contribution_value"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행령",
+      "article": "제72조 제2항",
+      "quote": "그 밖의 경우: 해당 주식등의 시가",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "27472"
+     }
+    ]
+   }
   }
  ]
 }

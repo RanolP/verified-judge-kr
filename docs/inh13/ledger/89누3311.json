@@ -113,27 +113,31 @@
      "src": "s9",
      "quote": "위 소외 1이 1984.5.26.경 은행으로부터 기업운전급부금으로 금 3천만원을 차용한 사실은 이를 인정할 수 있으나",
      "prop": "w.source = .borrowing"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "그 사용용도가 객관적으로 명백히 밝혀졌으므로",
-     "prop": "¬ w.usageUnclear"
+     "name": "f2",
+     "src": "s12",
+     "quote": "이와 같은 여러증거들을 종합하여 보면 원고들의 주장사실을 충분히 인정할 수 있다고 생각된다",
+     "prop": "w.spent = .debtRepaid"
     }
    ],
+   "assessments": [],
    "goal": "¬ Presumed w",
    "doctrines_used": [
+    "usage_debt_repaid",
     "unexplained_only"
    ],
    "status": "proved",
-   "proof": "exact not_presumed_of_clear w ha.a1",
-   "model": "source := .borrowing",
-   "note": "쟁점은 은행차용금 3천만원 부분이다. f1은 원심 인정사실이고 대법원이 파기한 것은 그 돈의 사용처에 관한 증거판단뿐이다. 차용일은 s9가 '1984.5.26.경'이라고만 적어 actTiming으로 옮기지 않았다. 채무 합계 6천만원은 원고들의 신고액·과세관청 인정액이어서 amt1y로 옮기지 않았다. 상속개시일은 판결문에 없다. 용도가 명백하다는 판단(a1)을 전제로 받아 추정 부정을 증명했다.",
+   "proof": "exact not_presumed_of_clear w (by simp [UsageUnclear, hf.f2])",
+   "model": "source := .borrowing\nspent := .debtRepaid",
+   "note": "쟁점은 은행차용금 3천만원 부분이다. f1은 원심 인정사실이고 대법원이 파기한 것은 그 돈의 사용처에 관한 증거판단뿐이다. 차용일은 s9가 '1984.5.26.경'이라고만 적어 actTiming으로 옮기지 않았다. 채무 합계 6천만원은 원고들의 신고액·과세관청 인정액이어서 amt1y로 옮기지 않았다. 상속개시일은 판결문에 없다. 용도가 명백하다는 판단(a1)을 전제로 받아 추정 부정을 증명했다. (2027-01 강도 점검) 용도가 명백하다는 판단 전제를 빼고, 대법원이 스스로 인정한 사실(은행에서 빌린 3천만 원으로 소외 2에 대한 망인의 차용금 채무를 갚았다는 원고들의 주장사실, s12)에서 규칙으로 끌어냈다.",
    "same_case_doctrine": [
-    "unexplained_only"
-   ]
+    "unexplained_only",
+    "usage_debt_repaid"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

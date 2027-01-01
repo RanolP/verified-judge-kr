@@ -128,7 +128,10 @@
    "proof": "exact ⟨by simp [NewLaw, hf.f1], hf.f2, by rw [hf.f3]; decide, hf.f5⟩",
    "doctrines_used": [
     "compare_before_after"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

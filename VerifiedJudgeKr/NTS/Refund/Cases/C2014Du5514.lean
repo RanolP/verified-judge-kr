@@ -20,9 +20,9 @@ namespace I1
 ## 쟁점 2014두5514-1 — 검증용(사후 검증)
 
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
-[s16] 원문: "그 후 추징과 같은 위법소득에 내재되어 있던 경제적 이익의 상실가능성이 현실화되는 후발적 사유가 발생하여 소득이 실현되지 아니하는 것으로 확정됨으로써 당초 성립하였던 납세의무가 그 전제를 잃게 되었으므로"
+[s16] 원문: "당초에 위법소득에 관한 납세의무가 성립하였던 적이 있음을 이유로 한 이 사건 처분은 위법하다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: forfeiture
+이 판결이 스스로 세운 법리로 증명함: forfeiture, levy_despite
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -32,15 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2011. 2. 16. 추징금 8,800만 원을 모두 납부한 사실" -/
   f2 : w.eventDate = some 20110216
   /-- [s15] 원문: "2012. 9. 1. 원고에게 2008년 귀속 종합소득세를 부과하는 이 사건 처분을 한 사실" -/
-  f3 : w.determined = true
+  f3 : w.levyDate = some 20120901
   /-- [s15] 원문: "2008년 귀속 종합소득세" -/
   f4 : w.taxYear = some 2008
 
-theorem holding (w : World) (hf : Findings w) : Ground w := by
-  have _ := hf.f2
-  have _ := hf.f3
-  have _ := hf.f4
-  simp only [Ground, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ w.exceptional → LevyUnlawful w := by
+  intro hx
+  exact ⟨by simpa only [Ground, hf.f1] using hx, _, _, hf.f2, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,7 +47,7 @@ def model : World :=
   { World.base with
     event := .forfeiture
     eventDate := some 20110216
-    determined := true
+    levyDate := some 20120901
     taxYear := some 2008 }
 
 theorem consistent : Findings model := by

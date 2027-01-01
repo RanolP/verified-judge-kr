@@ -689,11 +689,24 @@
    ],
    "status": "proved",
    "model": "redevApproval := true\nhousingPlanApproved := some false\ncommercialOrSemiResidential := true\nhouseholds := some 112\nmixedUseBuilding := true\nmaxUnitM2 := some 151\nhousingRatioBelowPct := some 45",
-   "goal": "¬ SepHousing w",
-   "proof": "intro h\nrcases h with h | ⟨_, h⟩\n· rw [hf.f2] at h\n  simp at h\n· obtain ⟨m, hm, hm'⟩ := hf.f6\n  obtain ⟨r, hr, hr'⟩ := hf.f7\n  exact h ⟨hf.f3, ⟨112, hf.f4, by decide⟩, hf.f5, ⟨m, hm, Nat.le_trans hm' (by decide)⟩, ⟨r, hr, Nat.le_trans hr' (by decide)⟩⟩",
+   "goal": "¬ w.otherClass → GeneralAgg [.housing] w",
+   "proof": "refine generalAgg_one ?_\nintro h\nobtain ⟨m, hm, hm'⟩ := hf.f6\nobtain ⟨r, hr, hr'⟩ := hf.f7\nexact h.1 ⟨hf.f3, ⟨112, hf.f4, by decide⟩, hf.f5, ⟨m, hm, Nat.le_trans hm' (by decide)⟩, ⟨r, hr, Nat.le_trans hr' (by decide)⟩⟩",
    "same_case_doctrine": [
     "plan_subject"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s18·s19의 결론은 이 토지가 주택건설용 분리과세대상이 아니어서 종합합산과세대상으로 본 처분이 적법하다는 것이다. 다른 별도합산·분리과세 사유는 주장도 판단도 없다(s8-s19).",
+    "basis_law": [
+     {
+      "law": "주택법 시행령",
+      "article": "제15조 제2항",
+      "quote": "300세대 미만의 주택과 주택 외의 시설을 동일건축물로 건축하는 경우로서 공동주택 1세대당 주택의 규모가 297㎡ 이하이고 당해 건축물의 연면적에 대한 주택 연면적 합계의 비율이 90% 미만인 경우",
+      "via": "2011두5551 s11"
+     }
+    ],
+    "reviewed": "2027-01"
+   },
+   "note": "전원합의체 판결이고 대법관 3인의 반대의견이 있다. 사업시행인가로 승인이 의제되는지(s17)는 승인 대상이 아닌 토지가 아예 들지 않는다는 법리(s15)에서 결론이 나므로 쓰지 않았다."
   }
  ],
  "lower_sources": [

@@ -116,18 +116,43 @@
      "src": "s9",
      "quote": "아직 이 사건 토지의 공유물분할의 절차가 완료되지 아니하여 원고는 1983. 1. 20. 이 사건 토지 중 위 소외 1의 판시 지분에 관하여 원고 앞으로 소유권이전등기를 마친 사실",
      "prop": "w.shareRegOnly = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "소외 1은 위 (다) 부분을 특정하여 소외 5에게, 위 소외 5는 다시 원고에게 매도하였고",
+     "prop": "w.heldSpecificPart = some true",
+     "note": "소외 1은 (다) 부분을 자기 소유로 하기로 한 약정 당사자이고, 원고는 그의 지분이전등기를 받았다(같은 문장)."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "피고는 이 사건 토지의 판시 각 지분을 소유한 공유자들인데",
+     "prop": "w.party = some .coOwner"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "위 (다) 부분에 대한 점유도 순차 원고에게 이전하였으나",
+     "prop": "w.disputedUsedBy = some .claimant",
+     "note": "다툰 것은 (다) 부분 가운데 피고 명의의 지분등기다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "specific_ownership"
+    "specific_ownership",
+    "specific_succession",
+    "specific_share_trust"
    ],
    "status": "proved",
-   "model": "isLand := some true\ndividedByAgreement := some true\ndividedUse := some true\nshareRegOnly := some true",
+   "model": "isLand := some true\ndividedByAgreement := some true\ndividedUse := some true\nshareRegOnly := some true\nheldSpecificPart := some true\nparty := some .coOwner\ndisputedUsedBy := some .claimant",
    "same_case_doctrine": [],
-   "goal": "SpecificOwnership w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 상대방 명의의 지분등기가 명의신탁등기라는 효과까지는 규칙에 목표가 없어 말하지 않는다. 약한 목표."
+   "goal": "ShareRegTrust w",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, hf.f6, hf.f7⟩",
+   "note": "약정은 공유 토지를 각자의 소유로 분할하기로 한 것이고, 분할 절차가 끝나지 않아 등기는 지분으로 남았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

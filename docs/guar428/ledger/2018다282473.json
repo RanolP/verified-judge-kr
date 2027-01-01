@@ -366,13 +366,15 @@
      "name": "a1",
      "src": "s23",
      "quote": "피고의 보증의사가 표시된 이 사건 계약서",
-     "prop": "w.expresses"
+     "prop": "w.expresses",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "피고로부터 적법한 대리권을 수여받은 소외 1 또는 그로부터 허락을 받은 소외 2가",
-     "prop": "w.sealAuthorized"
+     "prop": "w.sealAuthorized",
+     "disputed": true
     }
    ],
    "goal": "¬ FormVoid w",
@@ -385,7 +387,10 @@
    "note": "이 판결이 세운 법리(보증인의 기명날인은 남이 대행해도 된다)로 증명했다. 다툰 점은 대표자가 직접 기명날인해야 하는지다. 대리권(a2)은 별도의 상고이유로 다투어졌고 대법원이 원심 판단을 받아들였다(s12). 날인한 사람은 소외 1 또는 소외 2로 인정되어 어느 쪽이든 보증인 아닌 다른 사람이다. 명판과 인감도장을 계약서에 날인했다는 인정에서 전자적 형태가 아니라고 옮겼다(원심 a21은 계약서를 건네주었다고도 인정했다).",
    "same_case_doctrine": [
     "seal_by_agent"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018다282473-2",

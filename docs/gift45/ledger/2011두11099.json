@@ -161,6 +161,18 @@
    "proof": "apply not_deemed_of_not_recorded\n· simp [Recorded, StatementCounts, hf.f2, hf.f3]\n· simp [hf.f2]\n· simp [Lacks, hf.f1]",
    "model": "lawBefore := some 9916\nrecord := .changeStatement\nregisterExists := some true",
    "note": "s12는 원심 판단 소개이고 s14에서 대법원이 수긍했다. 실제소유자, 조세회피 목적은 판단되지 않았고 증명에 쓰지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8139"
+     }
+    ]
+   },
    "same_case_doctrine": [
     "statement_only_without_register"
    ]

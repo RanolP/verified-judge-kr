@@ -63,13 +63,13 @@ namespace I2
 /-!
 ## 쟁점 2018두48298-2 — 보정용
 
-법원의 결론: 실제 무단점유면적보다 넓은 면적으로 변상금을 산정하여 그르다
+법원의 결론: 실제 무단점유면적보다 넓은 면적과 허가를 전제로 한 사용요율로 변상금을 산정하여 그르다
 [s79] 원문: "서울광장 사용료 기준을 그대로 적용하여 최소 사용면적 500㎡를 무단점유면적으로 의제하고 거기에 서울광장 사용료 기준에서 정한 사용요율과 변상금 부과요율 120%를 곱하는 방식으로 변상금을 산정·부과하여서는 아니 된다"
 
-이 판결이 스스로 세운 법리로 증명함: actual_area
+이 판결이 스스로 세운 법리로 증명함: actual_area, permit_rate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "공유재산 및 물품관리법(이하 ‘공유재산법’이라 한다) 제81조에 의한 변상금 부과처분을 하였다" -/
   f1 : w.regime = .localGov ∧ w.act = some .levySurcharge
@@ -77,9 +77,11 @@ structure Findings (w : World) : Prop where
   f2 : w.occupiedArea = some 176
   /-- [s11] 원문: "‘서울광장의 최소 사용면적 500㎡’에 관한 사용료를 먼저 산정한 다음 거기에 변상금 부과요율 120%를 곱하는 방식으로 산정하였다" -/
   f3 : w.chargedArea = some 50000
+  /-- [s11] 원문: "서울광장조례 제10조 제1항 [별표] ‘광장사용료 기준’에 따라 납부하여야 하는 ‘서울광장의 최소 사용면적 500㎡’에 관한 사용료를 먼저 산정한 다음 거기에 변상금 부과요율 120%를 곱하는 방식으로 산정하였다" -/
+  f4 : w.permitTableRate = some true
 
-theorem holding (w : World) (hf : Findings w) : AreaOvercharged w := by
-  exact ⟨hf.f1.1, hf.f1.2, 176, 50000, hf.f2, hf.f3, by decide⟩
+theorem holding (w : World) (hf : Findings w) : AreaOvercharged w ∧ PermitRateMisused w := by
+  exact ⟨⟨hf.f1.1, hf.f1.2, 176, 50000, hf.f2, hf.f3, by decide⟩, hf.f1.1, hf.f1.2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -89,10 +91,11 @@ def model : World :=
     regime := .localGov
     act := some .levySurcharge
     occupiedArea := some 176
-    chargedArea := some 50000 }
+    chargedArea := some 50000
+    permitTableRate := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

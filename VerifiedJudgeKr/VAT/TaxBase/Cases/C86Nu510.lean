@@ -25,13 +25,13 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "특수관계자와의 거래에 있어서 부당하게 낮은 대가를 받은 경우에 해당한다고 하여" -/
+  /-- [s8] 원문: "원고는 그 소유의 판시 토지를 그가 주주 및 상무이사로 있는 소외 회사에 임대하여 판시와 같은 임대료를 받고" -/
   f1 : w.setting = .relatedLease
   /-- [s38] 원문: "이 사건 토지위에 건축한 건물을 타에 임대함으로서 얻은 총임대료를 기준으로 삼고 있는 것" -/
   f2 : w.basis = .buildingRentFormula
 
 theorem holding (w : World) (hf : Findings w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp [MethodAllowed, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

@@ -107,13 +107,12 @@
     "src": "s13",
     "quote": "원심의 위 인정 판단은 정당하고 거기에 소론의 채증법칙 위반이나, 제2차 납세의무있는 사업양수에 관한 법리를 오해한 위법이 있다고는 할 수 없고"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "포괄적으로 그 사업에 관한 모든 권리의무를 승계한 자에 해당하지 않는다",
-     "prop": "¬ w.comprehensive"
+     "name": "f1",
+     "src": "s10",
+     "quote": "전기공사업면허에 한정된 것이고 달리 사업장이나 시설, 인원 등을 인수하는 내용이 포함되지 아니한 사실",
+     "prop": "w.takenOnly = some [.license]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -121,10 +120,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "원심의 판단(s12)을 대법원이 s13에서 \"원심의 위 인정 판단은 정당하고\"라고 수긍했다. 포괄 승계 여부는 평가라서 판단 전제로 받았다. 면허만 매수했고 사업장·시설·인원 인수가 없었다는 인정사실(s10)은 World에 옮길 어휘가 없다(comprehensive를 원자 사실로 풀지 않는다). 1979.1.9은 면허 매수일이고 법원이 사업의 양도·양수가 아니라고 보았으므로 transferDate로 옮기지 않았다. s11·s12는 원심 판단을 소개하는 문장의 조각이라 lower로 분류했다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01). 원심 인정(s10)을 대법원이 s13 \"원심의 위 인정 판단은 정당하고\"로 수긍했다. 1979.1.9은 면허 매수일이라 transferDate로 옮기지 않았다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

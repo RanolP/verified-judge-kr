@@ -145,7 +145,7 @@
      "name": "a1",
      "src": "s11",
      "quote": "피고인이 술에 취한 상태에서 자동차 등을 운전하였다고 인정할 만한 상당한 이유가 있다고 할 것이다",
-     "prop": "w.suspicion"
+     "prop": "Suspicion w"
     }
    ],
    "doctrines_used": [
@@ -161,7 +161,8 @@
    "model": "actDate := some 20000406\nvehicle := some .automobile\noperation := some .drove\ninCustody := true\nresponse := some .refused\nsuspicion := True",
    "same_case_doctrine": [
     "suspicion"
-   ]
+   ],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

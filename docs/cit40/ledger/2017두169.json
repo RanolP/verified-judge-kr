@@ -213,7 +213,10 @@
    "doctrines_used": [
     "retainedReversal"
    ],
-   "note": "문제된 사업연도는 사업을 양도한 2007 사업연도다(s18)."
+   "note": "문제된 사업연도는 사업을 양도한 2007 사업연도다(s18).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

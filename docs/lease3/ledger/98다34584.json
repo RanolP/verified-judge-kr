@@ -124,18 +124,44 @@
      "src": "s9",
      "quote": "피고가 주택임대차보호법에 의한 대항요건과 임대차계약서상에 확정일자를 갖춘 후 이 사건 아파트에 계속 거주하면서 다만 주민등록만 1995. 6. 5. 자로 다른 곳으로 이전하였다가",
      "prop": "∃ f : Nat, w.fixedDate = some f ∧ f ≤ 19950605"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "다만 주민등록만 1995. 6. 5. 자로 다른 곳으로 이전하였다가",
+     "prop": "w.movedAway = some 19950605"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "주민등록만 1995. 6. 5. 자로 다른 곳으로 이전하였다가 같은 달 14. 자로 재전입하였고",
+     "prop": "w.movedBack = some 19950614"
+    },
+    {
+     "name": "f10",
+     "src": "s9",
+     "quote": "이 사건 아파트에 계속 거주하면서 다만 주민등록만",
+     "prop": "w.stayedOn = true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "delivered := some 19950605\nregistered := some 19950614\nfixedDate := some 19950605\nrival := .secured\nrivalDate := some 19951013",
-   "note": "s9는 원심이 확정한 사실과 판단을 소개하고 대법원이 '정당하고'라고 수긍한 문장이다. World.registered는 '다시 전입했으면 다시 전입한 날'이므로 재전입일(1995. 6. 14.)을 옮겼다. 전출일(1995. 6. 5.)은 재전입 전의 일이어서 lostDate로 옮기지 않았다. [검토자] 인도받은 날과 확정일자를 받은 날의 날짜는 판결문에 없으나, '대항요건과 임대차계약서상에 확정일자를 갖춘 후 … 계속 거주하면서 다만 주민등록만 1995. 6. 5. 자로 다른 곳으로 이전'이라는 구절은 인도와 확정일자가 늦어도 1995. 6. 5.까지는 있었다고 말하므로 날짜를 특정하지 않은 존재 명제(f6, f7: 그 날 이하)로 옮겼다. 이것과 재전입일·근저당권설정등기일(1995. 10. 13.)에서 PriRequisites w가 나온다. 모델의 인도일·확정일자 값(1995. 6. 5.)은 무모순성을 보이기 위한 값일 뿐 판결문의 날짜가 아니다. 재전입 때 확정일자를 다시 받을 필요가 없다는 이 판결의 법리(s8)는 규칙 PriorityBefore(확정일자가 상대방 권리 취득일 전이면 된다)와 어긋나지 않는다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다.",
-   "same_case_doctrine": [],
-   "goal": "PriRequisites w",
-   "proof": "obtain ⟨x, hx, hxl⟩ := hf.f6\nobtain ⟨f, hfd, hfl⟩ := hf.f7\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f4, 19951013, hf.f5,\n  ⟨effective_intro w 19951013 x 19950614 hx hf.f3 (by omega) (by decide), f, hfd, by omega⟩, fun _ => by decide⟩⟩",
+   "model": "delivered := some 19950605\nregistered := some 19950614\nfixedDate := some 19950605\nrival := .secured\nrivalDate := some 19951013\nmovedAway := some 19950605\nmovedBack := some 19950614\nstayedOn := true",
+   "note": "s9는 원심이 확정한 사실과 판단을 소개하고 대법원이 '정당하고'라고 수긍한 문장이다. World.registered는 '다시 전입했으면 다시 전입한 날'이므로 재전입일(1995. 6. 14.)을 옮겼다. 전출일(1995. 6. 5.)은 재전입 전의 일이어서 lostDate로 옮기지 않았다. [검토자] 인도받은 날과 확정일자를 받은 날의 날짜는 판결문에 없으나, '대항요건과 임대차계약서상에 확정일자를 갖춘 후 … 계속 거주하면서 다만 주민등록만 1995. 6. 5. 자로 다른 곳으로 이전'이라는 구절은 인도와 확정일자가 늦어도 1995. 6. 5.까지는 있었다고 말하므로 날짜를 특정하지 않은 존재 명제(f6, f7: 그 날 이하)로 옮겼다. 이것과 재전입일·근저당권설정등기일(1995. 10. 13.)에서 PriRequisites w가 나온다. 모델의 인도일·확정일자 값(1995. 6. 5.)은 무모순성을 보이기 위한 값일 뿐 판결문의 날짜가 아니다. 재전입 때 확정일자를 다시 받을 필요가 없다는 이 판결의 법리(s8)는 규칙 PriorityBefore(확정일자가 상대방 권리 취득일 전이면 된다)와 어긋나지 않는다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다. [강도 점검 2027-01] 날짜 요건만 보던 목표에 다툰 점(전출 전에 받은 확정일자가 이어진다)을 규칙 FixedDateCarried로 넣고, 재전입한 때부터 새 대항력이 생긴다는 법리의 독립 근거 97다43468을 달았다",
+   "same_case_doctrine": [
+    "fixed_date_carries",
+    "re_registration"
+   ],
+   "goal": "PriRequisites w ∧ FixedDateCarried w",
+   "proof": "obtain ⟨x, hx, hxl⟩ := hf.f6\nobtain ⟨f, hfd, hfl⟩ := hf.f7\nexact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f4, 19951013, hf.f5,\n  ⟨effective_intro w 19951013 x 19950614 hx hf.f3 (by omega) (by decide), f, hfd, by omega⟩, fun _ => by decide⟩⟩,\n  hf.f10, f, 19950605, 19950614, hfd, hf.f8, hf.f9, hfl, by decide⟩",
    "doctrines_used": [
-    "requisites_kept"
-   ]
+    "re_registration",
+    "fixed_date_carries"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s9가 판단한 것은 재전입 뒤 확정일자를 다시 받지 않은 임차인이 그 뒤의 근저당권자보다 우선하는지뿐이다. 막는 사유는 주장도 판단도 없다"
+   }
   }
  ]
 }

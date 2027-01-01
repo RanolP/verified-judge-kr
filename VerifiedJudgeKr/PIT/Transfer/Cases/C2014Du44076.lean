@@ -25,14 +25,10 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rescission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 토지 및 구 건물" -/
-  f1 : w.asset = some .realEstate
-  /-- [s9] 원문: "매도하기로 하는 매매계약" -/
-  f2 : w.form = some .sale
-  /-- [s10] 원문: "합의해제되었고, 이를 가장행위라고 볼 수도 없다" -/
-  f3 : w.undo = .disputedRescission
+  /-- [s9] 원문: "2013. 7. 3. 원고는 소외 1과 사이에 이 사건 매매계약을 합의해제하기로 약정하고" -/
+  f1 : w.undo = .disputedRescission
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -40,19 +36,17 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.shamRescission
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, ha.a1]
+  exact fun h => h.2.1 (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := some .realEstate
-    form := some .sale
     undo := .disputedRescission }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

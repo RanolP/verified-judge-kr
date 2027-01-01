@@ -128,7 +128,10 @@
     "uniform_family"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003다10650-2",

@@ -536,15 +536,20 @@
    "status": "proved",
    "model": "increaseDate := some 20090408\ndetermined := true\ndue := some 20071030\nlevy := .inheritanceOrGift",
    "doctrines_used": [
-    "original_open"
+    "original_open",
+    "increased_part"
    ],
    "same_case_doctrine": [
+    "increased_part",
     "original_open"
    ],
    "assessments": [],
    "goal": "OriginalOpenNoPeriod w",
    "proof": "exact ⟨Or.inl hf.f5, _, _, Or.inr ⟨hf.f2, hf.f4⟩, hf.f1, by decide, by decide⟩",
-   "note": "3년의 기간은 법률 제7582호 부칙 제2항에서 끌어냈다. s22의 \"3년의 경정청구기간이 경과하기 전\"은 결론에 해당해 전제로 쓰지 않았다. 당초 처분(결정)이 있었어도 당초 신고분의 기간은 3년이라는 것이 다툼의 핵심이고, 이는 이 판결이 처음 말한 법리다(s19, s21)."
+   "note": "3년의 기간은 법률 제7582호 부칙 제2항에서 끌어냈다. s22의 \"3년의 경정청구기간이 경과하기 전\"은 결론에 해당해 전제로 쓰지 않았다. 당초 처분(결정)이 있었어도 당초 신고분의 기간은 3년이라는 것이 다툼의 핵심이고, 이는 이 판결이 처음 말한 법리다(s19, s21). [강도 점검] 2008~2010년 조문의 괄호를 증가된 부분에만 거는 해석(increased_part)은 이 판결만 말했다. 2021두39997은 뒤의 조문에 관하여 같은 결론을 참조했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

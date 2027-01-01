@@ -81,9 +81,11 @@ structure Findings (w : World) : Prop where
   /-- [s32] 원문: "구 고용보험법 제35조 제1항에 규정된 제재처분" -/
   f6 : w.art35Old = some true
 
-theorem holding (w : World) (hf : Findings w) : NoGround w := by
-  simp only [NoGround, hf.f4]
-  exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6⟩))))
+theorem holding (w : World) (hf : Findings w) : NoGround w ∧ NoGround { w with measure := .refundInBan } := by
+  have h : NoFraud w := Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f5, hf.f6⟩)))
+  refine ⟨?_, ?_⟩
+  · simp only [NoGround, hf.f4]; exact Or.inl h
+  · exact Or.inl h
 
 #assert_no_extra_axioms holding
 

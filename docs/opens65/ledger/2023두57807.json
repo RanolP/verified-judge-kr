@@ -427,14 +427,83 @@
      "prop": "w.periodTo = some 20100828"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s25",
+     "quote": "공무원연금법 제25조 제3항 제1호가 포괄위임입법금지 원칙에 위배된다고 할 수 없다",
+     "prop": "¬ w.capFlawed .blanketDelegation",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s32",
+     "quote": "공무원연금법 시행령 제18조 제2호가 복위임금지 원칙에 반한다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .subdelegation",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s42",
+     "quote": "사회복무요원이 현역병에 비하여 합리적인 근거가 없는 차별을 받고 있다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .conscriptEquality",
+     "disputed": true
+    },
+    {
+     "name": "a4",
+     "src": "s51",
+     "quote": "공무원으로 근무하다가 퇴직한 후 다시 공무원으로 임용된 사람에 비하여 합리적인 근거가 없는 차별을 받고 있다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .rehiredEquality",
+     "disputed": true
+    },
+    {
+     "name": "a5",
+     "src": "s61",
+     "quote": "인간다운 생활을 할 권리를 침해한다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .decentLife",
+     "disputed": true
+    },
+    {
+     "name": "a6",
+     "src": "s66",
+     "quote": "행복추구권을 제한하는 내용을 담고 있다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .happiness",
+     "disputed": true
+    },
+    {
+     "name": "a7",
+     "src": "s71",
+     "quote": "헌법 제39조 제2항에 위반된다고 볼 수 없다",
+     "prop": "¬ w.capFlawed .militaryDuty",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [],
    "model": "service := some .socialService\nperiodFrom := some 20080804\nperiodTo := some 20100828",
-   "note": "결론은 복무기간 전부(2년 초과분 포함)를 산입하지 않는다는 것이고 2년까지는 산입된다. 상고이유로 다툰 상한 규정의 위헌·위법 여부는 규칙에 없고, 규칙은 그 규정이 유효함을 전제로 한다. 상고이유는 2년 한도 규정의 위헌·위법 여부(포괄위임, 재위임, 평등 등)였다. 규칙은 그 규정이 유효하다고 두므로 이 증명은 조문의 적용만 재현하고 유효성 판단은 담지 않는다.",
+   "note": "결론은 복무기간 전부(2년 초과분 포함)를 산입하지 않는다는 것이고 2년까지는 산입된다. 상고심에서 다툰 것은 2년 한도 규정의 효력이다. 그 흠마다 법원의 판단을 전제로 받았고(a1~a7), 규칙이 하는 일은 복무기간이 2년을 넘는지 셈하는 것이다.",
    "goal": "¬ Counted w",
    "status": "proved",
-   "proof": "simp [Counted, SocialServiceCounted, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "simp only [Counted, SocialServiceCounted, hf.f1]\nrintro ⟨_, _, f, t, hf1, ht1, h⟩\nrw [hf.f2] at hf1; cases hf1\nrw [hf.f3] at ht1; cases ht1\nrw [if_pos (by decide)] at h\nrcases h with h | ⟨g, hg⟩\n· exact absurd h (by decide)\n· cases g\n  · exact ha.a1 hg\n  · exact ha.a2 hg\n  · exact ha.a3 hg\n  · exact ha.a4 hg\n  · exact ha.a5 hg\n  · exact ha.a6 hg\n  · exact ha.a7 hg",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법 시행령",
+      "article": "제18조 제2호",
+      "quote": "보충역소집에 의하여 사회복무요원 또는 국제협력봉사요원으로 근무한 기간(「병역법 시행령」 제151조에 따라 산정된 기간으로 한정한다)",
+      "file": "kr/공무원연금법/시행령.md",
+      "promulgation": "31821"
+     },
+     {
+      "law": "병역법 시행령",
+      "article": "제151조",
+      "quote": "보충역의 의무복무기간을 마친 사람의 실제근무기간으로 산정하여야 할 기간은 2년으로 한다",
+      "file": "kr/병역법/시행령.md",
+      "promulgation": "22467"
+     }
+    ]
+   }
   }
  ]
 }

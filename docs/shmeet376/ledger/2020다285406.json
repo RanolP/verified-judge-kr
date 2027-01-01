@@ -137,7 +137,6 @@
      "prop": "w.holdover = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "holdover_removal"
    ],
@@ -148,7 +147,10 @@
     "holdover_removal"
    ],
    "goal": "HoldoverRemoval w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f1⟩"
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f1⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

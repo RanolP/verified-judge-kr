@@ -147,11 +147,6 @@
      "quote": "같은해 8.26 그 청구를 변경하여 이 사건 종합소득세부과처분 전부(본세포함)의 취소를 구하기에 이른 것",
      "prop": "w.suitAmended = some 19760826",
      "note": "'같은해'는 1976년."
-    },
-    {
-     "name": "f7",
-     "src": "whole",
-     "prop": "w.holidays = none"
     }
    ],
    "assessments": [],
@@ -160,12 +155,24 @@
     "amended_claim"
    ],
    "status": "proved",
-   "proof": "refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19760601 19760826 (Or.inl hf.f1)\n  (.amended _ hf.f6) (Or.inl ⟨rfl, hf.f2⟩) hf.f3 (noticed_self w hf.f4) ?_)\nsimp only [SuitWithin, World.hol, hf.f7]\ndecide",
+   "proof": "refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19760601 19760826 (Or.inl hf.f1)\n  (.amended _ hf.f6) (Or.inl ⟨rfl, hf.f2⟩) hf.f3 (noticed_self w hf.f4) ?_)\nexact onTime_false_of_gap _ _ _ _ _ _ (by decide)",
    "model": "claim := fun s => match s with\n  | .tribunal => { made := true, notice := some 19760601 }\n  | _ => {}\nsuitFiled := some 19760622\nsuitAmended := some 19760826",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "amended_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제56조 제2항",
+      "quote": "심판청구에 대한 결정의 통지를 받은 날",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "2679"
+     }
+    ]
+   }
   },
   {
    "id": "82누315-2",
@@ -221,7 +228,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "deemed_dismissal"
+    "deemed_tribunal"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",

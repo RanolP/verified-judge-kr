@@ -145,10 +145,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "망인들이 1950. 10.경 양평 부역혐의 희생사건에서 희생되었음은 앞에서 본 바와 같으므로, 이러한 사실관계를 위 법리에 비추어 살펴보면, 원고들의 손해배상청구권의 소멸시효는 망인들이 사망한 날로부터 5년이 경과한 때에",
-     "prop": "w.basis = .tort",
-     "note": "원고들의 청구권이 망인들의 희생(s9: 피고 소속 군경의 집단 학살)으로 인한 손해배상청구권이고, 법원이 여기에 '위 법리'(s12: 불법행위를 원인으로 한 국가에 대한 손해배상청구권의 5년 시효)를 그대로 적용한 구절에서 청구의 근거가 불법행위임을 옮겼다. '불법행위'라는 말이 이 문장에 직접 나오지는 않는다(검토에서 구절을 넓혀 희생 사실과 사망일 기산을 함께 집었다). 사람 검토 필요."
+     "src": "s9",
+     "quote": "피고 소속 군경 등이 1950. 10.경 경기도 양평군 일대에서 인민군 점령기에 부역을 하였다는 혐의로 망 소외 4의 처, 아들, 딸(이하 ‘망인들’이라고 한다) 등 상당수의 민간인을 연행·감금하여 집단 학살하였다",
+     "prop": "∃ t, w.killedOn = some t ∧ 19500101 ≤ t ∧ t ≤ 19501231",
+     "note": "제1심의 인정이고 원심과 대법원이 정당하다고 했다. '1950. 10.경'이어서 1950년 안이라는 범위로 약하게 옮겼다."
     },
     {
      "name": "f2",
@@ -167,29 +167,30 @@
      "name": "f4",
      "src": "s16",
      "quote": "정리위원회가 2009. 2. 16. 망인들에 대한 이 사건 진실규명결정을 하였고",
-     "prop": "w.truthFindingDate = some 20090216",
-     "note": "Lapsed w의 증명에는 쓰지 않는다. f2·f3·f4만으로 LateAfterRelief w(결정일부터 3년 뒤인 2012. 2. 16.을 넘겨 제소)도 성립한다(s16·s17의 판단)."
+     "prop": "w.truthFindingDate = some 20090216"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s13",
-     "quote": "망인들이 1950. 10.경 양평 부역혐의 희생사건에서 희생되었음은 앞에서 본 바와 같으므로",
-     "prop": "∃ t, w.tortOn t ∧ t ≤ 19501231",
-     "note": "법원은 같은 문장에서 '망인들이 사망한 날로부터 5년'을 세어 희생일을 불법행위를 한 날로 보았다. 날짜가 '1950. 10.경'이어서 늦어도 1950년 말까지로 약하게 옮겼다."
-    }
-   ],
-   "goal": "Lapsed w ∧ LateAfterRelief w",
+   "assessments": [],
+   "goal": "KillingLapsed w ∧ (NoOtherBar w → ¬ DefenseBarred w)",
    "doctrines_used": [
-    "state_5y"
+    "killing_5y",
+    "abuse_types",
+    "reasonable_period",
+    "late_not_abuse"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ⟨20090216, 20120307, Or.inr (Or.inr ⟨hf.f2, hf.f4⟩), hf.f3, by decide⟩⟩\nobtain ⟨t, ht, hle⟩ := ha.a1\nrefine lapsed_of_long w (long_lapsed_intro w t 20120307 hf.f1 ht hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\nexact addYears_lt_of_le hle (by decide)",
-   "model": "debtor := .state\nclaimDate := some 20120307\ntruthFindingDate := some 20090216\ntortOn := fun d => d = 19501015",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨⟨19501015, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": [],
-   "note": "다툰 점(시효 항변의 권리남용·시효이익 포기)에 관한 법원의 배척을 목표에 함께 적었다. 권리남용 배척(s17)의 이유가 진실규명결정일부터 3년을 넘긴 제소라는 것(s15, s16)이어서 날짜로 증명한다."
+   "proof": "obtain ⟨t, ht, h1, hle⟩ := hf.f1\nexact ⟨fun _ => ⟨hf.f2, t, 20120307, ht, Nat.le_trans (by decide) h1, Nat.le_trans hle (by decide), hf.f3, addYears_lt_of_le hle (by decide)⟩, not_barred_of_late hf.f4 hf.f3 (by decide)⟩",
+   "model": "debtor := .state\nclaimDate := some 20120307\ntruthFindingDate := some 20090216\nkilledOn := some 19501015",
+   "consistent_proof": "exact ⟨⟨19501015, rfl, by decide, by decide⟩, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "killing_5y",
+    "late_not_abuse"
+   ],
+   "note": "권리남용 배척(s17)의 이유가 진실규명결정일부터 3년을 넘긴 제소라는 것(s15, s16)이어서 날짜로 증명한다. 원심이 든 진실규명결정일 무렵까지의 장애(s19)는 결정일보다 늦지 않으므로 목표의 조건(NoOtherBar)이 막지 않는다. 장기시효는 2018. 8. 30. 위헌결정 뒤에는 이런 사건에 적용되지 않아 목표에 조건으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s13·s17)은 사망한 날부터 5년이 지나 시효가 완성되었고 항변이 권리남용이 아니라는 것이다. 2018. 8. 30. 위헌결정 전의 판결이어서 그 효력은 주장도 판단도 없고, 진실규명결정 무렵까지의 장애(s19) 말고 그 뒤에 생긴 다른 권리남용 사유도 주장·판단이 없다"
+   }
   }
  ]
 }

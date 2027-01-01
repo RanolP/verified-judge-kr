@@ -1045,6 +1045,13 @@
       "how": "undisturbed",
       "note": "원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다. 원고의 상고이유는 시가와 경제적 합리성의 법리만 다투었고(s12) 대법원은 상고를 기각했다."
      }
+    },
+    {
+     "name": "f8",
+     "src": "s10",
+     "quote": "소외 1 주식회사의 구주가 협회중개시장에서 1주당 3,000원대에 거래되고 있었던 점",
+     "prop": "∃ c, c ∈ w.comparables ∧ 3000 ≤ c.amount ∧ c.amount < 4000",
+     "note": "제1심도 같은 사실을 인정했다(b64)."
     }
    ],
    "assessments": [
@@ -1053,7 +1060,8 @@
      "src": "s11",
      "quote": "경제적 합리성을 결여한 행위라고 봄이 상당하고",
      "prop": "¬ w.rational",
-     "note": "원심 판단이고 대법원이 s12에서 정당하다고 했다."
+     "note": "원심 판단이고 대법원이 s12에서 정당하다고 했다.",
+     "disputed": true
     },
     {
      "name": "a2",
@@ -1064,34 +1072,40 @@
       "how": "undisturbed",
       "note": "원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다. 원고의 상고이유는 시가와 경제적 합리성의 법리만 다투었고(s12) 대법원은 상고를 기각했다."
      },
-     "note": "제1심의 다툼 없는 사실 부분이 소외 1 주식회사가 특수관계 있는 자의 지위에 있었다고만 적었다. 출자비율·임원 지위 같은 원자 사실은 하급심에도 없어 판단 전제로 받았다."
+     "note": "제1심의 다툼 없는 사실 부분이 소외 1 주식회사가 특수관계 있는 자의 지위에 있었다고만 적었다. 출자비율·임원 지위 같은 원자 사실은 하급심에도 없어 판단 전제로 받았다.",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "a20",
-     "quote": "원고의 입장에서 이 사건 1주식을 협회등록시장에서의 거래가격보다 높은 가격으로라도 대량으로 인수하여야만 하는 필연적인 사정도 보이지 않는 점을 아울러 고려하면, 협회등록시장에서의 거래가격을 이 사건 1주식의 인수의 경우에 있어서도 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치인 시가라고 봄이 상당하고",
-     "prop": "AboveAny w",
+     "quote": "협회등록시장에서의 거래가격을 이 사건 1주식의 인수의 경우에 있어서도 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치인 시가라고 봄이 상당하고",
+     "prop": "∀ c ∈ w.comparables, c.unrelated = true ∧ w.comparableFit c",
      "accepted": {
       "how": "affirmed",
       "src": "s12",
       "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
      },
-     "note": "원심이 제1심 이유를 고쳐 쓴 판단이다. 협회등록시장 거래가격이 시가이고 원고는 그보다 높은 가격으로 인수했다는 것이다. 거래가격은 '3,000원대'(b64, s10)로만 인정되어 시가 금액을 사실로 옮길 수 없으므로 시가보다 높다는 판단을 전제로 받았다. 대법원은 s10에서 이 판단을 소개하고 s12에서 정당하다고 했다."
+     "note": "협회등록시장 거래가격이 시가라는 원심의 판단(대법원이 s10에서 소개하고 s12에서 수긍). 시가보다 높게 인수했다는 것은 거래가격(f8)과 인수가액(f4)에서 끌어낸다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "rationality",
-    "new_share"
+    "new_share_old",
+    "comparable_fit"
    ],
    "status": "proved",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_, ?_⟩⟩\n· simp [model, World.base]\n· exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩\n· exact ⟨3000, .listedClose 3000 rfl rfl (Or.inl rfl), by simp [model, World.base]⟩",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .newShare\nprice := 5000\nfyStart := 19970401\nactDate := 19970630\nqty := 700000\ntiesFromTaxpayer := [.officerOrEmployee]\nasset := .listedShare\nlistedClose := some 3000\ncomparables := [{ amount := 3000 }]\ncomparableFit := fun _ => True",
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)",
    "goal": "Denied w",
-   "proof": "refine ⟨ha.a2, ?_, ha.a1⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨ha.a3, Or.inl ?_⟩\nsimp [OldLaw, hf.f1, hf.f5]",
-   "note": "하급심(제1심 이유를 원심이 인용)에서 인수일, 부인 대상 사업연도, 수량을 더했다. 사업연도 개시일이 1999. 1. 1. 전이어서 구법(고가매입 의율)이 적용됨은 사실에서 끌어냈다. 특수관계와 시가 초과는 원자 사실(출자비율, 시가 금액)이 하급심에도 없어 판단 전제로 받았고, 특수관계인인 다른 주주에 대한 이익 분여는 구법 적용이라 요건이 아니다. (전제 대조) f2를 판시사항의 19328(1999. 12. 1. 거래 쟁점의 시행령 표기)에서 이 쟁점 거래의 표기인 15970으로 바꿨다.",
+   "proof": "obtain ⟨c, hc, _, hlt⟩ := hf.f8\nrefine ⟨ha.a2, ?_, ha.a1⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨⟨c.amount, .comparable c ⟨hc, (ha.a3 c hc).1, (ha.a3 c hc).2⟩, by rw [hf.f4]; omega⟩, Or.inl ?_⟩\nsimp [OldLaw, hf.f1, hf.f5]",
+   "note": "하급심(제1심 이유를 원심이 인용)에서 인수일, 부인 대상 사업연도, 수량을 더했다. 사업연도 개시일이 1999. 1. 1. 전이어서 구법(고가매입 의율)이 적용됨은 사실에서 끌어냈다. 특수관계와 시가 초과는 원자 사실(출자비율, 시가 금액)이 하급심에도 없어 판단 전제로 받았고, 특수관계인인 다른 주주에 대한 이익 분여는 구법 적용이라 요건이 아니다. (전제 대조) f2를 판시사항의 19328(1999. 12. 1. 거래 쟁점의 시행령 표기)에서 이 쟁점 거래의 표기인 15970으로 바꿨다. [2027-01 강도] 시가보다 높다는 판단을 거래가격 3,000원대라는 사실과 그 가격이 시가라는 판단으로 나누었다.",
    "same_case_doctrine": [
-    "new_share"
-   ]
+    "comparable_fit"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2008두8994-2",
@@ -1150,29 +1164,35 @@
       "note": "원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다(원심 청구취지 a9도 같은 사업연도를 적었다). 피고의 상고이유는 이익 분여 요건의 법리만 다투었고(s17) 대법원은 상고를 기각했다."
      },
      "note": "이 사건 2주식에 관하여 다투어진 세액은 2003. 4. 1. ~ 2004. 3. 31. 사업연도 법인세 경정거부처분뿐이다(b27~b29). [검토] 작업자는 b32의 '1999. 4. 1. ~ 2000. 3. 31. 사업연도'(이 사건 1주식 부과처분의 사업연도)를 인수일이 속한 사업연도로 미루어 옮겼으나, 그 구절은 2주식에 관한 것이 아니어서 처분이 직접 말하는 사업연도로 고쳤다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f8",
      "src": "s16",
-     "quote": "특수관계자인 실권주주에게 분여한 이익이 없다",
-     "prop": "¬ w.benefitToRelated",
-     "note": "원심 판단이고 대법원이 s17에서 정당하다고 했다."
+     "quote": "그 주식의 1주당 평가액이 유상증자 전에는 (-) 14,128원, 유상증자 후에는 (-) 12,813원이었던 사실",
+     "prop": "w.unitValueBefore = some (-14128) ∧ w.unitValueAfter = some (-12813)",
+     "note": "원심 인정이고 s17이 수긍했다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "new_share"
+    "new_share",
+    "forfeiter_benefit",
+    "negative_value_rise"
    ],
    "status": "proved",
-   "model": "decreeBefore := some 19328\nform := .newShare\nactDate := 19991201\nprice := 5000\nqty := 876878\nfyStart := 20030401",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
+   "model": "decreeBefore := some 19328\nform := .newShare\nactDate := 19991201\nprice := 5000\nqty := 876878\nfyStart := 20030401\nunitValueBefore := some (-14128)\nunitValueAfter := some (-12813)",
    "goal": "¬ Denied w",
-   "proof": "apply not_denied_of_not_type\nintro ht\nsimp only [TypeMet, hf.f3] at ht\nrcases ht.2 with ho | ⟨_, hb⟩\n· simp [OldLaw, hf.f1, hf.f7] at ho\n· exact ha.a1 hb",
-   "note": "하급심에서 경정거부처분의 사업연도를 더해 새 법(제8호 나목) 적용을 사실에서 끌어냈다. 분여한 이익이 없다는 판단(a1)은 평가적 술어라 그대로 전제로 둔다.",
+   "proof": "apply not_denied_of_not_type\nintro ht\nsimp only [TypeMet, hf.f3] at ht\nrcases ht.2 with ho | ⟨_, _, hn⟩\n· simp [OldLaw, hf.f1, hf.f7] at ho\n· exact hn ⟨_, _, hf.f8.1, hf.f8.2, by decide, by decide⟩",
+   "note": "하급심에서 경정거부처분의 사업연도를 더해 새 법(제8호 나목) 적용을 사실에서 끌어냈다. 분여한 이익이 없다는 판단(a1)은 평가적 술어라 그대로 전제로 둔다. [2027-01 강도] 분여한 이익이 없다는 다툰 판단을 전제에서 빼고, 증자 앞뒤의 1주당 평가액이 모두 음수라는 인정사실에서 끌어냈다. 이제 전제는 모두 사실이다.",
    "same_case_doctrine": [
+    "forfeiter_benefit",
+    "negative_value_rise",
     "new_share"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ],
  "lower_sources": [

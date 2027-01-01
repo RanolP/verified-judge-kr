@@ -871,8 +871,9 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "피고 금영’이라고만 한다)에게 이 사건 음악저작물에 관하여 이용허락을 한 사실",
-     "prop": "w.licenseOnlyFromTrustee"
+     "quote": "1998. 5. 15. 및 2003. 7. 20. 피고 주식회사 금영(이하 ‘피고 금영’이라고만 한다)에게 이 사건 음악저작물에 관하여 이용허락을 한 사실",
+     "prop": "w.licenseOnlyFromTrustee",
+     "note": "허락한 사람은 같은 문장 앞부분의 음악저작권협회다. 두 날짜는 해지(2004. 4. 6.) 전이다."
     },
     {
      "name": "f2",
@@ -893,24 +894,18 @@
      "name": "a1",
      "src": "s15",
      "quote": "특별한 사정이 있다고 할 수도 없다",
-     "prop": "¬ w.trusteeLicenseSucceeded"
-    },
-    {
-     "name": "a2",
-     "src": "s14",
-     "quote": "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상",
-     "prop": "w.workUndisputed",
-     "note": "음악저작물의 저작물성은 다투어지지 않았다."
+     "prop": "¬ w.trusteeLicenseSucceeded",
+     "disputed": true
     }
    ],
-   "model": "licenseOnlyFromTrustee := True\ntrustTerminated := True\nmadeIntoMediaProducts := True\ntrusteeLicenseSucceeded := False\nworkUndisputed := True",
+   "model": "licenseOnlyFromTrustee := True\ntrustTerminated := True\nmadeIntoMediaProducts := True\ntrusteeLicenseSucceeded := False",
    "status": "proved",
-   "goal": "Infringes w .reproduction",
-   "proof": "exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩",
+   "goal": "Unpermitted w .reproduction",
+   "proof": "exact .trusteeLicenseEnded hf.f1 hf.f2 ha.a1",
    "doctrines_used": [
     "trustee_license"
    ],
-   "note": "원심 파기환송. 고의·과실과 손해액은 목표에 없다.",
+   "note": "원심 파기환송. 대법원은 허락으로 대항할 수 없다는 것까지만 말했으므로 목표도 거기까지다.",
    "same_case_doctrine": [
     "trustee_license"
    ],
@@ -920,6 +915,10 @@
     ],
     "src": "s14",
     "quote": "노래반주기와 노래반주기용 DVD 타이틀 제조에 이용하는 행위"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14·s15가 이 쟁점에서 판단한 것은 신탁이 끝난 뒤의 제조 이용에 대해 수탁자의 이용허락을 들어 원고에게 대항할 수 없다는 것뿐이다. 침해 성립은 말하지 않고 환송했다(s16, s53)."
    }
   },
   {
@@ -1002,18 +1001,30 @@
     {
      "name": "f1",
      "src": "s28",
-     "quote": "작곡가를 소외인이라고 표시하거나, 작곡가를 표시하지 아니하여",
+     "quote": "이 사건 음악저작물을 노래반주기에 수록하거나 인터넷 사이트의 음악서비스에 제공하면서 작곡가를 소외인이라고 표시하거나, 작곡가를 표시하지 아니하여",
      "prop": "w.misnamedAuthorInService",
      "note": "원심 인정. [s29]에서 수긍."
     }
    ],
    "model": "misnamedAuthorInService := True",
    "status": "proved",
-   "goal": "AttributionBreach w",
-   "proof": "exact .misnamed hf.f1",
+   "goal": "w.attributionExcused ≠ some true → AttributionBreach w",
+   "proof": "exact fun h => .misnamed hf.f1 h",
    "doctrines_used": [],
-   "note": "과실 판단은 목표에 없다(약한 목표).",
-   "same_case_doctrine": []
+   "note": "상고심에서 다툰 과실(s28·s29)은 목표에 없다(약한 목표).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "저작권법",
+      "article": "제12조 제2항",
+      "quote": "저작물을 이용하는 자는 그 저작자의 특별한 의사표시가 없는 때에는 저작자가 그의 실명 또는 이명을 표시한 바에 따라 이를 표시하여야 한다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "8101"
+     }
+    ]
+   }
   },
   {
    "id": "2011다101148-5",
@@ -1045,14 +1056,16 @@
      "src": "s35",
      "quote": "일부만을 제공하는 것임을 쉽게 알 수 있으므로",
      "prop": "w.partRecognizableAsPart",
-     "note": "법리[s32]의 요건에 대한 이 법원의 판단."
+     "note": "법리[s32]의 요건에 대한 이 법원의 판단.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s35",
      "quote": "오인되거나, 미리듣기 서비스로 인하여 이 사건 음악저작물에 표현된 원고의 사상·감정이 왜곡되거나 이 사건 음악저작물의 내용 또는 형식이 오인될 우려가 없다고 할 것이다",
      "prop": "¬ w.riskOfMisperception",
-     "note": "법리[s32]의 요건에 대한 이 법원의 판단."
+     "note": "법리[s32]의 요건에 대한 이 법원의 판단.",
+     "disputed": true
     }
    ],
    "model": "usedPartUnchanged := True\ncustomaryPreviewUse := True\npartRecognizableAsPart := True\nriskOfMisperception := False",
@@ -1065,7 +1078,10 @@
    "note": "이 판결의 법리를 그대로 쓴 증명이다. 요건 판단 둘은 결론 바로 아래 단계라 검토가 필요하다.",
    "same_case_doctrine": [
     "partial_use_identity"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011다101148-6",

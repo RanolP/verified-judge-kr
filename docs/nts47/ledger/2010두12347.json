@@ -388,7 +388,8 @@
      "name": "f1",
      "src": "s65",
      "quote": "이 사건 신고불성실가산세",
-     "prop": "w.kind = some .underReport"
+     "prop": "w.kind = some .filingDefault",
+     "note": "구 상속세및증여세법 제78조 제1항의 신고불성실가산세다(s22)"
     },
     {
      "name": "f2",
@@ -404,8 +405,8 @@
     },
     {
      "name": "f4",
-     "src": "s17",
-     "quote": "2005. 10. 18.에야 위 증여계약의 합의해제를 이유로 소유권이전등기의 말소등기를 마친 이상",
+     "src": "s14",
+     "quote": "2005. 10. 18. 위 소유권이전등기의 말소등기를 하였다",
      "prop": "w.priorGiftRescindedOn = some 20051018"
     },
     {
@@ -419,23 +420,60 @@
      "src": "s15",
      "quote": "제2부동산의 가액만을 기준으로 산출한 증여세액",
      "prop": "w.priorGiftAdded = some false"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "2006. 5. 3. 소외인 소유이던",
+     "prop": "w.priorGiftSameDonor = some true",
+     "note": "제1부동산도 \"어머니 소외인 소유이던\" 것을 증여받았다(s13)"
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "2005. 7. 11. 피고에게 그에 관한 증여세로 각 58,342,020원을 신고하고",
+     "prop": "w.priorGiftReportedOn = some 20050711"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "priorReportIrrelevant"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s26",
-    "quote": "원심이 위 주장에 대하여 판단하지 않았다고 해서"
+    "quote": "원고들의 위와 같은 주장은 받아들여질 수 없는 것임이 분명하므로"
    },
-   "model": "kind := some .underReport\ngiftOn := some 20060503\npriorGiftOn := some 20050429\npriorGiftRescindedOn := some 20051018\npriorGiftTaxPaid := some 58342020\npriorGiftAdded := some false",
+   "model": "kind := some .filingDefault\ngiftOn := some 20060503\npriorGiftOn := some 20050429\npriorGiftRescindedOn := some 20051018\npriorGiftTaxPaid := some 58342020\npriorGiftAdded := some false\npriorGiftSameDonor := some true\npriorGiftReportedOn := some 20050711",
    "status": "proved",
    "goal": "Imposable w",
-   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))",
-   "same_case_doctrine": [
-    "priorReportIrrelevant"
-   ]
+   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)))",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23~s26이 판단한 것은 제1부동산을 전에 신고했으니 미달신고 가산세 대상이 아니라는 주장뿐이다. 고지의 흠은 쟁점 4가 따로 판단해 이 가산세를 위법하다고 했다.",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제47조 제2항",
+      "quote": "으로부터 받은 증여재산가액의 합계액이 1천만원 이상인 경우에는 그 가액을 증여세과세가액에 가산한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7580"
+     },
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제78조 제1항",
+      "quote": "제67조 또는 제68조에 규정된 신고기한 이내에 신고하여야 할 과세표준에 미달하게 신고",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7580"
+     },
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제31조 제4항",
+      "quote": "제68조의 규정에 의한 신고기한 이내에 반환하는 경우에는 처음부터 증여가 없었던 것으로 본다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7580",
+      "note": "신고기한이 지난 뒤의 반환에는 이 간주가 없다"
+     }
+    ]
+   }
   },
   {
    "id": "2010두12347-4",
@@ -462,7 +500,8 @@
      "name": "a1",
      "src": "s65",
      "quote": "달리 그 하자가 보완되거나 치유되었다고 볼 사정도 없으므로",
-     "prop": "¬ w.noticeDefectCured"
+     "prop": "¬ w.noticeDefectCured",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -478,7 +517,10 @@
    "proof": "intro h\nexact ha.a1 (h.2.2.1 hf.f2)",
    "same_case_doctrine": [
     "noticeDetail"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두12347-5",
@@ -505,7 +547,8 @@
      "name": "a1",
      "src": "s65",
      "quote": "달리 그 하자가 보완되거나 치유되었다고 볼 사정도 없으므로",
-     "prop": "¬ w.noticeDefectCured"
+     "prop": "¬ w.noticeDefectCured",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -521,7 +564,10 @@
    "proof": "intro h\nexact ha.a1 (h.2.2.1 hf.f2)",
    "same_case_doctrine": [
     "noticeDetail"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

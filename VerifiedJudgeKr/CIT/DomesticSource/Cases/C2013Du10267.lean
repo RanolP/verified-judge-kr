@@ -34,7 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "지급하면서 이자소득에 대한 법인세를 원천징수하지 아니한" -/
   f3 : w.asserted = .interest
 
-theorem holding (w : World) (hf : Findings w) : Source .territorial w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Shielded w → ProperTaxpayer w → Taxable w := by
+  intro hs hp
+  refine ⟨?_, hs, hp⟩
   simp only [Source, hf.f3, InterestSource]
   exact ⟨hf.f1, Or.inr (Or.inl hf.f2)⟩
 

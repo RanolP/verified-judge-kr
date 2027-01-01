@@ -66,18 +66,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: principal_is_cap
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된 ‘차용증’이라는 제목의 문서" -/
   f1 : w.principalStated = true
+  /-- [s18] 원문: "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된" -/
+  f2 : w.debtAmount = some 24500000
+  /-- [s18] 원문: "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된" -/
+  f3 : w.debtDue = some 20100410
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "위 차용금 등 합계 2,450만 원의 소외 회사 채무를 보증하는 의사로 위 차용증에 서명하였다고 봄이 상당하다" -/
-  a1 : w.fixedDebt
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Article4Met w := by
-  exact Or.inr ⟨ha.a1, hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : w.specialShown ≠ some true → Article4Met w := by
+  exact fun h => Or.inr ⟨Or.inr ⟨⟨_, hf.f2⟩, _, hf.f3⟩, hf.f1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -85,10 +84,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Article4Met
 def model : World :=
   { World.base with
     principalStated := true
-    fixedDebt := True }
+    debtAmount := some 24500000
+    debtDue := some 20100410 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -214,6 +214,18 @@
      "src": "s11",
      "quote": "법 제52조의 용도 외 사용금지",
      "prop": "w.useRestricted = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "유류세액 인상액 보조 등의 명목으로 지방자치단체가 관내 여객자동차 운수사업자에게 지급하는 이 사건 유류보조금",
+     "prop": "w.publicAid = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "부정수급에 따르는 국세 또는 지방세 체납처분의 예에 의한 환수조치에 관한 규정",
+     "prop": "w.misuseSanction = some true"
     }
    ],
    "assessments": [],
@@ -222,10 +234,13 @@
     "subsidy_nature"
    ],
    "status": "proved",
-   "proof": "exact ExemptScope.subsidy hf.f1 hf.f2",
-   "model": "kind := some .subsidy\nuseRestricted := some true",
-   "note": "용도 외 사용금지는 여객자동차 운수사업법 제52조의 내용이고 상고이유가 다툰 점으로 나오지 않는다. 다툰 것은 압류금지채권인지다. 상고이유 제2점(준점유자 변제로 생긴 부당이득반환채권을 수동채권으로 한 상계)은 영역 밖이라 쟁점으로 만들지 않았다. s17의 \"압류추심명령은 그 효력이 없다\"는 이 결론에서 따라 나오는 전제여서 따로 쟁점으로 두지 않았다.",
-   "same_case_doctrine": []
+   "proof": "exact ExemptScope.subsidy hf.f1 hf.f3 hf.f2 hf.f4",
+   "model": "kind := some .subsidy\nuseRestricted := some true\npublicAid := some true\nmisuseSanction := some true",
+   "note": "용도 외 사용금지는 여객자동차 운수사업법 제52조의 내용이고 상고이유가 다툰 점으로 나오지 않는다. 다툰 것은 압류금지채권인지다. 상고이유 제2점(준점유자 변제로 생긴 부당이득반환채권을 수동채권으로 한 상계)은 영역 밖이라 쟁점으로 만들지 않았다. s17의 \"압류추심명령은 그 효력이 없다\"는 이 결론에서 따라 나오는 전제여서 따로 쟁점으로 두지 않았다. 2027-01 점검: 지급 목적과 제재 규정을 요건에 더했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

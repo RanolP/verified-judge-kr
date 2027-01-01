@@ -164,8 +164,9 @@
     {
      "name": "f6",
      "src": "s10",
-     "quote": "87.1%에 이르러",
-     "prop": "w.priorMax = 8710"
+     "quote": "87.1%에 이르러 과점주주가 되었으므로",
+     "prop": "w.priorMax = 8710",
+     "note": "당시 시행령 제78조 제2항의 비교 기준은 과점주주가 된 당시의 비율이다"
     },
     {
      "name": "f7",
@@ -176,10 +177,32 @@
    ],
    "assessments": [],
    "goal": "ShareEvent w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "group_ratio"
+   ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6, hf.f7]",
    "model": "subject := .shares\nsharesAcquired := True\nfromShareholder := True\ndate := 19891017\nratioBefore := 8710\npriorMax := 8710\nratioAfter := 8828",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11이 이 쟁점에서 판단한 것은 1989. 10. 17.의 주식 취득이 주주로부터 취득한 경우여서 그 취득분이 간주취득의 과세대상이 된다는 것뿐이다(신주 인수는 다른 쟁점이다).",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제105조 제6항",
+      "quote": "법인의 주식 또는 지분을 주주 또는 사원으로부터 취득함으로써 제22조제2호의 규정에 의한 과점주주가 된 때에는",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "4066"
+     },
+     {
+      "law": "지방세법 시행령",
+      "article": "제78조 제2항",
+      "quote": "과점주주가 된 당시의 주식 또는 지분의 비율보다 증가된 경우에는 그 증가된 분을 취득으로 보아",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "12773"
+     }
+    ]
+   }
   }
  ]
 }

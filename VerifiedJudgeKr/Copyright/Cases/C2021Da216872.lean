@@ -21,24 +21,26 @@ namespace I1
 
 법원의 결론: 일반 공정이용 항변 불가
 [s40] 원문: "원심판단에는 저작물의 공정이용에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: copying_ends_at_fixing, no_general_fair_use
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s38] 원문: "해당 저작물의 이용행위는 이미 개정 저작권법 제35조의3 시행 이전에 완성되었으므로" -/
-  a1 : w.governedByLawBeforeFairUseClause
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s28] 원문: "피고 금천구의 이 사건 4 노래비와 피고 한국수자원공사의 이 사건 노래가사지가 제작·설치된 이후인 2012. 3. 15. 시행되었지만" -/
+  f1 : w.copiesFixedBy = some 20120314
 
-theorem holding (w : World) (ha : Assessments w) : NoGeneralFairUse w := by
-  exact .oldLaw ha.a1
+theorem holding (w : World) (hf : Findings w) : NoGeneralFairUse w := by
+  exact .fixedBefore 20120314 hf.f1 (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    governedByLawBeforeFairUseClause := True }
+    copiesFixedBy := some 20120314 }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

@@ -126,17 +126,26 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "publishing"
-   ],
+   "doctrines_used": [],
    "model": "activity := .bookPublishing",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : BookExempt w := hf.f1\nsimp [Exempt, MainExempt, h]",
    "note": "원심은 인쇄·제책만 해 주었다고 인정했으나 대법원이 채증법칙 위반으로 배척하고 s14에서 출판·판매 사실을 인정했다(파기환송).",
-   "same_case_doctrine": [
-    "publishing"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제1항 제7호",
+      "quote": "도서ㆍ신문ㆍ잡지ㆍ관보ㆍ통신과 방송",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3100",
+      "note": "만든 도서를 파는 것은 도서라는 재화의 공급이다. 다툰 것은 원고가 팔았는지 인쇄만 해 주었는지라는 사실이었다(s14, s15)"
+     }
+    ]
+   }
   }
  ]
 }

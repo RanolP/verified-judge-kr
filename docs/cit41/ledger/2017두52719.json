@@ -197,7 +197,8 @@
      "name": "a1",
      "src": "s19",
      "quote": "이 사건과 같이 임대료로 임대차기간 만료 시에 건물의 소유권을 이전받기로 하는 경우",
-     "prop": "w.transferIsRent"
+     "prop": "w.transferIsRent",
+     "disputed": false
     }
    ],
    "conclusion": {
@@ -209,10 +210,17 @@
    "proof": "exact ⟨fun _ => ha.a1, _, hf.f2, by simp [basis, hf.f1]⟩",
    "model": "method := .deferredRent\nofficeBasis := some .expiryValue\ntransferIsRent := True",
    "doctrines_used": [
+    "deferred_rent_value",
     "no_implicit_pv"
    ],
-   "same_case_doctrine": [],
-   "note": "법인세의 측정치만이다. 안분 비율·감정의 당부는 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1이다(이 법원의 판단 문장 s19. 처음 인용한 s15는 이 법원이 배척한 원심의 이유였다)."
+   "same_case_doctrine": [
+    "deferred_rent_value"
+   ],
+   "note": "법인세의 측정치만이다. 안분 비율·감정의 당부는 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1이다(이 법원의 판단 문장 s19. 처음 인용한 s15는 이 법원이 배척한 원심의 이유였다).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s24은 만료 때의 시가 자체를 기간으로 안분해 익금에 넣어야 한다는 것, 곧 처분이 쓴 측정치가 맞다는 것뿐이다. 부과처분 전체의 적법은 정하지 않고 환송했다"
+   }
   }
  ]
 }

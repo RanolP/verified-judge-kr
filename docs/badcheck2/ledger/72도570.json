@@ -93,14 +93,27 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "false_report_no_valid_presentment"
+    "false_report_complete"
    ],
    "note": "은행에 신고한 날이 행위일이다. 수표에 적힌 지급일(1966. 4. 22.)은 시행일 뒤지만 죄의 성립시기와 관계없다.",
    "model": "charge := .falseReport\nactDate := some 19660311",
    "status": "proved",
    "goal": "¬ Offense w",
    "proof": "intro h\nhave i := h.1\nsimp [InForce, ActSince, hf.f1, hf.f2] at i",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "false_report_complete"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부정수표단속법",
+      "article": "제4조",
+      "quote": "1966.3.29부터 시행한 부정수표단속법 제4조에 의하여 비로소 위 허위신고자를 처벌하는 규정을 신설하였으므로",
+      "via": "72도570 s7"
+     }
+    ]
+   }
   }
  ]
 }

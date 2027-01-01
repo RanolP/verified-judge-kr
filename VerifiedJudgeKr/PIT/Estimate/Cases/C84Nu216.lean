@@ -32,13 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "원고회사의 사업소득을 위장부등에 의하여 실지 조사하지 아니하고" -/
   f3 : w.booksNotExamined = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "위 장부와 증빙서류가 미비 또는 허위라는 주장입증이 없는" -/
-  a1 : w.futilityNotShown
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ProcedureSkipped w := by
-  exact ⟨hf.f1, hf.f2, Or.inr hf.f3, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : (¬ w.futilityClear → ProcedureSkipped w) := by
+  intro h
+  exact ⟨hf.f1, hf.f2, Or.inr hf.f3, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +43,10 @@ def model : World :=
   { World.base with
     estimated := true
     submittedForReview := true
-    booksNotExamined := true
-    futilityNotShown := True }
+    booksNotExamined := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

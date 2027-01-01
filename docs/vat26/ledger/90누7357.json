@@ -168,7 +168,11 @@
    "status": "proved",
    "goal": "¬ GratisToStateExempt w",
    "proof": "simp [GratisToStateExempt, ReturnBenefit, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s12)은 기부채납과 점용료·사용료의 면제가 경제적 대가관계에 있다는 것, 곧 무상의 공급이 아니라는 것뿐이다"
+   }
   }
  ]
 }

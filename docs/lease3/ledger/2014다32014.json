@@ -387,7 +387,11 @@
     "rehab_discharge_limit"
    ],
    "goal": "RehabSurvive w",
-   "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨f, hff⟩ := hf.f5\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨max x 20020731, x, 20020731, hx, hf.f4, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, ⟨f, hff⟩, hf.f8, ⟨20120710, hf.f7⟩, 20051020, hf.f6, by decide⟩"
+   "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨f, hff⟩ := hf.f5\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨max x 20020731, x, 20020731, hx, hf.f4, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, ⟨f, hff⟩, hf.f8, ⟨20120710, hf.f7⟩, 20051020, hf.f6, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15의 결론이 우선변제권의 한도 안에서 면책결정의 효력이 미치지 않는다는 것뿐이고, 한도의 금액이나 막는 사유는 판단하지 않았다"
+   }
   }
  ],
  "lower_sources": [

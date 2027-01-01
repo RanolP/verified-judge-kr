@@ -186,33 +186,66 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "원고가 번역군무원에서 퇴직한 다음 날인 1992. 10. 1.부터",
+     "quote": "1983. 1. 1.부터 1992. 9. 30.까지 재직하였다",
      "prop": "w.exit = some (.actual 19920930)",
-     "note": "1992. 10. 1.이 퇴직한 다음 날이므로 퇴직일은 1992. 9. 30.이다(같은 문장의 \"1992. 9. 30.까지 재직\"과 맞는다). 대법원은 권리남용 판단만 파기했다."
+     "note": "대법원은 권리남용 판단만 파기했다."
     },
     {
      "name": "f2",
-     "src": "s10",
-     "quote": "원고가 피고에게 퇴직급여 지급을 청구한 2015. 6.경에는",
+     "src": "s24",
+     "quote": "원고는 퇴직한 때로부터 약 23년간 퇴직급여를 청구하지 않았다",
      "prop": "∃ d, w.acts = some [.claim d] ∧ 20150601 ≤ d ∧ d ≤ 20150630",
-     "note": "대법원도 퇴직한 때부터 약 23년간 청구하지 않았다고 했다(s24). \"6.경\"을 그 달 안으로 적었다."
-    }
-   ],
-   "assessments": [
+     "note": "청구한 달은 s10의 \"퇴직급여 지급을 청구한 2015. 6.경\"이다. \"6.경\"을 그 달 안으로 적었다. 그 전에는 청구하지 않았다고 대법원이 인정했다."
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s10",
-     "quote": "1992. 10. 1.부터 퇴직급여 지급청구권의 소멸시효가 기산되어",
-     "prop": "w.right = some (.abstract .onExit)",
-     "note": "다툼 없는 전제이고 추론이다. 판결은 급여를 \"퇴직급여\"라고만 적고 개시연령 요건이 있는지 말하지 않는다. 급여의 종류는 다투어지지 않았고 법원이 퇴직 때부터 시효가 진행하는 급여로 다룬 데서 `onExit`라고 미루어 적었다. 법원이 급여의 종류를 판단한 것이 아니다. 기산점은 상고이유로 다투어지지 않았다."
+     "quote": "퇴직급여 지급청구권",
+     "prop": "w.right = some (.abstract .retirement)",
+     "note": "문제된 권리가 공무원연금법의 퇴직급여를 받을 권리라는 것만 옮겼다. 급여사유가 언제 생기는지는 규칙이 조문에서 끌어낸다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고가 군무원인사법상 군무원으로 임용되어",
+     "prop": "w.scheme = some .civil",
+     "note": "같은 문장이 구 공무원연금법 제81조를 적용했다."
     }
    ],
+   "assessments": [],
    "goal": "Expired w",
    "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nrefine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
-   "model": "exit := some (.actual 19920930)\nacts := some [.claim 20150615]\nright := some (.abstract .onExit)",
+   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f2\nrefine ⟨19920930, by simp [AccruedOn, hf.f1, hf.f3, hf.f4, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
+   "model": "scheme := some .civil\nexit := some (.actual 19920930)\nacts := some [.claim 20150615]\nright := some (.abstract .retirement)",
    "note": "시효기간 경과는 원심의 판단이고 대법원은 이를 전제로 권리남용만 판단했다(s19, s24).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제81조 제1항",
+      "quote": "장기급여에 있어서는 5년간 이를 행사하지 아니할 때에는 시효로 인하여 소멸한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "4334"
+     },
+     {
+      "law": "공무원연금법",
+      "article": "제48조 제1항",
+      "quote": "공무원이 20년미만 재직하고 퇴직한 때에는 퇴직일시금을 지급한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "4334"
+     },
+     {
+      "law": "공무원연금법",
+      "article": "제46조 제1항",
+      "quote": "공무원이 20년이상 재직하고 퇴직한 때에는 사망할 때까지 퇴직연금을 지급한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "4334"
+     }
+    ]
+   },
+   "doctrines_used": []
   },
   {
    "id": "2018두66456-2",

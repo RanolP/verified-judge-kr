@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s22] 원문: "원심 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: link_no_use
+이 판결이 스스로 세운 법리로 증명함: link_no_exhibition, link_no_use
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -55,7 +55,7 @@ namespace I2
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s28] 원문: "성명표시권을 침해하였다고 볼 수 없다는 취지로 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: link_no_use
+이 판결이 스스로 세운 법리로 증명함: attribution_needs_use, link_no_exhibition, link_no_use
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -63,7 +63,7 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원래의 이미지가 저장된 주소에 연결(link)하는 방법으로" -/
   f1 : w.providedLinkOnly
 
-theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
+theorem holding (w : World) (hf : Findings w) : NoAttributionBreach w := by
   exact .noUse (.link hf.f1)
 
 #assert_no_extra_axioms holding

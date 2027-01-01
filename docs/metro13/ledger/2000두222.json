@@ -112,29 +112,30 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.decreeBefore = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s9",
      "quote": "은행 본점의 영업장 및 그 부대시설로 사용되고 있는 이 사건 건물의 제1, 2층 중 영업장과 탕비실, 창고 등의 그 부대시설 부분",
-     "prop": "¬ w.hqOfficeUse",
-     "note": "그 부분이 본점 사무소가 아니라 영업장과 그 부대시설로 쓰인다는 판단. 영업장소·부대시설이 본점 사무소용 부동산이 아니라는 것은 이 판결의 법리(s8, hq_business_place)다."
+     "prop": "w.hqUse = some .salesFloor",
+     "note": "그 부분을 무엇으로 쓰는지만 옮겼다. 영업장이 본점 사무소용 부동산이 아니라는 것은 법리(s8)에서 나온다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
     "hq_business_place"
    ],
    "status": "proved",
    "note": "쟁점은 건물 제1, 2층 가운데 영업장과 그 부대시설 부분에 한한다. 취득일·소재지·신축 여부를 말하는 문장은 없고 증명에도 쓰지 않았다.",
-   "proof": "intro h\nsimp only [Heavy, hf.f1] at h\nexact ha.a1 h.2.2.2.1",
-   "model": "basis := .headOffice\ntax := .acquisition\nlawBefore := some 5615\ndecreeAsOf := some 14481",
-   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨by simp [model, World.base]⟩⟩",
+   "proof": "intro h\nsimp only [Heavy, hf.f1] at h\nhave h2 := h.2.2.2.1\nsimp [hf.f6] at h2",
+   "model": "basis := .headOffice\ntax := .acquisition\nlawBefore := some 5615\ndecreeAsOf := some 14481\nhqUse := some .salesFloor",
    "same_case_doctrine": [
     "hq_business_place"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

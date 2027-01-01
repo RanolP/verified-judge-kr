@@ -31,8 +31,10 @@ inductive Item
   | service
   /-- 장기도급 등 작업진행률이 문제 되는 건설·용역. -/
   | progress
-  /-- 법률상 소멸한 채권의 대손금, 몰수 확정 등으로 권리를 잃은 자산의 손실. -/
+  /-- 법률상 소멸한 채권의 대손금. -/
   | lossExtinct
+  /-- 압수돼 있던 물건에 몰수판결이 선고돼 확정됨으로써 생긴 그 물건 가액만큼의 손실. -/
+  | lossForfeited
   /-- 법률상 소멸하지 않은 채권의 대손금(결산상 대손처리). -/
   | lossClaim
   /-- 그 밖의 손금(지급의무). -/
@@ -62,6 +64,8 @@ inductive SaleCost
   | realEstatePrice
   /-- 판매계약이 있어야 지급되고 판매단가나 받은 계약금으로 액수가 정해지는 판매원 수수료. -/
   | commission
+  /-- 상품을 사들이려고 주었다는 선급금. -/
+  | goodsAdvance
   deriving Repr, DecidableEq
 
 /-- 부채의 장부가액을 줄인 근거(사실). -/
@@ -125,7 +129,7 @@ structure World where
   completed : Option Date
   /-- 작업진행률의 대상인 공사·용역을 수행한 날. -/
   worked : Option Date
-  /-- 채권·자산에 대한 권리가 법률상 소멸한 날(소멸시효 완성, 몰수 확정 등). -/
+  /-- 채권이 법률상 소멸한 날(소멸시효 완성 등). -/
   extinct : Option Date
   /-- 법인이 대손으로 회계처리한 날. -/
   writtenOff : Option Date
@@ -218,13 +222,27 @@ structure World where
   cancelGround : Option CancelGround
   /-- 해제된 계약의 종류. -/
   cancelContract : Option CancelContract
-  /-- 다른 사업연도의 것인데 이 사업연도 익금에 넣은 금액(원). 다른 사업연도의 것이라는 부분은 법원의 판단이므로 판단 전제로 받는다. -/
-  wrongYearIncome : Option Nat
-  /-- 다른 사업연도의 것인데 이 사업연도 손금에 넣은 금액(원). 위와 같다. -/
-  wrongYearCost : Option Nat
+  /-- 이 사업연도가 시작되기 전에 생겨 그때까지 모두 지출된 부외부채에 관해, 처분이 이 사업연도 익금에 넣은 금액(원).
+  어느 사업연도의 것인지는 말하지 않는다. -/
+  priorDebtIncome : Option Nat
+  /-- 같은 부외부채에 관해 처분이 이 사업연도 손금에 넣은 금액(원). -/
+  priorDebtCost : Option Nat
   /-- [평가] 경상적·반복적 상품판매계약의 해제를, 기업회계의 기준이나 관행에 따라 해제일이 속한 사업연도에서 차감하는 방식으로
   신고해 왔다. -/
   cancelYearPractice : Prop
+  /-- 압수돼 있던 물건에 대한 몰수판결이 확정된 날. -/
+  forfeitedOn : Option Date
+  /-- 그 대금은 장래의 조건이 이루어질 때에만 받기로 한 것이다. -/
+  contingent : Bool
+  /-- 미리 낸 돈의 이자를 따로 주고받지 않고, 본계약을 체결할 때 그 대금으로 대체해 정산하기로 했다. -/
+  interestOffset : Bool
+  /-- 그 정산을 한(할) 날. -/
+  offsetOn : Option Date
+  /-- [평가] 대금의 감액에 사업상 정당한 사유가 있다. -/
+  priceCutJustified : Prop
+  /-- [평가] 규칙의 근거가 "특별한 사정이 없는 한"이라고 남긴 사정 가운데 규칙이 따로 적지 않은 것이 있다.
+  목표의 가정으로만 쓴다. -/
+  specialReason : Prop
 
 def World.base : World where
   yStart := none
@@ -288,9 +306,15 @@ def World.base : World where
   corpReceiver := false
   cancelGround := none
   cancelContract := none
-  wrongYearIncome := none
-  wrongYearCost := none
+  priorDebtIncome := none
+  priorDebtCost := none
   cancelYearPractice := True
+  forfeitedOn := none
+  contingent := false
+  interestOffset := false
+  offsetOn := none
+  priceCutJustified := True
+  specialReason := False
 
 /-! ## 사업연도 -/
 
@@ -342,8 +366,14 @@ inductive Ref (w : World) : Date → Prop
   | consign (d) (hi : w.item = .consign) (h : w.consignSold = some d) : Ref w d
   /-- 구법 제17조⑤(~1994), 구 시행령 제36조①4호, 시행령 제71조①1호: 계약상 지급일. -/
   | lease (d) (hi : w.item = .lease) (h : w.dueDate = some d) : Ref w d
-  /-- 시행령 제70조①1호 → 소득세법 시행령 제45조: 약정 이자지급일. 1998년 이전은 [법리 dueInterest]. -/
+  /-- 시행령 제70조①1호 → 소득세법 시행령 제45조: 약정 이자지급일. 1998년 이전은 구 시행령 제36조①8호와 구 시행규칙
+  제14조의4②가 같은 제45조를 따르게 했다(2005두50 s27~s31). 비영업대금의 이익은 같은 조 9의2호다: 약정에 의한 이자지급일,
+  약정이 없거나 그 전에 지급하면 지급일. -/
   | interest (d) (hi : w.item = .interest ∨ w.item = .interestExpense) (h : w.dueDate = some d) : Ref w d
+  /-- [법리 interestOffset, 2005두50 s32] 소득세법 시행령 제45조 9의2호(비영업대금의 이익)를 이자를 대금으로 대체해 정산하기로 한 경우에
+  쓴 것이다. 그 정산일이 약정에 의한 이자지급일이고(조문의 글이 아니라 해석이다), 이자지급일의 약정이 없는 것으로 보아도 대체하는 날이 이자지급일이므로 어느 쪽이든 정산일이다.
+  법인에는 `interest`와 같은 조문(1998년 이전은 구 시행규칙 제14조의4②)으로 적용된다. -/
+  | interestSettled (d) (hi : w.item = .interest) (ho : w.interestOffset = true) (h : w.offsetOn = some d) : Ref w d
   /-- 시행령 제70조①2호 단서: 지급이자를 결산에서 경과기간분으로 손금 계상하면 그 사업연도. -/
   | interestAccrued (d) (hi : w.item = .interestExpense) (h : w.booked = some d) (hv : FyFrom w 19990101) : Ref w d
   /-- 시행령 제70조② → 소득세법 시행령 제46조: 잉여금처분 배당은 처분결의일. -/
@@ -365,9 +395,11 @@ inductive Ref (w : World) : Date → Prop
   /-- 작업진행률을 계산할 수 없으면 인도일. 구 시행령 제36조①7호 단서(대통령령 제15192호, 1997)부터다. -/
   | progressDelivered (d) (hi : w.item = .progress) (h : w.completed = some d) (hu : w.progressUnknown)
       (hv : FyFrom w 19970101) : Ref w d
-  /-- [법리 extinctLoss] 법률상 소멸한 채권의 대손은 소멸한 사업연도의 손금. 몰수로 잃은 자산도 구법 제17조①의
-  "손금이 확정된 날"로 같이 다룬다. -/
+  /-- [법리 extinctLoss] 법률상 소멸한 채권의 대손은 소멸한 사업연도의 손금. -/
   | lossExtinct (d) (hi : w.item = .lossExtinct) (h : w.extinct = some d) : Ref w d
+  /-- 구법 제17조①(손금이 확정된 날)과 [법리 forfeiture, 80도620]: 압수돼 있던 물건에 몰수판결이 확정되면 그와 동시에 국고에
+  귀속되므로, 물건을 잃은 손실은 그날 확정된다. 그 가액이 손금이 되는지(벌과금인지)는 말하지 않는다. -/
+  | lossForfeited (d) (hi : w.item = .lossForfeited) (h : w.forfeitedOn = some d) : Ref w d
   /-- [법리 writeOffLoss] 소멸하지 않은 채권의 대손은 대손처리한 사업연도의 손금. -/
   | lossClaim (d) (hi : w.item = .lossClaim) (h : w.writtenOff = some d) (hu : w.uncollectible) : Ref w d
   /-- 법 제40조① 권리의무확정주의: 지급의무가 생긴 날. -/
@@ -418,20 +450,23 @@ inductive InRule (w : World) : Prop
   /-- 시행령 제71조① 단서(대통령령 제17457호, 2002 사업연도부터): 임대료 지급기간이 1년을 넘으면 이미 경과한 기간에 대응하는
   임대료 상당액이 그 사업연도의 익금이다. [법리 deferredRent, 2008두18939] 임차인이 신축한 건물을 만료 때 무상으로 이전받기로 했으면
   만료 시의 건물 시가(시행령 제72조, 취득 당시의 시가)가 후불 임대료이고 그 가운데 그 사업연도에 대응하는 부분을 익금에 넣는다.
+  "대응하는 부분"을 현재가치로 할인하지 않고 기간의 비율로 안분한다는 것은 2022. 1. 27. 선고된 세 판결에만 있다.
   법인세법에서 현재가치 평가는 이를 인정하는 규정이 따로 있어야 하므로(같은 날 선고된 2017두52719 s21, 2017두51983 s29, 2018두39027 s23)
   현재가치로 할인한 금액을 안분한 것은 들지 않는다. 신축가액을 안분한 것도 들지 않는다(2008두18939). -/
   | deferredRent (hi : w.item = .lease) (hg : w.groundLease = true) (ht : w.rentTermOverYear = true)
       (hr : w.rentIncluded = some .endValueProrated) (hv : ∃ n, w.yName = some n ∧ 2002 ≤ n) : InRule w
   /-- 시행령 제68조①3호("양도로 인한 익금 및 손금"의 귀속은 같다)와 [법리 realEstateCost, 2010두17847 s9]: 상품으로 판 부동산의
-  매입가액은 확정되었으면 대금을 실제로 치르지 않았어도 그 양도금액이 익금으로 귀속되는 사업연도의 손금이다. -/
+  매입가액은 확정되었으면 대금을 실제로 치르지 않았어도 그 양도금액이 익금으로 귀속되는 사업연도의 손금이다.
+  "특별한 사정이 없는 한"이라는 예외는 `specialReason`으로 드러낸다. -/
   | realEstateCost (hc : w.saleCost = some .realEstatePrice) (hr : w.saleRevenueIn = some true)
-      (hp : ∃ p, w.priceFixed = some p) : InRule w
+      (hp : ∃ p, w.priceFixed = some p) (hx : ¬ w.specialReason) : InRule w
   /-- [법리 retainedReversal, 2017두169 s24] 기업회계의 부채를 손금불산입(유보)했다가 사업양도로 그 부채가 없어지면
   그 사업연도에 손금산입하면서 부(-)의 유보로 조정한다. -/
   | retainedReversal (hr : w.retainedLiability = true) (hg : w.goneByTransfer = true) : InRule w
   /-- 구 시행령 제38조②6호(사채할인발행차금은 사채발행기간 안의 매 사업연도에 균등액을 상각하여야 한다). 1994. 12. 31. 대통령령
   제14468호가 이 호를 없앴고 1995. 1. 1. 이후 개시하는 사업연도분부터 적용하므로(부칙 제2조) 1989~1994 사업연도로 한정한다.
-  조문은 앞 사업연도에 더 많이 손금산입한 것이 있는 경우를 따로 정하지 않는다. -/
+  조문은 앞 사업연도에 더 많이 손금산입한 것이 있는 경우를 따로 정하지 않는다. [법리 bondCatchUp, 2003두278 s11·s12] 제척기간이 지나
+  그것을 바로잡지 못하는 때에도 그 뒤 사업연도에는 법령에 따른 상각액을 손금에 넣는다. -/
   | bondDiscount (hb : w.bondDiscountIn = true) (hv : NameIn w 1989 1994) : InRule w
   /-- 법 제42조①(1999~)과 [법리 markdownIgnored, 2007두19683 s8, 2013두25344]: 기업회계기준에 따른 현재가치 평가로 부채의 장부가액을
   줄였어도 법인세에서는 평가 전 가액이 장부가액이다. 그 부채를 평가 전 장부가액보다 적게 갚고 정산하면 그 차액에 해당하는 남은 평가차액은
@@ -441,17 +476,19 @@ inductive InRule (w : World) : Prop
       (hr : w.repaidOn = some d) (hv : 19990101 ≤ d) : InRule w
   /-- 시행령 제70조②와 소득세법 시행령 제46조(잉여금처분 배당은 처분결의일), [법리 spcDividend, 2012두16299 s16]: 유동화전문회사가
   유동화증권을 모두 상환한 뒤 배당금을 지급하도록 정관 등에 정했어도 수입시기는 처분결의일이다.
-  예외(대손금으로 처리할 수 없는 납세자 등 특별한 사정)에 들지 않도록 받는 자를 법인으로 한정한다. 시행령 제70조② 단서
+  예외 가운데 이름이 적힌 것(대손금으로 처리할 수 없는 납세자)은 받는 자를 법인으로 한정해 빼고, 나머지 "등의 특별한 사정"은
+  `specialReason`으로 드러낸다. 시행령 제70조② 단서
   (대통령령 제19328호, 2006. 2. 9.)가 생기기 전에 개시한 사업연도에만 쓴다. -/
   | spcDividend (d) (hi : w.item = .dividend) (hs : w.spcPayer = true) (hp : w.payReserved = true)
       (hc : w.corpReceiver = true) (h : w.resolved = some d) (hy : InYear w d)
-      (hv : FyFrom w 19990101) (hu : FyBefore w 20060101) : InRule w
+      (hv : FyFrom w 19990101) (hu : FyBefore w 20060101) (hx : ¬ w.specialReason) : InRule w
 
 /-- [법리 rescission, 2012두10611 s13·s14, 2016두60201 s8·s9] 해제권의 행사나 부득이한 사유로 계약이 해제되면 원칙적으로 당초 사업연도의
-소득에서 빠진다. 예외는 둘이다. (1) 해제일이 속하는 사업연도에서 조정하도록 따로 정한 경우: 작업진행률 손익은 시행령 제69조③이
-2012. 1. 1. 이후 개시하는 사업연도 분의 과세에 적용된다. (2) 경상적·반복적 상품판매계약의 해제를 기업회계의 기준이나 관행에 따라
-해제일 사업연도에서 차감해 신고해 온 경우. 아파트 등의 분양계약에는 (2)의 기준이나 관행이 있다고 볼 수 없다(2017두38119, 2016두60201 s33).
-작업진행률 조항이 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분에만 적용된다는 것도 두 판결이 같다. -/
+소득에서 빠진다. 예외는 둘이다. (1) 해제일이 속하는 사업연도에서 조정하도록 따로 정한 경우: 작업진행률 손익은 시행령 제69조③이 그렇게
+정하지만, [법리 cancelYearScope, 2017두38119] 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분의 과세에만 적용된다.
+(2) 경상적·반복적 상품판매계약의 해제를 기업회계의 기준이나 관행에 따라 해제일 사업연도에서 차감해 신고해 온 경우.
+[법리 presaleNoPractice, 2017두38119, 2016두60201 s33] 아파트 등의 분양계약에는 (2)의 기준이나 관행이 있다고 볼 수 없다.
+판결이 "등의 특별한 사정"이라고 남긴 나머지는 `OutRule.rescinded`에서 `specialReason`으로 드러낸다. -/
 def Rescinded (w : World) : Prop :=
   (∃ d, w.cancelled = some d) ∧ (w.cancelGround = some .breach ∨ w.cancelGround = some .unavoidable) ∧
     (w.item ≠ .progress ∨ FyBefore w 20120101) ∧
@@ -459,7 +496,11 @@ def Rescinded (w : World) : Prop :=
 
 /-- 이 사업연도에 속하지 않는다고 보는 규칙. -/
 inductive OutRule (w : World) : Prop
-  | rescinded (h : Rescinded w) : OutRule w
+  | rescinded (h : Rescinded w) (hx : ¬ w.specialReason) : OutRule w
+  /-- [법리 priceCut, 2011두18120 s21, 2011두1245 s31] 사업상 정당한 사유로 대금을 감액하면 특별한 사정이 없는 한 그 감액분은 대금에 대한
+  권리가 확정된 사업연도의 소득에 넣을 수 없다. 작업진행률로 계상하는 것은 시행령 제69조③이 따로 있어 들지 않는다. -/
+  | priceCut (d) (hi : w.item = .service) (h : w.cancelled = some d) (hj : w.priceCutJustified) (hx : ¬ w.specialReason) :
+      OutRule w
   /-- 시행령 제68조①1호("판매로 인한 익금 및 손금"은 인도한 날)와 [법리 matchedCommission, 89누5744 s10, 2008두12320 s26]: 판매에 대응하는
   비용인 판매수수료는 그 판매가 아직 매출로 잡히지 않은 사업연도의 손금이 아니다. -/
   | saleNotRecognized (hc : w.saleCost = some .commission) (hr : w.saleRevenueIn = some false) : OutRule w
@@ -468,17 +509,20 @@ inductive OutRule (w : World) : Prop
   1975 사업연도부터로 한정한다. -/
   | installmentNotDue (hc : w.saleCost = some .commission) (hn : w.installmentNotDue = true) (hv : NameIn w 1975 1994) :
       OutRule w
-  /-- [법리 notSupplied, 2007두1439 s17] 상품을 사려고 선급금을 주었으나 상품을 공급받지 못했으면 그 상품의 판매 수익이 없고
-  이에 대응하는 매입가액도 생기지 않는다. -/
-  | notSupplied (h : w.notSupplied = true) : OutRule w
+  /-- 시행령 제19조 1호(손비는 "판매한 상품"의 매입가액)와 제68조①1호(판매로 인한 손금은 그 상품을 인도한 날): 상품을 사려고
+  선급금을 주었더라도 그 상품을 공급받지 못했으면 대응하는 수익이 없어 매입가액이 손금이 되지 않는다([법리 advanceNotCost, 2007두1439 s17]).
+  선급금 채권의 대손은 말하지 않는다. -/
+  | notSupplied (hc : w.saleCost = some .goodsAdvance) (h : w.notSupplied = true) : OutRule w
   /-- 구법 제17조②과 구 시행규칙 제14조 1호(1975. 3. 3.~1987. 12. 30.의 문언): 인도하지 않은 제품은 대금의 일부를 받고 "당해 물품"을 보관하고 있는 때에만
-  인도할 수 있는 상태다. 아직 어느 제품인지 특정되지 않았으면 당해 물품을 보관한다고 할 수 없다. 1987. 12. 31. 개정으로
+  인도할 수 있는 상태다. [법리 unspecifiedStock, 81누347 s13] 아직 어느 제품인지 특정되지 않았으면 당해 물품을 보관한다고 할 수 없다. 1987. 12. 31. 개정으로
   "그에 상당한 물품"이 되었으므로 그 전에 끝난 사업연도에만 쓴다. -/
   | notReady (hi : w.item = .goods) (hs : w.endStock = true) (hu : w.unspecified = true)
       (hv : ∃ s, w.yStart = some s ∧ 19750303 ≤ s) (he : ∃ e, w.yEnd = some e ∧ e < 19871231) : OutRule w
   /-- 구법 제17조①과 [법리 priorError, 83누11 s12, 90누943 s10, 2003두6870 s12·s13]: 앞 사업연도에 잘못 계상한 것(과대 계상한 익금,
-  가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다. -/
-  | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) : OutRule w
+  가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다.
+  기업회계를 우선하게 된 1995 사업연도부터는 [법리 gaapPriorError] 구 시행령 제37조의2①5호가 전기오류수정손익을 기업회계 우선에서 뺀다. 이 호는
+  1996 사업연도부터 적용되므로(2005두50 s14) 1995 사업연도는 뺀다. 기수로만 적힌 사업연도가 1995년인지는 가려내지 못한다(한계). -/
+  | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) (hg : n ≠ 1995) : OutRule w
   /-- [법리 mergerSwap, 2008두2330 s13~s15] 합병으로 합병구주가 합병신주로 바뀐 때 신주의 시가가 구주의 취득가액에 못 미쳐도
   그 차액은 평가차손일 뿐 손금이 아니다. 근거가 전부 개정 전 구 법인세법에 손금산입 규정이 없다는 것도 들므로 1998. 12. 31.까지의 합병에만 쓴다. -/
   | mergerSwap (d c k p) (hm : w.mergerSwapOn = some d) (hv : d < 19990101) (hc : w.swapOldCost = some c) (hk : w.swapShares = some k)
@@ -488,7 +532,8 @@ inductive OutRule (w : World) : Prop
   | amountLater (d) (hi : w.item = .cost) (h : w.bonusFixedOn = some d) (he : ∃ e, w.yEnd = some e ∧ e < d) : OutRule w
   /-- [법리 exercisableYear, 73누113, 91누1684 s11] 익금은 법률상 권리를 행사할 수 있게 된 사업연도에 속한다. 장래의 조건에 달린 대금은
   조건이 이루어지지 않은 사업연도의 익금이 아니다(민법 제147조①). -/
-  | conditionPending (hi : w.item = .asset ∨ w.item = .claim) (h : w.conditionMet = some false) : OutRule w
+  | conditionPending (hi : w.item = .asset ∨ w.item = .claim) (hc : w.contingent = true) (h : w.conditionMet = some false) :
+      OutRule w
 
 /-- 넓힌 규칙에서 이 사업연도에 속한다. -/
 def Inside (w : World) : Prop := Attributed w ∨ InRule w
@@ -508,10 +553,18 @@ theorem upheldX_of_upheld {w : World} (h : Upheld w) : UpheldX w :=
 theorem struckX_of_struck {w : World} (h : Struck w) : StruckX w :=
   h.imp (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩) (fun ⟨a, b⟩ => ⟨a, Or.inl b⟩)
 
-/-- 구법 제9조①(현행 제14조①): 소득은 익금 총액에서 손금 총액을 뺀 금액이다. 다른 사업연도의 것을 익금과 손금에 같은 금액씩 잘못 넣었으면
-둘을 모두 빼도 그 사업연도의 소득이 같다. 과세처분은 정당한 세액을 넘을 때 위법하다([법리 properTax, 2015두56120]). -/
-def BaseUnaffected (w : World) : Prop :=
-  ∃ a b, w.wrongYearIncome = some a ∧ w.wrongYearCost = some b ∧
-    ∀ income cost : Int, (income - a) - (cost - b) = income - cost
+/-- 처분이 앞 사업연도의 부외부채를 이 사업연도의 익금과 손금에 함께 잘못 넣었어도 그 잘못 때문에 처분이 위법해지지는 않는다.
+[법리 properTax, 95누5400] 과세처분의 적법 여부는 정당한 세액을 초과하는지에 따라 판단한다. 소득은 익금 총액에서 손금 총액을 뺀
+금액이므로(구법 제9조①, 현행 제14조①), 잘못 넣은 것을 모두 뺀 소득보다 처분이 잡은 소득(`income - cost`)이 크지 않으면 이 잘못으로
+정당한 세액을 넘지 않는다. 처분의 다른 부분은 말하지 않는다. -/
+def LawfulDespiteError (w : World) : Prop :=
+  ∃ a b, w.priorDebtIncome = some a ∧ w.priorDebtCost = some b ∧
+    ∀ income cost : Int, income - cost ≤ (income - a) - (cost - b)
+
+/- 반례: 손금보다 익금에 더 넣었으면 이 규칙으로 적법하다고 하지 않는다. -/
+example : ¬ LawfulDespiteError { World.base with priorDebtIncome := some 2, priorDebtCost := some 1 } := by
+  rintro ⟨a, b, ha, hb, h⟩
+  cases ha; cases hb
+  have := h 0 0; omega
 
 end VJK.CIT.Timing

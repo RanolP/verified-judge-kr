@@ -123,7 +123,8 @@
      "name": "a1",
      "src": "s13",
      "quote": "피고인이 이 사건 퇴직금의 지급의무의 존부에 관하여 다툴 만한 근거가 있다고 볼 수 있고",
-     "prop": "w.disputable"
+     "prop": "w.disputable",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -131,10 +132,13 @@
     "dispute_ground"
    ],
    "status": "proved",
-   "proof": "exact exempt_of_noIntent w ha.a1",
+   "proof": "exact exempt_of_noIntent w (Or.inl ha.a1)",
    "model": "disputable := True",
    "note": "결론은 '다툴 만한 근거가 있다'는 법원의 판단(a1) 하나와 2007도1539 법리(NoIntent)에서 나온다. 그 근거가 된 사정(중간정산 퇴직금을 이의 없이 수령·독촉한 점, 다른 근로자들도 이의가 없었던 점, 6개월 촉탁 근로기간이 종전 근로관계와 단절된 것으로 볼 여지)은 World 어휘로 옮길 수 없다. 인정사실로 옮긴 것은 없다: 퇴직일 2008. 9. 14.과 피고인이 사용자라는 점은 공소사실 요지(s9)에만 있고, 인정사실(s10~s11)은 촉탁 계약기간과 민사판결의 내용만 적는다. 피고인의 지위는 '피고인이 경영하는'이라고만 적혀 사업주인지 법인 대표자인지 알 수 없다. 적용 법조는 참조조문에 근로기준법 제36조와 퇴직급여법 제9조가 함께 적혀 있고 본문은 근로기준법 제36조 위반죄의 고의라고만 하여 charge로 옮기지 않았다. 민사판결로 지급의무가 확정되었다는 구절(s13)은 민사판결의 내용이지 이 법원의 owed 판단이 아니어서 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

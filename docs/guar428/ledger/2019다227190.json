@@ -262,7 +262,11 @@
     "guarantor_plan_cap"
    ],
    "goal": "GuarantorPlanCapped w",
-   "proof": "exact ⟨20150122, 20161229, hf.f1, hf.f2, by decide⟩"
+   "proof": "exact ⟨20150122, 20161229, hf.f1, hf.f2, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s37·s38이 판단한 것은 보증인의 변제액을 남은 주채무를 한도로 따져야 한다는 것까지이고, 실제 액은 환송 뒤에 심리하도록 했다."
+   }
   }
  ]
 }

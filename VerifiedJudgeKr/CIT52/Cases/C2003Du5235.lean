@@ -38,9 +38,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "김영준이 원고 회사의 대표자이고" -/
   f5 : Tie.officerOrEmployee ∈ w.tiesFromTaxpayer
   /-- [s9] 원문: "이자는 회계연도 중 회사가 부담한 지급이자의 이율이 당좌대월 이자율보다 높은 것이 있을 때는 그 이율로 하고" -/
-  f6 : ∀ h, w.higherBorrowingRate = some h → w.price = h
+  f6 : ∀ h, w.higherBorrowingRate = some h → w.overdraftRate ≤ h → w.price = h
   /-- [s9] 원문: "당좌대월 이자율보다 낮은 경우에는 당좌대월 이자율로 하며" -/
-  f7 : w.higherBorrowingRate = none → w.price = w.overdraftRate
+  f7 : (w.higherBorrowingRate = none ∨ ∃ h, w.higherBorrowingRate = some h ∧ h < w.overdraftRate) → w.price = w.overdraftRate
   /-- [s9] 원문: "변제기의 정함이 없이" -/
   f8 : w.fixedTerm = false
 
@@ -59,14 +59,16 @@ theorem partial_holding (w : World) (hf : Findings w) : Related w ∧ ∀ r, Mar
   | weighted2007 r _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3
   | fallback2007 _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3
   | higher =>
-    have := hf.f6 _ ‹w.higherBorrowingRate = some _›
+    have := hf.f6 _ ‹w.higherBorrowingRate = some _› ‹w.overdraftRate ≤ _›
     omega
   | overdraft _ _ _ hc =>
-    rcases hc with hn | ho | hh
-    · have := hf.f7 hn
+    rcases hc with hn | ho | hh | ⟨h, he, hl⟩
+    · have := hf.f7 (Or.inl hn)
       omega
     · exact ho.2.2.2.2
     · simp [Housing2004On, decreeHas, hd] at hh
+    · have := hf.f7 (Or.inr ⟨h, he, hl⟩)
+      omega
 
 #assert_no_extra_axioms partial_holding
 

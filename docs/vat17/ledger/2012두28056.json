@@ -184,23 +184,30 @@
      "src": "s12",
      "quote": "면세재화인 토지를 재고자산으로 취득하여 공급하는",
      "prop": "w.landIsStock = some true"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "원고가 아파트 신축·분양사업을 위한 토지를 취득하면서",
-     "prop": "w.landAcquisitionCost = some true"
     }
    ],
    "model": "supplyYear := some 2006\nlandIsStock := some true\nlandAcquisitionCost := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : ExemptUse w := Or.inr ⟨hf.f2, hf.f3⟩\nsimp [Barred, h]",
+   "proof": "have h : ExemptUse w := Or.inr ⟨hf.f2, ha.a1⟩\nsimp [Barred, h]",
    "same_case_doctrine": [
     "stock_land"
    ],
    "doctrines_used": [
     "stock_land"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "토지를 취득하면서 지출한 부대비용인 위 2,327,930,000원",
+     "prop": "w.landAcquisitionCost = some true",
+     "note": "금융자문수수료, 법무사 수수료, 지구단위계획수립용역비를 토지의 취득부대비용으로 본 것은 이 법원의 평가다. 상고이유 제1점이 이 금액의 불공제를 다투었다.",
+     "disputed": true
+    }
    ]
   }
  ]

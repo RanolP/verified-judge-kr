@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s10] 원문: "원심의 사실인정 및 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: knowhow_secret, territorial_patent
+**미증명** (other): 이 판결의 법리(미국법인의 국내 미등록 특허권 대가는 한·미 조세조약상 국내원천소득이 될 수 없다)는 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 2005두8641 판결을 들어 변경했다. 변경된 법리로는 특허기술이 국내 제조·판매에 사실상 쓰인 대가인지에 따라 결론이 달라지는데 그 점의 독립한 인정사실이 없다. s10에 "특허기술을 대한민국에서 사용한 대가로 지급된 것은 아니고"라는 구절이 있으나 다툰 결론 그 자체이고, 미국 내 특허실시권의 침해라는 속지주의 이유와 묶여 있으며, 같은 문장은 원고가 제품의 제조과정에서 그 기술을 썼다고 적는다. (나)목 노하우 주장을 배척한 부분(s9, s10)은 바뀌지 않았지만 그것만으로는 이 쟁점의 결론이 서지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -40,14 +40,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "공개된 이 사건 특허기술" -/
   a1 : ¬ w.secretInfo
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
-  apply not_taxable_of_source
-  rcases hf.f5 with h | h
-  · simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, h, hf.f2, hf.f3]
-  · simp [Source, hf.f4, RoyaltySource, RoyaltyObject, h, ha.a1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

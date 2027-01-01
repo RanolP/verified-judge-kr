@@ -123,7 +123,10 @@
    "note": "1988년 양도분이라 재촌 요건이 없고(양도일로 ResidenceOff), 시행령의 제외 사유도 아직 없다(not_excluded_of_before_1990). 등기일(1980. 12. 22.)이 아니라 사실상 취득한 때부터 경작 기간을 센다(법리 actual_acquisition). 농지세 과세대상은 경작 사실에서 법리 farm_taxable로 끌어냈다.",
    "same_case_doctrine": [
     "actual_acquisition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

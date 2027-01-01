@@ -111,12 +111,16 @@
    "doctrines_used": [
     "deferred_interest"
    ],
-   "goal": "Deductible w",
-   "proof": "exact .deferredInterest hf.f1 hf.f2\n",
+   "goal": "w.specialCircumstance ≠ some true → Deductible w",
+   "proof": "intro hs\nexact .deferredInterest hf.f1 hf.f2 hs\n",
    "model": "deferredPaymentInterest := true\npaid := some true",
    "same_case_doctrine": [
     "deferred_interest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "특별한 제한규정(s9)은 주장도 판단도 없고, 법원은 취득원가라고 본 원심만 깨뜨렸다(s10)."
+   }
   }
  ]
 }

@@ -32,10 +32,13 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "지방세 등의 세율을 기재하지는 아니하였으나" -/
   f2 : .rate ∈ w.missing
   /-- [s18] 원문: "피고가 이 사건 제1 부과처분 이전에 보낸 과세예고통지서에 과세표준과 세율, 세액 등이 기재되어 있어" -/
-  f3 : (⟨.preNotice, [.base, .rate, .amount]⟩ : Doc) ∈ w.priorDocs
+  f3 : .priorDoc .preNotice [.base, .rate, .amount] ∈ w.cureFacts
 
-theorem holding (w : World) (hf : Findings w) : PriorCured w .rate := by
-  exact ⟨_, hf.f3, Or.inl rfl, by simp⟩
+theorem holding (w : World) (hf : Findings w) : (∀ i, Lacks w i → i = .rate) → ¬ Unlawful w := by
+  rintro h ⟨i, _, hl, hn⟩
+  have hi := h i hl
+  subst hi
+  exact hn ⟨_, hf.f3, Or.inl rfl, by simp⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +47,7 @@ def model : World :=
   { World.base with
     tax := some .local
     missing := [.rate]
-    priorDocs := [(⟨.preNotice, [.base, .rate, .amount]⟩ : Doc)] }
+    cureFacts := [.priorDoc .preNotice [.base, .rate, .amount]] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

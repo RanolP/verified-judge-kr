@@ -287,21 +287,27 @@
     {
      "name": "f2",
      "src": "s16",
-     "quote": "2014. 4. 무렵부터",
-     "prop": "w.actDate = some 20140401",
-     "note": "\"무렵\"이 붙은 달. 월 첫날로 적고 2016. 9. 23. 전이라는 점만 쓴다."
-    },
-    {
-     "name": "f3",
-     "src": "s16",
      "quote": "매장의 재생장치를 통해 배경음악으로 재생하였다",
      "prop": "w.playedMusicInStore"
     },
     {
+     "name": "f3",
+     "src": "s43",
+     "quote": "소외 회사가 매장음악서비스를 위해 서버에 저장하고 암호화 등의 조치를 한 대상 음원파일",
+     "prop": "w.savedForStoreMusicService"
+    },
+    {
      "name": "f4",
-     "src": "s41",
-     "quote": "공연권에 대한 이용허락을 받지는 않았다",
-     "prop": "¬ w.holderLicense"
+     "src": "s15",
+     "quote": "이를 △△△ 매장의 재생장치에서만 재생될 수 있도록 암호화 등의 조치를 통해 다른 형식으로 변경",
+     "prop": "w.encryptedForStoreDevices"
+    },
+    {
+     "name": "f5",
+     "src": "m1",
+     "quote": "구 저작권법(2016. 3. 22. 법률 제14083호로 개정되기 전의 것) 제2조 제5호, 제29조 제2항",
+     "prop": "w.forSaleRecordClause",
+     "note": "적용 조문이 문언을 바꾼 제14083호 전의 것이다."
     }
    ],
    "assessments": [
@@ -310,34 +316,39 @@
      "src": "s12",
      "quote": "원고가 신탁관리하는 음악저작물",
      "prop": "w.workUndisputed",
-     "note": "음악저작물의 저작물성은 다투어지지 않았다."
+     "note": "음악저작물의 저작물성은 다투어지지 않았다.",
+     "disputed": false
     },
     {
      "name": "a2",
-     "src": "s44",
-     "quote": "시중에 판매할 목적이 아니라 매장 배경음악으로 재생하여 공연하려는 자에게 웹캐스팅 방식으로 제공할 목적",
-     "prop": "w.fixedOnlyForStoreService",
-     "note": "고정 목적에 관한 이 법원의 판단. 암호화 등의 조치 사실([s14]·[s15] 참조)만으로는 고정 목적이 정해지지 않아 판단 전제로 받는다."
+     "src": "s41",
+     "quote": "공연권에 대한 이용허락을 받지는 않았다",
+     "prop": "¬ w.holderLicense",
+     "disputed": false,
+     "note": "구절은 음원을 준 서비스 업체가 공연 허락을 받지 않았다는 말이다. 매장 운영자가 직접 허락을 받았다는 주장은 없고 다툼은 제29조 제2항뿐이어서, 허락이 없다는 것을 다툼 없는 판단으로 받는다."
     }
    ],
-   "model": "actDate := some 20140401\nmanagedByClaimant := True\nfixedOnlyForStoreService := True\nplayedMusicInStore := True\nholderLicense := False\nworkUndisputed := True",
+   "model": "managedByClaimant := True\nplayedMusicInStore := True\nsavedForStoreMusicService := True\nencryptedForStoreDevices := True\nforSaleRecordClause := True\nworkUndisputed := True\nholderLicense := False",
    "status": "proved",
    "goal": "Infringes w .performance ∧ RecordExemptionInapplicable w",
-   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f3, .noLicense hf.f4⟩, .storeService 20140401 ha.a2 hf.f2 (by decide)⟩",
+   "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f1, .storeMusic hf.f2, .noLicense ha.a2⟩, .storeService hf.f3 hf.f4 hf.f5⟩",
    "doctrines_used": [
     "record_for_sale_meaning"
    ],
    "note": "제29조 제2항의 공연권 제한이 배척되는 것까지 보인다. 시중 판매 음원의 복제물이어도 고정 목적을 기준으로 한다(s36). 피고 본인의 책임 귀속은 다루지 않는다.",
-   "same_case_doctrine": [
-    "record_for_sale_meaning"
-   ],
    "act": {
     "acts": [
      "performance"
     ],
     "src": "s45",
     "quote": "원고의 공연권을 침해하는 행위"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "record_for_sale_meaning"
+   ]
   }
  ]
 }

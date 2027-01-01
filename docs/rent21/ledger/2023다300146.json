@@ -182,17 +182,20 @@
     }
    ],
    "assessments": [],
-   "goal": "HomelessTrack w",
+   "goal": "w.conversionPurpose = some true → Eligible w",
    "doctrines_used": [
     "entry_standard"
    ],
    "status": "proved",
-   "proof": "refine ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩\nexact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)",
+   "proof": "intro hp\nrefine ⟨hf.f2, Or.inr ⟨fun _ => hp, Or.inl ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩⟩⟩\nexact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)",
    "model": "basis := some .pending2021\npublicBuilt := some true\nroute := some .firstCome\nresided := some true\nentryStandard := some .tenantOnly\ntenantOwnsAtConv := some false",
-   "note": "원심 인정사실이고 대법원이 원심 판단을 수긍했다(s20). 다툰 점은 적용 법과 주택소유기준의 뜻이며, 전제로는 계약 내용과 본인의 소유 여부만 받았다. 임대 후 분양전환을 할 목적으로 건설했다는 구절이 없어 Eligible 대신 무주택 임차인 경로의 자격(약한 목표)을 증명했다.",
+   "note": "원심 인정사실이고 대법원이 원심 판단을 수긍했다(s20). 다툰 점은 적용 법과 주택소유기준의 뜻이며, 전제로는 계약 내용과 본인의 소유 여부만 받았다. 제50조의3 제1항의 \"임대 후 분양전환을 할 목적으로 건설한\"이라는 요건을 말하는 구절이 없어 가정으로 드러냈다. 결론 문장은 조건 없이 대상자라고 하므로 약한 목표다.",
    "same_case_doctrine": [
     "entry_standard"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2023다300146-2",
@@ -220,7 +223,19 @@
    "proof": "simp [Governs, basisLaw, hf.f1]",
    "model": "basis := some .pending2021",
    "note": "적용 법이 다툰 점이라 basis(.cited)는 쓰지 않았다. 분양전환이 이루어지지 않았다는 사실에 규칙(부칙 제6조)을 적용했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공공주택 특별법",
+      "article": "법률 제17734호 부칙 제6조 제1항",
+      "quote": "제50조의3, 제57조의3 및 제60조의 개정규정은 분양전환이 완료되지 아니한 법률 제13499호 임대주택법 전부개정법률 부칙 제6조제2항에 따라 공공건설임대주택으로 보는 주택에 대해서도 적용한다",
+      "file": "kr/공공주택특별법/법률.md",
+      "promulgation": "17734"
+     }
+    ]
+   }
   }
  ]
 }

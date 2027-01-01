@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s11] 원문: "이러한 형태의 보험은 피보험자의 교통사고로 인한 손해배상금의 전액보상을 요건으로 하는 특례법 제4조 제1, 2항에서 의미하는 보험 등에 해당한다고 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: policy_by_driver, policy_full
+이 판결이 스스로 세운 법리로 증명함: policy_full
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.charge = .injury
 
 theorem holding (w : World) (hf : Findings w) : ¬ Insured w := by
-  intro ⟨p, hp, hl, _⟩
+  intro ⟨p, hp, hl, _, _⟩
   rw [hf.f1] at hp
   simp at hp
   subst hp

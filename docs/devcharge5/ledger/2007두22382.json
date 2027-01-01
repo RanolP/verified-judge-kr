@@ -658,7 +658,8 @@
      "src": "s12",
      "quote": "그 매입가액은 정상적인 거래가격이라고 객관적으로 인정되므로",
      "prop": "w.normalPrice",
-     "note": "원심 판단. 대법원에서 다툰 점은 계약만 먼저 한 것이 \"매입한 경우\"인지이고, 정상적인 거래가격인지는 그와 다른 요건이다."
+     "note": "원심 판단. 대법원에서 다툰 점은 계약만 먼저 한 것이 \"매입한 경우\"인지이고, 정상적인 거래가격인지는 그와 다른 요건이다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -671,7 +672,10 @@
     "contract_before"
    ],
    "goal": "ActualPriceBase w",
-   "proof": "refine ⟨hf.f4, ?_⟩\nsimp only [hf.f3]\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl ⟨Or.inr ⟨hf.f1, Or.inl hf.f2⟩, hf.f5⟩, ha.a1⟩)))"
+   "proof": "refine ⟨hf.f4, ?_⟩\nsimp only [hf.f3]\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl ⟨Or.inr ⟨hf.f1, Or.inl hf.f2⟩, hf.f5⟩, ha.a1⟩)))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

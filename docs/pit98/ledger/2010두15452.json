@@ -215,18 +215,39 @@
      "name": "f4",
      "src": "s23",
      "quote": "위 유보금의 수령일인 2007. 9. 7.",
-     "prop": "w.paid = some 20070907",
-     "note": "원고 1의 날이다(원고 2는 2007. 8. 24., s24). 유보금을 수령한 날이 총 보상금을 모두 수령한 날이라는 것은 s22('이 사건 유보금을 수령함으로써 총 보상금을 모두 수령한 날')에 있다."
+     "prop": "w.compensationDone = some 20070907",
+     "note": "원고 1의 날이다. 유보금을 받은 날이 총 보상금을 모두 받은 날이라는 것은 s22('이 사건 유보금을 수령함으로써 총 보상금을 모두 수령한 날')에 있다."
+    },
+    {
+     "name": "f5",
+     "src": "s24",
+     "quote": "2007. 8. 24.",
+     "prop": "w.coCompensationDone = some 20070824",
+     "note": "원고 2의 날이다(s24·s25)."
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "이 사건 건물 시가 상당의 보상금 지급이 포함된 이 사건 약정에 의하여, 공익사업의 사업시행자인 경기지방공사는 위 건물에 대한 소유권이전등기청구권가등기를 경료함과 아울러 위 건물을 철거할 수 있게 되었고",
+     "prop": "w.kind = .obstacle"
     }
    ],
    "assessments": [],
-   "goal": "At w .payment",
-   "doctrines_used": [],
+   "goal": "(¬ PaymentExcepted w → Timing w .payment 20070907) ∧ (¬ PaymentExcepted (coOwner w) → Timing (coOwner w) .payment 20070824)",
+   "doctrines_used": [
+    "obstacle_compensation"
+   ],
    "status": "proved",
-   "proof": "exact (Timing.payment 20070907 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).toAt",
-   "model": "lawBefore := some 9897\ndecreeBefore := some 21062\npaid := some 20070907",
-   "note": "처분이 전제한 양도시기를 말하는 구절이 없어 약한 목표(양도시기가 대금청산일로 정해진다)만 증명했다. 원고가 둘이고 날이 다르다. 한 세계에는 원고 1의 날(2007. 9. 7.)만 옮겼다. 원고 2의 날(2007. 8. 24.)로도 같은 증명이 된다. 유보금을 포함한 보상금이 '대금'이라는 것은 원심의 판단이고 대법원이 수긍했다(s22, s26). paid의 뜻(약정한 보상금을 모두 지급한 날)에 따라 사실로 옮겼다. 사업시행자 앞 소유권이전등기청구권가등기(s15)는 소유권이전등기가 아니어서 reg로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.compensation 20070907 hf.f6 hf.f4), fun h => .pay h (newAct_of_date (by simp [coOwner, hf.f1]) (by simp [coOwner, decreeAllows, hf.f2]) (by decide)) (.compensation 20070824 ?_ ?_)⟩\n· simpa [coOwner] using hf.f6\n· simpa [coOwner] using hf.f5",
+   "model": "lawBefore := some 9897\ndecreeBefore := some 21062\nkind := .obstacle\ncompensationDone := some 20070907\ncoCompensationDone := some 20070824",
+   "note": "두 원고의 양도시기를 모두 증명했다(종전에는 원고 1의 날만 있었다). 유보금을 포함한 보상금이 '대금'이라는 것은 이 쟁점에서 다툰 판단이라 사실(paid)로 옮기지 않고 이 판결의 법리(obstacle_compensation)로 끌어낸다. 그 법리의 독립한 근거는 찾지 못했다. 가등기(s15)는 소유권이전등기가 아니어서 reg로 옮기지 않았다.",
+   "same_case_doctrine": [
+    "obstacle_compensation"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s26은 양도시기가 유보금 수령일(원고 1은 2007. 9. 7., 원고 2는 2007. 8. 24.)이라는 원심(s22~s25)을 수긍한 것이고 목표가 두 날을 모두 말한다. 각 호나 미완성·미확정 자산에 해당한다는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

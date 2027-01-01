@@ -108,7 +108,7 @@
      "name": "f2",
      "src": "s10",
      "quote": "지급보증을 하였던 원고는",
-     "prop": "w.basis = .guarantee"
+     "prop": "w.basis = some .guarantee"
     },
     {
      "name": "f3",
@@ -126,21 +126,25 @@
      "name": "f5",
      "src": "s10",
      "quote": "그 원리금(이하 이자 부분을 ‘이 사건 지급금’이라 한다)을 지급하면서",
-     "prop": "w.paid = some true"
+     "prop": "w.paidBy = some .plaintiff"
     }
    ],
    "assessments": [],
-   "goal": "GuarantorInterestDomestic w ∧ PayerOfIncome w",
+   "goal": "GuarantorInterestDomestic w ∧ PayerOfIncome98 w",
    "doctrines_used": [
     "guarantor_interest",
-    "own_obligation"
+    "own_obligation_foreign"
    ],
    "status": "proved",
    "proof": "exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, Or.inr hf.f2⟩",
-   "model": "payerIsDomesticCorp := true\nbasis := .guarantee\nborrowerIsSeparateForeignCorp := true\nlenderIsForeign := true\npaid := some true",
+   "model": "payerIsDomesticCorp := true\nbasis := some .guarantee\nborrowerIsSeparateForeignCorp := true\nlenderIsForeign := true\npaidBy := some .plaintiff",
    "same_case_doctrine": [
     "guarantor_interest"
-   ]
+   ],
+   "note": "그 이자가 국내원천소득이고 원고가 원천징수할 지급자라는 것까지다. 결론 문장이 수긍한 \"처분이 적법하다\"는 세액까지 말하므로 약한 목표로 둔다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

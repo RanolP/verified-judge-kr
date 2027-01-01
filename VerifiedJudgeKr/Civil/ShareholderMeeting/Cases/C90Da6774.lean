@@ -36,8 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고들이 원판시 기명주식에 관하여 피고회사의 주주명부에 명의개서를 한 사실이 있다고 인정할 증거가 없으므로" -/
   f4 : w.entry = some .notListed
 
-theorem holding (w : World) (hf : Findings w) : ClaimFails w := by
-  exact ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, hf.f3, hf.f4]⟩
+theorem holding (w : World) (hf : Findings w) : w.renameRefused ∨ ClaimFails w := by
+  by_cases h : w.renameRefused
+  · exact Or.inl h
+  · exact Or.inr ⟨_, hf.f2, by simp, by simp [CapacityFails, Unregistered, RefusalExcluded, hf.f3, hf.f4, h]⟩
 
 #assert_no_extra_axioms holding
 

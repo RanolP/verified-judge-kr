@@ -151,22 +151,25 @@
     {
      "name": "f10",
      "src": "s9",
-     "prop": "w.filed = some true",
+     "prop": "∃ d, w.filedOn = some d",
      "quote": "원고가 회생채권으로 신고한 위 물품대금 채권",
-     "note": "조사기일에서 이의의 대상이 된 신고이므로 심리를 위한 관계인집회가 끝나기 전의 신고다"
+     "note": "신고했다는 것만 옮겼다(날짜는 없다)."
     }
    ],
    "assessments": [],
-   "model": "act := .drba\ncommence := some 20090116\nexamEnd := some 20090824\nobjected := some true\nroute := some .confirmSuit\ncause := some .contract\ncauseBefore := some true\ncauseOn := none\ntax := false\nfiled := some true",
+   "model": "act := .drba\ncommence := some 20090116\nexamEnd := some 20090824\nobjected := some true\nroute := some .confirmSuit\ncause := some .contract\ncauseBefore := some true\ncauseOn := none\ntax := false\nfiledOn := some 20090601",
    "status": "proved",
    "goal": "RouteBad w",
-   "proof": "refine ⟨Or.inl hf.f10, ?_, hf.f9, ?_⟩\n· simp [Rehab118, CauseBefore, hf.f6, hf.f7, hf.f8]\n· rintro ⟨_, h⟩\n  simp [hf.f1, hf.f5] at h",
+   "proof": "refine ⟨Or.inr (Or.inr (Or.inr hf.f10)), ?_, hf.f9, ?_⟩\n· simp [Rehab118, CauseBefore, hf.f6, hf.f7, hf.f8]\n· rintro ⟨_, h⟩\n  simp [hf.f1, hf.f5] at h",
    "doctrines_used": [
     "no_new_suit"
    ],
    "same_case_doctrine": [
     "no_new_suit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

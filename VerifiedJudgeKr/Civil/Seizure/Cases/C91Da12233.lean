@@ -38,11 +38,11 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고의 위 소외인에 대한 금 14,500,000원 대여금채권의 집행력 있는 공정증서정본에 기하여" -/
   f5 : w.priority = some false
 
-theorem holding (w : World) (hf : Findings w) : PartOverlap w := by
+theorem holding (w : World) (hf : Findings w) : PartOverlapBy w 6798840 := by
   have h : liveSum w w.rivals = 6798840 := by
     simp [hf.f1, liveSum, Rival.live, Rival.arrived, Rival.lapsed]
     try decide
-  refine ⟨6798840, hf.f2, by simp [hf.f5], by simp [hf.f1], hf.f4, ?_, h.symm, by decide, 14500000, hf.f3, by decide⟩
+  refine ⟨hf.f2, by simp [hf.f5], by simp [hf.f1], hf.f4, ?_, h.symm, by decide, 14500000, hf.f3, by decide⟩
   intro r hr
   rw [hf.f1] at hr
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hr

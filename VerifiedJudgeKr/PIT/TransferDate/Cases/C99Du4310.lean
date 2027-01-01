@@ -38,8 +38,10 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "비업무용 토지의 판정 유예기간 기산일" -/
   f6 : w.corpInterest = true
 
-theorem holding (w : World) (hf : Findings w) : NotYetHeld w 1991 ∧ NotYetHeld w 1992 := by
-  exact ⟨⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩, ⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → NotYetHeld w 1991 ∧ NotYetHeld w 1992 := by
+  intro hs
+  have hc : CorpAcquired w 19960509 := ⟨hf.f6, hf.f3, hf.f4, hf.f5, hs⟩
+  exact ⟨⟨19960509, hc, by decide⟩, ⟨19960509, hc, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

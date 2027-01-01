@@ -156,6 +156,18 @@
      "src": "s12",
      "quote": "이 사건 근로자들의 퇴직 후 14일 이내에",
      "prop": "w.endKind = some .retire"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "운영위원회 직원들의 임금을 계속 지급하여 온 사실",
+     "prop": "w.ownStaff = true"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.repExcluded = none"
     }
    ],
    "assessments": [
@@ -174,9 +186,9 @@
    "unproved_reason": "책임조각(Excused)에는 사용자가 모든 성의와 노력을 다했다는 판단(bestEfforts)도 있어야 한다. 판결문은 노력에 해당하는 사실(미납 입주자 176명을 상대로 한 민사소송, 관리비를 징수하지 못한 뒤에도 5개월간 임금 지급)을 인정했으나(s11), '성의와 노력을 다했다'는 판단을 말하는 구절은 없고 '적법행위를 기대할 수 없었던 불가피한 사정이 있었다'고만 했다(s12). 노력에 관한 개별 사실은 World의 어휘로 옮길 수 없고 그 사실에서 bestEfforts를 끌어내는 규칙도 없다. 불가피한 사정 판단만 전제로 옮겼다.",
    "partial": {
     "goal": "Employer w ∧ Terminated w ∧ w.impossible",
-    "proof": "refine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, ha.a1⟩\nsimp [Terminated, hf.f3]"
+    "proof": "refine ⟨Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f5], Or.inl hf.f4⟩)), ?_, ha.a1⟩\nsimp [Terminated, hf.f3]"
    },
-   "model": "role := some .corpRep\nendKind := some .retire\nimpossible := True",
+   "model": "role := some .corpRep\nendKind := some .retire\nimpossible := True\nownStaff := true",
    "note": "퇴직일, 14일 이내 미지급, 근로자성·지급의무에 관한 인정 구절은 없다. 옛 추출과 결론(unlawful)은 같다.",
    "same_case_doctrine": [
     "unavoidable"

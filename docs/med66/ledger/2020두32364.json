@@ -255,7 +255,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "ideal_concurrence"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

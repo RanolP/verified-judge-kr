@@ -154,7 +154,8 @@
      "src": "s16",
      "quote": "원고의 권리행사가 피고 소속 교도관들에 의하여 사실상 불가능 혹은 현저히 곤란하게 되었다는 이유로",
      "prop": "w.obstructed",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 수긍했다. 결론(시효 주장이 권리남용)이 아니라 그 이유가 된 요건 판단이다."
+     "note": "원심의 판단이고 대법원이 같은 문장에서 정당하다고 수긍했다. 결론(시효 주장이 권리남용)이 아니라 그 이유가 된 요건 판단이다.",
+     "disputed": true
     }
    ],
    "goal": "DefenseBarred w",
@@ -166,7 +167,10 @@
    "model": "debtor := .state\nobstructed := True",
    "same_case_doctrine": [
     "abuse_types"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

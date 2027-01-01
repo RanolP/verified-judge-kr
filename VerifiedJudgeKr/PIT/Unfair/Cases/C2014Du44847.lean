@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2014두44847-1 — 검증용(사후 검증)
 
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
-[s66] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이"
+[s66] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이 조세법규의 해석, 소급과세금지의 원칙에 관한 법리를 오해한 잘못이 없다"
 
 이 판결이 스스로 세운 법리로 증명함: net_asset_floor
 -/
@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f5 : w.income = .transfer
   /-- [s20] 원문: "4촌 부계혈족" -/
   f6 : w.kin = some (.paternal 4)
-  /-- [s60] 원문: "이 사건 회사의 순자산가액이 부수(-)이더라도 이를 0원으로 평가할 수는 없고" -/
+  /-- [s60] 원문: "이 사건 회사의 순자산가액이 부수(-)이더라도" -/
   f7 : w.negativeNetAsset = some true
 
 theorem holding (w : World) (hf : Findings w) : w.negativeNetAsset = some true ∧ w.actDate ≠ none ∧ ¬ NetAssetFloor w := by

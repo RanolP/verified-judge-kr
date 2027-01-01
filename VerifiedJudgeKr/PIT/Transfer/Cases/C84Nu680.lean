@@ -27,11 +27,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 판시 대지 2필" -/
   f1 : w.asset = some .realEstate
-  /-- [s9] 원문: "평가하여 현물출자하고" -/
+  /-- [s9] 원문: "원고는 판시 대지 2필을 66,570,000원으로 평가하여 현물출자하고 소외인들은 건축비를 86,976,000원에 평가하여 공동출자하여 연립주택의 신축 및 분양사업을 공동으로 하되" -/
   f2 : w.form = some .partnershipContribution
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

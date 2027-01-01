@@ -23,26 +23,21 @@ namespace I1
 [s17] 원문: "이 사건 위헌결정의 효력에 따라 원고의 손해배상청구권에 대해서는 민법 제166조 제1항, 제766조 제2항, 구 회계법 제32조에 따른 장기소멸시효가 적용되지 아니하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "2016. 11. 15. 이 사건 소를 제기하였다" -/
-  f1 : w.claimDate = some 20161115
-  /-- [s15] 원문: "2008. 12. 30. 망인이 영암군 민간인희생사건에서 희생된 희생자임을 확인하는 내용의 진실규명결정을 하였다" -/
-  f2 : w.truthFindingDate = some 20081230
   /-- [s17] 원문: "국가배상청구에 해당하고" -/
-  f3 : w.basis = .tort
-  /-- [s17] 원문: "국가배상청구에 해당하고" -/
-  f4 : w.debtor = .state
+  f1 : w.debtor = .state
+  /-- [s14] 원문: "1950. 10. 18.경 전남 영암군 삼호면에 출동한 해군과 경찰이 삼호면 포위 작전을 수행하던 중 솟대봉에서 산호리·용앙리 주민을 집단 사살했는데(이하 ‘영암군 민간인희생사건’이라고 한다), 망인도 그 과정에서 살해되었다" -/
+  f2 : ∃ t, w.killedOn = some t ∧ 19500101 ≤ t ∧ t ≤ 19501231
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "원고의 손해배상청구는 과거사정리법 제2조 제1항 제3호에서 말하는 민간인 집단 희생사건에서 공무원의 위법한 직무집행으로 인하여 입은 손해에 대한 국가배상청구에 해당하고" -/
-  a1 : w.pastHistory34
   /-- [s17] 원문: "이 사건 위헌결정의 효력에 따라 원고의 손해배상청구권에 대해서는" -/
-  a2 : w.unconstApplies
+  a1 : w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inr ha.a2⟩
+  obtain ⟨t, ht, h1, h2⟩ := hf.f2
+  exact ⟨Or.inr ⟨hf.f1, t, ht, Nat.le_trans (by decide) h1, Nat.le_trans h2 (by decide)⟩, Or.inr (Or.inr ha.a1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,13 +45,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExclude
 def model : World :=
   { World.base with
     debtor := .state
-    claimDate := some 20161115
-    truthFindingDate := some 20081230
-    pastHistory34 := True
+    killedOn := some 19501018
     unconstApplies := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl, ⟨19501018, rfl, by decide, by decide⟩⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

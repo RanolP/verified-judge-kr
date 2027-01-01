@@ -118,19 +118,27 @@
      "src": "s9",
      "quote": "기록에 나타난 화해내용에 비추어 새로운 계약으로 보여지지 아니한다",
      "prop": "¬ w.newContract",
-     "note": "이 법원의 판단 문장이다."
+     "note": "이 법원의 판단 문장이다.",
+     "disputed": true
     }
    ],
    "status": "proved",
    "goal": "CapitalGainsTaxInapplicable w",
    "proof": "exact ⟨19740311, hf.f1, by decide, hf.f2, ha.a1⟩",
    "doctrines_used": [
-    "accrual_law"
+    "accrual_law",
+    "interim_payment_date",
+    "later_payment_same_contract"
    ],
    "model": "interimPaidOn := some 19740311\npaidInFull := some true",
    "same_case_doctrine": [
-    "accrual_law"
-   ]
+    "accrual_law",
+    "interim_payment_date",
+    "later_payment_same_contract"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -143,14 +143,28 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "통관절차도 거치지 아니한 채 도피함으로써 수입허가는 실효되고 보세구역 장치기간의 경과로 세관당국이 매각 처분",
-     "prop": "w.actor = some .other"
+     "quote": "소외 주식회사 대흥조선과 재차 유조선 건조도급계약을 체결하고 동 회사에서 다시 수입허가를 얻어 통관을 마쳐 원고가 이를 공급받게 된 사실",
+     "prop": "w.actor = some .other",
+     "note": "지목된 공급자는 처음의 계약자 이상돈이고, 엔진을 원고에게 넘긴 사람은 대흥조선이다(다툼 없는 사실)"
     }
    ],
    "assessments": [],
    "status": "proved",
    "model": "actor := some .other",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   },
+   "doctrines_used": []
   }
  ]
 }

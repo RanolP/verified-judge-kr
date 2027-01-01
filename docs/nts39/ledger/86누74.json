@@ -105,35 +105,41 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.role = .shareholder",
      "src": "s13",
-     "quote": "형식적으로 회사주주 명부상으로만 원고들을 포함하는 아들, 딸, 사위, 외손자, 동생등의 이름을 빌어 주주명의를 등재하였을 뿐이고"
+     "quote": "형식적으로 회사주주 명부상으로만 원고들을 포함하는 아들, 딸, 사위, 외손자, 동생등의 이름을 빌어 주주명의를 등재하였을 뿐이고",
+     "prop": "w.role = .shareholder"
     },
     {
      "name": "f2",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
      "src": "s13",
-     "quote": "형식적으로 회사주주 명부상으로만 원고들을 포함하는 아들, 딸, 사위, 외손자, 동생등의 이름을 빌어 주주명의를 등재하였을 뿐이고"
-    }
-   ],
-   "assessments": [
+     "quote": "형식적으로 회사주주 명부상으로만 원고들을 포함하는 아들, 딸, 사위, 외손자, 동생등의 이름을 빌어 주주명의를 등재하였을 뿐이고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "name": "f3",
      "src": "s13",
-     "quote": "형식적으로 회사주주 명부상으로만 원고들을 포함하는 아들, 딸, 사위, 외손자, 동생등의 이름을 빌어 주주명의를 등재하였을 뿐이고, 실제로는 원고들은 주금을 납입하거나 회사운영에 관여하는등 주주로서의 권한을 행사한 사실이 없었고"
+     "quote": "소외 이복례는 자신의 단독출자로 소외 영동개발주식회사를 설립한 이래 수차에 걸쳐 증자하여 운영하여 오면서도",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "이름을 빌어 주주명의를 등재하였을 뿐이고, 실제로는 원고들은 주금을 납입하거나 회사운영에 관여하는등 주주로서의 권한을 행사한 사실이 없었고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정을 대법원이 '원심의 이러한 사실인정과 판단은 정당하고'라고 수긍했다. 주주명부 등재는 인정사실(registered)로, 이름만 빌린 명의상 주주라는 인정은 평가(nominal)로 받았다. 원고가 여럿(5인)이나 모두 같은 처지라 세계 하나로 적었다. 원고들과 이복례의 친족관계(아들, 딸, 사위, 외손자, 동생)는 원고별로 특정되지 않고 이복례가 기준 주주도 아니어서 옮기지 않았다. 지분율·성립일·납부고지일은 판결문에 없다. 모델의 bp := 0은 임의의 값이다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 원고가 여럿이나 같은 처지라 세계 하나로 적었다. 결론 문장은 원고 이덕숙에 대한 압류처분도 위법하다고 하는데, 그것은 제2차 납세의무가 없다는 데 딸린 것이라 목표에 따로 넣지 않았다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

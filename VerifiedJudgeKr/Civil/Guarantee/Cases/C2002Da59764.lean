@@ -36,8 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "당초의 공사기한인 1997. 11. 19.에 이르러 이 사건 도급계약의 내용 중 건축면적과 연면적을 다소 증가시킴과 동시에 공사기한을 1998. 5. 20.까지로 연장" -/
   f5 : w.dueExtendedTo = some 19980520
 
-theorem holding (w : World) (hf : Findings w) : ExtendedDueOutside w := by
-  exact ⟨hf.f1, hf.f2, hf.f4, 19980520, hf.f5, by rw [hf.f3]; decide⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "그 채무불이행은 제1심공동피고 회사가 최종 부도처리되어 연장된 공사기한까지 완공할 가능성이 없음이 명백해진 시점인 1998. 1. 24.에 발생한 것으로 보아야 할 것이므로" -/
+  a1 : w.defaultOn = some 19980124
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExtendedDueOutside w ∧ DefaultAfterPeriod w := by
+  exact ⟨⟨hf.f1, hf.f2, hf.f4, 19980520, hf.f5, by rw [hf.f3]; decide⟩, hf.f2, hf.f4, 19980124, ha.a1, by rw [hf.f3]; decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +53,11 @@ def model : World :=
     periodAgreed := true
     periodEnd := 19980118
     accidentInPeriod := true
-    dueExtendedTo := some 19980520 }
+    dueExtendedTo := some 19980520
+    defaultOn := some 19980124 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

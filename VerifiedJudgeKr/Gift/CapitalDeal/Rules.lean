@@ -188,8 +188,9 @@ structure World where
   valueIncreaseOtherReqs : Prop := False
   /-- [평가] 신주인수권 등을 판 자가 증권거래법·자본시장법의 '인수인'이다. -/
   sellerUnderwriter : Prop := False
-  /-- [평가] 결손금이 없거나, 있더라도 주주가 얻은 이익이 특정법인 과세대상에 이르지 않는다. -/
-  outsideSpecificCorp : Prop := False
+  /-- 증여일이 속하는 사업연도까지의 결손금(원). 영 제31조 제1항 제1호·제6항에서 특정법인인지와 이익의 한도를 정하는 값이고,
+  그 사업연도의 결손금은 증여재산을 익금에 넣기 전의 것이다. 결손금이 없으면 0이다. -/
+  lossCap : Option Nat := none
   /-- [평가] 신주를 시가보다 낮은 가액으로 배정받았다. -/
   issuedBelowValue : Prop := False
   /-- [평가] 거래의 관행상 정당한 사유가 있다(법 제42조 제3항). -/
@@ -202,11 +203,25 @@ structure World where
   related : Prop := False
   /-- [평가] 전환사채등을 인수·취득한 자가 발행법인 최대주주의 특수관계인이다. -/
   majorHolderRelated : Prop := False
-  /-- [평가] 과세하는 기간 전에 특수관계인의 특정법인에 대한 대여금 채권이 소멸시효 완성으로 소멸했다. -/
-  claimExtinct : Prop := False
+  /-- 특수관계 법인이 특정법인에 돈을 빌려준 마지막 날. 변제기를 따로 정하지 않은 회사 사이의 대여금이다. -/
+  lastLoanOn : Option Date := none
+  /-- 과세한 기간의 첫날. -/
+  taxedFrom : Option Date := none
+  /-- [평가] 소멸시효가 중단·정지되었거나 채무자가 시효이익을 포기했다. 규칙은 이것이 없다고 정하지 않고 목표에 남긴다. -/
+  limitationTolled : Prop := False
   /-- [평가] 제45조의3 제1항의 지배주주와 그 친족이 지배하는 영리법인이다(법률 제12168호부터 구 법 제41조의
   특정법인. 2014. 1. 1. 이후 증여분). 말하지 않으면 정해지지 않는다. -/
   dominatedCorp : Prop := unknownDominated
+  /-- 특정법인에 이익을 준 사람(제41조의3·제41조의5이면 최대주주등)이 이익을 얻은 사람의 부모·자녀·형제다. -/
+  giverKin : Bool := false
+  /-- 상장되지 않은 법인이다. -/
+  unlisted : Bool := false
+  /-- 장외등록법인(구 영 제53조 제1항)이다. 규칙은 이것이 아니라고 정하지 않고 목표에 남긴다. -/
+  otcRegistered : Option Bool := none
+  /-- 이익을 얻은 주주와 그 친족이 가진 주식 수의 합계. -/
+  groupShares : Option Nat := none
+  /-- 그 밖의 주주(특수관계로 묶이는 무리가 있으면 그 합계) 가운데 가장 많은 주식 수. -/
+  otherMaxShares : Option Nat := none
   -- 2027-01 규칙 추가
   /-- [평가] 법리가 남겨 둔 '특별한 사정'이 있다. 규칙은 이것이 없다고 정하지 않고 목표에 남긴다. -/
   exceptional : Prop := False
@@ -277,10 +292,12 @@ def World.base : World := {}
 
 /-! ## 주식가액 비교 (구 영 제31조 제5항 '증가된 1주당 가액', 구 영 제29조·제31조의2) -/
 
-/-- 부수(음수)인 가액은 0으로 본다. [법리: zero_floor] -/
+/-- 부수(음수)인 가액은 0으로 본다. [법리 negative_floor] -/
 def posPart (x : Int) : Int := if x < 0 then 0 else x
 
-/-- [법리: zero_floor] 거래로 증가한 1주당 가액. 거래 전후의 부수 부분은 이익이 아니다. -/
+/-- [법리 negative_floor] 거래로 증가한 1주당 가액(구 영 제31조 제5·6항의 '증가된 주식 1주당 가액'). 거래 전의 가액이 부수이면 0에서 셈한다.
+전후가 모두 부수일 때 이익이 없다는 것([법리 both_negative])은 2003두4249가 먼저 말했고, 부수에서 정수로 넘어간 때를 0에서 셈한다는 것은
+2004두4727·2004두4734가 말한다. -/
 def GainPerShare (w : World) (g : Int) : Prop :=
   ∃ a b, w.valueBefore = some a ∧ w.valueAfter = some b ∧ g = posPart b - posPart a
 
@@ -302,26 +319,29 @@ theorem negativePartExcluded_of {w : World} {a b : Int} (ha : w.valueBefore = so
 
 /-! ## 요건 -/
 
-/-- 특정법인(구 법 제41조): 이익은 거래 전후의 가액을 비교해 산정해야 한다. [법리: before_after] -/
+/-- 특정법인(구 법 제41조): 이익은 거래 전후의 가액을 비교해 산정해야 하고, 증여·면제 금액을
+주식수로 나누어(또는 지분비율을 곱해) 산정할 수 없다. [법리 before_after] -/
 def CalcOk (w : World) : Prop := w.basis = some .specificCorp → w.gainCalc ≠ some .amountOverShares
 
 /-- 증자(구 법 제42조·영 제31조의2, 법 제39조)와 특정법인(구 법 제41조): 거래 전후 1주당 가액이 모두 부수이거나,
-과세 대상 부분에서 거래 전 순자산가액이 0 이하이고 거래 후에도 0에 미달하면 이익이 없다. [법리: zero_floor] -/
+과세 대상 부분에서 거래 전 순자산가액이 0 이하이고 거래 후에도 0에 미달하면 이익이 없다. 특정법인에서는 [법리 both_negative],
+증자에서는 [법리 both_negative_increase]이다. 증자에 대해서는 2003. 1. 1.부터 영 제29조 제3항 단서(제17828호)가 같은 말을 적었다. -/
 def GainExists (w : World) : Prop :=
   w.basis = some .capIncrease ∨ w.basis = some .specificCorp →
     w.bothNegative = false ∧ ¬ (w.afterStillNegative = true ∧ ∃ a, w.valueBefore = some a ∧ a ≤ 0)
 
 /-- 증자: '증자 전 1주당 평가가액'은 증자 전 시점을 기준으로 평가한다(구 영 제29조 제2항 제1호 산식).
-[법리: before_value] 증자 뒤의 거래가액을 쓸 수 없다. -/
+[법리 before_value] 증자 뒤의 거래가액이나 신주 가액을 쓸 수 없다(2005두2063, 2007두5110). -/
 def BeforeValueOk (w : World) : Prop :=
   w.basis = some .capIncrease → w.valBase ≠ some .afterIncreaseTrade
 
 /-- 구 법 제41조·영 제31조 제1항 제1호의 '결손금이 있는 법인'(영 제17828호, 2003. 1. 1.부터): 이월결손금이 있거나, 증여일이 속하는 사업연도의
-결손금이 있다. [법리: year_loss] 증여일까지의 손익으로 따지는 배제([법리: loss_until_gift])는 `LossCorpOk`에 둔다. -/
+결손금이 있다[법리 year_loss]. 이월결손금이 없으면 그 사업연도 개시일부터 증여일까지의 손금이 익금을 넘어야 한다
+[법리 loss_until_gift](2014두5392가 더한 요건이다). -/
 def LossCorp (w : World) : Prop :=
-  w.carriedLoss = some true ∨ w.yearLoss = true
+  w.carriedLoss = some true ∨ (w.yearLoss = true ∧ w.lossUntilGift = some true)
 
-/-- 결손법인으로서의 과세: 이월결손금이 없는 법인은 증여일까지의 결손이 있어야 한다. -/
+/-- 결손법인으로서의 과세: 이월결손금이 없는 법인은 증여일까지의 결손이 있어야 한다. [법리 loss_until_gift] -/
 def LossCorpOk (w : World) : Prop :=
   w.basis = some .specificCorp → w.carriedLoss = some false → w.lossUntilGift = some false →
     w.dominatedCorp ∧ ¬ ∃ d, w.giftDate = some d ∧ d < 20140101
@@ -335,37 +355,37 @@ def SpecificLossCorp (w : World) : Prop :=
       (if 20030101 ≤ d then LossCorp w ∨ (20140101 ≤ d ∧ w.dominatedCorp) else w.continuousLoss = some true)
 
 /-- 구 법 제38조·영 제28조 제3항 제2호(영 제16660호, 2000. 1. 1. 이후 합병등기분. 그 전은 1억원): 대주주 합병차익이
-기준 이상(2000년부터 3억원). 요건은 주가가 과대평가된 합병당사법인별로 판단한다. [법리: per_company] -/
+기준 이상(2000년부터 3억원). 요건은 주가가 과대평가된 합병당사법인별로 판단한다. [법리 per_company] -/
 def MergerThresholdOk (w : World) : Prop :=
   w.basis = some .merger → w.mergerItem = some 2 → ∀ d, w.giftDate = some d →
     ∀ g, w.mergerGain = some g → (if d < 20000101 then 100000000 else 300000000) ≤ g
 
-/-- 구 법 제42조 제1항 제2호 후단·영 제31조의9 제2항 제1호: 무상 용역의 이익은 용역의 시가로 산정한다. 대법원은 금전
-저리대부 규정의 유추적용을 배척한 원심을 수긍했다. [법리: service_market_value] -/
+/-- 구 법 제42조 제1항 제2호 후단·영 제31조의9 제2항 제1호: 무상 용역의 이익은 용역의 시가로 산정한다. 조문이
+'시가와 대가의 차액', '시가 상당액 전체'라고 적으므로 금전 저리대부 규정(제41조의4)의 산식은 쓸 수 없다. [법리 service_market_value] -/
 def ServiceValuationOk (w : World) : Prop :=
   w.basis = some .useService → w.valuedByLoanAnalogy = false
 
 /-- 주식의 포괄적 교환으로 완전자회사 주주가 얻은 이익에는 법 제35조·제39조를 적용할 수 없고
-제42조 제1항 제3호를 적용한다. [법리: exchange_reorg] -/
+제42조 제1항 제3호를 적용한다. [법리 exchange_reorg] -/
 def ExchangeFormOk (w : World) : Prop :=
   w.comprehensiveExchange = true → w.basis ≠ some .capIncrease ∧ w.basis ≠ some .lowPrice
 
 /-- 구 법 제42조 제1항 제3호 후단 '사업양수도·사업교환·조직변경 등': 법인에 대한 단순한 재산 증여는 들지 않는다.
-[법리: gift_not_reorg] -/
+[법리 gift_not_reorg] 부동산(2013두13266, 2013두15224)과 주식(2013두25177)을 증여한 사건에서 원심이 사정을 종합해 한 판단을 대법원이 수긍한 것이다. -/
 def ReorgFormOk (w : World) : Prop :=
   w.basis = some .reorg → w.assetGiftToCorp = false
 
-/-- 구 법 제42조 제1항 제2호의 용역 무상제공에는 금전 무상대여가 들지 않는다. [법리: loan_not_service] -/
+/-- 구 법 제42조 제1항 제2호의 용역 무상제공에는 금전 무상대여가 들지 않는다. [법리 loan_not_service] -/
 def ServiceNotLoan (w : World) : Prop := w.basis = some .useService → w.moneyLoanFree = false
 
-/-- [법리: discount_over_limit] 주주배정 증자의 실권주를 발행규정의 제한보다 높은 할인율로 제3자에게 배정하면,
+/-- [법리 discount_over_limit] 주주배정 증자의 실권주를 발행규정의 제한보다 높은 할인율로 제3자에게 배정하면,
 간주모집 요건을 갖추어도 법 제39조 괄호의 '유가증권의 모집방법'이 아니다(비과세가 아니다). -/
 def NotExemptOffering (w : World) : Prop :=
   w.basis = some .capIncrease ∧ w.forfeitedToThird = true ∧
     ∃ d l, w.discountPct = some d ∧ w.discountLimitPct = some l ∧ l < d
 
 /-- 법 제41조의3 제1항·제6항, 제41조의5: 설립 단계에서 인수한 주식과, 최대주주등으로부터 받은 주식·재산에
-기초하지 않고 인수한 신주는 과세대상이 아니다. [법리: listing_origin] -/
+기초하지 않고 인수한 신주는 과세대상이 아니다. 앞의 것은 [법리 listing_incorporation], 뒤의 것은 [법리 listing_unrelated_new]이다. -/
 def ListingOriginOk (w : World) : Prop :=
   w.basis = some .listing → w.shareOrigin ≠ some .atIncorporation ∧ w.shareOrigin ≠ some .ownFundsDirect
 
@@ -373,9 +393,13 @@ def ListingOriginOk (w : World) : Prop :=
 5년 이내에 상장(제41조의5는 상장법인과의 합병)되었다. 증여받은 재산으로 인수한 유상신주도 같다
 (2003. 1. 1. 이후 취득분, 법률 제6780호 부칙 제6조). 제6780호 판의 제41조의5는 기간이 3년이었고(제7010호부터 5년),
 2003년 취득분의 3년 제한은 합병 상장(제41조의5)에만 둔다. 직접 상장(제41조의3)은 처음부터 5년이다.
-상장 종류를 모르면 2003년 취득분의 3년 뒤 상장은 어느 쪽도 증명되지 않는다. [법리: new_share_included] -/
+상장 종류를 모르면 2003년 취득분의 3년 뒤 상장은 어느 쪽도 증명되지 않는다. 취득한 주식에 기초한 신주가 드는 것은
+[법리 new_share_included], 증여받은 재산으로 인수한 신주가 드는 것은 [법리 gift_funded_new_share]이다.
+최대주주등의 자녀는 영 제31조의6 제1항·제19조 제2항 제1호의 친족이어서 특수관계에 있는 자다(`giverKin`).
+이익이 기준 금액(영 제31조의6 제3항) 이상인지는 말하지 않는다. -/
 def ListingNewShare (w : World) : Prop :=
-  w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧ w.related ∧
+  w.basis = some .listing ∧ (w.shareOrigin = some .newOnAcquired ∨ w.shareOrigin = some .giftFunded) ∧
+    (w.related ∨ w.giverKin = true) ∧
     ∃ a l, w.acquireDate = some a ∧ w.listDate = some l ∧ 20030101 ≤ a ∧ a ≤ l ∧ l ≤ a + 50000 ∧
       (20040101 ≤ a ∨ l ≤ a + 30000 ∨ w.mergerListing = some false ∨ (w.mergerListing = none ∧ w.undeterminedListing))
 
@@ -396,27 +420,38 @@ theorem not_underwriterRoute_of {w : World} (h : w.acquiredFromIssuer = some fal
   · rw [h] at h'; cases h'
   · exact hu h'
 
-/-- 결손금이 없는 법인: 이월결손금이 없고, 사업연도 개시일부터 증여일까지의 손금이 익금을 넘지 않았다. [법리: loss_until_gift]
-2004. 1. 1.(완전포괄주의)부터 2013. 12. 31.까지의 증여분에만 쓴다(그 뒤에는 지배주주등이 지배하는 법인이 더해졌다). -/
-def NoLossCorp (w : World) : Prop :=
-  w.carriedLoss = some false ∧ w.lossUntilGift = some false ∧
-    ∃ d, w.giftDate = some d ∧ 20040101 ≤ d ∧ d < 20140101
+/-- 특정법인 과세의 바깥(구 법 제41조 제1항, 영 제31조 제1항·제6항. 2004. 1. 1.~2013. 12. 31. 증여분): 휴업·폐업 법인이 아니고, 결손금이 없거나
+결손금이 1억원에 못 미친다. 이익은 결손금을 한도로 셈하고 1억원 이상이어야 하므로, 결손금이 1억원 미만이면 지분비율과 관계없이 과세대상에
+이르지 않는다. 결손금을 넘는 이익과 결손금이 없는 법인에서 얻은 이익을 과세하지 않는다는 한계는 [법리 limit_corp_gift]이고, 1억원에 못 미치는 범위도 한계 밖이라는 것은
+[법리 limit_corp_threshold](2013두13266, 2013두15224. 같은 증여의 연작)이다. -/
+def OutsideSpecificCorp (w : World) : Prop :=
+  ¬ w.suspended ∧ (∃ l, w.lossCap = some l ∧ l < 100000000) ∧ ∃ d, w.giftDate = some d ∧ 20040101 ≤ d ∧ d < 20140101
 
-/-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계: 법인세를 부담한 법인에 대한 재산 증여로 주주가 얻은 이익에는
-과세할 수 없다. [법리: complete_limit] -/
+/-- 법 제2조 제3항(완전포괄주의)만으로의 과세 한계. 개별 가액산정규정이 과세의 범위와 한계를 정한 거래에서 그 한계 밖의 이익은
+제2조 제3항으로도 과세할 수 없다[법리 complete_limit]. 한계를 정한 규정으로 네 가지를 적었다: 법인세를 부담한 법인에 대한 재산 증여(구 법 제41조,
+[법리 limit_corp_gift][법리 limit_corp_threshold]), 특수관계 없는 자 사이의 금전 무상대여(제41조의4, [법리 loan_limit]), 전환사채등의 제40조 제1항 제2호 (다)목
+[법리 limit_cb_da]과 (나)목[법리 limit_cb_na]. 뒤의 둘은 제4조 제1항 제6호로도 과세할 수 없다[법리 limit_item6]. 판결들이 붙인
+'별도의 규정이 있는 등의 특별한 사정'은 다른 과세규정이 있는 경우를 말하고, 그때는 `basis`가 그 규정이 된다. -/
 def GeneralClauseOk (w : World) : Prop :=
-  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ w.outsideSpecificCorp) ∧
+  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ OutsideSpecificCorp w) ∧
   ¬ (w.moneyLoanFree = true ∧ ¬ w.related) ∧
   -- 2016. 1. 1. 이후(법률 제13557호) 제4조 제1항 제6호: 제40조 제1항 제2호 (다)목이 설정한 한계 밖의 전환이익
   ¬ (w.cbItemDa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ w.majorHolderRelated) ∧
   -- 같은 법리: (나)목은 발행법인·인수인으로부터의 인수·취득으로 한계를 설정했다
   ¬ (w.cbItemNa = true ∧ (∃ d, w.giftDate = some d ∧ 20160101 ≤ d) ∧ ¬ UnderwriterRoute w)
 
-/-- 금전 무상대부에 의한 특정법인 증여의제(제45조의5)는 대여금 채권의 존속을 전제로 한다. [법리: extinct_claim] -/
-def LoanClaimOk (w : World) : Prop :=
-  w.basis = some .specificCorpDeemed → w.moneyLoanFree = true → ¬ w.claimExtinct
+/-- 회사가 회사에 빌려준, 변제기를 정하지 않은 대여금 채권이 과세한 기간 전에 시효로 소멸했다: 상사시효 5년(상법 제64조)이 채권이 성립한 때부터
+지났고 중단 등의 사정이 없다. -/
+def ClaimExtinct (w : World) : Prop :=
+  ¬ w.limitationTolled ∧ ∃ l d, w.lastLoanOn = some l ∧ w.taxedFrom = some d ∧ l + 50000 < d
 
-/-- [법리: void_decree] 무효인 영 제31조 제6항: 2003. 12. 30. 대통령령 제18177호 개정분, 2014. 2. 21. 제25195호 개정분. -/
+/-- 금전 무상대부에 의한 특정법인 증여의제(제45조의5)는 대여금 채권의 존속을 전제로 한다. 시효가 완성된 뒤의 기간에는 과세할 수 없다.
+[법리 extinct_claim] -/
+def LoanClaimOk (w : World) : Prop :=
+  w.basis = some .specificCorpDeemed → w.moneyLoanFree = true → ¬ ClaimExtinct w
+
+/-- 무효인 영 제31조 제6항. 2003. 12. 30. 대통령령 제18177호 개정분은 2010. 1. 1. 개정 전의 법 아래에서도[법리 void_18177], 이익을 대통령령으로 정하게
+한 그 개정 뒤의 법 아래에서도[법리 void_18177_2010] 무효다. 2014. 2. 21. 제25195호 개정분도 무효다[법리 void_25195]. -/
 def VoidDecree (n : Nat) : Prop := n = 18177 ∨ n = 25195
 
 /-- 특정법인: 무효인 시행령에 기초한 산정은 허용되지 않는다. -/
@@ -424,7 +459,7 @@ def DecreeOk (w : World) : Prop :=
   w.basis = some .specificCorp → ∀ n, w.decree316 = some n → ¬ VoidDecree n
 
 /-- 법 제45조의5(2015. 12. 15. 신설)의 증여일 판단·특정법인 이익 계산을 정한 영 제34조의4는 2016. 2. 5. 시행되었고
-(제26960호) 시행 뒤의 증여분부터 적용된다. 그 전의 증여분은 위임받은 시행령 없이 과세한 것이다. -/
+(제26960호) 시행 뒤의 증여분부터 적용된다. 그 전의 증여분은 위임받은 시행령 없이 과세한 것이어서 위법하다. [법리 no_decree_no_tax] -/
 def DeemedDecreeOk (w : World) : Prop :=
   w.basis = some .specificCorpDeemed → ∀ d, w.giftDate = some d → 20160205 ≤ d
 
@@ -439,11 +474,6 @@ def SpecificPeriodOk (w : World) : Prop :=
 
 /-! ## 2027-01 규칙 추가 -/
 
-/-- 완전포괄주의만으로의 과세 한계 가운데, 휴업·폐업 법인이 아니고 결손금이 없는 법인에 재산을 증여했고 그 법인이 법인세를 부담한 경우.
-[법리: complete_limit, loss_until_gift] `GeneralClauseOk`의 첫째 갈래와 같은 법리인데 `outsideSpecificCorp`를 전제로 받지 않는다. -/
-def NoLossGiftOk (w : World) : Prop :=
-  ¬ (w.assetGiftToCorp = true ∧ w.corpTaxPaid = true ∧ NoLossCorp w ∧ ¬ w.suspended)
-
 /-- 상증세법 시행규칙 제17조의3 제1항 제3호(평가기준일 전 3년이 되는 날이 속하는 사업연도 개시일부터 평가기준일까지 합병)와
 제4호(법 제38조의 이익을 셈하려고 합병당사법인의 주식을 평가). 평가기준일은 합병일(`giftDate`)이다. 제3호는 사업연도 개시일을
 모르므로 3년 안의 합병만 센다. 호의 구성은 2016. 3. 21. 판(제557호)에서 확인했다. -/
@@ -451,7 +481,7 @@ def ThreeYearAvgBarred (w : World) : Prop :=
   w.basis = some .merger ∧ ∃ d, w.giftDate = some d ∧ 20150313 ≤ d ∧ d < 20200101 ∧
     ∃ m, w.priorMergerOn = some m ∧ d - 30000 ≤ m ∧ m ≤ d
 
-/-- [법리: no_three_year_avg] 그런 사유가 있으면 특별한 사정이 없는 한 최근 3년간 순손익액의 가중평균액으로
+/-- [법리 no_three_year_avg] 그런 사유가 있으면 특별한 사정이 없는 한 최근 3년간 순손익액의 가중평균액으로
 순손익가치를 산정할 수 없다. 추정이익을 쓸 수 없다고 해도 같다(2010두26988, 2011두2736). -/
 def ProfitBasisOk (w : World) : Prop :=
   ThreeYearAvgBarred w → w.usedThreeYearAvg = true → w.exceptional
@@ -465,27 +495,41 @@ def ForfeiterRelated (w : World) : Prop :=
     ∃ d, w.resolvedOn = some d ∧ 20160205 ≤ d
 
 /-- 구 법 제41조 제1항(법률 제5193호~제6780호 전의 증여의제)과 영 제31조 제2항 제1호·제5항: 특정법인의 주주와 특수관계에 있는 자가
-그 법인의 채무를 면제하는 등으로 주식 1주당 가액이 늘면 그 이익을 증여받은 것으로 본다. 요건은 조문에 적힌 것뿐이고 증여의사나
+그 법인의 채무를 면제하는 등으로 주식 1주당 가액이 늘면(늘어난 뒤의 가액이 0보다 커야 한다) 그 이익을 증여받은 것으로 본다. 요건은 조문에 적힌 것뿐이고 증여의사나
 조세회피 목적은 들어 있지 않다. 결손금·휴폐업으로 특정법인에 해당하는지, 그 주주가 지배주주등인지는 여기서 말하지 않는다. -/
 def DeemedByRelief (w : World) : Prop :=
-  w.basis = some .specificCorp ∧ w.gaveToCorp = true ∧ w.related ∧ (∃ g, GainPerShare w g ∧ 0 < g) ∧
+  w.basis = some .specificCorp ∧ w.gaveToCorp = true ∧ w.related ∧
+    (∃ a b, w.valueBefore = some a ∧ w.valueAfter = some b ∧ a < b ∧ 0 < b) ∧
     ∃ d, w.art41Before = some d ∧ d ≤ 20021218
 
+/-- 1998년 증여분의 채무면제에 의한 증여의제(구 법 제41조 제1항, 영 제31조. 영은 제15604호, 1997. 12. 31.~1998. 12. 31.)의 요건 전부:
+상장되지 않은 법인(장외등록법인은 뺀다)이고 증여일 전 2년 내의 사업연도부터 계속 결손금이 있으며(제1항 제1호), 지배주주등의 친족이 그 법인의 채무를 면제하고(제2항 제1호·제4항,
+영 제19조 제2항 제1호), 1주당 가액이 늘었다(제5항. 전후 가액의 어느 쪽 셈법으로도 0보다 큰 증가분이 있다). 지배주주등은 친족 등과 합한 주식이 가장 많은 주주와
+그 특수관계자다(영 제13조 제5항 제1호). 이 판의 영에는 이익의 최저 금액이 없다. 조문은 이익을 '증여받은 것으로 본다'고 하고 증여의사나 증여세 회피 목적을
+요건으로 적지 않았다. 이익의 액수는 말하지 않는다. -/
+def DebtReliefTaxed (w : World) : Prop :=
+  w.basis = some .specificCorp ∧ w.unlisted = true ∧ w.continuousLoss = some true ∧ w.gaveToCorp = true ∧ w.giverKin = true ∧
+    (∃ g o, w.groupShares = some g ∧ w.otherMaxShares = some o ∧ o < g) ∧
+    (∃ a b, w.valueBefore = some a ∧ w.valueAfter = some b ∧ a < b ∧ 0 < b) ∧
+    (∃ d, w.giftDate = some d ∧ 19971231 ≤ d ∧ d < 19990101) ∧ w.otcRegistered ≠ some true
+
 /-- 증자 이익(법 제39조)을 셈하는 기준일은 주식대금 납입일이다. 영 제29조 제4항(제17828호, 2002. 12. 30.)의 문언이고, 그 전의 증자도 같다
-[법리: payment_date]. 예외는 납입일 전에 실권주를 배정받은 자가 신주인수권증서를 교부받은 때뿐이고, 주주가 아닌 자에 대한 직접
-배정에는 그 예외가 없다. 이사회 결의일이나 보호예수가 끝난 날은 기준일이 아니다. 제26069호(2015. 2. 3.)부터는 상장법인이 주주에게 배정하는
+[법리 payment_date]. 그 전의 판결은 '특별한 사정이 없는 한', '원칙적으로'라고 했으므로 시행령이 기준일을 적기 전의 증자에는 그 사정(`exceptional`)이
+없다는 것을 요구한다. 예외는 납입일 전에 실권주를 배정받은 자가 신주인수권증서를 교부받은 때뿐이고, 주주가 아닌 자에 대한 직접
+배정에는 그 예외가 없다. 이사회 결의일이나 보호예수가 끝난 날은 기준일이 아니다
+(보호예수되어 양도할 수 없는 주식에도 그대로 쓴다는 것은 [법리 lockup_no_matter]). 제26069호(2015. 2. 3.)부터는 상장법인이 주주에게 배정하는
 증자의 기준일이 권리락일로 바뀌었으므로, 제3자 직접 배정이 아니면 그 개정 전의 영을 적용한 처분에만 쓴다. -/
 def PaymentDateRight (w : World) : Prop :=
   w.basis = some .capIncrease ∧ w.valBase = some .paymentDate ∧
-    (w.thirdPartyAllot = true ∨ (¬ w.certBefore ∧ ∃ d, w.decree29Before = some d ∧ d ≤ 20150203))
+    ((w.thirdPartyAllot = true ∧ ((∃ d, (w.giftDate = some d ∨ w.resolvedOn = some d) ∧ 20030101 ≤ d) ∨ ¬ w.exceptional)) ∨ (¬ w.certBefore ∧ ∃ d, w.decree29Before = some d ∧ d ≤ 20150203))
 
-/-- [법리: labor_is_paid] 법 제41조의3 제1항의 '유상으로 취득한 경우'는 대가관계에 있는 반대급부의 이행으로 주식을 취득한
+/-- [법리 labor_is_paid] 법 제41조의3 제1항의 '유상으로 취득한 경우'는 대가관계에 있는 반대급부의 이행으로 주식을 취득한
 경우다. 근로 제공의 대가로 받은 주식도 든다(2016두39726). -/
 def PaidAcquisition (w : World) : Prop :=
   w.basis = some .listing ∧ (w.acqFor = some .price ∨ w.acqFor = some .labor)
 
 /-- 구 영 제34조의2 제1항 제2호: 직접보유비율이 가장 높은 최대주주등이 법인이면 직접·간접보유비율을 합한 비율이 가장 높은 개인이
-지배주주다. 직접 가진 주식이 있어야 한다는 말이 없다. 한계보유비율은 3%이고, 제25195호(2014. 2. 21.)부터 수혜법인이 중소·중견기업이면
+지배주주다. 직접 가진 주식이 있어야 한다는 말이 없다[법리 indirect_dominant]. 한계보유비율은 3%이고, 제25195호(2014. 2. 21.)부터 수혜법인이 중소·중견기업이면
 10%다. 2013. 1. 1. 뒤의 증여분에는 어느 쪽인지 묻지 않도록 10%를 요구한다. 제2호 단서의 제외자가 아니라는 것은
 `topTotalIsTaker`가 이미 반영한 것으로 본다. -/
 def IndirectDominant (w : World) : Prop :=
@@ -501,24 +545,25 @@ def RelatedSalesReqs (w : World) : Prop :=
     (∃ p, w.takerPctInRelated = some p ∧ 30 ≤ p) ∧ (∃ r, w.relatedSalesBp = some r ∧ 3000 < r) ∧
     ¬ w.counterpartyExcluded
 
-/-- [법리: corp_not_holder] 법인은 그 주주와 구별되는 별개의 법적 주체이므로, 이익을 얻은 사람이 이익을 준 법인의 주주여도 증여자와 수증자가
+/-- [법리 corp_not_holder] [법리 corp_separate] 법인은 그 주주와 구별되는 별개의 법적 주체이므로, 이익을 얻은 사람이 이익을 준 법인의 주주여도 증여자와 수증자가
 같다고 할 수 없다(자기증여가 아니다). 주식회사와 주주는 별개의 법인격이어서 동일인이 아니라는 일반 법리(2004도7027, 2011도5337)이고,
-제45조의3에서는 법이 증여자를 특수관계법인으로 정한다(2017두52795, 2020두52214, 2017두45742).
+제45조의3에서는 법이 증여자를 특수관계법인으로 정한다(corp_not_holder: 2017두52795, 2020두52214, 2017두45742). 상장이익(2020두51181)과 합병이익
+(2017두66244)에 쓴 것은 corp_separate이고, 대법원은 원심의 이유를 수긍하는 데 그쳤다.
 시행령이 매출액에서 지분비율만큼을 빼는 계산(2013. 2. 15., 2014. 2. 21. 개정)은 따로이고 여기서 말하지 않는다. -/
 def NotSelfGift (w : World) : Prop :=
   (w.basis = some .relatedSales ∨ w.giverIsCorp = some true) ∧ w.takerIsHolder = some true
 
 /-- 구 법 제42조 제1항 제3호 전단·영 제31조의9(2004. 1. 1.~2015. 12. 31.): 전환사채등으로 주식을 전환·인수해 얻은 이익이 1억원 이상이면
 과세한다. 이익은 (전환 당시 주식가액 − 전환가액) × 주식 수다. 제40조에 따른 증여(취득 때 이미 특수관계 등이 있는 경우)는 제외되고,
-제3항은 특수관계인이 아닌 자 사이의 정당한 거래만 빼는데, 특수관계는 전환할 때를 기준으로 본다[법리: relation_at_conversion].
-제40조의 요건은 이 조항의 요건이 아니다[법리: art42_independent]. -/
+제3항은 특수관계인이 아닌 자 사이의 정당한 거래만 빼는데, 특수관계는 전환할 때를 기준으로 본다[법리 relation_at_conversion].
+제40조의 요건은 이 조항의 요건이 아니다[법리 art42_independent]. -/
 def ConversionTaxed (w : World) : Prop :=
   w.basis = some .reorg ∧ w.cbConverted = true ∧ (∃ d, w.giftDate = some d ∧ 20040101 ≤ d ∧ d < 20160101) ∧
     ¬ w.relatedAtAcquisition ∧
     (∃ m c n, w.convMarket = some m ∧ w.convPrice = some c ∧ w.convShares = some n ∧ 100000000 ≤ (m - c) * (n : Int)) ∧
     (w.related ∨ ¬ w.justCause)
 
-/-- [법리: single_deal] 여러 단계의 거래를 하나로 보는 규정(법 제4조의2, 2013년 전 제2조 제4항)은 개별 거래가 증여세 과세대상이 아닐 때
+/-- [법리 single_deal] 여러 단계의 거래를 하나로 보는 규정(법 제4조의2, 2013년 전 제2조 제4항)은 개별 거래가 증여세 과세대상이 아닐 때
 쓴다. 전환사채등으로 주식을 전환·인수하는 거래는 제42조 제1항 제3호가 단일 거래로서 과세대상으로 정했으므로, 앞서 여러 단계를
 거쳤어도 그 규정의 요건을 갖출 필요가 없다(2022두51567). -/
 def NeedsStepDoctrine (w : World) : Prop :=
@@ -528,17 +573,17 @@ def NeedsStepDoctrine (w : World) : Prop :=
 def monthNo (d : Date) : Nat := d / 10000 * 12 + d / 100 % 100
 
 /-- 법 제4조 제4항 전단(2016. 1. 1.~): 금전이 아닌 증여재산을 신고기한(제68조 제1항) 안에 증여자에게 반환하면 처음부터 증여가 없던 것으로 본다.
-반환 전에 세액 결정을 받지 않았어야 하고 당사자 사이의 합의가 있어야 하지만, 그 둘은 부정 결론에 필요 없어 적지 않았다(필요조건만). -/
+증자 이익의 증여일은 주식대금 납입일이다(영 제29조 제1항 제2호). 반환 전에 세액 결정을 받지 않았어야 하고 당사자 사이의 합의가 있어야 하지만, 그 둘은 부정 결론에 필요 없어 적지 않았다(필요조건만). -/
 def ReturnExempt (w : World) : Prop :=
   w.passedToDonor = some true ∧ ∃ d r, w.giftDate = some d ∧ w.passedOn = some r ∧ monthNo r ≤ monthNo d + 3
 
-/-- [법리: settlement_date] 법 제45조의5 제2항 제2호(현저히 낮은 대가의 양도)에서 증여일로 보는 '거래를 한 날'은 그 재산의 대금을
-청산한 날이다(2025두34823). 영 제34조의4에 증여일 규정이 없던 2020. 2. 11. 개정 전의 것만 말한다. -/
+/-- [법리 settlement_date] 법 제45조의5 제2항 제2호(현저히 낮은 대가의 양도)에서 증여일로 보는 '거래를 한 날'은 그 재산의 대금을
+청산한 날이다(2025두34823). 대가를 청산한 날을 증여일로 명시한 것은 저가양수의 제35조(영 제26조 제5항)뿐이다. 영 제34조의4에 증여일 규정이 없던 2020. 2. 11. 개정 전의 것만 말한다. -/
 def DeemedSaleDate (w : World) (d : Date) : Prop :=
   w.basis = some .specificCorpDeemed ∧ w.saleToCorp = true ∧ w.settledOn = some d ∧ 20160101 ≤ d ∧ d < 20200211
 
 /-- 구 법 제2조 제2항: 증여재산에 소득세가 부과되는 때에는 증여세를 물리지 않는다. 2004. 1. 1.(제7010호 단서)부터는 법률로 비과세·감면되는
-때도 같다. [법리: no_income_no_bar] 소득금액을 계산하면 과세할 소득이 없어 과세되지 않은 것은 어느 쪽도 아니다(2015두3096). -/
+때도 같다. [법리 no_income_no_bar] 소득금액을 계산하면 과세할 소득이 없어 과세되지 않은 것은 어느 쪽도 아니다(2015두3096). -/
 def IncomeTaxBar (w : World) : Prop :=
   w.incomeTax = some .imposed ∨ (w.incomeTax = some .exempted ∧ ∃ d, w.giftDate = some d ∧ 20040101 ≤ d)
 
@@ -563,7 +608,6 @@ structure Lawful (w : World) : Prop where
   valueIncrease : ValueIncreaseOk w
   specificPeriod : SpecificPeriodOk w
   profitBasis : ProfitBasisOk w
-  noLossGift : w.basis = some .general → NoLossGiftOk w
 
 /-! ## 시험(2027-01): 요건이 빠지면 결론이 서지 않는다 -/
 
@@ -572,19 +616,29 @@ example : ¬ ForfeiterRelated { World.base with basis := some .capIncrease, forf
   rintro ⟨_, ⟨p, hp, h⟩, _⟩
   simp [World.base] at hp; omega
 /-- 채무면제 뒤에도 1주당 가액이 부수이면 의제할 이익이 없다. -/
-example (w : World) (ha : w.valueBefore = some (-2440)) (hb : w.valueAfter = some (-100)) : ¬ DeemedByRelief w := by
-  rintro ⟨_, _, _, ⟨g, ⟨a, b, h1, h2, h3⟩, h4⟩, _⟩
-  rw [ha] at h1; rw [hb] at h2; cases h1; cases h2
-  have : posPart (-100) - posPart (-2440) = 0 := by decide
+example (w : World) (hb : w.valueAfter = some (-100)) : ¬ DeemedByRelief w := by
+  rintro ⟨_, _, _, ⟨a, b, h1, h2, _, h4⟩, _⟩
+  rw [hb] at h2; cases h2
   omega
 /-- 이사회 결의일을 기준으로 셈한 것은 옳지 않다. -/
 example (w : World) (h : w.valBase = some .resolutionDate) : ¬ PaymentDateRight w := by
   rintro ⟨_, h', _⟩; rw [h] at h'; cases h'
 /-- 제3자 직접 배정이 아니면 2015년 개정 전의 영을 적용했다는 사실이 있어야 한다. -/
 example (w : World) (h : w.thirdPartyAllot = false) (h' : w.decree29Before = none) : ¬ PaymentDateRight w := by
-  rintro ⟨_, _, h1 | ⟨_, d, h2, _⟩⟩
+  rintro ⟨_, _, ⟨h1, _⟩ | ⟨_, d, h2, _⟩⟩
   · rw [h] at h1; cases h1
   · rw [h'] at h2; cases h2
+/-- 장외등록법인이면 이 규정의 특정법인이 아니다. -/
+example (w : World) (h : w.otcRegistered = some true) : ¬ DebtReliefTaxed w := fun h' => h'.2.2.2.2.2.2.2.2 h
+/-- 다른 주주가 더 많이 가지면 친족의 채무면제라도 지배주주등의 이익이 아니다. -/
+example (w : World) (h1 : w.groupShares = some 100) (h2 : w.otherMaxShares = some 200) : ¬ DebtReliefTaxed w := by
+  rintro ⟨_, _, _, _, _, ⟨g, o, a, b, c⟩, _⟩; rw [h1] at a; rw [h2] at b; cases a; cases b; revert c; decide
+/-- 결손금이 1억원 이상이면 특정법인 과세의 바깥이라고 할 수 없다. -/
+example (w : World) (h : w.lossCap = some 100000000) : ¬ OutsideSpecificCorp w := by
+  rintro ⟨_, ⟨l, a, b⟩, _⟩; rw [h] at a; cases a; revert b; decide
+/-- 마지막 대여일부터 5년이 지나기 전의 과세에는 시효 소멸이 없다. -/
+example (w : World) (h1 : w.lastLoanOn = some 20130101) (h2 : w.taxedFrom = some 20170101) : ¬ ClaimExtinct w := by
+  rintro ⟨_, l, d, a, b, c⟩; rw [h1] at a; rw [h2] at b; cases a; cases b; revert c; decide
 /-- 증여로 받은 주식은 유상취득이 아니다. -/
 example (w : World) (h : w.acqFor = some .gift) : ¬ PaidAcquisition w := by
   rintro ⟨_, h' | h'⟩ <;> rw [h] at h' <;> cases h'

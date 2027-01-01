@@ -268,9 +268,10 @@
    "old_expect": "notDeductible",
    "old_note": "할인수수료를 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 사실인정을 수긍하였다(초과 비용 주장 배척).",
    "court_conclusion": "notDeductible",
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "a28",
      "quote": "원고의 전 거증에 의하더라도 위 할인료이외에 원고가 추가로 이자를 부담하였다고 볼 자료가 없으므로",
      "prop": "w.taxpayerNoProof = true",
@@ -278,16 +279,18 @@
       "how": "affirmed",
       "src": "s14",
       "quote": "할인수수료 금 52,146,560원을 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 조치에 수긍이 가며"
-     }
+     },
+     "disputed": true,
+     "note": "원고가 낸 증거를 평가한 판단이다. 상고이유(채증상의 위법)가 다툰 것도 이 점뿐이다(s14)."
     },
     {
-     "name": "f2",
+     "name": "a2",
      "src": "s14",
      "quote": "볼 자료가 없다고 한 원심의 조치",
-     "prop": "w.noEvidence = true"
+     "prop": "w.noEvidence = true",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s14",
@@ -296,11 +299,14 @@
    "model": "noEvidence := true\ntaxpayerNoProof := true",
    "same_case_doctrine": [],
    "goal": "NotDeductible w",
-   "proof": "exact .absentCost hf.f2 hf.f1",
+   "proof": "exact .absentCost ha.a2 ha.a1",
    "doctrines_used": [
     "absent_cost"
    ],
-   "note": "규칙은 새로 만들지 않았다. 원심이 이미 공제된 할인수수료 밖의 지급이자는 원고의 모든 증거로도 인정되지 않는다고 했고(a28) 대법원이 수긍했다(s14)."
+   "note": "규칙은 새로 만들지 않았다. 원심이 이미 공제된 할인수수료 밖의 지급이자는 원고의 모든 증거로도 인정되지 않는다고 했고(a28) 대법원이 수긍했다(s14).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

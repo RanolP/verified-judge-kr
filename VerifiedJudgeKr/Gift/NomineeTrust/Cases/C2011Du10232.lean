@@ -127,18 +127,17 @@ structure Assessments (w : World) : Prop where
   /-- [s31] 원문: "소외인이 원고 앞으로 명의개서한 최초의 명의신탁 주식이므로" -/
   a1 : w.ownerDiffers
   /-- [s23] 원문: "이 사건 각 주식의 명의신탁에 조세회피목적이 없었다고 볼 수 없다" -/
-  a2 : w.avoidance
+  a2 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_, ?_⟩
-  · have _ := hf.f4
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
     · simp [Has, hf.f1]
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
   · simp [Unilateral, hf.f5]
   · intro h; rcases h with h | h
-    · exact h.2 ha.a2
+    · exact h.2 (by simp [ha.a2])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -150,9 +149,9 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20051231
-    ownerDiffers := True
-    avoidance := True
-    consent := some true }
+    ownerOverall := True
+    consent := some true
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

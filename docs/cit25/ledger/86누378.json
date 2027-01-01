@@ -256,7 +256,9 @@
      "name": "a1",
      "src": "s23",
      "quote": "콘도미니엄 시설현장에 초치하여 판매촉진을 하고자",
-     "prop": "w.aimPromotion"
+     "prop": "w.aimPromotion",
+     "disputed": true,
+     "note": "지출의 목적이다. 과세관청은 특정인만 초청한 접대비라고 다투었다."
     }
    ],
    "status": "proved",
@@ -272,7 +274,10 @@
    "model": "toPublicAtLarge := true\naimPromotion := True",
    "same_case_doctrine": [
     "advertising"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

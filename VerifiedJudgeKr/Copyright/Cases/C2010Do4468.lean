@@ -58,7 +58,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "번역본 자체가 아니라 그 도서의 표지 사진을" -/
+  /-- [s10] 원문: "번역본 자체가 아니라 그 도서의 표지 사진을 저자·역자·출판연도·면수·가격 등의 표시 및 간략한 소개문과 함께 △△△△△△연구원 인터넷 홈페이지에 링크된 도서출판 □□□ 사이트에 게시하였을 뿐인 사실" -/
   f1 : w.postedOnlyCoverAndIntro
 
 theorem holding (w : World) (hf : Findings w) : NoFalseAttributionPublication w := by

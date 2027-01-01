@@ -104,7 +104,10 @@
    "note": "s8은 법리와 사실과 결론이 한 문장이어서 judgment로 분류했다.",
    "goal": "NotOrdinary w",
    "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94다26615-2",

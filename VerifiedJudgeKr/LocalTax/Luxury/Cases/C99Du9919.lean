@@ -21,11 +21,9 @@ namespace I2
 
 법원의 결론: 중과하지 않는다
 [s18] 원문: "취득세 중과대상에 해당하지 아니한다고 판단한 것은 수긍할 수 있고"
-
-이 판결이 스스로 세운 법리로 증명함: golf_landscape
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(1994. 12. 22. 법률 제4794호로 개정되기 전의 것) 제105조 제5항, 제111조 제3항, 제112조 제2항" -/
   f1 : w.lawBefore = some 4794
@@ -37,11 +35,13 @@ structure Findings (w : World) : Prop where
   f4 : w.ground = .golf
   /-- [s18] 원문: "자연상태 그대로인 이 사건 잔여면적 중의 토지 283,396㎡" -/
   f5 : w.object = .land
+  /-- [s18] 원문: "자연상태 그대로인 이 사건 잔여면적 중의 토지 283,396㎡" -/
+  f6 : w.naturalLandscape = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "이는 골프장의 운영 및 유지·관리에 활용되고 있지 아니하므로" -/
-  a1 : ¬ w.registerTarget
+  a1 : ¬ w.landscapeInUse
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
   intro hh
@@ -50,6 +50,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
   have h2 := hf.f2
   have h3 := hf.f3
   have h4 := ha.a1
+  have h5 := hf.f6
   cases hh <;> simp_all [GolfOpenDef, GolfMemberDef, GolfScope, DecreeV, LawV, inForce]
 
 #assert_no_extra_axioms holding
@@ -60,10 +61,11 @@ def model : World :=
     lawBefore := some 4794
     decreeBefore := some 14481
     ground := .golf
-    object := .land }
+    object := .land
+    naturalLandscape := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

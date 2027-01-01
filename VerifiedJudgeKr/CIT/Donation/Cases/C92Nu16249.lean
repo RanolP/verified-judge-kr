@@ -22,21 +22,18 @@ namespace I3
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s16] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: advertising
+이 판결이 스스로 세운 법리로 증명함: advertised_gift
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "예식장을 이용하는 고객이면 누구나에게" -/
   f1 : w.toPublicAtLarge = true
+  /-- [s16] 원문: "신문광고시 이용고객을 확보할 목적으로 예식장을 이용하는 고객에게는 개업기념 사은품으로 벽시계를 증정한다는 내용의 문안도 써 넣은 사실" -/
+  f2 : w.giftAdvertised = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "이용고객을 확보할 목적" -/
-  a1 : w.aimPromotion
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotEntertainment w := by
-  exact .advertising hf.f1 ha.a1
+theorem holding (w : World) (hf : Findings w) : NotEntertainment w := by
+  exact .advertisedGift hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +41,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotEntertai
 def model : World :=
   { World.base with
     toPublicAtLarge := true
-    aimPromotion := True }
+    giftAdvertised := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -304,7 +304,7 @@
      "name": "f3",
      "src": "s11",
      "quote": "국가 소유의 잡종재산인 이 사건 토지",
-     "prop": "w.property = some .stateOwned"
+     "prop": "w.regime = .state"
     }
    ],
    "assessments": [],
@@ -313,12 +313,15 @@
     "separate_civil_claim"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "proof": "exact ⟨hf.f3, hf.f1, hf.f2⟩",
    "model": "civilSuit := some true\nclaim := some .ownerUnjust\nproperty := some .stateOwned",
-   "note": "주된 쟁점을 변상금 부과·징수권과 별도로 민사상 부당이득반환청구의 소를 낼 수 있는지로 보았다(전원합의체가 갈린 점). 어떤 소를 냈는지는 사실이고, 그 소가 허용되는지는 이 판결이 세운 법리로 끌어냈다. 이 판결은 부당이득액을 조정대부료로 산정한 원심도 잘못이라고 하여 파기했으나(s13, s14) 쟁점 목록에 없어 여기에 적는다. s17-s51은 반대의견이어서 other로 분류했다.",
+   "note": "주된 쟁점을 변상금 부과·징수권과 별도로 민사상 부당이득반환청구의 소를 낼 수 있는지로 보았다(전원합의체가 갈린 점). 어떤 소를 냈는지는 사실이고, 그 소가 허용되는지는 이 판결이 세운 법리로 끌어냈다. 이 판결은 부당이득액을 조정대부료로 산정한 원심도 잘못이라고 하여 파기했으나(s13, s14) 쟁점 목록에 없어 여기에 적는다. s17-s51은 반대의견이어서 other로 분류했다. 2027-01 점검: 규칙이 국유재산에 한정되게 되어 f3을 재산의 성격에서 근거 법(국유재산)으로 바꿔 썼다.",
    "same_case_doctrine": [
     "separate_civil_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

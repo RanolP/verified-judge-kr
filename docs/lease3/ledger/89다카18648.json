@@ -128,35 +128,51 @@
      "src": "s8",
      "quote": "아파트 △호인 이 사건 건물에 임차인이 주소를 가진 자로 등록되었다고",
      "prop": "w.premises = .dwelling"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "소외회사는 같은 해 12.14.(11.14.은 오기로 보인다) 위 건물의 표시를 같은 번지의 아파트 △호로 하여 소유권보존등기절차를 마침과 동시에",
+     "prop": "w.relabeledOn = some 19841214"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "원고들이 1987.9.4. 이 사건 건물에 관한 경매신청을 함으로써 같은 달 11. 대구지방법원으로부터 경매개시결정이 내려지자 같은 해 10.5. 그 신고에 의하여 주민등록표상의 주소란을 대구 수성구 (주소 생략) 아파트 ○호에서 같은 번지의 아파트 △호로 등록사항이 정정되도록 하였는데",
+     "prop": "w.relabelFixedOn = some 19871005"
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "소론과 같이 원고들이 당초 피고의 임차사실을 알면서 근저당권을 취득하였고 또한 경매절차진행 중에 그 부동산임대차 조사보고서를 통하여 피고가 이 사건 건물에 관한 주민등록을 정정하고 있음을 알고 있었다 하더라도",
+     "prop": "w.denialPlea = some .knewLease"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s10",
-     "quote": "원고들이 이 사건 근저당권을 취득할 당시까지 마쳐져 있던 피고의 주민등록이 이 사건 임대차의 공시방법으로서 유효한 것이라고 할 수 없는 이상",
-     "prop": "∀ d : Nat, d < 19841214 → ¬ w.regPublic d",
-     "note": "값의 출처: 19841214는 소유권보존등기일이고 s8 '같은 해 12.14.(11.14.은 오기로 보인다)'의 '같은 해'는 앞의 1984.10.8.의 해다."
-    },
-    {
-     "name": "a2",
-     "src": "s11",
-     "quote": "원고들의 권리행사가 신의에 반하는 등의 사정이 없는 한, 그와 같이 풀이해야할 근거는 없는 것이므로 같은 취지에서 피고의 주장을 배척한 원심의 판단은 옳고",
-     "prop": "¬ w.denialBarred"
+     "src": "s8",
+     "quote": "일반사회통념상 위 아파트 ○호로된 주민등록으로 아파트 △호인 이 사건 건물에 임차인이 주소를 가진 자로 등록되었다고 제3자가 인식할 수도 없는 것이므로",
+     "prop": "¬ w.labelStillClear",
+     "disputed": true
     }
    ],
-   "goal": "OppDefeated w ∧ ¬ w.denialBarred",
+   "goal": "OppBarred w ∧ PleaFails w",
    "doctrines_used": [
-    "registration_notice",
-    "auction_senior"
+    "relabeled_registry",
+    "auction_senior",
+    "knowledge_not_bad_faith"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inr (Or.inr (Or.inl ⟨19841214, by simp [refDate, hf.f2, hf.f3], ha.a1⟩)), ha.a2⟩",
-   "model": "rival := .auctionBuyer\nseniorDate := some 19841214\ndelivered := some 19841025\nregistered := some 19841101\nregPublic := fun d => 19841214 ≤ d",
-   "note": "s8은 원심 인정사실의 소개와 대법원의 수긍('원심의 이러한 사실인정은 옳고')이 한 문장에 있다. 임차인은 1984.11.1. 전입신고를 했으나 실제 등기된 호수(△호)와 다른 ○호로 했고, 법원은 그 주민등록이 공시방법으로 유효하지 않다고 보았다(a1). 문언상 요건(인도 1984.10.25., 전입신고 1984.11.1.)은 근저당권 설정일(1984.12.14.) 전에 갖춰져 있으므로 ¬ OppRequisites가 아니라 막는 사유 OppDefeated로 증명했다. f3: 근저당권은 소유권보존등기와 동시에 설정되었고 원고들이 그 근저당권자로서 경매를 신청해 경락받았으므로 그 경매로 소멸하는 최선순위 권리로 보았다. 주민등록 정정일(1987.10.5.)은 registered로 옮기지 않았다(규칙에 쓰이지 않는다). 경매개시결정일(1987.9.11.)은 등기일이 아니어서 auctionReg로 옮기지 않았다. 신의칙 주장 배척(s11)은 규칙에 없다. [다툰 점 검토 2026-12] 상대방의 보호적격(알면서 취득)을 다퉜으므로 목표에 ¬denialBarred를 더했다.",
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨19841214, by simp [refDate, hf.f2, hf.f3], Or.inr (Or.inr (Or.inl ⟨⟨19841101, 19841214, 19871005, hf.f5, hf.f7, hf.f8, by decide, by decide, by decide⟩, Or.inl ha.a1⟩))⟩))), hf.f9⟩",
+   "model": "rival := .auctionBuyer\nseniorDate := some 19841214\ndelivered := some 19841025\nregistered := some 19841101\nrelabeledOn := some 19841214\nrelabelFixedOn := some 19871005\ndenialPlea := some .knewLease",
+   "note": "s8은 원심 인정사실의 소개와 대법원의 수긍('원심의 이러한 사실인정은 옳고')이 한 문장에 있다. 임차인은 1984.11.1. 전입신고를 했으나 실제 등기된 호수(△호)와 다른 ○호로 했고, 법원은 그 주민등록이 공시방법으로 유효하지 않다고 보았다(a1). 문언상 요건(인도 1984.10.25., 전입신고 1984.11.1.)은 근저당권 설정일(1984.12.14.) 전에 갖춰져 있으므로 ¬ OppRequisites가 아니라 막는 사유 OppDefeated로 증명했다. f3: 근저당권은 소유권보존등기와 동시에 설정되었고 원고들이 그 근저당권자로서 경매를 신청해 경락받았으므로 그 경매로 소멸하는 최선순위 권리로 보았다. 주민등록 정정일(1987.10.5.)은 registered로 옮기지 않았다(규칙에 쓰이지 않는다). 경매개시결정일(1987.9.11.)은 등기일이 아니어서 auctionReg로 옮기지 않았다. 신의칙 주장 배척(s11)은 규칙에 없다. [다툰 점 검토 2026-12] 상대방의 보호적격(알면서 취득)을 다퉜으므로 목표에 ¬denialBarred를 더했다. [강도 점검 2027-01] \"공시 효력이 없다\"와 \"신의칙에 어긋나지 않는다\"를 통째로 받던 두 전제를 없앴다. 앞의 것은 보존등기로 호수가 달라진 날짜들과 규칙 RelabelUnnoticed에서, 뒤의 것은 임차인이 든 사정이 임차사실을 알았다는 것뿐이라는 데서 규칙 PleaFails(독립 근거 99다59306, 2007다33224)로 끌어냈다",
    "same_case_doctrine": [
-    "registration_notice"
-   ]
+    "knowledge_not_bad_faith"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

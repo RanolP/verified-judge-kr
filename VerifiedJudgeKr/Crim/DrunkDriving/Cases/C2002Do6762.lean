@@ -21,26 +21,34 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s10] 원문: "도로교통법위반(음주운전)의 점에 대하여 무죄를 선고한 결론은 정당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: retro_margin
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "피고인의 사고 당시 혈중알코올농도가 처벌기준치를 초과하였으리라고 단정할 수는 없다" -/
-  a1 : ¬ OverLimit w
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+structure Findings (w : World) : Prop where
+  /-- [s6] 원문: "피고인이 2002. 5. 15. 02:20경 혈중알코올농도 0.066%의 술에 취한 상태에서 승용차를 운전하였다는 점" -/
+  f1 : w.actDate = some 20020515
+  /-- [s6] 원문: "사후에 호흡측정기로 측정한 피고인의 혈중알코올농도 0.007%에 피고인에게 가장 유리한 시간당 감소치인 0.008%를 적용하면" -/
+  f2 : w.bac = some (.retro 7)
+  /-- [s6] 원문: "0.0503%(0.007% + 0.008% × 325/60)로 추정되어" -/
+  f3 : w.sinceDrive = some 325
 
-theorem holding (w : World) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
+  refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) (not_bacAtLeast w 50 _ hf.f2 ?_)
+  exact fun p => p.2.1 ⟨325, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    actDate := some 20020515
+    bac := some (.retro 7)
+    sinceDrive := some 325 }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩
-  intro ⟨b, hb, _⟩
-  simp [model, World.base] at hb
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

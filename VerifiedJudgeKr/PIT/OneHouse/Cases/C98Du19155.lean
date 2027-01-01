@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s8] 원문: "이 사건 건물(주택)은 이 사건 ○○동 주택의 양도 당시 여전히 원고의 소유였다고 볼 수밖에 없다"
+
+이 판결이 스스로 세운 법리로 증명함: gift_at_registration, transfer_timing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제5조 제6호 (자)목" -/
   f1 : w.lawBefore = some 4803
@@ -32,21 +34,32 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "원고가 1993. 11. 5. 타에 양도한 그 판시의 이 사건 ○○동 주택" -/
   f3 : w.transfer = some 19931105
   /-- [s7] 원문: "원고가 1972.경에 건축하여 미등기상태로 소유하여 오던 이 사건 건물(주택)" -/
-  f4 : ∃ a d, 19720101 ≤ a ∧ a ≤ 19721231 ∧ w.others = [{ how := .built, acquired := some a, disposed := d }]
+  f4 : ∃ a g r, 19720101 ≤ a ∧ a ≤ 19721231 ∧ w.others = [{ how := .built, acquired := some a, givenAway := g, giftReg := r }]
+  /-- [s8] 원문: "이를 소외인에게 증여하기로 하였다고 하더라도 그에 따른 등기를 경료하지 아니한 이상" -/
+  f5 : ∀ o, o ∈ w.others → o.givenAway = true ∧ o.giftReg = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "그에 따른 등기를 경료하지 아니한 이상 소외인이 이를 취득하였다고 볼 수 없고, 따라서 이 사건 건물(주택)은 이 사건 ○○동 주택의 양도 당시 여전히 원고의 소유였다고 볼 수밖에 없다" -/
-  a1 : ∀ o, o ∈ w.others → ∀ t, w.transfer = some t → o.heldAt t
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  obtain ⟨a, d, h1, h2, ho⟩ := hf.f4
+theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w.othersDated := by
+  obtain ⟨a, g, r, h1, h2, ho⟩ := hf.f4
+  obtain ⟨hg, hr⟩ := hf.f5 _ (by rw [ho]; exact List.mem_singleton.mpr rfl)
+  simp only at hg hr
+  subst hg
+  subst hr
+  have e : w.othersDated = { w with others := [{ how := .built, acquired := some a, givenAway := true }] } := by
+    simp [World.othersDated, ho]
+  have hT := not_temp_of_not_moved (w := { w with others := [{ how := .built, acquired := some a, givenAway := true }] })
+    (o := { how := .built, acquired := some a, givenAway := true }) (a := a) rfl hf.f3 (by decide) (by decide) (by simp)
+  rw [e]
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .built, acquired := some a, disposed := d }
-  · refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ha.a1 _ (by simp [ho])⟩, ?_⟩
-    intro o' ho' _
-    simpa [ho] using ho'
-  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
+  refine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_
+  · intro t ht
+    rw [show _ = _ from hf.f3] at ht
+    cases ht
+    exact ⟨Nat.le_trans h2 (by decide), trivial⟩
+  · rintro (h | h | ⟨_, h | h⟩)
+    · exact hT h
+    · simp [SpecialOk] at h
+    · simp [MarriageOk] at h
+    · simp [MergeOk] at h
 
 #assert_no_extra_axioms holding
 
@@ -56,15 +69,10 @@ def model : World :=
     lawBefore := some 4803
     decreeBefore := some 14467
     transfer := some 19931105
-    others := [{ how := .built, acquired := some 19720101 }] }
+    others := [{ how := .built, acquired := some 19720101, givenAway := true }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · exact ⟨19720101, none, by decide, by decide, rfl⟩
-  · simp [model, World.base, Holding.heldAt]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ⟨19720101, true, none, ?_, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

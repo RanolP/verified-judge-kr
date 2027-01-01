@@ -88,26 +88,36 @@
     {
      "name": "f2",
      "src": "s8",
+     "quote": "원고가 1982.1.1.자로 피고가 주장하는 원고소유의 주식 60,000주를 위 회사의 대표이사인 소외인에게 양도한 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 19820101",
+     "note": "피고가 원고의 것이라고 주장한 주식 60,000주 전부의 양도다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
      "quote": "그에 대한 위 회사의 납세의무성립일이 적어도 1982.1.2. 이후인 사실",
      "prop": "19820102 ≤ w.accrualDate"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "위 체납국세 등에 대한 위 회사의 납세의무성립일 현재, 원고가 국세기본법 제39조에서 말하는 위 회사의 주주라고 보기는 어렵다",
-     "prop": "∀ h, h ∈ w.holders → h.rel ≠ .self",
-     "note": "법원은 원고가 1982.1.1.자로 주식 60,000주를 대표이사에게 양도한 사실과 성립일이 1982.1.2. 이후인 사실에서 성립일 현재 주주가 아니라고 판단했다. 주식 양도일을 담을 값 필드가 없어 이 판단(성립일 현재 원고 본인의 보유가 없다)을 전제로 받았다."
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [],
    "status": "proved",
-   "note": "원심 인정·판단을 대법원이 정당하다고 수긍했다. 결론(¬ Liable39)은 '성립일 현재 주주가 아니다'라는 판단에서 과점주주 집단의 일원이 아님(¬ Majority)을 거쳐 나온다. 과점주주 여부를 법인의 납세의무 성립일 기준으로 판단한다는 전제는 holders가 성립일 현재 기준이라는 World의 정의에 들어 있다. f2는 증명에 쓰이지 않는다.",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w ?_)\nintro x hx hs\nexact absurd hs (ha.a1 x hx)",
-   "model": "role := .shareholder\naccrualDate := 19820102",
-   "same_case_doctrine": []
+   "note": "원심 인정·판단을 대법원이 정당하다고 수긍했다. 전에는 \"성립일 현재 주주라고 보기 어렵다\"는 판단을 전제로 받았으나, 양도일(1982.1.1.)과 성립일(1982.1.2. 이후)이 모두 인정사실이라 견주는 일을 규칙(Traced)에 맡기고 판단 전제를 없앴다(2027-01). 모델의 bp := 0은 지분율이 판결문에 없어 넣은 임의의 값이다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nexact not_counts_of_sold w x _ (hf.f2 x hx hs) (Nat.lt_of_lt_of_le (by decide) hf.f3)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .sold 19820101 }]\naccrualDate := 19820102",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 국세의 납세의무의 성립일 현재 다음 각호의 1에 해당하는 자는 그 부족액에 대하여 제2차납세의무를 진다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "3471"
+     }
+    ]
+   }
   }
  ]
 }

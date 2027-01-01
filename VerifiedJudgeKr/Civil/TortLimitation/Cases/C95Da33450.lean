@@ -21,32 +21,31 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s42] 원문: "원심이 이 사건 사고발생시부터 원고의 손해배상청구권의 소멸시효가 진행된다고 본 것은 소멸시효 기산점에 관한 법리를 오해하여 판결에 영향을 미친 위법을 저질렀다고 하겠다"
+
+이 판결이 스스로 세운 법리로 증명함: victim_blamed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "1994. 8. 6.에 이 사건 소가 제기된" -/
   f1 : w.claimDate = some 19940806
+  /-- [s24] 원문: "위증한 사실이 밝혀져 1994. 6. 22. 유죄판결이 선고되고 그 판결은 그 무렵 확정되었다" -/
+  f2 : ∃ x, w.blameReversedOn = some x ∧ 19940622 ≤ x
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s39] 원문: "모용근의 위증에 대한 유죄판결이 확정된 때에야 비로소 사실상 가능하게 되었다고 보아야 할 것이고, 따라서 원고의 이 사건 손해배상청구권은 그 때로부터 시효가 진행된다" -/
-  a1 : ∀ k, w.knewOn k → 19940622 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  refine not_short_of_knew w 19940806 hf.f1 ?_
-  intro k hk
-  exact le_addYears_of_le (ha.a1 k hk) (by decide)
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  obtain ⟨x, hx, hle⟩ := hf.f2
+  exact ⟨19940806, hf.f1, not_done_of_unknown (n := x) (fun e he => .blamed _ hx he) (le_addYears_of_le hle (by decide))⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    claimDate := some 19940806 }
+    claimDate := some 19940806
+    blameReversedOn := some 19940630 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨19940630, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

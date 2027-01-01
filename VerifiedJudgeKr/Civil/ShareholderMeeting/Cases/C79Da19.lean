@@ -38,8 +38,10 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1978. 2. 25자 개최한 피고 회사의 제8기 정기주주총회" -/
   f5 : w.meetingDate = some 19780225
 
-theorem holding (w : World) (hf : Findings w) : CancelGround w ∧ Uncured w := by
-  exact ⟨Or.inl (by simp [ConveningDefect, hf.f1]), uncured w hf.f2 hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ∨ (CancelGround w ∧ Uncured w) := by
+  by_cases h : w.special
+  · exact Or.inl h
+  · exact Or.inr ⟨Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, h⟩))))))), uncured w hf.f2 hf.f3⟩
 
 #assert_no_extra_axioms holding
 

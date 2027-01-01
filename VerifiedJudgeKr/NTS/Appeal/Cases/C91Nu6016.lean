@@ -23,32 +23,33 @@ namespace I1
 [s13] 원문: "이 사건 소는 부적법한 것이라고 판단하였는바, 관계 증거 및 기록과 위에서 판시한 법리에 비추어 볼때, 원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고가 국세기본법에 규정된 심사청구 및 심판청구 등의 전심절차를 거치지 아니하였음을 자인하고 있을 뿐만 아니라 위와 같은 전심절차를 거쳤음을 인정할 증거도 없으며" -/
-  f1 : (w.claim .review).made = false
-  /-- [s13] 원문: "원고가 국세기본법에 규정된 심사청구 및 심판청구 등의 전심절차를 거치지 아니하였음을 자인하고 있을 뿐만 아니라 위와 같은 전심절차를 거쳤음을 인정할 증거도 없으며" -/
-  f2 : (w.claim .tribunal).made = false
+  f1 : (w.claim .tribunal).made = false
   /-- [s13] 원문: "원고가 늦어도 1990.11.5.에는 이 사건 처분이 있은 것을 알았다고 볼 것이고" -/
-  f3 : ∃ d, w.dispKnown = some d ∧ toDays d ≤ toDays 19901105
+  f2 : ∃ d, w.dispKnown = some d ∧ toDays d ≤ toDays 19901105
+  /-- [s8] 원문: "조세범처벌절차법 제16조에 의한 보상금의 교부를 진정한 데 대하여, 피고가 원고에게 위 보상금을 교부하지 아니하기로 하는 이 사건 처분" -/
+  f3 : w.byOffenceAct = true
+  /-- [s13] 원문: "원심의 변론종결일인 1991.5.16." -/
+  f4 : ∃ d, w.suitFiled = some d ∧ d ≤ 19910516
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "같은법 제55조에 규정하는 처분인, 세법(조세범처벌절차법)에 의한 처분에 해당하는 이 사건 처분" -/
-  a1 : w.tax = .national
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact unlawful_of_notExhausted w (notExhausted_of_none w ha.a1 hf.f1 hf.f2)
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  obtain ⟨d, hd, hle⟩ := hf.f4
+  exact unlawful_of_notExhausted w (Or.inl ⟨Or.inr (Or.inr hf.f3),
+    Or.inr (Or.inr ⟨hf.f3, Or.inr ⟨Or.inr ⟨d, hd, Nat.lt_of_le_of_lt hle (by decide)⟩, Or.inr hf.f1⟩⟩)⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    dispKnown := some 19901105 }
+    dispKnown := some 19901105
+    byOffenceAct := true
+    suitFiled := some 19910101 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, ⟨19901105, rfl, Nat.le_refl _⟩⟩, ⟨rfl⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨19901105, rfl, Nat.le_refl _⟩, rfl, ⟨19910101, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

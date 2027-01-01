@@ -23,7 +23,7 @@ namespace I3
 [s57] 원문: "원심의 판단은 정당한 것으로 수긍이 가고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s56] 원문: "2009. 11. 3. 망 소외 4를 희생자로 확인하는 진실규명결정이 이루어진 사실" -/
   f1 : w.truthFindingDate = some 20091103
@@ -31,15 +31,13 @@ structure Findings (w : World) : Prop where
   f2 : w.debtor = .state
   /-- [s56] 원문: "2012. 7. 26. 또는 2012. 9. 10. 피고를 상대로 이 사건 손해배상청구의 소를 제기한 사실" -/
   f3 : w.claimDate = some 20120726 ∨ w.claimDate = some 20120910
+  /-- [s56] 원문: "피고가 피해회복을 위한 입법 등 아무런 적극적 조치를 취하지 아니하자" -/
+  f4 : w.noRedress = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s56] 원문: "원고 1과 선정자 소외 5는 이 사건 진실규명결정일부터 상당한 기간 내에 이 사건 손해배상청구의 소를 제기한 것으로 보이고" -/
-  a1 : ∃ c, w.claimDate = some c ∧ Timely w 20091103 c
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  obtain ⟨c, hc, ht⟩ := ha.a1
-  exact Or.inr (Or.inr ⟨20091103, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
+  rcases hf.f3 with h | h
+  · exact Or.inr (Or.inr ⟨20091103, 20120726, relief_of_truth_finding w _ hf.f2 hf.f1, h, .awaitedRedress hf.f1 hf.f4 (by decide)⟩)
+  · exact Or.inr (Or.inr ⟨20091103, 20120910, relief_of_truth_finding w _ hf.f2 hf.f1, h, .awaitedRedress hf.f1 hf.f4 (by decide)⟩)
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +47,10 @@ def model : World :=
     debtor := .state
     truthFindingDate := some 20091103
     claimDate := some 20120726
-    specialDelay := True }
+    noRedress := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, Or.inl rfl⟩, ⟨⟨20120726, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, Or.inl rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

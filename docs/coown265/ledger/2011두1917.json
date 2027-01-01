@@ -350,7 +350,7 @@
    "court_conclusion": "denied",
    "conclusion": {
     "src": "s23",
-    "quote": "원심의 판단은 정당한 것으로 수긍이 가고"
+    "quote": "원심의 판단은 정당한 것으로 수긍이 가고, 거기에 상고이유 주장과 같이 공유물분할에 관한 조정이나 그 조정조서의 효력에 관한 법리를 오해하는 등의 위법이 없다"
    },
    "findings": [
     {
@@ -374,10 +374,13 @@
    "status": "proved",
    "proof": "exact ⟨Or.inr hf.f1, hf.f2⟩",
    "model": "partitionBy := some .mediation\npartitionRegistered := some false",
-   "note": "수긍한 원심 판단은 s21: 지분을 이전하지 아니한 이상 지분의 소유자는 여전히 원고라는 것. s26-s64는 반대의견이어서 other로 분류하고 출처로 쓰지 않았다.",
+   "note": "수긍한 원심 판단은 s21: 지분을 이전하지 아니한 이상 지분의 소유자는 여전히 원고라는 것. 처분이 적법하다는 것은 그 결과이고, 상고이유와 이 법원의 판단은 조정의 효력에 관한 것뿐이다(s23). s26-s64는 반대의견이어서 other로 분류하고 출처로 쓰지 않았다.",
    "same_case_doctrine": [
     "mediation_needs_registration"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

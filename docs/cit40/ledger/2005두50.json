@@ -690,9 +690,16 @@
     {
      "name": "f4",
      "src": "s32",
-     "quote": "그 약정지급일인 정산일이 속한 사업연도의 익금으로 산입하는 것은 별론으로 하고, 정산 전인 1997 사업연도",
-     "prop": "∃ d, w.dueDate = some d ∧ 19971231 < d",
-     "note": "약정지급일(정산일)의 날짜는 적혀 있지 않다. 1997 사업연도가 정산 전이라고 했으므로 정산일이 그 종료일(f3의 1997. 12. 31.)보다 뒤라는 것만 옮겼다."
+     "quote": "정산 전인 1997 사업연도",
+     "prop": "∃ d, w.offsetOn = some d ∧ 19971231 < d",
+     "note": "정산일의 날짜는 적혀 있지 않다. 1997 사업연도가 정산 전이라고 했으므로 정산일이 그 종료일(f3의 1997. 12. 31.)보다 뒤라는 것만 옮겼다."
+    },
+    {
+     "name": "f5",
+     "src": "s25",
+     "quote": "택지공급대금으로 대체하고, 그 과부족액은 공급계약체결 즉시 환급 또는 납부하도록 되어 있는바",
+     "prop": "w.interestOffset = true",
+     "note": "공급계약을 체결할 때 선납금과 그 이자를 대금으로 대체한다는 운영규정의 내용(s24, a17)이다. 정산일이 약정 지급일이라는 판단(s32)은 받지 않는다."
     }
    ],
    "assessments": [],
@@ -701,16 +708,19 @@
     "src": "s33",
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
    },
-   "model": "yEnd := some 19971231\ndisp := true\nitem := .interest\ndueDate := some 19980101",
+   "model": "yEnd := some 19971231\ndisp := true\nitem := .interest\noffsetOn := some 19980101\ninterestOffset := true",
    "same_case_doctrine": [
-    "dueInterest"
+    "interestOffset"
    ],
    "goal": "Struck w",
-   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inl ⟨d, .interest d (Or.inl hf.f2) hd, Or.inr ⟨19971231, hf.f3, hlt⟩⟩⟩",
-   "note": "원심 a10이 빠졌던 사업연도 기간을 채웠다. 1998년 이전 이자의 약정 지급일 규칙(Ref.interest)은 rules_notes대로 법리로 본다. 모델의 약정지급일 1998. 1. 1.은 가정이 서로 모순되지 않음을 보이는 값일 뿐이다.",
+   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inl ⟨d, .interestSettled d hf.f2 hf.f5 hd, Or.inr ⟨19971231, hf.f3, hlt⟩⟩⟩",
+   "note": "원심 a10이 빠졌던 사업연도 기간을 채웠다. 대금으로 대체하는 정산일이 소득세법 시행령 제45조의 약정 지급일이라는 것은 문언이 아니라 이 법원이 원심과 달리 본 해석(s32)이라 법리 interestOffset에 기댄다. 법인에 이 조문을 쓰는 근거는 구 시행규칙 제14조의4②다(s27~s31). 모델의 정산일은 가정이 서로 모순되지 않음을 보이는 값일 뿐이다.",
    "doctrines_used": [
-    "dueInterest"
-   ]
+    "interestOffset"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

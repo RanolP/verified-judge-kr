@@ -561,16 +561,42 @@
      "src": "s76",
      "quote": "참가인과 교섭대표노동조합인 소외 1 노동조합의 각 대표자가 그에 날인하였으므로",
      "prop": "w.employerSigner = some .representative"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "참가인과 소외 1 노동조합은 이 사건 단체협약 체결 당시 상벌위원회규정도 함께 체결하였는데",
+     "prop": "w.forum = some .withAgreement"
+    },
+    {
+     "name": "f8",
+     "src": "s76",
+     "quote": "상벌의 심의, 결정 등에 관하여 정한 것으로",
+     "prop": "w.clause = some .discipline"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "concludedOn := some 20190628\nwritten := some true\nunionSign := some .sealOnly\nemployerSign := some .sealOnly\nunionSigner := some .representative\nemployerSigner := some .representative",
+   "doctrines_used": [
+    "cba_def"
+   ],
+   "model": "concludedOn := some 20190628\nwritten := some true\nunionSign := some .sealOnly\nemployerSign := some .sealOnly\nunionSigner := some .representative\nemployerSigner := some .representative\nforum := some .withAgreement\nclause := some .discipline",
    "status": "proved",
-   "goal": "FormMet w",
-   "proof": "exact ⟨hf.f2,\n  ⟨_, hf.f3, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,\n  ⟨_, hf.f4, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,\n  ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩",
+   "goal": "IsCba w",
+   "proof": "exact ⟨⟨_, hf.f8⟩, ⟨hf.f2,\n  ⟨_, hf.f3, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,\n  ⟨_, hf.f4, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,\n  ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩, Or.inl hf.f7⟩",
    "note": "상벌위원회규정이 단체협약인지의 쟁점. 체결일은 단체협약의 체결일(s14)이고, s20이 \"이 사건 단체협약 체결 당시 상벌위원회규정도 함께 체결하였\"다고 하여 같은 날로 옮겼다. \"날인\"은 서명이나 기명을 말하지 않아 sealOnly로 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제31조 제1항",
+      "quote": "단체협약은 서면으로 작성하여 당사자 쌍방이 서명 또는 날인하여야 한다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "15849"
+     }
+    ]
+   }
   }
  ]
 }

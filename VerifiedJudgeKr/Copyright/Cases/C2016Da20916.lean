@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s38] 원문: "일시적 복제권을 침해하였다는 취지로 판단한 원심의 결론은 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: temp_copy_value
+이 판결이 스스로 세운 법리로 증명함: licensed_count, temporary_copy
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s37] 원문: "독립한 경제적 가치를 가지는 것으로 볼 수 있다" -/
-  a1 : w.ramCopyHasIndependentValueHere
+  a1 : w.ramCopyHasOwnEconomicValue
   /-- [s19] 원문: "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는" -/
   a2 : w.holderUndisputed
   /-- [s19] 원문: "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는 카티아(CATIA) 소프트웨어" -/
@@ -54,7 +54,7 @@ def model : World :=
     ramCopyMadeByRunning := True
     copiesExceedLicensedMaximum := True
     licenseSilentOnExcess := True
-    ramCopyHasIndependentValueHere := True
+    ramCopyHasOwnEconomicValue := True
     holderUndisputed := True
     workUndisputed := True }
 

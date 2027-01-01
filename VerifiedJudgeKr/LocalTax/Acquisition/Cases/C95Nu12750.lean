@@ -21,33 +21,35 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s13] 원문: "같은 취지의 원심판단은 옳고"
-
-이 판결이 스스로 세운 법리로 증명함: rescission_after
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 토지를 매수하고" -/
-  f1 : w.subject = .property
-  /-- [s12] 원문: "이 사건 토지를 매수하고" -/
-  f2 : w.cause = .sale
-  /-- [s12] 원문: "이 사건 토지를 매수하고" -/
-  f3 : w.buyerParty
+  f1 : w.cause = .sale
   /-- [s12] 원문: "원고 명의로 소유권이전등기를 마침으로써" -/
-  f4 : w.registeredOwn
+  f2 : w.registeredOwn
+  /-- [s12] 원문: "매매계약을 합의해제하는 형식을 취하여" -/
+  f3 : w.postEvent = some .agreedRescission
+  /-- [s12] 원문: "그 후 이 사건 토지에 관한 매매계약을 합의해제하는 형식을 취하여 소유권이전등기를 말소하였다고 하여" -/
+  f4 : w.postAfter = some true
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ Undone w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
+theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ClaimStands w := by
+  refine ⟨?_, hf.f4, ?_⟩
+  · simp only [Acquired, hf.f1]
+    exact Or.inl ⟨hf.f2, by rw [hf.f1]; intro h; cases h⟩
+  · simp only [hf.f3]
+    exact Or.inr (Or.inl hf.f2)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .property
     cause := .sale
-    buyerParty := True
-    registeredOwn := True }
+    registeredOwn := True
+    postEvent := some .agreedRescission
+    postAfter := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

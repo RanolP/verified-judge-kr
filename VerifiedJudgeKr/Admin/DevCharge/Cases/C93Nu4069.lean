@@ -25,10 +25,8 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: sale_before_approval
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "이 사건 준공인가일을 개발사업 완료시점으로 보고" -/
-  f1 : w.assumedEnd = some .approval
   /-- [s12] 원문: "이 사건 개발사업의 준공인가 당시 아직 분양되지 아니한 상가" -/
   f2 : w.saleEarlier = some false
 
@@ -40,11 +38,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ EndsEarlyBy w .sale := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    assumedEnd := some .approval
     saleEarlier := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

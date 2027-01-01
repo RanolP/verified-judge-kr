@@ -197,8 +197,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "경영자의 의사를 법인과 동일시할 수 있는지가 다툼인 성격 규정이고 지분율·고소 같은 원자 사실에서 끌어내는 규칙이 없다. 다툼인 회수 전제와 피용자 예외는 대법원의 판단(s17의 동일시, 묵인·추인)을 전제로 받아 부분 증명까지만 둔다.",
    "partial": {
-    "goal": "Outflowed w ∧ Insider w ∧ ¬ RecoveryPremised w",
-    "proof": "refine ⟨?_, ?_, fun h => h.2 ha.a1⟩ <;> simp [Outflowed, EmployeeRetention, Insider, hf.f1, hf.f2, ha.a2]"
+    "goal": "w.specialShown ≠ some true → Outflowed w ∧ Insider w ∧ ¬ RecoveryPremised w",
+    "proof": "intro hs\nrefine ⟨?_, ?_, fun h => h.2 ha.a1⟩ <;> simp [Outflowed, EmployeeRetention, Insider, hf.f1, hf.f2, ha.a2, hs]"
    }
   }
  ]

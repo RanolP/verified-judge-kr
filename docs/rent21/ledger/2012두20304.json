@@ -226,7 +226,11 @@
     "no_advance_waiver"
    ],
    "goal": "w.lossGround = some .listedAsWaived ∧ ¬ LostBy w",
-   "proof": "exact ⟨hf.f1, by simp [LostBy, hf.f1]⟩"
+   "proof": "exact ⟨hf.f1, by simp [LostBy, hf.f1]⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20은 명부에 포함되고 일반 공급 세대수에 포함되었다고 하여 권리가 박탈되거나 제한되는 것은 아니라고만 했다. 승인 뒤 불응으로 소멸했는지는 다투지도 판단하지도 않았다."
+   }
   },
   {
    "id": "2012두20304-2",
@@ -249,16 +253,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "approval_scope"
+    "approval_scope",
+    "approval_no_agreement"
    ],
    "status": "proved",
    "model": "objection := some .noTenantAgreement",
    "same_case_doctrine": [
+    "approval_no_agreement",
     "approval_scope"
    ],
    "goal": "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
    "proof": "refine ⟨by simp [hf.f1], ?_⟩\nrintro ⟨o, ho, hr⟩\nrw [hf.f1] at ho\ncases ho\nexact hr",
-   "note": "심사 대상의 법리는 이 판결(s16)이 세웠고 뒤의 2015두48129·2025두31007이 따랐다. 협의·합의의 흠이 심사 대상이 아니라는 적용은 이 판결(s32·s33)뿐이다. 행정절차법의 흠은 이 술어가 말하지 않는다."
+   "note": "승인이 요건과 가격만 심사한다는 법리는 뒤의 2015두48129·2025두31007도 말한다. 협의·합의의 흠이 승인을 위법하게 하지 않는다는 것은 이 판결(s32·s33)뿐이다. 행정절차법의 흠은 이 술어가 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

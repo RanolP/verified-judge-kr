@@ -199,26 +199,45 @@
      "src": "s9",
      "quote": "원고 회사도 ○○○○ 소속 종업원들에게는 개별적으로 임금을 지급하지 아니하고",
      "prop": "w.paid = some false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s9",
-     "quote": "원고 회사가 임금 약정 없이 무보수로 근로를 제공한 ○○○○ 소속 종업원들에 대하여 임금지급채무를 부담하고 있다고 볼 수도 없어",
-     "prop": "w.owes = some false",
-     "note": "임금지급채무가 없다는 것은 원심의 판단(\"부담하고 있다고 볼 수도 없어\")이다. s10이 수긍했다."
+     "quote": "임금 약정 없이 무보수로 근로를 제공한",
+     "prop": "w.wageAgreed = some false",
+     "note": "원심의 인정(정식 근로계약 없이 무보수로 일해 왔다). s10이 그 인정을 수긍했다"
     }
    ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s10",
     "quote": "기록상의 증거들과 대조하여 살펴보니, 원심의 인정과 판단은 모두 정당하고, 거기에 채증법칙을 위반하여 사실을 잘못 인정하였다거나 인건비의 손금산입에 관한 법리를 오해하였다는 등의 위법이 없다"
    },
    "goal": "NotDeductible w",
-   "proof": "exact .noOutlay hf.f1 ha.a1\n",
-   "model": "paid := some false\nowes := some false",
-   "same_case_doctrine": []
+   "proof": "exact .noOutlay hf.f1 (Or.inr hf.f2)\n",
+   "model": "paid := some false\nwageAgreed := some false",
+   "same_case_doctrine": [],
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제9조 제3항",
+      "quote": "그 법인의 순자산을 감소시키는 거래로 인하여 발생하는 손비의 금액을 말한다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "5418"
+     },
+     {
+      "law": "민법",
+      "article": "제655조",
+      "quote": "상대방이 이에 대하여 보수를 지급할 것을 약정함으로써 그 효력이 생긴다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "4199"
+     }
+    ]
+   }
   },
   {
    "id": "2002두2673-3",
@@ -254,7 +273,10 @@
    "model": "claimsExtraCost := true\nnoEvidence := true",
    "same_case_doctrine": [
     "extra_cost_burden"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

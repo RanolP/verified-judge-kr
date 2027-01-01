@@ -122,19 +122,24 @@
      "src": "s12",
      "quote": "한국토지공사가 이 사건 토지를 임대한 후 매각할 예정이었다고 할 수 없어",
      "prop": "¬ w.saleAfterLease",
-     "note": "원심 평가. 대법원이 s13에서 수긍함"
+     "note": "원심 평가. 대법원이 s13에서 수긍함",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "lease_not_supply"
    ],
    "status": "proved",
-   "goal": "¬ SepKlcSupply w",
-   "proof": "intro ⟨_, h⟩\nexact ha.a1 (h hf.f2)",
+   "goal": "¬ w.otherClass → GeneralAgg [.klcSupply] w",
+   "proof": "refine generalAgg_one ?_\nintro ⟨_, h⟩\nexact ha.a1 (h hf.f2)",
    "model": "ownerKlc := true\nleased := true",
    "same_case_doctrine": [
     "lease_not_supply"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s12·s13의 결론은 임대할 목적으로 소유한 토지여서 분리과세대상이 아니고 종합합산과세대상으로 본 처분이 적법하다는 것이다. 다른 별도합산·분리과세 사유는 주장도 판단도 없다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

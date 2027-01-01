@@ -47,25 +47,30 @@ namespace I3
 
 법원의 결론: 처분(또는 그 쟁점 부분)은 적법하다
 [s14] 원문: "공동사업자에 해당하므로 이 사건 세금을 연대하여 납부할 의무가 있고"
+
+이 판결이 스스로 세운 법리로 증명함: joint_undertaking
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고들이 부부로서 대외합작은행의 설립을 공동으로 추진하면서" -/
   f1 : w.jointlyConducted = true
+  /-- [s13] 원문: "그 소요자금을 마련하고자 원심판시와 같은 어음거래를 하였다면" -/
+  f2 : w.taxFromJointFunding = true
 
 theorem holding (w : World) (hf : Findings w) : JointLiability w := by
-  exact hf.f1
+  exact ⟨hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    jointlyConducted := true }
+    jointlyConducted := true
+    taxFromJointFunding := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

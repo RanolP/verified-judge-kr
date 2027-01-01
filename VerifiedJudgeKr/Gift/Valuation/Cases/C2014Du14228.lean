@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s24] 원문: "피고가 한 이 사건 처분은 위법하다"
+
+이 판결이 스스로 세운 법리로 증명함: absorbed_subsidiary_as_merger
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2007. 12. 31. 법률 제8828호로 개정되기 전의 것) 제60조" -/
   f1 : w.act = some .ietga
@@ -33,14 +35,17 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = .unlistedShare
   /-- [s25] 원문: "피고가 미국의 비상장회사인 VI의 주식 가액을 평가할 때 구 상증세법 시행령 제54조 제1항의 보충적 평가방법에 의하면서도" -/
   f4 : w.method = .supplementary
+  /-- [s23] 원문: "VI의 순손익가치만으로 이 사건 유상감자 당시의 VI 주식 가액을 평가하면 1주당 미화 83.51달러가 되는데도" -/
+  f5 : w.profitBasis = some .pastThreeYears
+  /-- [s24] 원문: "CT의 완전모회사이자 사실상 유일한 채권자인 VI가 이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한" -/
+  f6 : w.subsidiaryAbsorbed = true
+  /-- [s22] 원문: "VI는 재무제표에 2003. 6. 18.자로 CT와 합병하였다고 기재하면서 CT의 자산만큼 자신의 자산을 증가시키고" -/
+  f7 : w.absorbedOn = some 20030618
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "이 사건 유상감자 당시의 VI 주식 가액을 그 순손익가치로 평가할 수 없으므로" -/
-  a1 : ¬ w.suppApplied
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f4 ha.a1
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ProfitBasisMisused w := by
+  intro hs
+  have hb := hf.f2
+  exact ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f3, Or.inr (Or.inl ⟨hf.f6, _, hf.f7, by rw [hb]; decide, by rw [hb]; decide⟩), Or.inl hf.f5, hs⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,12 +55,13 @@ def model : World :=
     act := some .ietga
     baseDate := 20030703
     asset := .unlistedShare
-    method := .supplementary }
+    method := .supplementary
+    profitBasis := some .pastThreeYears
+    subsidiaryAbsorbed := true
+    absorbedOn := some 20030618 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

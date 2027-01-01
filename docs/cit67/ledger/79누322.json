@@ -108,15 +108,18 @@
    "assessments": [],
    "goal": "Excluded w",
    "doctrines_used": [
-    "nominal_representative"
+    "suspended_representative"
    ],
    "status": "proved",
    "proof": "exact Or.inr hf.f1",
    "model": "suspended := some true",
    "same_case_doctrine": [
-    "nominal_representative"
+    "suspended_representative"
    ],
-   "note": "(전제 대조) f1 인용을 상고이유 주장 절(s11)에서 원심 판단 문장(s10)으로 바꿨다."
+   "note": "f1은 원심 판시(s10) 속의 구절이다. 이 판결에는 정지 사실을 따로 인정한 문장이 없다. 정지된 대표자에 관한 법리는 이 판결에만 있다. (2027-01 검토) 직무를 수행하지 못했다는 사실만으로 모든 소득처분을 막던 규칙(Blocked의 Excluded)은 근거보다 넓어 뺐다(90누7289 s12는 같은 사람에 대한 배당처분은 맞다고 했다). 목표를 대표자·임원으로 보지 않는다는 것으로 되돌렸다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

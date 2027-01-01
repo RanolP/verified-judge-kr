@@ -111,7 +111,11 @@
    ],
    "goal": "¬ RulingBinds w",
    "proof": "intro h\nunfold RulingBinds at h\nrw [hf.f1] at h\ncases h",
-   "model": "ruling := some .creditorDebtor"
+   "model": "ruling := some .creditorDebtor",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 판단한 것은 중재판정의 기판력이 보증인에게 미치지 않아 원심이 그와 달리 판단할 수 있다는 것뿐이다. 주채무가 실제로 줄었는지는 판단하지 않았다."
+   }
   }
  ]
 }

@@ -111,25 +111,30 @@
      "src": "s6",
      "quote": "위 예금채권에 대한 채권압류 및 추심명령을 발한 사실",
      "prop": "w.order = some .collect"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f5",
+     "name": "a1",
      "src": "s6",
      "quote": "위 예금채권이 이러한 기본재산에 해당한다고 볼 아무런 자료가 없으며",
      "prop": "w.basicShown = some false",
-     "note": "s9가 \"원심이 적법하게 확정한 바와 같이\"라고 받아들였다."
+     "note": "s9가 \"원심이 적법하게 확정한 바와 같이\"라고 받아들였다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "school_account"
    ],
    "status": "proved",
    "model": "kind := some .deposit\nfiled := some 19970131\nordered := some 19970201\norder := some .collect\nbasicShown := some false",
-   "note": "재항고이유는 교비회계 수입을 예치한 예금은 학교교육에 직접 사용할 재산이어서 압류가 금지된다는 것이고, 그 답은 96마1302·86다카2389·91마229의 법리(단속규정)에서 끌어낸다. 기본재산 편입의 자료가 없다는 것은 원심의 인정사실이다.",
+   "note": "재항고이유는 교비회계 수입을 예치한 예금은 학교교육에 직접 사용할 재산이어서 압류가 금지된다는 것이고, 그 답은 96마1302·86다카2389·91마229의 법리(단속규정)에서 끌어낸다. 기본재산 편입의 자료가 없다는 것은 원심의 인정사실이다. 2027-01 검토: 예금이 기본재산인지는 재항고이유가 다툰 점이고 \"기본재산에 해당한다고 볼 자료가 없다\"는 그 답이므로 사실이 아니라 판단 전제로 옮겼다. 교비회계 규정에 관한 다툼은 법리로 답한다.",
    "same_case_doctrine": [],
    "goal": "NotExempt w",
-   "proof": "exact ExemptScope.schoolDeposit hf.f1 hf.f5 (Or.inl ⟨_, hf.f2, by decide⟩)"
+   "proof": "exact ExemptScope.schoolDeposit hf.f1 ha.a1 (Or.inl ⟨_, hf.f2, by decide⟩)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

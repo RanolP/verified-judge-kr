@@ -152,18 +152,20 @@
      "prop": "w.matter = some .directorElection"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "acting_convenes"
    ],
    "model": "convenedByActing := some true\ncourtLeave := some false\nmatter := some .directorElection",
-   "note": "대표이사 직무대행자가 이사 선임과 중요재산 매각 추인 등을 안건으로 정기총회를 소집했고, 법원의 허가를 받았다는 증거는 없다. 정관의 정족수 변경과 주식의 귀속에 관한 판단은 결의의 하자를 정한 것이 아니어서 쟁점으로 넣지 않았다. 상무가 아니라는 결론은 받지 않고 이사 선임 안건이라는 것에서 끌어냈다. 이사회 구성에 관한 의안으로 옮겼고, 자금 투자 승인안 같은 다른 의안(제6호 등)은 이 규칙으로 정하지 않는다. 가처분명령의 다른 정함은 판결문에 없다.",
+   "note": "대표이사 직무대행자가 이사 선임과 중요재산 매각 추인 등을 안건으로 정기총회를 소집했고, 법원의 허가를 받았다는 증거는 없다. 정관의 정족수 변경과 주식의 귀속에 관한 판단은 결의의 하자를 정한 것이 아니어서 쟁점으로 넣지 않았다. 상무가 아니라는 결론은 받지 않고 이사 선임 안건이라는 것에서 끌어냈다. 이사회 구성에 관한 의안으로 옮겼고, 자금 투자 승인안 같은 다른 의안(제6호 등)은 이 규칙으로 정하지 않는다. 가처분명령의 다른 정함은 판결문에 없다. 목표를 취소사유(CancelGround)로 올렸다. 가처분명령에 다른 정함이 있었는지(제408조 제1항)는 판결문에 없어 `w.special`로 드러냈다.",
    "status": "proved",
    "same_case_doctrine": [
     "acting_convenes"
    ],
-   "goal": "ActingDefect w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3⟩"
+   "goal": "w.special ∨ CancelGround w",
+   "proof": "by_cases h : w.special\n· exact Or.inl h\n· exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2, h, Or.inl hf.f3⟩)))))))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s22] 원문: "원심의 이러한 판단은 정당하고, 거기에 상고이유 주장과 같이 합병상장이익 과세 요건 및 범위"
 
-이 판결이 스스로 세운 법리로 증명함: new_share_included
+이 판결이 스스로 세운 법리로 증명함: gift_funded_new_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "구 상증세법 제41조의5 제1항 등에 따라 원고들에게 증여세" -/
   f1 : w.basis = some .listing
@@ -35,14 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.acquireDate = some 20051105
   /-- [s13] 원문: "2009. 5. 13." -/
   f4 : w.listDate = some 20090513
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고들은 소외인의 자녀들로" -/
-  a1 : w.related
+  f5 : w.giverKin = true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ListingNewShare w := by
-  exact ⟨hf.f1, Or.inr hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩
+theorem holding (w : World) (hf : Findings w) : ListingNewShare w := by
+  exact ⟨hf.f1, Or.inr hf.f2, Or.inr hf.f5, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +50,10 @@ def model : World :=
     shareOrigin := some .giftFunded
     acquireDate := some 20051105
     listDate := some 20090513
-    related := True }
+    giverKin := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

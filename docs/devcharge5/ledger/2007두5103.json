@@ -124,12 +124,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 토지에 관한 매매가격과 잔금지급의 지연으로 발생한 연체이자를 포함한 금액이 이 사건 토지 취득에 관련한 취득세 및 등록세의 과세표준이 되었을",
-     "prop": "w.taxBase = some true"
-    },
-    {
      "name": "f2",
      "src": "s10",
      "quote": "잔금지급의 지연으로 발생한 연체이자",
@@ -142,13 +136,16 @@
     "all_paid_to_seller"
    ],
    "status": "proved",
-   "model": "taxBase := some true\npriceItem := some .balanceLate",
+   "model": "priceItem := some .balanceLate",
    "note": "건물 매입가격을 개발비용에 산입한 판단(s12~s15)은 쟁점 목록에 없어 옮기지 않았다. 2027-01 규칙 추가: 다툰 점인 연체이자가 토지매입가액에 드는지만 증명한다(약한 목표). 원심이 함께 든 \"정상적인 대가로 볼 수 없을 정도로 과도한 금액이 아니다\"라는 평가는 전제로 받지 않았다. 규칙은 과도한 금액인 경우를 가르지 않는다.",
    "same_case_doctrine": [
     "all_paid_to_seller"
    ],
    "goal": "InPurchasePrice w",
-   "proof": "exact Or.inr hf.f2"
+   "proof": "exact Or.inr hf.f2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

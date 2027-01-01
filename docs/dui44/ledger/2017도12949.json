@@ -290,7 +290,7 @@
      "name": "a1",
      "src": "s39",
      "quote": "피고인 1은 술에 취한 상태에서 자동차를 운전하였다고 인정할 만한 상당한 이유가 있었다고 보이는 상황이었으므로",
-     "prop": "w.suspicion"
+     "prop": "Suspicion w"
     }
    ],
    "doctrines_used": [
@@ -306,7 +306,8 @@
    },
    "model": "actDate := some 20160502\nlawBefore := some 15530\noperation := some .drove\nrequest := some .breathalyzer\nresponse := some .refused\nsuspicion := True",
    "note": "옛 값도 undetermined였다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

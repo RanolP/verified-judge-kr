@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s35] 원문: "원고는 분양계약의 해제에도 불구하고 자신의 임차권을 소외 3이나 주택 양수인인 피고 1에게 대항할 수 있다"
+
+이 판결이 스스로 세운 법리로 증명함: rescission_third_party
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "소외 1과 이 사건 주택에 관하여 임대차보증금 8,900만 원, 임대차기간 2017. 10. 13.부터 2020. 3. 12.까지로 정하여 임차하는 임대차계약(이하 ‘이 사건 임대차계약’이라 한다)을 체결하였다" -/
   f1 : w.leased = true
@@ -45,15 +47,19 @@ structure Findings (w : World) : Prop where
   f9 : w.rivalDate = some 20190405
   /-- [s15] 원문: "2016. 12. 6. 소외 2 명의의 소유권보존등기가 마쳐졌다" -/
   f10 : ∀ p : Nat, w.provisionalDate = some p → 20161206 ≤ p
+  /-- [s27] 원문: "2018. 3. 9. 소외 1에게 이 사건 분양계약을 해제한다는 취지의 내용증명우편물을 발송하면서" -/
+  f11 : ∃ r : Nat, w.rescindedOn = some r ∧ 20180309 ≤ r
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s34] 원문: "원고는 분양계약에 기초하여 적법한 임대권한을 가진 소외 1로부터" -/
   a1 : w.lessorAuthorized
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ w.lessorAuthorized := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RescissionSafe w ∧ OppRequisites w := by
   obtain ⟨x, hx, hxb⟩ := hf.f5
-  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide), Or.inr (Or.inr (by decide)), fun _ p hp => Nat.le_trans (by decide) (hf.f10 p hp)⟩, ha.a1⟩
+  obtain ⟨r, hr, hrb⟩ := hf.f11
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ha.a1, r, hr, effective_intro w r x 20180302 hx hf.f6 (by omega) (by omega)⟩,
+    ⟨hf.f1, Or.inl hf.f2⟩, 20190405, by simp [refDate, hf.f8, hf.f9], effective_intro w 20190405 x 20180302 hx hf.f6 (by omega) (by decide), Or.inr (Or.inr (by decide)), fun _ p hp => Nat.le_trans (by decide) (hf.f10 p hp)⟩
 
 #assert_no_extra_axioms holding
 
@@ -65,10 +71,11 @@ def model : World :=
     delivered := some 20171013
     registered := some 20180302
     fixedDate := some 20180302
-    rivalDate := some 20190405 }
+    rivalDate := some 20190405
+    rescindedOn := some 20180309 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

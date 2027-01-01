@@ -181,9 +181,14 @@
    "status": "proved",
    "note": "다툰 쟁점(투자인가만 받고 등록하지 않은 기업도 외국인투자기업인가)만 증명했다. 제101조 제3호 문언의 \"영위하는 제조업\"은 판결문에 사실이 없어 중과 배제 전체는 말하지 않는다.",
    "model": "lawBefore := some 3878\ndecreeBefore := some 12028\nforeignStatus := some .approvedOnly",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "foreign_invested"
+   ],
    "goal": "ForeignInvested w",
-   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩"
+   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

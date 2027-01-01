@@ -25,15 +25,19 @@ namespace I4
 이 판결이 스스로 세운 법리로 증명함: outflow_dividend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고 박성철은 원고 회사 발행주식 총수의 28%를 소유한 최대주주" -/
   f1 : w.shareholder = some true
-  /-- [s46] 원문: "이 사건 고가매입액 상당의 경제적 이익이 원고 주주들에게 현실적으로 귀속된 것으로 추인할 수 있다고 판단" -/
-  f2 : w.outflowAttributed = some true
 
-theorem holding (w : World) (hf : Findings w) : DividendIncome w := by
-  exact Or.inl ⟨hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s50] 원문: "그 차액에 상응하는 금액이 원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는" -/
+  a1 : w.outflowAttributed = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.specialCircumstance → DividendIncome w := by
+  intro h
+  exact Or.inl ⟨hf.f1, ha.a1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,8 +47,8 @@ def model : World :=
     shareholder := some true
     outflowAttributed := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

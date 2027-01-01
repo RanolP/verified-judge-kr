@@ -254,24 +254,29 @@
      "name": "a1",
      "src": "s24",
      "quote": "특수관계가 없었던 코센으로부터 이 사건 전환사채를 취득하였고",
-     "prop": "¬ w.relatedAtAcquisition"
+     "prop": "¬ w.relatedAtAcquisition",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s24",
      "quote": "코센의 특수관계인이 된 이후인 2013. 2. 13. 이 사건 전환사채를 이 사건 주식으로 전환함으로써",
-     "prop": "w.related"
+     "prop": "w.related",
+     "disputed": true
     }
    ],
    "status": "proved",
    "model": "basis := some .reorg\ncbConverted := true\ngiftDate := some 20130213\nconvMarket := some 1190\nconvPrice := some 779\nconvShares := some 5648267\nrelated := True",
+   "goal": "ConversionTaxed w",
+   "proof": "exact ⟨hf.f1, hf.f2, ⟨_, hf.f3, by decide, by decide⟩, ha.a1, ⟨_, _, _, hf.f4, hf.f5, hf.f6, by decide⟩, Or.inl ha.a2⟩",
+   "note": "이익은 (1,190원 − 779원) × 5,648,267주 = 2,321,437,737원으로 셈했다(s22). 취득 때 특수관계가 없었다는 것은 원고 자신의 주장 전제이고, 전환 때의 특수관계는 원심이 최대주주·대표이사로서의 영향력에서 인정한 판단이다. 제42조의 요건을 다 적은 목표여서 제40조의 요건이 필요 없다는 답이 된다. 특수관계를 전환할 때를 기준으로 본다는 법리(s30)는 이 판결뿐이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "art42_independent",
     "relation_at_conversion"
-   ],
-   "goal": "ConversionTaxed w",
-   "proof": "exact ⟨hf.f1, hf.f2, ⟨_, hf.f3, by decide, by decide⟩, ha.a1, ⟨_, _, _, hf.f4, hf.f5, hf.f6, by decide⟩, Or.inl ha.a2⟩",
-   "note": "이익은 (1,190원 − 779원) × 5,648,267주 = 2,321,437,737원으로 셈했다(s22). 취득 때 특수관계가 없었다는 것은 원고 자신의 주장 전제이고, 전환 때의 특수관계는 원심이 최대주주·대표이사로서의 영향력에서 인정한 판단이다. 제42조의 요건을 다 적은 목표여서 제40조의 요건이 필요 없다는 답이 된다. 특수관계를 전환할 때를 기준으로 본다는 법리(s30)는 이 판결뿐이다."
+   ]
   }
  ]
 }

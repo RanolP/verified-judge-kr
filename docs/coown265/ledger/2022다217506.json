@@ -167,7 +167,10 @@
    "note": "denied는 원심의 심판 방식이 위법하다는 뜻이다. 분할청구의 당부와 경매분할의 당부는 판단하지 않았다. 민사소송법 제67조의 법리이나 공유물분할의 소가 고유필수적 공동소송이라는 이 영역의 법리에 터 잡은 것이라 넣었다.",
    "same_case_doctrine": [],
    "goal": "AppealTrialUnlawful w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

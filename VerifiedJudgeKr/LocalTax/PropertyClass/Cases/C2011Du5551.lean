@@ -46,14 +46,12 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s19] "원심의 이러한 판단은 앞서 본 규정과 법리에 따른 것으로서" -/
   f7 : ∃ r, w.housingRatioBelowPct = some r ∧ r ≤ 45
 
-theorem holding (w : World) (hf : Findings w) : ¬ SepHousing w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherClass → GeneralAgg [.housing] w := by
+  refine generalAgg_one ?_
   intro h
-  rcases h with h | ⟨_, h⟩
-  · rw [hf.f2] at h
-    simp at h
-  · obtain ⟨m, hm, hm'⟩ := hf.f6
-    obtain ⟨r, hr, hr'⟩ := hf.f7
-    exact h ⟨hf.f3, ⟨112, hf.f4, by decide⟩, hf.f5, ⟨m, hm, Nat.le_trans hm' (by decide)⟩, ⟨r, hr, Nat.le_trans hr' (by decide)⟩⟩
+  obtain ⟨m, hm, hm'⟩ := hf.f6
+  obtain ⟨r, hr, hr'⟩ := hf.f7
+  exact h.1 ⟨hf.f3, ⟨112, hf.f4, by decide⟩, hf.f5, ⟨m, hm, Nat.le_trans hm' (by decide)⟩, ⟨r, hr, Nat.le_trans hr' (by decide)⟩⟩
 
 #assert_no_extra_axioms holding
 

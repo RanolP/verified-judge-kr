@@ -121,25 +121,30 @@
      "src": "m1",
      "quote": "제150조 제1호",
      "prop": "w.penalty = some .art150"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s11",
-     "quote": "피고인이 이 사건 사고 당시 혈중알코올농도 0.05% 이상의 주취상태에 있었다고 단정할 수 없고",
-     "prop": "¬ OverLimit w",
-     "note": "측정치 0.109%는 유죄의 증거로 쓸 수 없다고 했고, 0.062%는 원심의 속단이라 했으며, 0.032%는 피고인에게 가장 유리한 인수로 해 본 가정 계산이어서 어느 것도 법원이 운전 당시 농도로 인정한 값이 아니다. bac로 옮기지 않았다. 증명력 판단을 원자 사실로 푸는 규칙이 없어 판단 전제로 받는다."
+     "quote": "피고인에게 가장 유리한 0.52를 적용하여 피고인이 이 사건 사고 후 마신 술에 의한 혈중알코올농도를 계산해보면 0.077%[={260㎖ × 0.21(참이슬 소주의 알콜도수) × 0.7894g/㎖(알코올의 비중) × 0.7(체내흡수율)}/{75㎏ × 0.52 × 10}]가 되므로, 이 사건 사고 당시 피고인의 혈중알코올농도는 0.032%(=0.109% - 0.077%)에 불과하게 되어",
+     "prop": "w.bac = some (.widmark 32 true)",
+     "note": "측정치 0.109%에서 사고 뒤에 마신 술의 몫을 뺀 계산값이다. 원심의 0.062%는 배척됐다(s12)."
     }
    ],
    "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "widmark_short"
+   ],
    "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "model": "actDate := some 20071013\nvehicle := some .automobile\noperation := some .drove\npenalty := some .art150",
+   "proof": "refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) (not_bacAtLeast w 50 _ hf.f5 ?_)\nexact fun p => absurd p.1 (by decide)",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "model": "actDate := some 20071013\nvehicle := some .automobile\noperation := some .drove\npenalty := some .art150\nbac := some (.widmark 32 true)",
    "note": "유죄 원심을 파기환송했다(유죄 판단을 파기 → unlawful).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "widmark_short"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

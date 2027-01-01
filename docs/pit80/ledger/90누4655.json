@@ -98,21 +98,33 @@
      "name": "f2",
      "src": "s8",
      "quote": "분양계약서, 전세계약서, 공과금영수증들을 빠짐없이 가지고 있고",
-     "prop": "w.completeDocuments = true"
+     "prop": "w.otherDocuments = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "이들 증빙서류에 의하여 이 사건 과세표준이 되는 소득을 계산할 수 있었던 사실",
+     "prop": "w.computable",
+     "disputed": true,
+     "note": "원심의 판단이고 s8~s9가 수긍했다. 상고이유는 현금출납장이 소급 작성되었다며 이 점을 다투었다(s9)."
+    }
+   ],
    "doctrines_used": [
     "other_evidence"
    ],
    "status": "proved",
    "goal": "DocumentsSuffice w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "\"소득을 계산할 수 있었다\"는 말은 결론의 정의라 받지 않고, 증빙이 빠짐없이 있다는 사실만 받았다. 빠짐없는 증빙이면 계산할 수 있다는 연결은 규칙이 정한 것이라 검토자가 볼 것.",
-   "model": "estimated := true\ncompleteDocuments := true",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
+   "note": "증빙이 빠짐없이 있으면 계산할 수 있다는 연결을 규칙이 정하던 것을 없애고, 계산할 수 있었다는 법원의 판단을 전제로 받았다.",
+   "model": "estimated := true\notherDocuments := true\ncomputable := True",
    "same_case_doctrine": [
     "other_evidence"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

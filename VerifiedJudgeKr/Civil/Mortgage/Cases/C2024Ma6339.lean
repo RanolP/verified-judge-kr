@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "확정채권양도를 원인으로 이 사건 근저당권 이전의 부기등기를 마쳤다" -/
   f1 : w.claimAssigned = some true
-  /-- [s20] 원문: "대항요건이 갖추어지지 않았다는 취지로 매각허가결정에 대한 즉시항고를 하였으므로" -/
+  /-- [s12] 원문: "이 사건 근저당권의 피담보채권이 △△△공사로 양도되었다는 통지를 받지 못하였으므로 △△△공사는 임의경매를 신청할 자격이 없다고 주장하면서" -/
   f2 : w.debtorObjects = some true
 
 theorem holding (w : World) (hf : Findings w) : AssigneeMustProveNotice w := by

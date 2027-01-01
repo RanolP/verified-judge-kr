@@ -29,13 +29,17 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산을 편의상 원고명의로" -/
   f1 : w.subject = .property
-  /-- [s13] 원문: "원고 앞으로의 명의신탁은" -/
+  /-- [s8] 원문: "이 사건 부동산을 편의상 원고명의로 대금 900,010,000원에 경락받고" -/
   f2 : w.cause = .nomineeReceipt
-  /-- [s8] 원문: "같은 해 9.1 원고 명의를 거쳐" -/
+  /-- [s8] 원문: "같은 해 9.1 원고 명의를 거쳐 위 조합앞으로 각 소유권이전등기를 순차로 경료한 사실" -/
   f3 : w.registeredOwn
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ NonTaxed w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w := by
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 

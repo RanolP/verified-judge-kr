@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: branch_staff
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2005. 12. 31. 법률 제7843호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 7843
@@ -47,15 +47,23 @@ structure Findings (w : World) : Prop where
   f9 : w.propPlace = some .seoul
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.branchIsMovedHq = none
+  /-- [s10] 원문: "원고가 에이치티씨에 대한 업무감독권, 시정요구권 및 회계담당직원의 지정권 등을 가지고 필요한 자금이나 인건비를 직접 지급하며, 에이치티씨가 원고에게 매일 발생한 수입금을 송금함과 아울러 매월 운영실적도 보고하도록 한 사실" -/
+  f11 : w.officeFacts = some .supervised
+  /-- [s10] 원문: "2003. 5. 26. 사업장 소재지를 그곳으로 하고 업종을 부동산임대업으로 한 사업자등록과 함께 분사무소 설치등기를 마친 사실" -/
+  f12 : w.branchFirstDate = some 20030526
+  /-- [s10] 원문: "피고는 2006. 12. 10. 이 사건 부동산 중 숙박시설 부분에 원고의 분사무소가 새롭게 설치된 것으로 보아 그에 관한 소유권이전등기는 대도시 내에서의 지점 등의 설치에 따른 부동산등기에 해당한다는 이유로 그 등록세를 중과한 이 사건 부과처분을 한 사실" -/
+  f13 : ∃ a, w.acqDate = some a ∧ a ≤ 20061210
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "원고가 이 사건 부동산 중 숙박시설 부분에 관하여 각종 물적 설비를 갖추고 에이치티씨의 직원들을 지휘·감독함으로써 그 인적 설비까지 갖추어 호텔업 등의 사업을 계속적으로 행하였다고 봄이 상당하다" -/
-  a1 : w.branchSubstance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
+theorem holding (w : World) (hf : Findings w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  exact ⟨⟨.seoul, hf.f7, trivial⟩, ⟨ha.a1, Or.inl hf.f8⟩, by simp [MovedHqNotBranch, hf.f10]⟩
+  refine ⟨⟨.seoul, hf.f7, trivial⟩, ⟨by simp [hf.f11], Or.inl hf.f8⟩, by simp [MovedHqNotBranch, hf.f10], ?_⟩
+  rintro ⟨_, _, d, a, hd, haq, hlt⟩
+  obtain ⟨a', ha', hle⟩ := hf.f13
+  rw [hf.f12] at hd
+  rw [ha'] at haq
+  cases hd
+  cases haq
+  exact absurd (Nat.lt_of_lt_of_le hlt hle) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -68,10 +76,12 @@ def model : World :=
     eventPlace := some .seoul
     branchRegistered := some true
     propPlace := some .seoul
-    branchSubstance := True }
+    officeFacts := some .supervised
+    branchFirstDate := some 20030526
+    acqDate := some 20050228 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

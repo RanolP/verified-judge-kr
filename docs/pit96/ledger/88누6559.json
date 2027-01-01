@@ -136,17 +136,18 @@
      "src": "s9",
      "quote": "원고가 주장하는 이 사건 부동산의 매도가액은 이를 믿기가 어렵다 할 것인데도 원심이 위 매매계약서 내용에 의하여 그 매도한 실지매도가액이 확인된다 하여 원결정을 취소한 것은 경험칙에 어긋난 증거판단",
      "prop": "¬ w.filingConfirmed",
-     "note": "법원은 신고한 매도가액을 믿기 어렵고, 제출된 매매계약서로 실지매도가액이 확인된다고 본 원심의 증거판단이 경험칙에 어긋난다고 했다. 이를 '신고·증빙으로 실지거래가액이 확인되지 않는다'로 받았다. 파기환송 판결이지만 심리미진이 아니라 대법원이 스스로 증거가치를 판단한 구절이다(검토에서 확인)."
+     "note": "법원은 신고한 매도가액을 믿기 어렵고, 제출된 매매계약서로 실지매도가액이 확인된다고 본 원심의 증거판단이 경험칙에 어긋난다고 했다. 이를 '신고·증빙으로 실지거래가액이 확인되지 않는다'로 받았다. 파기환송 판결이지만 심리미진이 아니라 대법원이 스스로 증거가치를 판단한 구절이다(검토에서 확인).",
+     "disputed": true
     }
    ],
-   "goal": "¬ FilingGround w",
    "doctrines_used": [],
-   "status": "proved",
+   "status": "unproved",
    "note": "파기환송 판결이다. 법원은 처분(기준시가 과세)이 적법하다고까지 말하지 않았고, 신고 때 낸 증빙으로 실지거래가액이 확인된다고 본 원심 판단을 깨뜨렸다. 그래서 Lawful w가 아니라 법원이 실제로 판단한 범위인 약한 목표 ¬ FilingGround w(신고 사유가 인정되지 않는다)만 증명했다. 원심이 인정한 양도가액 130,000,000원은 대법원이 믿기 어렵다고 했으므로 transferPrice로 옮기지 않았고, 취득가액 137,500,000원도 대법원이 인정한 바 없어 옮기지 않았다. 확정신고가 기한 안에 있었는지는 적혀 있지 않아 docsByFinalDeadline도 옮기지 않았다. 검토: 1985년 양도분의 신고 사유는 구 시행령 제170조 제4항 제3호의 문언(증빙서류로 실지거래가액을 확인할 수 있는 경우)에서 나오고 99두7227 법리(1994년 이후 조문)에 기대지 않으므로 doctrines_used에서 filed_must_confirm을 뺐다.",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f1\nrefine not_filing_of_not_confirmed w ?_ ha.a1\nintro ⟨_, h⟩\nsimp only [LawHas, Has, hd] at h\nomega",
    "model": "transferDate := some 19850601\nfinal := .actual",
    "consistent_proof": "exact ⟨⟨⟨19850601, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "상고심의 다툼은 신고 때 낸 매매계약서로 실지양도가액이 확인되는가 하나이고, 대법원의 결론(s9)도 믿기 어렵다는 증거 판단이다. 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다."
   }
  ]
 }

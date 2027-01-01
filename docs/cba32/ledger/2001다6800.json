@@ -231,22 +231,33 @@
     {
      "name": "f1",
      "src": "s18",
-     "quote": "피고 회사의 과장으로 근무해 온 원고는 피고 회사의 단체협약 제5조 제1항 제1호에 의하여 조합원으로서의 자격이 인정되지 않는 '과장급 이상의 직책을 가진 자'로서",
-     "prop": "w.eligible = some false"
+     "quote": "피고 회사의 단체협약 제5조 제1항 제1호에 의하여 조합원으로서의 자격이 인정되지 않는 '과장급 이상의 직책을 가진 자'",
+     "prop": "w.excluded = some .manager"
+    },
+    {
+     "name": "f2",
+     "src": "s18",
+     "quote": "피고 회사의 과장으로 근무해 온 원고는",
+     "prop": "w.workers = some [.manager]"
     }
    ],
    "assessments": [],
-   "goal": "NotExtended w",
+   "goal": "NotBound w",
    "doctrines_used": [
+    "scope_exclusion",
     "same_kind"
    ],
    "status": "proved",
-   "proof": "exact Or.inr hf.f1",
-   "model": "eligible := some false",
-   "note": "결론 문장은 단체협약의 적용을 받을 수 없다는 것이고, 바로 이어 일반적 구속력에 관한 법리오해도 없다고 했다. 조합원 범위 조항의 효력과 가입한 조합원에 대한 직접 적용 여부는 규칙에 없다. 징계절차와 징계재량은 이 영역 밖이다.",
+   "proof": "exact Or.inl (Or.inr ⟨_, _, hf.f1, hf.f2, by simp, by simp⟩)",
+   "model": "excluded := some .manager\nworkers := some [.manager]",
+   "note": "결론 문장은 노동조합에 가입했더라도 단체협약의 적용을 받을 수 없다는 것이고, 바로 이어 일반적 구속력에 관한 법리오해도 없다고 했다. 징계절차와 징계재량은 이 영역 밖이다. 2001다5142와 같은 회사의 같은 조항을 다툰 사건이라 서로 근거로 세지 않는다.",
    "same_case_doctrine": [
-    "same_kind"
-   ]
+    "same_kind",
+    "scope_exclusion"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

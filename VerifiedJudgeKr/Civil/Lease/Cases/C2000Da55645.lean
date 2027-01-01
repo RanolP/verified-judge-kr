@@ -44,7 +44,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : OppBarred w ∧ PriBarred w := by
   have hb : IndirectUnregistered w := ⟨hf.f6, hf.f7⟩
-  exact ⟨Or.inr (Or.inr (Or.inr hb)), Or.inr (Or.inr (Or.inr (Or.inl hb)))⟩
+  exact ⟨Or.inr (Or.inr (Or.inr (Or.inl hb))), Or.inr (Or.inr (Or.inr (Or.inl hb)))⟩
 
 #assert_no_extra_axioms holding
 

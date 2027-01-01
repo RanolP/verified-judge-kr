@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: waiver_guardian
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "공소외 2는 피고인 측으로부터 합의금을 수령한 후 제1심 판결선고 전인 2020. 11. 10. 제1심법원에 "피해자는 4,000만 원을 지급받고 피고인의 형사처벌을 원하지 않는다."라는 내용의 서면을 제출하였다" -/
   f1 : w.waivers = [({ who := .guardianOfAdult, stage := .beforeFirstJudgment } : Waiver)]
@@ -33,13 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.charge = .injury
   /-- [s10] 원문: "2018. 11. 19." -/
   f3 : w.accidentDate = some 20181119
+  /-- [s14] 원문: "피해자는 제1심 변론종결일 무렵인 2020. 9. 21.경까지도 의식을 회복하지 못하였다" -/
+  f4 : w.victimUnconscious = true
+  /-- [s10] 원문: "공소외 1(남, 69세)" -/
+  f5 : w.victimAdult = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Consented w := by
-  intro ⟨v, hv, hs, he, hw⟩
-  rw [hf.f1] at hv
-  simp at hv
-  subst hv
-  rcases hw with h | ⟨h, _⟩ <;> simp at h
+  intro ⟨v, _, _, _, hw⟩
+  rcases hw with ⟨_, h⟩ | ⟨_, _, h⟩ <;> exact h ⟨hf.f4, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +48,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Consented w := by
 def model : World :=
   { World.base with
     waivers := [{ who := .guardianOfAdult, stage := .beforeFirstJudgment }]
-    accidentDate := some 20181119 }
+    accidentDate := some 20181119
+    victimUnconscious := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

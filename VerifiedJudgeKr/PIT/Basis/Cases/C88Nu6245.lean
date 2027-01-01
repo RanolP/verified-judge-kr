@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s21] 원문: "피고가 취득 및 양도당시의 기준시가에 의하여 양도차익을 결정한 데에 아무런 위법이 없다는 취지로 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: own_statement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.transferDate = none
@@ -35,14 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.assessed = .standard
   /-- [s21] 원문: "원고가 이 사건 건물을 양도하고서도" -/
   f5 : w.asset = .realty
+  /-- [s20] 원문: "제출한 원가보고서(을 제4호증)는 위 건물을 신축하는데 어떤 항목의 비용이 얼마 들었다는 원고의 주장내용을 기재한 것에 불과하고 그 지급사실을 확인할 수 있는 서류가 아니므로" -/
+  f6 : w.acqDoc = some .ownStatement
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "자산의 양도차익예정신고나 과세표준확정신고를 함에 있어서 취득당시의 실지거래가액을 확인할 수 있는 증빙서류를 제출하지 아니한 이상" -/
-  a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ FilingGround w := by
+  refine not_filing_of_unprovable w ?_ (.acqDoc _ hf.f6)
   intro ⟨_, h⟩
   simp [LawHas, Has, hf.f1, hf.f2, hf.f3] at h
 
@@ -50,10 +49,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGr
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    acqDoc := some .ownStatement }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

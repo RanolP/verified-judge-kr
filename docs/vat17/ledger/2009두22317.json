@@ -158,8 +158,8 @@
    "old_note": "국내 과세거래(영세율 아님)에는 신의칙 제한 없음.",
    "court_conclusion": "deductible",
    "conclusion": {
-    "src": "s19",
-    "quote": "피고의 상고이유는 받아들일 수 없다"
+    "src": "s18",
+    "quote": "원고가 국내의 과세거래에 관련된 매입세액의 공제·환급을 주장하는 것은 신의성실의 원칙에 반하는 것이 될 수 없다"
    },
    "findings": [
     {
@@ -174,11 +174,15 @@
    "goal": "¬ ChainBar w",
    "proof": "intro h\nhave := h.1\nsimp [hf.f1] at this",
    "doctrines_used": [
-    "chain_bar"
+    "chain_bar_scope"
    ],
    "same_case_doctrine": [
-    "chain_bar"
-   ]
+    "chain_bar_scope"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 상고이유와 결론은 국내 과세거래의 매입세액 공제 주장에 신의칙을 적용할 수 있는지뿐이다(s17~s19). 세금계산서가 사실과 다른지는 다른 쟁점(s9·s10)이다."
+   }
   }
  ]
 }

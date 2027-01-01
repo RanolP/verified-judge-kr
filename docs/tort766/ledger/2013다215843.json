@@ -218,26 +218,60 @@
      "src": "s23",
      "quote": "2011. 9. 9. 제기되었음이 기록상 명백하므로",
      "prop": "w.claimDate = some 20110909"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s23",
-     "quote": "피고 신용카드사들에 대한 손해배상청구권은 피고 롯데카드 주식회사의 행정소송 판결이 상고기각으로 확정된 2009. 3. 26.부터, 피고 VAN사들에 대한 손해배상청구권은 피고 주식회사 코밴의 행정소송 판결이 상고기각으로 확정된 2009. 8. 27.부터 민법 제766조 제1항에 정한 3년의 단기소멸시효가 진행된다",
-     "prop": "∀ k, w.knewOn k → 20090326 ≤ k",
-     "note": "기산점 판단. 이 쟁점은 피고 신용카드사들과 피고 VAN사들에 대한 청구를 함께 다루므로, 두 기산일(2009. 3. 26., 2009. 8. 27.) 가운데 이른 날보다 앞서 안 날은 없다는 명제로 옮겼다. s22는 행정소송 판결이 확정된 때에 '비로소' 인식하였다고 했다."
+     "name": "f2",
+     "src": "s20",
+     "quote": "피고 신용카드사들의 부당공동행위에 관한 최초의 상고기각 판결은 2009. 3. 26. 피고 롯데카드 주식회사의 상고에 대한 판결이고, 피고 VAN사들의 부당공동행위에 관한 최초의 상고기각 판결은 2009. 8. 27. 피고 주식회사 코밴의 상고에 대한 판결인 사실",
+     "prop": "w.cartelFinalOn = some 20090326 ∨ w.cartelFinalOn = some 20090827",
+     "note": "신용카드사들에 대한 청구와 VAN사들에 대한 청구를 함께 다루므로 두 날짜를 논리합으로 옮겼다."
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "피고 신용카드사들의 2005. 1. 12.자 합의 및 피고 VAN사들의 2005. 3. 3.자 합의",
+     "prop": "∃ a, w.actDate = some a ∧ 20050112 ≤ a",
+     "note": "두 무리의 가해행위(합의) 가운데 이른 날을 하한으로 옮겼다."
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "신용카드업자인 피고 11 내지 17",
+     "prop": "w.debtor = .privateParty",
+     "note": "같은 문장에서 나머지 피고들도 신용카드 매출전표 업무를 하는 VAN사다. 국가나 지방자치단체가 아니다."
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "원고와 같은 VAN 대리점들",
+     "prop": "w.creditor = .privateParty"
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w ∧ LongInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "cartel_suit"
    ],
    "status": "proved",
-   "note": "옛 값(unlawful)과 같다. 법원은 민법 제766조 제1항의 단기시효만 판단했으므로(s18, s23) 요건 목표 ¬ ShortLapsed w를 증명했다. 청구의 근거(공정거래법 제56조 제1항, 법적 성격은 불법행위)는 법리 문장 s18에만 있어 w.basis로 옮기지 않았고 증명에도 필요하지 않다.",
-   "proof": "exact not_short_of_knew w 20110909 hf.f1 (fun k hk => le_addYears_of_le (x := 20090326) (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 20110909",
-   "same_case_doctrine": []
+   "note": "법원은 민법 제766조 제1항의 단기시효를 판단해(s18, s22, s23) 시효로 소멸하지 않았다고 했다. 장기시효는 다투어지지 않았지만 합의일부터 10년이 지나지 않아 함께 증명된다.",
+   "proof": "obtain ⟨a, ha, hle⟩ := hf.f3\nrefine ⟨⟨20110909, hf.f1, ?_⟩, ⟨20110909, hf.f1, ?_⟩⟩\n· rcases hf.f2 with h | h\n  · exact not_done_of_unknown (fun e he => .cartelSuit _ h he) (by decide)\n  · exact not_done_of_unknown (fun e he => .cartelSuit _ h he) (by decide)\n· refine not_longDone_of_unrealized (n := a) (fun e he => .beforeAct _ ha he) ?_\n  rw [longYears_of_private w hf.f4 hf.f5]\n  exact le_addYears_of_le hle (by decide)",
+   "model": "claimDate := some 20110909\ncartelFinalOn := some 20090326\nactDate := some 20050112",
+   "same_case_doctrine": [
+    "cartel_suit"
+   ],
+   "consistent_proof": "exact ⟨rfl, Or.inl rfl, ⟨20050112, rfl, by decide⟩, rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     }
+    ]
+   }
   }
  ]
 }

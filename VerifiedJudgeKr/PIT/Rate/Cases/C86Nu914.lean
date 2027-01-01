@@ -25,16 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: nominee_registration
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "피고가 위 부동산의 양도를 미등기 양도자산으로 취급하여 부과처분하였음" -/
   f1 : w.applied = .unregistered
   /-- [s9] 원문: "그 소유권이전등기 명의만은 아들인 소외 이종현과 사위인 소외 고강일로 하였다가" -/
   f2 : w.reg = .nominee
-  /-- [s9] 원문: "1984.1.9 그중 2분의 1지분을 소외 손기택 외 2명에게 매도하였다는 것" -/
-  f3 : w.transferDate = some 19840109
-  /-- [s9] 원문: "성남시 분당동 43의7 임야 27,273평방미터" -/
-  f4 : w.asset = .realEstate
 
 theorem holding (w : World) (hf : Findings w) : ¬ Applies w := by
   rw [applies_unregistered hf.f1]
@@ -45,12 +41,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ Applies w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    reg := .nominee
-    transferDate := some 19840109
-    asset := .realEstate }
+    reg := .nominee }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

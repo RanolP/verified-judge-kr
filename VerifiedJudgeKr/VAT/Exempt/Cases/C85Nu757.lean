@@ -29,7 +29,7 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고가 공급한 이 사건 공중전화의 관리용역" -/
   f1 : w.activity = .publicPhoneMaintenance
-  /-- [s17] 원문: "공중전화용역의 공급자인 체신부가 그 공급을 위한 전단계에서 제3자로부터 공급받는 공중전화의 관리용역" -/
+  /-- [s17] 원문: "공중전화용역의 공급자인 체신부" -/
   f2 : w.suppliesMain = false
 
 theorem holding (w : World) (hf : Findings w) : ¬ PublicPhoneExempt w ∧ ¬ Incidental w := by

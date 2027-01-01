@@ -25,29 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: trustee_supplier
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "2009. 2. 23." -/
+  /-- [s20] 원문: "신탁을 원인으로 하여 케이비부동산신탁 명의의 소유권이전등기를 마친 사실, ④ 원고가 위 대출금채무를 제때 변제하지 못하자 피고보조참가인은 케이비부동산신탁에 환가를 요청하였으나 공개매각이 수차례 유찰되었고, 이에 피고보조참가인이 2009. 2. 23. 수의계약으로" -/
+  f1 : w.cause = some .trustDisposal
+  /-- [s20] 원문: "2009. 2. 23. 수의계약으로" -/
   f2 : w.date = 20090223
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것" -/
-  a1 : w.actor = some .trustee
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Supplied w := by
-  exact not_supplied_of_actor ha.a1 (by decide) (fun _ => by rw [hf.f2]; decide)
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
+  exact not_supplied_of_by hf.f1 fun h => h.1 (by rw [hf.f2]; decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    actor := some .trustee
+    cause := some .trustDisposal
     date := 20090223 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -107,7 +107,10 @@
    "note": "같은 사건 법리(s9)로 증명. 인정 사실(임의로 주주로 꾸밈)이 법리의 요건과 거의 같아 내용은 얇다.",
    "same_case_doctrine": [
     "forged_shareholder"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

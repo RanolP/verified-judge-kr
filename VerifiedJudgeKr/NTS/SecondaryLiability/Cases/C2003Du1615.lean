@@ -68,7 +68,7 @@ theorem consistent : Findings model ∧ Assessments model := by
   · intro h hh
     simp [model, World.base] at hh
     rcases hh with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, by simp [model, World.base]⟩, Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, by simp [model, World.base]⟩), Or.inl trivial⟩
     · exact ⟨Or.inl rfl, Or.inl trivial⟩
   · exact Or.inl ⟨by simp [Thr51, model, World.base], by simp [model, World.base, bpSum]⟩
 

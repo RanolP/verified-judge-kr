@@ -139,24 +139,36 @@
      "src": "s8",
      "quote": "1990. 6. 21. 이 사건 상업용지의 지번 및 지적이 확정되자",
      "prop": "w.completion = some 19900621"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f10",
      "src": "s8",
-     "quote": "시행령 제162조 제2항 소정의 '완성 또는 확정되지 아니한 자산을 양도 또는 취득한 경우'에 해당한다고 할 수 없",
-     "prop": "¬ w.unfinished",
-     "note": "원심의 반대 판단을 파기하며 이 법원이 한 판단. 문장은 \"청산하였다면\" 꼴이지만 같은 문장이 확정 사실에 적용해 결론을 냈다."
+     "quote": "이미 위치와 경계가 특정되어 있던 이 사건 상업용지를 원고 등 3인에게 분양하면서",
+     "prop": "w.siteFixed = true"
+    },
+    {
+     "name": "f11",
+     "src": "s7",
+     "quote": "대금 265,100,000원에 분양받아",
+     "prop": "w.fixedPrice = true"
     }
    ],
-   "goal": "Lawful w ∧ ¬ w.unfinished",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "(¬ PaymentExcepted w → Lawful w) ∧ ¬ Unfinished w",
+   "doctrines_used": [
+    "site_fixed"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])\n· exact ha.a1",
-   "model": "acquisition := true\npaid := some 19881116\npremise := some (.on 19881116)\ntransferDate := some 19960813\ncontract := some 19861203\nreg := some 19910628\ncompletion := some 19900621",
-   "note": "본문(대금청산일)으로 증명했다. 대법원은 원심(지번·지적 확정일 1990. 6. 21.을 취득시기로 봄)을 파기하면서, 이미 위치와 경계가 특정된 토지여서 '완성 또는 확정되지 아니한 자산'(영 제162조 제2항)에 해당하지 않는다고 판단했다(s8). 규칙은 각 호·제2항의 부존재를 본문 요건으로 두지 않으므로 그 판단은 전제로 쓰지 않았다(unfinished의 부정은 증명에 필요 없다). f9(지번·지적 확정일)는 사실로만 옮겼고 unfinished 판단 전제가 없어 Timing.completion은 서지 않는다. 판결문은 '소득세법시행령(1994. 12. 31. 대통령령 제14467호로 전문 개정된 것)'이라고 적어 '개정되기 전의 것' 표기가 없다(f1, f2). f4·f5·f6·f8은 원심 인정사실(s7)인데 대법원이 '원심이 확정한 사실'로 삼아 스스로 판단했다(s8). 파기환송 판결이지만 시기 쟁점의 결론은 대법원이 직접 냈다. (2026-12-25: 다툰 주장을 목표에 넣었다.) 앞의 \"그 판단은 전제로 쓰지 않았다\"는 설명은 이 변경 전의 것이다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨fun h => (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19881116 hf.f4)).lawful hf.f5 (by simp [Premise.Fits]), fun h => h.2.1 ⟨hf.f10, hf.f11⟩⟩",
+   "model": "acquisition := true\npaid := some 19881116\npremise := some (.on 19881116)\ntransferDate := some 19960813\ncontract := some 19861203\nreg := some 19910628\ncompletion := some 19900621\nsiteFixed := true\nfixedPrice := true",
+   "note": "대법원은 원심(지번·지적 확정일 1990. 6. 21.을 취득시기로 봄)을 파기하면서 이미 위치와 경계가 특정된 토지여서 '완성 또는 확정되지 아니한 자산'이 아니라고 판단했다(s8). 그 판단을 전제로 받지 않고 위치·경계의 특정(f10)과 정한 대금(f11)에서 이 판결의 법리로 끌어냈다. 판결문은 '개정되기 전의 것' 표기를 쓰지 않는다(f1, f2).",
+   "same_case_doctrine": [
+    "site_fixed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s8은 미확정 자산이 아니어서 취득시기가 대금청산일 1988. 11. 16.이라는 것이고 처분이 본 날과 같다. 그 밖의 각 호 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

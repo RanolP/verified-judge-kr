@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 전심·기간 요건을 갖추어 적법하다(다투어진 요건만 판단한 쟁점은 그 요건을 갖추었다)
 [s17] 원문: "따로 전심절차를 거치지 아니하였다 하더라도 위 각 법인세 부분에 관한 이 사건 소가 부적법하다고 볼 수 없다"
-
-이 판결이 스스로 세운 법리로 증명함: excuse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1998년도, 1999년도 및 2001년도 귀속 법인세에 관한 이 사건 2002. 10. 2.자 증액경정처분" -/
   f1 : w.tax = .national
@@ -37,18 +35,16 @@ structure Findings (w : World) : Prop where
   f4 : (w.claim .review).made = false
   /-- [s15] 원문: "이에 대한 전심절차를 따로 거치지 아니한 채 바로 이 사건 소송을 제기하였다" -/
   f5 : (w.claim .tribunal).made = false
+  /-- [s15] 원문: "위 2002. 10. 2.자 증액경정처분에 의하여 증액된 세액을 다시 증액하는 내용의 이 사건 증액재경정처분" -/
+  f6 : w.priorPair = some .raised
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바" -/
+  /-- [s16] 원문: "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바" -/
   a1 : w.commonGround
-  /-- [s16] 원문: "이러한 공통사유에 대하여는 국세심판원에게 그 판단 기회가 이미 부여되었을 뿐만 아니라" -/
-  a2 : w.opportunity
-  /-- [s16] 원문: "굳이 다시 전심절차를 거치게 하는 것은 가혹하다고 보이므로" -/
-  a3 : w.harsh
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w := by
-  exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3)
+  exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inl ha.a1) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))
 
 #assert_no_extra_axioms holding
 
@@ -57,12 +53,11 @@ def model : World :=
   { World.base with
     priorMerits := true
     supersedes := true
-    commonGround := True
-    opportunity := True
-    harsh := True }
+    priorPair := some .raised
+    commonGround := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -79,7 +74,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: excuse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "2000년도 귀속 법인세를 부과하는 내용의 증액경정처분을 하자" -/
   f1 : w.tax = .national
@@ -89,6 +84,8 @@ structure Findings (w : World) : Prop where
   f3 : (w.claim .review).made = false
   /-- [s20] 원문: "이에 불복하여 따로 전심절차를 거치지 아니한 채 바로 이 사건 소송을 제기하였으나" -/
   f4 : (w.claim .tribunal).made = false
+  /-- [s20] 원문: "원고는 1998년도, 1999년도 및 2001년도 귀속 법인세에 관한 2002. 10. 2.자 증액경정처분에 불복하여 국세심판청구를 할 당시 2000년도 귀속 법인세에 관한 피고의 과세표준 변경 결정 내용에 대하여도 다투었고" -/
+  f5 : w.priorPair = some .otherPeriod
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -98,7 +95,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.harsh
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w := by
-  exact exhaustOk_of_excused w (.general hf.f2 ha.a1 ha.a2)
+  exact exhaustOk_of_excused w (.general hf.f2 ha.a1 ha.a2 (by simp [IndependentPair, hf.f5]))
 
 #assert_no_extra_axioms holding
 
@@ -107,10 +104,11 @@ def model : World :=
   { World.base with
     priorMerits := true
     opportunity := True
-    harsh := True }
+    harsh := True
+    priorPair := some .otherPeriod }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

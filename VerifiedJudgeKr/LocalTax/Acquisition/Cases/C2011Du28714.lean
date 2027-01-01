@@ -34,8 +34,11 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "2007. 6. 26." -/
   f3 : w.date = 20070626
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ¬ Liable w := by
+  intro hs h
+  simp only [Liable, hf.f1] at h
+  obtain ⟨-, -, -, -, -, -, -, hc, -⟩ := h
+  exact hs (hc.2.1 (by rw [hf.f3]; decide) hf.f2)
 
 #assert_no_extra_axioms holding
 
@@ -60,20 +63,26 @@ namespace I2
 
 법원의 결론: 성립하지 않는다
 [s19] 원문: "간주취득세의 과세요건을 충족하지 못하였다고 보아야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: rescission_reverts
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고가 푸룸시티 주식회사(이하 ‘푸룸시티’라고 한다)의 과점주주가 될 당시" -/
   f1 : w.subject = .shares
+  /-- [s17] 원문: "2007. 3. 23. 푸룸시티와 사이에 매매계약을 합의해제하고" -/
+  f2 : w.corpRescindDay = some 20070323
+  /-- [s17] 원문: "선이행된 위 소유권이전등기를 말소하기로 합의한 사실" -/
+  f3 : w.corpReturnAgreed = some true
+  /-- [s19] 원문: "원고가 푸룸시티의 발행주식을 모두 취득하여 과점주주가 된 2007. 6. 26." -/
+  f4 : w.shareDay = some 20070626
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "매매계약이 처음부터 없었던 것과 동일한 법률효과의 발생을 목적으로 한 취지" -/
-  a1 : w.corpPropertyRescinded
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, ha.a1]
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
+  intro h
+  simp only [Liable, hf.f1] at h
+  obtain ⟨-, -, -, -, -, -, -, hc, -⟩ := h
+  exact hc.2.2 ⟨hf.f3, 20070323, 20070626, hf.f2, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -81,10 +90,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w
 def model : World :=
   { World.base with
     subject := .shares
-    corpPropertyRescinded := True }
+    corpRescindDay := some 20070323
+    corpReturnAgreed := some true
+    shareDay := some 20070626 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

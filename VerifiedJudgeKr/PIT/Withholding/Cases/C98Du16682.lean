@@ -25,15 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: ground_change
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "위 소외인들이 지급받은 위 각 금액이" -/
   f1 : w.sameIncomeAmount = true
   /-- [s12] 원문: "피고가 사실심 변론종결시까지 소득처분에 의한 상여와는 별도로" -/
   f2 : w.changedBeforeFactClose = true
+  /-- [s12] 원문: "소득세법 제21조 제1항 제1호 (가)목 소정의 근로소득 또는 제25조 제1항 제12호 소정의 기타소득으로서 각 현실적으로 귀속되었다고 주장함으로써 처분사유를 변경하는 것은" -/
+  f3 : w.newGroundKinds = [.wageA, .otherIncome]
 
 theorem holding (w : World) (hf : Findings w) : GroundChangeAllowed w := by
-  exact ⟨hf.f1, hf.f2⟩
+  refine ⟨hf.f1, hf.f2, by simp [hf.f3], ?_⟩
+  rw [hf.f3]; decide
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : GroundChangeAllowed w := by
 def model : World :=
   { World.base with
     sameIncomeAmount := true
-    changedBeforeFactClose := true }
+    changedBeforeFactClose := true
+    newGroundKinds := [.wageA, .otherIncome] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -62,17 +66,19 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고로부터 위 영업권 취득자금의 반환 명목으로 각 지급받은 이 사건 금원 자체이므로" -/
-  f1 : w.receivedMoneyItself = true
+  f1 : w.benefit = some .cash
 
-theorem holding (w : World) (hf : Findings w) : NotAssetUseBenefit w := by
-  exact hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ MayBeItem12Income w := by
+  intro h
+  unfold MayBeItem12Income at h
+  rw [hf.f1] at h; cases h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    receivedMoneyItself := true }
+    benefit := some .cash }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

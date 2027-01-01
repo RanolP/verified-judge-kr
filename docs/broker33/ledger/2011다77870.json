@@ -936,24 +936,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s11",
-     "quote": "이 사건 2005. 7. 7.자 분양계약의 중개행위를 하였다",
-     "prop": "w.dealRole = some .intermediary"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
-     "quote": "분양계약의 중개행위를 하였다",
-     "prop": "w.stage = some .forming"
-    },
-    {
-     "name": "f3",
-     "src": "s11",
-     "quote": "2005. 7. 7.자 분양계약",
-     "prop": "w.actDate = some 20050707"
-    },
-    {
      "name": "f4",
      "src": "a110",
      "quote": "이미 동, 호수가 특정되어 분양계약이 체결된 것",
@@ -970,14 +952,18 @@
    "doctrines_used": [
     "future_building"
    ],
-   "model": "dealRole := some .intermediary\nstage := some .forming\nactDate := some 20050707\nobject := some .designatedUnit",
+   "model": "object := some .designatedUnit",
    "status": "proved",
    "same_case_doctrine": [
     "future_building"
    ],
-   "goal": "BrokerageAct w",
-   "proof": "exact brokerageAct_of_forming w (objectOk_of w hf.f4 (by simp [Obj.Covered])) hf.f1 hf.f2",
-   "note": "쟁점은 장차 건축될 아파트가 중개대상물인지이고 s16도 그 판단만 수긍했으므로 court_conclusion을 liable에서 brokerage_act로 고쳤다(2010다16519-1과 같은 처리). 동·호수가 특정되었다는 사실은 원심(a110)이 채웠다. 책임이 있다는 결론은 말하지 않는다."
+   "goal": "ObjectOk w",
+   "proof": "exact objectOk_of w hf.f4 (by simp [Obj.Covered])",
+   "note": "쟁점은 장차 건축될 아파트가 중개대상물인지다. 전에는 중개행위라는 것까지 목표로 두고 \"중개행위를 하였다\"(s11)를 사실로 받았으나, 그 구절은 피고 1이 다툰 원심의 평가(\"실질적으로 … 중개행위를 하였다고 봄이 상당하므로\")여서 전제에서 빼고 목표를 중개대상물로 좁혔다. 동·호수가 특정되었다는 사실은 원심(a110)이 채웠다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점과 s15·s16의 판단은 장차 건축될 아파트의 한 호가 중개대상물인지뿐이다. 중개행위를 했는지와 책임은 s11·s12와 s18 이하에서 따로 판단하였다"
+   }
   },
   {
    "id": "2011다77870-3",

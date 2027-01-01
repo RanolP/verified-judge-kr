@@ -112,27 +112,30 @@
      "src": "s8",
      "quote": "위 주식의 정상가격으로 볼 수 있는 위 소외 공영토건과의 거래시의 주당가액인 금 10,300원 보다 낮은 가격으로 자산을 양도한 것으로 간주하고",
      "prop": "∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true ∧ e.amount = 10300",
-     "note": "금액은 주당 가액이다. 같은 문장의 '소외 동해생명의 총발행주식 1,000,000주를 주당 금 10,300원에 소외 공영토건에게 양도한 사실'이 그 매매다(같은 회사 주식의 매매이므로 own). 매매계약일은 적혀 있지 않아(1980. 7. 23.은 양도하기로 결정한 날) 옮기지 않았다."
-    }
-   ],
-   "assessments": [
+     "note": "금액은 주당 가액이다. 매매계약일은 적혀 있지 않아(1980. 7. 23.은 양도하기로 결정한 날) 옮기지 않았다."
+    },
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "이례에 속하는 회사의 경영권을 합쳐서 그 회사 총발행주식을 양도하는 거래가격은 주식만을 양도하는 정상적인 주식양도에 있어서의 객관적인 교환가치를 반영하는 일반적인 시가로 볼 수 없다고 한 점 또한 정당하다",
-     "prop": "∀ e, e ∈ w.used → e.kind = .sale → e.amount = 10300 → ¬ w.sound e"
+     "name": "f5",
+     "src": "s8",
+     "quote": "위 경영권 일체와 함께 소외 동해생명의 주식을 소유하는 각 주주들의 위임에 따라 소외 동해생명의 총발행주식 1,000,000주를 주당 금 10,300원에 소외 공영토건에게 양도한 사실",
+     "prop": "∀ e, e ∈ w.used → e.amount = 10300 → e.withControl = true",
+     "note": "원심 인정사실이고, 경영권 일체를 함께 양도했다는 인정에 대법원이 s9에서 수긍했다."
     }
    ],
-   "goal": "¬ Lawful w",
+   "assessments": [],
+   "goal": "ControlPriceMisused w",
    "doctrines_used": [
-    "objective_value"
+    "control_sale_price"
    ],
    "status": "proved",
-   "proof": "obtain ⟨e, he, hk, ho, hamt⟩ := hf.f4\nexact not_lawful_market_of_not_market hf.f3 he (not_market_of_not_sound (ha.a1 e he hk hamt))",
-   "model": "act := some .old\nasset := .unlistedShare\nmethod := .market\nused := [{ kind := .sale, amount := 10300, date := none, own := true }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ _ h\nexact h",
+   "proof": "obtain ⟨e, he, hk, ho, hamt⟩ := hf.f4\nexact ⟨hf.f3, Or.inr hf.f2, e, he, hk, ho, hf.f5 e he hamt⟩",
+   "model": "act := some .old\nasset := .unlistedShare\nmethod := .market\nused := [{ kind := .sale, amount := 10300, date := none, own := true, withControl := true }]",
+   "consistent_proof": "refine ⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩, ?_⟩\nintro e he _\nrw [List.mem_singleton.mp he]",
    "note": "법인세 사건이다(저가양도 차액을 기부금으로 본 처분). 시가 개념을 상속세법 시행령 제5조 제1항에서 빌려 썼고, 과세관청이 시가로 삼은 매매가액이 시가가 아니라는 것이 결론이다. 상속·증여가 아니므로 cause와 baseDate(양도일 1980. 3. 14.)는 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -135,7 +135,8 @@
      "src": "s11",
      "quote": "1993. 2. 24. 퇴임한 이상, 그 때 삼청교육 피해자들의 신뢰는 상실되어 손해배상청구권이 발생하였다고 할 것이고",
      "prop": "w.tortOn 19930224",
-     "note": "대법원 스스로의 기산점 판단. s12는 임기 만료 다음날인 1993. 2. 25.부터 5년을 센다(초일 불산입과 같은 결과)."
+     "note": "대법원 스스로의 기산점 판단. s12는 임기 만료 다음날인 1993. 2. 25.부터 5년을 센다(초일 불산입과 같은 결과).",
+     "disputed": true
     }
    ],
    "goal": "Lapsed w",
@@ -145,7 +146,19 @@
    "status": "proved",
    "proof": "refine lapsed_of_long w (long_lapsed_intro w 19930224 20010915 hf.f1 ha.a1 hf.f3 ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\ndecide",
    "model": "debtor := .state\nclaimDate := some 20010915\ntortOn := fun d => d = 19930224",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   }
  ]
 }

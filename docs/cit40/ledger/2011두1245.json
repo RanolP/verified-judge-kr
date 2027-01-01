@@ -237,20 +237,42 @@
      "prop": "w.conditionMet = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s18",
+     "quote": "용도변경이 성사될 경우에 지급받을 수 있는 나머지 매매대금",
+     "prop": "w.contingent = true",
+     "disputed": true,
+     "note": "세 차례 매매계약의 경위와 내용 등 제반 사정을 종합해 \"약정한 것으로 봄이 상당\"하다고 한 계약 해석이다(s18). 피고가 익금 귀속을 다투었고 s20이 수긍했다."
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s20",
     "quote": "원심의 판단에 상고이유의 주장과 같이 매매대금의 익금 귀속"
    },
-   "model": "item := .asset\nconditionMet := some false",
+   "model": "item := .asset\nconditionMet := some false\ncontingent := true",
    "same_case_doctrine": [],
    "goal": "Outside w",
-   "proof": "exact Or.inr (.conditionPending (.inl hf.f1) hf.f2)",
+   "proof": "exact Or.inr (.conditionPending (.inl hf.f1) ha.a1 hf.f2)",
    "doctrines_used": [
     "exercisableYear"
    ],
-   "note": "실제로 받은 1,100억 원 외의 나머지 매매대금에 관한 것이다. 이전자금 110억 원(s19)은 말하지 않는다. 나머지 대금이 용도변경을 조건으로 한다는 것은 원심이 해석한 약정의 내용이고 대법원이 수긍했다."
+   "note": "실제로 받은 1,100억 원 외의 나머지 매매대금에 관한 것이다. 이전자금 110억 원(s19)은 말하지 않는다. 나머지 대금이 용도변경을 조건으로 한다는 것은 원심이 해석한 약정의 내용이고 대법원이 수긍했다. 제반 사정을 종합한 해석이라 사실에서 판단 전제로 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 s18이 판단하고 s20이 수긍한 것은 나머지 매매대금을 \"2004 사업연도에 귀속되는 익금으로 볼 수 없다\"는 것이다. 이전자금(s19)은 이 쟁점이 아니다.",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제147조",
+      "quote": "정지조건있는 법률행위는 조건이 성취한 때로부터 그 효력이 생긴다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "6591"
+     }
+    ]
+   }
   },
   {
    "id": "2011두1245-4",

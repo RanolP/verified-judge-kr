@@ -141,7 +141,11 @@
    "proof": "simp [QualifiedTechBusiness, hf.f2]",
    "same_case_doctrine": [
     "designQualification"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 판단은 시행령 제35조 제2호 (다)목의 면세대상 인적용역이 아니라는 것이고 목표도 그것이다"
+   }
   }
  ]
 }

@@ -53,7 +53,7 @@ theorem partial_holding (w : World) (hf : Findings w) : ¬ OldLaw w ∧ (TypeMet
   simp only [TypeMet, hf.f3] at ht
   rcases ht.2 with h | h
   · simp [OldLaw, hf.f1] at h
-  · exact h.2
+  · exact h.2.1
 
 #assert_no_extra_axioms partial_holding
 

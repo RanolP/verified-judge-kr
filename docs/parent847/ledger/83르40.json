@@ -393,7 +393,11 @@
    "status": "proved",
    "proof": "exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f1))))",
    "model": "living := some .apartNoContact\nmarriedOn := some 19491215\nmarriageEnded := some 19660730\nchildBorn := some 19580906\nbornByWife := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 피청구인이 청구외 10의 친생자로 추정된다는 청구인의 주장이고(s48-s50) 결론은 추정되지 못한다는 것뿐이다(s62)."
+   }
   }
  ]
 }

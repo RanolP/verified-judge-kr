@@ -42,10 +42,10 @@ structure Assessments (w : World) : Prop where
   a1 : w.filingConfirmed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : EraB w → DecLacks w 14083 19940101 → Lawful w := by
-  intro hB hD
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Unprovable w → EraB w → DecLacks w 14083 19940101 → Lawful w := by
+  intro hU hB hD
   simp only [Lawful, hf.f1]
-  exact Or.inr (Or.inr ⟨hB.1, Or.inl (.docs hB hD hf.f3 ha.a1)⟩)
+  exact Or.inr (Or.inr ⟨hB.1, Or.inl (.docs hB hD hf.f3 ⟨ha.a1, hU⟩)⟩)
 
 #assert_no_extra_axioms partial_holding
 

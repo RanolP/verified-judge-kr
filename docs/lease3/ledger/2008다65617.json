@@ -296,7 +296,8 @@
      "name": "a1",
      "src": "s27",
      "quote": "원고로부터 그 임대권한을 묵시적으로 부여받았다고 봄이 상당하다",
-     "prop": "w.lessorAuthorized"
+     "prop": "w.lessorAuthorized",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -304,12 +305,16 @@
    ],
    "status": "proved",
    "model": "lessor := .nonOwner\nsite := some .gyeonggi\ndelivered := some 20050929\nregistered := some 20051019\nrescindedOn := some 20070327",
-   "note": "[약한 목표] 막는 사유는 보지 않는다. 해제는 2007. 3. 27.경 제기한 소로 이루어졌고(s23~s25) 정확한 날이 없어 전입신고(2005. 10. 19.) 뒤라는 것만 옮겼다. 해제 전에 대항요건을 갖춘 임차인이 민법 제548조 제1항 단서의 제3자라는 법리는 96다17653, 2003다12717이 말한다. 두 판결은 소유권을 취득했던 매수인에게서 임차한 사안이고, 아직 등기를 받지 않고 임대권한만 받은 매수인에게서 임차한 경우와 상대방이 매도인인 경우는 이 판결이 말한다. a1(임대권한)은 전부터 있던 판단 전제다.",
+   "note": "[약한 목표] 막는 사유는 보지 않는다. 해제는 2007. 3. 27.경 제기한 소로 이루어졌고(s23~s25) 정확한 날이 없어 전입신고(2005. 10. 19.) 뒤라는 것만 옮겼다. 해제 전에 대항요건을 갖춘 임차인이 민법 제548조 제1항 단서의 제3자라는 법리는 96다17653, 2003다12717이 말한다. 두 판결은 소유권을 취득했던 매수인에게서 임차한 사안이고, 아직 등기를 받지 않고 임대권한만 받은 매수인에게서 임차한 경우와 상대방이 매도인인 경우는 이 판결이 말한다. a1(임대권한)은 전부터 있던 판단 전제다. [강도 검토 2027-01] 임대권한(a1)을 \"이행으로 인도받은 매수인은 적법하게 임대할 수 있다\"(2007다38908)로 갈음했던 것을 되돌렸다. 해제를 해제조건으로 임대권한을 받은 매수인이면 인도를 받았어도 대항할 수 없고(95다32037), 이 판결도 권한을 묵시적으로 부여받았다는 판단(s27)을 거쳐 결론에 이르렀다.",
    "same_case_doctrine": [
     "rescission_third_party"
    ],
    "goal": "RescissionSafe w",
-   "proof": "obtain ⟨x, hx, hxl⟩ := hf.f3\nobtain ⟨r, hr, hlt⟩ := hf.f7\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ha.a1, r, hr, effective_intro w r x 20051019 hx hf.f4 (Nat.lt_of_le_of_lt hxl hlt) hlt⟩"
+   "proof": "obtain ⟨x, hx, hxl⟩ := hf.f3\nobtain ⟨r, hr, hlt⟩ := hf.f7\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ha.a1, r, hr, effective_intro w r x 20051019 hx hf.f4 (Nat.lt_of_le_of_lt hxl hlt) hlt⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s26~s34가 판단한 것은 분양계약이 해제되어도 피고가 권리를 침해받지 않는 제3자로서 임차권을 주장할 수 있는지뿐이고 결론 문장(s30)이 바로 그것이다"
+   }
   }
  ]
 }

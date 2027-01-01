@@ -97,26 +97,22 @@
      "prop": "w.booksNotExamined = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "추계조사 결정의 필요성이 있다는 점을 인정할 자료가 없으므로",
-     "prop": "w.futilityNotShown",
-     "note": "s8에서 이 법원이 직접 판단. 94누15202 예외의 배제."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
-   "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3, ha.a1⟩",
-   "note": "법원의 이유는 \"추계 필요성을 인정할 자료가 없다\"이고, 그 말 대신 비치 장부를 조사하지 않았다는 사실로 증명했다.",
-   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true\nfutilityNotShown := True",
+   "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inr hf.f3, h⟩",
+   "note": "법원의 이유는 \"추계 필요성을 인정할 자료가 없다\"이고, 그 말 대신 비치 장부를 조사하지 않았다는 사실로 증명했다. 결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다.",
+   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true",
    "same_case_doctrine": [
     "procedure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8에 조사해도 결정할 수 없음이 명백하다는 예외 사정은 주장도 판단도 없다. s8은 추계의 필요성이 있다는 점을 인정할 자료가 없다고만 했다."
+   }
   }
  ]
 }

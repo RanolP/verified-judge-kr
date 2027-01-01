@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s29] 원문: "원심이 피고의 소멸시효항변을 신의성실의 원칙에 반하는 권리남용에 해당한다고 보아 이를 배척한 것은 결과적으로 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: criminal_comp
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "대법원이 2011. 4. 14. 검사의 상고를 기각하여 같은 날 위 재심판결이 확정된 사실" -/
   f1 : w.acquittalFinalDate = some 20110414
@@ -35,15 +37,16 @@ structure Findings (w : World) : Prop where
   f4 : w.claimDate = some 20120223
   /-- [s26] 원문: "피고 소속인 국군보안사령부" -/
   f5 : w.debtor = .state
+  /-- [s26] 원문: "불법 체포·구금당한 후 구타, 각종 고문 등의 가혹행위를 당하여" -/
+  f6 : w.illegalInvestigation = true
+  /-- [s26] 원문: "피의사실에 대한 허위 자백을 하고, 이를 기초로 ‘반국가단체인 조총련의 관련자 기무라에 포섭되어 1982년부터 1984년까지 북한의 지령과 공작금을 받고 일본과 한국에서 간첩활동을 하였다.’는 등의 범죄사실로 국가보안법위반(간첩 등)으로 공소가 제기되어" -/
+  f7 : w.taintedEvidence = true
+  /-- [s26] 원문: "1986. 7. 22. 서울고등법원에서 징역 7년과 자격정지 7년을 선고받았으며, 그 무렵 그 판결이 확정된 사실" -/
+  f8 : w.convicted = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s27] 원문: "원고 1에 대한 재심판결이 확정된 2011. 4. 14.까지는 원고들이 피고에 대해 이 사건 손해배상청구권을 행사할 것을 기대할 수 없는 객관적인 사실상의 장애가 있었다고 볼 수 있다" -/
-  a1 : w.barLiftedOn 20110414
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
   obtain ⟨f, hf3, hle⟩ := hf.f3
-  refine Or.inr (Or.inr ⟨20110414, 20120223, Or.inl ha.a1, hf.f4, ?_⟩)
+  refine Or.inr (Or.inr ⟨20110414, 20120223, relief_of_ruled (.retrial (by simp [hf.f5]) hf.f6 hf.f7 hf.f8 hf.f1), hf.f4, ?_⟩)
   exact .criminalComp 20110427 f hf.f1 hf.f2 (by decide) hf3 hle (by decide)
 
 #assert_no_extra_axioms holding
@@ -52,14 +55,16 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarr
 def model : World :=
   { World.base with
     debtor := .state
+    illegalInvestigation := true
+    taintedEvidence := true
+    convicted := true
     acquittalFinalDate := some 20110414
     compClaimDate := some 20110427
     compFinalDate := some 20111018
-    claimDate := some 20120223
-    barLiftedOn := fun d => d = 20110414 }
+    claimDate := some 20120223 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, ⟨20111018, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, ⟨20111018, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

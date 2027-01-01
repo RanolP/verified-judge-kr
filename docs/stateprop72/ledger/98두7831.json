@@ -120,21 +120,24 @@
      "name": "f4",
      "src": "s7",
      "quote": "사용·수익허가권자인 소외 2로부터 이 사건 토지의 점유사용을 넘겨받으면서 피고의 승낙을 받지 아니하고",
-     "prop": "w.permit = some .fromThirdParty"
+     "prop": "w.permit = some .fromPermittee"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "third_party_no_effect"
+    "permittee_transfer_no_effect"
    ],
-   "model": "property := some .stateOwned\nuse := some .ownsStructure\npermit := some .fromThirdParty",
-   "note": "사용허가권자에게서 관리청의 승낙 없이 점유를 넘겨받은 사실(s7의 구체 사실을 s8이 수긍)에서, 이 판결이 세운 법리(승인 없는 점유 양수는 무단점유)로 끌어냈다. 무단점유라는 판단은 전제로 받지 않았다. 빠지는 사유는 다투어지지 않았다. 파기환송은 요율(쟁점 2) 때문이다. 점유를 넘겨받은 사람은 원고의 아버지(소외 1)이고, 원고는 1989. 9. 5. 그 건물을 증여받아 점유를 이었다.",
+   "model": "property := some .stateOwned\nuse := some .ownsStructure\npermit := some .fromPermittee",
+   "note": "사용허가권자에게서 관리청의 승낙 없이 점유를 넘겨받은 사실(s7의 구체 사실을 s8이 수긍)에서, 이 판결이 세운 법리(승인 없는 점유 양수는 무단점유)로 끌어냈다. 무단점유라는 판단은 전제로 받지 않았다. 빠지는 사유는 다투어지지 않았다. 파기환송은 요율(쟁점 2) 때문이다. 점유를 넘겨받은 사람은 원고의 아버지(소외 1)이고, 원고는 1989. 9. 5. 그 건물을 증여받아 점유를 이었다. 2027-01 점검: 권한 없는 사람에게서 빌린 경우(94누4318)와 사용권자에게서 승인 없이 넘겨받은 경우를 나눴다.",
    "status": "proved",
    "goal": "Liable w",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· simp [Covered, hf.f1, hf.f2]\n· simp [Occupies, hf.f3]\n· simp [Unpermitted, hf.f4]",
    "same_case_doctrine": [
-    "third_party_no_effect"
-   ]
+    "permittee_transfer_no_effect"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "98두7831-2",
@@ -172,13 +175,16 @@
     "station_rate"
    ],
    "model": "regime := .state\nstationShopRate := true\nshopBuildingPublic := some false",
-   "note": "결론은 \"다방·휴게소 사용 요율(150/1,000)을 적용할 수 없다\"이다. 정당한 요율이나 정당한 변상금액은 판결문에 없다.",
+   "note": "결론은 \"다방·휴게소 사용 요율(150/1,000)을 적용할 수 없다\"이다. 정당한 요율이나 정당한 변상금액은 판결문에 없다. 2027-01 점검: 이 해석을 말한 다른 판결은 찾지 못해 법리 근거가 이 판결뿐이다.",
    "status": "proved",
    "same_case_doctrine": [
     "station_rate"
    ],
    "goal": "StationRateWrong w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

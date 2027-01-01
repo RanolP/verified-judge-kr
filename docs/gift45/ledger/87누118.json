@@ -137,8 +137,7 @@
      "name": "f2",
      "src": "s14",
      "quote": "타인명의로 당첨된 아파트당첨권",
-     "prop": "w.asset = .contractualClaim",
-     "note": "Asset.contractualClaim의 설명이 아파트 분양권·당첨권을 든다."
+     "prop": "w.asset = .presaleRight"
     },
     {
      "name": "f3",
@@ -148,13 +147,6 @@
      "note": "분양자명부·분양계약서에 원고 이름으로 적혔다(s9 뒷부분 '아파트분양회사가 관리하고 있는 분양자명부 또는 분양계약서'). 원심 인정사실이고 대법원은 이를 전제로 판단했다(s14)."
     },
     {
-     "name": "f4",
-     "src": "s9",
-     "quote": "1983. 원고명의로 액면 금 4,000,000원의 주택청약예금에 가입하여 같은 해 11. 원고명의로 원심설시 삼익아파트 1동을 당첨받아 같은달 25 주식회사 삼익주택과 분양계약을 체결",
-     "prop": "w.regDate = some 19831125",
-     "note": "1983. '같은 해 11.' '같은달 25'. 원고 이름으로 분양계약을 체결한 날(계약상 장부에 이름이 오른 날)을 옮겼다. 법률상 등기등을 한 날이라는 뜻은 아니다."
-    },
-    {
      "name": "f5",
      "src": "s9",
      "quote": "같은 해 11.20 분양계약자 명의를 원고로부터 그의 명의로 변경하고",
@@ -162,15 +154,21 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Deemed w",
+   "goal": "¬ NameLent w",
    "doctrines_used": [
-    "target_legal_registry"
+    "presale_right"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nhave _ := hf.f5\napply not_deemed_of_not_target\n· simp [Target, hf.f2]\n· simp [Lacks, hf.f1, hf.f4]",
-   "model": "asset := .contractualClaim\nrecord := .contractualList\nregDate := some 19831125\nreturnKind := .assetToTrustor",
-   "note": "결론 문장은 s14에서 s15('상속세법 제32조의2 제1항에 규정된 재산이라고 할 수 없는 것이다')로 이어진다. s18도 '이 사건 과세처분은 전부가 위법하다'고 한다. 명의 변경일(1984.11.20)은 구절의 '같은 해'가 1984년임이 앞 구절(1984.3.9까지)에서 드러나지만 인용 구절 하나에 연도가 없어 returnDate로 옮기지 않았다. 실질소유자에 관한 구절(s10 '아파트분양권의 실질소유자인 소외 허 찬')은 원심 판단 소개이고 대법원이 따로 수긍하지 않아 받지 않았다. (검토) 결론 구절을 s14의 주어 부분에서 결론을 말하는 s15로 바꿨다.",
-   "same_case_doctrine": []
+   "proof": "intro h\nhave ht := h.2.1\nsimp [Target, hf.f2] at ht",
+   "model": "asset := .presaleRight\nrecord := .contractualList\nreturnKind := .assetToTrustor",
+   "note": "결론 문장은 s14에서 s15('상속세법 제32조의2 제1항에 규정된 재산이라고 할 수 없는 것이다')로 이어진다. s18도 '이 사건 과세처분은 전부가 위법하다'고 한다. 명의 변경일(1984.11.20)은 구절의 '같은 해'가 1984년임이 앞 구절(1984.3.9까지)에서 드러나지만 인용 구절 하나에 연도가 없어 returnDate로 옮기지 않았다. 실질소유자에 관한 구절(s10 '아파트분양권의 실질소유자인 소외 허 찬')은 원심 판단 소개이고 대법원이 따로 수긍하지 않아 받지 않았다. (검토) 결론 구절을 s14의 주어 부분에서 결론을 말하는 s15로 바꿨다. (2027-01) 분양계약일을 등기등을 한 날(regDate)로 옮긴 것은 구절보다 넓어 뺐다. 그 날짜로 구법 사건이 아님을 보이던 부분도 없애고, 법원이 판단한 조항에 맞춰 목표를 바꿨다.",
+   "same_case_doctrine": [
+    "presale_right"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s15)은 아파트당첨권이 상속세법 제32조의2 제1항에 규정된 재산이라고 할 수 없다는 것뿐이고, 그 조항이 처분의 근거다(s10)"
+   }
   }
  ]
 }

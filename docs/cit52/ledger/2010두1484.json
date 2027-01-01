@@ -727,19 +727,36 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s17",
-     "quote": "당시의 시가보다 높은 행사가격을 정하여 주식매입선택권을 부여한 것은 부당행위계산 부인의 대상이 되는 저가양도에 해당하지 않는다",
-     "prop": "¬ Below w"
+     "src": "s16",
+     "quote": "평가한 원고 회사 주식의 시가가 6,238원이었으므로",
+     "prop": "Market w 6238 ∧ ∀ m, Market w m → m = 6238",
+     "note": "주식매입선택권을 부여한 계약 당시의 시가다. 금액은 원심이 확정했고 다투지 않았다. 증권거래법 시행령의 방법으로 평가한 값을 법원이 당시의 시가로 본 것(s17 \"당시의 시가보다 높은 행사가격\")이라 사실이 아니라 판단 전제로 둔다. 다툰 점은 행사 때가 아니라 부여 때의 시가와 견주는가이고, 그것은 법리 deal_time이 말한다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "deal_time"
+   ],
    "status": "proved",
-   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f3]\nexact ha.a1",
-   "model": "decreeBefore := some 21302\nform := .transfer\nprice := 6300\ntiesFromTaxpayer := [.officerOrEmployee]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base]⟩, ⟨?_⟩⟩\nrintro ⟨m, hm, -, -⟩\ncases hm <;> simp_all [model, World.base, ComparableOk]",
-   "same_case_doctrine": [],
-   "note": " 하급심(원심 2009누18617이 제1심 2009구합7134 이유를 인용)을 보았으나 더한 인정사실은 없다. 부여 계약일은 제1심이 '2000. 3. 17.경'이라고만 적어(b9) 정확한 날짜로 옮기면 구절보다 더 말하게 되므로 옮기지 않았다(검토에서 뺌, 증명에는 쓰이지 않는다). 부여 당시 시가 6,238원은 증권거래법 시행령의 평가방법에 따른 값이어서(s16) 시행령 제89조의 시가 근거(comparables·listedClose)로 옮길 수 없고, ¬ Below w는 판단 전제로 둔다."
+   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f3]\nrintro ⟨m, hm, hlt, -⟩\nhave h := ha.a1.2 m hm\nhave hp := hf.f4\nomega",
+   "model": "decreeBefore := some 21302\nform := .transfer\nprice := 6300\ntiesFromTaxpayer := [.officerOrEmployee]\ncomparables := [{ amount := 6238 }]\ncomparableFit := fun _ => True",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base]⟩, ⟨.comparable { amount := 6238 } ⟨by simp [model], rfl, trivial⟩, ?_⟩⟩\nintro m hm\ncases hm <;> simp_all [model, World.base, ComparableOk]",
+   "same_case_doctrine": [
+    "deal_time"
+   ],
+   "note": "하급심(원심 2009누18617이 제1심 2009구합7134 이유를 인용)을 보았으나 더한 인정사실은 없다. 부여 계약일은 제1심이 '2000. 3. 17.경'이라고만 적어(b9) 정확한 날짜로 옮기면 구절보다 더 말하게 되므로 옮기지 않았다(검토에서 뺌, 증명에는 쓰이지 않는다). [2027-01 강도] 저가양도가 아니라는 판단 대신 부여 당시의 시가와 행사가격에서 끌어냈다. 법원은 주가가 단기간에 급격히 오를 것이 명확히 예상되었다는 등의 특별한 사정도 엿보이지 않는다고 했다(s17). 규칙에는 이 예외를 나타내는 자리가 없어 전제로 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제88조",
+      "quote": "자산을 시가보다 낮은 가액으로 양도한 경우",
+      "via": "2010두1484 s14"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

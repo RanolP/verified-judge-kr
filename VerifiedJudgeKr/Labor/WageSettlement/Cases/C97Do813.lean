@@ -25,26 +25,32 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: rep_is_manager
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s44] 원문: "구 근로기준법(1997. 3. 13. 법률 제5305호로 폐지, 이하 같다) 제30조의 금품청산의무위반의 점" -/
   f1 : w.charge = .lsa
   /-- [s61] 원문: "피고인 4은 위 회사의 대표이사로 선임됨으로써" -/
   f2 : w.role = some .corpRep
+  /-- [s24] 원문: "위 회사 소속 모든 근로자들" -/
+  f3 : w.ownStaff = true
+  /-- [s37] 원문: "월급을 받으면서 맡은 바의 소속 임무만을 수행하는" -/
+  f4 : w.repExcluded = some false
 
 theorem holding (w : World) (hf : Findings w) : Employer w := by
   have _ := hf.f1
-  exact Or.inr (Or.inl (Or.inl hf.f2))
+  exact Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f4], Or.inl hf.f3⟩))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := some .corpRep }
+    role := some .corpRep
+    ownStaff := true
+    repExcluded := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -82,7 +88,7 @@ def model : World :=
     worker := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer, BusinessManager]
+  refine ⟨⟨?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]
 
 #assert_no_extra_axioms consistent
 

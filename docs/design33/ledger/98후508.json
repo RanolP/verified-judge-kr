@@ -195,7 +195,7 @@
    "status": "proved",
    "conclusion": {
     "src": "s11",
-    "quote": "원심이 인용의장이 기재된 갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로 이 사건 등록의장은 그 출원 전에 국외에서 반포된 인용의장과 유사한 의장이므로 의장법 제5조 제1항 제3호에 위배되어 등록된 것이라는 취지에서 그 등록을 무효라고 판단한 조치는 정당한 것으로 수긍이 가고"
+    "quote": "갑 제4호증의 발행일자 무렵 그것이 반포되었음을 전제로"
    },
    "model": "filed := some 19910518\npriorBeforeFiling := some true\nchannel := some .printed\ncatalogMade := true",
    "doctrines_used": [
@@ -205,7 +205,20 @@
     "catalog"
    ],
    "goal": "PriorArt w",
-   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)"
+   "proof": "obtain ⟨f, hw, hlt⟩ := hf.f2\nrefine ⟨by simp only [BeforeFiling, hf.f4]; exact Or.inl hf.f1, ?_, Or.inr (Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f5⟩))⟩\nsimp only [ChannelCounts, hf.f3]\nexact Or.inr (Or.inl ⟨f, hw, Nat.le_trans (by decide) (Nat.le_of_lt hlt)⟩)",
+   "note": "국외에서 반포된 간행물도 든다는 것은 조문의 문언이다. 1991. 5. 17. 발행과 출원 전이라는 것은 원심의 인정을 대법원이 수긍한 것이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 간행물의 반포에 관한 상고이유 제2점이고 법원의 답은 발행일 무렵 반포되었다고 본 것이 정당하다는 것이다(s10·s11). 유사 여부와 등록무효는 98후508-1의 결론이다",
+    "basis_law": [
+     {
+      "law": "구 의장법",
+      "article": "제5조 제1항 제2호",
+      "quote": "국내 또는 국외에서 반포된 간행물에 기재된 의장",
+      "via": "92후377 s8"
+     }
+    ]
+   }
   }
  ]
 }

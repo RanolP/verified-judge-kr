@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s11] 원문: "아직 소멸시효가 완성되지 아니하였다고 판단한 원심은 소멸시효의 기산점에 관한 법리오해의 잘못이 있다 할 것이니"
+
+**미증명** (other): 이 판결의 법리(위법하게 분배된 농지를 전전 매수한 원고들의 손해배상청구권은 늦어도 분배에 따른 소유권이전등기가 끝난 날부터 5년이 지나 시효로 소멸했다)는 대법원 1979. 12. 26. 선고 77다1894, 1895 전원합의체 판결이 74다3 판결을 들어 변경했다. 변경된 법리로는 국가의 위법한 처분을 믿고 부동산을 산 사람의 손해는 그 등기가 말소될 것이 확실시되어 손해가 현실화한 때부터 시효가 진행하는데, 그 시점에 관한 인정사실이 없다. 폐기된 법리로 결론을 끌어내던 증명을 내렸다(2027-01).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,15 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "소유권이전등기가 완료된 원판결 첨부 목록 제3부동산에 대한 1963.1.21 제5.11 각 부동산에 대한 1961.5.6을 기준으로 하더라도" -/
   a1 : ∃ t, w.tortOn t ∧ t ≤ 19630121
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
-  obtain ⟨c, hc, h⟩ := hf.f3
-  obtain ⟨t, ht, hle⟩ := ha.a1
-  refine lapsed_of_long w (long_lapsed_intro w t c hf.f1 ht hc ?_)
-  rw [longYears_of_public_debtor w (by simp [hf.f2])]
-  exact addYears_lt_of_le hle h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

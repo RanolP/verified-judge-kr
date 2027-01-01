@@ -147,7 +147,25 @@
     "exception_by_nature"
    ],
    "goal": "HearingUnlawful w",
-   "proof": "have hb : HearingByOther w := Or.inr hf.f7\nrefine ⟨by simp [Disposition, hf.f1], Or.inr hb, ⟨Or.inl hf.f2, Or.inl hb, ?_⟩, ?_⟩\n· intro h\n  simp [HearingDone, hf.f5] at h\n· rintro (⟨g, hg, h⟩ | ⟨hg, _⟩)\n  · simp [hf.f6] at hg\n    subst hg\n    exact h\n  · simp [hf.f6] at hg"
+   "proof": "have hb : HearingByOther w := Or.inr hf.f7\nrefine ⟨by simp [Disposition, hf.f1], Or.inr hb, ⟨Or.inl hf.f2, Or.inl hb, ?_⟩, ?_⟩\n· intro h\n  simp [HearingDone, hf.f5] at h\n· rintro (⟨g, hg, h⟩ | ⟨hg, _⟩)\n  · simp [hf.f6] at hg\n    subst hg\n    exact h\n  · simp [hf.f6] at hg",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 공중위생법",
+      "article": "제24조 제1호",
+      "quote": "행정청이 유기장업허가를 취소하기 위하여는 청문을 실시하여야 하고",
+      "via": "2000두3337 s8"
+     },
+     {
+      "law": "행정절차법",
+      "article": "제22조 제1항 제1호",
+      "quote": "다른 법령등에서 청문을 실시하도록 규정하고 있는 경우",
+      "file": "kr/행정절차법/법률.md",
+      "promulgation": "5241"
+     }
+    ]
+   }
   }
  ]
 }

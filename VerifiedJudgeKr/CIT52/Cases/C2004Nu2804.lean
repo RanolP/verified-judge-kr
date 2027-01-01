@@ -20,10 +20,10 @@ namespace I1
 ## 쟁점 2004누2804-1 — hold-out(사후 검증)
 
 법원의 결론: 부당행위계산으로 부인한다
-[s44] 원문: "구 법인세법 제20조의 부당행위계산 부인의 대상이 된다고 보아, 이 사건 매매계약 당시의 시가인 1,930,880,000원을 상회하는 2,015,631,050원과 이 사건 매매대금의 차액을 소외 1에 대한 상여로 소득처분한 후 근로소득세를 부과한 이 사건 처분은 적법하다"
+[s44] 원문: "구 법인세법 제20조의 부당행위계산 부인의 대상이 된다고 보아"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것, 이하 같다) 제20조" -/
   f1 : w.lawBefore = some 5581
@@ -39,20 +39,20 @@ structure Findings (w : World) : Prop where
   f6 : Tie.officerOrEmployee ∈ w.tiesFromTaxpayer
   /-- [s17] 원문: "이 사건 토지에 관한 매매계약" -/
   f7 : w.asset = .other
-  /-- [s42] 원문: "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다" -/
-  f8 : w.appraisals = [1930880000]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s39] 원문: "이 사건 토지의 객관적 교환가치를 인정할 자료가 없는 이상 시가가 불분명한 경우에 해당하므로" -/
   a1 : ∀ c, ¬ ComparableOk w c
   /-- [s38] 원문: "이 사건 매매계약은 정상적인 경제인의 합리적인 거래형식이 아닌 비정상적인 행위에 해당한다" -/
   a2 : ¬ w.rational
+  /-- [s42] 원문: "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다" -/
+  a3 : w.appraisals = [1930880000]
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨Or.inl ⟨.officerOrEmployee, hf.f6, by simp [TieQualifies]⟩, ?_, ha.a2⟩
   simp only [TypeMet, hf.f3]
-  refine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a1 (by simp [AppraisalAllowed, hf.f7]) hf.f8, by simp [hf.f5], ?_⟩
+  refine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a1 (by simp [AppraisalAllowed, hf.f7]) ha.a3, by simp [hf.f5], ?_⟩
   simp [GapOk, ThresholdOff, decreeLacks, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -69,10 +69,7 @@ def model : World :=
     appraisals := [1930880000] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by simp [model], rfl, rfl⟩, ⟨?_, ?_⟩⟩
-  · intro c hc
-    simp [ComparableOk, model, World.base] at hc
-  · simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

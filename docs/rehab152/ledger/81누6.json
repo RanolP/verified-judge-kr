@@ -126,9 +126,9 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "원고에게 원천징수의무가 있다 하여 부과한 것인데",
-     "prop": "w.cause = some .taxWithheld",
-     "note": "부과처분의 내용(원천징수하는 갑종근로소득세)만 옮겼다."
+     "quote": "대표자에게 지급한 것으로 처분한 상여에 따른 소득에 대하여 원고에게 원천징수의무가 있다 하여 부과한 것인데",
+     "prop": "w.cause = some .bonusNotice",
+     "note": "부과처분의 내용(인정상여의 원천징수 갑종근로소득세)만 옮겼다."
     },
     {
      "name": "f2",
@@ -147,14 +147,19 @@
    "assessments": [],
    "goal": "¬ Rehab118 w",
    "doctrines_used": [
-    "tax_accrual"
+    "tax_accrual",
+    "bonus_notice"
    ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nintro hb\nsimp only [Rehab118, hf.f1, CauseBefore, hd, hf.f2] at hb\nrcases hb with h | ⟨h, _⟩\n· exact Nat.lt_asymm h hlt\n· exact Nat.lt_irrefl _ (h ▸ hlt)",
-   "model": "cause := some .taxWithheld\ncommence := some 19770429\ncauseOn := some 19770816",
+   "model": "cause := some .bonusNotice\ncommence := some 19770429\ncauseOn := some 19770816",
    "same_case_doctrine": [
+    "bonus_notice",
     "tax_accrual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "81누6-2",
@@ -196,7 +201,10 @@
    "proof": "obtain ⟨h, hh, hle⟩ := hf.f3\nrefine not_forfeited_of_present w (not_absent_of_tax_filed w hf.f1 ?_)\nsimp only [NotFiled, hf.f2, hh]\nexact fun hn => hn (Or.inl (Nat.lt_of_lt_of_le (by decide) hle))",
    "model": "tax := true\nfiledOn := some 19780527\nhearingEnd := some 19780601",
    "note": "법원은 이 법인세가 정리채권이라고도 하였다(s11). 실권되지 않았다는 결론은 신고 시기에서 나온다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

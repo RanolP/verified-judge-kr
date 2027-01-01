@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공익채권이다
 [s21] 원문: "상대방인 해우의 미지급 매매대금채권이 공익채권이 되었다고 본 다음, 이 미지급 매매대금채권에 관한 한 해우는 공익채권자일 뿐 정리채권자가 아니므로"
 
-**미증명** (no_facts): 관리인이 이행을 선택한 사실은 있으나, 정리절차개시 당시 양쪽이 모두 이행을 완료하지 않았다는 인정사실(bothOpen)이 이 판결문에 없다. "판시 매매계약"이라고만 하고 내용을 적지 않았다. 매매계약상 채무의 대가관계를 말하는 판단 구절도 따로 없다. "미이행 쌍무계약"은 법리 문장과 허가 사항에 관한 일반적 설명에만 나온다.
+**미증명** (no_facts): 관리인이 이행을 선택한 사실은 있으나, 정리절차개시 당시 양쪽이 모두 이행을 완료하지 않았다는 인정사실(openState)이 이 판결문에 없다. "판시 매매계약"이라고만 하고 내용을 적지 않았다. 매매계약상 채무의 대가관계를 말하는 판단 구절도 따로 없다. "미이행 쌍무계약"은 법리 문장과 허가 사항에 관한 일반적 설명에만 나온다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,9 +33,9 @@ structure Findings (w : World) : Prop where
   f2 : w.elected = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.reciprocal → w.bothOpen = some true → Bilateral w := by
+theorem partial_holding (w : World) (hf : Findings w) : w.reciprocal → w.openState = some .both → Bilateral w := by
   intro h1 h2
-  exact ⟨h1, h2, Or.inl hf.f2⟩
+  exact ⟨Or.inl h1, by simp [BothOpen, h2], Or.inl hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 

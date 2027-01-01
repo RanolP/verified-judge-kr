@@ -110,27 +110,28 @@
      "src": "s10",
      "quote": "원고가 취소를 구하는 이 사건 각 보수 지급 결의",
      "prop": "w.suitKind = some .cancel"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s10",
      "quote": "위 새로운 주주총회결의가 부존재 또는 무효라거나 결의가 취소되었다고 볼 자료가 없는 이상",
-     "prop": "¬ w.ratifyDefective"
+     "prop": "w.ratifyFlawShown = some false"
     }
    ],
    "doctrines_used": [
     "reconfirmed"
    ],
-   "model": "ratified := some true\nmatter := some .officerPay\nsuitKind := some .cancel",
+   "model": "ratified := some true\nmatter := some .officerPay\nsuitKind := some .cancel\nratifyFlawShown := some false",
    "status": "proved",
-   "note": "법리의 출처인 2017다260902는 원문 미확인(s9의 인용).",
+   "note": "법리의 출처인 2017다260902는 원문 미확인(s9의 인용). 새 결의에 하자가 없다는 평가가 아니라 하자를 볼 자료가 없다는 사실(f4)로 옮겼다.",
    "same_case_doctrine": [
     "reconfirmed"
    ],
    "goal": "Reconfirmed w",
-   "proof": "exact ⟨hf.f1, ha.a1⟩"
+   "proof": "exact ⟨hf.f1, Or.inl hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

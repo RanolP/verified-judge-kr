@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s32] 원문: "신의칙에 반하는 것으로서 허용될 수 없다고 할 것이다"
+
+**미증명** (circular): 채무이행 거절이 현저히 부당하다는 다툰 판단(s32)을 그대로 받아야만 증명된다. 전제 a2는 결론 문장 안의 구절이고, 거기서 결론까지는 `DefenseBarred`의 한 갈래를 고르는 것뿐이다. 게다가 이 유형은 2012다202819 전원합의체(s83)가 채무자가 같은 처지의 다른 채권자에게는 변제하면서 이 채권자에게만 시효를 주장하는 것과 같은 정도의 사정이 있는 경우로 좁혔는데 판결문에 그런 사정이 없다. 법원이 중심으로 든 객관적 장애사유로 가려면 진실규명결정일부터 상당한 기간 안에 제소했다는 판단이나, 결정 뒤 국가가 아무 조치를 하지 않았다는 사실이 있어야 하는데 둘 다 문장이 없다. 신뢰가 부여된 날이 있다는 것만 부분 증명했다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -39,10 +41,11 @@ structure Assessments (w : World) : Prop where
   /-- [s32] 원문: "소멸시효완성의 항변을 하여 그 채무이행을 거절하는 것은 현저히 부당하여" -/
   a2 : w.grosslyUnfair
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  exact Or.inr (Or.inl ha.a2)
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ReliefOn w 20070626 := by
+  exact relief_of_truth_finding w 20070626 hf.f1 hf.f3
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

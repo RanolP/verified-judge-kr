@@ -132,11 +132,11 @@ inductive PartitionBy
   | mediation
   deriving Repr, DecidableEq
 
-/-- 구분소유적 공유에서 다툰 부분이 합의로 누구의 특정 부분에 드는가. -/
+/-- 구분소유적 공유에서 다툰 부분을 누가 쓰고 있는가. -/
 inductive PartHolder
-  /-- 청구인(그 앞사람 포함)이 쓰기로 한 부분. -/
+  /-- 청구인(그 앞사람 포함). -/
   | claimant
-  /-- 상대방이 쓰기로 한 부분. -/
+  /-- 상대방. -/
   | opponent
   deriving Repr, DecidableEq
 
@@ -240,7 +240,7 @@ structure World where
   claimsAsCoOwner : Option Bool
   /-- 분할 방법에 관한 협의가 이미 성립했다. `some false`는 성립하지 않았다는 것이다. -/
   agreementReached : Option Bool
-  /-- 분할의 소에 공유자 전원이 당사자가 되었다. `some false`는 빠진 공유자가 있다는 것이다. -/
+  /-- 분할의 소에 (사실심 변론종결 때의) 공유자 전원이 당사자가 되었다. `some false`는 빠진 공유자가 있다는 것이다. -/
   allParties : Option Bool
   /-- 공유자의 금전채권자가 공유자를 대위해 분할을 청구했다. -/
   byMoneyCreditor : Option Bool
@@ -269,8 +269,10 @@ structure World where
   -- 2027-01에 더한 사실
   /-- 구분소유적 공유에서 청구인이 합의의 당사자이거나, 구분된 특정 부분을 매수하면서 등기만 공유지분으로 이전받은 사람이다. -/
   heldSpecificPart : Option Bool
-  /-- 구분소유적 공유에서 다툰 부분이 합의로 누구의 특정 부분에 드는가. -/
-  disputedPart : Option PartHolder
+  /-- 구분소유적 공유에서 면적의 비율이 아니라, 각자 지어 쓰고 있는 현황대로 나누어 쓰기로 합의했다. -/
+  boundaryAsUsed : Option Bool
+  /-- 다툰 부분(돌려 달라는 땅, 상대방 명의의 지분등기가 미치는 땅)을 누가 특정하여 쓰고 있는가. 누구의 부분이라는 판단은 담지 않는다. -/
+  disputedUsedBy : Option PartHolder
   /-- 분할 판결이 공유지분에 마친 등기의 말소를 명한 상대. -/
   cancelTarget : Option CancelTarget
   /-- 공유물분할의 소다. -/
@@ -281,7 +283,7 @@ structure World where
   nonAppellantsTried : Option Bool
   /-- 상대방이 다른 사람과 공동으로(건물의 공동소유자로서 등) 공유물을 점유·사용했다. -/
   jointlyUsed : Option Bool
-  /-- 상대방(점유자)이 점유취득시효로 이전등기를 받겠다는 지분. 시효가 완성되었는지는 `prescriptionDone`으로 받는다. -/
+  /-- 상대방(점유자)이 점유취득시효로 이전등기를 받겠다는 지분. 시효가 완성되었는지는 `PrescriptionMet`으로 끌어낸다. -/
   prescribedShare : Option Holding
   /-- 상대방의 점유가 20년이 된 뒤에 청구인이 취득한 지분(상대방이 위 등기를 마치면 청구인에게 남을 지분). -/
   residualShare : Option Holding
@@ -298,6 +300,34 @@ structure World where
   leaseConsented : Option Bool
   /-- 그 임대를 이유로 구하는 돈. -/
   moneySought : Option MoneySought
+  -- 2027-01 강도 점검에서 더한 사실
+  /-- 청구인이 공유물을 점유하기로 한 공유자들의 협의나 지분 과반수의 결정이 있었다. -/
+  decidedForClaimant : Option Bool
+  /-- 청구인이 상대방의 그런 사용에 동의했다거나 공유자 사이에 그렇게 쓰기로 했다고 볼 사유가 드러났다.
+  `some false`는 그런 사유를 찾아볼 수 없다고 한 것이다(동의가 없었다고 인정한 것은 `claimantConsented = some false`). -/
+  useAgreementShown : Option Bool
+  /-- 다툰 공유물이 집합건물의 대지이고 상대방은 그 구분소유자다. -/
+  unitLand : Option Bool
+  /-- 상대방이 인접한 토지를 사면서 다툰 부분을 그 토지의 일부로 믿고 점유했다. -/
+  believedOwn : Option Bool
+  /-- 상대방이 그렇게 계속 점유한 햇수. -/
+  possessedYears : Option Nat
+  /-- 그 점유가 평온·공연했다. -/
+  peaceful : Option Bool
+  /-- 공동으로 쓴 사람들의 부당이득 반환채무를 나누어 지게 할 특별한 사정이 있다. -/
+  jointSpecial : Option Bool
+  /-- 상대방이 공유물 전부를 씀으로써 얻는 한 달 차임 상당액(원). -/
+  monthlyGain : Option Nat
+  /-- 청구인이 다른 공유자의 소송대리인이나 선정당사자로서 그 몫까지 구할 지위에 있다. -/
+  claimsForOthers : Option Bool
+  /-- 상대방의 채무를 공유자들에게 나눌 수 없는 것으로 하는 의사표시가 있었다(제409조). -/
+  indivisibleAgreed : Option Bool
+  /-- 확인을 구하는 다른 공유자의 지분 관계가 청구인 자신의 권리관계에 영향을 준다. -/
+  affectsOwnRight : Option Bool
+  /-- 특약으로 사용권을 얻은 쪽의 지분을 특약 뒤에 특정승계한 사람이 상대방이다. -/
+  beneficiarySuccessor : Option Bool
+  /-- 상대방 쪽이 산 일이 없는데 산 것처럼 관계서류를 위조하여 등기를 마쳤다. -/
+  regForged : Option Bool
   /-- 분할할 건물이 등기되어 있다. `some false`는 미등기라는 것이다. -/
   buildingRegistered : Option Bool
   /-- 그 건물에 건축허가나 건축신고가 있었다. `some false`는 허가도 신고도 없이 지었다는 것이다. -/
@@ -305,8 +335,6 @@ structure World where
   -- 평가적 원시 술어
   /-- [평가] 상대방 쪽의 점유·사용이 공유자들에 대한 부당이득이 된다(성립 자체. 채무자 사이의 관계는 말하지 않는다). -/
   gainEstablished : Prop
-  /-- [평가] `prescribedShare`에 관한 상대방의 점유취득시효가 완성되었다(자주점유 등). -/
-  prescriptionDone : Prop
   /-- [평가] 허락받지 않은 제3자에게 공유자들에게 대항할 점유·사용 권원이 있다. -/
   partyTitle : Prop
   /-- [평가] 상대방의 사용이 관리의 범위를 넘어 처분·변경에 이른다(나대지에 건물을 새로 지은 경우 등). -/
@@ -370,7 +398,9 @@ def EntitledByManagement (w : World) : Prop :=
   (w.party = some .coOwner ∨ w.party = some .licensee) ∧ (BackedByMajority w ∨ w.decidedForParty = some true)
 
 /-- 공유자(또는 그에게서 허락받은 사람)가 과반수의 뒷받침 없이 혼자 점유한다.
-협의·결정이 없었다는 인정(`some false`)까지 있어야 한다. -/
+협의·결정이 없었다는 인정(`some false`)까지 있어야 한다.
+[법리 no_solo_exclusive] 지분 과반수의 합의가 없으면 공유자 한 사람이 공유물의 전부나 특정 부분을 배타적으로 점유·사용할 수
+없다(제265조 본문. 2000다13948, 2018다287522). 그래서 이 술어가 서면 그 배타적 사용은 정당하지 않다. -/
 def UnbackedExclusive (w : World) : Prop :=
   (w.party = some .coOwner ∨ w.party = some .licensee) ∧ w.exclusive = some true ∧
   BackedByMinority w ∧ w.decidedForParty = some false
@@ -389,22 +419,29 @@ def MajorityDemand (w : World) : Prop :=
   w.claimantCoOwner = some true ∧ (w.party = some .coOwner ∨ w.party = some .licensee) ∧
   ClaimantMajority w ∧ BackedByMinority w ∧ w.exclusive = some true
 
+/-- 공유자들의 협의나 과반수의 결정으로 공유물을 점유하기로 된 공유자가 그 결정에 따라 인도를 구한다(제265조 본문).
+[법리 new_minority_no_delivery] 소수지분권자가 인도를 구하지 못하는 것은 "공유물의 관리에 관한 결정이 없는 이상"이다
+(2018다287522 s39). 지분이 얼마인지는 묻지 않는다. -/
+def ByDecision (w : World) : Prop :=
+  (w.party = some .coOwner ∨ w.party = some .licensee) ∧ w.exclusive = some true ∧ w.decidedForClaimant = some true
+
 /-- 2020. 5. 21. **전**의 해석에서 공유자의 인도청구.
 * 상대가 아무 권원 없는 제3자면 보존행위로 각자 전부의 인도를 구한다(제265조 단서).
 * 상대가 과반수의 뒷받침 없이 혼자 점유하는 공유자 쪽이면, 청구인의 지분이 얼마든 보존행위로 인도를 구한다
   [법리](93다9392 전원합의체).
-* 과반수 지분권자는 관리행위로 인도를 구한다(제265조 본문). -/
+* 과반수 지분권자는 관리행위로, 관리 결정으로 점유하게 된 공유자는 그 결정에 따라 인도를 구한다(제265조 본문). -/
 def DeliveryOld (w : World) : Prop :=
   w.claimantCoOwner = some true ∧
-  ((w.party = some .stranger ∧ w.exclusive = some true ∧ ¬ w.partyTitle) ∨ UnbackedExclusive w ∨ ByMajorityOwner w)
+  ((w.party = some .stranger ∧ w.exclusive = some true ∧ ¬ w.partyTitle) ∨ UnbackedExclusive w ∨ ByMajorityOwner w ∨
+   ByDecision w)
 
 /-- 2020. 5. 21. **이후**의 해석에서 공유자의 인도청구.
-* 제3자에 대한 보존행위와 과반수 지분권자의 관리행위는 전과 같다.
-* [법리] 소수지분권자는 과반수의 뒷받침 없이 혼자 점유하는 다른 소수지분권자에게 보존행위로 인도를 구할 수 없다
+* 제3자에 대한 보존행위, 과반수 지분권자의 관리행위, 관리 결정에 따른 인도는 전과 같다.
+* [법리 new_minority_no_delivery] 소수지분권자는 과반수의 뒷받침 없이 혼자 점유하는 다른 소수지분권자에게 보존행위로 인도를 구할 수 없다
   (2018다287522 전원합의체). 소수지분권자에게서 점유를 넘겨받은 사람도 같다(2017다204810). -/
 def DeliveryNew (w : World) : Prop :=
   w.claimantCoOwner = some true ∧
-  ((w.party = some .stranger ∧ w.exclusive = some true ∧ ¬ w.partyTitle) ∨ ByMajorityOwner w)
+  ((w.party = some .stranger ∧ w.exclusive = some true ∧ ¬ w.partyTitle) ∨ ByMajorityOwner w ∨ ByDecision w)
 
 /-- 선고일 `d`의 해석으로 본 인도청구. 전원합의체 판결은 선고한 날부터 새 해석이다. -/
 def DeliveryAt (d : Date) (w : World) : Prop :=
@@ -413,6 +450,8 @@ def DeliveryAt (d : Date) (w : World) : Prop :=
 /-- 지분권에 기한 방해배제(지상물 철거 등)와 공동 점유 방해금지.
 [법리] 소수지분권자도 혼자 점유하는 다른 소수지분권자에게 자신의 지분권에 기해 방해 상태의 제거나 방해 금지를
 구할 수 있다(2018다287522 전원합의체). 전의 해석에서도 보존행위로 철거를 구할 수 있었으므로 시기를 나누지 않는다.
+[법리 minority_licensee_void] 과반수에 못 미치는 공유자가 한 임대·사용허락은 다른 공유자에 대하여 효력이 없으므로(62다1),
+그에게서 점유를 넘겨받은 사람에게도 같다(2017다204810).
 마지막 갈래: 과반수가 뒷받침해도 관리의 범위를 넘는 사용(나대지에 건물 신축 등)은 전원의 동의가 없으면 정당하지 않다
 (제264조와 2000다33638의 방론에서 끌어낸 해석). -/
 def Exclusion (w : World) : Prop :=
@@ -426,19 +465,31 @@ def Exclusion (w : World) : Prop :=
 /-- 상대방이 청구인의 지분만큼 차임 상당 이득을 돌려주어야 한다.
 * [법리] 공유자가 공유물을 혼자 쓰면 과반수 지분권자라도 전혀 쓰지 못한 공유자에게 지분만큼 돌려준다(2000다13948, 2002다9738).
 * [법리] 과반수 지분권자에게서 허락받은 제3자의 점유는 적법하므로 부당이득이 아니다(2002다9738).
-* 청구인이 그 (무상) 사용에 동의했으면 법률상 원인이 있다. 동의가 없었다는 인정까지 요구한다. -/
+* 청구인이 그 (무상) 사용에 동의했으면 법률상 원인이 있다. 동의가 없었다는 인정이나, 그렇게 쓰기로 했다고 볼 사유가 없다는
+  판시가 있어야 한다. 뒤의 것으로 되는 까닭은 [법리 infringement_burden] 남의 권리를 침해하여 얻은 이익이면 그 이익을 가질 권원이
+  있다는 점을 상대방이 증명해야 하기 때문이다(2017다37324).
+* 집합건물의 대지에는 쓰지 않는다(2017다257067 전원합의체). 그때는 `UnitLandGainAt`을 본다. -/
 def UnjustGain (w : World) : Prop :=
-  w.claimantCoOwner = some true ∧ w.exclusive = some true ∧ w.claimantConsented = some false ∧
+  w.claimantCoOwner = some true ∧ w.exclusive = some true ∧
+  (w.claimantConsented = some false ∨ w.useAgreementShown = some false) ∧
   ((w.party = some .coOwner ∧ w.claimantUsesNone = some true) ∨
    (w.party = some .licensee ∧ BackedByMinority w ∧ w.decidedForParty = some false) ∨
    (w.party = some .stranger ∧ ¬ w.partyTitle))
 
-/-- 청구인이 전혀 쓰지 못했는지와 동의했는지는 묻지 않은 부당이득의 나머지 요건(약한 목표). -/
+/-- 청구인이 전혀 쓰지 못했는지와 동의했는지는 묻지 않은 부당이득의 나머지 요건(약한 목표).
+[법리 coowner_gain] `UnjustGain`에서 온 것이다(2000다13948, 2002다9738). -/
 def GainElements (w : World) : Prop :=
   w.claimantCoOwner = some true ∧ w.exclusive = some true ∧
   (w.party = some .coOwner ∨
    (w.party = some .licensee ∧ BackedByMinority w ∧ w.decidedForParty = some false) ∨
    (w.party = some .stranger ∧ ¬ w.partyTitle))
+
+/-- 집합건물의 대지: 대지 지분만 가지고 대지를 전혀 쓰지 못하는 공유자에게 구분소유자인 공유자들이 지분만큼 돌려주어야 한다.
+[법리 unit_land_gain] 2022. 8. 25. 전의 해석이다(2010다108210, 2011다58701). 2017다257067 전원합의체 판결은 전유부분 면적 비율에
+맞는 대지 지분을 가진 구분소유자에게는 구할 수 없다고 바꾸었다. 그날부터의 결론은 말하지 않는다. 무상 사용의 동의·특약이 있으면 아니다. -/
+def UnitLandGainAt (d : Date) (w : World) : Prop :=
+  d < 20220825 ∧ w.unitLand = some true ∧ w.claimantCoOwner = some true ∧ w.party = some .coOwner ∧
+  w.exclusive = some true ∧ w.claimantUsesNone = some true ∧ w.claimantConsented ≠ some true
 
 /-- 허락받은 제3자의 점유가 과반수 지분에 터 잡아 부당이득이 아니다(2002다9738). -/
 def LawfulLicensee (w : World) : Prop :=
@@ -494,7 +545,9 @@ def SoloExceptShare (w : World) : Prop :=
 def SoloWholeElements (w : World) : Prop := SoloCancel w ∧ w.party = some .stranger
 def SoloExceptElements (w : World) : Prop := SoloCancel w ∧ w.party = some .coOwner
 
-/-- 등기가 다른 공유자의 지분에만 마쳐졌거나 다른 공유자의 이해와 충돌해 보존행위로 말소 등을 구할 수 없다. -/
+/-- 등기가 다른 공유자의 지분에만 마쳐졌거나 다른 공유자의 이해와 충돌해 보존행위로 말소 등을 구할 수 없다.
+[법리 harmed_owner_only] 등기로 자신의 지분이 침해된 공유자에 한한다(2009다67429, 2023다273206).
+[법리 preservation_conflict] 다른 공유자의 이해와 충돌하면 보존행위가 아니다(93다54736). -/
 def SoloNotPreserving (w : World) : Prop :=
   w.solo = some .cancelVoidReg ∧ (w.regHitsClaimant = some false ∨ w.conflictsOthers = some true)
 
@@ -505,12 +558,33 @@ def SoloNotPreserving (w : World) : Prop :=
 def SoloOwnShareOnly (w : World) : Prop :=
   w.solo = some .assertOthersShare ∨ w.solo = some .money
 
+/-- 공유자가 혼자 구한 차임 상당 부당이득은 한 달 `amt`원까지만 받는다.
+[법리 money_divided] 공유자는 특단의 사정이 없는 한 지분에 대응하는 비율의 범위에서만 구할 수 있다(78다2088, 2021다257255).
+불가분채권이 되려면 급부를 성질이나 의사표시로 나눌 수 없어야 하는데(제409조) 돈은 성질로는 나눌 수 있으므로, 남는 특단의 사정은
+나누지 않기로 한 의사표시다. 다른 공유자의 몫은 소송대리인이나 선정당사자가 아니면 구할 수 없다(2021다257255 s26). -/
+def MoneyOwnPart (amt : Nat) (w : World) : Prop :=
+  w.claimantCoOwner = some true ∧ w.solo = some .money ∧ w.claimsForOthers = some false ∧
+  w.indivisibleAgreed ≠ some true ∧
+  ∃ n d t, w.claimantShare = some (.frac n d) ∧ w.monthlyGain = some t ∧ 0 < d ∧ amt * d = t * n
+
+/-- 공유자 일부가 제3자를 상대로 다른 공유자의 지분의 확인을 구하는 것은 보존행위가 아니고 확인의 이익이 없다.
+[법리 others_share_not_preservation] 다른 공유자의 지분권을 대외적으로 주장하는 것은 보존행위가 아니다(94다35008, 2009다67429).
+[법리 confirm_interest] 남의 권리관계의 확인이므로 그것이 자기의 권리관계에 영향을 미치는 경우에 한하여 확인의 이익이 있다
+(94다35008, 2025다211120). -/
+def NoConfirmInterest (w : World) : Prop :=
+  w.solo = some .assertOthersShare ∧ w.affectsOwnRight ≠ some true
+
 /-- 관리 특약이 그 사람을 묶는다.
 [법리] 특약은 특정승계인에게도 승계되지만, 지분권의 본질적 부분을 침해하면 그 사실을 알고 취득했다는 등의
 특별한 사정이 없는 한 승계되지 않는다(2009다54294). -/
 def PactBinds (w : World) : Prop :=
   w.pact = some true ∧
   (w.pactSuccessor = some false ∨ (w.pactSuccessor = some true ∧ (¬ w.pactGutsShare ∨ w.successorKnew = some true)))
+
+/-- 특약이 두 쪽 승계인을 모두 묶는다: 사용을 내준 쪽의 지분을 이어받은 청구인(`PactBinds`)과, 사용권을 얻은 쪽의 지분을 이어받은
+상대방. [법리 pact_succession] 특약은 특정승계인에게 승계된다(2005다1827, 2009다54294). 승계되지 않는 예외는 특약이 그 승계인의
+지분권을 침해하는 경우여서, 사용권을 얻은 쪽의 승계인에게는 문제 되지 않는다. -/
+def PactBindsBoth (w : World) : Prop := PactBinds w ∧ w.beneficiarySuccessor = some true
 
 /-- 본질적 부분을 침해하는 특약이고 승계인이 알고 취득한 것이 아니어서 묶이지 않는다. -/
 def PactNotBinding (w : World) : Prop :=
@@ -540,7 +614,7 @@ def BuyOutRefused (w : World) : Prop :=
 def ShareAccrued (w : World) : Prop :=
   (w.waived = some true ∧ w.waiverRegistered = some true) ∨ w.heirlessDeath = some true
 
-/-- 포기했지만 등기하지 않아 아직 옮겨 가지 않았다. 상속인 없는 사망도 아니라는 인정은 따로 요구하지 않는다:
+/-- 포기했지만 등기하지 않아 아직 옮겨 가지 않았다[법리 waiver_registration](2015다52978, 제186조). 상속인 없는 사망도 아니라는 인정은 따로 요구하지 않는다:
 이 술어는 "포기로는" 옮겨 가지 않았다고만 말한다. -/
 def WaiverPending (w : World) : Prop :=
   w.waived = some true ∧ w.waiverRegistered = some false
@@ -577,10 +651,23 @@ def NoPartitionOver (w : World) : Prop :=
 def SpecificOwnership (w : World) : Prop :=
   w.isLand = some true ∧ w.dividedByAgreement = some true ∧ w.dividedUse = some true ∧ w.shareRegOnly = some true
 
+/-- 구분소유적 공유관계에 있는 사람은 공유물분할을 구할 수 없다.
+[법리 specific_ownership] 특정 부분으로 나누어 쓰기로 하고 등기만 공유지분으로 한 것이 구분소유적 공유관계다(91다44216, 2006다68810).
+[법리 specific_succession] 특정 부분을 현상대로 사면서 공유지분등기를 받은 사람에게 그 관계가 승계된다(2006다68810).
+[법리 specific_no_partition] 그 관계에서는 명의신탁 해지를 원인으로 지분이전등기를 구할 수 있을 뿐이다(2022다229219, 2006다84171). -/
+def SpecificBarsPartition (w : World) : Prop := SpecificOwnership w ∧ w.heldSpecificPart = some true
+
+/-- 구분소유적 공유에서 청구인의 특정 부분에 관한 상대방 명의의 지분등기는 명의신탁등기다.
+[법리 specific_ownership] `SpecificOwnership`과 같다(2006다68810). [법리 specific_succession] 전전매수인에게도 승계된다.
+[법리 specific_share_trust] 특정 부분 이외의 부분에 관한 등기는 상호 명의신탁을 하고 있는 것이다(93다42986, 2000다33638). -/
+def ShareRegTrust (w : World) : Prop :=
+  SpecificOwnership w ∧ w.heldSpecificPart = some true ∧ w.party = some .coOwner ∧ w.disputedUsedBy = some .claimant
+
 /-- 인정사실 하나로 분할의 소가 막힌다(약한 목표).
-* [법리] 공유지분권이 아니라 특정 부분의 소유권을 내세우면 분할을 구할 수 없다(88다카10517).
+* [법리] 공유지분권이 아니라 특정 부분의 소유권을 내세우면 분할을 구할 수 없다(88다카10517, 95다8430).
 * [법리] 이미 분할 협의가 성립했으면 분할의 소를 낼 수 없다(94다30348, 제269조 제1항).
-* [법리] 공유자 전원이 당사자가 되어야 하는 고유필수적 공동소송이다(2003다44615). -/
+* [법리 necessary_parties] 공유자 전원이 당사자가 되어야 하는 고유필수적 공동소송이다(2003다44615_44622). 변론종결 전에 지분이 이전되었는데
+  이전받은 사람이 당사자가 되지 않았으면 소송 전부가 부적법하다(2013다78556, 2020다210686). -/
 def PartitionBarred (w : World) : Prop :=
   w.claimsAsCoOwner = some false ∨ w.agreementReached = some true ∨ w.allParties = some false
 
@@ -612,7 +699,9 @@ def CompensationAllowed (w : World) : Prop := w.awardProper ∧ w.compensationFa
 * [법리] 현물분할인데 현물로 나눌 수 없거나 현저한 감손 염려가 있다(92다30603).
 * 가격배상인데 상당성이나 공평의 요건이 없다(2004다30583).
 * [법리] 분할을 구한 공유자의 지분 일부를 상대방과의 공유로 남겼다. 반대했는지는 묻지 않는다(2009다79811).
-* [법리] 한쪽 사람들이 원하지 않는데 그들끼리 공유로 남겼다(청구인들 2014다88888, 상대방들 2014다233428).
+* [법리 no_forced_coownership] 한쪽 사람들이 원하지 않는데 그들끼리 공유로 남겼다(청구인들 2014다88888, 상대방들 2014다233428). 바탕은 두 법리다.
+  [법리 sole_each] 현물분할이면 각 공유자의 단독소유권을 인정하는 판결을 해야 한다(93다27819).
+  [법리 leave_if_unwilling] 공유로 남길 수 있는 것은 분할을 원하지 않는 나머지 공유자다(91다27228, 93다27819).
 * [법리] 현물분할의 결과가 지분 비율의 가치와 맞지 않는데 돈으로 조정하지도 않았다(92다30603, 91다27228). -/
 def MethodUnlawful (w : World) : Prop :=
   (w.method = some .auction ∧ ¬ AuctionAllowed w) ∨
@@ -661,7 +750,8 @@ def SoleOwnership (w : World) : Prop :=
   (w.partitionBy = some .judgment ∧ w.method = some .inKind) ∨
   ((w.partitionBy = some .agreement ∨ w.partitionBy = some .mediation) ∧ w.partitionRegistered = some true)
 
-/-- 협의나 조정만 있고 등기가 없어 아직 단독소유가 아니다. -/
+/-- 협의나 조정만 있고 등기가 없어 아직 단독소유가 아니다(제186조).
+[법리 mediation_needs_registration] 분할 소송에서 현물로 나누기로 한 조정도 형성판결과 같지 않아 등기해야 한다(2011두1917 전원합의체). -/
 def StillCoOwned (w : World) : Prop :=
   (w.partitionBy = some .agreement ∨ w.partitionBy = some .mediation) ∧ w.partitionRegistered = some false
 
@@ -676,10 +766,12 @@ def MortgageRemains (w : World) : Prop :=
 증명은 없다) 말고는 바꾸지 않았다. 그 두 술어는 `MethodLawful` 앞에 있다. -/
 
 /-- 구분소유적 공유에서 상대방의 특정 부분은 인도·철거를 구할 수 없다.
-[법리] 지분권자는 내부관계에서 특정 부분에 한하여 소유권을 취득하고 이를 배타적으로 사용·수익한다(93다42986).
-[법리] 특정 부분을 처분하면서 그 표상으로 지분을 이전하면 구분소유적 공유관계가 승계된다(2006다68810). -/
+[법리 specific_part_exclusive] 지분권자는 내부관계에서 특정 부분에 한하여 소유권을 취득하고 이를 배타적으로 사용·수익한다(93다42986).
+[법리 specific_succession] 특정 부분을 처분하면서 그 표상으로 지분을 이전하면 구분소유적 공유관계가 승계된다(2006다68810).
+다툰 부분이 상대방의 부분이라는 것은 받지 않고 끌어낸다: 각자 쓰고 있는 현황대로 나누기로 합의했고 상대방이 그 부분을 쓰고 있다. -/
 def OpponentPartKept (w : World) : Prop :=
-  SpecificOwnership w ∧ w.heldSpecificPart = some true ∧ w.disputedPart = some .opponent
+  SpecificOwnership w ∧ w.heldSpecificPart = some true ∧ w.boundaryAsUsed = some true ∧
+  w.disputedUsedBy = some .opponent
 
 /-- 분할 판결에서 등기의 말소를 명한 것이 위법하다.
 [법리] 공유물분할의 소에서 법원의 재량으로도 등기의무자(등기명의인이거나 그 포괄승계인)가 아닌 사람에게 등기의
@@ -694,21 +786,45 @@ def AppealTrialUnlawful (w : World) : Prop :=
 
 /-- 공동으로 점유·사용한 사람 각자가 부당이득 전부를 돌려주어야 한다.
 [법리] 여러 사람이 공동으로 법률상 원인 없이 남의 재산을 사용한 경우의 반환채무는 특별한 사정이 없는 한
-불가분채무여서 각자가 전부를 이행해야 한다(80다2587, 92누2202). 부당이득이 되는지는 `gainEstablished`로 받는다. -/
-def JointGainWhole (w : World) : Prop := w.jointlyUsed = some true ∧ w.gainEstablished
+불가분채무여서 각자가 전부를 이행해야 한다(80다2587, 92누2202). 부당이득이 되는지는 `gainEstablished`로 받는다.
+집합건물의 여러 구분소유자 사이의 관계는 말하지 않는다: 실무는 나눌 수 있는 채무로 본다(2017다257067). -/
+def JointGainWhole (w : World) : Prop :=
+  w.jointlyUsed = some true ∧ w.gainEstablished ∧ w.jointSpecial ≠ some true
+
+/-- 점유취득시효가 완성되었다(제245조 제1항): 20년간 소유의 의사로 평온·공연하게 점유했다.
+[법리 mistaken_boundary] 토지를 매수하면서 인접 토지의 일부를 매수한 토지에 속하는 것으로 믿고 점유했으면 그 점유는 소유의 의사에
+기한 것이다(92다2844, 98다32878). 그래서 소유의 의사는 받지 않고 그렇게 믿었다는 인정에서 끌어낸다. -/
+def PrescriptionMet (w : World) : Prop :=
+  w.believedOwn = some true ∧ w.peaceful = some true ∧ ∃ y, w.possessedYears = some y ∧ 20 ≤ y
 
 /-- 과반수 지분의 시효를 완성한 점유자에게 점유배제(인도·철거)를 구할 수 없다.
-[법리] 시효완성 당시의 공유자 일부로부터 과반수에 미치지 못하는 지분을 취득한 사람은, 나머지 과반수 지분에 관하여
-이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586).
-시효가 완성되었는지는 판단으로 받는다. 점유자의 사용이 관리의 범위를 넘지 않는다는 것은 말하지 않는다(약한 목표). -/
+[법리 prescriber_majority] 시효완성 당시의 공유자 일부로부터 과반수에 미치지 못하는 지분을 취득한 사람은, 나머지 과반수 지분에 관하여
+이전등기를 받아 과반수 지분권자가 될 지위에 있는 점유자에게 점유배제를 구할 수 없다(95다24586. 청구인이 완성 당시 나머지 지분의
+등기명의인이기도 한 경우까지는 2000다33638만 말한다).
+과반수 지분권자라도 관리의 범위를 넘어 쓸 수는 없으므로(2000다33638) 그렇지 않을 것을 요구한다. -/
 def PrescriberKeeps (w : World) : Prop :=
-  w.exclusive = some true ∧ w.prescriptionDone ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧
-    ∃ r, w.residualShare = some r ∧ r.Minority
+  w.exclusive = some true ∧ PrescriptionMet w ∧ (∃ s, w.prescribedShare = some s ∧ s.Majority) ∧
+    (∃ r, w.residualShare = some r ∧ r.Minority) ∧ ¬ w.useExceedsManagement
+
+/-- 등기명의인이 공유자인데 산 것처럼 관계서류를 위조하여 마친 등기이고, 다툰 부분은 다른 공유자의 지분이다.
+[법리 void_beyond_own] 상속인 한 사람이 권한 없이 공동상속재산 전부에 관하여 마치게 한 등기는 그의 상속지분을 넘는 부분이 원인무효다(91다21671).
+위조서류로 마친 등기도 명의자가 진정한 권리자이면 실체관계에 부합하여 유효하지만(65다365), 그 부분의 권리자가 다른 공유자라는
+인정이 있으면(`forOthersShare`) 그 예외는 들어갈 자리가 없다. -/
+def ForgedBeyondOwn (w : World) : Prop :=
+  w.regForged = some true ∧ w.party = some .coOwner ∧ w.forOthersShare = some true
 
 /-- 등기명의인이 공유자일 때, 다른 공유자의 지분에 관해서도 보존행위로 말소를 구할 수 있다.
-[법리] 공유자(공동상속인) 한 사람은 등기명의인의 지분을 뺀 나머지 전부의 말소를 구할 수 있다(87다카961, 81다464).
-다만 그 행사가 다른 공유자의 이해와 충돌하면 보존행위가 될 수 없다(93다54736). 충돌은 예외이므로 그렇게 볼
-자료가 드러나지 않았으면 원칙에 따른다. 충돌이 없다고 단정하는 것은 아니다(약한 목표). -/
+[법리 cancel_all_but_registrant] 공유자(공동상속인) 한 사람은 등기명의인의 지분을 뺀 나머지 전부의 말소를 구할 수 있다
+(87다카961, 81다464, 2014다49425).
+[법리 preservation_conflict] 그 행사가 다른 공유자의 이해와 충돌하면 보존행위가 될 수 없다(93다54736). 충돌이 드러났으면 아니라는
+조건으로 둔다. -/
+def OthersPartCancel (w : World) : Prop :=
+  w.claimantCoOwner = some true ∧ w.solo = some .cancelVoidReg ∧ (w.regVoid ∨ ForgedBeyondOwn w) ∧
+  w.regHitsClaimant = some true ∧ w.party = some .coOwner ∧ w.forOthersShare = some true ∧
+  w.conflictsOthers ≠ some true ∧ w.conflictShown ≠ some true
+
+/-- `OthersPartCancel`에서 충돌한다고 볼 자료가 없다는 판시까지 있는 경우
+([법리 cancel_all_but_registrant] 87다카961, 2014다49425. [법리 preservation_conflict] 93다54736). 충돌이 없다고 단정하는 것은 아니다(약한 목표). -/
 def SoloOthersPart (w : World) : Prop :=
   SoloCancel w ∧ w.regHitsClaimant = some true ∧ w.party = some .coOwner ∧
     w.forOthersShare = some true ∧ w.conflictShown = some false
@@ -737,21 +853,26 @@ theorem claimant_excl (w : World) (h : ClaimantMinority w) : ¬ ClaimantMajority
   rw [hs] at ht; cases ht
   exact Holding.not_majority_of_minority hm hM
 
-/-- 상대방의 점유가 과반수 지분에 터 잡으면 어느 시기에도 인도를 구하지 못한다. -/
+/-- 상대방의 점유가 과반수 지분에 터 잡으면 어느 시기에도 인도를 구하지 못한다(청구인 쪽의 관리 결정이 없는 한). -/
 theorem not_deliveryAt_of_backed (d : Date) (w : World)
-    (hp : w.party = some .coOwner ∨ w.party = some .licensee) (h : BackedByMajority w) : ¬ DeliveryAt d w := by
+    (hp : w.party = some .coOwner ∨ w.party = some .licensee) (h : BackedByMajority w)
+    (hd : w.decidedForClaimant ≠ some true) : ¬ DeliveryAt d w := by
   have hb := backed_excl w h
   have hs : w.party ≠ some .stranger := by rcases hp with hp | hp <;> simp [hp]
   unfold DeliveryAt; split
+  · rintro ⟨-, o | o | o | o⟩
+    · exact hs o.1
+    · exact hb o.2.2.1
+    · exact hb o.2.2.1
+    · exact hd o.2.2
   · rintro ⟨-, o | o | o⟩
     · exact hs o.1
     · exact hb o.2.2.1
-    · exact hb o.2.2.1
-  · rintro ⟨-, o | o⟩
-    · exact hs o.1
-    · exact hb o.2.2.1
+    · exact hd o.2.2
 
-/-- 상대방의 점유가 과반수 지분에 터 잡고 그 사용이 관리의 범위를 넘지 않으면 방해배제도 구하지 못한다. -/
+/-- 상대방의 점유가 과반수 지분에 터 잡고 그 사용이 관리의 범위를 넘지 않으면 방해배제도 구하지 못한다.
+[법리 majority_manages] 과반수 지분권자와 그에게서 허락받은 점유자에 대하여 소수지분권자는 철거·퇴거 등 점유배제를 구할 수 없다
+(2002다9738, 2009다22235). 관리의 범위를 넘는 사용은 빼 두었다(2000다33638 괄호). -/
 theorem not_exclusion_of_backed (w : World)
     (hp : w.party = some .coOwner ∨ w.party = some .licensee) (h : BackedByMajority w)
     (hu : ¬ w.useExceedsManagement) : ¬ Exclusion w := by
@@ -763,12 +884,14 @@ theorem not_exclusion_of_backed (w : World)
   · exact hb o.2.2.1
   · exact hu o.2.2.1
 
-/-- 새 해석: 소수지분권자는 공유자 쪽 점유자에게 인도를 구하지 못한다. -/
+/-- 새 해석: 소수지분권자는 공유자 쪽 점유자에게 인도를 구하지 못한다. 자기가 점유하기로 한 관리 결정이 있으면 다르다.
+[법리 new_minority_no_delivery] 2018다287522 전원합의체. -/
 theorem not_deliveryNew_of_minority (w : World) (hp : w.party = some .coOwner ∨ w.party = some .licensee)
-    (hm : ClaimantMinority w) : ¬ DeliveryNew w := by
-  rintro ⟨-, h | h⟩
+    (hm : ClaimantMinority w) (hd : w.decidedForClaimant ≠ some true) : ¬ DeliveryNew w := by
+  rintro ⟨-, h | h | h⟩
   · rcases hp with hp | hp <;> simp [hp] at h
   · exact claimant_excl w hm h.2.1
+  · exact hd h.2.2
 
 /-! ## 경계와 반례의 확인 -/
 
@@ -829,7 +952,8 @@ def World.base : World where
   shareMortgage := none
   mortgagePact := none
   heldSpecificPart := none
-  disputedPart := none
+  boundaryAsUsed := none
+  disputedUsedBy := none
   cancelTarget := none
   partitionAction := none
   allAppealed := none
@@ -843,10 +967,22 @@ def World.base : World where
   leasedByParty := none
   leaseConsented := none
   moneySought := none
+  decidedForClaimant := none
+  useAgreementShown := none
+  unitLand := none
+  believedOwn := none
+  possessedYears := none
+  peaceful := none
+  jointSpecial := none
+  monthlyGain := none
+  claimsForOthers := none
+  indivisibleAgreed := none
+  affectsOwnRight := none
+  beneficiarySuccessor := none
+  regForged := none
   buildingRegistered := none
   buildingPermitted := none
   gainEstablished := False
-  prescriptionDone := False
   partyTitle := False
   useExceedsManagement := False
   isManagement := False
@@ -872,7 +1008,7 @@ example : DeliveryAt 20200520 .halfHalf := by
     World.halfHalf, World.base, Holding.Minority, Share.Minority]
 example : ¬ DeliveryAt 20200521 .halfHalf := by
   have : ¬ DeliveryNew .halfHalf := not_deliveryNew_of_minority _ (Or.inl rfl)
-    ⟨_, rfl, by simp [Holding.Minority, Share.Minority]⟩
+    ⟨_, rfl, by simp [Holding.Minority, Share.Minority]⟩ (by simp [World.halfHalf, World.base])
   simpa [DeliveryAt] using this
 example : Exclusion .halfHalf := by
   simp [Exclusion, UnbackedExclusive, BackedByMinority,
@@ -882,7 +1018,7 @@ example : Exclusion .halfHalf := by
 example : ¬ DeliveryAt 20200521 { World.base with
     claimantCoOwner := some true, claimantShare := some (.frac 51 100)
     party := some .coOwner, backingShare := some (.frac 49 100), decidedForParty := some true } := by
-  simp [DeliveryAt, DeliveryNew, ByMajorityOwner, World.base]
+  simp [DeliveryAt, DeliveryNew, ByMajorityOwner, ByDecision, World.base]
 
 /-- 51/100 지분권자는 49/100 지분권자에게 선고일과 관계없이 인도를 구한다. -/
 example (d : Date) : DeliveryAt d { World.base with
@@ -896,7 +1032,7 @@ example (d : Date) : DeliveryAt d { World.base with
 example : ¬ DeliveryAt 20200521 { World.base with
     claimantCoOwner := some true, claimantShare := some (.frac 51 100), party := some .coOwner
     backingShare := some (.frac 49 100), decidedForParty := some false, exclusive := some false } := by
-  simp [DeliveryAt, DeliveryNew, ByMajorityOwner, World.base]
+  simp [DeliveryAt, DeliveryNew, ByMajorityOwner, ByDecision, World.base]
 example : ¬ Exclusion { World.base with
     claimantCoOwner := some true, party := some .stranger, exclusive := some false } := by
   simp [Exclusion, UnbackedExclusive, ByMajorityOwner, World.base]
@@ -944,7 +1080,7 @@ example : BuyOut { World.base with
 /-- 구분소유적 공유의 사실이 다 있어도 다툰 부분이 청구인의 부분이면 상대방의 부분이라는 결론은 나오지 않는다. -/
 example : ¬ OpponentPartKept { World.base with
     isLand := some true, dividedByAgreement := some true, dividedUse := some true, shareRegOnly := some true
-    heldSpecificPart := some true, disputedPart := some .claimant } := by
+    heldSpecificPart := some true, boundaryAsUsed := some true, disputedUsedBy := some .claimant } := by
   simp [OpponentPartKept]
 /-- 등기명의인에게 말소를 명한 것은 이 규칙으로 위법하지 않다. -/
 example : ¬ CancelOrderUnlawful { World.base with cancelTarget := some .registrant } := by
@@ -961,8 +1097,10 @@ example : ¬ PrescriberKeeps { World.base with
     exclusive := some true, prescribedShare := some (.frac 1 2), residualShare := some (.frac 1 2) } := by
   rintro ⟨_, _, ⟨s, hs, hm⟩, _⟩
   cases hs; exact absurd hm (by simp [Holding.Majority, Share.Majority])
-/-- 시효가 완성되지 않았으면 막지 못한다. -/
-example (w : World) (h : ¬ w.prescriptionDone) : ¬ PrescriberKeeps w := fun k => h k.2.1
+/-- 시효가 완성되지 않았으면 막지 못한다. 점유한 햇수가 19년이면 완성되지 않았다. -/
+example (w : World) (h : ¬ PrescriptionMet w) : ¬ PrescriberKeeps w := fun k => h k.2.1
+example (w : World) (h : w.possessedYears = some 19) : ¬ PrescriptionMet w := by
+  rintro ⟨_, _, y, hy, h20⟩; rw [h] at hy; cases hy; exact absurd h20 (by decide)
 /-- 공유물 아닌 것까지 경매하거나 경매할 수 없는 건물을 경매하면 적법한 방법이 아니다. -/
 example (w : World) (h : BeyondCommon w ∨ AuctionUnavailable w) : ¬ MethodLawful w := by
   have m : w.method = some .auction := h.elim (·.1) (·.1)
@@ -976,6 +1114,20 @@ example : ¬ BeyondCommon { World.base with method := some .auction, nonCommonIn
 /-- 이해가 충돌한다고 볼 자료가 드러났으면 다른 공유자의 지분에 관해서는 구할 수 없다. -/
 example (w : World) (h : w.conflictShown = some true) : ¬ SoloOthersPart w := by
   rintro ⟨_, _, _, _, hc⟩; rw [h] at hc; cases hc
+/-- 이해가 충돌한다고 인정되었거나 그렇게 볼 자료가 드러났으면 `OthersPartCancel`도 서지 않는다. -/
+example (w : World) (h : w.conflictsOthers = some true ∨ w.conflictShown = some true) : ¬ OthersPartCancel w := by
+  rintro ⟨_, _, _, _, _, _, h1, h2⟩; exact h.elim h1 h2
+/-- 절반 지분이면 330만 원 가운데 165만 원까지이고 전부는 아니다. 나누지 않기로 한 의사표시가 있으면 이 규칙은 말하지 않는다. -/
+example (w : World) (hs : w.claimantShare = some (.frac 1 2)) (hg : w.monthlyGain = some 3300000) :
+    ¬ MoneyOwnPart 3300000 w := by
+  rintro ⟨_, _, _, _, n, d, t, h1, h2, h3, h4⟩
+  rw [hs] at h1; rw [hg] at h2; cases h1; cases h2; exact absurd h4 (by decide)
+example (w : World) (h : w.indivisibleAgreed = some true) (a : Nat) : ¬ MoneyOwnPart a w := fun k => k.2.2.2.1 h
+/-- 관리 결정으로 점유하게 된 소수지분권자는 새 해석에서도 인도를 구할 수 있다. -/
+example : DeliveryAt 20200521 { World.halfHalf with decidedForClaimant := some true } :=
+  show DeliveryNew _ from ⟨rfl, Or.inr (Or.inr ⟨Or.inl rfl, rfl, rfl⟩)⟩
+/-- 집합건물 대지의 옛 해석은 전원합의체 선고일부터 쓰지 않는다. -/
+example (w : World) : ¬ UnitLandGainAt 20220825 w := fun h => absurd h.1 (by decide)
 /-- 차임 상당액의 청구는 막히지 않는다. -/
 example (w : World) (h : w.moneySought = some .rentShare) : ¬ DepositBarred w := by
   rintro ⟨_, _, _, _, hc⟩; rw [h] at hc; cases hc

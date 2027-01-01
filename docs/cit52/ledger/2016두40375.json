@@ -1195,16 +1195,16 @@
      "prop": "¬ ¬ w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have hrel : Related w := by\n  obtain ⟨h, hmem, hp⟩ := hf.f7\n  refine Or.inl ⟨.shareholder h, hmem, ?_⟩\n  simp only [TieQualifies, NotSmall, hp]\n  exact Or.inr (Or.inr (by omega))\nintro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22951\nform := .borrowing\nprice := 2000\nactDate := 20081128\ntiesFromTaxpayer := [.shareholder { permille := some 591 }, .shareholder { permille := some 409 }]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨{ permille := some 591 }, by simp [model, World.base]⟩, rfl, ⟨{ permille := some 591 }, by simp [model, World.base], rfl⟩, ⟨{ permille := some 409 }, by simp [model, World.base], rfl⟩⟩, ⟨?_⟩⟩\nsimp [model, World.base]",
    "note": "원심이 '경제적 합리성이 없는 비정상적인 것이라고 볼 수 없다'고 판단했고(s15) 대법원이 이를 정당하다고 했다(s21). '볼 수 없다'를 ¬¬rational로 받았다. 이자율 연 20%는 bp로 2000이다. 약정 중 3,003억 원 부분은 연 12%다(s32). 대법원이 보탠 이유(과세관청이 시가 13.21%를 증명하지 못했다, s28·s47)는 규칙 어휘로 옮기지 못했다. 보강: 제1심(2013구합20606, 원심이 이유를 인용) 인정사실에서 대주인 주주들의 지분율(f7 59.1%, f8 40.9%)을 더했고, 여기서 특수관계(Related w)가 규칙으로 나온다(증명의 hrel). 원래 특수관계 판단 전제는 없었으므로 뺀 것은 없다. 경제적 합리성(a1)은 규칙이 없어 판단 전제로 둔다. 당좌대출이자율은 \"연 8.5~9%\"(b18, s34)로 범위만 있고, 차용일·사업연도 개시일을 한 값으로 말하는 구절이 없어 이자율 시가 쪽 사실은 더하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 후순위차입금 이자율을 연 20%로 정한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 특수관계는 지분율(f7)에서 나오지만 결론은 부인하지 않는다는 것이라 쓰이지 않는다. 과세관청이 시가를 증명하지 못했다는 둘째 이유는 시가가 얼마인지 말하지 않는다."
   }
  ],
  "lower_sources": [

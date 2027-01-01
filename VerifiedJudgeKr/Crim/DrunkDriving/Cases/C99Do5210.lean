@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 죄가 성립한다(유죄 판단을 수긍하거나 무죄 판단을 파기)
 [s10] 원문: "피고인의 행위는 음주측정불응의 죄에 해당하고"
+
+이 판결이 스스로 세운 법리로 증명함: pretend
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -33,16 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.request = some .breathalyzer
   /-- [s9] 원문: "형식적으로 숨을 부는 시늉만 하였을 뿐 숨을 제대로 불지 아니하여 호흡측정기에 음주측정수치가 나타나지 아니하도록 한 사실" -/
   f4 : w.response = some .insufficient
+  /-- [s9] 원문: "이에 따르도록 거듭 요구하는 한편 제대로 응하지 아니할 경우 음주측정불응이 된다고 알려주기까지 하였는데도 40여 분 동안 여러 차례에 걸쳐 호흡측정기의 빨대를 입에 물고 형식적으로 숨을 부는 시늉만 하였을 뿐" -/
+  f5 : w.repeated = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "피고인은 객관적으로 음주운전하였다고 인정할 만한 상당한 이유가 있는 상태에서" -/
-  a1 : w.suspicion
   /-- [s10] 원문: "정당한 사유 없이" -/
-  a2 : ¬ w.unableToBlow
+  a2 : ¬ UnableToBlow w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotComplied w := by
-  exact Or.inl ⟨hf.f3, Or.inr ⟨hf.f4, ha.a2⟩⟩
+  exact Or.inl ⟨hf.f3, Or.inr ⟨hf.f4, hf.f5, ha.a2⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +53,10 @@ def model : World :=
   { World.base with
     request := some .breathalyzer
     response := some .insufficient
-    suspicion := True }
+    repeated := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, UnableToBlow, LungShort]
 
 #assert_no_extra_axioms consistent
 

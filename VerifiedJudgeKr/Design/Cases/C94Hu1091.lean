@@ -22,18 +22,18 @@ namespace I1
 법원의 결론: 권리범위확인심판의 확인의 이익이 없다
 [s9] 원문: "심판청구인은 더이상 이 사건 권리범위확인을 구할 여지가 없게 되었다 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: scope_alive
+이 판결이 스스로 세운 법리로 증명함: merged_end, scope_alive
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "권리범위에 속하지 않는다는 소극적 확인을 구하는 것" -/
   f1 : w.scopeKind = some .negative
-  /-- [s9] 원문: "1993. 7. 20. 기간만료로 인하여 소멸함으로써 유사의장인 이 사건 등록의장도 합체의 효과로서 같은 날 소멸되었다" -/
-  f2 : w.aliveAtDecision = some false
+  /-- [s9] 원문: "기본의장인 등록 제56533호 의장이 1993. 7. 20. 기간만료로 인하여 소멸함으로써" -/
+  f2 : w.baseEnded = some true
 
 theorem holding (w : World) (hf : Findings w) : NoScopeInterest w := by
-  exact ⟨by simp [hf.f1], Or.inl hf.f2⟩
+  exact ⟨by simp [hf.f1], Or.inr (Or.inl hf.f2)⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +41,7 @@ theorem holding (w : World) (hf : Findings w) : NoScopeInterest w := by
 def model : World :=
   { World.base with
     scopeKind := some .negative
-    aliveAtDecision := some false }
+    baseEnded := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

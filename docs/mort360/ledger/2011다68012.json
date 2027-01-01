@@ -263,19 +263,31 @@
      "src": "s23",
      "quote": "3억 7,500만 원을 배당받았음",
      "prop": "w.received = some 375000000"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "소외 1 소유의 각 2400분의 660 지분을 공동담보로 하여",
+     "prop": "w.ownerB = some .surety",
+     "note": "채무자는 소외 3이므로(s17) 소외 1은 물상보증인이다. 지분은 뒤에 원고가 취득했고(s20) 여기서는 설정 때의 지위로 적는다"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "max_deduct"
+    "max_deduct",
+    "max_exhausted"
    ],
-   "model": "kind := some .keun,\njointLien := some true,\nreceipt := some .auctionDividend,\nmaxAmount := some 375000000,\nreceived := some 375000000",
+   "model": "kind := some .keun\njointLien := some true\nreceipt := some .auctionDividend\nmaxAmount := some 375000000\nreceived := some 375000000\nownerB := some .surety",
    "status": "proved",
-   "goal": "RemainingMax w 0",
-   "proof": "refine ⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩",
+   "goal": "JointLienGone w",
+   "proof": "refine ⟨⟨⟨hf.f1, hf.f2, _, hf.f3, Or.inl trivial⟩, _, _, hf.f4, hf.f5, by decide⟩, hf.f6⟩",
    "same_case_doctrine": [
-    "max_deduct"
-   ]
+    "max_deduct",
+    "max_exhausted"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

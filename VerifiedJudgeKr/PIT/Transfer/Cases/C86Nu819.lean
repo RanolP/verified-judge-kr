@@ -20,16 +20,18 @@ namespace I1
 ## 쟁점 86누819-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s14] 원문: "상고를 기각"
+[s12] 원문: "채무담보를 위한 양도라고 인정함에 장애가 안된다고 판단한 조치는 정당"
+
+이 판결이 스스로 세운 법리로 증명함: security, security_doc
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "채무담보의 목적으로 경료된 것임" -/
+  /-- [s11] 원문: "소유권이전청구권 보전의 가등기에 기한 본등기가 채무담보의 목적으로 경료된 것임" -/
   f1 : w.form = some .securityTitle
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

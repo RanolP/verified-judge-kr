@@ -169,7 +169,10 @@
    "model": "originalForm := some .taxReturn\nfilingDeadline := some 20030331\nincreaseOn := some 20061205\nincreaseAmount := some 4019324090\nreductionAmount := some 4019324090",
    "same_case_doctrine": [
     "closed_original"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011두4855-2",
@@ -206,12 +209,16 @@
    "goal": "OriginalCancellable w",
    "proof": "exact .claim (.byDeadline 20050331 20061205 hf.f1 hf.f2 (by decide) hf.f3 (by decide))",
    "doctrines_used": [
-    "closed_original"
+    "open_original"
    ],
    "model": "originalForm := some .taxReturn\nfilingDeadline := some 20050331\nincreaseOn := some 20061205",
    "same_case_doctrine": [
-    "closed_original"
-   ]
+    "open_original"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s17)은 당초 신고한 세액에 대해서도 취소를 구할 수 있다는 것뿐이다(파기환송)."
+   }
   }
  ]
 }

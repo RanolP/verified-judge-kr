@@ -138,15 +138,23 @@
    "assessments": [],
    "status": "proved",
    "model": "item := .goods\nyStart := some 19770401\nyEnd := some 19780331\nendStock := true\nunspecified := true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "unspecifiedStock"
+   ],
    "conclusion": {
     "src": "s13",
     "quote": "인도할 수 있는 상태에 있는 경우에 해당되지 아니한다고 판단하고 있는바 원심의 위 조치는 기록과 위 법조에 비추어 볼 때 모두 수긍이 가고"
    },
    "goal": "Outside w",
    "proof": "exact Or.inr (.notReady hf.f1 hf.f4 hf.f5 ⟨_, hf.f2, by decide⟩ ⟨_, hf.f3, by decide⟩)",
-   "doctrines_used": [],
-   "note": "\"인도할 수 있는 상태\"가 아니라는 판단은 받지 않고, 제품이 특정되지 않았다는 인정과 시행규칙의 \"당해물품\" 문언에서 끌었다. 처분 내용을 말하는 구절이 없어 귀속만 말한다."
+   "doctrines_used": [
+    "unspecifiedStock"
+   ],
+   "note": "\"인도할 수 있는 상태\"가 아니라는 판단은 받지 않고, 제품이 특정되지 않았다는 인정에서 끌었다. 특정되지 않았으면 시행규칙의 \"당해물품을 보관하고 있는 때\"가 아니라는 것은 다툰 점에 관한 해석이라 법리 unspecifiedStock에 기댄다. 처분 내용을 말하는 구절이 없어 귀속만 말한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 기말재고가 \"인도할 수 있는 상태에 있는 경우에 해당되지 아니한다\"는 것이고, 처분의 적부를 따로 말하는 문장이 없다."
+   }
   }
  ]
 }

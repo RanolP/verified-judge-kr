@@ -103,7 +103,7 @@
    "assessments": [],
    "doctrines_used": [
     "unexplained_only",
-    "old_law_quoted"
+    "old_law_1y50m"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -115,7 +115,7 @@
    "model": "lawBefore := some 4283",
    "note": "쟁점 조문의 판(법률 제4283호 개정 전: 1년·5천만 원)만 부분 증명했다. 실제 쟁점은 산입액의 범위(용도 미입증 부분 전부)인데 그 목표(PresumedAmount)는 goals에 없다.",
    "same_case_doctrine": [
-    "old_law_quoted",
+    "old_law_1y50m",
     "unexplained_only"
    ]
   }

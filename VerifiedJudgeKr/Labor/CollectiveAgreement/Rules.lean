@@ -57,6 +57,10 @@ inductive Signer
   | unauthorized
   /-- 회사정리절차가 진행 중인 회사의 대표이사(관리인이 아닌 사람). -/
   | ceoInReorg
+  /-- 사용자인 학교법인이 설치한 학교의 장. 학교법인의 대표자로서 했다거나 그 위임을 받았다는 표시 없이 학교의 장 명의로만 한 것이다. -/
+  | schoolHead
+  /-- 그 사용자(지방자치단체)와는 별개인 다른 지방자치단체의 장. -/
+  | otherGovernment
   deriving Repr, DecidableEq
 
 /-- 유효기간이 지난 뒤에 관한 단체협약의 별도 약정. -/
@@ -80,6 +84,8 @@ inductive Clause
   | contractRenewal
   /-- 그 밖의 개별적인 노동조건. -/
   | otherIndividual
+  /-- 징계(상벌)의 사유·절차에 관한 조항. 하급심이 갈려(92가합3355, 90가합25783) 개별적인 노동조건인지는 정하지 않는다. -/
+  | discipline
   /-- 노동조합 전임자에 관한 조항. -/
   | unionOfficer
   /-- 노동조합 사무실 등 편의제공에 관한 조항. -/
@@ -104,6 +110,31 @@ inductive Unit'
   | branch
   /-- 교섭창구 단일화 절차에 참여한 모든 노동조합. 교섭대표노동조합이 결정된 뒤 그 노동조합이 하는 쟁의행위는 `whole`이 아니라 이것으로 적는다. -/
   | joint
+  deriving Repr, DecidableEq
+
+/-- 단체협약의 조합원 범위 조항이 쓰는 근로자의 무리. -/
+inductive Group
+  /-- 과장이거나 그 위의 직책. -/
+  | manager
+  /-- 일반직 사원. -/
+  | generalStaff
+  /-- `n`급이거나 그보다 위의 직급(수가 작을수록 위다). -/
+  | gradeUp (n : Nat)
+  deriving Repr, DecidableEq
+
+/-- 첫째 무리의 사람은 모두 둘째 무리에 든다. 4급 사원은 "5급 이상"에 든다. -/
+@[simp] def Group.within : Group → Group → Bool
+  | .manager, .manager => true
+  | .generalStaff, .generalStaff => true
+  | .gradeUp m, .gradeUp n => decide (m ≤ n)
+  | _, _ => false
+
+/-- 노사의 합의가 이루어진 자리. -/
+inductive Forum
+  /-- 노사협의회의 협의를 거쳤다. -/
+  | council
+  /-- 노동조합과 사용자가 단체협약을 체결하면서 함께 체결했다. -/
+  | withAgreement
   deriving Repr, DecidableEq
 
 /-- 직장폐쇄 중 근로자가 들어가거나 머문 곳. -/
@@ -144,6 +175,18 @@ structure World where
   unionSigner : Option Signer
   /-- 사용자 쪽에 서명·날인하거나 약정한 사람의 지위. 회사정리절차 진행 중에 대표이사가 했으면 `representative`가 아니라 `ceoInReorg`다. -/
   employerSigner : Option Signer
+  /-- 그 사용자를 구성원으로 하는 사용자단체가 구성되어 있었는지. -/
+  assocFormed : Option Bool
+  /-- 합의가 이루어진 자리. -/
+  forum : Option Forum
+  /-- [평가][법리] 당사자 쌍방이 그 합의를 단체협약으로 할 의사로 문서를 작성했다. -/
+  asCba : Option Bool
+  /-- 그 내용을 사용자가 다른 문서로 확인했는지. 그런 자료가 없다고 법원이 말했으면 `some false`. -/
+  otherDoc : Option Bool
+  /-- 사용자가 그 규정을 제정·시행했는지(뒤에 노사 합의를 거쳐 고쳤는지는 묻지 않는다). -/
+  madeByEmployer : Option Bool
+  /-- 그 규정이 조합원이 아닌 직원의 근로관계도 직접 규율하는지. -/
+  coversNonMembers : Option Bool
   /-- 관리인의 추인이나 정리법원의 허가가 인정되는지. 그런 자료가 없다고 법원이 말했으면 `some false`. -/
   receiverApproval : Option Bool
   /-- 문제 된 규약이나 단체협약 조항이, 노동조합의 대표자가 사용자와 협약 내용을 합의(교섭)한 뒤 다시 조합원총회의 결의나 조합원 찬반투표를
@@ -189,6 +232,8 @@ structure World where
   officeGiven : Option Bool
   /-- 그 사무실의 반환시기에 관한 약정이 있는지. -/
   officeReturnTerm : Option Bool
+  /-- [평가] 사무실의 사용수익이 끝났거나, 사용수익에 족한 기간이 지난 뒤 사용자의 해지에 따라 반환되었는지. -/
+  officeEnded : Option Bool
   -- 일반적 구속력
   /-- 그 사업(장)에 상시 사용되는 동종의 근로자 수. -/
   sameKindTotal : Option Nat
@@ -196,6 +241,12 @@ structure World where
   covered : Option Nat
   /-- 적용받는 근로자가 반수 이상인지. 수가 없고 법원이 다툼 없는 사실로 직접 인정한 경우에만 쓴다. -/
   halfFound : Option Bool
+  /-- 단체협약이 조합원이 될 수 없다고 정한 근로자의 무리. -/
+  excluded : Option Group
+  /-- 문제 된 근로자들이 드는 무리(사람마다 다르면 모두 적는다). -/
+  workers : Option (List Group)
+  /-- 문제 된 근로자가 그 협약을 체결한 노동조합의 조합원인지. -/
+  joined : Option Bool
   /-- 그 근로자가 단체협약의 조합원 범위 조항에 드는지. `some false`는 그 조항이 제외한 사람이라는 사실이다. 규약상 자격과 다르면 단체협약을 따른다. -/
   eligible : Option Bool
   -- 찬반투표와 조정
@@ -291,8 +342,6 @@ structure World where
   demandOn : Option Date
   /-- 교섭을 요구한 노동조합이 하나의 사업(장)에 한정되지 않는 초기업적인 산업별·직종별·지역별 단위노동조합인지. -/
   industrialUnion : Option Bool
-  /-- [평가] 그 사업(장)의 지부·본부가 독자적으로 단체교섭 및 단체협약체결 능력을 갖춰 기업별 단위노동조합에 준하는지. -/
-  branchIndependent : Option Bool
   /-- 그 사업(장)의 다른 노동조합이 체결한 단체협약이 일반적 구속력(제35조)을 갖는지. -/
   otherExtended : Option Bool
   /-- 단일화 절차에서 교섭대표노동조합으로 정해지는 절차를 거쳤는지. -/
@@ -352,8 +401,8 @@ def endAfterMonths (d : Date) (n : Nat) : Date :=
 
 /-- 그 서명·날인이 방식을 갖췄다.
 * 서명날인: 1997. 3. 13. 법률 제5310호의 문언.
-* 기명날인·서명무인: [법리] 진정성과 명확성이 담보되면 서명날인을 갈음한다(2001다79457, 94마605).
-* 기명 옆에 서명만: [법리] 서명날인을 요구한 것은 체결당사자를 명확히 하고 최종 의사를 확인해 진정성을 확보하려는 것이므로,
+* 기명날인·서명무인: [법리 seal_equiv] 진정성과 명확성이 담보되면 서명날인을 갈음한다(2001다79457, 94마605).
+* 기명 옆에 서명만: [법리 name_sign] 서명날인을 요구한 것은 체결당사자를 명확히 하고 최종 의사를 확인해 진정성을 확보하려는 것이므로,
   기명 옆에 서명만 했더라도 무효가 아니다(2003다27429 s23).
 * 기명이 있었는지 모르는 서명만 또는 날인만: 2007. 7. 1. 시행 법률 제8158호부터의 문언("서명 또는 날인"). 그 전의 것은 어느 쪽으로도 정하지 않는다. -/
 def SignOk (w : World) (s : Sign) : Prop :=
@@ -370,12 +419,36 @@ def FormMet (w : World) : Prop :=
   (∃ s, w.unionSign = some s ∧ SignOk w s) ∧ (∃ s, w.employerSign = some s ∧ SignOk w s) ∧
   (∃ s, w.unionSigner = some s ∧ SignerOk s) ∧ (∃ s, w.employerSigner = some s ∧ SignerOk s)
 
-/-- 단체협약의 방식이나 체결권한에 흠이 있다(서면이 아님, 한쪽의 서명·날인이 없음, 권한 없는 사람이 서명·날인함). -/
+/-- 사용자 쪽의 서명·날인이 사용자가 아닌 사람의 것이다.
+* 학교의 장: 학교법인은 이사장이 대표한다(사립학교법 제19조 제1항). [법리 school_head_signature] 학교의 장이 그 명의로만 한 기명날인은 학교법인의 것이 아니다(95다24821 s27).
+  학교법인의 위임을 받아 그 이름으로 했으면 `schoolHead`로 적지 않는다.
+* 다른 지방자치단체의 장: 지방자치단체마다 따로 사용자이므로, 그 사용자를 구성원으로 하는 사용자단체로서 체결한 것이 아니면 그 사용자의 것이 아니다. -/
+def OtherPartySigned (w : World) : Prop :=
+  w.employerSigner = some .schoolHead ∨ (w.employerSigner = some .otherGovernment ∧ w.assocFormed = some false)
+
+/-- 단체협약의 방식이나 체결권한에 흠이 있다(서면이 아님, 한쪽의 서명·날인이 없음, 권한 없는 사람이 서명·날인함). 그러면 단체협약으로 유효하게
+성립하지 않는다. 제31조 제1항(1997. 3. 13. 전에는 구 노동조합법 제34조 제1항): 서면으로 작성하여 당사자 쌍방이 서명날인해야 한다.
+[법리 party_signs] 체결할 능력이 있는 사용자나 사용자단체가 상대방 당사자로서 체결하고 당사자 쌍방이 서명날인해야 한다
+(94다49847 s8, 95다24821 s23, 99다72422 s9). -/
 def FormDefect (w : World) : Prop :=
   w.written = some false ∨ w.unionSign = some .missing ∨ w.employerSign = some .missing ∨
-  w.unionSigner = some .unauthorized ∨ w.employerSigner = some .unauthorized
+  w.unionSigner = some .unauthorized ∨ w.employerSigner = some .unauthorized ∨ OtherPartySigned w
 
-/-- [법리] 회사정리개시결정이 있으면 회사정리법 제53조 제1항에 따라 회사사업의 경영과 재산의 관리·처분 권한이 관리인에게 전속하므로,
+/-- 문서에 적힌 조항이 단체협약의 내용이 되지 않는다: 그 문서가 방식을 갖추지 못했고, 사용자가 다른 문서로 그 조항을 확인한 것도 아니다. -/
+def NotIncluded (w : World) : Prop := FormDefect w ∧ w.otherDoc = some false
+
+/-- [법리 cba_def] 단체협약은 노동조합과 사용자가 근로조건 기타 노사관계에서 발생하는 사항에 관한 합의를 문서로 작성하여 당사자 쌍방이 서명날인함으로써
+성립한다(2003다27429 s20, 2016다205908 s10). 방식은 제31조 제1항을 따른다.
+[법리 council_agreement] 합의가 노사협의회를 거쳐 이루어졌으면 당사자 쌍방이 이를 단체협약으로 할 의사로 문서를 작성했어야 한다
+(2003다27429 s21, 2016다205908 s11). `clause`의 값은 모두 근로조건 기타 노사관계에서 발생하는 사항이다. -/
+def IsCba (w : World) : Prop :=
+  (∃ c, w.clause = some c) ∧ FormMet w ∧ (w.forum = some .withAgreement ∨ (w.forum = some .council ∧ w.asCba = some true))
+
+/-- [법리 work_rule] 취업규칙은 사용자가 근로자의 복무규율과 임금 등 당해 사업의 근로자 전체에 적용될 근로조건에 관한 준칙을 규정한 것이다(93다30181). -/
+def WorkRule (w : World) : Prop :=
+  w.madeByEmployer = some true ∧ w.coversNonMembers = some true ∧ ∃ c, w.clause = some c
+
+/-- [법리 receiver_only] 회사정리개시결정이 있으면 회사정리법 제53조 제1항에 따라 회사사업의 경영과 재산의 관리·처분 권한이 관리인에게 전속하므로,
 단체협약의 사용자 쪽 체결권자는 대표이사가 아니라 관리인이다. 그래서 정리절차 진행 중 대표이사가 한 약정은 관리인의 추인이나
 정리법원의 허가가 없는 한 단체협약이 아니다(99다72422 s12). -/
 def ReceiverDefect (w : World) : Prop :=
@@ -385,18 +458,20 @@ theorem receiver_exclusive (w : World) : ¬ (FormMet w ∧ ReceiverDefect w) := 
   rintro ⟨⟨_, _, _, _, ⟨b, hb, bo⟩⟩, h, _⟩
   rw [hb] at h; cases h; simp [SignerOk] at bo
 
-/-- [법리] 대표자가 사용자와 합의한 뒤 다시 조합원총회의 결의나 찬반투표를 거쳐야만 협약을 체결할 수 있게 한 규약·조항은 대표자의 체결권한을
+/-- [법리 ratify_void] 대표자가 사용자와 합의한 뒤 다시 조합원총회의 결의나 찬반투표를 거쳐야만 협약을 체결할 수 있게 한 규약·조항은 대표자의 체결권한을
 전면적·포괄적으로 제한해 체결권한을 정한 법 제29조 제1항(구 노동조합법 제33조 제1항)에 어긋난다(91누12257 전원합의체, 91누10787, 2001다36504).
 합의 전에 조합원의 의사를 듣는 절차처럼 전면적·포괄적이지 않은 제한은 여기에 들지 않는다. -/
 def RatifyClauseVoid (w : World) : Prop := w.ratifyAfterDeal = some true
 
 theorem form_exclusive (w : World) : ¬ (FormMet w ∧ FormDefect w) := by
   rintro ⟨⟨hw, ⟨s, hs, so⟩, ⟨t, ht, to⟩, ⟨a, ha, ao⟩, ⟨b, hb, bo⟩⟩, h⟩
-  rcases h with h | h | h | h | h
+  rcases h with h | h | h | h | h | h | ⟨h, _⟩
   · simp [hw] at h
   · rw [hs] at h; cases h; simp [SignOk] at so
   · rw [ht] at h; cases h; simp [SignOk] at to
   · rw [ha] at h; cases h; simp [SignerOk] at ao
+  · rw [hb] at h; cases h; simp [SignerOk] at bo
+  · rw [hb] at h; cases h; simp [SignerOk] at bo
   · rw [hb] at h; cases h; simp [SignerOk] at bo
 
 /-! ## 제32조: 유효기간의 상한과 만료 뒤의 효력 -/
@@ -445,7 +520,7 @@ def InTerm (w : World) : Prop :=
 그 전의 통고(부칙 제2조로 종전 규정에 따른다)는 조문을 보지 못해 정하지 않는다. -/
 def noticeMonths (n : Date) : Option Nat := if 19980501 ≤ n then some 6 else none
 
-/-- 해지 통고로 `t`에 이미 실효되었다. 6월 뒤 응당일부터 효력이 없다(2012다71138: 2010. 2. 1. 통고 → 2010. 8. 1. 실효).
+/-- 해지 통고로 `t`에 이미 실효되었다. [법리 ext_not_2y] 6월 뒤 응당일부터 효력이 없다(2012다71138: 2010. 2. 1. 통고 → 2010. 8. 1. 실효).
 28일 이후의 통고는 응당일이 달에 따라 갈릴 수 있어 6월이 다 끝난 다음 날부터로 본다. -/
 def NoticeDone (w : World) (t : Date) : Prop :=
   ∃ n m, w.noticeOn = some n ∧ noticeMonths n = some m ∧
@@ -466,8 +541,8 @@ def ThreeMonthsLeft (w : World) (t : Date) : Prop :=
 /-- 문제 된 날에 단체협약이 효력이 있다. 그날까지 새 협약으로 바뀌지 않았어야 한다.
 * 본래의 유효기간 안이다.
 * 제3항 본문: 별도 약정이 없고 교섭을 계속했으나 새 협약이 없으면 만료일부터 3월까지.
-* 제3항 단서: 새 협약이 체결될 때까지 이어진다는 약정이 있으면 해지로 실효될 때까지.
-  [법리] 이때 3월(91누8364, 92다27102)이나 상한(2012다71138)으로 제한되지 않는다.
+* 제32조 제3항 단서: 새 협약이 체결될 때까지 이어진다는 약정이 있으면 해지로 실효될 때까지.
+  [법리 ext_not_3m] 이때 3월(91누8364, 92다27102)이나 [법리 ext_not_2y] 상한(2012다71138)으로 제한되지 않는다.
 * 갱신 교섭이 진행 중인 동안 이어진다는 약정: 교섭이 진행 중일 때까지. 1997. 3. 13. 전의 구 노동조합법 제35조 제3항에는 해지 통고의 단서가
   없었으므로(92다27102가 인용한 조문) 그때는 해지 통고를 묻지 않는다.
 * 정해진 날까지의 연장 약정: [법리] 3월로 제한되지 않는다(91누8364). 상한을 넘는 연장은 판결을 보지 못해 정하지 않는다. -/
@@ -479,7 +554,9 @@ def InForce (w : World) : Prop :=
      (w.ext = some .whileTalks ∧ w.talksOngoing = some true ∧ (t < 19970313 ∨ NoticePending w t)) ∨
      (∃ u, w.ext = some (.fixedUntil u) ∧ t ≤ u ∧ InCap w t)))
 
-/-- 문제 된 날에 단체협약이 실효되어 있다. 별도 약정의 유무를 판결문이 말하지 않으면 서지 않는다. -/
+/-- 문제 된 날에 단체협약이 실효되어 있다. 별도 약정의 유무를 판결문이 말하지 않으면 서지 않는다.
+* [법리 term_ends] 단체협약은 유효기간의 만료로 종료됨이 원칙이고, 일정한 기간 자동적으로 연장되도록 약정했으면 그 기간까지다(91누8364 s11).
+* 제32조 제3항 단서: 새 협약이 체결될 때까지 이어진다는 약정이 있으면, 당사자 일방이 6월 전에 통고해 해지할 수 있다. -/
 def Lapsed (w : World) : Prop :=
   ∃ t, w.atDate = some t ∧ TermOver w t ∧
     ((w.ext = some .noClause ∧ (w.bargaining = some false ∨ ThreeMonthsOver w t)) ∨
@@ -495,17 +572,26 @@ theorem lapsed_of_notice (w : World) (t n : Date) (ht : w.atDate = some t) (ho :
   have h : NoticeDone w t := ⟨n, 6, hn, by simp [noticeMonths, hd], Or.inr h6⟩
   ⟨t, ht, ho, Or.inr (he.elim (fun e => Or.inl ⟨e, Or.inl h⟩) (fun e => Or.inr (Or.inl ⟨e, Or.inl h⟩)))⟩
 
-/-- [법리] 제32조 제1항·제2항과 제3항 단서는 강행규정이어서, 당사자가 합의하더라도 단체협약의 해지권을 행사하지 못하게 하는 조항은
+/-- [법리 termination_mandatory] 제32조 제1항·제2항과 제3항 단서는 강행규정이어서, 당사자가 합의하더라도 단체협약의 해지권을 행사하지 못하게 하는 조항은
 허용되지 않는다(2013두3160 s16). 해지권을 정한 제3항 단서는 1998. 5. 1.부터 6월 전 통고를 요구한다. -/
 def TerminationClauseVoid (w : World) : Prop := w.terminationBarred = some true
 
 /-- 문제 된 날을 `t`로 본 세계. -/
 def World.at' (w : World) (t : Date) : World := { w with atDate := some t }
 
+/-- 본래의 유효기간이 끝난 다음 날부터 해지 통고로 실효되는 날 전까지 줄곧 효력이 있다(제32조 제3항 단서). -/
+def InForceTillNotice (w : World) : Prop :=
+  ∃ e n m, w.agreedEnd = some e ∧ w.noticeOn = some n ∧ noticeMonths n = some m ∧ e < addMonths n m ∧
+    ∀ t, e < t → t < addMonths n m → InForce (w.at' t)
+
+/-- 문제 된 날과 그 뒤로 줄곧 실효되어 있다. -/
+def LapsedSince (w : World) : Prop := ∃ d, w.atDate = some d ∧ ∀ t, d ≤ t → Lapsed (w.at' t)
+
 /-- 2010. 1. 1. 법률 제9930호 부칙 제3조 단서: 전임자 급여 지급 금지(제24조 제2항)에 어긋나는 내용도 시행 당시 유효한 단체협약이면
 그 유효기간까지 효력이 있다. 제24조 제2항은 2010. 7. 1.부터 적용된다(부칙 제8조).
-[법리] 그 전에 본래의 유효기간이 끝났더라도 협약의 자동갱신 조항으로 이어져 2010. 7. 1. 당시 유효하면, 이어진 기간까지 효력이 있다
-(2012다72063 s12). 여기서는 해지 통고가 있어 그 6월 뒤에 끝나는 경우를 말한다. -/
+[법리 officer_pay_transition] 그 전에 본래의 유효기간이 끝났더라도 협약의 자동갱신·자동연장 조항으로 이어져 2010. 7. 1. 당시 유효하면,
+이어진 기간까지 효력이 있다(2012다72063 s12, 2013다29813). 여기서는 해지 통고가 있어 그 6월 뒤에 끝나는 경우를 말한다.
+끝나는 하루(응당일)를 말하지 않는 약한 목표다. -/
 def OfficerPayKept (w : World) : Prop :=
   w.clause = some .unionOfficer ∧ w.officerPay = some true ∧ (∃ c, w.concludedOn = some c ∧ c < 20100101) ∧
     InForce (w.at' 20100701) ∧
@@ -532,11 +618,15 @@ def Persists (w : World) : Prop :=
 def NotPersists (w : World) : Prop :=
   (AfterLapse w ∧ w.clause = some .unionOfficer) ∨ w.after = some .replaced ∨ w.after = some .expiredByTerms
 
-/-- [법리] 단체협약에 따라 무상 제공한 노동조합 사무실의 사용관계는 사용대차나 그와 비슷한 무명계약이어서, 반환시기의 약정이 없으면
+/-- [법리 office_loan] 단체협약에 따라 무상 제공한 노동조합 사무실의 사용관계는 사용대차나 그와 비슷한 무명계약이어서, 반환시기의 약정이 없으면
 단체협약이 해지되어 소멸했다는 사유만으로 끝나지 않는다(2000다3347. 2024구합52434 s29가 인용).
 다른 종료 사유(사용수익의 종료, 충분한 기간이 지난 뒤의 해지, 반환을 허용할 특별한 사정)가 없다는 것까지 말하지는 않는 약한 목표다. -/
 def OfficeSurvivesLapse (w : World) : Prop :=
   AfterLapse w ∧ w.clause = some .unionFacility ∧ w.officeGiven = some true ∧ w.officeReturnTerm = some false
+
+/-- [법리 office_loan] 단체협약이 실효된 뒤에도 사무실 사용관계가 끝나지 않았다: 협약의 실효만으로는 끝나지 않고(2000다3347), 사용수익이 끝났거나
+사용수익에 족한 기간이 지나 해지되어 반환된 것도 아니다(민법 제613조 제2항). -/
+def OfficeContinues (w : World) : Prop := OfficeSurvivesLapse w ∧ w.officeEnded = some false
 
 theorem persist_exclusive (w : World) : ¬ (Persists w ∧ NotPersists w) := by
   rintro ⟨⟨_, ⟨c, hc, hi⟩, ha⟩, h⟩
@@ -551,9 +641,17 @@ theorem persist_exclusive (w : World) : ¬ (Persists w ∧ NotPersists w) := by
 def HalfMet (w : World) : Prop :=
   w.halfFound = some true ∨ ∃ n c, w.sameKindTotal = some n ∧ w.covered = some c ∧ n ≤ 2 * c
 
-/-- 반수에 이르지 못한다. -/
+/-- 반수에 이르지 못한다.
+[법리 covered_scope] 단체협약이 적용범위를 특별히 한정하지 않았으면 '하나의 단체협약의 적용을 받는 근로자'는 협약당사자인 노동조합의
+조합원 전체다(2003다52456 s8, 2020다278064 s16). -/
 def HalfFail (w : World) : Prop :=
   w.halfFound = some false ∨ ∃ n c, w.sameKindTotal = some n ∧ w.covered = some c ∧ 2 * c < n
+
+/-- 단체협약의 조합원 범위 조항이 조합원이 될 수 없다고 정한 사람이다: 문제 된 근로자가 모두 그 조항이 든 무리에 들거나,
+그렇다고 법원이 바로 인정했다. -/
+def Ineligible (w : World) : Prop :=
+  w.eligible = some false ∨
+  ∃ g ps, w.excluded = some g ∧ w.workers = some ps ∧ ps ≠ [] ∧ ∀ p ∈ ps, p.within g = true
 
 /-- [법리] 그 근로자가 동종의 근로자다: 단체협약의 적용이 예상되는 사람이다. 직종의 구분 없이 적용되는 협약이면 모든 직종이 들지만
 (92누13189), 단체협약상 조합원 자격이 없는 사람은 들지 않는다(2001두10264). -/
@@ -562,13 +660,23 @@ def SameKind (w : World) : Prop := w.eligible = some true
 /-- 단체협약이 그 비조합원에게도 적용된다. -/
 def Extended (w : World) : Prop := HalfMet w ∧ SameKind w
 
-/-- 단체협약이 그 비조합원에게 확장 적용되지 않는다: 반수 미달이거나, 단체협약상 조합원 자격이 없어 적용이 예정되지 않은 사람이다. -/
-def NotExtended (w : World) : Prop := HalfFail w ∨ w.eligible = some false
+/-- 단체협약이 그 근로자에게 확장 적용되지 않는다: 반수 미달이거나(제35조), [법리 same_kind] 단체협약상 조합원 자격이 없어 적용이 예상되지 않는 사람이라
+동종의 근로자가 아니다(2001두10264 s13, 96다13415). -/
+def NotExtended (w : World) : Prop := HalfFail w ∨ Ineligible w
+
+/-- 단체협약이 그 근로자에게 아예 적용되지 않는다(조합원으로서도, 제35조의 확장으로도).
+* [법리 scope_exclusion] 단체협약이 조합원이 될 수 없는 자를 정한 것은 그 근로자들에 대하여 협약의 적용을 배제하는 취지이고, 규약과 어긋나도 무효가 아니다.
+  그래서 노동조합에 가입했더라도 적용받지 못한다(2001두10264 s10, 2001다5142 s10·s12). [법리 same_kind] 동종의 근로자도 아니다(2001두10264 s13).
+* 조합원이 아닌 사람은 확장 적용이 없으면 적용받지 않는다(제35조). -/
+def NotBound (w : World) : Prop := Ineligible w ∨ (w.joined = some false ∧ HalfFail w)
+
+theorem notExtended_of_notBound (w : World) (h : NotBound w) : NotExtended w :=
+  h.elim Or.inr (fun h => Or.inl h.2)
 
 /-! ## 제41조 제1항: 찬반투표 -/
 
 /-- 투표에 부친 조합원의 범위가 쟁의행위의 단위와 맞는다.
-[법리] 지역별·산업별·업종별 노동조합의 지부·지회만의 쟁의행위는 그 지부·지회 조합원의 과반수 찬성이면 된다. -/
+[법리 vote_branch] 지역별·산업별·업종별 노동조합의 지부·지회만의 쟁의행위는 그 지부·지회 조합원의 과반수 찬성이면 된다. -/
 def VoteUnitOk (w : World) : Prop := ∃ u, w.strikeUnit = some u ∧ w.voteUnit = some u
 
 /-- 조합원(투표자가 아니라 조합원 전체) 과반수가 찬성했다. 정확히 반이면 과반수가 아니다. -/
@@ -600,8 +708,8 @@ def mediationDays (pub : Bool) : Nat := if pub then 15 else 10
 /-- 쟁의행위 전에 조정절차를 거쳤다.
 * 1997. 3. 13.부터: 조정이 끝났거나, 조정기간 안에 끝나지 않고 기간이 지났다(제2항 단서).
   합의로 연장하지 않았어야 한다(제54조 제2항). 시행 전에 신청한 조정의 기간은 종전 규정에 따르므로(부칙 제8조 제2항) 날짜로 세지 않는다.
-  [법리] 노동위원회가 조정결정을 하지 않고 끝난 경우도 거친 것이다(2000도2871, 2004도746).
-* 그 전(구 노동쟁의조정법): 신고와 냉각기간. -/
+  [법리 mediation_no_decision] 노동위원회가 조정결정을 하지 않고 끝난 경우도 거친 것이다(2000도2871, 2004도746).
+* 그 전(구 노동쟁의조정법): [법리 old_strike_steps] 신고와 냉각기간(91누636, 91다14406). -/
 def MediationDone (w : World) : Prop :=
   ∃ s, w.strikeOn = some s ∧
     ((19970313 ≤ s ∧ (w.mediationClosed = some true ∨
@@ -620,18 +728,18 @@ def MediationMissing (w : World) : Prop :=
 def ProcedureOk (w : World) : Prop :=
   VoteOk w ∧ (MediationDone w ∨ (MediationMissing w ∧ w.undueHarm = some false))
 
-/-- [법리] 시행령 제17조의 서면신고는 세부적·형식적 절차여서 쟁의행위의 적법성에 본질적인 요소가 아니다. 조정과 찬반투표를 거쳤으면
+/-- [법리 report_not_essential] 시행령 제17조의 서면신고는 세부적·형식적 절차여서 쟁의행위의 적법성에 본질적인 요소가 아니다. 조정과 찬반투표를 거쳤으면
 신고하지 않은 것만으로 정당성을 잃지 않는다(2007도5204 s18). -/
 def UnreportedOk (w : World) : Prop := w.strikeReported = some false ∧ ProcedureOk w
 
-/-- [법리] 조정절차(1997. 3. 13. 전에는 신고와 냉각기간)를 거쳐 정당한 쟁의행위를 계속하는 도중에, 종전의 주장 불일치가 해소되지 않은 상태에서
+/-- [법리 added_issue] 조정절차(1997. 3. 13. 전에는 신고와 냉각기간)를 거쳐 정당한 쟁의행위를 계속하는 도중에, 종전의 주장 불일치가 해소되지 않은 상태에서
 그 쟁의와 관련하여 새로운 쟁의사항이 더해졌으면 그 사항에 대하여 따로 신고하고 조정(냉각기간)을 거칠 의무가 없다(92도859 s13).
 찬반투표를 따로 해야 하는지는 말하지 않는 약한 목표다(2009도8917은 밀접하게 관련된 사항이면 투표도 따로 필요 없다고 한다). -/
 def AddedNoNewMediation (w : World) : Prop :=
   MediationDone w ∧ w.priorLawful = some true ∧ w.priorUnsettled = some true ∧ w.addedIssue = some true
 
 /-- 제7조 제1항: 이 법에 따라 설립된 노동조합이 아니면 노동위원회에 노동쟁의의 조정을 신청할 수 없다.
-[법리] 제10조의 설립신고를 마친 노동조합만을 뜻한다(2005도8005 s9~s11). 그래서 조정신청을 할 수 없었다는 것만 말한다. -/
+[법리 registered_union_only] 제10조의 설립신고를 마친 노동조합만을 뜻한다(2005도8005 s9~s11). 그래서 조정신청을 할 수 없었다는 것만 말한다. -/
 def CannotApplyMediation (w : World) : Prop := w.unionRegistered = some false
 
 /-- 쟁의행위가 절차의 흠으로 정당성을 잃는다.
@@ -684,8 +792,9 @@ def OfficeOpen (w : World) : Prop := LockoutLawful w ∧ w.place = some .unionOf
 
 /-! ## 제29조의2: 교섭창구 단일화 (2011. 7. 1. 시행, 법률 제9930호) -/
 
-/-- [법리] 교섭대표 자율결정기간(개별교섭 동의 기한)의 기산일: 이의가 없으면 공고기간이 끝난 날, 노동위원회의 결정이 있으면
-그 결정이 송달된 날(시행령 제14조의5·제14조의6 제1항). -/
+/-- 교섭대표 자율결정기간(개별교섭 동의 기한)의 기산일(시행령 제14조의5·제14조의6 제1항의 "확정 또는 결정된 날").
+[법리 base_day_notice] 이의가 없으면 공고기간이 끝난 날(2014다11550), [법리 base_day_decision] 노동위원회의 결정이 있으면 그 결정이 당사자에게
+송달된 날(2013다84643). -/
 def BaseDay (w : World) (b : Date) : Prop :=
   w.decisionServedOn = some b ∨ (w.objected = some false ∧ w.noticeEndOn = some b)
 
@@ -698,28 +807,33 @@ def IndividualTalks (w : World) : Prop :=
 def ConsentLate (w : World) : Prop :=
   ∃ b c, BaseDay w b ∧ w.consentOn = some c ∧ dayNum b + 14 < dayNum c ∧ w.deadlineOff = some false ∧ 20110701 ≤ c
 
-/-- [법리] 부칙 제4조: 단일화 규정의 시행일(2010. 1. 1.이 아니라 2011. 7. 1.) 당시 단체교섭 중이던 노동조합은
-교섭당사자의 지위를 유지해 단일화 절차 없이 교섭을 계속할 수 있다(2012마858).
+/-- [법리 transition_talks] 부칙 제4조: 단일화 규정의 시행일(2010. 1. 1.이 아니라 2011. 7. 1.) 당시 단체교섭 중이던 노동조합은
+교섭당사자의 지위를 유지해 단일화 절차 없이 교섭을 계속할 수 있다(2012마858, 2013마359).
 2009. 12. 31. 이미 노동조합이 둘 이상이던 사업(장)은 부칙 제6조로 2012. 7. 1.부터 적용한다. 그곳에서 2012. 7. 1.을 기준으로 삼는지는
 판결을 보지 못해 옮기지 않았다. -/
 def TalksKept (w : World) : Prop :=
   ∃ a b, w.talksFrom = some a ∧ w.talksThrough = some b ∧ a ≤ 20110701 ∧ 20110701 ≤ b
 
 /-- 교섭창구 단일화 규정(제29조의2)의 시행일인 2011. 7. 1. 전에는(법률 제9930호 부칙 제1조 단서) 노동조합이 단일화 절차 없이 각자
-사용자에게 단체교섭을 요구할 권리가 있다. [법리] 다만 구 부칙 제5조 제1항이 설립을 금지한 복수노조가 아니어야 하는데, 초기업적인 산업별 등
-단위노동조합은 그 지부·본부가 기업별 단위노동조합에 준하지 않는 한 여기에 들지 않는다(2010마1193 s8·s15).
+사용자에게 단체교섭을 요구할 권리가 있다(제29조 제1항).
+다만 2011. 6. 30.까지는 기존 노동조합과 조직대상을 같이하는 새 노동조합의 설립이 금지되었다(법률 제5310호 부칙 제5조 제1항, 법률 제9930호 부칙 제7조 제1항).
+[법리 industrial_not_plural] 하나의 사업(장)의 근로자만을 조직대상으로 한정하지 않은 산업별 노동조합은 기존의 기업별 노동조합과 조직대상이 중복되더라도
+그 금지에 걸리지 않는다(2006두15400, 2010마1193 s8). 그 지부가 기업별 노동조합에 준하는지는 이 판결들이 기존 노동조합 쪽에 관하여 말한 것이라
+요건으로 두지 않는다.
+[법리 before_single_channel] 단일화의 방법을 강구하라는 구 부칙 제5조 제3항은 노동부장관에게 의무를 지운 것일 뿐이라, 시행 전에 교섭을 연기하거나
+거부할 근거가 되지 않는다(2010마1193 s14·s15). 그래서 그 조항을 예외로 두지 않는다.
 구 부칙(법률 제5310호)이 시행된 1997. 3. 13.부터만 말한다. 그 전의 복수노조 금지는 요건이 달라 정하지 않는다. -/
 def SeparateBargaining (w : World) : Prop :=
-  (∃ d, w.demandOn = some d ∧ 19970313 ≤ d ∧ d < 20110701) ∧ w.industrialUnion = some true ∧ w.branchIndependent = some false
+  (∃ d, w.demandOn = some d ∧ 19970313 ≤ d ∧ d < 20110701) ∧ w.industrialUnion = some true
 
-/-- [법리] 그 사업(장)의 다른 노동조합이 체결한 단체협약이 일반적 구속력을 가진다고 하더라도 그 노동조합의 고유한 단체교섭권은 제한되지 않는다
-(2010마1193 s19, 단일화 규정 시행 전). 일반적 구속력이 있든 없든 교섭을 요구할 수 있다는 꼴로 말한다. -/
+/-- [법리 extension_no_limit] 단일화 절차에 매이지 않는 노동조합은, 그 사업(장)의 다른 노동조합이 체결한 단체협약이 일반적 구속력(제35조)을 가진다고 하더라도
+고유한 단체교섭권이 제한되지 않는다(2010마1193 s19, 2016다274607 s11). 일반적 구속력이 있든 없든 교섭을 요구할 수 있다는 꼴로 말한다. -/
 def BargainingDespiteExtension (w : World) : Prop := ∀ b, SeparateBargaining { w with otherExtended := b }
 
 /-- 교섭대표노동조합의 지위를 얻었다. 지위의 존속기간(시행령 제14조의10)은 보지 않는다. 노동조합이 둘 이상이고 결정 절차를 거쳤다. -/
 def RepStatus (w : World) : Prop := (∃ n, w.unions = some n ∧ 2 ≤ n) ∧ w.repChosen = some true
 
-/-- [법리] 노동조합이 하나뿐이면 단일화 절차를 형식적으로 거쳤어도 교섭대표노동조합의 지위를 얻지 못한다(2016두36956). -/
+/-- [법리 sole_union] 노동조합이 하나뿐이면 단일화 절차를 형식적으로 거쳤어도 교섭대표노동조합의 지위를 얻지 못한다(2016두36956). -/
 def NoRepStatus (w : World) : Prop := w.unions = some 1 ∨ w.repChosen = some false
 
 /-! ## 제29조의4: 공정대표의무
@@ -727,7 +841,8 @@ def NoRepStatus (w : World) : Prop := w.unions = some 1 ∨ w.repChosen = some f
 제29조의3 제2항(교섭단위 분리)의 "분리할 필요"는 근로조건의 차이·고용형태·교섭 관행을 종합한 평가이고 그것이 곧 결론이라
 규칙으로 옮기지 않았다. 그 쟁점은 미증명으로 둔다. -/
 
-/-- 단일화 절차에 참여한 다른 노동조합(조합원)을 합리적 이유 없이 차별했다. 합리적 이유가 없다는 것은 법원이 그렇게 평가한 경우에만 받는다. -/
+/-- 단일화 절차에 참여한 다른 노동조합(조합원)을 합리적 이유 없이 차별했다. 합리적 이유가 없다는 것은 법원이 그렇게 평가한 경우에만 받는다.
+[법리 ratification_vote] 잠정합의안에 대한 교섭대표노동조합의 찬반투표에 참여시키지 않은 것은 그것만으로는 위반이 아니다(2017다263192, 2019다262582). -/
 def FairBreach (w : World) : Prop :=
   w.participated = some true ∧
   w.differed = some true ∧ w.justified = some false ∧ ∃ k, w.treatment = some k ∧ k ≠ .ratificationVote
@@ -736,9 +851,10 @@ def FairBreach (w : World) : Prop :=
 def FairKept (w : World) : Prop :=
   w.differed = some false ∨ (w.differed = some true ∧ w.justified = some true)
 
-/-- [법리] 다르게 대한 일이 잠정합의안에 대한 교섭대표노동조합의 찬반투표뿐이다. 그것만으로는 위반이 아니다(2017다263192).
+/-- 잠정합의안에 대한 교섭대표노동조합의 찬반투표에서 다르게 대했으나 그 일로는 공정대표의무 위반이 되지 않는다.
 정보제공·의견수렴을 빠뜨렸는지는 따로 보아야 하므로 약한 목표다. -/
-def RatificationOnly (w : World) : Prop := w.treatment = some .ratificationVote ∧ w.differed = some true
+def RatificationOnly (w : World) : Prop :=
+  w.treatment = some .ratificationVote ∧ w.differed = some true ∧ ¬ FairBreach w
 
 theorem fair_exclusive (w : World) : ¬ (FairBreach w ∧ FairKept w) := by
   rintro ⟨⟨_, hd, hj, _⟩, h | ⟨_, h⟩⟩
@@ -774,7 +890,16 @@ def World.base : World where
   priorLawful := none
   demandOn := none
   industrialUnion := none
-  branchIndependent := none
+  assocFormed := none
+  forum := none
+  asCba := none
+  otherDoc := none
+  madeByEmployer := none
+  coversNonMembers := none
+  officeEnded := none
+  excluded := none
+  workers := none
+  joined := none
   otherExtended := none
   wageAgreement := none
   termStart := none
@@ -887,10 +1012,20 @@ example : dayNum 20120221 ≤ dayNum 20120207 + 14 := by decide
 example : ¬ dayNum 20120222 ≤ dayNum 20120207 + 14 := by decide
 
 /-- 반례: 아무것도 말하지 않은 판결에서는 부정 결론이 하나도 나오지 않는다. -/
-example : ¬ FormDefect World.base := by simp [FormDefect, World.base]
+example : ¬ FormDefect World.base := by simp [FormDefect, OtherPartySigned, World.base]
+/-- 다른 지방자치단체의 장이 서명했어도 사용자단체가 있었는지 모르면 흠이라고 하지 않는다. -/
+example : ¬ FormDefect { World.base with employerSigner := some .otherGovernment } := by simp [FormDefect, OtherPartySigned, World.base]
+/-- 노사협의회를 거친 합의는 단체협약으로 할 의사가 인정되어야 한다. -/
+example : ¬ IsCba { World.base with forum := some .council, asCba := none } := by simp [IsCba]
 example : ¬ Lapsed World.base := by simp [Lapsed, World.base]
 example : ¬ NotPersists World.base := by simp [NotPersists, World.base]
-example : ¬ NotExtended World.base := by simp [NotExtended, HalfFail, World.base]
+example : ¬ NotExtended World.base := by simp [NotExtended, Ineligible, HalfFail, World.base]
+example : ¬ NotBound World.base := by simp [NotBound, Ineligible, HalfFail, World.base]
+/-- 조합원 범위: "5급 이상"을 뺀 협약에서 3급·4급은 들지 않고 6급은 걸리지 않는다. -/
+example : Ineligible { World.base with excluded := some (.gradeUp 5), workers := some [.gradeUp 4, .gradeUp 3] } :=
+  Or.inr ⟨_, _, rfl, rfl, by simp, by simp⟩
+example : ¬ Ineligible { World.base with excluded := some (.gradeUp 5), workers := some [.gradeUp 6] } := by
+  simp [Ineligible, World.base]
 example : ¬ ProcedureBad World.base := by
   simp [ProcedureBad, VoteDefect, MajorityNo, VoteUnitOk, MediationMissing, World.base]
 example : ¬ ArbitrationBan World.base := by simp [ArbitrationBan, World.base]
@@ -932,7 +1067,7 @@ example : ¬ UnreportedOk { World.base with strikeReported := some false, voteHe
 example : ¬ AddedNoNewMediation { World.base with priorLawful := some true, priorUnsettled := some false, addedIssue := some true } := by
   simp [AddedNoNewMediation]
 /-- 단일화 규정의 시행일부터는 각자 교섭을 요구할 수 있다고 하지 않는다. -/
-example : ¬ SeparateBargaining { World.base with demandOn := some 20110701, industrialUnion := some true, branchIndependent := some false } := by
+example : ¬ SeparateBargaining { World.base with demandOn := some 20110701, industrialUnion := some true } := by
   simp [SeparateBargaining]
 /-- 해지 통고 6월이 2010. 7. 1. 전에 지났으면 전임자 급여 조항의 효력이 이어지지 않는다. -/
 example : ¬ OfficerPayKept { World.base with clause := some .unionOfficer, officerPay := some true, concludedOn := some 20081121, noticeOn := some 20091201 } := by

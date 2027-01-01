@@ -102,22 +102,25 @@
      "name": "f3",
      "src": "s9",
      "quote": "이 사건 골프회원권",
-     "prop": "w.asset = .contractualClaim",
-     "note": "Rules.lean의 Asset.contractualClaim이 골프회원권을 예로 든다. 판결문에는 재산이 골프회원권이라는 것만 있고, 회원명부 기재 약정의 내용을 인정한 구절은 없다."
+     "prop": "w.asset = .golfMembership"
     }
    ],
    "assessments": [],
    "goal": "¬ NameLent w",
    "doctrines_used": [
-    "target_legal_registry"
+    "golf_membership"
    ],
    "status": "proved",
    "proof": "intro h\nhave ht := h.2.1\nsimp [Target, hf.f3] at ht",
-   "model": "asset := .contractualClaim",
-   "note": "법원의 결론은 대상 재산이 아니라는 것 하나다. ¬ Deemed w는 증명하지 않았다: 등기등을 한 날이 판결문에 없어 1982년 전 구법(OldTrust)이 적용되지 않는다는 것(¬ Lacks w 3474 19820101)을 끌어낼 수 없다. 그래서 요건 하나만 말하는 목표 ¬ NameLent w로 했다.",
+   "model": "asset := .golfMembership",
+   "note": "법원의 결론은 대상 재산이 아니라는 것 하나다. ¬ Deemed w는 증명하지 않았다: 등기등을 한 날이 판결문에 없어 1982년 전 구법(OldTrust)이 적용되지 않는다는 것(¬ Lacks w 3474 19820101)을 끌어낼 수 없다. 그래서 요건 하나만 말하는 목표 ¬ NameLent w로 했다. (2027-01) 같은 시기의 86누486은 골프회원권의 회원명부 등재에 이 규정을 적용했으나 대상 재산인지를 따지지 않았다.",
    "same_case_doctrine": [
-    "target_legal_registry"
-   ]
+    "golf_membership"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s9)은 이 사건 골프회원권이 상속세법 제32조의2 제1항의 등기등을 요하는 재산에 해당하지 않는다는 것뿐이다(s8~s10)"
+   }
   }
  ]
 }

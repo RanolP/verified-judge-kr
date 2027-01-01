@@ -103,7 +103,7 @@
     {
      "name": "f2",
      "src": "s7",
-     "quote": "부동산의 임의경매절차",
+     "quote": "이 사건 부동산에 설정된 근저당권의 실행으로",
      "prop": "w.form = some .auction"
     },
     {
@@ -124,8 +124,12 @@
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s7의 상고이유와 판단은 물상보증한 부동산의 경락이 소유자의 양도인지뿐이고, 해제·무효·명의신탁은 주장도 판단도 없다. 실지거래가액(s9)은 다른 쟁점이다."
+   }
   }
  ]
 }

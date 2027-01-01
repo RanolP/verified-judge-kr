@@ -755,11 +755,15 @@
    "status": "proved",
    "model": "transferDate := some 20031124\nassessDate := some 20040302\nburdenedGift := true\ninDesignatedArea := true\ntransferUsed := some .standard\nacqUsed := some .standard",
    "same_case_doctrine": [
-    "gift_debt"
+    "gift_debt",
+    "real_price"
    ],
    "note": "실지양도가액을 확인할 수 없다는 판단(s10)을 전제로 받지 않고 부담부증여라는 사실과 법리(s8)에서 끌어냈다. 매매사례가액·감정가액이 없다는 점과 채무액 비율 안분(시행령 제159조)은 말하지 않아 약한 목표다. 과세관청이 추계라고 밝힌 구절은 없어(제1심은 기준시가로 산정했다고만 적었다) 처분을 추계로 옮기지 않았다.",
    "goal": "GiftEstimateOpen w ∧ PairOk w",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f3⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f1]⟩\nhave hK : DealKind w := .designatedArea hD (by simp [LawHas, Has, hf.f1]) hf.f4\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, hf.f5] at this\nexact ⟨⟨by simp [LawHas, Has, hf.f1], by simp [DecLacks, Lacks, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,\n  by simp [LawHas, Has, hf.f1], Or.inr ⟨hf.f6, hf.f7⟩⟩"
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f3⟩\nhave hD : EraD w := ⟨hS, by simp [LawHas, Has, hf.f1]⟩\nhave hK : DealKind w := .designatedArea hD (by simp [LawHas, Has, hf.f1]) hf.f4\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, hf.f5] at this\nexact ⟨⟨by simp [LawHas, Has, hf.f1], by simp [DecLacks, Lacks, hf.f1], hf.f2, Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩⟩,\n  by simp [LawHas, Has, hf.f1], Or.inr ⟨hf.f6, hf.f7⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

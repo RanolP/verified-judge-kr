@@ -285,7 +285,10 @@
    "status": "proved",
    "goal": "Timely w",
    "proof": "exact Or.inr ⟨hf.f2, Or.inl hf.f1⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90나28097-2",
@@ -318,15 +321,25 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "transfer_by_intent"
-   ],
+   "doctrines_used": [],
    "model": "transferMade := some true\ncertIssued := some true\ndelivered := some true",
    "note": "주권이 발행된 뒤의 양도다. 전제는 양도 합의와 주권 교부라는 개별 사실이고, 적법한 양수인이라는 법원의 결론은 받지 않았다. 피고가 주장한 단독 매수, 재양도, 주식 포기는 법원이 배척했는데 규칙은 이런 뒤의 권리 상실을 따지지 않는다.",
    "status": "proved",
    "goal": "HoldsShares w",
    "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f2, hf.f3⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제336조 제1항",
+      "quote": "주식의 양도에 있어서는 주권을 교부하여야 한다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "3724"
+     }
+    ]
+   }
   },
   {
    "id": "90나28097-3",

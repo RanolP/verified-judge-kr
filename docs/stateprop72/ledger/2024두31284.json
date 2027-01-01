@@ -152,7 +152,10 @@
    "proof": "exact not_liable_of_tenant w hf.f1",
    "same_case_doctrine": [
     "building_owner_occupies_site"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

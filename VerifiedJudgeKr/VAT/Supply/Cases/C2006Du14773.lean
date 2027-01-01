@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f3 : w.object = some .realEstate
   /-- [s14] 원문: "이 사건 부동산을 양도한 것" -/
   f4 : w.cause = some .transfer
-  /-- [s14] 원문: "원고가 부동산임대업을 영위하던 사업자" -/
+  /-- [s14] 원문: "자신의 부동산임대업에 제공되던 이 사건 부동산을 양도한 것" -/
   f5 : w.actor = some .supplier
 
 theorem holding (w : World) (hf : Findings w) : Supplied w := by

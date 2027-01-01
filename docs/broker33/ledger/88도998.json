@@ -140,7 +140,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "casual_once"
+    "casual_not_business"
    ],
    "model": "charge := some .unregistered\npattern := some .casualOnce\nobject := some .building\nfeeActuallyReceived := some true",
    "status": "proved",
@@ -148,8 +148,11 @@
    "proof": "simp only [Violation, hf.f1]\nintro h\nhave hb := h.2.2.2.1\nsimp [Business, hf.f2] at hb",
    "note": "우연한 단 1회 중개는 업이 아니라는 법리를 이 판결 자신도 적용했다",
    "same_case_doctrine": [
-    "casual_once"
-   ]
+    "casual_not_business"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

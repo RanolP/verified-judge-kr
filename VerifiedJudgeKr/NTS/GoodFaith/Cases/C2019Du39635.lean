@@ -27,9 +27,9 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s33] 원문: "이익의 증여" -/
-  f1 : w.taxKind = some .event
-  /-- [s33] 원문: "2016. 1. 1. 원고에 대한" -/
+  /-- [s33] 원문: "2016년 증여분에 대한 증여세 부과처분" -/
+  f1 : w.tax = some .gift
+  /-- [s33] 원문: "2016. 1. 1. 원고에 대한 이익의 증여가 있는 것으로 보아" -/
   f2 : w.eventDate = some 20160101
   /-- [s30] 원문: "2016. 2. 5.에서야 비로소 시행되었고" -/
   f3 : w.effectiveFrom = some 20160205
@@ -37,14 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.ruleKind = .substantive
 
 theorem holding (w : World) (hf : Findings w) : RetroBreach w := by
-  exact ⟨hf.f4, 20160101, 20160205, by simp [completion, hf.f1, hf.f2], hf.f3, by decide⟩
+  exact ⟨hf.f4, 20160101, 20160205, by simp [completion, Tax.kind, hf.f1, hf.f2], hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .event
+    tax := some .gift
     eventDate := some 20160101
     effectiveFrom := some 20160205 }
 

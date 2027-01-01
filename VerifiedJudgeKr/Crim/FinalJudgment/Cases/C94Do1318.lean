@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.ref = some (.orderIssued 19911101) → ¬ FinalBar w := by
   intro h
-  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, h])
+  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, h]) (by simp [hf.f1])
 
 #assert_no_extra_axioms partial_holding
 

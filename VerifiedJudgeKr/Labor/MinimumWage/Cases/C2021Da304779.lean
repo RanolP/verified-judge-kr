@@ -103,7 +103,7 @@ namespace I3
 법원의 결론: 그 시간은 최저임금액 이상을 지급해야 하는 시간이 아니다
 [s21] 원문: "원고들이 만근일을 초과하여 근로한 날의 근로시간은 최저임금 지급 대상 시간에 포함되지 않는다고 볼 여지가 크다"
 
-이 판결이 스스로 세운 법리로 증명함: extra_day_not
+이 판결이 스스로 세운 법리로 증명함: extra_day_not, full_days
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -113,9 +113,8 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "운전기사의 월 근로일수를 25일 만근(2월은 23일 또는 24일 만근)으로 정하면서" -/
   f2 : w.hourKind = some .extraDay
 
-theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  have _ := hf.f2
-  exact Or.inr (Or.inr (Or.inl hf.f1))
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → HourNotPayable w := by
+  exact fun hs => Or.inl ⟨Or.inr (Or.inr hf.f1), hs⟩
 
 #assert_no_extra_axioms holding
 

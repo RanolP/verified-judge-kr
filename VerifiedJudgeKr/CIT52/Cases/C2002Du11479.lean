@@ -37,14 +37,14 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "특수관계법인인 소외 3 회사" -/
   a1 : Related w
   /-- [s12] 원문: "정상이율보다 낮은 이율로 수차에 걸쳐 자금을 대여한 사실" -/
-  a2 : Below w
+  a2 : BelowRate w
   /-- [s12] 원문: "건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여된 행위" -/
   a3 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
-  exact ha.a2
+  exact Or.inl ha.a2
 
 #assert_no_extra_axioms holding
 
@@ -57,11 +57,17 @@ def model : World :=
     tiesFromTaxpayer := [.officerOrEmployee]
     price := 0
     comparables := [{ amount := 1 }]
-    comparableFit := fun _ => True }
+    comparableFit := fun _ => True
+    higherBorrowingRate := none
+    overdraftRate := 1200 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩, ?_⟩⟩
-  simp [model, World.base]
+  refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1200, .overdraft ?_ ?_ ?_ (Or.inl rfl), by decide, ?_⟩, ?_⟩⟩
+  · simp [Rate2011Off, decreeLacks, model]
+  · simp [Rate2009Off, decreeLacks, model]
+  · simp [Rate2007Off, decreeLacks, model]
+  · simp [GapOk, ThresholdOff, decreeLacks, model]
+  · simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건과 같이 부동산의 후순위 근저당권자가 경매신청을 한 경우" -/
   f1 : w.happened .otherAuctionFiled = some true
 
-theorem holding (w : World) (hf : Findings w) : Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled := by
-  exact ⟨Or.inr hf.f1, fun h => h⟩
+theorem holding (w : World) (hf : Findings w) : Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled ∧ ∀ d, w.event .otherAuctionPaid = some d → FixedOn w d := by
+  exact ⟨Or.inr hf.f1, fun h => h, fun d hd => Or.inl ⟨.otherAuctionPaid, Or.inl ⟨d, hd⟩, hd⟩⟩
 
 #assert_no_extra_axioms holding
 

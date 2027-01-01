@@ -154,27 +154,29 @@
      "src": "s18",
      "quote": "피고인 모르게 위 16매의 수표중 이 사건 7매의 수표에 액면금액을 기재하고 보관중이던 위 대표이사 직인을 날인하여 피고인 명의의 이 사건 7매의 수표를 발행한 사실",
      "prop": "w.role = some .impersonated"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s18",
      "quote": "위 정영식 등은 피고인 모르게",
-     "prop": "¬ w.conspired"
+     "prop": "w.unawareOfIssue = some true"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "impersonated_not_drawer"
    ],
    "status": "proved",
-   "model": "role := some .impersonated",
-   "note": "수표 7매. 다른 사람이 피고인 모르게 발행했다는 사실인정은 대법원이 수긍했다.",
+   "model": "role := some .impersonated\nunawareOfIssue := some true",
+   "note": "수표 7매. 다른 사람이 피고인 모르게 발행했다는 사실인정은 대법원이 수긍했다. 모르게 발행된 이상 공모도 없으므로 공모가 없다는 판단 전제를 지웠다.",
    "same_case_doctrine": [
     "impersonated_not_drawer"
    ],
    "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, ha.a1])"
+   "proof": "exact not_offense_of_not_drawer w hf.f1 (by simp [Drawer, hf.f2, hf.f3])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

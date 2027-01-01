@@ -112,7 +112,10 @@
    "doctrines_used": [
     "duplicate_invoice"
    ],
-   "note": "'부적법한 세금계산서에 해당한다'(s8)는 판단은 전제로 받지 않았다."
+   "note": "'부적법한 세금계산서에 해당한다'(s8)는 판단은 전제로 받지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

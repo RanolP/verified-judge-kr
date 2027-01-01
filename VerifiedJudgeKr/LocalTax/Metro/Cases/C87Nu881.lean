@@ -51,10 +51,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s23] 원문: "위 시행령 제102조 제2항 소정의 지점에 해당하고" -/
-  a1 : w.branchSubstance
+  a1 : Substance w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ w.branchSubstance ∧ PropOk w ∧ On w 11399 19840406 := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : (∃ p, w.eventPlace = some p ∧ InMetro w p) ∧ Substance w ∧ PropOk w ∧ On w 11399 19840406 := by
   refine ⟨⟨.seoul, hf.f4, by simp [InMetro]⟩, ha.a1, ⟨.seoul, hf.f5, by simp [InMetro], fun _ => rfl⟩, by simp [decreeHas, hf.f8], Or.inl ⟨19840820, by simp [taxDate, hf.f2, hf.f7], by decide⟩⟩
 
 #assert_no_extra_axioms partial_holding

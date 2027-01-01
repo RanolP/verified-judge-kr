@@ -134,7 +134,16 @@
      "src": "s9",
      "quote": "경찰관의 음주측정요구는 그 요구경위에 비추어 교통안전과 위험방지의 필요성을 위한 것이 아니라 이미 저지른 음주운전의 증거확보를 위한 것으로서",
      "prop": "¬ w.safetyNeed",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와같은 사실인정과 판단은 옳고'라고 수긍했다."
+     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와같은 사실인정과 판단은 옳고'라고 수긍했다.",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s9",
+     "quote": "이미 저지른 음주운전의 증거확보를 위한 것으로서 도로교통법 제41조 제2항 소정의 요건이 결여된 부적법한 것이라 할 것이므로",
+     "prop": "w.safetyOnlyLaw",
+     "note": "행위일도 구법 표기도 없고 구 제107조의2는 1995. 7. 1. 전후에 걸쳐 있어 측정 사유의 문언을 정할 수 없다. 증거확보를 위한 요구가 제41조 제2항의 요건을 갖추지 못했다는 판단에서, 적용된 문언이 교통안전과 위험방지의 필요만 측정 사유로 삼는다는 것을 받았다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
@@ -142,9 +151,15 @@
     "evidence_request"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_ground w ?_\nsimp [RequestGround, SuspicionGround, byVersion, hf.f1, hf.f2, hf.f3, ha.a1]",
-   "model": "penalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nresponse := some .refused",
-   "same_case_doctrine": []
+   "proof": "refine not_refusal_of_not_ground w ?_\nsimp [RequestGround, SuspicionGround, byVersion, hf.f1, hf.f2, hf.f3, ha.a1, ha.a2]",
+   "model": "penalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nresponse := some .refused\nsafetyOnlyLaw := True",
+   "same_case_doctrine": [
+    "evidence_request"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]"
   }
  ]
 }

@@ -138,20 +138,40 @@
     },
     {
      "name": "f4",
-     "src": "s14",
-     "quote": "피고인은 이 사건 차량을 운전할 당시 적어도 혈중알코올농도 0.05% 이상의 술에 취한 상태에 있었다고 봄이 상당하다",
-     "prop": "∃ b, w.bac = some b ∧ 50 ≤ b",
-     "note": "대법원이 운전 당시 농도의 하한을 직접 인정한 구절이다(Rules.lean의 bac 설명에 따른 하한 꼴). 0.05% 기준 시기인지는 행위일(f1)에서 규칙으로 끌어낸다."
+     "src": "s13",
+     "quote": "같은 날 04:56경 측정한 혈중알코올농도는 처벌기준치인 0.05%를 크게 상회하는 0.09%로 나타난 사실",
+     "prop": "w.bac = some (.later 90)"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "2011. 11. 11. 03:04경까지 약 6시간 가량 술을 마신 후 사고 신고가 된 04:00경까지 이 사건 차량을 운전한 사실",
+     "prop": "w.sinceDrink = some 56",
+     "note": "03:04경부터 04:00경까지 56분."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s14",
+     "quote": "피고인은 이 사건 차량을 운전할 당시 적어도 혈중알코올농도 0.05% 이상의 술에 취한 상태에 있었다고 봄이 상당하다",
+     "prop": "w.bacEnough 50",
+     "note": "여러 사정을 종합한 대법원의 판단이다. 전에는 인정사실(bac의 하한)로 받았으나 다툰 점의 답이라 판단 전제로 옮겼다.",
+     "disputed": true
+    }
+   ],
    "goal": "DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "bac_overall"
+   ],
    "status": "proved",
-   "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inl ?_⟩, ?_⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· obtain ⟨b, hb, h⟩ := hf.f4\n  exact overLimit_of_std05 w b (by simp [Std05, byVersion, hf.f1]) hb h",
-   "model": "actDate := some 20111111\noperation := some .drove\nvehicle := some .automobile\nbac := some 50",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨50, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inl ?_⟩, ?_⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· exact Or.inl ⟨by simp [Std05, byVersion, hf.f1], _, hf.f4, fun h => absurd h.2.2.1 (by decide), Or.inr ⟨50, by decide, ha.a1⟩⟩",
+   "model": "actDate := some 20111111\noperation := some .drove\nvehicle := some .automobile\nbac := some (.later 90)\nsinceDrink := some 56\nbacEnough := fun s => s = 50",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

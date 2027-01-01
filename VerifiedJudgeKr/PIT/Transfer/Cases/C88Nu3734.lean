@@ -20,16 +20,18 @@ namespace I1
 ## 쟁점 88누3734-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s12] 원문: "법리오해의 위법이 있다할 수 없다"
+[s12] 원문: "그것이 양도소득세의 과세대상인 양도라고 볼 수 없다고 판단한 조치는 정당"
+
+이 판결이 스스로 세운 법리로 증명함: security
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "채무담보의 목적으로 경료된 것임" -/
+  /-- [s12] 원문: "소유권이전청구권보전의 가등기에 기한 본등기가 채무담보의 목적으로 경료된 것임" -/
   f1 : w.form = some .securityTitle
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

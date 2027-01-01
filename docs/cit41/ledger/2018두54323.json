@@ -209,8 +209,9 @@
     {
      "name": "f4",
      "src": "s29",
-     "quote": "원고가 승계한 이 사건 주식의 장부가액을 차감한 금액",
-     "prop": "w.officeBasis = some .predecessorBook"
+     "quote": "원고도 이 사건 주식을 쿠쿠홈시스의 기존 장부가액으로 승계하였으므로",
+     "prop": "w.officeBasis = some .predecessorBook",
+     "note": "당초 신고는 양도 당시의 그 장부가액을 손금에 넣었고(s11), 피고는 경정청구를 거부해 신고를 유지했다(s13)."
     }
    ],
    "assessments": [
@@ -218,7 +219,8 @@
      "name": "a1",
      "src": "s29",
      "quote": "적격합병으로 보고 그로 인한 양도손익이 없는 것으로 법인세를 신고하고",
-     "prop": "w.qualified = true"
+     "prop": "w.qualified = true",
+     "disputed": false
     }
    ],
    "conclusion": {
@@ -229,8 +231,22 @@
    "goal": "OfficeRight w",
    "proof": "refine ⟨fun h => by simp [hf.f1] at h, _, hf.f4, ?_⟩ ; simp [basis, eraOfDate, hf.f1, hf.f2, ha.a1]",
    "model": "method := .mergedAsset\nera := some (eraOfDate 20121130)\nqualified := true\nofficeBasis := some .predecessorBook",
-   "note": "qualified는 피합병법인이 적격합병으로 신고하고 원고가 장부가액을 승계한 데 대해 원심이 한 평가(s29, s31에서 수긍)라 판단 전제 a1로 받았다(요건 충족 자체는 법원이 따지지 않았다). 자기주식 처분이 익금인지(제1 상고이유)는 목표에 없다.",
-   "same_case_doctrine": []
+   "note": "qualified는 피합병법인이 적격합병으로 신고하고 원고가 장부가액을 승계한 데 대한 원심의 평가(s29, s31에서 수긍)라 판단 전제 a1로 받았다. 요건을 갖추었는지는 상고심에서 다투지 않았고 그 요건의 사실도 판결문에 없어 끌어낼 수 없다. 자기주식 처분이 익금인지(제1 상고이유)는 목표에 없다.",
+   "same_case_doctrine": [],
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "제2 상고이유의 결론 s29·s31은 양도차익을 승계한 장부가액으로 계산한다는 것뿐이다. 자기주식의 양도금액이 익금인지(s14~s24)는 다른 상고이유다",
+    "basis_law": [
+     {
+      "law": "법인세법시행령",
+      "article": "제72조 제2항",
+      "quote": "적격합병 또는 적격분할의 경우: 제80조의4제1항 또는 제82조의4제1항에 따른 장부가액",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "24018"
+     }
+    ]
+   }
   }
  ]
 }

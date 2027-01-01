@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 90다카6948-1 — hold-out(사후 검증)
 
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
-[s12] 원문: "원심의 위와 같은 판단은"
+[s12] 원문: "원심의 위와 같은 판단은 근로기준법시행령 제31조에서 정의된 통상임금의 개념과 그 산정의 기초가 되는 임금의 범위에 관한 해석상 정당한 것이라고 할 수 있을"
 
 이 판결이 스스로 세운 법리로 증명함: varies_actual
 -/
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +59,7 @@ namespace I2
 ## 쟁점 90다카6948-2 — hold-out(사후 검증)
 
 법원의 결론: 그 임금은 통상임금에 해당하지 않는다
-[s12] 원문: "원심의 위와 같은 판단은"
+[s12] 원문: "원심의 위와 같은 판단은 근로기준법시행령 제31조에서 정의된 통상임금의 개념과 그 산정의 기초가 되는 임금의 범위에 관한 해석상 정당한 것이라고 할 수 있을"
 
 이 판결이 스스로 세운 법리로 증명함: varies_actual
 -/
@@ -74,7 +74,7 @@ structure Findings (w : World) : Prop where
   f3 : w.parallel = some false
 
 theorem holding (w : World) (hf : Findings w) : NotOrdinary w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))
 
 #assert_no_extra_axioms holding
 

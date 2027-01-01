@@ -132,7 +132,13 @@
    ],
    "proof": "exact Or.inr (Or.inr hf.f1)",
    "model": "allParties := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "necessary_parties"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 일부 지분권을 이전받은 사람이 당사자가 되지 않아 분할의 소 전부가 부적법하다는 것이고, 목표도 공유자 전원이 당사자가 아니어서 분할의 소가 막힌다는 것이다. 법원은 분할의 당부를 판단하지 않았다(s15)."
+   }
   }
  ]
 }

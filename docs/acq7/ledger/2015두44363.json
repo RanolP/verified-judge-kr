@@ -218,20 +218,30 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "주택분양신탁계약을 원인으로 취득한 이 사건 각 토지들",
-     "prop": "w.registeredEarlier"
+     "quote": "원고인 주택도시보증공사가 주택분양신탁계약을 원인으로 취득한 이 사건 각 토지들",
+     "prop": "w.trustTransferred = some true",
+     "note": "제2토지의 신탁등기(2009. 4. 24., s27)는 환급(2009. 3. 13. 무렵, s26)보다 늦다. 그래서 규칙은 앞뒤를 묻지 않고 환급이 신탁에 따른 취득과 구별되는 취득이 아니라고만 한다(s14)"
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "수분양자들에게 분양대금을 환급한 사정을 들어 그 시점에 위 토지들을 실질적으로 취득하였다고",
+     "prop": "w.guaranteeRefund = some true"
     }
    ],
    "assessments": [],
    "goal": "¬ Liable w",
    "doctrines_used": [
-    "later_registration"
+    "trust_refund"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
-   "model": "subject := .property\nregisteredEarlier := True",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nexact h.1 (Or.inr (Or.inr ⟨hf.f2, hf.f3⟩))",
+   "model": "subject := .property\ntrustTransferred := some true\nguaranteeRefund := some true",
    "same_case_doctrine": [
-    "later_registration"
-   ]
+    "trust_refund"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

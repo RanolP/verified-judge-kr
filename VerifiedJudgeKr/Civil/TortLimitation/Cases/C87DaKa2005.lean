@@ -25,18 +25,18 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 불법행위로 인한 손해배상청구권" -/
-  f1 : w.basis = .tort
   /-- [s10] 원문: "원고의 1986.11.17.자 확장청구부분" -/
   f2 : w.claimDate = some 19861117
+  /-- [s9] 원문: "1986.3.31.치료종결을 하였는데 치료종결 당시 요추부 및 우측고관절의 운동장애와 동통 및 우측하지에 전반적인 근위축과 제1족 및 우측하지에 감각둔마의 증상이 있는 것으로 판명되었던 사실" -/
+  f3 : w.laterFoundOn = some 19860331
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "노동능력상실의 원인이 된 후유증을 갖게 되리라는 사정은 이 사건 사고발생 당시는 물론 1984.1.12. 중간치료당시에도 판명하기 어려웠던 것으로 보여진다" -/
-  a1 : ∀ k, w.knewOn k → 19840112 ≤ k
+  a1 : w.laterUnforeseen
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 19861117 hf.f2 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortInTime w := by
+  exact ⟨19861117, hf.f2, not_done_of_unknown (n := 19860331) (fun e he => .laterDamage _ hf.f3 ha.a1 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +44,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19861117
-    knewOn := fun d => d = 19860331 }
+    laterFoundOn := some 19860331
+    laterUnforeseen := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

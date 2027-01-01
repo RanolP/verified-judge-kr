@@ -196,13 +196,29 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "treasury_restricted"
+   ],
    "status": "proved",
    "goal": "DeemedDividend w",
    "proof": "exact .treasury .capitalReserve hf.f1 hf.f2 hf.f3 hf.f4 (Or.inl rfl) (Or.inr hf.f5) (Or.inl ⟨_, hf.f6, by decide⟩)",
-   "note": "s16은 원심 판단 수긍 문장 안의 사실 구절을 썼다.",
+   "note": "s16은 원심 판단 수긍 문장 안의 사실 구절을 썼다. 결론 문장(s16)은 원천징수처분이 적법하다는 데까지 말하고 법인 주주에 관한 구 법인세법 제16조 제1항 제3호도 함께 적용했다. 이 증명은 구 소득세법의 의제배당이라는 데까지다.",
    "model": "holder := true\nevent := some .capitalization\ntreasuryHeld := true\nsource := some .capitalReserve\noverProRata := true\ndate := some 20000526",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "treasury_restricted"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제17조 제2항 제5호",
+      "quote": "법인이 보유한 자기주식 또는 자기출자지분에 대한 주식 또는 출자의 가액을 그 법인이 배정받지 아니함에 따라 다른 주주 또는 출자자가 이를 배정받은 경우 그 주식 또는 출자의 가액",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "6124"
+     }
+    ]
+   }
   }
  ]
 }

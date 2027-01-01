@@ -113,29 +113,36 @@
      "name": "f2",
      "src": "s10",
      "quote": "이 사건 가압류의 본안소송인 부산고등법원 2003나10193호 사건의 판결은 2004. 10. 1. 확정됨으로써, 피신청인들이 이 사건 가압류신청을 할 당시 내세웠던 신청인 및 선정자들에 대한 자신들의 손해배상채권은 존재하지 아니함이 확정된 사실",
-     "prop": "w.circumstance = some .lostFinal"
-    }
-   ],
-   "assessments": [
+     "prop": "∃ base pending, w.circumstance = some (.lostFinalFor base pending)",
+     "note": "주위적 청구는 손해가 간접손해에 불과하다는 등의 이유로 기각됐다(s8). 기각 이유의 자세한 내용(기초관계를 인정했는지, 미발생을 이유로 했는지)은 정하지 않고 어느 쪽이든 서게 열어 두었다."
+    },
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "자신들의 손해배상채권은 존재하지 아니함이 확정된 사실",
-     "prop": "¬ w.notYetAccrued",
-     "note": "패소 이유가 장래 청구권의 미발생인지는 다투지 않았다. 다툼은 각하된 예비적 청구를 나중에 보정해 다시 소를 낼 수 있으면 가압류를 유지할 수 있는지(유용)였다. 주위적 청구의 기각 이유는 손해가 간접손해에 불과하다는 등이고(s8), 채권의 부존재가 확정됐다고 했으므로 \"아직 발생이 확정되지 않았다는 이유뿐\"인 경우가 아니다."
+     "name": "f3",
+     "src": "s8",
+     "quote": "업무상 배임행위로 인한 8,155,000원 상당의 손해배상채권이 있다고 주장하면서, 이를 보전하기 위하여",
+     "prop": "w.securedOnEvent = false",
+     "note": "가압류신청에 피보전권리로 적힌 채권의 내용이다(채권이 있다는 뜻이 아니다). 이미 한 배임행위로 생겼다는 손해배상채권이지, 앞으로 어떤 일이 생기면 발생할 청구권이 아니다."
     }
    ],
+   "assessments": [],
    "goal": "CancelGround w",
    "doctrines_used": [
-    "lost_final"
+    "lost_final",
+    "no_diversion",
+    "future_claim_reason"
    ],
    "status": "proved",
-   "proof": "simp only [CancelGround, hf.f1, Changed, hf.f2]\nexact ha.a1",
-   "model": "ground := some .changed\ncircumstance := some .lostFinal\nnotYetAccrued := False",
-   "note": "대법원은 파기환송했으나 사정변경이 생겼다고 단정했다. 다툰 유용 문제(s11)는 규칙에 따로 없고, 본안 패소 확정이면 다른 권리로 유용할 수 없다는 점까지 lost_final 법리에 맡겼다. 실제로 크게 다툰 것은 예비적 청구를 위해 가압류를 유용할 수 있는지다(s11). 규칙은 이를 묻지 않으므로 그 점은 증명되지 않았다.",
+   "proof": "obtain ⟨b, p, h⟩ := hf.f2\nsimp [CancelGround, hf.f1, Changed, h, hf.f3]",
+   "model": "ground := some .changed\ncircumstance := some (.lostFinalFor true false)\nsecuredOnEvent := false",
+   "note": "대법원은 파기환송했으나 사정변경이 생겼다고 단정했다. 크게 다툰 것은 각하된 예비적 청구(주택조합을 대위한 손해배상청구)를 나중에 보정해 다시 낼 수 있으면 가압류를 유지할 수 있는지다(s8, s11). 규칙은 본안 패소가 확정되면 다른 권리를 위한 유용을 묻지 않는다고 하고(no_diversion), 그 근거는 직접 가진 권리와 대위하는 권리 사이의 유용을 부정한 74다2151이다. 장래 청구권의 미발생 예외(2003다18005)에 해당하지 않는다는 것은 판단을 받지 않고 피보전권리의 내용에서 끌어냈다.",
    "same_case_doctrine": [
-    "lost_final"
-   ]
+    "lost_final",
+    "no_diversion"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "exact ⟨rfl, ⟨true, false, rfl⟩, rfl⟩"
   }
  ]
 }

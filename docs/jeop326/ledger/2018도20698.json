@@ -1314,9 +1314,9 @@
     {
      "name": "f3",
      "src": "s14",
-     "quote": "2003. 10. 13. 부산지방법원에서 특정범죄 가중처벌 등에 관한 법률(이하 ‘특정범죄가중법’이라 한다) 위반(절도)죄 등으로 징역 2년을 선고받았고 2003. 12. 13. 그 판결이 확정되었다",
-     "prop": "w.ref = some (.originalRuling 20031013)",
-     "note": "제1재심판결의 재심대상판결이다(s15 \"위 판결에 대한 재심을 청구하여\"). 항소심이 있었다는 언급은 없다. 확정일(2003. 12. 13.)로 보아도 2016. 10. 3.보다 앞선다."
+     "quote": "징역 2년을 선고받았고 2003. 12. 13. 그 판결이 확정되었다",
+     "prop": "w.ref = some (.originalFinality 20031213)",
+     "note": "제1재심판결의 재심대상판결이다(s15 \"위 판결에 대한 재심을 청구하여\"). 항소심이 있었는지 판결문이 말하지 않아 선고일(2003. 10. 13.)이 사실심 최종 선고일인지는 알 수 없다. 그래서 확정일로 적었다."
     },
     {
      "name": "f4",
@@ -1329,7 +1329,7 @@
      "src": "s15",
      "quote": "상습절도로 공소장이 변경된 다음 징역 2년을 선고받고",
      "prop": "w.convictedAsHabitual = some true",
-     "note": "증명에는 쓰지 않는다."
+     "note": "재심판결이 상습범을 처벌한 것이라는 사실이다. 법리(s38)가 상습범에 관한 것이라 증명에 쓴다."
     }
    ],
    "goal": "¬ FinalBar w",
@@ -1337,8 +1337,8 @@
     "retrial_cutoff"
    ],
    "status": "proved",
-   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, hf.f4])",
-   "model": "prior := some .retrial\npriorFinal := some true\nref := some (.originalRuling 20031013)\nact := some (.dates 20161003 20161003)\nconvictedAsHabitual := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
+   "proof": "exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f3, hf.f4]) fun _ => hf.f5",
+   "model": "prior := some .retrial\npriorFinal := some true\nref := some (.originalFinality 20031213)\nact := some (.dates 20161003 20161003)\nconvictedAsHabitual := some true\ncoherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base]",
    "note": "다수의견만 법원의 판단으로 분류했다(반대의견과 두 보충의견 s75-s254는 기타). 두 범죄가 \"동일성이 없는 별개의 상습범\"이라는 판단(s63)은 다툰 점이어서 전제로 받지 않았다. 후단 경합범과 여신전문금융업법 쟁점은 이 영역 밖이다.",
    "assessments": [],
    "conclusion": {
@@ -1347,7 +1347,11 @@
    },
    "same_case_doctrine": [
     "retrial_cutoff"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(상고이유 1)의 판단은 제1재심판결의 기판력이 2016. 10. 3.자 절도에 미쳐 면소인지뿐이다(s64, s65)."
+   }
   }
  ]
 }

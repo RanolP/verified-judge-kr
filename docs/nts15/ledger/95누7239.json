@@ -121,8 +121,9 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "이 사건 부동산을 소외 회사에게 매도한 것처럼 부동산매매계약서를 작성하여 과세관청에 제출하고",
-     "prop": "w.betrayalGrounds = [.laterContest]"
+     "quote": "이 사건 부동산을 소외 회사에게 매도한 것처럼 부동산매매계약서를 작성하여 과세관청에 제출하고, 소외 회사의 회계장부상으로도 이 사건 부동산을 자산으로 그 대금 일부를 위 이대흥에 대한 미지급금으로 각 계상하였다가 소외 회사의 청산 중에 이 사건 부동산이 소외 회사에 명의신탁된 것이라고 하여 명의신탁 해지를 원인으로 한 소유권이전등기를 경료하였고, 그 후 원고가 이 사건 과세처분에 대한 쟁송에서 같은 주장을 하였다",
+     "prop": "w.betrayalGrounds = [.laterContest]",
+     "note": "\"원심이 확정한 바와 같이\"로 시작하는 인정사실 전부를 인용한다."
     }
    ],
    "assessments": [],
@@ -135,7 +136,11 @@
    "model": "betrayalGrounds := [.laterContest]",
    "same_case_doctrine": [
     "later_contest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15의 결론은 신의성실의 원칙에 위배되지 않는다는 것뿐이다"
+   }
   }
  ]
 }

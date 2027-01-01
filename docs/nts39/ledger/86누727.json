@@ -95,35 +95,41 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.role = .shareholder",
      "src": "s9",
-     "quote": "원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐"
+     "quote": "원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐",
+     "prop": "w.role = .shareholder"
     },
     {
      "name": "f2",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
      "src": "s9",
-     "quote": "원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐"
-    }
-   ],
-   "assessments": [
+     "quote": "원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "name": "f3",
      "src": "s9",
-     "quote": "대표이사인 소외인이 원고의 승낙을 받음이 없이 1983.1.17. 원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐 원고가 주주로서의 권한을 행사하거나 경영에 참여하는 등 회사의 운영을 실질적으로 지배한 일이 없었다는 사실"
+     "quote": "대표이사인 소외인이 원고의 승낙을 받음이 없이 1983.1.17. 원고가 위 회사의 주식 3,000주를 가진 주주인양 주주명부에 형식상 등재해 놓았을 뿐",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고의 승낙을 받음이 없이",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.consented = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정(s9)을 대법원이 s10에서 '원심의 사실인정과 판단은 정당하고'라고 수긍했다. 주주명부 등재는 인정사실(registered)로, 승낙 없이 형식상 등재됐을 뿐이라는 인정은 평가(nominal)로 받았다. 3,000주의 지분율(발행주식총수)과 성립일·납부고지일은 판결문에 없어 옮기지 않았다. not_obligor_of_not_majority는 조문 버전과 무관하다. 모델의 bp := 0은 지분율이 없어 넣은 임의의 값이다. 등재가 성립일 현재의 것이라는 점은 구절에 없고 과점주주 판단이라는 맥락에 기댄다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 다른 사람이 원고의 승낙 없이 원고 이름을 주주로 올렸다는 인정사실에서 명의 도용 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 원고가 등재를 알았는지는 구절에 없다. 승낙 없이 주주로 올린 것을 명의 도용으로 본 것은 87누512의 쓰임을 따랐다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inr (hf.f4 x hx hs e he)⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, consented := some false } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

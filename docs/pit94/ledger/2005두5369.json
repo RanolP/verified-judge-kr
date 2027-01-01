@@ -80,7 +80,7 @@
    "court_conclusion": "lawful",
    "conclusion": {
     "src": "s9",
-    "quote": "‘부동산을 취득할 수 있는 권리’의 양도에 해당하고"
+    "quote": "실지거래가액에 의하여 양도차익을 산정하여야 한다고 판단한 것은 정당하고"
    },
    "findings": [
     {
@@ -109,17 +109,29 @@
     }
    ],
    "assessments": [],
-   "goal": "RightItem w",
+   "goal": "RightAtActualPrice w",
    "doctrines_used": [
     "reconstruction_right"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩",
+   "proof": "exact ⟨⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩, Or.inr ⟨6781, hf.f1, by omega⟩, 6781, hf.f1, by omega⟩",
    "model": "lawBefore := some 6781\nasset := some .reconstructionHome\nprovidedToReconstruction := true\nplanApproved := true",
    "same_case_doctrine": [
     "reconstruction_right"
    ],
-   "note": "결론의 분류(부동산을 취득할 수 있는 권리)만 증명한다. 실지거래가액에 의한 산정은 이 영역 규칙 밖이다."
+   "note": "권리에 해당한다는 분류와 그래서 실지거래가액에 의한다는 것까지 증명한다. 지위를 사업계획승인 때 취득하고 철거 전이어도 같다는 법리는 이 판결에만 있다. 청산금이 확정되지 않았을 때의 계산 방법(제97조, 제100조)은 이 영역 규칙 밖이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제96조 제1항",
+      "quote": "제94조제1항제2호 가목의 규정에 의한 부동산을 취득할 수 있는 권리인 경우",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "6557"
+     }
+    ]
+   }
   }
  ]
 }

@@ -40,10 +40,11 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 아파트 중 29세대(분양금액 합계 24,701,924,000원) 및 이 사건 상가 중 15개실(분양금액 합계 7,204,900,000원)에 대한 분양계약" -/
   f6 : w.cancelContract = some .presale
 
-theorem holding (w : World) (hf : Findings w) : StruckX w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialReason → StruckX w := by
+  intro hx
   obtain ⟨d, hd, _⟩ := hf.f2
   obtain ⟨s, hs, hlt⟩ := hf.f4
-  exact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨s, hs, Nat.lt_trans hlt (by decide)⟩, _, hf.f6, .inl rfl⟩)⟩
+  exact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨s, hs, Nat.lt_trans hlt (by decide)⟩, _, hf.f6, .inl rfl⟩ hx)⟩
 
 #assert_no_extra_axioms holding
 

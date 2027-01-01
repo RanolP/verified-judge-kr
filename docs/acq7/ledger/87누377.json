@@ -128,43 +128,55 @@
      "name": "f1",
      "src": "s13",
      "quote": "이 사건 부동산(토지)을 취득(매수)하고",
-     "prop": "w.subject = .property"
+     "prop": "w.cause = .sale"
     },
     {
      "name": "f2",
      "src": "s13",
      "quote": "이 사건 부동산(토지)을 취득(매수)하고",
-     "prop": "w.cause = .sale"
-    },
-    {
-     "name": "f3",
-     "src": "s13",
-     "quote": "이 사건 부동산(토지)을 취득(매수)하고",
      "prop": "w.buyerParty"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s13",
      "quote": "1983.3.6. 잔금까지 지급하였으나",
      "prop": "w.paidInFull"
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s13",
      "quote": "1983.3.6. 잔금까지 지급하였으나",
      "prop": "w.date = 19830306"
+    },
+    {
+     "name": "f5",
+     "src": "s13",
+     "quote": "계약을 합의 해제하고 위 공단에 이를 다시 반환하였다는 것인바",
+     "prop": "w.postEvent = some .agreedRescission"
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "같은 해 5.4. 소유권이전등기도 마치지 아니한 상태에서 계약을 합의 해제하고",
+     "prop": "w.postAfter = some true",
+     "note": "1983. 3. 6. 잔금을 지급한 뒤인 1983. 5. 4.의 일이다"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ Undone w",
+   "goal": "Acquired w ∧ ClaimStands w",
    "doctrines_used": [
-    "rescission_after"
+    "substance",
+    "post_rescission"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]",
-   "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True\ndate := 19830306",
+   "proof": "refine ⟨?_, hf.f6, ?_⟩\n· simp only [Acquired, hf.f1]\n  exact Or.inr ⟨hf.f2, Or.inl hf.f3⟩\n· simp only [hf.f5]\n  exact Or.inl (by rw [hf.f4]; decide)",
+   "model": "cause := .sale\nbuyerParty := True\npaidInFull := True\ndate := 19830306\npostEvent := some .agreedRescission\npostAfter := some true",
    "same_case_doctrine": [
-    "rescission_after"
-   ]
+    "post_rescission"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8이 이 쟁점에서 판단한 것은 일단 취득한 뒤의 합의해제가 이미 성립한 조세채권에 영향이 없다는 것뿐이다(추징 사유인지는 다른 상고이유다)."
+   }
   }
  ]
 }

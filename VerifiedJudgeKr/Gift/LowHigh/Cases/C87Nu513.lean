@@ -34,13 +34,14 @@ structure Findings (w : World) : Prop where
   /-- [s24] 원문: "미성년자인 원고를 대리하여 이 사건 주식을 양수한 원고의 부 김영우와 양도자인 위 이 문수와의 사이에" -/
   f3 : ∃ t, w.grounds = [.viaAgent t]
 
-theorem holding (w : World) (hf : Findings w) : GroundsFail w := by
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  refine ⟨Or.inl hf.f1, ?_⟩
   obtain ⟨t, ht⟩ := hf.f3
   refine ⟨by simp [ht], ?_⟩
   intro g hg
   simp [ht] at hg
   subst hg
-  trivial
+  exact hf.f1
 
 #assert_no_extra_axioms holding
 

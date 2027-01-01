@@ -113,8 +113,8 @@
    },
    "court_conclusion": "not_fixed",
    "status": "proved",
-   "goal": "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled",
-   "proof": "exact ⟨Or.inr hf.f1, fun h => h⟩",
+   "goal": "Occurred w .otherAuctionFiled ∧ ¬ Fixes w .otherAuctionFiled ∧ ∀ d, w.event .otherAuctionPaid = some d → FixedOn w d",
+   "proof": "exact ⟨Or.inr hf.f1, fun h => h, fun d hd => Or.inl ⟨.otherAuctionPaid, Or.inl ⟨d, hd⟩, hd⟩⟩",
    "findings": [
     {
      "name": "f1",
@@ -130,7 +130,11 @@
    ],
    "same_case_doctrine": [
     "fix_paid"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "경락대금을 완납한 날은 판결문에 없어, 완납한 날이 언제이든 그날 확정된다는 명제로 증명한다."
   }
  ]
 }

@@ -172,48 +172,38 @@
     },
     {
      "name": "f2",
-     "src": "s19",
-     "quote": "원고들은 2017. 5. 15. 이 사건 소를 제기하였다",
-     "prop": "w.claimDate = some 20170515"
-    },
-    {
-     "name": "f3",
-     "src": "s17",
-     "quote": "과거사정리위원회는 2009. 11. 17. 망인이 경산코발트광산사건에서 희생된 희생자임을 확인 또는 추정하는 내용의 진실규명결정을 하였다",
-     "prop": "w.truthFindingDate = some 20091117"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "원고들의 피고에 대한 국가배상법 제2조에 따른 손해배상청구권을 인정한 다음",
-     "prop": "w.basis = .tort",
-     "note": "원심이 인정한 청구권의 근거. 대법원도 s20에서 '국가배상청구에 해당하고'라고 했고 파기 이유는 장기시효 적용뿐이다."
+     "src": "s15",
+     "quote": "국민보도연맹원 및 요시찰 대상자들은 1950. 7.경부터 1950. 8.경 무렵 방첩부대의 분류작업을 거쳐 경산시 코발트광산 등 여러 곳에서 제22연대 소속 헌병대, 대구지역 경찰에 의해 사살되었다",
+     "prop": "∃ t, w.killedOn = some t ∧ 19500101 ≤ t ∧ t ≤ 19501231",
+     "note": "망인이 이 사건의 희생자라는 것은 s17(진실규명결정)과 s11(원심 인정)에 있다. 시기가 월로만 적혀 있어 1950년 안이라는 범위로 옮겼다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s20",
-     "quote": "원고들의 손해배상청구는 과거사정리법 제2조 제1항 제3호에서 말하는 민간인 집단 희생사건에서 공무원의 위법한 직무집행으로 인하여 입은 손해에 대한 국가배상청구에 해당하고",
-     "prop": "w.pastHistory34"
-    },
-    {
-     "name": "a2",
-     "src": "s20",
      "quote": "이 사건 위헌결정의 효력에 따라 원고들의 손해배상청구권에 대해서는",
      "prop": "w.pendingAtUnconst = true ∨ w.unconstApplies",
-     "note": "법원은 위헌결정의 효력이 이 사건에 미친다고 판단했으나, 그 이유가 결정 당시 계속 중이었기 때문인지(s9의 법리) 다른 사유인지는 이 사건에 관해 따로 적지 않았다. 결정일(2018. 8. 30.) 당시 계속 중이었다는 문장이 없어(소 제기일 2017. 5. 15.만 있고 원심 선고일은 절차 문장 s3에만 있다) pendingAtUnconst를 인정사실로 옮기지 않고, 효력이 미친다는 판단을 논리합으로만 받았다."
+     "note": "법원은 위헌결정의 효력이 이 사건에 미친다고 판단했으나, 그 이유가 결정 당시 계속 중이었기 때문인지(s9의 법리) 다른 사유인지는 이 사건에 관해 따로 적지 않았다. 결정일(2018. 8. 30.) 당시 계속 중이었다는 문장이 없어(소 제기일 2017. 5. 15.만 있고 원심 선고일은 절차 문장 s3에만 있다) pendingAtUnconst를 인정사실로 옮기지 않고, 효력이 미친다는 판단을 논리합으로만 받았다.",
+     "disputed": false
     }
    ],
    "goal": "LongExcluded w",
    "doctrines_used": [
-    "unconst"
+    "unconst",
+    "unconst_effect",
+    "mass_killing"
    ],
    "status": "proved",
-   "note": "옛 값은 undetermined였다. 법원은 장기소멸시효가 적용되지 않는다는 점은 스스로 판단했고(s20), 단기소멸시효의 완성 여부만 환송 후 심리에 맡겼다(s25, s26). 그래서 결론을 unlawful로 적고 요건 목표 LongExcluded w만 증명했다. 시효가 완성되지 않았다는 결론(¬ Lapsed w)이나 ¬ ShortLapsed w는 법원이 판단하지 않았고 증명하지도 않았다. 이 증명은 LongExcluded의 두 요건을 법원의 판단 두 개(a1, a2)로 그대로 받은 것이어서 사실에서 끌어낸 부분이 없다. 검토 필요. [전제 인용 검토] 인용에 효력이 미치는 대상(이 청구권)을 넣었다. 원문 전체를 다시 읽었으나 이 소송이 위헌결정 당시 계속 중이었다고 말하는 문장이 없어 pendingAtUnconst로 옮기지 않는다. 요건 판단을 받은 것이어서 순환 기준이다.",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "debtor := .state\nclaimDate := some 20170515\ntruthFindingDate := some 20091117\npastHistory34 := True\nunconstApplies := True",
-   "same_case_doctrine": []
+   "note": "제3호 사건 해당은 집단 사살의 시기와 내용(사실)에서 끌어냈다. 위헌결정의 효력이 미친다는 것은 법원의 판단으로 받는다. 판결문에 이 소송이 2018. 8. 30. 당시 계속 중이었다고 말하는 문장이 없다. 결론(장기시효 배제)의 한 요건을 받은 것이어서 순환 기준에 가깝다.",
+   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f2\nrefine ⟨Or.inr ⟨hf.f1, t, ht, Nat.le_trans (by decide) h1, Nat.le_trans h2 (by decide)⟩, ?_⟩\nexact ha.a1.elim Or.inl (fun h => Or.inr (Or.inr h))",
+   "model": "debtor := .state\nkilledOn := some 19500715\nunconstApplies := True",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨⟨rfl, ⟨19500715, rfl, by decide, by decide⟩⟩, ⟨Or.inr trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s20)은 장기소멸시효가 적용되지 않고 단기시효만 적용될 수 있다는 것뿐이고, 단기시효의 완성 여부는 판단하지 않고 환송했다(s25는 법리만 밝혔다)"
+   }
   }
  ]
 }

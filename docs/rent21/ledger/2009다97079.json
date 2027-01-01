@@ -1299,7 +1299,10 @@
    "goal": "LandCostIs w .discountedSupply",
    "proof": "exact ⟨hf.f1, Or.inr ⟨.landPromotion, hf.f2, Or.inl ⟨trivial, rfl⟩⟩⟩",
    "model": "publicBuilt := some true\nland := some (.selfDeveloped .landPromotion)",
-   "note": "결론을 가르는 법리는 이 전원합의체 판결이 처음 세웠고 2014다17206·2017다241635가 따랐다. 원심이 인정한 다툼 없는 사실을 가져왔다."
+   "note": "결론을 가르는 법리는 이 전원합의체 판결이 처음 세웠고 2014다17206·2017다241635가 따랐다. 원심이 인정한 다툼 없는 사실을 가져왔다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -35,7 +35,7 @@ namespace I2
 법원의 결론: 그 산정 방법은 적법하다
 [s37] 원문: "과세시가표준액에 의하여 안분계산한 조치를 정당하다고 판단한 원심의 조치"
 
-이 판결이 스스로 세운 법리로 증명함: separateRecord
+이 판결이 스스로 세운 법리로 증명함: falseRecord
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -48,10 +48,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s36] 원문: "원고제출의 장부 기타 증빙서류는 그 기재가 허위라고 아니할 수 없으니" -/
-  a1 : w.recordShownFalse
+  a1 : w.recordShownFalse ∧ w.recordedPriceIsActual = some false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, ha.a1] <;> omega
+  simp [MethodAllowed, hf.f1, hf.f2, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -60,7 +60,8 @@ def model : World :=
   { World.base with
     setting := .landWithBuilding
     basis := .apportionByStandardValue
-    recordShownFalse := True }
+    recordShownFalse := True
+    recordedPriceIsActual := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -91,11 +92,11 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s38] 원문: "오히려 피고는 그 기재의 분양가액을 실지거래가액으로 그대로 인정하면서" -/
+  /-- [s38] 원문: "달리 그 기재가 허위라고 인정할 만한 아무런 자료가 없을" -/
   a1 : ¬ w.recordShownFalse
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ MethodAllowed w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, ha.a1] <;> omega
+  simp [MethodAllowed, hf.f1, hf.f2, hf.f3, ha.a1]
 
 #assert_no_extra_axioms holding
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s7] 원문: "이 사건 주택의 매매에 대하여 양도소득세가 비과세 된다고 볼 수 없다고 한 것은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: inherit_after_one_house
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -32,18 +34,16 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1993. 3. 12. 이 사건 주택을 매도한 것이므로" -/
   f3 : w.transfer = some 19930312
   /-- [s7] 원문: "원고의 모 소외 1은 남편 소외 2와 함께 원고와 별개의 세대를 구성하고 있다가 소외 2가 1989. 2. 5. 사망하자 협의분할에 의하여 소외 2 소유의 서울 송파구 ○○동(지번 생략) 주택을 상속받았고, 이 사건 주택을 소유하고 있던 원고가 1989. 4. 29. 위 ○○동 주택으로 주거를 옮겨" -/
-  f4 : w.others = [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }]
+  f4 : w.others = [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s7] 원문: "위 ○○동 주택으로 주거를 옮겨 소외 1과 1세대를 이룬 다음" -/
-  a1 : w.coLiving { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }
-  /-- [s7] 원문: "1세대를 구성하고 있던 원고와 소외 1이 상속에 의하여 주택을 취득한 것이 아니어서" -/
-  a2 : ¬ w.specialApplies { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }
+  a1 : w.coLiving { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }
+  apply not_single_of_only w { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }
   · refine ⟨by simp [hf.f4], ?_, ?_⟩
     · refine ⟨Or.inr (Or.inr ⟨rfl, ha.a1⟩), by simp [IsHouse], ?_⟩
       intro t ht
@@ -52,8 +52,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse
       simp [Holding.heldAt]
     · intro o' ho' _
       simpa [hf.f4] using ho'
-  · have h2 := ha.a2
-    simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, h2]
+  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -63,11 +62,10 @@ def model : World :=
     lawBefore := some 4803
     decreeBefore := some 14467
     transfer := some 19930312
-    others := [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }]
-    specialApplies := fun _ => False }
+    others := [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 금액은 과세표준에 포함된다
 [s9] 원문: "위와 같은 원심의 인정과 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: utilityInPrice
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -31,7 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.collectedIsActualCharge = some false
 
 theorem holding (w : World) (hf : Findings w) : Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1]
+  exact Or.inl hf.f2
 
 #assert_no_extra_axioms holding
 

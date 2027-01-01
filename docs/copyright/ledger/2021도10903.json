@@ -300,36 +300,47 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s28",
+     "quote": "성명불상자는 저작재산권자의 이용허락 없이 해외 인터넷 동영상 공유사이트에 영화방송프로그램 등 공소사실 기재 영상저작물을 업로드하여 게시하였다",
+     "prop": "w.othersUploadedWithoutLicense"
+    },
+    {
+     "name": "f2",
+     "src": "s32",
+     "quote": "이 사건 사이트의 이용자는 피고인들이 게시한 링크를 통해 위 영상저작물에 용이하게 접근할 수 있고",
+     "prop": "w.linkGaveEasyAccess"
+    },
+    {
+     "name": "f3",
      "src": "s31",
      "quote": "그러한 범행을 충분히 인식하면서",
      "prop": "w.knewInfringementWhileLinking"
     },
     {
-     "name": "f2",
+     "name": "f4",
      "src": "s33",
      "quote": "피고인들이 광고수익을 얻기 위한 목적으로 개설하여 계속적으로 운영하는 저작권 침해물 링크 사이트로서",
      "prop": "w.postedInfringingLinksForProfit",
      "note": "460건 게시는 s31에 적혀 있다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s30",
-     "quote": "공중송신권 침해의 범죄행위는 종료되지 않았다",
-     "prop": "w.principalInfringementOngoing",
-     "note": "이 법원의 판단."
-    }
-   ],
-   "model": "knewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True\nprincipalInfringementOngoing := True",
+   "assessments": [],
+   "model": "othersUploadedWithoutLicense := True\nlinkGaveEasyAccess := True\nknewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True",
    "status": "proved",
    "goal": "AidingByLink w",
-   "proof": "exact .commercialLinking ha.a1 hf.f1 hf.f2",
+   "proof": "exact .commercialLinking (.stillPosted hf.f1 hf.f2) hf.f3 hf.f4 hf.f2",
    "doctrines_used": [
-    "link_aiding"
+    "link_aiding",
+    "upload_ongoing"
    ],
    "note": "2017도19025 전원합의체 법리(s26)를 따랐다.",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "link_aiding",
+    "upload_ongoing"
+   ]
   },
   {
    "id": "2021도10903-2",

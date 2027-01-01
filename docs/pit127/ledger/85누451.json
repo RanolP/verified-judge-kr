@@ -186,7 +186,11 @@
    "model": "dispositionDate := some 19840429\nsourceTaxPaid := some 19840101",
    "same_case_doctrine": [
     "paid_before_disposition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15가 판단한 것은 이미 납부한 채권자들의 세액에 대한 징수처분이 무효라는 것이고, 목표의 정의가 그 무효다."
+   }
   },
   {
    "id": "85누451-2",
@@ -216,7 +220,11 @@
    "model": "missedDueDate := true",
    "same_case_doctrine": [
     "penalty_survives"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18·s19가 판단한 것은 본세가 뒤에 소멸해도 이미 생긴 가산세 의무는 남아 가산세 부과처분이 무효가 아니라는 것뿐이다."
+   }
   },
   {
    "id": "85누451-3",
@@ -252,7 +260,11 @@
    "model": "dispositionDate := some 19840429\nsourceTaxPaid := some 19850101",
    "same_case_doctrine": [
     "judged_at_disposition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20·s21이 판단한 것은 처분 뒤의 납부로 처분이 소급해 무효가 되지 않는다는 것뿐이다. 위법하지 않다고는 하지 않았다."
+   }
   }
  ]
 }

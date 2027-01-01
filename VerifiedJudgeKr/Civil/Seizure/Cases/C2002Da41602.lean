@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: renounced_heir
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고로서는 적법한 기간 안에 소외 1의 채무에 대한 상속을 포기하였지만" -/
   f1 : w.renounced = some true
@@ -39,10 +39,11 @@ structure Findings (w : World) : Prop where
   f5 : w.seized = some 35431217
   /-- [s9] 원문: "채권압류 및 전부명령을 받았는데" -/
   f6 : w.order = some .transfer
+  /-- [s9] 원문: "2000. 6. 22. 위 법원으로부터 포기신고를 수리하는 심판을 받은 사실" -/
+  f7 : w.renouncedOn = some 20000622
 
 theorem holding (w : World) (hf : Findings w) : Ineffective w := by
-  unfold Ineffective
-  simp [hf.f1]
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, _, _, hf.f7, hf.f2, by decide⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +55,11 @@ def model : World :=
     ordered := some 20001028
     servedOn := some 20001031
     final := some true
-    seized := some 35431217 }
+    seized := some 35431217
+    renouncedOn := some 20000622 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

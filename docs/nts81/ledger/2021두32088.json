@@ -272,13 +272,15 @@
      "name": "a1",
      "src": "s32",
      "quote": "원고들이 이 사건 주식을 명의신탁받은 것이어서 증여세 납세의무가 성립하였다고 합리적으로 추정할 수 있었다고 보기는 어렵다",
-     "prop": "¬ w.liablePresumed"
+     "prop": "¬ w.liablePresumed",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s33",
      "quote": "같은 조의 다른 호에서 정한 상대방에도 해당하지 아니하였던 것으로 보인다",
-     "prop": "¬ w.otherCounterparty"
+     "prop": "¬ w.otherCounterparty",
+     "disputed": true
     }
    ],
    "goal": "CounterpartyDefect w",
@@ -290,7 +292,10 @@
    "model": "dispTax := .gift\nlaterFormalAudit := true\nbasedOnAudit := true",
    "same_case_doctrine": [
     "counterparty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

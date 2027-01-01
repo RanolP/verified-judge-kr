@@ -366,7 +366,8 @@
      "src": "s16",
      "quote": "정확한 실근로시간을 산출하는 것이 어려우며",
      "prop": "w.hoursUnclear",
-     "note": "원심이 확정한 사실로 적혀 있으나 평가가 섞여 판단으로 받았다."
+     "note": "원심이 확정한 사실로 적혀 있으나 평가가 섞여 판단으로 받았다.",
+     "disputed": false
     }
    ],
    "model": "commissionOnly := some true\nhoursUnclear := True",
@@ -379,7 +380,10 @@
    "doctrines_used": [
     "piecework_rate"
    ],
-   "note": "제5조 제3항과 시행령 제4조의 문언, 그리고 이 판결의 해석(따로 고시된 금액이 없어도 시간급을 그대로 쓰지 못한다)에서 끌어냈다. 법원이 제반 사정을 참작해 금액을 정해야 한다는 부분(s26)은 증명하지 않았다."
+   "note": "제5조 제3항과 시행령 제4조의 문언, 그리고 이 판결의 해석(따로 고시된 금액이 없어도 시간급을 그대로 쓰지 못한다)에서 끌어냈다. 법원이 제반 사정을 참작해 금액을 정해야 한다는 부분(s26)은 증명하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2004다48836-2",
@@ -406,10 +410,13 @@
     "compare_term"
    ],
    "goal": "ComparedMonthly w",
-   "proof": "exact ⟨1, hf.f1, by decide⟩",
+   "proof": "exact hf.f1",
    "doctrines_used": [
     "compare_term"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

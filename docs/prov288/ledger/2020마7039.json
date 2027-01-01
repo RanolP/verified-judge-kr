@@ -180,12 +180,15 @@
    ],
    "status": "proved",
    "model": "ground := some .noSuit\nstart := some (.executed 20050829)\nform := some .decision\naction := some (.predecessorFinal 20010329)",
-   "note": "전 채권자(한아름금고)의 확정판결이 가압류 집행 전에 있었고 피신청인이 그 뒤 승계했다는 사실에서 이 결정 자신의 법리로 끌어냈다.",
-   "goal": "¬ CancelGround w",
-   "proof": "simp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f4] at hp\nexact hp.1 (by decide)",
+   "note": "전 채권자(한아름금고)의 확정판결이 가압류 집행 전에 있었고 피신청인이 그 뒤 승계했다는 사실에서 이 결정 자신의 법리로 끌어냈다. 법리(s18)가 남겨 둔 특별한 사정은 조건으로 남긴 약한 목표다. 판결은 가압류등기가 직권말소된 것이 결론을 바꾸지 않는다고도 했는데(s21) 규칙은 그 점을 따로 말하지 않는다.",
+   "goal": "¬ w.exceptional → ¬ CancelGround w",
+   "proof": "intro hx\nsimp only [CancelGround, hf.f1]\nintro ⟨e, he, _, hp⟩\nsimp only [StartsOn, hf.f2] at he\nsubst he\nsimp only [hf.f4] at hp\nexact hp.1.elim (fun h => h (by decide)) hx",
    "same_case_doctrine": [
     "predecessor_judgment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

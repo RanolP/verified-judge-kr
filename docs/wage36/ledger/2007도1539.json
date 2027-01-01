@@ -142,13 +142,15 @@
      "name": "a1",
      "src": "s14",
      "quote": "피고인으로서는 이 사건 각 상여금에 대한 지급의무의 존재에 관하여 다툴 만한 나름대로의 근거가 있었다고 할 것이고",
-     "prop": "w.disputable"
+     "prop": "w.disputable",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "이 사건 각 상여금 및 퇴직금 차액의 지급의무를 인정한 것은 정당하고",
-     "prop": "w.owed"
+     "prop": "w.owed",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -156,12 +158,15 @@
     "dispute_ground"
    ],
    "status": "proved",
-   "proof": "exact exempt_of_noIntent w ha.a1",
+   "proof": "exact exempt_of_noIntent w (Or.inl ha.a1)",
    "model": "role := some .corpRep\nendKind := some .retire\ndisputable := True\nowed := True",
    "note": "법원은 지급의무는 인정하면서(a2) 그 존부에 관하여 다툴 만한 근거가 있었다고 판단해(a1) 고의를 단정하기 어렵다고 보고 유죄 원심을 파기환송했다. 결론(고의 부정)은 다툴 만한 근거가 있다는 판단 전제 하나와 이 판결이 스스로 세운 법리(dispute_ground)에서 나온다. 판단 전제가 결론에서 한 단계 아래일 뿐이라는 점을 검토자가 본다. 다툴 만한 근거를 뒷받침하는 s13의 사정(노조 의견 조회, 사재 출연 등)은 원자 사실로 풀지 못한다. 14일 이내 미지급을 말하는 구절은 없다(s14는 '지급하지 아니한 것은 사실'이라고만 한다).",
    "same_case_doctrine": [
     "dispute_ground"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

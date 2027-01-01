@@ -211,7 +211,7 @@
     "goal": "Deemed w ∧ Has w 4283 19910101",
     "proof": "have _ := hf.f2\nrefine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4]\n· simp [Has, hf.f1]"
    },
-   "model": "lawBefore := some 9916\nregDate := some 20080526\nasset := .share\nrecord := .shareRegister\nownerDiffers := True",
+   "model": "lawBefore := some 9916\nregDate := some 20080526\nasset := .share\nrecord := .shareRegister\nownerOverall := True",
    "note": "old_expect는 notDeemed였으나 판결문은 심리 미진으로 파기환송했으므로 undetermined로 적었다. s9는 원심(제1심 인용) 인정사실 소개이고 대법원이 s15, s19에서 같은 사실을 전제로 판단했다. 과점주주 제2차 납세의무 회피 목적이 있었다고 보기 어렵다는 판단(s20)과 경영상 어려움을 타개하기 위한 조치라는 판단(s19)은 조세 일반의 회피 목적 유무(avoidance)보다 좁아 옮기지 않았다.",
    "same_case_doctrine": []
   }

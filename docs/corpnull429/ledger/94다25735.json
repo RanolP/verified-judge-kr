@@ -140,18 +140,50 @@
      "src": "s8",
      "quote": "주주명부상 주주로 등재되어 있는 위 소외인",
      "prop": "w.onRegister = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "주주명부상 주주로 등재되어 있는 위 소외인에게 합계 5,670주의 신주를 배정하였고",
+     "prop": "w.allottedToRegistered = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "위 소외인이 그 신주를 인수하여",
+     "prop": "w.subscribed = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "그 대금을 납입함으로써",
+     "prop": "w.paid = some true"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "register_only"
+    "new_shares_to_registered"
    ],
-   "model": "onRegister := some true",
+   "model": "onRegister := some true\nallottedToRegistered := some true\nsubscribed := some true\npaid := some true",
    "status": "proved",
-   "goal": "MayExercise w",
-   "proof": "exact Or.inl hf.f1",
-   "note": "여기서 주주권을 행사한 사람은 원고가 아니라 주식을 증여한 주주명부상 주주다. 행사한 권리는 신주인수권이다. 이미 주식을 넘긴 사람이라도 명부에 적힌 이상 회사에 대하여 신주인수권을 갖는다고 했다(s13).",
-   "same_case_doctrine": []
+   "goal": "AcquiresNewShares w",
+   "proof": "exact ⟨hf.f2, hf.f1, hf.f3, hf.f4⟩",
+   "note": "여기서 주주권을 행사한 사람은 원고가 아니라 주식을 증여한 주주명부상 주주다. 행사한 권리는 신주인수권이다. 이미 주식을 넘긴 사람이라도 명부에 적힌 이상 회사에 대하여 신주인수권을 갖는다고 했다(s13). 목표를 주주권 행사(MayExercise)에서 결론 문장과 같은 신주의 취득으로 올렸다. 원심이 \"취득한 사실\"이라고 한 부분(s8)은 결론이라 받지 않고 배정·인수·납입만 옮겼다.",
+   "same_case_doctrine": [
+    "new_shares_to_registered"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제423조 제1항",
+      "quote": "신주의 인수인은 납입 또는 현물출자의 이행을 한 때에는 납입기일의 다음 날로부터 주주의 권리의무가 있다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "3724"
+     }
+    ]
+   }
   }
  ]
 }

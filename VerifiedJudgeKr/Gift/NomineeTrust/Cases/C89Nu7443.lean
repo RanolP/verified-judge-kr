@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "증여로 의제할 수 없다고 판단하였는 바, 원심의 위와 같은 인정판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,16 +39,11 @@ structure Findings (w : World) : Prop where
   f6 : w.returnKind = .assetToTrustor
   /-- [s9] 원문: "1985.8.22. 다시 실질소유자인 위 형제복지원 앞으로 이전등기를 경료하였다" -/
   f7 : w.returnDate = some 19850822
+  /-- [s9] 원문: "매도인측에서 법인명의 로서 등기이전을 거절하기 때문에 1984.7.16. 그 이사인 원고 개인에게 명의신탁하여 소유권이전등기를 경료하였다가" -/
+  f8 : w.lentBecause = .transferorRefused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고 개인에게 명의신탁하여 소유권이전등기를 경료하였다가 1985.8.22. 다시 실질소유자인 위 형제복지원 앞으로" -/
-  a1 : w.ownerDiffers
-  /-- [s9] 원문: "원고 명의로의 등기이전에 있어서는 조세회피의 목적이 없었으므로" -/
-  a2 : ¬ w.avoidance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  refine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a2⟩)
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl hf.f8⟩)))
   · simp [Has, hf.f1, hf.f2, hf.f3]
   · simp [Lacks, hf.f1, hf.f3]
 
@@ -62,10 +57,10 @@ def model : World :=
     record := .landRegistry
     returnKind := .assetToTrustor
     returnDate := some 19850822
-    ownerDiffers := True }
+    lentBecause := .transferorRefused }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

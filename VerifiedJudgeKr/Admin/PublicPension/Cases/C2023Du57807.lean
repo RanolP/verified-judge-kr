@@ -32,8 +32,39 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2010. 8. 28.까지" -/
   f3 : w.periodTo = some 20100828
 
-theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
-  simp [Counted, SocialServiceCounted, hf.f1, hf.f2, hf.f3]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (7개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s25] 원문: "공무원연금법 제25조 제3항 제1호가 포괄위임입법금지 원칙에 위배된다고 할 수 없다" -/
+  a1 : ¬ w.capFlawed .blanketDelegation
+  /-- [s32] 원문: "공무원연금법 시행령 제18조 제2호가 복위임금지 원칙에 반한다고 볼 수 없다" -/
+  a2 : ¬ w.capFlawed .subdelegation
+  /-- [s42] 원문: "사회복무요원이 현역병에 비하여 합리적인 근거가 없는 차별을 받고 있다고 볼 수 없다" -/
+  a3 : ¬ w.capFlawed .conscriptEquality
+  /-- [s51] 원문: "공무원으로 근무하다가 퇴직한 후 다시 공무원으로 임용된 사람에 비하여 합리적인 근거가 없는 차별을 받고 있다고 볼 수 없다" -/
+  a4 : ¬ w.capFlawed .rehiredEquality
+  /-- [s61] 원문: "인간다운 생활을 할 권리를 침해한다고 볼 수 없다" -/
+  a5 : ¬ w.capFlawed .decentLife
+  /-- [s66] 원문: "행복추구권을 제한하는 내용을 담고 있다고 볼 수 없다" -/
+  a6 : ¬ w.capFlawed .happiness
+  /-- [s71] 원문: "헌법 제39조 제2항에 위반된다고 볼 수 없다" -/
+  a7 : ¬ w.capFlawed .militaryDuty
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Counted w := by
+  simp only [Counted, SocialServiceCounted, hf.f1]
+  rintro ⟨_, _, f, t, hf1, ht1, h⟩
+  rw [hf.f2] at hf1; cases hf1
+  rw [hf.f3] at ht1; cases ht1
+  rw [if_pos (by decide)] at h
+  rcases h with h | ⟨g, hg⟩
+  · exact absurd h (by decide)
+  · cases g
+    · exact ha.a1 hg
+    · exact ha.a2 hg
+    · exact ha.a3 hg
+    · exact ha.a4 hg
+    · exact ha.a5 hg
+    · exact ha.a6 hg
+    · exact ha.a7 hg
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +75,8 @@ def model : World :=
     periodFrom := some 20080804
     periodTo := some 20100828 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -139,37 +139,45 @@
    },
    "findings": [
     {
+     "name": "f1",
+     "src": "s11",
+     "quote": "성명불상자들은 저작재산권자의 이용허락 없이 해외 인터넷 동영상 공유사이트에 영화·방송프로그램 등 공소사실 기재 영상저작물을 업로드하여",
+     "prop": "w.othersUploadedWithoutLicense"
+    },
+    {
      "name": "f2",
+     "src": "s12",
+     "quote": "이 사건 사이트의 이용자들로 하여금 링크를 통해 위 영상저작물에 용이하게 접근할 수 있도록 하였다",
+     "prop": "w.linkGaveEasyAccess"
+    },
+    {
+     "name": "f3",
      "src": "s12",
      "quote": "공중송신권 침해행위가 계속되는 중에 그러한 범행을 알면서도",
      "prop": "w.knewInfringementWhileLinking"
     },
     {
-     "name": "f3",
+     "name": "f4",
      "src": "s13",
      "quote": "링크를 공중에게 계속적으로 제공하면서 배너 광고를 통해 수익을 얻는",
      "prop": "w.postedInfringingLinksForProfit"
     }
    ],
-   "model": "principalInfringementOngoing := True\nknewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True",
+   "model": "othersUploadedWithoutLicense := True\nlinkGaveEasyAccess := True\nknewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True",
    "status": "proved",
    "goal": "AidingByLink w",
-   "proof": "exact .commercialLinking ha.a1 hf.f2 hf.f3",
+   "proof": "exact .commercialLinking (.stillPosted hf.f1 hf.f2) hf.f3 hf.f4 hf.f2",
    "doctrines_used": [
-    "link_aiding"
+    "link_aiding",
+    "upload_ongoing"
    ],
    "note": "2017도19025 전원합의체 법리(이 판결에 일반 법리로 적혀 있다). 원심 파기환송.",
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "link_aiding"
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "공중송신권 침해행위가 계속되는 중에",
-     "prop": "w.principalInfringementOngoing",
-     "note": "허락 없는 업로드 사실은 s11. 이 법원의 판단(s14 \"정범인 … 공중송신권 침해행위가 종료하기 전에\"; s12는 그 사실 정리). \"침해\"는 법적 평가라 인정사실에서 옮김"
-    }
    ]
   }
  ]

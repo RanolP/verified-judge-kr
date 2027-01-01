@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "승객과 차량의 승·하선이" -/
   f3 : w.carriesVehicles = true
 
-theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have h : TransportExempt w := Or.inl ⟨hf.f1, by simp [CarFerry, hf.f2]⟩
+theorem holding (w : World) (hf : Findings w) : w.otherExcludedCarrier ≠ some true → Exempt w := by
+  intro hc
+  have h : TransportExempt w := Or.inl ⟨hf.f1, by simp [CarFerry, hf.f2], hc⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms holding

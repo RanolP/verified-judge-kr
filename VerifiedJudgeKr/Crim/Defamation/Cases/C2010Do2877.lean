@@ -49,6 +49,8 @@ namespace I2
 
 법원의 결론: 그 죄가 성립하지 않는다
 [s13] 원문: "원심의 위와 같은 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: answer_to_question
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -58,8 +60,9 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고인은 이에 대한 답을 하는 차원에서 이 부분 공소사실 기재와 같은 발언을 하였던 것으로 보이며" -/
   f2 : w.saidInAnswer
 
-theorem holding (w : World) (hf : Findings w) : ¬ G307Fact w ∧ ¬ G307False w := by
-  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : ¬ w.talkWithIntent → ¬ G307Fact w ∧ ¬ G307False w := by
+  intro h
+  simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2, h]
 
 #assert_no_extra_axioms holding
 

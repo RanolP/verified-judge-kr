@@ -182,7 +182,26 @@
    "proof": "refine ⟨?_, fun _ => hf.f8⟩\nintro i hi\nsimp [coreItems] at hi\nrcases hi with rfl | rfl | rfl | rfl | rfl | rfl\n· exact hf.f2\n· exact hf.f3\n· exact hf.f4\n· exact hf.f5\n· exact hf.f6\n· exact hf.f7",
    "model": "tax := some .gift\nwritten := [.year, .taxKind, .amount, .basis, .dueDate, .place, .statement]",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "고지서에 적힌 사항과 첨부 서류는 원심이 인정하고 대법원이 정당하다고 한 사실이다(s17). 증여세결정결의서에 근거법령이 없다는 주장(s15)은 고지서의 기재사항이 아니라서 규칙에 없다. 목표는 법정 기재사항이 적혔다는 데까지다. 부과처분에 절차상의 하자가 없다는 결론(s16·s17)은 결정결의서에 관한 주장까지 물리친 것이라 더 넓다(약한 목표).",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세징수법",
+      "article": "제9조 제1항",
+      "quote": "납세자에게 그 국세의 과세연도ㆍ세목ㆍ세액 및 그 산출근거ㆍ납부기한과 납부장소를 명시한 고지서를 발부하여야 한다",
+      "file": "kr/국세징수법/법률.md",
+      "promulgation": "5190"
+     },
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제42조 제1항",
+      "quote": "증여세의 납세고지서에는 세액의 산출근거를 기재하는 외에 과세표준과 세액의 계산명세를 기재하거나 그 계산명세서를 첨부하여야 하고",
+      "via": "98두10738 s10"
+     }
+    ]
+   }
   }
  ]
 }

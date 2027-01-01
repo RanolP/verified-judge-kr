@@ -197,20 +197,30 @@
     }
    ],
    "status": "proved",
-   "goal": "Defective w",
-   "proof": "exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2, ha.a1⟩",
-   "model": "tax := some .income\nmissing := [.rate]\npriorLacks := [.rate]",
-   "doctrines_used": [],
-   "note": "대법원은 원심의 첨부 사실 인정을 채증법칙 위배로 파기환송했다. 순환 표시: 치유 여부를 `priorLacks`로 받아 `Defective`가 선다. s14의 \"치유·보완되었다고 인정할 자료(사정)가 없다\"는 법원의 명시 판단이다.",
-   "same_case_doctrine": [],
+   "goal": "(∀ c ∈ w.cureFacts, ∃ k has, c = .priorDoc k has) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), Or.inl hf.f2, ?_⟩\nrintro ⟨c, hc, hx⟩\nobtain ⟨k, has, rfl⟩ := h c hc\nexact ha.a1 k has hc hx",
+   "model": "tax := some .income\nmissing := [.rate]",
+   "doctrines_used": [
+    "omission_unlawful",
+    "prior_doc_must_state"
+   ],
+   "note": "대법원은 원심의 결정결의서 첨부 인정을 채증법칙 위배로 물리쳤다(s14). 사전 서면으로 보완되지 않았다는 것은 \"인정할 자료가 없다\"는 법원의 판단이라 전제로 받는다.",
+   "same_case_doctrine": [
+    "prior_doc_must_state"
+   ],
    "assessments": [
     {
      "name": "a1",
      "src": "s14",
-     "quote": "하자를 사전에 보완할 수 있는 적법한 서면을 원고들 등에게 교부하였음을 인정할 자료도 없는바",
-     "prop": ".rate ∈ w.priorLacks"
+     "quote": "납세고지에 앞서 위와 같은 납세고지서의 하자를 사전에 보완할 수 있는 적법한 서면을 원고들 등에게 교부하였음을 인정할 자료도 없는바",
+     "prop": "∀ k has, .priorDoc k has ∈ w.cureFacts → ¬ Cures .rate (.priorDoc k has)",
+     "disputed": true
     }
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 세율이 누락된 고지서가 사전 서면으로도 보완되지 않았다는 것이다. 다툰 치유 사정은 사전에 교부한 서면뿐이고(s12·s14) 그 밖의 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

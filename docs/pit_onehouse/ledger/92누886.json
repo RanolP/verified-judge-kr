@@ -93,8 +93,8 @@
      "name": "f3",
      "src": "s8",
      "quote": "대지 및 그 지상주택건물 중 1/18지분에 관하여 1982.2.1. 망 소외 2로부터 원고 앞으로 상속을 원인으로 한 소유권이전등기가 경료되었다가 1990.4.19. 소외 3 앞으로 1990.4.16.자 매매를 원인으로 한 소유권이전등기가 경료된 사실이 인정되고",
-     "prop": "∃ a d, a ≤ 19820201 ∧ 19900416 ≤ d ∧ w.others = [{ how := .inherited, acquired := some a, disposed := some d }]",
-     "note": "판결문이 인정한 다른 주택은 상속받은 주택의 1/18 지분 하나다. 상속등기일이 1982. 2. 1.이므로 취득일은 그날 이전, 처분은 1990. 4. 16.자 매매(등기 1990. 4. 19.)이므로 처분일은 1990. 4. 16. 이후로만 적었다. 지분(1/18)이라는 점은 World 어휘에 없다."
+     "prop": "∃ a d, a ≤ 19820201 ∧ 19900416 ≤ d ∧ w.others = [{ how := .inherited, partShare := true, acquired := some a, disposed := some d }]",
+     "note": "판결문이 인정한 다른 주택은 상속받은 주택의 1/18 지분 하나다(partShare). 지분만으로 1주택이 되는지가 쟁점이었는데 그 답은 규칙(share_counts)이 한다. 상속등기일이 1982. 2. 1.이므로 취득일은 그날 이전, 처분은 1990. 4. 16.자 매매(등기 1990. 4. 19.)이므로 1990. 4. 16. 이후로만 적었다."
     },
     {
      "name": "f4",
@@ -107,25 +107,33 @@
      "src": "s8",
      "quote": "대지 및 그 지상 주택(이하 이 사건 주택이라 한다)을 취득하여 그 무렵 이에 입주하여 거주하다가 1990.3.8. 이를 소외 1에게 양도한 데 대하여",
      "prop": "w.subject = .house"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s8",
-     "quote": "원고는 위 주택 중 일부 지분을 상속받아 보유한 상태에서 이 사건 주택을 취득하여 이를 양도하였다고 볼 것이고 따라서 원고가 상속받은 것이 위와 같이 주택의 일부지분에 불과하다고 하여도",
-     "prop": "∀ o, o ∈ w.others → ¬ w.specialApplies o",
-     "note": "원심(대법원 수긍)은 상속받은 것이 일부 지분에 불과하다는 사정이 있어도 그 지분을 보유한 것으로 보아야 한다고 판단했다. 이를 '상속(공동상속) 주택이라는 이유로 주택 수에서 빼는 특례가 적용되지 않는다'는 판단으로 받았다. 넓은 평가 술어(specialApplies)이므로 사람 검토가 필요하다."
+     "quote": "대지 및 그 지상 주택(이하 이 사건 주택이라 한다)을 취득하여 그 무렵 이에 입주하여 거주하다가 1990.3.8. 이를 소외 1에게 양도한 데 대하여",
+     "prop": "w.rebuilt = false",
+     "note": "1983. 5. 3. 취득해 살던 바로 그 주택을 양도했다."
     }
    ],
+   "assessments": [],
    "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "share_counts",
+    "inherit_after_one_house"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨a, d, ha1, hd, ho⟩ := hf.f3\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .inherited, acquired := some a, disposed := some d }\n· refine ⟨by simp [ho], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]\n    simp only [Date] at *\n    omega\n  · intro o' ho' _\n    simpa [ho] using ho'\n· have hs : ¬ w.specialApplies { how := .inherited, acquired := some a, disposed := some d } :=\n    ha.a1 _ (by simp [ho])\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, hf.f1, hf.f2, hs]",
-   "model": "transfer := some 19900308\nacquired := some 19830503\nothers := [{ how := .inherited, acquired := some 19820201, disposed := some 19900419 }]",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ⟨19820201, 19900419, ?_, ?_, ?_⟩, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
-   "note": "양도일(1990. 3. 8.) 현재 상속받은 주택 지분을 보유했고(처분은 1990. 4. 16. 이후), 그 주택으로 주거를 옮긴 인정이 없어 일시적 2주택도 아니다. 상속주택 특례가 적용되지 않는다는 점은 법원의 판단(a1)으로 받았다. 상속 포기 주장은 '포기하였다고 인정할 만한 자료가 없으니'로 배척되었다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨a, d, ha1, hd, ho⟩ := hf.f3\nhave hE : ¬ Earlier w a := by\n  rintro ⟨b, hb | ⟨hb, _⟩, hle⟩\n  · rw [hf.f4] at hb\n    cases hb\n    exact absurd (Nat.le_trans hle ha1) (by decide)\n  · simp [hf.f6] at hb\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .inherited, partShare := true, acquired := some a, disposed := some d }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, ?_⟩\n  · intro t ht\n    rw [hf.f2] at ht\n    cases ht\n    exact ⟨Nat.le_trans ha1 (by decide), Nat.lt_of_lt_of_le (by decide) hd⟩\n  · intro o' ho' _\n    simpa [ho] using ho'\n· rintro (⟨_, b, t, hb, _, he, _⟩ | h | ⟨_, h | h⟩)\n  · simp at hb\n    subst hb\n    exact hE he\n  · simp [SpecialOk, On, hf.f1, hf.f2, hE] at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
+   "model": "transfer := some 19900308\nacquired := some 19830503\nothers := [{ how := .inherited, partShare := true, acquired := some 19820201, disposed := some 19900419 }]",
+   "consistent_proof": "refine ⟨?_, ?_, ⟨19820201, 19900419, ?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "note": "양도일(1990. 3. 8.) 현재 상속받은 주택 지분을 보유했고(처분은 1990. 4. 16. 이후), 그 상속은 이 사건 주택을 사기(1983. 5. 3.) 전이어서 일시적 2주택도, 구 시행령 제15조 제6항의 상속주택 특례(1주택 세대가 그 뒤 상속받은 경우)도 아니다. 법원도 \"상속받아 보유한 상태에서 이 사건 주택을 취득하여\"라고 했다(s8). 상속 포기 주장은 배척되었다. 2027-01: 상속 특례가 적용되지 않는다는 판단 전제를 날짜와 제6항 문언에서 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "inherit_after_one_house",
+    "share_counts"
+   ]
   }
  ]
 }

@@ -103,20 +103,29 @@
      "src": "s8",
      "quote": "보전관리인이 선임된 1987.2.11. 이후로는",
      "prop": "w.managementOrder = some true"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "위 소외 회사의 주주이고 임원이 아니었음이 기록상 명백하므로",
+     "prop": "w.position = some .shareholder"
     }
    ],
    "assessments": [],
-   "goal": "¬ DividendAllowed w",
+   "goal": "∀ k, ¬ Upheld { w with disposed := some k }",
    "doctrines_used": [
     "no_dividend_under_management"
    ],
    "status": "proved",
-   "proof": "simp [DividendAllowed, hf.f1]",
-   "model": "managementOrder := some true",
-   "note": "상여가 아니라 배당이어야 했다는 점(s10)은 취소사유가 아니라고 했고, 배당도 할 수 없다는 것이 결론의 이유다. 선임 이후 기간분에 한한다.",
+   "proof": "intro k h\nobtain ⟨hc, hb⟩ := h\nhave hp := hf.f2\nhave hk : k = .dividend := by\n  cases k <;> first | rfl | (exfalso; simp [Chargeable, Insider, Representative, hp] at hc)\nexact hb (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩))))",
+   "model": "managementOrder := some true\nposition := some .shareholder",
+   "note": "상여로 처분한 잘못은 종합소득세 부과를 취소할 사유가 아니라고 했으므로(s10), 처분의 종류를 무엇으로 바꾸어도 주주인 원고에게 설 수 없다는 것을 증명한다. 선임 이후 기간분에 한한다.",
    "same_case_doctrine": [
     "no_dividend_under_management"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

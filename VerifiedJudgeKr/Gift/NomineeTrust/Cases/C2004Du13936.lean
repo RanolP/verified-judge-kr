@@ -34,15 +34,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고 김영애의 이 사건 주식 명의신탁에 조세회피목적이 없었다고 보아" -/
-  a1 : ¬ w.avoidance
-  /-- [s12] 원문: "원고 김영애가 이 사건 주식을 명의신탁하게 된 것은" -/
-  a2 : w.ownerDiffers
+  /-- [s12] 원문: "이 사건 주식을 명의신탁하게 된 것은 당시 브라질 영주권자인 자신이 주식회사 세세무역(이하 ‘세세무역’이라 한다) 발행의 이 사건 주식을 취득하여 세세무역의 공동대표이사로 취임할 경우 발생하는 회사업무처리 절차상의 번거로움을 피하기 위한 것이었음이 인정되고" -/
+  a1 : w.reason = .other
+  /-- [s12] 원문: "세세무역이 한 번도 이익배당을 실시한 적이 없어 이 사건 주식의 명의신탁으로 인하여 회피된 종합소득세가 없을 뿐 아니라 설령 세세무역이 이익배당을 실시하였다고 하더라도 사실상 경감될 수 있는 종합소득세가 적은 액수에 불과한" -/
+  a2 : w.saving = .minor
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
-  have _ := ha.a2
-  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1
+  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +49,8 @@ def model : World :=
   { World.base with
     lawBefore := some 6780
     asset := .share
-    ownerDiffers := True }
+    reason := .other
+    saving := .minor }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

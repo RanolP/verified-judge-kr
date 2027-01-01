@@ -22,16 +22,16 @@ namespace I1
 법원의 결론: 납세자의 주장을 배척한다
 [s12] 원문: "이와 같은 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: closed_original
+이 판결이 스스로 세운 법리로 증명함: closed_original, local_applies
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "취득세 및 그에 관한 농어촌특별세를 신고·납부" -/
   f1 : w.originalForm = some .localSelfPayment
-  /-- [s15] 원문: "원고는 2004. 7. 31." -/
+  /-- [s11] 원문: "당초처분일인 2004. 7. 31." -/
   f2 : w.originalOn = some 20040731
-  /-- [s15] 원문: "피고는 2005. 6. 10." -/
+  /-- [s11] 원문: "2005. 6. 10. 피고의 증액경정처분이 있었음" -/
   f3 : w.increaseOn = some 20050610
   /-- [s11] 원문: "90일 이내에 소송을 제기하거나 또는 지방세법상 이의신청, 심사청구 등의 절차를 거치지 않음" -/
   f4 : w.appealedOriginal = some false

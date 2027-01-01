@@ -25,10 +25,8 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: all_paid_to_seller
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 토지에 관한 매매가격과 잔금지급의 지연으로 발생한 연체이자를 포함한 금액이 이 사건 토지 취득에 관련한 취득세 및 등록세의 과세표준이 되었을" -/
-  f1 : w.taxBase = some true
   /-- [s10] 원문: "잔금지급의 지연으로 발생한 연체이자" -/
   f2 : w.priceItem = some .balanceLate
 
@@ -40,11 +38,10 @@ theorem holding (w : World) (hf : Findings w) : InPurchasePrice w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxBase := some true
     priceItem := some .balanceLate }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

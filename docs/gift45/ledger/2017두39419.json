@@ -225,26 +225,24 @@
     {
      "name": "a1",
      "src": "s23",
-     "quote": "2006년 주식 취득은 이미 체납상태에 빠져있던 소외 1이 조세채권의 확보를 곤란하게 하고 그 납부를 회피할 의도 등에서 원고에게 명의신탁을 한 것으로 보이며",
-     "prop": "w.avoidance",
-     "note": "법원이 '목적이 없었다고 보기 어렵다'고만 한 것이 아니라 체납 조세의 납부를 회피할 의도에서 명의신탁했다고 적극적으로 판단한 구절이다."
-    },
-    {
-     "name": "a2",
-     "src": "s23",
-     "quote": "원고에게 명의신탁을 한 것으로 보이며",
-     "prop": "w.ownerDiffers"
+     "quote": "위 명의신탁에 조세회피의 목적이 아닌 다른 뚜렷한 목적이 있었다고 볼 만한 사정도 없다",
+     "prop": "w.reason = .notShown",
+     "note": "법원은 체납 조세의 납부를 회피할 의도에서 한 것으로 보인다고도 했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     }
    ],
    "goal": "¬ NoAvoidance w",
    "doctrines_used": [
-    "avoidance_any_tax"
+    "avoidance_burden"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := ha.a2\nexact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) ha.a1",
-   "model": "lawBefore := some 9916\nasset := .share\navoidance := True\nownerDiffers := True",
-   "note": "상고심은 조세회피 목적만 판단했다. 명의개서 사실('원고 명의로 양수')과 등기일은 판결문에 장부 표시가 없어 옮기지 않았고, 그래서 Deemed w가 아니라 요건 하나(¬ NoAvoidance w)를 목표로 했다.",
-   "same_case_doctrine": []
+   "proof": "exact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) (by simp [ha.a1])",
+   "model": "lawBefore := some 9916\nasset := .share\nreason := .notShown",
+   "note": "상고심은 조세회피 목적만 판단했다. 명의개서 사실('원고 명의로 양수')과 등기일은 판결문에 장부 표시가 없어 옮기지 않았고, 그래서 Deemed w가 아니라 요건 하나(¬ NoAvoidance w)를 목표로 했다. (2027-01) 결론 문장(s24)은 2006년 귀속 증여세 부분이 적법하다는 것이어서 목표가 약하다. 원심·제1심 판결문에도 주주명부 명의개서를 말하는 구절이 없어 Deemed w까지 올리지 못했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017두39419-2",
@@ -287,7 +285,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 2009년 주식 취득이 체납 조세채무의 회피와 무관하고(s28), 제2차 납세의무·간주취득세 회피 목적이 있었다고 볼 수 없으며(s29), 회피된 종합소득세도 없다(s30)고 세목별로 판단했으나, '조세회피 목적이 없었다'는 결론은 내지 않고 원심이 구체적으로 살피지 않았다는 이유(법리오해·심리미진)로 파기환송했다(s32~s33). 세목별 판단을 합쳐 ¬ w.avoidance로 받는 것은 판결문 구절보다 넓다.",
-   "model": "lawBefore := some 9916\nasset := .share\norigin := .paidInIncrease\nownerDiffers := True",
+   "model": "lawBefore := some 9916\nasset := .share\norigin := .paidInIncrease\nownerOverall := True",
    "note": "old_expect는 notDeemed였으나 판결문은 심리미진 파기환송이어서 undetermined로 적었다. 세목별(체납세, 제2차 납세의무, 간주취득세, 종합소득세) 회피 목적 판단은 World에 어휘가 없어 옮기지 못했다.",
    "same_case_doctrine": []
   }

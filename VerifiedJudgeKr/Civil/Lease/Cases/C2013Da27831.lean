@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s10] 원문: "경매법원으로서는 원고에게 일반채권자인 피고들보다 우선하여 배당을 실시하였어야 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: own_auction_is_exercise, own_auction_no_demand
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 2008. 9. 10. 소외인으로부터 이 사건 주택을 보증금 8,000만 원, 임대차기간 2008. 9. 10.부터 2010. 9. 10.까지로 정하여 임차하고" -/
   f1 : w.leased = true
@@ -39,9 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.rival = .unsecured
   /-- [s9] 원문: "이 사건 주택을 보증금 8,000만 원" -/
   f7 : w.deposit = some 80000000
+  /-- [s9] 원문: "위 확정판결에 기하여 2011. 7. 6. 대전지방법원 2011타경13739호로 이 사건 주택에 대한 강제경매(이하 ‘이 사건 경매’라 한다)를 신청하여 경매절차가 개시된 사실" -/
+  f8 : w.ownAuction = true
+  /-- [s10] 원문: "원고가 대항요건과 확정일자를 갖춘 임차인이라는 내용이 현황조사보고서와 매각물건명세서에 기재된 상태에서 이 사건 경매절차가 진행되어 이 사건 주택이 매각되었으므로" -/
+  f9 : w.tenantOnRecord = true
 
-theorem holding (w : World) (hf : Findings w) : PriRequisites w := by
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩
+theorem holding (w : World) (hf : Findings w) : PriRequisites w ∧ OwnAuctionClaim w := by
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inl ⟨hf.f6, ⟨20080910, 20080910, 20080910, hf.f3, hf.f4, Nat.le_refl _, Nat.le_refl _⟩, 20080910, hf.f5⟩⟩, hf.f8, hf.f9⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +58,12 @@ def model : World :=
     registered := some 20080910
     fixedDate := some 20080910
     rival := .unsecured
-    deposit := some 80000000 }
+    deposit := some 80000000
+    ownAuction := true
+    tenantOnRecord := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

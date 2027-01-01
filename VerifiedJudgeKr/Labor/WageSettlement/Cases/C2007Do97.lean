@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s17] 원문: "피고인의 행위는 죄가 되지 아니한다고 판단하여 피고인에게 무죄를 선고한 원심의 조치는 충분히 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: no_intent_or_blame
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,13 +34,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다고 할 것이고" -/
-  a1 : w.disputable
+  /-- [s16] 원문: "퇴직금을 지급할 의무가 없다고 믿은 데 정당한 이유가 있다" -/
+  a1 : w.believedNoDuty
   /-- [s11] 원문: "근로자인" -/
   a2 : w.worker
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inr (Or.inl ha.a1))
 
 #assert_no_extra_axioms holding
 
@@ -46,7 +48,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w :=
 def model : World :=
   { World.base with
     endKind := some .retire
-    disputable := True
+    believedNoDuty := True
     worker := True }
 
 theorem consistent : Findings model ∧ Assessments model := by

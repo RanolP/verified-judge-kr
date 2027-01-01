@@ -94,6 +94,12 @@
      "src": "s8",
      "quote": "원고가 부동산을 취득하면서 그 자금출처를",
      "prop": "w.fundKind = .acquisition"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "원고가 일정한 직업과 소득이 있고",
+     "prop": "w.regularJob = some true"
     }
    ],
    "assessments": [
@@ -101,20 +107,32 @@
      "name": "a1",
      "src": "s8",
      "quote": "원고가 일정한 직업과 소득이 있고 장기간에 걸쳐 상당한 금액의 저축실적도 있다는 것",
-     "prop": "w.ownMeans"
+     "prop": "w.ownMeans",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s8",
+     "quote": "달리 원고가 이를 증여받았다고 볼 증거도 없으므로",
+     "prop": "¬ w.giftProven",
+     "note": "원심의 판단. 같은 문장이 \"원심의 이러한 인정판단은 수긍되고\"라고 받아들였다",
+     "disputed": true
     }
    ],
-   "goal": "¬ FundPresumed w",
+   "goal": "¬ FundTaxable w",
    "doctrines_used": [
     "own_means"
    ],
    "status": "proved",
-   "proof": "exact not_fundPresumed_of_ownMeans w ha.a1",
-   "model": "statute := .inheritanceTaxAct\nownMeans := True",
-   "note": "상고기각. 원심의 인정판단(일정한 직업과 소득, 저축실적)을 대법원이 수긍했다. 그 판단을 ownMeans로 받았다. 자금출처는 '일일이 밝히지 않는다'고만 하여 sourceExplained는 어느 쪽으로도 옮기지 않았다. 취득일·금액·남편의 재력은 판결문에 없다.",
+   "proof": "rintro (h | h)\n· exact not_fundPresumed_of_ownMeans w hf.f3 ha.a1 h\n· exact ha.a2 h",
+   "model": "statute := .inheritanceTaxAct\nregularJob := some true\nownMeans := True",
+   "note": "상고기각. 결론 문장이 과세처분이 위법하다는 데까지 말하므로, 추정할 수 없다는 것에 더해 달리 증여받았다고 볼 증거가 없다는 판단(a2)을 받아 과세할 수 없다는 것까지 증명했다. 자금출처는 \"일일이 밝히지 않는다\"고만 하여 sourceExplained는 옮기지 않았다.",
    "same_case_doctrine": [
     "own_means"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

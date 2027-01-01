@@ -22,10 +22,10 @@ namespace I2
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s18] 원문: "원고들이 취득한 이 사건 각 아파트가 고급주택에 해당한다고 한 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: one_unit
+이 판결이 스스로 세운 법리로 증명함: at_acquisition, one_unit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법시행령(1993. 12. 31. 대통령령 제14041호로 개정되기 전의 것) 제84조의3 제1항 제2호 (4)목" -/
   f1 : w.decreeBefore = some 14041
@@ -43,17 +43,17 @@ structure Findings (w : World) : Prop where
   f7 : Area.m2 556810 ∈ w.floorParts
   /-- [s15] 원문: "공용주차장 면적 4.904㎡" -/
   f8 : Area.m2 49040 ∈ w.floorParts
+  /-- [s15] 원문: "전용면적 241.97㎡" -/
+  f9 : (Area.m2 2419700, FloorUse.exclusive) ∈ w.floorUses
+  /-- [s15] 원문: "공유면적 55.681㎡" -/
+  f10 : (Area.m2 556810, FloorUse.common) ∈ w.floorUses
+  /-- [s15] 원문: "1993. 8. 위 90평형 아파트가 취득세 중과세 대상인 고급주택에 해당하는 것을 피하기 위하여 원고 2를 포함한 위 90평형 아파트의 수분양자들과 위 분양계약상의 공용주차장 면적 4.904㎡를 0.304㎡로 감축하는 약정을 하고" -/
+  f11 : (Area.m2 49040, FloorUse.parkingCut 19930801) ∈ w.floorUses
+  /-- [s15] 원문: "원고 회사는 1993. 7. 12. 위 아파트에 대한 가사용 승인을 받은 후" -/
+  f12 : w.date = some 19930712
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "공동주택인 1구의 건물에는 전유부분뿐만 아니라 공용 부분도 포함되는 것이고" -/
-  a1 : w.floorCounts (.m2 2419700)
-  /-- [s11] 원문: "공동주택인 1구의 건물에는 전유부분뿐만 아니라 공용 부분도 포함되는 것이고" -/
-  a2 : w.floorCounts (.m2 556810)
-  /-- [s12] 원문: "위 시행령 규정상의 공유면적에 주차장 면적이 제외되어야 한다고 볼 근거가 될 수는 없다" -/
-  a3 : w.floorCounts (.m2 49040)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+theorem holding (w : World) (hf : Findings w) : Heavy w := by
+  have hd : DecreeV w 9702 14481 19800101 19950101 := by simp [DecreeV, inForce, hf.f1]
   simp only [Heavy, hf.f3, LuxuryHouse]
   refine ⟨hf.f2, hf.f4, std85, .v85 ?_, Or.inr (Or.inr (Or.inr ⟨hf.f5, ?_, ?_⟩))⟩
   · simp [DecreeV, inForce, hf.f1]
@@ -62,9 +62,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
     intro a hm
     simp at hm
     rcases hm with rfl | rfl | rfl
-    · exact ⟨hf.f6, ha.a1⟩
-    · exact ⟨hf.f7, ha.a2⟩
-    · exact ⟨hf.f8, ha.a3⟩
+    · exact ⟨hf.f6, Or.inr (Or.inl ⟨hf.f5, hd, Or.inl hf.f9⟩)⟩
+    · exact ⟨hf.f7, Or.inr (Or.inl ⟨hf.f5, hd, Or.inr (Or.inl hf.f10)⟩)⟩
+    · exact ⟨hf.f8, Or.inr (Or.inl ⟨hf.f5, hd, Or.inr (Or.inr (Or.inr ⟨_, hf.f11, Or.inl ⟨_, hf.f12, by decide⟩⟩))⟩)⟩
   · simp [ValueOver, std85, std80, std75]
 
 #assert_no_extra_axioms holding
@@ -77,10 +77,11 @@ def model : World :=
     dwelling := true
     collective := true
     floorParts := [.m2 2419700, .m2 556810, .m2 49040]
-    floorCounts := fun _ => True }
+    floorUses := [(.m2 2419700, .exclusive), (.m2 556810, .common), (.m2 49040, .parkingCut 19930801)]
+    date := some 19930712 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -94,10 +95,10 @@ namespace I3
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s18] 원문: "원고들이 취득한 이 사건 각 아파트가 고급주택에 해당한다고 한 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: one_unit
+이 판결이 스스로 세운 법리로 증명함: common_inseparable, one_unit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법시행령(1993. 12. 31. 대통령령 제14041호로 개정되기 전의 것) 제84조의3 제1항 제2호 (4)목" -/
   f1 : w.decreeBefore = some 14041
@@ -115,19 +116,20 @@ structure Findings (w : World) : Prop where
   f7 : Area.m2 556810 ∈ w.floorParts
   /-- [s15] 원문: "공용주차장 면적 4.904㎡" -/
   f8 : Area.m2 49040 ∈ w.floorParts
-  /-- [s15] 원문: "원고 2가 승계취득한 위 아파트" -/
-  f9 : w.successive = true
+  /-- [s15] 원문: "전용면적 241.97㎡" -/
+  f9 : (Area.m2 2419700, FloorUse.exclusive) ∈ w.floorUses
+  /-- [s15] 원문: "공유면적 55.681㎡" -/
+  f10 : (Area.m2 556810, FloorUse.common) ∈ w.floorUses
+  /-- [s15] 원문: "1993. 8. 위 90평형 아파트가 취득세 중과세 대상인 고급주택에 해당하는 것을 피하기 위하여 원고 2를 포함한 위 90평형 아파트의 수분양자들과 위 분양계약상의 공용주차장 면적 4.904㎡를 0.304㎡로 감축하는 약정을 하고" -/
+  f11 : (Area.m2 49040, FloorUse.parkingCut 19930801) ∈ w.floorUses
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "공동주택인 1구의 건물에는 전유부분뿐만 아니라 공용 부분도 포함되는 것이고" -/
-  a1 : w.floorCounts (.m2 2419700)
-  /-- [s11] 원문: "공동주택인 1구의 건물에는 전유부분뿐만 아니라 공용 부분도 포함되는 것이고" -/
-  a2 : w.floorCounts (.m2 556810)
-  /-- [s12] 원문: "위 시행령 규정상의 공유면적에 주차장 면적이 제외되어야 한다고 볼 근거가 될 수는 없다" -/
-  a3 : w.floorCounts (.m2 49040)
+  /-- [s17] 원문: "타에 증여한 공용 부분이 구조상으로나 이용상으로 다른 부분과 독립되어 있다고 할 수 없어" -/
+  a1 : w.notSeparable
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+  have hd : DecreeV w 9702 14481 19800101 19950101 := by simp [DecreeV, inForce, hf.f1]
   simp only [Heavy, hf.f3, LuxuryHouse]
   refine ⟨hf.f2, hf.f4, std85, .v85 ?_, Or.inr (Or.inr (Or.inr ⟨hf.f5, ?_, ?_⟩))⟩
   · simp [DecreeV, inForce, hf.f1]
@@ -136,9 +138,9 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
     intro a hm
     simp at hm
     rcases hm with rfl | rfl | rfl
-    · exact ⟨hf.f6, ha.a1⟩
-    · exact ⟨hf.f7, ha.a2⟩
-    · exact ⟨hf.f8, ha.a3⟩
+    · exact ⟨hf.f6, Or.inr (Or.inl ⟨hf.f5, hd, Or.inl hf.f9⟩)⟩
+    · exact ⟨hf.f7, Or.inr (Or.inl ⟨hf.f5, hd, Or.inr (Or.inl hf.f10)⟩)⟩
+    · exact ⟨hf.f8, Or.inr (Or.inl ⟨hf.f5, hd, Or.inr (Or.inr (Or.inr ⟨_, hf.f11, Or.inr ha.a1⟩))⟩)⟩
   · simp [ValueOver, std85, std80, std75]
 
 #assert_no_extra_axioms holding
@@ -151,11 +153,11 @@ def model : World :=
     dwelling := true
     collective := true
     floorParts := [.m2 2419700, .m2 556810, .m2 49040]
-    floorCounts := fun _ => True
-    successive := true }
+    floorUses := [(.m2 2419700, .exclusive), (.m2 556810, .common), (.m2 49040, .parkingCut 19930801)]
+    notSeparable := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

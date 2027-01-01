@@ -169,20 +169,35 @@
      "name": "f5",
      "src": "s16",
      "quote": "원고가 1974.12.19 소외 김용국 및 소외 김장수로부터 각 매수하여 같은달 각 원고소유 명의의 등기까지 마친 농지세의 과세대상이 되는 토지이었는데 1980.12.12 시행된 이리시 제2토지구획정리사업으로 인하여 1983.10.25 이 사건 토지인 이리시 신동 765의 1 대 624평방미터로 제자리 환지처분된 사실, 원고가 같은 해 12.27 이 사건 토지를 소외 이향석에게 양도하고 같은달 29 위 소외인 명의의 등기가 마쳐진 사실, 원고는 위 환지전 토지들을 매수한 이래 채소등을 경작하는등 자경하여 오다가 1980.12.12 이리시 제2토지구획정리사업이 시행된 이후에도 1983.6.경까지는 위 토지들에 대하여 공사가 시행되지 아니하였으므로 계속하여 이를 자경하였던 사실",
-     "prop": "{ tiller := .owner, start := 19741219, stop := 19830600 } ∈ w.spells",
-     "note": "1974.12.19 매수한 이래 1983.6.경까지 원고가 자경. 거주지는 인정되지 않아 home은 기본값(.unknown)."
+     "prop": "∃ s, s ∈ w.spells ∧ (s.tiller = .owner ∨ s.tiller = .hired) ∧ s.start = 19741219 ∧ s.stop = 19830600",
+     "note": "1974.12.19 매수한 이래 1983.6.경까지 원고가 \"자경\"했다는 인정이다. 이 법원은 자경에 손수 경작하는 경우와 다른 사람을 고용하는 경우가 모두 든다고 한 뒤 원심이 그 견해를 따른 것으로 보인다고 했으므로(s14, s17), 어느 쪽인지는 정하지 않고 두 경우를 모두 열어 두었다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "채소등을 경작하는등 자경하여 오다가",
+     "prop": "w.ownAccount",
+     "disputed": true,
+     "note": "고용 경작이었다면 원고의 책임과 계산 아래였다는 데에만 쓴다. 판결문의 \"자경\"은 그런 뜻이다(s14)."
+    }
+   ],
    "goal": "Exempt w",
    "doctrines_used": [
+    "hired_labor",
     "farm_taxable"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, not_excluded_of_before_1990 w hf.f1 ⟨_, hf.f3, by decide⟩⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f5 ⟨trivial, ?_⟩ (by decide), ?_, Or.inl ⟨⟨_, hf.f5⟩, Or.inl (by simp [hf.f1])⟩⟩\n· simp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]\n· exact Or.inr (Or.inr (Or.inr ⟨hf.f1, by simp [VersionOn, hf.f2], 19831025, 19831227, hf.f4, hf.f3, by decide, by decide⟩))",
-   "model": "basis := .pit5d\ndecreeBefore := some 11519\ntransferDate := some 19831227\nreplotDate := some 19831025\nspells := [{ tiller := .owner, start := 19741219, stop := 19830600 }]",
-   "same_case_doctrine": [],
-   "note": "검토: 목표를 Exempt w(본문 요건 + 제외 사유 없음)로 올렸다. 1983년 양도분에는 시행령의 제외 사유가 아직 없다(not_excluded_of_before_1990). 농지세 과세대상은 경작 사실에서 법리 farm_taxable로 끌어냈다(판결문도 \"농지세의 과세대상이 되는 토지이었는데\"라고 인정)."
+   "proof": "obtain ⟨s, hm, ht, h1, h2⟩ := hf.f5\nrefine ⟨?_, not_excluded_of_before_1990 w hf.f1 ⟨_, hf.f3, by decide⟩⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w s hm ⟨?_, ?_⟩ (by rw [Spell.months, h1, h2]; decide), ?_, Or.inl ⟨⟨s, hm⟩, Or.inl (by simp [hf.f1])⟩⟩\n· rcases ht with ht | ht <;> rw [ht]\n  · trivial\n  · exact ⟨Or.inl hf.f1, ha.a1⟩\n· simp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]\n· exact Or.inr (Or.inr (Or.inr ⟨hf.f1, by simp [VersionOn, hf.f2], 19831025, 19831227, hf.f4, hf.f3, by decide, by decide⟩))",
+   "model": "basis := .pit5d\ndecreeBefore := some 11519\ntransferDate := some 19831227\nreplotDate := some 19831025\nspells := [{ tiller := .owner, start := 19741219, stop := 19830600 }]\nownAccount := True",
+   "same_case_doctrine": [
+    "hired_labor"
+   ],
+   "note": "검토: 목표를 Exempt w(본문 요건 + 제외 사유 없음)로 올렸다. 1983년 양도분에는 시행령의 제외 사유가 아직 없다(not_excluded_of_before_1990). 농지세 과세대상은 경작 사실에서 법리 farm_taxable로 끌어냈다(판결문도 \"농지세의 과세대상이 되는 토지이었는데\"라고 인정).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

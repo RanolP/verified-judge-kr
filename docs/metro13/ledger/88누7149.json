@@ -204,13 +204,37 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "line_change_takeover"
+   ],
    "status": "proved",
    "note": "다툰 제외 사유(승계취득·업종변경)에 해당하지 않는다는 부분만 증명했다. 공장의 신설·증설에 해당한다는 본문 요건은 판결문에 적극적으로 말한 구절이 없어 증명하지 않았다.",
    "model": "basis := .factory\nacqDate := some 19820308\nfactoryOrigin := some .part",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "line_change_takeover"
+   ],
    "goal": "¬ FactoryExclusion w",
-   "proof": "rintro ((h | h) | ⟨_, h | h | h⟩) <;> simp [hf.f6] at h"
+   "proof": "rintro ((h | h) | ⟨_, h | h | h⟩) <;> simp [hf.f6] at h",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유(s13, s17)와 결론 문장(s19)은 이 취득이 승계취득·업종변경이라는 \"중과세대상 제외례\"에 해당하는지뿐이고, 해당하지 않는다고 했다.",
+    "basis_law": [
+     {
+      "law": "구 지방세법 시행령",
+      "article": "제84조의2 제2항",
+      "quote": "공장의 신설 또는 증설이라 함은 다음 각호의 1에 해당하는 것을 제외하고 새로이 공장을 신설 또는 증설하는 것을 말한다",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "10663"
+     },
+     {
+      "law": "구 지방세법 시행규칙",
+      "article": "제47조 제7호·제8호",
+      "quote": "생산설비(기계설비 및 동력장치 등을 포함한다)등 모두를 포괄적으로 양수받는 것을 말한다",
+      "file": "kr/지방세법/시행규칙.md",
+      "promulgation": "369"
+     }
+    ]
+   }
   }
  ]
 }

@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "원고법인이 그 사업에 사용하기 위하여 취득한 것이라고 볼 수 없으므로" -/
-  a1 : ¬ w.ownUse
+  a1 : ¬ OwnUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AfterScope w := by

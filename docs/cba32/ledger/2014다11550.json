@@ -126,7 +126,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "base_day"
+    "base_day_notice"
    ],
    "court_conclusion": "individualTalks",
    "conclusion": {
@@ -139,8 +139,11 @@
    "model": "unions := some 2\nnoticeEndOn := some 20120312\nobjected := some false\nconsentOn := some 20120323",
    "note": "파기환송이나 개별교섭 동의가 유효하다는 결론은 대법원이 직접 냈다. 원심은 공고일(2012. 3. 5.)을 기산일로 보아 반대로 판단했다.",
    "same_case_doctrine": [
-    "base_day"
-   ]
+    "base_day_notice"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

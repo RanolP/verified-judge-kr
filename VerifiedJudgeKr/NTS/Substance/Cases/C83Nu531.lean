@@ -29,13 +29,13 @@ structure Findings (w : World) : Prop where
   f1 : .holder ∈ w.titled
   /-- [s9] 원문: "353,040,000원에 처분한 것" -/
   f2 : .behind ∈ w.disposed
-  /-- [s9] 원문: "위 삼풍건설주식회사에게 353,040,000원에 처분한 것" -/
-  f3 : .behind ∈ w.received
+  /-- [s9] 원문: "담보방법으로 경유할 소유권 이전등기를 원고등 3인 명의로 신탁하여 경유했다가" -/
+  f3 : w.nameAgreement = true
   /-- [s10] 원문: "원고에게 양도소득세 등을 부과한 피고의 과세처분" -/
   f4 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f1, .truster hf.f3 hf.f2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +44,8 @@ def model : World :=
   { World.base with
     titled := [.holder],
     disposed := [.behind],
-    received := [.behind],
-    taxed := some .holder }
+    taxed := some .holder,
+    nameAgreement := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

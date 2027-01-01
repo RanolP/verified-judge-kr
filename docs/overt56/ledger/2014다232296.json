@@ -205,17 +205,26 @@
      "prop": "w.absence = some .occupationalInjury"
     }
    ],
-   "doctrines_used": [
-    "injury_any_length"
-   ],
+   "doctrines_used": [],
    "model": "absence := some .occupationalInjury",
    "goal": "Counted w .attended",
    "proof": "exact .injury hf.f1",
-   "note": "다툼은 휴업이 1년 전체에 걸쳐도 출근으로 보는지다. 이 판결이 스스로 세운 법리로 증명한다.",
+   "note": "다툼은 휴업이 1년 전체에 걸쳐도 출근으로 보는지다. 규칙은 길이를 한정하지 않는 조문 문언 그대로이고, 길이를 묻지 않는다는 이 판결의 설명(s13·s14)도 같은 결론이다.",
    "status": "proved",
-   "same_case_doctrine": [
-    "injury_any_length"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "근로기준법",
+      "article": "제60조 제6항 제1호",
+      "quote": "다음 각 호의 어느 하나에 해당하는 기간은 출근한 것으로 본다.\n\n  1\\. 근로자가 업무상의 부상 또는 질병으로 휴업한 기간",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "9699",
+      "note": "휴업한 기간의 길이를 한정하지 않는다. 사건의 기간(2008~2010년) 전부터 문언이 같다(법률 제8372호)."
+     }
+    ]
+   }
   },
   {
    "id": "2014다232296-2",

@@ -21,17 +21,19 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s12] 원문: "원심의 판단은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: security_liquidation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여" -/
+  /-- [s9] 원문: "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여, 그 대금중 위 대위변제 금액을 제외한 잔액 16,480,000원을 원고의 채권 6,200,000원과 위 정일용의 채권 25,350,000원에 안분비례하여 원고가 그중 3,238,542원을 차지하였다" -/
   f1 : w.form = some .securityLiquidation
   /-- [s9] 원문: "담보의 목적으로 위 가등기에 기한 본등기를 경료받기로 한 사실" -/
   f2 : w.form = some .securityLiquidation
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

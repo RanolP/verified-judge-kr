@@ -21,11 +21,13 @@ namespace I1
 
 법원의 결론: 과세할 수 없다
 [s10] 원문: "해당하지 아니한다는 취지로 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: loan_not_service
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "특수관계에 있지 아니한 소외인은 2007. 5. 14.경부터 2010. 6. 30.경까지 원고 1에게 합계 18,754,000,000원을" -/
+  /-- [s16] 원문: "특수관계에 있지 아니한 소외인은 2007. 5. 14.경부터 2010. 6. 30.경까지 원고 1에게 합계 18,754,000,000원을, 2007. 11. 7. 원고 2에게 500,000,000원을 무상으로 대여한 사실" -/
   f1 : w.deal = .moneyLoan
 
 theorem holding (w : World) (hf : Findings w) : ¬ Holds w .useOfService := by
@@ -53,6 +55,8 @@ namespace I2
 
 법원의 결론: 과세할 수 없다
 [s17] 원문: "법 제2조 제3항 등에 의하여 증여세를 부과할 수 없고"
+
+이 판결이 스스로 세운 법리로 증명함: limit_loan, loan_not_service
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -62,12 +66,10 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "법 제2조 제3항, 제41조의4 제1항 제1호, 제42조 제1항 제2호 등을 적용하여" -/
   f4 : w.grounds = [.comprehensive, .loan, .useOfService]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
   a1 : ¬ w.lenderRelated
-  /-- [s16] 원문: "특수관계에 있지 아니한 소외인" -/
-  a2 : ¬ w.relatedToCounterparty
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
   refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)
@@ -86,7 +88,7 @@ def model : World :=
     deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

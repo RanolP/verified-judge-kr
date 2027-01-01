@@ -167,7 +167,7 @@
    "status": "proved",
    "goal": "StandingOk w",
    "proof": "exact Or.inl hf.f1",
-   "note": "피고는 참석권을 침해받은 주주만 소를 낼 수 있다고 다투었다. 규칙은 주주이면 된다고 하고, 원고가 주주라는 것은 원심이 인정하고 s11이 수긍한 사실이다.",
+   "note": "피고는 참석권을 침해받은 주주만 소를 낼 수 있다고 다투었다. 규칙은 주주이면 된다고 하고, 원고가 주주라는 것은 원심이 인정하고 s11이 수긍한 사실이다. (검토) 다툰 것은 참석권을 침해받지 않은 주주도 소를 낼 수 있는지이고, 그 답은 조문의 \"주주\"를 풀이한 이 판결의 법리(s16)다. 조문만의 근거로 세지 않는다.",
    "findings": [
     {
      "name": "f1",
@@ -176,10 +176,26 @@
      "prop": "w.plaintiff = some .shareholder"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "any_shareholder_sues"
+   ],
    "model": "plaintiff := some .shareholder",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "any_shareholder_sues"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 참석권을 침해받지 않은 주주도 취소의 소를 낼 수 있는지(제소자격)뿐이고 결론 문장이 그것이다(s16)",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제376조 제1항",
+      "quote": "주주ㆍ이사 또는 감사는 결의의 날로부터 2월내에 결의취소의 소를 제기할 수 있다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "6086"
+     }
+    ]
+   }
   },
   {
    "id": "2001다45584-3",

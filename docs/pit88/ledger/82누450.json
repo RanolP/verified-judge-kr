@@ -169,37 +169,41 @@
      "name": "f2",
      "src": "s9",
      "quote": "원고등 6인의 매수인으로서의 권리의무를 양도하되",
-     "prop": "w.asset = some .buyerPosition"
+     "prop": "w.asset = some .buyerPosition",
+     "note": "당시까지 등기를 넘겨받지 않았다. 등기는 나중에 양수인이 은행에서 바로 넘겨받았다"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "매매대금 290,000,000원",
+     "prop": "w.priceDue = some 290000000"
     },
     {
      "name": "f4",
      "src": "s9",
-     "quote": "매수인으로서의 권리의무를 양도하되",
-     "prop": "w.form = some .sale"
+     "quote": "합계 금 67,873,876원만을 매도인인 주식회사 서울신탁은행에서 지급한 상태",
+     "prop": "w.pricePaid = some 67873876"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s23",
-     "quote": "23.4퍼센트에 해당하는 금 67,873,876원만 지급",
-     "prop": "¬ w.paidNearlyAll"
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "buyer_position"
+    "buyer_position",
+    "paid_part"
    ],
-   "model": "date := some 19770812\nasset := some .buyerPosition\nform := some .sale",
+   "model": "date := some 19770812\nasset := some .buyerPosition\npriceDue := some 290000000\npricePaid := some 67873876",
    "conclusion": {
     "src": "s19",
     "quote": "본건 과세처분을 위법하다고 단정한 원심판결의 조치는 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]",
+   "proof": "intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1\nrcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩\n· exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩\n· simp [hf.f1] at hd; rcases h2 with h2 | ⟨_, h2⟩ <;> omega",
    "same_case_doctrine": [
     "buyer_position"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

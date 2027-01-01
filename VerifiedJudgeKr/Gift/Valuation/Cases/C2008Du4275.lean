@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "부관훼리가 상증법 시행규칙 제17조의3 제1항 각 호의 어느 하나에 해당한다고 볼 증거도 없으므로" -/
-  a1 : ¬ w.atypicalYears
+  a1 : ¬ AtypicalGround w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ProfitBasisRight w := by
   exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, by rw [hf.f3]; decide, hf.f4, hf.f6, ha.a1⟩
@@ -59,7 +59,8 @@ def model : World :=
     profitBasis := some .pastThreeYears }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨by constructor <;> simp [model, World.base], ⟨?_⟩⟩
+  simp [AtypicalGround, model, World.base]
 
 #assert_no_extra_axioms consistent
 

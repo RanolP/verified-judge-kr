@@ -141,6 +141,12 @@
      "src": "s9",
      "quote": "수회에 걸친 경찰의 요청에도 불구하고 음주측정기의 작동에 필요한 정도의 숨을 불어 넣지 아니하였고",
      "prop": "w.request = some .breathalyzer ∧ w.response = some .insufficient"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "수회에 걸친 경찰의 요청에도 불구하고 음주측정기의 작동에 필요한 정도의 숨을 불어 넣지 아니하였고",
+     "prop": "w.repeated = true"
     }
    ],
    "assessments": [
@@ -148,13 +154,13 @@
      "name": "a1",
      "src": "s9",
      "quote": "피고인이 술에 취한 상태에 있었다고 인정할 만한 상당한 이유가 있었음에도",
-     "prop": "w.suspicion"
+     "prop": "Suspicion w"
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "당시 피고인이 심장질환으로 음주측정기가 작동하지 못할 정도로 약한 숨만 불어 넣을 수밖에 없었다거나 음주측정기에 이상이 있었다고 볼 아무런 자료도 없는 사실",
-     "prop": "¬ w.unableToBlow"
+     "prop": "¬ UnableToBlow w"
     }
    ],
    "doctrines_used": [
@@ -167,10 +173,11 @@
    "unproved_reason": "Refusal w에는 Driver w(차종·조작·장소)와 RequestGround w가 필요한데, 판결문에 피고인이 어떤 차를 어디서 운전했는지 인정한 구절이 없다. 행위일·구법 표기가 없고 벌칙이 제107조의2여서 1995. 7. 1. 이후의 측정 사유(SuspicionGround)도 끌어낼 수 없고, 교통안전상 필요(safetyNeed)를 말하는 구절도 없다. 벌칙 조문의 주체(RefusalSubject)와 측정 불응(NotComplied)만 부분 증명했다.",
    "partial": {
     "goal": "RefusalSubject w ∧ NotComplied w",
-    "proof": "refine ⟨Or.inr ⟨?_, ha.a1⟩, Or.inl ⟨hf.f4.1, Or.inr ⟨hf.f4.2, ha.a2⟩⟩⟩\nsimp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3]"
+    "proof": "refine ⟨Or.inr ⟨?_, ha.a1⟩, Or.inl ⟨hf.f4.1, Or.inr ⟨hf.f4.2, hf.f5, ha.a2⟩⟩⟩\nsimp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3]"
    },
-   "model": "penalty := some .art107_2\nrequest := some .breathalyzer\nresponse := some .insufficient\nsuspicion := True",
-   "same_case_doctrine": []
+   "model": "penalty := some .art107_2\nrequest := some .breathalyzer\nresponse := some .insufficient\nsuspicion := True\nrepeated := true",
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

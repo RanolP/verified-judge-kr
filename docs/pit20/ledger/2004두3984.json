@@ -136,8 +136,8 @@
     },
     {
      "name": "f2",
-     "src": "s10",
-     "quote": "근로계약의 효과로 발생하는 채무",
+     "src": "s14",
+     "quote": "근로계약의 효과로 지급되는 퇴직금",
      "prop": "w.origin = some .contract"
     },
     {
@@ -166,7 +166,11 @@
    "same_case_doctrine": [
     "money_delay",
     "property_claim"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "결론 문장(s14)이 바로 위약·해약으로 받는 손해배상으로서 기타소득에 해당한다는 것이다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

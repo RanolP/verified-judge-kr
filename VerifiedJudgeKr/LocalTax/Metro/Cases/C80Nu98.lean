@@ -38,7 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.lawBefore = none
   /-- [s14] 원문: "토지상에 아파트를 건설하여 완공과 동시에 입주자들에게 양도하기 위한 부동산 취득에 관한 등기" -/
-  f6 : w.builtToSell = some true
+  f6 : w.usePurpose = some .buildAndSell
 
 theorem holding (w : World) (hf : Findings w) : Removed w := by
   exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨9274, hf.f3, by decide⟩, hf.f6⟩)
@@ -49,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : Removed w := by
 def model : World :=
   { World.base with
     decreeAsOf := some 9274
-    builtToSell := some true }
+    usePurpose := some .buildAndSell }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

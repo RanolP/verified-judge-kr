@@ -24,6 +24,8 @@ inductive Party
   | consignee
   /-- X가 다른 자의 명의를 빌려 거래했거나 명의만 다른 자의 것이다. -/
   | underOtherName
+  /-- X가 스스로 거래(매도·납품)했고 그 거래의 명의만 다른 자의 것을 빌렸다. 누가 거래했는지가 사실로 인정된 경우다. -/
+  | borrowedName
   /-- X와 따로 적힌 다른 사람·법인. -/
   | another
   /-- 신탁재산을 처분한 수탁자(X가 아니다). -/
@@ -32,6 +34,13 @@ inductive Party
   | organization
   /-- X와 공유하는 자(그의 지분). -/
   | coOwner
+  deriving Repr, DecidableEq
+
+/-- 단체의 종류(사실). -/
+inductive OrgKind
+  /-- 구 주택건설촉진법에 따라 설립된 재건축조합. -/
+  | rebuildUnion
+  | other
   deriving Repr, DecidableEq
 
 structure World where
@@ -50,7 +59,10 @@ structure World where
   /-- 한 과세기간 안의 부동산 취득 횟수와 판매 횟수. -/
   acquisitionsInPeriod : Option Nat
   salesInPeriod : Option Nat
+  /-- X가 공급받는 자에게서 부가가치세를 거래징수했는지. -/
+  collected : Option Bool
   -- 단체의 사실
+  orgKind : Option OrgKind
   /-- 단체가 주무관청의 허가를 받아 설립되었다. -/
   orgPermitted : Bool
   /-- 단체가 주무관청의 인가를 받아 설립되었거나 법령에 따라 주무관청에 등록했다. -/
@@ -92,6 +104,8 @@ def World.base : World where
   realEstate := false
   acquisitionsInPeriod := none
   salesInPeriod := none
+  collected := none
+  orgKind := none
   orgPermitted := false
   orgAuthorizedOrRegistered := false
   orgEstablished := none
@@ -119,13 +133,17 @@ opaque Undetermined (amendment : String) (w : World) : Prop
 def AuthorizedRuleApplies (w : World) : Prop :=
   (∃ y, w.supplyYear = some y ∧ 1994 ≤ y) ∨ ∃ d, w.orgEstablished = some d ∧ 19940101 ≤ d
 
+/-- 법인격이 없는 사단이다: 법원이 그렇게 평가했거나, [법리 rebuild_union] 주택건설촉진법에 따라 설립된 재건축조합은 민법상의 비법인사단에
+해당한다(2003다4969, 2000다10246). -/
+def Unincorporated (w : World) : Prop := w.unincorporated ∨ w.orgKind = some .rebuildUnion
+
 /-- 법인으로 보는 미등기 단체.
 허가: 국세기본법 시행령 제8조 제1호(~1993), 1994. 1. 1.부터 같은 호(대통령령 제14076호), 1995. 1. 1.부터
-법 제13조 제1항 제1호(법률 제4810호). 인가·등록: 1994. 1. 1. 이후.
+국세기본법 제13조 제1항 제1호(법률 제4810호). 인가·등록: 1994. 1. 1. 이후.
 2008년부터의 "수익을 구성원에게 분배하지 아니하는 것" 요건(법률 제8830호)과 제13조 제1항 제2호(재단),
 제2항(신청·승인)은 옮기지 않았다. -/
 def DeemedCorporation (w : World) : Prop :=
-  w.unincorporated ∧
+  Unincorporated w ∧
     (w.orgPermitted = true ∨ (w.orgAuthorizedOrRegistered = true ∧ AuthorizedRuleApplies w))
 
 /-- 단체가 구성원과 별개의 납세 주체다(구 부가가치세법 제2조 제2항). -/
@@ -134,7 +152,7 @@ def SeparateEntity (w : World) : Prop := DeemedCorporation w ∨ w.separateGroup
 /-! ## 누구의 공급인가 -/
 
 /-- X가 그 공급을 한 자로 세법상 취급되는가. 열거한 길 밖에는 X의 공급이 아니다.
-[법리] 2012두22485: 납세의무자는 손익의 귀속이 아니라 거래행위를 기준으로 정하므로, 수탁자의 처분은
+[법리 trust_supplier] 2012두22485: 납세의무자는 손익의 귀속이 아니라 거래행위를 기준으로 정하므로, 수탁자의 처분은
 조문이 따로 정하지 않는 한 위탁자·수익자의 공급이 아니다. -/
 inductive Supplies (w : World) : Prop
   /-- 구 제2조 제1항: 공급하는 자. -/
@@ -143,6 +161,9 @@ inductive Supplies (w : World) : Prop
   | consigned : w.supplier = some .consignee → Supplies w
   /-- 국세기본법 제14조 제1항: 명의가 아니라 사실상 귀속되는 자. -/
   | substance : w.supplier = some .underOtherName → w.substantivelyOwn → Supplies w
+  /-- 국세기본법 제14조 제1항: 거래의 귀속이 명의일 뿐이고 사실상 귀속되는 자가 따로 있으면 그를 납세의무자로 한다. X가 스스로 거래하면서
+  명의만 빌렸으면 그 거래가 사실상 귀속되는 자는 X다. -/
+  | borrowed : w.supplier = some .borrowedName → Supplies w
   /-- 같은 법인격이면 X의 공급이다. -/
   | identity : w.supplier = some .another → w.samePerson → Supplies w
   /-- 단체가 별개의 주체가 아니면 구성원의 공동사업이다. -/
@@ -173,7 +194,7 @@ def DeemedRealEstateDealer (w : World) : Prop :=
 inductive InBusiness (w : World) : Prop
   /-- [법리] 84누629 등: 사업형태를 갖추고 계속적·반복적인 의사로 공급. -/
   | form : w.bizForm → w.continuingIntent → InBusiness w
-  /-- [법리] 86누622: 당해 공급 자체를 사업으로 하는 자. -/
+  /-- 부가가치세법 제2조 제1항, [법리 self_supply] 86누622·88누11339: 당해 공급 자체를 사업으로 하는 자. -/
   | sameLine : w.runsSameLine = true → InBusiness w
   /-- [법리] 86누622·88누11339: 자기 사업의 범위 안에서 관련·부수하여 공급하는 자. -/
   | incidental : w.runsBusiness = true → w.incidental → InBusiness w
@@ -185,6 +206,10 @@ def JointForCoOwner (w : World) : Prop := w.supplier = some .coOwner ∧ w.coOwn
 
 /-- X가 그 공급의 부가가치세를 납부할 의무가 있다. -/
 def Liable (w : World) : Prop := (Supplies w ∧ InBusiness w) ∨ JointForCoOwner w
+
+/-- [법리 collection_irrelevant] 사업자는 공급을 받는 자에게서 실제로 거래징수를 했는지에 관계없이 납세의무를 부담한다(2006두13855, 90누6958 s8).
+거래징수를 했든 못 했든 납부할 의무가 있다는 꼴로 말한다. -/
+def LiableRegardless (w : World) : Prop := ∀ b, Liable { w with collected := b }
 
 /-! ## 보조 정리 -/
 

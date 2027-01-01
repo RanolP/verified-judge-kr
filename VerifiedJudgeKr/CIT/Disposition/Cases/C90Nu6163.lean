@@ -23,15 +23,18 @@ namespace I1
 [s9] 원문: "이를 바로 귀속불분명의 경우라 하여 원고에 대한 상여로 인정할 수는 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고에 대한 상여로 인정할 수는" -/
   f1 : w.disposed = some .bonus
-  /-- [s9] 원문: "그 귀속자는 위 금강개발임이 명백히 드러나고 있어" -/
-  f2 : w.attributee = some .outsider
 
-theorem holding (w : World) (hf : Findings w) : DeemingBarred w := by
-  exact ⟨hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "그 귀속자는 위 금강개발임이 명백히 드러나고 있어" -/
+  a1 : w.attributee = some .outsider
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Upheld w := by
+  exact fun h => h.2 (Or.inl ⟨hf.f1, Or.inl ha.a1⟩)
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +44,8 @@ def model : World :=
     disposed := some .bonus
     attributee := some .outsider }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

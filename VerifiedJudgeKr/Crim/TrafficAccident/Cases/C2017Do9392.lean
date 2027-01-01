@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s16] 원문: "교통사고처리 특례법 제3조 제2항 단서 제1호가 정한 ‘도로교통법 제5조에 따른 통행금지를 내용으로 하는 안전표지가 표시하는 지시를 위반하여 운전한 경우’에 해당한다"
+
+이 판결이 스스로 세운 법리로 증명함: roundabout_sign
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -32,19 +34,14 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "교통사고처리 특례법 제3조 제2항 단서 제1호가 정한 ‘도로교통법 제5조에 따른 통행금지를 내용으로 하는 안전표지가 표시하는 지시를 위반하여 운전한 경우’" -/
   f3 : w.raised = some [.clause .sign]
   /-- [s16] 원문: "피고인이 회전교차로에 설치된 회전교차로 표지 및 유도표시에 표시된 화살표의 방향과 반대로 진행한 것" -/
-  f4 : SignKind.direction ∈ w.disobeyedSigns
+  f4 : SignKind.roundabout ∈ w.disobeyedSigns
   /-- [s9] 원문: "피고인이 운전한 차량이 사고 당시" -/
   f5 : w.accusedDrove = true
   /-- [s9] 원문: "피고인이 운전한 차량이 사고 당시 자동차종합보험에 가입되어 있었다는 이유로" -/
   f6 : ({ kind := .comprehensive } : Policy) ∈ w.policies
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "화살표 방향과 반대로 진행하지 말 것을 지시하는 내용의 안전표지로 봄이 상당하다" -/
-  a1 : w.prohibitive .direction
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AnyClauseAct w := by
-  exact ⟨.sign, .direction, hf.f4, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : AnyClauseAct w := by
+  exact ⟨.sign, .roundabout, hf.f4, trivial⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,12 +50,11 @@ def model : World :=
   { World.base with
     accidentDate := some 20160514
     raised := some [.clause .sign]
-    disobeyedSigns := [.direction]
-    policies := [{ kind := .comprehensive }]
-    prohibitive := fun _ => True }
+    disobeyedSigns := [.roundabout]
+    policies := [{ kind := .comprehensive }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -107,14 +107,26 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "이 사건 토지 등에 신축한 상가건물의 분양수익",
+     "quote": "이 사건 토지의 매매대금 121억 원을 이 사건 토지 등에 신축한 상가건물의 분양수익에 대한 손금으로 계상하였으나",
      "prop": "w.goodsPurchase = true"
     },
     {
      "name": "f2",
+     "src": "s10",
+     "quote": "잔금 102억 5,000만 원 중 102억 원만을 지급하고 나머지 5,000만 원을 지급하지 아니한 사실",
+     "prop": "w.unpaidPrice = true"
+    },
+    {
+     "name": "f3",
      "src": "s13",
-     "quote": "원고가 매입채무로 부담하는 것",
-     "prop": "w.owes = some true"
+     "quote": "이 사건 분양수익이 익금에 산입된 2002 사업연도",
+     "prop": "w.revenueYear = some 2002"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고는 2002 사업연도 법인세를 신고하면서 이 사건 토지의 매매대금 121억 원을",
+     "prop": "w.claimYear = some 2002"
     }
    ],
    "assessments": [],
@@ -126,12 +138,16 @@
    "doctrines_used": [
     "goods_payable"
    ],
-   "goal": "Deductible w",
-   "proof": "exact .goodsPayable hf.f1 hf.f2\n",
-   "model": "goodsPurchase := true\nowes := some true",
+   "goal": "w.specialCircumstance ≠ some true → Deductible w",
+   "proof": "intro hs\nexact .goodsPayable 2002 hf.f1 hf.f2 hf.f3 hf.f4 hs\n",
+   "model": "goodsPurchase := true\nunpaidPrice := true\nrevenueYear := some 2002\nclaimYear := some 2002",
    "same_case_doctrine": [
     "goods_payable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법리(s9)가 남긴 특별한 사정은 주장도 판단도 없다. 법원은 미지급 잔금이 2002 사업연도의 손금이라고만 했다(s13)."
+   }
   },
   {
    "id": "2010두17847-2",

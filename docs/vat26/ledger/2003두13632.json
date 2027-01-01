@@ -154,7 +154,8 @@
      "prop": "w.activity = .lotteryIssueAgency",
      "src": "s9",
      "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는",
-     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10)."
+     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10).",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -167,7 +168,11 @@
    "proof": "simp [CoreFinance, ha.a1]",
    "same_case_doctrine": [
     "housingLotteryFinance"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 판단 가운데 이 쟁점은 면세대상인 금융용역에 포함되는지이고 목표도 그것이다(복권의 공급은 -3)"
+   }
   },
   {
    "id": "2003두13632-3",
@@ -186,7 +191,8 @@
      "prop": "w.activity = .lotteryIssueAgency",
      "src": "s9",
      "quote": "주택은행장은 단지 건교부장관의 위탁을 받아 주택복권의 발행업무를 대행하고 그에 따른 수수료를 받는",
-     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10)."
+     "note": "스스로 발행 주체인지 발행 대행인지는 다툼이 된 법률관계의 평가다(원심 s9, 수긍 s10).",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
@@ -194,7 +200,20 @@
    "status": "proved",
    "goal": "¬ LotterySupply w",
    "proof": "simp [LotterySupply, ha.a1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 판단 가운데 이 쟁점은 제8호의 복권의 공급에 해당하는지이고 목표도 그것이다(금융용역은 -2)",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제1항 제8호",
+      "quote": "증지ㆍ복권과 공중전화",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5585"
+     }
+    ]
+   }
   }
  ]
 }

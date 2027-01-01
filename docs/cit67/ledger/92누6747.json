@@ -113,18 +113,28 @@
      "src": "s11",
      "quote": "이 사건 부외수입 중 위 시기까지 발생한 수입금이 회사채무변제에 사용된 것",
      "prop": "w.fundUse = some .companyDebt",
-     "note": "1984. 7.경까지 발생한 수입에 한정한다(s11). 1984. 8. 이후 수입(1984·1985 사업연도분)은 채무 변제 사용 인정이 파기되었다(s12~s15, 쟁점 2)."
+     "note": "1984. 7.경까지 발생한 수입에 한정한다(s11). 그 뒤 수입은 채무 변제 사용 인정이 파기되었다(s12~s15, 쟁점 2)."
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "소외 1에 대한 상여로 소득처분하는 한편",
+     "prop": "w.disposed = some .bonus"
     }
    ],
    "assessments": [],
-   "goal": "CompanyUse w",
+   "goal": "¬ Upheld w",
    "doctrines_used": [
-    "company_use"
+    "third_party_attribution"
    ],
    "status": "proved",
-   "proof": "simp [CompanyUse, hf.f1]",
-   "model": "fundUse := some .companyDebt",
-   "same_case_doctrine": []
+   "proof": "exact fun h => h.2 (Or.inl ⟨hf.f2, Or.inr hf.f1⟩)",
+   "model": "fundUse := some .companyDebt\ndisposed := some .bonus",
+   "same_case_doctrine": [],
+   "note": "회사채무 변제에 쓴 돈은 채권자에게 귀속이 밝혀진 것이라 귀속불분명 단서의 대표자 상여가 설 수 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "92누6747-2",

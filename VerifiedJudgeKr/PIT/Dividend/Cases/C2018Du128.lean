@@ -27,7 +27,7 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s29] 원문: "홍콩법인의 실질적인 1인 주주였다" -/
+  /-- [s29] 원문: "원고는 홍콩법인의 모든 주식을 자기 또는 타인 명의로 실제 소유하여" -/
   f1 : w.holder = true
   /-- [s13] 원문: "홍콩에 설립된 Gundo Hong Kong Limited와 Gundo International Limited" -/
   f2 : w.payer = some .foreignCorp
@@ -37,8 +37,9 @@ structure Assessments (w : World) : Prop where
   /-- [s24] 원문: "위 돈은 원고에게 실질적으로 귀속되었다고 보는 것이 타당하다" -/
   a1 : w.attributed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dividend w := by
-  exact ⟨Or.inr hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.attributionSpecial ≠ some true → Dividend w := by
+  intro h
+  exact ⟨Or.inr hf.f2, Or.inr ⟨hf.f1, ha.a1, h⟩⟩
 
 #assert_no_extra_axioms holding
 

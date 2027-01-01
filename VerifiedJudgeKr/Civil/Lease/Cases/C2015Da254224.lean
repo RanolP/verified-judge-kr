@@ -20,10 +20,12 @@ namespace I1
 ## 쟁점 2015다254224-1 — 검증용(사후 검증)
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
-[s14] 원문: "주택임대차의 대항력을 취득하였고"
+[s14] 원문: "외국국적동포인 원고는 이 사건 아파트를 인도받아 점유하고 국내거소로 신고함으로써 주택임대차의 대항력을 취득하였고, 이후 소외 4가 이 사건 아파트의 소유권을 양수하여 임대인의 지위를 승계함으로써 피고의 임대인으로서의 지위나 보증금반환채무는 소멸하였다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: substitute_report, transferor_released
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 아파트에 관하여 임대차기간 2009. 3. 23.부터 2011. 3. 22.까지, 임대차보증금 6억 원으로 정하여 임대차계약을 체결하고" -/
   f1 : w.leased = true
@@ -33,18 +35,20 @@ structure Findings (w : World) : Prop where
   f3 : w.lessor = .owner
   /-- [s12] 원문: "임대차보증금을 7억 원으로 증액하기로 하여 임대차계약을 갱신하고" -/
   f4 : w.deposit = some 700000000
-  /-- [s11] 원문: "이 사건 아파트를 인도받아 점유하는 한편" -/
-  f5 : ∃ x : Nat, w.delivered = some x
+  /-- [s11] 원문: "그 무렵 소외 3에게 위 임대차보증금을 지급하면서 이 사건 아파트를 인도받아 점유하는 한편 2009. 3. 10. 이 사건 아파트를 국내거소로 신고하였다" -/
+  f5 : ∃ x : Nat, w.delivered = some x ∧ x < 20130410
   /-- [s13] 원문: "‘2013. 3. 7. 매매’를 원인으로 한 소외 4 명의의 소유권이전등기가 마쳐졌고" -/
   f6 : w.rival = .transferee
   /-- [s13] 원문: "2013. 4. 10. 이 사건 아파트에 관하여 ‘2013. 3. 7. 매매’를 원인으로 한 소외 4 명의의 소유권이전등기가 마쳐졌고" -/
   f7 : w.rivalDate = some 20130410
   /-- [s11] 원문: "2009. 3. 10. 이 사건 아파트를 국내거소로 신고하였다" -/
   f8 : w.altReport = some 20090310
+  /-- [s13] 원문: "‘2013. 3. 7. 매매’를 원인으로 한 소외 4 명의의 소유권이전등기가 마쳐졌고" -/
+  f9 : w.acquired = some .sale
 
-theorem holding (w : World) (hf : Findings w) : AltPerfected w := by
-  obtain ⟨x, hx⟩ := hf.f5
-  exact ⟨x, 20090310, hx, hf.f8, by decide⟩
+theorem holding (w : World) (hf : Findings w) : AltSucceeds w := by
+  obtain ⟨x, hx, hxr⟩ := hf.f5
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, ⟨.sale, hf.f9, by decide⟩, by simp [hf.f9], 20130410, x, 20090310, hf.f7, hx, hf.f8, by decide, hxr, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +58,11 @@ def model : World :=
     deposit := some 700000000
     delivered := some 20090306
     altReport := some 20090310
-    rivalDate := some 20130410 }
+    rivalDate := some 20130410
+    acquired := some .sale }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

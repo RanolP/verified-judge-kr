@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s10] 원문: "원고명의의 소유권이전등기에 관하여 증여로 의제하여 증여세를 부과한 피고의 처분을 적법하다고 한 원심판단은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: simple_trust_after_1982
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -58,7 +60,7 @@ def model : World :=
     regDate := some 19831231
     asset := .land
     record := .landRegistry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, ⟨19831231, rfl, Or.inl rfl⟩, rfl, rfl⟩, ⟨trivial⟩⟩

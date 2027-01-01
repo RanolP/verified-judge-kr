@@ -105,6 +105,12 @@
      "quote": "위 농협의 대표자인 피고인",
      "prop": "w.role = some .corpRep",
      "note": "농업협동조합은 법인이고, 법원은 고소인들이 그 조합에 고용되었다고 보았다(사업주는 조합)."
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.repExcluded = none"
     }
    ],
    "assessments": [
@@ -112,7 +118,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "실질적으로 위 조합에 고용되어 그 지휘·감독을 받는 근로자에 해당하고",
-     "prop": "w.worker"
+     "prop": "w.staffInSubstance",
+     "disputed": true
     }
    ],
    "goal": "Employer w",
@@ -120,10 +127,13 @@
     "rep_is_manager"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := ha.a1\nexact Or.inr (Or.inl (Or.inl hf.f2))",
-   "model": "role := some .corpRep\nworker := True",
-   "note": "법원은 근로자성과 사용자 지위만 판단하고 상고를 기각했다. 퇴직, 지급의무, 14일 이내 미지급을 인정한 구절이 없어 Offense w 전체가 아니라 약한 목표 Employer w를 증명했다. 근로자성 판단(a1)은 전제로 옮겼으나 이 목표의 증명에는 쓰이지 않는다. 근로자성의 근거가 된 사실(농협 직원들이 보수·업무내용을 정하고 출퇴근·휴가를 관리함)은 World의 어휘로 옮길 수 없다. 옛 추출과 결론(lawful)은 같다.",
-   "same_case_doctrine": []
+   "proof": "have _ := hf.f1\nexact Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f3], Or.inr ha.a1⟩))",
+   "model": "role := some .corpRep\nstaffInSubstance := True",
+   "note": "법원은 근로자성과 사용자 지위만 판단하고 상고를 기각했다. 퇴직, 지급의무, 14일 이내 미지급을 인정한 구절이 없어 약한 목표 Employer w를 증명했다. 다툰 점은 납품업체가 아니라 농협에 고용된 것인가이다. 전에는 농협의 대표자라는 사실만 써서 이 다툼이 증명에 드러나지 않았다(2027-01에 고침). 이제 그 판단(a1)을 전제로 받는다. 그 근거가 된 사실(농협 직원들이 보수·업무내용을 정하고 출퇴근·휴가를 관리함)에서 끌어내는 규칙은 없다(여러 요소의 종합). rep_is_manager의 근거는 주식회사의 대표이사에 관한 것이고 농업협동조합의 대표자를 말한 판결은 이 판결뿐이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

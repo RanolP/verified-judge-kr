@@ -51,23 +51,23 @@ namespace I2
 [s22] 원문: "국세기본법 제39조 제2호 소정의 과점주주에 해당하지 아니하므로 피고의 위 원고에 대한 이 사건 과세처분은 위법한 것이라 할 것이니"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고" -/
+  /-- [s20] 원문: "그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고" -/
   f1 : w.role = .shareholder
-  /-- [s20] 원문: "이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered
-  /-- [s15] 원문: "이 사건 국세납세의무 성립일인 1982.6.30(1982년도 제1기 부가가치세) 또는 같은해 12.31(1982. 사업년도 법인세및 방위세)" -/
-  f3 : w.accrualDate = 19820630 ∨ w.accrualDate = 19821231
+  /-- [s20] 원문: "그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고" -/
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
+  /-- [s20] 원문: "원고 이영원은 1973.12.경 소외 이원재로부터 소외 회사의 주식 5,000주를 양도받고 이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고" -/
+  f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true
+  /-- [s20] 원문: "위 원고는 이 사건 국세납세의무 성립일까지도 이와 같은 사실을 모르고 있었다는 사실" -/
+  f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "원고 이정수는 형식상 소외 회사의 주주명부에 등재된 자로서" -/
-  a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
+  intro x hx hs
+  obtain ⟨e, he⟩ := hf.f2 x hx hs
+  exact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)
 
 #assert_no_extra_axioms holding
 
@@ -75,12 +75,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 0, status := .registered }]
-    nominal := fun _ => True
-    accrualDate := 19820630 }
+    holders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

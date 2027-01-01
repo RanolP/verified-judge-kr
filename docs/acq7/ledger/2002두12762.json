@@ -102,7 +102,7 @@
     {
      "name": "f1",
      "src": "s7",
-     "quote": "이 사건 아파트",
+     "quote": "재개발사업 시행인가일 이후에 사업구역내 토지와 건물을 취득하여 조합원의 지위를 승계한",
      "prop": "w.subject = .redevelopment"
     },
     {
@@ -117,11 +117,14 @@
    "doctrines_used": [
     "redevelopment"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
+   "proof": "simp [Liable, RedevelopmentLiable, hf.f1, hf.f2]",
    "model": "subject := .redevelopment",
    "same_case_doctrine": [
     "redevelopment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

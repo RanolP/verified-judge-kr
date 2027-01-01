@@ -46,11 +46,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.filingConfirmed
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : StdEra w ∧ FilingGround w := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : StdEra w ∧ (¬ Unprovable w → FilingGround w) := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f1
   have hS : StdEra w := ⟨by simp only [LawHas, Has, hd]; omega, by simp only [LawLacks, Lacks, hd]; omega, Or.inl hf.f5⟩
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f6, hf.f2]⟩
-  exact ⟨hS, .docs hB (by simp only [DecLacks, Lacks, hd]; omega) hf.f4 ha.a1⟩
+  exact ⟨hS, fun hU => .docs hB (by simp only [DecLacks, Lacks, hd]; omega) hf.f4 ⟨ha.a1, hU⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

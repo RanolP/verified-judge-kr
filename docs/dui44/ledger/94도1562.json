@@ -156,7 +156,7 @@
      "name": "a1",
      "src": "s9",
      "quote": "피고인이 음주측정을 요구받을 당시 술을 먹었다고 의심할 만한 상당한 이유가 있었고",
-     "prop": "w.suspicion",
+     "prop": "Suspicion w",
      "note": "판결문의 표현은 '술을 먹었다고 의심할 만한 상당한 이유'다. 당시 벌칙 조문(제107조의2 제2호)의 '술에 취한 상태에 있다고 의심할 만한 상당한 이유'에 대한 판단으로 읽었다. 검토 필요."
     },
     {
@@ -176,7 +176,8 @@
     "proof": "refine ⟨Or.inl hf.f4, Or.inl hf.f5, Or.inr ⟨?_, ha.a1⟩, Or.inl ha.a2, Or.inl ⟨hf.f6, Or.inl hf.f7⟩⟩\nsimp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3]"
    },
    "model": "penalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nrequest := some .breathalyzer\nresponse := some .refused\nsuspicion := True\nsafetyNeed := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

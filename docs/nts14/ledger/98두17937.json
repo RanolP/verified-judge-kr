@@ -134,7 +134,11 @@
    "note": "같은 사건 법리(s9)로 증명.",
    "same_case_doctrine": [
     "inheritance_gift"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단(s9~s10)은 중복과세·실질과세 위배 주장이 이유 있는지뿐이다. 명의신탁이라는 주장은 쟁점 1(s7)이 따로 판단했다."
+   }
   }
  ]
 }

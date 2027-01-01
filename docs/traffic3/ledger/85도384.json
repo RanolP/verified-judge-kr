@@ -149,7 +149,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "피고인의 중앙선 침범행위가 이 사건 사고발생의 직접적 원인이 되었다고는 할 수 없으니",
-     "prop": "¬ w.directCause .centerline"
+     "prop": "¬ w.directCause .centerline",
+     "disputed": true
     }
    ],
    "goal": "RaisedGroundsFail w",
@@ -162,7 +163,11 @@
    "note": "처벌불원 의사나 보험 가입을 인정한 문장이 없어(s7·s8은 조문 설명이다) Barred는 끌어낼 수 없고, 법원이 실제로 판단한 단서 불해당만 증명했다. 사고일은 판결문에 없다. 피해자가 운전석 옆좌석에 탔다는 사실은 이 쟁점(제2호)과 무관하여 옮기지 않았다.",
    "same_case_doctrine": [
     "direct_cause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s12)이 단서 제2호를 적용할 수 없다는 것뿐이다. 보험·처벌불원을 인정한 문장은 없다."
+   }
   }
  ]
 }

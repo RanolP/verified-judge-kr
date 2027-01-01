@@ -99,6 +99,18 @@
      "src": "s8",
      "quote": "정치자금법에서 열거하고 있는 용도 외에 정당보조금을 사용할 수 없고",
      "prop": "w.useRestricted = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "정당을 보호·육성하고 재정상 원조를 하기 위한 목적에서 지급하는 것",
+     "prop": "w.publicAid = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "이를 위반한 경우 형사처벌의 대상이 된다",
+     "prop": "w.misuseSanction = some true"
     }
    ],
    "assessments": [],
@@ -107,10 +119,15 @@
     "subsidy_nature"
    ],
    "status": "proved",
-   "proof": "exact ExemptScope.subsidy hf.f1 hf.f2",
-   "model": "kind := some .subsidy\nuseRestricted := some true",
-   "note": "용도 제한은 정치자금법 제28조 제1항의 내용이고 재항고이유가 다툰 점으로 나오지 않는다. s8은 정당보조금이라는 이 사건 채권의 종류에 대한 이 법원의 판단이라 judgment로 분류했다. s9의 원심 판단은 s10이 수긍했다. 추심명령 신청 사건이다. 판결은 위반 때의 형사처벌도 함께 들었다.",
-   "same_case_doctrine": []
+   "proof": "exact ExemptScope.subsidy hf.f1 hf.f3 hf.f2 hf.f4",
+   "model": "kind := some .subsidy\nuseRestricted := some true\npublicAid := some true\nmisuseSanction := some true",
+   "note": "용도 제한은 정치자금법 제28조 제1항의 내용이고 재항고이유가 다툰 점으로 나오지 않는다. s8은 정당보조금이라는 이 사건 채권의 종류에 대한 이 법원의 판단이라 judgment로 분류했다. s9의 원심 판단은 s10이 수긍했다. 추심명령 신청 사건이다. 판결은 위반 때의 형사처벌도 함께 들었다. 2027-01 점검: 지급 목적과 제재 규정을 요건에 더했다. 2027-01 검토: 세 사정을 종합해 압류금지라고 한 마지막 한 걸음은 다른 보조금에 관한 판결에만 있어 약하다.",
+   "same_case_doctrine": [
+    "subsidy_nature"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

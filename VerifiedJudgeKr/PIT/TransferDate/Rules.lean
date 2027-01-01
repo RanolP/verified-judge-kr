@@ -23,11 +23,12 @@ import VerifiedJudgeKr.Basic
 처분이 그 시기 판단에서 적법한가. `Timing w b d`는 "법령이 정한 시기가 사건 `b`의 날 `d`다"이고,
 `Lawful w`/`Unlawful w`는 그것이 처분의 전제(`w.premise`)와 맞는지/어긋나는지다.
 
-**본문과 각 호의 관계.** 조문은 "각 호의 경우를 제외하고는 대금을 청산한 날"이라고 한다. 각 호에 해당하지 않는다는 것은
-판결문에 문장이 없는 한 전제할 수 없으므로, 본문(`Timing.payment`)에 "각 호가 아니다"를 넣지 않았다. 호 안의 단서도 같다.
-그래서 `Timing`은 함수가 아니다(같은 사실에서 본문의 날과 어느 호의 날이 함께 나올 수 있다). 인정사실에 어느 호의 사실이
-있으면 그 호의 생성자로 증명해야 하고, 그것은 검토자가 본다. 같은 이유로 `Lawful w`와 `Unlawful w`는 서로의 부정이 아니다
-(같은 세계에서 둘 다 증명될 수 있다). 법원이 "어느 호에 해당하지 않는다"고 판단한 것은 전제로 쓰이지 않는다.
+**본문과 각 호의 관계.** 조문은 "각 호의 경우를 제외하고는 대금을 청산한 날"이라고 한다. 그래서 본문(`Timing.payment`)은
+각 호(와 미완성·미확정 자산)에 해당하지 않을 것(`¬ Excepted`)을 요건으로 둔다. 각 호에 해당하지 않는다는 문장이 판결문에 없으면 그것을
+사실로 적지 않고 목표의 가정(`¬ PaymentExcepted w → …`)으로 드러낸다. 법원이 어느 호의 해당 여부를 판단했으면 그 부정을 목표에 더해 증명한다.
+호 안의 단서(등기원인일부터 1월, 첫회 부불금 전의 등기, 사용승인 전의 사용)도 요건으로 둔다.
+`Timing`은 그래도 함수가 아니다(구법의 "영수한 날 또는 영수할 날", 교환·현물출자 같은 판례 법리의 날은 서로 배제하지 않는다).
+그래서 `Lawful w`와 `Unlawful w`는 서로의 부정이 아니다.
 
 사람 검토 전이다.
 -/
@@ -58,6 +59,8 @@ inductive Kind
   | adversePossession
   /-- 환지처분으로 취득한 토지. -/
   | replotting
+  /-- 공익사업의 지장물 보상(사업시행자가 지장물 가격 상당의 보상금을 주고 철거할 수 있게 된 것). -/
+  | obstacle
   /-- 이혼 재산분할로 이전받은 자산. -/
   | propertyDivision
   /-- 그 밖. -/
@@ -114,6 +117,24 @@ inductive Basis
   | distribution
   deriving Repr, DecidableEq
 
+/-- 계약에서 정한 최종 할부금(부불금)의 지급기일이 정해진 방식(사실). -/
+inductive Due
+  /-- 날짜로 정했다. -/
+  | on (d : Date)
+  /-- 첫회 부불금 지급일부터의 할부기간(개월 수)으로 정했다. -/
+  | monthsAfterFirst (m : Nat)
+  /-- 계약 당시 날짜를 알 수 없는 일(사업승인 등)에 달려 있다. -/
+  | contingent
+  deriving Repr, DecidableEq
+
+/-- 수용보상금을 공탁한 까닭(사실). -/
+inductive DepositReason
+  /-- 소유자가 수용재결에서 정한 보상금의 수령을 거절했다. -/
+  | refused
+  /-- 보상금 채권의 귀속에 다툼이 있어 처분금지가처분이 내려졌다. -/
+  | disputed
+  deriving Repr, DecidableEq
+
 /-- 처분이 전제한 시기(사실). 처분서·판결문이 적은 것만 옮긴다. -/
 inductive Premise
   /-- 처분은 `t`를 양도(취득)시기로 보았다. -/
@@ -122,15 +143,20 @@ inductive Premise
   | before (k : Date)
   /-- 처분은 시기가 `k` 또는 그 뒤임을 전제한다. -/
   | onOrAfter (k : Date)
+  /-- 처분은 시기가 `k` 또는 그 전임을 전제한다(상속재산으로 과세했으면 피상속인이 상속개시일까지 취득했다는 전제다). -/
+  | notAfter (k : Date)
   /-- 처분은 시기가 `y`년에 속함을 전제한다(귀속연도). -/
   | inYear (y : Nat)
   deriving Repr, DecidableEq
 
-/-- 날 `d`가 처분의 전제와 맞는다. -/
+/-- 날 `d`가 처분의 전제와 맞는다.
+[법리 estate_timing] 상속세에서 재산이 상속재산에 드는지도 소득세법의 취득·양도시기 규정을 준용해 정한다(2005두13148 s9).
+그래서 상속세 처분의 전제도 같은 모양(`notAfter` 상속개시일)으로 견준다. -/
 def Premise.Fits : Premise → Date → Prop
   | .on t, d => d = t
   | .before k, d => d < k
   | .onOrAfter k, d => k ≤ d
+  | .notAfter k, d => d ≤ k
   | .inYear y, d => d / 10000 = y
 
 /-- 한 쟁점의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
@@ -155,30 +181,46 @@ structure World where
   firstPart : Option Date
   /-- 계약서에 정한, 계약금 외 대가의 일부를 영수할 날(구 법 제27조 제3항). -/
   firstPartDue : Option Date
-  /-- 약정한 대금(잔금, 보상금)을 모두 지급하여 청산한 날.
-  [법리] 경매는 경락대금 완납일(2009두2733). 수용은 수용재결에서 정한 손실보상금의 공탁일(2004두6914. 다만 그 자산의
-  보상금이 뒤에 증액된 사건에서 어느 날이 청산일인지는 이 법리로 정해지지 않는다. 2000두6282는 그런 사건에서
-  제2호를 적용했다). 양수인이 부담하기로 한 양도소득세액은 대금이 아니다(99두165. 2011년부터 법 제98조 후단). -/
+  /-- 약정한 대금을 모두 실제로 지급한 날(잔금지급약정일이 아니다). 무엇을 청산으로 볼지 다툰 것은 여기 적지 않고
+  아래의 낮은 사실(`pricePaid`, `deposit`, `compensationDone`, `priceAfter`)로 적어 `Settled`가 끌어낸다. -/
   paid : Option Date
   /-- 매매계약서에 적힌 잔금지급약정일. -/
   balanceDue : Option Date
   /-- 등기부의 등기원인일. -/
   regCause : Option Date
   /-- 양수인 앞 소유권이전등기(등록·명의개서 포함) 접수일.
-  [법리] 3자간 등기명의신탁의 명의수탁자 앞 등기는 제2호에 들지 않는다(2015두41630, `regIsNominee`). -/
+  [법리 nominee_reg] 3자간 등기명의신탁의 명의수탁자 앞 등기는 제2호에 들지 않는다(2015두41630, `regToNonBuyer`). -/
   reg : Option Date
-  /-- `reg`의 등기가 3자간 등기명의신탁 약정에 따른 명의수탁자 앞 등기다(2015두41630). 제2호의 등기가 아니다. -/
-  regIsNominee : Bool
-  /-- 인도일. [법리] 계약의 특약으로 정한 인도가 가능한 날을 포함한다(98두9639). -/
+  /-- `reg`의 등기가 양도인과 계약한 실제 매수인이 아니라 그 매수인 쪽의 다른 사람 명의로 마쳐졌다(3자간 등기명의신탁의 모양). -/
+  regToNonBuyer : Bool
+  /-- 등기원인일부터 등기접수일까지 1월을 넘는지(날짜 없이 넘는지만 인정된 때). -/
+  regGapOverMonth : Option Bool
+  /-- 현실로 인도한 날. -/
   delivery : Option Date
+  /-- 계약의 특약으로 매수인이 사용권을 갖기로 한 첫날. -/
+  useRight : Option Date
   /-- 사용수익일. -/
   useStart : Option Date
   -- 장기할부(연불)조건
   /-- 계약금을 뺀 대금을 나누어 받기로 한 횟수. -/
   nInst : Option Nat
-  /-- 계약에서 정한 최종 할부금(부불금)의 지급기일.
-  [법리] 계약 당시 날짜로 확정된 기일이어야 한다. 실제 지급이 늦어지거나 앞당겨진 날이 아니다(2013두2037, 98두9639). -/
-  lastDue : Option Date
+  /-- 계약에서 정한 최종 할부금(부불금)의 지급기일. 실제 지급이 늦어지거나 앞당겨진 날이 아니다. -/
+  lastDue : Option Due
+  -- 대금 청산을 다툰 사건의 낮은 사실
+  /-- 매도인에게 지급하기로 한 매매대금(정한 금액)을 모두 지급한 날. -/
+  pricePaid : Option Date
+  /-- 매수인이 매도인의 양도소득세를 부담하기로 했고, 그 상당액을 지급했다는 것은 인정되지 않았다. -/
+  buyerTaxLeft : Bool
+  /-- 수용재결에서 정한 손실보상금을 공탁한 날과 그 까닭. -/
+  deposit : Option (Date × DepositReason)
+  /-- 지장물 보상금(유보금 포함)을 모두 수령한 날. -/
+  compensationDone : Option Date
+  /-- 같은 약정의 다른 소유자가 자기 몫의 지장물 보상금을 모두 수령한 날. -/
+  coCompensationDone : Option Date
+  /-- 매매목적물의 범위가 확정된 뒤의 그 범위에 대한 대금(원). -/
+  priceAfter : Option Nat
+  /-- 그 전에 이미 지급한 계약금·중도금의 합계(원). -/
+  prepaid : Option Nat
   -- 자기가 건설한 건축물
   /-- 자기가 건설한 건축물이다. -/
   selfBuilt : Bool
@@ -190,6 +232,8 @@ structure World where
   earlyUse : Option Date
   /-- 건축허가를 받지 않고 지었다. -/
   noPermit : Bool
+  /-- 조합원이 신축주택이 완성된 뒤에 분양대금의 잔금을 치렀는지. -/
+  balanceAfterDone : Option Bool
   -- 그 밖의 호
   /-- 상속이 개시된 날 또는 증여를 받은 날. -/
   succession : Option Date
@@ -203,8 +247,14 @@ structure World where
   ownershipSuitDeposit : Bool
   /-- 그 소유권 관련 소송의 판결 확정일. -/
   suitFinal : Option Date
-  /-- 목적물이 완성 또는 확정된 날(준공일, 지번·지적 확정일 등 판결문이 적은 날). -/
+  /-- 목적물이 완성 또는 확정된 날(준공일, 지번·지적 확정일, 매매목적물의 범위를 정한 판결이 확정된 날 등 판결문이 적은 날). -/
   completion : Option Date
+  /-- 매매 당시 목적물인 토지의 위치와 경계가 특정되어 있었다. -/
+  siteFixed : Bool
+  /-- 그 토지를 일정한 금액의 대금으로 정하여 팔았다. -/
+  fixedPrice : Bool
+  /-- 토지 자체를 판 것이고, 대금 청산 때 매수인이 사용승낙을 받아 그 지상에서 공사를 하고 있었다. -/
+  landInUse : Bool
   /-- 종전 취득일: 환지 전 토지의 취득일, 재산분할 전 상대방의 최초 취득일. -/
   priorAcq : Option Date
   /-- 현물출자를 받은 법인의 설립등기일. -/
@@ -215,6 +265,8 @@ structure World where
   noMiddlePay : Bool
   /-- 주식회사의 청산절차에서 잔여재산을 주주에게 분배하는 결의가 실제로 성립한 날(결의서에 소급해 적은 날이 아니다). -/
   distributionResolved : Option Date
+  /-- 청산인 겸 1인 주주가 잔여재산을 자기에게 분배하는 결의서를 실제로 작성·공증한 날(소급해 적은 날이 아니다). -/
+  distributionDoc : Option Date
   /-- 재건축조합 조합원의 수분양권(입주자로 선정된 지위)을 그 조합원에게서 양수한 날. 신축주택 자체의 대금청산일(`paid`)로 적지 않는다. -/
   unionRightBought : Option Date
   /-- 완공된 신축주택에 그 양수인 앞으로 소유권보존(이전)등기를 한 날. -/
@@ -227,9 +279,20 @@ structure World where
   balancePaid : Option Bool
   /-- 다투는 것이 법인세법의 비업무용 부동산 지급이자 손금불산입에서 유예기간의 기산일이 되는 취득시기다(소득세법의 취득시기가 아니다). -/
   corpInterest : Bool
+  -- 시기와 견주는 다른 날
+  /-- 양도시기 쟁점에서, 그 자산을 취득한 날로 판결문이 적은 날. -/
+  acqDate : Option Date
+  /-- 혼인한 날. -/
+  marriage : Option Date
+  /-- 다른 주택을 양도한 날(1세대 1주택 비과세를 따지는 주택). -/
+  otherHouseSold : Option Date
+  /-- 다른 주택의 소유를 잃은 날. -/
+  otherHouseUntil : Option Date
   -- 처분의 전제
   /-- 처분이 전제한 시기. 판결문에 없으면 `none`. -/
   premise : Option Premise
+  /-- 처분이 "취득하여 1년 안에 양도한 때"에 해당한다고 전제했다. -/
+  premiseWithinYear : Bool
   -- 평가적 원시 술어
   /-- [평가] 대금을 청산한 날이 분명하지 아니하다(제1호). -/
   payUnclear : Prop
@@ -238,6 +301,8 @@ structure World where
   regBeforePay : Prop
   /-- [평가] 완성 또는 확정되지 아니한 자산을 양도·취득한 경우다(제8호, 구 제2항). -/
   unfinished : Prop
+  /-- [평가] 판례가 "원칙적으로", "특별한 사정이 없는 한"이라고 남겨 둔 예외 사정이 있다. 목표의 가정으로만 쓴다. -/
+  special : Prop
   /-- [평가][법리] 그 날 대가적 급부가 사회통념상 거의 전부 이행되었다(2013두2037, 2009두6537). -/
   nearlyPaid : Date → Prop
   /-- [평가][법리] 그 날 교환으로 취득하는 자산의 실질적인 처분권을 취득했다(2008두5650, 95누7475). -/
@@ -354,12 +419,34 @@ def Earliest (xs : List (Option Date)) (d : Date) : Prop :=
      | some e => d ≤ e
      | none => True)
 
-/-- 대금을 청산하기 전에 소유권이전등기를 했고 그 접수일이 `r`이다(제2호). -/
+/-- 대금을 청산한 날이 `d`다(구 영 제53조 제1항 본문, 영 제162조 제1항 본문의 "대금을 청산한 날"). -/
+inductive Settled (w : World) : Date → Prop
+  /-- 약정한 대금을 모두 실제로 지급한 날(90누2109 s9: 잔금지급약정일이 아니라 실지 잔금을 지급한 날).
+  [법리 auction_paid] 경매는 경락대금 완납일이다(96누15770, 2009두2733).
+  [법리 permit_retroactive] 토지거래허가를 받기 전에 대금을 청산했더라도 뒤에 허가를 받으면 그 날이 대금청산일이다(97누5145, 97누12754 s8). -/
+  | paid (d : Date) : w.paid = some d → Settled w d
+  /-- [법리 buyer_borne_tax] 매수인이 부담하기로 한 양도소득세액은 대금이 아니다. 그 세액이 남아 있어도 매도인에게 지급하기로 한
+  매매대금을 모두 지급한 날이 청산일이다(99두165 s19). 1998. 12. 31. 개정(영 제15969호)부터는 영 제162조
+  제1항 본문의 괄호가, 2011년부터는 법 제98조 후단이 같은 내용을 적는다. -/
+  | buyerTax (d : Date) : w.pricePaid = some d → w.buyerTaxLeft = true → Settled w d
+  /-- [법리 deposit_settles] 수용재결에서 정한 손실보상금을 소유자가 받기를 거절해 공탁했으면 그 공탁일이 청산일이다(2004두6914 s7·s8).
+  그 자산의 보상금이 뒤에 증액된 사건은 말하지 않는다(2000두6282는 그런 사건에서 제2호를 적용했다). -/
+  | deposit (d : Date) : w.kind = .expropriation → w.deposit = some (d, .refused) → Settled w d
+  /-- [법리 obstacle_compensation] 지장물 보상금은 철거를 수인하는 대가이고 유보금도 그 대금에 들므로, 유보금까지 모두 받은 날이 청산일이다
+  (2010두15452 s14·s22). -/
+  | compensation (d : Date) : w.kind = .obstacle → w.compensationDone = some d → Settled w d
+  /-- [법리 scope_cut_settled] 면적과 대금을 증감하기로 한 매매에서 목적물의 범위가 뒤에 이미 지급한 계약금·중도금에 상응하거나 그보다 적은
+  부분으로 확정되어 잔금을 낼 필요가 없게 되었으면, 그 범위가 확정된 날이 청산일이다(2003두6924 s18). -/
+  | scopeCut (d : Date) (n q : Nat) : w.scopeLater = true → w.completion = some d → w.priceAfter = some n →
+      w.prepaid = some q → n ≤ q → Settled w d
+
+/-- 대금을 `p`에 청산했는데 그 전에 양수인 앞 소유권이전등기를 했다. -/
+def RegEarlier (w : World) (p : Date) : Prop := ∃ r, w.reg = some r ∧ w.regToNonBuyer = false ∧ r < p
+
+/-- 대금을 청산하기 전에 소유권이전등기를 했고 그 접수일이 `r`이다(제2호).
+[법리 nominee_reg] 3자간 등기명의신탁의 명의수탁자 앞 등기는 양수하는 자의 등기가 아니어서 들지 않는다(2015두41630 s9~s16). -/
 def RegBeforePay (w : World) (r : Date) : Prop :=
-  w.reg = some r ∧ w.regIsNominee = false ∧ (w.regBeforePay ∨
-    (match w.paid with
-     | some p => r < p
-     | none => False))
+  w.reg = some r ∧ w.regToNonBuyer = false ∧ (w.regBeforePay ∨ ∃ p, Settled w p ∧ r < p)
 
 /-- 계약금을 뺀 대금을 `min`회 이상 나누어 받는다. -/
 def InstCount (w : World) (min : Nat) : Prop :=
@@ -368,11 +455,19 @@ def InstCount (w : World) (min : Nat) : Prop :=
   | none => False
 
 /-- 기산일 `start`의 다음날부터 최종 지급기일까지의 기간이 `years`년 이상이다
-(⇔ 지급기일이 기산일의 `years`년 뒤 같은 날이거나 그 뒤). -/
+(⇔ 지급기일이 기산일의 `years`년 뒤 같은 날이거나 그 뒤). 할부기간을 첫회 부불금 지급일부터의 개월 수로 정했으면 그 날이 기산일일 때만 센다.
+[법리 due_fixed] 기간이 그만큼 된다는 것이 계약 당시 확정되어 있어야 한다. 지급기일이 사업승인처럼 날짜를 알 수 없는 일에 달려 있으면
+요건을 갖추지 못하고, 실제 지급이 늦어져 결과적으로 그만큼 지났어도 같다(2013두2037 s9).
+[법리 due_contract] 기일은 계약에서 정한 것이다. 뒤에 잔금의 지급시기를 앞당기기로 다시 약정했어도 달라지지 않는다(98두9639 s12). -/
 def InstSpan (w : World) (start : Option Date) (years : Nat) : Prop :=
   match start, w.lastDue with
-  | some s, some l => s + 10000 * years ≤ l
+  | some s, some (.on l) => s + 10000 * years ≤ l
+  | some s, some (.monthsAfterFirst m) => w.firstPart = some s ∧ 12 * years ≤ m
   | _, _ => False
+
+/-- 연불조건의 기산점인 인도시기.
+[법리 delivery_possible] 현실로 인도한 날은 물론 인도·사용수익에 관한 특약으로 정한 인도가 가능한 날을 포함한다(95누15070, 98두9639 s12). -/
+def DeliveryOn (w : World) (s : Date) : Prop := w.delivery = some s ∨ w.useRight = some s
 
 /-- 시행규칙 개정(양도분 기준 시행일 `eff`)을 포함한다. 시행규칙은 대통령령 공포번호로 직접 가를 수 없다.
 `decBefore`는 `eff` 전에 마지막으로 공포된 대통령령이다. 판결문이 그 번호 또는 그 앞의 개정 "전의 것"이라고 적었으면
@@ -395,11 +490,11 @@ def RuleLacks (w : World) (decBefore : Nat) (eff d : Date) : Prop :=
   다음날부터 최종 할부금 지급기일까지 1년 이상. 그 직전 대통령령은 제16762호(2000. 3. 28.).
 
 "최종 부불금 지급일"(1993년까지, 1996. 1. 1.~2000. 4. 2.)도 계약에서 정한 지급기일(`lastDue`)로 본다
-([법리] 98두9639: 매매협정에서 정한 최종 부불금의 지급일, 뒤의 재약정으로 달라지지 않는다. 2005두13148: 할부금을
+([법리 due_contract] 98두9639: 매매협정에서 정한 최종 부불금의 지급일, 뒤의 재약정으로 달라지지 않는다. 2005두13148: 할부금을
 다 치르기 전에 계약 내용으로 장기할부조건을 인정했다). -/
 def Installment (w : World) (d : Date) : Prop :=
   NewAct w d ∧
-  ((Lacks w 14083 19940101 d ∧ InstCount w 3 ∧ InstSpan w w.delivery 2) ∨
+  ((Lacks w 14083 19940101 d ∧ InstCount w 3 ∧ ∃ s, DeliveryOn w s ∧ InstSpan w (some s) 2) ∨
    (Has w 14083 19940101 d ∧ Lacks w 14467 19960101 d ∧ InstCount w 3 ∧
      ((w.realEstate = true ∧ InstSpan w w.firstPart 1) ∨ (w.realEstate = false ∧ InstSpan w w.delivery 1))) ∨
    (Has w 14467 19960101 d ∧ RuleLacks w 16112 19990507 d ∧ InstCount w 3 ∧ InstSpan w w.firstPart 1) ∨
@@ -412,31 +507,69 @@ def Installment (w : World) (d : Date) : Prop :=
 다만 2009두6537은 재건축아파트의 취득을 제4호로 정한 것이 부적절하다고 했다. 두 판결을 하나로 합치지 않았다. -/
 def BuiltLike (w : World) : Prop := w.selfBuilt = true ∨ w.memberHousing = true
 
+/-- 제4호 본문(사용승인일)과 달리 볼 사정: 사용승인 전에 사실상 사용했거나 임시사용승인을 받았다(같은 호 단서),
+또는 [법리 member_balance] 재건축조합원이 신축주택이 완성된 뒤에야 분양대금의 잔금을 치렀다(2009두6537 s16·s17). -/
+def Clause4Else (w : World) : Prop :=
+  w.balanceAfterDone = some true ∨ ∃ u a, w.earlyUse = some u ∧ w.useApproval = some a ∧ u < a
+
+/-- 자기가 건설한 건축물이어서 제4호로 시기를 정한다.
+[법리 member_balance] 재건축조합원이 신축주택이 완성된 뒤에 분양대금의 잔금을 치렀으면 제4호가 아니라 잔금을 치른 날에 소유권을 사실상
+취득한다(2009두6537 s16·s17). -/
+def BuiltClause (w : World) : Prop := BuiltLike w ∧ w.balanceAfterDone ≠ some true
+
+/-- 완성 또는 확정되지 아니한 자산이다(구 영 제53조 제2항, 영 제162조 제2항, 2011년부터 제1항 제8호).
+[법리 site_fixed] 이미 위치와 경계가 특정된 토지를 일정한 금액의 대금으로 팔았으면, 지번·지적이 뒤에 확정되어 면적증감을 정산하기로
+했더라도 들지 않는다(99두2550 s8).
+[법리 land_in_use] 토지 자체를 팔았고 대금 청산 때 매수인이 사용승낙을 받아 지상 공사를 하고 있었으면, 도로 등 도시기반시설공사가 남아 있어도
+들지 않는다(2001두4511 s19). -/
+def Unfinished (w : World) : Prop :=
+  w.unfinished ∧ ¬ (w.siteFixed = true ∧ w.fixedPrice = true) ∧ ¬ w.landInUse = true
+
+/-- 완성·확정되지 아니한 자산으로서 대금을 청산한 날 `p`까지 완성·확정되지 않았다(같은 항). -/
+def Pending (w : World) (p : Date) : Prop := Unfinished w ∧ ∀ c, w.completion = some c → p < c
+
+/-- 대금을 `p`에 청산한 양도·취득이 "다음 각 호의 경우"(영 제162조 제1항 각 호, 구 영 제53조 제1항 각 호)나 미완성·미확정 자산(같은 조 제2항)에
+해당하여 대금청산일로 시기를 정하지 않는다: 청산 전 등기(제2호), 장기할부·연불조건(제3호), 자기가 건설한 건축물(제4호),
+상속·증여·점유취득시효·환지로 취득한 자산(제5호·제6호·제3항), 2010. 2. 18. 이후 양도한 수용(제7호), 미완성·미확정 자산.
+제1호(청산일이 분명하지 않은 경우)는 청산일 `p`가 인정사실로 있으므로 적지 않는다. -/
+def Excepted (w : World) (p : Date) : Prop :=
+  RegEarlier w p ∨ (∃ e, Installment w e) ∨ BuiltClause w ∨
+  (w.acquisition = true ∧
+    (w.kind = .inheritance ∨ w.kind = .gift ∨ w.kind = .adversePossession ∨ w.kind = .replotting)) ∨
+  (w.kind = .expropriation ∧ Has w 22034 20100218 p) ∨ Pending w p
+
+/-- 대금은 청산했지만 각 호나 미완성·미확정 자산에 해당한다. 판결문에 그런 사정을 주장하거나 판단한 문장이 없으면
+목표의 가정(`¬ PaymentExcepted w → …`)으로 드러낸다. -/
+def PaymentExcepted (w : World) : Prop := ∃ p, Settled w p ∧ Excepted w p
+
 /-! ## 시기: 법 제98조, 시행령 제162조 제1항 (구 법 제27조, 구 시행령 제53조) -/
 
 /-- 법령이 정한 양도시기(취득시기)가 사건 `b`의 날 `d`다. -/
 inductive Timing (w : World) : Basis → Date → Prop
-  /-- 본문(구 영 제53조 제1항 본문, 영 제162조 제1항 본문, 2011년부터 법 제98조 전단): 대금을 청산한 날.
-  [법리] 수용·경매 등 법률의 규정에 의한 이전에도 적용한다(2000두6282, 2009두2733: 경락대금 완납일). -/
-  | payment (d : Date) : NewAct w d → w.paid = some d → Timing w .payment d
+  /-- 본문(구 영 제53조 제1항 본문, 영 제162조 제1항 본문, 2011년부터 법 제98조 전단): 각 호의 경우를 제외하고는 대금을 청산한 날.
+  [법리 by_law_transfer] 수용·경매 등 법률의 규정에 의한 소유권이전에도 똑같이 적용한다(97누13856, 2000두6282).
+  법인의 특별부가세에도 준용된다(구 법인세법 시행령 제124조의2). -/
+  | payment (d : Date) : NewAct w d → Settled w d → ¬ Excepted w d → Timing w .payment d
   /-- [법리] 대금이 모두 지급되지 않았어도 대가적 급부가 사회통념상 거의 전부 이행된 때에는 양도·취득이 있다
   (2013두2037, 2009두6537). -/
   | nearlyPaid (d : Date) : NewAct w d → w.nearlyPaid d → Timing w .nearlyPaid d
-  /-- 구 법 제27조 제1항(법률 제2705호·제3098호, 1982. 12. 31. 이전 양도분): 계약금 외 대가의 일부를 영수한 날. -/
+  /-- 구 법 제27조 제1항(법률 제2705호·제3098호, 1982. 12. 31. 이전 양도분): 계약금 외 대가의 일부를 영수한 날.
+  [법리 no_middle_paid] 중도금 없이 바로 잔대금을 지급했으면 잔대금을 영수한 날이다(83누78 s10, 83누729 s12). -/
   | oldFirstPart (d : Date) : OldAct w d → w.firstPart = some d → Timing w .firstPart d
   /-- 구 법 제27조 제1항·제3항: 계약금 외 대가의 일부를 영수할 날(계약서에 정한 날).
   계약서에 명시가 없을 때의 "계약 체결일부터 30일이 되는 날"은 옮기지 않았다. -/
   | oldFirstPartDue (d : Date) : OldAct w d → w.firstPartDue = some d → Timing w .firstPartDue d
-  /-- [법리] 구 법 제27조: 계약이 중도금 지급 없이 바로 잔금을 지급하기로 되어 있으면 잔금을 영수할 날이 '대가의 일부를 영수할 날'이다.
-  제3항의 "계약 체결일부터 30일이 되는 날"은 중도금 약정 자체가 없는 경우에는 적용하지 않는다(83누78 s10). -/
+  /-- [법리 no_middle_pay] 구 법 제27조: 계약이 중도금 지급 없이 바로 잔금을 지급하기로 되어 있으면 잔금을 영수할 날이 '대가의 일부를 영수할 날'이다.
+  제3항의 "계약 체결일부터 30일이 되는 날"은 중도금 약정 자체가 없는 경우에는 적용하지 않는다(83누78 s10, 85누115). -/
   | oldBalanceDue (d : Date) : OldAct w d → w.noMiddlePay = true → w.balanceDue = some d → Timing w .balanceDue d
   /-- 구 법 제27조 제1항 단서: 법인에 대한 현물출자는 계약을 체결한 날. -/
   | oldCorpContribution (d : Date) : OldAct w d → w.kind = .corpContribution → w.contract = some d →
       Timing w .contract d
   /-- 구 영 제53조 제1항 제1호(영 제10977호·제11156호, 1988. 12. 31.까지 계약분) 본문: 대금청산일이 분명하지 않거나
-  청산 전에 소유권이전등기를 한 경우 등기원인일. -/
+  청산 전에 소유권이전등기를 한 경우 등기원인일. 등기원인일부터 등기접수일까지 1월을 넘지 않아야 한다(단서). -/
   | regCause (c : Date) : NewAct w c → Lacks1989 w c → (w.payUnclear ∨ ∃ r, RegBeforePay w r) →
-      w.regCause = some c → Timing w .regCause c
+      w.regCause = some c → (w.regGapOverMonth = some false ∨ ∃ r, w.reg = some r ∧ ¬ monthAfter c < r) →
+      Timing w .regCause c
   /-- 같은 호 단서: 등기원인일부터 등기접수일까지 1월을 넘으면 등기접수일. -/
   | regCauseLate (c r : Date) : NewAct w r → Lacks1989 w r → (w.payUnclear ∨ ∃ r', RegBeforePay w r') →
       w.regCause = some c → w.reg = some r → monthAfter c < r → Timing w .registration r
@@ -454,8 +587,10 @@ inductive Timing (w : World) : Basis → Date → Prop
   등기접수일. -/
   | regBeforePay (r : Date) : Has1989 w r → RegBeforePay w r → Timing w .registration r
   /-- 구 영 제53조 제1항 제2호(영 제10977호)→제3호(영 제12564호)·영 제162조 제1항 제3호(영 제16664호 전) 본문:
-  연불조건·장기할부조건이면 첫회 부불금의 지급일. -/
-  | instFirst (d : Date) : Lacks2000 w d → Installment w d → w.firstPart = some d → Timing w .firstPart d
+  연불조건·장기할부조건이면 첫회 부불금의 지급일. 1994. 1. 1. 이후 양도분은 그 전에 소유권이전등기를 하지 않았어야 한다(단서, 영 제14083호).
+  법인의 특별부가세에도 준용된다(구 법인세법 시행령 제124조의2). -/
+  | instFirst (d : Date) : Lacks2000 w d → Installment w d → w.firstPart = some d →
+      (Has w 14083 19940101 d → ∀ r, w.reg = some r → d ≤ r) → Timing w .firstPart d
   /-- 같은 호 단서(영 제14083호, 1994. 1. 1. 이후 양도분): 첫회 부불금 지급일 전에 소유권이전등기를 하면 등기접수일. -/
   | instRegFirst (p r : Date) : Lacks2000 w r → Has w 14083 19940101 r → Installment w r →
       w.firstPart = some p → w.reg = some r → r < p → Timing w .registration r
@@ -463,8 +598,9 @@ inductive Timing (w : World) : Basis → Date → Prop
   | instHandover (d : Date) : Has2000 w d → Installment w d → Earliest [w.reg, w.delivery, w.useStart] d →
       Timing w .handover d
   /-- 구 영 제53조 제1항(영 제10977호~)·영 제162조 제1항 제4호 본문: 자기가 건설한 건축물은 사용승인서
-  (준공검사필증·사용검사필증) 교부일. 구법(1982년까지)의 "건설을 완료한 날"은 옮기지 않았다. -/
-  | built (d : Date) : NewAct w d → BuiltLike w → w.useApproval = some d → Timing w .approval d
+  (준공검사필증·사용검사필증) 교부일. 단서의 사정이 없어야 한다. 구법(1982년까지)의 "건설을 완료한 날"은 옮기지 않았다.
+  [법리 member_housing] 조합원공급분 주택도 같다(2007두146). 다만 `Clause4Else`의 사정이 있으면 쓰지 않는다. -/
+  | built (d : Date) : NewAct w d → BuiltLike w → ¬ Clause4Else w → w.useApproval = some d → Timing w .approval d
   /-- 같은 호 단서: 그 전에 사실상 사용하거나 임시사용승인(가사용승인)을 받았으면 그 날. -/
   | builtEarlyUse (u a : Date) : NewAct w u → BuiltLike w → w.useApproval = some a → w.earlyUse = some u →
       u < a → Timing w .use u
@@ -479,7 +615,7 @@ inductive Timing (w : World) : Basis → Date → Prop
   | possession (d : Date) : w.acquisition = true → Has w 15969 19990101 d → w.kind = .adversePossession →
       w.possessionStart = some d →
       Timing w .possession d
-  /-- [법리] 제6호 신설 전: 취득시효가 완성된 때 사실상 소유권을 취득하므로 그때가 취득시기다(96누525). -/
+  /-- [법리 prescription] 제6호 신설 전: 취득시효가 완성된 때 사실상 소유권을 취득하므로 그때가 취득시기다(96누525). -/
   | prescription (d : Date) : w.acquisition = true → NewAct w d → Lacks w 15969 19990101 d →
       w.kind = .adversePossession →
       w.prescriptionDone = some d → Timing w .prescription d
@@ -493,29 +629,35 @@ inductive Timing (w : World) : Basis → Date → Prop
       w.ownershipSuitDeposit = true → w.suitFinal = some d → Timing w .suitFinal d
   /-- 구 영 제53조 제2항(영 제10977호~)·영 제162조 제2항(2011년부터 제1항 제8호): 완성 또는 확정되지 아니한 자산으로서
   대금청산일까지 완성·확정되지 않았으면 완성·확정된 날. 구법(1982년까지)의 같은 규정은 옮기지 않았다. -/
-  | completion (p c : Date) : NewAct w c → w.unfinished → w.paid = some p → w.completion = some c → p < c →
+  | completion (p c : Date) : NewAct w c → Unfinished w → Settled w p → w.completion = some c → p < c →
       Timing w .completion c
   /-- 구 영 제53조 제3항·영 제162조 제3항(2011년부터 제1항 제9호) 본문: 환지처분으로 취득한 토지의 취득시기는
   환지 전 토지의 취득일. 단서(증감 면적), 제9호의2는 옮기지 않았다. -/
   | replotting (d : Date) : w.acquisition = true → w.kind = .replotting → w.priorAcq = some d →
       Timing w .priorAcq d
-  /-- [법리] 주식회사 발기설립 때의 현물출자는 설립등기시에 반대급부가 전부 이행되므로 대금청산일에 상응하는
+  /-- [법리 incorporation] 주식회사 발기설립 때의 현물출자는 설립등기시에 반대급부가 전부 이행되므로 대금청산일에 상응하는
   설립등기일이 양도시기다(98두7558). -/
   | incorporation (d : Date) : NewAct w d → w.kind = .corpContribution → w.incorporation = some d →
       Timing w .incorporation d
   /-- [법리] 조합에 대한 현물출자의 양도시기는 조합에 현물출자를 이행한 때다(2000두5852). -/
   | partnership (d : Date) : w.kind = .partnershipContribution → w.contributionDone = some d →
       Timing w .contribution d
-  /-- [법리] 교환으로 인한 자산의 양도·취득시기는 교환으로 취득하는 자산의 실질적인 처분권을 취득한 때다
+  /-- [법리 exchange] 교환으로 인한 자산의 양도·취득시기는 교환으로 취득하는 자산의 실질적인 처분권을 취득한 때다
   (95누7475, 2008두5650). -/
   | exchange (d : Date) : w.kind = .exchange → w.disposalPower d → Timing w .disposalPower d
   /-- [법리] 재산분할로 이전받은 부동산의 취득가액은 최초의 취득시를 기준으로 정한다(2002두6422). -/
   | division (d : Date) : w.acquisition = true → w.kind = .propertyDivision → w.priorAcq = some d →
       Timing w .priorAcq d
-  /-- [법리] 양도·취득시기는 특별한 규정이 없는 한 소유권이전등기를 청구할 수 있는 시점을 기준으로 하고, 주식회사의 청산절차에서
-  잔여재산의 분배로 재산을 취득하는 경우 그때는 분배결의가 있는 날이다(94누14827 s8, 원심의 법리를 대법원이 s9에서 수긍). -/
-  | distribution (d : Date) : w.acquisition = true → NewAct w d → w.distributionResolved = some d →
-      Timing w .distribution d
+  /-- [법리 liquidation_distribution] 양도·취득시기는 특별한 규정이 없는 한 소유권이전등기를 청구할 수 있는 시점을 기준으로 하고, 주식회사의 청산절차에서
+  잔여재산의 분배로 재산을 취득하는 경우 그때는 분배결의가 있는 날이다(94누14827 s8, 원심의 법리를 대법원이 s9에서 수긍).
+  청산인 겸 1인 주주가 결의서에 날을 소급해 적었으면 그 날이 아니라 실제로 결의서를 작성·공증한 날이다(같은 문장). -/
+  | distribution (d : Date) : w.acquisition = true → NewAct w d →
+      (w.distributionResolved = some d ∨ w.distributionDoc = some d) → Timing w .distribution d
+  /-- [법리 disputed_deposit] 소유권 다툼으로 보상금 채권에 처분금지가처분이 내려져 사업시행자가 수용보상금을 공탁했으면, 소유자가 권리자로
+  인정받을 수 있게 되는 그 소송의 판결 확정일에 소득이 성숙·확정되어 그 날이 양도시기다(2010두22597 s13·s14).
+  2015. 2. 3. 이후 양도분은 제7호 단서(`expropriationSuit`)가 같은 내용을 적는다. -/
+  | disputedDeposit (d p : Date) : w.kind = .expropriation → w.deposit = some (p, .disputed) → w.suitFinal = some d →
+      Timing w .suitFinal d
   /-- [법리] 법 제98조·영 제162조 제1항의 양도시기는 예외 없는 일반원칙이 아니고, 소득이 실현 가능성에서 상당히
   높은 정도로 성숙·확정된 때를 귀속시기로 본다(2010두22597). 판단을 그대로 전제로 받는 생성자다. -/
   | matured (d : Date) : w.matured d → Timing w .matured d
@@ -533,26 +675,60 @@ def Lawful (w : World) : Prop := ∃ b d p, Timing w b d ∧ w.premise = some p 
 /-- 처분이 전제한 시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다). -/
 def Unlawful (w : World) : Prop := ∃ b d p, Timing w b d ∧ w.premise = some p ∧ ¬ p.Fits d
 
-/-- [법리] 재건축조합 조합원의 수분양권을 양수한 사람이 완공된 신축주택의 소유권을 취득해 양도하면 양도되는 자산은 신축주택이므로,
+/-- 본문으로 정한 시기. 각 호에 해당한다는 사정이 없다는 가정에서 나온다. -/
+theorem Timing.pay {w : World} {d : Date} (h : ¬ PaymentExcepted w) (hn : NewAct w d) (hs : Settled w d) :
+    Timing w .payment d := .payment d hn hs (fun he => h ⟨d, hs, he⟩)
+
+/-- 첫회 부불금의 지급일 `d` 전에 소유권이전등기를 하지 않았다(제3호 단서의 사정이 없다. 영 제14083호~제16664호 전). -/
+def NoRegBefore (w : World) (d : Date) : Prop := ∀ r, w.reg = some r → d ≤ r
+
+/-- 취득한 날부터 1년을 넘겨 양도했다(`YYYYMMDD`에 10000을 더해 견준다). 다투는 쪽의 시기는 `Timing`으로, 반대쪽의 날은 판결문이 적은 날로 정한다.
+[법리 uniform_date] 보유기간 같은 과세·면세요건을 가리는 양도일·취득일에도 달리 정한 규정이 없으면 이 조문의 시기를 그대로 쓴다
+(84누144, 95누10150, 92누19613). -/
+def HeldOverYear (w : World) : Prop :=
+  ∃ b d, Timing w b d ∧
+    ((w.acquisition = true ∧ ∃ t, w.transferDate = some t ∧ d + 10000 < t) ∨
+     (w.acquisition = false ∧ ∃ a, w.acqDate = some a ∧ a + 10000 < d))
+
+/-- 처분은 "취득하여 1년 안에 양도한 때"에 해당한다고 전제했으나 법령상 시기로는 1년을 넘겼다(시기 판단에서 처분이 위법하다). -/
+def WithinYearWrong (w : World) : Prop := w.premiseWithinYear = true ∧ HeldOverYear w
+
+/-- 혼인한 날부터 1년 이내에 양도한 것이 아니다(구 영 제155조 제5항의 기간이 지난 뒤의 양도다).
+[법리 uniform_date] 그 양도일도 법 제98조·영 제162조로 정한다(2000두1263 s8, 95누10150). -/
+def MarriedOverYear (w : World) : Prop :=
+  ∃ m d, w.marriage = some m ∧ Timing w .payment d ∧ m + 10000 < d
+
+/-- 다른 주택을 양도한 때에는 이 주택을 아직 취득하지 않았다. -/
+def HouseAfterSale (w : World) : Prop :=
+  ∃ d s, Timing w .payment d ∧ w.otherHouseSold = some s ∧ s < d
+
+/-- 이 주택을 양도한 때에 다른 주택을 아직 소유하고 있었다(1세대 1주택이 아니다). -/
+def OtherHouseStillHeld (w : World) : Prop :=
+  ∃ b d h, Timing w b d ∧ w.otherHouseUntil = some h ∧ d < h
+
+/-- 같은 약정의 다른 소유자에 관한 세계: 보상금을 모두 수령한 날만 다르다. -/
+def coOwner (w : World) : World := { w with compensationDone := w.coCompensationDone }
+
+/-- [법리 union_right_buyer] 재건축조합 조합원의 수분양권을 양수한 사람이 완공된 신축주택의 소유권을 취득해 양도하면 양도되는 자산은 신축주택이므로,
 보유기간은 신축주택의 취득일(여기서는 제4호의 사용승인일)부터 센다. 그 전에 수분양권(부동산을 취득할 수 있는 권리)을 양수한 날부터
 세지 않는다(2010두12033 s11·s14). s11의 "특별한 사정이 없는 한"이라는 유보 가운데 환지·원조합원 특칙을 끌어 쓰는 것은 s14가 일반론으로
-배척했고, 그 밖의 특별한 사정은 이 정의가 말하지 않는다. 기존건물의 소유자였던 원조합원(영 제162조 제3항, 제166조 제5항)에게는 쓰지 않는다. -/
+배척했고, 그 밖의 특별한 사정이 없을 것은 요건(`¬ w.special`)으로 둔다. 기존건물의 소유자였던 원조합원(영 제162조 제3항, 제166조 제5항)에게는 쓰지 않는다. -/
 def HouseHeldFrom (w : World) : Prop :=
-  ∃ r a o t, w.unionRightBought = some r ∧ Timing w .approval a ∧ w.houseRegistered = some o ∧ w.transferDate = some t ∧
+  ¬ w.special ∧ ∃ r a o t, w.unionRightBought = some r ∧ Timing w .approval a ∧ w.houseRegistered = some o ∧ w.transferDate = some t ∧
     r < a ∧ a ≤ t ∧ o ≤ t
 
 /-- 양도시기가 아직 도래하지 않았다(양도가 있었다고 볼 수 없다): 구 영 제53조 제2항·영 제162조 제2항은 확정되지 아니한 자산을 그 상태로
-양도하면 목적물이 확정된 날을 양도일로 한다. [법리] 확정되지 아니한 자산에는 권리의 범위가 확정되지 않은 자산도 들고, 잔금청산 전에
-지분소유권이전등기를 했더라도 같다(91누7439 s12). 범위를 뒤에 확정하기로 하고 팔았는데 확정도 잔금 지급도 되지 않은 경우만 말한다.
+양도하면 목적물이 확정된 날을 양도일로 한다. [법리 scope_unfixed] 확정되지 아니한 자산에는 권리의 범위가 확정되지 않은 자산도 든다
+(89누5454, 2003두6924 s9). [법리 scope_unfixed_reg] 잔금청산 전에 지분소유권이전등기를 했더라도 같다(91누7439 s12). 범위를 뒤에 확정하기로 하고 팔았는데 확정도 잔금 지급도 되지 않은 경우만 말한다.
 조문의 판은 등기일로 가른다(영 제10977호부터). -/
 def NotArrived (w : World) : Prop :=
   w.acquisition = false ∧ w.scopeLater = true ∧ w.scopeFixed = some false ∧ w.balancePaid = some false ∧
     ∃ r, w.reg = some r ∧ NewAct w r
 
-/-- [법리] 법인의 비업무용 부동산에 관한 유예기간의 기산일이 되는 취득시기: 소득세법의 취득시기 규정을 그대로 적용할 수 없고, 유상승계취득은
-원칙적으로 대금을 청산한 날이다(94누3889, 98두1482). `Timing`과 섞지 않는다. -/
+/-- [법리 corp_nonbusiness_acq] 법인의 비업무용 부동산에 관한 유예기간의 기산일이 되는 취득시기: 소득세법의 취득시기 규정을 그대로 적용할 수 없고, 유상승계취득은
+원칙적으로 대금을 청산한 날이다(94누3889, 98두1482). 원칙과 달리 볼 사정이 없을 것은 요건(`¬ w.special`)으로 둔다. `Timing`과 섞지 않는다. -/
 def CorpAcquired (w : World) (d : Date) : Prop :=
-  w.corpInterest = true ∧ w.acquisition = true ∧ w.kind = .sale ∧ w.paid = some d
+  w.corpInterest = true ∧ w.acquisition = true ∧ w.kind = .sale ∧ w.paid = some d ∧ ¬ w.special
 
 /-- 그 부동산은 `y`년 사업연도에는 아직 취득 전이어서 비업무용 부동산이 될 수 없다. 사업연도는 1년을 넘지 않으므로 `y`년 사업연도는
 늦어도 `y + 1`년 안에 끝난다. -/
@@ -595,16 +771,26 @@ def World.base : World where
   balanceDue := none
   regCause := none
   reg := none
-  regIsNominee := false
+  regToNonBuyer := false
+  regGapOverMonth := none
   delivery := none
+  useRight := none
   useStart := none
   nInst := none
   lastDue := none
+  pricePaid := none
+  buyerTaxLeft := false
+  deposit := none
+  compensationDone := none
+  coCompensationDone := none
+  priceAfter := none
+  prepaid := none
   selfBuilt := false
   memberHousing := false
   useApproval := none
   earlyUse := none
   noPermit := false
+  balanceAfterDone := none
   succession := none
   possessionStart := none
   prescriptionDone := none
@@ -612,21 +798,31 @@ def World.base : World where
   ownershipSuitDeposit := false
   suitFinal := none
   completion := none
+  siteFixed := false
+  fixedPrice := false
+  landInUse := false
   priorAcq := none
   incorporation := none
   contributionDone := none
   noMiddlePay := false
   distributionResolved := none
+  distributionDoc := none
   unionRightBought := none
   houseRegistered := none
   scopeLater := false
   scopeFixed := none
   balancePaid := none
   corpInterest := false
+  acqDate := none
+  marriage := none
+  otherHouseSold := none
+  otherHouseUntil := none
   premise := none
+  premiseWithinYear := false
   payUnclear := False
   regBeforePay := False
   unfinished := False
+  special := False
   nearlyPaid := fun _ => False
   disposalPower := fun _ => False
   matured := fun _ => False
@@ -654,7 +850,7 @@ example : ¬ NotArrived { World.base with scopeLater := true, scopeFixed := some
 
 /-- 대금을 그 사업연도 안에 청산했으면 취득 전이라고 하지 않는다. -/
 example : ¬ NotYetHeld { World.base with corpInterest := true, acquisition := true, paid := some 19920509 } 1992 := by
-  rintro ⟨d, ⟨_, _, _, h⟩, hy⟩
+  rintro ⟨d, ⟨_, _, _, h, _⟩, hy⟩
   simp [World.base] at h
   subst h
   revert hy; decide
@@ -662,6 +858,28 @@ example : ¬ NotYetHeld { World.base with corpInterest := true, acquisition := t
 /-- 수분양권을 산 날이 없으면 `HouseHeldFrom`이 서지 않는다. -/
 example : ¬ HouseHeldFrom { World.base with acquisition := true, memberHousing := true, useApproval := some 20060127 } := by
   simp [HouseHeldFrom, World.base]
+
+/-- 계약에서 정한 기일이 사업승인에 달려 있으면 어느 판에서도 장기할부조건이 아니다. -/
+example (d : Date) : ¬ Installment { World.base with lastDue := some .contingent, nInst := some 2, useStart := some 20000427 } d := by
+  rintro ⟨_, h⟩
+  have hs : ∀ s n, ¬ InstSpan { World.base with lastDue := some .contingent, nInst := some 2, useStart := some 20000427 } s n := by
+    intro s n; cases s <;> simp [InstSpan, World.base]
+  simp [hs] at h
+
+/-- 장기할부조건이면 대금을 나중에 다 치렀어도 본문(대금청산일)은 쓰지 않는다. -/
+example {w : World} {d e : Date} (h : Installment w e) : ¬ Timing w .payment d := by
+  rintro (⟨_, _, _, hx⟩)
+  exact hx (Or.inr (Or.inl ⟨e, h⟩))
+
+/-- 청산 전에 양수인 앞 등기를 했으면 본문은 쓰지 않는다. -/
+example : ¬ Timing { World.base with reg := some 20051229, paid := some 20060120 } .payment 20060120 := by
+  rintro (⟨_, _, _, hx⟩)
+  exact hx (Or.inl ⟨20051229, rfl, rfl, by decide⟩)
+
+/-- `¬ PaymentExcepted`는 빈 가정이 아니다: 대금을 치른 평범한 매매에서 선다. -/
+example : ¬ PaymentExcepted { World.base with paid := some 19970802 } := by
+  rintro ⟨p, _, h⟩
+  simp [Excepted, RegEarlier, Installment, InstCount, InstSpan, BuiltClause, BuiltLike, Pending, Unfinished, World.base] at h
 
 end Tests
 

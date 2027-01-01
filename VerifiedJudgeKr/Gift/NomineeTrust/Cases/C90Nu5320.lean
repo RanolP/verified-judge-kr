@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s13] 원문: "원심의 위와 같은 증거의 취사선택과정에 소론과 같이 채증법칙을 위반한 위법이 있다고 볼 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: avoidance_burden_old
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,26 +38,24 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고 1에게 이 사건 대지의 소유자명의를 신탁하여 소유권이전등기를 한 사실" -/
   f5 : w.record = .landRegistry
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "원고 2 및 원고 3이 1983.3.7. 원고 1에게 이 사건 대지의 소유자명의를 신탁하여 소유권이전등기를 한 사실을 인정한 다음" -/
   a1 : w.ownerDiffers
   /-- [s13] 원문: "증여를 은폐하여 증여세를 회피할 목적으로 한것이 아니라는 원고들의 주장에 부합하는 증거들을 모두 믿을 수 없다는 취지로 판단하였는바" -/
-  a2 : w.avoidance
-  /-- [s13] 원문: "증여를 은폐하여 증여세를 회피할 목적으로 한것이 아니라는 원고들의 주장에 부합하는 증거들을 모두 믿을 수 없다는 취지로 판단하였는바" -/
-  a3 : w.giftTaxAvoidance
+  a2 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ NoAvoidance w := by
-  refine ⟨?_, ?_⟩
-  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
-    · simp [Has, hf.f1, hf.f2, hf.f3]
-    · simp [Target, Lacks, hf.f1, hf.f3, hf.f4]
-    · simp [Recorded, hf.f5]
-  · intro h; rcases h with h | h
-    · exact h.2 ha.a2
-    · rcases h.2.2 with h | h
-      · exact h ha.a3
-      · exact h ha.a2
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_⟩
+  · simp [Has, hf.f1, hf.f2, hf.f3]
+  · simp [Target, Lacks, hf.f1, hf.f3, hf.f4]
+  · simp [Recorded, hf.f5]
+  · intro h
+    rcases h with h | h
+    · have h1 := h.2
+      simp [ha.a2] at h1
+    · have h1 := h.2.2
+      simp [ha.a2] at h1
 
 #assert_no_extra_axioms holding
 
@@ -65,12 +65,11 @@ def model : World :=
     regDate := some 19830307
     asset := .land
     record := .landRegistry
-    ownerDiffers := True
-    avoidance := True
-    giftTaxAvoidance := True }
+    ownerOverall := True
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

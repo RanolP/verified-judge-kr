@@ -134,10 +134,13 @@
    "status": "proved",
    "goal": "BusinessIncome w",
    "proof": "exact Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f2⟩))",
-   "note": "규칙이 이 판결의 일반 법리(s9)를 옮긴 것이므로 같은 사건 법리로 한 증명이다.",
+   "note": "규칙은 이 판결의 일반 법리(s9)이고, 뒤의 2012두29172가 다른 당사자의 양돈업 폐업보상금에 같은 법리를 적용했다.",
    "same_case_doctrine": [
     "closure_compensation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

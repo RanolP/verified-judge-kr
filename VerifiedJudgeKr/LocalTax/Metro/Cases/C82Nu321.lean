@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s13] 원문: "등록세중과세 대상이 되지 않는다고 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: resale_building
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -36,7 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.lawBefore = none
   /-- [s13] 원문: "토지상에 점포와 사무실용 건물을 건설하여 완공한 후 이를 분양받은 자들에게 양도하기 위한 부동산취득에 관한 등기" -/
-  f6 : w.builtToSell = some true
+  f6 : w.usePurpose = some .buildAndSell
 
 theorem holding (w : World) (hf : Findings w) : Removed w := by
   exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨9274, hf.f3, by decide⟩, hf.f6⟩)
@@ -47,7 +49,7 @@ theorem holding (w : World) (hf : Findings w) : Removed w := by
 def model : World :=
   { World.base with
     decreeAsOf := some 9274
-    builtToSell := some true }
+    usePurpose := some .buildAndSell }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

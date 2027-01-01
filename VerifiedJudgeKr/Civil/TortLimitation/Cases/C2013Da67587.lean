@@ -23,17 +23,12 @@ namespace I4
 [s20] 원문: "이러한 환송 후 원심의 판단 또한 환송판결의 취지에 따른 것으로서, 거기에 상고이유 주장과 같이 소멸시효에 관한 법리를 오해하는 등의 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "일본 기업의 반인도적인 불법행위를 원인으로 하는 강제동원 피해자의 일본 기업에 대한 위자료청구권" -/
-  f1 : w.basis = .tort
-
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "이 사건 소 제기 당시까지도 원고들이 피고를 상대로 대한민국에서 객관적으로 권리를 행사할 수 없는 장애사유가 있었다고 봄이 상당하므로" -/
   a1 : ∃ c, w.claimDate = some c ∧ w.barLiftedOn c
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
+theorem holding (w : World) (ha : Assessments w) : DefenseBarred w := by
   obtain ⟨c, hc, hb⟩ := ha.a1
   have h6 : ∀ n : Nat, n ≤ (n / 10000 + (n / 100 % 100 - 1 + 6) / 12) * 10000 + ((n / 100 % 100 - 1 + 6) % 12 + 1) * 100 + n % 100 := by
     intro n
@@ -48,8 +43,8 @@ def model : World :=
     claimDate := some 20000501
     barLiftedOn := fun d => d = 20000501 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨⟨20000501, ?_, ?_⟩⟩⟩ <;> simp [model, World.base]
+theorem consistent : Assessments model := by
+  exact ⟨⟨20000501, by simp [model, World.base], by simp [model, World.base]⟩⟩
 
 #assert_no_extra_axioms consistent
 

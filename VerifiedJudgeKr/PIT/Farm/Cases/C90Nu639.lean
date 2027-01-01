@@ -21,23 +21,22 @@ namespace I1
 
 법원의 결론: 비과세·감면 요건을 갖추지 못했다(제외 사유 해당 포함)
 [s11] 원문: "양도당시 시행하던 위 소득세법 제5조 제6호 (차)목과 구 소득세법시행령 제14조 제7항에 해당하지 아니한다는 원심의 판단은 정당하다고 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: swap_resale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "양도당시 시행하던 위 소득세법 제5조 제6호 (차)목" -/
   f1 : w.basis = .pit5swap
   /-- [m1] 원문: "구 소득세법시행령 (1988.12.31. 대통령령 제12564호로 개정되기 전의 것) 제14조 제7항" -/
   f2 : w.decreeBefore = some 12564
+  /-- [s9] 원문: "(1) 내지 (8) 농지 등을 매입함으로써 그 뒷편에 위치한 위(9) 내지 (20) 농지 등이 한 묶음이 되게 하여 매각하는 것이 높은 대가를 받는 데 유리하다고 보고 1986.6.16과 같은 해 9.3.의 두차례에 걸쳐 (1) 내지 (8)의 농지 등을 매수 취득하였다가 같은 해 7.23.부터 같은 해 10.23. 사이에 4차례에 걸쳐 예상했던대로 많은 양도차익을 남기며" -/
+  f3 : w.boughtToResell = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "자경농가로서 소유하던 농지를 경작상의 필요에 의하여 대토하기 위하여 매각, 양도한 것이라고 볼 수 없고" -/
-  a1 : ¬ w.farmingNeed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Requisite w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Requisite w := by
   simp only [Requisite, hf.f1]
-  exact fun h => ha.a1 h.2.1
+  exact fun h => h.2.1.2 hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Requisit
 def model : World :=
   { World.base with
     basis := .pit5swap
-    decreeBefore := some 12564 }
+    decreeBefore := some 12564
+    boughtToResell := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

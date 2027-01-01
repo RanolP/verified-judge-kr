@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: cotenant_whole
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 2로부터 이 사건 아파트를 공동으로 임차하면서" -/
   f1 : w.leased = true
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f2 : w.premises = .dwelling
   /-- [s9] 원문: "임대차보증금은 2억 원으로 하되" -/
   f3 : w.deposit = some 200000000
-  /-- [s29] 원문: "소외 1이 이 사건 아파트에서 전출한 2019. 7. 18." -/
-  f6 : w.lostDate = some 20190718
   /-- [s9] 원문: "한국수력원자력 주식회사(이하 ‘한수원’이라 한다)와 그 직원인 소외 1은 2018. 7. 17. 소외 2로부터 이 사건 아파트를 공동으로 임차하면서" -/
   f7 : w.coTenancy = true
   /-- [s10] 원문: "소외 1이 전입신고를 한 상태로 이 사건 아파트에 거주하였다" -/
@@ -55,11 +53,10 @@ def model : World :=
     deposit := some 200000000
     coTenancy := true
     coDelivered := some 20180718
-    coRegistered := some 20180718
-    lostDate := some 20190718 }
+    coRegistered := some 20180718 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -110,26 +110,31 @@
      "src": "s8",
      "quote": "1989.10.23. 소외 박실경에게 이를 양도한 사실",
      "prop": "w.transfer = some 19891023"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s8",
-     "quote": "원고의 이 사건 아파트의 취득이 도시재개발법 소정의 재개발사업시행에 의한 것이 아님이 명백한 이상 이 사건 아파트의 취득일을 종전주택 및 대지의 취득시기로 소급기산한다거나 거주기간을 위와 같이 통산할 수 없다",
+     "quote": "종전 주택 및 대지가 신천고속화도로부지로 대구직할시에 협의매수됨에 따라 보상금조로 대구직할시로부터 이 사건 아파트(대지권 포함)를 특별분양받아",
      "prop": "w.rebuilt = false",
-     "note": "종전 주택의 기간을 통산할 수 있는지가 쟁점이었다. 협의매수 보상으로 특별분양받은 아파트는 재개발로 받은 주택이 아니어서 통산할 수 없다는 판단이므로 인정사실이 아니라 판단 전제로 받았다."
+     "note": "종전 주택은 도로 부지로 협의매수되었고 양도 주택은 그 보상으로 특별분양받은 아파트다. 헐고 그 자리에 다시 지은 주택도, 재개발·재건축으로 받은 주택도 아니다. 그런 아파트에 종전 주택의 기간을 통산할지가 쟁점이었는데 그 답은 규칙(HoldBy, allotted_no_aggregate)이 한다."
     }
    ],
+   "assessments": [],
    "goal": "¬ OneHouse w",
    "doctrines_used": [
-    "residence_while_owned"
+    "residence_while_owned",
+    "allotted_no_aggregate"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, hf.f3.1, hf.f5] at hr\nsubst hr\nsimp [PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f4, hf.f5, ha.a1] at hp",
+   "proof": "apply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, hf.f3.1, hf.f5] at hr\nsubst hr\nsimp [PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f4, hf.f5, hf.f6] at hp",
    "model": "apartment := true\nacquired := some 19871120\ntransfer := some 19891023",
-   "note": "취득일(1987.11.20.)부터 양도일(1989.10.23.)까지가 3년에 못 미쳐 3년 거주(취득일 이후의 거주)도 5년 보유도 될 수 없다. 판결문에 개정 전 표기가 없어 양도일로 버전을 정했다(영 제12509호 구간). 부칙 제3항 경과조치는 양도일이 1989.2.25. 이후여서 날짜로 배제된다. 단서(부득이한 사유 등)의 부존재는 전제하지 않았다.",
-   "same_case_doctrine": []
+   "note": "취득일(1987.11.20.)부터 양도일(1989.10.23.)까지가 3년에 못 미쳐 3년 거주(취득일 이후의 거주)도 5년 보유도 될 수 없다. 판결문에 개정 전 표기가 없어 양도일로 버전을 정했다(영 제12509호 구간). 부칙 제3항 경과조치는 양도일이 1989.2.25. 이후여서 날짜로 배제된다. 단서(부득이한 사유 등)의 부존재는 전제하지 않았다. 2027-01: 통산할 수 없다는 판단 전제를 취득 경위의 사실과 법리로 나눴다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "allotted_no_aggregate"
+   ]
   }
  ]
 }

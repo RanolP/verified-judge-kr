@@ -737,15 +737,23 @@
      "quote": "선정자들은 제2차 베트남전쟁(이하 ‘베트남전’이라 한다) 동안 우리나라 군대의 구성원으로 베트남에 파병되어 복무한 베트남전 참전군인들 또는 그 유족들로서",
      "prop": "w.creditor = .privateParty",
      "note": "원심 인정. 대법원이 s14에서 원심 판단을 수긍했고 다투어지지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "s76",
+     "quote": "고엽제후유증환자 등록을 마친 날부터 3년이 경과하기 전에 피고들의 특허권 중 일부에 대하여 가압류를 신청하거나 이 사건 소를 제기한 선정자들",
+     "prop": "∃ r, w.registeredOn = some r ∧ ∀ c, w.claimDate = some c → c ≤ addYears r 3",
+     "note": "이 쟁점의 선정자 무리를 정하는 사실이다. r은 등록일(선정자별 날짜는 판결문에 없다). s77도 등록일부터 3년이 지난 선정자들을 제외한 나머지라고 한다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s76",
-     "quote": "고엽제후유증환자 판정을 받고 그에 관한 등록을 마칠 무렵 고엽제 노출과 보유 질병 사이의 인과관계에 관하여 적절한 근거를 가지게 됨으로써 현실적이고 구체적으로 인식하게 되었다고 봄이 상당하므로, 원심판결 별지 제3목록 기재 선정자들 중 고엽제후유증환자 등록을 마친 날부터 3년이 경과하기 전에 피고들의 특허권 중 일부에 대하여 가압류를 신청하거나 이 사건 소를 제기한 선정자들",
-     "prop": "∃ r, (∀ k, w.knewOn k → r ≤ k) ∧ ∀ c, w.claimDate = some c → c ≤ addYears r 3",
-     "note": "r은 고엽제후유증환자 등록일이다(선정자별 날짜는 판결문에 없고 World에도 등록일 필드가 없어 존재 명제로 옮겼다). 앞부분은 '등록 전에는 손해 및 가해자를 알지 못했다'는 원심의 판단, 뒷부분은 이 쟁점의 선정자 무리를 정하는 사실(등록일부터 3년 안에 가압류 신청 또는 소 제기)이다. 대법원이 s77에서 등록일을 기준으로 한 원심의 조치를 수긍했다."
+     "quote": "고엽제후유증환자 판정을 받고 그에 관한 등록을 마칠 무렵 고엽제 노출과 보유 질병 사이의 인과관계에 관하여 적절한 근거를 가지게 됨으로써 현실적이고 구체적으로 인식하게 되었다고 봄이 상당하므로",
+     "prop": "∀ r k, w.registeredOn = some r → w.knewOn k → r ≤ k",
+     "note": "등록 무렵에야 알았다는 원심의 판단을 '안 날은 등록일보다 앞서지 않는다'로 옮겼다. 대법원이 s77에서 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "¬ ShortLapsed w",
@@ -754,10 +762,23 @@
    ],
    "status": "proved",
    "note": "요건 목표만 증명했다. 장기시효(제766조 제2항) 항변의 배척(s80, s81)은 '질병 발생시기에 대한 피고들의 증명이 없다'는 증명책임 판단에 따른 것인데, 규칙에는 증명책임을 옮긴 것이 없어 ¬ LongLapsed w(따라서 ¬ Lapsed w)는 끌어낼 수 없다. 또 s134에 따르면 단기시효가 지나지 않은 선정자 가운데 일부(②)는 장기시효기간이 지났다.",
-   "proof": "intro ⟨c, hc, _, k, hk, hlt⟩\nobtain ⟨r, hr, hw⟩ := ha.a1\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le (hr k hk) (hw c hc)))",
-   "model": "claimDate := some 19990504\nknewOn := fun d => d = 19970101",
-   "consistent_proof": "refine ⟨⟨Or.inl rfl, rfl, rfl⟩, ⟨⟨19970101, ?_, ?_⟩⟩⟩\n· intro k hk\n  exact Nat.le_of_eq hk.symm\n· intro c hc\n  have h : c = 19990504 := (Option.some.inj hc).symm\n  subst h\n  decide",
-   "same_case_doctrine": []
+   "proof": "intro ⟨c, hc, _, k, hk, hlt⟩\nobtain ⟨r, hr, hw⟩ := hf.f4\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt (le_addYears_of_le (ha.a1 r k hr hk) (hw c hc)))",
+   "model": "claimDate := some 19990504\nregisteredOn := some 19970101\nknewOn := fun d => d = 19970101",
+   "consistent_proof": "refine ⟨⟨Or.inl rfl, rfl, rfl, ⟨19970101, rfl, ?_⟩⟩, ⟨?_⟩⟩\n· intro c hc\n  have h : c = 19990504 := (Option.some.inj hc).symm\n  subst h\n  decide\n· intro r k hr hk\n  have h : r = 19970101 := (Option.some.inj hr).symm\n  have h2 : k = 19970101 := hk\n  subst h h2\n  exact Nat.le_refl _",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s77의 결론이 '위 규정'(민법 제766조 제1항)에 따른 항변을 배척한 조치가 정당하다는 것이고, 제2항의 항변은 s78 아래에서 따로 판단했다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   },
   {
    "id": "2006다17539-4",
@@ -776,28 +797,30 @@
      "quote": "위 가압류신청일(1999. 5. 4.)이나 이 사건 소제기일(1999. 9. 30.)",
      "prop": "w.claimDate = some 19990504 ∨ w.claimDate = some 19990930",
      "note": "s89의 '위와 같이 가압류를 신청하였거나 이 사건 소를 제기한 선정자들'이 가리키는 날짜다. 선정자별로 어느 쪽인지는 적혀 있지 않아 논리합으로 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s77",
+     "quote": "고엽제후유증환자 등록일부터 위 가압류신청일(1999. 5. 4.)이나 이 사건 소제기일(1999. 9. 30.)까지 민법 제766조 제1항에서 정한 3년의 소멸시효기간이 경과한 선정자들을 제외한 나머지 선정자들",
+     "prop": "∃ r, w.registeredOn = some r ∧ ∀ c, w.claimDate = some c → c ≤ addYears r 3",
+     "note": "이 쟁점의 선정자들은 등록일부터 3년이 지난 선정자들(s92, 쟁점 5)을 뺀 나머지다. r은 등록일(날짜는 판결문에 없다)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s134",
-     "quote": "민법 제766조 제1항에서 정한 소멸시효기간은 경과하지 아니하고",
-     "prop": "∀ k c, w.knewOn k → w.claimDate = some c → c ≤ addYears k 3",
-     "note": "이 쟁점의 선정자들(s134의 ②)에 대해 '안 날부터 3년'이 권리행사 때까지 지나지 않았다는 판단을 규칙 술어(¬ ShortLapsed w) 대신 그 내용으로 옮겼다(청구 근거 요건은 뺐다)."
+     "src": "s87",
+     "quote": "장기소멸시효기간 경과 선정자들이 고엽제후유증환자로 등록하여 자신의 피부 질환이 염소성여드름에 해당하고 그것이 피고들이 제조·판매한 고엽제에 노출된 것과 관련이 있다는 점을 알게 됨으로써 피고들에 대한 손해배상청구권의 존재에 관하여 인식할 수 있게 되기까지는 이들에게 객관적으로 피고들을 상대로 고엽제 피해와 관련한 손해배상청구권을 행사할 것을 기대하기 어려운 장애사유가 있었다고 봄이 상당하다",
+     "prop": "∀ r, w.registeredOn = some r → w.barLiftedOn r",
+     "note": "등록으로 청구권의 존재를 인식할 수 있게 되기까지 객관적 장애사유가 있었다는 판단. 장애가 등록 때 해소되었다는 뜻으로 옮겼다(s93도 등록으로 장애사유가 소멸했다고 한다).",
+     "disputed": true
     },
     {
      "name": "a2",
-     "src": "s87",
-     "quote": "장기소멸시효기간 경과 선정자들이 고엽제후유증환자로 등록하여 자신의 피부 질환이 염소성여드름에 해당하고 그것이 피고들이 제조·판매한 고엽제에 노출된 것과 관련이 있다는 점을 알게 됨으로써 피고들에 대한 손해배상청구권의 존재에 관하여 인식할 수 있게 되기까지는 이들에게 객관적으로 피고들을 상대로 고엽제 피해와 관련한 손해배상청구권을 행사할 것을 기대하기 어려운 장애사유가 있었다고 봄이 상당하다",
-     "prop": "∃ r, w.knewOn r ∧ w.barLiftedOn r",
-     "note": "r은 고엽제후유증환자 등록일이다. 등록으로 손해와 가해자를 알게 되었고 그때까지 객관적 장애사유가 있었다는 판단이다. 등록 무렵을 '안 날'로 본 것은 s76(원심)·s77(수긍)과 같다. '인식할 수 있게 되기까지'를 knewOn으로 옮긴 점은 검토가 필요하다."
-    },
-    {
-     "name": "a3",
      "src": "s89",
      "quote": "위 나머지 선정자들 개개인이 고엽제후유증환자 등록 후 민법상 시효정지의 경우에 준하는 단기간 내에 피고들을 상대로 가압류신청을 하거나 소제기를 하는 등 권리행사를 하는 데에는 상당한 어려움이 있었던 점 등 매우 특수한 사정이 있었고",
-     "prop": "w.specialDelay"
+     "prop": "w.specialDelay",
+     "disputed": true
     }
    ],
    "goal": "DefenseBarred w",
@@ -806,11 +829,13 @@
     "reasonable_period"
    ],
    "status": "proved",
-   "note": "등록일부터 3년 안에 권리를 행사했다는 점은 한 구절로 적혀 있지 않아, 등록으로 알게 되었다는 판단(a2)과 안 날부터 3년이 지나지 않았다는 판단(a1)에서 끌어냈다.",
-   "proof": "obtain ⟨r, hk, hb⟩ := ha.a2\nrcases hf.f1 with hc | hc\n· exact Or.inr (Or.inr ⟨r, _, Or.inl hb, hc, .special ha.a3 (ha.a1 r _ hk hc)⟩)\n· exact Or.inr (Or.inr ⟨r, _, Or.inl hb, hc, .special ha.a3 (ha.a1 r _ hk hc)⟩)",
-   "model": "claimDate := some 19990504\nknewOn := fun d => d = 19970101\nbarLiftedOn := fun d => d = 19970101\nspecialDelay := True",
-   "consistent_proof": "refine ⟨⟨Or.inl rfl⟩, ⟨?_, ⟨19970101, rfl, rfl⟩, True.intro⟩⟩\nintro k c hk hc\nhave h : c = 19990504 := (Option.some.inj hc).symm\nhave hk' : k = 19970101 := hk\nsubst h\nsubst hk'\ndecide",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, hr, hw⟩ := hf.f2\nrcases hf.f1 with hc | hc\n· exact Or.inr (Or.inr ⟨r, _, Or.inl (ha.a1 r hr), hc, .special ha.a2 (hw _ hc)⟩)\n· exact Or.inr (Or.inr ⟨r, _, Or.inl (ha.a1 r hr), hc, .special ha.a2 (hw _ hc)⟩)",
+   "model": "claimDate := some 19990504\nregisteredOn := some 19970101\nbarLiftedOn := fun d => d = 19970101\nspecialDelay := True",
+   "consistent_proof": "refine ⟨⟨Or.inl rfl, ⟨19970101, rfl, ?_⟩⟩, ⟨fun r hr => (Option.some.inj hr).symm, True.intro⟩⟩\nintro c hc\nhave h : c = 19990504 := (Option.some.inj hc).symm\nsubst h\ndecide",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006다17539-5",
@@ -829,15 +854,23 @@
      "quote": "위 가압류신청일(1999. 5. 4.)이나 이 사건 소제기일(1999. 9. 30.)",
      "prop": "w.claimDate = some 19990504 ∨ w.claimDate = some 19990930",
      "note": "s92의 '가압류를 신청하거나 그러한 가압류 신청 없이 이 사건 소를 제기하였고'가 가리키는 날짜다. 선정자 1,725, 6,586, 9,742가 각각 어느 쪽인지는 적혀 있지 않아 논리합으로 옮겼다."
+    },
+    {
+     "name": "f2",
+     "src": "s92",
+     "quote": "위 선정자들은 모두 고엽제후유증환자로 등록한 날부터 3년이 경과한 후에 피고들의 특허권 중 일부에 대한 가압류를 신청하거나 그러한 가압류 신청 없이 이 사건 소를 제기하였고",
+     "prop": "∃ r, w.registeredOn = some r ∧ ∀ c, w.claimDate = some c → addYears r 3 < c",
+     "note": "r은 등록일(날짜는 판결문에 없다)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s93",
-     "quote": "고엽제후유증환자로 등록함으로써 피고들에 대한 손해배상청구권의 존재를 인식하였고 그 손해배상청구권의 행사도 가능하게 되었다고 할 것이어서 객관적으로 권리행사를 기대하기 어려운 장애사유도 소멸하였다고 할 것인데, 그때부터 3년이 경과한 후에야 가압류를 신청하거나 가압류 신청 없이 이 사건 소를 제기하는 등 권리행사를 한 것이므로",
-     "prop": "∃ r, w.barLiftedOn r ∧ ∀ c, w.claimDate = some c → addYears r 3 < c",
-     "note": "r은 고엽제후유증환자 등록일이다(날짜는 판결문에 없다). 등록일부터 3년이 지난 뒤의 권리행사라는 사실은 s92(원심판결 이유에 따른 인정)에도 있다."
+     "quote": "고엽제후유증환자로 등록함으로써 피고들에 대한 손해배상청구권의 존재를 인식하였고 그 손해배상청구권의 행사도 가능하게 되었다고 할 것이어서 객관적으로 권리행사를 기대하기 어려운 장애사유도 소멸하였다고 할 것인데",
+     "prop": "∀ r, w.registeredOn = some r → w.barLiftedOn r",
+     "note": "같은 날 선고된 짝 사건 2006다17553에 같은 문장이 있으나 사실상 같은 다툼이라 규칙의 근거로 쓰지 않았다.",
+     "disputed": true
     }
    ],
    "goal": "LateAfterRelief w",
@@ -846,10 +879,13 @@
    ],
    "status": "proved",
    "note": "법원이 이 쟁점에서 판단한 것은 권리남용 재항변의 배척이어서 요건 목표 LateAfterRelief w를 증명했다. 이 선정자들의 시효기간 경과 자체(Lapsed w)는 청구 근거가 불법행위라는 구절(w.basis)을 집지 못해 목표로 삼지 않았다.",
-   "proof": "obtain ⟨r, hb, h⟩ := ha.a1\nrcases hf.f1 with hc | hc\n· exact ⟨r, _, Or.inl hb, hc, h _ hc⟩\n· exact ⟨r, _, Or.inl hb, hc, h _ hc⟩",
-   "model": "claimDate := some 19990504\nbarLiftedOn := fun d => d = 19950101",
-   "consistent_proof": "refine ⟨⟨Or.inl rfl⟩, ⟨⟨19950101, rfl, ?_⟩⟩⟩\nintro c hc\nhave h : c = 19990504 := (Option.some.inj hc).symm\nsubst h\ndecide",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, hr, h⟩ := hf.f2\nrcases hf.f1 with hc | hc\n· exact ⟨r, _, Or.inl (ha.a1 r hr), hc, h _ hc⟩\n· exact ⟨r, _, Or.inl (ha.a1 r hr), hc, h _ hc⟩",
+   "model": "claimDate := some 19990504\nregisteredOn := some 19950101\nbarLiftedOn := fun d => d = 19950101",
+   "consistent_proof": "refine ⟨⟨Or.inl rfl, ⟨19950101, rfl, ?_⟩⟩, ⟨fun r hr => (Option.some.inj hr).symm⟩⟩\nintro c hc\nhave h : c = 19990504 := (Option.some.inj hc).symm\nsubst h\ndecide",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

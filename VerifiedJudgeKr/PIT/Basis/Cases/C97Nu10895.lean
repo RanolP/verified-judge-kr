@@ -56,7 +56,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Era
   have hP : ¬ PublicGround w := not_public_of_date w 19941226 hf.f1 (by decide)
   refine ⟨hB, by simp [DecHas, Has, hf.f1], hP, fun hp => ?_⟩
   simp only [Lawful, hf.f8]
-  refine Or.inl ⟨hS, ?_, hP⟩
+  refine Or.inl ⟨hS, ?_, not_binds w (fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2) (Or.inl (by simp [DecLacks, Lacks, hf.f1]))⟩
   intro g
   cases g with
   | docs _ hl _ _ => simp [DecLacks, Lacks, hf.f1] at hl

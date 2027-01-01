@@ -141,14 +141,15 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "실지조사한 다른 3개월분의 수입",
-     "prop": "w.sameObjectPartActual = true"
+     "quote": "같은 1987. 제1기분 과세기간의 실지조사한 다른 3개월분의 수입",
+     "prop": "(⟨.incomeTax, 1987, 1⟩ : TaxObject) ∈ w.auditedParts",
+     "note": "합산해 \"당해년도의 총수입금액\"으로 삼은 1987년분 종합소득세다. 사업장은 그 다방 하나다(s11, s17 \"단일 사업장\")."
     },
     {
      "name": "f2",
      "src": "s17",
-     "quote": "위와 같이 추계한 3개월분의 수입을 같은 1987. 제1기분 과세기간의",
-     "prop": "w.sameObjectPartEstimated = true"
+     "quote": "피고가 위와 같이 추계한 3개월분의 수입을",
+     "prop": "(⟨.incomeTax, 1987, 1⟩ : TaxObject) ∈ w.estimatedParts"
     }
    ],
    "assessments": [],
@@ -157,12 +158,15 @@
    ],
    "status": "proved",
    "goal": "Mixed w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "s17의 처분 내용 구절을 썼다. 비교 사업자의 유사성(추계방법의 합리성) 부분은 증명하지 않았다.",
-   "model": "sameObjectPartActual := true\nsameObjectPartEstimated := true",
+   "proof": "exact ⟨_, hf.f1, hf.f2⟩",
+   "note": "s17의 처분 내용 구절을 썼다. 비교 사업자의 유사성(추계방법의 합리성) 부분은 증명하지 않았다. \"단일 과세목적물\"이라는 말은 전제로 받지 않고 같은 해 같은 사업장의 총수입금액이라는 사실에서 끌어냈다.",
+   "model": "auditedParts := [⟨.incomeTax, 1987, 1⟩]\nestimatedParts := [⟨.incomeTax, 1987, 1⟩]",
    "same_case_doctrine": [
     "mixed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

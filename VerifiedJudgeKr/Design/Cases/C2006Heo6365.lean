@@ -23,7 +23,7 @@ namespace I1
 [s34] 원문: "이 사건 권리범위확인 심판청구가 확인의 이익이 없어 부적법하다고 할 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s25] 원문: "소극적 권리범위확인심판을 청구하였는데" -/
   f1 : w.scopeKind = some .negative
@@ -31,9 +31,13 @@ structure Findings (w : World) : Prop where
   f2 : w.plansToPractise ≠ some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f3 : w.aliveAtDecision = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.baseEnded = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.targetUndisputed = none
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoScopeInterest w := by
-  simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]
+  simp [NoScopeInterest, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +48,7 @@ def model : World :=
     plansToPractise := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

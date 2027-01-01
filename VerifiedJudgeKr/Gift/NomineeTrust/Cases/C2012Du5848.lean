@@ -68,7 +68,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f4
   refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
   · simp [Has, hf.f1]
   · simp [Target, hf.f2]
@@ -83,7 +82,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20041231
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

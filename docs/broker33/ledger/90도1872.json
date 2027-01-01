@@ -154,7 +154,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "agent_is_client"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

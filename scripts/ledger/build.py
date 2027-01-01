@@ -13,12 +13,13 @@
    "findings":    [{"name": "f1", "src": "s9", "quote": "…", "prop": "w.form = .transfer"}],
    "assessments": [{"name": "a1", "src": "s9", "quote": "…", "prop": "¬ w.rational"}],
    "goal": "Denied w",
-   "doctrines_used": ["rationality"],
+   "doctrines_used": ["rationality"],            # 증명이 실제로 기대는 법리만
+   "strength": {"reviewed": "2027-01", "goal_matches": "…", "basis_law": ["…"]},   # strength.py 머리말
    "status": "proved" | "unproved",
    "proof": "Lean 전술 줄들",                     # status = proved일 때
    "model": "World.base에서 바꿀 필드 줄들",       # 가정을 만족하는 모델
    "consistent_proof": "(선택) Lean 전술",
-   "unproved_kind": "no_facts|vocab_gap|rule_gap|rule_conflict|court_undetermined|other",
+   "unproved_kind": "no_facts|vocab_gap|rule_gap|rule_conflict|court_undetermined|circular|other",
    "unproved_reason": "…",
    "partial": {"goal": "TypeMet w ∧ ¬ w.rational", "proof": "…"}   # (선택) 미증명일 때 증명되는 부분
  }]
@@ -58,6 +59,7 @@ UNPROVED_KINDS = {
     'rule_gap': '규칙이 이 쟁점의 법리를 담고 있지 않음',
     'rule_conflict': '규칙이 법원과 반대 결론을 냄',
     'court_undetermined': '법원이 결론을 내지 않음(파기환송 등)',
+    'circular': '다툰 판단을 그대로 전제로 받아야만 증명됨',
     'other': '그 밖',
 }
 

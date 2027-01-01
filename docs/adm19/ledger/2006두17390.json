@@ -136,7 +136,10 @@
     "absorb",
     "absorb_after_22_2",
     "contest_first"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

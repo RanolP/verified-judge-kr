@@ -134,6 +134,12 @@
      "src": "s9",
      "quote": "이 사건 부동산 취득자금의 일부인 금 183,409,000원 중 금 84,189,000원을 제외한 나머지 자금",
      "prop": "w.fundKind = .acquisition"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "원고가 간호사 및 조산원으로서",
+     "prop": "w.regularJob = some true"
     }
    ],
    "assessments": [
@@ -141,7 +147,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "원고에게 상당한 수입이 예상되는 직업이 있었고 또 그로 인하여 실제로도 상당한 소득이 있었던 것으로 인정되는 이상",
-     "prop": "w.ownMeans"
+     "prop": "w.ownMeans",
+     "disputed": true
     }
    ],
    "goal": "¬ FundPresumed w",
@@ -149,12 +156,15 @@
     "own_means"
    ],
    "status": "proved",
-   "proof": "exact not_fundPresumed_of_ownMeans w ha.a1",
-   "model": "statute := .inheritanceTaxAct\nownMeans := True",
+   "proof": "exact not_fundPresumed_of_ownMeans w hf.f3 ha.a1",
+   "model": "statute := .inheritanceTaxAct\nregularJob := some true\nownMeans := True",
    "note": "원심의 인정·판단(s9)을 대법원이 s10에서 '원심의 위와 같은 사실인정과 판단은 정당하여 이를 모두 수긍할 수 있고'라고 받아들였다(증여세 부분 상고기각). 직업과 상당한 소득이 있다는 판단(ownMeans)을 전제로 받았고 인정사실은 증명에 쓰이지 않았다. 183,409,000원은 취득자금의 '일부'이고 쟁점은 그중 84,189,000원을 뺀 나머지라 fundAmount로 옮기지 않았다. 저축·계·전세보증금·융자금·매각대금으로 순차 매입했다는 인정은 금액이 없어 sources로 옮기지 않았다.",
    "same_case_doctrine": [
     "own_means"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

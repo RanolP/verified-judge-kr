@@ -308,15 +308,18 @@
    ],
    "conclusion": {
     "src": "s41",
-    "quote": "과소신고가산세의 산정방법 등에 관한 법리를 오해하여"
+    "quote": "과소신고가산세의 산정방법 등에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
    },
    "model": "kind := some .underReport\nsplitFormula := some true",
    "status": "proved",
-   "goal": "¬ MethodCorrect w",
-   "proof": "intro h\nexact h hf.f2",
+   "goal": "¬ Lawful w",
+   "proof": "intro h\nexact h.2.2.2.1 hf.f2",
    "same_case_doctrine": [
     "modifiedFormula"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

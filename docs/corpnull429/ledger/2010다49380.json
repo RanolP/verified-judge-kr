@@ -174,7 +174,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "new_ground_barred"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010다49380-2",
@@ -205,7 +208,11 @@
    "assessments": [],
    "same_case_doctrine": [
     "pro_rata_test"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 상고이유(s13)는 제3자배정이어서 정관의 근거가 필요하다는 것뿐이고, 결론(s16)도 \"위 주장과 같은 사정만으로\" 제3자배정이나 무효가 되지 않는다는 데 그친다. s17도 정관의 근거가 필요하지 않다는 결론만 유지했다"
+   }
   }
  ]
 }

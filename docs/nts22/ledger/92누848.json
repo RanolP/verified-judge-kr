@@ -212,7 +212,10 @@
    "model": "provisionalOn := some 19891220\nbalanceUnpaid := some true\nspecialSurtax := some true",
    "same_case_doctrine": [
     "special_surtax_settlement"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

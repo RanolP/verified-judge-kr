@@ -166,37 +166,58 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "조합 명의로 일반분양하고",
-     "prop": "w.supplier = some .organization"
+     "quote": "조합원에게 분양하고 남은 아파트와 상가를 조합 명의로 일반분양하고",
+     "prop": "w.supplier = some .organization",
+     "note": "조합이 독립한 계산 아래 신축해 분양했다(같은 문장)."
     },
     {
      "name": "f2",
      "src": "s13",
-     "quote": "서울특별시 관악구청장으로부터 인가를 받아 설립된 사실",
+     "quote": "제44조의 규정에 의하여 서울특별시 관악구청장으로부터 인가를 받아 설립된 사실",
      "prop": "w.orgAuthorizedOrRegistered = true"
     },
     {
      "name": "f3",
      "src": "s12",
-     "quote": "1995. 3. 7.",
-     "prop": "w.orgEstablished = some 19950307"
-    }
-   ],
-   "assessments": [
+     "quote": "한양연립재건축조합(이하 '이 사건 주택조합'이라 한다)은 1995. 3. 7.",
+     "prop": "w.orgEstablished = some 19950307",
+     "note": "다음 문장(s13)의 \"인가를 받아 설립된 사실\"로 이어진다."
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s13",
-     "quote": "이 사건 주택조합은 이른바 비법인사단으로",
-     "prop": "w.unincorporated"
+     "quote": "구 주택건설촉진법(2003. 5. 9. 법률 제6916호 주택법으로 전문 개정되기 전의 것, 이하 '주택건설촉진법'이라 한다) 제44조의 규정에 의하여",
+     "prop": "w.orgKind = some .rebuildUnion",
+     "note": "이름이 재건축조합이고(s12) 연립주택을 철거해 재건축사업을 하는 조합이다."
     }
    ],
-   "model": "supplier := some .organization\norgAuthorizedOrRegistered := true\norgEstablished := some 19950307\nunincorporated := True",
-   "doctrines_used": [],
+   "model": "supplier := some .organization\norgAuthorizedOrRegistered := true\norgEstablished := some 19950307\norgKind := some .rebuildUnion",
+   "doctrines_used": [
+    "rebuild_union"
+   ],
    "status": "proved",
    "goal": "¬ Liable w",
-   "proof": "have hsep : SeparateEntity w :=\n  Or.inl ⟨ha.a1, Or.inr ⟨hf.f2, Or.inr ⟨19950307, hf.f3, by decide⟩⟩⟩\nrefine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])\ncases h <;> simp_all [hf.f1]",
-   "note": "s12의 날짜는 s13의 \"인가를 받아 설립된 사실\"로 이어지는 문장이다. 2000년대 이전 공급일은 판결에 없으나 조합이 설립된 뒤의 공급이다.",
-   "same_case_doctrine": []
+   "proof": "have hsep : SeparateEntity w :=\n  Or.inl ⟨Or.inr hf.f4, Or.inr ⟨hf.f2, Or.inr ⟨19950307, hf.f3, by decide⟩⟩⟩\nrefine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])\ncases h <;> simp_all [hf.f1]",
+   "note": "비법인사단이라는 판단(s13)을 전제로 받지 않고, 주택건설촉진법에 따라 설립된 재건축조합이라는 사실과 다른 판결의 법리로 끌어낸다. 공급일은 판결에 없으나 조합이 설립된 뒤의 공급이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제2조 제2항",
+      "quote": "제1항의 규정에 의한 납세의무자에는 개인, 법인과 법인격 없는 사단, 재단 기타의 단체를 포함한다",
+      "via": "2003두5754 s11"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제13조 제1항",
+      "quote": "주무관청의 허가 또는 인가를 받아 설립되거나 법령에 의하여 주무관청에 등록한 사단",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     }
+    ]
+   }
   }
  ]
 }

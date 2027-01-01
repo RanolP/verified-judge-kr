@@ -59,7 +59,8 @@ inductive Role
   | agent
   /-- 대리인이 발행한 수표의 본인이다(제3조 제2항). -/
   | principal
-  /-- 수표에 발행인이나 그 대표자로 적혀 있으나, 피고인 모르게 다른 사람이 그 명의를 모용해 발행했다. -/
+  /-- 수표에 발행인이나 그 대표자로 적혀 있으나, 다른 사람이 권한 없이 그 명의를 모용해 발행했다.
+  피고인이 몰랐는지는 `unawareOfIssue`에 따로 적는다. -/
   | impersonated
   /-- 위의 어느 것도 아니다(소지인, 배서인, 제3자 등). -/
   | outsider
@@ -123,7 +124,7 @@ inductive Recovery
   | byDrawer
   /-- 공범이 수표를 회수했다. -/
   | byAccomplice
-  /-- 법원이 조문의 '회수'로 인정했으나 누가 회수했는지는 적지 않았다. -/
+  /-- 수표가 회수되었다고 인정되었고, 누가 회수했는지는 적혀 있지 않다. -/
   | byUnnamed
   /-- 수표는 돌려받지 못한 채 수표금 상당액을 변제공탁했다. -/
   | depositOnly
@@ -168,7 +169,7 @@ inductive ForgeAct
   | alterWithoutAuthority
   /-- 백지수표를 보충권의 범위를 넘어 보충했다. -/
   | overfill
-  /-- 만든 수표에 발행인의 날인이 없다. -/
+  /-- 만든 수표에 발행인의 날인이 없다. 수표법이 서명만으로도 발행할 수 있게 한 뒤(1995. 12. 6. 개정)에 서명이 있는 수표는 넣지 않는다. -/
   | unsealed
   /-- 발행 관계는 그대로 두고 배서만 위조했다. -/
   | endorsementOnly
@@ -182,6 +183,8 @@ structure World where
   charge : Charge
   role : Option Role
   act : Option Act
+  /-- 그 수표가 피고인이 모르게 발행되었다. -/
+  unawareOfIssue : Option Bool
   /-- 행위일: 제2조·제5조는 수표를 실제로 발행(작성·교부)·위조한 날, 제4조는 신고한 날. 수표에 적힌 발행일이 아니다. -/
   actDate : Option Date
   -- 제2조 제1항
@@ -211,8 +214,12 @@ structure World where
   authorityMax : Option Nat
   /-- 백지로 둔 발행일을 보충한 날. 발행일이 아닌 백지의 보충일은 적지 않는다. -/
   filledOn : Option Date
-  /-- [평가] 발행일의 백지보충권을 행사할 수 있게 된 날. -/
-  fillableFrom : Option Date
+  /-- 발행인이 발행일을 백지로 수표를 주면서 "이날까지 원인채무를 갚지 않으면 발행일을 보충해 제시하라"고 정한 날. -/
+  fillAgreedOn : Option Date
+  /-- 발행인이 그 원인채무를 갚았다/갚지 않았다. -/
+  debtPaid : Option Bool
+  /-- 발행인이 그 뒤 소지인에게 보충권을 새로 주었다(제시를 더 미루기로 한 약정을 포함한다). -/
+  newFillRight : Option Bool
   -- 제시되지 않으리라는 신뢰
   /-- 발행 당시 수표가 제시되지 않으리라고 피고인이 믿었다는 사정이 있는지. -/
   trustedNoPresent : Option Bool
@@ -241,7 +248,7 @@ structure World where
   -- 아래는 2027-01에 더한 사실 필드다.
   /-- 공소가 제기된 날. -/
   prosecutedOn : Option Date
-  /-- 그 죄를 사면 대상으로 하는 일반사면령이 시행된 날(그 전에 범한 죄를 사면한다). -/
+  /-- 1963년의 일반사면령(각령 제1678호)이 시행된 날. -/
   amnestyOn : Option Date
   /-- 발행인(법인의 대표자)이 아닌 다른 사람이 발행인 본인의 위임이나 동의 없이 발행일자를 정정했다. -/
   correctedByOther : Option Bool
@@ -301,7 +308,8 @@ def ActSince (w : World) (d : Date) : Prop :=
   | some a => d ≤ a
   | none => True
 
-/-- 적용 법조가 행위 당시 있었다. 제2조 제1항~제3항과 제4조는 1966. 3. 29.부터,
+/-- 적용 법조가 행위 당시 있었다(형법 제1조 제1항). 제4조의 행위일은 금융기관에 신고한 날이다: [법리 false_report_complete] 그 죄는 허위신고를
+한 때 성립한다(72도570, 2004도1168). 제2조 제1항~제3항과 제4조는 1966. 3. 29.부터,
 제5조와 구 제2조 제4호는 1961. 9. 1.부터이고, 구 제2조 제4호는 1966. 3. 29. 전까지다. -/
 def InForce (w : World) : Prop :=
   match w.charge with
@@ -316,16 +324,18 @@ def InForce (w : World) : Prop :=
 대리인과 본인(제3조 제2항), 또는 그와 공모한 공동정범(형법 제30조).
 * 법인 자신의 책임은 1966. 3. 29.부터다. 1961년 법 제4조 제2항은 대표자·작성자만 처벌했다.
 * [법리] 제3조 제2항의 대리인은 대리관계를 표시해 발행한 사람이다(80도1603).
-* [법리] 명의를 모용당한 사람은 발행·작성한 자가 아니다(83도2565). -/
+* [법리 impersonated_not_drawer] 명의를 모용당한 사람은 발행·작성한 자가 아니다(83도2565, 82도2103). 공모(형법 제30조)에는 의사의 합치가 있어야 하므로
+  피고인이 모르게 발행되었으면 공동정범도 아니다. -/
 def Drawer (w : World) : Prop :=
   (match w.role with
    | some .issuer | some .borrower | some .corpSigner => True
    | some .corp => w.charge ≠ .oldShort ∧ w.charge ≠ .oldIllegal
    | some .agent | some .principal => w.agencyShown = some true
-   | some .impersonated | some .outsider | none => False) ∨ w.conspired
+   | some .impersonated | some .outsider | none => False) ∨ (w.conspired ∧ w.unawareOfIssue ≠ some true)
 
-/-- [법리] 발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이다. 이미 발행된 수표의 정정(2000도2840)과
-백지보충(2002도4464, 2003도6631, 67도1429)은 발행도 작성도 아니다.
+/-- [법리 issue_is_delivery] 발행은 수표용지에 기본요건을 작성해 상대방에게 교부하는 것이다. 이미 발행된 수표의 정정(2000도2840)과
+백지보충(2002도4464, 2003도6631)은 발행이 아니다. [법리 filling_not_drawing] 백지보충은 작성도 아니다(67도1429, 81도1495).
+제2조 제1항 제2호와 제2항은 모두 "발행한 수표", "수표를 발행한 후에"라고 적어 발행이 있어야 한다.
 작성만 하고 교부하지 않은 수표를 "작성한 자"로 볼지는 옮기지 않았다. -/
 def Issued (w : World) : Prop := w.act = some .delivered
 
@@ -343,8 +353,8 @@ def CorpExcused (w : World) : Prop := w.role = some .corp ∧ CareProviso w ∧ 
   마지막 날이 휴일이거나 외국에서 발행했으면 `periodLastDay`를 본다. 판결문이 휴일을 말하지 않은 것만으로 기간을 넘겼다고
   하지 않으려고, 날짜가 10일을 넘은 때의 부정 결론은 법원이 기간을 넘겼다고 인정한 구절(`withinPeriod = some false`)이 있어야 나온다.
 * 날짜를 모르면 법원의 직접 인정(`withinPeriod`)을 따른다.
-* [법리] 문언으로 발행일을 정할 수 없으면 제시기간을 지켰는지 확정할 수 없어 적법한 제시가 아니다
-  (98도3013, 2003도3099). -/
+* [법리 date_needed] 문언으로 발행일을 정할 수 없으면 제시기간을 지켰는지 확정할 수 없어 적법한 제시가 아니다
+  (83도340, 98도3013, 2003도3099, 82도1531). -/
 def PresentedInTime (w : World) : Prop :=
   match w.faceDate with
   | some .blank => False
@@ -356,23 +366,27 @@ def PresentedInTime (w : World) : Prop :=
      | none => w.withinPeriod = some true)
   | none => w.withinPeriod = some true
 
-/-- 제2조 제2항이 정한 사유(예금부족, 거래정지처분, 수표계약의 해제·해지)로 지급되지 않았다. -/
+/-- 제2조 제2항이 정한 사유(예금부족, 거래정지처분, 수표계약의 해제·해지)로 지급되지 않았다.
+[법리 listed_causes_only] 이 사유는 제한적으로 열거된 것이다(90도1317, 2006도5147).
+[법리 actual_cause] 실제로 거절된 사유로 정한다. 사고신고로 거절되었으면 그 신고가 없었더라도 예금이 모자라 거절되었으리라는 사정이나
+신고가 허위였다는 사정은 보지 않는다(2006도5147). -/
 def RefusedForListedCause (w : World) : Prop :=
   w.refusal = some .shortFunds ∨ w.refusal = some .suspended ∨ w.refusal = some .terminated
 
-/-- [법리] 보전처분이 있은 뒤에 제시되었으면 은행이 예금부족이라고 적었어도 거절은 법률이 가한 지급제한에 따른 것이어서
+/-- [법리 legal_restraint] 보전처분이 있은 뒤에 제시되었으면 은행이 예금부족이라고 적었어도 거절은 법률이 가한 지급제한에 따른 것이어서
 제2조 제2항의 죄가 되지 않는다(90도1317). -/
 def LegalRestraint (w : World) : Prop := w.restrainedAtPresent = some true
 
-/-- [법리] 법인의 대표자가 수표를 발행한 뒤 대표자가 아닌 다른 사람이 대표자 본인의 위임이나 동의 없이 발행일자를 정정했으면,
-정정 전의 발행일자부터 센 지급제시기간 안에 제시되지 않은 이상 발행한 대표자를 제2조 제2항의 죄로 처벌할 수 없다(2007도727).
+/-- [법리 unauthorized_correction] 법인의 대표자가 수표를 발행한 뒤 대표자가 아닌 다른 사람이 대표자 본인의 위임이나 동의 없이 발행일자를 정정했으면,
+정정 전의 발행일자부터 센 지급제시기간 안에 제시되지 않은 이상 발행한 대표자를 제2조 제2항의 죄로 처벌할 수 없다(2007도727). 수표의 문언을 권한 없이 고치기 전에 기명날인한 사람은 원래의 문언에
+따라 책임을 진다는 수표법 제50조와 같은 생각이다.
 2027-01에 더했다. 법인 대표자에 관한 문장이라 `corpSigner`에만 적용한다. -/
 def LateBeforeCorrection (w : World) : Prop :=
   w.role = some .corpSigner ∧ w.correctedByOther = some true ∧ w.withinOriginal = some false
 
 /-! ## 백지보충 -/
 
-/-- [법리] 보충권의 범위를 넘는 금액 부분이다(94도2464, 98도180, 99도1201).
+/-- [법리 blank_within_authority] 보충권의 범위를 넘는 금액 부분이다(94도2464, 98도180, 99도1201).
 범위 안의 금액에는 책임을 지므로, 이 쟁점이 보는 금액 부분에 대해서만 말한다.
 권한의 상한과 적힌 금액을 알면 비교하고, 모르면 법원의 평가(`overPart`)를 따른다. -/
 def OverAuthority (w : World) : Prop :=
@@ -381,9 +395,14 @@ def OverAuthority (w : World) : Prop :=
     | some m, some n => m < n ∧ w.aboutExcess = some true
     | _, _ => w.overPart
 
-/-- [법리] 백지보충권을 행사할 수 있는 때부터 6개월이 지난 뒤 보충했다(2001도206). -/
+/-- [법리 fill_right_start] 발행일의 백지보충권을 행사할 수 있게 된 날: 수표를 준 원인관계에 비추어 당사자 사이에 수표상의 권리를
+행사할 수 있게 된 날이다(99다64018, 2007도2250). 갚지 않으면 보충해 제시하라고 정했으면 그 기한까지 갚지 않은 때다. -/
+def FillableFrom (w : World) (f : Date) : Prop := w.fillAgreedOn = some f ∧ w.debtPaid = some false
+
+/-- [법리 fill_right_6months] 백지보충권을 행사할 수 있는 때부터 6개월이 지난 뒤 보충했다(2001도206, 2007도2250).
+발행인이 보충권을 새로 주었으면 그 기한으로는 정하지 않는다(2001도206 s10의 "새로이 그 보충권을 수여하였다는 등의 다른 사정"). -/
 def FillExpired (w : World) : Prop :=
-  ∃ f g, w.fillableFrom = some f ∧ w.filledOn = some g ∧ sixMonthsAfter f < g
+  w.newFillRight ≠ some true ∧ ∃ f g, FillableFrom w f ∧ w.filledOn = some g ∧ sixMonthsAfter f < g
 
 /-! ## 고의 -/
 
@@ -400,7 +419,8 @@ def Mens (w : World) : Prop := w.foresaw ∧ ¬ TrustExcuse w
 def UnpaidCheck (w : World) : Prop :=
   Drawer w ∧ Issued w ∧ PresentedInTime w ∧ ¬ FillExpired w ∧ ¬ OverAuthority w
 
-/-- 문제 된 호의 사정이 있다. 거래정지처분일과 발행일을 알면 처분이 발행보다 먼저여야 한다(같은 날은 직접 인정이 필요하다). -/
+/-- 문제 된 호의 사정이 있다. 거래정지처분은 "거래정지처분을 받은 후에 발행한 수표"(구 제2조 제2호, 제2조 제1항 제2호)라는 문언대로
+처분이 발행보다 먼저여야 한다(같은 날은 직접 인정이 필요하다). 발행한 날은 적힌 날짜가 아니라 실제로 발행한 날이다(64도669). -/
 def IllegalGround (w : World) : Prop :=
   match w.illegalKind with
   | none => False
@@ -411,20 +431,21 @@ def IllegalGround (w : World) : Prop :=
   | some _ => w.groundFound = some true
 
 /-- 제4조의 주체다.
-[법리] 수표금액의 지급책임을 지거나 거래정지처분을 받는 발행명의인만 주체가 된다. 명의차용인이나 제3자는
+[법리 false_report_subject] 수표금액의 지급책임을 지거나 거래정지처분을 받는 발행명의인만 주체가 된다. 명의차용인이나 제3자는
 고의 없는 발행인을 이용한 간접정범으로도 처벌되지 않는다(2002도5939).
 발행명의인과의 공동정범(`conspired`)은 형법 제33조 본문에 따른 해석이다. -/
 def ReportSubject (w : World) : Prop :=
   w.reporter = some .drawer ∨ w.reporter = some .drawerCorpRep ∨ w.conspired
 
 /-- 발행 관계의 위조·변조다. 보충권을 넘은 보충을 제5조의 위조로 보는 것은 해석이다(94도2464, 99도1201은 유가증권위조죄라고만 했다).
-[법리] 발행인의 날인이 없어 유효한 수표의 외관을 갖추지 못했으면 위조가 아니다(85도1501).
-배서만의 위조는 넣지 않았다(2019도12022).
+[법리 unsealed_not_forged] 발행인의 날인이 없어 유효한 수표의 외관을 갖추지 못했으면 위조가 아니다(85도1501).
+[법리 endorsement_not_check_forgery] 배서만의 위조는 넣지 않았다(2019도12022).
 제5조는 형법 제214조와 달리 행사할 목적을 요건으로 적지 않는다. -/
 def ForgedCheck (w : World) : Prop :=
   w.forgeAct = some .makeWithoutAuthority ∨ w.forgeAct = some .alterWithoutAuthority ∨ w.forgeAct = some .overfill
 
-/-- 적용 법조의 죄가 성립한다. 제2조 제4항의 소추조건은 넣지 않았다(`Barred`). -/
+/-- 적용 법조의 죄가 성립한다. 제2조 제4항의 소추조건은 넣지 않았다(`Barred`).
+제4조의 죄는 지급제시가 적법했는지를 요건으로 두지 않았다([법리 false_report_no_valid_presentment], 2004도1168). -/
 def Offense (w : World) : Prop :=
   InForce w ∧
   match w.charge with
@@ -441,13 +462,13 @@ def Offense (w : World) : Prop :=
 /-! ## 소추조건: 제2조 제4항 -/
 
 /-- 제2조 제4항이 적용된다. 제2조 제2항·제3항의 죄에만 적용한다. 1993. 12. 10. 이후의 행위이거나
-[법리] 그 전의 행위라도 판결할 때 시행 중이면 적용한다(93도2642, 94도113). -/
+[법리 bar_pending] 그 전의 행위라도 판결할 때 시행 중이면 적용한다(93도2642, 94도113). -/
 def BarApplies (w : World) : Prop :=
   (w.charge = .dishonor ∨ w.charge = .negligent) ∧
   (w.barInForceAtRuling = some true ∨ ∃ a, w.actDate = some a ∧ 19931210 ≤ a)
 
-/-- [법리] 제1심판결 선고 전이다(94도475, 94도1832, 95도1367; 형사소송법 제232조 제1항·제3항의 취지).
-소송촉진법에 따른 궐석판결에 재심이 개시되면 재심의 제1심판결 선고 전까지다(2002도1228).
+/-- [법리 bar_before_first_judgment] 제1심판결 선고 전이다(94도475, 94도1832, 95도1367; 형사소송법 제232조 제1항·제3항의 취지).
+공소제기 전이면 제2조 제4항의 문언만으로 된다. [법리 bar_retrial] 소송촉진법에 따른 궐석판결에 재심이 개시되면 재심의 제1심판결 선고 전까지다(2002도1228).
 날짜로는 선고일보다 앞선 날만 인정한다(같은 날은 직접 인정이 필요하다). -/
 def InTime (w : World) (t : Option Timing) (on : Option Date) : Prop :=
   match t with
@@ -455,12 +476,13 @@ def InTime (w : World) (t : Option Timing) (on : Option Date) : Prop :=
   | some _ => True
   | none => ∃ d j, on = some d ∧ w.firstJudgmentOn = some j ∧ d < j
 
-/-- [법리] 발행인·작성자나 공범이 수표를 회수했다(공범의 회수: 99도900).
+/-- 제2조 제4항의 회수다. [법리 recovered_unnamed] 회수되었다고 인정되면 누가 회수했는지를 밝히지 않았어도 회수로 본다
+(93도3473, 94도113, 2005도4435). [법리 recovery_by_accomplice] 공범이 회수해도 된다(99도900, 2005도4435, 2009도9939).
 수표를 돌려받지 않은 변제공탁(94도789)과 제권판결(95도1971)은 회수가 아니다. -/
 def Recovered (w : World) : Prop := w.recovery = some .byDrawer ∨ w.recovery = some .byAccomplice ∨ w.recovery = some .byUnnamed
 
 /-- [법리] 처벌불원 의사는 표시할 당시의 소지인이 해야 한다. 환수받은 뒤 분실했으면 분실 당시의 소지인이 할 수 있다
-(95도1836, 98도3013, 2000도123). 발행인·공범은 여기의 소지인이 아니다(99도900). -/
+(95도1836, 98도3013, 2000도123). [법리 drawer_side_not_holder] 발행인·공범은 여기의 소지인이 아니다(99도900). -/
 def HolderWish (w : World) : Prop := w.wisher = some .holder ∨ w.wisher = some .lostHolder
 
 /-- 공소를 제기할 수 없다(공소기각 사유). -/
@@ -478,14 +500,14 @@ def BeforePriorFinal (w : World) : Prop :=
 
 /-! ## 면소 사유와 적용대상 (2027-01 추가) -/
 
-/-- [법리] 부정수표를 발행한 죄는 발행한 때 성립하므로 그때를 기준으로 일반사면령에 의해 사면되었는지 정한다
-(64도669, 65도324). 허위신고·위조는 발행이 아니어서 넣지 않는다. 사면령이 시행된 날의 발행은 말하지 않는다. -/
+/-- [법리 amnesty_by_issue_date] 1961년 법의 부정수표를 발행한 죄는 발행한 때 성립하고, 1963년의 일반사면령(각령 제1678호)은 그 시행 전에
+발행한 죄를 사면했다(64도669, 65도324). 그 사면령의 원문은 확인하지 못했다. 사면령이 시행된 날의 발행과 다른 죄는 말하지 않는다. -/
 def Amnestied (w : World) : Prop :=
-  w.charge ≠ .falseReport ∧ w.charge ≠ .forgery ∧
+  (w.charge = .oldShort ∨ w.charge = .oldIllegal) ∧
     ∃ a s : Nat, w.actDate = some a ∧ w.amnestyOn = some s ∧ a < s
 
 /-- 제2조 제2항의 죄에 관해 공소가 제기되기 전에 공소시효기간이 지났다.
-* [법리] 그 죄는 발행한 때 성립하므로(65도324, 95도2114) 시효도 발행한 날부터 진행한다(형사소송법 제252조 제1항. 78도2623, 85도2640, 2003도3394).
+* [법리 complete_at_issue] 그 죄는 발행한 때 성립하므로(95도2114) [법리 limitation_from_issue] 시효도 발행한 날부터 진행한다(형사소송법 제252조 제1항. 78도2623, 85도2640, 2003도3394).
 * 법정형이 5년 이하의 징역(1966. 3. 29.부터)이어서 시효기간은 5년이다(형사소송법 제249조 제1항 제4호. 법률 제8730호
   2007. 12. 21. 시행 전에 범한 죄, 같은 법 부칙 제3조). 시효의 초일은 산입하므로(제66조 제1항 단서) 5년 뒤 같은 날의 공소제기는 늦다.
 * 시효의 정지(제253조)는 보지 않는다. 그래서 면소 사유 전체보다 약하다. -/
@@ -493,7 +515,7 @@ def LimitationPassed (w : World) : Prop :=
   w.charge = .dishonor ∧ ∃ a p : Nat, w.actDate = some a ∧ w.prosecutedOn = some p ∧
     19660329 ≤ a ∧ a < 20071221 ∧ a + 50000 ≤ p
 
-/-- [법리] 발행지가 적히지 않은 국내수표도, 발행지의 흠결을 이유로 거절되지 않고 수표요건을 갖춘 수표처럼 예금부족 등을 이유로
+/-- [법리 place_not_needed] 발행지가 적히지 않은 국내수표도, 발행지의 흠결을 이유로 거절되지 않고 수표요건을 갖춘 수표처럼 예금부족 등을 이유로
 지급이 거절된 이상 그 흠결만으로 제2조 제2항의 적용대상에서 빠지지 않는다(83도1093, 83도340). 발행일의 기재 등 다른 요건은 보지 않는다. -/
 def NoPlaceInScope (w : World) : Prop :=
   w.placeBlank = some true ∧ w.domestic = some true ∧ RefusedForListedCause w
@@ -567,6 +589,7 @@ def World.base : World where
   charge := .dishonor
   role := none
   act := none
+  unawareOfIssue := none
   actDate := none
   illegalKind := none
   groundFound := none
@@ -582,7 +605,9 @@ def World.base : World where
   authorityMax := none
   aboutExcess := none
   filledOn := none
-  fillableFrom := none
+  fillAgreedOn := none
+  debtPaid := none
+  newFillRight := none
   trustedNoPresent := none
   barInForceAtRuling := none
   recovery := none
@@ -689,14 +714,19 @@ example : ¬ CorpExcused { full with role := some .corpSigner, corpCare := True,
   simp [CorpExcused]
 
 /-- 백지보충권: 6개월이 되는 날의 보충은 유효하고 다음 날부터 늦다. 8. 31.의 6개월 뒤는 2월 말일이다. -/
-example : ¬ FillExpired { full with fillableFrom := some 20000115, filledOn := some 20000715 } := by
-  simp [FillExpired, sixMonthsAfter]
-example : FillExpired { full with fillableFrom := some 20000115, filledOn := some 20000716 } := by
-  simp [FillExpired, sixMonthsAfter]
-example : ¬ FillExpired { full with fillableFrom := some 20000831, filledOn := some 20010228 } := by
-  simp [FillExpired, sixMonthsAfter]
-example : FillExpired { full with fillableFrom := some 20000831, filledOn := some 20010301 } := by
-  simp [FillExpired, sixMonthsAfter]
+example : ¬ FillExpired { full with fillAgreedOn := some 20000115, debtPaid := some false, filledOn := some 20000715 } := by
+  simp [FillExpired, FillableFrom, sixMonthsAfter, full, World.base]
+example : FillExpired { full with fillAgreedOn := some 20000115, debtPaid := some false, filledOn := some 20000716 } := by
+  simp [FillExpired, FillableFrom, sixMonthsAfter, full, World.base]
+example : ¬ FillExpired { full with fillAgreedOn := some 20000831, debtPaid := some false, filledOn := some 20010228 } := by
+  simp [FillExpired, FillableFrom, sixMonthsAfter, full, World.base]
+example : FillExpired { full with fillAgreedOn := some 20000831, debtPaid := some false, filledOn := some 20010301 } := by
+  simp [FillExpired, FillableFrom, sixMonthsAfter, full, World.base]
+/-- 갚았다는 사실만 있거나 보충권을 새로 주었으면 처음 기한으로는 시효가 지났다고 하지 않는다. -/
+example : ¬ FillExpired { full with fillAgreedOn := some 20000115, debtPaid := some true, filledOn := some 20000716 } := by
+  simp [FillExpired, FillableFrom]
+example : ¬ FillExpired { full with fillAgreedOn := some 20000115, debtPaid := some false, filledOn := some 20000716, newFillRight := some true } := by
+  simp [FillExpired]
 
 /-- 말하지 않은 사실에서 부정 결론이 나오지 않는다: "발행했고 예금부족으로 거절됐다"만으로는 성립도 불성립도 정해지지 않는다. -/
 example : ¬ (∀ w : World, w.charge = .dishonor → w.act = some .delivered → w.refusal = some .shortFunds → ¬ Offense w) := by

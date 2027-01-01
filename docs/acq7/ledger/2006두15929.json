@@ -227,14 +227,24 @@
    "assessments": [],
    "goal": "¬ Liable w",
    "doctrines_used": [
-    "exempt_limited",
     "union_trust"
    ],
    "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, Nat.not_le.mpr hf.f4]",
    "model": "subject := .property\ncause := .statutoryTrust",
    "same_case_doctrine": [
     "union_trust"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제110조 제1호",
+      "quote": "위탁자로부터 수탁자에게 신탁재산을 이전하는 경우의 취득(",
+      "via": "2006두15929 s12"
+     }
+    ]
+   }
   }
  ]
 }

@@ -218,26 +218,6 @@
      "src": "s31",
      "quote": "이 사건 위헌결정이 선고되기 전에 원고의 소가 법원에 계속 중이었으므로",
      "prop": "w.pendingAtUnconst = true"
-    },
-    {
-     "name": "f2",
-     "src": "s31",
-     "quote": "공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구",
-     "prop": "w.basis = .tort"
-    },
-    {
-     "name": "f3",
-     "src": "s31",
-     "quote": "공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구",
-     "prop": "w.debtor ≠ .privateParty",
-     "note": "국가배상청구라는 구절은 채무자가 국가 또는 지방자치단체라는 것까지만 말한다. 당사자 표시(s2 '대한민국')는 절차 문장이라 출처로 쓰지 않았다."
-    },
-    {
-     "name": "f4",
-     "src": "s29",
-     "quote": "위 판결은 2012. 6. 8. 그대로 확정되었다",
-     "prop": "w.acquittalFinalDate = some 20120608",
-     "note": "재심 무죄판결(2012. 5. 30. 선고)의 확정일."
     }
    ],
    "assessments": [
@@ -245,18 +225,24 @@
      "name": "a1",
      "src": "s31",
      "quote": "원고 및 선정자들의 이 사건 손해배상청구는 과거사정리법 제2조 제1항 제4호에서 말하는 중대한 인권침해사건ㆍ조작의혹사건에서 공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구에 해당하고",
-     "prop": "w.pastHistory34"
+     "prop": "w.pastHistory34",
+     "disputed": false
     }
    ],
    "goal": "LongExcluded w",
    "doctrines_used": [
-    "unconst"
+    "unconst",
+    "unconst_effect"
    ],
    "status": "proved",
    "note": "옛 값은 undetermined였다. 대법원은 장기시효가 완성되었다는 원심을 파기하면서 장기시효가 적용되지 않는다는 점은 스스로 결론지었고(s31), 단기시효('주관적 기산점과 이를 기초로 한 단기소멸시효만이 적용될 수 있을 뿐')의 완성 여부는 판단하지 않고 환송했다. 법원이 결론을 낸 범위인 요건 목표 LongExcluded w만 증명했다. 시효 항변 전체의 당부(단기시효 완성 여부)는 법원이 결론짓지 않았고, 소 제기일과 안 날에 관한 구절도 없다. 검토자가 court_conclusion을 undetermined로 볼지 확인할 필요가 있다.",
-   "proof": "exact ⟨ha.a1, Or.inl hf.f1⟩",
-   "model": "debtor := .state\npendingAtUnconst := true\nacquittalFinalDate := some 20120608\npastHistory34 := True",
-   "same_case_doctrine": []
+   "proof": "exact ⟨Or.inl ha.a1, Or.inl hf.f1⟩",
+   "model": "pendingAtUnconst := true\npastHistory34 := True",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s31)은 장기시효가 적용되지 않고 단기시효만 적용될 수 있다는 것뿐이고, 단기시효의 완성 여부는 판단하지 않고 환송했다"
+   }
   }
  ]
 }

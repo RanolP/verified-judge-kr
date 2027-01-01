@@ -42,7 +42,7 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "계약금을 제외한 나머지 대금이 3회에 걸쳐" -/
   f7 : w.nInst = some 3
   /-- [s7] 원문: "3회에 걸쳐 1993. 6. 13.과 1993. 12. 13.과 1994. 6. 13.에 분할 지급되기로 약정" -/
-  f8 : w.lastDue = some 19940613
+  f8 : w.lastDue = some (.on 19940613)
   /-- [s7] 원문: "계약금을 제외한 나머지 대금이 3회에 걸쳐 1993. 6. 13.과" -/
   f9 : w.firstPartDue = some 19930613
   /-- [s7] 원문: "1994. 8. 30.에 완급" -/
@@ -65,7 +65,7 @@ def model : World :=
     realEstate := true
     contract := some 19921214
     nInst := some 3
-    lastDue := some 19940613
+    lastDue := some (.on 19940613)
     firstPartDue := some 19930613
     paid := some 19940830 }
 

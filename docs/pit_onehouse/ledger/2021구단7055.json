@@ -316,7 +316,19 @@
     "inherit_same_household"
    ],
    "goal": "¬ OneHouse w",
-   "proof": "obtain ⟨d, hl⟩ := hf.f4\nhave hd := hf.f5 { how := .inherited, acquired := some 20130223, decedent := d } (by simp [hl]) rfl\nsimp at hd\nsubst hd\nhave hm : ({ how := .inherited, acquired := some 20130223, decedent := some .spouse } : Holding) ∈ w.others := by simp [hl]\napply not_oneHouse_of_not_single\nrintro (h | ⟨o, ⟨_, _, hu⟩, h⟩)\n· exact h _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n· have he := hu _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n  subst he\n  revert h\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, hf.f1, hf.f2, plusYears, plusMonths]"
+   "proof": "obtain ⟨d, hl⟩ := hf.f4\nhave hd := hf.f5 { how := .inherited, acquired := some 20130223, decedent := d } (by simp [hl]) rfl\nsimp at hd\nsubst hd\nhave hm : ({ how := .inherited, acquired := some 20130223, decedent := some .spouse } : Holding) ∈ w.others := by simp [hl]\napply not_oneHouse_of_not_single\nrintro (h | ⟨o, ⟨_, _, hu⟩, h⟩)\n· exact h _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n· have he := hu _ hm ⟨Or.inl rfl, by simp [IsHouse], fun t ht => by rw [hf.f2] at ht; cases ht; simp [Holding.heldAt]⟩\n  subst he\n  revert h\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, hf.f1, hf.f2, plusYears, plusMonths]",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제2항 단서",
+      "quote": "다만, 상속인과 피상속인이 상속개시 당시 1세대인 경우에는",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "28637"
+     }
+    ]
+   }
   }
  ]
 }

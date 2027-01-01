@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "특정금융기관인 동부증권을 상대로 하여 총액인수방식으로 사모발행한 것" -/
+  /-- [s14] 원문: "동부증권이 이 사건 사채를 총액인수 및 매출하기로 약정하여 동부증권으로부터 사채총액을 납입받아 같은 날 이 사건 사채를 발행한 사실" -/
   f1 : w.fromSpecificLender = true
 
 theorem holding (w : World) (hf : Findings w) : CountedBorrowing w := by

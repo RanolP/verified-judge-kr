@@ -23,14 +23,10 @@ namespace I4
 [s36] 원문: "원고들의 손해배상청구권에 대해서는 장기소멸시효가 적용되지 않으므로 피고의 장기소멸시효 항변을 배척한 결론은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s33] 원문: "이 사건 위헌결정 선고 전에 계속된 원고들의 이 사건 소" -/
   f1 : w.pendingAtUnconst = true
-  /-- [s33] 원문: "국가배상청구에 해당하고" -/
-  f2 : w.basis = .tort
-  /-- [s33] 원문: "국가배상청구에 해당하고" -/
-  f3 : w.debtor = .state
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,19 +34,18 @@ structure Assessments (w : World) : Prop where
   a1 : w.pastHistory34
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inl hf.f1⟩
+  exact ⟨Or.inl ha.a1, Or.inl hf.f1⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    debtor := .state
     pendingAtUnconst := true
     pastHistory34 := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

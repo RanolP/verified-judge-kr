@@ -219,25 +219,34 @@
      "src": "s23",
      "quote": "피고가 1983.11.15",
      "prop": "w.noticeDate = some 19831115"
-    },
-    {
-     "name": "f3",
-     "src": "s28",
-     "quote": "이와 같은 계산명세가 기재되어 있지 아니함을 알 수 있고",
-     "prop": ".statement ∈ w.missing"
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), hf.f3⟩",
+   "goal": "NoCure w → Unlawful w",
+   "proof": "intro h\nexact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), Or.inl ha.a1, h .statement⟩",
    "model": "tax := some .gift\nnoticeDate := some 19831115\nmissing := [.statement]",
    "doctrines_used": [
+    "omission_unlawful",
     "gift_statement"
    ],
    "same_case_doctrine": [
     "gift_statement"
    ],
-   "note": "치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
+   "note": "고지서의 흠이 있으면 과세처분이 위법하다는 데까지 증명한다. 흠을 메울 사정이 없다는 말은 판결에 없어 목표의 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s28)은 기재 누락 때문에 증여세의 부과처분이 법령에 위배된다는 것이다. 목표 앞의 가정(흠을 메울 사정이 없다)은 법리의 유보를 드러낸 것이고, 이 판결문에는 사전 서면이나 보완 통지로 치유되었다는 주장도 판단도 없다."
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s28",
+     "quote": "이와 같은 계산명세가 기재되어 있지 아니함을 알 수 있고, 기록에 의하여도 피고가 이 사건 납세고지서에 이와 같은 계산명세서를 첨부하여 원고 법인에 통지하였다고 볼 자료를 찾아볼 수 없으므로",
+     "prop": ".statement ∈ w.missing",
+     "disputed": true,
+     "note": "명세서를 붙이지도 않았다는 것은 '볼 자료를 찾아볼 수 없다'는 법원의 판단이다(98두10738과 같게 둔다)."
+    }
+   ]
   }
  ]
 }

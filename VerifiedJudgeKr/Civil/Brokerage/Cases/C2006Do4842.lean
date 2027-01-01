@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.Brokerage.Rules
 # 대법원 2006-09-22 선고 2006도4842 (부동산중개업법위반)
 
 원문: precedent-kr `형사/대법원/대법원_2006-09-22_2006도4842.md` (sha256 `b79650c1112185ee…`).
+원심: 전주지방법원 2006-06-30 선고 2006노386, precedent-kr `형사/하급심/전주지방법원_2006-06-30_2006노386.md` (sha256 `a093c04224c85036…`).
 문장 대장: `docs/broker33/ledger/2006도4842.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -33,7 +34,8 @@ structure Findings (w : World) : Prop where
   f2 : w.registered = some false
   /-- [s9] 원문: "부동산매매를 알선한 후" -/
   f3 : w.dealRole = some .intermediary
-  /-- [s9] 원문: "수수료 명목의 돈을 요구하였다는 사실을 인정한 다음" -/
+  /-- [원심 전주지방법원 2006-06-30 선고 2006노386 · a59] 원문: "이 사건 범행으로 실제 취득한 이익이 없는 사실은 인정되나"
+  상급심에서 파기·배척되지 않음: 대법원은 원심의 사실인정(알선하고 수수료를 요구하였다, s9)을 그대로 두고 법 적용만 잘못이라고 하여 파기했다. 피고인이 받았다고 한 10만 원(a13)은 공소장 변경으로 공소사실에서 빠졌다(a34~a39). -/
   f4 : w.feeActuallyReceived = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by

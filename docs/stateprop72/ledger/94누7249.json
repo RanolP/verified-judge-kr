@@ -111,7 +111,7 @@
    ],
    "assessments": [],
    "model": "seoulAdjustClause := true\nuseFrom := some 19910601\nchargedYear := some 1991",
-   "note": "AdjustmentBarred(2006. 1. 1. 뒤 부과분의 일률 배제)와 다른 법리라서 결론 이름을 따로 두었다. f2는 \"1991. 6. 1.경\"을 그날로 옮겼다.",
+   "note": "AdjustmentBarred(2006. 1. 1. 뒤 부과분의 일률 배제)와 다른 법리라서 결론 이름을 따로 두었다. f2는 \"1991. 6. 1.경\"을 그날로 옮겼다. 2027-01 점검: 이 해석을 말한 다른 판결은 찾지 못해 법리 근거가 이 판결뿐이다.",
    "status": "proved",
    "doctrines_used": [
     "first_year"
@@ -120,7 +120,10 @@
     "first_year"
    ],
    "goal": "FirstYearUnadjusted w",
-   "proof": "exact ⟨hf.f1, 19910601, 1991, hf.f2, hf.f3, by decide⟩"
+   "proof": "exact ⟨hf.f1, 19910601, 1991, hf.f2, hf.f3, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -1082,6 +1082,11 @@
      "src": "s27",
      "quote": "1991년 및 1992년 사업연도",
      "prop": "w.fiscalYear = some 1992"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.specialAcquisition = none"
     }
    ],
    "assessments": [],
@@ -1091,14 +1096,18 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.1 ⟨19960509, Or.inr hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩",
+   "proof": "intro h\nexact h.2.1 ⟨19960509, Or.inr ⟨hf.f1, hf.f3⟩, Or.inr ⟨1992, hf.f2, by decide⟩⟩",
    "model": "settled := some 19960509\nfiscalYear := some 1992",
    "same_case_doctrine": [
     "settlement_acquisition"
    ],
    "doctrines_used": [
     "settlement_acquisition"
-   ]
+   ],
+   "note": "대금청산일이 아닌 때를 취득일로 볼 특별한 사정은 대법원이 인정하지 않았다. 원심은 1989년의 선수협약일을 취득일로 보았으나(a163) 대법원이 그 이유는 적절하지 않다고 했다(s28). 사용승낙일(1993. 10. 15., a151)도 두 사업연도 뒤다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "99두4310-3",
@@ -1152,15 +1161,34 @@
       "src": "s32",
       "quote": "같은 취지의 원심의 판단은 정당하고"
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "a164",
-     "quote": "일반업무시설건물에 대한 건축제한도 실제 원고에 대하여는 건축제한 내지 금지로 보아야 할 것이다",
-     "prop": "w.blocksPurpose",
-     "note": "원고의 취득 목적은 사옥신축이다(a152). 상고심에서 다툰 것은 행정작용에 의한 제한이 '법령에 의한 제한'에 드는지와 해제된 뒤에도 3년이 보장되는지(s31)이고, 이 조치가 원고의 사옥신축을 막았는지는 다투지 않았다.",
+     "name": "f5",
+     "src": "a152",
+     "quote": "원고는 사옥신축을 위하여",
+     "prop": "w.boughtToBuild = true",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s32",
+      "quote": "같은 취지의 원심의 판단은 정당하고"
+     }
+    },
+    {
+     "name": "f6",
+     "src": "a153",
+     "quote": "원고가 1991. 5.경 사옥신축을 위한 건축허가를 신청하였으나 다시 제6차 건축제한조치에 의하여 같은 해 5. 6.부터 같은 해 9. 30.까지 연면적 5,000㎡ 이상 또는 6층 이상의 일반업무시설건물에 대한 건축제한이 이루어짐에 따라 같은 해 8. 28. 불허처분이 내려졌고",
+     "prop": "w.plannedBuildRefused = some true",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s32",
+      "quote": "같은 취지의 원심의 판단은 정당하고"
+     }
+    },
+    {
+     "name": "f7",
+     "src": "a153",
+     "quote": "이러한 일반업무시설에 대한 건축제한은 예정대로 1990. 12. 31. 해제되어",
+     "prop": "w.priorRestrictionUntil = some 19901231",
      "accepted": {
       "how": "affirmed",
       "src": "s32",
@@ -1168,21 +1196,28 @@
      }
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s32",
     "quote": "같은 취지의 원심의 판단은 정당하고"
    },
    "status": "proved",
    "doctrines_used": [
-    "admin_restriction"
+    "admin_restriction",
+    "purpose_restriction",
+    "restriction_after_release"
    ],
    "same_case_doctrine": [
-    "admin_restriction"
+    "admin_restriction",
+    "restriction_after_release"
    ],
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.2.2.1 ⟨by simp [hf.f2], ha.a1, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩",
-   "model": "acquired := some 19901218\nrestriction := some .administrative\nrestrictedFrom := some 19910506\nfiscalYear := some 1992",
-   "note": "원심 a152(취득일)·a153(행정조치)·a164(제한일, 사업연도, 원고에 대한 건축제한)가 채웠다. 사실은 마지막 1992 사업연도로 담으므로 증명도 그 해의 것이다. 취득 때 있던 제3차 제한은 1990. 12. 31. 끝날 것으로 이미 발표되어 있었고, 원심은 취득 당시 사실상 제한이 없던 것과 같다고 보아 1991. 5. 6.의 제한을 취득 후의 제한으로 보았다."
+   "proof": "intro h\nexact h.2.2.2.1 ⟨by simp [hf.f2], Or.inr ⟨hf.f5, hf.f6⟩, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by simp [hf.f7], by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩",
+   "model": "acquired := some 19901218\nrestriction := some .administrative\nrestrictedFrom := some 19910506\nfiscalYear := some 1992\nboughtToBuild := true\nplannedBuildRefused := some true\npriorRestrictionUntil := some 19901231",
+   "note": "원심 a152(취득일·목적)·a153(행정조치·불허처분)·a164(제한일, 사업연도)가 채웠다. 목적이 막혔다는 판단은 받지 않고 사옥 건축허가 신청이 그 제한으로 불허된 사실에서 끌었다. 사실은 마지막 1992 사업연도로 담으므로 증명도 그 해의 것이다. 취득 때 있던 제3차 제한은 1990. 12. 31. 예정대로 해제되었고(a153) 1991. 5. 6.에 새 제한이 생겼다. 원심은 취득 당시 사실상 제한이 없던 것과 같다고 보았고 상고심에서 다투지 않았다. 취득 전부터 제한이 있었으면 이 예외가 서지 않는다는 법리(97누12068)와 갈리는 이 한 걸음을 말한 다른 판결은 찾지 못했다. 규칙은 앞선 제한이 풀린 뒤의 새 제한이면 취득 후의 제한으로 본다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

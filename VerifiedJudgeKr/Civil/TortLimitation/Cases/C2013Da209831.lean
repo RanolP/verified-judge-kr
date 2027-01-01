@@ -23,7 +23,7 @@ namespace I1
 [s14] 원문: "원심이 피고의 소멸시효 항변을 신의성실의 원칙에 반하는 권리남용에 해당한다고 보아 이를 배척한 것은 결과적으로 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "2011. 2. 24. 상고가 기각됨에 따라 무죄판결이 그대로 확정된 사실" -/
   f1 : w.acquittalFinalDate = some 20110224
@@ -33,14 +33,17 @@ structure Findings (w : World) : Prop where
   f3 : w.compFinalDate = some 20110927
   /-- [s12] 원문: "2012. 2. 15.에 이 사건 소를 제기한 사실" -/
   f4 : w.claimDate = some 20120215
+  /-- [m1] 원문: "국가배상법 제2조 제1항" -/
+  f5 : w.debtor ≠ .privateParty
+  /-- [s12] 원문: "불법 체포·구금된 후 구타, 각종 고문 등의 가혹행위를 당하여 소외 1의 피의사실에 대하여 자백을 한 사실" -/
+  f6 : w.illegalInvestigation = true
+  /-- [s12] 원문: "이러한 자백에 기초하여 소외 1은 1980. 10. 25. 북한지역으로 탈출하여 조선노동당에 입당한 후 다시 남한으로 잠입하고 진도군 임회면의 해안경비 상황을 북한에 보고하는 등의 간첩행위를 하였다는 등의 범죄사실로 국가보안법위반죄 등으로 공소가 제기되어" -/
+  f7 : w.taintedEvidence = true
+  /-- [s12] 원문: "1982. 2. 2. 서울고등법원에서 사형판결이 선고되었고, 그에 대한 상고가 1982. 5. 25. 기각되어 위 판결이 확정되었으며" -/
+  f8 : w.convicted = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "소외 1에 대한 재심판결이 확정된 2011. 2. 24.까지는 원고들이 피고에 대해 이 사건 손해배상청구권을 행사할 것을 기대할 수 없는 객관적인 사실상의 장애가 있었다고 볼 수 있고" -/
-  a1 : w.barLiftedOn 20110224
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  refine Or.inr (Or.inr ⟨20110224, 20120215, Or.inl ha.a1, hf.f4, ?_⟩)
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
+  refine Or.inr (Or.inr ⟨20110224, 20120215, relief_of_ruled (.retrial hf.f5 hf.f6 hf.f7 hf.f8 hf.f1), hf.f4, ?_⟩)
   exact .criminalComp 20110314 20110927 hf.f1 hf.f2 (by decide) hf.f3 (by decide) (by decide)
 
 #assert_no_extra_axioms holding
@@ -48,14 +51,17 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarr
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    debtor := .state
+    illegalInvestigation := true
+    taintedEvidence := true
+    convicted := true
     acquittalFinalDate := some 20110224
     compClaimDate := some 20110314
     compFinalDate := some 20110927
-    claimDate := some 20120215
-    barLiftedOn := fun d => d = 20110224 }
+    claimDate := some 20120215 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

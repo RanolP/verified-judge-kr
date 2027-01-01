@@ -188,13 +188,12 @@
     }
    ],
    "assessments": [],
-   "goal": "ResidentDeduction w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "simp only [ResidentDeduction, hf.f1]\nexact hf.f2",
+   "status": "unproved",
    "model": "item := .debt\nowed := true",
    "note": "피상속인이 거주자인지 말하는 문장이 없어 약한 목표(항목 요건)만 증명했다. 판결문은 이 채무를 공제하여야 한다고 직접 적지 않고, 채무 잔존 사실을 인정한 원심 판단에 대한 피고의 상고를 기각하였다. 구 상속세법 제4조 원문은 대조하지 못했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "법원이 판단한 것은 채무 8,000,000원이 남아 있었다는 사실인정이 적법하다는 것뿐이고(s20), 그 문장을 전제로 받으면 목표(채무 항목 요건)가 그대로 나온다."
   }
  ]
 }

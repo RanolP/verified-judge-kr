@@ -79,7 +79,7 @@
    "old_note": "실제 사용량이 아니라 점포 면적에 비례한 일정액 관리비로 징수하였고, 추가 징수분도 자가계량기와 자체 기준으로 산정하였으며, 요금 전액을 용역 원가에 산입하고 매입세액으로 공제받은 점 등에 비추어 납부 대행이 아니라 관리용역과 대가관계가 있다고 본 원심을 지지하였다.",
    "court_conclusion": "include",
    "doctrines_used": [
-    "passThrough"
+    "utilityInPrice"
    ],
    "conclusion": {
     "src": "s9",
@@ -101,10 +101,15 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp only [Included, hf.f1]\nexact Or.inl hf.f2",
    "goal": "Included w",
    "model": "item := .utilityCharge\ncollectedIsActualCharge := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "utilityInPrice"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

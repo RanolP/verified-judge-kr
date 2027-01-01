@@ -28,8 +28,9 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "임의로 이들을 다른 물건과 함께 쓰레기장에 버려 멸실된 것" -/
   f1 : w.booksDestroyed = true
 
-theorem holding (w : World) (hf : Findings w) : NoBooks w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : (w.noOtherEvidence = true → EstimateAllowed w) := by
+  intro h
+  exact ⟨Or.inl hf.f1, h⟩
 
 #assert_no_extra_axioms holding
 

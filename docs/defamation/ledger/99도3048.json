@@ -111,7 +111,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "사실상 유통·통용될 수 있는 출판물이라고 보기 어렵다",
-     "prop": "¬ w.circulable"
+     "prop": "¬ w.circulable",
+     "disputed": true
     }
    ],
    "conclusion": {
@@ -127,7 +128,10 @@
    "model": "medium := some .printed\ncirculable := False",
    "same_case_doctrine": [
     "press_publication"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "99도3048-2",

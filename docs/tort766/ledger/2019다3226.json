@@ -209,27 +209,33 @@
      "quote": "원고들이 이 사건 소를 제기한 2013. 2. 14.",
      "prop": "w.claimDate = some 20130214",
      "note": "원심 판단을 소개하는 문장 안의 소 제기일이다. 대법원은 원심의 결론을 수긍했고(s32) 소 제기일은 다투어지지 않았다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s30",
-     "quote": "원고들에게는 2018년 전원합의체 판결이 선고될 때까지 피고를 상대로 객관적으로 권리를 사실상 행사할 수 없는 장애사유가 있었다고 봄이 상당하다",
-     "prop": "w.barLiftedOn 20181030",
-     "note": "2018년 전원합의체 판결의 선고일은 s27의 '2013다61381 사건에서 2018. 10. 30. 전원합의체 판결'에서 가져왔다. barLiftedOn의 정의대로 장애가 해소된 것으로 본 날(판결 선고일)을 적었다."
+     "name": "f2",
+     "src": "s15",
+     "quote": "강제동원 피해자의 일본 기업에 대한 위자료청구권",
+     "prop": "w.forcedLabor = true",
+     "note": "원심의 전제이고 대법원이 그 판단에 잘못이 없다고 했다."
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
-    "reasonable_period"
+    "reasonable_period",
+    "forced_labor_bar"
    ],
    "status": "proved",
    "note": "소 제기일(2013. 2. 14.)이 장애 해소일(2018. 10. 30.)보다 앞서므로 상당한 기간(Timely) 요건은 날짜 비교로 바로 성립한다. 강제동원 시기와 안 날은 판결문에 없어 Lapsed 여부는 다루지 않았다.",
-   "proof": "refine Or.inr (Or.inr ⟨20181030, 20130214, Or.inl ha.a1, hf.f1, ?_⟩)\nexact .within6 (by decide) (by decide)",
-   "model": "claimDate := some 20130214\nbarLiftedOn := fun d => d = 20181030",
-   "same_case_doctrine": []
+   "proof": "refine Or.inr (Or.inr ⟨20181030, 20130214, relief_of_ruled (.forcedLabor hf.f2 rfl), hf.f1, ?_⟩)\nexact .within6 (by decide) (by decide)",
+   "model": "claimDate := some 20130214\nforcedLabor := true",
+   "same_case_doctrine": [
+    "forced_labor_bar"
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

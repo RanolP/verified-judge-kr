@@ -103,15 +103,18 @@
    ],
    "model": "form := some .sale\nundo := .agreedRescission",
    "conclusion": {
-    "src": "s11",
-    "quote": "논지는 이 점을 지적하는 범위 안에서 이유 있다"
+    "src": "s10",
+    "quote": "이와 같은 경우에도 양도소득세를 납부하게 하는 것은 소득이 없는 사람에게 소득세를 부담하게 하는 것으로서 정당화될 수 없는 것"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "exact fun h => h.2.1 (Or.inr (Or.inl hf.f2))",
    "same_case_doctrine": [
     "rescission"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -108,10 +108,14 @@
    ],
    "status": "proved",
    "model": "ground := some .changed\ncircumstance := some (.saleRescinded 19900430 19910115)",
-   "note": "매매(1990. 1. 5.)로 신청외 회사에 등기를 넘긴 뒤 가압류가 되었고 그 뒤에 해제했다는 사실, 말소판결이 확정됐다는 사실도 s10에 있다. 말소청구권을 보전하는 가처분이 가압류에 앞서 있었는지는 판결문에 말이 없어 조건으로 남긴 약한 목표다. 신청인은 가압류 채무자가 아니지만 법원이 신청인 적격은 판단하지 않아 쟁점으로 만들지 않았다.",
+   "note": "매매(1990. 1. 5.)로 신청외 회사에 등기를 넘긴 뒤 가압류가 되었고 그 뒤에 해제했다는 사실, 말소판결이 확정됐다는 사실도 s10에 있다. 말소청구권을 보전하는 가처분이 가압류에 앞서 있었는지는 판결문에 말이 없어 조건으로 남겼다. 신청인은 가압류 채무자가 아니지만 법원이 신청인 적격은 판단하지 않아 쟁점으로 만들지 않았다.",
    "same_case_doctrine": [],
    "goal": "w.injunctionFirst = false → ¬ CancelGround w",
-   "proof": "intro hi h\nsimp only [CancelGround, hf.f1, Changed, hf.f2] at h\nrw [hi] at h\nexact absurd h.1 (by decide)"
+   "proof": "intro hi h\nsimp only [CancelGround, hf.f1, Changed, hf.f2] at h\nrw [hi] at h\nexact absurd h.1 (by decide)",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "신청인이 든 사유와 결론이 소유권을 회복했다는 것뿐이고(s10), 앞선 가처분 등 다른 사정은 \"주장, 입증이 없다\"고 했다(s11)."
+   }
   }
  ]
 }

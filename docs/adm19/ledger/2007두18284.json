@@ -1952,7 +1952,10 @@
    "proof": "exact .noClaimRight .reasonOnly hf.f1 hf.f2 hf.f3",
    "same_case_doctrine": [
     "no_reason_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2007두18284-2",
@@ -1987,7 +1990,10 @@
     "refund_internal"
    ],
    "goal": "Barred w",
-   "proof": "exact .refundDecision hf.f1"
+   "proof": "exact .refundDecision hf.f1",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

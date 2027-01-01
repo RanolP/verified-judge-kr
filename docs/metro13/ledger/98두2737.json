@@ -137,27 +137,36 @@
      "name": "f8",
      "src": "whole",
      "prop": "w.branchIsMovedHq = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f9",
      "src": "s9",
-     "quote": "실질적으로는 원고 회사가 인적·물적 설비를 갖추고 자신의 업무를 처리하는",
-     "prop": "w.branchSubstance",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 수긍했다(원심의 이러한 조치는 수긍이 가고)"
+     "quote": "원고 회사는 매일 소외 회사로부터 판매대금과 수금된 임대관리비 등을 송금받음과 아울러 그 내역을 보고받으며, 그 수금상황을 월말에 합계하여 적정성 여부를 검토한 다음 소외 회사에게 위탁관리수수료를 지급하고",
+     "prop": "w.officeFacts = some .supervised",
+     "note": "원고가 유류의 구입과 가격 결정, 판매와 계산서 발행도 직접 했다(같은 문장). \"사실상 원고 회사의 지휘·감독하에 운영되었고\"라는 판단에서는 옮기지 않았다."
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.branchMoved = none",
+     "note": "판결문에 그 지점이 이미 있던 지점을 옮긴 곳이라는 말은 없다."
     }
    ],
+   "assessments": [],
    "goal": "TriggerMet w",
    "doctrines_used": [
-    "branch_registered",
     "branch_staff"
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 이 사업장이 지점에 해당하는지(지점 설치)뿐이다. 범위 요건(Scope)은 지점 설치일과 '설치와 관련하여 취득'했다는 판단 구절이 없어 Heavy w 전체는 끌어내지 못하고 TriggerMet w만 증명했다.",
-   "proof": "simp only [TriggerMet, hf.f3]\nrefine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f8]⟩\n· intro ⟨_, ht⟩\n  rw [hf.f2] at ht\n  cases ht\n· simp [taxDate, hf.f2, hf.f5]",
-   "model": "propPlace := some .daegu\nregDate := some 19930722\neventKind := .branch\neventPlace := some .daegu\nbranchRegistered := some true\nbranchSubstance := True",
-   "same_case_doctrine": []
+   "proof": "simp only [TriggerMet, hf.f3]\nrefine ⟨⟨.daegu, hf.f6, ?_, Or.inr ⟨19930722, ?_, by decide⟩⟩, ⟨by simp [hf.f9], Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f8], by simp [MovedBranchNotNew, hf.f10]⟩\n· intro ⟨_, ht⟩\n  rw [hf.f2] at ht\n  cases ht\n· simp [taxDate, hf.f2, hf.f5]",
+   "model": "propPlace := some .daegu\nregDate := some 19930722\neventKind := .branch\neventPlace := some .daegu\nbranchRegistered := some true\nofficeFacts := some .supervised",
+   "same_case_doctrine": [
+    "branch_staff"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

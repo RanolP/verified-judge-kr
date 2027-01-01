@@ -274,7 +274,10 @@
    "model": "event := some .division\npurchaseTotal := some 3347413766\nequityRatio := some 60878\ncostUsed := some 2037838552",
    "same_case_doctrine": [
     "split_cost"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

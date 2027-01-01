@@ -32,22 +32,33 @@ structure Findings (w : World) : Prop where
   /-- [s42] 원문: "국세청장 고시의 당좌대월이자율보다도 낮은 이자율로 이 사건 후순위사채를 인수·보유하기로 한 것" -/
   f3 : w.price < w.overdraftRate
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "유가증권의 매입이라는 형식에 불구하고 실질적으로는 자금을 대여한 것" -/
   a1 : w.form = .lending
   /-- [s29] 원문: "특수관계자인" -/
   a2 : Related w
-  /-- [s44] 원문: "소외 1 주식회사의 차입금 이자율 중 높은 것과 이 사건 후순위사채의 이자율과의 차액에 해당하는 금액을 인정이자로 계산하여 익금산입한 것은 적법하다고 판단하였다" -/
-  a3 : ∃ h, w.higherBorrowingRate = some h ∧ Market w h ∧ w.price < h
   /-- [s42] 원문: "경제적 합리성을 결한 비정상적인 것" -/
   a4 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨ha.a2, ?_, ha.a4⟩
+  have h11 : Rate2011Off w := by simp [Rate2011Off, decreeLacks, hf.f2]
+  have h09 : Rate2009Off w := by simp [Rate2009Off, decreeLacks, hf.f2]
+  have h07 : Rate2007Off w := by simp [Rate2007Off, decreeLacks, hf.f2]
+  have hg : ∀ m d, GapOk w m d := fun _ _ => Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))
+  have hp := hf.f3
   simp only [TypeMet, ha.a1]
-  obtain ⟨h, _, hm, hlt⟩ := ha.a3
-  exact ⟨h, hm, hlt, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩
+  cases hh : w.higherBorrowingRate with
+  | none => exact Or.inl ⟨w.overdraftRate, .overdraft h11 h09 h07 (Or.inl hh), hp, hg _ _⟩
+  | some h =>
+    by_cases hle : w.overdraftRate ≤ h
+    · refine Or.inl ⟨h, .higher h h11 h09 h07 hh hle ?_ ?_, by omega, hg _ _⟩
+      · intro ho
+        have := ho.2.2.2.2
+        omega
+      · simp [Housing2004On, decreeHas, hf.f2]
+    · exact Or.inl ⟨w.overdraftRate, .overdraft h11 h09 h07 (Or.inr (Or.inr (Or.inr ⟨h, hh, by omega⟩))), hp, hg _ _⟩
 
 #assert_no_extra_axioms holding
 
@@ -63,13 +74,7 @@ def model : World :=
     tiesFromTaxpayer := [.investee (some 300)] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩
-  refine .rate 2 (Or.inl rfl) (.higher 2 ?_ ?_ ?_ rfl (by decide) ?_ ?_)
-  · exact Or.inl (by simp [decreeLacks, model])
-  · exact Or.inl (by simp [decreeLacks, model])
-  · exact Or.inl (by simp [decreeLacks, model])
-  · simp [OverdraftAgreed, model, World.base]
-  · simp [Housing2004On, decreeHas, model]
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

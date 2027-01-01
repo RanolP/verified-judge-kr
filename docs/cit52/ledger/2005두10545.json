@@ -248,16 +248,16 @@
      "prop": "Related w"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro ⟨_, _, hn⟩\nexact ha.a1 hn",
+   "status": "unproved",
    "model": "lawBefore := some 6558\ndecreeBefore := some 17457\nform := .transfer\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, ?_, trivial⟩⟩⟩ <;> simp [model, World.base]",
    "note": "매매가액과 감정가액은 금액 없이 '감정평가액의 약 95%'라는 비율만 있어 price·appraisals로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 부동산을 감정평가액의 약 95%로 매도한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ]
 }

@@ -122,7 +122,11 @@
    "model": "claimsAsCoOwner := some false",
    "goal": "PartitionBarred w",
    "proof": "exact Or.inl hf.f1",
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 약한 목표."
+   "note": "원고가 어떤 지위에서 청구했는지만 본다. 특정 부분을 실제로 소유하는지는 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 특정 부분의 소유를 내세우는 원고가 공유물분할청구를 할 수 없다는 것이고 목표도 같은 사유로 분할의 소가 막힌다는 것이다. 상고이유(석명권, 심리미진)도 원고가 지분권자의 지위에서 청구했음을 전제로 한 것이어서 이 판단으로 물리쳤다(s13)."
+   }
   }
  ]
 }

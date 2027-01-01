@@ -37,8 +37,9 @@ structure Assessments (w : World) : Prop where
   /-- [s50] 원문: "원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는" -/
   a1 : w.attributed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dividend w := by
-  exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.attributionSpecial ≠ some true → Dividend w := by
+  intro h
+  exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, ha.a1, h⟩⟩
 
 #assert_no_extra_axioms holding
 

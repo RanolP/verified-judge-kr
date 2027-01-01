@@ -57,7 +57,7 @@ structure Findings (w : World) : Prop where
   f1 : w.runsTaxable = some true
   /-- [s16] 원문: "이 사건 사업장 내에서의 과세사업과 면세사업간의" -/
   f2 : w.runsExempt = some true
-  /-- [s16] 원문: "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것" -/
+  /-- [s16] 원문: "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것이므로 그로부터 발생한 이 사건 공통매입세액은 이 사건 사업장에만 귀속되는 것임이 분명하고" -/
   f3 : w.servesUnitOnly = some true
   /-- [s16] 원문: "이 사건 사업장만의 총공급가액에 대한 면세공급가액의 비율에 의하여 안분계산하여야 한다고 전제한 다음, 그 비율이 100분의 5 미만이므로" -/
   f4 : w.unitExemptUnder5 = some true

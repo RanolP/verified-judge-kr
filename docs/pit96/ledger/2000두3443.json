@@ -138,18 +138,39 @@
      "src": "s8",
      "quote": "각 매매계약서(갑 제7호증, 갑 제8호증)는 이 사건 각 토지 및 건물의 실지거래가액에 관한 신빙성 있는 증빙자료가 되지 못한다고 하여",
      "prop": "¬ w.filingConfirmed",
-     "note": "원심의 판단이고 s9에서 대법원이 '원심의 사실인정과 판단은 정당'하다고 수긍했다."
+     "note": "원심의 판단이고 s9에서 대법원이 '원심의 사실인정과 판단은 정당'하다고 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "Lawful w",
    "doctrines_used": [
-    "filed_must_confirm"
+    "filed_must_confirm",
+    "spec_not_for_taxpayer"
    ],
    "status": "proved",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f3], by simp [LawLacks, Lacks, hf.f5, hf.f3], Or.inl hf.f2⟩\nhave hD : ¬ EraD w := by\n  intro h\n  have h2 := h.2\n  simp [LawHas, Has, hf.f5, hf.f3, hf.f7] at h2\nhave hP : ¬ PublicGround w := by\n  intro h\n  have h2 := h.2.1\n  simp [DecLacks, Lacks, hf.f5, hf.f4, hf.f8] at h2\nsimp only [Lawful, hf.f1]\nexact Or.inl ⟨hS, not_filing_of_not_confirmed w hD ha.a1, hP⟩",
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f5, hf.f3, hf.f7], by simp [LawLacks, Lacks, hf.f5, hf.f3, hf.f7], Or.inl hf.f2⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f5, hf.f3, hf.f7] at h2\nsimp only [Lawful, hf.f1]\nexact Or.inl ⟨hS, not_filing_of_not_confirmed w hD ha.a1, not_binds w hD (Or.inr (by simp [LawLacks, Lacks, hf.f5, hf.f3, hf.f7]))⟩",
    "note": "법인 등과의 거래 사유(구 시행령 제170조 제4항 제1호, 제12767호로 삭제)가 없다는 점은 '대통령령 제14467호로 전문 개정되기 전의 것' 표기에서 끌어냈다. 양도일이 판결문에 없어 '개정되기 전의 것' 표기를 그 직전 판으로 읽어 시기를 정했다(rules_notes의 근사). 사람이 다시 봐야 한다.",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ndocsByFinalDeadline := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항 제1호",
+      "quote": "당해 자산의 양도당시의 기준시가. 다만, 대통령령이 정하는 경우에는 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4661"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제3호",
+      "quote": "양도자가 법 제95조 또는 법 제100조의 규정에 의한 신고시 실지거래가액에 의하여 신고한 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "14083"
+     }
+    ]
+   }
   },
   {
    "id": "2000두3443-2",
@@ -161,24 +182,29 @@
     "src": "s9",
     "quote": "원심의 사실인정과 판단은 정당한 것으로 수긍이 되고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s8",
      "quote": "이 사건 소송과정에 있어서도 이 사건 각 토지 및 건물의 실지양도가액이 확인되지 아니하는 이상",
      "prop": "w.transferPrice = none",
-     "note": "원심의 인정이고 s9에서 대법원이 수긍했다."
+     "note": "원심의 인정이고 s9에서 대법원이 수긍했다. 매매계약서들이 믿을 만한 증빙이 아니라는 쟁점 1의 증거 평가에 딸린 판단이고 상고이유(채증법칙 위배)가 다툰 점이어서, 사실이 아니라 판단 전제로 받는다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
-   "goal": "¬ CeilingExceeded w",
+   "goal": "¬ GainOver w",
    "doctrines_used": [
     "ceiling"
    ],
    "status": "proved",
-   "proof": "intro h\nrcases h with ⟨g, p, _, hp, _⟩ | ⟨t, p, a, _, hp, _⟩ <;> simp [hf.f1] at hp",
+   "proof": "intro ⟨g, p, _, hp, _⟩\nsimp [ha.a1] at hp",
    "model": "",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8 끝에서 원심이 배척하고 s9가 수긍한 주장은 \"실지거래가액 내에서 양도차익을 계산하여야 한다\"는 것 하나뿐이다. 기준시가 과세의 적법은 쟁점 1에서 따로 본다."
+   }
   }
  ]
 }

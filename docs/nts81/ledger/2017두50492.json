@@ -272,13 +272,15 @@
      "name": "a1",
      "src": "s39",
      "quote": "후속조치, 즉 복구손실충당금의 설정 및 매 사업연도 폐석회처리공사 비용 지출과 함께 하나의 행위가 되어 부당 손금 처리의 원인이 되었다고 볼 수 있다",
-     "prop": "w.oneCauseDecided"
+     "prop": "w.oneCauseDecided",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s40",
      "quote": "폐석회처리공사 비용이 토지의 자본적 지출에 해당한다고 볼 만한 구체적인 자료를 확보하여 2013년 세무조사 중 2007 사업연도에 대한 조사를 개시하였다고 보인다",
-     "prop": "w.concreteAtStart"
+     "prop": "w.concreteAtStart",
+     "disputed": true
     }
    ],
    "goal": "¬ ReauditDefect w",
@@ -290,7 +292,11 @@
    "model": "reauditRaised := some [.multiPeriod]\nerrorPeriods := [2007, 2008]\noneCauseDecided := True\nconcreteAtStart := True",
    "same_case_doctrine": [
     "multi_period"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s34·s41이 판단한 것은 2007 사업연도에 대한 조사가 2개 이상의 과세기간 예외에 해당해 금지되는 재조사가 아니라는 것뿐이다."
+   }
   }
  ]
 }

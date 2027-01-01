@@ -119,20 +119,34 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "assign_ban"
+    "assign_banned",
+    "pension_whole"
    ],
    "status": "proved",
-   "note": "파기환송이지만 대법원이 결론을 확정했다. 퇴직급여법 제7조가 당시 적은 것은 양도 금지이고, 그것이 전액의 압류 금지를 뜻한다는 것은 이 판결의 일반 법리(s6~s10)다. banInForce는 전제로 받지 않았다.",
+   "note": "파기환송이지만 대법원이 결론을 확정했다. 퇴직급여법 제7조가 당시 적은 것은 양도 금지이고, 그것이 전액의 압류 금지를 뜻한다는 것은 이 판결의 일반 법리(s6~s10)다. banInForce는 전제로 받지 않았다. 2027-01 점검: 법리를 둘(양도가 금지된 채권은 강제집행의 대상이 아니다, 2분의 1 제한과 달리 전액이다)로 나누어 다른 판결의 근거를 달았다. 2027-01 검토: 다툰 점은 법률이 양도만 금지한 채권도 압류가 금지되는가인데(s13), 다른 판결은 성질상 양도가 금지된 보조금에 관한 것이라 부분 근거로 낮췄다.",
    "conclusion": {
     "src": "s12",
     "quote": "소외인의 퇴직연금채권은 강행법규인 퇴직급여법에 의하여 피압류 적격이 부정되므로"
    },
    "model": "kind := some .retirementPension\norder := some .collect",
    "same_case_doctrine": [
-    "assign_ban"
+    "assign_banned",
+    "pension_whole"
    ],
    "goal": "Exempt w",
-   "proof": "exact ExemptScope.retirementAssignBan hf.f1"
+   "proof": "exact ExemptScope.retirementAssignBan hf.f1",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "근로자퇴직급여 보장법",
+      "article": "제7조",
+      "quote": "퇴직연금의 급여를 받을 권리는 양도하거나 담보로 제공할 수 없다",
+      "file": "kr/근로자퇴직급여보장법/법률.md",
+      "promulgation": "7379"
+     }
+    ]
+   }
   }
  ]
 }

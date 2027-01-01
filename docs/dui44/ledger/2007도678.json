@@ -129,7 +129,8 @@
      "name": "f3",
      "src": "s12",
      "quote": "피고인이 0.134%의 주취상태로",
-     "prop": "w.bac = some 134"
+     "prop": "w.bac = some (.found 134)",
+     "note": "상고이유는 도로에서의 운전인지와 채증법칙이고, 농도를 다투었다는 말은 없다."
     },
     {
      "name": "f4",
@@ -158,10 +159,13 @@
    ],
    "status": "proved",
    "proof": "refine ⟨⟨Or.inl hf.f4, Or.inl hf.f5, Or.inr (Or.inr (Or.inl hf.f6))⟩, ?_⟩\nrefine overLimit_of_std05 w 134 ?_ hf.f3 (by decide)\nsimp [Std05, byVersion, hf.f1, hf.f2]",
-   "model": "lawBefore := some 7545\nbac := some 134\nvehicle := some .automobile\noperation := some .drove\nplace := some .partlyOnRoad",
+   "model": "lawBefore := some 7545\nvehicle := some .automobile\noperation := some .drove\nplace := some .partlyOnRoad\nbac := some (.found 134)",
    "same_case_doctrine": [
     "partly_on_road"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

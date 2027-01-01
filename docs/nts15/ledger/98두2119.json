@@ -160,7 +160,11 @@
    "model": "reliedActs := [.bizRegistration]",
    "same_case_doctrine": [
     "registration_not_statement"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19의 결론은 등록증 교부와 신고 수리를 근거로 한 신의칙 주장을 배척한 것이다. 세무신고 안내를 근거로 한 주장은 s20, 쟁점 2가 다룬다"
+   }
   },
   {
    "id": "98두2119-2",

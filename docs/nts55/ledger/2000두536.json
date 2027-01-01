@@ -118,7 +118,8 @@
      "src": "s8",
      "quote": "통지를 받은 날로부터 60일이 경과한 후 제기한 이 사건 심사청구가 기간을 준수하지 못하여",
      "prop": "ClaimLate w .review",
-     "note": "판결문에 통지일·청구일이 없어 날짜 계산으로 끌어낼 수 없다. 처분의 통지를 받은 날부터 세어 심사청구기간을 넘겼다는 판단(원심 판단을 이 법원이 정당하다고 함)을 청구기간 도과 술어로 받았다. 결론(소의 부적법)은 이로부터 late_claim 법리로 끌어낸다."
+     "note": "판결문에 통지일·청구일이 없어 날짜 계산으로 끌어낼 수 없다. 처분의 통지를 받은 날부터 세어 심사청구기간을 넘겼다는 판단(원심 판단을 이 법원이 정당하다고 함)을 청구기간 도과 술어로 받았다. 결론(소의 부적법)은 이로부터 late_claim 법리로 끌어낸다.",
+     "disputed": true
     }
    ],
    "goal": "Unlawful w",
@@ -129,7 +130,19 @@
    "proof": "exact unlawful_of_notExhausted w (notExhausted_of_late w .review hf.f1 hf.f2 ha.a1)",
    "model": "dispNotice := some 19960101\nclaim := fun s => match s with\n  | .review => { made := true, filed := some 19960601 }\n  | _ => {}",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨19960101, 19960601, rfl, .disp _ rfl (Or.inl rfl), not_claimWithin_of_gap _ _ _ (by decide)⟩⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제56조 제1항",
+      "quote": "제55조에 규정하는 처분에 대하여는 행정심판법의 규정을 적용하지 아니한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4981"
+     }
+    ]
+   }
   }
  ]
 }

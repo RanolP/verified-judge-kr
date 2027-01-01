@@ -172,23 +172,28 @@
     },
     {
      "name": "f8",
-     "src": "s12",
-     "quote": "경락대금 납부 직전의 경락기일(제3차 경락기일)이 1998. 7. 8.이었음",
-     "prop": "w.demandCutoff = some 19980708"
+     "src": "s10",
+     "quote": "1998. 7. 8. 경락기일 후에 경락대금이 완납되었다",
+     "prop": "w.paidSaleDate = some 19980708"
     }
    ],
    "assessments": [],
    "goal": "SmallDefeated w",
    "doctrines_used": [
-    "requisites_until_cutoff"
+    "requisites_until_cutoff",
+    "last_sale_date"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971226, 19980708, hf.f7, hf.f8, by decide⟩))))",
-   "model": "deposit := some 18000000\ndelivered := some 19960124\nregistered := some 19960101\nsite := some .seoul\nrival := .secured\nlostDate := some 19971226\ndemandCutoff := some 19980708",
-   "note": "파기환송 판결이다. 대법원은 요건이 존속해야 할 종기가 경락대금을 낸 경락인에 대한 마지막 경락기일이라고 하고(s16) 제1차 경락기일을 기준으로 배당을 정당하다고 본 원심을 파기했다(s18). 임차인이 우선변제권을 잃었다고 글자로 말한 문장은 없으나, 원심 인정사실(마지막 경락기일 1998. 7. 8. 전에 주민등록을 옮기고 이사)에 이 법리를 적용한 결과가 그것이어서 결론을 unlawful로 두었다. s7~s13은 대법원이 '원심은 다음과 같은 사실을 인정하였다'며 옮긴 원심 인정사실이고 대법원은 법리만 달리 보았을 뿐 이 사실을 다투지 않았다. f8은 demandCutoff(구법: 경락기일)를 마지막 경락기일(제3차)로 옮긴 것으로, 여러 경락기일 가운데 어느 것이 종기인지는 이 판결의 법리(s16)에 따른 것이다. 원고의 근저당권 설정일, 경매신청 등기일은 판결문에 없다. 목적물은 '이 사건 건물 중 방 2칸'으로만 적혀 있어 premises로 옮기지 않았다. [검토] f4: '그 이전에 이미'는 입주일 당일을 배제한다고 단정할 수 없어 y < 19960124를 y ≤ 19960124로 낮췄다(증명에는 쓰이지 않는다).",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971226, 19980708, hf.f7, Or.inr hf.f8, by decide⟩))))",
+   "model": "deposit := some 18000000\ndelivered := some 19960124\nregistered := some 19960101\nsite := some .seoul\nrival := .secured\nlostDate := some 19971226\npaidSaleDate := some 19980708",
+   "note": "파기환송 판결이다. 대법원은 요건이 존속해야 할 종기가 경락대금을 낸 경락인에 대한 마지막 경락기일이라고 하고(s16) 제1차 경락기일을 기준으로 배당을 정당하다고 본 원심을 파기했다(s18). 임차인이 우선변제권을 잃었다고 글자로 말한 문장은 없으나, 원심 인정사실(마지막 경락기일 1998. 7. 8. 전에 주민등록을 옮기고 이사)에 이 법리를 적용한 결과가 그것이어서 결론을 unlawful로 두었다. s7~s13은 대법원이 '원심은 다음과 같은 사실을 인정하였다'며 옮긴 원심 인정사실이고 대법원은 법리만 달리 보았을 뿐 이 사실을 다투지 않았다. f8은 demandCutoff(구법: 경락기일)를 마지막 경락기일(제3차)로 옮긴 것으로, 여러 경락기일 가운데 어느 것이 종기인지는 이 판결의 법리(s16)에 따른 것이다. 원고의 근저당권 설정일, 경매신청 등기일은 판결문에 없다. 목적물은 '이 사건 건물 중 방 2칸'으로만 적혀 있어 premises로 옮기지 않았다. [검토] f4: '그 이전에 이미'는 입주일 당일을 배제한다고 단정할 수 없어 y < 19960124를 y ≤ 19960124로 낮췄다(증명에는 쓰이지 않는다). [강도 점검 2027-01] f8을 demandCutoff에서 paidSaleDate(경락대금을 낸 경락의 경락기일)로 바꿨다. 그 날이 배당요구의 종기라는 것이 이 판결에서 다툰 점이라 사실로 받을 수 없다.",
    "same_case_doctrine": [
+    "last_sale_date",
     "requisites_until_cutoff"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2000다61466-2",
@@ -245,23 +250,28 @@
     },
     {
      "name": "f8",
-     "src": "s12",
-     "quote": "경락대금 납부 직전의 경락기일(제3차 경락기일)이 1998. 7. 8.이었음",
-     "prop": "w.demandCutoff = some 19980708"
+     "src": "s10",
+     "quote": "1998. 7. 8. 경락기일 후에 경락대금이 완납되었다",
+     "prop": "w.paidSaleDate = some 19980708"
     }
    ],
    "assessments": [],
    "goal": "SmallDefeated w",
    "doctrines_used": [
-    "requisites_until_cutoff"
+    "requisites_until_cutoff",
+    "last_sale_date"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971121, 19980708, hf.f7, hf.f8, by decide⟩))))",
-   "model": "deposit := some 17000000\ndelivered := some 19960725\nregistered := some 19960826\nsite := some .seoul\nrival := .secured\nlostDate := some 19971121\ndemandCutoff := some 19980708",
-   "note": "파기환송 판결이다. 대법원은 요건이 존속해야 할 종기가 경락대금을 낸 경락인에 대한 마지막 경락기일이라고 하고(s16) 제1차 경락기일을 기준으로 배당을 정당하다고 본 원심을 파기했다(s18). 임차인이 우선변제권을 잃었다고 글자로 말한 문장은 없으나, 원심 인정사실(마지막 경락기일 1998. 7. 8. 전에 주민등록을 옮기고 이사)에 이 법리를 적용한 결과가 그것이어서 결론을 unlawful로 두었다. s7~s13은 대법원이 '원심은 다음과 같은 사실을 인정하였다'며 옮긴 원심 인정사실이고 대법원은 법리만 달리 보았을 뿐 이 사실을 다투지 않았다. f8은 demandCutoff(구법: 경락기일)를 마지막 경락기일(제3차)로 옮긴 것으로, 여러 경락기일 가운데 어느 것이 종기인지는 이 판결의 법리(s16)에 따른 것이다. 원고의 근저당권 설정일, 경매신청 등기일은 판결문에 없다. 목적물은 '이 사건 건물 중 방 2칸'으로만 적혀 있어 premises로 옮기지 않았다.",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨19971121, 19980708, hf.f7, Or.inr hf.f8, by decide⟩))))",
+   "model": "deposit := some 17000000\ndelivered := some 19960725\nregistered := some 19960826\nsite := some .seoul\nrival := .secured\nlostDate := some 19971121\npaidSaleDate := some 19980708",
+   "note": "파기환송 판결이다. 대법원은 요건이 존속해야 할 종기가 경락대금을 낸 경락인에 대한 마지막 경락기일이라고 하고(s16) 제1차 경락기일을 기준으로 배당을 정당하다고 본 원심을 파기했다(s18). 임차인이 우선변제권을 잃었다고 글자로 말한 문장은 없으나, 원심 인정사실(마지막 경락기일 1998. 7. 8. 전에 주민등록을 옮기고 이사)에 이 법리를 적용한 결과가 그것이어서 결론을 unlawful로 두었다. s7~s13은 대법원이 '원심은 다음과 같은 사실을 인정하였다'며 옮긴 원심 인정사실이고 대법원은 법리만 달리 보았을 뿐 이 사실을 다투지 않았다. f8은 demandCutoff(구법: 경락기일)를 마지막 경락기일(제3차)로 옮긴 것으로, 여러 경락기일 가운데 어느 것이 종기인지는 이 판결의 법리(s16)에 따른 것이다. 원고의 근저당권 설정일, 경매신청 등기일은 판결문에 없다. 목적물은 '이 사건 건물 중 방 2칸'으로만 적혀 있어 premises로 옮기지 않았다. [강도 점검 2027-01] f8을 demandCutoff에서 paidSaleDate(경락대금을 낸 경락의 경락기일)로 바꿨다. 그 날이 배당요구의 종기라는 것이 이 판결에서 다툰 점이라 사실로 받을 수 없다.",
    "same_case_doctrine": [
+    "last_sale_date",
     "requisites_until_cutoff"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

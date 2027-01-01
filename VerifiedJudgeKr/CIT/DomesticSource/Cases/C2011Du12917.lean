@@ -45,9 +45,11 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "미국 델라웨어주의 (회사명 2 생략) 또는 영국령 케이만군도의 회사로서 법인인 이 사건 파트너십 양수인" -/
   a4 : w.ownerState = some .us ∨ w.ownerState = some .other
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .malaysia) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  rcases ha.a4 with h | h <;> simp [h]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w ∧ ProperTaxpayer w := by
+  refine ⟨not_shielded_of_states (s := .malaysia) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_), ?_⟩
+  · rcases ha.a4 with h | h <;> simp [h]
+  · simp only [ProperTaxpayer, hf.f3]
+    exact ⟨ha.a1, ha.a2, ha.a3⟩
 
 #assert_no_extra_axioms holding
 

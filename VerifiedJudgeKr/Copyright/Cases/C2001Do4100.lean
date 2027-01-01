@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회의 허락을 받지 아니하고" -/
-  f1 : ¬ w.holderLicense
+  f1 : w.noDirectLicense
   /-- [s9] 원문: "피고인 경영의 노래방에서 노래반주기 등을 이용하여 고객들로 하여금 위 사단법인 한국음악저작권협회가 관리하는 대중가요 등을 가창케 하였다" -/
   f2 : w.karaokeRoomPlayed
   /-- [s9] 원문: "위 사단법인 한국음악저작권협회가 관리하는" -/
@@ -39,15 +39,15 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance := by
-  exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance := by
+  exact fun h => ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1 h⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    holderLicense := False
+    noDirectLicense := True
     karaokeRoomPlayed := True
     managedByClaimant := True
     workUndisputed := True }
@@ -73,7 +73,7 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회의 허락을 받지 아니하고" -/
-  f1 : ¬ w.holderLicense
+  f1 : w.noDirectLicense
   /-- [s9] 원문: "피고인 경영의 노래방에서 노래반주기 등을 이용하여 고객들로 하여금 위 사단법인 한국음악저작권협회가 관리하는 대중가요 등을 가창케 하였다" -/
   f2 : w.karaokeRoomPlayed
   /-- [s9] 원문: "위 사단법인 한국음악저작권협회가 관리하는" -/
@@ -84,15 +84,15 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "사단법인 한국음악저작권협회가 관리하는 대중가요" -/
   a1 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance := by
-  exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance := by
+  exact fun h => ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1 h⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    holderLicense := False
+    noDirectLicense := True
     karaokeRoomPlayed := True
     managedByClaimant := True
     workUndisputed := True }

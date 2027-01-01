@@ -142,7 +142,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "위 회사의 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행하여온 사실이 인정되어",
-     "prop": "w.actsForOwner"
+     "prop": "w.actsForOwner",
+     "disputed": true
     },
     {
      "name": "a2",
@@ -151,13 +152,16 @@
      "prop": "¬ w.bestEfforts"
     }
    ],
-   "goal": "Employer w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nhave _ := ha.a2\nexact Or.inr (Or.inr ha.a1)",
+   "status": "unproved",
    "model": "paidWithin14 := some false\nextAgreed := some false\nactsForOwner := True",
    "note": "법원은 공동관리인 또는 상무인 피고인이 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행해 왔다는 인정에서 사용자라고 판단했다. 이를 '근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자'(actsForOwner) 판단으로 받아 약한 목표 Employer w만 증명했다. 결론 전체(Offense w)는 증명하지 못했다. 상대방이 근로자라는 점, 퇴직(퇴직일·경위), 퇴직금 지급의무를 인정한 구절이 없다('이 사건 퇴직금'이라는 표현뿐이다). 기일 도과(f2), 연장 합의를 위한 노력이 전혀 없었다는 것(f3), 최선을 다하지 않았다는 판단(a2)은 옮겼으나 목표에는 쓰지 않았다. f3은 합의를 위한 노력을 전혀 하지 않았다는 구절을 연장 합의가 없었다는 것으로 옮긴 것이다. 공동관리인·상무라는 지위 자체는 Role 어휘에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(피고인이 근로기준법 제15조의 사용자인가)에 대한 인정 \"회사의 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행하여온 사실\"은 제15조가 적은 사용자의 뜻(근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자)과 같은 말이다. 그것을 전제(actsForOwner)로 받으면 규칙이 하는 일이 없다. 지위도 \"공동관리인 또는 상무\"라고만 적혀 관리인의 권한(구 회사정리법 제53조)으로 끌어낼 수 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

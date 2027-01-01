@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s9] 원문: "부당행위계산에 해당된다고 할 것이므로"
+
+이 판결이 스스로 세운 법리로 증명함: no_purpose_needed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -34,12 +36,15 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "각 년도별 임대료를 산정" -/
   f4 : w.income = .realEstateRent
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "특수관계에 있는 소외 회사" -/
   a1 : w.relatedFound
+  /-- [s9] 원문: "합리적인 경제인이 취할 정상적인 거래가 될 수 없어" -/
+  a2 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a2⟩
   exact ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inr ha.a1)), by simp [TypeMet, hf.f1, hf.f2, hf.f3]⟩
 
 #assert_no_extra_axioms holding
@@ -51,10 +56,11 @@ def model : World :=
     deal := .provide
     price := 0
     income := .realEstateRent
-    relatedFound := True }
+    relatedFound := True
+    rational := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

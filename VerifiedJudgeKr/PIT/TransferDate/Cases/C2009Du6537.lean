@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s17] 원문: "이 사건 아파트의 양도가 1세대 1주택 비과세대상에 해당하여 피고의 이 사건 처분이 위법하다고 한 결론은 정당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: member_balance
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2009. 12. 31. 법률 제9897호로 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 9897
@@ -35,9 +37,15 @@ structure Findings (w : World) : Prop where
   f4 : w.contract = some 20041028
   /-- [s12] 원문: "2006. 11. 15. 위 분양대금의 잔금 19,089,600원을 지급하고" -/
   f5 : w.paid = some 20061115
+  /-- [s12] 원문: "이 사건 재건축아파트가 완성된 후인 2006. 11. 15. 위 분양대금의 잔금 19,089,600원을 지급하고" -/
+  f6 : w.balanceAfterDone = some true
+  /-- [s14] 원문: "2006. 9. 18. 이를 양도한 후" -/
+  f7 : w.otherHouseSold = some 20060918
+  /-- [s11] 원문: "재건축조합과 이 사건 재건축아파트에 관하여 분양대금을 95,448,000원으로 한 분양계약을 체결" -/
+  f8 : w.memberHousing = true
 
-theorem holding (w : World) (hf : Findings w) : At w .payment := by
-  exact (Timing.payment 20061115 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f5).toAt
+theorem holding (w : World) (hf : Findings w) : (¬ PaymentExcepted w → HouseAfterSale w) ∧ ¬ BuiltClause w := by
+  exact ⟨fun h => ⟨20061115, 20060918, .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 20061115 hf.f5), hf.f7, by decide⟩, fun h => h.2 hf.f6⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +56,13 @@ def model : World :=
     decreeBefore := some 19890
     acquisition := true
     contract := some 20041028
-    paid := some 20061115 }
+    paid := some 20061115
+    balanceAfterDone := some true
+    otherHouseSold := some 20060918
+    memberHousing := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

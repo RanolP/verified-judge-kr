@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 실권되지 않았다
 [s13] 원문: "특별항고인 주장의 회생채권은 위 회생계획 인가결정에 의하여 실권되었다고 볼 수 없고"
 
-이 판결이 스스로 세운 법리로 증명함: due_process
+이 판결이 스스로 세운 법리로 증명함: due_process, knew_contested
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "채무자 회사는 2010. 7. 8. 서울중앙지방법원 2010회합81호로 회생절차 개시신청을 하였는데" -/
   f1 : w.act = .drba
@@ -43,14 +43,13 @@ structure Findings (w : World) : Prop where
   f7 : w.filedOn = some 20110822
   /-- [s12] 원문: "특별항고인은 위 공고 이외에 회생절차에 관한 개별적인 송달이나 통지를 받지 못하여 회생절차에 관하여 알지 못하였다고 할 것이고" -/
   f8 : w.unaware = some true
+  /-- [s11] 원문: "채무자의 대표이사인 신청외인은 위 회생절차의 관리인으로 선임되었는데" -/
+  f9 : w.managerSelf = some true
+  /-- [s10] 원문: "당시 이미 특별항고인은 채무자에 대하여 제주지방법원 2009가합2473호로 공사계약과 관련한 4억 원 상당의 손해배상청구권을 주장하며 소를 제기하여 그 소송이 계속 중이었던 사실" -/
+  f10 : w.claimContested = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "특별항고인 주장의 회생채권에 관하여 충분히 알았거나 이를 쉽게 알 수 있었다고 할 것임에도" -/
-  a1 : w.trusteeKnew
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Forfeited w := by
-  exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f8, ha.a1, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Forfeited w := by
+  exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f8, Or.inr ⟨hf.f9, hf.f10⟩, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -65,10 +64,11 @@ def model : World :=
     confirmed := some true
     filedOn := some 20110822
     unaware := some true
-    trusteeKnew := True }
+    managerSelf := some true
+    claimContested := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -111,7 +111,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : DueProcess w := by
-  exact ⟨hf.f1, hf.f8, ha.a1, hf.f4⟩
+  exact ⟨hf.f1, hf.f8, Or.inl ha.a1, hf.f4⟩
 
 #assert_no_extra_axioms partial_holding
 

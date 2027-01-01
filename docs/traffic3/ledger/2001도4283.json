@@ -89,6 +89,13 @@
      "name": "f2",
      "src": "whole",
      "prop": "w.raised = none"
+    },
+    {
+     "name": "f3",
+     "src": "s7",
+     "quote": "피해자의 치료비 전액을 부담하는 조건으로 더 이상 민·형사상 문제삼지 아니하기로 합의하고 피고인으로부터 일부 합의금 명목으로 150만 원을 수령하면서 피고인에게 합의서를 작성·교부한 사실",
+     "prop": "w.victimUnconscious = false",
+     "note": "피해자 본인이 합의하고 합의서를 썼다."
     }
    ],
    "assessments": [
@@ -96,13 +103,15 @@
      "name": "a1",
      "src": "s7",
      "quote": "피해자의 처벌불원의사가 수사기관에 적법하게 표시되었다 할 것이며",
-     "prop": "w.explicit ({ who := .proxy, stage := .beforeIndictment } : Waiver)"
+     "prop": "w.explicit ({ who := .proxy, stage := .beforeIndictment } : Waiver)",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s7",
      "quote": "피고인에게 자신을 대리하여 자신의 처벌불원의사를 수사기관에 표시할 수 있는 권한을 수여하였다 할 것이고",
-     "prop": "w.authorized ({ who := .proxy, stage := .beforeIndictment } : Waiver)"
+     "prop": "w.authorized ({ who := .proxy, stage := .beforeIndictment } : Waiver)",
+     "disputed": true
     }
    ],
    "goal": "Consented w",
@@ -111,11 +120,14 @@
    ],
    "status": "proved",
    "note": "판결문에는 피고인이 차를 운전했다는 문장도 공소사실의 죄명도 없다. 대상 범죄 요건(Covered)을 끌어낼 수 없어, 법원이 실제로 판단한 요건인 처벌불원 의사표시의 효력(Consented)만 증명했다(요건 하나만 말하는 목표).",
-   "proof": "exact ⟨_, hf.f1, by simp, ha.a1, Or.inr ⟨rfl, ha.a2⟩⟩",
+   "proof": "exact ⟨_, hf.f1, by simp, ha.a1, Or.inr ⟨rfl, ha.a2, by simp [CanDecide, hf.f3]⟩⟩",
    "model": "waivers := [{ who := .proxy, stage := .beforeIndictment }]\nexplicit := fun _ => True\nauthorized := fun _ => True",
    "same_case_doctrine": [
     "waiver_proxy"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

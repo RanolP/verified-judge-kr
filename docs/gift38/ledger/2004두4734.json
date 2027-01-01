@@ -298,9 +298,7 @@
    "old_expect": "lawful",
    "old_note": "원고 상고기각. 주주와 특수관계에 있는 자가 법인 채무를 면제하여 주주가 이익을 얻은 이상 증여의사·증여세 회피목적에 관계없이 구 법 제41조의 과세대상이라는 원심을 지지하였다. 면제 전 1주당 가액을 0원으로 보아 증가한 1주당 가액을 674원으로 계산한 것이 정당하다고 하였다. 채무면제일은 판결문에 없다.",
    "court_conclusion": "lawful",
-   "doctrines_used": [
-    "zero_floor"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s12",
     "quote": "증여세 회피목적에 관계없이 위 규정에 의한 증여세 과세대상이 된다고 할 것"
@@ -342,17 +340,35 @@
      "name": "a1",
      "src": "s11",
      "quote": "원고와 특수관계에 있는 하원대가",
-     "prop": "w.related"
+     "prop": "w.related",
+     "disputed": false
     }
    ],
    "status": "proved",
    "model": "basis := some .specificCorp\ngaveToCorp := true\nvalueBefore := some (-2440)\nvalueAfter := some 674\nart41Before := some 19991228\nrelated := True",
-   "same_case_doctrine": [
-    "zero_floor"
-   ],
    "goal": "DeemedByRelief w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, ⟨674, ⟨_, _, hf.f3, hf.f4, by decide⟩, by decide⟩, _, hf.f5, by decide⟩",
-   "note": "\"이익을 얻었다\"는 판단을 받지 않고 1주당 가액의 변화에서 이익을 셈했다. 다툰 점(증여의사·조세회피 목적이 필요한가)은 조문의 요건에 그것이 없다는 것으로 답한다. 특수관계는 다투지 않은 판단이다."
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, ⟨_, _, hf.f3, hf.f4, by decide, by decide⟩, _, hf.f5, by decide⟩",
+   "note": "\"이익을 얻었다\"는 판단을 받지 않고 1주당 가액의 변화에서 이익을 셈했다. 다툰 점(증여의사·조세회피 목적이 필요한가)은 조문의 요건에 그것이 없다는 것으로 답한다. 특수관계는 다투지 않은 판단이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제41조 제1항",
+      "quote": "그 이익에 상당하는 금액을 당해 특정법인의 주주 또는 출자자가 그 특수관계에 있는 자로부터 증여받은 것으로 본다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "5498"
+     },
+     {
+      "law": "상속세 및 증여세법 시행령",
+      "article": "제31조 제2항",
+      "quote": "당해 법인의 채무를 면제ㆍ인수 또는 변제하는 것",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "15604"
+     }
+    ]
+   },
+   "same_case_doctrine": []
   },
   {
    "id": "2004두4734-3",
@@ -361,7 +377,7 @@
    "old_note": "피고 상고기각. 면제 전 1주당 가액이 부수이므로 0원으로 보아 증가한 1주당 가액을 674원으로만 계산한 원심이 정당하고, 부수의 절대치가 감소한 부분까지 이익으로 보아야 한다는 피고 주장은 받아들이지 않았다.",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "zero_floor"
+    "negative_floor"
    ],
    "conclusion": {
     "src": "s36",
@@ -383,11 +399,14 @@
    ],
    "assessments": [],
    "status": "proved",
-   "goal": "NegativePartExcluded w",
-   "proof": "exact negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)",
+   "goal": "GainPerShare w 674 ∧ NegativePartExcluded w",
+   "proof": "exact ⟨⟨_, _, hf.f1, hf.f2, by decide⟩, negativePartExcluded_of hf.f1 hf.f2 (by decide) (by decide)⟩",
    "model": "valueBefore := some (-2440)\nvalueAfter := some 674",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "zero_floor"
+    "negative_floor"
    ]
   }
  ]

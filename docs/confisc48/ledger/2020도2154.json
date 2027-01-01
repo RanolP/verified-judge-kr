@@ -183,7 +183,10 @@
    "note": "\"물건에 해당한다고 보기는 어렵다\"는 판단(s19)은 전제로 받지 않았다.",
    "same_case_doctrine": [
     "account_not_thing"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

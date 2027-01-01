@@ -27,21 +27,21 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "증여를 직접 원인으로 취득한 것이 아니라" -/
-  f1 : w.soldDirectlyDonated = some false
+  /-- [s22] 원문: "매매(이 사건 1토지 및 2토지)를 원인으로 취득하거나 신축(건물)을 원인으로 원시취득한 것" -/
+  f1 : w.soldAcquiredBy = some [.purchase, .construction]
 
 theorem holding (w : World) (hf : Findings w) : ¬ SaleDutyApplies w := by
-  intro h
-  unfold SaleDutyApplies at h
-  rw [hf.f1] at h
-  cases h
+  rintro ⟨l, hl, hd⟩
+  rw [hf.f1] at hl
+  cases hl
+  simp at hd
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    soldDirectlyDonated := some false }
+    soldAcquiredBy := some [.purchase, .construction] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

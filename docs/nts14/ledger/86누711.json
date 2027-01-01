@@ -181,14 +181,18 @@
    "model": "owned := [.holder],\nauctioned := True,\ntaxed := some .holder",
    "status": "proved",
    "goal": "OwnerAuctionIsTransfer w",
-   "proof": "exact ⟨hf.f2, hf.f1, hf.f3⟩",
+   "proof": "exact ⟨hf.f2, .owned hf.f1, hf.f3⟩",
    "doctrines_used": [
     "owner_auction"
    ],
    "note": "같은 사건 법리(s9, s11)로 증명.",
    "same_case_doctrine": [
     "owner_auction"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단(s9~s20)은 물상보증인 소유 부동산의 경락이 그의 자산 양도이고 소득이 그에게 귀속되는지뿐이다."
+   }
   }
  ]
 }

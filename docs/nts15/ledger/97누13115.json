@@ -220,7 +220,7 @@
    "court_conclusion": "notViolated",
    "conclusion": {
     "src": "s17",
-    "quote": "비과세 관행에 저촉된다고 볼 수 없다고 판단한 것은 옳고"
+    "quote": "신의성실의 원칙에 위배되거나 이미 성립한 비과세 관행에 저촉된다고 볼 수 없다고 판단한 것은 옳고"
    },
    "findings": [
     {
@@ -228,6 +228,12 @@
      "src": "s17",
      "quote": "원고 회사가 전달매체만의 가격으로 수입신고를 한 데 대하여 아무런 조치를 취하지 않았다는",
      "prop": "w.practiceGrounds = [.nonTaxation]"
+    },
+    {
+     "name": "f2",
+     "src": "s17",
+     "quote": "원고 회사가 전달매체만의 가격으로 수입신고를 한 데 대하여 아무런 조치를 취하지 않았다는 사정만으로는",
+     "prop": "w.reliedActs = [.omission]"
     }
    ],
    "assessments": [],
@@ -235,10 +241,14 @@
     "omission_not_intent"
    ],
    "status": "proved",
-   "goal": "¬ PracticeBreach w",
-   "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
-   "model": "practiceGrounds := [.nonTaxation]",
-   "same_case_doctrine": []
+   "goal": "¬ AuthorityBreach w ∧ ¬ PracticeBreach w",
+   "proof": "exact ⟨no_authority_of_ministerial w (by simp [hf.f2, Act.ministerial]), no_practice_of_omission w (by simp [hf.f1])⟩",
+   "model": "practiceGrounds := [.nonTaxation]\nreliedActs := [.omission]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 신의성실의 원칙에 위배되지 않고 비과세 관행에 저촉되지 않는다는 둘뿐이고 목표가 둘을 다 말한다"
+   }
   }
  ]
 }

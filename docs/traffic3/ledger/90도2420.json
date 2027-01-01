@@ -142,7 +142,8 @@
      "src": "s8",
      "quote": "피고인이 중앙선을 침범한 행위로 인하여 이 사건 교통사고가 발생하였다고 볼 수 없으므로",
      "prop": "¬ w.directCause .centerline",
-     "note": "원심의 판단이고 대법원이 s10에서 정당하다고 수긍했다."
+     "note": "원심의 판단이고 대법원이 s10에서 정당하다고 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "RaisedGroundsFail w",
@@ -155,7 +156,11 @@
    "model": "speed := some 40\ncrossedLines := [.center]\nraised := some [.clause .centerline]",
    "same_case_doctrine": [
     "direct_cause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s10)이 수긍한 원심 판단(s9)은 중앙선침범사고에 해당하지 않는다는 것뿐이다."
+   }
   }
  ]
 }

@@ -279,16 +279,28 @@
    "assessments": [],
    "status": "proved",
    "model": "deposit := some 200000000\ncorp := some .company\noccRole := some .director\noccDelivered := some 20191212\noccRegistered := some 20200218",
-   "note": "실제 다툼은 계약갱신요구권(제6조의3)이었고, 법원은 피고가 제3조 제3항의 보호를 받는 법인이 아니라는 이유로 부정했다. 증명은 그 이유 부분(법인 임차인이 제3조의 보호를 받지 못함)이다. 소외인은 전입 뒤 대표이사(2020. 2. 25.)와 사내이사(2020. 8. 20.)를 사임했다(s14). 그 뒤 직원이 되었는지는 법원이 \"증명이 부족하다\"고 했고, occRole은 인도·주민등록 때의 지위로 적었다. 우선변제권은 이 판결이 판단하지 않아 목표에 넣지 않았다.",
+   "note": "실제 다툼은 계약갱신요구권(제6조의3)이었고, 법원은 피고가 제3조 제3항의 보호를 받는 법인이 아니라는 이유로 부정했다. 증명은 그 이유 부분(법인 임차인이 제3조의 보호를 받지 못함)이다. 소외인은 전입 뒤 대표이사(2020. 2. 25.)와 사내이사(2020. 8. 20.)를 사임했다(s14). 그 뒤 직원이 되었는지는 법원이 \"증명이 부족하다\"고 했고, occRole은 인도·주민등록 때의 지위로 적었다. 우선변제권은 이 판결이 판단하지 않아 목표에 넣지 않았다. [강도 점검 2027-01] 막는 사유 가운데 하나라고만 하던 목표를 법인 임차인이 보호 대상이 아니라는 CorpBar로 좁혀 결론과 같게 했다. 계약갱신 요구권도 없다는 것은 제3조의2 제1항의 \"이하 같다\"에서 나온다",
    "same_case_doctrine": [
     "employee_not_director"
    ],
-   "goal": "OppBarred w",
-   "proof": "have hb : CorpBar w := by\n  refine ⟨⟨.company, hf.f4⟩, ?_⟩\n  intro ⟨_, h⟩\n  rcases h with ⟨hk, _⟩ | ⟨_, hr⟩\n  · rw [hf.f4] at hk; cases hk\n  · rw [hf.f5] at hr; cases hr\nexact Or.inl hb",
+   "goal": "CorpBar w",
+   "proof": "refine ⟨⟨.company, hf.f4⟩, ?_⟩\nintro ⟨_, h⟩\nrcases h with ⟨hk, _⟩ | ⟨_, hr⟩\n· rw [hf.f4] at hk; cases hk\n· rw [hf.f5] at hr; cases hr",
    "doctrines_used": [
     "corp_no_registration",
     "employee_not_director"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제3조의2 제1항",
+      "quote": "임차인(제3조제2항 및 제3항의 법인을 포함한다. 이하 같다)이",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "16912"
+     }
+    ]
+   }
   }
  ]
 }

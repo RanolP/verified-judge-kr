@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 91누5303-1 — hold-out(사후 검증)
 
 법원의 결론: 처분(과세)을 적법하다고 보았다
-[s9] 원문: "그 귀속이 분명하지 않다면 법인세법 제32조 제5항 및 그 시행령 제94조의 2 제1항에 의하여 대표자에 대한 상여로 소득처분이 되는 것이라고 할 것이다"
+[s10] 원문: "법인세법상 소외 회사의 수익이 될 수 없다고 판단하였음은 필경 법인의 소득에 관한 법리를 오해하였다 할 것이고"
 
 이 판결이 스스로 세운 법리로 증명함: invalid_cause_income, omitted_borrowing
 -/
@@ -34,8 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "상호신용금고법 제17조 소정의 제한과 절차를 위배하여" -/
   f3 : w.causeBreached = some true
 
-theorem holding (w : World) (hf : Findings w) : RevenueDespiteBreach w ∧ BookingOutflow w := by
-  exact ⟨⟨⟨hf.f2, hf.f1⟩, hf.f3⟩, Or.inr (Or.inl hf.f1)⟩
+theorem holding (w : World) (hf : Findings w) : RevenueDespiteBreach w ∧ (¬ w.retained → Outflowed w) := by
+  exact ⟨⟨⟨hf.f2, hf.f1⟩, hf.f3⟩, fun h => Or.inl ⟨Or.inr (Or.inl hf.f1), h⟩⟩
 
 #assert_no_extra_axioms holding
 

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "2016. 10. 26.에야 배당요구를 하였으므로" -/
+  /-- [s18] 원문: "원고는 2016. 10. 26. 이 사건 배당절차에서" -/
   f1 : w.exercisedOn = some 20161026
   /-- [s17] 원문: "2016. 6. 16. 공탁사유를 신고하였고" -/
   f2 : w.demandDeadline = some 20160616

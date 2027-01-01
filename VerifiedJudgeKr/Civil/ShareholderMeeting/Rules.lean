@@ -134,9 +134,23 @@ inductive Office
 /-- 임기에 관한 정관·선임결의의 내용(사실). -/
 inductive Term
   | fixed
-  /-- 선임할 때 임기를 따로 정하지 않았고 정관에 "3년을 초과하지 못한다"처럼 상한만 있다. -/
-  | capOnly
   | unspecified
+  deriving Repr, DecidableEq
+
+/-- 임기에 관한 정관의 문구(사실). 그것이 임기를 정한 것인지는 `NoTermSet`이 정한다. -/
+inductive TermClause
+  /-- "이사의 임기는 3년을 초과하지 못한다"(제383조 제2항과 같은 문구). -/
+  | notOver
+  /-- "이사의 임기는 3년으로 한다". -/
+  | years
+  deriving Repr, DecidableEq
+
+/-- 회사가 임원에게 어떤 이름으로 돈을 주었나(사실). -/
+inductive PaidAs
+  /-- 재직 중의 보수·급여. -/
+  | salary
+  /-- 그 밖의 이름. 규칙은 판단하지 않는다. -/
+  | other
   deriving Repr, DecidableEq
 
 /-- 무엇에서 해임되었나(사실). -/
@@ -442,6 +456,27 @@ structure World where
   -- 해임
   /-- 임기만료·사임으로 퇴임했으나 후임이 취임할 때까지 이사의 권리의무를 행사하고 있는 사람이다(제386조 제1항). -/
   holdover : Option Bool := none
+  -- 2027-01 강도 점검에서 더한 필드
+  /-- [평가][법리] 기댄 법리가 "특별한 사정이 없는 한"으로 남긴 예외에 드는 사정이 있다(직무대행자의 소집이면 가처분명령에 다른 정함이
+  있는 것도 넣는다). 규칙이 따로 적은 예외(전원출석, 1인회사, 후임 선임의 하자, 명의개서의 부당한 거절 등)는 넣지 않는다. 판결문이 이런 사정이
+  없다고 말하지 않으면 목표를 `w.special ∨ …`로 적어 드러낸다. -/
+  special : Prop := False
+  /-- 선임할 때 주주총회 결의로 임기를 정했다. -/
+  termAtElection : Option Bool := none
+  termClause : Option TermClause := none
+  /-- 후임을 선임한 새 결의가 (무권리자의 소집 밖의) 하자로 부존재·무효이거나 취소되었다는 것이 드러났다. `some false`는 그렇게 볼 자료가 없다는 것이다. -/
+  successorFlawShown : Option Bool := none
+  /-- 앞 결의를 추인한 새 결의가 부존재·무효이거나 취소되었다는 것이 드러났다. `some false`는 그렇게 볼 자료가 없다는 것이다. -/
+  ratifyFlawShown : Option Bool := none
+  /-- 회사가 명의개서청구를 받고도 부당하게 거절·지체한 사실이 인정되었다. `some false`는 그런 사실을 인정할 증거가 없다는 것을 포함한다. -/
+  refusalShown : Option Bool := none
+  paidAs : Option PaidAs := none
+  /-- 의장이 퇴장할 때 주주들 쪽이 폭력·점거 등으로 의사진행을 방해했다고 인정되었다. `some false`는 인정하기에 부족하다는 것을 포함한다. -/
+  obstructed : Option Bool := none
+  /-- 결의할 때 주주 전원이 총회장에 나와 있었다. 투표를 했는지는 묻지 않는다. -/
+  allAttended : Option Bool := none
+  /-- 문제된 사람이 그 총회에 출석했다. `some false`는 출석해 결의한 사람들 가운데 그 사람이 없다는 것이다. -/
+  holderAttended : Option Bool := none
 
 /-! ## 날짜와 기간
 
@@ -523,20 +558,30 @@ def SoleOwner (w : World) : Prop :=
 * [법리] 1인회사: 소집절차가 필요 없고, 총회를 연 사실이 없어도 1인 주주의 의결이 있었던 것으로 의사록이
   작성되었으면 그 결의가 있었던 것으로 본다(93다8702, 2004다25123).
   98%를 가진 주주가 있어도 1인회사가 아니다(2005다73020): `soleShareholder`는 총 주식일 때만 참이다.
-"특별한 사정이 없는 한"은 옮기지 않았다. -/
+두 법리 모두 "특별한 사정이 없는 한"이라는 예외를 남기므로 `special`로 드러낸다. -/
 def Cured (w : World) : Prop :=
-  w.allAgreed = some true ∨ (SoleOwner w ∧ w.soleDecided = some true)
+  (w.allAgreed = some true ∨ (SoleOwner w ∧ w.soleDecided = some true)) ∧ ¬ w.special
 
-/-- 전원출석도 아니고 1인 주주(명의를 빌린 경우 포함)의 의사로 결의한 것도 아니다. `¬ Cured`보다 강하다: 2017. 3. 23. 이후의
+/-- [법리 whole_meeting][법리 one_person] 하자를 묻지 않는 예외(전원출석총회 92다48727·96다24309, 1인회사 93다8702)에 들지 않는다: 전원출석도 아니고
+1인 주주(명의를 빌린 경우 포함)의 의사로 결의한 것도 아니다. `¬ Cured`보다 강하다: 2017. 3. 23. 이후의
 명의를 빌린 1인회사는 `Cured`도 `Uncured`도 아니다(`SoleOwner`). 하자가 남는다는 결론에는 이것을 쓴다. -/
 def Uncured (w : World) : Prop :=
   w.allAgreed ≠ some true ∧ ¬ (w.soleShareholder = some true ∧ w.soleDecided = some true)
 
-/-- 소집절차가 법령에 위반했다(제362조·제363조). -/
+/-- 직무대행자는 법원의 허가 없이 회사의 상무에 속하지 않는 행위를 하지 못한다(제408조 제1항). [법리] 이사회의 구성을 바꾸는 안건이나
+제374조의 특별결의사항으로 총회를 소집하는 것은 상무가 아니어서, 허가 없이 소집한 총회의 결의는 취소사유가 있다(2006다62362).
+가처분명령에 다른 정함이 있으면 다르다(같은 항. `special`로 드러낸다). 정기총회면 그 안건의 결의에만 미친다. -/
+def ActingDefect (w : World) : Prop :=
+  w.convenedByActing = some true ∧ w.courtLeave = some false ∧ ¬ w.special ∧
+  (w.matter = some .directorElection ∨ w.matter = some .directorRemoval ∨ w.matter = some .businessTransfer)
+
+/-- 소집절차가 법령에 위반했다. 이사회가 소집을 결정하고(제362조), 회일 2주 전에 목적사항을 적은 서면으로 각 주주에게 통지해야 한다(제363조).
+[법리] 통지한 목적사항이 아닌 안건을 결의한 것은 특별한 사정이 없는 한 법령에 위반한 것이다(79다19).
+직무대행자가 허가 없이 상무 밖의 안건으로 소집한 것(`ActingDefect`)도 소집절차의 하자다. -/
 def ConveningDefect (w : World) : Prop :=
   w.boardDecided = some false ∨ w.convenor = some .noAuthority ∨
   w.noticeScope = some .someOmitted ∨ w.noticeScope = some .mostOmitted ∨ w.noticeScope = some .noneNotified ∨
-  w.noticeWritten = some false ∨ w.agendaNotified = some false ∨ NoticeLate w
+  w.noticeWritten = some false ∨ (w.agendaNotified = some false ∧ ¬ w.special) ∨ NoticeLate w ∨ ActingDefect w
 
 /-! ## 정족수: 제368조 제1항, 제434조, 제371조
 
@@ -565,6 +610,11 @@ instance (d : Date) (l : Level) (t p f : Nat) : Decidable (Meets d l t p f) := b
 집중투표로 이사를 선임할 때도 지켜야 한다(2016다217741). -/
 def CharterAttendMet (w : World) (t p : Nat) : Prop :=
   ∀ a b, w.charterAttend = some (a, b) → a * t < b * p
+
+/-- 정관의 의사정족수를 채웠다: 결의할 때 주주 전원이 나와 있었으므로 정관이 총수의 얼마를 요구하든 찬다. [법리 charter_quorum] 집중투표로
+이사를 선임할 때도 정관의 의사정족수를 채워야 하고, 출석해 투표하지 않고 기권한 주주도 출석한 것으로 센다(2016다217741). -/
+def CharterQuorumMet (w : World) : Prop :=
+  w.allAttended = some true ∧ ∃ a b, w.charterAttend = some (a, b) ∧ ∀ t, 0 < t → a * t < b * t
 
 /-- 정족수 계산의 기초가 되는 발행주식총수. 뺄 것은 현행 제368조 제1항의 판례를 따랐고 1996. 10. 1. 전의
 출석 요건에도 같이 뺀 것은 해석이다(제371조 제1항, 감사 선임이면 3% 초과분, 특별이해관계가 있으면
@@ -624,14 +674,60 @@ def BlockWaived (w : World) : Prop := w.tie = some .ownPay ∧ w.noOtherVoter = 
 def VoteBarred (w : World) : Prop :=
   w.treasury = some true ∨ CrossHeld w ∨ (SpecialInterest w ∧ ¬ BlockWaived w) ∨ OverAuditorCap w
 
+/-! ### 대리행사의 거부와 합산조항(2027-01에 더한 규칙) -/
+
+/-- 대리권을 증명하는 서면(제368조 제2항, 2014. 5. 20. 전에는 제3항)은 위임장이다. [법리] 회사가 더 요구한 서류가 없다는 이유로 위임장 원본을 낸
+대리인의 행사를 거부할 수 없다(2005다22701). 그 판결은
+다른 방법으로 위임을 증명할 수 있으면 그렇다고 했다. 원본이면 일응 증명된다는 것은 2003다29616이다. 위임이 진정한지 의심할 만한 특별한 사정은
+`special`로 드러낸다. -/
+def ProxyRefusal (w : World) : Prop := w.proxyPaper = some .original ∧ w.refusedForExtra = some true ∧ ¬ w.special
+
+/-- 1주 1의결권(제369조 제1항)은 강행규정이다. [법리] 최대주주가 아닌 주주에게 특수관계인 등의 주식을 합산해 감사 선임의 의결권을 제한하는
+정관조항은 법률에 근거가 없어 무효다(2009다51820). 구 증권거래법 제191조의11은 2000. 1. 21.(법률 제6176호) 전에는 모든 주주에게 합산을
+적용했으므로 그날부터만 선다. 각 주주가 혼자서 100분의 3을 넘는 부분의 제한(제409조 제2항)은 남는다. -/
+def PoolClauseVoid (w : World) : Prop :=
+  w.matter = some .auditorElection ∧ w.charterPools = some true ∧ w.largest = some false ∧
+  ∃ d, w.meetingDate = some d ∧ 20000121 ≤ d
+
+/-- 주주마다 의결권 있는 주식 총수 `v`의 100분의 3까지만 세어 더한 의결권의 수(제409조 제2항). -/
+def cappedSum (v : Nat) : List Nat → Nat
+  | [] => 0
+  | h :: hs => min h (3 * v / 100) + cappedSum v hs
+
+theorem le_cappedSum {v x : Nat} {hs : List Nat} (hx : x ∈ hs) : min x (3 * v / 100) ≤ cappedSum v hs := by
+  induction hs with
+  | nil => cases hx
+  | cons h t ih =>
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact Nat.le_add_right _ _
+    · exact Nat.le_trans (ih hx) (Nat.le_add_left _ _)
+
+/-- 가진 수가 서로 다른 두 주주만 보아도 그 둘에게 허용할 의결권의 합보다 작을 수 없다. -/
+theorem two_le_cappedSum {v x y : Nat} {hs : List Nat} (hx : x ∈ hs) (hy : y ∈ hs) (hne : x ≠ y) :
+    min x (3 * v / 100) + min y (3 * v / 100) ≤ cappedSum v hs := by
+  induction hs with
+  | nil => cases hx
+  | cons h t ih =>
+    rcases List.mem_cons.mp hx with rfl | hx' <;> rcases List.mem_cons.mp hy with rfl | hy'
+    · exact absurd rfl hne
+    · exact Nat.add_le_add_left (le_cappedSum hy') _
+    · rw [Nat.add_comm]; exact Nat.add_le_add_left (le_cappedSum hx') _
+    · exact Nat.le_trans (ih hx' hy') (Nat.le_add_left _ _)
+
+/-- 무효인 합산조항에 따라 주주마다 제한한 것보다 적은 의결권만 허용했다: 결의방법이 법령에 위반했다. 취소의 소의 다른 요건은 보지 않는다. -/
+def PoolOverLimited (w : World) : Prop :=
+  PoolClauseVoid w ∧ ∃ t e hs a, w.total = some t ∧ w.nonvoting = some e ∧ w.pooledHoldings = some hs ∧
+    w.allowedVotes = some a ∧ a < cappedSum (t - e) hs
+
 /-! ## 취소사유: 제376조 제1항 -/
 
-/-- 결의방법이 법령·정관에 위반했다. 정족수 미달, 주주 아닌 사람의 행사, 제한된 의결권의 행사, 정당한 행사의 거부. -/
+/-- 결의방법이 법령·정관에 위반했다. 정족수 미달, 주주 아닌 사람의 행사, 제한된 의결권의 행사, 정당한 행사의 거부(추가 서류가 없다는 이유로
+위임장 원본을 물리친 것, 무효인 합산조항으로 넘치게 제한한 것 포함). -/
 def VotingDefect (w : World) : Prop :=
   QuorumFail w ∨ w.ineligibleVoted = some true ∨ (w.limitedVoted = some true ∧ VoteBarred w) ∨
-  w.eligibleRefused = some true
+  w.eligibleRefused = some true ∨ ProxyRefusal w ∨ PoolOverLimited w
 
-/-- 취소사유가 있다. 내용이 정관에 위반한 것은 1996. 10. 1.(법률 제5053호)부터 취소사유이고 그 전에는 무효사유였다. -/
+/-- 취소사유가 있다(제376조 제1항): 소집절차나 결의방법이 법령·정관에 위반하거나 현저하게 불공정하다. 내용이 정관에 위반한 것은 1996. 10. 1.(법률 제5053호)부터 취소사유이고 그 전에는 무효사유였다. -/
 def CancelGround (w : World) : Prop :=
   ConveningDefect w ∨ VotingDefect w ∨ w.unfair ∨
   (w.contentCharter ∧ ∃ d, w.meetingDate = some d ∧ 19961001 ≤ d)
@@ -648,12 +744,13 @@ def Timely (w : World) : Prop :=
 def FiledLate (w : World) : Prop :=
   w.suitKind = some .cancel ∧ ∃ d f, w.meetingDate = some d ∧ w.suitFiled = some f ∧ ¬ WithinMonths w 2 d f
 
-/-- 취소의 소가 제소기간을 지키지 못했다(먼저 낸 소까지 본 결론). -/
+/-- 취소의 소가 제소기간(제376조 제1항의 2월)을 지키지 못했다. 먼저 낸 부존재·무효확인의 소의 날로 따져도 그렇다([법리 prior_suit], `Timely`). -/
 def TimeBarred (w : World) : Prop :=
   w.suitKind = some .cancel ∧ ∃ d f g, w.meetingDate = some d ∧ w.suitFiled = some f ∧ w.priorSuitFiled = some g ∧
     ¬ WithinMonths w 2 d f ∧ ¬ WithinMonths w 2 d g
 
-/-- 취소의 소를 낼 수 있는 사람이다: 주주·이사, 1984. 9. 1.(법률 제3724호)부터 감사. -/
+/-- 취소의 소를 낼 수 있는 사람이다(제376조 제1항): 주주·이사, 1984. 9. 1.(법률 제3724호)부터 감사.
+[법리 any_shareholder_sues] 참석권을 침해받지 않은 주주도 다른 주주에 대한 소집절차의 하자를 이유로 낼 수 있다(2001다45584). -/
 def StandingOk (w : World) : Prop :=
   w.plaintiff = some .shareholder ∨ w.plaintiff = some .director ∨
   (w.plaintiff = some .auditor ∧ ∃ d, w.meetingDate = some d ∧ 19840901 ≤ d)
@@ -685,14 +782,23 @@ def NonexistGround (w : World) : Prop :=
 /-- 결의가 존재하지 않는다: 부존재사유가 있고 전원출석·1인회사의 사정이 없다. -/
 def Nonexistent (w : World) : Prop := NonexistGround w ∧ Uncured w
 
+/-- [법리 minor_defects] 소집권한 있는 사람(법원의 허가를 받은 소수주주 포함)이 소집해 실제로 연 총회에, 총 주식의 과반수를 가진 주주가 출석해
+출석한 주주 전원의 찬성으로 결의했으면, 일부 주주에게 통지를 빠뜨린 것은 취소사유일 뿐이고 부존재·무효사유가 아니다(80다2745, 86다카553). -/
+def MinorDefectOnly (w : World) : Prop :=
+  (w.convenor = some .authorized ∨ w.convenor = some .courtPermitted) ∧ w.held = some true ∧
+  w.noticeScope = some .someOmitted ∧
+  ∃ t p, w.total = some t ∧ w.present = some p ∧ w.votesFor = some p ∧ t < 2 * p
+
 /-- 결의가 무효다: 내용이 법령에 위반했다. 주식평등 위반, 1996. 10. 1. 전의 정관 위반만 옮겼다. -/
 def Void (w : World) : Prop :=
   w.unequal ∨ (w.contentCharter ∧ ∃ d, w.meetingDate = some d ∧ d < 19961001)
 
 /-- [법리] 그 결의로 뽑힌 임원이 모두 물러나고 후임이 새 결의로 뽑혔으면, 후임 선임 결의에 하자가 있다는 등의
-특별한 사정이 없는 한 앞 결의의 부존재·무효확인이나 취소를 구할 이익이 없다(94다50427). -/
+특별한 사정이 없는 한 앞 결의의 부존재·무효확인이나 취소를 구할 이익이 없다(94다50427). 그런 하자가 있다고 볼 자료가 없으면 특별한 사정이
+없는 것으로 다룬다. -/
 def NoInterest (w : World) : Prop :=
-  w.officersLeft = some true ∧ w.successorsElected = some true ∧ ¬ w.successorDefective
+  w.officersLeft = some true ∧ w.successorsElected = some true ∧
+  (w.successorFlawShown = some false ∨ ¬ w.successorDefective)
 
 /-- [법리] 피고는 회사로 한정된다(80다2425). -/
 def WrongDefendant (w : World) : Prop := w.defendantCompany = some false
@@ -724,20 +830,27 @@ def JustCause (w : World) : Prop := w.breach ∨ w.incapable ∨ w.competenceLos
 def NoJustCause (w : World) : Prop := w.discordOnly
 
 /-- 해임으로 인한 손해배상 청구의 요건 가운데 정당한 이유를 뺀 것(제385조 제1항 단서).
-[법리] 정관이나 총회 결의로 임기를 정한 경우여야 하고, 상한만 있는 것은 아니다(2001다23928). -/
+[법리] 정관이나 총회 결의로 임기를 정한 경우여야 한다(2001다23928). [법리 removal_by_meeting] 단서는 주주총회 결의로 해임한 경우에만 적용되고,
+의원면직의 형식으로 해임된 경우에는 적용되지 않는다(92다3298). -/
 def RemovedInTerm (w : World) : Prop :=
   w.removedByMeeting = some true ∧ w.removedFrom = some .board ∧ w.term = some .fixed ∧ w.beforeTermEnd = some true
 
+/-- 제385조 제1항 단서의 배상책임이 있다: 임기를 정한 이사를 주주총회 결의로 임기 전에 정당한 이유 없이 해임했다. -/
 def RemovalDamages (w : World) : Prop := RemovedInTerm w ∧ NoJustCause w
+
+/-- 임기를 정하지 않았다. [법리 term_fixed] "임기를 정한 경우"란 정관이나 주주총회 결의로 정한 경우이고, 정하지 않았으면 최장기인 3년이 지나기 전에
+해임해도 배상을 청구할 수 없다(2001다23928, 2020다285697). [법리 term_cap_clause] 제383조 제2항과 같은 "3년을 초과하지 못한다"는 정관
+문구는 임기를 3년으로 정한 것이 아니다(2001다23928). -/
+def NoTermSet (w : World) : Prop := w.termAtElection = some false ∧ w.termClause = some .notOver
 
 /-- 제385조 제1항 단서의 배상을 청구할 수 없는 사유. [법리] 대표이사 지위에서만 해임된 경우에는
 이사회가 했든 총회가 했든 유추적용하지 않는다(2004다25123, 2020다245552). -/
 def NoRemovalDamages (w : World) : Prop :=
-  w.term = some .capOnly ∨ w.term = some .unspecified ∨ w.beforeTermEnd = some false ∨
+  NoTermSet w ∨ w.term = some .unspecified ∨ w.beforeTermEnd = some false ∨
   w.removedFrom = some .repOnly ∨ JustCause w
 
-/-- 부정행위 또는 법령·정관에 위반한 중대한 사실. [법리] 납입가장은 여기에 든다(2010다35985). -/
-def Misconduct (w : World) : Prop := w.act = some .shamPayment ∨ w.graveMisconduct
+/-- 부정행위 또는 법령·정관에 위반한 중대한 사실(제385조 제2항). [법리] 납입가장은 "특별한 다른 사정이 없는 한" 여기에 든다(2010다35985). -/
+def Misconduct (w : World) : Prop := (w.act = some .shamPayment ∧ ¬ w.special) ∨ w.graveMisconduct
 
 /-- 해임의 소(제385조 제2항): 부결한 결의의 날부터 1월 안. -/
 def RemovalSuit (w : World) : Prop :=
@@ -746,9 +859,13 @@ def RemovalSuit (w : World) : Prop :=
 
 /-! ## 보수: 제388조 (감사에는 제415조로 준용) -/
 
-/-- 제388조가 미치는 돈이다. [법리] 이름을 묻지 않고 직무집행의 대가면 든다. 해직보상금에도 유추한다(2004다49570). -/
+/-- 이사·감사의 보수다. 재직 중의 보수·급여라는 이름으로 준 돈은 제388조가 말하는 보수 그 자체다. [법리 pay_scope] 다른 이름의 돈도 직무집행의
+대가면 든다(2018다290436). [법리] 해직보상금에도 유추한다(2004다49570). 이름만으로 정해지지 않는 것은 `payForOffice`로 받는다. -/
+def PaidForOffice (w : World) : Prop := w.payForOffice ∨ w.paidAs = some .salary
+
+/-- 제388조가 미치는 돈이다. -/
 def Covered (w : World) : Prop :=
-  (w.office = some .director ∨ w.office = some .auditor) ∧ w.payForOffice
+  (w.office = some .director ∨ w.office = some .auditor) ∧ PaidForOffice w
 
 /-- 정관이나 총회 결의 `b`로 그 지급이 정해졌다. [법리] 총액·한도만 정하고 개별 지급을 이사회에 맡길 수는 있으나
 대표이사가 정하게 할 수 없고, 한도 안이라는 것만으로는 부족하다(2025다214605, 2018다290436). -/
@@ -768,9 +885,10 @@ def PayFixed (w : World) : Prop :=
   SetBy w w.charterPay ∨ SetBy w w.meetingPay ∨ (SoleOwner w ∧ w.soleApproved = some true)
 
 /-- 근거 없는 보수여서 청구할 수 없다(받았으면 부당이득이다).
-[법리] 1인회사가 아니면 주주들의 동의로 총회 결의를 갈음하지 못한다(2022다217513, 2023다269818). "특별한 사정"은 옮기지 않았다. -/
+[법리 pay_consent] 1인회사가 아니면 "특별한 사정이 없는 한" 주주들의 동의로 총회 결의를 갈음하지 못한다(2016다241515, 2022다217513,
+2023다269818). 그 예외는 `special`로 드러낸다. -/
 def PayBarred (w : World) : Prop :=
-  Covered w ∧ NoStatutoryBasis w ∧ (w.soleShareholder = some false ∨ w.soleApproved = some false)
+  Covered w ∧ NoStatutoryBasis w ∧ ((w.soleShareholder = some false ∧ ¬ w.special) ∨ w.soleApproved = some false)
 
 /-! ## 2027-01에 더한 규칙
 
@@ -788,18 +906,23 @@ def Unregistered (w : World) : Prop :=
 /-- 주권이 발행된 주식을 산 사람이 주권을 교부받지 않았다: 주식을 취득하지 못했다(제336조 제1항). -/
 def NoCert (w : World) : Prop := w.certIssued = some true ∧ w.certGiven = some false
 
+/-- [법리 register_entry] 명의개서청구가 부당하게 지연·거절되었다는 극히 예외적인 사정(2015다248342 전원합의체)이 없다: 그런 사실을 인정할 증거가
+없거나, 없다는 판단이 있다. -/
+def RefusalExcluded (w : World) : Prop := w.refusalShown = some false ∨ ¬ w.renameRefused
+
 /-- 원고가 내세운 지위 하나가 결의를 다툴 근거가 되지 못한다.
-* 주주: 명의개서가 없거나(90다6774, 2015다255258) 주식을 취득하지 못했다.
-* 이사·감사: 그를 뽑았다는 결의가 의사록에만 있다.
+* 주주: 명의개서가 없고 부당한 거절의 예외도 없거나(2015다248342, 90다6774, 2015다255258), 주식을 취득하지 못했다(제336조 제1항).
+* 이사·감사: 그를 뽑았다는 결의가 의사록에만 있다(이사는 주주총회에서 선임한다. 제382조 제1항).
 * 채권자: [법리] 결의가 채권자의 권리나 법적 지위를 구체적으로 침해하고 직접 영향을 미치는 때에만 부존재확인을 구할 이익이 있다
   (76다878, 79다2267, 91다45141). 여기서는 그런 영향을 주장하지도 않은 때만 다룬다. 주장한 영향이 충분한지는 말하지 않는다. -/
 def CapacityFails (w : World) : Party → Prop
-  | .shareholder => Unregistered w ∨ NoCert w
+  | .shareholder => (Unregistered w ∧ RefusalExcluded w) ∨ NoCert w
   | .director | .auditor => w.elected = some false
   | .creditor => w.effectPleaded = some false
   | .stranger => False
 
-/-- 원고가 내세운 지위가 하나도 결의를 다툴 근거가 되지 못한다. 부당한 명의개서 거절의 예외는 보지 않으므로 이것만이면 약한 목표다. -/
+/-- 원고가 내세운 지위가 하나도 결의를 다툴 근거가 되지 못한다. 부당한 명의개서 거절이 있었는지를 판결문이 말하지 않으면 목표를
+`w.renameRefused ∨ ClaimFails w`로 적는다(약한 목표). -/
 def ClaimFails (w : World) : Prop :=
   ∃ l, w.claimsAs = some l ∧ l ≠ [] ∧ ∀ c ∈ l, CapacityFails w c
 
@@ -807,19 +930,25 @@ def ClaimFails (w : World) : Prop :=
 2015다248342 전원합의체 뒤에는 명의만 빌려준 사람도 주주권을 행사하므로 이 결론은 그대로 선다. -/
 def RegisterStanding (w : World) : Prop := w.entry = some .listed ∧ w.nomineeShown = some false
 
-/-- 명의개서를 하지 않은 취득자에게 통지하지 않은 것은 소집절차의 하자가 아니다(제337조 제1항, 제353조 제1항). -/
-def OmissionHarmless (w : World) : Prop := w.unnotified = some true ∧ Unregistered w
+/-- 명의개서를 하지 않은 취득자에게 통지하지 않은 것은 소집절차의 하자가 아니다(제337조 제1항, 제353조 제1항). 명의개서청구를 부당하게
+거절했다는 극히 예외적인 사정이 있으면 다르다(2015다248342 전원합의체). -/
+def OmissionHarmless (w : World) : Prop := w.unnotified = some true ∧ Unregistered w ∧ RefusalExcluded w
 
 /-- [법리] 취득의 증명 없이 한 명의개서는 적법하지 않다(회사의 형식적 심사의무, 2017다231980). 그때에는 바로 앞의 적법한 주주명부에 적힌
 주주가 주주권을 행사한다(2018다261322 s30, 2024다321829 s39). 앞 명부의 기재가 적법하다는 것은 그 사람이 회사에서 인수한 사람인 때만 다룬다. -/
 def HolderStands (w : World) : Prop :=
   w.transferee = some false ∧ w.priorRegistered = some true ∧ w.renamedUnproven = some true
 
-/-- 주주권을 행사할 주주이면서 총수의 3분의 2 이상을 가진 사람에게 통지하지 않았다. "대부분의 주주"(78다1269)를 수로 정한 판례가 없어
-3분의 2로 둔 것은 해석이다(부존재로 본 것: 2018다261322의 70%, 92다40952의 68%. 부존재가 아니라고 한 것: 92다11008의 41%). 전원출석 등으로 치유되는지는 보지 않는다. -/
+/-- 주주권을 행사할 주주이면서 총수의 100분의 68 이상을 가진 사람에게 통지하지 않았다. "대부분의 주주"(78다1269)를 수로 정한 판례는 없다.
+100분의 68은 대법원이 부존재로 본 가장 낮은 비율(92다40952)이다. 그 아래는 말하지 않는다(92다11008은 41%를 부존재가 아니라고 했다). -/
 def MajorHolderOmitted (w : World) : Prop :=
   HolderStands w ∧ w.unnotified = some true ∧
-  ∃ h t, w.holderShares = some h ∧ w.total = some t ∧ 0 < t ∧ 2 * t ≤ 3 * h
+  ∃ h t, w.holderShares = some h ∧ w.total = some t ∧ 0 < t ∧ 68 * t ≤ 100 * h
+
+/-- [법리] 대부분의 주식을 가진 주주에게 통지하지 않은 채 연 총회의 결의는 "특별한 사정이 없는 한" 성립했다고 볼 수 없다(78다1269, 92다40952).
+판례가 그런 사정으로 인정한 전원출석과 1인회사는 여기서 배제한다: 그 주주가 출석하지 않았고, 주식이 두 사람 이상에게 나뉘어 있다. -/
+def HolderOmittedNonexistent (w : World) : Prop :=
+  MajorHolderOmitted w ∧ w.holderAttended = some false ∧ w.soleShareholder = some false
 
 /-! ### 결의를 다툴 이익 -/
 
@@ -829,7 +958,8 @@ def NoTrace (w : World) : Prop := w.suitKind = some .declare ∧ w.trace = some 
 
 /-- [법리] 새 총회가 앞 결의를 추인하거나 같은 안건을 다시 결의했으면, 새 결의에 하자가 있다는 등의 특별한 사정이 없는 한
 앞 결의를 다툴 이익이 없다(2017다260902). -/
-def Reconfirmed (w : World) : Prop := w.ratified = some true ∧ ¬ w.ratifyDefective
+def Reconfirmed (w : World) : Prop :=
+  w.ratified = some true ∧ (w.ratifyFlawShown = some false ∨ ¬ w.ratifyDefective)
 
 /-- 임원을 뽑거나 해임한 결의다. -/
 def OfficerMatter (w : World) : Prop :=
@@ -878,17 +1008,12 @@ def Continuation (w : World) : Prop :=
   w.continued = some true ∧ w.sameAgenda = some true ∧ w.votedEarlier = some false ∧ w.gapReasonable
 
 /-- [법리] 의장이 의안을 다 다루지 않은 채 주주들의 의사에 반해 스스로 퇴장해도 총회는 끝나지 않고, 남은 주주들이 임시의장을 뽑아 한 결의도
-적법하다(83도748). 법률상·사실상 의사를 진행할 수 있는 상태였는지는 보지 않는다(약한 목표). -/
-def ChairReplaced (w : World) : Prop := w.chairLeft = some true ∧ w.remainingContinued = some true
+적법하다(83도748). 그 판결은 "법률상으로나 사실상으로 의사를 진행할 수 있는 상태"였어야 한다고 했다. 주주들이 폭력·점거 등으로 진행을 방해했다는
+것이 인정되지 않아야 한다는 요건(`obstructed`)으로 옮겼다. -/
+def ChairReplaced (w : World) : Prop :=
+  w.chairLeft = some true ∧ w.remainingContinued = some true ∧ w.obstructed = some false
 
-/-- 직무대행자는 법원의 허가 없이 회사의 상무에 속하지 않는 행위를 하지 못한다(제408조 제1항). [법리] 이사회의 구성을 바꾸는 안건이나
-제374조의 특별결의사항으로 총회를 소집하는 것은 상무가 아니어서, 허가 없이 소집한 총회의 결의는 취소사유가 있다(2006다62362).
-가처분명령에 다른 정함이 있었는지와 기간·치유 등 다른 요건은 보지 않는다. -/
-def ActingDefect (w : World) : Prop :=
-  w.convenedByActing = some true ∧ w.courtLeave = some false ∧
-  (w.matter = some .directorElection ∨ w.matter = some .directorRemoval ∨ w.matter = some .businessTransfer)
-
-/-- [법리] 종류주주총회의 결의(제435조 제1항)는 정관변경이 효력을 내기 위한 특별요건이다. 그것이 없으면 정관변경의 효력이 아직 나지 않을 뿐이고
+/-- [법리 class_vote_outside] 종류주주총회의 결의(제435조 제1항)는 정관변경이 효력을 내기 위한 특별요건이다. 그것이 없으면 정관변경의 효력이 아직 나지 않을 뿐이고
 정관변경을 결의한 주주총회결의에는 그것으로 인한 하자가 없다(2004다44575). -/
 def ClassVoteOutside (w : World) : Prop :=
   w.matter = some .charterAmend ∧ w.classVote = some false ∧ w.alleged = some .noClassVote
@@ -900,13 +1025,10 @@ def HoldoverRemoval (w : World) : Prop :=
 
 /-! ### 의결권 -/
 
-/-- 대리권을 증명하는 서면(제368조 제2항, 2014. 5. 20. 전에는 제3항)은 위임장이다. [법리] 회사가 더 요구한 서류가 없다는 이유로 위임장 원본을 낸
-대리인의 행사를 거부할 수 없다(2005다22701). 위임이 진정한지 의심할 사정은 보지 않는다. -/
-def ProxyRefusal (w : World) : Prop := w.proxyPaper = some .original ∧ w.refusedForExtra = some true
-
-/-- [법리] 대리권을 증명하는 서면은 원본이어야 하고 사본(94다34579), 팩스본(2003다29616)은 아니다. 회사가 위임을 이미 알고 있었다는 등의
-특별한 사정(94다34579)은 보지 않는다. -/
-def ProxyPaperLacking (w : World) : Prop := w.proxyPaper = some .photocopy ∨ w.proxyPaper = some .fax
+/-- [법리] 대리권을 증명하는 서면은 원본이어야 하고 "특별한 사정이 없는 한" 사본(94다34579), 팩스본(2003다29616)은 아니다. 회사가 위임을 이미
+알고 있었다는 등의 특별한 사정(94다34579)은 `special`로 드러낸다. -/
+def ProxyPaperLacking (w : World) : Prop :=
+  (w.proxyPaper = some .photocopy ∨ w.proxyPaper = some .fax) ∧ ¬ w.special
 
 /-- [법리] 특정한 총회에 한정해 개별 안건의 의견을 표시하게 하여 의결권을 위임받은 것은 주식의 취득이 아니어서, 발행주식총수의 10분의 1을 넘어도
 제342조의3의 통지의무가 유추적용되지 않는다(2001다12973). -/
@@ -914,7 +1036,7 @@ def ProxyNotAcquisition (w : World) : Prop := w.proxyForMeeting = some true ∧ 
 
 /-- [법리] 주주권은 양도·소각 등 법정사유로만 잃고, 특약이나 포기의 의사표시로 잃지 않으며(99다14808) 특별한 사정이 없는 한 그 행사가
 제한되지도 않는다(2002다54691). -/
-def RightsKept (w : World) : Prop := w.waivedByDeal = some true
+def RightsKept (w : World) : Prop := w.waivedByDeal = some true ∧ ¬ w.special
 
 /-- [법리] 의결권행사금지 가처분을 어긴 의결권 행사는, 본안에서 피보전권리가 없음이 확정되면 유효하다(2009다3920). 그 표까지 넣어 센 법정·정관의
 정족수를 채웠다. -/
@@ -922,43 +1044,6 @@ def EnjoinedQuorum (w : World) : Prop :=
   w.mainSuitLost = some true ∧
   ∃ d m t p f, w.meetingDate = some d ∧ w.matter = some m ∧ w.total = some t ∧ w.present = some p ∧
     w.castFor = some f ∧ Meets d (level m) (base w t) p f ∧ CharterAttendMet w t p
-
-/-- 1주 1의결권(제369조 제1항)은 강행규정이다. [법리] 최대주주가 아닌 주주에게 특수관계인 등의 주식을 합산해 감사 선임의 의결권을 제한하는
-정관조항은 법률에 근거가 없어 무효다(2009다51820). 구 증권거래법 제191조의11은 2000. 1. 21.(법률 제6176호) 전에는 모든 주주에게 합산을
-적용했으므로 그날부터만 선다. 각 주주가 혼자서 100분의 3을 넘는 부분의 제한(제409조 제2항)은 남는다. -/
-def PoolClauseVoid (w : World) : Prop :=
-  w.matter = some .auditorElection ∧ w.charterPools = some true ∧ w.largest = some false ∧
-  ∃ d, w.meetingDate = some d ∧ 20000121 ≤ d
-
-/-- 주주마다 의결권 있는 주식 총수 `v`의 100분의 3까지만 세어 더한 의결권의 수(제409조 제2항). -/
-def cappedSum (v : Nat) : List Nat → Nat
-  | [] => 0
-  | h :: hs => min h (3 * v / 100) + cappedSum v hs
-
-theorem le_cappedSum {v x : Nat} {hs : List Nat} (hx : x ∈ hs) : min x (3 * v / 100) ≤ cappedSum v hs := by
-  induction hs with
-  | nil => cases hx
-  | cons h t ih =>
-    rcases List.mem_cons.mp hx with rfl | hx
-    · exact Nat.le_add_right _ _
-    · exact Nat.le_trans (ih hx) (Nat.le_add_left _ _)
-
-/-- 가진 수가 서로 다른 두 주주만 보아도 그 둘에게 허용할 의결권의 합보다 작을 수 없다. -/
-theorem two_le_cappedSum {v x y : Nat} {hs : List Nat} (hx : x ∈ hs) (hy : y ∈ hs) (hne : x ≠ y) :
-    min x (3 * v / 100) + min y (3 * v / 100) ≤ cappedSum v hs := by
-  induction hs with
-  | nil => cases hx
-  | cons h t ih =>
-    rcases List.mem_cons.mp hx with rfl | hx' <;> rcases List.mem_cons.mp hy with rfl | hy'
-    · exact absurd rfl hne
-    · exact Nat.add_le_add_left (le_cappedSum hy') _
-    · rw [Nat.add_comm]; exact Nat.add_le_add_left (le_cappedSum hx') _
-    · exact Nat.le_trans (ih hx' hy') (Nat.le_add_left _ _)
-
-/-- 무효인 합산조항에 따라 주주마다 제한한 것보다 적은 의결권만 허용했다: 결의방법이 법령에 위반했다. 취소의 소의 다른 요건은 보지 않는다. -/
-def PoolOverLimited (w : World) : Prop :=
-  PoolClauseVoid w ∧ ∃ t e hs a, w.total = some t ∧ w.nonvoting = some e ∧ w.pooledHoldings = some hs ∧
-    w.allowedVotes = some a ∧ a < cappedSum (t - e) hs
 
 /-! ### 소수주주의 소집청구 -/
 
@@ -997,7 +1082,7 @@ theorem uncured (w : World) (h1 : w.allAgreed = some false) (h2 : w.soleSharehol
     Uncured w := by simp [Uncured, h1, h2]
 
 theorem not_cured_of_uncured (w : World) (h : Uncured w) : ¬ Cured w := by
-  rintro (h1 | ⟨⟨h1, _⟩, h2⟩)
+  rintro ⟨h1 | ⟨⟨h1, _⟩, h2⟩, _⟩
   · exact h.1 h1
   · exact h.2 ⟨h1, h2⟩
 

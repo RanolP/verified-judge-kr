@@ -152,7 +152,10 @@
    "note": "부도수표 12장을 함께 본다. f2는 제1심판결 선고 전의 처벌불원 의사가 인정되지 않는다는 구절이므로, 의사표시가 없었거나 선고 뒤라고만 옮겼다.",
    "same_case_doctrine": [
     "bar_before_first_judgment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -30,16 +30,17 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2002. 11. 27. 김양임에게 양도하였다" -/
   f2 : w.transfer = some 20021127
   /-- [s11] 원문: "원고는 1999. 7. 14. 서울 종로구 숭인동 56-25 대 308.5㎡와 그 지상 2층 주택 1층 113.72㎡, 2층 87.17㎡, 3층 6.51㎡, 지하층 15.14㎡, 합계 222.54㎡(이 주택을 '이 사건 철거 전 주택'이라 한다)를 임의경매절차를 통하여 취득하여 가지고 있다가 2000. 초에 지상 주택을 철거하고 2000. 6. 5.에 그 지상에 건물 신축 허가를 받아 그 무렵부터 신축 공사를 시작하였다" -/
-  f3 : w.others = [{ how := .rebuiltOwn, acquired := some 19990714 }]
+  f3 : w.others = [{ how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }]
 
 theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .rebuiltOwn, acquired := some 19990714 }
+  apply not_single_of_only w { how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }
   · refine ⟨by simp [hf.f3], ?_, ?_⟩
     · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f2]
     · intro o' ho' _
       simpa [hf.f3] using ho'
-  · simp [TempOk, SpecialOk, MarriageOk, MergeOk]
+  · have ht := not_temp_of_late (w := w) (o := { how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }) (a := 19990714) rfl hf.f2 (by decide) (by decide) (by decide)
+    simp [ht, SpecialOk, MarriageOk, MergeOk]
 
 #assert_no_extra_axioms holding
 
@@ -47,7 +48,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w := by
 def model : World :=
   { World.base with
     transfer := some 20021127
-    others := [{ how := .rebuiltOwn, acquired := some 19990714 }] }
+    others := [{ how := .rebuiltOwn, priorAcquired := some 19990714, acquired := some 20010118 }] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

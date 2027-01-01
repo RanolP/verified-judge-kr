@@ -78,7 +78,11 @@
    "old_expect": null,
    "old_note": "",
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "conditional_claim",
+    "later_seizure",
+    "transferred_void"
+   ],
    "court_conclusion": "no_overlap",
    "conclusion": {
     "src": "s8",
@@ -117,11 +121,23 @@
     }
    ],
    "status": "proved",
-   "goal": "NoOverlap w",
-   "proof": "refine ⟨by simp [hf.f2], Or.inr (Or.inl ?_)⟩\nintro r hr\nsimp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr\nrcases hr with h | h <;> subst h <;>\n  simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f4, hf.f1]",
+   "goal": "LaterSeizuresVoid w",
+   "proof": "have hs : serviceDate w = some 19861013 := by simp [serviceDate, hf.f4, hf.f1]\nrefine ⟨hf.f5, Or.inl (Or.inr (Or.inr ⟨_, hf.f1, by decide⟩)), Or.inl ⟨_, hs⟩, Or.inr (Or.inl hf.f3), by simp [hf.f2], ?_⟩\nintro r hr\nsimp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr\nrcases hr with h | h <;> subst h <;> simp [Rival.arrived, precedes, hs]",
    "model": "order := some .transfer\nservedOn := some 19861013\nrivals := [{ kind := .tax, whole := some false, date := some 19870205 }, { kind := .tax, whole := some false, date := some 19870511 }]\nclaim := some .conditional",
-   "note": "s7의 송달·압류 사실은 원심이 확정한 것이고 대법원은 그 법적 평가만 파기했다. 둘째 압류의 \"같은 해 5.11.\"은 1987. 5. 11.로 풀었다. 1987. 2. 5.에 임대차가 존속 중이었으므로 그 전인 송달 때도 종료 전이다. 판결은 \"경합\"이라는 말을 쓰지 않고 전부명령 뒤의 체납처분 압류는 효력이 없다고 했는데, 뒤의 압류가 전부명령을 막지 못한다는 뜻이어서 no_overlap으로 옮겼다. 전부명령이 유효하다는 결론(Stands)까지는 채무자에 대한 송달 구절이 없어 가지 못한다. 임대인의 채권 공제(s7, s8)는 영역 밖이다.",
-   "same_case_doctrine": []
+   "note": "s7의 송달·압류 사실은 원심이 확정한 것이고 대법원은 그 법적 평가만 파기했다. 둘째 압류의 \"같은 해 5.11.\"은 1987. 5. 11.로 풀었다. 1987. 2. 5.에 임대차가 존속 중이었으므로 그 전인 송달 때도 종료 전이다. 판결은 \"경합\"이라는 말을 쓰지 않고 전부명령 뒤의 체납처분 압류는 효력이 없다고 했는데, 뒤의 압류가 전부명령을 막지 못한다는 뜻이어서 no_overlap으로 옮겼다. 전부명령이 유효하다는 결론(Stands)까지는 채무자에 대한 송달 구절이 없어 가지 못한다. 임대인의 채권 공제(s7, s8)는 영역 밖이다. 2027-01 점검: 결론 문장이 \"세무서장의 압류는 효력이 없다\"이므로 목표를 NoOverlap에서 그것으로 올렸다. 채무자에 대한 송달은 판결문에 없고, 판결은 제3채무자에게 송달되어 효력이 생겼다고 본다(s8).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제561조 제3항",
+      "quote": "제삼채무자에 대한 송달이 있으면 압류의 효력이 생긴다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "1499"
+     }
+    ]
+   }
   }
  ]
 }

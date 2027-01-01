@@ -120,13 +120,15 @@
      "name": "a1",
      "src": "s8",
      "quote": "전매차익에 의한 수익을 목적으로 하여",
-     "prop": "w.profitPurpose"
+     "prop": "w.profitPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "계속적으로 반복된 사업활동",
-     "prop": "w.continuity"
+     "prop": "w.continuity",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -139,7 +141,10 @@
    "note": "판단 전제는 대법원이 정당하다고 한 원심 판단(s8)이다.",
    "same_case_doctrine": [
     "business_test"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

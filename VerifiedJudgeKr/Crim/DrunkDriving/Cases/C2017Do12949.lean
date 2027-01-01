@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s39] 원문: "피고인 1은 술에 취한 상태에서 자동차를 운전하였다고 인정할 만한 상당한 이유가 있었다고 보이는 상황이었으므로" -/
-  a1 : w.suspicion
+  a1 : Suspicion w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : RefusalSubject w ∧ RequestGround w ∧ NotComplied w := by
@@ -62,7 +62,7 @@ def model : World :=
     suspicion := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]
 
 #assert_no_extra_axioms consistent
 

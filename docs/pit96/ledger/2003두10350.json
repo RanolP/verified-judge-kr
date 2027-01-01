@@ -255,7 +255,19 @@
    "same_case_doctrine": [],
    "goal": "PairOk w",
    "doctrines_used": [],
-   "proof": "exact ⟨by simp [LawHas, Has, hf.f1], Or.inl ⟨Or.inl hf.f2, Or.inr (Or.inr (Or.inr hf.f3))⟩⟩"
+   "proof": "exact ⟨by simp [LawHas, Has, hf.f1], Or.inl ⟨Or.inl hf.f2, Or.inr (Or.inr (Or.inr hf.f3))⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제100조 제1항",
+      "quote": "취득가액도 실지거래가액(第97條第7項의 規定에 의한 價額 및 第114條第5項의 規定에 의한 價額중 基準時價외의 賣買事例價額ㆍ鑑定價額ㆍ換算價額 등을 포함한다)에 의하고, 양도가액을 기준시가에 의하는 때에는 취득가액도 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "6051"
+     }
+    ]
+   }
   }
  ]
 }

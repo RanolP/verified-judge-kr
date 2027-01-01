@@ -23,29 +23,38 @@ namespace I1
 [s10] 원문: "원심의 이와 같은 인정 판단은 정당한 것으로 수긍이 되고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.lawBefore = none
+  /-- [s8] 원문: "피고인의 이 사건 범행당시의 혈중알콜농도는 0.021퍼센트(혈액 1밀리리터에 대하여 알콜이 0.21밀리그램)로 계산되므로" -/
+  f3 : ∃ v b, w.bac = some (.withOther (.widmark 21 v) b)
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "같은법시행령 제31조에 규정된 술에 취한 상태(혈액 1밀리리터에 대하여 알콜이 0.5밀리그램 이상)에 있었다는 점에 부합되는 수원지방검찰청 검찰주사보 손석락 작성의 수사보고서의 기재는 믿을 수 없고 달리 이점을 인정할 증거가 없다고 판단하였는바, 관계증거와 기록에 의하면 원심의 이와 같은 인정 판단은 정당한 것으로 수긍이 되고" -/
-  a1 : ¬ OverLimit w
+  /-- [s10] 원문: "수사보고서의 기재는 믿을 수 없고 달리 이점을 인정할 증거가 없다고 판단하였는바, 관계증거와 기록에 의하면 원심의 이와 같은 인정 판단은 정당한 것으로 수긍이 되고" -/
+  a1 : ¬ w.otherOk
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
+  obtain ⟨v, b, hv⟩ := hf.f3
+  have hn : ∀ t, 21 < t → ¬ BacAtLeast w t := fun t ht =>
+    not_bacAtLeast_of_both w t b _ hv (fun p => absurd p.1 (by omega)) (fun p => ha.a1 p.2)
+  intro ⟨_, ho⟩
+  rcases ho with h | h
+  · exact hn 50 (by decide) h.2
+  · exact hn 30 (by decide) h.2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    bac := some (.withOther (.widmark 21 false) 50) }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -85,7 +94,7 @@ def model : World :=
   World.base
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit, BacAtLeast]
 
 #assert_no_extra_axioms consistent
 

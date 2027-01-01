@@ -127,8 +127,10 @@
     {
      "name": "a1",
      "src": "s14",
-     "quote": "원고가 위 박정재의 사업자체를 포괄적으로 양도받았다기 보다는 그 사업에 사용하던 영업용 재산인 시설물 일체만을 양수하였다고 봄이 상당하므로",
-     "prop": "¬ w.comprehensive"
+     "quote": "그 사업에 사용하던 영업용 재산인 시설물 일체만을 양수하였다고 봄이 상당하므로",
+     "prop": "w.takenOnly = some [.facility, .tools, .vehicle]",
+     "disputed": true,
+     "note": "\"봄이 상당하므로\"라는 평가여서 사실이 아니라 판단 전제에 두었다. 양수한 것이 이것뿐이라는 데까지만 받고, 포괄 승계가 아니라는 것은 규칙(PartOnly)이 끌어낸다."
     }
    ],
    "goal": "¬ Liable41 w",
@@ -136,10 +138,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "원심의 판단을 대법원이 같은 문장(s14)에서 \"원심의 판단은 정당하고\"라고 수긍했다. 포괄 승계가 아니라는 판단의 바탕이 된 인정사실(시설물 일체만 1억 6천만 원에 양수, 건물 임대차는 건물주와 새로 체결, 외상매출금·외상매입금 불승계, 종업원 전원 해고)은 World에 대응하는 값 필드가 없어 옮기지 못했고, comprehensive는 규칙상 평가적 원시 술어라 판단 전제로 받았다. 1983. 10. 20.은 시설물 양수 약정일이고 법원은 사업의 양도·양수 자체를 부정했으므로 transferDate로 옮기지 않았다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "원심의 판단을 대법원이 같은 문장에서 수긍했다. 전에는 \"포괄적으로 승계하지 않았다\"를 그대로 받았으나, 시설물 일체만을 양수했다는 한 단계 낮은 평가로 바꿨다(2027-01). 바탕 사실(차량운반구·비품·가구·설비 양수, 외상매출금·외상매입금 불승계, 종업원 전원 해고, 임대차 새로 체결)에는 영업권을 말하는 구절이 없어 사실만으로는 끌어내지 못한다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, ha.a1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.facility, .tools, .vehicle]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

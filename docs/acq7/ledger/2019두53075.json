@@ -257,7 +257,11 @@
     "renewal_facility_time"
    ],
    "goal": "AcquiredOn w w.date ∧ WithinPeriod w",
-   "proof": "have h : AcquiredOn w w.date := by\n  simp only [AcquiredOn, hf.f3, hf.f4]\n  exact hf.f5\nexact ⟨h, w.date, 20151026, h, hf.f6, by rw [hf.f4]; decide, by rw [hf.f4]; decide⟩"
+   "proof": "have h : AcquiredOn w w.date := by\n  simp only [AcquiredOn, hf.f3, hf.f4]\n  exact hf.f5\nexact ⟨h, w.date, 20151026, h, hf.f6, by rw [hf.f4]; decide, by rw [hf.f4]; decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s29·s30이 이 쟁점에서 판단한 것은 취득 시기가 준공인가통지를 한 때여서 신고·납부 당시 5년의 부과제척기간이 지나지 않았다는 것뿐이다(납세의무자인지는 다른 상고이유다)."
+   }
   },
   {
    "id": "2019두53075-2",

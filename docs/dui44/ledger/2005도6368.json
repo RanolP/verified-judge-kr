@@ -169,24 +169,56 @@
      "quote": "피고인이 이 사건 화물차를 운전한 시각은",
      "prop": "w.operation = some .drove",
      "note": "원심 인정. 대법원이 수긍했다."
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "이 사건과 같이 0.05%를 약간 넘는 0.052%로 산정되었다고 하여",
+     "prop": "∃ b, w.bac = some (.withOther (.later 52) b)",
+     "note": "혈액 측정치 0.050%에 감소 추산치를 더한 값이다. 다른 자료는 운전 당시의 호흡측정치 0.065%(s15)이고, 그 수치는 증명에 필요 없어 옮기지 않았다."
+    },
+    {
+     "name": "f7",
+     "src": "s13",
+     "quote": "음주운전 시각(기록상 음주시점은 그로부터 80분 전인 23:30경이다)",
+     "prop": "w.sinceDrink = some 80"
+    },
+    {
+     "name": "f8",
+     "src": "s16",
+     "quote": "11은 음주수치가 최고농도에 이른 01:00경부터 혈액채취시간인 01:11경까지의 시간임, 소수점 넷째 자리 미만 버림}로 추산되나, 피고인이 이 사건 화물차를 운전한 시각은 그로부터 10분 정도 이전이고",
+     "prop": "w.sinceDrive = some 21",
+     "note": "10분 + 11분 = 21분. 운전 00:50경(s12), 혈액채취 01:11경."
     }
+   ],
+   "goal": "¬ DrunkDriving w",
+   "doctrines_used": [
+    "later_reading",
+    "rising_open",
+    "late_gap",
+    "slight_excess",
+    "blood_preferred"
+   ],
+   "status": "proved",
+   "proof": "obtain ⟨b, hb⟩ := hf.f6\nrefine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1, hf.f2]) ?_\nexact not_bacAtLeast_of_both w 50 b _ hb\n  (fun p => p.1 ⟨⟨80, hf.f7, by decide⟩, ⟨21, hf.f8, by decide⟩, by decide, by decide⟩) (fun p => ha.a1 p.2)",
+   "model": "lawBefore := some 7545\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nbac := some (.withOther (.later 52) 65)\nsinceDrink := some 80\nsinceDrive := some 21",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "late_gap"
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s16",
-     "quote": "이 사건 화물차의 운전 당시 피고인의 혈중 알코올농도가 처벌기준치인 0.05% 이상이었다고 단정할 수는 없다",
-     "prop": "¬ OverLimit w",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '이러한 원심의 인정과 판단은 정당하고'라고 수긍했다(s13에서도 스스로 같은 판단을 했다). 혈액 측정치 0.050%와 위드마크 계산의 증명력 판단이어서 원자 사실로 풀 규칙이 없다."
+     "src": "s15",
+     "quote": "호홉측정기에 의한 혈중 알코올농도 측정치가 0.05%를 훨씬 상회하는 0.065%로 측정되었다 하여 달리 볼 것은 아니다",
+     "prop": "¬ w.otherOk",
+     "note": "호흡측정기의 정확성에 문제가 있을 수 있다는 이유로 호흡측정치에 기대지 않은 판단이다. 상고이유(s12)가 그 수치를 들었다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ DrunkDriving w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "exact not_drunk_of_not_over w ha.a1",
-   "model": "lawBefore := some 7545\npenalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s8] 원문: "피고의 위 주민등록은 위 임대차의 공시방법으로써 유효하다고 봄이 상당하다"
+
+이 판결이 스스로 세운 법리로 증명함: label_as_ledger
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고가 임차하기로 하는 임대차계약을 체결하여" -/
   f1 : w.leased = true
@@ -41,15 +43,14 @@ structure Findings (w : World) : Prop where
   f7 : w.seniorDate = some 19980718
   /-- [s7] 원문: "경기도 수원시 권선구" -/
   f8 : w.site = some .gyeonggi
+  /-- [s8] 원문: "현관문상의 표시대로 호수를 '101'호로 전입신고를 하였고" -/
+  f9 : w.labelAsBuilt = true
+  /-- [s8] 원문: "그 후에 작성된 집합건축물대장상에도 역시 호수가 현황대로 '101'호로 기재되었으나" -/
+  f10 : w.labelAsLedger = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "일반 사회통념상 그 주민등록으로 당해 임대차 건물에 임차인이 주소 또는 거소를 가진 자로 등록되어 있다는 것을 충분히 인식할 수 있다고 할 것이어서" -/
-  a1 : w.regPublic 19970204
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
+theorem holding (w : World) (hf : Findings w) : Perfected w ∧ LabelNotice w := by
   obtain ⟨x, hx, hle⟩ := hf.f4
-  exact ⟨⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩, 19970204, hf.f5, ha.a1⟩
+  exact ⟨⟨19970204, x, 19970204, hx, hf.f5, hle, Nat.le_refl _⟩, ⟨_, hf.f5⟩, Or.inl ⟨hf.f9, hf.f10⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -61,10 +62,12 @@ def model : World :=
     delivered := some 19970126
     registered := some 19970204
     rival := .auctionBuyer
-    seniorDate := some 19980718 }
+    seniorDate := some 19980718
+    labelAsBuilt := true
+    labelAsLedger := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

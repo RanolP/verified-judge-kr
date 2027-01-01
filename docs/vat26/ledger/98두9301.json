@@ -125,14 +125,29 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "publicPurpose"
+    "publicPurpose",
+    "approvedIsRegistered"
    ],
    "model": "purpose := some .generalPublic\nauthorityApproved := true\nforOwnPurpose := true\natCost := true",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : PublicOrgExempt w := ⟨hf.f2, hf.f1, hf.f3, Or.inr (Or.inl hf.f4)⟩\nsimp [Exempt, MainExempt, h]",
    "note": "시행령의 '주무관청에 등록'을 설립인가로 갈음했다. 실비는 남은 돈을 돌려준 정산 사실에서 읽었다. 제공한 용역이 정관의 목적사업 목록과 같다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "approvedIsRegistered"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제37조 제1호",
+      "quote": "주무관청에 등록된 종교ㆍ자선ㆍ학술ㆍ구호 기타 공익을 목적으로 하는 단체가 그 고유의 사업목적을 위하여 일시적으로 공급하거나 실비 또는 무상으로 공급하는 재화 및 용역",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "14471"
+     }
+    ]
+   }
   }
  ]
 }

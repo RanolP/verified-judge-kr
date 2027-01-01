@@ -25,24 +25,27 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: officer_housing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s35] 원문: "법인이 주주인 임원에게 거주용 주택을 무상 또는 유상으로 사용하도록 한 것" -/
+  /-- [s34] 원문: "대주주이자 고문으로 재직 중인 소외인에게 처음 약 18개월 동안은 무상으로, 그 이후로는 저가의 임료를 받고 이 사건 부동산을 그의 질병 요양을 위하여 일시적인 주거지로 제공하였다" -/
   f1 : w.officerHousing = true
+  /-- [s29] 원문: "2007 내지 2010 사업연도" -/
+  f2 : w.fiscalYear = some 2010
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact absurd h.2.2.2.2.2.2 (by simp [hf.f1])
+  exact h.2.2.2.2.2.2.1 ⟨hf.f1, 2010, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    officerHousing := true }
+    officerHousing := true
+    fiscalYear := some 2010 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

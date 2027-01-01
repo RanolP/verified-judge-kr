@@ -134,24 +134,30 @@
      "src": "s12",
      "quote": "접하였을 구체적 가능성",
      "prop": "w.accessOpportunity",
-     "note": "원심 판단. [s13]에서 수긍. 근거 사실(작품의 인지도, 같은 사이트 활동, 데뷔작을 읽음)은 같은 문장."
+     "note": "원심 판단. [s13]에서 수긍. 근거 사실(작품의 인지도, 같은 사이트 활동, 데뷔작을 읽음)은 같은 문장.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "두 소설의 주제와 주변인물의 특성 및 일부 명칭 등의 표현에 유사성이 있는 점",
      "prop": "w.similarityShownForReliance",
-     "note": "원심이 두 소설을 견준 유사성 판단. [s13]에서 수긍. 의거 판단에는 비보호 표현의 유사도 참작된다([s11])."
+     "note": "원심이 두 소설을 견준 유사성 판단. [s13]에서 수긍. 의거 판단에는 비보호 표현의 유사도 참작된다([s11]).",
+     "disputed": true
     }
    ],
    "model": "similarityShownForReliance := True\naccessOpportunity := True",
    "status": "proved",
-   "goal": "Reliance w",
-   "proof": "exact .presumed ha.a1 ha.a2",
+   "goal": "w.relianceRebutted ≠ some true → Reliance w",
+   "proof": "exact fun h => .presumed ha.a1 ha.a2 h",
    "doctrines_used": [
     "reliance_presumption"
    ],
    "note": "의거관계만 증명한다. 침해 전체가 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12·s13이 이 쟁점에서 판단한 것은 피고의 소설이 원고의 소설에 의거해 작성되었다는 것뿐이다(실질적 유사성은 -2). 목표 앞의 가정은 추정을 깨는 사정을 드러낸 것이고, 독립적으로 작성했다는 등의 사정은 주장도 판단도 없다(s12, s13)."
+   },
    "same_case_doctrine": [
     "reliance_presumption"
    ]

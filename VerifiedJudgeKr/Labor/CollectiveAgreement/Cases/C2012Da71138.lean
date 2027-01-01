@@ -38,9 +38,22 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2009. 3. 31. 이 사건 지회에 가입한 일부 선정자들" -/
   f5 : w.atDate = some 20090331
 
-theorem holding (w : World) (hf : Findings w) : InForce w := by
-  exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,
-    Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨_, 6, hf.f4, by decide, by decide⟩⟩)⟩⟩
+theorem holding (w : World) (hf : Findings w) : InForceTillNotice w ∧ InForce w := by
+  have hk : ∀ t, 20060331 < t → t < 20100801 → InForce (w.at' t) := by
+    intro t h1 h2
+    refine ⟨hf.f3, Or.inr ⟨t, rfl, Or.inl ⟨20060331, hf.f1, h1⟩, Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨20100201, 6, hf.f4, by decide, ?_⟩⟩)⟩⟩
+    have he : addMonths 20100201 6 = 20100801 := by decide
+    rw [he]; exact h2
+  refine ⟨⟨20060331, 20100201, 6, hf.f1, hf.f4, by decide, by decide, ?_⟩, ?_⟩
+  · intro t h1 h2
+    have he : addMonths 20100201 6 = 20100801 := by decide
+    rw [he] at h2
+    exact hk t h1 h2
+  · have h := hk 20090331 (by decide) (by decide)
+    have e : w.at' 20090331 = w := by
+      have hd := hf.f5
+      cases w; simp only [World.at'] at *; simp_all
+    rwa [e] at h
 
 #assert_no_extra_axioms holding
 
@@ -84,8 +97,10 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2010. 8. 1. 실효되었다고" -/
   f5 : w.atDate = some 20100801
 
-theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  exact ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inl ⟨hf.f2, Or.inl ⟨_, 6, hf.f4, by decide, Or.inl (by decide)⟩⟩)⟩
+theorem holding (w : World) (hf : Findings w) : LapsedSince w := by
+  refine ⟨_, hf.f5, fun t h => ⟨t, rfl, Or.inl ⟨_, hf.f1, Nat.lt_of_lt_of_le (by decide) h⟩, Or.inr (Or.inl ⟨hf.f2, Or.inl ⟨_, 6, hf.f4, by decide, Or.inl ⟨by decide, ?_⟩⟩⟩)⟩⟩
+  have he : addMonths 20100201 6 = 20100801 := by decide
+  rw [he]; exact h
 
 #assert_no_extra_axioms holding
 

@@ -25,7 +25,7 @@ namespace I1
 **미증명** (court_undetermined): 대법원은 물리적 형질변경이 없었다는 이유만으로 대상이 아니라고 본 원심을 파기하면서, 건축 전에 신청만으로 지목변경이 가능했던 경우라면 건축으로 인한 지목변경이 아니므로 이 점을 심리하라고 했다. 건축으로 지목이 바뀌었는지(categoryChanged)가 정해지지 않았다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "제5조 제1항 제10호, 법시행령(1996. 12. 31. 대통령령 제15238호로 개정되기 전의 것, 이하 시행령이라고 한다) 제4조 제1항 [별표 1] 제10호" -/
   f1 : w.kind = some .landCategory
@@ -37,11 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.changedArea = some 134500
   /-- [s7] 원문: "별도의 절토·성토·정지 등의 행위를 할 필요가 없이 위 건물을 건축하였을 뿐이므로" -/
   f5 : w.landWork = some false
+  /-- [s7] 원문: "주유소 및 근린생활시설" -/
+  f6 : w.buildingUse = some .neighborhood ∨ w.buildingUse = some .gasStation
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.categoryChanged = some true → KindMet w := by
   intro hc
-  simp [KindMet, hf.f1, hf.f2, hf.f3, hc]
+  rcases hf.f6 with h | h <;> simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hc, h]
 
 #assert_no_extra_axioms partial_holding
 
@@ -52,10 +54,11 @@ def model : World :=
     permitDate := some 19960213
     built := some true
     changedArea := some 134500
-    landWork := some false }
+    landWork := some false
+    buildingUse := some .neighborhood }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

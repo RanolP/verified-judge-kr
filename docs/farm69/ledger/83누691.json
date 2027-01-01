@@ -145,13 +145,16 @@
    "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
-    "contract_date"
+    "contract_date_pit"
    ],
    "status": "proved",
    "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f3\nhave hb : TransferBefore w 19900101 := ⟨t, ht, Nat.lt_of_le_of_lt h2 (by decide)⟩\nrefine ⟨?_, not_excluded_of_before_1990 w hf.f1 hb⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f5 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inr hf.f6⟩\nsimp only [HomeOk, hf.f1]\nrefine Or.inl ?_\nsimp only [ResidenceOff, VersionOff, hf.f2]\nexact ⟨t, ht, Nat.lt_of_le_of_lt h2 (by decide)⟩",
    "model": "basis := .pit5d\ntransferDate := some 19800917\ntilledAtContract := some true\nfarmTaxPaid := true\nspells := [{ tiller := .owner, start := 19720803, stop := 19800917 }]",
    "note": "1980년 양도분에는 재촌 요건도 시행령의 제외 사유도 없다. 양도일 현재의 농지는 매매계약 당시 경작 사실과 법리 contract_date로, 농지세 과세대상은 농지세 납부 사실로 끌어냈다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

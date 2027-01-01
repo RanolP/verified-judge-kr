@@ -113,40 +113,46 @@
      "name": "f2",
      "src": "s10",
      "quote": "주주명부상에 위 회사의 총 발행주식 500주 (1주의 금액 1,000원)중 원고가 50퍼센트인 250주, 원고와 특수관계에 있는 위 소외 구인순이 10퍼센트인 50주를 각 소유하는 것으로 기재되어 있는 사실",
-     "prop": "w.holders = [{ rel := .self, bp := 5000, status := .registered }, { rel := .other, bp := 1000, status := .registered }]",
-     "note": "주주명부에 기재되어 있다는 사실만 옮겼다(status := .registered). 장모(구인순)의 관계는 Rel에 맞는 생성자가 없어 .other로 두고 특수관계 판단은 a2로 받았다."
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
     },
     {
      "name": "f3",
+     "src": "s10",
+     "quote": "소외 미국인 오덴스와 김형애 부부는 원심판시와 같이 1959.11.경 위 중앙기기 주식회사를 설립하여 그 주식 전부를 소유하고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "위 회사의 주식을 소유한 일이 전혀 없는 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "위 소외 구인순이 10퍼센트인 50주를 각 소유하는 것으로 기재되어 있는 사실",
+     "prop": "({ rel := .other, bp := 1000, status := .registered } : Holder) ∈ w.holders",
+     "note": "장모(구인순)의 등재. 증명에 쓰지 않는다."
+    },
+    {
+     "name": "f6",
      "src": "s10",
      "quote": "피고가 원고에게 1979.1.23자 위 중앙기기주식회사의 체납국세 39,357,544원 (갑종근로소득세 30,070,494원, 방위세 5,709,093원, 가산금 3,577,957원)에 대하여 제2차 납세의무자로 지정하는 처분을 한 사실",
      "prop": "w.noticeDate = 19790123"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "위 회사의 주식을 소유한 일이 전혀 없는 사실",
-     "prop": "w.nominal { rel := .self, bp := 5000, status := .registered }"
-    },
-    {
-     "name": "a2",
-     "src": "s11",
-     "quote": "원고와 위 소외 구인순은 특수관계인의 지위에 있다고 보여지나",
-     "prop": "w.specialRel { rel := .other, bp := 1000, status := .registered }"
-    }
-   ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w ?_)\nintro x hx hs\nrw [hf.f2] at hx\nsimp at hx\nrcases hx with rfl | rfl\n· exact ⟨rfl, ha.a1⟩\n· simp at hs",
-   "note": "원심 인정사실(s9~s11)을 대법원이 s12에서 '원심의 위와 같은 각 사실이 적법히 인정되며'라고 수긍했다. 주주명부 기재는 인정사실(registered)로, 원고가 주식을 소유한 일이 전혀 없다(명의만 빌려준 형식상 주주)는 인정은 nominal(평가)로 받았다. 주주명부는 1976·1977 사업연도 법인세 신고서에 첨부된 것이고 성립일은 판결문에 없다. f3·a2는 증명에 쓰이지 않는다. 대표이사 등재(1973.2.22~1978.1.26)와 실제 업무 미수행은 1993년 전 조문에서는 쓰이지 않아 옮기지 않았다.",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 5000, status := .registered }, { rel := .other, bp := 1000, status := .registered }]\nnoticeDate := 19790123\nnominal := fun h => h.rel = .self\nspecialRel := fun h => h.rel = .other",
-   "same_case_doctrine": []
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 원심 인정사실(s9~s11)을 대법원이 s12에서 \"원심의 위와 같은 각 사실이 적법히 인정되며\"라고 수긍했다. 대표이사 등재와 업무 미수행은 1993년 전 조문에서는 쓰이지 않아 옮기지 않았다.",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 5000, status := .entered { acquired := some false, otherFunded := some true } }, { rel := .other, bp := 1000, status := .registered }]\nnoticeDate := 19790123",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

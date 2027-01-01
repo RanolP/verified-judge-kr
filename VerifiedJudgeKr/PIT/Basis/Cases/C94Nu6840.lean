@@ -21,6 +21,8 @@ namespace I3
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s16] 원문: "양도차익의 범위에 관한 법리를 오해한 위법이 있다고 할 수 없으므로 논지도 역시 이유가 없다"
+
+이 판결이 스스로 세운 법리로 증명함: plain_exchange
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.exchangeAppraised = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ CeilingDue w := by
-  exact fun h => h.2 ⟨hf.f2, hf.f3⟩
+  rintro (⟨_, h⟩ | ⟨_, h, _⟩) <;> exact h ⟨hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

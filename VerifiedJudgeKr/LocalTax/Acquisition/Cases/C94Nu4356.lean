@@ -66,7 +66,7 @@ structure Findings (w : World) : Prop where
   f4 : w.date = 19891017
   /-- [s10] 원문: "87.1%에 이르러" -/
   f5 : w.ratioBefore = 8710
-  /-- [s10] 원문: "87.1%에 이르러" -/
+  /-- [s10] 원문: "87.1%에 이르러 과점주주가 되었으므로" -/
   f6 : w.priorMax = 8710
   /-- [s10] 원문: "88.28%로 상향되었으므로" -/
   f7 : w.ratioAfter = 8828

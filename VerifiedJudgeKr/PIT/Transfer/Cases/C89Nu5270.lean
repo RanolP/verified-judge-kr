@@ -20,18 +20,18 @@ namespace I1
 ## 쟁점 89누5270-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s12] 원문: "위법하다고 판시한 조치에 수긍"
+[s12] 원문: "양도소득세의 과세대상이 되는 자산의 유상양도라고 할 수 없으니 원고에게 유상양도행위가 있었음을 전제로 한 이 사건 부과처분은 위법하다고 판시한 조치에 수긍"
 
 이 판결이 스스로 세운 법리로 증명함: trust_return
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "명의신탁받은 이 사건 부동산을 설시와 같이 환원" -/
+  /-- [s12] 원문: "원고가 명의신탁받은 이 사건 부동산을 설시와 같이 환원한 것" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

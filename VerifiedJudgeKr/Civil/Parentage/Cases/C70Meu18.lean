@@ -30,11 +30,11 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "전시 혼인을 중혼이었다고 단정하였음이 위법이었다고 논란하는 것" -/
   f2 : w.ground = some .bigamy
   /-- [s11] 원문: "1957.5.5 청구인과 혼인하였다가 청구인이 알지 못하는 사이에 1961.4.1자로 그 판시와 같은 방법에 의하여 작성된 협의이혼신고서를 제출한 후 1963.3.1 당시 내연관계에 있었던 피청구인과의 혼인신고를 하고 1965.12.13 사망하게 되었던 것인바, 동인이 사망한 후 청구인이 검사를 상대로 위 협의이혼의 무효확인을 구하는 소를 제기하여 그 판시와 같은 확정심판을 받았고" -/
-  f3 : w.priorMarriageSubsisting = some true
+  f3 : w.priorDivorceUndone = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : GroundMet w := by
-  exact Or.inl ⟨hf.f2, hf.f3⟩
+  exact Or.inl ⟨hf.f2, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -42,7 +42,7 @@ theorem partial_holding (w : World) (hf : Findings w) : GroundMet w := by
 def model : World :=
   { World.base with
     ground := some .bigamy
-    priorMarriageSubsisting := some true }
+    priorDivorceUndone := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

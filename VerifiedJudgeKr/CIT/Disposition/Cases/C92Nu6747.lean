@@ -23,23 +23,26 @@ namespace I1
 [s11] 원문: "회사채무변제에 사용된 것으로본 원심의 조치는 충분히 수긍할 수 있고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 부외수입 중 위 시기까지 발생한 수입금이 회사채무변제에 사용된 것" -/
   f1 : w.fundUse = some .companyDebt
+  /-- [s9] 원문: "소외 1에 대한 상여로 소득처분하는 한편" -/
+  f2 : w.disposed = some .bonus
 
-theorem holding (w : World) (hf : Findings w) : CompanyUse w := by
-  simp [CompanyUse, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
+  exact fun h => h.2 (Or.inl ⟨hf.f2, Or.inr hf.f1⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    fundUse := some .companyDebt }
+    fundUse := some .companyDebt
+    disposed := some .bonus }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

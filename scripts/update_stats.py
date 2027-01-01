@@ -22,7 +22,12 @@ ROWS = [('보정용', ['calibration']), ('검증용', ['validation']), ('hold-ou
         ('1세대1주택 별도 세트', ['holdout2', 'post_validation', 'post_holdout']),
         ('이전(transfer) 시험', ['transfer'])]
 COLUMNS = [('쟁점', 'issues'), ('옛 재현', 'old'), ('새 구조: 증명됨', 'proved'),
-           ('판단 전제 없이', 'proved_pure'), ('받은 판단 전제 수', 'assessments')]
+           ('튼튼함', 'strong'), ('판단 전제 없이', 'proved_pure'),
+           ('받은 판단 전제 수', 'assessments')]
+
+# 약점(scripts/ledger/strength.py)과 README에서 부르는 말
+WEAK = [('법리', '독립한 근거가 없는 법리에 기댐'), ('근거없음', '근거를 적지 않음'), ('목표', '결론보다 약한 목표'),
+        ('판단', '법원의 판단을 전제로 씀'), ('미점검', '아직 점검하지 않음')]
 
 # 표시 안을 다시 만드는 문서와, 그 문서에 있어야 하는 표시.
 TARGETS = {'README.md': ('areas', 'moved', 'new', 'table', 'note', 'list'),
@@ -110,7 +115,9 @@ def stats_blocks():
     for label, c in ((f'└ 옮긴 {len(moved)}개 영역', moved_sum), (f'└ 새 {len(new)}개 영역', new_sum)):
         old = f'{total["old"]:,}' if c is moved_sum else '—'
         table.append(f'| {label} | ' + ' | '.join(old if k == 'old' else f'{c[k]:,}' for _, k in COLUMNS) + ' |')
-    note = (f'증명됨 {total["proved"]:,}건 중 {total["proved_weak"]:,}건은 결론보다 약한 목표다(요건 일부만 증명했거나, 막는 사유가 없다는 것까지는 증명하지 않음). '
+    kinds = ', '.join(f'{label} {total["weak:" + k]:,}건' for k, label in WEAK if total['weak:' + k])
+    note = (f'증명됨 {total["proved"]:,}건 중 약점이 없는 "튼튼함"은 {total["strong"]:,}건이다. 나머지 {total["proved"] - total["strong"]:,}건의 약점(겹칠 수 있다): {kinds}. '
+            '등급은 Lean 증명 항이 실제로 쓰는 전제와 규칙의 근거 기록에서 계산하고 CI가 다시 확인한다([기준](docs/ledger_guide.md#증명의-강도)). '
             f'미증명은 {total["unproved"]:,}건이다. 옛 재현은 옮긴 {len(moved)}개 영역({moved_sum["issues"]:,}쟁점)에만 있는 수다.')
     return {'areas': str(len(moved) + len(new)), 'moved': str(len(moved)), 'new': str(len(new)),
             'list': area_list(moved + new), 'table': '\n' + '\n'.join(table) + '\n', 'note': f'\n{note}\n'}
@@ -122,7 +129,8 @@ def marker(name):
 
 def fill(path, text, blocks):
     for name in TARGETS[path]:
-        text, found = marker(name).subn(lambda m: m[1] + blocks[name] + m[3], text)
+        block = blocks[name].replace('](docs/', '](') if path.startswith('docs/') else blocks[name]
+        text, found = marker(name).subn(lambda m: m[1] + block + m[3], text)
         if not found:
             sys.exit(f'{path}에 stats:{name} 표시가 없다')
     return text

@@ -30,15 +30,15 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "내국법인인 원고가" -/
   f1 : w.payerIsDomesticCorp = true
   /-- [s10] 원문: "지급보증을 하였던 원고는" -/
-  f2 : w.basis = .guarantee
+  f2 : w.basis = some .guarantee
   /-- [s10] 원문: "홍콩법에 따라 외국법인인 Jinro(H.K.) International Limited" -/
   f3 : w.borrowerIsSeparateForeignCorp = true
   /-- [s10] 원문: "외국법인인 지급보증채권자에게" -/
   f4 : w.lenderIsForeign = true
   /-- [s10] 원문: "그 원리금(이하 이자 부분을 ‘이 사건 지급금’이라 한다)을 지급하면서" -/
-  f5 : w.paid = some true
+  f5 : w.paidBy = some .plaintiff
 
-theorem holding (w : World) (hf : Findings w) : GuarantorInterestDomestic w ∧ PayerOfIncome w := by
+theorem holding (w : World) (hf : Findings w) : GuarantorInterestDomestic w ∧ PayerOfIncome98 w := by
   exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, Or.inr hf.f2⟩
 
 #assert_no_extra_axioms holding
@@ -47,10 +47,10 @@ theorem holding (w : World) (hf : Findings w) : GuarantorInterestDomestic w ∧ 
 def model : World :=
   { World.base with
     payerIsDomesticCorp := true
-    basis := .guarantee
+    basis := some .guarantee
     borrowerIsSeparateForeignCorp := true
     lenderIsForeign := true
-    paid := some true }
+    paidBy := some .plaintiff }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

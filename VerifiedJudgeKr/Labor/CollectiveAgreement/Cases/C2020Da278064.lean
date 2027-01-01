@@ -19,29 +19,32 @@ namespace I1
 /-!
 ## 쟁점 2020다278064-1 — 보정용
 
-법원의 결론: 단체협약이 비조합원에게 적용되지 않는다
+법원의 결론: 단체협약이 그 근로자에게 적용되지 않는다(조합원 범위에서 빠졌거나 일반적 구속력이 미치지 않는다)
 [s19] 원문: "이러한 원심의 판단은 위 판례와 배치되는 것으로, 이를 지적하는 상고이유 주장은 이유 있다"
 
 이 판결이 스스로 세운 법리로 증명함: same_kind
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "단체협약 제3조 제1항 제2호에서는 ‘2급 이상인 자’를 노동조합에 가입할 수 없는 것으로 정하였다" -/
-  f1 : w.eligible = some false
+  f1 : w.excluded = some (.gradeUp 2)
+  /-- [s9] 원문: "2011년 2급(과장), 2018년 1급(차장)으로 승진하였다" -/
+  f2 : w.workers = some [.gradeUp 2, .gradeUp 1]
 
-theorem holding (w : World) (hf : Findings w) : NotExtended w := by
-  exact Or.inr hf.f1
+theorem holding (w : World) (hf : Findings w) : NotBound w := by
+  exact Or.inl (Or.inr ⟨_, _, hf.f1, hf.f2, by simp, by simp⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    eligible := some false }
+    excluded := some (.gradeUp 2)
+    workers := some [.gradeUp 2, .gradeUp 1] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

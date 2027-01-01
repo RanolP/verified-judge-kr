@@ -196,14 +196,20 @@
    ],
    "status": "proved",
    "model": "refusalSuit := some true\nplea := some .notRaisedAtClaim\ntaxYear := some 2001\nlevy := .corporate\nsubject := .tax",
-   "note": "이 판결이 참조로 든 2002두9261의 법리로 증명했다. 청구의 적법 요건은 말하지 않는다. 이월결손금 해당 여부(법인세법 시행령 제18조)는 본안이라 규칙 밖이다.",
-   "same_case_doctrine": [],
+   "note": "이 판결이 참조로 든 2002두9261의 법리로 증명했다. 청구의 적법 요건은 말하지 않는다. 이월결손금 해당 여부(법인세법 시행령 제18조)는 본안이라 규칙 밖이다. [강도 점검] \"주장을 하지 않았더라도\"는 가정이 아니라 원심이 인정한 경과다(s15 \"원심이 인정한 사실관계에 비추어\").",
+   "same_case_doctrine": [
+    "new_plea"
+   ],
    "assessments": [],
    "goal": "PleaOpen w",
    "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
    "doctrines_used": [
     "new_plea"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론 문장(s16)은 경정청구 때 하지 않은 주장을 거부처분 취소소송에서 새로 할 수 있다는 것이다. 이월결손금에 해당하는지는 다른 판단이다"
+   }
   }
  ]
 }

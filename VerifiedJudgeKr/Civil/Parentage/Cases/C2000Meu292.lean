@@ -39,11 +39,11 @@ structure Findings (w : World) : Prop where
   f6 : w.marriedOn = some 19530825
   /-- [s10] 원문: "1957. 7. 21. 출생한 자" -/
   f7 : w.childBorn = some 19570721
-  /-- [s10] 원문: "달리 친생추정을 깨뜨릴 아무런 사정도 없음을 알 수 있다" -/
-  f8 : w.permit = some none
+  /-- [s10] 원문: "소외 망인(이 사건 소 제기 이후인 1999. 5. 26. 사망)은 1953. 8. 25. 혼인신고를 마친 법률상 부부로 있었고" -/
+  f8 : w.marriageEnded = some 19990526
 
 theorem holding (w : World) (hf : Findings w) : WrongAction w := by
-  exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inr (Or.inr hf.f3)), hf.f4, Or.inl hf.f8⟩
+  exact ⟨Or.inl hf.f1, presumed_of w hf.f2 (Or.inr (Or.inr hf.f3)), hf.f4, Or.inr (Or.inr ⟨19990526, 19570721, hf.f8, hf.f7, Or.inl (by decide)⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,7 +56,7 @@ def model : World :=
     broken := some false
     marriedOn := some 19530825
     childBorn := some 19570721
-    permit := some none }
+    marriageEnded := some 19990526 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

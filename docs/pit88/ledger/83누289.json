@@ -112,13 +112,13 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "그 채무원리금을 수령하고 동 담보를 해제하여",
+     "quote": "대여금채권의 담보로서 동인소유의 본건 부동산에 관하여 1979.6.18 매매를 원인으로 한 원고 명의의 소유권이전등기를 경료하였다가 그 채무원리금을 수령하고 동 담보를 해제하여 위 부동산에 대한 소유권이전등기 소요서류를 교부한바",
      "prop": "w.form = some .securityReturn"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security_return"
    ],
    "model": "form := some .securityReturn",
    "conclusion": {
@@ -127,8 +127,13 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
+   "same_case_doctrine": [
+    "security_return"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

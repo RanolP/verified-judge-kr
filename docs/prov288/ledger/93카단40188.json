@@ -118,7 +118,8 @@
      "name": "f7",
      "src": "s8",
      "quote": "피신청인이 1993.9.9. 신청인을 상대로 소를 제기한 사실을 인정할 수 있다",
-     "prop": "w.suitState = some .filed"
+     "prop": "w.suitState = some .filed",
+     "note": "법원은 변론종결 전까지 소를 제기하면 취소할 수 없다고 한 뒤 이 제소를 들어 신청을 배척했다. 변론종결 전의 제소라는 뜻이다."
     }
    ],
    "assessments": [],
@@ -129,7 +130,10 @@
    "status": "proved",
    "goal": "¬ CancelGround w",
    "proof": "simp only [CancelGround, hf.f1]\nrintro (⟨⟨h, _⟩, _⟩ | ⟨_, _, h | h⟩)\n· simp [hf.f6] at h\n· simp [NoLiveSuit, hf.f7] at h\n· simp [WrongSuer, hf.f4] at h",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

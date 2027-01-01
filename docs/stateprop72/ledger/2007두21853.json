@@ -144,7 +144,7 @@
    ],
    "assessments": [],
    "model": "regime := .road\nact := some .levySurcharge\npermit := some .never",
-   "note": "쟁점이 셋이다: 처분 근거·이유 제시(위법 없음), 점용허가의 부존재, 감면된 점용료를 기준으로 할지. 판결의 참조조문이 가리키는 셋째를 주된 쟁점으로 잡았다. 무단점용 대상 여부(target)로 보더라도 도로법의 절차를 거친 도로라는 구절이 없어 Liable은 나오지 않는다.",
+   "note": "쟁점이 셋이다: 처분 근거·이유 제시(위법 없음), 점용허가의 부존재, 감면된 점용료를 기준으로 할지. 판결의 참조조문이 가리키는 셋째를 주된 쟁점으로 잡았다. 무단점용 대상 여부(target)로 보더라도 도로법의 절차를 거친 도로라는 구절이 없어 Liable은 나오지 않는다. 2027-01 점검: 이 해석을 말한 다른 판결은 찾지 못해 법리 근거가 이 판결뿐이다.",
    "status": "proved",
    "doctrines_used": [
     "unreduced_fee"
@@ -153,7 +153,10 @@
     "unreduced_fee"
    ],
    "goal": "FeeReductionBarred w",
-   "proof": "exact ⟨hf.f1, hf.f2, by simp [Unpermitted, hf.f3]⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, by simp [Unpermitted, hf.f3]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

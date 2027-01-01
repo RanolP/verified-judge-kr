@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s10] 원문: "위와 같은 취지로 판단한 원심판결은 정당하고 거기에 소론과 같이 증여재산의 가액평가에 관한 법리를 오해하거나 증거판단을 그르쳐 판결에 영향을 미친 위법이 있다고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: pledge_until_transfer
+이 판결이 스스로 세운 법리로 증명함: pledge_gone_day_before
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,9 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소유권이전등기가 경료되기 바로 전일에 피담보채무의 변제를 원인으로 말소된 경우" -/
   f3 : w.pledge = some (.goneBefore 1)
 
-theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → PledgedProperty w := by
+  intro hs
   have ho : OldLaw w := by simp [OldLaw, hf.f1]
-  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩
+  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, Or.inr ⟨rfl, hs⟩⟩
 
 #assert_no_extra_axioms holding
 

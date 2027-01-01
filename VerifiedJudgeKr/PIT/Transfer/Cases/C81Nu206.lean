@@ -20,27 +20,27 @@ namespace I1
 ## 쟁점 81누206-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s27] 원문: "법리를 오해하여 그 적용을 그르쳤다"
+[s23] 원문: "원고는 사실상의 소유권을 양도한 것이 아니라 매수인의 권리나 부동산을 취득할 수 있는 권리"
 
 이 판결이 스스로 세운 법리로 증명함: buyer_position
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1977.12.12" -/
   f1 : w.date = some 19771212
-  /-- [s8] 원문: "위 토지를 다시 소외 박성곤 외 2명에게 대금 53,531,000원에 매도" -/
-  f4 : w.form = some .sale
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
+  /-- [s23] 원문: "1차 중도금 6,691,500원을 지급한 상태에서 이를 다시 소외 박성곤 등에게 매도하였다는 것" -/
+  f2 : w.asset = some .buyerPosition
+  /-- [s23] 원문: "대금 22,305,000원에 매수" -/
+  f3 : w.priceDue = some 22305000
   /-- [s23] 원문: "계약금 2,230,500원과 1차 중도금 6,691,500원을 지급한 상태" -/
-  a1 : ¬ w.paidNearlyAll
-  /-- [s23] 원문: "원고는 사실상의 소유권을 양도한 것이 아니라 매수인의 권리나 부동산을 취득할 수 있는 권리" -/
-  a2 : w.asset = some .buyerPosition
+  f4 : w.pricePaid = some 8922000
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, ha.a2, ha.a1, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
+  intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1
+  rcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩
+  · exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩
+  · simp [hf.f1] at hd; rcases h2 with h2 | ⟨_, h2⟩ <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +49,11 @@ def model : World :=
   { World.base with
     date := some 19771212
     asset := some .buyerPosition
-    form := some .sale }
+    priceDue := some 22305000
+    pricePaid := some 8922000 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

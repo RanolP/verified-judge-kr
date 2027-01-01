@@ -21,3 +21,6 @@ jobs:
         with:
           test: false
           lint: false
+      # 증명 항이 쓰는 전제를 다시 뽑아, 커밋된 강도 등급의 재료와 근거 인용이 맞는지 본다.
+      - name: 증명 강도 확인
+        run: python3 scripts/ledger/strength.py --check

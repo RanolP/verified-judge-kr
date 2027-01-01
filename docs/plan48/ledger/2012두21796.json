@@ -134,8 +134,8 @@
    "old_note": "체육시설 정의조항의 헌법불합치로 시설결정의 법률 근거가 없어진다고 가정하더라도, 시설결정이 당연무효가 아닌 이상 실시계획 변경인가에 영향이 없다(s12에서 원심 판단을 수긍). 당연무효가 아니라는 점은 법원의 판단을 전제로 받았다.",
    "court_conclusion": "defect_not_carried",
    "conclusion": {
-    "src": "s11",
-    "quote": "이 사건 도시계획시설사업 실시계획 변경인가처분에 어떠한 영향을 미친다고 볼 수 없다"
+    "src": "s12",
+    "quote": "원심의 위와 같은 판단은 정당하고, 거기에 헌법재판소의 헌법불합치결정의 효력에 관한 법리를 오해한 잘못이 없다"
    },
    "findings": [
     {
@@ -174,7 +174,11 @@
     "sports_clause_interim"
    ],
    "goal": "SportsClauseApplies w",
-   "proof": "exact ⟨hf.f1, hf.f3, 10599, hf.f2, by decide⟩"
+   "proof": "exact ⟨hf.f1, hf.f3, 10599, hf.f2, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11·s12의 판단은 정의조항이 시한까지 유효하게 그대로 적용된다는 것이고, 흠의 승계는 \"설령 … 효력을 잃더라도\"라는 가정으로 덧붙인 것이다. 변경인가의 다른 위법 사유(s19)는 다른 상고이유다."
+   }
   }
  ]
 }

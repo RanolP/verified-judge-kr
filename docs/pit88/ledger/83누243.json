@@ -96,32 +96,30 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s9",
-     "quote": "매도하는 계약을 체결",
-     "prop": "w.form = some .sale"
-    },
-    {
-     "name": "f2",
      "src": "s10",
-     "quote": "위 매매계약을 적법하게 해제하고",
-     "prop": "w.undo = .rescission"
+     "quote": "위 회사는 위 잔대금을 약정기일내에 이행하지 못하자 원고는 위 매매계약을 적법하게 해제하고",
+     "prop": "w.undo = .rescission",
+     "note": "1981. 2. 20. 다시 판 9,004평방미터 매매의 해제다. 과세된 것도 이 매매다"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "rescission"
    ],
-   "model": "form := some .sale\nundo := .rescission",
+   "model": "undo := .rescission",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 위와 같은 조치는 정당하여 수긍"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "exact fun h => h.2.1 (Or.inl hf.f1)",
    "same_case_doctrine": [
     "rescission"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

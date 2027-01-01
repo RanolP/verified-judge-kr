@@ -662,24 +662,22 @@
      }
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "신주인수권은 법률적, 경제적으로 주주로서의 권리를 표창하는 주식과 동일한 것으로 보기는 어려우므로",
-     "prop": "¬ w.sameAsShare"
-    }
-   ],
    "doctrines_used": [
-    "enumeration"
+    "enumeration",
+    "preemptive_not_share"
    ],
    "status": "proved",
    "model": "lawBefore := some 6292\nasset := some .preemptiveRight\ndecreeBefore := some 16664\nlisting := some .exchange",
    "same_case_doctrine": [
-    "enumeration"
+    "enumeration",
+    "preemptive_not_share"
    ],
    "goal": "¬ Taxable w",
-   "proof": "intro h\nhave hs : ¬ ShareItem w := by\n  intro h\n  rcases h with h | ⟨_, h | ⟨_, h⟩ | ⟨_, h⟩⟩\n  · simp [hf.f2] at h\n  · exact ha.a1 h\n  · exact h ⟨16664, hf.f3, by omega⟩\n  · exact h ⟨6292, hf.f1, by omega⟩\nrcases h.1 with h | h | h | h | h | h\n· simp [LandItem, hf.f2] at h\n· simp [RightItem, hf.f2] at h\n· simp [RelocationCharge, hf.f2] at h\n· exact hs h.1\n· simp [OldKosdaqCharge, hf.f2] at h\n· simp [UnlistedShareCharge, hf.f4] at h"
+   "proof": "intro h\nhave hs : ¬ ShareItem w := by\n  intro h\n  rcases h with h | ⟨_, ⟨_, h⟩ | ⟨_, h⟩⟩\n  · simp [hf.f2] at h\n  · exact h ⟨16664, hf.f3, by omega⟩\n  · exact h ⟨6292, hf.f1, by omega⟩\nrcases h.1 with h | h | h | h | h | h\n· simp [LandItem, hf.f2] at h\n· simp [RightItem, hf.f2] at h\n· simp [RelocationCharge, hf.f2] at h\n· exact hs h.1\n· simp [OldKosdaqCharge, hf.f2] at h\n· simp [UnlistedShareCharge, hf.f4] at h",
+   "note": "신주인수권이 주식과 동일하지 않다는 법원의 판단(s10)을 전제로 받지 않고, 양도 당시 시행령의 문언(상장주식 조항은 주식·출자지분만, 비상장주식 조항은 신주인수권을 포함한다고 적음, s8)에서 끌어낸다. 그 반대해석을 말한 다른 판결은 찾지 못했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

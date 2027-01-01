@@ -384,22 +384,56 @@
     },
     {
      "name": "f9",
-     "src": "s43",
-     "quote": "폐기물의 처리 등 필요한 조치를 명할 수 있다’고 정하고 있으므로",
-     "prop": "w.mayClause = true"
+     "src": "s13",
+     "quote": "위 판결은 2015. 4. 3. 확정되었다",
+     "prop": "w.provenUntil = some 20150403",
+     "note": "원심이 든 유죄판결 둘 가운데 나중 것이다(1차 조치명령 불이행의 판결은 2011. 9. 8. 확정, s11)."
+    },
+    {
+     "name": "f10",
+     "src": "s40",
+     "quote": "‘이 사건 처분 당시’ 이 사건 토지에 방치된 이 사건 폐기물을 적정하게 처리하지 않고 있다는 이유로",
+     "prop": "w.premiseAt = some 20150626",
+     "note": "처분일은 2015. 6. 26.이다(s15). 처분이 무엇을 이유로 했는지만 옮겼다."
     }
    ],
    "status": "proved",
-   "model": "dispDate := 20150626\ngrounds := [.factsProven]\nmayClause := true",
-   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다. 법원은 예외 사유에 해당한다는 원심이 잘못이라고 했고(s46), 예외가 아니면 위법이라는 법리를 말했다(s32). 청구가 무효확인이라 상고는 기각했다. 원심이 든 사유가 이것 하나라는 것은 법원이 이 하나만 살핀 데서(s38-s46) 읽었다.",
+   "model": "dispDate := 20150626\ngrounds := [.factsProven]\nprovenUntil := some 20150403\npremiseAt := some 20150626",
+   "note": "법원은 절차 위반을 인정하면서도 무효는 아니라고 보아 상고를 기각했다. 여기서는 절차 조항 위반 여부만 본다. 법원은 예외 사유에 해당한다는 원심이 잘못이라고 했고(s46), 예외가 아니면 위법이라는 법리를 말했다(s32). 청구가 무효확인이라 상고는 기각했다. 원심이 든 사유가 이것 하나라는 것은 법원이 이 하나만 살핀 데서(s38-s46) 읽었다. (2027-01) 법원이 든 두 이유(확정 뒤 처분 당시까지의 시간 간격 s41·s42, 재량행위 s43) 가운데 앞의 것으로 증명했다. 재판이 확정된 뒤의 사실을 증명하지 못한다는 것은 문언이 말하지 않는 해석이고 근거는 이 판결뿐이다(법리 facts_proven_time).",
    "same_case_doctrine": [
-    "facts_proven_scope"
+    "facts_proven_time"
    ],
    "goal": "NoticeUnlawful w ∧ OpinionUnlawful w",
-   "proof": "have ha : Adverse w := by simp [Adverse, hf.f1]\nhave hp : Party w := Or.inl hf.f2\nhave hc : Covered w := ⟨by simp [Disposition, hf.f1], ⟨by simp [hf.f4], by simp [hf.f8]⟩, by simp [ExcludedSubject, hf.f3], by simp [hf.f8]⟩\nhave hn : ¬ NoticeExcused w := by\n  rintro ⟨g, hg, h⟩\n  simp [hf.f8] at hg\n  subst hg\n  simp [NoticeGround, hf.f9] at h\nrefine ⟨⟨hc, ⟨ha, hp, by simp [NoticeDone, hf.f5]⟩, hn⟩, ⟨hc, ⟨ha, hp, hf.f6, hf.f7⟩, ?_⟩⟩\nrintro (h | ⟨hg, _⟩)\n· exact hn h\n· simp [hf.f8] at hg",
+   "proof": "have ha : Adverse w := by simp [Adverse, hf.f1]\nhave hp : Party w := Or.inl hf.f2\nhave hc : Covered w := ⟨by simp [Disposition, hf.f1], ⟨by simp [hf.f4], by simp [hf.f8]⟩, by simp [ExcludedSubject, hf.f3], by simp [hf.f8]⟩\nhave hn : ¬ NoticeExcused w := by\n  rintro ⟨g, hg, h⟩\n  simp [hf.f8] at hg\n  subst hg\n  obtain ⟨⟨_, h⟩, _⟩ := h\n  exact absurd (h _ _ hf.f9 hf.f10) (by decide)\nrefine ⟨⟨hc, ⟨ha, hp, by simp [NoticeDone, hf.f5]⟩, hn⟩, ⟨hc, ⟨ha, hp, hf.f6, hf.f7⟩, ?_⟩⟩\nrintro (h | ⟨hg, _⟩)\n· exact hn h\n· simp [hf.f8] at hg",
    "doctrines_used": [
-    "facts_proven_scope"
-   ]
+    "facts_proven_time"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "행정절차법 시행령",
+      "article": "제13조 제2호",
+      "quote": "처분의 전제가 되는 사실이 객관적으로 증명되어 처분에 따른 의견청취가 불필요하다고 인정되는 경우",
+      "file": "kr/행정절차법/시행령.md",
+      "promulgation": "25751"
+     },
+     {
+      "law": "행정절차법",
+      "article": "제21조 제1항",
+      "quote": "행정청은 당사자에게 의무를 부과하거나 권익을 제한하는 처분을 하는 경우에는 미리 다음 각 호의 사항을 당사자등에게 통지하여야 한다.",
+      "file": "kr/행정절차법/법률.md",
+      "promulgation": "12347"
+     },
+     {
+      "law": "행정절차법",
+      "article": "제22조 제3항",
+      "quote": "제1항 또는 제2항의 경우 외에는 당사자등에게 의견제출의 기회를 주어야 한다.",
+      "file": "kr/행정절차법/법률.md",
+      "promulgation": "12347"
+     }
+    ]
+   }
   }
  ]
 }

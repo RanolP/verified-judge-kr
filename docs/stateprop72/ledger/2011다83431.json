@@ -712,7 +712,7 @@
    "set": "calibration",
    "old_expect": null,
    "old_note": "국유지 2009. 7. 31. 전 기간의 평가 기준",
-   "court_conclusion": "valuation_wrong",
+   "court_conclusion": "rent_excess_unjust",
    "conclusion": {
     "src": "s21",
     "quote": "나머지 금원은 법률상 원인이 없는 것으로서 피고들의 원고에 대한 부당이득이 된다고 할 것이다"
@@ -741,28 +741,38 @@
      "src": "s19",
      "quote": "원고는 피고 대한민국으로부터 국유재산인 원심판결 별지 1 목록 기재 각 부동산(이하 ‘이 사건 제1부동산’이라고 한다)에 관하여 점용허가를 받고, 피고 경기도 광주시(이하 ‘피고 광주시’라고 한다)로부터 공유재산인 같은 별지 3 목록 기재 부동산(이하 ‘이 사건 제2부동산’이라고 한다)에 관하여 점용허가를 받아, 1985. 12. 9. 이 사건 제1, 2부동산 및 그 주변 토지에 관하여 골프장 사업승인을 받고 점유를 개시하여 골프장 조성공사를 한 다음, 1987. 10. 24.부터 ○○○ ○○○클럽이라는 상호로 골프장을 운영하고 있는 사실, ② 본래 도로, 구거 등으로 이용되어 오던 이 사건 제1부동산은 골프장 조성 후 1996. 7. 23.부터 1997. 5. 12. 사이에 그 지목이 체육용지로 변경되고(그 무렵 행정재산 용도폐지가 행하여진 것으로 보인다), 현재 주로 골프장 코스 및 조경지로 사용되고 있으며, 이 사건 제2부동산은 임야로서 골프장 내 원형보전지 상태로 있는 사실, ③ 이 사건 제1, 2부동산이 일반재산으로 된 후 원고는 해당 관리청인 광주시장과 국유재산법, 구 지방재정법(2005. 8. 4. 법률 제7663호로 전부 개정되기 전의 것), 공유재산관리법에 따른 대부계약을 체결하고 매년 이를 갱신하여 온 사실(국유재산인 이 사건 제1부동산은 광주시장이 피고 대한민국으로부터 그 관리·처분에 관한 사무를 위임받았다)",
      "prop": "w.ownerChanged = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "여기에 일정한 사용료율을 곱하여 대부료를 산정하여 원고로부터 이를 지급받아 온 사실",
+     "prop": "w.rentPaid = some true"
     }
    ],
    "assessments": [],
-   "goal": "ValuationWrong w",
+   "goal": "w.special ≠ some true → ExcessRentUnjust w",
    "doctrines_used": [
     "value_at_start",
-    "value_current_2009"
+    "excess_rent_unjust"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f3\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩",
-   "model": "valuedOn := some .altered\nvaluedDate := some 20090730\nownerChanged := some false",
-   "note": "2009. 7. 31. 전 대부료 부분이다. 광주시장이 골프장으로 바뀐 갱신 당시의 상태로 평가했다는 사실에서, 점유 개시 당시 상태를 기준으로 하는 법리로 평가가 그르다는 결론을 끌어냈다. 시행령의 시행일이 2009. 7. 31.이라는 것은 s23(시행된 2009. 7. 31. 이후)에 적혀 있다. 그 전이라는 것만 받고 구체적인 결정일은 적지 않았다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다. 소유자가 그대로라는 것(ownerChanged = some false)은 골프장 조성 전에 점용허가를 준 자와 그 뒤 대부계약의 상대방(위임받은 광주시장을 통해)이 모두 대한민국이라는 s19에서 읽었다.",
+   "proof": "intro hs\nobtain ⟨d, hd, hlt⟩ := hf.f3\nexact ⟨hf.f5, hs, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt]⟩",
+   "model": "valuedOn := some .altered\nvaluedDate := some 20090730\nownerChanged := some false\nrentPaid := some true",
+   "note": "2009. 7. 31. 전 대부료 부분이다. 광주시장이 골프장으로 바뀐 갱신 당시의 상태로 평가했다는 사실에서, 점유 개시 당시 상태를 기준으로 하는 법리로 평가가 그르다는 결론을 끌어냈다. 시행령의 시행일이 2009. 7. 31.이라는 것은 s23(시행된 2009. 7. 31. 이후)에 적혀 있다. 그 전이라는 것만 받고 구체적인 결정일은 적지 않았다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다. 소유자가 그대로라는 것(ownerChanged = some false)은 골프장 조성 전에 점용허가를 준 자와 그 뒤 대부계약의 상대방(위임받은 광주시장을 통해)이 모두 대한민국이라는 s19에서 읽었다. 2027-01 점검: 평가가 그르다(옳다)는 데서 멈추지 않고 결론대로 부당이득인지까지 증명했다.",
    "same_case_doctrine": [
-    "value_current_2009"
-   ]
+    "excess_rent_unjust"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21의 결론은 받은 대부료에서 점유 개시 당시의 상태로 산정한 대부료를 뺀 나머지가 부당이득이라는 것이고 목표도 그것이다. 평가 기준의 법리가 유보한 특별한 사정은 상고심에서 주장도 판단도 없다(신의칙 주장은 원심이 배척했고 상고이유가 아니다, a96~a98)."
+   }
   },
   {
    "id": "2011다83431-2",
    "set": "calibration",
    "old_expect": null,
    "old_note": "국유지 2009. 7. 31. 이후 기간의 평가 기준",
-   "court_conclusion": "valuation_right",
+   "court_conclusion": "rent_rightful",
    "conclusion": {
     "src": "s23",
     "quote": "피고들이 법률상 원인 없이 부당한 이득을 얻은 것으로 볼 수 없다"
@@ -785,27 +795,39 @@
      "src": "s23",
      "quote": "2009. 7. 31. 이후의 이 사건 제1부동산에 관한 대부료",
      "prop": "∃ d, w.valuedDate = some d ∧ 20090731 ≤ d"
+    },
+    {
+     "name": "f4",
+     "src": "s19",
+     "quote": "여기에 일정한 사용료율을 곱하여 대부료를 산정하여 원고로부터 이를 지급받아 온 사실",
+     "prop": "w.rentPaid = some true"
     }
    ],
    "assessments": [],
-   "goal": "ValuationRight w",
+   "goal": "w.special ≠ some true → RentRightful w",
    "doctrines_used": [
-    "value_current_2009"
+    "value_current_2009",
+    "proper_rent_kept"
    ],
    "status": "proved",
-   "proof": "obtain ⟨d, hd, hge⟩ := hf.f3\nexact ⟨.altered, hf.f2, by simp [properCondition, hf.f1, hd, hge]⟩",
-   "model": "valuedOn := some .altered\nvaluedDate := some 20090731",
-   "note": "2009. 7. 31. 이후 대부료 부분이다. 갱신 당시(골프장) 상태로 평가한 사실에서 이 판결이 세운 법리(value_current_2009)로 평가가 옳다는 결론을 끌어냈다. 이 부분 원심은 파기되었으나 이 법원이 부당이득이 아니라고 스스로 판단했다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다.",
+   "proof": "intro hs\nobtain ⟨d, hd, hge⟩ := hf.f3\nexact ⟨hf.f4, hs, .altered, hf.f2, by simp [properCondition, hf.f1, hd, hge]⟩",
+   "model": "valuedOn := some .altered\nvaluedDate := some 20090731\nrentPaid := some true",
+   "note": "2009. 7. 31. 이후 대부료 부분이다. 갱신 당시(골프장) 상태로 평가한 사실에서 이 판결이 세운 법리(value_current_2009)로 평가가 옳다는 결론을 끌어냈다. 이 부분 원심은 파기되었으나 이 법원이 부당이득이 아니라고 스스로 판단했다. 대부료가 대응하는 기간을 재산가액 결정의 때(valuedDate)로 읽었다. 경계일 2009. 7. 31.은 같은 판결의 시행일 설명에 있다. 2027-01 점검: 평가가 그르다(옳다)는 데서 멈추지 않고 결론대로 부당이득인지까지 증명했다.",
    "same_case_doctrine": [
+    "proper_rent_kept",
     "value_current_2009"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23의 결론은 이 대부료를 지급받은 것이 부당이득이 아니라는 것이고 목표도 그것이다. 유보한 특별한 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2011다83431-3",
    "set": "calibration",
    "old_expect": null,
    "old_note": "공유지의 평가 기준",
-   "court_conclusion": "valuation_wrong",
+   "court_conclusion": "rent_excess_unjust",
    "conclusion": {
     "src": "s21",
     "quote": "나머지 금원은 법률상 원인이 없는 것으로서 피고들의 원고에 대한 부당이득이 된다고 할 것이다"
@@ -840,19 +862,32 @@
       "src": "s22",
       "quote": "같은 취지로 판단한 원심은 정당하고"
      }
+    },
+    {
+     "name": "f5",
+     "src": "s19",
+     "quote": "여기에 일정한 사용료율을 곱하여 대부료를 산정하여 원고로부터 이를 지급받아 온 사실",
+     "prop": "w.rentPaid = some true"
     }
    ],
    "assessments": [],
-   "model": "regime := .localGov\nvaluedOn := some .altered\nownerChanged := some false\nvaluedDate := some 20050101",
+   "model": "regime := .localGov\nvaluedOn := some .altered\nownerChanged := some false\nvaluedDate := some 20050101\nrentPaid := some true",
    "doctrines_used": [
-    "value_at_start_local"
+    "value_at_start_local",
+    "excess_rent_unjust_local"
    ],
    "status": "proved",
-   "note": "원심 a25(표 a26)가 공유재산 대부료의 기간(2005~2010년)을 채워 재산가액 결정일이 2013. 6. 21. 전임이 섰다. 선고일로 짐작하지 않았다. 법원의 결론은 점유 개시 당시 상태를 기준으로 해야 한다는 것이다. 소유자가 그대로라는 것(ownerChanged = some false)은 광주시가 점유 개시 때 점용허가를 주고 그 뒤 대부계약을 맺은 자라는 s19에서 읽었다.",
-   "same_case_doctrine": [],
-   "goal": "ValuationWrong w",
-   "proof": "obtain ⟨d, hd, hle⟩ := hf.f4\nhave hlt : d < 20130621 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hf.f3], by decide⟩",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, 20050101, rfl, by decide⟩"
+   "note": "원심 a25(표 a26)가 공유재산 대부료의 기간(2005~2010년)을 채워 재산가액 결정일이 2013. 6. 21. 전임이 섰다. 선고일로 짐작하지 않았다. 법원의 결론은 점유 개시 당시 상태를 기준으로 해야 한다는 것이다. 소유자가 그대로라는 것(ownerChanged = some false)은 광주시가 점유 개시 때 점용허가를 주고 그 뒤 대부계약을 맺은 자라는 s19에서 읽었다. 2027-01 점검: 평가가 그르다(옳다)는 데서 멈추지 않고 결론대로 부당이득인지까지 증명했다.",
+   "same_case_doctrine": [
+    "excess_rent_unjust_local"
+   ],
+   "goal": "w.special ≠ some true → ExcessRentUnjust w",
+   "proof": "intro hs\nobtain ⟨d, hd, hle⟩ := hf.f4\nhave hlt : d < 20130621 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨hf.f5, hs, hf.f2, by simp [properCondition, hf.f1, hd, hlt, hf.f3]⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨20050101, rfl, by decide⟩, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21의 결론은 받은 대부료에서 점유 개시 당시의 상태로 산정한 대부료를 뺀 나머지가 부당이득이라는 것이고 목표도 그것이다. 평가 기준의 법리가 유보한 특별한 사정은 상고심에서 주장도 판단도 없다(신의칙 주장은 원심이 배척했고 상고이유가 아니다, a96~a98)."
+   }
   }
  ],
  "lower_sources": [

@@ -253,20 +253,24 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ HomelessTrack w",
+   "goal": "¬ w.vacatedExcused → ¬ HomelessTrack w",
    "doctrines_used": [
     "vacated_from_contract"
    ],
    "status": "proved",
-   "proof": "exact not_track_of_startOwned w hf.f1 (by decide) hf.f2",
+   "proof": "intro h\nexact not_track_of_startOwned w hf.f1 (by decide) (fun _ => h) hf.f2",
    "model": "route := some .vacated\nownedAtStart := some true",
-   "note": "**조건부 결론.** 대법원은 '특별한 사정이 없는 한 … 볼 여지가 크다'고 하고 파기환송했다. 증명은 구 임대주택법 제21조 제1항 제2호 등 예외(s25)에 해당하는 특별한 사정이 없다는 것을 전제로만 법원의 결론과 같다. 그 사정이 없다고 인정한 구절은 없다. 다툰 점은 무주택 요건의 기준 시점과 합의해제로 자격이 회복되는지이고, 전제는 계약 당시 소유권이전등기가 있었다는 사실이다. 계약일(2024. 1. 15.)로 규칙이 고르는 법은 2021년 개정법인데 판결은 구 임대주택법을 적용했다. 적용 법은 전제로 적지 않았고, 이 증명은 적용 법에 기대지 않는다.",
+   "note": "**조건부 결론.** 대법원은 특별한 사정이 없는 한 … 볼 여지가 크다고 하고 파기환송했다. 그 조건(법령이 허용하는 예외적인 경우 등, s25)을 목표의 가정으로 드러냈다. 다툰 점은 무주택 요건의 기준 시점과 합의해제로 자격이 회복되는지이고, 전제는 계약 당시 소유권이전등기가 있었다는 사실이다. 계약일(2024. 1. 15.)로 규칙이 고르는 법은 2021년 개정법인데 판결은 구 임대주택법을 적용했다. 적용 법은 전제로 적지 않았고, 이 증명은 적용 법에 기대지 않는다.",
    "same_case_doctrine": [
     "vacated_from_contract"
    ],
    "conditional": {
     "src": "s29",
     "quote": "특별한 사정이 없는 한"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s29가 스스로 \"특별한 사정이 없는 한\"이라는 조건을 달아 제1호의 자격 요건을 갖추지 못했다고 볼 여지가 크다고 했고, 그 사정(s25)은 주장도 판단도 없다."
    }
   },
   {

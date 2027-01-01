@@ -414,7 +414,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "union_officer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

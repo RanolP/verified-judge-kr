@@ -35,8 +35,8 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "기사화 되도록 특별히 부탁하였다거나 공소외 2가 이를 언론에 공개하여 기사화 할 것이 고도로 예상되는 특별한 사정이 있다고 보기 어렵다" -/
   a1 : ¬ w.reportExpected
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G309False w := by
-  simp [G309False, PressMedium, PressLink, Aim, Core, Eligible, False_, hf.f1, ha.a1]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ G309Fact w ∧ ¬ G309False w := by
+  simp [G309Fact, G309False, PressLink, hf.f1, ha.a1]
 
 #assert_no_extra_axioms holding
 

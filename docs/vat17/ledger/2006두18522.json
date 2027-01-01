@@ -356,19 +356,44 @@
       "src": "s12",
       "quote": "위와 같은 원심의 사실인정과 판단은 정당하고"
      },
-     "note": "원심 판단. 같은 문장에서 특별한 사정(공유·지위 승계)은 증거가 없다고 배척했다. 직접 사용하지 않는다는 요건을 판단으로 채우므로 판단 조건부."
+     "note": "원심 판단. 같은 문장에서 특별한 사정(공유·지위 승계)은 증거가 없다고 배척했다. 직접 사용하지 않는다는 요건을 판단으로 채우므로 판단 조건부.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "위 전광판들의 리스이용자로서 위 전광판들을 주로 사용하는 디지틀조선애드가 부담하여야 할 비용",
      "prop": "w.otherMainlyUses = some true",
-     "note": "\"주로 사용\"은 이 법원이 수긍한 원심의 판단 문장 안의 것. 두 요건이 모두 판단이라 판단 조건부."
+     "note": "\"주로 사용\"은 이 법원이 수긍한 원심의 판단 문장 안의 것. 두 요건이 모두 판단이라 판단 조건부.",
+     "disputed": true
     }
    ],
    "goal": "Barred w",
    "proof": "have h : OtherUsersExpense w := ⟨ha.a1, ha.a2⟩\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제17조 제2항 제2호",
+      "quote": "부가가치세법 제17조 제2항 제2호는 ‘사업과 직접 관련이 없는 지출에 대한 매입세액’을 매입세액 불공제 대상으로 규정하고 있고",
+      "via": "2006두18522 s11"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제60조 제3항",
+      "quote": "제60조 제3항은 ‘사업과 직접 관련이 없는 지출’의 한 경우로서 위 구 법인세법 시행령 제50조 제1호를 규정하고 있다",
+      "via": "2006두18522 s11"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제50조 제1호",
+      "quote": "당해 법인이 직접 사용하지 아니하고 다른 사람이 주로 사용하고 있는 장소·건축물·물건 등의 유지비·관리비·사용료와 이에 관련되는 지출금",
+      "via": "2006두18522 s11"
+     }
+    ]
+   }
   },
   {
    "id": "2006두18522-2",
@@ -408,24 +433,47 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "아성광고는 1998. 4. 1.부터 1998. 6. 30.까지",
-     "prop": "w.supplyPeriod = some 19981"
+     "quote": "원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를, 세종애드컴으로부터 2000. 7. 24. 자 매입세금계산서를 각 교부받아",
+     "prop": "w.issuedPeriod = some 19982",
+     "note": "1998. 7. 31.은 1998년 제2기다. 작성일보다 먼저 교부받았다는 주장은 없다."
     },
     {
      "name": "f2",
      "src": "s15",
-     "quote": "아성광고로부터 1998. 7. 31. 자 매입세금계산서를",
-     "prop": "w.writtenPeriod = some 19982"
+     "quote": "원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를",
+     "prop": "w.issuedByNext10th = some false",
+     "note": "1998. 6. 30.의 다음 달 10일은 1998. 7. 10.이다."
+    },
+    {
+     "name": "f3",
+     "src": "s15",
+     "quote": "1998. 6. 30.까지, 세종애드컴은 2000. 2. 1.부터 2000. 6. 30.까지 원고에게 각 광고용역을 제공하였는데, 원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를",
+     "prop": "w.issuedAfterPeriod = some true",
+     "note": "제공이 끝난 1998. 6. 30.은 제1기의 마지막 날이고 교부받은 것은 1998. 7. 31. 자다."
     }
    ],
-   "model": "supplyPeriod := some 19981\nwrittenPeriod := some 19982",
+   "model": "supplyPeriod := some 19981\nissuedPeriod := some 19982\nissuedAfterPeriod := some true\nissuedByNext10th := some false",
    "status": "proved",
-   "goal": "Barred w",
-   "proof": "have h : WrongPeriod w := Or.inr (Or.inr ⟨_, _, hf.f1, hf.f2, by decide⟩)\nsimp [Barred, h]",
+   "goal": "WrongPeriod w ∧ ¬ ProvisoExcused w",
+   "proof": "refine ⟨Or.inr ⟨19981, 19982, Or.inl ha.a1, hf.f1, by decide⟩, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, IssueSpecialExcused, hf.f2, hf.f3]",
    "doctrines_used": [
     "wrong_period"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "단서 예외와 교부특례가 아니라는 것까지 증명하도록 목표를 `Barred w`에서 올렸다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "그 용역의 공급시기가 실제 용역을 공급받은 시기와 과세기간을 달리하여 기재된 것",
+     "prop": "w.supplyPeriod = some 19981",
+     "note": "용역을 1998. 4. 1.부터 6. 30.까지 제공했다는 것은 인정사실이나, 그 제공한 때가 공급시기라는 것은 상고이유(s15의 '용역의 공급시기 …에 관한 법리오해')로 다툰 판단이다. 용역의 공급시기를 정하는 규칙(제9조 제2항)은 이 영역에 없다.",
+     "disputed": true
+    }
+   ]
   },
   {
    "id": "2006두18522-4",
@@ -442,14 +490,27 @@
      "name": "f1",
      "src": "s17",
      "quote": "디지틀조선애드로부터 220,127,269원 상당의 가공의 매입세금계산서를 교부받아",
-     "prop": "w.supplied = some false"
+     "prop": "w.supplied = some false",
+     "note": "'가공'은 재화·용역의 공급 없이 꾸민 세금계산서라는 말이다. 원심(제1심 인용)이 사실로 인정했고 이 법원이 그 사실인정을 수긍했다(s18). 파기 사유(s19~s21)는 매출 쪽이다."
     }
    ],
    "model": "supplied := some false",
    "status": "proved",
    "goal": "Barred w",
    "proof": "have h : NoSupply w := hf.f1\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제17조 제1항",
+      "quote": "자기의 사업을 위하여 사용되었거나 사용될 재화 또는 용역의 공급에 대한 세액",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5032"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

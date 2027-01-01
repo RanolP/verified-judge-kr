@@ -114,10 +114,16 @@
      "src": "s7",
      "quote": "별도의 절토·성토·정지 등의 행위를 할 필요가 없이 위 건물을 건축하였을 뿐이므로",
      "prop": "w.landWork = some false"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "주유소 및 근린생활시설",
+     "prop": "w.buildingUse = some .neighborhood ∨ w.buildingUse = some .gasStation"
     }
    ],
    "assessments": [],
-   "model": "kind := some .landCategory\npermitDate := some 19960213\nbuilt := some true\nchangedArea := some 134500\nlandWork := some false",
+   "model": "kind := some .landCategory\npermitDate := some 19960213\nbuilt := some true\nchangedArea := some 134500\nlandWork := some false\nbuildingUse := some .neighborhood",
    "doctrines_used": [
     "no_physical_work"
    ],
@@ -126,7 +132,7 @@
    "unproved_reason": "대법원은 물리적 형질변경이 없었다는 이유만으로 대상이 아니라고 본 원심을 파기하면서, 건축 전에 신청만으로 지목변경이 가능했던 경우라면 건축으로 인한 지목변경이 아니므로 이 점을 심리하라고 했다. 건축으로 지목이 바뀌었는지(categoryChanged)가 정해지지 않았다.",
    "partial": {
     "goal": "w.categoryChanged = some true → KindMet w",
-    "proof": "intro hc\nsimp [KindMet, hf.f1, hf.f2, hf.f3, hc]"
+    "proof": "intro hc\nrcases hf.f6 with h | h <;> simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hc, h]"
    },
    "note": "부분 증명은 대지조성 공사가 없었어도 건축으로 지목이 바뀌었다면 종류 요건을 갖춘다는 조건부 명제다.",
    "same_case_doctrine": []

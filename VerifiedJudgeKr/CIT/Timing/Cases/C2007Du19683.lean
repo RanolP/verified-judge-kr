@@ -25,20 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: markdownIgnored
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "피고가 이를 거부한 사실" -/
   f1 : w.disp = true
   /-- [s9] 원문: "당시 개정된 기업회계기준 제66조 및 제67조가 규정하는 유효이자율법에 따라 서울은행에 대한 정리채무의 장부가액 40,665,940,815원에 관하여 연 14%의 할인율을 적용한 현재가치평가액 24,001,714,611원과 위 장부가액과의 차액 16,664,226,204원을 현재가치할인차금으로 계상" -/
   f2 : w.markdown = some .gaapPresentValue
-  /-- [s10] 원문: "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액" -/
-  f3 : w.markdownGap = true
   /-- [s9] 원문: "원고는 2001. 1. 9.경 서울은행과 합의하여 2001. 1. 11. 이후의 잔여 정리채무 합계액 45,192,536,037원에 관하여 연 11.75%의 할인율을 적용한 현재가치 평가액 28,244,555,283원을 2001. 7. 28.까지 상환함으로써 그 채무를 모두 정산" -/
   f4 : ∃ d, w.repaidOn = some d ∧ 20010109 ≤ d ∧ d ≤ 20010728
 
-theorem holding (w : World) (hf : Findings w) : UpheldX w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액" -/
+  a1 : w.markdownGap = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UpheldX w := by
   obtain ⟨d, hd, h1, _⟩ := hf.f4
-  exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 hf.f3 hd (Nat.le_trans (by decide) h1))⟩
+  exact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 ha.a1 hd (Nat.le_trans (by decide) h1))⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,8 +53,8 @@ def model : World :=
     markdownGap := true
     repaidOn := some 20010728 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

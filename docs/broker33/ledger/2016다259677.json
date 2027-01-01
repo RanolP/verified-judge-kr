@@ -131,7 +131,10 @@
     "self_deal_regulatory"
    ],
    "goal": "DealSurvives w",
-   "proof": "refine ⟨?_, .selfDeal, hf.f1, rfl⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩"
+   "proof": "refine ⟨?_, .selfDeal, hf.f1, rfl⟩\nsimp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

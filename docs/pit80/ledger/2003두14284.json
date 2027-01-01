@@ -121,7 +121,10 @@
    "model": "revenueFromAccounts := true\nnoOtherIncomeSource := true",
    "same_case_doctrine": [
     "account_audit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003두14284-3",
@@ -164,7 +167,10 @@
    ],
    "goal": "RateBeyondText w",
    "note": "표에 적힌 말의 목록에 지관이 없다는 것만으로 끌어냈다. \"지관은 점술업 율의 대상이 아니다\"라는 판단은 전제로 받지 않았다. 문언 그대로 해석한다는 법리(s11)는 이 판결이 말한 것이다.",
-   "proof": "refine ⟨hf.f1, by simp [hf.f2], .geomancy, hf.f3, by simp [hf.f2]⟩"
+   "proof": "refine ⟨hf.f1, by simp [hf.f2], .geomancy, hf.f3, by simp [hf.f2]⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

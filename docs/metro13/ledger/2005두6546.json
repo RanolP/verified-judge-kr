@@ -242,27 +242,23 @@
      "prop": "w.propPlace = some .seoul"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "서울지점이 사업자등록을 마쳤다고 볼 증거가 없다는 이유로 서울지점이 ‘지점의 설치 이후의 부동산등기’에 있어서의 지점에 해당하지 아니하고",
-     "prop": "¬ BranchOk w",
-     "note": "법원은 사업자등록을 마쳤다고 볼 증거가 없다는 사실에서 지점이 아니라고 판단했다. 규칙의 BranchOk는 등록이 없어도 되는 예외(regExcused: 비과세·과세면제대상 사업장)를 두는데, 그 예외가 아니라는 구절은 판결문에 없다. 그래서 f5만으로는 끌어내지 못하고 \"지점에 해당하지 아니한다\"는 중간 판단을 전제로 받았다."
-    }
-   ],
-   "goal": "¬ Heavy w",
+   "assessments": [],
+   "goal": "¬ w.regExcused → ¬ Heavy w",
    "doctrines_used": [
     "branch_registered"
    ],
    "status": "proved",
-   "note": "결론(등기가 중과대상이 아니다)이 아니라 그 앞 단계 판단(지점이 아니다)을 판단 전제로 받았다. 인정사실 f5(사업자등록 증거 없음)는 그 판단의 이유이지만 증명에는 쓰이지 않는다. 검토자가 a1이 결론에 너무 가깝다고 보면 미증명(no_facts: 비과세·과세면제대상 사업장이 아니라는 구절 없음)으로 바꿀 수 있다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, hb, _⟩\nexact ha.a1 hb",
+   "note": "사업자등록을 마쳤다고 볼 증거가 없다는 사실에서 지점이 아니라는 결론을 끌어낸다. 사업자등록이 없어도 되는 사업장(비과세·과세면제대상)이면 결론이 달라지므로 그 예외를 가정으로 드러냈다.",
+   "proof": "intro hx\napply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, ⟨_, hb⟩, _⟩\nrcases hb with h | h | h\n· rw [hf.f5] at h\n  cases h\n· exact hx h\n· exact absurd (h.2 _ hf.f6) (by decide)",
    "model": "lawBefore := some 6842\neventKind := .branch\nbranchRegistered := some false\neventDate := some 19990105\npropPlace := some .seoul",
-   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨fun h => h.1⟩⟩",
+   "consistent_proof": "constructor <;> simp [model, World.base]",
    "same_case_doctrine": [
     "branch_registered"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원은 사업자등록이 없다는 이유 하나로 지점이 아니라고 했다(s14). 비과세·과세면제대상 사업장이라는 예외 사정은 주장도 판단도 없다(s11, s14)."
+   }
   },
   {
    "id": "2005두6546-2",
@@ -302,9 +298,9 @@
     {
      "name": "f5",
      "src": "s16",
-     "quote": "원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다",
+     "quote": "원고가 1999. 1. 5. 서울지점을 설치한 이후에도 2003. 3. 7.까지 본점 소재지였던 부천시 오정구 원종동 372 3층 2호를 임차하고",
      "prop": "w.moved = some false",
-     "note": "moved = some false는 \"법원이 옮겼다고 인정하지 않았다\"는 뜻이다. 2003. 3. 7.까지 부천 본점 사무실을 임차하고 그곳을 사업장으로 세금을 낸 사실이 인정되었다."
+     "note": "1999. 1. 5.에 본점 소재지는 부천시였고 2003. 3. 7.까지 그대로였다. \"전입되었다고 단정하기에 부족하다\"는 판단 구절에서 옮기지 않았다."
     }
    ],
    "assessments": [
@@ -313,16 +309,20 @@
      "src": "s16",
      "quote": "업무의 상당 부분이 서울지점에서 수행되었을 것으로 보인다는 사정만으로는 원고의 본점이 1999. 1. 5. 서울지점 소재지로 전입되었다고 단정하기에 부족하다",
      "prop": "¬ w.deFactoMove",
-     "note": "등기부상 본점은 부천에 남아 있었고 피고는 실질적 전입을 주장했다. 법원은 그 실질적 전입을 인정하지 않았다."
+     "note": "피고는 실질적 전입을 주장했고 법원은 이를 인정하지 않았다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ Heavy w",
    "doctrines_used": [],
-   "status": "proved",
-   "note": "전입 사실 자체가 인정되지 않은 쟁점이다. f5와 a1은 같은 구절에서 나왔다: 전입을 사실로 인정하지 않았다는 것(moved)과 실질적 전입이라는 평가를 받아들이지 않았다는 것(deFactoMove).",
-   "proof": "apply not_heavy_of_not_trigger w hf.f2\nsimp only [TriggerMet, hf.f4]\nintro ⟨_, hm⟩\nrcases hm with hm | hm\n· rw [hf.f5] at hm\n  cases hm\n· exact ha.a1 hm",
+   "status": "unproved",
+   "note": "피고는 1999. 1. 5.에 본점이 서울지점 자리로 실질적으로 옮겨 왔다고 보았다. 종전 본점 사무실을 2003. 3. 7.까지 임차하고 그곳을 사업장으로 세금을 냈다는 인정사실이 있으나 법원은 여러 사정을 함께 보고 전입을 인정하지 않았다.",
    "model": "lawBefore := some 6842\neventKind := .relocation\nmoved := some false",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점(본점이 실질적으로 서울로 옮겨 왔는가)에 대한 판단을 그대로 전제로 받아야만 전입에 따른 중과가 아니라는 결론이 나온다. 종전 본점 사무실을 계속 임차해 사업장으로 썼다는 사실(s16)만으로 전입이 아니라고 하는 법리는 없다. 2006두2503은 종전 본점에 총무부와 직원 21명이 남아 있어도 실질적 전입이라고 했고, 98두11786의 폐쇄 요건은 지점 설치가 형식일 뿐인 본점 이전에 관한 것이다."
   },
   {
    "id": "2005두6546-3",
@@ -393,7 +393,7 @@
      "name": "a1",
      "src": "s24",
      "quote": "이 사건 건물 및 대지의 등기와 원고의 본점 전입 사이에 관련성이 있다고 볼 수는 없다",
-     "prop": "¬ w.related"
+     "prop": "¬ Related w"
     },
     {
      "name": "a2",
@@ -410,7 +410,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "법원은 전입 이전 취득분에 \"전입과 관련하여 취득\" 요건(related)이 빠진다고 판단했다. 그런데 판결문에 부동산등기일과 본점 전입일이 없고 시행령에 개정 표기도 없어, 규칙에서 이 사건에 적용되는 시행령 버전(대통령령 제11399호 이후·제21498호 전)을 고를 수 없다. 그래서 관련성 대신 용도(officeUse, ownUse)를 요건으로 하는 다른 버전의 범위와 1977. 9. 19.까지의 \"이후 등기\" 범위를 배제하지 못한다.",
    "partial": {
-    "goal": "¬ Within5y w ∧ ¬ (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ w.related)",
+    "goal": "¬ Within5y w ∧ ¬ (OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 ∧ Related w)",
     "proof": "refine ⟨?_, fun h => ha.a1 h.2.2.2⟩\nintro ⟨e, a, he, hq, h1, _⟩\nobtain ⟨e2, a2, he2, hq2, h2⟩ := ha.a2\nrw [he] at he2\nrw [hq] at hq2\ncases he2\ncases hq2\nexact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h2 h1)"
    },
    "model": "lawBefore := some 6842\neventKind := .relocation\nmoved := some true\neventPlace := some .seoul\npropPlace := some .seoul\neventDate := some 20030101\nacqDate := some 20000101",

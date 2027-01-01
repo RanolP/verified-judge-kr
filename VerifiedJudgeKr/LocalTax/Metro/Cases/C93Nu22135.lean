@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s16] 원문: "이 사건 부동산등기 모두가 등록세중과세율의 적용대상이 아니라고 본 판단결과는 옳으므로"
+
+이 판결이 스스로 세운 법리로 증명함: grace_from_branch
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법 (1993.12.27. 법률 제4611호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 4611
@@ -41,18 +43,26 @@ structure Findings (w : World) : Prop where
   f7 : w.eventDate = some 19911201
   /-- [s13] 원문: "1991. 12. 1자로 수원세무서장에게 법인 사업자등록을 함으로써 지점을 설치하고" -/
   f8 : w.branchRegistered = some true
-  /-- [s13] 원문: "이 사건 백화점 건물을 신축하여 1991. 11. 18. 소유권보존등기를 마치고" -/
-  f9 : w.regDate = some 19911118
+  /-- [s15] 원문: "원고는 이 사건 토지와 건물에 대한 부동산등기 이후 대규모소매업 경영을 목적으로 지점을 설치하고" -/
+  f9 : ∃ t, w.regDate = some t ∧ t < 19911201
+  /-- [s13] 원문: "같은 해 6. 24. 원고 명의로 대규모소매점개설허가를 받아 독자적으로 이 사건 백화점 전부를 경영하기에 이르렀다" -/
+  f10 : w.industry = some .retailLicensed
+  /-- [s13] 원문: "같은 해 6. 24. 원고 명의로 대규모소매점개설허가를 받아 독자적으로 이 사건 백화점 전부를 경영하기에 이르렀다" -/
+  f11 : w.useMode = some .selfRun
+  /-- [s13] 원문: "같은 해 6. 24. 원고 명의로 대규모소매점개설허가를 받아 독자적으로 이 사건 백화점 전부를 경영하기에 이르렀다" -/
+  f12 : w.usedFrom = some 19920624
+  /-- [s13] 원문: "원고는 수도권을 비롯한 지방에 백화점을 개설, 운영하기로 하여" -/
+  f13 : w.housing = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "도·소매업진흥법의 규정에 의한 대규모소매점개설허가를 받아 이 사건 토지 및 건물을 당해 업종에 직접 사용한 경우에 해당한다" -/
-  a1 : w.exemptIndustry
-  /-- [s15] 원문: "이 사건 토지 및 건물을 당해 업종에 직접 사용한 경우에 해당한다" -/
-  a2 : w.directUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExemptUse w := by
-  exact ⟨ha.a1, ha.a2⟩
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  obtain ⟨t, ht, hlt⟩ := hf.f9
+  have hx : taxDate w = some t := by simp [taxDate, hf.f5, ht]
+  refine Or.inr ⟨hf.f4, Or.inl ⟨⟨?_, by simp [hf.f11]⟩, Or.inr (Or.inl ⟨19911201, 19920624, ⟨t, hx, Or.inl ⟨⟨hf.f4, hf.f5⟩, hf.f6, hf.f7, hlt⟩⟩, hf.f12, by decide⟩), ?_⟩⟩
+  · simp only [ExemptIndustry, hf.f10]
+    exact ⟨Or.inr ⟨14041, hf.f2, by decide⟩, Or.inl (by simp [decreeLacks, hf.f2])⟩
+  · rintro ⟨_, _, _, h, _⟩
+    rw [hf.f13] at h
+    cases h
 
 #assert_no_extra_axioms holding
 
@@ -65,11 +75,12 @@ def model : World :=
     eventDate := some 19911201
     branchRegistered := some true
     regDate := some 19911118
-    exemptIndustry := True
-    directUse := True }
+    industry := some .retailLicensed
+    useMode := some .selfRun
+    usedFrom := some 19920624 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -240,8 +240,9 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "원고 본점으로부터의 차입금",
-     "prop": "w.foreignControllingLender = true"
+     "quote": "원고 지점은 2010 사업연도에 원고 본점으로부터의 차입금",
+     "prop": "w.lender = some .foreignHeadOffice",
+     "note": "원고는 싱가포르에 본점을 두고 국내에 지점을 두었다(s13)."
     },
     {
      "name": "f2",
@@ -275,10 +276,14 @@
    ],
    "status": "proved",
    "proof": "refine ⟨hf.f1, ⟨6, 2010, hf.f3, hf.f5, ?_⟩, hf.f4⟩\nsimp [thinCapMultiple, hf.f2]",
-   "model": "foreignControllingLender := true\nfinancialBusiness := true\nborrowedOverEquityTimes := some 6\ninterestPaidToLender := true\nincomeYear := some 2010",
+   "model": "lender := some .foreignHeadOffice\nfinancialBusiness := true\nborrowedOverEquityTimes := some 6\ninterestPaidToLender := true\nincomeYear := some 2010",
    "same_case_doctrine": [
     "thincap_paid"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s30이 판단한 것은 원천징수의무가 이미 성립했다는 것뿐이고, 처분의 적법 여부는 환송 뒤에 다시 판단하게 했다(s22, s34)."
+   }
   }
  ]
 }

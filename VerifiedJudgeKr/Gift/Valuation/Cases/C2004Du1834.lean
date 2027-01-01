@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s17] 원문: "원심의 이러한 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 감정평가의 취사에 관한 채증법칙 위반이나 심리미진 등의 위법이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: retrospective
+이 판결이 스스로 세운 법리로 증명함: market_proved_in_suit, retrospective
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -44,17 +44,15 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "제1심 법원의 시가감정촉탁에 의하여 중앙감정평가법인(감정평가사 소외 2)이 증여일인 1998. 12. 30.을 기준으로 증여재산을 감정평가한 가격" -/
   f8 : ∃ e, e ∈ w.evidence ∧ e.kind = .appraisal ∧ e.own = true ∧ e.appraisers = 1 ∧ e.asOf = some 19981230
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "이들 감정평가들은 객관적이고 합리적으로 평가된 것으로 볼 수 없고" -/
-  a1 : ∀ e, e ∈ w.evidence → e.kind = .appraisal → e.appraisers = 2 → ¬ w.sound e
   /-- [s16] 원문: "적정한 비교표준지를 선정하고 당시의 부동산시세의 하락추세를 적절히 반영하고 있으며 비교표준지와의 품등비교 등도 적정한 것으로 보여" -/
-  a2 : ∀ e, e ∈ w.evidence → e.kind = .appraisal → e.appraisers = 1 → e.asOf = some 19981230 → w.sound e
+  a1 : ∀ e, e ∈ w.evidence → e.kind = .appraisal → e.appraisers = 1 → e.asOf = some 19981230 → w.sound e
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
   obtain ⟨e, he, hk, ho, hn, hd⟩ := hf.f8
   refine not_lawful_supp_of_market hf.f5 ?_ ?_
-  · exact not_hard_of_market he (.general e ho (ha.a2 e he hk hn hd) (Or.inl ⟨hk, by rw [hd, hf.f3]⟩))
+  · exact not_hard_of_market he (.general e ho (ha.a1 e he hk hn hd) (Or.inl ⟨hk, by rw [hd, hf.f3]⟩))
   · intro hdm
     have h := hdm.2
     rw [hf.f4] at h
@@ -75,12 +73,9 @@ def model : World :=
     sound := fun e => e.appraisers = 1 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩
-  · intro e _ _ h2 hs
-    have h1 : e.appraisers = 1 := hs
-    omega
-  · intro e _ _ h1 _
-    exact h1
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩
+  intro e _ _ h1 _
+  exact h1
 
 #assert_no_extra_axioms consistent
 

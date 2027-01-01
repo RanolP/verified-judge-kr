@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 처분(조사결정)은 위법하다
 [s18] 원문: "이 사건 2차 조사는 구 국세기본법 제81조의4 제2항에 따라 금지되는 재조사에 해당하므로"
 
-이 판결이 스스로 세운 법리로 증명함: conduct
+이 판결이 스스로 세운 법리로 증명함: conduct, reaudit_void
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "조사기간: 2009. 2. 2.~2009. 2. 13." -/
   f1 : ∃ d, w.auditStart = some d ∧ 20090202 ≤ d
@@ -45,16 +45,16 @@ structure Findings (w : World) : Prop where
   f9 : (Tax.vat, 20051) ∈ w.laterScope
   /-- [판결문 전체] 해당 표기가 없다. -/
   f10 : w.reauditRaised = none
+  /-- [s9] 원문: "컴퓨터 하드디스크를 임의로 제출받고 노트와 메모를 점검하여 차명계좌로 의심되는 계좌에 관한 정보 등을 얻거나 2008. 12. 26. 원고로부터 일별판매전표 및 지로판매에 의한 2005년 제1기부터 2008년 제1기까지의 매출금액에 관한 확인서를 작성 받는 등의 현장조사" -/
+  f4 : w.priorInspected = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "9일간에 걸쳐 2005년 제1기부터 2008년 제1기까지의 매출사실에 대하여 포괄적으로 질문조사권을 행사하고" -/
-  a1 : w.priorSubstantialDuration
   /-- [s17] 원문: "실질적으로 원고의 총 매출누락 금액을 확인하기 위하여" -/
-  a2 : w.priorAimedAtAssessment
+  a1 : w.priorAimedAtAssessment
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ReauditDefect w := by
-  refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inl ha.a1, ha.a2⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩
+  refine ⟨⟨?_, ⟨hf.f2, Or.inr ⟨hf.f3, Or.inr hf.f4, ha.a1⟩⟩, ?_, ?_⟩, Or.inl hf.f5, hf.f6⟩
   · obtain ⟨d, hd, h⟩ := hf.f1
     exact ⟨d, hd, Nat.le_trans (by decide) h⟩
   · exact Or.inl ⟨20051, by rw [hf.f7]; exact hf.f8, by rw [hf.f7]; exact hf.f9⟩
@@ -75,11 +75,11 @@ def model : World :=
     basedOnAudit := true
     priorScope := [(.vat, 20051)]
     laterScope := [(.vat, 20051)]
-    priorSubstantialDuration := True
+    priorInspected := true
     priorAimedAtAssessment := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

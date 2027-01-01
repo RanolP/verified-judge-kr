@@ -89,11 +89,12 @@ namespace I5
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "어음(이하 ‘이 사건 어음’이라 한다)상의 채권들은 모두 부도발생일부터 6월 이상 경과한" -/
   f1 : w.billDishonoredSixMonths = true
-  /-- [s19] 원문: "광고대금 명목으로 1998 사업연도에 어음 액면금 합계" -/
+  /-- [s19] 원문: "광고대행사인 소외 주식회사 등으로부터 광고대금 명목으로 1998 사업연도에 어음 액면금 합계" -/
   f2 : w.advanceOutstanding = false
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .dishonoredBill (fun h => Bool.false_ne_true (hf.f2.symm.trans h.1)) hf.f1
+theorem holding (w : World) (hf : Findings w) : w.debtorMortgaged ≠ some true → Deductible w := by
+  intro hm
+  exact .dishonoredBill (fun h => Bool.false_ne_true (hf.f2.symm.trans h.1)) hf.f1 hm
 
 #assert_no_extra_axioms holding
 

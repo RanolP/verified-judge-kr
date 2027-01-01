@@ -203,12 +203,15 @@
    ],
    "status": "proved",
    "model": "rival := .auctionBuyer\ncancelledOn := some 20060201\nrestoredOn := some 20060301\nrestoredOnObjection := true\nrivalInterests := [20060101]",
-   "note": "[약한 목표] 대항력이 유지된다는 점(직권말소 뒤 재등록의 소급효, 매수인이 그 사이에 이해관계를 맺은 제3자가 아님)만 말한다. 말소 전의 대항요건을 말하는 구절은 판결문에 없다. 근거 법리는 2002다20957, 2003다25461에 있다. 모델의 날짜는 임의의 값이다.",
+   "note": "[약한 목표] 대항력이 유지된다는 점(직권말소 뒤 재등록의 소급효, 매수인이 그 사이에 이해관계를 맺은 제3자가 아님)만 말한다. 말소 전의 대항요건을 말하는 구절은 판결문에 없다. 근거 법리는 2002다20957, 2003다25461에 있다. 모델의 날짜는 임의의 값이다. [강도 검토 2027-01] goal_matches를 지웠다. 결론은 대항력이 계속 유지되었다는 것인데 목표는 말소 전에 대항요건이 있었다는 것을 말하지 않고(구절도 없다), 상고심이 먼저 판단한 점(동장의 직권 재등록이 유효한지, s15~s17)은 전제에 들어 있을 뿐 증명되지 않는다.",
    "same_case_doctrine": [
     "cancel_restored"
    ],
    "goal": "CancelCured w",
-   "proof": "obtain ⟨c, r, i, hc, hr, hl, hlt⟩ := hf.f2\nrefine ⟨c, r, hc, hr, hf.f3, ?_, ?_⟩\n· rw [hl]; simp\n· intro k hk\n  rw [hl] at hk\n  simp at hk\n  subst hk\n  exact Or.inl hlt"
+   "proof": "obtain ⟨c, r, i, hc, hr, hl, hlt⟩ := hf.f2\nrefine ⟨c, r, hc, hr, hf.f3, ?_, ?_⟩\n· rw [hl]; simp\n· intro k hk\n  rw [hl] at hk\n  simp at hk\n  subst hk\n  exact Or.inl hlt",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

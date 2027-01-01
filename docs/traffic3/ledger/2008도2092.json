@@ -97,8 +97,8 @@
      "name": "f1",
      "src": "s8",
      "quote": "위 가해차량은 이른바 ‘대포차’로서 무보험 차량이긴 하지만, 피고인이 별도의 차량을 피보험차량으로 하여 자동차보험에 들면서 피보험자인 피고인이 운전한 다른 자동차를 위 자동차보험 보통약관의 ‘대인배상Ⅱ’, ‘대물배상’, ‘자기신체사고’, ‘자동차상해’ 규정 관련 피보험자동차로 간주하여 보통약관에서 정하는 바에 따라 보상하여 주기로 하는 ‘다른 자동차 운전담보 특별약관’에 가입한 사실",
-     "prop": "w.policies = [({ kind := .otherCarRider } : Policy)]",
-     "note": "원심 인정사실이고 대법원이 s9에서 '원심의 인정사실에 의하더라도'라며 그대로 전제했다. 사고 차는 무보험이고 운전자가 든 것은 이 특별약관 하나라고 적혀 있다. 약관상 보상한도는 적혀 있지 않다(limit = none)."
+     "prop": "∀ p, p ∈ w.policies → p.kind = .otherCarRider",
+     "note": "원심 인정사실이고 대법원이 s9에서 '원심의 인정사실에 의하더라도'라며 그대로 전제했다. 사고 차는 무보험이고 운전자가 든 것은 이 특별약관이다."
     },
     {
      "name": "f2",
@@ -123,27 +123,31 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.raised = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s9",
-     "quote": "이러한 형태의 보험은 피보험자의 교통사고로 인한 손해배상금의 전액보상을 요건으로 하는 특례법 제4조 제1항에서 의미하는 보험 등에 해당한다고 볼 수 없다",
-     "prop": "¬ w.art4Policy ({ kind := .otherCarRider } : Policy)"
+     "quote": "위 특별약관에서 보장하는 대인배상Ⅱ의 경우 대인배상Ⅰ로 지급되는 금액 또는 피보험차가 대인배상Ⅰ에 가입되어 있지 아니한 때에는 대인배상Ⅰ로 지급될 수 있는 금액을 공제한 금액만을 보험금으로 지급하도록 되어 있음을 알 수 있으므로",
+     "prop": "∀ p, p ∈ w.policies → p.kind = .otherCarRider → p.excludesPart = true",
+     "note": "대법원이 기록(약관)에서 직접 확인한 약관 내용이다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Insured w",
    "doctrines_used": [
-    "policy_by_driver"
+    "policy_full"
    ],
    "status": "proved",
-   "proof": "intro ⟨p, hp, _, hok⟩\nsimp [hf.f1] at hp\nsubst hp\nexact ha.a1 hok",
-   "model": "policies := [{ kind := .otherCarRider }]",
-   "note": "법원이 판단한 요건은 보험 가입 하나다(약한 목표). 처벌불원 의사에 관한 구절이 없어 Prosecutable까지는 끌어낼 수 없다. 대인배상Ⅰ 해당 금액을 공제하고 지급한다는 약관 내용(s9)은 Policy.limit(보상한도)으로 옮기지 않고 법원의 판단(art4Policy 부정)으로 받았다.",
+   "proof": "intro ⟨p, hp, _, hx, _⟩\nhave h := hf.f6 p hp (hf.f1 p hp)\nsimp [hx] at h",
+   "model": "policies := [{ kind := .otherCarRider, excludesPart := true }]",
+   "note": "법원이 판단한 요건은 보험 가입 하나다. 처벌불원 의사에 관한 구절이 없어 Prosecutable까지는 끌어낼 수 없다. 2027-01: 법원의 판단(제4조의 보험이 아니다)을 전제로 받지 않고, 대인배상Ⅰ 해당 금액을 빼고 지급한다는 약관 내용(s9)과 제4조 제2항의 전액보상 요건에서 끌어냈다.",
    "same_case_doctrine": [
-    "policy_by_driver"
-   ]
+    "policy_full"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9·s10이 판단한 것은 특별약관이 제4조의 보험인지뿐이고, 나머지는 환송했다."
+   }
   }
  ]
 }

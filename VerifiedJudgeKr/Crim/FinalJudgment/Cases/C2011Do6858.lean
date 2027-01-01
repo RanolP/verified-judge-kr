@@ -33,11 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.noticeIssued = some true
   /-- [s27] 원문: "피고인은 2010. 2. 5. 범칙금을 납부한 사실을 알 수 있다" -/
   f3 : w.noticePaid = some true
-  /-- [s29] 원문: "이 사건 공무집행방해죄의 범죄행위 사실은 위 통고처분 후에 행한 공무집행방해행위라고 할 것인바" -/
+  /-- [s23] 원문: "범칙금 납부통고서를 발부한 다음 집으로 돌아가도록 조치한 사실, 이후 피고인은 경위" -/
   f4 : w.act = some (.stated false)
 
 theorem holding (w : World) (hf : Findings w) : ¬ FinalBar w := by
-  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, hf.f4])
+  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, hf.f4]) (by simp [hf.f1])
 
 #assert_no_extra_axioms holding
 

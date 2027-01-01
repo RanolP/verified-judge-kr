@@ -63,7 +63,7 @@ def model : World :=
     paidWithin14 := some false }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Employer, OutwardOwner, BusinessManager, ActualManager]
 
 #assert_no_extra_axioms consistent
 
@@ -77,7 +77,7 @@ namespace I2
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s18] 원문: "피고인에게 이 부분 임금과 수당 미지급으로 인한 근로기준법 위반죄의 고의가 있었다고 단정하기 어렵다"
 
-이 판결이 스스로 세운 법리로 증명함: dispute_ground
+이 판결이 스스로 세운 법리로 증명함: dispute_ground, prescribed_claim
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -91,12 +91,12 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "위 임금 부분과 연차유급휴가 미사용 수당 부분의 지급의무 존부에 관하여 다툴 만한 근거가 있어" -/
-  a1 : w.disputable
+  /-- [s17] 원문: "근로기준법 제49조가 정한 3년의 소멸시효 기간이 이미 경과한 것으로 보인다" -/
+  a1 : w.prescriptionRun
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
   have _ := hf.f1
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inr (Or.inr (Or.inl ha.a1)))
 
 #assert_no_extra_axioms holding
 
@@ -105,7 +105,7 @@ def model : World :=
   { World.base with
     endKind := some .retire
     endDate := some 20180627
-    disputable := True }
+    prescriptionRun := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

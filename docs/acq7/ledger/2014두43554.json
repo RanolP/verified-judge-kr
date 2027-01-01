@@ -118,20 +118,29 @@
     {
      "name": "f2",
      "src": "s14",
-     "quote": "주택분양신탁계약을 원인으로 이 사건 각 토지를 취득한",
-     "prop": "w.registeredEarlier"
+     "quote": "원고인 주택도시보증공사가 주택분양신탁계약을 원인으로 이 사건 각 토지를 취득한",
+     "prop": "w.trustTransferred = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "수분양자들에게 분양대금을 환급해 줌으로써 이 사건 각 토지를 실질적으로 새로이 취득하였다고 보아 취득세 등을 부과한",
+     "prop": "w.guaranteeRefund = some true"
     }
    ],
    "assessments": [],
    "goal": "¬ Liable w",
    "doctrines_used": [
-    "later_registration"
+    "trust_refund"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
-   "model": "subject := .property\nregisteredEarlier := True",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nexact h.1 (Or.inr (Or.inr ⟨hf.f2, hf.f3⟩))",
+   "model": "subject := .property\ntrustTransferred := some true\nguaranteeRefund := some true",
    "same_case_doctrine": [
-    "later_registration"
-   ]
+    "trust_refund"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

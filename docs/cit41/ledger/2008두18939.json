@@ -217,7 +217,9 @@
      "name": "a1",
      "src": "s25",
      "quote": "휴게소 등과 대가관계가 있는 부분",
-     "prop": "w.transferIsRent"
+     "prop": "w.transferIsRent",
+     "disputed": false,
+     "note": "원고가 처음에 다투었으나 원심이 대가관계를 인정했고, 상고한 피고는 그것을 다투지 않는다(s2, s23)."
     }
    ],
    "conclusion": {
@@ -228,8 +230,16 @@
    "goal": "OfficeWrong w",
    "proof": "exact ⟨fun _ => ha.a1, .constructionCost, .expiryValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
    "model": "method := .deferredRent\nofficeBasis := some .constructionCost\ntransferIsRent := True",
-   "note": "법인세 부분만. 부가가치세 과세표준은 목표에 없다. 무상이전이 임대의 대가라는 것은 전제 a1이다(이 법원의 부가가치세 부분 판단 문장 s25).",
-   "same_case_doctrine": []
+   "note": "법인세 부분만. 부가가치세 과세표준은 다른 쟁점이다. 무상이전이 임대의 대가라는 것은 전제 a1이다(이 법원의 부가가치세 부분 판단 문장 s25).",
+   "same_case_doctrine": [
+    "deferred_rent_value"
+   ],
+   "doctrines_used": [
+    "deferred_rent_value"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

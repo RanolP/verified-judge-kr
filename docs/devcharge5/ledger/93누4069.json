@@ -104,13 +104,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s9",
-     "quote": "이 사건 준공인가일을 개발사업 완료시점으로 보고",
-     "prop": "w.assumedEnd = some .approval",
-     "note": "피고는 이 감정평가액의 평균을 완료시점의 가액으로 삼았다(s9)."
-    },
-    {
      "name": "f2",
      "src": "s12",
      "quote": "이 사건 개발사업의 준공인가 당시 아직 분양되지 아니한 상가",
@@ -124,10 +117,13 @@
    ],
    "status": "proved",
    "proof": "exact not_early_sale w hf.f2",
-   "model": "assumedEnd := some .approval\nsaleEarlier := some false",
+   "model": "saleEarlier := some false",
    "same_case_doctrine": [
     "sale_before_approval"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

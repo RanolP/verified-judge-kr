@@ -113,16 +113,38 @@
      "src": "s9",
      "quote": "노동조합에 가입한 근로자의 수가 노동조합에 가입할 수 있는 총 근로자의 반수에 이르지 못하였던",
      "prop": "w.halfFound = some false"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "노동조합원이 아닌 원고들에게",
+     "prop": "w.joined = some false"
     }
    ],
    "assessments": [],
-   "goal": "NotExtended w",
-   "doctrines_used": [],
+   "goal": "NotBound w",
+   "doctrines_used": [
+    "covered_scope"
+   ],
    "status": "proved",
-   "proof": "exact Or.inl (Or.inl hf.f1)",
-   "model": "halfFound := some false",
+   "proof": "exact Or.inr ⟨hf.f2, Or.inl hf.f1⟩",
+   "model": "halfFound := some false\njoined := some false",
    "note": "반수 미달은 원심도 같은 사실을 인정했고(s7) 다툰 점은 그런데도 효력이 미치는지였다. 인원수는 판결문에 없다. 분모는 \"노동조합에 가입할 수 있는 총 근로자\"이며, 대법원은 이를 그대로 제35조의 반수 요건 판단에 썼다. 상고는 취업규칙 변경을 이유로 기각되었으나 단체협약 확장 적용은 부정했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "covered_scope"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제35조",
+      "quote": "상시 사용되는 동종의 근로자 반수이상이 하나의 단체협약의 적용을 받게 된 때에는 당해 사업 또는 사업장에 사용되는 다른 동종의 근로자에 대하여도 당해 단체협약이 적용된다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "5310"
+     }
+    ]
+   }
   }
  ]
 }

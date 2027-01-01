@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "주택건설사업은 중과세적용제외 업종으로 열거되어 있지 않을 뿐 아니라" -/
-  a1 : ¬ w.exemptIndustry
+  a1 : ¬ ExemptIndustry w
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

@@ -89,7 +89,7 @@
    "old_note": "대법원은 제41조의3 제1항이 법인 설립 전(설립 단계) 발기인의 주식 인수 등 그 규정이 정하지 않은 유형의 주식 취득에 대해서는 상장이익이 있더라도 과세하지 않도록 한계를 설정한 것이라고 보아, 원고가 최대주주로 예정된 소외인으로부터 증여받은 돈으로 발기인으로서 취득한 최초 발행주식에는 제41조의3을 적용하거나 유추적용할 수 없다는 원심을 지지하고 상고",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "listing_origin"
+    "listing_incorporation"
    ],
    "conclusion": {
     "src": "s11",
@@ -114,8 +114,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.listingOrigin hf.f1).1 hf.f2",
    "model": "basis := some .listing\nshareOrigin := some .atIncorporation",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "listing_origin"
+    "listing_incorporation"
    ]
   }
  ]

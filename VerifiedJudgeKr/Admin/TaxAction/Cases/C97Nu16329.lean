@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 행위(부분)는 항고소송의 대상이 된다
 [s14] 원문: "제3차 처분만이 이 사건 소송의 대상이 됨을 전제로, 피고의 본안전 항변을 배척한 것은 수긍이 가고"
 
-이 판결이 스스로 세운 법리로 증명함: absorb, addition_slip, contest_first, unnotified
+이 판결이 스스로 세운 법리로 증명함: absorb, addition_slip, contest_first, slip_meaning, unnotified
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 제2차 결정은 납세고지서에 의하여 통지된 바 없어" -/
   f3 : w.middleNoticed = some false
 
-theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ CanContestFirst w := by
-  exact ⟨.increase hf.f1 (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3), hf.f1, .additionOnSlip 17163480 hf.f2 (by decide) hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ Barred { w with act := some (.determination .first) } ∧ CanContestFirst w := by
+  exact ⟨.increase hf.f1 (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3), .absorbed rfl (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3),
+    hf.f1, .additionOnSlip 17163480 hf.f2 (by decide) hf.f3⟩
 
 #assert_no_extra_axioms holding
 

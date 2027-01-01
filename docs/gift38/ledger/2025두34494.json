@@ -187,20 +187,30 @@
      "src": "s14",
      "quote": "금전을 무상으로 제공받는 거래",
      "prop": "w.moneyLoanFree = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s25",
-     "quote": "이 사건 각 대여금 채권의 소멸시효는 각 채권이 성립한 때부터 5년의 상사시효가 경과한 시점인 2017년 전에 완성되었으므로",
-     "prop": "w.claimExtinct"
+     "name": "f3",
+     "src": "s10",
+     "quote": "2002. 6. 26.부터 2011. 9. 9.까지",
+     "prop": "w.lastLoanOn = some 20110909",
+     "note": "소외 2 회사에 빌려준 마지막 날이다. 소외 3 회사에는 2009. 6. 30.까지 빌려주어 더 이르다"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "귀속연도를 2017년부터 2020년까지로 하는 각 증여세",
+     "prop": "w.taxedFrom = some 20170101"
     }
    ],
+   "assessments": [],
    "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact h.loanClaim hf.f1 hf.f2 ha.a1",
-   "model": "basis := some .specificCorpDeemed\nmoneyLoanFree := true\nclaimExtinct := True",
+   "goal": "w.limitationTolled ∨ ¬ Lawful w",
+   "proof": "by_cases ht : w.limitationTolled\n· exact Or.inl ht\n· exact Or.inr fun h => h.loanClaim hf.f1 hf.f2 ⟨ht, _, _, hf.f3, hf.f4, by decide⟩",
+   "model": "basis := some .specificCorpDeemed\nmoneyLoanFree := true\nlastLoanOn := some 20110909\ntaxedFrom := some 20170101",
+   "note": "시효가 완성되었다는 다툰 판단을 받지 않고 마지막 대여일과 과세한 해에서 5년이 지났음을 셈했다. 시효의 중단·정지·이익 포기가 없었다는 사실은 판결문에 따로 없어(s25 \"판시와 같은 이유로\") 목표에 남겼다. 회사 사이의 대여여서 5년(상법)이라는 것은 원심도 전제한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "extinct_claim"
    ]

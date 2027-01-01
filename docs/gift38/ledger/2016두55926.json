@@ -154,7 +154,7 @@
    "old_note": "대법원은 제41조의3 제6항의 '신주'에는 최대주주 등으로부터 증여받거나 유상취득한 주식에 기초하지 않고 증여받은 재산과도 관계없이 인수·배정받은 신주가 포함되지 않으므로, 원고들이 최대주주와 특수관계에 있더라도 제3자 배정 유상증자에서 직접 인수대금을 부담하여 인수한 주식은 제41조의5 제1항·제3항의 적용요건을 충족하지 않는다는 원심을 지지하였다. 또 ",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "listing_origin"
+    "listing_unrelated_new"
    ],
    "conclusion": {
     "src": "s14",
@@ -179,8 +179,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.listingOrigin hf.f1).2 hf.f2",
    "model": "basis := some .listing\nshareOrigin := some .ownFundsDirect",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "listing_origin"
+    "listing_unrelated_new"
    ]
   }
  ]

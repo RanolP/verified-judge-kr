@@ -30,7 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 과세기준일인 2004. 6. 1." -/
   f2 : w.taxDate = 20040601
 
-theorem holding (w : World) (hf : Findings w) : ¬ AggBuilding w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherClass → GeneralAgg [.building] w := by
+  refine generalAgg_one ?_
   intro h
   exact h.2.1 ⟨3, hf.f1, by simp [ratioThreshold, hf.f2]⟩
 

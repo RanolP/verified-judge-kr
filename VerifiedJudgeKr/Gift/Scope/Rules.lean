@@ -58,16 +58,22 @@ structure World where
   deal : Deal
   recipient : Recipient
   -- 증여·귀속
-  illegalPoliticalMoney : Prop -- 정치자금법에 따르지 않은 정치자금을 기부받음
+  politicalMoney : Prop      -- 정치자금으로 기부받음(사실)
+  forNomination : Prop       -- 그 기부가 공직선거에서 특정인을 후보자로 추천하는 일과 관련됨(사실)
   graveBetrayal : Prop        -- 납세자의 심한 배신행위(신의칙 적용 요건, 판단)
-  contributionUnsettled : Prop -- 공동신축 건물의 건축비 실제 출자액이 확정되지 않음
+  costFromSales : Prop       -- 공유자들이 공동으로 건물을 지으면서 건축비를 그 건물의 분양대금으로 충당하기로 함(사실)
+  salesOngoing : Prop        -- 처분 당시까지 분양·임대가 끝나지 않고 이후에도 계속됨(사실)
+  contributionFixed : Prop   -- 그런데도 건축비의 실제 출자액이 확정되었다고 볼 특별한 사정(판단)
   freeTitle : Prop           -- 타인의 재산이 대가 없이 수증자 명의로 이전됨(증여 원인 등기·명의개서 등)
   othersMoneyDeposited : Prop -- 타인의 자금이 수증자 명의 예금계좌로 입금됨
-  spousePropertyMoved : Prop -- 배우자 일방의 특유재산(혼인 중 그 명의로 취득)이 상대방에게 대가 없이 이전됨
+  spouseNamedProperty : Prop -- 배우자 일방이 혼인 중 단독 명의로 취득한 재산임
+  movedToOtherSpouse : Prop  -- 그 재산이 대가 없이 다른 배우자 명의로 이전됨
   presumptionRebutted : Prop -- 증여 추정·특유재산 추정을 뒤집을 사정(판단)
   fromCoheirDivision : Prop  -- 상속재산 협의분할로 취득한 것임
-  parentIsCounterparty : Prop -- 친권자가 미성년 자녀의 지분을 자기 앞으로 옮기는 행위(자녀와 이해상반)
+  guardianOfMinor : Prop     -- 취득자가 재산 소유자인 미성년자의 친권자(법정대리인)임
+  wardPropertyToSelf : Prop  -- 그 친권자가 미성년자의 재산을 자기 명의로 옮김
   specialRepresentative : Prop -- 특별대리인이 선임됨
+  wardRatified : Prop        -- 그 행위를 본인이 추인했다는 등의 특별한 사정(판단)
   saleWithoutPermit : Prop   -- 실제는 토지거래허가를 받지 않은 매매이고 등기원인만 증여
   -- 반환·이중과세·귀속
   isMoney : Prop
@@ -96,7 +102,8 @@ structure World where
   relatedToMajor : Prop           -- 수증자가 발행법인 최대주주의 특수관계인
   isMajorShareholder : Prop       -- 수증자가 발행법인의 최대주주
   overAllotted : Prop             -- 소유주식수에 비례해 균등하게 배정받을 수 있는 수를 초과해 인수·취득
-  relatedToCounterparty : Prop    -- 과세하는 거래(취득·전환 등) 당시 거래 상대방과 특수관계
+  relatedToCounterparty : Prop    -- 과세하는 거래(취득·전환 등) 당시 거래 상대방과 특수관계(법원이 특수관계라고만 말한 때)
+  officerOfCounterparty : Prop    -- 과세하는 거래 당시 거래 상대방 법인의 임원(대표이사 등)임(사실)
   -- 특정법인·상장·대부·기타이익
   closed : Prop                   -- 휴업·폐업 중인 법인
   deficit : Option Won            -- 결손금
@@ -122,19 +129,29 @@ structure World where
 
 /-! ## 증여 -/
 
-/-- 타인의 재산을 대가 없이 취득함. 둘째 갈래는 [법리] 타인 자금의 예금 입금은 증여 추정(96누3272),
-셋째는 [법리] 부부 일방 특유재산의 이전(98두15177, 민법 §830①). -/
+/-- 타인의 재산을 대가 없이 취득함. 둘째 갈래는 [법리 deposit_presumption] 타인의 예금이 인출되어 납세자 명의로 예치되면
+증여로 추정하고, 다른 목적이라는 특별한 사정은 납세자가 입증한다(96누3272, 99두4082).
+셋째는 [법리 separate_property] 부부 일방이 혼인 중 단독 명의로 취득한 재산은 그의 특유재산으로 추정되고(민법 제830조 제1항),
+이를 다른 일방에게 대가 없이 넘기면 추정이 번복되지 않는 한 증여다(98두15177). -/
 def CivilGift (w : World) : Prop :=
   w.freeTitle ∨
   (w.othersMoneyDeposited ∧ ¬ w.presumptionRebutted) ∨
-  (w.spousePropertyMoved ∧ ¬ w.presumptionRebutted)
+  (w.spouseNamedProperty ∧ w.movedToOtherSpouse ∧ ¬ w.presumptionRebutted)
 
-/-- [법리] 증여가 무효이거나 애초에 증여가 아닌 취득. -/
+/-- [법리 void_gift] 증여를 원인으로 등기가 되었어도 그 증여가 부존재하거나 무효이면 증여세 과세대상이 아니다(2010두27189, 91누10404).
+무효이거나 증여가 아닌 경우:
+- [법리 self_dealing_parent] 친권자가 미성년 자녀의 재산을 자기에게 옮기는 행위는 민법 제921조의 이해상반행위라서 특별대리인
+  없이 하면 추인 등 특별한 사정이 없는 한 무효다(2010두27189, 92다54524, 63다547).
+- [법리 no_permit_void] 토지거래허가를 받지 않고 매매하면서 증여를 원인으로 등기하면 계약은 확정적으로 무효다(95누18383, 94다4806).
+  [법리 good_faith] 납세자가 스스로 이를 주장하는 것은 심한 배신행위에 기인한 때에만 신의칙으로 막힌다(95누18383, 2005두6300).
+- [법리 coheir_division] 상속재산 협의분할로 취득한 것(2000두9731).
+- [법리 unsettled_contribution] 공동으로 지은 건물의 소유관계는 건축비 출자비율에 따르므로(95누13197) 실제 출자액이 확정되지 않은 단계에서는
+  증여 여부도 단정할 수 없다. 건축비를 분양대금으로 충당하기로 했고 분양이 계속되고 있으면 특별한 사정이 없는 한 출자액은 확정되지 않았다(96누5032). -/
 def NoEffectiveGift (w : World) : Prop :=
-  (w.parentIsCounterparty ∧ ¬ w.specialRepresentative) ∨  -- 민법 §921 위반 무효(2010두27189)
-  (w.saleWithoutPermit ∧ ¬ w.graveBetrayal) ∨             -- 95누18383: 심한 배신행위면 신의칙으로 주장 불허
-  w.fromCoheirDivision ∨                                   -- 2000두9731
-  w.contributionUnsettled                                  -- 공동신축 건축비 출자액 미확정(96누5032)
+  (w.guardianOfMinor ∧ w.wardPropertyToSelf ∧ ¬ w.specialRepresentative ∧ ¬ w.wardRatified) ∨
+  (w.saleWithoutPermit ∧ ¬ w.graveBetrayal) ∨
+  w.fromCoheirDivision ∨
+  (w.costFromSales ∧ w.salesOngoing ∧ ¬ w.contributionFixed)
 
 /-- 2004.1.1.~2013.12.31. 법 §4⑦: 법인으로 보는 단체만 비영리법인으로 본다. 그 밖의 단체는 납세의무자가 아니다
 ([법리] 2012두14897). 2003년 이전 §4⑥은 법인격 없는 단체를 모두 비영리법인으로 보았고,
@@ -145,18 +162,23 @@ def NotTaxpayer (w : World) : Prop :=
 /-! ## 반환·이중과세 -/
 
 /-- 법 §31④⑤(구 상속세법 §29의2④⑤): 금전이 아닌 재산을 신고기한부터 3월(구법은 6월) 안에 돌려주면
-증여세를 물리지 않는다. 여기서는 필요조건만 적는다: 금전이 아니고, 증여자에게, 늦어도 1년 안에 반환. 1년이라는 위쪽 한계는 [법리](2001두10295)다. -/
+증여세를 물리지 않는다(제31조 제4항·제5항, 2016년부터 제4조 제4항). 여기서는 필요조건만 적는다: 금전이 아니고, 증여자에게,
+늦어도 1년 안에 반환. 1년이라는 위쪽 한계는 구 상속세법 제29조의2 제5항이다. [법리 return_after_year](2001두10295, 97누1884)
+[법리 money_return_political] 불법정치자금의 기부를 증여로 보아 과세하는 때에도 '금전 제외' 괄호가 적용된다(2013두7384). -/
 def ReturnReliefPossible (w : World) : Prop :=
   ¬ w.isMoney ∧ w.returnedToDonor ∧ ∃ d, w.returnedDate = some d ∧ d ≤ w.receivedDate + 10000
 
 /-- 법 §2②(§4의2②, 구법 §29의3③): 수증자에게 소득세·법인세가 부과되는 때에는 증여세를 물리지 않는다.
-[법리] 소득금액을 계산하면 과세할 소득이 없어 과세되지 않은 것은 부과도 비과세·감면도 아니다(2015두3096). -/
+[법리 income_tax_recipient_only] 증여재산에 대해 수증자에게 물리는 소득세를 말하고, 양도인 등 다른 사람에게 물리는 양도소득세는
+들지 않는다(98두11830, 2013두15224).
+[법리 no_income_no_bar] 소득금액을 계산하면 과세할 소득이 없어 과세되지 않은 것은 부과도 비과세·감면도 아니다(2015두3096). -/
 def IncomeTaxBar (w : World) : Prop := w.reliedTaxPayer = some .recipient ∧ ¬ w.noIncome
 
 /-! ## 개별 규정 -/
 
 /-- §40① 괄호의 "인수인으로부터 인수·취득". 인수인은 발행법인을 위해 제3자에게 청약을 권유해 취득시킬 목적(모집·사모·매출)으로
-취득한 자다(구 증권거래법 §2⑥⑦, 자본시장법 §9⑪⑫의 정의. 대법원이 일반 법리로 적은 것은 2018두33449). -/
+취득한 자다(구 증권거래법 §2⑥⑦, 자본시장법 §9⑪⑫의 정의). [법리 underwriter_meaning] 그런 목적으로 취득한 자를 "의미할 뿐"이다
+(2017두49560, 2018두33449). -/
 def AcquiredFromIssuer (w : World) : Prop :=
   w.directFromIssuer ∨ (w.viaIntermediary ∧ w.resellPurpose)
 
@@ -176,9 +198,19 @@ def LoanLargeEnough (w : World) : Prop :=
     (20160205 ≤ w.taxDate ∧ ∃ b, w.loanBenefit = some b ∧ 10000000 ≤ b) ∨
     ((w.taxDate < 20160205 ∨ w.loanBenefit = none) ∧ w.loanBenefitOverThreshold))
 
-/-- 법 §42③: 특수관계 없는 자 사이의 관행상 정당한 거래는 §42① 제외. -/
+/-- 이익을 얻은 자와 거래 상대방이 특수관계에 있다. 상대방 법인의 임원(대표이사)은 그 법인의 '사용인'이고 '사용인'은 특수관계인이다:
+상증세법 시행령 제31조의9 제3항, 제12조의2 제1항 제2호·제2항("사용인이란 임원, 상업사용인, 그 밖에 고용계약관계에 있는 자",
+대통령령 제23591호). 그 밖의 관계는 담지 않고 법원이 특수관계라고 말한 것을 받는다. -/
+def RelatedToCounterparty (w : World) : Prop := w.relatedToCounterparty ∨ w.officerOfCounterparty
+
+/-- 법 §42③(제42조 제3항): 특수관계인이 아닌 자 사이의 관행상 정당한 거래는 §42① 제외. [법리 relatedness_at_conversion]
+전환사채의 전환이익은 전환할 당시의 관계로 본다(2018두65538). -/
 def PracticeException (w : World) : Prop :=
-  ¬ w.relatedToCounterparty ∧ w.justifiedByPractice
+  ¬ RelatedToCounterparty w ∧ w.justifiedByPractice
+
+/-- 정치자금법에 따르지 않은 정치자금: 공직선거에서 특정인을 후보자로 추천하는 일과 관련하여 기부하거나 받을 수 없다
+(정치자금법 제32조 제1호). -/
+def IllegalPoliticalMoney (w : World) : Prop := w.politicalMoney ∧ w.forNomination
 
 /-- 법 §48① 단서: 출연 주식과 기보유분·다른 공익법인 출연분의 합계가 한도를 넘음.
 한도는 발행주식총수의 5%, 성실공익법인등은 10%다. -/
@@ -193,7 +225,9 @@ def SpecificCorpOk (w : World) : Prop :=
 /-! ## 개별 규정이 정한 과세 한계([법리]) -/
 
 /-- 개별 가액산정규정이 일정한 거래만 과세대상으로 정했으면 그 밖의 것은 포괄 정의(§2③)나
-§4①6호로 과세할 수 없다. -/
+§4①6호로 과세할 수 없다. 판례의 "별도의 규정이 있는 등의 특별한 사정"은 다른 `Ground`로 따로 묻는다.
+갈래 차례로 [법리 limit_loan](2014두37924, 2014두40722), [법리 limit_specific_corp](2013두13266, 2013두25177),
+[법리 limit_listing](2015두40941, 2015두41821), [법리 limit_cb_unrelated](2020두53224), [법리 limit_cb_source](2021두44951, 2022두62208). -/
 def OutsideIndividualLimit (w : World) : Prop :=
   (w.deal = .moneyLoan ∧ ¬ w.lenderRelated) ∨          -- §41의4 (2014두37924, 2014두40722)
   (w.deal = .assetToCompany ∧ ¬ SpecificCorpOk w) ∨      -- §41 (2013두13266 등)
@@ -203,6 +237,13 @@ def OutsideIndividualLimit (w : World) : Prop :=
 
 /-! ## 근거 규정별 요건 -/
 
+/-- 근거 규정별 과세요건. 조문 말고 기댄 법리:
+[법리 recon_requirement] §2④ 재구성은 거래형식이 처음부터 조세회피의 수단에 불과하고 실질이 직접 증여와 같이 평가될 때 한다(2015두46963, 2017두41313).
+[법리 unconstitutional_division] 구 상속세법 §29의2①1호의 재산분할 초과부분은 위헌이라 근거가 되지 못한다(96누4725).
+[법리 loan_not_service] 금전의 무상대여는 용역의 무상제공이 아니다(2014두37924, 2014두40722).
+[법리 limit_listing] 발기인으로 인수한 주식은 §41의3의 대상이 아니다(2015두41821).
+[법리 art42_independent] §42①3호는 §40①의 요건을 갖추지 못해도 그 요건만으로 적용한다(2018두65538, 2022두51567).
+불법정치자금은 기부받은 자가 증여받은 것으로 본다(구 조세특례제한법 제76조 제3항). -/
 def Holds (w : World) : Ground → Prop
   | .civil => CivilGift w
   | .comprehensive => w.freeBenefit ∧ ¬ OutsideIndividualLimit w
@@ -219,8 +260,8 @@ def Holds (w : World) : Ground → Prop
       w.isShareholder ∧ (w.isMajorShareholder ∨ w.relatedToMajor) ∧ w.overAllotted ∧
       AcquiredFromIssuer w ∧ CbBenefit w
   | .cbOutsider => ¬ w.isShareholder ∧ w.relatedToMajor ∧ AcquiredFromIssuer w ∧ CbBenefit w
-  | .cbFromRelated => w.relatedToCounterparty ∧ CbBenefit w
-  | .cbSimilar => w.relatedToCounterparty
+  | .cbFromRelated => RelatedToCounterparty w ∧ CbBenefit w
+  | .cbSimilar => RelatedToCounterparty w
   | .specificCorp =>   -- 법 §41은 법률 제13557호로 삭제. 부칙 §10: 2016. 1. 1. 전 거래만 종전 규정
       w.taxDate < 20160101 ∧ SpecificCorpOk w
   | .listing => w.sharesFromMajor ∧ ¬ w.founderSubscription
@@ -232,7 +273,7 @@ def Holds (w : World) : Ground → Prop
       w.taxDate < 20160101 ∧ w.capitalChange ∧ (∃ g, w.gain = some g ∧ 100000000 ≤ g) ∧ ¬ PracticeException w
   | .businessTransfer => w.ownershipRestructure ∧ ¬ PracticeException w
   | .publicCharity => OverCharityLimit w
-  | .politicalMoney => w.illegalPoliticalMoney   -- 기부받은 자가 증여받은 것으로 본다
+  | .politicalMoney => IllegalPoliticalMoney w   -- 기부받은 자가 증여받은 것으로 본다
 
 /-- 처분 근거 중 하나의 과세요건이 갖추어짐. -/
 def Charged (w : World) : Prop := ∃ g, g ∈ w.grounds ∧ Holds w g
@@ -242,10 +283,10 @@ def NotChargeable (w : World) : Prop :=
   NotTaxpayer w ∨ NoEffectiveGift w ∨ (w.grounds ≠ [] ∧ ∀ g, g ∈ w.grounds → ¬ Holds w g)
 
 def World.base : World :=
-  { illegalPoliticalMoney := False, graveBetrayal := False, contributionUnsettled := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
-    freeTitle := False, othersMoneyDeposited := False, spousePropertyMoved := False,
+  { politicalMoney := False, forNomination := False, graveBetrayal := False, costFromSales := False, salesOngoing := False, contributionFixed := False, taxDate := 0, grounds := [], deal := .other, recipient := .individual,
+    freeTitle := False, othersMoneyDeposited := False, spouseNamedProperty := False, movedToOtherSpouse := False,
     presumptionRebutted := False, fromCoheirDivision := False,
-    parentIsCounterparty := False, specialRepresentative := False, saleWithoutPermit := False,
+    guardianOfMinor := False, wardPropertyToSelf := False, wardRatified := False, specialRepresentative := False, saleWithoutPermit := False,
     isMoney := False, returnedToDonor := False, receivedDate := 0, returnedDate := none,
     reliedTaxPayer := none, price := none, marketValue := none, fromRelative := False,
     muchLower := False, multiStep := False, onlyTaxPurpose := False, sameAsDirectGift := False,
@@ -253,13 +294,17 @@ def World.base : World :=
     forfeitedNotReallocated := False, forfeiterHeldPct := 0, employeeOfThatCorp := False,
     subscribedShares := False, isShareholder := False, directFromIssuer := False,
     viaIntermediary := False, resellPurpose := False, relatedToMajor := False,
-    relatedToCounterparty := False, closed := False, deficit := none, freeBenefit := False, sharesFromMajor := False,
+    relatedToCounterparty := False, officerOfCounterparty := False, closed := False, deficit := none, freeBenefit := False, sharesFromMajor := False,
     founderSubscription := False, lenderRelated := False, loanBenefit := none, loanBenefitOverThreshold := False, serviceProvided := False,
     capitalChange := False, ownershipRestructure := False, gain := none,
     justifiedByPractice := False, contributedBp := 0, heldBeforeBp := 0, otherCharityBp := 0,
     sincereCharity := False }
 
 /-! ## 시험(2027-01) -/
+
+/-- 추인이 있으면 특별대리인이 없었어도 이 갈래로는 무효가 되지 않는다. -/
+example : ¬ NoEffectiveGift { World.base with guardianOfMinor := True, wardPropertyToSelf := True, wardRatified := True } := by
+  simp [NoEffectiveGift, World.base]
 
 /-- 소득이 없었다는 사실이 없으면, 수증자에게 소득세가 부과된 때의 이중과세 배제는 그대로다. -/
 example : IncomeTaxBar { World.base with reliedTaxPayer := some .recipient } := ⟨rfl, fun h => h⟩

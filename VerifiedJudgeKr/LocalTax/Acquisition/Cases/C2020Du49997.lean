@@ -25,17 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: building_owner
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "지상 공동주택" -/
+  /-- [s9] 원문: "신축 중이던 통영시 (주소 생략) 외 3필지 지상 공동주택" -/
   f1 : w.subject = .newBuilding
-  /-- [s10] 원문: "같은 날 원고에게 소유권이전등기 및 신탁등기를 마쳐주었다" -/
-  f2 : w.ownerAtUsable
-  /-- [s12] 원문: "2017. 6. 26. 이 사건 건축물에 대한 사용승인을 하였다" -/
+  /-- [s10] 원문: "2017. 4. 21. 원고와 이 사건 건축물에 관한 신탁계약을 체결하고 같은 날 원고에게 소유권이전등기 및 신탁등기를 마쳐주었다" -/
+  f2 : w.regDay = some 20170421
+  /-- [s12] 원문: "이 사건 건축물에 대한 사용승인을 하였다" -/
   f3 : w.usable
+  /-- [s12] 원문: "2017. 6. 26. 이 사건 건축물에 대한 사용승인을 하였다" -/
+  f4 : w.approvalDay = some 20170626
 
-theorem holding (w : World) (hf : Findings w) : (w.builder ∨ w.ownerAtUsable) ∧ w.usable := by
-  exact ⟨Or.inr hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : ¬ BuildingExcepted w → Liable w := by
+  intro he
+  simp only [BuildingExcepted, not_or] at he
+  simp only [Liable, hf.f1]
+  exact ⟨Or.inr ⟨⟨20170421, 20170626, hf.f2, hf.f4, by decide⟩, he.2.2.1, he.2.2.2⟩, hf.f3, he.1, he.2.1⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,11 +48,12 @@ theorem holding (w : World) (hf : Findings w) : (w.builder ∨ w.ownerAtUsable) 
 def model : World :=
   { World.base with
     subject := .newBuilding
-    ownerAtUsable := True
-    usable := True }
+    regDay := some 20170421
+    usable := True
+    approvalDay := some 20170626 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

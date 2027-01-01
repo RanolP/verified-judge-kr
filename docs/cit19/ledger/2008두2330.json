@@ -161,15 +161,7 @@
      "prop": "w.mergerShareSwap = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s18",
-     "quote": "일반적으로 공정·타당하다고 인정되는 기업회계기준을 적용한 것이라고 볼 수 없고",
-     "prop": "¬ w.accountingAllows",
-     "note": "원심 판단, s19에서 수긍. 기업회계관행도 없다고 함"
-    }
-   ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s16",
@@ -179,11 +171,45 @@
     "merger_swap"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .mergerLoss hf.f1 ha.a1\n",
-   "model": "mergerShareSwap := true\naccountingAllows := False",
+   "proof": "exact .mergerLoss hf.f1\n",
+   "model": "mergerShareSwap := true",
    "same_case_doctrine": [
     "merger_swap"
-   ]
+   ],
+   "note": "기업회계기준·관행에 따른 손금이라는 상고이유(s18·s19)는 시행령 제27조 제1항, 제37조의3 제6항, 제37조의2 제1항이 유가증권의 평가차손과 달리 평가하는 회계를 배제하는 데서 끌어낸다. 원심은 그런 회계기준·관행이 없다는 이유도 들었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제16조 제6호",
+      "quote": "재고자산등 대통령령이 정하는 자산 이외의 자산의 평가차손",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "5418"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제27조 제1항",
+      "quote": "\"대통령령이 정하는 자산\"이라 함은 제37조의3제1항ㆍ제9항 및 제38조의2의 규정을 적용받는 자산을 말한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15797"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제37조의3 제6항",
+      "quote": "유가증권의 평가는 원가법중 다음 각호의 1에 해당하는 방법으로 한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15797"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제37조의2 제1항 제2호",
+      "quote": "자산ㆍ부채의 취득 및 평가에 관하여 기업회계기준 또는 관행과 달리 규정하고 있는 경우",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15797"
+     }
+    ]
+   }
   }
  ]
 }

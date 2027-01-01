@@ -242,7 +242,7 @@
    ],
    "partial": {
     "goal": "w.inSubstance → Heavy w",
-    "proof": "intro h\nunfold Heavy\nrw [hf.f9]\nrefine ⟨Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f2))), Or.inr h, Or.inl (by rw [hf.f3]; decide), Or.inr (Or.inl (by rw [hf.f3]; decide))⟩\n· simp [DecreeV, inForce, hf.f5, hf.f8]\n· simp [RuleV, inForce, hf.f6, hf.f8]"
+    "proof": "intro h\nunfold Heavy\nrw [hf.f9]\nrefine ⟨Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f2))), Or.inr (Or.inr h), Or.inl (by rw [hf.f3]; decide), Or.inr (Or.inl (by rw [hf.f3]; decide))⟩\n· simp [DecreeV, inForce, hf.f5, hf.f8]\n· simp [RuleV, inForce, hf.f6, hf.f8]"
    }
   }
  ],

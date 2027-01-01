@@ -407,16 +407,24 @@
      "src": "s38",
      "quote": "이 사건 주식의 1주당 시가는 양도일 이전·이후 각 2월간에 공표된 매일의 증권업협회 기준가격의 평균액 9,949원에 할증률 20%의 최대주주 할증가액을 가산한 11,938원이 된다고 할 것이므로",
      "prop": "w.suppApplied",
-     "note": "대법원이 스스로 법 제63조 제1항 제1호 (나)목·제3항을 적용한 가액이 피고가 본 11,938원과 같다고 판단했다. 이를 '보충적 평가방법을 법령대로 적용했다'로 옮겼다."
+     "note": "대법원이 스스로 법 제63조 제1항 제1호 (나)목·제3항을 적용한 가액이 피고가 본 11,938원과 같다고 판단했다. 이를 '보충적 평가방법을 법령대로 적용했다'로 옮겼다.",
+     "disputed": false
     }
    ],
    "goal": "Lawful w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "listed_deemed_market"
+   ],
    "status": "proved",
    "proof": "simp only [Lawful, hf.f3]\nrefine ⟨Or.inr ⟨?_, hf.f2⟩, ha.a1⟩\nsimp [NewLaw, hf.f1]",
    "model": "act := some .ietga\nasset := .listedShare\nmethod := .supplementary\nbaseDate := 20010731\nsuppApplied := True",
-   "note": "상장주식(협회등록법인 주식)은 법 제60조 제1항 후단에 따라 법 제63조 제1항 제1호의 평가액을 시가로 본다(DeemedMarket). 이 판결의 법리(s31-s34)는 조문 그대로여서 rules.json의 doctrines에 따로 없다. 원심이 시가라고 본 양도가격 9,900원(s43에서 파기)은 전제로 쓰지 않았다. 최대주주 할증은 World 어휘에 없고 suppApplied 판단에 포함된다.",
-   "same_case_doctrine": []
+   "note": "상장주식(협회등록법인 주식)은 법 제60조 제1항 후단에 따라 법 제63조 제1항 제1호의 평가액을 시가로 본다(DeemedMarket). 원심이 시가라고 본 양도가격 9,900원(s43에서 파기)은 전제로 쓰지 않았다. 최대주주 할증은 World 어휘에 없고 suppApplied 판단에 포함된다. 할증률이 20%인지 30%인지를 가르는 지분율이 판결문에 없어 사실에서 끌어내지 못했다.",
+   "same_case_doctrine": [
+    "listed_deemed_market"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -240,8 +240,8 @@
    "old_note": "구법이 공연·방송·전송을 구분하고 있으므로 포토앨범에 사진을 올린 전송행위는 비영리 공연·방송 면책 대상이 아니라는 원심 판단을 정당하다고 했다.",
    "court_conclusion": "exemptionFails",
    "conclusion": {
-    "src": "s19",
-    "quote": "구분하고 있으므로, 피고인의 위 풍경사진 전송행위가"
+    "src": "s20",
+    "quote": "‘공연 또는 방송’에 포함된다고 할 수도 없다"
    },
    "findings": [
     {
@@ -249,15 +249,49 @@
      "src": "s14",
      "quote": "포털사이트인 네이버(www.naver.com) 포토앨범에 전송함",
      "prop": "w.postedOnline"
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "제9호의2에서, ‘공연’이라 함은",
+     "prop": "w.transmissionDefined",
+     "note": "같은 문장이 이어서 방송과 전송의 정의를 옮기고 \"개념을 구분하고 있으므로\"라고 한다. 적용 조문의 표기다."
     }
    ],
-   "model": "postedOnline := True",
+   "model": "postedOnline := True\ntransmissionDefined := True",
    "status": "proved",
    "goal": "NonProfitExemptionInapplicable w",
-   "proof": "exact .transmission hf.f1",
+   "proof": "exact .transmission hf.f1 hf.f2",
    "doctrines_used": [],
-   "note": "결론 문장은 [s19]-[s20]에 나뉘어 있다(\"…'공연 또는 방송'에 포함된다고 할 수도 없다\").",
-   "same_case_doctrine": []
+   "note": "결론 문장은 [s19]-[s20]에 나뉘어 있다(\"피고인의 위 풍경사진 전송행위가 … 포함된다고 할 수도 없다\").",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16~s20이 이 쟁점에서 판단한 것은 전송행위가 제26조 제1항 본문의 '공연 또는 방송'에 드는지뿐이다(고의와 위법성의 인식은 -1).",
+    "basis_law": [
+     {
+      "law": "저작권법",
+      "article": "제26조 제1항",
+      "quote": "공표된 저작물을 공연 또는 방송할 수 있다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "7233"
+     },
+     {
+      "law": "저작권법",
+      "article": "제2조 제9호의2",
+      "quote": "일반공중이 개별적으로 선택한 시간과 장소에서 수신 하거나 이용할 수 있도록 저작물을 무선 또는 유선통신의 방법에 의하여 송신하거나 이용에 제공하는 것",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "7233"
+     },
+     {
+      "law": "저작권법",
+      "article": "제2조 제8호",
+      "quote": "일반공중으로 하여금 동시에 수신하게 할 목적으로 무선 또는 유선통신의 방법에 의하여 음성ㆍ음향 또는 영상등을 송신하는 것",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "7233"
+     }
+    ]
+   }
   }
  ]
 }

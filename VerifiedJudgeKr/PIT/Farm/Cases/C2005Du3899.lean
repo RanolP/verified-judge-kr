@@ -39,13 +39,13 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심 인정사실(a11) -/
   f4 : w.transferDate = some 20020410
 
-theorem holding (w : World) (hf : Findings w) : ExcludedByFirstDesignation w := by
-  refine ⟨19980413, ⟨by simp [hf.f3], ?_⟩, 19980413, 20020410, rfl, hf.f4, ?_⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.designationSpecial → Excluded w := by
+  intro hs
+  refine Or.inr ⟨19980413, 20020410, Or.inr ⟨⟨by simp [hf.f3], ?_⟩, hs⟩, hf.f4, ?_⟩
   · intro e he
     simp [hf.f3] at he
     exact Nat.le_of_eq he.symm
   · have hb : w.basis = .stta69 := hf.f1
-    have _ := hf.f2
     simp only [hb]
     decide
 

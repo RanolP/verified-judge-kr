@@ -284,8 +284,9 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "특수관계자와의 거래에 있어서 부당하게 낮은 대가를 받은 경우에 해당한다고 하여",
-     "prop": "w.setting = .relatedLease"
+     "quote": "원고는 그 소유의 판시 토지를 그가 주주 및 상무이사로 있는 소외 회사에 임대하여 판시와 같은 임대료를 받고",
+     "prop": "w.setting = .relatedLease",
+     "note": "피고가 특수관계자와의 거래로 보아 임대료의 시가를 정해 과세했다(s13)."
     },
     {
      "name": "f2",
@@ -296,10 +297,13 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2]",
    "goal": "¬ MethodAllowed w",
    "model": "setting := .relatedLease\nbasis := .buildingRentFormula",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

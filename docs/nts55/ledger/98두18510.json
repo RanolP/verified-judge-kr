@@ -139,14 +139,39 @@
      "note": "변경일은 판결문에 없다. 증명에는 쓰지 않았다(소 제기일에 이미 기간이 지났다)."
     }
    ],
-   "assessments": [],
-   "goal": "Unlawful w",
-   "doctrines_used": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "원고들이 책임질 수 없는 사유로 인하여 불변기간인 제소기간을 준수할 수 없었던 경우에 해당한다고 볼 수도 없다",
+     "prop": "¬ w.blamelessDelay",
+     "note": "제소기간 도과의 예외(추완)를 법원이 따로 판단해 배척했으므로 목표에 넣었다. 제반 상황을 함께 고려한 평가라 사실에서 끌어내지 않았다.",
+     "disputed": true
+    }
+   ],
+   "goal": "Unlawful w ∧ ¬ w.blamelessDelay",
+   "doctrines_used": [
+    "raised_own_period"
+   ],
    "status": "proved",
-   "proof": "refine unlawful_of_suitLate w (suitLate_decision w .tribunal 19961126 19970722 (Or.inl hf.f1)\n  (.filed _ hf.f6) (Or.inl ⟨rfl, hf.f3⟩) hf.f5 (noticed_self w hf.f4) ?_)\napply not_suitWithin_of_gap\ndecide",
+   "proof": "refine ⟨unlawful_of_suitLate w (suitLate_decision w .tribunal 19961126 19970722 (Or.inl hf.f1)\n  (.filed _ hf.f6) (Or.inl ⟨rfl, hf.f3⟩) hf.f5 (noticed_self w hf.f4) ?_), ha.a1⟩\napply not_suitWithin_of_gap\ndecide",
    "model": "dispDate := some 19951001\nclaim := fun s => match s with\n  | .tribunal => { made := true, notice := some 19961126 }\n  | _ => {}\nsuitFiled := some 19970722\nsuitAmended := some 19970901",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩",
-   "same_case_doctrine": []
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩, ⟨fun h => h⟩⟩",
+   "same_case_doctrine": [
+    "raised_own_period"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제56조 제2항",
+      "quote": "심판청구에 대한 결정의 통지를 받은 날부터 60일이내에 제기하여야 한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4672"
+     }
+    ]
+   }
   }
  ]
 }

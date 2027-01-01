@@ -27,13 +27,14 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "상속세 및 방위세 금 233,515,620원" -/
   f1 : w.tax = some .inheritance
-  /-- [s8] 원문: "납세의무자를 "소외인 외 4인"으로 기재한" -/
+  /-- [s8] 원문: "소외인과 원고들에 대하여 상속세 및 방위세" -/
   f2 : w.coHeirs = true
   /-- [s8] 원문: "원고들이 부담할 세액과 그 계산명세도 기재하지 아니하고" -/
   f3 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.perPerson, .heirs hf.f1 hf.f2, Or.inl hf.f3, h .perPerson⟩
 
 #assert_no_extra_axioms holding
 

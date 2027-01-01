@@ -200,14 +200,18 @@
     }
    ],
    "assessments": [],
-   "goal": "Repeated w",
+   "goal": "¬ w.severed → Repeated w",
    "doctrines_used": [
     "merger_exchange_conversion"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f4\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact Or.inl hf.f3",
+   "proof": "intro hs\nrefine Or.inl ?_\nsimp only [hf.f2]\nexact ⟨Or.inl hf.f3, hs⟩",
    "model": "lawBefore := some 8828\norigin := .merger\npriorTaxed := true\nrecord := .shareRegister",
-   "note": "원고 1~3은 합병구주 증여세 신고·납부(s18), 원고 4~8은 부과(s20). 법원이 말한 '특별한 사정이 없는 한'의 특별한 사정(severed)은 판결문에 판단이 없어 옮기지 않았다. Repeated는 그 부존재를 요구하지 않는다.",
+   "note": "원고 1~3은 합병구주 증여세 신고·납부(s18), 원고 4~8은 부과(s20). 법리의 특별한 사정(severed)은 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s23)은 다시 과세할 수 없다는 것이고, 법리(s14)가 유보한 특별한 사정은 주장도 판단도 없다(s22~s25)"
+   },
    "same_case_doctrine": [
     "merger_exchange_conversion"
    ]

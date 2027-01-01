@@ -163,7 +163,10 @@
    "doctrines_used": [
     "full_severance"
    ],
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md)."
+   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

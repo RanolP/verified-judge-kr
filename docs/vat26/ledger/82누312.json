@@ -104,8 +104,8 @@
    "old_note": "시행령 제35조 제1호 (타)목의 용역은 개인이 독립된 자격으로 공급하는, 기계시설 등 물적 용역과 관계없는 순수한 노동용역이다. 원고가 1977년부터 1980년까지 자기 계산·책임으로 양수시설을 갖추고 기술과 인력을 동원해 농업용수를 공급한 것은 순수한 노동용역이 아니므로, 이를 면세 용역으로 본 원심을 법리오해로 파기환송했다.",
    "court_conclusion": "taxable",
    "conclusion": {
-    "src": "s13",
-    "quote": "면치못할 것이므로"
+    "src": "s11",
+    "quote": "원고의 이 용역이 위의 부가가치세 면세대상이 되는 순수한 노동용역이라고 할 수 없음이 명백하다"
    },
    "findings": [
     {
@@ -131,7 +131,11 @@
    "proof": "simp [PersonalService, OccasionalService, PerformancePayService, hf.f1, hf.f2]",
    "same_case_doctrine": [
     "pureLabor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "판단한 것은 시행령 제35조 제1호 (타)목의 인적용역인지뿐이고(s10~s13) 목표는 그것을 포함해 제13호 인적용역 전체를 부정한다"
+   }
   }
  ]
 }

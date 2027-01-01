@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "2012년 귀속 종합부동산세에 관하여는" -/
-  f1 : w.taxYear = some 2012
+  /-- [s20] 원문: "2012년 귀속 및 2013년 귀속 종합부동산세 등" -/
+  f1 : w.taxYear = some 2012 ∨ w.taxYear = some 2013
   /-- [s20] 원문: "원고는 2015. 11. 2. 피고에게" -/
   f2 : w.claimDate = some 20151102
   /-- [s20] 원문: "위 각 종합부동산세 등의 감액경정청구" -/
@@ -43,8 +43,11 @@ structure Findings (w : World) : Prop where
   f7 : w.increaseDate = none
 
 theorem holding (w : World) (hf : Findings w) : ExclusionFilerClaim w := by
-  refine ⟨hf.f4, hf.f5, hf.f6, ?_, not_proviso_of_no_increase w hf.f7, 2012, 20151102, hf.f1, by decide, hf.f2, by decide⟩
-  simp only [SubjectCovered, hf.f3]
+  refine ⟨hf.f4, hf.f5, hf.f6, ?_, not_proviso_of_no_increase w hf.f7, ?_⟩
+  · simp only [SubjectCovered, hf.f3]
+  · rcases hf.f1 with h | h
+    · exact ⟨2012, 20151102, h, by decide, hf.f2, by decide⟩
+    · exact ⟨2013, 20151102, h, by decide, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 

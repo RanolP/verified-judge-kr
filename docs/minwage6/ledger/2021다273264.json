@@ -220,7 +220,25 @@
    "proof": "exact ⟨_, hf.f1, Or.inr (Or.inl ⟨Or.inl hf.f2, .old, Or.inl ⟨_, hf.f3, by decide⟩, rfl⟩)⟩",
    "model": "item := some ⟨.overtime, none, none⟩\ntaxi := some false\nworkTo := some 20180520",
    "note": "급여에 든 연장·야간근로수당 부분에 관한 결론이다. 주휴수당 부분과 뺀 뒤의 금액이 최저임금에 미달하는지는 판결이 정하지 않고 환송했으므로 쟁점으로 만들지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제4항 제2호",
+      "quote": "소정의 근로일에 대하여 지급하는 임금 외의 임금으로서 고용노동부장관이 정하는 것",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법 시행규칙",
+      "article": "제2조 별표 1",
+      "quote": "‘연장·휴일근로에 대한 임금 및 가산임금, 야간근로에 대한 가산임금’을 포함하여 ‘명칭에 관계없이 소정근로에 대하여 지급하는 임금이라고 인정할 수 없는 것’을 최저임금 산입 제외 임금으로 규정하고 있다",
+      "via": "2020다300299 s19"
+     }
+    ]
+   }
   }
  ]
 }

@@ -23,7 +23,7 @@ namespace I2
 [s24] 원문: "묵시적 명의신탁에 관한 법리를 오해한 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s38] 원문: "2003년 증여분 증여세 부과처분에 적용되는 구 상증세법(2003. 12. 30. 법률 제7010호로 개정되기 전의 것) 제41조의2 제1항" -/
   f1 : w.lawBefore = some 7010
@@ -33,27 +33,25 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = .share
   /-- [s12] 원문: "각각 자신의 이름으로 명의개서를 마쳤다" -/
   f4 : w.record = .shareRegister
-  /-- [s22] 원문: "소외 1과 원고 사이에 2000년, 2001년, 2003년, 2004년경 최소한 코리막스 주식의 명의신탁에 관한 묵시적 약정은 존재하였던 것으로 보인다" -/
-  f5 : w.consent = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s38] 원문: "코리막스 주식을 명의신탁받아 명의개서를 마친 원고와 같은 경우" -/
   a1 : w.ownerDiffers
   /-- [s28] 원문: "조세회피와 상관없는 뚜렷한 목적이 있었다거나 그 명의신탁 당시나 장래에 회피할 조세가 없었다는 점에 관하여 증명이 부족하다" -/
-  a2 : w.avoidance
+  a2 : w.reason = .notShown
+  /-- [s22] 원문: "소외 1과 원고 사이에 2000년, 2001년, 2003년, 2004년경 최소한 코리막스 주식의 명의신탁에 관한 묵시적 약정은 존재하였던 것으로 보인다" -/
+  a3 : w.consent = some true
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_, ?_⟩
-  · have _ := hf.f2
-    have _ := hf.f5
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
     · simp [Has, hf.f1]
     · simp [Target, hf.f3]
     · simp [Recorded, hf.f4]
-  · simp [Unilateral, hf.f5]
+  · simp [Unilateral, ha.a3]
   · intro h; rcases h with h | h
-    · exact h.2 ha.a2
+    · exact h.2 (by simp [ha.a2])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -65,12 +63,12 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
+    ownerOverall := True
     consent := some true
-    avoidance := True }
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -122,7 +120,7 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -175,7 +173,7 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

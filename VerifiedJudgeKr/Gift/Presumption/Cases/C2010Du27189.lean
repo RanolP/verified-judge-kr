@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: self_dealing, void_cause
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2010. 1. 1. 법률 제9916호로 개정되기 전의 것) 제2조 제4항(현행 제4조의2 참조), 제4조 제4항 제2호, 제44조 제1항" -/
   f1 : w.statute = .inheritanceGiftTaxAct
@@ -39,14 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.assessDate = 20090601
   /-- [s14] 원문: "특별대리인에 의하여 행하지 아니한 이상" -/
   f6 : w.specialAgent = false
+  /-- [s10] 원문: "소외 3이 2002. 9. 27. 이 사건 토지 중 원고의 지분 2/7를 그 명의로 취득하게 된 것은 원고의 모 소외 2가 미성년자인 원고의 법정대리인으로서 한 명의신탁약정에 의한 것임을 알 수 있다" -/
+  f7 : w.childShareTrustedOn = some 20020927
+  /-- [s14] 원문: "원고의 모 소외 2가 그 지분을 소외 2 자신의 명의로 이전한 행위" -/
+  f8 : w.parentTookChildShare = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "이는 민법 제921조 제1항의 친권자와 그 자 사이에 이해상반되는 행위라고 할 것이어서" -/
-  a1 : w.conflictAct
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoTransfer w := by
-  exact noTransfer_of_void w (Or.inr ⟨ha.a1, hf.f6⟩)
+theorem holding (w : World) (hf : Findings w) : ¬ w.wardRatified → ¬ Taxable44 w := by
+  intro hr
+  exact not_taxable44_of_noTransfer w (noTransfer_of_void w (Or.inr (Or.inr ⟨Or.inr ⟨hf.f8, _, hf.f7, by decide⟩, hf.f6, hr⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +57,11 @@ def model : World :=
     transferDate := 20041224
     transferee := .linealAscendant
     assessDate := 20090601
-    conflictAct := True }
+    childShareTrustedOn := some 20020927
+    parentTookChildShare := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

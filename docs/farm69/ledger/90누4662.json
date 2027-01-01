@@ -115,19 +115,22 @@
     }
    ],
    "assessments": [],
-   "goal": "Requisite w",
+   "goal": "Exempt w",
    "doctrines_used": [
-    "contract_date",
+    "contract_date_pit",
     "actual_use",
     "farm_taxable"
    ],
    "status": "proved",
-   "proof": "simp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f3 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inl ⟨⟨_, hf.f3⟩, Or.inl (by simp [hf.f1])⟩⟩\nsimp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]",
+   "proof": "refine ⟨?_, not_excluded_of_decree w hf.f1 ⟨_, hf.f2, by decide⟩⟩\nsimp only [Requisite, hf.f1]\nrefine ⟨years_of_mem w _ hf.f3 ⟨trivial, ?_⟩ (by decide), Or.inr (Or.inl ⟨hf.f4, Or.inl hf.f1⟩), Or.inl ⟨⟨_, hf.f3⟩, Or.inl (by simp [hf.f1])⟩⟩\nsimp [HomeOk, hf.f1, ResidenceOff, VersionOff, hf.f2]",
    "model": "basis := .pit5d\ndecreeBefore := some 12564\ntilledAtContract := some true\nspells := [{ tiller := .owner, start := 19730417, stop := 19871113 }]",
-   "note": "판결문에 양도일(잔금 지급일·등기일)이 없어 제외 사유가 없음(¬ Excluded w)을 규칙에서 끌어낼 수 없다. 그래서 목표를 본문 요건 Requisite w로 두었다. 1987.12.10.경부터 매수인이 공사를 해 그 해 말경 사실상 대지로 바뀌었다는 사실은 양도일을 알 수 없어 tilledAtTransfer로 옮기지 않았다.",
+   "note": "판결문에 양도일(잔금 지급일·등기일)이 없지만, 적용된 시행령이 대통령령 제12564호로 개정되기 전의 것이고 제외 사유는 그 개정이 처음 넣었으므로 제외 사유가 없다(not_excluded_of_decree). 그래서 목표를 본문 요건에서 비과세(Exempt)까지 올렸다. 1987.12.10.경부터 매수인이 공사를 해 그 해 말경 사실상 대지로 바뀌었다는 사실은 양도일을 알 수 없어 tilledAtTransfer로 옮기지 않았다.",
    "same_case_doctrine": [
-    "contract_date"
-   ]
+    "contract_date_pit"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

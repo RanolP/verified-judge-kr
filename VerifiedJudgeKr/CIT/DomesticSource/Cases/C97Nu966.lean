@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "소외 회사가 가지는 손해배상청구권" -/
   f2 : w.relatedAsset = .damagesClaim
 
-theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable w := by
   apply not_taxable_of_source
   simp [Source, hf.f1, AssetDamagesSource, hf.f2]
 

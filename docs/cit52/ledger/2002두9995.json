@@ -170,38 +170,43 @@
      "src": "s16",
      "quote": "원고는 태평양패션의 모(母)회사로서",
      "prop": "∃ r b d, Tie.investee r b d ∈ w.tiesFromTaxpayer"
+    },
+    {
+     "name": "f4",
+     "src": "s16",
+     "quote": "이 사건 채무보증과 그 후에 체결된 이 사건 주식매매계약 및 전환사채양도계약 등 일련의 행위",
+     "prop": "w.form = .other",
+     "note": "채무보증과 그 뒤의 양도를 묶은 일련의 행위라 제1호~제8호의 형태에 들지 않는다."
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s15",
-     "quote": "원고와 특수관계에 있는 주식회사 태평양패션",
-     "prop": "Related w"
-    },
-    {
      "name": "a2",
      "src": "s16",
      "quote": "시행령 제46조 제2항 제9호 소정의 이익 분여가 있었다고 볼 수 없을",
-     "prop": "¬ w.benefitConferred"
-    },
-    {
-     "name": "a3",
-     "src": "s16",
-     "quote": "경제적 합리성이 결여된 비정상적인 행위로서 부당행위계산 부인의 대상에 해당한다고 보기도 어렵다",
-     "prop": "¬ ¬ w.rational"
+     "prop": "¬ Benefit w",
+     "disputed": true
     }
    ],
    "goal": "¬ Denied w",
-   "doctrines_used": [
-    "rationality"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf\nintro d\nexact ha.a3 d.2.2",
+   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f4]\nexact ha.a2",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\ntiesFromTaxpayer := [.investee (some 300)]\nrational := True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model, World.base], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "증명은 경제적 합리성 판단(a3)만 쓴다. 문제된 행위가 채무보증과 그 뒤의 주식·전환사채 양도(양수인은 나승렬 등)로 이루어진 일련의 행위여서 form을 하나로 정하지 못해 옮기지 않았고, 그래서 이익 분여 부정(a2)에서 유형 불해당을 끌어내는 길은 쓰지 않았다. 모회사의 출자비율을 말하는 구절이 없어 f3은 존재 명제로만 옮겼다.",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨some 300, 0, false, by simp [model, World.base]⟩, rfl⟩, ⟨by simp [Benefit, model, World.base]⟩⟩",
+   "note": "법원이 든 두 이유(제9호의 이익 분여가 없다, 경제적 합리성이 결여되지 않았다) 가운데 첫째로 증명한다. 둘째는 결론과 같은 말이어서 전제로 받지 않는다. 첫째도 다툰 판단이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제46조",
+      "quote": "기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때",
+      "via": "2002두9995 s10"
+     }
+    ]
+   }
   }
  ]
 }

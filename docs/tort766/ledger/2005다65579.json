@@ -1504,20 +1504,35 @@
     {
      "name": "a1",
      "src": "s25",
-     "quote": "2002. 12. 7.로부터 역산하여 3년이 되는 1999. 12. 7. 이전에 피고 1, 피고 4가 대우자동차의 제26기 재무제표에 대한 분식회계에 가담한 사실을 원고가 알았다고 볼 자료가 없다고 판단하여",
-     "prop": "∀ k, w.knewOn k → 19991207 ≤ k",
-     "note": "원심의 판단을 대법원이 같은 문장에서 정당하다고 수긍했다. '1999. 12. 7. 이전에 알았다고 볼 자료가 없다'는 증명책임에 따른 판단으로, 안 날이 그날보다 앞서지 않는다는 뜻으로(구절보다 약하게) 옮겼다."
+     "quote": "1999. 12. 7. 이전에 피고 1, 피고 4가 대우자동차의 제26기 재무제표에 대한 분식회계에 가담한 사실을 원고가 알았다고 볼 자료가 없다고 판단하여",
+     "prop": "∀ d, w.knewWrongdoer d → 19991207 ≤ d",
+     "note": "가해자를 알았는지(누가 가담했는지)에 관한 원심의 판단이고 대법원이 같은 문장에서 정당하다고 수긍했다. 원심은 언론보도만으로는 '이 사건 불법행위자가 누구인지까지 알았다고 보기 어렵'다고 했다. '자료가 없다'는 증명책임에 따른 판단을 '그날보다 앞서지 않는다'로(구절보다 약하게) 옮겼다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
     "knew_concrete"
    ],
    "status": "proved",
    "note": "법원은 단기시효(제766조 제1항)만 판단했으므로 요건 목표 ¬ ShortLapsed w를 증명했다.",
-   "proof": "exact not_short_of_knew w 20021207 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 20021207",
-   "same_case_doctrine": []
+   "proof": "refine ⟨20021207, hf.f1, not_done_of_unknown (n := 19991207) (fun e he => ?_) (by decide)⟩\nexact .wrongdoerUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 20021207\nknewWrongdoer := fun d => 20000918 ≤ d",
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨rfl⟩, ⟨fun d hd => ?_⟩⟩\nexact Nat.le_trans (by decide) hd",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 s24·s25가 모두 민법 제766조 제1항의 안 날에 관한 것이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   },
   {
    "id": "2005다65579-2",
@@ -1558,7 +1573,11 @@
    "same_case_doctrine": [],
    "goal": "¬ ShortLapsed w",
    "proof": "exact not_short_of_basis w (by simp [hf.f2])",
-   "note": "원심 a161~a168이 피고 2, 3, 5에 대한 손해배상청구권이 상법 제401조 제1항에 기한 것임을 말해 basis를 채웠다. 법원은 단기시효의 적용 여부만 판단했으므로 요건 목표다. 원심은 제1심의 기초사실만 인용했고 이 증명에는 제1심 문장을 쓰지 않아 붙이지 않았다."
+   "note": "원심 a161~a168이 피고 2, 3, 5에 대한 손해배상청구권이 상법 제401조 제1항에 기한 것임을 말해 basis를 채웠다. 법원은 단기시효의 적용 여부만 판단했으므로 요건 목표다. 원심은 제1심의 기초사실만 인용했고 이 증명에는 제1심 문장을 쓰지 않아 붙이지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23의 결론이 민법 제766조 제1항의 단기소멸시효가 적용되어야 한다는 피고 2, 3, 5의 주장을 배척한 것뿐이다"
+   }
   }
  ],
  "lower_sources": [

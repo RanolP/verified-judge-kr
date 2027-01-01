@@ -98,14 +98,16 @@
      "src": "s10",
      "quote": "그에 관계되는 단어나 구성에 공통되는 부분이 생기는 것은 부득이한 점",
      "prop": "w.sharedPartsCommonplace",
-     "note": "원심 판단. [s11]에서 수긍."
+     "note": "원심 판단. [s11]에서 수긍.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "주어와 술어의 선택, 문장의 완결성 및 구체적인 내용이 서로 달라",
      "prop": "w.distinctivePartsDiffer",
-     "note": "원심 판단. [s11]에서 수긍."
+     "note": "원심 판단. [s11]에서 수긍.",
+     "disputed": true
     }
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
@@ -115,8 +117,7 @@
    "doctrines_used": [
     "compare_creative_only"
    ],
-   "note": "원심의 \"아이디어의 영역\", \"창작성을 인정하기 어렵\"다는 판단은 받지 않았다. 사실 없이 평가 전제 둘에 기댄 증명이라 검토가 필요하다.",
-   "same_case_doctrine": [],
+   "note": "원심의 \"아이디어의 영역\", \"창작성을 인정하기 어렵\"다는 판단은 받지 않았다. 사실 없이 평가 전제 둘에 기댄 증명이다.",
    "act": {
     "acts": [
      "reproduction",
@@ -124,7 +125,11 @@
     ],
     "src": "s10",
     "quote": "복제권, 2차적저작물 작성권"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

@@ -23,7 +23,7 @@ namespace I1
 [s8] 원문: "이 사건 주택의 대지 부분에 관하여는 원고가 피고들보다 선순위라고 보아야 한다고 판단하였는바, 기록에 비추어 보면 원심의 사실인정 및 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고 1을 대리한 그의 처 소외 4는 1996. 4. 20. 소외 1과 사이에 임차보증금 65,000,000원, 임차기간 1996. 5. 30.부터 1998. 5. 30.까지로 정하여 임차하기로 임대차계약을 체결" -/
   f1 : w.leased = true
@@ -33,8 +33,6 @@ structure Findings (w : World) : Prop where
   f3 : w.rival = .secured
   /-- [s8] 원문: "이 사건 주택에 관하여 원고 앞으로 근저당권설정등기가 마쳐진 1996. 4. 29." -/
   f4 : w.rivalDate = some 19960429
-  /-- [s8] 원문: "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로" -/
-  f5 : ∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x
   /-- [s8] 원문: "피고 1은 1996. 4. 23., 피고 2는 1996. 4. 26. 각 이 사건 주택에 전입신고를 마치기는 하였지만" -/
   f6 : w.registered = some 19960423
   /-- [s8] 원문: "임차보증금 65,000,000원" -/
@@ -42,8 +40,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "소외 1(주택 소유자)" -/
   f8 : w.lessor = .owner
 
-theorem holding (w : World) (hf : Findings w) : ¬ Priority w := by
-  obtain ⟨x, hx, hle⟩ := hf.f5
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로" -/
+  a1 : ∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Priority w := by
+  obtain ⟨x, hx, hle⟩ := ha.a1
   exact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4
     (not_effective_of_delivered_late w 19960429 x hx hle)
 
@@ -58,8 +61,8 @@ def model : World :=
     registered := some 19960423
     deposit := some 65000000 }
 
-theorem consistent : Findings model := by
-  refine ⟨rfl, rfl, rfl, rfl, ⟨19960429, rfl, Nat.le_refl _⟩, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨19960429, rfl, Nat.le_refl _⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -74,7 +77,7 @@ namespace I2
 [s8] 원문: "이 사건 주택의 대지 부분에 관하여는 원고가 피고들보다 선순위라고 보아야 한다고 판단하였는바, 기록에 비추어 보면 원심의 사실인정 및 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고 2는 1996. 4. 19. 소외 1을 대리한 소외 3과 사이에 임차보증금 70,000,000원, 임차기간 1996. 5. 30.부터 1998. 5. 30.까지로 정하여 임차하기로 임대차계약을 체결" -/
   f1 : w.leased = true
@@ -84,8 +87,6 @@ structure Findings (w : World) : Prop where
   f3 : w.rival = .secured
   /-- [s8] 원문: "이 사건 주택에 관하여 원고 앞으로 근저당권설정등기가 마쳐진 1996. 4. 29." -/
   f4 : w.rivalDate = some 19960429
-  /-- [s8] 원문: "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로" -/
-  f5 : ∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x
   /-- [s8] 원문: "피고 1은 1996. 4. 23., 피고 2는 1996. 4. 26. 각 이 사건 주택에 전입신고를 마치기는 하였지만" -/
   f6 : w.registered = some 19960426
   /-- [s8] 원문: "임차보증금 70,000,000원" -/
@@ -93,8 +94,13 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "소외 1(주택 소유자)" -/
   f8 : w.lessor = .owner
 
-theorem holding (w : World) (hf : Findings w) : ¬ Priority w := by
-  obtain ⟨x, hx, hle⟩ := hf.f5
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "피고들은 날짜를 특정할 수는 없지만 적어도 1996. 4. 29. 이후 이 사건 주택을 인도받은 것으로 봄이 상당하므로" -/
+  a1 : ∃ x : Nat, w.delivered = some x ∧ 19960429 ≤ x
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Priority w := by
+  obtain ⟨x, hx, hle⟩ := ha.a1
   exact not_priority_of_not_effective w 19960429 (Or.inl hf.f3) hf.f4
     (not_effective_of_delivered_late w 19960429 x hx hle)
 
@@ -109,8 +115,8 @@ def model : World :=
     registered := some 19960426
     deposit := some 70000000 }
 
-theorem consistent : Findings model := by
-  refine ⟨rfl, rfl, rfl, rfl, ⟨19960429, rfl, Nat.le_refl _⟩, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨19960429, rfl, Nat.le_refl _⟩⟩⟩
 
 #assert_no_extra_axioms consistent
 

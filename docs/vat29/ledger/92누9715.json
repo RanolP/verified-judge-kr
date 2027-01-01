@@ -267,18 +267,35 @@
     },
     {
      "name": "f3",
-     "src": "s16",
-     "quote": "1981.1.29",
-     "prop": "w.date = 19810129"
+     "src": "m4",
+     "quote": "구 법인세법(1988.12.26. 법률 제4020호로 개정되기 전의 것) 제56조 제1항",
+     "prop": "w.date < 20010101",
+     "note": "외국법인인 원고의 이 공급거래에 적용한 법의 표기다(s13). 1988. 12. 26. 개정 전의 법이 적용된 공급이므로 세관장의 징수를 요건으로 더한 2001. 1. 1.보다 앞선다. 전에는 계약일 하나(1981.1.29)를 공급일로 적었다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp [Included, hf.f1, hf.f2, hf.f3]",
    "goal": "¬ Included w",
-   "model": "item := .bondedImportBase\nrecipientImports := some true\ndate := 19810129",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "model": "item := .bondedImportBase\nrecipientImports := some true\ndate := 19850830",
+   "doctrines_used": [
+    "importExemptToo"
+   ],
+   "same_case_doctrine": [
+    "importExemptToo"
+   ],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제48조 제7항",
+      "quote": "당해 재화가 법 제8조에 규정하는 수입재화에 해당하는 때에는 공급가액중 법 제13조제4항에 규정하는 금액은 과세표준에 포함하지 아니한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "10981"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

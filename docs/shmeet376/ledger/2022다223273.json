@@ -137,7 +137,6 @@
      "prop": "w.charterPay = some .floor"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "pay_floor"
    ],
@@ -148,7 +147,11 @@
     "pay_floor"
    ],
    "goal": "PayFloor w",
-   "proof": "exact ⟨hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정관이 정한 하한의 범위에서 지급을 거절할 수 없다는 것 자체다(s13). 금액은 환송 뒤 심리할 일이다"
+   }
   }
  ]
 }

@@ -99,26 +99,32 @@
      "quote": "상속지분에 따라 판시와 같이 감액변경하여 달라는 신청",
      "prop": "w.request = some .correctionClaim",
      "name": "f2"
-    },
+    }
+   ],
+   "assessments": [
     {
      "src": "s9",
      "quote": "상속세법에서 규정하고 있지 아니한",
      "prop": "w.claimBasis = some .notProvided",
-     "name": "f3"
+     "name": "a1",
+     "disputed": false,
+     "note": "상속세법에 그런 신청 규정이 없다는 것은 사실이 아니라 법령에 관한 판단이라 판단 전제로 옮겼다. 다툰 것은 조리상 청구권의 유무다. 당시 상속세법 원문은 법령 저장소에 없다."
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "no_reason_claim"
    ],
    "model": "act := some .refusalReply\nrequest := some .correctionClaim\nclaimBasis := some .notProvided",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .noClaimRight .notProvided hf.f1 hf.f2 hf.f3",
+   "proof": "exact .noClaimRight .notProvided hf.f1 hf.f2 ha.a1",
    "note": "처분 당시(1989)에는 국세기본법 제45조의2(1994. 12. 22. 신설)의 경정청구가 없었다.",
    "same_case_doctrine": [
     "no_reason_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

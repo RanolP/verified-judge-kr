@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s13] 원문: "이러한 원심판결에는 신호위반과 교통사고 사이의 인과관계에 관한 법리를 오해함으로써 판결에 영향을 미친 위법이 있다고 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: direct_cause, red_light
+이 판결이 스스로 세운 법리로 증명함: direct_cause_signal, red_light
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.signalForPath
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded3 w := by
-  exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr ⟨hf.f4, ha.a2⟩, ha.a1⟩
+  exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr (Or.inl ⟨hf.f4, ha.a2⟩), ha.a1⟩
 
 #assert_no_extra_axioms holding
 

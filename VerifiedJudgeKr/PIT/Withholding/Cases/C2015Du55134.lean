@@ -48,7 +48,7 @@ namespace I3
 법원의 결론: 처분(또는 그 쟁점 부분)은 위법하다
 [s57] 원문: "조세에 따라야 하는 범위’의 해석에 관한 법리를 오해하거나"
 
-이 판결이 스스로 세운 법리로 증명함: transparent_resident
+이 판결이 스스로 세운 법리로 증명함: transparent_resident, us_stock_gain
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -58,17 +58,13 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
   f2 : w.payeeUsLaw = true
   /-- [s56] 원문: "이 사건 최종투자자들은 모두 미국 거주자인 점" -/
-  f3 : w.shareMembersUsResident = true
-  /-- [s21] 원문: "발행주식 중 51.02%인 329,042,672주" -/
-  f4 : w.asset = some .stock
+  f3 : w.shareResidence = some .usa
+  /-- [s21] 원문: "외환은행 총 발행주식 중 51.02%인 329,042,672주" -/
+  f4 : w.asset = some (.stock .bank)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s56] 원문: "이 사건 최종투자자들은 미국 거주자로서 미국에서 납세의무를 부담한다고 봄이 타당하므로" -/
-  a1 : w.membersComprehensivelyLiable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UsResidentToMembersExtent w ∧ ExemptCapitalGain w := by
-  exact ⟨⟨hf.f1, hf.f2, hf.f3, ha.a1⟩, hf.f2, Or.inr hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : UsResidentToMembersExtent w ∧ ExemptCapitalGain w := by
+  have hr : UsResidentToMembersExtent w := ⟨hf.f1, hf.f2, _, hf.f3, rfl⟩
+  exact ⟨hr, Or.inr hr, Or.inr ⟨.bank, hf.f4, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -77,11 +73,11 @@ def model : World :=
   { World.base with
     payeeForm := some .limitedPartnership
     payeeUsLaw := true
-    shareMembersUsResident := true
-    asset := some .stock }
+    shareResidence := some .usa
+    asset := some (.stock .bank) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

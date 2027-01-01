@@ -23,23 +23,20 @@ namespace I1
 [s8] 원문: "원고가 그 과점주주임을 전제로 하는 피고의 이 사건 각 처분을 취소하였는바, 기록에 비추어 볼 때 원심의 위 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1982.1.1.자로 피고가 주장하는 원고소유의 주식 60,000주를 위 회사의 대표이사인 소외인에게 양도한 사실" -/
   f1 : w.role = .shareholder
+  /-- [s8] 원문: "원고가 1982.1.1.자로 피고가 주장하는 원고소유의 주식 60,000주를 위 회사의 대표이사인 소외인에게 양도한 사실" -/
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 19820101
   /-- [s8] 원문: "그에 대한 위 회사의 납세의무성립일이 적어도 1982.1.2. 이후인 사실" -/
-  f2 : 19820102 ≤ w.accrualDate
+  f3 : 19820102 ≤ w.accrualDate
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "위 체납국세 등에 대한 위 회사의 납세의무성립일 현재, 원고가 국세기본법 제39조에서 말하는 위 회사의 주주라고 보기는 어렵다" -/
-  a1 : ∀ h, h ∈ w.holders → h.rel ≠ .self
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w ?_)
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
   intro x hx hs
-  exact absurd hs (ha.a1 x hx)
+  exact not_counts_of_sold w x _ (hf.f2 x hx hs) (Nat.lt_of_lt_of_le (by decide) hf.f3)
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
+    holders := [{ rel := .self, bp := 0, status := .sold 19820101 }]
     accrualDate := 19820102 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

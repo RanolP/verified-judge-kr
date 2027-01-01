@@ -141,7 +141,6 @@
      "prop": "w.removedByThis = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "removed_may_sue"
    ],
@@ -152,7 +151,11 @@
     "removed_may_sue"
    ],
    "goal": "RemovedMaySue w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩"
+   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정한 것은 해임된 이사의 소를 주주가 아니라는 이유만으로 물리칠 수 없다는 것까지다(s14). 소가 적법하다고까지는 하지 않고 파기환송했다(s16)"
+   }
   },
   {
    "id": "81다358-2",
@@ -196,18 +199,21 @@
      "prop": "w.claimsAs = some [.shareholder, .director]"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "liquidator_office"
    ],
    "model": "suitKind := some .declare\nmatter := some .directorElection\ndissolvedBy := some .term\nliquidatorClaim := some true\nclaimsAs := some [.shareholder, .director]",
-   "note": "해산의 사실(s12)은 원심이 확정했고 대법원도 해산법인임을 전제로 판단했다(s15). 법리는 91다22131 s8이 다시 적었다.",
+   "note": "해산의 사실(s12)은 원심이 확정했고 대법원도 해산법인임을 전제로 판단했다(s15). 법리는 91다22131 s8이 다시 적었다. (검토) 91다22131은 이 법리를 다시 적었을 뿐 자기 사건에서는 이익을 부정해, 독립한 근거로 세지 않는다.",
    "status": "proved",
    "same_case_doctrine": [
     "liquidator_office"
    ],
    "goal": "LiquidatorInterest w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩"
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f3, hf.f4, _, hf.f5, Or.inl (by simp)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정한 것은 해산 전 임원의 선임결의라는 이유로 소의 이익이 없다고 한 원심이 잘못이라는 것까지다(s15). 나머지는 환송해 심리하게 했다"
+   }
   }
  ]
 }

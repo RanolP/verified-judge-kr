@@ -159,18 +159,25 @@
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩",
+   "goal": "(∀ c ∈ w.cureFacts, c = .ownKnowledge) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.separation, .separateSurtax hf.f1 hf.f2, Or.inl hf.f3, ?_⟩\nrintro ⟨c, hc, hx⟩\nrw [h c hc] at hx\nexact hx",
    "model": "tax := some .corporate\nsurtaxTogether := true\nmissing := [.separation, .rate]",
    "doctrines_used": [
+    "omission_unlawful",
     "separate_surtax",
-    "separate"
+    "separate",
+    "own_knowledge"
    ],
-   "note": "원심의 \"원고가 세율을 알고 있었다\"는 사정은 치유 사유가 아니라는 법리(s15)가 있어 규칙에 그 치유 경로가 없다. 법인세와 특별부가세가 별개의 과세처분인지가 다툼(원심은 부정)이었고, 이 판결이 s16에 일반 법리로 적었다. 세율 누락(f4)은 법인세에는 규칙의 요건이 아니어서 증명에 쓰지 않는다. 치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단.",
+   "note": "원심은 특별부가세가 별도의 세목이 아니라고 했다(s13). 별개의 과세처분이라는 법리(s16)는 99두4310이 먼저 말했다. 세율 누락(f4)은 법인세에는 규칙의 요건이 아니어서 쓰지 않는다.",
    "same_case_doctrine": [
+    "own_knowledge",
     "separate",
     "separate_surtax"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 세목별 구분 없이 적은 납세고지가 위법하다는 것이고, 원심이 든 사정(원고가 세율을 알고 있었다, s13)은 치유가 아니라는 것(s15)까지 목표가 말한다. 그 밖의 치유 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

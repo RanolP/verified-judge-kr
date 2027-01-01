@@ -124,6 +124,9 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.exchangeForm hf.f2).1 hf.f1",
    "model": "basis := some .capIncrease\ncomprehensiveExchange := true",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "exchange_reorg"
    ]

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s13] 원문: "원심이 이와 달리 범죄의 증거가 있다고 판시한 것에는 채증법칙을 위반하여 사실을 오인함으로써 판결 결과에 영향을 미친 잘못이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: unrinsed_breath
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -31,14 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.lawBefore = some 9580
   /-- [m1] 원문: "구 도로교통법(2009. 4. 1. 법률 제9580호로 개정되기 전의 것) 제44조 제1항, 제150조 제1호" -/
   f3 : w.penalty = some .art150
+  /-- [s11] 원문: "물로 입 안을 헹구지 아니한 채 음주측정을 하였기 때문에 피고인의 입 안에 잔존해 있던 알코올로 인해 호흡측정기에 의한 측정수치가 혈중알코올 농도보다 높게 나올 가능성을 배제할 수 없는 점, 피고인에 대한 호흡측정기에 의한 음주측정 결과 측정수치는 처벌 한계수치인 0.05%에 불과한 점" -/
+  f4 : w.bac = some (.unrinsed 50)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "피고인이 혈중알코올 농도 0.05% 이상의 술에 취한 상태에서 자동차를 운전하였다는 공소사실을 인정하기 부족하다" -/
-  a1 : ¬ OverLimit w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ DrunkDriving w := by
+  refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1, hf.f2]) (not_bacAtLeast w 50 _ hf.f4 ?_)
+  exact fun p => absurd p.1 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDri
 def model : World :=
   { World.base with
     lawBefore := some 9580
-    penalty := some .art150 }
+    penalty := some .art150
+    bac := some (.unrinsed 50) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

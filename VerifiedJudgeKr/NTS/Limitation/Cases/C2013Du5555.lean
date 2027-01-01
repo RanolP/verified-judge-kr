@@ -58,7 +58,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   refine ⟨20030601, 5, ha.a2, ?_, by rw [hf.f4]; decide⟩
   refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f7]) ?_ ?_ ?_
   · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
-  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f8, Or.inl hf.f6⟩
+  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => Or.inl hf.f8, Or.inl hf.f6⟩
   · exact Or.inl (by rw [hf.f4]; decide)
 
 #assert_no_extra_axioms partial_holding
@@ -73,7 +73,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20100104, rfl, by decide⟩, rfl, rfl, rfl⟩,
-    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩
+    ⟨startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩ rfl (by decide)⟩⟩
 
 #assert_no_extra_axioms consistent
 

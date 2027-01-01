@@ -228,16 +228,32 @@
      "prop": "w.transferOn = some 20170504"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "이 사건 주식 양도양수계약이 통정허위표시에 해당하여 무효라고 인정하기에는 부족하다고 판단하였다",
+     "prop": "¬ w.sham",
+     "disputed": true,
+     "note": "상고이유 제2점이 다툰 판단이고 대법원이 정당하다고 했다(s21)."
+    }
+   ],
    "doctrines_used": [
-    "transfer_by_intent"
+    "transfer_by_intent",
+    "register_demand",
+    "attachment_no_bar"
    ],
    "status": "proved",
-   "goal": "HoldsShares w",
-   "proof": "exact ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩",
+   "goal": "RegistrationDue w",
+   "proof": "exact ⟨hf.f2, ⟨hf.f1, Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f4, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f3, hf.f4, by decide⟩)⟩⟩, ha.a1⟩",
    "model": "transferMade := some true\ncertIssued := some false\nbaseOn := some 19861227\ntransferOn := some 20170504",
-   "note": "법원의 결론은 명의개서절차를 이행할 의무가 있다는 것이고, 그 바탕인 양수인의 지위를 HoldsShares로 옮겼다. 계약 체결은 사실관계(s11)로 인정된 것을 옮겼다. 상고이유인 통정허위표시 항변(s20, s21)과 가압류가 이행청구를 막는지(s31)는 규칙에 없는 점이어서 이 증명이 다루지 않는다.",
-   "same_case_doctrine": []
+   "note": "법원의 결론은 피고가 명의개서절차를 이행할 의무가 있다는 것이다. 양수인의 지위(HoldsShares)에서 명의개서 청구까지 끌어내고, 상고이유인 통정허위표시 항변을 배척한 판단(s20, s21)은 전제로 받았다. 가압류가 청구를 막지 않는다는 점(s31)은 법리(attachment_no_bar)가 맡는다.",
+   "same_case_doctrine": [
+    "attachment_no_bar"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2021다238711-2",
@@ -321,7 +337,8 @@
    "assessments": [],
    "doctrines_used": [
     "attachment_whole",
-    "attachment_before_notice"
+    "attachment_before_notice",
+    "dated_certificate"
    ],
    "status": "proved",
    "model": "certIssued := some false\nrivalOn := some 20170523\nrivalIsTransferee := some false\nattachedWhole := some true\nboughtFromAttached := some true\nnoticeArrivedOn := some 20170814",
@@ -331,7 +348,11 @@
     "attachment_whole"
    ],
    "goal": "AttachmentReaches w",
-   "proof": "exact ⟨hf.f2, hf.f3, hf.f4, hf.f5, _, _, hf.f1, hf.f6, by decide⟩"
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f4, hf.f5, _, _, hf.f1, hf.f6, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s30)이 \"가압류의 효력은 위 7,500주에도 미친다\"이고 목표가 그것이다. 그래도 명의개서 청구를 배척할 수 없다는 s31은 2021다238711-1이 다룬다"
+   }
   }
  ]
 }

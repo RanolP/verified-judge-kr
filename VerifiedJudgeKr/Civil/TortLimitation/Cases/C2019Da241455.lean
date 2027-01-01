@@ -21,25 +21,19 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s27] 원문: "가혹행위 및 전역처분으로 인한 국가배상청구권의 단기 소멸시효는 그때부터 기산된다"
+
+이 판결이 스스로 세운 법리로 증명함: void_disposition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원고들은 2018. 3. 13. 원고 1에 대한 불법체포, 고문, 폭행 등 가혹행위와 위법한 전역처분으로 인하여 원고들이 입은 손해에 대하여 위자료의 지급을 청구하는 이 사건 소를 제기하였다" -/
   f1 : w.claimDate = some 20180313
-  /-- [s21] 원문: "불법체포, 고문, 폭행 등 가혹행위와 위법한 전역처분으로 인하여 원고들이 입은 손해에 대하여 위자료의 지급을 청구하는 이 사건 소" -/
-  f2 : w.basis = .tort
+  /-- [s20] 원문: "전역처분은 절대적 강박 상태에서 작성된 전역지원서에 기초한 것이므로 그 하자가 중대하고 명백하여 무효’라는 이유로 청구인용판결을 선고하였고, 그 판결은 2017. 9. 23. 확정되었다" -/
+  f2 : w.voidedOn = some 20170923
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s27] 원문: "원고들은 원고 1의 전역처분무효확인소송의 승소판결이 확정되었을 때 비로소 전역처분과 관련하여 이루어진 가혹행위 및 무효인 전역처분이라는 불법행위의 요건사실을 현실적이고도 구체적으로 인식하였고 이를 원인으로 국가배상을 소로써 청구할 수 있음을 알았다고 보는 것이 타당하므로" -/
-  a1 : ∀ k, w.knewOn k → 20170923 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  refine not_short_of_knew w 20180313 hf.f1 (fun k hk => ?_)
-  have h : (20170923 : Nat) ≤ k := ha.a1 k hk
-  show (20180313 : Nat) ≤ k + 3 * 10000
-  omega
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  exact ⟨20180313, hf.f1, not_done_of_unknown (n := 20170923) (fun e he => .voidDisposition _ hf.f2 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +41,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 20180313
-    knewOn := fun d => d = 20170923 }
+    voidedOn := some 20170923 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

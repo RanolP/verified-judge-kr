@@ -25,15 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: exempt_still_resident
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "이 사건 SICAV는 룩셈부르크의 법인세 납세의무자이나" -/
   f1 : w.luxTaxpayer = true
   /-- [s23] 원문: "룩셈부르크의 집합투자기구에 관한 법에 의하여 법인세가 면제된다" -/
   f2 : w.luxExemptByFundLaw = true
+  /-- [s10] 원문: "룩셈부르크의 집합투자기구에 관한 법에 의하여 설립된 회사 형태의 집합투자기구들인" -/
+  f3 : w.luxIncorporated = true
+  /-- [s15] 원문: "이 사건 SICAV가 한·룩 조세조약 제4조에서 정한 룩셈부르크의 거주자나" -/
+  f4 : DenialReason.notResident ∈ w.denialReasons
 
-theorem holding (w : World) (hf : Findings w) : LuxResident w := by
-  exact hf.f1
+theorem holding (w : World) (hf : Findings w) : DenialReasonFails w .notResident := by
+  exact ⟨hf.f4, hf.f3, hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +45,12 @@ theorem holding (w : World) (hf : Findings w) : LuxResident w := by
 def model : World :=
   { World.base with
     luxTaxpayer := true
-    luxExemptByFundLaw := true }
+    luxExemptByFundLaw := true
+    luxIncorporated := true
+    denialReasons := [.notResident] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -74,18 +80,19 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: art28_holding
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s35] 원문: "투자자들이 투자이익을 누릴 수 있도록 하는 것을 유일한 사업목적으로 하는" -/
   f1 : w.solePurpose = some .investmentReturns
   /-- [s57] 원문: "이 사건 SICAV에 대하여 법인세를 면제하였는데" -/
   f2 : w.luxExemptByFundLaw = true
+  /-- [s15] 원문: "같은 조약 제28조에서 정한 지주회사에 해당한다는 이유로" -/
+  f3 : DenialReason.art28Holding ∈ w.denialReasons
 
-theorem holding (w : World) (hf : Findings w) : ¬ Art28Holding w := by
-  intro h
-  have h1 := h.1
-  rw [hf.f1] at h1
-  simp at h1
+theorem holding (w : World) (hf : Findings w) : DenialReasonFails w .art28Holding := by
+  refine ⟨hf.f3, ?_⟩
+  rintro ⟨h, _⟩
+  rw [hf.f1] at h; cases h
 
 #assert_no_extra_axioms holding
 
@@ -93,10 +100,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Art28Holding w := by
 def model : World :=
   { World.base with
     solePurpose := some .investmentReturns
-    luxExemptByFundLaw := true }
+    luxExemptByFundLaw := true
+    denialReasons := [.art28Holding] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

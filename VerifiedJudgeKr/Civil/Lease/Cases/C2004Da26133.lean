@@ -22,9 +22,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s16] 원문: "원고들이 그 대지의 환가대금으로부터 피고의 채권에 우선하여 보증금을 배당받을 수 있다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: land_proceeds, unregistered_house
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "이 사건 미등기 다세대주택의 임차인인 원고들" -/
   f1 : w.leased = true
@@ -44,11 +46,26 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2004-04-27 선고 2003나40653 · a32] 원문: "소외 5는 1998. 10. 7. 이 사건 대지에 관하여"
   상급심이 수긍함: [s16] "피고가 이 사건 대지에 대한 근저당권을 설정받기 전에 대항요건 및 확정일자를 갖추었으므로" -/
   f7 : w.rivalDate = some 19981007
+  /-- [s16] 원문: "이 사건 미등기 다세대주택" -/
+  f8 : w.unregisteredHouse = true
+  /-- [s16] 원문: "피고의 근저당권에 기하여 신청된 이 사건 대지에 관한 경매절차에서" -/
+  f9 : w.landOnlySale = true
+  /-- [원심 서울고등법원 2004-04-27 선고 2003나40653 · a16] 원문: "소외 1은 그 소유인 광주군 퇴촌면"
+  상급심에서 파기·배척되지 않음: 원심이 다툼 없는 사실 등으로 인정한 기초사실이고, 상고이유는 미등기 주택 임차인의 대지 환가대금 우선변제권만 다투었다. 대법원은 상고를 기각했다. -/
+  f10 : w.landByLessor = true
+  /-- [원심 서울고등법원 2004-04-27 선고 2003나40653 · a32] 원문: "소외 5는 1998. 10. 7. 이 사건 대지에 관하여"
+  상급심이 수긍함: [s16] "피고가 이 사건 대지에 대한 근저당권을 설정받기 전에 대항요건 및 확정일자를 갖추었으므로" -/
+  f11 : w.landMortgage = some 19981007
+  /-- [원심 서울고등법원 2004-04-27 선고 2003나40653 · a90] 원문: "피고가 이 사건 대지에 관한 저당권 설정 당시에 이미 다세대주택이 존재하고 있었고"
+  상급심에서 파기·배척되지 않음: 임차인들이 1997. 3.까지 입주했다는 기초사실과 맞고 상고이유로 다투지 않았다. 대법원은 상고를 기각했다. -/
+  f12 : ∃ b : Nat, w.builtOn = some b ∧ b ≤ 19981007
 
-theorem holding (w : World) (hf : Findings w) : PriRequisites w := by
+theorem holding (w : World) (hf : Findings w) : PriRequisites w ∧ LandReach w ∧ w.unregisteredHouse = true := by
   have he : EffectiveBefore w 19981007 :=
     effective_intro w 19981007 19970301 19970304 hf.f4 hf.f5 (by decide) (by decide)
-  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f3, 19981007, hf.f7, ⟨he, 19970308, hf.f6, by decide⟩, fun _ => by decide⟩⟩
+  obtain ⟨b, hb, hle⟩ := hf.f12
+  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f3, 19981007, hf.f7, ⟨he, 19970308, hf.f6, by decide⟩, fun _ => by decide⟩⟩,
+    ⟨hf.f9, hf.f10, 19981007, b, hf.f11, hb, hle⟩, hf.f8⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,10 +76,15 @@ def model : World :=
     delivered := some 19970301
     registered := some 19970304
     fixedDate := some 19970308
-    rivalDate := some 19981007 }
+    rivalDate := some 19981007
+    unregisteredHouse := true
+    landOnlySale := true
+    landByLessor := true
+    landMortgage := some 19981007
+    builtOn := some 19970201 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

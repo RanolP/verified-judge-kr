@@ -177,7 +177,8 @@
      "name": "f3",
      "src": "s17",
      "quote": "위 83드1592호 이혼심판청구사건에 관하여 1983.10.18 선고한 심판을 취소하고",
-     "prop": "w.priorMarriageSubsisting = some true"
+     "prop": "w.priorDivorceUndone = some true",
+     "note": "전혼을 해소한 이혼심판이 재심에서 취소되었다는 사실이다. 그 심판은 1986. 2. 9. 확정되었다(s19). 전혼이 이어진 것으로 되는지는 규칙(법리 bigamy_revived)이 말한다."
     }
    ],
    "goal": "Cancellable w",
@@ -186,12 +187,15 @@
     "bigamy_revived"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
-   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
+   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, Or.inr hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
+   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorDivorceUndone := some true",
    "note": "1945. 7. 23. 혼인신고(s10), 이혼심판과 이혼신고·새 혼인신고(s14, s15), 재심에서 이혼심판 취소와 청구 기각(s17, s18), 확정(s19)의 순서다. 대법원이 원심의 사실인정을 정당하다고 했다(s22). 당초부터 이혼하지 않은 상태로 돌아갔다는 판단(s21)은 전제로 쓰지 않았다. 소의 종류와 사유는 s22가 소개한 상고이유(\"중혼의 성립 및 그 취소\")에서 옮겼고, 참조조문과 결론 문장(s21)은 쓰지 않았다.",
    "same_case_doctrine": [
     "bigamy_revived"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

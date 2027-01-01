@@ -39,8 +39,6 @@ structure Findings (w : World) : Prop where
   f5 : w.era = some .issuedBefore
 
 theorem holding (w : World) (hf : Findings w) : ¬ HoldsShares w := by
-  have _ := hf.f1
-  have _ := hf.f3
   exact fun h => not_transferOk_of_era w hf.f4 hf.f5 hf.f2 (by decide) h.2
 
 #assert_no_extra_axioms holding

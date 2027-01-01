@@ -97,14 +97,14 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "이를 전매한 사실",
+     "quote": "소유권이전등기를 경료하여 두었다가 이를 전매한",
      "prop": ".behind ∈ w.disposed"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "비싼값에 전매하는",
-     "prop": ".behind ∈ w.received"
+     "quote": "원고의 명의를 빌려 이 사건 임야에 관한 소유권이전등기를 경료하여 두었다가",
+     "prop": "w.nameAgreement = true"
     },
     {
      "name": "f4",
@@ -114,15 +114,18 @@
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ntaxed := some .holder",
+   "model": "titled := [.holder],\ndisposed := [.behind],\ntaxed := some .holder,\nnameAgreement := true",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "exact ⟨hf.f1, .truster hf.f3 hf.f2, hf.f4⟩",
    "doctrines_used": [
-    "nominal_transfer"
+    "truster_own_sale"
    ],
-   "note": "앞 판결(80누545) 법리. 원심 수긍은 s9 끝(\"정당하게 수긍이 가고\")이다.",
-   "same_case_doctrine": []
+   "note": "원고의 이름을 빌려 등기해 둔 권태균 등이 스스로 전매했다는 사실에 신탁자 자신의 양도 법리를 적용했다. \"비싼값에 전매하는\"은 투기 방법을 말하는 구절이라 대금 수령의 근거로 쓰지 않는다. 원심의 사실인정과 판단을 이 법원이 수긍했다(s9 끝).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

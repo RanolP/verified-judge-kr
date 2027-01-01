@@ -256,10 +256,12 @@
     "fix_reorg"
    ],
    "partial": {
-    "goal": "Fixes w .reorganization",
-    "proof": "exact Or.inl ⟨_, hf.f1⟩"
+    "goal": "¬ w.reorgKeepsOpen → Fixes w .reorganization",
+    "proof": "exact fun hn => ⟨Or.inl ⟨_, hf.f1⟩, hn⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "fix_reorg"
+   ]
   }
  ]
 }

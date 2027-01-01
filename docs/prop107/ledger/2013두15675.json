@@ -112,27 +112,32 @@
     {
      "name": "f2",
      "src": "s11",
-     "quote": "계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약",
+     "quote": "원고가 2009. 4. 7. 서울특별시로부터 이 사건 토지를 대금 3,600억 원에 매수하되, 계약금 360억 원은 계약체결일에 지급하고 나머지 3,240억 원은 계약체결일부터 5년 동안 6개월마다 균등하게 10회에 걸쳐 연부로 지급하기로 하는 이 사건 매매계약을 체결",
      "prop": "w.holding = some .installmentBuyer"
     },
     {
      "name": "f3",
      "src": "s11",
-     "quote": "건축 인·허가 업무 진행을 위한 토지사용승인",
+     "quote": "원고는 2010. 3. 12. 서울특별시로부터 건축 인·허가 업무 진행을 위한 토지사용승인을 받은",
      "prop": "w.useGrant = some .limitedPurpose"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "installment_use"
+    "installment_use",
+    "paid_means_transfer"
    ],
    "status": "proved",
-   "goal": "¬ ActualOwner w ∧ ¬ InstallmentBuyerLiable w",
-   "proof": "refine ⟨not_owner_of_installmentBuyer w hf.f2, fun h => ?_⟩\nrcases h.2.2 with g | g\n· have h := Nat.lt_of_le_of_lt hf.f1.1 g\n  exact absurd h (by decide)\n· have g := g.1\n  rw [hf.f3] at g; simp at g",
+   "goal": "¬ Liable w",
+   "proof": "have hH := hf.f2\nhave h10 := hf.f1.1\nintro h\nrcases h with h | h | h | h | h | h | h | h\n· exact not_owner_of_installmentBuyer w hH h.2\n· exact absurd (Nat.lt_of_le_of_lt h10 h.1) (by decide)\n· exact absurd (hH.symm.trans h.1) (by simp)\n· exact absurd (hH.symm.trans h.1) (by simp)\n· rcases h.2.2 with g | g\n  · exact absurd (Nat.lt_of_le_of_lt h10 g) (by decide)\n  · exact absurd (hf.f3.symm.trans g.1) (by simp)\n· exact absurd (hH.symm.trans h.1) (by simp)\n· exact h.2.2.2.2.2.1 hH\n· exact absurd (hH.symm.trans h.1) (by simp)",
    "model": "taxDate := 20100601\nholding := some .installmentBuyer\nuseGrant := some .limitedPurpose",
    "same_case_doctrine": [
     "installment_use"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "규칙이 아는 납세의무의 모든 갈래를 부정했다. 사실상 소유자도 아니고(대금 완납 전), 정해진 목적에 한한 사용승낙은 사용권이 아니어서 매수계약자 특칙에도 들지 않는다."
   }
  ]
 }

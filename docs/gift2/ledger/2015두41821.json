@@ -110,7 +110,11 @@
    "status": "proved",
    "same_case_doctrine": [
     "limit_listing"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 판결이 판단한 것은 제41조의3을 적용하거나 유추적용할 수 없다는 것뿐이다(s10·s11)."
+   }
   }
  ]
 }

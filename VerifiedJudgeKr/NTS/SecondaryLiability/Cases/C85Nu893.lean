@@ -23,21 +23,22 @@ namespace I1
 [s14] 원문: "원고는 소외 회사에게 부과되거나 소외 회사가 납부할 국세 등에 대하여 제2차 납세의무를 진다고 할 수 없을 것이다."
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원심이 확정한 바와 같이 원고가 소외 홍진건업주식회사로부터 건설설비면허만을 양수받았을 뿐이고, 그외의 소외 회사의 사업에 관한 권리는 일체 승계하지 아니하였다면 원고는 소외 회사에게 부과되거나 소외 회사가 납부할 국세 등에 대하여 제2차 납세의무를 진다고 할 수 없을 것이다" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s14] 원문: "원심이 확정한 바와 같이 원고가 소외 홍진건업주식회사로부터 건설설비면허만을 양수받았을 뿐이고, 그외의 소외 회사의 사업에 관한 권리는 일체 승계하지 아니하였다면" -/
+  f1 : w.takenOnly = some [.license]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.license] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

@@ -167,7 +167,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "토지의 효율적 이용을 위하여 주택건설용으로 취득한 토지 중  일부의 토지를 인접토지와 서로 교환하여",
-     "prop": "w.swapFit"
+     "prop": "w.swapFit",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -180,7 +181,10 @@
     "housing_swap"
    ],
    "goal": "Removed w",
-   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, hf.f9, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))"
+   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f4, hf.f5, hf.f9, ⟨19920810, 19930314, hf.f6, hf.f7, by decide, by decide, by decide⟩, Or.inr ⟨hf.f8, ha.a1⟩⟩))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

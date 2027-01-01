@@ -132,7 +132,7 @@
     "src": "s18",
     "quote": "신법 시행일 이후인 2010. 1.분부터 퇴직연금을 감액하여 지급하기로 한 이 사건 급여제한처분이 위법하다고 판단하고 말았으니, 이러한 원심의 판단에는 법률불소급의 원칙 및 공무원연금법에 의한 퇴직연금수급권의 이행기에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
    },
-   "note": "파기환송이지만 2010. 1.분부터 감액할 수 있다는 판단은 확정적이다. 신뢰보호 판단(s17)은 증명에 들어 있지 않다.",
+   "note": "파기환송이지만 2010. 1.분부터 감액할 수 있다는 판단은 확정적이다. 신뢰보호로 신법의 적용이 제한되지 않는다는 판단(s17)은 독립 근거가 없다.",
    "findings": [
     {
      "name": "f1",
@@ -191,7 +191,10 @@
    "model": "scheme := some .civil\nexit := some (.actual 20090430)\nhiredOn := some 20000101\ncrimes := some [⟨.dated 20090429 20090429, .intent, false⟩, ⟨.dated 20090429 20090429, .intent, false⟩]\npenalty := some .imprisonment\nfinalOn := some 20090819\npay := some .pension\npart := some .whole\ndueFrom := some 201001\ndueTo := some .onward\nreason := some .sentence",
    "same_case_doctrine": [
     "installments_after_2010"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

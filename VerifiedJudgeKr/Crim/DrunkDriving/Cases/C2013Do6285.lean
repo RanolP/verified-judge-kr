@@ -21,22 +21,26 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s15] 원문: "이 부분 공소사실을 무죄로 판단한 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: later_reading, slight_excess_other
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고인은 2012. 7. 8. 01:45경까지 ‘○○국수’에서 안주와 함께 소주 4잔 정도를 마신 사실, ② 이후 피고인은 운전을 시작하여 02:08경까지 운전을 하였고" -/
   f1 : w.actDate = some 20120708
   /-- [s11] 원문: "이후 피고인은 운전을 시작하여 02:08경까지 운전을 하였고" -/
   f2 : w.operation = some .drove
+  /-- [s11] 원문: "경찰로부터 호흡측정을 받았는데, 그 혈중알코올농도는 0.080%로 측정된 사실, ③ 이에 피고인이 채혈측정을 요구하여 02:43경 서울성북성심의원에서 채혈이 이루어졌으며, 감정의뢰를 받은 국립과학수사연구원의 감정결과에 의한 혈중알코올농도는 0.201%로 측정된 사실" -/
+  f3 : w.bac = some (.withOther (.later 201) 80)
+  /-- [s11] 원문: "피고인은 2012. 7. 8. 01:45경까지 ‘○○국수’에서 안주와 함께 소주 4잔 정도를 마신 사실, ② 이후 피고인은 운전을 시작하여 02:08경까지 운전을 하였고" -/
+  f4 : w.sinceDrink = some 23
+  /-- [s14] 원문: "운전을 종료한 때로부터 35분이 경과한 시점에서 측정된" -/
+  f5 : w.sinceDrive = some 35
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "실제 운전 시점의 혈중알코올농도가 위 처벌기준치를 초과하였다고 단정할 수는 없다고 할 것이다" -/
-  a1 : ¬ ∃ b, w.bac = some b ∧ 200 ≤ b
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Tier w 200 := by
-  exact fun h => ha.a1 h.2.2
+theorem holding (w : World) (hf : Findings w) : ¬ Tier w 200 := by
+  exact fun h => not_bacAtLeast_of_both w 200 80 (.later 201) hf.f3
+    (fun p => p.1 ⟨⟨23, hf.f4, by decide⟩, ⟨35, hf.f5, by decide⟩, by decide, by decide⟩) (fun p => absurd p.1 (by decide)) h.2.2
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +48,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Tier w 2
 def model : World :=
   { World.base with
     actDate := some 20120708
-    operation := some .drove }
+    operation := some .drove
+    bac := some (.withOther (.later 201) 80)
+    sinceDrink := some 23
+    sinceDrive := some 35 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

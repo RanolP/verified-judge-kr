@@ -113,18 +113,22 @@
      "name": "a1",
      "src": "s9",
      "quote": "그 설립형식을 갖추기 위하여 주거지에서 농사를 짓고 있던 형인 원고를 그 설립발기인의 한 사람으로 하고 원고 이름으로 발행주식 중 200주를 인수하여 주주명부에 등재하고 소외 회사의 감사로 선임된 양 등기하였을 뿐 원고는 위 소외 회사의 주주나 감사로서의 권한을 행사하여 회사경영에 참여한 바가 없다",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "disputed": true
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member"
+    "register_proof"
    ],
    "status": "proved",
-   "note": "검토 필요: s9 앞부분은 \"원고가 200주 … 각 소유하고 있고\"라고 적지만, 이어서 그 200주는 동생(소외 1)이 설립형식을 갖추려고 원고 이름으로 인수하여 주주명부에 올린 것일 뿐이라고 한다. 그래서 본인 보유를 owned가 아니라 주주명부 등재(registered)로 옮기고, 차명 등재라는 인정을 평가(nominal)로 받았다. 본인 보유를 owned로 읽으면 이 증명은 서지 않는다(그 경우 법원의 이유는 '운영을 실질적으로 지배할 수 있는 지위'이고 1993년 전 규칙에는 그 요건이 없어 rule_conflict 쪽이 된다). 동생 소외 1의 13,000주(65%), 소외 2의 3,800주, 소외 3의 2,700주는 증명에 쓰지 않아 옮기지 않았다(소외 2·3과 원고의 관계는 판결문에 없다). 감사로 등기되어 있다는 사실은 1994~1998년 라목의 officerPost에만 쓰이는 어휘라 옮기지 않았다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다.",
+   "note": "검토 필요: s9 앞부분은 \"원고가 200주 … 각 소유하고 있고\"라고 적지만, 이어서 그 200주는 동생(소외 1)이 설립형식을 갖추려고 원고 이름으로 인수하여 주주명부에 올린 것일 뿐이라고 한다. 그래서 본인 보유를 owned가 아니라 주주명부 등재(registered)로 옮기고, 차명 등재라는 인정을 평가(nominal)로 받았다. 본인 보유를 owned로 읽으면 이 증명은 서지 않는다(그 경우 법원의 이유는 '운영을 실질적으로 지배할 수 있는 지위'이고 1993년 전 규칙에는 그 요건이 없어 rule_conflict 쪽이 된다). 동생 소외 1의 13,000주(65%), 소외 2의 3,800주, 소외 3의 2,700주는 증명에 쓰지 않아 옮기지 않았다(소외 2·3과 원고의 관계는 판결문에 없다). 감사로 등기되어 있다는 사실은 1994~1998년 라목의 officerPost에만 쓰이는 어휘라 옮기지 않았다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. [2027-01] 동생이 \"원고 이름으로 … 200주를 인수하여\" 올렸다는 사실만 보면 차명으로 풀 수 있으나, 같은 문장이 \"원고가 200주 … 각 소유하고 있고\"라고도 적고 대법원의 이유는 운영을 지배할 지위가 없다는 것이다. 사실만으로 정해진다고 할 수 없어 평가를 전제로 남겼다.",
    "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 100, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

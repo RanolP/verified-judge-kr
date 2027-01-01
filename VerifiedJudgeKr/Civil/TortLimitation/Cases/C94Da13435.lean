@@ -21,25 +21,21 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s11] 원문: "피고가 당초 목적한 학교설립 허가가 거부된 때에 불법행위가 성립됨을 전제로 하는 위 주장은 받아들일 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: repurchase_loss
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1990.11.15. 예비적청구로서 이 사건 손해배상청구소송을 추가하여" -/
   f1 : w.claimDate = some 19901115
+  /-- [s9] 원문: "소유권이전등기절차를 경료하여 준 1987.1.19. 무렵" -/
+  f2 : ∃ x, w.repurchaseLostOn = some x ∧ 19870101 ≤ x ∧ x ≤ 19870131
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "피고의 행위가 원고들에게 불법행위로 되는 시점은 피고가 이 사건 각 토지를 위 △△학원에게 매도하여 소유권이전등기를 경료함으로써 원고들의 환매권을 상실시킨 때로 보아야 할 것이므로" -/
-  a1 : ∀ t, w.tortOn t → 19870101 ≤ t ∧ t ≤ 19870131
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
-  refine not_long_of_tort w 19901115 hf.f1 (fun t ht => ?_)
-  have h5 : 19901115 ≤ addYears t 5 := le_addYears_of_le (ha.a1 t ht).1 (by decide)
-  unfold longYears
-  split
-  · exact h5
-  · exact Nat.le_trans h5 (by unfold addYears; omega)
+theorem holding (w : World) (hf : Findings w) : LongInTime w := by
+  obtain ⟨x, hx, h1, _⟩ := hf.f2
+  refine ⟨19901115, hf.f1, not_longDone_of_unrealized (n := x) (fun e he => .repurchase _ hx he) ?_⟩
+  exact Nat.le_trans (le_addYears_of_le (n := 5) h1 (by decide)) (Nat.add_le_add_left (Nat.mul_le_mul_right _ (five_le_longYears w)) _)
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +43,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLaps
 def model : World :=
   { World.base with
     claimDate := some 19901115
-    tortOn := fun d => d = 19870119 }
+    repurchaseLostOn := some 19870119 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨19870119, rfl, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -106,19 +106,33 @@
      "src": "s9",
      "quote": "소유권이전등기를 함으로써",
      "prop": "w.registeredOwn"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "그 계약의 합의해제를 이유로 그 등기를 말소한",
+     "prop": "w.postEvent = some .agreedRescission"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "그 소유권을 취득한 후 그 계약의 합의해제를 이유로",
+     "prop": "w.postAfter = some true"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ Undone w",
+   "goal": "¬ Excepted w → Liable w ∧ ClaimStands w",
    "doctrines_used": [
     "form",
-    "rescission_after"
+    "post_rescission"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
-   "model": "subject := .property\ncause := .gift\nregisteredOwn := True",
-   "same_case_doctrine": [
-    "rescission_after"
-   ]
+   "proof": "intro he\nrefine ⟨liable_of_acquired hf.f1 ?_ ?_ he, hf.f5, ?_⟩\n· simp only [Acquired, hf.f2]\n  exact Or.inl ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩\n· simp [NonTaxed, hf.f2]\n· simp only [hf.f4]\n  exact Or.inr (Or.inl hf.f3)",
+   "model": "subject := .property\ncause := .gift\nregisteredOwn := True\npostEvent := some .agreedRescission\npostAfter := some true",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 합의해제에도 불구하고 이 취득에 대한 부과처분이 정당하다는 것이고, 다툰 합의해제가 영향이 없다는 것까지 증명했다. 가정이 든 그 밖의 사정(이미 취득함, 등기·계약의 무효, 법정 기간 안의 해제, 기부채납 조건, 조합원 간주, 국가 등의 취득)은 이 판결에 주장도 판단도 없다."
+   }
   }
  ]
 }

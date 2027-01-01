@@ -77,7 +77,7 @@
     "src": "s8",
     "quote": "결국 양도가액과 취득가액을 모두 같은조 제1항 제1호 (나)목에 따라 지방세법상의 과세시가표준액에 의한 가액을 기준시가로 하여 이를 근거로 양도차익을 계산하여야 할 것임에도"
    },
-   "note": "원심은 구 시행령 제170조 제1항 단서(환산가액)가 무효여서 양도·취득가액 모두 기준시가에 의해야 한다고 판단했고, 대법원은 이를 전제로 기준시가의 산정방법(시행령 제115조)만 달리 보아 파기환송했다. 이 쟁점(과세관청이 쓴 혼합 기준)은 받아들여지지 않은 것으로 보았다. 기준시가 산정방법 자체는 규칙에 없다.",
+   "note": "원심은 구 시행령 제170조 제1항 단서(환산가액)가 무효여서 양도·취득가액 모두 기준시가에 의해야 한다고 했고, 대법원은 이를 전제로 기준시가의 산정방법(시행령 제115조)을 달리 보아 파기환송했다. 과세관청이 쓴 혼합 기준을 쓸 수 없다는 점과, 취득 당시 특정지역이 아니었으므로 양쪽 모두 지방세법상의 과세시가표준액으로 정해야 한다는 점을 함께 증명했다.",
    "findings": [
     {
      "name": "f1",
@@ -122,17 +122,30 @@
      "src": "s7",
      "quote": "구 소득세법(1980.12.13. 법률 제3271호로서 개정되기 전의 것) 제23조 제4항",
      "prop": "w.lawBefore = some 3271"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "위 부동산 소재지가 1978.2.15 특정지역으로 고시(1978.2.10부터 적용됨)된 사실",
+     "prop": "w.multiplierZone = some 19780210",
+     "note": "고시일(1978.2.15)이 아니라 적용일을 옮겼다. 어느 쪽이든 취득일(1969.6.2)보다 뒤다."
     }
    ],
    "assessments": [],
-   "goal": "Unlawful w",
+   "goal": "Unlawful w ∧ StdByLocalTax w",
    "doctrines_used": [
-    "mixed_proviso_void"
+    "mixed_proviso_void",
+    "zone_at_acq"
    ],
    "status": "proved",
-   "proof": "simp only [Unlawful, hf.f5]\nexact Or.inl ⟨by simp [OldActualEra, LawLacks, Lacks, hf.f1], by simp [DecHas, Has, hf.f1]⟩",
-   "model": "transferDate := some 19800929\nacqDate := some 19690602\ntransferPrice := some 181260000\nassessed := .mixed\ndecreeBefore := some 10120\nlawBefore := some 3271",
-   "same_case_doctrine": []
+   "proof": "constructor\n· simp only [Unlawful, hf.f5]\n  exact Or.inl ⟨by simp [OldActualEra, LawLacks, Lacks, hf.f1], by simp [DecHas, Has, hf.f1]⟩\n· exact ⟨by simp [DecHas, Has, hf.f1], by simp [DecLacks, Lacks, hf.f1], hf.f3, _, _, hf.f2, hf.f8, by decide⟩",
+   "model": "transferDate := some 19800929\nacqDate := some 19690602\ntransferPrice := some 181260000\nassessed := .mixed\ndecreeBefore := some 10120\nlawBefore := some 3271\nmultiplierZone := some 19780210",
+   "same_case_doctrine": [
+    "zone_at_acq"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

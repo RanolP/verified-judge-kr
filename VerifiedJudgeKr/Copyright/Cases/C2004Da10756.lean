@@ -33,8 +33,8 @@ structure Findings (w : World) : Prop where
   f2 : w.copiedAndDistributed
   /-- [s9] 원문: "음반제작자로부터만 이용허락을 받아" -/
   f3 : w.producerLicenseOnly
-  /-- [s9] 원문: "그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채" -/
-  f4 : ¬ w.holderLicense
+  /-- [s9] 원문: "이 사건 음악저작물의 저작권자들이나 그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채" -/
+  f4 : w.noDirectLicense
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction ∧ Infringes w .distribution := by
-  exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩
+  exact ⟨⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩, ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,7 +54,7 @@ def model : World :=
     managedByClaimant := True
     copiedAndDistributed := True
     producerLicenseOnly := True
-    holderLicense := False
+    noDirectLicense := True
     specialGrantRecognized := False
     workUndisputed := True }
 
@@ -84,8 +84,8 @@ structure Findings (w : World) : Prop where
   f2 : w.copiedAndDistributed
   /-- [s9] 원문: "음반제작자로부터만 이용허락을 받아" -/
   f3 : w.producerLicenseOnly
-  /-- [s9] 원문: "그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채" -/
-  f4 : ¬ w.holderLicense
+  /-- [s9] 원문: "이 사건 음악저작물의 저작권자들이나 그들과 신탁계약을 맺은 피고로부터 저작물에 관한 이용허락을 받지 않은 채" -/
+  f4 : w.noDirectLicense
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -95,8 +95,8 @@ structure Assessments (w : World) : Prop where
   a2 : w.workUndisputed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : (Infringes w .reproduction ∧ CanAssert w .reproduction) ∧ (Infringes w .distribution ∧ CanAssert w .distribution) := by
-  have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩
-  have hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnlyNoSpecial hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩
+  have hr : Infringes w .reproduction := ⟨.undisputed ha.a2, .managed hf.f1, .copied hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inl rfl)⟩
+  have hd : Infringes w .distribution := ⟨.undisputed ha.a2, .managed hf.f1, .distributed hf.f2, .producerOnly hf.f3 ha.a1 hf.f4 (Or.inr rfl)⟩
   exact ⟨⟨hr, .againstInfringer hr⟩, ⟨hd, .againstInfringer hd⟩⟩
 
 #assert_no_extra_axioms holding
@@ -107,7 +107,7 @@ def model : World :=
     managedByClaimant := True
     copiedAndDistributed := True
     producerLicenseOnly := True
-    holderLicense := False
+    noDirectLicense := True
     specialGrantRecognized := False
     workUndisputed := True }
 

@@ -110,7 +110,11 @@
    "goal": "¬ QualifiedTechBusiness w",
    "proof": "simp [QualifiedTechBusiness, hf.f2]",
    "note": "법리(자격 요건)는 이 판결에 일반 명제로 적혀 있지 않고 95누17793·98두2119에서 가져왔다. 제1호 (다)목은 판단하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 결론은 시행령 제35조 제2호 (다)목의 면세대상 인적용역이 아니라는 것이고 목표도 그것이다"
+   }
   }
  ]
 }

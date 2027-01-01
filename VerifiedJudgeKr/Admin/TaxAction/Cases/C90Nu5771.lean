@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: no_reason_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1989.9.27.자로 이를 거부하는 취지의 회신" -/
   f1 : w.act = some .refusalReply
   /-- [s9] 원문: "상속지분에 따라 판시와 같이 감액변경하여 달라는 신청" -/
   f2 : w.request = some .correctionClaim
-  /-- [s9] 원문: "상속세법에서 규정하고 있지 아니한" -/
-  f3 : w.claimBasis = some .notProvided
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .noClaimRight .notProvided hf.f1 hf.f2 hf.f3
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "상속세법에서 규정하고 있지 아니한" -/
+  a1 : w.claimBasis = some .notProvided
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
+  exact .noClaimRight .notProvided hf.f1 hf.f2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     request := some .correctionClaim
     claimBasis := some .notProvided }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -461,23 +461,6 @@
     },
     {
      "name": "f2",
-     "src": "s15",
-     "quote": "이 사건 신축아파트의 소유권을 취득한 후 제3자에게 양도한",
-     "prop": "w.housing = true",
-     "note": "양도 자산이 아파트(주택)다. s22도 '이 사건 신축주택'이라고 적는다."
-    },
-    {
-     "name": "f3",
-     "src": "whole",
-     "prop": "w.decedentAcq = none"
-    },
-    {
-     "name": "f4",
-     "src": "whole",
-     "prop": "w.donorAcq = none"
-    },
-    {
-     "name": "f5",
      "src": "b22",
      "quote": "2006. 5. 22. 이를 17억 1,000만 원에 양도하였다",
      "prop": "w.transferDate = some 20060522",
@@ -487,7 +470,7 @@
      }
     },
     {
-     "name": "f6",
+     "name": "f3",
      "src": "b23",
      "quote": "세율을 50%(보유기간 1년 미만)로 하여 양도소득세 예정신고를 하였다",
      "prop": "w.applied = .shortTerm .under1y",
@@ -497,7 +480,7 @@
      }
     },
     {
-     "name": "f7",
+     "name": "f4",
      "src": "b18",
      "quote": "원고 부부는 2003. 12. 22. 위 매매계약에 따른 매매대금을 모두 지급하고",
      "prop": "w.rightSettled = some 20031222",
@@ -507,7 +490,7 @@
      }
     },
     {
-     "name": "f8",
+     "name": "f5",
      "src": "b21",
      "quote": "이 사건 신축주택은 2006. 1. 27. 사용승인을 받았다",
      "prop": "w.completedDay = some 20060127",
@@ -515,6 +498,12 @@
       "how": "undisturbed",
       "note": "대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다."
      }
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "이 사건 조합원 수분양권을 양수한 원고 부부가",
+     "prop": "w.originalMember = some false"
     }
    ],
    "assessments": [],
@@ -522,13 +511,16 @@
     "successor_member_holding"
    ],
    "status": "proved",
-   "model": "asset := .realEstate\nhousing := true\ntransferDate := some 20060522\napplied := .shortTerm .under1y\nrightSettled := some 20031222\ncompletedDay := some 20060127",
-   "note": "결론은 옛 값(lawful)과 같다. 승계조합원의 보유기간은 신축주택의 취득일부터 센다는 법리(s11)는 acqDate를 그 자산의 취득일로 적는 것으로만 반영되는데, 날짜가 없어 옮기지 못했다.",
+   "model": "asset := .realEstate\ntransferDate := some 20060522\napplied := .shortTerm .under1y\nrightSettled := some 20031222\ncompletedDay := some 20060127\noriginalMember := some false",
+   "note": "결론은 옛 값(lawful)과 같다. 승계조합원의 보유기간은 신축주택의 취득일부터 센다는 법리(s11)는 acqDate를 그 자산의 취득일로 적는 것으로만 반영되는데, 날짜가 없어 옮기지 못했다. [2027-01 점검] 쓰지 않던 전제를 지우고 승계조합원이라는 사실(f6)을 규칙의 조건으로 더했다. 목표를 처분이 적용한 세율 구분과 묶었다. 취득일은 사용승인일로 세었고, 신고한 취득일(2006. 3. 28.)로 세어도 1년 미만이다.",
    "same_case_doctrine": [
     "successor_member_holding"
    ],
-   "goal": "ShortTermBuilt w .under1y",
-   "proof": "exact ⟨Or.inl hf.f1, 20060127, 20060522, hf.f5, ⟨20031222, hf.f7, hf.f8, by decide⟩, by decide, by simp only [HeldUnder]; decide⟩"
+   "goal": "w.applied = .shortTerm .under1y ∧ ShortTermBuilt w .under1y",
+   "proof": "exact ⟨hf.f3, Or.inl hf.f1, 20060127, 20060522, hf.f2, ⟨hf.f6, 20031222, hf.f4, hf.f5, by decide⟩, by decide, by simp only [HeldUnder]; decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: one_person
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "임시주주총회가 실제로 개최된 사실이 없음에도 주주총회의 결의가 있었던 것처럼 주주총회 의사록만 형식적으로 작성된 것으로 보이는" -/
-  f1 : w.held = some false
-  /-- [s20] 원문: "임시주주총회가 실제로 개최된 사실이 없음에도 주주총회의 결의가 있었던 것처럼 주주총회 의사록만 형식적으로 작성된 것으로 보이는" -/
-  f2 : w.allAgreed = some false
   /-- [s15] 원문: "대표이사 소외 1 외 2인 81,841주(90.9%), 소외 2 2,679주(3.0%), 소외 3 2,000주(2.2%), 피고 1,578주(1.8%), 소외 4 952주(1.1%), 소외 5 950주(1.0%)로 구성되어 있었다" -/
-  f3 : w.soleShareholder = some false
+  f1 : w.soleShareholder = some false
 
-theorem holding (w : World) (hf : Findings w) : Nonexistent w := by
-  exact nonexistent_of_not_held w hf.f1 (uncured w hf.f2 hf.f3)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "임시주주총회가 실제로 개최된 사실이 없음에도 주주총회의 결의가 있었던 것처럼 주주총회 의사록만 형식적으로 작성된 것으로 보이는" -/
+  a1 : w.held = some false
+  /-- [s20] 원문: "임시주주총회가 실제로 개최된 사실이 없음에도 주주총회의 결의가 있었던 것처럼 주주총회 의사록만 형식적으로 작성된 것으로 보이는" -/
+  a2 : w.allAgreed = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Nonexistent w := by
+  exact nonexistent_of_not_held w ha.a1 (uncured w ha.a2 hf.f1)
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     allAgreed := some false
     soleShareholder := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

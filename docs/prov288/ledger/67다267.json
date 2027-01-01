@@ -156,14 +156,17 @@
    "assessments": [],
    "model": "remedy := some .objection\nmeasure := some .attachment\napplicant := some .subrogee",
    "doctrines_used": [
-    "subrogation"
+    "subrogation_objection"
    ],
    "status": "proved",
    "goal": "¬ Standing w",
    "proof": "simp [Standing, hf.f1, hf.f3]",
    "same_case_doctrine": [
-    "subrogation"
-   ]
+    "subrogation_objection"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

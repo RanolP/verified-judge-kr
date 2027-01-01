@@ -56,11 +56,13 @@ namespace I3
 
 법원의 결론: 면세 대상이 아니다
 [s33] 원문: "이를 부가가치세가 면제되는 토지의 공급으로 볼 수는 없다는 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: facilityNotLand
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "소외 극동건설주식회사에게 위 공사를 도급하여 위 회사가 원고의 부담하에 총공사비 금 2,739,020,000원을 들여 공사를 마친 사실" -/
+  /-- [s23] 원문: "원고가 이 사건 항만시설을 축조하여 국가에 기부채납한 것" -/
   f1 : w.activity = .facilityDonation
 
 theorem holding (w : World) (hf : Findings w) : ¬ LandExempt w := by

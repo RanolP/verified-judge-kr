@@ -134,7 +134,11 @@
    "proof": "constructor\n· simp [exemptAge, extended, hf.f1, hf.f2, hf.f3, exemptAges, Date.year]\n· simp [AgeExempt, extended, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, exemptAges, Date.year]",
    "same_case_doctrine": [
     "law_at_removal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "면제 연령과 처분일에 아직 면제되지 않았다는 것까지만 증명한다. 결론 문장(s9)은 신체검사통지처분이 적법하다고까지 말하므로 약한 목표로 둔다(2027-01 점검)."
   }
  ]
 }

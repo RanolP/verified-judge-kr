@@ -25,24 +25,29 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: collateral
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "원고가 국민은행 등에 대한 정기예금을 담보로 제공" -/
   f1 : w.pay = .collateral
+  /-- [s16] 원문: "소외 회사들은 위 각 정기예금 예치 후 곧바로 이를 담보로 국민은행 등으로부터 담보제공액과 동일한 금액을 각 대출받은 사실" -/
+  f2 : w.lentByBank = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ LoanTarget w := by
   intro h
-  exact (by simp [LendingLike, hf.f1] : ¬ LendingLike w) h.1.2.1
+  have h1 := h.1.2.1
+  simp only [LendingLike, hf.f1] at h1
+  exact h1.1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    pay := .collateral }
+    pay := .collateral
+    lentByBank := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

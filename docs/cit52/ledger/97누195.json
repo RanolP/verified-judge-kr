@@ -207,7 +207,7 @@
     "src": "s17",
     "quote": "원고 회사의 이 사건 주식 양도는 저가양도에 해당하지 아니한다고 판단하였다"
    },
-   "note": "원심의 사실인정과 판단은 s18에서 정당하다고 받아들여졌다. 거래가액은 감액 뒤의 1주당 1,495원이다. 우성산업과 우성타이어의 출자관계(특수관계)는 지분율을 계산해야 해서 옮기지 않았고 증명에도 쓰지 않았다. 대우증권의 평가액(1주당 4,492.5원)과 미쉐린과의 거래가액(4,400원)은 법원이 시가로 보지 않아 '시가 불분명' 판단(a1)으로만 받았다.",
+   "note": "원심의 사실인정과 판단은 s18에서 정당하다고 받아들여졌다. 거래가액은 감액 뒤의 1주당 1,495원이다. 우성산업과 우성타이어의 출자관계(특수관계)는 지분율을 계산해야 해서 옮기지 않았고 증명에도 쓰지 않았다. 대우증권의 평가액(1주당 4,492.5원)과 미쉐린과의 거래가액(4,400원)은 법원이 시가로 보지 않아 '시가 불분명' 판단(a1)으로만 받았다. [2027-01 강도] 객관적 교환가치라는 법리는 시가가 불분명하다는 판단(a1)에 이미 들어 있고 증명이 따로 기대지 않아 법리에서 뺐다.",
    "findings": [
     {
      "name": "f1",
@@ -245,25 +245,42 @@
      "name": "a1",
      "src": "s16",
      "quote": "이 사건 주식의 시가는 불분명한 경우에 해당되고",
-     "prop": "∀ c, ¬ ComparableOk w c"
+     "prop": "∀ c, ¬ ComparableOk w c",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s17",
      "quote": "상속세법시행령 제5조 소정의 유가증권 평가에 관한 규정에 의하여 평가한 가액인 1주당 금 1,412원을 기준으로 저가양도 여부를 가려야 할 것",
      "prop": "Market w 1412",
-     "note": "원심의 판단이고 대법원이 s18에서 정당하다고 했다. 1999년 전 거래는 비상장주식도 감정가액이 시가가 될 수 있어, 시가를 보충적 평가액으로 정한 이 판단이 필요하다. 감정가액의 유무는 판결문에 없고 다툰 흔적도 없다."
+     "note": "원심의 판단이고 대법원이 s18에서 정당하다고 했다. 1999년 전 거래는 비상장주식도 감정가액이 시가가 될 수 있어, 시가를 보충적 평가액으로 정한 이 판단이 필요하다. 감정가액의 유무는 판결문에 없고 다툰 흔적도 없다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Denied w",
-   "doctrines_used": [
-    "comparable_fit"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "apply not_denied_of_not_type\nintro ht\nsimp only [TypeMet, hf.f1] at ht\nobtain ⟨m, hm, hlt, _⟩ := ht\nrw [hf.f2] at hlt\nhave h0 := ha.a2\ngeneralize hk : (1412 : Int) = k at h0\ncases hm with\n| comparable c hc => exact ha.a1 c hc\n| listedClose v h1 h2 h3 => rw [hf.f3] at h1; cases h1\n| listedCloseControl v h1 => rw [hf.f3] at h1; cases h1\n| appraisal v h1 h2 h3 =>\n  cases h0 with\n  | comparable c hc => exact ha.a1 c hc\n  | listedClose _ g _ _ => rw [hf.f3] at g; cases g\n  | listedCloseControl _ g _ _ _ _ _ => rw [hf.f3] at g; cases g\n  | appraisal _ _ _ g => rw [g] at h3; cases h3; omega\n  | appraisalAvg _ _ _ _ g _ _ _ => rw [g] at h3; cases h3\n  | supplementary _ _ g _ _ =>\n    rcases g with g | g\n    · rw [g] at h3; cases h3\n    · exact g h2\n  | rate _ g _ => simp [hf.f1] at g\n| appraisalAvg v₁ v₂ h1 h2 h3 =>\n  cases h0 with\n  | comparable c hc => exact ha.a1 c hc\n  | listedClose _ g _ _ => rw [hf.f3] at g; cases g\n  | listedCloseControl _ g _ _ _ _ _ => rw [hf.f3] at g; cases g\n  | appraisal _ _ _ g => rw [g] at h3; cases h3\n  | appraisalAvg _ _ _ _ g _ _ _ => rw [g] at h3; cases h3; omega\n  | supplementary _ _ g _ _ =>\n    rcases g with g | g\n    · rw [g] at h3; cases h3\n    · exact g h2\n  | rate _ g _ => simp [hf.f1] at g\n| supplementary v h1 h2 h3 h4 =>\n  rw [hf.f4] at h3\n  cases h3\n  omega\n| rate r h1 h2 => simp [hf.f1] at h1",
    "model": "form := .transfer\nprice := 1495\nqty := 3332000\nasset := .unlistedShare\nsupplementary := some 1412\nsupplementaryLawful := True",
    "consistent_proof": "have hc : ∀ c, ¬ ComparableOk model c := by\n  intro c h\n  simp [ComparableOk, model, World.base] at h\nexact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨hc, .supplementary 1412 hc (Or.inl rfl) rfl trivial⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제46조",
+      "quote": "특수관계에 있는 자에게 자산을 시가에 미달하게 양도한 때",
+      "via": "97누195 s11"
+     },
+     {
+      "law": "법인세법시행규칙",
+      "article": "제16조의2",
+      "quote": "상속세법시행령 제5조 소정의 유가증권 평가에 관한 규정을 준용하여 평가한 가액에 의한다",
+      "via": "97누195 s14"
+     }
+    ]
+   }
   }
  ]
 }

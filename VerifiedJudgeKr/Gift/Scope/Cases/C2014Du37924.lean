@@ -66,12 +66,10 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "법 제2조 제3항, 제41조의4 제1항 제1호, 제42조 제1항 제2호 등을 적용하여" -/
   f4 : w.grounds = [.comprehensive, .loan, .useOfService]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s22] 원문: "특수관계에 있지 아니한 소외인" -/
   a1 : ¬ w.lenderRelated
-  /-- [s22] 원문: "특수관계에 있지 아니한 소외인" -/
-  a2 : ¬ w.relatedToCounterparty
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotChargeable w := by
   refine Or.inr (Or.inr ⟨by simp [hf.f4], ?_⟩)
@@ -90,7 +88,7 @@ def model : World :=
     deal := .moneyLoan, grounds := [.comprehensive, .loan, .useOfService] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

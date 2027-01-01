@@ -25,17 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: abuse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "2012. 9. 6.부터 같은 해 12. 4.까지" -/
   f1 : ∃ d, w.auditStart = some d ∧ 20120906 ≤ d
-  /-- [s13] 원문: "세무조사를 통하여 압박하는 방법으로 소외 1로 하여금 토지 소유권을 반환하게 하기 위하여" -/
+  /-- [s13] 원문: "그는 세무조사를 통하여 압박하는 방법으로 소외 1로 하여금 토지 소유권을 반환하게 하기 위하여 2012년 1월경 소외 1 및 소외 4에 대한 부동산 탈세제보서를 직접 작성한 후" -/
   f2 : w.privatePurpose = true
   /-- [s8] 원문: "법인세통합조사를 실시하여 소외 1이 2004. 12. 31. 그 소유의 이 사건 회사 주식 1,009주를 원고에게 명의신탁한 사실을 확인하고, 피고에게 과세자료를 통보하였다" -/
   f3 : w.basedOnAudit = true
+  /-- [s18] 원문: "이 사건 탈세제보서 및 세무조사 관할 조정승인에 근거하여 소외 1 및 이 사건 회사를 비롯하여 소외 1과 관련이 있는 회사들을 세무조사 대상자로 선정하고" -/
+  f4 : w.auditLaunchedByIt = true
 
 theorem holding (w : World) (hf : Findings w) : AbuseDefect w := by
-  refine ⟨?_, Or.inl hf.f2, hf.f3⟩
+  refine ⟨?_, Or.inl ⟨hf.f2, hf.f4⟩, hf.f3⟩
   obtain ⟨d, hd, h⟩ := hf.f1
   exact ⟨d, hd, Nat.le_trans (by decide) h⟩
 
@@ -46,10 +48,11 @@ def model : World :=
   { World.base with
     auditStart := some 20120906
     privatePurpose := true
-    basedOnAudit := true }
+    basedOnAudit := true
+    auditLaunchedByIt := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

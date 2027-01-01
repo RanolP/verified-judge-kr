@@ -118,32 +118,46 @@
      "src": "s8",
      "quote": "1989년 1년 동안 제조회사인 위 동양시멘트주식회사로부터는 계약물량보다도 48,200톤이나 적은 31,800톤만을 구입한 반면에 위 주성시멘트상사로부터는 계약물량보다도 많은 97,374.59톤을 구입한 사실",
      "prop": "19890101 ≤ w.actDate ∧ w.actDate ≤ 19891231"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "시멘트 97,374.59톤을 시멘트제조회사로부터의 구입가격보다 톤당 2,181.82원 높은 가격으로 구입한 사실",
+     "prop": "∃ c, c ∈ w.comparables ∧ c.amount < w.price",
+     "note": "제조회사에서 직접 살 때의 가격이 있고 산 가격이 그보다 높다는 것만 옮겼다(가격의 금액은 판결문에 없다)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "출자자로부터 자산을 시가를 초과하여 매입하여",
-     "prop": "AboveAny w",
-     "note": "시가의 금액은 판결문에 없다(차액 톤당 2,181.82원과 '5% 정도'만 있다). 그래서 시가 초과를 법원의 판단으로 받았다."
+     "quote": "그보다 고가인 대리점판매가격으로 시멘트를 구입하였다면, 이는 경제적 합리성을 무시한 비정상적인 거래로서 법인세법 제20조, 같은법시행령 제46조 제2항 제4호 소정의 출자자로부터 자산을 시가를 초과하여 매입하여",
+     "prop": "∀ c ∈ w.comparables, c.unrelated = true ∧ w.comparableFit c",
+     "note": "제조회사에서 직접 살 수 있었던 가격을 시가로 본 판단이다. 산 가격이 시중 대리점시세와 같다는 사실(s8)이 있는데도 그렇게 보았다. 시가를 초과했다는 것은 이 판단과 가격 차이(f7)에서 끌어낸다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "이는 경제적 합리성을 무시한 비정상적인 거래로서",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
    "doctrines_used": [
-    "rationality"
+    "rationality",
+    "comparable_fit"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ?_, ?_, ha.a2⟩\n· obtain ⟨h, hmem, hp⟩ := hf.f4\n  exact ⟨.shareholder h, hmem, by simp [TieQualifies, NotSmall, hp]⟩\n· simp only [TypeMet, hf.f3]\n  obtain ⟨m, hm, hlt⟩ := ha.a1\n  have hd := hf.f6.2\n  exact Or.inl ⟨m, hm, hlt, Or.inl (Or.inr (Nat.lt_of_le_of_lt hd (by decide)))⟩",
+   "proof": "refine ⟨Or.inl ?_, ?_, ha.a2⟩\n· obtain ⟨h, hmem, hp⟩ := hf.f4\n  exact ⟨.shareholder h, hmem, by simp [TieQualifies, NotSmall, hp]⟩\n· simp only [TypeMet, hf.f3]\n  obtain ⟨c, hc, hlt⟩ := hf.f7\n  exact Or.inl ⟨c.amount, .comparable c ⟨hc, (ha.a1 c hc).1, (ha.a1 c hc).2⟩, hlt, Or.inl (Or.inr (Nat.lt_of_le_of_lt hf.f6.2 (by decide)))⟩",
    "model": "form := .purchase\nactDate := 19890101\nprice := 2\ntiesFromTaxpayer := [.shareholder { permille := some 81 }, .shareholderRelative { permille := some 402 }]\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨{ permille := some 81 }, by simp [model, World.base], rfl⟩, ⟨{ permille := some 402 }, by simp [model, World.base], rfl⟩, by simp [model, World.base]⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by simp [model, World.base]⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨{ permille := some 81 }, by simp [model, World.base], rfl⟩, ⟨{ permille := some 402 }, by simp [model, World.base], rfl⟩, by simp [model, World.base], ⟨{ amount := 1 }, by simp [model], by decide⟩⟩, ⟨?_, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [model] at hc\nsimp [hc, model]",
+   "same_case_doctrine": [],
+   "note": "[2027-01 강도] 시가를 초과했다는 판단을 가격 차이라는 사실과 제조회사 가격이 시가라는 판단으로 나누었다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

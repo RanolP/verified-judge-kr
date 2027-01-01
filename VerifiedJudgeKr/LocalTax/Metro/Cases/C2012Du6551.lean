@@ -41,10 +41,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고가 이 사건 신축건물을 취득한 것은 동일한 과밀억제권역 안에서 본점 또는 주사무소를 이전하기 위함이었다" -/
-  a1 : w.hqOfficeUse
+  a1 : HqOfficeUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.tax = .acquisition ∧ (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ w.hqOfficeUse ∧ (LawOff w 5615 19990101 ∨ w.newBuild = some true) := by
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.tax = .acquisition ∧ (w.propPlace = some .seoul ∨ w.propPlace = some .capital) ∧ HqOfficeUse w ∧ (LawOff w 5615 19990101 ∨ w.newBuild = some true) := by
   exact ⟨hf.f3, Or.inl hf.f4, ha.a1, Or.inr hf.f5⟩
 
 #assert_no_extra_axioms partial_holding

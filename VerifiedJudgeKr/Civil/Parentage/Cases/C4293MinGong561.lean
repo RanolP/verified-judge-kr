@@ -20,10 +20,10 @@ namespace I1
 ## 쟁점 4293민공561-1 — hold-out(사후 검증)
 
 법원의 결론: 친생부인의 소를 거치지 않고 다툴 수 있다
-[s16] 원문: "친생자관계 부존재확인의 소라고 보아야 할 것이고"
+[s17] 원문: "동법 제847조 소정의 제소기간의 제한이 적용되지 아니한다고 할 것이므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고와 우 소외인간에 출생된 원고의 장남으로서 호적상 기재된 사실" -/
   f2 : w.plaintiff = some .husband
@@ -37,9 +37,11 @@ structure Findings (w : World) : Prop where
   f6 : w.childBorn = some 19510221 ∧ w.marriedAtBirth = true
   /-- [s20] 원문: "단기 4281년도부터는 박윤이와는 절교하고 내왕조차 하지 아니한 사실" -/
   f7 : w.living = some .apartNoContact
+  /-- [s14] 원문: "피고는 원고의 자로서 추정받을 수 없다는 전제하에서 제소된 것이니" -/
+  f8 : w.premiseUnpresumed = some true
 
-theorem holding (w : World) (hf : Findings w) : PresumptionOff w := by
-  exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))
+theorem holding (w : World) (hf : Findings w) : DenialRulesOff w := by
+  exact ⟨hf.f2, hf.f3, hf.f8, Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +54,11 @@ def model : World :=
     marriageEnded := some 19520801,
     childBorn := some 19510221,
     marriedAtBirth := true,
-    living := some .apartNoContact }
+    living := some .apartNoContact
+    premiseUnpresumed := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -197,20 +197,25 @@
      "name": "a1",
      "src": "s20",
      "quote": "이 사건 토지와 일체화되어 토지로부터 분리복구가 불가능하고 만일 이를 토지로부터 분리하게 되면 그 경제적 가치가 소멸하여 거래상 독립한 권리의 객체로 볼 수 없게 될 것이 분명",
-     "prop": "w.integratedWithLand"
+     "prop": "w.integratedWithLand",
+     "disputed": true
     }
    ],
-   "goal": "LandItem w",
+   "goal": "LandItem w ∧ (¬ w.realEstateBusiness → Taxable w)",
    "doctrines_used": [
     "structure_in_land"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩",
+   "proof": "have hl : LandItem w := ⟨Or.inl ⟨20070903, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inl ⟨hf.f2, hf.f3, ha.a1⟩))⟩\nexact ⟨hl, fun hb => ⟨Or.inl hl, hb⟩⟩",
    "model": "transferDate := some 20070903\nasset := some .structureOnLand\nsoldWithLand := true\nintegratedWithLand := True",
    "same_case_doctrine": [
     "structure_in_land"
    ],
-   "note": "교습장이 토지 갈래에 든다는 분류(다툼)만 증명한다. `Taxable`은 사업소득이 아니라는 것까지 요구하는데 판결에 그 말이 없다. 빠진 사실: 이 양도가 사업(부동산매매업)이 아니라는 인정·판단."
+   "note": "토지와 일체화되어 독립한 객체가 아니라는 판단(a1)이 다툰 점이다. 축조 방법(s16)에서 끌어내는 규칙은 찾지 못했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20·s21의 결론은 교습장의 양도대금이 토지에 관한 양도소득에 포함되어 양도소득세의 과세 대상이 된다는 것이고 목표도 같다. 목표의 가정(부동산매매업이 아니다)에 해당하는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

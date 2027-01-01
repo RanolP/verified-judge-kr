@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: demand_estoppel
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "임차보증금 240,000,000원으로 정한 임대차계약(이하 ‘이 사건 임대차계약’이라고 한다)을 체결하고" -/
   f1 : w.leased = true
@@ -47,6 +47,10 @@ structure Findings (w : World) : Prop where
   f9 : w.seniorDate = some 20120601
   /-- [s15] 원문: "배당요구종기를 2013. 12. 11.로 정하였다" -/
   f10 : w.demandCutoff = some 20131211
+  /-- [s16] 원문: "임대인 소외 1, 임대차계약일 2008. 6. 19., 임차보증금 240,000,000원, 점유기간 2008. 8. 8.부터, 주택인도일, 전입신고일, 임대차계약서상 확정일자 각 2008. 8. 8.로 기재한 권리신고 및 배당요구신청서를 제출하였다" -/
+  f11 : w.demandedAll = true
+  /-- [s26] 원문: "피고 1이 한국씨티은행에 무상거주확인서를 작성해 준 사실 때문에 배당표가 경정되어 이 사건 경매절차에서 임차보증금을 전혀 배당받지 못하게 되었다" -/
+  f12 : w.shortfallByOwnAct = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -54,7 +58,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.buyerReliedOnDemand
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, hf.f11, hf.f12, ha.a1⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -69,10 +73,12 @@ def model : World :=
     rivalDate := some 20140508
     seniorDate := some 20120601
     demandCutoff := some 20131211
-    buyerReliedOnDemand := True }
+    buyerReliedOnDemand := True
+    demandedAll := true
+    shortfallByOwnAct := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

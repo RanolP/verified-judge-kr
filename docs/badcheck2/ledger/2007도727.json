@@ -950,7 +950,10 @@
     "unauthorized_correction"
    ],
    "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_lateBeforeCorrection w hf.f1 ⟨hf.f3, hf.f4, hf.f5⟩"
+   "proof": "exact not_offense_of_lateBeforeCorrection w hf.f1 ⟨hf.f3, hf.f4, hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2007도727-2",
@@ -991,7 +994,10 @@
    "note": "수표목록Ⅱ 순번 4 수표다. 원심 a122가 공소사실의 행위가 이미 발행된 수표의 정정이라는 사실을 채웠고, 제1심의 무죄를 유지한 것은 a155다. 증명은 공소사실이 발행일로 잡은 2001. 11. 6.의 행위에 대한 것이다. 불상의 날에 있은 처음 발행의 죄책은 공소사실이 아니어서 보지 않는다.",
    "same_case_doctrine": [],
    "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_not_issued w (Or.inl hf.f1) (by simp [Issued, hf.f2])"
+   "proof": "exact not_offense_of_not_issued w (Or.inl hf.f1) (by simp [Issued, hf.f2])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

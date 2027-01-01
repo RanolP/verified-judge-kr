@@ -144,24 +144,40 @@
      "src": "s14",
      "quote": "피고는 직권말소 이전에 이 사건 건물 중 하층 부분에 대하여 임차권을 취득한 후순위 임차인으로서 재등록 후 이 사건 건물을 낙찰받은 사실",
      "prop": "w.rival = .auctionBuyer"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "원고가 402호로 주민등록 전입신고를 한 것",
+     "prop": "w.labelAsRegistry = true",
+     "note": "같은 문장이 등기부상 지상 4층, 지하 1층의 집합건물이라 하고 \"이 사건 건물인 402호\"라고 적었다. 402호는 등기부상 호실이다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "원고가 402호로 주민등록 전입신고를 한 것은 임차주택에 관한 임대차의 공시방법으로서 유효하다고 판단하였다",
-     "prop": "∀ y : Nat, w.registered = some y → w.regPublic y",
-     "note": "원심 판단이고 s10에서 대법원이 정당하다고 했다. 전입신고일이 없어 ‘전입신고한 날의 주민등록에 공시 효력이 있다’로 옮겼다."
+     "quote": "원고가 임차한 상층 부분인 502호는 피고가 임차한 하층 부분과 함께 이 사건 건물인 402호의 일부를 이루고 있다 할 것이므로",
+     "prop": "w.partOfUnit",
+     "note": "원심 판단이고 s10에서 대법원이 정당하다고 했다. 바탕이 된 사실은 내부 계단 연결, 같은 소유자, 공과금 통합 고지다(s9).",
+     "disputed": true
     }
    ],
-   "goal": "Perfected w ∧ RegNotice w",
-   "doctrines_used": [],
+   "goal": "Perfected w ∧ LabelNotice w",
+   "doctrines_used": [
+    "unit_part_registration"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, y, hy, ha.a1 y hy⟩",
-   "model": "delivered := some 19990101\nregistered := some 19990101\nrival := .auctionBuyer",
+   "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nexact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, ⟨y, hy⟩, Or.inr ⟨hf.f6, ha.a1⟩⟩",
+   "model": "delivered := some 19990101\nregistered := some 19990101\nrival := .auctionBuyer\nlabelAsRegistry := true\npartOfUnit := True",
    "note": "이 쟁점에서 법원이 판단한 것은 주민등록(402호 표시)이 공시방법으로 유효한가 하나다. 그래서 약한 목표 Perfected w를 골랐다. 인도일·전입신고일·소멸하는 최선순위 권리의 등기일이 판결문에 없어 OppRequisites w는 옮길 수 없다. s9·s12는 원심(제1심 인용) 인정사실을 소개한 문장이고 s10·s14에서 대법원이 받아들였다. 공시 효력 판단(a1)은 증명에 쓰이지 않는다. 모델의 날짜는 임의 값이다. [다툰 점 검토 2026-12] 쟁점은 402호 주민등록의 공시 효력이어서 목표에 RegNotice를 더했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unit_part_registration"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(s8~s10)이 판단한 것은 402호로 한 전입신고가 공시방법으로 유효한지뿐이다. 직권말소는 쟁점 2에서 따로 판단했다(s12~s14)"
+   }
   },
   {
    "id": "2002다20957-2",
@@ -243,7 +259,11 @@
    ],
    "goal": "Perfected w ∧ CancelCured w",
    "proof": "obtain ⟨x, hx⟩ := hf.f3\nobtain ⟨y, hy⟩ := hf.f4\nobtain ⟨i, j, hl, hi, hj⟩ := hf.f9\nrefine ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, 19990417, 19990709, hf.f6, hf.f7, hf.f8, ?_, ?_⟩\n· rw [hl]; simp\n· intro k hk\n  rw [hl] at hk\n  simp at hk\n  rcases hk with rfl | rfl\n  · exact Or.inl hi\n  · exact Or.inr hj",
-   "consistent_proof": "exact ⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨19980101, 20000101, rfl, by decide, by decide⟩⟩"
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨19980101, 20000101, rfl, by decide, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(s12~s14)이 판단한 것은 직권말소 뒤 재등록으로 피고에 대한 관계에서 대항력이 유지되었는지뿐이고 결론 문장이 바로 그것이다. 피고의 권리보다 앞서 대항요건을 갖췄다는 점은 \"후순위 임차인\"(s14)이라는 말로 전제되어 다투지 않았다"
+   }
   }
  ]
 }

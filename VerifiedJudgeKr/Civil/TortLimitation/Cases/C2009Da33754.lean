@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: abducted_no_run, exercisable_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고를 상대로 그로 인한 국가배상청구권을 행사하는 것" -/
   f1 : w.basis = .tort
@@ -36,14 +36,11 @@ structure Findings (w : World) : Prop where
   f3 : w.abductedSelf = true
   /-- [s9] 원문: "1977. 10. 12. 피고 소속 군무원 소외 1의 그 판시와 같은 직무수행 중의 불법행위로 인하여 소외 2가 납북된 사고가 발생한 사실" -/
   f4 : w.inNorth 19771012 = true
+  /-- [s9] 원문: "1977. 10. 12. 피고 소속 군무원 소외 1의 그 판시와 같은 직무수행 중의 불법행위로 인하여 소외 2가 납북된 사고가 발생한 사실" -/
+  f5 : w.actDate = some 19771012
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "이 사건 불법행위일인 위 1977. 10. 12." -/
-  a1 : w.tortOn 19771012
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.abductedSpecial → NotRunFromTort w := by
-  exact fun hs => ⟨19771012, ha.a1, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.abductedSpecial → NotRunFromTort w := by
+  exact fun hs => ⟨19771012, hf.f5, not_runs_of_barred (.abducted hf.f1 hf.f2 hf.f3 hf.f4 hs)⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +50,10 @@ def model : World :=
     debtor := .state
     abductedSelf := true
     inNorth := fun _ => true
-    tortOn := fun d => d = 19771012 }
+    actDate := some 19771012 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

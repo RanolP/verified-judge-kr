@@ -295,7 +295,26 @@
    "proof": "obtain ⟨a, ha, hle⟩ := hf.f4\nrefine timely_of_unnotified w (Or.inl hf.f1) ⟨hf.f2, hf.f3⟩ (Or.inl ⟨a, ha, Or.inl ⟨hf.f5, within_of w ?_⟩⟩)\nhave key : ∀ x : Nat, 20071130 ≤ x → dayNum 20080321 ≤ dayNum x + 180 := by\n  intro x hx\n  have e : dayNum 20080321 = 2486592 := by decide\n  rw [e]\n  have hy : x / 10000 = 2007 ∨ x / 10000 = 2008 ∨ 2009 ≤ x / 10000 := by omega\n  have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega\n  have hc : x / 100 / 100 = x / 10000 := by omega\n  rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega\nexact key a hle",
    "model": "filed := some 20080321\nnotice := some .missing\nthirdParty := some false\nacted := some 20071130",
    "note": "제1처분에 관한 쟁점이다. 처분이 있은 날(도달일)은 판결문에 없어 통지서 날짜보다 이르지 않다고만 옮겼다. 파기환송이고 문장 끝은 \"적법하다고 볼 여지가 충분하다\"이지만, 불고지로 180일 안의 심판청구가 적법하다는 판단은 법원이 했다고 보았다. 제2, 3처분의 판단(s28-s38)은 청구 감축과 취소소송 제소기간에 관한 것이어서 쟁점으로 더하지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "행정심판법",
+      "article": "제18조 제6항",
+      "quote": "행정청이 심판청구기간을 알리지 아니한 때에는 제3항의 기간내에 심판청구를 할 수 있다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "7796"
+     },
+     {
+      "law": "행정심판법",
+      "article": "제18조 제3항",
+      "quote": "심판청구는 처분이 있은 날로부터 180일을 경과하면 제기하지 못한다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "7796"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

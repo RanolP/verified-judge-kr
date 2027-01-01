@@ -21,17 +21,23 @@ namespace I1
 
 법원의 결론: 단체협약의 방식이나 체결권한 요건을 갖추지 못했다
 [s12] 원문: "이 사건 단체협약은 부산직할시 사하구에 대하여는 그 효력을 미치지 못한다"
+
+이 판결이 스스로 세운 법리로 증명함: party_signs
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "1989. 9. 1. 당시 부산직할시장이 원심 판시의 노동조합과 사이에 이 사건 단체협약을 체결할 무렵" -/
   f1 : w.concludedOn = some 19890901
   /-- [s12] 원문: "부산직할시 사하구는 이 사건 단체협약에 당사자로서 서명날인한 사실이 없음" -/
   f2 : w.employerSign = some .missing
+  /-- [s12] 원문: "부산직할시장이 원심 판시의 노동조합과 사이에 이 사건 단체협약을 체결할 무렵" -/
+  f3 : w.employerSigner = some .otherGovernment
+  /-- [s12] 원문: "각 자치구를 그 구성원으로 하는 사용자단체는 구성되어 있지 아니하였던 것으로 보이고 달리 이 점을 인정할 증거가 없으며" -/
+  f4 : w.assocFormed = some false
 
 theorem holding (w : World) (hf : Findings w) : FormDefect w := by
-  exact Or.inr (Or.inr (Or.inl hf.f2))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f3, hf.f4⟩)))))
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +45,12 @@ theorem holding (w : World) (hf : Findings w) : FormDefect w := by
 def model : World :=
   { World.base with
     concludedOn := some 19890901
-    employerSign := some .missing }
+    employerSign := some .missing
+    employerSigner := some .otherGovernment
+    assocFormed := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

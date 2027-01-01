@@ -330,7 +330,11 @@
    "proof": "exact ⟨_, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide, hf.f4⟩",
    "same_case_doctrine": [
     "co_opener"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s27)은 의료업을 할 수 없어 요양기관·의료급여기관이 아니라는 데까지 말한다. 이 증명은 의료업을 할 수 없다는 데까지다. 종전 의료기관을 닫고 새로 연 의료기관에도 미친다는 점은 규칙이 묻지 않고, 법원도 따로 판단하지 않았다."
   }
  ]
 }

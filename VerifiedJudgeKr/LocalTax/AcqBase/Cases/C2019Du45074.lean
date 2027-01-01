@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s23] 원문: "이 사건 각 부동산의 취득세 과세표준은 그 감정평가액 상당인 3,097,556,000원이라고 보아야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: gift_not_cost
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법 시행령(2017. 7. 26. 대통령령 제28211호로 개정되기 전의 것) 제18조 제1항 제5호, 제7호" -/
   f1 : w.decreeBefore = some 28211
@@ -35,17 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.costInBase = some true
   /-- [s21] 원문: "감정평가 차액 2,645,851,000원은 원고가 우성학원에 무상으로 출연(증여)한다" -/
   f5 : w.costKind = some .other
+  /-- [s21] 원문: "감정평가 차액 2,645,851,000원은 원고가 우성학원에 무상으로 출연(증여)한다’는 내용의 이 사건 계약을 체결하였다" -/
+  f6 : w.giftToSeller = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "이 사건 감정평가 차액 2,645,851,000원 상당액은 원고가 우성학원에 증여한 것으로 이 사건 각 부동산을 취득하는 데 들었다고 할 수 없으므로" -/
-  a1 : ¬ w.ownPrice ∧ ¬ w.paidAsPrice
-  /-- [s24] 원문: "‘이에 준하는 비용(제7호)’에 해당한다고 볼 수도 없다" -/
-  a2 : ¬ w.equivIn
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostBarredOn w .direct := by
-  refine ⟨hf.f4, ?_⟩
-  simp [CostGroundMet, hf.f5, ha.a1.1]
+theorem holding (w : World) (hf : Findings w) : CostUnlawful w := by
+  exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inl hf.f2, hf.f6⟩))))))
 
 #assert_no_extra_axioms holding
 
@@ -56,10 +52,11 @@ def model : World :=
     cause := some .exchange
     basisAmount := some 5743407000
     costInBase := some true
-    costKind := some .other }
+    costKind := some .other
+    giftToSeller := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

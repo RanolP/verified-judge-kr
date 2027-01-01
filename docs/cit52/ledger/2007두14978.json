@@ -400,17 +400,6 @@
      "prop": "w.asset = .other"
     },
     {
-     "name": "f9",
-     "src": "a42",
-     "quote": "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다",
-     "prop": "w.appraisals = [1930880000]",
-     "accepted": {
-      "how": "undisturbed",
-      "note": "상고이유 제1점(부당행위계산 부인 법리오해)은 배척되었고(s10), 파기 사유는 익금산입·소득처분 금액 산정의 기준시기뿐이다(s13·s14). 대법원도 s14에서 '매매계약체결일인 1995. 8. 25. 당시 전·답인 상태에서의 시가 1,930,880,000원'이라고 적어 이 감정가액을 계약 당시 시가로 그대로 두었다."
-     },
-     "note": "원심이 여러 감정가액 가운데 채택한 제일감정평가법인의 감정가액이다(나머지는 a41에서 배척)."
-    },
-    {
      "name": "f10",
      "src": "a16",
      "quote": "그 발행주식 총수의 100분의 47 이상을 소유하고 있던 대주주인 소외 1",
@@ -428,7 +417,8 @@
      "src": "s9",
      "quote": "경제적 합리성이 결여된 비정상적인 행위이므로",
      "prop": "¬ w.rational",
-     "note": "원심 판단이고 이 법원이 s10에서 정당하다고 했다."
+     "note": "원심 판단이고 이 법원이 s10에서 정당하다고 했다.",
+     "disputed": true
     },
     {
      "name": "a3",
@@ -439,7 +429,20 @@
       "how": "undisturbed",
       "note": "상고이유 제1점(부당행위계산 부인 법리오해)은 배척되었고(s10), 파기 사유는 익금산입·소득처분 금액 산정의 기준시기뿐이다(s13·s14). 대법원도 s14에서 '매매계약체결일인 1995. 8. 25. 당시 전·답인 상태에서의 시가 1,930,880,000원'이라고 적어 이 감정가액을 계약 당시 시가로 그대로 두었다. 원심은 a43에서 인근 매매사례를 비교가격으로 삼을 수 없다고 했고 대법원은 이를 문제 삼지 않았다."
      },
-     "note": "원심의 판단이다. 예전 판단 전제 Above w(s9 '시가를 초과하여')는 뺐다: 매매대금(f5)·채택 감정가액(f9)·자산 종류(f8)와 이 전제에서 규칙으로 끌어낸다."
+     "note": "원심의 판단이다. 예전 판단 전제 Above w(s9 '시가를 초과하여')는 뺐다: 매매대금(f5)·채택 감정가액(f9)·자산 종류(f8)와 이 전제에서 규칙으로 끌어낸다.",
+     "disputed": false
+    },
+    {
+     "name": "a4",
+     "src": "a42",
+     "quote": "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다",
+     "prop": "w.appraisals = [1930880000]",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "상고이유 제1점(부당행위계산 부인 법리오해)은 배척되었고(s10), 파기 사유는 익금산입·소득처분 금액 산정의 기준시기뿐이다(s13·s14). 대법원도 s14에서 '매매계약체결일인 1995. 8. 25. 당시 전·답인 상태에서의 시가 1,930,880,000원'이라고 적어 이 감정가액을 계약 당시 시가로 그대로 두었다."
+     },
+     "note": "원심이 여러 감정가액 가운데 하나를 골라 시가로 본 판단이라 판단 전제로 옮겼다. 원심이 여러 감정가액 가운데 채택한 제일감정평가법인의 감정가액이다(나머지는 a41에서 배척).",
+     "disputed": false
     }
    ],
    "goal": "Denied w",
@@ -447,11 +450,14 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f6, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a3 (by simp [AppraisalAllowed, hf.f8]) hf.f9, by simp [hf.f5], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
+   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f6, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a3 (by simp [AppraisalAllowed, hf.f8]) ha.a4, by simp [hf.f5], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15797\nform := .purchase\nactDate := 19950825\nprice := 8700000000\ntiesFromTaxpayer := [.officerOrEmployee, .shareholder { permille := some 470 }]\nappraisals := [1930880000]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by simp [model], ⟨{ permille := some 470 }, by simp [model]⟩, rfl, rfl, ⟨{ permille := some 470 }, by simp [model], 470, rfl, by decide⟩⟩, ⟨by simp [model, World.base], ?_⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)",
    "note": "[하급심 보강] 원심(2004누2804)의 채택 감정가액과 '시가 불분명' 판단을 더해 고가매입(Above w)을 규칙에서 끌어냈다. 경제적 합리성 결여는 판단 전제로 둔다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

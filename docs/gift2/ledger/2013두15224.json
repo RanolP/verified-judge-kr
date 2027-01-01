@@ -248,7 +248,13 @@
     "income_tax_recipient_only"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "income_tax_recipient_only"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 판단은 이중과세가 아니라는 것뿐이다(s10~s13)."
+   }
   },
   {
    "id": "2013두15224-4",
@@ -277,9 +283,11 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s33",
-     "quote": "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실",
-     "prop": "¬ w.closed"
+     "src": "s34",
+     "quote": "결손금 없는 법인에 재산을 증여하거나 결손법인에 과세대상에 이르지 않는 범위 내에서 재산을 증여한 경우에 해당",
+     "prop": "¬ w.closed",
+     "note": "'휴업·폐업 법인을 제외한 결손금이 없는 법인'(s32)에 해당한다고 본 판단이다. 휴업·폐업이 아니라고 직접 쓴 문장은 없다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Holds w .comprehensive",
@@ -289,7 +297,11 @@
     "limit_specific_corp"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론 문장(s34)이 '법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다'까지다. 제42조 제1항 제3호는 상고이유 제1점에서 따로 판단했다(s26·s35)."
+   }
   }
  ]
 }

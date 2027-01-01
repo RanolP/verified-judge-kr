@@ -164,7 +164,10 @@
    "same_case_doctrine": [
     "absorb",
     "whole_year"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

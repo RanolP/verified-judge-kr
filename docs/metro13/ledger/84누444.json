@@ -218,7 +218,26 @@
    "model": "propPlace := some .busan\nacqDate := some 19820427\nfactoryOrigin := some .whole\nfactoryLineChanged := some true",
    "same_case_doctrine": [],
    "goal": "FactoryExclusion w",
-   "proof": "exact Or.inl (Or.inl hf.f7)"
+   "proof": "exact Or.inl (Or.inl hf.f7)",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 지방세법 시행령",
+      "article": "제84조의2 제2항",
+      "quote": "공장의 신설 또는 증설이라 함은 다음 각호의 1에 해당하는 것을 제외하고 새로이 공장을 신설 또는 증설하는 것을 말한다",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "10663"
+     },
+     {
+      "law": "구 지방세법 시행규칙",
+      "article": "제47조 제7호·제8호",
+      "quote": "생산설비(기계설비 및 동력장치 등을 포함한다)등 모두를 포괄적으로 양수받는 것을 말한다",
+      "file": "kr/지방세법/시행규칙.md",
+      "promulgation": "369"
+     }
+    ]
+   }
   }
  ]
 }

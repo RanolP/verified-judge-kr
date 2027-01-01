@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 지연배상 1년분 제한이 걸리지 않는다
 [s37] 원문: "민법 제360조 단서는 근저당권에 적용되지 않으므로 근저당권의 피담보채권 중 지연손해금도 근저당권의 채권최고액 한도에서 전액 담보된다"
 
-이 판결이 스스로 세운 법리로 증명함: year_keun
+이 판결이 스스로 세운 법리로 증명함: year_keun, year_keun_reorg
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,12 +34,10 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "원고는 한국고벨에 대한 공익채권자로서" -/
   f3 : w.party = some .creditor
 
-theorem holding (w : World) (hf : Findings w) : ¬ YearCap w := by
-  rintro ⟨h | ⟨h, _⟩, _⟩
-  · rw [hf.f1] at h
-    cases h
-  · rw [hf.f1] at h
-    cases h
+theorem holding (w : World) (hf : Findings w) : ¬ YearCap w ∧ ∀ day, ¬ DelayUnsecured w day := by
+  have h : ¬ YearCap w := by
+    rintro ⟨h | ⟨h, _⟩, _⟩ <;> (rw [hf.f1] at h; cases h)
+  exact ⟨h, fun _ hd => h hd.1⟩
 
 #assert_no_extra_axioms holding
 

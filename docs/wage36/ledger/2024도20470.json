@@ -348,6 +348,19 @@
      "src": "m1",
      "quote": "제36조",
      "prop": "w.charge = .lsa"
+    },
+    {
+     "name": "f2",
+     "src": "s54",
+     "quote": "운영에 관한 중요 사항의 의사결정은 피고인이 주도하였다",
+     "prop": "w.runsBusiness = true",
+     "note": "s57에도 \"스스로를 이 사건 조합의 대표자로 내세우며 이를 사실상 경영하였고\"가 있다."
+    },
+    {
+     "name": "f3",
+     "src": "s55",
+     "quote": "주요 근로조건의 내용도 피고인이 큰 틀과 기준을 정하여 지시하면",
+     "prop": "w.setsLabor = true"
     }
    ],
    "assessments": [
@@ -355,24 +368,24 @@
      "name": "a1",
      "src": "s59",
      "quote": "이 사건 직원들은 모두 이 사건 조합의 근로자이고",
-     "prop": "w.worker"
-    },
-    {
-     "name": "a2",
-     "src": "s58",
-     "quote": "실질적으로는 이 사건 조합을 사실상 경영하여 온 사업 경영 담당자에 해당한다고 볼 수 있으므로",
-     "prop": "w.manages"
+     "prop": "w.worker",
+     "disputed": true
     }
    ],
    "goal": "Employer w",
    "doctrines_used": [
-    "rep_is_manager"
+    "actual_manager"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := ha.a1\nexact Or.inr (Or.inl (Or.inr ha.a2))",
-   "model": "worker := True\nmanages := True",
-   "note": "상고이유는 근로자성과 사용자성만 다투었고 대법원도 그 둘만 판단했다. 형식상 이사인 피고인이 조합을 사실상 경영한 사업 경영 담당자라는 판단(manages)에서 약한 목표 Employer w를 증명했다. 결론 전체(Offense w)는 증명하지 못했다. 직원들의 퇴직(퇴직일·경위), 미지급 금품의 지급의무, 14일 이내 미지급을 인정한 구절이 판결문에 없다(s59는 공소사실을 유죄로 판단한 원심이 정당하다고만 한다). 근로자성 판단(a1)은 옮겼으나 목표에는 쓰지 않았다. rep_is_manager는 사업경영담당자의 뜻을 말한 부분(포괄적 위임을 받아 사업을 대표·대리하는 자)만 썼다.",
-   "same_case_doctrine": []
+   "proof": "have _ := hf.f1\nhave _ := ha.a1\nexact Or.inr (Or.inl (Or.inr (Or.inl ⟨hf.f2, hf.f3⟩)))",
+   "model": "worker := True\nrunsBusiness := true\nsetsLabor := true",
+   "note": "상고이유는 근로자성과 사용자성을 다투었고 대법원은 둘 다 판단해 유죄를 유지했다(s59). 이 증명은 그 가운데 사용자성(Employer w)만이라 결론보다 약하다. 운영의 중요 사항 결정을 주도하고 주요 근로조건을 정했다는 인정사실(f2, f3)에서 실제 경영자 법리(2001도3889)로 끌어냈다(2027-01. 전에는 \"사실상 경영하여 온 사업 경영 담당자\"라는 판단을 전제로 받았다). 직원들의 퇴직, 미지급 금품의 지급의무, 14일 이내 미지급을 인정한 구절은 판결문에 없다. 근로자성 판단(a1)은 옮겼으나 목표에는 쓰지 않는다.",
+   "same_case_doctrine": [
+    "actual_manager"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

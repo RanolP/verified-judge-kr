@@ -243,28 +243,46 @@
      "src": "s26",
      "quote": "피고 소속인 국군보안사령부",
      "prop": "w.debtor = .state",
-     "note": "증명에는 쓰지 않는다."
-    }
-   ],
-   "assessments": [
+     "note": "보안사가 피고 소속이라는 구절에서 피고가 국가임을 옮겼다."
+    },
     {
-     "name": "a1",
-     "src": "s27",
-     "quote": "원고 1에 대한 재심판결이 확정된 2011. 4. 14.까지는 원고들이 피고에 대해 이 사건 손해배상청구권을 행사할 것을 기대할 수 없는 객관적인 사실상의 장애가 있었다고 볼 수 있다",
-     "prop": "w.barLiftedOn 20110414"
+     "name": "f6",
+     "src": "s26",
+     "quote": "불법 체포·구금당한 후 구타, 각종 고문 등의 가혹행위를 당하여",
+     "prop": "w.illegalInvestigation = true"
+    },
+    {
+     "name": "f7",
+     "src": "s26",
+     "quote": "피의사실에 대한 허위 자백을 하고, 이를 기초로 ‘반국가단체인 조총련의 관련자 기무라에 포섭되어 1982년부터 1984년까지 북한의 지령과 공작금을 받고 일본과 한국에서 간첩활동을 하였다.’는 등의 범죄사실로 국가보안법위반(간첩 등)으로 공소가 제기되어",
+     "prop": "w.taintedEvidence = true"
+    },
+    {
+     "name": "f8",
+     "src": "s26",
+     "quote": "1986. 7. 22. 서울고등법원에서 징역 7년과 자격정지 7년을 선고받았으며, 그 무렵 그 판결이 확정된 사실",
+     "prop": "w.convicted = true"
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
     "reasonable_period",
-    "criminal_comp"
+    "criminal_comp",
+    "retrial_bar"
    ],
    "status": "proved",
-   "proof": "obtain ⟨f, hf3, hle⟩ := hf.f3\nrefine Or.inr (Or.inr ⟨20110414, 20120223, Or.inl ha.a1, hf.f4, ?_⟩)\nexact .criminalComp 20110427 f hf.f1 hf.f2 (by decide) hf3 hle (by decide)",
-   "model": "debtor := .state\nacquittalFinalDate := some 20110414\ncompClaimDate := some 20110427\ncompFinalDate := some 20111018\nclaimDate := some 20120223\nbarLiftedOn := fun d => d = 20110414",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨20111018, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl⟩⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨f, hf3, hle⟩ := hf.f3\nrefine Or.inr (Or.inr ⟨20110414, 20120223, relief_of_ruled (.retrial (by simp [hf.f5]) hf.f6 hf.f7 hf.f8 hf.f1), hf.f4, ?_⟩)\nexact .criminalComp 20110427 f hf.f1 hf.f2 (by decide) hf3 hle (by decide)",
+   "model": "debtor := .state\nillegalInvestigation := true\ntaintedEvidence := true\nconvicted := true\nacquittalFinalDate := some 20110414\ncompClaimDate := some 20110427\ncompFinalDate := some 20111018\nclaimDate := some 20120223",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨20111018, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "criminal_comp"
+   ],
+   "note": "재심 무죄판결 확정 때까지 장애가 있었다는 법원의 판단은 받지 않고 규칙 RuledRelief.retrial로 끌어냈다. 피고가 국가라는 것은 사실이나 참조조문(국가배상법 제2조 제1항)에서 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

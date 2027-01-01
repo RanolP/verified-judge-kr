@@ -112,13 +112,12 @@
     "src": "s13",
     "quote": "국세기본법 제41조 소정의 소외 회사의 사업양수인이라 할 수 없을 것이다"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "원고를 소외 회사의 사업에 관한 모든 권리의무를 포괄적으로 승계한 자라고 할 수 없을 것이고",
-     "prop": "¬ w.comprehensive"
+     "name": "f1",
+     "src": "s10",
+     "quote": "원고는 폐업상태에 있던 소외 회사의 건설업면허만을 양수받은 사실",
+     "prop": "w.takenOnly = some [.license]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -126,10 +125,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "원심 인정사실(폐업상태 회사의 건설업면허만 양수, s9·s10)은 World의 값 필드로 옮길 수 없다(양수 대상이 무엇인지를 적는 어휘가 없다). 1980.2.13은 면허의 양도일이고 법원은 사업의 양도·양수 자체를 부정했으므로 transferDate로 옮기지 않았다. 포괄 승계가 아니라는 법원의 판단(평가)만 전제로 받았다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "same_case_doctrine": []
+   "note": "전에는 \"포괄적으로 승계한 자가 아니다\"라는 다툰 판단을 전제로 받았다. 양수한 것의 목록(takenOnly)을 인정사실로 옮기고, 영업권도 그 사업에 관한 채권·채무도 없는 일부의 양수는 포괄적 승계가 아니라는 규칙(PartOnly)으로 끌어낸다(2027-01). 1980.2.13은 면허의 양도일이고 법원은 사업의 양도·양수 자체를 부정했으므로 transferDate로 옮기지 않았다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

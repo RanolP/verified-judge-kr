@@ -113,7 +113,10 @@
    "note": "종기 전에 신청했다는 다툼은 법리 subro_deadline이 맡는다. 송달일 2000. 12. 5.도 종기보다 늦다. 원심의 사실인정은 s9 끝에서 수긍되었다.",
    "same_case_doctrine": [
     "subro_deadline"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

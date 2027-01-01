@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "캐링차지로 지급하였다" -/
-  f1 : w.asserted = .assetDamages
+  f1 : w.asserted = .assetDamages ∨ w.asserted = .businessBenefit
   /-- [s13] 원문: "국내에 사업장을 가지고 있지 아니한 외국법인인 미국회사들" -/
   f2 : w.hasKRPE = some false
   /-- [s13] 원문: "미국내에 있는 원면을 수입하면서" -/
@@ -36,11 +36,13 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "약정된 기일까지 수입신용장을 개설하지 못함으로 인하여 원면판매자인 위 미국회사들에게 그 판시 각 금액을 캐링차지로 지급하였다" -/
   f4 : w.carryingCharge = true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable w := by
   apply not_taxable_of_source
   intro h
-  simp only [Source, hf.f1] at h
-  exact h.2 ⟨hf.f4, hf.f2, hf.f3⟩
+  have hc : CarryingChargeAbroad w := ⟨hf.f4, hf.f2, hf.f3⟩
+  rcases hf.f1 with h1 | h1 <;> simp only [Source, h1] at h
+  · exact h.2 hc
+  · exact h.2 hc
 
 #assert_no_extra_axioms holding
 

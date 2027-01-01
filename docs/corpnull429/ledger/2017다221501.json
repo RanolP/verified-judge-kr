@@ -296,7 +296,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "dated_certificate"
+    "dated_certificate",
+    "order_by_arrival"
    ],
    "model": "perfectedOn := some 20101130\nrivalOn := some 20121126\ncertIssued := some false",
    "status": "proved",
@@ -304,8 +305,12 @@
    "proof": "exact ⟨hf.f3, _, hf.f1, Or.inr ⟨_, hf.f2, by decide⟩⟩",
    "note": "경합하는 사람은 압류채권자인 피고다. 다른 채권자의 가압류결정이 송달된 2012. 11. 12.로 보아도 승낙이 앞선다.",
    "same_case_doctrine": [
-    "dated_certificate"
-   ]
+    "dated_certificate",
+    "order_by_arrival"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017다221501-3",

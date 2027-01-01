@@ -21,18 +21,20 @@ namespace I1
 
 법원의 결론: 원칙 위반이 아니다
 [s11] 원문: "같은 취지의 원심 판단은 정당한 것으로 수긍되고"
+
+이 판결이 스스로 세운 법리로 증명함: transfer_event
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 부동산의 양도로 인한 특별부가세" -/
-  f1 : w.taxKind = some .event
+  f1 : w.tax = some .landSurtax
   /-- [s10] 원문: "원고가 이 사건 부동산을 양도할 당시 시행되고 있던 4차 개정법" -/
   f2 : ∀ c e : Date, w.eventDate = some c → w.effectiveFrom = some e → e ≤ c
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
   refine no_retro_of_order w (fun c e hc he => ?_)
-  simp [completion, hf.f1] at hc
+  simp [completion, hf.f1, Tax.kind] at hc
   exact hf.f2 c e hc he
 
 #assert_no_extra_axioms holding
@@ -40,7 +42,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .event }
+    tax := some .landSurtax }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

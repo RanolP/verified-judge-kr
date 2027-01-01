@@ -59,7 +59,7 @@ namespace I2
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s43] 원문: "이를 단순 복제한 KJVTS-033 도면의 창작성도 인정할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: prior_and_common
+이 판결이 스스로 세운 법리로 증명함: prior_and_common, prior_copy
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -74,8 +74,8 @@ structure Assessments (w : World) : Prop where
   /-- [s43] 원문: "단순한 직육면체 모양의 랙(Rack)이라는 장치를 통상적인 방법으로 간략하게 도시한 것" -/
   a1 : w.restCommonplace
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .reproduction := by
-  exact .noWork (.priorAndCommonplace hf.f2 ha.a1)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PortionNotInfringed w .sameAsSpecification .reproduction ∧ PortionNotInfringed w .sameAsEarlierDrawing .reproduction := by
+  exact ⟨.noWork (.sameAsSpecification hf.f1), .noWork (.sameAsEarlierDrawing hf.f2 ha.a1)⟩
 
 #assert_no_extra_axioms holding
 

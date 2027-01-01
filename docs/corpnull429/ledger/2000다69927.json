@@ -149,18 +149,35 @@
      "src": "s18",
      "quote": "피고 회사에 대하여 그 명의의 복구를 요청함이 없이",
      "prop": "w.refused = some false"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "피고 회사의 발행주식은 원고 1과 소외 1이 각 1,750주, 원고 1의 처인 소외 4가 1,500주를 소유하게 되었고, 이는 1996. 6. 27. 당시 피고 회사의 주주명부에도 등재되었는데",
+     "prop": "w.registerNames = some [\"원고 1\", \"소외 1\", \"소외 4\"]",
+     "note": "그 뒤 명의가 복구되지 않은 것은 f1이 말한다. 총회는 1996. 11. 21.이다."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "소외 2와 함께 피고 회사의 1996. 11. 21. 자 임시주주총회를 개최하여",
+     "prop": "w.metBy = some [\"소외 1\", \"소외 2\"]",
+     "note": "총회를 연 사람은 소외 1이고 원심의 이 인정은 s16이 정당하다고 했다. 대법원도 s18에서 \"종전 주주이던 소외 2와 함께 위 임시주주총회를 개최한 사실\"이라고 했다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "register_only"
    ],
-   "model": "onRegister := some false\nrefused := some false",
+   "model": "onRegister := some false\nrefused := some false\nregisterNames := some [\"원고 1\", \"소외 1\", \"소외 4\"]\nmetBy := some [\"소외 1\", \"소외 2\"]",
    "status": "proved",
-   "goal": "¬ MayExercise w",
-   "proof": "simp [MayExercise, hf.f1, hf.f2]",
-   "note": "World의 사람은 양도인(소외 1)이고 주식은 그가 넘긴 주식이다. 소외 1은 넘기지 않은 1,750주에 관해서는 명부상 주주이므로 이 명제는 그 주식에 관한 것이 아니다. 복구를 요청하지 않았으므로 회사가 거절·지연한 일도 없다고 옮겼다. 총회 소집절차의 흠과 결의의 효력은 이 영역의 쟁점이 아니다. 규칙의 법리(2015다248342 전원합의체)는 이 판결보다 뒤의 것이지만 이 결론에서는 s17의 법리와 어긋나지 않는다.",
-   "same_case_doctrine": []
+   "goal": "¬ MayExercise w ∧ NotAllRegisteredMet w",
+   "proof": "refine ⟨by simp [MayExercise, hf.f1, hf.f2], _, _, \"원고 1\", hf.f3, hf.f4, by simp, by simp⟩",
+   "note": "World의 사람은 양도인(소외 1)이고 주식은 그가 넘긴 주식이다. 소외 1은 넘기지 않은 1,750주에 관해서는 명부상 주주이므로 이 명제는 그 주식에 관한 것이 아니다. 복구를 요청하지 않았으므로 회사가 거절·지연한 일도 없다고 옮겼다. 결론 문장이 말하는 \"명부상 주주 전원이 참석한 총회가 아니다\"는 명부에 적힌 사람들과 총회를 연 사람들을 견주어 끌어냈다. 총회 소집절차의 흠과 결의의 효력은 이 영역의 쟁점이 아니다. 규칙의 법리(2015다248342 전원합의체)는 이 판결보다 뒤의 것이지만 이 결론에서는 s17의 법리와 어긋나지 않는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

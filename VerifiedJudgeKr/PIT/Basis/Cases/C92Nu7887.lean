@@ -21,6 +21,8 @@ namespace I3
 
 법원의 결론: 과세관청이 쓴 기준(실지거래가액 또는 기준시가)을 받아들였다
 [s37] 원문: "기준시가에 의하여 양도차익을 산정하여 한 이 사건 과세처분이 적법한 것이라고 판단하였는바, 관계증거 및 기록과 관게법령의 규정내용에 비추어 볼 때, 원심의 위와 같은 인정판단은 정당한 것으로 수긍이 되고"
+
+**미증명** (circular): 이 쟁점의 다툼은 확정신고기한 전에 낸 매매계약서들로 실지거래가액이 확인되는가이고, 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다. 양도일과 거래 상대방이 없어 기준시가 과세의 적법(Lawful)도 세울 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -44,14 +46,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s37] 원문: "위 각 매매계약서가 모두 정당하게 작성된 문서라고 볼 수 없으므로, 피고가 취득 및 양도 당시의 실지거래가액을 확인할 수 있는 경우에 해당하지 아니한다고 보아" -/
   a1 : ¬ w.filingConfirmed
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FilingGround w := by
-  refine not_filing_of_not_confirmed w ?_ ha.a1
-  intro h
-  have h2 := h.2
-  simp [LawHas, Has, hf.f6, hf.f3, hf.f7] at h2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

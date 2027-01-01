@@ -99,7 +99,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "replotting"
+    "redevelopment_cash"
    ],
    "model": "asset := some .realEstate\nform := some .redevelopmentCash",
    "conclusion": {
@@ -114,7 +114,7 @@
     "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]"
    },
    "same_case_doctrine": [
-    "replotting"
+    "redevelopment_cash"
    ]
   }
  ]

@@ -258,11 +258,33 @@
    "assessments": [],
    "status": "proved",
    "model": "act := some .old\ncause := .gift\nbaseDate := 19961202\nasset := .listedShare\nmethod := .supplementary\notcCautionOn := some 19961115",
-   "note": "옛 값(lawful)과 같다. 지정·고시일은 1996. 11.~12.로 읽었다. 구 시행령 제5조 제6항 제1호 (나)목과 구 시행규칙 제5조 제13항 제1호의 문언은 s15가 옮긴 것이다. 시행규칙이 위임 범위 안이라는 판단은 규칙에 없다.",
-   "same_case_doctrine": [],
+   "note": "옛 값(lawful)과 같다. 지정·고시일은 1996. 11.~12.로 읽었다. 구 시행령 제5조 제6항 제1호 (나)목과 구 시행규칙 제5조 제13항 제1호의 문언은 s15가 옮긴 것이다. 상고이유로 다툰 것은 시행규칙이 위임 범위를 벗어났는지(s16)이고, 규칙 OtcPriceBarred는 유효하다는 이 판결의 답을 받아들여 쓴 것이다. 그래서 법리 otc_rule_within_mandate에 기댄다고 적었다.",
+   "same_case_doctrine": [
+    "otc_rule_within_mandate"
+   ],
    "goal": "OtcPriceBarred w",
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f6\nrefine ⟨by simp [OldLaw, hf.f1], hf.f4, d, hd, ?_, ?_⟩\n· rw [hf.f2]\n  exact Nat.le_trans (by decide) h1\n· rw [hf.f2]\n  exact Nat.le_trans h2 (by decide)",
-   "doctrines_used": []
+   "doctrines_used": [
+    "otc_rule_within_mandate"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17이 정당하다고 한 것은 투자유의종목으로 지정·고시된 사실이 있어 증권업협회기준가격으로 평가할 수 없다는 판단이고 목표도 그것이다. 거래가격이 시가인지(-2), 부동산 감정가액(-4)은 다른 쟁점이다.",
+    "basis_law": [
+     {
+      "law": "구 상속세법 시행령",
+      "article": "제5조 제6항 제1호 (나)목",
+      "quote": "장외등록법인의 주식을 증권업협회기준가격을 적용하여 평가하는 것이 부적당하다고 인정하여 총리령이 정한 경우에는 증권업협회기준가격에 의하여 평가하지 아니한다",
+      "via": "2003두8838 s15"
+     },
+     {
+      "law": "구 상속세법 시행규칙",
+      "article": "제5조 제13항 제1호",
+      "quote": "상속개시일 전후 6월 이내에 주식의 장외거래에 관하여 증권업협회가 정하는 기준에 의하여 매매거래가 정지되거나 투자유의종목으로 지정·고시된 사실이 있는 경우",
+      "via": "2003두8838 s15"
+     }
+    ]
+   }
   },
   {
    "id": "2003두8838-4",
@@ -316,27 +338,32 @@
      "src": "s19",
      "quote": "위 감정가액은 합병등기일 당시의 부동산의 가액을 적정하게 반영하고 있다고 봄이 상당하므로",
      "prop": "∀ e, e ∈ w.used → e.kind = .appraisal → w.sound e",
-     "note": "원심 판단이고 대법원이 s20에서 수긍했다."
+     "note": "원심 판단이고 대법원이 s20에서 수긍했다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s19",
      "quote": "위와 같은 짧은 기간 동안에라도 급격한 지가상승을 초래할 만한 특별한 사정이 존재하였다고 볼만한 아무런 자료가 없는",
      "prop": "∀ e, e ∈ w.used → e.kind = .appraisal → w.stable e",
-     "note": "평가기준일(1996. 12. 2.)과 감정 평가시점(1997. 1. 1.) 사이에 가격변동의 특별한 사정이 없다는 원심 판단이고 대법원이 s20에서 수긍했다."
+     "note": "평가기준일(1996. 12. 2.)과 감정 평가시점(1997. 1. 1.) 사이에 가격변동의 특별한 사정이 없다는 원심 판단이고 대법원이 s20에서 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "Lawful w",
    "doctrines_used": [
-    "illustrative",
-    "price_stable"
+    "price_stable",
+    "retrospective"
    ],
    "status": "proved",
    "proof": "simp only [Lawful, hf.f3]\nrefine ⟨?_, ?_, ?_⟩\n· intro h\n  have hn := h.1\n  simp [NewLaw, hf.f1] at hn\n· obtain ⟨e, he, _⟩ := hf.f4\n  intro h\n  rw [h] at he\n  cases he\n· intro e he\n  obtain ⟨hk, ho, _⟩ := hf.f5 e he\n  exact .general e ho (ha.a1 e he hk) (Or.inr (ha.a2 e he hk))",
    "model": "act := some .old\nbaseDate := 19961202\nmethod := .market\nused := [{ kind := .appraisal, amount := 0, date := none, own := true, asOf := some 19970101 }]\nsound := fun _ => True\nstable := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩, ?_⟩, ⟨?_, ?_⟩⟩\n· intro e he\n  simp [model, World.base] at he\n  subst he\n  exact ⟨rfl, rfl, rfl⟩\n· intro e _ _\n  trivial\n· intro e _ _\n  trivial",
    "note": "옛 값(lawful)과 같다. 순자산가액을 이루는 부동산의 가액 평가를 하나의 세계로 옮겼다(옛 구조도 method := .appraisal로 옮겼다). 구법 사건이어서 MarketValue.general(통상 성립된다고 인정되는 가액)로 증명했다. 모델의 amount := 0은 판결문에 금액이 없어 임의로 둔 값이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

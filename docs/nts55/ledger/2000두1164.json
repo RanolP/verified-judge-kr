@@ -142,31 +142,41 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.holidays = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s12",
-     "quote": "원고가 거주하는 아파트의 주민들은 등기우편물 등의 수령권한을 아파트 경비원에게 묵시적으로 위임한 것이라고 봄이 상당하고",
-     "prop": "w.agentAuthorized"
+     "quote": "일반우편물이나 등기우편물 등 특수우편물이 배달되는 경우 관례적으로 아파트 경비원이 이를 수령하여 거주자에게 전달하여 왔고",
+     "prop": "w.customaryReceipt = true"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "원고를 비롯한 아파트 주민들이 평소 이러한 특수우편물 배달방법에 관하여 아무런 이의도 제기한 바 없었다",
+     "prop": "w.noObjection = true"
     }
    ],
+   "assessments": [],
    "goal": "Unlawful w",
    "doctrines_used": [
+    "customary_receipt",
     "delegated_receipt",
     "notice_basis",
     "late_claim"
    ],
    "status": "proved",
-   "proof": "refine unlawful_of_notExhausted w (notExhausted_of_late w .objection hf.f1 hf.f3\n  ⟨19970123, 19970325, hf.f4, .disp _ rfl (noticed_handed w hf.f2 ha.a1), ?_⟩)\nsimp only [ClaimWithin, World.hol, hf.f5]\ndecide",
-   "model": "dispHanded := some 19970123\nclaim := fun s => match s with\n  | .objection => { made := true, filed := some 19970325 }\n  | _ => {}\nagentAuthorized := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "proof": "refine unlawful_of_notExhausted w (notExhausted_of_late w .objection hf.f1 hf.f3\n  ⟨19970123, 19970325, hf.f4, .disp _ rfl (noticed_custom w hf.f2 hf.f6 hf.f7), ?_⟩)\nsimp only [ClaimWithin, World.hol, hf.f5]\ndecide",
+   "model": "dispHanded := some 19970123\nclaim := fun s => match s with\n  | .objection => { made := true, filed := some 19970325 }\n  | _ => {}\ncustomaryReceipt := true\nnoObjection := true",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
+    "customary_receipt",
     "delegated_receipt",
     "late_claim",
     "notice_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -113,7 +113,7 @@ namespace I6
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s40] 원문: "이 점에 관한 논지 역시 이유 없다"
 
-**미증명** (no_facts): s39의 법리(담보재산 평가 규정은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다)는 규칙(`Misapplied`)에 옮겼다. 그러나 s37은 과세관청이 1주당 가액을 산정하며 법 제9조 제4항·시행령 제5조의2를 적용했다고만 하고, 그 적용이 순자산가액 산정에 관한 것이며 주식 자체에는 담보가 없었다는 사실 문장이 없다(`netAssetPledgeRule`). 그 사실이 있으면 위법 사유가 된다는 것만 부분 증명했다.
+**미증명** (no_facts): s39의 법리(담보재산 평가 규정은 주식 자체가 담보인 경우에만 적용하고 순자산가액 산정에는 적용하지 않는다)는 규칙(`Misapplied`)에 옮겼다. 그러나 s37은 과세관청이 1주당 가액을 산정하며 법 제9조 제4항·시행령 제5조의2를 적용했다고만 하고, 그 적용이 순자산가액 산정에 관한 것이며 주식 자체에는 담보가 없었다는 사실 문장이 없다(`netAssetPledgeRule`). 그 사실이 있으면 위법 사유가 된다는 것만 부분 증명했다. 쓴 가액이 시가가 아니라는 말도 없다(99두8459에 따라 2027-01에 더한 요건).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -126,9 +126,9 @@ structure Findings (w : World) : Prop where
   f3 : w.method = .supplementary
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.netAssetPledgeRule = true → Misapplied w := by
-  intro h
-  exact ⟨hf.f3, Or.inr ⟨by simp [OldLaw, hf.f1], h⟩⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.netAssetPledgeRule = true → (∃ e, e ∈ w.netAssetUsed ∧ ¬ MarketValue w e) → Misapplied w := by
+  intro h he
+  exact ⟨hf.f3, Or.inr ⟨by simp [OldLaw, hf.f1], h, he⟩⟩
 
 #assert_no_extra_axioms partial_holding
 

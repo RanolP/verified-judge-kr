@@ -136,12 +136,24 @@
     "src": "s9",
     "quote": "그 명령이 김해시에게 송달된 날인 1998. 5. 27.에 소급하여 전액 변제된 것으로 간주되어 소멸하였다고 한 원심의 판단은 수긍이 가고"
    },
-   "goal": "FromService w",
+   "goal": "DischargedOn w 19980527",
    "status": "proved",
-   "proof": "have hs : serviceDate w = some 19980527 := by simp [serviceDate, hf.f5, hf.f1]\nexact ⟨19980527, ⟨hf.f6, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩",
+   "proof": "have hs : serviceDate w = some 19980527 := by simp [serviceDate, hf.f5, hf.f1]\nexact ⟨⟨hf.f6, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩",
    "model": "order := some .transfer\nservedOn := some 19980527\nfinal := some true\nclaim := some .conditional\nkind := some .wage",
-   "note": "급여의 2분의 1 압류금지는 판결이 다루지 않았다.",
-   "same_case_doctrine": []
+   "note": "급여의 2분의 1 압류금지는 판결이 다루지 않았다. 2027-01 점검: 목표를 소멸 날짜까지 말하는 것으로 올렸다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 민사소송법",
+      "article": "제564조 본문",
+      "quote": "전부명령이 확정된 경우에는 전부명령이 제3채무자에게 송달된 때에 채무자는 채무를 변제한 것으로 본다",
+      "file": "kr/민사소송법/법률.md",
+      "promulgation": "5454"
+     }
+    ]
+   }
   }
  ]
 }

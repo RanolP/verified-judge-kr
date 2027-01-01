@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세되는 재화의 공급이다
 [s9] 원문: "부가가치세의 과세대상이 되는 재화의 공급이라 할 것이므로"
+
+이 판결이 스스로 세운 법리로 증명함: business_asset_disposal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "부동산임대업을 영위하다가" -/
   f1 : w.business = some .rental
@@ -33,15 +35,20 @@ structure Findings (w : World) : Prop where
   f3 : w.object = some .building
   /-- [s9] 원문: "위 건물과 대지를 소외인에게 매도한" -/
   f4 : w.cause = some .sale
-  /-- [s9] 원문: "부동산임대업을 영위하던 원고가" -/
+  /-- [s9] 원문: "위 건물과 대지를 소외인에게 매도한 후 2000. 11. 30. 폐업한 사실, 소외인은 2000. 12. 6. 위 건물과 대지에 관하여 소유권이전등기를 마치는" -/
   f5 : w.actor = some .supplier
   /-- [s9] 원문: "2000. 10. 30. 위 건물과 대지를 소외인에게 매도한 후" -/
   f6 : w.contractedOn = some 20001030
   /-- [s9] 원문: "2000. 11. 30. 폐업한 사실" -/
   f7 : w.closedOn = some 20001130
+  /-- [s9] 원문: "2000. 10. 30. 위 건물과 대지를 소외인에게 매도한 후 2000. 11. 30. 폐업한 사실, 소외인은 2000. 12. 6. 위 건물과 대지에 관하여 소유권이전등기를 마치는" -/
+  f8 : 20001030 ≤ w.date ∧ w.date ≤ 20001206
+  /-- [s9] 원문: "간이과세자로 사업자등록을 한 사실" -/
+  f9 : w.transfereeSimplified = some true
 
-theorem holding (w : World) (hf : Findings w) : Supplied w ∧ CausedBeforeClosure w := by
-  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩
+theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransfer w ∧ CausedBeforeClosure w := by
+  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩,
+    Or.inl ⟨Nat.le_trans (by decide) hf.f8.1, Nat.lt_of_le_of_lt hf.f8.2 (by decide), hf.f9⟩, _, _, hf.f6, hf.f7, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +61,12 @@ def model : World :=
     cause := some .sale
     actor := some .supplier
     contractedOn := some 20001030
-    closedOn := some 20001130 }
+    closedOn := some 20001130
+    date := 20001030
+    transfereeSimplified := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

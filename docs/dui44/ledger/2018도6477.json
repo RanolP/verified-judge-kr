@@ -198,27 +198,49 @@
     },
     {
      "name": "f4",
-     "src": "s24",
-     "quote": "운전 당시 혈중알코올농도 수치는 0.05% 이상은 된다고 볼 수 있다",
-     "prop": "∃ b, w.bac = some b ∧ 50 ≤ b",
-     "note": "대법원이 운전 당시 농도의 하한을 직접 인정한 구절이다(Rules.lean의 bac 설명에 따른 하한 꼴). 측정치 0.059%(s15)는 운전 5~10분 뒤의 값이어서 그대로 옮기지 않았다."
+     "src": "s15",
+     "quote": "23:55경 음주측정을 한 결과 혈중알코올농도 0.059%로 측정되었다",
+     "prop": "w.bac = some (.later 59)"
     },
     {
      "name": "f5",
      "src": "m1",
      "quote": "구 도로교통법(2018. 3. 27. 법률 제15530호로 개정되기 전의 것)",
      "prop": "w.lawBefore = some 15530"
+    },
+    {
+     "name": "f6",
+     "src": "s17",
+     "quote": "운전 종료 시점부터 불과 약 5분 내지 10분이 경과되어",
+     "prop": "∃ g, w.sinceDrive = some g ∧ g ≤ 10",
+     "note": "s15의 적발 시각(23:45~23:50)과 측정 시각(23:55)에서 나온다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s24",
+     "quote": "비록 피고인의 음주측정 시점이 혈중알코올농도 상승기에 속해 있을 가능성이 있다는 사정을 감안하더라도, 운전 당시 혈중알코올농도 수치는 0.05% 이상은 된다고 볼 수 있다",
+     "prop": "¬ w.bacDoubt",
+     "note": "측정치를 운전 당시의 농도로 볼 수 없는 특별한 사정(상승기 가능성)이 없다는 판단만 받는다. 0.05% 이상이라는 결론은 측정치 0.059%에서 규칙으로 끌어낸다.",
+     "disputed": true
+    }
+   ],
    "goal": "DrunkDriving w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "prompt_reading"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨b, hb, h50⟩ := hf.f4\nrefine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, overLimit_of_std05 w b ?_ hb h50⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· simp [Std05, byVersion, hf.f1]",
-   "model": "actDate := some 20170307\nlawBefore := some 15530\nvehicle := some .automobile\noperation := some .drove\nbac := some 50",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨50, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
-   "note": "농도 요건은 f4(법원이 인정한 하한)에 기준 시기(행위일)를 더해 끌어냈다. 대법원은 파기환송했으나 운전 당시 0.05% 이상이라고 스스로 판단했다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inl ?_⟩, Or.inl ⟨?_, _, hf.f4, ?_, Or.inl ⟨?_, by decide, ha.a1⟩⟩⟩\n· simp [OffRoadIncluded, byVersion, hf.f1]\n· simp [Std05, byVersion, hf.f1]\n· exact fun h => absurd h.2.2.1 (by decide)\n· obtain ⟨g, hg, h⟩ := hf.f6\n  exact ⟨g, hg, by omega⟩",
+   "model": "actDate := some 20170307\nlawBefore := some 15530\nvehicle := some .automobile\noperation := some .drove\nbac := some (.later 59)\nsinceDrive := some 10",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
+   "note": "운전 5~10분 뒤의 측정치 0.059%에 경험칙(prompt_reading)을 적용해 끌어냈다. 대법원은 파기환송했으나 운전 당시 0.05% 이상이라고 스스로 판단했다.",
+   "same_case_doctrine": [
+    "prompt_reading"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

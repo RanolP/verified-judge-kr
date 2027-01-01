@@ -4,6 +4,7 @@ import VerifiedJudgeKr.Civil.CoOwnership.Rules
 # 대법원 2024-06-13 선고 2024다213157 (건물인도[건물에서의 퇴거를 구하였는데 건물의 인도를 명할 수 있는지 문제된 사건])
 
 원문: precedent-kr `민사/대법원/대법원_2024-06-13_2024다213157.md` (sha256 `efba99997f8f2ee2…`).
+원심: 부산지방법원 2024-01-12 선고 2022나52324, precedent-kr `민사/하급심/부산지방법원_2024-01-12_2022나52324.md` (sha256 `3136ce24e71b1afb…`).
 문장 대장: `docs/coown265/ledger/2024다213157.json` (판결문의 모든 문장과 분류).
 
 **에이전트가 옮긴 명제다. 사람 검토 전이다.**
@@ -30,10 +31,10 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고와 피고는 이 사건 건물을 1/2의 지분 비율로 공유하고 있다" -/
   f2 : w.party = some .coOwner
 
-theorem holding (w : World) (hf : Findings w) : ¬ DeliveryAt 20200521 w := by
-  intro h
-  exact not_deliveryNew_of_minority w (Or.inl hf.f2)
-    ⟨_, hf.f1, by simp [Holding.Minority, Share.Minority]⟩ (by simpa [DeliveryAt] using h)
+theorem holding (w : World) (hf : Findings w) : w.decidedForClaimant ≠ some true → ¬ DeliveryAt 20200521 w := by
+  intro hd
+  show ¬ DeliveryNew w
+  exact not_deliveryNew_of_minority w (Or.inl hf.f2) ⟨_, hf.f1, by simp [Holding.Minority, Share.Minority]⟩ hd
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +60,7 @@ namespace I2
 [s26] 원문: "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고와 피고는 이 사건 건물을 1/2의 지분 비율로 공유하고 있다" -/
   f1 : w.claimantCoOwner = some true
@@ -67,6 +68,9 @@ structure Findings (w : World) : Prop where
   f2 : w.party = some .coOwner
   /-- [s25] 원문: "이 사건 건물 중 지상 1, 2층을 독점적으로 사용한 것" -/
   f3 : w.exclusive = some true
+  /-- [원심 부산지방법원 2024-01-12 선고 2022나52324 · a71] 원문: "원고와 합의 없이 배타적으로 점유·사용하였고"
+  상급심이 수긍함: [s26] "위 금액의 지급을 명한 원심의 판단에 상고이유 주장과 같이 공유물에 관한 공유자의 사용수익 권능과 부당이득에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 없다" -/
+  f4 : w.claimantConsented = some false
 
 theorem holding (w : World) (hf : Findings w) : GainElements w := by
   exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
@@ -78,10 +82,12 @@ def model : World :=
   { World.base with
     claimantCoOwner := some true
     party := some .coOwner
-    exclusive := some true }
+    exclusive := some true
+    claimantUsesNone := some true
+    claimantConsented := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

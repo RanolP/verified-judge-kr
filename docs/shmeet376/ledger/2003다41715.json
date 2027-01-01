@@ -106,7 +106,6 @@
      "prop": "w.heldSixMonths = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "code_route_kept"
    ],
@@ -118,7 +117,11 @@
    ],
    "consistent_proof": "exact ⟨⟨1872, 10000, rfl, rfl, by decide, by decide⟩, rfl⟩",
    "goal": "EitherRoute w ∧ ¬ SecuritiesRoute w",
-   "proof": "obtain ⟨h, t, hh, ht, h0, hr⟩ := hf.f1\nrefine ⟨Or.inl ⟨h, t, hh, ht, h0, Or.inl (by omega)⟩, fun hs => ?_⟩\nhave := hs.2\nrw [hf.f2] at this\ncases this"
+   "proof": "obtain ⟨h, t, hh, ht, h0, hr⟩ := hf.f1\nrefine ⟨Or.inl ⟨h, t, hh, ht, h0, Or.inl (by omega)⟩, fun hs => ?_⟩\nhave := hs.2\nrw [hf.f2] at this\ncases this",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유가 다툰 것은 6월 보유 요건을 못 갖춘 주주가 제366조로 소집을 청구할 수 있는지뿐이고 결론 문장도 그것이다(s10·s11). 서면 청구와 소집 지체는 다투지 않았다"
+   }
   },
   {
    "id": "2003다41715-2",

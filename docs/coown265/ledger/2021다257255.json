@@ -235,20 +235,48 @@
      "src": "s14",
      "quote": "원고는 홀로 당사자가 되어 피고를 상대로 이 사건 건물의 인도와 차임 상당 부당이득의 반환을 구하는 이 사건 소를 제기하였다",
      "prop": "w.solo = some .money"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "원고와 그의 남편은 이 사건 건물을 1/2 지분씩 매수하고 2018. 9. 18. 지분이전등기를 마침으로써",
+     "prop": "w.claimantCoOwner = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고와 그의 남편은 이 사건 건물을 1/2 지분씩 매수하고",
+     "prop": "w.claimantShare = some (.frac 1 2)"
+    },
+    {
+     "name": "f4",
+     "src": "s25",
+     "quote": "차임 상당액인 월 3,300,000원의 비율로 계산한 돈",
+     "prop": "w.monthlyGain = some 3300000",
+     "note": "원심이 정한 액수다. 이 법원도 그 절반인 1,650,000원을 원고의 몫으로 보았다(s28)."
+    },
+    {
+     "name": "f5",
+     "src": "s28",
+     "quote": "원고는 남편의 소송대리인이나 선정당사자가 되지 않았으므로",
+     "prop": "w.claimsForOthers = some false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "money_divided"
    ],
-   "goal": "SoloOwnShareOnly w",
+   "goal": "w.indivisibleAgreed ≠ some true → MoneyOwnPart 1650000 w",
    "status": "proved",
-   "proof": "exact Or.inr hf.f1",
-   "model": "solo := some .money",
-   "note": "약한 목표. 원고가 혼자 한 청구 가운데 금전 청구 부분만 옮겼다. 다툰 점(불가분채권인지)은 전제로 받지 않고 법리(money_divided)로 끌어냈다. 이 판결이 그 법리의 출처다.",
+   "proof": "intro h\nexact ⟨hf.f2, hf.f1, hf.f5, h, 1, 2, 3300000, hf.f3, hf.f4, by decide, by decide⟩",
+   "model": "solo := some .money\nclaimantCoOwner := some true\nclaimantShare := some (.frac 1 2)\nmonthlyGain := some 3300000\nclaimsForOthers := some false",
+   "note": "원고가 혼자 한 청구 가운데 금전 청구 부분만 옮겼다. 다툰 점(불가분채권인지)은 전제로 받지 않고 법리로 끌어냈다. 약한 목표로 센다. 목표 앞의 가정은 의사표시로 불가분채권이 된 경우가 아니라는 것인데, 원심은 차임 수령의 위임 등을 들어 불가분채권이라고 보았고 이 법원은 그 점을 판단했다(s25, s26, s30).",
    "same_case_doctrine": [
     "money_divided"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

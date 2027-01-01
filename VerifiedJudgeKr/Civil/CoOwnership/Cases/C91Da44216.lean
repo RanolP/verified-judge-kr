@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: specific_ownership
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 대지 63.8평에 관하여" -/
   f1 : w.isLand = some true
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.dividedUse = some true
   /-- [s8] 원문: "그 등기를 경료함에 있어서는 단순히 공유지분등기를 한 사실을 인정하고" -/
   f4 : w.shareRegOnly = some true
+  /-- [s8] 원문: "위 소외인으로부터 그 주택 및 대지부분을 구분된 현상 그대로 전전매수한 원고" -/
+  f5 : w.heldSpecificPart = some true
 
-theorem holding (w : World) (hf : Findings w) : SpecificOwnership w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : SpecificBarsPartition w := by
+  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     isLand := some true
     dividedByAgreement := some true
     dividedUse := some true
-    shareRegOnly := some true }
+    shareRegOnly := some true
+    heldSpecificPart := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -67,7 +70,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: specific_ownership
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 대지 63.8평에 관하여" -/
   f1 : w.isLand = some true
@@ -79,11 +82,13 @@ structure Findings (w : World) : Prop where
   f4 : w.shareRegOnly = some true
   /-- [s8] 원문: "위 소외인으로부터 그 주택 및 대지부분을 구분된 현상 그대로 전전매수한 원고" -/
   f5 : w.heldSpecificPart = some true
-  /-- [s11] 원문: "위 소외인과 피고는 이 사건 대지상에 각자의 주택을 신축한 후 그와 같이 사실상 구분된 상태 그대로 각자의 특정부분을 사용하기로 합의한 사실을 엿볼 수 있으니" -/
-  f6 : w.disputedPart = some .opponent
+  /-- [s11] 원문: "그와 같이 사실상 구분된 상태 그대로 각자의 특정부분을 사용하기로 합의한 사실을 엿볼 수 있으니" -/
+  f6 : w.boundaryAsUsed = some true
+  /-- [s11] 원문: ""가"부분 6m²의 인도와 동 지상에 건립되어 있는 건물부분의 철거를 구한다는 원고의 예비적 청구" -/
+  f7 : w.disputedUsedBy = some .opponent
 
 theorem holding (w : World) (hf : Findings w) : OpponentPartKept w := by
-  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, hf.f6⟩
+  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, hf.f6, hf.f7⟩
 
 #assert_no_extra_axioms holding
 
@@ -95,10 +100,11 @@ def model : World :=
     dividedUse := some true
     shareRegOnly := some true
     heldSpecificPart := some true
-    disputedPart := some .opponent }
+    boundaryAsUsed := some true
+    disputedUsedBy := some .opponent }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

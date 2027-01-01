@@ -208,8 +208,9 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "이 매도대금으로 위 종중 명의로 다른 곳에 위 종중 소유의 토지를 구입하였던",
-     "prop": ".behind ∈ w.received"
+     "quote": "위 종중의 소유인데 1972.4.12 그 소유권보존등기를 함에 있어서 편의상 위 종중 대표자인 원고 명의로 등기부상 등재되었던",
+     "prop": "w.nameAgreement = true",
+     "note": "종중이 편의상 그 대표자 이름으로 등기해 두었다는 원심 확정 사실이다. 이 법원도 이를 명의신탁이라고 불렀고(s14) 다툼은 누가 납세의무자인지다."
     },
     {
      "name": "f4",
@@ -225,17 +226,20 @@
     }
    ],
    "assessments": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19770905,\ntaxed := some .holder",
+   "model": "titled := [.holder],\ndisposed := [.behind],\ndate := some 19770905,\ntaxed := some .holder,\nnameAgreement := true",
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩",
+   "proof": "exact ⟨hf.f1, .truster hf.f3 hf.f2, hf.f5⟩",
    "doctrines_used": [
-    "nominal_transfer"
+    "truster_own_sale"
    ],
-   "note": "같은 사건 법리(s14, s17)와 §14①로 증명. 원심 확정 사실을 대법원이 전제로 삼았다(s14).",
+   "note": "명의신탁한 종중이 결의를 거쳐 스스로 팔았다는 원심 확정 사실(s8, 이 법원이 s14에서 전제로 삼음)에, 신탁자가 자기 의사로 팔면 신탁자가 양도의 주체이고 수탁자가 아니라는 법리를 적용했다. 대금을 종중이 썼다는 사실은 쓰지 않아도 선다.",
    "same_case_doctrine": [
-    "nominal_transfer"
-   ]
+    "truster_own_sale"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

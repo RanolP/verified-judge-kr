@@ -66,6 +66,12 @@ structure World where
   constructionInProgress : Bool := false
   -- 구축물을 토지와 함께 양도했다.
   soldWithLand : Bool := false
+  -- 매수인이 자기 매도인에게 잔금까지 다 치렀다.
+  vendorPaidInFull : Bool := false
+  -- 양도인이 그 자산의 취득에 관한 등기를 자기 명의로 했는가.
+  selfRegistered : Option Bool := none
+  -- 미등기양도자산에서 빼는 자산(제104조③ 단서, 대통령령이 정하는 자산)이다. none은 판결이 말하지 않음.
+  exemptUnregistered : Option Bool := none
   listing : Option Listing := none
   issuerDomestic : Option Bool := none
   -- 직전 사업연도 종료일 지분율, 그 후 취득으로 이른 지분율(천분율).
@@ -94,8 +100,6 @@ structure World where
   keptBuyerPosition : Prop := False
   -- 그 권리가 부동산 자체의 취득을 목적으로 한다.
   aimsAtRealty : Prop := False
-  -- 신주인수권을 주식과 동일한 것으로 볼 수 있다.
-  sameAsShare : Prop := False
   -- 부동산매매업(사업)에 해당한다.
   realEstateBusiness : Prop := False
   -- 미정: 옮기지 않았거나 어느 것인지 모르는 대주주 기준을 채운다(`UnwrittenStandard`). 어느 쪽 결론도
@@ -119,8 +123,8 @@ def OldArticle (w : World) (n : Nat) : Prop :=
 
 /-! ## 토지·건물 (구 제23조① 1호, 제94조① 1호) -/
 
-/-- 1975. 1. 1.(법률 제2705호)부터. 구축물 갈래는 [법리 2011두23016], 잔금 청산 전 전매 갈래는
-[법리 2013두10519]. -/
+/-- 1975. 1. 1.(법률 제2705호)부터. 구축물 갈래는 [법리 structure_in_land](2011두23016), 잔금 청산 전 전매 갈래는
+[법리 buyer_position](2013두10519). -/
 def LandItem (w : World) : Prop :=
   Since w 19750101 2705 ∧
     (w.asset = some .land ∨ w.asset = some .building ∨
@@ -129,7 +133,7 @@ def LandItem (w : World) : Prop :=
 
 /-- 건물 부속설비와 건설가계정이 모두 토지·건물 자산가액에 든다. 부속설비: 건물에는 부속 시설물·구축물이
 포함된다(1979년 이후: 대통령령 제14467호 전 시행령 제44조③, 그 뒤 제157조②, 2001년부터 법 제94조① 1호).
-건설가계정 갈래는 [법리 98두20018]. 98두20018의 쟁점 모양대로 둘을 함께 요구한다. -/
+건설가계정 갈래는 [법리 under_construction](98두20018). 98두20018의 쟁점 모양대로 둘을 함께 요구한다. -/
 def AccessoriesTaxable (w : World) : Prop :=
   Since w 19790101 3098 ∧
     w.fixtureIncluded = true ∧
@@ -137,12 +141,26 @@ def AccessoriesTaxable (w : World) : Prop :=
 
 /-! ## 부동산에 관한 권리 (구 제23조① 2호, 제94조① 2호) -/
 
-/-- 1979. 1. 1.(법률 제3098호)부터 부동산을 취득할 수 있는 권리. 재건축 갈래는 [법리 2005두5369]
-(입주자로 선정된 지위, 사업계획승인 때 취득). 이축권 갈래의 "부동산 자체의 취득 목적" 요건은 [법리 98두205]. -/
+/-- 1979. 1. 1.(법률 제3098호)부터 부동산을 취득할 수 있는 권리. 재건축 갈래는 [법리 reconstruction_right]
+(2005두5369. 입주자로 선정된 지위는 새 주택의 소유권을 취득할 때까지 이 권리이고, 사업계획승인 때 취득하며, 기존 주택이 철거되기
+전이어도 같다). 이축권 갈래의 "부동산 자체의 취득 목적" 요건은 [법리 acquisition_purpose](98두205). -/
 def RightItem (w : World) : Prop :=
   Since w 19790101 3098 ∧
     ((w.asset = some .reconstructionHome ∧ w.providedToReconstruction = true ∧ w.planApproved = true) ∨
      (w.asset = some .relocationRight ∧ w.aimsAtRealty))
+
+/-- 부동산을 취득할 수 있는 권리의 양도가액은 실지거래가액이다. 구 소득세법 제96조 제1항 단서 제2호: 2001. 1. 1.(법률 제6292호)부터
+법률 제7006호 개정(2004. 1. 1.) 전까지의 조문만 확인했다. -/
+def RightAtActualPrice (w : World) : Prop :=
+  RightItem w ∧ Since w 20010101 6292 ∧ OldArticle w 7006
+
+/-- 미등기양도자산(구 소득세법 제104조 제3항: 제94조 제1항 제1호·제2호의 자산을 취득한 자가 그 취득에 관한 등기를 하지 않고 양도한 것,
+대통령령이 정하는 자산은 제외)이라 제104조 제1항 제3호의 중과세율을 적용한다. 2001. 1. 1.(법률 제6292호)부터 법률 제7006호 개정
+전까지의 조문만 확인했다. [법리 unregistered_possible] 매수인이 잔금을 완납해 그 취득에 관한 등기가 가능했어야 한다(2013두10519,
+2011두7557). -/
+def UnregisteredAsset (w : World) : Prop :=
+  Since w 20010101 6292 ∧ OldArticle w 7006 ∧ (LandItem w ∨ RightItem w) ∧
+    w.vendorPaidInFull = true ∧ w.selfRegistered = some false ∧ w.exemptUnregistered ≠ some true
 
 /-- 제94조① 4호 마목(법률 제16834호, 2020. 1. 1.): 토지·건물과 함께 양도하는 이축권. -/
 def RelocationCharge (w : World) : Prop :=
@@ -151,14 +169,14 @@ def RelocationCharge (w : World) : Prop :=
 
 /-! ## 주식 -/
 
-/-- 상장주식 조항의 '주식 등'에 드는 것. 신주인수권은 2000. 1. 1.부터 시행령 제157조④(대통령령
-제16664호), 2001. 1. 1.부터 법 제94조① 3호(법률 제6292호)가 명시하고, 그 전에는 주식과 동일하다고 볼 수
-있어야 한다. [법리 2007두4490] 열거주의. -/
+/-- 상장주식 조항의 '주식 등'에 드는 것. 소득세법은 열거주의라 규정하지 않은 것은 과세대상이 아니다([법리 enumeration] 2007두4490,
+86누331). 신주인수권은 2000. 1. 1.부터 시행령 제157조④(대통령령 제16664호), 2001. 1. 1.부터 법 제94조① 3호(법률 제6292호)가
+명시한다. 그 전의 시행령 제157조④는 '주식 또는 출자지분'만 적고 ⑤(비상장주식)만 '신주인수권을 포함한다'고 적었으므로, 상장주식
+조항의 '주식 등'에 신주인수권이 들지 않는다([법리 preemptive_not_share] 2007두4490). -/
 def ShareItem (w : World) : Prop :=
   w.asset = some .shares ∨
     (w.asset = some .preemptiveRight ∧
-      (w.sameAsShare ∨
-       (((∃ t, w.transferDate = some t ∧ 20000101 ≤ t) ∨ (∃ n, w.decreeBefore = some n ∧ 16664 < n)) ∧
+      ((((∃ t, w.transferDate = some t ∧ 20000101 ≤ t) ∨ (∃ n, w.decreeBefore = some n ∧ 16664 < n)) ∧
           ¬ ∃ n, w.decreeBefore = some n ∧ n ≤ 16664) ∨
        (Since w 20010101 6292 ∧ ¬ OldArticle w 6292)))
 

@@ -176,28 +176,35 @@
     {
      "name": "a1",
      "src": "s19",
-     "quote": "위 명의신탁 당시 소외 1에게 조세회피의 목적이 없었다고 봄이 상당하며",
-     "prop": "¬ w.avoidance"
+     "quote": "소외 1이 원고에게 이 사건 제2 주식을 명의신탁한 것은 상법상 요구되는 발기인 수의 충족 등을 위한 것으로서",
+     "prop": "w.reason = .other",
+     "note": "",
+     "disputed": true
     },
     {
      "name": "a2",
-     "src": "s19",
-     "quote": "소외 1이 원고에게 이 사건 제2 주식을 명의신탁한 것은",
-     "prop": "w.ownerDiffers"
+     "src": "s17",
+     "quote": "명의신탁 전·후로 별다른 차이가 없어 사실상 회피되는 종합소득세액이 거의 없는",
+     "prop": "w.saving = .minor",
+     "note": "제2차 납세의무를 회피한 사실이 없다는 점(s17)과 간주취득세가 생길 여지가 없다는 점(s18)도 함께 들었다.",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
    "doctrines_used": [
     "avoidance_incidental",
-    "avoidance_any_tax"
+    "avoidance_no_decree"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := ha.a2\nexact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1",
-   "model": "lawBefore := some 4662\nasset := .share\nownerDiffers := True",
-   "note": "대법원은 원고 패소 부분을 파기환송하면서 '조세회피의 목적이 없었다고 봄이 상당'하다고 스스로 판단했다. 제2 주식 인수 시기는 '1990년경'으로만 적혀 regDate로 옮기지 않았다. 증자 신주라는 사실(s17)은 유상인지·납입 여부가 적혀 있지 않아 origin으로 옮기지 않았다.",
+   "proof": "exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])",
+   "model": "lawBefore := some 4662\nasset := .share\nreason := .other\nsaving := .minor",
+   "note": "대법원은 원고 패소 부분을 파기환송하면서 조세회피 목적이 없었다고 스스로 판단했다(s19). 그 판단을 통째로 받지 않고 근거로 든 두 판단에서 법리(s16)로 끌어냈다. 적용 법의 단서는 \"대통령령이 정하는 때\"라고 했으나 법원은 그 요건을 따로 묻지 않았다(avoidance_no_decree). 제2 주식 인수 시기는 1990년경으로만 적혀 regDate로 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "avoidance_any_tax",
-    "avoidance_incidental"
+    "avoidance_incidental",
+    "avoidance_no_decree"
    ]
   },
   {
@@ -230,7 +237,8 @@
      "src": "s23",
      "quote": "원고에 대한 증여를 은폐하여 증여세를 회피할 목적이 없었다고 보아",
      "prop": "¬ w.giftTaxAvoidance",
-     "note": "원심의 판단이고 같은 문장에서 대법원이 '정당'하다고 수긍했다."
+     "note": "원심의 판단이고 같은 문장에서 대법원이 '정당'하다고 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
@@ -238,9 +246,12 @@
     "avoidance_gift_tax_old"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)\n· simp [Has, hf.f1]\n· simp [Lacks, hf.f1]",
+   "proof": "refine Or.inl (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)\n· simp [Has, hf.f1]\n· simp [Lacks, hf.f1]",
    "model": "lawBefore := some 4283\nasset := .share",
    "note": "제1 주식의 인수(명의개서) 시기는 판결문에 날짜로 적혀 있지 않다. 법원이 1990. 12. 31. 개정 전 구 상속세법 제32조의2 제1항을 적용했으므로 공포번호 표기로 버전을 골랐다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "avoidance_gift_tax_old"
    ]

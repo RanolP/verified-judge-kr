@@ -62,7 +62,7 @@ def model : World :=
     asset := .land
     record := .landRegistry
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19870601, rfl, by decide⟩⟩, ⟨trivial⟩⟩

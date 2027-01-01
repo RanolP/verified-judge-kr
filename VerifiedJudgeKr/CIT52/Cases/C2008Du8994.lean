@@ -24,10 +24,10 @@ namespace I1
 법원의 결론: 부당행위계산으로 부인한다
 [s12] 원문: "원심의 위와 같은 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: new_share
+이 판결이 스스로 세운 법리로 증명함: comparable_fit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b11] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전면 개정되기 전의 것) 제20조"
   상급심에서 파기·배척되지 않음: 신주 인수(1997. 6. 30.)에 적용된 법률 표기이고 다투어지지 않았다. 원심(a15)이 제1심 이유를 인용했고 대법원은 상고를 기각했다. -/
@@ -48,6 +48,8 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b15] 원문: "실권주 1,010,029주 중 700,000주(이하 이 사건 1주식이라 한다)를 1주당 액면가인 5,000원에 인수"
   상급심에서 파기·배척되지 않음: 원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다. 원고의 상고이유는 시가와 경제적 합리성의 법리만 다투었고(s12) 대법원은 상고를 기각했다. -/
   f7 : w.qty = 700000
+  /-- [s10] 원문: "소외 1 주식회사의 구주가 협회중개시장에서 1주당 3,000원대에 거래되고 있었던 점" -/
+  f8 : ∃ c, c ∈ w.comparables ∧ 3000 ≤ c.amount ∧ c.amount < 4000
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -56,14 +58,15 @@ structure Assessments (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b11] 원문: "제20조 소정의 특수관계 있는 자(이하 특수관계자라 한다)의 지위에 있던"
   상급심에서 파기·배척되지 않음: 원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다. 원고의 상고이유는 시가와 경제적 합리성의 법리만 다투었고(s12) 대법원은 상고를 기각했다. -/
   a2 : Related w
-  /-- [원심 서울고등법원 2008-05-14 선고 2007누27280 · a20] 원문: "원고의 입장에서 이 사건 1주식을 협회등록시장에서의 거래가격보다 높은 가격으로라도 대량으로 인수하여야만 하는 필연적인 사정도 보이지 않는 점을 아울러 고려하면, 협회등록시장에서의 거래가격을 이 사건 1주식의 인수의 경우에 있어서도 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치인 시가라고 봄이 상당하고"
+  /-- [원심 서울고등법원 2008-05-14 선고 2007누27280 · a20] 원문: "협회등록시장에서의 거래가격을 이 사건 1주식의 인수의 경우에 있어서도 일반적이고 정상적인 거래에 의하여 형성된 객관적 교환가치인 시가라고 봄이 상당하고"
   상급심이 수긍함: [s12] "원심의 위와 같은 사실인정과 판단은 정당하고" -/
-  a3 : AboveAny w
+  a3 : ∀ c ∈ w.comparables, c.unrelated = true ∧ w.comparableFit c
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  obtain ⟨c, hc, _, hlt⟩ := hf.f8
   refine ⟨ha.a2, ?_, ha.a1⟩
   simp only [TypeMet, hf.f3]
-  refine ⟨ha.a3, Or.inl ?_⟩
+  refine ⟨⟨c.amount, .comparable c ⟨hc, (ha.a3 c hc).1, (ha.a3 c hc).2⟩, by rw [hf.f4]; omega⟩, Or.inl ?_⟩
   simp [OldLaw, hf.f1, hf.f5]
 
 #assert_no_extra_axioms holding
@@ -80,13 +83,12 @@ def model : World :=
     qty := 700000
     tiesFromTaxpayer := [.officerOrEmployee]
     asset := .listedShare
-    listedClose := some 3000 }
+    listedClose := some 3000
+    comparables := [{ amount := 3000 }]
+    comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_, ?_⟩⟩
-  · simp [model, World.base]
-  · exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩
-  · exact ⟨3000, .listedClose 3000 rfl rfl (Or.inl rfl), by simp [model, World.base]⟩
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 
@@ -100,10 +102,10 @@ namespace I2
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s17] 원문: "원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: new_share
+이 판결이 스스로 세운 법리로 증명함: forfeiter_benefit, negative_value_rise, new_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -120,19 +122,16 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-09-19 선고 2007구합13418 · b29] 원문: "2003. 4. 1. ~ 2004. 3. 31. 사업연도 법인세 중 1,108,145,350원을 감액하여 달라는 경정청구"
   상급심에서 파기·배척되지 않음: 원심(a15)이 제1심 이유 1.항·2.항을 그대로 인용했고, 이 부분은 제1심의 다툼 없는 사실·처분 경위다(원심 청구취지 a9도 같은 사업연도를 적었다). 피고의 상고이유는 이익 분여 요건의 법리만 다투었고(s17) 대법원은 상고를 기각했다. -/
   f7 : w.fyStart = 20030401
+  /-- [s16] 원문: "그 주식의 1주당 평가액이 유상증자 전에는 (-) 14,128원, 유상증자 후에는 (-) 12,813원이었던 사실" -/
+  f8 : w.unitValueBefore = some (-14128) ∧ w.unitValueAfter = some (-12813)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "특수관계자인 실권주주에게 분여한 이익이 없다" -/
-  a1 : ¬ w.benefitToRelated
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Denied w := by
   apply not_denied_of_not_type
   intro ht
   simp only [TypeMet, hf.f3] at ht
-  rcases ht.2 with ho | ⟨_, hb⟩
+  rcases ht.2 with ho | ⟨_, _, hn⟩
   · simp [OldLaw, hf.f1, hf.f7] at ho
-  · exact ha.a1 hb
+  · exact hn ⟨_, _, hf.f8.1, hf.f8.2, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -144,11 +143,12 @@ def model : World :=
     actDate := 19991201
     price := 5000
     qty := 876878
-    fyStart := 20030401 }
+    fyStart := 20030401
+    unitValueBefore := some (-14128)
+    unitValueAfter := some (-12813) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  simp [model, World.base]
+theorem consistent : Findings model := by
+  constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

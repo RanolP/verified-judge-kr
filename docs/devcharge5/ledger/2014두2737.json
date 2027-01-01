@@ -241,7 +241,8 @@
       "how": "affirmed",
       "src": "s13",
       "quote": "원심의 위와 같은 판단은 정당하다"
-     }
+     },
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -254,7 +255,11 @@
    ],
    "goal": "RentalLandOut w",
    "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "model": "inHousingSite := some true\nrentalPart := some true"
+   "model": "inHousingSite := some true\nrentalPart := some true",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 임대주택용지의 지가를 개발이익 산정에 넣는지뿐이고, 결론 문장(s12)도 그 용지의 지가를 포함할 수 없다는 것이다."
+   }
   }
  ],
  "lower_sources": [

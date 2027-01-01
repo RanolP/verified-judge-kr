@@ -27,8 +27,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "합리화기준이 정한 시기에 앞서 인수예정액을 초과하여 채무를 인수하고" -/
-  f1 : w.assumedPerRationalization = true
+  /-- [s10] 원문: "원고가 합리화기준이 정한 시기에 앞서 인수예정액을 초과하여 채무를 인수하고도 손금산입하지 못한 실제인수액" -/
+  f1 : w.assumedEarlyExcess = true
 
 theorem holding (w : World) (hf : Findings w) : Deductible w := by
   exact .rationalization hf.f1
@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : Deductible w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    assumedPerRationalization := true }
+    assumedEarlyExcess := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
@@ -62,7 +62,7 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "재평가적립금을 자본전입하면서 무상으로 교부한 엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고가 1995. 1. 1. 자산재평가법에 의하여 이를 57억 9천만 원으로 재평가한 사실" -/
   f1 : w.bonusShareRevalued = true
-  /-- [s18] 원문: "1995. 1. 1. 자산재평가법에 의하여" -/
+  /-- [m1] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3 제2항 제1호" -/
   f2 : w.oldLaw = true
 
 theorem holding (w : World) (hf : Findings w) : OtherCorpShare w := by

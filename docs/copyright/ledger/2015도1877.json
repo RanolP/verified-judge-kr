@@ -155,17 +155,21 @@
    "doctrines_used": [
     "maker_not_acquirer"
    ],
-   "same_case_doctrine": [
-    "maker_not_acquirer"
-   ],
    "assessments": [
     {
      "name": "a1",
      "src": "s13",
      "quote": "피고인들이 원심 판시 이 사건 프로그램을 개작한 사람들로서",
      "prop": "w.madeInfringingCopyHimself",
-     "note": "원심의 개작 판단([s20])을 전제한 지위. 대법원이 [s21]에서 수긍."
+     "note": "원심의 개작 판단([s20])을 전제한 지위. 대법원이 [s21]에서 수긍.",
+     "disputed": true
     }
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "maker_not_acquirer"
    ]
   },
   {

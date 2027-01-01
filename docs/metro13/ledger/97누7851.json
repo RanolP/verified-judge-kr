@@ -242,31 +242,36 @@
      "src": "s19",
      "quote": "등록세 중과 대상이 된다고 할 수는 없다고 판단하였는바",
      "prop": "w.tax = .registration"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s18",
-     "quote": "관광진흥법에 의한 관광호텔업에 사용하기 위하여 취득한 부동산은 등록세 중과 대상에서 제외되나",
-     "prop": "w.exemptIndustry",
-     "note": "관광호텔업이 구 시행령 제101조 제1항 제7호의 중과 제외 업종이라는 이 법원의 조문 읽기다"
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s19",
-     "quote": "관광호텔업을 위한 이 사건 관광호텔 건물에 부속하는 나이트클럽·사우나 영업장 등은 관광객의 휴양을 위한 숙박시설에 적합한 것으로서 관광호텔시설의 일부를 이루는 것이고",
-     "prop": "w.directUse",
-     "note": "원심의 판단이고 대법원이 정당하다고 했다(s19 뒷부분). 나이트클럽·사우나 부분도 관광호텔업에 쓰이는 것이라는 판단이다"
+     "quote": "원고가 부산광역시장으로부터 이 사건 관광호텔의 면적, 객실수 등과 함께 나이트클럽, 사우나 등을 관광호텔 부대시설로 하여 그 종류, 면적 등에 대하여도 관광진흥법에 의한 사업계획변경승인을 받았던 점",
+     "prop": "w.industry = some .hotel"
+    },
+    {
+     "name": "f6",
+     "src": "s19",
+     "quote": "원고가 부산광역시장으로부터 이 사건 관광호텔의 면적, 객실수 등과 함께 나이트클럽, 사우나 등을 관광호텔 부대시설로 하여 그 종류, 면적 등에 대하여도 관광진흥법에 의한 사업계획변경승인을 받았던 점",
+     "prop": "w.useMode = some .hotelAnnex"
     }
    ],
+   "assessments": [],
    "goal": "ExemptUse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "hotel_annex"
+   ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "lawBefore := some 4611\ndecreeBefore := some 12573\nexemptIndustry := True\ndirectUse := True",
-   "note": "쟁점은 피고 상고이유 제2점(등록세)이다. 법원은 제외 업종 겸용 여부만 판단했다. 처분의 근거 호, 설립·설치 등 계기, 부동산 소재지, 등기일을 적은 문장이 없어 `Excepted w`(기한 내 미사용 추징이 없다는 것까지 필요)나 `¬ Heavy w`는 증명하지 않았다. 관광진흥법상 사업계획변경승인을 받았다는 사실은 World에 대응 필드가 없다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, by simp [hf.f5, hf.f6]⟩\nsimp only [ExemptIndustry, hf.f5]\nexact ⟨Or.inr ⟨12573, hf.f2, by decide⟩, Or.inl (by simp [decreeLacks, hf.f2])⟩",
+   "model": "lawBefore := some 4611\ndecreeBefore := some 12573\nindustry := some .hotel\nuseMode := some .hotelAnnex",
+   "note": "쟁점은 피고 상고이유 제2점(등록세)이다. 법원은 나이트클럽·사우나 부분이 다른 업종에 겸용하는 부분인지만 판단했다. 처분의 근거 호, 설립·설치 등 계기, 부동산 소재지, 등기일을 적은 문장이 없다.",
+   "same_case_doctrine": [
+    "hotel_annex"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 상고이유와 결론 문장(s19)은 나이트클럽·사우나 부분이 \"다른 업종에 겸용하는 경우\"인지, 곧 그 부분도 관광호텔업에 쓰인 것인지뿐이다."
+   }
   }
  ]
 }

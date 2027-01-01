@@ -236,7 +236,12 @@
    "same_case_doctrine": [
     "joint_tort_reimburse",
     "main_cause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "직권으로 판단한 것은 제118조 제1호의 회생채권인지뿐이다(s13~s15·s25·s26). 공익채권인지는 주장도 판단도 없다"
+   },
+   "assessments": []
   }
  ]
 }

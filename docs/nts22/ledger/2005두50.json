@@ -703,8 +703,11 @@
     "law_at_period_end"
    ],
    "goal": "NotRetroactive w",
-   "note": "원심 a52(a10)가 1996 사업연도 종료일을 채웠다. 개정규정의 시행일과 사업연도 종료일이 같은 날이라 성립 전에 시행된 것이 된다. 신뢰보호원칙 위반 주장(s16)은 이 목표가 다루지 않는다.",
-   "proof": "exact ⟨19961231, 19961231, .periodEnd _ (Or.inl hf.f1) hf.f2, hf.f3, by decide⟩"
+   "note": "원심 a52(a10)가 1996 사업연도 종료일을 채웠다. 개정규정의 시행일과 사업연도 종료일이 같은 날이라 성립 전에 시행된 것이 된다. 결론 문장(s16)은 신뢰보호원칙에도 어긋나지 않는다고 하는데 이 목표는 소급과세가 아니라는 데까지만 말한다. 그래서 약한 목표로 둔다.",
+   "proof": "exact ⟨19961231, 19961231, .periodEnd _ (Or.inl hf.f1) hf.f2, hf.f3, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s48] 원문: "이 사건 각 농지는 여전히 비사업용 토지로 볼 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: use_restricted
+이 판결이 스스로 세운 법리로 증명함: dev_zone_farming, use_restricted
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "‘이 사건 각 토지는 비사업용 토지에 해당하여 양도소득세 산정 시 장기보유 특별공제를 배제하고 중과세율을 적용하여야 한다.’는 세무조사 결과에 따라" -/
   f1 : w.applied = .nonBusinessLand
@@ -37,15 +37,17 @@ structure Findings (w : World) : Prop where
   f4 : w.landUse = .farmland
   /-- [s46] 원문: "망인은 이 사건 각 토지가 도시지역에 편입되기 전에 이를 매수하였고, 이후 망인과 원고들은 이 사건 각 농지의 소재지에 거주하거나 스스로 경작하지 않았으며" -/
   f5 : w.absenteeThroughout = true
+  /-- [s42] 원문: "원고들이 2004. 4. 27. 망인으로부터 농지 2필지씩 증여받은 후 2016. 4. 29. 이를 각 양도할 때까지" -/
+  f6 : w.acqDate = some 20040427
+  /-- [s13] 원문: "2014. 6. 13. 환지예정지가 지정·공고되었으며" -/
+  f7 : w.replotDay = some 20140613
+  /-- [s10] 원문: "도시개발구역(일반주거지역 또는 준주거지역)으로 지정·고시되었다" -/
+  f8 : w.devZone = some true
+  /-- [s42] 원문: "농지를 실제 다른 용도로 사용하기 위하여 그 형질을 변경하거나 지상에 건축물을 신축하려는 어떠한 시도나 노력을 하였다고 볼 만한 뚜렷한 사정이 없는바" -/
+  f9 : w.convertAttempt = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s37] 원문: "이 사건 각 농지는 비사업용 토지 제외사유로서 구 소득세법 제104조의3 제2항, 같은 법 시행령 제168조의14 제1항 제1호에서 규정한 ‘법령에 따라 사용이 금지 또는 제한된 토지’에 해당한다고 보기 어렵다" -/
-  a1 : ¬ w.useRestricted
-  /-- [s48] 원문: "그 나머지 기간에 의하더라도 구 소득세법 시행령 제168조의6 제1호에서 정한 비사업용 토지의 기간기준을 전부 충족하므로" -/
-  a2 : ¬ w.periodShort
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by
+theorem holding (w : World) (hf : Findings w) : Applies w ∧ FarmPeriodMet w ∧ ¬ RestrictedExcuse w := by
+  refine ⟨?_, ⟨⟨hf.f4, hf.f5⟩, 20040427, 20140613, 20160429, hf.f6, hf.f7, hf.f2, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩, fun h => h.2 ⟨hf.f4, hf.f8, hf.f9⟩⟩
   rw [applies_nonBusiness hf.f1]
   refine ⟨?_, hf.f3, Or.inl ⟨hf.f4, hf.f5⟩⟩
   simp [Since, hf.f2]
@@ -59,10 +61,14 @@ def model : World :=
     transferDate := some 20160429
     asset := .realEstate
     landUse := .farmland
-    absenteeThroughout := true }
+    absenteeThroughout := true
+    acqDate := some 20040427
+    replotDay := some 20140613
+    devZone := some true
+    convertAttempt := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

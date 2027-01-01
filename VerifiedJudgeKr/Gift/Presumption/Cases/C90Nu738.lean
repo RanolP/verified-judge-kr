@@ -25,20 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: own_means
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제29조의2" -/
   f1 : w.statute = .inheritanceTaxAct
   /-- [s8] 원문: "원고가 부동산을 취득하면서 그 자금출처를" -/
   f2 : w.fundKind = .acquisition
+  /-- [s8] 원문: "원고가 일정한 직업과 소득이 있고" -/
+  f3 : w.regularJob = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "원고가 일정한 직업과 소득이 있고 장기간에 걸쳐 상당한 금액의 저축실적도 있다는 것" -/
   a1 : w.ownMeans
+  /-- [s8] 원문: "달리 원고가 이를 증여받았다고 볼 증거도 없으므로" -/
+  a2 : ¬ w.giftProven
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPresumed w := by
-  exact not_fundPresumed_of_ownMeans w ha.a1
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundTaxable w := by
+  rintro (h | h)
+  · exact not_fundPresumed_of_ownMeans w hf.f3 ha.a1 h
+  · exact ha.a2 h
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +52,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPres
 def model : World :=
   { World.base with
     statute := .inheritanceTaxAct
+    regularJob := some true
     ownMeans := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

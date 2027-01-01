@@ -161,14 +161,18 @@
      "name": "a1",
      "src": "s12",
      "quote": "원고는 소외 2 회사의 직원으로서 소외 1과 특수관계에 있는 자에 해당",
-     "prop": "w.related"
+     "prop": "w.related",
+     "disputed": false
     }
    ],
    "status": "proved",
    "goal": "ListingNewShare w",
-   "proof": "exact ⟨hf.f1, Or.inl hf.f2, ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
+   "proof": "exact ⟨hf.f1, Or.inl hf.f2, Or.inl ha.a1, _, _, hf.f3, hf.f4, by decide, by decide, by decide, Or.inl (by decide)⟩",
    "model": "basis := some .listing\nshareOrigin := some .newOnAcquired\nacquireDate := some 20041208\nlistDate := some 20080125\nrelated := True",
    "note": "파기 범위는 가산세 부분이다. 쟁점은 유상신주 상장차익의 과세대상 여부다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "new_share_included"
    ]

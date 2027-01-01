@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.commenced = some true
   /-- [s9] 원문: "각 그 배당절차에서 피담보채권을 전부 변제받고" -/
   f4 : w.paid = some .whole
-  /-- [s14] 원문: "물상보증인인 위 소외 1, 소외 2, 소외 3는 각 자기의 책임분담액을 초과하는 금액" -/
+  /-- [s9] 원문: "이 사건 제2 내지 5부동산에 대한 경매절차가 먼저 종료되어 각 그 배당절차에서 피담보채권을 전부 변제받고" -/
   f5 : w.paidBy = some .otherSurety
 
 theorem holding (w : World) (hf : Findings w) : ¬ w.noRecourse → ¬ Discharged w := by

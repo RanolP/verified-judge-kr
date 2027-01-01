@@ -104,17 +104,17 @@
     },
     {
      "name": "f4",
-     "src": "s9",
-     "quote": "이 사건 부동산에 관한 권리에 관한 원고의 취득가격과 양도가액을 실지거래가액에 의하여 평가한 조치는 정당하고",
+     "src": "s8",
+     "quote": "위 권리의 양도로 인한 수입금 100,000,000원을 공동으로 수령한 후",
      "prop": "∃ p, w.transferPrice = some p",
-     "note": "원심이 원고의 양도가액을 실지거래가액으로 인정했고 대법원이 이를 받아들였다. 원고 몫의 금액은 판결문에서 하나로 특정되지 않아(공동 수령 100,000,000원, 그중 원고가 받은 40,000,000원) 금액은 옮기지 않고 '인정된 실지양도가액이 있다'로만 옮겼다."
+     "note": "원고 외 1인이 함께 받은 대가다. 원고 몫의 금액은 하나로 특정되지 않아 금액은 옮기지 않았다. 원심의 인정사실이고 같은 문장 끝에서 대법원이 수긍했다."
     },
     {
      "name": "f5",
-     "src": "s9",
-     "quote": "이 사건 부동산에 관한 권리에 관한 원고의 취득가격과 양도가액을 실지거래가액에 의하여 평가한 조치는 정당하고",
+     "src": "s8",
+     "quote": "이 사건 부동산의 권리를 취득하기 위하여 계약금 및 과태료등 합계 금 110,167,993원을 공동출연하여",
      "prop": "∃ a, w.acqPrice = some a",
-     "note": "위와 같다. 공동출연액 110,167,993원만 있고 원고 몫은 적혀 있지 않다."
+     "note": "원고 외 1인이 함께 낸 돈이다. 위와 같다."
     },
     {
      "name": "f6",
@@ -133,7 +133,26 @@
    "proof": "simp only [Unlawful, hf.f3]\nobtain ⟨d, hd, h1, h2⟩ := hf.f1\nrefine Or.inl ⟨Or.inl ?_, hf.f4, hf.f5⟩\nsimp only [OldActualEra, LawLacks, Lacks, hd]\nomega",
    "model": "transferDate := some 19800116\nasset := .realtyRight\ntransferPrice := some 100000000\nacqPrice := some 110167993\nlawBefore := some 3271",
    "consistent_proof": "exact ⟨⟨19800116, rfl, by decide, by decide⟩, rfl, rfl, ⟨_, rfl⟩, ⟨_, rfl⟩, rfl⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 실지거래가액에 의하되 그 실지거래가액이 불분명한 경우에는 그 자산의 양도당시의 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     },
+     {
+      "law": "소득세법",
+      "article": "제45조 제1항 제1호",
+      "quote": "당해 자산의 취득에 소요된 실지거래가액(實地去來價額이 不分明한 경우에는 그 資産의 取得당시의 基準時價에 의한 金額)",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     }
+    ]
+   }
   }
  ]
 }

@@ -23,26 +23,32 @@ namespace I1
 [s13] 원문: "앞서 본 법리에 비추어 기록을 살펴보면, 원심의 위와 같은 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고가 추가로 지급하였다고 이 사건 소송에서 주장하는 특별상여금 등" -/
   f1 : w.claimsExtraCost = true
-  /-- [s12] 원문: "실제의 지출사실을 인정할 증거가 없어" -/
-  f2 : w.noEvidence = true
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .unprovedExtra hf.f1 hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "2003사업연도 501,727,336원, 2005사업연도 656,056,037원을 가공노무비로 보아 손금불산입하고" -/
+  a1 : w.reportedFalse = true
+  /-- [s12] 원문: "실제의 지출사실을 인정할 증거가 없어" -/
+  a2 : w.noEvidence = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDeductible w := by
+  exact .shamCost ha.a1 hf.f1 ha.a2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    reportedFalse := true
     claimsExtraCost := true
     noEvidence := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

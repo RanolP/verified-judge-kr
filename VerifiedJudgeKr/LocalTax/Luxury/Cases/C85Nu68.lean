@@ -22,32 +22,29 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s15] 원문: "원고들이 취득세중과세의 대상이 되는 골프연습장용 토지를 취득한 것으로 볼 수 없다고 한 원심의 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: bare_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고들이 이 사건 토지를 매수할때" -/
   f1 : w.object = .land
-  /-- [s14] 원문: "소외 윤영렬이 종전에 매도인으로부터 위 토지를 임차하여 설치한 골프연습장시설" -/
-  f2 : w.venue = .golfRange
-  /-- [s14] 원문: "위 토지를 불법점유하면서 골프연습장을 계속 경영하고 있다는 것이니" -/
-  f3 : w.operating = true
   /-- [원심 대구고등법원 1984-12-28 선고 84구172 · a14] 원문: "소정의 고급오락장용토지 즉 골프연습장용 건축물에 부속된 토지에 해당한다하여"
   상급심에서 파기·배척되지 않음: 처분의 근거로 당사자 사이에 다툼 없는 사실(a16) -/
-  f4 : w.ground = .entertainment
+  f2 : w.ground = .entertainment
+  /-- [원심 대구고등법원 1984-12-28 선고 84구172 · a16] 원문: "그 추가취득세로서"
+  상급심에서 파기·배척되지 않음: 처분의 세목으로 당사자 사이에 다툼 없는 사실(a16) -/
+  f3 : w.tax = .acquisition
+  /-- [s14] 원문: "골프연습장시설은 매매목적 물에서 제외하여" -/
+  f4 : w.buildingExcluded = true
+  /-- [s14] 원문: "매도인이 약 한달 후에 이를 철거하여 주기로 약정하였으나" -/
+  f5 : w.demolitionAgreed = true
+  /-- [s14] 원문: "위 소외인이 위 시설의 철거를 거부하고 위 토지를 불법점유하면서 골프연습장을 계속 경영하고 있다는 것이니" -/
+  f6 : w.occupantRefuses = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고들은 골프연습장 부속토지를 매수한 것이 아니라 나대지를 매수한 것이라 할 것이고" -/
-  a1 : ¬ w.attachedLand
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
-  unfold Heavy
-  rw [hf.f4]
-  rintro ⟨_, _, h, _⟩
-  rcases h with h | h
-  · exact h hf.f1
-  · exact ha.a1 h
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  exact .bareLand hf.f2 hf.f3 hf.f1 hf.f4 hf.f5 hf.f6
 
 #assert_no_extra_axioms holding
 
@@ -55,12 +52,14 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w 
 def model : World :=
   { World.base with
     object := .land
-    venue := .golfRange
-    operating := true
-    ground := .entertainment }
+    ground := .entertainment
+    tax := .acquisition
+    buildingExcluded := true
+    demolitionAgreed := true
+    occupantRefuses := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

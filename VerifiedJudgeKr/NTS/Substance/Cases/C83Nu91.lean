@@ -23,21 +23,19 @@ namespace I1
 [s9] 원문: "양도소득세 부과처분은 위법하다고 판단"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 명의의 소유권이 전등기를 경료" -/
   f1 : .holder ∈ w.titled
-  /-- [s9] 원문: "위 대지와 건물을 소외 이 철수에게 대금 2,500만원에 매도" -/
-  f2 : .behind ∈ w.disposed
-  /-- [s9] 원문: "대금 2,500만원에 매도" -/
-  f3 : .behind ∈ w.received
+  /-- [s9] 원문: "그후 1980.4.13경 위 유상현은 위 대지와 건물을 소외 이 철수에게 대금 2,500만원에 매도" -/
+  f2 : .behind ∈ w.soldOwn
   /-- [s9] 원문: "1980.4.13" -/
   f4 : w.date = some 19800413
   /-- [s9] 원문: "원고가 이 사건 대지와 건물을 취득하여 양도한 것으로는 볼 수 없다 하여 이 사건 양도소득세 부과처분" -/
   f5 : w.taxed = some .holder
 
 theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f5⟩
+  exact ⟨hf.f1, .ownSale hf.f2, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,13 +43,12 @@ theorem holding (w : World) (hf : Findings w) : TitledNonSellerNotTransferor w :
 def model : World :=
   { World.base with
     titled := [.holder],
-    disposed := [.behind],
-    received := [.behind],
     date := some 19800413,
-    taxed := some .holder }
+    taxed := some .holder,
+    soldOwn := [.behind] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

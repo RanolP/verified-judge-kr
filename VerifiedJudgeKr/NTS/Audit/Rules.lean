@@ -84,6 +84,8 @@ inductive SelectionGround
   | randomSample
   | decidedTax
   | bribe
+  /-- [법리] 선정사유가 없어도 그 처분이 위법하다고 볼 수 없는 특별한 사정(2012두911의 "특별한 사정이 없는 한"). -/
+  | special
   deriving Repr, DecidableEq
 
 /-- 결정 전에 처분해도 되는 사유(법 §81의15③, 구 ②; 영 §63의15④, 구 §63의14④). -/
@@ -163,8 +165,12 @@ structure World where
   errorPeriods : List Nat
   /-- 이 판결에서 다툰 선정사유. -/
   selectionRaised : Option (List SelectionGround)
-  /-- 과세 목적이 아니라 사적 이해관계를 위해 조사가 시작되었다(그 목적으로 한 행위를 인정한 사실). -/
+  /-- 세무공무원이 과세와 무관한 사적 분쟁에서 상대방을 세무조사로 압박하려고 조사를 일으키는 행위(탈세제보서 작성·접수 등)를 했다. -/
   privatePurpose : Bool
+  /-- 그 행위(탈세제보)에 근거해 조사 대상이 선정되었다. -/
+  auditLaunchedByIt : Bool := false
+  /-- 다투는 처분이 재경정이면, 그것이 부과처분을 위한 실지조사에 의한 것인가. 판결문에 없으면 none. -/
+  reassessedByFieldAudit : Option Bool := none
   -- 과세전 절차
   /-- 과세예고통지 없이 처분했다. -/
   noPreNotice : Bool
@@ -225,33 +231,36 @@ structure World where
 
 /-! ## 재조사 금지 (법 §81의4②, 구 §81의3, 영 §63의2) -/
 
-/-- 재조사 금지는 1996. 12. 30.(법률 제5189호)부터다. -/
+/-- 재조사 금지는 1996. 12. 30.(법률 제5189호)부터다. 2006년까지는 제81조의3, 2007. 1. 1.부터는 제81조의4 제2항이다. -/
 def ReauditBanInForce (w : World) : Prop := ∃ d, w.auditStart = some d ∧ 19961230 ≤ d
 
-/-- [법리] 사업장 등에서 직접 접촉해 상당한 시일에 걸쳐 질문하거나 일정한 기간 동안의 장부 등을 검사하며
+/-- [법리 conduct] 사업장 등에서 직접 접촉해 상당한 시일에 걸쳐 질문하거나 일정한 기간 동안의 장부 등을 검사하며
 실질적으로 세액을 결정·경정하려는 조사는 절차 명칭과 관계없이 세무조사다(2014두8360). -/
 def AuditByConduct (w : World) : Prop :=
   w.priorDirectContact = true ∧ (w.priorSubstantialDuration ∨ w.priorInspected = true) ∧ w.priorAimedAtAssessment
 
-/-- 앞선 세무조사가 있었다. 질문·검사·수집 행위가 없으면 세무조사가 아니다(법 §81의2② 제1호의 정의). -/
+/-- 앞선 세무조사가 있었다. [법리 audit_def] 세무조사는 질문검사권을 행사해 과세요건사실을 조사·확인하고 과세에 필요한 자료를
+수집하는 행위이므로(2016두47659, 법 §81의2② 제1호), 질문·검사·수집 행위가 없으면 세무조사가 아니다. -/
 def PriorAudit (w : World) : Prop :=
   w.priorCollected = some true ∧ (w.priorFormalAudit = true ∨ AuditByConduct w)
 
 /-- 다투는 조사가 세무조사다. -/
 def LaterAudit (w : World) : Prop := w.laterFormalAudit = true ∨ w.laterAuditHeld
 
-/-- 처분 세목의 같은 과세기간을 두 번 조사했다. [법리] 조사 항목이 달라도 같다(2014두12062).
+/-- 처분 세목의 같은 과세기간을 두 번 조사했다(제81조의3, 제81조의4 제2항의 "같은 세목 및 같은 과세기간"). [법리 same_items] 조사 항목이 달라도 같다(2014두12062).
 [법리] 증여세는 실질적으로 같은 과세요건사실이면 같다(2016두1240). -/
 def SameScope (w : World) : Prop :=
   (∃ p, (w.dispTax, p) ∈ w.priorScope ∧ (w.dispTax, p) ∈ w.laterScope) ∨
   (w.dispTax = .gift ∧ w.sameTaxableFacts)
 
-/-- [법리] 하나의 원인으로 2개 이상 과세기간에 걸쳐 오류·누락이 생겼고, 그 자료에 의해 조사를 개시했다
+/-- [법리 multi_period] 하나의 원인으로 2개 이상 과세기간에 걸쳐 오류·누락이 생겼고, 그 자료에 의해 조사를 개시했다
 (2014두6562). 같은 종류의 잘못이 되풀이된 것만으로는 부족하다. -/
 def MultiPeriod (w : World) : Prop :=
   (∃ y ∈ w.errorPeriods, ∃ z ∈ w.errorPeriods, y ≠ z) ∧ w.oneCauseDecided ∧ w.concreteAtStart
 
-/-- 예외 사유가 인정된다. -/
+/-- 예외 사유가 인정된다.
+[법리 prior_material] 종전 조사에서 이미 조사된 자료는 명백한 자료가 아니다(2010두6083).
+[법리 tax_data] 과세자료는 과세관청 외의 기관이 제공한 것이고 종전 조사의 자료는 아니다(2014두43257, 2016두1240). -/
 def ReauditEstablished (w : World) : ReauditGround → Prop
   -- [법리] 종전 조사에서 이미 조사된 자료는 명백한 자료가 아니다(2010두6083).
   | .clearMaterial => w.reauditHeld .clearMaterial ∧ ¬ w.materialOnlyPrior
@@ -268,10 +277,14 @@ def ReauditExcepted (w : World) : Prop :=
 def ReauditProhibited (w : World) : Prop :=
   ReauditBanInForce w ∧ PriorAudit w ∧ SameScope w ∧ ¬ ReauditExcepted w
 
-/-- 금지되는 재조사에 기한 처분. [법리] 위법하다(2004두12070). [법리] 재조사로 얻은 자료를 처분의 근거로 삼았는지,
+/-- 금지되는 재조사에 기한 처분. [법리 reaudit_void] 위법하다(2004두12070). [법리] 재조사로 얻은 자료를 처분의 근거로 삼았는지,
 그 자료를 빼고도 처분할 수 있는지는 따지지 않는다(2016두55421). 그래서 자료 사용을 요건으로 두지 않는다. -/
 def ReauditDefect (w : World) : Prop :=
   ReauditProhibited w ∧ LaterAudit w ∧ w.basedOnAudit = true
+
+/-- 구법은 재조사와 함께 재경정도 금지했고(제81조의3, 2003. 12. 30. 법률 제7008호 전), 시행령 제63조의2 제2호는 부과처분을 위한
+실지조사에 의하지 않고 재경정하는 경우를 예외로 두었다. 그래서 실지조사에 의한 재경정만 하자가 된다. -/
+def ReassessDefect (w : World) : Prop := w.reassessedByFieldAudit = some true
 
 /-- 금지되는 재조사를 하겠다는 세무조사결정(조사 개시는 결정 자체로 본다). -/
 def AuditDecisionDefect (w : World) : Prop :=
@@ -281,16 +294,25 @@ def AuditDecisionDefect (w : World) : Prop :=
 
 def AuditRulesInForce (w : World) : Prop := ∃ d, w.auditStart = some d ∧ 20021218 ≤ d
 
-/-- 선정사유 없는 조사에 기한 처분. [법리] 위법하다(2012두911). 사유를 다툰 경우에만 따진다. -/
+/-- 선정사유가 인정된다. 과세관청의 조사결정으로 세액이 확정되는 세목이면 결정을 위해 조사할 수 있는데(법 §81의6④, 구 §81의5④),
+상속세·증여세가 그렇고 소득세·법인세·부가가치세는 신고하는 때 확정되므로 아니다(국세기본법 시행령 제10조의2). -/
+def SelectionEstablished (w : World) : SelectionGround → Prop
+  | .decidedTax => w.dispTax = .gift ∨ w.dispTax = .inheritance
+  | g => w.selHeld g
+
+/-- 선정사유 없는 조사에 기한 처분. [법리 selection] 특별한 사정이 없는 한 위법하다(2012두911). 사유(특별한 사정 포함)를 다툰
+경우에만 따진다. -/
 def SelectionDefect (w : World) : Prop :=
   AuditRulesInForce w ∧ w.laterFormalAudit = true ∧
-  (∃ l, w.selectionRaised = some l ∧ ∀ g ∈ l, ¬ w.selHeld g) ∧ w.basedOnAudit = true
+  (∃ l, w.selectionRaised = some l ∧ ∀ g ∈ l, ¬ SelectionEstablished w g) ∧ w.basedOnAudit = true
 
-/-- 다른 목적을 위한 조사권 남용(법 §81의4①). [법리] 그 자료에 기한 처분은 위법하다(2016두47659). -/
+/-- 다른 목적을 위한 조사권 남용(법 제81조의4 제1항). [법리 abuse] 과세자료 수집이라는 본연의 목적이 아니라 부정한 목적을 위하여 한
+조사로 얻은 자료에 기한 처분은 위법하다(2016두47659). 세무공무원이 사적 분쟁에서 상대방을 압박하려고 낸 탈세제보에 근거해 조사
+대상이 선정되었으면 그런 경우다(같은 판결). 그 밖의 목적은 법원의 판단을 받는다. -/
 def AbuseDefect (w : World) : Prop :=
-  AuditRulesInForce w ∧ (w.privatePurpose = true ∨ w.otherPurposeHeld) ∧ w.basedOnAudit = true
+  AuditRulesInForce w ∧ ((w.privatePurpose = true ∧ w.auditLaunchedByIt = true) ∨ w.otherPurposeHeld) ∧ w.basedOnAudit = true
 
-/-- [법리] 상속세·증여세 조사는 개별 세법의 질문·조사권 상대방에게만 할 수 있다(2021두32088). -/
+/-- [법리 counterparty] 상속세·증여세 조사는 개별 세법의 질문·조사권 상대방에게만 할 수 있다(2021두32088). -/
 def CounterpartyDefect (w : World) : Prop :=
   (w.dispTax = .gift ∨ w.dispTax = .inheritance) ∧ w.laterFormalAudit = true ∧
   ¬ w.liablePresumed ∧ ¬ w.otherCounterparty ∧ w.basedOnAudit = true
@@ -301,16 +323,18 @@ def CounterpartyDefect (w : World) : Prop :=
 def addThreeMonths (d : Date) : Date :=
   if d / 100 % 100 ≤ 9 then d + 300 else d + 10000 - 900
 
-/-- 통지일부터 제척기간 만료일까지 3개월 이하. -/
+/-- 통지일부터 제척기간 만료일까지 3개월 이하(제81조의15 제3항 제3호, 구 제2항 제3호: "통지를 하는 날부터"). -/
 def WithinThreeMonths (w : World) : Prop :=
   ∃ n e, w.noticeDate = some n ∧ w.limitationEnd = some e ∧ e ≤ addThreeMonths n
 
-/-- [법리] 고발·통고처분 예외는 그 대상인 범칙행위 부분에만 미친다. 고발한 (세목, 과세기간)에 들어야 하고
+/-- [법리 accusation_scope] 고발·통고처분 예외는 그 대상인 범칙행위 부분에만 미친다. 고발한 (세목, 과세기간)에 들어야 하고
 (2017두51174), 그 안에서도 범칙행위와 동일성이 인정되는 부분이어야 한다(2022두45968). -/
 def AccusationCovers (w : World) : Prop :=
   (∃ p ∈ w.dispPeriods, (w.dispTax, p) ∈ w.accusedScope) ∧ w.sameAccusedAct
 
-/-- 그 사유로 결정 전에 처분할 수 있다. -/
+/-- 그 사유로 결정 전에 처분할 수 있다. 국세의 체납으로 체납처분을 받으면 납기전징수 사유가 있다(구 국세징수법 제14조 제1항 제1호).
+[법리 early_collection_after] 청구 뒤에 생긴 납기전징수 사유도 된다(2010두19713).
+[법리 limitation_nofault] 3개월 이하라는 사유에는 과세관청의 귀책사유 없는 부득이한 사정이 있어야 한다(2025두33014, 2025두34403). -/
 def WaitExcuse (w : World) : WaitGround → Prop
   -- [법리] 청구 뒤에 생긴 납기전징수 사유도 된다(2010두19713).
   | .earlyCollection =>
@@ -320,8 +344,8 @@ def WaitExcuse (w : World) : WaitGround → Prop
   | .limitation => WithinThreeMonths w ∧ w.noFaultReason
   | .other => w.waitHeld .other
 
-/-- 처분 시점이 심사 결정을 앞질렀다. 영은 "결정이 있을 때까지" 유보하라고 한다.
-[법리] 결정이 있은 뒤면 되고, 결정이 청구인에게 통지·송달될 때까지 유보할 필요는 없다(2026두30542). -/
+/-- 처분 시점이 심사 결정을 앞질렀다. 시행령 제63조의15 제4항은 "결정이 있을 때까지" 유보하라고 한다.
+[법리 decision_not_service] 결정이 있은 뒤면 되고, 결정이 청구인에게 통지·송달될 때까지 유보할 필요는 없다(2026두30542). -/
 def BeforeReview (w : World) : Prop := ∃ s, w.reviewStage = some s ∧ s ≠ .decided
 
 /-- 과세전적부심사는 2000. 1. 1.(법률 제5993호)부터의 법정 절차다. 처분일이 판결문에 없어도, 법원이 청구기간이
@@ -329,7 +353,7 @@ def BeforeReview (w : World) : Prop := ∃ s, w.reviewStage = some s ∧ s ≠ .
 def ReviewInForce (w : World) : Prop :=
   (∃ d, w.dispDate = some d ∧ 20000101 ≤ d) ∨ w.reviewStage = some .beforeClaimDeadline
 
-/-- 심사 청구나 결정 전에 한 처분. [법리] 위법(무효)하다(2016두49228, 2015두52326). -/
+/-- 심사 청구나 결정 전에 한 처분. [법리 wait_void] 예외사유 등 특별한 사정이 없는 한 위법(무효)하다(2016두49228, 2015두52326). -/
 def WaitDefect (w : World) : Prop :=
   ReviewInForce w ∧ BeforeReview w ∧
   ∀ g ∈ w.waitRaised.getD [], ¬ WaitExcuse w g
@@ -344,7 +368,9 @@ def NoticeTarget (w : World) : Prop :=
   ((∃ a d, w.noticeAmount = some a ∧ w.dispDate = some d ∧ 20060428 ≤ d ∧ noticeThreshold d ≤ a) ∨
     w.otherNoticeTarget)
 
-/-- 그 사유로 통지를 생략할 수 있다. -/
+/-- 그 사유로 통지를 생략할 수 있다.
+[법리 limitation_not_notice] 제척기간 3개월 이하 규정은 심사의 예외일 뿐 통지의 예외가 아니다(제81조의15 제3항은 제2항만 적용하지
+않는다고 한다. 2023두41659). -/
 def NoticeExcuse (w : World) : NoticeGround → Prop
   -- [법리] 감사원 지시는 예외 사유가 아니다(2015두52326). 2017. 2. 7.부터는 감사원법 제33조 시정요구에 따른 처분에서
   -- 시정요구 전에 소명안내를 받았으면 세액 기준 통지(업무감사 결과·과세자료 통지는 아니다)를 하지 않는다:
@@ -359,7 +385,7 @@ def NoticeExcuse (w : World) : NoticeGround → Prop
   | .special => w.noticeHeld .special
   | .notTarget => w.noticeHeld .notTarget
 
-/-- 과세예고통지 없이 심사 기회를 주지 않고 한 처분. [법리] 위법하다(2015두52326, 2023두41659). -/
+/-- 과세예고통지 없이 심사 기회를 주지 않고 한 처분. [법리 notice_required] 특별한 사정이 없는 한 위법하다(2015두52326, 2023두41659). -/
 def NoticeDefect (w : World) : Prop :=
   ReviewInForce w ∧ w.noPreNotice = true ∧ NoticeTarget w ∧
   ∀ g ∈ w.noticeRaised.getD [], ¬ NoticeExcuse w g
@@ -383,7 +409,7 @@ def dayBefore (d : Date) : Date :=
   else y * 10000 + (m - 1) * 100 + monthDays y (m - 1)
 
 /-- 추징의 부과제척기간 기산일.
-[법리] "징수할 수 있는 사유가 발생한 날"은 의무불이행이 있은 날이 아니라, 그것을 사유로 과세관청이 징수절차에 나아갈 수 있게
+[법리 clawback_start] "징수할 수 있는 사유가 발생한 날"은 의무불이행이 있은 날이 아니라, 그것을 사유로 과세관청이 징수절차에 나아갈 수 있게
 된 날이다(2025두34254 s15; clawback_start). 구 조세특례제한법 제63조의2 제7항은 그 사유가 발생한 과세연도의 과세표준신고를
 할 때 납부하라고 하므로, 그 신고기한 다음 날이 기산일이다. -/
 def clawbackStart (w : World) : Option Date :=

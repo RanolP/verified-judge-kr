@@ -208,18 +208,22 @@
     }
    ],
    "assessments": [],
-   "goal": "ActualChargeable w",
+   "goal": "¬ ActualExempt w → ActualChargeable w",
    "doctrines_used": [
     "actual_attribution",
     "recovery_irrelevant"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr ⟨hf.f3, ?_⟩⟩\nsimp [EmployeeRetention, RealManager, hf.f1, hf.f2]",
+   "proof": "refine fun h => ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr ⟨hf.f3, ?_⟩, h⟩\nsimp [EmployeeRetention, RealManager, hf.f1, hf.f2]",
    "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated",
    "same_case_doctrine": [
     "actual_attribution",
     "recovery_irrelevant"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "(2027-01 검토) s15는 근로소득이라는 것에 더해 원천징수의무가 성립하고 그것이 과잉금지·재산권 보장의 원리에 어긋나지 않는다는 것까지 판단했으므로 목표 확인(goal_matches)을 지웠다."
   },
   {
    "id": "99두3324-3",
@@ -253,28 +257,31 @@
     {
      "name": "f4",
      "src": "s11",
-     "quote": "소외인에게 상여로 귀속된 것으로 의제",
+     "quote": "익금에 산입한 후 소외인에게 상여로 귀속된 것으로 의제하는 한편",
      "prop": "w.disposed = some .bonus"
     },
     {
      "name": "f5",
      "src": "s11",
-     "quote": "1995 사업연도에 2,946,130,718원을 각 실물거래 없이 가공경비로 계상하거나 수입을 누락하여",
-     "prop": "w.fiscalYear = some 1995"
+     "quote": "개정 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제32조 제5항",
+     "prop": "w.lawBefore = some 5581"
     }
    ],
    "assessments": [],
-   "goal": "Chargeable w ∧ ¬ Voided w",
+   "goal": "w.specialShown ≠ some true → Chargeable w ∧ ¬ Voided w",
    "doctrines_used": [
     "manager_misappropriation"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, fun ⟨_, y, hy, h⟩ => by rw [hf.f5, Option.some.injEq] at hy; omega⟩\nrefine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩\n· simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
-   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\ndisposed := some .bonus\nfiscalYear := some 1995",
+   "proof": "refine fun hs => ⟨Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩, fun ⟨_, n, hn, h⟩ => by rw [hf.f5, Option.some.injEq] at hn; omega⟩\n· simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3, hs]\n· simp [Insider, hf.f1, hf.f2]\n· simp [Received, hf.f3]",
+   "model": "position := some .unregisteredManager\nperformed := some true\ngain := some .misappropriated\ndisposed := some .bonus\nlawBefore := some 5581",
    "same_case_doctrine": [
     "manager_misappropriation"
    ],
-   "note": "`¬ Voided`는 1995 사업연도분이 구 법인세법 제32조 제5항 위헌결정의 적용 범위(1995. 1. 1. 전에 개시한 사업연도)가 아니라는 것이다. 원고가 이 쟁점에서 다툰 위헌 주장은 구 소득세법 제21조 제5항·소득세법 제20조 제4항에 관한 것이고(s18) 규칙은 그 항변을 담지 않는다."
+   "note": "`¬ Voided`는 1995 사업연도분의 근거가 개정 법인세법(판결이 적은 판)이라 구 법 제32조 제5항 위헌결정의 범위 밖이라는 것이다. f4의 인용을 재결로 취소된 첫 처분에서 새 처분의 문장으로 바꿨다. 소득세법 제20조 제4항 등의 위헌 주장(s18)은 규칙에 담지 않았다. (2027-01 검토) s18·s19가 판단한 것은 소득세법 제20조 제4항 등의 위헌 주장인데 목표는 구 법인세법 제32조 제5항의 위헌결정 범위 밖이라는 것뿐이라 목표 확인(goal_matches)을 지웠다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -158,7 +158,7 @@
      "name": "a1",
      "src": "s15",
      "quote": "원고법인이 그 사업에 사용하기 위하여 취득한 것이라고 볼 수 없으므로",
-     "prop": "¬ w.ownUse",
+     "prop": "¬ OwnUse w",
      "note": "원심 판단을 대법원이 같은 취지로 수긍하며 스스로 말한 판단이다."
     }
    ],
@@ -174,7 +174,9 @@
    },
    "model": "decreeBefore := some 11751",
    "note": "원심이 확정한 사실(근저당권 설정 후 금전 대여, 채무불이행으로 근저당권 실행, 경락취득)은 World에 옮길 필드가 없다. creditPurpose는 2001. 1. 1. 이후 규정의 평가 술어라 이 사건에 쓰지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "fixed_asset_use"
+   ]
   }
  ]
 }

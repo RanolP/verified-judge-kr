@@ -149,7 +149,8 @@
      "src": "s9",
      "quote": "그 가격을 이 사건 증여 당시의 시가로 보려면 그 사이에 가격상승이 없었다는 점에 관하여 입증이 있어야 할 것인데, 이에 관한 을 제9호증의1 내지 7의 기재로는 그 사이에 오히려 가격상승이 된 사실이 인정될 뿐 달리 이를 인정할 증거가 없다",
      "prop": "∀ e, e ∈ w.used → e.asOf = some 19881219 → ¬ w.stable e",
-     "note": "원심 판단이고 대법원이 s9에서 수긍했다. 수증일과 감정 기준 시점 사이에 가격상승이 있었다는 판단을 가격변동 없음(stable)의 부정으로 옮겼다."
+     "note": "원심 판단이고 대법원이 s9에서 수긍했다. 수증일과 감정 기준 시점 사이에 가격상승이 있었다는 판단을 가격변동 없음(stable)의 부정으로 옮겼다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
@@ -161,7 +162,12 @@
    "model": "act := some .old\ncause := .gift\nbaseDate := 19880730\nasset := .land\nmethod := .market\nused := [{ kind := .appraisal, amount := 0, date := none, own := true, asOf := some 19881219 }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, by decide, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
    "note": "원심판결은 다른 이유(쟁점 2)로 파기되었으나, 1988. 12. 19. 자 감정가격을 시가로 본 처분이 위법하다는 원심 판단은 대법원이 s9에서 수긍했다. 다만 대법원은 소급감정가액(을 제9호증)으로 정당한 세액을 심리하지 않고 처분 전부를 취소한 것이 잘못이라고 파기했으므로(s10~s13), 처분 전체의 위법은 확정되지 않았다. 모델의 평가기준일(1988. 7. 30.)과 가액 0은 가정을 만족하는 임의의 값이고 판결문의 값이 아니다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "price_stable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90누8459-2",

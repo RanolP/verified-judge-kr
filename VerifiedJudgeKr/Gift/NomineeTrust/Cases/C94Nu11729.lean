@@ -57,7 +57,7 @@ def model : World :=
   { World.base with
     asset := .land
     record := .landRegistry
-    ownerDiffers := True
+    ownerOverall := True
     regDate := some 19911114 }
 
 theorem consistent : Findings model ∧ Assessments model := by

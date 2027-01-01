@@ -672,7 +672,7 @@
      "name": "f1",
      "src": "s14",
      "quote": "1996 사업연도 귀속분 법인세",
-     "prop": "w.taxKind = some .period"
+     "prop": "w.tax = some .corporate"
     },
     {
      "name": "f2",
@@ -694,14 +694,21 @@
    ],
    "assessments": [],
    "status": "proved",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "period_end"
+   ],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "period_end"
    ],
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_dates w 19961231 19961231 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)",
-   "model": "taxKind := some .period\nperiodEnd := some 19961231\neffectiveFrom := some 19961231",
-   "note": "원심(a52)이 1996 사업연도의 종료일(1996. 12. 31.)을 채웠다. 원고의 사업연도가 매년 1. 1.~12. 31.이라는 사실은 처분의 경위(a10, 다툼 없는 사실)에 있다. 시행일은 대법원이 정당하다고 한 날(s14, s19)이다. 파기된 부분은 1997 사업연도 선납금이자 익금 귀속이라 이 쟁점과 다르다."
+   "proof": "exact no_retro_of_dates w 19961231 19961231 (by simp [completion, Tax.kind, hf.f1, hf.f2]) hf.f3 (by decide)",
+   "model": "tax := some .corporate\nperiodEnd := some 19961231\neffectiveFrom := some 19961231",
+   "note": "원심(a52)이 1996 사업연도의 종료일(1996. 12. 31.)을 채웠다. 원고의 사업연도가 매년 1. 1.~12. 31.이라는 사실은 처분의 경위(a10, 다툼 없는 사실)에 있다. 시행일은 대법원이 정당하다고 한 날(s14, s19)이다. 파기된 부분은 1997 사업연도 선납금이자 익금 귀속이라 이 쟁점과 다르다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s15)은 1996 사업연도분 부과처분이 소급과세에 해당하지 않는다는 것이다. 신뢰보호는 s16이 따로 판단했다"
+   }
   }
  ],
  "lower_sources": [

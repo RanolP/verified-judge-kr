@@ -299,7 +299,7 @@
    "unproved_reason": "총회는 2010년 보수를 전년과 같게 정했다. 총회가 정한 액을 넘는 부분을 적을 필드가 없고, \"인상된 연봉에 관한 결의가 없다\"는 다툰 점의 결론이다.",
    "partial": {
     "goal": "Covered w ∧ NotSetBy w w.charterPay",
-    "proof": "exact ⟨⟨Or.inl hf.f1, ha.a1⟩, Or.inl hf.f2⟩"
+    "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl ha.a1⟩, Or.inl hf.f2⟩"
    }
   }
  ]

@@ -795,8 +795,21 @@
    "goal": "MustRevoke w",
    "proof": "exact mustRevoke_of_crime w hf.f1 (by decide) hf.f2 (by decide) hf.f3 (Or.inl hf.f4)",
    "same_case_doctrine": [
-    "occurred_once"
-   ]
+    "occurred_once",
+    "suspended_sentence"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제65조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "16555"
+     }
+    ]
+   }
   },
   {
    "id": "2021두62171-2",
@@ -861,7 +874,8 @@
    "unproved_reason": "기속행위여서 재량이 없다는 데까지 증명했다. 나머지인 실효의 원칙은 규칙에 없다.",
    "status": "unproved",
    "same_case_doctrine": [
-    "occurred_once"
+    "occurred_once",
+    "suspended_sentence"
    ],
    "partial": {
     "goal": "MustRevoke w ∧ NoDiscretion w",

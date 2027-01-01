@@ -222,7 +222,11 @@
    ],
    "goal": "AcquiredOn w w.date",
    "proof": "simp only [AcquiredOn, hf.f4, hf.f3]\nexact ⟨hf.f5, 20200903, hf.f6, by decide⟩",
-   "note": "다툰 취득 시기(설립등기일)만 증명했다. 경감 규정의 적용은 말하지 않는다."
+   "note": "다툰 취득 시기(설립등기일)만 증명했다. 경감 규정의 적용은 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24·s25가 판단한 것은 이 부동산의 사실상 취득에 따른 납세의무가 설립등기일에 성립한다는 취득 시기뿐이다(경감 규정은 그 시기를 전제로 환송심이 다시 본다)."
+   }
   }
  ]
 }

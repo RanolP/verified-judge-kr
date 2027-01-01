@@ -117,7 +117,8 @@
      "src": "s7",
      "quote": "자기의 계산과 책임 아래 관리인을 고용하여 벼농사를 직영해왔으며",
      "prop": "w.ownAccount",
-     "note": "원심 인정이고 대법원이 '원심의 위 사실인정은 수긍되고'라고 했다."
+     "note": "원심 인정이고 대법원이 '원심의 위 사실인정은 수긍되고'라고 했다.",
+     "disputed": true
     }
    ],
    "goal": "Exempt w",
@@ -134,7 +135,10 @@
     "actual_use",
     "farm_taxable",
     "hired_labor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

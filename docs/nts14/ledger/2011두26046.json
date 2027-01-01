@@ -116,7 +116,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "원고 1이 30,000주(50%), 원고 2가 27,000주(45%)",
+     "quote": "주주명부에는 대표이사인 원고 1이 30,000주(50%), 원고 2가 27,000주(45%)",
      "prop": "w.familyRegisteredPct = some 95"
     },
     {
@@ -149,7 +149,8 @@
      "name": "a1",
      "src": "s13",
      "quote": "이 사건 주식에 관한 권리를 실질적으로 행사하는 지위에 있었던 것은 원고 1이라 할 것이므로",
-     "prop": "w.behindControls"
+     "prop": "w.behindControls",
+     "disputed": true
     }
    ],
    "model": "familyRegisteredPct := some 95,\nnomineeTitledPct := some 5,\nreacquiredPct := some 100,\nearlierDate := some 20040106,\ndate := some 20070330,\nbehindControls := True",
@@ -162,7 +163,10 @@
    "note": "50% + 45% = 95%. 누가 명의주식의 권리를 행사했는지만 판단 전제이고, 비율 비교는 인정사실과 시행령에서 나온다. f3는 s9의 피고 처분 이유에 있던 100%를 이 법원의 판단 s13으로 옮겼다. s9 ③의 양수·재양도 주식수와도 맞는다.",
    "same_case_doctrine": [
     "oligopoly_real"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

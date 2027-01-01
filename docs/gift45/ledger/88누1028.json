@@ -158,25 +158,28 @@
      "src": "s10",
      "quote": "1985.4.29. 동인 앞으로 신탁해지를 원인으로 한 소유권이전등기를 마친",
      "prop": "w.returnDate = some 19850429"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f9",
      "src": "s10",
-     "quote": "그 명의수탁자인 원고에게 조세회피의 목적이있다고 볼 수 없고",
-     "prop": "¬ w.avoidance"
+     "quote": "매도인인 위 소외 2가 그 등기명의를 원고로 할 것을 고집하고 실질소유자 앞으로 등기이전을 하여 주지 아니하기 때문에 이루어진 것으로서",
+     "prop": "w.lentBecause = .transferorRefused",
+     "note": "원심이 확정한 사실(같은 문장 앞부분의 \"위 소외 2가 등기명의인을 매매계약 당사자인 원고로 고집할뿐 아니라 …\")을 대법원이 받아 적은 것이다. 확정사실에는 교회 창시자 이름으로 등기할 경우의 국내외적 반향을 고려했다는 까닭도 함께 있으나, 대법원은 등기 취득이 매도인의 거부 때문에 이루어진 것이라고 했다."
     }
    ],
+   "assessments": [],
    "goal": "Excepted w",
    "doctrines_used": [
-    "avoidance_old_general"
+    "forced_circumstance"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f4\nhave _ := hf.f5\nhave _ := hf.f6\nhave _ := hf.f7\nhave _ := hf.f8\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a1⟩)\n· simp only [Has, hf.f1, hf.f2, hf.f3]\n  exact Or.inr (by decide)\n· simp only [Lacks, hf.f1, hf.f3]\n  decide",
-   "model": "regDate := some 19820520\nasset := .land\nrecord := .landRegistry\nconsent := some true\nreturnKind := .assetToTrustor\nreturnDate := some 19850429",
-   "note": "s10은 '원심이 확정한 사실에 의하면'으로 원심 확정사실을 받아 적고 대법원이 스스로 판단한 문장이다. 등기일 1982.5.20.은 제3474호 시행(1982.1.1) 뒤, 제4283호 시행(1991.1.1) 전이어서 NoAvoidance의 둘째 갈래(조문에 단서가 없던 시기의 법리)를 썼다. 매도인이 등기명의를 원고로 고집했다는 사정은 조세회피 목적 판단의 근거일 뿐 어휘에 없어 옮기지 않았다. 지상 입목은 대상 재산인지 법원이 판단하지 않았고(s11) 쟁점은 토지로 옮겼다. 반환(1985.4.29.)은 제5193호 전이라 Returned에 쓰이지 않는다.",
-   "same_case_doctrine": []
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl hf.f9⟩)))\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Lacks, hf.f1, hf.f3]",
+   "model": "regDate := some 19820520\nasset := .land\nrecord := .landRegistry\nconsent := some true\nreturnKind := .assetToTrustor\nreturnDate := some 19850429\nlentBecause := .transferorRefused",
+   "note": "s10은 '원심이 확정한 사실에 의하면'으로 원심 확정사실을 받아 적고 대법원이 스스로 판단한 문장이다. 등기일 1982.5.20.은 제3474호 시행(1982.1.1) 뒤, 제4283호 시행(1991.1.1) 전이어서 단서가 없던 시기의 법리(ForcedName)를 썼다. 지상 입목은 대상 재산인지 법원이 판단하지 않았고(s11) 쟁점은 토지로 옮겼다. 반환(1985.4.29.)은 제5193호 전이라 Returned에 쓰이지 않는다. (2027-01) 조세회피 목적이 없다는 다툰 판단을 전제에서 빼고, 법원이 인정한 까닭에서 법리로 끌어낸다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -73,8 +73,8 @@ structure Findings (w : World) : Prop where
   /-- [s32] 원문: "소정근로시간 단축에 관하여만 합의하였을 뿐, 연장근로시간, 야간근로시간에 관하여는 약정하지 않았다" -/
   f1 : w.deemedKept = some false
 
-theorem holding (w : World) (hf : Findings w) : DeemedEnded w := by
-  exact hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → DeemedEnded w := by
+  exact fun hs => ⟨hf.f1, hs⟩
 
 #assert_no_extra_axioms holding
 
@@ -129,23 +129,21 @@ namespace I4
 법원의 결론: 원심이 적용한 유급 주휴시간 수가 너무 길다
 [s56] 원문: "원고들의 유급 주휴시간이 8시간이라고 판단하였으니, 이러한 원심의 판단에는 유급 주휴시간의 산정 방법에 관한 법리를 오해하여"
 
-이 판결이 스스로 세운 법리로 증명함: holiday_time
+이 판결이 스스로 세운 법리로 증명함: full_days, holiday_time
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s51] 원문: "2009년 임금협정에 따른 1일 소정근로시간은 8시간인 사실" -/
   f1 : w.shiftMin = some 480
   /-- [s56] 원문: "원고들의 유급 주휴시간이 8시간이라고 판단하였으니" -/
   f2 : w.assertedHolidayMin = some 480
+  /-- [s51] 원문: "2009년 임금협정에서 만근일은 월 13일(다만 2월은 12일)로 정한 사실" -/
+  f3 : w.fullDays = some (13, 12)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s53] 원문: "2009년 임금협정에서의 월 만근일은 월 단위 소정근로일로도 볼 소지가 있어, 원고들의 1주 평균 소정근로시간은 23.78시간[= {(8시간 × 13일 × 11개월) + (8시간 × 12일 × 1개월)} ÷ 365일 × 7일]이다." -/
-  a1 : w.yearShifts = some 155
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HolidayTimeWrong w := by
-  exact ⟨480, 155, 480, hf.f1, ha.a1, hf.f2, by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → HolidayTimeIs w 475 ∧ HolidayTimeWrong w := by
+  have hy : YearShifts w 155 := Or.inr ⟨13, 12, hf.f3, by decide⟩
+  exact fun hs => ⟨⟨hs, 480, 155, hf.f1, hy, by decide⟩, hs, 480, 155, 480, hf.f1, hy, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -153,11 +151,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HolidayTime
 def model : World :=
   { World.base with
     shiftMin := some 480
-    yearShifts := some 155
+    fullDays := some (13, 12)
     assertedHolidayMin := some 480 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

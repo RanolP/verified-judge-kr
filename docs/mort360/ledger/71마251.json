@@ -178,13 +178,13 @@
    "assessments": [],
    "model": "kind := some .keun\nmaxAmount := some 3900000\nevent := fun c => if c = .ownAuction then some 19650809 else none\ncommenced := some true\nparty := some .acquirer\ncosts := some 65000\npaid := some (.amount 3965000)\npaidBy := some .claimant",
    "doctrines_used": [
-    "pay_max",
+    "pay_max_acquirer",
     "fix_own",
     "acquirer",
     "debt_assumed"
    ],
    "same_case_doctrine": [
-    "pay_max"
+    "pay_max_acquirer"
    ],
    "unproved_kind": "no_facts",
    "unproved_reason": "항고인이 피담보채무를 인수하지 않았다는 사실을 말하는 구절이 없다. 최고액만 갚고 소멸을 청구하려면 제3취득자가 채무를 인수하지 않았어야 하는데(인수하면 채무자의 지위로 바뀐다), s10은 경매개시결정 기입등기 뒤에 부동산을 취득해 등기했다는 것만 말한다. s16의 \"제3취득자인 항고인\"은 제364조의 지위에 대한 법원의 평가라 인수하지 않았다는 사실로 옮기지 않았다. 인수하지 않았다는 사실이 있으면 결론이 나온다는 것까지만 증명했다.",

@@ -165,7 +165,7 @@
    "assessments": [],
    "status": "proved",
    "model": "intlLevyOnTrust := true\nintlLawBefore := some 9914",
-   "note": "판결문의 공포번호 표기(제9914호)는 국제조세조정법의 것이어서 lawBefore에 넣지 않았다. 구 국제조세조정법 제21조 제3항의 준용 목록을 조문(2009년 말 판)에서 확인했다. 상속세 및 증여세법에 따른 증여의제 요건(Deemed)은 이 쟁점의 다툼이 아니어서 말하지 않는다.",
+   "note": "판결문의 공포번호 표기(제9914호)는 국제조세조정법의 것이어서 lawBefore에 넣지 않았다. 구 국제조세조정법 제21조 제3항의 준용 목록을 조문(2009년 말 판)에서 확인했다. 상속세 및 증여세법에 따른 증여의제 요건(Deemed)은 이 쟁점의 다툼이 아니어서 말하지 않는다. (2027-01) 준용 목록 조문(국제조세조정에 관한 법률 제21조 제3항)은 근거의 일부일 뿐이고, 명의신탁이 국외 증여에 들지 않는다는 해석은 이 판결에만 있다.",
    "same_case_doctrine": [
     "intl_act_scope"
    ],
@@ -173,7 +173,10 @@
    "proof": "exact ⟨hf.f3, 9914, hf.f4, by decide⟩",
    "doctrines_used": [
     "intl_act_scope"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

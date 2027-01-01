@@ -246,11 +246,15 @@
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquisition := true\npaid := some 19960509\ncorpInterest := true",
    "note": "court_conclusion은 판결문에 따라 unlawful로 적었다(대지가 1991·1992 사업연도에 비업무용 부동산이라는 처분의 전제를 부정하고 피고의 상고를 기각). 참조조문의 소득세법 표기는 판시사항 [3]에 달린 것이다.",
    "same_case_doctrine": [],
-   "goal": "NotYetHeld w 1991 ∧ NotYetHeld w 1992",
+   "goal": "¬ w.special → NotYetHeld w 1991 ∧ NotYetHeld w 1992",
    "doctrines_used": [
     "corp_nonbusiness_acq"
    ],
-   "proof": "exact ⟨⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩, ⟨19960509, ⟨hf.f6, hf.f3, hf.f4, hf.f5⟩, by decide⟩⟩"
+   "proof": "intro hs\nhave hc : CorpAcquired w 19960509 := ⟨hf.f6, hf.f3, hf.f4, hf.f5, hs⟩\nexact ⟨⟨19960509, hc, by decide⟩, ⟨19960509, hc, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s27·s28은 1996. 5. 9. 대금을 완납한 대지가 1991·1992 사업연도에는 비업무용 부동산이 아니라는 것이고 목표도 그 두 사업연도다. '원칙적으로'(s26)에 대한 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

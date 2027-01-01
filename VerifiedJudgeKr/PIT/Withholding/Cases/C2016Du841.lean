@@ -23,29 +23,30 @@ namespace I1
 [s10] 원문: "원심의 위 판단은 환송판결에 따른 것으로서 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "오스트리아와 룩셈부르크 거주자 범위" -/
-  f1 : w.nonGermanResidentMembers = true
+  /-- [s9] 원문: "독일에서 포괄적인 납세의무를 부담하는 독일 거주자" -/
+  f1 : Country.germany ∈ w.memberResidences
+  /-- [s9] 원문: "오스트리아와 룩셈부르크 거주자" -/
+  f2 : Country.austria ∈ w.memberResidences
+  /-- [s9] 원문: "오스트리아와 룩셈부르크 거주자" -/
+  f3 : Country.luxembourg ∈ w.memberResidences
+  /-- [s9] 원문: "대한민국과 독일연방공화국 간의 소득과 자본에 대한 조세의 이중과세회피와 탈세방지를 위한 협정" -/
+  f4 : w.treatyState = some .germany
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "그렇지 않은 오스트리아와 룩셈부르크 거주자" -/
-  a1 : ¬ w.membersComprehensivelyLiable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NonMemberShareAtDomesticRate w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : TreatyShare w .germany ∧ DomesticRateShare w .austria ∧ DomesticRateShare w .luxembourg := by
+  refine ⟨⟨hf.f1, _, hf.f4, rfl⟩, ⟨hf.f2, _, hf.f4, ?_⟩, ⟨hf.f3, _, hf.f4, ?_⟩⟩ <;> (intro h; unfold LiableIn at h; cases h)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    nonGermanResidentMembers := true
-    membersComprehensivelyLiable := False }
+    memberResidences := [.germany, .austria, .luxembourg]
+    treatyState := some .germany }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

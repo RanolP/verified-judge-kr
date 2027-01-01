@@ -182,12 +182,13 @@
      "src": "s15",
      "quote": "원고의 이 사건 심사청구는 이의신청기각 간주일로부터 법정의 심사청구기간 60일을 도과하여 제기된 것이고",
      "prop": "∃ b f, (w.claim .review).filed = some f ∧ DeemedAt w .objection f b ∧ ¬ ClaimWithin w b f",
-     "note": "판결문에 이의신청일·심사청구일이 없어 날짜로 계산하지 못한다. 원심의 판단(이의신청이 기각 간주되었고 심사청구가 그 간주일부터 청구기간을 넘겼다)을 대법원이 정당하다고 한 것을 전제로 받았다. 기산일을 기각 간주일로 삼는 것(ClaimStartU.deemed)과 그 흠이 소의 부적법으로 이어지는 것은 규칙에서 끌어낸다."
+     "note": "판결문에 이의신청일·심사청구일이 없어 날짜로 계산하지 못한다. 원심의 판단(이의신청이 기각 간주되었고 심사청구가 그 간주일부터 청구기간을 넘겼다)을 대법원이 정당하다고 한 것을 전제로 받았다. 기산일을 기각 간주일로 삼는 것(ClaimStartU.deemed)과 그 흠이 소의 부적법으로 이어지는 것은 규칙에서 끌어낸다.",
+     "disputed": true
     }
    ],
    "goal": "Unlawful w",
    "doctrines_used": [
-    "deemed_dismissal",
+    "deemed_objection",
     "late_claim"
    ],
    "status": "proved",
@@ -196,9 +197,12 @@
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, rfl⟩⟩, ⟨⟨19860201, 19860501, rfl, ⟨by decide, 19860102, 0, rfl, rfl, by decide, Or.inl rfl⟩, ?_⟩⟩⟩\nshow ¬ (onTime 20060428 true [] 19860201 (taxDays 19860201 19860501) 19860501 = true)\ndecide",
    "note": "모델의 날짜는 가정이 모순되지 않음을 보이려고 넣은 임의의 값이고 판결문의 날짜가 아니다.",
    "same_case_doctrine": [
-    "deemed_dismissal",
+    "deemed_objection",
     "late_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

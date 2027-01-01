@@ -49,9 +49,9 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
   f7 : w.otherCity = some false
 
-theorem holding (w : World) (hf : Findings w) : MultiHouse w 2 ∧ ¬ ForcedMoveTwoHouses w := by
+theorem holding (w : World) (hf : Findings w) : Applies w ∧ ¬ ForcedMoveTwoHouses w := by
   obtain ⟨t, ht, h1, h2⟩ := hf.f6
-  refine ⟨⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩
+  refine ⟨(applies_multiHouse hf.f1).mpr ⟨hf.f4, hf.f5, 2, t, hf.f3, ht, Or.inr ⟨rfl, Or.inr ⟨Nat.le_trans (by decide) h1, hf.f2⟩⟩, Nat.le_add_right _ _⟩, fun h => ?_⟩
   have h3 := h.1
   rw [hf.f7] at h3
   cases h3

@@ -254,7 +254,7 @@
    "unproved_reason": "대법원은 세액 한도가 되는 실지 양도차익을 계산할 때 부당행위계산부인 규정이 적용된다고 하면서, 저가양도 해당 여부를 심리하지 않았다는 이유와 가산세를 한도 비교에 넣었다는 이유, 1991년도 개별공시지가의 위법 여부를 판단하지 않았다는 이유로 파기환송했다. 세액이 한도를 넘는지는 결론을 내지 않았다. 가산세를 뺀 세액(w.standardTax)도 판결문에 없다. 기준시가 원칙 시기이고 신고가 없으며 실지거래가액이 모두 확인된다는 점을 부분 증명했다.",
    "partial": {
     "goal": "EraB w ∧ NoFiling w ∧ Found w ∧ ¬ PublicGround w ∧ (w.docsByFinalDeadline = false → Lawful w)",
-    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f6]⟩\nhave hP : ¬ PublicGround w := not_public_of_date w 19920411 hf.f1 (by decide)\nrefine ⟨hB, ⟨hf.f7, hf.f8⟩, ⟨⟨_, hf.f3⟩, ⟨_, hf.f4⟩⟩, hP, fun hd => ?_⟩\nsimp only [Lawful, hf.f5]\nexact Or.inl ⟨hS, not_filing_of_unfiled w (by simp [hf.f7]) (by simp [hf.f8]) hd, hP⟩"
+    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, hf.f6]⟩\nhave hP : ¬ PublicGround w := not_public_of_date w 19920411 hf.f1 (by decide)\nrefine ⟨hB, ⟨hf.f7, hf.f8⟩, ⟨⟨_, hf.f3⟩, ⟨_, hf.f4⟩⟩, hP, fun hd => ?_⟩\nsimp only [Lawful, hf.f5]\nexact Or.inl ⟨hS, not_filing_of_unfiled w (by simp [hf.f7]) (by simp [hf.f8]) hd,\n  not_binds w (fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2) (Or.inl (by simp [DecLacks, Lacks, hf.f1]))⟩"
    },
    "model": "transferDate := some 19920411\ntransferPrice := some 51800000\nacqPrice := some 38000000\nassessDate := some 19940416\nlawBefore := some 4803\ndecreeBefore := some 13802",
    "same_case_doctrine": []

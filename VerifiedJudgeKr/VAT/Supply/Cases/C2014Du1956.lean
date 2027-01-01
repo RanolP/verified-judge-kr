@@ -52,19 +52,21 @@ namespace I2
 
 법원의 결론: 과세되는 재화의 공급이다
 [s16] 원문: "딜러에게 다시 양도한 거래는 별도의 부가가치세 과세대상 거래에 해당한다"
+
+이 판결이 스스로 세운 법리로 증명함: supply_after_deemed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "국내 소매업자(이하 ‘딜러’라 한다)에게 판매하는 자동차판매업자인 사실" -/
-  f1 : w.business = some .retail
-  /-- [s24] 원문: "원고가 이를 판매용 재고자산으로 보유하다가" -/
+  f1 : w.business = some .otherTaxable
+  /-- [s15] 원문: "벤츠 차량’이라 한다)을 수입하여 원고와 대리점 계약을 체결한 국내 소매업자(이하 ‘딜러’라 한다)에게 판매하는 자동차판매업자" -/
   f2 : w.usedInBusiness = some true
   /-- [s15] 원문: "소형승용차" -/
   f3 : w.object = some .movable
-  /-- [s15] 원문: "딜러에게 신차보다 할인하여 판매" -/
+  /-- [s15] 원문: "딜러에게 신차보다 할인하여 판매한" -/
   f4 : w.cause = some .sale
-  /-- [s15] 원문: "원고는 이 사건 임직원용 차량을 그 수입일부터" -/
+  /-- [s15] 원문: "이 사건 임직원용 차량을 그 수입일부터 일정한 기간이 지난 후에 임직원의 출장 등의 용도로 사용을 개시하고" -/
   f5 : w.actor = some .supplier
 
 theorem holding (w : World) (hf : Findings w) : Supplied w := by
@@ -75,7 +77,7 @@ theorem holding (w : World) (hf : Findings w) : Supplied w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    business := some .retail
+    business := some .otherTaxable
     usedInBusiness := some true
     object := some .movable
     cause := some .sale

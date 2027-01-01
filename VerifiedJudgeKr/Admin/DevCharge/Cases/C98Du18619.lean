@@ -35,11 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.built = some true
   /-- [s11] 원문: "근린생활시설 건물인 이 사건 건물의 건축으로 공부상 지목이 '대'로 변경되었다는 것이므로" -/
   f4 : w.categoryChanged = some true
-  /-- [s8] 원문: "잡종지 8,922㎡(이하 '이 사건 토지'라고 한다)" -/
-  f5 : w.changedArea = some 892200
+  /-- [s11] 원문: "근린생활시설 건물인 이 사건 건물의 건축으로" -/
+  f6 : w.buildingUse = some .neighborhood
 
 theorem holding (w : World) (hf : Findings w) : KindMet w := by
-  simp [KindMet, hf.f1, hf.f2, hf.f3, hf.f4]
+  simp [KindMet, ListedBuilding, hf.f1, hf.f2, hf.f3, hf.f4, hf.f6]
 
 #assert_no_extra_axioms holding
 
@@ -50,7 +50,7 @@ def model : World :=
     permitDate := some 19950710
     built := some true
     categoryChanged := some true
-    changedArea := some 892200 }
+    buildingUse := some .neighborhood }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

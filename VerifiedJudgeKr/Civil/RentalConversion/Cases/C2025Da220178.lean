@@ -32,8 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "이 사건 다른 주택에 관하여 매매를 원인으로 한 이 사건 소유권이전등기를 경료한 상태에서 2007. 2. 22. 이 사건 임대차계약을 체결하였다" -/
   f2 : w.ownedAtStart = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
-  exact not_track_of_startOwned w hf.f1 (by decide) hf.f2
+theorem holding (w : World) (hf : Findings w) : ¬ w.vacatedExcused → ¬ HomelessTrack w := by
+  intro h
+  exact not_track_of_startOwned w hf.f1 (by decide) (fun _ => h) hf.f2
 
 #assert_no_extra_axioms holding
 

@@ -195,23 +195,38 @@
      "src": "s22",
      "quote": "이 양도·양수 당시에 있어 양도인에게 부과 된 것도 아니고",
      "prop": "∀ d, w.assessDate = some d → w.transferDate < d"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s22",
-     "quote": "또 양도인의 사업에 관한 것도 아님이 자명한 바이니",
-     "prop": "¬ w.taxOfBusiness"
+     "quote": "본건 부과처분 중의 법인세 및 방위세는 위에서 본 사업의 양도에 따른 자산의 양도에 대한 과세임이 분명하고",
+     "prop": "w.taxKind = .officialAssessed",
+     "note": "당시 법인세는 정부가 결정하는 세목이었다(국세기본법 시행령 제10조의2 제1호·제3호, 대통령령 제8650호. 신고로 확정되는 세목에 든 것은 대통령령 제9693호부터)."
     }
    ],
    "goal": "¬ Liable41 w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "already_imposed"
+   ],
    "status": "proved",
-   "proof": "exact not_liable41_of_not_business w ha.a1",
-   "note": "법원은 법인세·방위세가 (1) 양도·양수 당시 양도인에게 부과된 것이 아니고 (2) 양도인의 사업에 관한 것도 아니라는 두 이유를 들었다. 증명은 (2)만 쓴다. (1)은 f1로 옮겼으나 1993년 개정 전 조문임을 정하는 납부고지일 구절이 없어 시기 요건(Timing41)의 부정에는 쓰지 못했다(부과과세 본세라는 구절도 없다).",
-   "model": "taxOfBusiness := False",
-   "same_case_doctrine": []
+   "proof": "apply not_liable41_of_not_timing\nrintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)\n· exact absurd hle (Nat.not_le.mpr (hf.f1 d hd))\n· simp only [FixedBy, hf.f2] at hfx\n  obtain ⟨d, hd, hle⟩ := hfx\n  exact absurd hle (Nat.not_le.mpr (hf.f1 d hd))",
+   "note": "법원은 법인세·방위세가 (1) 양도·양수 당시 양도인에게 부과된 것이 아니고 (2) 양도인의 사업에 관한 것도 아니라고 했다. 전에는 (2)의 판단을 전제로 받았으나, (1)의 사실에서 1993년 개정 전 조문이면 이미 부과된 국세가 아니고, 그 뒤 조문이라도 정부가 결정하는 세액이 양도일 뒤에 부과되면 확정되지 않았다는 것으로 버전과 무관하게 끌어냈다(2027-01). 모델의 양도일은 임의의 값이다.",
+   "model": "transferDate := 19780101\nassessDate := none\ntaxKind := .officialAssessed",
+   "same_case_doctrine": [
+    "already_imposed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법 시행령",
+      "article": "제10조의2",
+      "quote": "제1호 이외의 국세에 있어서는 당해 국세의 과세표준과 세액을 정부가 결정하는 때",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "8650"
+     }
+    ]
+   }
   }
  ]
 }

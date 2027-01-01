@@ -112,22 +112,46 @@
      "prop": "w.restored = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "그러한 원고의 신뢰가 개정된 의료법 규정의 적용에 관한 공익상의 요구와 비교·형량하여 더 보호가치 있는 것이라고 할 수 없다",
+     "prop": "¬ w.relianceOutweighs",
+     "disputed": true,
+     "note": "옛 법의 존속에 대한 신뢰를 견준 판단이다. 비교·형량이라 사실에서 끌어내지 않는다."
+    }
+   ],
    "doctrines_used": [
-    "bankrupt_state",
-    "law_at_disposition",
-    "no_discretion"
+    "law_at_disposition"
    ],
    "goal": "MustRevoke w",
-   "proof": "exact ⟨20000202, hf.f1, Or.inl ⟨by decide, Or.inr ⟨by decide, ⟨19990904, hf.f2, by decide⟩, hf.f3⟩⟩⟩",
+   "proof": "exact ⟨20000202, hf.f1, Or.inl ⟨by decide, Or.inr ⟨⟨by decide, ⟨19990904, hf.f2, by decide⟩, hf.f3⟩, Or.inr ha.a1⟩⟩⟩",
    "model": "dispDate := some 20000202\nbankruptOn := some 19990904\nrestored := some false",
-   "note": "원심(서울고법 2000누5175) 인정사실이고 대법원이 원심 판단을 옳다고 했다(s11). 다툰 것은 '복권되지 아니한 자'의 해석(면책 불허의 확정이 필요한지)이지 복권된 일이 있는지가 아니다.",
+   "note": "원심(서울고법 2000누5175) 인정사실이고 대법원이 원심 판단을 옳다고 했다(s11). 다툰 것은 '복권되지 아니한 자'의 해석(면책 불허의 확정이 필요한지)과 개정법의 적용이지 복권된 일이 있는지가 아니다. 앞의 것은 조문에 없는 요건을 더하지 않는 것으로 선다. 뒤의 것은 신뢰보호의 비교·형량(a1)을 전제로 받는다.",
    "status": "proved",
    "same_case_doctrine": [
-    "bankrupt_state",
-    "law_at_disposition",
-    "no_discretion"
-   ]
+    "law_at_disposition"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "의료법",
+      "article": "제8조 제1항 제4호",
+      "quote": "파산선고를 받고 복권되지 아니한 자",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "6157"
+     },
+     {
+      "law": "의료법",
+      "article": "제52조 제1항",
+      "quote": "다만, 제1호의 경우에는 면허를 취소하여야 한다",
+      "file": "kr/의료법/법률.md",
+      "promulgation": "6157"
+     }
+    ]
+   }
   },
   {
    "id": "2001두274-2",

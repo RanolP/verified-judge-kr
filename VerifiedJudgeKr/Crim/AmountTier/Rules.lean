@@ -115,7 +115,8 @@ inductive Base
   | embezzlement
   /-- 형법 제355조 제2항·제356조(배임). -/
   | breach
-  /-- 형법 제129조·제130조·제132조(의제공무원 포함, 그 죄를 포함하는 제131조의 죄도 같다). -/
+  /-- 형법 제129조·제130조·제132조(그 죄를 포함하는 제131조의 죄도 같다). [법리 deemed_official] 도시정비법 제84조의 조합 임원처럼
+  이 조항들의 적용에서 공무원으로 보는 사람의 죄를 포함한다(2010도13584, 2016도9954). -/
   | bribery
   /-- 조세범 처벌법의 조세포탈(2010. 1. 1. 전 제9조 제1항, 그 뒤 제3조 제1항). 제8조가 함께 드는 조세범 처벌법 제4조·제5조의 죄는 다루지 않는다. -/
   | taxEvasion
@@ -132,16 +133,30 @@ inductive Gain
   /-- 그 밖의 재물·이익으로서 법원이 인정한 취득 당시의 시가(교환가치). -/
   | asset (market : Won)
   /-- 담보권 등의 부담이 있는 부동산: 시가와 그 부담(채권최고액 범위의 피담보채권액, 압류·가압류
-  집행채권액. 대항력 있는 임대차 보증금은 2005도7288의 보충의견에만 나온다). -/
+  집행채권액. 대항력 있는 임대차 보증금은 2005도7288의 보충의견에만 나온다). 이미 실행될 수 없게 된 근저당권처럼
+  특별한 사정이 있는 부담은 적지 않는다(2005도7288의 "특별한 사정이 없는 한"). -/
   | encumbered (market burden : Won)
   /-- 기망하여 타인의 부동산에 설정하게 한 근저당권: 부동산 시가, 선순위 부담, 채권최고액. 선순위 부담은 원칙적으로
   선순위 채권최고액이고, 특별한 사정이 있으면 실제 피담보채권액이다(2000도137). 횡령에는 `pledge`를 쓴다. -/
   | mortgage (market prior maxClaim : Won)
-  /-- 지급보증·선급금보증 등 신용: 보증한도액. -/
+  /-- 기망하여 받은 보증(선급금보증서 등): 보증한도액. 배임으로 남의 채무를 보증하게 한 경우에는 쓰지 않는다. 그때는 주채무자에게
+  변제능력이 있으면 가액을 산정할 수 없다(2014도12619). -/
   | guarantee (limit : Won)
   /-- 보관하던 타인의 재물을 담보로 내놓은 횡령: 담보한 채무액(채권최고액 범위의 피담보채권액). -/
   | pledge (secured : Won)
+  /-- 포탈한 증여세: 수증자 한 사람의 과세표준(원심이 공제 없이 과세가액으로 계산했으면 그 과세가액). 세액은 `Gain.value`가 계산한다.
+  과세가액을 쓰면 재차증여의 합산과 증여재산공제가 빠진 값이다. -/
+  | giftTax (base : Won)
   deriving Repr, DecidableEq
+
+/-- 증여세 산출세액. [법리 gift_tax_rate] 상속세 및 증여세법 제56조·제26조의 세율(법률 제6048호, 2000. 1. 1.~):
+1억원 이하 10%, 5억원 이하 1천만원 + 초과액의 20%, 10억원 이하 9천만원 + 30%, 30억원 이하 2억4천만원 + 40%, 그 위 10억4천만원 + 50%. -/
+def giftTaxOf (b : Won) : Won :=
+  if b ≤ 100000000 then b * 10 / 100
+  else if b ≤ 500000000 then 10000000 + (b - 100000000) * 20 / 100
+  else if b ≤ 1000000000 then 90000000 + (b - 500000000) * 30 / 100
+  else if b ≤ 3000000000 then 240000000 + (b - 1000000000) * 40 / 100
+  else 1040000000 + (b - 3000000000) * 50 / 100
 
 /-- 취득한 것의 가액.
 * 금전은 받은 전액. 유가증권은 액면(92도1983, 94도2032). 보증은 보증한도액(2005도5567).
@@ -156,6 +171,7 @@ def Gain.value : Gain → Won
   | .mortgage m p c => max 0 (min (m - p) c)
   | .guarantee l => l
   | .pledge s => s
+  | .giftTax b => giftTaxOf b
 
 /-- 그 액수를 실제로 받은 사람(사실). 가액 합산에는 영향이 없다. -/
 inductive Taker | self | accomplice
@@ -171,6 +187,8 @@ inductive TaxPeriod
   | cit (y : Nat)
   /-- `y`년 귀속 종합소득세(확정신고). -/
   | pit (y : Nat)
+  /-- 포탈할 목적으로 신고하지 않은 증여세: 증여받은 날 `y`년 `m`월 `d`일. -/
+  | giftUnfiled (y m d : Nat)
   /-- 판결문이 기수일(신고·납부기한 등)을 직접 적었다. -/
   | on (d : Date)
   deriving Repr, DecidableEq
@@ -178,12 +196,17 @@ inductive TaxPeriod
 /-- 기수에 이르게 하는 신고·납부기한. [법리] 신고·납부기한이 지난 때 기수가 되고, 부가가치세 제1기분은 그해 7. 25.,
 제2기분은 이듬해 1. 25., 법인세는 사업연도 종료일부터 3월이다(2000도746). 정부가 결정하여 부과하는 세목·시기에는
 결정 뒤 그 납부기한이 지난 때이므로(83도362) `.on`만 쓴다. 종합소득세는 이듬해 5. 31.이다
-(소득세법 제70조). 이 기한들은 연말이 아니므로 "지난 때"로 하루를 더해도 연도는 같다. -/
+(소득세법 제70조). 이 기한들은 연말이 아니므로 "지난 때"로 하루를 더해도 연도는 같다.
+증여세는 [법리 unfiled_completion] 포탈할 목적으로 신고하지 않아 정부가 결정할 수 없으면 신고기한이 지난 때 기수가 되고
+(구 조세범처벌법 제9조의3 제1호 단서, 2010도10968), [법리 gift_filing_term] 신고기한은 증여받은 날부터 3월이다
+(상속세 및 증여세법 제68조 제1항). 석 달 뒤의 같은 날로 적는다(달의 마지막 날이나 공휴일에 따른 차이는 보지 않는다. 9월 30일 증여처럼
+기한이 연말이 되는 날에는 쓰지 않는다). -/
 def TaxPeriod.due : TaxPeriod → Date
   | .vat1 y => y * 10000 + 725
   | .vat2 y => (y + 1) * 10000 + 125
   | .cit y => (y + 1) * 10000 + 331
   | .pit y => (y + 1) * 10000 + 531
+  | .giftUnfiled y m d => if m ≤ 9 then y * 10000 + (m + 3) * 100 + d else (y + 1) * 10000 + (m - 9) * 100 + d
   | .on d => d
 
 /-- 한 행위(피해자별·수수별·세목별 한 줄). 판결문이 합계만 적었으면 그 합계를 한 줄로 적고 `multi`로 행위의 수를 가린다. -/
@@ -192,7 +215,8 @@ structure Act where
   by_ : Taker := .self
   /-- 행위일. 모르면 `none`. -/
   on : Option Date := none
-  /-- 나중에 돌려주거나 대가로 준 액수(사실). [법리] 가액에서 빼지 않는다(2006도1614, 2000도1899). -/
+  /-- 나중에 돌려주거나 대가로 준 액수(사실). [법리 no_deduction] 가액에서 빼지 않는다(2006도1614, 2000도1899).
+  [법리 tax_no_deduction] 기수에 이른 뒤 납부한 세액도 포탈세액에서 빼지 않는다(83도2540, 2010도10968). -/
   repaid : Option Won := none
   /-- 조세포탈이면 세목과 기간. -/
   period : Option TaxPeriod := none
@@ -353,7 +377,8 @@ theorem not_oneCrime_of_separate (w : World) (hl : w.law ≠ .tax) (h : Separate
 /-! ## 액수의 합산 -/
 
 /-- 행위들의 가액 합계.
-[법리] 공범 전원이 받은 것을 합한다. 실제로 나누어 가진 몫을 보지 않는다(91도1911, 99도1557). -/
+[법리] 공범 전원이 받은 것을 합한다. 실제로 나누어 가진 몫을 보지 않는다(91도1911, 99도1557).
+[법리 no_deduction] 돌려준 돈이나 지급한 대가(`repaid`)를 빼지 않는다(2006도1614, 2000도1899, `sumActs_ignores`). -/
 def sumActs (as : List Act) : Won := (as.map (fun a => a.gain.value)).sum
 
 /-- 조항이 시행된 뒤의 행위들. 날짜를 모르는 행위는 여기에 남기되 `DatesOk`가 따로 막는다.
@@ -372,7 +397,8 @@ def DatesOk (w : World) : Prop :=
 /-- 연도 `y`에 기수가 된 포탈세액의 합계. 세목·과세기간·납세의무자를 가리지 않는다. 기수일을 모르는 행위가
 있으면 `none`.
 [법리] "연간"은 1. 1.부터 12. 31.까지이고 각 세목의 과세기간과 관계없이 그 연도에 포탈한 모든 세액을 합한다
-(99도3822, 2000도4880, 2000도746). 납세의무자로서 포탈한 것과 행위자로서 포탈한 것도 합한다(2004도7141, 2017도21429). -/
+(99도3822, 2000도4880, 2000도746). 납세의무자로서 포탈한 것과 행위자로서 포탈한 것도 합한다(2004도7141, 2017도21429).
+[법리 tax_no_deduction] 기수에 이른 뒤 납부한 세액(`repaid`)은 빼지 않는다(83도2540, 2010도10968). -/
 def yearSum (y : Nat) : List Act → Option Won
   | [] => some 0
   | a :: as =>
@@ -389,6 +415,27 @@ def AmountIs (w : World) (a : Won) : Prop :=
   match w.law with
   | .tax => ¬ (w.outsider = some true ∨ (w.outsider = none ∧ w.taxRole = some .withholder)) ∧ ∃ y, w.year = some y ∧ yearSum y w.acts = some a ∧ 0 < a
   | _ => OneCrime w ∧ DatesOk w ∧ sumActs (countedActs w) = a
+
+/-- 행위가 셋이고 그 셋을 알면 목록이 정해진다. -/
+theorem acts_eq_three (l : List Act) (x y z : Act) (h0 : l[0]? = some x) (h1 : l[1]? = some y)
+    (h2 : l[2]? = some z) (h3 : l.length = 3) : l = [x, y, z] := by
+  rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, l⟩⟩⟩⟩
+  · cases h3
+  · cases h3
+  · cases h3
+  · simp at h0 h1 h2; simp [h0, h1, h2]
+  · simp at h3
+
+/-- 행위가 셋이고 가액만 알 때. -/
+theorem acts_gains_three (l : List Act) (x y z : Gain) (h0 : (l[0]?).map (·.gain) = some x)
+    (h1 : (l[1]?).map (·.gain) = some y) (h2 : (l[2]?).map (·.gain) = some z) (h3 : l.length = 3) :
+    ∃ a b c, l = [a, b, c] ∧ a.gain = x ∧ b.gain = y ∧ c.gain = z := by
+  rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, l⟩⟩⟩⟩
+  · cases h3
+  · cases h3
+  · cases h3
+  · simp at h0 h1 h2; exact ⟨a, b, c, rfl, h0, h1, h2⟩
+  · simp at h3
 
 /-! ## 적용할 시행본 -/
 
@@ -624,6 +671,12 @@ example : (Gain.encumbered 700000000 250000000).value = 450000000 := by decide
 example : (Gain.encumbered 100 250).value = 0 := by decide
 example : (Gain.mortgage 1000 300 900).value = 700 := by decide
 example : (Gain.mortgage 1000 300 600).value = 600 := by decide
+-- 증여세: 2010도10968 원심의 계산과 같다.
+example : (Gain.giftTax 1287540000).value = 355016000 := by decide
+example : (Gain.giftTax 1888392000).value = 595356800 := by decide
+example : (Gain.giftTax 1476379200).value = 430551680 := by decide
+example : Date.year (TaxPeriod.due (.giftUnfiled 2003 12 26)) = 2004 := by decide
+example : Date.year (TaxPeriod.due (.giftUnfiled 2003 9 15)) = 2003 := by decide
 
 -- 검토에서 찾은 반례의 회귀 시험.
 -- 컴퓨터등 사용사기: 시행 전 9억 원은 세지 않고 시행 뒤 100만 원만 센다.

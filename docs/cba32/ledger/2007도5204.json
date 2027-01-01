@@ -754,7 +754,10 @@
     "report_not_essential"
    ],
    "goal": "UnreportedOk w",
-   "proof": "exact ⟨hf.f7, ⟨hf.f2, ⟨.branch, hf.f5, hf.f6⟩, Or.inl hf.f4⟩, Or.inl ⟨20051005, hf.f3, Or.inl ⟨by decide, Or.inl hf.f1⟩⟩⟩"
+   "proof": "exact ⟨hf.f7, ⟨hf.f2, ⟨.branch, hf.f5, hf.f6⟩, Or.inl hf.f4⟩, Or.inl ⟨20051005, hf.f3, Or.inl ⟨by decide, Or.inl hf.f1⟩⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

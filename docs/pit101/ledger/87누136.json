@@ -93,7 +93,7 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "막바로 국세청 업무지시가 규정한 산식에 따라",
+     "quote": "정상적인 거래로 인한 실제거래가격이나 적정거래가격에 의하지 아니하고 막바로 국세청 업무지시가 규정한 산식에 따라",
      "prop": "w.usedMethod = some .instructionFormula"
     }
    ],
@@ -106,13 +106,16 @@
     "src": "s9",
     "quote": "이 사건 과세처분을 한 것은 위법하다고 판시한 조치에"
    },
-   "note": "산정 방법의 위법만 말하는 약한 목표.",
+   "note": "산정 방법의 위법만 말하는 약한 목표다. 결론 문장은 과세처분이 위법하다고 말한다.",
    "status": "proved",
    "goal": "ValuationDefective w",
    "proof": "exact Or.inl hf.f2",
    "same_case_doctrine": [
     "formula_rejected"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -38,7 +38,7 @@ namespace I3
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "소외 2에게 양도소득세를 부과하였다가" -/
+  /-- [s12] 원문: "소외 2에게 양도소득세를 부과하였다가 소외 1로부터 원고에게 소유권이 이전되자 다시 원고가 이를 소외 2로부터 증여받은 것으로 보아 원고에게 증여세를 부과하였다" -/
   f1 : w.reliedTaxPayer = some .otherPerson
 
 theorem holding (w : World) (hf : Findings w) : ¬ IncomeTaxBar w := by

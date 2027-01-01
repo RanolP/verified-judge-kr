@@ -344,7 +344,7 @@
    "old_note": "원고 1이 자신이 51%를 보유한 법인으로부터 취득한 주식의 상장차익도 주주와 회사가 별개의 권리주체라는 등의 이유로 과세대상에서 제외되지 않는다는 원심 판단을 지지하였다. 납세의무 성립시기는 주식 취득 시이고 당시 자본시장법상 '증권시장'은 유가증권시장과 코스닥시장뿐이어서, 코넥스시장 상장일(2013. 7. 1.)이나 코넥스시장 독립 개설일(2013. 9",
    "court_conclusion": "lawful",
    "doctrines_used": [
-    "corp_not_holder"
+    "corp_separate"
    ],
    "conclusion": {
     "src": "s46",
@@ -374,10 +374,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .listing\ngiverIsCorp := some true\ntakerIsHolder := some true",
-   "same_case_doctrine": [],
    "goal": "NotSelfGift w",
    "proof": "exact ⟨Or.inr hf.f2, hf.f3⟩",
-   "note": "자기증여라는 다툼에만 답한다. 주식회사와 주주가 동일인이 아니라는 법리(2004도7027)를 제41조의3의 양도인과 취득자에 썼다. 이 판결의 원심(s45)도 같은 이유를 들었고 대법원이 수긍했다."
+   "note": "자기증여라는 다툼에만 답한다. 주식회사와 주주가 동일인이 아니라는 법리(2004도7027)를 제41조의3의 양도인과 취득자에 썼다. 이 판결의 원심(s45)도 같은 이유를 들었고 대법원이 수긍했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s45~s46은 주주가 가진 법인에서 산 부분의 상장차익이 빠지는지만 판단했다"
+   },
+   "same_case_doctrine": [
+    "corp_separate"
+   ]
   },
   {
    "id": "2020두51181-2",

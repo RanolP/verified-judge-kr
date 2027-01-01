@@ -130,15 +130,14 @@
    "court_conclusion": "allowed",
    "conclusion": {
     "src": "s16",
-    "quote": "그 후 추징과 같은 위법소득에 내재되어 있던 경제적 이익의 상실가능성이 현실화되는 후발적 사유가 발생하여 소득이 실현되지 아니하는 것으로 확정됨으로써 당초 성립하였던 납세의무가 그 전제를 잃게 되었으므로"
+    "quote": "당초에 위법소득에 관한 납세의무가 성립하였던 적이 있음을 이유로 한 이 사건 처분은 위법하다고 할 것이다"
    },
    "findings": [
     {
      "name": "f1",
      "src": "s15",
      "quote": "특정범죄가중처벌등에관한법률위반(뇌물)죄로 처벌을 받으면서 위 합계 8,800만 원의 추징을 명하는 판결을 선고받은 후 그 항소와 상고가 기각되어 판결이 확정되자 2011. 2. 16. 추징금 8,800만 원을 모두 납부한 사실",
-     "prop": "w.event = .forfeiture",
-     "note": "이 사건은 경정청구 거부가 아니라 부과처분 취소소송이다. 원고가 경정청구를 한 것이 아니라 소송에서 추징금 납부를 처분의 위법사유로 들었고, 법원이 그것을 후발적 경정청구사유로 보았다(s13, s16)."
+     "prop": "w.event = .forfeiture"
     },
     {
      "name": "f2",
@@ -150,7 +149,7 @@
      "name": "f3",
      "src": "s15",
      "quote": "2012. 9. 1. 원고에게 2008년 귀속 종합소득세를 부과하는 이 사건 처분을 한 사실",
-     "prop": "w.determined = true"
+     "prop": "w.levyDate = some 20120901"
     },
     {
      "name": "f4",
@@ -159,17 +158,23 @@
      "prop": "w.taxYear = some 2008"
     }
    ],
-   "goal": "Ground w",
+   "goal": "¬ w.exceptional → LevyUnlawful w",
    "doctrines_used": [
-    "forfeiture"
+    "forfeiture",
+    "levy_despite"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nhave _ := hf.f4\nsimp only [Ground, hf.f1]",
-   "model": "event := .forfeiture\neventDate := some 20110216\ndetermined := true\ntaxYear := some 2008",
-   "note": "법원은 추징금 납부가 후발적 경정청구사유라는 점만 판단하고(그래서 부과처분이 위법하다고 보아) 파기환송했다. 경정청구 자체가 없어 청구일·기간 요건은 문제되지 않았으므로 목표를 Ground w로 했다. 추징금 납부(2011. 2. 16.)가 부과처분(2012. 9. 1.)보다 앞선 사안이다. 규칙의 .forfeiture는 사실 하나로 Ground가 닫히는 꼴이라 집계할 때 따로 봐야 한다(rules_notes).",
+   "proof": "intro hx\nexact ⟨by simpa only [Ground, hf.f1] using hx, _, _, hf.f2, hf.f3, by decide⟩",
+   "model": "event := .forfeiture\neventDate := some 20110216\nlevyDate := some 20120901\ntaxYear := some 2008",
+   "note": "경정청구 거부가 아니라 부과처분의 취소를 구한 사건이다. 목표를 결론 문장과 같은 범위(추징금을 낸 뒤에 한 과세처분이 위법하다)로 올렸다. 이 전원합의체 판결의 법리를 일주일 뒤 2012두8885가 다른 당사자의 몰수 사건에서 스스로 말하고 적용했다. 법리의 \"특별한 사정이 없는 한\"은 목표의 조건으로 드러냈다.",
    "same_case_doctrine": [
-    "forfeiture"
-   ]
+    "forfeiture",
+    "levy_despite"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "특별한 사정은 주장도 판단도 없고, 결론 문장(s16)은 추징금을 낸 뒤에 한 이 사건 처분이 위법하다는 것이다"
+   }
   }
  ]
 }

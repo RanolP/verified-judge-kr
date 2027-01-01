@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Related w ∧ TypeMet w := by
   refine ⟨ha.a1, ?_⟩
   simp only [TypeMet, hf.f3]
-  exact ha.a2
+  exact Or.inl ha.a2
 
 #assert_no_extra_axioms partial_holding
 
@@ -72,9 +72,11 @@ namespace I2
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s15] 원문: "부당행위계산부인의 대상이 아니라고 판단하였는바, 관계 법령과 기록에 비추어 살펴보면, 위와 같은 원심판단은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: housing_aid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -86,16 +88,13 @@ structure Findings (w : World) : Prop where
   f4 : w.price = 0
   /-- [s15] 원문: "원고가 복리후생 등의 목적으로 무연고지에 근무하는 직원들에게" -/
   f5 : Tie.officerOrEmployee ∈ w.tiesFromTaxpayer
+  /-- [s14] 원문: "아무런 연고가 없는 지역에 전보하는 직원에 대하여 무이자로 전세금을 지원한 점" -/
+  f6 : w.relocationHousingLoan = some true
+  /-- [s14] 원문: "구체적이고 세분화된 요건(전출사원 전세금지원 지침)을 마련하여 그 지원금액과 지급 및 반납을 통제하고 있는 점" -/
+  f7 : w.housingLoanControlled = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결한 비정상적인 거래라고 할 수 없어" -/
-  a1 : ¬ ¬ w.rational
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  have _ := hf
-  intro d
-  exact ha.a1 d.2.2
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f3, hf.f6, hf.f7⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -106,10 +105,11 @@ def model : World :=
     form := .lending
     price := 0
     tiesFromTaxpayer := [.officerOrEmployee]
-    rational := True }
+    relocationHousingLoan := some true
+    housingLoanControlled := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 
@@ -122,6 +122,8 @@ namespace I3
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s18] 원문: "부당행위계산부인의 대상이라고 단정하기 어렵다고 판단하였는바, 관계 법령과 기록에 비추어 살펴보면, 위와 같은 원심판단은 정당하다"
+
+**미증명** (circular): 다툰 점은 협찬금을 2개월 만기 어음으로 받은 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 "제반 사정을 종합"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -137,13 +139,6 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ ¬ w.rational
   /-- [s18] 원문: "원고의 특수관계자인 KBS문화사업단" -/
   a2 : Related w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  have _ := hf
-  intro d
-  exact ha.a1 d.2.2
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

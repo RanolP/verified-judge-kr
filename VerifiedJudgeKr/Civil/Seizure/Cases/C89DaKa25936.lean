@@ -36,12 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "원고의 이 사건 채권압류 및 전부명령" -/
   f5 : w.order = some .transfer
 
-theorem holding (w : World) (hf : Findings w) : NoOverlap w := by
-  refine ⟨by simp [hf.f2], Or.inr (Or.inl ?_)⟩
+theorem holding (w : World) (hf : Findings w) : LaterSeizuresVoid w := by
+  have hs : serviceDate w = some 19861013 := by simp [serviceDate, hf.f4, hf.f1]
+  refine ⟨hf.f5, Or.inl (Or.inr (Or.inr ⟨_, hf.f1, by decide⟩)), Or.inl ⟨_, hs⟩, Or.inr (Or.inl hf.f3), by simp [hf.f2], ?_⟩
   intro r hr
   simp only [hf.f2, List.mem_cons, List.mem_nil_iff, or_false] at hr
-  rcases hr with h | h <;> subst h <;>
-    simp [Rival.live, Rival.arrived, Rival.lapsed, serviceDate, precedes, hf.f4, hf.f1]
+  rcases hr with h | h <;> subst h <;> simp [Rival.arrived, precedes, hs]
 
 #assert_no_extra_axioms holding
 

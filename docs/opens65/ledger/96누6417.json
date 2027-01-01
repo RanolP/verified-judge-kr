@@ -149,17 +149,25 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "no_status"
-   ],
+   "doctrines_used": [],
    "model": "service := some .own\nnonOfficial := some true",
-   "note": "원고 2를 뺀 나머지 원고들에 관한 판단이다. 소를 각하한 원심의 잘못을 지적하면서 급여결정은 적법하다고 했다. 이 판결이 세운 법리로 증명된다.",
+   "note": "원고 2를 뺀 나머지 원고들에 관한 판단이다. 소를 각하한 원심의 잘못을 지적하면서 급여결정은 적법하다고 했다. 법원은 제23조에 의하면 명백하다고 했고 따로 법리를 세우지 않았다.",
    "goal": "¬ Counted w",
    "status": "proved",
    "proof": "intro h\nsimp only [Counted, hf.f1] at h\nexact h.1 (Or.inl hf.f2)",
-   "same_case_doctrine": [
-    "no_status"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제23조 제1항",
+      "quote": "공무원의 재직기간은 공무원으로 임명된 날이 속하는 달로부터 퇴직 또는 사망한 날이 속하는 달까지의 년월수에 의한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "4334"
+     }
+    ]
+   }
   }
  ]
 }

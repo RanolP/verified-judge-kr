@@ -23,28 +23,26 @@ namespace I1
 [s16] 원문: "제2차 납세의무있는 사업양수에 관한 법리를 오해한 위법이 있다고도 할 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고 회사는 1982.3.27 전기공사 청부업, 전기기구 제조판매업 등을 영위하던 소외 신화전설주식회사로부터 위 소외 회사의 제1종 전기공사업면허(면허번호 제195호)와 그 회사소유의 법정공구 28종을 포함한 47종의 공구일체를 대금 27,000,000원에 양수하였고" -/
   f1 : w.transferDate = 19820327
+  /-- [s10] 원문: "소외 회사의 목적사업중의 일부분에 불과한 전기공사업면허와 그 사업에 따른 공구 일체만의 양수" -/
+  f2 : w.takenOnly = some [.license, .tools]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "원고와 소외 회사의 양도양수계약과 같이 사업의 포괄적 승계가 아닌 경우" -/
-  a1 : ¬ w.comprehensive
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f2, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    takenOnly := some [.license, .tools]
     transferDate := 19820327 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

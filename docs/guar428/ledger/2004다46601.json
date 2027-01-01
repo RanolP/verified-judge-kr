@@ -106,17 +106,21 @@
     }
    ],
    "assessments": [],
-   "goal": "CutReaches w",
+   "goal": "w.fullPromise ≠ some true → CutReaches w",
    "doctrines_used": [
     "workout_not_exception"
    ],
    "status": "proved",
    "proof": "exact cutReaches_of_agreement w hf.f1",
    "model": "cut := .agreement",
-   "note": "약한 목표다. 다툰 점은 기업개선작업약정의 감면에 화의·파산의 부종성 예외를 유추적용하는지이고, 이를 부정한 것은 이 판결이 스스로 세운 법리다. 규칙은 합의에 따른 감면을 예외(PlanException)에 넣지 않는 것으로 이 법리를 담고 있다.",
+   "note": "다툰 점은 기업개선작업약정의 감면에 화의·파산의 부종성 예외를 유추적용하는지이고, 이를 부정한 것은 이 판결이 스스로 세운 법리다. 규칙은 합의에 따른 감면을 예외(PlanException)에 넣지 않는 것으로 이 법리를 담고 있다.",
    "same_case_doctrine": [
     "workout_not_exception"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11의 결론은 채권포기·채무면제의 효력이 보증인에게도 있다는 것이고 목표도 같다. 목표 앞의 가정은 s11 스스로 단 유보이고, 전액을 책임지기로 했다는 주장도 판단도 없다."
+   }
   }
  ]
 }

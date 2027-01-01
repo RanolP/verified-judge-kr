@@ -168,19 +168,23 @@
      "name": "a1",
      "src": "s12",
      "quote": "특수관계법인인 소외 3 회사",
-     "prop": "Related w"
+     "prop": "Related w",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "정상이율보다 낮은 이율로 수차에 걸쳐 자금을 대여한 사실",
-     "prop": "Below w"
+     "prop": "BelowRate w",
+     "note": "금전 대여의 시가는 구 시행령 제47조의 이자율뿐이므로 '정상이율보다 낮은 이율'을 그 이자율보다 낮다는 뜻으로 받았다. 이율 수치는 판결문에 없다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s12",
      "quote": "건전한 사회통념이나 상관행에 비추어 경제적 합리성이 결여된 행위",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -188,10 +192,13 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact ha.a2",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 14468\nform := .lending\ntiesFromTaxpayer := [.officerOrEmployee]\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a2",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 14468\nform := .lending\ntiesFromTaxpayer := [.officerOrEmployee]\nprice := 0\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True\nhigherBorrowingRate := none\noverdraftRate := 1200",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1200, .overdraft ?_ ?_ ?_ (Or.inl rfl), by decide, ?_⟩, ?_⟩⟩\n· simp [Rate2011Off, decreeLacks, model]\n· simp [Rate2009Off, decreeLacks, model]\n· simp [Rate2007Off, decreeLacks, model]\n· simp [GapOk, ThresholdOff, decreeLacks, model]\n· simp [model, World.base]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

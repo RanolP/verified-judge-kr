@@ -128,9 +128,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "원고와 특수관계에 있는 소외 보림실업주식회사",
-     "prop": "w.setting = .relatedLease"
+     "src": "s14",
+     "quote": "원고가 위 소외회사로부터 받은 이 사건 토지의 임대료",
+     "prop": "w.setting = .relatedLease",
+     "note": "소외회사는 원고와 특수관계에 있고(s13 \"원고와 특수관계에 있는 소외 보림실업주식회사\") 피고가 임대료 시가를 산정해 과세했다."
     },
     {
      "name": "f2",
@@ -141,10 +142,15 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp [MethodAllowed, hf.f1, hf.f2]",
    "goal": "¬ MethodAllowed w",
    "model": "setting := .relatedLease\nbasis := .buildingRentFormula",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "rentFormula"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

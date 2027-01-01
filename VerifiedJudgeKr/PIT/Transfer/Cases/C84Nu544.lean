@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 84누544-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s19] 원문: "자산의 양도에 관한 법리 등을 오해한 잘못"
+[s19] 원문: "원고의 이 사건 토지출자를 자산의 양도라 할 수 없고 이 사건의 경우 사업소득세의 과세대상 일 뿐 양도소득세의 부과대상이 아니라고 판시한 원심판결은 자산의 양도에 관한 법리 등을 오해한 잘못"
 
 이 판결이 스스로 세운 법리로 증명함: partnership
 -/
@@ -29,11 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 소유의 위 토지" -/
   f1 : w.asset = some .realEstate
-  /-- [s8] 원문: "위 토지를 금 26,700,000원에 결가하여 출자" -/
+  /-- [s8] 원문: "연립주택을 신축 분양하기로 하는 동업계약을 체결하고 그 계약에 정하여진 바에 따라 원고는 그 소유의 위 토지를 금 26,700,000원에 결가하여 출자" -/
   f2 : w.form = some .partnershipContribution
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

@@ -64,26 +64,22 @@ namespace I2
 
 법원의 결론: 경정청구가 적법하지 않다(쟁점이 된 요건을 갖추지 못했다)
 [s24] 원문: "원심의 위와 같은 판단에 구 국세기본법 제45조의2 제2항 제4호에서 규정한 후발적 경정청구 사유에 관한 해석 및 법리를 오해하는 등의 위법이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: window_dressing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "피고가 2002사업연도 내지 2004사업연도의 가공비용을 손금불산입하고 과세표준 및 세액을 증액경정함으로써" -/
   f1 : w.event = .linkedPeriod
   /-- [s23] 원문: "2000사업연도 및 2001사업연도에 가공매출액을 계상하여 분식결산을 하고 법인세를 과다신고하였다가" -/
   f2 : w.levy = .corporate
+  /-- [s23] 원문: "원고가 2000사업연도 및 2001사업연도에 가공매출액을 계상하여 분식결산을 하고 법인세를 과다신고하였다가 그 분식결산의 효과를 상쇄시키기 위하여 2002사업연도 내지 2004사업연도에 가공비용을 계상하여 분식결산을 하고 법인세를 과소신고하였으나, 피고가 2002사업연도 내지 2004사업연도의 가공비용을 손금불산입하고 과세표준 및 세액을 증액경정함으로써" -/
+  f3 : w.windowOffset = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "피고의 위와 같은 조치로 인하여 2000사업연도 및 2001사업연도의 과세표준 및 세액이 후발적으로 과다하게 되었다고 볼 수 없으므로" -/
-  a1 : ¬ w.linkedExcess
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ SubsequentOk w := by
-  have _ := hf.f2
-  apply not_subsequent_of_not_ground w
-  intro hg
-  simp only [Ground, hf.f1] at hg
-  exact ha.a1 hg
+theorem holding (w : World) (hf : Findings w) : ¬ SubsequentOk w := by
+  apply not_subsequent_of_not_ground
+  simp [Ground, hf.f1, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -91,10 +87,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Subseque
 def model : World :=
   { World.base with
     event := .linkedPeriod
-    levy := .corporate }
+    levy := .corporate
+    windowOffset := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

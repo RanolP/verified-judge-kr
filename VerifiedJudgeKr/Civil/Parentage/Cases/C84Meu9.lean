@@ -28,12 +28,12 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이혼취소 심판청구를 하여 1982.4.8 청구인 승소의 심판을 받고 대구고등법원과 대법원을 거쳐 1982.12.14 확정되었는데" -/
-  f3 : w.priorMarriageSubsisting = some true
+  f3 : w.priorDivorceUndone = some true
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorMarriageSubsisting := some true }
+    priorDivorceUndone := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

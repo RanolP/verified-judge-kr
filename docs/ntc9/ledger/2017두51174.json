@@ -252,20 +252,24 @@
      "name": "f1",
      "src": "s34",
      "quote": "그 뜻이 과세처분에 앞서 원고에게 보낸 이 사건 세무조사결과통지에 기재되어 있으므로",
-     "prop": "(⟨.auditResult, [.auditorNote]⟩ : Doc) ∈ w.priorDocs"
+     "prop": ".priorDoc .auditResult [.auditorNote] ∈ w.cureFacts"
     }
    ],
    "status": "proved",
-   "goal": "PriorCured w .auditorNote",
-   "proof": "exact ⟨_, hf.f1, Or.inr rfl, by simp⟩",
-   "model": "priorDocs := [(⟨.auditResult, [.auditorNote]⟩ : Doc)]",
+   "goal": "(∀ i, Lacks w i → i = .auditorNote) → ¬ Unlawful w",
+   "proof": "rintro h ⟨i, _, hl, hn⟩\nhave hi := h i hl\nsubst hi\nexact hn ⟨_, hf.f1, Or.inr rfl, by simp⟩",
+   "model": "cureFacts := [.priorDoc .auditResult [.auditorNote]]",
    "doctrines_used": [
     "prior_doc_cure"
    ],
-   "note": "사실 하나와 법리로 닫힌다. 부기가 필요적 기재사항이 아니라는 판단(s33)은 쓰지 않았다.",
+   "note": "부기가 필요적 기재사항이 아니라는 첫째 이유(s33)는 쓰지 않고, 요구된다고 쳐도 치유된다는 둘째 이유(s34)로 증명한다.",
    "same_case_doctrine": [
     "prior_doc_cure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s35의 결론은 지방국세청장의 조사·경정과 관련된 고지서의 하자를 이유로 법인세 납세고지가 위법하다고 볼 수 없다는 것이다. 목표 앞의 가정(빠진 것이 그 부기뿐이다)은 상고이유 제2점이 다툰 누락이 그것뿐임을 드러낸 것이고(s30) 다른 누락은 주장도 판단도 없다."
+   }
   }
  ]
 }

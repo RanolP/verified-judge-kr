@@ -224,7 +224,9 @@
    "old_note": "경정청구 거부처분 사건이다. 제40조 제1항 제2호 (나)목은 발행법인 또는 구 자본시장법 제9조 제12항의 인수인으로부터의 인수·취득 등을 요건으로 과세의 범위와 한계를 설정한 것이어서, 발행법인이나 인수인으로부터 취득한 것이 아닌 신주인수권증권의 행사 이익에는 제4조 제1항 제6호를 근거로도 과세할 수 없다고 하였다. 원심의 이유 설시에 일부 부적절한 ",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "complete_limit"
+    "complete_limit",
+    "limit_cb_na",
+    "limit_item6"
    ],
    "conclusion": {
     "src": "s35",
@@ -252,7 +254,7 @@
     {
      "name": "f4",
      "src": "s12",
-     "quote": "소외 2 회사는 2014. 2. 11. 원고",
+     "quote": "소외 2 회사는 2014. 2. 11. 원고 및 □□□ 주식회사(이하 ‘소외 3 회사’라 한다)와 각 이 사건 신주인수권부사채로부터 분리한 권면액 125억 원의 신주인수권증권을 각 5억 원에 양도하는 계약",
      "prop": "w.acquiredFromIssuer = some false"
     }
    ],
@@ -261,15 +263,21 @@
      "name": "a1",
      "src": "s31",
      "quote": "발행 법인이나 구 자본시장법 제9조 제12항에 따른 인수인으로부터 신주인수권증권을 취득한 것이 아닌",
-     "prop": "¬ w.sellerUnderwriter"
+     "prop": "¬ w.sellerUnderwriter",
+     "disputed": false
     }
    ],
    "status": "proved",
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.generalLimit hf.f1).2.2.2 ⟨hf.f2, ⟨_, hf.f3, by decide⟩, not_underwriterRoute_of hf.f4 ha.a1⟩",
    "model": "basis := some .general\ncbItemNa := true\ngiftDate := some 20171011\nacquiredFromIssuer := some false\nsellerUnderwriter := False",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "complete_limit"
+    "complete_limit",
+    "limit_cb_na",
+    "limit_item6"
    ]
   }
  ]

@@ -87,7 +87,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "guard_complete"
+    "guard_complete",
+    "guard_no_penalty"
    ],
    "model": "guardAbsentFrom := some 19700701",
    "status": "proved",
@@ -96,7 +97,10 @@
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "guard_complete"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

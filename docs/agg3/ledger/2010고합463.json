@@ -1587,19 +1587,22 @@
      "name": "a1",
      "src": "s28",
      "quote": "이를 편취하였다",
-     "prop": "w.baseCrime"
+     "prop": "w.baseCrime",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s106",
      "quote": "사기의 점에 대하여 피고인별로 포괄하여",
-     "prop": "w.singleIntent"
+     "prop": "w.singleIntent",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s28",
      "quote": "위와 같은 방법으로",
-     "prop": "w.sameMethod"
+     "prop": "w.sameMethod",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -1610,7 +1613,10 @@
    "status": "proved",
    "goal": "Aggravated w 2",
    "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 542796750, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]\n  exact ⟨by decide, by decide⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010고합463-2",
@@ -1638,7 +1644,7 @@
     {
      "name": "f3",
      "src": "s39",
-     "prop": "w.acts = [⟨.cash 530088500, .self, none, none, none⟩]",
+     "prop": "∃ r, w.acts = [⟨.cash 530088500, .self, none, r, none⟩]",
      "quote": "합계 530,088,500원을 송금받아 이를 편취하였다"
     },
     {
@@ -1680,6 +1686,13 @@
      "name": "f10",
      "src": "whole",
      "prop": "w.citedOldBefore = none"
+    },
+    {
+     "name": "f11",
+     "src": "s268",
+     "quote": "애당초 정비계약서에 없던 부품을 정비한 경우가 있으며 그 합계가 78,275,573원 상당에 달하는 점",
+     "prop": "∃ g, w.acts = [⟨g, .self, none, some 78275573, none⟩]",
+     "note": "계약에 없던 부품을 교체해 준 값(대가로 준 액수)이다. s203이 그 교체로 해군에 교체비 상당의 이득을 준 사실을 인정하고 편취액에서 빼지 않았다. 다툰 계약(순번 18, 20, 24, 25)은 모두 이 피고인의 범위(순번 13~25) 안이다."
     }
    ],
    "assessments": [
@@ -1687,30 +1700,37 @@
      "name": "a1",
      "src": "s39",
      "quote": "이를 편취하였다",
-     "prop": "w.baseCrime"
+     "prop": "w.baseCrime",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s106",
      "quote": "사기의 점에 대하여 피고인별로 포괄하여",
-     "prop": "w.singleIntent"
+     "prop": "w.singleIntent",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s34",
      "quote": "위 1.항과 같은 방법으로",
-     "prop": "w.sameMethod"
+     "prop": "w.sameMethod",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "continuous"
+    "continuous",
+    "no_deduction"
    ],
-   "note": "피고인 2. 다툰 점: 편취액에서 78,275,573원을 빼야 하는지(빼면 5억 원 미만), 범의, 재생정비가 기망인지. 범의와 기망은 액수와 별개로 s164-s179, s185-s193에서 확정해 baseCrime으로 받았다. 순번 1~12는 증명이 없다고 했다(s239). 판결문은 계약에 없던 부품을 교체한 비용 78,275,573원을 양형 사유로만 보았다. 행위별 액수를 적은 별지는 생략되어 합계를 한 줄로 적었다. 죄수는 다투지 않았으므로 \"포괄하여\"라는 판단을 singleIntent·sameMethod로 나누어 받았다. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다. 다툰 부품 교체비 78,275,573원은 s203이 공제하지 않았다. 규칙은 받은 돈 전액을 보므로 그 액수를 옮기지 않았다.",
-   "model": "law := .property\nbase := some .fraud\nacts := [⟨.cash 530088500, .self, none, none, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedOn := some 20080404\nendedOn := some 20091226\nlowerOn := none\ncitedOldBefore := none\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
+   "note": "피고인 2. 다툰 점: 편취액에서 78,275,573원을 빼야 하는지(빼면 5억 원 미만), 범의, 재생정비가 기망인지. 범의와 기망은 액수와 별개로 s164-s179, s185-s193에서 확정해 baseCrime으로 받았다. 순번 1~12는 증명이 없다고 했다(s239). 판결문은 계약에 없던 부품을 교체한 비용 78,275,573원을 양형 사유로만 보았다. 행위별 액수를 적은 별지는 생략되어 합계를 한 줄로 적었다. 죄수는 다투지 않았으므로 \"포괄하여\"라는 판단을 singleIntent·sameMethod로 나누어 받았다. 날짜에 \"경\"이 붙어 있으나 1990. 12. 31. 뒤 기준액이 바뀐 적이 없어 결론에 영향이 없다. (2027-01 강도 점검) 다툰 점인 부품 교체비를 f11로 드러내고, 그것을 빼지 않는다는 법리 no_deduction에 기댄 것을 적었다.",
+   "model": "law := .property\nbase := some .fraud\nacts := [⟨.cash 530088500, .self, none, some 78275573, none⟩]\nexhaustive := true\nmulti := some true\nvictimsDiffer := some false\nstartedOn := some 20080404\nendedOn := some 20091226\nlowerOn := none\ncitedOldBefore := none\nbaseCrime := True\nsingleIntent := True\nsameMethod := True",
    "status": "proved",
    "goal": "Aggravated w 2",
-   "proof": "refine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 530088500, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),\n    by simp [countedActs, hf.f1, hf.f3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]\n  exact ⟨by decide, by decide⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨r, h3⟩ := hf.f3\nobtain ⟨g, h11⟩ := hf.f11\nhave hr : r = some 78275573 := by rw [h3] at h11; simp at h11; exact h11.2\nsubst hr\nrefine ⟨ha.a1, by simp [Covered, hf.f1, hf.f2], (by rw [hf.f1]; intro h; cases h), 530088500, ⟨2, 500000000, 1, 3⟩, ⟨hf.f4, ?_⟩, ?_, rfl⟩\n· simp only [hf.f1]\n  exact ⟨Or.inr ⟨hf.f5, Or.inr ⟨ha.a2, ha.a3, Or.inr (Or.inl hf.f6)⟩⟩, Or.inr (Or.inr ⟨_, Or.inl hf.f7, by simp only [coveredFrom, hf.f1, hf.f2, created]; decide⟩),\n    by simp [countedActs, hf.f1, h3, sumActs, Gain.value] <;> decide⟩\n· simp only [Applies, hf.f1, hf.f8, hf.f9, hf.f10]\n  exact ⟨by decide, by decide⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010고합463-3",

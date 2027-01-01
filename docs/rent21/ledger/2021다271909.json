@@ -203,12 +203,16 @@
     "first_come_scope"
    ],
    "status": "proved",
-   "proof": "exact not_track_of_startOwned w hf.f1 (by decide) hf.f2",
+   "proof": "exact not_track_of_startOwned w hf.f1 (by decide) (fun h => nomatch h) hf.f2",
    "model": "route := some .afterCancel\nownedAtStart := some true",
    "note": "다툰 점은 선착순 입주자인지이다. 전제는 그 평가가 아니라 당첨취소된 주택에 새로 선정됐다는 사실이고, 선착순이 아니라는 것은 규칙(이 판결의 법리)에서 나온다. 대법원은 제4호에 따른 대상자가 아니라고만 했고, 목표는 제1호·제2호까지 부정하므로 판결보다 넓다(입주 당시 소유 사실에서 나온다).",
    "same_case_doctrine": [
     "first_come_scope"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s25는 제21조 제1항 제4호의 입주자가 아니고 이에 따른 대상자가 될 수 없다고만 했다. 이 목표는 제4호를 포함해 제1호부터 제4호까지를 모두 부정한다."
+   }
   }
  ]
 }

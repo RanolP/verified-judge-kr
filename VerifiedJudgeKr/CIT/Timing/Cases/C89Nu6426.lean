@@ -21,31 +21,29 @@ namespace I1
 
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s10] 원문: "1984. 사업년도에 손금부인하고 익금가산한 데에 잘못이 없다고 판단한 조치는 정당"
-
-이 판결이 스스로 세운 법리로 증명함: extinctLoss
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "압수물인 참깨, 식용유 등에 관하여 몰수판결이 선고되어 확정" -/
-  f1 : w.item = Item.lossExtinct
+  f1 : w.item = Item.lossForfeited
   /-- [s9] 원문: "1984. 사업년도 개시일(같은 해 4.1.) 이전인 같은 해 3.15." -/
-  f2 : w.extinct = some 19840315
+  f2 : w.forfeitedOn = some 19840315
   /-- [s9] 원문: "1984. 사업년도 개시일(같은 해 4.1.)" -/
   f3 : w.yStart = some 19840401
   /-- [s10] 원문: "1984. 사업년도에 손금부인하고 익금가산" -/
   f4 : w.disp = false
 
 theorem holding (w : World) (hf : Findings w) : Upheld w := by
-  exact Or.inr ⟨hf.f4, Or.inl ⟨19840315, Ref.lossExtinct _ hf.f1 hf.f2, Or.inl ⟨_, hf.f3, by decide⟩⟩⟩
+  exact Or.inr ⟨hf.f4, Or.inl ⟨19840315, Ref.lossForfeited _ hf.f1 hf.f2, Or.inl ⟨_, hf.f3, by decide⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    item := Item.lossExtinct
-    extinct := some 19840315
+    item := Item.lossForfeited
+    forfeitedOn := some 19840315
     yStart := some 19840401
     disp := false }
 

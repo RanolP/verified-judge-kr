@@ -21,23 +21,25 @@ namespace I1
 
 법원의 결론: 처분이 적용한 세율 구분을 적용할 수 없다(위법)
 [s26] 원문: "원심의 이러한 판단은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: broker_classed_as_retail
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "이 사건 주식이 중소기업의 주식 등에 해당하지 아니한다는 전제에서 위 세율보다 높은 다른 세율을 적용하여 한 이 사건 처분" -/
   f1 : w.applied = .shareGeneral
   /-- [s14] 원문: "2007. 7. 9. 소외 1 회사의 보통주 83,198주(이하 ‘이 사건 주식’이라고 한다)를 549,610,520원에 양도하였다" -/
   f2 : w.transferDate = some 20070709
+  /-- [s18] 원문: "주로 판매자와 소비자 사이의 소매를 중개하고 판매자로부터 일정액의 수수료를 받고 있는데" -/
+  f3 : w.onlineRetailBroker = some true
+  /-- [s19] 원문: "상시 근로자는 2006년 132명" -/
+  f4 : w.staffPrior = some 132
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "소외 1 회사는 이 사건 주식의 양도일이 속한 사업연도의 직전 사업연도 종료일 당시 그 상시 근로자 수가 200명 미만으로서 중소기업에 해당하므로" -/
-  a1 : w.sme
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Applies w := by
+theorem holding (w : World) (hf : Findings w) : w.smeOtherBar ≠ some true → ¬ Applies w := by
+  intro hb
   rw [applies_shareGeneral hf.f1]
-  exact not_shareGeneral_of_sme w ha.a1 (by simp [Before, hf.f2])
+  exact not_shareGeneral_of_smeShare w (Or.inr (Or.inl ⟨hf.f3, ⟨132, hf.f4, by decide⟩, by simp [Since, hf.f2], by simp [Until, hf.f2], hb⟩)) (by simp [Before, hf.f2])
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +48,11 @@ def model : World :=
   { World.base with
     applied := .shareGeneral
     transferDate := some 20070709
-    sme := True }
+    onlineRetailBroker := some true
+    staffPrior := some 132 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

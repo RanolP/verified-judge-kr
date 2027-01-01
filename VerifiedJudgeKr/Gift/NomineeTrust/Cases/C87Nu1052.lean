@@ -55,7 +55,7 @@ def model : World :=
   { World.base with
     asset := .land
     record := .landRegistry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -71,11 +71,9 @@ namespace I2
 
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s27] 원문: "그 매수명의자 앞으로 소유권이전등기를 경료하지 아니한 이상 위의 증여의제 규정은 적용될 여지가 없다"
-
-이 판결이 스스로 세운 법리로 증명함: no_registration
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -83,15 +81,11 @@ structure Findings (w : World) : Prop where
   f2 : w.asset = .land
   /-- [s22] 원문: "원고의 명의를 빌어 매수만 하였을 뿐 원고명의로의 소유권이전등기는 경료하지 아니한 채 이를 타에 전매한 사실" -/
   f3 : w.record = .none
-  /-- [s22] 원문: "원고명의로의 소유권이전등기는 경료하지 아니한 채" -/
-  f4 : w.regDate = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ Deemed w := by
-  have _ := hf.f2
-  apply not_deemed_of_not_recorded
-  · simp [Recorded, hf.f3]
-  · simp [hf.f3]
-  · simp [Lacks, hf.f1, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
+  intro h
+  have hr := h.2.2.1
+  simp [Recorded, hf.f3] at hr
 
 #assert_no_extra_axioms holding
 
@@ -102,7 +96,7 @@ def model : World :=
     record := .none }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

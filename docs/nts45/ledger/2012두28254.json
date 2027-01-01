@@ -96,31 +96,34 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "합병 전 주식회사 주택은행의 1998 내지 2001 각 사업연도 법인세 신고",
-     "prop": "w.levy = .corporate",
-     "note": "원심 판단 문장 안의 사실 구절(대법원이 s11에서 수긍). 결론에는 쓰이지 않는다."
-    }
-   ],
-   "assessments": [
+     "quote": "합병 전 주식회사 국민은행의 1999 사업연도 법인세에 대한 판결에서 동종 쟁점에 관하여 다른 판단이 이루어졌다는 사유",
+     "prop": "w.event = .otherCaseRuling",
+     "note": "원고가 든 사건이 무엇인지만 옮겼다. 해석이 달라진 것에 불과하다는 평가는 규칙이 한다."
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s10",
-     "quote": "합병 전 주식회사 국민은행의 1999 사업연도 법인세에 대한 판결에서 동종 쟁점에 관하여 다른 판단이 이루어졌다는 사유는 합병 전 주식회사 주택은행의 1998 내지 2001 각 사업연도 법인세 신고 이후에 관계 법령에 대한 해석이 달라졌다는 사유에 불과하여",
-     "prop": "w.event = .interpretationChange",
-     "note": "원고가 든 사유(다른 사건 판결에서 동종 쟁점에 다른 판단)가 법령 해석 변경에 불과하다는 원심의 평가이고 대법원이 s11에서 수긍했다. 무엇이 해석 변경인지는 평가라서 판단 전제로 받았다."
+     "quote": "합병 전 주식회사 주택은행의 1998 내지 2001 각 사업연도 법인세 신고",
+     "prop": "w.levy = .corporate"
     }
    ],
+   "assessments": [],
    "goal": "¬ SubsequentOk w",
    "doctrines_used": [
+    "other_case_ruling",
     "interpretation"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\napply not_subsequent_of_not_ground w\nintro hg\nsimp only [Ground, ha.a1] at hg",
-   "model": "event := .interpretationChange\nlevy := .corporate",
-   "note": "사유가 후발적 사유가 아니라는 결론은 a1(해석 변경이라는 평가)과 이 판결의 법리(s9: 법령 해석이 달라졌다는 사유는 포함되지 않는다)에서 나온다.",
+   "proof": "apply not_subsequent_of_not_ground\nsimp [Ground, hf.f1]",
+   "model": "event := .otherCaseRuling\nlevy := .corporate",
+   "note": "전에는 \"해석이 달라졌다는 사유에 불과하다\"는 평가를 전제로 받았다. 이제는 다른 사건의 판결에서 다른 판단이 나왔다는 사실에서 끌어냈다. 법령 해석의 변경이 사유가 아니라는 것은 2017두38812도 말하지만, 다른 사건 판결의 다른 판단이 해석의 변경에 불과하다는 한 걸음은 이 판결에만 있다.",
    "same_case_doctrine": [
-    "interpretation"
-   ]
+    "interpretation",
+    "other_case_ruling"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

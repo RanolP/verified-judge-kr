@@ -117,21 +117,35 @@
      "name": "f1",
      "src": "s15",
      "quote": "과세관청이 납세의무자에게 면세사업자등록증을 교부하고, 수년간 면세사업자로서 한 부가가치세 예정신고 및 확정신고를 받아들였다",
-     "prop": "w.reliedActs = [.bizRegistration]"
+     "prop": "w.reliedActs = [.bizRegistration, .other]",
+     "note": "둘째는 원고가 상고이유에서 더 내세운 사유다(s13). 내용은 적혀 있지 않다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "원고가 상고이유에서 내세우는 사유를 보태어 보더라도 마찬가지이므로",
+     "prop": "¬ w.expressesView .other",
+     "note": "더 내세운 사유가 공적 견해표명이 아니라는 법원의 판단이다.",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [
     "registration_not_statement"
    ],
-   "note": "등록증 교부와 신고 수리 사실은 가산세 부분(s15)의 \"받아들였다는 사정만으로는\"에서 받았다.",
+   "note": "등록증 교부와 신고 수리 사실은 가산세 부분(s15)의 \"받아들였다는 사정만으로는\"에서 받았다. 등록 부분은 법리로, 원고가 상고이유에서 더 내세운 사유는 법원의 판단(s13)으로 배제한다.",
    "status": "proved",
    "goal": "¬ AuthorityBreach w",
-   "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
-   "model": "reliedActs := [.bizRegistration]",
+   "proof": "rintro ⟨⟨a, ha1, hm, hv⟩, _⟩\nsimp [hf.f1] at ha1\nrcases ha1 with rfl | rfl\n· cases hm\n· exact ha.a1 hv",
+   "model": "reliedActs := [.bizRegistration, .other]",
    "same_case_doctrine": [
     "registration_not_statement"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 신의성실의 원칙이 적용될 수 없다는 것뿐이다"
+   }
   }
  ]
 }

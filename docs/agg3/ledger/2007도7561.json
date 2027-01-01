@@ -118,7 +118,10 @@
     "local_tax"
    ],
    "goal": "Excluded w",
-   "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inr ⟨hf.f1, hf.f2⟩, Or.inr ⟨20070816, hf.f3, ?_⟩⟩)))⟩\nsimp only [coveredFrom, hf.f1, hf.f2]\ndecide"
+   "proof": "refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inr ⟨Or.inr ⟨hf.f1, hf.f2⟩, Or.inr ⟨20070816, hf.f3, ?_⟩⟩)))⟩\nsimp only [coveredFrom, hf.f1, hf.f2]\ndecide",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

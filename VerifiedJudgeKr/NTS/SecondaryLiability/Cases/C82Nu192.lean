@@ -73,30 +73,34 @@ namespace I2
 [s18] 원문: "이는 제2차 납세의무의 대상이 될 수 없다고 판시하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고는 1977.8.2 소외 아성사진공업주식회사로부터 위 회사가 경영하던 경기도 시흥군 소래면 은행리 248의 15소재 감광지 필림등 제조업장의 그 제조업에 제공되는 재산전부에 해당하는 대지 2,283평 본공장 355평 및 부속건물 17평 5홉과 기계시설, 집기 비품일체를 금 82,000,000원에 양수하고" -/
   f1 : w.transferDate = 19770802
-  /-- [s19] 원문: "사업의 양도당시 부과될 수 없으므로 사업양도인에게 이미부과된 세금이 아님이 명백하고" -/
-  f2 : ¬ ∃ d, w.assessDate = some d ∧ d ≤ w.transferDate
+  /-- [s18] 원문: "그 사업을 양수한 후에 발생한 원인에 의하여 위 소외 회사에 부과된 세금" -/
+  f2 : ∀ d, w.assessDate = some d → w.transferDate < d
+  /-- [s18] 원문: "(5),(6) 기재 법인세와 그에 따른 방위세중 이 사건 고정재산매각익금 금 55,157,197원에 대응하는 세액과 이 사건 토지양도차익에 대한 특별부가세액" -/
+  f3 : w.taxKind = .officialAssessed
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "사업양도인의 사업에 관하여 발생한 것이 아님도 당연한 것이므로" -/
-  a1 : ¬ w.taxOfBusiness
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_business w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  apply not_liable41_of_not_timing
+  rintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)
+  · exact absurd hle (Nat.not_le.mpr (hf.f2 d hd))
+  · simp only [FixedBy, hf.f3] at hfx
+    obtain ⟨d, hd, hle⟩ := hfx
+    exact absurd hle (Nat.not_le.mpr (hf.f2 d hd))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    transferDate := 19770802 }
+    transferDate := 19770802
+    assessDate := none
+    taxKind := .officialAssessed }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

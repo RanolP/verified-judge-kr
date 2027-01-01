@@ -85,10 +85,11 @@
      "prop": ".holder ∈ w.titled"
     },
     {
-     "name": "f2",
+     "name": "f3",
      "src": "s8",
-     "quote": "소외 1, 소외 6에게 각각 일부씩 양도한 후",
-     "prop": ".behind ∈ w.disposed"
+     "quote": "위 교환계약에 따라 그들 앞으로 이전등기하기로 된 계쟁토지에 대한 원고 명의의 공유지분 4/11에 관하여 그들 앞으로의 이전등기를 거침이 없이 소외 1, 소외 6에게 각각 일부씩 양도한 후",
+     "prop": ".behind ∈ w.soldOwn",
+     "note": "교환으로 그 지분을 넘겨받기로 하고 자기들 지분은 이미 원고에게 넘긴 소외 4·5가, 등기만 거치지 않고 스스로 제3자에게 넘겼다는 인정이다. 누가 \"양도소득을 얻은 사람\"인지는 원심의 판단이라 전제로 받지 않는다."
     },
     {
      "name": "f4",
@@ -103,23 +104,19 @@
      "prop": "w.taxed = some .holder"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "그 양도소득을 얻은 사람은 실질적 소유자인",
-     "prop": ".behind ∈ w.received"
-    }
-   ],
+   "assessments": [],
    "status": "proved",
    "goal": "TitledNonSellerNotTransferor w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f5⟩",
+   "proof": "exact ⟨hf.f1, .ownSale hf.f3, hf.f5⟩",
    "doctrines_used": [
     "nominal_transfer"
    ],
-   "note": "앞 판결(80누545, 1981) 법리로 증명. 누가 양도소득을 얻었는지는 원심의 판단 문장이라 판단 전제로 받았다. 수긍 구절은 s8 끝 \"정당하고\".",
+   "note": "앞 판결(80누545) s17의 법리와 국세기본법 제14조 제1항으로 증명. 원심의 사실인정과 판단을 이 법원이 수긍했다(s8 끝).",
    "same_case_doctrine": [],
-   "model": "titled := [.holder],\ndisposed := [.behind],\nreceived := [.behind],\ndate := some 19760901,\ntaxed := some .holder"
+   "model": "titled := [.holder],\ndate := some 19760901,\ntaxed := some .holder,\nsoldOwn := [.behind]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

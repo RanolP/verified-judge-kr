@@ -173,14 +173,32 @@
      "prop": "w.boardDecided = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [],
    "goal": "CancelGround w",
    "status": "proved",
    "proof": "exact Or.inl (Or.inl hf.f1)",
    "model": "boardDecided := some false",
-   "note": "취소사유가 있다는 것만 증명했다. 제소기간이나 전원출석 여부는 판결문에 없다. 결론 표시의 기준(rules_notes.md): 쟁점이 묻는 종류의 하자가 있으면 defect, 없으면 no_defect. 부존재사유가 없다는 판단은 79다1264-1(no_defect)로 따로 두었고, 이 쟁점은 취소사유가 있는지를 묻고 법원이 있다고 했으므로 defect다.",
-   "same_case_doctrine": []
+   "note": "취소사유가 있다는 것만 증명했다. 제소기간이나 전원출석 여부는 판결문에 없다. 결론 표시의 기준(rules_notes.md): 쟁점이 묻는 종류의 하자가 있으면 defect, 없으면 no_defect. 부존재사유가 없다는 판단은 79다1264-1(no_defect)로 따로 두었고, 이 쟁점은 취소사유가 있는지를 묻고 법원이 있다고 했으므로 defect다. (검토) 결론 문장은 \"취소사유가 됨에 불과\"하여 부존재사유가 아니라는 것까지 말하고, 상고이유가 다툰 것도 그 점이다. CancelGround는 부존재사유가 있어도 서므로 결론보다 약하다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제362조",
+      "quote": "총회의 소집은 본법에 다른 규정이 있는 경우 외에는 이사회가 이를 결정한다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "1212"
+     },
+     {
+      "law": "상법",
+      "article": "제376조 제1항",
+      "quote": "총회의 소집절차 또는 결의방법이 법령 또는 정관에 위반하거나 현저하게 불공정한 때에는 주주 또는 이사는 결의의 날로부터 2월내에 결의취소의 소를 제기할 수 있다.",
+      "file": "kr/상법/법률.md",
+      "promulgation": "1212"
+     }
+    ]
+   }
   }
  ]
 }

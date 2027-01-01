@@ -257,13 +257,14 @@
      "src": "s16",
      "quote": "구체적인 표현을 가미하거나 수정한 내용이 거의 없어서",
      "prop": "w.negligibleAddedExpression",
-     "note": "원저작물과의 관계를 말하는 한 단계 아래 판단. 창작성 결론 구절은 받지 않았다."
+     "note": "원저작물과의 관계를 말하는 한 단계 아래 판단. 창작성 결론 구절은 받지 않았다.",
+     "disputed": true
     }
    ],
    "model": "excerptOfPriorWork := True\nnegligibleAddedExpression := True",
    "status": "proved",
-   "goal": "NotInfringes w .reproduction ∧ NotInfringes w .distribution",
-   "proof": "exact ⟨.noWork (.bareExcerpt hf.f1 ha.a1), .noWork (.bareExcerpt hf.f1 ha.a1)⟩",
+   "goal": "∀ a, NotInfringes w a",
+   "proof": "exact fun _ => .noWork (.bareExcerpt hf.f1 ha.a1)",
    "doctrines_used": [
     "minor_change"
    ],
@@ -277,6 +278,9 @@
     ],
     "src": "s30",
     "quote": "피고들이 출판·판매한 이 사건 번역 서적"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   },
   {

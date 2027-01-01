@@ -22,16 +22,16 @@ namespace I1
 법원의 결론: 과세대상인 양도가 아니다
 [s9] 원문: "소론과 같은 사실오인이나 법리오해의 위법이 없으니"
 
-이 판결이 스스로 세운 법리로 증명함: security
+이 판결이 스스로 세운 법리로 증명함: security, security_doc
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "채무담보의 목적으로 경료된 것임" -/
+  /-- [s9] 원문: "이 사건 소유권이전등기가 채무담보의 목적으로 경료된 것임" -/
   f1 : w.form = some .securityTitle
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

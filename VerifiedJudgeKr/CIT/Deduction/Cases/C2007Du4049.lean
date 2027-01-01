@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고는 이 사건 리스물건을 인도받아 제품생산 등에 사용하던 중" -/
   f2 : w.usedInBusiness = true
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .depreciation hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : Depreciable w := by
+  exact ⟨hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 

@@ -57,7 +57,8 @@ theorem partial_holding (w : World) (hf : Findings w) : EraB w ∧ NoFiling w �
   have hP : ¬ PublicGround w := not_public_of_date w 19920411 hf.f1 (by decide)
   refine ⟨hB, ⟨hf.f7, hf.f8⟩, ⟨⟨_, hf.f3⟩, ⟨_, hf.f4⟩⟩, hP, fun hd => ?_⟩
   simp only [Lawful, hf.f5]
-  exact Or.inl ⟨hS, not_filing_of_unfiled w (by simp [hf.f7]) (by simp [hf.f8]) hd, hP⟩
+  exact Or.inl ⟨hS, not_filing_of_unfiled w (by simp [hf.f7]) (by simp [hf.f8]) hd,
+    not_binds w (fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2) (Or.inl (by simp [DecLacks, Lacks, hf.f1]))⟩
 
 #assert_no_extra_axioms partial_holding
 

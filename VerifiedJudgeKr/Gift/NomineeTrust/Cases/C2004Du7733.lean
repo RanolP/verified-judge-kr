@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s20] 원문: "조세회피목적이 있었다고 보아 개정 상속세법 제32조의2 제1항을 적용하여 한 증여세 부과처분이 적법하다고 판단한 원심판결에는 조세회피목적의 해석에 관한 법리를 오해하였거나 채증법칙에 위배하여 사실을 오인함으로써 판결 결과에 영향을 미친 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: avoidance_any_tax, avoidance_incidental
+이 판결이 스스로 세운 법리로 증명함: avoidance_incidental, avoidance_no_decree
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,15 +34,13 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "위 명의신탁 당시 소외 1에게 조세회피의 목적이 없었다고 봄이 상당하며" -/
-  a1 : ¬ w.avoidance
-  /-- [s19] 원문: "소외 1이 원고에게 이 사건 제2 주식을 명의신탁한 것은" -/
-  a2 : w.ownerDiffers
+  /-- [s19] 원문: "소외 1이 원고에게 이 사건 제2 주식을 명의신탁한 것은 상법상 요구되는 발기인 수의 충족 등을 위한 것으로서" -/
+  a1 : w.reason = .other
+  /-- [s17] 원문: "명의신탁 전·후로 별다른 차이가 없어 사실상 회피되는 종합소득세액이 거의 없는" -/
+  a2 : w.saving = .minor
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
-  have _ := ha.a2
-  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) ha.a1
+  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])
 
 #assert_no_extra_axioms holding
 
@@ -51,7 +49,8 @@ def model : World :=
   { World.base with
     lawBefore := some 4662
     asset := .share
-    ownerDiffers := True }
+    reason := .other
+    saving := .minor }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
@@ -84,7 +83,6 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.giftTaxAvoidance
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
   refine Or.inl (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)
   · simp [Has, hf.f1]
   · simp [Lacks, hf.f1]

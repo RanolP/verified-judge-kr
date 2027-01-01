@@ -203,8 +203,8 @@
      "name": "f2",
      "src": "s26",
      "quote": "원고들이 1976.9.6 소외 김병길에게 그 판시와 같이 원고들의 주식을 포함한 위 소외 회사의 발행주식의 85퍼센트 상당인 85,050주를 양도한 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel ≠ .self",
-     "note": "성립일(1976.12.31) 전에 원고들이 자기 주식을 양도했으므로 성립일 현재 본인 보유가 없다고 옮겼다. '원고들의 주식을 포함한'을 원고들 보유 주식 전부로 읽은 것이다(법원도 이 사실에서 곧바로 과점주주가 아님이 분명하다고 했다)."
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .sold 19760906",
+     "note": "'원고들의 주식을 포함한 … 85,050주를 양도'를 원고들 주식 전부의 양도로 읽었다. 법원도 이 사실에서 곧바로 성립일 당시 과점주주가 아님이 분명하다고 했다."
     },
     {
      "name": "f3",
@@ -213,14 +213,25 @@
      "prop": "w.accrualDate = 19761231"
     }
    ],
-   "assessments": [],
    "goal": "¬ Liable39 w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w ?_)\nintro x hx hs\nexact absurd hs (hf.f2 x hx)",
-   "note": "원심 인정(1976.9.6 주식 양도)을 대법원이 '원심의 위 사실인정과 판단은 정당하고'라고 수긍했다. 성립일 현재 본인 보유가 없으면 과점주주 집단의 일원이 아니다(버전과 무관). f3은 증명에 쓰이지 않는다.",
-   "model": "role := .shareholder\naccrualDate := 19761231",
-   "same_case_doctrine": []
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nexact not_counts_of_sold w x _ (hf.f2 x hx hs) (by rw [hf.f3]; decide)",
+   "note": "원심 인정(1976.9.6 주식 양도, 성립일 1976.12.31)을 대법원이 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 전에는 \"성립일 현재 원고 본인의 보유가 없다\"를 사실로 적었으나, 양도일과 성립일을 따로 적고 견주는 일은 규칙(Traced)에 맡겼다(2027-01). 버전과 무관하다. 모델의 85%는 양도한 주식 전체의 비율이다.",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 8500, status := .sold 19760906 }]\naccrualDate := 19761231",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 국세의 납세의무의 성립일 현재 다음 각호의 1에 해당하는 자는 그 부족액에 대하여 제2차납세의무를 진다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "2679"
+     }
+    ]
+   }
   }
  ]
 }

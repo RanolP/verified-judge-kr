@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s14] 원문: "조세의 부담을 부당하게 감소시킨 것이라 할 것"
 
-이 판결이 스스로 세운 법리로 증명함: income_kind
+이 판결이 스스로 세운 법리로 증명함: delay_damages
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -34,13 +34,19 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "자신과 그 가족이 모든 주식을 소유" -/
   f3 : w.groupBp = some 10000
   /-- [s10] 원문: "변제기 후의 이자를 받지 않기로 다시 약정" -/
-  f4 : w.income = .delayDamages
+  f4 : w.income = .agreedRateAfterMaturity
   /-- [s10] 원문: "변제기 후의 이자를 받지 않기로" -/
   f5 : w.deal = .provide
   /-- [s10] 원문: "이자를 받지 않기로" -/
   f6 : w.price = 0
 
-theorem holding (w : World) (hf : Findings w) : Denied w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "합리적인 경제인이 취할 정상적인 거래로 볼 수 없어" -/
+  a1 : ¬ w.rational
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a1⟩
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩
   rw [hf.f3]
   exact Or.inl (by decide)
@@ -53,12 +59,13 @@ def model : World :=
     basis := .art55
     taxpayerHolds := true
     groupBp := some 10000
-    income := .delayDamages
+    income := .agreedRateAfterMaturity
     deal := .provide
-    price := 0 }
+    price := 0
+    rational := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

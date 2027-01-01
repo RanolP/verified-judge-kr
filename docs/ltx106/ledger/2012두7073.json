@@ -298,12 +298,16 @@
     "basement_floor"
    ],
    "status": "proved",
-   "goal": "WithinMultiplier w",
-   "proof": "exact ⟨-1, hf.f1⟩",
+   "goal": "AggBuilding w → WholeLotAgg w",
+   "proof": "exact fun h => ⟨h, -1, hf.f1⟩",
    "model": "floorsCovering := [-1]",
    "same_case_doctrine": [
     "basement_floor"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s45의 결론은 토지 전부가 별도합산과세대상이어서 일부만 그렇게 구분한 부과가 위법하다는 것이다. 이 건물의 부속토지가 별도합산과세대상이라는 점은 처분 스스로 인정했고, 그 밖의 건축물 요건은 주장도 판단도 없다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

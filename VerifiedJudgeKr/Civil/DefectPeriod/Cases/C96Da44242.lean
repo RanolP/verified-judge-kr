@@ -37,8 +37,6 @@ structure Findings (w : World) : Prop where
   f4 : w.clause = none
 
 theorem holding (w : World) (hf : Findings w) : AtLeast w 60 := by
-  have _ := hf.f3
-  have _ := hf.f4
   exact atLeast60_of_structure w hf.f1 hf.f2
 
 #assert_no_extra_axioms holding

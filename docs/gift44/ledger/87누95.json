@@ -153,38 +153,66 @@
      "src": "s10",
      "quote": "위 강대석명의의 제2등기에 터잡아 같은해 10.2, 같은해 9.29자 매매를 원인으로 하여 원고명의의 소유권이전등기를 경료하자",
      "prop": "w.conveyed = true",
-     "note": "남편 명의 등기에서 원고 앞으로 매매를 원인으로 한 이전등기가 된 사실(conveyed는 이전등기를 포함한다). 법원은 그 등기가 효력이 없어 양도가 없다고 보았다(a1)."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "제2등기에 터잡아 이루어진 원고명의의 소유권이전등기 역시 그 효력이 없다 할 것이니",
-     "prop": "w.transferVoid",
-     "note": "원심 판단. s11 '원심의 위와 같은 사실인정과 판단은 정당하고', s14 '제2등기가 후등기일 뿐 아니라 실체관계에도 부합하지 아니한 이상 이는 무효라 할 것이고'로 대법원이 수긍했다."
+     "note": "남편 명의 등기에서 원고 앞으로 매매를 원인으로 한 이전등기가 된 사실(conveyed는 이전등기를 포함한다). 그 등기가 무효라는 것은 f5~f7에서 끌어낸다."
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s10",
-     "quote": "이는 원고가 분양명의를 위 강대석에게 신탁하였다가 이를 해지하여 원고앞으로 되돌려 놓은 것에 불과하다고 보아야 할 것이므로",
-     "prop": "w.trustReturn",
-     "note": "원심 판단. s11과 s13 '그 분양자명의를 다시 원고앞으로 환원한 것이라면'으로 대법원이 수긍했다."
+     "quote": "1975.12.29 의정부시 명의의 소유권보존등기(이하 제1등기라고 한다)를 마친 사실",
+     "prop": "w.builderRegOn = some 19751229",
+     "note": "의정부시가 그 지상에 연쇄상가주택을 신축해 완공했다는 인정이 같은 문장 앞에 있다"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "1977.10.7 위 강대석명의의 소유권보존등기(이하 제2등기라고 한다)가 마쳐진 사실",
+     "prop": "w.transferorRegOn = some 19771007"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "말소되지 아니한 채 남아 있는 위 강대석명의의 제2등기에 터잡아",
+     "prop": "w.onTransferorReg = some true"
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "그 분양대금을 납부하여 오다가",
+     "prop": "w.transfereeFunded = some true",
+     "note": "s12 \"원심이 확정하고 있는 바와 같이\"에 이어지는 말이다. 원고가 연체된 상환금을 자기 영업 수입으로 완납했다(s10)"
+    },
+    {
+     "name": "f9",
+     "src": "s13",
+     "quote": "원고가 애초부터 이 사건 건물을 그 남편인 강대석 명의로 분양을 받고",
+     "prop": "w.trustedToTransferor = some true"
+    },
+    {
+     "name": "f10",
+     "src": "s13",
+     "quote": "그 분양자명의를 다시 원고앞으로 환원한 것",
+     "prop": "w.trustEnded = some true"
     }
    ],
-   "goal": "NoTransfer w",
+   "assessments": [],
+   "goal": "¬ Taxable44 w ∧ Void w ∧ TrustReturned w",
    "doctrines_used": [
-    "void_cause",
+    "double_registration",
+    "void_registration",
     "trust_return"
    ],
    "status": "proved",
-   "proof": "exact noTransfer_of_void w (Or.inl ha.a1)",
-   "model": "statute := .inheritanceTaxAct\ntransferee := .spouse\ntransferDate := 19841002\nconveyed := true\ntransferVoid := True\ntrustReturn := True",
-   "note": "증명은 이전등기 무효(a1) 경로를 썼다. 명의신탁 해지 환원(a2, f1) 경로 noTransfer_of_trustReturn w hf.f1 ha.a2 로도 같은 목표가 닫힌다. 두 판단 모두 원심의 판단을 대법원이 수긍한 것이고 원자 사실로 푸는 규칙은 없다.",
+   "proof": "have v : Void w := Or.inr (Or.inl ⟨_, _, hf.f5, hf.f6, by decide, hf.f7⟩)\nexact ⟨not_taxable44_of_noTransfer w (noTransfer_of_void w v), v, hf.f1, Or.inr ⟨hf.f8, hf.f9, hf.f10⟩⟩",
+   "model": "statute := .inheritanceTaxAct\ntransferee := .spouse\ntransferDate := 19841002\nconveyed := true\nbuilderRegOn := some 19751229\ntransferorRegOn := some 19771007\nonTransferorReg := some true\ntransfereeFunded := some true\ntrustedToTransferor := some true\ntrustEnded := some true",
+   "note": "법원은 건물의 이전등기가 무효라서 건물의 양도가 없고, 분양 권리의 명의 변경도 신탁한 명의를 되돌린 것이라 권리의 양도도 아니라고 했다. 둘을 모두 인정사실에서 끌어냈다. 이전등기의 무효는 두 보존등기의 선후로, 되돌린 것은 원고가 남편 이름으로 분양받아 대금을 낸 사실로 정한다. 판결(s14)은 중복 보존등기 가운데 어느 것이 실체관계에 맞는지를 가려 제2등기를 무효라고 했고, 규칙은 뒤의 전원합의체(87다카2961)가 세운 선후 기준을 쓴다. 근거가 다르고 결론은 같다.",
    "same_case_doctrine": [
+    "double_registration",
     "trust_return",
-    "void_cause"
-   ]
+    "void_registration"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -108,7 +108,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security",
+    "basis_security"
    ],
    "model": "form := some .securityTitle",
    "conclusion": {
@@ -116,9 +117,14 @@
     "quote": "원심의 이러한 판단은 정당"
    },
    "status": "proved",
-   "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "goal": "¬ Transfer w ∧ BasisFromFirst w",
+   "proof": "have h0 : ¬ Onerous w := by simp [Onerous, hf.f1]\nexact ⟨fun h => h0 h.1.2, Or.inr (Or.inr hf.f1), h0⟩",
+   "same_case_doctrine": [
+    "basis_security"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

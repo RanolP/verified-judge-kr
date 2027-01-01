@@ -61,6 +61,8 @@ inductive Plaintiff
   | motherWife
   /-- 부(夫)가 뒤에 재혼한 처(자의 생모가 아니다). -/
   | laterWife
+  /-- 중혼인 혼인보다 먼저 혼인한 배우자(전혼의 배우자). 중혼 취소의 소에만 쓴다. -/
+  | priorSpouse
   /-- 부 또는 처의 직계존속·직계비속. -/
   | lineal
   /-- 그 친자관계의 자. -/
@@ -209,8 +211,8 @@ structure World where
   pregnantInMarriage : Option Bool
   /-- 혼인 중 자를 출생했는지(개정 전 제820조). 그 출생일은 `childBorn`에 적는다. -/
   bornInMarriage : Option Bool
-  /-- 다투는 혼인을 신고할 때 당사자 한쪽의 전혼이 해소되지 않았거나, 전혼을 해소한 이혼이 뒤에 취소되어
-  전혼이 이어진 것으로 되었다. -/
+  /-- 다투는 혼인을 신고할 때 당사자 한쪽의 전혼이 해소되지 않았다. 전혼을 해소한 이혼이 뒤에 취소되거나 무효로 확정된 경우는
+  `priorDivorceUndone`에 적는다. -/
   priorMarriageSubsisting : Option Bool
   -- 평가적 원시 술어
   /-- [평가] 제3자가 친생자관계의 존부에 관하여 이해관계를 가진다. -/
@@ -228,6 +230,13 @@ structure World where
   childMinor : Option Bool := none
   /-- 그 신고에 앞서 입양에 대한 가정법원의 허가를 받았는지. -/
   courtPermit : Option Bool := none
+  -- 2027-01 강도 점검에서 더한 필드
+  /-- 전혼을 해소한 이혼(재판·협의)이 뒤에 취소되거나 무효로 확정되었다. 그래서 전혼이 이어진 것으로 되는지는 규칙(`GroundMet`)이 말한다. -/
+  priorDivorceUndone : Option Bool := none
+  /-- 중혼을 한 당사자(두 혼인을 모두 한 사람)가 사망한 날. -/
+  bigamistDied : Option Date := none
+  /-- 자가 자기의 친생자로 추정받지 않는다는 전제에서 부(夫)가 그 친자관계를 다투어 소를 냈다. 어느 소로 볼지는 말하지 않는다. -/
+  premiseUnpresumed : Option Bool := none
 
 /-! ## 기간 계산: 민법 제157조·제159조·제160조·제161조
 
@@ -283,7 +292,7 @@ inductive Clock
   | patriot
   /-- 제822조: 6월. -/
   | grave
-  /-- 제823조(제897조가 준용): 3월. -/
+  /-- 제823조(제897조가 준용): 사기를 안 날부터 3월. -/
   | fraud
   /-- 제894조: 안 날부터 6월, 있은 날부터 1년. -/
   | adoptConsent
@@ -373,7 +382,7 @@ def StartNotBefore (w : World) (d : Date) : Prop :=
 안 날(또는 그 전에 살아 있던 것이 인정된 날)부터 20년 뒤로 본다(그때 살아 있던 사람은 그 안에 성년이 된다). 말하지 않은 미성년 사정을 원고에게 불리하게
 단정하지 않으려는 것이다. 성년이 된 뒤에도 의사능력이 없던 사람은 다루지 않는다.
 제847조에서는 출생 전에 사유를 알았어도 출생일부터 센다(출생 전에는 소를 낼 수 없다. 해석).
-[법리] `안 날`은 사망이라는 객관적 사실을 안 날이고, 친생자관계가 있음을 알았는지는 묻지 않는다(2014므4871). -/
+[법리 death_known] 제864조·제865조 제2항의 "그 사망을 안 날"은 사망이라는 객관적 사실을 안 날이고, 친생자관계가 있음을 알았는지는 묻지 않는다(2014므4871). -/
 def StartNotAfter (w : World) (c : Clock) (d : Date) : Prop :=
   ∃ u, w.knownBy = some u ∧
     (if c = .death ∨ c = .objection ∨ c = .patriot then
@@ -400,9 +409,9 @@ def OldDenialUntimely (w : World) : Prop :=
 /-- 기간 제한이 없는 소다.
 * 인지청구는 부 또는 모가 살아 있으면 기간이 없다(제863조).
 * 친생자관계존부확인도 살아 있는 당사자를 상대로 하면 기간이 없다(제865조 제1항).
-  [법리] 제3자가 낸 소에서 한쪽이 사망했어도 생존자를 상대로 하므로 같다(87므7, 2003므2503).
+  [법리 both_dead] 제3자가 낸 소에서 한쪽이 사망했어도 생존자를 상대로 하므로 같다(81므77, 87므7, 2003므2503).
   추정이 미쳐 이 소로 다툴 수 없는지는 `WrongAction`이 따로 말한다.
-* [법리] 중혼에는 취소권의 소멸을 정한 조문이 없다(92므907). 권리남용은 다루지 않는다. -/
+* [법리 bigamy_no_period] 중혼에는 취소권의 소멸을 정한 조문이 없다(92므907). 권리남용은 다루지 않는다. -/
 def NoPeriod (w : World) : Prop :=
   ((w.suit = some .recognition ∨ w.suit = some .nonParentage ∨ w.suit = some .parentage) ∧
     w.defendant = some .livingParty) ∨
@@ -448,13 +457,13 @@ def ConceivedInMarriage (w : World) : Prop :=
 def DonorConsented (w : World) : Prop :=
   w.conception = some .donorInMarriage → w.donorConsent = some true
 
-/-- [법리] 동거의 결여로 처가 부의 자를 포태할 수 없음이 외관상 명백하다: 장기간 해외 체류, 사실상 이혼에 따른 별거,
+/-- [법리 presumption_scope] 동거의 결여로 처가 부의 자를 포태할 수 없음이 외관상 명백하다: 장기간 해외 체류, 사실상 이혼에 따른 별거,
 왕래 없는 별거(82므59 전원합의체, 88므85, 2016므2510 전원합의체, 2021므13293).
 가끔이라도 만난 별거는 들지 않는다(90므637). 혈연이 없다는 것만으로는 들지 않는다(2016므2510, 2021므13293). -/
 def Apart (w : World) : Prop :=
   w.living = some .abroad ∨ w.living = some .deFactoDivorced ∨ w.living = some .apartNoContact
 
-/-- 동거의 결여가 없다. [법리] 그런 사정의 주장·증명이 없으면 추정이 미친다(96므1663, 2000므292). -/
+/-- 동거의 결여가 없다. [법리 burden_apart] 그런 사정의 주장·증명이 없으면 추정이 미친다(96므1663, 2000므292). -/
 def NotApart (w : World) : Prop :=
   w.living = some .together ∨ w.living = some .apartMeeting ∨ w.living = some .noneShown
 
@@ -476,14 +485,16 @@ def NotLifted (w : World) : Prop :=
   w.permit = some none ∨ w.registeredAsMarital = some true ∨
   ∃ e b, w.marriageEnded = some e ∧ w.childBorn = some b ∧ (dayNum b ≤ dayNum e ∨ dayNum e + 300 < dayNum b)
 
-/-- 친생추정이 미치지 않는다. -/
+/-- 친생추정이 미치지 않는다. 처가 낳지 않은 자(`notByWife`)는 "처가 혼인 중에 포태한 자"(제844조 제1항)가 아니어서 추정의 요건이 처음부터
+없다. [법리 not_by_wife] 99므1817은 생부모가 호적상 부모와 다름이 객관적으로 명백한 경우라고 말했다. [법리 final_judgment_breaks] 추정을
+깨뜨린 재판이 확정되었으면 추정의 효력이 사라진다(91므566). -/
 def PresumptionOff (w : World) : Prop :=
   w.conception = some .notByWife ∨ w.conception = some .outOfWedlock ∨ Apart w ∨
   w.broken = some true ∨ LiftedByPermit w
 
 /-! ## 소송요건 -/
 
-/-- [법리] 친생추정이 미치고 이를 깨뜨린 것이 없는데 친생자관계부존재확인이나 다른 사람을 상대로 한 인지청구를 했다.
+/-- [법리 denial_only, recognition_barred] 친생추정이 미치고 이를 깨뜨린 것이 없는데 친생자관계부존재확인이나 다른 사람을 상대로 한 인지청구를 했다.
 이런 소는 부적법하다(부존재확인: 84므84, 84므109, 96므1663, 2000므292. 인지청구: 91므566, 99므1817).
 추정을 깨뜨린 재판이 없다는 것과 허가로 풀리지 않았다는 것은 모두 적힌 사실에서 나와야 한다. -/
 def WrongAction (w : World) : Prop :=
@@ -498,19 +509,19 @@ def OpenAction (w : World) : Prop :=
 def RecognitionOnly (w : World) : Prop :=
   w.suit = some .parentage ∧ w.outOfWedlockFather = true ∧ w.recognized = some false
 
-/-- [법리] 재판으로 된 인지는 인지에 대한 이의의 소로 다툴 수 없다(80므109). -/
+/-- [법리 judgment_recognition] 재판으로 된 인지는 인지에 대한 이의의 소로 다툴 수 없다(80므109). -/
 def JudgmentRecognition (w : World) : Prop :=
   w.suit = some .recogObjection ∧ w.recognizedByJudgment = some true
 
 /-- 친생부인의 소를 낼 수 없는 사람이 냈다(제846조·제847조).
 * 2005. 3. 31. 전에는 부만 낼 수 있었다.
-* [법리] 그 뒤의 `처`는 자의 생모에 한하고 재혼한 처는 들지 않는다(2013므4591). -/
+* [법리 mother_only] 그 뒤의 `처`는 자의 생모에 한하고 재혼한 처는 들지 않는다(2013므4591). -/
 def NoStanding (w : World) : Prop :=
   w.suit = some .denial ∧
   (w.plaintiff = some .laterWife ∨ w.plaintiff = some .child ∨ w.plaintiff = some .third ∨
     (w.plaintiff = some .motherWife ∧ ∃ f, w.filedBy = some f ∧ f < 20050331))
 
-/-- [법리] 제3자가 친생자관계존부확인을 구할 때의 피고를 잘못 정했다. 친자 가운데 산 사람이 있으면 그 사람,
+/-- [법리 both_dead] 제3자가 친생자관계존부확인을 구할 때의 피고를 잘못 정했다. 친자 가운데 산 사람이 있으면 그 사람,
 모두 사망했으면 검사가 피고다(87므7, 2003므2503). -/
 def WrongDefendant (w : World) : Prop :=
   (w.suit = some .nonParentage ∨ w.suit = some .parentage) ∧ w.plaintiff = some .third ∧
@@ -526,7 +537,7 @@ def NoInterest (w : World) : Prop :=
 
 /-! ## 2027-01에 더한 결론 -/
 
-/-- [법리] 제3자의 정자로 하는 인공수정에 동의한 남편이 나중에 이를 번복하고 친생부인의 소를 제기하는 것은 허용되지 않는다
+/-- [법리 consent_bars_denial] 제3자의 정자로 하는 인공수정에 동의한 남편이 나중에 이를 번복하고 친생부인의 소를 제기하는 것은 허용되지 않는다
 (2016므2510 전원합의체). 동의가 있었는지는 법원이 인정한 사실이어야 하고, 동의가 밝혀지지 않은 경우와 친자관계를 공시·용인한
 경우는 옮기지 않았다. -/
 def ConsentBarsDenial (w : World) : Prop :=
@@ -540,7 +551,7 @@ def OldAdoptionCancelLapsed (w : World) : Prop :=
   w.adoptConsentLacking = some true ∧
   ∃ a f, w.adoptedOn = some a ∧ a < 19600101 ∧ w.filedFrom = some f ∧ dayNum (limit 19600101 12) ≤ dayNum f
 
-/-- [법리] 사실혼 당사자 한쪽이 사망했으면 제865조·제863조를 유추적용해 생존 당사자는 검사를 상대로 과거의 사실혼관계 존부확인을
+/-- [법리 prosecutor_defendant] 사실혼 당사자 한쪽이 사망했으면 제865조·제863조를 유추적용해 생존 당사자는 검사를 상대로 과거의 사실혼관계 존부확인을
 구할 수 있다(94므1447, 81므76). 검사에게 피고적격이 있다는 것만 말한다. 확인의 이익과 기간은 말하지 않는다. -/
 def ProsecutorProper (w : World) : Prop :=
   w.suit = some .deFactoMarriage ∧ w.defendant = some .prosecutor ∧ ∃ d, w.eventOn = some d
@@ -553,24 +564,37 @@ def AdoptiveClockOff (w : World) : Prop :=
   w.suit = some .recogVoid ∧ w.childMinor = some true ∧ w.courtPermit = some false ∧
   ∃ d, w.recogReportedOn = some d ∧ 20130701 ≤ d
 
-/-- [법리] 처가 낳지 않은 자를 처의 자로 신고한 호적을 두고 친자관계의 부존재확인을 구하는 소는 친생부인(적출자부인)의 소와
+/-- [법리 denial_period_scope] 처가 낳지 않은 자를 처의 자로 신고한 호적을 두고 친자관계의 부존재확인을 구하는 소는 친생부인(적출자부인)의 소와
 성질이 달라 그 제소기간의 제한을 받지 않는다(4291민상359. 의용민법 제825조 아래의 판결이다. 4293민공561은 처가 별거 중에
 포태한 자에 관해 민법 제847조의 기간이 걸리지 않는다고 했을 뿐이어서 이 규칙의 근거로 세지 않는다). 사망을 안 날부터 세는 기간은 말하지 않는다. -/
 def DenialPeriodOff (w : World) : Prop :=
   w.suit = some .nonParentage ∧ w.conception = some .notByWife
 
+/-- 부(夫)가 낸 소가 친생부인의 소(제846조)가 아니라 제865조의 친생자관계부존재확인의 소이고, 제847조의 제소기간이 걸리지 않는다.
+제846조는 제844조의 추정을 받는 자에 대해서만 친생부인의 소를 두고, 제847조 제1항의 기간은 그 소에만 있다. [법리 presumption_scope]
+동거의 결여로 추정이 미치지 않으면 친자관계부존재확인의 소를 낼 수 있다(82므59, 88므85). 소의 상대방이 살아 있을 때만 세운다.
+추정받지 않는다는 전제에서 낸 소일 것도 요구한다. -/
+def DenialRulesOff (w : World) : Prop :=
+  w.plaintiff = some .husband ∧ w.defendant = some .livingParty ∧ w.premiseUnpresumed = some true ∧ PresumptionOff w
+
 /-! ## 혼인·입양의 취소 -/
 
-/-- 취소사유가 있다. 중혼은 전혼이 이어지고 있다는 사실에서 끌어내고([법리] 이혼심판이 재심으로 취소된 경우도 같다.
-85므35, 86므125), 나머지는 판단을 받는다. -/
+/-- 취소사유가 있다. 중혼(제810조)은 전혼이 이어지고 있다는 사실에서 끌어낸다. [법리 bigamy_revived] 전혼을 해소한 이혼이 뒤에 취소되거나
+무효로 확정되었으면([법리 bigamy_revived_consensual]은 협의이혼) 처음부터 이혼하지 않은 것이 되어 그 사이의 새 혼인은 중혼이다(84므9, 85므35, 86므125, 94므932). 나머지 사유는 판단을 받는다. -/
 def GroundMet (w : World) : Prop :=
-  (w.ground = some .bigamy ∧ w.priorMarriageSubsisting = some true) ∨ w.groundMet
+  (w.ground = some .bigamy ∧ (w.priorMarriageSubsisting = some true ∨ w.priorDivorceUndone = some true)) ∨ w.groundMet
 
 /-- 취소사유가 있고 취소권이 기간 경과로 소멸하지 않았다. 권리남용과 취소청구권자는 말하지 않는다.
 동의·허가 위반 입양은 제889조·제891조·제893조의 소멸 사유를 옮기지 않아 뺐다. -/
 def Cancellable (w : World) : Prop :=
   (w.suit = some .marriageCancel ∨ (w.suit = some .adoptionCancel ∧
     (w.ground = some .adoptGrave ∨ w.ground = some .adoptFraud ∨ w.ground = some .adoptDuress))) ∧ GroundMet w ∧ Timely w
+
+/-- 중혼을 한 사람이 사망한 뒤에도 전혼의 배우자가 살아 있는 상대방을 상대로 중혼의 취소를 구할 수 있다. [법리 bigamist_dead] 중혼으로 생긴
+신분관계는 그 사망으로 소멸하지 않는다(91므535, 86므9). 권리남용은 말하지 않는다. -/
+def CancellableAfterDeath (w : World) : Prop :=
+  Cancellable w ∧ w.suit = some .marriageCancel ∧ w.ground = some .bigamy ∧ w.plaintiff = some .priorSpouse ∧
+    w.defendant = some .livingParty ∧ ∃ d, w.bigamistDied = some d
 
 /-- 근친혼의 취소권이 소멸했다(제820조). 2005. 3. 31. 전에는 혼인 중 자를 출생한 때, 그 뒤에는 혼인 중 포태한 때다.
 옛 조문은 출생일이 2005. 3. 31. 전일 때만 적용한다. 그때 이미 소멸한 취소권은 개정으로 되살아나지 않는다(부칙 제2조).
@@ -796,6 +820,18 @@ example : ¬ AdoptiveClockOff { World.base with
 example : ¬ AdoptiveClockOff { World.base with
     suit := some .recogVoid, childMinor := some true, courtPermit := some true, recogReportedOn := some 20141224 } := by
   simp [AdoptiveClockOff]
+/-- 추정이 미치는 자이면 추정받지 않는다는 전제로 소를 냈어도 제847조의 기간을 면하지 못한다. -/
+example : ¬ DenialRulesOff { World.base with
+    plaintiff := some .husband, defendant := some .livingParty, premiseUnpresumed := some true, conception := some .inMarriage,
+    living := some .apartMeeting } := by
+  simp [DenialRulesOff, PresumptionOff, Apart, LiftedByPermit, World.base]
+/-- 전혼이 유효하게 해소되었으면(이혼이 취소되지 않았으면) 중혼이 아니다. 중혼을 한 사람의 사망이 적히지 않으면 사망 뒤의 결론도 서지 않는다. -/
+example : ¬ GroundMet { World.base with ground := some .bigamy, priorDivorceUndone := some false } := by
+  simp [GroundMet, World.base]
+example : ¬ CancellableAfterDeath { World.base with
+    suit := some .marriageCancel, ground := some .bigamy, priorMarriageSubsisting := some true, plaintiff := some .priorSpouse,
+    defendant := some .livingParty } := by
+  simp [CancellableAfterDeath, World.base]
 /-- 상대방이 살아 있으면(사망이 적히지 않으면) 검사가 피고가 되지 않는다. 처가 낳은 자면 기간의 면제가 서지 않는다. -/
 example : ¬ ProsecutorProper { World.base with suit := some .deFactoMarriage, defendant := some .prosecutor } := by
   simp [ProsecutorProper, World.base]

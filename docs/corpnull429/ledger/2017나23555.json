@@ -653,13 +653,27 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "transfer_by_intent"
+   ],
    "status": "proved",
    "model": "baseOn := some 20130322\ncertIssued := some false\ntransferOn := some 20160819",
    "goal": "TransferOk w",
    "proof": "exact Or.inl ⟨hf.f2, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f1, hf.f3, by decide⟩)⟩",
    "note": "원고들이 참가인에게 한 첫 양도의 효력이다. 양도일은 계약일로 적었고(계약서 제4조가 계약 일자로 양도한다고 정함, s30), 실제로 양도해 주었다는 2016. 8. 22.경(s31)으로 보아도 결론이 같다. 상급심 판결은 저장소에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상법",
+      "article": "제335조 제3항",
+      "quote": "그러나 회사성립후 또는 신주의 납입기일후 6월이 경과한 때에는 그러하지 아니하다",
+      "file": "kr/상법/법률.md",
+      "promulgation": "13523"
+     }
+    ]
+   }
   },
   {
    "id": "2017나23555-2",
@@ -698,9 +712,10 @@
     },
     {
      "name": "f5",
-     "src": "s32",
-     "quote": "이 사건 계약에서 정한 2016. 9. 22.까지 원고들에게 위 200,000,000원을 지급하지 않았다",
-     "prop": "w.priceDueOn = some 20160922"
+     "src": "s30",
+     "quote": "참가인은 주식매도대금 중 2억 원은 2016. 9. 22. 지급하고",
+     "prop": "w.priceDueOn = some 20160922",
+     "note": "계약서 제3조의 글자다. 가처분 결정의 취소가 조건이라는 참가인의 주장은 잔금에 관한 것이라고 법원이 배척했다(s75, s76)."
     },
     {
      "name": "f6",
@@ -738,14 +753,18 @@
     "transfer_by_intent",
     "rescission",
     "rescission_returns",
-    "rescission_third_party"
+    "rescission_third_party",
+    "dated_certificate"
    ],
    "status": "proved",
    "model": "certIssued := some false\nbaseOn := some 20130322\ntransferOn := some 20160819\ntransferMade := some true\npriceDueOn := some 20160922\ndemandOn := some 20161011\ncureDays := some 7\nrescindedOn := some 20180409\npriceUnpaid := some true\nresalePerfected := some false",
    "note": "최고일은 \"2016. 10. 11.경\"인데 해제까지 1년 반이 지나 며칠의 차이는 결론에 영향이 없다. 최고는 원고 1의 이름으로 보냈고 법원은 원고들의 시정요구로 보았다(s83). 법원은 계약 제7조의 약정해제로 보았고(s82~s84), 이 증명은 같은 사실에 민법 제544조의 법정해제를 쓴다. 그래서 문자로 보낸 사진이 \"서면\" 요구인지에 관한 판단(s83)은 전제로 받지 않았다. 재양도가 통정허위표시로 무효라는 판단(s92, s109)도 쓰지 않았고, 대항요건이 없다는 예비적 이유(s105~s107)로 증명했다. 결론 키의 우리말은 양수인이 주주라는 것이지만 이 쟁점에서는 양도인이다.",
    "same_case_doctrine": [],
    "goal": "ReturnsToTransferor w",
-   "proof": "refine ⟨hf.f1, ⟨hf.f4, Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩)⟩⟩, ?_, Or.inr hf.f10⟩\nexact ⟨_, _, _, _, hf.f5, hf.f6, hf.f7, hf.f8, by decide, by decide, hf.f9⟩"
+   "proof": "refine ⟨hf.f1, ⟨hf.f4, Or.inl ⟨hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inl (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩)⟩⟩, ?_, Or.inr hf.f10⟩\nexact ⟨_, _, _, _, hf.f5, hf.f6, hf.f7, hf.f8, by decide, by decide, hf.f9⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

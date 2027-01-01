@@ -70,7 +70,10 @@ structure World where
   /-- 계약금이 위약금·배상금으로 대체되는 경우다(시행령 제50조①1의2호). -/
   depositForfeited : Bool
   claimDate : Option Date
+  /-- 채권에 관한 소송의 판결이 확정된 날. -/
   litigationFinal : Option Date
+  /-- 채권에 관한 소송에서 민사조정이 성립한 날. -/
+  settledOn : Option Date
   -- 2027-01 규칙 추가(사실 필드)
   /-- 받은 이자가, 앞선 과세기간의 총수입금액 계산에서 시행령 제51조⑦에 따라 회수금을 원금에 먼저 충당하여 빼 두었던 이자다
   (그렇게 계산되었다는 사실이다. 채권이 회수불능이라는 평가는 말하지 않는다). -/
@@ -113,6 +116,7 @@ def World.base : World where
   depositForfeited := false
   claimDate := none
   litigationFinal := none
+  settledOn := none
   interestSetAside := false
   byProvisionalExec := false
   principal := none
@@ -128,9 +132,10 @@ def InYear (w : World) (d : Date) : Prop := w.year = some (Date.year d)
 
 def OutYear (w : World) (d : Date) : Prop := ∃ y, w.year = some y ∧ Date.year d ≠ y
 
-/-- [법리 disputedClaim] 채권의 존부·범위를 둘러싼 명백히 부당하지 않은 분쟁이 소송으로 가서 판결이 확정되었다.
+/-- [법리 disputedClaim] 채권의 존부·범위를 둘러싼 명백히 부당하지 않은 분쟁이 소송으로 가서 판결이 확정되었다(조정이 성립했다).
 이때 그 전의 날에는 권리가 확정되었다고 할 수 없다(96누2200, 91누8180, 87누407). -/
-def Disputed (w : World) : Prop := (∃ d, w.litigationFinal = some d) ∧ w.disputeReasonable
+def Disputed (w : World) : Prop := 
+  ((∃ d, w.litigationFinal = some d) ∨ ∃ d, w.settledOn = some d) ∧ w.disputeReasonable
 
 /-- 조문·법리가 정하는 수입시기. 분쟁 채권 법리(`Disputed`)가 조문상 날짜를 배제하는 것은 판례로 확인한
 인적용역과 그 밖의 채권 갈래에만 두었다(`rules_notes.md`). -/
@@ -167,7 +172,7 @@ inductive Ref (w : World) : Date → Prop
   | interestNoDue (d) (hi : w.item = .loanInterest) (hq : w.dueDate = none) (h : w.received = some d) : Ref w d
   /-- 시행령 제45조 9의2호 단서의 뒷부분: 제51조⑦에 따라 총수입금액에서 뺐던 이자를 지급받는 경우에는 그 지급일.
   [법리 provisionalDividend] 가집행선고부 판결에 따라 배당받은 것도 그날 지급받은 것이다. 뒤에 판결이 취소되어 반환할 수 있어도
-  같다(2008두20871의 원심 a56이 말한 법리를 대법원이 s13에서 받아들였다). 제51조⑦은 1999년 과세기간부터 있다. 다투어지지 않는 보통의 변제는 여기에 옮기지 않았다. -/
+  같다(2008두20871의 원심 a56이 말한 법리를 대법원이 s13에서 받아들였다. 지연손해금에 관하여 2015다35270). 제51조⑦은 1999년 과세기간부터 있다. 다투어지지 않는 보통의 변제는 여기에 옮기지 않았다. -/
   | provisionalDividend (d) (hi : w.item = .loanInterest) (hs : w.interestSetAside = true)
       (hx : w.byProvisionalExec = true) (h : w.received = some d) (hv : 19990101 ≤ d) : Ref w d
   /-- 시행령 제48조 10호: 어음 만기일. -/
@@ -198,8 +203,12 @@ inductive Ref (w : World) : Date → Prop
       (hv : 20120101 ≤ d) : Ref w d
   /-- 법 제39조① 권리확정주의, [법리 exercisable]. -/
   | claim (d) (hi : w.item = .claim) (h : w.claimDate = some d) (hb : ¬ w.legalBar) (hn : ¬ Disputed w) : Ref w d
-  /-- [법리 disputedClaim] 상당한 분쟁이 있는 채권은 판결이 확정된 때. -/
+  /-- [법리 disputedClaim] 소득의 지급자와 수급자 사이에 채권의 존부·범위에 관한 분쟁이 소송으로 갔고 그 분쟁이 명백히 부당하다고 할 수 없으면,
+  판결이 확정된 때(96누2200, 96누19154, 87누407). -/
   | disputed (d) (h : w.litigationFinal = some d) (hr : w.disputeReasonable) : Ref w d
+  /-- 그 소송이 민사조정으로 끝났으면 조정이 성립한 때. 조정은 재판상의 화해와 효력이 같고(민사조정법 제29조), 화해조서는 확정판결과 효력이
+  같으므로(민사소송법 제220조) 판결이 확정된 때로 본다([법리 disputedClaim], 2017두56575 s24가 그렇게 적용했다). -/
+  | disputeSettled (d) (h : w.settledOn = some d) (hr : w.disputeReasonable) : Ref w d
 
   /-- 임대료상당액은 판결·화해가 있은 날(`litigationFinal`). 구 시행령 제47조 제3호(2009년까지), 시행령 제48조
   제10호의4 다목(2010년부터). 영 제14860호 판에서 확인했고 부칙 제2조에 따라 1996년 과세기간부터 둔다. -/

@@ -124,7 +124,11 @@
    "model": "acqDate := some 19880902\ntransferDate := some 19880925\ndecreeBefore := some 12767",
    "same_case_doctrine": [],
    "goal": "ClaimableUntilTrial w",
-   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f5, hf.f4]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f2]\nexact ⟨hB, hL, .directiveOneYear hB hL ⟨_, hf.f2, by decide⟩ hf.f3 ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩⟩"
+   "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩\nhave hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f5, hf.f4]⟩\nhave hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f2]\nexact ⟨hB, hL, .directiveOneYear hB hL ⟨_, hf.f2, by decide⟩ hf.f3 ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 신고가 없어도 변론종결 때까지 자료를 내서 실지거래가액의 적용을 구할 수 있는 거래라는 것이고, 실지거래가액이 확인되는지는 판단하지 않은 원심을 파기해 환송했다."
+   }
   }
  ]
 }

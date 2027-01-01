@@ -21,35 +21,31 @@ namespace I1
 
 법원의 결론: 사전통지와 의견제출 기회 부여를 어기지 않았다
 [s41] 원문: "이 사건 고시에 절차적 하자가 없다고 본 원심판단은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: benefit_notice, general_notice
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s31] 원문: "이 사건과 같이 ‘고시’의 방법으로 불특정 다수인을 상대로 의무를 부과하거나 권익을 제한하는 처분" -/
-  f1 : w.act = .generalNotice
+  /-- [s15] 원문: "보건복지부고시 제2020-183호로 「요양급여의 적용기준 및 방법에 관한 세부사항」(이하 ‘요양급여적용기준’이라 한다)을 개정함으로써" -/
+  f1 : w.act = .benefitStandardNotice
   /-- [s15] 원문: "피고는 2020. 8. 26. 보건복지부고시 제2020-183호로" -/
   f2 : w.dispDate = 20200826
-  /-- [s33] 원문: "이 사건 고시에 따라 권익을 제한받는 자들은 이러한 과정을 통해 충분히 자신의 의견을 개진할 기회를 보장받았으므로" -/
-  f3 : w.opinionChance = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w := by
   have h : ¬ Adverse w := by simp [Adverse, hf.f1]
-  have byNotice : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w :=
-    ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩
-  have byChance : ¬ OpinionUnlawful w := not_opinion_of_given w hf.f3
-  exact ⟨byNotice.1, byChance⟩
+  exact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    act := .generalNotice
-    dispDate := 20200826
-    opinionChance := true }
+    act := .benefitStandardNotice
+    dispDate := 20200826 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

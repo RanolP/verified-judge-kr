@@ -356,7 +356,10 @@
    "model": "noEvidence := true\ntaxpayerNoProof := true",
    "same_case_doctrine": [
     "absent_cost"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

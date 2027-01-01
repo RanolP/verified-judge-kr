@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2005두5369-1 — 보정용
 
 법원의 결론: 과세대상 자산의 양도로 과세한 것이 적법하다
-[s9] 원문: "‘부동산을 취득할 수 있는 권리’의 양도에 해당하고"
+[s9] 원문: "실지거래가액에 의하여 양도차익을 산정하여야 한다고 판단한 것은 정당하고"
 
 이 판결이 스스로 세운 법리로 증명함: reconstruction_right
 -/
@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "구 주택건설촉진법에 의한 주택건설사업계획승인이 있은 이상" -/
   f4 : w.planApproved = true
 
-theorem holding (w : World) (hf : Findings w) : RightItem w := by
-  exact ⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩
+theorem holding (w : World) (hf : Findings w) : RightAtActualPrice w := by
+  exact ⟨⟨Or.inr ⟨6781, hf.f1, by omega⟩, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩, Or.inr ⟨6781, hf.f1, by omega⟩, 6781, hf.f1, by omega⟩
 
 #assert_no_extra_axioms holding
 

@@ -114,7 +114,19 @@
    "proof": "exact hf.f1",
    "doctrines_used": [],
    "note": "조문(양도는 유상 이전)만으로 증명. 판결은 실질과세를 근거로 들었다. 유상 여부는 원심 인정 사실이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제4조 제3항",
+      "quote": "그 자산의 소득권이 유상으로 사실상 이전되는 것을 말한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "2796"
+     }
+    ]
+   }
   }
  ]
 }

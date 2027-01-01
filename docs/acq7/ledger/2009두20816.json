@@ -187,21 +187,34 @@
     },
     {
      "name": "f2",
-     "src": "s20",
-     "quote": "지방세법 제106조 제2항에 따라 취득세가 부과되지 아니한 사실",
-     "prop": "w.corpPropertyDonation"
+     "src": "s19",
+     "quote": "30년 후에 국가에 기부채납하는 조건으로 군포시와 양산시에 각각 복합물류터미널 건물 및 구축물(이하 ‘이 사건 각 부동산’이라 한다)을 신축함으로써",
+     "prop": "w.corpPropertyDonation",
+     "note": "이어지는 s20이 \"지방세법 제106조 제2항에 따라 취득세가 부과되지 아니한 사실\"이라고 한다"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "이 사건 각 부동산 기부채납의 효력을 부인할 수 없는 이상",
+     "prop": "w.donationBinding",
+     "note": "법리(s17)가 단 조건에 관한 원심의 판단이고 대법원이 정당하다고 했다(s21). 상고심에서 다툰 것은 간주취득도 비과세인지의 법리다",
+     "disputed": false
+    }
+   ],
    "goal": "¬ Liable w",
    "doctrines_used": [
     "donation_deemed"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
-   "model": "subject := .shares\ncorpPropertyDonation := True",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nobtain ⟨-, -, -, -, -, -, -, -, -, hd⟩ := h\nexact hd ⟨hf.f2, ha.a1⟩",
+   "model": "subject := .shares\ncorpPropertyDonation := True\ndonationBinding := True",
    "same_case_doctrine": [
     "donation_deemed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

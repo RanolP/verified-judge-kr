@@ -129,14 +129,19 @@
    "assessments": [],
    "status": "proved",
    "goal": "GiftClaimSurvivesRescission w",
-   "proof": "exact ⟨19831231, 19840115, hf.f1, hf.f2, by decide⟩",
+   "proof": "exact ⟨19831231, 19840115, hf.f1, hf.f2, by decide, by decide⟩",
    "doctrines_used": [
     "rescission_no_effect"
    ],
    "model": "acquiredOn := some 19831231\nrescindedOn := some 19840115",
    "same_case_doctrine": [
     "rescission_no_effect"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s10-s11)은 증여세 조세채권이 발생한 뒤의 합의해제가 그 채권에 영향을 주지 않는다는 것뿐이다(파기환송)."
+   },
+   "note": "뒤의 판결들(87누561, 90누8220, 91누12776, 91누10404)은 부과처분 전에 해제하고 말소등기까지 마치면 증여가 처음부터 없었던 것으로 본다. 이 사건도 부과처분(환송 뒤 88누8715에 따르면 1986. 3. 17.) 전에 해제하고 말소했으므로 그 판결들의 법리로는 결론이 반대가 된다. 전원합의체로 바꾼 것은 아니어서 이 판결의 법리로 증명해 두되 약하다고 남긴다."
   }
  ]
 }

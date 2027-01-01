@@ -37,8 +37,8 @@ structure Findings (w : World) : Prop where
   f5 : w.asset = .realty
   /-- [s8] 원문: "피고는 이 토지에 대하여는 지방자치단체로부터 취득하였다하여 그 실지취득가액을 취득가액으로, 그 양도가액에 대하여는 건물과의 일괄 양도가액을 토지와 건물의 기준시가의 비율로 안분계산하여 토지에 해당하는 가액을 산출한 다음 이를 양도가액으로 하여 양도차익을 계산하고" -/
   f6 : w.assessed = .actual
-  /-- [s10] 원문: "피고가 위 부동산의 실지양도가액을 정함에 있어 토지와 건물을 일괄하여 매도한 양도대금을 위와 같은 기준으로 안분 계산한 것이 정당하다고 본 원심판단은 옳다고 할 것이며" -/
-  f7 : ∃ p, w.transferPrice = some p
+  /-- [s8] 원문: "1987.4.3. 이 토지와 건물을 일괄하여 대금 13억원에 타에 양도하였고" -/
+  f7 : w.lumpTotal = some 1300000000
   /-- [s8] 원문: "이에 대한 양도차익 예정신고를 하면서 토지, 건물 모두에 대하여 기준시가에 의하여 양도차익을 계산하였으나" -/
   f8 : w.prelim = .standard
   /-- [s9] 원문: "위 양도당시에 시행되던 구 소득세법시행령(1989.8.1. 대통령령 제12767호로 개정되기 전의 것, 이하 같다) 제170조 제4항" -/
@@ -53,7 +53,8 @@ theorem holding (w : World) (hf : Findings w) : Lawful w := by
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f11, hf.f9]⟩
   have hL : DecLacks w 12767 19890801 := by simp [DecLacks, Lacks, hf.f1]
   simp only [Lawful, hf.f6]
-  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inl ⟨by simp [hf.f3], 56694400, hf.f4⟩), fun _ => ⟨hf.f7, 56694400, hf.f4⟩⟩, ?_⟩⟩)
+  refine Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨.public hB hL (Or.inl ⟨by simp [hf.f3], 56694400, hf.f4⟩),
+    fun _ => Or.inr ⟨⟨_, hf.f7⟩, by simp [DecHas, Has, hf.f1], _, hf.f4⟩⟩, ?_⟩⟩)
   intro ⟨_, h, _⟩
   simp [DecHas, Has, hf.f1] at h
 
@@ -66,11 +67,11 @@ def model : World :=
     acqDate := some 19780418
     acquiredFrom := .localGov
     acqPrice := some 56694400
-    transferPrice := some 1
     prelim := .standard
     assessed := .actual
     decreeBefore := some 12767
-    lawBefore := some 4281 }
+    lawBefore := some 4281
+    lumpTotal := some 1300000000 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

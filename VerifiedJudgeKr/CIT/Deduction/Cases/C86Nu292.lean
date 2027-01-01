@@ -32,8 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 소외 회사들에게 판시와 같은 위 약정이자 상당액을 각 지급한 사실" -/
   f2 : w.paid = some true
 
-theorem holding (w : World) (hf : Findings w) : Deductible w := by
-  exact .deferredInterest hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : w.specialCircumstance ≠ some true → Deductible w := by
+  intro hs
+  exact .deferredInterest hf.f1 hf.f2 hs
 
 #assert_no_extra_axioms holding
 

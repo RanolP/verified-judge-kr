@@ -132,7 +132,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "base_day"
+    "base_day_decision"
    ],
    "court_conclusion": "individualTalks",
    "conclusion": {
@@ -145,8 +145,11 @@
    "model": "unions := some 2\nnoticeEndOn := some 20120122\nobjected := some true\ndecisionServedOn := some 20120207\nconsentOn := some 20120221",
    "note": "노동위원회 결정은 각하 결정이었다. 규칙은 결정의 종류를 가리지 않으며 대법원도 그 송달일을 기산일로 보았다.",
    "same_case_doctrine": [
-    "base_day"
-   ]
+    "base_day_decision"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

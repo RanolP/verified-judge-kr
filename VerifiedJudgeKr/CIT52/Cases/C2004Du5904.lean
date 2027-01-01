@@ -37,14 +37,14 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "필요한 자금을 사실상 무상으로 제공하기 위한 방편으로 어음에 대한 원고의 배서라는 형식을 빌린 것에 불과하여" -/
   a2 : w.form = .lending
   /-- [s12] 원문: "고려시스템산업에 대하여 필요한 자금을 사실상 무상으로 제공하기 위한 방편" -/
-  a3 : Below w
+  a3 : w.price = 0
   /-- [s12] 원문: "그 경제적 합리성을 인정하기 어렵다고 판단하였다" -/
   a4 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
   refine ⟨ha.a1, ?_, ha.a4⟩
   simp only [TypeMet, ha.a2]
-  exact ha.a3
+  exact Or.inr (Or.inl ha.a3)
 
 #assert_no_extra_axioms holding
 
@@ -54,14 +54,11 @@ def model : World :=
     lawBefore := some 5581
     decreeBefore := some 15970
     form := .lending
-    price := 0
     tiesFromTaxpayer := [.officerOrEmployee]
-    comparables := [{ amount := 1 }]
-    comparableFit := fun _ => True }
+    price := 0 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, rfl, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩, ?_⟩⟩
-  simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

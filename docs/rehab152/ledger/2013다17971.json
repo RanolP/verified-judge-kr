@@ -145,20 +145,54 @@
      "src": "s12",
      "quote": "어음금 200억 원의 채권에 대하여는 이의가 없었고",
      "prop": "w.objected = some false"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "어음금 200억 원",
+     "prop": "w.cause = some .note"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "원심판결 선고 후 소외 회사에 대한 회생절차가 개시됨에 따라 원고는 이 사건 소로 구하는 위 어음금 200억 원",
+     "prop": "w.causeBefore = some true",
+     "note": "개시 전에 이미 소로 구하여 원심판결까지 선고된 어음금이므로 어음채무는 개시 전에 생겼다."
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.causeOn = none",
+     "note": "어음을 발행한 날이 판결문에 없다."
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "어음금 200억 원",
+     "prop": "w.tax = false"
+    },
+    {
+     "name": "f8",
+     "src": "s12",
+     "quote": "위 어음금 200억 원과 이에 대한 지연손해금 채권을 회생채권으로 신고하였고",
+     "prop": "∃ d, w.filedOn = some d"
     }
    ],
    "assessments": [],
-   "model": "act := .drba\nsuitPending := some true\nobjected := some false",
+   "model": "act := .drba\nsuitPending := some true\nobjected := some false\ncause := some .note\ncauseBefore := some true\nfiledOn := some 20130601",
    "status": "proved",
-   "goal": "¬ RouteBase w",
-   "proof": "exact not_route_of_no_objection w hf.f3",
+   "goal": "RouteBad w",
+   "proof": "refine ⟨Or.inr (Or.inr (Or.inr hf.f8)), ?_, hf.f7, not_route_of_no_objection w hf.f3⟩\nsimp [Rehab118, CauseBefore, hf.f4, hf.f5, hf.f6]",
    "doctrines_used": [
     "settled_moot"
    ],
-   "note": "어음금 200억 원(원금) 부분에 관한 쟁점이다. 지연손해금 부분에는 이의가 있었고 상고가 기각되었다. 강한 목표 RouteBad가 안 되는 이유: 원인이 어음금(기업어음)이어서 Cause의 어느 종류에도 들지 않고, .other로 두면 주요한 발생 원인(mainCause)에 관한 법원의 판단 구절이 필요한데 없다.",
+   "note": "어음금 200억 원(원금) 부분에 관한 쟁점이다. 지연손해금 부분에는 이의가 있었고 상고가 기각되었다. 어음금을 Cause에 더해 신고된 회생채권이라는 것까지 증명했다.",
    "same_case_doctrine": [
     "settled_moot"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

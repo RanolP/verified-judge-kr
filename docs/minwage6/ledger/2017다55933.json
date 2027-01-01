@@ -187,9 +187,14 @@
    "status": "proved",
    "model": "deduction := some .quotaShortfall",
    "same_case_doctrine": [],
-   "goal": "CompareAfterDeduction w",
-   "proof": "exact hf.f1",
-   "note": "2017다242928의 법리로 증명했다. 운송수입금을 내지 않아 생긴 공제액의 예외(s21)는 옮기지 않아 약한 목표로 센다."
+   "goal": "¬ w.special → CompareAfterDeduction w",
+   "proof": "intro hs\nrefine ⟨hs, ?_⟩\nintro gross cut unpaid\nsimp [comparedPay, hf.f1]",
+   "note": "2017다242928의 법리로 증명했다. 운송수입금을 내지 않아 생긴 공제액은 반영한다는 단서(s21)까지 목표에 들어 있다. 그런 공제액이 있었는지는 법원도 정하지 않았다. (검토) 법리의 \"등의 특별한 사정이 없는 한\"이 규칙에서 빠져 있어 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 공제한 뒤의 급여로 견주고 운송수입금을 내지 않아 생긴 공제액만 달리 본다고 했고(s20·s21) 그 밖의 특별한 사정은 주장도 판단도 없다."
+   },
+   "consistent_proof": "exact ⟨rfl⟩"
   }
  ]
 }

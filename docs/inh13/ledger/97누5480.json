@@ -155,7 +155,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "old_law_quoted"
+    "old_law_2y100m"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -167,7 +167,7 @@
    "model": "lawBefore := some 5193\ndeath := some 19931008\nsource := .disposal\nactTiming := .on 19930303",
    "note": "부분 증명은 구법(2년·1억 원 판)이 적용되고 처분일 1993. 3. 3.이 상속개시일 1993. 10. 8. 전 2년 이내라는 것까지다.",
    "same_case_doctrine": [
-    "old_law_quoted"
+    "old_law_2y100m"
    ]
   },
   {
@@ -215,17 +215,20 @@
    "assessments": [],
    "doctrines_used": [
     "redeposit",
-    "old_law_quoted"
+    "old_law_2y100m"
    ],
    "status": "proved",
    "model": "lawBefore := some 5193\nsource := .withdrawal\nactTiming := .within 2\namt2y := some 2831294905\nredeposit2y := some 1753652500",
-   "note": "인출금 합계 2,831,294,905원을 그대로 처분가액으로 산입할 수 없고 입금액 1,753,652,500원을 빼야 한다는 것까지다. 순인출액 1,077,642,405원의 산입이 정당하다는 부분은 말하지 않는다. 피고가 합계를 산입했다는 것은 피고 상고의 구조에서 알 수 있을 뿐 직접 적혀 있지 않다.",
+   "note": "인출금 합계 2,831,294,905원을 그대로 처분가액으로 산입할 수 없고 입금액 1,753,652,500원을 빼야 한다는 것까지다. 순인출액 1,077,642,405원의 산입이 정당하다는 부분은 말하지 않는다. 피고가 합계를 산입했다는 것은 피고 상고의 구조에서 알 수 있을 뿐 직접 적혀 있지 않다. (2027-01 강도 점검) 처분가액이 1,077,642,405원이라는 것까지 목표에 넣었다. 그 금액의 용도가 명백하지 않아 산입된다는 부분은 말하지 않아 약한 목표로 둔다.",
    "same_case_doctrine": [
-    "old_law_quoted",
+    "old_law_2y100m",
     "redeposit"
    ],
-   "goal": "GrossWithdrawalOvercounts w",
-   "proof": "refine ⟨by simp [Old1, verIn, hf.f1], hf.f2, by simp [ActWithin, hf.f3], 2831294905, 1077642405, hf.f4, ?_, by decide⟩\nsimp [Net2, Net, hf.f2, hf.f4, hf.f5]"
+   "goal": "GrossWithdrawalOvercounts w ∧ Net2 w 1077642405",
+   "proof": "have hn : Net2 w 1077642405 := by simp [Net2, Net, hf.f2, hf.f4, hf.f5]\nexact ⟨⟨by simp [Old1, verIn, hf.f1], hf.f2, by simp [ActWithin, hf.f3], 2831294905, 1077642405, hf.f4, hn, by decide⟩, hn⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "97누5480-3",
@@ -243,22 +246,23 @@
      "src": "s16",
      "quote": "합계 11억 원을 차용한 사실을 인정한 다음",
      "prop": "w.item = .debt"
-    },
-    {
-     "name": "f2",
-     "src": "s16",
-     "quote": "위 차용금 채무 11억 원은 이 사건 상속개시 당시 망인이 부담하고 있던 채무로서",
-     "prop": "w.owed = true"
     }
    ],
-   "assessments": [],
-   "goal": "ResidentDeduction w",
-   "doctrines_used": [],
-   "status": "proved",
-   "proof": "simp only [ResidentDeduction, hf.f1]\nexact hf.f2",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "위 차용금 채무 11억 원은 이 사건 상속개시 당시 망인이 부담하고 있던 채무로서",
+     "prop": "w.owed = true",
+     "disputed": true
+    }
+   ],
+   "status": "unproved",
    "model": "item := .debt\nowed := true",
-   "note": "피상속인이 거주자인지 말하는 문장이 없어 약한 목표(ResidentDeduction w)로 증명했다. 구 상속세법 제4조 제1항 원문은 대조하지 못했다. 차용 상대방이 개인(소외 2·3·4)이어서 item은 금융기관 대출이 아닌 .debt로 했다.",
-   "same_case_doctrine": []
+   "note": "피상속인이 거주자인지 말하는 문장이 없어 약한 목표(ResidentDeduction w)로 증명했다. 구 상속세법 제4조 제1항 원문은 대조하지 못했다. 차용 상대방이 개인(소외 2·3·4)이어서 item은 금융기관 대출이 아닌 .debt로 했다. (2027-01 강도 점검) 상속개시 당시 부담하고 있었다는 것은 차용 사실에서 나아간 원심의 판단이라 판단 전제로 옮겼다. (2027-01 검토) 미증명(순환)으로 내렸다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "\"상속개시 당시 망인이 부담하고 있던 채무\"(s16)라는 다툰 판단을 전제로 받으면 공제할 채무라는 목표(ResidentDeduction)가 그대로 나온다. 89누1490-2와 같은 까닭이다."
   }
  ]
 }

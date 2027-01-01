@@ -22,24 +22,21 @@ namespace I1
 법원의 결론: 신청인이 든 취소사유가 있다
 [s12] 원문: "더 이상 이를 유지할 필요가 없는 사정변경이 생겼다고 보아야 할 것"
 
-이 판결이 스스로 세운 법리로 증명함: lost_final
+이 판결이 스스로 세운 법리로 증명함: lost_final, no_diversion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 가압류결정 중 신청인 및 선정자 1, 선정자 2, 선정자 3, 선정자 4, 선정자 5에 대한 부분을 취소할 수 있는 사정변경이 없다고 판단" -/
   f1 : w.ground = some .changed
   /-- [s10] 원문: "이 사건 가압류의 본안소송인 부산고등법원 2003나10193호 사건의 판결은 2004. 10. 1. 확정됨으로써, 피신청인들이 이 사건 가압류신청을 할 당시 내세웠던 신청인 및 선정자들에 대한 자신들의 손해배상채권은 존재하지 아니함이 확정된 사실" -/
-  f2 : w.circumstance = some .lostFinal
+  f2 : ∃ base pending, w.circumstance = some (.lostFinalFor base pending)
+  /-- [s8] 원문: "업무상 배임행위로 인한 8,155,000원 상당의 손해배상채권이 있다고 주장하면서, 이를 보전하기 위하여" -/
+  f3 : w.securedOnEvent = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "자신들의 손해배상채권은 존재하지 아니함이 확정된 사실" -/
-  a1 : ¬ w.notYetAccrued
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGround w := by
-  simp only [CancelGround, hf.f1, Changed, hf.f2]
-  exact ha.a1
+theorem holding (w : World) (hf : Findings w) : CancelGround w := by
+  obtain ⟨b, p, h⟩ := hf.f2
+  simp [CancelGround, hf.f1, Changed, h, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CancelGroun
 def model : World :=
   { World.base with
     ground := some .changed
-    circumstance := some .lostFinal
-    notYetAccrued := False }
+    circumstance := some (.lostFinalFor true false)
+    securedOnEvent := false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨true, false, rfl⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

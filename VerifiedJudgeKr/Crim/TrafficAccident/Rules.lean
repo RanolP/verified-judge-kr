@@ -119,7 +119,7 @@ def Ground.inArt3 : Ground → Bool
 inductive Line
   /-- 중앙선(황색 실선·점선, 중앙분리대 등 판결문이 '중앙선'이라고 인정한 것). -/
   | center
-  /-- 유턴허용구역의 흰색 점선. -/
+  /-- 유턴을 허용하는 안전표지에 따라 유턴하면서 넘은, 유턴허용구역의 흰색 점선. -/
   | uTurnZoneDotted
   /-- 권한 있는 기관이 설치했다고 인정되지 않은 선(공사업체가 임의로 그은 선 등). -/
   | unofficial
@@ -133,15 +133,27 @@ inductive SignKind
   | unofficial
   /-- 정지선·일시정지 표지. -/
   | stopLine
-  /-- 회전교차로 표지·유도표시 등 진행방향을 지정하는 표지. -/
-  | direction
+  /-- 회전교차로 표지·유도표시(화살표 방향과 반대로 진행한 경우). -/
+  | roundabout
+  /-- 교차로에 들어가기 직전에 표시된 백색실선·직진표지. 문제 된 운전은 교차로 안에서의 진로변경이고,
+  교차로 안에는 진로변경을 금지하는 안전표지가 없다. -/
+  | beforeJunction
   /-- 통행금지·진입금지 표지. -/
   | noEntry
   /-- 그 밖의 안전표지. -/
   | other
   deriving Repr, DecidableEq
 
-/-- 횡단보도 보행신호(사고 당시). -/
+/-- 차량신호등이 적색일 때의 우회전 가운데 신호위반으로 문제 된 모습. -/
+inductive RedTurn
+  /-- 교차로에 연접한 횡단보도의 보행등이 녹색인데 횡단보도 앞에서 정지하지 않고 횡단보도를 지나 우회전했다
+  (차량용 신호기는 교차로에만 있고 횡단보도에 차량보조등은 없다). -/
+  | crossedOnGreen
+  /-- 우회전하다가 신호에 따라 진행하는 다른 차의 교통을 방해했다(문제 된 점이 그것뿐이다). -/
+  | hinderedOther
+  deriving Repr, DecidableEq
+
+/-- 횡단보도 보행신호. -/
 inductive PedLight
   /-- 보행신호기가 없다. -/
   | noSignal
@@ -206,6 +218,8 @@ structure Policy where
   kind : PolicyKind
   /-- 판결문이 적은 약관상 보상한도. 적혀 있지 않으면 `none`. -/
   limit : Option Won := none
+  /-- 약관이 교통사고 손해 가운데 일부(대인배상Ⅰ로 지급될 금액 등)를 빼고 보상한다. -/
+  excludesPart : Bool := false
   deriving Repr, DecidableEq
 
 /-- 처벌불원(처벌희망 철회) 의사를 표시한 사람. -/
@@ -258,6 +272,10 @@ structure World where
   -- 처벌불원 의사(제3조 제2항 본문)
   -- 수사기관·법원에 표시된 처벌불원(처벌희망 철회) 의사표시.
   waivers : List Waiver
+  -- 피해자가 사고로 의식을 잃고, 처벌불원 의사를 표시할 수 있는 시기에 의식을 회복하지 못했다.
+  victimUnconscious : Bool
+  -- 피해자가 성년이다.
+  victimAdult : Bool
   -- 보험·공제(제4조)
   policies : List Policy
   -- 단서 본문: 음주측정
@@ -268,9 +286,11 @@ structure World where
   -- 1호 전단: 차량 신호가 적색인데 정지선·횡단보도·교차로 직전에 정지하지 않고 직진 또는 좌회전하여 진입했다.
   -- (적색 등화에서의 우회전은 여기에 넣지 않는다. 그 당부는 signalViolated로 받는다.)
   ranRed : Bool
-  -- 1호 후단: 피고인이 따르지 않은 안전표지.
+  -- 1호 전단: 신호위반으로 문제 된 운전이 적색 등화에서의 우회전이면 그 모습. 그 밖에는 none.
+  redRightTurn : Option RedTurn
+  -- 1호 후단: 피고인이 따르지 않은(따르지 않았다고 문제 된) 안전표지.
   disobeyedSigns : List SignKind
-  -- 2호 전단: 피고인 차가 넘어간 선. 아무 선도 넘지 않았으면 [].
+  -- 2호 전단: 피고인 차가 넘어간(넘었다고 문제 된) 선. 아무 선도 넘지 않았으면 [].
   crossedLines : List Line
   -- 사고 도로가 차선이 설치된 도로다(1995. 7. 1. 전 2호의 요건).
   laneMarked : Bool
@@ -290,6 +310,12 @@ structure World where
   pedMode : PedMode
   -- 사고 당시의 보행신호.
   pedLight : PedLight
+  -- 그 사람이 횡단을 시작할 때의 보행신호. 판결문에 없으면 none.
+  pedStart : Option PedLight
+  -- 피고인 차가 횡단보도 앞에서 일시정지하지 않은 채 그대로 횡단보도를 지나갔다(보행자보다 먼저 들어간 경우 포함).
+  passedWithoutStop : Bool
+  -- 피고인 차가 횡단보도를 건너던 그 보행자와 횡단보도에서 충돌했다.
+  struckPed : Bool
   -- 7호
   license : LicenseState
   -- 유효한 면허가 없음을 알면서 운전했다.
@@ -379,25 +405,38 @@ def Since (w : World) (amend : Nat) (d : Date) : Prop := lawHas w amend ∧ Acci
 
 /-! ## 대상 범죄: 제3조 제2항 본문, 제2조 -/
 
-/-- 제2조 제2호 '차의 교통'. [법리] 차량을 운전하는 행위 및 그와 동일하게 평가할 수 있을 정도로
-밀접하게 관련된 행위를 모두 포함한다(2016도21034). -/
+/-- 제2조 제2호 '차의 교통'. [법리 traffic] 차량을 운전하는 행위 및 그와 동일하게 평가할 수 있을 정도로
+밀접하게 관련된 행위를 모두 포함한다(2016도21034).
+[법리 traffic_any_purpose] 운전하는 행위이면 목적·동기·경위·장소를 묻지 않는다. 건설기계의 이동을 위한 운전이 작업수행에
+수반하여 이루어졌어도 같다(2024도15542). 그래서 운전의 목적을 요건으로 두지 않았다. -/
 def ByTraffic (w : World) : Prop := w.whileDriving = true ∨ w.closelyRelated
 
 /-- 제3조 제2항 본문(제4조 제1항 본문도 같은 죄를 가리킨다): 차의 교통으로 업무상과실치상죄·중과실치상죄
-또는 도로교통법 제151조의 죄를 범한 운전자. 공소사실의 죄를 기준으로 한다(과실이 실제로 인정되는지는 묻지 않는다).
-[법리] 운전자가 아닌 사람에게는 특례법이 적용되지 않는다(2016도21034). -/
+또는 도로교통법 제151조의 죄를 범한 운전자.
+[법리 dismiss_not_acquit] 공소사실의 죄를 기준으로 한다. 과실이 증명되지 않았어도 공소기각 사유가 있으면 공소기각이다
+(2004도4693, 2025도1049, 94도1818).
+[법리 driver_only] 제3조 제2항 본문은 "죄를 범한 운전자", 제4조 제1항 본문은 "차의 운전자에 대하여"라고 하므로 운전자가 아닌
+사람에게는 특례가 없다(2016도21034). -/
 def Covered (w : World) : Prop :=
   w.accusedDrove = true ∧ ByTraffic w ∧ (w.charge = .injury ∨ w.charge = .property)
 
 /-! ## 처벌불원 의사: 제3조 제2항 본문, 형사소송법 제232조 -/
 
-/-- 유효한 처벌불원 의사표시.
+/-- 피해자가 의식을 잃은 성년이 아니다. 의식을 잃은 성년 피해자는 스스로 처벌불원 의사를 표시할 수도, 대신 표시할 권한을
+줄 수도 없다([법리 waiver_capacity] 2012도568, 2010도2680). 미성년 피해자나 의식은 있는 피해자의 의사능력은 여기서 정하지
+않고 평가(`explicit`, `authorized`)에 맡긴다. -/
+def CanDecide (w : World) : Prop := ¬ (w.victimUnconscious = true ∧ w.victimAdult = true)
+
+/-- 유효한 처벌불원 의사표시. 제3조 제2항 본문은 "피해자의 명시한 의사"라고 한다.
 형사소송법 제232조 제1항·제3항: 제1심 판결선고 전까지 표시되어야 한다.
-[법리] 피해자 본인이 하거나, 피해자에게서 권한을 받은 사람이 대신 표시할 수 있다(2001도4283, 83도1052).
-[법리] 의사능력이 없는 성년 피해자를 위하여 부모나 성년후견인이 대리하거나 독립하여 할 수 없다(2012도568, 2021도11126). -/
+[법리 waiver_proxy] 피해자에게서 권한을 받은 사람이 대신 표시할 수 있다(2001도4283, 2017도8989).
+[법리 waiver_third_party] 피해자의 권한 없이 다른 사람이 한 표시는 효력이 없다(83도1052, 2021도11126).
+[법리 waiver_capacity] 피해자 본인의 표시에는 의사능력이 있어야 한다(`CanDecide`).
+[법리 waiver_guardian] 의사능력이 없는 성년 피해자를 위하여 부모나 성년후견인이 대리하거나 독립하여 할 수 없다
+(2012도568, 2021도11126). 그래서 `guardianOfAdult`의 표시는 어느 갈래에도 들지 않는다. -/
 def WaiverOk (w : World) (v : Waiver) : Prop :=
   v.stage ≠ .afterFirstJudgment ∧ w.explicit v ∧
-    (v.who = .victim ∨ (v.who = .proxy ∧ w.authorized v))
+    ((v.who = .victim ∧ CanDecide w) ∨ (v.who = .proxy ∧ w.authorized v ∧ CanDecide w))
 
 /-- 피해자가 처벌을 원하지 않는다는 명시한 의사가 있다(공소제기가 그 의사에 반한다). -/
 def Consented (w : World) : Prop := ∃ v, v ∈ w.waivers ∧ WaiverOk w v
@@ -405,12 +444,14 @@ def Consented (w : World) : Prop := ∃ v, v ∈ w.waivers ∧ WaiverOk w v
 /-! ## 보험·공제 가입: 제4조 제1항 본문·제2항 -/
 
 /-- 제4조 제1항 본문·제2항의 보험 또는 공제에 해당하는 계약.
-[법리] 보상한도가 정해져 손해배상금 전액을 보상하지 않는 보험은 해당하지 않는다(2011도6273).
+제4조 제2항은 "종국적으로는 … 손해배상금 전액을 보상하는 보험 또는 공제"라고 정한다.
+[법리 policy_full] 그래서 보상한도가 정해져 있거나 손해의 일부를 빼고 보상하여 손해배상금 전액을 보상하지 않는 보험은
+해당하지 않는다(2011도6273, 2008도2092).
 그 밖에 제2항의 내용을 갖추었는지는 평가(`art4Policy`)로 받는다.
 [법리] 그 운전자의 배상책임을 대상으로 하지 않는 보험은 해당하지 않는다(2004도2551). 이 판단은 약관 해석이므로
 값 필드로 두지 않고 `art4Policy`에 담는다(법원이 그렇게 판단했으면 `¬ w.art4Policy p`를 판단 전제로 받는다). -/
 def PolicyOk (w : World) (p : Policy) : Prop :=
-  p.limit = none ∧ w.art4Policy p
+  p.limit = none ∧ p.excludesPart = false ∧ w.art4Policy p
 
 /-- 교통사고를 일으킨 차(또는 [법리] 그 운전자, 2008도2092·2011도6273)가 제4조의 보험·공제에 가입되어 있다. -/
 def Insured (w : World) : Prop := ∃ p, p ∈ w.policies ∧ PolicyOk w p
@@ -418,21 +459,47 @@ def Insured (w : World) : Prop := ∃ p, p ∈ w.policies ∧ PolicyOk w p
 /-! ## 제3조 제2항 단서 각 호의 행위 -/
 
 /-- 1호 후단: 그 안전표지가 통행금지 또는 일시정지를 내용으로 하는 안전표지다.
-[법리] 진로변경제한선인 백색실선은 통행금지 안전표지가 아니다(2022도12175 전원합의체).
-[법리] 권한 있는 기관이 설치했다고 인정되지 않는 표시는 안전표지가 아니다(2003도1895). -/
+[법리 white_line] 진로변경제한선인 백색실선은 통행금지 안전표지가 아니다(2022도12175 전원합의체).
+[법리 official_marking] 권한 있는 기관이 설치했다고 인정되지 않는 표시는 안전표지가 아니다(2003도1895, 91도159).
+[법리 junction_sign] 교차로 진입 직전의 백색실선은 교차로 안에서의 진로변경을 금지하는 안전표지가 아니다(2015도3107).
+[법리 roundabout_sign] 회전교차로 표지·유도표시는 화살표 방향과 반대로 진행하지 말 것을 지시하는, 통행금지를 내용으로
+하는 안전표지다(2017도9392). -/
 def SignCounts (w : World) : SignKind → Prop
   | .laneChangeLine => False
   | .unofficial => False
+  | .beforeJunction => False
+  | .roundabout => True
   | k => w.prohibitive k
 
+/-- 1호 전단: 신호기 등의 신호를 위반하여 운전했다(법률 제3490호~).
+[법리 red_light] 적색 등화는 정지선·횡단보도·교차로 직전 정지를 뜻한다(도로교통법 시행규칙 별표 2, 구 별표 3.
+2011도17117·2009도8222). [법리] 그 신호가 피고인의 진행에 대한 지시여야 한다(95도1928).
+[법리 red_turn_green] 차량신호등이 적색이고 연접한 횡단보도의 보행등이 녹색이면 횡단보도 앞에서 정지하여야 하고
+우회전해서는 안 된다(2009도8222, 2024도16742, 97도1835).
+[법리 red_turn_hinder] 적색 등화에 우회전하다가 신호에 따라 진행하는 다른 차의 교통을 방해한 것만으로는 신호위반이
+아니다(2011도3970). 그 밖의 신호위반은 평가(`signalViolated`)로 받는다. -/
+def SignalBreach (w : World) : Prop :=
+  (w.signalViolated ∧ w.redRightTurn ≠ some .hinderedOther) ∨ (w.ranRed = true ∧ w.signalForPath) ∨
+    w.redRightTurn = some .crossedOnGreen
+
+/-- 6호: 횡단보도 앞에서 일시정지하지 않아 보행자의 횡단을 방해하거나 위험을 주었다(도로교통법 제27조 제1항).
+[법리 yield_duty] 횡단보도에 먼저 들어갔더라도, 그대로 진행해도 보행자의 횡단을 방해하지 않고 위험을 주지 않을 상황이
+아니면 일시정지하는 등의 조치를 하여야 한다(2020도8675, 2020도17724, 2016도17442). 일시정지하지 않고 지나가다가 그
+보행자와 충돌했으면 그런 상황이 아니다. 그 밖의 모습은 평가(`failedToYield`)로 받는다. -/
+def YieldBreach (w : World) : Prop :=
+  w.failedToYield ∨ (w.passedWithoutStop = true ∧ w.struckPed = true)
+
 /-- 6호: 보호 대상인 보행자가 횡단보도를 통행하고 있다(도로교통법 제27조 제1항, 구 제24조 제1항, 구 제48조 제3호).
-[법리] 손수레를 끌고 건너는 사람은 보행자다(90도761).
-[법리] 횡단보도에 엎드려 있는 사람은 횡단보도를 통행하고 있는 것이 아니다(93도1118).
-[법리] 보행신호가 적색으로 바뀐 뒤에 횡단보도 위에 있는 사람은 통행 중인 보행자로 보기 어렵고(2001도2939.
-보행등이 적색이면 횡단보도로서의 성격을 잃는다는 2009도8222도 같다),
-녹색 점멸 중에 통행하는 사람은 횡단을 언제 시작했든 보호 대상이다(2007도9598). -/
+[법리 ped_cart] 손수레를 끌고 건너는 사람은 보행자다(90도761).
+[법리 ped_crossing] 횡단보도를 통행하고 있는 때란 도로를 횡단할 의사로 통행하는 경우에 한하므로, 횡단보도에 엎드려 있는
+사람은 해당하지 않는다(93도1118).
+[법리 ped_light] 녹색 점멸 중에 통행하는 사람은 횡단을 언제 시작했든 보호 대상이다(2007도9598).
+[법리 ped_red] 녹색 점멸(또는 적색) 신호에 횡단을 시작했다가 적색으로 바뀐 뒤 충격된 사람은 통행 중인 보행자로 보기
+어렵다(2001도2939). 녹색에 시작했다가 적색으로 바뀐 경우나 언제 시작했는지 모르는 경우는 평가(`pedestrianLike`)로 받는다. -/
 def PedProtected (w : World) : Prop :=
-  w.pedOnCrosswalk = true ∧ w.pedLight ≠ .red ∧
+  w.pedOnCrosswalk = true ∧
+    (w.pedLight = .red →
+      w.pedStart ≠ some .flashingGreen ∧ w.pedStart ≠ some .red ∧ w.pedestrianLike) ∧
     (match w.pedMode with
      | .walking => True
      | .cart => True
@@ -447,22 +514,23 @@ def OverLimit (w : World) : Prop :=
   | some b => 50 ≤ b ∨ (30 ≤ b ∧ AccidentOnOrAfter w 20190625)
   | none => False
 
-/-- 단서 각 호가 정한 행위를 했다(인과관계는 `ClauseMet`에서 따로 본다). -/
+/-- 제3조 제2항 단서 각 호가 정한 행위를 했다(인과관계는 `ClauseMet`에서 따로 본다).
+[법리 centerline_unavoidable] 제2호 전단은 계속적인 침범운행을 했거나, 부득이한 사유 없이 중앙선을 침범한 경우를 뜻한다
+(85도1407, 87도2171, 88도2010, 98도832).
+[법리 uturn_zone] 유턴허용구역의 흰색 점선을 넘은 것은 중앙선 침범이 아니다(2016도18941).
+[법리 centerline_is_sign] 중앙선은 안전표지로 표시한 선(또는 중앙분리대 등 시설물)이다(도로교통법 제2조). 그래서 권한 있는
+기관이 설치했다고 인정되지 않는 선은 [법리 official_marking]에 따라 중앙선도 아니다(2003도1895).
+[법리 expressway_only] 제2호 후단의 횡단·유턴·후진은 고속도로등에서만 성립한다(도로교통법 제62조·제57조, 2010도3436, 2014도3235).
+[법리 passenger_duty] 제10호는 사람의 운송에 쓰는 차의 운전자가 그 승객에 대하여 지는 의무다(99도3716). -/
 def ClauseAct (w : World) : Clause → Prop
-  -- 1호 전단(법률 제3490호~). 적색 등화는 정지선·횡단보도·교차로 직전 정지를 뜻한다
-  -- (도로교통법 시행규칙 별표 2, 구 별표 3. 2011도17117·2009도8222가 그 뜻을 적용했다). 그 밖의 신호위반은 평가로 받는다.
-  -- [법리] 그 신호가 피고인의 진행에 대한 지시여야 한다(95도1928).
-  | .signal => w.signalViolated ∨ (w.ranRed = true ∧ w.signalForPath)
+  -- 1호 전단
+  | .signal => SignalBreach w
   -- 1호 후단
   | .sign => ∃ k, k ∈ w.disobeyedSigns ∧ SignCounts w k
   -- 2호 전단. 법률 제4872호(1995. 7. 1.) 전에는 "차선이 설치된 도로의 중앙선".
-  -- [법리] 계속적인 침범운행을 했거나, 부득이한 사유 없이 중앙선을 침범한 경우를 뜻한다(85도1407, 87도2171, 88도2010).
-  -- [법리] 유턴허용구역의 흰색 점선을 넘은 것은 중앙선 침범이 아니다(2016도18941).
-  -- [법리] 권한 있는 기관이 설치했다고 인정되지 않는 선은 중앙선이 아니다(2003도1895).
   | .centerline => Line.center ∈ w.crossedLines ∧ (Since w 4872 19950701 ∨ w.laneMarked = true) ∧
       (w.keptAcross = true ∨ ¬ w.unavoidable)
   -- 2호 후단: 도로교통법 제62조(구 제57조, 구 제47조의7)는 고속도로등(고속도로·자동차전용도로)에서만 금지한다
-  -- (2010도3436, 2014도3235).
   | .expressway => w.onExpressway = true ∧ w.turnedOrReversed = true
   -- 3호: 제한속도를 시속 20km 초과(1982년부터 같다).
   | .speeding => ∃ l s, w.speedLimit = some l ∧ w.speed = some s ∧ l + 20 < s
@@ -471,7 +539,7 @@ def ClauseAct (w : World) : Clause → Prop
   -- 5호
   | .railroad => w.railroadViolated
   -- 6호
-  | .crosswalk => PedProtected w ∧ w.failedToYield
+  | .crosswalk => PedProtected w ∧ YieldBreach w
   -- 7호: 효력정지·운전금지 중이면 면허를 받지 않은 것으로 본다(후문).
   -- 건설기계(중기)조종사면허는 법률 제4548호(1993. 7. 1.)부터.
   -- [법리] 유효한 면허가 없음을 알면서 운전한 경우만을 뜻한다(2021도17733).
@@ -483,7 +551,6 @@ def ClauseAct (w : World) : Clause → Prop
   -- 9호: 법률 제4548호(1993. 7. 1.)
   | .sidewalk => Since w 4548 19930701 ∧ w.sidewalkViolated
   -- 10호: 법률 제4548호(1993. 7. 1.).
-  -- [법리] 사람의 운송에 쓰는 차의 운전자가 그 승객에 대하여 지는 의무다(99도3716).
   | .passenger => Since w 4548 19930701 ∧ w.victimRole = .passenger ∧ w.fallDutyViolated
   -- 11호: 법률 제8718호(2009. 12. 22.). 어린이는 13세 미만(도로교통법 제2조).
   | .schoolZone => Since w 8718 20091222 ∧ w.inSchoolZone = true ∧
@@ -493,8 +560,14 @@ def ClauseAct (w : World) : Clause → Prop
   -- 12호: 법률 제14277호(2017. 12. 3., 부칙 제2조 시행 후 최초 발생 사고부터)
   | .cargo => Since w 14277 20171203 ∧ w.cargoViolated
 
-/-- 단서 각 호에 해당한다: 그 행위로 인하여 업무상과실치상죄·중과실치상죄를 범했다.
-[법리] 그 위반행위가 사고 발생의 직접적인 원인이어야 한다(2011도17117, 2025도1049, 85도384, 90도2420, 98도832). -/
+/-- 제3조 제2항 단서 각 호에 해당한다: 그 행위로 인하여 업무상과실치상죄·중과실치상죄를 범했다.
+그 위반행위가 사고 발생의 직접적인 원인이어야 하고, 그것으로 충분하다.
+[법리 direct_cause] 제2호 중앙선 침범(85도384, 90도2420, 98도832).
+[법리 direct_cause_signal] 제1호 신호위반(2011도17117, 2009도8222, 2024도16742).
+[법리 direct_cause_crosswalk] 제6호 보행자 보호의무 위반(2009도12671).
+[법리 direct_cause_speed] 제3호 제한속도 초과(2025도1049).
+[법리 other_victim] 직접적인 원인관계가 있으면 다친 사람이 횡단보도 보행자가 아닌 제3자여도 제6호에 해당한다(2009도12671).
+그래서 다친 사람이 누구인지를 요건으로 두지 않았다. -/
 def ClauseMet (w : World) (c : Clause) : Prop :=
   w.charge = .injury ∧ ClauseAct w c ∧ w.directCause c
 
@@ -551,7 +624,7 @@ def RaisedFail4 (w : World) : Prop :=
 
 /-- 공소를 제기할 수 없다(판결이 판단한 범위에서): 어느 한 본문 요건이 차고, 문제 된 단서 사유가 모두 해당하지 않는다.
 단서 사유의 부존재는 판결문에 문장이 없으면 전제할 수 없으므로 문제 된 사유(`raised`)만 본다.
-[법리] 법원은 공소장이 든 단서 사유의 범위에서 심판한다(91도2674). -/
+[법리 charged_scope] 법원은 공소장이 든 단서 사유의 범위에서 심판한다(91도2674, 88도632). -/
 def Barred (w : World) : Prop :=
   (Art3Body w ∧ RaisedFail3 w) ∨ (Art4Body w ∧ RaisedFail4 w)
 
@@ -625,8 +698,8 @@ theorem not_clauseMet_of_not_cause (w : World) (c : Clause) (h : ¬ w.directCaus
 
 /-- 보험·공제 가입을 보이는 꼴. -/
 theorem insured_intro (w : World) (p : Policy) (hm : p ∈ w.policies) (hl : p.limit = none)
-    (ha : w.art4Policy p) : Insured w :=
-  ⟨p, hm, hl, ha⟩
+    (ha : w.art4Policy p) (he : p.excludesPart = false := by rfl) : Insured w :=
+  ⟨p, hm, hl, he, ha⟩
 
 /-- 모델을 적을 때 쓰는 기본값. 필요한 필드만 `{ World.base with … }`로 바꾼다. -/
 def World.base : World where
@@ -637,10 +710,13 @@ def World.base : World where
   whileDriving := true
   raised := none
   waivers := []
+  victimUnconscious := false
+  victimAdult := true
   policies := []
   refusedBreathTest := false
   bloodTestAgreed := false
   ranRed := false
+  redRightTurn := none
   disobeyedSigns := []
   crossedLines := []
   laneMarked := true
@@ -652,6 +728,9 @@ def World.base : World where
   pedOnCrosswalk := false
   pedMode := .walking
   pedLight := .noSignal
+  pedStart := none
+  passedWithoutStop := false
+  struckPed := false
   license := .valid
   knewUnlicensed := false
   machine := false

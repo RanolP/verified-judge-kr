@@ -113,22 +113,27 @@
      "name": "a1",
      "src": "s8",
      "quote": "개정 전 시행령 제4조 제1항 제2호에서 규정하는",
-     "prop": "w.zone = some .otherUrban ∨ w.zone = some .nonUrban",
-     "note": "원심과 대법원이 적용한 제2호의 지역이라는 판단이다. 어느 지역인지 직접 적은 구절은 없고 제2호 조문은 보지 못했다. 다툰 점은 적용할 시행령의 버전이다."
+     "prop": "w.zone = some .nonUrban",
+     "note": "개정 전 시행령(대통령령 제13718호) 제4조 제1항 제2호는 제1호(도시계획구역) 외의 지역이다. 그 제2호의 지역이라는 판단을 받는다. 다툰 점은 적용할 시행령의 버전이다.",
+     "disputed": false
     }
    ],
    "model": "kind := some .landForming\npermitDate := some 19930729\npermitArea := some 300800\nzone := some .nonUrban",
-   "goal": "BelowAlone w",
-   "proof": "have hb : baseArea w = some 300800 := by simp [baseArea, hf.f1, hf.f3]\nrcases ha.a1 with hz | hz\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩\n· exact ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨_, hz, by simp [threshold]⟩⟩, hb, by decide⟩",
+   "goal": "¬ Combined w → ¬ Covered w",
+   "proof": "exact not_covered_of_below w ⟨330000, 300800, ⟨19930729, hf.f2, Or.inr ⟨.nonUrban, ha.a1, by simp [threshold]⟩⟩, by simp [baseArea, hf.f1, hf.f3], by decide⟩",
    "doctrines_used": [
     "first_permit",
     "permit_area"
    ],
    "status": "proved",
-   "note": "합산할 다른 사업이나 공동시행이 없다고 말한 구절이 없어 ¬ Covered와 ¬ SizeMet은 끌어내지 못했다. 다툰 것은 면적 기준의 적용 시기이므로 그 사업만의 면적이 기준에 못 미친다는 약한 목표를 증명했다.",
+   "note": "다툰 것은 면적 기준의 적용 시기다. 합산할 다른 사업(Combined)이 없다는 것은 가정으로 드러냈다. 지목·지역은 제2호가 적용됐다는 판단에서만 알 수 있어 판단 전제로 받는다.",
    "same_case_doctrine": [
     "first_permit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "연접 사업의 합산이나 공동시행은 주장도 판단도 없고, 결론(s8)은 사업대상 토지 3,008㎡가 3,300㎡에 못 미쳐 부과대상이 아니라는 것이다."
+   }
   }
  ]
 }

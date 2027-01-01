@@ -23,7 +23,7 @@ namespace I1
 [s19] 원문: "이에 대한 피고의 소멸시효 항변은 신의성실의 원칙에 반하는 권리남용에 해당하여 허용될 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "피고 산하 정리위원회가 2008. 11. 25. 망인들을 광주 민간인 희생사건의 희생자로 확인 또는 추정하는 진실규명결정을 한 사실" -/
   f1 : w.truthFindingDate = some 20081125
@@ -31,15 +31,11 @@ structure Findings (w : World) : Prop where
   f2 : w.debtor = .state
   /-- [s18] 원문: "2011. 11. 21. 이 사건 손해배상청구의 소를 제기한 사실" -/
   f3 : w.claimDate = some 20111121
+  /-- [s18] 원문: "피고가 아무런 적극적 조치를 취하지 아니하자" -/
+  f4 : w.noRedress = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "망 소외 1, 2, 3의 본인 위자료에 관하여는 이 사건 제소 시점이 이 사건 진실규명결정일부터 상당한 기간 내라고 할 것이니" -/
-  a1 : ∃ c, w.claimDate = some c ∧ Timely w 20081125 c
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  obtain ⟨c, hc, ht⟩ := ha.a1
-  exact Or.inr (Or.inr ⟨20081125, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
+  exact Or.inr (Or.inr ⟨20081125, 20111121, relief_of_truth_finding w _ hf.f2 hf.f1, hf.f3, .awaitedRedress hf.f1 hf.f4 (by decide)⟩)
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +45,10 @@ def model : World :=
     debtor := .state
     truthFindingDate := some 20081125
     claimDate := some 20111121
-    specialDelay := True }
+    noRedress := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl⟩, ⟨⟨20111121, rfl, .special (by simp [model, World.base]) (by decide)⟩⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -67,31 +63,28 @@ namespace I2
 [s20] 원문: "이에 대한 피고의 소멸시효 항변은 신의성실의 원칙에 반하는 권리남용에 해당한다고 할 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "피고 산하 정리위원회가 2008. 11. 25. 망인들을 광주 민간인 희생사건의 희생자로 확인 또는 추정하는 진실규명결정을 한 사실" -/
   f1 : w.truthFindingDate = some 20081125
-  /-- [s18] 원문: "피고 산하 정리위원회" -/
-  f2 : w.debtor = .state
   /-- [s18] 원문: "2012. 6. 13자 또는 2012. 7. 16.자로 청구취지 및 청구원인 변경신청서를 제출함으로써 비로소 이를 청구에 포함시킨 사실" -/
-  f3 : w.claimDate = some 20120613 ∨ w.claimDate = some 20120716
+  f2 : w.claimDate = some 20120613 ∨ w.claimDate = some 20120716
 
-theorem holding (w : World) (hf : Findings w) : LateAfterRelief w := by
-  rcases hf.f3 with h | h
-  · exact ⟨20081125, 20120613, relief_of_truth_finding w _ hf.f2 hf.f1, h, by decide⟩
-  · exact ⟨20081125, 20120716, relief_of_truth_finding w _ hf.f2 hf.f1, h, by decide⟩
+theorem holding (w : World) (hf : Findings w) : NoOtherBar w → ¬ DefenseBarred w := by
+  rcases hf.f2 with h | h
+  · exact not_barred_of_late hf.f1 h (by decide)
+  · exact not_barred_of_late hf.f1 h (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    debtor := .state
     truthFindingDate := some 20081125
     claimDate := some 20120613 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, Or.inl rfl⟩
 
 #assert_no_extra_axioms consistent
 

@@ -25,14 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: adjunct_uncharged
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s30] 원문: "공소도 제기되지 아니하였을 뿐만 아니라 이미 공소시효가 완성된 위 1983. 1. 30.의 바이올린 밀반입의 사실을 인정하여" -/
-  f1 : w.crimeFact = some .uncharged
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s26] 원문: "원심이 공소가 제기된 바 없는 위 1983. 1. 30.자 바이올린 밀반입의 사실을 인정하여" -/
+  a1 : w.crimeFact = some .uncharged
 
-theorem holding (w : World) (hf : Findings w) : ¬ Collectible w := by
+theorem holding (w : World) (ha : Assessments w) : ¬ Collectible w := by
   apply not_collectible_of_nexus
-  simp [NexusOk, hf.f1]
+  simp [NexusOk, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +41,7 @@ def model : World :=
   { World.base with
     crimeFact := some .uncharged }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

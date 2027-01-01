@@ -49,11 +49,29 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s25] 원문: "실질적으로 원고가 엘지종금에 자금을 대여한 것" -/
-  a1 : w.form = .lending
+  a1 : w.form = .lending ∧ w.moneyLoan = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LoanProviso w := by
-  refine ⟨by simp [OldDecree, hf.f2], ha.a1, ?_⟩
-  simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
+  intro ⟨_, ht, _⟩
+  have hd := hf.f2
+  have ho : OverdraftAgreed w := by
+    simp [OverdraftAgreed, decreeHas, hf.f2, hf.f8, hf.f4, hf.f5, hf.f6, hf.f7]
+  simp only [TypeMet, ha.a1.1] at ht
+  rcases ht with ⟨r, hr, hlt, _⟩ | h0 | ⟨hm, _⟩
+  · rw [hf.f6] at hlt
+    cases hr with
+    | electedOverdraft h1 _ => simp [Rate2011On, decreeHas, hd] at h1
+    | over5y h1 _ _ => simp [Rate2011On, decreeHas, hd] at h1
+    | weighted2011 r h1 _ _ _ => simp [Rate2011On, decreeHas, hd] at h1
+    | fallback2011 h1 _ => simp [Rate2011On, decreeHas, hd] at h1
+    | weighted2009 r _ h2 _ _ => simp [Rate2009On, decreeHas, hd] at h2
+    | overdraft2009 _ h2 _ => simp [Rate2009On, decreeHas, hd] at h2
+    | weighted2007 r _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3
+    | fallback2007 _ _ h3 _ => simp [Rate2007On, decreeHas, hd] at h3
+    | higher _ _ _ _ _ _ hn _ => exact hn ho
+    | overdraft _ _ _ _ => rw [hf.f7] at hlt; omega
+  · rw [hf.f6] at h0; omega
+  · exact hm ha.a1.2
 
 #assert_no_extra_axioms holding
 
@@ -69,10 +87,11 @@ def model : World :=
     overdraftRate := 1200
     loanDate := 19971129
     actDate := 19971129
-    higherBorrowingRate := some 3350 }
+    higherBorrowingRate := some 3350
+    moneyLoan := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)
 
 #assert_no_extra_axioms consistent
 

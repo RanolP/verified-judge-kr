@@ -44,9 +44,10 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상" -/
   f8 : w.annuityLower = some true
 
-theorem holding (w : World) (hf : Findings w) : PolicyValuedRight w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → PolicyValuedRight w := by
+  intro hs
   obtain ⟨e, he, h1⟩ := hf.f6
-  refine ⟨.premium, hf.f7, hf.f5, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩
+  refine ⟨.premium, hf.f7, hf.f5, hs, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩
   rw [hf.f3]
   exact h1
 

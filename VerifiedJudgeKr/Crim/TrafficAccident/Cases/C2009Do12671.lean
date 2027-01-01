@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s11] 원문: "원심판결에는 특례법 제3조 제2항 단서 제6호에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: direct_cause_crosswalk, other_victim
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -46,7 +48,7 @@ structure Assessments (w : World) : Prop where
   a3 : w.directCause .crosswalk
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excluded3 w := by
-  exact excluded3_of_clause w .crosswalk ⟨hf.f1, ⟨ha.a1, ha.a2⟩, ha.a3⟩
+  exact excluded3_of_clause w .crosswalk ⟨hf.f1, ⟨ha.a1, Or.inl ha.a2⟩, ha.a3⟩
 
 #assert_no_extra_axioms holding
 

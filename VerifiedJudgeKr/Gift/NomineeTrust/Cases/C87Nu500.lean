@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s11] 원문: "같은법 조항의 증여의제에 해당한다 할 것이므로"
 
-이 판결이 스스로 세운 법리로 증명함: target_legal_registry
+이 판결이 스스로 세운 법리로 증명함: uncertificated_share
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -63,7 +63,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, ⟨19830829, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩

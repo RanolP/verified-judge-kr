@@ -212,8 +212,9 @@
     {
      "name": "a1",
      "src": "s22",
-     "quote": "수수료의 감액이 용역이 제공된 당해 사업연도에 이루어졌을 뿐만 아니라, 용역계약의 내용과 수수료 감액의 경위 등에 비추어 감액에 사업상 정당한 사유도 있다고 인정",
-     "prop": "w.unrealized"
+     "quote": "감액에 사업상 정당한 사유도 있다고 인정",
+     "prop": "w.priceCutJustified",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -221,16 +222,20 @@
     "src": "s24",
     "quote": "위법하다고 본 부분은 정당한 것으로 수긍할 수 있고"
    },
-   "goal": "Struck w",
-   "proof": "obtain ⟨c, hc⟩ := hf.f2\nexact Or.inl ⟨hf.f1, Or.inr ⟨⟨c, hc, ha.a1⟩, Or.inl (by simp [hf.f3])⟩⟩",
+   "goal": "¬ w.specialReason → StruckX w",
+   "proof": "intro hx\nobtain ⟨c, hc⟩ := hf.f2\nexact Or.inl ⟨hf.f1, Or.inr (.priceCut c hf.f3 hc ha.a1 hx)⟩",
    "doctrines_used": [
-    "postEvent"
+    "priceCut"
    ],
    "model": "disp := true\nitem := .service\ncancelled := some 20021231",
    "same_case_doctrine": [
-    "postEvent"
+    "priceCut"
    ],
-   "note": "a1은 원심 판단(s22)이며 이 법원이 s24에서 수긍했다."
+   "note": "a1은 원심 판단(s22)이며 이 법원이 s24에서 수긍했다. 피고들이 상고이유로 다툰 점이다. 구절이 말하는 만큼(감액의 정당한 사유)만 받고, 소득이 실현되지 않는 것으로 본다는 데까지는 규칙이 잇는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21의 \"특별한 사정\"(기업회계 관행 등)은 제1 수수료에 관해 주장도 판단도 없다. s24는 권리확정주의와 감액의 정당한 사유만 다룬다."
+   }
   },
   {
    "id": "2011두18120-3",

@@ -48,7 +48,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Pre
   refine ⟨by simp [Pre1993, hf.f1, hf.f4], ?_⟩
   refine ⟨Or.inl hf.f2, ?_⟩
   obtain ⟨h, hm, hs, hr, hb⟩ := hf.f3
-  refine ⟨h, hm, hs, ⟨Or.inr ⟨hr, ha.a1 h hm hs⟩, Or.inl (by rw [hs]; trivial)⟩, by omega⟩
+  refine ⟨h, hm, hs, ⟨Or.inr (Or.inl ⟨hr, ha.a1 h hm hs⟩), Or.inl (by rw [hs]; trivial)⟩, by omega⟩
 
 #assert_no_extra_axioms partial_holding
 

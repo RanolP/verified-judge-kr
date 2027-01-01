@@ -110,29 +110,46 @@
      "name": "f2",
      "src": "s8",
      "quote": "과세표준과 세율·세액 및 그 산출근거, 납부기한 등을 기재한 납세고지서에 의하여 적법하게 통지하였고",
-     "prop": "w.originalWritten = [.base, .rate, .amount, .basis, .dueDate]",
-     "note": "'적법하게'라는 평가는 옮기지 않았다."
+     "prop": "∀ i ∈ [Item.base, .rate, .amount, .basis, .dueDate], i ∈ w.originalWritten"
     },
     {
      "name": "f3",
      "src": "s8",
      "quote": "과세표준과 세율·세액 등이 기재된 \"소송사건의 경정결정 통지\"라는 제목의 서면에 의하여 통지하였는바",
-     "prop": "w.reductionNotice = [.base, .rate, .amount]"
+     "prop": ".amount ∈ w.reductionNotice"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "2001. 12. 21. 그 세액을 1997. 귀속 121,393,891원, 1998. 귀속 176,505,544원으로 감액경정결정을 한",
+     "prop": "w.reductionDecided = some 20011221"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "2002. 2. 20. 원고에게 과세표준과 세율·세액 등이 기재된 \"소송사건의 경정결정 통지\"라는 제목의 서면에 의하여 통지",
+     "prop": "w.reductionNotified = some 20020220"
     }
    ],
    "conclusion": {
     "src": "s9",
     "quote": "감액경정결정의 통지에 관한 법리오해 등의 위법이 있다고 할 수 없다"
    },
-   "model": "tax := some .income\noriginalWritten := [.base, .rate, .amount, .basis, .dueDate]\nreductionNotice := [.base, .rate, .amount]",
-   "same_case_doctrine": [],
-   "goal": "ReductionNoticeOk w",
-   "proof": "refine ⟨hf.f1, ?_, by simp [hf.f3]⟩\nrw [hf.f2]\ndecide",
-   "doctrines_used": [
-    "reduction_notice"
+   "model": "tax := some .income\noriginalWritten := [.base, .rate, .amount, .basis, .dueDate]\nreductionNotice := [.base, .rate, .amount]\nreductionDecided := some 20011221\nreductionNotified := some 20020220",
+   "same_case_doctrine": [
+    "delay_directory"
    ],
-   "note": "납세고지서라는 제목이 아닌 서면으로 통지한 점만 증명한다. 국세징수법 제10조 제2호가 훈시규정이라는 점(통지 지연)은 증명하지 않았다.",
-   "assessments": []
+   "goal": "ReductionNoticeOk w ∧ DelayHarmless w",
+   "proof": "refine ⟨⟨hf.f1, hf.f2, hf.f3⟩, _, _, hf.f4, hf.f5, by decide⟩",
+   "doctrines_used": [
+    "reduction_notice",
+    "delay_directory"
+   ],
+   "note": "서면의 제목과 통지 지연, 다툰 두 점을 다 증명한다. 국세징수법 제10조 제2호가 훈시규정이라는 법리는 이 판결 밖에서 찾지 못했다. 97누18479는 자진납부세액을 공제한 감액이고 이 사건은 소득의 종류를 바꾼 감액이다.",
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

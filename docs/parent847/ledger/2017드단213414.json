@@ -320,11 +320,30 @@
     "false_report_adoption"
    ],
    "status": "proved",
-   "note": "법원이 배척한 것은 양친자관계부존재확인의 소의 제척기간이 지났다는 항변이다. 입양의 의사와 생활관계가 없었다는 다른 이유(s30, s31)는 평가라 쓰지 않고, 가정법원의 허가 없는 미성년자 입양은 무효라는 조문(s32, s33의 이유)으로만 끌어낸다. 소를 낸 날은 피고의 주장(s23)에만 있어 옮기지 않았다. 결론 키는 가장 가까운 timely를 썼다.",
+   "note": "법원이 배척한 것은 양친자관계부존재확인의 소의 제척기간이 지났다는 항변이다. 입양의 의사와 생활관계가 없었다는 다른 이유(s30, s31)는 평가라 쓰지 않고, 가정법원의 허가 없는 미성년자 입양은 무효라는 조문(s32, s33의 이유)으로만 끌어낸다. 소를 낸 날은 피고의 주장(s23)에만 있어 옮기지 않았다. 결론 키는 가장 가까운 timely를 썼다. 결론 문장(s37)은 확인의 이익이 없다는 주장까지 함께 물리치므로 목표가 결론보다 약하다.",
    "model": "plaintiff := some .lineal\nrecognized := some true\neventOn := some 20151129\nparentAlive := some false\ngeneticallyUnrelated := true\nsuit := some .recogVoid\nrecogReportedOn := some 20141224\nchildMinor := some true\ncourtPermit := some false",
    "same_case_doctrine": [],
    "goal": "AdoptiveClockOff w",
-   "proof": "exact ⟨hf.f5, hf.f7, hf.f8, _, hf.f6, by decide⟩"
+   "proof": "exact ⟨hf.f5, hf.f7, hf.f8, _, hf.f6, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제867조 제1항",
+      "quote": "미성년자를 입양하려는 사람은 가정법원의 허가를 받아야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     },
+     {
+      "law": "민법",
+      "article": "제883조 제2호",
+      "quote": "다음 각 호의 어느 하나에 해당하는 입양은 무효이다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     }
+    ]
+   }
   }
  ]
 }

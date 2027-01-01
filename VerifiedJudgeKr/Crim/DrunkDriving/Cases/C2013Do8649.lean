@@ -33,13 +33,21 @@ structure Findings (w : World) : Prop where
   f3 : w.vehicle = some .automobile
   /-- [s11] 원문: "피고인이 도로를 역주행하다 정상적으로 운행하던 버스 옆을 충격하는 사고를 일으키게 되어" -/
   f4 : w.place = some .road
-  /-- [s12] 원문: "피고인은 이 사건 승합차량을 운전할 당시 적어도 혈중알코올농도 0.2% 이상의 술에 취한 상태에 있었다고 봄이 상당하다" -/
-  f5 : ∃ b, w.bac = some b ∧ 200 ≤ b
+  /-- [s11] 원문: "같은 날 12:54경 측정한 혈중알코올농도는 가중처벌기준치인 0.2%를 크게 상회하는 0.255%로 나타난 사실" -/
+  f5 : w.bac = some (.later 255)
 
-theorem holding (w : World) (hf : Findings w) : DrunkDriving w := by
-  refine ⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inr (Or.inl hf.f4)⟩, ?_⟩
-  obtain ⟨b, hb, h⟩ := hf.f5
-  exact overLimit_of_std05 w b (by simp [Std05, byVersion, hf.f1]) hb (by omega)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "피고인은 이 사건 승합차량을 운전할 당시 적어도 혈중알코올농도 0.2% 이상의 술에 취한 상태에 있었다고 봄이 상당하다" -/
+  a1 : w.bacEnough 200
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DrunkDriving w ∧ Tier w 200 := by
+  have hb : ∀ t, t ≤ 200 → BacAtLeast w t := fun t ht =>
+    ⟨_, hf.f5, fun h => absurd h.2.2.1 (by omega), Or.inr ⟨200, ht, ha.a1⟩⟩
+  refine ⟨⟨⟨Or.inl hf.f3, Or.inl hf.f2, Or.inr (Or.inl hf.f4)⟩, Or.inl ⟨?_, hb 50 (by decide)⟩⟩, ?_, ?_, hb 200 (by decide)⟩
+  · simp [Std05, byVersion, hf.f1]
+  · exact Or.inl ⟨rfl, by simp [Since2011, byVersion, hf.f1]⟩
+  · simp [hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +58,11 @@ def model : World :=
     operation := some .drove
     vehicle := some .automobile
     place := some .road
-    bac := some 200 }
+    bac := some (.later 255)
+    bacEnough := fun s => s = 200 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ⟨200, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

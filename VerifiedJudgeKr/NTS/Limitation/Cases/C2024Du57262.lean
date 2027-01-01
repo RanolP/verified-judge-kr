@@ -23,10 +23,10 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s13] 원문: "5년의 부과제척기간이 경과한 후에 이루어진 것으로서 위법하다고 판단한 것은 정당하다"
 
-이 판결이 스스로 세운 법리로 증명함: penalty_start, separate_penalty
+이 판결이 스스로 세운 법리로 증명함: separate_penalty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고들에 대한 부가가치세 영세율과세표준 부정과소신고가산세 부과처분" -/
   f1 : w.levy = .zeroRateReport
@@ -46,8 +46,11 @@ structure Findings (w : World) : Prop where
   f6 : w.closed 20120725 = false ∧ w.closed 20130725 = false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.startShift = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.rulingFinal = none
 
-theorem holding (w : World) (hf : Findings w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) : Void w := by
+  refine ⟨?_, not_rulingSpecial_of_none w hf.f8⟩
   rcases hf.f5 with hp | hp
   · have hs : StartsOn w (nextDay (vatDueOn w 2012 .first)) :=
       .penaltyVat 2012 .first hf.f4 (by simp [Main, hf.f1]) hf.f2 hf.f7 hp
@@ -69,7 +72,7 @@ def model : World :=
     vatPeriod := some (2012, .first) }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, Or.inl rfl, ⟨rfl, rfl⟩, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, Or.inl rfl, ⟨rfl, rfl⟩, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

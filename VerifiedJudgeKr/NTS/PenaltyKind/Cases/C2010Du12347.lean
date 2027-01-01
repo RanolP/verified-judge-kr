@@ -20,44 +20,48 @@ namespace I2
 ## 쟁점 2010두12347-2 — 보정용
 
 법원의 결론: 적법
-[s26] 원문: "원심이 위 주장에 대하여 판단하지 않았다고 해서"
-
-이 판결이 스스로 세운 법리로 증명함: priorReportIrrelevant
+[s26] 원문: "원고들의 위와 같은 주장은 받아들여질 수 없는 것임이 분명하므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s65] 원문: "이 사건 신고불성실가산세" -/
-  f1 : w.kind = some .underReport
+  f1 : w.kind = some .filingDefault
   /-- [s15] 원문: "2006. 5. 3. 소외인 소유이던" -/
   f2 : w.giftOn = some 20060503
   /-- [s13] 원문: "2005. 4. 29. 어머니 소외인 소유이던" -/
   f3 : w.priorGiftOn = some 20050429
-  /-- [s17] 원문: "2005. 10. 18.에야 위 증여계약의 합의해제를 이유로 소유권이전등기의 말소등기를 마친 이상" -/
+  /-- [s14] 원문: "2005. 10. 18. 위 소유권이전등기의 말소등기를 하였다" -/
   f4 : w.priorGiftRescindedOn = some 20051018
   /-- [s13] 원문: "그에 관한 증여세로 각 58,342,020원을 신고하고 2005. 7. 25. 이를 납부하였다" -/
   f5 : w.priorGiftTaxPaid = some 58342020
   /-- [s15] 원문: "제2부동산의 가액만을 기준으로 산출한 증여세액" -/
   f6 : w.priorGiftAdded = some false
+  /-- [s15] 원문: "2006. 5. 3. 소외인 소유이던" -/
+  f7 : w.priorGiftSameDonor = some true
+  /-- [s13] 원문: "2005. 7. 11. 피고에게 그에 관한 증여세로 각 58,342,020원을 신고하고" -/
+  f8 : w.priorGiftReportedOn = some 20050711
 
 theorem holding (w : World) (hf : Findings w) : Imposable w := by
   unfold Imposable; rw [hf.f1]
-  refine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, hf.f3, hf.f4, by decide, by decide, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .underReport
+    kind := some .filingDefault
     giftOn := some 20060503
     priorGiftOn := some 20050429
     priorGiftRescindedOn := some 20051018
     priorGiftTaxPaid := some 58342020
-    priorGiftAdded := some false }
+    priorGiftAdded := some false
+    priorGiftSameDonor := some true
+    priorGiftReportedOn := some 20050711 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

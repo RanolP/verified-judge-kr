@@ -102,7 +102,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "이 사건 토지를 양도한 이상, 그에 대한 특별부가세",
-     "prop": "w.taxKind = some .event"
+     "prop": "w.tax = some .landSurtax"
     },
     {
      "name": "f2",
@@ -113,15 +113,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "transfer_event"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1] at hc\nexact hf.f2 c e hc he",
-   "model": "taxKind := some .event",
+   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nexact hf.f2 c e hc he",
+   "model": "tax := some .landSurtax",
    "same_case_doctrine": [
     "not_retroactive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "s9는 특별부가세의 50퍼센트를 감면한 부과처분이 적법하다는 것까지 수긍했으나 목표는 소급과세가 아니라는 것만 말한다."
   }
  ]
 }

@@ -189,21 +189,34 @@
      "name": "a1",
      "src": "s18",
      "quote": "원고 회사가 이 사건 자기주식에 관하여 이 사건 개인주주들과 명의신탁약정을 함에 있어",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "void_registration_old",
-    "share_register"
-   ],
-   "status": "proved",
-   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nreturnKind := .assetToTrustor\nreturnDate := some 20011109\nownerDiffers := True",
-   "note": "s10은 원심 인정사실 소개이고 s18에서 대법원이 '원심이 적법하게 인정한 사실관계'라고 했다. 원심의 결론(무효이므로 과세 불가)은 파기되었으나 사실인정은 그대로 쓰였다. 옛 값(deemed)과 방향은 같다. 원인무효 등기의 배제 법리(85누313)가 제4283호로 개정되기 전의 법에 한정된다는 이 판결의 법리(s14·s15)로 증명했다. 자기주식 취득이 무효인지는 대법원이 판단하지 않았고 증명에도 쓰지 않는다. 조세회피 목적은 쟁점 2에서 따로 다룬다.",
-   "same_case_doctrine": [
     "void_registration_old"
    ],
+   "status": "proved",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nreturnKind := .assetToTrustor\nreturnDate := some 20011109\nownerOverall := True",
+   "note": "s10은 원심 인정사실 소개이고 s18에서 대법원이 '원심이 적법하게 인정한 사실관계'라고 했다. 원심의 결론(무효이므로 과세 불가)은 파기되었으나 사실인정은 그대로 쓰였다. 옛 값(deemed)과 방향은 같다. 원인무효 등기의 배제 법리(85누313)가 제4283호로 개정되기 전의 법에 한정된다는 이 판결의 법리(s14·s15)로 증명했다. 자기주식 취득이 무효인지는 대법원이 판단하지 않았고 증명에도 쓰지 않는다. 조세회피 목적은 쟁점 2에서 따로 다룬다.",
    "goal": "Deemed w ∧ ¬ VoidExcluded w",
-   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_voidExcluded_of_new_law w ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· simp [Lacks, hf.f1]"
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_voidExcluded_of_new_law w ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· simp [Lacks, hf.f1]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s14)은 무효라는 이유만으로 본문의 적용이 배제되지 않는다는 것이다. 다툰 다른 예외인 조세회피 목적은 쟁점 2가 따로 다룬다(s16~s18)",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제41조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6124"
+     }
+    ]
+   },
+   "same_case_doctrine": [
+    "void_registration_old"
+   ]
   },
   {
    "id": "2007두17175-2",
@@ -221,6 +234,18 @@
      "src": "m1",
      "quote": "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것) 제41조의2 제1항",
      "prop": "w.lawBefore = some 6780"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "나머지 미처분주식 492,720주 중 362,210주(이하 ‘이 사건 자기주식’이라고 한다)",
+     "prop": "w.asset = .share"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "362,210주(이하 ‘이 사건 자기주식’이라고 한다)를 이 사건 개인주주들 앞으로 명의개서하였으며",
+     "prop": "w.record = .shareRegister"
     }
    ],
    "assessments": [
@@ -228,21 +253,42 @@
      "name": "a1",
      "src": "s18",
      "quote": "이 사건 자기주식을 원고 회사 명의로 실명전환하여 매각할 경우 발생할 법인세 부담을 회피하려는 의도도 있었다고 봄이 상당하다",
-     "prop": "w.avoidance"
+     "prop": "w.saving = .alsoIntended",
+     "disputed": true,
+     "note": "주가관리라는 주된 목적 외에 법인세 부담을 회피하려는 의도도 있었다는 대법원의 판단이다."
+    },
+    {
+     "name": "a2",
+     "src": "s18",
+     "quote": "원고 회사가 이 사건 자기주식에 관하여 이 사건 개인주주들과 명의신탁약정을 함에 있어",
+     "prop": "w.ownerDiffers",
+     "disputed": false
     }
    ],
-   "goal": "¬ NoAvoidance w",
+   "goal": "Deemed w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
-    "avoidance_any_tax",
-    "avoidance_incidental"
+    "avoidance_mixed",
+    "avoidance_any_tax"
    ],
    "status": "proved",
-   "proof": "apply not_noAvoidance_of_avoidance\n· simp [Lacks, hf.f1]\n· exact ha.a1",
-   "model": "lawBefore := some 6780\navoidance := True",
-   "note": "조세회피 목적이 없다는 원심 판단(s11)을 대법원이 배척하고 법인세 회피 의도도 있었다고 스스로 판단했다(s18). 사건은 파기환송되었으나 이 요건에 관한 대법원의 판단은 적극적이어서 요건 하나만 말하는 목표 ¬ NoAvoidance w로 옮겼다. 전제 a1은 조세회피 의도가 있다는 판단이고, 결론은 단서 제1호(개정 전 구법 갈래 포함)에 해당하지 않는다는 것이다.",
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a2⟩, not_noAvoidance_of_avoidance w ?_ ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· simp [Lacks, hf.f1]\n· cases h : w.reason <;> simp [h, ha.a1]",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nownerOverall := True\nsaving := .alsoIntended",
+   "note": "조세회피 목적이 없다는 원심 판단(s11)을 대법원이 배척하고 법인세 회피 의도도 있었다고 스스로 판단했다(s18). 그 판단에서 법리(s16)로 단서 제1호에 해당하지 않음을 끌어냈다. 무효라는 이유의 배제는 쟁점 1이 다룬다. 사건은 파기환송되었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제41조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6124"
+     }
+    ]
+   },
    "same_case_doctrine": [
     "avoidance_any_tax",
-    "avoidance_incidental"
+    "avoidance_mixed"
    ]
   }
  ]

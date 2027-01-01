@@ -262,7 +262,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ha.a1⟩\nsimp [Recorded, hf.f4]"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "옛 값(deemed)과 같다. 일방적 등기 여부의 증명책임(s10)에 따라 Unilateral이 인정되지 않은 사건이다.",
    "same_case_doctrine": [
     "unilateral_burden"
@@ -295,27 +295,28 @@
      "src": "s22",
      "quote": "원고의 명의를 빌어 매수만 하였을 뿐 원고명의로의 소유권이전등기는 경료하지 아니한 채 이를 타에 전매한 사실",
      "prop": "w.record = .none"
-    },
-    {
-     "name": "f4",
-     "src": "s22",
-     "quote": "원고명의로의 소유권이전등기는 경료하지 아니한 채",
-     "prop": "w.regDate = none",
-     "note": "명의자 앞으로 등기를 하지 않았으므로 등기를 한 날이 없다."
     }
    ],
    "assessments": [],
-   "goal": "¬ Deemed w",
-   "doctrines_used": [
-    "no_registration"
-   ],
+   "goal": "¬ NameLent w",
+   "doctrines_used": [],
    "status": "proved",
-   "proof": "have _ := hf.f2\napply not_deemed_of_not_recorded\n· simp [Recorded, hf.f3]\n· simp [hf.f3]\n· simp [Lacks, hf.f1, hf.f4]",
+   "proof": "intro h\nhave hr := h.2.2.1\nsimp [Recorded, hf.f3] at hr",
    "model": "asset := .land\nrecord := .none",
-   "note": "s22는 원심이 인정한 사실을 소개한 문장이고 대법원은 그 사실을 전제로 원심의 법리오해를 지적했다(s28~s30). 어느 필지인지는 원심이 확정하지 않았다(s22 괄호). 이 쟁점은 등기를 하지 않은 토지 부분에 한한다.",
-   "same_case_doctrine": [
-    "no_registration"
-   ]
+   "note": "s22는 원심이 인정한 사실을 소개한 문장이고 대법원은 그 사실을 전제로 원심의 법리오해를 지적했다(s28~s30). 어느 필지인지는 원심이 확정하지 않았다(s22 괄호). 이 쟁점은 등기를 하지 않은 토지 부분에 한한다. (2027-01) 등기일이 없다는 것(regDate = none)에서 구법 사건이 아니라는 결론이 나오던 것을 없애고, 법원이 판단한 조항(제1항)에 맞춰 목표를 ¬ NameLent w로 바꿨다. 조문 문언으로 선다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세법",
+      "article": "제32조의2 제1항",
+      "quote": "그 명의자로 등기등을 한 날에 실질소유자가 그 명의자에게 증여한 것으로 본다",
+      "via": "86누341 s8"
+     }
+    ],
+    "goal_matches": "결론 문장(s27)은 등기를 하지 않은 토지에 \"위의 증여의제 규정\", 곧 실질소유자와 명의자가 다른 경우에 관한 상속세법 제32조의2 제1항(s26)이 적용되지 않는다는 것뿐이다"
+   }
   }
  ]
 }

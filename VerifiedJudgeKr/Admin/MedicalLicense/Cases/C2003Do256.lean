@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "제1심 공동피고인 1은 이미 자신의 명의로 위 내과정신과의원을 개설하였음에도" -/
   f1 : w.ownClinic = some true
   /-- [s20] 원문: "제1심 공동피고인 1이 1999. 5. 12. 피고인 1의 면허로 강남구 논현동에 ☆정신과의원을 개설한" -/
-  f2 : w.secondClinic = some true
+  f2 : w.openedSecond = some true
   /-- [s20] 원문: "제1심 공동피고인 1은 주로 위 ☆정신과의원에서 진료를 하고" -/
   f3 : w.practicedSecond = some true
   /-- [s20] 원문: "1999. 5. 12. 피고인 1의 면허로 강남구 논현동에 ☆정신과의원을 개설한" -/
@@ -47,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) : DupClinic w := by
 def model : World :=
   { World.base with
     ownClinic := some true
-    secondClinic := some true
+    openedSecond := some true
     practicedSecond := some true
     clinicDate := some 19990512
     secondCorp := some false }

@@ -79,8 +79,8 @@
    "old_note": "근저당권은 1~3순위가 1982. 3. 16.~1989. 7. 31., 4·5순위가 1990. 2. 8.(판결 이유 중 1990. 2. 9.로도 기재), 6·7순위가 1993년·1995년 설정되었고, 피고는 1998. 3. 1. 보증금 2,000만 원으로 임차·입주, 3. 9. 전입하였다. 원심은 개정 시행령을 적용해 4·5순위 근저당권에 대해 700만 원",
    "court_conclusion": "unlawful",
    "conclusion": {
-    "src": "s8",
-    "quote": "개정 시행령의 규정이 막바로 개정법의 시행시점으로 소급하여 위 4, 5순위 근저당권에 대하여 적용될 수는 없는 것이다"
+    "src": "s9",
+    "quote": "피고의 위 임차보증금 반환채권 중 700만 원의 범위에서는 원고의 4, 5순위 근저당권에 우선하는 것으로 판단하였으니, 원심에는 주택임대차보호법 제8조, 같은법시행령 제3조에 관한 해석을 그르쳐 판결 결과에 영향을 미친 위법이 있다 할 것이고"
    },
    "findings": [
     {
@@ -130,7 +130,20 @@
     "old_decree_survives"
    ],
    "goal": "SmallBarred w",
-   "proof": "obtain ⟨r, hr, h1, h2⟩ := hf.f6\nrefine Or.inl ⟨hf.f5, r, 20000000, hr, hf.f2, by omega, by omega, ?_⟩\nintro l lim h\ncases l <;> simp [limit] at h <;> omega"
+   "proof": "obtain ⟨r, hr, h1, h2⟩ := hf.f6\nrefine Or.inl ⟨hf.f5, r, 20000000, hr, hf.f2, by omega, by omega, ?_⟩\nintro l lim h\ncases l <;> simp [limit] at h <;> omega",
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법 시행령",
+      "article": "제3조 제1항",
+      "quote": "소액보증금의 범위를 서울특별시 및 직할시에서는 500만원이하, 기타의 지역에서는 400만원이하로 한다",
+      "file": "kr/주택임대차보호법/시행령.md",
+      "promulgation": "12283"
+     }
+    ]
+   }
   }
  ]
 }

@@ -254,7 +254,10 @@
     "registered_union_only"
    ],
    "goal": "CannotApplyMediation w",
-   "proof": "exact hf.f1"
+   "proof": "exact hf.f1",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

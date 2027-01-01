@@ -23,7 +23,7 @@ namespace I1
 법원의 결론: 그 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다
 [s19] 원문: "산업별·직종별·지역별 단위노동조합이 가지는 고유한 단체교섭권이나 단체협약 체결권이 제한된다고 할 수는 없다"
 
-이 판결이 스스로 세운 법리로 증명함: before_single_channel, extension_no_limit
+이 판결이 스스로 세운 법리로 증명함: before_single_channel, extension_no_limit, industrial_not_plural
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,13 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권자는 전국의 언론 산업 및 관련 사업 근로자 등을 그 조직대상으로 한 초기업적인 산업별 단위노동조합이고" -/
   f2 : w.industrialUnion = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "독자적으로 단체교섭 및 단체협약체결 능력을 가지고 있다고 할 수 없으므로" -/
-  a1 : w.branchIndependent = some false
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BargainingDespiteExtension w := by
-  exact fun _ => ⟨⟨_, hf.f1, by decide⟩, hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : BargainingDespiteExtension w := by
+  exact fun _ => ⟨⟨_, hf.f1, by decide⟩, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,11 +43,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : BargainingD
 def model : World :=
   { World.base with
     demandOn := some 20100212
-    industrialUnion := some true
-    branchIndependent := some false }
+    industrialUnion := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -64,9 +58,9 @@ namespace I2
 ## 쟁점 2010마1193-2 — 검증용(사후 검증)
 
 법원의 결론: 그 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다
-[s15] 원문: "사용자는 구 노조법 부칙 제5조 제3항 등을 근거로 각 노동조합과의 단체교섭을 연기하거나 거부하는 것을 정당화할 수는 없다"
+[s15] 원문: "각 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다 할 것이고, 사용자는 구 노조법 부칙 제5조 제3항 등을 근거로 각 노동조합과의 단체교섭을 연기하거나 거부하는 것을 정당화할 수는 없다"
 
-이 판결이 스스로 세운 법리로 증명함: before_single_channel
+이 판결이 스스로 세운 법리로 증명함: before_single_channel, industrial_not_plural
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -77,13 +71,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권자는 전국의 언론 산업 및 관련 사업 근로자 등을 그 조직대상으로 한 초기업적인 산업별 단위노동조합이고" -/
   f2 : w.industrialUnion = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "독자적으로 단체교섭 및 단체협약체결 능력을 가지고 있다고 할 수 없으므로" -/
-  a1 : w.branchIndependent = some false
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SeparateBargaining w := by
-  exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : SeparateBargaining w := by
+  exact ⟨⟨_, hf.f1, by decide⟩, hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -91,11 +80,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SeparateBar
 def model : World :=
   { World.base with
     demandOn := some 20100212
-    industrialUnion := some true
-    branchIndependent := some false }
+    industrialUnion := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

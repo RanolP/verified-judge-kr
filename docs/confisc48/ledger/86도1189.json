@@ -119,8 +119,9 @@
     {
      "name": "f3",
      "src": "s11",
-     "quote": "금 120만원을 받아",
-     "prop": "w.asset = some .tangible"
+     "quote": "군납시 잘 보아 달라는 명목으로 네 차례에 걸쳐 금 120만원을 받아",
+     "prop": "∃ a, w.asset = some a ∧ a ≠ .loanPrincipal",
+     "note": "받은 것이 돈이고 빌린 돈이라는 말이 없이 잘 보아 달라는 명목으로 받았다. 현금인지 송금인지는 말하지 않아 빌린 원금이 아니라는 것만 옮겼다."
     },
     {
      "name": "f4",
@@ -166,13 +167,16 @@
    "goal": "Collectible w",
    "doctrines_used": [
     "returned_equivalent",
-    "spent_own"
+    "spent_bribe"
    ],
    "status": "proved",
-   "proof": "refine ⟨by simp [InForce, hf.f2], ?_, Or.inl hf.f5, Or.inl hf.f6, ?_, hf.f9, ?_, ?_, ?_⟩\n· simp [ObjectOk, NotPrincipal, hf.f1, hf.f3, hf.f4]\n· rcases hf.f8 with h | h | h <;> simp [Attributed, TakerKeeps, hf.f1, hf.f7, h]\n· simp [hf.f1]\n· simp [VictimBar, hf.f1]\n· simp [SpecialExcludes, hf.f1]",
+   "proof": "refine ⟨by simp [InForce, hf.f2], ?_, Or.inl hf.f5, Or.inl hf.f6, ?_, hf.f9, ?_, ?_, ?_⟩\n· simp [ObjectOk, NotPrincipal, hf.f1, hf.f4]; exact hf.f3\n· rcases hf.f8 with h | h | h <;> simp [Attributed, TakerKeeps, hf.f1, hf.f7, h]\n· simp [hf.f1]\n· simp [VictimBar, hf.f1]\n· simp [SpecialExcludes, hf.f1]",
    "model": "basis := .bribe134\nasset := some .tangible\nlink := some .bribeTaken\ncrimeFact := some .convicted\nstate := some .gone\nside := some .taker\nflow := some .returnedEquivalent\nquantifiable := some true",
-   "note": "같은 금액을 돌려준 경우에도 결론이 같다는 것을 흐름의 세 경우 모두에서 증명했다. spent_own의 출처(99도963)는 이 판결보다 뒤다. 범행일이 판결문에 없어 시행일은 묻지 않았다.",
-   "same_case_doctrine": []
+   "note": "같은 금액을 돌려준 경우에도 결론이 같다는 것을 흐름의 세 경우 모두에서 증명했다. spent_bribe의 출처(2011도9585)는 이 판결보다 뒤다. 범행일이 판결문에 없어 시행일은 묻지 않았다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

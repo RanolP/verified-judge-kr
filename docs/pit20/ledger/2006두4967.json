@@ -142,22 +142,32 @@
     "src": "s15",
     "quote": "소득세법 제20조 제1항 제1호 (가)목 소정의 근로소득에 해당하지 않는다고 판단하였는바"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s14",
      "quote": "이 사건 3개 법인의 주주에 불과한 원고",
-     "prop": "w.laborProvided = some false"
+     "prop": "w.onlyShareholder = some true",
+     "disputed": true,
+     "note": "인정사실을 줄여 적은 말이지만 \"불과한\"에 평가가 섞여 있어 판단으로 받는다."
     }
    ],
-   "assessments": [],
-   "doctrines_used": [],
-   "model": "laborProvided := some false",
+   "doctrines_used": [
+    "labor_scope"
+   ],
+   "model": "onlyShareholder := some true",
    "status": "proved",
    "goal": "¬ PaidForLabor w",
-   "proof": "intro h\nexact absurd (hf.f1.symm.trans h.1) (by decide)",
-   "note": "법원은 (가)목 근로소득이 아니라고만 판단했다. 상여 처분·경영자 여부를 말한 문장이 없어 그 부정 사실은 넣지 않았다. \"주주에 불과한 원고\"를 근로 제공 없음으로 읽은 것은 사람이 확인할 것.",
-   "same_case_doctrine": []
+   "proof": "intro h\nexact h.2.1 ha.a1",
+   "note": "\"주주에 불과한 원고\"를 근로 제공 없음으로 바꾸어 읽던 것을 적힌 말 그대로(주주일 뿐) 판단 전제로 받고, 근로소득은 근로가 전제라는 규칙에서 끌어냈다. 상여 처분·경영자 여부를 말한 문장은 없다.",
+   "same_case_doctrine": [
+    "labor_scope"
+   ],
+   "strength": {
+    "goal_matches": "판단한 것은 (가)목의 근로소득에 해당하지 않는다는 것뿐이다(s15).",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

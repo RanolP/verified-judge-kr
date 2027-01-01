@@ -122,8 +122,9 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "원고가 제시하는 설계비대장",
-     "prop": "w.submittedForReview = true"
+     "quote": "금전출납부 및 설계대장만을 기장하여 왔을",
+     "prop": "w.submittedForReview = true",
+     "note": "기장·비치한 자료가 있었다. s8이 \"그 제시자료\"라고 부른다."
     },
     {
      "name": "f3",
@@ -132,25 +133,23 @@
      "prop": "w.noDefectPointedOut = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "총수입금액을 쉽게 산출할 수 있다",
-     "prop": "w.futilityNotShown",
-     "note": "원심 판단, s9·s13이 수긍. 94누15202 예외의 배제."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "procedure"
+    "procedure",
+    "estimate_burden"
    ],
    "status": "proved",
-   "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inl hf.f3, ha.a1⟩",
-   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true\nfutilityNotShown := True",
+   "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inl hf.f3, h⟩",
+   "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
    "same_case_doctrine": [
     "procedure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8~s13에 조사해도 결정할 수 없음이 명백하다는 예외 사정은 주장도 판단도 없다. s8은 오히려 총수입금액을 쉽게 산출할 수 있다고 인정했다."
+   },
+   "note": "결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다. 부당성을 지적하고 새 자료를 요구한 흔적이나 증명이 없다는 것은 추계의 요건을 과세관청이 증명한다는 법리로 받쳤다."
   }
  ]
 }

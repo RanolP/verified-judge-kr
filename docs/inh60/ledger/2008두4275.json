@@ -179,13 +179,36 @@
      "name": "a1",
      "src": "s14",
      "quote": "부관훼리가 상증법 시행규칙 제17조의3 제1항 각 호의 어느 하나에 해당한다고 볼 증거도 없으므로",
-     "prop": "¬ w.atypicalYears"
+     "prop": "¬ AtypicalGround w",
+     "disputed": false,
+     "note": "증거가 없다는 원심 판단을 각 호의 사유가 없다는 판단으로 받았다. 원고들이 주장한 것은 상속개시일이 속한 사업연도의 순손익까지 넣어야 한다는 것이다(s14)."
     }
    ],
    "goal": "ProfitBasisRight w",
    "proof": "exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f3]; decide, by rw [hf.f3]; decide, hf.f4, hf.f6, ha.a1⟩",
    "doctrines_used": [],
-   "note": "산식 선택만이다. 순손익액 산정의 잘못(쟁점 3)은 따로다. 중심으로 다툰 것은 상속개시일이 속한 사업연도의 순손익을 넣어야 하는지이고, 규칙 제17조의3 사유가 없다는 판단은 증거가 없다는 원심 판단을 전제로 받았다."
+   "note": "산식 선택만이다. 순손익액 산정의 잘못(쟁점 3)은 따로다. 중심으로 다툰 것은 상속개시일이 속한 사업연도의 순손익을 넣어야 하는지이고, 규칙 제17조의3 사유가 없다는 판단은 증거가 없다는 원심 판단을 전제로 받았다.",
+   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨?_⟩⟩\nsimp [AtypicalGround, model, World.base]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15가 정당하다고 한 것은 시행령 제56조 제1항 제1호의 가액에 의한 순손익가치로 평가한 것이 적법하다는 원심 판단(s14)이고 목표도 그것이다. 순손익액 계산의 잘못은 -3에서 따로 판단했다.",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제56조 제1항",
+      "quote": "1주당 최근 3년간의 순손익액의 가중평균액은 제1호의 가액으로",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "17459"
+     },
+     {
+      "law": "상속세및증여세법 시행규칙",
+      "article": "제17조의3 제1항",
+      "quote": "다음 각호의 1에 해당하는 사유로 1주당 최근 3년간의 순손익액의 가중평균액으로 평가하는 것이 불합리한 경우를 말한다",
+      "file": "kr/상속세및증여세법/시행규칙.md",
+      "promulgation": "256"
+     }
+    ]
+   }
   },
   {
    "id": "2008두4275-3",

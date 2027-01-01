@@ -242,7 +242,10 @@
    "note": "원고가 주장한 사정(지상권의 존속기간이 99년인 점 등)만으로 달리 보기 어렵다는 판단(s36)은 다툰 평가라서 전제로 받지 않았다. 특별한 사정의 유무까지 정한 `Liable`이 아니라 지위에 따른 원칙만 증명했다.",
    "same_case_doctrine": [
     "borrow_includes_superficies"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

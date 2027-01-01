@@ -430,7 +430,10 @@
    "proof": "obtain ⟨a, d, ho⟩ := hf.f4\nobtain ⟨o, hm, hacq⟩ := hf.f5\nhave hd := hf.f6 o hm hacq\nsimp [ho] at hm\nrcases hm with rfl | rfl\n· simp at hacq hd\n  subst hacq\n  subst hd\n  apply not_oneHouse_of_not_single\n  apply not_single_of_only w { acquired := some 20190419 }\n  · refine ⟨by simp [ho], ?_, ?_⟩\n    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n    · intro o' ho' hc\n      simp [ho] at ho'\n      rcases ho' with rfl | rfl\n      · simp [Counts, Holding.heldAt, hf.f3] at hc\n      · rfl\n  · rintro (⟨_, a, t, ha, _, _, hs, _⟩ | ⟨h, _⟩ | ⟨_, h | h⟩)\n    · simp at ha\n      subst ha\n      have h1 := hs { acquired := some 20151207, disposed := some 20210113 } (by simp [ho])\n      simp [InHousehold, IsHouse, Holding.heldAt] at h1\n    · simp at h\n    · simp [MarriageOk] at h\n    · simp [MergeOk] at h\n· simp at hacq",
    "model": "decreeBefore := some 32654\ntransfer := some 20211126\nacquired := some 20170420\nothers := [{ acquired := some 20151207, disposed := some 20210113 }, { acquired := some 20190419 }]",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨some 20151207, some 20210113, ?_⟩, ⟨{ acquired := some 20151207, disposed := some 20210113 }, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
-   "note": "양도일 현재 세대의 다른 주택은 ㉢주택 하나이고(㉠주택은 2021. 1. 13. 처분), ㉢주택 취득 당시 세대가 ㉠주택도 가지고 있었으므로 일시적 2주택 특례(SoleAt)가 성립하지 않는다. 법원이 가정적으로 덧붙인 제154조 제5항 단서의 보유기간 기산일 판단(s45)과 신뢰보호원칙 판단은 증명에 쓰지 않았다. 날짜는 모두 소유권이전등기일이다(f3의 note).",
+   "note": "양도일 현재 세대의 다른 주택은 ㉢주택 하나이고(㉠주택은 2021. 1. 13. 처분), ㉢주택 취득 당시 세대가 ㉠주택도 가지고 있었으므로 일시적 2주택 특례(SoleAt)가 성립하지 않는다. 법원이 가정적으로 덧붙인 제154조 제5항 단서의 보유기간 기산일 판단(s45)과 신뢰보호원칙 판단은 증명에 쓰지 않았다. 날짜는 모두 소유권이전등기일이다(f3의 note). [검토] 신규 주택 취득 당시 이미 2주택이던 세대가 뒤에 하나를 처분한 경우에도 특례가 없다는 마지막 걸음은 이 사건(2024누20314·2024두55426)에만 있다. 2007두26544는 양도 당시 4주택인 경우라 일부 근거다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": []
   }
  ]

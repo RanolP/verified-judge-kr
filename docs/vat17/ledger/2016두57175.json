@@ -166,7 +166,10 @@
    "doctrines_used": [
     "joint_cost_taxable"
    ],
-   "note": "법리의 문장(s16 ③)은 원심의 것이고 이 법원이 정당하다고 했다(s17)."
+   "note": "법리의 문장(s16 ③)은 원심의 것이고 이 법원이 정당하다고 했다(s17).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

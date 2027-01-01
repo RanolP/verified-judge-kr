@@ -191,26 +191,41 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "오스트리아 및 룩셈부르크 거주자 범위",
-     "prop": "w.nonGermanResidentMembers = true"
-    }
-   ],
-   "assessments": [
+     "quote": "독일에서 포괄적인 납세의무를 부담하는 독일 거주자",
+     "prop": "Country.germany ∈ w.memberResidences"
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s9",
-     "quote": "그렇지 않은 오스트리아 및 룩셈부르크 거주자",
-     "prop": "¬ w.membersComprehensivelyLiable"
+     "quote": "오스트리아 및 룩셈부르크 거주자",
+     "prop": "Country.austria ∈ w.memberResidences"
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "오스트리아 및 룩셈부르크 거주자",
+     "prop": "Country.luxembourg ∈ w.memberResidences"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "대한민국과 독일연방공화국 간의 소득과 자본에 대한 조세의 이중과세회피와 탈세방지를 위한 협정",
+     "prop": "w.treatyState = some .germany"
     }
    ],
-   "goal": "NonMemberShareAtDomesticRate w",
+   "goal": "TreatyShare w .germany ∧ DomesticRateShare w .austria ∧ DomesticRateShare w .luxembourg",
    "doctrines_used": [
-    "transparent_share"
+    "transparent_share",
+    "resident_liable"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "model": "nonGermanResidentMembers := true\nmembersComprehensivelyLiable := False",
-   "same_case_doctrine": []
+   "proof": "refine ⟨⟨hf.f1, _, hf.f4, rfl⟩, ⟨hf.f2, _, hf.f4, ?_⟩, ⟨hf.f3, _, hf.f4, ?_⟩⟩ <;> (intro h; unfold LiableIn at h; cases h)",
+   "model": "memberResidences := [.germany, .austria, .luxembourg]\ntreatyState := some .germany",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9~s11이 이 쟁점에서 판단한 것은 구성원의 거주지에 따라 독일 거주자 몫에는 조약의 제한세율을, 오스트리아·룩셈부르크 거주자 몫에는 국내세율을 적용한다는 것뿐이다(제한세율이 5%가 아니라 15%인 까닭은 -2)."
+   }
   },
   {
    "id": "2016두865-2",

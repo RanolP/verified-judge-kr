@@ -29,14 +29,16 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "2006. 9. 29. 원고 소유의 김포시 대곶면" -/
   f1 : w.seizedForDelinquency = some 20060929
-  /-- [s9] 원문: "2007. 1. 3.에 2001년 제2기분 부가가치세 86,424,963원의 부과처분을 하고" -/
-  f2 : w.dispDate = some 20070103
+  /-- [s9] 원문: "2007. 1. 3.에 2001년 제2기분 부가가치세 86,424,963원의 부과처분을 하고, 2007. 6. 1.에 2002년 제1기분 부가가치세 67,495,411원의 부과처분을 한 사실" -/
+  f2 : w.dispDate = some 20070103 ∨ w.dispDate = some 20070601
   /-- [s10] 원문: "납기 전 징수의 사유가 있었으므로 과세전적부심청구에 대한 결정이 있기 전이라도 과세처분을 할 수 있었다는 피고의 주장" -/
   f3 : w.waitRaised = some [.earlyCollection]
 
 theorem holding (w : World) (hf : Findings w) : ¬ WaitDefect w := by
   intro h
-  exact h.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, hf.f2, by decide⟩)
+  rcases hf.f2 with h2 | h2
+  · exact h.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, h2, by decide⟩)
+  · exact h.2.2 .earlyCollection (by simp [hf.f3]) (Or.inl ⟨_, _, hf.f1, h2, by decide⟩)
 
 #assert_no_extra_axioms holding
 

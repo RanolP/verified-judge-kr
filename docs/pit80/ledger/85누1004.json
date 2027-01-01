@@ -161,7 +161,10 @@
    "model": "revenueByAudit := true\nextraExpenseUnproven := true",
    "same_case_doctrine": [
     "omitted_expense"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

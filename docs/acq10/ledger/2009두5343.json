@@ -726,7 +726,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "당해 과세물건인 송전철탑을 취득하기 위하여 필요ㆍ불가결한 준비행위 또는 그 수반행위에 소요된 것이므로",
-     "prop": "w.necessaryPrep"
+     "prop": "w.necessaryPrep",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -739,7 +740,10 @@
     "necessary_prep"
    ],
    "goal": "CostGrounded w",
-   "proof": "exact ⟨hf.f4, .prep, ha.a1⟩"
+   "proof": "exact ⟨hf.f4, .prep, ha.a1⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

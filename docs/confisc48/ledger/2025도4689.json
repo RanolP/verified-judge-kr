@@ -172,13 +172,6 @@
      "note": "이 판결에서 ‘범죄수익은닉규제법’은 2022. 1. 4. 법률 제18672호로 개정되어 시행된 법을 가리킨다(s14). 정확한 범행일은 적혀 있지 않다."
     },
     {
-     "name": "f3",
-     "src": "s19",
-     "quote": "[별표]에 규정된 ‘중대범죄’에도 해당하지 아니하므로",
-     "prop": "w.predicate ≠ some .listed",
-     "note": "별표에 적힌 죄가 아니라는 것만 옮겼다."
-    },
-    {
      "name": "f4",
      "src": "s20",
      "quote": "전자금융거래법 위반 범행으로 취득한 범죄수익 31,500,000원",
@@ -186,14 +179,43 @@
      "note": "파기 사유는 법의 적용 시기이고 범행으로 취득한 금액은 이 법원이 그대로 빼서 계산했다(s25)."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s19",
+     "quote": "[별표]에 규정된 ‘중대범죄’에도 해당하지 아니하므로",
+     "prop": "w.predicate ≠ some .listed",
+     "note": "별표에 적힌 죄가 아니라는 판단만 받았다. 구 별표의 글이 법령 저장소에 없어 죄명에서 끌어내지 못했다. 상고심이 답한 것은 개정법을 시행 전 범행에 적용할 수 있는지다(s18, s19).",
+     "disputed": false
+    }
+   ],
    "doctrines_used": [],
    "status": "proved",
    "goal": "¬ Collectible w",
-   "proof": "apply not_collectible_of_object\nobtain ⟨d, hd, hlt⟩ := hf.f2\nhave hm : ¬ MajorCrime w := by\n  have h3 := hf.f3\n  cases hp : w.predicate with\n  | none => simp [MajorCrime, hp]\n  | some p =>\n    cases p with\n    | listed => exact absurd hp h3\n    | heavy =>\n      simp only [MajorCrime, hp, hd]\n      exact Nat.not_le.mpr hlt\n    | neither => simp [MajorCrime, hp]\nsimp [ObjectOk, hf.f1, PocaObject, hm, hf.f4]",
+   "proof": "apply not_collectible_of_object\nobtain ⟨d, hd, hlt⟩ := hf.f2\nhave hm : ¬ MajorCrime w := by\n  have h3 := ha.a1\n  cases hp : w.predicate with\n  | none => simp [MajorCrime, hp]\n  | some p =>\n    cases p with\n    | listed => exact absurd hp h3\n    | heavy =>\n      simp only [MajorCrime, hp, hd]\n      exact Nat.not_le.mpr hlt\n    | neither => simp [MajorCrime, hp]\nsimp [ObjectOk, hf.f1, PocaObject, hm, hf.f4]",
    "model": "basis := .poca\ncrimeDate := some 20220103\npredicate := some .heavy\nlink := some .acquired",
    "note": "몫은 별지 범죄일람표 (1) 순번 11, 12, 14 내지 16번 범행으로 얻은 31,500,000원이다. 나머지 84,429,658원은 추징했다(s25).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "범죄수익은닉의 규제 및 처벌 등에 관한 법률",
+      "article": "제2조 제1호",
+      "quote": "재산상의 부정한 이익을 취득할 목적으로 범한 죄로서 별표에 규정된 죄(이하 \"중대범죄\"라 한다)",
+      "file": "kr/범죄수익은닉의규제및처벌등에관한법률/법률.md",
+      "promulgation": "17263",
+      "note": "행위 당시의 법"
+     },
+     {
+      "law": "범죄수익은닉의 규제 및 처벌 등에 관한 법률",
+      "article": "부칙 제2조",
+      "quote": "이 법의 개정규정은 이 법 시행 후 발생한 범죄행위부터 적용한다",
+      "file": "kr/범죄수익은닉의규제및처벌등에관한법률/법률.md",
+      "promulgation": "18672"
+     }
+    ]
+   }
   }
  ]
 }

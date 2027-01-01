@@ -384,27 +384,23 @@
      "src": "s30",
      "quote": "유가증권의 매입이라는 형식에 불구하고 실질적으로는 자금을 대여한 것",
      "prop": "w.form = .lending",
-     "note": "사채 인수의 실질을 대여로 본 것은 원심의 판단(s31에서 수긍)이라 인정사실이 아니라 판단 전제로 받았다."
+     "note": "사채 인수의 실질을 대여로 본 것은 원심의 판단(s31에서 수긍)이라 인정사실이 아니라 판단 전제로 받았다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s29",
      "quote": "특수관계자인",
      "prop": "Related w",
-     "note": "소외 2 주식회사가 특수관계자라는 원심 판단(s29-s30, s31에서 수긍). 출자관계 등 원자 사실은 판결문에 없다."
-    },
-    {
-     "name": "a3",
-     "src": "s44",
-     "quote": "소외 1 주식회사의 차입금 이자율 중 높은 것과 이 사건 후순위사채의 이자율과의 차액에 해당하는 금액을 인정이자로 계산하여 익금산입한 것은 적법하다고 판단하였다",
-     "prop": "∃ h, w.higherBorrowingRate = some h ∧ Market w h ∧ w.price < h",
-     "note": "차입금 이자율 중 높은 것을 기준 이자율(시가)로 삼아 그 차액을 인정이자로 본 것이 적법하다는 판단. 수치가 없어 존재 명제로 받았다."
+     "note": "소외 2 주식회사가 특수관계자라는 원심 판단(s29-s30, s31에서 수긍). 출자관계 등 원자 사실은 판결문에 없다.",
+     "disputed": false
     },
     {
      "name": "a4",
      "src": "s42",
      "quote": "경제적 합리성을 결한 비정상적인 것",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -412,10 +408,14 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a2, ?_, ha.a4⟩\nsimp only [TypeMet, ha.a1]\nobtain ⟨h, _, hm, hlt⟩ := ha.a3\nexact ⟨h, hm, hlt, Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))⟩",
+   "proof": "refine ⟨ha.a2, ?_, ha.a4⟩\nhave h11 : Rate2011Off w := by simp [Rate2011Off, decreeLacks, hf.f2]\nhave h09 : Rate2009Off w := by simp [Rate2009Off, decreeLacks, hf.f2]\nhave h07 : Rate2007Off w := by simp [Rate2007Off, decreeLacks, hf.f2]\nhave hg : ∀ m d, GapOk w m d := fun _ _ => Or.inl (Or.inl (by simp [decreeLacks, hf.f2]))\nhave hp := hf.f3\nsimp only [TypeMet, ha.a1]\ncases hh : w.higherBorrowingRate with\n| none => exact Or.inl ⟨w.overdraftRate, .overdraft h11 h09 h07 (Or.inl hh), hp, hg _ _⟩\n| some h =>\n  by_cases hle : w.overdraftRate ≤ h\n  · refine Or.inl ⟨h, .higher h h11 h09 h07 hh hle ?_ ?_, by omega, hg _ _⟩\n    · intro ho\n      have := ho.2.2.2.2\n      omega\n    · simp [Housing2004On, decreeHas, hf.f2]\n  · exact Or.inl ⟨w.overdraftRate, .overdraft h11 h09 h07 (Or.inr (Or.inr (Or.inr ⟨h, hh, by omega⟩))), hp, hg _ _⟩",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\nprice := 0\noverdraftRate := 1\nhigherBorrowingRate := some 2\ntiesFromTaxpayer := [.investee (some 300)]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, by decide⟩, ⟨rfl, Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ⟨2, rfl, ?_, by decide⟩, by simp [model, World.base]⟩⟩\nrefine .rate 2 (Or.inl rfl) (.higher 2 ?_ ?_ ?_ rfl (by decide) ?_ ?_)\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· exact Or.inl (by simp [decreeLacks, model])\n· simp [OverdraftAgreed, model, World.base]\n· simp [Housing2004On, decreeHas, model]",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)",
+   "same_case_doctrine": [],
+   "note": "[2027-01 강도] 인정이자 계산이 적법하다는 원심 결론 구절에서 받던 전제를 뺐다: 약정 이자율이 당좌대월이자율보다 낮으면(f3) 더 높은 이자율의 차입금이 있든 없든 구 제47조의 이자율보다 낮다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

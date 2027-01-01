@@ -38,7 +38,8 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "피고는 원고가 이 사건 주식 양수 당시 소외 1 등이 출자에 의하여 지배하고 있던 소외 회사의 임원으로서 소외 1 등과 상증세법 시행령 제26조 제4항 제1호, 제19조 제2항 제2호 등이 규정한 특수관계에 있었음을 전제로" -/
   f5 : ∃ o t, w.grounds = [.reverse (.officerOfInvestee o t)]
 
-theorem holding (w : World) (hf : Findings w) : GroundsFail w := by
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  refine ⟨Or.inr ⟨hf.f1, by simp [Pre2004, hf.f2]⟩, ?_⟩
   obtain ⟨o, t, h⟩ := hf.f5
   refine ⟨by simp [h], ?_⟩
   intro g hg

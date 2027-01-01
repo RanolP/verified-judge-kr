@@ -102,24 +102,31 @@
     "src": "s12",
     "quote": "공동저작물이 아니라고 봄이 타당하다"
    },
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "가사 부분과 편곡 부분을 각각 분리하여 이용할 수 있으므로",
-     "prop": "¬ w.contributionsInseparable",
-     "note": "정의 규정의 요건 하나에 대한 이 법원의 판단."
-    }
-   ],
-   "model": "contributionsInseparable := False",
+   "assessments": [],
+   "model": "lyricsAndTuneByDifferentPeople := True",
    "status": "proved",
    "goal": "NotJointWork w",
-   "proof": "exact .separable ha.a1",
+   "proof": "exact .lyricsAndTune hf.f1",
    "doctrines_used": [
-    "separable_contributions"
+    "separable_contributions",
+    "lyrics_and_tune"
    ],
-   "note": "작사자에게 돌아갈 사용료 액수는 이 목표가 말하지 않는다. 행위 시기에 따라 구법 제2조 제13호 또는 현행 제21호.",
+   "note": "작사자에게 돌아갈 사용료 액수는 이 목표가 말하지 않는다. 행위 시기에 따라 구법 제2조 제13호 또는 현행 제21호. 가사와 편곡을 분리하여 이용할 수 있다는 마지막 한 걸음의 독립 근거는 없다(2004마639는 뮤지컬에 관한 판단이다).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s12)이 말한 것은 이 사건 노래가 제2조 제21호의 공동저작물이 아니라는 것이고 목표도 그것이다."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s11",
+     "quote": "원고가 가사 부분을 새로이 창작하고, 소외 1과 소외 2(이하 ‘편곡자들’이라 한다)가 악곡 부분을 편곡함으로써 만들어진 것인 사실",
+     "prop": "w.lyricsAndTuneByDifferentPeople",
+     "note": "원심 인정. [s12]가 이 사실관계를 그대로 쓴다."
+    }
+   ],
    "same_case_doctrine": [
+    "lyrics_and_tune",
     "separable_contributions"
    ]
   }

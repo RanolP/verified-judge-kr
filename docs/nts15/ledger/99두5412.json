@@ -178,7 +178,11 @@
    "goal": "¬ AuthorityBreach w",
    "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
    "model": "reliedActs := [.unawareAssessment]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22의 결론은 신의칙을 위반한 것이 아니라는 것뿐이다. 비과세관행은 쟁점 2가 다룬다"
+   }
   },
   {
    "id": "99두5412-2",

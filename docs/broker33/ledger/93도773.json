@@ -181,7 +181,10 @@
     "speculation_brokerage"
    ],
    "goal": "¬ Violation w",
-   "proof": "intro v\nsimp only [Violation, hf.f3] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2"
+   "proof": "intro v\nsimp only [Violation, hf.f3] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

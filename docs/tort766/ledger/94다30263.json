@@ -100,20 +100,36 @@
     {
      "name": "a1",
      "src": "s9",
-     "quote": "1989.경까지는 부분적으로 기억력과 언어능력 및 사물의 변식능력이 있었다 하더라도 이는 정신적으로 그 기능이 지극히 저하된 상태의 것에 불과하고, 전체적·종합적으로 볼 때 그 인식능력이나 판단능력은 정상인의 그것에 훨씬 미치지 못하였으므로, 그 때까지는 비록 원고가 이 사건 사고로 부상당하였다는 사실을 알게 되었다 하더라도 그런 정도로는 위 법조항에서 말하는 손해 및 가해자에 대하여 현실적이고도 구체적으로 인식하였다고 할 수는 없다",
-     "prop": "∀ k, w.knewOn k → 19890101 ≤ k",
-     "note": "원심 판단(대법원 수긍). '1989.경까지는 … 인식하였다고 할 수는 없다'를 안 날이 1989년보다 앞서지 않는다는 뜻으로 옮겼다('1989.경'은 그 해의 범위로 보아 가장 이른 날을 썼다)."
+     "quote": "그 인식능력이나 판단능력은 정상인의 그것에 훨씬 미치지 못하였으므로, 그 때까지는 비록 원고가 이 사건 사고로 부상당하였다는 사실을 알게 되었다 하더라도 그런 정도로는",
+     "prop": "∀ d, w.ableToKnow d → 19890101 ≤ d",
+     "note": "원심 판단(대법원 수긍). '그 때까지'는 같은 문장의 '1989.경까지'다. 그 해의 범위로 보아 가장 이른 날을 썼다. 정신적 능력이 있었는지만 받고, 안 날로 이어지는 걸음은 규칙 `NotYetKnown.incapable`이 한다. 대법원은 이 능력의 유무가 사실인정의 문제라고 했다(s8).",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "knowing_capacity"
    ],
    "status": "proved",
-   "note": "법원이 판단한 것은 민법 제766조 제1항의 단기 기간뿐이어서 요건 목표 ¬ ShortLapsed w를 증명했다.",
-   "proof": "exact not_short_of_knew w 19910724 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19910724",
-   "same_case_doctrine": []
+   "note": "법원이 판단한 것은 민법 제766조 제1항의 단기 기간뿐이다.",
+   "proof": "refine ⟨19910724, hf.f1, not_done_of_unknown (n := 19890101) (fun e he => ?_) (by decide)⟩\nexact .incapable (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 19910724\nableToKnow := fun d => 19890101 ≤ d",
+   "same_case_doctrine": [
+    "knowing_capacity"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8~s10이 다룬 것은 민법 제766조 제1항의 단기소멸시효뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

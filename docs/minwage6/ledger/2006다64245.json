@@ -618,7 +618,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "tenure_counts"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006다64245-2",
@@ -686,7 +689,10 @@
    "status": "proved",
    "same_case_doctrine": [
     "weekly_holiday_counts"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006다64245-3",

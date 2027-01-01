@@ -92,25 +92,31 @@
     "src": "s9",
     "quote": "법리오해의 위법이 있다는 주장은 받아들일 수 없다"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s9",
-     "quote": "국세청의 기본통칙",
-     "prop": "w.ruleKind = .internalGuidance"
+     "quote": "국세청의 기본통칙은 과세관청 내부에 있어서 세법의 해석기준 및 집행기준을 시달한 행정규칙",
+     "prop": "w.ruleKind = .internalGuidance",
+     "note": "사실이 아니라 기본통칙의 성질에 관한 대법원의 판단이다. 상고이유는 양도 뒤에 개정된 기본통칙을 적용했다는 것이고 그 성질 자체는 다투지 않았다. 이를 해석 자료로 참작해도 되는지는 전제로 받지 않는다.",
+     "disputed": false
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "guidance_reference"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_kind w (by simp [hf.f1])",
+   "proof": "exact no_retro_of_kind w (by simp [ha.a1])",
    "model": "ruleKind := .internalGuidance",
    "same_case_doctrine": [
     "guidance_reference"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9가 배척한 상고이유는 양도 뒤에 개정된 기본통칙을 적용하였다는 것 하나다"
+   }
   }
  ]
 }

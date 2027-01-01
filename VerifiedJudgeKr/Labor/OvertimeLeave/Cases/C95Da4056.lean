@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 근로시간·휴게·휴일 규정의 적용에서 제외되지 않는다
 [s24] 원문: "원고들에 대하여는 근로기준법상의 근로시간, 휴게와 휴일에 관한 규정이 적용된다 할 것이다."
+
+이 판결이 스스로 세운 법리로 증명함: approval_not_shown
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,8 +30,14 @@ structure Findings (w : World) : Prop where
   /-- [s24] 원문: "피고가 청원경찰에 대하여 근로기준법상의 근로시간 등의 적용배제에 관한 노동부장관의 인가를 받았음에 대한 아무런 주장·입증이 없으므로" -/
   f1 : w.approval ≠ some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ WatchExempt w := by
-  exact fun h => hf.f1 h.2
+theorem holding (w : World) (hf : Findings w) : ¬ (w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ SupervisorExempt w ∨ w.confidentialWork) → ¬ Exempt63 w := by
+  intro ho he
+  rcases he with h | h | h | h | h
+  · exact ho (Or.inl h)
+  · exact ho (Or.inr (Or.inl h))
+  · exact hf.f1 h.2
+  · exact ho (Or.inr (Or.inr (Or.inl h)))
+  · exact ho (Or.inr (Or.inr (Or.inr h)))
 
 #assert_no_extra_axioms holding
 

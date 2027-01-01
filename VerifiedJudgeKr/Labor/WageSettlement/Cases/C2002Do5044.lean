@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고인은 1999. 5. 24. 공소외인 주식회사의 대표이사로 취임하였다가" -/
   f1 : w.role = some .corpRep
@@ -35,13 +35,20 @@ structure Findings (w : World) : Prop where
   f3 : w.endDate = some 19990930
   /-- [s7] 원문: "각 퇴직 근로자의 경우 그 지급 사유 발생일인 각 퇴직일" -/
   f4 : w.endKind = some .retire
+  /-- [s7] 원문: "같은 해 10월 4일 위 대표이사직에서 해임되었는데" -/
+  f5 : w.authEvent = some .leftOffice
+  /-- [s7] 원문: "피고인이 위 공소사실 부분에 대하여도 임금 체불에 대한 책임을 져야 될 사정이 있음을 인정할 만한 증거가 없다" -/
+  f6 : w.blameSpecial = some false
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
-  have _ := hf.f1
   have _ := hf.f4
-  refine exempt_of_lostAuthority w (Or.inr ?_)
-  simp only [hf.f2, WithinPeriod, hf.f3]
-  decide
+  refine exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f1, _, hf.f5⟩, Or.inr ⟨by simp [hf.f6], Or.inr ⟨?_, ?_⟩⟩⟩
+  · rintro ⟨r, hr, h⟩
+    rw [hf.f3] at hr
+    cases hr
+    exact absurd h (by decide)
+  · simp only [hf.f2, WithinPeriod, hf.f3]
+    decide
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +58,12 @@ def model : World :=
     role := some .corpRep
     authLost := some 19991004
     endDate := some 19990930
-    endKind := some .retire }
+    endKind := some .retire
+    authEvent := some .leftOffice
+    blameSpecial := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

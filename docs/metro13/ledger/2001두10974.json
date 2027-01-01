@@ -140,7 +140,10 @@
    "model": "eventKind := .relocation\nfromPlace := some .capital\neventPlace := some .seoul\npropPlace := some .capital",
    "same_case_doctrine": [
     "one_metro"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

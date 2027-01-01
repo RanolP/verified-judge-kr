@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s14] 원문: "이 사건 토지의 양도시기로서 이 사건 양도소득이 원고에게 귀속된 날은 이 사건 수용보상금의 공탁일인 2004. 12. 2.이 아니라 위 판결의 확정일인 2010. 5. 13.로 보아야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: matured
+이 판결이 스스로 세운 법리로 증명함: disputed_deposit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2010. 12. 27. 법률 제10408호로 개정되기 전의 것) 제98조" -/
   f1 : w.lawBefore = some 10408
@@ -39,16 +39,13 @@ structure Findings (w : World) : Prop where
   f5 : w.reg = some 20041216
   /-- [s12] 원문: "그 판결은 2010. 5. 13. 확정된 사실" -/
   f6 : w.suitFinal = some 20100513
-  /-- [s15] 원문: "이 사건 토지의 양도시기가 수용보상금의 공탁일인 2004. 12. 2.이라는 전제 아래" -/
-  f7 : w.premise = some (.on 20041202)
+  /-- [s15] 원문: "원고가 2005. 5. 1.부터 5. 31.까지 이 사건 토지의 양도로 인한 양도소득과세표준 확정신고를 하고 그 세액을 납부할 의무가 있음에도 이러한 의무를 이행하지 않았다는 이유로 원고에게 신고불성실가산세와 납부불성실가산세를 부과한 이 사건 처분" -/
+  f7 : w.premise = some (.inYear 2004)
+  /-- [s12] 원문: "이에 한국토지공사는 2004. 12. 2. 위 가처분결정이 있다는 이유로 이 사건 수용보상금을 공탁하고" -/
+  f8 : w.deposit = some (20041202, .disputed)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "위 공탁금에 관한 원고의 권리는 위 판결이 확정된 때에 비로소 그 실현의 가능성에 있어 상당히 높은 정도로 성숙·확정되었다고 할 것" -/
-  a1 : w.matured 20100513
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  exact (Timing.matured 20100513 ha.a1).unlawful hf.f7 (by simp [Premise.Fits])
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
+  exact (Timing.disputedDeposit 20100513 20041202 hf.f4 hf.f8 hf.f6).unlawful hf.f7 (by simp [Premise.Fits])
 
 #assert_no_extra_axioms holding
 
@@ -60,11 +57,11 @@ def model : World :=
     kind := .expropriation
     reg := some 20041216
     suitFinal := some 20100513
-    premise := some (.on 20041202)
-    matured := fun d => d = 20100513 }
+    deposit := some (20041202, .disputed)
+    premise := some (.inYear 2004) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

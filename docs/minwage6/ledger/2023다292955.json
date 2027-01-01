@@ -219,10 +219,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "구 최저임금법 시행령(2018. 12. 31. 대통령령 제29469호로 개정되기 전의 것) 제5조 제1항 제2호, 제3호",
-     "prop": "w.statedEra = some .old",
-     "note": "2013년~2018년의 기간에 관한 것이다. 2019년 뒤의 기간은 넣지 않는다."
+     "src": "s20",
+     "quote": "2013년부터 2015년까지의 법정 시간당 최저임금",
+     "prop": "w.workTo = some 20151231",
+     "note": "원심이 주휴시간을 넣어 견준 단축합의들 가운데 2013년 단체협약이 적용된 기간이다(s18: 2015년 단체협약까지 변동이 없었다). 2019년 뒤의 기간은 넣지 않는다."
     },
     {
      "name": "f2",
@@ -237,13 +237,17 @@
     "evasion_divisor"
    ],
    "status": "proved",
-   "model": "statedEra := some .old\nevasionTestHoliday := some true",
+   "model": "workTo := some 20151231\nevasionTestHoliday := some true",
    "same_case_doctrine": [
     "evasion_divisor"
    ],
-   "goal": "EvasionTestWrong w",
-   "proof": "exact ⟨Or.inr hf.f1, hf.f2⟩",
-   "note": "단축 합의가 탈법행위인지는 말하지 않는다(쟁점 1, 2). 같은 법리를 2023다237460(2024. 1. 4.)이 먼저 말했다."
+   "goal": "¬ w.special → EvasionTestWrong w",
+   "proof": "exact fun hs => ⟨Or.inl ⟨_, hf.f1, by decide⟩, hf.f2, hs⟩",
+   "note": "단축 합의가 탈법행위인지는 말하지 않는다(쟁점 1, 2). 같은 법리를 2023다237460(2024. 1. 4.)이 먼저 말했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s17)이 바로 \"특별한 사정이 없는 한\" 주휴시간을 뺀다는 것이고 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

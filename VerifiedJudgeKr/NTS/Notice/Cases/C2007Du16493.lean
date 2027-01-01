@@ -53,7 +53,7 @@ namespace I2
 법원의 결론: 그 고지 하자를 이유로는 처분이 취소·무효가 되지 않는다
 [s16] 원문: "원심의 판단은 모두 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: absorbed
+이 판결이 스스로 세운 법리로 증명함: absorbed, omission_voidable
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -63,8 +63,8 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "위 납세고지서에는 상속세총액과 그 산출근거만을 기재하였을 뿐 원고들의 각 상속지분에 따른 납부세액과 계산의 명세서가 첨부되어 있지 아니한 사실" -/
   f2 : .perPerson ∈ w.originalMissing
 
-theorem holding (w : World) (hf : Findings w) : NotInherited w := by
-  exact ⟨hf.f1, List.ne_nil_of_mem hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : NotInherited w .perPerson := by
+  exact ⟨hf.f1, hf.f2, Or.inl rfl⟩
 
 #assert_no_extra_axioms holding
 

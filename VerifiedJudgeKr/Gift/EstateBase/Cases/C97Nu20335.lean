@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s10] 원문: "그 사용 용도가 객관적으로 명백하다고 판단한 조처는 기록과 관계 증거에 비추어 보면, 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: usage_debt_repaid
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,11 +34,11 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여 그 사용 용도가 객관적으로 명백하다고 판단한 조처는 기록과 관계 증거에 비추어 보면, 정당한 것으로 수긍할 수 있고" -/
-  a1 : ¬ w.usageUnclear
+  /-- [s10] 원문: "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여" -/
+  a1 : w.spent = .debtRepaid
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Presumed w := by
-  exact not_presumed_of_clear w ha.a1
+  exact not_presumed_of_clear w (by simp [UsageUnclear, ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -44,7 +46,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Presumed
 def model : World :=
   { World.base with
     lawBefore := some 4662
-    source := .withdrawal }
+    source := .withdrawal
+    spent := .debtRepaid }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

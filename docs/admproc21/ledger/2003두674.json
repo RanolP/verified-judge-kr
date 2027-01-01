@@ -186,17 +186,21 @@
      "prop": "w.dispDate = 19980831"
     }
    ],
-   "goal": "¬ NoticeUnlawful w",
+   "goal": "¬ w.specialRefusal → ¬ NoticeUnlawful w",
    "status": "proved",
    "doctrines_used": [
     "refusal_not_adverse"
    ],
-   "proof": "exact not_notice_of_not_adverse w (by simp [Adverse, hf.f1])",
+   "proof": "exact fun hs => not_notice_of_not_adverse w (by simp [Adverse, hf.f1, hs])",
    "model": "act := .refusal\ndispDate := 19980831",
    "same_case_doctrine": [
     "refusal_not_adverse"
    ],
-   "note": "생략: 법원의 법리는 \"특별한 사정이 없는 한\"이라는 단서를 단다(s24). 판결문에 이 거부에 관한 특별한 사정은 적혀 있지 않지만, 그런 사정이 없다고 말한 구절도 없다. act = .refusal은 적혀 있지 않다는 뜻으로만 받았다."
+   "note": "법원의 법리는 \"특별한 사정이 없는 한\"이라는 단서를 단다(s24). 그 단서를 목표의 가정으로 드러냈다(2027-01). 전에는 act = .refusal이 \"판결문에 적혀 있지 않다\"는 뜻까지 지녔다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 이 사건 거부처분이 사전통지의 대상이 아니라고 보아 결론을 유지했고(s24, s25) 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

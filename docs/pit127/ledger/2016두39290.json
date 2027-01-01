@@ -601,7 +601,10 @@
    ],
    "goal": "DonorCostBasis w",
    "proof": "exact ⟨hf.f1, ⟨_, hf.f2, by decide⟩, _, hf.f3, by decide⟩",
-   "note": "취득가액을 본문에 따라 정한 부분만이다. 증여자의 취득가액(27,625,521,864원)과 세액은 셈하지 않았다."
+   "note": "취득가액을 본문에 따라 정한 부분만이다. 증여자의 취득가액(27,625,521,864원)과 세액은 셈하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

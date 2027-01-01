@@ -133,19 +133,24 @@
      "src": "s8",
      "quote": "마땅히 고려하여야 할 평가요인을 간과하여, 객관적이고 합리적인 방법으로 평가한 가액으로 보기 어려운데다가",
      "prop": "∀ e, e ∈ w.used → e.kind = .appraisal → ¬ w.sound e",
-     "note": "피고가 원용한 감정평가사 소외 2의 감정가액에 대한 이 법원의 판단이다."
+     "note": "피고가 원용한 감정평가사 소외 2의 감정가액에 대한 이 법원의 판단이다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
    "doctrines_used": [
-    "objective_value"
+    "objective_value",
+    "retrospective"
    ],
    "status": "proved",
    "proof": "obtain ⟨e, hu, hk, ho, hd, hamt⟩ := hf.f5\nexact not_lawful_market_of_not_market hf.f4 hu (not_market_of_not_sound (ha.a1 e hu hk))",
    "model": "act := some .old\ncause := .gift\nasset := .land\nmethod := .market\nused := [{ kind := .appraisal, amount := 333000, date := none, own := true, asOf := some 19950615 }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
    "note": "이 쟁점은 과세관청이 감정가액을 시가로 본 평가방법의 당부다. 대법원은 그 감정가액이 시가가 아니라는 원심 판단을 수긍했다(s8, s9). 다만 판결 전체로는 1995년도 개별공시지가가 감정가액을 웃돌아 처분 세액이 정당한 세액을 넘지 않을 개연성이 있다는 이유로 원심을 파기환송했다(쟁점 2). 평가기준일은 대법원이 확정하지 않아(s11 '가사 이 사건 토지의 취득시기가 증여계약일인 1995. 5. 29.이라 하더라도') 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "98두16774-2",

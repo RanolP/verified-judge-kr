@@ -100,27 +100,41 @@
      "src": "s9",
      "quote": "그 남편인 원고의 명의로 지분이전등기가 경료되었으나",
      "prop": "w.transferee = .spouse"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s9",
-     "quote": "그중 일부지분을 그의 처인 위 소외인에게 명의신탁하여 두었던 것이고, 그 지분이전등기는 그러한 명의신탁계약을 해지하여 소유 명의를 환원한 것에 불과하다는 사실을 확정",
-     "prop": "w.trustReturn"
+     "quote": "이 사건 부동산은 원래 원고가 자신의 자금으로 이를 매수 또는 신축한 것인데",
+     "prop": "w.transfereeFunded = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "그중 일부지분을 그의 처인 위 소외인에게 명의신탁하여 두었던 것이고",
+     "prop": "w.trustedToTransferor = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "명의신탁계약을 해지하여 소유 명의를 환원한 것",
+     "prop": "w.trustEnded = some true"
     }
    ],
-   "goal": "NoTransfer w",
+   "assessments": [],
+   "goal": "¬ Taxable44 w",
    "doctrines_used": [
     "trust_return"
    ],
    "status": "proved",
-   "proof": "exact noTransfer_of_trustReturn w hf.f1 ha.a1",
-   "model": "statute := .inheritanceTaxAct\ntransferDate := 19880616\ntransferee := .spouse\ntrustReturn := True",
-   "note": "상고기각. 원심이 확정한 명의신탁 해지 환원을 대법원이 '사실인정은 정당한 것으로 수긍'했다. trustReturn은 규칙상 평가적 술어라 판단 전제로 받았다(a1). 등기원인이 '신탁해지 또는 매매'로 섞여 있고 법원이 양도가 아니라고 보았으므로 conveyed = true는 적지 않았다. (검토자) 결론 구절을 원심 판단 소개 부분에서 대법원 자신의 수긍 구절로 바꿨다.",
+   "proof": "exact not_taxable44_of_noTransfer w (Or.inr (Or.inr ⟨hf.f1, Or.inr ⟨hf.f4, hf.f5, hf.f6⟩⟩))",
+   "model": "statute := .inheritanceTaxAct\ntransferDate := 19880616\ntransferee := .spouse\ntransfereeFunded := some true\ntrustedToTransferor := some true\ntrustEnded := some true",
+   "note": "상고기각. 명의신탁과 해지를 원심이 \"사실을 확정\"했다고 적었고 대법원이 \"사실인정은 정당한 것으로 수긍\"했으므로 인정사실로 받았다. 등기원인이 \"신탁해지 또는 매매\"로 섞여 있고 법원이 양도가 아니라고 보았으므로 conveyed = true는 적지 않았다.",
    "same_case_doctrine": [
     "trust_return"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

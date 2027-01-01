@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: golf_facility
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2010. 3. 31. 법률 제10221호로 전부 개정되기 전의 것) 제104조 제4호" -/
   f1 : w.lawBefore = some 10221
@@ -35,20 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.ground = .golf
   /-- [s12] 원문: "원고가 운영하는 회원제 골프장인" -/
   f4 : w.memberCourse = true
+  /-- [s12] 원문: "골프코스 지하에 잔디 관리를 위하여 설치된 이 사건 살수시설" -/
+  f5 : w.courseSprinkler = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "골프장의 용도에 직접 사용되고 있으므로" -/
-  a1 : w.golfDirectUse
-  /-- [s12] 원문: "회원제 골프장용 건축물에 해당한다고 판단하였다" -/
-  a2 : w.object = .building
-  /-- [s12] 원문: "이 사건 살수시설은 지방세법 제104조 제4호, 제180조 제2호에 규정된 급·배수시설로서" -/
-  a3 : w.facility = true
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+theorem holding (w : World) (hf : Findings w) : Heavy w := by
   simp only [Heavy, hf.f3]
   have hL : LawV w 5615 99999 19990101 99991231 := by simp [LawV, inForce, hf.f1]
-  refine .propBuilding hf.f2 ha.a2 (by simp [LawV, inForce, hf.f1]) (Or.inr ⟨Or.inr hL, hf.f4, Or.inr ⟨hf.f2, ha.a3, ha.a1⟩, Or.inl (by simp [ha.a2])⟩)
+  refine .propBuilding hf.f2 (Or.inr (Or.inr hf.f5)) (by simp [LawV, inForce, hf.f1]) (Or.inr ⟨Or.inr hL, hf.f4, Or.inr ⟨hf.f2, Or.inr hf.f5⟩, Or.inr (by simp [LawV, inForce, hf.f1])⟩)
 
 #assert_no_extra_axioms holding
 
@@ -59,11 +52,10 @@ def model : World :=
     tax := .property
     ground := .golf
     memberCourse := true
-    facility := true
-    golfDirectUse := True }
+    courseSprinkler := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

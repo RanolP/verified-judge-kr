@@ -73,7 +73,7 @@ structure Findings (w : World) : Prop where
   f2 : w.dutyYears = some 5
   /-- [s10] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f3 : w.publicBuilt = some true
-  /-- [m1] 원문: "구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것)" -/
+  /-- [s51] 원문: "구 임대주택법 제6조에 따라 등록한 임대사업자이어야 한다" -/
   f4 : w.basis = some (.cited .act2008)
   /-- [s51] 원문: "임대사업을 하기 위하여 이를 순차적으로 매수한 소외인과 원고" -/
   f5 : w.boughtToRent = some true

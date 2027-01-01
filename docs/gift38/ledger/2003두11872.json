@@ -94,7 +94,7 @@
    "old_note": "상고기각(피고 패소). 2차 유상증자로 회사 순자산가액이 (-)22,849,077,801원에서 (+)27,150,922,199원으로 증가하였으나, 증자주식 1,000만 주 중 4,569,815주에 해당하는 부분은 증자 후에도 순자산가액이 0원에 미달하여 실권주주가 경제적 이익을 얻었다고 할 수 없으므로 과세대상에서 제외되어야 한다는 원심을 지지하였다. 증자",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "zero_floor"
+    "both_negative_increase"
    ],
    "conclusion": {
     "src": "s9",
@@ -125,8 +125,11 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact (h.gain (Or.inl hf.f1)).2 ⟨hf.f3, _, hf.f2, by decide⟩",
    "model": "basis := some .capIncrease\nvalueBefore := some (-22849077801)\nafterStillNegative := true",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "zero_floor"
+    "both_negative_increase"
    ]
   }
  ]

@@ -250,7 +250,11 @@
    "model": "filed := some 20141121\nfirstDisclosed := some 20140703\ngraceInvoked := some true\nownDesign := some true\nstatedLater := some .invalidityAnswer\nclaimedThis := some true\npriorDate := some 20140703",
    "same_case_doctrine": [
     "grace_free_use"
-   ]
+   ],
+   "note": "예외의 기간과 절차는 날짜와 서류 제출에서 증명했다. 자유실시 주장을 막는 법리는 같은 날 선고된 2021후10473과 2022후10012만 말했고 뒤의 판결을 찾지 못했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2022후10012-2",

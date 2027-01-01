@@ -70,7 +70,7 @@ structure Findings (w : World) : Prop where
   f1 : w.payTermMonths = some 1
 
 theorem holding (w : World) (hf : Findings w) : ComparedMonthly w := by
-  exact ⟨1, hf.f1, by decide⟩
+  exact hf.f1
 
 #assert_no_extra_axioms holding
 

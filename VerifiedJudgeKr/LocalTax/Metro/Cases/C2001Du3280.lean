@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이 사건 부동산에 신설된 공장은 중소기업진흥및제품구매촉진에관한법률의 규정에 의한 중소기업협동화사업 및 그 관리업에 해당하는 것이 아니어서 같은 법조항의 적용대상이 되지 아니함은 원심의 판시와 같다" -/
-  a1 : ¬ w.exemptIndustry
+  a1 : ¬ ExemptIndustry w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ExemptUse w := by

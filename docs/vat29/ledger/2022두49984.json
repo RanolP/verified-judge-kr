@@ -249,7 +249,8 @@
    "old_note": "원고가 대리점에 출고가격으로 단말기를 팔고 대리점이 보조금 상당액을 깎아 이용자에게 판 경우, 이용자가 원고에게 위약금을 직접 지급한 것은 단축급부이고 원고는 대리점과의 할인판매계약에 따라 정당하게 수령한 것이므로 단말기 공급대가로서 공급가액에 포함된다고 본 원심 결론을 지지하였다(공급자 지위 이전 합의가 있다는 원심 설시는 부적절하다고 지적). 과세기간은",
    "court_conclusion": "include",
    "doctrines_used": [
-    "clawback"
+    "clawback",
+    "shortcutPayment"
    ],
    "conclusion": {
     "src": "s32",
@@ -265,16 +266,35 @@
     {
      "name": "f2",
      "src": "s14",
+     "quote": "원고가 제조사로부터 단말기를 공급받아 대리점에 출고가격으로 판매하되",
+     "prop": "w.claimantSuppliedDiscounted = some true",
+     "note": "원고는 대리점에서 이용자가 낸 대금만 받고 결제된 것으로 처리했으므로(f4) 원고의 대리점에 대한 공급도 깎인 것이다. 원고가 이용자에게 직접 공급한 것은 아니다."
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "대리점은 보조금 지원 요건을 갖춘 이용자에게 출고가격에서 원고가 공시한 이 사건 보조금 상당액을 공제·차감한 가격으로 단말기를 일시불 또는 할부 방식으로 판매하였고",
+     "prop": "w.paidByBuyersCustomer = some true",
+     "note": "위약금을 내는 사람은 대리점에서 단말기를 산 이용자다(s9)."
+    },
+    {
+     "name": "f4",
+     "src": "s14",
      "quote": "대리점이 이용자로부터 받는 대금 액수만을 원고에게 지급하거나 단말기 할부금 채권을 원고에게 양도하면 원고에 대한 단말기 대금은 모두 결제된 것으로 처리하였다",
-     "prop": "w.claimantSuppliedDiscounted = some true"
+     "prop": "w.resellerPassedDiscount = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp only [Included, hf.f1, ClawbackInBase]\nexact ⟨hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4⟩)⟩",
    "goal": "Included w",
-   "model": "item := .discountClawback\nclaimantSuppliedDiscounted := some true",
-   "same_case_doctrine": []
+   "model": "item := .discountClawback\nclaimantSuppliedDiscounted := some true\npaidByBuyersCustomer := some true\nresellerPassedDiscount := some true",
+   "same_case_doctrine": [
+    "shortcutPayment"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2022두49984-2",

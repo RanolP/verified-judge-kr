@@ -79,8 +79,8 @@ structure Findings (w : World) : Prop where
   f2 : w.earlierFiled = some 19850312
   /-- [s12] 원문: "그 의장등록출원인이 거절사정에 대하여 항고심판을 청구하지 아니하였음이 인정될 뿐" -/
   f3 : w.earlierStatus = some .refused
-  /-- [s12] 원문: "먼저 출원을 한 의장으로서의 지위를 잃게 될만한 사유가 있는 것으로는 보이지 아니하고" -/
-  f4 : w.earlierNonEntitled = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.earlierNonEntitled = none
 
 theorem holding (w : World) (hf : Findings w) : EarlierStands w := by
   exact ⟨by simp [hf.f4], 19850312, hf.f2, by simp [hf.f3]⟩
@@ -91,8 +91,7 @@ theorem holding (w : World) (hf : Findings w) : EarlierStands w := by
 def model : World :=
   { World.base with
     earlierFiled := some 19850312
-    earlierStatus := some .refused
-    earlierNonEntitled := some false }
+    earlierStatus := some .refused }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

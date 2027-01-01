@@ -183,17 +183,52 @@
      "prop": "w.useRightByAgreement = true",
      "src": "s10",
      "quote": "원고가 교방천을 복개하고 주차장시설을 완공하여 마산시에 기부채납하면 마산시는 원고에게 19년 3개월간 하천복개시설 및 주차장시설물일체(이 뒤에는 \"이 사건 주차장시설\" 이라고 약칭한다)를 무상으로 점용하도록 하기로 하는 내용의 협약을 체결한 사실"
+    },
+    {
+     "name": "f2",
+     "prop": "w.activity = .facilityDonation",
+     "src": "s11",
+     "quote": "이 사건 주차장시설을 완공하여 마산시에 이를 기부채납하는 한편"
+    },
+    {
+     "name": "f3",
+     "prop": "w.builderWithMaterials = true",
+     "src": "s21",
+     "quote": "원고가 건설업자로서 건설자재를 전부 부담하여 이 사건 주차장시설의 건설공사를 시공하여",
+     "note": "'원심이 적법하게 확정한 바와 같이'(s20)에 이어지는 사실이다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "returnBenefit"
    ],
-   "model": "useRightByAgreement := true",
+   "model": "useRightByAgreement := true\nactivity := .facilityDonation\nbuilderWithMaterials := true",
    "status": "proved",
-   "goal": "¬ GratisToStateExempt w",
-   "proof": "simp [GratisToStateExempt, ReturnBenefit, hf.f1]",
-   "same_case_doctrine": []
+   "goal": "PaidConstruction w ∧ ¬ GratisToStateExempt w",
+   "proof": "exact ⟨⟨hf.f2, hf.f3, Or.inl hf.f1⟩, by simp [GratisToStateExempt, ReturnBenefit, hf.f1]⟩",
+   "same_case_doctrine": [
+    "returnBenefit"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23의 결론은 시공과 기부채납이 부과대상이 되는 용역의 공급이라는 것이고, 다툰 면세 사유는 원심이 든 제18호(s13)뿐이다. 목표가 둘을 모두 말한다",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제18조 제1항",
+      "quote": "건설업에 있어서는 건설업자가 건설자재의 전부 또는 일부를 부담하는 경우에도 용역의 공급으로 본다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "8409"
+     },
+     {
+      "law": "부가가치세법",
+      "article": "제7조 제3항",
+      "quote": "대가를 받지 아니하고 타인에게 용역을 공급하거나 고용관계에 의하여 근로를 제공하는 것은 용역의 공급으로 보지 아니한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   }
   }
  ]
 }

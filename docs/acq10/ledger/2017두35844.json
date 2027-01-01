@@ -193,7 +193,8 @@
      "name": "a1",
      "src": "s13",
      "quote": "광역교통개선대책분담금, 하수도원인자부담금 및 폐기물처리부담금은 이 사건 도시개발사업으로 조성된 대지에 건축물을 신축하기 위한 수반행위에 소요된 필수적 간접비용인 점",
-     "prop": "w.necessaryPrep"
+     "prop": "w.necessaryPrep",
+     "disputed": true
     }
    ],
    "goal": "CostGrounded w",
@@ -203,8 +204,11 @@
    "status": "proved",
    "proof": "exact ⟨hf.f3, .prep, ha.a1⟩",
    "model": "lawBefore := some 10221\ndecreeBefore := some 22395\ncostInBase := some true\ncause := some .construction\nnecessaryPrep := True",
-   "note": "원심의 판단(s13)을 대법원이 s15에서 수긍했다. 약한 목표(CostGrounded)만 증명했다. 지급원인이 취득시기 이전에 생겼다는 구절이 없어 CostLawful은 증명하지 못한다.",
-   "same_case_doctrine": []
+   "note": "원심의 판단(s13)을 대법원이 s15에서 수긍했다. 약한 목표(CostGrounded)만 증명했다. 지급원인이 취득시기 이전에 생겼다는 구절이 없어 CostLawful은 증명하지 못한다. (2027-01 강도 점검) 조합이 낸 부담금을 조합원이 부담한 것으로 보는 판단은 이 목표가 말하지 않는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017두35844-2",
@@ -254,8 +258,20 @@
    "status": "proved",
    "proof": "refine ⟨hf.f3, .named, ?_⟩\nsimp [CostGroundMet, NamedIn, hf.f5, decOn, hf.f2]",
    "model": "lawBefore := some 10221\ndecreeBefore := some 22395\ncostInBase := some true\ncause := some .landChange\ncostKind := some .mandatoryCharge",
-   "note": "원심의 판단(s13)을 대법원이 s15에서 수긍했다. 비용의 이름(대체산림자원조성비·농지보전부담금 등, 의무적으로 부담하는 비용)을 costKind로 옮겼고, 증명은 시행령 버전의 이름 규칙(구 시행령 제82조의2 제1항 제3호)으로 닫힌다. 약한 목표(CostGrounded)만 증명했다. 지급원인이 취득시기 이전에 생겼다는 구절이 없어 CostLawful은 증명하지 못한다. (검토자) f5의 구절을 비용 이름만 남기도록 줄였다(뒤의 '의무적으로 부담해야 하는 간접비용인 점'은 원심의 평가다).",
-   "same_case_doctrine": []
+   "note": "원심의 판단(s13)을 대법원이 s15에서 수긍했다. 비용의 이름(대체산림자원조성비·농지보전부담금 등, 의무적으로 부담하는 비용)을 costKind로 옮겼고, 증명은 시행령 버전의 이름 규칙(구 시행령 제82조의2 제1항 제3호)으로 닫힌다. 약한 목표(CostGrounded)만 증명했다. 지급원인이 취득시기 이전에 생겼다는 구절이 없어 CostLawful은 증명하지 못한다. (검토자) f5의 구절을 비용 이름만 남기도록 줄였다(뒤의 '의무적으로 부담해야 하는 간접비용인 점'은 원심의 평가다). (2027-01 강도 점검) 조합이 낸 부담금을 조합원이 부담한 것으로 보는 판단(이 상고심의 다툼)은 이 목표가 말하지 않는다. 목표는 약한 채로 둔다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제82조의2 제1항 제3호",
+      "quote": "「농지법」에 따른 농지보전부담금, 「산지관리법」에 따른 대체산림자원조성비 등 관계법령에 따라 의무적으로 부담하는 비용",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "21975"
+     }
+    ]
+   }
   },
   {
    "id": "2017두35844-4",

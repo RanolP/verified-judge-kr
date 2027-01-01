@@ -196,12 +196,16 @@
    "doctrines_used": [
     "depreciable"
    ],
-   "goal": "Deductible w",
-   "proof": "exact .depreciation hf.f1 hf.f2\n",
+   "goal": "Depreciable w",
+   "proof": "exact ⟨hf.f1, hf.f2⟩\n",
    "model": "boughtForPrice := true\nusedInBusiness := true",
    "same_case_doctrine": [
     "depreciable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s14)은 리스물건이 감가상각대상 자산이라는 것뿐이고, 계상한 상각액이 한도 안인지는 판단하지 않았다."
+   }
   }
  ]
 }

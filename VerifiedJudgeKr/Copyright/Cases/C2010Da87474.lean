@@ -64,23 +64,29 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: commercial_record
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s22] 원문: "피고 등 세계 각국의 스타벅스 지사에게만 공급하기 위하여 제작된" -/
-  f1 : w.recordMadeOnlyForOrderer
+  /-- [s21] 원문: "PN사로부터 이 사건 제1, 제2 음악저작물을 포함한 배경음악이 담긴 CD(이하 ‘이 사건 CD’라 한다)를 장당 미화 30.79달러(운송료 3.79달러 포함)에 구매하여, 국내 각지에 있는 스타벅스 커피숍 매장에서 그 배경음악으로" -/
+  f1 : w.suppliedForStoreMusic
+  /-- [s21] 원문: "암호화되어 있어 PN사가 제공한 플레이어에서만 재생되고, 계약에서 정해진 기간이 만료되면 더 이상 재생되지 않으며, 피고는 이를 폐기하거나 반환할 의무를 부담하는 사실" -/
+  f2 : w.playsOnlyOnSupplierDevice
+  /-- [s22] 원문: "저작권법 제29조 제2항에서 정한 ‘판매용 음반’" -/
+  f3 : w.forSaleRecordClause
 
 theorem holding (w : World) (hf : Findings w) : RecordExemptionInapplicable w := by
-  exact .notForMarket hf.f1
+  exact .notForMarket hf.f1 hf.f2 hf.f3
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    recordMadeOnlyForOrderer := True }
+    suppliedForStoreMusic := True
+    playsOnlyOnSupplierDevice := True
+    forSaleRecordClause := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

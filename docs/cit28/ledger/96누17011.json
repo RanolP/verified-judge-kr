@@ -99,30 +99,48 @@
      "src": "s10",
      "quote": "이익잉여금의 자본 전입에 따른 무상주를 취득하여",
      "prop": "w.taxedBonusShare = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s10",
      "quote": "무상주를 취득하여 보유중인 원고",
-     "prop": "w.beneficialOwner"
+     "prop": "w.sharesHeld = true"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 법인세법시행령(1993. 12. 31. 대통령령 제14080호로 개정되기 전의 것) 제43조의2",
+     "prop": "w.decreeBefore = some 14080"
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s10",
     "quote": "이 사건 처분이 적법하다고 한 원심 판단은 옳고"
    },
    "status": "proved",
    "goal": "CountedShare w",
-   "proof": "exact ⟨ha.a1, Or.inr hf.f1⟩",
-   "model": "taxedBonusShare := true\nbeneficialOwner := True",
+   "proof": "exact ⟨Or.inl hf.f2, Or.inr ⟨hf.f1, Or.inr ⟨14080, hf.f3, by decide, by decide⟩⟩⟩",
+   "model": "taxedBonusShare := true\nsharesHeld := true\ndecreeBefore := some 14080",
    "doctrines_used": [
-    "taxed_bonus_share"
+    "book_value_income"
    ],
    "same_case_doctrine": [
-    "taxed_bonus_share"
-   ]
+    "book_value_income"
+   ],
+   "note": "이익잉여금 자본전입 무상주라는 사실만 받고, 장부가액이 생긴다는 것은 구 법 제19조 제2호와 장부가액 법리에서 끌었다. 시행령이 빼는 주식인지와 차입금 과다 법인인지는 목표에 없어 결론(\"이 사건 처분이 적법\")보다 약하다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제19조",
+      "quote": "법인의 잉여금의 전부 또는 일부를 자본 또는 출자의 금액에 전입함으로써 취득하는 주식 또는 출자의 가액",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "4282"
+     }
+    ]
+   }
   }
  ]
 }

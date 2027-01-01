@@ -260,10 +260,10 @@
    "doctrines_used": [],
    "status": "unproved",
    "unproved_kind": "no_facts",
-   "unproved_reason": "관리인이 이행을 선택한 사실은 있으나, 정리절차개시 당시 양쪽이 모두 이행을 완료하지 않았다는 인정사실(bothOpen)이 이 판결문에 없다. \"판시 매매계약\"이라고만 하고 내용을 적지 않았다. 매매계약상 채무의 대가관계를 말하는 판단 구절도 따로 없다. \"미이행 쌍무계약\"은 법리 문장과 허가 사항에 관한 일반적 설명에만 나온다.",
+   "unproved_reason": "관리인이 이행을 선택한 사실은 있으나, 정리절차개시 당시 양쪽이 모두 이행을 완료하지 않았다는 인정사실(openState)이 이 판결문에 없다. \"판시 매매계약\"이라고만 하고 내용을 적지 않았다. 매매계약상 채무의 대가관계를 말하는 판단 구절도 따로 없다. \"미이행 쌍무계약\"은 법리 문장과 허가 사항에 관한 일반적 설명에만 나온다.",
    "partial": {
-    "goal": "w.reciprocal → w.bothOpen = some true → Bilateral w",
-    "proof": "intro h1 h2\nexact ⟨h1, h2, Or.inl hf.f2⟩"
+    "goal": "w.reciprocal → w.openState = some .both → Bilateral w",
+    "proof": "intro h1 h2\nexact ⟨Or.inl h1, by simp [BothOpen, h2], Or.inl hf.f2⟩"
    },
    "model": "act := .cra\nelected := some true",
    "note": "판결이 답한 중심 쟁점은 공익채권을 정리채권으로 신고하여 정리채권자표에 적혀도 성질이 바뀌지 않는다는 것이다(s17, s19). 규칙의 CommonClaim은 신고 여부를 조건으로 삼지 않으므로 이와 어긋나지 않는다.",

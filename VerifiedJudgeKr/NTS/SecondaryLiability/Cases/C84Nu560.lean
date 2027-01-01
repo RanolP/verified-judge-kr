@@ -23,21 +23,22 @@ namespace I1
 [s15] 원문: "같은법시행령 제22조에 규정된 사업의 양수인이라고 볼 수 없는 것으로서 같은 취지로 판단한 원심판결은 정당하다"
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다는 것이므로" -/
-  a1 : ¬ w.comprehensive
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s13] 원문: "제1종 전기공사업면허와 그 회사소유의 법정공구 28종을 모두 포함한 47종의 공구만을 대금 27,000,000원에 양수하고 기타 사업시설이나 인적ㆍ물적권리 등을 양수한 바 없다" -/
+  f1 : w.takenOnly = some [.license, .tools]
 
-theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
+  exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.license, .tools] }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

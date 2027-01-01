@@ -25,19 +25,22 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accrual_pension_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s34] 원문: "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다" -/
+  /-- [s16] 원문: "2028년 7월부터 지급 개시되는 퇴직연금액" -/
   f1 : w.right = some (.abstract .pension)
-  /-- [s34] 원문: "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다" -/
-  f2 : w.pensionStartsOn = some 20280715
+  /-- [s9] 원문: "원고(1970. 7. 15.생)는 1994. 9. 1. 초등학교 교사로 최초 임용되었고" -/
+  f2 : w.bornOn = some 19700715 ∧ w.hiredOn = some 19940901
   /-- [s15] 원문: "원고는 2024. 5. 2. 피고에게 퇴직급여(퇴직연금 및 퇴직수당) 지급 청구서를 제출하였는데" -/
   f3 : w.acts = some [.claim 20240502]
+  /-- [s9] 원문: "약 23년간 교사로 재직하고서 2017. 2. 28. 자로 명예퇴직하였다" -/
+  f4 : w.exit = some (.actual 20170228)
 
 theorem holding (w : World) (hf : Findings w) : ¬ Expired w := by
   rintro ⟨a, hacc, as, has, _, h⟩
-  simp [AccruedOn, hf.f1, hf.f2] at hacc
-  subst hacc
+  simp only [AccruedOn, hf.f1, PensionStart] at hacc
+  obtain ⟨b, h', e, hb, _, _, _, _, _, _, rfl⟩ := hacc
+  rw [hf.f2.1] at hb; cases hb
   rw [hf.f3] at has
   cases has
   exact absurd (h (.claim 20240502) (by simp) 20240502 rfl) (by simp [Late, fiveYearsAfter])
@@ -48,11 +51,13 @@ theorem holding (w : World) (hf : Findings w) : ¬ Expired w := by
 def model : World :=
   { World.base with
     right := some (.abstract .pension)
-    pensionStartsOn := some 20280715
+    bornOn := some 19700715
+    hiredOn := some 19940901
+    exit := some (.actual 20170228)
     acts := some [.claim 20240502] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

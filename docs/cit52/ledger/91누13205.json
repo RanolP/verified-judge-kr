@@ -309,13 +309,13 @@
     }
    ],
    "doctrines_used": [],
-   "status": "proved",
+   "status": "unproved",
    "model": "actDate := 19831231\nform := .transfer\nprice := 240\nqty := 500000",
    "same_case_doctrine": [],
-   "goal": "¬ Denied w",
-   "proof": "apply not_denied_of_not_type\nintro ht\nsimp only [TypeMet, hf.f3] at ht\nexact ha.a1 ht",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nrintro ⟨m, hm, -, -⟩\ncases hm with\n| comparable c hc => simp [ComparableOk, model, World.base] at hc\n| listedClose v h1 => simp [model, World.base] at h1\n| listedCloseControl v h1 => simp [model, World.base] at h1\n| appraisal v _ _ h3 => simp [model, World.base] at h3\n| appraisalAvg v₁ v₂ _ _ h3 => simp [model, World.base] at h3\n| supplementary v _ _ h3 => simp [model, World.base] at h3\n| rate r h1 => simp [model, World.base] at h1",
-   "note": "검토자가 증명으로 바꿨다. 법원은 공인회계사 평가가액(1주당 240.76원)에 기초한 양도가액 240원을 '정당한 가액'으로 보았고(s30), 이 판단을 유형 단계의 술어 ¬ Below w로 받았다(결론 ¬ Denied w 자체가 아니다). 평가가액 240.76원은 정수 어휘로 옮길 수 없고, 비상장주식이라는 것과 비교 거래가격이 없다는 것을 말하는 인정사실 구절이 없어 시가를 원자 사실에서 끌어내지는 못했다. 규칙만으로는 평가액보다 0.76원 낮은 가액도 Below가 될 수 있으나(차액 기준 시행 전), 법원은 이를 저가양도로 보지 않았다. 양수인 롯데칠성과의 특수관계를 말하는 인정사실은 없다('출자자 등'은 피고가 본 내용)."
+   "note": "법원은 공인회계사 평가가액(1주당 240.76원)에 기초한 양도가액 240원을 '정당한 가액'으로 보았고(s30), 이 판단을 유형 단계의 술어 ¬ Below w로 받았다(결론 ¬ Denied w 자체가 아니다). 평가가액 240.76원은 정수 어휘로 옮길 수 없고, 비상장주식이라는 것과 비교 거래가격이 없다는 것을 말하는 인정사실 구절이 없어 시가를 원자 사실에서 끌어내지는 못했다. 규칙만으로는 평가액보다 0.76원 낮은 가액도 Below가 될 수 있으나(차액 기준 시행 전), 법원은 이를 저가양도로 보지 않았다. 양수인 롯데칠성과의 특수관계를 말하는 인정사실은 없다('출자자 등'은 피고가 본 내용).",
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 1주당 240원의 양도가액이 시가에 미달하는지 하나인데, 그 답(\"양도가액은 정당한 가액으로 볼 것\", s30)을 시가보다 낮지 않다(¬ Below w)는 전제로 받고 있었다. 이것은 결론(\"저가양도가 아니라고 본 판시 결론은 결국 정당\", s31)과 같은 말이고, 거기서 결론까지 규칙이 하는 일이 없다. 사실에서 끌어낼 수도 없다. 법원이 받아들인 평가액은 240.76원이라 규칙대로 비교하면 0.76원 낮고, 법원은 그 차이를 저가양도로 보지 않았다."
   },
   {
    "id": "91누13205-2",

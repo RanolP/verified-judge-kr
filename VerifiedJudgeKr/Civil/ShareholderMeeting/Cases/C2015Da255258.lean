@@ -23,7 +23,7 @@ namespace I1
 [s20] 원문: "위 원고 등이 피고 회사에 대하여 이 사건 각 결의의 취소를 구할 수 없다는 이유로 위 원고 등의 이 부분 소는 부적법하다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소에 대하여, 위 원고 등이 이 사건 소제기 당시 이 사건 후행양도에 관하여 명의개서를 마쳤다거나" -/
   f1 : w.claimsAs = some [.shareholder]
@@ -33,14 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.entry = some .notListed
   /-- [s20] 원문: "선정자 3을 제외한 나머지 원고 등의 주주총회결의 취소의 소" -/
   f4 : w.suitKind = some .cancel
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "피고 회사가 위 원고 등으로부터 명의개서청구를 받고도 이를 부당하게 거절 또는 지체하였다는 사실을 인정할 만한 증거가 없으므로" -/
-  a1 : ¬ w.renameRefused
+  f5 : w.refusalShown = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ClaimFails w ∧ ¬ w.renameRefused := by
-  exact ⟨⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, hf.f2, hf.f3]⟩, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : ClaimFails w := by
+  exact ⟨_, hf.f1, by simp, by simp [CapacityFails, Unregistered, RefusalExcluded, hf.f2, hf.f3, hf.f5]⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +47,11 @@ def model : World :=
     claimsAs := some [.shareholder]
     transferee := some true
     entry := some .notListed
-    suitKind := some .cancel }
+    suitKind := some .cancel
+    refusalShown := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

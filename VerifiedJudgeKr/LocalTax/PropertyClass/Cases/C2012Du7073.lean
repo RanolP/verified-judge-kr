@@ -43,8 +43,8 @@ structure Findings (w : World) : Prop where
   /-- [s45] 원문: "이 사건 토지의 면적이 이 사건 건물의 지하 1층 바닥면적에 용도지역별 적용배율을 곱하여 계산한 면적을 초과하지 아니하여" -/
   f1 : (-1 : Int) ∈ w.floorsCovering
 
-theorem holding (w : World) (hf : Findings w) : WithinMultiplier w := by
-  exact ⟨-1, hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : AggBuilding w → WholeLotAgg w := by
+  exact fun h => ⟨h, -1, hf.f1⟩
 
 #assert_no_extra_axioms holding
 

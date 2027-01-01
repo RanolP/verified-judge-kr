@@ -179,9 +179,8 @@ structure World where
   noEvasionPurpose : Prop
   /-- [평가][법리] 양도 당시 취득 등기를 하지 않은 책임을 양도자에게 추궁하는 것이 가혹하다(같은 판결). -/
   harshToBlame : Prop
-  /-- [평가][법리] 대금을 다 치르지 않은 채 매수인의 지위를 넘겼지만 취득 등기가 가능했던 특별한 사정이 있다
-  (잔금 일부만 내면 바로 등기할 수 있는데 중과세율 적용을 피할 의도 등으로 내지 않은 경우 등, 2011두7557). -/
-  regFeasibleSpecial : Prop
+  /-- [평가] 미등기양도자산의 중과세율을 피할 의도로 남은 잔금을 내지 않았다(2011두7557 s13). -/
+  evasiveUnpaid : Prop
   /-- [평가] 소유기간 중 시행령 제168조의6이 정한 기간 동안 법 제104조의3 제1항 각 호의 토지에 해당한다
   (`absenteeThroughout`으로 풀리지 않는 경우: 임야·목장용지·그 밖의 토지, 기간 계산이 필요한 농지). -/
   itemPeriod : Prop
@@ -226,6 +225,41 @@ structure World where
   otherCity : Option Bool := none
   /-- [평가] 취학·근무상의 형편·질병의 요양 등 부득이한 사유로 주거를 옮기려고 그 주택을 취득했다. -/
   forcedMove : Prop := False
+  -- 2027-01 강도 점검에서 더한 사실. 기본값은 "모름"이다.
+  /-- 매수인이 자기 매도인에게 대금을 다 치르기 전에, 자기가 매도인이 되어 제3자에게 그 부동산을 판다는 매매계약을 맺었다. -/
+  resoldAsSeller : Option Bool := none
+  /-- 그 뒤 매수인이 자기 매매계약에 기한 잔금을 자기 매도인에게 직접 치렀다. -/
+  paidOwnSeller : Option Bool := none
+  /-- 계약금·중도금 전부와 잔금의 일부까지 치러 잔금 일부만 남아 있었다. -/
+  mostlyPaid : Option Bool := none
+  /-- 건물의 소유권보존등기까지 마쳐져, 남은 잔금만 내면 바로 넘겨받을 수 있었다. -/
+  readyOnBalance : Option Bool := none
+  /-- 전매이득을 취득할 목적으로 그 자산을 취득했다. -/
+  resalePurpose : Option Bool := none
+  /-- 취득 등기를 하지 못한 까닭이 그 땅이 농지여서 취득자가 농지 취득의 제한을 받는 데 있었다. -/
+  farmlandBar : Option Bool := none
+  /-- 취득 등기를 하지 않은 채 그 땅을 나누어 일부를 다른 사람에게 파는 등 소유자로 행세했다. -/
+  soldPartUnregistered : Option Bool := none
+  /-- [평가] 취득한 뒤 자기 이름으로 소유권이전등기를 할 수 있었다. -/
+  couldRegister : Prop := False
+  /-- 권리로 취득한 건물이면, 양도자가 기존 주택을 재건축조합에 내놓은 원조합원이다(거짓이면 조합원에게서 수분양권을 산 승계조합원이다). -/
+  originalMember : Option Bool := none
+  /-- 토지가 도시개발구역으로 지정·고시되었다. -/
+  devZone : Option Bool := none
+  /-- 소유하는 동안 그 땅의 형질을 바꾸거나 건축물을 지으려는 시도를 했다. -/
+  convertAttempt : Option Bool := none
+  /-- 도시개발사업의 환지예정지로 지정되어 그때부터는 사업용이 아니게 쓴 것을 탓할 수 없다고 볼 여지가 있는 날. -/
+  replotDay : Option Date := none
+  /-- 주식 발행법인의 주된 영업이 판매자와 소비자 사이의 온라인 소매를 수수료를 받고 중개하는 것이다. -/
+  onlineRetailBroker : Option Bool := none
+  /-- 양도일이 속하는 사업연도의 직전 사업연도(종료일 현재)의 상시 근로자 수. -/
+  staffPrior : Option Nat := none
+  /-- 그 법인에 중소기업기본법령의 다른 기준(자산총액 상한, 소유·경영의 독립성)에 어긋나는 사정이 있다. -/
+  smeOtherBar : Option Bool := none
+  /-- 내국법인이 발행한 비상장주식을 예탁결제원에 인도하여 해외 예탁기관 이름의 계좌에 예탁했다. -/
+  depositedAbroad : Option Bool := none
+  /-- 그 해외 예탁기관이 예탁된 주식을 원주로 주식예탁증서를 발행하여 해외 인수단에 직접 넘겼다. -/
+  drByDepositary : Option Bool := none
 
 /-! ## 조문 버전
 
@@ -257,12 +291,18 @@ def Before (w : World) (d : Date) (amend : Nat) : Prop :=
 
 /-! ## 미등기양도자산: 제104조 제3항, 시행령 제168조 (구 법 제70조 제7항, 구 시행령 제121조의2) -/
 
+/-- [법리 buyer_kept] 대금을 청산하지 않은 매수인이 자기 매매계약상 매수인의 지위를 그대로 지닌 채 부동산을 다시 팔았다
+(부동산의 양도다). 자기가 매도인이 되어 제3자와 매매계약을 맺고, 그 뒤 자기 매매계약에 기한 잔금을 자기 매도인에게
+직접 치렀으면 지위를 지닌 것이다(2013두10519 s12~s14). -/
+def KeptPosition (w : World) : Prop :=
+  w.resoldAsSeller = some true ∧ w.paidOwnSeller = some true
+
 /-- 제94조 제1항 제1호·제2호(구 제23조 제1항 제1호·제2호)의 자산이다.
 [법리] 대금을 청산하지 않은 매수인이 매수인의 지위를 유지한 채 제3자와 다시 매매계약을 맺으면 부동산의 양도이고,
 지위를 넘기고 계약관계에서 빠지면 부동산을 취득할 수 있는 권리의 양도다(2013두10519). 어느 쪽이든 이 자산이다. -/
 def Covered (w : World) : Prop :=
   w.asset = .realEstate ∨ w.asset = .acquireRight ∨ w.asset = .otherRealRight ∨
-    w.buyer = .kept ∨ w.buyer = .left
+    w.buyer = .kept ∨ w.buyer = .left ∨ KeptPosition w
 
 /-- 그 자산의 취득에 관한 등기를 했다(제104조 제3항 본문, 구 제70조 제7항 본문의 반대).
 [법리] 명의신탁으로 수탁자 이름의 소유권이전등기를 해 둔 것도 등기이므로 미등기가 아니다
@@ -270,13 +310,20 @@ def Covered (w : World) : Prop :=
 def Registered (w : World) : Prop :=
   w.reg = .own ∨ w.reg = .nominee
 
-/-- [법리] 취득에 관한 등기 자체가 불가능하다: 대금을 청산하지 않은 매수인이 매수인의 지위를 제3자에게 넘기고
+/-- [법리 reg_feasible_special] 계약금과 중도금뿐 아니라 잔금의 상당 부분까지 치러 잔금 일부만 내면 바로 취득 등기를 할 수 있는데도
+중과세율을 피할 의도 등으로 내지 않은 채 권리를 넘겼으면, 등기가 불가능했다고 할 수 없다(2011두7557 s11). -/
+def RegFeasible (w : World) : Prop :=
+  w.mostlyPaid = some true ∧ w.readyOnBalance = some true ∧ w.evasiveUnpaid
+
+/-- [법리 buyer_position] 취득에 관한 등기 자체가 불가능하다: 대금을 청산하지 않은 매수인이 매수인의 지위를 제3자에게 넘기고
 계약관계에서 빠졌고, 잔금 완납 전 등기를 먼저 넘겨주기로 한 특약 등 특별한 사정이 없다
 (2013두10519, 2011두7557; 두 판결이 2010두23408을 인용한다). -/
 def RegImpossible (w : World) : Prop :=
-  w.buyer = .left ∧ w.pricePaid = false ∧ w.earlyRegClause = false ∧ ¬ w.regFeasibleSpecial
+  w.buyer = .left ∧ w.pricePaid = false ∧ w.earlyRegClause = false ∧ ¬ RegFeasible w
 
 /-- 미등기양도자산의 본문 요건(제104조 제3항 본문; 1979. 1. 1. 이후 양도분, 법률 제3098호).
+[법리 expropriation_is_transfer] 여기의 양도에는 수용 같은 강제양도도 들어간다(94누8020 s9, 95누13890, 2010두18536). 수용된 자산은
+수용된 날을 `transferDate`로 적는다.
 단서(`UnregExcepted`)는 따로 둔다. -/
 def Unregistered (w : World) : Prop :=
   Since w 19790101 ∧ Covered w ∧ ¬ Registered w ∧ ¬ RegImpossible w
@@ -290,12 +337,24 @@ def ExclusionInForce (w : World) : Exclusion → Prop
   | .inheritedPublic => Since w 20000101 ∧ Until w 20180213
   | .urbanDev | .reservedLand => Since w 20100218
 
-/-- 미등기양도자산에서 제외된다.
-* 제104조 제3항 단서, 시행령 제168조 제1항 각 호(구 제70조 제7항 단서, 구 시행령 제121조의2).
-* [법리] 조세회피·투기 목적이 없고 등기를 하지 않은 책임을 추궁하는 것이 가혹한 부득이한 사정이 있으면
-  각 호에 준하여 제외한다(94누8020, 2004두9494, 2011두7557). -/
+/-- 시행령 제168조 제1항 제2호(구 시행령 제121조의2 제2호)의 제외: 법률의 규정에 의하여 양도 당시 취득 등기가 불가능하다.
+[법리 relative_bar] 법률상 일반적으로 등기를 제한·금지한 경우를 말하고, 농지 소재지에 살지 않는 비농민의 농지 취득 제한 같은
+상대적 불능은 들지 않는다(94누8020 s11). -/
+def LegalBarExcepted (w : World) : Prop :=
+  ExclusionInForce w .legalBar ∧ w.excludedBy .legalBar ∧ w.farmlandBar ≠ some true
+
+/-- [법리 unavoidable] 애당초 취득에 조세회피·전매이득 취득 등 투기 목적이 없고 등기를 하지 않은 책임을 추궁하는 것이 가혹한
+부득이한 사정이 있으면 각 호에 준하여 제외한다(94누8020, 2004두9494, 2011두7557). 전매이득을 얻으려고 취득했으면 들지 않는다.
+[법리 title_left_behind] 자기 이름으로 등기할 수 있었는데도 명의를 남겨 둔 채 일부를 나누어 파는 등 소유자로 행세해 왔으면
+부득이한 사정이 있다고 할 수 없다(2004두9494 s11·s12). -/
+def UnavoidableExcepted (w : World) : Prop :=
+  w.noEvasionPurpose ∧ w.harshToBlame ∧ w.resalePurpose ≠ some true ∧
+    ¬ (w.couldRegister ∧ w.soldPartUnregistered = some true)
+
+/-- 미등기양도자산에서 제외된다(제104조 제3항 단서, 시행령 제168조 제1항 각 호; 구 제70조 제7항 단서, 구 시행령 제121조의2).
+제2호는 `LegalBarExcepted`, 각 호에 준하는 부득이한 사정은 `UnavoidableExcepted`다. -/
 def UnregExcepted (w : World) : Prop :=
-  (∃ e, ExclusionInForce w e ∧ w.excludedBy e) ∨ (w.noEvasionPurpose ∧ w.harshToBlame)
+  (∃ e, e ≠ .legalBar ∧ ExclusionInForce w e ∧ w.excludedBy e) ∨ LegalBarExcepted w ∨ UnavoidableExcepted w
 
 /-! ## 단기보유: 제104조 제1항 제2호·제3호, 제2항 (구 법 제70조 제3항·제6항) -/
 
@@ -312,7 +371,7 @@ def nextDay (d : Date) : Date :=
   else (d / 10000 + 1) * 10000 + 101
 
 /-- 보유기간(취득일 `a`부터 양도일 `t`까지)이 `n`년 미만이다(제104조 제2항 본문, 구 제70조 제6항 본문).
-[법리] 이 규정은 국세기본법 제4조의 "특별한 규정"이어서 민법의 초일불산입이 배제되고 취득일을 기산일로 한다
+[법리 first_day_counted] 이 규정은 국세기본법 제4조의 "특별한 규정"이어서 민법의 초일불산입이 배제되고 취득일을 기산일로 한다
 (91누8548). 취득일을 넣어 세면 `n`년은 `n`년 뒤 같은 날의 전날에 차므로, 양도일 다음 날이 `n`년 뒤 같은 날보다
 앞서야 `n`년 미만이다. 2월 29일 취득이면 `a + n * 10000`이 달력에 없는 날일 수 있는데, 그때는 2월 28일까지
 보유해야 `n`년 이상이 된다(그 달의 말일에 기간이 찬다). -/
@@ -364,16 +423,41 @@ def FarmAbsentee (w : World) : Prop :=
 def NonBusiness (w : World) : Prop :=
   Since w 20060101 ∧ w.asset = .realEstate ∧ (FarmAbsentee w ∨ w.itemPeriod)
 
+/-- 달력 날짜의 일련번호(그레고리력). 두 날짜 사이의 일수를 세는 데 쓴다. -/
+def dayNo (d : Date) : Nat :=
+  let y := if d / 100 % 100 ≤ 2 then d / 10000 - 1 else d / 10000
+  let m := if d / 100 % 100 ≤ 2 then d / 100 % 100 + 9 else d / 100 % 100 - 3
+  365 * y + y / 4 - y / 100 + y / 400 + (153 * m + 2) / 5 + d % 100
+
+/-- 재촌·자경하지 않은 농지가, 환지예정지로 지정된 날부터 양도일까지를 빼고 세어도 시행령 제168조의6 제1호(소유기간 5년 이상)의
+기간 기준을 모두 넘는다(2015. 2. 3. 개정 뒤의 판, 2016년 양도분): 양도일 직전 5년 중 2년, 직전 3년 중 1년, 소유기간의 100분의 40을
+각각 넘는다. 기간은 일수로 센다. 2023두34637 s48이 한 계산이다. -/
+def FarmPeriodMet (w : World) : Prop :=
+  FarmAbsentee w ∧ ∃ a r t, w.acqDate = some a ∧ w.replotDay = some r ∧ w.transferDate = some t ∧
+    20160101 ≤ t ∧ t < 20170101 ∧ a + 50000 ≤ t ∧ a ≤ r ∧ r ≤ t ∧
+    dayNo (t - 30000) - dayNo (t - 50000) < dayNo r - dayNo (t - 50000) ∧
+    dayNo (t - 20000) - dayNo (t - 30000) < dayNo r - dayNo (t - 30000) ∧
+    2 * (dayNo t - dayNo a) < 5 * (dayNo r - dayNo a)
+
+/-- 법령에 따라 사용이 금지·제한된 토지여서 부득이한 사유가 있다(시행령 제168조의14 제1항 제1호).
+[법리 use_restricted] 토지의 용도에 따른 통상적인 제한을 넘어 특별히 사용이 제한된 토지를 말하고, 본래 용도에 따른 사용의 제한 여부를
+원칙적인 기준으로 하되 취득 목적·실제 이용현황·용도변경 가능성을 함께 본다(2010두18543, 2011두14425, 2023두34637).
+[법리 dev_zone_farming] 현황도 공부도 농지인 땅이 도시개발구역으로 지정되어 건축이 제한되었다는 것만으로는, 다른 용도로 바꾸려는
+시도가 없었던 이상 본래 용도인 경작이 제한된 것이 아니다(도시개발법 시행령 제16조 제3항, 2023두34637 s42~s45). -/
+def RestrictedExcuse (w : World) : Prop :=
+  w.useRestricted ∧ ¬ (w.landUse = .farmland ∧ w.devZone = some true ∧ w.convertAttempt = some false)
+
 /-- 부득이한 사유로 비사업용 토지로 보지 않는다(제104조의3 제2항, 시행령 제168조의14, 시행규칙 제83조의5).
 사유가 있고, 그 사유로 빼는 기간 때문에 기간 기준에 못 미쳐야 한다. -/
 def NonBizExcepted (w : World) : Prop :=
-  (w.useRestricted ∨ w.otherExcuse) ∧ w.periodShort
+  (RestrictedExcuse w ∨ w.otherExcuse) ∧ w.periodShort
 
 /-! ## 1세대 다주택 중과: 구 제104조 제1항 제2호의3·제2호의5, 제4항, 현행 제7항, 시행령 제167조의3 -/
 
 /-- 주택 수에 넣는 것의 합. 분양권은 2021. 1. 1. 이후 양도분부터, 2021. 1. 1. 이후 취득한 것만 수에 넣는다
 (법률 제17477호 부칙 제1조·제2조·제4조).
-[법리] 분양권은 청약당첨일이 아니라 분양계약일부터 보유한 것으로 본다(2024두54560). -/
+[법리 presale_contract_date] 분양권은 청약당첨일이 아니라 분양계약일부터 보유한 것으로 본다(2024두54560).
+분양권은 "공급계약을 통하여 주택을 공급받는 자로 선정된 지위"다(제88조 제10호). -/
 def units (w : World) (h : Nat) (t : Date) : Nat :=
   h + (if 20210101 ≤ t then
     (w.presaleContracts.filter (fun c => decide (20210101 ≤ c ∧ c ≤ t))).length else 0)
@@ -401,7 +485,7 @@ def MarriageDeduct (w : World) (n : Nat) : Prop :=
     20120202 ≤ t ∧ m ≤ t ∧ t < m + 50000 ∧ w.acquiredAfterMarriage = false ∧
     1 ≤ w.spouseHouses ∧ h < 3 + w.spouseHouses
 
-/-- [법리] 혼인으로 일시적으로 3주택자가 된 경우에는 위 특례 신설 전에도 3주택 중과세율을 적용할 수 없다
+/-- [법리 marriage_transient] 혼인으로 일시적으로 3주택자가 된 경우에는 위 특례 신설 전에도 3주택 중과세율을 적용할 수 없다
 (2009두10840). 혼인한 뒤의 양도이고, 혼인 당시 배우자의 주택을 빼면 3주택에 못 미쳐야 한다(혼인으로 3주택 이상이 됨).
 "일시적"인지는 판단 전제다. 판결은 3주택 중과만 말하므로 `n = 3`만 다룬다. -/
 def MarriageTransient (w : World) (n : Nat) : Prop :=
@@ -423,20 +507,48 @@ def MultiExcepted (w : World) (n : Nat) : Prop :=
 
 /-! ## 주식: 제104조 제1항 제11호(구 제4호, 구 법 제70조 제3항 제5호), 제118조의5 -/
 
+/-- 주식 발행법인이 중소기업 유예기간에 있어 중소기업 주식의 낮은 세율(10%)이 적용된다.
+* 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 중소기업인지로 정한다(구 소득세법 시행령 제167조의8, 2008. 12. 31. 개정 전).
+* 규모의 확대로 중소기업에 해당하지 않게 되면 그 다음 연도부터 3년간은 중소기업으로 본다(구 중소기업기본법 제2조 제3항 본문).
+* [법리 grace_not_lost_by_merger] 단서(합병 등으로 해당하지 않게 된 경우)는 중소기업이 그 사유로 중소기업에 해당하지 않게 된 경우의 규정이므로, 이미 유예기간에
+  있는 기업이 다른 중소기업을 흡수합병해도 유예가 실효되지 않는다(2012두17520 s11·s12). 판결은 중소기업을 합병한 경우만 말하므로
+  중소기업 외의 기업과 합병한 경우는 넣지 않는다. -/
+def GraceLowRate (w : World) : Prop :=
+  (w.graceMerged = some false ∨ (w.graceMerged = some true ∧ w.mergedFirmIsSme)) ∧
+    ∃ o y, w.smeOutgrownYear = some o ∧ w.shareYear = some y ∧ 2000 ≤ o ∧ y ≤ 2008 ∧ o < y - 1 ∧ y - 1 ≤ o + 3
+
+/-- 온라인 소매를 중개하는 법인이 중소기업의 규모 기준에 든다(구 소득세법 시행령 제167조의8, 구 중소기업기본법 시행령 제3조 제1호
+[별표 1], 2009. 3. 25. 개정 전): 직전 사업연도 종료일 현재 통신판매업(5281)의 상시 근로자가 200명 미만이다.
+[법리 broker_classed_as_retail] 수수료를 받고 활동하는 단위는 자기계정으로 활동하는 단위와 같은 항목에 분류하므로, 온라인 소매의 중개를
+주로 하는 회사의 업종은 상품중개업(5110)이 아니라 통신판매업이다(2013두1812 s21·s26).
+중소기업이려면 자산총액 상한, 소유·경영의 독립성 기준(제3조 제1호 단서·제2호)에도 맞아야 한다. 어긋나는 사정이 있으면 들지 않는다. -/
+def OnlineBrokerSme (w : World) : Prop :=
+  w.onlineRetailBroker = some true ∧ (∃ n, w.staffPrior = some n ∧ n < 200) ∧
+    Since w 20010101 ∧ Until w 20090325 ∧ w.smeOtherBar ≠ some true
+
+/-- 주식 발행법인이 그 양도에 적용되는 중소기업이다: 판단 전제로 받은 것, 온라인 소매 중개 법인의 규모 기준, 유예기간. -/
+def SmeShare (w : World) : Prop :=
+  w.sme ∨ OnlineBrokerSme w ∨ GraceLowRate w
+
 /-- 중소기업 주식의 낮은 세율(10%)이 적용된다(구 제104조 제1항 제4호 나목, 현행 제11호 나목 1)).
 법률 제13558호(2016. 1. 1. 이후 양도분)부터는 대주주가 아닌 자가 양도하는 경우만이다. -/
 def LowRateShare (w : World) : Prop :=
-  w.sme ∧ (Before w 20160101 13558 ∨ ¬ w.majorShareholder)
+  SmeShare w ∧ (Before w 20160101 13558 ∨ ¬ w.majorShareholder)
 
 /-- 주식 일반세율(20%)의 요건: 내국법인 주식이고(1991. 1. 1. 이후 양도분, 법률 제4281호) 낮은 세율 대상이 아니다. -/
 def ShareGeneral (w : World) : Prop :=
   w.asset = .domesticShare ∧ Since w 19910101 ∧ ¬ LowRateShare w
 
-/-- 국외자산인 주식의 세율(제118조의5 제1항 제3호)의 요건: 양도한 자산이 제118조의2 제3호의 국외자산이다.
-[법리] 내국법인 주식을 해외 예탁기관에 넘기고 예탁기관이 이를 원주로 주식예탁증서를 발행한 경우
-양도한 자산은 주식예탁증서가 아니라 그 주식이다(2011두18557). `asset`은 양도자가 내놓은 자산으로 적는다. -/
+/-- [법리 depositary_receipt] 내국법인의 비상장주식을 해외 예탁기관 이름으로 예탁하고 그 예탁기관이 이를 원주로 주식예탁증서를 발행해
+해외 인수단에 직접 넘긴 경우, 주주가 양도한 자산은 주식예탁증서가 아니라 그 국내 주식이다(2011두18557 s26). -/
+def SoldUnderlyingShare (w : World) : Prop :=
+  w.depositedAbroad = some true ∧ w.drByDepositary = some true
+
+/-- 국외자산인 주식의 세율(제118조의5 제1항 제3호)의 요건: 양도한 자산이 제118조의2 제3호의 국외자산이다
+(외국법인 주식, 외국 시장에 상장된 내국법인 주식: 시행령 제178조의2 제2항). `asset`은 양도자가 내놓은 자산으로 적고,
+주식예탁증서의 기초가 된 국내 주식을 내놓은 경우(`SoldUnderlyingShare`)는 들지 않는다. -/
 def ForeignShare (w : World) : Prop :=
-  w.asset = .foreignShare
+  w.asset = .foreignShare ∧ ¬ SoldUnderlyingShare w
 
 /-! ## 결론 -/
 
@@ -462,24 +574,18 @@ def Excepted (w : World) : Prop :=
 
 /-! ## 2027-01 규칙 추가
 
-`Applies`·`Excepted`의 뜻은 바꾸지 않고, 조문·판례가 요건을 달리 채우는 경우를 따로 둔다. -/
+조문·판례가 요건을 달리 채우는 경우를 따로 둔다. -/
 
 /-- 권리로 취득한 건물의 취득일이 `d`다: 대금을 청산한 날까지 목적물이 완성되지 않았으면 완성된 날(구 소득세법 시행령
 제162조 제2항, 2007. 10. 17. 판까지 같은 문언).
-[법리] 재건축 조합원에게서 수분양권을 사서 완공된 주택을 양도하면 양도 자산은 신축주택이므로 보유기간은 신축주택의 취득일부터
-센다. 환지·원조합원에 관한 규정(제162조 제3항, 제166조 제5항)은 승계조합원에게 미치지 않는다(2010두12033 s11·s14). -/
+[법리 successor_member_holding] 재건축 조합원에게서 수분양권을 사서 완공된 주택을 양도하면 양도 자산은 신축주택이므로 보유기간은 신축주택의 취득일부터
+센다. 환지·원조합원에 관한 규정(제162조 제3항, 제166조 제5항)은 승계조합원에게 미치지 않는다(2010두12033 s11·s14). 그래서 원조합원이 아니라 승계조합원인 경우만 말한다. -/
 def CompletionStart (w : World) (d : Date) : Prop :=
-  ∃ s, w.rightSettled = some s ∧ w.completedDay = some d ∧ s < d
+  w.originalMember = some false ∧ ∃ s, w.rightSettled = some s ∧ w.completedDay = some d ∧ s < d
 
 /-- 권리로 취득해 완성된 건물을 양도한 경우의 단기보유 세율 구분(`ShortTerm`과 같은 구간 요건, 기산일은 완성일). -/
 def ShortTermBuilt (w : World) (b : Band) : Prop :=
   Covered w ∧ ∃ a t, w.transferDate = some t ∧ CompletionStart w a ∧ BandMet b w.housing a t
-
-/-- 달력 날짜의 일련번호(그레고리력). 두 날짜 사이의 일수를 세는 데 쓴다. -/
-def dayNo (d : Date) : Nat :=
-  let y := if d / 100 % 100 ≤ 2 then d / 10000 - 1 else d / 10000
-  let m := if d / 100 % 100 ≤ 2 then d / 100 % 100 + 9 else d / 100 % 100 - 3
-  365 * y + y / 4 - y / 100 + y / 400 + (153 * m + 2) / 5 + d % 100
 
 /-- 도시지역 안의 농지로서 비사업용 토지다(제104조의3 제1항 제1호 나목, 시행령 제168조의6 제3호·제168조의8 제4항~제6항,
 2007. 1. 1.~2008. 2. 28. 판). 소유기간이 3년 미만이고 편입 뒤 양도까지 내내 도시지역 안의 농지인 경우만 옮겼다.
@@ -495,18 +601,8 @@ def UrbanFarmNonBiz (w : World) : Prop :=
       dayNo t - dayNo a < 5 * (dayNo t - dayNo u) ∧
       u < a + 10000
 
-/-- 주식 발행법인이 중소기업 유예기간에 있어 중소기업 주식의 낮은 세율(10%)이 적용된다.
-* 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 중소기업인지로 정한다(구 소득세법 시행령 제167조의8, 2008. 12. 31. 개정 전).
-* 규모의 확대로 중소기업에 해당하지 않게 되면 그 다음 연도부터 3년간은 중소기업으로 본다(구 중소기업기본법 제2조 제3항 본문).
-* [법리] 단서(합병 등으로 해당하지 않게 된 경우)는 중소기업이 그 사유로 중소기업에 해당하지 않게 된 경우의 규정이므로, 이미 유예기간에
-  있는 기업이 다른 중소기업을 흡수합병해도 유예가 실효되지 않는다(2012두17520 s11·s12). 판결은 중소기업을 합병한 경우만 말하므로
-  중소기업 외의 기업과 합병한 경우는 넣지 않는다. -/
-def GraceLowRate (w : World) : Prop :=
-  (w.graceMerged = some false ∨ (w.graceMerged = some true ∧ w.mergedFirmIsSme)) ∧
-    ∃ o y, w.smeOutgrownYear = some o ∧ w.shareYear = some y ∧ 2000 ≤ o ∧ y ≤ 2008 ∧ o < y - 1 ∧ y - 1 ≤ o + 3
-
 /-- 부득이한 사유로 다른 시·군으로 주거를 옮기려고 1주택을 취득해 2주택이 된 경우의 제외(시행령 제167조의10 제1항 제3호)의 요건 일부.
-[법리] 기존 주택과 다른 시·군에 새 주택을 더 취득한 경우여야 하고, 같은 시·군의 두 주택을 취득했다가 하나를 판 경우는 아니다
+[법리 forced_move_other_city] 기존 주택과 다른 시·군에 새 주택을 더 취득한 경우여야 하고, 같은 시·군의 두 주택을 취득했다가 하나를 판 경우는 아니다
 (2026두30895 s13·s14). 기준시가·거주·3년 요건은 옮기지 않았으므로 이것만으로 제외된다고 할 수 없다(부정에만 쓴다). -/
 def ForcedMoveTwoHouses (w : World) : Prop := w.otherCity = some true ∧ w.forcedMove
 
@@ -566,8 +662,11 @@ theorem shortTerm_dates {w : World} {b : Band} {a t : Date} (ht : w.transferDate
   exact hb
 
 /-- 중소기업 주식이고 2016년 개정 전이면 일반세율 요건을 갖추지 못한다. -/
-theorem not_shareGeneral_of_sme (w : World) (hs : w.sme) (hb : Before w 20160101 13558) : ¬ ShareGeneral w :=
+theorem not_shareGeneral_of_smeShare (w : World) (hs : SmeShare w) (hb : Before w 20160101 13558) : ¬ ShareGeneral w :=
   fun g => g.2.2 ⟨hs, Or.inl hb⟩
+
+theorem not_shareGeneral_of_sme (w : World) (hs : w.sme) (hb : Before w 20160101 13558) : ¬ ShareGeneral w :=
+  not_shareGeneral_of_smeShare w (Or.inl hs) hb
 
 /-- 주택 수(분양권 포함)가 기준에 못 미치면 다주택 중과 요건을 갖추지 못한다. -/
 theorem not_multiHouse_of_few {w : World} {n h t : Nat} (hh : w.houses = some h)
@@ -607,7 +706,7 @@ def World.base : World where
   excludedBy := fun _ => False
   noEvasionPurpose := False
   harshToBlame := False
-  regFeasibleSpecial := False
+  evasiveUnpaid := False
   itemPeriod := False
   useRestricted := False
   otherExcuse := False

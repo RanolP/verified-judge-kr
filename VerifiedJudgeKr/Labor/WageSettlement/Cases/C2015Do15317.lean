@@ -25,21 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: lawful_termination
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제36조" -/
   f1 : w.charge = .lsa
   /-- [s11] 원문: "공소외 2는 2013. 4. 16.경 공소외 1을 해고하면서" -/
   f2 : w.endKind = some .dismissal
+  /-- [s11] 원문: "2013. 4. 16.경 공소외 1을 해고하면서" -/
+  f3 : w.dismissedOn = some 20130416
+  /-- [s11] 원문: "그 해고사유와 해고시기를 서면으로 통지하지 않은 사실" -/
+  f4 : w.dismissalInWriting = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.noticeRuleExcluded = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 해고는 근로기준법 제27조에 위배되어 효력이 없다고 보아야 한다" -/
-  a1 : ¬ w.dismissalEffective
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
   have _ := hf.f1
-  exact not_offense_of_not_terminated w (not_terminated_of_void w hf.f2 ha.a1)
+  exact not_offense_of_not_terminated w
+    (not_terminated_of_unwritten w hf.f2 ⟨hf.f4, by simp [hf.f5], 20130416, hf.f3, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense 
 def model : World :=
   { World.base with
     charge := .lsa
-    endKind := some .dismissal }
+    endKind := some .dismissal
+    dismissedOn := some 20130416
+    dismissalInWriting := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -67,21 +71,23 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: lawful_termination
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로자퇴직급여 보장법 제9조" -/
   f1 : w.charge = .rba
   /-- [s11] 원문: "공소외 2는 2013. 4. 16.경 공소외 1을 해고하면서" -/
   f2 : w.endKind = some .dismissal
+  /-- [s11] 원문: "2013. 4. 16.경 공소외 1을 해고하면서" -/
+  f3 : w.dismissedOn = some 20130416
+  /-- [s11] 원문: "그 해고사유와 해고시기를 서면으로 통지하지 않은 사실" -/
+  f4 : w.dismissalInWriting = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.noticeRuleExcluded = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 해고는 근로기준법 제27조에 위배되어 효력이 없다고 보아야 한다" -/
-  a1 : ¬ w.dismissalEffective
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Offense w := by
   have _ := hf.f1
-  exact not_offense_of_not_terminated w (not_terminated_of_void w hf.f2 ha.a1)
+  exact not_offense_of_not_terminated w
+    (not_terminated_of_unwritten w hf.f2 ⟨hf.f4, by simp [hf.f5], 20130416, hf.f3, by decide⟩)
 
 #assert_no_extra_axioms holding
 
@@ -89,10 +95,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense 
 def model : World :=
   { World.base with
     charge := .rba
-    endKind := some .dismissal }
+    endKind := some .dismissal
+    dismissedOn := some 20130416
+    dismissalInWriting := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -166,7 +166,11 @@
    "status": "proved",
    "proof": "exact ⟨.sale, hf.f2, hf.f3, hf.f4, Or.inl ⟨Or.inl hf.f1, hf.f5⟩⟩",
    "model": "oldActApplied := some true\nassumedEnd := some .sale\nbuyer := some .outsiders\nsaleEarlier := some true\nworks := some .landAndBuilding",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 것은 완료시점이 준공인가시·이전등기시인지 분양계약시인지뿐이고, 결론(s8)도 준공인가 전의 분양계약시로 본 것이 옳다는 것이다."
+   }
   },
   {
    "id": "93누21071-2",
@@ -201,7 +205,12 @@
    "proof": "exact ⟨Or.inl hf.f2, no_bar_old w (Or.inl hf.f1)⟩",
    "model": "oldActApplied := some true\nlateUnder14 := some true",
    "note": " 적용 법률의 버전은 법리 문장 s7로 확인했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "directory_period"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

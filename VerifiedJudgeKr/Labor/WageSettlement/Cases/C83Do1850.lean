@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 금품 청산 의무 위반죄가 성립하고 처벌할 수 있다
 [s10] 원문: "근로기준법 제15조 소정의 사용자라 할 것이고"
+
+**미증명** (circular): 다툰 점(피고인이 근로기준법 제15조의 사용자인가)에 대한 인정 "회사의 근로자에 관한 사항에 대하여 실질상 회사를 위하여 직무를 집행하여온 사실"은 제15조가 적은 사용자의 뜻(근로자에 관한 사항에 대하여 사업주를 위하여 행위하는 자)과 같은 말이다. 그것을 전제(actsForOwner)로 받으면 규칙이 하는 일이 없다. 지위도 "공동관리인 또는 상무"라고만 적혀 관리인의 권한(구 회사정리법 제53조)으로 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -38,15 +40,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.actsForOwner
   /-- [s10] 원문: "이 사건 퇴직금의 청산을 위하여 최선을 다하여야 할 뿐만 아니라 특별한 사정이 있어서 14일 이내에 의무를 이행하기가 어려우면 그 기일연장을 위하여 당사자 사이에 합의라도 하여야할 터인데 그러한 노력을 전혀 하지 아니한 채" -/
   a2 : ¬ w.bestEfforts
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Employer w := by
-  have _ := hf.f1
-  have _ := hf.f2
-  have _ := hf.f3
-  have _ := ha.a2
-  exact Or.inr (Or.inr ha.a1)
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

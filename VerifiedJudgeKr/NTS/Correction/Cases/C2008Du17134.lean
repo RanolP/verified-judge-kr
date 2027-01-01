@@ -25,15 +25,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: absorption
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "2005. 8. 1.자 2003 사업연도 법인세 부과처분의 취소를 구하는 부분" -/
   f1 : w.suitTargetsOriginal = some true
   /-- [s28] 원문: "2007. 2. 1.자 증액경정처분" -/
   f2 : w.increaseMade = some true
+  /-- [s28] 원문: "2005. 8. 1.자 2003 사업연도 법인세 부과처분" -/
+  f3 : w.originalForm = some .assessment
 
 theorem holding (w : World) (hf : Findings w) : OriginalSuitMisdirected w := by
-  exact ⟨hf.f2, hf.f1⟩
+  exact ⟨⟨⟨_, hf.f3⟩, hf.f2⟩, hf.f1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : OriginalSuitMisdirected w := by
 def model : World :=
   { World.base with
     suitTargetsOriginal := some true
-    increaseMade := some true }
+    increaseMade := some true
+    originalForm := some .assessment }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

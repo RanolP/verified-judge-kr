@@ -162,6 +162,13 @@
     {
      "name": "f1",
      "src": "s18",
+     "quote": "의류매입을 위하여 선급금을 지급하였다고 하더라도",
+     "prop": "w.saleCost = some .goodsAdvance",
+     "note": "지급했다는 것은 가정이다. 문제된 비용이 상품을 사려고 주었다는 선급금이라는 것만 옮긴다."
+    },
+    {
+     "name": "f2",
+     "src": "s18",
      "quote": "선급금 244,000,000원에 상당하는 의류를 공급받지 못한 이상",
      "prop": "w.notSupplied = true"
     }
@@ -172,16 +179,20 @@
     "src": "s18",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
-   "model": "notSupplied := true",
+   "model": "saleCost := some .goodsAdvance\nnotSupplied := true",
    "same_case_doctrine": [
-    "notSupplied"
+    "advanceNotCost"
    ],
    "goal": "Outside w",
-   "proof": "exact Or.inr (.notSupplied hf.f1)",
+   "proof": "exact Or.inr (.notSupplied hf.f1 hf.f2)",
    "doctrines_used": [
-    "notSupplied"
+    "advanceNotCost"
    ],
-   "note": "한 걸음 증명이다. 선급금 상당액이 손금이 아니라는 것까지다."
+   "note": "선급금 상당액이 2002 사업연도의 손금이 아니라는 것까지다. 선급금이 손금이 되지 않는다는 것은 조문의 글이 아니라 수익비용대응으로 끌어낸 해석(s17)이라 법리 advanceNotCost에 기댄다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18이 수긍한 원심 판단은 \"선급금 상당액을 손금에 산입할 수 없다\"는 것뿐이고, 이 쟁점에서 처분 전체의 적부를 따로 말하지 않는다."
+   }
   }
  ]
 }

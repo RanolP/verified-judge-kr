@@ -21,23 +21,21 @@ namespace I1
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s8] 원문: "소멸시효 완성으로 소멸하였다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: replot_loss
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 그 소유권을 상실하게 되었음을 원인으로 구하는 손해배상청구권은 환지처분의 공고일 다음날부터 민법 제766조 제2항에서 정한 소멸시효가 진행된다고 할 것인바" -/
   f1 : w.basis = .tort
   /-- [s8] 원문: "1994. 11. 22.에 제기되어" -/
   f2 : w.claimDate = some 19941122
+  /-- [s8] 원문: "그 판시 환지처분 공고일인 1976. 9. 28." -/
+  f3 : w.replottedOn = some 19760928
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "그 판시 환지처분 공고일인 1976. 9. 28. 다음날부터 10년이 지난" -/
-  a1 : ∃ t, w.tortOn t ∧ t ≤ 19760929
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
-  obtain ⟨t, ht, hle⟩ := ha.a1
-  exact lapsed_of_long w (long_lapsed_of_ten w t 19941122 hf.f1 ht hf.f2 (addYears_lt_of_le hle (by decide)))
+theorem holding (w : World) (hf : Findings w) : RealizedLapsed w := by
+  exact realized_lapsed_of_ten w 19760928 19941122 hf.f1 (.replotted hf.f3) hf.f2 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +43,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w :=
 def model : World :=
   { World.base with
     claimDate := some 19941122
-    tortOn := fun d => d = 19760929 }
+    replottedOn := some 19760928 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨⟨19760929, rfl, by decide⟩⟩⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

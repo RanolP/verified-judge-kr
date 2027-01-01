@@ -171,26 +171,32 @@
     {
      "name": "f1",
      "src": "s23",
-     "quote": "2016. 6. 17. 당시 기존 주택의 소유권이전등기를 마쳐 주지 않아 건물등기부상 기존 주택을 소유하고 있었음이 명백하므로, 그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한",
-     "prop": "w.assigneeOwned = some true",
-     "note": "등기부상 소유는 인정사실이고, 뒤의 단서는 법원이 유보한 조건이다."
+     "quote": "2016. 6. 17. 당시 기존 주택의 소유권이전등기를 마쳐 주지 않아 건물등기부상 기존 주택을 소유하고 있었음이 명백하므로",
+     "prop": "w.assigneeRegistered = some true",
+     "note": "등기부의 기재만 옮겼다. 실제 소유인지는 규칙(RegisteredOwner)과 가정이 정한다."
     }
    ],
    "assessments": [],
-   "goal": "¬ AssignmentOk w",
+   "goal": "¬ w.registryUnsound → ¬ AssignmentOk w",
    "doctrines_used": [
-    "assign_mandatory"
+    "assign_mandatory",
+    "owner_by_registry"
    ],
    "status": "proved",
-   "proof": "exact not_assignment_of_owned w hf.f1",
-   "model": "assigneeOwned := some true",
-   "note": "**조건부 결론.** 대법원은 '등기가 원인무효에 해당하는 등 특별한 사정이 없는 한'이라는 단서를 달고 파기환송했다. 증명은 그 특별한 사정이 없다는 것을 전제로만 법원의 결론과 같다. 그 사정이 없다고 인정한 구절은 없다. 전제는 등기부상 소유라는 사실이고, 무주택 세대구성원이 아니라는 평가는 규칙에서 나온다.",
+   "proof": "intro h\nexact not_assignment_of_registered w hf.f1 h",
+   "model": "assigneeRegistered := some true",
+   "note": "**조건부 결론.** 대법원이 단 조건(\"특별한 사정이 없는 한\")을 목표의 가정으로 드러냈다. 전제는 등기부에 소유자로 적혀 있었다는 사실이고, 무주택 세대구성원이 아니라는 평가는 규칙에서 나온다. 임차권 양수인의 주택 소유를 등기부로 정한다는 것은 이 판결뿐이다(93다58271은 주택 청약에 관한 것).",
    "same_case_doctrine": [
-    "assign_mandatory"
+    "assign_mandatory",
+    "owner_by_registry"
    ],
    "conditional": {
     "src": "s23",
     "quote": "그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대법원 스스로 \"그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한\"(s23)이라는 조건을 달아 양도의 효력이 인정될 수 없다고(s24) 했고, 그 사정은 주장도 판단도 없이 환송했다."
    }
   },
   {
@@ -207,32 +213,47 @@
     {
      "name": "f1",
      "src": "s23",
-     "quote": "2016. 6. 17. 당시 기존 주택의 소유권이전등기를 마쳐 주지 않아 건물등기부상 기존 주택을 소유하고 있었음이 명백하므로, 그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한",
-     "prop": "w.assigneeOwned = some true",
-     "note": "등기부상 소유는 인정사실이고, 뒤의 단서는 법원이 유보한 조건이다."
+     "quote": "2016. 6. 17. 당시 기존 주택의 소유권이전등기를 마쳐 주지 않아 건물등기부상 기존 주택을 소유하고 있었음이 명백하므로",
+     "prop": "w.assigneeRegistered = some true",
+     "note": "등기부의 기재만 옮겼다. 실제 소유인지는 규칙(RegisteredOwner)과 가정이 정한다."
     },
     {
      "name": "f2",
      "src": "s23",
      "quote": "기존 임차인 소외 1로부터 임차권을 양도받은",
      "prop": "w.route = some .assigned"
+    },
+    {
+     "name": "f3",
+     "src": "s25",
+     "quote": "구 임대주택법 제19조 단서, 구 임대주택법 시행령 제18조 제1항에서 정한",
+     "prop": "w.basis = some (.cited .act2008)",
+     "note": "적용 조문은 다투어지지 않았다."
     }
    ],
    "assessments": [],
-   "goal": "¬ HomelessTrack w",
+   "goal": "¬ w.registryUnsound → ¬ Eligible w",
    "doctrines_used": [
-    "assign_mandatory"
+    "assign_mandatory",
+    "owner_by_registry",
+    "bad_assign_no_priority"
    ],
    "status": "proved",
-   "proof": "exact not_track_of_badAssign w hf.f2 hf.f1",
-   "model": "assigneeOwned := some true\nroute := some .assigned",
-   "note": "**조건부 결론.** 대법원은 '등기가 원인무효에 해당하는 등 특별한 사정이 없는 한'이라는 단서를 달고 파기환송했다. 증명은 그 특별한 사정이 없다는 것을 전제로만 법원의 결론과 같다. 그 사정이 없다고 인정한 구절은 없다. 원심이 자격을 인정한 판단을 법리오해로 파기했다(s25).",
+   "proof": "intro h\nhave hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]\nexact not_eligible_of_badAssign w hg hf.f2 (not_assignment_of_registered w hf.f1 h)",
+   "model": "assigneeRegistered := some true\nroute := some .assigned\nbasis := some (.cited .act2008)",
+   "note": "**조건부 결론.** 대법원이 단 조건(\"특별한 사정이 없는 한\")을 목표의 가정으로 드러냈다. 부도 등의 경로까지 포함해 어느 경로로도 대상자가 아니라는 데까지 증명한다. 양도가 무효면 거주해도 자격이 없다는 법리(s22)는 이 판결뿐이다.",
    "same_case_doctrine": [
-    "assign_mandatory"
+    "assign_mandatory",
+    "bad_assign_no_priority",
+    "owner_by_registry"
    ],
    "conditional": {
     "src": "s23",
     "quote": "그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대법원 스스로 \"그 등기가 원인무효에 해당하는 등 특별한 사정이 없는 한\"(s23)이라는 조건을 달아 자격을 취득할 수 없다고(s22, s25) 했고, 그 사정은 주장도 판단도 없이 환송했다."
    }
   }
  ]

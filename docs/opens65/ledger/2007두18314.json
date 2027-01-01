@@ -121,19 +121,32 @@
      "src": "s12",
      "quote": "원고가 2006. 5. 19. 피고에게 유족연금의 지급을 청구한 사실",
      "prop": "w.acts = some [.claim 20060519]",
-     "note": "판결이 말하는 유족연금 청구는 이것 하나다. 망인 명의 계좌로 퇴역연금을 받은 것은 유족연금의 청구가 아니다."
+     "note": "법원이 인정한 유족연금 청구는 이것 하나다. 망인 명의 계좌로 퇴역연금을 받은 것은 유족연금의 청구가 아니다."
     }
    ],
    "goal": "Expired w",
    "doctrines_used": [
-    "accrual_survivor"
+    "accrual_survivor",
+    "interruption_burden"
    ],
    "status": "proved",
    "proof": "have hd := hf.f3\nrefine ⟨19900407, by simp [AccruedOn, hf.f1, hf.f2], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nsimp [Late, fiveYearsAfter]",
    "model": "right := some (.abstract .survivor)\ndiedOn := some 19900407\nacts := some [.claim 20060519]",
    "same_case_doctrine": [
     "accrual_survivor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "군인연금법",
+      "article": "제8조 제1항",
+      "quote": "급여를 받을 권리는 그 급여의 사유가 발생한 날로부터 5연간 이를 행사하지 아니할 때에는 시효로 인하여 소멸된다",
+      "file": "kr/군인연금법/법률.md",
+      "promulgation": "4034"
+     }
+    ]
+   }
   }
  ]
 }

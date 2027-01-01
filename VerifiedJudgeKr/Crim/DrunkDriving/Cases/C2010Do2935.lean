@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: unable_to_blow
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -35,14 +35,13 @@ structure Findings (w : World) : Prop where
   f3 : w.penalty = some .art150
   /-- [s17] 원문: "경찰공무원이 피고인에게 제시한 음주측정기" -/
   f4 : w.request = some .breathalyzer
+  /-- [s17] 원문: "경찰공무원이 피고인에게 제시한 음주측정기가 작동하기 위하여는 최소 1.251ℓ의 호흡유량이 필요하나" -/
+  f5 : w.flowNeeded = some 1251
+  /-- [s17] 원문: "피고인의 폐활량은 0.71ℓ에 불과하여" -/
+  f6 : w.flowMax = some 710
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "경찰공무원이 피고인에게 제시한 음주측정기가 작동하기 위하여는 최소 1.251ℓ의 호흡유량이 필요하나 피고인의 폐활량은 0.71ℓ에 불과하여 그 조건을 충족하지 못하는 점" -/
-  a1 : w.unableToBlow
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RefusalExcepted w := by
-  exact Or.inr (Or.inr ⟨hf.f4, ha.a1⟩)
+theorem holding (w : World) (hf : Findings w) : BreathImpossible w := by
+  exact ⟨hf.f4, Or.inr ⟨1251, 710, hf.f5, hf.f6, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +51,11 @@ def model : World :=
     lawBefore := some 9580
     penalty := some .art150
     request := some .breathalyzer
-    unableToBlow := True }
+    flowNeeded := some 1251
+    flowMax := some 710 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s136] 원문: "이 사건 아파트의 양도가 1세대 1주택의 양도에 해당하지 아니한다고 보아 한 이 사건 처분은 적법하다"
+
+**미증명** (other): 이 판결은 항소심 서울고등법원 2007누19630(2008. 2. 12.)이 취소했다. 항소심은 계쟁주택이 구조·기능상 주택이라고 보면서도, 별장은 1세대1주택을 판정할 때 주택으로 보지 않는다는 비과세 관행이 있었고 계쟁주택은 별장이라고 하여 이 처분이 위법하다고 했다. 1세대1주택의 양도가 아니어서 처분이 적법하다는 이 판결의 결론은 유지되지 않은 것이라 증명을 내렸다. 규칙에는 비과세 관행이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -46,19 +48,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s127] 원문: "언제든지 원고나 제3자가 주택으로 사용할 수 있는 상태에 있었다 할 것이므로 이는 주택으로 봄이 상당하다" -/
   a1 : w.dwelling { kind := .building, how := .built, acquired := some 19760714 }
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_single
-  apply not_single_of_only w { kind := .building, how := .built, acquired := some 19760714 }
-  · refine ⟨by simp [hf.f5], ?_, ?_⟩
-    · refine ⟨Or.inl rfl, ?_, ?_⟩
-      · simpa [IsHouse] using ha.a1
-      · simp [Holding.heldAt, hf.f3]
-    · intro o' ho' _
-      simpa [hf.f5] using ho'
-  · simp [TempOk, TempWindow, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

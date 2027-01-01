@@ -122,7 +122,7 @@
    "unproved_reason": "판결문은 건축물을 '룸살롱 등이 설치된 고급오락장용 건축물'이라고만 한다. 구 시행령 제84조의3 제3항 제5호 (나)목(제17052호~제17447호 전)의 요건인 유흥주점 영업 허가·영업 종류, 유흥접객원, 객실 수·객실 면적, 영업장 면적 65㎡ 초과와 그 용도에 사용(영업 중인지)에 관한 인정사실 구절이 없다. 부속토지라는 판단과 취득세라는 점만 부분 증명했다.",
    "partial": {
     "goal": "Attached w ∧ PropLandOk w",
-    "proof": "exact ⟨Or.inr ha.a1, Or.inl hf.f2⟩"
+    "proof": "exact ⟨Or.inr (Or.inr ha.a1), Or.inl hf.f2⟩"
    },
    "model": "decreeBefore := some 17447\nobject := .land\nattachedLand := True",
    "same_case_doctrine": [

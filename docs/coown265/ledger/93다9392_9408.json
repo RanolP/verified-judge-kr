@@ -440,7 +440,10 @@
    "proof": "exact Or.inr hf.f1",
    "model": "solo := some .money",
    "note": "약한 목표다. 금전청구가 자기 지분에 그친다는 것만 증명한다. 피고의 지분이 1/4인지 3/4인지는 합의서 해석의 문제여서 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

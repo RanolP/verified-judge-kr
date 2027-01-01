@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "공저자로 표시되어 발행된 서적" -/
   f2 : w.publishedAsBook
 
-theorem holding (w : World) (hf : Findings w) : FalseAttributionPublication w := by
-  exact .listed hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w := by
+  exact fun h => .listed hf.f1 hf.f2 h
 
 #assert_no_extra_axioms holding
 

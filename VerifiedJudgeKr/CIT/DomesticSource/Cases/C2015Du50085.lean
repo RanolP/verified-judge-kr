@@ -27,14 +27,14 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "원천징수 기타소득세" -/
+  /-- [s18] 원문: "특수관계에 있는 원고의 기존 주주들로부터 분여받은 이익이 있다고 하더라도 이는 구 법인세법상 외국법인의 국내원천소득에 해당하지 않는다고 보아, 이와 다른 전제에서 피고 역삼세무서장이 원고에게 한 2008년분 원천징수 기타소득세" -/
   f1 : w.asserted = .capitalIncrease
   /-- [s18] 원문: "주주 외의 제3자에게 신주를 직접 배정하는 방식" -/
   f2 : w.capitalTx = .thirdPartyLowPriceIssue
   /-- [s12] 원문: "원고의 2008. 11. 4.자 유상증자(이하 ‘이 사건 신주발행’이라 한다)" -/
   f3 : w.benefitDate = some 20081104
 
-theorem holding (w : World) (hf : Findings w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Taxable w := by
   refine not_taxable_of_source ?_
   simp [Source, hf.f1, CapitalIncreaseSource, hf.f2, hf.f3]
 

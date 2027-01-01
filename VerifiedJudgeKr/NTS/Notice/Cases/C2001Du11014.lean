@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "원심의 위와 같은 판단은 수긍할 수 있고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 법인세 등을 부과하면서" -/
   f1 : w.tax = some .corporate
@@ -31,9 +31,19 @@ structure Findings (w : World) : Prop where
   f2 : .year ∈ w.written
   /-- [s9] 원문: "과세귀속연도 및 납부할 총세액과 그 산출근거인 과세표준, 세율, 공제세액 등을 기재한" -/
   f3 : .base ∈ w.written
+  /-- [s9] 원문: "과세귀속연도 및 납부할 총세액과 그 산출근거인 과세표준, 세율, 공제세액 등을 기재한" -/
+  f4 : .basis ∈ w.written
 
-theorem holding (w : World) (hf : Findings w) : BasisByTotals w := by
-  exact ⟨Or.inr hf.f1, hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : BasisByTotals w ∧ ((∀ i, Lacks w i → i = .detail) → ¬ Unlawful w) := by
+  refine ⟨⟨Or.inr hf.f1, hf.f2, hf.f3, hf.f4⟩, ?_⟩
+  rintro h ⟨i, hr, hl, _⟩
+  have hi := h i hl
+  subst hi
+  cases hr with
+  | core _ hm _ => exact absurd hm (by decide)
+  | incomeBase _ _ hi => rcases hi with hi | hi <;> cases hi
+  | localBase _ _ hi => rcases hi with hi | hi <;> cases hi
+  | detail ht => simp [hf.f1] at ht
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +51,10 @@ theorem holding (w : World) (hf : Findings w) : BasisByTotals w := by
 def model : World :=
   { World.base with
     tax := some .corporate
-    written := [.year, .base] }
+    written := [.year, .amount, .base, .rate, .basis] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

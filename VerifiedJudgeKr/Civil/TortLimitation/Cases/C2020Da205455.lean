@@ -21,20 +21,19 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s20] 원문: "민법 제766조 제1항의 단기소멸시효는 완성되지 않았다고 볼 수 있다"
+
+이 판결이 스스로 세운 법리로 증명함: finding_notice
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "이 사건 소는 2013. 6. 18. 제기된 사실" -/
   f1 : w.claimDate = some 20130618
+  /-- [s18] 원문: "과거사정리위원회는 2010. 6. 30. “1970년대 유신정권의 경제개발 과정에서 국가기관이 노조의 설립과 활동을 방해하고, 이른바 ‘블랙리스트’를 작성·관리하면서 해직된 노동조합 간부 및 조합원의 재취업을 막는 등의 중대한 인권침해 행위가 있었다.”라는 취지의 진실규명결정(이하 ‘이 사건 진실규명결정’이라고 한다)을 한 사실" -/
+  f2 : w.findingOn = some 20100630
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "이 사건 진실규명결정통지서가 원고들에게 송달된 때가 불명확하더라도 적어도 그 결정일부터 3년 이내에 이 사건 소가 제기되었음은 분명하므로" -/
-  a1 : ∀ k, w.knewOn k → 20100630 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 20130618 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  exact ⟨20130618, hf.f1, not_done_of_unknown (n := 20100630) (fun e he => .findingPending _ hf.f2 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +41,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 20130618
-    knewOn := fun d => d = 20100701 }
+    findingOn := some 20100630 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl⟩, ⟨fun k (hk : k = 20100701) => by subst hk; decide⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

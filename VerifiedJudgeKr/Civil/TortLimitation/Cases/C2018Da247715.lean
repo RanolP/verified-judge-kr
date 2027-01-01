@@ -23,7 +23,7 @@ namespace I2
 [s46] 원문: "이 사건 위헌결정의 효력에 따라 원고 1 등의 위 손해배상청구권에 대해서는 민법 제166조 제1항, 제766조 제2항, 구 예산회계법 제96조 제2항에 따른 장기소멸시효가 적용되지 아니하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s44] 원문: "원고들은 2015. 11. 3. 이 사건 소를 제기하였다" -/
   f1 : w.claimDate = some 20151103
@@ -31,8 +31,6 @@ structure Findings (w : World) : Prop where
   f2 : w.debtor = .state
   /-- [s45] 원문: "국가배상청구에 해당한다" -/
   f3 : w.basis = .tort
-  /-- [s43] 원문: "2015. 5. 14. 검사의 상고가 기각되어 위 재심판결이 그대로 확정되었다" -/
-  f4 : w.acquittalFinalDate = some 20150514
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -42,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.unconstApplies
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : LongExcluded w := by
-  exact ⟨ha.a1, Or.inr ha.a2⟩
+  exact ⟨Or.inl ha.a1, Or.inr (Or.inr ha.a2)⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,7 +54,7 @@ def model : World :=
     unconstApplies := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

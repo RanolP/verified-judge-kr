@@ -102,19 +102,22 @@
      "prop": "w.markdown = some .gaapPresentValue"
     },
     {
-     "name": "f3",
-     "src": "s10",
-     "quote": "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액",
-     "prop": "w.markdownGap = true"
-    },
-    {
      "name": "f4",
      "src": "s9",
      "quote": "원고는 2001. 1. 9.경 서울은행과 합의하여 2001. 1. 11. 이후의 잔여 정리채무 합계액 45,192,536,037원에 관하여 연 11.75%의 할인율을 적용한 현재가치 평가액 28,244,555,283원을 2001. 7. 28.까지 상환함으로써 그 채무를 모두 정산",
      "prop": "∃ d, w.repaidOn = some d ∧ 20010109 ≤ d ∧ d ≤ 20010728"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "그 채무의 장부가액과 상환액과의 차액에 해당하는 현재가치할인차금 미상각잔액",
+     "prop": "w.markdownGap = true",
+     "note": "이 법원의 판단 문장(s10)이다. 원고는 그 잔액이 채무면제이익이 아니라고 다투었다(s9). s9의 숫자로는 맞춰지지 않는다: 잔여 채무 45,192,536,037원에서 상환액 28,244,555,283원을 빼면 16,947,980,754원이고 미상각잔액은 12,362,314,739원이다.",
+     "disputed": true
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s11",
@@ -125,11 +128,23 @@
     "markdownIgnored"
    ],
    "goal": "UpheldX w",
-   "proof": "obtain ⟨d, hd, h1, _⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 hf.f3 hd (Nat.le_trans (by decide) h1))⟩",
+   "proof": "obtain ⟨d, hd, h1, _⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inr (.markdownRepaid d hf.f2 ha.a1 hd (Nat.le_trans (by decide) h1))⟩",
    "doctrines_used": [
     "markdownIgnored"
    ],
-   "note": "미상각잔액이 채무면제이익인지는 규칙이 묻지 않는다. 평가 전 장부가액을 쓰는 데서 결론이 나온다."
+   "note": "미상각잔액이 채무면제이익인지는 규칙이 묻지 않는다. 평가 전 장부가액을 쓰는 데서 결론이 나온다. 미상각잔액이 장부가액과 상환액의 차액에 해당한다는 것은 사실에서 판단 전제로 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제42조",
+      "quote": "당해 자산 및 부채의 장부가액은 그 평가하기 전의 가액으로 한다.",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "5581"
+     }
+    ]
+   }
   }
  ]
 }

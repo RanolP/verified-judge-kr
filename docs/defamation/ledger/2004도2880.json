@@ -102,7 +102,10 @@
    "same_case_doctrine": [
     "publicity_spread",
     "whisper_self"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

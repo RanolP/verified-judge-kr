@@ -44,7 +44,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.failedToYield
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AnyClauseAct w := by
-  exact ⟨.crosswalk, ⟨hf.f3, by simp [hf.f5], by simp [hf.f4]⟩, ha.a1⟩
+  exact ⟨.crosswalk, ⟨hf.f3, by simp [hf.f5], by simp [hf.f4]⟩, Or.inl ha.a1⟩
 
 #assert_no_extra_axioms holding
 

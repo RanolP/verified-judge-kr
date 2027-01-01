@@ -178,17 +178,43 @@
      "src": "s10",
      "quote": "청구외인은 청구인과 1956.6.30 혼인신고를 마친후 그 무렵 사실상 동거생활을 하고 있던 피청구인과 혼인을 하기 위하여 청구인을 상대로 이혼심판청구를 하였으나 이에 패소하자",
      "prop": "w.priorMarriageSubsisting = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "청구외인은 청구인과 1956.6.30 혼인신고를 마친후",
+     "prop": "w.plaintiff = some .priorSpouse",
+     "note": "청구인이 먼저 혼인한 배우자라는 사실이다. 나중 혼인의 신고는 1969년 뒤다(s10·s11)."
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "생존하는 중혼당사자의 일방인 피청구인",
+     "prop": "w.defendant = some .livingParty",
+     "note": "피청구인이 살아 있는 나중 혼인의 당사자라는 것만 옮겼다."
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "1983.12.24 사망하였다",
+     "prop": "w.bigamistDied = some 19831224"
     }
    ],
-   "goal": "Cancellable w",
+   "goal": "CancellableAfterDeath w",
    "doctrines_used": [
-    "bigamy_no_period"
+    "bigamy_no_period",
+    "bigamist_dead"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨hf.f2, hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
-   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true",
-   "note": "전혼이 이어진 사실은 전혼의 혼인신고와 이혼심판청구 패소(s10)에서 옮겼다. 그 뒤의 혼인신고와 중혼자의 사망은 s11에 있다. 소의 종류와 사유는 상고이유를 말하는 구절(s20)에서 옮겼고, 중혼이라는 결론 문장(s13)과 취소를 구할 수 있다는 결론 문장(s17)은 쓰지 않았다. 중혼자가 사망한 뒤에도 생존한 당사자를 상대로 취소를 구할 수 있다는 점(s17)은 규칙이 따로 묻지 않는다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl ⟨hf.f2, Or.inl hf.f3⟩, Or.inl (Or.inr ⟨hf.f1, hf.f2⟩)⟩, hf.f1, hf.f2, hf.f4, hf.f5, _, hf.f6⟩",
+   "model": "suit := some .marriageCancel\nground := some .bigamy\npriorMarriageSubsisting := some true\nplaintiff := some .priorSpouse\ndefendant := some .livingParty\nbigamistDied := some 19831224",
+   "note": "전혼이 이어진 사실은 전혼의 혼인신고와 이혼심판청구 패소(s10)에서 옮겼다. 소의 종류와 사유는 상고이유를 말하는 구절(s20)에서 옮겼고, 중혼이라는 결론 문장(s13)과 취소를 구할 수 있다는 결론(s17의 뒷부분)은 쓰지 않았다. 2027-01 점검에서 중혼자가 사망한 뒤에도 취소를 구할 수 있다는 점까지 목표를 올렸다.",
+   "same_case_doctrine": [
+    "bigamist_dead"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

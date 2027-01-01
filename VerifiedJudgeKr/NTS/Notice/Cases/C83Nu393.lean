@@ -30,24 +30,28 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "납세고지서에 세액산출 근거를 기재하지 아니한 사실을 인정할 수 있으나" -/
   f1 : .basis ∈ w.missing
   /-- [s9] 원문: "이 사건 소송이 계류중인 1982.11.13 세액산출근거의 통지가 있었다고 하여" -/
-  f2 : w.suppliedDuringSuit = true
+  f2 : .lateSupply ∈ w.cureFacts
   /-- [s7] 원문: "부과처분후인 1982.11.13 원고에게 세액산출근거를 통지한 사실" -/
   f3 : ∃ d, w.noticeDate = some d ∧ d ≤ 19821113
 
-theorem holding (w : World) (hf : Findings w) : LateSupplyUncured w := by
-  refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1, hf.f2⟩
-  obtain ⟨_, d, _, hd, _, hlate, _⟩ := h
-  obtain ⟨d', hd', hle⟩ := hf.f3
-  rw [hd'] at hd
-  cases hd
-  exact absurd (Nat.le_trans hlate hle) (by decide)
+theorem holding (w : World) (hf : Findings w) : (∀ c ∈ w.cureFacts, c = .lateSupply) → Unlawful w := by
+  intro h
+  refine ⟨.basis, .core .basis (by decide) (fun _ hb => ?_), Or.inl hf.f1, ?_⟩
+  · obtain ⟨_, d, _, hd, _, hlate, _⟩ := hb
+    obtain ⟨d', hd', hle⟩ := hf.f3
+    rw [hd'] at hd
+    cases hd
+    exact absurd (Nat.le_trans hlate hle) (by decide)
+  · rintro ⟨c, hc, hx⟩
+    rw [h c hc] at hx
+    exact hx
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    suppliedDuringSuit := true
+    cureFacts := [.lateSupply]
     missing := [.basis]
     noticeDate := some 19821113 }
 

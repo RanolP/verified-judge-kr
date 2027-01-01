@@ -25,22 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: left_before_retirement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
-  /-- [s8] 원문: "피고인이 위 회사의 대표이사직을 물러나 사용자의 지위를 떠난 이후인 1991.12.2.에 퇴직한 공소외 4" -/
-  f2 : w.endAfterAuthLost = true
   /-- [s8] 원문: "1991.12.2.에 퇴직한 공소외 4" -/
   f3 : w.endDate = some 19911202
   /-- [s8] 원문: "1991.12.2.에 퇴직한 공소외 4" -/
   f4 : w.endKind = some .retire
+  /-- [s8] 원문: "위 회사의 대표이사직을 물러나 사용자의 지위를 떠난 이후인 1991.12.2.에 퇴직한 공소외 4" -/
+  f2 : w.endAfterAuthLost = true
+  /-- [s8] 원문: "위 회사의 대표이사직을 물러나" -/
+  f5 : w.authEvent = some .leftOffice
+  /-- [s7] 원문: "공소외 2 주식회사의 대표이사로 각 재직하고 있던" -/
+  f6 : w.role = some .corpRep
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have _ := hf.f1
   have _ := hf.f3
   have _ := hf.f4
-  exact exempt_of_lostAuthority w (Or.inl hf.f2)
+  exact exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f6, _, hf.f5⟩, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +53,12 @@ def model : World :=
   { World.base with
     endAfterAuthLost := true
     endDate := some 19911202
-    endKind := some .retire }
+    endKind := some .retire
+    role := some .corpRep
+    authEvent := some .leftOffice }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -69,7 +75,7 @@ namespace I2
 **미증명** (rule_gap): 이 쟁점에서 법원이 판단한 것은 죄수다(근로자마다 범의가 따로 있으므로 포괄일죄로 의율한 것은 위법). 규칙은 죄수를 다루지 않는다. 법원은 나머지 근로자 5명에 대한 죄의 성립 여부는 따로 판단하지 않고 파기환송했으므로 결론을 '판단하지 않음'으로 적었다. 근로자성(worker)과 지급의무(owed)를 말하는 법원의 판단 구절도 없다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
@@ -81,12 +87,16 @@ structure Findings (w : World) : Prop where
   f4 : w.paidWithin14 = some false
   /-- [s7] 원문: "1991.4.29.부터 1991.12.2.사이에 위 회사에서 근무하다 퇴직한" -/
   f5 : ∃ r, w.endDate = some r ∧ 19910429 ≤ r
+  /-- [s7] 원문: "위 회사에서 근무하다 퇴직한" -/
+  f6 : w.ownStaff = true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.repExcluded = none
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Employer w ∧ Terminated w ∧ NonPayment w := by
   obtain ⟨r, hr, hge⟩ := hf.f5
   have _ := hf.f1
-  refine ⟨Or.inr (Or.inl (Or.inl hf.f2)), ?_, nonPayment_since1981 w hr (Nat.le_trans (by decide) hge) (Or.inl hf.f4)⟩
+  refine ⟨Or.inr (Or.inl (Or.inl ⟨hf.f2, by simp [hf.f7], Or.inl hf.f6⟩)), ?_, nonPayment_since1981 w hr (Nat.le_trans (by decide) hge) (Or.inl hf.f4)⟩
   simp [Terminated, hf.f3]
 
 #assert_no_extra_axioms partial_holding
@@ -97,10 +107,11 @@ def model : World :=
     role := some .corpRep
     endKind := some .retire
     paidWithin14 := some false
-    endDate := some 19910429 }
+    endDate := some 19910429
+    ownStaff := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

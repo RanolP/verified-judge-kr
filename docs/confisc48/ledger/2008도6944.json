@@ -241,9 +241,12 @@
    "status": "proved",
    "model": "basis := .attorney116\ncrimeFact := some .convicted\nvaluedAt := some .ruling",
    "same_case_doctrine": [],
-   "goal": "TimeRight w",
-   "proof": "exact Or.inl hf.f3",
-   "note": "원심 a18이 빠졌던 산정 시점(제1심이 판결 선고시를 기준으로 매김)을 채웠다. 다툰 점은 처분 시점이 기준인지이고(a12), 재판선고시 기준은 91도352의 법리다. 추징의 다른 요건은 이 목표에 들어 있지 않다."
+   "goal": "¬ w.timeSpecial → TimeRight w",
+   "proof": "exact fun hs => Or.inl ⟨hs, Or.inl hf.f3⟩",
+   "note": "원심 a18이 빠졌던 산정 시점(제1심이 판결 선고시를 기준으로 매김)을 채웠다. 다툰 점은 처분 시점이 기준인지이고(a12), 재판선고시 기준은 91도352의 법리다. 추징의 다른 요건은 이 목표에 들어 있지 않다. \"다른 특별한 사정이 없는 한\"이라는 유보(s10)를 목표의 조건으로 달았다. 결론 문장(s11)은 비용을 빼지 않는다는 산정방법과 추징을 명한 조치까지 정당하다고 하므로 목표가 결론보다 약하다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2008도6944-2",

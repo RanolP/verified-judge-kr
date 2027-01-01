@@ -121,23 +121,36 @@
      "src": "s11",
      "quote": "1999. 1. 28. 용도 변경 전의 이 사건 각 부동산 소유자인 소외인과 사이에 채권최고액 392,000,000원의 근저당권설정계약을 체결하고, 같은 달 30. 위와 같은 내용의 근저당권설정등기를 마친 사실",
      "prop": "w.rivalDate = some 19990130"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s11",
-     "quote": "이 사건 건물전체를 원룸 주택으로 개조하여",
-     "prop": "w.residentialUse"
+     "quote": "이 사건 건물전체를 원룸 주택으로 개조하여 피고들 및 선정자들과 제1심 공동피고들에게 각 임대하였고",
+     "prop": "w.usedAsHome = true"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "소외인은 위 근저당권설정등기를 마친 후 이 사건 건물전체를 원룸 주택으로 개조하여",
+     "prop": "w.convertedAfterLien = true"
     }
    ],
-   "goal": "LeaseCovered w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "CoveredAfterConversion w",
+   "doctrines_used": [
+    "actual_use",
+    "use_change_after_lien"
+   ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, Or.inr ⟨by simp [hf.f2], ha.a1⟩⟩",
-   "model": "premises := .mixed\nrival := .secured\nrivalDate := some 19990130",
+   "proof": "exact ⟨⟨hf.f1, Or.inr (Or.inr hf.f5)⟩, hf.f6⟩",
+   "model": "premises := .mixed\nrival := .secured\nrivalDate := some 19990130\nusedAsHome := true\nconvertedAfterLien := true",
    "note": "대법원이 판단한 것은 근저당권 설정 뒤 주거용으로 용도 변경된 건물의 임차인에게도 주택임대차보호법(제8조)이 적용되는지 하나다. 그래서 약한 목표 LeaseCovered w를 증명했다. SmallRequisites의 나머지 요건(보증금, 소재지, 인도·주민등록일, 경매신청 등기일)은 판결문에 구절이 없어 증명하지 않았다. 목적물은 등기부 건물내역(교회·당구장·다가구주택)에 따라 .mixed로 옮기고, 실제로 주거용 건물이라는 점은 원심이 인정하고 대법원이 수긍한 '건물전체를 원룸 주택으로 개조' 구절을 판단 전제(a1)로 받았다. s11은 원심 인정을 소개한 문장이고 s12에서 수긍했다. 옛 추출의 region(광역시)은 판결문에 소재지 구절이 없어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "use_change_after_lien"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 그 금액은 과세표준에 포함되지 않는다
 [s18] 원문: "위약벌은 부가가치세의 과세표준에는 포함되지 아니한다고 보아야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: notConsideration
+이 판결이 스스로 세운 법리로 증명함: lateCharge
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,10 +30,12 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "관리비의 납부를 지체할 경우에는 10분의 1의 연체료를 가산 징수하기로 하였다" -/
   f1 : w.item = .latePaymentCharge
   /-- [s9] 원문: "1981.8.31.까지" -/
-  f2 : w.date = 19810831
+  f2 : w.date ≤ 19810831
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega
+  simp only [Included, hf.f1, LateChargeInBase]
+  intro h
+  exact absurd (Nat.le_trans h.1 hf.f2) (by decide)
 
 #assert_no_extra_axioms holding
 

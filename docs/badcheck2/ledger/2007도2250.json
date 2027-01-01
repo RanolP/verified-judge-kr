@@ -155,7 +155,9 @@
     "goal": "Drawer w ∧ Issued w ∧ ¬ OverAuthority w",
     "proof": "exact ⟨by simp [Drawer, hf.f2], hf.f3, by simp [OverAuthority, hf.f4]⟩"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "fill_right_6months"
+   ]
   }
  ]
 }

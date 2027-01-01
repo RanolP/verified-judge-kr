@@ -216,7 +216,8 @@
      "src": "s21",
      "quote": "포괄적 일죄의 하나인 영업범에 해당한다고 봄이 상당하다",
      "prop": "w.relation = some .continuing",
-     "note": "원심의 경합범 판단을 뒤집은 점이지만 이중기소 쟁점의 결론은 아니다. 경합범이면 별개의 죄라 이중기소가 될 수 없다."
+     "note": "원심의 경합범 판단을 뒤집은 점이지만 이중기소 쟁점의 결론은 아니다. 경합범이면 별개의 죄라 이중기소가 될 수 없다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -225,8 +226,11 @@
    "same_case_doctrine": [
     "joint_parts"
    ],
-   "goal": "JointlyTriedParts w",
-   "proof": "exact ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩"
+   "goal": "JointlyTriedParts w ∧ ¬ DoubleCharge w",
+   "proof": "have h : JointlyTriedParts w := ⟨ha.a1, ⟨_, _, hf.f1, hf.f2, Or.inl (by decide)⟩, hf.f3, hf.f4, by simp [hf.f5]⟩\nexact ⟨h, not_double_of_joint w h⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

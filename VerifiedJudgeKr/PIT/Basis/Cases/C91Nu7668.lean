@@ -42,13 +42,14 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이 사건 부동산만의 실제적 취득가액은 여전히 확인되지 아니하는 것으로 해석하여야 할 것이어서" -/
-  a1 : w.acqPrice = none
+  /-- [s11] 원문: "당초의 계약시에 이 사건 부동산만의 실지거래가액을 구분하여 매수하지 않고 일괄하여 매수하였다가 그 후에 편의에 의하여 형식상 이 사건 부동산에 대한 매매가액을 정한 것에 불과한 경우" -/
+  a1 : w.acqUnfixed = true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DealGround w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩
-  have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f6]⟩
-  exact not_deal_of_unclear w hB (Or.inr ha.a1)
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2
+  simp only [Unlawful, hf.f5]
+  exact Or.inr ⟨hS, not_filing_of_unprovable w hD (.noAcqPrice ha.a1), Or.inr (Or.inr ha.a1)⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +60,8 @@ def model : World :=
     acquiredFrom := .corporation
     transferredTo := .corporation
     assessed := .actual
-    decreeBefore := some 12767 }
+    decreeBefore := some 12767
+    acqUnfixed := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

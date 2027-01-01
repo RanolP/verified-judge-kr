@@ -195,7 +195,10 @@
     "foreign_invested"
    ],
    "goal": "ForeignInvested w",
-   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩"
+   "proof": "exact ⟨hf.f4, Or.inl (by simp [decreeLacks, hf.f2]), Or.inr hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

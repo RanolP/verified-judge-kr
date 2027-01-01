@@ -23,22 +23,15 @@ namespace I4
 [s32] 원문: "같은 취지의 원심의 위와 같은 판단에 상고이유 주장과 같이 소멸시효에 관한 법리 등을 오해하여 판결 결과에 영향을 미친 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "망인들이 이 사건 소를 제기한 2013. 3. 11." -/
   f1 : w.claimDate = some 20130311
-  /-- [s15] 원문: "일본 기업의 반인도적인 불법행위를 전제로 하는 강제동원 피해자의 일본 기업에 대한 위자료청구권" -/
-  f2 : w.basis = .tort
   /-- [s15] 원문: "강제동원 피해자의 일본 기업에 대한 위자료청구권" -/
-  f3 : w.debtor = .privateParty
+  f2 : w.forcedLabor = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s30] 원문: "망인들에게는 2018년 전원합의체 판결이 선고될 때까지는 객관적으로 권리를 사실상 행사할 수 없는 장애사유가 있었다고 봄이 상당하다" -/
-  a1 : w.barLiftedOn 20181030
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
-  refine Or.inr (Or.inr ⟨20181030, 20130311, Or.inl ha.a1, hf.f1, ?_⟩)
+theorem holding (w : World) (hf : Findings w) : DefenseBarred w := by
+  refine Or.inr (Or.inr ⟨20181030, 20130311, relief_of_ruled (.forcedLabor hf.f2 rfl), hf.f1, ?_⟩)
   exact .within6 (by decide) (by decide)
 
 #assert_no_extra_axioms holding
@@ -47,10 +40,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarr
 def model : World :=
   { World.base with
     claimDate := some 20130311
-    barLiftedOn := fun d => d = 20181030 }
+    forcedLabor := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

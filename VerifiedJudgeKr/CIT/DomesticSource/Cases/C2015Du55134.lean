@@ -66,7 +66,7 @@ namespace I2
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s57] 원문: "원심의 위와 같은 판단에 상고이유 주장과 같이"
 
-이 판결이 스스로 세운 법리로 증명함: substance
+이 판결이 스스로 세운 법리로 증명함: substance, transparent_resident
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -89,7 +89,7 @@ structure Assessments (w : World) : Prop where
   /-- [s56] 원문: "이 사건 최종투자자들은 모두 미국 거주자" -/
   a5 : w.ownerState = some .us
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
   refine not_taxable_of_shield ⟨.us, hf.f2, ⟨Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, ha.a5⟩, Or.inl ha.a4⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1]
 

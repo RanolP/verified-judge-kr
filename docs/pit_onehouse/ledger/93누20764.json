@@ -172,32 +172,46 @@
      "quote": "1989.1.27. 그 지상에 주상복합건물 366.62평방미터(근린생활시설 193.25평방미터, 주택 82.8평방미터, 보일러실 및 창고 90.57평방미터)를 신축하여 계속 거주하여 오다가 1990.5.1. 근린생활시설 중 82.8평방미터를 주택으로 용도변경한 후, 1990.6.1. 위 토지 및 신축건물을 타에 양도하고",
      "prop": "w.resMonths = some 16",
      "note": "계산: 1989. 1. 27. 신축하여 1990. 6. 1. 양도할 때까지 계속 거주 = 1년 4개월 남짓, 만 16개월. 증명에는 쓰지 않았다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "주택면적으로 계산되는 54.33평방미터(90.57 X 165.60 / 165.60 + 110.45)를 합한 219.93평방미터이고",
-     "prop": "w.dwellingArea = some 21993",
-     "note": "공용부분(보일러실·창고)을 면적비율로 안분해 주택 면적에 넣은 것은 법원이 법리를 적용해 정한 값이므로 인정사실이 아니라 판단으로 받았다."
     },
     {
-     "name": "a2",
+     "name": "f9",
+     "src": "s9",
+     "quote": "1989.1.27. 그 지상에 주상복합건물 366.62평방미터(근린생활시설 193.25평방미터, 주택 82.8평방미터, 보일러실 및 창고 90.57평방미터)를 신축하여 계속 거주하여 오다가 1990.5.1. 근린생활시설 중 82.8평방미터를 주택으로 용도변경한 후",
+     "prop": "∃ u, w.units = [{ area := 16560, use := .home }, { area := 11045, use := .business }, { area := 9057, use := u }]",
+     "note": "계산: 주택 82.8 + 82.8 = 165.6㎡, 근린생활시설 193.25 − 82.8 = 110.45㎡, 보일러실·창고 90.57㎡(합계 366.62㎡). 다툼 없는 사실이다."
+    },
+    {
+     "name": "f10",
      "src": "s12",
-     "quote": "근린생활시설 면적으로 계산되는 36.24평방미터(90.57 X 110.45 / 165.60 + 110.45)를 합한 146.69평방미터가 되므로",
-     "prop": "w.otherArea = some 14669"
+     "quote": "보일러실 및 창고가 근린생활시설 또는 주택의 어느 일방만을 위하여 사용되어 왔음을 인정할 아무런 자료도 없는",
+     "prop": "∀ u, u ∈ w.units → u.area = 9057 → u.use = .common"
+    },
+    {
+     "name": "f11",
+     "src": "s9",
+     "quote": "1990.6.1. 위 토지 및 신축건물을 타에 양도하고",
+     "prop": "w.subject = .house",
+     "note": "주택이 들어 있는 주상복합건물(구주택을 헐고 지은 것)과 그 대지다."
     }
    ],
-   "goal": "PeriodOk w",
+   "assessments": [],
+   "goal": "Alone w → OneHouse w ∧ WholeByUnits w",
    "doctrines_used": [
-    "rebuild_aggregate"
+    "rebuild_aggregate",
+    "common_area_split"
    ],
    "status": "proved",
-   "proof": "refine ⟨19900601, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩\nright; right; left\nrefine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, ?_⟩⟩\n· exact Or.inr ⟨hf.f4, 60, hf.f6, Or.inl (by decide)⟩\n· exact ⟨19830406, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩",
-   "model": "decreeBefore := some 14083\ntransfer := some 19900601\nrebuilt := true\npriorAcquired := some 19830406\npriorResMonths := some 60\nacquired := some 19890127\nresMonths := some 16\ndwellingArea := some 21993\notherArea := some 14669",
-   "note": "법원의 결론은 건물·부수토지 전부 비과세(원고 패소부분 파기환송, 피고 상고 기각)다. 판결문에 양도일 현재 세대에 다른 주택이 없다는 구절이 없어 OneHouse w(Single w)는 증명하지 않고, 법원이 판단한 요건 가운데 거주·보유기간(신·구주택 통산)만 약한 목표 PeriodOk w로 증명했다. 법원이 함께 판단한 겸용주택 전부 주택 간주(WholeHouse w)는 a1·a2(법원이 안분해 정한 면적)에서 바로 나오지만 목표는 하나만 둘 수 있어 정리로 만들지 않았다.",
-   "same_case_doctrine": []
+   "proof": "intro h1\nobtain ⟨u, hu⟩ := hf.f9\nhave hc := hf.f10\nsimp [hu] at hc\nsubst hc\nrefine ⟨⟨by simp [SubjectOk, hf.f11], single_of_alone w h1, 19900601, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩, by simp [Off, hf.f2, hf.f3], by simp [hu]⟩\nrefine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, ?_⟩⟩))\n· exact Or.inr ⟨hf.f4, 60, hf.f6, Or.inl (by decide)⟩\n· exact ⟨19830406, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩",
+   "model": "decreeBefore := some 14083\ntransfer := some 19900601\nrebuilt := true\npriorAcquired := some 19830406\npriorResMonths := some 60\nacquired := some 19890127\nresMonths := some 16\nunits := [{ area := 16560, use := .home }, { area := 11045, use := .business }, { area := 9057, use := .common }]",
+   "note": "법원의 결론은 건물·부수토지 전부 비과세(원고 패소부분 파기환송, 피고 상고 기각)다. 판결문에 양도일 현재 세대에 다른 주택이 없다는 구절이 없어 그것은 목표의 가정(Alone w)으로 두었다. 2027-01: 기간 요건만 말하던 목표를 비과세 요건 전체와 전부 주택 간주까지 올리고, 법원이 안분해 정한 면적(판단 전제) 대신 층별 면적과 공용이라는 사실에서 대소를 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨.common, ?_⟩, ?_, ?_⟩ <;> simp [model, World.base]",
+   "same_case_doctrine": [
+    "common_area_split",
+    "rebuild_aggregate"
+   ]
   }
  ]
 }

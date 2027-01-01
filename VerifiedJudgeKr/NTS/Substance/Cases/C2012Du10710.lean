@@ -43,8 +43,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "상당한 시간이 경과한 후에" -/
   a1 : w.recoveryTookLong
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TrusterNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.special ≠ some true → TrusterNotTransferor w := by
+  exact fun _ => ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f4⟩
 
 #assert_no_extra_axioms holding
 

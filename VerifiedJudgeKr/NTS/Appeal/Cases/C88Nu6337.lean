@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 전심 요건의 흠 또는 기간 도과로 부적법하다
 [s13] 원문: "원고의 이 부분 소가 부적법하다고 한 원심의 판단은 정당하다고 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: income_notice_pair
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 갑종근로소득세와 그 방위세의 부과처분의 취소를 구하는 소" -/
   f1 : w.tax = .national
@@ -37,16 +39,18 @@ structure Findings (w : World) : Prop where
   f5 : w.suitFiled = some 19850124
   /-- [s11] 원문: "원심의 소송진행중에 비로소 갑종근로소득세와 그 방위세의 부과처분의 취소를 구하는 것으로 소를 변경한 것임을 알 수 있는 바(1985.8.21.자" -/
   f6 : ∃ d, w.suitAmended = some d ∧ toDays 19850821 ≤ toDays d
+  /-- [s10] 원문: "원고는 피고가 1984.2.7. 법인세 등의 부과처분과 아울러 한 갑종근로소득세(원고 회사의 대표이사에 대한 인정상여분)에 관한 소득금액 변동통지에 대하여는 심사청구를 하였으나" -/
+  f7 : w.priorPair = some .incomeNotice
+  /-- [s10] 원문: "그 심사결정(1984.3.30.)에 있어서도 위 갑종근로소득세와 그 부과처분에 대하여는 아무런 심리, 판단을 하지 아니하였고" -/
+  f8 : w.reviewedNext = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "이것만 가지고서 위 과세처분에 대하여 적법한 전심절차가 있었다거나 이 사건 갑종근로소득세 등의 취소를 구하는 부분의 소가 적법함에 돌아가게 된다고 할 수는 없다" -/
-  a1 : ¬ Excused w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ ¬ Excused w := by
-  refine ⟨?_, ?_⟩
-  · exact unlawful_of_notExhausted w (notExhausted_of_none w hf.f1 hf.f2 hf.f3)
-  · exact ha.a1
+theorem holding (w : World) (hf : Findings w) : Unlawful w ∧ ¬ Excused w := by
+  have hi : IndependentPair w := Or.inr (Or.inr ⟨hf.f7, hf.f8, 19840317, hf.f4, by decide⟩)
+  refine ⟨unlawful_of_notExhausted w (notExhausted_of_noTribunal w hf.f1 (Or.inr ⟨19850124, hf.f5, by decide⟩) hf.f3), ?_⟩
+  intro h
+  cases h with
+  | general _ _ _ hn => exact hn hi
+  | superseding _ _ _ hn _ => exact hn hi
 
 #assert_no_extra_axioms holding
 
@@ -55,13 +59,12 @@ def model : World :=
   { World.base with
     dispDate := some 19840317
     suitFiled := some 19850124
-    suitAmended := some 19850821 }
+    suitAmended := some 19850821
+    priorPair := some .incomeNotice
+    reviewedNext := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩⟩, ⟨fun h => by
-    cases h with
-    | general hp _ _ => exact absurd hp (by decide)
-    | superseding hs _ _ => exact absurd hs (by decide)⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨19850821, rfl, by decide⟩, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

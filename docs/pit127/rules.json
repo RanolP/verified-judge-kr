@@ -9,14 +9,13 @@
  "goals": {
   "lawful": [
    "OutflowToRepresentative w",
-   "EmbezzledSalary w",
+   "w.special ≠ some true → EmbezzledSalary w ∧ Kind.wageA ∈ listedKinds",
    "GroundChangeAllowed w",
    "PenaltyStands w",
    "NotVoidedByLaterPayment w",
    "JointLiability w",
-   "PayerOfIncome w",
-   "NoticeDefectNotInherited w",
-   "GuarantorInterestDomestic w ∧ PayerOfIncome w",
+   "CollectionStands w",
+   "GuarantorInterestDomestic w ∧ PayerOfIncome98 w",
    "SellerMustWithhold w",
    "ThinCapDutyArisen w",
    "ForfeitureIsPayment w",
@@ -24,27 +23,25 @@
    "LaterSharesNotExempt w",
    "DeemedDividendMain w",
    "ArisesAfterReorganization w",
-   "NonMemberShareAtDomesticRate w",
+   "TreatyShare w .germany ∧ DomesticRateShare w .austria ∧ DomesticRateShare w .luxembourg",
    "StatementPenalty w",
    "DonorCostBasis w",
    "CombinedReliefTax w"
   ],
   "unlawful": [
-   "¬ PayerOfIncome w",
+   "¬ PayerOfIncome98 w",
+   "w.special ≠ some true → ¬ PayerOfIncome73 w",
    "BaseExceedsPayment w",
    "UsResidentToMembersExtent w",
-   "LuxResident w",
-   "¬ Art28Holding w",
-   "UnregisteredPatentNotDomestic w",
+   "DenialReasonFails w .notResident",
+   "DenialReasonFails w .art28Holding",
    "¬ TransferRoyaltyB w",
    "ExemptCapitalGain w",
-   "CollectionNoticeDefective w",
-   "ClassBWage w",
+   "w.special ≠ some true → CollectionNoticeDefective w",
+   "CollectionUnlawful w",
    "ExtinguishedBeforeDisposition w",
-   "RecipientDeadBeforeDeemedPayment w",
    "NoSeparateInterestWithholding w",
-   "NotIncomePayment w",
-   "NotAssetUseBenefit w",
+   "¬ MayBeItem12Income w",
    "BaseHasUnlistedIncome w",
    "UsResidentToMembersExtent w ∧ ExemptCapitalGain w"
   ],
@@ -52,13 +49,12 @@
  },
  "weak_goals": [
   "OutflowToRepresentative w",
-  "EmbezzledSalary w",
+  "w.special ≠ some true → EmbezzledSalary w ∧ Kind.wageA ∈ listedKinds",
   "GroundChangeAllowed w",
   "PenaltyStands w",
   "NotVoidedByLaterPayment w",
   "JointLiability w",
-  "PayerOfIncome w",
-  "NoticeDefectNotInherited w",
+  "GuarantorInterestDomestic w ∧ PayerOfIncome98 w",
   "SellerMustWithhold w",
   "ThinCapDutyArisen w",
   "ForfeitureIsPayment w",
@@ -66,26 +62,23 @@
   "LaterSharesNotExempt w",
   "DeemedDividendMain w",
   "ArisesAfterReorganization w",
-  "NonMemberShareAtDomesticRate w",
-  "¬ PayerOfIncome w",
+  "TreatyShare w .germany ∧ DomesticRateShare w .austria ∧ DomesticRateShare w .luxembourg",
+  "¬ PayerOfIncome98 w",
   "BaseExceedsPayment w",
   "UsResidentToMembersExtent w",
-  "LuxResident w",
-  "¬ Art28Holding w",
-  "UnregisteredPatentNotDomestic w",
+  "DenialReasonFails w .notResident",
+  "DenialReasonFails w .art28Holding",
   "¬ TransferRoyaltyB w",
   "ExemptCapitalGain w",
-  "CollectionNoticeDefective w",
-  "ClassBWage w",
+  "w.special ≠ some true → CollectionNoticeDefective w",
   "ExtinguishedBeforeDisposition w",
-  "RecipientDeadBeforeDeemedPayment w",
   "NoSeparateInterestWithholding w",
-  "NotIncomePayment w",
-  "NotAssetUseBenefit w",
+  "¬ MayBeItem12Income w",
   "BaseHasUnlistedIncome w",
   "StatementPenalty w",
   "DonorCostBasis w",
-  "CombinedReliefTax w"
+  "CombinedReliefTax w",
+  "w.special ≠ some true → ¬ PayerOfIncome73 w"
  ],
  "conclusion_ko": {
   "lawful": "처분(또는 그 쟁점 부분)은 적법하다",
@@ -98,9 +91,6 @@
   "realManager",
   "noticeVoid",
   "netPaymentProven",
-  "membersComprehensivelyLiable",
-  "voluntaryPayment",
-  "contingentConsideration",
   "otherStatementException"
  ],
  "rule_predicates": [
@@ -123,19 +113,14 @@
   "LaterSharesNotExempt",
   "LuxResident",
   "NoSeparateInterestWithholding",
-  "NonMemberShareAtDomesticRate",
-  "NotAssetUseBenefit",
   "NotIncomePayment",
   "NotVoidedByLaterPayment",
-  "NoticeDefectNotInherited",
   "OutflowToRepresentative",
-  "PayerOfIncome",
   "PenaltyStands",
   "RecipientDeadBeforeDeemedPayment",
   "SellerMustWithhold",
   "ThinCapDutyArisen",
   "TransferRoyaltyB",
-  "UnregisteredPatentNotDomestic",
   "UsResidentToMembersExtent",
   "thinCapMultiple",
   "listedKinds",
@@ -144,173 +129,673 @@
   "StatementDuty",
   "StatementPenalty",
   "DonorCostBasis",
-  "CombinedReliefTax"
+  "CombinedReliefTax",
+  "PaysOwnDebt",
+  "PayerOfIncome73",
+  "PayerOfIncome98",
+  "MayBeItem12Income",
+  "comprehensiveKinds",
+  "ReachesCollection",
+  "CollectionStands",
+  "ForeignControllingLender",
+  "LiableIn",
+  "UsResident",
+  "TreatyShare",
+  "DomesticRateShare",
+  "DenialReasonFails",
+  "TrademarkIsCapitalAsset",
+  "StockGainExempt",
+  "CollectionUnlawful"
  ],
  "doctrines": {
   "own_obligation": {
-   "text": "원천징수의무자인 지급자는 계약 등에 의하여 자신의 채무이행으로 소득금액을 실제 지급하는 자다",
+   "text": "내국법인에 주는 이자소득 등의 원천징수의무자(법인세법 제73조 제1항)인 \"지급하는 자\"는 특별한 사정이 없는 한 계약 등에 의하여 자신의 채무이행으로 실제 지급하는 자다",
    "sources": [
-    "2006두7904",
     "2011두8246",
     "2017두48543"
+   ],
+   "grounds": [
+    {
+     "case": "2011두8246",
+     "quote": "‘내국법인에게 지급되는 이자소득금액 등에 대하여 원천징수의무를 부담하는 법 제73조 제1항에서의 소득금액을 지급하는 자’는 특별한 사정이 없는 한, 계약 등에 의하여 자신의 채무이행으로서 이자소득금액 등을 실제 지급하는 자를 의미한다",
+     "scope": "full"
+    },
+    {
+     "case": "2017두48543",
+     "quote": "‘내국법인에 지급되는 이자소득금액에 대하여 원천징수의무를 부담하는 구 법인세법 제73조 제1항에서의 소득금액을 지급하는 자’는 특별한 사정이 없는 한, 계약 등에 의하여 자신의 채무이행으로서 이자소득금액을 실제로 지급하는 자를 의미한다",
+     "scope": "full"
+    },
+    {
+     "case": "2006두7904",
+     "quote": "계약 등에 의하여 자신의 채무이행으로서 이자소득의 금액을 실제 지급하는 자를 의미한다",
+     "scope": "partial",
+     "note": "외국법인에 주는 경우(제98조 제1항)만 말한다"
+    }
    ]
   },
   "omitted_sales": {
    "text": "누락한 매출대금을 대표이사에게 갚아야 할 가수금으로 계상하면 특별한 사정이 없는 한 사외유출되어 대표이사에게 귀속된 것이다",
    "sources": [
     "2000두3726"
+   ],
+   "grounds": [
+    {
+     "case": "2000두3726",
+     "quote": "그 가수금 채무가 애당초 반제를 예정하지 아니한 명목만의 가공채무라는 등의 특별한 사정이 없는 한, 장부에 법인의 수익으로서 기재되었어야 할 매출누락액은 이미 사외로 유출되어 위 가수금 거래의 상대방인 대표이사에게 귀속된 것으로 보아야 할 것이다",
+     "scope": "full"
+    }
    ]
   },
   "embezzled_salary": {
-   "text": "대표이사·실질적 경영자가 횡령해 귀속시킨 법인 자금은 근로소득이고 사후 반환은 영향이 없다",
+   "text": "대표이사·실질적 경영자가 지위를 이용해 횡령해 자기에게 귀속시킨 법인 자금은 특별한 사정이 없는 한 근로소득이고 사후 반환은 영향이 없다",
    "sources": [
     "99두3324"
+   ],
+   "grounds": [
+    {
+     "case": "99두3324",
+     "quote": "법인의 대표이사 또는 실질적 경영자 등이 그의 지위를 이용하여 법인의 수익을 사외에 유출시켜 자신에게 귀속시킨 금원 중 법인의 사업을 위하여 사용된 것이 분명하지 아니한 것은 특별한 사정이 없는 한 상여 내지 임시적 급여로서 근로소득에 해당한다",
+     "scope": "full"
+    },
+    {
+     "case": "98두7350",
+     "quote": "법인의 대표이사 등이 그의 지위를 이용하여 법인의 수익을 사외로 유출시켜 자신에게 귀속시킨 금원 중 법인의 사업을 위하여 사용된 것임이 분명하지 아니한 금원은 특별한 사정이 없는 한 상여 내지 임시적 급여로서 근로소득에 해당한다",
+     "scope": "full",
+     "note": "회장 직함으로 회사를 사실상 지배한 사람에게 적용했다. 사후 환원이 영향을 미치지 않는다는 것도 같은 문장에 있다"
+    },
+    {
+     "case": "2002두9254",
+     "quote": "법인의 대표이사 또는 실질적 경영자 등이 그의 지위를 이용하여 법인의 수익을 사외에 유출시켜 자신에게 귀속시킨 금원 가운데 법인의 사업을 위하여 사용된 것이 분명하지 아니한 것은 특별한 사정이 없는 한 상여 내지 임시적 급여로서 근로소득에 해당한다",
+     "scope": "partial",
+     "note": "사후 반환은 말하지 않는다. 실질이 피용자인 대표이사에게는 적용하지 않았다"
+    }
    ]
   },
   "ground_change": {
-   "text": "과세관청은 처분의 동일성 안에서 사실심 변론종결까지 처분사유를 바꿀 수 있다",
+   "text": "과세관청은 같은 소득금액을 두고 종합소득의 범위 안에서 소득의 원천만 달리 주장하는 처분사유 변경을 사실심 변론종결까지 할 수 있다",
    "sources": [
     "98두16682"
+   ],
+   "grounds": [
+    {
+     "case": "98두16682",
+     "quote": "같은 소득금액이 대표이사나 출자자에게 현실적 소득으로 귀속되었다는 주장과 함께 합산과세되는 종합소득의 범위 안에서 그 소득의 원천만을 달리 주장하는 것은 처분의 동일성이 유지되는 범위 내의 처분사유 변경에 해당하여 허용된다",
+     "scope": "full"
+    },
+    {
+     "case": "97누9666",
+     "quote": "과세관청인 피고가 사실심 변론종결시까지 법인세법시행령 제94조의2 규정에 근거하여 소득금액을 지급한 것으로 의제하는 소득처분과는 별도로, 당해 원천징수처분의 정당성을 뒷받침하기 위하여 같은 소득금액이 대표이사나 출자자에게 현실적 소득으로 귀속되었다는 주장과 함께 합산과세되는 종합소득의 범위 안에서 그 소득의 원천만을 달리 주장하는 것은 처분의 동일성이 유지되는 범위 내의 처분사유 변경에 해당하여 허용된다",
+     "scope": "full"
+    }
    ]
   },
   "notice_defect": {
    "text": "소득금액변동통지의 하자는 당연무효가 아닌 한 징수처분에 승계되지 않는다",
    "sources": [
     "2009두14439"
+   ],
+   "grounds": [
+    {
+     "case": "2009두14439",
+     "quote": "선행처분인 소득금액변동통지에 하자가 존재하더라도 그 하자가 당연무효 사유에 해당하지 않는 한 후행처분인 징수처분에 그대로 승계되지 아니한다",
+     "scope": "full"
+    },
+    {
+     "case": "87누383",
+     "quote": "부과처분에 하자가 있더라도 그 부과처분이 취소되지 아니하는 한 그 부과처분에 의한 체납처분은 위법이라고 할 수는 없지만",
+     "scope": "partial",
+     "note": "부과처분과 체납처분 사이의 일반 원칙이고, 소득금액변동통지와 징수처분은 말하지 않는다",
+     "file": "세무/대법원/대법원_1987-09-22_87누383.md"
+    }
    ]
   },
   "unknown_creditor": {
    "text": "채권자 불분명 사채이자를 대표자 상여로 처분하면 별도의 이자소득 원천징수의무가 생기지 않는다",
    "sources": [
     "87누102"
+   ],
+   "grounds": [
+    {
+     "case": "87누102",
+     "quote": "법인은 그에 대한 갑종근로소득세를 원천징수하여 납부해야 할 의무만이 있을 뿐 이와는 별도로 채권자에 대한 이자소득세를 원천징수하거나 이를 납부하여야 할 의무는 없다",
+     "scope": "full"
+    }
    ]
   },
   "recipient_alive": {
    "text": "소득 지급 의제일 전에 소득자가 사망했으면 원천납세의무와 원천징수의무가 성립하지 않는다",
    "sources": [
     "86누323"
+   ],
+   "grounds": [
+    {
+     "case": "86누323",
+     "quote": "그가 이미 사망한 경우라면 원천납세의무 자체가 성립할 여지가 없으므로 이를 전제로 한 법인의 원천징수의무도 성립될 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "85누775",
+     "quote": "원천징수의무의 성립시기에 납세의무자가 사망하고 없었다면 원천징수의무도 발생하지 아니한다",
+     "scope": "full",
+     "note": "바로 앞에서 그 성립시기를 소득금액변동통지를 받은 날이라고 한다",
+     "file": "세무/대법원/대법원_1987-02-24_85누775.md"
+    }
    ]
   },
   "provisional_execution": {
-   "text": "가집행선고부 판결에 따라 불복 중에 준 돈은 임의변제가 아니면 원천징수할 지급이 아니다",
+   "text": "퇴직급여를 다투는 소송에서 가집행선고부 판결 뒤 불복하며 준 돈은 전적으로 임의변제라고 볼 특별한 사정이 없는 한 원천징수할 소득의 지급이 아니다",
    "sources": [
     "87누407"
+   ],
+   "grounds": [
+    {
+     "case": "87누407",
+     "quote": "상소심에서 그 가집행선고 또는 본안판결이 취소되는 것을 해제조건으로 하는 잠정적인 것에 지나지 아니하므로 이를 원천징수의무가 발생하는 소득금액의 지급이라 할 수 없는 것이다",
+     "scope": "full"
+    }
    ]
   },
   "paid_before_disposition": {
-   "text": "원천납세의무자가 이미 납부한 세액에 대한 원천징수 처분은 위법하다",
+   "text": "원천납세의무자가 이미 납부한 세액에 대한 원천징수 처분은 무효다",
    "sources": [
     "85누451"
+   ],
+   "grounds": [
+    {
+     "case": "85누451",
+     "quote": "원천납세의무자에 대한 납세의무의 존속을 전제로 원천징수의무자에게 원천소득세를 부과징수하는 것은 원천징수의무가 없는 자에 대하여 세액을 징수하거나 이중으로 세액을 징수하는 것으로서 무효라 할 것이다",
+     "scope": "full"
+    },
+    {
+     "case": "2004두5638",
+     "quote": "결국 이 사건 징수처분(원천징수불이행 법인세 832,637,410원 중 가산세 75,694,310원을 초과하는 부분)은 이중과세로서 위법하게 되었다",
+     "scope": "partial",
+     "note": "위법하다고만 하고 무효라고는 하지 않는다. 처분 뒤에 납부한 사건이다"
+    }
    ]
   },
   "judged_at_disposition": {
-   "text": "처분의 위법 여부는 처분 당시를 기준으로 하고 그 뒤의 납부로 소급해 무효가 되지 않는다",
+   "text": "처분의 위법 여부는 처분 당시를 기준으로 하므로 그 뒤 원천납세의무자가 납부했다고 소급해 무효가 되지 않는다",
    "sources": [
     "85누451"
+   ],
+   "grounds": [
+    {
+     "case": "85누451",
+     "quote": "원천징수의무자인 원고에게 당초 적법하게 부과된 이건 원천소득세의 부과처분이 소급하여 무효로 된다고는 말할 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2007두1811",
+     "quote": "행정소송에서 행정처분의 위법 여부는 행정처분이 있을 때의 법령과 사실상태를 기준으로 하여 판단하여야 하고, 처분 후 법령의 개폐나 사실상태의 변동에 의하여 영향을 받지는 않는다",
+     "scope": "partial",
+     "note": "처분 시를 기준으로 한다는 일반 원칙이다. 원천납세의무자가 처분 뒤에 납부한 경우로 넓힌 것은 85누451뿐이고, 2004두5638은 그런 처분이 이중과세로 위법하게 된다고 보았다",
+     "file": "일반행정/대법원/대법원_2007-05-11_2007두1811.md"
+    }
    ]
   },
   "penalty_survives": {
    "text": "납부불이행 가산세는 뒤에 본세 채무가 소멸해도 남는다",
    "sources": [
     "85누451"
+   ],
+   "grounds": [
+    {
+     "case": "85누451",
+     "quote": "그것을 이유로 이미 발생한 원천징수납부불성실 가산세의 납부의무가 소멸하는 것이라고 할 수 없을 것이다",
+     "scope": "full"
+    },
+    {
+     "case": "85누529",
+     "quote": "원천징수납부불성실 가산세는 소정기간내에 징수하여 납부하여야 할 소득세를 납부하지 아니한 위반사실이 있는 한 발생하는 것이므로 그후 당해 소득세의 납세의무가 원천납세의무자의 납부에 의하여 소멸하였다 하더라도 그것을 이유로 이미 발생한 원천징수납부불성실 가산세의 납부의무가 소멸하는 것이라고 할 수는 없을 것이다",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1985-10-08_85누529.md"
+    }
    ]
   },
   "notice_items": {
-   "text": "원천징수 납세고지서에 과세표준·세율·산출근거를 적지 않으면 위법하다",
+   "text": "원천징수하는 세금의 납세고지서에 과세표준·세율·산출근거를 적지 않으면 특별한 사정이 없는 한 징수처분은 위법하다",
    "sources": [
     "83누686"
+   ],
+   "grounds": [
+    {
+     "case": "83누686",
+     "quote": "납세고지서의 기재사항은 자동확정이 되는 과세표준과 세액에 관하여 과세관청이 인정한 내용을 표시하는 것으로써 필요적 기재요건이고 단순한 편의적 기재요건이라고 볼 수는 없으니, 위와 같은 기재사항 일부를 누락한 징수처분은 위법한 것임을 면할 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2017두38645",
+     "quote": "납세고지서에 해당 본세의 과세표준과 세액의 산출근거 등이 제대로 기재되지 않았다면 특별한 사정이 없는 한 그 징수처분은 위법하다",
+     "scope": "full",
+     "note": "원천징수하는 법인세의 징수처분에 관한 판결이다"
+    }
    ]
   },
   "rate_typo": {
    "text": "세율의 기재가 명백한 오기이고 정당한 산출근거를 쉽게 알 수 있으면 고지는 위법하지 않다",
    "sources": [
     "2017두38645"
+   ],
+   "grounds": [
+    {
+     "case": "2017두38645",
+     "quote": "납세자의 불복 여부의 결정이나 불복신청에 지장을 초래하지 않을 정도라면, 납세고지서의 세율이 잘못 기재되었다는 사정만으로 그에 관한 징수처분을 위법하다고 볼 것은 아니다",
+     "scope": "full"
+    },
+    {
+     "case": "85누419",
+     "quote": "그 고지된 세액에 있어서는 정당한 공제를 한 금액을 밝히고 있는 만큼 위와 같은 납세고지서에 의한 납세고지를 굳이 위법하다고는 할 수 없을 것이다",
+     "scope": "partial",
+     "note": "기납부세액란의 착오기재에 관한 것이고 세율은 바르게 적은 사건이다",
+     "file": "세무/대법원/대법원_1987-04-28_85누419.md"
+    }
    ]
   },
   "forfeited_deposit": {
    "text": "국내에서 지급한 계약금이 위약금으로 몰취되는 것도 국내원천소득의 지급에 해당한다",
    "sources": [
     "2017두38645"
+   ],
+   "grounds": [
+    {
+     "case": "2017두38645",
+     "quote": "구 법인세법 제98조 제1항에 규정된 ‘지급’에는 외국법인에 대한 위약금 또는 배상금의 현실 제공뿐만 아니라 국내에서 지급한 계약금이 위약금 또는 배상금으로 몰취된 경우 등도 포함된다",
+     "scope": "full"
+    }
    ]
   },
   "guarantor_interest": {
    "text": "내국법인 보증인이 외국법인 주채무자를 위해 지급한 이자도 국내원천소득이다",
    "sources": [
     "2013두10267"
-   ]
-  },
-  "us_patent": {
-   "text": "미국법인의 국내 미등록 특허권 대가는 국내원천소득이 아니다",
-   "sources": [
-    "2016두42883",
-    "2019두47100"
+   ],
+   "grounds": [
+    {
+     "case": "2013두10267",
+     "quote": "내국법인인 보증인이 외국법인인 주채무자를 위해 비거주자나 외국법인인 채권자에게 지급하는 이자소득의 경우에는 구 법인세법 제93조 제1호 (가)목에서 정한 국내원천소득에 해당하여",
+     "scope": "full"
+    }
    ]
   },
   "thincap_paid": {
    "text": "과소자본 초과 지급이자의 배당 원천징수의무는 지급 때 성립한다",
    "sources": [
     "2015두2710"
+   ],
+   "grounds": [
+    {
+     "case": "2015두2710",
+     "quote": "초과분에 대한 지급이자 중 일정액을 법인세법 제67조에 따른 배당으로 처분된 것으로 간주하고 있으므로, 이러한 경우에는 원천징수의무자인 내국법인이 소득금액변동통지서를 받은 날에 비로소 원천징수의무가 성립한다고 볼 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2018두58332",
+     "quote": "구 법인세법 제67조에 따른 배당으로 처분된 것으로 보아 국외지배주주인 외국법인의 국내원천소득이 된다",
+     "scope": "partial",
+     "note": "원천징수의무가 언제 성립하는지는 말하지 않는다"
+    }
    ]
   },
   "transparent_resident": {
-   "text": "재정적으로 투과되는 단체는 구성원이 포괄적 납세의무를 지는 범위에서 그 나라 거주자다",
+   "text": "투과과세 단체는 구성원이 미국에서 포괄적 납세의무를 지는 범위에서 한·미 조세조약상 미국 거주자다",
    "sources": [
     "2015두55134",
     "2017두59253"
+   ],
+   "grounds": [
+    {
+     "case": "2012두11836",
+     "quote": "그러한 단체의 소득에 대하여 그 구성원이 미국에서 납세의무를 부담하는 범위에서 그 단체를 한·미 조세조약상 미국의 거주자로 취급한다는 뜻으로 해석함이 옳다",
+     "scope": "partial",
+     "file": "세무/대법원/대법원_2014-06-26_2012두11836.md",
+     "note": "납세의무가 현실의 과세가 아니라 포괄적 납세의무를 뜻하는지는 말하지 않는다"
+    },
+    {
+     "case": "2024두65607",
+     "quote": "만일 그 구성원들 중 일부라도 미국에서 포괄적 납세의무를 부담하지 않는 경우에는 원고들은 미국에서 포괄적 납세의무를 부담하는 나머지 구성원들의 범위에서만 미국의 거주자에 해당한다고 보아 한미조세협약을 적용받을 수 있을 따름이다",
+     "scope": "full",
+     "note": "유한책임회사·유한파트너십에 적용했다"
+    },
+    {
+     "case": "2015두55134",
+     "quote": "그러한 단체의 소득에 대하여 그 구성원이 미국에서 납세의무를 부담하는 범위에서 그 단체를 한·미 조세조약상 미국의 거주자로 취급한다는 뜻으로 해석하여야 하며",
+     "scope": "full",
+     "note": "론스타펀드Ⅳ가 외환은행 주식에서 얻은 소득이라는 같은 다툼이다",
+     "not_for": [
+      "2017두59253"
+     ]
+    },
+    {
+     "case": "2017두59253",
+     "quote": "그러한 단체의 소득에 대하여 그 구성원이 미국에서 납세의무를 부담하는 범위에서 그 단체를 한·미 조세조약상 미국의 거주자로 취급한다는 뜻으로 해석하여야 하며",
+     "scope": "full",
+     "note": "론스타펀드Ⅳ가 외환은행 주식에서 얻은 소득이라는 같은 다툼이다",
+     "not_for": [
+      "2015두55134"
+     ]
+    }
    ]
   },
   "transparent_share": {
-   "text": "조약상대국에서 포괄적 납세의무를 지지 않는 구성원 몫에는 조약이 적용되지 않는다",
+   "text": "투과과세 단체의 구성원 가운데 조약상대국에서 포괄적 납세의무를 지지 않는 몫에는 조약이 적용되지 않는다",
    "sources": [
-    "2013두7711"
+    "2013두7711",
+    "2013두7704"
+   ],
+   "grounds": [
+    {
+     "case": "2013두7711",
+     "quote": "그 단체가 원천지국인 우리나라에서 얻은 소득 중 그 구성원이 독일에서 포괄적인 납세의무를 부담하지 아니하는 범위에서는 한·독 조세조약의 적용을 받을 수 없다",
+     "scope": "full",
+     "note": "2016두865의 환송판결이고, 2016두841도 같은 펀드(TMW)의 같은 다툼이다",
+     "not_for": [
+      "2016두841",
+      "2016두865"
+     ]
+    },
+    {
+     "case": "2012두11836",
+     "quote": "그 단체가 원천지국인 우리나라에서 얻은 소득 중 그 구성원이 미국의 거주자로 취급되지 아니하는 범위에 대하여는 한·미 조세조약을 적용할 수 없다",
+     "scope": "partial",
+     "note": "따로 단서를 둔 한·미 조세조약에 관한 것이다",
+     "file": "세무/대법원/대법원_2014-06-26_2012두11836.md"
+    }
    ]
   },
   "exempt_still_resident": {
    "text": "포괄적 납세의무자는 법정 면세를 받아도 조약상 거주자다",
    "sources": [
     "2016두35854"
+   ],
+   "grounds": [
+    {
+     "case": "2016두35854",
+     "quote": "그와 같은 납세의무가 인정되는 이상 법정 요건을 갖춘 면세혜택 등에 따라 실제로 과세되지 않았더라도 납세의무가 없다고 할 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2015두55134",
+     "quote": "현실적으로 과세되는지 여부가 아니라 추상적·포괄적 납세의무가 성립하는지 여부에 따라 판단하여야 한다",
+     "scope": "partial",
+     "note": "한·미 조세조약의 투과과세 단체 구성원에 관한 것이다"
+    }
    ]
   },
   "art28_holding": {
    "text": "제28조의 지주회사는 자회사 지배를 유일한 목적으로 하는 회사다",
    "sources": [
     "2016두35854"
+   ],
+   "grounds": [
+    {
+     "case": "2016두35854",
+     "quote": "‘주식 등 증권의 취득을 통해 자회사를 지배하는 것을 유일한 사업목적으로 하고 1929. 7. 31.자 법 또는 1938. 12. 17.자 법령과 유사한 룩셈부르크 법에 의하여 과세특례를 받는 지주회사’를 뜻하며",
+     "scope": "full"
+    }
    ]
   },
   "variable_consideration": {
    "text": "제14조 제4항 (b)의 사용료는 생산성·사용·처분에 상응하는 조건부 대가만이다",
    "sources": [
     "2022두33507"
+   ],
+   "grounds": [
+    {
+     "case": "2022두33507",
+     "quote": "장래 일정한 불확정적인 조건의 성취를 전제로 지급을 약정한 ‘조건부 변동대가’만을 가리킨다",
+     "scope": "full"
+    },
+    {
+     "case": "2022두66002",
+     "quote": "장래 일정한 불확정적인 조건의 성취를 전제로 지급을 약정한 ‘조건부 변동대가’만을 가리킨다",
+     "scope": "full",
+     "note": "특허를 확정금액에 판 사건. 같은 조항의 \"제a호에서 열거한 재산 등\"에 상표도 든다"
+    },
+    {
+     "case": "2023두54761",
+     "quote": "장래 일정한 불확정적인 조건의 성취를 전제로 지급을 약정한 ‘조건부 변동대가’만을 가리킨다",
+     "scope": "full",
+     "note": "노하우 등을 확정금액에 판 사건"
+    }
    ]
   },
   "capital_asset": {
    "text": "제16조의 자본적 자산은 미국 세법의 뜻에 따르며 상표를 포함한다",
    "sources": [
     "2022두33507"
+   ],
+   "grounds": [
+    {
+     "case": "2022두33507",
+     "quote": "상표는 1976년 한미조세협약 체결 당시 미국 내국세법 제1221조 각 호가 정한 제외사유에 해당하지 않으므로 당시의 미국 내국세법상 ‘자본적 자산’에 해당한다",
+     "scope": "full"
+    },
+    {
+     "case": "2022두66002",
+     "quote": "사업에 사용되는 특허의 경우에는 한미조세협약 체결 당시의 미국 내국세법 제1221조 제2호를 참고로 하였을 때, 한미조세협약 제16조 제1항이 규정하는 ‘자본적 자산’의 범위에서 일반적으로 제외된다",
+     "scope": "partial",
+     "note": "체결 당시 미국 내국세법의 뜻에 따른다는 것은 같지만 상표는 말하지 않는다"
+    }
    ]
   },
   "fdi_decision": {
    "text": "감면결정 대상이 아닌 내국인 지분을 뒤에 인수하면 별도 감면결정 없이는 감면되지 않는다",
    "sources": [
     "2022두31112"
+   ],
+   "grounds": [
+    {
+     "case": "2022두31112",
+     "quote": "당초의 조세감면결정에서 감면대상에 포함되지 않은 내국인 투자금에 대해 발행된 기존주식을 외국투자가가 취득하는 경우, 이러한 기존주식 취득에 대해 별도로 새로이 조세감면결정이 이루어지는 등의 특별한 사정이 없는 한, 이 사건 감면규정 제2항, 제3항에 의한 감면은 적용될 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2021두51041",
+     "quote": "감면대상으로 인정받지 아니한 외국인투자에 대하여는 별도로 조세감면결정이 이루어지는 등의 특별한 사정이 없는 한 이 사건 감면규정 제2항, 제3항에 의한 감면을 적용받을 수 없다",
+     "scope": "full",
+     "note": "감면결정 없이 넘겨받은 구주와 감면이 거부된 증자주식의 배당에 적용했다",
+     "file": "세무/대법원/대법원_2026-02-12_2021두51041.md"
+    }
    ]
   },
   "accounting_surplus": {
    "text": "의제배당의 잉여금은 기업회계상 잉여금이다",
    "sources": [
     "2026두30733"
+   ],
+   "grounds": [
+    {
+     "case": "2026두30733",
+     "quote": "구 소득세법 제17조 제2항 제2호 본문의 ‘잉여금’은 위와 같은 기업회계상 의미로 해석하면 충분하고",
+     "scope": "full"
+    }
    ]
   },
   "gift_basis": {
    "text": "외국법인이 증여받은 내국법인 주식을 양도한 경우 수증소득이 실제로 과세된 바 없으면 조약에 따라 비과세된 때에도 취득가액은 증여자의 취득가액이고, 이는 수증소득을 거주지국에서만 과세하는 한·룩 조세조약 제21조 제1호에 어긋나지 않는다(시행령 제129조 제3항 제2호)",
    "sources": [
     "2016두39290"
+   ],
+   "grounds": [
+    {
+     "case": "2016두39290",
+     "quote": "수증소득이 실제 과세된 바가 없다면 한·룩 조세조약에 따라 비과세되더라도 이 사건 단서 조항이 적용될 수 없다",
+     "scope": "full"
+    },
+    {
+     "law": "법인세법 시행령",
+     "article": "제129조",
+     "quote": "다만, 해당 유가증권이 법 제93조제10호다목에 따라 과세된 경우에는 해당 유가증권의 수증당시의 시가",
+     "scope": "partial",
+     "note": "조약에 따라 비과세된 경우가 \"과세된 경우\"인지, 한·룩 조세조약에 어긋나는지는 조문이 말하지 않는다",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "22577"
+    }
    ]
   },
   "issuer_statement": {
    "text": "외국법인의 국내원천소득에 대한 지급명세서 제출의무자는 그 소득의 원천징수의무자이고, 조세조약에 따른 비과세·면제는 신청이 있어야 제출의무를 면한다(구 법인세법 제98조 제6항 단서·제98조의4·제120조의2 제1항, 시행령 제162조의2 제1항·제3항의 문언)",
    "sources": [
     "2014두8650"
+   ],
+   "grounds": [
+    {
+     "case": "2014두8650",
+     "quote": "외국법인이 납세지 관할 세무서장에게 비과세 또는 면제 신청을 하지 아니한 경우에는 그 국내원천소득이 조세조약에 따라 법인세 비과세 또는 면제 대상에 해당하더라도 원천징수의무자의 지급명세서 제출의무가 면제되지 아니한다",
+     "scope": "full"
+    },
+    {
+     "law": "법인세법",
+     "article": "제98조 제6항",
+     "quote": "증권거래법에 의하여 주식을 상장하는 경우로서 이미 발행된 주식을 양도하는 경우에는 당해 주식을 발행한 법인이 원천징수하여야 한다",
+     "scope": "partial",
+     "note": "발행법인의 원천징수의무만 말한다. 제출의무자가 원천징수의무자라는 것은 시행령 제162조의2 제3항과 판결의 해석이다",
+     "file": "kr/법인세법/법률.md",
+     "promulgation": "7005"
+    }
+   ]
+  },
+  "own_obligation_foreign": {
+   "text": "외국법인에 주는 국내원천 이자소득의 원천징수의무자(법인세법 제98조 제1항)인 \"지급하는 자\"는 계약 등에 의하여 자신의 채무이행으로 실제 지급하는 자다",
+   "sources": [
+    "2006두7904"
+   ],
+   "grounds": [
+    {
+     "case": "2006두7904",
+     "quote": "‘외국법인에게 지급되는 국내원천인 이자소득에 대하여 원천징수의무를 부담하는 구 법인세법 제98조 제1항(제59조 제1항)에서의 소득 금액을 지급하는 자’라 함은 계약 등에 의하여 자신의 채무이행으로서 이자소득의 금액을 실제 지급하는 자를 의미한다",
+     "scope": "full"
+    },
+    {
+     "case": "2011두8246",
+     "quote": "계약 등에 의하여 자신의 채무이행으로서 이자소득금액 등을 실제 지급하는 자를 의미한다",
+     "scope": "partial",
+     "note": "내국법인에 주는 경우(제73조 제1항)만 말한다"
+    },
+    {
+     "case": "2013두10267",
+     "quote": "내국법인인 보증인은 구 법인세법 제98조 제1항에 따라 법인세를 원천징수할 의무가 있고",
+     "scope": "partial",
+     "note": "보증인이 낸 경우 보증인에게 의무가 있다고만 하고, 주채무자가 지급자가 아니라고는 하지 않는다"
+    }
+   ]
+  },
+  "resident_liable": {
+   "text": "조세조약의 거주자는 그 나라에서 주소·본점 등을 기준으로 포괄적인 납세의무를 지는 자다",
+   "sources": [
+    "2013두7711",
+    "2016두35854"
+   ],
+   "grounds": [
+    {
+     "case": "2013두7711",
+     "quote": "조세조약은 거주지국에서 주소, 거소, 본점이나 주사무소의 소재지 또는 이와 유사한 성질의 다른 기준에 의한 포괄적인 납세의무를 지는 자를 전제하고 있으므로",
+     "scope": "full",
+     "note": "한·독 조약에 한하지 않고 조세조약 일반을 말한다",
+     "not_for": [
+      "2016두841",
+      "2016두865"
+     ]
+    },
+    {
+     "case": "2016두35854",
+     "quote": "‘룩셈부르크의 거주자’라 함은 룩셈부르크 법에 의하여 포괄적인 납세의무가 인정되는 자를 말하고",
+     "scope": "partial",
+     "note": "한·룩 조세조약만 말한다"
+    }
+   ]
+  },
+  "us_stock_gain": {
+   "text": "미국 거주자가 얻은 주식의 양도소득은 한·미 조세조약 제16조 제1항으로 원천지국 과세에서 면제된다(부동산을 과다 보유한 회사의 주식은 뺀다)",
+   "sources": [
+    "2012두11836",
+    "2015두55134"
+   ],
+   "grounds": [
+    {
+     "case": "2012두11836",
+     "quote": "결국 한·미 조세조약상 일방 체약국의 ‘거주자’가 얻은 주식의 양도소득은 원천지국에 의한 과세로부터 면제된다",
+     "scope": "full",
+     "file": "세무/대법원/대법원_2014-06-26_2012두11836.md"
+    },
+    {
+     "case": "2015두55134",
+     "quote": "제16조 제1항은 일방 체약국의 거주자가 얻은 주식의 양도소득은 원천지국에 의한 과세로부터 면제되도록 규정하고 있다",
+     "scope": "full"
+    }
+   ]
+  },
+  "notice_arises": {
+   "text": "인정상여에 대한 원천세는 소득금액변동통지서가 송달된 때 성립하므로 그 송달이 정리절차 개시 뒤이면 정리채권이 아니다",
+   "sources": [
+    "80누192",
+    "81누6",
+    "90누4631"
+   ],
+   "grounds": [
+    {
+     "case": "80누192",
+     "quote": "법인세법에 의하여 처분되는 인정상여에 대한 원천세의 과세요건은 위 상여에 대한 소득변동 통지서가 당해 법인에 송달되었을 때비로소 발생된다",
+     "scope": "full"
+    },
+    {
+     "case": "81누6",
+     "quote": "원천징수하는 소득세는 소득금액을 지급하는 때에 성립함과 동시에 특별한 절차없이 확정된다고 되어 있으므로 본건 갑종근로소득세의 조세채권은 본건 정리절차가 개시된 후의 원인으로 생긴 것이라 할 것이니",
+     "scope": "full",
+     "note": "바로 앞에서 통지서를 받은 날에 지급한 것으로 본다고 했고, 정리채권이 아니라고 본 원심을 수긍했다"
+    },
+    {
+     "case": "90누4631",
+     "quote": "인정상여에 대한 원천세의 조세채권은 소득금액변동통지서가 당해 법인에게 송달된 때에 성립함과 동시에 확정된다",
+     "scope": "full",
+     "file": "세무/대법원/대법원_1991-02-26_90누4631.md"
+    }
+   ]
+  },
+  "joint_undertaking": {
+   "text": "사업을 함께 추진하면서 그 소요자금을 마련하려고 거래한 사람들은 그 거래의 세금에 관해 국세기본법 제25조 제1항의 공동사업자다",
+   "sources": [
+    "86누33"
+   ],
+   "grounds": [
+    {
+     "case": "86누33",
+     "quote": "원고들이 부부로서 대외합작은행의 설립을 공동으로 추진하면서 그 소요자금을 마련하고자 원심판시와 같은 어음거래를 하였다면",
+     "scope": "full"
+    },
+    {
+     "law": "국세기본법",
+     "article": "제25조",
+     "quote": "공유물ㆍ공동사업 또는 당해 공동사업에 속하는 재산에 관계되는 국세ㆍ가산금과 체납처분비는 그 공유물 또는 공동사업자가 연대하여 납부할 의무를 진다",
+     "scope": "partial",
+     "note": "함께 자금을 마련한 것이 공동사업인지는 말하지 않는다",
+     "file": "kr/국세기본법/법률.md",
+     "promulgation": "3471"
+    }
+   ]
+  },
+  "drawee_bank": {
+   "text": "어음의 지급은행이 발행인의 당좌계좌에서 어음금을 인출해 내준 것은 발행인의 채무를 지급대행한 것이지 은행 자신의 채무이행으로 이자소득을 지급한 것이 아니다",
+   "sources": [
+    "2017두48543"
+   ],
+   "grounds": [
+    {
+     "case": "2017두48543",
+     "quote": "어음금을 지급대행하는 사실행위를 한 것에 불과하고, 자신의 채무를 변제하기 위하여 이자소득금액을 지급한 것이 아니므로",
+     "scope": "full",
+     "note": "원심의 판단이고 대법원이 s24에서 수긍했다"
+    },
+    {
+     "law": "어음법",
+     "article": "제78조 제1항",
+     "quote": "약속어음의 발행인은 환어음의 인수인과 같은 의무를 부담한다",
+     "scope": "partial",
+     "note": "발행인이 어음금의 채무자라는 것까지다. 당좌예금계약에 따라 내주는 은행의 지급이 자기 채무의 이행이 아니라는 것은 말하지 않는다",
+     "file": "kr/어음법/법률.md",
+     "promulgation": "10198"
+    }
    ]
   }
  },

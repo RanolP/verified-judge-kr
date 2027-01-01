@@ -766,6 +766,12 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.unitExemptUnder5 = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.apportionUnfit = none",
+     "note": "현저하게 불합리하다는 특별한 사정은 인정되지 않았다."
     }
    ],
    "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nbothSupplied := some false\nseparatePurchases := some true\nappliedBase := some .purchases",
@@ -782,15 +788,19 @@
      "accepted": {
       "how": "undisturbed",
       "note": "원심이 당사자 사이에 다툼이 없는 사실로 인정했고, 이 법원은 쌍방의 상고를 모두 기각했다. 상고이유는 안분계산 규정의 법적 성질과 면세 관련 매입가액의 범위만 다투었다."
-     }
+     },
+     "disputed": false
     }
    ],
    "goal": "ApportionedBy w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f7], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f7], by simp [hf.f8], .purchases, by simp [lawfulBase, hf.f3, hf.f4, hf.f5], hf.f6⟩",
    "doctrines_used": [
     "apportion_decree"
    ],
-   "note": "안분기준(제61조 제4항 제1호)만 증명한다. 토지 관련 매입가액이 면세 관련 매입가액에 들지 않는다는 점(s20·s21)은 옮기지 않았다."
+   "note": "안분기준(제61조 제4항 제1호)만 증명한다. 토지 관련 매입가액이 면세 관련 매입가액에 들지 않는다는 점(s20·s21)은 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

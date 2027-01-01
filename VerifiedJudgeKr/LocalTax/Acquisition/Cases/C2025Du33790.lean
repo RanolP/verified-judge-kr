@@ -27,17 +27,17 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s20] 원문: "이 사건 아파트의 처분대금에 관한 수익권" -/
+  /-- [s20] 원문: "이 사건 아파트를 취득하였음을 전제로 한 이 사건 처분" -/
   f1 : w.subject = .property
   /-- [s20] 원문: "이 사건 신탁계약에 따라 사후1수익권자로서" -/
   f2 : w.cause = .beneficiary
-  /-- [s20] 원문: "이들은 이 사건 아파트에 관하여 소유권은 물론 소유권이전등기청구권도 취득하지 않았고" -/
+  /-- [s20] 원문: "수탁자에게 신탁등기가 마쳐졌던 이 사건 아파트" -/
   f3 : ¬ w.registeredOwn
-  /-- [s20] 원문: "소유권이전등기청구권도 취득하지 않았고" -/
-  f4 : ¬ w.canClaimConveyance
+  /-- [s20] 원문: "이 사건 아파트의 처분대금에 관한 수익권을 취득하였을지라도" -/
+  f4 : w.benefit = some .money
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
+  simp [Liable, PropertyLiable, Acquired, ByTitle, hf.f1, hf.f2, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +45,8 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     subject := .property
-    cause := .beneficiary }
+    cause := .beneficiary
+    benefit := some .money }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -39,20 +39,19 @@ structure Assessments (w : World) : Prop where
   /-- [s45] 원문: "원고 1 명의의 1차 주식은 소외인이 한국투자증권 계좌를 통해 원고 1 앞으로 명의개서한 최초의 명의신탁 주식이고" -/
   a1 : w.ownerDiffers
   /-- [s21] 원문: "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다" -/
-  a2 : w.avoidance
+  a2 : w.reason = .notShown
   /-- [s45] 원문: "원고 1 앞으로 명의개서한 최초의 명의신탁 주식" -/
   a3 : w.consent ≠ some false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w := by
   refine ⟨?_, ?_, ?_⟩
-  · have _ := hf.f4
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
     · simp [Has, hf.f1]
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
   · exact ha.a3
   · intro h; rcases h with h | h
-    · exact h.2 ha.a2
+    · exact h.2 (by simp [ha.a2])
     · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
@@ -64,8 +63,8 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20001231
-    ownerDiffers := True
-    avoidance := True }
+    ownerOverall := True
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
@@ -117,7 +116,7 @@ namespace I4
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s45] 원문: "별개의 새로운 명의신탁 주식이므로, 이 사건 법률조항에 따른 과세대상이 될 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: reacquired_with_proceeds
+이 판결이 스스로 세운 법리로 증명함: separate_purchase
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -125,7 +124,7 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2002. 12. 18. 법률 제6780호로 개정되기 전의 것) 제41조의2 제1항" -/
   f1 : w.lawBefore = some 6780
   /-- [s40] 원문: "우리투자증권 계좌’라고 한다)를 개설하고 투자금을 입금한 다음, 그 증권계좌를 이용하여 2001. 1. 8. 영남제분 주식 35,000주를 매수하였다가" -/
-  f2 : w.origin = .initial
+  f2 : w.origin = .boughtBeforeSale
   /-- [s41] 원문: "남은 영남제분 주식 30,800주(이하 ‘원고 1 명의의 3차 주식’이라고 한다)에 관하여 2001. 12. 31.에 명의개서를 마쳤다" -/
   f4 : w.record = .shareRegister
   /-- [s41] 원문: "2001. 12. 31.에 명의개서를 마쳤다" -/
@@ -133,12 +132,22 @@ structure Findings (w : World) : Prop where
   /-- [s41] 원문: "영남제분 주식 30,800주" -/
   f6 : w.asset = .share
 
-theorem holding (w : World) (hf : Findings w) : NewTrust w := by
-  have _ := hf.f1
-  have _ := hf.f4
-  have _ := hf.f5
-  have _ := hf.f6
-  exact Or.inl hf.f2
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s45] 원문: "원고 1 명의의 3, 4차 주식은 1차 주식을 매도하기 전에 다른 증권계좌를 통해 매수한 별개의 새로운 명의신탁 주식이므로" -/
+  a1 : w.ownerDiffers
+  /-- [s21] 원문: "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다" -/
+  a2 : w.reason = .notShown
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ NewTrust w ∧ ¬ NoAvoidance w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_, ?_⟩
+  · simp [Has, hf.f1]
+  · simp [Target, hf.f6]
+  · simp [Recorded, hf.f4]
+  · simp [NewTrust, hf.f2]
+  · intro h; rcases h with h | h
+    · exact h.2 (by simp [ha.a2])
+    · simp [Lacks, hf.f1] at h
 
 #assert_no_extra_axioms holding
 
@@ -146,13 +155,15 @@ theorem holding (w : World) (hf : Findings w) : NewTrust w := by
 def model : World :=
   { World.base with
     lawBefore := some 6780
-    origin := .initial
     record := .shareRegister
     regDate := some 20011231
-    asset := .share }
+    asset := .share
+    origin := .boughtBeforeSale
+    ownerOverall := True
+    reason := .notShown }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -199,6 +210,8 @@ namespace I7
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s76] 원문: "2000. 12. 31. 원고 2 명의로 명의개서되었음을 알 수 있다"
+
+**미증명** (circular): 다툰 점은 원고 2 명의의 2차 주식이 명의개서되었는지다(s71~s77). 대법원이 증권계좌 거래내역과 주주일람부로 명의개서되었다고 인정한 것(s65, s76)을 전제로 받으면 목표(Recorded w)가 바로 나오고 규칙이 하는 일이 없다. 과세대상인지는 환송 뒤 심리하라고 했다(s78).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -211,14 +224,6 @@ structure Findings (w : World) : Prop where
   f3 : w.regDate = some 20001231
   /-- [s65] 원문: "85,094주(이하 ‘원고 2 명의의 2차 주식’이라고 한다)를 인수하여" -/
   f4 : w.asset = .share
-
-theorem holding (w : World) (hf : Findings w) : Recorded w := by
-  have _ := hf.f1
-  have _ := hf.f3
-  have _ := hf.f4
-  simp [Recorded, hf.f2]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

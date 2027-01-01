@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "타사 소속 보험설계사 등인 소외인들에게 지급된 2,658,021,870원은, 원고의 보험 모집을 위한 비용" -/
-  f1 : w.unlawfulRecruiterFee = true
+  f1 : w.otherFirmRecruiterFee = true
 
 theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
   exact .insuranceFee hf.f1
@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    unlawfulRecruiterFee := true }
+    otherFirmRecruiterFee := true }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

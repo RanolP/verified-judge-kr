@@ -139,7 +139,7 @@
    "status": "unproved",
    "unproved_kind": "no_facts",
    "unproved_reason": "Excepted w(NoAvoidance의 1990. 12. 31. 개정 전 갈래)에는 증여세 회피 목적이 없다는 판단(a1) 말고도 적용 법률이 제3474호 이후·제4283호 전이라는 것이 필요하다. 판결문에는 상속세법의 공포번호 표기가 없고(lawBefore·lawAs = none) 명의자 앞으로 등기한 날도 적혀 있지 않다. 규칙은 적용 법률의 버전(제3474호 시행 1982. 1. 1. 이후, 제4283호 시행 1991. 1. 1. 전)을 공포번호 표기나 등기일로만 고르므로(선고일은 쓰지 않는다) Has w 3474 19820101, Lacks w 4283 19910101을 끌어낼 수 없다. 명의자 앞으로 등기를 했다는 구절도 '명의를 신탁', '등기가 환원'뿐이어서 record는 옮기지 않았다.",
-   "model": "asset := .land\nreturnKind := .assetToTrustor\nownerDiffers := True",
+   "model": "asset := .land\nreturnKind := .assetToTrustor\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, Or.inl rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩",
    "note": "s9는 원심 인정사실을 소개하고 그대로 받아 판단한 문장이고 s10에서 원심을 정당하다고 했다.",
    "same_case_doctrine": []

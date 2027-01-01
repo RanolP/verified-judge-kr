@@ -22,35 +22,38 @@ namespace I1
 법원의 결론: 과세처분(처분이 쓴 취득가액·익금 산정)이 적법하다
 [s11] 원문: "이러한 원심의 판단은 옳고"
 
-이 판결이 스스로 세운 법리로 증명함: installment_nominal
+이 판결이 스스로 세운 법리로 증명함: charter_sale, installment_nominal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약" -/
+  f1 : w.method = .conditionalCharter
   /-- [s10] 원문: "매월 72회에 걸쳐 분할하여 지급하되" -/
-  f2 : w.deferredPayment = true
+  f2 : w.installments = some 72
   /-- [s10] 원문: "현재가치할인차금을 계상하지 아니한" -/
   f3 : w.pvDiscountBooked = false
+  /-- [s10] 원문: "용선기간인 1999. 10. 30.부터" -/
+  f4 : w.installmentsFrom = some 19991030
+  /-- [s10] 원문: "2005. 10. 30.까지 매월 72회에 걸쳐 분할하여 지급하되" -/
+  f5 : w.installmentsTo = some 20051030
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 선박에 관한 국적취득조건부 나용선계약은 법인세법상 장기할부조건부 매매와 동일하게 취급하여야 한다" -/
-  a1 : w.method = .purchase
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterestIncluded w := by
-  exact ⟨ha.a1, hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : InterestIncluded w := by
+  exact ⟨Or.inr hf.f1, ⟨72, 19991030, 20051030, hf.f2, by decide, hf.f4, hf.f5, by decide⟩, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    method := .purchase
-    deferredPayment := true
-    pvDiscountBooked := false }
+    method := .conditionalCharter
+    installments := some 72
+    pvDiscountBooked := false
+    installmentsFrom := some 19991030
+    installmentsTo := some 20051030 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

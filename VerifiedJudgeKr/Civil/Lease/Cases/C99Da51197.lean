@@ -23,7 +23,7 @@ namespace I2
 [s16] 원문: "소외 4의 임차권은 이 사건 부동산이 경락되는 경우 선순위의 근저당권보다 뒤에 대항력을 갖춘 것으로서 소멸할 운명에 처하여"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "소외 4가 1996. 4. 1. 소외 1과 사이에 그 주택 부분에 관하여 임대차계약을 체결한 후" -/
   f1 : w.leased = true
@@ -31,18 +31,15 @@ structure Findings (w : World) : Prop where
   f2 : w.premises = .dwelling
   /-- [s16] 원문: "소외 4가 1996. 4. 1. 소외 1과 사이에 그 주택 부분에 관하여 임대차계약을 체결한 후 그 해 5월 1일 전입신고를 마치고" -/
   f3 : w.registered = some 19960501
-  /-- [s15] 원문: "1995. 5. 11. 자로 채권최고액을 금 5,600만 원으로 한 세류1동 새마을금고 명의의 1번 근저당권" -/
-  f4 : w.rival = .secured
-  /-- [s15] 원문: "1995. 5. 11. 자로 채권최고액을 금 5,600만 원으로 한 세류1동 새마을금고 명의의 1번 근저당권" -/
-  f5 : w.rivalDate = some 19950511
   /-- [s15] 원문: "임차보증금을 3,500만 원으로 하는 임대차계약" -/
   f6 : w.deposit = some 35000000
   /-- [s15] 원문: "1997. 5. 19.에서야 임대차계약서에 확정일자를 받았으며" -/
   f7 : w.fixedDate = some 19970519
+  /-- [s15] 원문: "1995. 5. 11. 자로 채권최고액을 금 5,600만 원으로 한 세류1동 새마을금고 명의의 1번 근저당권" -/
+  f8 : w.seniorDate = some 19950511
 
-theorem holding (w : World) (hf : Findings w) : ¬ Opposable w := by
-  exact not_opposable_of_not_effective w 19950511 (by simp [refDate, hf.f4, hf.f5])
-    (not_effective_of_registered_late w 19950511 19960501 hf.f3 (by decide))
+theorem holding (w : World) (hf : Findings w) : DoomedLease w := by
+  exact ⟨19950511, hf.f8, not_effective_of_registered_late w 19950511 19960501 hf.f3 (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,13 +47,12 @@ theorem holding (w : World) (hf : Findings w) : ¬ Opposable w := by
 def model : World :=
   { World.base with
     registered := some 19960501
-    rival := .secured
-    rivalDate := some 19950511
+    seniorDate := some 19950511
     deposit := some 35000000
     fixedDate := some 19970519 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

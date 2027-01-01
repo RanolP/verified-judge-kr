@@ -21,38 +21,39 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 없다(공소기각 사유)
 [s11] 원문: "그러한 원심의 판단은 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: red_turn_hinder
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "교통사고처리특례법 제3조 제2항 단서 제1호의 신호위반으로 인한 사고" -/
   f1 : w.raised = some [.clause .signal]
   /-- [s10] 원문: "적색등화에 우회전하다" -/
   f2 : w.ranRed = false
+  /-- [s10] 원문: "교차로에서 적색등화에 우회전하다 신호에 따라 진행하던 피해자 차량의 교통을 방해하여" -/
+  f3 : w.redRightTurn = some .hinderedOther
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "그 사고는 교통사고처리특례법 제3조 제2항 단서 제1호의 신호위반으로 인한 사고에 해당하지 아니한다고 판단하고" -/
-  a1 : ¬ w.signalViolated
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RaisedGroundsFail w := by
+theorem holding (w : World) (hf : Findings w) : RaisedGroundsFail w := by
   refine ⟨_, hf.f1, by simp, ?_⟩
   intro g hg hm
   simp at hg
   subst hg
-  cases hm.2.1 with
-  | inl h => exact ha.a1 h
-  | inr h => simp [hf.f2] at h
+  rcases hm.2.1 with h | h | h
+  · exact h.2 hf.f3
+  · simp [hf.f2] at h
+  · simp [hf.f3] at h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    raised := some [.clause .signal] }
+    raised := some [.clause .signal]
+    redRightTurn := some .hinderedOther }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

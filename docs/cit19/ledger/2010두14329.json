@@ -239,27 +239,42 @@
      "src": "s12",
      "quote": "원고가 추가로 지급하였다고 이 사건 소송에서 주장하는 특별상여금 등",
      "prop": "w.claimsExtraCost = true"
-    },
-    {
-     "name": "f2",
-     "src": "s12",
-     "quote": "실제의 지출사실을 인정할 증거가 없어",
-     "prop": "w.noEvidence = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s12",
+     "quote": "2003사업연도 501,727,336원, 2005사업연도 656,056,037원을 가공노무비로 보아 손금불산입하고",
+     "prop": "w.reportedFalse = true",
+     "disputed": true,
+     "note": "사실은 추가로 지급한 노무비가 없다는 확인서를 냈다는 데까지다. 그 확인서로 계상한 노무비가 허위라고 볼 수 있는지가 상고이유(확인서의 증명력)였다(s13)."
+    },
+    {
+     "name": "a2",
+     "src": "s12",
+     "quote": "실제의 지출사실을 인정할 증거가 없어",
+     "prop": "w.noEvidence = true",
+     "disputed": true,
+     "note": "낸 증거를 평가한 판단이다."
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s13",
     "quote": "앞서 본 법리에 비추어 기록을 살펴보면, 원심의 위와 같은 판단은 정당하고"
    },
    "doctrines_used": [
-    "extra_cost_burden"
+    "false_cost_burden"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .unprovedExtra hf.f1 hf.f2\n",
-   "model": "claimsExtraCost := true\nnoEvidence := true",
-   "same_case_doctrine": []
+   "proof": "exact .shamCost ha.a1 hf.f1 ha.a2",
+   "model": "reportedFalse := true\nclaimsExtraCost := true\nnoEvidence := true",
+   "same_case_doctrine": [],
+   "note": "누락수입의 대응비용이 아니라 계상한 노무비가 가공인지의 다툼이므로 허위 신고비용의 법리(94누5816)를 쓴다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두14329-4",

@@ -112,12 +112,35 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "quasiLoanFinance"
+   ],
    "model": "runsFinanceBusiness := true\nactivity := .quasiLoanInterest",
    "status": "proved",
    "goal": "Exempt w",
    "proof": "have h : QuasiLoanInterestExempt w := ⟨hf.f2, hf.f1⟩\nsimp [Exempt, MainExempt, h]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "quasiLoanFinance"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제33조 제1항",
+      "quote": "금융ㆍ보험용역은 다음 각호에 게기하는 사업을 하는 자가 제공하는 것으로 한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "11573"
+     },
+     {
+      "law": "민법",
+      "article": "제605조",
+      "quote": "당사자가 그 목적물을 소비대차의 목적으로 할 것을 약정한 때에는 소비대차의 효력이 생긴다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "3723"
+     }
+    ]
+   }
   }
  ]
 }

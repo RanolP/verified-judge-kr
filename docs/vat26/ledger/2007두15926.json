@@ -111,27 +111,33 @@
      "prop": "w.contractBeforeCancellation = true",
      "src": "s9",
      "quote": "위 각 취소처분 전에 체결된 기존의 시설대여계약에 따라"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "prop": "w.withinLiquidationPurpose",
+     "name": "f5",
+     "prop": "w.businessLicenceCancelled = true",
      "src": "s9",
-     "quote": "청산의 목적범위 내에서 제한적으로 이루어지는"
+     "quote": "영업인가 취소처분 및 시설대여업 등록 취소처분이 있은 후에",
+     "note": "영업인가가 취소되면 해산한다는 것은 s8이 든 구 금융산업의 구조개선에 관한 법률 제14조"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "leaseAfterRevocation"
+    "leaseAfterRevocation",
+    "liquidationScope"
    ],
-   "model": "activity := .facilityLeasing\ncreditRegistered := true\nregistrationCancelled := true\ncontractBeforeCancellation := true\nwithinLiquidationPurpose := True",
+   "model": "activity := .facilityLeasing\ncreditRegistered := true\nregistrationCancelled := true\ncontractBeforeCancellation := true\nbusinessLicenceCancelled := true",
    "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : LeaseFinance w := ⟨hf.f1, hf.f2, fun _ => ⟨hf.f4, ha.a1⟩⟩\nsimp [Exempt, MainExempt, h]",
+   "goal": "w.leaseSpecialCircumstance ≠ some true → Exempt w",
+   "proof": "intro hs\nhave h : LeaseFinance w := ⟨hf.f1, hf.f2, fun _ => ⟨hf.f4, Or.inl ⟨hf.f5, hf.f4⟩, hs⟩⟩\nsimp [Exempt, MainExempt, h]",
    "same_case_doctrine": [
-    "leaseAfterRevocation"
+    "leaseAfterRevocation",
+    "liquidationScope"
    ],
-   "note": "a1은 원심(s9)의 평가를 s10이 수긍한 것이다. 등록 취소 뒤의 공급이 청산 범위 안이라는 점은 법리의 요건이라 따로 받는다."
+   "note": "청산의 목적범위 안이라는 평가(s9)를 전제로 받지 않고, 영업인가 취소와 취소 전 계약의 이행이라는 사실에서 끌어낸다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8 법리의 유보인 특별한 사정은 주장도 판단도 없고(s9, s10), 결론은 면세라는 것이다"
+   }
   }
  ]
 }

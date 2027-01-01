@@ -30,10 +30,10 @@ structure Findings (w : World) : Prop where
   /-- [s123] 원문: "이와 단일죄의 관계에 있는 사기죄를 유죄로 인정한 이상" -/
   f2 : w.base = some .fraud
   /-- [s118] 원문: "2005. 6. 21. 기준 감정가가 523,980,000원이므로" -/
-  f3 : ∃ b, w.acts = [⟨.encumbered 523980000 b, .self, none, none, none⟩]
+  f3 : ∃ m b, w.acts = [⟨.encumbered m b, .self, none, none, none⟩] ∧ m ≤ 523980000
   /-- [s118] 원문: "이 사건 사기 범죄로 피고인들이 취득한 부동산" -/
   f4 : w.exhaustive = true
-  /-- [s23] 원문: "2004. 6. 16. 위 회사 법인등기부에 대표이사를" -/
+  /-- [s117] 원문: "공소외 2 주식회사의 경영권을 취득한 시점인 2004. 6. 16.경" -/
   f5 : w.endedOn = some 20040616
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.lowerOn = none
@@ -43,18 +43,26 @@ structure Findings (w : World) : Prop where
   f8 : ∃ m, w.acts = [⟨.encumbered m 230000000, .self, none, none, none⟩]
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  have h3 : w.acts = [⟨.encumbered 523980000 230000000, .self, none, none, none⟩] := by
-    obtain ⟨b, hb⟩ := hf.f3
-    obtain ⟨m, hm⟩ := hf.f8
-    rw [hb] at hm ⊢
-    simp at hm
-    rw [hm.2]
+  obtain ⟨m, b, hacts, hm0⟩ := hf.f3
+  obtain ⟨m', hm'⟩ := hf.f8
+  have hb : b = 230000000 := by rw [hacts] at hm'; simp at hm'; exact hm'.2
+  subst hb
+  have hs : sumActs (countedActs w) = max 0 (m - 230000000) := by
+    simp [countedActs, hacts, sumActs, Gain.value]
+  have hle : max 0 (m - 230000000) < (500000000 : Int) := by
+    rcases Int.le_total 0 (m - 230000000) with h | h
+    · rw [Int.max_eq_right h]; exact Int.lt_of_le_of_lt (Int.sub_le_sub_right hm0 _) (by decide)
+    · rw [Int.max_eq_left h]; decide
   refine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩
-  · simp only [h3]; decide
-  · have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, h3]; decide
-    rw [hs]
+  · rw [hacts]; intro x hx
+    simp at hx; subst hx
+    exact Int.le_max_left _ _
+  · rw [hs]
+    generalize max 0 (m - 230000000) = g at hle
+    have h1 : ¬ (500000000 : Int) ≤ g := Int.not_le.mpr hle
+    have h2 : ¬ (5000000000 : Int) ≤ g := fun h => h1 (Int.le_trans (by decide) h)
     simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]
-    exact ⟨by decide, by decide⟩
+    simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, h1, h2]
 
 #assert_no_extra_axioms holding
 
@@ -68,7 +76,7 @@ def model : World :=
     endedOn := some 20040616 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩
+  exact ⟨rfl, rfl, ⟨523980000, 230000000, rfl, by decide⟩, rfl, rfl, rfl, rfl, ⟨523980000, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

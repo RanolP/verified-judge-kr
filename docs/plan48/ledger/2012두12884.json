@@ -255,7 +255,11 @@
     "members_golf"
    ],
    "goal": "UnlawfulUnlessSpecial w",
-   "proof": "intro h\nexact Or.inr (Or.inl (Or.inr (Or.inr ⟨hf.f2, hf.f3, h⟩)))"
+   "proof": "intro h\nexact Or.inr (Or.inl (Or.inr (Or.inr ⟨hf.f2, hf.f3, h⟩)))",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22의 \"운영방식에 관하여 달리 볼 특별한 사정\"은 주장도 판단도 없고, s23은 회원제라는 사실에서 바로 위법하다고 했다."
+   }
   },
   {
    "id": "2012두12884-3",

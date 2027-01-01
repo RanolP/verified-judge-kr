@@ -226,19 +226,33 @@
      "src": "s19",
      "quote": "위 공제약관에 공제가입자인 중개업자의 고의로 인한 사고의 경우까지 공제금을 지급하도록 규정되었다고",
      "prop": "w.poolCoversIntent = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "원고에게 위 대지가 싸게 나와 있으니 매수하라고 기망하여 이에 속은 원고로부터",
+     "prop": "w.claimantColluded = some false",
+     "note": "청구인은 그 행위에 속은 사람이다"
     }
    ],
    "status": "proved",
-   "model": "defendant := some .association\nmisappropriated := some true\npoolCoversIntent := some true",
+   "model": "defendant := some .association\nmisappropriated := some true\npoolCoversIntent := some true\nclaimantColluded := some false",
    "assessments": [],
    "doctrines_used": [
-    "art659_excluded"
+    "guarantee_659",
+    "pool_is_guarantee",
+    "pool_659"
    ],
    "same_case_doctrine": [
-    "art659_excluded"
+    "guarantee_659",
+    "pool_659",
+    "pool_is_guarantee"
    ],
    "goal": "¬ IntentDefense w",
-   "proof": "rintro ⟨_, _, h | ⟨h, _⟩⟩\n· exact h\n· rw [hf.f3] at h; cases h"
+   "proof": "rintro ⟨_, _, h | ⟨h, _⟩⟩\n· simp only [Art659Applies, associationCover, hf.f4] at h; cases h\n· rw [hf.f3] at h; cases h",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -92,19 +92,13 @@ namespace I3
 structure Findings (w : World) : Prop where
   /-- [s30] 원문: "피고에게 이 사건 공제계약에 따른 공제금을 구하는 이 사건" -/
   f1 : w.defendant = some .association
-  /-- [s15] 원문: "원고들로부터 각 전세보증금을 지급받아 이를 편취한 사실" -/
-  f2 : w.misappropriated = some true
+  /-- [s15] 원문: "소외 2의 대리인이라고 기망하여 원고들과 2004. 4. 3.부터 2007. 9. 3.까지 이 사건 각 전세계약을 체결하고 원고들로부터 각 전세보증금을 지급받아 이를 편취한 사실" -/
+  f2 : w.memberDefrauded = some true
   /-- [s30] 원문: "소외 1의 고의의 불법행위를 원인으로 하여" -/
   f3 : w.memberIsCulprit = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [원심 서울고등법원 2010-10-20 선고 2010나44837 · a169] 원문: "원고들의 부주의를 이용하여 고의로 사기범행을 저질렀다고 보이므로"
-  상급심이 수긍함: [s30] "피고의 과실상계 주장을 배척한 원심의 조치는 정당하고" -/
-  a1 : w.exploitedCarelessness
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offset w := by
-  exact not_offset_of_member w hf.f1 hf.f3 ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Offset w := by
+  exact not_offset_of_fraud w hf.f1 hf.f3 hf.f2
 
 #assert_no_extra_axioms holding
 
@@ -112,12 +106,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offset w
 def model : World :=
   { World.base with
     defendant := some .association
-    misappropriated := some true
-    memberIsCulprit := some true
-    exploitedCarelessness := True }
+    memberDefrauded := some true
+    memberIsCulprit := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

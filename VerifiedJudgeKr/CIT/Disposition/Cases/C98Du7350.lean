@@ -25,17 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: actual_attribution, recovery_irrelevant
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 회장이라는 직함으로 소외 회사의 경영을 맡아" -/
   f1 : w.position = some .unregisteredManager
   /-- [s8] 원문: "소외 회사의 경영을 맡아 사실상 지배해 오면서" -/
   f2 : w.performed = some true
-  /-- [s17] 원문: "원고가 이 사건 부동산 매입 등 개인적 용도에 유용한 금원" -/
+  /-- [s17] 원문: "부외예탁금 중 도합 금 16,415,000,000원을 이 사건 부동산의 매입 등 개인적 용도에 사용하였다는 것이고" -/
   f3 : w.gain = some .personalUse
+  /-- [s18] 원문: "원고가 1987년도에는 1987. 9. 23. 구속되기 이전까지 도합 금 6,955,000,000원의 부외예탁금을 유용하여 이 사건 부동산의 일부를 매입함으로써" -/
+  f4 : w.takenIn = some (1987, 6955000000)
+  /-- [s18] 원문: "금 385,031,075원을 과세표준으로 하여 세액을 산정한 1987년 귀속분 종합소득세" -/
+  f5 : w.taxedIn = some (1987, 385031075)
 
-theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  exact ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inl hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : ¬ ActualExempt w → ActualChargeable w ∧ TaxedWithin w := by
+  exact fun h => ⟨⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inl hf.f3, h⟩, 1987, 6955000000, 385031075, hf.f4, hf.f5, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +48,12 @@ def model : World :=
   { World.base with
     position := some .unregisteredManager
     performed := some true
-    gain := some .personalUse }
+    gain := some .personalUse
+    takenIn := some (1987, 6955000000)
+    taxedIn := some (1987, 385031075) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

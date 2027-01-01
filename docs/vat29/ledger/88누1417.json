@@ -149,7 +149,7 @@
    "old_note": "관리비 납부를 지체하면 10분의 1의 연체료를 가산 징수하기로 한 것은 관리비 지급을 제때 하지 않은 데 대한 사적 제재로서 위약벌의 성격을 가지고, 이러한 연체료는 상가점포 관리용역의 공급과 대가관계에 있는 금전이 아니어서 과세표준에 포함되지 않는다고 한 원심을 정당하다고 하였다. 관리비는 1980.1.18. 총회에서 정해졌고 관리업무는 1980.10.3",
    "court_conclusion": "exclude",
    "doctrines_used": [
-    "notConsideration"
+    "lateCharge"
    ],
    "conclusion": {
     "src": "s18",
@@ -166,17 +166,21 @@
      "name": "f2",
      "src": "s9",
      "quote": "1981.8.31.까지",
-     "prop": "w.date = 19810831"
+     "prop": "w.date ≤ 19810831",
+     "note": "원고의 관리업무가 이때까지 계속되었다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2] <;> omega",
+   "proof": "simp only [Included, hf.f1, LateChargeInBase]\nintro h\nexact absurd (Nat.le_trans h.1 hf.f2) (by decide)",
    "goal": "¬ Included w",
    "model": "item := .latePaymentCharge\ndate := 19810831",
    "same_case_doctrine": [
-    "notConsideration"
-   ]
+    "lateCharge"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -46,8 +46,9 @@ structure Findings (w : World) : Prop where
   /-- [s24] 원문: "그와 양립할 수 없는 이 사건 즉시연금보험의 보험료 환급권의 가액보다 적은 이상" -/
   f9 : w.annuityLower = some true
 
-theorem holding (w : World) (hf : Findings w) : PolicyValuedWrong w := by
-  refine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → PolicyValuedWrong w := by
+  intro hs
+  refine ⟨.premium, .surrender, hf.f6, ⟨hf.f5, hs, Or.inl ⟨hf.f9, Or.inr ⟨rfl, Or.inr ⟨_, _, hf.f7, hf.f8, ?_⟩⟩⟩⟩, by decide⟩
   rw [hf.f3]
   decide
 

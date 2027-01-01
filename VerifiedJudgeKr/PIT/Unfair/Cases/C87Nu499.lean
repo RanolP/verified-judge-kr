@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제55조 제1항" -/
   f1 : w.basis = .art55
-  /-- [s14] 원문: "막바로 법률적인 구속력이 없고 합리성도 희박한 국세청의 업무지시에 의하여" -/
+  /-- [s14] 원문: "정상적인 거래로 인한 실지거래가격이나 정상거래가격에 의하지 아니하고 막바로 법률적인 구속력이 없고 합리성도 희박한 국세청의 업무지시에 의하여" -/
   f2 : w.usedMethod = some .instructionFormula
 
 theorem holding (w : World) (hf : Findings w) : ValuationDefective w := by

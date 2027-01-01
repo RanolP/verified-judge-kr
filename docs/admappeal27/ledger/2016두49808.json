@@ -313,14 +313,41 @@
      "quote": "원고는 2015. 4. 3.에 이르러 2015. 3. 30.자로 명예전역 선발이 취소되었다는 처분통지서를 송달받았다"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "이 사건 처분은 문서로 해야 한다는 원심판단은 정당하다",
+     "prop": "¬ w.otherMode",
+     "disputed": true
+    }
+   ],
    "goal": "¬ EffectiveBy w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "rintro ⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩\n· rw [hf.f3] at ha\n  rw [hf.f1] at hr\n  cases ha\n  cases hr\n  exact absurd hra (by decide)\n· rw [hf.f3] at ha\n  cases ha\n  exact absurd (Nat.le_trans (hf.f4 r hr) hra) (by decide)\n· exact hf.f2 hp",
+   "proof": "rintro (⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩ | ⟨ho, _⟩)\n· rw [hf.f3] at ha\n  rw [hf.f1] at hr\n  cases ha\n  cases hr\n  exact absurd hra (by decide)\n· rw [hf.f3] at ha\n  cases ha\n  exact absurd (Nat.le_trans (hf.f4 r hr) hra) (by decide)\n· exact hf.f2 hp\n· exact ha.a1 ho",
    "model": "receivedOn := some 20150403\ndelivery := some .paper\nasOf := some 20150331",
-   "note": "s47은 원심 판단이고 대법원이 s48에서 \"원심의 이러한 판단은 정당하다\"고 받아들였다. 기준일 asOf는 원고의 전역일자(2015. 3. 31.)다. 그날까지 처분의 효력이 생기지 않았다는 것만 말하고, 2015. 4. 3.에 도달한 뒤의 효력은 부정하지 않는다. 송달 방법(우편·교부·전자)은 판결문이 말하지 않아 공고가 아니라는 것만 옮겼다. 부대장에 대한 하달(2015. 3. 31.)은 원고의 수령으로 옮기지 않았다. 직접 다툰 점은 전역 뒤에도 선발을 취소할 수 있는가이고, 이 증명은 그 전제인 도달 시점만 답한다.",
-   "same_case_doctrine": []
+   "note": "s47은 원심 판단이고 대법원이 s48에서 \"원심의 이러한 판단은 정당하다\"고 받아들였다. 기준일 asOf는 원고의 전역일자(2015. 3. 31.)다. 그날까지 처분의 효력이 생기지 않았다는 것만 말하고, 2015. 4. 3.에 도달한 뒤의 효력은 부정하지 않는다. 송달 방법(우편·교부·전자)은 판결문이 말하지 않아 공고가 아니라는 것만 옮겼다. 부대장에 대한 하달(2015. 3. 31.)은 원고의 수령으로 옮기지 않았다. 직접 다툰 점은 전역 뒤에도 선발을 취소할 수 있는가이고, 이 증명은 그 전제인 도달 시점만 답한다. 2027-01 점검: 이 처분을 문서로 해야 하는지(명령 하달로 될 수 있는지)는 상고이유 제1점으로 다툰 점인데 전에는 규칙이 말없이 문서 송달만 보았다. 법원의 판단(s15)을 전제 a1로 드러냈다. 증명은 그 판단 아래에서 도달일과 전역일을 견준다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "행정절차법",
+      "article": "제15조 제1항",
+      "quote": "해당 문서가 송달받을 자에게 도달됨으로써 그 효력이 발생한다",
+      "file": "kr/행정절차법/법률.md",
+      "promulgation": "12923"
+     },
+     {
+      "law": "행정절차법",
+      "article": "제24조 제1항",
+      "quote": "다른 법령등에 특별한 규정이 있는 경우를 제외하고는 문서로 하여야 하며",
+      "file": "kr/행정절차법/법률.md",
+      "promulgation": "12923"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

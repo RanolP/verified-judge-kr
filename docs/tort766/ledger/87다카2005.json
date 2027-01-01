@@ -89,17 +89,18 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 불법행위로 인한 손해배상청구권",
-     "prop": "w.basis = .tort"
-    },
-    {
      "name": "f2",
      "src": "s10",
      "quote": "원고의 1986.11.17.자 확장청구부분",
      "prop": "w.claimDate = some 19861117",
      "note": "쟁점은 소 제기(1986.8.6.) 때 청구한 300만 원을 넘는 확장청구 부분이다. 그 부분의 권리행사일은 청구취지 변경신청일 1986.11.17.이다(s7에도 같은 날짜)."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "1986.3.31.치료종결을 하였는데 치료종결 당시 요추부 및 우측고관절의 운동장애와 동통 및 우측하지에 전반적인 근위축과 제1족 및 우측하지에 감각둔마의 증상이 있는 것으로 판명되었던 사실",
+     "prop": "w.laterFoundOn = some 19860331",
+     "note": "이 쟁점의 손해는 이 후유증으로 노동능력을 잃어 생긴 손해다."
     }
    ],
    "assessments": [
@@ -107,19 +108,33 @@
      "name": "a1",
      "src": "s9",
      "quote": "노동능력상실의 원인이 된 후유증을 갖게 되리라는 사정은 이 사건 사고발생 당시는 물론 1984.1.12. 중간치료당시에도 판명하기 어려웠던 것으로 보여진다",
-     "prop": "∀ k, w.knewOn k → 19840112 ≤ k",
-     "note": "법원은 후유증이 1984.1.12.에도 판명되지 않았다고 판단했고, s8의 법리(후유증으로 생긴 손해는 그 사유가 판명되었을 때 비로소 알았다고 본다)에 따라 안 날은 1984.1.12.보다 앞서지 않는다는 명제로 옮겼다. 법원이 '안 날'을 글자로 특정하지는 않았다."
+     "prop": "w.laterUnforeseen",
+     "note": "사고 당시 예견할 수 없었다는 판단만 받는다(s8의 법리를 적용한 것이다). 안 날이 그 뒤라는 것은 규칙 `NotYetKnown.laterDamage`가 끌어낸다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
     "later_damage"
    ],
    "note": "파기환송 판결이다. 대법원은 안 날을 특정하거나 시효 미완성이라고 글자로 말하지는 않았으나, 스스로 사실을 인정해 후유증이 1984.1.12.에도 판명되지 않았다고 판단하고 원심의 시효 완성 판단을 법리오해로 파기했다. 그 판단에서 단기 기간이 지나지 않았다는 것이 나온다. 검토자가 이를 '결론을 내지 않음'으로 본다면 court_undetermined로 바꿔야 한다.",
    "status": "proved",
-   "proof": "exact not_short_of_knew w 19861117 hf.f2 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19861117\nknewOn := fun d => d = 19860331",
-   "same_case_doctrine": []
+   "proof": "exact ⟨19861117, hf.f2, not_done_of_unknown (n := 19860331) (fun e he => .laterDamage _ hf.f3 ha.a1 he) (by decide)⟩",
+   "model": "claimDate := some 19861117\nlaterFoundOn := some 19860331\nlaterUnforeseen := True",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론이 단기소멸시효의 기산일을 사고일로 본 것이 법리오해라는 것뿐이고 장기 기간은 말하지 않는다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

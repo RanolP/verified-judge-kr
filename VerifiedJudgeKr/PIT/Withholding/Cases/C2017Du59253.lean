@@ -71,15 +71,10 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "미국 델라웨어(Delaware)주 법률에 의하여 설립되어" -/
   f2 : w.payeeUsLaw = true
   /-- [s53] 원문: "이 사건 최종투자자들은 모두 미국 거주자인 점" -/
-  f3 : w.shareMembersUsResident = true
+  f3 : w.shareResidence = some .usa
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s53] 원문: "이 사건 최종투자자들은 미국 거주자로서 미국에서 납세의무를 부담한다고 봄이 타당하므로" -/
-  a1 : w.membersComprehensivelyLiable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UsResidentToMembersExtent w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : UsResidentToMembersExtent w := by
+  exact ⟨hf.f1, hf.f2, _, hf.f3, rfl⟩
 
 #assert_no_extra_axioms holding
 
@@ -88,10 +83,10 @@ def model : World :=
   { World.base with
     payeeForm := some .limitedPartnership
     payeeUsLaw := true
-    shareMembersUsResident := true }
+    shareResidence := some .usa }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -25,15 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: vehicle_end_user
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 차량" -/
   f1 : w.subject = .property
+  /-- [s7] 원문: "자동차 36대(이하 ‘이 사건 차량’이라 한다)를 10억 33,052,203원에 수입하여" -/
+  f2 : w.cause = .vehicleImport
   /-- [s7] 원문: "수입하여 시험용 차량으로 사용하면서" -/
-  f2 : w.vehicleUse = some .ownUse
+  f3 : w.vehicleUse = some .ownUse
+  /-- [s7] 원문: "수입하여 시험용 차량으로 사용하면서" -/
+  f4 : w.vehicleDelivered = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ VehicleNotEndUser w := by
-  rintro (h | h) <;> rw [hf.f2] at h <;> cases h
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w := by
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact ⟨hf.f3, hf.f4⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +49,12 @@ theorem holding (w : World) (hf : Findings w) : ¬ VehicleNotEndUser w := by
 def model : World :=
   { World.base with
     subject := .property
-    vehicleUse := some .ownUse }
+    cause := .vehicleImport
+    vehicleUse := some .ownUse
+    vehicleDelivered := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

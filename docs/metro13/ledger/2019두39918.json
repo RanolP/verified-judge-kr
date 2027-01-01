@@ -300,31 +300,35 @@
      "src": "s9",
      "quote": "원고는 2013. 4. 10. 수원시 권선구 (주소 생략) 주차장용지 2,409㎡(이하 ‘이 사건 토지’라 한다)를 취득하고",
      "prop": "w.acqDate = some 20130410"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s37",
-     "quote": "원고가 이 사건 건물에서 영위하는 도·소매업이 구 지방세법 제13조 제4항, 구 지방세법 시행령 제26조 제4항 제2호에서 임대가 불가피하다고 인정되는 업종으로 규정한 유통산업에 해당한다는 점은 분명하다",
-     "prop": "w.exemptIndustry",
-     "note": "유통산업은 구 시행령 제26조 제1항 제6호의 대도시 중과 제외 업종이다(s20)"
     },
     {
-     "name": "a2",
-     "src": "s39",
-     "quote": "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아",
-     "prop": "w.directUse",
-     "note": "임대한 매장을 직접 사용하는 것으로 보는 구 법 제13조 제4항의 간주는 규칙에 없어 법원의 판단을 그대로 전제로 받았다"
+     "name": "f9",
+     "src": "s11",
+     "quote": "원고는 전체 매장면적 1,616.35㎡ 중 212.3㎡(이하 ‘이 사건 건물 부분’이라 한다)를 제외한 나머지 부분에서 ‘(상호 생략)’이라는 상호로 농수산물, 공산품 등의 도·소매업을 영위하고 있다",
+     "prop": "w.industry = some .distribution"
+    },
+    {
+     "name": "f10",
+     "src": "s12",
+     "quote": "이 사건 건물 부분을 의류나 애견용품 등의 판매점, 미용원, 일반음식점 등의 용도로 각각 임대하였다",
+     "prop": "w.useMode = some .storeLease"
     }
    ],
-   "goal": "ExemptUse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "Excepted w",
+   "doctrines_used": [
+    "store_lease"
+   ],
    "status": "proved",
-   "note": "파기환송이지만 법리오해를 이유로 한 것이고 임대한 건물 부분이 중과에서 제외되어야 한다고 판시했다. 규칙의 추징(Recaptured)은 임대 간주(제13조 제4항)와 2년 이상 겸용 추징을 옮기지 않아 Excepted 전체가 아니라 ExemptUse만 증명했다. 수원시 권선구가 대도시 안이라는 문장은 판결문에 없어 propPlace를 옮기지 않았다. 토지에 관한 쟁점이다. 법원은 토지를 따로 말하지 않고, 토지와 건물에 관한 처분 전체가 임대한 건물 부분의 직접 사용 여부에 달려 있다고 보아(s13, s40) 건물 부분에 관한 판단으로 처분 전체를 판단했다. a2는 그 판단을 토지에도 그대로 받은 것이다.",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "lawBefore := some 14475\ndecreeBefore := some 27710\ntax := .acquisition\neventDate := some 20121024\neventPlace := some .seoul\nacqDate := some 20130410\nexemptIndustry := True\ndirectUse := True",
-   "same_case_doctrine": []
+   "note": "파기환송이지만 임대한 건물 부분이 중과에서 제외되어야 한다고 대법원이 스스로 판시했다. 임대한 매장도 직접 사용하는 것으로 본다는 법 제13조 제4항의 간주를 규칙(`DirectUse`, `LeaseDeemed`)으로 옮겨, 추징 사유까지 배제한 `Excepted w`를 증명한다. 수원시 권선구가 대도시 안이라는 문장은 판결문에 없어 propPlace를 옮기지 않았다. 토지에 관한 쟁점이다. 법원은 토지를 따로 말하지 않고 처분 전체가 임대한 건물 부분의 직접 사용 여부에 달려 있다고 보았다(s13, s40).",
+   "proof": "have hnew : NewRegime w := ⟨hf.f3, hf.f4⟩\nrefine Or.inr ⟨hf.f3, Or.inl ⟨⟨by simp [hf.f9, IndustryListed, hnew], by simp [hf.f10, hf.f9, hnew]⟩, Or.inr (Or.inr ⟨hnew, hf.f9, hf.f10⟩), ?_⟩⟩\nrintro ⟨_, _, h, _⟩\nrcases h with h | ⟨d, hd, hlt⟩\n· simp [decreeLacks, hf.f2] at h\n· simp [taxDate, hf.f4, hf.f8] at hd\n  subst hd\n  exact absurd hlt (by decide)",
+   "model": "lawBefore := some 14475\ndecreeBefore := some 27710\ntax := .acquisition\neventDate := some 20121024\neventPlace := some .seoul\nacqDate := some 20130410\nindustry := some .distribution\nuseMode := some .storeLease",
+   "same_case_doctrine": [
+    "store_lease"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2019두39918-2",
@@ -384,31 +388,35 @@
      "src": "s9",
      "quote": "2013. 12. 30. 이 사건 토지에 지상 3층 및 옥탑 면적 합계 4,960.93㎡의 건물(이하 ‘이 사건 건물’이라 한다)을 신축하여 취득하고",
      "prop": "w.acqDate = some 20131230"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s37",
-     "quote": "원고가 이 사건 건물에서 영위하는 도·소매업이 구 지방세법 제13조 제4항, 구 지방세법 시행령 제26조 제4항 제2호에서 임대가 불가피하다고 인정되는 업종으로 규정한 유통산업에 해당한다는 점은 분명하다",
-     "prop": "w.exemptIndustry",
-     "note": "유통산업은 구 시행령 제26조 제1항 제6호의 대도시 중과 제외 업종이다(s20)"
     },
     {
-     "name": "a2",
-     "src": "s39",
-     "quote": "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아",
-     "prop": "w.directUse",
-     "note": "임대한 매장을 직접 사용하는 것으로 보는 구 법 제13조 제4항의 간주는 규칙에 없어 법원의 판단을 그대로 전제로 받았다"
+     "name": "f9",
+     "src": "s11",
+     "quote": "원고는 전체 매장면적 1,616.35㎡ 중 212.3㎡(이하 ‘이 사건 건물 부분’이라 한다)를 제외한 나머지 부분에서 ‘(상호 생략)’이라는 상호로 농수산물, 공산품 등의 도·소매업을 영위하고 있다",
+     "prop": "w.industry = some .distribution"
+    },
+    {
+     "name": "f10",
+     "src": "s12",
+     "quote": "이 사건 건물 부분을 의류나 애견용품 등의 판매점, 미용원, 일반음식점 등의 용도로 각각 임대하였다",
+     "prop": "w.useMode = some .storeLease"
     }
    ],
-   "goal": "ExemptUse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "Excepted w",
+   "doctrines_used": [
+    "store_lease"
+   ],
    "status": "proved",
-   "note": "파기환송이지만 법리오해를 이유로 한 것이고 임대한 건물 부분이 중과에서 제외되어야 한다고 판시했다. 규칙의 추징(Recaptured)은 임대 간주(제13조 제4항)와 2년 이상 겸용 추징을 옮기지 않아 Excepted 전체가 아니라 ExemptUse만 증명했다. 수원시 권선구가 대도시 안이라는 문장은 판결문에 없어 propPlace를 옮기지 않았다. 건물에 관한 쟁점이다.",
-   "proof": "exact ⟨ha.a1, ha.a2⟩",
-   "model": "lawBefore := some 14475\ndecreeBefore := some 27710\ntax := .acquisition\neventDate := some 20121024\neventPlace := some .seoul\nacqDate := some 20131230\nexemptIndustry := True\ndirectUse := True",
-   "same_case_doctrine": []
+   "note": "파기환송이지만 임대한 건물 부분이 중과에서 제외되어야 한다고 대법원이 스스로 판시했다. 임대한 매장도 직접 사용하는 것으로 본다는 법 제13조 제4항의 간주를 규칙(`DirectUse`, `LeaseDeemed`)으로 옮겨, 추징 사유까지 배제한 `Excepted w`를 증명한다. 수원시 권선구가 대도시 안이라는 문장은 판결문에 없어 propPlace를 옮기지 않았다. 건물에 관한 쟁점이다.",
+   "proof": "have hnew : NewRegime w := ⟨hf.f3, hf.f4⟩\nrefine Or.inr ⟨hf.f3, Or.inl ⟨⟨by simp [hf.f9, IndustryListed, hnew], by simp [hf.f10, hf.f9, hnew]⟩, Or.inr (Or.inr ⟨hnew, hf.f9, hf.f10⟩), ?_⟩⟩\nrintro ⟨_, _, h, _⟩\nrcases h with h | ⟨d, hd, hlt⟩\n· simp [decreeLacks, hf.f2] at h\n· simp [taxDate, hf.f4, hf.f8] at hd\n  subst hd\n  exact absurd hlt (by decide)",
+   "model": "lawBefore := some 14475\ndecreeBefore := some 27710\ntax := .acquisition\neventDate := some 20121024\neventPlace := some .seoul\nacqDate := some 20131230\nindustry := some .distribution\nuseMode := some .storeLease",
+   "same_case_doctrine": [
+    "store_lease"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

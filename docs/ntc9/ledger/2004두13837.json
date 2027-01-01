@@ -169,16 +169,23 @@
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.perPerson, .heirsIncome hf.f1 hf.f2 hf.f3, hf.f4⟩",
+   "goal": "(∀ c ∈ w.cureFacts, ∃ b, c = .heirList false b) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.perPerson, .heirsIncome hf.f1 hf.f2 hf.f3, Or.inl hf.f4, ?_⟩\nrintro ⟨c, hc, hx⟩\nobtain ⟨b, rfl⟩ := h c hc\nexact absurd hx.2.1 (by decide)",
    "model": "tax := some .income\nsucceeded := true\ncoHeirs := true\nmissing := [.perPerson]",
    "doctrines_used": [
-    "per_person_heirs"
+    "omission_unlawful",
+    "per_person_income",
+    "share_only"
    ],
    "same_case_doctrine": [
-    "per_person_heirs"
+    "per_person_income",
+    "share_only"
    ],
-   "note": "치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
+   "note": "지분율만 적은 부표(s14)가 붙어 있어도 위법하다는 것까지 증명한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 상속인별 세액이 특정되지 않아 이 사건 납세고지가 위법하다는 것이고, 상속지분율이 적힌 부표를 붙였어도 특정되지 않는다는 것까지 목표가 말한다. 그 밖의 치유 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

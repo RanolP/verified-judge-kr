@@ -228,7 +228,8 @@ structure World where
   -- 결격·면허취소
   /-- 유죄로 인정된 죄 가운데 당시 제8조가 열거한 의료 관련 법령 위반죄가 있다. -/
   medLawCrime : Option Bool
-  /-- 선고된 형. 여러 죄에 하나의 형이 선고되었으면 그 형. -/
+  /-- 선고된 형. 의료 관련 범죄가 다른 죄와 함께 유죄로 인정되었으면 의료 관련 범죄에 선고된 형을 적는다. 여러 죄에 하나의 형이
+  선고되었으면 그 형이다. 의료 관련 범죄에는 벌금만 따로 선고되었으면 `fine`이다. -/
   sentence : Option Sentence
   /-- 그 형이 확정된 날. -/
   sentenceFinal : Option Date
@@ -313,6 +314,14 @@ structure World where
   earlierSanction : Option Sanction := none
   /-- 같은 행위로 뒤에 받은(다투는) 제재. -/
   laterSanction : Option Sanction := none
+  -- 2027-01 강도 점검에서 더한 것
+  /-- 그 다른 의료기관을 자신이 다른 의료인의 이름으로 개설했다(개설 신고를 했다). 이미 있던 남의 의료기관의 경영에 관여한 것만으로는
+  적지 않는다. -/
+  openedSecond : Option Bool := none
+  /-- 처분청이 그 부정한 면허 취득(`examFraud`)을 이유로 스스로 면허를 취소했다. -/
+  revokedForFraud : Option Bool := none
+  /-- [평가] 개정 전 법령의 존속에 대한 그 사람의 신뢰가 개정 법령의 적용에 관한 공익상의 요구보다 더 보호가치가 있다. -/
+  relianceOutweighs : Prop := False
 
 /-- 모델의 바탕. 아무것도 말하지 않은 세계. -/
 def World.base : World where
@@ -433,8 +442,8 @@ def WithinLimit (w : World) : Prop :=
 def PhoneRuleEra (w : World) : Prop := Known w.actDate (· < 20200224)
 
 /-- 진찰하지 않은 사람을 대상 환자로 적었거나, 전화만으로 진찰한 것이 진찰이라고 할 수 없다. 단서가 미치지 않는 갈래다.
-* [법리] 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899)을 대상자로 적었다.
-* [법리] 전화 통화만으로 진찰했고, 그 전에 대면하여 진찰한 적이 없으며, 환자의 상태를 알고 있지도 않았다(2014도9607).
+* [법리 named_patient, fictitious_patient] 다른 사람 이름(2011도14690)이나 허무인 이름(2020도13899)을 대상자로 적었다.
+* [법리 phone_exam] 전화 통화만으로 진찰했고, 그 전에 대면하여 진찰한 적이 없으며, 환자의 상태를 알고 있지도 않았다(2014도9607).
   그 판결은 "대면하고 진찰하여 환자의 특성이나 상태 등에 대해 이미 알고 있다는 사정 등"이 전제되어야 한다고 하고, 두 사실이
   모두 없는 사안을 판단했다. 하나만 없는 경우는 판단하지 않아 세우지 않는다. 전화라는 사정만으로는 진찰하지 않은
   것이 아니다(2010도1388). 전에 본 적이 있다는 것은 필요조건일 뿐이어서, 그것으로 "진찰했다"를 끌어내지 않는다. -/
@@ -466,14 +475,16 @@ def Breach17 (w : World) : Prop :=
 
 2012. 8. 2. 시행 법률 제11252호가 "개설"에 "운영"을 더했다. 그 전에는 하나의 의료기관만 개설할 수 있다는 규정이었다. -/
 
-/-- [법리] 중복 개설: 자기 이름으로 의료기관을 연 의료인이 다른 사람 이름으로 연 의료기관에서 직접 의료행위를 하거나
-자기 주관 아래 무자격자에게 의료행위를 하게 했다(2003도256, 2018도3672. 약국은 98도2119). 경영 관여만으로는 아니다.
+/-- [법리 dup_open] 중복 개설: 자기 이름으로 의료기관을 연 의료인이 자신이 다른 의료인 이름으로 개설한 의료기관에서 직접 의료행위를 하거나
+자기 주관 아래 무자격자에게 의료행위를 하게 했다(2003도256, 2006도4652, 2018도3672. 약국은 98도2119). 경영 관여만으로는 아니고,
+자신이 개설하지 않은 남의 의료기관에서 진료한 것도 아니다(`openedSecond`).
+[법리 dup_same_place] 개설 신고가 따로 되어 있으면 같은 장소에서 사실상 하나의 의원처럼 운영되었어도 같다(2006도4652). 그래서 장소는 묻지 않는다.
 다른 의료기관이 의료인 이름으로 열린 경우에만 선다(`secondCorp = some false`). 2003도256은 다른 의사 이름의 의원이었다.
 2020도949는 중복 개설을 "다른 의료인 등의 명의"로 연 의료기관의 일로 풀이하면서, 의료법인 이름의 의료기관이 끼면 그 법인을
 탈법 수단으로 악용한 사정이 더 있어야 제33조 제8항 위반이라고 했다. 의료법인 이름의 의료기관에서 직접 의료행위를 한 경우를
 판단한 판결을 보지 못해, `corpAbused`가 있어도 중복 개설로는 세우지 않는다(중복 운영은 `DupOperate`). -/
 def DupOpen (w : World) : Prop :=
-  w.ownClinic = some true ∧ w.secondClinic = some true ∧ w.secondCorp = some false ∧
+  w.ownClinic = some true ∧ w.openedSecond = some true ∧ w.secondCorp = some false ∧
     (w.practicedSecond = some true ∨ w.laySecond = some true)
 
 /-- [법리] 중복 운영: 둘 이상의 의료기관의 운영을 실질적으로 지배·관리했다(2016도11407, 2018도3672). 2012. 8. 2.부터.
@@ -513,7 +524,7 @@ def FalseDoc (w : World) : Prop :=
 def Delegated (w : World) : Prop :=
   w.ordered = some true ∧ (w.helper = some .layperson ∨ w.helper = some .technician) ∧ w.medicalAct
 
-/-- [법리] 진료기록부 기재 의무 위반: 진료기록부에 적혀 있지 않은 병명을 넣어 진단서를 내주었다(92누2141, 구 제21조 제1항).
+/-- [법리 chart_duty] 진료기록부 기재 의무 위반: 진료기록부에 적혀 있지 않은 병명을 넣어 진단서를 내주었다(92누2141, 구 제21조 제1항).
 새 병명을 알았으면 진단서를 내주기 전에 진료기록부에 적어야 한다는 것이 그 판결의 법리다. 진단서를 내준 경우에만 선다.
 그 밖의 기재 누락은 사실에서 끌어내지 않는다(`otherBreach`). -/
 def ChartDutyBreach (w : World) : Prop := w.docKind = some .certificate ∧ w.certUncharted = some true
@@ -557,14 +568,15 @@ def SuspGroundMet (w : World) : Prop := OwnAct w ∧ ∃ g, w.ground = some g �
 2000. 1. 12.은 공포일이다. 개정법 부칙을 보지 못했고, 2001두274가 2000. 2. 2. 처분에 개정법을 적용한 데서 그날 이후로
 정했다. 파산 결격이 없어진 날(현행 제8조에는 없다)도 확인하지 못해, 2007. 4. 11.부터의 처분에는 세우지 않는다. -/
 
-/-- 금고 이상의 형을 선고받았다. [법리] 집행유예도 들어간다(97누18042). 선고유예는 형의 선고가 아니다. -/
+/-- 금고 이상의 형을 선고받았다. [법리 suspended_sentence] 집행유예도 들어간다(97누18042, 2021두62171). 선고유예는 형의 선고가 아니다. -/
 def ImprisonmentGiven (w : World) : Prop := w.sentence = some .suspended ∨ w.sentence = some .served
 
 /-- 처분일 `d` 전에 형이 확정되었다. -/
 def FinalBy (w : World) (d : Date) : Prop := Known w.sentenceFinal (· ≤ d)
 
-/-- 형의 선고에 의한 결격사유가 생겼다(처분일 `d`의 법). [법리] 비의료범죄와 경합범·상상적 경합으로 하나의 형을 받아도
-같다(2007두10051, 2020두32364). 2000. 1. 12. 전에는 일반범죄이면 형의 집행이 끝나지 않은 동안에만 취소할 수 있었고,
+/-- 형의 선고에 의한 결격사유가 생겼다(처분일 `d`의 법). [법리 real_concurrence, ideal_concurrence] 비의료범죄와 경합범·상상적 경합으로
+하나의 형을 받아도 같다(2007두10051, 2020두32364). 2007두10051은 의료 관련 범죄의 처단형이 금고 이상임을 객관적으로 알 수 있을 것을 든다.
+하나의 징역형이 선고되었으면 그렇다(`sentence`의 설명). 2000. 1. 12. 전에는 일반범죄이면 형의 집행이 끝나지 않은 동안에만 취소할 수 있었고,
 의료 관련 범죄이면 끝났는지를 묻지 않았다(97누18042가 인용한 구 제52조 제1항 제1호·제2호). 그래서 `medLawCrime`은 유죄로 인정된 죄 가운데 하나라도 있으면 된다. -/
 def DisqByCrime (w : World) (d : Date) : Prop :=
   FinalBy w d ∧
@@ -573,25 +585,35 @@ def DisqByCrime (w : World) (d : Date) : Prop :=
    (20231120 ≤ d ∧ Known w.crimeDate (20231120 ≤ ·) ∧ w.medNegligence = some false ∧
      (ImprisonmentGiven w ∨ w.sentence = some .deferred)))
 
-/-- 파산선고를 받고 복권되지 않았다. [법리] 복권될 때까지의 상태를 말하고, 면책결정이 없는 것으로 확정될 필요는
-없다(2001두274). -/
+/-- 파산선고를 받고 복권되지 않았다(구 제8조 제1항 제4호의 문언 그대로다). 조문은 면책결정이 없는 것으로 확정될 것을 말하지 않고,
+2001두274도 그런 요건을 더하지 않았다. -/
 def DisqByBankruptcy (w : World) (d : Date) : Prop :=
   d < 20070411 ∧ Known w.bankruptOn (· ≤ d) ∧ w.restored = some false
 
 /-- 제65조 제1항 제1호 "제8조 각 호의 어느 하나에 해당하게 된 경우".
-[법리] 결격사유가 생긴 사실이 있으면 되고 처분 때까지 이어질 필요가 없다(2021두62171). 그래서 `disqEnded`를 묻지 않는다. -/
+[법리 occurred_once] 결격사유가 생긴 사실이 있으면 되고 처분 때까지 이어질 필요가 없다(2021두62171. 같은 문구의 다른 법률은 2016두46175,
+2021두62287). 그래서 `disqEnded`를 묻지 않는다. -/
 def Disqualified (w : World) (d : Date) : Prop := DisqByCrime w d ∨ DisqByBankruptcy w d
 
-/-- 취소하여야 하는 사유(제65조 제1항 단서). 제1호는 2000. 1. 12.부터, 제8호(부정한 면허 취득)는 2023. 5. 19.부터이고
-그 전에 부정하게 취득한 경우에도 적용된다(법률 제19421호 부칙 제3조 제2항). -/
+/-- [법리 law_at_disposition] 2000. 1. 12. 개정으로 불리해진 법(필요적 취소)을 적용한다. 경과규정이 달리 정하지 않았으면 처분 때의 법이고,
+사유가 그 전에 생겼어도 아직 끝나지 않았으면 같다. 다만 옛 법의 존속에 대한 신뢰가 공익보다 더 보호가치 있으면 적용이 제한될 수
+있다(97누13818, 2001두274 s9). 그래서 사유가 개정 전에 생긴 때(`since`)에는 그런 신뢰가 아니라는 판단을 요구한다.
+법률 제6157호 부칙은 구 제52조의 개정을 공포한 날부터 시행하고(제1조 단서) 전에 생긴 결격사유에 관한 경과규정을 두지 않았다. -/
+def NewLawApplies (w : World) (since : Option Date) : Prop :=
+  Known since (20000112 ≤ ·) ∨ ¬ w.relianceOutweighs
+
+/-- 취소하여야 하는 사유(제65조 제1항 단서, 2007. 4. 11. 전 제52조 제1항 단서). 제1호(`Disqualified`)는 2000. 1. 12.부터, 제8호(부정한
+면허 취득)는 2023. 5. 19.부터이고 그 전에 부정하게 취득한 경우에도 적용된다(법률 제19421호 부칙 제3조 제2항). -/
 def MustRevoke (w : World) : Prop :=
   ∃ d, w.dispDate = some d ∧
-    ((20000112 ≤ d ∧ Disqualified w d) ∨ (20230519 ≤ d ∧ w.examFraud = some true))
+    ((20000112 ≤ d ∧ ((DisqByCrime w d ∧ NewLawApplies w w.sentenceFinal) ∨
+        (DisqByBankruptcy w d ∧ NewLawApplies w w.bankruptOn))) ∨
+      (20230519 ≤ d ∧ w.examFraud = some true))
 
 /-- 취소할 수 있는 사유(제65조 제1항 본문)와 부정한 면허 취득의 하자.
 * 자격정지 기간 중 의료행위, 3회 이상 자격정지, 면허 대여.
 * 태아 성감별(구 제52조 제1항 제5호): 2009. 12. 31. 법률 제9906호로 자격정지 사유로 옮겨졌다.
-* [법리] 응시자격을 부정하게 인정받아 얻은 면허는 하자 있는 처분이어서 취소할 수 있다(75누123). -/
+* [법리 fraudulent_license] 응시자격을 부정하게 인정받아 얻은 면허는 하자 있는 처분이어서 취소할 수 있다(75누123, 84누200). -/
 def MayRevoke (w : World) : Prop :=
   (∃ d, w.dispDate = some d ∧
     ((d < 20000112 ∧ Disqualified w d) ∨ (d < 20091231 ∧ (w.fetalSex = some true ∨ w.fetalTold = some true)))) ∨
@@ -602,10 +624,15 @@ def MayRevoke (w : World) : Prop :=
 "취소 사유가 없다"가 아니다. 그래서 판례의 목표로 쓰지 않는다. -/
 def RevokeGround (w : World) : Prop := MustRevoke w ∨ MayRevoke w
 
+/-- 부정하게 얻은 면허를 처분청이 그것을 이유로 취소했고, 그 취소는 적법하다. [법리 fraudulent_license] 상대방의 부정한 방법 때문에 자격이
+있는 것으로 잘못 알고 한 면허처분은 하자 있는 처분이어서 스스로 취소할 수 있고, 그 사람은 신뢰이익을 내세울 수 없어 이를 고려하지
+않아도 재량권 남용이 아니다(75누123, 84누200, 84누327). 절차의 하자는 말하지 않는다. -/
+def FraudRevocation (w : World) : Prop := w.examFraud = some true ∧ w.revokedForFraud = some true
+
 /-! ## 의료기관에 대한 제재 -/
 
 /-- 제64조 제1항 제8호와 단서: 개설 허가를 취소하거나 폐쇄를 명하여야 한다.
-개설자가 거짓 진료비 청구로 금고 이상의 형을 받아 확정되었다. [법리] 개설자가 법인이면 대표자의 형으로 보고, 거짓 청구가
+개설자가 거짓 진료비 청구로 금고 이상의 형을 받아 확정되었다. [법리 corp_rep] 개설자가 법인이면 대표자의 형으로 보고, 거짓 청구가
 이루어진 해당 의료기관에만 한다(2019두57831). 다른 의료기관에서 한 청구이거나 어디서 했는지 모르면 서지 않는다.
 
 이 호와 단서는 2002. 3. 30. 법률 제6686호가 구 제51조 제1항에 넣었고 공포한 날 시행했다(부칙 제1조 단서). 시행 전의 행위에
@@ -615,11 +642,11 @@ def MustClose (w : World) : Prop :=
     ImprisonmentGiven w ∧ ∃ d, w.dispDate = some d ∧ FinalBy w d
 
 /-- 처분청에 재량이 없다: 법이 "하여야 한다"고 한 처분이다(제65조 제1항 단서, 제64조 제1항 단서).
-[법리] 그러면 재량권 일탈·남용은 문제되지 않는다(2001두274, 2019두57831). -/
+[법리 no_discretion] 그런 기속행위에는 재량권 일탈·남용의 문제가 생길 여지가 없다(98두7602, 93누98, 2001두274, 2019두57831). -/
 def NoDiscretion (w : World) : Prop := MustRevoke w ∨ MustClose w
 
 /-- 제66조 제3항: 개설자가 제7호로 자격정지를 받은 기간에는 의료기관이 의료업을 할 수 없다.
-[법리] 공동개설자 한 사람이 받아도 같다(2021두58202. 거짓 청구를 한 옛 의료기관을 닫고 새로 연 의료기관이었다). 그날 그 사람이 개설자여야 한다. -/
+[법리 co_opener] 공동개설자 한 사람이 받아도 같다(2021두58202. 거짓 청구를 한 옛 의료기관을 닫고 새로 연 의료기관이었다). 그날 그 사람이 개설자여야 한다. -/
 def ClinicBarred (w : World) : Prop :=
   ∃ a b c, w.openerSuspFrom = some a ∧ w.openerSuspTo = some b ∧ w.clinicDate = some c ∧ a ≤ c ∧ c ≤ b ∧
     w.stillOpener = some true
@@ -634,7 +661,7 @@ def RecordListed : RecordKind → Prop
   | _ => True
 
 /-- 진료기록 보존의무(제22조 제2항, 시행규칙 제15조 제1항) 위반: 각 호의 기록을 보존기간 안에 보존하지 않았다.
-[법리] 각 호는 한정적 열거다(2009구합28766 s101-s107). 그래서 이름이 없는 초음파 사진은 보존 대상이 아니다.
+[법리 retention_exhaustive] 각 호는 한정적 열거다(2009구합28766 s101-s107). 그래서 이름이 없는 초음파 사진은 보존 대상이 아니다.
 목록의 문언은 2008. 4. 11. 전부개정된 시행규칙에서 확인했다. 2016. 10. 6. 개정이 제6호를 "방사선 사진(영상물을 포함한다)"으로
 고쳤으므로, 그 사이의 처분이 아니면 초음파 사진은 정하지 않고 평가(`otherBreach`)에 맡긴다. -/
 def RetentionBreach (w : World) : Prop :=
@@ -666,8 +693,9 @@ def IsCertificate (w : World) : Prop :=
 def CertHandedBreach (w : World) : Prop :=
   IsCertificate w ∧ NotExamined w ∧ ∃ r, w.handedTo = some r
 
-/-- 같은 행위로 거듭 처벌받았다(헌법 제13조 제1항의 이중처벌). [법리] 여기의 "처벌"은 범죄에 대한 국가의 형벌권 실행이고, 국가가 하는
-제재나 불이익처분이 모두 드는 것은 아니다(2013두23935, 2006두4554). 의료인 면허에 대한 처분은 형벌과 보호법익·목적이 다른
+/-- 같은 행위로 거듭 처벌받았다(헌법 제13조 제1항의 이중처벌). [법리 penal_only] 여기의 "처벌"은 범죄에 대한 국가의 형벌권 실행이고, 국가가 하는
+제재나 불이익처분이 모두 드는 것은 아니다(2013두23935, 2006두4554). 행정처분과 형벌은 권력적 기초·대상·목적이 달라 함께 할 수
+있다(2015두59808, 85누1002). 의료인 면허에 대한 처분은 형벌과 보호법익·목적이 다른
 행정처분이다(2007두10051 s16). -/
 def DoublePunished (w : World) : Prop :=
   w.earlierSanction = some .criminal ∧ w.laterSanction = some .criminal
@@ -701,11 +729,12 @@ theorem not_dup_before2012 (w : World) {c : Date} (hc : w.clinicDate = some c) (
   · simp [ho] at h1
   · rw [hc] at hc'; cases hc'; exact absurd h1 (Nat.not_le.mpr h)
 
-/-- 의료 관련 법령 위반죄로 금고 이상의 형이 확정된 뒤의 취소(2000. 1. 12.부터)는 기속행위다. -/
-theorem mustRevoke_of_crime (w : World) {d f : Date} (hd : w.dispDate = some d) (hr : 20000112 ≤ d)
+/-- 2000. 1. 12.부터 의료 관련 법령 위반죄로 금고 이상의 형이 확정된 뒤의 취소는 기속행위다. -/
+theorem mustRevoke_of_crime (w : World) {d f : Date} (hd : w.dispDate = some d) (hr : 20000112 ≤ f)
     (hf : w.sentenceFinal = some f) (hle : f ≤ d) (hm : w.medLawCrime = some true) (hi : ImprisonmentGiven w) :
     MustRevoke w :=
-  ⟨d, hd, Or.inl ⟨hr, Or.inl ⟨⟨f, hf, hle⟩, Or.inr (Or.inl ⟨hr, hm, hi⟩)⟩⟩⟩
+  have hd' : 20000112 ≤ d := Nat.le_trans hr hle
+  ⟨d, hd, Or.inl ⟨hd', Or.inl ⟨⟨⟨f, hf, hle⟩, Or.inr (Or.inl ⟨hd', hm, hi⟩)⟩, Or.inl ⟨f, hf, hr⟩⟩⟩⟩
 
 /-- 시효가 지났으면서 시효 안일 수는 없다. -/
 theorem not_both_limits (w : World) (h : TimeBarred w) : ¬ WithinLimit w := by

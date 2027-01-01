@@ -370,27 +370,37 @@
      "src": "s18",
      "quote": "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된 ‘차용증’이라는 제목의 문서",
      "prop": "w.principalStated = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s21",
-     "quote": "위 차용금 등 합계 2,450만 원의 소외 회사 채무를 보증하는 의사로 위 차용증에 서명하였다고 봄이 상당하다",
-     "prop": "w.fixedDebt"
+     "name": "f2",
+     "src": "s18",
+     "quote": "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된",
+     "prop": "w.debtAmount = some 24500000"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "합계 2,450만 원을 2010. 4. 10.까지 변제하겠다는 내용이 기재된",
+     "prop": "w.debtDue = some 20100410"
     }
    ],
-   "goal": "Article4Met w",
+   "assessments": [],
+   "goal": "w.specialShown ≠ some true → Article4Met w",
    "doctrines_used": [
-    "principal_is_cap"
+    "principal_is_cap",
+    "specific_debt_fixed"
    ],
    "status": "proved",
-   "proof": "exact Or.inr ⟨ha.a1, hf.f1⟩",
-   "model": "principalStated := true\nfixedDebt := True",
-   "note": "이 판결이 세운 법리(확정된 주채무의 일반 보증이면 원본 금액의 기재로 제4조 요건을 갖춘다)로 증명했다. a1은 액수와 변제기가 정해진 채무의 보증이라는 원심 판단을 대법원이 수긍한 것이고, 이 점은 다투어지지 않았다. a1만으로 센 목표 ¬ CapVoid w도 나오지만 그것은 제6조(근보증)에 관한 것이고 피고가 내세운 무효 사유는 제4조 위반이므로, 다툼에 맞는 Article4Met w를 목표로 했다.",
+   "proof": "exact fun h => Or.inr ⟨Or.inr ⟨⟨_, hf.f2⟩, _, hf.f3⟩, hf.f1, h⟩",
+   "model": "principalStated := true\ndebtAmount := some 24500000\ndebtDue := some 20100410",
+   "note": "확정된 주채무라는 판단 전제를 차용증에 적힌 액과 변제기에서 끌어냈다. 원본 금액의 기재로 제4조 요건을 갖춘다는 법리는 이 판결에만 있다.",
    "same_case_doctrine": [
     "principal_is_cap"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "제4조에 관한 상고이유는 최고액이 특정되지 않았다는 것뿐이고(s22) s25는 제4조의 법리오해가 없다고 했다. 목표 앞의 가정은 법리(s15)의 유보이고, 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

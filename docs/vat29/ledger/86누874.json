@@ -148,7 +148,10 @@
    "goal": "Included w",
    "note": "법리(s9, s13)는 이 판결이 적용 판단(s14)과 따로 일반론으로 말한 것이다.",
    "proof": "simp only [Included, hf.f2]\nexact Or.inl hf.f1",
-   "model": "item := .keptByCollector\nagreedInPrice := some true"
+   "model": "item := .keptByCollector\nagreedInPrice := some true",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

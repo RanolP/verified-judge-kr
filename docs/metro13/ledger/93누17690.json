@@ -118,23 +118,29 @@
      "quote": "연락사무소를 서울시내에 설치하기 위하여 매입한 이 사건 부동산",
      "prop": "w.propPlace = some .seoul",
      "note": "서울시내에 둘 연락사무소로 쓰려고 매입한 부동산이고 이전촉진권역 내에 있다고 했다"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s8",
-     "quote": "이 사건 부동산은 본점의 사업용 부동산으로 보아야 하고",
-     "prop": "w.hqOfficeUse"
+     "name": "f6",
+     "src": "s7",
+     "quote": "수출업무와 은행업무를 처리하는 연락사무소를 서울시내에 설치하기 위하여 매입한 이 사건 부동산에는 본점의 3개 부서 중 하나인 경리부가 입주하여 경리부 차장의 책임하에 직원 8명이 상주하면서 주로 은행업무, 거래처로부터 물품인수증을 받아오는 업무를 취급하고 있는 사실",
+     "prop": "w.hqUse = some .department"
     }
    ],
+   "assessments": [],
    "goal": "Heavy w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "hq_department"
+   ],
    "status": "proved",
-   "note": "s7은 원심 소개 문장이다. 대법원은 원심의 사실인정(취득일, 소재, 사용 상황)을 그대로 전제로 삼고(s8) '본점의 사업용 부동산'에 관한 법률 판단만 뒤집어 파기환송했다. 본점 사업용 부동산이라는 판단은 대법원의 판단(s8)을 전제로 받았다.",
-   "proof": "simp only [Heavy, hf.f2]\nrefine ⟨hf.f3, ⟨?_, 19920123, ?_, by decide⟩, Or.inl hf.f5, ha.a1, Or.inl (Or.inl ?_)⟩\n· simp [lawHas, hf.f1]\n· simp [taxDate, hf.f3, hf.f4]\n· simp [lawLacks, hf.f1]",
-   "model": "lawBefore := some 4611\nbasis := .headOffice\ntax := .acquisition\nacqDate := some 19920123\npropPlace := some .seoul\nhqOfficeUse := True",
-   "same_case_doctrine": []
+   "note": "s7은 원심 소개 문장이다. 대법원은 원심의 사실인정(취득일, 소재, 사용 상황)을 그대로 전제로 삼고(s8) 법률 판단만 뒤집어 파기환송했다. 본점 부서가 들어가 업무 일부를 처리한다는 사실에서 본점의 사업용이라는 것을 이 판결의 법리로 끌어낸다.",
+   "proof": "simp only [Heavy, hf.f2]\nrefine ⟨hf.f3, ⟨?_, 19920123, ?_, by decide⟩, Or.inl hf.f5, by simp [hf.f6], Or.inl (Or.inl ?_)⟩\n· simp [lawHas, hf.f1]\n· simp [taxDate, hf.f3, hf.f4]\n· simp [lawLacks, hf.f1]",
+   "model": "lawBefore := some 4611\nbasis := .headOffice\ntax := .acquisition\nacqDate := some 19920123\npropPlace := some .seoul\nhqUse := some .department",
+   "same_case_doctrine": [
+    "hq_department"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

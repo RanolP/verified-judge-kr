@@ -133,7 +133,8 @@
      "name": "f1",
      "src": "s13",
      "quote": "캐링차지로 지급하였다",
-     "prop": "w.asserted = .assetDamages"
+     "prop": "w.asserted = .assetDamages ∨ w.asserted = .businessBenefit",
+     "note": "다투어진 호는 구 시행령 제122조 제5항 제1호와 제7호다(s10-s12). 어느 쪽으로 과세했는지는 판결이 적지 않아 둘 다로 둔다."
     },
     {
      "name": "f2",
@@ -167,9 +168,12 @@
    "same_case_doctrine": [
     "carrying_charge"
    ],
-   "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nintro h\nsimp only [Source, hf.f1] at h\nexact h.2 ⟨hf.f4, hf.f2, hf.f3⟩",
-   "note": "규칙은 이 판결이 일반론으로 적은 법리(s9-s12)다. 손해배상청구권이 국내 자산이라는 상고이유는 s16이 따로 배척했고 전제로 받지 않았다."
+   "goal": "¬ Taxable w",
+   "proof": "apply not_taxable_of_source\nintro h\nhave hc : CarryingChargeAbroad w := ⟨hf.f4, hf.f2, hf.f3⟩\nrcases hf.f1 with h1 | h1 <;> simp only [Source, h1] at h\n· exact h.2 hc\n· exact h.2 hc",
+   "note": "규칙은 이 판결이 일반론으로 적은 법리(s9-s12)다. 손해배상청구권이 국내 자산이라는 상고이유는 s16이 따로 배척했고 전제로 받지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

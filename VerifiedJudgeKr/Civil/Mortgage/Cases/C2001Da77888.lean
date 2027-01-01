@@ -61,23 +61,20 @@ namespace I2
 법원의 결론: 근저당권이 소멸하지 않는다
 [s12] 원문: "원심이 피담보채권의 양도로 인하여 이 사건 근저당권이 소멸한다고 볼 수 없다고 판단한 것은 수긍할 수 있으나"
 
-이 판결이 스스로 세운 법리로 증명함: assignor
+이 판결이 스스로 세운 법리로 증명함: accessoriness, assign_lag
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권 전액을 양도하였고" -/
   f1 : w.claimAssigned = some true
   /-- [s9] 원문: "근저당권이전등기는 하지 아니한 사실" -/
   f2 : w.transferRegistered = some false
+  /-- [s12] 원문: "원고와 원고보조참가인 사이에 이 사건 근저당권의 양도를 배제하는 특약이 있었다고 인정할 증거가 없는" -/
+  f3 : w.detachProved = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "피담보채권과 저당권을 함께 양도하기로 하였다고 봄이 상당한데" -/
-  a1 : w.mortgageAssigned = some true
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MortgageSurvives w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : MortgageSurvives w := by
+  exact ⟨hf.f1, Or.inr hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +83,10 @@ def model : World :=
   { World.base with
     claimAssigned := some true
     transferRegistered := some false
-    mortgageAssigned := some true }
+    detachProved := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -106,15 +103,17 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: assignor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권 전액을 양도하였고" -/
   f1 : w.claimAssigned = some true
   /-- [s9] 원문: "근저당권이전등기는 하지 아니한 사실" -/
   f2 : w.transferRegistered = some false
+  /-- [s13] 원문: "참가인이 이 사건 저당권을 이전받지 못할 아무런 장애도 없는데도" -/
+  f3 : w.transferObstacle = some false
 
 theorem holding (w : World) (hf : Findings w) : AssignorLostShare w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -122,10 +121,11 @@ theorem holding (w : World) (hf : Findings w) : AssignorLostShare w := by
 def model : World :=
   { World.base with
     claimAssigned := some true
-    transferRegistered := some false }
+    transferRegistered := some false
+    transferObstacle := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

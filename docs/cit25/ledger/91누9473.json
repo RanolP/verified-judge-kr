@@ -93,12 +93,17 @@
     "quote": "원심판결의 위와 같은 사실인정과 판단은 모두 정당한 것으로 수긍이 가고"
    },
    "doctrines_used": [
-    "gratuitous_ent"
+    "performance_pay"
    ],
    "goal": "NotEntertainment w",
    "proof": "exact .performancePay hf.f1\n",
    "model": "paidByAgreedPerformance := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "performance_pay"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

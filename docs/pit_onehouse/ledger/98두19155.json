@@ -106,27 +106,35 @@
      "name": "f4",
      "src": "s7",
      "quote": "원고가 1972.경에 건축하여 미등기상태로 소유하여 오던 이 사건 건물(주택)",
-     "prop": "∃ a d, 19720101 ≤ a ∧ a ≤ 19721231 ∧ w.others = [{ how := .built, acquired := some a, disposed := d }]",
-     "note": "원심 인정 가운데 대법원이 그대로 전제한 부분(원고가 1972.경 건축해 소유해 온 주택)만 옮겼다. '1972.경'은 1972년 안의 어느 날로, 처분 여부(disposed)는 열어 두었다. 1984. 12. 5. 증여로 아들 소유가 되었다는 원심 인정은 대법원이 배척했으므로 쓰지 않았다."
-    }
-   ],
-   "assessments": [
+     "prop": "∃ a g r, 19720101 ≤ a ∧ a ≤ 19721231 ∧ w.others = [{ how := .built, acquired := some a, givenAway := g, giftReg := r }]",
+     "note": "원심 인정 가운데 대법원이 그대로 전제한 부분만 옮겼다. '1972.경'은 1972년 안의 어느 날로 적었다. 증여는 f5에 적었다. 1984. 12. 5. 증여로 아들 소유가 되었다는 원심 인정은 대법원이 배척했으므로 쓰지 않았다."
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s8",
-     "quote": "그에 따른 등기를 경료하지 아니한 이상 소외인이 이를 취득하였다고 볼 수 없고, 따라서 이 사건 건물(주택)은 이 사건 ○○동 주택의 양도 당시 여전히 원고의 소유였다고 볼 수밖에 없다",
-     "prop": "∀ o, o ∈ w.others → ∀ t, w.transfer = some t → o.heldAt t",
-     "note": "증여에 의한 양도시기가 쟁점이었고 법원이 구 시행령 제53조 제1항 제5호를 적용해 다른 주택이 양도 당시 여전히 원고 소유였다고 판단했다. 양도시기를 정하는 규칙이 Rules.lean에 없어 판단 전제로 받는다. 구절이 말하는 것은 \"양도 당시 보유\"이므로 처분일이 없다(disposed = none)가 아니라 양도일 현재 보유(heldAt)로 옮겼다(검토자 수정)."
+     "quote": "이를 소외인에게 증여하기로 하였다고 하더라도 그에 따른 등기를 경료하지 아니한 이상",
+     "prop": "∀ o, o ∈ w.others → o.givenAway = true ∧ o.giftReg = none",
+     "note": "증여하기로 했으나 등기하지 않았다. 그래도 원고가 소유한다는 답은 규칙(Holding.dated, gift_at_registration)이 한다."
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "¬ OneHouse w.othersDated",
+   "doctrines_used": [
+    "transfer_timing",
+    "gift_at_registration"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨a, d, h1, h2, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .built, acquired := some a, disposed := d }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, by simp [IsHouse], ha.a1 _ (by simp [ho])⟩, ?_⟩\n  intro o' ho' _\n  simpa [ho] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
-   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19931105\nothers := [{ how := .built, acquired := some 19720101 }]",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· simp [model, World.base]\n· exact ⟨19720101, none, by decide, by decide, rfl⟩\n· simp [model, World.base, Holding.heldAt]",
-   "note": "파기환송 판결이다. 대법원은 다른 주택이 양도 당시 여전히 원고 소유였다고 판단해 '유일한 주택'이라는 원심 판단을 파기했을 뿐, 과세라는 최종 결론을 문장으로 적지는 않았다. 양도일 현재 2주택이고 특례 사유가 인정되지 않아 규칙으로 ¬ OneHouse w가 나온다. 모델의 19720101은 '1972.경'을 만족하는 한 예다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨a, g, r, h1, h2, ho⟩ := hf.f4\nobtain ⟨hg, hr⟩ := hf.f5 _ (by rw [ho]; exact List.mem_singleton.mpr rfl)\nsimp only at hg hr\nsubst hg\nsubst hr\nhave e : w.othersDated = { w with others := [{ how := .built, acquired := some a, givenAway := true }] } := by\n  simp [World.othersDated, ho]\nhave hT := not_temp_of_not_moved (w := { w with others := [{ how := .built, acquired := some a, givenAway := true }] })\n  (o := { how := .built, acquired := some a, givenAway := true }) (a := a) rfl hf.f3 (by decide) (by decide) (by simp)\nrw [e]\napply not_oneHouse_of_not_single\nrefine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_\n· intro t ht\n  rw [show _ = _ from hf.f3] at ht\n  cases ht\n  exact ⟨Nat.le_trans h2 (by decide), trivial⟩\n· rintro (h | h | ⟨_, h | h⟩)\n  · exact hT h\n  · simp [SpecialOk] at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19931105\nothers := [{ how := .built, acquired := some 19720101, givenAway := true }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨19720101, true, none, ?_, ?_, ?_⟩, ?_⟩ <;> simp [model, World.base]",
+   "note": "파기환송 판결이다. 대법원은 다른 주택이 양도 당시 여전히 원고 소유였다고 판단해 \"유일한 주택\"이라는 원심 판단을 파기했을 뿐, 과세라는 최종 결론을 문장으로 적지는 않았다. 양도일 현재 2주택이고 다른 주택을 1972년에 지어 일시적 2주택도 아니어서 규칙으로 과세가 나온다. 2027-01: 양도 당시 여전히 원고 소유였다는 판단 전제를 증여 등기를 하지 않았다는 사실과 증여의 시기 법리로 끌어냈다. [검토] 등기일을 증여의 시기로 보는 90누66은 증여세 사건이라 일부 근거로만 적었다. 소득세법 시행령의 \"증여를 받는 날\"에 관한 판시는 이 판결뿐이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "gift_at_registration",
+    "transfer_timing"
+   ]
   }
  ]
 }

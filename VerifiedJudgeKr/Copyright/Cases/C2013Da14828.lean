@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s19] 원문: "원고의 복제권 등의 효력이 미치는 것은 아니라고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: uncreative_part
 -/
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (5개) -/
@@ -36,8 +38,8 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "두 부분의 가락은 현저히 유사하고, 리듬도 유사하다" -/
   a5 : w.similarityShownForReliance
 
-theorem holding (w : World) (ha : Assessments w) : NotInfringes w .reproduction := by
-  exact .noWork (.copiedAndCommonplace ha.a2 ha.a5 ha.a4 ha.a3 ha.a1)
+theorem holding (w : World) (ha : Assessments w) : w.relianceRebutted ≠ some true → NotInfringes w .reproduction := by
+  exact fun h => .noWork (.copiedAndCommonplace ha.a2 ha.a5 h ha.a4 ha.a3 ha.a1)
 
 #assert_no_extra_axioms holding
 

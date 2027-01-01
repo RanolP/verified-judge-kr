@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 재산세의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
-  /-- [s12] 원문: "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
+  /-- [s12] 원문: "원시취득하였다고 한 부분이 수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
   f2 : w.holding = some .trustee
   /-- [s9] 원문: "신탁등기는 마쳐지지 않았고" -/
   f3 : w.trustRegistered = some false
@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.titleRegistered = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inl hf.f4)⟩
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -64,22 +64,22 @@ namespace I2
 법원의 결론: 지목된 사람이 납세의무자다(파기환송은 그 방향)
 [s16] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: trust_registered_only, trust_vests_in_trustee
+이 판결이 스스로 세운 법리로 증명함: original_builder, trust_registered_only
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 재산세 등의 과세기준일인 2001. 5. 1." -/
   f1 : w.taxDate = 20010501
-  /-- [s12] 원문: "수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
+  /-- [s12] 원문: "원시취득하였다고 한 부분이 수탁자가 신탁의 목적범위를 넘어서서 고유재산으로 이 사건 건물을 취득하였다고 판단한 것은 아니므로" -/
   f2 : w.holding = some .trustee
   /-- [s15] 원문: "이 사건 과세기준일에는 이 사건 건물은 여전히 미등기 상태였던 것" -/
   f3 : w.trustRegistered = some false
-  /-- [s12] 원문: "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공함으로써 이 사건 건물을 원시취득" -/
+  /-- [s12] 원문: "파산자 회사가 건축주명의변경절차를 거치고 직접 건축비용을 부담하여 이 사건 건물을 완공" -/
   f4 : w.builtByHolder = some true
 
 theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trustee hf.f2 (Or.inl hf.f3) (Or.inr hf.f4)⟩
+  exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.trusteeBuilt hf.f2 (Or.inl hf.f3) hf.f4⟩
 
 #assert_no_extra_axioms holding
 

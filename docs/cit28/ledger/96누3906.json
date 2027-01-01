@@ -228,9 +228,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s20",
-     "quote": "신문로구역 제1재개발사업지구 내에 있는 이 사건 신문로 토지의 소유자",
-     "prop": "w.ground = .unused"
+     "src": "s24",
+     "quote": "이로써 그 토지가 원고의 고유업무에 사용되었다고 할 수는 없다고 판단하였다",
+     "prop": "w.ground = .unused",
+     "note": "처분 사유가 업무에 직접 사용하지 않는 부동산(제3항 제1호)임을 보인다. 그 판단의 당부는 쓰지 않는다."
     },
     {
      "name": "f2",
@@ -249,6 +250,12 @@
      "src": "s21",
      "quote": "1990, 1991 각 사업연도",
      "prop": "w.fiscalYear = some 1991"
+    },
+    {
+     "name": "f5",
+     "src": "s20",
+     "quote": "원고가 취득할 건물의 용도를 원고의 사옥으로 결정하고",
+     "prop": "w.constructionForBusiness = true"
     }
    ],
    "assessments": [],
@@ -258,10 +265,29 @@
    },
    "status": "proved",
    "goal": "¬ RealtyTarget w",
-   "proof": "intro h\nexact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩",
-   "model": "ground := .unused\nconstructionStart := some 19861201\nconstructionContinued := true\nfiscalYear := some 1991",
+   "proof": "intro h\nexact h.2.2.2.2.2.2.2.1 ⟨hf.f1, hf.f5, hf.f3, 19861201, 1991, hf.f2, hf.f4, by decide, by decide⟩",
+   "model": "ground := .unused\nconstructionStart := some 19861201\nconstructionContinued := true\nconstructionForBusiness := true\nfiscalYear := some 1991",
    "note": "1990·1991 사업연도 가운데 뒤의 해를 담았다. 앞의 해도 같은 규칙으로 성립한다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "토지를 취득하여 업무용으로 사용하기 위하여 건설에 착공한 때(착공일이 불분명한 경우에는 착공신고서 제출일을 기준으로 한다)에는 당해토지(제3항 각호의 규정에 의한 일정면적을 초과하는 토지를 제외한다)를 업무에 직접 사용한 것으로 본다",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1818"
+     },
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "토지를 취득하여 업무용으로 사용하기 위하여 건설에 착공한 때",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1844"
+     }
+    ]
+   }
   },
   {
    "id": "96누3906-4",

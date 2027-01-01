@@ -30,8 +30,9 @@ structure Findings (w : World) : Prop where
   /-- [s23] 원문: "범행시 또는 몰수불능시에 가까운 1988.7.30. 현재의 가격을 기준으로 하였음을 알 수 있고" -/
   f1 : w.valuedAt = some .crime ∨ w.valuedAt = some .otherTime
 
-theorem holding (w : World) (hf : Findings w) : ¬ TimeRight w := by
-  rcases hf.f1 with h | h <;> simp [TimeRight, h]
+theorem holding (w : World) (hf : Findings w) : ¬ w.timeSpecial → ¬ TimeRight w := by
+  intro hs
+  rcases hf.f1 with h | h <;> simp [TimeRight, h, hs]
 
 #assert_no_extra_axioms holding
 

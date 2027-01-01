@@ -98,8 +98,8 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써",
-     "prop": "w.sharesAcquired"
+     "quote": "회사정리법에 의하여 정리절차가 이미 개시되어 있었고",
+     "prop": "w.reorgOngoing = some true"
     },
     {
      "name": "f3",
@@ -119,13 +119,16 @@
     "control",
     "reorg_control"
    ],
-   "model": "subject := .shares\nsharesAcquired := True\nreorgDay := some 19890719\nshareDay := some 19890911",
+   "model": "subject := .shares\nreorgOngoing := some true\nreorgDay := some 19890719\nshareDay := some 19890911",
    "same_case_doctrine": [
     "control",
     "reorg_control"
    ],
-   "goal": "ReorgBlocked w",
-   "proof": "exact ⟨hf.f1, 19890719, 19890911, hf.f3, hf.f4, by decide⟩"
+   "goal": "¬ Liable w",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nexact h.2.2.1.2 ⟨hf.f2, 19890719, 19890911, hf.f3, hf.f4, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

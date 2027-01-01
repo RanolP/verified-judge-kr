@@ -21,13 +21,15 @@ namespace I1
 
 법원의 결론: 과세되는 재화의 공급이다
 [s16] 원문: "부가가치세의 부과대상이 되는 재화의 공급임이 명백하다"
+
+이 판결이 스스로 세운 법리로 증명함: business_asset_disposal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "부동산임대업을 경영하여 오다가" -/
   f1 : w.business = some .rental
-  /-- [s16] 원문: "자신의 사업에 제공되던 이 사건 건물" -/
+  /-- [s13] 원문: "그의 소유인 이 사건 건물만으로 부동산임대업을 경영하여 오다가" -/
   f2 : w.usedInBusiness = some true
   /-- [s13] 원문: "이 사건 건물만으로" -/
   f3 : w.object = some .building

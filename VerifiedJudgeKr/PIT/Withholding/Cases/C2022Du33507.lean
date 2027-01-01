@@ -29,17 +29,12 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수하였고" -/
   f1 : w.asset = some .trademark
-  /-- [s10] 원문: "미화 210만 달러에 양수" -/
-  f2 : w.lumpSumPrice = some 2100000
+  /-- [s10] 원문: "미화 210만 달러에 양수하였고, 2018. 9. 10. 미국법인에 위 금원(이하 ‘이 사건 소득’이라 한다)을 지급하면서" -/
+  f2 : w.consideration = some (.fixed 2100000)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s26] 원문: "장래에 일정한 불확정적인 조건의 성취를 전제로 지급을 약정한 ‘조건부 변동대가’에 해당한다고 볼 수 없음" -/
-  a1 : ¬ w.contingentConsideration
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ TransferRoyaltyB w := by
-  intro h
-  exact ha.a1 h.2
+theorem holding (w : World) (hf : Findings w) : ¬ TransferRoyaltyB w := by
+  rintro ⟨_, h⟩
+  rw [hf.f2] at h; cases h
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +42,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer
 def model : World :=
   { World.base with
     asset := some .trademark
-    lumpSumPrice := some 2100000 }
+    consideration := some (.fixed 2100000) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -67,15 +62,17 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: capital_asset
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "미국 법률에 따라 설립된" -/
   f1 : w.payeeUsLaw = true
   /-- [s10] 원문: "상표(이하 ‘이 사건 상표’라 한다)를 미화 210만 달러에 양수하였고" -/
   f2 : w.asset = some .trademark
+  /-- [s10] 원문: "미국 법률에 따라 설립된 △△△[(영문명 생략), 이하 ‘미국법인’이라 한다]" -/
+  f3 : w.payeeForm = some .corporation
 
 theorem holding (w : World) (hf : Findings w) : ExemptCapitalGain w := by
-  exact ⟨hf.f1, Or.inl hf.f2⟩
+  exact ⟨Or.inl ⟨hf.f3, hf.f1⟩, Or.inl hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -83,10 +80,11 @@ theorem holding (w : World) (hf : Findings w) : ExemptCapitalGain w := by
 def model : World :=
   { World.base with
     payeeUsLaw := true
+    payeeForm := some .corporation
     asset := some .trademark }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -32,10 +32,16 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1998. 6. 29. 금융부채 상환을 목적으로 주주인 소외인으로부터 서울 강서구 (주소 생략) 토지 및 그 지상건물(다음부터는 ‘이 사건 부동산’이라 한다)을 증여받으면서" -/
   f2 : w.cause = some .gift ∧ w.acqDate = 19980629
   /-- [s8] 원문: "원고가 지방세감면신청서에 기재한 이 사건 부동산의 가액(장부가액)을 과세표준으로 삼아 이 사건 취득세 및 등록세 등을 부과한 사실" -/
-  f3 : w.basis = some .actual
+  f3 : w.basis = some .actual ∨ w.basis = some .reported
 
-theorem holding (w : World) (hf : Findings w) : ActualBaseBarred w := by
-  exact actualBaseBarred_of_excluded w (by simp [OldRegime, lawOff, hf.f1]) hf.f3 (Or.inl ⟨by simp [lawOn, hf.f1], Or.inl hf.f2.1⟩)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "원고가 지방세감면신청서에 기재한 가액은 취득세 및 등록세의 과세표준이 되는 신고가액이 될 수 없으므로" -/
+  a1 : w.basis ≠ some .reported
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseBarred w := by
+  have hb : w.basis = some .actual := hf.f3.resolve_right ha.a1
+  exact actualBaseBarred_of_excluded w (by simp [OldRegime, lawOff, hf.f1]) hb (Or.inl ⟨by simp [lawOn, hf.f1], Or.inl hf.f2.1⟩)
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +53,8 @@ def model : World :=
     acqDate := 19980629
     basis := some .actual }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

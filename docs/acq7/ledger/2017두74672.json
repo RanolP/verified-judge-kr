@@ -162,9 +162,10 @@
     },
     {
      "name": "f2",
-     "src": "s19",
-     "quote": "상속을 원인으로",
-     "prop": "w.cause = .inheritance"
+     "src": "s16",
+     "quote": "망인의 상속인들로서",
+     "prop": "w.cause = .inheritance",
+     "note": "처분은 망인의 사망으로 상속인들이 취득했다는 것이다(s18)"
     },
     {
      "name": "f3",
@@ -178,15 +179,52 @@
      "src": "s15",
      "quote": "지상 4층 다세대주택(이하 ‘이 사건 부동산’이라고 한다)",
      "prop": "w.farmland = some false"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "지상 4층 다세대주택(이하 ‘이 사건 부동산’이라고 한다)",
+     "prop": "w.asset = some .house"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "subject := .property\ncause := .inheritance\ndate := 20130328\nfarmland := some false",
-   "same_case_doctrine": [],
+   "doctrines_used": [
+    "inherit_unregistered"
+   ],
+   "model": "subject := .property\ncause := .inheritance\ndate := 20130328\nfarmland := some false\nasset := some .house",
+   "same_case_doctrine": [
+    "inherit_unregistered"
+   ],
    "goal": "InheritanceRate w 28 ∧ ¬ BaseRateSpecial w",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, by simp [BaseRateSpecial, hf.f1]⟩",
-   "note": "다툰 세율(등기를 마치지 않은 상속에도 1천분의 28인가, 중과기준세율 특례가 적용되는가)만 증명했다. 1가구 1주택 특례(제15조 제1항 제2호)는 다투어지지 않았고 말하지 않는다."
+   "proof": "exact ⟨⟨hf.f1, hf.f2, by rw [hf.f3]; decide, Or.inl ⟨hf.f4, rfl⟩⟩, by simp [BaseRateSpecial, hf.f1, hf.f5]⟩",
+   "note": "다툰 세율(등기를 마치지 않은 상속에도 1천분의 28인가, 중과기준세율 특례가 적용되는가)만 증명했다. 1가구 1주택 특례(제15조 제1항 제2호)는 다투어지지 않았고 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19가 판단한 것은 등기를 마치지 않은 상속 취득의 세율이 이 사건 조항의 세율이고 중과기준세율이 아니라는 것뿐이다. 다른 특례(1가구 1주택)는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제11조 제1항 제1호",
+      "quote": "1\\. 상속으로 인한 취득\n    가\\. 농지: 1천분의 23\n    나\\. 농지 외의 것: 1천분의 28",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "11690"
+     },
+     {
+      "law": "지방세법",
+      "article": "제15조 제2항",
+      "quote": "그 밖에 레저시설의 취득 등 대통령령으로 정하는 취득",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "11690"
+     },
+     {
+      "law": "지방세법 시행령",
+      "article": "제30조",
+      "quote": "무덤과 이에 접속된 부속시설물의 부지로 사용되는 토지로서 지적공부상 지목이 묘지인 토지의 취득",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "24425"
+     }
+    ]
+   }
   }
  ]
 }

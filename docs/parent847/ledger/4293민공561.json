@@ -234,8 +234,8 @@
    "old_note": "별거 중 포태와 친생부인의 기간",
    "court_conclusion": "allowed",
    "conclusion": {
-    "src": "s16",
-    "quote": "친생자관계 부존재확인의 소라고 보아야 할 것이고"
+    "src": "s17",
+    "quote": "동법 제847조 소정의 제소기간의 제한이 적용되지 아니한다고 할 것이므로"
    },
    "findings": [
     {
@@ -278,18 +278,44 @@
      "quote": "단기 4281년도부터는 박윤이와는 절교하고 내왕조차 하지 아니한 사실",
      "prop": "w.living = some .apartNoContact",
      "note": "단기 4281년(1948년)부터이고 출생은 1951. 2. 21.이라 포태 무렵이 든다. s21도 그 기간에 포태했다고 적는다."
+    },
+    {
+     "name": "f8",
+     "src": "s14",
+     "quote": "피고는 원고의 자로서 추정받을 수 없다는 전제하에서 제소된 것이니",
+     "prop": "w.premiseUnpresumed = some true",
+     "note": "원고가 소를 낸 전제만 옮겼다. 어느 소로 볼지(s15·s16)는 옮기지 않았다."
     }
    ],
    "assessments": [],
-   "goal": "PresumptionOff w",
+   "goal": "DenialRulesOff w",
    "doctrines_used": [
     "presumption_scope"
    ],
-   "note": "법원은 친생추정이 미치지 않아 친생부인의 소가 아니라 친생자관계부존재확인의 소이고 제847조의 기간이 걸리지 않는다고 했다. 어느 소인지는 다툰 점에 대한 법원의 결론이라 전제에서 뺐다.",
+   "note": "법원은 친생추정이 미치지 않아 친생부인의 소가 아니라 친생자관계부존재확인의 소이고(s15·s16) 제847조의 기간이 걸리지 않는다고 했다(s17). 어느 소인지는 다툰 점이라 전제로 받지 않고 규칙으로 끌어낸다. 2027-01 점검에서 목표를 \"추정이 미치지 않는다\"에서 이 결론으로 올렸다.",
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))",
-   "model": "plaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19350629,\nmarriageEnded := some 19520801,\nchildBorn := some 19510221,\nmarriedAtBirth := true,\nliving := some .apartNoContact",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f2, hf.f3, hf.f8, Or.inr (Or.inr (Or.inl (Or.inr (Or.inr hf.f7))))⟩",
+   "model": "plaintiff := some .husband,\ndefendant := some .livingParty,\nmarriedOn := some 19350629,\nmarriageEnded := some 19520801,\nchildBorn := some 19510221,\nmarriedAtBirth := true,\nliving := some .apartNoContact\npremiseUnpresumed := some true",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제846조",
+      "quote": "부는 제844조의 경우에 그 자가 친생자임을 부인하는 소를 제기할 수 있다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     },
+     {
+      "law": "민법",
+      "article": "제847조 제1항",
+      "quote": "부인의 소는 자 또는 친권자인 모를 상대로 하여 그 출생을 안 날로부터 1년내에 제기하여야 한다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471"
+     }
+    ]
+   }
   }
  ]
 }

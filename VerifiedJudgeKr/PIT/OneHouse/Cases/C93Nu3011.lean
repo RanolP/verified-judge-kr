@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: hold5_only_house
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -41,11 +41,14 @@ structure Findings (w : World) : Prop where
   f6 : { owner := .spouse, acquired := some 19860430, disposed := some 19900427 } ∈ w.others
   /-- [s7] 원문: "원고가 1985.4.30. 소외인과 혼인하여 1세대를 구성하였는바" -/
   f7 : w.marriage = some 19850430
+  /-- [s7] 원문: "원고가 이 사건 아파트를 1983.12.12. 취득하였다가 1990.8.30. 양도한" -/
+  f8 : w.subject = .house
 
-theorem holding (w : World) (hf : Findings w) : PeriodOk w := by
-  refine ⟨19900830, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) : Alone w → OneHouse w := by
+  intro h1
+  refine ⟨by simp [SubjectOk, hf.f8], single_of_alone w h1, 19900830, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩
   right; right; left
-  refine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inr (Or.inl ⟨19831212, Or.inl hf.f4, by decide⟩)⟩
+  exact ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inr (Or.inl ⟨19831212, Or.inl hf.f4, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +62,7 @@ def model : World :=
     marriage := some 19850430 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

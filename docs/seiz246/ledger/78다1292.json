@@ -179,13 +179,22 @@
     }
    ],
    "goal": "OverlapVoid w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "overlap_void",
+    "unlimited_whole"
+   ],
    "status": "proved",
    "proof": "have _ := hf.f3\nrefine ⟨hf.f9, by simp [hf.f2], Or.inl ⟨_, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_, Or.inl rfl⟩⟩\nsimp [Rival.live, Rival.arrived, Rival.lapsed]",
    "model": "order := some .transfer\nrivals := [{ kind := .attachment, whole := some true, timing := some .before }]\nseizedWhole := some true",
    "note": "대상은 피고의 전부명령(1976. 10. 23.)이다. 정성순은 집행채권 1,000만 원으로 별단예금 반환채권 185만 원을 압류했고 액수를 한정했다는 말이 없어 whole로 옮겼다. 1976. 9. 25.이 송달일인지는 적혀 있지 않아 date에 넣지 않고 \"먼저 송달받은\"에서 선후만 옮겼다. 부당이득·변제자대위에 관한 판단은 영역 밖이다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "overlap_void"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19가 피고의 전부명령은 무효라고 스스로 판단했고 목표가 그것이다. 변제자의 과실과 대위(s20, s21)는 다른 판단이다."
+   }
   }
  ]
 }

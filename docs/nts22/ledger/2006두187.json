@@ -242,7 +242,8 @@
      "name": "f1",
      "src": "s23",
      "quote": "원고에게 소득금액변동통지서가 적법하게 송달된",
-     "prop": "w.disposedAsIncome = some true"
+     "prop": "w.disposedAsIncome = some true",
+     "note": "소득금액변동통지는 소득처분의 내용을 알리는 통지다(s18). 소득처분이 있었다는 데까지만 옮겼다."
     },
     {
      "name": "f2",
@@ -261,7 +262,11 @@
    "model": "disposedAsIncome := some true\nplaintiffRole := some .recipient",
    "same_case_doctrine": [
     "recipient_period_end"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론(s23)은 부과처분이 정당하다는 것인데 이 목표는 귀속자의 납세의무가 법인에 대한 통지와 상관없이 성립한다는 데까지만 말한다. 귀속 연도와 부과처분일이 이 판결에 없고 원심 판결문도 구하지 못했다."
   }
  ]
 }

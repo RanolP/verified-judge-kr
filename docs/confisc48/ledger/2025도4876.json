@@ -186,7 +186,10 @@
    "proof": "exact not_collectible_of_object w (not_object48_of_asset w hf.f1 hf.f2 (by decide) (by decide))",
    "model": "basis := .code48\nasset := some .account",
    "note": "재산 한 몫은 은행 계좌로 받은 개통수수료·계정 판매수익이다. \"물건이라고 보기 어렵다\"는 판단(s21)은 전제로 받지 않았다. 추징 부분은 파기환송되었으나 형법 제48조의 추징 대상이 아니라는 점은 단정했다(s22).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2025도4876-2",

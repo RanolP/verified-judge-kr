@@ -195,7 +195,7 @@
    "assessments": [],
    "model": "maxAmount := some 36000000\nparty := some .acquirer\ntermSet := some false\nsettleDays := some 45\nsettleAgreed := some true",
    "doctrines_used": [
-    "pay_max",
+    "pay_max_acquirer",
     "fix_settle"
    ],
    "partial": {

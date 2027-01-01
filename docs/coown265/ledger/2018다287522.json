@@ -1909,16 +1909,20 @@
      "prop": "w.exclusive = some true"
     }
    ],
-   "goal": "¬ DeliveryAt 20200521 w",
+   "goal": "w.decidedForClaimant ≠ some true → ¬ DeliveryAt 20200521 w",
    "doctrines_used": [
     "new_minority_no_delivery"
    ],
    "status": "proved",
-   "proof": "show ¬ DeliveryNew w\nexact not_deliveryNew_of_minority w (Or.inl hf.f3) ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩",
+   "proof": "intro hd\nshow ¬ DeliveryNew w\nexact not_deliveryNew_of_minority w (Or.inl hf.f3) ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩ hd",
    "model": "claimantCoOwner := some true\nclaimantShare := some (.frac 1 2)\nparty := some .coOwner\nbackingShare := some .notOverHalf\nexclusive := some true",
    "same_case_doctrine": [
     "new_minority_no_delivery"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s75의 결론은 소수지분권자인 원고가 다른 소수지분권자인 피고에게 인도를 구할 수 없다는 것이고 목표도 같다. 목표 앞의 가정은 법리(s39)의 유보이고, 원고가 점유하기로 한 협의나 과반수 결정은 주장도 판단도 없다(피고가 주장한 것은 피고가 쓰기로 한 합의다, s82)."
+   }
   },
   {
    "id": "2018다287522-2",

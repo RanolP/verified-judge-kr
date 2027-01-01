@@ -857,15 +857,23 @@
     "quote": "법리를 오해함으로써 판결에 영향을 미친 위법이 있다"
    },
    "doctrines_used": [
-    "rescission"
+    "rescission",
+    "cancelYearScope",
+    "presaleNoPractice"
    ],
    "model": "disp := true\nitem := .progress\ncancelled := some 20120101\nyStart := some 20090101\ncancelGround := some .breach\ncancelContract := some .presale",
    "same_case_doctrine": [
+    "cancelYearScope",
+    "presaleNoPractice",
     "rescission"
    ],
-   "goal": "StruckX w",
-   "proof": "obtain ⟨d, hd⟩ := hf.f3\nexact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩)⟩",
-   "note": "해제 법리는 2012두10611의 것이다. 시행령 제69조③이 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분에만 적용된다는 것과 분양계약의 해제에는 해제일 사업연도에서 차감하는 기준이나 관행을 인정하기 어렵다는 것은 앞선 2017두38119(2017. 9. 12.)도 같이 말했다. 관행이 없다는 판단은 전제로 받지 않았다. 2009 사업연도의 개시일은 문제된 사업연도(s19)와 사업연도 기간(a16)에서 옮겼다."
+   "goal": "¬ w.specialReason → StruckX w",
+   "proof": "intro hx\nobtain ⟨d, hd⟩ := hf.f3\nexact Or.inl ⟨hf.f1, Or.inr (.rescinded ⟨⟨d, hd⟩, .inl hf.f5, .inr ⟨_, hf.f4, by decide⟩, _, hf.f6, .inl rfl⟩ hx)⟩",
+   "note": "해제 법리는 2012두10611의 것이다. 시행령 제69조③이 해제일과 관계없이 2012. 1. 1. 이후 개시하는 사업연도 분에만 적용된다는 것과 분양계약의 해제에는 해제일 사업연도에서 차감하는 기준이나 관행을 인정하기 어렵다는 것은 앞선 2017두38119(2017. 9. 12.)도 같이 말했다. 관행이 없다는 판단은 전제로 받지 않았다. 2009 사업연도의 개시일은 문제된 사업연도(s19)와 사업연도 기간(a16)에서 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "예외로 다툰 것은 시행령 제69조③(s21)과 회계관행(s22)뿐이고, 둘 다 규칙이 읽어 s32·s33과 같이 배척한다. 그 밖의 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

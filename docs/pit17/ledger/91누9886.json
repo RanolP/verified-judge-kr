@@ -106,7 +106,11 @@
    "model": "bonusSource := some .revaluationUnspecified\ndate := some 19850330",
    "same_case_doctrine": [
     "actual_outlay"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "파기 사유(s9)는 무상주의 액면가액이 주식 취득에 소요된 금액에 든다고 본 것뿐이고 목표가 그것이다. 세액과 처분의 당부는 환송했다."
+   }
   }
  ]
 }

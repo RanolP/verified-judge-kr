@@ -168,15 +168,43 @@
      "quote": "지상 1층 건물 133.55㎡를 매입하여 같은 날 위 토지에 관하여 원고 명의의 소유권이전등기를 경료하였고, 같은 해 8.경 위 건물에 2층 133.42㎡를 증축하여 같은 해 8. 24. 원고 명의의 소유권보존등기를 경료하였으며, 그 후 1988년에 이르러 위 건물에 3층 96.19㎡를 증축",
      "prop": "w.otherArea = some 15053",
      "note": "계산: 건물 전체 133.55 + 133.42 + 96.19 = 363.16㎡(s9), 주택 212.63㎡(s20), 주택 외 363.16 − 212.63 = 150.53㎡. 법원은 주택 외 면적의 숫자를 적지 않고 '주택 이외의 면적보다 크므로'라고만 했다. 원고 주장(s15)의 '건물 전체 면적의 2분의 1인 181.17㎡'로 역산하면 전체 362.34㎡·주택 외 149.71㎡로 0.82㎡ 차이가 나지만, 주장 문장이어서 쓰지 않았고 어느 쪽이든 대소관계는 같다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "원고가 1977. 5. 2. 성남시 (주소 생략) 대 170.2㎡와 그 지상 1층 건물 133.55㎡를 매입하여 같은 날 위 토지에 관하여 원고 명의의 소유권이전등기를 경료하였고",
+     "prop": "w.acquired = some 19770502",
+     "note": "그 뒤 2층(1977. 8.)과 3층(1988년)을 증축했다."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "위 토지 및 건물을 소외 1, 소외 2에게 양도하여",
+     "prop": "w.subject = .house",
+     "note": "일부를 주택으로 쓰던 건물과 그 대지다."
     }
    ],
    "assessments": [],
-   "goal": "WholeHouse w",
-   "doctrines_used": [],
+   "goal": "Alone w → OneHouse w ∧ WholeHouse w",
+   "doctrines_used": [
+    "hold5_only_house"
+   ],
    "status": "proved",
-   "proof": "exact ⟨21263, 15053, hf.f3, hf.f4, by decide⟩",
-   "model": "decreeBefore := some 14083\ntransfer := some 19890602\ndwellingArea := some 21263\notherArea := some 15053",
-   "note": "법원이 판단한 것은 겸용주택에서 주택 면적이 주택 외 면적보다 커 전부를 주택으로 본다는 점(구 시행령 제15조 제3항 본문)이어서 약한 목표 WholeHouse w를 증명했다. 양도일 현재 다른 주택이 없다는 구절이 없어 OneHouse w(Single)는 증명하지 않았다. 구 소득세법 표기(법률 제4803호)는 법령 문장(s17)에만 있어 옮기지 않았다.",
+   "proof": "intro h1\nrefine ⟨⟨by simp [SubjectOk, hf.f6], single_of_alone w h1, 19890602, Or.inl ⟨hf.f2, Or.inl (by simp [hf.f6])⟩, ?_⟩, 21263, 15053, hf.f3, hf.f4, by decide⟩\nexact Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f1, hf.f2], by simp [Off, hf.f1, hf.f2], Or.inr (Or.inl ⟨19770502, Or.inl hf.f5, by decide⟩)⟩))",
+   "model": "decreeBefore := some 14083\ntransfer := some 19890602\ndwellingArea := some 21263\notherArea := some 15053\nacquired := some 19770502",
+   "note": "다툰 것은 겸용주택에서 주택 면적이 주택 외 면적보다 커 전부를 주택으로 보는지뿐이고(구 시행령 제15조 제3항 본문), 피고는 주택 부분을 이미 비과세로 경정했다(s12). 양도일 현재 다른 주택이 없다는 구절은 없어 목표의 가정(Alone w)으로 두었다. 구 소득세법 표기(법률 제4803호)는 법령 문장(s17)에만 있어 옮기지 않았다. 2027-01: 전부 주택이라는 목표를 비과세 요건 전체까지 올렸다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제15조 제3항",
+      "quote": "그 전부를 주택으로 본다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12509"
+     }
+    ]
+   },
    "same_case_doctrine": []
   }
  ]

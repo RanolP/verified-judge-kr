@@ -124,18 +124,24 @@
      "name": "f3",
      "src": "s9",
      "quote": "과세대상 물건과 과세표준액, 세율, 세액산출근거, 과세근거법령 등을 기재한 서면에 의하여 지방세 과세예고를 한 사실",
-     "prop": "(⟨.preNotice, [.base, .rate, .basis]⟩ : Doc) ∈ w.priorDocs"
+     "prop": ".priorDoc .preNotice [.base, .rate, .basis] ∈ w.cureFacts"
     }
    ],
    "status": "proved",
-   "goal": "PriorCured w .base ∧ PriorCured w .rate",
-   "proof": "exact ⟨⟨_, hf.f3, Or.inl rfl, by simp⟩, ⟨_, hf.f3, Or.inl rfl, by simp⟩⟩",
-   "model": "tax := some .local\nmissing := [.base, .rate]\npriorDocs := [(⟨.preNotice, [.base, .rate, .basis]⟩ : Doc)]",
+   "goal": "(∀ i, Lacks w i → i = .base ∨ i = .rate ∨ i = .basis) → ¬ Unlawful w",
+   "proof": "rintro h ⟨i, _, hl, hn⟩\nexact hn ⟨_, hf.f3, Or.inl rfl, by rcases h i hl with rfl | rfl | rfl <;> simp⟩",
+   "model": "tax := some .local\nmissing := [.base, .rate]\ncureFacts := [.priorDoc .preNotice [.base, .rate, .basis]]",
    "doctrines_used": [
     "prior_doc_cure"
    ],
-   "same_case_doctrine": [],
-   "note": "\"세목 및 세액만이 기재되고\"는 빠진 것이 과세표준·세율뿐이라는 인정이 아니어서, 빠진 것 전부의 치유(옛 AllCured)를 말하지 않고 다툼이 된 두 사항의 치유만 말한다. 치유 법리는 이 판결 s9가 이 사건 적용형으로 말한 것이고, 일반형 문장은 뒤의 판결(94누11156 s20 등)에 있다."
+   "same_case_doctrine": [
+    "prior_doc_cure"
+   ],
+   "note": "1989년 지방세 과세예고의 법령상 교부 근거는 legalize-kr에서 찾지 못했다(rules_notes.md). 대법원은 그 점을 묻지 않고 치유를 인정했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "제1점의 결론(s9)은 과세표준이나 세율이 빠진 고지서의 하자가 과세예고로 보완되어 그 이유로는 위법하지 않다는 것이다. 목표 앞의 가정(빠진 것이 과세표준·세율·산출근거뿐이다)은 다툰 누락의 범위를 드러낸 것이고 다른 누락은 주장도 판단도 없다."
+   }
   }
  ]
 }

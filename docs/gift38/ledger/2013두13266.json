@@ -210,7 +210,8 @@
    "court_conclusion": "unlawful",
    "doctrines_used": [
     "gift_not_reorg",
-    "complete_limit"
+    "complete_limit",
+    "limit_corp_threshold"
    ],
    "conclusion": {
     "src": "s33",
@@ -234,23 +235,34 @@
      "src": "s32",
      "quote": "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부",
      "prop": "w.corpTaxPaid = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s32",
-     "quote": "결손금이 없거나 결손금이 있더라도 그 한도 내에서 원고가 얻은 이익이 시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는",
-     "prop": "w.outsideSpecificCorp"
+     "quote": "2006 사업연도 종료일을 기준으로 결손금이 7,896,809원에 그치는",
+     "prop": "w.lossCap = some 7896809"
+    },
+    {
+     "name": "f5",
+     "src": "s32",
+     "quote": "2006. 2. 28. 호봉건업에 이 사건 부동산을 증여",
+     "prop": "w.giftDate = some 20060228"
     }
    ],
+   "assessments": [],
    "status": "proved",
-   "goal": "¬ Lawful w ∧ ¬ GeneralClauseOk w",
-   "proof": "refine ⟨fun h => ?_, fun h => h.1 ⟨hf.f2, hf.f3, ha.a1⟩⟩\nhave := h.reorgForm hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
-   "model": "basis := some .reorg\nassetGiftToCorp := true\ncorpTaxPaid := true\noutsideSpecificCorp := True",
+   "goal": "¬ Lawful w ∧ (w.suspended ∨ ¬ GeneralClauseOk w)",
+   "proof": "refine ⟨fun h => ?_, ?_⟩\n· have := h.reorgForm hf.f1\n  rw [hf.f2] at this\n  exact Bool.noConfusion this\n· by_cases hs : w.suspended\n  · exact Or.inl hs\n  · exact Or.inr fun h => h.1 ⟨hf.f2, hf.f3, hs, ⟨_, hf.f4, by decide⟩, _, hf.f5, by decide, by decide⟩",
+   "model": "basis := some .reorg\nassetGiftToCorp := true\ncorpTaxPaid := true\nlossCap := some 7896809\ngiftDate := some 20060228",
+   "note": "\"과세대상에 해당하지 않는\"이라는 구절은 받지 않고 결손금 액수에서 끌었다. 이익은 결손금을 한도로 셈하고 1억원 이상이어야 과세되므로 결손금이 1억원에 못 미치면 과세대상이 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s32~s33은 두 규정으로 과세할 수 있는지를 판단했다. 휴업·폐업 법인이라는 것은 주장되지도 판단되지도 않았다"
+   },
    "same_case_doctrine": [
     "complete_limit",
-    "gift_not_reorg"
+    "gift_not_reorg",
+    "limit_corp_threshold"
    ]
   }
  ]

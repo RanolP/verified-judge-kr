@@ -43,9 +43,11 @@ structure Assessments (w : World) : Prop where
   /-- [s29] 원문: "그 실질적 주체는 케이만군도의 유한 파트너십으로서 법인인 소외 10 회사" -/
   a4 : w.ownerState = some .other
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w := by
-  refine not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_)
-  simp [ha.a4]
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Shielded w ∧ ProperTaxpayer w := by
+  refine ⟨not_shielded_of_states (s := .belgium) hf.f1 (Or.inr ⟨⟨ha.a1, ha.a2, ha.a3⟩, by simp [hf.f3]⟩) (Or.inl ?_), ?_⟩
+  · simp [ha.a4]
+  · simp only [ProperTaxpayer, hf.f3]
+    exact ⟨ha.a1, ha.a2, ha.a3⟩
 
 #assert_no_extra_axioms holding
 

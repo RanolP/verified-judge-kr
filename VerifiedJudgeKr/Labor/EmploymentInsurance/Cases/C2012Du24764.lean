@@ -42,9 +42,12 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "부정수급액의 반환" -/
   f7 : w.measure = .refundFraud
 
-theorem holding (w : World) (hf : Findings w) : NoGround w := by
-  simp only [NoGround, hf.f7]
-  exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f6⟩))))
+theorem holding (w : World) (hf : Findings w) : NoFraud w ∧ NoGround w ∧ NoGround { w with measure := .withhold } ∧ NoGround { w with measure := .levy } := by
+  have h : NoFraud w := Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f6⟩)))
+  refine ⟨h, ?_, ?_, ?_⟩
+  · simp only [NoGround, hf.f7]; exact Or.inl h
+  · exact Or.inl h
+  · exact Or.inl h
 
 #assert_no_extra_axioms holding
 

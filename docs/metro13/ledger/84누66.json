@@ -230,24 +230,29 @@
      "quote": "1982.8.31 원판시 이건 토지들을 매수하여",
      "prop": "w.acqDate = some 19820831",
      "note": "매수일을 취득일로 옮겼다. 법원은 같은 문장에서 이 매수를 '위 토지들을 취득하여'라고 받아 적었다. 잔금지급일은 판결문에 없다. 등기일(1982. 9. 10.)을 취득일로 보아도 전입일부터 5년 이내다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f13",
      "src": "s19",
-     "quote": "원고회사의 사업용에 공하기 위하여 위 토지들을 취득하여",
-     "prop": "w.ownUse",
-     "note": "대통령령 제10663호 제102조 제2항의 '사업용에 공하기 위하여 취득'을 ownUse로 받았다."
+     "quote": "그 목적사업인 상가 및 사무실을 신축하여 분양할 목적으로 1982.8.31 원판시 이건 토지들을 매수하여",
+     "prop": "w.usePurpose = some .buildAndSell"
     }
    ],
+   "assessments": [],
    "goal": "TriggerMet w ∧ Scope w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "sale_business_use"
+   ],
    "status": "proved",
    "note": "s19는 '원심이 확정한 바와 같이'로 시작하는 문장으로, 대법원이 원심 확정 사실을 그대로 받아 판단했다. 토지의 소재지를 말하는 문장이 판결문에 없어(‘원판시 이건 토지들’) PropOk를 끌어낼 수 없으므로 Heavy w 전체가 아니라 전입 요건과 범위 요건(TriggerMet w ∧ Scope w)만 증명했다. 전입은 1980. 3. 15. 거제군에서 서울로의 첫 이전을 옮겼다(같은 해 11. 26.의 이전은 서울 안의 이전이다). 주택건설용 토지 단서(시행령 제102조 제2항 단서)는 상가·사무실 신축 분양 목적이라 적용되지 않았고 규칙에는 그 단서가 없다.",
-   "proof": "have ht : taxDate w = some 19820910 := by simp [taxDate, hf.f5, hf.f11]\nrefine ⟨?_, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  refine ⟨⟨.outside, .seoul, hf.f8, hf.f9, by simp [InMetro], Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩⟩, Or.inl hf.f10⟩\n· exact Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820910, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, ⟨19800315, 19820831, hf.f7, hf.f12, by decide, by decide⟩, ha.a1⟩)))",
-   "model": "decreeAsOf := some 10663\neventKind := .relocation\neventDate := some 19800315\nfromPlace := some .outside\neventPlace := some .seoul\nmoved := some true\nregDate := some 19820910\nacqDate := some 19820831\nownUse := True",
-   "same_case_doctrine": []
+   "proof": "have ht : taxDate w = some 19820910 := by simp [taxDate, hf.f5, hf.f11]\nrefine ⟨?_, ?_⟩\n· simp only [TriggerMet, hf.f6]\n  refine ⟨⟨.outside, .seoul, hf.f8, hf.f9, by simp [InMetro], Or.inl ⟨Or.inl (by simp [InMetro]), Or.inl (by decide)⟩⟩, Or.inl hf.f10⟩\n· refine Or.inl (Or.inr (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, Or.inr ⟨19820910, ht, by decide⟩, ⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, ⟨19800315, 19820831, hf.f7, hf.f12, by decide, by decide⟩, ?_⟩)))\n  simp only [OwnUse, hf.f13, UseQualifies]\n  exact ⟨⟨by simp [decreeHas, hf.f2], Or.inl ⟨19820910, ht, by decide⟩⟩, Or.inl (Or.inr ⟨19820910, ht, by decide⟩)⟩",
+   "model": "decreeAsOf := some 10663\neventKind := .relocation\neventDate := some 19800315\nfromPlace := some .outside\neventPlace := some .seoul\nmoved := some true\nregDate := some 19820910\nacqDate := some 19820831\nusePurpose := some .buildAndSell",
+   "same_case_doctrine": [
+    "sale_business_use"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

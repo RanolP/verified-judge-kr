@@ -253,33 +253,32 @@
     },
     {
      "name": "f3",
-     "src": "s20",
-     "quote": "피합병법인이 보유하던 주식회사 한국약품의 상장주식 5,800,000주",
-     "prop": "w.transfer = .merger"
-    },
-    {
-     "name": "f4",
-     "src": "s20",
-     "quote": "원고에게 이전되었고",
-     "prop": "w.marketTrade = some false"
+     "src": "s19",
+     "quote": "피합병법인을 흡수합병하였다",
+     "prop": "w.transfer = .merger",
+     "note": "그 주식이 합병에 따라 원고에게 이전된 것은 s20이 말한다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "merger_transfer"
    ],
-   "model": "asserted := .securities\nkrShares := true\ntransfer := .merger\nmarketTrade := some false",
+   "model": "asserted := .securities\nkrShares := true\ntransfer := .merger",
    "conclusion": {
     "src": "s24",
     "quote": "원심이 같은 취지에서"
    },
    "status": "proved",
-   "goal": "Source .territorial w",
-   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inl hf.f4⟩",
-   "note": "합병에 따른 이전은 증권시장을 통한 양도가 아니라고 옮겼다. 양도가액 산정, 무차별원칙, 가산세는 규칙에 없다.",
+   "goal": "Source w",
+   "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inr (Or.inl hf.f3)⟩",
+   "note": "합병으로 승계된 주식이 증권시장을 통한 양도가 아니라는 것은 규칙(SecuritiesSource)이 말한다. 양도가액 산정, 무차별원칙, 가산세는 이 쟁점이 아니다. (검토자) 다툰 것은 지분 전부를 보유하고 대가를 주지 않은 합병도 양도인가인데(s16, s20, s23) 그 한 걸음과 상장주식의 합병 이전이 시장 밖 양도라는 것은 2010두7208이 말하지 않는다. 그래서 그 판결을 일부 근거로 낮추었다.",
    "same_case_doctrine": [
     "merger_transfer"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "s24가 정당하다고 한 것은 합병에 따른 이 사건 주식의 이전이 주식의 양도에 해당한다는 판단이다. 무차별원칙과 양도가액은 s26 이하에서 따로 판단했다.",
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

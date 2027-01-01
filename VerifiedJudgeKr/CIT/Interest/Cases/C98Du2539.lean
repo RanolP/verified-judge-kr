@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "나머지 부분과는 브록 담으로 경계가 지워져 있고" -/
   f1 : w.sameBoundary = some false
-  /-- [s13] 원문: "종래 기숙사 건물이 임대에 제공된 바 없는 이상" -/
+  /-- [s12] 원문: "기숙사 건물은 이를 전혀 임대한 바 없음을 알 수 있다" -/
   f2 : w.letKind = some .notProvided
 
 theorem holding (w : World) (hf : Findings w) : JudgedPerBuilding w ∧ ¬ HeavyDebtLeaseOnly w := by
@@ -73,8 +73,9 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법(1994. 12. 22. 법률 제4804호로 개정되기 전의 것) 제18조의3 제2항 제3호" -/
   f4 : w.lawBefore = some 4804
 
-theorem holding (w : World) (hf : Findings w) : HeavyDebtLeaseOnly w := by
-  exact ⟨Or.inr ⟨4804, hf.f4, by decide, by decide⟩, hf.f3, Or.inl hf.f1, 0, hf.f2, Or.inl rfl⟩
+theorem holding (w : World) (hf : Findings w) : w.leaseMain ≠ some true → HeavyDebtLeaseOnly w := by
+  intro hm
+  exact ⟨Or.inr ⟨4804, hf.f4, by decide, by decide⟩, hf.f3, Or.inl hf.f1, ⟨0, hf.f2, Or.inl rfl⟩, fun h => absurd h hm⟩
 
 #assert_no_extra_axioms holding
 

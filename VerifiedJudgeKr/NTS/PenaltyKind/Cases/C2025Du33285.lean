@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 위법
 [s26] 원문: "과소신고 가산세 부분을 취소한다"
 
-이 판결이 스스로 세운 법리로 증명함: noBaseNoPenalty
+이 판결이 스스로 세운 법리로 증명함: cancelledBaseNoPenalty
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,7 +34,9 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2
+  have b := h.2.1
+  simp only [BaseDue, hf.f1] at b
+  exact b.1 hf.f2
 
 #assert_no_extra_axioms holding
 

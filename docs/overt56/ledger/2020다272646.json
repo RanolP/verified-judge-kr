@@ -299,7 +299,10 @@
    "goal": "NotOrdinary w",
    "proof": "exact Or.inl (Or.inr (Or.inr (Or.inl hf.f1)))",
    "model": "extraQualification := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2020다272646-2",

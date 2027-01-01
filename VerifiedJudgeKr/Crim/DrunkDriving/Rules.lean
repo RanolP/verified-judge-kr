@@ -17,8 +17,10 @@ import VerifiedJudgeKr.Basic
    출처 판결을 `docs/dui44/rules.json`의 `doctrines`에 적는다.
 
 형사재판에서 구성요건 사실은 합리적 의심 없이 증명되어야 인정된다. 그래서 `World`는 "법원이 인정한 사실"의 세계이고,
-`bac`는 법원이 운전 당시의 농도로 인정한 값이다. 법원이 "기준치 이상이었다고 단정할 수 없다"고 판단한 쟁점은
-`¬ OverLimit w`를 판단 전제(`Assessments`)로 받는다. 증거능력·증명력 판단을 원자 사실로 푸는 규칙은 없다.
+`bac`는 법원이 운전 당시의 농도를 무엇으로 판단했는지(다툼 없는 값, 운전 뒤의 측정치, 위드마크 계산값 등)다.
+판례가 말한 증명력 법리(상승기, 역추산의 오차, 가장 유리한 수치, 입 헹구기)만 규칙(`Proves`)으로 옮겼다. 그 밖의 증명력 판단
+("여러 사정을 종합")은 `bacEnough`로 받는다. 증거능력 판단을 푸는 규칙은 없다. "기준치 이상이었다고 단정할 수 없다"는
+판단 자체(`¬ OverLimit w`)만 있는 쟁점은 그것이 곧 다툰 점이라 증명으로 두지 않는다.
 
 판례 파일(`Crim/DrunkDriving/Cases/`)은 `Findings w`와 `Assessments w`에서 `rules.json`의 `goals` 가운데 하나를 증명한다.
 사람 검토 전이다.
@@ -100,6 +102,26 @@ inductive Response
   | complied
   deriving Repr, DecidableEq
 
+/-- 법원이 운전 당시의 혈중알코올농도를 판단한 바탕(사실). 수치의 단위는 1/1000%(0.052% → 52)다.
+법원이 바탕으로 삼지 않은 어긋나는 자료가 판결문에 있으면 빼지 않고 `withOther`로 적는다. -/
+inductive Bac
+  /-- 상고심에서 다투지 않은, 법원이 인정한 운전 당시의 농도. 다툰 인정은 여기에 적지 않고 아래의 바탕으로 적는다. -/
+  | found (b : Nat)
+  /-- 운전을 마친 뒤에 잰 수치 또는 그 수치에서 되돌려 셈한 값. 걸린 시간은 `sinceDrive`·`sinceDrink`에 적는다. -/
+  | later (r : Nat)
+  /-- 운전을 마치고 `sinceDrive`분 뒤에 잰 수치 r에, 피고인에게 가장 유리한 시간당 0.008%의 감소치를 더하는 역추산. -/
+  | retro (r : Nat)
+  /-- 위드마크 공식으로 계산한 운전 당시의 농도(운전 뒤에 더 마신 술의 몫을 뺀 값 포함).
+  `favorable`은 피고인에게 가장 유리한 수치를 넣었는지다. -/
+  | widmark (r : Nat) (favorable : Bool)
+  /-- 물로 입 안을 헹구지 않은 상태에서 한 호흡측정의 수치. -/
+  | unrinsed (r : Nat)
+  /-- 단속 현장에서 잰 호흡측정의 수치. 운전자가 뒤에 채혈을 요구했으나 경찰이 실시하지 않았다(`bloodAsk`). -/
+  | objected (r : Nat)
+  /-- `e`를 바탕으로 판단했으나, 운전 당시의 농도를 `b`로 볼 만한 다른 자료(혈액 측정치와 함께 있는 호흡측정치, 수사보고서 등)도 있다. -/
+  | withOther (e : Bac) (b : Nat)
+  deriving Repr, DecidableEq
+
 /-- 공소가 제기된 재범 가중처벌 조항(2019. 6. 25. 시행 제148조의2 제1항)의 부분(사실). -/
 inductive RepeatPart
   /-- 제44조 제1항 위반 전력이 있는 사람이 다시 제1항을 위반한 부분. -/
@@ -131,33 +153,65 @@ structure World where
   unableToLaunch : Bool
   place : Option Place
   -- 술에 취한 상태
-  /-- 법원이 운전 당시의 혈중알코올농도로 인정한 값(1/1000%, 0.052% → 52). 인정한 값이 없으면 `none`.
-  "적어도 0.05% 이상"처럼 하한만 인정했으면 `∃ b, w.bac = some b ∧ 50 ≤ b` 꼴로 옮긴다.
-  운전 뒤의 측정치는 법원이 그것을 운전 당시 농도로 인정했을 때만 옮긴다. -/
-  bac : Option Nat
+  /-- 법원이 운전 당시의 농도를 판단한 바탕. 다투지 않은 하한만 있으면 `∃ b, w.bac = some (.found b) ∧ 50 ≤ b` 꼴로 옮긴다. -/
+  bac : Option Bac
+  /-- 마지막으로 술을 마신 때부터 운전을 마친 때까지의 시간(분). -/
+  sinceDrink : Option Nat
+  /-- 운전을 마친 때부터 농도를 잰 때까지의 시간(분). -/
+  sinceDrive : Option Nat
+  /-- 호흡측정 결과를 알려 확인을 구한 때부터 운전자가 채혈을 요구한 때까지의 시간(분). -/
+  bloodAsk : Option Nat
   -- 측정 요구와 반응
   request : Option Request
   response : Option Response
+  /-- 거듭된 요구에도 숨을 부는 시늉 같은 소극적 거부가 일정 시간 계속 반복되었다. -/
+  repeated : Bool
+  /-- 호흡측정기가 작동하는 데 필요한 호흡유량(ml). -/
+  flowNeeded : Option Nat
+  /-- 피고인의 폐활량(ml). -/
+  flowMax : Option Nat
+  /-- 음주운전 일제단속에서 적발되었다(운전 행태에 이상이 있어 멈춰 세운 것이 아니다). -/
+  checkpoint : Bool
+  /-- 음주감지기에 의한 시험에서 음주반응이 나왔다. -/
+  sensorPositive : Bool
+  /-- 측정 요구 당시 피고인에게 술 냄새, 붉은 혈색, 비틀거림 같은 술에 취한 징후가 없었다(법원이 인정한 외관). -/
+  looksSober : Bool
   /-- 측정 요구를 받을 때 피고인이 경찰관서 등으로 연행·체포·보호조치되어 있었다. -/
   inCustody : Bool
+  -- 장소의 이용 상황
+  /-- 특정인들 또는 그들과 관련된 특정한 용건이 있는 사람들만 쓸 수 있는 곳이다. -/
+  usersLimited : Bool
+  /-- 그 이용자나 운영자가 자주적으로 관리하는 곳이다. -/
+  selfManaged : Bool
   -- 위반 전력
-  /-- 이 사건 행위 전에 제44조 제1항(구 제41조 제1항)을 위반해 음주운전한 횟수(법원이 인정한 것). -/
+  /-- 이 사건 행위 전에 제44조 제1항(구 제41조 제1항)을 위반해 음주운전한 횟수(법원이 인정한 것).
+  개정 전의 위반, 형이 실효된 전과, 확정판결이 없는 위반도 센다(`RepeatSubject`의 [법리]). -/
   priorDrunk : Option Nat
   /-- 이 사건 행위 전에 제44조 제2항(구 제41조 제2항)을 위반해 측정을 거부한 횟수. -/
   priorRefusal : Option Nat
   /-- 공소가 제기된 재범 가중처벌 조항의 부분. -/
   repeatPart : Option RepeatPart
   -- 평가적 원시 술어
+  /-- [평가][법리 bac_overall] 운전과 측정 사이의 시간, 수치와 기준치의 차이, 음주 시간과 양, 행동 양상, 사고 경위 등
+  여러 사정을 종합하면 운전 당시의 농도가 적어도 이 값(1/1000%) 이상이었다고 볼 수 있다(2013도6285). -/
+  bacEnough : Nat → Prop
+  /-- [평가] 측정치나 계산값을 운전 당시의 농도로 볼 수 없는 특별한 사정이 있다. -/
+  bacDoubt : Prop
+  /-- [평가] 바탕으로 삼지 않은 다른 자료(`Bac.withOther`)를 믿어 운전 당시의 농도를 인정할 수 있다. -/
+  otherOk : Prop
+  /-- [평가] 행위일도 구법 표기도 없는 사건에서, 법원이 적용한 구 제41조 제2항의 측정 사유가 교통안전과 위험방지의
+  필요뿐이다(법률 제4872호 시행 전의 문언). -/
+  safetyOnlyLaw : Prop
   /-- [평가] 술에 취한 상태에 있다고(술에 취한 상태에서 운전하였다고) 인정할 만한 상당한 이유가 있다.
-  [법리] 측정 요구 당시의 외관·태도·운전 행태 등 객관적 사정을 종합해 판단한다(2001도5987, 2000도6026). -/
+  [법리 suspicion] 측정 요구 당시의 외관·태도·운전 행태 등 객관적 사정을 종합해 판단한다(2001도5987, 2000도6026). -/
   suspicion : Prop
   /-- [평가] 측정 요구 당시 교통의 안전과 위험방지를 위해 측정이 필요하다(제44조 제2항, 구 제41조 제2항). -/
   safetyNeed : Prop
   /-- [평가] 측정 요구 당시의 연행·체포·보호조치가 적법하다(임의동행, 현행범체포, 보호조치의 요건). -/
   custodyLawful : Prop
-  /-- [평가][법리] 측정에 응할 의사가 없음이 객관적으로 명백하다(2013도8481, 2017도5115). -/
+  /-- [평가][법리 refusal_clear] 측정에 응할 의사가 없음이 객관적으로 명백하다(2013도8481, 2017도5115). -/
   refusalClear : Prop
-  /-- [평가][법리] 신체 이상 등으로 호흡측정기에 의한 측정이 불가능하거나 심히 곤란하다(2002도4220, 2005도7125, 2010도2935). -/
+  /-- [평가][법리 unable_to_blow] 신체 이상 등으로 호흡측정기에 의한 측정이 불가능하거나 심히 곤란하다(2002도4220, 2005도7125, 2010도2935). -/
   unableToBlow : Prop
   /-- [평가] 구역(`Place.premises`)이 현실적으로 불특정 다수의 사람 또는 차마가 통행할 수 있도록 공개된 장소로서
   도로교통법 제2조 제1호의 도로다. -/
@@ -239,10 +293,11 @@ def SafetyOnly (w : World) : Prop :=
   byVersion w (fun d => d < 19950701) (fun n => n ≤ 4872) False
 
 /-- 측정 사유에 "술에 취한 상태에서 운전하였다고 인정할 만한 상당한 이유"가 있다.
-구 제41조 제2항(법률 제4872호, 1995. 7. 1. 시행), 제44조 제2항. -/
+구 제41조 제2항(법률 제4872호, 1995. 7. 1. 시행), 제44조 제2항. 구 제107조의2는 그 전후에 걸쳐 있으므로 행위일도 구법 표기도
+없으면 법원이 어느 문언을 적용했는지(`safetyOnlyLaw`)에 맡긴다. -/
 def SuspicionGround (w : World) : Prop :=
   byVersion w (fun d => 19950701 ≤ d) (fun n => 4872 < n)
-    (w.penalty = some .art150 ∨ w.penalty = some .art148_2)
+    (w.penalty = some .art150 ∨ w.penalty = some .art148_2 ∨ (w.penalty ≠ some .art109 ∧ ¬ w.safetyOnlyLaw))
 
 /-- 제148조의2에 농도별 구간과 3회째 가중이 있다(법률 제10790호, 2011. 12. 9. 시행 ~ 제16037호 시행 전). -/
 def Era2011 (w : World) : Prop :=
@@ -280,30 +335,87 @@ def CoveredVehicle (w : World) : Prop :=
   (w.vehicle = some .bicycle ∧ SinceAmended w 20180928 15530 16037)
 
 /-- 차를 그 본래의 사용방법에 따라 사용했다(제2조 제26호).
-[법리] 시동만으로는 부족하고 발진조작을 마쳐야 한다. 차가 고장·결함으로 애초부터 객관적으로 발진할 수 없었으면
+[법리 launch] 시동만으로는 부족하고 발진조작을 마쳐야 한다. 차가 고장·결함으로 애초부터 객관적으로 발진할 수 없었으면
 발진조작을 마쳤다고 볼 수 없다(2017도10815).
 자율주행시스템 사용은 2022. 4. 20.부터 운전이다(제2조 제26호, 법률 제18491호 부칙 제1조). -/
 def Driving (w : World) : Prop :=
   w.operation = some .drove ∨ (w.operation = some .launched ∧ w.unableToLaunch = false) ∨
   (w.operation = some .autonomousUse ∧ SinceAmended w 20220420 18491 19158)
 
+/-- [법리 closed_premises] 특정인들 또는 그들과 관련된 특정한 용건이 있는 사람들만 쓸 수 있고 자주적으로 관리되는 곳은
+불특정 다수의 통행을 위하여 공개된 장소가 아니어서 도로가 아니다(96도1848, 99도2127, 97누20755). -/
+def ClosedPremises (w : World) : Prop := w.usersLimited = true ∧ w.selfManaged = true
+
+/-- 구역이 불특정 다수의 통행을 위하여 공개된 장소인 도로다(제2조 제1호). -/
+def OpenPlace (w : World) : Prop := w.openToPublic ∧ ¬ ClosedPremises w
+
 /-- 도로에서 운전했다(제2조 제1호, 제26호).
-[법리] 차의 일부라도 주차장을 벗어나 도로에 들어서면 도로에서 운전한 것이고, 차 전부가 노상주차장 안에 있으면
-도로에서 운전한 것이 아니다(92도2901, 2007도678). -/
+[법리 partly_on_road] 차의 일부라도 주차장을 벗어나 도로에 들어서면 도로에서 운전한 것이다(92도2901, 2007도678).
+[법리 street_parking] 차 전부가 노상주차장 안에 있으면 도로에서 운전한 것이 아니다(92도2901, 97도1841). -/
 def OnRoad (w : World) : Prop :=
-  w.place = some .road ∨ w.place = some .partlyOnRoad ∨ (w.place = some .premises ∧ w.openToPublic)
+  w.place = some .road ∨ w.place = some .partlyOnRoad ∨ (w.place = some .premises ∧ OpenPlace w)
 
 /-- 장소 요건: 도로 외의 곳이 포함되는 시기이거나 도로에서 운전했다. -/
 def PlaceOk (w : World) : Prop := OffRoadIncluded w ∨ OnRoad w
 
-/-- 대상이 되는 차를 운전한 사람이다(제44조 제1항·제2항의 '운전', '운전자'). -/
+/-- 대상이 되는 차를 운전한 사람이다(제44조 제1항·제2항의 '운전', '운전자').
+[법리 refusal_needs_road] 운전한 곳이 도로가 아니어서 제1항의 음주운전 금지를 위반했다고 볼 여지가 없으면(도로 외의 곳이
+포함되기 전) 음주측정거부죄도 성립하지 않는다(99도2127, 97누20755). -/
 def Driver (w : World) : Prop := CoveredVehicle w ∧ Driving w ∧ PlaceOk w
 
 /-! ## 음주운전: 제44조 제1항·제4항, 제148조의2 (구 제41조 제1항, 구 시행령 제31조, 구 제109조 제2호, 구 제107조의2 제1호, 제150조 제1호) -/
 
+/-- [법리 later_reading] 운전한 때가 농도의 상승기인지 하강기인지 확정할 수 없으면, 운전을 마치고 상당한 시간이 지나 잰 수치
+(또는 거기서 되돌려 셈한 값) `r`이 기준치 `t`를 약간 넘더라도 운전 당시에 기준치를 넘었다고 단정할 수 없다
+(2013도6285, 2013도10436, 2014도3360, 2024도11906). 세 요건은 대법원이 실제로 그렇게 본 범위까지만 수로 옮겼다.
+* [법리 rising_open] 마지막 음주 뒤 90분 안에 운전을 마쳤으면 상승기인지 하강기인지 확정할 수 없다. 음주 뒤 30분~90분 사이에
+  최고치에 이른다는 일반적 기준을 피고인에게 유리하게 적용한 것이다(2001도1929의 90분, 2024도11906).
+* [법리 late_gap] 운전을 마치고 21분이 지나 잰 것도 여기에 든다(2005도6368. 2013도6285는 35분).
+* [법리 slight_excess] 기준치 0.05%에 0.054%는 근소하게 넘은 것이다(2001도1929).
+* [법리 slight_excess_other] 다른 기준치에서는 0.004%와 기준치의 8% 가운데 작은 쪽까지만 근소하다고 본다(2013도6285의 0.2%에 0.201%,
+  2024도11906의 0.03%에 0.031%). 이 범위를 그대로 말한 판결은 없다. -/
+def LateShort (w : World) (r t : Nat) : Prop :=
+  (∃ d, w.sinceDrink = some d ∧ d ≤ 90) ∧ (∃ g, w.sinceDrive = some g ∧ 21 ≤ g) ∧ r ≤ t + 4 ∧ 50 * r ≤ 54 * t
+
+/-- [법리 retro_margin] 가장 유리한 감소치(시간당 0.008%)로 되돌려 셈해도, 기준치를 넘는 몫이 10분 동안의 감소치에 못 미치면
+운전 시각을 10분 단위로 특정하는 데서 오는 오차 때문에 기준치를 넘었다고 단정할 수 없다(2002도6762의 2분 30초,
+2005도3904의 7분 30초). 양변은 1/60000%로 잰다. -/
+def RetroShort (w : World) (r t : Nat) : Prop :=
+  ∃ m, w.sinceDrive = some m ∧ 60 * r + 8 * m < 60 * t + 80
+
+/-- 여러 사정을 종합해 운전 당시의 농도가 `t` 이상이었다고 볼 수 있다. -/
+def Enough (w : World) (t : Nat) : Prop := ∃ s, t ≤ s ∧ w.bacEnough s
+
+/-- 농도를 판단한 바탕이 운전 당시 기준치 `t` 이상이었음을 증명한다.
+* `later`: 상승기 법리(`LateShort`)에 걸리면 증명되지 않는다. 걸리지 않으면, [법리 prompt_reading] 운전을 마치고 지체 없이
+  (12분 안에) 잰 수치는 특별한 사정이 없는 한 운전 당시의 농도로 보고(2018도6477, 2025도8137), 그 밖에는 여러 사정을 종합한다
+  ([법리 bac_overall], 2013도6285).
+* `retro`: 오차 법리(`RetroShort`)에 걸리지 않고 특별한 사정이 없으면 증명력이 충분하다([법리 widmark_favorable], 2004도8387,
+  2001도2823).
+* `widmark`: [법리 widmark_short] 계산값이 기준치에 못 미치면 증명되지 않는다(2008도5531, 2020도6417). 기준치 이상이면 피고인에게
+  가장 유리한 수치를 넣었고 특별한 사정이 없어야 한다([법리 widmark_favorable]).
+* `unrinsed`: [법리 unrinsed_breath] 입을 헹구지 않고 잰 수치만으로는 농도가 그와 같다고 단정할 수 없고 실제는 더 낮을 수 있으므로,
+  수치가 기준치를 넘지 않으면 기준치 이상이었음이 증명되지 않는다(2005도7034, 2009도1856).
+* `objected`: [법리 blood_request] 호흡측정 결과를 알린 때부터 상당한 시간(일응 30분)이 지나 채혈을 요구한 것은 정당한 요구가 아니어서,
+  채혈하지 않았어도 호흡측정 결과만으로 증명할 수 있다. 그 안의 정당한 요구를 거절했으면 증명할 수 없다(2001도7121, 2008도2170).
+* `withOther`: 바탕이 된 자료로 증명되거나, 다른 자료가 기준치 이상이고 그것을 믿을 수 있어야 한다. [법리 blood_preferred] 혈액 측정치와
+  호흡측정치가 다르면 혈액검사 결과를 믿지 못할 특별한 사정이 없는 한 혈액 측정치를 바탕으로 삼는다(2013도6285, 2003도6905). -/
+def Proves (w : World) (t : Nat) : Bac → Prop
+  | .found b => t ≤ b
+  | .later r => ¬ LateShort w r t ∧
+      (((∃ g, w.sinceDrive = some g ∧ g ≤ 12) ∧ t ≤ r ∧ ¬ w.bacDoubt) ∨ Enough w t)
+  | .retro r => (∃ m, w.sinceDrive = some m ∧ 60 * t ≤ 60 * r + 8 * m) ∧ ¬ RetroShort w r t ∧ ¬ w.bacDoubt
+  | .widmark r fav => t ≤ r ∧ ((fav = true ∧ ¬ w.bacDoubt) ∨ Enough w t)
+  | .unrinsed r => t < r ∧ Enough w t
+  | .objected r => (∃ a, w.bloodAsk = some a ∧ 30 ≤ a) ∧ t ≤ r ∧ ¬ w.bacDoubt
+  | .withOther e b => Proves w t e ∨ (t ≤ b ∧ w.otherOk)
+
+/-- 운전 당시의 농도가 `t`(1/1000%) 이상이었음이 인정된다. -/
+def BacAtLeast (w : World) (t : Nat) : Prop := ∃ e, w.bac = some e ∧ Proves w t e
+
 /-- 운전 당시 술에 취한 상태(기준치 이상)였음이 인정된다(제44조 제4항, 구 시행령 제31조). -/
 def OverLimit (w : World) : Prop :=
-  ∃ b, w.bac = some b ∧ ((Std05 w ∧ 50 ≤ b) ∨ (Std03 w ∧ 30 ≤ b))
+  (Std05 w ∧ BacAtLeast w 50) ∨ (Std03 w ∧ BacAtLeast w 30)
 
 /-- 음주운전죄의 구성요건을 갖췄다: 술에 취한 상태에서 대상이 되는 차를 운전했다. -/
 def DrunkDriving (w : World) : Prop := Driver w ∧ OverLimit w
@@ -321,52 +433,68 @@ def TierInForce (w : World) (t : Nat) : Prop :=
 2018. 9. 28.부터 제156조 제11호(제15530호 부칙 제1조 제2호)의 단일한 법정형이라 구간이 없다. 그래서 어느 시기에도
 자전거에는 서지 않는다. 차의 종류를 말하지 않은 세계에서는 긍정이 서지 않는다. -/
 def Tier (w : World) (t : Nat) : Prop :=
-  TierInForce w t ∧ w.vehicle ≠ some .bicycle ∧ ∃ b, w.bac = some b ∧ t ≤ b
+  TierInForce w t ∧ w.vehicle ≠ some .bicycle ∧ BacAtLeast w t
 
 /-! ## 음주측정거부: 제44조 제2항, 제148조의2 (구 제41조 제2항, 구 제109조 제3호, 구 제107조의2 제2호, 제150조 제2호) -/
 
+/-- [법리 sensor_alone] 음주감지기에서 음주반응이 나왔다는 것만으로는 0.05% 이상의 술에 취한 상태에 있다고 인정할 만한 상당한
+이유가 있다고 볼 수 없다. 감지기는 0.02%부터 반응하기 때문이다(2001도5987, 2002도6632). 기준이 0.05%인 시기에, 일제단속에서
+적발되었고(운전 행태의 이상이 없고) 외관에도 취한 징후가 없던 경우로 좁혔다. -/
+def SensorOnly (w : World) : Prop :=
+  Std05 w ∧ w.checkpoint = true ∧ w.sensorPositive = true ∧ w.looksSober = true
+
+/-- 술에 취한 상태에 있다고(술에 취한 상태에서 운전하였다고) 인정할 만한 상당한 이유가 있다. -/
+def Suspicion (w : World) : Prop := w.suspicion ∧ ¬ SensorOnly w
+
 /-- 벌칙 조문이 정한 주체다.
 * 구 제109조 제3호: 제41조 제1항에 해당하는 술에 취한 상태에 있는 자.
-  [법리] 대통령령이 정한 한계수치 이상의 알코올을 체내에 보유한 자를 말한다(89도2014).
+  [법리 art109_subject] 대통령령이 정한 한계수치 이상의 알코올을 체내에 보유한 자를 말한다(89도2014).
 * 구 제107조의2 제2호 이후: 술에 취한 상태에 있다고 인정할 만한 상당한 이유가 있는 사람. -/
 def RefusalSubject (w : World) : Prop :=
-  (Art109Era w ∧ OverLimit w) ∨ (SuspicionEra w ∧ w.suspicion)
+  (Art109Era w ∧ OverLimit w) ∨ (SuspicionEra w ∧ Suspicion w)
 
 /-- 제44조 제2항(구 제41조 제2항)의 측정 사유가 있다: 교통안전과 위험방지의 필요, 또는(1995. 7. 1. 이후)
 술에 취한 상태에서 운전하였다고 인정할 만한 상당한 이유.
-[법리] 1995. 7. 1. 전에는 이미 끝난 음주운전의 증거 확보를 위한 측정 요구는 이 조항의 측정이 아니다(92도3402). -/
+[법리 evidence_request] 1995. 7. 1. 전에는 이미 끝난 음주운전의 증거 확보를 위한 측정 요구는 이 조항의 측정이 아니다(92도3402, 94도2172). -/
 def RequestGround (w : World) : Prop :=
-  w.safetyNeed ∨ (SuspicionGround w ∧ w.suspicion)
+  w.safetyNeed ∨ (SuspicionGround w ∧ Suspicion w)
+
+/-- 호흡측정기가 작동하는 데 필요한 호흡유량에 피고인의 폐활량이 못 미친다. -/
+def LungShort (w : World) : Prop := ∃ n m, w.flowNeeded = some n ∧ w.flowMax = some m ∧ m < n
+
+/-- 신체 이상 등으로 호흡측정기에 의한 측정이 불가능하거나 심히 곤란하다. 폐활량이 측정기에 필요한 호흡유량에 못 미치면 불가능하다. -/
+def UnableToBlow (w : World) : Prop := w.unableToBlow ∨ LungShort w
 
 /-- 경찰공무원의 측정에 응하지 않았다.
-* 제44조 제2항의 측정은 호흡조사다. [법리] 혈액 채취 요구에 응하지 않은 것은 측정 불응이 아니다(2010도2935).
-* [법리] 숨을 부는 시늉만 해 수치가 나오지 않게 한 것은 불응이다(2002도4220). 신체 이상 등으로 호흡측정이
+* 제44조 제2항의 측정은 호흡조사다. [법리 breath_only] 혈액 채취 요구에 응하지 않은 것은 측정 불응이 아니다(2010도2935).
+* [법리 pretend] 거듭된 요구에도 숨을 부는 시늉만 계속해 수치가 나오지 않게 한 것은 불응이다(99도5210, 2002도4220).
+  그런 소극적 거부는 일정 시간 계속 반복되어야 한다(2013도8481). [법리 unable_to_blow] 신체 이상 등으로 호흡측정이
   불가능하거나 심히 곤란하면 불응이 아니다(2002도4220, 2005도7125, 2010도2935).
-* [법리] 음주감지기 시험을 명시적으로 거부해 측정에 응할 의사가 없음을 객관적으로 명백하게 나타냈으면 불응이다(2017도5115). -/
+* [법리 sensor] 음주감지기 시험을 명시적으로 거부해 측정에 응할 의사가 없음을 객관적으로 명백하게 나타냈으면 불응이다(2017도5115, 2016도16121). -/
 def NotComplied (w : World) : Prop :=
   (w.request = some .breathalyzer ∧
-    (w.response = some .refused ∨ (w.response = some .insufficient ∧ ¬ w.unableToBlow))) ∨
+    (w.response = some .refused ∨ (w.response = some .insufficient ∧ w.repeated = true ∧ ¬ UnableToBlow w))) ∨
   (w.request = some .sensor ∧ w.response = some .refused ∧ w.refusalClear)
 
 /-- 음주측정거부죄의 본문 요건을 갖췄다. 불처벌 사유(`RefusalExcepted`)는 여기에 넣지 않는다. -/
 def Refusal (w : World) : Prop :=
   Driver w ∧ RefusalSubject w ∧ RequestGround w ∧ NotComplied w
 
-/-- [법리] 위법한 체포 상태에서 이루어진 측정 요구는 위법하고, 거기에 응하지 않아도 처벌할 수 없다
+/-- [법리 unlawful_arrest] 위법한 체포 상태에서 이루어진 측정 요구는 위법하고, 거기에 응하지 않아도 처벌할 수 없다
 (2004도8404, 2012도11162, 2013도8481). -/
 def RequestUnlawful (w : World) : Prop :=
   w.inCustody = true ∧ ¬ w.custodyLawful
 
-/-- [법리] 측정에 응할 의사가 없음이 객관적으로 명백하지 않으면 불응이 아니다(2013도8481).
+/-- [법리 refusal_clear] 측정에 응할 의사가 없음이 객관적으로 명백하지 않으면 불응이 아니다(2013도8481, 2016도16121).
 명시적 거부가 일시적인 것에 그친 경우와, 숨을 부는 시늉 등 소극적 거부가 일정 시간 계속 반복되지 않은 경우를 모두 말한다. -/
 def Momentary (w : World) : Prop :=
   (w.response = some .refused ∨ w.response = some .insufficient) ∧ ¬ w.refusalClear
 
-/-- [법리] 신체 이상 등으로 호흡측정기에 의한 측정이 불가능하거나 심히 곤란하면, 호흡측정기에 의한 측정에
+/-- [법리 unable_to_blow] 신체 이상 등으로 호흡측정기에 의한 측정이 불가능하거나 심히 곤란하면, 호흡측정기에 의한 측정에
 응하지 않았어도 측정 불응이 아니다(2002도4220, 2005도7125, 2010도2935).
 숨을 충분히 불지 못한 경우는 `NotComplied`가 이미 가르고, 여기서는 측정을 거부한 경우까지 담는다. -/
 def BreathImpossible (w : World) : Prop :=
-  w.request = some .breathalyzer ∧ w.unableToBlow
+  w.request = some .breathalyzer ∧ UnableToBlow w
 
 /-- 판례가 정한 음주측정거부죄 불처벌 사유에 해당한다. -/
 def RefusalExcepted (w : World) : Prop := RequestUnlawful w ∨ Momentary w ∨ BreathImpossible w
@@ -376,8 +504,10 @@ def RefusalExcepted (w : World) : Prop := RequestUnlawful w ∨ Momentary w ∨ 
 /-- 가중처벌 조항이 정한 위반 전력이 있다.
 * 법률 제10790호 제148조의2 제1항 제1호: 제44조 제1항을 2회 이상 위반한 사람.
 * 법률 제16037호·제17371호 제148조의2 제1항: 제44조 제1항 또는 제2항을 2회 이상 위반한 사람(이번 위반을 포함해 센다).
-* [법리] 개정법 시행 전의 위반, 형이 실효되거나 사면된 전과도 포함한다(2012도10269, 2020도7154).
-  형의 선고나 유죄 확정판결이 없어도 위반 사실이 인정되면 된다(2018도11378). 소년보호처분을 받은 전력도 포함한다(2018도6870).
+* [법리 prior_before_law] 개정법 시행 전의 위반도 포함한다(2012도10269, 2020도7154).
+  [법리 prior_expired] 형이 실효되거나 사면된 전과도 포함한다(2012도10269).
+  [법리 prior_unconvicted] 형의 선고나 유죄 확정판결이 없어도 위반 사실이 인정되면 된다(2018도11378, 2018도6870).
+  [법리 prior_juvenile] 소년보호처분을 받은 전력도 포함한다(2018도6870).
 법률 제19158호(2023. 4. 4. 시행) 이후의 "형이 확정된 날부터 10년 내" 요건은 `TenYearPrior`로 미정이다.
 그 시기에는 전과 횟수와 무관하게 `RepeatSubject`가 `TenYearPrior`와 같아진다. -/
 def RepeatSubject (w : World) : Prop :=
@@ -402,32 +532,39 @@ def RepeatVoid (w : World) : Prop :=
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 0.05% 기준 시기에 인정 농도가 50 이상이면 술에 취한 상태다. -/
-theorem overLimit_of_std05 (w : World) (b : Nat) (hs : Std05 w) (hb : w.bac = some b) (h : 50 ≤ b) :
-    OverLimit w := ⟨b, hb, Or.inl ⟨hs, h⟩⟩
+theorem overLimit_of_std05 (w : World) (b : Nat) (hs : Std05 w) (hb : w.bac = some (.found b)) (h : 50 ≤ b) :
+    OverLimit w := Or.inl ⟨hs, _, hb, h⟩
 
-/-- 0.03% 기준 시기에 인정 농도가 30 이상이면 술에 취한 상태다. -/
-theorem overLimit_of_std03 (w : World) (b : Nat) (hs : Std03 w) (hb : w.bac = some b) (h : 30 ≤ b) :
-    OverLimit w := ⟨b, hb, Or.inr ⟨hs, h⟩⟩
+/-- 바탕이 기준치를 증명하지 못하면 그 농도는 인정되지 않는다. -/
+theorem not_bacAtLeast (w : World) (t : Nat) (e : Bac) (hb : w.bac = some e) (h : ¬ Proves w t e) :
+    ¬ BacAtLeast w t := by
+  intro ⟨e', he, hp⟩
+  rw [hb] at he
+  cases he
+  exact h hp
 
-/-- 0.03% 기준 시기에 인정 농도가 30 미만이면 술에 취한 상태가 아니다. -/
-theorem not_overLimit_of_std03 (w : World) (b : Nat) (hn : ¬ Std05 w) (hb : w.bac = some b) (h : b < 30) :
-    ¬ OverLimit w := by
-  intro ⟨b', hb', h'⟩
-  rw [hb] at hb'
-  cases hb'
-  cases h' with
-  | inl h5 => exact hn h5.1
-  | inr h3 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h3.2)
+/-- 상승기 법리에 걸리는 수치로는 그 농도가 인정되지 않는다. -/
+theorem not_bacAtLeast_of_late (w : World) (r t : Nat) (hb : w.bac = some (.later r)) (h : LateShort w r t) :
+    ¬ BacAtLeast w t := not_bacAtLeast w t _ hb fun p => p.1 h
 
-/-- 0.05% 기준 시기에 인정 농도가 50 미만이면 술에 취한 상태가 아니다. -/
-theorem not_overLimit_of_std05 (w : World) (b : Nat) (hn : ¬ Std03 w) (hb : w.bac = some b) (h : b < 50) :
-    ¬ OverLimit w := by
-  intro ⟨b', hb', h'⟩
-  rw [hb] at hb'
-  cases hb'
-  cases h' with
-  | inl h5 => exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h h5.2)
+/-- 바탕이 된 자료로도, 다른 자료로도 증명되지 않으면 그 농도는 인정되지 않는다. -/
+theorem not_bacAtLeast_of_both (w : World) (t b : Nat) (e : Bac) (hb : w.bac = some (.withOther e b))
+    (h : ¬ Proves w t e) (ho : ¬ (t ≤ b ∧ w.otherOk)) : ¬ BacAtLeast w t :=
+  not_bacAtLeast w t _ hb fun p => p.elim h ho
+
+/-- 0.05% 기준 시기에 0.05%가 인정되지 않으면 음주운전죄는 성립하지 않는다. -/
+theorem not_drunk_of_std05 (w : World) (hn : ¬ Std03 w) (h : ¬ BacAtLeast w 50) : ¬ DrunkDriving w := by
+  intro ⟨_, ho⟩
+  cases ho with
+  | inl h5 => exact h h5.2
   | inr h3 => exact hn h3.1
+
+/-- 0.03% 기준 시기에 0.03%가 인정되지 않으면 음주운전죄는 성립하지 않는다. -/
+theorem not_drunk_of_std03 (w : World) (hn : ¬ Std05 w) (h : ¬ BacAtLeast w 30) : ¬ DrunkDriving w := by
+  intro ⟨_, ho⟩
+  cases ho with
+  | inl h5 => exact hn h5.1
+  | inr h3 => exact h h3.2
 
 /-- 술에 취한 상태가 인정되지 않으면 음주운전죄는 성립하지 않는다. -/
 theorem not_drunk_of_not_over (w : World) (h : ¬ OverLimit w) : ¬ DrunkDriving w :=
@@ -471,12 +608,27 @@ def World.base : World where
   unableToLaunch := false
   place := none
   bac := none
+  sinceDrink := none
+  sinceDrive := none
+  bloodAsk := none
   request := none
   response := none
+  repeated := false
+  flowNeeded := none
+  flowMax := none
+  checkpoint := false
+  sensorPositive := false
+  looksSober := false
   inCustody := false
+  usersLimited := false
+  selfManaged := false
   priorDrunk := none
   priorRefusal := none
   repeatPart := none
+  bacEnough := fun _ => False
+  bacDoubt := False
+  otherOk := False
+  safetyOnlyLaw := False
   suspicion := False
   safetyNeed := False
   custodyLawful := True

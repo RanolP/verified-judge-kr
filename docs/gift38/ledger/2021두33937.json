@@ -144,11 +144,11 @@
    "old_note": "대법원은 이 사건 시행령 조항이 특정법인에 대한 재산의 무상제공 거래 등이 있으면 그 자체로 주주 등이 이익을 얻은 것으로 간주하여 모법의 규정 취지에 반하고 위임범위를 벗어나 무효라고 하였다. 시행령이 무효여서 산정방법이 정해지지 않은 상태에서는 조세법률주의상 과세할 수 없고 무효인 시행령에 근거한 처분은 위법하다는 원심 판단을 수긍하여 피고의 상고를 기",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "void_decree"
+    "void_25195"
    ],
    "conclusion": {
     "src": "s21",
-    "quote": "원심의 이러한 판단은 정당하고, 거기에 이 사건 법률 조항의 적용범위"
+    "quote": "원심의 이러한 판단은 정당하고, 거기에 이 사건 법률 조항의 적용범위에 관한 법리오해 등의 잘못이 없다"
    },
    "findings": [
     {
@@ -169,7 +169,12 @@
    "goal": "¬ Lawful w",
    "proof": "intro h\nexact h.decree hf.f1 25195 hf.f2 (Or.inr rfl)",
    "model": "basis := some .specificCorp\ndecree316 := some 25195",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "void_25195"
+   ]
   }
  ]
 }

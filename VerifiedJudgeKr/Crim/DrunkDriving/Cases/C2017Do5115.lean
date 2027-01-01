@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: sensor
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "2016. 6. 11. 05:10경" -/
   f1 : w.actDate = some 20160611
@@ -41,6 +41,8 @@ structure Findings (w : World) : Prop where
   f6 : w.response = some .refused
   /-- [s20] 원문: "피고인을 현행범으로 체포한 다음 인근의 ○○○지구대로 연행하였다" -/
   f7 : w.inCustody = true
+  /-- [s19] 원문: "피고인에게서는 술 냄새가 나고 얼굴이 붉었고 보행상태도 다소 비틀거렸으며" -/
+  f8 : w.looksSober = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -50,7 +52,8 @@ structure Assessments (w : World) : Prop where
   a2 : w.refusalClear
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Refusal w := by
-  refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, Or.inr ⟨?_, ha.a1⟩, Or.inr ⟨?_, ha.a1⟩, Or.inr ⟨hf.f5, hf.f6, ha.a2⟩⟩
+  have hs : Suspicion w := ⟨ha.a1, fun h => by simp [SensorOnly, hf.f8] at h⟩
+  refine ⟨⟨Or.inl hf.f2, Or.inl hf.f3, Or.inr (Or.inl hf.f4)⟩, Or.inr ⟨?_, hs⟩, Or.inr ⟨?_, hs⟩, Or.inr ⟨hf.f5, hf.f6, ha.a2⟩⟩
   · simp [SuspicionEra, byVersion, hf.f1]
   · simp [SuspicionGround, byVersion, hf.f1]
 
@@ -69,7 +72,7 @@ def model : World :=
     suspicion := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

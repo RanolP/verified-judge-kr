@@ -1176,7 +1176,8 @@
       "src": "s31",
       "quote": "원심의 위와 같은 판단은 정당하고"
      },
-     "note": "수긍: s31. s31이 수긍한 원심의 시가 판단은 협찬품 광고를 금전 외의 대가를 받은 용역으로 본 것(a182·a183, s30)이고 그 대가관계가 a180이다. s31이 대가관계를 직접 말하지는 않는다. 검토(2026-12-25): 대법원 s30은 '금전 이외의 대가를 받은 경우'의 시가 법리를 말하고 s31이 그것을 적용해 수긍했으므로 그 전제인 대가관계를 함께 수긍한 것으로 읽었다. 원고의 상고이유(s8·s11·s13)에는 협찬품 대가관계가 없다."
+     "note": "수긍: s31. s31이 수긍한 원심의 시가 판단은 협찬품 광고를 금전 외의 대가를 받은 용역으로 본 것(a182·a183, s30)이고 그 대가관계가 a180이다. s31이 대가관계를 직접 말하지는 않는다. 검토(2026-12-25): 대법원 s30은 '금전 이외의 대가를 받은 경우'의 시가 법리를 말하고 s31이 그것을 적용해 수긍했으므로 그 전제인 대가관계를 함께 수긍한 것으로 읽었다. 원고의 상고이유(s8·s11·s13)에는 협찬품 대가관계가 없다.",
+     "disputed": false
     }
    ],
    "status": "proved",
@@ -1184,7 +1185,19 @@
    "same_case_doctrine": [],
    "goal": "¬ MethodAllowed w",
    "proof": "unfold MethodAllowed\nrw [ha.a1]\nintro h\nrcases h with h | h | ⟨_, h, _⟩\n· simp [hf.f2] at h\n· simp [hf.f2] at h\n· exact absurd (Nat.le_trans h hf.f1) (by decide)",
-   "model": "date := 19991231\nbasis := .receivedValue\nsetting := .nonMoneyConsideration"
+   "model": "date := 19991231\nbasis := .receivedValue\nsetting := .nonMoneyConsideration",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제13조 제1항 제2호",
+      "quote": "금전 이외의 대가를 받는 경우에는 자기가 공급한 재화 또는 용역의 시가",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5032"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

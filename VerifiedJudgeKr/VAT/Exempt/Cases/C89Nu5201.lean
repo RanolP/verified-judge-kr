@@ -36,9 +36,10 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1982.7.20. 과학기술처장관의 기술도입승인을 얻어 그해 12.1.부터" -/
   f4 : ∃ d, w.serviceStartDate = some d ∧ d < 19990101
 
-theorem holding (w : World) (hf : Findings w) : Exempt w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Incidental w → Exempt w := by
+  intro hi
   have hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)
-  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hs⟩
+  have h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hi, hs⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms holding

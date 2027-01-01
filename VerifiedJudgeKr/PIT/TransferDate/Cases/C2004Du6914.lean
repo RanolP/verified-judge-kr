@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 어긋난다(시기 판단에서 처분이 위법하다)
 [s9] 원문: "원심이 이 사건 처분에서 정한 양도소득세의 귀속연도가 실제와 달리 잘못된 위법이 있어 이 사건 처분을 전부 취소한다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: by_law_transfer
+이 판결이 스스로 세운 법리로 증명함: deposit_settles
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -37,13 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.kind = .expropriation
   /-- [s7] 원문: "수용시기를 1998. 9. 30.로 하는 수용재결" -/
   f5 : w.expStart = some 19980930
-  /-- [s7] 원문: "1998. 9. 28. 위 손실보상금이 공탁되고" -/
-  f6 : w.paid = some 19980928
+  /-- [s7] 원문: "원고의 손실보상금 수령거절에 따라 1998. 9. 28. 위 손실보상금이 공탁되고" -/
+  f6 : w.deposit = some (19980928, .refused)
   /-- [s7] 원문: "이 사건 토지에 관하여는 1999. 2. 11. 경기도 명의로 소유권이전등기를 경료" -/
   f7 : w.reg = some 19990211
 
-theorem holding (w : World) (hf : Findings w) : At w .payment := by
-  exact (Timing.payment 19980928 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f6).toAt
+theorem holding (w : World) (hf : Findings w) : ¬ PaymentExcepted w → Timing w .payment 19980928 := by
+  exact fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.deposit 19980928 hf.f4 hf.f6)
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +53,7 @@ def model : World :=
     decreeBefore := some 15969
     kind := .expropriation
     expStart := some 19980930
-    paid := some 19980928
+    deposit := some (19980928, .refused)
     reg := some 19990211 }
 
 theorem consistent : Findings model := by

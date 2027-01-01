@@ -205,16 +205,10 @@
    "court_conclusion": "unlawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s25",
-     "quote": "국세기본법 제47조의3에 따른 과소신고 가산세",
-     "prop": "w.kind = some .underReport"
-    },
-    {
      "name": "f2",
      "src": "s13",
      "quote": "원고에게 그에 대한 관세와 부가가치세의 각 본세를 감면하여 환급하였으나",
-     "prop": "w.baseCancelled = some true"
+     "prop": "w.baseRefunded = some true"
     }
    ],
    "assessments": [],
@@ -225,13 +219,17 @@
     "src": "s26",
     "quote": "위 가산세의 납세의무는 인정될 수 없다"
    },
-   "model": "kind := some .underReport\nbaseCancelled := some true",
+   "model": "baseRefunded := some true",
    "status": "proved",
-   "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2",
+   "goal": "UnlawfulEach w [.underReport, .unpaid]",
+   "proof": "intro k hk h\nsimp at hk\nrcases hk with rfl | rfl <;> exact h.2.1.2.1 hf.f2",
    "same_case_doctrine": [
     "noBaseNoPenalty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "부가가치세 부분이다. s25가 두 가산세(과소신고·납부불성실)를 함께 말한다. 목표가 가산세의 종류를 직접 들므로 `kind`는 전제로 두지 않는다."
   },
   {
    "id": "2015두56120-2",
@@ -250,7 +248,7 @@
      "name": "f2",
      "src": "s13",
      "quote": "원고에게 그에 대한 관세와 부가가치세의 각 본세를 감면하여 환급하였으나",
-     "prop": "w.baseCancelled = some true",
+     "prop": "w.baseRefunded = some true",
      "note": "기한 내 감면신청: s12"
     }
    ],
@@ -262,13 +260,16 @@
     "src": "s33",
     "quote": "관세와 부가가치세의 납부세액이 존재하지 않게 된 이상 가산세도 존재하지 않는다고 판단한 것은 앞서 본 법리에 따른 것으로서"
    },
-   "model": "kind := some .customsShortfall\nbaseCancelled := some true",
+   "model": "kind := some .customsShortfall\nbaseRefunded := some true",
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2",
+   "proof": "intro h\nhave b := h.2.1\nsimp only [BaseDue, hf.f1] at b\nexact b.2.1 hf.f2",
    "same_case_doctrine": [
     "noBaseNoPenalty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

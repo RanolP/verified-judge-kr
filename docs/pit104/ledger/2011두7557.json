@@ -180,45 +180,43 @@
     {
      "name": "f5",
      "src": "s12",
-     "quote": "원고는 미납 잔금을 연체한 상태에서 2006. 4. 28. 소외 2에게 이 사건 아파트에 관한 권리를 1,905,535,500원에 양도",
-     "prop": "w.pricePaid = false"
+     "quote": "전체 분양대금 848,215,000원 중 74,464,500원을 제외한 나머지 분양대금을 모두 납부한 사실",
+     "prop": "w.mostlyPaid = some true",
+     "note": "중도금을 완납하고 잔금 중 1억 8,000만 원도 냈다(같은 문장)"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "2005. 12. 29. 그 소유권보존등기도 마쳐져 잔금 완납시 곧바로 입주가 가능하였던 사실",
+     "prop": "w.readyOnBalance = some true"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s13",
-     "quote": "원고는 그 잔금의 일부만을 완납하면 곧바로 그 취득에 관한 등기를 할 수 있었음에도 불구하고, 미등기양도자산에 관한 양도소득세 중과세 적용을 회피할 의도로 일부 잔금만을 미지급한 상태에서 이 사건 아파트를 양도한 것",
-     "prop": "w.regFeasibleSpecial"
-    },
-    {
-     "name": "a2",
-     "src": "s18",
-     "quote": "조세를 회피하거나 전매이득을 취득하려는 목적이 없었다거나 그 취득에 관한 등기를 하지 아니한 책임을 원고에게 지우는 것이 가혹한 경우에 해당한다고 보기 어렵고",
-     "prop": "¬ (w.noEvasionPurpose ∧ w.harshToBlame)"
-    },
-    {
-     "name": "a3",
-     "src": "s18",
-     "quote": "‘장기할부조건으로 취득한 자산으로서 계약조건에 의하여 취득에 관한 등기가 불가능한 경우’에 해당하지 않는다고 판단하였다",
-     "prop": "¬ w.excludedBy .installment"
+     "quote": "중과세 적용을 회피할 의도로 일부 잔금만을 미지급한 상태에서",
+     "prop": "w.evasiveUnpaid",
+     "disputed": true,
+     "note": "상고이유가 다툰 점이다. 잔금을 거의 다 냈고 바로 등기할 수 있었다는 부분은 사실 f5·f6으로 옮겼다"
     }
    ],
    "goal": "Applies w",
    "doctrines_used": [
     "buyer_position",
-    "reg_feasible_special",
-    "unavoidable"
+    "reg_feasible_special"
    ],
    "status": "proved",
-   "proof": "rw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inr (Or.inl hf.f3), ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f4]\n· exact fun h => h.2.2.2 ha.a1",
-   "model": "transferDate := some 20060428\nasset := .acquireRight\npricePaid := false\nregFeasibleSpecial := True",
-   "note": "f4(양도 당시 원고 명의 취득 등기가 없음): 사실 문장 s12는 원고가 잔금을 연체한 채 권리를 넘겼고 그 뒤 소외 2가 분양회사에 잔금을 내고 소유권이전등기를 마쳤다고 적는다. 원고 명의 등기가 없었다는 직접 구절은 없고 이 경위에서 옮겼다(s13도 원고가 등기를 '할 수 있었음에도' 하지 않았다고 전제한다). a2·a3(단서·예외 부정)은 원심 판단을 s19가 수긍한 것이고 증명에는 쓰지 않았다. 원고가 계약관계에서 빠졌다는 구절은 없어 buyer는 옮기지 않았다. 증명은 판단 전제 a1(등기가 가능했던 특별한 사정)에 기댄다.",
+   "proof": "rw [applies_unregistered hf.f1]\nrefine ⟨?_, Or.inr (Or.inl hf.f3), ?_, ?_⟩\n· simp [Since, hf.f2]\n· simp [Registered, hf.f4]\n· exact fun h => h.2.2.2 ⟨hf.f5, hf.f6, ha.a1⟩",
+   "model": "transferDate := some 20060428\nasset := .acquireRight\nmostlyPaid := some true\nreadyOnBalance := some true\nevasiveUnpaid := True",
+   "note": "f4(양도 당시 원고 명의 취득 등기가 없음): 사실 문장 s12는 원고가 잔금을 연체한 채 권리를 넘겼고 그 뒤 소외 2가 분양회사에 잔금을 내고 소유권이전등기를 마쳤다고 적는다. 원고 명의 등기가 없었다는 직접 구절은 없고 이 경위에서 옮겼다(s13도 원고가 등기를 '할 수 있었음에도' 하지 않았다고 전제한다). a2·a3(단서·예외 부정)은 원심 판단을 s19가 수긍한 것이고 증명에는 쓰지 않았다. 원고가 계약관계에서 빠졌다는 구절은 없어 buyer는 옮기지 않았다. 증명은 판단 전제 a1(등기가 가능했던 특별한 사정)에 기댄다. [2027-01 점검] 특별한 사정을 통째로 받던 판단 전제를 사실 둘(f5·f6)과 회피 의도(a1)로 갈랐다. 쓰지 않던 a2·a3을 지웠다. 예외(부득이한 사정, 장기할부)를 배척한 판단(s18)은 이유가 적혀 있지 않아 증명하지 못했으므로 목표가 결론보다 약하다.",
    "same_case_doctrine": [
     "buyer_position",
-    "reg_feasible_special",
-    "unavoidable"
-   ]
+    "reg_feasible_special"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

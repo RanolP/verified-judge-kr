@@ -43,14 +43,14 @@ structure Findings (w : World) : Prop where
   f10 : w.order = some .transfer
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.rectified = none
-  /-- [s11] 원문: "위 소외 1이 위 대출금을 변제하고 위 근저당권을 말소하여 줄 것을 정지조건으로 하여 이를 반환하기로 한 것으로 보거나" -/
-  f8 : w.claim = some .conditional
+  /-- [s8] 원문: "소외 1은 1994. 6. 29. 피고로부터 이 사건 여관을 임대차보증금 60,000,000원" -/
+  f8 : w.claim = some .present ∨ w.claim = some .conditional
   /-- [s20] 원문: "원고의 전부명령이 압류가 경합된 상태에서 이루어진 것으로서 무효라는 논지는 이유 없다" -/
   f9 : w.objections = [.overlap]
 
 theorem holding (w : World) (hf : Findings w) : Stands w := by
   have hs : serviceDate w = some 19950626 := by simp [serviceDate, hf.f7, hf.f5]
-  refine ⟨⟨hf.f10, Or.inl ⟨_, hs⟩, Or.inl hf.f6, Or.inr (Or.inl hf.f8)⟩, by simp [hf.f9], ?_⟩
+  refine ⟨⟨hf.f10, Or.inl ⟨_, hs⟩, Or.inl hf.f6, hf.f8.elim Or.inl (fun h => Or.inr (Or.inl h))⟩, by simp [hf.f9], ?_⟩
   intro o ho
   rw [hf.f9] at ho
   simp only [List.mem_singleton] at ho

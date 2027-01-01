@@ -157,7 +157,7 @@
     {
      "name": "f1",
      "src": "s19",
-     "quote": "원고 명의로 소유권이전등기를 마치면서",
+     "quote": "2004. 2. 24.경부터 2006. 3. 9.경까지 사이에 이 사건 비조합원용 토지를 포함한 이 사건 전체 사업부지를 매수하여 원고 명의로 소유권이전등기를 마치면서",
      "prop": "w.registeredEarlier"
     },
     {
@@ -183,7 +183,6 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "later_registration",
     "union_money_land"
    ],
    "model": "date := 20090331\nregisteredEarlier := True\nnonMemberShare := True\nunionSource := some .boughtWithTrustedMoney",
@@ -191,7 +190,10 @@
     "union_money_land"
    ],
    "goal": "¬ Liable w ∧ ¬ InspectionTiming w",
-   "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· simp only [Liable, hf.f2] at h\n  exact h.1 (Or.inr hf.f1)\n· have h2 := h.2\n  rw [hf.f4] at h2\n  cases h2"
+   "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· simp only [Liable, hf.f2] at h\n  exact h.1 (Or.inr (Or.inl hf.f1))\n· have h2 := h.2\n  rw [hf.f4] at h2\n  cases h2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

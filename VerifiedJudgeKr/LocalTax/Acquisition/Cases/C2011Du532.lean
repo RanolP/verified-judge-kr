@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s19] 원문: "원고 명의로 소유권이전등기를 마치면서" -/
+  /-- [s19] 원문: "2004. 2. 24.경부터 2006. 3. 9.경까지 사이에 이 사건 비조합원용 토지를 포함한 이 사건 전체 사업부지를 매수하여 원고 명의로 소유권이전등기를 마치면서" -/
   f1 : w.registeredEarlier
   /-- [s20] 원문: "비로소 이 사건 비조합원용 토지를 취득함으로써" -/
   f2 : w.subject = .property
@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w ∧ ¬ InspectionTiming w := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · simp only [Liable, hf.f2] at h
-    exact h.1 (Or.inr hf.f1)
+    exact h.1 (Or.inr (Or.inl hf.f1))
   · have h2 := h.2
     rw [hf.f4] at h2
     cases h2

@@ -199,13 +199,17 @@
    "assessments": [],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "mandate_basis"
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 민법 제766조 제1항의 단기시효가 적용되지 않는다는 점뿐이다. 요건 목표 ¬ ShortLapsed w를 증명했다.",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
    "model": "basis := .mandateBreach",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19의 결론이 피고 2, 피고 3의 단기소멸시효 항변을 배척한 것이 정당하다는 것뿐이고, 이유도 민법 제766조 제1항이 적용되지 않는다는 것이다(s18)"
+   }
   },
   {
    "id": "2020다236848-2",
@@ -222,20 +226,25 @@
      "name": "f1",
      "src": "s25",
      "quote": "피고 1의 상법 제401조의2 제1항 제1호, 제3호, 제399조 제1항에 따른 손해배상채권",
-     "prop": "w.basis = .other",
-     "note": "청구원인이 상법 제401조의2 제1항 제1호·제3호, 제399조 제1항(업무집행지시자 등의 회사에 대한 책임)이라는 소송상 사실이다. 대법원이 s26에서 원심 판단을 수긍했다. (검토) Basis에 이 책임에 맞는 값이 없다: directorThirdParty는 제3자에 대한 책임(제401조)이고, mandateBreach는 '위임관계의 채무불이행책임'인데 법원은 이 책임을 위임관계가 아니라 '상법에 의하여 이사로 의제되는 데 따른 책임'(s24)이라고 했다. 구절보다 더 말하지 않도록 mandateBreach를 '그 밖의 근거'(other)로 고쳤다."
+     "prop": "w.basis = .deemedDirector",
+     "note": "청구원인이 상법 제401조의2 제1항 제1호·제3호, 제399조 제1항(이사로 보는 자의 회사에 대한 책임)이라는 소송상 사실이다."
     }
    ],
    "assessments": [],
    "goal": "¬ ShortLapsed w",
    "doctrines_used": [
-    "not_tort_basis"
+    "art401_2_basis"
    ],
    "status": "proved",
-   "note": "상법 제401조의2 제1항의 책임에 민법 제766조 제1항이 적용되지 않는다는 법리(s24)는 이 판결이 세운 것이고 rules.json의 not_tort_basis(2004다63354, 2005다51471)와 같은 방향이다. 규칙에서는 basis ≠ .tort이면 ShortRunOut이 성립하지 않는다는 것만 쓴다. s25는 소멸시효 항변 전체를 배척했다고 하나 법원이 이유로 든 것은 단기시효 불적용뿐이어서 ¬ ShortLapsed w만 증명했다.",
+   "note": "s25는 소멸시효 항변 전체를 배척했다고 하나 법원이 이유로 든 것은 단기시효 불적용뿐이어서 ¬ ShortLapsed w를 증명했다. 청구의 근거를 '그 밖의 근거'(other)로 적던 것을 이 책임에 맞는 값으로 바꿨다(2027-01). 결론(s25·s26)은 소멸시효 항변 전체를 받아들이지 않은 것이 정당하다는 것이고 일반 채권의 10년이 지나지 않았다는 것은 증명하지 않았으므로 약한 목표로 남긴다(2027-01 검토. 2025다216025-2와 같게).",
    "proof": "exact not_short_of_basis w (by simp [hf.f1])",
-   "model": "basis := .other",
-   "same_case_doctrine": []
+   "model": "basis := .deemedDirector",
+   "same_case_doctrine": [
+    "art401_2_basis"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

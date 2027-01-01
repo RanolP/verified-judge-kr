@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분이 적용한 세율 구분의 요건을 갖췄다(적법)
 [s14] 원문: "중과세율을 적용한 이 사건 처분이 적법하다고 판단한 것은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: buyer_position, reg_feasible_special, unavoidable
+이 판결이 스스로 세운 법리로 증명함: buyer_position, reg_feasible_special
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 양도를 미등기양도자산의 양도로 보아 구 소득세법 제104조 제1항 제3호가 규정한 중과세율을 적용한 이 사건 처분" -/
   f1 : w.applied = .unregistered
@@ -35,24 +35,22 @@ structure Findings (w : World) : Prop where
   f3 : w.asset = .acquireRight
   /-- [s12] 원문: "소외 2는 그 무렵 소외 4 회사에 잔금 74,464,500원을 납부하고 2006. 9. 4. 이 사건 아파트에 관한 소유권이전등기를 마친 사실" -/
   f4 : w.reg = .absent
-  /-- [s12] 원문: "원고는 미납 잔금을 연체한 상태에서 2006. 4. 28. 소외 2에게 이 사건 아파트에 관한 권리를 1,905,535,500원에 양도" -/
-  f5 : w.pricePaid = false
+  /-- [s12] 원문: "전체 분양대금 848,215,000원 중 74,464,500원을 제외한 나머지 분양대금을 모두 납부한 사실" -/
+  f5 : w.mostlyPaid = some true
+  /-- [s12] 원문: "2005. 12. 29. 그 소유권보존등기도 마쳐져 잔금 완납시 곧바로 입주가 가능하였던 사실" -/
+  f6 : w.readyOnBalance = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "원고는 그 잔금의 일부만을 완납하면 곧바로 그 취득에 관한 등기를 할 수 있었음에도 불구하고, 미등기양도자산에 관한 양도소득세 중과세 적용을 회피할 의도로 일부 잔금만을 미지급한 상태에서 이 사건 아파트를 양도한 것" -/
-  a1 : w.regFeasibleSpecial
-  /-- [s18] 원문: "조세를 회피하거나 전매이득을 취득하려는 목적이 없었다거나 그 취득에 관한 등기를 하지 아니한 책임을 원고에게 지우는 것이 가혹한 경우에 해당한다고 보기 어렵고" -/
-  a2 : ¬ (w.noEvasionPurpose ∧ w.harshToBlame)
-  /-- [s18] 원문: "‘장기할부조건으로 취득한 자산으로서 계약조건에 의하여 취득에 관한 등기가 불가능한 경우’에 해당하지 않는다고 판단하였다" -/
-  a3 : ¬ w.excludedBy .installment
+  /-- [s13] 원문: "중과세 적용을 회피할 의도로 일부 잔금만을 미지급한 상태에서" -/
+  a1 : w.evasiveUnpaid
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Applies w := by
   rw [applies_unregistered hf.f1]
   refine ⟨?_, Or.inr (Or.inl hf.f3), ?_, ?_⟩
   · simp [Since, hf.f2]
   · simp [Registered, hf.f4]
-  · exact fun h => h.2.2.2 ha.a1
+  · exact fun h => h.2.2.2 ⟨hf.f5, hf.f6, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -61,11 +59,12 @@ def model : World :=
   { World.base with
     transferDate := some 20060428
     asset := .acquireRight
-    pricePaid := false
-    regFeasibleSpecial := True }
+    mostlyPaid := some true
+    readyOnBalance := some true
+    evasiveUnpaid := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

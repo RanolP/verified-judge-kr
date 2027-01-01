@@ -39,16 +39,18 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: settlement_acquisition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s27] 원문: "1996. 5. 9. 그 대금을 완납" -/
   f1 : w.settled = some 19960509
   /-- [s27] 원문: "1991년 및 1992년 사업연도" -/
   f2 : w.fiscalYear = some 1992
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.specialAcquisition = none
 
 theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.1 ⟨19960509, Or.inr hf.f1, Or.inr ⟨1992, hf.f2, by decide⟩⟩
+  exact h.2.1 ⟨19960509, Or.inr ⟨hf.f1, hf.f3⟩, Or.inr ⟨1992, hf.f2, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,7 +61,7 @@ def model : World :=
     fiscalYear := some 1992 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -73,10 +75,10 @@ namespace I3
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s32] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: admin_restriction
+이 판결이 스스로 세운 법리로 증명함: admin_restriction, restriction_after_release
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a152] 원문: "서울 성동구자양동 680의 68,69대지 1,058.1㎡를 1990. 12. 18. 매입하였는데"
   상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
@@ -90,16 +92,19 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a164] 원문: "위 토지도 1990년 내지 1992년 사업연도 동안"
   상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
   f4 : w.fiscalYear = some 1992
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a164] 원문: "일반업무시설건물에 대한 건축제한도 실제 원고에 대하여는 건축제한 내지 금지로 보아야 할 것이다"
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a152] 원문: "원고는 사옥신축을 위하여"
   상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
-  a1 : w.blocksPurpose
+  f5 : w.boughtToBuild = true
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a153] 원문: "원고가 1991. 5.경 사옥신축을 위한 건축허가를 신청하였으나 다시 제6차 건축제한조치에 의하여 같은 해 5. 6.부터 같은 해 9. 30.까지 연면적 5,000㎡ 이상 또는 6층 이상의 일반업무시설건물에 대한 건축제한이 이루어짐에 따라 같은 해 8. 28. 불허처분이 내려졌고"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f6 : w.plannedBuildRefused = some true
+  /-- [원심 서울고등법원 1999-01-26 선고 95구7927 · a153] 원문: "이러한 일반업무시설에 대한 건축제한은 예정대로 1990. 12. 31. 해제되어"
+  상급심이 수긍함: [s32] "같은 취지의 원심의 판단은 정당하고" -/
+  f7 : w.priorRestrictionUntil = some 19901231
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ RealtyTarget w := by
+theorem holding (w : World) (hf : Findings w) : ¬ RealtyTarget w := by
   intro h
-  exact h.2.2.2.1 ⟨by simp [hf.f2], ha.a1, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
+  exact h.2.2.2.1 ⟨by simp [hf.f2], Or.inr ⟨hf.f5, hf.f6⟩, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by simp [hf.f7], by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -109,10 +114,13 @@ def model : World :=
     acquired := some 19901218
     restriction := some .administrative
     restrictedFrom := some 19910506
-    fiscalYear := some 1992 }
+    fiscalYear := some 1992
+    boughtToBuild := true
+    plannedBuildRefused := some true
+    priorRestrictionUntil := some 19901231 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

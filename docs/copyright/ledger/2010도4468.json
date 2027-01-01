@@ -110,7 +110,10 @@
    "note": "공소사실이 전시 방식의 침해라 이 목표가 결론이다. 복제·전송 침해까지 부정하는 것은 아니다.",
    "same_case_doctrine": [
     "exhibition_scope"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010도4468-2",
@@ -126,7 +129,7 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "번역본 자체가 아니라 그 도서의 표지 사진을",
+     "quote": "번역본 자체가 아니라 그 도서의 표지 사진을 저자·역자·출판연도·면수·가격 등의 표시 및 간략한 소개문과 함께 △△△△△△연구원 인터넷 홈페이지에 링크된 도서출판 □□□ 사이트에 게시하였을 뿐인 사실",
      "prop": "w.postedOnlyCoverAndIntro"
     }
    ],
@@ -135,7 +138,26 @@
    "goal": "NoFalseAttributionPublication w",
    "proof": "exact .introOnly hf.f1",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "저작권법",
+      "article": "제137조 제1호",
+      "quote": "저작자 아닌 자를 저작자로 하여 실명ㆍ이명을 표시하여 저작물을 공표한 자",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "8101"
+     },
+     {
+      "law": "저작권법",
+      "article": "제2조 제25호",
+      "quote": "는 저작물을 공연, 공중송신 또는 전시 그 밖의 방법으로 공중에게 공개하는 경우와 저작물을 발행하는 경우를 말한다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "8101"
+     }
+    ]
+   }
   }
  ]
 }

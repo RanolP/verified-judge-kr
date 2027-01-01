@@ -183,7 +183,8 @@
      "name": "f2",
      "src": "s10",
      "quote": "원고들의 잔금납부의무 및 분양자인 정리회사의 인도 및 소유권이전의무가 모두 미이행 상태였으며",
-     "prop": "w.bothOpen = some true"
+     "prop": "w.openState = some .both",
+     "note": "매수인은 잔금만 남겼으나 그 금액은 적혀 있지 않다."
     },
     {
      "name": "f4",
@@ -197,28 +198,32 @@
      "src": "s10",
      "quote": "원고들로부터 잔금 전액을 지급받고 원고들을 입주시킴으로써 분양계약의 해제가 아닌 이행을 선택한 사실",
      "prop": "w.elected = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s10",
-     "quote": "분양대금을 납부할 원고들의 의무와 아파트를 완공하여 원고들을 입주시키고 소유권을 이전하여 줄 정리회사의 의무가 서로 대등한 대가관계에 있어",
-     "prop": "w.reciprocal"
+     "quote": "분양대금을 납부할 원고들의 의무와 아파트를 완공하여 원고들을 입주시키고 소유권을 이전하여 줄 정리회사의 의무",
+     "prop": "w.pact = some .sale",
+     "note": "분양(매매)계약의 대금지급의무와 소유권 이전의무라는 사실만 옮겼다. 대등한 대가관계라는 말은 전제로 받지 않고 규칙(sale_reciprocal)에서 끌어낸다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "reciprocal_contract",
+    "sale_reciprocal",
     "contract_delay"
    ],
    "goal": "CommonClaim w",
    "status": "proved",
-   "proof": "exact common_of_contractDelay w ⟨hf.f4, ha.a1, hf.f2, Or.inl hf.f3⟩",
-   "model": "act := .cra\ncommence := some 19960206\nbothOpen := some true\nelected := some true\ndelayOfContract := some true\nreciprocal := True",
-   "note": "World의 채권은 실제로 청구한 이행지체 손해배상(위자료)채권이다. 소유권이전등기청구권이 공익채권이라는 것은 ContractDelay 안의 Bilateral로 함께 증명된다. 다툰 것은 손해배상채권이 정리채권인지였고 분양계약의 대가관계(a1)는 다투어지지 않아 순환이 아니다. 파기 사유는 위자료에 관한 법리이고 공익채권이라는 판단은 유지되었다([s14]).",
+   "proof": "exact common_of_contractDelay w ⟨hf.f4, Or.inr (Or.inl hf.f5), by simp [BothOpen, hf.f2], Or.inl hf.f3⟩",
+   "model": "act := .cra\ncommence := some 19960206\nopenState := some .both\nelected := some true\ndelayOfContract := some true\npact := some .sale",
+   "note": "World의 채권은 실제로 청구한 이행지체 손해배상(위자료)채권이다. 소유권이전등기청구권이 공익채권이라는 것은 ContractDelay 안의 Bilateral로 함께 증명된다. 대가관계는 분양계약이라는 사실과 앞선 판결(2001다68068)의 법리에서 끌어낸다. 파기 사유는 위자료에 관한 법리이고 공익채권이라는 판단은 유지되었다([s14]).",
    "same_case_doctrine": [
-    "contract_delay"
-   ]
+    "contract_delay",
+    "sale_reciprocal"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

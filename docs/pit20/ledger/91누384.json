@@ -506,7 +506,11 @@
    "proof": "refine ⟨Or.inr (Or.inl ⟨hf.f1, hf.f2⟩), fun h => ?_⟩\nrcases h with h1 | h1\n· exact h1.2 hf.f1\n· exact absurd (hf.f2.symm.trans h1.1) (by decide)",
    "same_case_doctrine": [
     "finance_interest"
-   ]
+   ],
+   "note": "이자가 이자소득이 아니라 사업소득이라는 데까지 증명했다. 결론 문장(s48)은 원천징수·지급조서 제출 의무가 없어 과세처분이 위법하다는 데까지 말하고, 거기에는 시행령 단서가 무효라는 판단(s61)도 들어 있어 목표가 더 약하다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -118,13 +118,14 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "그들에 대한 구상채권을 행사할 수 없는 상태",
-     "prop": "w.principalNoRecourse = true"
+     "quote": "그 보증채무이행 당시 주채무자인 위 신화제작소나 연대보증인인 남양신화기전주식회사는 이미 도산하였고",
+     "prop": "w.principalNoRecourse = true",
+     "note": "주채무자에게 집행할 재산 등 자력이 전혀 없었다고도 한다"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어",
+     "quote": "연대보증인인 이춘섭, 백용기 등은 행방물명이었으며 위 주채무자나 연대보증인들에게는 집행할 만한 재산이 없는 등 자력이 전혀 없어",
      "prop": "w.noCosuretyClaim = true"
     },
     {
@@ -132,6 +133,13 @@
      "src": "s9",
      "quote": "1984.9.30 대한보험주식회사에",
      "prop": "w.oldLaw = true"
+    },
+    {
+     "name": "f5",
+     "src": "s12",
+     "quote": "피고가 원고의 위 변제금액에 대하여 손금 부인하고",
+     "prop": "w.writeOff = true",
+     "note": "원고가 손금으로 처리했다는 뜻이다"
     }
    ],
    "assessments": [
@@ -140,7 +148,8 @@
      "src": "s13",
      "quote": "업무나 거래행위와 무관한 것이어서 손비로 될 수 없다는 논지는 이유없다",
      "prop": "¬ w.unrelatedGuarantee",
-     "note": "피고의 업무무관 주장 배척(상호보증의 일환)"
+     "disputed": true,
+     "note": "피고가 상고이유로 다툰 점이다. 영업상 상호보증의 일환이었다는 사실(s13)에서 이를 끌어낼 다른 근거를 찾지 못했다"
     }
    ],
    "status": "proved",
@@ -149,14 +158,18 @@
     "quote": "원고가 주채무자나 다른 연대보증인들에 대하여 그 변제금원에 대한 구상권을 행사할 수 없는 상태에 있었다면 원고의 위 구상채권은 회수할 수 없는 채권으로서 원고에게 귀속된 손비의 금액으로 보아 손금에 산입함이 상당하다 할 것이다"
    },
    "doctrines_used": [
-    "guarantee"
+    "guarantee",
+    "loss_recorded"
    ],
    "goal": "Deductible w",
-   "proof": "exact .guaranteeLoss (Or.inl hf.f4) hf.f1 hf.f2 hf.f3 ha.a1\n",
-   "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true\nunrelatedGuarantee := False\noldLaw := true",
+   "proof": "exact .guaranteeLoss (Or.inl hf.f4) hf.f5 hf.f1 hf.f2 hf.f3 ha.a1\n",
+   "model": "guaranteePaid := true\nprincipalNoRecourse := true\nnoCosuretyClaim := true\nunrelatedGuarantee := False\noldLaw := true\nwriteOff := true",
    "same_case_doctrine": [
     "guarantee"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

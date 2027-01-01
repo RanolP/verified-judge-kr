@@ -503,20 +503,30 @@
      "quote": "망인이 지급받을 퇴직금의 액수를 위와 같이 산정한 금액의 65%로 정함이 상당하다고 판단",
      "prop": "w.severancePct = some 65",
      "note": "원심이 줄인 비율이 얼마인지만 옮겼다."
+    },
+    {
+     "name": "f8",
+     "src": "s13",
+     "quote": "위 조항 시행 전후에 퇴직한 근로자들 사이의 퇴직금 액수의 형평성, 망인이 기존에 납입한 운송수입금의 액수 등 그 판시와 같은 사정을 이유로",
+     "prop": "w.cutForEquity = some true",
+     "note": "원심이 무엇을 이유로 줄였는지만 옮겼다."
     }
    ],
    "assessments": [],
-   "model": "taxi := some true\nregion := some .city\nworkFrom := some 20100825\nworkTo := some 20101124\nseveranceByPaid := some 2230769\nseveranceByLaw := some 14942417\nseverancePct := some 65",
+   "model": "taxi := some true\nregion := some .city\nworkFrom := some 20100825\nworkTo := some 20101124\nseveranceByPaid := some 2230769\nseveranceByLaw := some 14942417\nseverancePct := some 65\ncutForEquity := some true",
    "status": "proved",
    "same_case_doctrine": [
     "severance_full"
    ],
    "goal": "SeveranceCutWrong w",
-   "proof": "exact ⟨⟨hf.f1, _, _, hf.f2, hf.f3, by decide⟩, _, _, _, hf.f5, hf.f6, hf.f7, by decide, by decide⟩",
+   "proof": "exact ⟨⟨hf.f1, _, _, hf.f2, hf.f3, by decide⟩, hf.f8, _, _, _, hf.f5, hf.f6, hf.f7, by decide, by decide⟩",
    "doctrines_used": [
     "severance_full"
    ],
-   "note": "미달하는 임금을 받아왔다는 점은 지급된 임금으로 계산한 퇴직금이 최저임금으로 계산한 것보다 적다는 사실로 나타냈다."
+   "note": "미달하는 임금을 받아왔다는 점은 지급된 임금으로 계산한 퇴직금이 최저임금으로 계산한 것보다 적다는 사실로 나타냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

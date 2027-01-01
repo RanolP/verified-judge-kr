@@ -206,29 +206,48 @@
     {
      "name": "f1",
      "src": "s23",
-     "quote": "사업기간(12년 내지 36년, 이하 ‘이 사건 사업기간’이라 한다)의 만료시점에 원고에게 휴게소 등을 무상으로 이전하기로 하는 내용의 협약",
-     "prop": "w.setting = .nonMoneyConsideration"
+     "quote": "그 사업기간(12년 내지 36년, 이하 ‘이 사건 사업기간’이라 한다)의 만료시점에 원고에게 휴게소 등을 무상으로 이전하기로 하는 내용의 협약을 체결한 다음 이 사건 각 사업시행자가 원고로부터 제공받은 토지 위에 휴게소 등을 신축하여 이를 운영한 사실",
+     "prop": "w.setting = .landLeaseWithReversion",
+     "note": "원고는 무상 이전이 토지 제공과 대가관계가 없다고 보아 신고했다(같은 문장). 대가관계는 전제로 받지 않고 규칙에서 끌어낸다."
     },
     {
      "name": "f2",
      "src": "s23",
-     "quote": "휴게소 등의 신축원가도 원고가 제공한 토지의 임대료에 포함된다고 보아",
-     "prop": "w.basis = .receivedValue"
+     "quote": "휴게소 등의 신축원가도 원고가 제공한 토지의 임대료에 포함된다고 보아 그 중 2001년 제1기 내지 2005년 제1기 부가가치세 과세기간에 대응하는 부분을 해당 과세기간의 과세표준에 합산하여 이 사건 부가가치세 부과처분을 하고",
+     "prop": "w.basis = .receivedValue",
+     "note": "처분에 쓴 산정 방법이다. 받을 휴게소 등의 가액(신축원가)을 기준으로 했다."
     },
     {
      "name": "f3",
      "src": "s24",
      "quote": "2001년 제1기 내지 2005년 제1기",
-     "prop": "w.date = 20050101"
+     "prop": "20010101 ≤ w.date ∧ w.date ≤ 20050630",
+     "note": "과세기간의 처음과 끝이다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp only [MethodAllowed, hf.f1]\nintro h\nrcases h with h | h | ⟨_, h, _⟩\n· simp [hf.f2] at h\n· simp [hf.f2] at h\n· exact absurd (Nat.le_trans h hf.f3.2) (by decide)",
    "goal": "¬ MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue\ndate := 20050101",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "model": "setting := .landLeaseWithReversion\nbasis := .receivedValue\ndate := 20010101",
+   "doctrines_used": [
+    "reversionIsRent"
+   ],
+   "same_case_doctrine": [
+    "reversionIsRent"
+   ],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제13조 제1항 제2호",
+      "quote": "금전 이외의 대가를 받는 경우에는 자기가 공급한 재화 또는 용역의 시가",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "6305"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

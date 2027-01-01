@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s53] 원문: "소득세법 시행령 제154조 제1항 소정의 1세대 1주택의 양도에 따른 비과세소득에 해당한다고 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: standing_rebuild_not_counted
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,17 +38,12 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 1991. 12. 24. 서울 송파구 잠실동 22 잠실주공아파트 284동 103호 65.72㎠(이하 ‘이 사건 재건축아파트’라 한다)를, 1998. 1. 14. 서울 송파구 잠실동 101-1 우성아파트 2동 503호 96.65㎡(이하 ‘이 사건 아파트’라 한다)를 각 취득하여 보유하고 있던 중 이 사건 재건축아파트에 대하여 재건축이 시행되어 2003. 2. 8. 사업계획승인이 났다" -/
   f5 : w.others = [{ kind := .building, acquired := some 19911224, disposed := some 20040518, approval := some 20030208 }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s51] 원문: "비록 이 사건 재건축아파트에 대하여 사업계획승인이 난 이후 건물이 아직 멸실되지 아니한 상태라 하더라도 원고로서는 사업계획승인에 따라 이 사건 재건축아파트가 변환된 분양권만을 소유하고 있는 것으로 봄이 더 타당하다" -/
-  a1 : ¬ w.dwelling { kind := .building, acquired := some 19911224, disposed := some 20040518, approval := some 20030208 }
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OneHouse w := by
+theorem holding (w : World) (hf : Findings w) : OneHouse w := by
   refine ⟨by simp [SubjectOk, hf.f2], Or.inl ?_, 20030618, ?_, ?_⟩
   · intro o ho hc
     simp [hf.f5] at ho
     subst ho
-    exact ha.a1 (by simpa [IsHouse] using hc.2.1)
+    exact hc.2.1.1 ⟨20030208, 20030618, rfl, hf.f4, by decide, by decide⟩
   · exact Or.inl ⟨hf.f4, Or.inl (by simp [hf.f2])⟩
   · simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f1, hf.f3, hf.f4]
     exact Or.inl ⟨19980114, Or.inl rfl, by decide⟩
@@ -59,11 +56,10 @@ def model : World :=
     decreeBefore := some 18044
     acquired := some 19980114
     transfer := some 20030618
-    others := [{ kind := .building, acquired := some 19911224, disposed := some 20040518, approval := some 20030208 }]
-    dwelling := fun _ => False }
+    others := [{ kind := .building, acquired := some 19911224, disposed := some 20040518, approval := some 20030208 }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

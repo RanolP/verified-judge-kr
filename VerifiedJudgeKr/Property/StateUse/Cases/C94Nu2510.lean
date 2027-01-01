@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [m1] 원문: "국유재산법 제51조" -/
+  /-- [s8] 원문: "변상금 및 그 기준이 되는 사용료의 산정을 위한 국유재산가액의 평가" -/
   f1 : w.regime = .state
   /-- [s8] 원문: "이와 같이 무단점용부분이 형질변경에 의하여 임야에서 대지로 된 경우 피고가 그 현황을 대지로 보고 그 재산가액을 평가하여 이를 기초로 변상금을 산정한" -/
   f2 : w.valuedOn = some .altered
@@ -36,10 +36,11 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1985년경 국유림인 속초시 (주소 1 생략) 국유림 554,396㎡중 460㎡를 임야에서 대지로 형질변경하여 주차장 및 창고로 무단점용하고 또 1989.9.경 위 국유림 중 457㎡를 임야에서 대지로 형질변경하여 정원으로 무단점용하고 있는 사실, 피고가 1993.5.17.자로 원고에게 변상금 부과처분을 함에 있어서" -/
   f4 : w.ownerChanged = some false
 
-theorem holding (w : World) (hf : Findings w) : ValuationWrong w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ValuationWrong w := by
+  intro hs
   obtain ⟨d, hd, hle⟩ := hf.f3
   have hlt : d < 20090731 := Nat.lt_of_le_of_lt hle (by decide)
-  exact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩
+  exact ⟨hs, .altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩
 
 #assert_no_extra_axioms holding
 

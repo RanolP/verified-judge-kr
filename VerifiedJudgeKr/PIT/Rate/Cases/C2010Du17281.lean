@@ -26,7 +26,8 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [s26] 원문: "이 사건 부칙조항에 따라 이 사건 가중세율조항을 적용하여 이 사건 처분의 위법 여부를 판단한 것" -/
+  /-- [원심 부산고등법원 2010-07-14 선고 2010누1873 · a15] 원문: "나머지 토지 2,429㎡는 비사업용 토지에 해당한다고 보아 중과세율 60%를 적용하여"
+  상급심에서 파기·배척되지 않음: 대법원이 다투지 않고 전제한 원심·제1심의 처분 경위·인정사실이다. -/
   f1 : w.applied = .nonBusinessLand
   /-- [s16] 원문: "이 사건 토지를 보유하다가 제3자에게 양도한 이 사건" -/
   f2 : w.asset = .realEstate
@@ -41,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [s34] 원문: "이 사건 토지가 2006. 11. 15. 도시지역에 편입된 이상" -/
   f6 : w.urbanDay = some 20061115
 
-theorem holding (w : World) (hf : Findings w) : UrbanFarmNonBiz w := by
-  exact ⟨hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : w.applied = .nonBusinessLand ∧ UrbanFarmNonBiz w := by
+  exact ⟨hf.f1, hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 

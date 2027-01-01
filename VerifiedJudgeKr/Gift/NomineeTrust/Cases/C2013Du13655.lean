@@ -34,17 +34,15 @@ structure Findings (w : World) : Prop where
   /-- [s38] 원문: "C.C.C.를 대표하여 원고 1과 명의신탁약정에 관한 합의를 하였으며" -/
   f4 : w.consent = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s40] 원문: "열림기술이 코스닥 시장 상장심사를 통과할 수 있도록 하기 위한 뚜렷한 이유에서 이루어졌다고 인정할 수 있고, 그 명의신탁에 부수하여 사소한 조세경감이 생긴 것에 불과하다고 봄이 타당하다" -/
-  a1 : ¬ w.avoidance
+  /-- [s40] 원문: "열림기술이 코스닥 시장 상장심사를 통과할 수 있도록 하기 위한 뚜렷한 이유에서 이루어졌다고 인정할 수 있고" -/
+  a1 : w.reason = .other
+  /-- [s40] 원문: "그 명의신탁에 부수하여 사소한 조세경감이 생긴 것에 불과하다고 봄이 타당하다" -/
+  a2 : w.saving = .minor
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f2
-  have _ := hf.f3
-  have _ := hf.f4
-  refine excepted_of_no_avoidance w ?_ ha.a1
-  simp [Has, hf.f1]
+  exact excepted_of_no_avoidance w (by simp [Has, hf.f1]) (by simp [ha.a1, ha.a2])
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +52,12 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     record := .shareRegister
-    consent := some true }
+    consent := some true
+    reason := .other
+    saving := .minor }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

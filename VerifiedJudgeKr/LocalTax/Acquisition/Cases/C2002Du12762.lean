@@ -27,13 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s7] 원문: "이 사건 아파트" -/
+  /-- [s7] 원문: "재개발사업 시행인가일 이후에 사업구역내 토지와 건물을 취득하여 조합원의 지위를 승계한" -/
   f1 : w.subject = .redevelopment
   /-- [s7] 원문: "조합의 분양처분 고시는 아직 행하여지지 아니하였는데" -/
   f2 : ¬ w.allotmentNotified
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+  simp [Liable, RedevelopmentLiable, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

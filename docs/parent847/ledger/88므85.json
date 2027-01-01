@@ -234,8 +234,8 @@
    "old_note": "사실상 이혼 중 포태한 자의 인지청구",
    "court_conclusion": "allowed",
    "conclusion": {
-    "src": "s22",
-    "quote": "이 사건 인지청구에 이른 것은 적법하다"
+    "src": "s29",
+    "quote": "청구인이 이사건 인지청구를 할 수 있다고 본 원심의 조치는 정당하고"
    },
    "findings": [
     {
@@ -246,8 +246,8 @@
     },
     {
      "name": "f2",
-     "src": "s19",
-     "quote": "사실상 이혼에 합의하고 장기간 별거 중에",
+     "src": "s33",
+     "quote": "실제로는 그 이전인 1952.8.경부터 이혼하기로 합의하여 서로 별거하던 중 1955.8.경부터 피청구인과 정교관계를 맺어 1956.10.6 그 사이에서 청구인을 출산한 사실",
      "prop": "w.living = some .deFactoDivorced"
     }
    ],
@@ -259,10 +259,13 @@
    "goal": "OpenAction w",
    "proof": "exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inl (Or.inr (Or.inl hf.f2))))⟩",
    "model": "suit := some .recognition\nliving := some .deFactoDivorced",
-   "note": "포태 무렵의 생활은 s17-s20(원심이 적법하게 확정한 사실)에서 옮겼고 s33(1952. 8.경부터 이혼하기로 합의하여 별거, 1956. 10. 6. 출산)과 같다. 법원은 청구인이 친생자관계부존재확인 심판을 먼저 거친 사정도 함께 적었으나 규칙은 이를 요건으로 하지 않는다.",
+   "note": "포태 무렵의 생활은 대법원이 수긍한 원심 인정(s33)에서 옮겼고 s17-s20과 같다. 법원은 먼저 확정된 각하 심판의 기판력이 미치지 않는다는 판단도 했다(s23-s28). 규칙에 없어 목표가 결론보다 약하다.",
    "same_case_doctrine": [
     "presumption_scope"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

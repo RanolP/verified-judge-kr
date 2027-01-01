@@ -52,25 +52,27 @@ namespace I2
 
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s27] 원문: "원심의 위 조치는 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: holding_burden
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
+  /-- [s22] 원문: "소외 주식회사 대림가스의 주주명부에" -/
+  f1 : w.role = .shareholder
   /-- [s26] 원문: "원고가 1979년도 및 1980년도에 위 회사의 주주이었음을 인정할 아무런 증거가 없고 오히려 위 회사의 주주명부의 기재에 의하면 그 주주가 아니었음이 분명하고" -/
-  f1 : w.role = .other
-  /-- [s26] 원문: "위 회사의 주주명부의 기재에 의하면 그 주주가 아니었음이 분명하고" -/
   f2 : ∀ h, h ∈ w.holders → h.rel ≠ .self
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_role w (by simp [hf.f1]) (by simp [EligibleRole, hf.f1]) (by simp [hf.f1])
+  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => absurd hs (hf.f2 x hx)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    role := .other }
+    role := .shareholder }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
@@ -86,6 +88,8 @@ namespace I3
 
 법원의 결론: 제2차 납세의무를 지지 않는다
 [s27] 원문: "원심의 위 조치는 수긍이 가고"
+
+이 판결이 스스로 세운 법리로 증명함: holding_burden
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/

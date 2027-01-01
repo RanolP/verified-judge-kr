@@ -117,29 +117,42 @@
      "prop": "w.decreeBefore = some 12564"
     },
     {
-     "name": "f3",
+     "name": "f4",
      "src": "s9",
-     "quote": "이 사건 건물은 그 양도 당시 주거용부분의 면적이 비주거용의 면적보다 작은 사실을 알 수 있으므로",
-     "prop": "∃ d o, w.dwellingArea = some d ∧ w.otherArea = some o ∧ d < o",
-     "note": "대법원이 원심이 배척하지 않은 증거로 스스로 인정한 사실이다. 면적 수치는 판결문에 없어 대소 관계만 적었다. 다만 대법원은 양도 당시 이용실태를 다시 심리하라고 환송했다."
+     "quote": "건물 본체의 전부와 별체의 상당부분은 병원용도인 상태에서 빈집으로 방치되어 있어서",
+     "prop": "w.partUse = some .business",
+     "note": "쟁점 부분(주거용 이외의 부분)은 병원 용도인 상태의 건물이다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s9",
-     "quote": "건물 본체의 전부와 별체의 상당부분은 병원용도인 상태에서 빈집으로 방치되어 있어서",
-     "prop": "w.otherPurpose",
-     "note": "쟁점 부분(주거용 이외의 부분)이 병원 용도, 곧 주택 외의 다른 목적의 건물이라는 판단."
+     "quote": "이 사건 건물은 그 양도 당시 주거용부분의 면적이 비주거용의 면적보다 작은 사실을 알 수 있으므로",
+     "prop": "∃ d o, w.dwellingArea = some d ∧ w.otherArea = some o ∧ d < o",
+     "disputed": true,
+     "note": "대법원이 원심이 배척하지 않은 증거로 본 것이지만, 양도 당시 이용실태를 다시 심리확정하라고 환송했으므로(s13) 확정된 사실이 아니라 판단으로 받는다. 면적 수치는 판결문에 없어 대소 관계만 적었다."
     }
    ],
    "goal": "MixedExcluded w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨d, o, hd, ho, h⟩ := hf.f3\nexact ⟨ha.a1, d, o, hd, ho, Nat.le_of_lt h⟩",
-   "model": "transfer := some 19881228\ndecreeBefore := some 12564\ndwellingArea := some 1\notherArea := some 2\notherPurpose := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ⟨1, 2, ?_, ?_, ?_⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
-   "note": "파기환송 판결이지만 대법원은 양도 당시 주거용 면적이 비주거용 면적보다 작다는 사실을 스스로 인정하고 구 시행령 제15조 제3항 단서에 따라 주거용 이외의 건물은 주택으로 볼 수 없다고 판단했다. 그 부분의 결론(과세)만 이 쟁점으로 옮겼다. 모델의 면적 값(1, 2)은 판결문의 수치가 아니라 대소 관계를 만족시키는 예시다.",
+   "proof": "obtain ⟨d, o, hd, ho, h⟩ := ha.a1\nexact ⟨Or.inr hf.f4, d, o, hd, ho, Nat.le_of_lt h⟩",
+   "model": "transfer := some 19881228\ndecreeBefore := some 12564\ndwellingArea := some 1\notherArea := some 2\npartUse := some .business",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨⟨1, 2, ?_, ?_, ?_⟩⟩⟩ <;> simp [model, World.base]",
+   "note": "파기환송 판결이지만 대법원은 양도 당시 주거용 면적이 비주거용 면적보다 작다고 보고 구 시행령 제15조 제3항 단서에 따라 주거용 이외의 건물은 주택으로 볼 수 없다고 판단했다. 그 부분의 결론(과세)만 이 쟁점으로 옮겼다. 모델의 면적 값(1, 2)은 판결문의 수치가 아니라 대소 관계를 만족시키는 예시다. 2027-01: \"다른 목적의 건물\"이라는 판단 전제를 병원 용도라는 사실과 조문(제15조 제3항)으로 바꾸고, 환송 뒤 다시 심리할 면적 대소는 인정사실에서 판단 전제로 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제15조 제3항",
+      "quote": "다만, 주택의 면적이 주택이외의 면적보다 작거나 같을 때에는 주택부분 이외의 건물은 주택으로 보지 아니한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12509"
+     }
+    ]
+   },
    "same_case_doctrine": []
   },
   {

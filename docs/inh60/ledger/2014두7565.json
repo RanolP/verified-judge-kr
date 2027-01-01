@@ -164,6 +164,12 @@
      "quote": "매매가액을 2005. 8. 9. 소외 2와 47억 원으로, 2008. 4. 26. 소외 3 등과 32억 원으로 각 약정한 적은 있으나",
      "prop": "(∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.date = some 20050809 ∧ e.amount = 4700000000) ∧ (∃ e, e ∈ w.evidence ∧ e.kind = .sale ∧ e.date = some 20080426 ∧ e.amount = 3200000000)",
      "note": "원심 인정사실이고 대법원이 s15에서 수긍했다. 이 매매는 이 사건 각 토지와 인접 임야 2필지를 함께 대상으로 한 것이어서 own(해당 재산 자체의 가액) 필드는 말하지 않았다. 원고들이 시가라고 주장한 매매가액이다(s13 \"원고들이 주장하는 매매가액\")."
+    },
+    {
+     "name": "f6",
+     "src": "s13",
+     "quote": "피고가 이 사건 각 토지의 가액을 상증세법 제61조 제1항 제1호 본문에 따라 개별공시지가로 평가하여",
+     "prop": "w.publicPriceUsed = true"
     }
    ],
    "assessments": [
@@ -172,26 +178,48 @@
      "src": "s13",
      "quote": "원고들이 주장하는 매매가액은 이 사건 각 토지의 객관적 가치를 적정하게 반영한 것으로 볼 수 없고",
      "prop": "∀ e, e ∈ w.evidence → (e.date = some 20050809 ∨ e.date = some 20080426) → ¬ w.sound e",
-     "note": "원심 판단이고 대법원이 s15에서 수긍했다. 원고들이 주장한 매매가액은 2005. 8. 9. 자와 2008. 4. 26. 자 약정 2건이다."
+     "note": "원심 판단이고 대법원이 s15에서 수긍했다. 원고들이 주장한 매매가액은 2005. 8. 9. 자와 2008. 4. 26. 자 약정 2건이다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s13",
      "quote": "달리 이 사건 각 토지의 시가를 인정할 자료도 없으므로",
      "prop": "∀ e, e ∈ w.evidence → ¬ (e.date = some 20050809 ∨ e.date = some 20080426) → ¬ MarketValue w e",
-     "note": "원심 판단이고 대법원이 s15에서 수긍했다. 닫힌 목록이 아니라 판단 전제로 받았다."
+     "note": "원심 판단이고 대법원이 s15에서 수긍했다. 닫힌 목록이 아니라 판단 전제로 받았다.",
+     "disputed": false
     }
    ],
-   "goal": "HardToAssess w",
+   "goal": "LandPriceRight w",
    "doctrines_used": [
     "objective_value"
    ],
    "status": "proved",
-   "proof": "intro e he\ncases Classical.em (e.date = some 20050809 ∨ e.date = some 20080426) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h)\n| inr h => exact ha.a2 e he h",
-   "model": "act := some .ietga\ncause := .inheritance\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 4700000000, date := some 20050809, own := true }, { kind := .sale, amount := 3200000000, date := some 20080426, own := true }]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ h\n  exact h\n· intro e he hn hm\n  exact not_market_of_not_sound (fun h => h) hm",
-   "note": "개별공시지가 평가(법 제61조 제1항 제1호)를 법령대로 적용했다는 판단을 따로 말하는 구절이 없다(s13의 \"이 사건 처분은 적법하다\"는 결론 자체다). 그래서 w.suppApplied를 전제로 두지 않았고 결론 전체(Lawful w)가 아니라 요건 하나(HardToAssess w)만 증명했다. 판결문에 상속개시일의 날짜가 없어 baseDate는 옮기지 못했다(2008. 6. 13. 직후라고만 나온다).",
-   "same_case_doctrine": []
+   "proof": "refine ⟨by simp [NewLaw, hf.f1], hf.f3, hf.f4, hf.f6, ?_⟩\nintro e he\ncases Classical.em (e.date = some 20050809 ∨ e.date = some 20080426) with\n| inl h => exact not_market_of_not_sound (ha.a1 e he h)\n| inr h => exact ha.a2 e he h",
+   "model": "act := some .ietga\ncause := .inheritance\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 4700000000, date := some 20050809, own := true }, { kind := .sale, amount := 3200000000, date := some 20080426, own := true }]\npublicPriceUsed := true",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨⟨_, List.mem_cons_self _ _, rfl, rfl, rfl⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ h\n  exact h\n· intro e he hn hm\n  exact not_market_of_not_sound (fun h => h) hm",
+   "note": "\"시가를 산정하기 어려운 경우\"(HardToAssess w) 하나만 말하던 목표를, 법 제61조 제1항 제1호 본문의 방법(개별공시지가)으로 평가한 것이 옳다는 데까지 올렸다. 판결문에 상속개시일의 날짜가 없어 baseDate는 옮기지 못했다(2008. 6. 13. 직후라고만 나온다). 매매가액이 객관적 가치를 반영하지 않는다는 판단은 다툰 점이고 전제로 남는다. 헌법 위반 주장(s11)은 목표가 말하지 않는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법",
+      "article": "제60조 제3항",
+      "quote": "시가를 산정하기 어려운 경우에는 당해 재산의 종류ㆍ규모ㆍ거래상황등을 감안하여 제61조 내지 제65조에 규정된 방법에 의하여 평가한 가액에 의한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8863"
+     },
+     {
+      "law": "상속세및증여세법",
+      "article": "제61조 제1항 제1호",
+      "quote": "개별공시지가(이하 \"個別公示地價\"라 한다)",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8863",
+      "note": "토지의 평가방법이다(본문)"
+     }
+    ]
+   }
   }
  ]
 }

@@ -307,7 +307,10 @@
    "model": "accountingFraudByHead := true\nbonusOnFraud := true\nbonusBreachOfTrust := true",
    "same_case_doctrine": [
     "fraud_bonus"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2022두42020-4",

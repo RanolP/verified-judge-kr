@@ -32,8 +32,12 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고의 명의로 소유권이전등기를 마친" -/
   f3 : w.registeredOwn
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ NonTaxed w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w := by
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact Or.inl ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 

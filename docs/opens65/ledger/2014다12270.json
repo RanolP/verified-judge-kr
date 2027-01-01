@@ -110,9 +110,9 @@
    "court_conclusion": "no_reduce",
    "conclusion": {
     "src": "s13",
-    "quote": "2009. 4.분부터 2009. 12.분까지의 퇴직연금은 급여를 제한할 근거가 없다"
+    "quote": "위 입법의 공백 기간에 이행기가 도래한 퇴직수당과 2009. 4.분부터 2009. 12.분까지의 퇴직연금은 급여를 제한할 근거가 없다"
    },
-   "note": "같은 문장은 2009년에 이행기가 온 퇴직수당도 감액할 근거가 없다고 했으나, 쟁점의 급여분인 연금만 옮겼다.",
+   "note": "2009년에 이행기가 온 퇴직수당과 퇴직연금을 함께 다룬다. 사립학교교직원 연금법 제42조가 준용하는 제64조에도 법률 제9908호 부칙 제1조 단서가 같은 소급 규정을 두었다가 위헌이 됐다(s12).",
    "findings": [
     {
      "name": "f1",
@@ -137,14 +137,9 @@
     {
      "name": "f4",
      "src": "s13",
-     "quote": "2009. 4.분부터 2009. 12.분까지의 퇴직연금",
-     "prop": "w.dueFrom = some 200904"
-    },
-    {
-     "name": "f5",
-     "src": "s13",
-     "quote": "2009. 4.분부터 2009. 12.분까지의 퇴직연금",
-     "prop": "w.dueTo = some (.until_ 200912)"
+     "quote": "위 입법의 공백 기간에 이행기가 도래한 퇴직수당과 2009. 4.분부터 2009. 12.분까지의 퇴직연금",
+     "prop": "∃ a b, w.dueFrom = some a ∧ w.dueTo = some (.until_ b) ∧ 200904 ≤ a ∧ a ≤ b ∧ b ≤ 200912",
+     "note": "퇴직수당은 2009. 4.경 지급됐고(s12) 연금은 2009. 4.분부터 12.분까지다. 어느 쪽이든 이 범위 안이므로 둘 다에 대한 결론이 된다."
     },
     {
      "name": "f6",
@@ -156,15 +151,27 @@
    ],
    "goal": "NowhereReduced w",
    "doctrines_used": [
-    "installments_after_2010",
-    "struck_reaches_pending"
+    "struck_reaches_pending",
+    "old_text_expired"
    ],
    "status": "proved",
-   "proof": "exact nowhereReduced_2009 w hf.f6 hf.f3 (by simp [Governs, hf.f1, hf.f2]) hf.f4 hf.f5 (by decide) (by decide) (by decide)",
+   "proof": "obtain ⟨a, b, ha, hb, h1, h2, h3⟩ := hf.f4\nexact nowhereReduced_2009 w hf.f6 hf.f3 (by simp [Governs, hf.f1, hf.f2]) ha hb (Nat.le_trans (by decide) h1) h2 h3",
    "model": "scheme := some .school\npart := some .whole\nreason := some .sentence\ndueFrom := some 200904\ndueTo := some (.until_ 200912)\nsuitStage := some .pending",
    "same_case_doctrine": [
-    "installments_after_2010"
-   ]
+    "old_text_expired"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제64조 제1항(법률 제9905호 부칙 제1조)",
+      "quote": "이 법은 공포한 날이 속하는 달의 다음달 1일부터 시행한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "9905"
+     }
+    ]
+   }
   },
   {
    "id": "2014다12270-2",
@@ -245,15 +252,20 @@
    ],
    "goal": "ReducedThroughout w",
    "doctrines_used": [
-    "installments_after_2010"
+    "installments_after_2010",
+    "pension_cut_equal"
    ],
    "status": "proved",
    "proof": "refine reducedThroughout_new w hf.f3 (Or.inr (Or.inl ⟨hf.f2, hf.f1⟩)) hf.f6 hf.f8 hf.f4 (by decide) (by decide) (Or.inl hf.f5) ?_\nrefine ⟨hf.f7, Or.inr ⟨_, hf.f8⟩, ⟨_, hf.f9, _, List.mem_singleton.mpr rfl, Or.inl hf.f2, ?_⟩, Or.inr (Or.inr ⟨Or.inl ⟨hf.f2, hf.f1⟩, Or.inl hf.f10⟩)⟩\nintro _ h\nsimp [ExemptNegligence] at h",
    "model": "scheme := some .school\npart := some .whole\nreason := some .sentence\ndueFrom := some 201001\ndueTo := some .onward\npay := some .pension\npenalty := some .imprisonment\nfinalOn := some 20090312\ncrimes := some [⟨.inService, .intent, false⟩]\nschoolRole := some .teacher",
    "same_case_doctrine": [
-    "installments_after_2010"
+    "installments_after_2010",
+    "pension_cut_equal"
    ],
-   "note": "평등·소급입법 위반 여부(s14)는 규칙에 없다. 재직 중 범행은 재직 중 동료교사에 대한 범행으로 선고받았다는 s11에서 읽었다. 퇴직수당은 이 쟁점에 넣지 않았다."
+   "note": "평등 위반이 아니라는 판단(s14, s15)은 이 판결에만 있어 법리 `pension_cut_equal`로 적었다. 재직 중 범행은 재직 중 동료교사에 대한 범행으로 선고받았다는 s11에서 읽었다. 퇴직수당은 이 쟁점에 넣지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

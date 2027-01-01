@@ -252,10 +252,10 @@
     },
     {
      "name": "f3",
-     "src": "s25",
-     "quote": "소외 1, 소외 2를 원고의 근로자로 하여 고용보험피보험자 취득신고를 하고",
-     "prop": "w.reqFact = some .other",
-     "note": "피보험자로 신고한 사람이 근로자가 아닌 사안은 ReqFact의 다른 유형에 들어가지 않아 유형 밖의 사실로 적었다. 요건을 갖췄는지는 말하지 않는다."
+     "src": "s15",
+     "quote": "소외 1, 소외 2는 원고의 근로자가 아님에도 허위로 고용보험에 가입시켜 휴직대상자에 포함시켰다는 이유로",
+     "prop": "w.reqFact = some .listedOutsider",
+     "note": "처분사유의 내용이다. 두 사람이 정말 근로자가 아닌지는 말하지 않는다."
     },
     {
      "name": "f4",
@@ -267,14 +267,8 @@
      "name": "f5",
      "src": "s29",
      "quote": "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다",
-     "prop": "w.grossPaid = some 37199030"
-    },
-    {
-     "name": "f6",
-     "src": "s29",
-     "quote": "합계 37,199,030원(그 중 소외 1에 대한 지원금은 3,139,633원, 소외 2에 대한 지원금은 2,543,112원)을 고용유지지원금으로 지급받았다",
-     "prop": "∃ l, w.legitPaid = some l ∧ 31516285 ≤ l",
-     "note": "37,199,030 − 3,139,633 − 2,543,112 = 31,516,285. 처분사유(s15)는 소외 1·2에 관한 것뿐이고 나머지 근로자 몫이 정당한 것은 다투어지지 않았다."
+     "prop": "w.grossPaid = some 5682745",
+     "note": "처분사유가 든 두 사람 몫: 3,139,633 + 2,543,112 = 5,682,745원"
     }
    ],
    "assessments": [],
@@ -283,10 +277,13 @@
     "fraud_amount_only"
    ],
    "status": "proved",
-   "proof": "obtain ⟨l, h6, hl⟩ := hf.f6\nsimp only [NoGround, hf.f2]\nrefine Or.inr ⟨37199030, 37199030 - l, hf.f4, ?_, ?_⟩\n· simp only [RefundCap, hf.f1, hf.f3]\n  exact ⟨_, _, hf.f5, h6, rfl⟩\n· have h : (0 : Int) < l := Int.lt_of_lt_of_le (by decide) hl\n  exact Int.sub_lt_self _ h",
-   "model": "reqFact := some .other\nordered := some 37199030\ngrossPaid := some 37199030\nlegitPaid := some 31516285",
-   "note": "반환명령 가운데 5,682,770원을 넘는 부분의 쟁점이다. 다툰 점은 부정과 무관한 다른 근로자 몫까지 반환을 명할 수 있는지(법리)이고, 결론은 금액과 fraud_amount_only 법리에서 나온다. 소외 1·2의 근로자성은 다툰 점이어서, 두 사람 몫이 정당한지는 정하지 않고 나머지 근로자 몫(37,199,030 - 3,139,633 - 2,543,112 = 31,516,285원) 이상이 정당하다는 것만 옮겼다. 나머지 몫은 다투지 않았다. 판결문의 근로자별 금액을 더하면 5,682,745원이어서 법원이 쓴 5,682,770원과 25원 다르다. 개별 금액을 그대로 썼고 결론에는 영향이 없다. 법원은 대법원 2003두9640 판결을 인용했다.",
-   "same_case_doctrine": []
+   "proof": "simp only [NoGround, hf.f2]\nrefine Or.inr ⟨37199030, 5682745, hf.f4, ?_, by decide⟩\nsimp only [RefundCap, hf.f1, hf.f3]\nexact hf.f5",
+   "model": "reqFact := some .listedOutsider\nordered := some 37199030\ngrossPaid := some 5682745",
+   "note": "반환명령 가운데 5,682,770원을 넘는 부분의 쟁점이다. 다툰 점은 부정과 무관한 다른 근로자 몫까지 반환을 명할 수 있는지(법리)이고, 결론은 처분사유가 든 두 사람 몫의 금액과 fraud_amount_only 법리에서 나온다. 소외 1·2의 근로자성은 다툰 점이어서 정하지 않았다. 두 사람이 근로자라면 상한은 더 낮아지므로 결론은 같다. 판결문의 근로자별 금액을 더하면 5,682,745원이어서 법원이 쓴 5,682,770원과 25원 다르나 결론에는 영향이 없다. 법원은 대법원 2003두9640 판결을 인용했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003구합8144-2",

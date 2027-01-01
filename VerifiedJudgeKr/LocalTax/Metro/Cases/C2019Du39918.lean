@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과하지 않는다
 [s39] 원문: "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아 중과세율 적용의 대상에서 제외되어야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: store_lease
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2016. 12. 27. 법률 제14475호로 개정되기 전의 것) 제13조 제2항 제1호" -/
   f1 : w.lawBefore = some 14475
@@ -41,16 +43,20 @@ structure Findings (w : World) : Prop where
   f7 : w.eventPlace = some .seoul
   /-- [s9] 원문: "원고는 2013. 4. 10. 수원시 권선구 (주소 생략) 주차장용지 2,409㎡(이하 ‘이 사건 토지’라 한다)를 취득하고" -/
   f8 : w.acqDate = some 20130410
+  /-- [s11] 원문: "원고는 전체 매장면적 1,616.35㎡ 중 212.3㎡(이하 ‘이 사건 건물 부분’이라 한다)를 제외한 나머지 부분에서 ‘(상호 생략)’이라는 상호로 농수산물, 공산품 등의 도·소매업을 영위하고 있다" -/
+  f9 : w.industry = some .distribution
+  /-- [s12] 원문: "이 사건 건물 부분을 의류나 애견용품 등의 판매점, 미용원, 일반음식점 등의 용도로 각각 임대하였다" -/
+  f10 : w.useMode = some .storeLease
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s37] 원문: "원고가 이 사건 건물에서 영위하는 도·소매업이 구 지방세법 제13조 제4항, 구 지방세법 시행령 제26조 제4항 제2호에서 임대가 불가피하다고 인정되는 업종으로 규정한 유통산업에 해당한다는 점은 분명하다" -/
-  a1 : w.exemptIndustry
-  /-- [s39] 원문: "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아" -/
-  a2 : w.directUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExemptUse w := by
-  exact ⟨ha.a1, ha.a2⟩
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  have hnew : NewRegime w := ⟨hf.f3, hf.f4⟩
+  refine Or.inr ⟨hf.f3, Or.inl ⟨⟨by simp [hf.f9, IndustryListed, hnew], by simp [hf.f10, hf.f9, hnew]⟩, Or.inr (Or.inr ⟨hnew, hf.f9, hf.f10⟩), ?_⟩⟩
+  rintro ⟨_, _, h, _⟩
+  rcases h with h | ⟨d, hd, hlt⟩
+  · simp [decreeLacks, hf.f2] at h
+  · simp [taxDate, hf.f4, hf.f8] at hd
+    subst hd
+    exact absurd hlt (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -63,11 +69,11 @@ def model : World :=
     eventDate := some 20121024
     eventPlace := some .seoul
     acqDate := some 20130410
-    exemptIndustry := True
-    directUse := True }
+    industry := some .distribution
+    useMode := some .storeLease }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -80,9 +86,11 @@ namespace I2
 
 법원의 결론: 중과하지 않는다
 [s39] 원문: "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아 중과세율 적용의 대상에서 제외되어야 한다"
+
+이 판결이 스스로 세운 법리로 증명함: store_lease
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2016. 12. 27. 법률 제14475호로 개정되기 전의 것) 제13조 제2항 제1호" -/
   f1 : w.lawBefore = some 14475
@@ -100,16 +108,20 @@ structure Findings (w : World) : Prop where
   f7 : w.eventPlace = some .seoul
   /-- [s9] 원문: "2013. 12. 30. 이 사건 토지에 지상 3층 및 옥탑 면적 합계 4,960.93㎡의 건물(이하 ‘이 사건 건물’이라 한다)을 신축하여 취득하고" -/
   f8 : w.acqDate = some 20131230
+  /-- [s11] 원문: "원고는 전체 매장면적 1,616.35㎡ 중 212.3㎡(이하 ‘이 사건 건물 부분’이라 한다)를 제외한 나머지 부분에서 ‘(상호 생략)’이라는 상호로 농수산물, 공산품 등의 도·소매업을 영위하고 있다" -/
+  f9 : w.industry = some .distribution
+  /-- [s12] 원문: "이 사건 건물 부분을 의류나 애견용품 등의 판매점, 미용원, 일반음식점 등의 용도로 각각 임대하였다" -/
+  f10 : w.useMode = some .storeLease
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s37] 원문: "원고가 이 사건 건물에서 영위하는 도·소매업이 구 지방세법 제13조 제4항, 구 지방세법 시행령 제26조 제4항 제2호에서 임대가 불가피하다고 인정되는 업종으로 규정한 유통산업에 해당한다는 점은 분명하다" -/
-  a1 : w.exemptIndustry
-  /-- [s39] 원문: "이 사건 건물 부분도 대도시 중과 제외 업종에 직접 사용되는 것으로 보아" -/
-  a2 : w.directUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExemptUse w := by
-  exact ⟨ha.a1, ha.a2⟩
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  have hnew : NewRegime w := ⟨hf.f3, hf.f4⟩
+  refine Or.inr ⟨hf.f3, Or.inl ⟨⟨by simp [hf.f9, IndustryListed, hnew], by simp [hf.f10, hf.f9, hnew]⟩, Or.inr (Or.inr ⟨hnew, hf.f9, hf.f10⟩), ?_⟩⟩
+  rintro ⟨_, _, h, _⟩
+  rcases h with h | ⟨d, hd, hlt⟩
+  · simp [decreeLacks, hf.f2] at h
+  · simp [taxDate, hf.f4, hf.f8] at hd
+    subst hd
+    exact absurd hlt (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -122,11 +134,11 @@ def model : World :=
     eventDate := some 20121024
     eventPlace := some .seoul
     acqDate := some 20131230
-    exemptIndustry := True
-    directUse := True }
+    industry := some .distribution
+    useMode := some .storeLease }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

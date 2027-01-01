@@ -788,12 +788,6 @@
      "src": "s10",
      "quote": "2020. 6. 12. 주택법 제15조 제1항에 따라",
      "prop": "w.schoolAct = some .original"
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "총 384세대의 아파트 5동을 건축하는 내용",
-     "prop": "w.households = some 384"
     }
    ],
    "goal": "¬ MustSubtractExisting w",
@@ -802,11 +796,15 @@
    ],
    "status": "proved",
    "proof": "simp [MustSubtractExisting, NoIncreaseRenewal, hf.f1]",
-   "model": "schoolAct := some .original\nhouseholds := some 384",
+   "model": "schoolAct := some .original",
    "note": "증명한 것은 기존 세대 수를 고려하도록 한 단서 제3호·제5호에 해당하지 않는다는 것이다. 본문과 산정기준에도 빼라는 규정이 없다는 점(s29)과, 제3호·제5호도 증가분만 부과하라는 뜻은 아니라는 점(s43)은 규칙의 정의에 들어 있다.",
    "same_case_doctrine": [
     "exhaustive_exclusions"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "쟁점은 주택법에 따른 개발사업에서 기존 세대수를 반드시 공제해야 하는지이고(s20), 결론 문장(s30)도 증가 세대수를 반드시 기준으로 삼아야 하는 것은 아니라는 것이다."
+   }
   },
   {
    "id": "2023두48445-2",
@@ -845,12 +843,6 @@
      "prop": "w.households = some 384"
     },
     {
-     "name": "f5",
-     "src": "s12",
-     "quote": "2021. 6. 16. 원고에 대하여",
-     "prop": "w.schoolImposed = some 20210616"
-    },
-    {
      "name": "f6",
      "src": "b12",
      "quote": "384세대(조합원 285세대, 일반분양 99세대)",
@@ -860,19 +852,30 @@
       "note": "제1심의 인정사실이다. 원심이 제1심 이유를 인용했고(a15·a16), 대법원은 부담금 산정의 법리만 파기 사유로 삼아 이 사실을 건드리지 않았다."
      },
      "note": "원고는 주택법 제11조에 따른 지역주택조합이다([s9]). 두 가지 분양분 어느 쪽이든 정리가 서도록 이접으로 옮겼다."
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "원고로부터 이 사건 사업에 따라 건축할 아파트 384세대 전부에 관한 분양자료를 제출받고",
+     "prop": "w.schoolPayer = some .seller",
+     "note": "원고는 사업계획승인과 입주자모집 승인을 받아 아파트를 분양한 사업주체다(s10)."
     }
    ],
    "doctrines_used": [
     "exhaustive_exclusions"
    ],
    "status": "proved",
-   "model": "schoolAct := some .original\nschoolApproval := some 20200612\nsaleNotice := some 20200917\nhouseholds := some 384\nschoolImposed := some 20210616\nunitKind := some .housingUnionMember",
+   "model": "schoolAct := some .original\nschoolApproval := some 20200612\nsaleNotice := some 20200917\nhouseholds := some 384\nunitKind := some .housingUnionMember\nschoolPayer := some .seller",
    "same_case_doctrine": [
     "exhaustive_exclusions"
    ],
-   "goal": "ListedProject w ∧ ¬ ExcludedUnits w",
-   "proof": "refine ⟨?_, ?_⟩\n· simp only [ListedProject, hf.f1]\n  exact ⟨_, hf.f2, by decide⟩\n· rcases hf.f6 with h | h <;> simp [ExcludedUnits, NoIncreaseRenewal, hf.f1, h]",
-   "note": "하급심 보강: 분양분의 구성(조합원 285세대, 일반분양 99세대)을 제1심에서 가져왔다. 단서가 주택법 사업분에 적용되지 않는다는 규칙은 이 판결이 세운 법리다. 학교용지 기부채납 여부를 말한 구절은 하급심에도 없어 SchoolLevy w가 아니라 약한 목표만 증명했다."
+   "goal": "w.schoolSiteDonated ≠ some true → SchoolLevy w",
+   "proof": "intro hd\nrefine ⟨?_, ⟨384, 20200612, 20200917, hf.f4, hf.f2, hf.f3, by decide⟩, ⟨hf.f7, 20200917, hf.f3, by decide⟩, ?_, hd⟩\n· simp only [ListedProject, hf.f1]\n  exact ⟨_, hf.f2, by decide⟩\n· rcases hf.f6 with h | h <;> simp [ExcludedUnits, NoIncreaseRenewal, hf.f1, h]",
+   "note": "하급심 보강: 분양분의 구성(조합원 285세대, 일반분양 99세대)을 제1심에서 가져왔다. 단서가 주택법 사업분에 적용되지 않는다는 규칙은 이 판결이 세운 법리다. 학교용지 기부채납 여부를 말한 구절은 하급심에도 없어 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "학교용지를 기부채납해 면제된다는 사정은 주장도 판단도 없고, 결론 문장(s36)은 단서가 적용되지 않아 제5조 제1항 본문에 따라 부과하면 충분하다는 것이다."
+   }
   }
  ],
  "lower_sources": [

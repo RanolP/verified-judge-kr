@@ -146,8 +146,8 @@
    ],
    "model": "issuedByNext10th := some true\nwrittenPeriod := some 20051\nsupplyYear := some 2005\nsupplyPeriod := some 20051\nissuedPeriod := some 20052\nissuedAfterPeriod := some true",
    "status": "unproved",
-   "unproved_kind": "rule_conflict",
-   "unproved_reason": "법원은 교부특례(시행령 제54조 제3호)에 따라 교부한 세금계산서는 사실과 다른 것이 아니라고 보았다. 인정사실에 규칙을 적용하면 `WrongPeriod w ∧ ¬ ProvisoExcused w`(2013년 전 공급분은 교부특례가 단서에 없다)가 서서 반대 결론이 된다. 법원 방향(`Excused w`)에 필요한 \"거래사실이 확인\"된다는 판단 구절도 없다.",
+   "unproved_kind": "no_facts",
+   "unproved_reason": "법원은 교부특례(시행령 제54조 제3호)에 따라 교부한 세금계산서는 사실과 다른 것이 아니라고 보았다. 법원 방향(`Excused w`)에 필요한 \"거래사실이 확인\"된다는 판단 구절이 없다. 2027-01에 교부특례를 `ProvisoExcused`에 넣어, 전에 있던 반대 결론(`WrongPeriod w ∧ ¬ ProvisoExcused w`)은 더 서지 않는다.",
    "same_case_doctrine": []
   }
  ]

@@ -128,32 +128,28 @@
      "src": "s9",
      "quote": "1985.8.22. 다시 실질소유자인 위 형제복지원 앞으로 이전등기를 경료하였다",
      "prop": "w.returnDate = some 19850822"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "원고 개인에게 명의신탁하여 소유권이전등기를 경료하였다가 1985.8.22. 다시 실질소유자인 위 형제복지원 앞으로",
-     "prop": "w.ownerDiffers"
     },
     {
-     "name": "a2",
+     "name": "f8",
      "src": "s9",
-     "quote": "원고 명의로의 등기이전에 있어서는 조세회피의 목적이 없었으므로",
-     "prop": "¬ w.avoidance",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 위와 같은 인정판단은 정당하고'라고 수긍했다."
+     "quote": "매도인측에서 법인명의 로서 등기이전을 거절하기 때문에 1984.7.16. 그 이사인 원고 개인에게 명의신탁하여 소유권이전등기를 경료하였다가",
+     "prop": "w.lentBecause = .transferorRefused",
+     "note": "원심 인정이고 같은 문장에서 대법원이 정당하다고 했다."
     }
    ],
+   "assessments": [],
    "goal": "Excepted w",
    "doctrines_used": [
-    "avoidance_old_general"
+    "forced_circumstance"
    ],
    "status": "proved",
-   "proof": "refine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a2⟩)\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Lacks, hf.f1, hf.f3]",
-   "model": "regDate := some 19840716\nasset := .land\nrecord := .landRegistry\nreturnKind := .assetToTrustor\nreturnDate := some 19850822\nownerDiffers := True",
-   "note": "s9의 사실과 판단은 원심의 것이고 대법원이 같은 문장에서 정당하다고 했다. 등기일 1984.7.16.로 1982년 시행법 이후·1991년 단서 신설 전임을 끌어냈다. 반환(f6, f7)은 증명에 쓰지 않았다(Returned는 제5193호 이후에만 적용). 매도인이 법인 명의 등기이전을 거절했다는 사정은 World에 필드가 없고 조세회피 목적 판단(a2)의 근거로만 쓰였다.",
-   "same_case_doctrine": []
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl hf.f8⟩)))\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Lacks, hf.f1, hf.f3]",
+   "model": "regDate := some 19840716\nasset := .land\nrecord := .landRegistry\nreturnKind := .assetToTrustor\nreturnDate := some 19850822\nlentBecause := .transferorRefused",
+   "note": "s9의 사실과 판단은 원심의 것이고 대법원이 같은 문장에서 정당하다고 했다. 등기일 1984.7.16.로 1982년 시행법 이후·1991년 단서 신설 전임을 끌어냈다. 반환(f6, f7)은 증명에 쓰지 않았다(Returned는 제5193호 이후에만 적용). (2027-01) 조세회피 목적이 없다는 다툰 판단을 전제에서 빼고, 법원이 인정한 까닭에서 법리로 끌어낸다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

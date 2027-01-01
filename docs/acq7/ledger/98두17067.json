@@ -111,13 +111,17 @@
    "assessments": [],
    "goal": "¬ Liable w",
    "doctrines_used": [
-    "registration_needed"
+    "substance",
+    "kind_registration"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Liable, PropertyLiable, Acquired, ByTitle, hf.f1, hf.f2, hf.f3]",
    "model": "subject := .property\ncause := .paymentInKind",
    "same_case_doctrine": [
-    "registration_needed"
-   ]
+    "kind_registration"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

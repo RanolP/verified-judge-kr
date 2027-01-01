@@ -34,8 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 주식 수의 비율에 따라 배정된 무상주" -/
   f3 : w.allottedProRata = true
 
-theorem holding (w : World) (hf : Findings w) : BonusShareNotDeemedGift w := by
-  exact ⟨hf.f1, hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → BonusShareNotDeemedGift w := by
+  exact fun _ => ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 

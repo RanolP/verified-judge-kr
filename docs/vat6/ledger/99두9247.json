@@ -82,15 +82,15 @@
    "set": "calibration",
    "old_expect": "notSupply",
    "old_note": "재화의 공급에서 인도 또는 양도는 궁극적으로 재화를 사용·소비할 권한의 이전이 수반되어야 하므로 임가공 목적 원자재 수출·제공만으로는 재화의 공급이 아니다. 원심 판단을 지지하였다.",
-   "goal": "¬ Supplied w",
+   "goal": "¬ Transferred w",
    "doctrines_used": [
     "consignment_no_transfer"
    ],
-   "proof": "exact not_supplied_of_cause hf.f2 (by simp [TransferCause])",
+   "proof": "exact not_transferred_of_by hf.f2 (by simp [TransferredBy, TransferCause])",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s9",
-    "quote": "국외에서의 인도시점을 이 사건 원단의 공급시기로 하여"
+    "quote": "이 사건 원단의 선적일을 공급시기로 하여 신고하지 아니하였다는 이유를 들어 영세율 과세표준 신고 불성실 가산세를 부과한 것은 위법하다고 판단한 것은 정당하고"
    },
    "findings": [
     {
@@ -111,7 +111,19 @@
    "model": "object := some .movable\ncause := some .materialsToProcessor",
    "same_case_doctrine": [
     "consignment_no_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5374"
+     }
+    ]
+   }
   }
  ]
 }

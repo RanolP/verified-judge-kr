@@ -589,15 +589,15 @@
      "prop": "w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf\nexact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "model": "lawBefore := some 9267\ndecreeBefore := some 18174\nactDate := 20030930\ntiesFromTaxpayer := [.investee none 740]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨none, false, by simp [model, World.base]⟩⟩, ⟨by simp [model, World.base]⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 합병을 전후한 대손충당금 설정이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 쓰지 않는다. 법원이 든 사정은 \"제반 사정을 종합\"한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다."
   }
  ]
 }

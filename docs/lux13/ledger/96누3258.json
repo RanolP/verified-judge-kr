@@ -125,41 +125,43 @@
      "src": "s7",
      "quote": "지하주차장 면적 35.7821㎡",
      "prop": "Area.m2 357821 ∈ w.floorParts"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "이 사건 지하주차장과 아파트 각 호실은 경제적으로 1구의 건물을 이루고 있다고 봄이 상당하고",
-     "prop": "w.floorCounts (.m2 2321600)",
-     "note": "아파트 각 호실(전용면적 부분)이 1구의 건물을 이룬다는 판단."
     },
     {
-     "name": "a2",
-     "src": "s8",
-     "quote": "1구의 건물에는 전유부분뿐만 아니라 공용부분도 포함되는 것이라 할 것인바",
-     "prop": "w.floorCounts (.m2 425308)",
-     "note": "공용부분 일반에 관한 판단을 이 사건 공용면적(42.5308㎡)에 적용해 받았다. 공용면적만을 따로 짚어 말한 구절은 없다. 원심도 지하주차장 면적만 연면적에서 뺐다(s7)."
+     "name": "f7",
+     "src": "s7",
+     "quote": "전용면적 232.16㎡",
+     "prop": "(Area.m2 2321600, FloorUse.exclusive) ∈ w.floorUses"
     },
     {
-     "name": "a3",
-     "src": "s8",
-     "quote": "원고들이 분양받은 지하주차장 면적은 공유면적으로서 1구의 건물의 연면적에 포함되어야 할 것이다",
-     "prop": "w.floorCounts (.m2 357821)"
+     "name": "f8",
+     "src": "s7",
+     "quote": "공용면적 42.5308㎡",
+     "prop": "(Area.m2 425308, FloorUse.common) ∈ w.floorUses"
+    },
+    {
+     "name": "f9",
+     "src": "s7",
+     "quote": "위 지하주차장은 위 아파트 단지 내 6개 아파트 동 사이의 지하에 3개 동으로 설치된 것으로서 소외 회사는 아파트 수분양자들에 대하여는 일정면적의 지하주차장을 분양하였으나",
+     "prop": "(Area.m2 357821, FloorUse.complexParking) ∈ w.floorUses",
+     "note": "면적은 같은 문장의 \"지하주차장 면적 35.7821㎡\"다. 단지 안의 주차장이고 수분양자에게 면적이 배분되었다는 사실만 옮겼다. 1구의 건물에 드는지는 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "HouseAreaMet w",
    "doctrines_used": [
     "one_unit"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f2, std85, .v85 ?_, Or.inr (Or.inr ⟨hf.f3, ?_⟩)⟩\n· simp [DecreeV, inForce, hf.f1]\n· show FloorOver w (sqmT 298)\n  refine Or.inr ⟨[.m2 2321600, .m2 425308, .m2 357821], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl | rfl\n  · exact ⟨hf.f4, ha.a1⟩\n  · exact ⟨hf.f5, ha.a2⟩\n  · exact ⟨hf.f6, ha.a3⟩",
-   "model": "decreeBefore := some 14481\ndwelling := true\ncollective := true\nfloorParts := [.m2 2321600, .m2 425308, .m2 357821]\nfloorCounts := fun _ => True",
-   "note": "대법원은 지하주차장 면적이 1구의 건물의 연면적에 든다는 것만 판단하고 파기환송했으므로 면적 요건(HouseAreaMet w)만 증명한다. 232.16 + 42.5308 + 35.7821 = 310.4729㎡ > 298㎡. 판결문이 적은 합계 '도합 310.4729㎡'는 분양계약서상 면적이고 그것이 1구의 연면적인지가 쟁점이어서 floorArea로 옮기지 않고 부분별로 옮겼다.",
+   "proof": "have hd : DecreeV w 9702 14481 19800101 19950101 := by simp [DecreeV, inForce, hf.f1]\nrefine ⟨hf.f2, std85, .v85 ?_, Or.inr (Or.inr ⟨hf.f3, ?_⟩)⟩\n· simp [DecreeV, inForce, hf.f1]\n· show FloorOver w (sqmT 298)\n  refine Or.inr ⟨[.m2 2321600, .m2 425308, .m2 357821], by decide, ?_, by decide⟩\n  intro a hm\n  simp at hm\n  rcases hm with rfl | rfl | rfl\n  · exact ⟨hf.f4, Or.inr (Or.inl ⟨hf.f3, hd, Or.inl hf.f7⟩)⟩\n  · exact ⟨hf.f5, Or.inr (Or.inl ⟨hf.f3, hd, Or.inr (Or.inl hf.f8)⟩)⟩\n  · exact ⟨hf.f6, Or.inr (Or.inl ⟨hf.f3, hd, Or.inr (Or.inr (Or.inl hf.f9))⟩)⟩",
+   "model": "decreeBefore := some 14481\ndwelling := true\ncollective := true\nfloorParts := [.m2 2321600, .m2 425308, .m2 357821]\nfloorUses := [(.m2 2321600, .exclusive), (.m2 425308, .common), (.m2 357821, .complexParking)]",
+   "note": "대법원은 지하주차장 면적이 1구의 건물의 연면적에 든다는 것만 판단하고 파기환송했으므로 면적 요건(HouseAreaMet w)만 증명한다. 232.16 + 42.5308 + 35.7821 = 310.4729㎡ > 298㎡. 판결문이 적은 합계 '도합 310.4729㎡'는 분양계약서상 면적이고 그것이 1구의 연면적인지가 쟁점이어서 floorArea로 옮기지 않고 부분별로 옮겼다. 2027-01: 전유부분·공용부분·단지 주차장이 1구의 건물에 든다는 판단을 전제에서 빼고 규칙(one_unit, 근거 96누8789)으로 끌어냈다.",
    "same_case_doctrine": [
     "one_unit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8~s9는 지하주차장 면적이 1구의 건물의 연면적에 드는지만 판단하고 파기환송했다. 과세처분이 적법하다는 말은 없다."
+   }
   }
  ]
 }

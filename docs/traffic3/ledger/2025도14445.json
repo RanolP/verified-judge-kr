@@ -237,13 +237,15 @@
      "name": "a1",
      "src": "s28",
      "quote": "부득이한 사유가 있었다고 볼 만한 사정도 없다",
-     "prop": "¬ w.unavoidable"
+     "prop": "¬ w.unavoidable",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s26",
      "quote": "피고인의 중앙선 침범 행위가 이 사건 교통사고 발생의 직접적인 원인이 되었다고 볼 수 있다",
-     "prop": "w.directCause .centerline"
+     "prop": "w.directCause .centerline",
+     "disputed": true
     }
    ],
    "goal": "Excluded3 w",
@@ -255,7 +257,10 @@
    "proof": "refine excluded3_of_clause w .centerline ⟨hf.f1, ⟨hf.f5, Or.inl ?_, Or.inr ha.a1⟩, ha.a2⟩\nsimp [Since, lawHas, AccidentOnOrAfter, hf.f3, hf.f4]",
    "model": "raised := some [.clause .centerline, .clause .crosswalk]\naccidentDate := some 20230627\ncrossedLines := [.center]\ndirectCause := fun _ => True",
    "note": "파기환송 판결이지만 법원이 중앙선 침범(부득이한 사유 없음)과 직접 원인을 스스로 판단했으므로 결론을 lawful로 두었다. 제6호(보행자 보호의무 위반)는 판단이 생략되어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

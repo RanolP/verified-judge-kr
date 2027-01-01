@@ -38,9 +38,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "채권압류 및 전부명령을 받아" -/
   f6 : w.order = some .transfer
 
-theorem holding (w : World) (hf : Findings w) : FromService w := by
+theorem holding (w : World) (hf : Findings w) : DischargedOn w 19980527 := by
   have hs : serviceDate w = some 19980527 := by simp [serviceDate, hf.f5, hf.f1]
-  exact ⟨19980527, ⟨hf.f6, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩
+  exact ⟨⟨hf.f6, Or.inl ⟨_, hs⟩, Or.inl hf.f2, Or.inr (Or.inl hf.f3)⟩, hs⟩
 
 #assert_no_extra_axioms holding
 

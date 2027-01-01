@@ -140,9 +140,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s10",
-     "quote": "원고들이 면제한 것은 변제기 이내의 약정이율에 의한 돈",
-     "prop": "w.payment = some .agreedInterestWithinMaturity"
+     "src": "s9",
+     "quote": "그 변제기에 이르러 변제기까지의 이자를 받지 않기로 다시 약정하였다",
+     "prop": "w.payment = some .agreedInterestWithinMaturity",
+     "note": "이율 연 11.5%와 변제기를 정한 소비대차로 바꾸었고 면제한 것이 변제기까지의 것이라는 사실이다."
     },
     {
      "name": "f2",
@@ -162,7 +163,10 @@
    "proof": "refine ⟨Or.inr ⟨hf.f1, hf.f2⟩, fun h => ?_⟩\nrcases h.2.2 with h1 | h1\n· exact absurd (hf.f1.symm.trans h1) (by decide)\n· exact absurd (hf.f1.symm.trans h1.1) (by decide)",
    "same_case_doctrine": [
     "agreed_interest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

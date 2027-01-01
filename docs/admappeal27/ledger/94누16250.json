@@ -115,10 +115,13 @@
    "status": "proved",
    "proof": "exact ⟨19920514, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩)⟩",
    "model": "docOn := some 19920514\ndocAsksReview := some true\ndocToAgency := some true",
-   "note": "처분의 철회를 구하는 취지를 처분의 취소·변경을 구하는 내용으로 옮겼다. 피고가 처분청이다(s7).",
+   "note": "처분의 철회를 구하는 취지를 처분의 취소·변경을 구하는 내용으로 옮겼다. 피고가 처분청이다(s7). 철회해 달라는 말을 취소를 구하는 취지로 읽은 것은 소원에 관한 80누482도 같다.",
    "same_case_doctrine": [
     "form_free"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94누16250-2",
@@ -153,7 +156,7 @@
      "name": "f4",
      "src": "s7",
      "quote": "피고가 1991.11.16. 소외인에 대하여 이 사건 일반목욕장업허가처분을 한 사실",
-     "prop": "w.acted = some 19911116"
+     "prop": "∃ a, w.acted = some a ∧ 19911116 ≤ a"
     },
     {
      "name": "f5",
@@ -167,12 +170,25 @@
     "form_free"
    ],
    "status": "proved",
-   "proof": "exact ⟨19920514, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩), Or.inl ⟨19911116, hf.f4, Or.inl ⟨hf.f5, within_of w (by decide)⟩⟩⟩",
+   "proof": "obtain ⟨a, ha', hle⟩ := hf.f4\nhave hmono : ∀ x : Nat, 19911116 ≤ x → dayNum 19920514 ≤ dayNum x + 180 := by\n  intro x hx\n  have e : dayNum 19920514 = 2480802 := by decide\n  rw [e]\n  have hy : x / 10000 = 1991 ∨ x / 10000 = 1992 ∨ 1993 ≤ x / 10000 := by omega\n  have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega\n  have hc : x / 100 / 100 = x / 10000 := by omega\n  rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega\nexact ⟨19920514, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩), acted_ok_of_lower w hf.f5 ha' hle hmono⟩",
    "model": "docOn := some 19920514\ndocAsksReview := some true\ndocToAgency := some true\nacted := some 19911116",
-   "note": "1991. 11. 16.부터 180일의 말일이 1992. 5. 14.이다(윤년). 원심은 뒤에 낸 심판청구서(1992. 5. 22.)만 보고 180일이 지났다고 하였고, 이 법원은 진정서를 낸 날이 180일이 지나기 전이라고 하였다(s9). 처분일은 원심이 인정하였고 이 법원이 그것을 전제로 180일을 계산하였다. 안 날부터의 기간은 법원이 따로 판단하지 않아 약한 목표를 쓴다.",
+   "note": "1991. 11. 16.부터 180일의 말일이 1992. 5. 14.이다(윤년). 원심은 뒤에 낸 심판청구서(1992. 5. 22.)만 보고 180일이 지났다고 하였고, 이 법원은 진정서를 낸 날이 180일이 지나기 전이라고 하였다(s9). 처분일은 원심이 인정하였고 이 법원이 그것을 전제로 180일을 계산하였다. 안 날부터의 기간은 법원이 따로 판단하지 않아 약한 목표를 쓴다. 2027-01 점검: 처분이 효력을 낸 날은 판결문에 없어 처분일보다 이르지 않다고만 옮겼다.",
    "same_case_doctrine": [
     "form_free"
-   ]
+   ],
+   "strength": {
+    "goal_matches": "원심이 소를 각하한 이유는 있은 날부터 180일이 지났다는 것뿐이고(s7), 대법원은 180일이 지나기 전에 낸 진정서가 심판청구라는 이유로 그 판단을 깼다(s9, s10). 안 날부터의 기간은 다투지도 판단하지도 않았다",
+    "basis_law": [
+     {
+      "law": "행정심판법",
+      "article": "제18조 제3항",
+      "quote": "심판청구는 처분이 있은 날로부터 180일을 경과하면 제기하지 못한다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "3755"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

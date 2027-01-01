@@ -139,25 +139,11 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "그 판시공무원의 그 판시와 같은 토지대장등본 또는 가옥대장 등본 발급에 관한 불법행위",
-     "prop": "w.basis = .tort",
-     "note": "s17의 '이 사건 손해배상청구권'이 이 불법행위로 인한 것이다."
-    },
-    {
      "name": "f2",
      "src": "s14",
      "quote": "이 사건 소가 제기되었음이 기록상 명백한 1976.6.21",
      "prop": "w.claimDate = some 19760621",
      "note": "원심이 기록상 명백하다고 한 소 제기일. 대법원도 s17에서 '이 사건 소의 제기일'을 기준으로 판단했고 다투어지지 않았다."
-    },
-    {
-     "name": "f3",
-     "src": "s12",
-     "quote": "토지대장이나 가옥대장의 비치·관리업무는 피고군의 사무였다고 판단하고 있는 바",
-     "prop": "w.debtor = .localGov",
-     "note": "'피고군'이라는 구절에서 피고가 군(지방자치단체, s11)임을 옮겼다. 증명에는 쓰지 않는다."
     }
    ],
    "assessments": [
@@ -165,19 +151,36 @@
      "name": "a1",
      "src": "s17",
      "quote": "이 사건의 피고로 될 가해자를 안 것이 이 사건 소의 제기일 부터 역산하여 3년 이전임을 단정할만한 아무런 자료가 없으니",
-     "prop": "∀ k, w.knewOn k → 19730621 ≤ k",
-     "note": "소 제기일 1976.6.21(s14)에서 3년을 역산한 날이 1973.6.21이다. 법원은 안 시기의 입증책임이 시효를 주장하는 피고에게 있다고 하고(s15) 그 전에 알았다고 볼 자료가 없다고 했다. 이를 '그 전에는 알지 못했다'는 판단으로 옮겼다(입증책임에 따른 판단이라는 점은 검토가 필요하다)."
+     "prop": "∀ d, w.knewWrongdoer d → 19730621 ≤ d",
+     "note": "소 제기일 1976.6.21(s14)에서 3년을 역산한 날이 1973.6.21이다. 피고가 손해배상청구의 상대방이 될 가해자라는 것을 알았는지만 말하고, 안 날로 이어지는 걸음은 규칙이 한다. 법원은 안 시기의 입증책임이 시효를 주장하는 피고에게 있다고 하고(s15) 자료가 없다고 했다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "wrongdoer_party"
    ],
    "status": "proved",
-   "note": "법원은 민법 제766조 제1항의 3년 시효만 판단했으므로 요건 목표 ¬ ShortLapsed w를 증명했다. 장기 기간은 판단되지 않았다.",
-   "proof": "refine not_short_of_knew w 19760621 hf.f2 ?_\nintro k hk\nexact le_addYears_of_le (ha.a1 k hk) (by decide)",
-   "model": "claimDate := some 19760621\ndebtor := .localGov",
-   "same_case_doctrine": []
+   "note": "법원은 민법 제766조 제1항의 3년 시효만 판단했다.",
+   "proof": "refine ⟨19760621, hf.f2, not_done_of_unknown (n := 19730621) (fun e he => ?_) (by decide)⟩\nexact .wrongdoerUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 19760621\nknewWrongdoer := fun d => 19730621 ≤ d",
+   "same_case_doctrine": [
+    "wrongdoer_party"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 항변(s13·s14)과 s17의 결론이 민법 제766조 제1항의 3년 시효에 관한 것뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   },
+   "consistent_proof": "exact ⟨⟨rfl⟩, ⟨fun _ h => h⟩⟩"
   }
  ]
 }

@@ -143,7 +143,10 @@
    "proof": "exact ⟨hf.f4, hf.f5, hf.f6, hf.f7, 19950127, hf.f3, by decide⟩",
    "doctrines_used": [
     "split_sold_first"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

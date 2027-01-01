@@ -416,8 +416,8 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "법인세",
-     "prop": "w.taxKind = some .period"
+     "quote": "원고 법인의 1990년 사업연도 법인세",
+     "prop": "w.tax = some .corporate"
     },
     {
      "name": "f2",
@@ -440,11 +440,15 @@
    "note": "완성일은 사업연도 종료일.",
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_dates w 19901031 19900404 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)",
-   "model": "taxKind := some .period\nperiodEnd := some 19901031\neffectiveFrom := some 19900404",
+   "proof": "exact no_retro_of_dates w 19901031 19900404 (by simp [completion, Tax.kind, hf.f1, hf.f2]) hf.f3 (by decide)",
+   "model": "tax := some .corporate\nperiodEnd := some 19901031\neffectiveFrom := some 19900404",
    "same_case_doctrine": [
     "period_end"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 규정의 적용이 소급과세금지 원칙에 위배된다는 논지를 배척한 것뿐이다"
+   }
   }
  ]
 }

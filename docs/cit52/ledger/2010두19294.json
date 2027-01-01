@@ -804,14 +804,14 @@
      "note": "법원의 표현은 '경제적 합리성을 결여했다고 단정하기 어렵다'이다. 경제적 합리성이 있다고 적극적으로 말한 것은 아니므로 검토자가 이 읽기를 확인해야 한다. [검토] 이 법원이 s18에서 스스로 사정을 인정한 뒤 경제적 합리성 결여를 부정하고 법리오해로 파기했으므로(심리미진이 아님) 같은 꼴의 다른 판결(2014두4719 '보기는 어렵고')과 같이 w.rational로 받는 읽기를 유지했다. 다만 '단정하기 어렵다'는 표현이라 사람 검토에서 다시 볼 것."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf.f3\nexact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "model": "lawBefore := some 10423\ndecreeBefore := some 19328\nform := .lending\nactDate := 20010607\nloanDate := 20010607\nprice := 800\ntiesFromTaxpayer := [.shareholder { permille := some 629, listed := true }]\noverdraftRate := 1100\nrational := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 당좌대출이자율보다 낮은 연 8%로 교환사채를 인수한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 이자율만 보면 제88조 제1항 제6호의 저율 대여에 해당해(800 < 1100) 합리성 말고 결론을 세울 다른 길이 없다."
   }
  ],
  "lower_sources": [

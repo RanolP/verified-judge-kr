@@ -53,7 +53,7 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     origin := .paidInIncrease
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

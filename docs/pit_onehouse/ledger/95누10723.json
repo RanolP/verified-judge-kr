@@ -102,40 +102,41 @@
      "name": "f3",
      "src": "s10",
      "quote": "같은 기간 내에 이 사건 아파트로 주거를 이전한 사실이 없어",
-     "prop": "∀ o, o ∈ w.others → o.acquired = some 19920106 → ∀ d, o.movedIn = some d → 19930106 < d",
-     "note": "'같은 기간'은 이 사건 아파트를 취득한 날(1992. 1. 6., s9)부터 1년이다. 1992. 1. 6. + 1년 = 1993. 1. 6. 그날까지 주거를 이전한 사실이 없다는 것만 옮겼다(그 뒤에 이전했는지는 판결문에 없어 열어 둔다). 구절이 말하는 것은 이 사건 아파트(1992. 1. 6. 취득)뿐이므로 그 자산에 한정했다(검토자)."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "이 사건 부동산의 양도시기는 등기접수일인 1992. 11. 23.이라고 인정한 조치는 정당한 것으로 수긍이 가고",
-     "prop": "w.transfer = some 19921123",
-     "note": "양도시기가 상고이유로 다투어졌고 구 시행령 제53조 제1항을 적용해 정한 날(등기접수일)이므로 판단 전제로 받는다."
+     "prop": "∀ o, o ∈ w.others → ∀ d, o.movedIn = some d → 19930106 < d",
+     "note": "'같은 기간'은 이 사건 아파트를 취득한 날(1992. 1. 6., s9)부터 1년이다. 그날까지 주거를 이전한 사실이 없다는 것만 옮겼다."
     },
     {
-     "name": "a2",
+     "name": "f4",
+     "src": "s8",
+     "quote": "이 사건 부동산의 양도시기는 소득세법시행령 제53조 제1항 제1호의 규정에 따라 이 사건 부동산에 관한 매매대금을 청산한 날이 분명하지 아니한 경우에 해당하고, 원고와 피고 사이에 작성된 매매계약서에 기재된 잔금지급 약정일로부터 1월을 초과하여 원고 명의의 소유권이전등기가 경료되었으므로 결국 이 사건 부동산의 양도시기는 등기접수일인 1992. 11. 23.",
+     "prop": "∃ p u, w.saleDeal = some { paid := p, unclear := true, due := u, overMonth := true, reg := some 19921123 }",
+     "note": "사실만 옮겼다: 잔금 일부를 언제 받았는지 불분명함, 약정일부터 1월 넘어 등기함, 등기접수일 1992. 11. 23. 양도시기가 등기접수일이라는 답은 규칙(dealDate)이 한다. 약정일은 판결문에 없어 열어 두었다."
+    },
+    {
+     "name": "f5",
      "src": "s9",
-     "quote": "이 사건 아파트의 취득시기는 1992. 1. 6.이므로",
-     "prop": "∃ m : Option Date, w.others = [{ how := .bought, acquired := some 19920106, movedIn := m }]",
-     "note": "판결문이 인정한 다른 주택은 이 사건 아파트 하나다(원고가 매수, 1992. 1. 6.까지 대금 모두 지급: 같은 문장). 취득시기는 원심이 대금청산일로 정한 날이고 대법원이 이를 전제로 판단했으므로(s10 '이 사건 아파트를 취득한 날로부터 1년 이내에 이 사건 부동산을 처분') 판단 전제로 받는다. 주거 이전일은 열어 두었다(f3)."
+     "quote": "이 사건 아파트라 한다)를 매수하고, 1992. 1. 6.까지 그 매매대금을 모두 지급한 사실",
+     "prop": "∃ m r, (∀ x, r = some x → x / 100 % 100 ≤ 12) ∧ w.others = [{ how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }]",
+     "note": "판결문이 인정한 다른 주택은 이 사건 아파트 하나다. 등기일은 판결문에 없어 열어 두었다(달력의 날짜라는 것만 적었다). 주거 이전일은 f3에 적었다."
     }
    ],
-   "goal": "¬ OneHouse w",
+   "assessments": [],
+   "goal": "¬ OneHouse w.soldDated.othersDated",
    "doctrines_used": [
-    "temp_move_in",
-    "temp_apartment_one_year"
+    "transfer_timing",
+    "temp_move_in"
    ],
    "status": "proved",
-   "proof": "obtain ⟨m, hm⟩ := ha.a2\napply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19920106, movedIn := m }\n· refine ⟨by simp [hm], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]\n  · intro o' ho' _\n    simpa [hm] using ho'\n· have hmv := hf.f3 { how := .bought, acquired := some 19920106, movedIn := m } (by simp [hm]) rfl\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]\n  intro _ _ _ d hd\n  exact hmv d hd",
-   "model": "transfer := some 19921123\nothers := [{ how := .bought, acquired := some 19920106 }]",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, none, ?_⟩⟩ <;> simp [model, World.base]",
-   "note": "다른 주택(이 사건 아파트)을 취득한 날부터 1년 안에 그 주택으로 주거를 이전하지 않아 구 시행규칙 제6조 제1항의 일시적 2주택에 해당하지 않고 양도일 현재 2주택이다. 양도한 종전 주택이 아파트가 아니라는 사실(2층 주택)은 6월·1년 어느 기간으로도 주거 이전이 없어 쓰지 않았다. 종전 주택의 취득일·거주기간은 판결문에 없다.",
+   "proof": "obtain ⟨p, u, hs⟩ := hf.f4\nobtain ⟨m, r, hr, ho⟩ := hf.f5\nhave hm := hf.f3 _ (by rw [ho]; exact List.mem_singleton.mpr rfl)\nobtain ⟨a, ha, hle, hor⟩ := dealDate_le (d := { paid := some 19920106, reg := r }) rfl rfl\nhave hv : a / 100 % 100 ≤ 12 := by\n  rcases hor with h | h\n  · subst h; decide\n  · exact hr a h\nrw [dated_eq (t := 19921123) hs (by simp [dealDate]) ho]\nhave hT := not_temp_of_not_moved (w := { w with transfer := some 19921123, others := [Holding.dated { how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }] })\n  (o := Holding.dated { how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }) (a := a) (by simp [ha]) rfl (by decide) (by decide) (by\n    intro d hd\n    have h := hm d hd\n    simp only [Date, plusYears, plusMonths] at *\n    omega)\napply not_oneHouse_of_not_single\nrefine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_\n· intro t ht\n  cases ht\n  simp only [Holding.dated, Holding.heldAt, ha]\n  exact ⟨Nat.le_trans hle (by decide), trivial⟩\n· rintro (h | h | ⟨_, h | h⟩)\n  · exact hT h\n  · simp [SpecialOk] at h\n  · simp [MarriageOk] at h\n  · simp [MergeOk] at h",
+   "model": "saleDeal := some { unclear := true, overMonth := true, reg := some 19921123 }\nothers := [{ how := .bought, deal := some { paid := some 19920106 } }]",
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨none, none, ?_⟩, ⟨none, none, ?_, ?_⟩⟩ <;> simp [model, World.base]",
+   "note": "다른 주택(이 사건 아파트)을 취득한 날부터 1년 안에 그 주택으로 주거를 이전하지 않아 구 시행규칙 제6조 제1항의 일시적 2주택에 해당하지 않고 양도일 현재 2주택이다. 원심이 6월 기간을 적용한 것은 잘못이라고 했으나(양도한 종전 주택은 아파트가 아니다), 주거 이전이 없어 어느 기간으로도 결론이 같다. 2027-01: 양도시기·취득시기를 판단으로 받지 않고 대금청산·약정일·등기의 사실에서 정했다.",
    "same_case_doctrine": [
-    "temp_apartment_one_year",
     "temp_move_in"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

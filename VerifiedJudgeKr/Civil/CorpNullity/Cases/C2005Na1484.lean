@@ -39,8 +39,6 @@ structure Findings (w : World) : Prop where
   f6 : w.clause = some .nothing
 
 theorem holding (w : World) (hf : Findings w) : SplitLiable w := by
-  have _ := hf.f4
-  have _ := hf.f5
   exact liable_of_not_limited w _ hf.f1 (Or.inr (Or.inr (Or.inr ⟨_, _, hf.f2, hf.f3, by decide⟩))) (not_limited_of_nothing w hf.f4 hf.f6 hf.f3 (by decide))
 
 #assert_no_extra_axioms holding

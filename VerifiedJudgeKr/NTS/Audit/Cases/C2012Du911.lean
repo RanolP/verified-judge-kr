@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: selection
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "2006. 9. 6. 원고에게 조사대상세목란에" -/
   f1 : ∃ d, w.auditStart = some d ∧ 20060906 ≤ d
@@ -35,8 +35,10 @@ structure Findings (w : World) : Prop where
   f3 : w.selectionRaised = some [.cooperationBreach, .clearMaterial, .diligenceAnalysis, .decidedTax]
   /-- [s22] 원문: "조사적출보고서를 작성한 후 이를 피고들에게 과세자료로 통보하자" -/
   f4 : w.basedOnAudit = true
+  /-- [s22] 원문: "부가가치세를 증액하여 경정·고지하고, 피고 강남세무서장은 2007. 8. 17. 원고에게 2002년부터 2005년 귀속분 종합소득세를 증액하여 경정·고지" -/
+  f5 : w.dispTax = .vat ∨ w.dispTax = .income
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (4개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s23] 원문: "원고가 세법이 정하는 신고 등 각종 납세협력의무를 이행하지 아니하였다고 인정할 아무런 증거가 없고" -/
   a1 : ¬ w.selHeld .cooperationBreach
@@ -44,8 +46,6 @@ structure Assessments (w : World) : Prop where
   a2 : ¬ w.selHeld .clearMaterial
   /-- [s23] 원문: "원고의 신고내용에 대한 성실도 분석결과 불성실혐의가 있다고 볼 수도 없고" -/
   a3 : ¬ w.selHeld .diligenceAnalysis
-  /-- [s23] 원문: "과세관청의 조사결정에 의하여 과세표준과 세액이 확정되는 세목이 아니라는 등의 이유로" -/
-  a4 : ¬ w.selHeld .decidedTax
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SelectionDefect w := by
   refine ⟨?_, hf.f2, ⟨_, hf.f3, fun g hg => ?_⟩, hf.f4⟩
@@ -56,7 +56,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SelectionDe
     · exact ha.a1
     · exact ha.a2
     · exact ha.a3
-    · exact ha.a4
+    · intro h
+      rcases hf.f5 with h5 | h5 <;> simp [SelectionEstablished, h5] at h
 
 #assert_no_extra_axioms holding
 
@@ -66,10 +67,11 @@ def model : World :=
     auditStart := some 20060906
     laterFormalAudit := true
     basedOnAudit := true
-    selectionRaised := some [.cooperationBreach, .clearMaterial, .diligenceAnalysis, .decidedTax] }
+    selectionRaised := some [.cooperationBreach, .clearMaterial, .diligenceAnalysis, .decidedTax]
+    dispTax := .vat }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

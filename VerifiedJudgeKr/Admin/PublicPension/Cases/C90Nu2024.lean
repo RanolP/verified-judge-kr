@@ -25,20 +25,19 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: nullity_suit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1983.11.15. 파면처분을 받고도" -/
   f1 : w.exit = some (.actual 19831115)
   /-- [s10] 원문: "퇴직급여청구를 하지 아니하고 있다가 1989.5.22. 비로소 그 청구를 한 이 사건에 대하여 비록 원고가 1987.3.25 그 파면처분무효확인청구의 소를 제기하였다" -/
   f2 : w.acts = some [.expulsionNullitySuit 19870325, .claim 19890522]
+  /-- [s10] 원문: "위 퇴직급여청구권" -/
+  f3 : w.right = some (.abstract .retirement)
+  /-- [s10] 원문: "원고가 공무원으로 근무하던 중 1983.11.15. 파면처분을 받고도" -/
+  f4 : w.scheme = some .civil
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "파면처분을 받고도 퇴직급여청구를 하지 아니하고 있다가" -/
-  a1 : w.right = some (.abstract .onExit)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
-  refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩
+theorem holding (w : World) (hf : Findings w) : Expired w := by
+  refine ⟨19831115, by simp [AccruedOn, hf.f1, hf.f3, hf.f4, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩
   simp [Act.exerciseDate, Late, fiveYearsAfter]
 
 #assert_no_extra_axioms holding
@@ -46,12 +45,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w :
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    scheme := some .civil
     exit := some (.actual 19831115)
     acts := some [.expulsionNullitySuit 19870325, .claim 19890522]
-    right := some (.abstract .onExit) }
+    right := some (.abstract .retirement) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

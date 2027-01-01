@@ -206,7 +206,6 @@
      "prop": "w.matter = some .charterAmend"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "no_meeting"
    ],
@@ -215,7 +214,10 @@
    "goal": "NonexistGround w",
    "proof": "have _ := hf.f2\nexact Or.inl hf.f1",
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003다9636-2",

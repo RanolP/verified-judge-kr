@@ -21,9 +21,11 @@ namespace I2
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s11] 원문: "위 금액을 상속세 과세가액에 산입하여 한 이 사건 과세처분이 적법하다고 판시하고 있는바, 기록에 의하여 살펴보면 원심의 위와 같은 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: usage_debt_unconfirmed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1990.12.31 법률 제4283호로 개정되기 전의 것) 제7조의2" -/
   f1 : w.lawBefore = some 4283
@@ -33,14 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.actTiming = .within 1
   /-- [s11] 원문: "상속개시 전 1년 이내에 처분한 이 사건 암사동 대지의 매각대금 중 과세가액에 산입된 금 225,000,000원" -/
   f4 : ∃ n, w.amt1y = some n ∧ 225000000 ≤ n
+  /-- [s12] 원문: "이호석 등에게 입금교부되었음을 알 수 있을 뿐이고, 나아가 원고들의 위 주장과 같이 위 이태훈의 위 강홍수, 이호석 등에 대한 각 금전채무의 존재사실이 구체적으로 확인되지 않는 터이므로" -/
+  f5 : w.spent = .debtUnconfirmed
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "상속재산처분대가의 용도가 객관적으로 명백하지 아니한 경우에 해당한다고 보아야 옳을 것이다" -/
-  a1 : w.usageUnclear
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Presumed w := by
-  refine ⟨Or.inl ⟨?_, ?_, ?_⟩, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : Presumed w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_⟩, by simp [UsageUnclear, hf.f5]⟩
   · simp [Old0, verIn, hf.f1]
   · simp [ActWithin, hf.f3]
   · obtain ⟨n, hn, hle⟩ := hf.f4
@@ -55,10 +54,10 @@ def model : World :=
     source := .disposal
     actTiming := .within 1
     amt1y := some 225000000
-    usageUnclear := True }
+    spent := .debtUnconfirmed }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -96,8 +96,8 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "이 사건 소득금액변동통지의 구체적 내용만을 다투고 있을 뿐",
-     "prop": "w.onlyNoticeContentDisputed = true"
+     "quote": "징수처분의 고유한 하자에 관하여는 아무런 주장도 하지 아니한 채 이 사건 소득금액변동통지의 구체적 내용만을 다투고 있을 뿐",
+     "prop": "w.challenges = some [.noticeContent]"
     }
    ],
    "assessments": [
@@ -105,19 +105,24 @@
      "name": "a1",
      "src": "s10",
      "quote": "그 다투는 사유는 이 사건 소득금액변동통지의 당연무효 사유에 해당한다고 볼 수 없다",
-     "prop": "¬ w.noticeVoid"
+     "prop": "¬ w.noticeVoid",
+     "disputed": false
     }
    ],
-   "goal": "NoticeDefectNotInherited w",
+   "goal": "CollectionStands w",
    "doctrines_used": [
     "notice_defect"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, ha.a1⟩",
-   "model": "onlyNoticeContentDisputed := true",
+   "proof": "refine ⟨_, hf.f1, ?_⟩\nintro c hc\nsimp only [List.mem_singleton] at hc\nsubst hc\nexact ha.a1",
+   "model": "challenges := some [.noticeContent]",
    "same_case_doctrine": [
     "notice_defect"
-   ]
+   ],
+   "note": "원고가 든 사유의 범위에서 징수처분이 위법하지 않다는 것까지다. 원심과 대법원도 그 범위에서 판단했다(s10).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

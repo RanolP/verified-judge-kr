@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s9] 원문: "원심의 위와 같은 인정과 판단은 정당하고"
+
+**미증명** (circular): 다툰 점(인접 대지가 주택에 부수되는 토지인가)에 대한 판단 ¬ w.appurtenant를 그대로 전제로 받아야만 ¬ OneHouse w가 나온다. 결론 문장(s9)도 그 판단이 정당하다는 것이고, 규칙이 하는 일은 주택 없는 토지는 부수토지여야 한다는 것뿐이다. 울타리·지반·비닐하우스 화원으로 쓴 사실(s8)에서 부수토지가 아니라는 것을 끌어내는 규칙은 없다(여러 사정의 종합).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -38,14 +40,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "인접된 위 (주소 2 생략) 대지는 위 주택이부수되는 토지라고는 볼 수 없다고 판단하여" -/
   a1 : ¬ w.appurtenant
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  apply not_oneHouse_of_not_subject
-  simp [SubjectOk, hf.f4]
-  intro h
-  exact absurd h ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

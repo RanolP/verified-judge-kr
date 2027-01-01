@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "나머지 채권에 대하여는 채무자인 소외인이 그의 유일한 재산이던 담보 부동산이 경매처분된 후 행방불명되어 이를 회수할 가능성이 없는 사실을 인정하고 나서, 나머지 채권의 회수불능이 객관적으로 명백한 이상" -/
+  /-- [s9] 원문: "나머지 채권의 회수불능이 객관적으로 명백한 이상" -/
   a1 : w.restUncollectible
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : InterestReduced w := by

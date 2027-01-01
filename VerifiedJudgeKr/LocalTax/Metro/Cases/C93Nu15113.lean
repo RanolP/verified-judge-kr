@@ -43,10 +43,10 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "위 부동산은 법인의 관광호텔업 수행에 필요적으로 소요되는 고정재산재적 성질을 갖는 것으로서" -/
-  a1 : w.directUse
+  a1 : DirectUse w
   /-- [원심 서울고등법원 1993-06-03 선고 92구15484 · a24] 원문: "관광호텔업 등의 사업목적에 따라"
   상급심이 수긍함: [s20] "위 부동산이 등록세중과대상이 아니라고 한 원심판단 또한 당원과 같은 취지에서 한 판단으로 정당하다" -/
-  a2 : w.exemptIndustry
+  a2 : ExemptIndustry w
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

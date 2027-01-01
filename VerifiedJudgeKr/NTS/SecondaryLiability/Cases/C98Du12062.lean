@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 결론을 내지 않았다(심리 미진 등으로 파기환송)
 [s13] 원문: "이 부분 원심판결에는 과점주주의 제2차 납세의무에 관한 법리를 오해하거나 필요한 심리를 다하지 아니함으로써 판결에 영향을 미친 위법이 있다"
 
-**미증명** (court_undetermined): 대법원은 원심이 인정한 사실(대표이사의 아들들, 이사 등재, 횡령한 재산을 함께 생활비로 사용)'만으로는' 경영을 사실상 지배하였다고 보기 어렵다고 하고(s12), 법리오해 또는 심리미진을 이유로 이 부분을 파기환송했다(s13, s19). 위 원고들이 경영을 사실상 지배하지 않았다(¬ w.controlsMgmt)거나 제2차 납세의무가 없다고 스스로 확정한 구절은 없다. 또 대법원이 든 전제인 '(다)목과 (라)목은 헌법재판소 위헌결정(97헌가13)으로 효력을 상실'(s11)은 규칙에 없어서, 규칙으로는 이사 등재(f4)와 과점주주 요건에서 라목(officer1994)으로 출자자 해당이 나올 수 있다(이 점은 rule_gap이다).
+**미증명** (court_undetermined): 대법원은 원심이 인정한 사실(대표이사의 아들들, 이사 등재, 횡령한 재산을 함께 생활비로 사용)'만으로는' 경영을 사실상 지배하였다고 보기 어렵다고 하고(s12), 법리오해 또는 심리미진을 이유로 이 부분을 파기환송했다(s13, s19). 위 원고들이 경영을 사실상 지배하지 않았다(¬ w.controlsMgmt)거나 제2차 납세의무가 없다고 스스로 확정한 구절은 없다. 대법원이 든 전제인 '(다)목과 (라)목은 헌법재판소 위헌결정(97헌가13)으로 효력을 상실'(s11)은 2027-01에 규칙에 반영했다(두 목을 뺐다).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -63,6 +63,8 @@ namespace I2
 
 법원의 결론: 제2차 납세의무를 진다
 [s16] 원문: "위 원고를 소외 1 회사에 대한 제2차 납세의무자로 본 원심의 결론은 정당하다"
+
+이 판결이 스스로 세운 법리로 증명함: control_individual
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -94,8 +96,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Obligor39 w
   · intro h hh
     simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hh
     rcases hh with rfl | rfl
-    · exact ⟨Or.inr ⟨rfl, ha.a1⟩, Or.inl trivial⟩
-    · exact ⟨Or.inr ⟨rfl, ha.a2⟩, Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1⟩), Or.inl trivial⟩
+    · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a2⟩), Or.inl trivial⟩
   · by_cases hd : w.accrualDate < 20070101
     · exact Or.inl ⟨by simp [Thr51, hf.f1, hd], by decide⟩
     · exact Or.inr ⟨by simpa [Thr50, hf.f1] using Nat.le_of_not_lt hd, by decide⟩

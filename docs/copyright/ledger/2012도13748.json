@@ -111,22 +111,21 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "링크 글을 게재하였음에도 피고인이 이를 삭제하지 않고 방치하였음",
-     "prop": "w.onlyLinksOnOperatedSite",
-     "note": "피고인의 그 밖의 관여를 인정할 수 없다는 점은 [s13]."
+     "quote": "외국 블로그(blog)에 연결되는 링크 글을 게재하였음",
+     "prop": "w.providedLinkOnly",
+     "note": "링크를 건 사람은 사이트의 회원들이고, 피고인은 지우지 않고 방치했다."
     }
    ],
-   "model": "onlyLinksOnOperatedSite := True",
-   "status": "proved",
-   "goal": "NotAidingByLink w",
-   "proof": "exact .linkOnly hf.f1",
-   "doctrines_used": [
-    "link_not_aiding"
-   ],
-   "note": "당시 법리에 기댄 증명이다. 2017도19025 전원합의체로 법리가 바뀌었다.",
-   "same_case_doctrine": [
-    "link_not_aiding"
-   ]
+   "model": "providedLinkOnly := True",
+   "status": "unproved",
+   "note": "부분 증명은 회원들의 링크가 복제·전송이 아니라는 부분(s10)이다. 이 부분의 법리는 2017도19025도 유지했다.",
+   "unproved_kind": "rule_gap",
+   "unproved_reason": "법원이 기댄 법리(링크 행위만으로는 어떤 경우에도 침해의 방조가 아니다, s8)를 2017도19025 전원합의체가 변경했다(그 판결 s127). 바뀐 법리에서는 정범의 침해를 충분히 알면서 영리적·계속적으로 링크했는지를 보아야 하는데, 그 사정이 없었다는 인정사실이 판결문에 없다(s9, s13). 그래서 옛 규칙을 지우고 증명을 내렸다.",
+   "partial": {
+    "goal": "NoUse w .link",
+    "proof": "exact .link hf.f1"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

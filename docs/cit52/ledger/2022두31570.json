@@ -443,7 +443,7 @@
    "unproved_reason": "특수관계 요건의 구절이 없다. 판결문은 상표 사용자를 '동부그룹의 계열사들'이라고만 하고, 원고가 같은 기업집단에 속한다거나 그 계열사들이 원고의 특수관계인이라는 사실·판단을 말하는 문장이 없다(원고 상호에서 미루어 짐작하지 않았다). 유형 해당(무상 제공, 시가 7,247,131,508원)과 경제적 합리성 결여는 부분 증명했다.",
    "partial": {
     "goal": "TypeMet w ∧ ¬ w.rational",
-    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨7247131508, ha.a1, by simp [hf.f4], ?_⟩\nunfold GapOk\nrefine Or.inr (Or.inr (Or.inr ?_))\nrw [hf.f4]\nomega"
+    "proof": "refine ⟨?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl hf.f4)"
    },
    "model": "lawBefore := some 16008\ndecreeBefore := some 26981\nform := .lending\nprice := 0\ncomparables := [{ amount := 7247131508 }]\ncomparableFit := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨.comparable { amount := 7247131508 } ⟨by simp [model, World.base], rfl, trivial⟩, ?_⟩⟩\nsimp [model, World.base]",

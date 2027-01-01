@@ -188,31 +188,48 @@
      "src": "s13",
      "quote": "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3",
      "prop": "w.lawBefore = some 5581"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s9",
-     "quote": "원고가 이를 취득한 1993. 8. 20.경부터 반환할 때까지는 쟁점토지를 취득, 보유하고 있었던 것이므로",
-     "prop": "w.titleValid",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s10",
-      "quote": "이러한 원심의 판단은 정당하고"
-     }
+     "quote": "광주광역시로부터 토지사용승낙을 받고 그 명의로 소유권이전등기를 경료하여",
+     "prop": "w.couldUse = true"
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "1995. 9. 21. 쟁점토지에 대한 원고 명의의 소유권이전등기를 말소하여 이를 광주광역시에 반환한 사실",
+     "prop": "w.disposed = some 19950921"
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s14",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
    "goal": "Held w ∧ RealtyBody w",
-   "proof": "refine ⟨ha.a1, ?_⟩\nsimp only [RealtyBody, hf.f4]\nexact Or.inl ⟨Or.inr ⟨5581, hf.f5, by decide⟩, ⟨66116, 27671, hf.f2, hf.f3, by omega⟩⟩",
-   "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\ntitleValid := True\nlawBefore := some 5581",
-   "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼인 '합의해제로 반환했으니 보유 자산이 아니다'를 목표(Held)에 넣었다. a1은 그 다툰 요건 자체에 대한 원심 판단이다(s10이 수긍).",
-   "same_case_doctrine": []
+   "proof": "refine ⟨Or.inr ⟨hf.f6, 19930820, 19950921, hf.f1, hf.f7, by decide⟩, ?_⟩\nsimp only [RealtyBody, hf.f4]\nexact Or.inl ⟨Or.inr ⟨5581, hf.f5, by decide⟩, ⟨66116, 27671, hf.f2, hf.f3, by omega⟩⟩",
+   "model": "acquired := some 19930820\narea := some 66116\nbaseArea := some 27671\nground := .excessLand\nlawBefore := some 5581\ncouldUse := true\ndisposed := some 19950921",
+   "note": "면적은 ㎡ 소수점 아래를 버렸다. 다툼인 '합의해제로 반환했으니 보유 자산이 아니다'는 판단을 전제로 받지 않고 등기·사용승낙·반환 사실에서 이 판결의 법리로 끌었다. 유예기간 다툼(제3점)과 1994·1995년의 정당한 사유는 목표에 없다. 사업연도는 판결문에 적히지 않아 반환 전의 해라는 점을 전제로 두지 못했다.",
+   "same_case_doctrine": [
+    "rescinded_holding"
+   ],
+   "doctrines_used": [
+    "rescinded_holding"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "건축물(시설물을 포함한다. 이하 이 조에서 같다)에 직접 사용되는 부속토지로서 다음에 정하는 기준면적을 초과하는 토지",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1911"
+     }
+    ]
+   }
   },
   {
    "id": "2000두4989-2",

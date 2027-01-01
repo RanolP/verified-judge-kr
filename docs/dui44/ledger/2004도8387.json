@@ -92,7 +92,7 @@
     "src": "s8",
     "quote": "원심의 위와 같은 인정과 판단은 정당하고"
    },
-   "note": "운전 장소(도로)에 관한 인정사실 구절이 없어 DrunkDriving w 전체는 끌어낼 수 없다. 술에 취한 상태(OverLimit w)까지만 증명했다.",
+   "note": "운전 장소(도로)에 관한 인정사실 구절이 없어 DrunkDriving w 전체는 끌어낼 수 없다. 역추산으로 술에 취한 상태(OverLimit w)까지, 그것도 \"특별한 사정이 없는 한\"이라는 조건을 단 채로 증명했다.",
    "findings": [
     {
      "name": "f1",
@@ -115,9 +115,9 @@
     {
      "name": "f4",
      "src": "s8",
-     "quote": "운전 당시의 혈중 알코올농도가 0.0517%라고 인정한 다음",
-     "prop": "∃ b, w.bac = some b ∧ 51 ≤ b",
-     "note": "원심이 운전 당시 농도로 인정한 값은 0.0517%다. bac의 단위가 1/1000%여서 51.7을 적을 수 없어 하한(51 이상)으로 옮겼다. 대법원이 같은 문장에서 '원심의 위와 같은 인정과 판단은 정당하고'라고 수긍했다."
+     "quote": "혈중 알코올농도 0.046%를 기초로 여기에 위드마크 공식에 의할 때 피고인에게 가장 유리한 수치인 시간당 알코올분해량을 0.008%로",
+     "prop": "w.bac = some (.retro 46)",
+     "note": "혈액 측정치. 원심의 바탕이고 대법원이 같은 문장에서 수긍했다."
     },
     {
      "name": "f5",
@@ -132,15 +132,31 @@
      "quote": "피고인이 음주단속 경찰관에게 적발되어 운전 직후 실시한 호흡측정기에 의한 음주측정결과",
      "prop": "w.operation = some .drove",
      "note": "운전하다 단속에 적발되었다는 원심 인정이다."
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "경과시간도 최종 운전시점을 기준으로 하여 운전 당시의 혈중 알코올농도가 0.0517%라고 인정한 다음",
+     "prop": "∃ m, w.sinceDrive = some m ∧ 3102 ≤ 60 * 46 + 8 * m",
+     "note": "경과시간의 수는 적혀 있지 않다. 되돌려 셈한 결과 0.0517%(1/60000%로 60 × 51.7 = 3102)에서 0.046% + 0.008% × m/60이 그 이상이라는 것만 옮겼다."
     }
    ],
    "assessments": [],
-   "goal": "OverLimit w",
-   "doctrines_used": [],
+   "goal": "¬ w.bacDoubt → OverLimit w",
+   "doctrines_used": [
+    "widmark_favorable",
+    "retro_margin"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨b, hb, h⟩ := hf.f4\nrefine overLimit_of_std05 w b ?_ hb (by omega)\nsimp [Std05, byVersion, OldPenalty, hf.f1, hf.f2, hf.f3]",
-   "model": "penalty := some .art107_2\nbac := some 51\nvehicle := some .automobile\noperation := some .drove",
-   "same_case_doctrine": []
+   "proof": "intro hd\nrefine Or.inl ⟨by simp [Std05, byVersion, OldPenalty, hf.f1, hf.f2, hf.f3], _, hf.f4, ?_⟩\nobtain ⟨m, hm, h⟩ := hf.f7\nrefine ⟨⟨m, hm, by omega⟩, ?_, hd⟩\nintro ⟨n, hn, h'⟩\nrw [hm] at hn\ncases hn\nomega",
+   "model": "penalty := some .art107_2\nvehicle := some .automobile\noperation := some .drove\nbac := some (.retro 46)\nsinceDrive := some 43",
+   "same_case_doctrine": [
+    "widmark_favorable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
   }
  ]
 }

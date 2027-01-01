@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s12] 원문: "원심이 위와 같은 전제에서 피고인에 대하여 교통사고처리특례법위반죄를 적용 처단한 것은 정당하고"
+
+**미증명** (circular): 다툰 점은 피해자가 처벌을 원하지 않는다는 명시한 의사를 표시했는지 하나인데, 증명은 그 답('명시한 의사가 있었다고 할 수 없다', s11)을 판단 전제 a1로 받아 곧바로 ¬ Consented를 말했다. 법원은 진술 경위·상해 정도·사고 경위를 종합해 진술의 뜻을 해석했으므로(s11) 사실에서 끌어내는 규칙을 두지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,15 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "그와 같은 기재만으로는 피고인에 대하여 처벌을 원하지 아니한 피해자의 명시한 의사가 있었다고 할 수 없다" -/
   a1 : ¬ w.explicit ({ who := .victim, stage := .beforeIndictment } : Waiver)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Consented w := by
-  intro ⟨v, hv, hs, he, hw⟩
-  rw [hf.f1] at hv
-  simp at hv
-  subst hv
-  exact ha.a1 he
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

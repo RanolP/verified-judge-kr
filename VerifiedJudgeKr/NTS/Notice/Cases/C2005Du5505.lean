@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s14] 원문: "위와 같은 위법은 판결 결과에 영향을 미쳤다고 할 것이므로 이 점을 지적하는 상고이유의 주장은 이유 있다"
+
+이 판결이 스스로 세운 법리로 증명함: prior_doc_must_state
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,11 +34,15 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "하자를 사전에 보완할 수 있는 적법한 서면을 원고들 등에게 교부하였음을 인정할 자료도 없는바" -/
-  a1 : .rate ∈ w.priorLacks
+  /-- [s14] 원문: "납세고지에 앞서 위와 같은 납세고지서의 하자를 사전에 보완할 수 있는 적법한 서면을 원고들 등에게 교부하였음을 인정할 자료도 없는바" -/
+  a1 : ∀ k has, .priorDoc k has ∈ w.cureFacts → ¬ Cures .rate (.priorDoc k has)
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w := by
-  exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : (∀ c ∈ w.cureFacts, ∃ k has, c = .priorDoc k has) → Unlawful w := by
+  intro h
+  refine ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), Or.inl hf.f2, ?_⟩
+  rintro ⟨c, hc, hx⟩
+  obtain ⟨k, has, rfl⟩ := h c hc
+  exact ha.a1 k has hc hx
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +50,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Defective w
 def model : World :=
   { World.base with
     tax := some .income
-    missing := [.rate]
-    priorLacks := [.rate] }
+    missing := [.rate] }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

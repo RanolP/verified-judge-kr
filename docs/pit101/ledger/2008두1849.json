@@ -1098,7 +1098,8 @@
      "src": "s13",
      "quote": "이 사건 비상장주식에 대한 시가를 산정하기 어렵다고 보아",
      "prop": "w.marketHardToFind",
-     "note": "원심 판단. 수긍: s15. 다툰 점(보충적 평가를 쓸 수 있는가)의 요건이라 이 증명은 판단 조건부다."
+     "note": "원심 판단. 수긍: s15. 다툰 점(보충적 평가를 쓸 수 있는가)의 요건이라 이 증명은 판단 조건부다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
@@ -1108,9 +1109,29 @@
     "quote": "원심의 이러한 판단은 정당한 것으로 수긍할 수 있고"
    },
    "status": "proved",
-   "goal": "Denied w",
+   "goal": "DeniedType w",
    "proof": "have hm : Market w 24456 := Market.supplementary 24456 hf.f2 hf.f7 ha.a1\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f5], Or.inl ⟨.sibling, hf.f4, trivial⟩, ?_⟩\nunfold TypeMet\nrw [hf.f1, hf.f3]\nexact ⟨24456, hm, by rw [hf.f6]; decide, Or.inr (Or.inr (by rw [hf.f6]; decide))⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "판결문에 합리적인 경제인의 거래로 볼 수 없다는 판단 구절이 없어 시행령의 유형 해당까지만 증명한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법",
+      "article": "제60조",
+      "quote": "시가를 산정하기 어려운 경우에는 당해 재산의 종류ㆍ규모ㆍ거래상황등을 감안하여 제61조 내지 제65조에 규정된 방법에 의하여 평가한 가액에 의한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6780"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제167조",
+      "quote": "시가는 상속세및증여세법 제60조 내지 제64조와 동법시행령 제49조 내지 제59조의 규정을 준용하여 평가한 가액에 의한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17825"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

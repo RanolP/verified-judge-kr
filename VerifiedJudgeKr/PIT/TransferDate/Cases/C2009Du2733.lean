@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)
 [s22] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: by_law_transfer
+이 판결이 스스로 세운 법리로 증명함: auction_paid, by_law_transfer
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -36,10 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "이 사건 재경매명령 취소결정에 의해 이 사건 경락허가결정이 유효하게 되었고" -/
   f4 : w.kind = .auction
   /-- [s21] 원문: "이 사건 경락대금이 완납된 1991. 2. 8.경" -/
-  f5 : w.paid = some 19910208
+  f5 : ∃ d, w.paid = some d ∧ d / 100 = 199102
 
-theorem holding (w : World) (hf : Findings w) : At w .payment := by
-  exact (Timing.payment 19910208 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f5).toAt
+theorem holding (w : World) (hf : Findings w) : ∃ d, d / 100 = 199102 ∧ (¬ PaymentExcepted w → Timing w .payment d) := by
+  obtain ⟨d, hd, hy⟩ := hf.f5
+  have h83 : 19830101 ≤ d := Nat.le_trans (by decide) (hy ▸ Nat.div_mul_le_self d 100 : 199102 * 100 ≤ d)
+  exact ⟨d, hy, fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) (.paid d hd)⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +54,7 @@ def model : World :=
     paid := some 19910208 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨19910208, by simp [model, World.base], by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

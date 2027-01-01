@@ -2088,20 +2088,39 @@
      "quote": "2018. 11. 19.",
      "prop": "w.accidentDate = some 20181119",
      "note": "공소사실의 일시. 법원이 그 사고의 발생을 인정했고(s13 '위 사고로') 일시를 달리 인정하지 않았다. 증명에는 쓰지 않는다."
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "피해자는 제1심 변론종결일 무렵인 2020. 9. 21.경까지도 의식을 회복하지 못하였다",
+     "prop": "w.victimUnconscious = true",
+     "note": "사고로 의식불명이 되었고(s13) 69세다(s10). 후견인의 서면은 그 뒤 2020. 11. 10.에 제출되었다(s17). 법원은 의사능력이 없는 피해자로 보았다(s89)."
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "공소외 1(남, 69세)",
+     "prop": "w.victimAdult = true"
     }
    ],
    "assessments": [],
    "goal": "¬ Consented w",
    "doctrines_used": [
+    "waiver_capacity",
+    "waiver_third_party",
     "waiver_guardian"
    ],
    "status": "proved",
-   "note": "법원이 판단한 것은 성년후견인이 낸 처벌불원 서면의 효력뿐이다. 보험·공제(제4조)에 관한 문장이 없어 Prosecutable은 끌어낼 수 없고, 요건 하나만 말하는 목표 ¬ Consented를 증명했다. 판단 전제는 쓰지 않았다(규칙 WaiverOk가 guardianOfAdult의 표시를 효력 없다고 정한다. 그 법리가 이 판결 자신의 법리다). 공소사실의 '중상해'는 제4조 제1항 단서 제2호를 든 것인지 판결문에서 알 수 없어 raised로 옮기지 않았다. 피고인이 자전거를 운행했다는 것은 공소사실의 운전 경위라 옮기지 않았다.",
-   "proof": "intro ⟨v, hv, hs, he, hw⟩\nrw [hf.f1] at hv\nsimp at hv\nsubst hv\nrcases hw with h | ⟨h, _⟩ <;> simp at h",
-   "model": "waivers := [{ who := .guardianOfAdult, stage := .beforeFirstJudgment }]\naccidentDate := some 20181119",
+   "note": "법원이 판단한 것은 성년후견인이 낸 처벌불원 서면의 효력뿐이다. 보험·공제(제4조)에 관한 문장이 없어 Prosecutable은 끌어낼 수 없고, 요건 하나만 말하는 목표 ¬ Consented를 증명했다. 판단 전제는 쓰지 않았다. 2027-01: 표시가 후견인의 서면 하나뿐이라는 목록 전체 대신 피해자가 의식을 회복하지 못했다는 사실(f4)을 쓴다. 성년후견인도 안 된다는 법리는 이 전원합의체 판결 자신의 것이고, 2012도568은 부모에 관한 판결이라 근거가 일부다. 공소사실의 '중상해'는 제4조 제1항 단서 제2호를 든 것인지 판결문에서 알 수 없어 raised로 옮기지 않았다.",
+   "proof": "intro ⟨v, _, _, _, hw⟩\nrcases hw with ⟨_, h⟩ | ⟨_, _, h⟩ <;> exact h ⟨hf.f4, hf.f5⟩",
+   "model": "waivers := [{ who := .guardianOfAdult, stage := .beforeFirstJudgment }]\naccidentDate := some 20181119\nvictimUnconscious := true",
    "same_case_doctrine": [
     "waiver_guardian"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s89)과 쟁점(s22)이 성년후견인이 한 처벌불원 의사표시의 효력뿐이다."
+   }
   }
  ]
 }

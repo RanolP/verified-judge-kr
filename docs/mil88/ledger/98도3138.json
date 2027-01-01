@@ -118,8 +118,12 @@
    "model": "reason := some .litigation\nstayGranted := some false",
    "status": "proved",
    "goal": "NotCause w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
-   "same_case_doctrine": []
+   "proof": "exact Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s11)의 \"위와 같은 사정\"에는 군장학생규정의 위헌을 다투었다는 것도 들어 있고, 법원은 규정이 합헌이고 두 처분이 당연무효가 아니라는 판단까지 했다. 목표는 소송을 냈다는 이유 하나만 다루므로 약한 목표로 둔다."
   }
  ]
 }

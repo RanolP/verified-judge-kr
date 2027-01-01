@@ -235,7 +235,10 @@
    "note": "이 몫은 압수·감정 후 폐기된 필로폰 0.49g이다. 나머지 필로폰 가액과 매매대금의 추징은 유지되었다.",
    "same_case_doctrine": [
     "drug_destroyed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

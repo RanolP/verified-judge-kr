@@ -148,7 +148,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "호텔 주변의 조경은 호텔 건축물의 부대설비가 되는 것이 아니라 토지의 구성부분이 되는 데 불과하고 조형물 또한 호텔 외부 토지에 설치되어 거래상 독립한 권리의 객체성을 유지하고 있으며",
-     "prop": "w.otherObject"
+     "prop": "w.otherObject",
+     "disputed": true
     }
    ],
    "goal": "CostUnlawful w",
@@ -156,10 +157,13 @@
     "other_object"
    ],
    "status": "proved",
-   "note": "원심의 인정·판단(s9)을 대법원이 s10에서 그대로 수긍했다. 취득 대상은 호텔 건축물이고, 조경은 토지의 구성부분, 조형물은 독립한 물건이라는 판단을 otherObject(취득 대상이 아닌 물건에 관한 비용)로 받았다. 한 쟁점에 비용이 둘(조경공사비, 조형물제작비)이라 costKind는 옮기지 않았다(조형물제작비에 맞는 이름이 없다). 판결문은 '과세대상인 건물·구축물·특수한 부대설비가 아니다'라는 과세대상 판단도 함께 들었으나 그에 맞는 어휘는 없다. 이 판결 자신은 other_object 법리의 출처 목록에 없다(규칙의 법리는 95누4155 등에서 온 것).",
+   "note": "원심의 인정·판단(s9)을 대법원이 s10에서 그대로 수긍했다. 취득 대상은 호텔 건축물이고, 조경은 토지의 구성부분, 조형물은 독립한 물건이라는 판단을 otherObject(취득 대상이 아닌 물건에 관한 비용)로 받았다. 한 쟁점에 비용이 둘(조경공사비, 조형물제작비)이라 costKind는 옮기지 않았다(조형물제작비에 맞는 이름이 없다). 판결문은 '과세대상인 건물·구축물·특수한 부대설비가 아니다'라는 과세대상 판단도 함께 들었으나 그에 맞는 어휘는 없다. 이 판결 자신은 other_object 법리의 출처 목록에 없다(규칙의 법리는 95누4155 등에서 온 것). (2027-01 강도 점검) 조경이 토지의 구성부분이 된다는 쪽은 98두6364(토지의 정착물로서 토지의 구성 부분)로 뒷받침되지만, 조형물이 건축물의 부대설비가 아니라는 판단은 사실에서 끌어내지 못해 판단 전제로 남긴다.",
    "proof": "exact costUnlawful_of_out w hf.f4 (Or.inr (Or.inr (Or.inl ha.a1)))",
    "model": "lawBefore := some 4794\ndecreeBefore := some 14878\ncause := some .construction\ncostInBase := some true\notherObject := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

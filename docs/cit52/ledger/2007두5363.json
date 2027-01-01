@@ -2442,18 +2442,20 @@
      "src": "s11",
      "quote": "‘출자자 등으로부터 자산을 시가를 초과하여 매입한 경우’에 준하는 행위",
      "prop": "AboveAny w",
-     "note": "법원은 시가 금액을 인정하지 않고 고가매입에 준한다고만 판단했다. 규칙은 구법의 신주 고가인수를 고가매입으로 의율하므로(new_share) 차액 기준 없는 AboveAny로 받았다. 피고가 계산한 증자 후 1주당 평가가액 2,010원은 과세관청의 계산이고 자기주식 처리에 관해 이 법원이 달리 보았으므로 전제로 쓰지 않았다. 하급심의 증자 전 1주당 955원·증자 후 2,010원 평가(b195, b200)는 자기주식을 발행주식총수에 넣어 계산한 것으로, 대법원이 자기주식을 빼고 계산해야 한다고 달리 보았으므로(s17) 시가 근거로 가져오지 않았다. 그래서 고가 인수는 여전히 판단 전제다."
+     "note": "법원은 시가 금액을 인정하지 않고 고가매입에 준한다고만 판단했다. 규칙은 구법의 신주 고가인수를 고가매입으로 의율하므로(new_share) 차액 기준 없는 AboveAny로 받았다. 피고가 계산한 증자 후 1주당 평가가액 2,010원은 과세관청의 계산이고 자기주식 처리에 관해 이 법원이 달리 보았으므로 전제로 쓰지 않았다. 하급심의 증자 전 1주당 955원·증자 후 2,010원 평가(b195, b200)는 자기주식을 발행주식총수에 넣어 계산한 것으로, 대법원이 자기주식을 빼고 계산해야 한다고 달리 보았으므로(s17) 시가 근거로 가져오지 않았다. 그래서 고가 인수는 여전히 판단 전제다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s11",
      "quote": "건전한 사회통념이나 상관행에 비추어 경제적 합리성이 있다고 볼 수 없으므로",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
    "doctrines_used": [
-    "new_share",
+    "new_share_old",
     "rationality"
    ],
    "status": "proved",
@@ -2462,8 +2464,11 @@
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨{ permille := some 244 }, by simp [model, World.base]⟩, ⟨{ permille := some 244 }, 244, by simp [model, World.base], rfl, by omega, by omega⟩⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by simp [model, World.base]⟩, ?_⟩⟩\nsimp [model, World.base]",
    "note": "하급심 보강: 원고 2의 원고 회사 지분율(24.46%)을 제1심 인정사실에서 가져와 특수관계(Related w)를 사실에서 끌어냈고, 그 판단 전제를 뺐다.",
    "same_case_doctrine": [
-    "new_share"
-   ]
+    "new_share_old"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -125,6 +125,12 @@
      "src": "s13",
      "quote": "무상으로 판시와 같은 금액의 체육진흥성금",
      "prop": "w.gratuitous = true"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "경기도는 위 성금을 “각종 성금운용관리지침”과 “경기도 재무회계규칙”에 따라 세입세출예산에 준하여 관리, 집행한 사실",
+     "prop": "w.managedByGov = true"
     }
    ],
    "assessments": [],
@@ -134,9 +140,18 @@
     "quote": "원심의 위 사실인정과 판단은 정당하고"
    },
    "goal": "IsStatutory w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩\n",
-   "model": "recipientIsGov := some true\ngratuitous := true",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "model": "recipientIsGov := some true\ngratuitous := true\nmanagedByGov := true",
+   "same_case_doctrine": [
+    "gov_recipient_is_donee"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "doctrines_used": [
+    "gov_recipient_is_donee"
+   ],
+   "note": "과세관청은 실질적인 수증자가 경기도 체육회라고 다투었다. 경기도가 성금을 공금으로 관리·집행했다는 사실(f3)까지 받아, 국가기관을 거치기만 한 90누5504의 경우와 갈랐다."
   }
  ]
 }

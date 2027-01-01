@@ -59,7 +59,7 @@ structure Findings (w : World) : Prop where
   f2 : w.holderSharePct = some 50
 
 theorem holding (w : World) (hf : Findings w) : CoOwnerIncomeByShare w := by
-  exact ⟨50, by simp [coOwnerIncomePct, hf.f1, hf.f2], by decide⟩
+  exact ⟨50, by decide, hf.f2, fun _ => by simp [coOwnerIncomePct, hf.f1, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

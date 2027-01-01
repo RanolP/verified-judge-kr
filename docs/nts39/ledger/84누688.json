@@ -112,8 +112,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "조문 버전을 정할 구절이 없다. 판결문에 '법률 제n호로 개정되기 전' 표기가 없고, 원고에게 제2차 납세의무의 납부고지를 한 날을 말하는 구절도 없어 Pre1993(납부고지일이 1993. 12. 31. 전)이 증명되지 않는다. 그래서 Obligor39의 어느 생성자도 쓸 수 없고, 아우의 보유를 합산할 구 시행령 적용(OldRel)도 증명되지 않는다(본인과 처만으로는 49.25%). 선고일은 전제로 쓰지 않는다. 법인 재산의 부족을 말하는 구절도 없다.",
    "partial": {
-    "goal": "Pre1993 w → Obligor39 w",
-    "proof": "intro hp\nrefine .pre1993 hp ⟨Or.inl hf.f3, [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }], hf.f4, ⟨{ rel := .self, bp := 4625 }, by simp, rfl⟩, ?_, Or.inl ⟨by simp [Thr51, hf.f1, hf.f2], by simp [bpSum]⟩⟩\nintro h hh\nsimp at hh\nrcases hh with rfl | rfl | rfl\n· exact ⟨Or.inl rfl, Or.inl trivial⟩\n· exact ⟨Or.inl rfl, Or.inl trivial⟩\n· exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨Or.inl hp, by decide⟩)⟩"
+    "goal": "Pre1993 w → ¬ w.extraordinary → Obligor39 w",
+    "proof": "intro hp hx\nrefine .pre1993 hp ⟨Or.inl hf.f3, [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }], hf.f4, ⟨{ rel := .self, bp := 4625 }, by simp, rfl⟩, ?_, Or.inl ⟨by simp [Thr51, hf.f1, hf.f2], by simp [bpSum]⟩⟩ hx\nintro h hh\nsimp at hh\nrcases hh with rfl | rfl | rfl\n· exact ⟨Or.inl rfl, Or.inl trivial⟩\n· exact ⟨Or.inl rfl, Or.inl trivial⟩\n· exact ⟨Or.inl rfl, Or.inl (Or.inl ⟨Or.inl hp, by decide⟩)⟩"
    },
    "note": "부분 증명은 1993년 개정 전 조문이 적용된다는 것만 더 주어지면 출자자 요건(과점주주)이 인정사실에서 나온다는 것이다. 지분 합계 4625 + 300 + 300 = 5225(52.25%). 가정적 판단(설사 처가 주식을 양도했더라도 양수인이 원고의 운전자로서 고용관계에 있어 시행령 제20조 제9호의 특수관계인이라는 부분)은 원심이 양도 사실 자체를 배척했으므로 옮기지 않았다.",
    "model": "accrualDate := 19820630\nrole := .shareholder\nholders := [({ rel := .self, bp := 4625 } : Holder), { rel := .spouse, bp := 300 }, { rel := .blood 2, bp := 300 }]",

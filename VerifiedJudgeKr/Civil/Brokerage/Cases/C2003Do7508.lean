@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 금지행위에 해당한다(죄가 성립한다)
 [s8] 원문: "기존에 개설·등록한 위 중개사무소 외에 다른 중개사무소를 둔 것이므로 법 제11조 제1항 위반죄의 죄책을 면할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: second_office
+이 판결이 스스로 세운 법리로 증명함: office_sufficient
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Violation w := by
   simp only [Violation, hf.f1]
-  exact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩
+  exact ⟨hf.f5, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 

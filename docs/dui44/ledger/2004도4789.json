@@ -114,7 +114,7 @@
      "name": "a1",
      "src": "s9",
      "quote": "피고인은 혈중알코올농도 0.05% 이상의 술에 취한 상태에 있었다고 인정할 만한 상당한 이유가 있다고 판단하여",
-     "prop": "w.suspicion",
+     "prop": "Suspicion w",
      "note": "원심 판단이고 대법원이 '원심의 위와 같은 인정 및 판단은 정당하다고 수긍이 되고'라고 받아들였다."
     }
    ],
@@ -129,7 +129,8 @@
     "proof": "refine Or.inr ⟨?_, ha.a1⟩\nsimp [SuspicionEra, byVersion, hf.f1, hf.f2, hf.f3]"
    },
    "model": "penalty := some .art107_2\nresponse := some .refused\nsuspicion := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

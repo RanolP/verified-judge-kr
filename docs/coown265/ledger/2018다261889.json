@@ -795,18 +795,39 @@
      "src": "s12",
      "quote": "망인의 사망 이후부터 위 건물 전부를 단독으로 점유하였다",
      "prop": "w.exclusive = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "망인의 사망 이후부터 위 건물 전부를 단독으로 점유하였다",
+     "prop": "w.claimantUsesNone = some true",
+     "note": "피고가 건물 전부를 혼자 점유했으므로 원고는 전혀 쓰지 못했다."
+    },
+    {
+     "name": "f5",
+     "src": "a49",
+     "quote": "원고와 소외 2, 소외 3은 그 밖에 피고가 이 사건 건물을 점유, 사용하거나 타인에게 그 일부를 임대하는 것에 대하여 동의를 한 사실이 없다",
+     "prop": "w.claimantConsented = some false",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "사실인정을 다투는 상고이유는 받아들여지지 않았고(s32, s33) 상고가 기각되었다."
+     },
+     "note": "\"그 밖에\"는 2012. 11. 14.부터의 302호 임대를 뺀 나머지다. 원심도 그 부분은 빼고 지급을 명했다(a60, s15)."
     }
    ],
    "assessments": [],
-   "goal": "GainElements w",
+   "goal": "UnjustGain w",
    "doctrines_used": [
     "coowner_gain"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true",
-   "note": "약한 목표. 원심의 \"무단으로 점유하였다\"(s15)는 평가이고 원고가 동의하지 않았다는 것은 원고 주장(s14)에만 있어, 동의가 없었다는 전제를 받지 않았다. UnjustGain은 증명하지 않는다.",
-   "same_case_doctrine": []
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f5, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true\nclaimantConsented := some false",
+   "note": "원심의 \"무단으로 점유하였다\"(s15)는 평가여서 쓰지 않고, 동의한 사실이 없다는 원심의 인정사실(a49)을 썼다. 공유자들이 동의한 302호 임대 기간은 여기에 들지 않는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018다261889-2",
@@ -836,12 +857,11 @@
      "src": "a89",
      "quote": "피고가 수취하여 보유한 임대차보증금",
      "prop": "w.leasedByParty = some true",
+     "note": "대법원이 적은 것(s29)은 원고의 주장을 옮긴 구절이어서 원심이 스스로 적은 구절을 썼다. 임대한 사실은 a48(205호 임대차계약)에도 있다.",
      "accepted": {
-      "how": "affirmed",
-      "src": "s30",
-      "quote": "원심판결은 위에서 본 법리에 따른 것으로 정당하고"
-     },
-     "note": "피고가 임차인들에게서 보증금을 받아 가지고 있다는 사실만 옮겼다. 피고가 임대한 것은 a48(205호)과 a49에 있다."
+      "how": "undisturbed",
+      "note": "보증금을 받은 사실은 다투지 않았고, 다툰 것은 보증금 자체가 반환대상인지다(s29)."
+     }
     },
     {
      "name": "f4",
@@ -870,7 +890,10 @@
    "same_case_doctrine": [],
    "goal": "DepositBarred w",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f3, hf.f4, hf.f5⟩",
-   "note": "이 판결이 참조로 든 91다23639의 법리로 증명했다. 동의 없는 임대라는 사실은 원심 판결문에서 가져왔다."
+   "note": "이 판결이 참조로 든 91다23639의 법리로 증명했다. 임대하고 보증금을 받은 사실과 동의가 없었다는 사실은 원심 판결문에서 가져왔다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -23,15 +23,18 @@ namespace I2
 [s15] 원문: "거기에 소득의 현실귀속 등에 관한 법리오해의 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "소외인이 1987. 3. 이래 원고 회사의 대표이사로 근무하여 온" -/
   f1 : w.position = some .registeredRep
-  /-- [s14] 원문: "대표이사인 소외인이 이를 모두 자신의 개인용도에 사용하였다고 진술하고" -/
-  f2 : w.gain = some .personalUse
 
-theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  exact ⟨Or.inl hf.f1, Or.inl hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s14] 원문: "위 매출누락금은 모두 사외유출된 것으로서 대표이사인 소외인에게 현실적으로 귀속되었다고 인정" -/
+  a1 : w.gain = some .personalUse
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ActualExempt w → ActualChargeable w := by
+  exact fun h => ⟨Or.inl hf.f1, Or.inl ha.a1, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +44,8 @@ def model : World :=
     position := some .registeredRep
     gain := some .personalUse }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

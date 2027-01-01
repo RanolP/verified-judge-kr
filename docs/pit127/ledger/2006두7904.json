@@ -184,22 +184,26 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s23",
-     "quote": "원고가 실제 이자를 지급하지 아니하였음에도",
-     "prop": "w.paid = some false"
+     "src": "s22",
+     "quote": "내국법인인 신한은행이 위 보증서에 따른 채무의 이행으로서 외국법인인 체이스 맨하탄에게 이 사건 이자를 실제 지급한",
+     "prop": "w.paidBy = some .guarantor"
     }
    ],
    "assessments": [],
-   "goal": "¬ PayerOfIncome w",
+   "goal": "¬ PayerOfIncome98 w",
    "doctrines_used": [
-    "own_obligation"
+    "own_obligation_foreign"
    ],
    "status": "proved",
-   "proof": "intro h\nhave h1 := h.1\nrw [hf.f1] at h1\nsimp at h1",
-   "model": "paid := some false",
+   "proof": "rintro ⟨h, _⟩\nrw [hf.f1] at h; cases h",
+   "model": "paidBy := some .guarantor",
    "same_case_doctrine": [
-    "own_obligation"
-   ]
+    "own_obligation_foreign"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20·s22·s23이 판단한 것은 원고가 제98조 제1항의 \"지급하는 자\"가 아니라는 것뿐이고, 이를 달리 본 원심을 그 조항의 원천징수의무자에 관한 법리 오해로 파기했다."
+   }
   }
  ]
 }

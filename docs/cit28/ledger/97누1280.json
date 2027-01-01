@@ -141,12 +141,6 @@
      "prop": "w.acquired = some 19880302"
     },
     {
-     "name": "f2",
-     "src": "s11",
-     "quote": "취득 후 2년 이내에 주택신축공사에 착공하지 아니하였음",
-     "prop": "w.graceMonths = some 24"
-    },
-    {
      "name": "f3",
      "src": "s11",
      "quote": "1990사업연도와 1991사업연도의 차입금 지급이자",
@@ -155,34 +149,68 @@
     {
      "name": "f4",
      "src": "s10",
-     "quote": "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로",
-     "prop": "w.ground = .unused"
+     "quote": "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로 1986. 6. 13.과 1988. 2. 12. 및 같은 해 3. 2. 시흥시",
+     "prop": "w.ground = .trading"
     },
     {
      "name": "f5",
      "src": "s12",
      "quote": "1986. 9. 11. 시흥군수는",
      "prop": "w.restrictedFrom = some 19860911"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s10",
-     "quote": "당국으로부터 주택건설사업승인을 받지 못하여 주택건축을 하지 못하다가",
-     "prop": "¬ w.directlyUsed"
+     "quote": "주택건축분양업자인 원고가 주택을 건축하여 공급할 목적으로",
+     "prop": "w.homeBuilder = true"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "그 중 일부 토지에 대하여만 공사를 착공하여 아파트를 건축하였고, 일부는 도로에 편입되었으며, 나머지 토지들은 1991. 4. 24. 택지개발사업지구로 지정고시되면서 1992. 8. 24.과 10. 21.에 시흥시에 협의양도되었다",
+     "prop": "w.buildingStarted = some false",
+     "note": "이 사건 토지는 협의양도된 나머지 토지다(s11)."
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s15",
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "status": "proved",
    "goal": "RealtyBody w ∧ ¬ Restricted w ∧ ¬ JustifiedExcuse w",
-   "proof": "refine ⟨?_, ?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19880302, 24, 1991, Or.inl hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)\n· rintro ⟨_, _, y, hy, h⟩\n  rw [hf.f3, Option.some.injEq] at hy\n  omega",
-   "model": "acquired := some 19880302\ngraceMonths := some 24\nfiscalYear := some 1991\nground := .unused\ndirectlyUsed := False\nrestrictedFrom := some 19860911",
-   "note": "착공하지 못한 채 협의양도된 토지라는 사실에서 직접 사용하지 않았다고 보았다. 다툼인 사용제한 예외는 취득(1988. 3. 2.) 전인 1986. 9. 11.의 승인 보류 공고로 배척된다(취득 후의 제한이 아니다). 유예기간은 뒤의 사업연도(1991) 기준. 판단 전제 a1(원심 s10)은 s15가 수긍했다. 다툼인 '정당한 사유' 예외는 1994 사업연도 전이라 없다(사업연도 1991).",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact Or.inl ⟨hf.f6, hf.f7, 19880302, 1991, Or.inl hf.f1, hf.f3, by decide, by decide, by decide⟩\n· rintro ⟨_, _, a, f, _, h1, h2, _, h4, _⟩\n  rw [hf.f1, Option.some.injEq] at h1\n  rw [hf.f5, Option.some.injEq] at h2\n  subst h1 h2\n  exact absurd h4 (by decide)\n· rintro ⟨h, _⟩\n  rw [hf.f4] at h\n  cases h",
+   "model": "acquired := some 19880302\nfiscalYear := some 1991\nground := .trading\nhomeBuilder := true\nbuildingStarted := some false\nrestrictedFrom := some 19860911",
+   "note": "취득 후 2년 안에 주택신축공사에 착공하지 않았다는 처분 이유(s11)는 매매용 부동산(제3항 제12호)의 주택신축판매업 예외가 없는 경우다. 전에는 제1호(미사용)로 옮기고 직접 사용하지 않았다는 판단을 전제로 받았다. 이제 착공 없이 협의양도된 사실과 날짜에서 끌었다. 사용제한 예외는 취득 전인 1986. 9. 11.의 승인 보류 공고와 이를 이은 1987. 6. 5.의 공고로 배척된다(취득 전에 이미 제한되어 있었으면 뒤에 강화되어도 취득 후의 제한이 아니다). '정당한 사유'는 일반적 예외가 아니고 1994년 전에는 규정도 없다.",
+   "same_case_doctrine": [
+    "already_restricted",
+    "enumerated_exceptions"
+   ],
+   "doctrines_used": [
+    "admin_restriction",
+    "already_restricted",
+    "enumerated_exceptions"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 취득 후의 사용제한인가와 정당한 사유가 일반적 예외인가 둘이고(s15~s18) 둘 다 본문과 함께 목표에 있다.",
+    "basis_law": [
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "토지를 취득한후 2년이내에 착공한 것으로서 공사진행중에 있는 것",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1844"
+     },
+     {
+      "law": "법인세법시행규칙",
+      "article": "제18조",
+      "quote": "당해부동산의 취득후 법령의 규정에 의하여 사용이 금지 또는 제한된 부동산",
+      "file": "kr/법인세법/시행규칙.md",
+      "promulgation": "1844"
+     }
+    ]
+   }
   }
  ]
 }

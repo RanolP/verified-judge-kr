@@ -56,30 +56,33 @@ namespace I3
 ## 쟁점 92누10210-3 — hold-out(사후 검증)
 
 법원의 결론: 제2차 납세의무를 지지 않는다
-[s13] 원문: "위 부가가치세나 이에 관한 가산금에 대하여는 사업양수인인 세홍연마에게 제2차 납세의무를 지울 수 없는 것이고"
+[s13] 원문: "따라서 세홍연마의 과점주주인 원고가 위 국세나 가산금에 대하여 제2차 납세의무를 질 여지도 없는 것이다"
 
 이 판결이 스스로 세운 법리로 증명함: already_imposed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [판결문 전체] 해당 표기가 없다. -/
-  f1 : w.lawBefore = none
-  /-- [s13] 원문: "사업의 양도인(청우연마)에게 부과된 1988년도 제2기분 부가가치세는 1989.2.16.이후에 납부고지된 것임이 분명하므로" -/
-  f2 : w.taxKind = .officialAssessed
+  /-- [s13] 원문: "위 부가가치세나 이에 관한 가산금에 대하여는" -/
+  f1 : w.taxKind = .officialAssessed ∨ w.taxKind = .surcharge
   /-- [s13] 원문: "1988년도 제2기분 부가가치세는 1989.2.16.이후에 납부고지된 것임이 분명하므로" -/
-  f3 : ∃ d, w.assessDate = some d ∧ 19890216 ≤ d
-  /-- [s13] 원문: "위 부가가치세는 사업의 양도·양수가 있은 후에 양도인에게 부과된 것이어서" -/
-  f4 : ∀ d, w.assessDate = some d → w.transferDate < d
+  f2 : ∃ d, w.assessDate = some d ∧ 19890216 ≤ d
+  /-- [s13] 원문: "원심이 피고가 주장하는 대로 사실을 확정한 바와 같이 세홍연마가 1989.1.경에 청우연마로부터 사업을 양수하였다면" -/
+  f3 : w.transferDate < 19890201
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable41 w := by
-  apply not_liable41_of_not_timing
-  intro h
-  rcases h with ⟨_, d, hd, hle⟩ | ⟨_, hfx⟩
-  · exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f4 d hd) hle)
-  · simp only [FixedBy, hf.f2] at hfx
-    obtain ⟨d, hd, hle⟩ := hfx
-    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f4 d hd) hle)
+theorem holding (w : World) (hf : Findings w) : ¬ LiableVia41 w := by
+  refine fun hv => not_liable41_of_not_timing w ?_ hv.1
+  obtain ⟨a, ha, hge⟩ := hf.f2
+  have hlt : w.transferDate < a := Nat.lt_of_lt_of_le hf.f3 (Nat.le_trans (by decide) hge)
+  rintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)
+  · rw [ha] at hd; cases hd
+    exact absurd hle (Nat.not_le.mpr hlt)
+  · rcases hf.f1 with hk | hk <;> simp only [FixedBy, hk] at hfx
+    · obtain ⟨d, hd, hle⟩ := hfx
+      rw [ha] at hd; cases hd
+      exact absurd hle (Nat.not_le.mpr hlt)
+    · obtain ⟨d, _, hd, hle⟩ := hfx
+      exact absurd (Nat.lt_trans (Nat.lt_of_le_of_lt (hle a ha) hd) hlt) (Nat.lt_irrefl _)
 
 #assert_no_extra_axioms holding
 
@@ -91,7 +94,7 @@ def model : World :=
     transferDate := 19890131 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

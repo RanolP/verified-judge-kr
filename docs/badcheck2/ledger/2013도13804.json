@@ -141,7 +141,9 @@
     "goal": "¬ (w.reporter = some .drawer ∨ w.reporter = some .drawerCorpRep)",
     "proof": "rcases hf.f2 with h | h <;> simp [h]"
    },
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "false_report_subject"
+   ]
   }
  ]
 }

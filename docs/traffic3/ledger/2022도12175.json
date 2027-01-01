@@ -308,7 +308,8 @@
      "src": "s43",
      "quote": "자동차종합보험에 가입되어 있었음은 원심이 인정한 바와 같으므로, 처벌특례에 따라",
      "prop": "w.art4Policy ({ kind := .comprehensive } : Policy)",
-     "note": "법원이 그 종합보험 가입을 이유로 제4조 제1항의 특례를 적용했다."
+     "note": "법원이 그 종합보험 가입을 이유로 제4조 제1항의 특례를 적용했다.",
+     "disputed": false
     }
    ],
    "goal": "Barred w",
@@ -322,7 +323,10 @@
    "note": "백색실선이 통행금지 안전표지가 아니라는 판단은 규칙 SignCounts(.laneChangeLine = False, 이 판결의 법리)로 끌어냈다. 공소사실 요지(s9, s10)의 운전 경위·사고일은 옮기지 않았다.",
    "same_case_doctrine": [
     "white_line"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

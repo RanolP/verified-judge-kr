@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s12] 원문: "결국 위 증액처분은 제척기간이 도과한 무효의 처분이라 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: void_after_period
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -37,35 +39,29 @@ structure Findings (w : World) : Prop where
   f5 : w.startShift = none
   /-- [s12] 원문: "위 국세심판원의 결정은 원고 2가 제기한 증여세부과처분에 대한 것으로서" -/
   f6 : w.rulingSamePeriod = false
-  /-- [s11] 원문: "이 사건 부동산의 양도일(부담부 증여)은 1993. 11. 10." -/
-  f7 : w.regime = some .burdenedGift
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.permitValidYear = none
+  /-- [s7] 원문: "망인이 납부할 1993년도 귀속 양도소득세" -/
+  f9 : w.incomeYear = some 1993
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이에 대한 양도소득세 확정신고기한은 1994. 5. 31.이고" -/
-  a1 : w.filingDue = 19940531
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w ∧ ¬ RulingSpecial w := by
-  have _ := hf.f7
-  refine ⟨⟨19940601, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_other_period w hf.f6⟩
-  · exact startsOn_filing w 19940531 19940601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f8) ha.a1 (by decide)
-  · exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)
+theorem holding (w : World) (hf : Findings w) : Void w := by
+  obtain ⟨hlo, hhi⟩ := incomeStart_any w 1993 19930601 19941215 (by decide) (by decide +kernel)
+  refine ⟨⟨_, 5, .incomeYear 1993 hf.f3 (Or.inl hf.f2) hf.f1 hf.f5 hf.f8 hf.f9 (by decide), ?_, ?_⟩, not_rulingSpecial_of_other_period w hf.f6⟩
+  · exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (Nat.le_trans (by decide) hlo) (Nat.lt_of_le_of_lt hhi (by decide))
   · rw [hf.f4]
-    decide
+    exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    filingDue := 19940531
+    incomeYear := some 1993
     assessed := 20020419
     regime := some .burdenedGift }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

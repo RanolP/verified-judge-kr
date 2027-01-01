@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: notice_blocks
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "「경범죄 처벌법」제3조 제1항 제39호 무전취식으로 통고처분을 하였다" -/
   f1 : w.prior = some .minorNotice
@@ -37,14 +37,16 @@ structure Findings (w : World) : Prop where
   f5 : w.quickClaimRejected = none
   /-- [s18] 원문: "검사는 2020. 3. 3. 이 사건 범죄사실 전부에 대해 상습사기죄로 공소를 제기하였다" -/
   f6 : w.prosecutorIndicted = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.noticeObjected = none
+  /-- [s15] 원문: "제1심 판시 범죄사실 제1항 기재 범행과 관련해서「경범죄 처벌법」제3조 제1항 제39호 무전취식으로 통고처분을 하였다" -/
+  f8 : w.noticeActCharged = some true
+  /-- [s15] 원문: "같은 날 05:30 무렵 저지른 제1심 판시 범죄사실 제1항 기재 범행" -/
+  f9 : w.act = some (.dates 20200223 20200223)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "제1심 판시 범죄사실 제1항 기재 부분은 이미 통고처분이 이루어진 범칙행위에 대한 것으로서" -/
-  a1 : w.relation = some .sameFact
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Dismiss327 w := by
-  exact dismiss_of_notice w ⟨Or.inr hf.f1, hf.f2, by simp [hf.f3], hf.f6, by simp [hf.f5], ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : Dismiss327 w := by
+  exact dismiss_of_notice w ⟨Or.inr hf.f1, hf.f2, by simp [hf.f3], hf.f6, by simp [hf.f5], Or.inl (by simp [hf.f7]),
+    Or.inr ⟨hf.f8, by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f9]⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,11 +56,12 @@ def model : World :=
     prosecutorIndicted := some true
     prior := some .minorNotice
     noticeIssued := some true
-    relation := some .sameFact
-    coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }
+    noticeActCharged := some true
+    act := some (.dates 20200223 20200223)
+    coherent := by simp [World.base] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

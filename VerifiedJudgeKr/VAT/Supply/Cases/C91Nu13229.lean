@@ -49,18 +49,22 @@ namespace I3
 
 법원의 결론: 재화의 공급이 아니다
 [s17] 원문: "그 반출 자체가 재화의 공급으로 되는 것은 아니고"
+
+이 판결이 스스로 세운 법리로 증명함: inter_site_not_supply
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "참치의 일부를 자신의 울산공장으로 반출하여 통조림제조의 원료로 소비" -/
   f1 : w.use = some .otherSiteMaterial
   /-- [s16] 원문: "참치의 일부를 자신의 울산공장으로 반출" -/
   f2 : w.object = some .movable
+  /-- [s16] 원문: "이 사건 선박을 이용하여 잡은 참치의 일부를 자신의 울산공장으로 반출" -/
+  f3 : w.cause = some .interSite
 
-theorem holding (w : World) (hf : Findings w) : ¬ SelfSupply w := by
-  intro ⟨_, h⟩
-  rcases h with ⟨h, _⟩ | ⟨h, _⟩ | h <;> (rw [hf.f1] at h; exact absurd h (by simp))
+theorem holding (w : World) (hf : Findings w) : ¬ Supplied w ∧ ¬ SelfSupply w := by
+  refine ⟨not_supplied_of_cause hf.f3 id, ?_⟩
+  simp [SelfSupply, hf.f1]
 
 #assert_no_extra_axioms holding
 
@@ -68,10 +72,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ SelfSupply w := by
 def model : World :=
   { World.base with
     use := some .otherSiteMaterial
-    object := some .movable }
+    object := some .movable
+    cause := some .interSite }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -272,12 +272,15 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1] <;> omega",
+   "proof": "simp [Included, hf.f1]",
    "goal": "¬ Included w",
    "model": "item := .materialFromCounterparty",
    "same_case_doctrine": [
     "suppliedMaterial"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

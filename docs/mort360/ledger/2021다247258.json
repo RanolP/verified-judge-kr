@@ -342,17 +342,22 @@
    "model": "jointLien := some true\ndist := some .sequential\nownerA := some .surety\nownerB := some .surety\nsameSurety := some true\nreleased := some true\njointClaim := some 550000000\nnetA := some 485000000\nnetB := some 1150000000\njuniorClaim := some 230000000\njuniorSetOn := some 20130423\ntransferredOn := some 20131129\nownerBPaid := some true",
    "doctrines_used": [
     "same_surety",
+    "owner_at_setting",
     "subrogee_yields"
    ],
    "court_conclusion": "priority_lost",
    "status": "proved",
    "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1(s20)이고 근저당권의 채무자는 소외 2(s22 \"채무자 소외 2\")이므로 소외 1은 물상보증인이다.",
    "same_case_doctrine": [
+    "owner_at_setting",
     "same_surety",
     "subrogee_yields"
    ],
    "goal": "SubrogeeYields w 230000000",
-   "proof": "exact ⟨hf.f13, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f11, hf.f12, by decide⟩, ⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, _, hf.f7, hf.f8, hf.f9, hf.f10, by decide⟩"
+   "proof": "exact ⟨hf.f13, hf.f3, hf.f4, hf.f5, ⟨_, _, hf.f11, hf.f12, by decide⟩, ⟨hf.f1, hf.f2, Or.inr (Or.inl ⟨hf.f3, hf.f4, hf.f5⟩)⟩, _, _, _, _, hf.f7, hf.f8, hf.f9, hf.f10, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2021다247258-2",
@@ -423,7 +428,8 @@
    "assessments": [],
    "model": "jointLien := some true\ndist := some .sequential\nownerA := some .surety\nownerB := some .surety\nsameSurety := some true\njointClaim := some 550000000\nnetA := some 485000000\nnetB := some 1150000000\njuniorClaim := some 230000000",
    "doctrines_used": [
-    "same_surety"
+    "same_surety",
+    "owner_at_setting"
    ],
    "court_conclusion": "subrogates",
    "goal": "SubrogationAmount w 230000000",
@@ -431,8 +437,12 @@
    "status": "proved",
    "note": "A는 제1부동산, B는 제2부동산이다. 후순위 전세권 설정(2013. 4. 23.) 당시 소유자는 모두 소외 1(s20)이고 근저당권의 채무자는 소외 2(s22 \"채무자 소외 2\")이므로 소외 1은 물상보증인이다. 법원은 매각대금 4억 8,500만 원과 신고 거래가액 11억 5,000만 원을 각 부동산의 가액으로 써서 분담액을 계산했다. 제1부동산이 분담액 163,149,847원을 넘어 부담한 321,850,153원과 제2부동산의 분담액 386,850,152원이 모두 전세금 230,000,000원보다 많으므로 전세금 전액이 대위할 금액이다. 후순위자는 저당권자가 아니라 전세권자이고, 법원은 같은 법리를 적용했다(s17).",
    "same_case_doctrine": [
+    "owner_at_setting",
     "same_surety"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2021다247258-3",

@@ -115,8 +115,8 @@
     {
      "name": "f6",
      "src": "s7",
-     "quote": "1998. 9. 28. 위 손실보상금이 공탁되고",
-     "prop": "w.paid = some 19980928"
+     "quote": "원고의 손실보상금 수령거절에 따라 1998. 9. 28. 위 손실보상금이 공탁되고",
+     "prop": "w.deposit = some (19980928, .refused)"
     },
     {
      "name": "f7",
@@ -126,17 +126,21 @@
     }
    ],
    "assessments": [],
-   "goal": "At w .payment",
+   "goal": "¬ PaymentExcepted w → Timing w .payment 19980928",
    "doctrines_used": [
-    "by_law_transfer"
+    "by_law_transfer",
+    "deposit_settles"
    ],
    "status": "proved",
-   "proof": "exact (Timing.payment 19980928 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f6).toAt",
-   "model": "decreeBefore := some 15969\nkind := .expropriation\nexpStart := some 19980930\npaid := some 19980928\nreg := some 19990211",
-   "note": "약한 목표(양도시기가 대금청산일로 정해진다)만 증명했다. 판결문은 처분이 정한 귀속연도가 '실제와 달리 잘못'되었다고만 하고(s9) 그 연도를 적지 않아 premise를 옮길 수 없고, 그래서 Unlawful w는 증명하지 않았다. f6(대금청산일 = 수용재결에서 정한 손실보상금의 공탁일)은 이 판결이 수긍한 법리(by_law_transfer, World.paid의 주석)에 따라 공탁 사실 구절에서 옮겼다. 뒤에 증액된 것은 이 사건 건물의 보상금뿐이고 쟁점은 토지의 양도시기다. 등기접수일(1999. 2. 11.)이 공탁일 뒤이므로 제2호(청산 전 등기)의 사실은 없다. f3~f7은 원심 인정사실을 소개한 문장(s7)에서 옮겼고 대법원이 '원심의 위와 같은 인정 및 판단은 정당'하다고 했다(s8).",
+   "proof": "exact fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.deposit 19980928 hf.f4 hf.f6)",
+   "model": "decreeBefore := some 15969\nkind := .expropriation\nexpStart := some 19980930\ndeposit := some (19980928, .refused)\nreg := some 19990211",
+   "note": "양도시기가 공탁일 1998. 9. 28.이라는 것까지만 증명했다(약한 목표). 결론 문장(s9)은 처분이 정한 귀속연도가 잘못되어 전부 취소한다는 데까지 말하지만 그 연도가 판결문에 없어 처분이 위법하다는 것은 증명하지 못했다. 공탁은 사실로 옮기고, 그날이 대금청산일이라는 것은 법리(deposit_settles)로 끌어낸다. 뒤에 증액된 것은 이 사건 건물의 보상금뿐이고 쟁점은 토지의 양도시기다. 등기접수일은 공탁일 뒤다.",
    "same_case_doctrine": [
-    "by_law_transfer"
-   ]
+    "deposit_settles"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

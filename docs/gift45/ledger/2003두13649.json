@@ -148,7 +148,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 6780\nasset := .share\norigin := .paidInIncrease\nownerDiffers := True",
+   "model": "lawBefore := some 6780\nasset := .share\norigin := .paidInIncrease\nownerOverall := True",
    "note": "대법원은 원심(조세회피 목적 없음 → 증여의제 불가)을 법리오해 또는 심리미진으로 파기환송했다. 결론을 내지 않은 것(undetermined)으로 볼 여지도 있으나, 증명책임 법리 아래 '목적이 없었다고 단정할 수 없다'는 단서 적용을 부정하는 판단이어서 deemed로 적었다. 검토자가 볼 점이다. 2000. 2. 14.은 취득일이고 명의개서일이라는 구절이 없어 regDate로 옮기지 않았다. origin = .paidInIncrease에서 NewTrust w가 나오지만 법원이 판단한 쟁점(조세회피 목적)이 아니어서 목표로 삼지 않았다.",
    "same_case_doctrine": []
   }

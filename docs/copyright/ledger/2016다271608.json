@@ -277,17 +277,15 @@
      "name": "a1",
      "src": "s30",
      "quote": "기술적·경제적으로 관리·통제할 수 있었다고 보기도 어렵다",
-     "prop": "¬ w.manageControlFeasible"
+     "prop": "¬ w.manageControlFeasible",
+     "disputed": true
     }
    ],
    "model": "onlyHostedMemberPosts := True\ntakedownRequestUnspecific := True\nmanageControlFeasible := False",
    "status": "proved",
-   "goal": "NoOmissionAiding w",
-   "proof": "exact .noDuty hf.f1 (.unspecifiedAndUncontrollable hf.f2 ha.a1)",
+   "goal": "w.takedownDutyAnyway ≠ some true → NoOmissionAiding w",
+   "proof": "exact fun h => .noDuty hf.f1 (.unspecifiedAndUncontrollable hf.f2 ha.a1 h)",
    "doctrines_used": [
-    "osp_specific_notice"
-   ],
-   "same_case_doctrine": [
     "osp_specific_notice"
    ],
    "act": {
@@ -296,7 +294,14 @@
     ],
     "src": "s9",
     "quote": "피고 사이트에 개설된 카페에 업로드"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s31·s33이 이 쟁점에서 판단한 것은 삭제·차단의무가 없어 부작위에 의한 방조책임을 지울 수 없다는 것이고 목표도 그것이다. 목표 앞의 가정은 법리(s12)의 유보를 드러낸 것이고, 게시물의 성격 등에 비추어 삭제의무를 인정할 특별한 사정은 주장도 판단도 없다(s14~s31)."
+   },
+   "same_case_doctrine": [
+    "osp_specific_notice"
+   ]
   }
  ]
 }

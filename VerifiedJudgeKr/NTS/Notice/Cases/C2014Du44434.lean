@@ -53,7 +53,7 @@ namespace I2
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s31] 원문: "가산세의 납세고지에 관한 법리 등을 오해하여 판결에 영향을 미친 위법이 있고"
 
-이 판결이 스스로 세운 법리로 증명함: prior_doc_cure, separate
+이 판결이 스스로 세운 법리로 증명함: prior_doc_must_state, separate_penalties
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -63,10 +63,15 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "위 각 가산세가 종류별로 구분되지 아니한 채 그 합계액인 73,790,939원이 기재되어 있을 뿐" -/
   f2 : .separation ∈ w.missing
   /-- [s30] 원문: "과세예고통지서 등에 의하더라도 이 사건 신고불성실가산세와 납부불성실가산세가 종류별로 구분기재되어 있지 아니하므로" -/
-  f3 : .separation ∈ w.priorLacks
+  f3 : ∀ k has, .priorDoc k has ∈ w.cureFacts → .separation ∉ has
 
-theorem holding (w : World) (hf : Findings w) : Defective w := by
-  exact ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : (∀ c ∈ w.cureFacts, c = .ownKnowledge ∨ ∃ k has, c = .priorDoc k has) → Unlawful w := by
+  intro h
+  refine ⟨.separation, .separatePenalties .underReport .underPayment hf.f1.1 hf.f1.2 (by decide), Or.inl hf.f2, ?_⟩
+  rintro ⟨c, hc, hx⟩
+  rcases h c hc with rfl | ⟨k, has, rfl⟩
+  · exact hx
+  · exact hf.f3 k has hc hx.2
 
 #assert_no_extra_axioms holding
 
@@ -75,7 +80,7 @@ def model : World :=
   { World.base with
     penalties := [.underReport, .underPayment]
     missing := [.separation]
-    priorLacks := [.separation] }
+    cureFacts := [.priorDoc .preNotice [.base, .basis]] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

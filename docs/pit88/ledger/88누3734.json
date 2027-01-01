@@ -112,23 +112,29 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "채무담보의 목적으로 경료된 것임",
+     "quote": "소유권이전청구권보전의 가등기에 기한 본등기가 채무담보의 목적으로 경료된 것임",
      "prop": "w.form = some .securityTitle"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security",
+    "security_doc"
    ],
    "model": "form := some .securityTitle",
    "conclusion": {
     "src": "s12",
-    "quote": "법리오해의 위법이 있다할 수 없다"
+    "quote": "그것이 양도소득세의 과세대상인 양도라고 볼 수 없다고 판단한 조치는 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
+   "same_case_doctrine": [
+    "security"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

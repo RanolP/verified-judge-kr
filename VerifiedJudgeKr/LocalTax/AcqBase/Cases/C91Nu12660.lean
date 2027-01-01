@@ -45,7 +45,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Para5 w ∧ CostGroundMet w .asPrice := by
-  refine ⟨⟨?_, .corpBooks, ?_, hf.f3, ha.a1⟩, ha.a2⟩
+  refine ⟨⟨?_, .corpBooks, ?_, hf.f3, ha.a1⟩, Or.inl ha.a2⟩
   · simp [OldRegime, lawOff, hf.f1]
   · simp [lawOn, hf.f1]
 

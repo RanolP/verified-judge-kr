@@ -115,14 +115,14 @@
      "note": "원심 판단이고 대법원이 s10('경제적 합리성을 결한 부당행위계산에 해당한다고 할 수 없으므로')·s11에서 받아들였다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf\nexact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "model": "decreeBefore := some 14080\nform := .capital\nrational := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 신주인수권을 포기한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 특수관계인과의 거래가 아니라고 본 원심의 다른 이유는 대법원이 잘못이라고 했다(s9)."
   }
  ]
 }

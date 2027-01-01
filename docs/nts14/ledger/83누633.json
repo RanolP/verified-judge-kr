@@ -95,8 +95,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s10",
-     "quote": "원고는 부재자의 재산관리인으로서 법원의 허가를 얻어 이 사건 임야를 매각 처분한",
+     "src": "s8",
+     "quote": "1978.12.20 서울가정법원으로부터 재산관리인의 권한초과행위허가를 얻어 1979.6.5. 이를 소외 3, 소외 4 등에게 매도한",
      "prop": ".holder ∈ w.soldAsPropertyManager"
     },
     {
@@ -117,7 +117,10 @@
    "note": "같은 사건 법리(s10)로 증명. 재산관리인 지위라는 법원 결정 사실이 법리의 요건과 같아 내용은 얇다.",
    "same_case_doctrine": [
     "property_manager"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

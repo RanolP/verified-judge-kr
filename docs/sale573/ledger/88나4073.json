@@ -175,7 +175,7 @@
    "unproved_reason": "순환. 지체 없는 검사와 즉시 통지가 없었다는 것(promptNotice의 부정)은 다툰 점에 대한 법원의 평가다. 받지 않으면 상인 사이의 매매이고 바로 발견할 수 있는 하자라는 데까지만 나온다.",
    "partial": {
     "goal": "MerchantSale w ∧ w.hidden = some false",
-    "proof": "exact ⟨⟨ha.a1, ha.a2, hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h)), 19870528, Or.inr (by simp [hf.f2, onDay]), by decide⟩, ha.a4⟩"
+    "proof": "exact ⟨⟨Or.inl ha.a1, Or.inl ha.a2, hf.f1.elim Or.inl (fun h => Or.inr (Or.inl h)), 19870528, Or.inr (by simp [hf.f2, onDay]), by decide⟩, ha.a4⟩"
    }
   }
  ]

@@ -358,13 +358,38 @@
      "note": "2000. 10.의 앞선 행위. f1은 1999. 6.의 행위다. 수긍: s48"
     }
    ],
-   "assessments": [],
-   "goal": "¬ ReauditDefect w",
-   "doctrines_used": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s47",
+     "quote": "이 사건 부과처분은 실지조사에 의하지 않고 대구청 세무조사에서 얻은 과세자료를 기초로 한 것",
+     "prop": "w.reassessedByFieldAudit = some false",
+     "note": "실지조사에 의하지 않은 재경정인지는 예외 요건 그 자체라 판단으로 받는다. 수긍: s48",
+     "disputed": true
+    }
+   ],
+   "goal": "¬ ReauditDefect w ∧ ¬ ReassessDefect w",
+   "doctrines_used": [
+    "audit_def"
+   ],
    "status": "proved",
-   "proof": "refine not_reaudit_of_not_prior w (fun h => ?_)\nhave h1 := h.1\nrw [hf.f1] at h1\nexact absurd h1 (by decide)",
-   "model": "priorCollected := some false",
-   "same_case_doctrine": []
+   "proof": "refine ⟨not_reaudit_of_not_prior w (fun h => ?_), fun h => ?_⟩\n· have h1 := h.1\n  rw [hf.f1] at h1\n  exact absurd h1 (by decide)\n· rw [ReassessDefect, ha.a1] at h\n  exact absurd h (by decide)",
+   "model": "priorCollected := some false\nreassessedByFieldAudit := some false",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법 시행령",
+      "article": "제63조의2 제2호",
+      "quote": "부과처분을 위한 실지조사에 의하지 아니하고 재경정하는 경우",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "17036"
+     }
+    ],
+    "goal_matches": "s47~s49가 판단한 것은 1999·2000년의 행위가 세무조사가 아니어서 대구청 조사가 최초의 조사라는 것과, 감사원 시정요구에 따른 부과처분이 실지조사에 의하지 않은 재경정이라 중복조사 금지에 걸리지 않는다는 것뿐이다."
+   },
+   "note": "(2027-01 강도 점검) 감사원 시정요구에 따른 부과처분이 재경정 금지의 예외라는 둘째 이유까지 목표에 넣었다."
   }
  ]
 }

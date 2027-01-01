@@ -901,15 +901,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "recovery_by_accomplice",
-    "bar_before_first_judgment"
+    "recovery_by_accomplice"
    ],
    "model": "barInForceAtRuling := some true\nrecovery := some .byAccomplice\nrecoveryTiming := some .beforeIndictment",
    "goal": "Barred w",
    "status": "proved",
    "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f3], by simp [InTime, hf.f4]⟩⟩",
    "note": "송파금속 명의 액면 1억 3,000만 원 당좌수표 1장이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "recovery_by_accomplice"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2005도4435-2",
@@ -954,13 +958,29 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "recovered_unnamed"
+   ],
    "model": "barInForceAtRuling := some true\nrecoveredOn := some 19990706\nrecoveryTiming := some .beforeIndictment\nrecovery := some .byUnnamed",
    "status": "proved",
    "note": "카필드조양 명의 액면 5,000만 원 당좌수표 1장이다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "recovered_unnamed"
+   ],
    "goal": "Barred w",
-   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f5], by simp [InTime, hf.f4]⟩⟩"
+   "proof": "exact ⟨⟨Or.inl hf.f1, Or.inl hf.f2⟩, Or.inl ⟨by simp [Recovered, hf.f5], by simp [InTime, hf.f4]⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부정수표단속법",
+      "article": "제2조 제4항",
+      "quote": "제2항 및 제3항의 죄는 수표를 발행하거나 작성한 자가 그 수표를 회수하거나, 회수하지 못하였을 경우라도 수표소지인의 명시한 의사에 반하여는 각 공소를 제기할 수 없다",
+      "file": "kr/부정수표단속법/법률.md",
+      "promulgation": "04587"
+     }
+    ]
+   }
   }
  ]
 }

@@ -386,27 +386,24 @@
      "name": "f3",
      "src": "s53",
      "quote": "이 사건 최종투자자들은 모두 미국 거주자인 점",
-     "prop": "w.shareMembersUsResident = true"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s53",
-     "quote": "이 사건 최종투자자들은 미국 거주자로서 미국에서 납세의무를 부담한다고 봄이 타당하므로",
-     "prop": "w.membersComprehensivelyLiable"
+     "prop": "w.shareResidence = some .usa"
     }
    ],
    "goal": "UsResidentToMembersExtent w",
    "doctrines_used": [
-    "transparent_resident"
+    "transparent_resident",
+    "resident_liable"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩",
-   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareMembersUsResident := true",
+   "proof": "exact ⟨hf.f1, hf.f2, _, hf.f3, rfl⟩",
+   "model": "payeeForm := some .limitedPartnership\npayeeUsLaw := true\nshareResidence := some .usa",
    "same_case_doctrine": [
     "transparent_resident"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s53·s54가 판단한 것은 최종투자자들에게 귀속되는 부분에 한·미 조세조약이 적용된다는 것뿐이다. 그 조약은 미국 거주자에게 적용되므로 거주자라는 것과 같은 범위이고, 세율·세액은 말하지 않았다."
+   }
   }
  ]
 }

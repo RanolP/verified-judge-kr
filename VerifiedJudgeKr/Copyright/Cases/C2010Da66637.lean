@@ -35,8 +35,8 @@ structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "구체적인 표현을 가미하거나 수정한 내용이 거의 없어서" -/
   a1 : w.negligibleAddedExpression
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotInfringes w .reproduction ∧ NotInfringes w .distribution := by
-  exact ⟨.noWork (.bareExcerpt hf.f1 ha.a1), .noWork (.bareExcerpt hf.f1 ha.a1)⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀ a, NotInfringes w a := by
+  exact fun _ => .noWork (.bareExcerpt hf.f1 ha.a1)
 
 #assert_no_extra_axioms holding
 

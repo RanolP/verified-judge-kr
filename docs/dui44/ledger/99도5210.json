@@ -122,32 +122,40 @@
      "src": "s9",
      "quote": "형식적으로 숨을 부는 시늉만 하였을 뿐 숨을 제대로 불지 아니하여 호흡측정기에 음주측정수치가 나타나지 아니하도록 한 사실",
      "prop": "w.response = some .insufficient"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이에 따르도록 거듭 요구하는 한편 제대로 응하지 아니할 경우 음주측정불응이 된다고 알려주기까지 하였는데도 40여 분 동안 여러 차례에 걸쳐 호흡측정기의 빨대를 입에 물고 형식적으로 숨을 부는 시늉만 하였을 뿐",
+     "prop": "w.repeated = true"
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "피고인은 객관적으로 음주운전하였다고 인정할 만한 상당한 이유가 있는 상태에서",
-     "prop": "w.suspicion"
-    },
-    {
      "name": "a2",
      "src": "s10",
      "quote": "정당한 사유 없이",
-     "prop": "¬ w.unableToBlow",
-     "note": "판결문은 '정당한 사유 없이'라고만 했다. 신체 이상 등으로 호흡측정이 불가능하거나 심히 곤란했다는 사정은 정당한 사유의 하나이므로, 정당한 사유가 없다는 판단에서 그보다 좁은 ¬ unableToBlow만 받았다. 신체 이상을 직접 말하는 구절은 없다. (검토) 구절을 줄였다: 뒤의 '실질적으로 불응한'은 증명하려는 결론이어서 뺐다."
+     "prop": "¬ UnableToBlow w",
+     "note": "판결문은 '정당한 사유 없이'라고만 했다. 신체 이상 등으로 호흡측정이 불가능하거나 심히 곤란했다는 사정은 정당한 사유의 하나이므로, 정당한 사유가 없다는 판단에서 그보다 좁은 ¬ unableToBlow만 받았다. 신체 이상을 직접 말하는 구절은 없다. (검토) 구절을 줄였다: 뒤의 '실질적으로 불응한'은 증명하려는 결론이어서 뺐다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "pretend"
+    "pretend",
+    "unable_to_blow"
    ],
    "status": "proved",
-   "model": "request := some .breathalyzer\nresponse := some .insufficient\nsuspicion := True",
-   "same_case_doctrine": [],
+   "model": "request := some .breathalyzer\nresponse := some .insufficient\nrepeated := true",
+   "same_case_doctrine": [
+    "pretend"
+   ],
    "goal": "NotComplied w",
-   "proof": "exact Or.inl ⟨hf.f3, Or.inr ⟨hf.f4, ha.a2⟩⟩",
-   "note": "검토에서 약한 목표로 바꿨다(2002도4220과 같은 처리). 대법원이 상고이유에 답해 판단한 것은 숨을 부는 시늉만 한 것이 측정 불응인지, 그 뒤 혈액채취를 요구했다는 사정이 영향을 주는지뿐이다. 피고인이 어떤 차를 어디서 운전했는지 말하는 구절이 없고('음주운전을 단속 중이던' 경찰관에게 측정을 요구받았다는 구절뿐), 행위일·구법 표기·적용 벌칙 조문(참조조문은 제41조 제2항뿐)도 없어 Driver w, RefusalSubject w, RequestGround w는 나오지 않으므로 Refusal w 전체는 끌어낼 수 없다. 측정 불응(NotComplied w)까지만 증명했다. a1(상당한 이유)은 증명에 쓰이지 않는다."
+   "proof": "exact Or.inl ⟨hf.f3, Or.inr ⟨hf.f4, hf.f5, ha.a2⟩⟩",
+   "note": "검토에서 약한 목표로 바꿨다(2002도4220과 같은 처리). 대법원이 상고이유에 답해 판단한 것은 숨을 부는 시늉만 한 것이 측정 불응인지, 그 뒤 혈액채취를 요구했다는 사정이 영향을 주는지뿐이다. 피고인이 어떤 차를 어디서 운전했는지 말하는 구절이 없고('음주운전을 단속 중이던' 경찰관에게 측정을 요구받았다는 구절뿐), 행위일·구법 표기·적용 벌칙 조문(참조조문은 제41조 제2항뿐)도 없어 Driver w, RefusalSubject w, RequestGround w는 나오지 않으므로 Refusal w 전체는 끌어낼 수 없다. 측정 불응(NotComplied w)까지만 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, UnableToBlow, LungShort]"
   }
  ]
 }

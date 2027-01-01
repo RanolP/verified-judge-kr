@@ -43,9 +43,9 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2011-11-11 선고 2011구합10430 · b13] 원문: "그 무렵 원고에게 합계 1,233,870원의 신규고용촉진장려금을 지급하였다"
   상급심에서 파기·배척되지 않음: 대법원은 1,233,870원이 부정수급액이라는 전제에서 판단했고, 상고이유는 시행령 제56조 제2항의 해석·효력만 다투었다 -/
   f5 : w.recipient = some .self
-  /-- [제1심 서울행정법원 2011-11-11 선고 2011구합10430 · b14] 원문: "소외인은 실제 2008. 5.경부터 원고의 사업장에서 근로를 제공하였음에도"
+  /-- [제1심 서울행정법원 2011-11-11 선고 2011구합10430 · b14] 원문: "소외인은 실제 2008. 5.경부터 원고의 사업장에서 근로를 제공하였음에도 2008. 6. 5. 고용지원센터의 알선을 거쳐"
   상급심에서 파기·배척되지 않음: 대법원은 1,233,870원이 부정수급액이라는 전제에서 판단했고, 상고이유는 시행령 제56조 제2항의 해석·효력만 다투었다 -/
-  f6 : w.reqFact = some .hireDecidedFirst
+  f6 : w.reqFact = some .workedBeforeReferral
   /-- [제1심 서울행정법원 2011-11-11 선고 2011구합10430 · b14] 원문: "2008. 6. 5. 고용지원센터의 알선을 거쳐 신규로 채용된 것처럼 서류가 작성되어 신규고용촉진장려금이 신청된 사실"
   상급심에서 파기·배척되지 않음: 대법원은 1,233,870원이 부정수급액이라는 전제에서 판단했고, 상고이유는 시행령 제56조 제2항의 해석·효력만 다투었다 -/
   f7 : w.act = some .falseEntry
@@ -63,7 +63,7 @@ def model : World :=
     tiedToFraud := some true
     receivedTo := some 20090206
     recipient := some .self
-    reqFact := some .hireDecidedFirst
+    reqFact := some .workedBeforeReferral
     act := some .falseEntry }
 
 theorem consistent : Findings model := by

@@ -66,6 +66,8 @@ structure World where
   purchaseTotal : Option Won    -- 분할법인 주식을 사는 데 쓴 총액
   equityRatio : Option Nat      -- 분할등기일 현재 자기자본 감소비율(10만분율)
   costUsed : Option Won         -- 처분이 취득가액으로 쓴 금액
+  attributionSpecial : Option Bool   -- 귀속된 사외유출 소득을 배당으로 추인하지 않을 특별한 사정이 인정되었다(2003두1059의 유보). 목표의 가정으로 드러낸다
+  specialCurrencyRule : Option Bool  -- 그 소득의 산정 통화에 관해 조약이나 국내법에 특별한 규정이 있다(2000두3924의 유보). 목표의 가정으로 드러낸다
   -- 평가적 원시 술어
   partOfReduction : Prop        -- [평가] 그 매도가 주식소각 방법에 의한 자본감소절차의 일환이다
   gain : Prop                   -- [평가] 주주에게 취득가액을 넘는 이득이 있다(금액 인정 없이)
@@ -80,7 +82,7 @@ def World.base : World :=
     cost := none, stockReceived := false, source := none, bonusShares := false, treasuryHeld := false,
     allotted := none, proRata := none, overProRata := false, bonusSource := none,
     bonusBeforeLandClause := false, purchaseTotal := none,
-    equityRatio := none, costUsed := none, partOfReduction := False, gain := False, attributed := False,
+    equityRatio := none, costUsed := none, attributionSpecial := none, specialCurrencyRule := none, partOfReduction := False, gain := False, attributed := False,
     bonusExcludedThen := False, revaluationNonLand := False, bonusBefore1991 := False }
 
 /-- 사유가 `d` 전이다. 날짜가 없으면 귀속연도 전체가 `d` 전이어야 한다. -/
@@ -125,6 +127,7 @@ inductive DeemedDividend (w : World) : Prop
   | exchange : w.holder = true → (w.event = some .liquidation ∨ w.event = some .merger ∨ w.event = some .division) →
       Excess w → DeemedDividend w
   /-- 제5호(1991. 1. 1. 이후, 법률 제4281호): 제2호 단서의 재원을 전입할 때 자기주식 몫을 다른 주주가 배정받음.
+      [법리 treasury_restricted] 배정하지 못한 까닭이 상법의 자기주식취득 제한이어도 같다(2003두7224, 2005두8924).
       2002년부터의 문언("지분비율이 증가한 경우")도 같은 요건으로 옮겼다.
       단서의 재원은 자본준비금과 재평가적립금이다. 토지 재평가차액은 1999. 1. 1. 전에만 단서 안이다(뒤에는 본문
       과세라 `capitalization`이 받는다). 토지분인지 말하지 않은 적립금은 어느 쪽이든 의제배당이라 날짜를 보지 않는다. -/
@@ -137,13 +140,13 @@ inductive DeemedDividend (w : World) : Prop
 
 /-- 배당소득에 해당한다(제17조 제1항, 구 제18조 제1항). 법인이 준 소득이어야 한다.
     [법리] 조합 탈퇴 지분계산으로 얻은 소득은 배당소득이 아니다(2012두8977).
-    [법리] 출자자에게 귀속시킨 법인 소득은 결의·배당가능이익과 무관하게 배당이다(2003두1059).
-    "특별한 사정이 없는 한"의 예외는 옮기지 않았다.
+    [법리 attribution] 출자자에게 확정적으로 귀속시킨 사외유출 법인 소득은 결의·배당가능이익·출자비율과 무관하게 배당이다.
+    특별한 사정(`attributionSpecial`)이 있으면 그렇지 않다(2003두1059, 2018두128).
     충분조건만 옮겼다. 법인으로 보는 단체의 분배금, 인정배당, 투자신탁 분배금, 수익분배 성격의 유사 소득
     갈래가 없으므로 `¬ Dividend`는 목표로 쓰지 않는다. -/
 def Dividend (w : World) : Prop :=
   (w.payer = some .domesticCorp ∨ w.payer = some .foreignCorp) ∧
-    (DeemedDividend w ∨ (w.holder = true ∧ w.attributed))
+    (DeemedDividend w ∨ (w.holder = true ∧ w.attributed ∧ w.attributionSpecial ≠ some true))
 
 /-- 그 무상주의 전입에 자기주식 초과배정 의제배당(법률 제4281호 부칙 제6조 제1항: 1991. 1. 1. 이후 전입 결정분)이
     걸리지 않는다. `date`는 문제 된 사유의 날이고 전입은 그날보다 늦을 수 없으므로 사유가 1991년 전이면 충분하다.
@@ -156,7 +159,7 @@ def OutsideTreasuryRule (w : World) : Prop :=
     ¬ (w.treasuryHeld = true ∧ OverAllotted w)
 
 /-- 무상주 액면가액이 '소요된 금액'에 들지 않는다.
-    [법리] 자본준비금·재평가적립금 전입 무상주(90누2154, 92누4116). 토지 재평가차액 적립금 전입 무상주도 토지분 괄호
+    [법리 actual_outlay] 재평가적립금 전입 무상주(90누2154, 92누4116). [법리 actual_outlay_capital] 자본준비금 전입 무상주(92누4116). 토지 재평가차액 적립금 전입 무상주도 토지분 괄호
     시행(법률 제5580호, 1999. 1. 1. 이후 전입분부터) 전에 취득해 그때 의제배당에서 제외됐으면 같다(2007두10211,
     소득세법 시행령 제27조 제2항). 괄호 시행 전이라도 1975~1979년 전입분처럼 그때 과세 대상인 것이 있어 '그때
     제외'를 따로 요구한다. 토지분이 아닌 재평가적립금은 1999년 뒤에도 괄호 밖이라 날짜를 보지 않는다. 토지분인지
@@ -215,12 +218,12 @@ theorem not_dividend_of_partnership (w : World) (h : PartnershipExitIncome w) : 
   rintro ⟨hp | hp, _⟩ <;> rw [h.1] at hp <;> cases hp
 
 /-- [법리] 과세권의 행사는 원칙적으로 자국 통화를 기준으로 하므로, 비거주자인 외국법인의 국내원천소득인 의제배당소득금액은
-    조약이나 국내법에 특별한 규정이 없는 한 원화를 기준으로 산정한다(2000두3924 s7). 국제조세조정에관한법률 제17조가
+    조약이나 국내법에 특별한 규정(`specialCurrencyRule`)이 없는 한 원화를 기준으로 산정한다([법리 krw] 2000두3924 s7). 국제조세조정에관한법률 제17조가
     시행된 1997. 1. 1. 전의 사유로 한정한다(같은 판결 s9). 판결이 든 조문이 제17조 제2항 제1호(소각·감자)뿐이라
-    해산·합병에는 쓰지 않는다. 조약에 특별한 규정이 없다는 것까지는 말하지 않는다(약한 목표). -/
+    해산·합병에는 쓰지 않는다. -/
 def KrwBasis (w : World) : Prop :=
   w.foreignHolder = true ∧
-    w.event = some .reduction ∧ Before w 19970101
+    w.event = some .reduction ∧ Before w 19970101 ∧ w.specialCurrencyRule ≠ some true
 
 /-- 반례 시험: 2007년 이후의 탈퇴, 법인이 준 소득에는 조합 규칙이 서지 않는다. -/
 example : ¬ PartnershipExitIncome { World.base with payer := some .partnershipShare, date := some 20070101 } := by
@@ -233,8 +236,13 @@ example : ¬ PartnershipExitIncome { World.base with payer := some .domesticCorp
 example : ¬ KrwBasis { World.base with event := some .reduction, incomeYear := some 1995 } := by
   simp [KrwBasis, World.base]
 example : ¬ KrwBasis { World.base with foreignHolder := true, event := some .reduction, incomeYear := some 1997 } := by
-  rintro ⟨_, _, ⟨x, hx, _⟩ | ⟨y, hy, h⟩⟩
+  rintro ⟨_, _, ⟨x, hx, _⟩ | ⟨y, hy, h⟩, _⟩
   · cases hx
   · cases hy; exact absurd h (by decide)
+example (w : World) (h : w.specialCurrencyRule = some true) : ¬ KrwBasis w := fun p => p.2.2.2 h
+example : ¬ Dividend { World.base with payer := some .domesticCorp, holder := true, attributed := True, attributionSpecial := some true } := by
+  rintro ⟨_, h | ⟨_, _, h⟩⟩
+  · cases h <;> simp_all [World.base, Cancellation]
+  · exact h rfl
 
 end VJK.PIT.Dividend

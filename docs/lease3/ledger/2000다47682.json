@@ -157,12 +157,28 @@
    ],
    "assessments": [],
    "goal": "¬ Opposable w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "security_title"
+   ],
    "status": "proved",
    "proof": "exact not_opposable_of_not_effective w 19930807 (by simp [refDate, hf.f3, hf.f4])\n  (not_effective_of_registered_late w 19930807 19950412 hf.f5 (by decide))",
    "model": "rival := .secured\nrivalDate := some 19930807\nregistered := some 19950412\ndeposit := some 30000000",
    "note": "s8은 원심의 인정·판단을 소개한 문장이다. 대법원은 원심의 법리 오해를 이유로 파기했을 뿐 사실인정은 그대로 전제로 삼았다(s10 '원심판결 이유에 의하면 … 소유권보존등기까지 마쳐주었다는 것인바', s11 '임차한 후 이를 인도받아 주민등록을 마침으로써'). 상대방은 담보 목적으로 소유권보존등기를 마친 양도담보권자다. Rival에 양도담보권자가 따로 없어 담보물권자(.secured)로 옮겼고(대법원이 s10·s11에서 '담보권자'라 하고 저당권자에 관한 법리가 양도담보에도 그대로 타당하다고 했다), 담보권 취득일은 소유권보존등기일로 옮겼다. 증명은 주민등록일(1995. 4. 12.)이 담보권 취득일(1993. 8. 7.)보다 뒤라는 것에서 나온다. 파기환송 판결이고, 대법원은 담보권이 이미 실행되어 소멸했거나 포기된 것으로 볼 여지를 더 심리하라고 했다(s14). 그 부분은 규칙 밖이며, 여기서 증명한 것은 '앞서 담보권을 취득한 담보권자에게는 임차권을 주장할 수 없다'는 판단(s11)이다. 소재지(부천시)는 대지의 주소로만 나와 site로 옮기지 않았다. 인도일은 날짜가 없다. 임대인(소외 2)은 원심이 원시취득자라고 했으나 등기 명의는 반소원고여서 lessor로 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "security_title"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제3조 제1항",
+      "quote": "임차인이 주택의 인도와 주민등록을 마친 때에는 그 익일부터 제3자에 대하여 효력이 생긴다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "4188"
+     }
+    ]
+   }
   }
  ]
 }

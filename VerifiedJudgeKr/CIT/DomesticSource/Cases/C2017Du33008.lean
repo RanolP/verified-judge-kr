@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세(원천징수 포함)가 적법하지 않다
 [s44] 원문: "이러한 원심의 판단에는 한·헝가리 조세조약 제12조 제1항의 수익적 소유자의 의미"
 
-이 판결이 스스로 세운 법리로 증명함: beneficial_owner, substance
+이 판결이 스스로 세운 법리로 증명함: beneficial_owner, nominal_owner
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -43,7 +43,7 @@ structure Assessments (w : World) : Prop where
   /-- [s40] 원문: "사용료 소득을 실질적으로 지배·관리하였다고 봄이 타당하다" -/
   a3 : ¬ w.nominalLacksControl
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable .territorial w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
   refine not_taxable_of_shield ⟨.hungary, hf.f2, ⟨Or.inl ⟨Or.inl (fun d => ha.a3 d.1), hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩
   simp [Relief, TreatyExcluded, hf.f1]
 

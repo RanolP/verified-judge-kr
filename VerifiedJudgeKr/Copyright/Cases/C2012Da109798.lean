@@ -21,26 +21,24 @@ namespace I1
 
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s14] 원문: "원고에게 대항할 수는 없다"
+
+이 판결이 스스로 세운 법리로 증명함: trustee_license
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "피고 1 회사에게 이 사건 음악저작물에 관하여 이용허락을 한 사실" -/
   f1 : w.licenseOnlyFromTrustee
   /-- [s13] 원문: "2004. 4. 6.자로 해지되었다" -/
   f2 : w.trustTerminated
-  /-- [s14] 원문: "노래반주기와 노래반주기용 DVD 타이틀 제조에 이용하는 행위" -/
-  f3 : w.madeIntoMediaProducts
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "특별한 사정이 있다고 할 수도 없다" -/
   a1 : ¬ w.trusteeLicenseSucceeded
-  /-- [s14] 원문: "이 사건 음악저작물의 저작권이 원저작권자인 원고에게 이전된 이상" -/
-  a2 : w.workUndisputed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w .reproduction := by
-  exact ⟨.undisputed ha.a2, .reverted hf.f2, .mediaProducts hf.f3, .trusteeLicenseEnded hf.f1 hf.f2 ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unpermitted w .reproduction := by
+  exact .trusteeLicenseEnded hf.f1 hf.f2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -48,13 +46,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Infringes w
 def model : World :=
   { World.base with
     licenseOnlyFromTrustee := True
-    trustTerminated := True
-    madeIntoMediaProducts := True
-    trusteeLicenseSucceeded := False
-    workUndisputed := True }
+    trustTerminated := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

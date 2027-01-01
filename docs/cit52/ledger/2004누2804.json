@@ -260,7 +260,7 @@
    "court_conclusion": "deny",
    "conclusion": {
     "src": "s44",
-    "quote": "구 법인세법 제20조의 부당행위계산 부인의 대상이 된다고 보아, 이 사건 매매계약 당시의 시가인 1,930,880,000원을 상회하는 2,015,631,050원과 이 사건 매매대금의 차액을 소외 1에 대한 상여로 소득처분한 후 근로소득세를 부과한 이 사건 처분은 적법하다"
+    "quote": "구 법인세법 제20조의 부당행위계산 부인의 대상이 된다고 보아"
    },
    "findings": [
     {
@@ -307,13 +307,6 @@
      "quote": "이 사건 토지에 관한 매매계약",
      "prop": "w.asset = .other",
      "note": "자산이 토지(주식·가상자산이 아님)."
-    },
-    {
-     "name": "f8",
-     "src": "s42",
-     "quote": "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다",
-     "prop": "w.appraisals = [1930880000]",
-     "note": "법원이 채택한 감정가액은 제일감정평가법인의 것 하나뿐이고 나머지 감정평가액은 s41에서 배척했다."
     }
    ],
    "assessments": [
@@ -321,13 +314,23 @@
      "name": "a1",
      "src": "s39",
      "quote": "이 사건 토지의 객관적 교환가치를 인정할 자료가 없는 이상 시가가 불분명한 경우에 해당하므로",
-     "prop": "∀ c, ¬ ComparableOk w c"
+     "prop": "∀ c, ¬ ComparableOk w c",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s38",
      "quote": "이 사건 매매계약은 정상적인 경제인의 합리적인 거래형식이 아닌 비정상적인 행위에 해당한다",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
+    },
+    {
+     "name": "a3",
+     "src": "s42",
+     "quote": "1995. 8. 25.을 가격시점으로 한 감정평가액 1,930,880,000원을 이 사건 각 토지의 이 사건 매매계약 당시의 시가로 본다",
+     "prop": "w.appraisals = [1930880000]",
+     "note": "감정가액이 여섯 가지인데(s40) 하나만 정당한 평가라고 고른 것은 법원의 판단이라(s41, s42) 사실에서 판단 전제로 옮겼다.",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -335,10 +338,14 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f6, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a1 (by simp [AppraisalAllowed, hf.f7]) hf.f8, by simp [hf.f5], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
+   "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f6, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nrefine Or.inl ⟨1930880000, .appraisal 1930880000 ha.a1 (by simp [AppraisalAllowed, hf.f7]) ha.a3, by simp [hf.f5], ?_⟩\nsimp [GapOk, ThresholdOff, decreeLacks, hf.f2]",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15797\nform := .purchase\nactDate := 19950825\nprice := 8700000000\ntiesFromTaxpayer := [.officerOrEmployee]\nappraisals := [1930880000]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, by simp [model], rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· intro c hc\n  simp [ComparableOk, model, World.base] at hc\n· simp [model, World.base]",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)",
+   "same_case_doctrine": [],
+   "note": "[2027-01 강도] 결론 구절을 부인 대상이라는 부분으로 줄였다. \"이 사건 처분은 적법하다\"는 부분은 상고심(2007두14978)이 금액 산정의 기준시기를 이유로 파기했고, 부인 대상이라는 판단은 유지했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

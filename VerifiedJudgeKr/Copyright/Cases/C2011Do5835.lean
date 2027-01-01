@@ -38,22 +38,22 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: no_general_fair_use
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "구 저작권법하에서" -/
-  a1 : w.governedByLawBeforeFairUseClause
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [m1] 원문: "구 저작권법(2009. 3. 25. 법률 제9529호로 개정되기 전의 것)" -/
+  f1 : w.lawBefore11110
 
-theorem holding (w : World) (ha : Assessments w) : NoGeneralFairUse w := by
-  exact .oldLaw ha.a1
+theorem holding (w : World) (hf : Findings w) : NoGeneralFairUse w := by
+  exact .oldLaw hf.f1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    governedByLawBeforeFairUseClause := True }
+    lawBefore11110 := True }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
@@ -68,7 +68,7 @@ namespace I3
 법원의 결론: 인용 면책 대상이 아님
 [s20] 원문: "‘공표된 저작물의 인용’에 해당하는 행위라고 보기는 어렵다"
 
-이 판결이 스스로 세운 법리로 증명함: quotation_subordinate
+이 판결이 스스로 세운 법리로 증명함: quotation_subordinate, whole_attachment
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -101,26 +101,29 @@ namespace I4
 법원의 결론: 사적 복제가 아님
 [s25] 원문: "‘사적 이용을 위한 복제’에 해당하지 않는다"
 
-이 판결이 스스로 세운 법리로 증명함: corporate_copy
+이 판결이 스스로 세운 법리로 증명함: approval_copy_for_profit
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "영리를 목적으로 기업 내부에서 업무상 이용하기 위하여 이루어진 것" -/
-  a1 : w.copiedForCorporateBusiness
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s19] 원문: "그 대표이사이던 피고인은 ‘리프리놀 - 초록입홍합 추출 오일복합물’을 개별인정형 기능성 원료로 인정받기 위하여 저자들의 동의 없이 최신의학 Vol. 45., No. 5(2002년)에 게재되어 있던 이 사건 논문 전체를 직접 복제하여 식약청에 제출한 사실" -/
+  f1 : w.copiedForProductApproval
+  /-- [s19] 원문: "인정받을 경우 이를 이용하여 제조한 제품의 판매에 있어 상당한 이익이 예상되는 사실" -/
+  f2 : w.approvalMeansSalesProfit
 
-theorem holding (w : World) (ha : Assessments w) : PrivateCopyInapplicable w := by
-  exact .corporate ha.a1
+theorem holding (w : World) (hf : Findings w) : PrivateCopyInapplicable w := by
+  exact .forProductApproval hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    copiedForCorporateBusiness := True }
+    copiedForProductApproval := True
+    approvalMeansSalesProfit := True }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

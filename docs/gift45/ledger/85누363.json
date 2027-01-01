@@ -177,26 +177,30 @@
      "prop": "w.consent = some false"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s20",
-     "quote": "위 각 주식의 실질소유자인 명성그룹회장 소외 김철호",
-     "prop": "w.ownerDiffers",
-     "note": "증명에는 쓰지 않는다."
-    }
-   ],
-   "goal": "Unilateral w",
+   "assessments": [],
+   "goal": "Unilateral w ∧ ¬ OldTrust w",
    "doctrines_used": [
     "unilateral"
    ],
    "status": "proved",
-   "proof": "exact hf.f3",
-   "model": "asset := .share\nrecord := .shareRegister\nconsent := some false\nownerDiffers := True",
-   "note": "s20은 원심이 확정한 사실의 소개이고 같은 문장에서 대법원이 '원심이 위와 같은 사실인정 조치에 수긍이 가고'라고 했다. 등재일이 둘(1981.1.29 명성엔지니어링 100주, 1982.2.12 명성식품 15,000주)이고 앞의 것은 제3474호 개정 전 법, 뒤의 것은 개정 후 법이 적용된다. World는 등기일과 적용 법률을 하나씩만 담으므로 regDate·lawBefore·lawAs는 옮기지 않았다(m2의 '제3474호로 개정되기 전의 것' 표기는 1981년 등재분에만 해당). 그래서 목표는 두 주식 모두에 공통인 일방적 등재(Unilateral)로 했다. 1981년 등재분에 관한 '단순한 명의신탁에는 구법이 적용될 여지가 없다'(s12)는 일반 법리 문장이고, 이 사건 주식이 신탁법상 신탁이 아니라는 판단을 따로 말한 구절은 '명의를 도용당한데 지나지 아니하므로'뿐이어서 ¬ w.statutoryTrust로 받지 않았다.",
+   "proof": "exact ⟨hf.f3, by simp [OldTrust, hf.f3]⟩",
+   "model": "asset := .share\nrecord := .shareRegister\nconsent := some false",
+   "note": "s20은 원심이 확정한 사실의 소개이고 같은 문장에서 대법원이 '원심이 위와 같은 사실인정 조치에 수긍이 가고'라고 했다. 등재일이 둘(1981.1.29 명성엔지니어링 100주, 1982.2.12 명성식품 15,000주)이고 앞의 것은 제3474호 개정 전 법, 뒤의 것은 개정 후 법이 적용된다. World는 등기일과 적용 법률을 하나씩만 담으므로 regDate·lawBefore·lawAs는 옮기지 않았다(m2의 '제3474호로 개정되기 전의 것' 표기는 1981년 등재분에만 해당). 1981년 등재분에 관한 '단순한 명의신탁에는 구법이 적용될 여지가 없다'(s12)는 일반 법리 문장이고, 이 사건 주식이 신탁법상 신탁이 아니라는 판단을 따로 말한 구절은 '명의를 도용당한데 지나지 아니하므로'뿐이어서 ¬ w.statutoryTrust로 받지 않았다. (2027-01) 1981. 1. 29. 등재분에는 구법이, 1982. 2. 12. 등재분에는 개정법이 적용된다. 일방적 등재의 법리는 개정법에 관한 것이어서, 구법 쪽은 승낙이 없으면 신탁법상 신탁이 아니라는 것(신탁법 제2조)에서 따로 끌어내 목표에 넣었다.",
    "same_case_doctrine": [
     "unilateral"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "신탁법",
+      "article": "제2조",
+      "quote": "신탁은 위탁자와 수탁자간의 계약 또는 위탁자의 유언에 의하여 설정할 수 있다",
+      "file": "kr/신탁법/법률.md",
+      "promulgation": "900"
+     }
+    ]
+   }
   }
  ]
 }

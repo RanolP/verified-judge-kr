@@ -151,6 +151,12 @@
      "src": "s14",
      "quote": "소외 1은 2008. 4. 3. 주식회사 미래상호저축은행으로부터 35억 원을 대출받으면서 이 사건 제1부동산과 제2부동산을 공동근저당의 목적물로 하여 이들 부동산에 관하여 그 명의로 채권최고액 45억 5,000만 원의 근저당권설정등기를 마쳐 주었다",
      "prop": "w.pledge = some (.setOn 20080403)"
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "이 사건 제1부동산과 제2부동산을 공동근저당의 목적물로 하여",
+     "prop": "w.jointPledge = true"
     }
    ],
    "assessments": [],
@@ -158,13 +164,33 @@
    "doctrines_used": [
     "pledge_same_day"
    ],
-   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20080403\npledge := some (.setOn 20080403)",
-   "note": "옛 추출의 결론(lawful)을 유지했다. 대법원은 평가방법에 관한 법리 쟁점을 과세관청에 유리하게 판단했으나 \"다른 특별한 사정이 없는 한\"이라고 하고 환송했으므로, 검토자가 undetermined로 바꿀 여지가 있다. 담보하는 채권액을 안분한 금액이 얼마인지, 처분이 적법한지는 말하지 않는다(파기환송). \"다른 특별한 사정이 없는 한\"이라는 유보가 있다.",
+   "model": "act := some .ietga\ncause := .gift\nbaseDate := 20080403\npledge := some (.setOn 20080403)\njointPledge := true",
+   "note": "옛 추출의 결론(lawful)을 유지했다. 대법원은 평가방법에 관한 법리 쟁점을 과세관청에 유리하게 판단하고 환송했다. 근저당권이 설정된 재산이라는 데서 그치던 목표를, 공동담보 채권액을 안분한 금액이 특례의 기준이 된다는 결론 문장(s15)까지 올렸다. 안분한 금액이 얼마인지, 처분이 적법한지는 말하지 않는다(파기환송).",
    "same_case_doctrine": [
     "pledge_same_day"
    ],
-   "goal": "PledgedProperty w",
-   "proof": "have hn : NewLaw w := by simp [NewLaw, hf.f1]\nexact ⟨Or.inr ⟨hn, Or.inr (by rw [hf.f3]; decide)⟩, _, hf.f4, Or.inr ⟨hf.f3.symm, hf.f2, hn⟩⟩"
+   "goal": "w.special ≠ some true → ApportionedClaimApplies w",
+   "proof": "intro hs\nhave hn : NewLaw w := by simp [NewLaw, hf.f1]\nexact ⟨hn, ⟨Or.inr ⟨hn, Or.inr (by rw [hf.f3]; decide)⟩, _, hf.f4, Or.inr ⟨hf.f3.symm, hf.f2, hn, hs⟩⟩, hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15의 결론 자체가 \"다른 특별한 사정이 없는 한\" 안분한 금액을 담보하는 채권액으로 볼 수 있다는 것이고, 목표 앞의 가정이 그 유보다.",
+    "basis_law": [
+     {
+      "law": "상속세및증여세법",
+      "article": "제66조",
+      "quote": "당해 재산이 담보하는 채권액등을 기준으로 대통령령이 정하는 바에 의하여 평가한 가액과 제60조의 규정에 의하여 평가한 가액중 큰 금액을 그 재산의 가액으로 한다",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8863"
+     },
+     {
+      "law": "상속세및증여세법 시행령",
+      "article": "제63조 제1항 제2호",
+      "quote": "공동저당권이 설정된 재산의 가액은 당해 재산이 담보하는 채권액을 공동저당된 재산의 평가기준일 현재의 가액으로 안분하여 계산한 가액",
+      "file": "kr/상속세및증여세법/시행령.md",
+      "promulgation": "20720"
+     }
+    ]
+   }
   }
  ]
 }

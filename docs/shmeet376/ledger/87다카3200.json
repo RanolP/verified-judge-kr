@@ -183,7 +183,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "당초의 회의일로부터 상당한 기간내에",
-     "prop": "w.gapReasonable"
+     "prop": "w.gapReasonable",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -194,7 +195,11 @@
     "continuation"
    ],
    "goal": "Continuation w",
-   "proof": "exact ⟨hf.f5, hf.f6, hf.f7, ha.a1⟩"
+   "proof": "exact ⟨hf.f5, hf.f6, hf.f7, ha.a1⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 계속회에 별도의 소집절차가 필요 없다는 것 자체다(s10-s12)"
+   }
   }
  ]
 }

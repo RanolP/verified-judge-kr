@@ -23,25 +23,31 @@ namespace I1
 [s12] 원문: "과점주주에 해당한다고 볼 수 없으므로 원고에 대한 본건 과세처분은 위법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "소외 회사의 주주명부상에는 동 회사의 발행 총주식 20,000주 중 원고가 2.5퍼센트에 해당하는 500주를" -/
   f1 : w.role = .shareholder
+  /-- [s10] 원문: "주식회사의 형식을 갖추기 위하여 원고를 주주로 등재한 것이며" -/
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
+  /-- [s10] 원문: "설립 당시에도 그가 자본금 2,000만원을 혼자서 출자한 사실상 그의 1인 회사인데" -/
+  f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true
+  /-- [s10] 원문: "설립 당시에도 그가 자본금 2,000만원을 혼자서 출자한" -/
+  f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false
   /-- [s9] 원문: "주주명부상에는 동 회사의 발행 총주식 20,000주 중 원고가 2.5퍼센트에 해당하는 500주를" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered ∧ h.bp = 250
+  f5 : ∀ h, h ∈ w.holders → h.rel = .self → h.bp = 250
+  /-- [s10] 원문: "원고는 그가 위 회사의 주주로 된 사실도 몰랐고" -/
+  f6 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false
   /-- [s9] 원문: "원고의 아들인 소외 박기수 및 박기철과 자부인 소외 서말남이 각 30퍼센트에 해당하는 6,000주씩을 소유하여" -/
-  f3 : ({ rel := .blood 1, bp := 3000, status := .registered } : Holder) ∈ w.holders
+  f7 : ({ rel := .blood 1, bp := 3000, status := .registered } : Holder) ∈ w.holders
   /-- [s9] 원문: "자부인 소외 서말남이 각 30퍼센트에 해당하는 6,000주씩을 소유하여" -/
-  f4 : ({ rel := .affinity 1, bp := 3000, status := .registered } : Holder) ∈ w.holders
+  f8 : ({ rel := .affinity 1, bp := 3000, status := .registered } : Holder) ∈ w.holders
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "원고는 소외 회사의 형식상의 주주에 불과하고 그 주식의 소유권을 취득하거나 회사의 경영에 참여한 바 없다 할 것이므로" -/
-  a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨(hf.f2 x hx hs).1, ha.a1 x hx hs⟩))
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
+  intro x hx hs
+  obtain ⟨e, he⟩ := hf.f2 x hx hs
+  exact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +55,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 250, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .affinity 1, bp := 3000, status := .registered }]
-    nominal := fun _ => True }
+    holders := [{ rel := .self, bp := 250, status := .entered { acquired := some false, otherFunded := some true, known := some false } }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .affinity 1, bp := 3000, status := .registered }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

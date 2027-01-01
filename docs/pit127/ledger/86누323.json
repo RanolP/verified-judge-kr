@@ -179,19 +179,28 @@
      "src": "s18",
      "quote": "원고법인이 피고의 소득변동통지를 받기전인 1983.11.15에 이미 사망",
      "prop": "∃ n, w.noticeReceived = some n ∧ 19831115 < n"
+    },
+    {
+     "name": "f3",
+     "src": "s18",
+     "quote": "갑종근로소득세를 원천징수납부하지 아니한다 하여 이 사건 과세처분을 하였으나",
+     "prop": "w.collected = true"
     }
    ],
    "assessments": [],
-   "goal": "RecipientDeadBeforeDeemedPayment w",
+   "goal": "CollectionUnlawful w",
    "doctrines_used": [
     "recipient_alive"
    ],
    "status": "proved",
-   "proof": "obtain ⟨n, h1, h2⟩ := hf.f2\nexact ⟨19831115, n, hf.f1, h1, h2⟩",
-   "model": "recipientDied := some 19831115\nnoticeReceived := some 19840724",
+   "proof": "obtain ⟨n, h1, h2⟩ := hf.f2\nexact .recipientDead hf.f3 ⟨19831115, n, hf.f1, h1, h2⟩",
+   "model": "recipientDied := some 19831115\nnoticeReceived := some 19840724\ncollected := true",
    "same_case_doctrine": [
     "recipient_alive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

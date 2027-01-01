@@ -117,8 +117,8 @@
     {
      "name": "f2",
      "src": "s12",
-     "quote": "피고인이 고용한 다른 2명의 의사 명의로 모두 3개의 의원 개설 신고를 한",
-     "prop": "w.secondClinic = some true"
+     "quote": "피고인 1이 같은 장소에서 자신의 명의 및 피고인이 고용한 다른 2명의 의사 명의로 모두 3개의 의원 개설 신고를 한",
+     "prop": "w.openedSecond = some true"
     },
     {
      "name": "f3",
@@ -137,12 +137,20 @@
    "assessments": [],
    "status": "proved",
    "doctrines_used": [
-    "dup_open"
+    "dup_open",
+    "dup_same_place"
    ],
-   "model": "ownClinic := some true\nsecondClinic := some true\npracticedSecond := some true\nsecondCorp := some false",
+   "model": "ownClinic := some true\nopenedSecond := some true\npracticedSecond := some true\nsecondCorp := some false",
    "goal": "DupClinic w",
    "proof": "exact Or.inl ⟨hf.f1, hf.f2, hf.f4, Or.inl hf.f3⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "dup_open",
+    "dup_same_place"
+   ],
+   "note": "같은 장소에서 하나의 의원처럼 운영했으니 중복이 아니라는 주장을 이 판결이 법리로 물리쳤다(s11). 그 점은 이 판결의 법리(dup_same_place)뿐이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

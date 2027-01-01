@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: nominee_reg
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2006. 12. 30. 법률 제8144호로 개정되기 전의 것) 제88조 제1항(현행 제88조 제1호 참조), 제98조" -/
   f1 : w.lawBefore = some 8144
@@ -47,26 +47,22 @@ structure Findings (w : World) : Prop where
   f9 : w.premise = some (.inYear 2005)
   /-- [s22] 원문: "2005. 12. 29.과 같은 달 30. 소외 3 명의로 그 소유권이전등기를 마쳤다" -/
   f10 : w.reg = some 20051229
+  /-- [s22] 원문: "소외 3 명의로 그 소유권이전등기를 마쳤다" -/
+  f11 : w.regToNonBuyer = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s27] 원문: "3자간 등기명의신탁 약정에 따라 명의수탁자인 소외 3 명의로 그 소유권이전등기를 마쳐준" -/
-  a1 : w.regIsNominee = true
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w ∧ (∀ r, ¬ RegBeforePay w r) := by
-  refine ⟨?_, ?_⟩
+theorem holding (w : World) (hf : Findings w) : (¬ PaymentExcepted w → Unlawful w) ∧ (∀ r, ¬ RegBeforePay w r) := by
+  refine ⟨fun h => ?_, ?_⟩
   · obtain ⟨d, hd, hy⟩ := hf.f8
     have h0 : 2006 * 10000 ≤ d := hy ▸ Nat.div_mul_le_self d 10000
-    have h1 : 19830101 ≤ d := Nat.le_trans (by decide) h0
     have h2 : ¬ (Premise.inYear 2005).Fits d := by
       intro h
       have h' : d / 10000 = 2005 := h
       rw [hy] at h'
       exact absurd h' (by decide)
-    exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h1) hd).unlawful hf.f9 h2
+    exact (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (Nat.le_trans (by decide) h0)) (.paid d hd)).unlawful hf.f9 h2
   · intro r h
     have := h.2.1
-    simp [ha.a1] at this
+    simp [hf.f11] at this
 
 #assert_no_extra_axioms holding
 
@@ -81,10 +77,10 @@ def model : World :=
     paid := some 20060120
     premise := some (.inYear 2005)
     reg := some 20051229
-    regIsNominee := true }
+    regToNonBuyer := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -340,27 +340,31 @@
      "quote": "제공한 공사용역에 대한 미지급 공사대금채권",
      "prop": "w.form = .nonCollection",
      "note": "원심 인정(s47에서 수긍). 소외 2 회사와 소외 1 학교법인에 대한 두 채권군 모두 회수하지 않고 둔 채권이다."
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f3",
+     "name": "a1",
      "src": "s46",
      "quote": "각각 소멸시효가 완성되었으므로",
      "prop": "w.claimHeld = false",
-     "note": "원심 인정(s47에서 수긍). 1999 사업연도 전에 두 채권군 모두 소멸시효가 완성되었다."
+     "note": "소멸시효가 완성되었다는 것은 원심의 법적 판단이라 사실이 아니라 판단 전제로 받았다. 채권의 발생일과 이행기를 낱낱이 적은 문장이 없어 끌어낼 수 없다. 상고이유는 인정이자 익금산입의 법리만 다투었다(s47).",
+     "disputed": false
     }
    ],
-   "assessments": [],
    "goal": "¬ Denied w",
    "doctrines_used": [
     "claim_held"
    ],
    "status": "proved",
-   "proof": "intro ⟨_, ht, _⟩\nsimp [TypeMet, hf.f2, hf.f3] at ht",
+   "proof": "intro ⟨_, ht, _⟩\nsimp [TypeMet, hf.f2, ha.a1] at ht",
    "model": "decreeBefore := some 18706\nform := .nonCollection\nclaimHeld := false",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "claim_held"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두4599-원고5",

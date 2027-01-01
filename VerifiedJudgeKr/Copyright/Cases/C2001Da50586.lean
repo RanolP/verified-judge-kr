@@ -40,8 +40,8 @@ theorem holding (w : World) (ha : Assessments w) : ∀ a, NotInfringes w a := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    partsInEarlierWorks := True
-    restCommonplace := True }
+    restCommonplace := True
+    partsInEarlierWorks := True }
 
 theorem consistent : Assessments model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

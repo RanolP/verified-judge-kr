@@ -601,8 +601,12 @@
    "model": "cause := .sale\nbuyerParty := True\npaidInFull := True\nacqDay := some 20080910\npostDay := some 20090527\npostEvent := some .agreedRescission\npostAfter := some true",
    "same_case_doctrine": [],
    "goal": "Acquired w ∧ ClaimStands w",
-   "proof": "refine ⟨?_, hf.f7, ?_⟩\n· simp only [Acquired, hf.f2]\n  exact Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f1⟩)\n· simp only [hf.f6]\n  exact Or.inr (Or.inr ⟨20080910, 20090527, hf.f4, hf.f5, by decide⟩)",
-   "note": "합의해제 다툼에 관한 증명이다. 기업부설연구소 면제 요건은 말하지 않는다."
+   "proof": "refine ⟨?_, hf.f7, ?_⟩\n· simp only [Acquired, hf.f2]\n  exact Or.inr ⟨hf.f3, Or.inl hf.f1⟩\n· simp only [hf.f6]\n  exact Or.inr (Or.inr ⟨20080910, 20090527, hf.f4, hf.f5, by decide⟩)",
+   "note": "합의해제 다툼에 관한 증명이다. 기업부설연구소 면제 요건은 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15가 이 쟁점에서 판단한 것은 대금을 다 내 납세의무가 성립한 이상 뒤의 합의해제가 이미 성립한 조세채권에 영향이 없다는 것뿐이다(면제 요건은 다른 상고이유다)."
+   }
   }
  ],
  "lower_sources": [

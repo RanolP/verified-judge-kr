@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s9] 원문: "이 사건 각 부과처분을 위법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: current_year_land_price
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것) 제9조 제1항" -/
   f1 : w.act = some .old
@@ -35,14 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.asset = .land
   /-- [s9] 원문: "1992년도 개별공시지가에 의하여 평가한 가액을 증여세 과세가액으로 삼은 이 사건 각 부과처분" -/
   f5 : w.method = .supplementary
+  /-- [s9] 원문: "1992년도 개별공시지가에 의하여 평가한 가액을 증여세 과세가액으로 삼은" -/
+  f6 : w.landPriceYear = some 1992
+  /-- [s8] 원문: "이 사건에 있어서와 같이 개별공시지가가 납세자에게 유리하게 낮아진 경우에는 당연히 증여 이후 고시된 당해 연도의 개별공시지가" -/
+  f7 : w.yearPriceNoticed = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "이 사건에 있어서와 같이 개별공시지가가 납세자에게 유리하게 낮아진 경우에는 당연히 증여 이후 고시된 당해 연도의 개별공시지가를 기준으로 하여 증여토지의 가액을 평가하여야 한다" -/
-  a1 : ¬ w.suppApplied
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
-  exact not_lawful_supp_of_misapplied hf.f5 ha.a1
+theorem holding (w : World) (hf : Findings w) : LandPriceYearWrong w := by
+  refine ⟨by simp [OldLaw, hf.f1], ?_, ?_, hf.f4, hf.f5, hf.f7, 1992, hf.f6, ?_⟩ <;> rw [hf.f3] <;> decide
 
 #assert_no_extra_axioms holding
 
@@ -53,12 +54,12 @@ def model : World :=
     cause := .gift
     baseDate := 19930424
     asset := .land
-    method := .supplementary }
+    method := .supplementary
+    landPriceYear := some 1992
+    yearPriceNoticed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  intro h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

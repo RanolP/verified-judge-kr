@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ w.fundReduction → ¬ CutReaches w := by
   intro h c
-  exact c.2 (Or.inr ⟨hf.f1, fun x => h x.2.2⟩)
+  exact c.2.1 (Or.inr ⟨hf.f1, fun x => h x.2.2⟩)
 
 #assert_no_extra_axioms partial_holding
 

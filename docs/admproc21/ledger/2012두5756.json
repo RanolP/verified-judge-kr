@@ -152,8 +152,9 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "원고는 공군사관학교의 중국어 조교수로서",
-     "prop": "w.subject = .civilService"
+     "quote": "구 군인사법(2011. 5. 24. 법률 제10703호로 개정되기 전의 것, 이하 같다) 제17조 제2항 제3호",
+     "prop": "w.subject = .civilService",
+     "note": "보직해임의 근거가 군인(특정직 공무원)의 인사를 정한 군인사법이라는 것이다."
     }
    ],
    "assessments": [],
@@ -167,7 +168,10 @@
     "duty_relief"
    ],
    "goal": "¬ Covered w",
-   "proof": "exact fun c => c.2.2.1 (by simp [ExcludedSubject, hf.f1, hf.f2])"
+   "proof": "exact fun c => c.2.2.1 (by simp [ExcludedSubject, hf.f1, hf.f2])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

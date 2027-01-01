@@ -21,27 +21,32 @@ namespace I1
 
 법원의 결론: 주채무의 변경이 있어도 보증채무가 소멸하지 않았다
 [s8] 원문: "물상보증인 겸 연대보증인인 원고의 책임이나 채무가 소멸되는 것은 아니라고 본 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: specific_debt_fixed
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s7] 원문: "채무가 특정되어 있는 이른바 확정채무" -/
-  a1 : w.fixedDebt
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+structure Findings (w : World) : Prop where
+  /-- [s7] 원문: "금 1억 원을 1년간 대출받는 채무를 개별적으로 보증하기 위한 것" -/
+  f1 : w.debtAmount = some 100000000
+  /-- [s7] 원문: "1992. 10. 10. 피고로부터 금 1억 원을 1년간 대출받는 채무" -/
+  f2 : w.debtDue = some 19931010
 
-theorem holding (w : World) (ha : Assessments w) : w.extensionNeedsConsent = false → ¬ ExtensionDischarges w := by
+theorem holding (w : World) (hf : Findings w) : w.extensionNeedsConsent = false → ¬ ExtensionDischarges w := by
   intro hc h
-  exact h.2.elim (fun a => by rw [hc] at a; cases a) fun a => a.1 ha.a1
+  exact h.2.elim (fun a => by rw [hc] at a; cases a) fun a => a.1 (Or.inr ⟨⟨_, hf.f1⟩, _, hf.f2⟩)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    fixedDebt := True
+    debtAmount := some 100000000
+    debtDue := some 19931010
     maturityExtended := true }
 
-theorem consistent : Assessments model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -59,7 +59,7 @@ def model : World :=
     regDate := some 19850604
     asset := .building
     record := .landRegistry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

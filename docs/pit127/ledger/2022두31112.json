@@ -917,7 +917,11 @@
    "model": "exemptionDecidedPct := some 65\nlaterAcquiredFromDomesticPct := some 35\nseparateDecisionForLater := some false",
    "same_case_doctrine": [
     "fdi_decision"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16~s18이 판단한 것은 뒤에 취득한 지분 35%의 배당에 감면이 없다는 것뿐이다(세액의 계산은 -2)."
+   }
   },
   {
    "id": "2022두31112-2",
@@ -958,13 +962,12 @@
     },
     {
      "name": "f4",
-     "src": "a52",
-     "quote": "이 경과규정에 따라 이 사건 감면규정 제3항이 적용되는 이 사건",
-     "prop": "w.oldReliefApplies = true",
+     "src": "b11",
+     "quote": "2001 사업연도부터 2007사업연도까지는 100%, 2008사업연도부터 2010사업연도까지는 50%의 법인세를 감면하는 것으로 법인세를 신고하였다",
+     "prop": "w.reliefTakenFrom = some 2001",
      "accepted": {
-      "how": "affirmed",
-      "src": "s24",
-      "quote": "이러한 원심의 판단은 정당하다"
+      "how": "undisturbed",
+      "note": "원심이 제1심의 처분 경위를 그대로 인용했고(a14), 대법원은 세액 산정 방법의 법리만 판단해 상고를 기각했다(s5, s24, s25)."
      }
     },
     {
@@ -981,11 +984,23 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "proved",
-   "model": "exemptionDecidedPct := some 65\ndividendPaidOn := some 20130724\ntreatyRateInvestor := true\noldReliefApplies := true\nreliefMethod := some .lesserOfWhole",
+   "model": "exemptionDecidedPct := some 65\ndividendPaidOn := some 20130724\ntreatyRateInvestor := true\nreliefTakenFrom := some 2001\nreliefMethod := some .lesserOfWhole",
    "same_case_doctrine": [],
    "goal": "CombinedReliefTax w",
-   "proof": "exact ⟨⟨_, hf.f1⟩, hf.f3, hf.f4, ⟨_, hf.f2, by decide⟩, hf.f5⟩",
-   "note": "시행령 문언(\"감면을 적용한 후의 전체 배당금\", \"전체 배당금\")이 정한 방식과 처분의 방식이 같다는 것까지다. 뒤의 배당은 2014. 7. 10.(b14)이다. 세액의 크기는 감면대상사업의 소득 비율이 판결에 없어 셈하지 않았다."
+   "proof": "exact ⟨⟨_, hf.f1⟩, hf.f3, ⟨_, hf.f4, by decide⟩, ⟨_, hf.f2, by decide⟩, hf.f5⟩",
+   "note": "시행령 문언(\"감면을 적용한 후의 전체 배당금\", \"전체 배당금\")이 정한 방식과 처분의 방식이 같다는 것까지다. 뒤의 배당은 2014. 7. 10.(b14)이다. 세액의 크기는 감면대상사업의 소득 비율이 판결에 없어 셈하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "조세특례제한법 시행령",
+      "article": "제116조의2 제13항",
+      "quote": "조세조약에 따른 제한세율이 적용되는 외국투자가의 경우에는 감면을 적용한 후의 전체 배당금등에 대한 법인세 또는 소득세와 「국제조세조정에 관한 법률」 제29조에 따라 전체 배당금등에 대하여 제한세율을 적용하여 계산한 법인세 또는 소득세 중 적은 금액을 해당 배당금등에 대하여 납부할 세액으로 한다",
+      "file": "kr/조세특례제한법/시행령.md",
+      "promulgation": "24368"
+     }
+    ]
+   }
   },
   {
    "id": "2022두31112-3",

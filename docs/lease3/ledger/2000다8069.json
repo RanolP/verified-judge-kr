@@ -127,28 +127,35 @@
      "src": "s8",
      "quote": "1997. 7. 30. 자신의 명의로 소유권이전등기를 경료한 사실",
      "prop": "w.rivalDate = some 19970730"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s10",
-     "quote": "파주시 (주소 2 생략)에 등재된 주민등록은 피고의 임대차의 공시방법으로 유효한 것이라고 볼 수 없고",
-     "prop": "∀ d : Nat, d < 19970730 → ¬ w.regPublic d"
+     "quote": "이 사건 건물의 실제 지번인 '파주시 (주소 1 생략)'이나 등기부상 지번인 '파주시 (주소 4 생략)'과 일치하지 아니한 '파주시 (주소 2 생략)'에 등재된 피고의 주민등록",
+     "prop": "w.lotEntry = some .neither"
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "피고가 1994. 4. 23. 주민등록 전입신고를 하면서 이 사건 건물의 실제 지번 중 '산'자의 기재를 누락하여 파주시 (주소 2 생략)으로 주민등록이 등재되었는데",
+     "prop": "w.lotAsReported = true"
     }
    ],
-   "goal": "OppDefeated w",
+   "assessments": [],
+   "goal": "OppBarred w",
    "doctrines_used": [
-    "registration_notice",
-    "family_registration"
+    "lot_number_wrong"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨19970730, by simp [refDate, hf.f4, hf.f5], ha.a1⟩))",
-   "model": "deposit := some 18000000\nregistered := some 19940423\nrival := .transferee\nrivalDate := some 19970730\nregPublic := fun _ => False",
-   "note": "파기환송 판결이지만 대법원이 그 주민등록은 공시방법으로 유효하지 않다고 스스로 판단했으므로(s10) 결론을 unlawful로 두었다. s8은 원심 인정사실을 소개한 문장이고 대법원은 s10에서 '원심이 확정한 사실관계'를 그대로 전제로 삼았다. f3은 임차인(처 소외 1)의 가족인 피고가 틀린 지번으로 전입신고한 날이다(가족의 주민등록: family_registration). a1은 법원이 양수인인 원고(1997. 7. 30. 소유권이전등기, f5)에 대한 대항 여부를 판단하면서 한 말이므로 그 등기일 전의 날짜에 한정해 옮겼다([검토] 처음에는 모든 날짜에 대해 옮겼으나, 그 뒤 주민등록이 정정되었는지는 판결문이 말하지 않아 좁혔다). 입주일은 '그 무렵'이라고만 되어 있어 delivered로 옮기지 않았다. 목적물은 '이 사건 건물'로만 적혀 있어 premises로 옮기지 않았다. 원고의 1992. 8. 3. 근저당권설정등기는 이 쟁점(양수인에 대한 대항)의 기준일이 아니어서 옮기지 않았다.",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19970730, by simp [refDate, hf.f4, hf.f5], Or.inr (Or.inl ⟨hf.f6, hf.f7⟩)⟩)))",
+   "model": "deposit := some 18000000\nregistered := some 19940423\nrival := .transferee\nrivalDate := some 19970730\nlotEntry := some .neither\nlotAsReported := true",
+   "note": "파기환송 판결이지만 대법원이 그 주민등록은 공시방법으로 유효하지 않다고 스스로 판단했으므로(s10) 결론을 unlawful로 두었다. s8은 원심 인정사실을 소개한 문장이고 대법원은 s10에서 '원심이 확정한 사실관계'를 그대로 전제로 삼았다. f3은 임차인(처 소외 1)의 가족인 피고가 틀린 지번으로 전입신고한 날이다(가족의 주민등록: family_registration). a1은 법원이 양수인인 원고(1997. 7. 30. 소유권이전등기, f5)에 대한 대항 여부를 판단하면서 한 말이므로 그 등기일 전의 날짜에 한정해 옮겼다([검토] 처음에는 모든 날짜에 대해 옮겼으나, 그 뒤 주민등록이 정정되었는지는 판결문이 말하지 않아 좁혔다). 입주일은 '그 무렵'이라고만 되어 있어 delivered로 옮기지 않았다. 목적물은 '이 사건 건물'로만 적혀 있어 premises로 옮기지 않았다. 원고의 1992. 8. 3. 근저당권설정등기는 이 쟁점(양수인에 대한 대항)의 기준일이 아니어서 옮기지 않았다. [강도 점검 2027-01] 지번이 다른 주민등록은 사안을 가려 정해진 법리(87다카1573)가 있어 사회통념상 인식 가능성을 판단으로 받지 않는다. 주민등록이 그 뒤 바로잡혔다는 말은 판결문에 없고 s10은 그 주민등록을 지금의 것으로 말한다. 원고가 사정을 알았고 피고가 바르게 신고하려 했다는 점은 영향이 없다(s10). 가족의 주민등록 법리는 증명이 쓰지 않아 뺐다. [강도 검토 2027-01] 독립 근거로 세던 87다카1573은 지번이 명백하게 다른 사안이다. 원심과 대법원이 갈린 점('산'만 빠진 지번도 공시가 되지 않는지)은 이 판결만 말하므로 일부 근거로 낮췄다.",
    "same_case_doctrine": [
-    "registration_notice"
-   ]
+    "lot_number_wrong"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

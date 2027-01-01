@@ -275,29 +275,40 @@
      "src": "s17",
      "quote": "2022. 8. 18. 서울회생법원에 회생채권신고서를 제출하였다",
      "prop": "w.filedOn = some 20220818"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s25",
-     "quote": "고의 또는 중과실로 회생채권자 목록에 이 사건 조세채권을 기재하지 않았다",
-     "prop": "w.trusteeKnew",
-     "note": "관리인(간주)인 원고가 채권을 알았거나 쉽게 알 수 있었다는 판단. 재료가 된 사실은 s10(이의신청, 체납내역 확인)."
+     "name": "f8",
+     "src": "s11",
+     "quote": "이 사건 회생절차에서 관리인으로 간주되었다",
+     "prop": "w.managerSelf = some true",
+     "note": "채무자인 원고 본인이 관리인이다."
+    },
+    {
+     "name": "f9",
+     "src": "s10",
+     "quote": "이의신청, 고충민원 등을 제기하였고, 2017. 10. 24. 동작세무서를 방문하여 체납내역 등을 확인하는 증명서를 발급받았다",
+     "prop": "w.claimContested = some true",
+     "note": "이의신청은 2010. 5.경 고지에 대한 것이고, 2015년도 수시분까지 든 것은 체납내역 확인이다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Forfeited w",
    "doctrines_used": [
     "due_process",
-    "due_process_tax"
+    "due_process_tax",
+    "knew_contested"
    ],
    "status": "proved",
-   "proof": "exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f6, ha.a1, hf.f5⟩",
-   "model": "act := .drba\ncommence := some 20210510\nconfirmed := some true\ntax := true\nlisted := some false\nunaware := some true\nfiledOn := some 20220818\ntrusteeKnew := True",
-   "note": "원심이 압류처분을 무효로 본 이유는 추후보완 신고를 하지 않았다는 것 등 권리행사 방법이었다(s30). 목록 누락에 대한 평가(a1)는 결론이 아니라 실권 예외의 한 요건이고, 나머지 요건은 사실로 채웠다. 실권되지 않았다는 것까지만 증명했고, 종결 뒤 체납처분의 가부와 징수유예의 적용(s29, s34-s37)은 옮기지 않았다.",
+   "proof": "exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f6, Or.inr ⟨hf.f8, hf.f9⟩, hf.f5⟩",
+   "model": "act := .drba\ncommence := some 20210510\nconfirmed := some true\ntax := true\nlisted := some false\nunaware := some true\nfiledOn := some 20220818\nmanagerSelf := some true\nclaimContested := some true",
+   "note": "원심이 압류처분을 무효로 본 이유는 추후보완 신고를 하지 않았다는 것 등 권리행사 방법이었다(s30). 고의 또는 중과실로 목록에 적지 않았다는 판단(s25)은 전제로 받지 않고, 관리인인 채무자 본인이 이의신청을 하고 체납내역을 확인했다는 사실에서 규칙(knew_contested)으로 끌어냈다. 실권되지 않았다는 것까지만 증명했고, 종결 뒤 체납처분의 가부와 징수유예의 적용(s29, s34-s37)은 옮기지 않았다.",
    "same_case_doctrine": [
-    "due_process_tax"
-   ]
+    "due_process_tax",
+    "knew_contested"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

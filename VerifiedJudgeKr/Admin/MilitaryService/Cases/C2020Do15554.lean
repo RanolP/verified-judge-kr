@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: social_conscience
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "여호와의 증인 신도인 피고인이 종교적 신념을 이유로 사회복무요원의 복무 이행을 거부하는 것" -/
   f1 : w.reason = some .conscience
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.service = some .social
   /-- [s31] 원문: "집총이나 군사훈련을 수반하는 병역의무의 이행을 강요받았다거나 그것이 예정되어 있었다고 보이지 않고" -/
   f3 : w.militaryTraining = some false
+  /-- [s31] 원문: "병무청장으로부터 그 복무와 관련하여 직접적·구체적으로 지휘·감독을 받았다고 볼 만한 사정도 전혀 엿보이지 않는다" -/
+  f4 : w.directCommand = some false
 
 theorem holding (w : World) (hf : Findings w) : NotCause w := by
-  exact Or.inr (Or.inl ⟨hf.f1, hf.f2, hf.f3⟩)
+  exact Or.inl ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     reason := some .conscience
     service := some .social
-    militaryTraining := some false }
+    militaryTraining := some false
+    directCommand := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

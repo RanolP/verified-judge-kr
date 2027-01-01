@@ -136,7 +136,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "원고는 소액임차인을 보호하기 위하여 경매개시결정 전에만 대항요건을 갖추면 우선변제권을 인정하는 주택임대차보호법을 악용하여 부당한 이득을 취하고자 임대차계약을 체결한 것으로 봄이 상당하고",
-     "prop": "w.abusive"
+     "prop": "w.abusive",
+     "disputed": true
     }
    ],
    "goal": "SmallDefeated w",
@@ -149,7 +150,10 @@
    "note": "s8·s9는 원심의 인정·판단을 소개한 문장이고 s10에서 대법원이 그 사실인정과 판단을 수긍했다. 주택의 소재지(대전)는 인접 아파트의 주소로만 나와 site로 옮기지 않았다. 경매개시결정일(2011. 12. 23.)은 '등기'일이 아니어서 auctionReg로 옮기지 않았다. 옛 추출의 genuine = false, smallByCourt = false는 법원의 평가(a1) 하나로 받았다.",
    "same_case_doctrine": [
     "small_abuse"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

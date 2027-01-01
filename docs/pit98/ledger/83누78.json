@@ -317,9 +317,10 @@
     },
     {
      "name": "f7",
-     "src": "a24",
-     "quote": "이사건의 경우와 같이 중도금 지급약정 그 자체가 없는 경우에는",
+     "src": "a8",
+     "quote": "계약금조로 100,000,000원을 동 소외회사로부터 수령하고 잔금134,000,000원을 같은해 12.31. 이를 지급받기로 약정한",
      "prop": "w.noMiddlePay = true",
+     "note": "매매대금 234,000,000원(a8) = 계약금 100,000,000원 + 잔금 134,000,000원이므로 중도금이 없다.",
      "accepted": {
       "how": "affirmed",
       "src": "s11",
@@ -338,7 +339,10 @@
     "no_middle_pay"
    ],
    "goal": "Unlawful w",
-   "proof": "refine Timing.unlawful (b := .balanceDue) (.oldBalanceDue 19791231 ?_ hf.f7 hf.f6) hf.f5 (by simp [Premise.Fits])\nexact Or.inr (Or.inr (Or.inl ⟨hf.f3, by decide⟩))"
+   "proof": "refine Timing.unlawful (b := .balanceDue) (.oldBalanceDue 19791231 ?_ hf.f7 hf.f6) hf.f5 (by simp [Premise.Fits])\nexact Or.inr (Or.inr (Or.inl ⟨hf.f3, by decide⟩))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

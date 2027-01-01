@@ -933,7 +933,10 @@
    "proof": "exact Or.inr (Or.inl hf.f1)",
    "same_case_doctrine": [
     "holiday_payable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2021다246545-3",
@@ -983,29 +986,80 @@
       "how": "undisturbed",
       "note": "제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다."
      }
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "b10",
      "quote": "피고에게 고용되어 재직하고 있거나 퇴직한 택시운전근로자들이다",
-     "prop": "w.worker",
-     "note": "근로자성은 어느 심급에서도 다투지 않았다.",
+     "prop": "w.employed = some true",
+     "note": "근로자인지는 어느 심급에서도 다투지 않았다. 임금은 정액사납금제 형태로 받았다(b12).",
      "accepted": {
       "how": "undisturbed",
       "note": "제1심이 인정사실로 적었고 원심이 민사소송법 제420조로 인용한 부분이다(a14, 고쳐 쓰거나 삭제한 줄이 아니다). 상고이유는 임금 지급 방식·단축의 효력·주휴시간·상계를 다투었을 뿐 이 사실은 다투지 않았다."
      }
+    },
+    {
+     "name": "f6",
+     "src": "s18",
+     "quote": "주휴시간",
+     "prop": "w.hourKind = some .weeklyHoliday",
+     "note": "문제 된 시간이 주휴시간이라는 것만 옮겼다."
     }
    ],
-   "doctrines_used": [],
+   "assessments": [],
+   "doctrines_used": [
+    "fare_is_output",
+    "holiday_payable"
+   ],
    "status": "proved",
-   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140411\nworker := True",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140411\nemployed := some true\nhourKind := some .weeklyHoliday",
    "note": "대법원 판결문에 없던 사업장 소재지와 근로 기간을 원심이 인용한 제1심의 인정사실(b10, b14)로 채웠다. 받은 것이 초과운송수입금뿐이라는 사실은 대법원이 옮긴 원심 인정(s9)이다. \"비교대상 임금이 전혀 없어\"(s22)는 전제로 쓰지 않았다. 규칙이 말하는 것은 최저임금 미달이고, 주휴시간이 지급 대상 시간인지는 쟁점 2에서 따로 증명했다. (검토) 첫날을 2014. 4. 1.로 못박은 것을 고쳤다. 쟁점의 기간은 2014. 4. 11.부터다(b46).",
-   "same_case_doctrine": [],
-   "goal": "OwesGap w",
-   "proof": "obtain ⟨d, hd, hb⟩ := hf.f4\nexact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩)⟩",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩⟩, ⟨trivial⟩⟩"
+   "same_case_doctrine": [
+    "holiday_payable"
+   ],
+   "goal": "HourPayable w ∧ OwesGap w ∧ NoCountable w",
+   "proof": "obtain ⟨d, hd, hb⟩ := hf.f4\nhave hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, d, hf.f3, hd, Nat.le_trans (by decide) hb⟩\nexact ⟨Or.inr (Or.inl hf.f6), ⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨20140411, rfl, by decide⟩, rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제1항",
+      "quote": "사용자는 최저임금의 적용을 받는 근로자에게 최저임금액 이상의 임금을 지급하여야 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제3항",
+      "quote": "무효로 된 부분은 이 법으로 정한 최저임금액과 동일한 임금을 지급하기로 한 것으로 본다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제5항",
+      "quote": "일반택시운송사업에서 운전업무에 종사하는 근로자의 최저임금에 산입되는 임금의 범위는 생산고에 따른 임금을 제외한 대통령령으로 정하는 임금으로 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제2조",
+      "quote": "「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "근로기준법",
+      "article": "제2조 제1항 제1호",
+      "quote": "임금을 목적으로 사업이나 사업장에 근로를 제공하는 자",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "12325"
+     }
+    ]
+   }
   },
   {
    "id": "2021다246545-4",

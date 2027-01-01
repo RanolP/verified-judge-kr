@@ -500,34 +500,56 @@
      "prop": "w.law = some .land"
     },
     {
-     "name": "f2",
-     "src": "s10",
-     "quote": "원고에 대하여 도시계획시설사업의 시행자 지정 및 실시계획 인가처분을 할 당시에는 위 규정에 따른 소유요건",
-     "prop": "w.applicant = some .priv"
-    },
-    {
      "name": "f3",
      "src": "a40",
      "quote": "원고 앞으로는 전혀 그 소유권이전 등기가 마쳐지지 않았고, 단지 이 사건 토지들에 관하여 원고의 대표자 소외 1 등 원고가 아닌 제3자가 모두 소유하고 있었음",
-     "prop": "∃ b, 0 < b ∧ w.ownShare = some (0, b)",
+     "prop": "∃ b, 0 < b ∧ w.ownShare 20091209 = some (0, b)",
      "accepted": {
       "how": "affirmed",
       "src": "s11",
       "quote": "원심의 위와 같은 판단은 수긍할 수 있고"
      }
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "피고는 2009. 12. 9. 이 사건 사업에 관하여 원고를 사업시행자로 지정함과 동시에 그 실시계획을 인가",
+     "prop": "w.displayedOn = some 20091209",
+     "note": "지정 처분을 한 날이다. 외부에 먼저 내보인 다른 날은 적혀 있지 않다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "원고에 대하여 도시계획시설사업의 시행자 지정 및 실시계획 인가처분을 할 당시에는 위 규정에 따른 소유요건",
+     "prop": "w.applicant = some .priv",
+     "disputed": false,
+     "note": "제86조 제7항 각 호의 자가 아니어서 소유·동의 요건을 묻는다는 판단을 받는다. 원고는 재단법인이고 이 점은 다투지 않았다"
+    }
+   ],
    "doctrines_used": [
     "ownership_civil"
    ],
-   "model": "law := some .land\napplicant := some .priv\nownShare := some (0, 6257)",
+   "model": "law := some .land\napplicant := some .priv\ndisplayedOn := some 20091209\nownShare := fun _ => some (0, 6257)",
    "note": "시행자 지정 처분 당시 소유 요건을 갖췄는지: 갖추지 못했다는 원심 판단을 수긍했다. 원심(a40)이 처분 당시 원고 앞으로 등기된 토지가 전혀 없고 모두 제3자 소유라는 사실을 채웠다. 소유를 등기 기준(민법상 소유권)으로 보는 것은 규칙의 ownShare가 정한 뜻이다. 이전에 장애가 없으면 소유로 보아야 한다는 원고 주장은 배척됐다(a39). 분모는 국유지를 뺀 대상 면적으로 0보다 크다고만 적었다(s30에는 6,257㎡). 신청인을 민간(priv)으로 옮긴 것은 법원이 제86조 제7항 각 호 외의 자에게만 묻는 요건을 원고(재단법인)에게 적용한 구절에 따른 것이다(2016두35120과 같은 처리). 대법원의 파기 사유는 직권취소의 이익형량이고 이 쟁점과 다르다.",
    "status": "proved",
    "same_case_doctrine": [],
    "goal": "DesignationDefect w",
-   "proof": "obtain ⟨b, hb, hs⟩ := hf.f3\nexact ⟨hf.f1, hf.f2, Or.inl ⟨0, b, hs, by omega⟩⟩",
-   "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], 6257, by decide, rfl⟩"
+   "proof": "obtain ⟨b, hb, hs⟩ := hf.f3\nexact ⟨hf.f1, ha.a1, Or.inl ⟨_, 0, b, hf.f4, hs, by omega⟩⟩",
+   "consistent_proof": "exact ⟨⟨by simp [model, World.base], ⟨6257, by decide, rfl⟩, by simp [model, World.base]⟩, ⟨by simp [model, World.base]⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국토의 계획 및 이용에 관한 법률 시행령",
+      "article": "제96조",
+      "quote": "면적의 3분의 2 이상에 해당하는 토지를 소유하고, 토지소유자 총수의 2분의 1 이상에 해당하는 자의 동의를 얻는 것을 말한다.",
+      "file": "kr/국토의계획및이용에관한법률/시행령.md",
+      "promulgation": "21847"
+     }
+    ]
+   }
   },
   {
    "id": "2013두7025-2",
@@ -575,7 +597,19 @@
     "consent_count"
    ],
    "goal": "DesignationDefect w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr ⟨8, 17, hf.f3, by decide⟩⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inr ⟨8, 17, hf.f3, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국토의 계획 및 이용에 관한 법률 시행령",
+      "article": "제96조",
+      "quote": "면적의 3분의 2 이상에 해당하는 토지를 소유하고, 토지소유자 총수의 2분의 1 이상에 해당하는 자의 동의를 얻는 것을 말한다.",
+      "file": "kr/국토의계획및이용에관한법률/시행령.md",
+      "promulgation": "21847"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

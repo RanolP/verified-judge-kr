@@ -23,10 +23,10 @@ namespace I1
 법원의 결론: 중과하지 않는다
 [s13] 원문: "이 사건 등록세 과세처분을 위법이라고 한 원심판결은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: fixed_asset_use
+이 판결이 스스로 세운 법리로 증명함: resale_building
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -48,37 +48,12 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 1981-12-15 선고 81구456 · a8] 원문: "1979. 12.께 그에 관한 소유권 보존등기를 함에 있어"
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
   f8 : ∃ d, w.regDate = some d ∧ 19791201 ≤ d ∧ d ≤ 19791231
+  /-- [원심 서울고등법원 1981-12-15 선고 81구456 · a8] 원문: "별지목록기재 상가 건물을 건축준공하여 그 입주자들에 대한 분양의 필요로 1979. 12.께 그에 관한 소유권 보존등기를 함에"
+  상급심이 수긍함: [s13] "이 사건 등록세 과세처분을 위법이라고 한 원심판결은 정당하고" -/
+  f9 : w.usePurpose = some .buildAndSell
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "이는 법인이 직접 그 업무에 사용하는 고정재산적 성질의 부동산취득은 아니라고 할 것이며" -/
-  a1 : ¬ w.ownUse
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Heavy w := by
-  have hna : ¬ AfterScope w := by
-    intro h
-    rcases h with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, hu⟩ | ⟨_, _, _, hu⟩
-    · rw [hf.f4] at ht
-      cases ht
-    · obtain ⟨_, hd⟩ := hon
-      rcases hd with ⟨t, ht, hle⟩ | ⟨a, hq, hna⟩
-      · obtain ⟨d, hr, _, hd2⟩ := hf.f8
-        simp [taxDate, hf.f4, hr] at ht
-        subst ht
-        exact absurd (Nat.le_trans hle hd2) (by decide)
-      · rw [hf.f5] at hq
-        cases hq
-        exact absurd hna (by decide)
-    · exact ha.a1 hu
-    · exact ha.a1 hu
-  refine not_heavy_of_not_scope w hf.f3 (fun hs => hs.elim hna (fun hb => ?_))
-  obtain ⟨⟨e, a, he, ha', hlt⟩, _⟩ := hb
-  obtain ⟨d, hac, hd1, _⟩ := hf.f7
-  rw [hf.f6.2.1] at he
-  rw [hac] at ha'
-  cases he
-  cases ha'
-  exact absurd (Nat.lt_of_le_of_lt hd1 hlt) (by decide)
+theorem holding (w : World) (hf : Findings w) : Removed w := by
+  exact Or.inr (Or.inl ⟨⟨hf.f3, hf.f4⟩, Or.inl ⟨9439, hf.f5, by decide⟩, hf.f9⟩)
 
 #assert_no_extra_axioms holding
 
@@ -89,10 +64,11 @@ def model : World :=
     eventDate := some 19750331
     eventPlace := some .seoul
     acqDate := some 19790401
-    regDate := some 19791201 }
+    regDate := some 19791201
+    usePurpose := some .buildAndSell }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, ⟨19790401, rfl, by decide, by decide⟩, ⟨19791201, rfl, by decide, by decide⟩⟩, ⟨fun h => h⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, ⟨rfl, rfl, rfl⟩, ⟨19790401, rfl, by decide, by decide⟩, ⟨19791201, rfl, by decide, by decide⟩, rfl⟩
 
 #assert_no_extra_axioms consistent
 

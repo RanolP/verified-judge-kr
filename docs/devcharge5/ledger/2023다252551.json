@@ -248,32 +248,26 @@
      "name": "f2",
      "src": "s17",
      "quote": "기존 가구 수 1,077호에는 세입자 가구가 일부 제외되었다",
-     "prop": "w.countBasis = some .otherBasis"
-    },
-    {
-     "name": "f3",
-     "src": "s16",
-     "quote": "관리처분계획인가에 따른 총 건립 세대 수 1,531호",
-     "prop": "w.households = some 1531"
-    },
-    {
-     "name": "f4",
-     "src": "s15",
-     "quote": "2018. 7. 6. 원고에게",
-     "prop": "w.schoolImposed = some 20180706"
+     "prop": "w.countBasis = some .tenantsPartlyExcluded"
     }
    ],
    "doctrines_used": [
-    "actual_residents"
+    "actual_residents",
+    "tenants_counted"
    ],
    "status": "proved",
-   "model": "renewalOrUrbanDev := some true\ncountBasis := some .otherBasis\nhouseholds := some 1531\nschoolImposed := some 20180706",
+   "model": "renewalOrUrbanDev := some true\ncountBasis := some .tenantsPartlyExcluded",
    "goal": "CountWrong w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
+   "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
    "note": "처분이 당연무효라는 판단(s31)은 증명 범위 밖이다.",
    "same_case_doctrine": [
-    "actual_residents"
-   ]
+    "actual_residents",
+    "tenants_counted"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s30)은 세입자 가구를 일부 뺀 가구 수를 기준으로 삼은 것이 구 학교용지법 제5조 제1항 제5호에 어긋난다는 것이다. 처분의 당연무효(s31)는 다른 판단이다."
+   }
   }
  ]
 }

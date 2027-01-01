@@ -70,9 +70,11 @@ namespace I2
 
 법원의 결론: 단체협약의 방식이나 체결권한 요건을 갖추지 못했다
 [s11] 원문: "위 무효화 조항이 단체협약의 내용으로 포함되었다고 보기는 어렵다"
+
+이 판결이 스스로 세운 법리로 증명함: party_signs
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "같은 달 31일 작성된 자구계획에 대한 동의서" -/
   f1 : w.written = some true
@@ -82,9 +84,11 @@ structure Findings (w : World) : Prop where
   f3 : w.unionSigner = some .representative
   /-- [s11] 원문: "피고 회사 대표이사의 기명날인 등이 되어 있지 아니한 데다가" -/
   f4 : w.employerSign = some .missing
+  /-- [s11] 원문: "기록상 피고 회사가 다른 문서로라도 위 무효화 조항을 확인하였다는 점에 관한 자료도 없고" -/
+  f5 : w.otherDoc = some false
 
-theorem holding (w : World) (hf : Findings w) : FormDefect w := by
-  exact Or.inr (Or.inr (Or.inl hf.f4))
+theorem holding (w : World) (hf : Findings w) : NotIncluded w := by
+  exact ⟨Or.inr (Or.inr (Or.inl hf.f4)), hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -94,10 +98,11 @@ def model : World :=
     written := some true
     unionSign := some .nameSeal
     unionSigner := some .representative
-    employerSign := some .missing }
+    employerSign := some .missing
+    otherDoc := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

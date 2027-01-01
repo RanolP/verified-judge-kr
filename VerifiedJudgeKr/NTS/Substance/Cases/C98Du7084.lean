@@ -45,8 +45,8 @@ structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "경락대금 완납일로부터 2년 이상이 경과한 뒤에야 그 일부를 수령하게 된" -/
   a1 : w.recoveryTookLong
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TrusterNotTransferor w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f5⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.special ≠ some true → TrusterNotTransferor w := by
+  exact fun _ => ⟨hf.f1, hf.f2, hf.f3, ha.a1, hf.f5⟩
 
 #assert_no_extra_axioms holding
 

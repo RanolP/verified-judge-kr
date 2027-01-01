@@ -178,23 +178,31 @@
      "src": "s19",
      "quote": "이 사건 토지의 양도시기는",
      "prop": "w.acquisition = false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s19",
-     "quote": "대금청산 당시 이를 미완성의 자산이라 할 수는 없고, 또한 그 지상에 원고가 도로 등의 도시기반시설공사를 진행 중이라 하여 당해 토지를 양도대상이 확정되지 아니한 자산이라고 할 수도 없는 것",
-     "prop": "¬ w.unfinished"
+     "quote": "원고가 그 지상에 아파트 신축공사 등을 위한 사용승낙까지 하여 공사가 진행 중이라는 것",
+     "prop": "w.landInUse = true",
+     "note": "분양한 것이 토지 자체(합동개발용지)라는 것은 s13의 원심 인정사실이다."
     }
    ],
-   "goal": "Lawful w ∧ ¬ w.unfinished",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "(¬ PaymentExcepted w → Lawful w) ∧ ¬ Unfinished w",
+   "doctrines_used": [
+    "land_in_use"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· obtain ⟨d, hd, hy⟩ := hf.f3\n  have hy' : Nat.div d 10000 = 1994 := hy\n  have h83 : 19830101 ≤ d := by\n    have := Nat.div_mul_le_self d 10000\n    have h2 : d / 10000 = 1994 := hy\n    rw [h2] at this\n    exact Nat.le_trans (by decide) this\n  exact (Timing.payment d (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) hd).lawful hf.f4 (by simp [Premise.Fits, hy])\n· exact ha.a1",
-   "model": "decreeBefore := some 14467\npaid := some 19941231\npremise := some (.inYear 1994)",
-   "note": "법인세 특별부가세 사건이고 양도시기는 구 소득세법시행령 제53조 제1항·제2항을 따른다(s19). 판단 전제 a1(미완성·미확정 자산이 아니다)은 옮겨 두었으나 증명에는 쓰이지 않는다(본문 생성자는 '각 호가 아니다'를 요구하지 않는다). 모델의 청산일 19941231은 f3을 만족시키는 임의의 1994년 날짜다. 1994년 귀속(사업연도)은 Premise.inYear로 옮겼다. (2026-12-25: 다툰 주장을 목표에 넣었다.) a1은 이제 목표에 쓰인다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨fun h => ?_, fun h => h.2.2 hf.f6⟩\nobtain ⟨d, hd, hy⟩ := hf.f3\nhave h83 : 19830101 ≤ d := Nat.le_trans (by decide) (hy ▸ Nat.div_mul_le_self d 10000 : 1994 * 10000 ≤ d)\nexact (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) (.paid d hd)).lawful hf.f4 (by simp [Premise.Fits, hy])",
+   "model": "decreeBefore := some 14467\npaid := some 19941231\npremise := some (.inYear 1994)\nlandInUse := true",
+   "note": "법인세 특별부가세 사건이고 양도시기는 구 소득세법시행령 제53조 제1항·제2항을 따른다(s19). 다툰 점(미완성·미확정 자산인가)은 판단 전제로 받지 않고, 사용승낙으로 지상 공사가 진행 중이던 토지라는 사실(f6)에서 이 판결의 법리(land_in_use)로 끌어냈다. 그 법리의 독립한 근거는 찾지 못했다. 청산한 날짜는 없고 1994년 중이라는 것만 적혀 있어 그만큼만 옮겼다. 모델의 청산일은 f3을 만족시키는 임의의 날짜다.",
+   "same_case_doctrine": [
+    "land_in_use"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s19는 미완성·미확정 자산이 아니어서 양도시기가 대금청산일(1994년)이라는 것이고 1994년 귀속 처분이 전제한 시기와 같다. 그 밖의 각 호에 해당한다는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

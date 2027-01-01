@@ -52,8 +52,8 @@ structure Assessments (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseOk w := by
   have ho : OldRegime w := by simp only [OldRegime, lawOff, hf.f1, hf.f4]; decide
   have h : lawOn w 2593 19730401 := by simp only [lawOn, hf.f1, hf.f4]; decide
-  have hx : ¬ Para5Excluded w := by simp [Para5Excluded, Gratuitous, lawOn, hf.f1, hf.f4, hf.f6]
-  have hs : ¬ SimpleExchange w := by simp [SimpleExchange, hf.f6]
+  have hx : ¬ Para5Excluded w := by simp [Para5Excluded, Gratuitous, IsExchange, lawOn, hf.f1, hf.f4, hf.f6]
+  have hs : ¬ SimpleExchange w := by simp [SimpleExchange, IsExchange, hf.f6]
   exact actualBaseOk_intro w .corpBooks hf.f5 ho ⟨h, hf.f3, ha.a1⟩ hx hs (by decide) (by decide)
 
 #assert_no_extra_axioms holding

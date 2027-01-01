@@ -152,23 +152,40 @@
      "name": "a1",
      "src": "s10",
      "quote": "이 사건 주식은 소외 1이 원고에게 그 명의를 신탁한 것으로 보아야 한다",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "이 사건 명의신탁이 조세회피와 상관없는 다른 뚜렷한 목적에서 이루어졌음을 인정하기에 부족하다",
-     "prop": "w.avoidance",
-     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s17."
+     "prop": "w.reason = .notShown",
+     "note": "법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     }
    ],
    "goal": "Deemed w ∧ ¬ NoAvoidance w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "avoidance_burden"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 9916\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\navoidance := True",
+   "proof": "refine ⟨?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 9916\nasset := .share\nrecord := .shareRegister\nownerOverall := True\nreason := .notShown",
    "note": "s10은 원심 인정·판단 소개이고 s11에서 대법원이 원심의 사실인정과 판단에 위법이 없다고 했다. 명의개서일은 판결문에 없다(2007년 및 2008년 매입이라고만 함). 법률 버전은 참조조문의 공포번호 표기로 골랐다. 명의신탁이라는 판단은 ownerDiffers로 받았다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제 소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기 등을 한 날에 그 재산의 가액을 명의자가 실제 소유자로부터 증여받은 것으로 본다",
+      "via": "2013두16982 s13"
+     }
+    ]
+   },
+   "same_case_doctrine": [
+    "avoidance_burden"
+   ]
   },
   {
    "id": "2013두16982-2",
@@ -202,7 +219,9 @@
    },
    "model": "lawBefore := some 9916",
    "note": "부분 증명은 적용 법률이 제4283호 이후의 것이어서, 조세회피 목적이 있다는 판단만 있으면 단서 제1호에 해당하지 않는다는 점까지다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "avoidance_burden"
+   ]
   }
  ]
 }

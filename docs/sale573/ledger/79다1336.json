@@ -138,18 +138,22 @@
     }
    ],
    "assessments": [],
-   "goal": "AtLeast w 120",
+   "goal": "AtLeast w 120 ∧ AtMost w 120",
    "doctrines_used": [
     "structure_special",
     "concrete"
    ],
    "status": "proved",
-   "proof": "exact atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.concrete, hf.f3, by simp⟩)",
+   "proof": "exact ⟨atLeast120_of_durable w hf.f1 hf.f2 (Or.inl ⟨.concrete, hf.f3, by simp⟩), Or.inr (Or.inr ⟨hf.f1, Or.inr ⟨hf.f2, Or.inl (Nat.le_refl _)⟩⟩)⟩",
    "model": "basis := some .work\nworkKind := some .structure_\nmaterial := some .concrete",
-   "note": "이 판결은 제척기간이 10년이라는 것까지만 판단했다. 인도일과 행사일이 판결문에 없어 기간 안의 행사(Timely)는 쓰지 않고 약한 목표를 썼다. \"제671조 1항 단서도 시인되고\"는 s13에 이어진다.",
+   "note": "이 판결은 제척기간이 10년이라는 것까지만 판단했다. 인도일과 행사일이 판결문에 없어 기간 안의 행사(Timely)는 쓰지 않고 기간이 꼭 10년이라는 목표를 썼다. \"제671조 1항 단서도 시인되고\"는 s13에 이어진다.",
    "same_case_doctrine": [
     "concrete"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s12, s13)은 손해배상청구권의 제척기간을 10년으로 본 것이 옳다는 것뿐이고, 기간 안에 행사했는지는 판단하지 않았다"
+   }
   }
  ]
 }

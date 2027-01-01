@@ -41,7 +41,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "원고는 이 사건 임대 부분을 임대업에 사용하고 있는 것이지 구 사회간접자본시설에대한민간자본유치촉진법(1998. 12. 31. 법률 제5624호 사회간접자본시설에대한민간투자법으로 전문 개정되기 전의 것) 제2조 소정의 노상주차장업에 직접 사용하고 있다고 할 수 없다" -/
-  a1 : ¬ w.directUse
+  a1 : ¬ DirectUse w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ExemptUse w := by

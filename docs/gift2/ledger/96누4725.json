@@ -156,8 +156,13 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "법'이라 한다) 제29조의2 제1항 제1호에 의하여",
-     "prop": "w.grounds = [.divisionExcess]"
+     "quote": "제29조의2 제1항 제1호에 의하여 이 사건 제1부동산의 가액 중 배우자공제액을 초과하는 부분이 증여된 것이라고 보아",
+     "prop": "w.grounds = [.divisionExcess]",
+     "note": "재산분할을 원인으로 넘겨받은 부동산이다(s9).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분 내용이라 다투지 않았다. s18도 이 조항을 과세처분의 근거로 들었다."
+     }
     }
    ],
    "assessments": [],
@@ -168,7 +173,12 @@
     "unconstitutional_division"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unconstitutional_division"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "96누4725-2",
@@ -184,8 +194,13 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "법'이라 한다) 제29조의2 제1항 제1호에 의하여",
-     "prop": "w.grounds = [.divisionExcess]"
+     "quote": "제29조의2 제1항 제1호에 의하여 이 사건 제1부동산의 가액 중 배우자공제액을 초과하는 부분이 증여된 것이라고 보아",
+     "prop": "w.grounds = [.divisionExcess]",
+     "note": "재산분할을 원인으로 넘겨받은 부동산이다(s9).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분 내용이라 다투지 않았다. s18도 이 조항을 과세처분의 근거로 들었다."
+     }
     }
    ],
    "assessments": [],
@@ -196,7 +211,12 @@
     "unconstitutional_division"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "unconstitutional_division"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -319,8 +319,8 @@
    "old_note": "원고 1은 의료법상 안마사가 아니고, 안마사가 아닌 자는 안마사와 공동으로도 안마시술소를 개설할 수 없으므로, 안마사를 고용하여 제공했더라도 면세 대상이 아니다. 공급사업자와 무관하게 안마사가 수행한 안마용역은 면세라고 본 원심을 법리오해로 파기환송했다.",
    "court_conclusion": "taxable",
    "conclusion": {
-    "src": "s47",
-    "quote": "원고 1이 의료법에 규정하는 안마사가 아닌 이상"
+    "src": "s49",
+    "quote": "부가가치세 면제 대상에 해당한다고 볼 수 없다"
    },
    "findings": [
     {
@@ -338,7 +338,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "qualifiedSubject"
+    "qualifiedSubject",
+    "jointOpening"
    ],
    "model": "unqualifiedOpener := true\nactivity := .massage",
    "status": "proved",
@@ -346,8 +347,13 @@
    "proof": "simp [MedicalExempt, QualifiedSupplier, hf.f1]",
    "note": "s47 끝의 결론 구절(s48-s49)과 함께 한 문장을 이룬다.",
    "same_case_doctrine": [
+    "jointOpening",
     "qualifiedSubject"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s47~s49의 결론은 제12조 제1항 제4호, 시행령 제29조 제2호의 면제 대상에 해당하지 않는다는 것이고 목표도 그것이다"
+   }
   }
  ]
 }

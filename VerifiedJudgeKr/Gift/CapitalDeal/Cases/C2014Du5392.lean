@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
 [s33] 원문: "위와 같은 원고의 이익에 대하여는 법 제2조 제3항 등에 의하여 증여세를 부과할 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: complete_limit, loss_until_gift
+이 판결이 스스로 세운 법리로 증명함: complete_limit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "법 제2조 제3항 등을 적용하여 증여세 87,840,640원" -/
   f1 : w.basis = some .general
@@ -33,17 +33,15 @@ structure Findings (w : World) : Prop where
   f2 : w.assetGiftToCorp = true
   /-- [s32] 원문: "익금에 산입하여 2006 사업연도 법인세 1,567,990,230원을 신고·납부" -/
   f3 : w.corpTaxPaid = true
-  /-- [s10] 원문: "이 사건 부동산을 증여받을 당시 이월결손금이 없었으나" -/
-  f4 : w.carriedLoss = some false
-  /-- [s10] 원문: "증여일인 2006. 3. 3.까지 약 2개월 동안의 손금이 같은 기간의 익금을 초과하였다고 볼 수 없다" -/
-  f5 : w.lossUntilGift = some false
+  /-- [s10] 원문: "이 사건 부동산의 가액을 익금에 산입하기 전의 결손금이 7,896,809원이었던 사실" -/
+  f4 : w.lossCap = some 7896809
   /-- [s10] 원문: "2006. 3. 3. 이 사건 부동산을 증여받을 당시" -/
-  f6 : w.giftDate = some 20060303
+  f5 : w.giftDate = some 20060303
 
 theorem holding (w : World) (hf : Findings w) : w.suspended ∨ ¬ Lawful w := by
   by_cases hs : w.suspended
   · exact Or.inl hs
-  · exact Or.inr fun h => h.noLossGift hf.f1 ⟨hf.f2, hf.f3, ⟨hf.f4, hf.f5, _, hf.f6, by decide, by decide⟩, hs⟩
+  · exact Or.inr fun h => (h.generalLimit hf.f1).1 ⟨hf.f2, hf.f3, hs, ⟨_, hf.f4, by decide⟩, _, hf.f5, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,12 +51,11 @@ def model : World :=
     basis := some .general
     assetGiftToCorp := true
     corpTaxPaid := true
-    carriedLoss := some false
-    lossUntilGift := some false
-    giftDate := some 20060303 }
+    giftDate := some 20060303
+    lossCap := some 7896809 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 경정청구의 적법 요건(쟁점이 된 요건)을 갖췄다
 [s11] 원문: "이러한 원심의 판단에는 경정청구기간의 기산일에 관한 법리를 오해하여 판결에 영향을 미친 위법이 있고"
 
-이 판결이 스스로 세운 법리로 증명함: addl_due
+이 판결이 스스로 세운 법리로 증명함: addl_due_wh
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.due = some 20040210
   /-- [s11] 원문: "당초의 연말정산세액의 납부기한(근로소득이 귀속되는 당해 연도의 다음 연도 2월 10일) 다음날부터 기산된다는 전제 아래, 비록 피고가 2006. 3. 16.경 ‘이 사건 외주운송비가 2003 사업연도에 사외로 유출되었으나 그 귀속이 불분명하다’는 이유로 이 사건 외주운송비 상당액을 대표자에 대한 상여로 처분한 다음 원고에게 그 소득금액변동통지를 하였고, 원고가 납부기한 내인 2006. 4. 10. 피고에게 그에 따른 소득세를 원천징수하여 납부하고 그 지급조서를 제출하였다고 하더라도, 위 원천징수세액의 경정을 구하는 이 사건 경정청구는 구 소득세법 제128조 제1항 본문, 제137조 제1항에서 정한 당초의 연말정산세액의 납부기한인 2004. 2. 10." -/
   f2 : w.taxYear = some 2003
-  /-- [s11] 원문: "피고가 2006. 3. 16.경 ‘이 사건 외주운송비가 2003 사업연도에 사외로 유출되었으나 그 귀속이 불분명하다’는 이유로 이 사건 외주운송비 상당액을 대표자에 대한 상여로 처분한 다음 원고에게 그 소득금액변동통지를 하였고, 원고가 납부기한 내인 2006. 4. 10. 피고에게 그에 따른 소득세를 원천징수하여 납부하고" -/
-  f3 : w.addlDue = some 20060410
+  /-- [s11] 원문: "원고가 납부기한 내인 2006. 4. 10. 피고에게 그에 따른 소득세를 원천징수하여 납부하고" -/
+  f3 : ∃ d, w.addlDue = some d ∧ 20060410 ≤ d
   /-- [s11] 원문: "2007. 4. 20. 제기되어" -/
   f4 : w.claimDate = some 20070420
   /-- [s11] 원문: "원고가 납부기한 내인 2006. 4. 10. 피고에게 그에 따른 소득세를 원천징수하여 납부하고" -/
@@ -44,7 +44,13 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : OrdinaryTimely w := by
   have _ := hf.f1
-  exact ⟨20060410, 20070420, Or.inl hf.f3, hf.f4, Or.inl ⟨not_proviso_of_no_increase w hf.f7, Or.inr ⟨Or.inr ⟨2003, hf.f2, by decide⟩, by decide⟩⟩⟩
+  obtain ⟨d, hd, hl⟩ := hf.f3
+  refine ⟨d, 20070420, Or.inl hd, hf.f4, Or.inl ⟨not_proviso_of_no_increase w hf.f7, Or.inr ⟨Or.inr ⟨2003, hf.f2, by decide⟩, ?_⟩⟩⟩
+  have h2 : 20050713 ≤ addYears d 2 := Nat.le_trans (by decide) (Nat.add_le_add_right hl _)
+  simp only [limit2000, if_pos h2]
+  split
+  · exact Nat.le_trans (by decide) (Nat.add_le_add_right hl _)
+  · exact Nat.le_trans (by decide) (Nat.add_le_add_right hl _)
 
 #assert_no_extra_axioms holding
 

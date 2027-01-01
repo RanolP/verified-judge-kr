@@ -97,15 +97,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "reliance_act"
+    "reliance_practice"
    ],
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_ownNeed w hf.f1",
    "model": "actMotive := some .ownNeed",
    "same_case_doctrine": [
-    "reliance_act"
-   ]
+    "reliance_practice"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 국세기본법 제18조 제3항의 소급과세금지에 위반되지 않는다는 것뿐이고, 처분의 적법은 판단하지 않고 파기환송했다"
+   }
   }
  ]
 }

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s9] 원문: "양도소득세 비과세대상이 된다는 취지로 판단한 것은 위의 법리에 따른 것으로서 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: return_first_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(2002. 12. 18. 법률 제6781호로 개정되기 전의 것) 제89조 제3호" -/
   f1 : w.lawBefore = some 6781
@@ -33,14 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : w.transfer = none
   /-- [s9] 원문: "이 사건 양도 당시에는 1개의 일반주택과 1개의 귀농주택을 보유하여" -/
   f4 : w.others = [{ how := .rural }]
+  /-- [s9] 원문: "1개의 다른 일반주택을 취득하였다가 양도한 것은 1세대 3주택 상태에서 양도한 것으로" -/
+  f5 : w.priorSales = some [3]
+  /-- [s9] 원문: "1개의 일반주택을 양도한 것이고 종전에 비과세 혜택을 받은 바 없으므로" -/
+  f6 : w.subject = .house
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "위 제7항의 비과세요건을 갖춘 상태에서 1개의 일반주택을 양도한 것이고 종전에 비과세 혜택을 받은 바 없으므로 위 제11항에 정해진 ‘귀농 후 최초로 양도하는 1개의 일반주택’에 해당하여" -/
-  a1 : w.specialApplies { how := .rural }
+  /-- [s9] 원문: "1개의 일반주택과 1개의 귀농주택을 보유하고 있는 세대에 속하여 있으면서" -/
+  a1 : w.returnFarm { how := .rural }
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Single w := by
-  refine Or.inr ⟨{ how := .rural }, ⟨by simp [hf.f4], ?_, ?_⟩, Or.inr (Or.inl ⟨Or.inr (Or.inl rfl), ha.a1⟩)⟩
+  refine Or.inr ⟨{ how := .rural }, ⟨by simp [hf.f4], ?_, ?_⟩, Or.inr (Or.inl ⟨Or.inr (Or.inl rfl), Or.inr ⟨Or.inl rfl, by simp [On, hf.f2, hf.f3], hf.f6, ha.a1, [3], hf.f5, by simp⟩⟩)⟩
   · simp [Counts, InHousehold, IsHouse, hf.f3]
   · intro o' ho' _
     simpa [hf.f4] using ho'
@@ -53,10 +59,11 @@ def model : World :=
     lawBefore := some 6781
     decreeBefore := some 18173
     others := [{ how := .rural }]
-    specialApplies := fun _ => True }
+    priorSales := some [3]
+    returnFarm := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

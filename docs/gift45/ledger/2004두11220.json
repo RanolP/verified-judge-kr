@@ -165,7 +165,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 5582\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 5582\nasset := .share\nownerOverall := True",
    "same_case_doctrine": [
     "avoidance_burden"
    ]
@@ -230,20 +230,26 @@
     {
      "name": "a1",
      "src": "s11",
-     "quote": "위 명의신탁이 조세회피 목적이 아닌 다른 이유에 의하여 이루어졌음이 인정되지 않는",
-     "prop": "w.avoidance",
-     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md)."
+     "quote": "제출된 증거만으로는 위 주장사실을 인정하기에 부족하고 달리 이를 인정할 증거가 없다는 이유로 배척하였는바",
+     "prop": "w.reason = .notShown",
+     "note": "법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     }
    ],
    "goal": "NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
-    "new_trust"
+    "new_trust",
+    "avoidance_burden"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f1\n  have _ := hf.f3\n  exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 ha.a1\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 5582\norigin := .paidInIncrease\nasset := .share\navoidance := True",
-   "note": "법원이 이 쟁점에서 판단한 것은 유상증자분 주식이 (최초 명의신탁 주식과 별개로) 원고들에게 명의신탁된 것이고 그 증여가액은 유상증자분 주식가액이라는 점이다. 그래서 요건 하나만 말하는 목표 NewTrust w로 두었다. 증여가액 평가는 규칙이 다루지 않는다. Deemed w는 주주명부 명의개서 구절이 없어 증명할 수 없다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 앞 note의 목표 설명은 이 변경 전의 것이다.",
+   "proof": "refine ⟨?_, ?_⟩\n· exact Or.inr (Or.inl hf.f2)\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a1])\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 5582\norigin := .paidInIncrease\nasset := .share\nreason := .notShown",
+   "note": "결론(s15)은 유상증자분 주식이 원고들에게 명의신탁된 것이고 그 증여가액은 유상증자분 주식가액이라는 것이다. 증명은 별개의 새로운 명의신탁이라는 점과 조세회피 목적 단서에 해당하지 않는다는 점까지만 말한다. 증여가액 평가는 규칙이 다루지 않고, 유상증자분이 주주명부에 명의개서되었다는 구절은 대법원·제1심 판결문 어디에도 없어 Deemed w를 증명하지 못한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
+    "avoidance_burden",
     "new_trust"
    ]
   },
@@ -267,9 +273,9 @@
     {
      "name": "f2",
      "src": "s18",
-     "quote": "이 사건 무상증자분 주식은 세진대리석이 자산재평가 적립금을 자본금으로 전입함에 따라 기존 주주들에게 지분비율대로 무상으로 배분한 것",
+     "quote": "이 사건 무상증자분 주식은 세진대리석이 자산재평가 적립금을 자본금으로 전입함에 따라 기존 주주들에게 지분비율대로 무상으로 배분한 것으로서 종전의 명의수탁주식이 실질적으로 분할된 것",
      "prop": "w.origin = .bonusIssue",
-     "note": "원심 인정·판단이고 같은 문장에서 대법원이 수긍했다. 자산재평가 적립금의 자본전입을 준비금 자본전입에 따른 무상주로 옮겼다. 기존 명의수탁주식에 배정된 것이라는 점은 같은 문장의 '종전의 명의수탁주식이 실질적으로 분할된 것'에 있다."
+     "note": "원심 인정이고 같은 문장에서 대법원이 수긍했다. 자산재평가 적립금의 자본전입에 따른 무상주이고 기존 명의수탁주식에 배정된 것이다."
     },
     {
      "name": "f3",
@@ -279,13 +285,17 @@
     }
    ],
    "assessments": [],
-   "goal": "Repeated w",
+   "goal": "¬ w.severed → Repeated w",
    "doctrines_used": [
     "bonus_issue"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine Or.inl ?_\nsimp [hf.f2]",
+   "proof": "intro hs\nrefine Or.inl ?_\nsimpa [hf.f2] using hs",
    "model": "lawBefore := some 5582\norigin := .bonusIssue\nasset := .share",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s18)은 무상증자분에 증여세를 부과한 것이 위법하다는 것이고, 시기상·성질상 단절 같은 특별한 사정은 주장도 판단도 없다(s18)"
+   },
    "same_case_doctrine": [
     "bonus_issue"
    ]

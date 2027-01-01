@@ -313,7 +313,10 @@
    "note": "법정신고기한 2001. 3. 31.에서 2년(2003. 3. 31.)은 제7582호 시행일(2005. 7. 13.) 전에 지났으므로 limit2000 20010331 = 20030331이고 증액경정일 2006. 3. 10.은 그 뒤다. 2000사업연도에는 2006. 9. 1.자 증액경정도 있으나(s12) 법원이 기준으로 삼은 것은 2006. 3. 10.자다. 같은 판결의 2002사업연도분(s14)은 이 쟁점 밖이다.",
    "same_case_doctrine": [
     "original_open"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011두16971-2",
@@ -338,24 +341,30 @@
      "src": "s23",
      "quote": "2000사업연도 및 2001사업연도에 가공매출액을 계상하여 분식결산을 하고 법인세를 과다신고하였다가",
      "prop": "w.levy = .corporate"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s23",
-     "quote": "피고의 위와 같은 조치로 인하여 2000사업연도 및 2001사업연도의 과세표준 및 세액이 후발적으로 과다하게 되었다고 볼 수 없으므로",
-     "prop": "¬ w.linkedExcess",
-     "note": "원심의 판단이고 대법원이 s24에서 수긍했다(같은 취지의 일반 법리는 s21)."
+     "quote": "원고가 2000사업연도 및 2001사업연도에 가공매출액을 계상하여 분식결산을 하고 법인세를 과다신고하였다가 그 분식결산의 효과를 상쇄시키기 위하여 2002사업연도 내지 2004사업연도에 가공비용을 계상하여 분식결산을 하고 법인세를 과소신고하였으나, 피고가 2002사업연도 내지 2004사업연도의 가공비용을 손금불산입하고 과세표준 및 세액을 증액경정함으로써",
+     "prop": "w.windowOffset = some true",
+     "note": "원심이 인정한 경과이고 대법원이 s24에서 수긍했다."
     }
    ],
+   "assessments": [],
    "goal": "¬ SubsequentOk w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "window_dressing"
+   ],
    "status": "proved",
-   "proof": "have _ := hf.f2\napply not_subsequent_of_not_ground w\nintro hg\nsimp only [Ground, hf.f1] at hg\nexact ha.a1 hg",
-   "model": "event := .linkedPeriod\nlevy := .corporate",
-   "note": "검토 필요: 제4호 사유(.linkedPeriod)에서는 Ground w가 linkedExcess 하나로 풀리므로, 이 증명은 판단 전제 a1(다른 과세기간의 증액경정으로 당해 과세기간 세액이 과다하게 되었다고 볼 수 없다) 하나에 기댄다. a1은 결론 구절('후발적 경정청구사유가 발생하였다고 볼 수 없다')의 이유 구절이고 결론 구절 자체는 아니다. 분식결산 상쇄 실패라는 사정이 왜 제4호에 해당하지 않는지(s21의 법리)는 규칙에 없다. 원고가 실제로 언제 경정청구를 했는지는 판결문에 없다.",
-   "same_case_doctrine": []
+   "proof": "apply not_subsequent_of_not_ground\nsimp [Ground, hf.f1, hf.f3]",
+   "model": "event := .linkedPeriod\nlevy := .corporate\nwindowOffset := some true",
+   "note": "전에는 \"후발적으로 과다하게 되었다고 볼 수 없다\"는 다툰 판단을 전제로 받았다. 이제는 분식결산과 그 상쇄분 부인이라는 경과를 사실로 옮기고 s21의 법리로 끌어냈다. 그 법리는 이 판결만 말했다. 법원은 제4호만 판단했다.",
+   "same_case_doctrine": [
+    "window_dressing"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

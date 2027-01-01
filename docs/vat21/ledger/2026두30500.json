@@ -289,18 +289,44 @@
      "name": "f1",
      "src": "s37",
      "quote": "이 사건 용역이 국외공급 용역으로서",
-     "prop": "w.serviceAbroad = some true"
+     "prop": "w.serviceAbroad = some true",
+     "note": "오만과 카타르에서 수급한 공사의 기계·배관설치공사다(s10, s12). 국외에서 했다는 점은 다투지 않았고, 다툰 것은 영세율을 고를 수 있는지와 수정세금계산서를 발급할 수 있는지다(s30)."
     },
     {
      "name": "f2",
      "src": "s27",
      "quote": "일반세율(10%)로 적용하여 원고에게 이 사건 당초 세금계산서를 발급한 것",
      "prop": "w.invoiceRate = some .general"
+    },
+    {
+     "name": "f3",
+     "src": "s14",
+     "quote": "기계ㆍ배관설치공사용역(이하 ‘이 사건 용역’이라 한다)",
+     "prop": "w.goods = some false"
     }
    ],
-   "proof": "exact ⟨Or.inr (Or.inr (Or.inl (Or.inl hf.f1))), hf.f2⟩",
-   "model": "serviceAbroad := some true\ninvoiceRate := some .general",
-   "note": "원고와 소외 회사가 일반세율로 약정한 사실(s44)이 있어도 결론이 같다는 것은, 영세율과 세율 오류의 요건에 약정이 없다는 규칙의 모양(법정채무 법리)에서 나온다. 수정세금계산서 발급의 제외 사유(경정할 것을 미리 안 경우, s28)는 목표에 없다."
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl ⟨by simp [hf.f3], Or.inl hf.f1⟩)), hf.f2⟩",
+   "model": "serviceAbroad := some true\ninvoiceRate := some .general\ngoods := some false",
+   "note": "원고와 소외 회사가 일반세율로 약정한 사실(s44)이 있어도 결론이 같다는 것은, 영세율과 세율 오류의 요건에 약정이 없다는 규칙의 모양(법정채무 법리)에서 나온다. 수정세금계산서 발급의 제외 사유(경정할 것을 미리 안 경우, s28)는 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제22조",
+      "quote": "국외에서 공급하는 용역에 대하여는 제30조에도 불구하고 영세율을 적용한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "16101"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제70조",
+      "quote": "세율을 잘못 적용하여 발급한 경우",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "29535"
+     }
+    ]
+   }
   }
  ]
 }

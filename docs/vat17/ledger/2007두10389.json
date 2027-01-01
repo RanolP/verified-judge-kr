@@ -197,19 +197,41 @@
     "src": "s10",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실",
-     "prop": "w.usedFor = [Use.exempt]"
-    }
-   ],
+   "findings": [],
    "model": "usedFor := [Use.exempt]",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : ExemptUse w := Or.inl (by simp [hf.f1])\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "proof": "have h : ExemptUse w := Or.inl (by simp [ha.a1])\nsimp [Barred, h]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제17조 제2항 제4호",
+      "quote": "부가가치세가 면제되는 재화 또는 용역을 공급하는 사업에 관련된 매입세액",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5585"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제61조 제1항",
+      "quote": "면세사업에 관련된 매입세액의 계산은 실지 귀속에 따라 하되",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "16661"
+     }
+    ]
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 매입세액은 면세사업에만 관련된 것으로서",
+     "prop": "w.usedFor = [Use.exempt]",
+     "note": "월간지 기사의 제작·편집에 썼다는 것은 인정사실이지만, 그 기사가 광고사업에도 쓰였는지(공통매입세액인지)가 다툰 점이라 면세사업에만 썼다는 말은 판단으로 받는다.",
+     "disputed": true
+    }
+   ]
   }
  ]
 }

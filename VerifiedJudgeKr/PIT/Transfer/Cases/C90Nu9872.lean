@@ -20,16 +20,16 @@ namespace I1
 ## 쟁점 90누9872-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s8] 원문: "원심의 사실인정과 판단은 정당"
+[s8] 원문: "위와 같은 원심의 사실인정과 판단은 정당"
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "명의신탁해지를 원인으로 한 원상회복의 등기" -/
+  /-- [s8] 원문: "위 소외 1이 1987.경 원고 등을 상대로 신탁해지를 원인으로 한 소유권이전등기청구소송을 제기하여 승소판결을 받아 그 확정판결에 기하여 이 사건 각 지분소유권이전등기가 경료된 사실" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

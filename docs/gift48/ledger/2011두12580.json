@@ -132,8 +132,8 @@
     "revoked_confirms"
    ],
    "conclusion": {
-    "src": "s19",
-    "quote": "증여세 과세대상에 관한 법리를 오해하여 판결에 영향을 미친 위법"
+    "src": "s17",
+    "quote": "이 사건 각 토지는 상증세법 제48조 제2항 제1호가 규정한 증여세 과세대상이 된다고 봄이 타당하다"
    },
    "findings": [
     {
@@ -160,7 +160,9 @@
      "name": "a1",
      "src": "s17",
      "quote": "원고에게 책임을 돌릴 수 없는 특별한 사정이 있었다고 보기도",
-     "prop": "¬ w.specialCircumstance"
+     "prop": "¬ w.specialCircumstance",
+     "disputed": false,
+     "note": "상고이유로 다툰 것은 사용기한 연장을 인정받은 뒤 허가가 취소된 때에도 과세대상에서 빠지는지다(s18, s19). 특별한 사정이 없다는 것은 대법원이 덧붙였다."
     }
    ],
    "status": "proved",
@@ -169,7 +171,11 @@
    "model": "used := some false\nlicenseRevoked := true\nministerRecognized := some true\nspecialCircumstance := False",
    "same_case_doctrine": [
     "revoked_confirms"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "대법원이 정한 것은 이 토지들이 제48조 제2항 제1호의 과세대상이 된다는 것까지이고(s17) 처분 전부의 적법은 원심에 남겼다(s20). 목표가 s17이 든 이유(사용하지 못함, 허가취소로 사용 불능 확정, 특별한 사정 없음) 전부다"
+   }
   }
  ]
 }

@@ -395,26 +395,29 @@
      "quote": "2는 제1차 처분에 관하여만 전심절차를 거쳤고",
      "prop": "(w.claim .tribunal).made = false",
      "note": "f3과 같다."
+    },
+    {
+     "name": "f5",
+     "src": "s25",
+     "quote": "2를 제2차 납세의무자로 추가지정하고 그들의 각 출자지분에 해당하는 세액을 납부통지",
+     "prop": "w.priorPair = some .secondaryRounds",
+     "note": "제1차 처분과 제2·3차 처분은 모두 원고들을 같은 회사의 제2차 납세의무자로 지정한 납부통지다(s19~s33)."
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s39",
-     "quote": "그 사유가 공통되고",
-     "prop": "w.commonGround"
-    },
-    {
      "name": "a2",
      "src": "s39",
      "quote": "사실상 필요한 심리를 하여 이를 재고, 시정할 수 있는 기회가 있었다고 봄이 상당할 뿐만 아니라",
-     "prop": "w.opportunity"
+     "prop": "w.opportunity",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s39",
      "quote": "별도로 전심절차를 밟게 하는 것은 비용과 시간의 측면에서 무의미하며 원고들에게 가혹한 것으로 보인다",
-     "prop": "w.harsh"
+     "prop": "w.harsh",
+     "disputed": true
     }
    ],
    "goal": "ExhaustOk w",
@@ -422,12 +425,16 @@
     "excuse"
    ],
    "status": "proved",
-   "proof": "exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3)",
-   "model": "priorMerits := true\ncommonGround := True\nopportunity := True\nharsh := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩",
+   "proof": "exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3 (by simp [IndependentPair, hf.f5]))",
+   "model": "priorMerits := true\nopportunity := True\nharsh := True\npriorPair := some .secondaryRounds",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": [
     "excuse"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s42)은 전심절차를 거치지 않고도 제소할 수 있다는 것뿐이다"
+   }
   }
  ]
 }

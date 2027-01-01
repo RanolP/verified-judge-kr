@@ -135,6 +135,12 @@
      "src": "s11",
      "quote": "이 사건 통고처분에서 정한 기한 내에 그 벌금상당액을 납부한 사실",
      "prop": "w.noticePaid = some true"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.specialCircumstance = none"
     }
    ],
    "assessments": [],
@@ -143,12 +149,16 @@
     "tax_after_accusation"
    ],
    "status": "proved",
-   "proof": "exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1, hf.f2])",
+   "proof": "exact not_finalBar_of_no_force w (by simp [HasFinalForce, hf.f1, hf.f2, hf.f4])",
    "model": "prior := some .taxNotice\nnoticeAfterAccusation := some true\nnoticePaid := some true",
    "note": "면소를 선고한 제1심을 유지한 원심을 파기했다. 다툰 점은 고발 뒤의 통고처분의 효력이고, 고발·통고·납부의 순서와 사실은 이 법원이 인정했다.",
    "same_case_doctrine": [
     "tax_after_accusation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "판단한 것은 고발 뒤의 통고처분 이행으로 일사부재리(면소)가 되는지뿐이다(s12, s14)."
+   }
   }
  ]
 }

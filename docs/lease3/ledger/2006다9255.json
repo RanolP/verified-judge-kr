@@ -210,31 +210,45 @@
      "prop": "w.rival = .secured"
     },
     {
-     "name": "f2",
+     "name": "f3",
+     "src": "s21",
+     "quote": "피고들이 당초 전입신고시 그 호수를 특정한 전입신고서를 제출하였다가 스스로 그 호수를 삭제하였거나, 그 호수를 특정하지 아니한 전입신고서를 제출한 이상",
+     "prop": "w.unitEntry = some .struckOut ∨ w.unitEntry = some .notWritten",
+     "note": "원심 인정이고 s22에서 대법원이 원심판단을 정당하다고 했다."
+    },
+    {
+     "name": "f4",
      "src": "s22",
-     "quote": "그 전에 근저당권을 취득한 주식회사 문경상호신용금고",
-     "prop": "∃ r : Nat, w.rivalDate = some r",
-     "note": "근저당권을 취득한 날이 있다는 것만 옮겼다. 날짜는 판결문에 없어 못박지 않았다."
+     "quote": "각 주민등록표에 해당 임차부동산의 호수가 등재된 날이라고 보아야 하므로, 피고들은 그 전에 근저당권을 취득한 주식회사 문경상호신용금고",
+     "prop": "∃ r u : Nat, w.rivalDate = some r ∧ w.unitOnRecord = some u ∧ r < u",
+     "note": "날짜는 없고 호수가 오른 날보다 근저당권 취득이 앞선다는 선후만 옮겼다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s22",
-     "quote": "요건을 구비하게 된 시점은 피고들의 당초 전입신고시가 아니라 피고들의 각 주민등록표에 해당 임차부동산의 호수가 등재된 날이라고 보아야 하므로, 피고들은 그 전에 근저당권을 취득한 주식회사 문경상호신용금고",
-     "prop": "∀ r : Nat, w.rivalDate = some r → ∀ d : Nat, d < r → ¬ w.regPublic d",
-     "note": "근저당권 취득일이 주민등록표에 호수가 등재된 날보다 앞이고, 그 등재 전의 주민등록은 제3조 제1항의 요건(공시방법)이 못 된다는 판단을, 근저당권 취득일 전의 어느 날에도 공시 효력이 없다는 꼴로 옮겼다. 근저당권 취득일 자체는 판결문에 없어 조건문으로 두었다."
+     "quote": "피고들의 각 주민등록표에 해당 임차부동산의 호수가 등재된 날이라고 보아야 하므로",
+     "prop": "w.unitHouse = true",
+     "note": "건물의 종류를 적은 구절이 없다. 법원이 호수가 올라야 요건을 갖춘다고 한 데서 세대별로 구분된 공동주택임을 전제로 삼았다고 보아 받았다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "registration_notice"
+    "unit_number_needed",
+    "report_as_accepted"
    ],
    "status": "proved",
-   "model": "rival := .secured\nrivalDate := some 19970417\nregPublic := fun _ => False",
+   "model": "rival := .secured\nrivalDate := some 19970417\nunitHouse := true\nunitEntry := some .struckOut\nunitOnRecord := some 19990311",
    "note": "옛 값(unlawful)과 같다. 임대차계약 체결·주택 여부·보증금은 판결문에 구절이 없어 옮기지 않았다. 검토자가 증명으로 바꿨다: 판결문에 날짜는 없으나 '그 전에 근저당권을 취득한'이라는 구절이 근저당권 취득일이 있음을 말하므로 존재 명제(f2)로 옮겼고, 그 취득일 전의 주민등록에 공시 효력이 없다는 판단(a1)과 합쳐 PriDefeated의 공시 효력 없음 사유가 나온다(같은 날 선고된 2006다17850과 같은 꼴). 모델의 rivalDate는 판결문에 없는 임의의 값이다(가정이 모순되지 않음을 보이는 용도).",
-   "same_case_doctrine": [],
-   "goal": "PriDefeated w",
-   "proof": "obtain ⟨r, hr⟩ := hf.f2\nexact Or.inr (Or.inr (Or.inl ⟨r, hr, ha.a1 r hr⟩))"
+   "same_case_doctrine": [
+    "report_as_accepted"
+   ],
+   "goal": "PriBarred w",
+   "proof": "obtain ⟨r, u, hr, hu, hlt⟩ := hf.f4\nexact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨r, hr, Or.inl ⟨ha.a1, hf.f3.elim Or.inr Or.inl, u, hu, Nat.le_of_lt hlt⟩⟩))))",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

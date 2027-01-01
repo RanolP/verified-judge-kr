@@ -1564,12 +1564,21 @@
    ],
    "assessments": [],
    "status": "proved",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "price_mandatory",
+    "price_after_approval"
+   ],
    "model": "priorityBuyer := some true\npublicBuilt := some true\nbasis := some (.cited .act2008)\nover85 := some false",
-   "note": "법원의 판단은 조건부다(산정기준을 초과하면 그 범위에서 무효). 분양전환승인을 거쳤어도 같다는 점은 규칙에 따로 없으나 규칙은 승인을 예외로 두지 않는다. 원심 a57·a24가 빠졌던 공공건설임대주택, 적용 법, 전용면적을 채웠다. 약한 목표다: 이 계약의 가격이 산정기준의 규율을 받는다는 데까지만 증명한다. 초과했는지는 법원도 가정으로만 말했고 정당한 가격의 산정이 파기환송되어 `ExcessVoid`는 증명하지 않았다.",
-   "same_case_doctrine": [],
-   "goal": "PriceRegulated w",
-   "proof": "exact Or.inl ⟨hf.f2, hf.f4, hf.f1, Or.inl ⟨.act2008, by simp [Governs, basisLaw, hf.f3], by decide⟩⟩"
+   "note": "법원의 판단이 조건부다(산정기준을 초과하면 그 범위에서 무효). 다툰 점은 분양전환승인을 거친 민간 임대사업자에게도 이 법리가 미치는지이고, 규칙은 승인을 요건으로도 예외로도 두지 않는다(price_after_approval). 원심 a57·a24가 빠졌던 공공건설임대주택, 적용 법, 전용면적을 채웠다.",
+   "same_case_doctrine": [
+    "price_after_approval"
+   ],
+   "goal": "Exceeds w → ExcessVoid w",
+   "proof": "intro h\nexact Or.inl ⟨⟨hf.f2, hf.f4, hf.f1, Or.inl ⟨.act2008, by simp [Governs, basisLaw, hf.f3], by decide⟩⟩, h⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s64는 \"초과한다면 그 초과하는 범위에서 분양계약은 무효\"라고 가정으로만 말했고 초과했는지는 환송 뒤 다시 심리하게 했다. 이 목표가 그 문장과 같다."
+   }
   },
   {
    "id": "2017다211481-3",
@@ -1626,7 +1635,10 @@
    "goal": "LandCostIs w .paidPrice",
    "proof": "exact ⟨hf.f1, Or.inl ⟨hf.f2, rfl⟩⟩",
    "model": "publicBuilt := some true\nland := some .supplied\nlandPrepaid := some true",
-   "note": "원심 인정사실을 가져왔다. 택지가 어느 법률로 개발됐는지는 원심도 적지 않았고, 대법원은 공공택지의 공급가격 법리(s71·s72)를 그대로 적용했다. 선납 사실은 증명에 쓰이지 않는다(할인 여부와 관계없이 실제 납부 대금이다)."
+   "note": "원심 인정사실을 가져왔다. 택지가 어느 법률로 개발됐는지는 원심도 적지 않았고, 대법원은 공공택지의 공급가격 법리(s71·s72)를 그대로 적용했다. 선납 사실은 증명에 쓰이지 않는다(할인 여부와 관계없이 실제 납부 대금이다).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017다211481-4",
@@ -1657,10 +1669,14 @@
    "goal": "¬ w.reappraisalUnfit → UseReappraisal w",
    "proof": "intro h\nexact ⟨hf.f1, h⟩",
    "model": "reappraised := some true",
-   "note": "약한 목표이고 조건부 결론이다. 대법원은 특별한 사정이 있는지를 원심이 살피지 않았다고 파기했다.",
+   "note": "조건부 결론이다. 대법원은 특별한 사정이 있는지를 원심이 살피지 않았다고 파기했다. 이 법리는 이 판결뿐이다.",
    "conditional": {
     "src": "s79",
     "quote": "특별한 사정이 없는 한 재평가된 금액을 기초로 분양전환가격을 산정하여야 한다"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s79가 스스로 \"특별한 사정이 없는 한 재평가된 금액을 기초로 분양전환가격을 산정하여야 한다\"고 조건을 달았고 그 사정이 있는지는 환송 뒤에 맡겼다(s80)."
    }
   }
  ],

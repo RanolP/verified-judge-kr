@@ -115,7 +115,10 @@
    ],
    "same_case_doctrine": [
     "exempt_registration"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

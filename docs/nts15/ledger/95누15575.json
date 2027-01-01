@@ -97,13 +97,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "omission_not_intent"
+    "omission_not_intent",
+    "registration_not_statement"
    ],
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
    "model": "practiceGrounds := [.bizRegistration, .nonTaxation]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "s9는 신의성실의 원칙과 소급과세금지의 원칙에 관한 상고이유도 함께 배척했으나 목표는 비과세관행 부분만 말한다."
   }
  ]
 }

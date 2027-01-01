@@ -122,7 +122,7 @@
      "name": "f1",
      "prop": "w.activity = .foodSaleWithDining",
      "src": "s13",
-     "quote": "1층에서는 쇠고기와 부산물들을 판매하는 정육매장"
+     "quote": "1층에서는 쇠고기와 부산물들을 판매하는 정육매장을, 2층에서는 고객들이 구입하여 온 쇠고기를 조리하여 먹을 수 있는 접객시설을 갖춘 식당을 운영한 사실"
     },
     {
      "name": "f2",
@@ -137,26 +137,48 @@
      "quote": "쇠고기와 부산물들을 판매하는"
     },
     {
-     "name": "f4",
-     "prop": "w.listedFood = some true",
-     "src": "s13",
-     "quote": "쇠고기와 부산물들을 판매하는"
-    },
-    {
      "name": "f5",
      "prop": "w.cookedBySupplier = some false",
      "src": "s14",
      "quote": "원고가 2층 식당에서 고객들에게 쇠고기 자체를 조리하여 제공하지도 않았으므로"
+    },
+    {
+     "name": "f4",
+     "prop": "w.isBeef = true",
+     "src": "s13",
+     "quote": "원고의 1층 정육매장에서 이루어진 쇠고기 매출"
+    },
+    {
+     "name": "f6",
+     "prop": "w.soldAtSeparateShop = some true",
+     "src": "s13",
+     "quote": "1층 정육매장과 2층 식당은 출입문이 별도로 구분되어 있고, 각 층마다 별도의 계산대를 설치하여 계산이 이루어지고 있으며"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
-   "model": "activity := .foodSaleWithDining\nprocessing := some .butchering\nedible := some true\nlistedFood := some true\ncookedBySupplier := some false",
+   "doctrines_used": [
+    "separateFoodShop"
+   ],
+   "model": "activity := .foodSaleWithDining\nprocessing := some .butchering\nedible := some true\nisBeef := true\ncookedBySupplier := some false\nsoldAtSeparateShop := some true",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : FoodExempt w := by\n  simp [FoodExempt, PrimaryOnly, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]\nsimp [Exempt, MainExempt, h]",
-   "note": "쇠고기가 별표의 수육류라는 점은 s10(법령). 음식점업이 '조리된 음식'의 제공이라는 점은 s9(법령).",
-   "same_case_doctrine": []
+   "proof": "have h : FoodExempt w := by\n  simp [FoodExempt, FoodGoodsSupply, ListedFood, PrimaryOnly, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]\nsimp [Exempt, MainExempt, h]",
+   "note": "쇠고기가 별표 1의 수육류라는 점은 s10(법령), 음식점업이 '조리된 음식'의 제공이라는 점은 s9(법령). 전의 규칙은 '공급자가 조리하지 않았다'만으로 면세가 되어, 손님이 굽는 보통의 고깃집까지 면세가 됐다. 구분된 매장과 따로 한 계산(f6)을 요건에 더했다.",
+   "same_case_doctrine": [
+    "separateFoodShop"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제28조 제1항",
+      "quote": "탈곡ㆍ정미ㆍ정맥ㆍ제분ㆍ정육ㆍ건조ㆍ냉동ㆍ염장ㆍ포장 기타 원생산물의 본래의 성질이 변하지 아니하는 정도의 1차가공을 거쳐 식용에 공하는 것으로 한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "21480"
+     }
+    ]
+   }
   }
  ]
 }

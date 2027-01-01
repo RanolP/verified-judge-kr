@@ -709,7 +709,8 @@
      "name": "f3",
      "src": "s118",
      "quote": "2005. 6. 21. 기준 감정가가 523,980,000원이므로",
-     "prop": "∃ b, w.acts = [⟨.encumbered 523980000 b, .self, none, none, none⟩]"
+     "prop": "∃ m b, w.acts = [⟨.encumbered m b, .self, none, none, none⟩] ∧ m ≤ 523980000",
+     "note": "감정가의 기준일은 범행 뒤다. 법원은 그사이 급락한 사정이 없다며 감정가를 범행 때 가액의 상한으로만 썼으므로(\"많아도\") 시가를 감정가 이하로만 옮긴다."
     },
     {
      "name": "f4",
@@ -719,8 +720,8 @@
     },
     {
      "name": "f5",
-     "src": "s23",
-     "quote": "2004. 6. 16. 위 회사 법인등기부에 대표이사를",
+     "src": "s117",
+     "quote": "공소외 2 주식회사의 경영권을 취득한 시점인 2004. 6. 16.경",
      "prop": "w.endedOn = some 20040616"
     },
     {
@@ -745,11 +746,14 @@
    ],
    "goal": "Excluded w",
    "status": "proved",
-   "proof": "have h3 : w.acts = [⟨.encumbered 523980000 230000000, .self, none, none, none⟩] := by\n  obtain ⟨b, hb⟩ := hf.f3\n  obtain ⟨m, hm⟩ := hf.f8\n  rw [hb] at hm ⊢\n  simp at hm\n  rw [hm.2]\nrefine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩\n· simp only [h3]; decide\n· have hs : sumActs (countedActs w) = 293980000 := by simp only [countedActs, coveredFrom, hf.f1, hf.f2, h3]; decide\n  rw [hs]\n  simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]\n  exact ⟨by decide, by decide⟩",
-   "note": "다툰 점: 토지의 가액이 매매대금 8억 원인지(검사), 근저당권의 피담보채무액을 빼는지, 지급한 계약금 1억 원을 빼는지. 결론 액수는 사실로 적지 않고 감정가와 피담보채무액에서 계산했다. 채권최고액은 3억 2,200만 원이고 실제 피담보채무 2억 3,000만 원이 그보다 적어 피담보채무액을 부담으로 적었다(s113, s117). 감정가의 기준일은 범행 뒤인 2005. 6. 21.이지만 법원이 그사이 급락 사정이 없다며 범행 때 가액의 상한으로 받아들였고, 범죄사실(s24)도 공제 뒤 시가를 293,980,000원으로 적었다. 계약금 1억 원은 법원이 빼지 않았고 규칙도 빼지 않는다. 제1심 판결이라 원심이 없다. 피고인 2명에게 같은 결론이다. 죄수와 상관없이 전부 합해도 기준액에 못 미치는 갈래(AllUnder)로 증명해 죄수에 관한 전제는 두지 않았다.",
+   "proof": "obtain ⟨m, b, hacts, hm0⟩ := hf.f3\nobtain ⟨m', hm'⟩ := hf.f8\nhave hb : b = 230000000 := by rw [hacts] at hm'; simp at hm'; exact hm'.2\nsubst hb\nhave hs : sumActs (countedActs w) = max 0 (m - 230000000) := by\n  simp [countedActs, hacts, sumActs, Gain.value]\nhave hle : max 0 (m - 230000000) < (500000000 : Int) := by\n  rcases Int.le_total 0 (m - 230000000) with h | h\n  · rw [Int.max_eq_right h]; exact Int.lt_of_le_of_lt (Int.sub_le_sub_right hm0 _) (by decide)\n  · rw [Int.max_eq_left h]; decide\nrefine ⟨by simp [DomesticOk, hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨by simp [hf.f1], hf.f4, ?_, ?_⟩)))⟩\n· rw [hacts]; intro x hx\n  simp at hx; subst hx\n  exact Int.le_max_left _ _\n· rw [hs]\n  generalize max 0 (m - 230000000) = g at hle\n  have h1 : ¬ (500000000 : Int) ≤ g := Int.not_le.mpr hle\n  have h2 : ¬ (5000000000 : Int) ≤ g := fun h => h1 (Int.le_trans (by decide) h)\n  simp only [Applies, hf.f1, hf.f5, hf.f6, hf.f7]\n  simp [lightest, versionAt, versions, Version.bracket, weight, List.filter, List.find?, h1, h2]",
+   "note": "다툰 점: 토지의 가액이 매매대금 8억 원인지(검사), 근저당권의 피담보채무액을 빼는지, 지급한 계약금 1억 원을 빼는지. 결론 액수는 사실로 적지 않고 감정가와 피담보채무액에서 계산했다. 채권최고액은 3억 2,200만 원이고 실제 피담보채무 2억 3,000만 원이 그보다 적어 피담보채무액을 부담으로 적었다(s113, s117). 감정가의 기준일은 범행 뒤인 2005. 6. 21.이지만 법원이 그사이 급락 사정이 없다며 범행 때 가액의 상한으로 받아들였고, 범죄사실(s24)도 공제 뒤 시가를 293,980,000원으로 적었다. 계약금 1억 원은 법원이 빼지 않았고 규칙도 빼지 않는다. 제1심 판결이라 원심이 없다. 피고인 2명에게 같은 결론이다. 죄수와 상관없이 전부 합해도 기준액에 못 미치는 갈래(AllUnder)로 증명해 죄수에 관한 전제는 두지 않았다. (2027-01 강도 점검) 감정가(f3)를 범행 때의 시가로 곧바로 옮기던 것을 상한으로 고쳤다. 부담을 빼는 법리는 2005도7288 전원합의체가 그대로 말한다.",
    "model": "law := .property\nbase := some .fraud\nacts := [⟨.encumbered 523980000 230000000, .self, none, none, none⟩]\nexhaustive := true\nendedOn := some 20040616",
    "same_case_doctrine": [],
-   "consistent_proof": "exact ⟨rfl, rfl, ⟨_, rfl⟩, rfl, rfl, rfl, rfl, ⟨_, rfl⟩⟩"
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨523980000, 230000000, rfl, by decide⟩, rfl, rfl, rfl, rfl, ⟨523980000, rfl⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

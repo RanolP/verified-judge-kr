@@ -121,11 +121,19 @@
    ],
    "status": "proved",
    "model": "party := some .coOwner\nbackingShare := some (.frac 1 5)\nexclusive := some true\ndecidedForParty := some false",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "no_solo_exclusive"
+   ],
    "goal": "UnbackedExclusive w",
    "proof": "exact ⟨Or.inl hf.f2, hf.f4, ⟨_, hf.f3, by simp [Holding.Minority, Share.Minority]⟩, hf.f5⟩",
-   "doctrines_used": [],
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md). 약한 목표. 원고들이 무엇을 구했는지 판결문에 없어, 피고의 배타적 사용이 과반수의 뒷받침도 협의도 없다는 것만 말한다. 다른 공유자인 원고들의 청구를 배척한 원심을 파기했으므로(s11) 청구인 쪽에 유리한 결론(allowed)으로 적었다."
+   "doctrines_used": [
+    "no_solo_exclusive"
+   ],
+   "note": "원고들이 무엇을 구했는지 판결문에 없어, 피고의 배타적 사용이 과반수의 뒷받침도 협의도 없어 정당하지 않다는 것만 말한다. 다른 공유자인 원고들의 청구를 배척한 원심을 파기했으므로(s11) 청구인 쪽에 유리한 결론(allowed)으로 적었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론은 협의 없이 한 피고의 배타적 사용을 정당한 것으로 볼 수 없다는 것이고 목표도 1/5 지분권자의 협의 없는 배타적 사용이라는 것이다. 원심은 그 사용이 정당하다는 이유만으로 청구를 배척했고 파기 이유도 그것뿐이다(s11). 원고들이 무엇을 구했는지는 판결문에 없다."
+   }
   }
  ]
 }

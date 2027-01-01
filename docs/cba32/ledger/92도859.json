@@ -138,7 +138,8 @@
      "src": "s13",
      "quote": "적법한 쟁의행위를 하여오던 중",
      "prop": "w.priorLawful = some true",
-     "note": "처음의 쟁의행위에 관한 판단이다. 상고이유는 새 요구에 대하여 따로 신고해야 한다는 것이었다."
+     "note": "처음의 쟁의행위에 관한 판단이다. 상고이유는 새 요구에 대하여 따로 신고해야 한다는 것이었다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -150,7 +151,11 @@
     "added_issue"
    ],
    "goal": "AddedNoNewMediation w",
-   "proof": "obtain ⟨s, hs, h⟩ := hf.f2\nexact ⟨⟨s, hs, Or.inr ⟨Nat.lt_of_le_of_lt h (by decide), hf.f1⟩⟩, ha.a1, hf.f3, hf.f4⟩"
+   "proof": "obtain ⟨s, hs, h⟩ := hf.f2\nexact ⟨⟨s, hs, Or.inr ⟨Nat.lt_of_le_of_lt h (by decide), hf.f1⟩⟩, ha.a1, hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "검사의 상고이유에 대한 판단(s13·s14)은 부가된 쟁의사항에 대하여 따로 신고하고 냉각기간을 거칠 의무가 있는지뿐이고 찬반투표는 주장도 판단도 없다"
+   }
   }
  ]
 }

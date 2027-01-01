@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s9] 원문: "위 피고인에게 그 체불로 인한 죄책을 물을 수 없다고 보아야 할 것"
 
-이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due
+이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due, loss_by_law
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
@@ -35,19 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : w.authLost = some 19920928
   /-- [s9] 원문: "지급사유발생일인 퇴직일" -/
   f4 : w.endKind = some .retire
+  /-- [s9] 원문: "위 회사에 대하여 회사정리절차 개시결정이 내려지고" -/
+  f5 : w.authEvent = some .reorganization
+  /-- [s9] 원문: "위 정리절차 개시결정시까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한" -/
+  f6 : w.lostInPeriod = true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.blameSpecial = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "1992.9.28. 수원지방법원에서 위 회사에 대하여 회사정리절차 개시결정이 내려지고 위 회사의 관리인으로 피고인 D가 선임된 사실을 알 수 있으므로, 피고인 A로서는 위 정리절차 개시결정과 동시에 위 회사 사업의 경영과 재산에 대한 관리처분 등의 권한을 상실하게 되었다고 할 것이고, 따라서 위 피고인에 대한 공소사실 기재의 각 퇴직 근로자들에게 지급할 금원 중 위 정리절차 개시결정 후에 지급사유 발생일로부터 14일이 경과하게 되는 부분에 대하여는 위 피고인에게 그 체불로 인한 죄책을 물을 수 없다고 보아야 할 것인데, 원심판결과 원심이 인용한 제1심판결 이유에 의하면 원심은, 위 정리절차 개시결정 후에야 지급사유 발생일인 퇴직일로부터 14일이 경과하게 되는, 즉 위 정리절차 개시결정시까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한" -/
-  a1 : WithinPeriod w 19920928
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
+theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have _ := hf.f1
-  have _ := hf.f2
+  have _ := hf.f3
   have _ := hf.f4
-  refine exempt_of_lostAuthority w (Or.inr ?_)
-  simp only [hf.f3]
-  exact ha.a1
+  exact exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inr ⟨by simp [hf.f7], Or.inl hf.f6⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -57,10 +56,11 @@ def model : World :=
     role := some .corpRep
     authLost := some 19920928
     endKind := some .retire
-    endDate := some 19920920 }
+    authEvent := some .reorganization
+    lostInPeriod := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, WithinPeriod] <;> decide
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -74,10 +74,10 @@ namespace I2
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s10] 원문: "그 체불로 인한 죄책을 지지 않는다고 보아야 할 것"
 
-이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due
+이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due, left_before_retirement, trustee_head
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "근로기준법 제30조" -/
   f1 : w.charge = .lsa
@@ -85,22 +85,23 @@ structure Findings (w : World) : Prop where
   f2 : w.authLost = some 19930701
   /-- [s10] 원문: "지급사유발생일인 퇴직일" -/
   f3 : w.endKind = some .retire
+  /-- [s10] 원문: "피고인 D는 회사정리법에 따라 1992.9.28. 위 회사의 관리인으로 선임된 후" -/
+  f4 : w.role = some .trustee
+  /-- [s10] 원문: "1993.7.1. 사임하여" -/
+  f5 : w.authEvent = some .leftOffice
+  /-- [s10] 원문: "위 사임일 이후에 지급사유가 발생하거나 위 사임일까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한" -/
+  f6 : w.endAfterAuthLost = true ∨ w.lostInPeriod = true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.blameSpecial = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "1993.7.1. 사임하여 그 날부터는 관리인으로서의 업무를 수행하지 아니한 사실을 알 수 있으므로, 위 피고인으로서는 이 사건 공소사실 기재의 각 퇴직 근로자들에게 지급할 금원 중 위 사임일 이후에 지급사유가 발생하거나 지급사유 발생일로부터 14일이 경과하게 되는 부분에 대하여는 그 체불로 인한 죄책을 지지 않는다고 보아야 할 것인데, 원심판결과 원심이 인용한 제1심판결 이유에 의하면 원심은 위 사임일 이후에 지급사유가 발생하거나 위 사임일까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한" -/
-  a1 : w.endAfterAuthLost = true ∨ WithinPeriod w 19930701
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
+theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have _ := hf.f1
+  have _ := hf.f2
   have _ := hf.f3
-  refine exempt_of_lostAuthority w ?_
-  cases ha.a1 with
+  refine exempt_of_lostAuthority w ⟨Or.inr ⟨hf.f4, hf.f5⟩, ?_⟩
+  cases hf.f6 with
   | inl h => exact Or.inl h
-  | inr h =>
-    refine Or.inr ?_
-    simp only [hf.f2]
-    exact h
+  | inr h => exact Or.inr ⟨by simp [hf.f7], Or.inl h⟩
 
 #assert_no_extra_axioms holding
 
@@ -109,10 +110,12 @@ def model : World :=
   { World.base with
     authLost := some 19930701
     endKind := some .retire
-    endAfterAuthLost := true }
+    endAfterAuthLost := true
+    role := some .trustee
+    authEvent := some .leftOffice }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

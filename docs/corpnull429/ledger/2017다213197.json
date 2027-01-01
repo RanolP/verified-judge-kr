@@ -240,7 +240,10 @@
    "proof": "exact ⟨_, 10, _, Or.inl ⟨hf.f1, rfl, _, hf.f2, by decide⟩, hf.f3, by decide⟩",
    "same_case_doctrine": [
     "same_prescription"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

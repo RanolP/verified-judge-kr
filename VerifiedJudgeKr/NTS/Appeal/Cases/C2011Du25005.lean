@@ -25,7 +25,7 @@ namespace I1
 **미증명** (vocab_gap): 제소기간의 기산일(SuitStartL.decision)에는 다투는 처분(제2차 증액경정처분)에 대한 심사청구가 있었다는 사실((w.claim .review).made)과 그 결정의 통지일이 필요하다. 판결문이 인정한 사실은 제1차 증액경정처분에 대한 심사청구(s20)뿐이고, 그것이 제2차 증액경정처분의 취소를 구하는 의사를 묵시적으로 포함한다는 것은 법원의 해석(s26)이라 값 필드 made로 옮길 어휘가 없다. 심사결정의 통지를 받은 날짜도 판결문에 없다(s28은 '통지를 받은 날부터 90일 이내'라고만 한다). 전심 요건(증액경정처분의 정당한 사유), 필요적 전치, 제소일이 당초의 소 제기일이라는 점은 부분 증명했다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원고의 종합소득세 26,480,805원을 증액경정함으로써" -/
   f1 : w.tax = .national
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f5 : w.suitFiled = some 20080318
   /-- [s28] 원문: "2009. 11. 16. 제2차 증액경정처분에 의하여 증액된 한편 2008. 1. 11. 감액경정처분에 의하여 감액된 최종 2002년 귀속 종합소득세 32,022,179원의 취소를 구하는 것으로 청구취지를 변경한 것" -/
   f6 : w.suitAmended = some 20091116
+  /-- [s25] 원문: "제1차 증액경정처분에 대한 심사청구절차의 진행 중에 제2차 증액경정처분이 이루어졌고" -/
+  f7 : w.priorPair = some .raised
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -47,7 +49,7 @@ structure Assessments (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w ∧ Mandatory w ∧ SuitDateL w 20080318 := by
-  exact ⟨exhaustOk_of_excused w (.superseding hf.f3 hf.f4 ha.a1), Or.inl hf.f1, .corrected _ hf.f3 ha.a1 hf.f5⟩
+  exact ⟨exhaustOk_of_excused w (.superseding hf.f3 hf.f4 (Or.inl ha.a1) (by simp [IndependentPair, hf.f7]) (by simp [hf.f7])), Or.inl hf.f1, .corrected _ hf.f3 ha.a1 hf.f5⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -59,10 +61,11 @@ def model : World :=
     priorMerits := true
     suitFiled := some 20080318
     suitAmended := some 20091116
-    commonGround := True }
+    commonGround := True
+    priorPair := some .raised }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

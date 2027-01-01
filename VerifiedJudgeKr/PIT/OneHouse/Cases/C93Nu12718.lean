@@ -42,9 +42,10 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1990.2.26. 그 부분 대지와 위 (주소 9 생략) 대지상에 주택을 신축하여" -/
   f7 : w.acquired = some 19900226
 
-theorem holding (w : World) (hf : Findings w) : PeriodOk w := by
+theorem holding (w : World) (hf : Findings w) : Alone w → OneHouse w := by
+  intro h1
   obtain ⟨p, hp, hpr⟩ := hf.f6
-  refine ⟨19900312, Or.inl ⟨hf.f2, Or.inl (by simp [hf.f3])⟩, ?_⟩
+  refine ⟨by simp [SubjectOk, hf.f3], single_of_alone w h1, 19900312, Or.inl ⟨hf.f2, Or.inl (by simp [hf.f3])⟩, ?_⟩
   simp only [PeriodBy]
   refine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f1, hf.f2], by simp [Off, hf.f1, hf.f2], Or.inl ⟨?_, ?_⟩⟩))
   · exact Or.inr ⟨hf.f4, p, hpr, Or.inl hp⟩

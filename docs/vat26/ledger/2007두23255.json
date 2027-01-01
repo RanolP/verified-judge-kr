@@ -131,11 +131,15 @@
    ],
    "model": "facilityLawApproval := some false",
    "status": "proved",
-   "goal": "¬ EducationExempt w",
-   "proof": "simp [EducationExempt, hf.f1]",
+   "goal": "w.lifelongEducationBody ≠ some true → ¬ EducationExempt w",
+   "proof": "intro hl\nsimp [EducationExempt, hf.f1, hl]",
    "same_case_doctrine": [
     "facilityApproval"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "교육시설관련법 밖의 평생교육기관이라는 사정(2016두57472가 뒤에 밝힌 예외)은 주장도 판단도 없고(s9, s10), 결론은 면세대상 교육용역이 아니라는 것이다"
+   }
   },
   {
    "id": "2007두23255-2",

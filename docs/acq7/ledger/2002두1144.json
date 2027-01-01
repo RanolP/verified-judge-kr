@@ -100,10 +100,24 @@
    ],
    "assessments": [],
    "goal": "¬ Liable w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "group_ratio"
+   ],
    "proof": "intro h; unfold Liable at h; rw [hf.f1] at h; obtain ⟨-, -, -, -, hi, -⟩ := h\nunfold Increased Majority at hi; rw [hf.f2, hf.f3] at hi\nrcases hi.2 with hi | hi\n· split at hi <;> omega\n· omega",
    "model": "subject := .shares\nratioBefore := 10000\nratioAfter := 10000",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제78조 제2항",
+      "quote": "과점주주가 된 당시의 주식 또는 지분의 비율보다 증가된 경우에는 그 증가된 분을 취득으로 보아",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "15489"
+     }
+    ]
+   }
   }
  ]
 }

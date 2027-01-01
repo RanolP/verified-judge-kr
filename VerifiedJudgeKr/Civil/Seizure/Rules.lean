@@ -6,7 +6,9 @@ import VerifiedJudgeKr.Basic
 조문 원문은 싣지 않는다. 버전과 시행일은 `docs/seiz246/versions.md`, 법리의 출처는 `docs/seiz246/rules.json`에 있다.
 구 민사소송법(2002. 7. 1. 전)의 대응 조문은 제557조(집행의 대상)·제561조(압류)·제563조(추심·전부명령)·
 제564조(전부명령의 효과)·제568조의2(압류의 경합)·제579조(압류금지채권)·제579조의2(압류금지 범위의 변경)이다.
-구 조문의 문언은 판결문의 인용으로만 확인했다.
+구 조문의 문언은 legalize-kr의 `kr/민사소송법/법률.md`(제547호·제1499호·제4201호·제5454호·제5592호)에서 확인했다.
+제563조 제5항(경합한 전부명령의 무효)과 제568조의2(압류의 경합)는 제4201호(1990. 9. 1. 시행)로 생겼다. 그 전의 경합은
+조문이 아니라 판례(78다1292 등)에 기댄다.
 
 ## 다루는 범위
 
@@ -118,7 +120,8 @@ inductive Lapse
 structure Rival where
   kind : RivalKind
   /-- 피압류채권의 전부를 압류했는지. 판결문이 액수를 한정하지 않고 "그 채권을 압류"라고 하면 `some true`,
-  일부만 압류했으면 `some false`, 알 수 없으면 `none`. -/
+  일부만 압류했으면 `some false`, 알 수 없으면 `none`.
+  [법리 unlimited_whole] 피압류채권의 액수에 제한을 두지 않은 압류의 효력은 채권 전액에 미친다(91다12233). -/
   whole : Option Bool := none
   /-- 압류액. 판결문에 없으면 `none`. -/
   amount : Option Won := none
@@ -208,6 +211,8 @@ structure World where
   rectified : Option Rectified
   /-- 경정결정이 제3채무자에게 송달된 날. -/
   rectServedOn : Option Date
+  /-- 사망자를 제3채무자로 적어 보낸 명령 정본을 그 상속인이 실제로 받은 날. -/
+  heirReceivedOn : Option Date := none
   -- 피압류채권
   /-- 압류된 채권의 종류. -/
   kind : Option Kind
@@ -219,7 +224,8 @@ structure World where
   hasFaceValue : Option Bool
   /-- [평가] 장래 채권이 가까운 장래에 발생할 것이 상당한 정도로 기대된다. -/
   expected : Prop
-  /-- 전부명령 송달 당시의 (계약상) 채권액 가운데 압류할 수 있는 부분. 나중에 확정된 액수가 아니다. -/
+  /-- 전부명령 송달 당시의 (계약상) 채권액 가운데 압류할 수 있는 부분. 나중에 확정된 액수가 아니다
+  ([법리 overlap_at_service] 95다4681, 98다15439). 동시에 송달된 채권양도액은 빼지 않는다([법리 co_service] 2001다68839). -/
   claimAmount : Option Won
   /-- 이 채권자의 압류액. -/
   seized : Option Won
@@ -238,6 +244,10 @@ structure World where
   banInForce : Option Bool
   /-- 보조금의 근거 법령이 정한 용도 밖의 사용을 금지한다. -/
   useRestricted : Option Bool
+  /-- 국가나 지방자치단체가 특정한 사업의 육성이나 재정상의 원조 같은 공공목적으로 지급하는 돈이다. -/
+  publicAid : Option Bool := none
+  /-- 근거 법령이 용도 밖의 사용이나 부정한 수급에 형사처벌·환수 같은 제재를 둔다. -/
+  misuseSanction : Option Bool := none
   /-- 채무자의 예금 등 개인별 잔액의 합계. 생계비계좌의 예금은 뺀다. -/
   balance : Option Won
   /-- 제195조 제3호로 압류하지 못한 금전과 생계비계좌 예금의 합계(시행령 제7조 단서의 공제). -/
@@ -258,6 +268,8 @@ structure World where
   -- 그 밖의 실체 사유
   /-- 집행채무자로 적힌 상속인이 적법하게 상속을 포기했다. -/
   renounced : Option Bool
+  /-- 상속포기 신고가 수리된 날. -/
+  renouncedOn : Option Date := none
   /-- 집행권원 자체가 무효다(집행증서가 무권대리인의 촉탁으로 작성된 경우 등). -/
   titleVoid : Option Bool
   /-- 집행채권이 개인회생채권자목록에 적힌 개인회생채권이다. -/
@@ -297,8 +309,9 @@ structure World where
   indivisible : Prop := False
   /-- 다른 채권자가 해약환급금 채권에 대한 추심명령을 받았다. -/
   surrenderCollected : Option Bool := none
-  /-- [평가] 그 추심채권자가 제3채무자에게 보낸 서면에 보험계약을 해지한다는 의사가 담겨 있다. -/
-  terminationNotice : Prop := False
+  /-- 그 추심채권자가 제3채무자에게 추심금의 지급을 구하는 서면(소장, 송금요청서 등)을 보내 도달했다. 그 서면에 해지의 의사가
+  담겨 있는지는 `InsuranceClaimGone`의 법리가 정한다. -/
+  collectDemandSent : Option Bool := none
   /-- 보험금 채권의 압류·전부 말고 다른 사정으로 채무자의 해지권 행사가 금지·제한되어 있다. 적히지 않았으면 `none`. -/
   terminationBarred : Option Bool := none
   /-- 도급인(제3채무자)이 공사대금 중 임금 상당액을 수급인의 근로자에게 직접 지급하기로 수급인과 약정한 날. -/
@@ -324,6 +337,12 @@ structure World where
   distributionOpened : Option Bool := none
   /-- [평가] 저당권자가 신청일까지의 부대채권만 배당받겠다는 의사를 명확히 표시했다는 등의 특별한 사정이 있다. -/
   accessoryWaived : Prop := False
+  /-- 문제 된 행위(기소된 행위)가 이 채권의 수령 방법을 바꾸는 등 이 채권을 대상으로 한 것이다. -/
+  actOnClaim : Option Bool := none
+  /-- 집행채권이 약속어음금 채권이다. -/
+  noteClaim : Option Bool := none
+  /-- 그 약속어음이 원인채무의 담보로(또는 지급을 위하여) 채권자에게 발행·교부된 것이다. -/
+  noteForDebt : Option Bool := none
 
 /-! ## 시기
 
@@ -353,14 +372,17 @@ def NewProcedure (w : World) : Prop := FiledFrom w 19900901 ∨ w.execAct = some
 /-! ## 압류와 전부명령의 성립: 제227조 제2항·제3항, 제229조 제3항·제4항·제7항 -/
 
 /-- 효력이 문제되는 송달일.
-[법리] 경정결정이 확정되면 원칙으로 당초 명령이 제3채무자에게 송달된 때로 거슬러 올라가 효력이 생긴다.
-사망자인 제3채무자를 상속인으로 고친 경우도 그렇다(95다15667: 이때 `servedOn`은 상속인이 원본을 실제로 받은 날).
+[법리 rectified_retro] 경정결정이 확정되면 원칙으로 당초 명령이 제3채무자에게 송달된 때로 거슬러 올라가 효력이
+생긴다(99다42346, 2016다38658). 제3채무자가 볼 때 당초 결정의 동일성을 실질적으로 바꾼 경우는 예외다.
+[법리 dead_third_party] 이미 사망한 제3채무자의 표시를 상속인으로 고치는 것은 명백한 표시 잘못의 시정이어서 허용되고
+그 예외에 들지 않는다(95다15667, 2025마7365).
+[법리 heir_receipt] 사망자에게 한 송달은 무효이나 상속인이 정본을 실제로 받으면 그때 상속인에게 송달된 것이 된다(95다15667).
 [법리] 추심명령을 전부명령으로 고친 것처럼 내용을 실질적으로 바꾼 경정은 거슬러 올라가지 않고 경정결정이
 송달된 때 효력이 생긴다(2000다72589). -/
 def serviceDate (w : World) : Option Date :=
   match w.rectified with
   | some .collectToTransfer => w.rectServedOn
-  | some .deadToHeir => w.servedOn
+  | some .deadToHeir => w.heirReceivedOn
   | none => w.servedOn
 
 /-- 제3채무자에게 송달되었다. -/
@@ -372,7 +394,7 @@ def Settled (w : World) : Prop :=
   w.final = some true ∨ (OldProcedure w ∧ ServedThird w ∧ w.debtorServed = some true)
 
 /-- 피압류채권이 전부될 수 있는 상태다.
-[법리] 존부나 액수가 불확실해도 기초 계약이 있으면 된다(84마13). 그 밖의 장래 채권은 기초인 법률관계가 있어
+[법리 conditional_claim] 존부나 액수가 불확실해도 기초 계약이 있으면 된다(84마13, 99다70716). 그 밖의 장래 채권은 기초인 법률관계가 있어
 특정할 수 있고 권면액이 있으며 가까운 장래에 발생할 것이 상당한 정도로 기대되어야 한다(2002다7527). -/
 def ClaimFit (w : World) : Prop :=
   w.claim = some .present ∨ w.claim = some .conditional ∨
@@ -388,7 +410,9 @@ def Perfected (w : World) : Prop := w.order = some .transfer ∧ ServedThird w �
 def precedes (a b : Date) : Option Bool :=
   if a < b then some true else if b < a then some false else none
 
-/-- 전부명령 송달 때까지 그 집행이 효력을 냈는지. 동시에 송달된 것도 든다(2001다68839). -/
+/-- 전부명령 송달 때까지 그 집행이 효력을 냈는지. 동시에 송달된 것도 든다([법리 co_service] 2001다68839).
+송달된 뒤의 집행은 전부명령의 효력에 영향을 주지 못한다(제229조 제5항, 구 민사소송법 제563조 제5항.
+[법리 later_seizure] 그 조항이 없던 때도 같고 체납처분 압류도 같다: 95다4681, 96다5179). -/
 def Rival.arrived (w : World) (r : Rival) : Option Bool :=
   match r.timing with
   | some .before => some true
@@ -401,7 +425,7 @@ def Rival.arrived (w : World) (r : Rival) : Option Bool :=
 
 /-- 전부명령 송달 전에 효력을 잃었는지.
 [법리] 신청을 취하해도 취하 통지가 제3채무자에게 송달되어야 효력이 없어진다(2000다19373).
-[법리] 앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다(2004다29354).
+[법리 prior_transfer] 앞선 전부명령이 확정되면 그 부분은 이미 옮겨 갔으므로 뒤의 전부명령과 경합하지 않는다(2004다29354).
 추심권의 포기는 법원에 서면으로 신고하고 그 등본이 제3채무자와 채무자에게 송달되어야 한다(구 민사소송법 제573조 제2항,
 민사집행법 제240조 제2항). 추심의 소에서 청구액을 줄인 것은 소의 일부취하일 뿐 포기가 아니어서(83다카450) 압류는 이어진다. -/
 def Rival.lapsed (w : World) (r : Rival) : Option Bool :=
@@ -435,10 +459,12 @@ def Rival.PartTax (r : Rival) : Prop := r.kind = .tax ∧ r.whole ≠ some true
 instance (r : Rival) : Decidable r.PartTax := inferInstanceAs (Decidable (_ ∧ _))
 
 /-- 압류가 경합되어 전부명령 전체가 효력이 없다.
+* [법리 overlap_void] 압류나 가압류가 경합한 뒤에 그 가운데 한 사람이 받은 전부명령은 무효다. 1990. 9. 1.부터는
+  제229조 제5항(구 민사소송법 제563조 제5항)이 직접 정하고, 그 전에는 판례다(78다1292, 87다카546).
 * 송달 때까지 살아 있는 다른 집행이 있고,
 * 그것이 채권 전부에 대한 것이거나 배당요구이거나, 이 채권자가 채권 전부를 압류했거나(제235조 제2항),
-  압류액의 합이 송달 당시의 채권액을 넘는다(제235조 제1항).
-* [법리] 합이 채권액을 넘지 않으면 경합이 아니다(2001다68839). 장래의 불확정채권도 송달 당시의 계약상
+  압류액의 합이 송달 당시의 채권액을 넘는다(제235조 제1항, 구 민사소송법 제568조의2 제1항).
+* [법리 overlap_sum] 합이 채권액을 넘지 않으면 경합이 아니다(제235조 제1항, 2001다68839). 장래의 불확정채권도 송달 당시의 계약상
   채권액으로 견준다(95다4681, 98다15439).
 * [법리] 체납처분 압류도 제229조 제5항의 다른 채권자의 압류다(2013다203833). 다만 채권의 일부에 대한 체납처분
   압류는 전부로 확장되지 않으므로(91다12233) 전체를 무효로 만들지 않는다(`PartOverlap`).
@@ -451,7 +477,8 @@ def OverlapVoid (w : World) : Prop :=
      ∃ c s, w.claimAmount = some c ∧ w.seized = some s ∧ c < s + liveSum w w.rivals))
 
 /-- 전부명령이 앞선 체납처분 압류액 `n`만큼만 효력이 없고 나머지에서는 효력이 있다.
-[법리] 91다12233. 이 채권자가 채권 전액을 압류했고 다른 집행이 모두 채권의 일부에 대한 체납처분 압류이며
+[법리 tax_partial] 채권의 일부를 특정한 체납처분 압류는 전부로 확장되지 않는다(91다12233). [법리 tax_seizure] 체납처분
+압류도 다른 채권자의 압류다(2013다203833). 이 채권자가 채권 전액을 압류했고 다른 집행이 모두 채권의 일부에 대한 체납처분 압류이며
 액수를 모두 알 때만 선다. 이 채권자가 일부만 압류한 경우는 판결이 말하지 않아 옮기지 않았다. -/
 def PartOverlapBy (w : World) (n : Won) : Prop :=
   w.order = some .transfer ∧ w.priority ≠ some true ∧ w.rivals ≠ [] ∧ w.seizedWhole = some true ∧
@@ -464,9 +491,10 @@ def PartOverlap (w : World) : Prop := ∃ n, PartOverlapBy w n
 
 /-- 판결이 든 다른 집행으로는 전부명령이 무효가 되지 않는다. 필요한 사실이 모두 알려져야 선다.
 판결이 든 집행이 없으면 서지 않는다.
-* [법리] 담보권 실행의 방법으로 받은 전부명령이고 다른 집행이 모두 일반채권자의 압류·가압류이거나(2008다65396),
+* [법리 priority] 담보권 실행의 방법으로 받은 전부명령이고 다른 집행이 모두 일반채권자의 압류·가압류이거나
+  (2008다65396, 2008다34668),
 * 다른 집행이 모두 송달 뒤에 왔거나 송달 전에 효력을 잃었거나,
-* 압류액을 모두 알고 그 합이 송달 당시의 채권액을 넘지 않는다. 앞선 전부명령으로 일부가 옮겨 갔으면 남은 채권액과
+* [법리 overlap_sum] 압류액을 모두 알고 그 합이 송달 당시의 채권액을 넘지 않는다(제235조 제1항). 앞선 전부명령으로 일부가 옮겨 갔으면 남은 채권액과
   견주어야 하므로 이 갈래를 쓰지 않는다. -/
 def NoOverlap (w : World) : Prop :=
   w.rivals ≠ [] ∧
@@ -541,27 +569,31 @@ inductive ExemptScope (w : World) : Scope → Prop
   예외와 제6조 제1항의 나머지 호는 옮기지 않았다. -/
   | insurance {m p : Won} : w.kind = some .insurance → w.creditorSurrender = some true →
       w.maturity = some m → w.premiums = some p → m ≤ p → FiledFrom w 20110706 → ExemptScope w .whole
-  /-- 다른 법률이 압류를 금지한 채권. -/
+  /-- 다른 법률이 압류를 금지한 채권(건설업법 제55조·건설산업기본법 제88조의 노임 상당 공사대금 등). -/
   | special {k : Kind} : w.kind = some k →
       k ∈ [Kind.schoolFeeAccount, .autoDirectClaim, .builderWages, .publicPension, .retirementPension] →
       w.banInForce = some true → ExemptScope w .whole
-  /-- [법리] 용도 밖의 사용이 금지된 보조금은 성질상 양도할 수 없어 압류하지 못한다(96마1302, 2006다33586). -/
-  | subsidy : w.kind = some .subsidy → w.useRestricted = some true → ExemptScope w .whole
+  /-- [법리 subsidy_nature] 특정한 사업의 육성이나 재정상의 원조를 위해 지급되고, 용도 밖의 사용이 금지되며, 위반에 제재가 있는
+  보조금은 국가·지방자치단체와 보조사업자 사이에서만 수수·결제되어야 하므로 성질상 양도할 수 없어 압류하지 못한다
+  (96마1302, 2006다33586, 2008마1440). 판례는 근거 법령의 취지까지 함께 보므로, 세 사정이 모두 있는 경우만 옮겼다. -/
+  | subsidy : w.kind = some .subsidy → w.publicAid = some true → w.useRestricted = some true →
+      w.misuseSanction = some true → ExemptScope w .whole
   | ordinary : w.kind = some .ordinary → w.basicProperty ≠ some true → ExemptScope w .nothing
   /-- 산업재해보상보험법 제88조 제2항(2008. 7. 1. 시행): 보험급여를 받을 권리는 압류할 수 없다. -/
   | workersComp : w.kind = some .workersComp → ExemptScope w .whole
-  /-- [법리] 근로자퇴직급여 보장법 제7조는 퇴직연금제도의 급여를 받을 권리의 양도를 금지하고, 제246조 제1항 제4호의
-  특별법이어서 전액의 압류가 금지된다(2013다71180 s6~s10. 양도가 금지되면 강제집행의 대상이 아니라는 점은 96마1302도 같다). 2022. 4. 14.부터는 조문이 압류 금지도
-  직접 적는다. -/
+  /-- 근로자퇴직급여 보장법 제7조는 퇴직연금제도의 급여를 받을 권리의 양도를 금지한다(2022. 4. 14.부터는 압류 금지도 적는다).
+  [법리 assign_banned] 양도가 금지된 채권은 강제집행의 대상이 될 수 없다(96마1302, 2006다33586, 2013다71180 s6).
+  [법리 pension_whole] 퇴직급여법의 퇴직연금채권은 2분의 1만 금지하는 제246조 제1항 제4호와 달리 전액의 압류가 금지된다
+  (2013다71180 s10, 2022다285097). -/
   | retirementAssignBan : w.kind = some .retirementPension → ExemptScope w .whole
   /-- 시행령 제6조 제1항 제3호 나목: 보장성보험의 해약환급금 가운데 가목(채권자의 대위 해지, 추심·전부채권자의 해지) 외의
   사유로 생긴 것은 150만 원까지 압류하지 못한다(대통령령 제23004호, 2011. 7. 6.~2026. 1. 31.). 여기서는 환급금이 150만 원을
-  넘는 경우만 옮겼다. [법리] 파산관재인의 해지는 가목이 아니라 나목이다(2023다240466 s16·s17). 파산에서는 파산선고일로
+  넘는 경우만 옮겼다. [법리 trustee_surrender] 파산관재인의 해지는 가목이 아니라 나목이다(2023다240466 s16·s17). 파산에서는 파산선고일로
   시기를 본다. 보험계약이 둘 이상이면 합산한다는 제2항은 옮기지 않았다. -/
   | surrenderOther {d : Date} {c : SurrenderBy} {r : Won} : w.kind = some .insurance → w.protective = some true →
       w.surrenderBy = some c → (AsOf w d ∨ w.estateOn = some d) →
       20110706 ≤ d → d < 20260201 → w.refund = some r → 1500000 < r → ExemptScope w (.upTo 1500000)
-  /-- [법리] 사립학교법 제29조와 시행령·재무회계규칙의 교비회계 규정은 학교법인의 내부관계를 규율하는 단속규정이어서,
+  /-- [법리 school_account] 사립학교법 제29조와 시행령·재무회계규칙의 교비회계 규정은 학교법인의 내부관계를 규율하는 단속규정이어서,
   수업료 등 교비회계 수입을 예치한 예금이라도 압류할 수 있다(96마1302, 86다카2389, 91마229). 기본재산에 편입되었다고 볼
   자료가 없을 때만 쓴다. 수업료 등 납부금 수입 예금의 압류를 금지한 사립학교법 제28조 제3항이 생긴 1999. 1. 21. 전에
   신청된 경우다. -/
@@ -580,17 +612,20 @@ def NotExempt (w : World) : Prop := ExemptScope w .nothing
 /-! ## 전부명령의 효력 -/
 
 /-- 전부명령이 실체상 효력이 없다.
-* 압류의 경합(제229조 제5항), 확정되지 않음(제229조 제7항), 피압류채권의 부존재(제231조 단서).
-* [법리] 압류금지채권에 대한 압류·전부명령은 실체상 효력이 없다(86다카1588).
-* [법리] 적법하게 상속을 포기한 사람을 집행채무자로 한 전부명령은 실체상 효력이 없다(2002다41602).
+* 압류의 경합(제229조 제5항), 확정되지 않음(제229조 제7항), 피압류채권의 부존재(제231조 단서, 구 민사소송법 제564조
+  단서. [법리 absent_at_service] 송달 때 없으면 무효이고 그 뒤에 채권이 채무자에게 돌아와도 되살아나지 않는다: 80누484, 2005다1407).
+* [법리 exempt_void] 압류금지채권에 대한 압류·전부명령은 실체상 효력이 없다(86다카1588, 2008다11702).
+* [법리 renounced_heir] 적법하게 상속을 포기한 사람을 집행채무자로 한 전부명령은 실체상 효력이 없다(2002다41602). 포기 신고가
+  명령보다 먼저 수리된 경우만 말한다. 수리 전에 상속인을 채무자로 한 집행의 효력은 포기로 없어지지 않는다(2021다224446).
 * [법리] 무권대리인의 촉탁으로 작성된 집행증서처럼 집행권원이 무효면 전부명령이 확정되어도 같다(2016다22837). -/
 def Ineffective (w : World) : Prop :=
   OverlapVoid w ∨ Exempt w ∨ w.claim = some .absent ∨
-  (w.order = some .transfer ∧ NewProcedure w ∧ w.final = some false) ∨ w.renounced = some true ∨
+  (w.order = some .transfer ∧ NewProcedure w ∧ w.final = some false) ∨
+  (w.renounced = some true ∧ ∃ a b, w.renouncedOn = some a ∧ w.ordered = some b ∧ a < b) ∨
   w.titleVoid = some true
 
 /-- 무효 사유가 서지 않는다. 사유마다 따로 세운다.
-[법리] 집행채권의 소멸(95다45460), 양도금지 특약(2001다71699), 집행채권자와 제3채무자가 같다는 것(93마1822)은
+[법리 exec_claim_irrelevant] 집행채권의 소멸(95다45460, 2004다6542), 양도금지 특약(2001다71699), 집행채권자와 제3채무자가 같다는 것(93마1822)은
 전부명령의 효력을 막지 않는다. 집행권원 자체의 무효는 여기에 들지 않는다. 반사회적 법률행위의 수단으로 쓰인
 경우 등 "특별한 사정"의 예외(2004다70024)는 옮기지 않았다. -/
 def Rebutted (w : World) : Objection → Prop
@@ -605,36 +640,52 @@ def Rebutted (w : World) : Objection → Prop
 def Stands (w : World) : Prop :=
   Perfected w ∧ w.objections ≠ [] ∧ ∀ o, o ∈ w.objections → Rebutted w o
 
-/-- 채무 변제의 효과가 `d`에 생긴다(제231조 본문: 확정되면 제3채무자에게 송달된 때로 거슬러 올라간다).
+/-- 채무 변제의 효과가 `d`에 생긴다(제231조 본문, 구 민사소송법 제564조 본문: 확정되면 제3채무자에게 송달된 때로 거슬러 올라간다).
 본문 요건과 시점만 말한다. 다른 무효 사유가 없다고 말하지는 않는다. -/
 def DischargedOn (w : World) (d : Date) : Prop := Perfected w ∧ serviceDate w = some d
 
 /-- 변제의 효과가 확정된 때나 채권액이 정해진 때가 아니라 송달된 때 생긴다. -/
 def FromService (w : World) : Prop := ∃ d, DischargedOn w d
 
-/-- 존재하지 않는 부분에서는 집행채권이 소멸하지 않는다(제231조 단서).
-[법리] 장래의 불확정채권이 나중에 전부 또는 일부 없는 것으로 확정되어도 같다(99다15177). -/
+/-- 약속어음금 채권을 집행채권으로 한 전부명령의 변제 효과가 `d`에 생기고, 같은 날 같은 액수만큼 원인채무도 소멸한다.
+변제의 효과는 제231조 본문이다. [법리 note_cause] 원인채무의 지급을 위하여(또는 담보로) 교부된 어음의 어음금 채무가 지급으로
+소멸하면 원인채무도 함께 소멸한다(2018다224781, 2006다88234 s11). -/
+def CauseDebtPaidOn (w : World) (d : Date) : Prop :=
+  DischargedOn w d ∧ w.noteClaim = some true ∧ w.noteForDebt = some true
+
+/-- 구법의 전부명령이 제3채무자에게 송달되어 효력이 생긴 뒤에 같은 채권에 한 압류는 모두 효력이 없다.
+송달로 효력이 생기는 것은 구 민사소송법(제547호) 제563조 제4항이 준용한 제561조 제3항이다. 채무자에 대한 송달까지 마쳤는지는
+보지 않는다(제564조의 변제 효과까지 말하지는 않는다).
+* [법리 later_seizure] 송달된 뒤의 압류는 체납처분 압류라도 전부명령의 효력에 영향이 없다(95다4681, 96다5179).
+* [법리 transferred_void] 이미 다른 사람에게 옮겨 간 채권에 대한 압류는 효력이 없다(84마13, 2010다57213). -/
+def LaterSeizuresVoid (w : World) : Prop :=
+  w.order = some .transfer ∧ OldProcedure w ∧ ServedThird w ∧ ClaimFit w ∧ w.rivals ≠ [] ∧
+  ∀ r, r ∈ w.rivals → r.arrived w = some false
+
+/-- 존재하지 않는 부분에서는 집행채권이 소멸하지 않는다(제231조 단서, 구 민사소송법 제564조 단서).
+[법리 later_absent] 장래의 불확정채권이 나중에 전부 또는 일부 없는 것으로 확정되어도 같다(99다15177, 99다68652). -/
 def Undischarged (w : World) : Prop := w.claim = some .absent ∨ w.laterAbsent = some true
 
 /-! ## 불복: 제227조 제4항, 제229조 제6항·제8항 -/
 
-/-- [법리] 특별한 사정이 없으면 적법한 항고사유가 아니다. 실체상의 사유(95마601), 채무자가 말하는 피압류채권의
-부존재(92마213, 2003마1667), 면책결정이 확정된 뒤 신청되어 발령된 명령에 대한 면책의 확정(2013마1438),
+/-- 특별한 사정이 없으면 적법한 항고사유가 아니다. [법리 substantive_ground] 실체상의 사유(95마601, 94마1681),
+[법리 absent_ground] 채무자가 말하는 피압류채권의 부존재(92마213, 2003마1667), [법리 discharge_ground] 면책결정이 확정된 뒤 신청되어 발령된 명령에 대한 면책의 확정(2013마1438),
 집행증서의 무권대리 촉탁(98마1535). -/
 def ImproperGround (w : World) : Prop :=
   w.ground = some .execClaimGone ∨ w.ground = some .claimAbsentByDebtor ∨
   (w.ground = some .dischargeFinal ∧ w.afterDischarge = some true) ∨ w.ground = some .deedUnauthorized
 
 /-- 확정되지 않은 명령을 취소해야 하는 항고사유다.
-* [법리] 집행권원인 재판이 취소되었다(2006마75).
-* 집행을 허가하지 않는 재판의 정본이 제출되었다(제49조 제1호, 제50조).
-* [법리] 신청 전에 이미 강제집행이 정지되어 있었다(2008마892). -/
+* [법리 title_cancelled] 집행권원인 재판이 취소되었다(2006마75, 2003마1806. 취소한 판결의 정본은 제49조 제1호의 서류다).
+  사본만 냈으면 정본을 내게 한 뒤 취소한다(2003마1806). 그 절차는 옮기지 않았다.
+* 집행을 허가하지 않는 재판의 정본이 제출되었다(제49조 제1호, 제50조. 구 민사소송법 제510조 제1호, 제511조 제1항).
+* [법리 stayed_before] 신청 전에 이미 강제집행이 정지되어 있었다(2008마892). -/
 def ProperGround (w : World) : Prop :=
   w.final = some false ∧
   (w.ground = some .titleCancelled ∨ w.ground = some .execBarred ∨ w.ground = some .stayedBefore)
 
 /-- 항고법원은 다른 이유로 취소하는 경우가 아니면 항고에 관한 재판을 정지해야 한다(제229조 제8항). 전부명령에만 있다.
-[법리] 확정 전에 개인회생절차가 개시되고 집행채권이 채권자목록에 적힌 개인회생채권이며 피압류채권이
+[법리 rehab_suspend] 확정 전에 개인회생절차가 개시되고 집행채권이 채권자목록에 적힌 개인회생채권이며 피압류채권이
 개인회생재단에 속하면 변제계획이 인가될 때까지 같다(2007마1679, 2025마5347). -/
 def MustSuspend (w : World) : Prop :=
   w.order = some .transfer ∧ w.final = some false ∧
@@ -642,11 +693,17 @@ def MustSuspend (w : World) : Prop :=
    (w.ground = some .rehabOpened ∧ w.rehabListed = some true ∧ w.inEstate = some true ∧
     w.planApproved = some false))
 
-/-- [법리] 위의 경우에 변제계획이 인가되면, 변제계획이나 인가결정이 다르게 정하지 않는 한 전부명령을 취소하고 신청을
-기각해야 한다(2007마1679, 2025마5347). -/
+/-- [법리 rehab_suspend] 위의 경우에 변제계획이 인가되면, 변제계획이나 인가결정이 다르게 정하지 않는 한 전부명령을 취소하고 신청을
+기각해야 한다(2007마1679, 2025마5347).
+[법리 rehab_refiled] 앞의 개인회생절차가 폐지된 뒤 항고재판 중에 새로 신청한 절차가 개시된 경우도 같다(2025마5347 s12). -/
 def MustCancel (w : World) : Prop :=
   w.order = some .transfer ∧ w.final = some false ∧ w.ground = some .rehabOpened ∧
   w.rehabListed = some true ∧ w.inEstate = some true ∧ w.planApproved = some true ∧ w.planOtherwise ≠ some true
+
+/-- 개인회생절차가 개시되었으면 변제계획이 인가되기 전에는 항고에 관한 재판을 정지하고, 인가된 뒤에는 전부명령을 취소하고
+신청을 기각해야 한다. [법리 rehab_suspend] `MustSuspend`와 `MustCancel`을 인가의 앞뒤로 이은 것이다(2007마1679, 2025마5347). -/
+def SuspendThenCancel (w : World) : Prop :=
+  MustSuspend { w with planApproved := some false } ∧ MustCancel w
 
 /-- [법리] 구법에서는 전부명령이 채무자와 제3채무자에게 송달되면 집행이 끝나 더 불복할 수 없다(84그4, 86그139). -/
 def AppealClosed (w : World) : Prop :=
@@ -655,9 +712,14 @@ def AppealClosed (w : World) : Prop :=
 /-! ## 2027-01에 더한 결론: 범위의 변경, 효력이 미치는 사람과 채권, 제3채무자의 항변, 배당 -/
 
 /-- 아직 지급되지 않은 압류금지채권이어서 강제집행면탈죄의 객체가 아니다.
-[법리] 그 죄의 객체는 채권자가 강제집행·보전처분의 대상으로 삼을 수 있는 재산이어야 한다(2006도8721, 2010도4129).
+[법리 evasion_object] 그 죄의 객체는 채권자가 강제집행·보전처분의 대상으로 삼을 수 있는 재산이어야 한다(2006도8721, 2010도4129).
 돈이 예금계좌에 들어간 뒤에는 말하지 않는다. -/
 def NotEvasionObject (w : World) : Prop := Exempt w ∧ w.paidOut = some false
+
+/-- 아직 지급되지 않은 압류금지채권을 대상으로 한 행위에는 강제집행면탈죄(형법 제327조)가 성립하지 않는다. 객체가 그 죄의
+성립 요건이므로 객체가 아니면 다른 요건을 볼 것 없이 성립하지 않는다([법리 evasion_object] 2006도8721, 2010도4129).입금되기 전의
+압류금지채권을 압류되지 않은 다른 예금계좌로 받은 행위도 그렇다는 것은 [법리 evasion_receiving] 2017도6229 s9다. -/
+def NoEvasionCrime (w : World) : Prop := NotEvasionObject w ∧ w.actOnClaim = some true
 
 /-- 채무자의 신청이 없는데 생활 상황 등을 이유로 압류명령을 취소했다. 압류금지 범위의 변경은 신청이 있어야 한다
 (구 민사소송법 제579조의2 제1항, 민사집행법 제246조 제3항). -/
@@ -670,39 +732,43 @@ def NoEffectOnCoCreditor (w : World) : Prop :=
 
 /-- 보험금 채권이 압류·전부된 뒤 해약환급금 채권의 추심채권자가 보험계약을 해지해, 그 계약에서 생길 보험금 채권이
 소멸하고 압류·전부명령도 실효된다.
-* [법리] 압류는 기본 계약관계의 해지까지 막지 못하고, 해지되면 그 계약에서 생기는 채권은 소멸한다(2003다29456).
-* [법리] 해약환급금 채권의 추심채권자는 해지권 행사가 금지·제한되는 등의 특별한 사정이 없는 한 자기 이름으로 해지할 수
+* [법리 contract_termination] 압류는 기본 계약관계의 해지까지 막지 못하고, 해지되면 그 계약에서 생기는 채권은 소멸한다
+  (2003다29456, 2016다239840). 법률이나 약정에 따른 해지권을 행사한 경우만 말한다. 압류 뒤의 합의해지로는 원칙적으로
+  대항하지 못한다(2023다275578 전원합의체).
+* [법리 collector_terminates] 해약환급금 채권의 추심채권자는 해지권 행사가 금지·제한되는 등의 특별한 사정이 없는 한 자기 이름으로 해지할 수
   있다(2007다26165).
+* [법리 demand_terminates] 그 채권자가 추심금의 지급을 구하며 보낸 서면에는 해지의 의사가 담겨 있어, 보험자에게 도달하면
+  해지된다(소장은 2007다26165, 송금요청서는 2012다105161 s13).
 해지 전에 이미 보험사고가 난 보험금은 말하지 않는다. -/
 def InsuranceClaimGone (w : World) : Prop :=
-  w.kind = some .insurance ∧ w.order = some .transfer ∧ w.surrenderCollected = some true ∧ w.terminationNotice ∧
-  w.terminationBarred ≠ some true
+  w.kind = some .insurance ∧ w.order = some .transfer ∧ w.surrenderCollected = some true ∧
+  w.collectDemandSent = some true ∧ w.terminationBarred ≠ some true
 
-/-- [법리] 제3채무자는 압류 전에 채무자에 대해 가진 항변사유로 전부채권자에게 대항할 수 있다. 도급인이 임금 상당의
+/-- [법리 prior_defence] 제3채무자는 압류 전에 채무자에 대해 가진 항변사유로 전부채권자에게 대항할 수 있다. 도급인이 임금 상당의
 공사대금을 근로자에게 직접 지급하기로 압류 송달 전에 약정했으면, 지급이 송달 뒤라도 그 임금 상당액으로 대항한다
 (84다카545). -/
 def WageDefenceAvails (w : World) : Prop :=
   w.order = some .transfer ∧ w.directPaid = some true ∧
   ∃ a s, w.directPayAgreed = some a ∧ w.servedOn = some s ∧ a < s
 
-/-- [법리] 예금채권의 추심의 소에서 압류금지채권이 아니라는 것(잔액 등의 합계가 기준액을 넘는다는 것)은 채권자가 증명해야
+/-- [법리 excess_burden] 예금채권의 추심의 소에서 압류금지채권이 아니라는 것(잔액 등의 합계가 기준액을 넘는다는 것)은 채권자가 증명해야
 하므로, 증명하지 못한 부분의 청구는 받아들여지지 않는다(2013다40476 s11). -/
 def CollectionDismissed (w : World) : Prop :=
   w.order = some .collect ∧ w.kind = some .deposit ∧ w.excessUnproven = some true
 
-/-- [법리] 압류 및 추심명령과 체납처분 압류가 경합한 뒤 제3채무자가 집행공탁을 하면, 체납처분 압류채권자는 배당요구를
+/-- [법리 tax_seizer_shares] 압류 및 추심명령과 체납처분 압류가 경합한 뒤 제3채무자가 집행공탁을 하면, 체납처분 압류채권자는 배당요구를
 따로 하지 않았어도 배당을 받을 지위에 있다(2013다203833 s13·s14. 민사집행의 압류채권자에 관해서는 2013다207774).
 배당액과 순위는 말하지 않는다. -/
 def TaxSeizerShares (w : World) : Prop :=
   w.order = some .collect ∧ w.execDeposited = some true ∧ ∃ r, r ∈ w.rivals ∧ r.kind = .tax ∧ r.lapse = none
 
-/-- [법리] 계속적 수입채권에 압류가 경합하면(제235조 제1항), 효력이 미치는 발생 시기를 특별히 제한해 명시하지 않은 한
+/-- [법리 periodic_reach] 계속적 수입채권에 압류가 경합하면(제235조 제1항, 구 민사소송법 제568조의2 제1항), 효력이 미치는 발생 시기를 특별히 제한해 명시하지 않은 한
 각 압류의 효력은 그 압류의 앞뒤에 발생한 채권 전부에 미친다(2001다10748 s8, 2010다78050).
 압류 전에 이미 처분·변제된 부분은 말하지 않는다. -/
 def SeizuresReachAll (w : World) : Prop :=
   w.periodicIncome = some true ∧ w.sumExceeds = some true ∧ w.periodLimited = some false
 
-/-- [법리] 물상대위권을 행사한 저당권자가 신청서에 부대채권을 신청일 무렵까지의 확정금액으로 적었어도, 신청일까지만
+/-- [법리 accessory_priority] 물상대위권을 행사한 저당권자가 신청서에 부대채권을 신청일 무렵까지의 확정금액으로 적었어도, 신청일까지만
 배당받겠다는 의사를 명확히 표시한 등의 특별한 사정이 없으면 배당기일까지의 부대채권을 우선변제권의 범위에서 우선배당받을
 수 있다(2017다256668 s10). -/
 def FullAccessoryPriority (w : World) : Prop :=
@@ -868,7 +934,7 @@ example : ¬ OldProcedure { World.base with servedOn := some 19900901 } ∧
 /-- 95다15667: 사망자를 상속인으로 고친 경정은 당초 송달일로, 2000다72589: 추심명령을 전부명령으로 고친 경정은
 경정결정 송달일로 본다. -/
 example : serviceDate { World.base with
-    rectified := some .deadToHeir, servedOn := some 19930401, rectServedOn := some 19930512 } = some 19930401 := rfl
+    rectified := some .deadToHeir, heirReceivedOn := some 19930401, rectServedOn := some 19930512 } = some 19930401 := rfl
 example : serviceDate { World.base with
     rectified := some .collectToTransfer, servedOn := some 19990526, rectServedOn := some 19990612 } =
     some 19990612 := rfl
@@ -1002,9 +1068,9 @@ example : ¬ NoEffectOnCoCreditor { World.base with order := some .transfer, one
 example : ¬ WageDefenceAvails { World.base with
     order := some .transfer, directPaid := some true, directPayAgreed := some 19980411, servedOn := some 19980411 } := by
   simp [WageDefenceAvails]
-/-- 해지권이 제한되어 있거나 해지 의사가 없으면 보험금 채권이 소멸하지 않는다. -/
+/-- 해지권이 제한되어 있거나 추심금을 구하는 서면이 없으면 보험금 채권이 소멸하지 않는다. -/
 example : ¬ InsuranceClaimGone { World.base with
-    kind := some .insurance, order := some .transfer, surrenderCollected := some true, terminationNotice := True,
+    kind := some .insurance, order := some .transfer, surrenderCollected := some true, collectDemandSent := some true,
     terminationBarred := some true } := by simp [InsuranceClaimGone]
 example : ¬ InsuranceClaimGone { World.base with
     kind := some .insurance, order := some .transfer, surrenderCollected := some true } := by
@@ -1019,5 +1085,32 @@ example : ¬ SeizuresReachAll { World.base with periodicIncome := some true, sum
 example : ¬ FullAccessoryPriority { World.base with
     subrogation := some true, accessoryFixed := some true, distributionOpened := some true, accessoryWaived := True } := by
   simp [FullAccessoryPriority]
+
+/-! ### 2027-01 강도 점검에서 좁힌 규칙의 반례 -/
+
+/-- 용도 제한만 있고 지급 목적이나 제재를 모르는 보조금은 압류금지라고 하지 않는다. -/
+example : ¬ Exempt { World.base with kind := some .subsidy, useRestricted := some true } := by
+  intro h; cases h <;> simp_all [World.base]
+/-- 명령이 나온 뒤에 수리된 상속포기로는 전부명령이 무효가 되지 않는다. -/
+example : ¬ Ineffective { World.base with
+    order := some .transfer, renounced := some true, renouncedOn := some 20001101, ordered := some 20001028 } := by
+  intro h
+  rcases h with h | h | h | h | h | h
+  · simp [OverlapVoid, World.base] at h
+  · cases h <;> simp_all [World.base]
+  · simp [World.base] at h
+  · simp [World.base] at h
+  · obtain ⟨_, a, b, ha, hb, hl⟩ := h
+    simp at ha hb; subst ha hb; exact absurd hl (by decide)
+  · simp [World.base] at h
+/-- 전부명령보다 먼저 송달된 압류는 효력이 없다고 하지 않는다. -/
+example : ¬ LaterSeizuresVoid { World.base with
+    order := some .transfer, servedOn := some 19861013, claim := some .present
+    rivals := [{ kind := .tax, date := some 19861012 }] } := by
+  intro ⟨_, _, _, _, _, h⟩
+  exact absurd (h _ (List.mem_singleton.mpr rfl)) (by decide)
+/-- 어음이 원인채무와 이어져 있지 않으면 원인채무의 소멸을 말하지 않는다. -/
+example (d : Date) : ¬ CauseDebtPaidOn { World.base with noteClaim := some true } d := by
+  simp [CauseDebtPaidOn, World.base]
 
 end VJK.Civil.Seizure

@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accrual_automatic
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "건축금지가 해제된 때로부터 1년 6월이 경과됨" -/
   f1 : w.exclusionLapsed = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.surchargeRaised = none
+  /-- [s8] 원문: "그 지상에 건축물이 없는 대지로서" -/
+  f3 : w.noStructure = some true
 
 theorem holding (w : World) (hf : Findings w) : PropertySurchargeArises w := by
-  exact ⟨hf.f1, fun g hg => by simp [hf.f2] at hg⟩
+  exact ⟨hf.f3, hf.f1, fun g hg => by simp [hf.f2] at hg⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : PropertySurchargeArises w := by
 def model : World :=
   { World.base with
     exclusionLapsed := some true
-    surchargeRaised := none }
+    surchargeRaised := none
+    noStructure := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

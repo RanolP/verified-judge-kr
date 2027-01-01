@@ -246,11 +246,13 @@
      "src": "s32",
      "quote": "상속개시일과 매매계약일 사이에 가격변동의 특별한 사정이 없었다는 점에 대해 과세관청의 증명이 필요한데, 피고가 제출한 증거들만으로는 이를 인정할 수 없고",
      "prop": "∀ e, e ∈ w.used → e.kind = .sale → ¬ w.stable e",
-     "note": "원심 판단이고 대법원이 s33에서 수긍했다. 증명책임이 과세관청에 있으므로(s30) 증명이 없다는 판단을 요건 불충족으로 옮겼다. (검토) 구절이 말하는 것은 매매계약일까지의 가격변동이므로 매매 가액 자료로 좁혔다."
+     "note": "원심 판단이고 대법원이 s33에서 수긍했다. 증명책임이 과세관청에 있으므로(s30) 증명이 없다는 판단을 요건 불충족으로 옮겼다. (검토) 구절이 말하는 것은 매매계약일까지의 가격변동이므로 매매 가액 자료로 좁혔다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
    "doctrines_used": [
+    "price_stable",
     "special_change"
    ],
    "status": "proved",
@@ -259,7 +261,10 @@
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ h\nexact h",
    "same_case_doctrine": [
     "special_change"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s22] 원문: "원심의 이러한 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: new_trust
+이 판결이 스스로 세운 법리로 증명함: pledged_loan_new_trust
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "효성 등 주권상장법인의 주식을 보유하였다" -/
   f1 : w.asset = .share
@@ -33,30 +33,33 @@ structure Findings (w : World) : Prop where
   f2 : w.record = .shareRegister
   /-- [s20] 원문: "기존 명의신탁 주식을 담보로 받은 대출금으로 새로운 주식을 취득하여" -/
   f3 : w.origin = .pledgedLoan
+  /-- [m1] 원문: "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것)" -/
+  f4 : w.lawBefore = some 13557
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "원고는 주식회사 효성(이하 ‘효성’이라 한다) 및 그 계열사의 임직원과 친인척 등의 명의로 효성 등 주권상장법인의 주식을 보유하였다" -/
   a1 : w.ownerDiffers
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NewTrust w := by
-  have _ := hf.f1
-  have _ := hf.f2
-  have _ := ha.a1
-  exact Or.inr (Or.inr (Or.inl hf.f3))
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ NewTrust w := by
+  refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, Or.inr (Or.inr (Or.inl hf.f3))⟩
+  · simp [Has, hf.f4]
+  · simp [Target, hf.f1]
+  · simp [Recorded, hf.f2]
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    lawBefore := some 13557
     asset := .share
     record := .shareRegister
     origin := .pledgedLoan
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -88,11 +91,11 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownerDiffers
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorCovered w → Repeated w := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : PriorCovered w → ¬ w.severed → Repeated w := by
+  intro h hs
   refine Or.inl ?_
   simp only [hf.f3]
-  exact h
+  exact ⟨h, hs⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -102,7 +105,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     origin := .loanRepaidBeforeEntry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

@@ -231,14 +231,15 @@
     {
      "name": "f1",
      "src": "s33",
-     "quote": "이익의 증여",
-     "prop": "w.taxKind = some .event"
+     "quote": "2016년 증여분에 대한 증여세 부과처분",
+     "prop": "w.tax = some .gift"
     },
     {
      "name": "f2",
      "src": "s33",
-     "quote": "2016. 1. 1. 원고에 대한",
-     "prop": "w.eventDate = some 20160101"
+     "quote": "2016. 1. 1. 원고에 대한 이익의 증여가 있는 것으로 보아",
+     "prop": "w.eventDate = some 20160101",
+     "note": "처분이 과세대상으로 삼은 증여의 날이다. s34도 이 날을 \"위 증여일\"이라고 한다."
     },
     {
      "name": "f3",
@@ -255,15 +256,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "gift_event"
    ],
    "status": "proved",
    "goal": "RetroBreach w",
-   "proof": "exact ⟨hf.f4, 20160101, 20160205, by simp [completion, hf.f1, hf.f2], hf.f3, by decide⟩",
-   "model": "taxKind := some .event\neventDate := some 20160101\neffectiveFrom := some 20160205",
+   "proof": "exact ⟨hf.f4, 20160101, 20160205, by simp [completion, Tax.kind, hf.f1, hf.f2], hf.f3, by decide⟩",
+   "model": "tax := some .gift\neventDate := some 20160101\neffectiveFrom := some 20160205",
    "same_case_doctrine": [
     "not_retroactive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

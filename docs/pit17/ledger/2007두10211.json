@@ -151,7 +151,8 @@
      "name": "a1",
      "src": "s14",
      "quote": "그 취득 당시에 의제배당의 대상에서 제외되었으므로",
-     "prop": "w.bonusExcludedThen"
+     "prop": "w.bonusExcludedThen",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -163,7 +164,11 @@
    "model": "bonusSource := some .landRevaluation\nbonusBeforeLandClause := true\nbonusExcludedThen := True",
    "same_case_doctrine": [
     "land_clause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1~3점에 관한 판단(s14)은 무상주의 액면가액을 소요된 금액에서 제외한 처분이 적법한지뿐이다. 가산세(s16~s18)는 다른 쟁점이다."
+   }
   }
  ]
 }

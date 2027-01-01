@@ -519,6 +519,12 @@
       "how": "undisturbed",
       "note": "대행사가 외국환은행에서 원화로 받았다는 경로는 양쪽 주장(a21·a22)이 같고 다툰 것은 그것이 원고의 수령인지였다. s11은 공급 주체 판단만 수긍하므로 수긍 표시를 쓰지 않는다."
      }
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.principalUnknown = none"
     }
    ],
    "assessments": [
@@ -526,12 +532,17 @@
      "name": "a1",
      "src": "s10",
      "quote": "이 사건 광고대행사들은 광고용역의 공급에 있어서는 원고의 준위탁매매인에 해당할 뿐만 아니라",
-     "prop": "w.quasiAgent"
+     "prop": "w.quasiAgent",
+     "disputed": true,
+     "note": "상고이유 1에서 다툰 점이다. 이 법원은 대행계약, 대금·수수료 지급방법, 회계처리 등 제반 사정을 종합해 판단했다(s9). 여기서 대금 수령이 원고에게 귀속되어 영세율이 되는 데까지는 규칙이 끌어낸다."
     }
    ],
    "goal": "ZeroRated w",
-   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨hf.f2, Or.inl hf.f3⟩, Or.inr (Or.inl ⟨hf.f4, ha.a1⟩), Or.inr (Or.inl ⟨1996, hf.f1, by decide⟩)⟩)))",
-   "model": "supplyYear := some 1996\nrecipient := some .foreign\nhasPE := some false\npayment := some .agentFxBank\nquasiAgent := True"
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨hf.f2, Or.inl hf.f3⟩, Or.inr (Or.inl ⟨hf.f4, ha.a1, by simp [hf.f5]⟩), Or.inr (Or.inl ⟨1996, hf.f1, by decide⟩)⟩)))",
+   "model": "supplyYear := some 1996\nrecipient := some .foreign\nhasPE := some false\npayment := some .agentFxBank\nquasiAgent := True",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

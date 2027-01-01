@@ -114,26 +114,31 @@
      "src": "s8",
      "quote": "양도시인 1989.6.9.까지 소유한 사실",
      "prop": "w.transferDate = some 19890609"
-    },
-    {
-     "name": "f3",
-     "src": "s8",
-     "quote": "1986년부터 양도시까지 약 4년 간 그 토지를 농지로 경작한 사실은 인정되지만, 원고가 이 사건 토지를 양도할 때까지 8년 이상 자경하였음을 인정할 증거가 없다",
-     "prop": "w.spells = [{ tiller := .unknown, start := 19860000, stop := 19890609 }]",
-     "note": "법원이 인정한 경작 사실은 1986년부터 양도 시(1989.6.9.)까지 농지로 경작되었다는 것뿐이고 누가 경작했는지는 인정되지 않았다. 그 밖의 자경은 증거가 없다고 했으므로 인정된 경작 사실 전부로 옮겼다(법리 burden). 시작은 해만 적혀 있어 기간을 짧게 잡지 않도록 19860000으로 적었다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s8",
+     "quote": "1986년부터 양도시까지 약 4년 간 그 토지를 농지로 경작한 사실은 인정되지만, 원고가 이 사건 토지를 양도할 때까지 8년 이상 자경하였음을 인정할 증거가 없다",
+     "prop": "∃ t, w.spells = [{ tiller := t, start := 19860000, stop := 19890609 }]",
+     "note": "법원이 인정한 경작 사실은 1986년부터 양도 시(1989.6.9.)까지 농지로 경작되었다는 것뿐이고, 그 밖에 8년 이상 자경했다는 증거가 없다고 했으므로 인정된 경작 사실 전부로 옮겼다(법리 burden). 누가 경작했는지는 구절이 분명하지 않아 정하지 않았다(누구였든 8년이 안 된다). 시작은 해만 적혀 있어 기간을 짧게 잡지 않도록 19860000으로 적었다. 낸 증거로 자경을 인정할 수 있는지가 상고이유(채증법칙, 입증책임)로 다툰 점이어서 사실이 아니라 판단 전제로 둔다.",
+     "disputed": true
+    }
+   ],
    "goal": "¬ Requisite w",
    "doctrines_used": [
     "burden"
    ],
    "status": "proved",
-   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_total_lt w ?_)\nrw [hf.f3]\ndecide",
+   "proof": "obtain ⟨t, h⟩ := ha.a1\nrefine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_total_lt w ?_)\nrw [h]\ncases t <;> decide",
    "model": "basis := .pit5d\ntransferDate := some 19890609\nspells := [{ tiller := .unknown, start := 19860000, stop := 19890609 }]",
    "same_case_doctrine": [
     "burden"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -8,5 +8,5 @@ import VerifiedJudgeKr.Crim.DrunkDriving.Rules
 open VJK.Crim.DrunkDriving
 
 example : ¬ DrunkDriving { World.base with
-    actDate := some 20150607, vehicle := some .other, operation := some .drove, place := some .road, bac := some 100 } := by
+    actDate := some 20150607, vehicle := some .other, operation := some .drove, place := some .road, bac := some (.found 100) } := by
   simp [World.base, DrunkDriving, Driver, CoveredVehicle]

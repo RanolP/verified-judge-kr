@@ -119,6 +119,13 @@
      "quote": "임차보증금 반환채무 및 대출금반환채무 합계 1,312,779,000원을 승계하기로 하고",
      "prop": "w.basisAmount = some 1312779000",
      "note": "f4의 '위 승계된 채무의 합계액'이 가리키는 금액이다."
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "원고가 원고의 아버지인 소외인으로부터",
+     "prop": "w.fromState = some false ∧ w.imported = some false ∧ w.publicSale = some false",
+     "note": "같은 문장: 아버지에게서 국내의 이 사건 부동산을 증여받았다. 국가 등으로부터의 취득도, 수입도, 공매로 산 것도 아니다."
     }
    ],
    "assessments": [
@@ -126,8 +133,9 @@
      "name": "a1",
      "src": "s9",
      "quote": "지방세법 제111조 제5항 각 호의 요건에도 해당하지 아니함에도 불구하고",
-     "prop": "¬ GroundMet w .state ∧ ¬ GroundMet w .imported ∧ ¬ GroundMet w .judgment ∧ ¬ GroundMet w .corpBooks ∧ ¬ GroundMet w .publicSale",
-     "note": "법률 제7332호 전의 제5항 각 호는 제1호(국가 등), 제2호(수입), 제3호(판결문·법인장부), 제4호(공매)다. 나머지 사유(증서, 법인의 취득, 거래신고)는 그 시기의 조문에 없다는 것을 f1에서 규칙으로 끌어낸다."
+     "prop": "¬ GroundMet w .judgment ∧ ¬ GroundMet w .corpBooks",
+     "note": "제1호(국가 등), 제2호(수입), 제4호(공매)가 아니라는 것은 f6에서, 증서·법인의 취득·거래신고가 그 시기의 조문에 없다는 것은 f1에서 끌어낸다. 제3호(판결문·법인장부)만 법원의 판단을 받는다. 상고심의 다툼은 제5항 사유가 한정적인가이고 각 호 해당 여부는 아니다(s8, s10).",
+     "disputed": false
     }
    ],
    "goal": "ActualBaseBarred w",
@@ -136,12 +144,15 @@
    ],
    "status": "proved",
    "note": "파기환송 판결이지만 처분이 위법하다는 판단은 이 법원이 직접 했다(s9). 법원의 이유(제5항 각 호에 해당하지 않으면 사실상의 취득가격을 과세표준으로 삼을 수 없다)를 따라 ¬ Para5 w로 증명했다. 각 호 불해당은 판결문에 근거 사실이 없어 판단 전제로 받았다. 참고: 규칙으로는 증여(f2)와 f1만으로도 제5항 괄호의 무상취득 제외(Para5Excluded)를 거쳐 같은 결론이 나오지만, 법원은 그 이유를 들지 않았다(채무를 승계하는 부담부증여다).",
-   "proof": "apply actualBaseBarred_of_no_ground w (by simp [OldRegime, lawOff, hf.f1]) hf.f4.1\nintro ⟨_, g, hg⟩\ncases g with\n| state => exact ha.a1.1 hg\n| imported => exact ha.a1.2.1 hg\n| judgment => exact ha.a1.2.2.1 hg\n| corpBooks => exact ha.a1.2.2.2.1 hg\n| publicSale => exact ha.a1.2.2.2.2 hg\n| report => simp [GroundMet, lawOn, hf.f1] at hg\n| deed => simp [GroundMet, lawOn, lawOff, hf.f1] at hg\n| corpAcquirer => simp [GroundMet, lawOn, lawOff, hf.f1] at hg",
-   "model": "lawBefore := some 7332\ncause := some .gift\nfiled := some true\nreportedAmt := some 1089962175\nstandardAmt := some 1089962175\nbasis := some .actual\ndeed := some .contract\nbasisAmount := some 1312779000",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, GroundMet, JudgmentOk]",
+   "proof": "apply actualBaseBarred_of_no_ground w (by simp [OldRegime, lawOff, hf.f1]) hf.f4.1\nintro ⟨_, g, hg⟩\ncases g with\n| state => simp [GroundMet, hf.f6.1] at hg\n| imported => simp [GroundMet, hf.f6.2.1] at hg\n| publicSale => simp [GroundMet, hf.f6.2.2] at hg\n| judgment => exact ha.a1.1 hg\n| corpBooks => exact ha.a1.2 hg\n| report => simp [GroundMet, lawOn, hf.f1] at hg\n| deed => simp [GroundMet, lawOn, lawOff, hf.f1] at hg\n| corpAcquirer => simp [GroundMet, lawOn, lawOff, hf.f1] at hg",
+   "model": "lawBefore := some 7332\ncause := some .gift\nfiled := some true\nreportedAmt := some 1089962175\nstandardAmt := some 1089962175\nbasis := some .actual\ndeed := some .contract\nbasisAmount := some 1312779000\nfromState := some false\nimported := some false\npublicSale := some false",
    "same_case_doctrine": [
     "limited_list"
-   ]
+   ],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, GroundMet, JudgmentOk]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

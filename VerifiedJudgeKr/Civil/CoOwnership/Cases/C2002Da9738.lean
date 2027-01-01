@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "과반수 지분의 공유자인 소외 1로부터 1999. 7. 2. 위 대지의 사용·수익을 허락받았고" -/
   f2 : w.backingShare = some .overHalf
 
-theorem holding (w : World) (hf : Findings w) : EntitledByManagement w := by
-  exact ⟨Or.inr hf.f1, Or.inl ⟨_, hf.f2, trivial⟩⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.useExceedsManagement → ¬ Exclusion w := by
+  exact not_exclusion_of_backed w (Or.inr hf.f1) ⟨_, hf.f2, trivial⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +58,7 @@ namespace I2
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s20] 원문: "피고 1에게 부당이득의 반환 의무가 없다고 판단한 것은 위 법리에 비추어 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: licensee_no_gain, majority_manages
+이 판결이 스스로 세운 법리로 증명함: licensee_no_gain
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

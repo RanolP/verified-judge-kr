@@ -122,14 +122,13 @@
     "src": "s15",
     "quote": "원고가 제2차납세의무를 부담할 사업의 양수인임을 전제로 한 이 사건 부과처분이 위법하다고 판시하였는 바"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s15",
-     "quote": "원고는 건설면허만을 양수한 것이지 위 소외회사의 사업을 포괄적으로 양수하였다고 할 수 없으므로",
-     "prop": "¬ w.comprehensive",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 판단은 위의 법률적 견해에 따른 것이어서 정당하고'라고 수긍했다."
+     "quote": "원고는 건설면허만을 양수한 것이지",
+     "prop": "w.takenOnly = some [.license]",
+     "note": "원심이 \"소외 회사가 시공중이던 공사를 원고법인이 승계하여 시공하지 아니한 사실 등을 확정하고서\" 이른 인정이고, 대법원이 사실인정의 과정을 옳다고 했다."
     }
    ],
    "goal": "¬ Liable41 w",
@@ -137,10 +136,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "",
-   "note": "s15는 원심 소개와 대법원의 수긍이 한 문장이라 judgment로 분류했다. 원심이 확정한 사실(건설면허를 양도받음, 소외 회사가 법인으로 존속하며 과세처분 취소소송을 제기 중, 시공 중이던 공사를 승계하지 않음)은 World에 값 필드가 없어 인정사실로 옮기지 못했다. 포괄 승계 여부는 평가적 술어라 판단 전제로 받았다. 모델은 World.base 그대로다(comprehensive := False).",
-   "same_case_doctrine": []
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]",
+   "note": "\"포괄적으로 승계하지 않았다\"는 다툰 판단을 전제로 받지 않고, 원심이 확정하고 대법원이 받아들인 양수한 것의 목록에서 끌어낸다(PartOnly, 2027-01).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

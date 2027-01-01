@@ -181,10 +181,11 @@
      "note": "전소(1992년 11월경)는 피보험자 엄기홍을 상대로 한 것이고 이 쟁점의 청구권(후발손해에 대한 보험자 직접청구)을 행사한 것은 이 사건 소다."
     },
     {
-     "name": "f2",
-     "src": "s9",
-     "quote": "엄기홍의 보험자인 피고",
-     "prop": "w.debtor = .privateParty"
+     "name": "f3",
+     "src": "s20",
+     "quote": "종전의 여명기간이 지난 1997. 9. 25.부터",
+     "prop": "w.predictedLifeEnd = some 19970924",
+     "note": "전소가 인정한 예측 여명은 사고 뒤 5년이 되는 1997. 9. 24.까지다(s9). 이 쟁점의 손해는 그 기간이 지나 생존해 생긴 생계비·개호비 손해다."
     }
    ],
    "assessments": [
@@ -192,20 +193,34 @@
      "name": "a1",
      "src": "s16",
      "quote": "이 사건 사고시를 기준으로 4년 여가 경과한 후부터 점차 의식을 회복하는 등 원고의 증상이 호전되기 시작하였다는 것이므로 특별한 사정이 없는 한 적어도 그 이전에는 이 사건 후발손해가 발생하리라는 사정이 판명될 수 없었다고 볼 것인즉",
-     "prop": "∀ k, w.knewOn k → 19960924 ≤ k",
-     "note": "후발손해는 그 사유가 판명된 때 알았다고 본다는 법리(s14)에 따라 '사고시부터 4년 여가 지나기 전에는 판명될 수 없었다'를 '안 날은 사고일의 4년 뒤 이후'로 옮겼다. 계산: 사고일 1992. 9. 24.(s9 '그 보험기간 중인 1992. 9. 24. ... 이 사건 사고를 낸 사실') + 4년 = 1996. 9. 24. '4년 여'이므로 실제 시점은 그보다 뒤이고, 하한만 썼다."
+     "prop": "∀ d, w.overrunForeseen d → 19960924 ≤ d",
+     "note": "더 오래 생존하리라고 예상할 수 있는 사정이 언제 생겼는지만 받는다. 계산: 사고일 1992. 9. 24.(s9) + 4년 = 1996. 9. 24. '4년 여'이므로 실제 시점은 그보다 뒤다. 안 날로 이어지는 걸음은 규칙 `NotYetKnown.lifeOverrun`(2016다11257)이 한다. 대법원은 원심이 종전 여명기간이 지난 때에 알았다고 단정한 것은 부적절하다고 했다(s17).",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "later_damage"
+    "life_overrun"
    ],
    "status": "proved",
-   "proof": "exact not_short_of_knew w 19970927 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19970927\nknewOn := fun d => d = 19961001",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨fun k hk => ?_⟩⟩\nhave h : k = 19961001 := hk\nsubst h\ndecide",
-   "note": "법원은 단기 3년 시효만 판단했으므로(장기 시효는 다투어지지 않음) 요건 목표 ¬ ShortLapsed w를 증명했다. 이 청구는 상법 제724조 제2항의 보험자 직접청구인데 법원은 민법 제766조 제1항을 적용했다. w.basis는 증명에 쓰이지 않아 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨19970927, hf.f1, not_done_of_unknown (n := 19960924) (fun e he => ?_) (by decide)⟩\nexact .lifeOverrun _ hf.f3 (Nat.lt_trans he (by decide)) (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 19970927\npredictedLifeEnd := some 19970924\noverrunForeseen := fun d => 19961001 ≤ d",
+   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨fun d h => Nat.le_trans (by decide) h⟩⟩",
+   "note": "법원은 단기 3년 시효만 판단했다. 이 청구는 상법 제724조 제2항의 보험자 직접청구인데 법원은 민법 제766조 제1항을 적용했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16·s17의 시효 판단이 민법 제766조 제1항의 3년(s14)에 관한 것뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

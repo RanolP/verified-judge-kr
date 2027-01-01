@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 2004두1261-1 — 보정용
 
 법원의 결론: 처분이 위법하다(부인 요건 불충족 또는 시가 산정 위법)
-[s8] 원문: "원심의 위와 같은 인정 및 판단은 정당"
+[s8] 원문: "원심의 위와 같은 인정 및 판단은 정당한 것으로 수긍이 가고"
 
 이 판결이 스스로 세운 법리로 증명함: joint_business
 -/
@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.basis = .art41
   /-- [s7] 원문: "동생인 소외인" -/
   f2 : w.kin = some .sibling
-  /-- [s7] 원문: "소외인과 공동으로 이 사건 토지와 건물을 일괄하여 임대하는 사업을 영위" -/
+  /-- [s7] 원문: "소외인과 공동으로 이 사건 토지와 건물을 일괄하여 임대하는 사업을 영위함에 있어 원고가 특수관계자인 소외인에게 이 사건 토지 중 1/2을 무상으로 사용하게 한 것" -/
   f3 : w.jointBusiness = true
 
 theorem holding (w : World) (hf : Findings w) : Excepted w := by

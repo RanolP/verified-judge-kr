@@ -182,7 +182,10 @@
    "model": "payer := some .partnershipShare\ndate := some 20040430",
    "goal": "PartnershipExitIncome w",
    "proof": "exact ⟨hf.f1, Or.inl ⟨_, hf.f2, by decide⟩⟩",
-   "note": "같은 날 선고된 2012두8977도 같은 법리를 말하지만 어느 쪽도 다른 쪽을 인용하지 않아, 이 판결의 법리(s17, s18)로 증명한 것으로 센다. 2009년 수용으로 얻은 이득과 귀속연도는 말하지 않는다."
+   "note": "같은 날 선고된 2012두8977도 같은 법리를 말하지만 어느 쪽도 다른 쪽을 인용하지 않아, 이 판결의 법리(s17, s18)로 증명한 것으로 센다. 2009년 수용으로 얻은 이득과 귀속연도는 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

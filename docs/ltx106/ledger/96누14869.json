@@ -142,22 +142,45 @@
      "name": "f1",
      "src": "s19",
      "quote": "건축물의 과세시가표준액이 그 부속토지인 이 사건 토지의 과세시가표준액의 100분의 10에 미달한다는 것",
-     "prop": "w.ratioBelowPct = some 10"
+     "prop": "w.ratioBelowPct = some 10",
+     "note": "앞서 본 기준(s12-s14: 과세기준일 현재, 시설물 가액 제외)으로 셈한 비율이다. 그 기준은 상고이유 제2점으로 다투어졌고 법리 ratio_at_tax_date로 적었다."
     },
     {
      "name": "f2",
      "src": "s9",
      "quote": "1994년도 종합토지세 과세분",
      "prop": "19940101 ≤ w.taxDate ∧ w.taxDate ≤ 19941231"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "서울특별시내의 공업단지나 공업지역이 아닌 상업지역에 위치하고 있고",
+     "prop": "w.outsideIndustrial = true"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "ratio_at_tax_date"
+   ],
    "status": "proved",
-   "goal": "¬ AggBuilding w",
-   "proof": "intro h\nexact h.2.1 ⟨10, hf.f1, by\n  unfold ratioThreshold\n  rw [if_pos (Nat.lt_of_le_of_lt hf.f2.2 (by decide))]\n  decide⟩",
-   "model": "ratioBelowPct := some 10\ntaxDate := 19940601",
-   "same_case_doctrine": []
+   "goal": "¬ w.otherClass → GeneralAgg [.building, .repairYard, .factory] w",
+   "proof": "refine fun ho => ⟨?_, ho⟩\nintro b hb\nsimp only [List.mem_cons, List.mem_nil_iff, or_false] at hb\nrcases hb with rfl | rfl | rfl\n· intro h\n  exact h.2.1 ⟨10, hf.f1, by\n    unfold ratioThreshold\n    rw [if_pos (Nat.lt_of_le_of_lt hf.f2.2 (by decide))]\n    decide⟩\n· intro h\n  exact absurd (Nat.le_trans h.1 hf.f2.2) (by decide)\n· intro h\n  have := h.2.1\n  rw [hf.f3] at this; simp at this",
+   "model": "ratioBelowPct := some 10\ntaxDate := 19940601\noutsideIndustrial := true",
+   "same_case_doctrine": [
+    "ratio_at_tax_date"
+   ],
+   "strength": {
+    "goal_matches": "s19의 결론은 비율이 10%에 미달해 공장인지와 관계없이 종합합산과세대상이라는 것이다. 자동차정비용 토지(s9, s10)와 공장(s19)은 목표에 들어 있고, 그 밖의 사유는 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제194조의14 제1항 제3호",
+      "quote": "건축물의 과세시가표준액이 당해 부속토지의 과세시가표준액의 100분의 10에 미달하는 건축물",
+      "via": "96누14869 s12"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

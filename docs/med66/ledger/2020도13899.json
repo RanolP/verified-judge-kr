@@ -124,7 +124,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "fictitious_patient"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -225,7 +225,7 @@
      "name": "f2",
      "src": "s18",
      "quote": "소송계속중인 1982.5.22에 이르러 이 사건 과세처분의 각 과세표준, 세율, 세액의 산출근거를 기재한 납세고지서를 다시 원고에게 송달하였다",
-     "prop": "w.suppliedDuringSuit = true"
+     "prop": ".lateSupply ∈ w.cureFacts"
     },
     {
      "name": "f3",
@@ -238,17 +238,21 @@
     "src": "s21",
     "quote": "이 과세처분의 하자가 치유되었다고 보기 어렵다고 판시한 조치는 정당하여"
    },
-   "model": "suppliedDuringSuit := true\nmissing := [.basis]\nnoticeDate := some 19780817",
+   "model": "cureFacts := [.lateSupply]\nmissing := [.basis]\nnoticeDate := some 19780817",
    "same_case_doctrine": [
     "late_supply"
    ],
-   "goal": "LateSupplyUncured w",
-   "proof": "refine ⟨.core .basis (by decide) (fun _ h => ?_), hf.f1, hf.f2⟩\nobtain ⟨_, d, _, hd, _, hlate, _⟩ := h\nobtain ⟨d', hd', hle⟩ := hf.f3\nrw [hd'] at hd\ncases hd\nexact absurd (Nat.le_trans hlate hle) (by decide)",
+   "goal": "(∀ c ∈ w.cureFacts, c = .lateSupply) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.basis, .core .basis (by decide) (fun _ hb => ?_), Or.inl hf.f1, ?_⟩\n· obtain ⟨_, d, _, hd, _, hlate, _⟩ := hb\n  obtain ⟨d', hd', hle⟩ := hf.f3\n  rw [hd'] at hd\n  cases hd\n  exact absurd (Nat.le_trans hlate hle) (by decide)\n· rintro ⟨c, hc, hx⟩\n  rw [h c hc] at hx\n  exact hx",
    "doctrines_used": [
+    "omission_unlawful",
     "late_supply"
    ],
-   "note": "치유 다툼 가운데 소송 계속 중 보정으로는 치유되지 않는다는 점을 증명한다. 앞서 보낸 서면 등 다른 치유 사유가 없다는 것까지 말하지는 않는다.",
-   "assessments": []
+   "note": "소송 계속 중의 보완 통지(f2)가 있어도 위법하다는 것까지 증명한다. 원심은 피고가 든 오랜 기간(4년)의 경과로도 치유되지 않는다고 했고 대법원이 이를 받아들였는데(s26·s27), 목표는 그 사정을 다루지 않는다.",
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

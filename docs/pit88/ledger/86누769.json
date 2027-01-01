@@ -107,7 +107,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여",
+     "quote": "원고는 1979.3.21 소외 조남석에게 본건 부동산을 대금 37,000,000원에 매각하여, 그 대금중 위 대위변제 금액을 제외한 잔액 16,480,000원을 원고의 채권 6,200,000원과 위 정일용의 채권 25,350,000원에 안분비례하여 원고가 그중 3,238,542원을 차지하였다",
      "prop": "w.form = some .securityLiquidation"
     },
     {
@@ -119,18 +119,23 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security_liquidation"
    ],
    "model": "form := some .securityLiquidation",
    "conclusion": {
     "src": "s12",
     "quote": "원심의 판단은 정당"
    },
-   "note": "담보의 목적으로 본등기를 받았다가 매각해 안분한 사실(s9)에서 환가처분으로 둠.",
+   "note": "담보의 목적으로 본등기를 받았다가 매각해 안분한 사실(s9)에서 환가처분으로 둠. 법원은 소득이 없으므로 과세대상인 양도가 아니라고 했고(s12), 증명은 담보권의 실행이라는 법리에서 같은 결론을 낸다.",
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
+   "same_case_doctrine": [
+    "security_liquidation"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

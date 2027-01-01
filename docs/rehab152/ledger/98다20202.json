@@ -92,16 +92,24 @@
     }
    ],
    "model": "confirmed := some false",
-   "goal": "¬ Forfeited w",
+   "goal": "¬ ForfeitBase w",
    "status": "proved",
-   "proof": "exact not_forfeited_of_unconfirmed w hf.f1",
-   "doctrines_used": [
-    "unconfirmed_no_forfeit"
-   ],
-   "note": "신고하지 않았다는 것은 \"하지 아니한 것이라고 하더라도\"라는 가정이어서 전제로 옮기지 않았다. \"실권되지 아니한다\"는 말은 법리 문장(s8)에 있고, 결론 문장은 통상의 소로 청구할 수 있다는 것이다.",
-   "same_case_doctrine": [
-    "unconfirmed_no_forfeit"
-   ]
+   "proof": "intro f; have := f.1; simp [hf.f1] at this",
+   "doctrines_used": [],
+   "note": "신고하지 않았다는 것은 \"하지 아니한 것이라고 하더라도\"라는 가정이어서 전제로 옮기지 않았다. \"실권되지 아니한다\"는 말은 법리 문장(s8)에 있고, 결론 문장은 통상의 소로 청구할 수 있다는 것이다. 실권은 인가가 있는 때에 생긴다는 제241조의 문언만으로 서므로 법리 대신 조문을 근거로 달았다. (검토) 결론 문장(s9)은 폐지결정이 확정된 뒤 통상의 소로 청구할 수 있다는 것까지 말한다. 그 부분은 규칙에 없어, 실권의 요건인 인가가 없다는 약한 목표로 바꾸었다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "회사정리법",
+      "article": "제241조",
+      "quote": "정리계획의 인가가 있는 때에는 계획의 규정 또는 본법의 규정에 의하여 인정된 권리를 제외하고 회사는 모든 정리채권과 정리담보권에 관하여 그 책임을 면한다",
+      "via": "2001다3122 s8"
+     }
+    ]
+   },
+   "assessments": []
   }
  ]
 }

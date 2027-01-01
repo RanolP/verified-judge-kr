@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.closedOn = some 19821231
   /-- [s7] 원문: "같은 달 31. 폐업하였는데" -/
   f3 : w.date = 19821231
-  /-- [s7] 원문: "트랙타와 트레일러가 1983.5.6. 및 5.24. 각 소외인에게 경락된 사실" -/
+  /-- [s7] 원문: "위 소외 회사의 잔존재화의 일부인 트랙타와 트레일러가 1983.5.6. 및 5.24. 각 소외인에게 경락된 사실" -/
   f4 : w.heldAtClosure = some true
   /-- [s7] 원문: "트랙타와 트레일러" -/
   f5 : w.object = some .movable

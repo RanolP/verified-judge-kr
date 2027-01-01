@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: excuse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "위 회사가 체납하였으나 위 2005. 12. 12.자 납부통지 당시 누락한 부가가치세 등에 관하여 원고들과" -/
   f1 : w.tax = .national
@@ -35,18 +35,18 @@ structure Findings (w : World) : Prop where
   f3 : (w.claim .review).made = false
   /-- [s36] 원문: "2는 제1차 처분에 관하여만 전심절차를 거쳤고" -/
   f4 : (w.claim .tribunal).made = false
+  /-- [s25] 원문: "2를 제2차 납세의무자로 추가지정하고 그들의 각 출자지분에 해당하는 세액을 납부통지" -/
+  f5 : w.priorPair = some .secondaryRounds
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s39] 원문: "그 사유가 공통되고" -/
-  a1 : w.commonGround
   /-- [s39] 원문: "사실상 필요한 심리를 하여 이를 재고, 시정할 수 있는 기회가 있었다고 봄이 상당할 뿐만 아니라" -/
   a2 : w.opportunity
   /-- [s39] 원문: "별도로 전심절차를 밟게 하는 것은 비용과 시간의 측면에서 무의미하며 원고들에게 가혹한 것으로 보인다" -/
   a3 : w.harsh
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w := by
-  exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3)
+  exact exhaustOk_of_excused w (.general hf.f2 ha.a2 ha.a3 (by simp [IndependentPair, hf.f5]))
 
 #assert_no_extra_axioms holding
 
@@ -54,12 +54,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w
 def model : World :=
   { World.base with
     priorMerits := true
-    commonGround := True
     opportunity := True
-    harsh := True }
+    harsh := True
+    priorPair := some .secondaryRounds }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial, trivial⟩⟩
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

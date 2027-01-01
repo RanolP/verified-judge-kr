@@ -23,7 +23,7 @@ namespace I1
 [s39] 원문: "위 피고의 위 주장은 이유 있고, 따라서 원고의 위 주장은 더 나아가 살필 필요없이 이유 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s39] 원문: "원고가 위 피고로부터 이 사건 매매 부지를 인도받은 후 즉시 또는 6월 이내에 하자를 발견하여" -/
   f1 : w.basis = some .saleDefect
@@ -33,16 +33,13 @@ structure Findings (w : World) : Prop where
   f3 : w.noticedIn6 = some false
   /-- [s40] 원문: "피고 기아자동차가 이 사건 부지의 오염 및 폐기물 등 매립현황 전부에 관하여 알고 있었다는 점을 인정하기 부족하고 달리 이를 인정할 증거가 없으므로" -/
   f4 : w.sellerKnew ≠ some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
   /-- [s39] 원문: "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고" -/
-  a1 : w.sellerMerchant
+  f5 : w.sellerCompany = some true
   /-- [s39] 원문: "원고와 위 피고가 각 회사인 사실은 앞에서 본 바와 같고" -/
-  a2 : w.buyerMerchant
+  f6 : w.buyerCompany = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Cut w := by
-  exact ⟨⟨ha.a1, ha.a2, Or.inl hf.f1, 19931221, Or.inl hf.f2, by decide⟩, Or.inr (Or.inl hf.f3)⟩
+theorem holding (w : World) (hf : Findings w) : Cut w ∧ w.sellerKnew ≠ some true := by
+  exact ⟨⟨⟨Or.inr hf.f5, Or.inr hf.f6, Or.inl hf.f1, 19931221, Or.inl hf.f2, by decide⟩, Or.inr (Or.inl hf.f3)⟩, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,11 +49,11 @@ def model : World :=
     basis := some .saleDefect
     contracted := ⟨some 19931221, none⟩
     noticedIn6 := some false
-    sellerMerchant := True
-    buyerMerchant := True }
+    sellerCompany := some true
+    buyerCompany := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

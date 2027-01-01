@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s12] 원문: "주권의 발행 여부에 관계없이 상속세및증여세법상 증여의제에 해당한다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: uncertificated_share
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -41,8 +43,7 @@ structure Assessments (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ ¬ Unilateral w := by
   refine ⟨?_, ?_⟩
-  · have _ := hf.f4
-    refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
+  · refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
     · simp [Has, hf.f1]
     · simp [Target, hf.f2]
     · simp [Recorded, hf.f3]
@@ -57,7 +58,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

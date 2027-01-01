@@ -103,7 +103,8 @@
      "src": "s8",
      "quote": "피고인에게는 술에 취한 상태에서 운전하였다고 인정할 만한 상당한 이유가 있었다고도 볼 수 없다고 판단하여",
      "prop": "¬ w.suspicion",
-     "note": "원심의 판단이고 같은 문장에서 대법원이 '조치는 옳고'로 수긍했다. Rules.lean은 '술에 취한 상태에서 운전하였다고 인정할 만한 상당한 이유'와 벌칙의 '술에 취한 상태에 있다고 인정할 만한 상당한 이유'를 suspicion 하나로 받는다."
+     "note": "원심의 판단이고 같은 문장에서 대법원이 '조치는 옳고'로 수긍했다. Rules.lean은 '술에 취한 상태에서 운전하였다고 인정할 만한 상당한 이유'와 벌칙의 '술에 취한 상태에 있다고 인정할 만한 상당한 이유'를 suspicion 하나로 받는다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Refusal w",
@@ -111,10 +112,13 @@
     "suspicion"
    ],
    "status": "proved",
-   "proof": "refine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, ha.a1]",
+   "proof": "refine not_refusal_of_not_subject w ?_\nsimp [RefusalSubject, Suspicion, Art109Era, byVersion, hf.f1, hf.f2, ha.a1]",
    "model": "lawBefore := some 5712\npenalty := some .art107_2",
    "note": "'피고인이 음주상태에서 운전하였다고 인정하기에 부족'하다는 원심 판단은 World 어휘로 옮기지 못했다(vocabulary_gaps). 측정 요구의 방법과 반응을 인정한 구절은 없다('이 사건 음주측정거부 당시의 상황'이라는 표현뿐).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

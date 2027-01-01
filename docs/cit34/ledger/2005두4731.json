@@ -147,7 +147,19 @@
    "same_case_doctrine": [],
    "goal": "GroundMet w",
    "proof": "simp only [GroundMet, hf.f1]\nexact Or.inl (Or.inl ⟨2000, hf.f2, by decide⟩)",
-   "doctrines_used": []
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제62조 제1항 제10호",
+      "quote": "납세지 관할세무서장으로부터 국세결손처분을 받은 채무자에 대한 채권",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "16810"
+     }
+    ]
+   }
   },
   {
    "id": "2005두4731-3",

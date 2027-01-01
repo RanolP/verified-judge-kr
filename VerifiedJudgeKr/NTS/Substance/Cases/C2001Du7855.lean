@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : .behind ∈ w.operated
   /-- [s9] 원문: "1994.분부터 1997.분까지" -/
   f4 : w.date = some 19971231
-  /-- [s9] 원문: "원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과" -/
+  /-- [s9] 원문: "피고들은 1999. 6. 8.부터 같은 해 7. 14.까지 사이에, 이 사건 회사의 수입으로 계상한 변리사업무 수입금액을 원고들의 사업수입으로 보아, 원고들에게 1994.분부터 1997.분까지의 종합소득세를 부과" -/
   f5 : w.taxed = some .behind
 
 theorem holding (w : World) (hf : Findings w) : PatentIncomeToIndividual w := by

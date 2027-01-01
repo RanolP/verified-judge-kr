@@ -22,13 +22,13 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s12] 원문: "등기 등을 요하는 재산에 해당하지 아니한다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: target_legal_registry
+이 판결이 스스로 세운 법리로 증명함: presale_right
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "판시 아파트당첨권이" -/
-  f1 : w.asset = .contractualClaim
+  f1 : w.asset = .presaleRight
 
 theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
   intro h
@@ -40,7 +40,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := .contractualClaim }
+    asset := .presaleRight }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

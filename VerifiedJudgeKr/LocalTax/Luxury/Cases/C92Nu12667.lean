@@ -54,8 +54,8 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.t
     intro a hm
     simp at hm
     rcases hm with rfl | rfl
-    · exact ⟨hf.f2, ha.a1⟩
-    · exact ⟨hf.f3, ha.a2⟩
+    · exact ⟨hf.f2, Or.inl ha.a1⟩
+    · exact ⟨hf.f3, Or.inl ha.a2⟩
   · simpa [ValueOver, std85, std80, std75] using hf.f4
   · simp [ValueOver, std85, std80, std75]
 

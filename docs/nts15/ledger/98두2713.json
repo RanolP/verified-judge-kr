@@ -106,20 +106,25 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "국세청장이 이 사건 과세처분 이후인 1996. 4. 30.",
-     "prop": "w.statementAfterDisposition = true"
+     "quote": "이 사건과 직접적 관련이 없는 사례에 관하여 질의하고 이에 대하여 국세청장이 이 사건 과세처분 이후인 1996. 4. 30. 기술사업용역의 부가가치세 면제에 관한 일반적인 법규해석을 회신한 사실을 인정",
+     "prop": "w.reliedActs = [.generalReply]",
+     "note": "원심이 인정한 사실이다. 회신은 처분보다도 뒤였다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "reliance_act"
+    "general_reply"
    ],
-   "note": "회신(1996. 4. 30.)이 과세처분보다 뒤라는 선후만으로 증명했다. 법원이 든 이유는 일반적 법규해석이라는 것이다.",
+   "note": "종전에는 회신이 처분보다 뒤라는 선후로 증명했다. 법원이 든 이유(직접 관련 없는 사례의 질의에 대한 일반적 법규해석)로 바꾸었다.",
    "status": "proved",
    "goal": "¬ AuthorityBreach w",
-   "proof": "exact no_authority_of_later_statement w hf.f1",
-   "model": "statementAfterDisposition := true",
-   "same_case_doctrine": []
+   "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
+   "model": "reliedActs := [.generalReply]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 과세처분이 신의성실의 원칙에 위배되지 않는다는 것뿐이다"
+   }
   }
  ]
 }

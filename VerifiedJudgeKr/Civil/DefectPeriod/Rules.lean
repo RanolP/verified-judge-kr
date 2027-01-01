@@ -45,7 +45,7 @@ def onDay (d : Date) : Span := ⟨some d, some d⟩
 
 /-- 권리자가 행사하는 권리의 근거(사실: 판결문이 적은 청구원인·계약관계). -/
 inductive Basis
-  /-- 권리 전부가 타인에게 속한 매매(민법 제570조·제571조). -/
+  /-- 산 권리 전부를 취득하지 못했거나 잃은 매매·경매(민법 제570조·제571조·제576조, 경매는 제578조). -/
   | wholeRight
   /-- 권리의 일부가 타인에게 속한 매매(민법 제572조). -/
   | partialRight
@@ -160,6 +160,10 @@ structure World where
   sellerKnew : Option Bool
   /-- 계약 조항이 다음 둘을 모두 적었다: 하자로 판명되면 어떠한 경우라도 매도인이 대체·배상한다, 일정한 기간 품질을 보증한다. -/
   absoluteWarranty : Option Bool
+  /-- 매도인이 회사다(사실). -/
+  sellerCompany : Option Bool := Option.none
+  /-- 매수인이 회사다(사실). -/
+  buyerCompany : Option Bool := Option.none
 
 /-! ## 기간 계산
 
@@ -237,18 +241,18 @@ def StartFrom (w : World) (d : Date) : Prop :=
   (w.basis = some .work ∧
     (w.delivered.notBefore = some d ∨ w.finished.notBefore = some d))
 
-/-- [법리] 시운전·성능검사를 마쳐야 일이 끝나는 기계 제작·설치 도급에서 그 검사를 마치지 못했으면
+/-- [법리 trial_run] 시운전·성능검사를 마쳐야 일이 끝나는 기계 제작·설치 도급에서 그 검사를 마치지 못했으면
 제670조의 기간은 진행하지 않는다(93다60632). -/
 def NotStarted (w : World) : Prop :=
   w.basis = some .work ∧ w.workKind = some .other ∧ w.trialAgreed = some true ∧ w.trialDone = some false
 
 /-! ## 기간의 길이 -/
 
-/-- 제671조 제1항 단서의 재료다. [법리] 철근콘크리트 건물도 여기에 든다(79다1336). -/
+/-- 제671조 제1항 단서의 재료다. [법리 concrete] 철근콘크리트 건물도 여기에 든다(79다1336, 2011다46036). -/
 def Durable (w : World) : Prop :=
   (∃ m, w.material = some m ∧ m ≠ .wood) ∨ (w.material = none ∧ w.similarMaterial)
 
-/-- 법정기간이 `n`월을 넘지 않는다. -/
+/-- 법정기간이 `n`월을 넘지 않는다(제573조~제575조, 제582조, 제670조, 제671조 제1항). -/
 def AtMost (w : World) (n : Nat) : Prop :=
   ((w.basis = some .partialRight ∨ w.basis = some .shortage ∨ w.basis = some .encumbered) ∧ 12 ≤ n) ∨
   ((w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧ 6 ≤ n) ∨
@@ -256,7 +260,8 @@ def AtMost (w : World) (n : Nat) : Prop :=
     ((w.workKind = some .other ∧ 12 ≤ n) ∨
      (w.workKind = some .structure_ ∧ (120 ≤ n ∨ (w.material = some .wood ∧ 60 ≤ n)))))
 
-/-- 법정기간이 `n`월 이상이다. 재료를 모르는 공작물은 5년까지만 말할 수 있다. -/
+/-- 법정기간이 `n`월 이상이다(제573조~제575조, 제582조, 제670조). [법리 structure_special] 공작물의 수급인에게는 제670조의 1년이 아니라
+제671조 제1항의 5년·10년이 적용된다(87다카2083, 96다44242). 재료를 모르는 공작물은 5년까지만 말할 수 있다. -/
 def AtLeast (w : World) (n : Nat) : Prop :=
   ((w.basis = some .partialRight ∨ w.basis = some .shortage ∨ w.basis = some .encumbered) ∧ n ≤ 12) ∨
   ((w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧ n ≤ 6) ∨
@@ -264,8 +269,10 @@ def AtLeast (w : World) (n : Nat) : Prop :=
     (n ≤ 12 ∨ (w.workKind = some .structure_ ∧ (n ≤ 60 ∨ (Durable w ∧ n ≤ 120)))))
 
 /-- 이 권리에는 제573조·제575조 제3항·제582조·제670조·제671조의 기간이 없다.
-* 제570조·제571조의 권리에는 기간을 정한 조문이 없다.
-* 채무불이행 책임과 감리계약의 책임은 이 조문들의 권리가 아니다. [법리] 감리계약은 위임의 성격을 갖는다. -/
+* 산 권리 전부를 취득하지 못했거나 잃은 때의 권리(제570조·제571조·제576조·제578조)에는 기간을 정한 조문이 없다. 제573조는 "전조의 권리",
+  곧 일부가 타인에게 속한 때(제572조)만, 제575조 제3항은 같은 조의 권리만 말한다.
+* 채무불이행 책임과 감리계약의 책임은 이 조문들의 권리가 아니다. 제670조 제1항은 "전3조의 규정에 의한" 수급인의 담보책임만 말하고,
+  [법리 supervision_not_work] 감리계약은 도급이 아니라 위임의 성격을 갖는다(2000다40001, 2000다19342). -/
 def NoPeriod (w : World) : Prop :=
   w.basis = some .wholeRight ∨ w.basis = some .breach ∨ w.basis = some .supervision
 
@@ -275,7 +282,9 @@ def NoPeriod (w : World) : Prop :=
 [법리] 하자의 보수를 요구했으면 그에 갈음하는 손해배상청구권의 기간도 지킨 것이다(90가합21137).
 그래서 재판 외의 요구(`demanded`)와 재판상 청구(`sued`)를 똑같이 본다. -/
 
-/-- 늦어도 `e`에는 권리를 행사했다. -/
+/-- 늦어도 `e`에는 권리를 행사했다. 재판 외의 요구와 재판상 청구를 똑같이 본다([법리 extrajudicial] 매도인의 담보책임 84다카2344·2003다20190,
+[법리 extrajudicial_work] 수급인의 담보책임 88다카31866·2000다15371). [법리 repair_keeps_damages] 보수를 요구했으면 그에 갈음하는
+손해배상청구권의 기간도 지킨 것이다(90가합21137). -/
 def ExercisedBy (w : World) (e : Date) : Prop := w.demanded.by_ = some e ∨ w.sued.by_ = some e
 
 /-- `e` 전에는 재판상으로도 재판 외에서도 행사하지 않았다. `e`는 두 날 가운데 이른 날이다(달력에 없는 수가
@@ -321,8 +330,8 @@ def Lapsed (w : World) : Prop :=
 def ClauseBarred (w : World) : Prop :=
   w.concealed = some true ∧ w.hidden = some true ∧ w.lossAfterClause = some true
 
-/-- 약정한 담보책임기간이 지나 책임을 묻지 못한다. [법리] 하자의 발생기간을 정한 조항(87다카2083)과
-보증증서의 조건을 적은 조항(96다4442)은 권리행사기간을 줄이지 않는다.
+/-- 약정한 담보책임기간이 지나 책임을 묻지 못한다. [법리 clause_occurrence] 하자의 발생기간을 정한 조항(87다카2083)과
+[법리 clause_bond] 보증증서의 조건을 적은 조항(96다4442)은 권리행사기간을 줄이지 않는다.
 상대방이 하자를 알고 숨기지 않았다는 인정이 있어야 한다(없으면 어느 쪽도 끌어내지 않는다). -/
 def ClauseLapsed (w : World) : Prop :=
   ∃ n s e, w.clause = some (.liability n) ∧ StartBy w s ∧ NotExercisedBefore w e ∧ Past s e n ∧
@@ -337,32 +346,39 @@ def SetOffOk (w : World) : Prop :=
 
 /-! ## 소멸시효와의 관계 -/
 
-/-- [법리] 매도인의 하자담보책임의 손해배상청구권에는 제척기간과 따로 민법 제162조 제1항의 10년 시효가 적용되고,
-특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266). 해제권·보수청구권에는 쓰지 않는다.
+/-- [법리 prescription_parallel] 매도인의 하자담보책임의 손해배상청구권에는 제척기간과 따로 민법 제162조 제1항의 10년 시효가 적용되고,
+특별한 사정이 없으면 목적물을 인도받은 때부터 진행한다(2011다10266, 2017다265389). 두 판결 모두 특정물의 매매라 종류매매(제581조)는 넣지
+않았다. 해제권·보수청구권에는 쓰지 않는다.
 수급인의 책임에도 시효가 적용되나(2011다56491) 기산점을 그 판결이 말하지 않아 옮기지 않았다.
 재판 외의 요구는 제척기간을 지키지만 시효에는 최고일 뿐이어서 6월 안에 소를 내야 중단의 효력이 있다(민법 제174조).
 그래서 소 제기가 10년에서 6월이 더 지난 뒤면 재판 외 요구가 있었는지 묻지 않고, 그 전이면 재판 외 요구도 없어야 한다.
 승인·압류 등 다른 중단 사유와 정지는 보지 않는다. -/
 def Prescribed (w : World) : Prop :=
-  (w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧
+  w.basis = some .saleDefect ∧
   ∃ s, w.delivered.by_ = some s ∧ 19600101 ≤ s ∧
     ((∃ e, w.sued.notBefore = some e ∧ Past s e 126) ∨ (∃ e, NotExercisedBefore w e ∧ Past s e 120))
 
 /-! ## 상인 사이의 매매: 상법 제69조 -/
 
+/-- 매도인이 상인이다. 회사는 상행위를 하지 않아도 상인으로 본다(상법 제5조 제2항). -/
+def SellerTrader (w : World) : Prop := w.sellerMerchant ∨ w.sellerCompany = some true
+
+/-- 매수인이 상인이다(상법 제5조 제2항). -/
+def BuyerTrader (w : World) : Prop := w.buyerMerchant ∨ w.buyerCompany = some true
+
 /-- 상법 제69조 제1항의 적용 대상이다: 당사자가 모두 상인인 매매에서 하자·수량부족의 담보책임을 묻는 것.
 * [법리] 매수인만 상인인 매매에는 적용되지 않는다(93다7174).
 * [법리] 부대체물의 제작물공급은 도급의 성격이 강해 적용되지 않는다(86다카2446). 그런 계약은 `basis = work`다.
 * 상법 시행(1963. 1. 1.) 뒤의 매매여야 한다. 계약이나 수령의 날이 판결문에 없으면 끌어내지 않는다.
-* [법리] 불완전이행 책임에는 적용되지 않는다(2013다522). -/
+* [법리 breach_outside69] 불완전이행 책임에는 적용되지 않는다(2013다522). -/
 def MerchantSale (w : World) : Prop :=
-  w.sellerMerchant ∧ w.buyerMerchant ∧
+  SellerTrader w ∧ BuyerTrader w ∧
   (w.basis = some .saleDefect ∨ w.basis = some .kindDefect ∨ w.basis = some .shortage) ∧
   ∃ d, (w.contracted.notBefore = some d ∨ w.delivered.notBefore = some d) ∧ 19630101 ≤ d
 
 /-- 검사·통지를 제대로 하지 않았다.
 * 바로 발견할 수 있는 하자: 지체 없는 검사와 즉시 통지가 없었다.
-* 수령 후 6월 안에 발견하여 통지한 일이 없다. [법리] 6월 안에 발견할 수 없었던 하자라도 같다(98다1584).
+* 수령 후 6월 안에 발견하여 통지한 일이 없다. [법리 six_months_absolute] 6월 안에 발견할 수 없었던 하자라도 같다(98다1584).
 * 즉시 발견할 수 없는 하자를 6월 뒤에 발견했거나, 발견하고 즉시 통지하지 않았다. -/
 def NoticeFailed (w : World) : Prop :=
   (w.hidden = some false ∧ ¬ w.promptNotice) ∨
@@ -374,7 +390,8 @@ def NoticeFailed (w : World) : Prop :=
 def Cut (w : World) : Prop := MerchantSale w ∧ NoticeFailed w
 
 /-- 상법 제69조 제1항이 막지 않는 사유: 매도인의 악의(제2항), 달리 정한 약정.
-[법리] 제69조 제1항은 임의규정이라 약정으로 달리 정할 수 있다(2008다3671). -/
+[법리 art69_optional] 제69조 제1항은 임의규정이라 약정으로 달리 정할 수 있고, 어떠한 경우라도 배상한다는 조항과 품질보증 조항이 함께 있으면
+검사·통지를 하지 않아도 책임을 묻기로 한 것이다(2008다3671). -/
 def Exempt69 (w : World) : Prop := w.sellerKnew = some true ∨ w.absoluteWarranty = some true
 
 /-- 검사·통지 의무를 다했다. 지체 없이 검사했어도 숨은 하자를 6월 안에 발견하지 못했으면 다한 것이 아니다(98다1584). -/
@@ -409,7 +426,7 @@ theorem not_cut_of_basis (w : World) (h : w.basis = some .work ∨ w.basis = som
   rcases h with h | h <;> simp [h] at hb
 
 /-- 한쪽이라도 상인이 아니면 상법 제69조가 적용되지 않는다. -/
-theorem not_cut_of_not_merchant (w : World) (h : ¬ w.sellerMerchant ∨ ¬ w.buyerMerchant) : ¬ Cut w :=
+theorem not_cut_of_not_merchant (w : World) (h : ¬ SellerTrader w ∨ ¬ BuyerTrader w) : ¬ Cut w :=
   fun c => h.elim (· c.1.1) (· c.1.2.1)
 
 /-- 토지·건물 등 공작물의 담보책임기간은 5년보다 짧지 않다(제670조의 1년이 아니다). -/
@@ -486,6 +503,16 @@ example : ¬ Lapsed { World.base with
   rintro (⟨s, e, n, hs, _⟩ | ⟨hb, _⟩)
   · simp [StartBy, World.base, Span.none] at hs
   · simp at hb
+
+/-- 두 회사의 매매라는 사실에서 상인 사이의 매매가 나온다. 한쪽이 회사인지 모르면 나오지 않는다. -/
+example : MerchantSale { World.base with
+    basis := some .saleDefect, contracted := onDay 20020215, sellerCompany := some true, buyerCompany := some true } :=
+  ⟨Or.inr rfl, Or.inr rfl, Or.inl rfl, 20020215, Or.inl rfl, by decide⟩
+example : ¬ MerchantSale { World.base with
+    basis := some .saleDefect, contracted := onDay 20020215, sellerCompany := some true } := by
+  rintro ⟨_, h | h, _⟩
+  · exact h
+  · simp [World.base] at h
 
 /-- 반례: 달력에 없는 수(5월 99일)를 "행사하지 않은 날"의 증인으로 쓰지 못한다. -/
 example : ¬ NotExercisedBefore { World.base with

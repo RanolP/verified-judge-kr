@@ -209,27 +209,36 @@
      "quote": "위 각 무도유흥음식점 영업장소인 건축물과 그 건물에 부속된 토지에 대하여는",
      "prop": "w.object = .building",
      "note": "이 쟁점은 그 가운데 건축물 부분이다. 부속토지는 쟁점 2에서 다룬다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서",
-     "prop": "w.inSubstance",
-     "note": "원심의 판단이고 대법원이 s18에서 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'라고 받아들였다."
+     "name": "f8",
+     "src": "s9",
+     "quote": "무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채",
+     "prop": "w.facilitiesKept = true"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "기존의 영업허가를 유지하여 재개발이 완료된 후 신축되는 건물에 영업허가를 활용할 목적으로, 무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채 약 6개월마다 휴업신고를 계속하여 온 사실",
+     "prop": "w.closureReported = true"
     }
    ],
+   "assessments": [],
    "goal": "Heavy w",
    "doctrines_used": [
-    "venue_substance"
+    "closed_kept"
    ],
    "status": "proved",
-   "proof": "refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inl ?_) (Or.inr (Or.inl ?_))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [hf.f7]\n· simp [hf.f7]",
-   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\ninSubstance := True",
+   "proof": "refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr (Or.inl ⟨hf.f8, hf.f9⟩)) (Or.inl ?_) (Or.inr (Or.inl ?_))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [hf.f7]\n· simp [hf.f7]",
+   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\nfacilitiesKept := true\nclosureReported := true",
    "same_case_doctrine": [
-    "venue_substance"
-   ]
+    "closed_kept"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16~s18의 결론은 건축물과 부속토지에 중과세율을 적용한 재산세를 부과하여야 한다는 것이고, 이 쟁점은 건축물이다. 재산세를 중과하지 않을 다른 사정은 주장도 판단도 없다."
+   },
+   "note": "영업장으로서의 실체가 있다는 판단(다툰 점)을 전제에서 빼고, 기본시설을 그대로 두고 휴업신고를 계속했다는 사실에서 끌어냈다. 그 한 걸음을 말한 다른 판결은 찾지 못했다."
   },
   {
    "id": "89누3922-2",
@@ -288,34 +297,75 @@
      "quote": "그 건축물에 부속된 토지 862.8 평방미터중",
      "prop": "w.object = .land",
      "note": "이 쟁점의 과세 물건은 토지다. 그 토지가 고급오락장의 부속토지인지는 a2(판단)로 받는다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "그 건물의 사실상의 현황이 무도유흥음식점 영업장으로서의 실체를 구비하고 있는 것으로서",
-     "prop": "w.inSubstance",
-     "note": "원심의 판단이고 대법원이 s18에서 '원심의 위와 같은 사실인정과 판단은 정당한 것으로 수긍이 되고'라고 받아들였다."
     },
     {
-     "name": "a2",
+     "name": "f8",
+     "src": "s9",
+     "quote": "무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채",
+     "prop": "w.facilitiesKept = true"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "기존의 영업허가를 유지하여 재개발이 완료된 후 신축되는 건물에 영업허가를 활용할 목적으로, 무도장등 기본시설을 철거하지 아니하고 그대로 존치하여 둔채 약 6개월마다 휴업신고를 계속하여 온 사실",
+     "prop": "w.closureReported = true"
+    },
+    {
+     "name": "f10",
+     "src": "s9",
+     "quote": "서울 종로구 서린동 115의 1 및 112 양 지상건물",
+     "prop": "w.siteOfBuilding = true"
+    },
+    {
+     "name": "f11",
      "src": "s23",
-     "quote": "이것만을 고급오락장용 건축물에 부속된 토지로 보아 재산세의 세액을 산출하였는 바, 관계증거와 기록에 의하면 원심의 이와 같은 판단은 정당한 것으로 수긍이 되고",
-     "prop": "w.attachedLand",
-     "note": "연면적 비율로 안분한 262.67㎡ 부분에 관한 판단이다. 안분 계산(862.8㎡ × 1327.79/4361.39)은 World에 옮길 어휘가 없다."
+     "quote": "그 건축물에 부속된 토지 862.8 평방미터",
+     "prop": "w.siteArea = some (.m2 8628000)"
+    },
+    {
+     "name": "f12",
+     "src": "s23",
+     "quote": "그 건축물의 연면적을 4361.39평방미터로",
+     "prop": "w.buildingTotal = some (.m2 43613900)"
+    },
+    {
+     "name": "f13",
+     "src": "s23",
+     "quote": "고급오락장용 건축물의 면적을 1327.79평방미터로",
+     "prop": "w.venueBuilding = some (.m2 13277900)"
+    },
+    {
+     "name": "f14",
+     "src": "s23",
+     "quote": "비율에 해당하는 토지를 262.67평방미터",
+     "prop": "w.taxedSite = some (.m2 2626700)"
     }
    ],
-   "goal": "Heavy w",
+   "assessments": [],
+   "goal": "(Heavy w ∧ SiteShare w)",
    "doctrines_used": [
-    "venue_substance"
+    "closed_kept"
    ],
    "status": "proved",
-   "proof": "refine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr ha.a1) (Or.inr ha.a2) (Or.inr (Or.inr (Or.inl ?_)))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [LawV, inForce, hf.f3]",
-   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\nobject := .land\ninSubstance := True\nattachedLand := True",
+   "proof": "refine ⟨?_, _, _, _, _, hf.f11, hf.f12, hf.f13, hf.f14, by decide, by decide⟩\nrefine heavy_venue_intro w hf.f6 (Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f4)))) (Or.inr (Or.inl ⟨hf.f8, hf.f9⟩)) (Or.inr (Or.inl hf.f10)) (Or.inr (Or.inr (Or.inl ?_)))\n· simp [DecreeV, inForce, hf.f1]\n· simp [RuleV, inForce, hf.f2]\n· simp [LawV, inForce, hf.f3]",
+   "model": "decreeBefore := some 12783\nruleBefore := some 499\nlawBefore := some 3878\nvenue := .danceBar\ntax := .property\nobject := .land\nfacilitiesKept := true\nclosureReported := true\nsiteOfBuilding := true\nsiteArea := some (.m2 8628000)\nbuildingTotal := some (.m2 43613900)\nvenueBuilding := some (.m2 13277900)\ntaxedSite := some (.m2 2626700)",
    "same_case_doctrine": [
-    "venue_substance"
-   ]
+    "closed_kept"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23의 결론은 안분한 부속토지의 면적과 세액이 맞다는 것이다. 재산세를 중과하지 않을 다른 사정은 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행규칙",
+      "article": "제78조의4",
+      "quote": "고급오락장이 건축물의 일부에 시설된 경우의 그 부속토지는 그 건축물에 부속된 토지중 그 건축물의 연면적에 대한 고급오락장용 건축물 면적의 비율에 해당하는 토지로 한다",
+      "file": "kr/지방세법/시행규칙.md",
+      "promulgation": "486"
+     }
+    ]
+   },
+   "note": "안분 면적(862.8㎡ × 1327.79 ÷ 4361.39 = 262.67㎡)까지 증명했다. 면적들은 사실상의 현황에 따라 원심이 인정한 값이다. 실체가 있다는 판단은 쟁점 1과 같이 사실에서 끌어냈다. 세액의 계산은 옮기지 않았다."
   }
  ]
 }

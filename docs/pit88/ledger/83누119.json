@@ -145,45 +145,57 @@
    "court_conclusion": "notTransfer",
    "findings": [
     {
+     "name": "f1",
+     "src": "s16",
+     "quote": "이 사건 부동산을 대금 290,000,000원에 매수",
+     "prop": "w.unbuiltBuildingRight = false",
+     "note": "산 것이 지어질 건물이 아니라 부동산이다"
+    },
+    {
      "name": "f2",
      "src": "s16",
-     "quote": "위 매수인의 권리의무를",
+     "quote": "위 매수인의 권리의무를 소외 주식회사 한양주택에 양도",
      "prop": "w.asset = some .buyerPosition"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "대금 290,000,000원에 매수",
+     "prop": "w.priceDue = some 290000000"
     },
     {
      "name": "f4",
      "src": "s16",
-     "quote": "소외 주식회사 한양주택에 양도",
-     "prop": "w.form = some .sale"
+     "quote": "도합 67,873,876원을 지급한 상태",
+     "prop": "w.pricePaid = some 67873876"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s16",
-     "quote": "계약금 29,000,000원과 중도금등 38,873,876원",
-     "prop": "¬ w.paidNearlyAll"
-    },
-    {
-     "name": "a2",
      "src": "s12",
-     "quote": "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)에 의하면 토지 및 건물외에 다른 자산에 관하여 규정한 바가 없다",
-     "prop": "∃ d, w.date = some d ∧ d < 19780424"
+     "quote": "이 사건 당시 시행되던 소득세법시행령(1978.12.30 공포, 대통령령 제9229호로 개정되기 전의 시행령)",
+     "prop": "∃ d, w.date = some d ∧ d < 19790101",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "buyer_position"
+    "buyer_position",
+    "paid_part"
    ],
-   "model": "date := some 19780101\nasset := some .buyerPosition\nform := some .sale",
+   "model": "unbuiltBuildingRight := false\nasset := some .buyerPosition\npriceDue := some 290000000\npricePaid := some 67873876\ndate := some 19780101",
    "conclusion": {
     "src": "s18",
     "quote": "과세처분을 취소한 조치는 정당"
    },
-   "note": "양도일 자체는 판결문에 없다. 법원이 이 사건 당시의 시행령을 대통령령 제9229호(1978. 12. 30.) 개정 전의 것이라고 판단했고(s12), 제9229호 부칙 제2조는 1979. 1. 1. 이후 최초로 발생하는 소득분부터 적용하므로 1979년 전으로 받았다. 부칙은 판결문 밖의 법령이다(LEGALIZE_KR).",
+   "note": "양도일은 판결문에 없다. 법원이 적용한 시행령이 대통령령 제9229호로 개정되기 전의 것이라는 표기(s12)가 말하는 만큼만 받았다. 제9229호의 개정규정은 1979. 1. 1. 이후 발생 소득분부터 적용한다(82누450 s18).",
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "intro h; obtain ⟨d, hd, hlt⟩ := ha.a2; have h1 := h.1.1; simp [InScope, hf.f2, ha.a1, hd] at h1; omega",
-   "same_case_doctrine": []
+   "proof": "intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1\nrcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩\n· exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩\n· obtain ⟨e, he, hlt⟩ := ha.a1; rw [he] at hd; cases hd; rcases h2 with h2 | ⟨h3, _⟩\n  · omega\n  · simp [hf.f1] at h3",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

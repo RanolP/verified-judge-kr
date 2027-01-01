@@ -38,21 +38,24 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "기준시가에 의하여 양도차익을 산정한 피고의 이사건 과세처분" -/
   f6 : w.assessed = .standard
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "경락인이 법인이 아닌 소외 1이므로 위 시행령 제170조 제4항 제1호에 해당하지 아니하고" -/
   a1 : ¬ PublicConfirmed w
   /-- [s9] 원문: "원고가 소론과 같이 경락대금배당표, 등기부등본을 세무당국에 제출하였다 하여 이로써 양도 및 취득가액 모두를 확인할 수 있는 증빙서류를 제출하였다고 볼 수 없으며" -/
   a2 : ¬ w.filingConfirmed
+  /-- [s9] 원문: "동조 동항 제2호에 해당한다고 볼 자료도 없으며" -/
+  a3 : ¬ DirectiveGround w
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w := by
   simp only [Lawful, hf.f6]
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩
-  have hD : ¬ EraD w := by
-    intro h
-    have h' := h.2
-    simp [LawHas, Has, hf.f1] at h'
-  exact Or.inl ⟨hS, not_filing_of_not_confirmed w hD ha.a2, fun h => ha.a1 h.2.2⟩
+  have hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f1] at h2
+  refine Or.inl ⟨hS, not_filing_of_not_confirmed w hD ha.a2, ?_⟩
+  rintro (⟨_, hp | hp⟩ | ⟨hd, _⟩)
+  · exact ha.a1 hp.2.2
+  · exact ha.a3 hp
+  · exact hD hd
 
 #assert_no_extra_axioms holding
 
@@ -63,9 +66,10 @@ def model : World :=
     assessed := .standard }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_, ?_⟩⟩
   · simp [PublicConfirmed, model, World.base]
   · simp [model, World.base]
+  · rintro ⟨_, _, _, ⟨p, h⟩ | ⟨a, h⟩⟩ <;> simp [model, World.base] at h
 
 #assert_no_extra_axioms consistent
 

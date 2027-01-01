@@ -112,7 +112,8 @@
      "name": "f1",
      "src": "s12",
      "quote": "공급을 받은 마이크로파이어스의 이 사건 재화의 수입에 대한 부가가치세의 과세표준에 해당하는 금액",
-     "prop": "w.item = .bondedImportBase"
+     "prop": "w.item = .bondedImportBase",
+     "note": "원고가 보세구역 안에서 보세구역 밖의 국내 사업자에게 공급한 재화다(s11)."
     },
     {
      "name": "f2",
@@ -125,21 +126,28 @@
      "src": "s11",
      "quote": "그 부가가치세를 징수당한 사실",
      "prop": "w.customsCollected = some true"
-    },
-    {
-     "name": "f4",
-     "src": "s11",
-     "quote": "2003년 제1기분 부가가치세 과세기간",
-     "prop": "w.date = 20030101"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3, hf.f4] <;> omega",
-   "goal": "¬ Included w",
-   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true\ndate := 20030101",
+   "proof": "exact ⟨hf.f1, by simp [Included, hf.f1, hf.f2, hf.f3]⟩",
+   "goal": "ImportPartOut w",
+   "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true",
    "doctrines_used": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제48조 제8항",
+      "quote": "세관장이 법 제23조제3항의 규정에 의하여 부가가치세를 징수한 때에는 공급가액중 법 제13조제4항에 규정하는 금액은 과세표준에 포함하지 아니한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "17041"
+     }
+    ],
+    "reviewed": "2027-01"
+   },
+   "note": "수입 과세표준이 공급의 과세표준에서 빠진다는 것은 원심도 받아들였다(s14). 다툰 점은 빠지는 금액을 넣어 적은 매출처별세금계산서합계표가 공급가액을 사실과 다르게 적은 것인지와 정당한 이유가 있는지였고(s10, s12, s13), 증명은 그것을 말하지 않는다."
   }
  ]
 }

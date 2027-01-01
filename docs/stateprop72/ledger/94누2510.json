@@ -85,8 +85,8 @@
    "findings": [
     {
      "name": "f1",
-     "src": "m1",
-     "quote": "국유재산법 제51조",
+     "src": "s8",
+     "quote": "변상금 및 그 기준이 되는 사용료의 산정을 위한 국유재산가액의 평가",
      "prop": "w.regime = .state"
     },
     {
@@ -113,13 +113,17 @@
     "value_at_start"
    ],
    "model": "valuedOn := some .altered\nvaluedDate := some 19930517\nownerChanged := some false",
-   "note": "원심이 적법하게 확정했다고 한 사실만 썼다. 재산가액을 정한 날은 적혀 있지 않다. 1993. 5. 17. 부과처분이 이미 평가한 재산가액으로 산정되었으므로 그날보다 늦지 않다고만 옮겼다. 형질변경은 원고가 했다(s8 앞부분). 평가 기준은 이 판결이 세운 법리로 끌어냈다. 특별한 사정은 규칙이 다루지 않는다. 형질변경 비용을 누가 냈는지는 판결문에 없다. 소유자가 그대로라는 것(ownerChanged = some false)은 원고가 형질변경하고 점용을 시작한 때(1985년경, 1989. 9.경)에도 국유림이었고 1993년에 국유재산으로 변상금을 부과했다는 s8에서 읽었다.",
+   "note": "원심이 적법하게 확정했다고 한 사실만 썼다. 재산가액을 정한 날은 적혀 있지 않다. 1993. 5. 17. 부과처분이 이미 평가한 재산가액으로 산정되었으므로 그날보다 늦지 않다고만 옮겼다. 형질변경은 원고가 했다(s8 앞부분). 평가 기준은 이 판결이 세운 법리로 끌어냈다. 법리가 유보한 특별한 사정(s7)은 목표 앞의 가정으로 드러냈다. 형질변경 비용을 누가 냈는지는 판결문에 없다. 소유자가 그대로라는 것(ownerChanged = some false)은 원고가 형질변경하고 점용을 시작한 때(1985년경, 1989. 9.경)에도 국유림이었고 1993년에 국유재산으로 변상금을 부과했다는 s8에서 읽었다.",
    "status": "proved",
-   "goal": "ValuationWrong w",
-   "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nhave hlt : d < 20090731 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩",
+   "goal": "w.special ≠ some true → ValuationWrong w",
+   "proof": "intro hs\nobtain ⟨d, hd, hle⟩ := hf.f3\nhave hlt : d < 20090731 := Nat.lt_of_le_of_lt hle (by decide)\nexact ⟨hs, .altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩",
    "same_case_doctrine": [
     "value_at_start"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 결론은 현황(대지)을 기준으로 한 재산가액 평가에 법리오해의 위법이 있다는 것뿐이고 목표도 그것이다. s7이 유보한 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

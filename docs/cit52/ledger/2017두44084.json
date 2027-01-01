@@ -571,20 +571,23 @@
      "src": "s25",
      "quote": "구 법인세법상 특수관계자인 ZAD로부터",
      "prop": "Related w",
-     "note": "ZAD가 원고 주주라는 사실(s9)은 있으나 지분율이 없어 사실에서 끌어낼 수 없다. 법원의 판단으로 받았다. 보강: 원심(제1심 이유 인용, a14)·제1심 판결문(b9~b16)에도 ZAD의 지분율이나 원고의 발행주식 총수, 임원 관계를 말하는 구절이 없어 그대로 둔다."
+     "note": "ZAD가 원고 주주라는 사실(s9)은 있으나 지분율이 없어 사실에서 끌어낼 수 없다. 법원의 판단으로 받았다. 보강: 원심(제1심 이유 인용, a14)·제1심 판결문(b9~b16)에도 ZAD의 지분율이나 원고의 발행주식 총수, 임원 관계를 말하는 구절이 없어 그대로 둔다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s26",
      "quote": "‘수익이 없는 자산’인 이 사건 주식을 매입하였음에도",
      "prop": "w.noYield",
-     "note": "s24(장래 수익 가망성 희박)·s23(보유 자체로 수익이 생기지 않음)을 거쳐 법원이 이 사건 주식을 수익이 없는 자산이라고 판단한 구절이다."
+     "note": "s24(장래 수익 가망성 희박)·s23(보유 자체로 수익이 생기지 않음)을 거쳐 법원이 이 사건 주식을 수익이 없는 자산이라고 판단한 구절이다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s25",
      "quote": "경제적 합리성이 결여된",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -592,10 +595,13 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr ha.a2",
+   "proof": "refine ⟨ha.a1, ?_, ha.a3⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inr (Or.inl ha.a2)",
    "model": "lawBefore := some 11128\ndecreeBefore := some 23589\nform := .purchase\nasset := .unlistedShare\nqty := 665000\ntiesFromTaxpayer := [.officerOrEmployee]\nnoYield := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

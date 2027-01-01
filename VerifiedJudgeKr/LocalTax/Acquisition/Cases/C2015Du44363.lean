@@ -22,18 +22,22 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s15] 원문: "환급한 사정을 들어 그 시점에 위 토지들을 실질적으로 취득하였다고 볼 수는 없다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: later_registration
+이 판결이 스스로 세운 법리로 증명함: trust_refund
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "이 사건 각 토지들" -/
   f1 : w.subject = .property
-  /-- [s15] 원문: "주택분양신탁계약을 원인으로 취득한 이 사건 각 토지들" -/
-  f2 : w.registeredEarlier
+  /-- [s15] 원문: "원고인 주택도시보증공사가 주택분양신탁계약을 원인으로 취득한 이 사건 각 토지들" -/
+  f2 : w.trustTransferred = some true
+  /-- [s15] 원문: "수분양자들에게 분양대금을 환급한 사정을 들어 그 시점에 위 토지들을 실질적으로 취득하였다고" -/
+  f3 : w.guaranteeRefund = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+  intro h
+  simp only [Liable, hf.f1] at h
+  exact h.1 (Or.inr (Or.inr ⟨hf.f2, hf.f3⟩))
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +45,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     subject := .property
-    registeredEarlier := True }
+    trustTransferred := some true
+    guaranteeRefund := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

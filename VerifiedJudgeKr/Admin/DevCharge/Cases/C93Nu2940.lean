@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고는 서울특별시로부터 위 사업을 위탁받아" -/
   f1 : w.position = some .contractor
 
-theorem holding (w : World) (hf : Findings w) : NotLiableByPosition w := by
-  exact ⟨.contractor, hf.f1, rfl⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialCircumstance → ¬ Liable w := by
+  exact fun hs => not_liable_of_position w ⟨.contractor, hf.f1, rfl⟩ hs
 
 #assert_no_extra_axioms holding
 

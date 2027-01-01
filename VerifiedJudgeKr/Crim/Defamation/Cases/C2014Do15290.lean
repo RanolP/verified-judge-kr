@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "고흥군은 지방자치단체로서" -/
   f1 : w.victim = some .stateOrLocal
 
-theorem holding (w : World) (hf : Findings w) : ¬ G311 w ∧ ¬ G70Fact w := by
-  simp [G311, Public, Eligible, G70Fact, Aim, Base, Core, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ G311 w ∧ ¬ G70Fact w ∧ ¬ G70False w := by
+  simp [G311, Eligible, G70Fact, G70False, Base, Core, hf.f1]
 
 #assert_no_extra_axioms holding
 

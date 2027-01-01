@@ -342,35 +342,29 @@
     {
      "name": "f2",
      "src": "s19",
-     "quote": "이 사건 폐기처분과 공표행위가 불법행위에 해당한다고 주장하면서 이 사건 손해배상청구의 소를 제기하였다",
-     "prop": "w.basis = .tort",
-     "note": "청구원인이 불법행위라는 소송상 사실이다. 증명에는 쓰지 않는다."
+     "quote": "환송심에서 같은 취지로 무죄판결이 선고되어 2015. 5. 21. 확정되었고, 원고는 2018. 5. 16. 이 사건 폐기처분과 공표행위가 불법행위에 해당한다고 주장하면서",
+     "prop": "w.seizedAcquittalOn = some 20150521",
+     "note": "폐기된 물건이 몰수하여야 할 압수물이었다는 것은 s56이 말한다. 폐기처분이 위법한지는 법원이 가정했을 뿐 판단하지 않았다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s56",
-     "quote": "그로 인한 원고의 손해배상청구권의 장기소멸시효는 형사재판에서 무죄판결이 확정되어 손해의 결과발생이 현실적인 것으로 된 2015. 5. 21.부터 진행된다고 봄이 상당하고",
-     "prop": "w.tortOn 20150521"
-    },
-    {
-     "name": "a2",
-     "src": "s56",
-     "quote": "그로 인한 원고의 손해배상청구권의 장기소멸시효는 형사재판에서 무죄판결이 확정되어 손해의 결과발생이 현실적인 것으로 된 2015. 5. 21.부터 진행된다고 봄이 상당하고",
-     "prop": "∀ t, w.tortOn t → 20150521 ≤ t",
-     "note": "기산점이 폐기처분일(2013. 3. 25.)이 아니라 무죄판결 확정일이라는 판단(s55 '위법한 폐기처분이 이루어진 시점이 아니라 무죄의 형사판결이 확정되었을 때', s57)을 '그 전에는 불법행위를 한 날이 없다'로 옮겼다."
-    }
-   ],
-   "goal": "¬ LongLapsed w",
+   "assessments": [],
+   "goal": "LongInTime w",
    "doctrines_used": [
-    "realized"
+    "realized",
+    "seized_destroyed"
    ],
    "status": "proved",
-   "note": "법원은 폐기처분 부분에 관하여 장기시효의 기산점만 판단하고 파기환송했다('만약 이 사건 폐기처분이 위법한 것이라면'이라는 가정 아래의 판단이다). 단기시효 판단은 없어 요건 목표 ¬ LongLapsed w만 증명했다. 피고가 국가라는 인정사실 구절을 따로 옮기지 않았으므로 장기 기간이 5년이든 10년이든 성립하도록 증명했다(법원은 5년으로 셌다).",
-   "proof": "apply not_long_of_tort w 20180516 hf.f1\nintro t ht\nhave h := ha.a2 t ht\nhave h5 : 5 ≤ longYears w := by unfold longYears; split <;> decide\nshow 20180516 ≤ t + longYears w * 10000\nexact Nat.le_trans (by decide) (Nat.add_le_add h (Nat.mul_le_mul_right 10000 h5))",
-   "model": "claimDate := some 20180516\ntortOn := fun d => d = 20150521",
-   "same_case_doctrine": []
+   "note": "법원은 폐기처분 부분에 관하여 장기시효의 기산점만 판단하고 파기환송했다('만약 이 사건 폐기처분이 위법한 것이라면'이라는 가정 아래의 판단이다). 피고가 국가라는 인정사실 구절을 따로 옮기지 않았으므로 장기 기간이 5년이든 10년이든 성립하도록 증명했다(법원은 5년으로 셌다).",
+   "proof": "refine ⟨20180516, hf.f1, not_longDone_of_unrealized (n := 20150521) (fun e he => .seizedDestroyed _ hf.f2 he) ?_⟩\nexact Nat.le_trans (by decide) (Nat.add_le_add_left (Nat.mul_le_mul_right 10000 (five_le_longYears w)) 20150521)",
+   "model": "claimDate := some 20180516\nseizedAcquittalOn := some 20150521",
+   "same_case_doctrine": [
+    "seized_destroyed"
+   ],
+   "consistent_proof": "exact ⟨rfl, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s56)은 폐기처분이 위법하다고 할 때 장기소멸시효가 완성되었다고 보기 어렵다는 것뿐이고, 단기시효는 판단하지 않았다"
+   }
   }
  ]
 }

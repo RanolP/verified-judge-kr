@@ -166,24 +166,39 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "원고 법인의 장부와 증빙서류의 내용이 미비 또는 허위이어서",
-     "prop": "w.booksFoundDefective = true"
-    },
-    {
-     "name": "f2",
-     "src": "s15",
      "quote": "동업자권형의 방법에 의하여 영업세 과세표준액을 추계결정",
      "prop": "w.vatBaseByPeer = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s15",
+     "quote": "원고 법인의 장부와 증빙서류의 내용이 미비 또는 허위이어서",
+     "prop": "w.booksDefective",
+     "disputed": false,
+     "note": "조문의 요건을 그대로 말한 평가라 판단으로 받았다. 원심도 이 점은 인정했고 상고심에서 다투지 않았다."
+    }
+   ],
    "doctrines_used": [],
    "status": "proved",
    "goal": "CorpFollowsVat w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "note": "구 법인세법 시행령 제94조 제1항 제2호는 저장소에 조문 해시가 없어 판결(s17)의 인용에 따랐다. 손금(이자)이 추계액을 넘어도 같다는 부분은 규칙에 그런 예외를 두지 않은 것이다.",
-   "model": "booksFoundDefective := true\nvatBaseByPeer := true",
-   "same_case_doctrine": []
+   "proof": "exact ⟨ha.a1, hf.f1⟩",
+   "note": "구 법인세법 시행령 제94조 제1항 제2호(대통령령 제6642호)의 문언에 기댄다. 손금(이자)이 추계액을 넘어도 같다는 것은 조문이 정한 계산(제93조 제2항)에 실제 손금이 없다는 것으로 반영된다.",
+   "model": "booksDefective := True\nvatBaseByPeer := true",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제94조",
+      "quote": "법인의 장부와 증빙서류가 없거나 그 내용이 미비 또는 허위이기 때문에 영업세과세표준액을 동업자권형 등에 의하여 결정한 경우에는 그 사업년도의 과세표준과 세액은 전조제2항의 규정에 의하여 결정한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "6642"
+     }
+    ]
+   }
   }
  ]
 }

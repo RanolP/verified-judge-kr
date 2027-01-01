@@ -34,8 +34,8 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s11] "원심이 피고인에 대하여 판시 금원의 추징을 명한 제1심판결을 그대로 유지한 조치는 정당하고" -/
   f3 : w.valuedAt = some .ruling
 
-theorem holding (w : World) (hf : Findings w) : TimeRight w := by
-  exact Or.inl hf.f3
+theorem holding (w : World) (hf : Findings w) : ¬ w.timeSpecial → TimeRight w := by
+  exact fun hs => Or.inl ⟨hs, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 

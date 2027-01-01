@@ -303,26 +303,49 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "그 공사대금으로 이 사건 토지를 각 인도받아",
-     "prop": "w.cause = .sale"
+     "quote": "원고가 토지구획정리조합으로부터 그 공사대금으로 이 사건 토지를 각 인도받아 체비지대장에 등재된",
+     "prop": "w.cause = .replotLand"
     },
     {
      "name": "f3",
      "src": "s15",
      "quote": "이 사건 토지를 각 인도받아 체비지대장에 등재된 때",
      "prop": "w.replotLandDelivered"
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "원고가 토지구획정리조합으로부터 그 공사대금으로 이 사건 토지를 각 인도받아 체비지대장에 등재된",
+     "prop": "w.timing = some .replotLand"
+    },
+    {
+     "name": "f5",
+     "src": "s15",
+     "quote": "체비지대장에 등재된 때인 1996. 7. 5.",
+     "prop": "w.replotDay = some 19960705",
+     "note": "토지가 둘이고 다른 하나의 날은 \"1997. 1. 8.경\"이다. 같은 규칙이 그대로 선다"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "체비지대장에 등재된 때인 1996. 7. 5.",
+     "prop": "w.date = 19960705"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w",
+   "goal": "Acquired w ∧ AcquiredOn w w.date",
    "doctrines_used": [
     "replot"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
-   "model": "subject := .property\ncause := .sale\nreplotLandDelivered := True",
+   "proof": "refine ⟨?_, ?_⟩\n· simp only [Acquired, hf.f2]\n  exact Or.inr hf.f3\n· simp only [AcquiredOn, hf.f4, hf.f6]\n  exact hf.f5",
+   "model": "subject := .property\ncause := .replotLand\ndate := 19960705\nreplotLandDelivered := True\ntiming := some .replotLand\nreplotDay := some 19960705",
    "same_case_doctrine": [
     "replot"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15가 이 쟁점에서 판단한 것은 체비지대장에 등재된 그 날에 토지를 취득했다는 것뿐이다(중과세 대상인지는 다른 상고이유다)."
+   }
   }
  ]
 }

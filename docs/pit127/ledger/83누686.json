@@ -286,21 +286,31 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "납세고지서에 과세표준, 세율 기타 세액산출근거 등을 명시하지",
+     "quote": "납세고지서에 과세표준, 세율 기타 세액산출근거 등을 명시하지 아니하여",
      "prop": "w.noticeOmitsBasis = true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "병종배당 이자소득세",
+     "prop": "∃ k, w.noticeTaxKind = some k ∧ (k = .interest ∨ k = .dividend)"
     }
    ],
    "assessments": [],
-   "goal": "CollectionNoticeDefective w",
+   "goal": "w.special ≠ some true → CollectionNoticeDefective w",
    "doctrines_used": [
     "notice_items"
    ],
    "status": "proved",
-   "proof": "exact hf.f1",
-   "model": "noticeOmitsBasis := true",
+   "proof": "intro hs\nobtain ⟨k, h1, h2⟩ := hf.f2\nrefine ⟨⟨k, h1, ?_⟩, hf.f1, hs⟩\nrcases h2 with e | e <;> subst e <;> decide",
+   "model": "noticeOmitsBasis := true\nnoticeTaxKind := some .interest",
    "same_case_doctrine": [
     "notice_items"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "목표 앞의 가정(특별한 사정이 없다)만큼 결론보다 약하다. 결론 문장(s30)은 유보 없이 위법하다고 하고, 과세관청은 납세자가 세액을 알고 다투었다는 사정(s26·s27)과 공공복리(s35~s39)를 내세웠으며 법원이 모두 배척했는데 그 부분은 증명하지 않는다."
   },
   {
    "id": "83누686-3",
@@ -316,21 +326,31 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "납세고지서에 과세표준, 세율 기타 세액산출근거 등을 명시하지",
+     "quote": "납세고지서에 과세표준, 세율 기타 세액산출근거 등을 명시하지 아니하여",
      "prop": "w.noticeOmitsBasis = true"
+    },
+    {
+     "name": "f2",
+     "src": "s8",
+     "quote": "갑종근로소득세",
+     "prop": "w.noticeTaxKind = some .wageA"
     }
    ],
    "assessments": [],
-   "goal": "CollectionNoticeDefective w",
+   "goal": "w.special ≠ some true → CollectionNoticeDefective w",
    "doctrines_used": [
     "notice_items"
    ],
    "status": "proved",
-   "proof": "exact hf.f1",
-   "model": "noticeOmitsBasis := true",
+   "proof": "intro hs\nexact ⟨⟨_, hf.f2, by decide⟩, hf.f1, hs⟩",
+   "model": "noticeOmitsBasis := true\nnoticeTaxKind := some .wageA",
    "same_case_doctrine": [
     "notice_items"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "목표 앞의 가정(특별한 사정이 없다)만큼 결론보다 약하다. 결론 문장(s30)은 유보 없이 위법하다고 하고, 과세관청은 납세자가 세액을 알고 다투었다는 사정(s26·s27)과 공공복리(s35~s39)를 내세웠으며 법원이 모두 배척했는데 그 부분은 증명하지 않는다."
   }
  ]
 }

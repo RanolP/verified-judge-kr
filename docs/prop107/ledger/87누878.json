@@ -107,16 +107,26 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "ledger_required"
-   ],
+   "doctrines_used": [],
    "status": "proved",
-   "goal": "¬ LedgerTaxable w ∧ ¬ ActualRoute w",
-   "proof": "have late : ∀ d, w.ledgerFirstEntry = some d → ¬ d ≤ w.taxDate := by\n  intro d hd hle\n  rw [hf.f2] at hd; injection hd with hd; subst hd\n  rw [hf.f1] at hle; exact absurd hle (by decide)\nrefine ⟨fun ⟨_, _, _, _, ⟨d, hd, hle⟩, _⟩ => late d hd hle, fun ⟨h, _⟩ => ?_⟩\nrcases h with h | ⟨d, hd, hle⟩\n· rw [hf.f1] at h; exact absurd h (by decide)\n· exact late d hd hle",
+   "goal": "w.holding ≠ some .installmentBuyer → ¬ Liable w",
+   "proof": "have late : ∀ d, w.ledgerFirstEntry = some d → ¬ d ≤ w.taxDate := by\n  intro d hd hle\n  rw [hf.f2] at hd; injection hd with hd; subst hd\n  rw [hf.f1] at hle; exact absurd hle (by decide)\nhave h86 : ¬ 19870101 ≤ w.taxDate := by rw [hf.f1]; decide\nintro hn h\nrcases h with h | h | h | h | h | h | h | h\n· rcases h.1 with g | ⟨d, hd, hle⟩\n  · exact h86 g\n  · exact late d hd hle\n· obtain ⟨d, hd, hle⟩ := h.2.2.2.2.1\n  exact late d hd hle\n· have g := h.2.2.1\n  rw [TrusterPeriod, hf.f1] at g; exact absurd g (by decide)\n· have g := h.2.2\n  rw [TrusteePeriod, hf.f1] at g; exact absurd g (by decide)\n· exact hn h.1\n· have g := h.2; rw [hf.f1] at g; exact absurd g (by decide)\n· rcases h.2.2.2.2.2.2 with g | ⟨d, hd, hle⟩\n  · exact h86 g\n  · exact late d hd hle\n· have g := h.2.2.2; rw [hf.f1] at g; exact absurd g (by decide)",
    "model": "taxDate := 19860516\nledgerFirstEntry := some 19860701",
-   "same_case_doctrine": [
-    "ledger_required"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제182조 제2호",
+      "quote": "납기개시일 현재 건축물 과세대장에 등재된 소유자",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "3757"
+     }
+    ],
+    "goal_matches": "결론(s11)은 과세대장에 등재되지 않은 건축물에 대한 재산세 부과처분이 위법하다는 것이고, 목표는 규칙이 아는 납세의무의 갈래를 모두 부정한다. 앞의 가정이 든 사정(국가·지방자치단체가 판 건축물의 매수계약자)은 주장도 판단도 없고 법원은 건축자에 대한 부과로 보았다(s9~s11)."
+   },
+   "note": "조문(1985년 시행 판의 제182조 제2호)이 과세대장에 등재된 소유자에게 부과한다고 한 것만으로 선다. 등재일은 이 법원이 기록(건축물관리대장)을 보고 적은 것이다."
   }
  ]
 }

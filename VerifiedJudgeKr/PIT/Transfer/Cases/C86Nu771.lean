@@ -22,18 +22,20 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s11] 원문: "원심의 위와 같은 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: onerous_examples
+이 판결이 스스로 세운 법리로 증명함: contribution_time, onerous_examples
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "원고소유의 이 사건 토지" -/
   f1 : w.asset = some .realEstate
-  /-- [s11] 원문: "원고소유의 이 사건 토지를 출자한 것으로 인정" -/
+  /-- [s11] 원문: "동업계약을 체결함과 동시에 원고소유의 이 사건 토지를 출자한 것" -/
   f2 : w.form = some .partnershipContribution
+  /-- [s11] 원문: "1981.6.1자로 소외 곽재훈 및 윤영한 외 4인과 사이에 연립주택의 신축 및 분양의 동업계약을 체결함과 동시에 원고소유의 이 사건 토지를 출자한 것" -/
+  f3 : w.contributedOn = some 19810601
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ContributionDate w = some 19810601 := by
+  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [ContributionDate, hf.f2, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : TransferMet w := by
 def model : World :=
   { World.base with
     asset := some .realEstate
-    form := some .partnershipContribution }
+    form := some .partnershipContribution
+    contributedOn := some 19810601 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

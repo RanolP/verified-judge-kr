@@ -110,7 +110,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s14",
-    "quote": "원심이, 한국감정원의 평가액이 객관적이고 합리적인 시가라고 인정한 이상 이에 의하여 정당한 상속세액을 산출한 다음 피고의 과세처분의 세액이 정당한 세액을 초과하는지 여부에 따라 위법한 부분을 가려야 할 것임에도"
+    "quote": "위 개별공시지가에 의하여 상속세액을 산출한 것은 상속재산의 평가방법에 관한 법리를 오해함으로써 판결에 영향을 미친 위법을 저지른 것"
    },
    "findings": [
     {
@@ -128,51 +128,51 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "상속재산 중 원심 판시 제1토지",
+     "quote": "위 제2토지를 금 11,000,000원으로 각 평가하여",
      "prop": "w.asset = .land",
-     "note": "이 쟁점의 세계는 제1토지의 평가다."
+     "note": "이 쟁점의 세계는 상고심에서 다툰 제2토지의 평가다."
     },
     {
      "name": "f4",
      "src": "s12",
-     "quote": "보충적 평가방법인 구 상속세법시행령(1996. 12. 31. 대통령령 제15193호로 개정되기 전의 것) 제5조 제2항 제1호 (가)목의 규정을 적용하여 개별공시지가에 의하여 위 제1토지를 금 3,884,400,000원, 위 제2토지를 금 11,000,000원으로 각 평가하여",
+     "quote": "개별공시지가에 의하여 위 제1토지를 금 3,884,400,000원, 위 제2토지를 금 11,000,000원으로 각 평가하여",
      "prop": "w.method = .supplementary",
      "note": "원심 인정사실이고 다투어지지 않았다(원고들의 상고는 상고이유서 미제출로 기각, 피고는 제2토지의 세액 산출만 다투었다)."
     },
     {
      "name": "f5",
      "src": "s12",
-     "quote": "위 제1토지의 가액은 한국감정원의 평가액인 금 2,788,800,000원",
-     "prop": "∃ e, e ∈ w.evidence ∧ e.kind = .appraisal ∧ e.own = true ∧ e.amount = 2788800000",
+     "quote": "위 제2토지의 가액은 한국감정원의 평가액 금 13,200,000원이",
+     "prop": "∃ e, e ∈ w.evidence ∧ e.kind = .appraisal ∧ e.own = true ∧ e.amount = 13200000",
      "note": "피고가 소송에서 제출한 한국감정원의 평가액이다. 원심 인정이고 대법원이 s14에서 전제로 삼았다. 가격시점·평가서 작성일은 판결문에 없다."
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s12",
-     "quote": "피고가 제출한 한국감정원의 평가액이 객관적이고 합리적인 방법으로 평가한 시가라고 할 것이므로",
-     "prop": "∀ e, e ∈ w.evidence → e.kind = .appraisal → e.amount = 2788800000 → w.sound e",
-     "note": "원심 판단이고 대법원이 s14에서 '한국감정원의 평가액이 객관적이고 합리적인 시가라고 인정한 이상'이라고 하여 전제로 삼았다."
-    },
-    {
-     "name": "a2",
      "src": "s14",
      "quote": "한국감정원의 평가액이 객관적이고 합리적인 시가라고 인정한 이상",
-     "prop": "∀ e, e ∈ w.evidence → e.kind = .appraisal → e.amount = 2788800000 → Stable w e",
-     "note": "(검토 필요) 판결문에는 감정의 가격시점이나 가격변동을 말하는 구절이 없다. 그 평가액이 '(상속 당시의) 시가'라는 판단에서 '평가기준일 현재의 가액이다'(Stable) 부분만 판단 전제로 받았다. 결론(시가가 있다)에 가까운 단계의 판단 전제다."
+     "prop": "∀ e, e ∈ w.evidence → e.kind = .appraisal → e.amount = 13200000 → MarketValue w e",
+     "note": "원심이 시가로 인정했고 상고한 피고도 시가라고 했다. 가격시점이나 가격변동을 말하는 구절이 없어 sound·stable로 나누지 않았다. 다툰 점은 시가가 있는데도 개별공시지가로 세액을 산출할 수 있는지다.",
+     "disputed": false
     }
    ],
-   "goal": "¬ HardToAssess w",
+   "goal": "¬ Lawful w",
    "doctrines_used": [
-    "illustrative"
+    "supplementary_only_if_hard",
+    "market_proved_in_suit"
    ],
    "status": "proved",
-   "proof": "obtain ⟨e, he, hk, ho, hamt⟩ := hf.f5\nexact not_hard_of_market he (.general e ho (ha.a1 e he hk hamt) (ha.a2 e he hk hamt))",
-   "model": "act := some .old\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .appraisal, amount := 2788800000, date := none, own := true }]\nsound := fun _ => True\nstable := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ _\n  trivial\n· intro e _ _ _\n  exact Or.inr trivial",
-   "note": "대법원은 시가가 입증된 이상 시가로 정당한 세액을 산출해 처분 세액이 그것을 초과하는지에 따라 위법 여부를 가려야 한다고 했고(s11, s14), 보충적 평가방법을 쓴 것 자체로 처분이 위법하다고 하지는 않았다. 그래서 결론 전체(¬ Lawful w)가 아니라 '시가가 있다'(¬ HardToAssess w)만 증명했다. 대법원이 파기한 것은 제2토지에 관해 원심이 시가(한국감정원 평가액 13,200,000원) 대신 개별공시지가(11,000,000원)로 세액을 산출한 부분이다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨e, he, hk, _, hamt⟩ := hf.f5\nrefine not_lawful_supp_of_market hf.f4 (not_hard_of_market he (ha.a1 e he hk hamt)) ?_\nintro hd\nhave hn := hd.1\nsimp [NewLaw, hf.f1] at hn",
+   "model": "act := some .old\nasset := .land\nmethod := .supplementary\nevidence := [{ kind := .appraisal, amount := 13200000, date := none, own := true }]\nsound := fun _ => True\nstable := fun _ => True",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e he _ _\nrw [List.mem_singleton.mp he]\nexact .general _ rfl trivial (Or.inr trivial)",
+   "note": "대법원이 파기한 것은 제2토지에 관해 원심이 시가(한국감정원 평가액 13,200,000원) 대신 과세관청의 개별공시지가(11,000,000원)로 세액을 산출한 부분이다. 시가가 있으면 보충적 평가액을 쓸 수 없다는 것을 증명했다. 처분 세액이 정당한 세액을 넘는지(s11, s14)는 목표가 말하지 않는다.",
+   "same_case_doctrine": [
+    "market_proved_in_suit"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

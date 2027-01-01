@@ -21,20 +21,21 @@ namespace I1
 
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s16] 원문: "조처는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: service_total_cost
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "광고물제작 및 그에 따른 광고업무일체를 대행토록 하고 대행수수료로서 광고료의 8%를 지급" -/
   f1 : w.paidForServices = true
+  /-- [s10] 원문: "대행수수료로서 광고료의 8%를 지급해 왔으며" -/
+  f2 : w.serviceCost = some 108
+  /-- [s9] 원문: "지정대행업체를 통하여 광고방송을 의뢰하였더라면 광고료 이외에 따로 광고대행수수료를 지출해야 하는 부담을 면할 수 있었을 것임" -/
+  f3 : w.serviceCostNormal = some 100
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "총비용보다 현저히 고가로 인정되지도 아니한다" -/
-  a1 : w.priceNotExcessive
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDonation w := by
-  exact .services hf.f1 ha.a1
+theorem holding (w : World) (hf : Findings w) : NotDonation w := by
+  exact .services 108 100 hf.f1 hf.f2 hf.f3 (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDonation
 def model : World :=
   { World.base with
     paidForServices := true
-    priceNotExcessive := True }
+    serviceCost := some 108
+    serviceCostNormal := some 100 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

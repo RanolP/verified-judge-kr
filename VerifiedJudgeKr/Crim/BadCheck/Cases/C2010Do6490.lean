@@ -38,8 +38,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.conspired
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Drawer w ∧ Issued w := by
-  exact ⟨Or.inr ha.a1, hf.f2⟩
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : w.unawareOfIssue ≠ some true → Drawer w ∧ Issued w := by
+  exact fun h => ⟨Or.inr ⟨ha.a1, h⟩, hf.f2⟩
 
 #assert_no_extra_axioms partial_holding
 

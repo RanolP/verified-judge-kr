@@ -27,7 +27,7 @@ namespace I1
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "공통의 역사적 사실을 소재로 하고 있는 데서 오는 결과일 뿐이고" -/
   a1 : w.sharedPartsCommonplace
-  /-- [s9] 원문: "이야기의 구성이나 인물의 심리묘사 등도 보다 치밀하고" -/
+  /-- [s9] 원문: "등장인물의 수나 성격이 훨씬 다양하고 사건의 전개방식도 더 복잡하며 이야기의 구성이나 인물의 심리묘사 등도 보다 치밀하고, 극 전체의 완성도, 분위기 및 기법 등에 상당한 차이가 있는 점" -/
   a2 : w.distinctivePartsDiffer
 
 theorem holding (w : World) (ha : Assessments w) : ∀ a, NotInfringes w a := by

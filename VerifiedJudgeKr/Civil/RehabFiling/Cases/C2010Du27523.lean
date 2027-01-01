@@ -36,14 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s22] 원문: "2005년 제1기분 각 부가가치세의 법정납부기한은 과세기간 종료 후 25일째가 되는 2004. 1. 25.과 2005. 1. 25. 및 2005. 7. 25.로서" -/
   f4 : w.causeOn = some 20050630
   /-- [s22] 원문: "2005년 제1기분 각 부가가치세의 법정납부기한은 과세기간 종료 후 25일째가 되는 2004. 1. 25.과 2005. 1. 25. 및 2005. 7. 25.로서" -/
-  f5 : w.dueOn = some 20050725
+  f5 : w.dueOn = some (.statutory 20050725)
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w ∧ ¬ TaxCommon w := by
   refine ⟨?_, ?_⟩
   · simp only [Rehab118, hf.f3, CauseBefore, hf.f4, hf.f1, Before]
     exact Or.inl (by decide)
   · rintro ⟨_, h⟩
-    simp only [NotDue, hf.f5, hf.f1] at h
+    simp only [NotDue, hf.f5, hf.f1, Due.date] at h
     rcases h with h | ⟨h, _⟩ <;> revert h <;> decide
 
 #assert_no_extra_axioms holding
@@ -55,7 +55,7 @@ def model : World :=
     cause := some .taxPeriod
     causeOn := some 20050630
     taxItem := some .vat
-    dueOn := some 20050725 }
+    dueOn := some (.statutory 20050725) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 전심 요건의 흠 또는 기간 도과로 부적법하다
 [s24] 원문: "이 사건 소는 적법한 심판청구를 거치지 아니하고 제기된 부적법한 소로서 각하되어야 한다고 판시한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: deemed_dismissal, late_claim
+이 판결이 스스로 세운 법리로 증명함: appended_notice, deemed_review, late_claim
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "원고가 1986.12.11. 이 사건 과세처분에 대한 심사청구를 하여 국세청장으로부터" -/
   f1 : w.tax = .national
@@ -41,21 +41,19 @@ structure Findings (w : World) : Prop where
   f6 : (w.claim .tribunal).made = true
   /-- [s24] 원문: "같은 해 4.17.에 국세심판소장에게 심판청구를 한 사실" -/
   f7 : (w.claim .tribunal).filed = some 19870417
+  /-- [s24] 원문: "위 심사청구가 그 결정기간이 경과함으로써 기각된 것으로 보는 같은 해 2.10." -/
+  f8 : (w.claim .review).correction = some 0
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f9 : w.holidays = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s24] 원문: "위 심사청구가 그 결정기간이 경과함으로써 기각된 것으로 보는 같은 해 2.10.부터 60일내에 심판청구를 하였어야 함에도" -/
-  a1 : ∃ b, DeemedAt w .review 19870417 b ∧ toDays b < toDays 19870210
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unlawful w := by
-  obtain ⟨b, hd, hb⟩ := ha.a1
+theorem holding (w : World) (hf : Findings w) : Unlawful w := by
   refine unlawful_of_notExhausted w (notExhausted_of_late w .tribunal hf.f1 hf.f6
-    ⟨b, 19870417, hf.f7, .deemed .review b (by simp [prev, hf.f2]) hd, ?_⟩)
-  have h1 : toDays 19870210 + 66 = toDays 19870417 := by decide
-  have h2 : taxDays b 19870417 = 60 := by simp [taxDays]
-  unfold ClaimWithin
-  rw [h2]
-  exact onTime_false_of_gap _ _ _ _ _ _ (by omega)
+    ⟨19870209, 19870417, hf.f7, .deemed .review 19870209 (by simp [prev, hf.f2])
+      ⟨by decide, 19861211, 0, hf.f3, hf.f8, ?_, Or.inr ⟨19870220, hf.f5, by decide⟩⟩, ?_⟩)
+  · simp only [deemedEnd, World.hol, hf.f9]
+    decide
+  · simp only [ClaimWithin, World.hol, hf.f9]
+    decide
 
 #assert_no_extra_axioms holding
 
@@ -67,8 +65,8 @@ def model : World :=
       | .tribunal => { made := true, filed := some 19870417 }
       | _ => {} }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨⟨19870209, ⟨by decide, 19861211, 0, rfl, rfl, by decide, Or.inr ⟨19870220, rfl, by decide⟩⟩, by decide⟩⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

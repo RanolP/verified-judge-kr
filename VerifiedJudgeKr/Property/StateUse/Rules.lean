@@ -73,8 +73,10 @@ inductive Permit
   | never
   /-- 허가·대부로 점유를 시작했고, 기간이 끝난 뒤 새 허가·계약 없이 계속 점유했다. -/
   | expired
-  /-- 관리청의 승인 없이 권한 없는 사람 또는 사용권자에게서 점유만 넘겨받거나 빌렸다. -/
+  /-- 그 재산에 관하여 아무 권한이 없는 사람에게서 점유만 넘겨받거나 빌렸다. 본인은 허가·대부를 받지 않았다. -/
   | fromThirdParty
+  /-- 허가나 사용 허락을 받은 사람에게서 관리청의 승인 없이 점유를 넘겨받았다. 본인은 허가·대부를 받지 않았다. -/
+  | fromPermittee
   /-- 허가받은 면적을 넘어 점용한 부분이다. -/
   | beyondArea
   /-- 면적 밖의 허가 내용을 넘어 점용했다. -/
@@ -88,7 +90,7 @@ inductive Ground
   /-- 국가·지방자치단체와 그 땅을 공유하는 공유자다. -/
   | coOwner
   /-- 한 사람이 갖던 땅과 지상 건물 가운데 땅만 국가·지방자치단체로 넘어갔고, 점유자는 그때의 건물 소유자이거나
-  그에게서 건물을 양수했다. 그 뒤 땅에 관하여 대부계약을 맺은 일이 있으면(지상권의 포기로 볼 수 있어) 여기에 들지 않는다. -/
+  그에게서 건물을 양수했다. 지상권을 포기했다고 볼 사정은 `World.special`로 둔다. -/
   | buildingSplit
   /-- 국·공유지 위 무허가 건물이 특정건축물 정리에 관한 특별조치법에 따라 준공검사필증을 받았고, 그 부지를
   필증을 받을 때의 면적 안에서 점유한다. -/
@@ -145,7 +147,7 @@ inductive Condition
 inductive Claim
   /-- 변상금의 부과·징수권. -/
   | surcharge
-  /-- 변상금 연체료의 부과·징수권. 날마다 따로 발생한다([법리] 2012두16787). -/
+  /-- 변상금 연체료의 부과·징수권. 날마다 따로 발생한다([법리 overdue_accrues_daily] 2012두16787). -/
   | overdue
   /-- 국유·공유 일반재산의 대부료(연체료 포함) 채권. -/
   | rent
@@ -364,6 +366,13 @@ structure World where
   stationShopRate : Bool := false
   /-- 다방·음식점 등으로 쓰는 그 건물이 국유재산인지. -/
   shopBuildingPublic : Option Bool := none
+  /-- 기댄 법리가 "(달리) 특별한 사정이 없는 한", "특단의 사정이 없는 한"이라고 남겨 둔 사정이 있는지. 규칙마다 주석에 그 유보를 적는다.
+  법원이 말하지 않았으면 `none`이고, `none`이라는 것을 전제로 적지 않는다(목표 앞의 가정 `w.special ≠ some true`로 드러낸다). -/
+  special : Option Bool := none
+  /-- 그 재산가액으로 산정한 대부료를 대부계약에 따라 지급받았는지. -/
+  rentPaid : Option Bool := none
+  /-- 사용허가나 사용신고의 수리를 전제로 정한 시설별 사용료 기준(조례 별표)의 사용요율로 변상금을 셌는지. -/
+  permitTableRate : Option Bool := none
 
 /-! ## 날짜 -/
 
@@ -395,8 +404,8 @@ def Covered (w : World) : Prop :=
   | _, _ => w.otherwiseCovered
 
 /-- 그 재산을 점유하거나 사용·수익한다.
-[법리] 건물 부지는 건물 소유자가 점유한다. 건물 소유자가 아닌 사람은 건물을 빌려 쓰더라도 부지를 점유하는 것이 아니다
-(2024두31284). [법리] 점유는 독점적·배타적일 필요가 없고 유형적·고정적 특별사용이면 된다(91누8173, 94누5830, 2018두48298). -/
+[법리 building_owner_occupies_site] 건물 부지는 건물 소유자가 점유한다. 건물 소유자가 아닌 사람은 건물을 빌려 쓰더라도 부지를 점유하는 것이 아니다
+(2024두31284, 2011두10348). [법리] 점유는 독점적·배타적일 필요가 없고 유형적·고정적 특별사용이면 된다(91누8173, 94누5830, 2018두48298). -/
 def Occupies (w : World) : Prop :=
   match w.use with
   | some .ownsStructure => True
@@ -410,7 +419,7 @@ def Occupies (w : World) : Prop :=
 /-- 기간이 끝난 뒤의 계속 점유도 대상으로 적은 법이 적용된다.
 * 국유재산법: 1994. 1. 5. 법률 제4698호로 개정된 옛 제51조 제1항이 이를 대상에 넣었다(98두7602의 법률 인용).
   개정 전 법은 1994. 2. 28.까지의 기간에 적용되었다(2005두8375의 기간 셈, 98두7831도 1994. 3. 1.을 경계로 나눈다.
-  부칙은 보지 못했다). 그 전 기간은 대상이 아니다([법리] 87다카809, 92재누14).
+  부칙은 보지 못했다). 그 전 기간은 대상이 아니다([법리 expired_not_covered] 87다카809, 92재누14, 93누13865).
 * 공유재산: 옛 지방재정법 제87조 제1항 괄호(2007다51536의 인용으로 확인, 개정 시행일은 확인하지 못함)
   → 2006. 1. 1. 시행 공유재산 및 물품 관리법.
 판결문이 적용 법조를 적었으면(`expiryClause`) 그에 따르고, 없으면 점유 기간의 날짜로 정한다. 기간이 경계에 걸치거나 날짜가
@@ -427,11 +436,14 @@ def ExpiryCovered (w : World) : Prop :=
 
 /-- 이 법이나 다른 법률의 허가·대부계약 등을 받지 않은 점유다(국유 제72조·제2조 제9호, 공유 제81조·제2조 제9호,
 도로 제72조 제1항, 하천 제37조 제3항). 허가 범위를 넘은 부분도 허가 없는 점유다(도로법 제72조 제1항은 명문).
-[법리] 권한 없는 제3자에게서 빌리거나 관리청의 승인 없이 점유를 넘겨받은 것은 관리청에 효력이 없다(94누4318, 98두7831). -/
+[법리 third_party_no_effect] 권한 없는 제3자에게서 빌린 것은 관리청에 효력이 없다(94누4318).
+[법리 permittee_transfer_no_effect] 허가나 사용 허락을 받은 사람에게서 관리청의 승인 없이 점유를 넘겨받은 것도 같다(98두7831 s8. 97누8021 s7·s8은 국가가 무상으로 쓰게 한
+이재민에게서 양수한 경우다). -/
 def Unpermitted (w : World) : Prop :=
   match w.permit with
   | some .never => True
   | some .fromThirdParty => True
+  | some .fromPermittee => True
   | some .beyondArea => True
   | some .beyondScope => True
   | some .expired => ExpiryCovered w
@@ -444,23 +456,24 @@ def Liable (w : World) : Prop := Covered w ∧ Occupies w ∧ Unpermitted w
 
 /-! ## 대상에서 빠지는 사유 -/
 
-/-- [법리] 점유나 사용·수익을 정당화할 법적 지위가 있으면 변상금 조항이 적용되지 않는다(91누5211, 92누18412, 2007다51536).
-* 공유자의 점유는 지분권에 기한 것이다(98두7732).
-* 땅만 국가에 넘어간 건물의 소유자·양수인은 법정지상권의 부담 때문에 철거·명도를 청구받지 않는다(91누5211).
+/-- [법리 justified_status] 점유나 사용·수익을 정당화할 법적 지위가 있으면 변상금 조항이 적용되지 않는다(91누5211, 92누18412, 2007다51536).
+* [법리 co_owner] 공유자의 점유는 지분권에 기한 것이다(98두7732, 민법 제263조).
+* [법리 building_split] 땅만 국가에 넘어간 건물의 소유자·양수인은 법정지상권의 부담 때문에 철거·명도를 청구받지 않는다(91누5211 s10·s11. 철거를
+  구할 수 없다는 데까지는 84다카1131 전원합의체). "특별한 사정이 없는 한"이라는 유보가 있다(`special`: 지상권을 넘기지 않기로 했다거나 땅의 대부계약을 맺어 지상권을 포기했다고 볼 사정 등).
 * 특정건축물 정리에 관한 특별조치법의 준공검사필증을 받은 건물의 부지는 사용이 승낙된 것이지만, 그 승낙은 변상금을 처음
   부과한 때 철회된다(2005두8375). 그래서 처음 부과한 날까지의 기간만 빠진다.
-* 점용이 의제된 사업시행자의 지위는 용도가 폐지되어도 소유권을 취득할 때까지 유지된다(2007다51536). 의제된 날(`deemedOn`)
-  뒤에 시작한 기간만 빠진다.
-* 양도가 예정된 일반재산은 사업시행인가 때부터 취득에 상당한 기간 동안 사용할 지위가 있다(2023다210991). 인가일(`approvedOn`)
-  뒤에 시작한 기간만 빠진다. 일반재산에 관한 법리라 국유·공유재산에만 둔다.
+* [법리 project_acquirer] 점용이 의제된 사업시행자의 지위는 용도가 폐지되어도 "특단의 사정이 없는 한"(`special`) 소유권을 취득할 때까지 유지된다
+  (2007다51536 s9, 2023다210991 s20). 의제된 날(`deemedOn`) 뒤에 시작한 기간만 빠진다.
+* [법리 planned_transferee] 양도가 예정된 일반재산은 사용관계를 달리 정했다는 등의 "특별한 사정이 없는 한"(`special`) 사업시행인가 때부터 취득에
+  상당한 기간 동안 사용할 지위가 있다(2023다210991 s14). 인가일(`approvedOn`) 뒤에 시작한 기간만 빠진다. 일반재산에 관한 법리라 국유·공유재산에만 둔다.
 공유자·건물 소유자·특정건축물 부지의 사정은 땅의 소유에 관한 것이라 국유·공유재산에만 둔다. 도로·하천의 점용허가를 대신한다는
 근거가 없다. 인가일·의제일에 걸친 기간은 그 날 전후로 쟁점을 나눈다. -/
 def Justified (w : World) : Prop :=
   (match w.ground with
    | some .coOwner => w.regime = .state ∨ w.regime = .localGov
-   | some .buildingSplit => w.regime = .state ∨ w.regime = .localGov
-   | some .permitDeemed => ∃ a d, w.deemedOn = some a ∧ w.useFrom = some d ∧ a ≤ d
-   | some .plannedTransferee => (w.regime = .state ∨ w.regime = .localGov) ∧
+   | some .buildingSplit => (w.regime = .state ∨ w.regime = .localGov) ∧ w.special ≠ some true
+   | some .permitDeemed => w.special ≠ some true ∧ ∃ a d, w.deemedOn = some a ∧ w.useFrom = some d ∧ a ≤ d
+   | some .plannedTransferee => (w.regime = .state ∨ w.regime = .localGov) ∧ w.special ≠ some true ∧
        ∃ a d, w.approvedOn = some a ∧ w.useFrom = some d ∧ a ≤ d
    | some .legalizedBuilding => (w.regime = .state ∨ w.regime = .localGov) ∧
        ∃ z l, w.useTo = some z ∧ w.firstLevy = some l ∧ z ≤ l
@@ -498,11 +511,19 @@ def RoadNoFault (w : World) : Prop :=
 def Excluded (w : World) : Prop :=
   Justified w ∨ BonaFideBuyer w ∨ LetForDisaster w ∨ RoadNoFault w
 
+/-- 변상금을 부과했는데 그 사람이 대상에서 빠진다. 조항이 적용되지 않는 사람에 대한 부과이므로 근거가 없어 위법하다(91누5211 s8·s12).
+당연무효인지는 `LevyVoid`로 따로 본다. -/
+def LevyUnlawful (w : World) : Prop := w.act = some .levySurcharge ∧ Excluded w
+
+/-- [법리 justified_levy_void] 점유나 사용·수익을 정당화할 법적 지위에 있는 사람에 대한 변상금 부과처분은 당연무효다
+(2007다51536 s8, 2023두42584 s23, 2023다210991 s13). 그 지위가 아닌 다른 사유(단서 제1호·제2호 등)로 빠지는 경우는 말하지 않는다. -/
+def LevyVoid (w : World) : Prop := w.act = some .levySurcharge ∧ Justified w
+
 /-! ## 부과권자와 절차 -/
 
 /-- 부과·징수가 위임한 지방자치단체 자체의 사무(자치사무)다. 사무의 성격은 판결문이 적은 값으로 받지 않고 법령에서 끌어낸다.
 하천(1999. 8. 9. 전부개정 시행 전): 옛 하천법 제33조 제2항은 직할하천에서도 유지·관리하는 도지사를 점용료 등을 징수하는
-관리청으로 보고, 제64조 제2항은 그 돈을 도의 수입으로 한다. [법리] 그래서 도지사의 징수는 국가기관의 지위에서 하는 사무가
+관리청으로 보고, 제64조 제2항은 그 돈을 도의 수입으로 한다. [법리 delegated_levy] 그래서 도지사의 징수는 국가기관의 지위에서 하는 사무가
 아니라 지방자치단체의 사무다(2004두947). 그 밖의 법과 시기는 보지 않아 정하지 않는다. -/
 def OwnAffair (w : World) : Prop :=
   w.regime = .river ∧ w.delegator = some .governor ∧ ∃ d, w.levyDate = some d ∧ d < 19990809
@@ -533,7 +554,7 @@ def Authorized (w : World) : Prop :=
   | _, _ => w.levierEmpowered
 
 /-- 산출 근거를 적지 않은 변상금 고지. 국유: 옛 시행령 제56조 제4항·제31조 제2항, 현행 시행령 제71조 제5항·제36조 제3항.
-공유: 시행령 제81조 제2항. [법리] 고지서나 사전통지서에 산출 근거가 없으면 위법하다(99두2239, 2000두86). -/
+공유: 시행령 제81조 제2항. [법리 notice_basis] 고지서나 사전통지서에 산출 근거가 없으면 위법하다(99두2239, 2000두86). -/
 def NoticeDefect (w : World) : Prop :=
   (w.regime = .state ∨ w.regime = .localGov) ∧ w.basisShown = some false
 
@@ -563,16 +584,17 @@ def AmountOver (w : World) : Prop :=
   ∃ f s r, w.properFee = some f ∧ w.levied = some s ∧ surchargeRate w = some r ∧ f * r < s * 100
 
 /-- 재산가액을 평가할 때 바탕으로 삼아야 할 상태.
-* 국유: 2009. 7. 31. 전에는 [법리] 점유를 시작할 당시의 상태(94누2510, 97누4098). 그날 시행된 시행령(대통령령 제21641호)
-  제29조 제2항 제1호의 "재산가액 결정 당시의 개별공시지가"부터는 현재 이용 상태([법리] 2011다83431). 이 판결은 대부료
+* 국유: 2009. 7. 31. 전에는 [법리 value_at_start] 점유를 시작할 당시의 상태(94누2510, 97누4098, 2002다20995). 그날 시행된 시행령(대통령령 제21641호)
+  제29조 제2항 제1호의 "재산가액 결정 당시의 개별공시지가"부터는 현재 이용 상태([법리 value_current_2009] 2011다83431). 이 판결은 대부료
   사건이다. 변상금에는 시행령 제71조 제1항이 제29조 제1항부터 제4항까지를 쓰게 하므로 같다고 보았다(추론).
   2009. 7. 31. 전의 해석은 개발 전후에 소유자가 같은 경우에 관한 것이고(2012다23818 "국·공유재산을 대부받은"), 소유자가
   바뀌었거나 모르면 정하지 않는다. 그날부터는 소유자와 상관없이 현재 상태다.
-* 공유: [법리] 점유를 시작할 당시의 상태(96누3951, 2012다23818). 소유자가 바뀌고 새 대부계약을 맺었으면 그때의 상태다(2012다23818).
+* 공유: [법리 value_at_start_local] 점유를 시작할 당시의 상태(96누3951, 2012다23818, 2012다87010). 소유자가 바뀌고 새 대부계약을 맺었으면 그때의 상태다(2012다23818).
   소유자가 그대로라는 사실이 있을 때만 정한다. 시행령 제31조 제2항도 지금은 국유와 같은 꼴이다. 산출방법을
   바꾼 부칙이 2013. 6. 21. 대통령령 제24631호로 보이지만 그 영이 이 문언을 넣었는지 확인하지 못해, 그날부터는 정하지 않는다.
 * 도로·하천: 정하지 않는다(기준 토지는 `RefProper`).
-"특별한 사정"은 옮기지 않았다. -/
+이 법리들은 "(달리) 특별한 사정이 없는 한"이라고 유보한다(94누2510 s7, 2011다83431 s23, 2012다23818 s24). 그 사정(`special`)은
+`ValuationRight`·`ValuationWrong`에 조건으로 둔다. -/
 def properCondition (w : World) : Option Condition :=
   match w.regime, w.valuedDate with
   | .state, some d =>
@@ -580,13 +602,24 @@ def properCondition (w : World) : Option Condition :=
   | .localGov, some d => if d < 20130621 ∧ w.ownerChanged = some false then some .atStart else none
   | _, _ => none
 
-/-- 재산가액을 올바른 상태로 평가했다. -/
+/-- 재산가액을 올바른 상태로 평가했다(특별한 사정이 있으면 정하지 않는다). -/
 def ValuationRight (w : World) : Prop :=
-  ∃ c, w.valuedOn = some c ∧ properCondition w = some c
+  w.special ≠ some true ∧ ∃ c, w.valuedOn = some c ∧ properCondition w = some c
 
-/-- 재산가액을 잘못된 상태로 평가했다. -/
+/-- 재산가액을 잘못된 상태로 평가했다(특별한 사정이 있으면 정하지 않는다). -/
 def ValuationWrong (w : World) : Prop :=
-  ∃ c p, w.valuedOn = some c ∧ properCondition w = some p ∧ c ≠ p
+  w.special ≠ some true ∧ ∃ c p, w.valuedOn = some c ∧ properCondition w = some p ∧ c ≠ p
+
+/-- [법리 excess_rent_unjust] 점유를 시작할 당시의 상태로 평가해야 하는데 점유자가 가치를 증가시켜 바뀐 상태로 평가해 산정한 대부료를 지급받았으면,
+지급받은 대부료에서 바르게 산정한 대부료를 뺀 나머지는 법률상 원인이 없는 부당이득이다(국유: 2011다83431 s21, 2012다23818 s17, 2011다109333,
+2011다83349). [법리 excess_rent_unjust_local] 공유 대부료도 같다는 것은 2011다83431 s21만 말한다. 나머지가 얼마인지는 말하지 않는다. -/
+def ExcessRentUnjust (w : World) : Prop :=
+  w.rentPaid = some true ∧ w.special ≠ some true ∧ w.valuedOn = some .altered ∧ properCondition w = some .atStart
+
+/-- [법리 proper_rent_kept] 바른 상태로 평가해 산정한 대부료를 대부계약에 따라 지급받았으면 계약상 의무의 이행을 받은 것이어서 부당이득이 아니다
+(2011다83431 s23, 2012다23818 s19, 2011다79784). -/
+def RentRightful (w : World) : Prop :=
+  w.rentPaid = some true ∧ ValuationRight w
 
 /-- 변상금에는 사용료·대부료 조정을 하지 않는다.
 * 국유 제72조 제3항: 2009. 7. 31. 시행. 법률 제9401호 부칙 제5조 — 시행 뒤의 무단점유 기간분부터.
@@ -598,7 +631,7 @@ def AdjustmentBarred (w : World) : Prop :=
   | _ => False
 
 /-- 도로점용료의 기준 토지를 바르게 골랐다.
-* `touching`(시행령 별표와 그에 맞춘 조례. 닿은 토지가 있는 경우만 다룬다. 여러 필지일 때 고르는 법은 옮기지 않았다): [법리] 점용 부분과 물리적으로 닿은 토지 가운데 도로부지를 뺀 것이고,
+* `touching`(시행령 별표와 그에 맞춘 조례. 닿은 토지가 있는 경우만 다룬다. 여러 필지일 때 고르는 법은 옮기지 않았다. 도로법 시행령 제42조 [별표 2]): [법리 ref_touching] 점용 부분과 물리적으로 닿은 토지 가운데 도로부지를 뺀 것이고,
   사용 목적이 비슷할 필요는 없다(2012두10833).
 * `nearby`(옛 조례): [법리] 인근의 도로 아닌 토지로서 점용의 주된 사용 목적과 용도가 같거나 비슷한 것(92누14021, 2009두12730). -/
 def RefProper (w : World) : Prop :=
@@ -635,8 +668,8 @@ def DemandOpen (w : World) (i : Interrupt) : Prop :=
 /-- 중단 사유 `i`가 행사된 권리의 시효를 끊는다. 국가·지방자치단체의 납입고지는 채권이 공법상의 것이든 사법상의 것이든 그 채권의
 시효를 끊는다([법리] 2001다45539). 행위의 종류에 따른 제한은 `KindWorks`에 있다. 소가 각하·기각·취하된 경우(민법 제170조)와
 압류가 취소된 경우(제175조)는 옮기지 않았다.
-[법리] 변상금 부과는 다른 권리인 민사상 부당이득반환채권의 시효를 끊지 못한다(2013다3576, 2014다44932).
-[법리] 납입고지에 의한 중단은 그 부과처분이 취소되어도 사라지지 않는다(95누12804, 2012두16787). -/
+[법리 surcharge_no_interrupt_civil] 변상금 부과는 다른 권리인 민사상 부당이득반환채권의 시효를 끊지 못한다(2013다3576, 2014다44932).
+[법리 notice_interrupts] 납입고지에 의한 중단은 그 부과처분이 취소되어도 사라지지 않는다(95누12804, 2012두16787). -/
 def Interrupts (w : World) (i : Interrupt) : Prop :=
   w.claim = some i.right ∧ KindWorks i
 
@@ -647,7 +680,8 @@ inductive RunsFrom (w : World) : Date → Prop
   | again (s : Date) (i : Interrupt) : RunsFrom w s → i ∈ w.interrupts → Interrupts w i →
       s ≤ i.on → i.on ≤ fiveYearsAfter s → i.on ≤ i.restart.getD i.on → RunsFrom w (i.restart.getD i.on)
 
-/-- 권리가 시효 기간 안에 행사되었다. -/
+/-- 권리가 시효 기간 안에 행사되었다. 변상금 연체료의 부과권은 날마다 발생하고 시효도 각 발생일부터 따로 진행하므로
+([법리 overdue_accrues_daily] 2012두16787 s10) 그날그날을 기산일(`accrued`)로 본다. -/
 def InTime (w : World) : Prop :=
   ∃ s e, RunsFrom w s ∧ w.exercised = some e ∧ s ≤ e ∧ e ≤ fiveYearsAfter s
 
@@ -671,16 +705,21 @@ def NoInterruption (w : World) : Prop :=
 
 /-! ## 권리 실현의 길 -/
 
-/-- [법리] 강제징수의 특별 절차가 있는 채권(변상금, 일반재산의 대부료)은 민사소송으로 이행을 구할 수 없다
-(2000다28568, 2014다203588, 2013다207941). 국유 제73조 제2항, 공유 제97조 제2항(사용료·대부료)·제3항(변상금).
-판결은 "특별한 사정이 없는 한"이라고 한다. 그 사정은 옮기지 않았다. 도로·하천의 징수 규정도 옮기지 않았다. -/
+/-- 강제징수의 특별 절차가 있는 채권은 민사소송으로 이행을 구할 수 없다.
+* [법리 special_collection] 국유재산의 변상금: 구 국유재산법 제51조(현행 제73조 제2항)가 국세징수법의 체납처분에 따른 징수를 정했다(2000다28568 s10).
+* [법리 rent_collection_state] 국유 일반재산의 대부료: 국유재산법 제73조 제2항 제2호(2014다203588 s10, 2013다207941 s18).
+* [법리 rent_collection_local] 공유 일반재산의 대부료: 공유재산 및 물품 관리법 제97조 제2항(2013다207941 s20).
+대부료에 관한 판결은 "특별한 사정이 없는 한"이라고 유보한다(`special`). 공유재산의 변상금, 도로·하천의 징수는 근거를 찾지 않아 넣지 않았다. -/
 def CivilBarred (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.civilSuit = some true ∧
-    (w.claim = some .surcharge ∨ w.claim = some .rent)
+  w.civilSuit = some true ∧
+    ((w.regime = .state ∧ w.claim = some .surcharge) ∨
+     (w.regime = .state ∧ w.claim = some .rent ∧ w.special ≠ some true) ∨
+     (w.regime = .localGov ∧ w.claim = some .rent ∧ w.special ≠ some true))
 
-/-- [법리] 민사상 부당이득반환채권은 변상금 부과·징수권과 별개여서 민사소송으로 구할 수 있다(2011다76402). -/
+/-- [법리 separate_civil_claim] 국유재산의 소유자인 국가(관리·처분 사무를 위탁받은 자 포함)의 민사상 부당이득반환채권은 변상금 부과·징수권과 별개여서
+민사소송으로 구할 수 있다(2011다76402 s8·s9, 2013다3576 s14, 2012두5688 s8). 공유재산은 말한 판결을 찾지 못해 넣지 않았다. -/
 def CivilAllowed (w : World) : Prop :=
-  w.civilSuit = some true ∧ w.claim = some .ownerUnjust
+  w.regime = .state ∧ w.civilSuit = some true ∧ w.claim = some .ownerUnjust
 
 /-- [법리] 부과처분이 당연무효이거나 취소되어야 낸 돈을 부당이득으로 돌려받는다(2012다79828, 2004다50143). -/
 def RefundBarred (w : World) : Prop :=
@@ -690,32 +729,38 @@ def RefundBarred (w : World) : Prop :=
 def RefundAllowed (w : World) : Prop :=
   w.claim = some .refund ∧ (w.levyState = some .void ∨ w.levyState = some .revoked)
 
-/-- [법리] 무단점유자가 돌려줄 부당이득은 법령이 정한 방법으로 산출한 대부료다. 대부계약의 조정 규정을 적용한
-조정대부료가 아니다(2011다76402, 2011다59605, 2014다44932: 국유 일반재산). 공유재산에 쓰는 것은 유추다. -/
+/-- [법리 unjust_measure] 국유 일반재산의 무단점유자가 돌려줄 부당이득은 "특별한 사정이 없는 한"(`special`) 법령이 정한 방법으로 산출한 대부료다.
+대부계약의 조정 규정을 적용한 조정대부료가 아니라는 데에는 유보가 없다(2011다76402 s12·s13, 2011다59605, 2014다44932).
+공유재산은 말한 판결이 없어 넣지 않았다. -/
 def MeasureRight (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.claim = some .ownerUnjust ∧ w.measure = some .statutoryFee
+  w.regime = .state ∧ w.claim = some .ownerUnjust ∧ w.measure = some .statutoryFee ∧ w.special ≠ some true
 
-/-- 부당이득을 조정대부료나 시가 임료로 산정했다. -/
+/-- 부당이득을 조정대부료로 산정했거나, 특별한 사정이 없는데 시가 임료로 산정했다([법리 unjust_measure]). -/
 def MeasureWrong (w : World) : Prop :=
-  (w.regime = .state ∨ w.regime = .localGov) ∧ w.claim = some .ownerUnjust ∧ (w.measure = some .adjustedFee ∨ w.measure = some .marketRent)
+  w.regime = .state ∧ w.claim = some .ownerUnjust ∧
+    (w.measure = some .adjustedFee ∨ (w.measure = some .marketRent ∧ w.special ≠ some true))
 
 /-! ## 처분의 성질과 사용료 부과 -/
 
-/-- [법리] 공권력 행사인 행정처분이다: 변상금 부과(87누1046), 행정재산의 사용·수익허가와 그 사용료 부과. -/
+/-- [법리 levy_is_disposition] 공권력 행사인 행정처분이다: 변상금 부과(87누1046), 행정재산의 사용·수익허가와 그 사용료 부과. -/
 def AdminAct (w : World) : Prop :=
   w.act = some .levySurcharge ∨ w.act = some .permitDecision ∨ w.act = some .levyFee
 
-/-- [법리] 사경제 주체의 사법상 행위여서 행정처분이 아니다: 일반재산의 대부·그 거부·대부료 납부고지(98두7602, 99다61675). -/
+/-- 사경제 주체의 사법상 행위여서 행정처분이 아니다.
+* [법리 lease_is_private] 일반(잡종)재산의 대부와 그 신청의 거부(98두7602 s7, 83누291).
+* [법리 rent_notice_private] 일반(잡종)재산의 대부료 납부고지(99다61675 s19, 94누5281). -/
 def PrivateAct (w : World) : Prop :=
   w.act = some .leaseDecision ∨ w.act = some .rentNotice
 
 /-- 부과 대상의 본문 요건(`Liable`)에 해당하는 사람에 대한 변상금 부과이고, 부과 여부에 재량이 없다. 대상이 아니면 징수할 의무도
-없으므로 그때는 서지 않는다. `Liable`처럼 빠지는 사유(`Excluded`)는 따로 본다. 그 사유가 있으면 징수하지 않는다. 국유·공유는 "징수한다"고 적는다([법리] 97누4098, 98두7602, 지방재정법은 99두9735, 공유재산법은 2012추152). 도로·하천은 "징수할 수 있다"고 적는다. -/
+없으므로 그때는 서지 않는다. `Liable`처럼 빠지는 사유(`Excluded`)는 따로 본다. 그 사유가 있으면 징수하지 않는다. 국유·공유는 "징수한다"고 적는다([법리 levy_mandatory] 97누4098, 98두7602, 지방재정법은 99두9735, 공유재산법은 2012추152). 도로·하천은 "징수할 수 있다"고 적는다. -/
 def Mandatory (w : World) : Prop :=
   (w.regime = .state ∨ w.regime = .localGov) ∧ w.act = some .levySurcharge ∧ Liable w
 
 /-- 용도가 폐지된 뒤의 기간에 대해 옛 사용허가·점용허가를 근거로 사용료·점용료를 부과했다.
-[법리] 용도폐지로 일반재산이 되면 허가의 효력이 소멸한다(2012두6612, 2014두5903). 사용료는 행정재산의 사용허가에만 붙는다. -/
+[법리 permit_ends_on_conversion] 용도폐지로 일반재산이 되면 허가의 효력이 소멸한다(2012두6612, 2014두5903, 2019다269385). 사용료와 점용료는 그 허가를
+받은 자에게서 징수하는 것이어서(공유재산 및 물품 관리법 제20조 제1항·제22조 제1항, 구 도로법 제43조 제1항) 허가가 소멸한 뒤의 부과는 근거가 없다.
+사업시행자가 점유할 지위를 잃어 무단점유자가 된다는 뜻은 아니다(그 점은 `Justified`의 `permitDeemed`). -/
 def FeeWithoutPermit (w : World) : Prop :=
   w.act = some .levyFee ∧ ∃ c d, w.converted = some c ∧ w.useFrom = some d ∧ c ≤ d
 
@@ -728,14 +773,14 @@ def FeeFromHolder (w : World) : Prop :=
 
 /-- 도로의 무허가 점용에 대한 변상금은 감면하기 전의 점용료를 바탕으로 센다. 점용허가를 받은 사람에게 점용료를 감면할 사유(공익사업 등,
 옛 도로법 제44조)가 있어도 허가 없이 점용한 사람의 변상금은 감면하지 않는다.
-[법리] 옛 도로법(2008. 3. 21. 전부개정 전) 제80조의2의 '점용료'는 제43조의 점용료, 곧 제44조로 감면되기 전의 점용료다
+[법리 unreduced_fee] 옛 도로법(2008. 3. 21. 전부개정 전) 제80조의2의 '점용료'는 제43조의 점용료, 곧 제44조로 감면되기 전의 점용료다
 (2007두21853 s15). 2008년 전부개정법(제41조·제42조·제94조)과 2014년 전부개정법(제66조·제68조·제72조 제1항)도 감면은 점용허가를 받은 점용료에
 대해 정하고 변상금은 "점용료의 100분의 120"으로 적어 시기를 나누지 않았다. -/
 def FeeReductionBarred (w : World) : Prop :=
   w.regime = .road ∧ w.act = some .levySurcharge ∧ Unpermitted w
 
 /-- 부당이득금을 변제받은 뒤에도 나머지 변상금을 독촉할 수 있다.
-[법리] 변상금 부과·징수권과 민사상 부당이득반환청구권은 동일한 금액 범위 안에서 경합하여 병존하고, 부당이득반환청구권이 만족을
+[법리 concurrent_claims] 변상금 부과·징수권과 민사상 부당이득반환청구권은 동일한 금액 범위 안에서 경합하여 병존하고, 부당이득반환청구권이 만족을
 얻어 소멸하면 그 범위 안에서만 변상금 부과·징수권도 소멸한다(2012두5688 s9. 경합·병존은 2015두41371도 같다).
 그래서 변제받은 금액을 모두 뺀 나머지는 남는다. 신뢰보호 등 다른 다툼은 말하지 않는다. -/
 def RemainderDue (w : World) : Prop :=
@@ -744,20 +789,26 @@ def RemainderDue (w : World) : Prop :=
 
 /-- 실제로 무단점유한 면적보다 넓은 면적으로 변상금을 셌다.
 공유재산법 제81조 제1항과 시행령 제81조 제1항: 변상금은 "그 재산을 무단으로 점유한 기간에 대하여" 제14조로 산정한 사용료의
-100분의 120이다. [법리] 변상금은 무단점유면적에 비례하고(s47) 그 면적은 실제 무단점유면적이다. 허가나 신고 수리를 전제로 최소 사용면적을 정한 조례의 사용료 기준으로 그보다
-넓은 면적을 점유한 것으로 의제하지 못한다(2018두48298 s47, s60, s67). 요율의 기준은 말하지 않는다. 국유·도로·하천은 보지 않아 넣지 않았다. -/
+100분의 120이다. [법리 actual_area] 변상금은 무단점유면적에 비례하고(s47) 그 면적은 실제 무단점유면적이다. 허가나 신고 수리를 전제로 최소 사용면적을 정한 조례의 사용료 기준으로 그보다
+넓은 면적을 점유한 것으로 의제하지 못한다(2018두48298 s47, s60, s67). 요율의 기준은 `PermitRateMisused`가 말한다. 국유·도로·하천은 보지 않아 넣지 않았다. -/
 def AreaOvercharged (w : World) : Prop :=
   w.regime = .localGov ∧ w.act = some .levySurcharge ∧
     ∃ o c, w.occupiedArea = some o ∧ w.chargedArea = some c ∧ o < c
 
+/-- 허가를 전제로 정한 시설별 사용료 기준의 사용요율을 변상금에 썼다.
+[법리 permit_rate] 사용허가나 사용신고의 수리를 전제로 특별히 정한 사용료 기준(시행령 제14조 제2항의 위임에 따른 조례 별표)은 변상금에 적용할 수 없고,
+시행령 제14조 제1항의 위임에 따른 공유재산 조례의 사용요율을 써야 한다(2018두48298 s59, s60, s77, s78). -/
+def PermitRateMisused (w : World) : Prop :=
+  w.regime = .localGov ∧ w.act = some .levySurcharge ∧ w.permitTableRate = some true
+
 /-- 점유를 시작한 해의 변상금에는 옛 서울특별시공유재산관리조례 제23조의2의 감액조정을 하지 않는다.
-[법리] 그 조례는 2개년도 이상 계속 점유하는 경우에 전년도에 납부하였거나 납부하여야 할 금액과 견주어 조정한다. '전년도에
+[법리 first_year] 그 조례는 2개년도 이상 계속 점유하는 경우에 전년도에 납부하였거나 납부하여야 할 금액과 견주어 조정한다. '전년도에
 납부하여야 할 변상금'은 전년도분의 납부의무가 생긴 경우를 뜻하고, 그해에 비로소 점유를 시작한 경우는 들지 않는다(94누7249 s8). -/
 def FirstYearUnadjusted (w : World) : Prop :=
   w.seoulAdjustClause = true ∧ ∃ d y, w.useFrom = some d ∧ w.chargedYear = some y ∧ d / 10000 = y
 
 /-- 국유지 위의 사유 건물에 역 재산을 다방·휴게소로 쓰는 경우의 요율을 적용하여 그르다.
-[법리] 그 요율은 국유재산인 건물을 그 부지와 함께 그런 용도로 쓰는 경우의 것이고, 국유 토지 위에 사인이 지은 건물을 그렇게 쓰는
+[법리 station_rate] 그 요율은 국유재산인 건물을 그 부지와 함께 그런 용도로 쓰는 경우의 것이고, 국유 토지 위에 사인이 지은 건물을 그렇게 쓰는
 경우는 들지 않는다(98두7831 s10). -/
 def StationRateWrong (w : World) : Prop :=
   w.regime = .state ∧ w.stationShopRate = true ∧ w.shopBuildingPublic = some false
@@ -794,26 +845,36 @@ theorem not_liable_of_factual_road (w : World) (hr : w.regime = .road)
     (h : w.property = some .factualRoad) : ¬ Liable w := by
   simp [Liable, Covered, hr, h]
 
-/-- 땅의 소유에서 오는 사유(공유자, 땅만 넘어간 건물의 소유자)는 기간의 제한이 없다. -/
-theorem excluded_of_ground (w : World) {g : Ground} (h : w.ground = some g) (hg : g = .coOwner ∨ g = .buildingSplit)
-    (hr : w.regime = .state ∨ w.regime = .localGov) : Excluded w := by
-  refine Or.inl (Or.inl ?_)
-  rcases hg with rfl | rfl <;> simp [h, hr]
+/-- 공유자의 점유는 기간의 제한 없이 빠진다. -/
+theorem justified_of_coOwner (w : World) (h : w.ground = some .coOwner)
+    (hr : w.regime = .state ∨ w.regime = .localGov) : Justified w := by
+  refine Or.inl ?_
+  simp [h, hr]
 
-/-- 점용허가가 의제된 날 뒤의 점유는 대상에서 빠진다. -/
-theorem excluded_of_deemed (w : World) (h : w.ground = some .permitDeemed) {a d : Date}
-    (ha : w.deemedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Excluded w := by
-  refine Or.inl (Or.inl ?_)
+/-- 땅만 넘어간 건물의 소유자·양수인의 점유는 특별한 사정이 없는 한 기간의 제한 없이 빠진다. -/
+theorem justified_of_split (w : World) (h : w.ground = some .buildingSplit) (hs : w.special ≠ some true)
+    (hr : w.regime = .state ∨ w.regime = .localGov) : Justified w := by
+  refine Or.inl ?_
   simp only [h]
-  exact ⟨a, d, ha, hd, hle⟩
+  exact ⟨hr, hs⟩
 
-/-- 양도가 예정된 일반재산을 사업시행인가 뒤에 점유한 것은 대상에서 빠진다. -/
-theorem excluded_of_planned (w : World) (h : w.ground = some .plannedTransferee)
+/-- 점용허가가 의제된 날 뒤의 점유는 특별한 사정이 없는 한 정당화된다. -/
+theorem justified_of_deemed (w : World) (h : w.ground = some .permitDeemed) (hs : w.special ≠ some true) {a d : Date}
+    (ha : w.deemedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Justified w := by
+  refine Or.inl ?_
+  simp only [h]
+  exact ⟨hs, a, d, ha, hd, hle⟩
+
+/-- 양도가 예정된 일반재산을 사업시행인가 뒤에 점유한 것은 특별한 사정이 없는 한 정당화된다. -/
+theorem justified_of_planned (w : World) (h : w.ground = some .plannedTransferee) (hs : w.special ≠ some true)
     (hr : w.regime = .state ∨ w.regime = .localGov) {a d : Date}
-    (ha : w.approvedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Excluded w := by
-  refine Or.inl (Or.inl ?_)
+    (ha : w.approvedOn = some a) (hd : w.useFrom = some d) (hle : a ≤ d) : Justified w := by
+  refine Or.inl ?_
   simp only [h]
-  exact ⟨hr, a, d, ha, hd, hle⟩
+  exact ⟨hr, hs, a, d, ha, hd, hle⟩
+
+/-- 당연무효인 부과처분은 위법하다. -/
+theorem levyUnlawful_of_void (w : World) (h : LevyVoid w) : LevyUnlawful w := ⟨h.1, Or.inl h.2⟩
 
 /-- 명의인에게서 권리를 취득한 일이 없으면 제1호 예외가 아니다(2002두1465). -/
 theorem not_bonaFide_of_no_purchase (w : World) (h : w.boughtFromRegistered = some false) :
@@ -851,8 +912,8 @@ theorem runsFrom_single (w : World) {i : Interrupt} (h : w.interrupts = [i]) {s 
 
 /-- 평가 상태가 옳으면서 그를 수는 없다. -/
 theorem not_valuationWrong_of_right (w : World) (h : ValuationRight w) : ¬ ValuationWrong w := by
-  obtain ⟨c, hc, hp⟩ := h
-  rintro ⟨c', p, hc', hp', hne⟩
+  obtain ⟨_, c, hc, hp⟩ := h
+  rintro ⟨_, c', p, hc', hp', hne⟩
   rw [hc] at hc'; rw [hp] at hp'
   cases hc'; cases hp'; exact hne rfl
 
@@ -935,7 +996,7 @@ example : properCondition { World.base with ownerChanged := some false, valuedDa
 (고치기 전에는 그르다고 했다. 새 소유자는 새 대부계약 때의 상태로 평가한다). -/
 example (o : Option Bool) (h : o ≠ some false) :
     ¬ ValuationWrong { World.base with ownerChanged := o, valuedDate := some 20090730, valuedOn := some .altered } := by
-  rintro ⟨c, p, _, hp, _⟩
+  rintro ⟨_, c, p, _, hp, _⟩
   simp [properCondition, World.base, h] at hp
 
 /-- 공유: 2009. 7. 31. 뒤에도 점유를 시작할 당시의 상태다. 2013. 6. 21.부터는 정하지 않는다. -/
@@ -1107,5 +1168,28 @@ example : ¬ FirstYearUnadjusted { World.base with seoulAdjustClause := true, us
 /-- 국유 건물을 다방으로 썼으면 그 요율이 그르다고 하지 않는다. -/
 example : ¬ StationRateWrong { World.base with stationShopRate := true, shopBuildingPublic := some true } := by
   simp [StationRateWrong, World.base]
+
+/-- 법리가 유보한 특별한 사정이 있으면 땅만 넘어간 건물의 소유자도, 점용이 의제된 사업시행자도, 양도가 예정된 사업시행자도 빠진다고 하지 않는다
+(고치기 전에는 유보를 드러내지 않았다). 공유자에는 그런 유보가 없다. -/
+example (g : Ground) (h : g = .buildingSplit ∨ g = .permitDeemed ∨ g = .plannedTransferee) :
+    ¬ Justified { World.base with ground := some g, special := some true, approvedOn := some 20150601, deemedOn := some 20150601, useFrom := some 20150601 } := by
+  rcases h with rfl | rfl | rfl <;> simp [Justified, World.base]
+
+example : Justified { World.base with ground := some .coOwner, special := some true } := by simp [Justified, World.base]
+
+/-- 대부료 청구도 특별한 사정이 있으면 민사소송이 막힌다고 하지 않는다. 공유재산의 변상금과 부당이득에는 국유재산의 법리를 넓히지 않는다
+(고치기 전에는 넓혔다). -/
+example :
+    ¬ CivilBarred { World.base with civilSuit := some true, claim := some .rent, special := some true } ∧
+    ¬ CivilBarred { World.base with regime := .localGov, civilSuit := some true, claim := some .surcharge } ∧
+    ¬ CivilAllowed { World.base with regime := .localGov, civilSuit := some true, claim := some .ownerUnjust } ∧
+    ¬ MeasureWrong { World.base with regime := .localGov, claim := some .ownerUnjust, measure := some .adjustedFee } := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [CivilBarred, CivilAllowed, MeasureWrong, World.base]
+
+/-- 바뀐 상태로 평가한 대부료를 지급받지 않았거나, 2009. 7. 31.부터의 국유 대부료이면 부당이득이 나오지 않는다. -/
+example :
+    ¬ ExcessRentUnjust { World.base with valuedOn := some .altered, ownerChanged := some false, valuedDate := some 20080101 } ∧
+    ¬ ExcessRentUnjust { World.base with rentPaid := some true, valuedOn := some .altered, ownerChanged := some false, valuedDate := some 20090731 } := by
+  constructor <;> simp [ExcessRentUnjust, properCondition, World.base]
 
 end VJK.Property.StateUse

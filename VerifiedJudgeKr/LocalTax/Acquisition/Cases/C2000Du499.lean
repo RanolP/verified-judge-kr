@@ -22,20 +22,28 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s10] 원문: "원고가 이 사건 부동산을 사실상 취득하였다고 볼 수 없다고 한 원심의 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: registration_needed
+이 판결이 스스로 세운 법리로 증명함: security_settlement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "1997. 1. 16. 위 나머지 대여금채권을 담보하기 위하여" -/
+  /-- [s8] 원문: "소외 1 소유의 이 사건 부동산에 대하여" -/
   f1 : w.subject = .property
   /-- [s8] 원문: "나머지 대여금채권을 담보하기 위하여" -/
   f2 : w.cause = .security
-  /-- [s8] 원문: "원고의 지시에 의하여 본등기의 신청을 보류하였고" -/
+  /-- [s8] 원문: "본등기의 신청을 보류하였고, 원고는 나중에 소외 1로부터 다른 부동산(아파트)을 대물변제 받고 위 가등기를 말소하였음" -/
   f3 : ¬ w.registeredOwn
+  /-- [s9] 원문: "가등기담보등에관한법률 제3조, 제4조에서 정한 청산절차를 거치지 아니한 채" -/
+  f4 : w.securitySettled = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  intro h
+  simp only [Liable, hf.f1] at h
+  have ha := h.2.1
+  simp only [Acquired, hf.f2, hf.f4] at ha
+  rcases ha with ha | ha
+  · exact hf.f3 ha.1
+  · cases ha
 
 #assert_no_extra_axioms holding
 
@@ -43,10 +51,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     subject := .property
-    cause := .security }
+    cause := .security
+    securitySettled := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

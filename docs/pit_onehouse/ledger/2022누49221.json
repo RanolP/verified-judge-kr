@@ -471,46 +471,67 @@
      "name": "f7",
      "src": "s19",
      "quote": "원고는 2013. 7. 31. 제1오피스텔에 관하여 2013. 7. 30. 자 매매(거래가액 5,650만 원)를 원인으로 하는 소유권이전등기를 마친 다음, 2019. 5. 22. 소외 5에게 대금 4,000만 원에 매도하여 2019. 6. 4. 소유권이전등기를 마쳐주었다",
-     "prop": "{ kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604 } ∈ w.others",
+     "prop": "∃ r, { kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604, registeredHouse := r } ∈ w.others",
      "note": "원고가 양도자 소외 1의 배우자라는 것은 s12('소외 1의 배우자로서 상속인인 원고'). 주택인지가 다투어진 건물이므로 kind := .building. 취득일·처분일은 소유권이전등기일로 적었다(양도일 2018. 3. 12. 현재 보유는 어느 날짜로 보아도 같다)."
     },
     {
      "name": "f8",
      "src": "s18",
      "quote": "원고는 2001. 6. 15. 제2오피스텔에 관하여 2001. 5. 28. 자 매매를 원인으로 소유권이전등기를 마친 다음, 2019. 5. 14. 소외 4에게 이를 4,000만 원에 매도하여 2019. 5. 29. 소유권이전등기를 마쳐주었다",
-     "prop": "{ kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529 } ∈ w.others",
+     "prop": "∃ r, { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529, registeredHouse := r } ∈ w.others",
      "note": "f7과 같다."
     },
     {
      "name": "f9",
      "src": "s71",
      "quote": "원고는 이 사건 양도 당시 이 사건 오피스텔 외에도 그와 면적 및 구조가 완전히 동일한 ○○○○○(호수 생략)도 소유하고 있었는데, 이 사건 양도 당시 임차인인 소외 12가 주로 지방에서 거주하면서 수도권에 간판과 도색 관련 일거리가 있을 때 사용하고자 그곳에 공구와 작업도구 등을 보관해 놓았다는 취지로 진술함에 따라, 피고도 이를 소득세법상 주택에 해당하지 않는다고 보았던 사실",
-     "prop": "∀ o, o ∈ w.others → o = { kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604 } ∨ o = { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529 }",
+     "prop": "∀ o, o ∈ w.others → ∃ r, o = { kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604, registeredHouse := r } ∨ o = { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529, registeredHouse := r }",
      "note": "검토자 수정: 출처를 과세관청의 조사 결과를 소개한 s14에서 법원이 인정한 사실(s71 ④)로 바꿨다. 법원이 인정한 원고(배우자)의 양도 당시 소유 건물은 제1·제2오피스텔과 같은 건물의 다른 호수 1개인데, 그 호수는 과세관청도 주택으로 보지 않았고 주택인지가 다투어지지 않았으므로 others(다른 주택, 주택인지 다투어진 건물)에 들어가지 않는다. 따라서 others에 드는 것은 제1·제2오피스텔뿐이다(이 영역의 약속: others는 판결문이 인정한 다른 주택의 목록). 판결문에 \"그 밖에 다른 주택이 없다\"는 문장이 따로 있는 것은 아니다. 사람 검토 때 다시 볼 것."
+    },
+    {
+     "name": "f10",
+     "src": "s15",
+     "quote": "지상 3층부터 9층까지는 각 ‘업무시설(오피스텔)’이다",
+     "prop": "∀ o, o ∈ w.others → o.registeredHouse = some false",
+     "note": "공부상의 용도다. 제1·제2오피스텔은 이 건물 3~9층의 구분건물이다(s22, s70)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s74",
-     "quote": "이 사건 오피스텔은 공부상의 용도에 따라 ‘업무시설(오피스텔)’로 보아야지, 소득세법상 주택으로 보아서는 안 된다",
-     "prop": "¬ w.dwelling { kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604 }",
-     "note": "'이 사건 오피스텔'은 제1·제2오피스텔을 통틀어 부르는 말이다(s14)."
-    },
-    {
-     "name": "a2",
-     "src": "s74",
-     "quote": "이 사건 오피스텔은 공부상의 용도에 따라 ‘업무시설(오피스텔)’로 보아야지, 소득세법상 주택으로 보아서는 안 된다",
-     "prop": "¬ w.dwelling { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529 }"
+     "quote": "이 사건 양도 당시 이 사건 오피스텔을 모두 사실상 주거용으로 사용하였다고 단정할 수 없는 이상",
+     "prop": "∀ o, o ∈ w.others → w.useUnclear o",
+     "note": "주택이 아니라는 결론 대신 실제 용도가 분명하지 않다는 판단을 받는다. '이 사건 오피스텔'은 제1·제2오피스텔을 통틀어 부르는 말이다(s14). 그때 공부상의 용도에 따른다는 것은 법 제88조 제7호 후문이다.",
+     "disputed": true
     }
    ],
    "goal": "ExcessOnly w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a0, ha0, hlo, hhi⟩ := hf.f5\nrefine ⟨⟨by simp [SubjectOk, hf.f3], Or.inl ?_, 20180312, Or.inl ⟨hf.f4, Or.inl (by simp [hf.f3])⟩, ?_⟩, ?_⟩\n· intro o ho hc\n  rcases hf.f9 o ho with h | h\n  · subst h\n    exact ha.a1 (by simpa [IsHouse] using hc.2.1)\n  · subst h\n    exact ha.a2 (by simpa [IsHouse] using hc.2.1)\n· refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ⟨a0, Or.inl ha0, Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩, ?_, ?_⟩)))\n  · simp [On, hf.f2, hf.f4]\n  · exact Or.inr (Or.inr (Or.inl ⟨a0, ha0, Nat.le_trans hhi (by decide)⟩))\n  · exact Or.inl (by simp [Off, hf.f2, hf.f4])\n· exact ⟨2000000000, hf.f6, Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f4], by simp [LawOff, hf.f1, hf.f4], by decide⟩)⟩",
-   "model": "lawBefore := some 16104\ndecreeBefore := some 28637\ntransfer := some 20180312\nacquired := some 19840915\nprice := some 2000000000\nothers := [{ kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604 }, { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529 }]\ndwelling := fun _ => False",
-   "note": "old_expect와 같이 excessOnly로 두었다. 법원의 결론 문장은 '1세대 1주택의 양도에 해당한다'이고 고가주택이라는 판단 문장은 따로 없다(s12는 원고의 신고 내용). 양도가액 20억 원(s11 인정사실)에서 HighPrice가 규칙으로 나오고, 법원은 9억 원 초과분을 신고한 것을 넘는 경정처분만 취소했다. 다른 주택 요건은 오피스텔 2채가 주택이 아니라는 법원 판단(a1, a2)으로, 기간 요건은 등기일부터 양도일까지의 보유(2년 이상, 2017. 8. 2. 이전 취득)로 증명했다. 2004두14960 법리를 오피스텔에 그대로 적용할 수 없다는 판시와 입증책임 판단은 dwelling(평가)에 흡수되어 있다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨a0, ha0, hlo, hhi⟩ := hf.f5\nrefine ⟨⟨by simp [SubjectOk, hf.f3], Or.inl ?_, 20180312, Or.inl ⟨hf.f4, Or.inl (by simp [hf.f3])⟩, ?_⟩, ?_⟩\n· intro o ho hc\n  have hr := hf.f10 o ho\n  have hu := ha.a1 o ho\n  have hk : o.kind = .building := by\n    obtain ⟨r, h | h⟩ := hf.f9 o ho <;> rw [h]\n  have hh := hc.2.1\n  simp only [IsHouse, hk] at hh\n  rcases hh.2 with ⟨_, h | h⟩ | ⟨h, _⟩\n  · rw [hr] at h\n    simp at h\n  · exact h.1 hu\n  · exact h (by simp [LawOn, hf.f1, hf.f4])\n· refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ⟨a0, Or.inl ha0, Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩, ?_, ?_⟩)))\n  · simp [On, hf.f2, hf.f4]\n  · exact Or.inr (Or.inr (Or.inl ⟨a0, ha0, Nat.le_trans hhi (by decide)⟩))\n  · exact Or.inl (by simp [Off, hf.f2, hf.f4])\n· exact ⟨2000000000, hf.f6, Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f4], by simp [LawOff, hf.f1, hf.f4], by decide⟩)⟩",
+   "model": "lawBefore := some 16104\ndecreeBefore := some 28637\ntransfer := some 20180312\nacquired := some 19840915\nprice := some 2000000000\nothers := [{ kind := .building, owner := .spouse, how := .bought, acquired := some 20130731, disposed := some 20190604, registeredHouse := some false }, { kind := .building, owner := .spouse, how := .bought, acquired := some 20010615, disposed := some 20190529, registeredHouse := some false }]\nuseUnclear := fun _ => True",
+   "note": "old_expect와 같이 excessOnly로 두었다. 법원의 결론 문장은 '1세대 1주택의 양도에 해당한다'이고 고가주택이라는 판단 문장은 따로 없다(s12는 원고의 신고 내용). 양도가액 20억 원(s11 인정사실)에서 HighPrice가 규칙으로 나오고, 법원은 9억 원 초과분을 신고한 것을 넘는 경정처분만 취소했다. 다른 주택 요건은 오피스텔 2채의 실제 용도가 분명하지 않다는 판단(a1)과 공부상 용도가 업무시설이라는 사실에서 법 제88조 제7호 후문으로 끌어냈다. 기간 요건은 등기일부터 양도일까지의 보유(2년 이상, 2017. 8. 2. 이전 취득)로 증명했다. 2004두14960 법리를 오피스텔에 그대로 적용할 수 없다는 판시와 입증책임 판단은 a1에 흡수되어 있다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제88조 제7호",
+      "quote": "이 경우 그 용도가 분명하지 아니하면 공부상의 용도에 따른다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "15225"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제156조 제1항",
+      "quote": "9억원을 초과하는 것",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "28511"
+     }
+    ]
+   }
   }
  ]
 }

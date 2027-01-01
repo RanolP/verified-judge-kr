@@ -746,26 +746,41 @@
     },
     {
      "src": "s9",
-     "quote": "세무서장을 거쳐 국세청장에게 청구하도록 되어 있는",
-     "prop": "w.request = some .examination",
-     "name": "f2"
-    },
-    {
-     "src": "s9",
      "quote": "그 청구서에 과세표준 및 세액의 감액경정을 청구한다는 취지가 기재되어 있지도 아니하므로",
      "prop": "w.asksReduction = some false",
      "name": "f3"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "제55조 제1항 소정의 심사청구임이 분명하고",
+     "prop": "w.request = some .examination",
+     "disputed": true,
+     "note": "원고는 이 서면이 감액경정청구라고 다투었고, 법원이 그 형식과 내용을 보아 심사청구라고 판단했다."
+    }
+   ],
    "doctrines_used": [
     "refusal_needs_application"
    ],
    "model": "act := some .refusalReply\nrequest := some .examination\nasksReduction := some false",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .noApplication hf.f1 hf.f2 hf.f3",
-   "same_case_doctrine": []
+   "proof": "exact .noApplication hf.f1 ha.a1 hf.f3",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제45조의2 제1항",
+      "quote": "결정 또는 경정을 관할세무서장에게 청구할 수 있다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "5579"
+     }
+    ]
+   }
   },
   {
    "id": "2002두1878-2",
@@ -798,7 +813,10 @@
    "same_case_doctrine": [
     "direct_effect",
     "income_notice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

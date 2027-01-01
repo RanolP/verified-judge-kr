@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: uniform_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1998. 12. 28. 법률 제5580호로 개정되기 전의 것) 제89조 제3호, 제98조" -/
   f1 : w.lawBefore = some 5580
@@ -39,9 +39,13 @@ structure Findings (w : World) : Prop where
   f5 : w.kind = .sale
   /-- [s9] 원문: "이 사건 대지의 양도일은" -/
   f6 : w.acquisition = false
+  /-- [s10] 원문: "원고가 혼인한 날인 1996. 5. 20." -/
+  f7 : w.marriage = some 19960520
 
-theorem holding (w : World) (hf : Findings w) : At w .payment := by
-  exact (Timing.payment 19970802 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).toAt
+theorem holding (w : World) (hf : Findings w) : ¬ PaymentExcepted w → Timing w .payment 19970802 ∧ MarriedOverYear w := by
+  intro h
+  have ht : Timing w .payment 19970802 := .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19970802 hf.f3)
+  exact ⟨ht, 19960520, 19970802, hf.f7, ht, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +55,11 @@ def model : World :=
     lawBefore := some 5580
     decreeBefore := some 16664
     paid := some 19970802
-    contract := some 19941224 }
+    contract := some 19941224
+    marriage := some 19960520 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

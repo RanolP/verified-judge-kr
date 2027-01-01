@@ -171,29 +171,34 @@
      "src": "s14",
      "quote": "2008. 12. 30. 정리위원회가 직권으로 망 소외인(이하 ‘망인’이라 한다)을 희생자로 확인하는 진실규명결정을 한 사실, 망인의 유족인 원고들은 진실규명결정 후 피고가 피해회복을 위한 입법 등의 아무런 적극적 조치를 취하지 아니하자 이 사건 진실규명결정일부터 약 2년 11개월이 지난 시점에서 피고를 상대로 이 사건 손해배상청구의 소를 제기한 사실",
      "prop": "∃ c, w.claimDate = some c ∧ c ≤ addYears 20081230 3",
-     "note": "소 제기일 자체는 판결문에 없다. '진실규명결정일(2008. 12. 30.)부터 약 2년 11개월이 지난 시점'을 결정일부터 3년 안이라는 약한 범위 명제로 옮겼다(2년 11개월 < 3년). 증명에는 쓰지 않았다. 검토가 필요하다."
-    }
-   ],
-   "assessments": [
+     "note": "소 제기일 자체는 판결문에 없다. '진실규명결정일(2008. 12. 30.)부터 약 2년 11개월이 지난 시점'을 결정일부터 3년 안이라는 약한 범위 명제로 옮겼다(2년 11개월 < 3년). 검토가 필요하다."
+    },
     {
-     "name": "a1",
-     "src": "s15",
-     "quote": "원고들은 이 사건 진실규명결정일부터 상당한 기간 내에 이 사건 손해배상청구의 소를 제기한 것으로 보이고",
-     "prop": "∃ c, w.claimDate = some c ∧ Timely w 20081230 c",
-     "note": "법원은 결정일부터 약 2년 11개월 뒤의 제소가 '상당한 기간 내'라는 판단만 했고, 기간을 늘릴 '특수한 사정'이 있다는 말은 하지 않았다(s14는 피고가 아무 조치를 하지 않았다는 사실만 적는다). 그래서 w.specialDelay로 받지 않고 '상당한 기간 내의 권리행사'(Timely)라는 판단 그대로 받았다. 결론(DefenseBarred)의 한 요건이지 결론 자체는 아니다. 신뢰 부여(ReliefOn)는 f1·f2에서 규칙으로 끌어냈다."
+     "name": "f4",
+     "src": "s14",
+     "quote": "피고가 피해회복을 위한 입법 등의 아무런 적극적 조치를 취하지 아니하자",
+     "prop": "w.noRedress = true"
     }
    ],
+   "assessments": [],
    "goal": "DefenseBarred w",
    "doctrines_used": [
     "abuse_types",
     "reasonable_period",
-    "truth_finding_trust"
+    "truth_finding_trust",
+    "await_redress",
+    "ex_officio_finding"
    ],
    "status": "proved",
-   "proof": "obtain ⟨c, hc, ht⟩ := ha.a1\nexact Or.inr (Or.inr ⟨20081230, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, ht⟩)",
-   "model": "debtor := .state\ntruthFindingDate := some 20081230\nclaimDate := some 20111130\nspecialDelay := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨20111130, rfl, by decide⟩⟩, ⟨⟨20111130, rfl, .special trivial (by decide)⟩⟩⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨c, hc, h⟩ := hf.f3\nexact Or.inr (Or.inr ⟨20081230, c, relief_of_truth_finding w _ hf.f2 hf.f1, hc, .awaitedRedress hf.f1 hf.f4 h⟩)",
+   "model": "debtor := .state\ntruthFindingDate := some 20081230\nclaimDate := some 20111130\nnoRedress := true",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨20111130, rfl, by decide⟩, rfl⟩",
+   "same_case_doctrine": [
+    "ex_officio_finding"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

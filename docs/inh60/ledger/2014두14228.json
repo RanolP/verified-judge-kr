@@ -192,25 +192,46 @@
      "src": "s25",
      "quote": "피고가 미국의 비상장회사인 VI의 주식 가액을 평가할 때 구 상증세법 시행령 제54조 제1항의 보충적 평가방법에 의하면서도",
      "prop": "w.method = .supplementary"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
+     "src": "s23",
+     "quote": "VI의 순손익가치만으로 이 사건 유상감자 당시의 VI 주식 가액을 평가하면 1주당 미화 83.51달러가 되는데도",
+     "prop": "w.profitBasis = some .pastThreeYears",
+     "note": "처분의 내용이다. 시행령 제54조 제1항의 순손익가치는 1주당 최근 3년간 순손익액의 가중평균액을 이자율로 나눈 가액이다(s10)."
+    },
+    {
+     "name": "f6",
      "src": "s24",
-     "quote": "이 사건 유상감자 당시의 VI 주식 가액을 그 순손익가치로 평가할 수 없으므로",
-     "prop": "¬ w.suppApplied",
-     "note": "시행규칙 제17조의3 제1항 제3호의 순손익가치 배제사유(자회사를 청산해 자산·부채를 그대로 승계)에 해당하는데도 과세관청이 순손익가치(1주당 미화 83.51달러)로 평가했다는 판단이다. 보충적 평가방법의 산식은 규칙으로 옮겨져 있지 않아 판단 전제로 받았다."
+     "quote": "CT의 완전모회사이자 사실상 유일한 채권자인 VI가 이 사건 유상감자 직전에 CT를 청산하여 그 자산과 부채를 그대로 승계한",
+     "prop": "w.subsidiaryAbsorbed = true",
+     "note": "s18, s20-s22의 인정사실을 대법원이 다시 적은 구절이다."
+    },
+    {
+     "name": "f7",
+     "src": "s22",
+     "quote": "VI는 재무제표에 2003. 6. 18.자로 CT와 합병하였다고 기재하면서 CT의 자산만큼 자신의 자산을 증가시키고",
+     "prop": "w.absorbedOn = some 20030618",
+     "note": "승계를 회계에 반영한 날이다. 해산·청산과 자산·부채 양도의 약정은 2003. 6. 16.에 했다(s20, s21). 어느 날이든 평가기준일 전 3년 안이다."
     }
    ],
-   "goal": "¬ Lawful w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "w.special ≠ some true → ProfitBasisMisused w",
+   "doctrines_used": [
+    "atypical_profit_barred",
+    "absorbed_subsidiary_as_merger"
+   ],
    "status": "proved",
-   "proof": "exact not_lawful_supp_of_misapplied hf.f4 ha.a1",
-   "model": "act := some .ietga\nbaseDate := 20030703\nasset := .unlistedShare\nmethod := .supplementary",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro h\nexact h",
-   "note": "s25의 둘째 이유(외국 비상장법인 주식에 보충적 평가방법을 적용하는 것이 부적당하지 않다는 증명이 없다)는 World에 옮길 어휘가 없어 쓰지 않았다.",
-   "same_case_doctrine": []
+   "proof": "intro hs\nhave hb := hf.f2\nexact ⟨by simp [NewLaw, hf.f1], by rw [hb]; decide, by rw [hb]; decide, hf.f3, Or.inr (Or.inl ⟨hf.f6, _, hf.f7, by rw [hb]; decide, by rw [hb]; decide⟩), Or.inl hf.f5, hs⟩",
+   "model": "act := some .ietga\nbaseDate := 20030703\nasset := .unlistedShare\nmethod := .supplementary\nprofitBasis := some .pastThreeYears\nsubsidiaryAbsorbed := true\nabsorbedOn := some 20030618",
+   "note": "순손익가치로 평가할 수 없다는 판단(다툰 점)을 전제로 받던 것을 지우고, 유상감자 직전에 자회사를 청산해 자산·부채를 그대로 승계했다는 사실과 순손익가치로 평가했다는 사실에서 끌어냈다. 청산·승계를 합병과 같이 보는 것은 이 판결(s14-s15)의 해석이다. s25의 둘째 이유(외국 비상장법인 주식에 보충적 평가방법을 적용하는 것이 부적당하지 않다는 증명이 없다)는 World에 옮길 어휘가 없어 쓰지 않았다.",
+   "same_case_doctrine": [
+    "absorbed_subsidiary_as_merger"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24의 결론은 순손익가치로 평가할 수 없는데 그것으로 평가한 처분이 위법하다는 것이고 목표도 그 산정이 위법하다는 것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

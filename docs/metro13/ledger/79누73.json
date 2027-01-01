@@ -165,28 +165,29 @@
      "src": "s14",
      "quote": "1977.6.30 이를 준공하는 동시에 원고 명의로 위 토지에 대한 소유권취득등기를 경료한 후",
      "prop": "w.regDate = some 19770630"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f8",
      "src": "s14",
-     "quote": "원고 법인이 직접 그 업무에 사용하기 위하여 취득한 부동산등기에는 해당하지 아니하여",
-     "prop": "¬ w.ownUse",
-     "note": "원심의 판단이고 대법원이 옳다고 했다(s16)"
+     "quote": "이 사건 토지상에 아파트를 건설하여 실수요자인 입주자에게 분양할 목적으로 위 토지를 1976.8.17 매수하여",
+     "prop": "w.usePurpose = some .buildAndSell"
     }
    ],
-   "goal": "¬ Heavy w",
+   "assessments": [],
+   "goal": "Removed w",
    "doctrines_used": [
-    "fixed_asset_use"
+    "resale_building"
    ],
    "status": "proved",
-   "note": "원심의 사실인정과 판단을 대법원이 그대로 수긍했다(s16). 1976. 8. 17.은 매수일이고 취득일이라고 적은 문장이 아니어서 acqDate로 옮기지 않았다. 범위의 모든 갈래를 닫는다: 1985년 이후 갈래는 등기일(1977. 6. 30.)·설립일(1975. 3. 31.)·적용 시행령(제8339호)으로, 그 전 갈래는 직접 업무 사용이 아니라는 판단으로.",
-   "proof": "apply not_heavy_of_not_scope w hf.f1\nhave hon : ∀ n d, 8339 < n → 19770630 < d → ¬ On w n d := by\n  intro n d hn hd h\n  rcases h.2 with ⟨t, ht, hle⟩ | ⟨a, ha', hle⟩\n  · simp [taxDate, hf.f2, hf.f7] at ht\n    subst ht\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hd hle)\n  · rw [hf.f3] at ha'\n    cases ha'\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hn hle)\nhave honb : ∀ n d, 8339 < n → 19770630 < d → ¬ OnB w n d := by\n  intro n d hn hd h\n  rcases h with h | ⟨_, e, he, hle⟩\n  · exact hon n d hn hd h\n  · rw [hf.f5] at he\n    cases he\n    exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (Nat.lt_trans (by decide : 19750331 < 19770630) hd) hle)\nhave hreg : ¬ NewRegime w := by\n  intro h\n  have h2 := h.2\n  rw [hf.f2] at h2\n  cases h2\nintro hs\nrcases hs with (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, _, _, h⟩ | ⟨_, _, _, h⟩) | ⟨_, (⟨h, _⟩ | ⟨_, h, _⟩ | ⟨_, _, h, _⟩ | ⟨_, _, h⟩)⟩\n· exact hreg h\n· exact hon 11751 19850826 (by decide) (by decide) h\n· exact ha.a1 h\n· exact ha.a1 h\n· exact hreg h\n· exact honb 21498 20090521 (by decide) (by decide) h\n· exact honb 11399 19840406 (by decide) (by decide) h\n· exact ha.a1 h",
-   "model": "decreeAsOf := some 8339\neventDate := some 19750331\neventPlace := some .seoul\nregDate := some 19770630",
+   "note": "원심의 사실인정과 판단을 대법원이 그대로 수긍했다(s16). 분양하려고 취득했다는 사실에서 직접 업무용이 아니라는 결론을 규칙이 끌어낸다.",
+   "proof": "exact Or.inr (Or.inl ⟨⟨hf.f1, hf.f2⟩, Or.inl ⟨8339, hf.f3, by decide⟩, hf.f8⟩)",
+   "model": "decreeAsOf := some 8339\neventDate := some 19750331\neventPlace := some .seoul\nregDate := some 19770630\nusePurpose := some .buildAndSell",
    "same_case_doctrine": [
-    "fixed_asset_use"
-   ]
+    "resale_building"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

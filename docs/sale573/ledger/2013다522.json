@@ -141,7 +141,11 @@
    "model": "basis := some .breach",
    "same_case_doctrine": [
     "breach_outside69"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점(s8~s11)은 상법 제69조가 불완전이행 책임에도 미치는지뿐이고, 대법원은 그 적용 범위에 관한 법리오해가 없다고 했다"
+   }
   }
  ]
 }

@@ -191,6 +191,9 @@ structure World where
   substituteNotice : Option Bool
   /-- 관공서 공휴일의 대체에 관해 근로자대표와 서면으로 합의했다(제55조 제2항 단서). -/
   repAgreement : Option Bool
+  /-- 근거 규정이나 동의와 사전 고지가 있었는데도 휴일대체가 적법하지 않다고 "달리 보아야 할 사정"이 인정되었다(99다7367의 유보).
+  판결문에 말이 없다는 이유로 값을 적지 않고, 목표의 가정으로 드러낸다. -/
+  substituteSpecial : Option Bool
   /-- 18세 미만자나 유해·위험작업처럼 기준근로시간이 더 짧은 근로자다(제69조, 산업안전보건법 제139조). 산후 1년 미만 여성도 같다(제71조).
   표기가 없으면 `none`. -/
   shorterLimit : Option Bool
@@ -320,7 +323,8 @@ def Covered (w : World) : Prop :=
 def Regular (w : World) : Prop := w.schedule = some .periodic
 
 /-- 일률성: 모든 근로자 또는 근로와 관련된 일정한 기준에 이른 모든 근로자에게 지급한다.
-[법리] 부양가족이 있는 근로자에게만 주는 가족수당은 일률성이 없다(2012다89399). -/
+[법리] 부양가족이 있는 근로자에게만 주는 가족수당은 일률성이 없다(2012다89399).
+[법리 uniform_tenure] 일정한 근속기간에 이른 근로자 모두에게 주는 임금은 일률성이 있다(99다10806, 2000다29370, 2012다89399). -/
 def Uniform (w : World) : Prop :=
   w.recipients = some .all ∨ w.recipients = some .byJob ∨
   (w.recipients = some .byOther ∧ w.basisTiedToWork)
@@ -357,7 +361,7 @@ def NewDoctrine (w : World) : Prop :=
 /-- [법리] 2013년 전원합의체 판결의 고정성을 깨는 조건(2012다89399, 2012다94643).
 * 재직조건이나 이틀 이상의 근무일수 조건이 있고(그날 하루의 근로로 채워지는 조건은 고정성을 깨지 않는다), 조건을 못 채우면 근무일수에 비례한 지급도 없다.
 * 최소 보장액이 없는 성과급이다.
-* 실제 근무성적에 따라 지급 여부나 지급액이 달라진다(92다7306, 95다36817). -/
+* [법리 varies_actual] 실제 근무성적에 따라 지급 여부나 지급액이 달라진다(92다7306, 95다36817, 2003다10650). -/
 def BreaksFixity (w : World) : Prop :=
   (w.employedCond = some true ∧ w.proRata = some false) ∨
   ((∃ c, w.condDays = some c ∧ 1 < c) ∧ w.proRata = some false) ∨
@@ -380,15 +384,15 @@ def Ordinary (w : World) : Prop :=
 def OldDoctrine (w : World) : Prop :=
   WorkedBefore w ∧ w.parallel = some false
 
-/-- 통상임금이 아님이 드러났다: 소정근로의 대가가 아니거나, 정한 주기가 없거나, 일률적이지 않거나,
-종래 법리가 적용되는데 고정성을 깨는 조건이 있다. -/
-def NotOrdinary (w : World) : Prop :=
-  NotForWork w ∨ w.schedule = some .irregular ∨ w.recipients = some .byFamily ∨
-  (w.recipients = some .byOther ∧ ¬ w.basisTiedToWork) ∨ (OldDoctrine w ∧ BreaksFixity w)
-
-/-- [법리] 선택적 복지제도에 따른 복지포인트는 단체협약·취업규칙 등에 근거해 계속적·정기적으로 배정해도 근로기준법의 임금이 아니고,
+/-- [법리 welfare_points] 선택적 복지제도에 따른 복지포인트는 단체협약·취업규칙 등에 근거해 계속적·정기적으로 배정해도 근로기준법의 임금이 아니고,
 그 결과 통상임금도 아니다(2016다48785 전원합의체). -/
 def NotWage (w : World) : Prop := w.schedule = some .welfarePoints
+
+/-- 통상임금이 아님이 드러났다: 소정근로의 대가가 아니거나, 정한 주기가 없거나, 일률적이지 않거나(부양가족이 있는 근로자에게만 주는
+가족수당, 2012다89399), 종래 법리가 적용되는데 고정성을 깨는 조건이 있거나, 애초에 근로기준법의 임금이 아니다(`NotWage`). -/
+def NotOrdinary (w : World) : Prop :=
+  NotForWork w ∨ w.schedule = some .irregular ∨ w.recipients = some .byFamily ∨
+  (w.recipients = some .byOther ∧ ¬ w.basisTiedToWork) ∨ (OldDoctrine w ∧ BreaksFixity w) ∨ NotWage w
 
 /-! ## 시간급 환산: 시행령 제6조 제2항 제4호 -/
 
@@ -399,7 +403,8 @@ def MonthlyHours (w : World) (m : Nat) : Prop :=
 
 /-! ## 적용의 제외: 제63조 (1997. 3. 13. 전 제49조, 2007. 4. 11. 전 제61조), 시행령 제34조 -/
 
-/-- 제3호: 감시·단속적 근로이고 승인(인가)을 받았다. -/
+/-- 제63조 제3호(1997. 3. 13. 전 제49조 제3호): 감시·단속적 근로이고 승인(인가)을 받았다.
+[법리 approval_not_shown] 인가를 받았다는 주장·입증이 없으면 인가가 없는 것으로 본다(95다4056). -/
 def WatchExempt (w : World) : Prop := w.watchWork ∧ w.approval = some true
 
 /-- 제4호, 시행령 제34조의 관리·감독 업무.
@@ -532,12 +537,12 @@ def startPublicHoliday (w : World) : Option Date :=
     | some n => if 300 ≤ n then some 20200101 else if 30 ≤ n then some 20210101 else some 20220101
     | none => none
 
-/-- [법리] 휴일대체가 적법하다: 취업규칙 등의 규정이나 근로자의 동의가 있고 미리 바꿀 휴일을 특정했다
-(99다7367, 2007다590). 원래의 휴일은 통상의 근로일이 된다. 관공서 공휴일은 근로자대표와의 서면합의가 있어야 한다
+/-- [법리 substitution] 휴일대체가 적법하다: 취업규칙 등의 규정이나 근로자의 동의가 있고 미리 바꿀 휴일을 특정했다
+(99다7367, 2007다590). "달리 보아야 할 사정"이 있으면 그렇지 않다(같은 판결들의 유보). 원래의 휴일은 통상의 근로일이 된다. 관공서 공휴일은 근로자대표와의 서면합의가 있어야 한다
 (제55조 제2항 단서). -/
 def Substituted (w : World) : Prop :=
   (((w.dayKind = some .legalHoliday ∨ w.dayKind = some .agreedHoliday) ∧ w.substituteBasis = some true) ∨
-   (w.dayKind = some .publicHoliday ∧ w.repAgreement = some true)) ∧ w.substituteNotice = some true
+   (w.dayKind = some .publicHoliday ∧ w.repAgreement = some true)) ∧ w.substituteNotice = some true ∧ w.substituteSpecial ≠ some true
 
 /-- 휴일이다. [법리] 단체협약·취업규칙이 휴일로 정한 날도 든다(90다14089, 2014다41520).
 주 15시간 미만인 근로자에게는 제55조가 적용되지 않으므로(제18조 제3항) 관공서 공휴일은 15시간 이상임이 드러나야 하고, 주휴일은 애초에
@@ -559,14 +564,14 @@ def HolidayPremium (w : World) : Prop :=
 /-- 휴일근로에 연장근로의 가산까지 더해(통상임금의 100%) 지급해야 한다. 그 휴일에 8시간을 넘겨 근로한 부분이다.
 2018. 3. 20. 법률 제15513호부터는 제56조 제2항 제2호가 정하고, 그 전에는 [법리] 휴일근로와 1일 8시간을 넘는 연장근로가
 겹치면 각각 가산한다(90다6545).
-[법리] 8시간 이내의 휴일근로는 그 주의 근로가 기준근로시간을 넘어도 겹쳐 가산하지 않는다(2011다112391,
+[법리 no_overlap_within8] 8시간 이내의 휴일근로는 그 주의 근로가 기준근로시간을 넘어도 겹쳐 가산하지 않는다(2011다112391,
 2018. 3. 20.부터 제56조 제2항 제1호).
 2018. 3. 20. 전에는 8시간을 넘은 시간이 연장근로여야 하므로 탄력적·선택적 근로시간제가 아님이 드러나야 한다. 그 뒤에는 제2호가 8시간만
 기준으로 삼는다. -/
 def DoublePremium (w : World) : Prop :=
   HolidayPremium w ∧ OverDay w ∧ (w.flexHours = some false ∨ ∃ d, w.workFirst = some d ∧ 20180320 ≤ d)
 
-/-- 겹쳐 가산하지 않음이 드러났다: 그날의 근로가 8시간 이내이거나 휴일근로가 아니다. 단시간근로자는 소정근로시간을 넘은 근로에 따로
+/-- 겹쳐 가산하지 않음이 드러났다: 그날의 근로가 8시간 이내이거나([법리 no_overlap_within8] 2011다112391) 휴일근로가 아니다. 단시간근로자는 소정근로시간을 넘은 근로에 따로
 가산이 붙을 수 있어 8시간 이내라는 이유로는 말하지 않는다. -/
 def NoDouble (w : World) : Prop :=
   (w.shorterLimit ≠ some true ∧ w.partTime = some false ∧ ∃ n, w.dayMin = some n ∧ n ≤ 480) ∨ NotHolidayWork w
@@ -613,8 +618,8 @@ def EndedByYearEnd (w : World) : Prop :=
 def LeaveAccrued (w : World) : Prop :=
   Covered w ∧ w.under15 = some false ∧ RateMet w ∧ (RelationAfter w ∨ w.earlierAccrual = some true)
 
-/-- 1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았음이 드러났다: 1년의 근로를 마친 다음 날 근로관계가 없었고, 생기는 때를
-앞당겨 정하지도 않았다. 인원수나 출근율을 모른다는 이유로는 서지 않는다. -/
+/-- [법리 accrual_next_day] 1년 근로에 따른 연차휴가권(제60조 제1항)이 생기지 않았음이 드러났다: 1년의 근로를 마친 다음 날 근로관계가 없었고, 생기는 때를
+앞당겨 정하지도 않았다(2016다48297, 2021다227100). 인원수나 출근율을 모른다는 이유로는 서지 않는다. -/
 def NoLeaveAccrued (w : World) : Prop := EndedByYearEnd w ∧ w.earlierAccrual ≠ some true
 
 /-- 1년 근로에 따른 휴가의 기본 일수(가산휴가 제외). 개근 여부는 `full`. 1989. 3. 29. 전의 일수는 원문을 보지 못해 `none`. -/
@@ -656,7 +661,7 @@ def LeavePayOnOrdinary (w : World) : Prop := w.leaveBasisSet = some false
 
 /-- 출근하지 않은 기간을 출근율 계산에서 다루는 방법.
 * 업무상 재해 휴업, 임신 중 보호휴가: 출근으로 본다(제60조 제6항 제1호·제2호, 2027. 6. 10.부터 제7항).
-  [법리] 업무상 재해 휴업은 기간의 길이를 묻지 않는다(2014다232296).
+  조문은 휴업한 기간의 길이를 한정하지 않고, 2014다232296도 장단을 묻지 않는다고 했다.
 * 육아휴직: 2018. 5. 29. 뒤 신청부터 출근으로 본다(법률 제15108호 부칙 제2조). [법리] 그 전에는 뺀다(2011다4629).
 * [법리] 적법한 직장폐쇄는 빼고(2013도7896, 2015다66052), 그 기간에 위법한 쟁의행위에 참가했으면 결근으로 본다(2015다66052).
   위법한 직장폐쇄는 출근으로 보되, 직장폐쇄가 없었어도 쟁의행위에 참가했을 것이 명백한 경우는 여기서 정하지 않는다(2015다66052).
@@ -711,7 +716,7 @@ theorem not_ordinary_of_notForWork (w : World) (h : NotForWork w) : ¬ Ordinary 
 /-- 배제 사유가 드러나면 통상임금이 아니다. -/
 theorem not_ordinary_of (w : World) (h : NotOrdinary w) : ¬ Ordinary w := by
   rintro ⟨hw, hr, hu, hn⟩
-  rcases h with h | h | h | h | ⟨ho, hb⟩
+  rcases h with h | h | h | h | ⟨ho, hb⟩ | h
   · exact hw.2 h
   · simp [Regular, h] at hr
   · simp [Uniform, h] at hu
@@ -721,6 +726,7 @@ theorem not_ordinary_of (w : World) (h : NotOrdinary w) : ¬ Ordinary w := by
       · exact hn ho.1
       · simp [ho.2] at hp
     · exact hf.2 hb
+  · simp only [NotWage] at h; simp [Regular, h] at hr
 
 /-- 부양가족에 따라 주는 임금은 통상임금이 아니다. -/
 theorem not_ordinary_of_family (w : World) (h : w.recipients = some .byFamily) : ¬ Ordinary w := by
@@ -857,6 +863,7 @@ def World.base : World where
   substituteBasis := none
   substituteNotice := none
   repAgreement := none
+  substituteSpecial := none
   shorterLimit := none
   partTime := none
   under15 := none
@@ -1048,6 +1055,9 @@ example : ¬ Substituted { World.base with dayKind := some .laborDay, substitute
 example : ¬ Substituted { World.base with dayKind := some .publicHoliday, substituteBasis := some true, substituteNotice := some true } := by
   simp [Substituted, World.base]
 
+/-- 요건을 갖추어도 달리 보아야 할 사정이 인정되었으면 적법한 대체라고 하지 않는다. -/
+example (w : World) (h : w.substituteSpecial = some true) : ¬ Substituted w := fun p => p.2.2 h
+
 /-- 첫해를 채우지 못하고 끝난 근로관계에는 최대 11일을 말하지 않는다. -/
 example : ¬ MaxFirstLeave { World.base with leaveLaw := some .act6974, yearNo := some 1, yearEnd := some 20181231, endDate := some 20180630, outlasted := some false } 11 := by
   simp [MaxFirstLeave, RelationAfter, World.base]
@@ -1138,7 +1148,7 @@ example : ¬ NoOvertime { World.base with dayMin := some 480, weekWorkdayMin := 
 아니라는 결론이 섰다. 같은 사실에서 병행사건이면 통상임금이므로 그 결론은 틀릴 수 있다. -/
 private def unknownParallel : World := { bonus with workFirst := some 20200101, workLast := some 20201231 }
 example : ¬ OldDoctrine unknownParallel ∧ ¬ NotOrdinary unknownParallel := by
-  simp [OldDoctrine, NotOrdinary, NotForWork, OverSchedDays, PurePerformance, unknownParallel, bonus, World.base]
+  simp [OldDoctrine, NotOrdinary, NotWage, NotForWork, OverSchedDays, PurePerformance, unknownParallel, bonus, World.base]
 example : Ordinary { unknownParallel with parallel := some true } :=
   ⟨⟨Or.inr trivial, by simp [NotForWork, OverSchedDays, PurePerformance, unknownParallel, bonus, World.base]⟩, rfl, Or.inl rfl,
     Or.inl (Or.inr rfl)⟩

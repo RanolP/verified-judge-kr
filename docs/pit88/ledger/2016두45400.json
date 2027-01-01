@@ -140,18 +140,22 @@
    "doctrines_used": [
     "burdened_gift"
    ],
-   "model": "date := some 20120524\nasset := some .realEstate\nform := some .burdenedGift\ndebtAssumed := true\nrecipient := some .corporation",
+   "model": "date := some 20120524\nasset := some .realEstate\nform := some .burdenedGift\ndebtAssumed := true\nrecipient := some .corporation\ncreditorConsented := false",
    "conclusion": {
-    "src": "s11",
-    "quote": "이를 전제로 한 이 사건 처분은 적법하다"
+    "src": "s12",
+    "quote": "그 인수채무액에 상당하는 부분이 양도소득세 과세대상이 된다고 본 결론은 정당"
    },
    "note": "수증자의 변제 불능이 명백한지는 판결문에 없어 조건으로 둠.",
    "status": "proved",
    "goal": "w.evidentNonPayment = false → TransferMet w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]",
+   "proof": "intro h; refine ⟨by simp [InScope, hf.f2], ?_⟩; simp [Onerous, BurdenedDebtPart, h, hf.f1, hf.f3, hf.f4, hf.f5]",
    "same_case_doctrine": [
     "burdened_gift"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 \"변제가 이루어지지 아니할 것임이 명백하다는 등의 특별한 사정\"은 일반론이고 이 사건에서 그런 사정은 주장도 판단도 없다(s10~s12). 판단한 것은 채권자의 승낙이 없어도 인수채무액 부분이 양도인지뿐이다."
+   }
   }
  ]
 }

@@ -130,9 +130,15 @@
     "taxable_trees"
    ],
    "model": "cause := .sale\nbuyerParty := True\ndenseStand := some true\ntreesSoldApart := some true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "taxable_trees"
+   ],
    "goal": "TaxableTrees w",
-   "proof": "exact ⟨hf.f3, hf.f4⟩"
+   "proof": "exact ⟨hf.f3, hf.f4⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 판단한 것은 이 나무들이 취득세 과세대상인 입목에 해당한다는 것뿐이다."
+   }
   }
  ]
 }

@@ -119,12 +119,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "m1",
-     "quote": "개발이익환수에 관한 법률 제10조 제3항 제5호",
-     "prop": "w.priceRegime = some .enumerated"
-    },
-    {
      "name": "f2",
      "src": "s13",
      "quote": "원고가 부과개시시점 이전에 이 사건 토지들을 매입하는 매매계약을 체결하고",
@@ -148,11 +142,16 @@
     "contract_before"
    ],
    "status": "proved",
-   "model": "priceRegime := some .enumerated\ncontractBefore := some true\npaidAsAgreed := some true\ntaxBase := some true",
-   "same_case_doctrine": [],
+   "model": "contractBefore := some true\npaidAsAgreed := some true\ntaxBase := some true",
+   "same_case_doctrine": [
+    "contract_before"
+   ],
    "goal": "TaxBasePurchase w",
    "proof": "exact ⟨Or.inr ⟨hf.f2, Or.inl hf.f3⟩, hf.f4⟩",
-   "note": "2027-01 규칙 추가: 상고심에서 다툰 것은 중도금·잔금을 부과개시시점 뒤에 치른 매입이 시행령 제9조 제5항 제1호에 드는지다. 그 해당만 증명한다(약한 목표). 정상적인 거래가격이라는 구절은 판결문에 없다."
+   "note": "2027-01 규칙 추가: 상고심에서 다툰 것은 중도금·잔금을 부과개시시점 뒤에 치른 매입이 시행령 제9조 제5항 제1호에 드는지다. 그 해당만 증명한다(약한 목표). 정상적인 거래가격이라는 구절은 판결문에 없다. 결론(s13~s15)은 개별공시지가로 산정한 처분이 위법하다는 데까지 나아가므로 목표가 결론보다 좁다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

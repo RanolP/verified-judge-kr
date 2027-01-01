@@ -116,41 +116,61 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "주주명부상에는 동 회사의 발행 총주식 20,000주 중 원고가 2.5퍼센트에 해당하는 500주를",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered ∧ h.bp = 250"
+     "src": "s10",
+     "quote": "주식회사의 형식을 갖추기 위하여 원고를 주주로 등재한 것이며",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
     },
     {
      "name": "f3",
+     "src": "s10",
+     "quote": "설립 당시에도 그가 자본금 2,000만원을 혼자서 출자한 사실상 그의 1인 회사인데",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "설립 당시에도 그가 자본금 2,000만원을 혼자서 출자한",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
+     "note": "아들 혼자 자본금 전부를 냈으므로 원고는 출자하지 않았다."
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "주주명부상에는 동 회사의 발행 총주식 20,000주 중 원고가 2.5퍼센트에 해당하는 500주를",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.bp = 250"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "원고는 그가 위 회사의 주주로 된 사실도 몰랐고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false",
+     "note": "명의 도용 쪽 사실이다. 증명에는 쓰지 않는다."
+    },
+    {
+     "name": "f7",
      "src": "s9",
      "quote": "원고의 아들인 소외 박기수 및 박기철과 자부인 소외 서말남이 각 30퍼센트에 해당하는 6,000주씩을 소유하여",
      "prop": "({ rel := .blood 1, bp := 3000, status := .registered } : Holder) ∈ w.holders"
     },
     {
-     "name": "f4",
+     "name": "f8",
      "src": "s9",
      "quote": "자부인 소외 서말남이 각 30퍼센트에 해당하는 6,000주씩을 소유하여",
      "prop": "({ rel := .affinity 1, bp := 3000, status := .registered } : Holder) ∈ w.holders"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s10",
-     "quote": "원고는 소외 회사의 형식상의 주주에 불과하고 그 주식의 소유권을 취득하거나 회사의 경영에 참여한 바 없다 할 것이므로",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
-    }
-   ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심의 인정·판단(s9, s10, s12)을 대법원이 s13 \"원심의 사실인정과 판단은 정당하고\"로 수긍했다. 주주명부상 기재는 인정사실(registered)로, 형식상 주주라는 판단은 평가(nominal)로 받았다. 주주명부 기재의 시점은 판결문이 \"1979.12.31 당시 및 그 이래로\"라고만 적었고 주된 납세의무 성립일은 적지 않았다(이 기간이 성립일을 덮는다는 것은 판결의 맥락에 기댄다). 원고의 성별이 판결문에 없어 아들은 부계·모계를 가르지 않은 혈족 1촌(.blood 1)으로, 자부는 인척 1촌으로 옮겼다(f3, f4는 증명에 쓰이지 않는다). 1980.12.18의 제2차 납세의무자 지정·압류는 납부고지일(noticeDate)이라고 적혀 있지 않아 옮기지 않았다. not_obligor_of_not_majority는 조문 버전과 무관하다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨(hf.f2 x hx hs).1, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 250, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .affinity 1, bp := 3000, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 원심의 인정·판단(s9, s10, s12)을 대법원이 s13 \"원심의 사실인정과 판단은 정당하고\"로 수긍했다. 주주명부 기재의 시점은 \"1979.12.31 당시 및 그 이래로\"이고 주된 납세의무 성립일은 적혀 있지 않다. f7, f8은 증명에 쓰이지 않는다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 250, status := .entered { acquired := some false, otherFunded := some true, known := some false } }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .blood 1, bp := 3000, status := .registered }, { rel := .affinity 1, bp := 3000, status := .registered }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

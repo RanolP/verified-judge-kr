@@ -27,8 +27,8 @@ import VerifiedJudgeKr.Basic
 * 이월결손금 공제 특례, 상속세·증여세 "안 날부터 1년" 특례, 제2항(현 제6항) 제1호 밖의 특례
   (연동 과세기간, 상호합의, 경정청구 2개월, 명의대여·실질귀속자 등).
 * 원천징수의무자에게 부과하는 국세의 기간(기산일 규칙만 있다).
-* 세법별 신고기한 계산(소득세 다음 연도 5. 31. 등): 신고기한은 사실 필드로 받는다. 본세와 따로 부과하는
-  부가가치세 가산세만 과세기간에서 신고기한을 센다(`vatDueOn`).
+* 소득세·부가가치세 밖의 신고기한 계산(법인세·상속세·증여세 등): 신고기한은 사실 필드로 받는다. 소득세(2010년 귀속까지)는
+  귀속연도에서(`incomeDueOn`), 본세와 따로 부과하는 부가가치세 가산세는 과세기간에서 신고기한을 센다(`vatDueOn`).
 -/
 
 namespace VJK.NTS.Limitation
@@ -114,6 +114,42 @@ inductive VatHalf
   | second
   deriving Repr, DecidableEq
 
+/-- 그 소득세의 과세표준을 누가 신고하는가(사실). 주소의 국외이전을 위해 출국하는 거주자는 신고기한이 달라
+(구 소득세법 제74조 제4항·제5항) 여기에 없고, 그런 사안에는 `World.incomeYear`를 적지 않는다. -/
+inductive Filer
+  /-- 소득을 얻은 거주자 본인. -/
+  | self
+  /-- 이날 사망한 거주자의 상속인. -/
+  | heirs (death : Date)
+  deriving Repr, DecidableEq
+
+/-- 본세를 포탈하거나 환급·공제받았는지에 관한 자료. -/
+inductive Evasion
+  /-- 포탈·환급·공제가 있었는지를 법원의 평가로 받는다. -/
+  | assessed (p : Prop)
+  /-- 이 처분이 부인하고 다시 계산한 것을 납세자가 사실대로 신고했었다(사실). -/
+  | trueReturn
+
+/-- 주된 납세의무자에게 한 부과처분(사실). -/
+structure MainLevy where
+  /-- 고지한 날. -/
+  on : Date
+  /-- 납부기한. -/
+  due : Date
+  /-- 과세관청이 뒤에 그 부과처분을 취소했다. -/
+  withdrawn : Bool
+  deriving Repr, DecidableEq
+
+/-- 확정된 결정·판결이 종전 처분을 취소한 이유(사실). -/
+inductive RulingGround
+  /-- 납세고지의 내용에 관한 하자(납세의무자별 세액이나 계산명세를 적지 않았다). 송달의 하자는 아니다. -/
+  | noticeDefect
+  /-- 과세한 돈을 다른 종류의 소득으로 본 잘못. -/
+  | incomeKind
+  /-- 그 밖의 이유. -/
+  | other
+  deriving Repr, DecidableEq
+
 /-- 한 쟁점(한 납세자, 한 세목·과세기간, 한 처분)의 세계. 값 필드는 원자 사실, `Prop` 필드는 평가적 원시 술어다.
 판례 파일의 `Findings`는 값 필드만 말한다. -/
 structure World where
@@ -126,8 +162,14 @@ structure World where
   filingDue : Date
   -- 원천징수세액·납세조합징수세액의 법정 납부기한.
   withholdingDue : Date
-  -- 제2차 납세의무가 성립한 날.
-  secondaryArose : Date
+  -- (소득세) 그 소득의 귀속연도. 신고기한을 날짜로 인정했을 뿐이면 none이고 `filingDue`를 쓴다.
+  incomeYear : Option Nat
+  -- (소득세) 과세표준을 신고할 사람.
+  filer : Filer
+  -- (제2차 납세의무) 그 세액에 대해 주된 납세의무자에게 한 부과처분들(한 순서대로).
+  mains : List MainLevy
+  -- (제2차 납세의무) 주된 납세의무자의 체납 등 납부기한 말고 나머지 성립요건 사실이 갖추어진 날.
+  shortfallOn : Date
   -- 시행령 제12조의3 제2항 제2호·제3호 사유가 있으면 그에 따른 날(연장된 기한의 다음 날, 공제세액 등을
   -- 징수할 수 있는 사유가 발생한 날). 판결문 전체에 그런 사유의 언급이 없으면 none.
   startShift : Option Date
@@ -139,6 +181,9 @@ structure World where
   -- (부가가치세 가산세) 그 가산세가 어느 해 제몇 기분인지. 폐업으로 일찍 끝난 과세기간, 간이과세자의 1년 과세기간,
   -- 외국법인은 여기에 적지 않는다(신고기한이 다르다). 적지 않으면 none이다.
   vatPeriod : Option (Nat × VatHalf)
+  -- (부가가치세 본세) 공급 뒤에 생긴 사유로 공급가액이 줄어 수정세금계산서를 교부받았고 이 처분이 그에 따른 매입세액공제액의
+  -- 감소분을 과세하는 것이면 그 교부일.
+  amendedInvoiceOn : Option Date
   -- 그날이 공휴일·토요일·근로자의 날 등이어서 신고기한이 다음 날로 넘어가는 날인지(국세기본법 제5조 제1항의 달력 사실).
   closed : Date → Bool
   -- 처분
@@ -173,12 +218,28 @@ structure World where
   rulingParty : Bool
   -- 이 처분이 그 쟁송의 대상이었던 처분과 같은 세목·같은 과세기간에 관한 것이다.
   rulingSamePeriod : Bool
+  -- 그 결정·판결이 종전 처분을 취소한 이유.
+  rulingGround : Option RulingGround
+  -- 이 처분이 취소된 종전 처분과 같은 과세대상(같은 재산, 같은 돈)에 대한 것이다.
+  sameBase : Bool
+  -- 이 처분을 하면서 납세의무자별 세액과 그 계산명세를 적어 알렸다.
+  itemizedNotice : Bool
+  -- 이 처분이 그 돈을 결정·판결이 말한 종류의 소득으로 보고 종전 처분의 세액을 한도로 한 것이다.
+  redoneAsRuled : Bool
+  -- 이 처분(`assessed`)이 법인에 대한 소득금액변동통지다.
+  noticeToCorp : Bool
+  -- (주식매수선택권) 근무하는 국내 회사의 주식 전부나 대부분을 직접 또는 다른 회사를 거쳐 가진 외국법인이 부여했다.
+  optionFromForeignParent : Bool
+  -- (주식매수선택권) 그 국내 회사에 계속 근무하는 것을 조건으로 부여받았다.
+  optionForWork : Bool
+  -- 을종근로소득에 대한 소득세를 납세조합의 원천징수로 납부했으면 그날(구 소득세법 제152조 제2항). 판결문 전체에 언급이 없으면 none.
+  unionSettled : Option Date
+  -- 그 국세(가산세를 뺀 본세액 기준)를 포탈하거나 환급·공제받았는지. 평가는 `World.evaded`로 받는다.
+  evasion : Evasion
   -- 평가적 원시 술어
   -- [평가] 납세자(대리인·사용인 등 포함)가 사기 기타 부정한 행위를 했다
   -- (조세의 부과와 징수를 불가능하게 하거나 현저히 곤란하게 하는 위계 기타 부정한 적극적 행위).
   fraudAct : Prop
-  -- [평가] 그 부정행위로 그 국세를 포탈하거나 환급·공제받았다(본세액 기준).
-  evaded : Prop
   -- [평가] 사실과 다른 세금계산서로 매입세액을 공제·환급받는 것이 결과적으로 국가의 조세수입 감소를
   -- 가져오게 될 것이라는 납세자의 인식이 있었다.
   awareRevenueLoss : Prop
@@ -189,6 +250,14 @@ structure World where
   followsRuling : Prop
   -- [평가] 그 소득이 을종에 속하는 근로소득이다(구 소득세법 제20조 제1항 제2호).
   classBWage : Prop
+
+/-- [평가] 그 부정행위로 그 국세를 포탈하거나 환급·공제받았다(본세액 기준).
+[법리 evasion_on_principal] 포탈이 있었는지는 본세액을 기준으로 본다(2007두16974). 처분이 부인한 것을 납세자가 사실대로
+신고했었으면 덜 낸 본세가 없으므로 포탈이 없다. -/
+@[simp] def World.evaded (w : World) : Prop :=
+  match w.evasion with
+  | .assessed p => p
+  | .trueReturn => False
 
 /-! ## 날짜 계산 -/
 
@@ -219,9 +288,12 @@ def ReturnTax (w : World) : Prop := w.tax ≠ .other
 기산일도 본세와 같이 본다(제47조 제2항: 가산세는 해당 국세의 세목으로 한다). -/
 def Main (w : World) : Prop := w.levy = .principal ∨ w.levy = .filingPenalty
 
-/-- [법리] 본세 납세의무와 무관하게 부과되는 별도의 가산세로서 제1호의2 각 목에 들어 있지 않다:
-명의위장등록가산세(2016두62726), 증명서류 수취 불성실 가산세(2017두75415),
-영세율과세표준 과소신고가산세(2024두57262). -/
+/-- 본세 납세의무와 무관하게 부과되는 별도의 가산세로서 제1호의2 각 목에 들어 있지 않다([법리 separate_penalty]의 요건).
+어느 가산세가 그런지는 아래 판결이 저마다 그 가산세에 대해 말했다. 조문(세액이 본세액이 아니라 공급가액·거래금액·영세율과세표준의
+일정 비율이고, 제1호의2 각 목이 가리키는 조문이 아니다)과 맞지만 조문이 직접 말하지는 않는다.
+* 명의위장등록가산세: 구 부가가치세법 제22조 제1항 제2호(공급가액의 100분의 1). 2016두62726.
+* 증명서류 수취 불성실 가산세: 구 법인세법 제76조 제5항(받지 않은 금액의 100분의 2). 2017두75415.
+* 영세율과세표준 과소신고가산세: 구 국세기본법 제47조의3 제2항 제2호 단서(영세율과세표준의 1천분의 5). 2024두57262. -/
 def Separate (w : World) : Prop :=
   w.levy = .falseRegistration ∨ w.levy = .proofReceipt ∨ w.levy = .zeroRateReport
 
@@ -239,19 +311,64 @@ def openDay (closed : Date → Bool) : Nat → Date → Date
 /-- 부가가치세 확정신고기한. 쉬는 날이 14일 넘게 이어지는 일은 없다고 본다. -/
 def vatDueOn (w : World) (y : Nat) (h : VatHalf) : Date := openDay w.closed 14 (vatDue y h)
 
+/-- `t`부터 6월이 되는 날(같은 날짜가 없는 달이면 그달 말일). `min 6`은 날짜가 아닌 수를 막는 것일 뿐이다. -/
+def sixMonths (t : Date) : Date :=
+  let m := t / 100 % 100
+  let y' := if m ≤ 6 then t / 10000 else t / 10000 + 1
+  let m' := if m ≤ 6 then m + 6 else min 6 (m - 6)
+  y' * 10000 + m' * 100 + min (t % 100) (daysIn y' m')
+
+/-- `y`년 귀속 소득세(종합소득세·양도소득세)의 확정신고기한(공휴일 연장 전).
+* 거주자 본인: 다음 연도 5월 31일(소득세법 제70조 제1항·제110조 제1항, 1995년 전에는 제100조 제1항).
+* 거주자가 사망한 경우의 상속인: 상속개시일부터 6월이 되는 날(같은 법 제74조 제1항, 1995년 전에는 제102조 제1항).
+  1월 1일과 5월 31일 사이에 사망했고 전년도분을 아직 신고하지 않았으면 그 전년도분도 같다(같은 조 제2항).
+성실신고확인대상사업자의 6월 30일은 2011년 귀속분부터이므로 `StartsOn.incomeYear`는 2010년 귀속까지만 쓴다. -/
+def incomeDue (f : Filer) (y : Nat) : Date :=
+  match f with
+  | .self => (y + 1) * 10000 + 531
+  | .heirs t => if t / 10000 = y ∨ (t / 10000 = y + 1 ∧ t % 10000 ≤ 531) then sixMonths t else (y + 1) * 10000 + 531
+
+/-- `y`년 귀속 소득세의 확정신고기한. 쉬는 날이 14일 넘게 이어지는 일은 없다고 본다. -/
+def incomeDueOn (w : World) (y : Nat) : Date := openDay w.closed 14 (incomeDue w.filer y)
+
+/-- 그날이 속하는 부가가치세 과세기간의 앞뒤. -/
+def halfOf (d : Date) : VatHalf := if d / 100 % 100 ≤ 6 then .first else .second
+
+/-- 신고기한을 다른 규칙으로 정하지 않고 인정된 날짜(`filingDue`)를 쓰는 사안이다. -/
+def StatedDue (w : World) : Prop :=
+  (w.tax = .income → w.permitValidYear = none ∧ w.incomeYear = none) ∧ (w.tax = .vat → w.amendedInvoiceOn = none)
+
+/-- 제2차 납세의무의 전제가 되는 주된 부과처분: 취소되지 않고 남아 있는 것(여럿이면 먼저 한 것).
+[법리 withdrawn_levy] 과세관청이 당초 부과처분을 취소하고 새로 부과했으면 당초 부과처분은 소급하여 효력을 잃으므로
+(86누877, 국세기본법 제26조 제1호) 그 납부기한으로 세지 않는다(2010두13234). -/
+def standing (w : World) : Option MainLevy := w.mains.find? (fun m => !m.withdrawn)
+
+/-- 제2차 납세의무가 성립한 날.
+[법리 secondary_after_due] 주된 납세의무자의 체납 등 요건 사실이 생겨야 성립하므로 적어도 주된 납세의무의 납부기한이
+지난 뒤다(2003두13083). 납부기한은 고지한 날보다 앞설 수 없다. -/
+def secondaryFrom (w : World) (m : MainLevy) : Date := max (nextDay (max m.on m.due)) w.shortfallOn
+
 /-- `d`가 그 국세를 부과할 수 있는 날이다. -/
 inductive StartsOn (w : World) : Date → Prop
   /-- 시행령 제12조의3 제1항 제1호: 신고하는 국세는 과세표준신고기한의 다음 날.
   제2항 사유(`startShift`)가 없어야 한다("제1항에도 불구하고").
-  토지거래허가 사안의 양도소득세는 `permit`만 쓴다. -/
+  토지거래허가 사안의 양도소득세는 `permit`만, 귀속연도를 인정한 소득세는 `incomeYear`만, 수정세금계산서 사안은 `amended`만 쓴다. -/
   | filing : w.liable = .taxpayer → Main w → ReturnTax w → w.startShift = none →
-      (w.tax = .income → w.permitValidYear = none) → StartsOn w (nextDay w.filingDue)
+      StatedDue w → StartsOn w (nextDay w.filingDue)
+  /-- 같은 호: 소득세는 귀속연도에서 확정신고기한을 세어(`incomeDueOn`) 그 다음 날. -/
+  | incomeYear (y : Nat) : w.liable = .taxpayer → Main w → w.tax = .income → w.startShift = none →
+      w.permitValidYear = none → w.incomeYear = some y → y ≤ 2010 → StartsOn w (nextDay (incomeDueOn w y))
+  /-- [법리 amended_invoice_period] 공급 뒤에 생긴 사유로 공급가액이 줄어 수정세금계산서를 교부받은 데 따른 부가가치세액의
+  증가분은 그 교부일이 속하는 과세기간의 것이고, 그 과세기간의 신고기한 다음 날부터다(2009두19984, 구 부가가치세법 시행령 제59조 단서). -/
+  | amended (d : Date) : w.liable = .taxpayer → Main w → w.tax = .vat → w.startShift = none →
+      w.amendedInvoiceOn = some d → StartsOn w (nextDay (vatDueOn w (d / 10000) (halfOf d)))
   /-- 제2항 제1호: 원천징수의무자·납세조합에 부과하는 국세는 법정 납부기한의 다음 날. -/
   | withholding : w.liable = .withholder → w.startShift = none → StartsOn w (nextDay w.withholdingDue)
   /-- 제2항 제2호·제3호: 연장된 기한의 다음 날, 공제세액 등을 징수할 수 있는 사유가 발생한 날. 제2차 납세의무는 `secondary`만 쓴다. -/
   | shifted (d : Date) : w.startShift = some d → w.liable ≠ .secondary → StartsOn w d
-  /-- [법리] 제2차 납세의무는 주된 납세의무와 별도로 그 성립일부터 기간이 진행한다(2006두11750, 2010두13234). -/
-  | secondary : w.liable = .secondary → StartsOn w w.secondaryArose
+  /-- [법리 secondary_liability] 제2차 납세의무는 주된 납세의무와 별도로 그 성립일(`secondaryFrom`)부터 기간이 진행한다
+  (2006두11750, 2010두13234). -/
+  | secondary (m : MainLevy) : w.liable = .secondary → standing w = some m → StartsOn w (secondaryFrom w m)
   /-- [법리] 토지거래허가구역 안의 거래계약은 허가를 받지 않아 무효인 동안에는 양도소득이 없고, 지정 해제 등으로
   확정적으로 유효가 된 다음 해 5. 1.~5. 31.이 확정신고기간이다. 기간은 그 다음 날(6. 1.)부터다(2001두9776). -/
   | permit (y : Nat) : w.liable = .taxpayer → Main w → w.tax = .income → w.startShift = none →
@@ -284,15 +401,20 @@ def Plain (w : World) (d cut : Date) : Prop :=
   | some .crossBorder => d < cut
   | some .burdenedGift => d < 20130101
 
+/-- 을종에 속하는 근로소득이다(구 소득세법 제20조 제1항 제2호).
+[법리 foreign_parent_option] 국내 회사의 모회사인 외국법인이 그 회사에 계속 근무하는 것을 조건으로 임직원에게 준
+주식매수선택권의 행사이익은 을종근로소득이다(2007두5172, 2007두1941, 2007두1415). -/
+def ClassB (w : World) : Prop :=
+  w.classBWage ∨ (∃ d, w.optionOn = some d ∧ w.optionFromForeignParent = true ∧ w.optionForWork = true)
+
 /-- 신고의무가 없거나 유예되어, 신고서를 내지 않았어도 무신고로 보지 않는다.
 * [법리] 근로소득만 있는 거주자가 연말정산으로 소득세를 납부했다(2013두5555).
-* [법리] 소득처분에 따른 소득 말고 그 과세기간에 다른 종합소득이 없다(2013두22109).
-* [법리] 주식매수선택권 행사이익은 소득세 신고기간 안에 신고해야 하고, 신고하지 않으면 무신고 7년이다
-  (2007두1415). 그 판결이 다룬 을종근로소득에 한정해 위 두 사유에서 뺀다: 을종근로소득이 있으면 근로소득만
-  있어도 확정신고를 생략할 수 없다(구 소득세법 제73조 제3항. 납세조합의 원천징수로 납부한 경우는 제외되는데,
-  그런 사실은 이 술어가 묻지 않는다). -/
+* [법리 disposed_income_only] 소득처분에 따른 소득 말고 그 과세기간에 다른 종합소득이 없다(2013두22109).
+* 주식매수선택권 행사이익이 을종근로소득이면 위 두 사유에서 뺀다: 을종근로소득이 있으면 근로소득만 있어도 확정신고를
+  생략할 수 없다(구 소득세법 제73조 제3항). 납세조합의 원천징수로 납부한 경우(`unionSettled`)는 그렇지 않다(같은 항 단서).
+  그래서 신고하지 않으면 무신고 7년이다([법리 option_gain_unfiled] 2007두1415). -/
 def FilingExcused (w : World) : Prop :=
-  w.tax = .income ∧ (w.classBWage → w.optionOn = none) ∧
+  w.tax = .income ∧ (ClassB w → w.optionOn = none ∨ ∃ d, w.unionSettled = some d) ∧
     (w.wageOnlySettled = true ∨ ((∃ t, w.disposedOn = some t) ∧ w.noOtherIncome = true))
 
 /-- 납세자가 법정신고기한까지 과세표준신고서를 제출하지 않았다
@@ -333,7 +455,7 @@ def ListedFlaw (w : World) (d : Date) : Prop :=
 제1항 개정 부칙은 "이 법 시행 후 (최초로) 국세를 부과할 수 있는 날이 개시되는 분부터"이므로 기산일 `d`로 버전을 고른다
 (법률 제3746호 부칙 제4조, 제4277호 부칙 제2조, 제4672호 부칙 제2조, 제4810호 부칙 제3조). -/
 
-/-- 기산일이 `d`일 때 그 국세의 부과제척기간이 `n`년이다. -/
+/-- 기산일이 `d`일 때 그 국세의 부과제척기간이 `n`년이다(국세기본법 제26조의2 제1항). -/
 inductive Period (w : World) (d : Date) : Nat → Prop
   /-- 법률 제3746호~제4743호 제1항: 열거 세목 5년(부정행위·무신고 구분 없음). -/
   | enumerated : w.liable = .taxpayer → Main w → Enumerated w d → 19850101 ≤ d → d < 19950101 →
@@ -349,10 +471,10 @@ inductive Period (w : World) (d : Date) : Nat → Prop
       ¬ Long w → ¬ NonFiling w → LateDisposalOff w → Period w d 5
   /-- 법률 제10405호 제1항 제1호의2(현 제2항 제3호): 부정행위로 각 목의 가산세 부과대상이 되면 그 가산세는 10년.
   부칙 제2조: 2011. 1. 1. 이후 발급하지 않았거나 발급한 분·발급받은 분부터.
-  [법리] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772).
+  [법리 listed_penalty] 본세의 포탈이나 그에 대한 인식은 요건이 아니다(2023두41314, 2026두30772).
   제2차 납세의무는 `secondary`만 쓴다. -/
   | listedPenalty : w.levy = .listed → w.liable ≠ .secondary → 20110101 ≤ w.invoiceOn → w.fraudAct → Period w d 10
-  /-- [법리] 본세 납세의무와 무관한 별도의 가산세로서 제1호의2 각 목에 없으면 5년이다
+  /-- [법리 separate_penalty] 본세 납세의무와 무관하게 부과되는 별도의 가산세로서 제1호의2 각 목에 없으면 5년이다
   (2016두62726, 2017두75415, 2024두57262). -/
   | separatePenalty : Separate w → 19950101 ≤ d → Period w d 5
   /-- 법률 제3746호 제1항 제1호: 상속세·증여세 5년. -/
@@ -371,7 +493,7 @@ inductive Period (w : World) (d : Date) : Nat → Prop
   /-- 같은 호 본문: 그 밖에는 10년. -/
   | ig1995base : w.liable = .taxpayer → Main w → IG w → 19950101 ≤ d →
       ¬ FraudEvasion w → w.filedInTime = true → ¬ ListedFlaw w d → Period w d 10
-  /-- [법리] 제2차 납세의무의 부과제척기간은 그 성립일부터 5년이다(2006두11750, 2010두13234). -/
+  /-- [법리 secondary_liability] 제2차 납세의무의 부과제척기간은 그 성립일부터 5년이다(2006두11750, 2010두13234). -/
   | secondary : w.liable = .secondary → Period w d 5
 
 /-! ## 결론
@@ -388,28 +510,60 @@ def Expired (w : World) : Prop :=
 def Within (w : World) : Prop :=
   ∃ d n, StartsOn w d ∧ Period w d n ∧ w.assessed < d + 10000 * n
 
-/-- 제2항 제1호(현 제6항 제1호): 결정·판결이 확정된 날부터 1년이 지나기 전에 그 결정·판결에 따라 한 처분이다.
+/-- 취소판결이 지적한 잘못을 바로잡아 같은 과세대상에 다시 한 처분이다.
+* [법리 ruling_cures_notice] 납세고지 등 절차의 하자로 취소되자 그 하자를 바로잡아 다시 한 처분은 판결에 따른 처분이다
+  (93누4885, 2002두7326). 납세의무자별 세액과 계산명세를 적어 다시 고지했으면 바로잡은 것으로 본다. 그래서 취소 이유가 송달의
+  하자처럼 고지 내용의 누락이 아닌 사안에는 이 갈래를 쓰지 않는다.
+* [법리 ruling_cures_kind] 소득의 종류를 잘못 보았다는 이유로 취소되자 그 돈을 판결이 말한 종류의 소득으로 보고 종전 처분의
+  세액을 한도로 다시 한 처분도 그렇다(2000두6237). -/
+def Corrects (w : World) : Prop :=
+  w.sameBase = true ∧
+    ((w.rulingGround = some .noticeDefect ∧ w.itemizedNotice = true) ∨
+     (w.rulingGround = some .incomeKind ∧ w.redoneAsRuled = true))
+
+/-- 결정·판결에 따른 경정결정이나 그 밖에 필요한 처분이다: 법원의 평가로 받거나 `Corrects`로 끌어낸다. -/
+def Follows (w : World) : Prop := w.followsRuling ∨ Corrects w
+
+/-- 국세기본법 제26조의2 제2항 제1호(현 제6항 제1호): 결정·판결이 확정된 날부터 1년이 지나기 전에 그 결정·판결에 따라 한 처분이다.
 확정일은 기간에 넣지 않으므로(국세기본법 제4조, 민법 제157조) 1년 뒤 같은 날까지다.
-* [법리] 청구를 기각하거나 소를 각하한 판결은 여기의 판결이 아니다(2004두11459).
-* [법리] 납세의무가 승계되는 등의 사정이 없는 한 그 쟁송의 당사자가 아닌 납세자에게는 할 수 없다
-  (2007두16493, 2005두1688, 2003두1752, 2003두9473). 2008. 1. 1. 신설된 명의대여 특례(현 제7항)는 이 술어에 없다.
-* [법리] 쟁송 대상과 다른 과세기간·세목에 관한 처분은 할 수 없다(2012두6636, 2002두11011).
+* [법리 ruling_dismissed] 청구를 기각하거나 소를 각하한 판결은 여기의 판결이 아니다(2004두11459).
+* [법리 ruling_party] 납세의무가 승계되는 등의 사정이 없는 한 그 쟁송의 당사자가 아닌 납세자에게는 할 수 없다
+  (96누68, 2007두16493, 2005두1688, 2003두1752, 2003두9473). 2008. 1. 1. 신설된 명의대여 특례(현 제7항)는 이 술어에 없다.
+* [법리 ruling_same_period] 쟁송 대상과 다른 과세기간·세목에 관한 처분은 할 수 없다(2012두6636, 2002두11011, 2017두30757).
   2017. 1. 1. 신설된 제1호의2(연동된 다른 과세기간)는 이 술어에 없다.
-* [법리] 결정·판결에 따르지 않는 새로운 결정이나 증액경정은 할 수 없다(2004두11459, 2007두16493): `followsRuling`. -/
+* [법리 ruling_follows] 결정·판결에 따르지 않는 새로운 결정이나 증액경정은 할 수 없다(2004두11459, 2007두16493): `Follows`. -/
 def RulingSpecial (w : World) : Prop :=
   ∃ r, w.rulingFinal = some r ∧ w.assessed ≤ r + 10000 ∧ w.rulingGranted = true ∧
-    w.rulingParty = true ∧ w.rulingSamePeriod = true ∧ w.followsRuling
+    w.rulingParty = true ∧ w.rulingSamePeriod = true ∧ Follows w
+
+/-- 부과처분이 무효다: 제1항 기간이 지난 뒤에 했고 쟁송 특례에 따른 처분도 아니다.
+[법리 void_after_period] 부과제척기간이 지난 뒤의 처분은 특례제척기간이 적용되지 않는 한 무효다(99두3140, 2003두1752).
+특례는 제2항 제1호만 본다. -/
+def Void (w : World) : Prop := Expired w ∧ ¬ RulingSpecial w
+
+/-- 법인에 대한 소득금액변동통지가 위법하다.
+[법리 extinct_no_withholding] 원천납세의무자의 소득세 납세의무가 부과제척기간의 도과로 이미 소멸했으면 법인의 원천징수의무도
+성립할 수 없으므로 그 뒤의 소득금액변동통지는 위법하다(2007두20959, 2007두11382, 2013두22109). `w`는 원천납세의무자의 소득세다. -/
+def NoticeUnlawful (w : World) : Prop := w.noticeToCorp = true ∧ Void w
 
 /-! ## 규칙에 관한 일반 정리 -/
 
 /-- 신고기한이 `due`이고 그 다음 날이 `d`이면 기산일은 `d`다. `hn`은 `by decide`로 보인다. -/
 theorem startsOn_filing (w : World) (due d : Date) (hl : w.liable = .taxpayer) (hm : Main w)
-    (hr : ReturnTax w) (hs : w.startShift = none) (hp : w.tax = .income → w.permitValidYear = none)
+    (hr : ReturnTax w) (hs : w.startShift = none) (hp : StatedDue w)
     (hd : w.filingDue = due) (hn : nextDay due = d) :
     StartsOn w d := by
   have h : StartsOn w (nextDay w.filingDue) := .filing hl hm hr hs hp
   rw [hd, hn] at h
   exact h
+
+/-- 다음 날은 더 큰 수다. -/
+theorem lt_nextDay (d : Date) : d < nextDay d := by
+  unfold nextDay
+  simp only [Date] at *
+  split
+  · omega
+  · split <;> omega
 
 /-- `d`의 `j`일 뒤. -/
 def addDays : Nat → Date → Date
@@ -434,6 +588,80 @@ theorem vatStart_between (w : World) (y : Nat) (h : VatHalf) (lo hi : Date)
   unfold vatDueOn
   rw [e]
   exact hj j
+
+/-- 거주자 본인이 신고하는 `y`년 귀속 소득세의 기산일은 달력(쉬는 날)이 어떻든 `lo`와 `hi` 사이다. `hj`는 `by decide`로 보인다. -/
+theorem incomeStart_self (w : World) (y : Nat) (lo hi : Date) (hf : w.filer = .self)
+    (hj : ∀ j : Fin 15, lo ≤ nextDay (addDays j.1 ((y + 1) * 10000 + 531)) ∧
+      nextDay (addDays j.1 ((y + 1) * 10000 + 531)) ≤ hi) :
+    lo ≤ nextDay (incomeDueOn w y) ∧ nextDay (incomeDueOn w y) ≤ hi := by
+  obtain ⟨j, e⟩ := openDay_eq_addDays w.closed 14 (incomeDue w.filer y)
+  unfold incomeDueOn
+  rw [e, hf]
+  exact hj j
+
+theorem daysIn_le (y m : Nat) : daysIn y m ≤ 31 := by
+  unfold daysIn
+  split
+  · split <;> omega
+  · split <;> omega
+
+/-- 사망일이 `y`년이거나 그 다음 해 5월 31일까지이면 6월이 되는 날은 `y`년 6월부터 그 다음 해 11월 사이다. -/
+theorem sixMonths_shape (t y : Nat) (hc : t / 10000 = y ∨ (t / 10000 = y + 1 ∧ t % 10000 ≤ 531)) :
+    ∃ Y M D : Nat, sixMonths t = Y * 10000 + M * 100 + min D (daysIn Y M) ∧
+      ((Y = y ∧ 6 ≤ M ∧ M ≤ 12) ∨ (Y = y + 1 ∧ M ≤ 11)) := by
+  by_cases h6 : t / 100 % 100 ≤ 6
+  · refine ⟨t / 10000, t / 100 % 100 + 6, t % 100, ?_, ?_⟩
+    · unfold sixMonths
+      simp only [if_pos h6]
+    · rcases hc with h | ⟨h, h'⟩
+      · exact Or.inl ⟨h, by omega, by omega⟩
+      · exact Or.inr ⟨h, by omega⟩
+  · refine ⟨t / 10000 + 1, min 6 (t / 100 % 100 - 6), t % 100, ?_, ?_⟩
+    · unfold sixMonths
+      simp only [if_neg h6]
+    · rcases hc with h | ⟨h, h'⟩
+      · exact Or.inr ⟨by omega, by omega⟩
+      · omega
+
+/-- 본인이 신고하든 상속인이 신고하든(사망일이 언제든) `y`년 귀속 소득세의 기산일은 `lo`와 `hi` 사이다.
+`h1`·`h2`는 `by decide`로 보인다. -/
+theorem incomeStart_any (w : World) (y : Nat) (lo hi : Date)
+    (h1 : ∀ j : Fin 15, lo ≤ nextDay (addDays j.1 ((y + 1) * 10000 + 531)) ∧
+      nextDay (addDays j.1 ((y + 1) * 10000 + 531)) ≤ hi)
+    (h2 : ∀ (b : Fin 2) (m : Fin 13) (k : Fin 32) (j : Fin 15), (b.1 = 0 → 6 ≤ m.1) → (b.1 = 1 → m.1 ≤ 11) →
+      lo ≤ nextDay (addDays j.1 ((y + b.1) * 10000 + m.1 * 100 + min k.1 (daysIn (y + b.1) m.1))) ∧
+      nextDay (addDays j.1 ((y + b.1) * 10000 + m.1 * 100 + min k.1 (daysIn (y + b.1) m.1))) ≤ hi) :
+    lo ≤ nextDay (incomeDueOn w y) ∧ nextDay (incomeDueOn w y) ≤ hi := by
+  obtain ⟨j, e⟩ := openDay_eq_addDays w.closed 14 (incomeDue w.filer y)
+  unfold incomeDueOn
+  rw [e]
+  have key : ∀ (Y M D : Nat), (Y = y ∧ 6 ≤ M ∧ M ≤ 12) ∨ (Y = y + 1 ∧ M ≤ 11) →
+      lo ≤ nextDay (addDays j.1 (Y * 10000 + M * 100 + min D (daysIn Y M))) ∧
+      nextDay (addDays j.1 (Y * 10000 + M * 100 + min D (daysIn Y M))) ≤ hi := by
+    intro Y M D h
+    have hd := daysIn_le Y M
+    have hm : min D (daysIn Y M) = min (min D 31) (daysIn Y M) := by omega
+    rw [hm]
+    rcases h with ⟨rfl, h6, h12⟩ | ⟨rfl, h11⟩
+    · exact h2 0 ⟨M, by omega⟩ ⟨min D 31, by omega⟩ j (fun _ => h6) (fun h => by simp at h)
+    · exact h2 1 ⟨M, by omega⟩ ⟨min D 31, by omega⟩ j (fun h => by simp at h) (fun _ => h11)
+  cases hf : w.filer with
+  | self => exact h1 j
+  | heirs t =>
+    simp only [incomeDue]
+    split
+    · rename_i hc
+      obtain ⟨Y, M, D, he, h⟩ := sixMonths_shape t y hc
+      rw [he]
+      exact key Y M D h
+    · exact h1 j
+
+/-- 제2차 납세의무는 주된 부과처분을 고지한 날과 그 납부기한보다 뒤에 성립한다. -/
+theorem secondaryFrom_after (w : World) (m : MainLevy) : m.on < secondaryFrom w m ∧ m.due < secondaryFrom w m := by
+  have h := lt_nextDay (max m.on m.due)
+  unfold secondaryFrom
+  simp only [Date] at *
+  omega
 
 /-- 원래 기한이 쉬는 날이 아니면 그날이 기한이다. -/
 theorem vatDueOn_open (w : World) (y : Nat) (h : VatHalf) (hc : w.closed (vatDue y h) = false) :
@@ -538,8 +766,12 @@ theorem not_rulingSpecial_of_other_period (w : World) (h : w.rulingSamePeriod = 
   rw [h] at hp
   cases hp
 
+/-- 처분이 부인한 것을 납세자가 사실대로 신고했었으면 포탈 요건을 갖추지 못한다. -/
+theorem not_fraudEvasion_of_trueReturn (w : World) (h : w.evasion = .trueReturn) : ¬ FraudEvasion w :=
+  fun f => by have h2 := f.2.1; simp [World.evaded, h] at h2
+
 /-- 결정·판결에 따른 처분이 아니면 쟁송 특례가 없다. -/
-theorem not_rulingSpecial_of_not_following (w : World) (h : ¬ w.followsRuling) : ¬ RulingSpecial w :=
+theorem not_rulingSpecial_of_not_following (w : World) (h : ¬ Follows w) : ¬ RulingSpecial w :=
   fun ⟨_, _, _, _, _, _, hf⟩ => h hf
 
 /-- 확정일부터 1년이 지난 뒤의 처분에는 쟁송 특례가 없다. -/
@@ -552,7 +784,7 @@ theorem not_rulingSpecial_of_late (w : World) (r : Date) (h : w.rulingFinal = so
 
 /-- 기산일은 하나다. -/
 theorem startsOn_unique (w : World) (a b : Date) (ha : StartsOn w a) (hb : StartsOn w b) : a = b := by
-  cases ha <;> cases hb <;> simp_all
+  cases ha <;> cases hb <;> simp_all [StatedDue]
 
 /-- 한 기산일에 대한 기간은 하나다. -/
 theorem period_unique (w : World) (d : Nat) (m n : Nat) (hm : Period w d m) (hn : Period w d n) : m = n := by
@@ -587,7 +819,20 @@ def World.base : World where
   liable := .taxpayer
   filingDue := 20000531
   withholdingDue := 20000110
-  secondaryArose := 20000101
+  incomeYear := none
+  filer := .self
+  mains := []
+  shortfallOn := 20000101
+  amendedInvoiceOn := none
+  rulingGround := none
+  sameBase := false
+  itemizedNotice := false
+  redoneAsRuled := false
+  noticeToCorp := false
+  optionFromForeignParent := false
+  optionForWork := false
+  unionSettled := none
+  evasion := .assessed False
   startShift := none
   assessed := 20000601
   filedInTime := true
@@ -603,7 +848,6 @@ def World.base : World where
   rulingParty := false
   rulingSamePeriod := false
   fraudAct := False
-  evaded := False
   awareRevenueLoss := False
   corpFraud := False
   followsRuling := False

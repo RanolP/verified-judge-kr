@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s11] 원문: "원심이 위와 같은 이유로 피고의 주민등록이 임대차의 공시방법으로 유효하다고 하여 이를 전제로 피고가 임차권으로써 이 사건 건물의 양수인인 원고에게 대항할 수 있다고 판단한 것은, 주택임대차보호법 제3조 소정의 대항요건으로서의 주민등록에 관한 법리를 오해하여 판결에 영향을 미친 위법을 저지른 것이라고 하지 않을 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: registration_notice
+이 판결이 스스로 세운 법리로 증명함: lot_number_wrong
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고의 처 소외 1이 1994. 4. 10. 소외 2로부터 파주시 (주소 1 생략) 임야 397㎡ 지상에 건축되어 있는 이 사건 건물을 임대차보증금 1,800만 원, 임대차기간 1년으로 정하여 임차하여" -/
   f1 : w.leased = true
@@ -37,14 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.rival = .transferee
   /-- [s8] 원문: "1997. 7. 30. 자신의 명의로 소유권이전등기를 경료한 사실" -/
   f5 : w.rivalDate = some 19970730
+  /-- [s10] 원문: "이 사건 건물의 실제 지번인 '파주시 (주소 1 생략)'이나 등기부상 지번인 '파주시 (주소 4 생략)'과 일치하지 아니한 '파주시 (주소 2 생략)'에 등재된 피고의 주민등록" -/
+  f6 : w.lotEntry = some .neither
+  /-- [s8] 원문: "피고가 1994. 4. 23. 주민등록 전입신고를 하면서 이 사건 건물의 실제 지번 중 '산'자의 기재를 누락하여 파주시 (주소 2 생략)으로 주민등록이 등재되었는데" -/
+  f7 : w.lotAsReported = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "파주시 (주소 2 생략)에 등재된 주민등록은 피고의 임대차의 공시방법으로 유효한 것이라고 볼 수 없고" -/
-  a1 : ∀ d : Nat, d < 19970730 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19970730, by simp [refDate, hf.f4, hf.f5], ha.a1⟩))
+theorem holding (w : World) (hf : Findings w) : OppBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19970730, by simp [refDate, hf.f4, hf.f5], Or.inr (Or.inl ⟨hf.f6, hf.f7⟩)⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +54,11 @@ def model : World :=
     registered := some 19940423
     rival := .transferee
     rivalDate := some 19970730
-    regPublic := fun _ => False }
+    lotEntry := some .neither
+    lotAsReported := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

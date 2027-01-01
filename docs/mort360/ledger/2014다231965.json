@@ -370,16 +370,21 @@
    "assessments": [],
    "model": "ownerA := some .debtor\nownerB := some .surety\nkind := some .keun\njointLien := some true\ndist := some .simultaneous",
    "doctrines_used": [
-    "mixed_owner"
+    "mixed_owner",
+    "mixed_guarantor"
    ],
    "court_conclusion": "debtor_first",
    "status": "proved",
    "same_case_doctrine": [
+    "mixed_guarantor",
     "mixed_owner"
    ],
    "goal": "DebtorFirst w ∧ ¬ ProRata w",
    "proof": "exact ⟨⟨hf.f4, hf.f5, hf.f1, hf.f2⟩, not_proRata_of_mixed (Or.inl ⟨hf.f1, hf.f2⟩)⟩",
-   "note": "원심 a18·a20이 빠졌던 공동저당(jointLien)과 동시배당(dist)을 채웠다. s15의 배당 순서는 전제로 받지 않았다. 규칙(DebtorFirst)은 물상보증인이 연대보증인을 겸했는지를 묻지 않는다. 원심은 소외 1이 연대보증채무를 담보하려고 설정했다고 볼 증거가 없다고 했다(a30)."
+   "note": "원심 a18·a20이 빠졌던 공동저당(jointLien)과 동시배당(dist)을 채웠다. s15의 배당 순서는 전제로 받지 않았다. 규칙(DebtorFirst)은 물상보증인이 연대보증인을 겸했는지를 묻지 않는다. 원심은 소외 1이 연대보증채무를 담보하려고 설정했다고 볼 증거가 없다고 했다(a30).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

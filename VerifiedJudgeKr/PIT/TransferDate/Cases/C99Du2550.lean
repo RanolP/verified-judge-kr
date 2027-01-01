@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)
 [s8] 원문: "이 사건 토지의 취득시기는 시행령 제162조 제1항에 따라 위 대금청산일인 1988. 11. 16.로 보아야 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: site_fixed
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -43,16 +45,13 @@ structure Findings (w : World) : Prop where
   f8 : w.reg = some 19910628
   /-- [s8] 원문: "1990. 6. 21. 이 사건 상업용지의 지번 및 지적이 확정되자" -/
   f9 : w.completion = some 19900621
+  /-- [s8] 원문: "이미 위치와 경계가 특정되어 있던 이 사건 상업용지를 원고 등 3인에게 분양하면서" -/
+  f10 : w.siteFixed = true
+  /-- [s7] 원문: "대금 265,100,000원에 분양받아" -/
+  f11 : w.fixedPrice = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "시행령 제162조 제2항 소정의 '완성 또는 확정되지 아니한 자산을 양도 또는 취득한 경우'에 해당한다고 할 수 없" -/
-  a1 : ¬ w.unfinished
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lawful w ∧ ¬ w.unfinished := by
-  refine ⟨?_, ?_⟩
-  · exact (Timing.payment 19881116 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f4).lawful hf.f5 (by simp [Premise.Fits])
-  · exact ha.a1
+theorem holding (w : World) (hf : Findings w) : (¬ PaymentExcepted w → Lawful w) ∧ ¬ Unfinished w := by
+  exact ⟨fun h => (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 19881116 hf.f4)).lawful hf.f5 (by simp [Premise.Fits]), fun h => h.2.1 ⟨hf.f10, hf.f11⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -65,10 +64,12 @@ def model : World :=
     transferDate := some 19960813
     contract := some 19861203
     reg := some 19910628
-    completion := some 19900621 }
+    completion := some 19900621
+    siteFixed := true
+    fixedPrice := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -111,7 +111,10 @@
    "model": "reviewStage := some .beforeClaimDeadline",
    "same_case_doctrine": [
     "wait_void"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

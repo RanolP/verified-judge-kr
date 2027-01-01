@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정되지 않는다
 [s10] 원문: "공유물의 보존행위에 속한다고도 할 수 없을 것이므로 다른 공유자의 지분확인 청구는 확인의 이익이 없다고 한 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: others_share_not_preservation
+이 판결이 스스로 세운 법리로 증명함: confirm_interest, others_share_not_preservation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -30,8 +30,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "다른 공유자의 지분확인 청구" -/
   f1 : w.solo = some .assertOthersShare
 
-theorem holding (w : World) (hf : Findings w) : SoloOwnShareOnly w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : w.affectsOwnRight ≠ some true → NoConfirmInterest w := by
+  intro h
+  exact ⟨hf.f1, h⟩
 
 #assert_no_extra_axioms holding
 

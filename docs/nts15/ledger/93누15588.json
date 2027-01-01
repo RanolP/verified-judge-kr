@@ -122,25 +122,31 @@
     "src": "s14",
     "quote": "소급과세의 문제와는 아무런 관련이 없고"
    },
-   "findings": [
+   "findings": [],
+   "assessments": [
     {
-     "name": "f1",
+     "name": "a1",
      "src": "s14",
-     "quote": "개별토지가격을 소급적으로 하향 경정결정한 결과",
-     "prop": "w.ruleKind = .valuationCorrection"
+     "quote": "위 조사지침 제12조의3에 근거하여 위법한 당초의 개별지가결정을 취소하고 새로운 개별지가를 결정한 것",
+     "prop": "w.ruleKind = .valuationCorrection",
+     "note": "당초 결정에 잘못이 있어 이를 바로잡은 것인지는 s15·s16이 더 심리하라고 했다. 그래서 인정사실로 받지 않는다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "correction_not_retro"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_kind w (by simp [hf.f1])",
+   "proof": "exact no_retro_of_kind w (by simp [ha.a1])",
    "model": "ruleKind := .valuationCorrection",
    "same_case_doctrine": [
     "correction_not_retro"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론은 소급과세의 문제가 아니라는 것이다. 신의칙·신뢰보호는 쟁점 2가 다룬다"
+   }
   },
   {
    "id": "93누15588-2",

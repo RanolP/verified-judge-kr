@@ -159,7 +159,10 @@
    "same_case_doctrine": [],
    "goal": "¬ ForfeitureReaches w",
    "proof": "intro ⟨d, hd, _, h, _⟩\nrw [hf.f1] at hd\ncases hd\nexact absurd h (by decide)",
-   "model": "forfeitedOn := some 20101227"
+   "model": "forfeitedOn := some 20101227",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

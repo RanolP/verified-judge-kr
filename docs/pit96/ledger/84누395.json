@@ -243,7 +243,26 @@
    "note": "원심·대법원이 함께 든 이유인 자산양도차익 결정통지 절차(시행령 제170조 제3항 제2호 단서, 제183조)는 규칙에 없다. 증명은 '변론종결 때까지 낸 증거로 실지거래가액이 인정되면 기준시가 과세는 유지될 수 없다'는 쪽(s28·s29)만 따른다.",
    "proof": "simp only [Unlawful, hf.f4]\nrefine Or.inl ⟨Or.inl ?_, hf.f5, hf.f6⟩\nsimp [OldActualEra, LawLacks, Lacks, hf.f1, hf.f2]",
    "model": "lawBefore := some 3271\ndecreeAsOf := some 9698\ntransferPrice := some 1\nacqPrice := some 1",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 실지거래가액에 의하되 그 실지거래가액이 불분명한 경우에는 그 자산의 양도당시의 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     },
+     {
+      "law": "소득세법",
+      "article": "제45조 제1항 제1호",
+      "quote": "당해 자산의 취득에 소요된 실지거래가액(實地去來價額이 不分明한 경우에는 그 資産의 取得당시의 基準時價에 의한 金額)",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3098"
+     }
+    ]
+   }
   }
  ]
 }

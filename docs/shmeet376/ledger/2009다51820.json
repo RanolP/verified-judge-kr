@@ -981,7 +981,6 @@
      "prop": "w.largest = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "pool_clause"
    ],
@@ -990,7 +989,11 @@
     "pool_clause"
    ],
    "goal": "PoolClauseVoid w",
-   "proof": "exact ⟨hf.f2, hf.f4, hf.f5, _, hf.f1, by decide⟩"
+   "proof": "exact ⟨hf.f2, hf.f4, hf.f5, _, hf.f1, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장이 정관조항이 무효라는 것 자체다(s12·s13). 주주별로 100분의 3을 넘는 부분의 제한이 남는 것은 다음 쟁점에서 센다"
+   }
   },
   {
    "id": "2009다51820-2",
@@ -1003,7 +1006,7 @@
     "quote": "이 사건 결의는 결의방법에 법령에 위반한 하자가 있는 경우에 해당한다고 보아"
    },
    "status": "proved",
-   "note": "정관조항이 무효라는 결론은 받지 않았다. 원고와 소외 4 두 사람만 주주별로 100분의 3(302,389주)까지 세어도 604,778주인데 회사는 전원 합계 302,389주만 허용했다. 취소의 소의 다른 요건은 보지 않는 약한 목표다.",
+   "note": "정관조항이 무효라는 결론은 받지 않았다. 원고와 소외 4 두 사람만 주주별로 100분의 3(302,389주)까지 세어도 604,778주인데 회사는 전원 합계 302,389주만 허용했다. 취소의 소의 다른 요건은 보지 않는 약한 목표다. 목표를 취소사유(CancelGround)로 올렸다. 법원은 취소까지 했지만 소를 낸 날이 판결문에 없어 Cancelable은 증명하지 못한다.",
    "findings": [
     {
      "name": "f1",
@@ -1086,7 +1089,6 @@
      }
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "pool_clause"
    ],
@@ -1094,8 +1096,11 @@
    "same_case_doctrine": [
     "pool_clause"
    ],
-   "goal": "PoolOverLimited w",
-   "proof": "obtain ⟨hs, hhs, hx⟩ := hf.f8\nobtain ⟨hs', hhs', hy⟩ := hf.f9\nrw [hhs] at hhs'\ncases hhs'\nrefine ⟨⟨hf.f2, hf.f4, hf.f5, _, hf.f1, by decide⟩, 10534427, 454767, hs, 302389, hf.f6, hf.f7, hhs, hf.f10, ?_⟩\nhave h := two_le_cappedSum (v := 10534427 - 454767) hx hy (by decide)\nexact Nat.lt_of_lt_of_le (by decide) h"
+   "goal": "CancelGround w",
+   "proof": "refine (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_)))))))\nobtain ⟨hs, hhs, hx⟩ := hf.f8\nobtain ⟨hs', hhs', hy⟩ := hf.f9\nrw [hhs] at hhs'\ncases hhs'\nrefine ⟨⟨hf.f2, hf.f4, hf.f5, _, hf.f1, by decide⟩, 10534427, 454767, hs, 302389, hf.f6, hf.f7, hhs, hf.f10, ?_⟩\nhave h := two_le_cappedSum (v := 10534427 - 454767) hx hy (by decide)\nexact Nat.lt_of_lt_of_le (by decide) h",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

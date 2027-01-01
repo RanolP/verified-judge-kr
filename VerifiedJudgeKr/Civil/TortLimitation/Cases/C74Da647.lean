@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s9] 원문: "이미 원고의 손해배상청구권이 소멸된 것이라고 하지 않을 수 없고"
+
+**미증명** (other): 이 판결의 법리(위법한 농지분배처분은 상환이 끝난 때에 종료되었으므로 그때부터 10년이 지나 시효로 소멸했다)는 대법원 1979. 12. 26. 선고 77다1894, 1895 전원합의체 판결이 74다647 판결을 들어 변경했다. 변경된 법리로는 국가의 위법한 처분을 믿고 부동산을 산 사람의 손해는 그 등기가 말소될 것이 확실시되어 손해가 현실화한 때부터 시효가 진행하는데, 그 시점에 관한 인정사실이 없다. 폐기된 법리로 결론을 끌어내던 증명을 내렸다(2027-01).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -34,11 +36,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "본건 농지에 대한 상환완료일이 1962.1.22이고" -/
   a1 : w.tortOn 19620122
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Lapsed w := by
-  exact lapsed_of_long w (long_lapsed_of_ten w 19620122 19720817 hf.f1 ha.a1 hf.f2 (by decide))
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

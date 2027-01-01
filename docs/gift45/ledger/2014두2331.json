@@ -463,29 +463,46 @@
      "name": "a1",
      "src": "s45",
      "quote": "원고 1 명의의 1차 주식은 소외인이 한국투자증권 계좌를 통해 원고 1 앞으로 명의개서한 최초의 명의신탁 주식이고",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s21",
      "quote": "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다",
-     "prop": "w.avoidance",
-     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s22."
+     "prop": "w.reason = .notShown",
+     "note": "법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s45",
      "quote": "원고 1 앞으로 명의개서한 최초의 명의신탁 주식",
      "prop": "w.consent ≠ some false",
-     "note": "[목표의 ¬ Unilateral을 판단으로 받음] 합의가 없어 명의신탁이 아니라는 상고이유(s16)를 배척하고(s18) 명의신탁 주식이라고 했다. 원고 1의 승낙을 말하는 사실 문장은 판결문에 없다."
+     "note": "[목표의 ¬ Unilateral을 판단으로 받음] 합의가 없어 명의신탁이 아니라는 상고이유(s16)를 배척하고(s18) 명의신탁 주식이라고 했다. 원고 1의 승낙을 말하는 사실 문장은 판결문에 없다.",
+     "disputed": true
     }
    ],
    "goal": "Deemed w ∧ ¬ Unilateral w ∧ ¬ NoAvoidance w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "avoidance_burden"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· exact ha.a3\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerDiffers := True\navoidance := True",
+   "proof": "refine ⟨?_, ?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· exact ha.a3\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerOverall := True\nreason := .notShown",
    "note": "이 쟁점은 이 사건 각 주식(원고 1, 원고 2 명의) 전부의 실제 소유자·명의신탁 성립에 관한 것인데, 대법원은 원심 판단의 내용을 옮기지 않고 잘못이 없다고만 했다(s17, s18). 원심 판단의 내용은 상고이유 소개 문장(s16)에만 나오므로 전제로 쓰지 않았다. 대법원이 스스로 인정한 사실(s34)과 판단(s45)이 있는 원고 1 명의의 1차 주식을 세계로 삼아 증명했다. 다른 주식(원고 1 명의 2~4차, 원고 2 명의 1·2차)은 이 정리가 말하지 않는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제41조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6124"
+     }
+    ]
+   },
    "same_case_doctrine": []
   },
   {
@@ -542,8 +559,8 @@
      "name": "f2",
      "src": "s40",
      "quote": "우리투자증권 계좌’라고 한다)를 개설하고 투자금을 입금한 다음, 그 증권계좌를 이용하여 2001. 1. 8. 영남제분 주식 35,000주를 매수하였다가",
-     "prop": "w.origin = .initial",
-     "note": "새로 연 증권계좌에 투자금을 넣어 매수했다는 사실을 처음의 명의신탁(매수)으로 옮겼다. 1차 주식의 매도(2005. 5. 26., s35)보다 앞선 매수이고, 대법원도 s45에서 '1차 주식을 매도하기 전에 다른 증권계좌를 통해 매수한' 주식이라고 했다. 3차 주식 30,800주에는 2001. 7. 9. 다시 매수한 900주가 들어 있으나(s40), 그 전에 매도한 5,100주는 명의개서 전의 주식이어서 기존 명의신탁 주식의 매도대금 재취득이 아니다."
+     "prop": "w.origin = .boughtBeforeSale",
+     "note": "새로 연 다른 증권계좌에 투자금을 넣어 2001. 1. 8.과 2001. 7. 9.에 매수했고(s40), 1차 주식은 2005. 5. 26.에 팔렸다(s35). 3차 주식은 1차 주식을 팔기 전에 산 것이다."
     },
     {
      "name": "f4",
@@ -564,17 +581,47 @@
      "prop": "w.asset = .share"
     }
    ],
-   "assessments": [],
-   "goal": "NewTrust w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s45",
+     "quote": "원고 1 명의의 3, 4차 주식은 1차 주식을 매도하기 전에 다른 증권계좌를 통해 매수한 별개의 새로운 명의신탁 주식이므로",
+     "prop": "w.ownerDiffers",
+     "disputed": true,
+     "note": "명의신탁 주식이라는 판단에서 실제소유자가 명의자와 다르다는 것만 받았다. 별개의 새로운 명의신탁이라는 점은 받지 않고 f2에서 끌어냈다."
+    },
+    {
+     "name": "a2",
+     "src": "s21",
+     "quote": "이 사건 각 명의신탁에 조세회피의 목적이 없었다는 점에 관하여 원고들의 증명이 부족하다",
+     "prop": "w.reason = .notShown",
+     "disputed": true,
+     "note": "법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다. 수긍: s22."
+    }
+   ],
+   "goal": "Deemed w ∧ NewTrust w ∧ ¬ NoAvoidance w",
    "doctrines_used": [
-    "reacquired_with_proceeds"
+    "separate_purchase",
+    "avoidance_burden"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f4\nhave _ := hf.f5\nhave _ := hf.f6\nexact Or.inl hf.f2",
-   "model": "lawBefore := some 6780\norigin := .initial\nrecord := .shareRegister\nregDate := some 20011231\nasset := .share",
-   "note": "세계는 원고 1 명의의 3차 주식이다. 4차 주식(2004. 5. 매수, 2004. 12. 31. 명의개서, s42)은 매수자금에 관한 구절이 없고 1차 주식 매도 전에 다른 계좌로 매수했다는 s45의 구절만 있다. 법원의 '별개의 새로운 명의신탁 주식'이라는 판단 자체(NewTrust, severed)는 전제로 받지 않았고, 기존 명의신탁 주식의 매도대금에서 나온 것이 아니라는 사실(origin = .initial)에서 끌어냈다. 검토자가 origin = .initial을 평가로 보면 이 쟁점은 no_facts가 된다. [검토] s45의 구절('1차 주식을 매도하기 전에 다른 증권계좌를 통해 매수한')만으로는 1차 주식의 매도대금에서 나온 것이 아니라는 점까지만 말하고 origin = .initial 전체를 말하지 않으므로, 그 구절을 출처로 한 전제(옛 f3)는 지우고 f2의 note에서만 인용했다.",
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_, ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f6]\n· simp [Recorded, hf.f4]\n· simp [NewTrust, hf.f2]\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
+   "model": "lawBefore := some 6780\nrecord := .shareRegister\nregDate := some 20011231\nasset := .share\norigin := .boughtBeforeSale\nownerOverall := True\nreason := .notShown",
+   "note": "세계는 원고 1 명의의 3차 주식이다. 4차 주식(s42)은 옮기지 않았다. 결론(과세대상이 될 수 있다, 처분이 적법하다. s45·s46)에 맞춰 본문 요건과 조세회피 목적 단서까지 목표에 넣었다. 합의가 없었다는 주장의 배척(s16~s18)은 쟁점 1에 있다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제41조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "6301"
+     }
+    ]
+   },
    "same_case_doctrine": [
-    "reacquired_with_proceeds"
+    "separate_purchase"
    ]
   },
   {
@@ -657,12 +704,12 @@
     }
    ],
    "assessments": [],
-   "goal": "Recorded w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f4\nsimp [Recorded, hf.f2]",
+   "status": "unproved",
    "model": "lawBefore := some 6780\nrecord := .shareRegister\nregDate := some 20001231\nasset := .share",
    "note": "이 쟁점에서 대법원이 낸 결론은 원고 2 명의의 2차 주식이 2000. 12. 31. 명의개서되었다는 점뿐이다(원심의 반대 판단을 채증법칙 위반으로 파기, s72~s77). 그 주식이 끝내 과세대상인지는 1차 주식 매도대금으로 인수된 것인지를 심리하라고 환송했으므로(s78) Deemed w가 아니라 Recorded w만 목표로 했다. 재산의 유래(origin)는 법원이 정하지 않아 옮기지 않았다.",
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 원고 2 명의의 2차 주식이 명의개서되었는지다(s71~s77). 대법원이 증권계좌 거래내역과 주주일람부로 명의개서되었다고 인정한 것(s65, s76)을 전제로 받으면 목표(Recorded w)가 바로 나오고 규칙이 하는 일이 없다. 과세대상인지는 환송 뒤 심리하라고 했다(s78).",
    "same_case_doctrine": []
   }
  ]

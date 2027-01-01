@@ -466,12 +466,16 @@
    "assessments": [],
    "status": "proved",
    "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate",
+   "goal": "w.exceptional ∨ PaymentDateRight w",
+   "proof": "by_cases he : w.exceptional\n· exact Or.inl he\n· exact Or.inr ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inr he⟩⟩",
+   "note": "2001년 증자여서 기준일을 납입일로 적은 시행령 제29조 제4항(2002. 12. 30. 신설) 전의 사건이다. 그때의 법리는 이 판결이 말한 것이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15~s16은 가액 평가의 기준일이 이사회결의일인지 납입일인지만 판단했다. 예외가 되는 특별한 사정은 주장되지도 판단되지도 않았다"
+   },
    "same_case_doctrine": [
     "payment_date"
-   ],
-   "goal": "PaymentDateRight w",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "note": "2001년 증자여서 기준일을 납입일로 적은 시행령 제29조 제4항(2002. 12. 30. 신설) 전의 사건이다. 그때의 법리는 이 판결이 말한 것이다."
+   ]
   }
  ],
  "lower_sources": [

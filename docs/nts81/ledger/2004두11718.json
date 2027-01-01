@@ -122,7 +122,20 @@
    "status": "proved",
    "proof": "refine not_reaudit_of_scope w ?_\nrintro (⟨p, h1, _⟩ | ⟨h, _⟩)\n· have h2 := hf.f1 _ h1\n  simp [hf.f2] at h2\n· simp [hf.f2] at h",
    "model": "priorScope := [(.vat, 1)]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제81조의3",
+      "quote": "같은 세목 및 같은 과세기간에 대하여 재경정ㆍ재조사를 할 수 없다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "5189"
+     }
+    ],
+    "goal_matches": "s9·s10이 판단한 것은 두 세무조사가 같은 세목·같은 과세기간의 중복조사인지뿐이다."
+   }
   }
  ]
 }

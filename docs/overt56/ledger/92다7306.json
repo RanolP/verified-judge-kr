@@ -137,17 +137,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "fixity_2013",
     "varies_actual",
     "old_until_2024"
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))",
    "model": "variesWithActual := some true\nlowerRuling := some 19920124\nparallel := some false",
    "same_case_doctrine": [
     "varies_actual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "92다7306-2",

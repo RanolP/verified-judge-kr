@@ -144,7 +144,7 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "6차 처분일을 적은 구절이 없다. '1997. 6. 11.이 지난 후에 이루어진 것'이라는 구절(s13)은 결론 자체여서 전제로 쓰지 않았다. 상속세 신고기한(기산일), 신고 여부, 신고의 흠을 적은 구절도 없어 기산일과 기간 길이를 규칙으로 끌어낼 수 없고, 법원이 밝힌 만료일(1997. 6. 11.)만 판단 전제로 옮겼다.",
    "model": "tax := .inheritance\nfilingDue := 19920611\nassessed := 19981207",
-   "consistent_proof": "refine ⟨⟨rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩\n· exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])",
+   "consistent_proof": "refine ⟨⟨rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩\n· exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩ rfl (by decide)\n· exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])",
    "same_case_doctrine": []
   },
   {
@@ -159,16 +159,15 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s13",
-     "quote": "이 사건 상속세의 부과제척기간",
-     "prop": "w.tax = .inheritance"
-    },
-    {
      "name": "f2",
      "src": "s14",
      "quote": "이 사건 5차 처분은 1998. 12. 7.에 이루어진 것으로서",
      "prop": "w.assessed = 19981207"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
@@ -177,16 +176,22 @@
      "src": "s13",
      "quote": "이 사건 상속세의 부과제척기간이 만료되는 1997. 6. 11.",
      "prop": "∃ d n, StartsOn w d ∧ Period w d n ∧ d + 10000 * n = 19970612",
-     "note": "원심이 밝힌 만료일이고 대법원이 s14에서 '이 사건 상속세의 부과제척기간 만료일'로 그대로 전제했다. 기간은 기산일부터 n년이 되는 날의 전날에 끝나므로 만료일 1997. 6. 11.은 d + n년 = 1997. 6. 12.이다. 신고기한·신고 여부·신고의 흠을 적은 구절이 없어 기산일과 기간 길이를 따로 끌어내지 못하고 만료일을 법원의 판단으로 받았다."
+     "note": "원심이 밝힌 만료일이고 대법원이 s14에서 '이 사건 상속세의 부과제척기간 만료일'로 그대로 전제했다. 기간은 기산일부터 n년이 되는 날의 전날에 끝나므로 만료일 1997. 6. 11.은 d + n년 = 1997. 6. 12.이다. 신고기한·신고 여부·신고의 흠을 적은 구절이 없어 기산일과 기간 길이를 따로 끌어내지 못하고 만료일을 법원의 판단으로 받았다.",
+     "disputed": false
     }
    ],
-   "goal": "Expired w",
-   "doctrines_used": [],
+   "goal": "Void w",
+   "doctrines_used": [
+    "void_after_period"
+   ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nobtain ⟨d, n, hs, hp, he⟩ := ha.a1\nrefine ⟨d, n, hs, hp, ?_⟩\nrw [he, hf.f2]\ndecide",
+   "proof": "obtain ⟨d, n, hs, hp, he⟩ := ha.a1\nrefine ⟨⟨d, n, hs, hp, ?_⟩, not_rulingSpecial_of_none w hf.f3⟩\nrw [he, hf.f2]\ndecide",
    "model": "tax := .inheritance\nfilingDue := 19920611\nassessed := 19981207",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩\n· exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])",
-   "same_case_doctrine": []
+   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩\n· exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩ rfl (by decide)\n· exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

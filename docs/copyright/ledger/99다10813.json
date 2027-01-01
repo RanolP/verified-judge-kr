@@ -98,27 +98,34 @@
      "src": "s9",
      "quote": "공통의 역사적 사실을 소재로 하고 있는 데서 오는 결과일 뿐이고",
      "prop": "w.sharedPartsCommonplace",
+     "disputed": true,
      "note": "원심 판단, 대법원이 옳다고 함(s10). 그 밖의 닮은 점도 보호대상이 아니거나 소설 출간 전에 예정된 줄거리라고 같은 문장에 적혀 있다."
     },
     {
      "name": "a2",
      "src": "s9",
-     "quote": "이야기의 구성이나 인물의 심리묘사 등도 보다 치밀하고",
+     "quote": "등장인물의 수나 성격이 훨씬 다양하고 사건의 전개방식도 더 복잡하며 이야기의 구성이나 인물의 심리묘사 등도 보다 치밀하고, 극 전체의 완성도, 분위기 및 기법 등에 상당한 차이가 있는 점",
      "prop": "w.distinctivePartsDiffer",
-     "note": "원심 판단(수긍 s10). 인물의 수·성격, 사건 전개, 구성, 심리묘사의 차이를 든 부분이다."
+     "disputed": true,
+     "note": "원심 판단(수긍 s10). 원고의 개성 부분이 무엇인지는 따로 적지 않았다."
     }
    ],
    "model": "sharedPartsCommonplace := True\ndistinctivePartsDiffer := True",
    "status": "proved",
    "goal": "∀ a, NotInfringes w a",
    "proof": "exact fun _ => .notSimilar (.onlyCommonShared ha.a1 ha.a2)",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "compare_creative_only"
+   ],
    "note": "두 판단 전제가 원심의 대비 판단이다. 의거는 추정되지만 유사성이 없어 침해가 아니다.",
-   "same_case_doctrine": [],
    "act": {
     "acts": [],
     "note": "판결문 문장이 이 쟁점의 이용 행위를 특정하지 않음"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": []
   }
  ]
 }

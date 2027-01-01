@@ -34,8 +34,8 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "그 판시와 같은 금원을 횡령하여 그에게 귀속시킨 사실" -/
   f3 : w.gain = some .misappropriated
 
-theorem holding (w : World) (hf : Findings w) : ActualChargeable w := by
-  refine ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr ⟨hf.f3, ?_⟩⟩
+theorem holding (w : World) (hf : Findings w) : ¬ ActualExempt w → ActualChargeable w := by
+  refine fun h => ⟨Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))), Or.inr ⟨hf.f3, ?_⟩, h⟩
   simp [EmployeeRetention, RealManager, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -73,15 +73,14 @@ structure Findings (w : World) : Prop where
   f2 : w.performed = some true
   /-- [s15] 원문: "그 판시와 같은 금원을 횡령하여 그에게 귀속시킨 사실" -/
   f3 : w.gain = some .misappropriated
-  /-- [s11] 원문: "소외인에게 상여로 귀속된 것으로 의제" -/
+  /-- [s11] 원문: "익금에 산입한 후 소외인에게 상여로 귀속된 것으로 의제하는 한편" -/
   f4 : w.disposed = some .bonus
-  /-- [s11] 원문: "1995 사업연도에 2,946,130,718원을 각 실물거래 없이 가공경비로 계상하거나 수입을 누락하여" -/
-  f5 : w.fiscalYear = some 1995
+  /-- [s11] 원문: "개정 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제32조 제5항" -/
+  f5 : w.lawBefore = some 5581
 
-theorem holding (w : World) (hf : Findings w) : Chargeable w ∧ ¬ Voided w := by
-  refine ⟨?_, fun ⟨_, y, hy, h⟩ => by rw [hf.f5, Option.some.injEq] at hy; omega⟩
-  refine Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩
-  · simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : w.specialShown ≠ some true → Chargeable w ∧ ¬ Voided w := by
+  refine fun hs => ⟨Or.inr ⟨?_, Or.inl ⟨hf.f4, Or.inl ⟨?_, ?_⟩⟩⟩, fun ⟨_, n, hn, h⟩ => by rw [hf.f5, Option.some.injEq] at hn; omega⟩
+  · simp [Outflowed, EmployeeRetention, RealManager, Insider, hf.f1, hf.f2, hf.f3, hs]
   · simp [Insider, hf.f1, hf.f2]
   · simp [Received, hf.f3]
 
@@ -94,7 +93,7 @@ def model : World :=
     performed := some true
     gain := some .misappropriated
     disposed := some .bonus
-    fiscalYear := some 1995 }
+    lawBefore := some 5581 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

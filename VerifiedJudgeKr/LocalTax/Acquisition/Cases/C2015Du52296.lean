@@ -33,10 +33,11 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "소외인이 이 사건 토지의 완전한 소유권을 취득하였고" -/
-  a1 : w.decedentOwned
+  a1 : w.decedentOwned ∧ w.decedentNominee ≠ some true
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, ha.a1]
+  simp only [Acquired, hf.f2]
+  exact Or.inr ⟨ha.a1.1, fun h => ha.a1.2 h.1⟩
 
 #assert_no_extra_axioms holding
 
@@ -63,21 +64,30 @@ namespace I3
 [s20] 원문: "명의수탁자의 취득세 납세의무에 관한 법리를 오해한 잘못이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "위 유치원 건물" -/
   f1 : w.subject = .property
   /-- [s19] 원문: "원고가 소외인의 상속인" -/
   f2 : w.cause = .inheritance
+  /-- [s19] 원문: "상속등기를 마치지도 아니하였으므로" -/
+  f3 : ¬ w.registeredOwn
+  /-- [s19] 원문: "○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다" -/
+  f4 : w.decedentNominee = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s19] 원문: "위 유치원 건물의 소유권자인 ○○○교회가 소외인에게 위 유치원 건물에 관한 소유권보존등기 명의를 신탁하였다" -/
-  a1 : ¬ w.decedentOwned
+  /-- [s19] 원문: "부동산 실권리자명의 등기에 관한 법률에 따라" -/
+  a1 : w.registryActApplies = some true
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
   intro h
-  simp [Liable, hf.f1, PropertyLiable, Acquired, hf.f2, ha.a1] at h
+  simp only [Liable, hf.f1] at h
+  have hq := h.2.1
+  simp only [Acquired, hf.f2] at hq
+  rcases hq with hq | hq
+  · exact hf.f3 hq.1
+  · exact hq.2 ⟨hf.f4, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -85,10 +95,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w
 def model : World :=
   { World.base with
     subject := .property
-    cause := .inheritance }
+    cause := .inheritance
+    decedentNominee := some true
+    registryActApplies := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

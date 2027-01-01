@@ -49,7 +49,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "원고의 지휘·감독하에 원고의 부동산 임대사업과 관련된 업무를 수행하는 등 실질적으로는 원고의 지점으로서의 업무를 처리하여 왔으므로" -/
-  a1 : w.branchSubstance
+  a1 : Substance w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : BranchOk w := by

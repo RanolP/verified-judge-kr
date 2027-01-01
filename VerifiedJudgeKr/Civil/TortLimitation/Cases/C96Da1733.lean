@@ -55,7 +55,7 @@ def model : World :=
     joinedAfterSuit := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => .running d ?_ ?_⟩⟩
+  refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => alive_of_not_runOut ?_ ?_⟩⟩
   · intro ⟨_, k, hk, _⟩; exact hk
   · intro ⟨_, k, hk, _⟩; exact hk
 

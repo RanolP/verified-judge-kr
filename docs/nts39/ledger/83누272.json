@@ -108,33 +108,48 @@
      "name": "f2",
      "src": "s11",
      "quote": "원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
     },
     {
      "name": "f3",
      "src": "s11",
-     "quote": "원고 이선화는 위 회사의 2차 증자시인 1979.2.5에 소외 박 원의 주식을 인수하여 새로 주주가 된 양 주주명부에 등재되어 있으나",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
-    }
-   ],
-   "assessments": [
+     "quote": "소외 배진산업주식회사는 원래 소외 박창소와 김정태가 공동출자하여 설립한 회사로서",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true"
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s11",
-     "quote": "실제로 동원고가 위 박 원으로부터 주식을 인수한 바 없어, 원고들은 위 회사의 주주가 아니라고 인정",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "quote": "소외 박창소와 김정태가 공동출자하여 설립한 회사로서 그 설립당시 상법상의 요건을 갖추기 위하여 동 소외인들 외에 원고 이용하, 소외 박 원 등을 주주인 양 형식적인 주주명부를 작성하였던 것",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
+     "note": "출자한 사람은 박창소와 김정태이고 원고 이용하는 주주인 양 적혔을 뿐이라는 인정이다."
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "원고 이선화는 위 회사의 2차 증자시인 1979.2.5에 소외 박 원의 주식을 인수하여 새로 주주가 된 양 주주명부에 등재되어 있으나",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e",
+     "note": "원고 이선화의 등재. f2(이용하)와 같은 명제다."
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "실제로 동원고가 위 박 원으로부터 주식을 인수한 바 없어",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
+     "note": "원고 이선화 쪽. f4(이용하)와 같은 명제다."
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정을 대법원이 정당하다고 수긍했다. 주주명부 등재는 인정사실(registered)로, 형식상 주주일 뿐 주주가 아니라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다. 원고가 둘(이용하, 이선화)이고 세계 하나는 지정된 자 1인을 나타내므로, 등재 사실을 원고별 구절로 f2(이용하)·f3(이선화)에 같은 명제로 적었다. 등재가 납세의무 성립일 현재의 것이라는 점은 구절에 날짜가 없고 과점주주 판단이라는 맥락에 기댄다. s11은 판례 인용 꼬리와 원심 소개·이 법원의 수긍이 한 문장에 섞여 있어 judgment로 분류했다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 원심 인정을 대법원이 s11에서 수긍했다. 원고가 둘이고 세계 하나는 지정된 자 1인을 나타내므로 원고별 구절을 같은 명제로 적었다(이용하 f2·f4, 이선화 f5·f6). 등재가 성립일 현재의 것이라는 점은 구절에 날짜가 없고 맥락에 기댄다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -162,19 +162,43 @@
      "src": "s11",
      "prop": "w.ownerVestingClause = some false",
      "quote": "신축중인 건물의 소유권을 원고에게 귀속시킨다는 취지의 특약을 찾아 볼 수 없으므로"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "1992. 12. 4. 당시 신축중인 이 사건 건물은 이미 골조 및 외벽공사가 완료되었을 뿐만 아니라 전체적으로 완성도가 88.94%에 이르렀던 사실",
+     "prop": "w.frameAndWallsDone = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "object := some .building\nbusiness := some .otherTaxable\ncause := some .unfinishedShare\ncontractPriceSettled := some false\nownerVestingClause := some false",
-   "same_case_doctrine": [],
-   "goal": "¬ Supplied w",
-   "proof": "exact not_supplied_of_contractor hf.f3 ⟨hf.f4, hf.f5⟩",
+   "model": "object := some .building\nbusiness := some .otherTaxable\ncause := some .unfinishedShare\ncontractPriceSettled := some false\nownerVestingClause := some false\nframeAndWallsDone := some true",
+   "same_case_doctrine": [
+    "contractor_owns_until_settled",
+    "supply_presupposes_ownership",
+    "unfinished_building_owned"
+   ],
+   "goal": "¬ w.ownerBySpecialReason → ¬ Supplied w",
+   "proof": "exact fun hs => not_supplied_of_contractor hf.f3 ⟨hf.f4, hf.f5, hf.f6, hs⟩",
    "doctrines_used": [
     "supply_presupposes_ownership",
-    "contractor_owns_until_settled"
+    "contractor_owns_until_settled",
+    "unfinished_building_owned"
    ],
-   "note": "수급인이 소유자라는 판단은 전제로 받지 않고 공사비 미청산과 특약 없음에서 끌어냈다. 법리의 \"기타 특별한 사정\"은 따로 필드가 없고, 법원은 그런 사정을 말하지 않았다. 환송 뒤 판결은 98두16675다. 수급인의 출재는 기성고의 약 90%에 해당하는 공사비가 지급되지 않았다는 사실에서 읽었다."
+   "note": "수급인이 소유자라는 판단은 전제로 받지 않고 공사비 미청산과 특약 없음에서 끌어냈다. 법리의 \"기타 특별한 사정\"은 `ownerBySpecialReason`으로 적고 목표의 가정에 두었다. 환송 뒤 판결은 98두16675다. 수급인의 출재는 기성고의 약 90%에 해당하는 공사비가 지급되지 않았다는 사실에서 읽었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11은 공사비 미청산과 귀속 특약 없음만 보아 수급인의 소유라고 했다. 그 밖의 특별한 사정은 주장도 판단도 없다(s10~s13)",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     }
+    ]
+   }
   }
  ]
 }

@@ -21,12 +21,14 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s14] 원문: "소멸시효 완성 등에 관한 법리를 오해하고 판단을 누락하거나 채증법칙을 위반한 잘못이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: art401_2_basis
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "상법 제401조의2 제1항에 따라 이사로 의제되는 자" -/
-  f1 : w.basis = .other
+  f1 : w.basis = .deemedDirector
 
 theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
   exact not_short_of_basis w (by simp [hf.f1])
@@ -36,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    basis := .other }
+    basis := .deemedDirector }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

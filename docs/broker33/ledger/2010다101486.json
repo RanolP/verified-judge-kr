@@ -136,7 +136,10 @@
    "note": "파기환송이지만 중개행위가 아니므로 공제금 책임을 인정한 것이 잘못이라고 분명히 말했다. 원심의 사실인정은 그대로 두었다.",
    "same_case_doctrine": [
     "principal_not_broker"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

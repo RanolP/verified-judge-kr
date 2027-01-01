@@ -21,6 +21,8 @@ namespace I2
 
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s13] 원문: "그 과세처분은 취소의 대상이 된다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: past_due_date
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -34,8 +36,9 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "당초 처분의 납부기한인 1999. 1. 31.로 기재한 것" -/
   f4 : w.dueOrigin = some .earlierNotice
 
-theorem holding (w : World) (hf : Findings w) : DueDateImproper w := by
-  exact ⟨⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩
+theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.dueDate, .core .dueDate (by decide) (fun hb => by cases hb), Or.inr ⟨rfl, ⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩, h .dueDate⟩
 
 #assert_no_extra_axioms holding
 

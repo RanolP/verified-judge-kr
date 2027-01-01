@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: merger_branch
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2010. 1. 1. 법률 제9924호로 개정되기 전의 것) 제138조 제1항 제3호" -/
   f1 : w.lawBefore = some 9924
@@ -45,19 +45,17 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2011-04-28 선고 2010누35885 · a11] 원문: "원고는 1987. 3. 25. 과천시 (이하 생략)을 본점소재지로 하여 설립된 법인으로 주식회사 코오롱스포렉스(이하 ‘코오롱스포렉스’라 한다)를 흡수합병하여 2005. 6. 8. 합병등기를 마쳤다"
   상급심에서 파기·배척되지 않음: 처분의 경위·인정사실(다툼 없는 사실)이고 상고심에서 다투어지지 않았다. -/
   f7 : w.mergerDate = some 20050608 ∧ w.ownIncDate = some 19870325
+  /-- [원심 서울고등법원 2011-04-28 선고 2010누35885 · a35] 원문: "원고와 코오롱스포렉스가 모두 합병 당시 이미 대도시 내에서 설립 후 5년이 경과한 법인(법문상 ‘기존법인’)인 사실"
+  상급심이 수긍함: [s10] "기존법인인 원고가 역시 기존법인인 주식회사 코오롱스포렉스를 흡수합병하여" -/
+  f8 : ∃ b, w.otherIncDate = some b ∧ b + 50000 < 20050608
+  /-- [s10] 원문: "주식회사 코오롱스포렉스를 흡수합병하여 주식회사 코오롱스포렉스의 종전 본점 소재지에 원고의 지점을 설치한 다음 그때부터 5년 이내에 위 지점의 영업에 사용되던 부동산을 취득하여" -/
+  f9 : w.mergerBranch = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "기존법인인 원고가 역시 기존법인인 주식회사 코오롱스포렉스를 흡수합병하여" -/
-  a1 : BothOld w
-  /-- [s10] 원문: "흡수합병하여 주식회사 코오롱스포렉스의 종전 본점 소재지에 원고의 지점을 설치한 다음 그때부터 5년 이내에 위 지점의 영업에 사용되던 부동산을 취득하여 마친 이 사건 부동산등기" -/
-  a2 : w.fromMerger
-  /-- [s10] 원문: "그때부터 5년 이내에 위 지점의 영업에 사용되던 부동산을 취득하여" -/
-  a3 : Within5y w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  obtain ⟨b, hb, hlt⟩ := hf.f8
   exact Or.inr ⟨hf.f6, Or.inr (Or.inr (Or.inl
-    ⟨Or.inr ⟨by simp [decreeHas, hf.f2], Or.inl ⟨20090324, by simp [taxDate, hf.f5.1, hf.f5.2], by decide⟩⟩, ha.a1, ha.a2⟩))⟩
+    ⟨Or.inr ⟨by simp [decreeHas, hf.f2], Or.inl ⟨20090324, by simp [taxDate, hf.f5.1, hf.f5.2], by decide⟩⟩,
+     ⟨20050608, 19870325, b, hf.f7.1, hf.f7.2, hb, by decide, hlt⟩, by simp [hf.f9]⟩))⟩
 
 #assert_no_extra_axioms holding
 
@@ -73,10 +71,10 @@ def model : World :=
     mergerDate := some 20050608
     ownIncDate := some 19870325
     otherIncDate := some 19721221
-    fromMerger := True }
+    mergerBranch := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨by constructor <;> simp [model, World.base], ⟨⟨20050608, 19870325, 19721221, rfl, rfl, rfl, by decide, by decide⟩, by simp [model, World.base], ⟨20050601, 20090324, rfl, rfl, by decide, by decide⟩⟩⟩
+theorem consistent : Findings model := by
+  constructor <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -110,12 +110,16 @@
     "farm_actual"
    ],
    "status": "proved",
-   "goal": "¬ SepFarm w",
-   "proof": "intro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
+   "goal": "¬ w.otherClass → GeneralAgg [.farm] w",
+   "proof": "refine generalAgg_one ?_\nintro ⟨h, _⟩\nrw [hf.f1] at h; simp at h",
    "model": "cultivated := some false",
    "same_case_doctrine": [
     "farm_actual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s9)은 부과처분이 적법하다는 데까지 말한다. 이 증명은 다른 별도합산·분리과세 사유가 없다는 가정 아래 종합합산과세대상이라는 데까지다. 경작하지 못한 데 정당한 사유가 있어도 같다는 점(s8)은 규칙에 예외를 두지 않는 것으로 들어 있다."
   }
  ]
 }

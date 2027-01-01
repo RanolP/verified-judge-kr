@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s26] 원문: "원심의 위와 같은 사실인정 및 판단은 옳고"
 
-이 판결이 스스로 세운 법리로 증명함: avoidance_gift_tax_old
+이 판결이 스스로 세운 법리로 증명함: forced_circumstance
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -40,15 +40,13 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고 등과 상의해서 1985.2.경 이 사건 부동산은 원고 앞으로" -/
   f6 : w.consent = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "조세회피의 목적이 없이 그렇게 된 것이라 할 것이므로" -/
-  a1 : ¬ w.avoidance
-  /-- [s23] 원문: "재산보전의 목적에서 일시 명의신탁을 한 것에 불과하다" -/
-  a2 : w.ownerDiffers
+  /-- [s24] 원문: "이 사건 부동산을 원고앞으로 이전등기함으로써 실질소유자와 명의자가 다르게 된 경위가 위와 같은사정에 의한 것이라면" -/
+  a1 : w.similarNecessity
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  refine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a1⟩)
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inr (Or.inr ha.a1)⟩)))
   · simp [Has, hf.f1, hf.f2, hf.f3]
   · simp [Lacks, hf.f1, hf.f3]
 
@@ -61,10 +59,10 @@ def model : World :=
     record := .landRegistry
     asset := .land
     consent := some true
-    ownerDiffers := True }
+    similarNecessity := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

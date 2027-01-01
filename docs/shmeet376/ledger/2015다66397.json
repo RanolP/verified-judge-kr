@@ -194,7 +194,6 @@
      "prop": "w.benefit .wealthOfOwned = some true"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
     "economic_interest"
    ],
@@ -205,7 +204,10 @@
     "economic_interest"
    ],
    "goal": "BenefitRejected w .wealthOfOwned",
-   "proof": "exact ⟨hf.f4, hf.f5, .wealth⟩"
+   "proof": "exact ⟨hf.f4, hf.f5, .wealth⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2015다66397-2",
@@ -243,7 +245,6 @@
      "prop": "w.suitKind = some .cancel"
     }
    ],
-   "assessments": [],
    "goal": "StandingBad w",
    "doctrines_used": [
     "lost_shares"
@@ -254,7 +255,10 @@
    "proof": "exact ⟨hf.f4, Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)⟩",
    "same_case_doctrine": [
     "lost_shares"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

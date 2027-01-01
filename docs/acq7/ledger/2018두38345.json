@@ -112,31 +112,44 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "이 사건 부동산",
-     "prop": "w.subject = .property"
-    },
-    {
-     "name": "f2",
-     "src": "s11",
      "quote": "소외인으로부터 매수한",
      "prop": "w.cause = .sale"
     },
     {
-     "name": "f3",
+     "name": "f2",
      "src": "s11",
      "quote": "2013. 2. 25. 소유권이전등기를 마치고",
      "prop": "w.registeredOwn"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "매도인 소외인이 원고의 잔금 지체를 이유로 매매계약 해제를 원인으로 한",
+     "prop": "w.postEvent = some .conditionOrRight"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "2013. 2. 25. 소유권이전등기를 마치고 그에 대한 취득세 등을 신고·납부한 사실, 매도인 소외인이 원고의 잔금 지체를 이유로 매매계약 해제를 원인으로 한 이 사건 부동산에 관한 소유권이전등기 청구의 소",
+     "prop": "w.postAfter = some true",
+     "note": "등기를 마친 뒤의 일이다"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ Undone w",
+   "goal": "Acquired w ∧ ClaimStands w",
    "doctrines_used": [
     "form",
-    "rescission_after"
+    "post_rescission"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
-   "model": "subject := .property\ncause := .sale\nregisteredOwn := True",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, hf.f4, ?_⟩\n· simp only [Acquired, hf.f1]\n  exact Or.inl ⟨hf.f2, by rw [hf.f1]; intro h; cases h⟩\n· simp only [hf.f3]\n  exact Or.inr (Or.inl hf.f2)",
+   "model": "cause := .sale\nregisteredOwn := True\npostEvent := some .conditionOrRight\npostAfter := some true",
+   "same_case_doctrine": [
+    "post_rescission"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "등기를 마쳐 취득했고 뒤의 해제가 이미 성립한 조세채권에 영향이 없다는 것까지 증명했다. 경정청구 사유에 해당하지 않는다는 것(s12)은 말하지 않는다."
   }
  ]
 }

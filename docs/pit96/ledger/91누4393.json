@@ -117,15 +117,17 @@
      "src": "s8",
      "quote": "원고가 위 신고시 제출한 매매계약서 등의 내용에 의하여 그 매도한 실지양도가액이 확인된다고 볼 수 없으므로",
      "prop": "¬ w.filingConfirmed",
-     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 사실인정은 정당하고'라고 수긍했다."
+     "note": "원심의 판단이고 대법원이 같은 문장에서 '원심의 사실인정은 정당하고'라고 수긍했다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ FilingGround w",
-   "status": "proved",
-   "proof": "refine not_filing_of_not_confirmed w ?_ ha.a1\nintro h\nhave h2 := h.2\nsimp [LawHas, Has, hf.f3, hf.f4, hf.f5] at h2",
+   "status": "unproved",
    "model": "prelim := .actual",
    "note": "약한 목표다. 피고가 기준시가로 과세했다는 구절(w.assessed)과 양도일·법령 개정 표기가 판결문에 없어 Lawful w(StdEra w 포함)는 세울 수 없다. 신고가액 80,600,000원·91,000,000원은 신고 내용이고 법원이 인정한 실지거래가액이 아니어서 옮기지 않았다. 판결문의 불확인 판단은 '신고시 제출한 매매계약서 등'에 관한 것이어서 transferPrice = none이 아니라 ¬ filingConfirmed로 받았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "상고이유는 심리미진·채증법칙 위배뿐이고, 다툰 점은 신고 때 낸 매매계약서로 실지양도가액이 확인되는가다. 신고 사유가 없다는 목표는 그 판단(a1)을 제3호 문언에 되비춘 것이어서 규칙이 하는 일이 없다. 양도일과 법령 표기가 없어 더 나아간 결론도 세울 수 없다.",
+   "doctrines_used": []
   }
  ]
 }

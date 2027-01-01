@@ -122,7 +122,10 @@
    "model": "priceShown := some true\npriceRegime := some .y1993",
    "same_case_doctrine": [
     "price_unconstitutional"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

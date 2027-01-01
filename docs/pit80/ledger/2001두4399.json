@@ -191,7 +191,10 @@
    "same_case_doctrine": [
     "omitted_expense",
     "written_review"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

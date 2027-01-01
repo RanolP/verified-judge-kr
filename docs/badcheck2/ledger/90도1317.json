@@ -148,7 +148,10 @@
     "legal_restraint"
    ],
    "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_restraint w hf.f1 hf.f2"
+   "proof": "exact not_offense_of_restraint w hf.f1 hf.f2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

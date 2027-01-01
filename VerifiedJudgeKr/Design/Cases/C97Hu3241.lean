@@ -22,20 +22,26 @@ namespace I1
 법원의 결론: 권리범위확인심판의 확인의 이익이 있다
 [s9] 원문: "장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판을 청구할 이익이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: scope_future
+이 판결이 스스로 세운 법리로 증명함: scope_future, scope_interested
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "장래 실시하고자 하는 (가)호 의장이 이 사건 등록의장권의 권리범위에 속하는지 여부의 확인심판" -/
   f1 : w.scopeKind = some .negative
   /-- [s9] 원문: "장래 실시하고자 하는 (가)호 의장" -/
   f2 : w.plansToPractise = some true
+  /-- [s9] 원문: "피심판청구인으로부터 의장권의 침해금지를 요청하는 경고장을 받은바 있으므로" -/
+  f3 : w.rightAsserted = true
   /-- [판결문 전체] 해당 표기가 없다. -/
-  f3 : w.aliveAtDecision = none
+  f4 : w.aliveAtDecision = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f5 : w.baseEnded = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.targetUndisputed = none
 
-theorem holding (w : World) (hf : Findings w) : ¬ NoScopeInterest w := by
-  simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ScopeInterest w := by
+  exact ⟨hf.f1, Or.inl hf.f3, Or.inr hf.f2, by simp [NoScopeInterest, hf.f1, hf.f2, hf.f4, hf.f5, hf.f6]⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,10 +49,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ NoScopeInterest w := by
 def model : World :=
   { World.base with
     scopeKind := some .negative
-    plansToPractise := some true }
+    plansToPractise := some true
+    rightAsserted := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

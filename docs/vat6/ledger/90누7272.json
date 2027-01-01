@@ -368,9 +368,22 @@
    "goal": "¬ Supplied w",
    "proof": "exact not_supplied_of_vested hf.f2 ⟨hf.f5, Or.inr ⟨hf.f4, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩⟩",
    "doctrines_used": [
-    "industrial_facility_vesting"
+    "industrial_facility_vesting",
+    "supply_presupposes_ownership"
    ],
-   "note": "원심의 원시귀속 판단은 상고이유가 재화 공급이라고 다툰 전제를 배척한 것이다(s23, s29). 산업기지개발촉진법 제21조의5의 원문은 확인하지 못했고 판결의 설시(s12, s13)로 규칙을 썼다. 용역의 공급으로 과세된다는 결론은 이 영역의 목표가 아니다."
+   "note": "원심의 원시귀속 판단은 상고이유가 재화 공급이라고 다툰 전제를 배척한 것이다(s23, s29). 산업기지개발촉진법 제21조의5의 원문은 확인하지 못했고 판결의 설시(s12, s13)로 규칙을 썼다. 용역의 공급으로 과세된다는 결론은 이 영역의 목표가 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   }
   }
  ]
 }

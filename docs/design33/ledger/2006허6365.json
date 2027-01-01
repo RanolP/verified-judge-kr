@@ -265,6 +265,18 @@
      "src": "whole",
      "quote": "",
      "prop": "w.aliveAtDecision = none"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.baseEnded = none"
+    },
+    {
+     "name": "f5",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.targetUndisputed = none"
     }
    ],
    "assessments": [],
@@ -273,10 +285,13 @@
    "doctrines_used": [
     "scope_future"
    ],
-   "note": "법원은 실시 계획을 인정한 것이 아니라 실시가능성이 전혀 없지는 않다고 했다(s34). 그만큼만 옮겼다.",
+   "note": "법원은 실시 계획을 인정한 것이 아니라 실시가능성이 전혀 없지는 않다고 했다(s34). 그만큼만 옮겼다. 증명한 것은 규칙이 아는 \"이익이 없는 사유\"가 없다는 것이다. 법원은 마지막에 확인의 이익이 있어 적법하다고까지 말했는데(s41), 피고가 권리의 대항을 받았다는 인정이 없어 이해관계까지는 증명하지 못했다. 그래서 약한 목표로 남긴다.",
    "same_case_doctrine": [],
    "goal": "¬ NoScopeInterest w",
-   "proof": "simp [NoScopeInterest, hf.f1, hf.f2, hf.f3]"
+   "proof": "simp [NoScopeInterest, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2006허6365-2",

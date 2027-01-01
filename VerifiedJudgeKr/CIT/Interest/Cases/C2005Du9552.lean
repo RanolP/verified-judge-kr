@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 손금불산입 대상 자산(차입금)에 해당한다
 [s20] 원문: "제18조의3 제2항 제1호에서 정한 ‘다른 법인의 주식’에 해당한다"
+
+이 판결이 스스로 세운 법리로 증명함: book_value_income, revalued_bonus_share
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "재평가적립금을 자본전입하면서 무상으로 교부한 엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고" -/
   f1 : w.revaluationBonusShare = true
@@ -31,14 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.shareRevaluedTo = some 5790000000
   /-- [m1] 원문: "구 법인세법(1998. 12. 28. 법률 제5581호로 전문 개정되기 전의 것) 제18조의3 제2항 제1호" -/
   f3 : w.lawBefore = some 5581
+  /-- [s18] 원문: "엘지칼텍스 주식회사의 주식 67,489주를 보유하고 있던 원고" -/
+  f4 : w.sharesHeld = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "원고가 보유하던 엘지칼텍스 주식회사의 위 무상주" -/
-  a1 : w.beneficialOwner
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CountedRevaluedShare w := by
-  exact ⟨ha.a1, ⟨hf.f1, 5790000000, hf.f2, by decide⟩, Or.inl (Or.inr ⟨5581, hf.f3, by decide⟩)⟩
+theorem holding (w : World) (hf : Findings w) : CountedRevaluedShare w := by
+  exact ⟨Or.inl hf.f4, ⟨hf.f1, 5790000000, hf.f2, by decide⟩, Or.inl (Or.inr ⟨5581, hf.f3, by decide⟩)⟩
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +46,11 @@ def model : World :=
   { World.base with
     revaluationBonusShare := true
     shareRevaluedTo := some 5790000000
-    beneficialOwner := True
+    sharesHeld := true
     lawBefore := some 5581 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

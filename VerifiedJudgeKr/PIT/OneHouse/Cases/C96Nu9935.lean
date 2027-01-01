@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: temp_move_in
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제5조 제6호 (자)목" -/
   f1 : w.lawBefore = some 4803
@@ -33,23 +33,36 @@ structure Findings (w : World) : Prop where
   f2 : w.decreeBefore = some 14467
   /-- [s11] 원문: "원고가 이 사건 제2주택으로 주거를 이전하지 않아" -/
   f3 : ∀ o, o ∈ w.others → o.movedIn = none
+  /-- [s8] 원문: "이 사건 제2주택의 대금 청산일이 1993. 9. 16.이고 이 사건 주택의 대금 청산일이 같은 해 10. 13.이라면" -/
+  f4 : ∃ r, w.saleDeal = some { paid := some 19931013, reg := r }
+  /-- [s8] 원문: "이 사건 제2주택의 대금 청산일이 1993. 9. 16.이고" -/
+  f5 : ∃ m r, w.others = [{ movedIn := m, deal := some { paid := some 19930916, reg := r } }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 주택의 양도시기는 위 같은 해 10. 13.이라고 할 것이므로" -/
-  a1 : w.transfer = some 19931013
-  /-- [s8] 원문: "이 사건 제2주택의 취득시기는 위 1993. 9. 16.이고, 이 사건 주택의 양도시기는 위 같은 해 10. 13.이라고 할 것이므로, 원고가 이 사건 주택을 양도할 당시 원고는 일시적으로 1세대 2주택 보유자이었다" -/
-  a2 : w.others = [{ acquired := some 19930916 }]
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w ∧ ¬ OneHouseExcused w := by
-  have hs : ¬ Single w := by
-    apply not_single_of_only w { acquired := some 19930916 }
-    · refine ⟨by simp [ha.a2], ?_, ?_⟩
-      · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]
-      · intro o' ho' _
-        simpa [ha.a2] using ho'
-    · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]
-  exact ⟨fun h => hs h.2.1, fun h => hs h.2.1⟩
+theorem holding (w : World) (hf : Findings w) : SalePaidFirst w → ¬ OneHouse w.soldDated.othersDated ∧ ¬ OneHouseExcused w.soldDated.othersDated := by
+  intro hp
+  obtain ⟨r, hs⟩ := hf.f4
+  obtain ⟨m, r2, ho⟩ := hf.f5
+  have hm := hf.f3 _ (by rw [ho]; exact List.mem_singleton.mpr rfl)
+  simp only at hm
+  subst hm
+  obtain ⟨a, ha, hle, -⟩ := dealDate_le (d := { paid := some 19930916, reg := r2 }) rfl rfl
+  have hd : dealDate { paid := some 19931013, reg := r } = some 19931013 := by
+    simpa [dealDate] using settleDate_of_paidFirst (p := 19931013) rfl (hp _ hs)
+  rw [dated_eq (t := 19931013) hs hd ho]
+  have hT := not_temp_of_not_moved (w := { w with transfer := some 19931013, others := [Holding.dated { deal := some { paid := some 19930916, reg := r2 } }] })
+    (o := Holding.dated { deal := some { paid := some 19930916, reg := r2 } }) (a := a) (by simp [ha]) rfl (by decide) (by decide) (by simp)
+  have hN : ¬ Single { w with transfer := some 19931013, others := [Holding.dated { deal := some { paid := some 19930916, reg := r2 } }] } := by
+    refine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_
+    · intro t ht
+      cases ht
+      simp only [Holding.dated, Holding.heldAt, ha]
+      exact ⟨Nat.le_trans hle (by decide), trivial⟩
+    · rintro (h | h | ⟨_, h | h⟩)
+      · exact hT h
+      · simp [SpecialOk] at h
+      · simp [MarriageOk] at h
+      · simp [MergeOk] at h
+  exact ⟨fun h => hN h.2.1, fun h => hN h.2.1⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,11 +71,11 @@ def model : World :=
   { World.base with
     lawBefore := some 4803
     decreeBefore := some 14467
-    transfer := some 19931013
-    others := [{ acquired := some 19930916 }] }
+    saleDeal := some { paid := some 19931013 }
+    others := [{ deal := some { paid := some 19930916 } }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ⟨none, ?_⟩, ⟨none, none, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -196,7 +196,8 @@
      "name": "a1",
      "src": "s26",
      "quote": "불특정 또는 다수인에게 전파될 가능성이 있다고 보기도 어려우므로",
-     "prop": "¬ w.spreadLikely"
+     "prop": "¬ w.spreadLikely",
+     "disputed": true
     }
    ],
    "conclusion": {
@@ -212,7 +213,10 @@
    "model": "reach := some .few\nspreadLikely := False",
    "same_case_doctrine": [
     "publicity_spread"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s30] 원문: "원심은 이와 달리 원고가 주택임대차보호법 제3조 제1항에 의한 대항력을 취득하였다고 판단하고 말았으니"
+
+이 판결이 스스로 세운 법리로 증명함: owner_registration
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s21] 원문: "원고는 2018. 4. 2. 이 사건 주택에 전입신고를 마치고" -/
   f1 : w.registered = some 20180402
@@ -35,14 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.premises = .dwelling
   /-- [s16] 원문: "임대차보증금을 1억 5,000만 원으로 정한 임대차계약을 다시 체결하고" -/
   f5 : w.deposit = some 150000000
+  /-- [s22] 원문: "소외 2는 2020. 1. 14. 이 사건 주택에 관하여 2020. 1. 8. 자 매매를 원인으로 하여 소유권이전청구권가등기에 기한 본등기를 마쳤고, 이에 따라 원고의 소유권이전등기가 말소되었다" -/
+  f6 : w.ownerUntil = some 20200114
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s29] 원문: "당시 이미 원고는 이 사건 주택의 소유자이었으므로, 이러한 점유는 소유권자로서의 점유에 불과할 뿐, 그 주민등록에 의하여 표상되는 점유관계가 임차권을 매개로 하는 점유임을 제3자가 인식할 수 있는 정도라고 보기도 어렵다" -/
-  a1 : ∀ d : Nat, d < 20200114 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨20200114, by simp [refDate, hf.f2, hf.f3], ha.a1⟩))
+theorem holding (w : World) (hf : Findings w) : OppBarred w := by
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨20200114, by simp [refDate, hf.f2, hf.f3], Or.inr (Or.inr (Or.inr (Or.inl ⟨20200114, hf.f6, Nat.le_refl _⟩)))⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +51,10 @@ def model : World :=
     registered := some 20180402
     rivalDate := some 20200114
     deposit := some 150000000
-    regPublic := fun d => 20200114 ≤ d }
+    ownerUntil := some 20200114 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

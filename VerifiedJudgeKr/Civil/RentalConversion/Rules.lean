@@ -50,8 +50,8 @@ inductive Basis
   | cited (L : Law)
   /-- 판단의 기준이 되는 날: 자격은 분양전환 시기가 도래한 날, 가격은 분양전환이 이루어진 날. 아래 두 사정이 있으면 이것을 쓰지 않는다. -/
   | dated (d : Date)
-  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 냈거나 허가를 신청했고, 시행 뒤 6개월 안에 그것을 취소하지 않은
-  임대사업자의 분양전환이다(부칙 제3조 본문과 단서). 취소했으면 이것이 아니라 `.dated`를 쓴다.
+  /-- 법률 제8966호 시행(2008. 6. 22.) 당시 이미 분양전환계획서를 냈거나 허가를 신청한 임대사업자의 분양전환이다(부칙 제3조 본문).
+  냈다는 사실만 말한다. 시행 뒤 6개월 안에 취소했는지(단서)는 `planWithdrawn`에 따로 둔다.
   2021. 3. 23.까지 완료되지 않았으면 `.pending2021`이 먼저다. -/
   | planFiled
   /-- 법률 제17734호 제50조의3 시행(2021. 3. 23.) 뒤에 판단하는데 그때까지 그 주택의 분양전환이 완료되지 않았다. -/
@@ -219,8 +219,8 @@ structure World where
   /-- 임대사업자가 임차권 양도에 동의했다. -/
   assignConsent : Option Bool
   /-- 양도 당시 양수인의 세대원이 주택을 소유했다. 소유는 등기부 등의 기재로 본다. 다만 그 등기가 원인무효이거나 다른 특별한 사정이
-  있으면 기재대로 보지 않는다(2020다266535 s19). 판결문에 그런 사정이 인정돼 있으면 `some true`로 적지 않는다. 법원이 그 사정이
-  "없는 한"이라고 유보했으면 이 필드에서 나온 결론은 조건부다(대장의 `conditional`에 그 구절을 적는다). -/
+  있으면 기재대로 보지 않는다(2020다266535 s19). 판결문에 그런 사정이 인정돼 있으면 `some true`로 적지 않는다. 법원이 등기부의
+  기재만 인정하고 그 사정을 유보했으면 이 필드가 아니라 `assigneeRegistered`에 적는다. -/
   assigneeOwned : Option Bool
   -- 매각
   /-- 문제 된 매각(분양전환 포함) 계약일. -/
@@ -348,6 +348,16 @@ structure World where
   agreedStandard : Option Bool := none
   /-- 임대사업자가 그 약정과 달리 조문의 자격 요건을 내세워 분양전환을 거절했다. -/
   invokesStatute : Option Bool := none
+  -- 예외 사정(2027-01 강도 점검에서 드러냄)
+  /-- 법률 제8966호 시행 뒤 6개월 안에 분양전환계획서의 제출이나 허가신청을 취소했다(부칙 제3조 단서). -/
+  planWithdrawn : Option Bool := none
+  /-- 양도 당시 등기부에 양수인이나 그 세대원이 주택을 소유한 것으로 적혀 있었다. 실제 소유인지는 말하지 않는다. -/
+  assigneeRegistered : Option Bool := none
+  /-- [평가] 그 등기가 원인무효이거나 등기부대로 보지 않을 다른 특별한 사정이 있다(2020다266535 s19). -/
+  registryUnsound : Prop := False
+  /-- [평가] 임대차계약 당시 주택을 소유한 명도세대 임차인이지만 법령이 허용하는 예외적인 경우라는 등의 특별한 사정이 있다
+  (2025다220178 s25). -/
+  vacatedExcused : Prop := False
 
 /-! ## 날짜 -/
 
@@ -383,12 +393,18 @@ def lawAt (w : World) (d : Date) : Option Law :=
     | none => none
   else some .pub2021
 
-/-- 근거에서 정해지는 법. -/
+/-- 근거에서 정해지는 법.
+* `.dated`: 2005년 법의 기준은 분양전환 시기가 도래한 날이다([법리 law_by_due_date] 2007다61496).
+* `.planFiled`: 계획서를 냈으면 2008년 법 제21조를 적용하지 않고 종전 법을 적용한다(법률 제8966호 부칙 제3조 본문). 시행 뒤 6개월 안에
+  취소했으면 그렇지 않다(같은 조 단서). 그때의 법은 날짜로 정하므로(`.dated`로 적는다) 여기서는 말하지 않는다.
+* `.pending2021`: 분양전환이 완료되지 않은 주택에는 2021년 개정규정을 적용한다(법률 제17734호 부칙 제6조 제1항, 제8조).
+* `.saleDated`: 공공주택사업자가 아닌 자의 공공건설임대주택에는 종전 법을 적용한다(법률 제13499호 부칙 제6조 제2항). 공공주택사업자인지는
+  국토교통부장관의 지정으로 본다([법리 operator_designated] 2024다214396, 공공주택 특별법 제4조 제1항). -/
 def basisLaw (w : World) : Option Law :=
   match w.basis with
   | some (.cited L) => some L
   | some (.dated d) => lawAt w d
-  | some .planFiled => some .act2005
+  | some .planFiled => if w.planWithdrawn = some true then none else some .act2005
   | some .pending2021 => some .pub2021
   -- 분양전환이 아닌 매각은 민간임대주택에 관한 특별법(법률 제13499호) 부칙 제6조가 정한 대로다. 2021. 3. 23. 뒤는 확인하지 않아 말하지 않는다.
   | some (.saleDated d) => if d < 20210323 then lawAt w d else none
@@ -403,44 +419,54 @@ theorem governs_unique (w : World) {L M : Law} (h : Governs w L) (k : Governs w 
 
 /-! ## 임차권 양도: 옛 임대주택법 제19조(2008. 6. 22. 전 제13조)·시행령 제18조, 공공주택 특별법 제49조의4·시행령 제48조 -/
 
-/-- 임차권 양도가 허용된다: 법령이 정한 사유, 임대사업자의 동의, 양수인이 무주택 세대구성원.
-[법리] 무주택인지는 양도 당시 세대원 전원을 두고 등기부로 본다. 등기가 원인무효이거나 다른 특별한 사정이 있는 경우는 예외다
-(2020다266535). 이 술어는 예외를 따로 갖지 않고 `assigneeOwned`를 적는 기준에 맡긴다. -/
-def AssignmentOk (w : World) : Prop :=
-  w.assignCauseMet ∧ w.assignConsent = some true ∧ w.assigneeOwned = some false
+/-- 양수인이 등기부에 따라 주택 소유자로 다루어진다.
+[법리 owner_by_registry] 주택을 소유했는지는 등기가 원인무효이거나 다른 특별한 사정이 없는 한 등기부의 기재로 본다(93다58271, 2020다266535). -/
+def RegisteredOwner (w : World) : Prop := w.assigneeRegistered = some true ∧ ¬ w.registryUnsound
 
-/-- [법리] 양도 규정은 강행법규여서 요건을 갖추지 못한 양수인은 임대사업자가 동의했거나 실제로 거주했어도
+/-- 임차권 양도가 허용되고 효력이 있다: 법령이 정한 사유, 임대사업자의 동의, 양수인이 무주택 세대구성원(옛 제19조 단서, 시행령 제18조 제1항).
+[법리 assign_mandatory] 이 규정은 강행법규여서 양수인의 세대원이 양도 당시 주택을 소유했으면 양도는 효력이 없다(2020다266535, 2023다264530).
+소유는 법원이 바로 인정했거나(`assigneeOwned`) 등기부로 정해진다(`RegisteredOwner`). -/
+def AssignmentOk (w : World) : Prop :=
+  w.assignCauseMet ∧ w.assignConsent = some true ∧ w.assigneeOwned = some false ∧ ¬ RegisteredOwner w
+
+/-- [법리 bad_assign_no_priority] 양도 규정은 강행법규여서 요건을 갖추지 못한 양수인은 임대사업자가 동의했거나 실제로 거주했어도
 우선 분양전환 자격을 얻지 못한다(2020다266535). 양수인이 아니면 이 관문은 문제 되지 않는다. -/
 def TenancyOk (w : World) : Prop := w.route = some .assigned → AssignmentOk w
 
 /-! ## 우선 분양전환 자격 -/
 
-/-- [법리] "무주택자"는 세대원 전원이 주택을 소유하지 않은 것이다(2014다75462). 입주부터 분양전환까지 그랬다. -/
+/-- [법리 owner_household] "무주택자"는 세대원 전원이 주택을 소유하지 않은 것이다(2014다75462). 입주부터 분양전환까지 그랬다
+(옛 제21조 제1항 제1호 "입주일 이후부터 분양전환 당시까지").
+[법리 vacated_from_contract] 명도세대 임차인은 임대차계약을 체결한 날부터 그래야 한다. 다만 법령이 허용하는 예외적인 경우라는 등의
+특별한 사정이 있으면 계약 당시의 소유가 흠이 되지 않는다(2025다220178 s24·s25). -/
 def HomelessThroughout (w : World) : Prop :=
-  w.ownedAtStart = some false ∧ w.ownedBetween = some false ∧ w.ownedAtConv = some false
+  (w.ownedAtStart = some false ∨ (w.route = some .vacated ∧ w.vacatedExcused)) ∧
+  w.ownedBetween = some false ∧ w.ownedAtConv = some false
 
-/-- 1994년 법은 "무주택세대주"를 요구한다. [법리] 선착순 입주자도 같다(2007다61496). 그 뒤의 법에는 세대주 요건이 없다. -/
+/-- 1994년 법은 "무주택세대주"를 요구한다. [법리 first_come_householder] 선착순 입주자도 같다(2007다61496). 그 뒤의 법에는 세대주 요건이 없다. -/
 def HouseholderReq (w : World) (L : Law) : Prop := L = .act1994 → w.householder = some true
 
-/-- 제1호: 입주일(양도일) 이후부터 분양전환 당시까지 거주한 무주택자인 임차인. 적법한 양수인(제3호)도 같은 꼴이다. -/
+/-- 옛 제21조 제1항 제1호: 입주일(양도일) 이후부터 분양전환 당시까지 거주한 무주택자인 임차인. 적법한 양수인(제3호)도 같은 꼴이다. -/
 def Continuous (w : World) : Prop := w.resided = some true ∧ HomelessThroughout w
 
-/-- 제2호: 입주한 뒤 상속·판결·혼인으로 다른 주택을 소유하게 됐으나 분양전환 전에 처분해 무주택자가 됐고 계속 거주한 임차인. -/
+/-- 옛 제21조 제1항 제2호: 입주한 뒤 상속·판결·혼인으로 다른 주택을 소유하게 됐으나 분양전환 전에 처분해 무주택자가 됐고 계속 거주한 임차인.
+[법리 residence_from_entry] 거주는 입주일부터 계속한 것이어야 한다(2017다250127). -/
 def Disposed (w : World) : Prop :=
   w.resided = some true ∧ w.ownedAtStart = some false ∧ w.ownedAtConv = some false ∧
   (w.acquiredBy = some .inheritance ∨ w.acquiredBy = some .judgment ∨ w.acquiredBy = some .marriage)
 
 /-- 분양전환 시점에 입주 시 자격요건 가운데 주택소유기준을 충족한다(2021. 3. 23. 뒤의 라목).
-[법리] 그 기준은 입주할 당시 모집공고나 임대차계약이 우선 분양전환 자격으로 정한 기준이다(2023다300146). -/
+[법리 entry_standard] 그 기준은 입주할 당시 모집공고나 임대차계약이 우선 분양전환 자격으로 정한 기준이다(2023다300146). -/
 def EntryStandardMet (w : World) : Prop :=
   (w.entryStandard = some .tenantOnly ∧ w.tenantOwnsAtConv = some false) ∨
   (w.entryStandard = some .household ∧ w.ownedAtConv = some false) ∨ w.entryStandardOther
 
-/-- 제4호: 선착순의 방법으로 입주자로 선정된 임차인.
+/-- 옛 제21조 제1항 제4호: 선착순의 방법으로 입주자로 선정된 임차인.
 * 2008. 6. 22. 전: 분양전환(매각) 당시 무주택. 거주는 조문에 적혀 있지 않다.
 * 2008. 6. 22.부터: 분양전환 당시까지 거주하고 분양전환 당시 무주택.
 * 2021. 3. 23.부터: 계속 거주하고 분양전환 시점에 입주 시 자격요건 가운데 주택소유기준을 충족.
-[법리] 부적격 당첨이 취소된 주택에 새로 선정된 사람은 선착순 입주자가 아니다(2021다271909). -/
+[법리 residence_from_entry] 2008. 6. 22.부터의 문언은 "분양전환 당시까지 거주한"뿐이다. 이를 입주일부터 계속 거주한 것으로 읽는 것은 2017다250127의 해석이다.
+[법리 first_come_scope] 부적격 당첨이 취소된 주택에 새로 선정된 사람은 선착순 입주자가 아니다(2021다271909). -/
 def FirstComeOk (w : World) (L : Law) : Prop :=
   w.route = some .firstCome ∧
   match L with
@@ -521,7 +547,7 @@ def NoticeOk (w : World) (L : Law) (n : Date) : Prop :=
   | _ => False
 
 /-- 임차인이 기간 안에 응하지 않아 우선 분양전환권이 소멸했다(옛 임대주택법 제21조 제7항, 공공주택 특별법 제50조의3).
-[법리] 기간은 승인일 이후로서 임차인이 적법하게 안내·통보받은 날부터 센다(2014다4880, 2016다252560).
+[법리 lapse_from_notice] 기간은 승인일 이후로서 임차인이 적법하게 안내·통보받은 날부터 센다(2014다4880, 2016다252560).
 2021. 3. 23. 전에 이미 승인을 받은 주택은 부칙 제6조 제2항에 따라 승인일부터 세는데 그 경우는 옮기지 않았다.
 2008. 6. 22. 전 법의 규정은 확인하지 못해 이 술어가 말하지 않는다. -/
 def Lapsed (w : World) : Prop :=
@@ -534,9 +560,9 @@ def Lapsed (w : World) : Prop :=
 def SoldBeforePenalty (w : World) : Prop :=
   (∃ s, w.saleDate = some s ∧ s < 20021226) ∨ ∃ t, w.titleDate = some t ∧ t < 20021226
 
-/-- [법리] 우선 분양전환권이 있는 임차인이 있는데도 제3자에게 분양전환한 계약은 무효다(2016다252560, 옛 임대주택법 제21조).
+/-- [법리 breach_void] 우선 분양전환권이 있는 임차인이 있는데도 제3자에게 분양전환한 계약은 무효다(2016다252560, 옛 임대주택법 제21조).
 다른 임대사업자에게 판 것은 분양전환이 아니어서 여기에 들지 않는다(2017다48218).
-1994년 법에서는 형사처벌 규정이 신설되기 전이면 그 사정만으로 무효가 되지 않는다(97다3606. 2016다252560은 그 판결을 형사처벌 규정이
+[법리 breach_valid_1994] 1994년 법에서는 형사처벌 규정이 신설되기 전이면 그 사정만으로 무효가 되지 않는다(97다3606. 2016다252560은 그 판결을 형사처벌 규정이
 신설되기 전의 사안에 관한 것으로 좁혔다). 1994년 법의 그 뒤 매각(시기를 모르는 매각 포함)과 2005년 법, 공공주택 특별법에서의 효력은
 판례를 확인하지 못해 `breachVoidOther`에 맡긴다. -/
 def BreachVoid (w : World) : Prop :=
@@ -544,7 +570,7 @@ def BreachVoid (w : World) : Prop :=
   (Governs w .act2008 ∨
     (((Governs w .act1994 ∧ ¬ SoldBeforePenalty w) ∨ Governs w .act2005 ∨ Governs w .pub2015 ∨ Governs w .pub2021) ∧ w.breachVoidOther))
 
-/-- 임차인의 매도청구권(옛 임대주택법 제21조 제8항): 임차인이 승인을 받은 뒤 임대사업자가 정한 기간 이상 응하지 않았다. -/
+/-- 임차인의 매도청구권(옛 임대주택법 제21조 제8항): 임차인이 제5항에 따라 직접 신청해 승인을 받은 뒤 임대사업자가 정한 기간 이상 응하지 않았다. -/
 def SellClaim (w : World) : Prop :=
   (Governs w .act2008 ∨ (Governs w .pub2021 ∧ w.publicOperator = some false ∧ w.unseenSellClaim2021)) ∧
   Eligible w ∧ w.approvalByTenant = some true ∧ w.landlordDeclined = some true
@@ -556,7 +582,7 @@ def PriceRuleInForce (w : World) : Prop :=
   (∃ L, Governs w L ∧ L ≠ .act1994) ∨ ∃ d, w.convDoneDate = some d ∧ 19990128 ≤ d
 
 /-- 가격 산정기준이 매매계약을 규율한다: 전용면적 85제곱미터 이하 공공건설임대주택을 우선 분양전환받는 임차인에게 판다.
-[법리] 우선 분양전환권이 없는 매수인은 이 기준을 들어 초과분을 돌려받지 못한다(2010다92919, 2017다221150). -/
+[법리 price_priority_only] 우선 분양전환권이 없는 매수인은 이 기준을 들어 초과분을 돌려받지 못한다(2010다92919, 2017다221150). -/
 def CapApplies (w : World) : Prop :=
   w.publicBuilt = some true ∧ w.over85 = some false ∧ w.priorityBuyer = some true ∧ PriceRuleInForce w
 
@@ -592,7 +618,9 @@ def Over (w : World) (p : Won) : Prop :=
 /-- 계약 가격이 산정기준에 따른 금액을 초과한다. -/
 def Exceeds (w : World) : Prop := (∃ p, w.contractPrice = some p ∧ Over w p) ∨ w.exceedsJudged
 
-/-- [법리] 산정기준은 강행법규여서 초과한 범위에서 분양계약이 무효다(2009다97079). 초과분은 부당이득이다.
+/-- [법리 price_mandatory] 산정기준은 강행법규여서 초과한 범위에서 분양계약이 무효다(2009다97079). 초과분은 부당이득이다.
+[법리 price_after_approval] 민간 임대사업자가 분양전환승인을 거쳐 승인된 가격으로 계약했어도 같다(2018다261773, 2017다211481). 그래서 승인은
+이 술어의 요건도 예외도 아니다.
 제3자 매각 가격은 그 규정이 강행규정이어야 한다(`thirdPriceMandatory`). -/
 def ExcessVoid (w : World) : Prop :=
   (CapApplies w ∧ Exceeds w) ∨
@@ -608,17 +636,17 @@ def CostOk (w : World) : Prop :=
 `CapApplies`가 따로 정한다. 별표 원문은 자료에 없어 판결이 옮겨 적은 문장으로 확인했다. -/
 
 /-- 그 법에 조성한 택지의 공급가격 기준이 있다: 택지개발촉진법 제18조와 그 위임을 받은 택지개발업무처리지침(2009다97079 s38).
-구 임시조치법(2013다202601, 2014다225793)과 구 주택건설촉진법(2013다211193 s17뿐이고 옛 법은 보지 못했다)에는 없다. -/
+구 임시조치법(2013다202601, 2014다225793)에는 없다. [법리 housing_act_no_price] 구 주택건설촉진법에도 없다(2013다211193 s17뿐이고 옛 법은 보지 못했다). -/
 def LandAct.HasSupplyPrice : LandAct → Prop
   | .landPromotion => True
   | .housingConstruction | .slumImprovement => False
 
 /-- 별표의 택지비가 `c`다.
-* 공공택지를 샀으면 "공급가격", 곧 기준에 어긋나지 않는 범위에서 실제로 공급받은 가격이다([법리] 2010다55309, 2015다210811).
-  선납해서 할인받았으면 할인금을 뺀 실제 납부 대금이다([법리] 2017다211481, 2016다26198).
-* [법리] 택지개발촉진법에 따라 스스로 개발했으면 조성원가를 지침의 비율로 할인한 택지공급가격이다(2009다97079 전원합의체, 2014다17206,
+* 공공택지를 샀으면 "공급가격", 곧 기준에 어긋나지 않는 범위에서 실제로 공급받은 가격이다([법리 land_actual_price] 2010다55309, 2015다210811).
+  선납해서 할인받았으면 할인금을 뺀 실제 납부 대금이다([법리 land_prepay_discount] 2017다211481, 2016다26198).
+* [법리 land_self_discount] 택지개발촉진법에 따라 스스로 개발했으면 조성원가를 지침의 비율로 할인한 택지공급가격이다(2009다97079 전원합의체, 2014다17206,
   2017다241635).
-* [법리] 스스로 조성했는데 근거 법에 공급가격 기준이 없으면 실제로 든 조성원가다(2013다202601, 2013다211193, 2014다225793).
+* [법리 land_self_no_price] 스스로 조성했는데 근거 법에 공급가격 기준이 없으면 실제로 든 조성원가다(2013다202601, 2013다211193, 2014다225793).
 공공건설임대주택만 본다. -/
 def LandCostIs (w : World) (c : LandCost) : Prop :=
   w.publicBuilt = some true ∧
@@ -627,22 +655,23 @@ def LandCostIs (w : World) (c : LandCost) : Prop :=
      ((a.HasSupplyPrice ∧ c = .discountedSupply) ∨ (¬ a.HasSupplyPrice ∧ c = .actualDevCost)))
 
 /-- 할인율을 최초 주택건설사업계획승인 무렵에 시행되던 지침에서 찾는다.
-[법리] 택지개발촉진법에 따라 스스로 개발한 택지는 최초 주택건설사업계획승인 무렵에 공급이 있었다고 본다. 나중에 임대주택으로 사업계획
+[법리 land_rate_first_approval] 택지개발촉진법에 따라 스스로 개발한 택지는 최초 주택건설사업계획승인 무렵에 공급이 있었다고 본다. 나중에 임대주택으로 사업계획
 변경승인을 받았어도 같다(2012다109521, 2014다17206, 2014다207764, 2017다241635). -/
 def RateAtFirstApproval (w : World) : Prop :=
   w.publicBuilt = some true ∧ w.land = some (.selfDeveloped .landPromotion)
 
 /-- 추정 조성원가로 택지비를 셈했다는 것, 곧 나중에 확정된 조성원가와 차이가 난다는 것**만으로는** 기준에 어긋나지 않는다.
-* 산 택지: 조성사업이 끝나기 전의 공급은 금지되지 않고 그때는 추산한 조성원가에 의할 수밖에 없다([법리] 2006다23886, 2010다55309, 2014다17206).
-* 택지개발촉진법에 따라 스스로 개발한 택지: 최초 입주자모집 때 공고한 주택가격의 추정 조성원가면 된다([법리] 2014다17206, 2017다241635).
-추정 과정이 공급가격 기준을 어겼다는 등 다른 사정이 있으면 따로 어긋날 수 있다. 할인율을 바로 적용했는지도 말하지 않는다. -/
+* 산 택지: 조성사업이 끝나기 전의 공급은 금지되지 않고 그때는 추산한 조성원가에 의할 수밖에 없다([법리 estimate_supplied] 2006다23886, 2010다55309, 2014다17206).
+* 택지개발촉진법에 따라 스스로 개발한 택지: 최초 입주자모집 때 공고한 주택가격의 추정 조성원가면 된다([법리 estimate_self] 2014다17206, 2017다241635).
+  다만 2014다207764(2016. 12. 1.)는 같은 유형에서 공고한 추정 택지비가 아니라 실제 조성원가를 기준으로 한 원심을 수긍했다.
+추정 과정이 공급가격 기준을 어겼다는 등 특별한 사정이 있으면 따로 어긋날 수 있다. 할인율을 바로 적용했는지도 말하지 않는다. -/
 def EstimateHarmless (w : World) : Prop :=
   w.publicBuilt = some true ∧ w.estimateUsed = some true ∧
   ((w.land = some .supplied ∧ w.pricedBeforeDone = some true) ∨
    (w.land = some (.selfDeveloped .landPromotion) ∧ w.estimateAnnounced = some true))
 
 /-- 산 공공택지의 택지비에 더할 수 있는 돈이다(별표 1 제2호 라목 2)의 다)): 선납한 대금의 기간이자, 필요적 경비.
-[법리] 택지대금을 나누어 내면서 택지공급자에게 준 약정이자는 "택지와 관련된 비용"이 아니다(2010다55309 s34). 그 밖에 택지와 관련된 것임을
+[법리 installment_interest] 택지대금을 나누어 내면서 택지공급자에게 준 약정이자는 "택지와 관련된 비용"이 아니다(2010다55309 s34). 그 밖에 택지와 관련된 것임을
 증명할 수 있는 비용은 옮기지 않았다(`LandItem`에 없다). -/
 def LandAddable (w : World) : Prop :=
   w.land = some .supplied ∧
@@ -652,8 +681,9 @@ def LandAddable (w : World) : Prop :=
   | some .installmentInterest | none => False
 
 /-- 그 종류의 비용이 실제 건축비에 든다.
-[법리] 실제 건축비는 임대주택을 건축하려고 투입한 직접·간접의 비용 전부다(2014다227980, 2014다17206). 자기자본비용은 실제로 투입한 비용이 아니다
-(2014다227980, 2014다17206, 2014다234285). 정상이윤도 아니다(2014다17206 s36). -/
+[법리 cost_all_outlay] 실제 건축비는 임대주택을 건축하려고 투입한 직접·간접의 비용 전부다(2014다227980, 2014다17206).
+[법리 cost_no_own_capital] 자기자본비용은 실제로 투입한 비용이 아니다(2014다227980, 2014다17206, 2014다234285).
+[법리 cost_no_profit] 정상이윤도 아니다(2014다17206 s36, 2014다227980). -/
 def CostItem.Counted : CostItem → Prop
   | .indirect => True
   | .ownCapital | .normalProfit => False
@@ -665,7 +695,8 @@ def CostItemsIn (w : World) : Prop := w.costItems ≠ [] ∧ ∀ i ∈ w.costIte
 def CostItemsOut (w : World) : Prop := w.costItems ≠ [] ∧ ∀ i ∈ w.costItems, ¬ i.Counted
 
 /-- 상한가격을 셈한 바탕이 별표 1 제2호 다목에 맞는다.
-[법리] 산정가격의 "분양전환 당시의 건축비"는 분양전환 당시의 표준건축비다(2013다203901, 2013다203468, 2015다51425). 빼는 감가상각비는 최초
+[법리 cap_standard_cost] 산정가격의 "분양전환 당시의 건축비"는 분양전환 당시의 표준건축비다(2013다203901, 2013다203468, 2015다51425).
+[법리 cap_depreciation] 빼는 감가상각비는 최초
 입주자모집공고 당시의 주택가격을 바탕으로 셈한다(2013다212233, 2016다26198). -/
 def CapBasisOk (w : World) : Prop :=
   w.capBuild = some .standardAtConversion ∧ w.capDepBase = some .priceAtRecruit
@@ -676,24 +707,25 @@ def capArea1500 (g b : Nat) : Nat :=
   1500 * g + (if 15 * b ≤ g then 1500 * b else 100 * g + 80 * (15 * b - g))
 
 /-- 표준건축비 상한을 셈한 면적이 기준과 같다.
-[법리] 고시의 1제곱미터당 상한가격은 지하층 면적을 뺀 면적에 적용하고 거기에 지하층 가산을 더한다(2013다211193 s28). -/
+[법리 cap_area] 고시의 1제곱미터당 상한가격은 지하층 면적을 뺀 면적에 적용하고 거기에 지하층 가산을 더한다(2013다211193 s28). -/
 def CapAreaOk (w : World) : Prop :=
   ∃ g b u, w.groundArea = some g ∧ w.basementArea = some b ∧ w.capAreaUsed = some u ∧ 1500 * u = capArea1500 g b
 
-/-- [법리] 이의가 받아들여져 재평가를 했으면 특별한 사정이 없는 한 재평가 금액이 감정평가금액이다(2017다211481 s78). -/
+/-- [법리 reappraisal_first] 이의가 받아들여져 재평가를 했으면 특별한 사정이 없는 한 재평가 금액이 감정평가금액이다(2017다211481 s78). -/
 def UseReappraisal (w : World) : Prop := w.reappraised = some true ∧ ¬ w.reappraisalUnfit
 
 /-- 공공주택 특별법 제50조의3 제3항·시행령 제56조 제1항~제6항의 감정평가 절차(시장 등의 감정평가법인 선정, 이의신청과 재평가)가 적용된다.
 2021. 3. 23. 전의 판만 본다. 시행령 제56조 제7항은 85제곱미터를 초과하는 주택을 산정기준에서 뺀다.
-[법리] 그 주택에는 위 절차도 적용되지 않는다(2024다230251 s28). -/
+[법리 large_no_appraisal] 그 주택에는 위 절차도 적용되지 않는다(2024다230251 s28). -/
 def AppraisalProcedure (w : World) : Prop :=
   Governs w .pub2015 ∧ w.publicBuilt = some true ∧ w.over85 = some false
 
 /-! ## 승인·공급 절차와 약정 (2027-01에 더함) -/
 
 /-- 승인에서 심사하는 사정이다.
-[법리] 옛 제21조의 분양전환승인은 분양전환 요건(임대의무기간 경과나 부도 등)을 갖췄는지와 신청서의 분양전환가격이 법령대로 산정됐는지를
-심사하는 처분이다. 우선권 있는 임차인이 있는지, 임차인이 포기했는지는 심사하지 않는다(2012두20304, 2015두48129, 2025두31007). -/
+[법리 approval_scope] 옛 제21조의 분양전환승인은 분양전환 요건(임대의무기간 경과나 부도 등)을 갖췄는지와 신청서의 분양전환가격이 법령대로
+산정됐는지를 심사하는 처분이다. 우선권 있는 임차인이 있는지, 임차인이 포기했는지는 심사하지 않는다(2012두20304, 2015두48129, 2025두31007).
+[법리 approval_no_agreement] 임차인대표회의·임차인과의 협의나 합의는 승인 신청의 요건이 아니다(2012두20304 s32·s33뿐). -/
 def Objection.Reviewed : Objection → Prop
   | .conversionRequirement | .priceComputation => True
   | .tenantNotEligible | .noTenantAgreement => False
@@ -703,7 +735,7 @@ def Objection.Reviewed : Objection → Prop
 def ObjectionRelevant (w : World) : Prop := ∃ o, w.objection = some o ∧ o.Reviewed
 
 /-- 그 사정으로 우선 분양전환권을 잃었다.
-[법리] 임차인은 승인 뒤 정해진 기간까지 응할지 고를 수 있고 승인 신청 전에 미리 포기할 수 없다. 분양포기 명부에 들고 일반 공급 세대로 분류돼
+[법리 no_advance_waiver] 임차인은 승인 뒤 정해진 기간까지 응할지 고를 수 있고 승인 신청 전에 미리 포기할 수 없다. 분양포기 명부에 들고 일반 공급 세대로 분류돼
 승인이 났어도 옛 제21조 제7항에 따라 소멸하기 전까지는 권리를 가진다(2012두20304 s16·s17). -/
 def LostBy (w : World) : Prop :=
   match w.lossGround with
@@ -711,21 +743,22 @@ def LostBy (w : World) : Prop :=
   | some .listedAsWaived | none => False
 
 /-- 임대사업을 하려고 임대주택을 산 사람이 소유권을 얻지 못했다.
-[법리] 임대사업자 사이의 매매에서 매수인은 등기를 마쳤어도 그 주택에 관하여 임대사업자 등록을 하지 않았으면 소유권을 얻지 못하고, 등록하면
-그때 얻는다. 임대의무기간 중의 매매(2017다48218 s35·s36, 2024다214396)와 그 기간이 지난 공공건설임대주택의 매매(2017다48218 s48·s49뿐)가
-그렇다. 기간이 지난 민간건설·매입임대주택은 상대방의 자격 없이 팔 수 있어(2017다48218 s43·s44) 여기에 들지 않는다.
+[법리 operator_registration] 임대사업자 사이의 매매에서 매수인은 등기를 마쳤어도 그 주택에 관하여 임대사업자 등록을 하지 않았으면 소유권을
+얻지 못하고, 등록하면 그때 얻는다. 임대의무기간 중의 매매(2017다48218 s35·s36, 2024다214396)가 그렇다.
+[법리 operator_registration_after_duty] 그 기간이 지난 공공건설임대주택의 매매도 그렇다(2017다48218 s48·s49뿐). 기간이 지난 민간건설·매입임대주택은 상대방의 자격 없이 팔 수 있어(2017다48218 s43·s44) 여기에 들지 않는다.
 원문을 확인한 2008년 법에만 쓴다. -/
 def OperatorBuyerNoTitle (w : World) : Prop :=
   Governs w .act2008 ∧ (WithinDuty w ∨ w.publicBuilt = some true) ∧ w.boughtToRent = some true ∧ w.buyerRegistered = some false
 
 /-- 구 주택공급규칙 제10조 제6항의 "선착순의 방법"으로 공급했다: 공개모집과 순위 절차로 입주자를 모집하고도 남은 세대를 자격을 가리지 않고
-공급했다([법리] 2014다75462, 2020다239823, 2023다33). 남은 세대를 공급할 때 다시 공개모집을 하는 것은 요건이 아니다. 반대로 처음의
+공급했다([법리 first_come_procedure] 2014다75462, 2020다239823, 2023다33). [법리 no_second_call] 남은 세대를 공급할 때 다시 공개모집을 하는 것은
+요건이 아니다(2010다92919 s47). 반대로 처음의
 공개모집을 건너뛰면 신청할 사람이 없을 것이 분명했어도 여기에 들지 않는다(2020다239823). -/
 def FirstComeMethod (w : World) : Prop :=
   w.openRecruit = some true ∧ w.leftoverUnit = some true ∧ w.openToAll = some true
 
 /-- 조문과 다르게 정한 우선 분양전환 자격은 효력이 없고, 임대사업자가 조문의 요건을 내세우는 것은 신의칙에 반하지 않는다.
-[법리] 2020다265129, 2020다265143. 두 판결이 다룬 2008년 법에만 쓴다(2021. 3. 23. 뒤의 라목은 모집공고·임대차계약이 정한 기준을 끌어온다). -/
+[법리 agreement_ineffective] 2020다265129, 2020다265143. 두 판결이 다룬 2008년 법에만 쓴다(2021. 3. 23. 뒤의 라목은 모집공고·임대차계약이 정한 기준을 끌어온다). -/
 def AgreementYields (w : World) : Prop :=
   Governs w .act2008 ∧ w.agreedStandard = some true ∧ w.invokesStatute = some true
 
@@ -740,11 +773,14 @@ theorem not_track_of_owned (w : World) {L : Law} (hg : Governs w L) (hL : L ≠ 
   · cases governs_unique w hM hg
     cases L <;> simp_all [FirstComeOk]
 
-/-- 입주 당시 주택을 소유했고 선착순 입주자가 아니면 나중에 처분했어도 자격이 없다(2021다271909, 2025다220178). -/
+/-- 입주 당시 주택을 소유했고 선착순 입주자가 아니면 나중에 처분했어도 자격이 없다(2021다271909, 2025다220178).
+명도세대이면 특별한 사정이 없어야 한다. -/
 theorem not_track_of_startOwned (w : World) {r : Route} (hr : w.route = some r) (hn : r ≠ .firstCome)
-    (h : w.ownedAtStart = some true) : ¬ HomelessTrack w := by
+    (hv : r = .vacated → ¬ w.vacatedExcused) (h : w.ownedAtStart = some true) : ¬ HomelessTrack w := by
   rintro ⟨M, -, -, -, hc | hd | hf⟩
-  · have := hc.2.1; simp [h] at this
+  · rcases hc.2.1 with k | ⟨k, e⟩
+    · simp [h] at k
+    · rw [hr] at k; exact hv (Option.some.inj k) e
   · have := hd.2.1; simp [h] at this
   · have := hf.1; simp_all
 
@@ -752,10 +788,33 @@ theorem not_track_of_startOwned (w : World) {r : Route} (hr : w.route = some r) 
 theorem not_track_of_badAssign (w : World) (hr : w.route = some .assigned) (h : w.assigneeOwned = some true) :
     ¬ HomelessTrack w := by
   rintro ⟨M, -, ht, -⟩
-  have := (ht hr).2.2; simp [h] at this
+  have := (ht hr).2.2.1; simp [h] at this
 
 theorem not_assignment_of_owned (w : World) (h : w.assigneeOwned = some true) : ¬ AssignmentOk w := by
-  rintro ⟨-, -, k⟩; simp [h] at k
+  rintro ⟨-, -, k, -⟩; simp [h] at k
+
+/-- 등기부에 주택 소유자로 적힌 양수인에 대한 양도는 특별한 사정이 없으면 효력이 없다(2020다266535). -/
+theorem not_assignment_of_registered (w : World) (h : w.assigneeRegistered = some true) (hu : ¬ w.registryUnsound) :
+    ¬ AssignmentOk w := fun k => k.2.2.2 ⟨h, hu⟩
+
+/-- 양도가 효력이 없으면 2008년 법에서는 부도 등의 경로를 포함해 어느 경로로도 우선 분양전환 대상자가 아니다(2020다266535 s22). -/
+theorem not_eligible_of_badAssign (w : World) (hg : Governs w .act2008) (hr : w.route = some .assigned)
+    (h : ¬ AssignmentOk w) : ¬ Eligible w := by
+  rintro ⟨-, hd | ⟨-, ⟨M, -, ht, -⟩ | ho⟩⟩
+  · exact h (hd.2.2.2.1 hr)
+  · exact h (ht hr)
+  · rcases ho with ⟨-, ht, -⟩ | ⟨-, ht, -⟩ | ⟨k | k, -⟩
+    · exact h (ht hr)
+    · exact h (ht hr)
+    all_goals exact absurd (governs_unique w hg k) (by decide)
+
+/-- 2008년 법에서 국가기관이나 법인이 아닌 임차인에게는 옛 제21조 제1항 제5호의 경로가 없다. -/
+theorem not_other_of_person (w : World) (hg : Governs w .act2008) (h : w.entityTenant = some false) : ¬ OtherTrack w := by
+  rintro (⟨k | k, -⟩ | ⟨-, -, k⟩ | ⟨k | k, -⟩)
+  · exact absurd (governs_unique w hg k) (by decide)
+  · exact absurd (governs_unique w hg k) (by decide)
+  · simp [h] at k
+  all_goals exact absurd (governs_unique w hg k) (by decide)
 
 /-- 승인일부터 6개월이 되기 전에 제3자에게 팔았으면 우선 분양전환권은 소멸하지 않았다(2016다252560). -/
 theorem not_lapsed_of_early (w : World) {a s : Date} (hg : Governs w .act2008) (ha : w.approvalDate = some a)
@@ -863,12 +922,14 @@ example : lawAt World.base 20151228 = some .act2008 ∧ lawAt World.base 2015122
 example : lawAt { World.base with publicOperator := some false } 20210322 = some .act2008 ∧
     lawAt { World.base with publicOperator := some true } 20210322 = some .pub2015 ∧
     lawAt { World.base with publicOperator := some false } 20210323 = some .pub2021 := by decide
-/-- 부칙 제3조 단서: 2006년에 낸 계획서를 2008. 9.에 취소하고 2009. 3. 1. 분양전환한 임대사업자에게는 새 법이 적용된다. 예전 설명대로
-"시행 당시 계획서를 냈다"는 것만으로 `.planFiled`를 적으면 2005년 법이 됐다(반례). 취소하지 않은 계획서는 2005년 법이다. -/
+/-- 부칙 제3조 단서: 2006년에 낸 계획서를 2008. 9.에 취소하고 2009. 3. 1. 분양전환한 임대사업자에게는 새 법이 적용된다(날짜로 적는다).
+냈다는 것만 적고 취소를 적으면 2005년 법이 서지 않는다. 취소하지 않은 계획서는 2005년 법이다. -/
 example : Governs { World.base with basis := some (.dated 20090301) } .act2008 ∧
     ¬ Governs { World.base with basis := some (.dated 20090301) } .act2005 := by
   simp [Governs, basisLaw, lawAt]
-example : Governs { World.base with basis := some .planFiled } .act2005 := rfl
+example : Governs { World.base with basis := some .planFiled } .act2005 := by simp [Governs, basisLaw, World.base]
+example : ¬ Governs { World.base with basis := some .planFiled, planWithdrawn := some true } .act2005 := by
+  simp [Governs, basisLaw]
 /-- 달 계산: 연말을 넘는 경우와 6개월의 말일. -/
 example : addMonths 20111202 6 = 20120602 ∧ addMonths 20110831 6 = 20120231 ∧ addMonths 20111231 12 = 20121231 := by
   decide
@@ -901,12 +962,27 @@ example : ¬ Eligible (defaultTenant false) := by
 example : Eligible (defaultTenant true) :=
   ⟨rfl, Or.inl ⟨rfl, rfl, by simp [defaultTenant], by simp [TenancyOk, defaultTenant], Or.inl rfl⟩⟩
 
-/-- 등기부에는 양수인이 주택을 소유한 것으로 적혀 있으나 그 등기가 원인무효인 경우: 소유로 적지 않으므로(`some false`) 양도가 허용될 수
-있다. 예전 필드 설명("등기부 기준")대로 `some true`로 적으면 아래 두 번째 결론이 섰다(반례). -/
-def voidRegistry (owned : Bool) : World :=
-  { World.base with route := some .assigned, assignCauseMet := True, assignConsent := some true, assigneeOwned := some owned }
-example : AssignmentOk (voidRegistry false) := ⟨trivial, rfl, rfl⟩
-example : ¬ AssignmentOk (voidRegistry true) := not_assignment_of_owned _ rfl
+/-- 등기부에는 양수인이 주택을 소유한 것으로 적혀 있는 경우: 그 등기가 원인무효이면(`registryUnsound`) 양도가 허용될 수 있고,
+그런 사정이 없으면 허용되지 않는다. -/
+def voidRegistry (unsound : Prop) : World :=
+  { World.base with
+    route := some .assigned, assignCauseMet := True, assignConsent := some true, assigneeOwned := some false,
+    assigneeRegistered := some true, registryUnsound := unsound }
+example : AssignmentOk (voidRegistry True) := ⟨trivial, rfl, rfl, fun h => h.2 trivial⟩
+example : ¬ AssignmentOk (voidRegistry False) := not_assignment_of_registered _ rfl id
+
+/-- 계약 당시 주택을 소유한 명도세대 임차인: 예외 사정이 있으면 자격이 있을 수 있고 없으면 자격이 없다. 그 예외는 모집공고로 선정된
+임차인에게는 미치지 않는다. -/
+def vacatedOwner (r : Route) (excused : Prop) : World :=
+  { World.base with
+    basis := some (.cited .act2008), route := some r, resided := some true, ownedAtStart := some true,
+    ownedBetween := some false, ownedAtConv := some false, vacatedExcused := excused }
+example : HomelessTrack (vacatedOwner .vacated True) :=
+  ⟨.act2008, rfl, by simp [TenancyOk, vacatedOwner], by simp [HouseholderReq], Or.inl ⟨rfl, Or.inr ⟨rfl, trivial⟩, rfl, rfl⟩⟩
+example : ¬ HomelessTrack (vacatedOwner .vacated False) :=
+  not_track_of_startOwned _ (r := .vacated) rfl (by decide) (fun _ => id) rfl
+example : ¬ HomelessTrack (vacatedOwner .recruited True) :=
+  not_track_of_startOwned _ (r := .recruited) rfl (by decide) (fun h => nomatch h) rfl
 
 /-- 유주택 임차인의 부도 경로는 2005. 7. 13. 신설됐다. 같은 임차인이 1994년 법에서는 자격이 없다. 예전 규칙은 1994년 법에서도 자격이
 있다고 할 수 있었다(반례). 2005년 법에서는 `unseenOldDefault`에 달린다. -/
@@ -936,7 +1012,7 @@ def breach1994 (s : Date) : World :=
     resided := some true, ownedAtStart := some false, ownedBetween := some false, ownedAtConv := some false,
     saleDate := some s, soldToThird := some true, soldToOperator := some false, breachVoidOther := True }
 example : BreachVoid (breach1994 20040601) := by
-  refine ⟨⟨rfl, Or.inr ⟨?_, Or.inl ⟨.act1994, rfl, ?_, fun _ => rfl, Or.inl ⟨rfl, rfl, rfl, rfl⟩⟩⟩⟩, rfl, rfl, ?_,
+  refine ⟨⟨rfl, Or.inr ⟨?_, Or.inl ⟨.act1994, rfl, ?_, fun _ => rfl, Or.inl ⟨rfl, Or.inl rfl, rfl, rfl⟩⟩⟩⟩, rfl, rfl, ?_,
     Or.inr ⟨Or.inl ⟨rfl, ?_⟩, trivial⟩⟩
   · simp [Governs, basisLaw, breach1994]
   · simp [TenancyOk, breach1994]

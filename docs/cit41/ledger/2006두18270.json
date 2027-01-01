@@ -110,41 +110,73 @@
    "court_conclusion": "lawful",
    "findings": [
     {
+     "name": "f1",
+     "src": "s10",
+     "quote": "이 사건 선박에 관한 국적취득조건부 나용선계약",
+     "prop": "w.method = .conditionalCharter"
+    },
+    {
      "name": "f2",
      "src": "s10",
      "quote": "매월 72회에 걸쳐 분할하여 지급하되",
-     "prop": "w.deferredPayment = true"
+     "prop": "w.installments = some 72"
     },
     {
      "name": "f3",
      "src": "s10",
      "quote": "현재가치할인차금을 계상하지 아니한",
      "prop": "w.pvDiscountBooked = false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s10",
-     "quote": "이 사건 선박에 관한 국적취득조건부 나용선계약은 법인세법상 장기할부조건부 매매와 동일하게 취급하여야 한다",
-     "prop": "w.method = .purchase"
+     "quote": "용선기간인 1999. 10. 30.부터",
+     "prop": "w.installmentsFrom = some 19991030"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "2005. 10. 30.까지 매월 72회에 걸쳐 분할하여 지급하되",
+     "prop": "w.installmentsTo = some 20051030"
     }
    ],
+   "assessments": [],
    "conclusion": {
     "src": "s11",
     "quote": "이러한 원심의 판단은 옳고"
    },
    "status": "proved",
    "goal": "InterestIncluded w",
-   "proof": "exact ⟨ha.a1, hf.f2, hf.f3⟩",
-   "model": "method := .purchase\ndeferredPayment := true\npvDiscountBooked := false",
-   "note": "국적취득조건부 용선을 매매로 취급하는 것은 법률 성격 판단이라 전제 a1로 받았다(원심 s10, 이 법원 s11 수긍, 법리 s8). 변동금리로 실제 이자가 달라지는 점은 목표에 없다.",
+   "proof": "exact ⟨Or.inr hf.f1, ⟨72, 19991030, 20051030, hf.f2, by decide, hf.f4, hf.f5, by decide⟩, hf.f3⟩",
+   "model": "method := .conditionalCharter\ninstallments := some 72\npvDiscountBooked := false\ninstallmentsFrom := some 19991030\ninstallmentsTo := some 20051030",
+   "note": "장기할부조건부 매매라는 판단(옛 a1)을 받지 않고, 계약의 종류와 지급 횟수·기간에서 끌어낸다(82누328, 영 제68조 제3항). 변동금리로 실제 이자가 달라지는 점은 목표에 없다.",
    "doctrines_used": [
+    "charter_sale",
     "installment_nominal"
    ],
    "same_case_doctrine": [
+    "charter_sale",
     "installment_nominal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행령",
+      "article": "제68조 제3항",
+      "quote": "국외거래에 있어서는 소유권이전 조건부 약정에 의한 자산의 임대를 포함한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15970"
+     },
+     {
+      "law": "법인세법시행령",
+      "article": "제72조 제1항",
+      "quote": "타인으로부터 매입한 자산 : 매입가액에 취득세ㆍ등록세 기타 부대비용을 가산한 금액",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15970"
+     }
+    ]
+   }
   }
  ]
 }

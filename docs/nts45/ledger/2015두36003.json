@@ -202,14 +202,20 @@
    ],
    "status": "proved",
    "model": "basisAmount := some 12892860750\nreducedAmount := some 10917855357\nclaimDate := some 20110923",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "reduced_price"
+   ],
    "assessments": [],
    "goal": "OverstatedPrice w",
    "proof": "exact ⟨hf.f4, hf.f5, _, _, hf.f1, hf.f2, by decide⟩",
    "doctrines_used": [
     "reduced_price"
    ],
-   "note": "약한 목표. 신고가 당초 대금을 기초로 했고 대금이 감액되어 신고한 양도가액이 정당한 양도가액을 넘는다는 것까지다. 기한 내 신고·청구기간은 판결문에 날짜가 없어 말하지 않는다. 다툼은 사후 정산합의가 경정청구사유가 되는지였다(s24)."
+   "note": "약한 목표. 신고가 당초 대금을 기초로 했고 대금이 감액되어 신고한 양도가액이 정당한 양도가액을 넘는다는 것까지다. 기한 내 신고·청구기간은 판결문에 날짜가 없어 말하지 않는다. 다툼은 사후 정산합의가 경정청구사유가 되는지였다(s24). [강도 점검] 증권거래세에도 같은 법리가 적용된다는 것은 이 판결(s12)에만 있다. 2010두7970은 양도소득만 말한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심이 부정하고 대법원이 판단한 것은 사후의 대금 감액이 제1항 제1호의 경정청구사유인지뿐이다(s23~s25). 신고기한과 청구기간은 다투지도 판단하지도 않았다"
+   }
   }
  ]
 }

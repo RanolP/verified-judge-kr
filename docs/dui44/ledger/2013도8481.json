@@ -121,10 +121,10 @@
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "위법한 체포 상태에서 이루어진 교통조사계에서의 음주측정요구",
+     "src": "s12",
+     "quote": "위 경찰관들은 피고인의 팔을 잡아당기며 교통조사계 사무실로 이끌었고, 피고인은 교통조사계 사무실에서 같은 날 09:06경, 09:21경, 09:33경 등 3회에 걸쳐 음주측정요구를 받았으나",
      "prop": "w.inCustody = true",
-     "note": "체포(강제연행) 상태에서 측정 요구를 받았다는 사실 부분만 옮겼다. 위법하다는 평가는 a1."
+     "note": "팔을 잡아 데려간 상태에서 측정 요구를 받았다는 사실만 옮겼다. 위법하다는 평가는 a1."
     },
     {
      "name": "f3",
@@ -139,7 +139,8 @@
      "name": "a1",
      "src": "s13",
      "quote": "동행하기를 거절하는 피고인의 팔을 잡아끌고 교통조사계로 데리고 간 것은 위법한 강제연행에 해당하므로",
-     "prop": "¬ w.custodyLawful"
+     "prop": "¬ w.custodyLawful",
+     "disputed": true
     }
    ],
    "goal": "RefusalExcepted w",
@@ -151,7 +152,10 @@
    "model": "response := some .refused\ninCustody := true\nactDate := some 20120529\ncustodyLawful := False",
    "same_case_doctrine": [
     "unlawful_arrest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2013도8481-2",
@@ -183,7 +187,8 @@
      "name": "a1",
      "src": "s14",
      "quote": "음주측정에 응할 의사가 없음을 객관적으로 명백하다고 인정할 수 있을 정도로 명시적이고도 적극적으로 표명한 것이라고 할 수 없으므로",
-     "prop": "¬ w.refusalClear"
+     "prop": "¬ w.refusalClear",
+     "disputed": true
     }
    ],
    "goal": "RefusalExcepted w",
@@ -195,7 +200,10 @@
    "model": "response := some .refused\nactDate := some 20120529\nrefusalClear := False",
    "same_case_doctrine": [
     "refusal_clear"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

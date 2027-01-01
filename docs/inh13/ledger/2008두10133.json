@@ -167,6 +167,12 @@
      "src": "m1",
      "quote": "구 상속세 및 증여세법(2005. 7. 13. 법률 제7580호로 개정되기 전의 것) 제14조 제1항 제3호",
      "prop": "w.lawBefore = some 7580"
+    },
+    {
+     "name": "f6",
+     "src": "s15",
+     "quote": "원고들은 1998. 3. 12. 상속세 과세표준 및 세액을 신고하면서 망인의 위 연대보증채무를 상속재산의 가액에서 공제하지 아니하였고, 피고도 1999. 8. 5. 이를 토대로 원고들에게 당초 상속세 부과처분을 한 사실",
+     "prop": "w.deductedAtFirst = some false"
     }
    ],
    "assessments": [
@@ -174,7 +180,8 @@
      "name": "a1",
      "src": "s15",
      "quote": "소외 주식회사가 2000. 9. 30. 부도를 내고 폐업하여 변제불능의 무자력 상태가 되자",
-     "prop": "w.laterNoRecourse"
+     "prop": "w.laterNoRecourse",
+     "disputed": false
     }
    ],
    "goal": "LaterCorrection w",
@@ -182,12 +189,15 @@
     "later_correction"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3, ha.a1⟩",
-   "model": "item := .guaranty\nowed := true\ncreditorJudgmentFinal := true\ndeath := some 19970913\nlawBefore := some 7580\nlaterNoRecourse := True",
-   "note": "a1: 판결문은 주채무자가 상속개시 뒤 '변제불능의 무자력 상태'가 되었다고 인정했고(s15), 구상해도 변제받을 가능성이 없다는 말을 이 사건에 관해 따로 적지는 않았다. s16은 '적어도 망인의 부담 부분'에 한해 확정을 인정했고 다른 연대보증인(원고 2)의 무자력 여부는 환송 뒤 심리하라고 했다(s19). f4·f5는 증명에 쓰지 않았다.",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f6, hf.f3, ha.a1⟩",
+   "model": "item := .guaranty\nowed := true\ncreditorJudgmentFinal := true\ndeath := some 19970913\nlawBefore := some 7580\nlaterNoRecourse := True\ndeductedAtFirst := some false",
+   "note": "a1: 판결문은 주채무자가 상속개시 뒤 '변제불능의 무자력 상태'가 되었다고 인정했고(s15), 구상해도 변제받을 가능성이 없다는 말을 이 사건에 관해 따로 적지는 않았다. s16은 '적어도 망인의 부담 부분'에 한해 확정을 인정했고 다른 연대보증인(원고 2)의 무자력 여부는 환송 뒤 심리하라고 했다(s19). f4·f5는 증명에 쓰지 않았다. (2027-01 강도 점검) 당초 처분에서 공제되지 않았다는 요건을 규칙에 넣었다. 같은 법리를 말하는 다른 판결은 찾지 못했다. 주채무자의 무자력은 상고심에서 다투지 않았고 다툼은 후발적 사유인지뿐이다.",
    "same_case_doctrine": [
     "later_correction"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

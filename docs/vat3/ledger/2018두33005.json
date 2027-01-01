@@ -302,7 +302,8 @@
      "name": "f1",
      "src": "s43",
      "quote": "한국토지신탁은 민주산업개발 주식회사(이하 ‘민주산업개발’이라 한다)에 이 사건 상업시설을 일괄매각하였고",
-     "prop": "w.supplier = some .trustee"
+     "prop": "w.supplier = some .trustee",
+     "note": "한국토지신탁은 이 신탁의 수탁자이고(s41), 상업시설은 신탁재산이다."
     },
     {
      "name": "f2",
@@ -328,7 +329,10 @@
    "note": "f1의 한국토지신탁이 수탁자라는 것은 f3의 구절(s41)에 있다. f2는 처분이 과세한 과세기간이고 판결에 공급일 자체는 없다.",
    "same_case_doctrine": [
     "trust_supplier"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

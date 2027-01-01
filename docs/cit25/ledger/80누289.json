@@ -149,7 +149,8 @@
      "name": "f2",
      "src": "s15",
      "quote": "위 사단법인은 동 기부금을 포함한 금 4억여만원을 투입, 위 공사를 추진하였으나",
-     "prop": "w.sameAssetRelayed = some false"
+     "prop": "w.sameAssetRelayed = some false",
+     "note": "받은 사단법인은 그 돈을 건축공사에 썼고, 다음 해에 국가에 기증하겠다고 한 것은 돈이 아니라 짓던 시설이다. 그 의사표시도 1978. 7. 25.이어서 \"받은 후 지체없이\"도 아니다."
     }
    ],
    "assessments": [],
@@ -158,15 +159,31 @@
     "src": "s20",
     "quote": "원고의 주장을 배척한 원심조처는 정당하고"
    },
-   "doctrines_used": [
-    "gov_relay"
-   ],
+   "doctrines_used": [],
    "goal": "NotStatutory w",
    "proof": "exact .notRelayed hf.f1 hf.f2\n",
    "model": "recipientIsGov := some false\nsameAssetRelayed := some false",
-   "same_case_doctrine": [
-    "gov_relay"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제18조 제2항 제1호",
+      "quote": "국가 또는 지방자치단체에 무상으로 기증하는 금품의 가액",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "02931"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제41조의2 제1항",
+      "quote": "법인이 개인 또는 다른 법인에게 자산을 기증하고 수증자가 이를 받은 후 지체없이 다시 국가 또는 지방자치단체에 기증한 금품의 가액을 포함한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "08651"
+     }
+    ],
+    "goal_matches": "쟁점과 결론(s16~s20)이 1977년의 기부금 59,000,000원이 국가에 대한 기부금(전액 손금)인가뿐이고, 법원은 그 주장을 배척했다"
+   }
   }
  ]
 }

@@ -40,12 +40,7 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "이 사건 체납관리비는 당사자의 약정이 아니라 법률의 규정에 따라 원고에게 승계된 것이므로" -/
   f6 : w.byAgreement = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "이 사건 체납관리비가 구 지방세법 시행령 제18조 제1항 제5호의 비용에 준하는 비용으로서 같은 항 제7호에서 정한 간접비용에 해당한다고 보기도 어렵다" -/
-  a1 : ¬ w.equivIn
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : CostBarredOn w .named := by
+theorem holding (w : World) (hf : Findings w) : CostBarredOn w .named := by
   refine ⟨hf.f4, ?_⟩
   simp [CostGroundMet, NamedIn, hf.f5, hf.f6]
 
@@ -61,8 +56,8 @@ def model : World :=
     costKind := some .assumedDebt
     byAgreement := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s11] 원문: "위 개정된 상속세법조항을 간과하였거나 그 해석을 그르쳐 판결결과에 영향을 미쳤다 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: simple_trust_1982
+이 판결이 스스로 세운 법리로 증명함: simple_trust_after_1982
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -62,7 +62,7 @@ def model : World :=
     asset := .land
     record := .landRegistry
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

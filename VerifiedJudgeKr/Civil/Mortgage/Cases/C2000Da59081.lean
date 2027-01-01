@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "채권최고액을 초과한 채권 전액" -/
   f2 : w.overMax = some true
 
-theorem holding (w : World) (hf : Findings w) : OverMax w ∧ ¬ LimitedToMax w := by
-  exact ⟨Or.inl hf.f2, by simp [LimitedToMax, hf.f1]⟩
+theorem holding (w : World) (hf : Findings w) : WholeRequired w := by
+  exact wholeRequired_of (Or.inl hf.f2) (by simp [LimitedToMax, hf.f1])
 
 #assert_no_extra_axioms holding
 

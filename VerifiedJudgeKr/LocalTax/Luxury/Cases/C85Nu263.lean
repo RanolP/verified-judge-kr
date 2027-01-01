@@ -57,7 +57,7 @@ theorem partial_holding (w : World) (hf : Findings w) : w.inSubstance → Heavy 
   intro h
   unfold Heavy
   rw [hf.f9]
-  refine ⟨Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f2))), Or.inr h, Or.inl (by rw [hf.f3]; decide), Or.inr (Or.inl (by rw [hf.f3]; decide))⟩
+  refine ⟨Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inl hf.f2))), Or.inr (Or.inr h), Or.inl (by rw [hf.f3]; decide), Or.inr (Or.inl (by rw [hf.f3]; decide))⟩
   · simp [DecreeV, inForce, hf.f5, hf.f8]
   · simp [RuleV, inForce, hf.f6, hf.f8]
 

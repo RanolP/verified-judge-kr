@@ -107,7 +107,7 @@
     "src": "s13",
     "quote": "양도인과 양수인(원고)과 사이에 친한 사실이 객관적으로 명백하다고 볼 증거가 없고 도리어 판시와 같은 사유를 들어 특히 친한 관계에 있지 아니하였다고 판단한 조치를 정당하게 수긍할 수 있고"
    },
-   "note": "법원은 과세관청이 든 특수관계의 근거(동일 직장관계로 인한 친지) 하나가 서지 않는다고만 판단했으므로 약한 목표 GroundsFail로 옮겼다. 구 상속세법 시행령 제41조 제2항 제6호는 '양도자의 친지'라고 양도자 기준으로 정하므로(s11) 근거를 reverse로 적었다. 양도일은 '1982.1.경'으로만 나와 dealDate로 옮기지 않았고, 양도가액은 판결문에 없다. 원심이 인정한 시가 1주당 1,000원은 근거 자료의 종류(매매사례 등)가 판결문에 없어 옮기지 않았다.",
+   "note": "법원은 과세관청이 든 특수관계의 근거(동일 직장관계로 인한 친지) 하나가 서지 않는다고만 판단했으므로 그 근거로 한 처분이 위법하다(Unlawful)는 것을 목표로 했다. 구 상속세법 시행령 제41조 제2항 제6호는 '양도자의 친지'라고 양도자 기준으로 정하므로(s11) 근거를 reverse로 적었다. 양도일은 '1982.1.경'으로만 나와 dealDate로 옮기지 않았고, 양도가액은 판결문에 없다. 원심이 인정한 시가 1주당 1,000원은 근거 자료의 종류(매매사례 등)가 판결문에 없어 옮기지 않았다. 친한 사실이 객관적으로 명백하지 않다는 결론은 동일직장관계만으로는 부족하고 증명책임이 과세관청에 있다는 법리에서 나온다.",
    "findings": [
     {
      "name": "f1",
@@ -140,21 +140,35 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s13",
-     "quote": "친한 사실이 객관적으로 명백하다고 볼 증거가 없고 도리어 판시와 같은 사유를 들어 특히 친한 관계에 있지 아니하였다고 판단한 조치를 정당하게 수긍할 수 있고",
-     "prop": "¬ w.closeFriend"
+     "src": "s8",
+     "quote": "원고와 소외인이 위 소외회사에 근무하기는 하였으나 위 소외인은 한때 위 소외 회사의 성남공장에 근무하다가 나중에 원고가 근무하는 본사로 전근이 되었고, 그들 상호간에 자주 업무연락을 한다거나 만나는 사이가 아니어서 서로 아는 처지에 불과할 뿐",
+     "prop": "w.friendShown = some [.workplace]",
+     "disputed": true,
+     "note": "원심의 인정을 s13이 수긍했다. 친하지 않다는 평가가 아니라, 친하다는 자료로 인정된 것이 무엇뿐인지만 받았다."
     }
    ],
-   "goal": "GroundsFail w",
+   "goal": "Unlawful w",
    "doctrines_used": [
-    "close_friend_burden"
+    "close_friend_burden",
+    "burden_on_tax_office"
    ],
    "status": "proved",
-   "proof": "refine ⟨by simp [hf.f3], ?_⟩\nintro g hg\nsimp [hf.f3] at hg\nsubst hg\nshow ¬ (OldAct w ∧ w.closeFriend)\nexact fun h => ha.a1 h.2",
-   "model": "article := .ita34_2\ngrounds := [.reverse .acquaintance]\nties := [.acquaintance]",
+   "proof": "refine ⟨Or.inl hf.f1, by simp [hf.f3], ?_⟩\nintro g hg\nsimp [hf.f3] at hg\nsubst hg\nexact Or.inr ⟨hf.f1, _, ha.a1, by simp⟩",
+   "model": "article := .ita34_2\ngrounds := [.reverse .acquaintance]\nties := [.acquaintance]\nfriendShown := some [.workplace]",
    "same_case_doctrine": [
     "close_friend_burden"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 상속세법",
+      "article": "제34조의2 제1항",
+      "quote": "재산을 대통령령이 정하는 특수관계에 있는 자에게 양도하였을 경우에는",
+      "via": "86누318 s9"
+     }
+    ]
+   }
   }
  ]
 }

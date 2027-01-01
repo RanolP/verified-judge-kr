@@ -100,7 +100,8 @@
      "name": "f3",
      "src": "s8",
      "quote": "1평 정도의 돔형 천막을 설치한 다음 그 안에 플라스틱 탁자 1개와 의자 2개를 두고",
-     "prop": "w.enclosed = some true"
+     "prop": "w.enclosed = some true",
+     "note": "벽(천막 외부벽)이 있는 돔형 천막이다. 사무소인지의 평가가 아니라 시설의 모습만 옮겼다."
     },
     {
      "name": "f4",
@@ -117,15 +118,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "second_office"
+    "office_sufficient"
    ],
    "model": "charge := some .secondOffice\nsignShown := some true\nenclosed := some true\nfurnished := some true\nregistered := some true",
    "status": "proved",
    "goal": "Violation w",
-   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩",
+   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f5, Or.inl ⟨hf.f2, hf.f3, hf.f4⟩⟩",
    "same_case_doctrine": [
-    "second_office"
-   ]
+    "office_sufficient"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "[강도 검토] 2004도7264는 적어도 셋을 갖추어야 한다고만 한다. 셋을 갖추면 사무소라는 걸음은 이 판결뿐이어서 법리를 나눴다."
   }
  ]
 }

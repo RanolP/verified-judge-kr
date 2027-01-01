@@ -21,24 +21,28 @@ namespace I1
 
 법원의 결론: 면세 대상이다
 [s15] 원문: "원심의 이러한 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: separateFoodShop
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "1층에서는 쇠고기와 부산물들을 판매하는 정육매장" -/
+  /-- [s13] 원문: "1층에서는 쇠고기와 부산물들을 판매하는 정육매장을, 2층에서는 고객들이 구입하여 온 쇠고기를 조리하여 먹을 수 있는 접객시설을 갖춘 식당을 운영한 사실" -/
   f1 : w.activity = .foodSaleWithDining
   /-- [s13] 원문: "1층에서는 쇠고기와 부산물들을 판매하는 정육매장" -/
   f2 : w.processing = some .butchering
   /-- [s13] 원문: "쇠고기와 부산물들을 판매하는" -/
   f3 : w.edible = some true
-  /-- [s13] 원문: "쇠고기와 부산물들을 판매하는" -/
-  f4 : w.listedFood = some true
   /-- [s14] 원문: "원고가 2층 식당에서 고객들에게 쇠고기 자체를 조리하여 제공하지도 않았으므로" -/
   f5 : w.cookedBySupplier = some false
+  /-- [s13] 원문: "원고의 1층 정육매장에서 이루어진 쇠고기 매출" -/
+  f4 : w.isBeef = true
+  /-- [s13] 원문: "1층 정육매장과 2층 식당은 출입문이 별도로 구분되어 있고, 각 층마다 별도의 계산대를 설치하여 계산이 이루어지고 있으며" -/
+  f6 : w.soldAtSeparateShop = some true
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have h : FoodExempt w := by
-    simp [FoodExempt, PrimaryOnly, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]
+    simp [FoodExempt, FoodGoodsSupply, ListedFood, PrimaryOnly, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5, hf.f6]
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms holding
@@ -49,11 +53,12 @@ def model : World :=
     activity := .foodSaleWithDining
     processing := some .butchering
     edible := some true
-    listedFood := some true
-    cookedBySupplier := some false }
+    isBeef := true
+    cookedBySupplier := some false
+    soldAtSeparateShop := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

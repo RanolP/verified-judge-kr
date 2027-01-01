@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: own_means
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제29조의2" -/
   f1 : w.statute = .inheritanceTaxAct
   /-- [s9] 원문: "이 사건 부동산 취득자금의 일부인 금 183,409,000원 중 금 84,189,000원을 제외한 나머지 자금" -/
   f2 : w.fundKind = .acquisition
+  /-- [s9] 원문: "원고가 간호사 및 조산원으로서" -/
+  f3 : w.regularJob = some true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +40,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownMeans
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPresumed w := by
-  exact not_fundPresumed_of_ownMeans w ha.a1
+  exact not_fundPresumed_of_ownMeans w hf.f3 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +48,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPres
 def model : World :=
   { World.base with
     statute := .inheritanceTaxAct
+    regularJob := some true
     ownMeans := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

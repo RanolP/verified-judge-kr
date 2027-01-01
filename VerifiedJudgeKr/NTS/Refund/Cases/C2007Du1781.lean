@@ -32,8 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "결손금액증액경정청구 거부처분이 항고소송의 대상이 된다고 본 원심의 판단은 정당하고" -/
   f2 : w.subject = .loss
 
-theorem holding (w : World) (hf : Findings w) : ReviewableSubject w := by
-  exact ⟨hf.f1, by simp [SubjectCovered, hf.f2]⟩
+theorem holding (w : World) (hf : Findings w) : Standing1 w ∧ OrdinaryTimely w → RefusalReviewable w := by
+  intro h
+  exact ⟨hf.f1, by simp [SubjectCovered, hf.f2], h.1, h.2⟩
 
 #assert_no_extra_axioms holding
 

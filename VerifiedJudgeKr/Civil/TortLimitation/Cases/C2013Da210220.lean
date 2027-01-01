@@ -21,31 +21,30 @@ namespace I1
 
 법원의 결론: 시효가 완성되어 청구권이 소멸했다
 [s10] 원문: "피고가 한 소멸시효 완성 항변이 신의성실 원칙에 반하는 권리남용에 해당된다고 볼 수는 없고"
+
+이 판결이 스스로 세운 법리로 증명함: late_not_abuse
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "정리위원회가 2009. 1. 5. 망인에 대하여 진실규명결정을 하였는데" -/
   f1 : w.truthFindingDate = some 20090105
-  /-- [s9] 원문: "정리위원회가 2009. 1. 5. 망인에 대하여 진실규명결정을 하였는데" -/
-  f2 : w.debtor = .state
   /-- [s9] 원문: "원고들이 2012. 1. 16. 피고를 상대로 이 사건 소를 제기함으로써 자신들의 권리를 행사한 사실" -/
-  f3 : w.claimDate = some 20120116
+  f2 : w.claimDate = some 20120116
 
-theorem holding (w : World) (hf : Findings w) : LateAfterRelief w := by
-  exact ⟨20090105, 20120116, relief_of_truth_finding w _ hf.f2 hf.f1, hf.f3, by decide⟩
+theorem holding (w : World) (hf : Findings w) : NoOtherBar w → ¬ DefenseBarred w := by
+  exact not_barred_of_late hf.f1 hf.f2 (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    debtor := .state
     truthFindingDate := some 20090105
     claimDate := some 20120116 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

@@ -115,7 +115,12 @@
    "model": "performed := some false",
    "same_case_doctrine": [
     "nominal_representative"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12가 정당하다고 한 판단은 원고가 인정상여대상자인 법인의 대표자에 해당하지 않는다는 것뿐이고, 상고이유도 그 사실인정과 판단을 다툰 것이다(s11·s12)."
+   },
+   "note": "(2027-01 검토) 직무를 수행하지 못했다는 사실만으로 모든 소득처분을 막던 규칙(Blocked의 Excluded)은 근거보다 넓어 뺐다(90누7289 s12는 같은 사람에 대한 배당처분은 맞다고 했다). 목표를 대표자·임원으로 보지 않는다는 것으로 되돌렸다."
   }
  ]
 }

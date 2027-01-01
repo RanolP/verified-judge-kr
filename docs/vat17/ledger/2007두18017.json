@@ -242,6 +242,12 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.unitExemptUnder5 = none"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.apportionUnfit = none",
+     "note": "현저하게 불합리하다는 특별한 사정은 인정되지 않았다."
     }
    ],
    "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nbothSupplied := some true\nappliedBase := some .supply",
@@ -254,14 +260,19 @@
      "name": "a1",
      "src": "s32",
      "quote": "가스·전기료와 건물의 관리비로서 실지 귀속을 구분할 수 없는 이 사건 공통매입세액",
-     "prop": "w.indivisible"
+     "prop": "w.indivisible",
+     "disputed": false
     }
    ],
    "goal": "ApportionedBy w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], by simp [hf.f6], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
    "doctrines_used": [
     "apportion_decree"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s32)은 공통매입세액을 시행령 제61조 제1항에 따라 안분해야 한다는 것뿐이다. 안분한 세액의 크기는 다투지도 판단하지도 않았다."
+   }
   }
  ]
 }

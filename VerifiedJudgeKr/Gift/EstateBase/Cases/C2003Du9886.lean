@@ -21,20 +21,19 @@ namespace I3
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s13] 원문: "원고들이 제출한 증거만으로는 망인이 위와 같은 채무를 부담하고 있었다는 사실을 인정하기 어렵다는 이유로 위 주장을 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당하고"
+
+**미증명** (circular): 법원이 판단한 것은 채무를 부담했다는 사실을 인정하기 어렵다는 것뿐이고(s13), 그 문장을 전제(owed = false)로 받으면 공제할 수 없다는 목표가 그대로 나온다. 85누928-1과 같은 까닭이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "망인이 위와 같은 채무를 부담하고 있었다는 사실" -/
   f1 : w.item = .debt
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "망인이 위와 같은 채무를 부담하고 있었다는 사실을 인정하기 어렵다" -/
-  f2 : w.owed = false
-
-theorem holding (w : World) (hf : Findings w) : ¬ Deductible w := by
-  apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, hf.f2]
-
-#assert_no_extra_axioms holding
+  a1 : w.owed = false
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -42,8 +41,8 @@ def model : World :=
     item := .debt
     owed := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -57,7 +56,7 @@ namespace I4
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s16] 원문: "위 원고들에게 위와 같은 특별한 사정이 있다는 사실을 인정하기 어렵다는 이유로 위 주장을 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: certain_debt, guaranty
+이 판결이 스스로 세운 법리로 증명함: guaranty
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -96,20 +95,19 @@ namespace I5
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s18] 원문: "원고들이 제출한 증거만으로는 망인이 위와 같은 채무를 부담하고 있었다는 사실을 인정하기 어렵다는 이유로 위 주장을 배척하였는바, 기록에 비추어 살펴보면, 원심의 위와 같은 판단은 정당하고"
+
+**미증명** (circular): 법원이 판단한 것은 채무를 부담했다는 사실을 인정하기 어렵다는 것뿐이고(s18), 그 문장을 전제(owed = false)로 받으면 공제할 수 없다는 목표가 그대로 나온다. 85누928-1과 같은 까닭이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s18] 원문: "망인이 위와 같은 채무를 부담하고 있었다는 사실" -/
   f1 : w.item = .debt
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s18] 원문: "망인이 위와 같은 채무를 부담하고 있었다는 사실을 인정하기 어렵다" -/
-  f2 : w.owed = false
-
-theorem holding (w : World) (hf : Findings w) : ¬ Deductible w := by
-  apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, hf.f2]
-
-#assert_no_extra_axioms holding
+  a1 : w.owed = false
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -117,8 +115,8 @@ def model : World :=
     item := .debt
     owed := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

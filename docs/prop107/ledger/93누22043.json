@@ -111,29 +111,42 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "530세대를 건설하여 1989.11. 1차분 470세대를, 1990.5. 2차분 60세대를 전부 분양한",
-     "prop": "w.holding = some .seller"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
      "src": "s12",
-     "quote": "분양금 잔액이 완납되었다고 볼 수 없으므로",
-     "prop": "¬ w.buyerPaidInFull"
+     "quote": "과세대장상 소유자인 원고",
+     "prop": "w.holding = some .seller",
+     "note": "s8이 인정한 대로 아파트를 지어 전부 분양하고 대금을 받던 중이다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "분양시 잔금은 입주예정일에 지급받되 주택구입자금 융자금을 잔금의 일부로 대체하기로 약정한",
+     "prop": "w.loanPartOfPrice = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "입주자들의 하자보수요구가 이행된 이후인 같은 해 5.29.부터 442세대가 원고에게 은행융자신청서류를 교부하여 주택건설자금 대출금이 주택구입자금 대출금으로 대환조치된",
+     "prop": "w.loanPartPaidFrom = some 19910529",
+     "note": "1991년이다(앞의 \"1991.2.22. 이전에\"). 대환은 서류를 낸 뒤에 되므로 융자금 부분은 5. 29. 전에는 지급되지 않았다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "paid_means_transfer"
+    "paid_means_transfer",
+    "loan_part_unpaid"
    ],
    "status": "proved",
    "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.unpaidSeller hf.f2 ha.a1⟩",
-   "model": "taxDate := 19910501\nholding := some .seller",
+   "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide), ActualOwner.unpaidSeller hf.f2 hf.f3 19910529 hf.f4 (by rw [hf.f1]; decide)⟩",
+   "model": "taxDate := 19910501\nholding := some .seller\nloanPartOfPrice := some true\nloanPartPaidFrom := some 19910529",
    "same_case_doctrine": [
+    "loan_part_unpaid",
     "paid_means_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "\"잔금이 완납되었다고 볼 수 없다\"(s12)는 다툰 판단을 전제로 받지 않고, 융자금이 잔금의 일부라는 약정과 대환 시작일에서 끌어냈다. 이 법원은 입주·임대·취득세 자진신고로는 달라지지 않는다고 했다. s12의 \"1990년도\"와 s8의 과세기준일(1991. 5. 1.)이 다르게 적혀 있어 원심이 판단한 s8의 날짜를 썼다. 융자금이 대환되기 전에는 잔금이 완납된 것이 아니라는 한 걸음은 상고심에서 다툰 점이고 이 판결에만 있어 법리로 적었다."
   }
  ]
 }

@@ -189,7 +189,16 @@ example : Counted { conscriptee 20100101 with decidedOn := some 20050301, inOffi
 
 /-- 사회복무요원 복무기간은 2년까지만 산입한다. -/
 example : Counted { World.base with service := some .socialService, neverApplied := some false, inOfficeAtApplication := some true, periodFrom := some 20080804, periodTo := some 20100803 } := by simp [Counted, SocialServiceCounted]
-example : ¬ Counted { World.base with service := some .socialService, neverApplied := some false, inOfficeAtApplication := some true, periodFrom := some 20080804, periodTo := some 20100804 } := by simp [Counted, SocialServiceCounted]
+example : ¬ Counted { World.base with service := some .socialService, neverApplied := some false, inOfficeAtApplication := some true, periodFrom := some 20080804, periodTo := some 20100804 } := by simp [Counted, SocialServiceCounted, World.base]
+/- 한도 규정에 흠이 있어 효력이 없으면 전부 산입한다. -/
+example : Counted { World.base with service := some .socialService, neverApplied := some false, inOfficeAtApplication := some true, periodFrom := some 20080804, periodTo := some 20100804, capFlawed := fun _ => True } := by
+  simp [Counted, SocialServiceCounted]; exact ⟨.happiness, trivial⟩
+/- 재직 중에 생긴 폐질은 그날 급여사유가 생겼다고 하지 않는다. -/
+example : ¬ AccruedOn { World.base with right := some (.abstract .disability), disabledOn := some 19850101, exit := some (.actual 19860101) } 19850101 := by
+  simp [AccruedOn, Exit.date]
+/- 1996년부터 퇴직한 사람의 퇴직급여는 종류를 모르면 급여사유가 생긴 날을 말하지 않는다. -/
+example : ¬ AccruedOn { World.base with scheme := some .civil, right := some (.abstract .retirement), exit := some (.actual 19960101) } 19960101 := by
+  simp [AccruedOn]
 
 /-- 아무 사실도 모르는 세계는 감액하지 않는 세계도, 시효가 지난 세계도 된다. 전제 없이 어느 쪽도 증명되지 않는다. -/
 example : ∃ w, Ground w .old := ⟨offDuty, Or.inl ⟨rfl, rfl, Or.inl rfl,

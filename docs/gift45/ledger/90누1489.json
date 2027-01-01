@@ -104,8 +104,8 @@
      "name": "f4",
      "src": "s7",
      "quote": "1982.2.9.경 원판시 이 사건 토지를 소외 회사의 자금으로 매입한 뒤 그시경 소외회사의 소액주주였던 원고 및 소외 1 공동명의로 소유권이전등기를 마친 사실",
-     "prop": "∃ d, w.regDate = some d ∧ d ≤ 19821231",
-     "note": "원심 인정사실이다. 대법원은 조세회피 목적에 관한 원심 판단만 파기했고 등기 사실은 s8에서 스스로 같은 내용으로 적었다. '그시경'(1982.2.9. 무렵)을 '1982년 안'이라는 상한으로만 옮겼다. 검토자가 이 옮김을 받아들이지 않으면 이 쟁점은 no_facts(등기일 상한 없음)가 된다."
+     "prop": "∃ d, w.regDate = some d ∧ d < 19910101",
+     "note": "원심 인정사실이고 등기 사실은 대법원도 s8에서 같은 내용으로 적었다. '그시경'은 1982.2.9. 무렵이라는 말이므로 등기일이 1991. 1. 1. 전이라는 것만 옮겼다."
     },
     {
      "name": "f5",
@@ -124,26 +124,25 @@
     {
      "name": "a1",
      "src": "s8",
-     "quote": "증여를 은폐하여 증여세를 회피할 목적으로 한 것이라고 할 수 없을 것이다",
-     "prop": "¬ w.giftTaxAvoidance"
-    },
-    {
-     "name": "a2",
-     "src": "s8",
-     "quote": "소외회사가 이사건 토지를 매수하여 원고에게 명의신탁하여 소유권이전등기를 한 것",
-     "prop": "w.ownerDiffers"
+     "quote": "위 토지의 매도인측에서 양도소득세 관계로 법인인 소외회사 명의로 소유권이전등기를 하여 줄 수 없다고 완강히 주장하고 있었을 뿐 아니라 농지인 위 토지에 관하여는 법률상 소외회사 명의로 소유권이전등기를 경유할 수 없는 것으로 잘못 알고 원고 등에게 명의신탁하여 원고 앞으로 지분소유권이전등기를 경료하는",
+     "prop": "w.lentBecause = .transferorRefused",
+     "note": "원심은 이 사정을 인정하지 않았고, 대법원이 증거를 보고 \"명백한바\"라고 적은 뒤 심리미진·채증법칙 위반으로 파기환송했다. 사실심이 확정한 사실이 아니고 다툰 점이라 판단으로 받는다. 대법원은 법률상 등기할 수 없는 것으로 잘못 안 것도 까닭으로 함께 적었다.",
+     "disputed": true
     }
    ],
    "goal": "Excepted w",
    "doctrines_used": [
-    "avoidance_gift_tax_old"
+    "forced_circumstance"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f5\nhave _ := hf.f6\nhave _ := ha.a2\nobtain ⟨d, hd, hge⟩ := hf.f3\nobtain ⟨d', hd', hle⟩ := hf.f4\nrw [hd] at hd'\ncases hd'\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr (Nat.le_trans (by decide) hge)\n· simp only [Lacks, hf.f1, hd]\n  exact Nat.lt_of_le_of_lt hle (by decide)",
-   "model": "regDate := some 19820209\nasset := .land\nrecord := .landRegistry\nownerDiffers := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19820209, rfl, by decide⟩, ⟨19820209, rfl, by decide⟩, rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩",
-   "note": "대법원은 원심을 심리미진·채증법칙 위반으로 파기환송했으나(s9), 증거에 의해 사실이 '명백'하다고 스스로 적고 증여세 회피 목적이라고 할 수 없다는 판단을 내렸으므로(s8) 결론을 notDeemed로 보았다(옛 값과 같다). 검토자가 이를 '결론을 내지 않은 파기환송'으로 보면 undetermined가 된다. 결론 구절과 a1의 구절이 같다: 목표(Excepted w)는 버전 요건(1982년 시행법 이후, 1990. 12. 31. 개정 전)과 목적 부존재를 합친 것이고 a1은 그 가운데 목적 판단만 받는다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨d, hd, hge⟩ := hf.f3\nobtain ⟨d', hd', hlt⟩ := hf.f4\nrw [hd] at hd'\ncases hd'\nrefine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl ha.a1⟩)))\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr (Nat.le_trans (by decide) hge)\n· simp only [Lacks, hf.f1, hd]\n  exact hlt",
+   "model": "regDate := some 19820209\nasset := .land\nrecord := .landRegistry\nlentBecause := .transferorRefused",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19820209, rfl, by decide⟩, ⟨19820209, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl⟩⟩",
+   "note": "대법원은 원심을 심리미진·채증법칙 위반으로 파기환송했으나(s9), 증거에 의해 사실이 '명백'하다고 스스로 적고 증여세 회피 목적이라고 할 수 없다는 판단을 내렸으므로(s8) 결론을 notDeemed로 보았다(옛 값과 같다). 검토자가 이를 '결론을 내지 않은 파기환송'으로 보면 undetermined가 된다. (2027-01) 조세회피 목적이 없다는 다툰 판단을 전제에서 빼고, 법원이 인정한 까닭에서 법리로 끌어낸다. 결론 구절을 전제로 되받던 것이 없어졌다. 매도인의 거부 때문이라는 것은 대법원의 증거 판단이라 판단 전제로 받는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

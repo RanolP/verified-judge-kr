@@ -40,7 +40,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w := by
-  have _ := hf.f4
   refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩
   · simp [Has, hf.f1]
   · simp [Target, hf.f2]
@@ -55,7 +54,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     origin := .paidInIncrease
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -86,11 +85,11 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "반포텍은 2006. 2. 27. 이에 따라 원고들로부터 스타엠 주식을 인수하는 대가로 원고들에게 반포텍의 신주를 발행하였다" -/
   f4 : w.asset = .share
 
-theorem holding (w : World) (hf : Findings w) : Repeated w := by
-  have _ := hf.f4
+theorem holding (w : World) (hf : Findings w) : ¬ w.severed → Repeated w := by
+  intro hs
   refine Or.inl ?_
   simp only [hf.f2]
-  exact Or.inl hf.f3
+  exact ⟨Or.inl hf.f3, hs⟩
 
 #assert_no_extra_axioms holding
 

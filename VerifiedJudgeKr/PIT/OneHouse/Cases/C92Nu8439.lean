@@ -41,17 +41,13 @@ structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "이 사건 연립주택은 주택판매사업의 재고상품이라고 볼 수 없고, 이는 양도소득세과세대상인 주택에 해당하므로" -/
   a1 : ∀ a, w.dwelling { kind := .building, how := .built, acquired := a }
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ TwoHouseExcused w → ¬ OneHouse w := by
+  intro hx
   obtain ⟨a, ho⟩ := hf.f4
-  apply not_oneHouse_of_not_single
-  apply not_single_of_only w { kind := .building, how := .built, acquired := a }
-  · refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩
-    · simpa [IsHouse] using ha.a1 a
-    · intro t ht
-      simp [hf.f3] at ht
-    · intro o' ho' _
-      simpa [ho] using ho'
-  · simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f3]
+  refine not_oneHouse_of_other w (o := { kind := .building, how := .built, acquired := a }) (by simp [ho]) ⟨Or.inl rfl, ?_, ?_⟩ hx
+  · exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl (ha.a1 a))
+  · intro t ht
+    simp [hf.f3] at ht
 
 #assert_no_extra_axioms holding
 

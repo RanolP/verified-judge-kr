@@ -142,7 +142,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers",
     "proof": "exact ⟨by simp [Recorded, hf.f3], ha.a1⟩"
    },
-   "model": "record := .landRegistry\nconsent := some true\nownerDiffers := True",
+   "model": "record := .landRegistry\nconsent := some true\nownerOverall := True",
    "doctrines_used": [],
    "note": "'이 사건 부동산'이라고만 되어 있어 asset(토지/건물)을 정할 수 없다. 등기일이 없어 regDate도 옮기지 못했다.",
    "same_case_doctrine": []

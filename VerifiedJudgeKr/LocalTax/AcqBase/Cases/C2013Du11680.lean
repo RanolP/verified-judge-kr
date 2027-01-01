@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 처분(신고)이 삼은 과세표준이 위법하다
 [s34] 원문: "이러한 원심판단에는 구 지방세법 제111조 제5항 제3호 소정의 ‘판결문·법인장부 중 대통령령이 정하는 것에 의하여 취득가격이 입증되는 취득’에 관한 법리 등을 오해하여 판결에 영향을 미친 위법이 있다"
 
-이 판결이 스스로 세운 법리로 증명함: proven_actual, simple_exchange
+이 판결이 스스로 세운 법리로 증명함: exchange_def, simple_exchange
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 지방세법(2008. 12. 31. 법률 제9302호로 개정되기 전의 것) 제111조 제5항 제3호" -/
   f1 : w.lawBefore = some 9302
@@ -37,16 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.exchangeAppraised = some false
   /-- [s20] 원문: "그 시가표준액 1,193,293,017원을 과세표준으로 하여 취득세 등을 신고·납부하였다" -/
   f5 : w.filed = some true ∧ w.reportedAmt = some 1193293017 ∧ w.standardAmt = some 1193293017
+  /-- [s13] 원문: "신축상가’라고 한다)를 소외 회사로부터 분양받되, 이 사건 대지지분의 출자에 추가하여 투입된 공사원가 및 추가 평수에 관한 정산금도 부담하는 방식으로 이 사건 사업에 지분참여하기로 하는 약정" -/
+  f6 : w.cause = some .mutualTransfer
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s27] 원문: "이 사건 지분참여약정은 원고가 보유한 이 사건 대지지분과 소외 회사가 보유한 이 사건 각 부동산을 교환하되 원고가 소외 회사에게 그 차액에 해당하는 정산금을 지급하기로 하는 교환계약에 해당한다고 봄이 상당하다" -/
-  a1 : w.cause = some .exchange
-  /-- [s31] 원문: "원고의 이 사건 각 부동산 취득을 ‘판결문에 의하여 취득가격이 입증되는 취득’이라고 할 수 없다" -/
-  a2 : ¬ w.judgmentProves
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualBaseBarred w := by
-  refine ⟨?_, hf.f3.1, Or.inr (Or.inr (Or.inl ⟨ha.a1, hf.f4⟩))⟩
+theorem holding (w : World) (hf : Findings w) : ActualBaseBarred w := by
+  refine ⟨?_, hf.f3.1, Or.inr (Or.inr (Or.inl ⟨Or.inr hf.f6, hf.f4⟩))⟩
   simp [OldRegime, lawOff, hf.f1]
 
 #assert_no_extra_axioms holding
@@ -62,10 +57,10 @@ def model : World :=
     filed := some true
     reportedAmt := some 1193293017
     standardAmt := some 1193293017
-    cause := some .exchange }
+    cause := some .mutualTransfer }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

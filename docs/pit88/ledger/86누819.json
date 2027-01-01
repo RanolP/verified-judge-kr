@@ -112,23 +112,30 @@
     {
      "name": "f1",
      "src": "s11",
-     "quote": "채무담보의 목적으로 경료된 것임",
+     "quote": "소유권이전청구권 보전의 가등기에 기한 본등기가 채무담보의 목적으로 경료된 것임",
      "prop": "w.form = some .securityTitle"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "security"
+    "security",
+    "security_doc"
    ],
    "model": "form := some .securityTitle",
    "conclusion": {
-    "src": "s14",
-    "quote": "상고를 기각"
+    "src": "s12",
+    "quote": "채무담보를 위한 양도라고 인정함에 장애가 안된다고 판단한 조치는 정당"
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
-   "same_case_doctrine": []
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
+   "same_case_doctrine": [
+    "security",
+    "security_doc"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

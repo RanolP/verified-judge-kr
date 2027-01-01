@@ -165,17 +165,16 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s21",
+     "quote": "원고가 소외 문성종합건설회사로부터 건설업면허만을 양수한데 불과하므로",
+     "prop": "w.takenOnly = some [.license]",
+     "note": "\"원심이 그 증거에 의하여 적법하게 인정되는 사실을 바탕으로\"에 이어지는 구절이다."
+    },
+    {
+     "name": "f2",
      "src": "s10",
      "quote": "1984.5.10 원고를 소외 문성종합건설주식회사의 제2차 납세의무자로 지정함과 아울러 적법하게 납부고지까지 한 사실",
      "prop": "w.noticeDate = 19840510"
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s21",
-     "quote": "원고가 소외 문성종합건설회사로부터 건설업면허만을 양수한데 불과하므로 위 법조가 정하는 사업양수인으로 볼 수 없다고 판시한 조치",
-     "prop": "¬ w.comprehensive"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -183,12 +182,15 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "원심이 건설업면허만 양수했다고 인정한 것을 대법원이 수긍했다. 양수 대상(건설업면허뿐)을 적을 원자 사실 필드가 없어, 포괄적 승계가 아니라는 판단(¬ comprehensive)으로 받았다. 결론(사업양수인이 아니다)보다 한 단계 낮은 술어다. 납부고지일(f1, s10의 원심 인정을 s12-s13에서 수긍)은 증명에 쓰이지 않는다. 감액경정처분(1985.3.26)은 소송 대상 문제라 옮기지 않았다.",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "noticeDate := 19840510",
+   "note": "\"포괄적으로 승계하지 않았다\"는 다툰 판단을 전제로 받지 않고, 원심이 확정하고 대법원이 받아들인 양수한 것의 목록에서 끌어낸다(PartOnly, 2027-01). 포괄 승계의 풀이는 이 판결이 아니라 82누311에 기댄다. 납부고지일(f2)은 증명에 쓰이지 않는다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]\nnoticeDate := 19840510",
    "same_case_doctrine": [
     "comprehensive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

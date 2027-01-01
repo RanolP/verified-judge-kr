@@ -281,7 +281,10 @@
    ],
    "goal": "ExcessToMortgagee w",
    "proof": "exact ⟨hf.f1, Or.inl hf.f2, hf.f4, hf.f3⟩",
-   "note": "원심이 인용한 제1심 b9가 빠졌던 채무자와 설정자의 동일(party)을 채웠다."
+   "note": "원심이 인용한 제1심 b9가 빠졌던 채무자와 설정자의 동일(party)을 채웠다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

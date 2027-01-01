@@ -131,22 +131,25 @@
     {
      "name": "f1",
      "src": "s17",
-     "quote": "이 사건 교환계약에 의하여 완전모회사가 되는 원고에게",
+     "quote": "이 사건 교환계약에 의하여 완전모회사가 되는 원고에게 법인세법상 부당행위계산 부인에 따른 소득금액변동통지를 한",
      "prop": "w.shareExchange = some true"
     }
    ],
    "assessments": [],
-   "goal": "¬ PersonalDisposalAllowed w",
+   "goal": "¬ Upheld w",
    "doctrines_used": [
     "share_exchange"
    ],
    "status": "proved",
-   "proof": "simp [PersonalDisposalAllowed, hf.f1]",
+   "proof": "exact fun h => h.2 (by simp [Blocked, PersonalDisposalAllowed, hf.f1])",
    "model": "shareExchange := some true",
    "note": "증여세 과세대상(상증세법 제42조)이라 (자)목에 준한다는 부분은 법리 안에 넣었고 따로 증명하지 않는다.",
    "same_case_doctrine": [
     "share_exchange"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

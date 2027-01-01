@@ -22,12 +22,12 @@ namespace I1
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s57] 원문: "원심이 피고들의 단기소멸시효 주장을 배척한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: not_tort_basis
+이 판결이 스스로 세운 법리로 증명함: mandate_basis
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s45] 원문: "피고들이 임무해태에 따른 책임을 면할 수 없다고 판단한 것은 수긍할 수 있고" -/
+  /-- [s45] 원문: "임무해태에 따른 책임" -/
   f1 : w.basis = .mandateBreach
 
 theorem holding (w : World) (hf : Findings w) : ¬ ShortLapsed w := by

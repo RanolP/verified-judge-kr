@@ -277,7 +277,26 @@
    "note": "매수일 1980.2.27은 계약일인지 취득시기인지 가를 수 없어 w.acqDate로 옮기지 않았다(증명에 쓰이지 않는다).",
    "proof": "simp only [Unlawful, hf.f6]\nrefine Or.inl ⟨Or.inl ?_, ⟨_, hf.f2⟩, ⟨_, hf.f3⟩⟩\nsimp [OldActualEra, LawLacks, Lacks, hf.f1]",
    "model": "transferDate := some 19820104\ntransferPrice := some 9200000\nacqPrice := some 10800000\nstandardGain := some 1744672\nlawAsOf := some 3271\ndecreeAsOf := some 10120",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항",
+      "quote": "양도가액은 실지거래가액에 의하되 대통령령이 정하는 경우에는 그 자산의 양도당시의 기준시가에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3271"
+     },
+     {
+      "law": "소득세법",
+      "article": "제45조 제1항 제1호",
+      "quote": "당해 자산의 취득에 소요된 실지거래가액. 다만, 대통령령이 정하는 경우에는 그 자산의 취득당시의 기준시가에 의한 금액으로 한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3271"
+     }
+    ]
+   }
   }
  ]
 }

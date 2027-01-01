@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s10] 원문: "원심의 위와 같은 사실인정 및 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: unit_part_registration
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 임차한 상층 부분인 502호" -/
   f1 : w.leased = true
@@ -35,16 +37,18 @@ structure Findings (w : World) : Prop where
   f4 : ∃ y : Nat, w.registered = some y
   /-- [s14] 원문: "피고는 직권말소 이전에 이 사건 건물 중 하층 부분에 대하여 임차권을 취득한 후순위 임차인으로서 재등록 후 이 사건 건물을 낙찰받은 사실" -/
   f5 : w.rival = .auctionBuyer
+  /-- [s9] 원문: "원고가 402호로 주민등록 전입신고를 한 것" -/
+  f6 : w.labelAsRegistry = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고가 402호로 주민등록 전입신고를 한 것은 임차주택에 관한 임대차의 공시방법으로서 유효하다고 판단하였다" -/
-  a1 : ∀ y : Nat, w.registered = some y → w.regPublic y
+  /-- [s9] 원문: "원고가 임차한 상층 부분인 502호는 피고가 임차한 하층 부분과 함께 이 사건 건물인 402호의 일부를 이루고 있다 할 것이므로" -/
+  a1 : w.partOfUnit
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ RegNotice w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Perfected w ∧ LabelNotice w := by
   obtain ⟨x, hx⟩ := hf.f3
   obtain ⟨y, hy⟩ := hf.f4
-  exact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, y, hy, ha.a1 y hy⟩
+  exact ⟨⟨max x y, x, y, hx, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩, ⟨y, hy⟩, Or.inr ⟨hf.f6, ha.a1⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +57,12 @@ def model : World :=
   { World.base with
     delivered := some 19990101
     registered := some 19990101
-    rival := .auctionBuyer }
+    rival := .auctionBuyer
+    labelAsRegistry := true
+    partOfUnit := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

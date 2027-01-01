@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "위와 같은 작성요령은 법률의 위임을 받은 것이기는 하나 법인세의 부과징수라는 행정적 편의를 도모하기 위한 절차적 규정으로서 단순히 행정규칙의 성질을 가지는 데 불과하여" -/
+  /-- [s14] 원문: "법인세 신고시 위 소득금액조정합계표 작성요령 등에 의거한 서류 등을 첨부하는 것은 법인세법 등 관계 법령의 규정에 따른 것" -/
   f1 : w.reliedActs = [.ruleText]
 
 theorem holding (w : World) (hf : Findings w) : ¬ AuthorityBreach w := by

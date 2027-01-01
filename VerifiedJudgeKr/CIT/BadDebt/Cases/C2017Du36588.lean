@@ -25,25 +25,26 @@ namespace I1
 [s14] 원문: "피합병법인의 합병등기일이 속하는 사업연도의 손금으로 산입하여야 한다는 취지로 판단한 것은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "씨앤우방으로부터 이를 인수하여 대손금으로 손금에 산입하였다" -/
   f1 : w.succeededByMerger = true
   /-- [제1심 대구지방법원 2015-11-17 선고 2015구합22464 · b9] 원문: "2011. 6. 29. 소외 1 회사를 흡수합병"
   상급심에서 파기·배척되지 않음: 원심(a11)이 제1심의 처분의 경위를 인용했고 b9는 고쳐지지 않았다(a12~a17). 상고는 기각되었고 합병일은 다툼이 없다. -/
   f2 : w.mergerDate = some 20110629
+  /-- [제1심 대구지방법원 2015-11-17 선고 2015구합22464 · b43] 원문: "소외 2 회사는 경영악화로 인하여 2010. 6. 30. 폐업신고를 하였는바"
+  상급심이 수긍함: [s14] "법인세법 시행령 제19조의2 제1항 제8호 및 제4항에 따라" -/
+  f3 : w.ground = .insolvency
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "이 사건 합병 당시 이미 객관적으로 확정되었으므로" -/
   a1 : w.confirmedBeforeMerger
-  /-- [s14] 원문: "법인세법 시행령 제19조의2 제1항 제8호" -/
-  a2 : w.ground = .insolvency
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LossDeductible w := by
   intro h
   apply h.2.2.2.1
-  refine ⟨hf.f1, ha.a1, Or.inl ha.a2, 20110629, hf.f2, by decide⟩
+  refine ⟨hf.f1, ha.a1, Or.inl hf.f3, 20110629, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,7 +57,7 @@ def model : World :=
     mergerDate := some 20110629 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

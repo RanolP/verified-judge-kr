@@ -342,7 +342,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "명백히 부당한 것이라고는 보이지 아니하므로",
-     "prop": "w.disputeReasonable"
+     "prop": "w.disputeReasonable",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -358,6 +359,9 @@
    "conclusion": {
     "src": "s9",
     "quote": "원심의 이와 같은 인정 및 판단은 정당하고"
+   },
+   "strength": {
+    "reviewed": "2027-01"
    }
   }
  ],

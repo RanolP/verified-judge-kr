@@ -236,30 +236,36 @@
      "prop": "w.record = .stale"
     },
     {
-     "name": "f3",
-     "src": "s21",
-     "quote": "원고와 기존의 명의수탁자 사이에 명의신탁 합의가 있었다고 인정할 증거가 없다고 하여",
-     "prop": "w.consent = none",
-     "note": "합의도, 일방적이라는 점도 인정되지 않았다. World.consent의 none(어느 쪽도 인정하지 않음)으로 옮겼다. 원심 판단이고 대법원이 s24에서 결론을 수긍했다."
-    },
-    {
      "name": "f4",
      "src": "s16",
      "quote": "○○산업 주식회사의 주식 133,265주(이하 ‘이 사건 주식’이라고 한다)를 명의신탁하였다",
      "prop": "w.asset = .share"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "원고와 기존의 명의수탁자 사이에 명의신탁 합의가 있었다고 인정할 증거가 없다고 하여",
+     "prop": "w.consent ≠ some true",
+     "note": "합의를 인정할 증거가 없다는 원심의 판단이고 대법원이 s24·s25에서 수긍했다. 상고이유가 다툰 바로 그 점(자유심증, 증명책임)이라 인정사실이 아니라 판단으로 받는다.",
+     "disputed": true
+    }
+   ],
    "goal": "¬ NameLent w",
    "doctrines_used": [
-    "reuse_existing_register"
+    "agreement_required"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f4\nintro h\nhave hr := h.2.2.1\nsimp [Recorded, hf.f2, hf.f3] at hr",
+   "proof": "intro h\nhave hr := h.2.2.1\nsimp [Recorded, hf.f2, ha.a1] at hr",
    "model": "lawBefore := some 7010\nrecord := .stale\nconsent := none\nasset := .share",
    "note": "세계는 상속인인 원고(실제소유자)와 기존 명의수탁자 사이의 관계다. 소외 1이 1975년부터 한 처음의 명의신탁(s16)은 이 처분의 대상이 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "처분사유가 주위적으로 명의신탁 증여의제 규정, 예비적으로 명의개서해태 규정이고(s19), 결론 문장(s24)은 앞의 규정을 적용할 수 없다는 것뿐이다. 뒤의 규정은 쟁점 2가 다룬다"
+   },
    "same_case_doctrine": [
-    "reuse_existing_register"
+    "agreement_required"
    ]
   },
   {
@@ -308,14 +314,18 @@
    "assessments": [],
    "goal": "¬ Neglect w",
    "doctrines_used": [
-    "neglect_scope"
+    "neglect_inheritance"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nhave _ := hf.f4\nhave _ := hf.f5\nintro h\nhave hc := h.2.2.2.2.1\nsimp [NeglectCovers, hf.f1, hf.f2] at hc",
+   "proof": "intro h\nhave hc := h.2.2.2.2.1\nsimp [NeglectCovers, hf.f1, hf.f2] at hc",
    "model": "lawBefore := some 7010\nacquiredHow := .inheritance\nrecord := .stale\nunregisteredUntil := some 20041231\nasset := .share",
    "note": "상속 취득일(acquiredDate)은 사망일(1996. 11. 2.)에서 미루어야 하는 값이라 옮기지 않았다. 증명에는 필요 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s35)은 예비적 처분사유인 명의개서해태 증여의제 규정의 적용 대상이 아니라는 것뿐이다(s19, s35)"
+   },
    "same_case_doctrine": [
-    "neglect_scope"
+    "neglect_inheritance"
    ]
   }
  ]

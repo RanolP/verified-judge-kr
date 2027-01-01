@@ -118,7 +118,13 @@
    "status": "proved",
    "goal": "¬ GratisToStateExempt w",
    "proof": "simp [GratisToStateExempt, ReturnBenefit, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "returnBenefit"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론이 제18호의 면제되는 공급이라 할 수 없다는 것으로 목표와 같다"
+   }
   }
  ]
 }

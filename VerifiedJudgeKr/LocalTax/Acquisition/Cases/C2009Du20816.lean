@@ -29,11 +29,19 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "이 사건 각 부동산에 대한 간주취득도" -/
   f1 : w.subject = .shares
-  /-- [s20] 원문: "지방세법 제106조 제2항에 따라 취득세가 부과되지 아니한 사실" -/
+  /-- [s19] 원문: "30년 후에 국가에 기부채납하는 조건으로 군포시와 양산시에 각각 복합물류터미널 건물 및 구축물(이하 ‘이 사건 각 부동산’이라 한다)을 신축함으로써" -/
   f2 : w.corpPropertyDonation
 
-theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s20] 원문: "이 사건 각 부동산 기부채납의 효력을 부인할 수 없는 이상" -/
+  a1 : w.donationBinding
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
+  intro h
+  simp only [Liable, hf.f1] at h
+  obtain ⟨-, -, -, -, -, -, -, -, -, hd⟩ := h
+  exact hd ⟨hf.f2, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +49,11 @@ theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
 def model : World :=
   { World.base with
     subject := .shares
-    corpPropertyDonation := True }
+    corpPropertyDonation := True
+    donationBinding := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -2623,14 +2623,18 @@
     "link_no_use"
    ],
    "note": "링크 행위의 직접침해(전송) 여부만 다룬 쟁점이다. 방조 책임은 -2에서 따로 판단한다. s63·s64는 확립된 판례로 적혀 있다.",
-   "same_case_doctrine": [],
    "act": {
     "acts": [
      "link"
     ],
     "src": "s133",
     "quote": "링크를 이 사건 사이트에 게시"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s63·s64가 이 쟁점에서 판단한 것은 링크 행위 자체가 전송(공중송신)이 아니라는 것뿐이다. 방조는 -2에서 따로 본다."
+   },
+   "same_case_doctrine": []
   },
   {
    "id": "2017도19025-2",
@@ -2645,37 +2649,46 @@
    "findings": [
     {
      "name": "f1",
+     "src": "s130",
+     "quote": "성명불상자들은 저작재산권자의 이용허락 없이 해외 인터넷 동영상 공유사이트인 ‘(사이트명 1 생략)’ 등에 영화ㆍ드라마ㆍ예능프로그램 등인 이 사건 영상저작물을 업로드하여 게시하였다",
+     "prop": "w.othersUploadedWithoutLicense"
+    },
+    {
+     "name": "f2",
+     "src": "s134",
+     "quote": "이 사건 사이트의 이용자들은 피고인이 게시한 링크를 통해 이 사건 영상저작물에 용이하게 접근할 수 있고",
+     "prop": "w.linkGaveEasyAccess"
+    },
+    {
+     "name": "f3",
      "src": "s133",
      "quote": "그러한 범행을 충분히 인식하면서",
      "prop": "w.knewInfringementWhileLinking"
     },
     {
-     "name": "f2",
+     "name": "f4",
      "src": "s135",
      "quote": "이 사건 사이트는 피고인이 광고 수익을 얻기 위한 목적으로 개설하여 계속적으로 운영하는 저작권 침해물 링크 사이트로서, 피고인은 불특정 다수의 이용자들이 이 사건 영상저작물에 대한 링크를 손쉽게 찾을 수 있도록 링크를 영화ㆍ드라마ㆍ예능프로그램 등의 유형별로 구분하여 게시하고 이에 대한 검색기능을 제공하였다.",
      "prop": "w.postedInfringingLinksForProfit",
      "note": "450회 게시는 s133에 적혀 있다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s132",
-     "quote": "공중송신권 침해의 범죄행위는 종료되지 않았다",
-     "prop": "w.principalInfringementOngoing",
-     "note": "이 법원의 판단. s76의 법리(게시를 철회하지 않으면 범죄행위가 계속된다)를 적용한 문장이다. 삭제하지 않았다는 사실 자체는 따로 적혀 있지 않아 판단 전제로 받는다."
-    }
-   ],
-   "model": "knewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True\nprincipalInfringementOngoing := True",
+   "assessments": [],
+   "model": "othersUploadedWithoutLicense := True\nlinkGaveEasyAccess := True\nknewInfringementWhileLinking := True\npostedInfringingLinksForProfit := True",
    "status": "proved",
    "goal": "AidingByLink w",
-   "proof": "exact .commercialLinking ha.a1 hf.f1 hf.f2",
+   "proof": "exact .commercialLinking (.stillPosted hf.f1 hf.f2) hf.f3 hf.f4 hf.f2",
    "doctrines_used": [
-    "link_aiding"
+    "link_aiding",
+    "upload_ongoing"
    ],
-   "note": "이 판결(전원합의체 다수의견, s126)이 세운 법리로 증명했다(자기 법리). 종전 2012도13748을 변경했다(s127). 반대의견은 전제로 쓰지 않았다. 원심 파기환송이며 고소 불요(s137)는 모델에 넣지 않았다.",
+   "note": "이 판결(전원합의체 다수의견, s126)이 세운 법리이고, 뒤의 2016도8040과 2021도10903이 스스로 적고 적용했다. 종전 2012도13748을 변경했다(s127). 반대의견은 전제로 쓰지 않았다. 원심 파기환송이며 고소 불요(s137)는 모델에 넣지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "link_aiding"
+    "link_aiding",
+    "upload_ongoing"
    ]
   }
  ]

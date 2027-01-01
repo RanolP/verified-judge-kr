@@ -172,8 +172,8 @@
    "set": "holdout",
    "old_expect": "notSupply",
    "old_note": "직접 판매 목적의 반출이 아니라 과세사업인 통조림 제조용 원료로 반출한 것이므로 반출 자체는 재화의 공급이 아니고 통조림 판매 시에 과세거래가 된다고 하여 피고 주장을 배척하였다.",
-   "goal": "¬ SelfSupply w",
-   "proof": "intro ⟨_, h⟩\nrcases h with ⟨h, _⟩ | ⟨h, _⟩ | h <;> (rw [hf.f1] at h; exact absurd h (by simp))",
+   "goal": "¬ Supplied w ∧ ¬ SelfSupply w",
+   "proof": "refine ⟨not_supplied_of_cause hf.f3 id, ?_⟩\nsimp [SelfSupply, hf.f1]",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s17",
@@ -191,12 +191,36 @@
      "src": "s16",
      "quote": "참치의 일부를 자신의 울산공장으로 반출",
      "prop": "w.object = some .movable"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "이 사건 선박을 이용하여 잡은 참치의 일부를 자신의 울산공장으로 반출",
+     "prop": "w.cause = some .interSite"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "use := some .otherSiteMaterial\nobject := some .movable",
-   "same_case_doctrine": []
+   "model": "use := some .otherSiteMaterial\nobject := some .movable\ncause := some .interSite",
+   "same_case_doctrine": [
+    "inter_site_not_supply"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17은 사업장 사이의 이동이 본래의 공급도 시행령 제15조의 자가공급도 아니라고 판단했고, 목표가 그 둘이다",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제15조 제2항",
+      "quote": "취득한 재화를 타인에게 직접 판매할 목적으로 다른 사업장에 반출하는 것은 재화의 공급으로 본다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "12568"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "inter_site_not_supply"
+   ]
   }
  ]
 }

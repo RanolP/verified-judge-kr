@@ -515,17 +515,21 @@
      "src": "s76",
      "quote": "소외인이 비록 동일한 이 사건 아파트에서 거주하였다고 하더라도 생계를 달리하는 것으로 각각 독립된 세대를 구성하는 것으로 보아야 할 것이다",
      "prop": "∀ o, o ∈ w.others → ¬ w.coLiving o",
-     "note": "판결문이 인정한 다른 자산은 동생의 아파트뿐이다. 법원의 가정적 판단('가사 피고의 주장처럼 …라고 하더라도')이지만 결론(s81)에서 처분이 위법한 이유로 다시 들었다."
+     "note": "판결문이 인정한 다른 자산은 동생의 아파트뿐이다. 법원의 가정적 판단('가사 피고의 주장처럼 …라고 하더라도')이지만 결론(s81)에서 처분이 위법한 이유로 다시 들었다.",
+     "disputed": true
     }
    ],
-   "goal": "Single w",
    "doctrines_used": [],
-   "status": "proved",
-   "proof": "obtain ⟨a, ow, ho, _, _⟩ := hf.f8\napply single_of_alone\nintro o hmem hc\nhave h9 := hf.f9 o hmem\nhave h1 := ha.a1 o hmem\nrcases hc.1 with h | h | h\n· rw [h9] at h\n  cases h\n· rw [h9] at h\n  cases h\n· exact h1 h.2",
+   "status": "unproved",
    "model": "decreeBefore := some 20618\ntransfer := some 20060517\nacquired := some 19991129\napartment := true\ninResArea := true\nprice := some 550000000\nothers := [{ owner := .family, acquired := some 20000615 }]\ncoLiving := fun _ => False",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨20000615, .family, ?_, ?_, ?_⟩, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
-   "note": "법원이 판단한 것은 1세대의 범위(동생이 같은 세대인지)뿐이므로 약한 목표 Single을 증명했다. 법원의 주된 이유(시행령 제154조 제2항 제1호: 30세 이상이면 주소가 같아도 각각 독립된 세대)는 어휘에 없어 옮기지 못했고, 예비적 이유(생계를 달리함)를 판단 전제로 받았다. OneHouse 전체는 증명하지 않았다: 서울 소재 주택이고 2004. 1. 1. 이후 양도여서 2년 거주(Res w 24)가 필요한데 판결문에 거주기간이 없다(양도 당시 거주 사실만 있음).",
-   "same_case_doctrine": []
+   "note": "법원이 판단한 것은 1세대의 범위(동생이 같은 세대인지)뿐이므로 약한 목표 Single을 증명했다. 법원의 주된 이유(시행령 제154조 제2항 제1호: 30세 이상이면 주소가 같아도 각각 독립된 세대)는 어휘에 없어 옮기지 못했고, 예비적 이유(생계를 달리함)를 판단 전제로 받았다. OneHouse 전체는 증명하지 않았다: 서울 소재 주택이고 2004. 1. 1. 이후 양도여서 2년 거주(Res w 24)가 필요한데 판결문에 거주기간이 없다(양도 당시 거주 사실만 있음). [검토] 순환이라 미증명으로 내렸다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "unproved_kind": "circular",
+   "unproved_reason": "결론 문장(s81) \"생계를 같이 한다고 볼 수 없어 독립된 세대\"를 그대로 전제(¬ coLiving)로 받아야만 Single w가 나온다. 다툰 점이 바로 그것이고 그 뒤에 규칙이 하는 일은 세대 밖 사람의 주택을 세지 않는다는 것뿐이다. 법원의 주된 이유(시행령 제154조 제2항 제1호: 30세 이상이면 각각 독립된 세대, s67)는 규칙에 없고, 이 판단은 가정적 이유다."
   }
  ]
 }

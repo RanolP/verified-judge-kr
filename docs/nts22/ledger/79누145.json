@@ -227,7 +227,11 @@
    "model": "tax := some .business\ndecidedOn := some 19770315\nobjectedOn := some 19770509",
    "same_case_doctrine": [
     "assessed_business_tax"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s26)은 부과결정을 기준으로 60일 안에 전심절차를 밟았다는 것이다. 부과결정이 소송의 대상이라는 s23-s25의 판단은 목표의 세목·결정일 요건에 들어 있다."
+   }
   }
  ]
 }

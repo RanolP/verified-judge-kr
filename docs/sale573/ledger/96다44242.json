@@ -115,12 +115,16 @@
     "structure_special"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f3\nhave _ := hf.f4\nexact atLeast60_of_structure w hf.f1 hf.f2",
+   "proof": "exact atLeast60_of_structure w hf.f1 hf.f2",
    "model": "basis := some .work\nworkKind := some .structure_\ndelivered := ⟨none, some 19920630⟩\nclause := none",
    "note": "법원은 1년이 아니라 5년 또는 10년이 적용된다고만 판단했다. 원고가 하자보수비를 청구한 날이 판결문에 없어 Timely는 쓰지 않았다(원심 선고일에서 미루어 짐작하지 않는다).",
    "same_case_doctrine": [
     "structure_special"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s9)은 1년의 제670조가 아니라 5년 또는 10년이 적용된다는 것뿐이다. 기간 안에 행사했는지는 판단하지 않았다"
+   }
   }
  ]
 }

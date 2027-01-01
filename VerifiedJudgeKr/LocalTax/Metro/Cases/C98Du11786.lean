@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 중과한다(중과 처분이 적법하다)
 [s8] 원문: "이는 사실상 본점을 이전한 경우에 해당한다고 할 수 없고, 따라서 이 사건 부동산등기는 등록세 중과요건을 결하게 되는 경우에 해당한다고 할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: hq_move_requires_closing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "구 지방세법(1998. 12. 31. 법률 제5615호로 개정되기 전의 것) 제138조 제1항 제3호 소정의 대도시 내에서의 지점 설치에 따른 부동산등기로 보아 등록세를 중과한 사실" -/
   f1 : w.lawBefore = some 5615
@@ -45,17 +47,16 @@ structure Findings (w : World) : Prop where
   f9 : w.regDate = some 19951025
   /-- [s7] 원문: "1996. 1. 13. 그 지점을 사업장으로 한 관광호텔업 사업자등록을 한 사실" -/
   f10 : w.branchRegistered = some true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
   /-- [s8] 원문: "지점 설치를 한 이 사건 부동산에 비로소 인적·물적 영업설비를 갖추었다는 것이므로" -/
-  a1 : w.branchSubstance
-  /-- [s8] 원문: "이는 사실상 본점을 이전한 경우에 해당한다고 할 수 없고" -/
-  a2 : w.branchIsMovedHq = some false
+  f11 : w.officeFacts = some .equipped
+  /-- [s7] 원문: "그 곳은 당시 원고 회사의 대표이사이던 소외인이 경영하던 식당일 뿐 원고의 영업을 위한 인적·물적 설비도 없었을 뿐만 아니라 거기에서는 아무런 사업도 하지 아니하고 있었던 사실" -/
+  f12 : w.oldHqEquipped = some false
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f13 : w.branchMoved = none
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w := by
+theorem holding (w : World) (hf : Findings w) : TriggerMet w := by
   simp only [TriggerMet, hf.f6]
-  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨ha.a1, Or.inl hf.f10⟩, by simp [MovedHqNotBranch, ha.a2]⟩
+  refine ⟨⟨.capital, hf.f8, Or.inr ⟨?_, Or.inl ⟨19951025, ?_, by decide⟩⟩⟩, ⟨by simp [hf.f11], Or.inl hf.f10⟩, by simp [MovedHqNotBranch, hf.f12], by simp [MovedBranchNotNew, hf.f13]⟩
   · simp [decreeHas, hf.f2]
   · simp [taxDate, hf.f5, hf.f9]
 
@@ -71,11 +72,11 @@ def model : World :=
     eventPlace := some .capital
     regDate := some 19951025
     branchRegistered := some true
-    branchSubstance := True
-    branchIsMovedHq := some false }
+    officeFacts := some .equipped
+    oldHqEquipped := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

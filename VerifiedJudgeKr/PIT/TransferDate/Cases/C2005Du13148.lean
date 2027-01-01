@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 처분이 전제한 양도·취득시기가 법령상 시기와 맞다(시기 판단에서 처분이 적법하다)
 [s19] 원문: "이와 같은 원심의 사실인정과 판단은 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: due_contract, estate_timing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -39,14 +41,16 @@ structure Findings (w : World) : Prop where
   f6 : w.firstPart = some 19960409
   /-- [s17] 원문: "제1회부터 제6회까지는 각 195,809,900원씩, 제7회부터 제60회까지는 각 299,245,100원씩, 제61회는 1,301,062,400원을 지급" -/
   f7 : w.nInst = some 61
+  /-- [s17] 원문: "할부기간은 60개월" -/
+  f8 : w.lastDue = some (.monthsAfterFirst 60)
+  /-- [s21] 원문: "이 사건 시설물의 상속재산 가액을 이 사건 건물과 따로 평가한 사실" -/
+  f9 : w.premise = some (.notAfter 19970309)
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "구 소득세법 시행규칙 제78조 제3항 소정의 장기할부조건부 판매계약에 해당하고" -/
-  a1 : Installment w 19960409
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : At w .firstPart := by
-  exact (Timing.instFirst 19960409 (Or.inl (by simp [decreeLacks, hf.f2])) ha.a1 hf.f6).toAt
+theorem holding (w : World) (hf : Findings w) : NoRegBefore w 19960409 → Lawful w := by
+  intro hr
+  have hi : Installment w 19960409 := by
+    refine ⟨newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide), Or.inr (Or.inr (Or.inl ⟨⟨by simp [decreeAllows, hf.f2], Or.inl (by decide)⟩, Or.inl (by simp [decreeLacks, hf.f2]), by simp [InstCount, hf.f7], by simp [InstSpan, hf.f6, hf.f8]⟩))⟩
+  exact (Timing.instFirst 19960409 (Or.inl (by simp [decreeLacks, hf.f2])) hi hf.f6 (fun _ => hr)).lawful hf.f9 (by simp [Premise.Fits])
 
 #assert_no_extra_axioms holding
 
@@ -58,18 +62,11 @@ def model : World :=
     contract := some 19960409
     firstPart := some 19960409
     nInst := some 61
-    lastDue := some 20010409 }
+    lastDue := some (.monthsAfterFirst 60)
+    premise := some (.notAfter 19970309) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · simp [model, World.base]
-  · refine ⟨⟨by simp [model, World.base], by simp [decreeAllows, model, World.base], Or.inl (by decide)⟩, Or.inr (Or.inr (Or.inl ⟨⟨by simp [decreeAllows, model, World.base], Or.inl (by decide)⟩, Or.inl (by simp [decreeLacks, model, World.base]), by simp [InstCount, model, World.base], by simp [InstSpan, model, World.base]⟩))⟩
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -126,7 +126,7 @@
      "name": "a1",
      "src": "s9",
      "quote": "이 사건 아파트단지 내 통행로는 현실적으로 불특정의 사람이나 차량의 통행을 위하여 공개된 장소로서 교통질서유지 등을 목적으로 하는 일반 교통경찰권이 미치는 공공성이 있는 곳이라 할 것이므로",
-     "prop": "w.openToPublic"
+     "prop": "OpenPlace w"
     }
    ],
    "doctrines_used": [],
@@ -138,7 +138,8 @@
     "proof": "exact ⟨Or.inl hf.f2, Or.inl hf.f3, Or.inr (Or.inr (Or.inr ⟨hf.f4, ha.a1⟩))⟩"
    },
    "model": "actDate := some 20090929\nvehicle := some .automobile\noperation := some .drove\nplace := some .premises\npenalty := some .art150\nopenToPublic := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]"
   }
  ]
 }

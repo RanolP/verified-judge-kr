@@ -156,7 +156,20 @@
    "status": "proved",
    "goal": "¬ ListedGovAgent w",
    "proof": "simp [ListedGovAgent, hf.f1]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "판단한 것은 원고가 제17호와 시행령 제38조 제5호의 단체인지뿐이고(s16~s20) s19의 결론도 그 법령이 정한 면제대상 용역이 아니라는 것이다",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제38조 제5호",
+      "quote": "인삼 및 인삼제품규제에관한법률에 의하여 설립된 인삼경작조합과 연합회",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "9233"
+     }
+    ]
+   }
   }
  ]
 }

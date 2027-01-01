@@ -32,10 +32,10 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고를 상대로 부당이득의 반환을 구하는 이 사건 소를 제기한 사실" -/
   f2 : w.claim = some .ownerUnjust
   /-- [s11] 원문: "국가 소유의 잡종재산인 이 사건 토지" -/
-  f3 : w.property = some .stateOwned
+  f3 : w.regime = .state
 
 theorem holding (w : World) (hf : Findings w) : CivilAllowed w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f3, hf.f1, hf.f2⟩
 
 #assert_no_extra_axioms holding
 

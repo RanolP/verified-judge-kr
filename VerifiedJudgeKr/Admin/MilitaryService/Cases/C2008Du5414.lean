@@ -40,7 +40,7 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: cancel_after_completion
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "해당 분야에 종사하지 않았다는 이 사건 처분사유" -/
   f1 : w.basis = some .outOfField
@@ -56,9 +56,12 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2007-12-12 선고 2007구합27424 · b9] 원문: "원고는 1977. 12. 31.생으로"
   상급심에서 파기·배척되지 않음: 원심이 제1심 이유를 그대로 인용했다(a11-a13). 처분의 경위로서 다툼 없는 사실(b32)이고 상고이유는 미종사 여부, 복무만료 뒤의 취소 가능성, 신뢰보호만 다투었다. -/
   f5 : w.birthOn = some 19771231
+  /-- [제1심 서울행정법원 2007-12-12 선고 2007구합27424 · b31] 원문: "이 사건 복무만료처분을 취소함과 동시에"
+  상급심에서 파기·배척되지 않음: 원심이 제1심 이유를 그대로 인용했다(a11-a13). 처분의 경위로서 다툼 없는 사실(b32)이고 상고이유는 미종사 여부, 복무만료 뒤의 취소 가능성, 신뢰보호만 다투었다. -/
+  f6 : w.completionCancelled = some true
 
 theorem holding (w : World) (hf : Findings w) : CancelAfterCompletion w := by
-  exact ⟨hf.f1, hf.f2, 20051101, 20070713, 19771231, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩
+  exact ⟨hf.f1, hf.f2, hf.f6, 20051101, 20070713, 19771231, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -69,10 +72,11 @@ def model : World :=
     isCancellation := some true
     completedOn := some 20051101
     disposedOn := some 20070713
-    birthOn := some 19771231 }
+    birthOn := some 19771231
+    completionCancelled := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

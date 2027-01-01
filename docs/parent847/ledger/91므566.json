@@ -313,7 +313,11 @@
     "final_judgment_breaks"
    ],
    "goal": "OpenAction w",
-   "proof": "exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inr (Or.inl hf.f7)))⟩"
+   "proof": "exact ⟨Or.inr hf.f1, Or.inr (Or.inr (Or.inr (Or.inl hf.f7)))⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심이 인지청구를 각하한 까닭은 친생추정뿐이고(s19-s21), 이 법원의 결론도 인지청구가 그 추정과 모순되지 않게 되었다는 것이다(s34). 본안은 환송했다(s35)."
+   }
   }
  ]
 }

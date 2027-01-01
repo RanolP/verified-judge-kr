@@ -25,20 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: provisional_execution
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "서울민사지방법원에 퇴직금등 청구소송을 제기하여" -/
   f1 : w.disputeInCourt = true
   /-- [s22] 원문: "이에 불복하여 항소를 제기하는 한편 같은달 10. 위 판결에서 지급을 명한 금액을 전액 위 소외인에게 지급하였는데" -/
   f2 : w.paidAfterAppealUnderProvisionalExecution = true
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
+  /-- [s22] 원문: "서울민사지방법원에 퇴직금등 청구소송을 제기하여" -/
+  f3 : w.disputedRetirementPay = true
   /-- [s22] 원문: "이는 가집행의 모면을 위하여 지급된 것으로" -/
-  a1 : ¬ w.voluntaryPayment
+  f4 : w.paymentMotive = some .avoidExecution
+  /-- [s22] 원문: "이 사건 원천소득세등부과처분을 한 사실" -/
+  f5 : w.collected = true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotIncomePayment w := by
-  exact ⟨hf.f1, hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : CollectionUnlawful w := by
+  exact .notIncome hf.f5 ⟨hf.f1, hf.f3, hf.f2, _, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +47,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotIncomePa
 def model : World :=
   { World.base with
     disputeInCourt := true
-    paidAfterAppealUnderProvisionalExecution := true }
+    paidAfterAppealUnderProvisionalExecution := true
+    disputedRetirementPay := true
+    paymentMotive := some .avoidExecution
+    collected := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

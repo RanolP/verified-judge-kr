@@ -836,16 +836,18 @@
      "prop": "w.subject = .property"
     },
     {
-     "name": "f2",
-     "src": "s27",
-     "quote": "이 사건 각 토지를 매수하고",
-     "prop": "w.cause = .sale"
-    },
-    {
      "name": "f3",
      "src": "s27",
      "quote": "매매대금을 모두 지급한 후",
-     "prop": "w.paidEarlier"
+     "prop": "w.paidEarlier",
+     "note": "다툼이 된 등기는 2012. 5. 10. 뒤의 것이다"
+    },
+    {
+     "name": "f4",
+     "src": "s31",
+     "quote": "원고가 소외인으로부터 별도의 매매계약에 따라 위 각 토지를 새로 취득하였기 때문이 아니고",
+     "prop": "w.sameDeal = some true",
+     "note": "원심이 정한 사실이고 대법원이 정당하다고 했다(s34)"
     }
    ],
    "assessments": [],
@@ -853,11 +855,14 @@
    "doctrines_used": [
     "later_registration"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
-   "model": "subject := .property\ncause := .sale\npaidEarlier := True",
+   "proof": "intro h\nsimp only [Liable, hf.f1] at h\nexact h.1 (Or.inl ⟨hf.f3, hf.f4⟩)",
+   "model": "subject := .property\npaidEarlier := True\nsameDeal := some true",
    "same_case_doctrine": [
     "later_registration"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

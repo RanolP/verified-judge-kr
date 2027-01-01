@@ -234,21 +234,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "territorial_patent"
-   ],
+   "doctrines_used": [],
    "model": "patentUnregisteredInKR := true\nasserted := .royalty\nobject := .patent",
    "conclusion": {
     "src": "s26",
     "quote": "법리를 오해하는 등의 잘못이 없다"
    },
    "status": "unproved",
-   "note": "종전 법리(.territorial)로 증명했고 2021두59908이 이 해석을 바꾸었다.",
-   "same_case_doctrine": [
-    "territorial_patent"
-   ],
+   "note": "종전에는 등록국 밖의 특허 사용을 관념할 수 없다는 해석으로 증명했고, 2021두59908이 이 해석을 바꾸었다.",
+   "same_case_doctrine": [],
    "unproved_kind": "no_facts",
-   "unproved_reason": "한·미 조세협약이 적용 대상 조약이라는 직접 문장이 인정사실·원심 소개·판단 문장에 없다(`claimed = .us`). 종전 근거는 s10의 \"법률에 따라 설립된 미국법인\"(국적)뿐이고, 한미조세협약을 드는 문장은 법령·법리 문장(s19, s22-s24)이며 판단 문장 s26은 \"조세조약\"이라고만 한다. 원심 서울고법 2019누10098은 PRECEDENT_KR에서 확인 못 함."
+   "unproved_reason": "한·미 조세협약이 적용 대상 조약이라는 직접 문장이 인정사실·원심 소개·판단 문장에 없다(`claimed = .us`). 종전 근거는 s10의 \"법률에 따라 설립된 미국법인\"(국적)뿐이고, 한미조세협약을 드는 문장은 법령·법리 문장(s19, s22-s24)이며 판단 문장 s26은 \"조세조약\"이라고만 한다. 원심 서울고법 2019누10098은 PRECEDENT_KR에서 확인 못 함. 이 판결의 법리도 2021두59908 전원합의체가 이 판결을 들어 변경했다."
   },
   {
    "id": "2019두47100-2",

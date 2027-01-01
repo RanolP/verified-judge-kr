@@ -224,7 +224,7 @@
    "unproved_reason": "Golf.propBuilding은 GolfMemberDef의 w.memberCourse = true(회원제 골프장의 부동산)를 요구한다. 판결문에는 회원제 골프장에 중과한다는 법령 문장(s12, s13)만 있고 이 사건 골프장이 회원제 골프장이라고 인정한 구절이 없다. 과세 물건이 건축물(w.object = .building)이라는 것도 살수시설을 건축물로 보는 법적 평가로만 나온다. 적용 법률 버전과 등록 대상 범위(GolfScope)만 부분 증명했다.",
    "partial": {
     "goal": "LawV w 4128 99999 19900101 99991231 ∧ LawV w 5615 99999 19990101 99991231 ∧ GolfScope w",
-    "proof": "refine ⟨by simp [LawV, inForce, hf.f1], by simp [LawV, inForce, hf.f1], Or.inr ⟨hf.f2, ha.a1, ha.a2⟩⟩"
+    "proof": "refine ⟨by simp [LawV, inForce, hf.f1], by simp [LawV, inForce, hf.f1], Or.inr ⟨hf.f2, Or.inl ⟨ha.a1, ha.a2⟩⟩⟩"
    },
    "model": "lawBefore := some 10221\ntax := .property\nground := .golf\nfacility := true\ngolfDirectUse := True\nregisterTarget := True",
    "same_case_doctrine": [

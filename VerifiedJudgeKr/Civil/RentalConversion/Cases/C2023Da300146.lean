@@ -40,8 +40,9 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고는 주택을 소유하고 있지 않으므로" -/
   f6 : w.tenantOwnsAtConv = some false
 
-theorem holding (w : World) (hf : Findings w) : HomelessTrack w := by
-  refine ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩
+theorem holding (w : World) (hf : Findings w) : w.conversionPurpose = some true → Eligible w := by
+  intro hp
+  refine ⟨hf.f2, Or.inr ⟨fun _ => hp, Or.inl ⟨.pub2021, by simp [Governs, basisLaw, hf.f1], by simp [TenancyOk, hf.f3], by simp [HouseholderReq], ?_⟩⟩⟩
   exact Or.inr (Or.inr ⟨hf.f3, hf.f4, Or.inl ⟨hf.f5, hf.f6⟩⟩)
 
 #assert_no_extra_axioms holding

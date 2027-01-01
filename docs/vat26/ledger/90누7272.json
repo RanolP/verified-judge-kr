@@ -361,18 +361,36 @@
     {
      "name": "f1",
      "prop": "w.activity = .facilityDonation",
-     "src": "s10",
-     "quote": "소외 극동건설주식회사에게 위 공사를 도급하여 위 회사가 원고의 부담하에 총공사비 금 2,739,020,000원을 들여 공사를 마친 사실"
+     "src": "s23",
+     "quote": "원고가 이 사건 항만시설을 축조하여 국가에 기부채납한 것"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "facilityNotLand"
+   ],
    "model": "activity := .facilityDonation",
    "status": "proved",
    "goal": "¬ LandExempt w",
    "proof": "simp [LandExempt, hf.f1]",
    "note": "s11: 부두 안벽상부공·도등시설물(항만시설)을 국가에 기부채납했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "facilityNotLand"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 판단한 것은 제12호의 토지의 공급인지뿐이다(s33 뒷부분, s34). 무상 공급인지는 -2가 다룬다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제1항 제12호",
+      "quote": "다음 각호의 재화 또는 용역의 공급에 대하여는 부가가치세를 면제한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273",
+      "note": "제12호는 \"토지\" 두 글자다"
+     }
+    ]
+   }
   }
  ]
 }

@@ -222,7 +222,20 @@
    "proof": "intro h\nhave h1 := hf.f1\nhave h2 := hf.f2\nhave h3 := hf.f3\ncases h <;> simp_all [OldRule, RuleV, DecreeV, inForce]",
    "model": "decreeBefore := some 14878\nruleBefore := some 668\nroomCount := some 31\nvenueExclusiveArea := some (.m2 8473400)\nroomArea := some (.m2 4620100)",
    "same_case_doctrine": [],
-   "note": "법원은 룸살롱 영업장소에 해당하지 않는다고만 판단했다. 1998년까지의 내무부령은 문언을 다 확인하지 못해 다른 호에 들지 않는다는 것(¬ Heavy w)은 사실만으로 증명할 수 없으므로, 법원이 판단한 호(룸살롱)에 들지 않는다는 것만 증명한다. 처분의 근거를 직접 말하는 문장이 없어 ground는 옮기지 않았고, 영업의 종류(venue)는 허가(유흥주점)와 현황(단란주점 형태)이 달라 옮기지 않았다."
+   "note": "법원은 룸살롱 영업장소에 해당하지 않는다고만 판단했다. 1998년까지의 내무부령은 문언을 다 확인하지 못해 다른 호에 들지 않는다는 것(¬ Heavy w)은 사실만으로 증명할 수 없으므로, 법원이 판단한 호(룸살롱)에 들지 않는다는 것만 증명한다. 처분의 근거를 직접 말하는 문장이 없어 ground는 옮기지 않았고, 영업의 종류(venue)는 허가(유흥주점)와 현황(단란주점 형태)이 달라 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18은 이 점포가 고급오락장의 하나인 룸살롱 영업장소에 해당하지 않는다고만 판단했다.",
+    "basis_law": [
+     {
+      "law": "지방세법 시행규칙",
+      "article": "제46조의2",
+      "quote": "별도의 반영구적으로 구획된 2개이상의 객실을 갖추고 유흥접객원으로 하여금 손님의 유흥을 돋우는 유흥주점으로서 전체적인 영업형태가 객실을 위주로 하는 룸살롱 및 요정 영업장소",
+      "file": "kr/지방세법/시행규칙.md",
+      "promulgation": "592"
+     }
+    ]
+   }
   }
  ]
 }

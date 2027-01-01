@@ -122,7 +122,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "위법하게 체포·감금된 상태",
-     "prop": "¬ w.custodyLawful"
+     "prop": "¬ w.custodyLawful",
+     "disputed": true
     }
    ],
    "goal": "RefusalExcepted w",
@@ -134,7 +135,10 @@
    "model": "lawBefore := some 7545\ninCustody := true\noperation := some .drove\ncustodyLawful := False",
    "same_case_doctrine": [
     "unlawful_arrest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

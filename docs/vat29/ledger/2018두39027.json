@@ -276,8 +276,9 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "토지사용기간 만료 후에는 원고에게 해당 건축물의 소유권을 무상으로 이전하기로 한 것",
-     "prop": "w.setting = .nonMoneyConsideration"
+     "quote": "각각 건축물을 신축하여 일정한 기간 동안 사용하면서 매년 토지사용료를 지급하고 토지사용기간 만료 후에는 원고에게 해당 건축물의 소유권을 무상으로 이전하기로 한 것",
+     "prop": "w.setting = .landLeaseWithReversion",
+     "note": "건물의 이전이 토지 임대의 대가인지는 원고가 다투었으므로 전제로 받지 않고 규칙에서 끌어낸다.(s37, s38)"
     },
     {
      "name": "f2",
@@ -288,17 +289,32 @@
     {
      "name": "f3",
      "src": "s11",
-     "quote": "2008년 제2기분",
-     "prop": "w.date = 20080701"
+     "quote": "2008년 제2기분과 2009년 제1기분",
+     "prop": "20080701 ≤ w.date ∧ w.date ≤ 20090630",
+     "note": "과세기간의 처음과 끝이다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega",
+   "proof": "simp only [MethodAllowed, hf.f1]\nintro h\nrcases h with h | h | ⟨_, h, _⟩\n· simp [hf.f2] at h\n· simp [hf.f2] at h\n· exact absurd (Nat.le_trans h hf.f3.2) (by decide)",
    "goal": "¬ MethodAllowed w",
-   "model": "setting := .nonMoneyConsideration\nbasis := .receivedValue\ndate := 20080701",
-   "doctrines_used": [],
-   "same_case_doctrine": []
+   "model": "setting := .landLeaseWithReversion\nbasis := .receivedValue\ndate := 20080701",
+   "doctrines_used": [
+    "reversionIsRent"
+   ],
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제13조 제1항 제2호",
+      "quote": "금전 이외의 대가를 받는 경우에는 자기가 공급한 재화 또는 용역의 시가",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "8826"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018두39027-3",

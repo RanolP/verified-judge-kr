@@ -80,7 +80,7 @@
    "court_conclusion": "lawful",
    "conclusion": {
     "src": "s8",
-    "quote": "원화를 기준으로 의제배당소득금액을 산정한다 하여 실질과세의 원칙에 반하거나 투자 원본을 침해한다고 볼 수 없다"
+    "quote": "모두 원화를 기준으로 하여야 하고"
    },
    "findings": [
     {
@@ -111,9 +111,13 @@
     "krw"
    ],
    "model": "foreignHolder := true\nevent := some .reduction\nincomeYear := some 1995",
-   "goal": "KrwBasis w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr ⟨_, hf.f3, by decide⟩⟩",
-   "note": "약한 목표. 이 판결이 스스로 세운 법리(s7)로 증명했다. 취득한 금전과 소요 금액은 판결문에 없어 의제배당이 생겼는지는 말하지 않는다. 실질과세 원칙이나 투자원본 보호에 어긋나지 않는다는 이유는 규칙으로 옮기지 않았다."
+   "goal": "w.specialCurrencyRule ≠ some true → KrwBasis w",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inr ⟨_, hf.f3, by decide⟩, h⟩",
+   "note": "이 판결이 스스로 세운 법리(s7)로 증명했다. 취득한 금전과 소요 금액은 판결문에 없어 의제배당이 생겼는지는 말하지 않는다. 실질과세 원칙이나 투자원본 보호에 어긋나지 않는다는 이유는 규칙으로 옮기지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s8)은 의제배당소득금액을 원화를 기준으로 산정하여야 한다는 것이고, 실질과세와 원본 불가침은 그 결론을 다툰 이유를 물리친 것이다. 통화에 관한 특별한 규정으로는 국제조세조정에관한법률 제17조만 다투어졌고 시행 전이라 배척되었다(s9)."
+   }
   }
  ]
 }

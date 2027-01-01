@@ -442,17 +442,30 @@
       "note": "원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다"
      },
      "note": "이의신청 결정의 내용이고 b16에 따라 피고들이 그대로 재산정했다"
+    },
+    {
+     "name": "f4",
+     "src": "b12",
+     "quote": "2005. 12. 2. 1주당 1,750원을 납입하고",
+     "prop": "w.giftDate = some 20051202",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다"
+     }
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate",
+   "model": "basis := some .capIncrease\nthirdPartyAllot := true\nvalBase := some .paymentDate\ngiftDate := some 20051202",
+   "goal": "PaymentDateRight w",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inl ⟨_, Or.inl hf.f4, by decide⟩⟩⟩",
+   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다. 법원이 말한 것은 신주가 저가로 발행되었는지를 판단하는 시가의 기준일(s14·s16)이고 목표는 이익을 셈하는 기준일이다. 둘을 잇는 걸음은 이 판결의 종합 해석(s14)에만 있어 약한 목표로 둔다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "payment_date"
-   ],
-   "goal": "PaymentDateRight w",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "note": "셈의 기준일이 납입일이라는 것만 증명했다(이사회 결의일이면 서지 않는다). 가산세의 정당한 사유는 목표에 없다."
+   ]
   }
  ],
  "lower_sources": [

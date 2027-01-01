@@ -153,11 +153,13 @@
    "old_expect": null,
    "old_note": null,
    "assessments": [],
-   "doctrines_used": [],
-   "court_conclusion": "untimely",
+   "doctrines_used": [
+    "late_appeal_no_revival"
+   ],
+   "court_conclusion": "suit_untimely",
    "conclusion": {
     "src": "s20",
-    "quote": "그때로부터 90일 이내에 행정심판을 청구하지도 않고 취소소송을 제기하지도 않았으므로"
+    "quote": "그때로부터 90일 이내에 행정심판을 청구하지도 않고 취소소송을 제기하지도 않았으므로, 그 후 2019. 8. 26.에야 제기된 이 사건 소는 제소기간을 경과하여 부적법하다"
    },
    "findings": [
     {
@@ -197,15 +199,40 @@
      "src": "s19",
      "quote": "원고에게 장해등급결정통지서를 우편으로 발송한 사실",
      "prop": "w.delivery = some .paper"
+    },
+    {
+     "name": "f7",
+     "src": "s20",
+     "quote": "2019. 8. 26.에야 제기된 이 사건 소",
+     "prop": "w.suedOn = some 20190826"
     }
    ],
    "status": "proved",
-   "model": "filed := some 20190708\nacted := some 20180605\nknown := some (.atLatest 20180614)\niacReview := some true\nkind := some .revoke\ndelivery := some .paper",
-   "note": "법원의 최종 결론은 취소소송의 제소기간 경과다. 법원은 심사청구를 행정심판이라 부르며 행정심판법 제27조의 90일(s20)과 180일(s22)이 모두 지났다고 했고, 산업재해보상보험법 제103조는 말하지 않았다. 전에는 \"다른 법률이 정한 기간이 없다\"(actedMonths = none)를 판결문 전체에서 받아 180일로 증명했으나, 판결문이 침묵했을 뿐 실제로는 다른 법률이 정한 절차여서 그 전제를 뺐다. 안 날(늦어도 2018. 6. 14.경)은 법원이 s19의 사실에서 추론해 인정한 것이고, 원고도 심사청구서에 같은 날을 적었다. \"2018. 6. 5.경\"은 앞뒤 한 달의 범위로 옮겼다. 2027-01 규칙 추가: 산업재해보상보험법 제103조 제3항의 90일로 증명한다(약한 목표). 있은 날부터 180일(s22)이 이 절차에 보충하여 적용되는지는 정하지 않는다. 처분이 당연무효라는 원고 주장은 증거가 부족하다고 배척됐다(s23).",
+   "model": "filed := some 20190708\nacted := some 20180605\nknown := some (.atLatest 20180614)\niacReview := some true\nkind := some .revoke\ndelivery := some .paper\nsuedOn := some 20190826",
+   "note": "법원의 최종 결론은 취소소송의 제소기간 경과다. 법원은 심사청구를 행정심판이라 부르며 행정심판법 제27조의 90일(s20)과 180일(s22)이 모두 지났다고 했고, 산업재해보상보험법 제103조는 말하지 않았다. 전에는 \"다른 법률이 정한 기간이 없다\"(actedMonths = none)를 판결문 전체에서 받아 180일로 증명했으나, 판결문이 침묵했을 뿐 실제로는 다른 법률이 정한 절차여서 그 전제를 뺐다. 안 날(늦어도 2018. 6. 14.경)은 법원이 s19의 사실에서 추론해 인정한 것이고, 원고도 심사청구서에 같은 날을 적었다. \"2018. 6. 5.경\"은 앞뒤 한 달의 범위로 옮겼다. 2027-01 점검: 목표를 심사청구만의 90일에서 심사청구(90일과, 불고지여도 적용되는 180일)와 취소소송(90일)이 모두 늦었다는 것으로 올렸다. 법원은 심사청구에 행정심판법 제27조를 적용했으나 규칙은 산업재해보상보험법 제103조 제3항을 쓴다(일수는 같다). 처분이 당연무효라는 원고 주장은 증거가 부족하다고 배척됐다(s23). 2027-01 검토: 안내가 없어 당연무효라는 원고의 주장을 법원이 배척했는데(s23) 목표는 그 점을 말하지 않는다. 심사청구가 산업재해보상보험법 제103조의 것이라는 점도 판결문이 직접 말하지 않는다. 그래서 목표가 약하다고 둔다.",
    "same_case_doctrine": [],
-   "goal": "IacPast w",
-   "proof": "obtain ⟨n, hn, hk⟩ := hf.f3\nhave key : ∀ x : Nat, x < 17 → dayNum (20180614 + x) + 90 + 10 < dayNum 20190708 := by decide\nrefine ⟨hf.f4, ⟨20190708, 20180614 + n, hf.f1, by decide, Or.inl (by simp [hk]), not_within_of w (key n (by omega))⟩, ?_, ?_⟩\n· simp [NoPeriod, hf.f5]\n· simp [NotRunning, hf.f6]",
-   "consistent_proof": "exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, ⟨0, by decide, rfl⟩, rfl, rfl, rfl⟩"
+   "goal": "IacSuitPast w",
+   "proof": "obtain ⟨n, hn, hk⟩ := hf.f3\nobtain ⟨a, ha', h1, h2⟩ := hf.f2\nhave key : ∀ x : Nat, x < 17 → dayNum (20180614 + x) + 90 + 10 < dayNum 20190708 ∧\n    dayNum (20180614 + x) + 90 + 10 < dayNum 20190826 := by decide\nhave keyA : ∀ x : Nat, 20180501 ≤ x → x ≤ 20180731 → dayNum x + 180 + 10 < dayNum 20190708 := by\n  intro x h1 h2\n  have e : dayNum 20190708 = 2490718 := by decide\n  rw [e]\n  have hy : x / 10000 = 2018 := by omega\n  have hq : (14 - x / 100 % 100) / 12 = 0 := by omega\n  have hc : x / 100 / 100 = x / 10000 := by omega\n  simp only [dayNum, hy, hq]\n  omega\nrefine ⟨hf.f4, ⟨20180614 + n, 20190708, 20190826, a, Or.inl (by simp [hk]), hf.f1, hf.f7, ha', by decide,\n  not_within_of w (key n (by omega)).1, not_within_of w (keyA a h1 h2), not_within_of w (key n (by omega)).2⟩, ?_, ?_⟩\n· simp [NoPeriod, hf.f5]\n· simp [NotRunning, hf.f6]",
+   "consistent_proof": "exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, ⟨0, by decide, rfl⟩, rfl, rfl, rfl, rfl⟩",
+   "strength": {
+    "basis_law": [
+     {
+      "law": "산업재해보상보험법",
+      "article": "제103조 제3항",
+      "quote": "심사 청구는 보험급여 결정등이 있음을 안 날부터 90일 이내에 하여야 한다",
+      "file": "kr/산업재해보상보험법/법률.md",
+      "promulgation": "15665"
+     },
+     {
+      "law": "행정소송법",
+      "article": "제20조 제1항",
+      "quote": "취소소송은 처분등이 있음을 안 날부터 90일 이내에 제기하여야 한다",
+      "file": "kr/행정소송법/법률.md",
+      "promulgation": "14839"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

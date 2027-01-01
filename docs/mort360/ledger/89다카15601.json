@@ -128,11 +128,16 @@
    "assessments": [],
    "model": "event := fun c => if c = .ownAuction then some 19840123 else none\ncommenced := some true\nprincipalOn := some 19840609",
    "doctrines_used": [
-    "fix_own"
+    "fix_own",
+    "fix_effect"
    ],
    "same_case_doctrine": [
+    "fix_effect",
     "fix_own"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.ownedAtStart = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
-  exact not_track_of_startOwned w hf.f1 (by decide) hf.f2
+  exact not_track_of_startOwned w hf.f1 (by decide) (fun h => nomatch h) hf.f2
 
 #assert_no_extra_axioms holding
 

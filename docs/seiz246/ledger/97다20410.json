@@ -109,7 +109,8 @@
    "old_note": "",
    "assessments": [],
    "doctrines_used": [
-    "exec_claim_irrelevant"
+    "exec_claim_irrelevant",
+    "conditional_claim"
    ],
    "court_conclusion": "stands",
    "conclusion": {
@@ -171,7 +172,10 @@
    "proof": "refine ⟨⟨hf.f8, Or.inr ⟨by simp [hf.f7], hf.f3⟩, Or.inl hf.f4, hf.f5.elim Or.inl (fun h => Or.inr (Or.inl h))⟩, by simp [hf.f6], ?_⟩\nintro o ho\nrw [hf.f6] at ho\ncases List.mem_singleton.mp ho\nexact trivial",
    "model": "order := some .transfer\nordered := some 19940427\nseized := some 55000000\nthirdServed := some true\nfinal := some true\nclaim := some .present\nobjections := [.execClaimGone]",
    "note": "피압류채권은 다툼 없이 있는 것으로 적혀 있으나 송달 때 임대차가 끝났는지는 말하지 않으므로 \"있었거나 기초 계약이 있었다\"로 약하게 옮겼다. 집행채권 소멸 사유는 법원이 직접 판단한 구절에서 옮겼다. 이 사건에서 주장된 것은 명령 뒤의 변제 등으로 집행채권이 8,000,000원만 남았다는 사정이고 법원은 그것을 가정해 판단했다. 추완항소와 채권양도의 우열은 영역 밖이다. 채권양도와의 우열은 무효 사유가 아니어서 목록에 넣지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

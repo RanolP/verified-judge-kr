@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 제재·처분의 사유(위반)가 있다
 [s10] 원문: "개정된 의료법 제52조 제1항 단서에 따라 그 면허를 반드시 취소하여야 할 것이고"
 
-이 판결이 스스로 세운 법리로 증명함: bankrupt_state, law_at_disposition, no_discretion
+이 판결이 스스로 세운 법리로 증명함: law_at_disposition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,8 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 처분 당시 여전히 파산선고를 받고 복권되지 아니한 상태에 있었던 원고" -/
   f3 : w.restored = some false
 
-theorem holding (w : World) (hf : Findings w) : MustRevoke w := by
-  exact ⟨20000202, hf.f1, Or.inl ⟨by decide, Or.inr ⟨by decide, ⟨19990904, hf.f2, by decide⟩, hf.f3⟩⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "그러한 원고의 신뢰가 개정된 의료법 규정의 적용에 관한 공익상의 요구와 비교·형량하여 더 보호가치 있는 것이라고 할 수 없다" -/
+  a1 : ¬ w.relianceOutweighs
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MustRevoke w := by
+  exact ⟨20000202, hf.f1, Or.inl ⟨by decide, Or.inr ⟨⟨by decide, ⟨19990904, hf.f2, by decide⟩, hf.f3⟩, Or.inr ha.a1⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +51,8 @@ def model : World :=
     bankruptOn := some 19990904
     restored := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

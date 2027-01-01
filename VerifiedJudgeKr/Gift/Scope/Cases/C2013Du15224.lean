@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세할 수 있다(처분을 받아들인다)
 [s13] 원문: "이러한 원심의 판단은 정당하고, 거기에 이중과세에 관한 법리를 오해한 위법이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: income_tax_recipient_only
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -63,7 +65,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s33] 원문: "시행령 제31조 제6항 제1호에서 정한 과세대상에 해당하지 않는 사실" -/
+  /-- [s34] 원문: "결손금 없는 법인에 재산을 증여하거나 결손법인에 과세대상에 이르지 않는 범위 내에서 재산을 증여한 경우에 해당" -/
   a1 : ¬ w.closed
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Holds w .comprehensive := by

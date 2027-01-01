@@ -69,7 +69,6 @@ structure Findings (w : World) : Prop where
   f2 : w.clause = some (.occurrence 12)
 
 theorem holding (w : World) (hf : Findings w) : ¬ ClauseLapsed w := by
-  have _ := hf.f1
   exact not_clauseLapsed_of_clause w _ hf.f2 (fun _ h => by cases h)
 
 #assert_no_extra_axioms holding

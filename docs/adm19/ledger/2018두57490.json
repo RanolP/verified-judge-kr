@@ -400,7 +400,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s29",
-    "quote": "위와 같이 취소된 부분에 대하여 무효확인이나 취소를 구하는 부분은 이미 소멸하고 없는 처분에 관하여"
+    "quote": "이미 소멸하고 없는 처분에 관하여 과거의 법률관계의 효력을 다투는 취지의 무효확인이나 취소를 구하는 것으로서 소의 이익이 없어 부적법하다"
    },
    "findings": [
     {
@@ -426,7 +426,10 @@
    "proof": "exact ⟨hf.f2, 5884163742, hf.f1, by decide⟩",
    "same_case_doctrine": [
     "cancelled_gone"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018두57490-2",
@@ -480,7 +483,10 @@
    "proof": "exact ⟨hf.f1, 20120302, 2431933071, 2431933071, hf.f2, by decide, hf.f3, 2163309945, hf.f4, by decide, hf.f5, by decide⟩",
    "same_case_doctrine": [
     "excess_over_net"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018두57490-3",
@@ -500,10 +506,11 @@
      "name": "f1"
     },
     {
-     "src": "s20",
-     "quote": "원고에 대하여 2006 사업연도 귀속분 법인세(가산세 포함) 부과처분",
+     "src": "s24",
+     "quote": "납세고지서에 구체적인 가산세의 내역과 산출근거를 적시하지 아니하는 하자가 있다는 이유로 2006년 법인세 부과처분 중 가산세",
      "prop": "w.second.noticed = some true",
-     "name": "f2"
+     "name": "f2",
+     "note": "2006년 법인세 부과처분이 납세고지서로 고지되었다는 것만 쓴다."
     },
     {
      "src": "s38",
@@ -516,19 +523,41 @@
      "quote": "2,163,309,945원의 감액경정처분",
      "prop": "w.itemDecrease = some 2163309945",
      "name": "f4"
+    },
+    {
+     "name": "f5",
+     "src": "s39",
+     "quote": "3차 경정처분으로 인한 법인세 증액분에 대하여 경정처분일인 2010. 12. 15.부터 90일 이내에 이의신청, 심사청구 등 전심절차를 거치지 않았다",
+     "prop": "w.priorUnappealed = some true"
+    },
+    {
+     "name": "f6",
+     "src": "s38",
+     "quote": "2012. 3. 2.자 2006년 법인세 부과처분",
+     "prop": "w.second.date = some 20120302"
+    },
+    {
+     "name": "f7",
+     "src": "s40",
+     "quote": "2006년 법인세 본세 부과처분 2,431,933,071원",
+     "prop": "w.claimed = some 2431933071"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "excess_over_net"
    ],
-   "model": "act := some (.determination .second)\nitemIncrease := some 2431933071\nitemDecrease := some 2163309945\nsecond := { noticed := some true }",
+   "model": "act := some (.determination .second)\nsecond := { noticed := some true, date := some 20120302 }\nitemIncrease := some 2431933071\nitemDecrease := some 2163309945\npriorUnappealed := some true\nclaimed := some 2431933071",
    "status": "proved",
-   "goal": "NetIncreaseReviewable w",
-   "proof": "exact ⟨hf.f1, hf.f2, 2431933071, 2163309945, hf.f3, hf.f4, by decide⟩",
+   "goal": "NetIncreaseReviewable w ∧ ExcessOverNetBarred w",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, 2431933071, 2163309945, hf.f3, hf.f4, by decide⟩,\n  hf.f5, 20120302, 2431933071, 2431933071, hf.f6, by decide, hf.f3, 2163309945, hf.f4, by decide, hf.f7, by decide⟩",
    "same_case_doctrine": [
     "excess_over_net"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장의 \"한도 내에서만\"은 늘어난 세액은 다툴 수 있고 그 한도를 넘는 부분은 다툴 수 없다는 두 뜻이어서 둘을 함께 증명한다."
   },
   {
    "id": "2018두57490-4",

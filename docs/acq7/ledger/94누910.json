@@ -128,37 +128,41 @@
      "name": "f1",
      "src": "s14",
      "quote": "이 사건 부동산을 이혼 위자료조로 취득한 것",
-     "prop": "w.subject = .property"
+     "prop": "w.cause = .paymentInKind"
     },
     {
      "name": "f2",
      "src": "s14",
-     "quote": "이 사건 부동산을 이혼 위자료조로 취득한 것",
-     "prop": "w.cause = .paymentInKind"
+     "quote": "원고 명의의 소유권이전등기를 말소",
+     "prop": "w.registeredOwn",
+     "note": "말소하기 전에 원고 명의의 등기가 있었다"
     },
     {
      "name": "f3",
      "src": "s14",
-     "quote": "원고 명의의 소유권이전등기를 말소",
-     "prop": "w.registeredOwn"
-    }
-   ],
-   "assessments": [
+     "quote": "원고가 소외 2에게 이 사건 부동산을 반환하기로 약정하고",
+     "prop": "w.postEvent = some .agreedRescission"
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s14",
-     "quote": "그 뒤 원고가 소외 2에게 이 사건 부동산을 반환하기로 약정하고 원인무효를 원인으로 한 소유권이전등기말소청구소송의 형식을 취하여",
-     "prop": "¬ w.contractVoid"
+     "quote": "그 뒤 원고가 소외 2에게 이 사건 부동산을 반환하기로 약정하고",
+     "prop": "w.postAfter = some true"
     }
    ],
-   "goal": "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+   "assessments": [],
+   "goal": "Acquired w ∧ ClaimStands w",
    "doctrines_used": [
-    "rescission_after"
+    "form",
+    "post_rescission"
    ],
-   "proof": "refine ⟨?_, ?_, ha.a1⟩ <;>\n  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
-   "model": "subject := .property\ncause := .paymentInKind\nregisteredOwn := True",
+   "proof": "refine ⟨?_, hf.f4, ?_⟩\n· simp only [Acquired, hf.f1]\n  exact ⟨hf.f2, by rw [hf.f1]; intro h; cases h⟩\n· simp only [hf.f3]\n  exact Or.inr (Or.inl hf.f2)",
+   "model": "cause := .paymentInKind\nregisteredOwn := True\npostEvent := some .agreedRescission\npostAfter := some true",
    "same_case_doctrine": [],
-   "note": "원고는 계약 해제·원인무효로 취득이 없다고 다퉜다. a1은 그 다툼에 대한 법원의 판단을 받은 것이다(표시)."
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "상고이유는 계약해제와 함께 원인무효도 내세웠고 법원은 둘 다 물리쳤다(s16). 증명은 반환 약정과 말소가 이미 성립한 조세채권에 영향이 없다는 데까지이고, 취득이 원인무효가 아니라는 판단은 끌어내지 못했다. 그래서 약한 목표로 둔다."
   }
  ]
 }

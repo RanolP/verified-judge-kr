@@ -242,14 +242,29 @@
    ],
    "goal": "Related w",
    "doctrines_used": [
-    "own_stake"
+    "own_stake",
+    "controlled_employee"
    ],
    "status": "proved",
    "proof": "refine ⟨.officerOfInvestee (some 1064) (some 7688), hf.f5, ?_⟩\nsimp [TieQualifies, NewAct, hf.f1, Art19, hf.f3, StakeOk]",
    "model": "lawBefore := some 11130\ndecreeBefore := some 22579\ndealDate := some 20101230\nties := [.officerOfInvestee (some 1064) (some 7688)]",
    "same_case_doctrine": [
+    "controlled_employee",
     "own_stake"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원고 1에 관한 본안 상고이유와 결론 문장 s31이 소외 1이 원고 1의 특수관계자라는 것뿐이다",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법 시행규칙",
+      "article": "제4조",
+      "quote": "임원ㆍ상업사용인 및 그 밖에 고용계약관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행규칙.md",
+      "promulgation": "169"
+     }
+    ]
+   }
   },
   {
    "id": "2015두52241-2",
@@ -261,7 +276,7 @@
     "src": "s30",
     "quote": "원고 2가 위 회사의 주주가 아닌 이상 소외 2는 원고 2의 특수관계자에 해당하지 않는다고 할 것이다"
    },
-   "note": "대법원은 원고 2 패소 부분을 파기환송했다. 소외 2를 특수관계자로 본 원심 판단(유일한 근거)이 서지 않는다는 것만 판단했으므로 약한 목표 GroundsFail로 옮겼다.",
+   "note": "대법원은 원고 2 패소 부분을 파기환송했다. 소외 2를 특수관계자로 본 원심 판단(유일한 근거)이 서지 않는다는 것만 판단했으므로 목표도 GroundsFail이다.",
    "findings": [
     {
      "name": "f1",
@@ -294,12 +309,16 @@
     "own_stake"
    ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht⟩ := hf.f4\nrefine ⟨by simp [ht], ?_⟩\nintro g hg\nsimp [ht] at hg\nsubst hg\nrefine ⟨Or.inl hf.f1, ?_⟩\ncases t <;> simp [TieQualifies, Art19, Art2_2, hf.f3, StakeOk]",
+   "proof": "obtain ⟨t, ht⟩ := hf.f4\nrefine ⟨by simp [ht], ?_⟩\nintro g hg\nsimp [ht] at hg\nsubst hg\nrefine ⟨hf.f1, ?_⟩\ncases t <;> simp [TieQualifies, Art19, Art2_2, hf.f3, StakeOk]",
    "model": "lawBefore := some 11130\ndecreeBefore := some 22579\ngrounds := [.direct (.officerOfInvestee (some 0) (some 6624))]",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, ⟨some 6624, rfl⟩⟩",
    "same_case_doctrine": [
     "own_stake"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s30이 원고 2가 주주가 아닌 이상 소외 2는 특수관계자가 아니라는 것뿐이고, 원심이 인정한 근거도 그 하나다(s32). 처분의 당부는 판단하지 않고 돌려보냈다"
+   }
   }
  ]
 }

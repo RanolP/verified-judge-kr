@@ -32,8 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고 포항시장은 2012. 3. 9." -/
   f3 : w.dispDate = 20120309
 
-theorem holding (w : World) (hf : Findings w) : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w := by
-  have h : ¬ Adverse w := by simp [Adverse, hf.f2]
+theorem holding (w : World) (hf : Findings w) : ¬ w.specialRefusal → ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w := by
+  intro hs
+  have h : ¬ Adverse w := by simp [Adverse, hf.f2, hs]
   exact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩
 
 #assert_no_extra_axioms holding

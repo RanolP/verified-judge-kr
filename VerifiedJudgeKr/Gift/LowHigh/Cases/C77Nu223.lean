@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세할 수 없다(처분이 위법하다)
 [s12] 원문: "원심의 위 판단은 당원 1973.3.13. 선고 73누6 판결에 따른 것으로서 동 판단을 위법하다고 할 수 없으며"
+
+**미증명** (circular): 다툰 점은 평가액 1,691원인 주식을 1,200원(70.96%)에 산 것이 현저히 저렴한 가액의 양수인지 하나인데, 그 답을 원심 판단의 결론 문장 그대로 전제로 받고 있었다. 1977. 1. 1. 전에는 수치 기준이 없고, 대법원이 따랐다고 한 73누6 판결의 원문은 저장소에 없어 기준을 끌어낼 수 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -39,14 +41,16 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "현저히 저렴한 가액의 대가로서 재산을 양도받은 경우에 해당하지 않는다고 봄이 상당하다고" -/
   a1 : ¬ w.grosslyLow
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Taxable w := by
+/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
+theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.grosslyLow → ¬ Taxable w := by
+  intro hl
   refine not_taxable_old_of_not_gap w hf.f1 ?_
   simp only [OldGap, hf.f2.2]
   rintro (⟨_, h⟩ | ⟨h, _⟩)
-  · exact ha.a1 h
+  · exact hl h
   · simp [From1977, dateFrom, hf.f2.1] at h
 
-#assert_no_extra_axioms holding
+#assert_no_extra_axioms partial_holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

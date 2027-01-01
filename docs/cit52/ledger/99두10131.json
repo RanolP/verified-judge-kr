@@ -183,16 +183,16 @@
      "prop": "¬ w.benefitConferred"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "have _ := hf.f3\nintro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "note": "영업권 대가를 '별도로 지급받지 아니한 사실'(s16)이 있으나 법원이 '아무런 대가 없이 양도한 것이 아니라' 주식발행초과금 납입에 갈음한 것이라고 보았으므로(s18) price = 0으로 옮기지 않았다. 양도일(1993. 12. 31. 24:00 기준, 협약은 12월 하순경)은 날짜가 하나로 정해지지 않아 actDate로 옮기지 않았다. '제4호 소정의 저가양도에 해당한다고 할 수 없다'는 판단은 시가 비교가 아니라 경제적 합리성에서 나온 것이어서 ¬ Below w로 옮기지 않았다.",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .transfer\ntiesFromTaxpayer := [.investee none 510]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨none, false, by simp [model]⟩⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 영업권을 대가를 따로 받지 않고 합작회사에 양도한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 저가양도(제4호)도 이익 분여(제9호)도 아니라는 판단(s18)은 합리성 판단에서 끌어낸 것이고 결론과 같은 말이다. 영업권이 주식발행초과금 2,081,632,653원의 납입에 갈음한 것이라는 판단은 있으나 영업권의 시가를 법원이 정하지 않았다(s19)."
   }
  ]
 }

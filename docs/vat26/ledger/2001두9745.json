@@ -89,30 +89,41 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "prop": "w.supplierForm = some .corporation",
-     "src": "s8",
-     "quote": "이 사건 번역출판계약은 원고와 소외 회사 사이에 체결된 것이고 그 저작권 사용료 역시 원서의 번역출판에 대한 대가로 소외 회사에게 귀속된 것으로"
-    },
-    {
      "name": "f2",
      "prop": "w.activity = .copyrightRoyalty",
      "src": "s6",
      "quote": "원고가 소외 회사에 저작권 사용료를 지급한 사실"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "personalOwnLabor"
+   "assessments": [
+    {
+     "name": "a1",
+     "prop": "w.supplierForm = some .corporation",
+     "src": "s8",
+     "quote": "이 사건 번역출판계약은 원고와 소외 회사 사이에 체결된 것이고 그 저작권 사용료 역시 원서의 번역출판에 대한 대가로 소외 회사에게 귀속된 것으로 봄이 상당하다고 할 것이므로",
+     "disputed": true,
+     "note": "원심이 반대로 본 점이다. 대법원이 계약 체결 경위, 계약서 문구, 사용료 액수의 차이 등을 감안해 내린 평가라 사실로 두지 않고 판단 전제로 옮겼다. 소외 회사가 일본국 출판법인임은 s6."
+    }
    ],
+   "doctrines_used": [],
    "model": "supplierForm := some .corporation\nactivity := .copyrightRoyalty",
    "status": "proved",
    "goal": "¬ PersonalService w",
-   "proof": "simp [PersonalService, OccasionalService, PerformancePayService, hf.f1, hf.f2]",
-   "note": "f1은 원심의 귀속 인정을 대법원이 기록에 의해 달리 인정한 사실 부분이다. 소외 회사가 일본국 출판법인임은 s6.",
-   "same_case_doctrine": [
-    "personalOwnLabor"
-   ]
+   "proof": "simp [PersonalService, OccasionalService, PerformancePayService, ha.a1, hf.f2]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s8)과 파기 사유(s9)는 저작권의 사용이 개인이 제공한 인적용역(제13호, 시행령 제35조 제1호)이 아니라는 것뿐이다",
+    "basis_law": [
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제35조 제1호",
+      "quote": "개인이 독립된 자격으로 용역을 공급하고 대가를 받는 다음에 규정하는 인적용역",
+      "via": "2001두9745 s7",
+      "note": "(아)목은 제1호에 있으므로 공급하고 대가를 받는 자가 개인이어야 한다"
+     }
+    ]
+   }
   }
  ]
 }

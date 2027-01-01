@@ -215,7 +215,7 @@
      "name": "f3",
      "src": "s29",
      "quote": "피고인은 이 사건 차량을 운전할 당시 적어도 혈중알코올농도 0.1% 이상의 술에 취한 상태에 있었다고 봄이 상당하다",
-     "prop": "∃ b, w.bac = some b ∧ 100 ≤ b",
+     "prop": "∃ b, w.bac = some (.found b) ∧ 100 ≤ b",
      "note": "0.1% → 100. 하한만 인정했다."
     },
     {
@@ -228,13 +228,13 @@
    "assessments": [],
    "doctrines_used": [],
    "status": "unproved",
-   "model": "actDate := some 20120922\noperation := some .drove\nbac := some 100\npenalty := some .art148_2",
+   "model": "actDate := some 20120922\noperation := some .drove\npenalty := some .art148_2\nbac := some (.found 100)",
    "same_case_doctrine": [],
    "unproved_kind": "no_facts",
    "unproved_reason": "제148조의2의 농도별 형은 자전거에 서지 않으므로 `Tier w t`에는 차가 자전거가 아니라는 사실(w.vehicle)이 필요하다. 인정사실 문장(s26)은 \"차량\"이라고만 하고, 승용차라는 말은 공소사실 요지(s8, 당사자 주장)에만 있다. 전제를 보태지 않고 미증명으로 둔다.",
    "partial": {
-    "goal": "TierInForce w 100 ∧ ∃ b, w.bac = some b ∧ 100 ≤ b",
-    "proof": "refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), hf.f3⟩\nsimp [Era2011, byVersion, hf.f1]"
+    "goal": "TierInForce w 100 ∧ BacAtLeast w 100",
+    "proof": "refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), ?_⟩\n· simp [Era2011, byVersion, hf.f1]\n· obtain ⟨b, hb, h⟩ := hf.f3\n  exact ⟨_, hb, h⟩"
    }
   }
  ]

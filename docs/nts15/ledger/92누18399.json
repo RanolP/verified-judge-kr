@@ -116,32 +116,45 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "양도소득",
-     "prop": "w.taxKind = some .event"
+     "quote": "원고에게 이 사건 양도소득세와 방위세를 부과한",
+     "prop": "w.tax = some .transferGain"
     },
     {
      "name": "f2",
      "src": "s10",
      "quote": "원고가 1987.7.23.과 같은해 8. 23. 이 사건 각 토지에 대한 자신의 소유지분을 양도한",
-     "prop": "w.eventDate = some 19870723"
+     "prop": "∀ c : Date, w.eventDate = some c → 19870723 ≤ c ∧ c ≤ 19870823",
+     "note": "두 번의 양도를 함께 말하려고 범위로 적었다."
     },
     {
      "name": "f3",
      "src": "s10",
      "quote": "1981.1.1. 부터 시행되어",
      "prop": "w.effectiveFrom = some 19810101"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "1989.8.1. 대통령령 제12767호로 폐지된 것",
+     "prop": "w.repealedOn = some 19890801"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "repealed_rule",
+    "transfer_event"
    ],
    "status": "proved",
-   "goal": "¬ RetroBreach w",
-   "proof": "exact no_retro_of_dates w 19870723 19810101 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)",
-   "model": "taxKind := some .event\neventDate := some 19870723\neffectiveFrom := some 19810101",
-   "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다.",
-   "same_case_doctrine": []
+   "goal": "¬ RetroBreach w ∧ ¬ RepealedRuleBreach w",
+   "proof": "refine ⟨no_retro_of_order w (fun c e hc he => ?_), no_repealed_of_dates w 19890801 hf.f4 (fun c hc => ?_)⟩\n· simp [completion, hf.f1, Tax.kind] at hc\n  rw [hf.f3] at he\n  cases he\n  exact Nat.le_trans (by decide) (hf.f2 c hc).1\n· simp [completion, hf.f1, Tax.kind] at hc\n  exact Nat.lt_of_le_of_lt (hf.f2 c hc).2 (by decide)",
+   "model": "tax := some .transferGain\neventDate := some 19870723\neffectiveFrom := some 19810101\nrepealedOn := some 19890801",
+   "note": "다툼은 삭제된 규정을 삭제 전의 양도에 적용할 수 있는가이다. 종전 목표(소급과세 아님)는 이 점을 말하지 않아 폐지된 규정의 적용이 아니라는 것까지 더했다. 법리의 근거는 뒤의 판결(2012재두299, 2019두39635)이고 2012재두299는 이 판결을 인용한다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10이 배척한 주장은 삭제된 규정의 적용이 조세법률주의나 불소급에 어긋난다는 것 하나이고, 결론도 그것뿐이다. 종전 법령의 적용을 막는 다른 경과규정(s9)은 주장도 판단도 없다"
+   }
   }
  ]
 }

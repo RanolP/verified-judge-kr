@@ -164,8 +164,8 @@
    "old_note": "대항요건은 대항력 유지를 위해서도 계속 존속해야 하므로, 임차인 소외 1이 2019. 12. 16. 임차주택의 소유권이전등기를 마친 이후 그 주민등록은 임대차의 유효한 공시방법이 될 수 없어 대항력은 소유권 취득 시 소멸하고 우선변제권도 상실된다. 따라서 보증약관 제22조 제1호에 따라 주택도시보증공사의 보증채무가 면책되었다고 본 원심을 유지하였다.",
    "court_conclusion": "unlawful",
    "conclusion": {
-    "src": "s25",
-    "quote": "위와 같은 원심판단은 받아들일 수 있고"
+    "src": "s24",
+    "quote": "임차인 소외 1이 이 사건 주택의 소유권을 취득함으로써 대항력과 우선변제권을 상실하였으므로"
    },
    "findings": [
     {
@@ -223,12 +223,15 @@
    ],
    "status": "proved",
    "model": "deposit := some 450000000\nsite := some .seoul\nregistered := some 20180412\nfixedDate := some 20180702\nregistrantOwned := some 20191216",
-   "note": "이 판결이 처음 말한 일반 법리(s22)로 증명했다. 2025다210305가 입주자에 관해 같은 말을 한다. 보증약관의 면책사유 해석은 증명에 들어 있지 않다.",
+   "note": "이 판결이 처음 말한 일반 법리(s22)로 증명했다. 2025다210305가 입주자에 관해 같은 말을 한다. 보증약관의 면책사유 해석은 증명에 들어 있지 않다. [강도 점검 2027-01] 결론 구절을 이 영역의 쟁점(대항력과 우선변제권의 상실)을 말한 원심 판단 구절로 바꿨다. s25가 그 판단을 받아들였다",
    "same_case_doctrine": [
     "owner_extinguishes"
    ],
    "goal": "OppBarred w ∧ PriBarred w",
-   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, 20180412, hf.f8, Or.inl hf.f6, by decide⟩\nexact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩"
+   "proof": "have hb : OwnerExtinguished w := ⟨hf.f1, 20191216, 20180412, hf.f8, Or.inl hf.f6, by decide⟩\nexact ⟨Or.inr (Or.inl hb), Or.inr (Or.inr (Or.inl hb))⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -30,8 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s18] 원문: "2004. 12. 28. 이 사건 부지에 대한 용도변경이 사실상 불가능한 상황으로 일단락된 이상" -/
   f2 : w.conditionMet = some false
 
-theorem holding (w : World) (hf : Findings w) : Outside w := by
-  exact Or.inr (.conditionPending (.inl hf.f1) hf.f2)
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s18] 원문: "용도변경이 성사될 경우에 지급받을 수 있는 나머지 매매대금" -/
+  a1 : w.contingent = true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Outside w := by
+  exact Or.inr (.conditionPending (.inl hf.f1) ha.a1 hf.f2)
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) : Outside w := by
 def model : World :=
   { World.base with
     item := .asset
-    conditionMet := some false }
+    conditionMet := some false
+    contingent := true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

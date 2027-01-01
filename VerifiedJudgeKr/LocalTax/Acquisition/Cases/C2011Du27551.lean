@@ -50,7 +50,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ClaimStands w := by
   refine ⟨?_, hf.f7, ?_⟩
   · simp only [Acquired, hf.f2]
-    exact Or.inr (Or.inl ⟨hf.f3, Or.inl hf.f1⟩)
+    exact Or.inr ⟨hf.f3, Or.inl hf.f1⟩
   · simp only [hf.f6]
     exact Or.inr (Or.inr ⟨20080910, 20090527, hf.f4, hf.f5, by decide⟩)
 

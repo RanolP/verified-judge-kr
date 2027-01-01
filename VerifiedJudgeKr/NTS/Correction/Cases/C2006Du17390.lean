@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 납세자의 주장을 받아들인다
 [s11] 원문: "당초 신고 세액에 대한 위법사유도 함께 주장할 수 있다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: absorption
+이 판결이 스스로 세운 법리로 증명함: absorption, raise_original
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.increaseMade = some true
 
 theorem holding (w : World) (hf : Findings w) : MayRaiseOriginalDefects w := by
-  exact hf.f2
+  exact ⟨⟨_, hf.f1⟩, hf.f2⟩
 
 #assert_no_extra_axioms holding
 

@@ -25,20 +25,23 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: burden
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제5조 제6호 (차)목" -/
   f1 : w.basis = .pit5swap
   /-- [s8] 원문: "1987.8.18. 양도한 사실" -/
   f2 : w.transferDate = some 19870818
-  /-- [s8] 원문: "위 원고가 위 부동산을 농지로 자경하였음을 인정할 만한 증거가 없으므로" -/
-  f3 : w.spells = []
 
-theorem holding (w : World) (hf : Findings w) : ¬ Requisite w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s8] 원문: "위 원고가 위 부동산을 농지로 자경하였음을 인정할 만한 증거가 없으므로" -/
+  a1 : ∀ s, s ∈ w.spells → s.tiller = .unknown ∨ s.tiller = .other
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Requisite w := by
   simp only [Requisite, hf.f1]
   intro h
-  obtain ⟨s, hs, _⟩ := h.2.2.2.2.2.1
-  simp [hf.f3] at hs
+  obtain ⟨s, hs, ⟨ht, _⟩, _⟩ := h.2.2.2.2.2.1
+  rcases ha.a1 s hs with h' | h' <;> rw [h'] at ht <;> exact ht
 
 #assert_no_extra_axioms holding
 
@@ -48,8 +51,8 @@ def model : World :=
     basis := .pit5swap
     transferDate := some 19870818 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

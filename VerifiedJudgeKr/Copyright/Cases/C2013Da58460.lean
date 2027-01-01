@@ -22,25 +22,25 @@ namespace I1
 법원의 결론: 공동저작물이 아님(결합저작물)
 [s12] 원문: "공동저작물이 아니라고 봄이 타당하다"
 
-이 판결이 스스로 세운 법리로 증명함: separable_contributions
+이 판결이 스스로 세운 법리로 증명함: lyrics_and_tune, separable_contributions
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "가사 부분과 편곡 부분을 각각 분리하여 이용할 수 있으므로" -/
-  a1 : ¬ w.contributionsInseparable
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "원고가 가사 부분을 새로이 창작하고, 소외 1과 소외 2(이하 ‘편곡자들’이라 한다)가 악곡 부분을 편곡함으로써 만들어진 것인 사실" -/
+  f1 : w.lyricsAndTuneByDifferentPeople
 
-theorem holding (w : World) (ha : Assessments w) : NotJointWork w := by
-  exact .separable ha.a1
+theorem holding (w : World) (hf : Findings w) : NotJointWork w := by
+  exact .lyricsAndTune hf.f1
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    contributionsInseparable := False }
+    lyricsAndTuneByDifferentPeople := True }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

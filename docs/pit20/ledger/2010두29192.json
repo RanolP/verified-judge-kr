@@ -330,13 +330,15 @@
      "name": "a1",
      "src": "s18",
      "quote": "되팔아 수익을 얻기 위해",
-     "prop": "w.profitPurpose"
+     "prop": "w.profitPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s18",
      "quote": "매매거래를 계속 반복한",
-     "prop": "w.continuity"
+     "prop": "w.continuity",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -349,7 +351,10 @@
    "note": "판단 전제는 대법원이 정당하다고 한 원심 판단이다.",
    "same_case_doctrine": [
     "business_test"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두29192-4",
@@ -374,13 +379,15 @@
      "name": "a1",
      "src": "s18",
      "quote": "되팔아 수익을 얻기 위해",
-     "prop": "w.profitPurpose"
+     "prop": "w.profitPurpose",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s18",
      "quote": "매매거래를 계속 반복한",
-     "prop": "w.continuity"
+     "prop": "w.continuity",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -395,7 +402,10 @@
    "same_case_doctrine": [
     "business_test",
     "buyer_position"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

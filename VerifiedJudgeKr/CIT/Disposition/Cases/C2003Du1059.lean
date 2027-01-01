@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s34] 원문: "원고 주주들이 지급받은 위 가지급금은 원고 회사의 골프장용 부지의 취득자금으로 소요된 것" -/
   f1 : w.fundUse = some .companyBusiness
 
-theorem holding (w : World) (hf : Findings w) : CompanyUse w := by
-  simp [CompanyUse, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ ActualTaxable w := by
+  simp [ActualTaxable, ActualChargeable, ActualDividend, ActualExempt, CompanyUse, hf.f1]
 
 #assert_no_extra_axioms holding
 
@@ -83,8 +83,8 @@ structure Assessments (w : World) : Prop where
   /-- [s50] 원문: "정상시가보다 높은 가격으로 매입함으로써" -/
   a1 : w.overpriced
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActualDividend w := by
-  refine ⟨hf.f1, ?_, ?_⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ActualExempt w → ActualDividend w := by
+  refine fun h => ⟨hf.f1, ?_, ?_, h⟩
   · simp [Received, hf.f2]
   · simp [Outflowed, hf.f2, ha.a1]
 

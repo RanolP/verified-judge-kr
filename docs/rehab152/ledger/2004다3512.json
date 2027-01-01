@@ -169,9 +169,9 @@
     {
      "name": "f4",
      "src": "s15",
-     "quote": "매월 1회씩 그 기성고에 따라 지급하기로 약정한 것이라고 보일 뿐, 중간공정(예컨대, 제작, 도장, 운송, 설치기성 등)을 완료할 때마다 완성된 부분의 기성고를 확정하고 그에 대한 공사대금을 지급하기로 한 것으로는 보이지 아니하므로",
-     "prop": "w.stagePriced = some false",
-     "note": "약정의 내용에 관한 원심의 사실인정이다. 상고이유가 채증법칙 위배로 다투었으나 대법원이 수긍했다. 개시 때 이행이 완료되지 않았다는 판단(같은 문장)은 쓰지 않았다"
+     "quote": "쌍방이 매월 1회씩 그 기성고에 따라 지급하기로 약정한 것",
+     "prop": "w.monthlyPay = some true",
+     "note": "약정의 내용은 s10(기성청구원을 매월 말 기준으로 작성)·s12(월별 기성)에 있고, 원심의 사실인정을 대법원이 수긍했다. 중간공정마다 확정해 지급하기로 한 것이 아니라는 평가는 옮기지 않고 규칙(progress_pay)에서 끌어낸다."
     },
     {
      "name": "f5",
@@ -182,14 +182,17 @@
    ],
    "assessments": [],
    "status": "proved",
-   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true\nprogressPay := some true\nstagePriced := some false\nworkAmended := some true",
+   "model": "act := .cra\ncommence := some 19980706\nnoAnswer := some true\nprogressPay := some true\nmonthlyPay := some true\nworkAmended := some true",
    "same_case_doctrine": [],
    "goal": "CommonClaim w",
    "doctrines_used": [
     "progress_pay"
    ],
    "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ?_))))))))))))))\nexact ⟨hf.f3, hf.f4, hf.f5⟩",
-   "note": "이 판결은 30일 무확답(제103조 제2항)으로 이행 선택을 보았고, 증명은 이 판결이 참조로 인용한 2002다65691의 길(관리인의 변경계약)을 따랐다. 두 판결의 사안은 세 가지 사실이 같다."
+   "note": "이 판결은 30일 무확답(제103조 제2항)으로 이행 선택을 보았고, 증명은 이 판결이 참조로 인용한 2002다65691의 길(관리인의 변경계약)을 따랐다. 두 판결의 사안은 세 가지 사실이 같다. (검토) 다툰 점은 공정별로 나누어 기성을 신청하기로 한 약정(s12)이 중간공정마다 확정해 지급하기로 한 것인지인데(s15), 증명은 매월 지급이라는 사실만 쓴다. 2002다65691에는 그런 약정이 없어 그 한 걸음의 근거는 이 판결뿐이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

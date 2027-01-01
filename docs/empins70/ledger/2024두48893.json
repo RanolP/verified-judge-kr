@@ -286,8 +286,8 @@
      "name": "f5",
      "src": "s12",
      "quote": "원고는 위 계획대로 대상 근로자 전원에게 휴직을 시행하였음을 이유로 피고에게 각 고용유지조치기간에 대한 고용유지지원금을 신청하였다",
-     "prop": "w.act = some .falseEntry",
-     "note": "휴직 대상 근로자가 휴직기간 중 일부에 출근해 근로했다는 사실은 s27·s36에 있다. 전원 휴직했다는 신청이 사실과 다르다는 것은 두 구절을 합해 읽은 것이다."
+     "prop": "w.act = some .claimedFullLeave",
+     "note": "신청한 내용만 옮겼다. 사실과 다르다는 것은 f4와 규칙(Deceptive)에서 나온다."
     },
     {
      "name": "f6",
@@ -305,13 +305,17 @@
     "fraud_amount_only"
    ],
    "status": "proved",
-   "proof": "obtain ⟨g, h1, h2⟩ := hf.f6\nsimp only [Ground, hf.f2]\nrefine ⟨⟨by simp [Addressee, hf.f3], by simp [Unqualified, hf.f4, hf.f1], Or.inl hf.f5⟩, g, g, h1, ?_, Int.le_refl g⟩\nsimp only [RefundCap, hf.f1, hf.f4]\nexact h2",
-   "model": "recipient := some .self\nreqFact := some .leaveUnderMonth\nact := some .falseEntry\nordered := some 1\ngrossPaid := some 1",
-   "note": "소외 1 등(소외 1~7)에 관한 부분이다. 다툰 점은 부정수급액이 실제 근무한 기간분인지 전액인지이고, 전액이라는 답은 휴직이 연속 1개월이 안 되었다는 사실(원심이 확정, s36)과 처분 내용에서 나온다. 추가징수도 같은 이유로 한꺼번에 판단되어 반환명령으로 적었다. 나머지 상고이유는 판단하지 않았으므로 약한 목표(Ground)로 했다. 모델의 금액 1원은 가정이 모순되지 않음을 보이려고 넣은 값이다.",
+   "proof": "obtain ⟨g, h1, h2⟩ := hf.f6\nsimp only [Ground, hf.f2]\nrefine ⟨⟨by simp [Addressee, hf.f3], by simp [Unqualified, hf.f4, hf.f1], Or.inr (Or.inr ⟨hf.f5, hf.f4⟩)⟩, g, g, h1, ?_, Int.le_refl g⟩\nsimp only [RefundCap, hf.f1, hf.f4]\nexact h2",
+   "model": "recipient := some .self\nreqFact := some .leaveUnderMonth\nact := some .claimedFullLeave\nordered := some 1\ngrossPaid := some 1",
+   "note": "소외 1 등(소외 1~7)에 관한 부분이다. 다툰 점은 부정수급액이 실제 근무한 기간분인지 전액인지이고, 전액이라는 답은 휴직이 연속 1개월이 안 되었다는 사실(원심이 확정, s36)과 처분 내용에서 나온다. 추가징수도 같은 이유로 한꺼번에 판단되어 반환명령으로 적었다. 나머지 상고이유는 판단하지 않았다. 모델의 금액 1원은 가정이 모순되지 않음을 보이려고 넣은 값이다.",
    "same_case_doctrine": [
     "continuous_month",
     "fraud_amount_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s37은 소외 1 등에 관해 받은 전액이 부정수급액이라는 것까지만 말하고, 나머지 상고이유는 s45에서 판단하지 않았다"
+   }
   },
   {
    "id": "2024두48893-2",

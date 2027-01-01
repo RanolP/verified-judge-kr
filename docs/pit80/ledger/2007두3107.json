@@ -137,7 +137,10 @@
    "model": "usedStandardExpense := true\nacquisitionTaxExcluded := true",
    "same_case_doctrine": [
     "purchase_cost"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

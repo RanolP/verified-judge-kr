@@ -25,17 +25,21 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: gift_statement
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "이 사건 증여세의 부과처분" -/
   f1 : w.tax = some .gift
   /-- [s23] 원문: "피고가 1983.11.15" -/
   f2 : w.noticeDate = some 19831115
-  /-- [s28] 원문: "이와 같은 계산명세가 기재되어 있지 아니함을 알 수 있고" -/
-  f3 : .statement ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s28] 원문: "이와 같은 계산명세가 기재되어 있지 아니함을 알 수 있고, 기록에 의하여도 피고가 이 사건 납세고지서에 이와 같은 계산명세서를 첨부하여 원고 법인에 통지하였다고 볼 자료를 찾아볼 수 없으므로" -/
+  a1 : .statement ∈ w.missing
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), Or.inl ha.a1, h .statement⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +50,8 @@ def model : World :=
     noticeDate := some 19831115
     missing := [.statement] }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

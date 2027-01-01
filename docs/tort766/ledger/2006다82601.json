@@ -743,14 +743,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
+    "art401_ten_years",
+    "audit_act_excluded",
     "not_tort_basis"
    ],
    "status": "proved",
-   "same_case_doctrine": [],
-   "goal": "¬ ShortLapsed w",
-   "proof": "exact not_short_of_basis w (by simp [hf.f1])",
+   "same_case_doctrine": [
+    "audit_act_excluded"
+   ],
+   "goal": "TenYearClaim w ∧ ¬ ShortLapsed w",
+   "proof": "exact ⟨hf.f1, not_short_of_basis w (by simp [hf.f1])⟩",
    "model": "basis := .directorThirdParty",
-   "note": "원심 a99(와 a90)가 이사들에 대한 청구원인이 상법 제401조임을 말해 basis를 채웠다. 시효기간 판단은 대법원이 s20에서 수긍했다. 외감법 제17조 제7항의 단기시효는 규칙이 다루지 않으므로 요건 목표 ¬ ShortLapsed w만 증명했다."
+   "note": "원심 a99(와 a90)가 이사들에 대한 청구원인이 상법 제401조임을 말해 basis를 채웠다. 대법원은 s20에서 시효기간이 10년이라는 원심 판단을 수긍했다. 외감법 제17조 제7항의 단기시효를 적용하지 않는 것은 규칙 TenYearClaim의 법리에 들어 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

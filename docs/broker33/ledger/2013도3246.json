@@ -249,7 +249,10 @@
     "client_not_joint"
    ],
    "goal": "¬ Violation w ∧ ¬ JointlyGuilty w",
-   "proof": "refine ⟨fun v => ?_, fun j => j.2 ⟨hf.f3, Or.inl hf.f2⟩⟩\nsimp only [Violation, hf.f2] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2.1"
+   "proof": "refine ⟨fun v => ?_, fun j => j.2 ⟨hf.f3, Or.inl hf.f2⟩⟩\nsimp only [Violation, hf.f2] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2.1",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2013도3246-2",
@@ -293,7 +296,10 @@
     "client_not_joint"
    ],
    "goal": "¬ Violation w ∧ ¬ JointlyGuilty w",
-   "proof": "refine ⟨fun v => ?_, fun j => j.2 ⟨hf.f3, Or.inr hf.f2⟩⟩\nsimp only [Violation, hf.f2] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2"
+   "proof": "refine ⟨fun v => ?_, fun j => j.2 ⟨hf.f3, Or.inr hf.f2⟩⟩\nsimp only [Violation, hf.f2] at v\nexact not_brokerageAct_of_principal w hf.f1 v.2.2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

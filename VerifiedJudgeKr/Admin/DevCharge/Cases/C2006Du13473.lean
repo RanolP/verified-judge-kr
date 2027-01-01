@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 개발이익환수에 관한 법률 시행령(1994. 9. 1. 대통령령 제14373호로 개정되기 전의 것) 제5조" -/
   f1 : ∃ l, w.levyReliefLaw = some l ∧ l < 19940901
-  /-- [m1] 원문: "구 농업협동조합법(2004. 12. 31. 법률 제7273호로 개정되기 전의 것) 제8조" -/
+  /-- [s8] 원문: "농협법이 새로이 제정되어 2000. 7. 1.부터 시행되고 있는 이상" -/
   f2 : w.coopLaw = some .agri2000
 
 theorem holding (w : World) (hf : Findings w) : CoopLawFirst w := by

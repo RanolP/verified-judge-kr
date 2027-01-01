@@ -165,21 +165,26 @@
    "assessments": [],
    "doctrines_used": [
     "addition_slip",
+    "slip_meaning",
     "absorb",
     "contest_first",
     "unnotified"
    ],
    "model": "act := some (.determination .second)\nsecondAddition := some 17163480\nmiddleNoticed := some false",
    "status": "proved",
-   "goal": "Reviewable w ∧ CanContestFirst w",
-   "proof": "exact ⟨.increase hf.f1 (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3), hf.f1, .additionOnSlip 17163480 hf.f2 (by decide) hf.f3⟩",
+   "goal": "Reviewable w ∧ Barred { w with act := some (.determination .first) } ∧ CanContestFirst w",
+   "proof": "exact ⟨.increase hf.f1 (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3), .absorbed rfl (.additionOnSlip 17163480 hf.f2 (by decide) hf.f3),\n  hf.f1, .additionOnSlip 17163480 hf.f2 (by decide) hf.f3⟩",
    "note": "first는 1992. 1. 4. 제1차 처분, second는 1993. 8. 5. 제3차 처분. 제3차 결정 총액은 제1차보다 적지만 s12-s13이 고지서의 객관적 의미에 따라 제1차에 대한 추가로 보았다.",
    "same_case_doctrine": [
     "absorb",
     "addition_slip",
     "contest_first",
+    "slip_meaning",
     "unnotified"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

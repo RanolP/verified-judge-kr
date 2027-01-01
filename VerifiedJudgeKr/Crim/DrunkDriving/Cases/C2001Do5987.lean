@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s8] 원문: "원심이 같은 취지에서 음주측정불응죄가 성립하지 않는다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: suspicion
+이 판결이 스스로 세운 법리로 증명함: sensor_alone
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.actDate = none
@@ -35,15 +35,17 @@ structure Findings (w : World) : Prop where
   f3 : w.penalty = some .art107_2
   /-- [s8] 원문: "경찰관의 호흡측정기에 의한 음주측정 요구에 불응한 사실이 인정되나" -/
   f4 : w.request = some .breathalyzer ∧ w.response = some .refused
+  /-- [s8] 원문: "음주운전 일제단속과정의 음주감지기에 의한 시험에서" -/
+  f5 : w.checkpoint = true
+  /-- [s8] 원문: "음주감지기에 의한 시험에서 음주반응이 나타났음에도" -/
+  f6 : w.sensorPositive = true
+  /-- [s8] 원문: "주취운전자 정황진술보고서에는 음주측정요구 당시 피고인의 언행상태, 보행상태, 혈색이 모두 정상이었다고 기재되어 있는 점" -/
+  f7 : w.looksSober = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "술에 취한 상태에 있다고 인정할 만한 상당한 이유가 있었다고 보기는 어려우므로" -/
-  a1 : ¬ w.suspicion
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Refusal w := by
+  have hs : ¬ Suspicion w := fun h => h.2 ⟨by simp [Std05, byVersion, OldPenalty, hf.f1, hf.f2, hf.f3], hf.f5, hf.f6, hf.f7⟩
   refine not_refusal_of_not_subject w ?_
-  simp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, hf.f3, ha.a1]
+  simp [RefusalSubject, Art109Era, byVersion, hf.f1, hf.f2, hf.f3, hs]
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +54,13 @@ def model : World :=
   { World.base with
     penalty := some .art107_2
     request := some .breathalyzer
-    response := some .refused }
+    response := some .refused
+    checkpoint := true
+    sensorPositive := true
+    looksSober := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

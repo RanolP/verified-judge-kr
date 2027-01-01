@@ -21,29 +21,20 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s56] 원문: "그로부터 5년 내인 2018. 5. 16. 원고가 이 사건 소를 제기한 이상 장기소멸시효가 완성되었다고 보기는 어렵다"
+
+이 판결이 스스로 세운 법리로 증명함: seized_destroyed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고는 2018. 5. 16. 이 사건 폐기처분과 공표행위가 불법행위에 해당한다고 주장하면서 이 사건 손해배상청구의 소를 제기하였다" -/
   f1 : w.claimDate = some 20180516
-  /-- [s19] 원문: "이 사건 폐기처분과 공표행위가 불법행위에 해당한다고 주장하면서 이 사건 손해배상청구의 소를 제기하였다" -/
-  f2 : w.basis = .tort
+  /-- [s19] 원문: "환송심에서 같은 취지로 무죄판결이 선고되어 2015. 5. 21. 확정되었고, 원고는 2018. 5. 16. 이 사건 폐기처분과 공표행위가 불법행위에 해당한다고 주장하면서" -/
+  f2 : w.seizedAcquittalOn = some 20150521
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s56] 원문: "그로 인한 원고의 손해배상청구권의 장기소멸시효는 형사재판에서 무죄판결이 확정되어 손해의 결과발생이 현실적인 것으로 된 2015. 5. 21.부터 진행된다고 봄이 상당하고" -/
-  a1 : w.tortOn 20150521
-  /-- [s56] 원문: "그로 인한 원고의 손해배상청구권의 장기소멸시효는 형사재판에서 무죄판결이 확정되어 손해의 결과발생이 현실적인 것으로 된 2015. 5. 21.부터 진행된다고 봄이 상당하고" -/
-  a2 : ∀ t, w.tortOn t → 20150521 ≤ t
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
-  apply not_long_of_tort w 20180516 hf.f1
-  intro t ht
-  have h := ha.a2 t ht
-  have h5 : 5 ≤ longYears w := by unfold longYears; split <;> decide
-  show 20180516 ≤ t + longYears w * 10000
-  exact Nat.le_trans (by decide) (Nat.add_le_add h (Nat.mul_le_mul_right 10000 h5))
+theorem holding (w : World) (hf : Findings w) : LongInTime w := by
+  refine ⟨20180516, hf.f1, not_longDone_of_unrealized (n := 20150521) (fun e he => .seizedDestroyed _ hf.f2 he) ?_⟩
+  exact Nat.le_trans (by decide) (Nat.add_le_add_left (Nat.mul_le_mul_right 10000 (five_le_longYears w)) 20150521)
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +42,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLaps
 def model : World :=
   { World.base with
     claimDate := some 20180516
-    tortOn := fun d => d = 20150521 }
+    seizedAcquittalOn := some 20150521 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

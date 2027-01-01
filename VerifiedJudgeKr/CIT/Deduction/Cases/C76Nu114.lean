@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "금 5,080,997원을 1972.8.3 후에 사채권자에게 임의로 변제" -/
   f2 : w.repaidAfterDischarge = true
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .dischargedLoan hf.f1 hf.f2
+theorem holding (w : World) (hf : Findings w) : DischargedLoanBarred w := by
+  exact ⟨hf.f1, hf.f2, .dischargedLoan hf.f1 hf.f2⟩
 
 #assert_no_extra_axioms holding
 

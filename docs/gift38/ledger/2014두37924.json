@@ -159,7 +159,9 @@
    "old_note": "대법원은 금전의 무상대여에 따른 이자 상당액 이익은 제42조 제1항 제2호의 '무상으로 용역을 제공받음으로써 얻은 이익'에 해당하지 않고, 제41조의4 제1항과 제42조 제1항 제1호가 특수관계 없는 자 간 금전 무상대여를 과세대상에서 제외하는 한계를 설정하였으므로 제2조 제3항으로도 과세할 수 없다고 보아 처분이 위법하다는 원심을 지지하고 상고를 기각하였",
    "court_conclusion": "unlawful",
    "doctrines_used": [
-    "loan_not_service"
+    "loan_not_service",
+    "complete_limit",
+    "loan_limit"
    ],
    "conclusion": {
     "src": "s23",
@@ -184,14 +186,20 @@
      "name": "a1",
      "src": "s22",
      "quote": "특수관계에 있지 아니한 소외인",
-     "prop": "¬ w.related"
+     "prop": "¬ w.related",
+     "disputed": false
     }
    ],
    "status": "proved",
    "goal": "¬ Lawful w ∧ ¬ GeneralClauseOk w",
    "proof": "refine ⟨fun h => ?_, fun h => h.2.1 ⟨hf.f2, ha.a1⟩⟩\nhave := h.serviceNotLoan hf.f1\nrw [hf.f2] at this\nexact Bool.noConfusion this",
    "model": "basis := some .useService\nmoneyLoanFree := true\nrelated := False",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
+    "complete_limit",
+    "loan_limit",
     "loan_not_service"
    ]
   }

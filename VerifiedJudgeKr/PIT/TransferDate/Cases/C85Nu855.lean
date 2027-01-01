@@ -42,8 +42,8 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 토지를 한국도시개발주식회사에 금 201,316,000원에 매도하고" -/
   f8 : w.kind = .sale
 
-theorem holding (w : World) (hf : Findings w) : At w .firstPart := by
-  exact (Timing.oldFirstPart 19770510 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f5).toAt
+theorem holding (w : World) (hf : Findings w) : Timing w .firstPart 19770510 := by
+  exact .oldFirstPart 19770510 (by simp [OldAct, Lacks, keyBefore, hf.f3]) hf.f5
 
 #assert_no_extra_axioms holding
 

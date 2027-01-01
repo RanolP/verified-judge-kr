@@ -25,18 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: docs_not_required
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "일본에 있는 거래처로 수출한 다음, 그 수출대금은" -/
   f1 : w.outbound = some .sale
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "재화를 일본으로 수출한 사실이 확인되므로" -/
-  a1 : w.exportConfirmed
+  f2 : w.exportProven = some true
+  /-- [s9] 원문: "영세율 첨부서류를 제출하지 아니한 채" -/
+  f3 : w.documentsSubmitted = some false
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ZeroRated w := by
-  have h : ExportSupply w := ⟨hf.f1, Or.inr ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : ZeroRated w := by
+  have h : ExportSupply w := Or.inl ⟨hf.f1, Or.inr hf.f2⟩
   simp [ZeroRated, h]
 
 #assert_no_extra_axioms holding
@@ -45,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ZeroRated w
 def model : World :=
   { World.base with
     outbound := some .sale
-    exportConfirmed := True }
+    exportProven := some true
+    documentsSubmitted := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

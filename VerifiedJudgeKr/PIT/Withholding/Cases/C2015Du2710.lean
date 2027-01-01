@@ -40,8 +40,8 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "원고 본점으로부터의 차입금" -/
-  f1 : w.foreignControllingLender = true
+  /-- [s14] 원문: "원고 지점은 2010 사업연도에 원고 본점으로부터의 차입금" -/
+  f1 : w.lender = some .foreignHeadOffice
   /-- [s13] 원문: "금융업을 영위하고 있다" -/
   f2 : w.financialBusiness = true
   /-- [s30] 원문: "원고 본점의 출자지분의 6배를 초과한 사실" -/
@@ -60,7 +60,7 @@ theorem holding (w : World) (hf : Findings w) : ThinCapDutyArisen w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    foreignControllingLender := true
+    lender := some .foreignHeadOffice
     financialBusiness := true
     borrowedOverEquityTimes := some 6
     interestPaidToLender := true

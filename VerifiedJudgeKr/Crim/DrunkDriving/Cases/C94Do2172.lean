@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s9] 원문: "피고인에게 무죄를 선고한 제1심판결을 유지하였는 바, 원심의 위와같은 사실인정과 판단은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: evidence_request
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -38,14 +40,16 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "그 곳에서 피고인에게 음주측정을 요구하였으나 피고인이 이에 불응하였다는 사실" -/
   f6 : w.response = some .refused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "경찰관의 음주측정요구는 그 요구경위에 비추어 교통안전과 위험방지의 필요성을 위한 것이 아니라 이미 저지른 음주운전의 증거확보를 위한 것으로서" -/
   a1 : ¬ w.safetyNeed
+  /-- [s9] 원문: "이미 저지른 음주운전의 증거확보를 위한 것으로서 도로교통법 제41조 제2항 소정의 요건이 결여된 부적법한 것이라 할 것이므로" -/
+  a2 : w.safetyOnlyLaw
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Refusal w := by
   refine not_refusal_of_not_ground w ?_
-  simp [RequestGround, SuspicionGround, byVersion, hf.f1, hf.f2, hf.f3, ha.a1]
+  simp [RequestGround, SuspicionGround, byVersion, hf.f1, hf.f2, hf.f3, ha.a1, ha.a2]
 
 #assert_no_extra_axioms holding
 
@@ -55,10 +59,11 @@ def model : World :=
     penalty := some .art107_2
     vehicle := some .automobile
     operation := some .drove
-    response := some .refused }
+    response := some .refused
+    safetyOnlyLaw := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -141,30 +141,54 @@
      "src": "s9",
      "quote": "지급사유발생일인 퇴직일",
      "prop": "w.endKind = some .retire"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s9",
-     "quote": "1992.9.28. 수원지방법원에서 위 회사에 대하여 회사정리절차 개시결정이 내려지고 위 회사의 관리인으로 피고인 D가 선임된 사실을 알 수 있으므로, 피고인 A로서는 위 정리절차 개시결정과 동시에 위 회사 사업의 경영과 재산에 대한 관리처분 등의 권한을 상실하게 되었다고 할 것이고, 따라서 위 피고인에 대한 공소사실 기재의 각 퇴직 근로자들에게 지급할 금원 중 위 정리절차 개시결정 후에 지급사유 발생일로부터 14일이 경과하게 되는 부분에 대하여는 위 피고인에게 그 체불로 인한 죄책을 물을 수 없다고 보아야 할 것인데, 원심판결과 원심이 인용한 제1심판결 이유에 의하면 원심은, 위 정리절차 개시결정 후에야 지급사유 발생일인 퇴직일로부터 14일이 경과하게 되는, 즉 위 정리절차 개시결정시까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한",
-     "prop": "WithinPeriod w 19920928"
+     "quote": "위 회사에 대하여 회사정리절차 개시결정이 내려지고",
+     "prop": "w.authEvent = some .reorganization"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "위 정리절차 개시결정시까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한",
+     "prop": "w.lostInPeriod = true",
+     "note": "근로자 6명의 퇴직일은 판결문에 없고, 법원이 개시결정일과의 앞뒤만 적었다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.blameSpecial = none"
     }
    ],
+   "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
     "accrual",
-    "authority_at_due"
+    "authority_at_due",
+    "loss_by_law"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f4\nrefine exempt_of_lostAuthority w (Or.inr ?_)\nsimp only [hf.f3]\nexact ha.a1",
-   "model": "role := some .corpRep\nauthLost := some 19920928\nendKind := some .retire\nendDate := some 19920920",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, WithinPeriod] <;> decide",
-   "note": "근로자 6명의 퇴직일이 판결문에 없어 14일의 말일을 계산할 수 없다. 법원이 '개시결정시까지 퇴직일로부터 아직 14일이 경과하지 아니한' 근로자라고 적은 구절을 WithinPeriod w 19920928(1992. 9. 28.이 14일의 말일 이전) 그대로 전제(a1)로 받았다. 이것은 평가라기보다 날짜에 관한 사실이지만 World에 퇴직일 없이 이를 적는 값 필드가 없어 규칙 술어로 받은 것이다. 모델의 퇴직일 1992. 9. 20.은 가정이 모순되지 않음을 보이는 예시일 뿐 판결문의 값이 아니다. 지급권한 상실일은 정리절차 개시결정일로 옮겼다(법원: 개시결정과 동시에 권한을 상실).",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nhave _ := hf.f4\nexact exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inr ⟨by simp [hf.f7], Or.inl hf.f6⟩⟩",
+   "model": "role := some .corpRep\nauthLost := some 19920928\nendKind := some .retire\nauthEvent := some .reorganization\nlostInPeriod := true",
+   "note": "근로자 6명의 퇴직일이 판결문에 없어 14일의 말일을 계산할 수 없다. 법원이 '개시결정시까지 퇴직일로부터 아직 14일이 경과하지 아니한' 근로자라고 적은 날짜 사실을 그대로 옮겼다(f6, 2027-01. 전에는 규칙 술어 WithinPeriod를 판단 전제로 받았다). 정리절차 개시결정으로 대표이사가 지급권한을 잃는다는 것은 구 회사정리법 제53조와 법리(loss_by_law)로 끌어낸다. 날짜의 앞뒤는 원심·제1심 판결 이유를 보고 대법원이 적은 것이고 상고이유가 아니라 직권으로 본 부분이다.",
    "same_case_doctrine": [
     "accrual",
-    "authority_at_due"
-   ]
+    "authority_at_due",
+    "loss_by_law"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "회사정리법",
+      "article": "제53조",
+      "quote": "위 법 제53조에 의하여 회사 사업의 경영과 재산의 관리 및 처분을 하는 권한이 그 관리인에게 전속하게 된",
+      "via": "86도830 s10"
+     }
+    ]
+   }
   },
   {
    "id": "94도1477-2",
@@ -194,30 +218,54 @@
      "src": "s10",
      "quote": "지급사유발생일인 퇴직일",
      "prop": "w.endKind = some .retire"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f4",
      "src": "s10",
-     "quote": "1993.7.1. 사임하여 그 날부터는 관리인으로서의 업무를 수행하지 아니한 사실을 알 수 있으므로, 위 피고인으로서는 이 사건 공소사실 기재의 각 퇴직 근로자들에게 지급할 금원 중 위 사임일 이후에 지급사유가 발생하거나 지급사유 발생일로부터 14일이 경과하게 되는 부분에 대하여는 그 체불로 인한 죄책을 지지 않는다고 보아야 할 것인데, 원심판결과 원심이 인용한 제1심판결 이유에 의하면 원심은 위 사임일 이후에 지급사유가 발생하거나 위 사임일까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한",
-     "prop": "w.endAfterAuthLost = true ∨ WithinPeriod w 19930701"
+     "quote": "피고인 D는 회사정리법에 따라 1992.9.28. 위 회사의 관리인으로 선임된 후",
+     "prop": "w.role = some .trustee"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "1993.7.1. 사임하여",
+     "prop": "w.authEvent = some .leftOffice"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "위 사임일 이후에 지급사유가 발생하거나 위 사임일까지 지급사유발생일인 퇴직일로부터 아직 14일이 경과하지 아니한",
+     "prop": "w.endAfterAuthLost = true ∨ w.lostInPeriod = true",
+     "note": "근로자 12명을 두 갈래로 묶어 적은 구절이라 논리합 그대로 옮겼다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.blameSpecial = none"
     }
    ],
+   "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
     "accrual",
     "authority_at_due",
-    "left_before_retirement"
+    "left_before_retirement",
+    "trustee_head"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine exempt_of_lostAuthority w ?_\ncases ha.a1 with\n| inl h => exact Or.inl h\n| inr h =>\n  refine Or.inr ?_\n  simp only [hf.f2]\n  exact h",
-   "model": "authLost := some 19930701\nendKind := some .retire\nendAfterAuthLost := true",
-   "note": "근로자 12명의 퇴직일이 판결문에 없다. 법원이 12명을 '사임일 이후에 지급사유가 발생하거나 사임일까지 퇴직일로부터 아직 14일이 경과하지 아니한' 근로자로 묶어 적은 구절을 논리합 그대로 전제(a1)로 받았다(날짜에 관한 사실이나 퇴직일이 없어 값 필드로 적을 수 없다). 지급권한 상실일은 사임일 1993. 7. 1.로 옮겼다(1993. 6. 30.까지 업무 수행). 피고인 D는 회사정리절차의 관리인인데 관리인 지위는 role로 옮길 수 없고, 이 쟁점의 결론에는 쓰이지 않는다.",
+   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nrefine exempt_of_lostAuthority w ⟨Or.inr ⟨hf.f4, hf.f5⟩, ?_⟩\ncases hf.f6 with\n| inl h => exact Or.inl h\n| inr h => exact Or.inr ⟨by simp [hf.f7], Or.inl h⟩",
+   "model": "authLost := some 19930701\nendKind := some .retire\nendAfterAuthLost := true\nrole := some .trustee\nauthEvent := some .leftOffice",
+   "note": "근로자 12명의 퇴직일이 판결문에 없다. 법원이 12명을 '사임일 이후에 지급사유가 발생하거나 사임일까지 퇴직일로부터 아직 14일이 경과하지 아니한' 근로자로 묶어 적은 날짜 사실을 논리합 그대로 옮겼다(f6, 2027-01. 전에는 판단 전제로 받았다). 지급권한 상실일은 사임일 1993. 7. 1.이다(1993. 6. 30.까지 업무 수행). 관리인이 지급권한을 가진 대표자의 자리에 있다는 것은 법리 trustee_head(89도426)로 받는다.",
    "same_case_doctrine": [
     "accrual",
-    "authority_at_due"
-   ]
+    "authority_at_due",
+    "left_before_retirement",
+    "trustee_head"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94도1477-3",

@@ -110,7 +110,7 @@
    "court_conclusion": "not_ordinary",
    "conclusion": {
     "src": "s12",
-    "quote": "원심의 위와 같은 판단은"
+    "quote": "원심의 위와 같은 판단은 근로기준법시행령 제31조에서 정의된 통상임금의 개념과 그 산정의 기초가 되는 임금의 범위에 관한 해석상 정당한 것이라고 할 수 있을"
    },
    "findings": [
     {
@@ -137,18 +137,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "fixity_2013",
     "varies_actual",
     "old_until_2024"
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))",
    "model": "variesWithActual := some true\nlowerRuling := some 19900124\nparallel := some false",
    "note": "결론 문장은 원심 판단이고 s12에서 정당하다고 했다.",
    "same_case_doctrine": [
     "varies_actual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90다카6948-2",
@@ -158,7 +160,7 @@
    "court_conclusion": "not_ordinary",
    "conclusion": {
     "src": "s12",
-    "quote": "원심의 위와 같은 판단은"
+    "quote": "원심의 위와 같은 판단은 근로기준법시행령 제31조에서 정의된 통상임금의 개념과 그 산정의 기초가 되는 임금의 범위에 관한 해석상 정당한 것이라고 할 수 있을"
    },
    "findings": [
     {
@@ -184,18 +186,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "fixity_2013",
     "varies_actual",
     "old_until_2024"
    ],
    "status": "proved",
    "goal": "NotOrdinary w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨⟨Or.inr ⟨_, hf.f2, by decide⟩, hf.f3⟩, Or.inr (Or.inr (Or.inr hf.f1))⟩))))",
    "model": "variesWithActual := some true\nlowerRuling := some 19900124\nparallel := some false",
    "note": "결론 문장은 원심 판단이고 s12에서 정당하다고 했다.",
    "same_case_doctrine": [
     "varies_actual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90다카6948-3",

@@ -32,14 +32,16 @@ structure Findings (w : World) : Prop where
   /-- [s26] 원문: "피고인은 차량을 운전하다가" -/
   f2 : w.operation = some .drove
   /-- [s29] 원문: "피고인은 이 사건 차량을 운전할 당시 적어도 혈중알코올농도 0.1% 이상의 술에 취한 상태에 있었다고 봄이 상당하다" -/
-  f3 : ∃ b, w.bac = some b ∧ 100 ≤ b
+  f3 : ∃ b, w.bac = some (.found b) ∧ 100 ≤ b
   /-- [m1] 원문: "제148조의2 제2항 제2호" -/
   f4 : w.penalty = some .art148_2
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : TierInForce w 100 ∧ ∃ b, w.bac = some b ∧ 100 ≤ b := by
-  refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), hf.f3⟩
-  simp [Era2011, byVersion, hf.f1]
+theorem partial_holding (w : World) (hf : Findings w) : TierInForce w 100 ∧ BacAtLeast w 100 := by
+  refine ⟨Or.inr (Or.inl ⟨rfl, ?_⟩), ?_⟩
+  · simp [Era2011, byVersion, hf.f1]
+  · obtain ⟨b, hb, h⟩ := hf.f3
+    exact ⟨_, hb, h⟩
 
 #assert_no_extra_axioms partial_holding
 
@@ -48,8 +50,8 @@ def model : World :=
   { World.base with
     actDate := some 20120922
     operation := some .drove
-    bac := some 100
-    penalty := some .art148_2 }
+    penalty := some .art148_2
+    bac := some (.found 100) }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

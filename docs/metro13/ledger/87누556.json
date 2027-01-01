@@ -190,25 +190,30 @@
      "src": "whole",
      "prop": "w.decreeAsOf = none",
      "note": "판결문은 적용 시행령을 '구 지방세법시행령(1981.12.31. 개정된 시행령)'이라고만 적고 대통령령 공포번호를 적지 않았다. decreeAsOf는 공포번호 표기를 옮기는 필드라 none이다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f11",
      "src": "s13",
-     "quote": "원고는 이 사건 건물을 위 부산신용조사센타의 설치와는 전혀 관계가 없이 취득한 것이 명백하다",
-     "prop": "¬ w.related"
+     "quote": "원고기금 부산신용조사센타는 1984.1.19.경 운영계획안이 작성되어 1985.8.20.에 설치된 사실이 인정되는 바, 이 사건 건물은 원고기금이 부산지점의 사옥으로 사용하기 위하여 1982.9.11. 신축하여 그 해 12.20. 소유권보존등기를 마쳤던 것임은 원심확정 사실과 같으므로",
+     "prop": "w.acqLink = some .otherPurpose",
+     "note": "부산지점 사옥으로 취득했고 신용조사센타의 계획은 1984년에야 나왔다는 사실이다. \"전혀 관계가 없이 취득한 것이 명백하다\"는 판단에서는 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
-    "related_before"
+    "other_purpose_acquisition"
    ],
    "status": "proved",
    "note": "원심판결을 파기환송했지만 이 쟁점(센타 설치에 따른 등기인지)은 대법원이 스스로 결론을 냈다. 규칙은 지점 설치일(1985. 8. 20.)이 1984. 4. 6. 이후여서 대통령령 제11399호 이후 버전(설치 이전에 취득하는 일체의 등기 + 관련성 법리)을 고르는데, 판결문은 1981. 12. 31. 개정 시행령을 적용한다고 적었다. 두 버전 모두 '설치와 관련하여 사전에 취득'을 요구한다는 이 판결의 해석(s12)에 따라 관련성 부정으로 결론이 나온다. 설치 이후분은 취득일(1982. 9. 11.)이 설치일보다 앞서 5년 이내 취득에 들지 않는다.",
-   "proof": "apply not_heavy_of_not_scope w hf.f1\nhave hw : ¬ Within5y w := by\n  intro ⟨e, a, he, ha', h1, _⟩\n  rw [hf.f4] at he\n  rw [hf.f7] at ha'\n  cases he\n  cases ha'\n  exact absurd h1 (by decide)\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, _, h1, _⟩ | ⟨_, _, _, h1, _⟩ | ⟨_, _, ⟨e, r, he, hr, h1⟩, _⟩) | ⟨_, hb⟩\n· simp [hf.f2] at ht\n· exact hw h1\n· exact hw h1\n· rw [hf.f4] at he\n  rw [hf.f8] at hr\n  cases he\n  cases hr\n  exact absurd h1 (by decide)\n· rcases hb with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩\n  · simp [hf.f2] at ht\n  · rcases hon with ⟨_, ⟨t, ht, hle⟩ | ⟨a, ha', _⟩⟩ | ⟨_, e, he, hle⟩\n    · simp [taxDate, hf.f2, hf.f8] at ht\n      subst ht\n      exact absurd hle (by decide)\n    · simp [hf.f10] at ha'\n    · rw [hf.f4] at he\n      cases he\n      exact absurd hle (by decide)\n  · exact ha.a1 hr\n  · rcases hoff with hl | ⟨_, e, he, hlt⟩\n    · simp [decreeLacks, hf.f9] at hl\n    · rw [hf.f4] at he\n      cases he\n      exact absurd hlt (by decide)",
-   "model": "eventKind := .branch\neventDate := some 19850820\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19820911\nregDate := some 19821220",
-   "same_case_doctrine": []
+   "proof": "apply not_heavy_of_not_scope w hf.f1\nhave hw : ¬ Within5y w := by\n  intro ⟨e, a, he, ha', h1, _⟩\n  rw [hf.f4] at he\n  rw [hf.f7] at ha'\n  cases he\n  cases ha'\n  exact absurd h1 (by decide)\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, _, h1, _⟩ | ⟨_, _, _, h1, _⟩ | ⟨_, _, ⟨e, r, he, hr, h1⟩, _⟩) | ⟨_, hb⟩\n· simp [hf.f2] at ht\n· exact hw h1\n· exact hw h1\n· rw [hf.f4] at he\n  rw [hf.f8] at hr\n  cases he\n  cases hr\n  exact absurd h1 (by decide)\n· rcases hb with ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, hr⟩ | ⟨_, hoff, _⟩\n  · simp [hf.f2] at ht\n  · rcases hon with ⟨_, ⟨t, ht, hle⟩ | ⟨a, ha', _⟩⟩ | ⟨_, e, he, hle⟩\n    · simp [taxDate, hf.f2, hf.f8] at ht\n      subst ht\n      exact absurd hle (by decide)\n    · simp [hf.f10] at ha'\n    · rw [hf.f4] at he\n      cases he\n      exact absurd hle (by decide)\n  · simp [hf.f11] at hr\n  · rcases hoff with hl | ⟨_, e, he, hlt⟩\n    · simp [decreeLacks, hf.f9] at hl\n    · rw [hf.f4] at he\n      cases he\n      exact absurd hlt (by decide)",
+   "model": "eventKind := .branch\neventDate := some 19850820\neventPlace := some .busan\npropPlace := some .busan\nacqDate := some 19820911\nregDate := some 19821220\nacqLink := some .otherPurpose",
+   "same_case_doctrine": [
+    "other_purpose_acquisition"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

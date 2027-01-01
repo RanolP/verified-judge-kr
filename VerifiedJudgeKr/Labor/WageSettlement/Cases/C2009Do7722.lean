@@ -22,10 +22,10 @@ namespace I2
 법원의 결론: 죄가 성립하지 않거나 처벌할 수 없다(무죄·공소기각)
 [s23] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
 
-이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due
+이 판결이 스스로 세운 법리로 증명함: accrual, authority_at_due, loss_by_bankruptcy
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "근로기준법 제36조" -/
   f1 : w.charge = .lsa
@@ -35,16 +35,23 @@ structure Findings (w : World) : Prop where
   f3 : w.endKind = some .retire
   /-- [s20] 원문: "근로자들의 퇴사일은 2008. 4. 5., 2008. 4. 6. 또는 2008. 4. 9." -/
   f4 : w.endDate = some 20080405
+  /-- [s21] 원문: "공소외 주식회사가 파산선고를 받음으로써" -/
+  f5 : w.authEvent = some .bankruptcy
   /-- [s21] 원문: "공소외 주식회사가 파산선고를 받음으로써 위 회사의 대표이사였던 피고인이 퇴직금 등의 지급권한을 상실한 2008. 4. 18." -/
-  f5 : w.authLost = some 20080418
+  f6 : w.authLost = some 20080418
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.blameSpecial = none
 
 theorem holding (w : World) (hf : Findings w) : Exempt w := by
   have _ := hf.f1
-  have _ := hf.f2
   have _ := hf.f3
-  refine exempt_of_lostAuthority w (Or.inr ?_)
-  simp only [hf.f5, WithinPeriod, hf.f4]
-  decide
+  refine exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inr ⟨by simp [hf.f7], Or.inr ⟨?_, ?_⟩⟩⟩
+  · rintro ⟨r, hr, h⟩
+    rw [hf.f4] at hr
+    cases hr
+    exact absurd h (by decide)
+  · simp only [hf.f6, WithinPeriod, hf.f4]
+    decide
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +61,11 @@ def model : World :=
     role := some .corpRep
     endKind := some .retire
     endDate := some 20080405
-    authLost := some 20080418 }
+    authLost := some 20080418
+    authEvent := some .bankruptcy }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

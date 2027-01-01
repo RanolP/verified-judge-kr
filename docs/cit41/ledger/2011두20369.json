@@ -574,9 +574,27 @@
    },
    "status": "proved",
    "model": "method := .exchange\nofficeBasis := some .givenMarketValue",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "exchange_own_value"
+   ],
    "goal": "OfficeWrong w",
-   "proof": "refine ⟨by simp [RentSettled, hf.f1], .givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩"
+   "proof": "refine ⟨by simp [RentSettled, hf.f1], .givenMarketValue, .marketValue, hf.f2, by simp [basis, hf.f1], by decide⟩",
+   "doctrines_used": [
+    "exchange_own_value"
+   ],
+   "note": "포합주식의 취득가액에도 법 제41조 제1항 제3호와 영 제72조 제1항 제5호가 준용된다(s9). 취득가액은 취득한 자산의 시가이지 대가로 준 자산의 시가가 아니라는 것은 문언과 체계에서 나온 해석(s10)이고, 과세관청은 대가로 준 주식의 종가가 곧 취득당시의 시가라고 다투었다(a25). 그래서 법리 exchange_own_value로 적었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행령",
+      "article": "제72조 제1항",
+      "quote": "제1호 내지 제4호외의 방법으로 취득한 자산 : 취득당시의 시가",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "18945"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

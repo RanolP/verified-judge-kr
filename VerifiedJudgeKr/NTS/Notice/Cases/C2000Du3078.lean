@@ -25,24 +25,25 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "과세단위가 별개인 위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고" -/
-  f2 : .separation ∈ w.missing
+  /-- [s9] 원문: "이 사건 납세고지서(갑 제1호증)에는 과세되는 법인세 및 농특세" -/
+  f1 : w.tax = some .agricultural
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "그 과세단위가 2가지이므로" -/
-  a1 : w.combined = some 2
+  /-- [s10] 원문: "위 각 농특세의 세액 및 과세표준 등 그 세액의 산출근거를 도저히 알 수도 없으므로" -/
+  a1 : .basis ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Omitted w := by
-  exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl ha.a1, h .basis⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    combined := some 2
-    missing := [.separation] }
+    tax := some .agricultural
+    missing := [.basis] }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

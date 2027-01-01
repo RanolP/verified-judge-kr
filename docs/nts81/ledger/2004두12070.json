@@ -137,25 +137,31 @@
      "name": "a1",
      "src": "s9",
      "quote": "명백한 자료에 기초하여 이 사건 세무조사를 하였다거나, 또는 2 이상의 사업연도와 관련하여 잘못이 있다고 보고 이 사건 세무조사에 착수한 것으로 인정할 수는 없으므로",
-     "prop": "¬ w.reauditHeld .clearMaterial"
+     "prop": "¬ w.reauditHeld .clearMaterial",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "2 이상의 사업연도와 관련하여 잘못이 있다고 보고 이 사건 세무조사에 착수한 것으로 인정할 수는 없으므로",
-     "prop": "¬ w.concreteAtStart"
+     "prop": "¬ w.concreteAtStart",
+     "disputed": true
     }
    ],
    "goal": "ReauditDefect w",
    "doctrines_used": [
-    "reaudit_void"
+    "reaudit_void",
+    "multi_period"
    ],
    "status": "proved",
    "proof": "refine ⟨⟨?_, ⟨hf.f2, Or.inl hf.f3⟩, ?_, ?_⟩, Or.inl hf.f4, hf.f5⟩\n· obtain ⟨d, hd, h⟩ := hf.f1\n  exact ⟨d, hd, Nat.le_trans (by decide) h⟩\n· refine Or.inl ?_\n  rw [hf.f6]\n  exact hf.f7\n· rintro ⟨l, hl, g, hg, he⟩\n  rw [hf.f8] at hl\n  cases hl\n  simp at hg\n  rcases hg with rfl | rfl\n  · exact ha.a1 he.1\n  · exact ha.a2 he.2.2",
    "model": "dispTax := .vat\nauditStart := some 19991101\npriorCollected := some true\npriorFormalAudit := true\nlaterFormalAudit := true\npriorScope := [(.vat, 1)]\nlaterScope := [(.vat, 1)]\nbasedOnAudit := true\nreauditRaised := some [.clearMaterial, .multiPeriod]",
    "same_case_doctrine": [
     "reaudit_void"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

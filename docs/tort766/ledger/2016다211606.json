@@ -184,19 +184,6 @@
      "quote": "이 사건 위헌결정 선고 전에 계속된 원고들의 소",
      "prop": "w.pendingAtUnconst = true",
      "note": "위헌결정 선고 전에 계속되었고 이 판결(2021년 선고) 때까지 계속 중인 소라는 구절을 위헌결정 당시 계속 중이었다는 사실로 옮겼다."
-    },
-    {
-     "name": "f2",
-     "src": "s10",
-     "quote": "피고 산하 중앙정보부 소속 수사관들",
-     "prop": "w.debtor = .state",
-     "note": "원심 인정을 소개한 문장. 대법원이 s12에서 원심의 사실 인정에 잘못이 없다고 했다. 당사자 표시(s3)는 절차 문장이라 출처로 쓰지 않았다."
-    },
-    {
-     "name": "f3",
-     "src": "s17",
-     "quote": "공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구",
-     "prop": "w.basis = .tort"
     }
    ],
    "assessments": [
@@ -204,18 +191,24 @@
      "name": "a1",
      "src": "s17",
      "quote": "원고들의 이 사건 손해배상청구는 과거사정리법 제2조 제1항 제4호에서 말하는 중대한 인권침해사건ㆍ조작의혹사건에서 공무원의 위법한 직무집행으로 입은 손해에 대한 국가배상청구에 해당하고",
-     "prop": "w.pastHistory34"
+     "prop": "w.pastHistory34",
+     "disputed": false
     }
    ],
    "goal": "LongExcluded w",
    "doctrines_used": [
-    "unconst"
+    "unconst",
+    "unconst_effect"
    ],
    "status": "proved",
    "note": "법원이 판단한 것은 장기시효(민법 제766조 제2항, 구 예산회계법 제71조 제2항)가 적용되지 않는다는 것뿐이고 단기시효는 판단하지 않았다. 그래서 요건 목표 LongExcluded w를 증명했다. 원심의 객관적 장애·6개월 내 제소 판단(s22, s23)은 대법원이 효력 없는 규정을 적용한 잘못이 있다고 한 판단(s24)의 일부여서 전제로 쓰지 않았다.",
-   "proof": "exact ⟨ha.a1, Or.inl hf.f1⟩",
-   "model": "debtor := .state\npendingAtUnconst := true\npastHistory34 := True",
-   "same_case_doctrine": []
+   "proof": "exact ⟨Or.inl ha.a1, Or.inl hf.f1⟩",
+   "model": "pendingAtUnconst := true\npastHistory34 := True",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "원심이 다룬 항변은 구 예산회계법의 5년 시효뿐이고(s21), 대법원도 그 장기시효가 적용되지 않는다는 이유만으로 항변 배척을 유지했다(s18, s25). 단기시효는 주장도 판단도 없다"
+   }
   }
  ]
 }

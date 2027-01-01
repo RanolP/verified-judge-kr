@@ -22,31 +22,29 @@ namespace I1
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s13] 원문: "위 소외 1이 은행대출금채무의 부담으로 조달한 자금은 그 사용용도가 객관적으로 명백히 밝혀졌으므로 상속세 과세가액에 산입할수 없다고 보아야 할 것이다"
 
-이 판결이 스스로 세운 법리로 증명함: unexplained_only
+이 판결이 스스로 세운 법리로 증명함: unexplained_only, usage_debt_repaid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "위 소외 1이 1984.5.26.경 은행으로부터 기업운전급부금으로 금 3천만원을 차용한 사실은 이를 인정할 수 있으나" -/
   f1 : w.source = .borrowing
+  /-- [s12] 원문: "이와 같은 여러증거들을 종합하여 보면 원고들의 주장사실을 충분히 인정할 수 있다고 생각된다" -/
+  f2 : w.spent = .debtRepaid
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "그 사용용도가 객관적으로 명백히 밝혀졌으므로" -/
-  a1 : ¬ w.usageUnclear
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Presumed w := by
-  exact not_presumed_of_clear w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ Presumed w := by
+  exact not_presumed_of_clear w (by simp [UsageUnclear, hf.f2])
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    source := .borrowing }
+    source := .borrowing
+    spent := .debtRepaid }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

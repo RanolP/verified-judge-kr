@@ -166,7 +166,7 @@
    "unproved_reason": "규칙 HsaLate.known(및 year)은 심판청구를 하지 않았다는 사실((w.claim .tribunal).made = false)을 요구하는데, 판결문에는 '이의신청을 거치지 아니한 채 바로 심사청구를 한 다음 … 취소소송을 제기'했다는 구절만 있고 심판청구를 하지 않았다고 적은 구절이 없다(made = false는 판결문이 하지 않았다고 적은 때에만 쓸 수 있다). 임의적 전치, 처분 통지일(늦어도 1998. 10. 31.)부터 90일 도과까지는 부분 증명했다.",
    "partial": {
     "goal": "Optional w ∧ (w.claim .objection).made = false ∧ ∃ b, Known w b ∧ SuitDateU w 19990316 ∧ ¬ HsaWithin w b 19990316",
-    "proof": "obtain ⟨d, hd, hle⟩ := hf.f5\nrefine ⟨⟨hf.f1, 19990316, hf.f4, by decide, by decide⟩, hf.f2, d, Or.inr (noticed_self w hd), .filed _ hf.f4, ?_⟩\napply not_hsaWithin_of_gap\nhave h : toDays 19981031 + 96 < toDays 19990316 := by decide\nomega"
+    "proof": "obtain ⟨d, hd, hle⟩ := hf.f5\nrefine ⟨⟨hf.f1, 19990316, hf.f4, by decide, by decide⟩, hf.f2, d, Or.inr hd, .filed _ hf.f4, ?_⟩\napply not_hsaWithin_of_gap\nhave h : toDays 19981031 + 96 < toDays 19990316 := by decide\nomega"
    },
    "model": "tax := .localTax\ndispNotice := some 19981031\nclaim := fun s => match s with\n  | .review => { made := true }\n  | _ => {}\nsuitFiled := some 19990316",
    "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, ⟨19981031, rfl, by decide⟩⟩",

@@ -30,8 +30,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "교육시설관련법에 따른 허가나 인가를 받지 않은" -/
   f1 : w.facilityLawApproval = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ EducationExempt w := by
-  simp [EducationExempt, hf.f1]
+theorem holding (w : World) (hf : Findings w) : w.lifelongEducationBody ≠ some true → ¬ EducationExempt w := by
+  intro hl
+  simp [EducationExempt, hf.f1, hl]
 
 #assert_no_extra_axioms holding
 

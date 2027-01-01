@@ -111,27 +111,32 @@
      "quote": "1989.11.경 소외 한국토지개발공사에 수용된 사실",
      "prop": "w.transferDate = some 19891100",
      "note": "원심 인정사실(다투어지지 않음). 달까지만 적혀 있어 일은 00. 증명에는 쓰지 않았다."
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f4",
+     "name": "a1",
      "src": "s10",
      "quote": "원고가 위 소외 1을 고용하여 이 사건 농지를 경작하여 왔다고 볼 객관적인 증빙도 기록상 찾아 볼 수 없으므로, 원고가 내세운 자료들만으로 원고가 자경한 사실까지 입증되었다고 보기는 어렵다",
      "prop": "∀ s, s ∈ w.spells → s.tiller = .unknown ∨ s.tiller = .other",
-     "note": "대법원이 직접 한 증거 판단이다. 농지로 이용된 사실은 다투어지지 않았으나(s9) 원고가 손수 또는 다른 사람을 고용하여 경작한 사실은 입증되지 않았다고 했으므로, 인정된 경작 사실 가운데 경작자가 양도자 쪽(본인·고용·가족)으로 인정된 것은 없다고 옮겼다(법리 burden: 농지로 이용된 사실에서 자경이 추정되지 않고 양도자가 입증해야 한다). 경작 기간의 날짜는 인정된 것이 없어 spells의 원소는 적지 않았다."
+     "note": "대법원이 직접 한 증거 판단이다. 농지로 이용된 사실은 다투어지지 않았으나(s9) 원고가 손수 또는 다른 사람을 고용하여 경작한 사실은 입증되지 않았다고 했으므로, 인정된 경작 사실 가운데 경작자가 양도자 쪽(본인·고용·가족)으로 인정된 것은 없다고 옮겼다(법리 burden: 농지로 이용된 사실에서 자경이 추정되지 않고 양도자가 입증해야 한다). 경작 기간의 날짜는 인정된 것이 없어 spells의 원소는 적지 않았다. 낸 증거로 자경을 인정할 수 있는지가 상고이유(채증법칙, 입증책임)로 다툰 점이어서 사실이 아니라 판단 전제로 둔다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "goal": "¬ Requisite w",
    "doctrines_used": [
     "burden"
    ],
    "status": "proved",
-   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nintro s hs ⟨ht, _⟩\nrcases hf.f4 s hs with h | h <;> rw [h] at ht <;> exact ht",
+   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nintro s hs ⟨ht, _⟩\nrcases ha.a1 s hs with h | h <;> rw [h] at ht <;> exact ht",
    "model": "basis := .pit5d\ndecreeBefore := some 13194\ntransferDate := some 19891100",
    "note": "원고가 취득 이후 수용 시까지 서울에 거주하고 농지 소재지에 거주한 바 없다는 인정(s10)은 경작 사실(Spell)에 붙는 home으로만 적을 수 있어 옮기지 못했다(1989년 양도분이라 재촌 요건은 없고, 법원은 이를 자경 입증이 부족하다는 사정으로 들었다).",
    "same_case_doctrine": [
     "burden"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s10] 원문: "위 법원이 피고의 배당요구를 받아들여 작성한 이 사건 배당표는 정당하다고 판단하였는바, 위 법리에 비추어 보면 이러한 원심 판단은 옳다고 할 것이고"
+
+이 판결이 스스로 세운 법리로 증명함: merger_ends_lease
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고가 1994. 10. 10. 이 사건 부동산의 전 소유자인 소외 주식회사 세진건설과의 사이에 보증금은 금 20,000,000원, 기간은 같은 달 20.부터 1996. 10. 25.로 하는 내용의 임대차계약을 체결하고" -/
   f1 : w.leased = true
@@ -39,19 +41,19 @@ structure Findings (w : World) : Prop where
   f6 : w.rivalDate = some 19950109
   /-- [s10] 원문: "보증금은 금 20,000,000원" -/
   f7 : w.deposit = some 20000000
+  /-- [s10] 원문: "1996. 8. 27. 이 사건 부동산을 낙찰받아 1996. 10. 1. 그 낙찰대금을 납부한 사실" -/
+  f8 : w.tenantBoughtOn = some 19961001
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "대항력을 갖춘 임차인인 피고" -/
   a1 : Housing w
-  /-- [s10] 원문: "위 부동산의 소유권을 취득함으로써 위 임대차는 종료되었다고 할 것이므로" -/
-  a2 : w.leaseOver
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriRequisites w ∧ w.leaseOver := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriRequisites w ∧ EndedByMerger w := by
   obtain ⟨x, hx, hle⟩ := hf.f2
   have he : EffectiveBefore w 19950109 :=
     effective_intro w 19950109 x 19941116 hx hf.f3 (by omega) (by decide)
-  exact ⟨⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩, ha.a2⟩
+  exact ⟨⟨⟨hf.f1, ha.a1⟩, Or.inr ⟨Or.inl hf.f5, 19950109, hf.f6, ⟨he, 19941128, hf.f4, by decide⟩, fun _ => by decide⟩⟩, perfected_of_effective w _ he, 19961001, hf.f8⟩
 
 #assert_no_extra_axioms holding
 
@@ -63,19 +65,11 @@ def model : World :=
     fixedDate := some 19941128
     rival := .secured
     rivalDate := some 19950109
-    deposit := some 20000000 }
+    deposit := some 20000000
+    tenantBoughtOn := some 19961001 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · rfl
-  · exact ⟨19941010, rfl, by decide⟩
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-  · rfl
-  · exact Or.inl rfl
-  · exact True.intro
+  refine ⟨⟨rfl, ⟨19941010, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

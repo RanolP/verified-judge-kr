@@ -123,13 +123,13 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "아무런 대가없이",
+     "quote": "각기 아무런 대가없이 소유권이전등기를 마쳐 각 단독소유로 되었는데 그 소유평수에 차이가 있긴 하나 그 위치, 사용가치, 가격 등에 비추어 공평하게 분할되었다",
      "prop": "w.excessSettled = false"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "division"
+    "partition"
    ],
    "model": "form := some .coOwnedPartition\nexcessSettled := false",
    "conclusion": {
@@ -138,10 +138,13 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1, hf.f2] at h1",
    "same_case_doctrine": [
-    "division"
-   ]
+    "partition"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

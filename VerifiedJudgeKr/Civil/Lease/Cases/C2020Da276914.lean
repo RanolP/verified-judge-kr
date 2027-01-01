@@ -20,7 +20,9 @@ namespace I1
 ## 쟁점 2020다276914-1 — 검증용(사후 검증)
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
-[s21] 원문: "소외인이 이 사건 주택의 소유권을 취득하기 전에 원고가 전출함으로써 대항력을 상실한 이상 임대인의 지위는 소외인에게 승계되지 아니하므로"
+[s21] 원문: "소외인이 이 사건 주택의 소유권을 취득하기 전에 원고가 전출함으로써 대항력을 상실한 이상 임대인의 지위는 소외인에게 승계되지 아니하므로 피고가 잔여 임차보증금 반환의무를 부담한다"
+
+이 판결이 스스로 세운 법리로 증명함: no_succession_without_opposability, tenant_may_decline
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
@@ -44,8 +46,9 @@ structure Findings (w : World) : Prop where
   /-- [s13] 원문: "2019. 5. 24. 매각대금을 완납하고 이 사건 주택에 관하여 소유권이전등기를 마쳤다" -/
   f9 : w.rivalDate = some 20190524
 
-theorem holding (w : World) (hf : Findings w) : OppDefeated w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩)))
+theorem holding (w : World) (hf : Findings w) : OppDefeated w ∧ PriorLessorLiable w := by
+  have h : OppLost w := ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩
+  exact ⟨Or.inr (Or.inr (Or.inr (Or.inl h))), Or.inr hf.f8, h⟩
 
 #assert_no_extra_axioms holding
 

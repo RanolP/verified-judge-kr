@@ -93,18 +93,28 @@
      "src": "s9",
      "quote": "원고가 임가공을 목적으로 이 사건 원단을 수출하여",
      "prop": "w.outbound = some .processing"
+    },
+    {
+     "name": "f2",
+     "src": "m1",
+     "quote": "구 부가가치세법시행령(1999. 12. 31. 대통령령 제16661호로 개정되기 전의 것) 제24조 제1항",
+     "prop": "w.decreeBefore = some 16661"
     }
    ],
-   "model": "outbound := some .processing",
+   "model": "outbound := some .processing\ndecreeBefore := some 16661",
    "status": "proved",
    "goal": "¬ ExportSupply w",
-   "proof": "intro h\nsimp [ExportSupply, hf.f1] at h",
+   "proof": "simp [ExportSupply, BeforeProcessingRule, hf.f1, hf.f2]",
    "doctrines_used": [
     "processing_export"
    ],
    "same_case_doctrine": [
     "processing_export"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "증명은 원단의 반출이 영세율 대상 공급이 아니라는 데까지다. 이 사건의 결론(s9)은 제품의 국외 인도시점을 공급시기로 한 신고가 맞아 가산세가 위법하다는 것이다(약한 목표)."
   }
  ]
 }

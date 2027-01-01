@@ -27,15 +27,15 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "한국전력공사 및 도시가스사업자와 각 전기 및 가스공급계약을 체결한 후" -/
+  /-- [s10] 원문: "입주업체들에 대한 전기·가스요금의 부과징수와 관련하여서는" -/
   f1 : w.item = .utilityCharge
   /-- [s10] 원문: "관리용역비 부분과 전기·가스요금 부분으로 구분하여" -/
   f2 : w.billedApartFromPrice = some true
-  /-- [s10] 원문: "전체 사용량과 무관하게 부과징수되거나 원고가 전기 및 가스사업자들에게 지급한 전기·가스요금(거래징수 당한 부가가치세액을 제외한 금액) 외에 어떠한 수수료나 징수료 등이 포함된 바가 없음" -/
+  /-- [s10] 원문: "해당 입주업체들의 전체 사용량에 해당하는 전기·가스요금을 면적비례로 나눈 것에 불과할 뿐, 전체 사용량과 무관하게 부과징수되거나 원고가 전기 및 가스사업자들에게 지급한 전기·가스요금(거래징수 당한 부가가치세액을 제외한 금액) 외에 어떠한 수수료나 징수료 등이 포함된 바가 없음" -/
   f3 : w.collectedIsActualCharge = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, MethodAllowed, PassThrough, DiscountExcluded, LateChargeInBase, GrantExcluded, TipExcluded, MileageRuleInForce, hf.f1, hf.f2, hf.f3] <;> omega
+  simp [Included, PassThrough, hf.f1, hf.f2, hf.f3]
 
 #assert_no_extra_axioms holding
 

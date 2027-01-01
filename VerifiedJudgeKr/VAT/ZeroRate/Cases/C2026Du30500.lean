@@ -23,15 +23,17 @@ namespace I1
 [s30] 원문: "원심의 이러한 판단에 상고이유 주장과 같이 부가가치세 납세의무자의 영세율 선택 가부"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s37] 원문: "이 사건 용역이 국외공급 용역으로서" -/
   f1 : w.serviceAbroad = some true
   /-- [s27] 원문: "일반세율(10%)로 적용하여 원고에게 이 사건 당초 세금계산서를 발급한 것" -/
   f2 : w.invoiceRate = some .general
+  /-- [s14] 원문: "기계ㆍ배관설치공사용역(이하 ‘이 사건 용역’이라 한다)" -/
+  f3 : w.goods = some false
 
 theorem holding (w : World) (hf : Findings w) : WrongRateInvoice w := by
-  exact ⟨Or.inr (Or.inr (Or.inl (Or.inl hf.f1))), hf.f2⟩
+  exact ⟨Or.inr (Or.inr (Or.inl ⟨by simp [hf.f3], Or.inl hf.f1⟩)), hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : WrongRateInvoice w := by
 def model : World :=
   { World.base with
     serviceAbroad := some true
-    invoiceRate := some .general }
+    invoiceRate := some .general
+    goods := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

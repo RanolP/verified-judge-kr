@@ -200,7 +200,8 @@
      "name": "f8",
      "src": "s19",
      "quote": "이 사건 즉시연금보험을 해지하여 보험료를 환급받을 수 있는 권리의 가액보다 적은 이상",
-     "prop": "w.annuityLower = some true"
+     "prop": "w.annuityLower = some true",
+     "note": "정기금으로 추산한 가액이 환급권의 가액보다 적다는 금액 비교다. 해지환급금은 각 832,536,017원이다(s18)."
     }
    ],
    "assessments": [],
@@ -209,12 +210,16 @@
    ],
    "status": "proved",
    "model": "act := some .ietga\ncause := .gift\nbaseDate := 20120703\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\nwithdrawEnd := some 20120629\nannuityLower := some true",
-   "note": "법원은 해지환급금 상당액(각 832,536,017원)이 재산적 가치에 가장 부합하는 금액이라고 보아, 납입보험료(각 900,000,000원)로 평가한 처분이 전부 적법하다고 한 원심을 파기했다. 과세관청이 납입보험료로 평가했다는 사실(s15)은 Method의 어휘로 옮길 수 없어 전제로 두지 못했다. 2012. 7. 3. 증여분에 관한 것이다. 2012. 7. 19. 증여분도 철회기간이 지난 뒤다.",
+   "note": "법원은 해지환급금 상당액(각 832,536,017원)이 재산적 가치에 가장 부합하는 금액이라고 보아, 납입보험료(각 900,000,000원)로 평가한 처분이 전부 적법하다고 한 원심을 파기했다. 2012. 7. 3. 증여분에 관한 것이다. 2012. 7. 19. 증여분도 철회기간이 지난 뒤다.",
    "same_case_doctrine": [
     "policy_highest_right"
    ],
-   "goal": "PolicyValuedWrong w",
-   "proof": "obtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, .surrender, hf.f7, ⟨hf.f5, Or.inl ⟨hf.f8, Or.inr ⟨rfl, Or.inl ⟨e, he, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\nexact h1"
+   "goal": "w.special ≠ some true → PolicyValuedWrong w",
+   "proof": "intro hs\nobtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, .surrender, hf.f7, ⟨hf.f5, hs, Or.inl ⟨hf.f8, Or.inr ⟨rfl, Or.inl ⟨e, he, ?_⟩⟩⟩⟩, by decide⟩\nrw [hf.f3]\nexact h1",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21·s23이 판단한 것은 해지환급금 상당액이 아니라 납입보험료로 본 것이 잘못이라는 것이고 목표도 옳은 기준과 다른 기준으로 평가했다는 것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+   }
   }
  ]
 }

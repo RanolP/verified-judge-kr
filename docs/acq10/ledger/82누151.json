@@ -159,27 +159,37 @@
      "src": "s8",
      "quote": "대금 190억원에 매수함에 있어",
      "prop": "w.cause = some .sale"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s14",
-     "quote": "그 명목은 연체료이나 취득자인 원고가 실질적으로 그 토지의 취득을 위하여 지급한 금액이라 할 것이므로",
-     "prop": "w.paidAsPrice"
+     "name": "f7",
+     "src": "s8",
+     "quote": "위 대지 134,559평방미터에 관한 대금 상당액 금 7,304,208,258원 및 그 연체료 상당액 금 1,066,491,543원을 지급하고 위 대지에 관하여 원고명의로 소유권이전등기를 경료함에 있어",
+     "prop": "w.costBeforeAcq = some true",
+     "note": "1981. 1. 22. 대금과 함께 연체료를 지급하고 이전등기를 했다. 등록세의 과세표준은 등기 당시의 가액이고(제130조), 연체료는 그 전에 지급되었다."
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "금 7,678,739원을 1981.4.15자로 원고에게 추징부과처분한 사실",
+     "prop": "w.acqDate ≤ 19810415",
+     "note": "이 취득(등기)에 대한 등록세를 1981. 4. 15. 부과했으므로 취득은 그 이전이다. 시행령의 판을 고르는 데만 쓴다."
     }
    ],
-   "goal": "CostGrounded w",
+   "assessments": [],
+   "goal": "CostLawful w",
    "doctrines_used": [
     "real_payment"
    ],
    "status": "proved",
-   "proof": "exact ⟨hf.f3, .asPrice, ha.a1⟩",
-   "note": "약한 목표(CostGrounded)를 썼다. 판결문은 취득시기를 적지 않아(1981. 1. 22. 대금과 연체료를 지급하고 등기했다고만 한다) 연체료의 지급원인이 취득시기 이전에 발생·확정되었다는 costBeforeAcq를 옮기지 않았고, 그래서 CostLawful은 증명하지 않았다. 파기환송 판결이지만 연체료가 사실상의 취득가격에 든다는 판단은 이 법원이 직접 했다. 등록세 사건이다(제130조 제3항이 제111조 제5항을 끌어 쓴다).",
-   "model": "costInBase := some true\ncostKind := some .lateFee\nfromState := some true\ncause := some .sale\npaidAsPrice := True",
+   "proof": "refine costLawful_of_in w .asPrice hf.f3 hf.f7 (Or.inr ⟨hf.f4, hf.f6⟩) ?_\nsimp only [NamedOut, hf.f4, decOn, hf.f2]\nintro h\nexact absurd (Nat.le_trans h.1 hf.f8) (by decide)",
+   "note": "파기환송 판결이지만 연체료가 사실상의 취득가격에 든다는 판단은 이 법원이 직접 했다. 등록세 사건이다(제130조 제3항이 제111조 제5항을 끌어 쓴다). (2027-01 강도 점검) \"실질적으로 취득을 위하여 지급한 금액\"이라는 다툰 판단을, 매매대금 지체로 매도인에게 지급한 연체료라는 사실과 법리 real_payment(83누245가 같은 연체료에 관하여 그대로 말한다)로 바꾸고, 지급 시기(f7)를 더해 목표를 CostLawful로 올렸다.",
+   "model": "costInBase := some true\ncostKind := some .lateFee\nfromState := some true\ncause := some .sale\ncostBeforeAcq := some true\nacqDate := 19810122",
    "same_case_doctrine": [
     "real_payment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

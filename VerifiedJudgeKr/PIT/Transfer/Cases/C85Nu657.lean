@@ -20,24 +20,38 @@ namespace I1
 ## 쟁점 85누657-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s12] 원문: "법리를 오해한 위법을 저질러"
+[s9] 원문: "임의경매절차에 의하여 이 사건 부동산에 대한 경락허가 결정이 확정되고 그 대금이 완납된 것이라면 양도소득세 과세대상인 양도에 해당된다고 볼 것"
 
-이 판결이 스스로 세운 법리로 증명함: repurchase_new
+이 판결이 스스로 세운 법리로 증명함: no_private_undo
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 부동산" -/
   f1 : w.asset = some .realEstate
-  /-- [s7] 원문: "경락대금 30,000,000원에 경락" -/
+  /-- [s7] 원문: "채권자인 위 소외인이 1982.1.13경 대구지방법원 안동지원에 이 사건 부동산에 관한 임의경매신청을 하여 같은해 5.4 그 자신이 이를 경락대금 30,000,000원에 경락" -/
   f2 : w.form = some .auction
   /-- [s7] 원문: "이 사건 부동산이라 한다)을 소유하던중" -/
   f3 : w.taxpayerOwned = true
-  /-- [s7] 원문: "법정화해를 하였고" -/
+  /-- [s7] 원문: "동 소외인은 위 금원을 지급받는 즉시 원고에게 이 사건 부동산에 관하여 경료된 위 경락으로 인한 소유권이전등기 및 위 추가담보물에 경료된 근저당권설정등기의 각 말소등기절차를 이행하는 등 내용의 법정화해를 하였고" -/
   f4 : w.undo = .laterAgreement
+  /-- [s7] 원문: "소유하던중 1980.8.26 소외 김명화에게 채권최고액을 금15,000,000원으로 한 근저당권설정등기를 설정하여 준" -/
+  f5 : w.disposer = .owner
 
-theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ Undone w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3, hf.f4]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "이건 경락이 유효한 이상" -/
+  a1 : ¬ w.takingFlawed
+  /-- [s9] 원문: "이건 경락이 유효한 이상" -/
+  a2 : ¬ Ineffective w
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Transfer w := by
+  refine ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2, hf.f3]⟩, ?_, ?_, ?_⟩
+  · simp [Undone, hf.f4, ha.a1]
+  · intro h; rcases h with h | h
+    · exact ha.a2 (Or.inr ⟨_, h⟩)
+    · exact ha.a2 h.1
+  · simp [TrustDefeats, hf.f5]
 
 #assert_no_extra_axioms holding
 
@@ -49,8 +63,8 @@ def model : World :=
     taxpayerOwned := true
     undo := .laterAgreement }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  constructor <;> constructor <;> simp [model, World.base, Ineffective]
 
 #assert_no_extra_axioms consistent
 

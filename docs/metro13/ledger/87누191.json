@@ -178,6 +178,12 @@
      "src": "s15",
      "quote": "원고법인의 설립이후 5년 이내에 취득한 부동산의 등기",
      "prop": "w.eventKind = .establishment"
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "원고법인이 그 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 경락취득한 부동산",
+     "prop": "w.acqLink = some .corpBusiness"
     }
    ],
    "assessments": [
@@ -186,26 +192,25 @@
      "src": "s15",
      "quote": "원고법인의 설립이후 5년 이내에 취득한 부동산의 등기인 이상",
      "prop": "Within5y w",
-     "note": "설립일·취득일이 판결문에 없어 '5년 이내 취득'을 법원의 판단으로 받았다."
-    },
-    {
-     "name": "a2",
-     "src": "s15",
-     "quote": "원고법인이 그 업무인 여신행위와 관련하여 발생한 불량채권의 회수를 위한 방편으로 일시 경락취득한 부동산",
-     "prop": "w.related",
-     "note": "규칙은 2003두7620 법리에 따라 '당해 법인(본점) 또는 지점과 관계되어 취득'을 요구한다. 이 판결은 용도를 불문한다고 했을 뿐 관계 요건을 따로 판단하지 않았다. 구절은 원고 법인이 자기 업무(여신)에서 생긴 채권의 회수를 위해 스스로 취득했다고 말하므로 당해 법인과 관계된 취득으로 받았다. 검토자가 이 구절이 related를 뒷받침하지 못한다고 보면 미증명(rule_gap)으로 바꿔야 한다."
+     "note": "설립일·취득일이 판결문에 없어 '5년 이내 취득'을 법원의 판단으로 받았다.",
+     "disputed": false
     }
    ],
    "goal": "Scope w",
    "doctrines_used": [
-    "related_after"
+    "corp_own_acquisition"
    ],
    "status": "proved",
-   "proof": "exact Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, ⟨by simp [decreeHas, hf.f2], Or.inr ⟨11751, hf.f3, by decide⟩⟩, ha.a1, ha.a2⟩))",
-   "model": "decreeAsOf := some 11751\neventDate := some 19830101\nacqDate := some 19860101\nrelated := True",
-   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨⟨19830101, 19860101, rfl, rfl, by decide, by decide⟩, trivial⟩⟩",
-   "note": "법원은 범위 요건(개정 시행령 시행 이후, 설립 이후 5년 이내 취득, 용도 불문)만 판단했다. 설립한 곳·부동산 소재지 구절이 없어 Heavy w 전체는 증명하지 않았다. 모델의 날짜는 가정이 모순되지 않음을 보이려는 임의의 값이다.",
-   "same_case_doctrine": []
+   "proof": "exact Or.inl (Or.inr (Or.inl ⟨⟨hf.f4, hf.f5⟩, ⟨by simp [decreeHas, hf.f2], Or.inr ⟨11751, hf.f3, by decide⟩⟩, ha.a1, by simp [hf.f7, hf.f6]⟩))",
+   "model": "decreeAsOf := some 11751\neventDate := some 19830101\nacqDate := some 19860101\nacqLink := some .corpBusiness",
+   "consistent_proof": "refine ⟨by constructor <;> simp [model, World.base], ⟨19830101, 19860101, rfl, rfl, by decide, by decide⟩⟩",
+   "note": "법원은 범위 요건(개정 시행령 시행 이후, 설립 이후 5년 이내 취득, 용도 불문)만 판단했다. 설립한 곳·부동산 소재지 구절이 없어 Heavy w 전체는 증명하지 않았다. 자기 여신업무에서 생긴 채권을 회수하려고 취득했다는 사실에서 관계 요건을 끌어낸다. 모델의 날짜는 가정이 모순되지 않음을 보이려는 임의의 값이다.",
+   "same_case_doctrine": [
+    "corp_own_acquisition"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

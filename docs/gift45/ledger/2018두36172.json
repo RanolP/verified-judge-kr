@@ -178,7 +178,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers ∧ citeHas w 7010 ∧ ∃ d, w.statementFiled = some d ∧ 20040101 ≤ d",
     "proof": "refine ⟨?_, ?_, ha.a1, ?_, 20040331, hf.f3, by decide⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [citeHas, hf.f1]"
    },
-   "model": "lawBefore := some 7335\nasset := .share\nstatementFiled := some 20040331\nownerDiffers := True",
+   "model": "lawBefore := some 7335\nasset := .share\nstatementFiled := some 20040331\nownerOverall := True",
    "doctrines_used": [
     "statement_date"
    ],

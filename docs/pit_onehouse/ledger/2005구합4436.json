@@ -489,13 +489,34 @@
    ],
    "assessments": [],
    "goal": "OneHouse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "right_no_single_at_approval"
+   ],
    "status": "proved",
    "proof": "obtain ⟨a, ho⟩ := hf.f7\nrefine ⟨by simp [SubjectOk, hf.f4], Or.inl ?_, 20030311, ?_, ?_⟩\n· intro o ho' hc\n  simp [ho] at ho'\n  subst ho'\n  simp [Counts, Holding.heldAt, hf.f6] at hc\n· exact Or.inr (Or.inl ⟨hf.f4, by simp [On, hf.f2, hf.f6], hf.f5⟩)\n· simp [PeriodBy, On, Off, ResArea, HoldBy, plusYears, hf.f2, hf.f3, hf.f6]\n  exact Or.inl ⟨_, Or.inl rfl, by decide⟩",
    "model": "lawBefore := some 7837\ndecreeBefore := some 18173\nacquired := some 19901215\nsubject := .memberRight\napproval := some 20030311\ntransfer := some 20030729\nothers := [{ acquired := some 19911216, disposed := some 20030701 }]\nprice := some 600000000",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ⟨some 19911216, ?_⟩, ?_⟩ <;> simp [model, World.base]",
-   "note": "사업계획승인일(2003. 3. 11.) 현재 기존주택 보유 3년 이상이고, 대덕맨션은 양도일(2003. 7. 29.) 전인 2003. 7. 1. 처분되어 양도일 현재 다른 주택이 없다. 거주요건(제17751호)은 2003. 10. 2. 전 양도라 적용되지 않는다.",
-   "same_case_doctrine": []
+   "note": "사업계획승인일(2003. 3. 11.) 현재 기존주택 보유 3년 이상이고, 대덕맨션은 양도일(2003. 7. 29.) 전인 2003. 7. 1. 처분되어 양도일 현재 다른 주택이 없다. 거주요건(제17751호)은 2003. 10. 2. 전 양도라 적용되지 않는다. 다툰 점(승인일 현재에도 1주택이어야 하는지)은 규칙의 기준일(RefDate)이 기간 요건에만 걸린다는 법리에서 나온다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제155조 제16항",
+      "quote": "양도일 현재 다른 주택이 없는 경우에는",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "18044"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "부칙 제3조",
+      "quote": "이 영 시행후 1년이 되는 날까지 당해 주택을 양도하는 경우에는 제154조제1항의 개정규정에 불구하고 종전의 규정을 적용한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "17751"
+     }
+    ]
+   }
   }
  ]
 }

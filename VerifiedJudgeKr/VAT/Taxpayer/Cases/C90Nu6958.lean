@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 납세의무자(사업자) 해당 여부에 관한 처분의 전제가 맞다
 [s9] 원문: "사업자인 원고에게 이 사건 부가가치세의 납부의무가 있다고 판단한 결론에는 아무런 영향을 주지않는 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: collection_irrelevant
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "차량부속품의 도매 및 소매업을 경영하는 원고" -/
   f2 : w.runsSameLine = true
 
-theorem holding (w : World) (hf : Findings w) : Liable w := by
-  exact Or.inl ⟨Supplies.own hf.f1, InBusiness.sameLine hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : LiableRegardless w := by
+  exact fun _ => Or.inl ⟨Supplies.own hf.f1, InBusiness.sameLine hf.f2⟩
 
 #assert_no_extra_axioms holding
 

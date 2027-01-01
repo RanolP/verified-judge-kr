@@ -121,13 +121,21 @@
    "assessments": [],
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nasset := .unlistedShare\nfutureTax := some .revaluationGain\ndissolved := some false",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "revaluation_gain_not_debt",
+    "tax_debt_certain"
+   ],
    "goal": "FutureTaxNotDebt w",
    "proof": "refine ⟨by simp [OldLaw, hf.f1], _, hf.f3, fun h => ?_⟩\nhave h' : w.dissolved = some true := h\nrw [hf.f4] at h'\ncases h'",
    "doctrines_used": [
-    "tax_debt_certain"
+    "tax_debt_certain",
+    "revaluation_gain_not_debt"
    ],
-   "note": "평가차익이 익금에 산입되지 않는다는 것은 구 법인세법 제15조 제1항 제5호, 구 자산재평가법 제33조 제1항에서 온 규칙이다(s9가 문언을 옮겼다)."
+   "note": "평가차익이 익금에 산입되지 않는다는 것은 구 법인세법 제15조 제1항 제5호, 구 자산재평가법 제33조 제1항에서 온 규칙이다(s9가 문언을 옮겼다).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 비상장주식의 평가에 관한 법리오해뿐이고(s10), 대법원이 판단한 것은 평가차익에 대한 장래의 법인세 등을 부채로 공제할 수 없다는 것 하나다(s9의 끝 문장, s10의 \"같은 취지\")."
+   }
   }
  ]
 }

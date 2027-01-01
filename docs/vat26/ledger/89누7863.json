@@ -165,7 +165,11 @@
    "proof": "simp [GratisToStateExempt, ReturnBenefit, hf.f1]",
    "same_case_doctrine": [
     "returnBenefit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 판단한 것은 제18호의 무상 공급인지뿐이고(s11, s13~s15) 결론은 경제적 대가관계가 있는 유상의 공급이라는 것이다(과세표준은 s18에서 따로 판단했다)"
+   }
   }
  ]
 }

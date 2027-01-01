@@ -59,13 +59,18 @@ structure Findings (w : World) : Prop where
   f1 : w.kind = some .ordinary
   /-- [s12] 원문: "자동차에 대해 채권가액 5,860만 원의 저당권을 설정하여 각 자동차에 대한 저당권등록을 마쳤다" -/
   f2 : w.vehicleLien = some true
-  /-- [s33] 원문: "이 사건 각 저당권 대상 자동차에 관한 자동차등록이 자동차관리법이 정한 사유와 절차에 따라 적법하게 직권으로 말소되었지만" -/
+  /-- [s18] 원문: "이 사건 각 자동차에 관한 자동차등록이 모두 직권으로 말소되었다" -/
   f3 : w.vehicleDeregistered = some true
   /-- [s19] 원문: "소외 회사로부터 이 사건 각 자동차를 취득한 성명불상자가 이 사건 각 자동차에 대한 자동차 신규등록을 신청하였는데, 그 신청을 받은 피고 소속 공무원은 원고의 저당권 및 가압류에 관한 권리관계가 소멸되었음을 증명하는 서류 등이 제출되지 않았음에도 이 사건 각 자동차에 대한 자동차 신규등록을 모두 마쳐주었다" -/
   f4 : w.vehicleReregistered = some true
 
-theorem holding (w : World) (hf : Findings w) : VehicleLienLost w := by
-  exact ⟨hf.f2, hf.f3, hf.f4⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s33] 원문: "자동차관리법이 정한 사유와 절차에 따라 적법하게 직권으로 말소되었지만" -/
+  a1 : w.deregistrationLawful
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : VehicleLienLost w := by
+  exact ⟨hf.f2, hf.f3, ha.a1, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -75,10 +80,11 @@ def model : World :=
     kind := some .ordinary
     vehicleLien := some true
     vehicleDeregistered := some true
-    vehicleReregistered := some true }
+    vehicleReregistered := some true
+    deregistrationLawful := True }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

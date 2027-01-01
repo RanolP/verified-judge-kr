@@ -82,24 +82,41 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "소유권이전등기를 경료받은 것은 공유물을 분할한 것",
-     "prop": "w.form = some .coOwnedPartition"
+     "quote": "원고가 이 사건 토지 중 소외 1, 소외 2 명의의 각 지분에 관하여 소유권이전등기를 경료받은 것",
+     "prop": "w.asset = some .realEstate"
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "division"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s9",
+     "quote": "공유물을 분할한 것이라 하여",
+     "prop": "w.form = some .coOwnedPartition",
+     "disputed": true,
+     "note": "원심의 판단을 이 법원이 정당하다고 했다"
+    }
    ],
-   "model": "form := some .coOwnedPartition",
+   "doctrines_used": [
+    "partition",
+    "basis_partition"
+   ],
+   "model": "asset := some .realEstate\nform := some .coOwnedPartition",
    "conclusion": {
     "src": "s9",
-    "quote": "원심의 판단은 정당"
+    "quote": "그 공유지분의 취득가액을 위 소외인들 명의로 공유등기가 경료된 때의 기준시가로 본 원심의 판단은 정당"
    },
-   "note": "다툼은 취득시기다. 분할이 양도가 아니라는 부분만 조건부로 증명.",
+   "note": "다툼은 취득시기다. 분할이 양도가 아니라는 것과 그래서 취득시기를 최초 취득한 때로 본다는 것을 증명했다.",
    "status": "proved",
-   "goal": "w.excessSettled = false → ¬ Transfer w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]",
-   "same_case_doctrine": []
+   "goal": "w.excessSettled = false → ¬ Transfer w ∧ BasisFromFirst w",
+   "proof": "intro hx\nhave h0 : ¬ Onerous w := by simp [Onerous, ha.a1, hx]\nexact ⟨fun h => h0 h.1.2, Or.inl ha.a1, h0⟩",
+   "same_case_doctrine": [
+    "basis_partition",
+    "partition"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 \"시가차액에 관한 정산을 하였다는 특별한 사정\"은 일반론이고 그런 사정은 주장도 판단도 없다(s9). 취득시기는 목표가 담는다."
+   }
   }
  ]
 }

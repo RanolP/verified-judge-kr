@@ -46,7 +46,6 @@ structure Assessments (w : World) : Prop where
   a1 : w.ownerDiffers
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Deemed w ∧ RescissionKeeps w ∧ ¬ Returned w := by
-  have _ := hf.f4
   refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ⟨hf.f6, hf.f5⟩, not_returned_of_assessed w hf.f5⟩
   · simp [Has, hf.f1]
   · simp [Target, hf.f2]
@@ -62,7 +61,7 @@ def model : World :=
     record := .shareRegister
     returnDate := some 20090706
     assessedBeforeReturn := true
-    ownerDiffers := True
+    ownerOverall := True
     restoredByRescission := true }
 
 theorem consistent : Findings model ∧ Assessments model := by

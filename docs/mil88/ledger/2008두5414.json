@@ -1143,20 +1143,34 @@
       "how": "undisturbed",
       "note": "원심이 제1심 이유를 그대로 인용했다(a11-a13). 처분의 경위로서 다툼 없는 사실(b32)이고 상고이유는 미종사 여부, 복무만료 뒤의 취소 가능성, 신뢰보호만 다투었다."
      }
+    },
+    {
+     "name": "f6",
+     "src": "b31",
+     "quote": "이 사건 복무만료처분을 취소함과 동시에",
+     "prop": "w.completionCancelled = some true",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 제1심 이유를 그대로 인용했다(a11-a13). 처분의 경위로서 다툼 없는 사실(b32)이고 상고이유는 미종사 여부, 복무만료 뒤의 취소 가능성, 신뢰보호만 다투었다."
+     }
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "cancel_after_completion"
    ],
-   "model": "basis := some .outOfField\nisCancellation := some true\ncompletedOn := some 20051101\ndisposedOn := some 20070713\nbirthOn := some 19771231",
+   "model": "basis := some .outOfField\nisCancellation := some true\ncompletedOn := some 20051101\ndisposedOn := some 20070713\nbirthOn := some 19771231\ncompletionCancelled := some true",
    "status": "proved",
    "same_case_doctrine": [
     "cancel_after_completion"
    ],
    "goal": "CancelAfterCompletion w",
-   "proof": "exact ⟨hf.f1, hf.f2, 20051101, 20070713, 19771231, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩",
-   "note": "약한 목표. 복무만료처분 뒤에는 편입을 취소할 수 없다는 주장만 배척한다. 근거는 이 판결의 일반 법리(s14)와 구 병역법 제41조 제1항·제71조 제1항 단서다. 실제 미종사 여부(쟁점 1)와 신뢰보호(s17·s18)는 말하지 않는다. 출생일과 두 처분일은 제1심 b9·b12·b31에서 채웠다."
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f6, 20051101, 20070713, 19771231, hf.f3, hf.f4, hf.f5, by decide, by decide, by decide⟩",
+   "note": "복무만료처분 뒤에는 두 처분을 취소할 수 없다는 주장을 배척한 부분이다. 근거는 이 판결의 일반 법리(s14)와 구 병역법 제41조 제1항·제71조 제1항 단서다. 실제 미종사 여부(쟁점 1)와 신뢰보호(s17·s18)는 말하지 않는다. 출생일과 두 처분일은 제1심 b9·b12·b31에서 채웠다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(상고이유 제2·3점, s11~s15)의 결론 s15는 복무만료처분 뒤라도 미종사를 사유로 복무만료처분과 편입처분을 취소할 수 있다는 것뿐이다. 실제로 종사하지 않았는지(s8~s10)와 신뢰보호(s16~s18)는 다른 점에서 판단했다"
+   }
   }
  ],
  "lower_sources": [

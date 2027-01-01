@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: site_area, split_acquisition
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "1990.12.7. 자녀인 원고들에게 각 1/5 지분씩 증여한데 대하여" -/
   f1 : w.date = some 19901207
@@ -43,15 +43,12 @@ structure Findings (w : World) : Prop where
   f7 : ∃ v, w.bldgValue = some v ∧ 15000000 < v
   /-- [판결문 전체] 해당 표기가 없다. -/
   f8 : w.decreeBefore = none
+  /-- [s7] 원문: "주택을 둘러싼 대 661㎡만을 주택부지(종전토지)로 남겨두고" -/
+  f9 : (Area.m2 6610000, LandUse.homeSite) ∈ w.landUses
+  /-- [s10] 원문: "분필토지는 위 주택의 정원을 이루던 부분으로서, 분할 후에도 종전 토지와 한 필지의 외관을 가지고 위 소외 1의 관리하에 사실상 종전 토지의 일부로 사용되고" -/
+  f10 : (Area.m2 11020000, LandUse.garden) ∈ w.landUses
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "종전 토지와 분필 토지는 모두 1구의 주택에 부속된 토지를 이루는 것으로" -/
-  a1 : w.landCounts (.m2 6610000)
-  /-- [s10] 원문: "종전 토지와 분필 토지는 모두 1구의 주택에 부속된 토지를 이루는 것으로" -/
-  a2 : w.landCounts (.m2 11020000)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := by
+theorem holding (w : World) (hf : Findings w) : Heavy w := by
   simp only [Heavy, hf.f3, LuxuryHouse]
   refine ⟨hf.f2, hf.f4, std85, .v85 ?_, Or.inr (Or.inl ⟨?_, ?_, ?_⟩)⟩
   · simp [DecreeV, inForce, hf.f8, hf.f1]
@@ -59,8 +56,8 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Heavy w := 
     intro a hm
     simp at hm
     rcases hm with rfl | rfl
-    · exact ⟨hf.f5, ha.a1⟩
-    · exact ⟨hf.f6, ha.a2⟩
+    · exact ⟨hf.f5, Or.inr (Or.inl hf.f9)⟩
+    · exact ⟨hf.f6, Or.inr (Or.inr (Or.inl hf.f10))⟩
   · simpa [ValueOver, std85, std80, std75] using hf.f7
   · simp [ValueOver, std85, std80, std75]
 
@@ -74,10 +71,10 @@ def model : World :=
     dwelling := true
     landParts := [.m2 6610000, .m2 11020000]
     bldgValue := some 15000001
-    landCounts := fun _ => True }
+    landUses := [(.m2 6610000, .homeSite), (.m2 11020000, .garden)] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

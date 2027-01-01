@@ -27,7 +27,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: payment_date
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "상증세법 제39조 제1항 제1호를 적용할 때" -/
   f1 : w.basis = some .capIncrease
@@ -37,9 +37,12 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2013-03-22 선고 2012구합37210 · b15] 원문: "이 사건 주식의 주금납입일 전 2월이 되는 2005. 10. 2.부터 주금납입일 전날인 2005. 12. 1.까지의 최종시세가액 평균액으로 증자후 1주당 평가가액을 재계산하여"
   상급심에서 파기·배척되지 않음: 원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다 -/
   f3 : w.valBase = some .paymentDate
+  /-- [제1심 서울행정법원 2013-03-22 선고 2012구합37210 · b12] 원문: "2005. 12. 2. 1주당 1,750원을 납입하고"
+  상급심에서 파기·배척되지 않음: 원심 a10이 제1심 이유를 그대로 인용했고 다툼 없는 사실이다. 상고이유는 기준일이 이사회 결의일이어야 하는지(법리)만 다투었다 -/
+  f4 : w.giftDate = some 20051202
 
 theorem holding (w : World) (hf : Findings w) : PaymentDateRight w := by
-  exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
+  exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, Or.inl ⟨_, Or.inl hf.f4, by decide⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +51,11 @@ def model : World :=
   { World.base with
     basis := some .capIncrease
     thirdPartyAllot := true
-    valBase := some .paymentDate }
+    valBase := some .paymentDate
+    giftDate := some 20051202 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

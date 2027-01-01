@@ -39,9 +39,9 @@ structure Findings (w : World) : Prop where
   f5 : w.planOn = 20210708
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.fundReduction → CutReaches w := by
-  intro h
-  refine ⟨by rw [hf.f1]; decide, fun p => ?_⟩
+theorem partial_holding (w : World) (hf : Findings w) : w.fundReduction → w.fullPromise ≠ some true → CutReaches w := by
+  intro h hp
+  refine ⟨by rw [hf.f1]; decide, fun p => ?_, Or.inr hp⟩
   rcases p with p | p
   · rw [hf.f1] at p
     cases p

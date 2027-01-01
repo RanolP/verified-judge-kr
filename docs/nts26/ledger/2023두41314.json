@@ -561,7 +561,7 @@
     "goal": "Long w",
     "proof": "exact Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩"
    },
-   "model": "tax := .corporate\nassessed := 20190118\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nassessed := 20190118\nfraudAct := True\nevasion := .assessed True",
    "same_case_doctrine": []
   },
   {
@@ -643,7 +643,7 @@
     "goal": "Long w",
     "proof": "exact Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩"
    },
-   "model": "tax := .corporate\nassessed := 20190118\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nassessed := 20190118\nfraudAct := True\nevasion := .assessed True",
    "same_case_doctrine": []
   },
   {
@@ -726,7 +726,7 @@
     "goal": "Main w ∧ Long w",
     "proof": "exact ⟨Or.inr hf.f2, Or.inl ⟨ha.a1, ha.a2, by simp [hf.f1]⟩⟩"
    },
-   "model": "tax := .corporate\nlevy := .filingPenalty\nassessed := 20190118\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nlevy := .filingPenalty\nassessed := 20190118\nfraudAct := True\nevasion := .assessed True",
    "same_case_doctrine": [
     "dependent_penalty"
    ]
@@ -795,12 +795,12 @@
      "src": "s80",
      "quote": "원고 1 회사가 부정행위로 구 부가가치세법 제60조 제3항 제4호에 따른 위장세금계산서를 수취한 이상",
      "prop": "w.fraudAct",
-     "note": "원심 판단. 대법원이 s81에서 수긍했다."
+     "note": "원심 판단. 대법원이 s81에서 수긍했다. 상고이유는 본세의 포탈이나 그 인식이 없어도 10년이 적용되는지를 다투었고(s77·s80), 그 점은 규칙이 정한다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
-    "listed_penalty",
-    "penalty_start"
+    "listed_penalty"
    ],
    "status": "proved",
    "model": "tax := .vat\nlevy := .listed\nassessed := 20190121\ninvoiceOn := 20110101\nfraudAct := True\nvatPeriod := some (2011, .first)",
@@ -809,7 +809,40 @@
    ],
    "goal": "Within w",
    "proof": "obtain ⟨y, h, hp, hy1, hy2⟩ := hf.f6\nhave hs : StartsOn w (nextDay (vatDueOn w y h)) :=\n  .penaltyVat y h hf.f3 (by simp [Main, hf.f2]) hf.f1 hf.f7 hp\nhave hlo : 20110726 ≤ nextDay (vatDueOn w y h) := by\n  have hy : y = 2011 ∨ y = 2012 ∨ y = 2013 ∨ y = 2014 ∨ y = 2015 ∨ y = 2016 ∨ y = 2017 := by omega\n  rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> cases h <;>\n    exact (vatStart_between w _ _ 20110726 20180209 (by decide)).1\nrefine ⟨_, 10, hs, .listedPenalty hf.f2 (by simp [hf.f3]) hf.f5 ha.a1, ?_⟩\nexact Nat.lt_of_le_of_lt hf.f4.2 (Nat.lt_of_lt_of_le (by decide : 20190401 < 20110726 + 10000 * 10)\n  (Nat.add_le_add_right hlo _))",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨by decide, by decide⟩, by decide, ⟨2011, .first, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, ⟨by decide, by decide⟩, by decide, ⟨2011, .first, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제1호의2",
+      "quote": "납세자가 부정행위로 다음 각 목에 따른 가산세 부과대상이 되는 경우 해당 가산세는 부과할 수 있는 날부터 10년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "11604"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제47조 제2항",
+      "quote": "가산세는 해당 의무가 규정된 세법의 해당 국세의 세목(稅目)으로 한다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "11604"
+     },
+     {
+      "law": "부가가치세법",
+      "article": "제19조 제1항",
+      "quote": "각 과세기간에 대한 과세표준과 납부세액 또는 환급세액을 그 과세기간이 끝난 후 25일",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "11608"
+     }
+    ]
+   }
   }
  ]
 }

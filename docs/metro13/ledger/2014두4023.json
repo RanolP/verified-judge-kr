@@ -203,29 +203,30 @@
      "src": "s12",
      "quote": "대도시인 인천 서구 (주소 2 생략) 등에 있는 이 사건 골프장 용지와 건물",
      "prop": "w.propPlace = some .capital"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s14",
-     "quote": "원고가 소외 2 회사를 통하여 이 사건 골프장을 자신의 사업 또는 사무를 처리하기 위한 지점으로 사용하고 있다고 볼 수 없다",
-     "prop": "¬ BranchOk w",
-     "note": "원심의 판단이고 대법원이 정당하다고 했다(s21). 법원은 지점이 아니라고만 했으므로 지점의 정의 전체(BranchOk)의 부정으로 받았다. 이유는 원고의 지휘·감독이 없다는 사정들(s15~s19)이다"
+     "name": "f7",
+     "src": "s19",
+     "quote": "이 사건 골프장의 운영관리를 위하여 이루어지는 인사보직 및 재무집행 등에 관한 각종 기안 및 결재에 관하여는 소외 2 회사의 대표이사가 최종 결정권한을 가질 뿐 원고가 이를 승인하는 등으로 관여할 수 있는 구조가 아니며 실제로 원고가 이에 관여한 흔적도 찾아볼 수 없다",
+     "prop": "w.officeFacts = some .handsOff",
+     "note": "같은 취지의 계약 내용이 s15(소외 2 회사가 전적으로 책임을 지고 운영·관리), s16(원고는 관여할 수 없도록 정함)에 있다. \"지점으로 사용하고 있다고 볼 수 없다\"(s14)는 판단에서는 옮기지 않았다."
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
     "branch_staff"
    ],
    "status": "proved",
    "note": "대금 지급일(2011. 8. 17.)을 취득일이라고 적은 문장은 없어 acqDate로 옮기지 않았다.",
-   "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nexact fun h => ha.a1 h.2.1",
-   "model": "lawBefore := some 11690\ndecreeBefore := some 24425\ntax := .acquisition\neventKind := .branch\npropPlace := some .capital",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩",
+   "proof": "apply not_heavy_of_not_trigger w hf.f3\nsimp only [TriggerMet, hf.f5]\nintro h\nhave hs := h.2.1.1\nsimp [hf.f7] at hs",
+   "model": "lawBefore := some 11690\ndecreeBefore := some 24425\ntax := .acquisition\neventKind := .branch\npropPlace := some .capital\nofficeFacts := some .handsOff",
    "same_case_doctrine": [
     "branch_staff"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -115,31 +115,55 @@
      "src": "s8",
      "quote": "채권이 있는 것처럼 허위의 자산을 계상한",
      "prop": "w.claimExisted = some false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "이를 전기오류수정손실로 처리하더라도 1998 사업년도의 손금에 산입할 것이 아니라",
-     "prop": "¬ w.accountingAllows",
-     "note": "상고이유 제2점의 판단(원심, s13에서 수긍)"
+     "name": "f3",
+     "src": "s8",
+     "quote": "1980.부터 1990.까지 이에 대한 인정이자를 가산하여 온 것",
+     "prop": "w.lastEntryYear = some 1990"
+    },
+    {
+     "name": "f4",
+     "src": "s8",
+     "quote": "1998 사업연도에 그 채권 상당액을 장부상 소멸시키고 대손금으로 처리한",
+     "prop": "w.claimYear = some 1998"
     }
    ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s9",
     "quote": "관계 법령 및 기록에 비추어 보면, 원심의 위와 같은 인정과 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 법인세법상 대손금에 관한 법리오해나 채증법칙위배 등의 위법이 없다"
    },
    "doctrines_used": [
-    "claim_needed"
+    "fictitious_claim"
    ],
    "goal": "NotDeductible w",
-   "proof": "exact .noClaim hf.f1 hf.f2 ha.a1\n",
-   "model": "writeOff := true\nclaimExisted := some false\naccountingAllows := False",
+   "proof": "exact .noClaim 1990 1998 hf.f1 hf.f2 hf.f3 hf.f4 (by decide)\n",
+   "model": "writeOff := true\nclaimExisted := some false\nlastEntryYear := some 1990\nclaimYear := some 1998",
    "same_case_doctrine": [
-    "claim_needed"
-   ]
+    "fictitious_claim"
+   ],
+   "note": "상고이유 제2점(전기오류수정손실로라도 1998 사업연도의 손금이라는 주장)은 시행령 제37조의2 제1항 제5호와 계상 연도에서 끌어낸다(s12·s13). 가공의 채권이 대손금에서 빠진다는 것과 전기오류수정손실을 그 해에 넣지 않는다는 것은 조문의 문언이 아니라 규정 취지의 해석이고(s8, s12), 이 판결 밖의 근거는 적지 못했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제21조",
+      "quote": "기타 총리령이 정하는 바에 의하여 회수할 수 없다고 인정되는 채권",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15564"
+     },
+     {
+      "law": "법인세법 시행령",
+      "article": "제37조의2 제1항 제5호",
+      "quote": "기업회계기준에 의한 전기오류수정손익을 당해 사업연도의 익금과 손금에 산입함에 따라 그 익금과 손금의 귀속사업연도가 제36조제1항에 규정하는 귀속사업연도와 다르게 된 경우",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15564"
+     }
+    ]
+   }
   }
  ]
 }

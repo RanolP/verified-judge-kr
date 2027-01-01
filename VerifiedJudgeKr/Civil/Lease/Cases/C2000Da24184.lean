@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "이는 주택임대차계약으로서는 통정허위표시에 해당되어 무효라고 할 것이어서" -/
+  /-- [s11] 원문: "이 사건 주택임대차계약은 주택을 주거용으로 사용·수익하기 위한 것이 아니라 기존 채권을 우선변제 받을 목적으로 주택임대차계약의 형식을 빌려 기존 채권을 임대차보증금으로 하기로 하고 주택의 인도와 주민등록을 마침으로써 주택임대차보호법 소정의 대항력을 취득한 것처럼 외관을 만들기 위하여 체결된 것이라 할 것이므로" -/
   a1 : w.sham
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppDefeated w := by

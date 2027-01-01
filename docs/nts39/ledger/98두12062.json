@@ -160,14 +160,16 @@
    ],
    "status": "unproved",
    "unproved_kind": "court_undetermined",
-   "unproved_reason": "대법원은 원심이 인정한 사실(대표이사의 아들들, 이사 등재, 횡령한 재산을 함께 생활비로 사용)'만으로는' 경영을 사실상 지배하였다고 보기 어렵다고 하고(s12), 법리오해 또는 심리미진을 이유로 이 부분을 파기환송했다(s13, s19). 위 원고들이 경영을 사실상 지배하지 않았다(¬ w.controlsMgmt)거나 제2차 납세의무가 없다고 스스로 확정한 구절은 없다. 또 대법원이 든 전제인 '(다)목과 (라)목은 헌법재판소 위헌결정(97헌가13)으로 효력을 상실'(s11)은 규칙에 없어서, 규칙으로는 이사 등재(f4)와 과점주주 요건에서 라목(officer1994)으로 출자자 해당이 나올 수 있다(이 점은 rule_gap이다).",
+   "unproved_reason": "대법원은 원심이 인정한 사실(대표이사의 아들들, 이사 등재, 횡령한 재산을 함께 생활비로 사용)'만으로는' 경영을 사실상 지배하였다고 보기 어렵다고 하고(s12), 법리오해 또는 심리미진을 이유로 이 부분을 파기환송했다(s13, s19). 위 원고들이 경영을 사실상 지배하지 않았다(¬ w.controlsMgmt)거나 제2차 납세의무가 없다고 스스로 확정한 구절은 없다. 대법원이 든 전제인 '(다)목과 (라)목은 헌법재판소 위헌결정(97헌가13)으로 효력을 상실'(s11)은 2027-01에 규칙에 반영했다(두 목을 뺐다).",
    "partial": {
     "goal": "Y1994 w ∧ EligibleRole w",
     "proof": "exact ⟨by simp [Y1994, hf.f1, hf.f2], Or.inl hf.f3⟩"
    },
    "model": "noticeDate := 19960209\nrole := .shareholder\nofficerPost := true",
    "note": "옛 값(old_expect)은 notLiable이었으나 판결문은 심리미진·법리오해 파기환송이라 undetermined로 적었다(같은 법리의 97누5930과 같다). 판결문의 비실명 표기가 뒤섞여 있다(원고 2가 '원고 1'로 적힌 곳이 있다). 이 쟁점의 지정된 자는 아들들인 원고 2·3이다. 그들의 주주명부상 보유(7.1%, 14.3%)는 두 사람의 값이 달라 한 세계의 본인 보유로 옮기지 않았다. '가장 많이 소유한 자가 아니어서'(s11)는 법원의 판단이고 Largest의 부정은 holders 전체가 있어야 해서 옮기지 않았다. 납부고지일은 원심 인정사실(s9)이고 다투어지지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "control_individual"
+   ]
   },
   {
    "id": "98두12062-2",
@@ -219,19 +221,22 @@
      "name": "a1",
      "src": "s16",
      "quote": "그의 처인 소외 2 등과 함께 소외 1 회사의 주식 전부를 소유한",
-     "prop": "¬ w.nominal { rel := .spouse, bp := 5000, status := .registered }"
+     "prop": "¬ w.nominal { rel := .spouse, bp := 5000, status := .registered }",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "그의 처인 소외 2 등과 함께 소외 1 회사의 주식 전부를 소유한",
-     "prop": "¬ w.nominal { rel := .self, bp := 2860, status := .registered }"
+     "prop": "¬ w.nominal { rel := .self, bp := 2860, status := .registered }",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s16",
      "quote": "위 원고는 소외 2와 함께 소외 1 회사의 경영을 사실상 지배하는 지위에 있었다고 보여지므로",
-     "prop": "w.controlsMgmt"
+     "prop": "w.controlsMgmt",
+     "disputed": true
     }
    ],
    "goal": "Obligor39 w",
@@ -240,10 +245,15 @@
     "register_proof"
    ],
    "status": "proved",
-   "proof": "have hy : Y1994 w := by simp [Y1994, hf.f1, hf.f2]\nrefine .control1994 hy ⟨Or.inl hf.f3, ?_⟩ ha.a3\nrefine ⟨[{ rel := .spouse, bp := 5000, status := .registered }, { rel := .self, bp := 2860, status := .registered }], hf.f4, ⟨{ rel := .self, bp := 2860, status := .registered }, by simp, rfl⟩, ?_, ?_⟩\n· intro h hh\n  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hh\n  rcases hh with rfl | rfl\n  · exact ⟨Or.inr ⟨rfl, ha.a1⟩, Or.inl trivial⟩\n  · exact ⟨Or.inr ⟨rfl, ha.a2⟩, Or.inl trivial⟩\n· by_cases hd : w.accrualDate < 20070101\n  · exact Or.inl ⟨by simp [Thr51, hf.f1, hd], by decide⟩\n  · exact Or.inr ⟨by simpa [Thr50, hf.f1] using Nat.le_of_not_lt hd, by decide⟩",
+   "proof": "have hy : Y1994 w := by simp [Y1994, hf.f1, hf.f2]\nrefine .control1994 hy ⟨Or.inl hf.f3, ?_⟩ ha.a3\nrefine ⟨[{ rel := .spouse, bp := 5000, status := .registered }, { rel := .self, bp := 2860, status := .registered }], hf.f4, ⟨{ rel := .self, bp := 2860, status := .registered }, by simp, rfl⟩, ?_, ?_⟩\n· intro h hh\n  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hh\n  rcases hh with rfl | rfl\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a1⟩), Or.inl trivial⟩\n  · exact ⟨Or.inr (Or.inl ⟨rfl, ha.a2⟩), Or.inl trivial⟩\n· by_cases hd : w.accrualDate < 20070101\n  · exact Or.inl ⟨by simp [Thr51, hf.f1, hd], by decide⟩\n  · exact Or.inr ⟨by simpa [Thr50, hf.f1] using Nat.le_of_not_lt hd, by decide⟩",
    "model": "noticeDate := 19960209\nrole := .shareholder\nholders := [{ rel := .spouse, bp := 5000, status := .registered }, { rel := .self, bp := 2860, status := .registered }]\nofficerPost := true\ncontrolsMgmt := True",
-   "note": "법원은 나목(경영을 사실상 지배하는 자) 해당 여부만 판단했다. 법인 재산의 부족은 '체납하자'(s9)뿐이고 부족하다는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 적용 버전(Y1994)은 납부고지일 1996. 2. 9.와 조문 표기 없음에서 끌어냈다. 과점주주 집단은 처 50%와 본인 28.6%만으로 51% 이상·50% 초과 어느 기준이든 채우므로 성립일(판결문에 날짜 없음)은 쓰지 않았다. 주주명부 등재를 명의만의 것이 아니라고 본 판단(a1, a2)은 원심의 '원고들의 주장을 인정할 만한 증거가 없으므로'(s9)를 대법원이 s16에서 '주식 전부를 소유한 과점주주에 해당'한다고 받아들인 구절로 받았다. 경영 지배의 근거가 된 사정(10억 원으로 원고 명의 부동산 매수, 본점 이전, 근저당 채무 인수, 소외 2의 진술)은 World 어휘에 없다.",
-   "same_case_doctrine": []
+   "note": "법원은 나목(경영을 사실상 지배하는 자) 해당 여부만 판단했다. 법인 재산의 부족은 '체납하자'(s9)뿐이고 부족하다는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 적용 버전(Y1994)은 납부고지일 1996. 2. 9.와 조문 표기 없음에서 끌어냈다. 과점주주 집단은 처 50%와 본인 28.6%만으로 51% 이상·50% 초과 어느 기준이든 채우므로 성립일(판결문에 날짜 없음)은 쓰지 않았다. 주주명부 등재를 명의만의 것이 아니라고 본 판단(a1, a2)은 원심의 '원고들의 주장을 인정할 만한 증거가 없으므로'(s9)를 대법원이 s16에서 '주식 전부를 소유한 과점주주에 해당'한다고 받아들인 구절로 받았다. 경영 지배의 근거가 된 사정(10억 원으로 원고 명의 부동산 매수, 본점 이전, 근저당 채무 인수, 소외 2의 진술)은 World 어휘에 없다. [2027-01] 나목의 판단기준에 97누5930·99두9346의 근거를 달았다. 위헌결정으로 효력을 잃은 다목·라목(s11)은 규칙에서 뺐다.",
+   "same_case_doctrine": [
+    "control_individual"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

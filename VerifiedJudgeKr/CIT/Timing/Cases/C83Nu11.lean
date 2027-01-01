@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.yName = some 100
 
 theorem holding (w : World) (hf : Findings w) : UpheldX w := by
-  exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide))⟩
+  exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide) (by decide))⟩
 
 #assert_no_extra_axioms holding
 

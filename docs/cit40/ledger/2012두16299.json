@@ -191,9 +191,13 @@
    "same_case_doctrine": [
     "spcDividend"
    ],
-   "goal": "UpheldX w",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nexact Or.inl ⟨hf.f5, Or.inr (.spcDividend d hf.f4 hf.f6 hf.f7 hf.f8 hd ⟨_, _, hf.f1, hf.f2, h1, h2⟩ ⟨_, hf.f1, by decide⟩ ⟨_, hf.f1, by decide⟩)⟩",
-   "note": "\"채권의 행사에 법률상 제한이 없다\"(s17)는 판단은 받지 않았다. 유보 약정이 처분결의일 기준을 밀어내지 못한다는 규칙은 이 판결 s16의 일반 법리다."
+   "goal": "¬ w.specialReason → UpheldX w",
+   "proof": "intro hx\nobtain ⟨d, hd, h1, h2⟩ := hf.f3\nexact Or.inl ⟨hf.f5, Or.inr (.spcDividend d hf.f4 hf.f6 hf.f7 hf.f8 hd ⟨_, _, hf.f1, hf.f2, h1, h2⟩ ⟨_, hf.f1, by decide⟩ ⟨_, hf.f1, by decide⟩ hx)⟩",
+   "note": "\"채권의 행사에 법률상 제한이 없다\"(s17)는 판단은 받지 않았다. 유보 약정이 처분결의일 기준을 밀어내지 못한다는 규칙은 이 판결 s16의 일반 법리다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16이 남긴 예외는 대손금으로 처리할 수 없는 납세자 \"등의 특별한 사정\"이다. 이름이 적힌 것은 규칙이 읽고, 그 밖의 사정은 주장도 판단도 없다. 원심이 든 사정(s9)은 s14·s17이 배척했다."
+   }
   }
  ]
 }

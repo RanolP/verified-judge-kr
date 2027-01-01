@@ -862,26 +862,31 @@
      "src": "s16",
      "quote": "특수관계자인 소외 1 주식회사로부터",
      "prop": "Related w",
-     "note": "어느 호의 관계인지는 대법원 판결문에 없다(s13의 대표이사 겸임은 Tie 어휘에 없다). 하급심의 지분 보유 사실(b12)은 거래 기간의 일부만 덮어 사실로 끌어내지 않았다(쟁점 note)."
+     "note": "어느 호의 관계인지는 대법원 판결문에 없다(s13의 대표이사 겸임은 Tie 어휘에 없다). 하급심의 지분 보유 사실(b12)은 거래 기간의 일부만 덮어 사실로 끌어내지 않았다(쟁점 note).",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "우회적인 방법을 통하여 소외 1 주식회사에게 금융이익을 제공한 것은",
      "prop": "w.form = .lending",
-     "note": "겉모습은 리스물건 매수(s11)이고, 금전 대여라는 것은 원심의 성질 결정이라 인정사실이 아니라 판단으로 받았다. '‘금전 등의 무상 대여’에 해당하여'가 같은 문장에 있다."
+     "note": "겉모습은 리스물건 매수(s11)이고, 금전 대여라는 것은 원심의 성질 결정이라 인정사실이 아니라 판단으로 받았다. '‘금전 등의 무상 대여’에 해당하여'가 같은 문장에 있다.",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s16",
-     "quote": "구 법인세법 시행령 제46조 제2항 제7호 소정의 ‘금전 등의 무상 대여’에 해당하여",
-     "prop": "Below w"
+     "quote": "‘금전 등의 무상 대여’에 해당하여",
+     "prop": "w.price = 0",
+     "note": "무상이라는 성질 결정. 무상 대여면 시가를 따질 것 없이 제46조 제2항 제7호에 해당한다(규칙). 전에는 시가보다 낮다는 판단(Below w)을 받았다.",
+     "disputed": false
     },
     {
      "name": "a4",
      "src": "s16",
      "quote": "경제적 합리성이 없는 비정상적인 거래로서",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": false
     }
    ],
    "goal": "Denied w",
@@ -889,11 +894,14 @@
     "rationality"
    ],
    "status": "proved",
-   "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, ha.a2]\nexact ha.a3",
-   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\nprice := 0\ntiesFromTaxpayer := [.officerOrEmployee]\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], by simp [TieQualifies]⟩, rfl, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inl (by simp [decreeLacks, model]))⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "note": "요건 셋(특수관계, 유형, 합리성 결여)을 모두 원심의 판단(s16)으로 받아 증명했다. 원자 사실에서 끌어낸 것이 아니다. 대법원은 s17에서 원심 판단을 '다소 미흡하지만 그 결론에 있어 정당'하다고 수긍했고, 피고의 상고이유는 부인의 범위와 증명책임만 다투었다. 부인 대상이 된다는 판단과 별개로, 대여금으로 볼 차액 부분을 피고가 증명하지 못해 인정이자를 산정할 수 없다는 이유로 이 부분 처분은 위법하다고 본 원심 결론이 유지되었다(금액 산정은 규칙의 범위 밖). 하급심 보강: 원심(a16~a20)은 제1심 이유를 인용했다. 제1심은 소외 3 주식회사가 1996.경 원고 주식 49%를 소외 1 주식회사에 양도했다가 1997. 3. 3. 다시 양수했고(b12), 소외 3 주식회사가 소외 1 주식회사 주식 20.8%를 보유했으며(b12), 소외 2가 원고와 소외 1 주식회사의 대표이사를 겸했다고 인정했다(b13, b72). 그러나 문제된 매입은 1996. 11. 8.부터 1997. 10. 1.까지 15회에 걸쳐 있었는데(b49), 소외 1 주식회사가 원고의 49% 주주였던 기간은 '1996.경'(날짜 불명)부터 1997. 3. 3.까지여서 거래 기간의 일부만 덮고, 소외 3 주식회사의 소외 1 주식회사 출자비율 20.8%는 30%에 못 미치며, 대표이사 겸임은 Tie 어휘에 없다. 그래서 행위 당시의 관계를 하나의 Tie 사실로 옮기면 구절보다 넓어지므로 옮기지 않고 Related w는 판단 전제로 둔다. 금전 대여라는 성질 결정과 무상(저율) 해당은 제1심(b82)도 판단으로 말했을 뿐이고 당좌대월이자율 등 시가 이자율 근거 사실은 하급심에도 없다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, ha.a2]\nexact Or.inr (Or.inl ha.a3)",
+   "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nform := .lending\ntiesFromTaxpayer := [.officerOrEmployee]\nprice := 0",
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)",
+   "note": "요건 셋(특수관계, 유형, 합리성 결여)을 모두 원심의 판단(s16)으로 받아 증명했다. 원자 사실에서 끌어낸 것이 아니다. 대법원은 s17에서 원심 판단을 '다소 미흡하지만 그 결론에 있어 정당'하다고 수긍했고, 피고의 상고이유는 부인의 범위와 증명책임만 다투었다. 부인 대상이 된다는 판단과 별개로, 대여금으로 볼 차액 부분을 피고가 증명하지 못해 인정이자를 산정할 수 없다는 이유로 이 부분 처분은 위법하다고 본 원심 결론이 유지되었다(금액 산정은 규칙의 범위 밖). 하급심 보강: 원심(a16~a20)은 제1심 이유를 인용했다. 제1심은 소외 3 주식회사가 1996.경 원고 주식 49%를 소외 1 주식회사에 양도했다가 1997. 3. 3. 다시 양수했고(b12), 소외 3 주식회사가 소외 1 주식회사 주식 20.8%를 보유했으며(b12), 소외 2가 원고와 소외 1 주식회사의 대표이사를 겸했다고 인정했다(b13, b72). 그러나 문제된 매입은 1996. 11. 8.부터 1997. 10. 1.까지 15회에 걸쳐 있었는데(b49), 소외 1 주식회사가 원고의 49% 주주였던 기간은 '1996.경'(날짜 불명)부터 1997. 3. 3.까지여서 거래 기간의 일부만 덮고, 소외 3 주식회사의 소외 1 주식회사 출자비율 20.8%는 30%에 못 미치며, 대표이사 겸임은 Tie 어휘에 없다. 그래서 행위 당시의 관계를 하나의 Tie 사실로 옮기면 구절보다 넓어지므로 옮기지 않고 Related w는 판단 전제로 둔다. 금전 대여라는 성질 결정과 무상(저율) 해당은 제1심(b82)도 판단으로 말했을 뿐이고 당좌대월이자율 등 시가 이자율 근거 사실은 하급심에도 없다. [2027-01 강도] 상고이유는 부인의 범위와 증명책임만 다투었으므로 네 전제는 모두 다투지 않은 판단이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

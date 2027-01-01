@@ -205,7 +205,11 @@
    "model": "unknownCreditorInterestAsRepBonus := true",
    "same_case_doctrine": [
     "unknown_creditor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24·s25가 판단한 것은 대표자 상여로 처분된 사채이자에 대해 이자소득세의 원천징수의무가 따로 없다는 것뿐이다."
+   }
   }
  ]
 }

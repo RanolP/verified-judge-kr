@@ -175,7 +175,10 @@
    "proof": "obtain ⟨f, hd, hor⟩ := hf.f4\nrefine not_forfeited_of_present w (not_absent_of_tax_filed w hf.f3 ?_)\nsimp only [NotFiled, hd, hf.f5]\nrcases hor with h | h <;> subst h <;> exact fun hn => hn (Or.inl (by decide))",
    "model": "act := .cra\ncommence := some 19780113\ntax := true\nfiledOn := some 19780727\nhearingEnd := some 19791203\nconfirmed := some true",
    "note": "원심의 사실인정은 s16이 수긍했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

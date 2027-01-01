@@ -624,6 +624,18 @@
       "how": "undisturbed",
       "note": "원심(a11)이 제1심의 처분의 경위를 인용했고 b9는 고쳐지지 않았다(a12~a17). 상고는 기각되었고 합병일은 다툼이 없다."
      }
+    },
+    {
+     "name": "f3",
+     "src": "b43",
+     "quote": "소외 2 회사는 경영악화로 인하여 2010. 6. 30. 폐업신고를 하였는바",
+     "prop": "w.ground = .insolvency",
+     "note": "채무자의 사업 폐지라는 사유의 종류만 옮겼다. 회수할 수 없었는지는 a1이 말한다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s14",
+      "quote": "법인세법 시행령 제19조의2 제1항 제8호 및 제4항에 따라"
+     }
     }
    ],
    "assessments": [
@@ -631,13 +643,9 @@
      "name": "a1",
      "src": "s14",
      "quote": "이 사건 합병 당시 이미 객관적으로 확정되었으므로",
-     "prop": "w.confirmedBeforeMerger"
-    },
-    {
-     "name": "a2",
-     "src": "s14",
-     "quote": "법인세법 시행령 제19조의2 제1항 제8호",
-     "prop": "w.ground = .insolvency"
+     "prop": "w.confirmedBeforeMerger",
+     "disputed": true,
+     "note": "합병 당시 회수불능이 확정되었는지가 바로 다툰 점이다(a20). 거기서 합병법인의 손금이 아니라는 결론까지는 영 제19조의2 제4항이 끌어낸다."
     }
    ],
    "conclusion": {
@@ -646,10 +654,23 @@
    },
    "status": "proved",
    "model": "succeededByMerger := true\nconfirmedBeforeMerger := True\nground := .insolvency\nmergerDate := some 20110629",
-   "note": "신뢰보호·가산세 주장은 목표에 없다.",
+   "note": "신뢰보호·가산세 주장은 목표에 없다. 대손 사유의 종류는 제1심이 인정한 폐업신고에서 가져왔다.",
    "same_case_doctrine": [],
    "goal": "¬ LossDeductible w",
-   "proof": "intro h\napply h.2.2.2.1\nrefine ⟨hf.f1, ha.a1, Or.inl ha.a2, 20110629, hf.f2, by decide⟩"
+   "proof": "intro h\napply h.2.2.2.1\nrefine ⟨hf.f1, ha.a1, Or.inl hf.f3, 20110629, hf.f2, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제19조의2 제4항",
+      "quote": "합병등기일 또는 분할등기일이 속하는 사업연도까지 손금으로 계상하지 아니한 경우 그 대손금은 해당 법인의 합병등기일 또는 분할등기일이 속하는 사업연도의 손금으로 한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "22577"
+     }
+    ]
+   },
+   "doctrines_used": []
   }
  ],
  "lower_sources": [

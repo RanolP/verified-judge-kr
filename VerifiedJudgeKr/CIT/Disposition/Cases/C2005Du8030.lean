@@ -23,15 +23,18 @@ namespace I1
 [s21] 원문: "위와 같은 원심의 사실인정과 판단에 상고이유로 주장하는 바와 같은 채증법칙 위배 등의 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "당시 법인등기부상 대표이사인 원고에게" -/
   f1 : w.position = some .registeredRep
-  /-- [s17] 원문: "대표이사로서의 권한을 일정부분 실제로 행사" -/
-  f2 : w.performed = some true
 
-theorem holding (w : World) (hf : Findings w) : ActiveRep w := by
-  exact ⟨Or.inl hf.f1, hf.f2⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s17] 원문: "대표이사로서의 권한을 일정부분 실제로 행사" -/
+  a1 : w.performed = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ActiveRep w := by
+  exact ⟨Or.inl hf.f1, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,8 +44,8 @@ def model : World :=
     position := some .registeredRep
     performed := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -57,7 +60,7 @@ namespace I2
 [s29] 원문: "이 사건 대표자 인정상여 처분 및 종합소득세 부과처분의 위법 여부와 상관이 없다고 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s28] 원문: "법인세 과세표준을 추계조사·결정 방법에 의하여 산정한 후" -/
   f1 : w.estimated = some true
@@ -65,17 +68,19 @@ structure Findings (w : World) : Prop where
   f2 : w.position = some .registeredRep
   /-- [s29] 원문: "원고에게 상여로 처분하였고" -/
   f3 : w.disposed = some .bonus
+  /-- [s41] 원문: "법인등기부상 대표이사나 이사로 등재되지 아니한 자들로서 대표이사나 이사의 업무를 실제 행하였다고 볼 수 없어" -/
+  f4 : w.repClaim1 = some ⟨false, some false⟩
+  /-- [s44] 원문: "주주 겸 이사이나" -/
+  f5 : w.repClaim2 = some ⟨true, none⟩
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s41] 원문: "위 특례규정 소정의 ‘주주 등인 임원’이 아니라고 할 것이고" -/
-  a1 : ¬ w.otherDeemedRep
-  /-- [s45] 원문: "위 특례규정 소정의 인정상여 처분의 상대방이 되는 대표자에 해당되지 아니한다" -/
-  a2 : ¬ w.otherDeemedRep
+  /-- [s45] 원문: "경영을 사실상 지배하고 있는 경우’라고 볼 수 없어" -/
+  a1 : ¬ w.claim2Controls
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Chargeable w ∧ ¬ ReplacedRep w := by
-  refine ⟨?_, fun h => ha.a1 h.2⟩
-  exact Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩
+  refine ⟨Or.inl ⟨hf.f1, Or.inl hf.f2, hf.f3⟩, ?_⟩
+  simp [ReplacedRep, RepClaim.officer, hf.f4, hf.f5, ha.a1]
 
 #assert_no_extra_axioms holding
 
@@ -84,10 +89,12 @@ def model : World :=
   { World.base with
     estimated := some true
     position := some .registeredRep
-    disposed := some .bonus }
+    disposed := some .bonus
+    repClaim1 := some ⟨false, some false⟩
+    repClaim2 := some ⟨true, none⟩ }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

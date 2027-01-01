@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 죄가 성립하지 않는다(무죄 판단을 수긍하거나 유죄 판단을 파기)
 [s10] 원문: "원심이 피고인의 운전 당시 혈중 알코올농도가 0.05%를 상회한다고 판단한 것은 심리를 다하지 아니하여 사실을 오인하였거나 도로교통법 제41조 소정의 술에 취한 상태에 관한 법리를 오해함으로써 판결 결과에 영향을 미친 위법이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: retro_margin
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "승용차를 운전하던 중 경찰의 요구로 2003. 12. 11. 15:07경 음주측정기에 의하여 혈중 알코올농도를 측정한 결과" -/
   f1 : w.actDate = some 20031211
@@ -33,14 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.vehicle = some .automobile
   /-- [s6] 원문: "승용차를 운전하던 중" -/
   f4 : w.operation = some .drove
+  /-- [s6] 원문: "혈액을 채취하여 혈중 알코올농도를 측정한 결과 그 수치가 0.047%이었던 사실" -/
+  f5 : ∃ b, w.bac = some (.withOther (.retro 47) b)
+  /-- [s6] 원문: "적어도 0.051%{= 0.047 + (0.008 × 30/60)}가 된다" -/
+  f6 : w.sinceDrive = some 30
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "피고인의 운전 당시 혈중 알코올농도가 처벌기준치를 초과하였으리라고 단정할 수는 없다" -/
-  a1 : ¬ OverLimit w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ DrunkDriving w := by
-  exact not_drunk_of_not_over w ha.a1
+theorem holding (w : World) (hf : Findings w) : ¬ w.otherOk → ¬ DrunkDriving w := by
+  intro hn
+  obtain ⟨b, hb⟩ := hf.f5
+  refine not_drunk_of_std05 w (by simp [Std03, byVersion, hf.f1]) ?_
+  exact not_bacAtLeast_of_both w 50 b _ hb (fun p => p.2.1 ⟨30, hf.f6, by decide⟩) (fun p => hn p.2)
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +54,12 @@ def model : World :=
     actDate := some 20031211
     penalty := some .art107_2
     vehicle := some .automobile
-    operation := some .drove }
+    operation := some .drove
+    bac := some (.withOther (.retro 47) 58)
+    sinceDrive := some 30 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, OverLimit]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

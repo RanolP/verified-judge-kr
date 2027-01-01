@@ -257,7 +257,11 @@
    "doctrines_used": [
     "expiry"
    ],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s20)은 당초 인가가 시행기간 안에 수용신청이 없어 실효했다는 것뿐이고, 변경인가의 효력은 93누24230-2가 따로 다룬다."
+   }
   }
  ]
 }

@@ -141,7 +141,11 @@
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "day_unit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론 s15는 1998. 9. 23.에는 복무를 이탈한 것이 아니라는 것뿐이고, 유죄인지는 정하지 않고 환송했다(s18)"
+   }
   }
  ]
 }

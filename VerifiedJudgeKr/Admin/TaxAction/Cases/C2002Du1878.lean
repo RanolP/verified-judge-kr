@@ -23,17 +23,20 @@ namespace I1
 [s10] 원문: "거부처분의 취소를 구하는 원고의 이 사건 주위적 청구에 관한 소를 부적법하다고 하여 각하한 제1심판결을 유지한 조치는 옳고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 거부처분의 취소를 구하는" -/
   f1 : w.act = some .refusalReply
-  /-- [s9] 원문: "세무서장을 거쳐 국세청장에게 청구하도록 되어 있는" -/
-  f2 : w.request = some .examination
   /-- [s9] 원문: "그 청구서에 과세표준 및 세액의 감액경정을 청구한다는 취지가 기재되어 있지도 아니하므로" -/
   f3 : w.asksReduction = some false
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .noApplication hf.f1 hf.f2 hf.f3
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "제55조 제1항 소정의 심사청구임이 분명하고" -/
+  a1 : w.request = some .examination
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
+  exact .noApplication hf.f1 ha.a1 hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -44,8 +47,8 @@ def model : World :=
     request := some .examination
     asksReduction := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "공무원연금법 제64조 제1항 제1호 소정의 '재직중의 사유로 금고 이상의 형을 받은 때'에 해당한다고 볼 수 없다고 판단하였다" -/
+  /-- [s15] 원문: "공무원연금법 제64조 제1항 제1호 소정의 '재직중의 사유로 금고 이상의 형을 받은 때'" -/
   f1 : w.reason = some .sentence
   /-- [s14] 원문: "원고가 해임기간 중의 범죄사실로 금고 이상의 형을 선고받아 확정된 것" -/
   f2 : w.penalty = some .imprisonment ∧ w.final = some true

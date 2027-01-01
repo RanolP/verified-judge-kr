@@ -26,7 +26,7 @@ namespace I1
 **미증명** (no_facts): 하급심(a9)으로 소재지(부산)는 채워 TriggerMet·PropOk까지 끌어냈다. 이 부동산을 지점 설치와 관계되어 취득했다는 판단(related) 구절은 대법원·원심 어디에도 없어 BeforeScope, 따라서 Scope와 Heavy에 이르지 못한다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (13개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "지방세법 제138조 제1항 제3호 소정의 중과세율을 적용하여 산출한 세액에서 일반세율에 의하여 자진납부한 세액을 공제한 나머지 등록세 및 방위세를 자진납부한 사실" -/
   f1 : w.basis = .metroCorp
@@ -53,11 +53,13 @@ structure Findings (w : World) : Prop where
   f11 : w.propPlace = some .busan ∧ w.eventPlace = some .busan
   /-- [판결문 전체] 해당 표기가 없다. -/
   f12 : w.branchIsMovedHq = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f13 : w.branchMoved = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s31] 원문: "인적, 물적시설을 갖추어영업을 개시하면서" -/
-  a1 : w.branchSubstance
+  a1 : Substance w
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : TriggerMet w ∧ PropOk w ∧ BranchOk w ∧ BeforeEvent w ∧ OldRegime w ∧ OffB w 21498 20090521 ∧ OnB w 11399 19840406 := by
@@ -65,7 +67,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Tri
     Or.inr ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩
   refine ⟨?_, ⟨.busan, hf.f11.1, hm, fun h => by have h3 := h.1; rw [hf.f3] at h3; cases h3⟩, ?_⟩
   · simp only [TriggerMet, hf.f3]
-    exact ⟨⟨.busan, hf.f11.2, hm⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f12]⟩
+    exact ⟨⟨.busan, hf.f11.2, hm⟩, ⟨ha.a1, Or.inl hf.f7⟩, by simp [MovedHqNotBranch, hf.f12], by simp [MovedBranchNotNew, hf.f13]⟩
   refine ⟨⟨ha.a1, Or.inl hf.f7⟩, ⟨19900614, 19900308, hf.f6, hf.f4, by decide⟩, ⟨hf.f1, hf.f2⟩, ?_, ?_⟩
   · exact Or.inr ⟨⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩, 19900614, hf.f6, by decide⟩
   · exact Or.inl ⟨by simp [decreeHas, hf.f8], Or.inl ⟨19900308, by simp [taxDate, hf.f2, hf.f5], by decide⟩⟩
@@ -85,7 +87,7 @@ def model : World :=
     eventPlace := some .busan }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

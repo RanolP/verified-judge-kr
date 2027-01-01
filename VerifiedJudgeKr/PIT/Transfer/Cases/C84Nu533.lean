@@ -20,27 +20,27 @@ namespace I1
 ## 쟁점 84누533-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s11] 원문: "같은 취지의 원심판결은 정당"
+[s11] 원문: "그 소유권을 양도한 것이 아니라 매수인의 지위를 양도한 것에 지나지 아니하여 양도소득세의 과세대상이 될 수 없고"
 
-이 판결이 스스로 세운 법리로 증명함: buyer_position
+이 판결이 스스로 세운 법리로 증명함: buyer_position, paid_part
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1977.5.18" -/
   f1 : w.date = some 19770518
-  /-- [s10] 원문: "매수인의 지위를 위 소외 회사에게 양도하기로" -/
+  /-- [s10] 원문: "이 사건부동산에 관한 매매계약상의 권리의무(매수인의 지위)를 위 소외 회사에 양도" -/
   f2 : w.asset = some .buyerPosition
-  /-- [s10] 원문: "위 채무변제의 방법으로" -/
-  f4 : w.form = some .dacion
+  /-- [s10] 원문: "금 23,100,000원에 매수" -/
+  f3 : w.priceDue = some 23100000
+  /-- [s10] 원문: "매매대금중 1976.9.29까지 계금 12,720,000원을 지급하였는데 원고는 그 뒤 매매잔대금을 지급할 형편이 되지 못하였을 뿐만 아니라" -/
+  f4 : w.pricePaid = some 12720000
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "금 23,100,000원에 매수함에 있어 계약당일 계약금 금 2,310,000원을 지급하고 나머지 대금은 1976.3.29에 금 5,220,000원 같은해 9.29에 금 5,190,000원을 각 나누어 지급하기로 약정하고 위 약정에 따라 매매대금중 1976.9.29까지 계금 12,720,000원을 지급하였는데" -/
-  a1 : ¬ w.paidNearlyAll
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
+  intro h; have h1 := h.1.1; simp only [InScope, hf.f2] at h1
+  rcases h1 with ⟨_, hn⟩ | ⟨d, hd, h2⟩
+  · exact hn ⟨_, _, hf.f3, hf.f4, by omega⟩
+  · simp [hf.f1] at hd; rcases h2 with h2 | ⟨_, h2⟩ <;> omega
 
 #assert_no_extra_axioms holding
 
@@ -49,10 +49,11 @@ def model : World :=
   { World.base with
     date := some 19770518
     asset := some .buyerPosition
-    form := some .dacion }
+    priceDue := some 23100000
+    pricePaid := some 12720000 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

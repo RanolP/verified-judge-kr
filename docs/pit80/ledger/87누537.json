@@ -142,25 +142,22 @@
      "prop": "w.booksNotExamined = true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "피고가 이들 자료에 의하여 총매출액을 산출해 냈으므로",
-     "prop": "w.futilityNotShown",
-     "note": "이 법원 판단(원심 파기 이유). 94누15202 예외의 배제."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "procedure"
    ],
    "status": "proved",
-   "goal": "ProcedureSkipped w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3, ha.a1⟩",
-   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true\nfutilityNotShown := True",
+   "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inr hf.f3, h⟩",
+   "model": "estimated := true\nsubmittedForReview := true\nbooksNotExamined := true",
    "same_case_doctrine": [
     "procedure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10~s14에 조사해도 결정할 수 없음이 명백하다는 예외 사정은 주장도 판단도 없다. s14는 비치 장부로 필요경비를 계산해 보지도 않은 것이 부적법하다고 했다."
+   },
+   "note": "결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다."
   }
  ]
 }

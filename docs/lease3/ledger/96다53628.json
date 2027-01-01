@@ -210,13 +210,15 @@
      "name": "a1",
      "src": "s15",
      "quote": "법 제3조 제1항, 제3조의2 제1항, 제8조 제1항 규정의 요건을 갖춤으로써 위 두 가지 권리를 겸유하고 있던 임차인인 피고가",
-     "prop": "OppRequisites w"
+     "prop": "OppRequisites w",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s15",
      "quote": "배당받을 수 있었던 금액은 금 5,000,000원(실제로 배당받은 금액도 같은 금액이다)에 불과하였음을 알 수 있으므로",
-     "prop": "w.payable = some 5000000"
+     "prop": "w.payable = some 5000000",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -224,13 +226,17 @@
    ],
    "status": "proved",
    "model": "deposit := some 15000000\nrival := .auctionBuyer\ndemandedAll := true\npayable := some 5000000\ndelivered := some 19950101\nregistered := some 19950101\nseniorDate := some 19950601",
-   "note": "[약한 목표] 막는 사유가 없다는 구절은 없어 요건과 잔액만 말한다. a1은 이 쟁점(배당요구 뒤의 잔액)이 아니라 그 전제인 대항력 겸유 판단이다. 날짜 구절이 없어 사실로 끌어내지 못했다. 선순위 전세권으로 대항력이 소멸했는지는 쟁점 96다53628-1에서 따로 다툰 점이다. 모델의 날짜는 임의의 값이다. a2(배당받을 수 있었던 금액)는 순위 판단이 든 값이라 판단 전제로 받았다.",
+   "note": "[약한 목표] 막는 사유가 없다는 구절은 없어 요건과 잔액만 말한다. a1은 이 쟁점(배당요구 뒤의 잔액)이 아니라 그 전제인 대항력 겸유 판단이다. 날짜 구절이 없어 사실로 끌어내지 못했다. 선순위 전세권으로 대항력이 소멸했는지는 쟁점 96다53628-1에서 따로 다툰 점이다. 모델의 날짜는 임의의 값이다. a2(배당받을 수 있었던 금액)는 순위 판단이 든 값이라 판단 전제로 받았다. [강도 점검 2027-01] 독립 근거(97다11195, 98다2754)를 확인했다",
    "same_case_doctrine": [
     "residual_opposable"
    ],
    "goal": "Residual w",
    "proof": "exact ⟨ha.a1, hf.f3, hf.f5, 15000000, 5000000, hf.f4, ha.a2, by decide⟩",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, rfl⟩⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· exact ⟨⟨rfl, Or.inl rfl⟩, 19950601, rfl, ⟨19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩, Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer _ rfl⟩"
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, rfl⟩⟩\n· rfl\n· rfl\n· rfl\n· rfl\n· rfl\n· exact ⟨⟨rfl, Or.inl rfl⟩, 19950601, rfl, ⟨19950101, by decide, 19950101, 19950101, rfl, rfl, Nat.le_refl _, Nat.le_refl _⟩, Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer _ rfl⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13~s16이 판단한 것은 전액을 배당받을 수 없었던 임차인이 잔액으로 대항할 수 있는지뿐이고 결론 문장이 바로 그것이다"
+   }
   }
  ]
 }

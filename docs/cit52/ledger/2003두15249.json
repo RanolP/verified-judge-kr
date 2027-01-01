@@ -121,21 +121,36 @@
      "name": "a1",
      "src": "s8",
      "quote": "피합병법인의 주주 역시 이 사건 합병으로 인하여 이익분여를 받았다고 볼 수 없으므로",
-     "prop": "¬ w.benefitToRelated"
+     "prop": "¬ w.benefitToRelated",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "이 사건 합병으로 피합병법인이 어떠한 이익을 분여 받았다고 볼 수 없고",
-     "prop": "¬ w.benefitConferred"
+     "prop": "¬ Benefit w",
+     "disputed": true
     }
    ],
    "goal": "¬ Denied w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f4]\nexact ha.a1",
+   "proof": "apply not_denied_of_not_type\nsimp only [TypeMet, hf.f4]\nrintro (h | ⟨_, h⟩)\n· exact ha.a1 h\n· exact ha.a2 h",
    "model": "lawBefore := some 5581\ndecreeBefore := some 15970\nactDate := 19980701\nform := .capital\ntiesFromTaxpayer := [.groupAffiliate none]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "note": "[2027-01 강도] 구 시행령에는 자본거래의 호(제8호)가 없어 제9호의 이익 분여도 함께 부정해야 하므로 피합병법인에 대한 판단(a2)도 쓴다. 결론 문장이 말하는 제4호·제5호는 합병이라는 형태로 보아 따로 다루지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 법인세법 시행령",
+      "article": "제46조",
+      "quote": "기타 출자자 등에게 법인의 이익을 분여하였다고 인정되는 것이 있을 때",
+      "via": "2003두15249 s7"
+     }
+    ]
+   },
+   "consistent_proof": "refine ⟨?_, ?_⟩ <;> constructor <;> first | rfl | trivial | decide | (simp [model, World.base]; done) | exact Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩ | (simp [model, World.base, Benefit, ComparableOk]; done)"
   }
  ]
 }

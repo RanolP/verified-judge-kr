@@ -113,11 +113,15 @@
    ],
    "model": "activity := .passengerTransport\nvehicleDeckRestricted := some false\ncarriesVehicles := true",
    "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have h : TransportExempt w := Or.inl ⟨hf.f1, by simp [CarFerry, hf.f2]⟩\nsimp [Exempt, MainExempt, h]",
+   "goal": "w.otherExcludedCarrier ≠ some true → Exempt w",
+   "proof": "intro hc\nhave h : TransportExempt w := Or.inl ⟨hf.f1, by simp [CarFerry, hf.f2], hc⟩\nsimp [Exempt, MainExempt, h]",
    "same_case_doctrine": [
     "carFerry"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "시행령 제31조의 다른 제외 사유(수중익선·20노트 이상 여객선 등)는 주장도 판단도 없다. s7이 든 것은 제3호 (다)목뿐이고 s8의 결론도 그 제외 사유에 해당하지 않는다는 것이다"
+   }
   }
  ]
 }

@@ -434,29 +434,35 @@
      "prop": "w.increaseWithinThreeYears = some false"
     },
     {
-     "name": "f6",
-     "src": "s38",
-     "quote": "2,431,933,071원의 증액경정처분",
-     "prop": "w.increaseAmount = some 2431933071"
+     "name": "f8",
+     "src": "s40",
+     "quote": "원고가 취소를 구하고 있는 2006년 법인세 본세 부과처분 2,431,933,071원",
+     "prop": "w.suitAmount = some 2431933071"
     },
     {
-     "name": "f7",
+     "name": "f9",
      "src": "s38",
-     "quote": "2,163,309,945원의 감액경정처분",
-     "prop": "w.reductionAmount = some 2163309945"
+     "quote": "실제 268,623,126원(= 2,431,933,071원 - 2,163,309,945원)만 증액된 것이다",
+     "prop": "w.netIncrease = some 268623126"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "ExcessOverNetBarred w",
-   "proof": "exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),\n  2431933071, 2163309945, hf.f6, hf.f7, by decide, by decide⟩",
+   "proof": "exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),\n  2431933071, 268623126, hf.f8, hf.f9, by decide⟩",
    "doctrines_used": [
-    "closed_original"
+    "closed_original",
+    "net_increase"
    ],
-   "model": "originalForm := some .assessment\noriginalOn := some 20101215\nappealedOriginal := some false\nincreaseOn := some 20120302\nincreaseWithinThreeYears := some false\nincreaseAmount := some 2431933071\nreductionAmount := some 2163309945",
+   "model": "originalForm := some .assessment\noriginalOn := some 20101215\nappealedOriginal := some false\nincreaseOn := some 20120302\nincreaseWithinThreeYears := some false\nsuitAmount := some 2431933071\nnetIncrease := some 268623126",
    "same_case_doctrine": [
-    "closed_original"
-   ]
+    "closed_original",
+    "net_increase"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s42)은 취소를 구하는 세액 가운데 실제로 늘어난 268,623,126원을 넘는 부분이 부적법하다는 것뿐이다."
+   }
   },
   {
    "id": "2018두57490-2",

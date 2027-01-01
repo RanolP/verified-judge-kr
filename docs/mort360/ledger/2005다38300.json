@@ -113,8 +113,8 @@
    },
    "court_conclusion": "secured",
    "status": "proved",
-   "goal": "SecuredAt w .reorganization",
-   "proof": "exact ⟨ha.a1, Or.inr hf.f1, Or.inl hf.f2⟩",
+   "goal": "¬ w.reorgKeepsOpen → AccessorySecuredAt w .reorganization",
+   "proof": "exact fun hn => ⟨hf.f4, Or.inl hf.f3, ⟨Or.inr hf.f1, hn⟩, Or.inl hf.f2⟩",
    "findings": [
     {
      "name": "f1",
@@ -127,17 +127,24 @@
      "src": "s11",
      "quote": "회사정리절차가 개시되어 그 원본채권이 확정되었더라도",
      "prop": "w.arisenAfter .reorganization = some false"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s11",
-     "quote": "위 회사채지급보증계약에 따른 채무 등 동양정밀과 피고 사이의 계속적 거래관계에서 발생하는 채무를 담보하기 위하여",
-     "prop": "w.covered"
+     "quote": "위 회사채지급보증계약에 따른 채무 등 동양정밀과 피고 사이의 계속적 거래관계에서 발생하는 채무를 담보하기 위하여 동양정밀 소유의 부동산들에 대하여 근저당권을 설정해 주었고",
+     "prop": "w.securedFor = some true",
+     "note": "문제된 구상금채무(s9)는 이 회사채지급보증계약에 따른 채무다"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "회사정리절차가 개시되어 그 원본채권이 확정되었더라도, 이 사건 부동산에 대한 피고의 근저당권은 원칙적으로 위 원본채권뿐만 아니라 그에 대한 이자 및 지연손해금 채권까지",
+     "prop": "w.accessoryAfterFix = some true",
+     "note": "다툰 채권이 확정 뒤의 이자·지연손해금이라는 것만 옮겼다. 담보된다는 판단은 전제로 쓰지 않는다"
     }
    ],
-   "model": "happened := fun c => if c = .reorganization then some true else none\narisenAfter := fun c => if c = .reorganization then some false else none\ncovered := True",
+   "assessments": [],
+   "model": "happened := fun c => if c = .reorganization then some true else none\narisenAfter := fun c => if c = .reorganization then some false else none\nsecuredFor := some true\naccessoryAfterFix := some true",
    "doctrines_used": [
     "fix_reorg",
     "accessory"
@@ -145,7 +152,11 @@
    "same_case_doctrine": [
     "accessory",
     "fix_reorg"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "확정 사유로 다룬 것은 회사정리절차의 개시뿐이고, 판단한 것은 그 뒤의 이자·지연손해금이 담보되는가뿐이다(s10, s11). 확정되지 않는 특별한 사정이나 더 이른 확정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2005다38300-2",
@@ -177,7 +188,7 @@
    "assessments": [],
    "model": "party := some .acquirer\nmaxAmount := some 10000000000",
    "doctrines_used": [
-    "pay_max"
+    "pay_max_acquirer"
    ],
    "partial": {
     "goal": "w.debtAssumed = some false → LimitedToMax w",

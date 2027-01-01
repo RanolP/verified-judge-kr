@@ -101,7 +101,20 @@
     "law_at_accrual"
    ],
    "goal": "CapLaw w",
-   "proof": "exact Or.inl (by rw [hf.f2]; decide)"
+   "proof": "exact Or.inl (by rw [hf.f2]; decide)",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고심의 다툼은 적용할 법령뿐이고(s9 \"제2차 납세의무에 대하여 적용될 법령에 관한 법리오해\"), 원심과 대법원의 결론도 책임의 범위에 단서가 신설된 개정 국세기본법이 적용된다는 것뿐이다(s8, s9).",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "다만, 제2호의 규정에 의한 과점주주의 경우에는 그 부족액을 그 법인의 발행주식총수(議決權이 없는 株式을 제외한다. 이하 이 條에서 같다) 또는 출자총액으로 나눈 금액에 과점주주의 소유주식수",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "5579"
+     }
+    ]
+   }
   }
  ]
 }

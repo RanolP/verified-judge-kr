@@ -192,7 +192,11 @@
     "art69_optional"
    ],
    "goal": "Exempt69 w",
-   "proof": "exact Or.inr hf.f1"
+   "proof": "exact Or.inr hf.f1",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s19)은 약정 때문에 검사·통지를 하지 않아도 손해배상을 구할 수 있다는 것까지다. 손해의 발생과 책임은 환송 뒤 심리할 것으로 남겼다(s20)"
+   }
   }
  ]
 }

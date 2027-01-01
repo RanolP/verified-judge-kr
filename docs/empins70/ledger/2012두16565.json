@@ -427,8 +427,8 @@
     {
      "name": "f6",
      "src": "b14",
-     "quote": "소외인은 실제 2008. 5.경부터 원고의 사업장에서 근로를 제공하였음에도",
-     "prop": "w.reqFact = some .hireDecidedFirst",
+     "quote": "소외인은 실제 2008. 5.경부터 원고의 사업장에서 근로를 제공하였음에도 2008. 6. 5. 고용지원센터의 알선을 거쳐",
+     "prop": "w.reqFact = some .workedBeforeReferral",
      "accepted": {
       "how": "undisturbed",
       "note": "대법원은 1,233,870원이 부정수급액이라는 전제에서 판단했고, 상고이유는 시행령 제56조 제2항의 해석·효력만 다투었다"
@@ -448,17 +448,28 @@
    "assessments": [],
    "doctrines_used": [
     "ban_refund_2008",
-    "fraud_def",
-    "interview_only"
+    "fraud_def"
    ],
    "status": "proved",
-   "model": "measure := .refundInBan\ntiedToFraud := some true\nreceivedTo := some 20090206\nrecipient := some .self\nreqFact := some .hireDecidedFirst\nact := some .falseEntry",
-   "note": "약한 목표다(원고가 주장한 신뢰보호·비례원칙에 관한 판단은 대법원 판결문에 없다). 반환명령 29,040,280원 가운데 부정수급액 1,233,870원 부분. 이 돈이 부정수급액이라는 점은 원고가 다투지 않았다(원고 주장은 b18~b20의 시행령 효력·비례원칙뿐). 처분은 시행령 제56조 제2항을 적용한 것이어서 refundInBan으로 옮겼다. 부정행위(알선 전에 이미 근무했는데 새로 채용한 것처럼 서류를 만듦)는 다투지 않은 제1심 인정사실에서 옮겼다. hireDecidedFirst는 알선 전인 2008. 5.경부터 이미 일하고 있었다는 사실에서 읽었다.",
+   "model": "measure := .refundInBan\ntiedToFraud := some true\nreceivedTo := some 20090206\nrecipient := some .self\nreqFact := some .workedBeforeReferral\nact := some .falseEntry",
+   "note": "약한 목표다(원고가 주장한 신뢰보호·비례원칙에 관한 판단은 대법원 판결문에 없다). 반환명령 29,040,280원 가운데 부정수급액 1,233,870원 부분. 이 돈이 부정수급액이라는 점은 원고가 다투지 않았다(원고 주장은 b18~b20의 시행령 효력·비례원칙뿐). 처분은 시행령 제56조 제2항을 적용한 것이어서 refundInBan으로 옮겼다. 부정행위(알선 전에 이미 근무했는데 새로 채용한 것처럼 서류를 만듦)는 다투지 않은 제1심 인정사실에서 옮겼다. 알선 전인 2008. 5.경부터 이미 일하고 있었다는 사실만 옮기고, 장려금과 무관하게 고용을 확정했다는 평가는 받지 않았다.",
    "same_case_doctrine": [
     "ban_refund_2008"
    ],
    "goal": "Ground w",
-   "proof": "simp only [Ground, hf.f2]\nexact ⟨⟨by simp [Addressee, hf.f5], by simp [Unqualified, hf.f6, hf.f1], Or.inl hf.f7⟩, Or.inl hf.f3⟩"
+   "proof": "simp only [Ground, hf.f2]\nexact ⟨⟨by simp [Addressee, hf.f5], by simp [Unqualified, hf.f6, hf.f1], Or.inl hf.f7⟩, Or.inl hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "고용보험법 시행령",
+      "article": "제26조 제1항",
+      "quote": "실업상태에 있는 자를 직업안정기관등의 알선에 의하여",
+      "file": "kr/고용보험법/시행령.md",
+      "promulgation": "20799"
+     }
+    ]
+   }
   },
   {
    "id": "2012두16565-2",
@@ -519,7 +530,10 @@
    "note": "반환명령 가운데 나머지 27,806,410원(29,040,280원 - 1,233,870원) 부분. 다툰 점은 부정과 무관한 지원금도 반환 대상인지라는 법리이고, 무관하다는 사실 자체는 피고가 다투지 않았다. f4는 지급제한을 부른 부정수급(1,233,870원)의 마지막 지급결정일(2009. 2. 6.)에서 옮겼다. 개정법 시행(2008. 12. 31.) 뒤다.",
    "same_case_doctrine": [
     "ban_refund_2008"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -230,24 +230,50 @@
     {
      "name": "f5",
      "src": "s21",
+     "quote": "공소외 주식회사가 파산선고를 받음으로써",
+     "prop": "w.authEvent = some .bankruptcy"
+    },
+    {
+     "name": "f6",
+     "src": "s21",
      "quote": "공소외 주식회사가 파산선고를 받음으로써 위 회사의 대표이사였던 피고인이 퇴직금 등의 지급권한을 상실한 2008. 4. 18.",
      "prop": "w.authLost = some 20080418"
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.blameSpecial = none"
     }
    ],
    "assessments": [],
    "goal": "Exempt w",
    "doctrines_used": [
     "accrual",
-    "authority_at_due"
+    "authority_at_due",
+    "loss_by_bankruptcy"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := hf.f3\nrefine exempt_of_lostAuthority w (Or.inr ?_)\nsimp only [hf.f5, WithinPeriod, hf.f4]\ndecide",
-   "model": "role := some .corpRep\nendKind := some .retire\nendDate := some 20080405\nauthLost := some 20080418",
-   "note": "원심 인정·판단(s20~s22)을 대법원이 s23에서 수긍했다. 근로자들의 퇴사일이 셋(2008. 4. 5., 4. 6., 4. 9.)인데 World는 지급사유 발생일을 하나만 담으므로 가장 이른 2008. 4. 5.로 옮겼다. 그 14일의 말일은 2008. 4. 19.이고 지급권한 상실일 2008. 4. 18.은 그 이전이다. 더 늦은 퇴사일(4. 6., 4. 9.)에서는 말일이 더 늦으므로 같은 결론이 된다. 지급권한을 잃은 날은 판결문이 파산선고로 권한을 상실한 날로 적은 날짜를 그대로 옮겼다(파산선고가 지급권한 상실 원인이라는 것은 이 판결의 법리 s15, s20).",
+   "proof": "have _ := hf.f1\nhave _ := hf.f3\nrefine exempt_of_lostAuthority w ⟨Or.inl ⟨hf.f2, _, hf.f5⟩, Or.inr ⟨by simp [hf.f7], Or.inr ⟨?_, ?_⟩⟩⟩\n· rintro ⟨r, hr, h⟩\n  rw [hf.f4] at hr\n  cases hr\n  exact absurd h (by decide)\n· simp only [hf.f6, WithinPeriod, hf.f4]\n  decide",
+   "model": "role := some .corpRep\nendKind := some .retire\nendDate := some 20080405\nauthLost := some 20080418\nauthEvent := some .bankruptcy",
+   "note": "원심 인정·판단(s20~s22)을 대법원이 s23에서 수긍했다. 근로자들의 퇴사일이 셋(2008. 4. 5., 4. 6., 4. 9.)인데 World는 지급사유 발생일을 하나만 담으므로 가장 이른 2008. 4. 5.로 옮겼다. 그 14일의 말일은 2008. 4. 19.이고 지급권한 상실일 2008. 4. 18.은 그 이전이다. 더 늦은 퇴사일(4. 6., 4. 9.)에서는 말일이 더 늦으므로 같은 결론이 된다. 지급권한을 잃은 날은 판결문이 파산선고로 권한을 상실한 날로 적은 날짜를 그대로 옮겼다(파산선고가 지급권한 상실 원인이라는 것은 이 판결의 법리 s15, s20). [2027-01] 전에는 \"지급권한을 잃은 날\"을 사실로 받아 상고심에서 다툰 점(파산선고로 대표이사가 지급권한을 잃는가)이 사실에 숨어 있었다. 이제 파산선고와 그 날만 사실로 받고, 권한 상실은 채무자 회생 및 파산에 관한 법률 제384조와 법리(loss_by_bankruptcy)로 끌어낸다. 파산선고까지 미친다는 그 마지막 걸음(상고심에서 다툰 점)은 이 판결에만 있어 독립한 근거가 없다.",
    "same_case_doctrine": [
     "accrual",
-    "authority_at_due"
-   ]
+    "authority_at_due",
+    "loss_by_bankruptcy"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "채무자 회생 및 파산에 관한 법률",
+      "article": "제384조",
+      "quote": "파산재단을 관리 및 처분하는 권한은 파산관재인에게 속한다",
+      "file": "kr/채무자회생및파산에관한법률/법률.md",
+      "promulgation": "8863"
+     }
+    ]
+   }
   }
  ]
 }

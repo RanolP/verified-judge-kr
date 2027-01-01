@@ -169,41 +169,46 @@
      "quote": "원고가 운영하는 회원제 골프장인",
      "prop": "w.memberCourse = true",
      "note": "s13이 수긍했다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "골프장의 용도에 직접 사용되고 있으므로",
-     "prop": "w.golfDirectUse",
-     "note": "원심 판단이고 s13이 정당하다고 수긍했다."
     },
     {
-     "name": "a2",
+     "name": "f5",
      "src": "s12",
-     "quote": "회원제 골프장용 건축물에 해당한다고 판단하였다",
-     "prop": "w.object = .building",
-     "note": "살수시설은 건축법상 건축물이 아니고 지방세법이 건축물에 포함시키는 시설물(s9)이다. 과세 물건이 건축물이라는 것은 법적 포섭이라 인정사실이 아니라 판단 전제로 받았다. 원심 판단이고 s13이 수긍했다. 이 구절 가운데 '건축물'이라는 부분만 옮겼다(중과 대상이라는 결론은 옮기지 않았다)."
-    },
-    {
-     "name": "a3",
-     "src": "s12",
-     "quote": "이 사건 살수시설은 지방세법 제104조 제4호, 제180조 제2호에 규정된 급·배수시설로서",
-     "prop": "w.facility = true",
-     "note": "살수시설이 지방세법 제104조 제4호·제180조 제2호의 급·배수시설에 해당한다는 것은 원심의 포섭 판단이라(같은 법리의 2012두9192와 같이) 판단 전제로 받았다. s13이 수긍했다."
+     "quote": "골프코스 지하에 잔디 관리를 위하여 설치된 이 사건 살수시설",
+     "prop": "w.courseSprinkler = true"
     }
    ],
+   "assessments": [],
    "goal": "Heavy w",
    "doctrines_used": [
     "golf_facility"
    ],
    "status": "proved",
-   "proof": "simp only [Heavy, hf.f3]\nhave hL : LawV w 5615 99999 19990101 99991231 := by simp [LawV, inForce, hf.f1]\nrefine .propBuilding hf.f2 ha.a2 (by simp [LawV, inForce, hf.f1]) (Or.inr ⟨Or.inr hL, hf.f4, Or.inr ⟨hf.f2, ha.a3, ha.a1⟩, Or.inl (by simp [ha.a2])⟩)",
-   "model": "lawBefore := some 10221\ntax := .property\nground := .golf\nmemberCourse := true\nfacility := true\ngolfDirectUse := True",
+   "proof": "simp only [Heavy, hf.f3]\nhave hL : LawV w 5615 99999 19990101 99991231 := by simp [LawV, inForce, hf.f1]\nrefine .propBuilding hf.f2 (Or.inr (Or.inr hf.f5)) (by simp [LawV, inForce, hf.f1]) (Or.inr ⟨Or.inr hL, hf.f4, Or.inr ⟨hf.f2, Or.inr hf.f5⟩, Or.inr (by simp [LawV, inForce, hf.f1])⟩)",
+   "model": "lawBefore := some 10221\ntax := .property\nground := .golf\nmemberCourse := true\ncourseSprinkler := true",
    "same_case_doctrine": [
     "golf_facility"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12~s13의 결론은 이 살수시설이 재산세 중과세율이 적용되는 회원제 골프장용 건축물에 해당한다는 것이다. 골프장 중과에는 그 밖의 제외 사유가 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제104조",
+      "quote": "토지에 정착하거나 지하 또는 다른 구조물에 설치하는 레저시설, 저장시설, 도크시설, 접안시설, 도관시설, 급ㆍ배수시설",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "9924"
+     },
+     {
+      "law": "지방세법",
+      "article": "제180조",
+      "quote": "건축물 : 제104조제4호의 규정에 의한 건축물",
+      "file": "kr/지방세법/법률.md",
+      "promulgation": "9924"
+     }
+    ]
+   },
+   "note": "살수시설이 급·배수시설이고 골프장의 용도에 직접 사용된다는 원심의 판단 세 개를 전제에서 빼고, 골프코스 지하에 잔디 관리를 위해 설치되었다는 사실에서 끌어냈다(같은 시설을 그렇게 본 2012두9192, 다른 회사의 사건)."
   }
  ]
 }

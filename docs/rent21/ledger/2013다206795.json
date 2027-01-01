@@ -182,7 +182,10 @@
    "same_case_doctrine": [],
    "goal": "LandCostIs w .actualDevCost",
    "proof": "exact ⟨hf.f1, Or.inr ⟨.slumImprovement, hf.f2, Or.inr ⟨by simp [LandAct.HasSupplyPrice], rfl⟩⟩⟩",
-   "note": "같은 법률의 사건인 2013다202601·2014다225793이 말한 법리로 증명했다."
+   "note": "같은 법률의 사건인 2013다202601·2014다225793이 말한 법리로 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

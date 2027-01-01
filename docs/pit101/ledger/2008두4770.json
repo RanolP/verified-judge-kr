@@ -149,26 +149,40 @@
     {
      "name": "f8",
      "src": "s13",
-     "quote": "최대주주 할증가액을 가산한 4,760원",
-     "prop": "w.listedValuation = some 4760"
+     "quote": "평균액 3,892원에 할증률 20%의 최대주주 할증가액을 가산한 4,760원",
+     "prop": "w.listedValuation = some 4760",
+     "note": "상속세및증여세법 제63조 제1항 제1호·제3항으로 계산한 금액이라는 것만 받는다. 그것이 시가인지는 규칙이 답한다. 판결문의 계산(3,892원의 120%)은 4,670원이지만 적힌 대로 옮겼고, 어느 쪽이든 3,450원보다 높다."
     }
    ],
-   "assessments": [],
-   "doctrines_used": [
-    "listed_market"
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "경제적 합리성을 무시한 비정상적인 거래에 해당하므로",
+     "prop": "¬ w.rational",
+     "note": "원심 판단. 수긍: s14. 상고이유는 시가 법리뿐이다.",
+     "disputed": false
+    }
    ],
-   "model": "basis := .art101\nactDate := some 20020513\nkin := some .sibling\ndeal := .sale\nprice := 3450\nasset := .listedShare\nincome := .transfer\nlistedValuation := some 4760",
+   "doctrines_used": [
+    "listed_market",
+    "no_purpose_needed"
+   ],
+   "model": "basis := .art101\nactDate := some 20020513\nkin := some .sibling\ndeal := .sale\nprice := 3450\nasset := .listedShare\nincome := .transfer\nlistedValuation := some 4760\nrational := False",
    "conclusion": {
     "src": "s14",
     "quote": "원심의 판단은 정당하고"
    },
-   "note": "1주당 가액. 소득 종류(양도)는 주식 양도 사실에서. 합리성은 상고이유의 다툼(시가 법리)이 아니어서 요건으로 쓰지 않음.",
+   "note": "1주당 가액. 소득 종류(양도)는 주식 양도 사실에서.",
    "status": "proved",
    "goal": "Denied w",
-   "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f7], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩\nsimp only [TypeMet, hf.f1, hf.f4]\nexact ⟨4760, .listed 4760 hf.f6 hf.f8, by rw [hf.f5]; decide, Or.inr (Or.inr (by rw [hf.f5]; decide))⟩",
+   "proof": "refine ⟨?_, ha.a1⟩\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f7], Or.inl ⟨.sibling, hf.f3, trivial⟩, ?_⟩\nsimp only [TypeMet, hf.f1, hf.f4]\nexact ⟨4760, .listed 4760 hf.f6 hf.f8, by rw [hf.f5]; decide, Or.inr (Or.inr (by rw [hf.f5]; decide))⟩",
    "same_case_doctrine": [
     "listed_market"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

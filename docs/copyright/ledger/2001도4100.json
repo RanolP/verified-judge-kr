@@ -142,7 +142,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "사단법인 한국음악저작권협회의 허락을 받지 아니하고",
-     "prop": "¬ w.holderLicense",
+     "prop": "w.noDirectLicense",
      "note": "[s9] \"유지한 것은 수긍이 가고\"로 원심 유죄 인정을 수긍."
     },
     {
@@ -164,13 +164,14 @@
      "src": "s9",
      "quote": "사단법인 한국음악저작권협회가 관리하는 대중가요",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 다투어지지 않았다."
+     "note": "저작물성은 다투어지지 않았다.",
+     "disputed": false
     }
    ],
-   "model": "holderLicense := False\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
+   "model": "noDirectLicense := True\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w .performance",
-   "proof": "exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩",
+   "goal": "w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance",
+   "proof": "exact fun h => ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1 h⟩",
    "doctrines_used": [
     "machine_scope",
     "karaoke_perf"
@@ -186,6 +187,10 @@
     ],
     "src": "s13",
     "quote": "거기에 수록된 저작물을 재생하여 주는 방식으로 이용"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13·s14가 이 쟁점에서 판단한 것은 제작업자에 대한 허락이 영업자의 재생에 미치지 않아 그 재생이 허락 없는 이용이라는 것뿐이다. 범의는 상고이유에 없다(s8~s15). 목표 앞의 가정은 법리(s13)의 유보를 드러낸 것이고, 제작업자에 대한 허락이 영업자의 재생에까지 미치는 특별한 사정을 인정하거나 판단한 문장은 없다."
    }
   },
   {
@@ -203,7 +208,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "사단법인 한국음악저작권협회의 허락을 받지 아니하고",
-     "prop": "¬ w.holderLicense"
+     "prop": "w.noDirectLicense"
     },
     {
      "name": "f2",
@@ -225,13 +230,14 @@
      "src": "s9",
      "quote": "사단법인 한국음악저작권협회가 관리하는 대중가요",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 다투어지지 않았다."
+     "note": "저작물성은 다투어지지 않았다.",
+     "disputed": false
     }
    ],
-   "model": "holderLicense := False\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
+   "model": "noDirectLicense := True\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nworkUndisputed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w .performance",
-   "proof": "exact ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1⟩",
+   "goal": "w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance",
+   "proof": "exact fun h => ⟨.undisputed ha.a1, .managed hf.f3, .karaoke hf.f2, .karaokeOperator hf.f2 hf.f1 h⟩",
    "doctrines_used": [
     "karaoke_perf",
     "machine_scope"
@@ -247,6 +253,10 @@
     ],
     "src": "s18",
     "quote": "저작물의 공연행위"
+   },
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17·s18이 이 쟁점에서 판단한 것은 노래방의 재생이 공연에 해당하는지뿐이고, 목표는 그 공연이 허락 없는 이용이라는 것까지 말한다. 범의는 상고이유에 없다(s17~s19). 목표 앞의 가정은 법리(s13)의 유보를 드러낸 것이고, 제작업자에 대한 허락이 영업자의 재생에까지 미치는 특별한 사정을 인정하거나 판단한 문장은 없다."
    }
   }
  ]

@@ -288,7 +288,11 @@
    "model": "noticeBase := some 59000000000\nnoticeTax := some 14750000000\nnoticeRate := some 0\nnoticePriorRate := some 20",
    "same_case_doctrine": [
     "rate_typo"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23·s25가 판단한 것은 세율이 잘못 적혔다는 사정만으로는 본세 징수처분이 위법하지 않다는 것뿐이다(원천징수의무가 있는지는 -2)."
+   }
   },
   {
    "id": "2017두38645-2",

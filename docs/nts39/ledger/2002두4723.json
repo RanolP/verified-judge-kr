@@ -92,39 +92,56 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "소외 회사의 발행주식총액 중 51%에 대한 실질적인 소유자로서",
+     "quote": "원고는 1991. 6.경 소외 1과 함께 근무복 등을 생산, 판매하는 세동어패럴 주식회사(이하 '소외 회사'라 한다)를 설립하면서 3,000만 원을 출자하여 소외 회사의 발행주식총액 중 60%",
      "prop": "w.role = .shareholder"
     },
     {
      "name": "f3",
      "src": "s8",
-     "quote": "원고는 소외 회사의 설립 당시부터 소외 6에게 20%의 지분을 양도한 1995. 5. 9.까지의 기간 동안 소외 회사의 발행주식총액 중 51%에 대한 실질적인 소유자로서",
-     "prop": "({ rel := .self, bp := 5100 } : Holder) ∈ w.holders"
+     "quote": "원고는 1992. 6. 10. 소외 4에게 발행주식총액의 9%(원고 명의 8% 및 소외 3 외 3인 명의 1%)를, 1995. 5. 9. 소외 6에게 발행주식총액의 20%를 각 양도한 사실",
+     "prop": "({ rel := .self, bp := 5100 } : Holder) ∈ w.holders",
+     "note": "설립 때 출자해 취득한 60%(f2의 구절)에서 1992. 6. 10. 양도한 9%를 뺀 51%다. 1995. 5. 9. 20%를 더 양도하기 전까지의 보유다. 다른 사람 명의의 부분은 원고가 신탁한 것이다(s8). 성립일이 그 기간 안이라는 점은 판결의 맥락에 기댄다."
     },
     {
      "name": "f4",
      "src": "s8",
      "quote": "소외 회사의 발행주식총액 중 51%에 대한 실질적인 소유자로서",
      "prop": "∀ h, h ∈ w.holders → h.bp ≤ 5100"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s8",
-     "quote": "발행주식총액 51% 이상의 주식에 관한 권리를 실질적으로 행사하였으므로",
-     "prop": "w.exercises"
+     "quote": "그 지분권에 기하여 자신을 소외 회사의 대표이사로 선임하거나",
+     "prop": "Act.votes ∈ w.acts"
+    },
+    {
+     "name": "f6",
+     "src": "s8",
+     "quote": "정기적으로 업무관련 결재를 하였던 사실",
+     "prop": "Act.runs ∈ w.acts",
+     "note": "증명에는 쓰지 않는다."
+    },
+    {
+     "name": "f7",
+     "src": "s8",
+     "quote": "원고는 1991. 6. 1.부터 1995. 5. 22.까지 소외 회사의 이사로",
+     "prop": "Act.officer ∈ w.acts",
+     "note": "법인등기부상 등재다(s8)."
     }
    ],
    "goal": "Obligor39 w",
    "status": "proved",
-   "proof": "refine .largest1994 (by simp [Y1994, hf.f1]) ⟨Or.inl hf.f2, ?_⟩ ⟨_, hf.f3, rfl, hf.f4⟩ ha.a1\nexact majority_of_self w _ hf.f3 rfl rfl (Or.inl ⟨by simp [Thr51, hf.f1], by simp⟩)",
+   "proof": "have hT : ThresholdMet w 5100 := Or.inl ⟨by simp [Thr51, hf.f1], by decide⟩\nhave hOwn : OwnMajority w := by\n  refine ⟨[{ rel := .self, bp := 5100 }], List.singleton_sublist.mpr hf.f3, ⟨{ rel := .self, bp := 5100 }, by simp, rfl⟩, ?_, by simpa [bpSum] using hT⟩\n  intro x hx\n  simp at hx\n  subst hx\n  exact ⟨rfl, trivial⟩\nexact .largestShown1994 (by simp [Y1994, hf.f1]) ⟨Or.inl hf.f2, majority_of_own w hOwn⟩ ⟨_, hf.f3, rfl, hf.f4⟩ ⟨hOwn, hf.f7, Or.inr (Or.inr hf.f5)⟩",
    "doctrines_used": [
-    "largest_exercise"
+    "largest_exercise",
+    "exercise_status"
    ],
-   "model": "lawBefore := some 5579\nrole := .shareholder\nholders := [{ rel := .self, bp := 5100 }]\nexercises := True",
-   "note": "법원은 가목 해당만 판단했고 법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 조문 표기(f1)는 본문 s7에도 같은 글자로 있으나 s7이 법리 문장이라 참조조문(m1)을 출처로 했다. f4는 계산에서 나온 것이다: 원고가 발행주식총액의 51%를 실질 소유하므로 다른 어느 주주의 보유도 49%(= 100% − 51%)를 넘을 수 없고 51% 이하다. 판결문이 다른 주주의 지분율을 직접 적은 것은 아니므로 검토자가 볼 점이다(이 전제가 없으면 가목의 형식적 기준 Largest가 증명되지 않는다). 주된 납세의무 성립일은 판결문에 없고, 51% 소유는 '설립 당시부터 1995. 5. 9.까지의 기간 동안'의 것으로 인정됐다. 그 보유가 성립일 현재의 것이라는 점은 판결의 맥락(과점주주 판단)에 기댄다. 처 소외 2 명의 6%는 원고가 신탁해 둔 것이라고 인정돼 원고 본인의 51%에 들어 있다.",
-   "same_case_doctrine": []
+   "model": "lawBefore := some 5579\nrole := .shareholder\nholders := [{ rel := .self, bp := 5100 }]\nacts := [.votes, .runs, .officer]",
+   "note": "법원은 가목 해당만 판단했고 법인 재산의 부족을 말하는 구절이 없어 요건 일부(Obligor39)를 목표로 했다. 조문 표기(f1)는 본문 s7에도 같은 글자로 있으나 s7이 법리 문장이라 참조조문(m1)을 출처로 했다. f4는 계산에서 나온 것이다: 원고가 발행주식총액의 51%를 실질 소유하므로 다른 어느 주주의 보유도 49%(= 100% − 51%)를 넘을 수 없고 51% 이하다. 판결문이 다른 주주의 지분율을 직접 적은 것은 아니므로 검토자가 볼 점이다(이 전제가 없으면 가목의 형식적 기준 Largest가 증명되지 않는다). 주된 납세의무 성립일은 판결문에 없고, 51% 소유는 '설립 당시부터 1995. 5. 9.까지의 기간 동안'의 것으로 인정됐다. 그 보유가 성립일 현재의 것이라는 점은 판결의 맥락(과점주주 판단)에 기댄다. 처 소외 2 명의 6%는 원고가 신탁해 둔 것이라고 인정돼 원고 본인의 51%에 들어 있다. [2027-01] \"권리를 실질적으로 행사하였다\"는 다툰 판단(a1)을 전제에서 빼고, 51%의 실제 소유, 이사 등재, 자기 지분으로 대표이사를 선임한 사실에서 끌어냈다(ExerciseShown). 원심의 결론은 \"제2차 납세의무를 부담한다\"까지라 목표가 그보다 약한 채로 남는다(재산의 부족을 말하는 구절이 없고 원심 판결문은 원문 저장소에 없다).",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

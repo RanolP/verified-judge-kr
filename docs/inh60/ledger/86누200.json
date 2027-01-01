@@ -195,14 +195,19 @@
      "name": "a1",
      "src": "s17",
      "quote": "그 사이에 시가의 하락이 있었다고 볼 특단의 사정이 없는 이 사건",
-     "prop": "∀ e, e ∈ w.used → e.date = some 19790406 → ¬ w.fallen e"
+     "prop": "∀ e, e ∈ w.used → e.date = some 19790406 → ¬ w.fallen e",
+     "disputed": false
     }
    ],
    "goal": "PriorAppraisalServes w",
    "proof": "obtain ⟨e, he, hk, ho, hd⟩ := hf.f5\nrefine ⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, ?_, hf.f4, e, he, hk, ho, ⟨_, hd, by rw [hf.f3]; decide, by rw [hf.f3]; decide⟩, ha.a1 e he hd⟩\ncases hf.f6 with\n| inl h => exact Or.inl h\n| inr h => exact Or.inr (Or.inl h)",
    "doctrines_used": [
     "rising_market_appraisal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17-s18이 판단한 것은 증여 50여 일 전의 감정가액을 증여 당시의 시가로 보아 그 가액으로 평가하여야 한다는 것뿐이고, 목표는 그 감정가액이 평가기준일의 시가로 쓰인다는 말이다."
+   }
   }
  ]
 }

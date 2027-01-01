@@ -219,7 +219,11 @@
    "proof": "have hb : CauseBefore w := by\n  simp only [CauseBefore, hf.f2, hf.f3]\n  exact Or.inl (by decide)\nrcases hf.f1 with h | h\n· simp only [Rehab118, h]\n  exact hb\n· simp only [Rehab118, h]\n  exact Or.inl hb",
    "model": "cause := some .tort\ncauseOn := some 20140619\ncommence := some 20140825",
    "note": "약한 목표다. 공익채권이 아니라는 것(강한 목표)을 말하는 인정사실이 없다. 주요한 발생원인이 개시 전에 갖추어졌다는 법원의 판단(s23)은 결론 그 자체여서 전제로 받지 않았고 사고일과 개시일에서 끌어냈다. 실권되었는지는 목록 기재, 절차를 알았는지 등을 더 심리하라고 하여 정하지 않았다(s25).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "위자료 청구권의 성질에 관한 판단은 제118조 제1호의 회생채권인지뿐이다(s14·s23). 공익채권인지는 주장도 판단도 없고, 실권 여부는 정하지 않았다(s25)"
+   }
   }
  ]
 }

@@ -91,7 +91,10 @@
    "proof": "exact not_evasion_of_void w (Or.inl ⟨19690909, 19691021, hf.f2, hf.f1, by decide⟩)",
    "same_case_doctrine": [
     "cancelled"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

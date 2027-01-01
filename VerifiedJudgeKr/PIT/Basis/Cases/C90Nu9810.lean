@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: directive_one_year
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1987.6.10. 소외 2로부터 이 사건 임야를 금 54,237,500원에 취득하였고 원고는 같은 해 6.19. 위 소외 1로부터 이 사건 임야의 3분의 1 지분을 평당 금 8,200원씩에 취득하여 같은 해 12.5. 소외 3에게 금 72,000,000원에 양도한 사실" -/
   f1 : w.acqDate = some 19870619
@@ -33,20 +33,22 @@ structure Findings (w : World) : Prop where
   f2 : w.transferDate = some 19871205
   /-- [s11] 원문: "이 사건 임야의 3분의 1 지분" -/
   f3 : w.asset = .realty
-  /-- [s11] 원문: "같은 해 12.5. 소외 3에게 금 72,000,000원에 양도한 사실" -/
-  f4 : w.transferPrice = some 72000000
   /-- [m1] 원문: "구 소득세법시행령(1988.8.25. 대통령령 제12509호로 개정되기 전의 것) 제170조 제4항 제2호" -/
   f5 : w.decreeBefore = some 12509
   /-- [m1] 원문: "구 소득세법(1990.12.31. 법률 제4281호로 개정되기 전의 것) 제23조 제4항" -/
   f6 : w.lawBefore = some 4281
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.assessDate = none
+  /-- [s11] 원문: "같은 해 12.5. 소외 3에게 금 72,000,000원에 양도한 사실" -/
+  f8 : ∃ p, w.transferPrice = some p
+  /-- [s11] 원문: "이 사건 임야의 3분의 1 지분을 평당 금 8,200원씩에 취득하여" -/
+  f9 : ∃ a, w.acqPrice = some a
 
-theorem holding (w : World) (hf : Findings w) : DealKind w := by
+theorem holding (w : World) (hf : Findings w) : DealGround w := by
   have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f2], by simp [LawLacks, Lacks, hf.f2], Or.inl hf.f3⟩
   have hB : EraB w := ⟨hS, by simp [Dec1996Off, Lacks, hf.f7, hf.f5]⟩
-  exact .directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨19871205, hf.f2, by decide⟩ hf.f3
-    ⟨19870619, 19871205, hf.f1, hf.f2, by decide, by decide⟩
+  exact ⟨.directiveOneYear hB (by simp [DecLacks, Lacks, hf.f2]) ⟨_, hf.f2, by decide⟩ hf.f3
+    ⟨_, _, hf.f1, hf.f2, by decide, by decide⟩, fun _ => Or.inl ⟨hf.f8, hf.f9⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -55,12 +57,13 @@ def model : World :=
   { World.base with
     acqDate := some 19870619
     transferDate := some 19871205
-    transferPrice := some 72000000
     decreeBefore := some 12509
-    lawBefore := some 4281 }
+    lawBefore := some 4281
+    transferPrice := some 72000000
+    acqPrice := some 8200 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

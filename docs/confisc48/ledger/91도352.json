@@ -182,18 +182,21 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ TimeRight w",
+   "goal": "¬ w.timeSpecial → ¬ TimeRight w",
    "doctrines_used": [
-    "value_at_ruling",
-    "value_lowest"
+    "value_at_ruling"
    ],
    "status": "proved",
-   "proof": "rcases hf.f1 with h | h <;> simp [TimeRight, h]",
+   "proof": "intro hs\nrcases hf.f1 with h | h <;> simp [TimeRight, h, hs]",
    "model": "valuedAt := some .crime",
-   "note": "피고인 1, 2의 히로뽕 추징에 관한 쟁점이다. 산정 시점은 틀렸다고 했으나 가격 변동이 없어 판결 결과에 영향이 없다고 보아 상고를 기각했다(s24, s25). 추징액이 틀렸다는 결론은 아니다. value_lowest는 2003도4293의 법리이고, TimeRight가 그 예외도 담고 있어 적었다.",
+   "note": "피고인 1, 2의 히로뽕 추징에 관한 쟁점이다. 산정 시점은 틀렸다고 했으나 가격 변동이 없어 판결 결과에 영향이 없다고 보아 상고를 기각했다(s24, s25). 추징액이 틀렸다는 결론은 아니다. 뒤의 판결이 붙인 \"다른 특별한 사정이 없는 한\"이라는 유보를 규칙과 목표에 드러냈다.",
    "same_case_doctrine": [
     "value_at_ruling"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 판결은 예외를 말하지 않고 재판선고시의 가격을 기준으로 하여야 한다고 했으며(s20), 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

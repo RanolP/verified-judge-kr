@@ -1234,7 +1234,11 @@
     "deposit_gap_not_debt"
    ],
    "goal": "DepositGapNotDebt w",
-   "proof": "exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f4]; decide, hf.f2, hf.f5, hf.f6⟩"
+   "proof": "exact ⟨by simp [NewLaw, hf.f1], by rw [hf.f4]; decide, hf.f2, hf.f5, hf.f6⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16·s18이 판단한 것은 입회보증금을 현재가치로 할인한 가액만 부채로 뺄 수 있고 전액을 뺄 수는 없다는 것이고, 목표는 할인한 가액에 더해 차액까지 뺀 것이 옳지 않다는 같은 말이다. 부동산 감정가액은 -2의 쟁점이다."
+   }
   },
   {
    "id": "2020두54265-2",

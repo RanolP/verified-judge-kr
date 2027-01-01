@@ -319,7 +319,7 @@
    "unproved_reason": "순환: 관리인이 채권을 알았거나 쉽게 알 수 있었는지(trusteeKnew, s20)가 상고이유로 다투어진 핵심이다(s19~s21). 그 판단을 전제로 받으면 나머지 요건은 다툼 없는 사실이어서 결론이 바로 나온다.",
    "partial": {
     "goal": "w.trusteeKnew → DueProcess w",
-    "proof": "intro hk\nexact ⟨hf.f1, hf.f9, hk, hf.f8⟩"
+    "proof": "intro hk\nexact ⟨hf.f1, hf.f9, Or.inl hk, hf.f8⟩"
    },
    "note": "원심의 결론(s25)을 s26이 수긍했다. 관리인의 인식만 빼면 요건이 사실에서 나온다는 것까지 부분 증명했다. 실권되지 않은 채권의 권리변경(제252조)에 관한 판단(s27~s40)은 이 쟁점의 질문이 아니고 규칙에도 없다.",
    "same_case_doctrine": []

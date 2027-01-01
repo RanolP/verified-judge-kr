@@ -22,48 +22,60 @@ namespace I1
 법원의 결론: 비과세하지 않는다(과세)
 [s10] 원문: "이 사건 부동산의 양도가 위 소득세법시행규칙 제6조 제1항에 해당되어 비과세되는 것이라고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: temp_apartment_one_year, temp_move_in
+이 판결이 스스로 세운 법리로 증명함: temp_move_in
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.decreeBefore = none
   /-- [s10] 원문: "같은 기간 내에 이 사건 아파트로 주거를 이전한 사실이 없어" -/
-  f3 : ∀ o, o ∈ w.others → o.acquired = some 19920106 → ∀ d, o.movedIn = some d → 19930106 < d
+  f3 : ∀ o, o ∈ w.others → ∀ d, o.movedIn = some d → 19930106 < d
+  /-- [s8] 원문: "이 사건 부동산의 양도시기는 소득세법시행령 제53조 제1항 제1호의 규정에 따라 이 사건 부동산에 관한 매매대금을 청산한 날이 분명하지 아니한 경우에 해당하고, 원고와 피고 사이에 작성된 매매계약서에 기재된 잔금지급 약정일로부터 1월을 초과하여 원고 명의의 소유권이전등기가 경료되었으므로 결국 이 사건 부동산의 양도시기는 등기접수일인 1992. 11. 23." -/
+  f4 : ∃ p u, w.saleDeal = some { paid := p, unclear := true, due := u, overMonth := true, reg := some 19921123 }
+  /-- [s9] 원문: "이 사건 아파트라 한다)를 매수하고, 1992. 1. 6.까지 그 매매대금을 모두 지급한 사실" -/
+  f5 : ∃ m r, (∀ x, r = some x → x / 100 % 100 ≤ 12) ∧ w.others = [{ how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 부동산의 양도시기는 등기접수일인 1992. 11. 23.이라고 인정한 조치는 정당한 것으로 수긍이 가고" -/
-  a1 : w.transfer = some 19921123
-  /-- [s9] 원문: "이 사건 아파트의 취득시기는 1992. 1. 6.이므로" -/
-  a2 : ∃ m : Option Date, w.others = [{ how := .bought, acquired := some 19920106, movedIn := m }]
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
-  obtain ⟨m, hm⟩ := ha.a2
+theorem holding (w : World) (hf : Findings w) : ¬ OneHouse w.soldDated.othersDated := by
+  obtain ⟨p, u, hs⟩ := hf.f4
+  obtain ⟨m, r, hr, ho⟩ := hf.f5
+  have hm := hf.f3 _ (by rw [ho]; exact List.mem_singleton.mpr rfl)
+  obtain ⟨a, ha, hle, hor⟩ := dealDate_le (d := { paid := some 19920106, reg := r }) rfl rfl
+  have hv : a / 100 % 100 ≤ 12 := by
+    rcases hor with h | h
+    · subst h; decide
+    · exact hr a h
+  rw [dated_eq (t := 19921123) hs (by simp [dealDate]) ho]
+  have hT := not_temp_of_not_moved (w := { w with transfer := some 19921123, others := [Holding.dated { how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }] })
+    (o := Holding.dated { how := .bought, movedIn := m, deal := some { paid := some 19920106, reg := r } }) (a := a) (by simp [ha]) rfl (by decide) (by decide) (by
+      intro d hd
+      have h := hm d hd
+      simp only [Date, plusYears, plusMonths] at *
+      omega)
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .bought, acquired := some 19920106, movedIn := m }
-  · refine ⟨by simp [hm], ?_, ?_⟩
-    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]
-    · intro o' ho' _
-      simpa [hm] using ho'
-  · have hmv := hf.f3 { how := .bought, acquired := some 19920106, movedIn := m } (by simp [hm]) rfl
-    simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, ha.a1]
-    intro _ _ _ d hd
-    exact hmv d hd
+  refine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_
+  · intro t ht
+    cases ht
+    simp only [Holding.dated, Holding.heldAt, ha]
+    exact ⟨Nat.le_trans hle (by decide), trivial⟩
+  · rintro (h | h | ⟨_, h | h⟩)
+    · exact hT h
+    · simp [SpecialOk] at h
+    · simp [MarriageOk] at h
+    · simp [MergeOk] at h
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    transfer := some 19921123
-    others := [{ how := .bought, acquired := some 19920106 }] }
+    saleDeal := some { unclear := true, overMonth := true, reg := some 19921123 }
+    others := [{ how := .bought, deal := some { paid := some 19920106 } }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, none, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ⟨none, none, ?_⟩, ⟨none, none, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

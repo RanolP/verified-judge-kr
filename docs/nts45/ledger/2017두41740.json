@@ -157,27 +157,52 @@
      "src": "s15",
      "quote": "위 매매계약에 따른 이 사건 부동산의 양도가액은 35억 원이고",
      "prop": "w.ruledAmount = some 3500000000"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s17",
-     "quote": "그 부과처분을 위한 과세표준 및 세액 산정의 기초가 되는 매매거래상 양도가액의 구체적 범위에 관하여 분쟁이 발생하였고, 그에 관한 소송에서",
-     "prop": "w.aboutBasis"
+     "name": "f6",
+     "src": "s12",
+     "quote": "이 사건 부동산의 양도가액이 임대차보증금 3억 3,000만 원을 포함한 38억 3,000만 원임을 전제로 세액을 다시 계산하여",
+     "prop": "w.taxedDeal = some \"이 사건 부동산 매매계약\"",
+     "note": "원고들이 려원에게 이 사건 부동산을 양도한 거래다(s11)."
+    },
+    {
+     "name": "f7",
+     "src": "s14",
+     "quote": "이 사건 부동산에 대한 매매계약에서 양도가액을 35억 원으로 정하고 이를 모두 지급하였음에도 불구하고",
+     "prop": "w.suitDeal = some \"이 사건 부동산 매매계약\"",
+     "note": "려원이 낸 소송이 무엇에 관한 것인지만 옮겼다."
+    },
+    {
+     "name": "f8",
+     "src": "s16",
+     "quote": "2008년 귀속 양도소득세",
+     "prop": "w.taxYear = some 2008"
+    },
+    {
+     "name": "f9",
+     "src": "s16",
+     "quote": "2008년 귀속 양도소득세",
+     "prop": "w.levy = .other"
     }
    ],
-   "goal": "Ground w",
+   "assessments": [],
+   "goal": "Standing2 w → SubsequentOk w",
    "doctrines_used": [
-    "ruling_meaning"
+    "ruling_meaning",
+    "ruling_amount"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\nsimp only [Ground, hf.f1]\nexact Or.inl ⟨ha.a1, Or.inr ⟨3830000000, 3500000000, hf.f4, hf.f5, by decide⟩⟩",
-   "model": "event := .ruling .judgment\neventDate := some 20150516\nclaimDate := some 20150522\nbasisAmount := some 3830000000\nruledAmount := some 3500000000\naboutBasis := True",
-   "note": "법원은 사유 해당만 판단하고 파기환송했다. 청구권자 요건은 판결문에 '신고·납부'와 '경정·고지'만 있어(기한 내 신고인지, 결정을 받았는지 구절 없음) 옮기지 못했고 그래서 목표를 Ground w로 했다. 기간은 판결 확정일 2015. 5. 16.부터 2개월 안인 2015. 5. 22. 청구라 SubsequentTimely w도 인정사실에서 나온다.",
+   "proof": "intro hs\nrefine ⟨hs, ?_, ⟨_, hf.f3, Or.inr ⟨_, hf.f2, by decide⟩⟩, ?_⟩\n· simp only [Ground, hf.f1]\n  exact Or.inl ⟨Or.inr ⟨_, hf.f6, hf.f7⟩, Or.inr (Or.inr (Or.inr ⟨_, _, hf.f4, hf.f5, by decide⟩))⟩\n· exact ⟨by simp [hf.f9], by simp [hf.f9], by simp [hf.f9], Or.inl ⟨2008, hf.f8, by decide⟩⟩",
+   "model": "event := .ruling .judgment\neventDate := some 20150516\nclaimDate := some 20150522\nbasisAmount := some 3830000000\nruledAmount := some 3500000000\ntaxedDeal := some \"이 사건 부동산 매매계약\"\nsuitDeal := some \"이 사건 부동산 매매계약\"\ntaxYear := some 2008",
+   "note": "전에는 계산 근거가 된 거래에 관한 소송이라는 판단을 전제로 받았다. 이제는 과세가 계산에 넣은 매매와 소송이 다룬 매매가 같다는 사실에서 끌어냈고, 기간(판결 확정일부터 2개월)까지 증명했다. 기한 내에 신고했는지는 판결문에 없고 제1심에도 원고들의 주장으로만 있어 목표의 조건으로 드러냈다. 가액만 다르게 확정한 판결도 제1호에 든다는 한 걸음은 이 판결에만 있다.",
    "same_case_doctrine": [
+    "ruling_amount",
     "ruling_meaning"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s17)은 민사판결을 기초로 제1호의 사유를 들어 경정을 청구할 수 있다는 것이고, 사유·기간·적용 시기를 모두 증명했다. 원고들이 청구권자인지는 다투지도 판단하지도 않았다"
+   }
   }
  ]
 }

@@ -95,19 +95,44 @@
      "quote": "",
      "prop": "w.surchargeRaised = none",
      "note": "판결문 전체에서 해제 사실의 부지와 통지 흠결만 다투었다. 사실상 사용·제외 토지·건축금지 여부는 다툼이 없다."
+    },
+    {
+     "name": "f3",
+     "src": "s8",
+     "quote": "그 지상에 건축물이 없는 대지로서",
+     "prop": "w.noStructure = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PropertySurchargeArises w",
-   "proof": "exact ⟨hf.f1, fun g hg => by simp [hf.f2] at hg⟩",
+   "proof": "exact ⟨hf.f3, hf.f1, fun g hg => by simp [hf.f2] at hg⟩",
    "doctrines_used": [
     "accrual_automatic"
    ],
-   "model": "exclusionLapsed := some true\nsurchargeRaised := none",
+   "model": "exclusionLapsed := some true\nsurchargeRaised := none\nnoStructure := some true",
    "same_case_doctrine": [
     "accrual_automatic"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방세법 시행령",
+      "article": "제142조 제1항 제1호 (6)목",
+      "quote": "지상정착물이 없고 사실상 사용하지 아니하는 토지중 다음에 게기하는 것을 제외한 토지를 말한다",
+      "file": "kr/지방세법/시행령.md",
+      "promulgation": "9439"
+     },
+     {
+      "law": "지방세법 시행규칙",
+      "article": "제78조의3",
+      "quote": "법령의 규정에 의하여 건축 및 그 용도에 따른 사용이 금지된 토지와 그 금지가 해제된 날로부터 1년 6월이 경과되지 아니한 토지",
+      "via": "83누43 s8"
+     }
+    ]
+   },
+   "note": "이 법원은 구역 해제가 개별 통지 없이 효력이 있다는 점과, 해제를 고지하지 않은 과세처분에 절차상 중대한 하자가 있다는 주장의 배척까지 판단했다(s9). 목표는 조세채무의 성립까지다."
   }
  ]
 }

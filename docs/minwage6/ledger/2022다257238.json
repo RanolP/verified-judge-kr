@@ -283,11 +283,15 @@
    "status": "proved",
    "model": "hourKind := some .beyondStatutory",
    "note": "원심의 판단을 소개한 문장(s19)이고 s20이 그 판단을 정당하다고 했다. 임금협정이 정한 1일 근로시간의 값은 대법원 판결문에 없다. 소정근로시간 단축 합의의 무효는 이 판결문이 따로 판단하지 않아 쟁점으로 두지 않았다.",
-   "goal": "HourNotPayable w",
-   "proof": "exact Or.inl hf.f1",
+   "goal": "¬ w.special → HourNotPayable w",
+   "proof": "exact fun hs => Or.inl ⟨Or.inl hf.f1, hs⟩",
    "same_case_doctrine": [
     "beyond_not_payable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "격일제에서 1일 8시간을 넘는 부분이 지급 대상인지만 다투었고(s15, s17, s20) 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

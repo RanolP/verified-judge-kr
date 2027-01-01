@@ -184,7 +184,7 @@
      "name": "f2",
      "src": "s20",
      "quote": "제1심 공동피고인 1이 1999. 5. 12. 피고인 1의 면허로 강남구 논현동에 ☆정신과의원을 개설한",
-     "prop": "w.secondClinic = some true"
+     "prop": "w.openedSecond = some true"
     },
     {
      "name": "f3",
@@ -212,12 +212,15 @@
    "doctrines_used": [
     "dup_open"
    ],
-   "model": "ownClinic := some true\nsecondClinic := some true\npracticedSecond := some true\nclinicDate := some 19990512\nsecondCorp := some false",
+   "model": "ownClinic := some true\nopenedSecond := some true\npracticedSecond := some true\nclinicDate := some 19990512\nsecondCorp := some false",
    "goal": "DupClinic w",
    "proof": "exact Or.inl ⟨hf.f1, hf.f2, hf.f5, Or.inl hf.f3⟩",
    "same_case_doctrine": [
     "dup_open"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2003도256-2",

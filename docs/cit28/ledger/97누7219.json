@@ -117,8 +117,9 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "잔금을 청산하고",
-     "prop": "w.settled = some 19900507"
+     "quote": "1990. 5. 7.부터 1992. 2. 12.까지 사이에 소외 1 등으로부터 토지거래허가지역 내의 이 사건 토지 17 필지를 매수하여 그 무렵 잔금을 청산하고",
+     "prop": "w.settled = some 19920212",
+     "note": "17필지 가운데 가장 늦은 날을 담았다. 앞서 산 필지는 유예기간이 더 일찍 끝난다."
     },
     {
      "name": "f2",
@@ -137,6 +138,30 @@
      "src": "s9",
      "quote": "이 사건 토지 17 필지를 매수하여 그 무렵 잔금을 청산하고",
      "prop": "w.ground = .unused"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "이를 인도받은 후",
+     "prop": "w.handedOver = true"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "1993. 5. 18.부터 1994. 5. 11.까지 사이에 소유권이전등기를 경료하였으나",
+     "prop": "w.heldOn = some 19930518",
+     "note": "등기를 마치기 시작한 날이다. 17필지 모두 그날까지 가지고 있었다."
+    },
+    {
+     "name": "f7",
+     "src": "s9",
+     "quote": "토지거래허가를 받지 아니하여 매매계약이 유동적 무효 상태에 있었다",
+     "prop": "w.permitPending = true"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.specialAcquisition = none"
     }
    ],
    "assessments": [
@@ -144,7 +169,9 @@
      "name": "a1",
      "src": "s9",
      "quote": "이 사건 토지를 업무에 직접 사용하지 아니한",
-     "prop": "¬ w.directlyUsed"
+     "prop": "¬ w.directlyUsed",
+     "disputed": false,
+     "note": "상고이유는 취득시점과 정당한 사유이고, 업무에 쓰지 않은 것은 다투지 않았다. 어떤 상태였는지 적은 문장이 없어 더 낮은 사실로 바꾸지 못했다."
     }
    ],
    "conclusion": {
@@ -153,15 +180,22 @@
    },
    "status": "proved",
    "goal": "RealtyBody w ∧ ¬ JustifiedExcuse w",
-   "proof": "refine ⟨?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨ha.a1, Or.inr ⟨19900507, 12, 1993, Or.inr hf.f1, hf.f2, hf.f3, by decide⟩⟩\n· rintro ⟨_, _, y, hy, h⟩\n  rw [hf.f3, Option.some.injEq] at hy\n  omega",
-   "model": "settled := some 19900507\ngraceMonths := some 12\nfiscalYear := some 1993\nground := .unused\ndirectlyUsed := False",
-   "note": "17필지의 취득일이 다르다. 가장 이른 취득일(1990. 5. 7.)의 필지에 대해서만 유예기간 경과를 계산했다. 1992. 2. 12. 취득 필지는 1993 사업연도 시작 전에 1년이 지나지 않아 이 계산으로는 덮이지 않는다. 다툼인 '정당한 사유' 예외는 1994 사업연도 전이라 없다는 것(사업연도 1993에서 계산)을 목표에 넣었다. 판단 전제 a1(원심 s9)은 s14가 수긍했다.",
+   "proof": "refine ⟨?_, ?_⟩\n· simp only [RealtyBody, hf.f4]\n  exact ⟨Or.inl ha.a1, Or.inr (Or.inr ⟨19920212, 12, 1993, 19930518, Or.inr ⟨hf.f1, by simp [hf.f8], fun _ => hf.f5⟩, hf.f2, hf.f3, Or.inl hf.f6, by decide, by decide⟩)⟩\n· rintro ⟨_, _, y, hy, h⟩\n  rw [hf.f3, Option.some.injEq] at hy\n  omega",
+   "model": "settled := some 19920212\ngraceMonths := some 12\nfiscalYear := some 1993\nground := .unused\ndirectlyUsed := False\nhandedOver := true\nheldOn := some 19930518\npermitPending := true",
+   "note": "전에는 가장 이른 취득일의 필지만 계산했다. 이제 가장 늦은 취득일(1992. 2. 12.)로 계산해 17필지가 모두 1993 사업연도 안에 1년이 지났음을 보인다. 1992 사업연도는 따로 증명하지 않았다. '정당한 사유'는 일반적 예외가 아니고 1994년 전에는 규정도 없다.",
    "same_case_doctrine": [
-    "settlement_acquisition"
+    "enumerated_exceptions",
+    "permit_pending"
    ],
    "doctrines_used": [
+    "enumerated_exceptions",
+    "permit_pending",
     "settlement_acquisition"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 취득시점(제1점)과 정당한 사유가 제외사유인가(제2~4점)이고(s8, s12, s14) 둘 다 본문과 함께 목표에 있다."
+   }
   }
  ]
 }

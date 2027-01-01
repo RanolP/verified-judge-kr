@@ -234,16 +234,20 @@
      "prop": "w.holdersAttended = some false"
     }
    ],
-   "assessments": [],
    "doctrines_used": [
-    "no_holder_meeting"
+    "no_holder_meeting",
+    "whole_meeting",
+    "one_person"
    ],
    "model": "meetingDate := some 19910506\nmatter := some .directorElection\nineligibleVoted := some true\nallAgreed := some false\nsoleShareholder := some false\nholdersAttended := some false",
    "same_case_doctrine": [
     "no_holder_meeting"
    ],
    "goal": "NoHolderMeeting w ∧ Uncured w",
-   "proof": "exact ⟨hf.f6, uncured w hf.f4 hf.f5⟩"
+   "proof": "exact ⟨hf.f6, uncured w hf.f4 hf.f5⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

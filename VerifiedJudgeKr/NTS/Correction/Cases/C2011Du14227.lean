@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 납세자의 주장을 배척한다
 [s45] 원문: "이 사건 소득금액변동통지가 항고소송의 대상이 되는 행정처분에 해당하지 아니한다고 판단한 것은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: notice_disposition, recipient_period_end
+이 판결이 스스로 세운 법리로 증명함: recipient_notice, recipient_period_end
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/

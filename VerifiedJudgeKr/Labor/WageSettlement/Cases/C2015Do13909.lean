@@ -30,12 +30,12 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s26] 원문: "금품 미지급에 대한 고의를 인정하기 어렵다" -/
-  a1 : NoIntent w
+  /-- [s21] 원문: "피고인으로서는 공소외 1을 비롯한 이 사건 주차관리원들의 사용자가 여전히 공소외 2 회사이었다고 인식하고 있었을 것으로 보인다" -/
+  a1 : w.unawareEmployer
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w := by
   have _ := hf.f1
-  exact exempt_of_noIntent w ha.a1
+  exact exempt_of_noIntent w (Or.inr (Or.inr (Or.inr ha.a1)))
 
 #assert_no_extra_axioms holding
 
@@ -43,10 +43,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Exempt w :=
 def model : World :=
   { World.base with
     charge := .lsa
-    disputable := True }
+    unawareEmployer := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [NoIntent, model, World.base]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

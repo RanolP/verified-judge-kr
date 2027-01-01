@@ -138,15 +138,19 @@
    "assessments": [],
    "goal": "¬ FundCovered w",
    "doctrines_used": [
-    "fund_kinds"
+    "fund_purchase"
    ],
    "status": "proved",
    "proof": "rintro ⟨f, h, hc⟩\nrw [hf.f1] at h\ncases h\nexact hc",
    "model": "fund := some .agreedPurchase",
    "note": "특례법상 협의인지는 원심의 사실인정으로 다투어졌고 대법원이 s9에서 수긍했다. 협의취득 대금이 물상대위의 대상이 아니라는 점은 이 판결 자신의 법리(fund_kinds)에서 나온다.",
    "same_case_doctrine": [
-    "fund_kinds"
-   ]
+    "fund_purchase"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론은 협의취득의 보상금에 물상대위권을 행사할 수 없다는 것뿐이다(s13, s16)."
+   }
   }
  ]
 }

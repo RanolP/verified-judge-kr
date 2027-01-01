@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s32] 원문: "원고가 이 사건 아파트의 양도로 인하여 얻은 양도소득은 소득세법 제89조 제2호에 규정된 1세대 1주택 보유자의 주택양도로 인한 소득에 해당한다고 할 것이고"
+
+**미증명** (other): 이 사건의 상고심 2008두11310(2009. 11. 26.)이 이 판단을 뒤집었다. 대법원은 퇴거·단전·단수된 이 재건축아파트가 주거용으로서의 잠재적 기능을 여전히 보유하여 주택에 해당한다고 하고, 주택이 아니라고 보아 비과세한 원심을 파기했다. 이 증명은 뒤집힌 바로 그 판단(주택이 아니다)을 전제로 받아 1주택을 끌어낸 것이어서 내렸다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -46,15 +48,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "더 이상 주거 용도로 사용하는 것이 불가능한 상태에 있다고 보여지므로" -/
   a1 : ¬ w.dwelling { kind := .building }
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Single w := by
-  apply single_of_alone
-  intro o ho hc
-  simp [hf.f6] at ho
-  subst ho
-  exact ha.a1 hc.2.1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

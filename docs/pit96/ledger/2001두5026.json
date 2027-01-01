@@ -128,9 +128,10 @@
     },
     {
      "name": "f3",
-     "src": "s12",
-     "quote": "이 사건 부동산의 실지양도가액은 2억 원 그대로 변함없다",
-     "prop": "w.transferPrice = some 200000000"
+     "src": "s9",
+     "quote": "소외 1에게 이를 2억 원에 매도하되 그 대금을 같은 해 5. 25. 일시에 지급받기로 하는 내용으로 매매계약을 체결하고",
+     "prop": "w.saleAgreed = some 200000000",
+     "note": "매매계약에서 대금으로 약정한 금액만 옮겼다. \"실지양도가액은 2억 원 그대로 변함없다\"(s12)는 피고가 다툰 판단이어서 전제로 받지 않고, 실지거래가액은 거래 당시 약정한 금액이라는 법리(97누6629, 92누14472)에서 끌어낸다."
     },
     {
      "name": "f4",
@@ -167,15 +168,19 @@
    "assessments": [],
    "goal": "Unlawful w",
    "doctrines_used": [
-    "ceiling"
+    "ceiling",
+    "real_price"
    ],
    "status": "proved",
-   "proof": "simp only [Unlawful, hf.f1]\nobtain ⟨t, ht, hsum⟩ := hf.f2\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨t, 200000000, 175110000, ht, hf.f3, hf.f4, by omega⟩)))",
-   "model": "assessed := .standard\nstandardTax := some 56063100\ntransferPrice := some 200000000\nacqPrice := some 175110000\nfinal := .actual\nlawBefore := some 5994\ndecreeBefore := some 16556\nassessDate := some 20000111",
+   "proof": "simp only [Unlawful, hf.f1]\nobtain ⟨t, ht, hsum⟩ := hf.f2\nexact Or.inr (Or.inr (Or.inr (Or.inl (Or.inr ⟨t, 200000000, 175110000, ht, Or.inr hf.f3, hf.f4, by omega⟩))))",
+   "model": "assessed := .standard\nstandardTax := some 56063100\nacqPrice := some 175110000\nfinal := .actual\nlawBefore := some 5994\ndecreeBefore := some 16556\nassessDate := some 20000111\nsaleAgreed := some 200000000",
    "consistent_proof": "exact ⟨rfl, ⟨56063100, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
     "ceiling"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -117,23 +117,17 @@
      "prop": "¬ w.secretInfo"
     }
    ],
-   "doctrines_used": [
-    "territorial_patent",
-    "knowhow_secret"
-   ],
+   "doctrines_used": [],
    "model": "patentUnregisteredInKR := true\nclaimed := some .us\nasserted := .royalty\nobject := .patent\nsecretInfo := False",
    "conclusion": {
     "src": "s10",
     "quote": "원심의 사실인정 및 판단은 정당하고"
    },
-   "status": "proved",
-   "goal": "¬ Taxable .territorial w",
-   "proof": "apply not_taxable_of_source\nrcases hf.f5 with h | h\n· simp [Source, hf.f4, RoyaltySource, UsedInKorea, UsePlaceTreaty, h, hf.f2, hf.f3]\n· simp [Source, hf.f4, RoyaltySource, RoyaltyObject, h, ha.a1]",
-   "note": "(가)목 특허권(종전 법리 .territorial, 2021두59908이 바꾸었다)과 (나)목 노하우(공개된 기술은 비공개 정보가 아니다) 두 주장을 함께 배척한다.",
-   "same_case_doctrine": [
-    "knowhow_secret",
-    "territorial_patent"
-   ]
+   "status": "unproved",
+   "note": "2027-01 강도 점검에서 내렸다. 종전에는 등록국 밖의 특허 사용을 관념할 수 없다는 해석으로 증명했다.",
+   "same_case_doctrine": [],
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결의 법리(미국법인의 국내 미등록 특허권 대가는 한·미 조세조약상 국내원천소득이 될 수 없다)는 대법원 2025. 9. 18. 선고 2021두59908 전원합의체 판결이 2005두8641 판결을 들어 변경했다. 변경된 법리로는 특허기술이 국내 제조·판매에 사실상 쓰인 대가인지에 따라 결론이 달라지는데 그 점의 독립한 인정사실이 없다. s10에 \"특허기술을 대한민국에서 사용한 대가로 지급된 것은 아니고\"라는 구절이 있으나 다툰 결론 그 자체이고, 미국 내 특허실시권의 침해라는 속지주의 이유와 묶여 있으며, 같은 문장은 원고가 제품의 제조과정에서 그 기술을 썼다고 적는다. (나)목 노하우 주장을 배척한 부분(s9, s10)은 바뀌지 않았지만 그것만으로는 이 쟁점의 결론이 서지 않는다."
   }
  ]
 }

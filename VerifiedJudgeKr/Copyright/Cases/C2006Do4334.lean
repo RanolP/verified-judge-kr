@@ -51,26 +51,29 @@ namespace I2
 ## 쟁점 2006도4334-2 — 보정용
 
 법원의 결론: 비영리 공연·방송 면책 대상이 아님
-[s19] 원문: "구분하고 있으므로, 피고인의 위 풍경사진 전송행위가"
+[s20] 원문: "‘공연 또는 방송’에 포함된다고 할 수도 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "포털사이트인 네이버(www.naver.com) 포토앨범에 전송함" -/
   f1 : w.postedOnline
+  /-- [s19] 원문: "제9호의2에서, ‘공연’이라 함은" -/
+  f2 : w.transmissionDefined
 
 theorem holding (w : World) (hf : Findings w) : NonProfitExemptionInapplicable w := by
-  exact .transmission hf.f1
+  exact .transmission hf.f1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    postedOnline := True }
+    postedOnline := True
+    transmissionDefined := True }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

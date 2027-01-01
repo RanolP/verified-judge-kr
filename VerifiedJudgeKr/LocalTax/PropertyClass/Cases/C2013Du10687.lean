@@ -37,7 +37,8 @@ structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "한국토지공사가 이 사건 토지를 임대한 후 매각할 예정이었다고 할 수 없어" -/
   a1 : ¬ w.saleAfterLease
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ SepKlcSupply w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.otherClass → GeneralAgg [.klcSupply] w := by
+  refine generalAgg_one ?_
   intro ⟨_, h⟩
   exact ha.a1 (h hf.f2)
 

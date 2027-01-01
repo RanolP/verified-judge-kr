@@ -284,8 +284,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "제시기간 안의 제시, 지급거절 사유, 지급되지 않으리라는 예견을 말하는 구절이 없다. 속아서 발행한 사정은 대내적 사유라는 판단만 있고, 예견은 다툰 책임의 핵심이라 유죄 결론에서 거꾸로 받지 않는다.",
    "partial": {
-    "goal": "Drawer w ∧ Issued w",
-    "proof": "exact ⟨Or.inr ha.a1, hf.f2⟩"
+    "goal": "w.unawareOfIssue ≠ some true → Drawer w ∧ Issued w",
+    "proof": "exact fun h => ⟨Or.inr ⟨ha.a1, h⟩, hf.f2⟩"
    },
    "note": "피고인 11에 대한 부분이다.",
    "same_case_doctrine": []

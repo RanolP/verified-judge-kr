@@ -132,7 +132,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers ∧ ¬ w.avoidance",
     "proof": "exact ⟨by simp [Recorded, hf.f3], ha.a1, ha.a2⟩"
    },
-   "model": "record := .landRegistry\nownerDiffers := True",
+   "model": "record := .landRegistry\nownerOverall := True",
    "doctrines_used": [
     "avoidance_old_general"
    ],

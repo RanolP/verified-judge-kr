@@ -263,13 +263,17 @@
    "assessments": [],
    "goal": "NoGround w",
    "doctrines_used": [
-    "part_claim"
+    "part_claim",
+    "part_start"
    ],
    "status": "proved",
    "proof": "simp only [NoGround, hf.f2, hf.f3]\nexact Or.inr ⟨hf.f5, _, _, _, hf.f4, rfl, hf.f6, by unfold ByMonths; decide⟩",
    "model": "program := .childcare\nmeasure := .denyChildcare\ndenyReason := some .filingPeriod\nclaimedLeave := some (20130115, 20140114)\npartPaidBefore := some true\nbenefitClaimOn := some 20150630",
    "note": "법원은 신청기간이 훈시규정이라는 이유로 위법하다고 했다. 그 이유는 뒤의 2018두47264 전원합의체 판결과 어긋난다. 여기서는 인정사실(1차 휴직의 처음 2개월분을 이미 신청해 지급받음)에 뒤의 대법원 법리(2017두45919: 나머지 기간에는 소멸시효 3년만 적용)를 적용해 같은 결론을 얻었다. 결론은 같지만 이유는 법원과 다르다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

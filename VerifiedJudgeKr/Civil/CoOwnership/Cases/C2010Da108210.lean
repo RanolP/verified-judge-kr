@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s9] 원문: "피고들을 상대로 그로 인한 부당이득반환청구를 할 수 있다고 보아야 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: unit_land_gain
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "1,514분의 331.47지분을 경매절차에서 취득하였음에도" -/
   f1 : w.claimantCoOwner = some true
@@ -33,9 +35,12 @@ structure Findings (w : World) : Prop where
   f3 : w.exclusive = some true
   /-- [s9] 원문: "그 대지에 관한 사용·수익을 전혀 하지 못하고 있는 원고들" -/
   f4 : w.claimantUsesNone = some true
+  /-- [s8] 원문: "피고들은 2007. 4. 13. 이전에 각기 그 구분소유 건물과 함께 이 사건 토지에 대한 공유지분을 취득한 사실" -/
+  f5 : w.unitLand = some true
 
-theorem holding (w : World) (hf : Findings w) : GainElements w := by
-  exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : w.claimantConsented ≠ some true → UnitLandGainAt 20220824 w := by
+  intro h
+  exact ⟨by decide, hf.f5, hf.f1, hf.f2, hf.f3, hf.f4, h⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +50,11 @@ def model : World :=
     claimantCoOwner := some true
     party := some .coOwner
     exclusive := some true
-    claimantUsesNone := some true }
+    claimantUsesNone := some true
+    unitLand := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

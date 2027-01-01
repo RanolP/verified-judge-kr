@@ -135,25 +135,68 @@
      "src": "m1",
      "quote": "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것) 제23조 제4항 제1호",
      "prop": "w.lawBefore = some 4661"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s10",
-     "quote": "이 사건 토지의 양도는 그 실지양도가액을 파악할 수 없는 경우에 해당한다고 보아야 할 것이다",
-     "prop": "w.transferPrice = none"
+     "quote": "원고와 소외인은 원고 소유의 이 사건 토지와 소외인이 신축한 다세대주택 5세대를 교환하되",
+     "prop": "w.exchange = true"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "기록상 이 사건 토지나 다세대주택의 가액을 평가하면서 시가감정을 하였다는 자료를 찾아볼 수 없으므로",
+     "prop": "w.exchangeAppraised = some false",
+     "note": "가액을 쳐서 차액을 보충금으로 지급했지만(같은 문장) 시가감정은 없었다. 이 필드는 시가감정과 정산을 모두 갖춰야 참이다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.transferDate = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.lawAsOf = none"
     }
    ],
-   "goal": "¬ CeilingExceeded w",
+   "assessments": [],
+   "goal": "Lawful w ∧ ¬ CeilingDue w",
    "doctrines_used": [
-    "ceiling"
+    "plain_exchange",
+    "valued_exchange",
+    "ceiling",
+    "spec_not_for_taxpayer"
    ],
    "status": "proved",
-   "note": "원고의 두 주장(신고한 실지거래가액에 의해야 한다, 기준시가 세액이 실지거래가액 양도차익을 넘는 부분은 위법하다)을 배척한 결론 가운데 세액 한도 쪽만 약한 목표로 증명했다. Lawful w 전체는 세우지 못했다: 구 시행령 제170조 제4항 제1호 사유(PublicGround)가 없음을 보이려면 양도일이나 적용 시행령 표기, 또는 취득 상대방·실지취득가액이 있어야 하는데 판결문에 없다(시행령 표기는 원고 주장을 소개하는 구절의 '대통령령 제14860호로 개정된 소득세법시행령'뿐이라 전제로 쓰지 않았다). 신고 사유가 없다는 점(¬ FilingGround w)도 '실지양도가액을 파악할 수 없다'는 판단에서 신고로 확인되지 않는다는 판단 전제를 받아야 해서 목표로 삼지 않았다. a1(s10)은 실지거래가액을 파악할 수 없는 경우에 해당한다는 법원의 법 적용 판단이라 findings에서 옮겼다.",
-   "proof": "intro h\nrcases h with ⟨g, p, _, hp, _⟩ | ⟨t, p, a, _, hp, _, _⟩\n· simp [ha.a1] at hp\n· simp [ha.a1] at hp",
-   "model": "lawBefore := some 4661",
-   "same_case_doctrine": []
+   "note": "원고의 두 주장(신고한 실지거래가액에 의해야 한다, 기준시가 세액이 실지거래가액 양도차익을 넘는 부분은 위법하다)을 모두 물리친 결론(s11)을 증명했다. 1989. 8. 1. 전의 거래 사유가 없다는 점은 법률 표기(제4661호로 개정되기 전의 것)에서 나온다. [강도 검토] 당사자가 가액을 쳐서 차액 1,050만 원을 정산한 교환도 시가감정이 없으면 단순한 교환이라는 걸음은 이 판결에만 있다.",
+   "proof": "have hE : PlainExchange w := ⟨hf.f5, hf.f6⟩\nhave hS : StdEra w := ⟨by simp [LawHas, Has, hf.f7, hf.f4, hf.f8], by simp [LawLacks, Lacks, hf.f7, hf.f4, hf.f8], Or.inl hf.f3⟩\nhave hD : ¬ EraD w := fun h => by have h2 := h.2; simp [LawHas, Has, hf.f7, hf.f4, hf.f8] at h2\nconstructor\n· simp only [Lawful, hf.f2]\n  exact Or.inl ⟨hS, not_filing_of_unprovable w hD (.plainExchange hE), not_binds w hD (Or.inr (by simp [LawLacks, Lacks, hf.f7, hf.f4, hf.f8]))⟩\n· rintro (⟨_, h⟩ | ⟨_, h, _⟩) <;> exact h hE",
+   "model": "lawBefore := some 4661\nexchange := true\nexchangeAppraised := some false",
+   "same_case_doctrine": [
+    "plain_exchange",
+    "valued_exchange"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제23조 제4항 제1호",
+      "quote": "당해 자산의 양도당시의 기준시가. 다만, 대통령령이 정하는 경우에는 실지거래가액에 의한다.",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4281"
+     },
+     {
+      "law": "소득세법 시행령",
+      "article": "제170조 제4항 제3호",
+      "quote": "양도자가 법 제95조 또는 법 제100조의 규정에 의한 신고시 제출한 증빙서류에 의하여 취득 및 양도당시의 실지거래가액을 확인할 수 있는 경우",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "13194"
+     }
+    ]
+   }
   },
   {
    "id": "98두19841-2",

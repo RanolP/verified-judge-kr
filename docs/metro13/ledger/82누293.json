@@ -157,25 +157,28 @@
      "src": "s12",
      "quote": "등록세 중과세에 관한 법리오해",
      "prop": "w.tax = .registration"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s14",
-     "quote": "위 부동산취득의 등기는 원고 법인의 사업목적인 부동산매매업 수행을 위한 등기이지 원고 법인 또는 지점의 업무에 직접 사용하기 위한 부동산취득의 등기가 아니라고 판단하고 있는바, 기록에 의하여 살펴보면 위와 같은 원심조치에 수긍이 가고",
-     "prop": "¬ w.ownUse"
+     "quote": "(3)건물은 원고가 이를 취득한 당일로 소외인에게 매도한 사실",
+     "prop": "w.usePurpose = some .resoldAtOnce"
     }
    ],
+   "assessments": [],
    "goal": "¬ Heavy w",
    "doctrines_used": [
-    "fixed_asset_use"
+    "fixed_asset_use",
+    "use_before_and_after"
    ],
    "status": "proved",
-   "note": "별지 제1목록 (3)건물(취득 당일 매도). 계기(설립·지점 설치·전입)의 내용과 날짜, 등기일은 판결문에 없다. 적용 시행령이 대통령령 제10663호 개정 전의 것이라는 표기로 1984·1985·2009년 개정 뒤의 범위 규정을 배제했다.",
-   "proof": "apply not_heavy_of_not_scope w hf.f4\nhave hd : ∀ n, 10663 ≤ n → ¬ decreeHas w n := by\n  intro n hn h\n  simp [decreeHas, hf.f2] at h\n  omega\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, ho⟩ | ⟨_, _, _, ho⟩) | ⟨_, ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, hon, _⟩ | ⟨_, _, ho⟩⟩\n· rw [hf.f5] at ht\n  cases ht\n· exact hd 11751 (by decide) hon.1\n· exact ha.a1 ho\n· exact ha.a1 ho\n· rw [hf.f5] at ht\n  cases ht\n· rcases hon with h | h\n  · exact hd 21498 (by decide) h.1\n  · exact hd 21498 (by decide) h.1\n· rcases hon with h | h\n  · exact hd 11399 (by decide) h.1\n  · exact hd 11399 (by decide) h.1\n· exact ha.a1 ho",
-   "model": "lawBefore := some 3488\ndecreeBefore := some 10663",
-   "same_case_doctrine": []
+   "note": "별지 제1목록 (3)건물(취득 당일 매도). 계기(설립·지점 설치·전입)의 내용과 날짜, 등기일은 판결문에 없다. 적용 시행령이 대통령령 제10663호 개정 전의 것이라는 표기로 1984·1985·2009년 개정 뒤의 범위 규정을 배제했다. 취득한 날 되팔았다는 사실에서 계속적·고정적으로 쓰이는 부동산이 아니라는 것을 규칙이 끌어낸다.",
+   "proof": "have hno : ¬ OwnUse w := by\n  simp only [OwnUse, hf.f6, UseQualifies]\n  intro h\n  have h1 := h.1.1\n  simp [decreeHas, hf.f2] at h1\napply not_heavy_of_not_scope w hf.f4\nhave hd : ∀ n, 10663 ≤ n → ¬ decreeHas w n := by\n  intro n hn h\n  simp [decreeHas, hf.f2] at h\n  omega\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, ho⟩ | ⟨_, _, _, ho⟩) | ⟨_, ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, hon, _⟩ | ⟨_, _, ho⟩⟩\n· rw [hf.f5] at ht\n  cases ht\n· exact hd 11751 (by decide) hon.1\n· exact hno ho\n· exact hno ho\n· rw [hf.f5] at ht\n  cases ht\n· rcases hon with h | h\n  · exact hd 21498 (by decide) h.1\n  · exact hd 21498 (by decide) h.1\n· rcases hon with h | h\n  · exact hd 11399 (by decide) h.1\n  · exact hd 11399 (by decide) h.1\n· exact hno ho",
+   "model": "lawBefore := some 3488\ndecreeBefore := some 10663\nusePurpose := some .resoldAtOnce",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "82누293-2",
@@ -230,19 +233,26 @@
      "name": "a1",
      "src": "s17",
      "quote": "위 각 건물의 주된 사용목적이 위 원고 지점의 사무소등 고정재산으로 사용하기 위한 데에 있다고 보기는 어려운 바이니",
-     "prop": "¬ w.ownUse",
-     "note": "대지의 취득등기가 직접 업무에 사용하기 위한 고정재산의 취득등기인지는 건물의 주된 사용목적으로 가린다는 법리(s15)에 따른 판단"
+     "prop": "¬ OwnUse w",
+     "note": "대지의 취득등기가 직접 업무에 사용하기 위한 고정재산의 취득등기인지는 건물의 주된 사용목적으로 가린다는 법리(s15)에 따른 판단이다. 지점이 쓰는 면적(3,440.46평 중 422.09평, 2,953.12평 중 1,179.34평)은 판결문에 있으나 얼마부터 근소한지, 주된 목적이 무엇인지는 종합 판단이라 규칙으로 끌어내지 않았다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Heavy w",
    "doctrines_used": [
-    "fixed_asset_use"
+    "main_use_land",
+    "use_before_and_after"
    ],
    "status": "proved",
    "note": "별지 제1목록 (1),(2) 대지지분. 대법원은 대지 자체의 취득등기가 중과 대상이 아니라고 판단했다. 원심은 지점 사용 면적비율만큼의 대지지분을 중과 대상으로 보았고 대법원은 이를 잘못이라고 했으나 원고가 불복하지 않아 원심 결론이 유지되었다(s18). 이 쟁점의 결론은 대법원의 판단(중과 대상 아님)으로 적었다. 계기가 된 지점 설치의 날짜는 판결문에 없다.",
    "proof": "apply not_heavy_of_not_scope w hf.f4\nhave hd : ∀ n, 10663 ≤ n → ¬ decreeHas w n := by\n  intro n hn h\n  simp [decreeHas, hf.f2] at h\n  omega\nintro hs\nrcases hs with (⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, _, _, ho⟩ | ⟨_, _, _, ho⟩) | ⟨_, ⟨⟨_, ht⟩, _⟩ | ⟨_, hon, _⟩ | ⟨_, _, hon, _⟩ | ⟨_, _, ho⟩⟩\n· rw [hf.f5] at ht\n  cases ht\n· exact hd 11751 (by decide) hon.1\n· exact ha.a1 ho\n· exact ha.a1 ho\n· rw [hf.f5] at ht\n  cases ht\n· rcases hon with h | h\n  · exact hd 21498 (by decide) h.1\n  · exact hd 21498 (by decide) h.1\n· rcases hon with h | h\n  · exact hd 11399 (by decide) h.1\n  · exact hd 11399 (by decide) h.1\n· exact ha.a1 ho",
    "model": "lawBefore := some 3488\ndecreeBefore := some 10663\nregDate := some 19790522",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "main_use_land"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

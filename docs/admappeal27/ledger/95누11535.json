@@ -101,9 +101,9 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "prop": "w.known = some (.actual 19930910)",
-     "quote": "위 소외인은 1993. 9. 6. 원고의 집에 아무도 없음을 확인한 후 위 납부고지서를 수령하였다가 같은 해 9. 10. 아들 집에 갔다가 돌아온 원고에게 이를 전달하였다는 것으로, 이는 원고가 위 소외인으로부터 위 납부고지서를 전달받을 때까지는 이 사건 부과처분이 있음을 현실적으로 알지는 못하였다고 인정한 취지라 할 것이므로, 결국 원고는 위 소외인으로부터 위 납부고지서를 전달받은 때에 비로소 이 사건 부과처분이 있음을 현실적으로 알았고"
+     "src": "s7",
+     "quote": "같은 해 9. 6. 위 삼익아파트의 경비원인 소외인이 인터폰으로 원고의 집에 아무도 없음을 확인한 후 그 납부고지서를 수령하였다가 같은 해 9. 10. 아들 집에 갔다가 돌아온 원고에게 이를 전달한 사실",
+     "prop": "w.known = some (.handed 19930906 19930910)"
     },
     {
      "name": "f3",
@@ -115,20 +115,45 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "피고는 같은 해 9. 4. 이 사건 부과처분에 관한 납부고지서를 등기우편으로 원고의 주소지인",
+     "prop": "∃ a, w.acted = some a ∧ 19930904 ≤ a"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.actedMonths = none"
     }
    ],
-   "goal": "TimelyKnown w",
+   "goal": "Timely w",
    "status": "proved",
-   "proof": "refine ⟨19931106, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
+   "proof": "obtain ⟨a, ha', hle⟩ := hf.f5\nhave hmono : ∀ x : Nat, 19930904 ≤ x → dayNum 19931106 ≤ dayNum x + 180 := by\n  intro x hx\n  have e : dayNum 19931106 = 2481343 := by decide\n  rw [e]\n  have hy : x / 10000 = 1993 ∨ x / 10000 = 1994 ∨ 1995 ≤ x / 10000 := by omega\n  have hq : (14 - x / 100 % 100) / 12 = 0 ∨ (14 - x / 100 % 100) / 12 = 1 := by omega\n  have hc : x / 100 / 100 = x / 10000 := by omega\n  rcases hy with hy | hy | hy <;> rcases hq with hq | hq <;> simp only [dayNum, hy, hq] <;> omega\nrefine ⟨19931106, Or.inl hf.f1, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19930910, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩)),\n  acted_ok_of_lower w hf.f6 ha' hle hmono⟩⟩\nsimp [NotBefore, hf.f2]",
    "doctrines_used": [
+    "known_means_actual",
+    "guard_receipt"
+   ],
+   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 다툰 점은 경비원이 고지서를 받은 1993. 9. 6.이 기산점인가다. 2027-01 점검: 전에는 \"9. 10. 현실적으로 알았다\"는 법원의 판단(s9)을 사실로 받아 그 점에 답하지 않았다. 이제 원심이 확정한 수령과 전달의 경위(s7)만 사실로 두고, 경비원의 수령일은 안 날이 아니라는 법리로 9. 10.을 기산일로 끌어낸다. 처분이 있은 날은 고지서를 보낸 9. 4.보다 이르지 않다고만 옮겨 180일까지 지켰다는 완전한 목표로 올렸다.",
+   "assessments": [],
+   "model": "filed := some 19931106\nknown := some (.handed 19930906 19930910)\nthirdParty := some false\nspecial := none\nacted := some 19930904",
+   "same_case_doctrine": [
+    "guard_receipt",
     "known_means_actual"
    ],
-   "note": "청구일의 연도는 s7의 앞부분(1993. 9. 6.)에서 이어진다. 안 날은 이 법원이 s9에서 \"전달받은 때에 비로소 … 현실적으로 알았고\"라고 한 날이고, 그 날짜(1993. 9. 10.)도 같은 구절에 있다. 다툰 점은 경비원이 고지서를 받은 1993. 9. 6.이 기산점인가인데, 안 날을 9. 10.로 받은 이상 이 증명은 그 점에 답하지 않고 9. 10.부터 60일 안이라는 계산만 보인다. 경비원의 수령(9. 6.)은 증명에 쓰이지 않고, 전에 인용한 s9에는 경비원이라는 말도 없어(경비원이라는 인정은 s7에 있다) 뺐다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다.",
-   "assessments": [],
-   "model": "filed := some 19931106\nknown := some (.actual 19930910)\nthirdParty := some false\nspecial := none",
-   "same_case_doctrine": [
-    "known_means_actual"
-   ]
+   "strength": {
+    "basis_law": [
+     {
+      "law": "행정심판법",
+      "article": "제18조 제1항",
+      "quote": "심판청구는 처분이 있음을 안 날로부터 60일이내에 제기하여야 한다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "3755"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

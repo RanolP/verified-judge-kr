@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.act = some (.dates 19830907 19830907)
 
 theorem holding (w : World) (hf : Findings w) : ¬ FinalBar w := by
-  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f2, hf.f4])
+  exact not_finalBar_of_after w (by simp [AfterCutoff, AfterCutoffOf, afterRef, cutoff, hf.f1, hf.f2, hf.f4]) (by simp [hf.f1])
 
 #assert_no_extra_axioms holding
 

@@ -37,8 +37,7 @@ structure Findings (w : World) : Prop where
   f4 : w.sued = onDay 20090807
 
 theorem holding (w : World) (hf : Findings w) : Prescribed w := by
-  have _ := hf.f3
-  exact ⟨Or.inl hf.f1, 19981016, by simp [hf.f2], by decide, Or.inl ⟨20090807, by simp [hf.f4, onDay], by decide⟩⟩
+  exact ⟨hf.f1, 19981016, by simp [hf.f2], by decide, Or.inl ⟨20090807, by simp [hf.f4, onDay], by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

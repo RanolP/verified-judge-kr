@@ -125,13 +125,15 @@
      "name": "a1",
      "src": "s14",
      "quote": "사업으로 임업(육림업)을 하고, 그 사업의 일환으로 이 사건 임목을 양도한 것이 아니라",
-     "prop": "¬ w.silvicultureBusiness"
+     "prop": "¬ w.silvicultureBusiness",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s14",
      "quote": "별개의 독립적인 매매목적물로 인식하였다고 보기 어렵고",
-     "prop": "¬ w.separateTradeObject"
+     "prop": "¬ w.separateTradeObject",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -144,7 +146,10 @@
    "note": "판단 전제는 대법원이 정당하다고 한 원심 판단이다.",
    "same_case_doctrine": [
     "timber_with_land"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -84,13 +84,14 @@
    "old_note": "시행령 제21조 제1항 단서의 '폐업 전에 공급한'은 공급의 상대방·시기·가액을 확정할 수 있는 계약 등 법률상 원인이 폐업 전에 발생한 경우를 포함하므로, 2000. 2. 29. 계약 체결 후 2000. 3. 31. 폐업하고 이후 잔금 수령·인도한 시설 양도는 폐업 전 공급으로서 폐업일이 공급시기이다. 폐업 후 비사업자 지위의 양도로서 폐업시 잔존재화 의",
    "goal": "Supplied w ∧ CausedBeforeClosure w",
    "doctrines_used": [
-    "cause_before_closure"
+    "cause_before_closure",
+    "business_asset_disposal"
    ],
    "proof": "refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, ⟨_, _, hf.f6, hf.f7, by decide⟩⟩",
    "court_conclusion": "supply",
    "conclusion": {
-    "src": "s9",
-    "quote": "원심의 위와 같은 판단은 정당한 것으로 수긍이 가고"
+    "src": "s10",
+    "quote": "폐업시 잔존재화의 자기공급 의제에 따라 부가가치세 부과대상이 될 수 있을 뿐 재화의 양도로서 부가가치세 부과대상이 되지는 아니한다는 상고이유의 주장은 독자적 견해로서 받아들일 수 없다"
    },
    "findings": [
     {
@@ -141,7 +142,21 @@
    "model": "business := some .otherTaxable\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 20000229\nclosedOn := some 20000331",
    "same_case_doctrine": [
     "cause_before_closure"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유(s10)는 계약만 폐업 전에 한 양도가 폐업 전 공급인지뿐이고 s9·s10이 그것을 판단했다. 면세·비과세·사업양도는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "6049"
+     }
+    ]
+   },
+   "note": "`building`은 \"골프연습장시설\"을 옮긴 것이다. 어느 종류의 유체물이든 증명은 같다."
   }
  ]
 }

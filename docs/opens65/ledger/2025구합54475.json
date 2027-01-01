@@ -325,24 +325,30 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s34",
-     "quote": "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다",
+     "src": "s16",
+     "quote": "2028년 7월부터 지급 개시되는 퇴직연금액",
      "prop": "w.right = some (.abstract .pension)",
      "note": "지급 개시 시기가 따로 있는 퇴직연금이고, 지급결정은 없었다(s15)."
     },
     {
      "name": "f2",
-     "src": "s34",
-     "quote": "만 58세가 되는 2028. 7. 15.이 퇴직연금 지급이 시작되는 시점이다",
-     "prop": "w.pensionStartsOn = some 20280715",
-     "note": "1970. 7. 15.생(s9)이 만 58세가 되는 날이다. 지급 개시 시점은 다투지 않았고, 다툰 것은 그날이 시효의 기산점인지이다."
+     "src": "s9",
+     "quote": "원고(1970. 7. 15.생)는 1994. 9. 1. 초등학교 교사로 최초 임용되었고",
+     "prop": "w.bornOn = some 19700715 ∧ w.hiredOn = some 19940901",
+     "note": "지급이 시작되는 날(2028. 7. 15., s34)은 전제로 받지 않고 규칙 `PensionStart`가 부칙에서 셈한다."
     },
     {
      "name": "f3",
      "src": "s15",
      "quote": "원고는 2024. 5. 2. 피고에게 퇴직급여(퇴직연금 및 퇴직수당) 지급 청구서를 제출하였는데",
      "prop": "w.acts = some [.claim 20240502]",
-     "note": "판결이 말하는 퇴직연금 청구는 이것 하나다."
+     "note": "법원이 인정한 퇴직연금 청구는 이것 하나다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "약 23년간 교사로 재직하고서 2017. 2. 28. 자로 명예퇴직하였다",
+     "prop": "w.exit = some (.actual 20170228)"
     }
    ],
    "goal": "¬ Expired w",
@@ -350,12 +356,15 @@
     "accrual_pension_start"
    ],
    "status": "proved",
-   "proof": "rintro ⟨a, hacc, as, has, _, h⟩\nsimp [AccruedOn, hf.f1, hf.f2] at hacc\nsubst hacc\nrw [hf.f3] at has\ncases has\nexact absurd (h (.claim 20240502) (by simp) 20240502 rfl) (by simp [Late, fiveYearsAfter])",
-   "model": "right := some (.abstract .pension)\npensionStartsOn := some 20280715\nacts := some [.claim 20240502]",
+   "proof": "rintro ⟨a, hacc, as, has, _, h⟩\nsimp only [AccruedOn, hf.f1, PensionStart] at hacc\nobtain ⟨b, h', e, hb, _, _, _, _, _, _, rfl⟩ := hacc\nrw [hf.f2.1] at hb; cases hb\nrw [hf.f3] at has\ncases has\nexact absurd (h (.claim 20240502) (by simp) 20240502 rfl) (by simp [Late, fiveYearsAfter])",
+   "model": "right := some (.abstract .pension)\nbornOn := some 19700715\nhiredOn := some 19940901\nexit := some (.actual 20170228)\nacts := some [.claim 20240502]",
    "same_case_doctrine": [
     "accrual_pension_start"
    ],
-   "note": "급여가 개시연령이 있는 퇴직연금이라는 것까지가 사실이고, 그 급여사유가 지급개시 때 생긴다는 것은 이 판결의 법리다."
+   "note": "급여가 개시연령이 있는 퇴직연금이라는 것까지가 사실이고, 그 급여사유가 지급개시 때 생긴다는 것은 이 하급심 판결의 법리다. 상급심 판결은 원문 저장소에 없다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2025구합54475-2",

@@ -174,23 +174,27 @@
     },
     {
      "name": "f4",
-     "src": "s12",
-     "quote": "먼저 출원을 한 의장으로서의 지위를 잃게 될만한 사유가 있는 것으로는 보이지 아니하고",
-     "prop": "w.earlierNonEntitled = some false",
-     "note": "s10은 지위를 잃는 사유로 무효·취하(제3항)와 무권리자 출원(제4항)을 들었고, 이 구절은 그런 사유가 없다고 보았다."
+     "src": "whole",
+     "quote": "",
+     "prop": "w.earlierNonEntitled = none"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "EarlierStands w",
    "proof": "exact ⟨by simp [hf.f4], 19850312, hf.f2, by simp [hf.f3]⟩",
-   "model": "earlierFiled := some 19850312\nearlierStatus := some .refused\nearlierNonEntitled := some false",
+   "model": "earlierFiled := some 19850312\nearlierStatus := some .refused",
    "doctrines_used": [
     "refused_earlier"
    ],
    "same_case_doctrine": [
     "refused_earlier"
-   ]
+   ],
+   "note": "전에는 \"지위를 잃게 될만한 사유가 있는 것으로는 보이지 아니하고\"(s12)를 사실로 받았는데, 다툰 점의 답이 들어 있어 뺐다. 이제는 거절사정에 불복하지 않은 사실과 출원일만 쓰고, 무권리자 출원인지는 판결문이 거론하지 않았음을 적었다. 93후1759는 다른 출원인·물품의 사건이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점의 결론 문장(s12)이 바로 인용의장이 먼저 출원한 의장의 지위를 잃지 않는다는 것이다. 유사 여부와 등록 거절은 다른 쟁점(93후1087-1)이다"
+   }
   }
  ]
 }

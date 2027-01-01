@@ -152,8 +152,8 @@
     },
     {
      "name": "f3",
-     "src": "s18",
-     "quote": "그 잔금이 모두 지급된 날인 2006. 12. 22.",
+     "src": "s11",
+     "quote": "2006. 12. 22. 원고에게 잔금 2,000만 원을 지급하였던 사실",
      "prop": "w.paid = some 20061222"
     },
     {
@@ -164,10 +164,9 @@
     },
     {
      "name": "f5",
-     "src": "s14",
-     "quote": "사업승인이 언제 이루어질 것인지도 계약 당시 확정할 수 없었던 것으로 보인다",
-     "prop": "w.lastDue = none",
-     "note": "잔금 기일이 \"사업승인 후 15일 내\"여서 계약 당시 날짜로 확정된 최종 지급기일이 없다(lastDue의 정의)."
+     "src": "s11",
+     "quote": "잔금 2,000만 원은 ‘사업승인 후 15일 내’에 각 지급받기로 약정",
+     "prop": "w.lastDue = some .contingent"
     }
    ],
    "assessments": [
@@ -175,16 +174,25 @@
      "name": "a1",
      "src": "s17",
      "quote": "잔금 2,000만 원은 거래관행상 대금이 모두 지급된 것으로 볼 수 있을 정도로 적은 금액이라고 보기도 어렵다",
-     "prop": "¬ w.nearlyPaid 20000411"
+     "prop": "¬ w.nearlyPaid 20000411",
+     "disputed": true
     }
    ],
-   "goal": "Lawful w ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411",
-   "doctrines_used": [],
+   "goal": "(¬ PaymentExcepted w → Lawful w) ∧ (∀ d, ¬ Installment w d) ∧ ¬ w.nearlyPaid 20000411",
+   "doctrines_used": [
+    "due_fixed"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_, ?_⟩\n· exact (Timing.payment 20061222 (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) hf.f3).lawful hf.f4 (by simp [Premise.Fits])\n· intro d ⟨_, h⟩\n  have hs : ∀ s n, ¬ InstSpan w s n := by\n    intro s n\n    cases s <;> simp [InstSpan, hf.f5]\n  simp [hs] at h\n· exact ha.a1",
-   "model": "lawBefore := some 9897\ndecreeBefore := some 20720\npaid := some 20061222\npremise := some (.inYear 2006)",
-   "note": "본문(대금청산일)으로 증명했다. 법원은 장기할부조건(제3호)이 아니고(s16) 대금이 거의 전부 지급된 경우도 아니라고(s17) 판단했으나, 규칙이 각 호의 부존재를 본문 요건으로 두지 않아 그 판단은 전제로 쓰지 않았다. (2026-12-25: 다툰 주장을 목표에 넣었다.) 앞의 \"그 판단은 전제로 쓰지 않았다\"는 설명은 이 변경 전의 것이다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨fun h => (Timing.pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) (by decide)) (.paid 20061222 hf.f3)).lawful hf.f4 (by simp [Premise.Fits]), ?_, ha.a1⟩\nintro d ⟨_, h⟩\nhave hs : ∀ s n, ¬ InstSpan w s n := by\n  intro s n\n  cases s <;> simp [InstSpan, hf.f5]\nsimp [hs] at h",
+   "model": "lawBefore := some 9897\ndecreeBefore := some 20720\npaid := some 20061222\npremise := some (.inYear 2006)\nlastDue := some .contingent",
+   "note": "장기할부조건이 아니라는 것은 잔금 기일이 '사업승인 후 15일 내'로 정해졌다는 사실(f5)에서 끌어낸다. 종전에는 최종 지급기일이 없다(none)고 적었으나 그것은 판결문의 판단을 사실로 옮긴 것이어서 바꾸었다. 98.72%를 받았어도 거의 전부 이행된 것이 아니라는 판단(a1)은 제반 사정을 종합한 것이라 전제로 남긴다.",
+   "same_case_doctrine": [
+    "due_fixed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s18·s19는 장기할부조건부 매매도 아니고 거의 전부 이행된 것도 아니어서 양도시기가 2006. 12. 22.이고 2006년 귀속 처분이 적법하다는 것이며 목표가 그 셋을 모두 말한다. 그 밖의 각 호 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

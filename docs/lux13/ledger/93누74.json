@@ -159,7 +159,11 @@
    "note": "상고이유 제2점에서 법원은 영업장소가 무도유흥음식점에 해당하는지만 판단했으므로 종류 요건(VenueListed w)만 증명한다. 목재 10평 이상 무도장이나 입장료가 요건이 아니라는 점은 규칙 danceOld가 그 요건을 두지 않는 것으로 반영되어 있다.",
    "same_case_doctrine": [
     "dance_old"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9는 이 영업장소가 시행규칙의 무도유흥음식점에 해당하는지만 판단했다."
+   }
   },
   {
    "id": "93누74-2",
@@ -240,22 +244,33 @@
      "quote": "1990.10.16.부터 위 장소에서 영업을 함에 있어서",
      "prop": "w.operating = true",
      "note": "납세의무 성립일(1990. 10. 16.)에 그 영업장으로 영업하고 있다."
+    },
+    {
+     "name": "f12",
+     "src": "s8",
+     "quote": "이 사건 부동산(대지 735㎡, 지상 7층 지하 2층 건물 4,076.11㎡)",
+     "prop": "w.siteOfBuilding = true",
+     "note": "중과한 토지(107.11㎡)는 그 건물이 서 있는 대지의 일부다."
     }
    ],
    "assessments": [],
-   "goal": "Recaptured w",
+   "goal": "(Recaptured w ∧ Recaptured { w with object := .land })",
    "doctrines_used": [
     "dance_old",
     "venue_land"
    ],
    "status": "proved",
-   "proof": "have hl : VenueListed w := by\n  refine Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inr ⟨hf.f9, hf.f10⟩)))\n  · simp [DecreeV, inForce, hf.f2, hf.f4]\n  · simp [RuleV, inForce, hf.f3, hf.f4]\nrefine ⟨heavy_venue_intro w hf.f7 hl (Or.inl hf.f11) (Or.inl (by simp [hf.f8])) (Or.inl hf.f6), hf.f6, by simp [hf.f7], by simp [hf.f8], 19900830, 19901016, hf.f5, hf.f4, by decide, Or.inr ⟨?_, by decide⟩⟩\nsimp [LawV, inForce, hf.f1, hf.f4]",
-   "model": "date := some 19901016\npriorAcq := some 19900830\nvenue := .bar\ndanceSpace := true\noperating := true",
-   "note": "1990. 8. 30. 취득한 뒤 1990. 10. 16.부터 임차인이 영업해 고급오락장이 된 사안이므로 추징(Recaptured w)을 목표로 삼았다. 판결문은 '추징'이라는 말을 쓰지 않고 '취득세를 중과한 과세처분'이라고만 한다. 무도장 부분만이 아니라 영업장소용 건축물 전부가 대상이라는 법리는 규칙이 영업장소 단위로 판단하는 것으로 반영되어 있고, 598.53㎡·107.11㎡의 면적(연면적 비율 안분)은 World에 옮길 자리가 없다.",
+   "proof": "have hr : ∀ o, o = Obj.building ∨ o = Obj.land → Recaptured { w with object := o } := by\n  intro o ho\n  have hl : VenueListed { w with object := o } := by\n    refine Or.inr (Or.inl (.danceOld ⟨?_, ?_⟩ (Or.inr ⟨hf.f9, hf.f10⟩)))\n    · simp [DecreeV, inForce, hf.f2, hf.f4]\n    · simp [RuleV, inForce, hf.f3, hf.f4]\n  refine ⟨heavy_venue_intro _ hf.f7 hl (Or.inl hf.f11) (Or.inr (Or.inl hf.f12)) (Or.inl hf.f6), hf.f6, by simp [hf.f7], ?_, 19900830, 19901016, hf.f5, hf.f4, by decide, Or.inr ⟨?_, by decide⟩⟩\n  · rcases ho with rfl | rfl <;> simp\n  · simp [LawV, inForce, hf.f1, hf.f4]\nrefine ⟨?_, hr _ (Or.inr rfl)⟩\nhave h := hr _ (Or.inl rfl)\nrw [← hf.f8] at h\nexact h",
+   "model": "date := some 19901016\npriorAcq := some 19900830\nvenue := .bar\ndanceSpace := true\noperating := true\nsiteOfBuilding := true",
+   "note": "1990. 8. 30. 취득한 뒤 1990. 10. 16.부터 임차인이 영업해 고급오락장이 된 사안이므로 추징(Recaptured w)을 목표로 삼았다. 판결문은 '추징'이라는 말을 쓰지 않고 '취득세를 중과한 과세처분'이라고만 한다. 무도장 부분만이 아니라 영업장소용 건축물 전부가 대상이라는 법리는 규칙이 영업장소 단위로 판단하는 것으로 반영되어 있고, 면적 안분(107.11㎡)은 다투지 않아 증명하지 않았다. 2027-01: 건축물만 증명하던 것을 부속토지까지 넓혔다.",
    "same_case_doctrine": [
     "dance_old",
     "venue_land"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 영업장소용 건축물과 그 부속토지에 취득세를 중과한 처분이 적법하다는 것이다. 2007년까지 고급오락장에는 단서가 없었고 중과하지 않을 다른 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

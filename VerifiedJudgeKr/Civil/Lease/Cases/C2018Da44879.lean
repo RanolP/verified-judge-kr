@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리(대항력·우선변제권·최우선변제권)를 주장할 수 있다
 [s28] 원문: "원고는 임차권으로 이 사건 주택의 매수인인 피고에게 대항할 수 있다"
+
+이 판결이 스스로 세운 법리로 증명함: later_title
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "2014. 1. 27. 대운산업개발과 이 사건 주택에 관하여 이 사건 임대차계약을 체결하였고" -/
   f1 : w.leased = true
@@ -41,18 +43,16 @@ structure Findings (w : World) : Prop where
   f7 : w.rivalDate = some 20170217
   /-- [s25] 원문: "대운산업개발은 이 사건 임대차계약 체결 당시 수탁자인 케이비부동산신탁의 승낙이 없이는 이 사건 주택을 임대할 수 없었지만" -/
   f8 : w.lessor = .nonOwner
+  /-- [s25] 원문: "2014. 4. 8. 이 사건 주택에 관하여 신탁재산의 귀속을 원인으로 한 소유권이전등기를 마침으로써" -/
+  f9 : w.lessorTitleOn = some 20140408
+  /-- [s28] 원문: "대운산업개발이 이 사건 주택에 관하여 소유권이전등기를 마친 즉시 임차권의 대항력을 취득하였고, 포항서부신협의 근저당권설정등기는 원고가 대항력을 취득한 다음에 이루어졌으므로" -/
+  f10 : w.titleFirst = true
+  /-- [s27] 원문: "이 사건 주택에 관한 주민등록에는 소유자 아닌 원고가 거주하는 것으로 나타나 있어서" -/
+  f11 : w.shownAsNonOwner = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "2014. 4. 8. 이 사건 주택에 관하여 신탁재산의 귀속을 원인으로 한 소유권이전등기를 마침으로써 적법한 임대권한을 취득하였다" -/
-  a1 : w.lessorAuthorized
-  /-- [s27] 원문: "원고의 주민등록은 원고가 전입신고를 마친 2014. 1. 27.부터 임대차를 공시하는 기능을 수행하고 있었다" -/
-  a2 : ∀ d : Nat, 20140127 ≤ d → w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppRequisites w ∧ w.lessorAuthorized ∧ Noticed w := by
-  exact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, 20140408, by simp [refDate, hf.f5, hf.f6],
-    effective_intro w 20140408 20140127 20140127 hf.f3 hf.f4 (by decide) (by decide), Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer w hf.f5⟩, ha.a1,
-    20140408, by simp [refDate, hf.f5, hf.f6], 20140127, by decide, ha.a2 20140127 (by decide)⟩
+theorem holding (w : World) (hf : Findings w) : LaterTitle w := by
+  exact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f11, hf.f10, 20140127, 20140127, 20140408, 20140408, hf.f3, hf.f4, hf.f9,
+    by simp [refDate, hf.f5, hf.f6], by decide, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -64,10 +64,13 @@ def model : World :=
     registered := some 20140127
     rival := .auctionBuyer
     seniorDate := some 20140408
-    rivalDate := some 20170217 }
+    rivalDate := some 20170217
+    lessorTitleOn := some 20140408
+    titleFirst := true
+    shownAsNonOwner := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

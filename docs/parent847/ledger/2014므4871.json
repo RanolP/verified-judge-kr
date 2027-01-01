@@ -131,10 +131,13 @@
    "status": "proved",
    "proof": "refine Or.inr (Or.inl ⟨.death, 19991231, 20130801, _, ?_, ⟨19991231, hf.f3.2, ?_⟩, hf.f5.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp only [true_or, if_true]\n  exact Or.inr (Or.inr ⟨19700625, hf.f4, by decide⟩)\n· split <;> decide",
    "model": "suit := some .nonParentage\ndefendant := some .prosecutor\neventOn := some 19990713\nknownBy := some 19991231\naliveOn := some 19700625\nfiledFrom := some 20130801\nfiledBy := some 20130801",
-   "note": "f3: \"그 무렵\"은 흐린 말이라 안 날의 상한을 그해 말일로 잡았다. f4: 1970. 6. 25. 다른 사람의 사망을 알았다는 사실에서 그날 살아 있었다는 것만 옮겼다. 그날부터 20년 안에 성년(당시 만 20세)이 된다는 것은 규칙이 정한다.",
+   "note": "f3: \"그 무렵\"은 흐린 말이라 안 날의 상한을 그해 말일로 잡았다. f4: 1970. 6. 25. 다른 사람의 사망을 알았다는 사실에서 그날 살아 있었다는 것만 옮겼다. 그날부터 20년 안에 성년(당시 만 20세)이 된다는 것은 규칙이 정한다. 다툰 점은 \"사망을 안 날\"의 뜻이다. 조문은 친생자관계까지 알아야 하는지를 적지 않았고, 이 법원이 제소기간을 둔 취지를 들어 해석한 것이라(s9) 법리 death_known에 기댄다. 그렇게 말한 판결은 이 판결뿐이다.",
    "same_case_doctrine": [
     "death_known"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2014므4871-2",
@@ -191,10 +194,13 @@
    "status": "proved",
    "proof": "refine Or.inr (Or.inl ⟨.death, 19900625, 20130801, _, ?_, ⟨19700625, hf.f5, ?_⟩, hf.f6.1, rfl, ?_⟩)\n· simp [clockOf, hf.f1, hf.f2]\n· simp\n· split <;> decide",
    "model": "suit := some .recognition\ndefendant := some .prosecutor\nplaintiff := some .child\neventOn := some 19521015\nknownBy := some 19700625\nfiledFrom := some 20130801\nfiledBy := some 20130801",
-   "note": "성년이 된 날이 없어 규칙대로 안 날부터 20년 뒤(1990. 6. 25.)를 기산점의 상한으로 썼다.",
+   "note": "성년이 된 날이 없어 규칙대로 안 날부터 20년 뒤(1990. 6. 25.)를 기산점의 상한으로 썼다. 다툰 점은 \"사망을 안 날\"의 뜻이다. 조문은 친생자관계까지 알아야 하는지를 적지 않았고, 이 법원이 제소기간을 둔 취지를 들어 해석한 것이라(s9) 법리 death_known에 기댄다. 그렇게 말한 판결은 이 판결뿐이다.",
    "same_case_doctrine": [
     "death_known"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

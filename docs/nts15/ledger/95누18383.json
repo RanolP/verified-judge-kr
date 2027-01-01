@@ -430,15 +430,20 @@
    "status": "proved",
    "model": "betrayalGrounds := [.evasiveRegistration, .laterContest]",
    "same_case_doctrine": [
+    "later_contest_deed",
     "mismatched_registration"
    ],
-   "goal": "¬ TaxpayerBreachE w",
-   "proof": "exact no_taxpayerE_of_harmless w (by simp [hf.f1, Conduct.harmless])",
+   "goal": "¬ TaxpayerBreach w",
+   "proof": "exact no_taxpayer_of_harmless w (by simp [hf.f1, Conduct.harmless])",
    "doctrines_used": [
     "mismatched_registration",
-    "later_contest"
+    "later_contest_deed"
    ],
-   "note": "전원합의체 다수의견의 법리로 증명한다. 반대의견(4인)은 잠탈 목적의 등기를 심한 배신행위로 보았다."
+   "note": "전원합의체 다수의견의 법리로 증명한다. 반대의견(4인)은 잠탈 목적의 등기를 심한 배신행위로 보았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22의 결론은 증여세 납부의무를 다투는 것이 신의성실의 원칙(금반언)에 위반되지 않는다는 것뿐이다"
+   }
   }
  ]
 }

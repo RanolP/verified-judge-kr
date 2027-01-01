@@ -93,25 +93,31 @@
      "name": "f2",
      "src": "s8",
      "quote": "소외 경원철강주식회사의 발행주식 10,000주중 원고는 1,500주 소외 김창갑은 4,500주의 주주임을 확정한 다음 원고는 소외 원영해의 형부이며 위 김창갑은 원영해의 시숙이라는 신분관계에 있다",
-     "prop": "w.holders = [{ rel := .self, bp := 1500 }, { rel := .other, bp := 4500 }]",
-     "note": "지분율은 1,500/10,000 = 1500(만분율), 4,500/10,000 = 4500. 원고에서 본 김창갑의 관계(원고는 원영해의 형부, 김창갑은 원영해의 시숙)는 Rel에 맞는 종류가 없어 .other로 옮겼다. 판결문이 과점주주 집단으로 문제 삼은 보유는 이 둘뿐이어서 holders를 이 둘로 적었다(다른 특수관계인의 보유가 없다는 문장이 따로 있는 것은 아니다. 검토 필요). 보유 시점이 주된 납세의무 성립일 현재라는 점은 구절에 날짜가 없고 판결의 맥락에 기댄다. (검토자) 관계를 .other로 옮긴 근거인 신분관계 구절까지 quote를 넓혔다. holders를 이 둘로 닫은 것은 법원이 이 둘의 보유만 확정하고 둘 사이의 특수관계 부정에서 곧바로 제2차 납세의무자가 아니라고 한 판단 구조에 기댄 것이다."
-    }
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "원고와 위 김창갑이 특수관계에 있다고 할 수 없으니",
-     "prop": "¬ w.specialRel { rel := .other, bp := 4500 }"
+     "prop": "w.holders = [{ rel := .self, bp := 1500 }, { rel := .wifeSisterHusbandBrother, bp := 4500 }]",
+     "note": "1,500/10,000 = 1500(만분율), 4,500/10,000 = 4500. 원고는 원영해의 형부, 김창갑은 원영해의 시숙이므로 김창갑은 원고의 처의 자매의 남편의 형제다. 법원이 두 사람 사이의 관계로 확정한 것은 이것뿐이다(고용관계라는 주장은 s9에서 배척). 보유 시점이 성립일 현재라는 점은 구절에 날짜가 없고 맥락에 기댄다."
     }
    ],
    "goal": "¬ Liable39 w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "holding_burden"
+   ],
    "status": "proved",
-   "note": "원심이 확정한 주식 보유를 대법원이 받아들였다(\"원심의 판단은 정당하고\"). 특수관계가 없다는 판단은 평가(specialRel의 부정)로 받았다. 김창갑의 보유를 빼면 원고의 1,500주(15%)만 남아 어느 버전의 기준(51% 이상, 50% 초과)도 채우지 못한다. 원고가 이사로서 사용인(시행령 제20조 제9호)이라는 피고 주장(s9)은 상고심에서 새로 내세운 사실이라 배척되었으므로 옮기지 않았다.",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) ?_\nintro ⟨hs, hsub, _, hall, ht⟩\nhave hb : ({ rel := .other, bp := 4500 } : Holder) ∉ hs := by\n  intro hm\n  cases (hall _ hm).2 with\n  | inl h => simp [RelOk] at h\n  | inr h => exact ha.a1 h\nrw [hf.f2] at hsub\ncases hsub with\n| cons _ h1 =>\n  cases h1 with\n  | cons _ h2 =>\n    cases h2\n    simp [ThresholdMet, bpSum] at ht\n  | cons₂ _ h2 => exact hb (by simp)\n| cons₂ _ h1 =>\n  cases h1 with\n  | cons _ h2 =>\n    cases h2\n    simp [ThresholdMet, bpSum] at ht\n  | cons₂ _ h2 => exact hb (by simp)",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 1500 }, { rel := .other, bp := 4500 }]",
-   "same_case_doctrine": []
+   "note": "상고심에서 다툰 점은 원고와 김창갑이 시행령 제20조의 특수관계인인지다. 전에는 \"특수관계에 있다고 할 수 없다\"는 판단을 전제로 받았으나, 확정된 신분관계를 적고 시행령 제20조의 열거(처 쪽은 제4호 \"처의 2촌이내의 부계혈족 및 그 배우자\"까지)에 없다는 것에서 끌어냈다(2027-01). 김창갑의 보유를 빼면 원고의 15%만 남는다. 드러나지 않은 특수관계인의 보유는 holding_burden으로 세지 않는다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 4500)) ?_ ?_)\n· intro h hh hc\n  rw [hf.f2] at hh\n  simp at hh\n  rcases hh with rfl | rfl\n  · decide\n  · rcases hc.2 with hr | ha | ⟨p, r, hp, _⟩\n    · exact absurd hr (by simp [RelOk])\n    · exact absurd rfl ha.1\n    · cases hp\n· simp [hf.f2, bpSum, ThresholdMet]",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 1500 }, { rel := .wifeSisterHusbandBrother, bp := 4500 }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법 시행령",
+      "article": "제20조",
+      "quote": "처의 2촌이내의 부계혈족 및 그 배우자",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "7459"
+     }
+    ]
+   }
   }
  ]
 }

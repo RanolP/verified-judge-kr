@@ -141,7 +141,9 @@
      "name": "a1",
      "src": "s15",
      "quote": "이 사건 주식 증여는 결손금 없는 법인에 재산을 증여한 경우에 해당하고",
-     "prop": "¬ w.closed"
+     "prop": "¬ w.closed",
+     "note": "'휴업·폐업 법인을 제외한 결손금이 없는 법인'(s13)에 해당한다고 본 판단이다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Holds w .comprehensive",
@@ -151,7 +153,13 @@
     "limit_specific_corp"
    ],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "limit_specific_corp"
+   ],
+   "note": "결론 문장은 처분이 위법하다고까지 말하지만, 제42조 제1항 제3호의 사업양수도 등이 아니라는 부분은 종합 판단(s9·s10)뿐이라 목표에 넣지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

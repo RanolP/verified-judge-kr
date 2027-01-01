@@ -30,14 +30,10 @@ structure Findings (w : World) : Prop where
   /-- [s27] 원문: "원고는 1990. 1. 23. 이 사건 소를 제기한 사실" -/
   f2 : w.claimDate = some 19900123
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s28] 원문: "단기소멸시효기간이 경과하기 전에 채무자인 피고가 적극적으로 채권자인 원고의 소 제기 등 시효 중단 조치가 불필요하다고 믿게 하고 이를 위 소청심사위원회에 의한 구제절차의 종료시까지 미루도록 유인하는 행동을 하였다고 할 것이고" -/
   a1 : w.obstructed
-  /-- [s28] 원문: "단기소멸시효를 원용하여 채무 이행을 거절하는 것은 현저히 부당하다고 할 것이므로" -/
-  a2 : w.grosslyUnfair
-  /-- [s26] 원문: "1981. 4.경 이 사건 계약에 기하여 자신이 판매한 물품들에 관하여 부과된 각종의 세금을 부담한 때에 위 불법행위로 인한 손해 및 가해자를 알았다고 할 것이므로" -/
-  a3 : ∃ k, w.knewOn k ∧ 19810401 ≤ k ∧ k ≤ 19810430
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarred w := by
   exact Or.inl ha.a1
@@ -48,12 +44,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : DefenseBarr
 def model : World :=
   { World.base with
     claimDate := some 19900123
-    obstructed := True
-    grosslyUnfair := True
-    knewOn := fun d => d = 19810401 }
+    obstructed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl⟩, ⟨trivial, trivial, ⟨19810401, rfl, by decide, by decide⟩⟩⟩
+  exact ⟨⟨rfl, rfl⟩, ⟨trivial⟩⟩
 
 #assert_no_extra_axioms consistent
 

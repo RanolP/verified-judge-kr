@@ -202,7 +202,10 @@
    ],
    "goal": "Lawful w ∧ ¬ Special85 w",
    "proof": "have hS : StdEra w := ⟨by simp [LawHas, Has, hf.f1], by simp [LawLacks, Lacks, hf.f1], Or.inl hf.f2⟩\nhave hK : DealKind w := .designatedArea ⟨hS, by simp [LawHas, Has, hf.f1]⟩ (by simp [LawHas, Has, hf.f1]) hf.f3\nhave hB : ¬ EraB w := fun h => by have := h.2; simp [Dec1996Off, Lacks, hf.f10, hf.f11, hf.f12] at this\nconstructor\n· simp only [Lawful, hf.f5]\n  exact Or.inr (Or.inr ⟨hS, Or.inr ⟨⟨hK, fun h => absurd h hB⟩, fun h => hB h.1⟩⟩)\n· intro ⟨_, _, ⟨a, b, ha1, hb, hlt⟩, _⟩\n  obtain ⟨c, hc, hc1⟩ := hf.f6\n  obtain ⟨n, hn, hn1⟩ := hf.f8\n  have e1 : ¬ (20050819 < n) := by omega\n  have e2 : ¬ (20050810 - 20000 < n) := by omega\n  have : BaseDay w = some n := by\n    simp only [BaseDay, hf.f7, hn, hf.f4, hf.f9, Option.any, e1, e2, decide_false, Bool.false_eq_true, if_false]\n  rw [this] at hb; rw [hc] at ha1\n  have e3 := Option.some.inj hb\n  have e4 := Option.some.inj ha1\n  omega",
-   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ⟨19910705, by simp [model, World.base], by decide⟩, ?_, ⟨19831128, by simp [model, World.base], by decide⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]"
+   "consistent_proof": "refine ⟨?_, ?_, ?_, ?_, ?_, ⟨19910705, by simp [model, World.base], by decide⟩, ?_, ⟨19831128, by simp [model, World.base], by decide⟩, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s9] 원문: "원심의 이러한 판단은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: basis_security
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -28,8 +30,9 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "차용금채무 금 900,000원의 담보조로 위 소외인 앞으로 소유권이전등기를 경료" -/
   f1 : w.form = some .securityTitle
 
-theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ Transfer w ∧ BasisFromFirst w := by
+  have h0 : ¬ Onerous w := by simp [Onerous, hf.f1]
+  exact ⟨fun h => h0 h.1.2, Or.inr (Or.inr hf.f1), h0⟩
 
 #assert_no_extra_axioms holding
 

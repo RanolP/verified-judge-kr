@@ -230,22 +230,49 @@
      "src": "s22",
      "quote": "로 기명되어 있는 옆에 각 서명을 한 사실",
      "prop": "w.employerSign = some .nameSign"
+    },
+    {
+     "name": "f7",
+     "src": "s22",
+     "quote": "단체협약사항도 노사협의회의 협의사항으로 되어 있으며, 실제 관행적으로 노사협의회에서 단체협약사항도 협의하여 온 사실, 이 사건 부속합의서는",
+     "prop": "w.forum = some .council",
+     "note": "이어지는 구절이 부속합의서가 노사협의회에서 논의하여 작성된 것이라고 한다."
+    },
+    {
+     "name": "f8",
+     "src": "s22",
+     "quote": "보충협약 제46조에서 규정하고 있는 평균임금을 보수규정상의 퇴직금산정기준임금으로 명확히 하여",
+     "prop": "w.clause = some .severance"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s23",
+     "quote": "이를 단체협약으로 할 의사로 문서로 작성하여 서명한 것으로서",
+     "prop": "w.asCba = some true",
+     "note": "원심은 노사협의회의 합의일 뿐이라고 보았다. 상고심이 다툰 점이고 체결 과정에 비춘 평가라 사실에서 끌어내지 않았다.",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [
+    "cba_def",
     "council_agreement",
     "name_sign"
    ],
    "status": "proved",
-   "model": "concludedOn := some 19971224\nwritten := some true\nunionSign := some .nameSign\nemployerSign := some .nameSign\nunionSigner := some .representative\nemployerSigner := some .representative",
-   "note": "노사협의회의 협의를 거쳤다는 사정은 규칙에서 요건도 흠도 아니다(법리 council_agreement와 같은 방향). 규약상 총회 의결 제한은 협약의 효력에 영향이 없다고 했다(s24).",
+   "model": "concludedOn := some 19971224\nwritten := some true\nunionSign := some .nameSign\nemployerSign := some .nameSign\nunionSigner := some .representative\nemployerSigner := some .representative\nforum := some .council\nclause := some .severance\nasCba := some true",
+   "note": "방식과 체결권한만 말하던 목표를 단체협약으로 성립했다는 것으로 올렸다. 노사협의회를 거친 합의이므로 단체협약으로 할 의사가 필요하고(s21) 그 판단(s23)을 전제로 받았다. 규약상 총회 의결 제한은 협약의 효력에 영향이 없다고 했다(s24).",
    "same_case_doctrine": [
+    "cba_def",
     "council_agreement",
     "name_sign"
    ],
-   "goal": "FormMet w",
-   "proof": "exact ⟨hf.f2, ⟨_, hf.f3, by simp [SignOk]⟩, ⟨_, hf.f4, by simp [SignOk]⟩, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩"
+   "goal": "IsCba w",
+   "proof": "exact ⟨⟨_, hf.f8⟩, ⟨hf.f2, ⟨_, hf.f3, by simp [SignOk]⟩, ⟨_, hf.f4, by simp [SignOk]⟩, ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩, Or.inr ⟨hf.f7, ha.a1⟩⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

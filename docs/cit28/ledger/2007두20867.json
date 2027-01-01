@@ -157,7 +157,7 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "특정금융기관인 동부증권을 상대로 하여 총액인수방식으로 사모발행한 것",
+     "quote": "동부증권이 이 사건 사채를 총액인수 및 매출하기로 약정하여 동부증권으로부터 사채총액을 납입받아 같은 날 이 사건 사채를 발행한 사실",
      "prop": "w.fromSpecificLender = true"
     }
    ],
@@ -170,13 +170,17 @@
    "goal": "CountedBorrowing w",
    "proof": "exact Or.inl hf.f1",
    "model": "fromSpecificLender := true",
-   "note": "원심 판단 문장의 발행 방식(총액인수 사모) 사실을 옮겼고 대법원이 s15에서 청약권유 절차가 없었던 점 등을 더해 수긍했다.",
+   "note": "판단 문장(\"특정금융기관인 동부증권을 상대로 하여 … 사모발행한 것으로서\") 대신 돈을 낸 쪽이 동부증권이라는 인정사실을 옮겼다. 인수한 증권회사가 뒤에 매출하기로 한 사정이 있어도 수신자금이 아니라는 것은 s15의 판단이다.",
    "doctrines_used": [
     "private_placement"
    ],
    "same_case_doctrine": [
     "private_placement"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 점과 결론(s15)이 모두 그 자금이 수신자금인가 하나다. 목표는 수신자금으로 빠지지 않고 차입금에 든다는 것이다."
+   }
   }
  ]
 }

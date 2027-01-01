@@ -270,30 +270,85 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.regime = none"
+    },
+    {
+     "name": "f8",
+     "src": "s19",
+     "quote": "1996년 귀속 종합소득세 29,228,790원",
+     "prop": "w.incomeYear = some 1996",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f9",
+     "src": "s19",
+     "quote": "원고는 1996년 종합소득세 과세표준 및 1997년 종합소득세 과세표준을 각 그 법정신고기한 내에 신고한 사실",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s23",
-     "prop": "StartsOn w 19970601",
-     "quote": "부과제척기간 기산일인 1997. 6. 1. 및 1998. 6. 1.부터",
-     "note": "1996년 귀속분의 기산일. 신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다."
-    },
-    {
      "name": "a2",
      "src": "s21",
      "prop": "¬ FraudEvasion w",
-     "quote": "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로"
+     "quote": "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로",
+     "disputed": true,
+     "note": "대법원이 직권으로 판단한 결정적인 점이다(s20·s21)."
     }
    ],
-   "goal": "Expired w",
-   "doctrines_used": [],
+   "goal": "Void w",
+   "doctrines_used": [
+    "void_after_period"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nrefine ⟨19970601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20040201\nfilingDue := 19970531\ndisposedOn := some 20030701",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nobtain ⟨hlo, hhi⟩ := incomeStart_self w 1996 19970601 19970615 hf.f9 (by decide)\nrefine ⟨⟨_, 5, .incomeYear 1996 hf.f3 (Or.inl hf.f2) hf.f1 hf.f10 hf.f11 hf.f8 (by decide), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f12⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "assessed := 20040201\nincomeYear := some 1996\ndisposedOn := some 20030701",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩",
+   "same_case_doctrine": [
+    "void_after_period"
+   ],
+   "note": "기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2008두10522-2",
@@ -348,30 +403,85 @@
      "name": "f7",
      "src": "whole",
      "prop": "w.regime = none"
+    },
+    {
+     "name": "f8",
+     "src": "s19",
+     "quote": "1997년 귀속 종합소득세 39,372,290원",
+     "prop": "w.incomeYear = some 1997",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f9",
+     "src": "s19",
+     "quote": "원고는 1996년 종합소득세 과세표준 및 1997년 종합소득세 과세표준을 각 그 법정신고기한 내에 신고한 사실",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f11",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s23",
-     "prop": "StartsOn w 19980601",
-     "quote": "부과제척기간 기산일인 1997. 6. 1. 및 1998. 6. 1.부터",
-     "note": "1997년 귀속분의 기산일. 신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다."
-    },
-    {
      "name": "a2",
      "src": "s21",
      "prop": "¬ FraudEvasion w",
-     "quote": "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로"
+     "quote": "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로",
+     "disputed": true,
+     "note": "대법원이 직권으로 판단한 결정적인 점이다(s20·s21)."
     }
    ],
-   "goal": "Expired w",
-   "doctrines_used": [],
+   "goal": "Void w",
+   "doctrines_used": [
+    "void_after_period"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nrefine ⟨19980601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20040201\nfilingDue := 19980531\ndisposedOn := some 20030701",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact fun h => h.1",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨t, ht, hle⟩ := hf.f6\nobtain ⟨hlo, hhi⟩ := incomeStart_self w 1997 19980601 19980615 hf.f9 (by decide)\nrefine ⟨⟨_, 5, .incomeYear 1997 hf.f3 (Or.inl hf.f2) hf.f1 hf.f10 hf.f11 hf.f8 (by decide), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f12⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f7]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "assessed := 20040201\nincomeYear := some 1997\ndisposedOn := some 20030701",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩",
+   "same_case_doctrine": [
+    "void_after_period"
+   ],
+   "note": "기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   }
  ]
 }

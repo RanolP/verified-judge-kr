@@ -27,12 +27,10 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: exhaustive_exclusions
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "2020. 6. 12. 주택법 제15조 제1항에 따라" -/
   f1 : w.schoolAct = some .original
-  /-- [s10] 원문: "총 384세대의 아파트 5동을 건축하는 내용" -/
-  f2 : w.households = some 384
 
 theorem holding (w : World) (hf : Findings w) : ¬ MustSubtractExisting w := by
   simp [MustSubtractExisting, NoIncreaseRenewal, hf.f1]
@@ -42,11 +40,10 @@ theorem holding (w : World) (hf : Findings w) : ¬ MustSubtractExisting w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    schoolAct := some .original
-    households := some 384 }
+    schoolAct := some .original }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -73,14 +70,15 @@ structure Findings (w : World) : Prop where
   f3 : w.saleNotice = some 20200917
   /-- [s10] 원문: "총 384세대의 아파트 5동을 건축하는 내용" -/
   f4 : w.households = some 384
-  /-- [s12] 원문: "2021. 6. 16. 원고에 대하여" -/
-  f5 : w.schoolImposed = some 20210616
   /-- [제1심 울산지방법원 2022-09-01 선고 2021구합8898 · b12] 원문: "384세대(조합원 285세대, 일반분양 99세대)"
   상급심에서 파기·배척되지 않음: 제1심의 인정사실이다. 원심이 제1심 이유를 인용했고(a15·a16), 대법원은 부담금 산정의 법리만 파기 사유로 삼아 이 사실을 건드리지 않았다. -/
   f6 : w.unitKind = some .housingUnionMember ∨ w.unitKind = some .general
+  /-- [s12] 원문: "원고로부터 이 사건 사업에 따라 건축할 아파트 384세대 전부에 관한 분양자료를 제출받고" -/
+  f7 : w.schoolPayer = some .seller
 
-theorem holding (w : World) (hf : Findings w) : ListedProject w ∧ ¬ ExcludedUnits w := by
-  refine ⟨?_, ?_⟩
+theorem holding (w : World) (hf : Findings w) : w.schoolSiteDonated ≠ some true → SchoolLevy w := by
+  intro hd
+  refine ⟨?_, ⟨384, 20200612, 20200917, hf.f4, hf.f2, hf.f3, by decide⟩, ⟨hf.f7, 20200917, hf.f3, by decide⟩, ?_, hd⟩
   · simp only [ListedProject, hf.f1]
     exact ⟨_, hf.f2, by decide⟩
   · rcases hf.f6 with h | h <;> simp [ExcludedUnits, NoIncreaseRenewal, hf.f1, h]
@@ -94,8 +92,8 @@ def model : World :=
     schoolApproval := some 20200612
     saleNotice := some 20200917
     households := some 384
-    schoolImposed := some 20210616
-    unitKind := some .housingUnionMember }
+    unitKind := some .housingUnionMember
+    schoolPayer := some .seller }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

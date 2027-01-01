@@ -115,23 +115,21 @@
      "name": "f3",
      "src": "s11",
      "quote": "1957.5.5 청구인과 혼인하였다가 청구인이 알지 못하는 사이에 1961.4.1자로 그 판시와 같은 방법에 의하여 작성된 협의이혼신고서를 제출한 후 1963.3.1 당시 내연관계에 있었던 피청구인과의 혼인신고를 하고 1965.12.13 사망하게 되었던 것인바, 동인이 사망한 후 청구인이 검사를 상대로 위 협의이혼의 무효확인을 구하는 소를 제기하여 그 판시와 같은 확정심판을 받았고",
-     "prop": "w.priorMarriageSubsisting = some true"
+     "prop": "w.priorDivorceUndone = some true"
     }
    ],
    "doctrines_used": [
     "bigamy_revived"
    ],
    "status": "unproved",
-   "model": "ground := some .bigamy\npriorMarriageSubsisting := some true",
+   "model": "ground := some .bigamy\npriorDivorceUndone := some true",
    "note": "1957. 5. 5. 혼인, 1961. 4. 1.자 협의이혼신고, 1963. 3. 1. 새 혼인신고(s11)의 순서이고 협의이혼의 무효가 확정심판으로 확인되었다. 이혼의 취소가 아니라 무효확인이므로 전혼은 해소되지 않은 것이다. s13은 상고이유의 소개와 그 배척이 섞인 문장이라 판단으로 분류했고, 그 가운데 상고이유를 말하는 구절만 인용했다.",
-   "same_case_doctrine": [
-    "bigamy_revived"
-   ],
+   "same_case_doctrine": [],
    "unproved_kind": "no_facts",
    "unproved_reason": "이 소가 혼인취소의 소라는 것을 말하는 청구나 상고이유 구절이 없다. 당사자 표시와 이유 어디에도 청구 내용이 없고, 혼인의 취소는 결론 문장(s12 \"그 혼인은 취소를 면치 못할 것이었다\")과 참조조문·사건명에만 나온다. 중혼이 성립한다는 것까지는 다툰 사유(s13)와 이혼무효 확정심판의 사실(s11)에서 나온다(부분 증명).",
    "partial": {
     "goal": "GroundMet w",
-    "proof": "exact Or.inl ⟨hf.f2, hf.f3⟩"
+    "proof": "exact Or.inl ⟨hf.f2, Or.inr hf.f3⟩"
    }
   }
  ]

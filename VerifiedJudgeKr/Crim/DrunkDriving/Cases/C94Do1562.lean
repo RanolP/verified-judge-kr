@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "피고인이 음주측정을 요구받을 당시 술을 먹었다고 의심할 만한 상당한 이유가 있었고" -/
-  a1 : w.suspicion
+  a1 : Suspicion w
   /-- [s10] 원문: "도로교통법 제41조 제2항 소정의 필요성을 가졌다고 판단한 조치 또한 정당한 것으로 수긍이 가고" -/
   a2 : w.safetyNeed
 
@@ -68,7 +68,7 @@ def model : World :=
     safetyNeed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, Suspicion, SensorOnly, OpenPlace, ClosedPremises, UnableToBlow, LungShort]
 
 #assert_no_extra_axioms consistent
 

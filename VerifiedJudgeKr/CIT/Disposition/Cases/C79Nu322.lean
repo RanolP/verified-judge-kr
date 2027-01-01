@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 처분(과세)을 위법하다고 보았다
 [s11] 원문: "이와같은 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: nominal_representative
+이 판결이 스스로 세운 법리로 증명함: suspended_representative
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/

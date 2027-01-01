@@ -25,27 +25,25 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: noBaseNoPenalty
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s25] 원문: "국세기본법 제47조의3에 따른 과소신고 가산세" -/
-  f1 : w.kind = some .underReport
   /-- [s13] 원문: "원고에게 그에 대한 관세와 부가가치세의 각 본세를 감면하여 환급하였으나" -/
-  f2 : w.baseCancelled = some true
+  f2 : w.baseRefunded = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
-  intro h
-  exact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2
+theorem holding (w : World) (hf : Findings w) : UnlawfulEach w [.underReport, .unpaid] := by
+  intro k hk h
+  simp at hk
+  rcases hk with rfl | rfl <;> exact h.2.1.2.1 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .underReport
-    baseCancelled := some true }
+    baseRefunded := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -67,11 +65,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "관세 가산세 334,581,380원" -/
   f1 : w.kind = some .customsShortfall
   /-- [s13] 원문: "원고에게 그에 대한 관세와 부가가치세의 각 본세를 감면하여 환급하였으나" -/
-  f2 : w.baseCancelled = some true
+  f2 : w.baseRefunded = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2
+  have b := h.2.1
+  simp only [BaseDue, hf.f1] at b
+  exact b.2.1 hf.f2
 
 #assert_no_extra_axioms holding
 
@@ -79,7 +79,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
 def model : World :=
   { World.base with
     kind := some .customsShortfall
-    baseCancelled := some true }
+    baseRefunded := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

@@ -175,7 +175,10 @@
     "judgment_split"
    ],
    "goal": "PermitExempt w",
-   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3, hf.f5]"
+   "proof": "simp [PermitExempt, JudgmentSplit, hf.f1, hf.f2, hf.f3, hf.f5]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

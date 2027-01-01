@@ -159,12 +159,16 @@
    ],
    "model": "foreignTechCorporation := true\nscienceMinisterApproval := true\nactivity := .technicalService\nserviceStartDate := some 19821201",
    "status": "proved",
-   "goal": "Exempt w",
-   "proof": "have hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)\nhave h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hs⟩\nsimp [Exempt, MainExempt, h]",
+   "goal": "¬ Incidental w → Exempt w",
+   "proof": "intro hi\nhave hs : StartedBefore1999 w := Or.inr (Or.inl hf.f4)\nhave h : ForeignTechExempt w := ⟨hf.f3, hf.f1, hf.f2, hi, hs⟩\nsimp [Exempt, MainExempt, h]",
    "note": "기술분야 법인이라는 점은 같은 문장의 \"기술건설 및 관련용역업을 사업목적으로 하여\".",
    "same_case_doctrine": [
     "foreignTechIncluded"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 기술용역이 다른 과세사업에 부수한다는 사정(시행령 제35조 본문)은 주장도 판단도 없고(s9~s15), 결론은 제35조 제2호 (다)목의 기술용역이라 과세대상이 아니라는 것이다"
+   }
   }
  ]
 }
