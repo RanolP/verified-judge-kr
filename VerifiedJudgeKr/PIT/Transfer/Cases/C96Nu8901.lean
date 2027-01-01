@@ -20,27 +20,27 @@ namespace I1
 ## 쟁점 96누8901-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s13] 원문: "판단한 것은 정당"
+[s13] 원문: "무효인 이 사건 임야의 양도행위에 대하여 양도소득세를 부과한 이 사건 처분이 위법하다고 판단한 것은 정당"
 
 이 판결이 스스로 세운 법리로 증명함: void_contract
 -/
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "무효인 이 사건 임야의 양도행위" -/
-  a1 : w.void = true
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+structure Findings (w : World) : Prop where
+  /-- [s9] 원문: "원고 종중의 이사장이던 소외인이 이 사건 임야를 양도함에 있어 종중총회의 결의 등 원고 종중의 규약에 따른 적법한 절차를 거치지 아니하였다" -/
+  f1 : w.voidCause = some .clanNoResolution
 
-theorem holding (w : World) (ha : Assessments w) : ¬ TransferPre2011 w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, ha.a1]
+theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
+  exact fun h => h.2.2.1 (Or.inl hf.f1)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    void := true }
+    voidCause := some .clanNoResolution }
 
-theorem consistent : Assessments model := by
+theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

@@ -322,7 +322,11 @@
    "model": "betrayalGrounds := [.laterContest]",
    "same_case_doctrine": [
     "later_contest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s40의 결론은 신의성실의 원칙에 위반된다는 피고의 주장을 배척한 것이고, 실질과세 등은 따로 판단했다"
+   }
   }
  ]
 }

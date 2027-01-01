@@ -446,14 +446,32 @@
       "how": "undisturbed",
       "note": "제1심이 다툼 없는 사실 등으로 적은 전제사실이고 원심이 민사소송법 제420조로 그대로 인용했다(a10). 상고이유는 제121조 제2항의 해석을 다투었을 뿐 계약일과 개시일은 다투지 않았다."
      }
+    },
+    {
+     "name": "f5",
+     "src": "s14",
+     "quote": "수급인인 원고는 이행한 부분에 대한 하도급공사대금 채권을 가지는데",
+     "prop": "w.finishedPart = some true",
+     "note": "해제 때까지 이행한 부분의 공사대금이라는 사실만 옮겼다. 제121조 제2항의 가액 상환이 아니라는 판단은 규칙(rescinded_work_pay)에서 끌어낸다."
     }
    ],
    "status": "proved",
-   "model": "cause := some .contract\ntrusteeRescinded := some true\ncauseOn := some 20110920\ncommence := some 20150407",
-   "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. 제121조 제2항의 공익채권이 아니라는 판단이 이 사건의 다툼이라 전제로 받지 않았다(순환). 주요한 발생원인이 개시 전에 갖추어졌다는 판단(s12)도 받지 않고, 원심이 인용한 제1심의 하도급계약일(b12)과 개시결정일(b16)에서 끌어냈다. 이 법원은 원심 판단에 잘못이 없다고 했다(s15).",
-   "same_case_doctrine": [],
-   "goal": "Rehab118 w",
-   "proof": "simp only [Rehab118, hf.f1, CauseBefore, hf.f3, hf.f4, Before]\nexact Or.inl (by decide)"
+   "model": "cause := some .contract\ntrusteeRescinded := some true\ncauseOn := some 20110920\ncommence := some 20150407\nfinishedPart := some true",
+   "note": "다툼은 해제 뒤 기성보수가 제121조 제2항의 공익채권인지였고, 그 답을 규칙으로 드러내 증명했다. 주요한 발생원인이 개시 전에 갖추어졌다는 판단(s12)은 받지 않고, 원심이 인용한 제1심의 하도급계약일(b12)과 개시결정일(b16)에서 끌어냈다. 이 법원은 원심 판단에 잘못이 없다고 했다(s15).",
+   "same_case_doctrine": [
+    "rescinded_work_pay"
+   ],
+   "goal": "Rehab118 w ∧ ¬ Restitution w",
+   "proof": "refine ⟨?_, fun h => h.2.2 hf.f5⟩\nsimp only [Rehab118, hf.f1, CauseBefore, hf.f3, hf.f4, Before]\nexact Or.inl (by decide)",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "공익채권인지의 다툼과 판단은 제121조 제2항뿐이다(s11·s15). 다른 공익채권 사유는 주장도 판단도 없다"
+   },
+   "assessments": [],
+   "doctrines_used": [
+    "main_cause",
+    "rescinded_work_pay"
+   ]
   }
  ],
  "lower_sources": [

@@ -190,7 +190,8 @@
      "name": "f7",
      "src": "s11",
      "quote": "피고는 1988.11.경을 기준으로 이사 건 상속재산가액을 평가하였으나",
-     "prop": "∃ u, w.valuedAsOf = some u ∧ 19881101 ≤ u"
+     "prop": "∃ u, w.valuedAsOf = some u ∧ 19881001 ≤ u",
+     "note": "\"1988.11.경\"이므로 한 달 앞까지 넓게 잡았다."
     }
    ],
    "assessments": [],
@@ -199,10 +200,16 @@
    ],
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19860216\nmethod := .supplementary\nfiledOn := none\nknownOn := some 19870520\nvaluedAsOf := some 19881115",
-   "same_case_doctrine": [],
-   "goal": "ValuedTooLate w",
-   "proof": "obtain ⟨k, hk, hk1⟩ := hf.f6\nobtain ⟨u, hu, hu1⟩ := hf.f7\nrefine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩\nrw [hf.f3]\ndecide",
-   "note": "신고기간 6개월(1986. 8. 16.까지)은 91누4348 [s9]이 계산한 기간에 따랐다."
+   "same_case_doctrine": [
+    "imposable_time"
+   ],
+   "goal": "w.special ≠ some true → ValuedTooLate w",
+   "proof": "intro hs\nobtain ⟨k, hk, hk1⟩ := hf.f6\nobtain ⟨u, hu, hu1⟩ := hf.f7\nrefine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, hs, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩\nrw [hf.f3]\ndecide",
+   "note": "신고기간 6개월(1986. 8. 16.까지)은 91누4348 [s9]이 계산한 기간에 따랐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s11)이 \"특별한 사정이 없는 한\"이라고 유보하면서 과세처분이 이 사유만으로 위법하다고 했고, 그런 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

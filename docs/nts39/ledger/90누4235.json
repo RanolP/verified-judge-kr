@@ -93,16 +93,20 @@
      "src": "s9",
      "quote": "각 납세의무 성립일은 물론 현재에 이르기까지도 원고가 위 소외회사의 무한책임사원으로 등기되어 있는 사실",
      "prop": "w.role = .unlimitedPartner",
-     "note": "role은 등기된 지위를 적는다. 그 등재가 형식뿐이라는 법원의 평가는 a1로 받는다."
-    }
-   ],
-   "assessments": [
+     "note": "role은 등기된 지위를 적는다."
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s9",
-     "quote": "원고는 위와 같이 1986.1.5. 위 소외 회사에 대한 자신의 지분을 양도하여 그 출자를 회수하고 사실상 퇴사하여 그 이후로는 무한책임사원으로서의 권리를 행사할 수 없게 되었고, 실제에 있어서도 회사의 업무를 집행하는 등으로 그 운영에 관여한 바 없었다 할 것이므로, 그 이후에 성립한 위 소외회사의 위 부가가치세 등 납부의무",
-     "prop": "w.formalPartner",
-     "note": "원심이 인정하고 대법원이 수긍했다. 지분 전부의 양도와 사원총회 동의(1986.1.5.) 뒤 운영에 관여하지 않았고 문제된 납세의무는 그 뒤에 성립했다. '그 이후에 성립한'까지 구절에 넣어 성립일이 퇴사 뒤라는 점을 담았다."
+     "quote": "위 사원들은 1986.1.5. 임시총회를 열어 위 지분의 양도 양수에 동의하고 위 소외 2를 업무집행사원 겸 대표사원으로 선임하는 내용의 결의를 한 사실",
+     "prop": "w.partnerLeft = some 19860105",
+     "note": "양도한 것은 원고의 지분 전부이고 양도와 함께 퇴사하기로 했다(\"원고의 지분전부를 위 소외 2에게 양도하고 퇴사하기로 하여\"). 등기만 남았다."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "그 이후에 성립한 위 소외회사의 위 부가가치세 등 납부의무",
+     "prop": "19860105 < w.accrualDate"
     }
    ],
    "goal": "¬ Liable39 w",
@@ -110,12 +114,24 @@
     "formal_partner"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_formal_partner w hf.f1 ha.a1",
-   "note": "s8의 법리(형식상 등기만으로는 부족하고 실질적으로 운영에 관여할 수 있는 위치에 있어야 한다)를 제1호의 요건으로 넣어 증명한다. 조문 문언에는 없다.",
-   "model": "role := .unlimitedPartner\nformalPartner := True",
+   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_partner_left w hf.f1 _ hf.f2 hf.f3",
+   "note": "등기는 남아 있으나 지분 전부를 양도하고 퇴사한 뒤에 성립한 국세다. 전에는 \"형식상 등재일 뿐\"이라는 평가(formalPartner)를 전제로 받았으나, 지분 양도의 동의일과 성립일의 선후에서 끌어낸다(2027-01). 등기가 남아 있어도 그렇다는 것은 s8의 법리(formal_partner)이고 조문 문언에는 없다.",
+   "model": "role := .unlimitedPartner\npartnerLeft := some 19860105\naccrualDate := 19861231",
    "same_case_doctrine": [
     "formal_partner"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 국세의 납세의무의 성립일 현재 다음 각호의 1에 해당하는 자는 그 부족액에 대하여 제2차납세의무를 진다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "3755"
+     }
+    ]
+   }
   }
  ]
 }

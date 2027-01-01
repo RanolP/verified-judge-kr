@@ -219,8 +219,8 @@
    "unproved_kind": "no_facts",
    "unproved_reason": "원고승계참가인의 지분이 과반수에 미치지 못한다는 구절이 없다. s14와 s25는 10개 구분점포와 그 가운데 4층 두 호실의 취득만 말하고 면적이나 지분을 적지 않았다. 소수지분권자라는 말은 법리 문장(s21)에만 나온다.",
    "partial": {
-    "goal": "DeliveryAt 20200521 w → ClaimantMajority w",
-    "proof": "intro h\nhave h2 : DeliveryNew w := h\nrcases h2 with ⟨-, h3 | h3⟩\n· simp [hf.f2] at h3\n· exact h3.2.1"
+    "goal": "w.decidedForClaimant ≠ some true → DeliveryAt 20200521 w → ClaimantMajority w",
+    "proof": "intro hd h\nhave h2 : DeliveryNew w := h\nrcases h2 with ⟨-, h3 | h3 | h3⟩\n· simp [hf.f2] at h3\n· exact h3.2.1\n· exact absurd h3.2.2 hd"
    },
    "model": "claimantCoOwner := some true\nparty := some .licensee\nbackingShare := some .notOverHalf\nexclusive := some true\ndecidedForParty := some false",
    "same_case_doctrine": [
@@ -274,15 +274,18 @@
    "goal": "Exclusion w",
    "doctrines_used": [
     "new_minority_no_delivery",
-    "minority_transferee"
+    "minority_licensee_void"
    ],
    "status": "proved",
    "proof": "exact ⟨hf.f1, Or.inr (Or.inl ⟨Or.inr hf.f2, hf.f4, ⟨_, hf.f3, trivial⟩, hf.f5⟩)⟩",
    "model": "claimantCoOwner := some true\nparty := some .licensee\nbackingShare := some .notOverHalf\nexclusive := some true\ndecidedForParty := some false",
-   "note": "공유물의 범위(4층인지 4, 5층인지)를 더 심리하라고 환송했으나 방해배제를 구할 수 있다는 판단은 했다.",
+   "note": "공유물의 범위(4층인지 4, 5층인지)를 더 심리하라고 환송했으나 방해배제를 구할 수 있다는 판단은 했다. f1: 구분이 폐지된 부분의 구분소유자들이 공유자가 된다는 점은 다투지 않았고, 원고승계참가인이 구분점포의 이전등기를 받은 사실은 s14에 있다.",
    "same_case_doctrine": [
-    "minority_transferee"
-   ]
+    "minority_licensee_void"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

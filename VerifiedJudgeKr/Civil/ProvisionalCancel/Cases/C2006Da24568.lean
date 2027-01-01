@@ -64,8 +64,9 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "제2판결에 기한 원금 5,000만 원 및 이에 대한 지연손해금 채권을 제외한 나머지 피보전채권은 변제 등으로 소멸" -/
   f1 : w.leftParts = [.namedPrincipal, .delayInterest]
 
-theorem holding (w : World) (hf : Findings w) : EffectRemains w := by
-  refine ⟨by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.exceptional → EffectRemains w := by
+  intro he
+  refine ⟨he, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩
   rw [hf.f1]
   intro p hp
   simp at hp

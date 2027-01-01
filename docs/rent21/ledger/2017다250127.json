@@ -166,16 +166,47 @@
      "quote": "피고는 제3자에게 이 사건 아파트를 전대한 후 2014. 12. 3.에 비로소 이 사건 아파트에 주민등록을 하고 입주하는 등",
      "prop": "w.resided = some false",
      "note": "임대차계약일은 2010. 4. 29.(s15). 거주 여부는 상고이유로 다투어지지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "s17",
+     "quote": "이 사건 아파트에 주민등록을 하고 입주하는 등",
+     "prop": "w.entityTenant = some false",
+     "note": "주민등록을 하고 입주한 자연인이다. 국가기관이나 법인이 아니다."
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "publicBuilt := some true\nbasis := some (.dated 20151112)\nresided := some false",
+   "model": "publicBuilt := some true\nbasis := some (.dated 20151112)\nresided := some false\nentityTenant := some false",
    "same_case_doctrine": [],
-   "goal": "¬ HomelessTrack w",
-   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f2]\nrintro ⟨L, hL, -, -, hc | hd | hx⟩\n· have := hc.1; simp [hf.f3] at this\n· have := hd.1; simp [hf.f3] at this\n· cases governs_unique w hL hg\n  have := hx.2.1; simp [hf.f3] at this",
+   "goal": "Governs w .act2008 ∧ ¬ HomelessTrack w ∧ ¬ OtherTrack w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f2]\nrefine ⟨hg, ?_, not_other_of_person w hg hf.f4⟩\nrintro ⟨L, hL, -, -, hc | hd | hx⟩\n· have := hc.1; simp [hf.f3] at this\n· have := hd.1; simp [hf.f3] at this\n· cases governs_unique w hL hg\n  have := hx.2.1; simp [hf.f3] at this",
    "note": "입주일 이후 계속 거주하지 않았다는 사실로 증명했다. 거주 여부는 상고이유로 다투어지지 않았다.",
-   "doctrines_used": []
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21은 제21조 제1항에 따라 우선분양전환권을 가지는 임차인에 해당하지 않는다고만 했다. 이 목표는 제21조 제1항 각 호를 모두 부정한다(제2항의 부도 등은 다투지 않았다).",
+    "basis_law": [
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항",
+      "quote": "구 임대주택법 제21조는 특별한 경우를 제외하고는 입주일부터 분양전환 당시까지 해당 임대주택에 계속 거주한 무주택자인 임차인 등에게만 우선적으로 분양전환을 하도록 규정하고 있고",
+      "via": "2017다250127 s16"
+     },
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항 제1호",
+      "quote": "입주일 이후부터 분양전환 당시까지 해당 임대주택에 거주한 무주택자인 임차인",
+      "via": "2014다75462 s10"
+     },
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항 제4호",
+      "quote": "선착순의 방법으로 입주자로 선정된 경우에는 분양전환 당시까지 거주한 무주택자인 임차인",
+      "via": "2014다75462 s10"
+     }
+    ]
+   }
   },
   {
    "id": "2017다250127-2",
@@ -218,7 +249,10 @@
    "model": "basis := some (.dated 20151112)\npriorityBuyer := some false\nsoldToThird := some false",
    "same_case_doctrine": [],
    "goal": "¬ ExcessVoid w",
-   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]\nhave hr := not_regulated_of_nonpriority w hf.f2 (fun h => by have := h.2.2.1; simp [hf.f3] at this)\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)"
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f1]\nhave hr := not_regulated_of_nonpriority w hf.f2 (fun h => by have := h.2.2.1; simp [hf.f3] at this)\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

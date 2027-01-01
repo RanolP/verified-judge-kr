@@ -151,8 +151,9 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "이 사건 횡령금에 대한 원천징수분 근로소득세 채권",
-     "prop": "w.cause = some .taxWithheld"
+     "quote": "이 사건 횡령금을 소외 1에 대한 상여로 소득처분",
+     "prop": "w.cause = some .bonusNotice",
+     "note": "쟁점의 채권은 이 소득처분에 따른 원천징수분 근로소득세다(같은 문장)."
     },
     {
      "name": "f2",
@@ -171,13 +172,19 @@
    "assessments": [],
    "goal": "¬ Rehab118 w",
    "doctrines_used": [
-    "tax_accrual"
+    "tax_accrual",
+    "bonus_notice"
    ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hge⟩ := hf.f3\nintro h1\nsimp only [Rehab118, hf.f1, CauseBefore, hf.f2, hd, Before] at h1\nrcases h1 with h | ⟨h, _⟩\n· exact absurd (Nat.lt_of_le_of_lt hge h) (by decide)\n· subst h; exact absurd hge (by decide)",
-   "model": "cause := some .taxWithheld\ncommence := some 19990108\ncauseOn := some 20050404",
+   "model": "cause := some .bonusNotice\ncommence := some 19990108\ncauseOn := some 20050404",
    "note": "이 법원이 s15에서 원심의 사실인정과 판단을 정당하다고 하였다. 파기환송은 부과제척기간에 관한 다른 상고이유 때문이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "bonus_notice"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

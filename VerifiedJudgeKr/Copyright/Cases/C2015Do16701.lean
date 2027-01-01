@@ -21,22 +21,24 @@ namespace I1
 
 법원의 결론: 침해 아님(무죄·책임 부정 방향)
 [s10] 원문: "원심의 위와 같은 판단은 정당한 것으로 수긍할 수 있고"
+
+이 판결이 스스로 세운 법리로 증명함: app_link, link_no_exhibition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "아이콘을 클릭하면 인터넷 링크와 유사하게 원심 판시 피해자가 제작한 모바일 웹페이지로 연결되는 방식으로 구동되는 사실" -/
-  f1 : w.providedLinkOnly
+  f1 : w.appOpensOthersPage
 
 theorem holding (w : World) (hf : Findings w) : NotInfringes w .link := by
-  exact .noUse (.link hf.f1)
+  exact .noUse (.appLink hf.f1)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    providedLinkOnly := True }
+    appOpensOthersPage := True }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

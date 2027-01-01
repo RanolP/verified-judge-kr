@@ -144,14 +144,17 @@
    "assessments": [],
    "goal": "OneHouseExcused w",
    "doctrines_used": [
-    "temp_move_in"
+    "temp_text_only"
    ],
    "status": "proved",
    "proof": "refine ⟨by simp [SubjectOk, hf.f4.1], Or.inr ⟨{ acquired := some 19890401, movedIn := some 19890330 }, ⟨by simp [hf.f6], ?_, ?_⟩, Or.inl ⟨by simp, 19890401, 19890516, rfl, hf.f3, ⟨19840928, Or.inl hf.f5, by decide⟩, ?_, ?_⟩⟩, ?_⟩\n· simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n· intro o' ho' _\n  simpa [hf.f6] using ho'\n· intro o' ho'\n  left\n  simpa [hf.f6] using ho'\n· right; right; right; left\n  refine ⟨by simp [Off, hf.f2, hf.f3], by decide, Or.inl ⟨by decide, 19890330, rfl, by decide⟩⟩\n· left\n  refine ⟨by simp [Off, hf.f2, hf.f3], Or.inr (Or.inl ⟨hf.f4.2.2, hf.f4.2.1, by simp [Off, hf.f2, hf.f3]⟩)⟩",
    "model": "decreeBefore := some 12767\ntransfer := some 19890516\ndetached := true\nselfBuilt := true\nacquired := some 19840928\nothers := [{ acquired := some 19890401, movedIn := some 19890330 }]",
-   "note": "파기환송 판결이지만 대법원은 '사실관계가 원심이 확정한 바와 같다면' 소득세를 부과할 수 없다고 결론을 말했다. 원심 인정사실(s9)은 대법원이 그대로 전제로 삼았고(s12: 취득 이틀 전 주거 이전, 취득일부터 1년 이내 양도, 원고가 신축한 단독주택), 파기 사유는 법리 오해다. 일시적 2주택(구 시행규칙 제6조 제1항, 기간 내 주거 이전)과 구 시행령 제15조 제1항 제1호(단독주택 신축 양도: 거주기간 제한 없음)로 증명했다. TempWindow는 6월 기간 가지(1989.4.1.+6월 ≥ 1989.5.16.)로 닫았다.",
+   "note": "파기환송 판결이지만 대법원은 '사실관계가 원심이 확정한 바와 같다면' 소득세를 부과할 수 없다고 결론을 말했다. 원심 인정사실(s9)은 대법원이 그대로 전제로 삼았고(s12: 취득 이틀 전 주거 이전, 취득일부터 1년 이내 양도, 원고가 신축한 단독주택), 파기 사유는 법리 오해다. 일시적 2주택(구 시행규칙 제6조 제1항, 기간 내 주거 이전)과 구 시행령 제15조 제1항 제1호(단독주택 신축 양도: 거주기간 제한 없음)로 증명했다. TempWindow는 6월 기간 가지(1989.4.1.+6월 ≥ 1989.5.16.)로 닫았다. 2027-01: 비과세 쪽 증명이 기대는 것은 기간 안의 이전 요구가 아니라, 종전 주택에 거주하다가 옮길 것을 요구하지 않는다는 법리여서 temp_text_only로 바꿨다. 부칙 경과조치 없이 6월 기간 안이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
-    "temp_move_in"
+    "temp_text_only"
    ]
   }
  ]

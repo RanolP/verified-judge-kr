@@ -146,7 +146,7 @@ def model : World :=
   { World.base with
     lawBefore := some 9916
     asset := .share
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

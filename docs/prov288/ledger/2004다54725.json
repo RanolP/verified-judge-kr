@@ -97,21 +97,26 @@
      "name": "f1",
      "src": "s10",
      "quote": "위 채권을 추심한 다음 2004. 5. 24. 추심신고를 하였으며, 이에 대하여 집행법원은 추심금의 충당관계를 조사한 다음 일부 변제가 된 경우로 보아 집행력 있는 정본에 그 취지를 부기한 다음 이를 피신청인에게 반환하는 조치를 취하기까지 한 사실",
-     "prop": "w.stage = some .finished",
-     "note": "추심·추심신고와 정본 부기·반환까지 마쳤다는 인정사실이다. 판결은 이런 조치로 채권집행이 종료한다고 하고(s6) 종료되었다고 했다(s11)."
+     "prop": "w.stage = some .collected",
+     "note": "추심·추심신고와 정본 부기·반환까지 마쳤다는 인정사실만 옮겼다. 채권집행이 종료되었다는 판단(s11)은 받지 않고 규칙(s6의 법리)에서 끌어냈다."
     }
    ],
    "assessments": [],
-   "model": "stage := some .finished",
+   "model": "stage := some .collected",
    "doctrines_used": [
-    "merged"
+    "collection_ends",
+    "merged_finished"
    ],
    "status": "proved",
    "goal": "NoInterest w",
    "proof": "simp [NoInterest, hf.f1]",
    "same_case_doctrine": [
-    "merged"
-   ]
+    "collection_ends",
+    "merged_finished"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

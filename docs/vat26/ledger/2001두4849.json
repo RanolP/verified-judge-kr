@@ -195,7 +195,11 @@
    "proof": "simp [IncidentalExempt, Incidental, hf.f1]",
    "same_case_doctrine": [
     "incidentalOwnMain"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 원고의 급식이 의료보건용역에 필수적으로 부수되는 공급이 아니라는 것뿐이고 목표도 그것이다"
+   }
   }
  ]
 }

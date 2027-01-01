@@ -26,9 +26,9 @@ namespace I1
 -/
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World)  : w.foreignTechCorporation = true → w.scienceMinisterApproval = true → w.activity = .technicalService → StartedBefore1999 w → Exempt w := by
-  intro h1 h2 h3 h4
-  have h : ForeignTechExempt w := ⟨h3, h1, h2, h4⟩
+theorem partial_holding (w : World)  : w.foreignTechCorporation = true → w.scienceMinisterApproval = true → w.activity = .technicalService → ¬ Incidental w → StartedBefore1999 w → Exempt w := by
+  intro h1 h2 h3 h4 h5
+  have h : ForeignTechExempt w := ⟨h3, h1, h2, h4, h5⟩
   simp [Exempt, MainExempt, h]
 
 #assert_no_extra_axioms partial_holding

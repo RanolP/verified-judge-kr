@@ -135,7 +135,11 @@
    "model": "practiceGrounds := [.statement]",
    "same_case_doctrine": [
     "statement_not_practice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "s13의 결론은 신의성실의 원칙에도 위배되지 않는다는 것이나, 국세청장의 견해표명이 있었던 사건이라 목표는 비과세관행 부분만 말한다."
   }
  ]
 }

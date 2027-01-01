@@ -604,7 +604,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a2⟩, not_noAvoidance_of_avoidance w ?_ ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· simp [Lacks, hf.f1]\n· cases h : w.reason <;> simp [h, ha.a1]",
-   "model": "lawBefore := some 7010\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\nsaving := .alsoIntended",
+   "model": "lawBefore := some 7010\nasset := .share\nrecord := .shareRegister\nownerOverall := True\nsaving := .alsoIntended",
    "note": "대법원은 조세회피 목적만 판단했다(s8~s10). 명의개서 사실은 대법원 판결문에 없어 원심 판결문(2006누1662)의 처분 경위에서 가져와 본문 요건까지 증명했다.",
    "strength": {
     "reviewed": "2027-01",

@@ -243,27 +243,31 @@
      "src": "s10",
      "quote": "특수관계에 있는 삼성에스디에스 주식회사",
      "prop": "Related w",
-     "note": "출자관계·계열관계의 원자 사실은 판결문에 없다(s12의 '삼성그룹 계열사들'은 원고가 계열사라는 문장이 아니다)."
+     "note": "출자관계·계열관계의 원자 사실은 판결문에 없다(s12의 '삼성그룹 계열사들'은 원고가 계열사라는 문장이 아니다).",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s22",
      "quote": "이 사건 거래가격을 이 사건 주식의 객관적인 교환가치를 적정하게 반영한 시가로 볼 수 없고, 이 사건 주식은 경영권 프리미엄 산정의 어려움으로 인하여 시가가 불분명한 경우에 해당하므로",
      "prop": "∀ c, ¬ ComparableOk w c",
-     "note": "원심 판단(s23에서 수긍). 제89조 제1항의 비교 거래가격이 없다는 뜻으로 옮겼다."
+     "note": "원심 판단(s23에서 수긍). 제89조 제1항의 비교 거래가격이 없다는 뜻으로 옮겼다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s22",
      "quote": "피고가 구 법인세법 시행령 제89조 제2항 제2호에 따라 구 상증세법 제63조 제1항, 제3항을 준용하여 평가한 가액을 이 사건 주식의 시가로 보아 이 사건 처분을 한 것은 적법하다고 판단하였다",
-     "prop": "w.supplementaryLawful"
+     "prop": "w.supplementaryLawful",
+     "disputed": true
     },
     {
      "name": "a4",
      "src": "s25",
      "quote": "경제적 합리성을 결여한 비정상적인 거래에 해당한다고 판단하였다",
      "prop": "¬ w.rational",
-     "note": "원심 판단(s26에서 수긍)."
+     "note": "원심 판단(s26에서 수긍).",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -274,7 +278,10 @@
    "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨37285, .supplementary 37285 ha.a2 (Or.inr ?_) hf.f10 ha.a3, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, hf.f8, decreeLacks, hf.f2]\n  exact hf.f9\n· refine Or.inr (Or.inr (Or.inr ?_))\n  simp [hf.f6]",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22577\nform := .transfer\nonExchange := false\nactDate := 20101122\nprice := 33531\nqty := 1500000\nasset := .listedShare\nfyStart := 20100101\nsupplementary := some 37285\nsupplementaryLawful := True\ntiesFromTaxpayer := [.investee (some 300)]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2019두38472-2",
@@ -357,27 +364,31 @@
      "src": "s10",
      "quote": "특수관계에 있는 삼성에스디에스 주식회사",
      "prop": "Related w",
-     "note": "출자관계·계열관계의 원자 사실은 판결문에 없다(s12의 '삼성그룹 계열사들'은 원고가 계열사라는 문장이 아니다)."
+     "note": "출자관계·계열관계의 원자 사실은 판결문에 없다(s12의 '삼성그룹 계열사들'은 원고가 계열사라는 문장이 아니다).",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s22",
      "quote": "이 사건 거래가격을 이 사건 주식의 객관적인 교환가치를 적정하게 반영한 시가로 볼 수 없고, 이 사건 주식은 경영권 프리미엄 산정의 어려움으로 인하여 시가가 불분명한 경우에 해당하므로",
      "prop": "∀ c, ¬ ComparableOk w c",
-     "note": "원심 판단(s23에서 수긍). 제89조 제1항의 비교 거래가격이 없다는 뜻으로 옮겼다."
+     "note": "원심 판단(s23에서 수긍). 제89조 제1항의 비교 거래가격이 없다는 뜻으로 옮겼다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s22",
      "quote": "피고가 구 법인세법 시행령 제89조 제2항 제2호에 따라 구 상증세법 제63조 제1항, 제3항을 준용하여 평가한 가액을 이 사건 주식의 시가로 보아 이 사건 처분을 한 것은 적법하다고 판단하였다",
-     "prop": "w.supplementaryLawful"
+     "prop": "w.supplementaryLawful",
+     "disputed": true
     },
     {
      "name": "a4",
      "src": "s25",
      "quote": "경제적 합리성을 결여한 비정상적인 거래에 해당한다고 판단하였다",
      "prop": "¬ w.rational",
-     "note": "원심 판단(s26에서 수긍)."
+     "note": "원심 판단(s26에서 수긍).",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -388,7 +399,10 @@
    "proof": "refine ⟨ha.a1, ?_, ha.a4⟩\nsimp only [TypeMet, hf.f3]\nrefine ⟨37285, .supplementary 37285 ha.a2 (Or.inr ?_) hf.f10 ha.a3, by simp [hf.f6], ?_⟩\n· simp [AppraisalAllowed, hf.f8, decreeLacks, hf.f2]\n  exact hf.f9\n· refine Or.inr (Or.inr (Or.inr ?_))\n  simp [hf.f6]",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22577\nform := .transfer\nonExchange := false\nactDate := 20101122\nprice := 33531\nqty := 1500000\nasset := .listedShare\nfyStart := 20100101\nsupplementary := some 37285\nsupplementaryLawful := True\ntiesFromTaxpayer := [.investee (some 300)]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩, ⟨Or.inl ⟨.investee (some 300), by simp [model], by simp [TieQualifies, Investee30, decreeHas, model, World.base]⟩, ?_, trivial, by simp [model, World.base]⟩⟩\nintro c hc\nsimp [ComparableOk, model, World.base] at hc",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

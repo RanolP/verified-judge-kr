@@ -129,17 +129,20 @@
     }
    ],
    "assessments": [],
-   "goal": "PeriodOk w",
+   "goal": "Alone w → OneHouse w",
    "doctrines_used": [
     "rebuild_aggregate"
    ],
    "status": "proved",
-   "proof": "obtain ⟨p, hp, hpr⟩ := hf.f6\nrefine ⟨19900312, Or.inl ⟨hf.f2, Or.inl (by simp [hf.f3])⟩, ?_⟩\nsimp only [PeriodBy]\nrefine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f1, hf.f2], by simp [Off, hf.f1, hf.f2], Or.inl ⟨?_, ?_⟩⟩))\n· exact Or.inr ⟨hf.f4, p, hpr, Or.inl hp⟩\n· exact ⟨19751118, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩",
+   "proof": "intro h1\nobtain ⟨p, hp, hpr⟩ := hf.f6\nrefine ⟨by simp [SubjectOk, hf.f3], single_of_alone w h1, 19900312, Or.inl ⟨hf.f2, Or.inl (by simp [hf.f3])⟩, ?_⟩\nsimp only [PeriodBy]\nrefine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f1, hf.f2], by simp [Off, hf.f1, hf.f2], Or.inl ⟨?_, ?_⟩⟩))\n· exact Or.inr ⟨hf.f4, p, hpr, Or.inl hp⟩\n· exact ⟨19751118, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩",
    "model": "transfer := some 19900312\nacquired := some 19900226\nrebuilt := true\npriorAcquired := some 19751118\npriorResMonths := some 36",
-   "note": "법원이 판단한 것은 거주기간 요건(헐린 종전주택에서 3년 이상 거주했으면 신축주택에서 채우지 못해도 된다)이다. 판결문에 양도 당시 세대의 다른 주택 유무를 말하는 구절이 없어 OneHouse 전체가 아니라 기간 요건(PeriodOk)만 증명했다. 파기환송은 취소 범위(나머지 토지 양도분의 정당한 세액) 때문이고 이 쟁점의 결론과 무관하다.",
+   "note": "판결문에 양도 당시 세대의 다른 주택 유무를 말하는 구절이 없어 그것은 목표의 가정(Alone w)으로 두었다. 결론 문장은 비과세대상이라고까지 하므로 약한 목표다. 파기환송은 취소 범위(나머지 토지 양도분의 정당한 세액) 때문이고 이 쟁점의 결론과 무관하다. 2027-01: 목표를 기간 요건에서 비과세 요건 전체로 올렸다.",
    "same_case_doctrine": [
     "rebuild_aggregate"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

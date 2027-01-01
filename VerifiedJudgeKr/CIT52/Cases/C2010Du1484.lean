@@ -23,6 +23,8 @@ namespace I2
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s18] 원문: "원고 회사의 위 각 주식매입선택권 부여가 부당행위계산 부인의 대상이 되지 않는다고 판단한 결론에 있어서는 정당하므로"
+
+이 판결이 스스로 세운 법리로 증명함: deal_time
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -40,13 +42,16 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s17] 원문: "당시의 시가보다 높은 행사가격을 정하여 주식매입선택권을 부여한 것은 부당행위계산 부인의 대상이 되는 저가양도에 해당하지 않는다" -/
-  a1 : ¬ Below w
+  /-- [s16] 원문: "평가한 원고 회사 주식의 시가가 6,238원이었으므로" -/
+  a1 : Market w 6238 ∧ ∀ m, Market w m → m = 6238
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_type
   simp only [TypeMet, hf.f3]
-  exact ha.a1
+  rintro ⟨m, hm, hlt, -⟩
+  have h := ha.a1.2 m hm
+  have hp := hf.f4
+  omega
 
 #assert_no_extra_axioms holding
 
@@ -56,11 +61,13 @@ def model : World :=
     decreeBefore := some 21302
     form := .transfer
     price := 6300
-    tiesFromTaxpayer := [.officerOrEmployee] }
+    tiesFromTaxpayer := [.officerOrEmployee]
+    comparables := [{ amount := 6238 }]
+    comparableFit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base]⟩, ⟨?_⟩⟩
-  rintro ⟨m, hm, -, -⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, by simp [model, World.base]⟩, ⟨.comparable { amount := 6238 } ⟨by simp [model], rfl, trivial⟩, ?_⟩⟩
+  intro m hm
   cases hm <;> simp_all [model, World.base, ComparableOk]
 
 #assert_no_extra_axioms consistent

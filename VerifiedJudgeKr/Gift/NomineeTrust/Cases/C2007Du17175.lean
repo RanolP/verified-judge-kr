@@ -61,7 +61,7 @@ def model : World :=
     regDate := some 20001231
     returnKind := .assetToTrustor
     returnDate := some 20011109
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -113,7 +113,7 @@ def model : World :=
     lawBefore := some 6780
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
+    ownerOverall := True
     saving := .alsoIntended }
 
 theorem consistent : Findings model ∧ Assessments model := by

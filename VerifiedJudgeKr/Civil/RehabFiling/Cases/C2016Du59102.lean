@@ -35,11 +35,12 @@ structure Findings (w : World) : Prop where
   f2 : w.commence = some 20090716
   /-- [원심 서울고등법원 2016-10-20 선고 2016누47705 · a37] 원문: "원고 등 12개사는 2007. 5.경부터 2011. 7.경까지 사장단·임원급·실무진 모임 등을 통하여 총 6차례에 걸쳐 이면지·골심지 표준가격을"
   상급심에서 파기·배척되지 않음: 원심의 다툼 없는 사실이다(a45). 상고이유는 회생채권과 면책의 법리만 다투었다(s16). -/
-  f3 : w.agreedBefore = some true
+  f3 : ∃ d, w.causeOn = some d ∧ d ≤ 20070531
 
 theorem holding (w : World) (hf : Findings w) : Rehab118 w := by
-  simp only [Rehab118, hf.f1]
-  exact hf.f3
+  obtain ⟨d, hd, hle⟩ := hf.f3
+  simp only [Rehab118, hf.f1, CauseBefore, hd, hf.f2]
+  exact Or.inl (Nat.lt_of_le_of_lt hle (by decide))
 
 #assert_no_extra_axioms holding
 
@@ -48,7 +49,7 @@ def model : World :=
   { World.base with
     cause := some .cartelPart
     commence := some 20090716
-    agreedBefore := some true }
+    causeOn := some 20070520 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

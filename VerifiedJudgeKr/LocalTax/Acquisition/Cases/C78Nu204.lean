@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: post_loss
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "제16 광덕호 선박을 1975.12.27. 준공 취득한 후" -/
   f1 : w.subject = .newBuilding
@@ -35,10 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.postEvent = some .loss
   /-- [s7] 원문: "준공 취득한 후 그를 소유하다가 1976.12.17 동해상에서 폭풍으로 위 선박이 침몰되어" -/
   f4 : w.postAfter = some true
+  /-- [s17] 원문: "원고는 1975.12.27 본건 선박을 원시취득하였다는 것이므로" -/
+  f5 : w.builder
 
-theorem holding (w : World) (hf : Findings w) : ClaimStands w := by
-  refine ⟨hf.f4, ?_⟩
-  simp only [hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ BuildingExcepted w → Liable w ∧ ClaimStands w := by
+  intro he
+  simp only [BuildingExcepted, not_or] at he
+  refine ⟨?_, hf.f4, ?_⟩
+  · simp only [Liable, hf.f1]
+    exact ⟨Or.inl hf.f5, hf.f2, he.1, he.2.1⟩
+  · simp only [hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +53,12 @@ def model : World :=
   { World.base with
     subject := .newBuilding
     usable := True
+    builder := True
     postEvent := some .loss
     postAfter := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

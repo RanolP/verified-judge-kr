@@ -127,36 +127,41 @@
      "name": "f1",
      "src": "s15",
      "quote": "원고는 형식상 소외회사의 주주로 주주명부에 등재되어 있을뿐",
-     "prop": "w.role = .shareholder",
-     "note": "주식회사의 주주명부에 주주로 올라 있다는 사실만 옮겼다."
+     "prop": "w.role = .shareholder"
     },
     {
      "name": "f2",
      "src": "s15",
      "quote": "원고는 형식상 소외회사의 주주로 주주명부에 등재되어 있을뿐",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
-     "note": "원고의 보유는 주주명부에 올라 있는 것으로만 인정됐다(소유 인정이 아님)."
-    }
-   ],
-   "assessments": [
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s15",
-     "quote": "원고는 형식상 소외회사의 주주로 등재되었을 뿐 그 인수주식에 대한 주금납입을 한바 없고",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
-     "note": "원심이 인정하고 대법원이 수긍한 '형식상 주주'라는 인정을 평가(nominal)로 받았다. 증자분에 대해서도 같은 문장이 '이 역시 형식상 소유주식수가 증가한 것일뿐'이라고 한다."
+     "quote": "주식총수에 대한 납입금은 위 백석우 자신이 전액을 마련하여 납입하였고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.otherFunded = some true",
+     "note": "설립 때 주식에 관한 구절이다. 증자분까지 포함해 회사가 \"사실상 이 소외인의 1인 회사\"라고 같은 문장이 인정했다."
+    },
+    {
+     "name": "f4",
+     "src": "s15",
+     "quote": "원고가 새로이 주식을 인수하거나 그 주금을 납입한 사실이 없었으며",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.acquired = some false",
+     "note": "증자분에 관한 구절이다. 설립 때 주식은 \"분산되어 인수된 것처럼 주주명부를 작성하였으나 … 그 인수주식에 대한 주금납입을 한바 없고\"라고 같은 문장이 인정했다."
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "note": "원심 인정을 대법원이 '원심의 위와 같은사실인정과 판단은 정당하고'라고 수긍했다. s15는 원심 소개와 대법원의 수긍이 한 문장이라 judgment로 분류했다. s9~s14는 한 문장(판례 법리)이 조문·판례 인용에서 끊긴 조각들이다. 판결문은 '운영을 실질적으로 지배할 수 있는 위치'도 부정했으나 규칙은 형식상 주주 법리(group_member)만으로 결론을 낸다. 설립 때 주식 수(100,000주 중 원고 5,000주, 형 백석우 45,000주)와 증자 뒤 원고 명의 5,000주 증가는 적혀 있으나 성립일 현재 발행주식총수가 없어 지분율로 옮기지 않았다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
-   "same_case_doctrine": []
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inr ⟨hf.f3 x hx hs e he, hf.f4 x hx hs e he⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { acquired := some false, otherFunded := some true } }]",
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 돈을 낸(실제로 가진) 사람이 따로 있고 원고는 출자·인수한 일이 없다는 인정사실에서 차명 등재 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

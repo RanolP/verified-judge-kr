@@ -380,7 +380,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f3]\n  · simp [Recorded, hf.f4]\n· simp [Unilateral, ha.a3]\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerDiffers := True\nconsent := some true\nreason := .notShown",
+   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerOverall := True\nconsent := some true\nreason := .notShown",
    "note": "이 판결의 명의개서는 다섯 차례(1998, 2000, 2001, 2003, 2004년)다. World는 한 번의 등기등만 담으므로, 적용 법률과 명의개서일이 사실 문장에 함께 적힌 2003. 12. 31. 명의개서분(118,000주)을 대표로 옮겼다. 조세회피 목적은 쟁점 3에서 따로 다룬다. Deemed는 본문 요건만 뜻한다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "strength": {
     "reviewed": "2027-01",
@@ -451,7 +451,7 @@
     "goal": "Deemed w ∧ Has w 4283 19910101",
     "proof": "have _ := hf.f2\nrefine ⟨?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f3]\n  · simp [Recorded, hf.f4]\n· simp [Has, hf.f1]"
    },
-   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerDiffers := True",
+   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerOverall := True",
    "note": "이 판결의 명의개서는 다섯 차례(1998, 2000, 2001, 2003, 2004년)다. World는 한 번의 등기등만 담으므로, 적용 법률과 명의개서일이 사실 문장에 함께 적힌 2003. 12. 31. 명의개서분(118,000주)을 대표로 옮겼다.",
    "same_case_doctrine": []
   },
@@ -508,7 +508,7 @@
     "goal": "NameLent w",
     "proof": "have _ := hf.f2\nrefine ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4]"
    },
-   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerDiffers := True",
+   "model": "lawBefore := some 7010\nregDate := some 20031231\nasset := .share\nrecord := .shareRegister\nownerOverall := True",
    "same_case_doctrine": []
   }
  ]

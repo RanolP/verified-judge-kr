@@ -146,7 +146,11 @@
    "model": "practiceGrounds := [.nonTaxation]",
    "same_case_doctrine": [
     "omission_not_intent"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 비과세관행이 확립되지 않았다는 것뿐이다"
+   }
   }
  ]
 }

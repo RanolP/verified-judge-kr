@@ -39,7 +39,7 @@ structure Assessments (w : World) : Prop where
 def model : World :=
   { World.base with
     asset := .building
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

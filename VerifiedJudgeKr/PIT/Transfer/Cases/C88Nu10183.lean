@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 88누10183-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 있다
-[s11] 원문: "판단한 것은 정당"
+[s11] 원문: "위 부동산의 양도는 자산의 유상양도로서 양도소득세의 과세대상이 된다고 판단한 것은 정당"
 
 이 판결이 스스로 세운 법리로 증명함: alimony
 -/
@@ -29,11 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 부동산" -/
   f1 : w.asset = some .realEstate
-  /-- [s11] 원문: "위자료로 원판시의 이 사건 부동산을 양도" -/
+  /-- [s11] 원문: "협의이혼을 하면서 이에 따른 위자료로 원판시의 이 사건 부동산을 양도하기로 합의한 후 그 다음날 소외인에게 소유권이전등기를 경료한 사실" -/
   f2 : w.form = some .alimony
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

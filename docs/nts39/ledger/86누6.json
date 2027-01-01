@@ -101,19 +101,22 @@
      "name": "a1",
      "src": "s8",
      "quote": "원고를 주주명부상의 형식상 주주로 등재하고, 회사등기부에 이사인양 등재하였으나 원고는 다른 직종에 근무할 뿐 위 소외 회사의 주주 또는 이사로서의 권한을 행사하거나 회사경영에 참여한 바 없는 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "disputed": true
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "s8은 법리, 원심 인정, 대법원의 수긍이 한 문장에 들어 있어 judgment로 분류했다(인정사실 구절은 quote로 집었다). 등재가 납세의무 성립일 현재의 것이라는 날짜 구절은 없다. 원고가 소외인의 처남이라는 사실, 등기부에 이사로 올라 있었다는 사실(형식상)은 증명에 쓰지 않았다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
+   "note": "s8은 법리, 원심 인정, 대법원의 수긍이 한 문장에 들어 있어 judgment로 분류했다(인정사실 구절은 quote로 집었다). 등재가 납세의무 성립일 현재의 것이라는 날짜 구절은 없다. 원고가 소외인의 처남이라는 사실, 등기부에 이사로 올라 있었다는 사실(형식상)은 증명에 쓰지 않았다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다. [2027-01] 소외인이 처남인 원고를 올렸다는 사실은 있으나 주금을 누가 냈는지, 원고가 승낙했거나 알았는지를 말하는 구절이 없어 NameOnly로 풀지 못했다. 원심 판결문은 원문 저장소에 없다.",
    "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

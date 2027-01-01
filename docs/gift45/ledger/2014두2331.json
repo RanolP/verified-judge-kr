@@ -489,7 +489,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· exact ha.a3\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerDiffers := True\nreason := .notShown",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerOverall := True\nreason := .notShown",
    "note": "이 쟁점은 이 사건 각 주식(원고 1, 원고 2 명의) 전부의 실제 소유자·명의신탁 성립에 관한 것인데, 대법원은 원심 판단의 내용을 옮기지 않고 잘못이 없다고만 했다(s17, s18). 원심 판단의 내용은 상고이유 소개 문장(s16)에만 나오므로 전제로 쓰지 않았다. 대법원이 스스로 인정한 사실(s34)과 판단(s45)이 있는 원고 1 명의의 1차 주식을 세계로 삼아 증명했다. 다른 주식(원고 1 명의 2~4차, 원고 2 명의 1·2차)은 이 정리가 말하지 않는다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "strength": {
     "reviewed": "2027-01",
@@ -606,7 +606,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_, ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f6]\n· simp [Recorded, hf.f4]\n· simp [NewTrust, hf.f2]\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 6780\nrecord := .shareRegister\nregDate := some 20011231\nasset := .share\norigin := .boughtBeforeSale\nownerDiffers := True\nreason := .notShown",
+   "model": "lawBefore := some 6780\nrecord := .shareRegister\nregDate := some 20011231\nasset := .share\norigin := .boughtBeforeSale\nownerOverall := True\nreason := .notShown",
    "note": "세계는 원고 1 명의의 3차 주식이다. 4차 주식(s42)은 옮기지 않았다. 결론(과세대상이 될 수 있다, 처분이 적법하다. s45·s46)에 맞춰 본문 요건과 조세회피 목적 단서까지 목표에 넣었다. 합의가 없었다는 주장의 배척(s16~s18)은 쟁점 1에 있다.",
    "strength": {
     "reviewed": "2027-01",

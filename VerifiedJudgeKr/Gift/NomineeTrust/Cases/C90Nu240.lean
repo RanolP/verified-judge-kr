@@ -54,7 +54,7 @@ def model : World :=
   { World.base with
     asset := .land
     record := .landRegistry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨fun h => h, trivial⟩⟩

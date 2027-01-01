@@ -145,13 +145,18 @@
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nmethod := .supplementary\nhardshipShown := some false",
    "note": "원심판결을 파기환송했다. 대법원은 처분이 위법하다고 직접 말하지 않고, 시가 산정 곤란의 입증이 없는데도 처분을 정당하다고 한 원심 판단이 위법하다고 했다. 옛 추출과 같이 unlawful로 두었다. 부분 증명은 '시가 산정 곤란이 성립하지 않으면 보충적 평가는 적법하지 않다'는 규칙 단계의 연결만 보인 것이다. 상속재산의 종류는 판결문에 없다. 과세관청이 기록상 아무 주장·증명도 하지 않았다는 소송 경과를 사실로 받았다. 낸 증거가 모자란다는 평가가 아니다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "hardship_burden"
+   ],
    "goal": "HardshipUnproved w",
    "proof": "refine ⟨hf.f3, fun hd => ?_, hf.f4⟩\nhave hn := hd.1\nsimp [NewLaw, hf.f1] at hn",
    "doctrines_used": [
     "hardship_burden",
     "supplementary_only_if_hard"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -25,15 +25,13 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: security_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "이 사건 부동산의 소유권을 회복하여 가는 방편으로" -/
+  /-- [s8] 원문: "돈 3,200,000원을 담보할 목적에서 매수자 명의를 원고로 함으로써 원고 앞으로 이 사건 부동산의 소유권이전등기가 경료된 사실, 위 소외 1은 원고에게 위 차용금을 일부씩 변제하여 오다가 1989. 여름 경 마지막으로 돈 500,000원을 변제함으로써 위 차용금을 완제하고, 이 사건 부동산의 소유권을 회복하여 가는 방편으로" -/
   f1 : w.form = some .securityReturn
-  /-- [s8] 원문: "담보할 목적에서 매수자 명의를 원고로 함으로써" -/
-  f2 : w.form = some .securityReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +41,7 @@ def model : World :=
     form := some .securityReturn }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

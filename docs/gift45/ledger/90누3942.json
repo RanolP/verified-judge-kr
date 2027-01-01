@@ -163,7 +163,7 @@
     "goal": "Has w 3474 19820101 ∧ Recorded w ∧ w.ownerDiffers",
     "proof": "obtain ⟨d, hd, hge⟩ := hf.f6\nrefine ⟨?_, ?_, ha.a1⟩\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr (Nat.le_trans (by decide) hge)\n· simp [Recorded, hf.f4]"
    },
-   "model": "regDate := some 19870601\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerDiffers := True",
+   "model": "regDate := some 19870601\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨19870601, rfl, by decide⟩⟩, ⟨trivial⟩⟩",
    "note": "옛 값(undetermined)과 같다. s9의 매수·명의신탁 합의·등기 사실은 원심 인정이고 상고이유 제1점과 파기 사유는 법률해석(회피 대상 조세의 범위)에 관한 것이어서 이 사실인정은 파기되지 않았다. 등기일의 상한이 판결문에 없어(매수 시기만 있다) 1997년 전 토지라는 Target w는 부분 증명에 넣지 못했다. 상고이유 제2점(채무면제 증여, s13·s14)은 이 영역의 쟁점이 아니다.",
    "same_case_doctrine": [

@@ -317,6 +317,12 @@ structure World where
   decreeBefore : Option Nat
   -- 과세관청이 토지를 개별공시지가로 평가했다.
   publicPriceUsed : Bool
+  -- 과세관청이 쓴 개별공시지가의 공시기준연도.
+  landPriceYear : Option Nat
+  -- 평가기준일이 속한 해의 1월 1일을 공시기준일로 한 개별공시지가가 평가기준일 뒤에 고시되었는지.
+  yearPriceNoticed : Option Bool
+  -- 비상장주식의 순자산가액을 산정하면서 쓴 그 법인 재산의 가액 자료.
+  netAssetUsed : List Evidence
   -- 증권업협회가 정하는 기준에 따라 매매거래가 정지되거나 투자유의종목으로 지정·고시된 날.
   otcCautionOn : Option Date
   -- 주식 상장 등에 따른 이익(법 제41조의3)
@@ -495,15 +501,18 @@ def FiledOk (w : World) (t : Date) : Prop :=
 inductive MarketValue (w : World) : Evidence → Prop
   /-- 법 제60조 제2항 전단(구 상속세법 시행령 제5조 제1항): 통상 성립된다고 인정되는 가액.
   [법리 illustrative] 시행령 제49조 제1항 각 호는 시가로 볼 수 있는 대표적인 경우의 예시다. 객관적이고 합리적인 방법으로
-  평가한 가액(공신력 있는 감정기관의 감정가액)도 시가다(2000두5098, 2007두23200, 2013두13723, 93누2025). -/
+  평가한 가액(공신력 있는 감정기관의 감정가액)도 시가다(2000두5098, 2007두23200, 2013두13723, 93누2025).
+  그래서 이 생성자는 시행령이 정한 감정기관의 수나 감정의 시기를 묻지 않는다. [법리 court_appraisal] 법원이 재판에서 증거조사로
+  실시한 감정은 그 요건에 구속되지 않는다(2024두54348 [s70-s72], 2024두61780 [s70-s72]). 과세관청이 평가기간 뒤에 받은 감정에는
+  제1항 단서가 따로 있는데, 이 생성자는 누가 의뢰한 감정인지 가르지 않는다. -/
   | general (e : Evidence) : e.own = true → w.sound e → Stable w e → MarketValue w e
   /-- 시행령 제49조 제1항 본문: 평가기간 안의 매매등으로 확인되는 가액. -/
   | decree (e : Evidence) : NewLaw w → e.own = true → KindOk w e → DatesIn w e (InPeriod w) →
       w.sound e → MarketValue w e
   /-- 시행령 제49조 제1항 단서(2005. 1. 1.~): 평가기간 밖의 매매등도 가격변동의 특별한 사정이 없다고 보아
   평가심의위원회의 자문(2016. 2. 5.부터 심의)을 거치면 포함시킬 수 있다.
-  [법리] 가격변동의 특별한 사정이 없다는 요건은 평가기준일부터 가격산정기준일·감정가액평가서 작성일까지의
-  기간에 대해 충족되어야 한다(2024두61780, 2024두31963). -/
+  [법리 special_change] 시간의 경과에 따른 일반적인 가격변동도 가격변동의 특별한 사정에서 빠지지 않는다. 그 요건은 평가기준일부터
+  가격산정기준일·감정가액평가서 작성일까지의 기간에 대해 충족되어야 한다(2024두61780, 2024두54348, 2024두31963, 2025두30615). -/
   | outOfPeriod (e : Evidence) : NewLaw w → 20050101 ≤ w.baseDate → e.own = true → KindOk w e →
       DatesIn w e (OutWindow w) → w.stable e → e.committee = true → w.sound e → MarketValue w e
   /-- 시행령 제49조 제4항(구 제5항, 대통령령 제18177호: 2004. 1. 1.~): 유사 재산의 평가기간 안 매매등 가액.
@@ -584,11 +593,13 @@ def Excluded (w : World) : Prop :=
 
 /-- 보충적 평가를 법리에 어긋나게 했다. `Excluded`처럼 위법 사유이므로 `Lawful`에는 넣지 않는다.
 * [법리 reserve_not_income] 조특법 제4조·제9조의 준비금 환입액은 가공의 익금이어서 순손익액에 가산할 수 없다(2011두22280).
-* [법리] 구 상속세법 제9조 제4항·시행령 제5조의2는 주식 자체가 담보로 제공된 경우에만 적용하고,
-  순자산가액을 산정할 때에는 적용하지 않는다(94누4783, 95누5301). -/
+* [법리 pledge_rule_not_for_net_asset] 구 상속세법 제9조 제4항·시행령 제5조의2는 주식 자체가 담보로 제공된 경우에만 적용하고,
+  순자산가액을 산정할 때에는 적용하지 않는다(94누4783, 95누5301).
+  [법리 net_asset_market_appraisal] 다만 순자산가액은 객관적이고 합리적인 방법으로 평가된 시가감정에 따라 산정할 수 있으므로, 그렇게 쓴
+  가액이 시가이면 담보 특례를 들었다는 것만으로 위법하지 않다(99두8459 [s9-s10]). 그래서 쓴 가액 가운데 시가가 아닌 것이 있어야 한다. -/
 def Misapplied (w : World) : Prop :=
   w.method = .supplementary ∧
-    ((w.asset = .unlistedShare ∧ w.reserveAddedBack = true) ∨ (OldLaw w ∧ w.netAssetPledgeRule = true))
+    ((w.asset = .unlistedShare ∧ w.reserveAddedBack = true) ∨ (OldLaw w ∧ w.netAssetPledgeRule = true ∧ ∃ e, e ∈ w.netAssetUsed ∧ ¬ MarketValue w e))
 
 /-- 과세관청이 경영권과 함께 양도한 거래의 가격을 주식의 시가로 보아 평가했다. `Misapplied`처럼 따로 둔 위법 사유다.
 [법리 control_sale_price] 회사의 발행주식을 경영권과 함께 양도하는 경우의 거래가격은 주식만을 양도하는 경우의 객관적 교환가치를 반영하는
@@ -600,6 +611,15 @@ def ControlPriceMisused (w : World) : Prop :=
 단서(개별공시지가가 없는 토지, 배율방법을 쓰는 지역의 토지)에 해당하는지는 `Excluded`처럼 말하지 않는다. -/
 def LandPriceRight (w : World) : Prop :=
   NewLaw w ∧ w.asset = .land ∧ w.method = .supplementary ∧ w.publicPriceUsed = true ∧ HardToAssess w
+
+/-- 토지를 평가기준일이 속한 해가 아니라 그 전해의 개별공시지가로 평가했다. `Misapplied`처럼 따로 둔 위법 사유다.
+[법리 current_year_land_price] 평가기준일에는 그 해의 개별공시지가가 고시되지 않았더라도, 그 뒤 공시기준일을 그 해 1월 1일로 한
+개별공시지가가 고시되었으면 그것을 기준으로 토지의 가액을 평가하여야 한다(96누4411, 98두16774, 2007두16493).
+구 상속세법 시행령 제5조 제8항이 "직전의" 공시지가를 쓰라고 정한 때에는 그 조항에 따른다(99두2277). 그 조항은 대통령령 제13196호
+(1990. 12. 31.)로 삭제되었다가(2007두16493 [s38]) 제14862호(1995. 12. 30.)로 다시 생겼으므로 그 사이의 상속·증여로 한정했다. -/
+def LandPriceYearWrong (w : World) : Prop :=
+  OldLaw w ∧ 19910101 ≤ w.baseDate ∧ w.baseDate < 19951230 ∧ w.asset = .land ∧ w.method = .supplementary ∧
+    w.yearPriceNoticed = some true ∧ ∃ y, w.landPriceYear = some y ∧ y < w.baseDate / 10000
 
 /-- 개인이 법인에 상장주식을 법인세법상 시가(거래일 최종시세가액)로 양도해 소득세법의 부당행위계산 부인을
 적용하지 않는 경우(소득세법 시행령 제167조 제6항 본문, 법인세법 시행령 제89조 제1항).
@@ -628,18 +648,18 @@ def PledgeLawCovers (w : World) : Prop :=
   OldLaw w ∨ (NewLaw w ∧ (w.cause = .inheritance ∨ 19990101 ≤ w.baseDate))
 
 /-- 등기의 시기로 보아 "저당권 등이 설정된 재산"에 해당한다. 평가기준일 당시를 기준으로 가린다
-([법리] 86누361 [s22-s28], 90누1106 [s11]).
+([법리 pledge_at_base] 86누361 [s22-s28], 90누1106 [s11]).
 * `standing`: 평가기준일 당시 등기가 있었다.
 * `setOn d`: 평가기준일 전에 설정되었다. 상속세 및 증여세법 제66조의 증여이면 다른 특별한 사정이 없는 한 증여일 당일 설정된 것도
   넣는다([법리 pledge_same_day] 2013두1850 [s10]). 그런 사정이 있으면(`special`) 넣지 않는다.
   평가기준일 뒤에 설정된 것은 아니다(90누1106 [s13]). 상속개시일 당일이나 구 상속세법에서 당일 설정된 것은 근거를 찾지 못해 넣지 않았다.
 * `goneBefore n`: 원칙은 평가기준일 당시 유효하게 존재해야 하지만, 구 상속세법에서 증여를 원인으로 한 이전등기와 같은 날 먼저
-  말소되었거나(89누7481 [s9]) 바로 전날 변제로 말소된 경우(91누5891 [s9])는 넣는다. 그보다 앞서 말소된 것은 넣지 않는다.
-91누5891도 "특별한 사정이 없는 한"이라는 유보를 달았다. 말소 쪽에서는 그런 사정이 없다는 것을 이 술어가 말하지 않는다. -/
+  말소된 경우([법리 pledge_gone_same_day] 89누7481 [s9])와, 특별한 사정이 없는 한 바로 전날 변제로 말소된 경우
+  ([법리 pledge_gone_day_before] 91누5891 [s9])는 넣는다. 그보다 앞서 말소된 것은 넣지 않는다. -/
 def PledgeCounts (w : World) : PledgeTiming → Prop
   | .standing => True
   | .setOn d => d < w.baseDate ∨ (d = w.baseDate ∧ w.cause = .gift ∧ NewLaw w ∧ w.special ≠ some true)
-  | .goneBefore n => OldLaw w ∧ w.cause = .gift ∧ n ≤ 1
+  | .goneBefore n => OldLaw w ∧ w.cause = .gift ∧ (n = 0 ∨ (n = 1 ∧ w.special ≠ some true))
 
 /-- 저당권·근저당권이 설정된 재산이다(본문 요건). 근저당권도 저당권의 일종이다([법리] 87누934 [s12-s14], 98두7060).
 채무자와 소유자가 같은지는 묻지 않는다(91누12585 [s8]). 원인무효 등기와 실제가액을 넘는 채권최고액은
@@ -648,9 +668,9 @@ def PledgedProperty (w : World) : Prop :=
   PledgeLawCovers w ∧ ∃ p, w.pledge = some p ∧ PledgeCounts w p
 
 /-- 채권최고액을 그 재산의 가액으로 쓸 수 있다.
-* [법리] 원인무효로 말소되었거나 말소되어야 할 근저당권의 채권최고액은 쓸 수 없다(89누6457 [s14], 92누17365).
-* [법리] 채권최고액이 실제가액보다 크게 정해졌다는 점을 납세의무자가 증명하면 특례에서 벗어난다
-  (91누2137 전원합의체 [s8], 89누7481 [s8]. 86누536 등 반대 판결은 폐기되었다). 모두 구 상속세법 사건이다.
+* [법리 void_pledge] 원인무효로 말소되었거나 말소되어야 할 근저당권의 채권최고액은 쓸 수 없다(89누6457 [s14], 92누17365).
+* [법리 overstated_ceiling] 채권최고액이 실제가액보다 크게 정해졌다는 점을 납세의무자가 증명하면 특례에서 벗어난다
+  (91누2137 전원합의체 [s8], 89누7481 [s8], 90누2390, 94다11835. 86누536 등 반대 판결은 폐기되었다). 모두 구 상속세법 사건이다.
   상속세 및 증여세법 제66조에서도 같은지는 확인하지 못했다. -/
 def ClaimValueApplies (w : World) : Prop :=
   PledgedProperty w ∧ ¬ w.pledgeVoid ∧ ¬ w.claimOverstated
@@ -678,18 +698,20 @@ def ImposedTimeValue (w : World) : Prop :=
   OldLaw w ∧ w.baseDate < 19890101 ∧ w.filedOn = none
 
 /-- 날 `d`에는 과세관청이 재산이 있음을 알았고 세금을 부과할 수 있었다.
-[법리] 신고기간(제20조: 6개월) 안에는 알았더라도 부과할 수 없다(90누6187, 91누4348 [s8]). -/
+[법리 imposable_time] 신고기간(제20조: 6개월) 안에는 알았더라도 부과할 수 없다(90누6187, 91누4348 [s8]). -/
 def ImposableOn (w : World) (d : Date) : Prop :=
   (∃ k, w.knownOn = some k ∧ k ≤ d) ∧ monthsAfter w.baseDate 6 < d
 
-/-- [법리] "부과 당시의 가액"은 과세관청이 재산이 있음을 알고 부과할 수 있었던 때의 가액이다. 현실로 부과한 때 등
-그보다 늦은 때를 골라 평가한 것은 위법하다(90누6187, 91누6931, 92누4840 [s11]). -/
+/-- [법리 imposable_time] "부과 당시의 가액"은 과세관청이 재산이 있음을 알고 부과할 수 있었던 때의 가액이다. 현실로 부과한 때 등
+그보다 늦은 때를 골라 평가한 것은 위법하다(90누6187, 91누6931, 92누4840 [s11]). `Misapplied`처럼 따로 둔 위법 사유다.
+92누4840은 "특별한 사정이 없는 한"이라는 유보를 달았으므로 그런 사정이 있으면(`special`) 이 사유가 없다. -/
 def ValuedTooLate (w : World) : Prop :=
-  ImposedTimeValue w ∧ ∃ d u, ImposableOn w d ∧ w.valuedAsOf = some u ∧ d < u
+  ImposedTimeValue w ∧ w.special ≠ some true ∧ ∃ d u, ImposableOn w d ∧ w.valuedAsOf = some u ∧ d < u
 
 /-- 특정지역 배율방법(구 시행령 제5조 제2항 제1호 가목)을 쓸 수 있는 시점이다: 과세관청이 부과할 수 있는 어느 때라도
 이미 특정지역으로 고시되어 있었다. 과세관청이 재산을 안 날이 나와 있으면 그날 뒤만 보고, 나와 있지 않으면
-신고기간이 지난 모든 날에 고시가 있었어야 한다. 시가를 산정하기 어렵다는 요건은 따로다. -/
+신고기간이 지난 모든 날에 고시가 있었어야 한다. [법리 imposable_time] 신고기간(6개월) 안에는 부과할 수 없으므로 그 기간의 날은 보지
+않는다(90누6187, 91누4348 [s8]). 시가를 산정하기 어렵다는 요건은 따로다. -/
 def ZoneRatioTimely (w : World) : Prop :=
   ImposedTimeValue w ∧ w.zoneRatioUsed = true ∧
     ∃ n, w.zoneNoticeOn = some n ∧
@@ -697,7 +719,8 @@ def ZoneRatioTimely (w : World) : Prop :=
 
 /-! ### 증명책임 -/
 
-/-- [법리] 시가를 산정하기 어려워 보충적 평가방법을 쓸 수밖에 없었다는 점의 증명책임은 과세관청에 있다(86누862).
+/-- [법리 hardship_burden] 시가를 산정하기 어려워 보충적 평가방법을 쓸 수밖에 없었다는 점의 증명책임은 과세관청에 있다(86누862, 94누3032, 90누5795).
+[법리 supplementary_only_if_hard] 보충적 평가방법은 시가를 산정하기 어려울 때에만 쓸 수 있다.
 과세관청이 그 점에 관해 아무 증명도 하지 않았으면 보충적 평가에 따른 처분은 위법하다. 낸 증거가 넉넉한지는 다루지 않는다.
 평가액을 시가로 보는 재산(`DeemedMarket`)이면 이 요건이 없다. -/
 def HardshipUnproved (w : World) : Prop :=
@@ -705,7 +728,7 @@ def HardshipUnproved (w : World) : Prop :=
 
 /-! ### 시가가 오르던 때의 앞선 감정가액 -/
 
-/-- [법리] 부동산 시가가 오르던 때에는 평가기준일에 앞서 한 감정가액이 평가기준일의 시가보다 높다고 할 수 없으므로,
+/-- [법리 rising_market_appraisal] 부동산 시가가 오르던 때에는 평가기준일에 앞서 한 감정가액이 평가기준일의 시가보다 높다고 할 수 없으므로,
 그 사이에 시가의 하락 같은 특별한 사정이 없으면 그 감정가액을 평가기준일의 시가로 본다
 (84누325, 85누301, 88누11544). 이 판결들이 다룬 시기(1980년대까지의 증여·상속)로 한정했다. 판결들은 "근접한" 때의 감정이라는 점을
 들었으므로, 받아들인 간격 가운데 가장 긴 약 1년 9개월(88누11544) 안의 감정으로 한정했다. -/
@@ -765,7 +788,7 @@ def SubsidiaryGoodwillCounts (w : World) : Prop :=
 
 /-- 순자산가액에서 부채로 빼는 세금이다: 평가기준일까지 재산평가액에 들어 있는 소득에 대해 이미 부과되었거나 부과될 것이
 확정적인 법인세 등([법리 tax_debt_certain] 구 상속세법 시행규칙 제5조 제3항 제1호 "상속개시일까지 발생된 소득에 대한 법인세", 90누4136, 96누16308).
-* 아직 익금에 산입되지 않은 준비금에 장래 부과될 세금은 아니다.
+* [법리 reserve_tax_uncertain] 손금에 넣은 준비금처럼 아직 익금에 산입되지 않은 금액에는 법인세가 부과될지 불확실하므로 아니다(90누4136 [s9]).
 * [법리 revaluation_gain_not_debt] 고정자산 평가차익은 익금에 산입하지 않으므로(구 법인세법 제15조 제1항 제5호, 구 자산재평가법 제33조
   제1항) 아니다(96누16308, 2000두5180). 다만 평가기준일 현재 해산이 확정되었으면 청산소득이 된다. -/
 def TaxIsDebt (w : World) : FutureTax → Prop
@@ -877,9 +900,9 @@ def ConvertedCostBarred (w : World) : Prop :=
   NewLaw w ∧ w.cause = .inheritance ∧ w.convertedCost = true ∧ AcquisitionValueKnown w
 
 /-- 상속세 결정 때 정한 가액이 취득가액으로 굳어지지 않아, 상속인이 상속개시 당시의 시가를 내세워 다툴 수 있다.
-[법리] 과세관청이 상속재산을 보충적 평가방법으로 평가했더라도 상속 당시의 시가가 증명되면 그 시가를 기준으로 하고,
+[법리 determined_value_open] 과세관청이 상속재산을 보충적 평가방법으로 평가했더라도 상속 당시의 시가가 증명되면 그 시가를 기준으로 하고,
 세무서장 등이 결정한 가액이 있다는 이유(소득세법 시행령 제163조 제9항 괄호)로 달라지지 않는다. 결정 가액이 객관성과
-합리성을 갖춘 시가로 인정될 때에만 그 괄호가 적용된다(2025두32147 [s22-s23, s27]). 실제로 다른 시가가 있는지는 따로다. -/
+합리성을 갖춘 시가로 인정될 때에만 그 괄호가 적용된다(2025두32147 [s22-s23, s27], 2022두67357 [s26-s27, s32]). 실제로 다른 시가가 있는지는 따로다. -/
 def DeterminedValueContestable (w : World) : Prop :=
   NewLaw w ∧ w.cause = .inheritance ∧ w.determinedCost = true ∧ w.method = .supplementary
 
@@ -887,7 +910,7 @@ def DeterminedValueContestable (w : World) : Prop :=
 
 /-- 과세관청이 신고를 받은 뒤 스스로 감정을 의뢰해 시가를 확인하는 것이 허용된다.
 시행령 제49조 제1항 단서(대통령령 제29533호, 2019. 2. 12.)는 평가기간이 지난 뒤부터 법정결정기한까지의 감정가액도 시가에
-포함할 수 있게 하면서 감정을 의뢰하는 사람을 제한하지 않는다. [법리] 기존 감정가액이 없으면 과세관청이 의뢰한 감정에도
+포함할 수 있게 하면서 감정을 의뢰하는 사람을 제한하지 않는다. [법리 office_appraisal] 기존 감정가액이 없으면 과세관청이 의뢰한 감정에도
 적용되고 조세법률주의·조세평등주의에 어긋나지 않는다(2024두54348 [s23, s30-s31], 2024두61780 [s25, s32-s33]).
 그 감정가액이 시가인지(가격변동, 심의)는 `MarketValue`가 따로 가린다. -/
 def OfficeAppraisalAllowed (w : World) : Prop :=
@@ -1102,6 +1125,9 @@ def World.base : World where
   rentSplit := false
   decreeBefore := none
   publicPriceUsed := false
+  landPriceYear := none
+  yearPriceNoticed := none
+  netAssetUsed := []
   claimValue := none
   jointPledge := false
   special := none

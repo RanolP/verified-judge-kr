@@ -218,6 +218,9 @@
    "doctrines_used": [
     "publication_needs_distribution"
    ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": [
     "publication_needs_distribution"
    ]

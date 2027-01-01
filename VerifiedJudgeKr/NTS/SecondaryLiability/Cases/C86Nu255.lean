@@ -25,17 +25,18 @@ namespace I1
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s14] 원문: "원고가 위 박정재의 사업자체를 포괄적으로 양도받았다기 보다는 그 사업에 사용하던 영업용 재산인 시설물 일체만을 양수하였다고 봄이 상당하므로" -/
-  a1 : ¬ w.comprehensive
+  /-- [s14] 원문: "그 사업에 사용하던 영업용 재산인 시설물 일체만을 양수하였다고 봄이 상당하므로" -/
+  a1 : w.takenOnly = some [.facility, .tools, .vehicle]
 
 theorem holding (w : World) (ha : Assessments w) : ¬ Liable41 w := by
-  exact not_liable41_of_not_comprehensive w ha.a1
+  exact not_liable41_of_part_only w ⟨_, ha.a1, by decide, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
-  World.base
+  { World.base with
+    takenOnly := some [.facility, .tools, .vehicle] }
 
 theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

@@ -22,13 +22,13 @@ namespace I1
 법원의 결론: 개시 전의 원인으로 생긴 회생채권(정리채권)이 아니다
 [s10] 원문: "본건 갑종근로소득세의 조세채권은 본건 정리절차가 개시된 후의 원인으로 생긴 것이라 할 것이니"
 
-이 판결이 스스로 세운 법리로 증명함: tax_accrual
+이 판결이 스스로 세운 법리로 증명함: bonus_notice, tax_accrual
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고에게 원천징수의무가 있다 하여 부과한 것인데" -/
-  f1 : w.cause = some .taxWithheld
+  /-- [s10] 원문: "대표자에게 지급한 것으로 처분한 상여에 따른 소득에 대하여 원고에게 원천징수의무가 있다 하여 부과한 것인데" -/
+  f1 : w.cause = some .bonusNotice
   /-- [s10] 원문: "본건 정리절차가 개시된 1977.4.29" -/
   f2 : w.commence = some 19770429
   /-- [s10] 원문: "소득금액 변동 통지서가 원고에게 송달된 것은 본건 정리절차가 개시된 1977.4.29 이후인 동년 8.16경이라는 것인바" -/
@@ -47,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Rehab118 w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    cause := some .taxWithheld
+    cause := some .bonusNotice
     commence := some 19770429
     causeOn := some 19770816 }
 

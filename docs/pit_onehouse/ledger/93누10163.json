@@ -152,7 +152,12 @@
    "proof": "obtain ⟨p, hp, hpr⟩ := hf.f6\nrefine ⟨by simp [SubjectOk, hf.f3], single_of_alone w (alone_of_nil w hf.f7), 19900514, ?_, ?_⟩\n· exact Or.inl ⟨hf.f2, Or.inl (by simp [hf.f3])⟩\n· simp only [PeriodBy]\n  refine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f1, hf.f2], by simp [Off, hf.f1, hf.f2], Or.inl ⟨?_, ?_⟩⟩))\n  · exact Or.inr ⟨hf.f4, p, hpr, Or.inl (by omega)⟩\n  · exact ⟨19780222, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩",
    "model": "decreeBefore := some 13194\ntransfer := some 19900514\nrebuilt := true\npriorAcquired := some 19780222\npriorResMonths := some 58",
    "note": "법원이 판단한 대로 신·구주택의 거주기간을 통산하여 3년 거주 요건(구 시행령 제15조 제1항 본문, 영 제12509호)을 증명했다. 종전주택에서의 거주만으로 3년을 넘는다. 영 제13194호 전 양도분에 대한 통산은 판례 법리(rebuild_aggregate)다. 신주택의 완공일은 판결문에 없어 acquired는 적지 않았다.",
-   "same_case_doctrine": []
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "rebuild_aggregate"
+   ]
   }
  ]
 }

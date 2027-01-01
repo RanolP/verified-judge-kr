@@ -142,32 +142,38 @@
     },
     {
      "name": "f2",
-     "src": "s12",
-     "quote": "나이트클럽의 임차권",
-     "prop": "w.asset = some .storeTenancy"
+     "src": "s10",
+     "quote": "소외 최인규와 나이트클럽을 동업으로 운영하기로 약정하고 소외 서주관광개발주식회사로부터 같은회사 소유의 파레스호텔 지하 1층 나이트클럽을 임차인 명의는 위 최인규로 하여 원판시 임대차계약을 체결하였다가",
+     "prop": "w.asset = some .partnershipLease"
     },
     {
      "name": "f3",
      "src": "s10",
-     "quote": "원고들은 위 동업관계에서 탈퇴하고",
+     "quote": "원고들은 위 동업관계에서 탈퇴하고 그 지분합계 55퍼센트를 최 인규가 인수하였으며 그 대가로 최인규는 원고들에게 금 400,000,000원을 지급하고",
      "prop": "w.form = some .partnershipWithdrawal"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "tenancy"
+    "withdrawal",
+    "lease_share"
    ],
-   "model": "date := some 19840619\nasset := some .storeTenancy\nform := some .partnershipWithdrawal",
+   "model": "date := some 19840619\nasset := some .partnershipLease\nform := some .partnershipWithdrawal",
    "conclusion": {
     "src": "s18",
     "quote": "같은 취지의 원심판결은 정당"
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
+   "proof": "exact ⟨by simp [InScope, hf.f1, hf.f2], by simp [Onerous, hf.f3]⟩",
    "same_case_doctrine": [
-    "tenancy"
-   ]
+    "lease_share",
+    "withdrawal"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12~s19가 판단한 것은 조합원의 지분이 과세대상 자산인지와 탈퇴하며 받은 돈이 양도의 대가인지뿐이고 해제·무효·명의신탁은 주장도 판단도 없다."
+   }
   }
  ]
 }

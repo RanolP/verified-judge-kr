@@ -134,14 +134,18 @@
    "assessments": [],
    "status": "proved",
    "same_case_doctrine": [
-    "writeoff_not_retro"
+    "writeoff_revocation"
    ],
-   "goal": "WriteoffRetroBreach w",
+   "goal": "WriteoffRevocationBreach w",
    "proof": "exact ⟨⟨_, hf.f1, by decide, by decide⟩, hf.f2⟩",
    "model": "writeoffOn := some 19980626\nrevokedForNewProperty := some true",
    "doctrines_used": [
-    "writeoff_not_retro"
-   ]
+    "writeoff_revocation"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "목표는 구 국세징수법 제86조 제2항에 어긋난 취소라는 것이고 s12의 결론과 같다. 불소급의 원칙에도 어긋난다는 설명(s11)은 목표에 넣지 않았다."
   }
  ]
 }

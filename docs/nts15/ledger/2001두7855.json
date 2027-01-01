@@ -209,7 +209,11 @@
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
    "model": "practiceGrounds := [.nonTaxation]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20의 결론은 비과세관행이 성립하지 않았다는 것뿐이다. 신의칙은 쟁점 1이 다룬다"
+   }
   }
  ]
 }

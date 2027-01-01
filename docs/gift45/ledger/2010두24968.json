@@ -212,7 +212,7 @@
     "goal": "Has w 4283 19910101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· rcases hf.f1 with h | h <;> simp [Has, h]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 5193\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 5193\nasset := .share\nownerOverall := True",
    "note": "부분 증명: 단서(조세회피 목적 요건)가 있는 버전의 법률이 적용된다는 것, 대상 재산, 실제소유자가 다르다는 판단.",
    "same_case_doctrine": []
   }

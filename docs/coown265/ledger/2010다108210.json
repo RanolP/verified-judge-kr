@@ -136,17 +136,28 @@
      "src": "s9",
      "quote": "그 대지에 관한 사용·수익을 전혀 하지 못하고 있는 원고들",
      "prop": "w.claimantUsesNone = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "피고들은 2007. 4. 13. 이전에 각기 그 구분소유 건물과 함께 이 사건 토지에 대한 공유지분을 취득한 사실",
+     "prop": "w.unitLand = some true"
     }
    ],
-   "goal": "GainElements w",
+   "goal": "w.claimantConsented ≠ some true → UnitLandGainAt 20220824 w",
    "doctrines_used": [
-    "coowner_gain"
+    "unit_land_gain"
    ],
    "status": "proved",
-   "note": "약한 목표다. 원고들이 무상 사용에 동의하지 않았다고 인정한 구절이 없어 UnjustGain은 증명하지 않았다. 구분소유자가 지분 비율과 관계없이 대지를 쓸 권원이 있다는 항변을 물리친 이유는 규칙에 없다.",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true",
-   "same_case_doctrine": []
+   "note": "약한 목표다. 이 해석은 2022. 8. 25. 선고 2017다257067 전원합의체 판결이 적정 대지지분을 가진 구분소유자에 관한 범위에서 바꾸어, 그 전날까지의 해석으로만 말한다. 피고들이 적정 대지지분을 가졌는지는 판결문에 없다.",
+   "proof": "intro h\nexact ⟨by decide, hf.f5, hf.f1, hf.f2, hf.f3, hf.f4, h⟩",
+   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true\nunitLand := some true",
+   "same_case_doctrine": [
+    "unit_land_gain"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010다108210-2",

@@ -119,19 +119,19 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "자산을 출연함과 동시에 채무를 인수시킨 것은 부담부증여",
+     "quote": "병원 경영에 제공된 9,799,491,948원 상당의 각종 자산 및 병원 경영과 관련하여 생긴 3,448,694,516원 상당의 채무를 이 의료법인에 출연하여",
      "prop": "w.form = some .burdenedGift"
     },
     {
      "name": "f4",
      "src": "s12",
-     "quote": "채무를 이 의료법인에 출연",
+     "quote": "3,448,694,516원 상당의 채무를 이 의료법인에 출연하여",
      "prop": "w.debtAssumed = true"
     },
     {
      "name": "f5",
      "src": "s12",
-     "quote": "의료법인 △△의료재단",
+     "quote": "의료법인 △△의료재단을 설립하고",
      "prop": "w.recipient = some .corporation"
     }
    ],
@@ -147,10 +147,14 @@
    "note": "변제 불능이 명백한지는 판결문에 없어 조건부.",
    "status": "proved",
    "goal": "w.evidentNonPayment = false → TransferMet w",
-   "proof": "intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]",
+   "proof": "intro h; exact ⟨by simp [InScope, hf.f2], by simp [Onerous, BurdenedDebtPart, h, hf.f1, hf.f3, hf.f4, hf.f5]⟩",
    "same_case_doctrine": [
     "burdened_gift"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 공익 목적의 출연이어도 인수채무액이 양도인지(s9·s10)다. 수증자가 갚지 못할 것이 명백하다는 사정과 해제·무효는 주장도 판단도 없다. 가액 산정(s11·s14)은 다른 쟁점이다."
+   }
   }
  ]
 }

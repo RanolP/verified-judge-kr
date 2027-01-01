@@ -25,22 +25,24 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: sculpture_copy
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s15] 원문: "이 사건 조형물을 제작하였다고 보아" -/
+  /-- [s12] 원문: "이 사건 도안에 따라 원심 판시 이 사건 조형물을 제작한 것" -/
   f1 : w.madeSculptureFromDrawing
-  /-- [s15] 원문: "허락을 받지 않은 채" -/
+  /-- [s15] 원문: "피고인이 피해자로부터 이 사건 도안을 양수하거나 허락을 받지 않은 채" -/
   f2 : ¬ w.holderLicense
+  /-- [s15] 원문: "피고인이 피해자로부터 이 사건 도안을 양수하거나 허락을 받지 않은 채" -/
+  f3 : w.notTransferredToUser
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "피해자의 원심 판시 이 사건 도안" -/
   a1 : w.workUndisputed
   /-- [s12] 원문: "피해자의 원심 판시 이 사건 도안" -/
-  a2 : w.holderUndisputed
+  a2 : w.originallyClaimants
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .reproduction := by
-  exact ⟨.undisputed ha.a1, .undisputed ha.a2, .sculpture hf.f1, .noLicense hf.f2⟩
+  exact ⟨.undisputed ha.a1, .notTransferred ha.a2 hf.f3, .sculpture hf.f1, .noLicense hf.f2⟩
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +51,12 @@ def model : World :=
   { World.base with
     madeSculptureFromDrawing := True
     holderLicense := False
+    notTransferredToUser := True
     workUndisputed := True
-    holderUndisputed := True }
+    originallyClaimants := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

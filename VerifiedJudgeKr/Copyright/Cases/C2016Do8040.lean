@@ -25,32 +25,32 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: link_aiding
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
+  /-- [s11] 원문: "성명불상자들은 저작재산권자의 이용허락 없이 해외 인터넷 동영상 공유사이트에 영화·방송프로그램 등 공소사실 기재 영상저작물을 업로드하여" -/
+  f1 : w.othersUploadedWithoutLicense
+  /-- [s12] 원문: "이 사건 사이트의 이용자들로 하여금 링크를 통해 위 영상저작물에 용이하게 접근할 수 있도록 하였다" -/
+  f2 : w.linkGaveEasyAccess
   /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에 그러한 범행을 알면서도" -/
-  f2 : w.knewInfringementWhileLinking
+  f3 : w.knewInfringementWhileLinking
   /-- [s13] 원문: "링크를 공중에게 계속적으로 제공하면서 배너 광고를 통해 수익을 얻는" -/
-  f3 : w.postedInfringingLinksForProfit
+  f4 : w.postedInfringingLinksForProfit
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "공중송신권 침해행위가 계속되는 중에" -/
-  a1 : w.principalInfringementOngoing
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AidingByLink w := by
-  exact .commercialLinking ha.a1 hf.f2 hf.f3
+theorem holding (w : World) (hf : Findings w) : AidingByLink w := by
+  exact .commercialLinking (.stillPosted hf.f1 hf.f2) hf.f3 hf.f4 hf.f2
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    principalInfringementOngoing := True
+    othersUploadedWithoutLicense := True
+    linkGaveEasyAccess := True
     knewInfringementWhileLinking := True
     postedInfringingLinksForProfit := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

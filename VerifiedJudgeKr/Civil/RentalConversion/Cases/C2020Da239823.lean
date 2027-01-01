@@ -82,9 +82,9 @@ structure Findings (w : World) : Prop where
   상급심이 수긍함: [s35] "위 원고들 등에 대한 우선 분양전환 자격을 인정한 결론은 정당한 것으로 수긍할 수 있고, 자유심증주의의 한계를 일탈하거나" -/
   f8 : w.ownedAtConv = some false
 
-theorem holding (w : World) (hf : Findings w) : Eligible w := by
+theorem holding (w : World) (hf : Findings w) : Governs w .act2008 ∧ Eligible w := by
   have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]
-  refine ⟨hf.f1, Or.inr ⟨?_, Or.inl ⟨.act2008, hg, fun h => absurd h hf.f4, by simp [HouseholderReq], Or.inl ⟨hf.f5, hf.f6, hf.f7, hf.f8⟩⟩⟩⟩
+  refine ⟨hg, hf.f1, Or.inr ⟨?_, Or.inl ⟨.act2008, hg, fun h => absurd h hf.f4, by simp [HouseholderReq], Or.inl ⟨hf.f5, Or.inl hf.f6, hf.f7, hf.f8⟩⟩⟩⟩
   rintro (h | h) <;> exact absurd (governs_unique w hg h) (by decide)
 
 #assert_no_extra_axioms holding

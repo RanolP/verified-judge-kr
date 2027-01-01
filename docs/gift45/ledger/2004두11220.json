@@ -165,7 +165,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 5582\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 5582\nasset := .share\nownerOverall := True",
    "same_case_doctrine": [
     "avoidance_burden"
    ]

@@ -216,7 +216,11 @@
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_statement_only w (by simp [hf.f1])",
    "model": "practiceGrounds := [.statement]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론은 비과세의 관행이 확립되지 않았다는 것뿐이다. 신의칙은 쟁점 1이 다룬다"
+   }
   }
  ]
 }

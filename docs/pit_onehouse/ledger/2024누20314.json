@@ -431,6 +431,9 @@
    "model": "decreeBefore := some 32654\ntransfer := some 20211126\nacquired := some 20170420\nothers := [{ acquired := some 20151207, disposed := some 20210113 }, { acquired := some 20190419 }]",
    "consistent_proof": "refine ⟨?_, ?_, ?_, ⟨some 20151207, some 20210113, ?_⟩, ⟨{ acquired := some 20151207, disposed := some 20210113 }, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> simp [model, World.base]",
    "note": "양도일 현재 세대의 다른 주택은 ㉢주택 하나이고(㉠주택은 2021. 1. 13. 처분), ㉢주택 취득 당시 세대가 ㉠주택도 가지고 있었으므로 일시적 2주택 특례(SoleAt)가 성립하지 않는다. 법원이 가정적으로 덧붙인 제154조 제5항 단서의 보유기간 기산일 판단(s45)과 신뢰보호원칙 판단은 증명에 쓰지 않았다. 날짜는 모두 소유권이전등기일이다(f3의 note).",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": []
   }
  ]

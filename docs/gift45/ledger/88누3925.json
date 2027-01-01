@@ -182,7 +182,7 @@
     "goal": "NameLent w",
     "proof": "have _ := hf.f6\nhave _ := hf.f7\nrefine ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f2, hf.f5]\n· simp [Target, hf.f3, Lacks, hf.f1, hf.f5]\n· simp [Recorded, hf.f4]"
    },
-   "model": "asset := .building\nrecord := .landRegistry\nregDate := some 19851221\nconsent := some true\nreturnDate := some 19851221\nownerDiffers := True",
+   "model": "asset := .building\nrecord := .landRegistry\nregDate := some 19851221\nconsent := some true\nreturnDate := some 19851221\nownerOverall := True",
    "note": "s13은 대법원이 원심 확정 사실과 등기부등본 기재로 인정한 사실이다. 옛 값은 avoidance := some false였으나 판결문에 조세회피 목적 유무를 판단한 구절이 없어 따르지 않았다. 조합 앞 이전등기를 returnKind(.assetToTrustor: 명의신탁을 해지하고 돌려줌)로 옮기지는 않았다(해지라는 구절이 없다). 날짜만 옮겼다.",
    "same_case_doctrine": []
   }

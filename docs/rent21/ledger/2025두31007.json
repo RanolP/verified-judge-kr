@@ -392,7 +392,10 @@
    ],
    "goal": "w.objection ≠ none ∧ ¬ ObjectionRelevant w",
    "proof": "refine ⟨by simp [hf.f1], ?_⟩\nrintro ⟨o, ho, hr⟩\nrw [hf.f1] at ho\ncases ho\nexact hr",
-   "note": "앞선 판결 2012두20304의 법리로 증명했다."
+   "note": "앞선 판결 2012두20304의 법리로 증명했다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

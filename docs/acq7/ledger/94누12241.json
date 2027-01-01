@@ -108,7 +108,7 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "원고 회사의 사업편의를 위하여 원고 회사명의로 경료되었음",
+     "quote": "대여시설이용자인 원고 회사의 사업편의를 위하여 원고 회사명의로 경료되었음",
      "prop": "w.leaseConvenienceName"
     }
    ],
@@ -117,11 +117,14 @@
    "doctrines_used": [
     "lease_name"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]",
+   "proof": "simp [Liable, PropertyLiable, Void, hf.f1, hf.f2]",
    "model": "subject := .property\nleaseConvenienceName := True",
    "same_case_doctrine": [
     "lease_name"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

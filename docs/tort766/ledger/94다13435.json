@@ -119,24 +119,42 @@
      "quote": "1990.11.15. 예비적청구로서 이  사건 손해배상청구소송을 추가하여",
      "prop": "w.claimDate = some 19901115",
      "note": "원심 인정(대법원이 s15 끝에서 수긍). 손해배상청구 자체를 재판상 청구한 날이다. 1989.10.23.의 소는 환매권에 기한 소유권이전등기청구여서 이 청구권의 행사일로 옮기지 않았다(그 소가 재판상 청구에 포함된다는 것은 법원의 평가다)."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "피고의 행위가 원고들에게  불법행위로 되는 시점은 피고가 이 사건 각 토지를 위 △△학원에게 매도하여 소유권이전등기를 경료함으로써  원고들의 환매권을 상실시킨 때로 보아야 할 것이므로",
-     "prop": "∀ t, w.tortOn t → 19870101 ≤ t ∧ t ≤ 19870131",
-     "note": "대법원의 기산점 판단. 소유권이전등기를 경료한 때의 날짜는 s9의 '소유권이전등기절차를 경료하여 준 1987.1.19. 무렵'(원심 인정, 대법원 수긍)에 있다. '1987.1.19. 무렵'은 그 달의 범위로 옮겼다."
+     "name": "f2",
+     "src": "s9",
+     "quote": "소유권이전등기절차를 경료하여 준 1987.1.19. 무렵",
+     "prop": "∃ x, w.repurchaseLostOn = some x ∧ 19870101 ≤ x ∧ x ≤ 19870131",
+     "note": "피고가 환매권 통지나 공고를 하지 않은 채 토지를 매도해 소유권이전등기를 해 줌으로써 원고들의 환매권을 박탈했다고 원심이 인정한 때다(같은 문장). '무렵'이어서 그 달의 범위로 옮겼다. 대법원이 같은 문장에서 수긍했다."
     }
    ],
-   "goal": "¬ LongLapsed w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "LongInTime w",
+   "doctrines_used": [
+    "realized",
+    "repurchase_loss"
+   ],
    "status": "proved",
-   "note": "법원이 판단한 것은 민법 제766조 제2항의 장기 기간뿐이어서 요건 목표 ¬ LongLapsed w를 증명했다. 당사자가 국가인지는 옮기지 않았고, 장기 기간이 5년이든 10년이든 성립하도록 증명했다.",
-   "proof": "refine not_long_of_tort w 19901115 hf.f1 (fun t ht => ?_)\nhave h5 : 19901115 ≤ addYears t 5 := le_addYears_of_le (ha.a1 t ht).1 (by decide)\nunfold longYears\nsplit\n· exact h5\n· exact Nat.le_trans h5 (by unfold addYears; omega)",
-   "model": "claimDate := some 19901115\ntortOn := fun d => d = 19870119",
-   "same_case_doctrine": []
+   "note": "당사자가 국가인지는 옮기지 않았고, 장기 기간이 5년이든 10년이든 성립하도록 증명했다. 뒤의 판결(2015다238963)은 토지가 제3자에게 넘어가도 환매권이 남는 경우가 있다고 하지만, 그러면 기산점이 더 늦어질 뿐 결론은 같다.",
+   "proof": "obtain ⟨x, hx, h1, _⟩ := hf.f2\nrefine ⟨19901115, hf.f1, not_longDone_of_unrealized (n := x) (fun e he => .repurchase _ hx he) ?_⟩\nexact Nat.le_trans (le_addYears_of_le (n := 5) h1 (by decide)) (Nat.add_le_add_left (Nat.mul_le_mul_right _ (five_le_longYears w)) _)",
+   "model": "claimDate := some 19901115\nrepurchaseLostOn := some 19870119",
+   "same_case_doctrine": [
+    "repurchase_loss"
+   ],
+   "consistent_proof": "exact ⟨rfl, ⟨19870119, rfl, by decide, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 상고이유 제1점과 s11·s12의 결론이 민법 제766조 제2항의 10년이 지났다는 주장의 당부뿐이다. 단기시효는 s14·s15에서 따로 판단했다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   },
   {
    "id": "94다13435-3",

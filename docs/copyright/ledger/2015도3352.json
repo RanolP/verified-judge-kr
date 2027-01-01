@@ -233,20 +233,28 @@
      "src": "s24",
      "quote": "무력화 장치가 사용된 사정을 모르는 노래방 영업주들로 하여금",
      "prop": "w.usedCircumventionDevice",
-     "note": "장치의 제조·판매는 [s15]. 영업주의 공연에 그 장치가 쓰였다는 이 법원의 설시."
+     "note": "영업주의 공연에 그 장치가 쓰였다는 이 법원의 설시."
     },
     {
      "name": "f2",
-     "src": "s23",
-     "quote": "실제로 공연행위를 한 사람은 공소외 노래방 영업주들",
-     "prop": "w.karaokeRoomPlayed"
-    },
-    {
-     "name": "f3",
      "src": "s19",
      "quote": "음악저작권협회로부터 신곡의 판매 수량에 관계없이 정액제로 공연행위에 대하여 허락을 받은",
      "prop": "w.managedByClaimant",
      "note": "협회가 공연 허락을 내주는 대상이라는 이 법원의 설시."
+    },
+    {
+     "name": "f3",
+     "src": "s23",
+     "quote": "이들에게 무력화 장치를 공급한 것에 불과한 피고인들",
+     "prop": "w.suppliedCircumventionDevice",
+     "note": "제조·판매의 내용은 [s15]."
+    },
+    {
+     "name": "f4",
+     "src": "s24",
+     "quote": "무력화 장치가 사용된 사정을 모르는 노래방 영업주들",
+     "prop": "w.performersUnawareOfDevice",
+     "note": "[s23]도 영업주들이 알고 있었다고 볼 만한 사정이 없다고 한다."
     }
    ],
    "assessments": [
@@ -254,35 +262,50 @@
      "name": "a1",
      "src": "s19",
      "quote": "이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것",
-     "prop": "w.licensePremisedOnProtection"
+     "prop": "w.licensePremisedOnProtection",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s13",
      "quote": "음악저작물의 복제·배포에 관한 이용허락",
      "prop": "w.workUndisputed",
+     "disputed": false,
      "note": "음악저작물의 저작물성은 다투어지지 않았다."
+    },
+    {
+     "name": "a3",
+     "src": "s23",
+     "quote": "실제로 공연행위를 한 사람은 공소외 노래방 영업주들",
+     "prop": "w.karaokeRoomPlayed",
+     "disputed": true,
+     "note": "노래방에서 기기로 재생하게 했다는 사실을 따로 적은 문장이 없고 \"공연\"이라는 말로만 적혀 있어 판단으로 받는다."
     }
    ],
-   "model": "usedCircumventionDevice := True\nkaraokeRoomPlayed := True\nmanagedByClaimant := True\nlicensePremisedOnProtection := True\nworkUndisputed := True",
+   "model": "usedCircumventionDevice := True\nmanagedByClaimant := True\nsuppliedCircumventionDevice := True\nperformersUnawareOfDevice := True\nlicensePremisedOnProtection := True\nworkUndisputed := True\nkaraokeRoomPlayed := True",
    "status": "proved",
-   "goal": "UnlawfulAct w .performance",
-   "proof": "exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩",
+   "goal": "UnlawfulAct w .performance ∧ IndirectPrincipal w",
+   "proof": "have h : UnlawfulAct w .performance := ⟨.undisputed ha.a2, .managed hf.f2, .karaoke ha.a3, .circumvented ha.a1 hf.f1⟩\nexact ⟨h, .unawarePerformers h hf.f3 hf.f4⟩",
    "doctrines_used": [
     "circumvented_license",
-    "karaoke_perf"
+    "karaoke_perf",
+    "indirect_principal"
    ],
-   "note": "증명하는 것은 영업주의 공연이 침해라는 점이다. 피고인들의 간접정범 성립(영업주의 부지, 고의)은 목표에 없다. 형사 사건이고 범의는 모델에 넣지 않아 위법행위까지만 보인다(약한 목표).",
-   "same_case_doctrine": [
-    "circumvented_license"
-   ],
+   "note": "영업주의 공연이 침해이고, 장치를 공급한 피고인들이 그 간접정범이라는 것까지 증명한다. 피고인들의 고의와 공모는 모델에 없다(약한 목표).",
    "act": {
     "acts": [
      "performance"
     ],
     "src": "s26",
     "quote": "공연권 침해"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "circumvented_license",
+    "indirect_principal"
+   ]
   }
  ]
 }

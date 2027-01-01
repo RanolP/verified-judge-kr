@@ -138,7 +138,7 @@
    "unproved_reason": "관리인이 채권을 알았거나 쉽게 알 수 있었다(trusteeKnew)는 구절이 없다. 판결은 \"기재할 의무를 이행하지 않았\"다고만 하고, 관리인의 인식은 법리 문장(s9)에만 나온다.",
    "partial": {
     "goal": "w.trusteeKnew → DueProcess w",
-    "proof": "intro hk\nexact ⟨hf.f1, hf.f3, hk, hf.f2⟩"
+    "proof": "intro hk\nexact ⟨hf.f1, hf.f3, Or.inl hk, hf.f2⟩"
    },
    "note": "원심의 판단(s11)을 s12가 수긍했다.",
    "same_case_doctrine": []

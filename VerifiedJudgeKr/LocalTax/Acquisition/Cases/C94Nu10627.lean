@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s10] 원문: "이미 이 사건 토지에 대하여 취득세부과대상이 되는 “취득”을 한 것으로 보는데는 아무런 지장이 없다"
+
+이 판결이 스스로 세운 법리로 증명함: named_buyer
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -35,7 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.paidInFull
 
 theorem holding (w : World) (hf : Findings w) : Acquired w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
+  simp only [Acquired, hf.f2]
+  exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩
 
 #assert_no_extra_axioms holding
 

@@ -225,16 +225,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "same_basis_effect"
+    "same_basis_effect",
+    "principal_interest"
    ],
    "status": "proved",
    "model": "leftParts := [.namedPrincipal, .delayInterest]",
    "same_case_doctrine": [
     "same_basis_effect"
    ],
-   "goal": "EffectRemains w",
-   "proof": "refine ⟨by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩\nrw [hf.f1]\nintro p hp\nsimp at hp\nexact hp.elim Or.inl fun h => Or.inr (Or.inl h)",
-   "note": "남은 원금과 지연손해금에 가압류의 보전 효력이 미친다는 것까지인 약한 목표다. 신청인이 이 부분에 든 취소사유를 특정하는 구절이 없어 ¬ CancelGround로 적지 않았다. 지연손해금의 청구기초가 원금과 같다는 것은 원심 판단을 전제로 받지 않고 95다22788의 법리에서 끌어냈다."
+   "goal": "¬ w.exceptional → EffectRemains w",
+   "proof": "intro he\nrefine ⟨he, by rw [hf.f1]; exact List.mem_cons_self _ _, ?_⟩\nrw [hf.f1]\nintro p hp\nsimp at hp\nexact hp.elim Or.inl fun h => Or.inr (Or.inl h)",
+   "note": "남은 원금과 지연손해금에 가압류의 보전 효력이 미친다는 것이 이 쟁점의 결론 그대로다(보전의 필요성 소멸은 다른 상고이유다). 지연손해금의 청구기초가 원금과 같다는 것은 원심 판단을 전제로 받지 않고 95다22788의 법리에서 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론이 남은 원금과 지연손해금에 여전히 보전의 효력이 미친다는 것뿐이고, 법리(s15)가 남겨 둔 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

@@ -188,7 +188,8 @@
      "name": "f2",
      "src": "s25",
      "quote": "위 확정판결에서 피신청인이 패소한 부분은 그 패소판결의 확정으로",
-     "prop": "w.circumstance = some .lostFinal"
+     "prop": "∃ base pending, w.circumstance = some (.lostFinalFor base pending)",
+     "note": "기각 이유의 자세한 내용은 판결문에 없어 정하지 않고 열어 두었다."
     },
     {
      "name": "f3",
@@ -201,26 +202,30 @@
      "src": "s17",
      "quote": "부동산에 관하여 가압류결정",
      "prop": "w.form = some .decision"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s25",
-     "quote": "위 확정판결에서 피신청인이 패소한 부분은 그 패소판결의 확정으로, 피신청인이 승소한 부분은 신청인의 변제공탁으로 각 보전의 필요성 및 피보전권리가 소멸하여",
-     "prop": "¬ w.notYetAccrued",
-     "note": "패소 확정으로 피보전권리가 소멸했다고 했으므로 아직 발생하지 않았다는 이유뿐인 패소가 아니다. 피신청인은 나머지 225,105,756원만 남았다고 다투었고(s23) 이 부분은 다투지 않았다."
+     "quote": "대출에 관하여 저지른 배임행위로 인한 부분인 210,630,000원만을 일부 청구하는 것으로",
+     "prop": "w.securedOnEvent = false",
+     "note": "이미 저지른 배임행위로 생긴 손해의 신원보증채권이지, 앞으로 어떤 일이 생기면 발생할 청구권이 아니다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "lost_final"
+    "lost_final",
+    "future_claim_reason"
    ],
    "status": "proved",
-   "model": "ground := some .changed\ncircumstance := some .lostFinal\nmeasure := some .attachment\nform := some .decision\nnotYetAccrued := False",
+   "model": "ground := some .changed\ncircumstance := some (.lostFinalFor true false)\nmeasure := some .attachment\nform := some .decision\nsecuredOnEvent := false",
    "goal": "CancelGround w",
-   "proof": "simp only [CancelGround, hf.f1, Changed, hf.f2]\nexact ha.a1",
+   "proof": "obtain ⟨b, p, h⟩ := hf.f2\nsimp [CancelGround, hf.f1, Changed, h, hf.f5]",
    "note": "확정판결의 심판대상 210,630,000원 가운데 피신청인이 패소한 부분에 관한 쟁점이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "exact ⟨rfl, ⟨true, false, rfl⟩, rfl, rfl, rfl⟩"
   },
   {
    "id": "2005나4664-2",
@@ -241,9 +246,10 @@
     },
     {
      "name": "f2",
-     "src": "s25",
-     "quote": "신청인이 위 확정판결에 따른 금액을 변제공탁한 사실은 위에서 본 바와 같은바",
-     "prop": "w.circumstance = some .claimGone"
+     "src": "s20",
+     "quote": "신청인은 2005. 2. 23. 피신청인의 수령거절을 이유로, 위 확정판결에서 지급을 명한 4,000만 원 및 이에 대한 그 때까지의 지연손해금 7,989,040원, 합계 47,989,040원을 변제공탁하였다",
+     "prop": "w.circumstance = some .securedDeposited",
+     "note": "다툼 없는 사실로 인정됐다(s21). 확정판결의 이율(2003. 2. 11.부터 연 5%, 2004. 7. 1.부터 연 20%)로 2005. 2. 23.까지 셈하면 4,000만 원의 지연손해금은 7,989,040원이라 전액이다. 피신청인도 그 부분이 소멸했다고 했다(s23)."
     },
     {
      "name": "f3",
@@ -258,24 +264,28 @@
      "prop": "w.form = some .decision"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s25",
-     "quote": "피신청인이 승소한 부분은 신청인의 변제공탁으로 각 보전의 필요성 및 피보전권리가 소멸하여",
-     "prop": "w.claimExtinguished",
-     "note": "피신청인도 확정판결에 따른 금액은 변제공탁으로 소멸했다고 하면서 나머지 채권만 남았다고 다투었으므로(s23) 이 부분의 소멸은 다툼이 아니다."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
-    "claim_gone"
+    "paid_no_diversion"
    ],
    "status": "proved",
-   "model": "ground := some .changed\ncircumstance := some .claimGone\nmeasure := some .attachment\nform := some .decision\nclaimExtinguished := True",
+   "model": "ground := some .changed\ncircumstance := some .securedDeposited\nmeasure := some .attachment\nform := some .decision",
    "goal": "CancelGround w",
-   "proof": "simp only [CancelGround, hf.f1, Changed, hf.f2]\nexact ha.a1",
+   "proof": "simp [CancelGround, hf.f1, Changed, hf.f2]",
    "note": "확정판결에서 피신청인이 승소한 부분에 관한 쟁점이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제487조",
+      "quote": "채권자가 변제를 받지 아니하거나 받을 수 없는 때에는 변제자는 채권자를 위하여 변제의 목적물을 공탁하여 그 채무를 면할 수 있다",
+      "file": "kr/민법/법률.md",
+      "promulgation": "6591"
+     }
+    ]
+   }
   },
   {
    "id": "2005나4664-3",

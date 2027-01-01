@@ -139,7 +139,10 @@
    "proof": "refine ⟨hf.f1, 20090924, 20100311, ?_, hf.f4, by decide⟩\nsimp only [ExecStarts, hf.f2]\nexact hf.f3",
    "same_case_doctrine": [
     "exec_start"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

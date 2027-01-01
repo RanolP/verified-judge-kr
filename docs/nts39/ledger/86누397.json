@@ -102,13 +102,12 @@
     "src": "s11",
     "quote": "원심의 위 사실인정 및 판단은 정당하고"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
+     "name": "f1",
      "src": "s9",
-     "quote": "그 이외 문화가스의 사업상 권리의무를 승계하지는 아니하였",
-     "prop": "¬ w.comprehensive"
+     "quote": "엘.피.지 가스충전업허가권을 양수하였을 뿐이며 그 이외 문화가스의 사업상 권리의무를 승계하지는 아니하였고",
+     "prop": "w.takenOnly = some [.license]"
     }
    ],
    "goal": "¬ Liable41 w",
@@ -116,10 +115,13 @@
     "comprehensive"
    ],
    "status": "proved",
-   "note": "원심의 판단(포괄 승계자가 아니다)을 대법원이 수긍한 구절을 판단 전제로 받았다. 포괄 승계는 이 영역에서 원자 사실로 풀지 않는 평가적 원시 술어다. 그 판단의 바탕이 된 인정사실(s9: 가스충전업 허가권만 양수, 토지·건물·영업시설은 제3자 소유로 새로 임차, 종업원과는 새 고용계약)은 World에 옮길 필드가 없다. 1984.11.10.은 허가권을 양수한 날이고 법원이 사업의 양도·양수를 인정하지 않았으므로 transferDate로 옮기지 않았다. a1의 근거를 결론 문장 s11에서 원심의 판단 구절 s9로 바꿨다(수긍 구절 s11 '원심의 위 사실인정 및 판단은 정당').",
-   "proof": "exact not_liable41_of_not_comprehensive w ha.a1",
-   "model": "comprehensive := False",
-   "same_case_doctrine": []
+   "note": "\"포괄적으로 승계하지 않았다\"는 다툰 판단을 전제로 받지 않고, 원심이 확정하고 대법원이 받아들인 양수한 것의 목록에서 끌어낸다(PartOnly, 2027-01). 토지·건물·시설은 제3자에게서 새로 빌렸고 종업원 7명은 새 고용계약으로 쓴 것이라 양수한 것에 넣지 않았다.",
+   "proof": "exact not_liable41_of_part_only w ⟨_, hf.f1, by decide, by decide, by decide⟩",
+   "model": "takenOnly := some [.license]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

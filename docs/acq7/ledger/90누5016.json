@@ -114,13 +114,17 @@
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ NonTaxed w",
+   "goal": "¬ Excepted w → Liable w",
    "doctrines_used": [
     "form"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact Or.inl ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩\n· simp [NonTaxed, hf.f2]",
    "model": "subject := .property\ncause := .sale\nregisteredOwn := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s9의 결론은 채무를 갚고 되돌려받는 방법이었어도 양수해 등기한 이상 과세대상인 취득이라는 것이다(s10의 위헌 주장은 다른 상고이유다). 가정이 든 사정(이미 취득함, 등기·계약의 무효, 해제, 기부채납 조건, 조합원 간주, 국가 등의 취득)은 이 판결에 주장도 판단도 없다."
+   }
   }
  ]
 }

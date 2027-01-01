@@ -21,20 +21,19 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s10] 원문: "소멸시효가 완성되기 전의 재판상의 청구가 되어 소멸시효의 항변은 이유 없다 할 것이니"
+
+이 판결이 스스로 세운 법리로 증명함: wrongful_injunction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 피고에게 대하여 1962.12.10에 이 사건 손해배상청구를 한 것이 명백하므로" -/
   f1 : w.claimDate = some 19621210
+  /-- [s10] 원문: "원고가 가처분 목적물에 대한 이의를 신립하여 같은 해 12.10에 원고가 승소(확정여부는 알 수 없다) 하였다는 것이므로" -/
+  f2 : w.injunctionWonOn = some 19591210
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "위 원고 승소의 판결이 즉일 확정하였다고 가정하더라도 그 다음날인 1959.12.11부터 3년간의 시효가 진행한다 할 것이고" -/
-  a1 : ∀ k, w.knewOn k → 19591210 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 19621210 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  exact ⟨19621210, hf.f1, not_done_of_unknown (n := 19591210) (fun e he => .injunction _ hf.f2 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,12 +41,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19621210
-    knewOn := fun d => d = 19591210 }
+    injunctionWonOn := some 19591210 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl⟩, ⟨?_⟩⟩
-  intro k hk
-  exact Nat.le_of_eq (Eq.symm hk)
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

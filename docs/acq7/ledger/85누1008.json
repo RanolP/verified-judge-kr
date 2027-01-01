@@ -94,26 +94,31 @@
      "src": "s8",
      "quote": "이 사건 부동산을 소외 1에게",
      "prop": "w.subject = .property"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s9",
-     "quote": "그 합의해제가 계약의 소급적 소멸을 목적으로 한 이상",
-     "prop": "w.cause = .rescissionRestore",
-     "note": "합의해제의 소급효는 원심 인정 사실(s8)에 대한 대법원의 평가다."
+     "name": "f2",
+     "src": "s8",
+     "quote": "합의해제에 따른 원상회복을 하면서 선이행된 소유권이전등기를 말소하지 않고, 1983.8.23에 원고가 이 사건 부동산을 위 소외 1로부터 매수한 것처럼 관계문서를 만들어 1984.9.1에 소유권이전등기를 마친 사실",
+     "prop": "w.cause = .rescissionRestore"
     }
    ],
-   "goal": "¬ Liable w",
+   "assessments": [],
+   "goal": "w.special ≠ some true → ¬ Liable w",
    "doctrines_used": [
+    "rescission_reverts",
     "restore"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, ha.a1]",
-   "model": "subject := .property\ncause := .rescissionRestore",
+   "proof": "intro hs\nsimp [Liable, PropertyLiable, Acquired, ByTitle, hf.f1, hf.f2, hs]",
+   "model": "subject := .property\ncause := .rescissionRestore\nregisteredOwn := True",
    "same_case_doctrine": [
+    "rescission_reverts",
     "restore"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9·s10의 결론은 이 이전등기가 취득에 해당하지 않는다는 것이고 목표도 납세의무가 없다는 것이다. 목표 앞의 가정은 법리의 유보이고, 법원은 이 사건에 특별한 사정을 들지 않았다."
+   },
+   "note": "합의해제가 소급적 소멸을 목적으로 했다는 평가(s9)를 전제로 받지 않고, 합의해제하고 원상회복하기로 한 사실에서 끌어냈다."
   }
  ]
 }

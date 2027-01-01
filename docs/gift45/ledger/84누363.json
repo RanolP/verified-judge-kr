@@ -135,20 +135,25 @@
      "name": "a1",
      "src": "s11",
      "quote": "위 부동산은 위 강 명심이가 원고에게 명의신탁한 것이라는 점을 인정하고도",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": false
     }
    ],
    "goal": "Deemed w",
    "doctrines_used": [
-    "simple_trust_1982"
+    "simple_trust_after_1982"
    ],
    "status": "proved",
    "proof": "have _ := hf.f6\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1, hf.f2]\n· rcases hf.f4 with h | h <;> simp [Target, h, Lacks, hf.f1, hf.f3]\n· simp [Recorded, hf.f5]",
-   "model": "lawAs := some 3474\nregDate := some 19820108\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerDiffers := True",
+   "model": "lawAs := some 3474\nregDate := some 19820108\nasset := .land\nrecord := .landRegistry\nconsent := some true\nownerOverall := True",
    "note": "s7은 원심 인정 소개다. 대법원은 그 사실인정(1982.1.8 등기, 합의에 의한 명의신탁)을 그대로 전제로 삼고(s11 '인정하고도') 법률 적용만 잘못이라고 하여 파기환송했다. 대법원이 사실을 따로 인정한 것은 아니고 환송 후 심리가 남아 있다는 점은 검토자가 볼 점이다. 조세회피 목적은 판단되지 않았다.",
    "same_case_doctrine": [
-    "simple_trust_1982"
-   ]
+    "simple_trust_after_1982"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s11)은 개정된 상속세법 조항이 단순한 명의신탁에도 적용된다는 것이고, 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s7~s11)"
+   }
   }
  ]
 }

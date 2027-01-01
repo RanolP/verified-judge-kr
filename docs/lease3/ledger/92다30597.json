@@ -139,16 +139,44 @@
      "src": "s8",
      "quote": "1989.5.11. 가압류결정이 내려지고 같은 해 5.15. 그 기입등기가 마쳐졌으며",
      "prop": "w.rivalDate = some 19890515"
+    },
+    {
+     "name": "f8",
+     "src": "s8",
+     "quote": "같은 해 3.19. 이를 인도받아 주민등록을 마친 후 1990.7.10. 위 임대차계약증서상에 확정일자를 부여받은 사실",
+     "prop": "∃ y : Nat, w.registered = some y ∧ y ≤ 19900710"
+    },
+    {
+     "name": "f9",
+     "src": "s8",
+     "quote": "이 사건 부동산에 대한 가압류신청을 하여 1989.5.11. 가압류결정이 내려지고 같은 해 5.15. 그 기입등기가 마쳐졌으며",
+     "prop": "w.rivalAttaches = true"
     }
    ],
    "assessments": [],
-   "goal": "¬ Priority w",
-   "doctrines_used": [],
+   "goal": "¬ Priority w ∧ EqualWithAttacher w",
+   "doctrines_used": [
+    "equal_with_prior_attacher"
+   ],
    "status": "proved",
-   "proof": "exact not_priority_of_fixed_late w 19890515 19900710 (Or.inr hf.f6) hf.f7 hf.f5 (by decide)",
-   "model": "deposit := some 18000000\ndelivered := some 19890319\nfixedDate := some 19900710\nrival := .creditor\nrivalDate := some 19890515",
-   "note": "상대방은 가압류채권자인 원고다. 법원은 임차인이 가압류채권자보다 우선하지 못하고 평등배당 관계라고 했고, 규칙의 Priority는 상대방보다 '우선하여' 변제받는 권리이므로 ¬ Priority w로 옮겼다(평등배당 자체는 규칙에 없다). 가압류의 순위 기준일은 기입등기일(1989. 5. 15.)로 옮겼다. 결정일(5. 11.)로 보아도 확정일자(1990. 7. 10.)가 늦다. '3.19. 이를 인도받아 주민등록을 마친 후'는 날짜가 인도에 걸리고 주민등록일을 따로 적지 않아 registered는 옮기지 않았다(증명에 쓰이지 않는다). 파기환송 판결이지만 대법원이 순위에 관한 결론을 스스로 냈다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨not_priority_of_fixed_late w 19890515 19900710 (Or.inr hf.f6) hf.f7 hf.f5 (by decide), hf.f6, hf.f9, ?_, 19890515, 19900710, hf.f7, hf.f5, by decide⟩\nobtain ⟨y, hy, _⟩ := hf.f8\nexact ⟨max 19890319 y, 19890319, y, hf.f4, hy, Nat.le_max_left _ _, Nat.le_max_right _ _⟩",
+   "model": "deposit := some 18000000\ndelivered := some 19890319\nfixedDate := some 19900710\nrival := .creditor\nrivalDate := some 19890515\nregistered := some 19890319\nrivalAttaches := true",
+   "note": "상대방은 가압류채권자인 원고다. 법원은 임차인이 가압류채권자보다 우선하지 못하고 평등배당 관계라고 했고, 규칙의 Priority는 상대방보다 '우선하여' 변제받는 권리이므로 ¬ Priority w로 옮겼다(평등배당 자체는 규칙에 없다). 가압류의 순위 기준일은 기입등기일(1989. 5. 15.)로 옮겼다. 결정일(5. 11.)로 보아도 확정일자(1990. 7. 10.)가 늦다. '3.19. 이를 인도받아 주민등록을 마친 후'는 날짜가 인도에 걸리고 주민등록일을 따로 적지 않아 registered는 옮기지 않았다(증명에 쓰이지 않는다). 파기환송 판결이지만 대법원이 순위에 관한 결론을 스스로 냈다. [강도 점검 2027-01] 우선하지 못한다는 데까지만 보던 목표에 결론 문장이 말하는 평등배당(EqualWithAttacher)을 더했다. 우선하지 못한다는 부분은 조문만으로 선다",
+   "same_case_doctrine": [
+    "equal_with_prior_attacher"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "주택임대차보호법",
+      "article": "제3조의2 제1항",
+      "quote": "후순위권리자 기타 채권자보다 우선하여 보증금을 변제받을 권리가 있다",
+      "file": "kr/주택임대차보호법/법률.md",
+      "promulgation": "4188"
+     }
+    ]
+   }
   }
  ]
 }

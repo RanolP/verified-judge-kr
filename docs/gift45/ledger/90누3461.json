@@ -127,7 +127,7 @@
     "goal": "∀ d, w.regDate = some d → 19820101 ≤ d → d < 19910101 → Excepted w",
     "proof": "intro d hd h1 h2\nrefine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a2⟩)\n· simp only [Has, hf.f1, hf.f2, hd]\n  exact Or.inr h1\n· simp only [Lacks, hf.f1, hd]\n  exact h2"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "옛 값(notDeemed)과 결론은 같다. s7은 원심 인정·판단 소개이고 s8에서 수긍했다. 부분 증명은 '등기일이 1982. 1. 1. 이후 1991. 1. 1. 전이면 Excepted w'라는 조건부 명제로, 모자란 전제가 등기일뿐임을 보인다(등기일을 전제로 넣은 것이 아니다). 소외 2·3 앞으로 소유권이전등기를 마친 사실은 '명의신탁자의 지시에 따라'라는 구절이 없어 returnKind로 옮기지 않았다(구 상속세법 사건이라 Returned도 적용되지 않는다).",
    "same_case_doctrine": []
   }

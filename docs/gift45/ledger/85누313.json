@@ -124,7 +124,7 @@
    "status": "unproved",
    "unproved_kind": "rule_gap",
    "unproved_reason": "법원은 원고들 명의의 등기가 농지개혁법에 위배되는 원인무효의 등기라는 이유로 제32조의2를 적용할 수 없다고 했다(s9, s10). 규칙에는 원인무효 등기를 적용에서 빼는 법리가 없고(rules_notes.md '가져오지 않은 것'), World에 등기의 효력을 적는 필드도 없다. 옮길 수 있는 전제(토지, 명의자 앞 등기, 실질소유자 아님)는 오히려 본문 요건 쪽이며 등기일도 판결문에 없다.",
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "s8은 원심이 확정한 사실의 소개이고 s10에서 대법원이 원심 판시를 정당하다고 했다.",
    "same_case_doctrine": []
   }

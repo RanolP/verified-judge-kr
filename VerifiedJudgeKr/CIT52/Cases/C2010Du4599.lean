@@ -25,18 +25,21 @@ namespace I2_Ga
 이 판결이 스스로 세운 법리로 증명함: claim_held
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 법인세법 시행령(2005. 2. 19. 대통령령 제18706호로 개정되기 전의 것) 제88조 제1항 제9호" -/
   f1 : w.decreeBefore = some 18706
   /-- [s46] 원문: "제공한 공사용역에 대한 미지급 공사대금채권" -/
   f2 : w.form = .nonCollection
-  /-- [s46] 원문: "각각 소멸시효가 완성되었으므로" -/
-  f3 : w.claimHeld = false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Denied w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s46] 원문: "각각 소멸시효가 완성되었으므로" -/
+  a1 : w.claimHeld = false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   intro ⟨_, ht, _⟩
-  simp [TypeMet, hf.f2, hf.f3] at ht
+  simp [TypeMet, hf.f2, ha.a1] at ht
 
 #assert_no_extra_axioms holding
 
@@ -47,8 +50,8 @@ def model : World :=
     form := .nonCollection
     claimHeld := false }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

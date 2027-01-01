@@ -38,9 +38,10 @@ structure Findings (w : World) : Prop where
   /-- [s74] 원문: "독점적으로 점유하고 있다" -/
   f5 : w.exclusive = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ DeliveryAt 20200521 w := by
+theorem holding (w : World) (hf : Findings w) : w.decidedForClaimant ≠ some true → ¬ DeliveryAt 20200521 w := by
+  intro hd
   show ¬ DeliveryNew w
-  exact not_deliveryNew_of_minority w (Or.inl hf.f3) ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩
+  exact not_deliveryNew_of_minority w (Or.inl hf.f3) ⟨_, hf.f2, by simp [Holding.Minority, Share.Minority]⟩ hd
 
 #assert_no_extra_axioms holding
 

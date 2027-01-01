@@ -59,7 +59,7 @@ def model : World :=
     asset := .bond
     record := .bondRegister
     origin := .initial
-    ownerDiffers := True
+    ownerOverall := True
     consent := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by

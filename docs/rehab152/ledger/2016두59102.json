@@ -489,8 +489,8 @@
      "name": "f3",
      "src": "a37",
      "quote": "원고 등 12개사는 2007. 5.경부터 2011. 7.경까지 사장단·임원급·실무진 모임 등을 통하여 총 6차례에 걸쳐 이면지·골심지 표준가격을",
-     "prop": "w.agreedBefore = some true",
-     "note": "합의가 2007. 5.경부터 있었고 개시결정은 2009. 7. 16.이다(a15). 표면지도 2007. 4.경부터다(a39)",
+     "prop": "∃ d, w.causeOn = some d ∧ d ≤ 20070531",
+     "note": "여러 합의 가운데 처음 것의 시기다. \"2007. 5.경부터\"를 그달 안으로 옮겼고, 개시결정은 2009. 7. 16.이다(a15). 표면지도 2007. 4.경부터다(a39). 개시 전이라는 견줌은 규칙이 한다.",
      "accepted": {
       "how": "undisturbed",
       "note": "원심의 다툼 없는 사실이다(a45). 상고이유는 회생채권과 면책의 법리만 다투었다(s16)."
@@ -502,13 +502,17 @@
     "cartel_part"
    ],
    "status": "proved",
-   "model": "cause := some .cartelPart\ncommence := some 20090716\nagreedBefore := some true",
+   "model": "cause := some .cartelPart\ncommence := some 20090716\ncauseOn := some 20070520",
    "note": "s14는 원심 판단이고 s15가 그 결론을 정당하다고 했다(\"원심의 판시에 다소 적절하지 못한 부분\"이 있다고 했으나 사실인정을 말한 것은 아니다). 개시 전에 한 합의 부분을 떼어 보는 법리는 이 판결(s11)과 사흘 뒤의 2016두65688이 말한다.",
    "same_case_doctrine": [
     "cartel_part"
    ],
    "goal": "Rehab118 w",
-   "proof": "simp only [Rehab118, hf.f1]\nexact hf.f3"
+   "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nsimp only [Rehab118, hf.f1, CauseBefore, hd, hf.f2]\nexact Or.inl (Nat.lt_of_le_of_lt hle (by decide))",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "채권의 성질에 관한 상고이유와 판단은 회생채권인지와 면책의 효력뿐이다(s14~s16). 공익채권인지는 주장도 판단도 없다"
+   }
   }
  ],
  "lower_sources": [

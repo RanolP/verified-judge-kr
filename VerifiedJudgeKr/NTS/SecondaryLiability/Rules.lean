@@ -47,7 +47,7 @@ inductive Role
 
 /-- 기준이 되는 주주·유한책임사원 1인(지정된 자)에서 본 다른 주주·유한책임사원의 관계(사실).
 어느 관계가 "대통령령이 정하는 특수관계"인지는 `RelOk`가 정한다.
-[법리] 관계는 주주 또는 유한책임사원을 기준으로 정한다. 무한책임사원과의 관계는 세지 않는다(86누146). -/
+[법리 limited_partner_basis] 관계는 주주 또는 유한책임사원을 기준으로 정한다. 무한책임사원과의 관계는 세지 않는다(86누146, `Status.unlimited`). -/
 inductive Rel
   /-- 지정된 자 본인. -/
   | self
@@ -89,6 +89,8 @@ structure Entry where
   byOther : Option Bool := none
   /-- 명의자가 자기 이름이 주주로 오른 것을 알았다. -/
   known : Option Bool := none
+  /-- 명의자가 자기 이름을 쓰는 것을 승낙했다. -/
+  consented : Option Bool := none
   deriving Repr, DecidableEq
 
 /-- 주식·출자지분 보유의 모습. -/
@@ -102,6 +104,8 @@ inductive Status
   | entered (e : Entry)
   /-- 가지고 있던 그 주식을 `d`일에 모두 양도했다. 성립일 현재의 보유인지는 `d`와 성립일을 견주어 정한다(`Traced`). -/
   | sold (d : Date)
+  /-- 합자회사의 무한책임사원으로서 한 출자다(주주·유한책임사원의 보유가 아니다). 합계에도 넣지 않고 관계의 기준으로도 삼지 않는다. -/
+  | unlimited
   deriving Repr, DecidableEq
 
 /-- 주된 납세의무 성립일 현재의 주식·출자지분 보유 하나. -/
@@ -148,10 +152,12 @@ inductive TaxKind
 
 /-- 양수한 것(사실): "…만을 양수했다"고 인정된 목록에 쓴다. -/
 inductive Asset
-  /-- 건설업·공사업 면허. -/
+  /-- 건설업·공사업·운송사업 면허, 영업 허가권. -/
   | license
   /-- 공구·비품. -/
   | tools
+  /-- 차량. -/
+  | vehicle
   /-- 사업시설(공장 부지, 건물, 기계설비). -/
   | facility
   /-- 진행 중인 공사 계약의 권리의무. -/
@@ -164,6 +170,10 @@ inductive Asset
   | claims
   /-- 그 사업에 관한 채무. -/
   | debts
+  /-- 그 사업에 관한 채무 가운데 정해진 일부뿐이다(나머지는 양도인이 그대로 진다). -/
+  | someDebts
+  /-- 끝난 공사에 대한 하자보증책임. -/
+  | warranty
   deriving Repr, DecidableEq
 
 /-- 지정된 자나 그 과점주주 집단이 그 법인에서 실제로 한 일(사실). -/
@@ -204,6 +214,10 @@ structure World where
   periodEnd : Option Date := none
   -- 주된 국세가 법인세법에 따라 처분된 상여의 원천징수 소득세(그 가산세)일 때, 법인이 소득금액 변동통지서를 받은 날.
   incomeNotice : Option Date := none
+  -- 주된 납세의무자가 사업연도·과세기간 중에 합병으로 소멸했고 주된 국세가 그때 끝난 기간분의 법인세·부가가치세일 때, 합병등기를 한 날.
+  mergedOn : Option Date := none
+  -- 지정된 자가 합명회사의 사원·합자회사의 무한책임사원 자리에서 물러난 날(퇴사한 날, 사원들의 동의를 얻어 지분 전부를 양도한 날).
+  partnerLeft : Option Date := none
   -- 지정된 자나 그 집단이 그 법인에서 한 일.
   acts : List Act := []
   -- 지정된 자(주주)에 대한 회생절차(옛 회사정리절차)의 개시결정일과 종료일(폐지·종결).
@@ -211,7 +225,7 @@ structure World where
   rehabEnd : Option Date := none
   listing : Listing
   kinOfPrincipal : Kin
-  -- 회장·부회장·사장·부사장·이사 또는 감사의 직위에 있다(구 시행령 제20조의2, 1994~1998).
+  -- 회장·부회장·사장·부사장·이사 또는 감사의 직위에 있다(구 시행령 제20조의2, 1994~1998). 그 라목은 위헌결정으로 효력을 잃어 규칙에는 쓰이지 않는다.
   officerPost : Bool
   -- 체납 국세가, 그 법인이 다른 법인의 제2차 납세의무자(과점주주)로서 부담하는 것이다.
   taxIsSecondary : Bool
@@ -221,7 +235,7 @@ structure World where
   taxKind : TaxKind
   -- 양도인이 그 세액을 신고(예정신고 포함)한 날.
   returnDate : Option Date
-  -- 양도인에게 그 세액(가산세 포함)을 부과(납세고지)한 날.
+  -- 양도인에게 그 세액(가산세 포함)을 부과(납세고지)한 날. 가산금이면 그 바탕이 된 본세를 납세고지한 날.
   assessDate : Option Date
   -- 그 납세고지가 정한 납부기한.
   dueDate : Option Date
@@ -375,17 +389,18 @@ def RelOk (w : World) : Rel → Prop
 def Assessed (w : World) (h : Holder) : Prop := h.rel ≠ .wifeSisterHusbandBrother ∧ w.specialRel h
 
 /-- [법리 whole_group] 어느 특정 주주(기준 주주)와 특수관계에 있는 모든 주주의 주식을 합하여 기준을 채우면, 그들 서로 사이에
-특수관계가 없어도 그 주주 전원이 과점주주다(79누447). 지정된 자가 기준 주주와 특수관계에 있고 이 보유자도 그러하면 함께 센다. -/
+특수관계가 없어도 그 주주 전원이 과점주주다(79누447). 기준 주주는 주주·유한책임사원이어야 하고 무한책임사원은 안 된다
+([법리 limited_partner_basis], 86누146). 지정된 자가 기준 주주와 특수관계에 있고 이 보유자도 그러하면 함께 센다. -/
 def PivotOk (w : World) (h : Holder) : Prop :=
   ∃ p r, h.rel = .ofPivot p r ∧ RelOk w r ∧
     ∃ x, x ∈ w.holders ∧ x.rel = p ∧ x.status = .owned ∧ (RelOk w p ∨ Assessed w x)
 
 /-- 등재 경위로 보아 명의만의 주주다.
 [법리 register_proof] 주주명의를 도용당했거나 실질소유주의 명의가 아닌 차명으로 등재된 사정이 있으면 그 명의만으로 주주라고
-볼 수 없다(95누14770, 94누13077). 도용은 다른 사람이 명의자 모르게 올린 것, 차명은 돈을 냈거나 실제로 가진 사람이 따로 있고
+볼 수 없다(95누14770, 94누13077). 도용은 다른 사람이 명의자 모르게, 또는 명의자의 승낙 없이 올린 것(87누512가 그런 등재를 명의 도용이라고 했다), 차명은 돈을 냈거나 실제로 가진 사람이 따로 있고
 명의자는 그 주식을 인수·양수한 일이 없는 것으로 옮겼다. 둘 다 법원이 인정한 사실이 있어야 한다. -/
 def NameOnly (e : Entry) : Prop :=
-  (e.byOther = some true ∧ e.known = some false) ∨ (e.otherFunded = some true ∧ e.acquired = some false)
+  (e.byOther = some true ∧ (e.known = some false ∨ e.consented = some false)) ∨ (e.otherFunded = some true ∧ e.acquired = some false)
 
 /-- 경위나 양도일까지 인정된 보유가 성립일 현재 그 사람의 것이다. 과점주주는 "그 국세의 납세의무의 성립일 현재"를 기준으로 정하므로
 (제39조) 성립일 전에 모두 양도한 주식은 세지 않는다. -/
@@ -395,6 +410,7 @@ def Traced (w : World) (h : Holder) : Prop :=
 /-- 그 보유를 과점주주 집단의 소유주식(출자액) 합계에 넣는다: 실제로 소유하고, 기준 주주와 특수관계에 있다.
 [법리 register_proof] 주식의 소유는 주주명부·주식이동상황명세서·법인등기부등본 등 자료로 증명하면 된다. 다만 주주명의를 도용당했거나
 차명으로 등재된 사정이 있으면 그 명의만으로 주주라고 볼 수 없다(95누14770, 2003두1615, 2008두983).
+[법리 limited_partner_basis] 무한책임사원의 출자(`Status.unlimited`)는 세지 않고, 무한책임사원을 기준 주주로 삼지도 않는다(86누146, `PivotOk`).
 자료에 올라 있다고만 인정된 보유(`registered`)는 명의만의 것이 아니라는 판단(`¬ w.nominal h`)이 있어야 센다. -/
 def Counts (w : World) (h : Holder) : Prop :=
   (h.status = .owned ∨ (h.status = .registered ∧ ¬ w.nominal h) ∨ Traced w h) ∧
@@ -445,11 +461,13 @@ def ExerciseShown (w : World) : Prop :=
 /-- 제39조 각 호의 출자자에 해당한다(주된 납세의무 성립일 현재). -/
 inductive Obligor39 (w : World) : Prop
   /-- 제1호: 무한책임사원(법률 제17650호 뒤: 합명회사의 사원, 합자회사의 무한책임사원).
-  [법리] 등기부에 형식상 올라 있다는 사유만으로는 부족하고, 성립일 현재 실질적으로 무한책임사원으로서 법인의 운영에
-  관여할 수 있는 위치에 있어야 한다(90누4235). 조문 문언은 "무한책임사원"뿐이다.
+  "그 국세의 납세의무의 성립일 현재" 사원이어야 하므로(제39조) 성립일 전에 물러난 사람(`partnerLeft`)은 들지 않는다.
+  [법리 formal_partner] 등기부에 형식상 올라 있다는 사유만으로는 부족하고, 성립일 현재 실질적으로 무한책임사원으로서 법인의 운영에
+  관여할 수 있는 위치에 있어야 한다(90누4235). 그래서 물러난 뒤 등기가 남아 있어도 같다. 조문 문언은 "무한책임사원"뿐이다.
   90누4235가 참조한 89누1414·88누9909는 제1호가 아니라 제2호 과점주주(주주명부상 주주) 사건의 같은 취지 법리다.
   `role`에는 등기된 지위를 적고, 형식상 등재라는 평가는 `formalPartner`로 받는다. -/
-  | unlimited : w.role = .unlimitedPartner → ¬ w.formalPartner → Obligor39 w
+  | unlimited : w.role = .unlimitedPartner → ¬ w.formalPartner → (∀ d, w.partnerLeft = some d → w.accrualDate ≤ d) →
+      Obligor39 w
   /-- 법률 제4672호 전 제2호: 과점주주.
   [법리] 과점주주인지는 과반수 주식 소유집단의 일원인지로 판단하고, 구체적으로 경영에 관여했는지는 묻지 않는다.
   형식상 주주명부에 올라 있을 뿐인 자는 과점주주가 아니다(85누63, 86누105, 94누7997, 95누14770, 97누5930).
@@ -463,14 +481,10 @@ inductive Obligor39 (w : World) : Prop
   [법리 largest_exercise] 99두9346, 2001두5354. -/
   | largestShown1994 : Y1994 w → Oligo w → Largest w → ExerciseShown w → Obligor39 w
   /-- 1993~1998년 나목: 법인의 경영을 사실상 지배하는 자.
-  [법리] 과점주주 개개인을 기준으로 경영에 관여하여 사실상 지배했는지로 판단한다(97누5930, 99두9346). -/
+  다목(가목·나목의 자와 생계를 함께하는 자)과 라목(임원)은 헌법재판소 1998. 5. 28. 97헌가13 결정으로 효력을 잃었으므로(98두12062 s11)
+  옮기지 않는다.
+  [법리 control_individual] 과점주주 개개인을 기준으로 경영에 관여하여 사실상 지배했는지로 판단한다(97누5930, 99두9346). -/
   | control1994 : Y1994 w → Oligo w → w.controlsMgmt → Obligor39 w
-  /-- 1993~1998년 다목: 가목·나목에 해당하는 자와 생계를 함께하는 자. -/
-  | household1994 : Y1994 w → Oligo w →
-      (w.kinOfPrincipal = .sameHousehold ∨ w.kinOfPrincipal = .linealSameHousehold) →
-      w.principalCovered → Obligor39 w
-  /-- 1993~1998년 라목: 대통령령이 정하는 임원(구 시행령 제20조의2, 대통령령 제14076호 ~ 제15968호 전). -/
-  | officer1994 : Y1994 w → Oligo w → w.officerPost = true → Obligor39 w
   /-- 1999~2011년 가목: 51% 이상(2007년부터 50% 초과) 주식에 관한 권리를 실질적으로 행사하는 자.
   [법리] 그런 과점주주에 해당하는 자들은 모두 책임을 지고, 주주 1인이 혼자 51% 이상을 행사할 것을 요구하지 않는다.
   현실로 주주권을 행사한 실적은 필요 없고 행사할 수 있는 지위에 있으면 된다(2001두5354, 2008두983). -/
@@ -520,9 +534,12 @@ def SecondTier (w : World) : Prop :=
 /-- 성립일이 국세기본법 제21조가 정한 날이다(판결문이 과세기간이나 통지일을 적었을 때).
 * 과세기간마다 매기는 소득세·법인세는 과세기간이 끝나는 때 성립한다(제21조 제1항 제1호). 수시부과분(제2항 제4호)이 아닌 기간분이다.
 * 원천징수하는 소득세는 소득금액을 지급하는 때 성립하고(제21조 제2항 제1호), 법인세법에 따라 처분된 상여는 법인이 소득금액
-  변동통지서를 받은 날 지급한 것으로 본다(구 소득세법 제150조 제4항, 같은 법 시행령 제198조). 그 가산세도 그때 성립한다(제21조 제1항 제11호). -/
+  변동통지서를 받은 날 지급한 것으로 본다(구 소득세법 제150조 제4항, 같은 법 시행령 제198조). 그 가산세도 그때 성립한다(제21조 제1항 제11호).
+* [법리 merger_period_end] 법인이 기간 중에 합병으로 소멸하면 합병등기를 한 날에 그 사업연도(구 법인세법 제6조 제2항)와
+  부가가치세 과세기간이 끝나므로 법인세·부가가치세는 그날 성립한다(89누3748, 89누7979). -/
 def AccrualOk (w : World) : Prop :=
-  (∀ d, w.periodEnd = some d → w.accrualDate = d) ∧ (∀ d, w.incomeNotice = some d → w.accrualDate = d)
+  (∀ d, w.periodEnd = some d → w.accrualDate = d) ∧ (∀ d, w.incomeNotice = some d → w.accrualDate = d) ∧
+    (∀ d, w.mergedOn = some d → w.accrualDate = d)
 
 /-- 성립일에 지정된 자(주주)에 대한 회생절차(옛 회사정리절차)가 진행 중이다.
 [법리 rehab_shareholder] 회생절차개시결정을 받아 절차가 진행되는 동안, 주식에 관한 권리는 관리인에게 전속하므로 채무자는 특별한 사정이
@@ -581,7 +598,8 @@ def Transferee (w : World) : Prop :=
 /-- 양수한 것이 일부뿐이라고 인정되어 포괄적 승계가 아니다: 인정된 목록에 영업권도 그 사업에 관한 채권·채무도 없다.
 [법리 comprehensive] 사업에 관한 모든 권리와 의무의 포괄적 승계란 모든 사업시설뿐 아니라 영업권과 그 사업에 관한 채권·채무 등
 일체의 권리와 의무를 양수하는 것이다(82누311, 87누36). 시행령 제22조는 미수금·미지급금만 뺀다. 면허나 시설 등 일부만을 대상으로 한 양수는
-들지 않는다(82누292). 빠진 것이 그 가운데 일부뿐인 경우는 여기서 말하지 않는다. -/
+들지 않는다(82누292). 채무 가운데 정해진 일부만 떠안은 것(`someDebts`)은 "그 사업에 관한 채무"를 승계한 것이 아니다.
+빠진 것이 영업권·채권·채무 가운데 일부뿐인 경우는 여기서 말하지 않는다. -/
 def PartOnly (w : World) : Prop :=
   ∃ l, w.takenOnly = some l ∧ Asset.goodwill ∉ l ∧ Asset.claims ∉ l ∧ Asset.debts ∉ l
 
@@ -590,13 +608,14 @@ def PartOnly (w : World) : Prop :=
 * 정부가 부과한 세액은 그 부과(납세고지) 때 확정된다(제22조, 시행령 제10조의2). 법인세는 1979년까지 정부가 결정하는 세목이었다.
 * [법리 penalty_by_assessment] 납부불성실가산세는 과세관청의 부과처분으로 확정된다(95누15704, 2010두3428).
 * [법리 surcharge_automatic] 가산금·중가산금은 납세고지가 정한 납부기한이 지나면 당연히 생기고 확정된다(2010두3428).
+  납부기한은 그 본세의 납세고지가 정하므로 고지보다 앞설 수 없다(판결문이 고지일을 적었을 때 견준다).
 * 원천징수하는 소득세는 납세의무가 성립하는 때 특별한 절차 없이 확정된다(제22조 제2항 제3호). -/
 def FixedBy (w : World) : Prop :=
   match w.taxKind with
   | .selfReturned => ∃ d, w.returnDate = some d ∧ d ≤ w.transferDate
   | .officialAssessed => ∃ d, w.assessDate = some d ∧ d ≤ w.transferDate
   | .penaltyTax => ∃ d, w.assessDate = some d ∧ d ≤ w.transferDate
-  | .surcharge => ∃ d, w.dueDate = some d ∧ d < w.transferDate
+  | .surcharge => ∃ d, w.dueDate = some d ∧ d < w.transferDate ∧ ∀ a, w.assessDate = some a → a ≤ d
   | .withheld => w.accrualDate ≤ w.transferDate
 
 /-- 그 국세가 사업양수인의 제2차 납세의무가 미치는 시기의 것이다.
@@ -614,7 +633,33 @@ def Scope41 (w : World) : Prop :=
 일부만 양수했다고 인정되면(`PartOnly`) 포괄적 승계가 아니어서 책임이 없다. -/
 def Liable41 (w : World) : Prop := w.insufficient ∧ Scope41 w ∧ ¬ PartOnly w
 
+/-- 법인이 사업양수인(제41조)으로서 지는 국세에 대하여 그 법인의 출자자로서 다시 제39조의 책임을 진다.
+세계의 제41조 사실은 그 법인의 것, 제39조 사실은 지정된 자의 것이다. 제39조의 책임은 "그 법인에게 부과되거나 그 법인이 납부할 국세"에
+관한 것이므로 법인이 제41조의 책임을 지지 않으면 그 출자자의 책임도 없다. 법인이 사업양수인으로서 지는 국세도 여기에 든다(92누10210 s11). -/
+def LiableVia41 (w : World) : Prop := Liable41 w ∧ Liable39 w
+
 /-! ## 규칙에 관한 일반 정리 -/
+
+/-- 무한책임사원이었으나 성립일 전에 물러났으면 제39조의 출자자가 아니다(과점주주의 지위는 `role`이 무한책임사원이라 없다). -/
+theorem not_obligor_of_partner_left (w : World) (hr : w.role = .unlimitedPartner) (d : Date)
+    (hl : w.partnerLeft = some d) (hd : d < w.accrualDate) : ¬ Obligor39 w := by
+  have ho : ¬ Oligo w := by
+    rintro ⟨h, _⟩
+    simp [EligibleRole, hr] at h
+  intro h
+  cases h with
+  | unlimited _ _ h => exact absurd (h d hl) (Nat.not_le.mpr hd)
+  | pre1993 _ h _ => exact ho h
+  | largest1994 _ h _ _ => exact ho h
+  | largestShown1994 _ h _ _ => exact ho h
+  | control1994 _ h _ => exact ho h
+  | exercise1999 _ h _ => exact ho h
+  | exerciseShown1999 _ h _ => exact ho h
+  | control1999 _ h _ => exact ho h
+  | family1999 _ h _ _ => exact ho h
+  | exercise2012 _ h _ => exact ho h
+  | dominant2021 _ h _ => exact ho h
+  | coop2025 _ h _ => rw [hr] at h; cases h
 
 theorem bpSum_le_of_sublist {l₁ l₂ : List Holder} (h : l₁.Sublist l₂) : bpSum l₁ ≤ bpSum l₂ := by
   induction h with
@@ -711,8 +756,6 @@ theorem not_obligor_of_not_majority (w : World) (hr : w.role ≠ .unlimitedPartn
   | largest1994 _ h _ _ => exact hm h.2
   | largestShown1994 _ h _ _ => exact hm h.2
   | control1994 _ h _ => exact hm h.2
-  | household1994 _ h _ _ => exact hm h.2
-  | officer1994 _ h _ => exact hm h.2
   | exercise1999 _ h _ => exact hm h.2
   | exerciseShown1999 _ h _ => exact hm h.2
   | control1999 _ h _ => exact hm h.2
@@ -731,8 +774,6 @@ theorem not_obligor_of_role (w : World) (hr : w.role ≠ .unlimitedPartner) (he 
   | largest1994 _ h _ _ => exact he h.1
   | largestShown1994 _ h _ _ => exact he h.1
   | control1994 _ h _ => exact he h.1
-  | household1994 _ h _ _ => exact he h.1
-  | officer1994 _ h _ => exact he h.1
   | exercise1999 _ h _ => exact he h.1
   | exerciseShown1999 _ h _ => exact he h.1
   | control1999 _ h _ => exact he h.1
@@ -752,8 +793,6 @@ theorem not_obligor_of_formal_partner (w : World) (hr : w.role = .unlimitedPartn
   | largest1994 _ h _ _ => exact he h.1
   | largestShown1994 _ h _ _ => exact he h.1
   | control1994 _ h _ => exact he h.1
-  | household1994 _ h _ _ => exact he h.1
-  | officer1994 _ h _ => exact he h.1
   | exercise1999 _ h _ => exact he h.1
   | exerciseShown1999 _ h _ => exact he h.1
   | control1999 _ h _ => exact he h.1
@@ -774,8 +813,6 @@ theorem not_obligor_2012_of_not_exercises (w : World) (n : Nat) (hl : w.lawBefor
   | largest1994 _ _ _ h => exact hx h
   | largestShown1994 hv _ _ _ => simp [Y1994, hl] at hv; omega
   | control1994 hv _ _ => simp [Y1994, hl] at hv; omega
-  | household1994 hv _ _ _ => simp [Y1994, hl] at hv; omega
-  | officer1994 hv _ _ => simp [Y1994, hl] at hv; omega
   | exercise1999 _ _ h => exact hx h
   | exerciseShown1999 hv _ _ => simp [Y1999, hl] at hv; omega
   | control1999 hv _ _ => simp [Y1999, hl] at hv; omega
@@ -874,6 +911,17 @@ example : ¬ WithinAssets41 { World.base with assetValue := some 100, noticedTax
 /- 다른 사람이 주금을 냈어도 명의자가 인수·양수한 일이 있거나 그 점이 인정되지 않으면 명의만의 주주라고 하지 않는다. -/
 example : ¬ NameOnly { otherFunded := some true } := by simp [NameOnly]
 example : ¬ NameOnly { otherFunded := some true, acquired := some true } := by simp [NameOnly]
+/- 다른 사람이 올렸더라도 명의자가 알았는지, 승낙했는지가 인정되지 않으면 도용이라고 하지 않는다. 승낙이 없었으면 도용이다. -/
+example : ¬ NameOnly { byOther := some true } := by simp [NameOnly]
+example : NameOnly { byOther := some true, consented := some false } := by simp [NameOnly]
+/- 성립일에 아직 사원이면 물러난 날이 있어도 제1호에 든다. -/
+example : Obligor39 { World.base with role := .unlimitedPartner, accrualDate := 19831202, partnerLeft := some 19840101 } :=
+  .unlimited rfl id (by simp)
+/- 무한책임사원의 출자는 세지 않는다. -/
+example (w : World) : ¬ Counts w { rel := .self, bp := 6000, status := .unlimited } := by
+  simp [Counts, Traced]
+/- 면허와 채무 일부만 떠안았으면 `PartOnly`다. -/
+example : PartOnly { World.base with takenOnly := some [.license, .someDebts, .warranty] } := by simp [PartOnly]
 /- 성립일 뒤에 양도한 주식은 성립일 현재의 보유로 센다. -/
 example : Counts { World.base with accrualDate := 20000101 } { rel := .self, bp := 6000, status := .sold 20000201 } :=
   ⟨Or.inr (Or.inr (Or.inr ⟨_, rfl, by simp⟩)), Or.inl trivial⟩

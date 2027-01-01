@@ -128,27 +128,33 @@
      "name": "f2",
      "src": "s9",
      "quote": "주주명부상 원고들을 주주로 등재케 한 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
-    }
-   ],
-   "assessments": [
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s9",
-     "quote": "신일중건설주식회사의 실질적인 소유자인 소외인이 위 회사를 설립하여 운영함에 있어 그 필요에 의하여 원고들 모르게 주주명부상 원고들을 주주로 등재케 한 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "quote": "실질적인 소유자인 소외인이 위 회사를 설립하여 운영함에 있어 그 필요에 의하여 원고들 모르게 주주명부상 원고들을 주주로 등재케 한 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "원고들 모르게 주주명부상 원고들을 주주로 등재케 한 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "note": "원심 인정을 대법원이 '사실인정과 법률판단은 정당하다'고 수긍했다. 주주명부 등재는 인정사실(registered), 원고들 모르게 등재했다는 인정(명의 도용)은 평가(nominal)로 받았다. 법원이 든 또 하나의 이유(s11: 주된 납세의무자에 대한 납세고지서 송달이 무효라 제2차 납세의무자에 대한 납세고지도 무효)는 World에 어휘가 없어 옮기지 않았다. 조문 버전은 증명에 쓰이지 않는다. 모델의 bp := 0은 임의의 값이다.",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)",
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 다른 사람이 원고 모르게 원고 이름을 주주로 올렸다는 인정사실에서 명의 도용 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 법원이 든 또 하나의 이유(s11: 주된 납세의무자에 대한 고지서 송달이 무효)는 옮기지 않았다.",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

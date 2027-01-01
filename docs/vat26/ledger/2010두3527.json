@@ -447,27 +447,48 @@
     "src": "s12",
     "quote": "부가가치세 면제 대상에 해당한다고 볼 수 없다"
    },
-   "findings": [],
-   "assessments": [
+   "findings": [
     {
-     "name": "a1",
-     "prop": "w.account = some .own",
-     "src": "s12",
-     "quote": "자신의 명의와 계산으로 용역을 공급하는 것일 뿐",
-     "note": "누구의 명의·계산인지는 자연공원법의 수익 귀속 규정(s11)을 놓고 한 법원의 평가다. 면제 해당 여부(결론)와는 다른 명제다."
+     "name": "f1",
+     "prop": "w.collectsFeesItself = true",
+     "src": "b9",
+     "quote": "원고 산하 전국 26개 지방사무소가 각 국립공원 내에 주차장을 설치하여 사용료를 직접 징수하면서",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심이 제1심 이유를 그대로 인용했고(a10) 징수 사실은 상고이유로 다투지 않았다. 다툼은 그것이 국가의 공급인지였다(s12)."
+     }
+    },
+    {
+     "name": "f2",
+     "prop": "w.keepsAllRevenue = true",
+     "src": "b25",
+     "quote": "그에 따른 수익이 전액 원고에게 귀속되고",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s13",
+      "quote": "같은 취지의 원심판단은 정당하고"
+     },
+     "note": "자연공원법이 국립공원의 수익을 원고의 수입으로 하도록 정한 것(s11)에 따른 귀속이다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "stateNameAccount"
+    "stateNameAccount",
+    "ownAccountByRevenue"
    ],
-   "model": "account := some .own",
+   "model": "collectsFeesItself := true\nkeepsAllRevenue := true",
    "status": "proved",
    "same_case_doctrine": [
+    "ownAccountByRevenue",
     "stateNameAccount"
    ],
    "goal": "¬ GovernmentSupply w",
-   "proof": "intro hg\nhave h := ha.a1\nrw [hg.1] at h\ncases h",
-   "note": "다툰 요건이 법원의 판단 전제 하나로 채워진다(조건부)."
+   "proof": "intro hg\nexact hg.2.1 ⟨hf.f1, hf.f2⟩",
+   "note": "다툰 평가('자신의 명의와 계산')를 전제로 받지 않고, 사용료를 직접 걷고 수익이 전부 원고에게 귀속된다는 사실에서 끌어낸다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 제17호가 정한 면제 대상에 해당하지 않는다는 것이고 목표도 그것이다"
+   }
   },
   {
    "id": "2010두3527-2",
@@ -515,7 +536,27 @@
    "same_case_doctrine": [],
    "goal": "¬ AgentBodyExempt w",
    "proof": "intro h\nobtain ⟨d, h1, h2⟩ := hf.f3\nrcases h.2 hf.f1 with ⟨d2, h3, h4⟩ | ⟨h3, _⟩\n· rw [h1] at h3\n  injection h3 with h5\n  subst h5\n  exact Nat.not_lt.mpr h2 h4\n· rw [h1] at h3\n  cases h3",
-   "note": "신뢰보호·형평 주장은 면세 규칙 밖이라 목표에 없다."
+   "note": "신뢰보호·형평 주장은 면세 규칙 밖이라 목표에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s23의 결론이 '정부업무대행단체의 면세사업에 해당하지 않는다'로 목표와 같다. 국가의 공급이라는 주장은 -1이 따로 다룬다",
+    "basis_law": [
+     {
+      "law": "조세특례제한법 시행령",
+      "article": "제106조 제8항",
+      "quote": "주차장운영업 및 자동차견인업",
+      "file": "kr/조세특례제한법/시행령.md",
+      "promulgation": "19329"
+     },
+     {
+      "law": "조세특례제한법 시행령",
+      "article": "부칙 제1조",
+      "quote": "제106조제8항 제5호 및 제7호의 개정규정은 2006년 7월 1일부터 시행하고",
+      "file": "kr/조세특례제한법/시행령.md",
+      "promulgation": "19329"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

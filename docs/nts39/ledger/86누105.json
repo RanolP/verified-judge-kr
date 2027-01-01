@@ -116,21 +116,22 @@
      "name": "a1",
      "src": "s12",
      "quote": "원고들은 그 회사의 주주명부에 형식상 주주로서 등재되어 있었으나 사실은 원고들은 주금을 납입하거나 회사운영에 관여하는등 주주로서의 권리를 행사한 사실이 없었고",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
+     "disputed": true
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정을 대법원이 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 주주명부에 올라 있다는 것은 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다.",
+   "note": "원심 인정을 대법원이 \"원심의 위 사실인정과 판단은 정당하고\"라고 수긍했다. 주주명부에 올라 있다는 것은 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 판결문에 지분율이 없어 넣은 임의의 값이다. [2027-01] 원고들이 주금을 내지 않았다는 사실은 있으나 그 돈을 낸 사람이 따로 있다거나 명의가 도용됐다는 구절이 없어 NameOnly로 풀지 못했다. 원심 판결문은 원문 저장소에 없다.",
    "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
    "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": [
-    "group_member"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

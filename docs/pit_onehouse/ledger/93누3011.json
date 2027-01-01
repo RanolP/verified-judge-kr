@@ -134,20 +134,30 @@
      "src": "s7",
      "quote": "원고가 1985.4.30. 소외인과 혼인하여 1세대를 구성하였는바",
      "prop": "w.marriage = some 19850430"
+    },
+    {
+     "name": "f8",
+     "src": "s7",
+     "quote": "원고가 이 사건 아파트를 1983.12.12. 취득하였다가 1990.8.30. 양도한",
+     "prop": "w.subject = .house"
     }
    ],
    "assessments": [],
-   "goal": "PeriodOk w",
+   "goal": "Alone w → OneHouse w",
    "doctrines_used": [
     "hold5_only_house"
    ],
    "status": "proved",
-   "proof": "refine ⟨19900830, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩\nright; right; left\nrefine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inr (Or.inl ⟨19831212, Or.inl hf.f4, by decide⟩)⟩",
+   "proof": "intro h1\nrefine ⟨by simp [SubjectOk, hf.f8], single_of_alone w h1, 19900830, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩\nright; right; left\nexact ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inr (Or.inl ⟨19831212, Or.inl hf.f4, by decide⟩)⟩",
    "model": "transfer := some 19900830\nacquired := some 19831212\napartment := true\nothers := [{ owner := .spouse, acquired := some 19860430, disposed := some 19900427 }]\nmarriage := some 19850430",
-   "note": "파기환송 판결이다. 대법원은 보유기간 5년 이상이 역수상 분명하다고 확정적으로 판단했고, 양도 당시 세대의 유일한 주택인지는 '유일한 주택이었다면'이라고 가정형으로만 말했다. 그래서 OneHouse w나 Single w가 아니라 약한 목표 PeriodOk w(5년 보유)만 증명했다. 원심 인정사실(배우자 주택 1990. 4. 27. 처분, 이 사건 아파트 1990. 8. 30. 양도)대로면 배우자 주택은 양도일 현재 보유 주택이 아니지만, 그 밖의 주택이 없다는 구절은 없다.",
+   "note": "파기환송 판결이다. 대법원은 보유기간 5년 이상이 역수상 분명하다고 했고, 양도 당시 세대의 유일한 주택인지는 가정형으로만 말했다. 목표도 그 조건(Alone w)을 달았다. 원심 인정사실로는 배우자 주택이 양도 전에 처분되었지만(f6) 그 밖의 주택이 없다는 구절은 없다. 2027-01: 목표를 기간 요건에서 결론 문장과 같은 조건부 비과세로 올렸다.",
    "same_case_doctrine": [
     "hold5_only_house"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s9) 자체가 \"그 양도 당시 위 아파트가 … 유일한 주택이었다면\"이라는 조건 아래 비과세요건을 갖추었다고 했다"
+   }
   }
  ]
 }

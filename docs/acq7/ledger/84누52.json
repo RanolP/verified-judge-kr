@@ -142,29 +142,35 @@
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "원고 앞으로의 명의신탁은",
-     "prop": "w.cause = .nomineeReceipt"
+     "src": "s8",
+     "quote": "이 사건 부동산을 편의상 원고명의로 대금 900,010,000원에 경락받고",
+     "prop": "w.cause = .nomineeReceipt",
+     "note": "조합이 자기가 쓸 부동산을 원고 이름으로 샀다"
     },
     {
      "name": "f3",
      "src": "s8",
-     "quote": "같은 해 9.1 원고 명의를 거쳐",
+     "quote": "같은 해 9.1 원고 명의를 거쳐 위 조합앞으로 각 소유권이전등기를 순차로 경료한 사실",
      "prop": "w.registeredOwn"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ NonTaxed w",
+   "goal": "¬ Excepted w → Liable w",
    "doctrines_used": [
     "form",
     "exempt_limited"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "intro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩\n· simp [NonTaxed, hf.f2]",
    "model": "subject := .property\ncause := .nomineeReceipt\nregisteredOwn := True",
    "same_case_doctrine": [
     "exempt_limited",
     "form"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13~s18의 결론은 명의수탁자인 원고의 취득에 대한 처분이 위법하지 않다는 것이고, 다툰 비과세(신탁재산의 이전)가 아니라는 것까지 증명했다. 가정이 든 사정(이미 취득함, 등기·계약의 무효, 해제, 기부채납 조건, 조합원 간주, 국가 등의 취득)은 이 판결에 주장도 판단도 없다."
+   },
+   "note": "대금은 등기 전에 원고 이름으로 완불되었다(s8). 처분이 대금 완납과 등기 가운데 어느 때를 취득일로 보았는지는 판결문에 없고 다투지 않았다."
   }
  ]
 }

@@ -21,26 +21,32 @@ namespace I1
 
 법원의 결론: 원칙 위반이 아니다
 [s18] 원문: "소급과세금지 내지 조세법률주의에 관한 헌법규정에 위반된다고 할 수 없으므로"
+
+이 판결이 스스로 세운 법리로 증명함: period_end
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "소득세의 과세요건은 과세기간의 개시와 더불어 생성되어 과세기간 종료시에 완성되고" -/
-  f1 : w.taxKind = some .period
-  /-- [s17] 원문: "원고가 1993년 및 1994년 귀속 종합소득세" -/
-  f2 : w.periodEnd = some 19931231
-  /-- [s18] 원문: "1993. 12. 31. 대통령령 제14083호로 개정·공포된" -/
+  /-- [s17] 원문: "원고의 1993년 및 1994년 귀속 종합소득세 과세표준 및 세액을 경정한" -/
+  f1 : w.tax = some .income
+  /-- [s17] 원문: "원고의 1993년 및 1994년 귀속 종합소득세 과세표준 및 세액을 경정한" -/
+  f2 : ∀ c : Date, w.periodEnd = some c → 19931231 ≤ c
+  /-- [s18] 원문: "1993. 12. 31. 이후 최초로 종료하는 과세기간분부터 적용하도록 규정한 위 대통령령 부칙 제1조 단서 및 제4조" -/
   f3 : w.effectiveFrom = some 19931231
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
-  exact no_retro_of_dates w 19931231 19931231 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)
+  refine no_retro_of_order w (fun c e hc he => ?_)
+  simp [completion, hf.f1, Tax.kind] at hc
+  rw [hf.f3] at he
+  cases he
+  exact hf.f2 c hc
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .period
+    tax := some .income
     periodEnd := some 19931231
     effectiveFrom := some 19931231 }
 

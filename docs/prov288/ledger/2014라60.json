@@ -239,7 +239,10 @@
    "note": " 이 결정의 재항고심인 2014마1413이 말한 법리로 증명했다(같은 사건의 법리). 신청외 1 등이 가압류 뒤 지분을 취득한 양수인이라는 사실은 s28의 특별승계인 구절에도 있다.",
    "same_case_doctrine": [
     "transferee_creditor"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2014라60-2",
@@ -285,7 +288,10 @@
    "status": "proved",
    "proof": "simp only [CancelGround, hf.f1]\nrefine ⟨20051025, ?_, Or.inl (by decide), ?_⟩\n· simp [StartsOn, hf.f2]\n· simp only [hf.f3]\n  rw [suitYears_three w (by decide) hf.f4]\n  decide",
    "model": "ground := some .noSuit\nstart := some (.executed 20051025)\naction := some (.suit 20090812)\nform := some .decision",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

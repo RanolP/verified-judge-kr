@@ -154,14 +154,19 @@
      "name": "a1",
      "src": "s15",
      "quote": "이 사건 근저당권설정등기가 원인무효이므로",
-     "prop": "w.pledgeVoid"
+     "prop": "w.pledgeVoid",
+     "disputed": false
     }
    ],
    "goal": "¬ ClaimValueApplies w",
    "proof": "exact fun h => h.2.1 ha.a1",
    "doctrines_used": [
     "void_pledge"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s15)은 원인무효인 근저당권설정등기의 채권최고액을 상속재산의 가액으로 볼 수 없다는 것뿐이다."
+   }
   }
  ]
 }

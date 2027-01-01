@@ -257,17 +257,31 @@
      "src": "whole",
      "prop": "w.causeOn = none",
      "note": "계약 체결일과 대부분의 입회금 납부일이 판결문에 없다. 개시 뒤에 낸 1,000원의 납부일만 있다."
+    },
+    {
+     "name": "f5",
+     "src": "s24",
+     "quote": "미납된 각 회원보증금 1,000원은 위 각 회원권의 회원보증금 3,200,000원 내지 125,000,000원의",
+     "prop": "∃ t, w.openState = some (.remainder 1000 t) ∧ 3200000 ≤ t",
+     "note": "회원권마다 금액이 달라 가장 작은 금액으로 하한만 적었다. 개시 당시 1,000원만 미납이었다는 것은 s18에 있다."
     }
    ],
-   "goal": "Rehab118 w",
+   "goal": "Rehab118 w ∧ ¬ Bilateral w",
    "doctrines_used": [
-    "content_unfixed"
+    "content_unfixed",
+    "trivial_remainder"
    ],
    "status": "proved",
-   "proof": "simp [Rehab118, CauseBefore, hf.f2, hf.f4, hf.f3]",
-   "model": "act := .cra\ncommence := some 19980910\ncause := some .contract\ncauseBefore := some true",
-   "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. ¬ Bilateral까지 말하려면 \"서로 대등한 대가관계에 있는 채무라고 보기도 어려우므로\"([s24])를 ¬ reciprocal로 받아야 하는데 제208조 제7호 해당 여부가 바로 다툰 쟁점이라 순환이다. 그래서 공익채권이 아니라는 부분은 증명하지 않았다. 대상은 공익채권인지가 다투어진 제101 내지 212 회원권이다. 이 판결은 별도로 최초정리계획의 존속 조항 때문에 면책되지 않았다고 보아 파기했다([s35], 쟁점에 없음).",
-   "same_case_doctrine": []
+   "proof": "refine ⟨by simp [Rehab118, CauseBefore, hf.f2, hf.f4, hf.f3], ?_⟩\nobtain ⟨t, ht, hle⟩ := hf.f5\nrintro ⟨_, hb, _⟩\nsimp only [BothOpen, ht] at hb\nexact absurd hb.1 (by omega)",
+   "model": "act := .cra\ncommence := some 19980910\ncause := some .contract\ncauseBefore := some true\nopenState := some (.remainder 1000 3200000)",
+   "note": "약한 목표다. 제208조 제7호가 아니라는 것은 남은 금액에서 끌어냈다. 제5호의 공익채권도 아니라는 판단([s25]·[s27])은 관리인이 공익채권으로 분류한 것만으로 성질이 바뀌지 않는다는 평가여서 사실에서 끌어내지 못했다. 대상은 공익채권인지가 다투어진 제101 내지 212 회원권이다. 이 판결은 별도로 최초정리계획의 존속 조항 때문에 면책되지 않았다고 보아 파기했다([s35], 쟁점에 없음).",
+   "same_case_doctrine": [
+    "trivial_remainder"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "assessments": []
   }
  ]
 }

@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s94] 원문: "판결결과에 영향을 미친 위법을 범한 것임이 분명하므로"
 
-이 판결이 스스로 세운 법리로 증명함: void_reg_except_share
+이 판결이 스스로 세운 법리로 증명함: cancel_all_but_registrant
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s35] 원문: "원고가 각지분 1/3씩의 공동재산 상속인이 되었으며" -/
   f1 : w.claimantCoOwner = some true
@@ -33,14 +33,16 @@ structure Findings (w : World) : Prop where
   f2 : w.solo = some .cancelVoidReg
   /-- [s39] 원문: "2 등 5인이 각 그 공동상속인이 된 사실" -/
   f3 : w.party = some .coOwner
+  /-- [s57] 원문: "매수한 것처럼 관계서류를 위조하여 그 명의로 소유권이전등기를 경료한 사실이 인정되므로" -/
+  f4 : w.regForged = some true
+  /-- [s91] 원문: "그 단독명의의 소유권이전등기절차를 경료하였음을 전제로 하여(위 주장사실은 원심이 인정하고 있는 터이다)" -/
+  f5 : w.regHitsClaimant = some true
+  /-- [s94] 원문: "소유지분인 1/3에 관한 소유권이전등기말소등기절차의 이행을 구하고 있음에도" -/
+  f6 : w.forOthersShare = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s60] 원문: "1/3을 초과하는 범위내에서는 그 원인이 무효인 등기라고 판단" -/
-  a1 : w.regVoid
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : SoloExceptElements w := by
-  exact ⟨⟨hf.f1, hf.f2, ha.a1⟩, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.conflictShown ≠ some true → w.conflictsOthers ≠ some true → OthersPartCancel w := by
+  intro h1 h2
+  exact ⟨hf.f1, hf.f2, Or.inr ⟨hf.f4, hf.f3, hf.f6⟩, hf.f5, hf.f3, hf.f6, h2, h1⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,12 @@ def model : World :=
     claimantCoOwner := some true
     solo := some .cancelVoidReg
     party := some .coOwner
-    regVoid := True }
+    regForged := some true
+    regHitsClaimant := some true
+    forOthersShare := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

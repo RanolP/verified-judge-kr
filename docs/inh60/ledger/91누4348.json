@@ -142,12 +142,17 @@
    "status": "proved",
    "model": "act := some .old\ncause := .gift\nbaseDate := 19880408\nasset := .land\nmethod := .supplementary\nfiledOn := none\nzoneNoticeOn := some 19880921\nzoneRatioUsed := true",
    "note": "증여일은 1988. 4. 8.이지만(s9), 법원은 이 사건의 평가 기준시점을 증여일이 아니라 증여세를 부과할 수 있게 된 1988. 10. 9.경으로 보았으므로 w.baseDate에는 증여일을 적고 부과할 수 있는 때는 규칙에서 계산한다. 배율방법을 쓸 수 있는 시점이었다는 것만 증명했다. 시가를 산정하기 어렵다는 요건은 다투어지지 않았고 구절도 없다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "imposable_time"
+   ],
    "goal": "ZoneRatioTimely w",
    "proof": "refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f5]; decide, hf.f6⟩, hf.f8, _, hf.f7, fun d h _ => ?_⟩\nrw [hf.f5] at h\nexact Nat.le_of_lt (Nat.lt_trans (by decide) h)",
    "doctrines_used": [
     "imposable_time"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

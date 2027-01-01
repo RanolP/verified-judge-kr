@@ -97,18 +97,20 @@
     },
     {
      "name": "f2",
-     "src": "s9",
-     "quote": "1994. 11. 10. 제1차 계약을 합의해제",
-     "prop": "w.undo = .disputedRescission"
+     "src": "s6",
+     "quote": "원고 등은 제1차 계약에 관하여는 토지거래계약허가를 받은 바가 없었고, 1994. 12. 31. 이 사건 토지에 관하여 원고 등 명의로 소유권이전등기를 경료한 후 제2차 계약에 관한 토지거래계약허가를 받아",
+     "prop": "w.voidCause = some .permitForOtherContract",
+     "note": "제2차 계약의 매수인은 소외 3 외 229명으로 제1차 계약의 매수인과 다르다"
     }
    ],
    "assessments": [
     {
      "name": "a1",
      "src": "s10",
-     "quote": "새로운 매매계약을 체결한 것으로 보아야",
-     "prop": "¬ w.shamRescission",
-     "note": "원심은 합의해제를 매수인 지위 변경의 방편으로 봤고(s7) 대법원이 이를 배척했다. 2014두44076과 같은 구조."
+     "quote": "소외 3 외 229명과의 사이에 새로운 매매계약을 체결한 것으로 보아야 할 것",
+     "prop": "w.registeredToBuyer = false",
+     "disputed": true,
+     "note": "등기는 소외 3 외 229명 앞으로만 넘어갔다(s6). 그 등기가 제1차 계약이 아니라 새 계약에 따른 것이라는 부분이 다툰 판단이다"
     }
    ],
    "conclusion": {
@@ -116,11 +118,23 @@
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법"
    },
    "status": "proved",
-   "model": "form := some .sale\nundo := .disputedRescission",
-   "same_case_doctrine": [],
+   "model": "form := some .sale\nvoidCause := some .permitForOtherContract",
+   "same_case_doctrine": [
+    "permit_same_contract",
+    "permit_void"
+   ],
    "goal": "¬ Transfer w",
-   "proof": "intro h\nexact h.2.1 (Or.inr (Or.inr (Or.inl ⟨hf.f2, ha.a1⟩)))",
-   "note": "약한 목표다. 다툰 점(합의해제가 매수인 지위를 바꾸기 위한 방편인가)이 평가 전제 a1(¬ shamRescission) 하나에 담겨 있고, 그 전제에서 결론까지는 `Undone` 규칙 한 걸음이다. 인정사실만으로는 닫히지 않는다(가장해제라면 양도가 선다)."
+   "proof": "intro h\nexact h.2.2.1 (Or.inr ⟨Or.inr ⟨_, hf.f2⟩, fun e => by simp [ha.a1] at e⟩)",
+   "note": "법원은 이유를 둘 들었다. 제1차 계약에 허가가 없어 무효라는 것(s8)과 합의해제되었다는 것(s10)이다. 첫째 이유만 썼다. 둘째 이유는 합의해제가 매수인의 지위를 바꾸기 위한 방편이 아니라는 다툰 평가를 그대로 받아야 한다.",
+   "doctrines_used": [
+    "void_contract",
+    "permit_void",
+    "permit_same_contract",
+    "void_evasion"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

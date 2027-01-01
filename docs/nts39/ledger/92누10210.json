@@ -142,46 +142,53 @@
    "court_conclusion": "notLiable",
    "conclusion": {
     "src": "s13",
-    "quote": "위 부가가치세나 이에 관한 가산금에 대하여는 사업양수인인 세홍연마에게 제2차 납세의무를 지울 수 없는 것이고"
+    "quote": "따라서 세홍연마의 과점주주인 원고가 위 국세나 가산금에 대하여 제2차 납세의무를 질 여지도 없는 것이다"
    },
    "findings": [
     {
      "name": "f1",
-     "src": "whole",
-     "quote": "",
-     "prop": "w.lawBefore = none"
+     "src": "s13",
+     "quote": "위 부가가치세나 이에 관한 가산금에 대하여는",
+     "prop": "w.taxKind = .officialAssessed ∨ w.taxKind = .surcharge",
+     "note": "납부고지된 1988년도 제2기분 부가가치세(본세)와 그 가산금이다."
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "사업의 양도인(청우연마)에게 부과된 1988년도 제2기분 부가가치세는 1989.2.16.이후에 납부고지된 것임이 분명하므로",
-     "prop": "w.taxKind = .officialAssessed"
-    },
-    {
-     "name": "f3",
      "src": "s13",
      "quote": "1988년도 제2기분 부가가치세는 1989.2.16.이후에 납부고지된 것임이 분명하므로",
      "prop": "∃ d, w.assessDate = some d ∧ 19890216 ≤ d"
     },
     {
-     "name": "f4",
+     "name": "f3",
      "src": "s13",
      "quote": "위 부가가치세는 사업의 양도·양수가 있은 후에 양도인에게 부과된 것이어서",
-     "prop": "∀ d, w.assessDate = some d → w.transferDate < d"
+     "prop": "∀ d, w.assessDate = some d → w.transferDate < d",
+     "note": "양수 시기 \"1989.1.경\"(원심 확정)과 납부고지 시기를 견준 것이다."
     }
    ],
-   "assessments": [],
-   "goal": "¬ Liable41 w",
+   "goal": "¬ LiableVia41 w",
    "doctrines_used": [
     "already_imposed"
    ],
    "status": "proved",
-   "proof": "apply not_liable41_of_not_timing\nintro h\nrcases h with ⟨_, d, hd, hle⟩ | ⟨_, hfx⟩\n· exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f4 d hd) hle)\n· simp only [FixedBy, hf.f2] at hfx\n  obtain ⟨d, hd, hle⟩ := hfx\n  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f4 d hd) hle)",
+   "proof": "refine fun hv => not_liable41_of_not_timing w ?_ hv.1\nobtain ⟨a, ha, _⟩ := hf.f2\nhave hlt := hf.f3 a ha\nrintro (⟨_, d, hd, hle⟩ | ⟨_, hfx⟩)\n· exact absurd hle (Nat.not_le.mpr (hf.f3 d hd))\n· rcases hf.f1 with hk | hk <;> simp only [FixedBy, hk] at hfx\n  · obtain ⟨d, hd, hle⟩ := hfx\n    exact absurd hle (Nat.not_le.mpr (hf.f3 d hd))\n  · obtain ⟨d, _, hd, hle⟩ := hfx\n    exact absurd (Nat.lt_trans (Nat.lt_of_le_of_lt (hle a ha) hd) hlt) (Nat.lt_irrefl _)",
    "model": "taxKind := .officialAssessed\nassessDate := some 19890216\ntransferDate := 19890131",
-   "note": "이 쟁점의 세계는 사업양수인 세홍연마(지정된 자)와 양도인 청우연마(주된 납세의무자), 문제된 국세는 1988년 제2기분 부가가치세 본세(납세고지분)다. 법원은 세홍연마가 제41조의 제2차 납세의무를 지지 않으므로 그 과점주주인 원고도 책임이 없다고 했다. 원고 자신의 제39조 책임 부정(¬ Liable39)은 '법인이 지는 국세가 없으면 과점주주의 책임도 없다'는 연결을 규칙이 담고 있지 않아 목표로 삼지 않았고, 법원이 직접 판단한 ¬ Liable41(세홍연마)을 목표로 했다. 증명은 조문 버전과 무관하다(1993년 전: 양도 당시 이미 부과됐어야 함, 그 뒤: 부과로 확정된 날이 양도일 이전이어야 함. 어느 쪽이든 f4와 어긋난다). 가산금 부분은 세계에 넣지 않았다: 가산금(surcharge)은 1993년 뒤 규칙에서 납부기한(dueDate)으로 확정 시기를 보는데 판결문에 납부기한도, 버전을 정할 납부고지일도 없어서다. f4는 '원심이 … 사실을 확정한 바와 같이 세홍연마가 1989.1.경에 청우연마로부터 사업을 양수하였다면'에 이어지는 구절로, 원심이 확정한 양수 시기(1989. 1.경)와 대법원이 기록으로 인정한 납부고지 시기(1989. 2. 16. 이후)를 견준 것이다. '1989.1.경'은 날짜가 정해지지 않아 transferDate 값으로 옮기지 않았다. 모델의 transferDate 19890131과 assessDate 19890216은 가정을 만족하는 임의의 값이다. s11은 법인이 사업양수인으로서 지는 제2차 납세의무의 국세도 과점주주가 책임지는 국세에 포함된다고 했다(규칙의 SecondTier는 법인이 과점주주로서 지는 경우만 다룬다).",
+   "note": "세계의 제41조 사실은 사업양수인 세홍연마와 양도인 청우연마의 것이다. 대법원은 세홍연마가 제41조의 책임을 지지 않으므로 그 과점주주인 원고도 책임이 없다고 했다. 전에는 앞 단계(세홍연마의 책임 없음)만 목표로 했으나, 원고의 책임까지 잇는 술어(LiableVia41)를 두어 결론 문장과 맞추고 가산금도 넣었다(2027-01). 법인이 사업양수인으로서 지는 국세도 제39조의 국세에 든다는 부분(s11)은 원심의 잘못을 지적한 것이고, 규칙의 정의에 담았다. 조문 버전과 무관하게 증명된다. 모델의 날짜는 임의의 값이다.",
    "same_case_doctrine": [
     "already_imposed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제39조",
+      "quote": "그 법인에게 부과되거나 그 법인이 납부할 국세ㆍ가산금과 체납처분비에 충당하여도 부족한 경우",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "3755"
+     }
+    ]
+   }
   }
  ]
 }

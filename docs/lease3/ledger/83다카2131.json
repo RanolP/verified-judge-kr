@@ -235,12 +235,15 @@
    ],
    "status": "proved",
    "model": "rivalDate := some 19811215\nprovisionalDate := some 19800819",
-   "note": "새 규칙이 아니라 전부터 있던 규칙(NotPreActProvisional, 부칙 제2항 단서)으로 증명했다. 가등기권자를 시행 전 물권취득자와 같이 보는 것은 이 판결의 법리(s19~s21)다.",
+   "note": "새 규칙이 아니라 전부터 있던 규칙(NotPreActProvisional, 부칙 제2항 단서)으로 증명했다. 가등기권자를 시행 전 물권취득자와 같이 보는 것은 이 판결의 법리(s19~s21)다. [강도 점검 2027-01] 부칙 제2항 단서를 일부 근거로 달았다",
    "same_case_doctrine": [
     "preact_provisional"
    ],
    "goal": "¬ Opposable w",
-   "proof": "intro ⟨⟨_, _, _, _, _, hp⟩, _⟩\nexact absurd (hp (Or.inl hf.f3) 19800819 hf.f5) (by decide)"
+   "proof": "intro ⟨⟨_, _, _, _, _, hp⟩, _⟩\nexact absurd (hp (Or.inl hf.f3) 19800819 hf.f5) (by decide)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

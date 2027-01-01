@@ -120,24 +120,21 @@
      "note": "판결문이 인정한 다른 주택은 신주택 하나다. 원심 인정은 '1991.9.27. 매수'이고, 원심과 대법원(s9 '신주택을 취득한 후 6개월 이내에 이를 처분')이 모두 그 날을 취득일로 놓고 6월을 따졌으므로 acquired로 적었다. 대법원은 s9에서 '같은 기간 내에 이 사건 신주택으로 주거를 이전한 사실이 없어'라고 하여 이 사실인정을 그대로 받아들였다(파기 사유는 법리오해)."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "같은법시행령 제15조 제1항 제3호 소정의 부득이한 사유로 인하여 3년 이상 거주하지는 못하였으나",
-     "prop": "w.unavoidable",
-     "note": "증명에는 쓰지 않는다. 법원은 기간 요건((3))은 단서로 갖추었다고 보았고, 과세의 이유는 주거 이전이 없어 일시적 2주택 특례가 성립하지 않는다는 것이다."
-    }
-   ],
-   "goal": "¬ OneHouse w",
+   "assessments": [],
+   "goal": "¬ OneHouse w ∧ ¬ OneHouseExcused w",
    "doctrines_used": [
     "temp_move_in"
    ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { how := .bought, acquired := some 19910927, movedIn := some 19930629 }\n· refine ⟨by simp [hf.f6], ?_, ?_⟩\n  · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n  · intro o' ho' _\n    simpa [hf.f6] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]",
-   "model": "lawBefore := some 4803\ntransfer := some 19920228\napartment := true\nacquired := some 19880919\nothers := [{ how := .bought, acquired := some 19910927, movedIn := some 19930629 }]\nunavoidable := True",
-   "note": "종전주택이 아파트여서 규칙(구 시행규칙 제6조 제1항)의 기간은 6월이고, 신주택 취득일(1991. 9. 27.)부터 6월 안에 신주택으로 주거를 이전하지 않았으므로(입주 1993. 6. 29.) 일시적 2주택 특례가 성립하지 않아 양도일 현재 2주택이다. 파기환송 판결이지만 이 쟁점에 관한 법원의 결론(비과세요건 불충족)은 s9에 있다.",
-   "same_case_doctrine": []
+   "proof": "have hs : ¬ Single w := by\n  apply not_single_of_only w { how := .bought, acquired := some 19910927, movedIn := some 19930629 }\n  · refine ⟨by simp [hf.f6], ?_, ?_⟩\n    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, hf.f3]\n    · intro o' ho' _\n      simpa [hf.f6] using ho'\n  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, hf.f4]\nexact ⟨fun h => hs h.2.1, fun h => hs h.2.1⟩",
+   "model": "lawBefore := some 4803\ntransfer := some 19920228\napartment := true\nacquired := some 19880919\nothers := [{ how := .bought, acquired := some 19910927, movedIn := some 19930629 }]",
+   "note": "종전주택이 아파트여서 규칙(구 시행규칙 제6조 제1항)의 기간은 6월이고, 신주택 취득일(1991. 9. 27.)부터 6월 안에 신주택으로 주거를 이전하지 않았으므로(입주 1993. 6. 29.) 일시적 2주택 특례가 성립하지 않아 양도일 현재 2주택이다. 파기환송 판결이지만 이 쟁점에 관한 법원의 결론(비과세요건 불충족)은 s9에 있다. 2027-01: 법원은 부득이한 사유로 기간 요건을 갖추었어도 비과세가 아니라고 했으므로(s9) 목표를 단서에 의한 비과세도 아니라는 데까지 올리고, 쓰지 않던 판단 전제(a1)를 지웠다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "temp_move_in"
+   ]
   }
  ]
 }

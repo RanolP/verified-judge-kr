@@ -107,7 +107,7 @@
      "name": "f1",
      "src": "s10",
      "quote": "이 사건 부동산의 양도로 인한 특별부가세",
-     "prop": "w.taxKind = some .event"
+     "prop": "w.tax = some .landSurtax"
     },
     {
      "name": "f2",
@@ -118,13 +118,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "transfer_event"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1] at hc\nexact hf.f2 c e hc he",
-   "model": "taxKind := some .event",
-   "same_case_doctrine": []
+   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nexact hf.f2 c e hc he",
+   "model": "tax := some .landSurtax",
+   "same_case_doctrine": [
+    "transfer_event"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "s10·s11의 결론은 1차 개정법 부칙의 경과규정이 전문 개정으로 실효되어 감면되지 않는다는 것까지이나, 목표는 소급과세가 아니라는 것만 말한다."
   }
  ]
 }

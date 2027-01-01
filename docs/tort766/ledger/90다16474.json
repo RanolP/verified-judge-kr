@@ -199,26 +199,40 @@
      "src": "s19",
      "quote": "1988.9.3. 이 사건 소송이 제기되었음은 원심이 적법하게 확정한 바이므로",
      "prop": "w.claimDate = some 19880903"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s17",
-     "quote": "원고의 손해는 1973.7.4.의 환지처분의 공고에 의하여 원고의 종전토지에 대한 소유권이 소멸되게 되는 같은 날이 종료한 때 발생하였다고 할 것인즉",
-     "prop": "w.tortOn 19730704",
-     "note": "손해가 1973. 7. 4.이 종료한 때 발생했고 시효는 그 다음 날부터 진행한다는 판단(s17-s18). Rules의 tortOn d는 그 다음 날부터 기간을 세는 날이므로 1973. 7. 4.로 옮겼다."
+     "quote": "이 사건 부동산에  대한 환지처분의 공고일인 1973.7.4.",
+     "prop": "w.replottedOn = some 19730704",
+     "note": "피고가 환지를 정하지 않고 청산금도 교부하지 않은 채 환지처분을 공고해 원고가 소유권을 잃었다는 것은 s13에 있다."
     }
    ],
-   "goal": "Lapsed w",
+   "assessments": [],
+   "goal": "RealizedLapsed w",
    "doctrines_used": [
-    "realized"
+    "realized",
+    "replot_loss"
    ],
-   "note": "법원은 민법 제766조 제2항의 10년을 적용했다(s14, s19). 피고가 지방자치단체(부산직할시)라는 것은 당사자 표시(s2, 절차 분류)에만 있어 옮기지 않았고, 당사자가 누구든 성립하는 10년 경과(long_lapsed_of_ten)로 증명했다.",
+   "note": "법원은 민법 제766조 제2항의 10년을 적용했다(s14, s19). 피고가 지방자치단체라는 것은 당사자 표시에만 있어 옮기지 않았고, 당사자가 누구든 성립하는 10년 경과로 증명했다.",
    "status": "proved",
-   "proof": "exact lapsed_of_long w (long_lapsed_of_ten w 19730704 19880903 hf.f1 ha.a1 hf.f2 (by decide))",
-   "model": "claimDate := some 19880903\ntortOn := fun d => d = 19730704",
-   "same_case_doctrine": []
+   "proof": "exact realized_lapsed_of_ten w 19730704 19880903 hf.f1 (.replotted hf.f3) hf.f2 (by decide)",
+   "model": "claimDate := some 19880903\nreplottedOn := some 19730704",
+   "same_case_doctrine": [
+    "replot_loss"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   }
  ]
 }

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 있다
 [s10] 원문: "원심의 위와 같은 판단은 정당"
+
+이 판결이 스스로 세운 법리로 증명함: truster_disposal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -29,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.asset = some .realEstate
   /-- [s10] 원문: "이 사건 토지의 2/3 지분을 모두 양도하고" -/
   f2 : w.form = some .sale
-  /-- [s10] 원문: "소외 1에게 등기명의를 신탁하였다가 1992. 11. 30." -/
+  /-- [s10] 원문: "소외 1에게 등기명의를 신탁하였다가 1992. 11. 30. 이 사건 토지의 2/3 지분을 모두 양도하고" -/
   f3 : w.disposer = .truster
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w ∧ ¬ TrustDefeats w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+  exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [TrustDefeats, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 

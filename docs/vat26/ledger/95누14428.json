@@ -200,7 +200,11 @@
    "proof": "simp [PublicOrgExempt, hf.f1]",
    "same_case_doctrine": [
     "publicPurpose"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 제16호의 공익을 목적으로 하는 단체에 해당하지 않는다는 것이고 목표는 그 면세의 부정이다"
+   }
   }
  ]
 }

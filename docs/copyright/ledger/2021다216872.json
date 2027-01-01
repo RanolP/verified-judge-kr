@@ -377,24 +377,33 @@
     "src": "s40",
     "quote": "원심판단에는 저작물의 공정이용에 관한 법리를 오해하여 판결에 영향을 미친 잘못이 있다"
    },
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s38",
-     "quote": "해당 저작물의 이용행위는 이미 개정 저작권법 제35조의3 시행 이전에 완성되었으므로",
-     "prop": "w.governedByLawBeforeFairUseClause",
-     "note": "s28의 원심 설시도 제작·설치가 2012. 3. 15. 시행 전임을 전제한다."
-    }
-   ],
-   "model": "governedByLawBeforeFairUseClause := True",
+   "assessments": [],
+   "model": "copiesFixedBy := some 20120314",
    "status": "proved",
    "goal": "NoGeneralFairUse w",
-   "proof": "exact .oldLaw ha.a1",
+   "proof": "exact .fixedBefore 20120314 hf.f1 (by decide)",
    "doctrines_used": [
-    "no_general_fair_use"
+    "no_general_fair_use",
+    "copying_ends_at_fixing"
    ],
-   "note": "일반 공정이용 항변만 배척한다. 침해 책임 전체는 말하지 않는 약한 목표다.",
-   "same_case_doctrine": []
+   "note": "일반 공정이용 항변만 배척한다. 침해 책임 전체는 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s31~s40이 이 쟁점에서 판단한 것은 제35조의3 시행 전에 끝난 이 이용행위에 공정이용의 법리를 적용할 수 없다는 것뿐이다. 침해 책임은 말하지 않고 환송했다."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s28",
+     "quote": "피고 금천구의 이 사건 4 노래비와 피고 한국수자원공사의 이 사건 노래가사지가 제작·설치된 이후인 2012. 3. 15. 시행되었지만",
+     "prop": "w.copiesFixedBy = some 20120314",
+     "note": "시행일 전에 제작·설치가 끝났다는 원심 인정이다. 시행일의 전날로 옮겼고 2012. 3. 15. 전이라는 점만 쓴다. [s38]도 시행 이전에 완성되었다고 한다."
+    }
+   ],
+   "same_case_doctrine": [
+    "copying_ends_at_fixing",
+    "no_general_fair_use"
+   ]
   },
   {
    "id": "2021다216872-2",

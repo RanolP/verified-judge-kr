@@ -64,7 +64,7 @@ def model : World :=
     returnKind := .assetToTrustor
     returnDate := some 19841108
     assessedBeforeReturn := true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, ⟨19830722, rfl, by decide, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩

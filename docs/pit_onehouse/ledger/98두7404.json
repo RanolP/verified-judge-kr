@@ -101,8 +101,8 @@
      "name": "f4",
      "src": "s7",
      "quote": "원고의 모 소외 1은 남편 소외 2와 함께 원고와 별개의 세대를 구성하고 있다가 소외 2가 1989. 2. 5. 사망하자 협의분할에 의하여 소외 2 소유의 서울 송파구 ○○동(지번 생략) 주택을 상속받았고, 이 사건 주택을 소유하고 있던 원고가 1989. 4. 29. 위 ○○동 주택으로 주거를 옮겨",
-     "prop": "w.others = [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }]",
-     "note": "원심 인정을 대법원이 옳다고 한 부분. 다른 주택은 모(가족)가 상속받은 ○○동 주택 하나다. 취득일은 상속개시일(피상속인 사망일 1989. 2. 5.)로 적었다."
+     "prop": "w.others = [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }]",
+     "note": "원심 인정을 대법원이 옳다고 한 부분. 다른 주택은 모(가족)가 상속받은 ○○동 주택 하나다. 취득일은 상속개시일(1989. 2. 5.)이고, 그때 모는 원고와 별개의 세대였다(heirApart)."
     }
    ],
    "assessments": [
@@ -110,24 +110,25 @@
      "name": "a1",
      "src": "s7",
      "quote": "위 ○○동 주택으로 주거를 옮겨 소외 1과 1세대를 이룬 다음",
-     "prop": "w.coLiving { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }",
-     "note": "모와 같은 세대라는 판단."
-    },
-    {
-     "name": "a2",
-     "src": "s7",
-     "quote": "1세대를 구성하고 있던 원고와 소외 1이 상속에 의하여 주택을 취득한 것이 아니어서",
-     "prop": "¬ w.specialApplies { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }",
-     "note": "구 시행령 제15조 제6항(상속주택 특례)이 적용되지 않는다는 법원의 판단. 상속 특례의 요건은 Rules.lean이 옮기지 않아 판단 전제로 받는다."
+     "prop": "w.coLiving { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }",
+     "disputed": false,
+     "note": "모와 같은 세대라는 판단이다. 상고이유는 비과세 범위의 법리와 위헌뿐이라 다투지 않았다."
     }
    ],
    "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "inherit_after_one_house"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · refine ⟨Or.inr (Or.inr ⟨rfl, ha.a1⟩), by simp [IsHouse], ?_⟩\n    intro t ht\n    simp [hf.f3] at ht\n    subst ht\n    simp [Holding.heldAt]\n  · intro o' ho' _\n    simpa [hf.f4] using ho'\n· have h2 := ha.a2\n  simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3, h2]",
-   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19930312\nothers := [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429 }]\nspecialApplies := fun _ => False",
-   "note": "양도일 현재 같은 세대인 모의 상속주택이 있어 2주택이고, 상속 특례는 법원 판단으로 배제되며, 일시적 2주택은 날짜로 배제된다(1989. 2. 5. 취득, 1993. 3. 12. 양도). 상속 특례 불적용은 specialApplies 평가 전제에 기대므로 사람 검토가 필요하다.",
-   "same_case_doctrine": []
+   "proof": "apply not_oneHouse_of_not_single\napply not_single_of_only w { owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }\n· refine ⟨by simp [hf.f4], ?_, ?_⟩\n  · refine ⟨Or.inr (Or.inr ⟨rfl, ha.a1⟩), by simp [IsHouse], ?_⟩\n    intro t ht\n    simp [hf.f3] at ht\n    subst ht\n    simp [Holding.heldAt]\n  · intro o' ho' _\n    simpa [hf.f4] using ho'\n· simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, MovedBy, plusYears, plusMonths, hf.f2, hf.f3]",
+   "model": "lawBefore := some 4803\ndecreeBefore := some 14467\ntransfer := some 19930312\nothers := [{ owner := .family, how := .inherited, acquired := some 19890205, movedIn := some 19890429, heirApart := true }]",
+   "note": "양도일 현재 같은 세대인 모의 상속주택이 있어 2주택이고, 일시적 2주택은 날짜로 배제된다(1989. 2. 5. 취득, 1993. 3. 12. 양도). 세대를 합친 날(1989. 4. 29.)부터도 4년이 지나 구 시행령 제15조 제12항(동거봉양, 1년)에도 들지 않는다(증명은 말하지 않는다). 2027-01: 상속주택 특례가 적용되지 않는다는 판단 전제를, 상속받을 때 모가 다른 세대였다는 사실과 제15조 제6항 문언에서 끌어냈다. 1세대를 이루었다는 판단만 전제로 남는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "inherit_after_one_house"
+   ]
   }
  ]
 }

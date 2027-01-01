@@ -88,37 +88,40 @@
      "name": "f1",
      "src": "s8",
      "quote": "이 사건 부동산에 관한 매매계약을 체결하고",
-     "prop": "w.subject = .property"
+     "prop": "w.cause = .sale"
     },
     {
      "name": "f2",
      "src": "s8",
-     "quote": "이 사건 부동산에 관한 매매계약을 체결하고",
-     "prop": "w.cause = .sale"
+     "quote": "원고 명의로 소유권이전등기를 마침으로써",
+     "prop": "w.registeredOwn"
     },
     {
      "name": "f3",
      "src": "s8",
-     "quote": "이 사건 부동산에 관한 매매계약을 체결하고",
-     "prop": "w.buyerParty"
+     "quote": "매매계약을 합의해제하고",
+     "prop": "w.postEvent = some .agreedRescission"
     },
     {
      "name": "f4",
      "src": "s8",
-     "quote": "원고 명의로 소유권이전등기를 마침으로써",
-     "prop": "w.registeredOwn"
+     "quote": "그 후 위 매매계약을 합의해제하고 소유권이전등기를 말소하였다 하여",
+     "prop": "w.postAfter = some true"
     }
    ],
    "assessments": [],
-   "goal": "Acquired w ∧ ¬ Undone w",
+   "goal": "Acquired w ∧ ClaimStands w",
    "doctrines_used": [
-    "rescission_after"
+    "form",
+    "post_rescission"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
-   "model": "subject := .property\ncause := .sale\nbuyerParty := True\nregisteredOwn := True",
-   "same_case_doctrine": [
-    "rescission_after"
-   ]
+   "proof": "refine ⟨?_, hf.f4, ?_⟩\n· simp only [Acquired, hf.f1]\n  exact Or.inl ⟨hf.f2, by rw [hf.f1]; intro h; cases h⟩\n· simp only [hf.f3]\n  exact Or.inr (Or.inl hf.f2)",
+   "model": "cause := .sale\nregisteredOwn := True\npostEvent := some .agreedRescission\npostAfter := some true",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s9가 이 쟁점에서 판단한 것은 등기를 마쳐 취득한 뒤의 합의해제가 이미 성립한 조세채권에 영향이 없다는 것뿐이다(상고이유도 그것뿐이다)."
+   }
   }
  ]
 }

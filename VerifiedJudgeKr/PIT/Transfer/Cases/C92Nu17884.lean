@@ -29,11 +29,11 @@ structure Findings (w : World) : Prop where
   f1 : w.asset = some .realEstate
   /-- [s8] 원문: "대금 190,000,000원에 매도" -/
   f2 : w.form = some .sale
-  /-- [s8] 원문: "위 매매계약을 합의해제하기로 하여" -/
+  /-- [s8] 원문: "위 매매계약을 합의해제하기로 하여 1990.11.14.(원심이 1990.11.13.이라고 적은 것은 명백한 착오임) 그 이전등기의 말소등기절차까지 경료한 사실" -/
   f3 : w.undo = .agreedRescission
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+  exact fun h => h.2.1 (Or.inr (Or.inl hf.f3))
 
 #assert_no_extra_axioms holding
 

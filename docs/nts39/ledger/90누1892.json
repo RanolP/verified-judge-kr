@@ -181,7 +181,6 @@
      "note": "판결문에 부과일·양도일의 날짜는 없고 선후만 있다. 원심 인정을 대법원이 같은 문장에서 정당하다고 수긍했다."
     }
    ],
-   "assessments": [],
    "goal": "¬ Liable41 w",
    "doctrines_used": [
     "already_imposed"
@@ -190,7 +189,10 @@
    "proof": "apply not_liable41_of_not_timing\nintro h\nrcases h with ⟨_, d, hd, hle⟩ | ⟨_, hfx⟩\n· exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f2 d hd) hle)\n· simp only [FixedBy, hf.f1] at hfx\n  obtain ⟨d, hd, hle⟩ := hfx\n  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (hf.f2 d hd) hle)",
    "note": "조문 버전을 정하는 구절 없이 증명된다: 정부가 부과한 본세는 1993년 전 조문(양도 당시 이미 부과)에서도 그 뒤 조문(양도일 이전 확정 = 부과)에서도 부과일이 양도일 이전이어야 하는데, 부과가 양도 뒤다.",
    "model": "taxKind := .officialAssessed\ntransferDate := 20000101\nassessDate := some 20000102",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

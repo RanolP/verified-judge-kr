@@ -167,32 +167,42 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "지상 공동주택",
+     "quote": "신축 중이던 통영시 (주소 생략) 외 3필지 지상 공동주택",
      "prop": "w.subject = .newBuilding"
     },
     {
      "name": "f2",
      "src": "s10",
-     "quote": "같은 날 원고에게 소유권이전등기 및 신탁등기를 마쳐주었다",
-     "prop": "w.ownerAtUsable"
+     "quote": "2017. 4. 21. 원고와 이 사건 건축물에 관한 신탁계약을 체결하고 같은 날 원고에게 소유권이전등기 및 신탁등기를 마쳐주었다",
+     "prop": "w.regDay = some 20170421"
     },
     {
      "name": "f3",
      "src": "s12",
-     "quote": "2017. 6. 26. 이 사건 건축물에 대한 사용승인을 하였다",
+     "quote": "이 사건 건축물에 대한 사용승인을 하였다",
      "prop": "w.usable"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "2017. 6. 26. 이 사건 건축물에 대한 사용승인을 하였다",
+     "prop": "w.approvalDay = some 20170626"
     }
    ],
    "assessments": [],
-   "goal": "(w.builder ∨ w.ownerAtUsable) ∧ w.usable",
+   "goal": "¬ BuildingExcepted w → Liable w",
    "doctrines_used": [
     "building_owner"
    ],
-   "proof": "exact ⟨Or.inr hf.f2, hf.f3⟩",
-   "model": "subject := .newBuilding\nownerAtUsable := True\nusable := True",
+   "proof": "intro he\nsimp only [BuildingExcepted, not_or] at he\nsimp only [Liable, hf.f1]\nexact ⟨Or.inr ⟨⟨20170421, 20170626, hf.f2, hf.f4, by decide⟩, he.2.2.1, he.2.2.2⟩, hf.f3, he.1, he.2.1⟩",
+   "model": "subject := .newBuilding\nregDay := some 20170421\nusable := True\napprovalDay := some 20170626",
    "same_case_doctrine": [
     "building_owner"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "사용승인일 전에 소유권을 넘겨받았다는 사실에서 그날의 소유자임을 끌어냈다. 사용승인 전에 사실상 사용했는지, 그 전에 다시 넘겼는지는 판결문에 없어 가정으로 두었다. 법원은 원심의 잘못된 전제를 지적해 파기환송했고 원고가 납세의무자라고 끝맺지는 않았다."
   }
  ]
 }

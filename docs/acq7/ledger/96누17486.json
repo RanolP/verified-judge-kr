@@ -309,7 +309,7 @@
     {
      "name": "f3",
      "src": "s12",
-     "quote": "이 사건 철도차량에 관한 매매계약을 체결하고",
+     "quote": "원고가 철도차량 제조자와 이 사건 철도차량에 관한 매매계약을 체결하고",
      "prop": "w.buyerParty"
     },
     {
@@ -317,22 +317,40 @@
      "src": "s12",
      "quote": "그 대금을 지급한 후",
      "prop": "w.paidInFull"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s22",
-     "quote": "원고가 이 사건 시설대여계약으로 국(철도청)의 지위를 승계하였다거나 원고에 대한 취득세 부과가 실질적으로 국에 대하여 취득세를 부과한 것과 같다고 볼 수는 없으므로",
-     "prop": "¬ w.stateAcquirer"
+     "name": "f5",
+     "src": "s37",
+     "quote": "원고 등 소속 시설대여회사에 이를 알린 사실",
+     "prop": "w.acquirer = some .leasingCompany"
     }
    ],
-   "goal": "Acquired w ∧ ¬ w.stateAcquirer",
-   "doctrines_used": [],
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
-   "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": [],
-   "note": "원고는 국(철도청)의 지위를 승계해 비과세라고 다퉜다. a1은 그 다툼에 대한 대법원의 판단을 받은 것이다(표시)."
+   "assessments": [],
+   "goal": "¬ StateAcquirer w ∧ (¬ Excepted w → Liable w)",
+   "doctrines_used": [
+    "substance",
+    "lessor_buyer",
+    "strict_exempt"
+   ],
+   "proof": "refine ⟨by simp [StateAcquirer, hf.f5], ?_⟩\nintro he\nrefine liable_of_acquired hf.f1 ?_ ?_ he\n· simp only [Acquired, hf.f2]\n  exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩\n· simp [NonTaxed, hf.f2]",
+   "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True\nacquirer := some .leasingCompany",
+   "same_case_doctrine": [
+    "lessor_buyer",
+    "strict_exempt"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20~s23의 결론은 원고가 이 철도차량의 취득세 납세의무자라는 것이고, 다툰 비과세(국가의 취득)가 아니라는 것까지 증명했다(신의성실은 다른 상고이유다). 가정이 든 그 밖의 사정(이미 취득함, 등기·계약의 무효, 해제, 기부채납 조건, 조합원 간주)은 이 판결에 주장도 판단도 없다.",
+    "basis_law": [
+     {
+      "law": "지방세법",
+      "article": "제106조 제1항",
+      "quote": "국(國)·도·시·군·지방자치단체조합과 외국정부의 취득에 대하여는 취득세를 부과하지 아니한다",
+      "via": "96누17486 s22"
+     }
+    ]
+   },
+   "note": "국의 지위를 승계했다거나 국에 과세한 것과 같다는 주장(s22)은, 비과세가 국가 등이 취득자인 경우에 한한다는 조문과 취득자가 시설대여회사라는 사실로 물리쳤다."
   }
  ]
 }

@@ -42,10 +42,15 @@ structure Findings (w : World) : Prop where
   /-- [m1] 원문: "민사집행법 제287조" -/
   f7 : w.citedAct = some .execution
 
-theorem holding (w : World) (hf : Findings w) : ¬ CancelGround w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s44] 원문: "제소기간을 2주 미만으로 정하여야 할 특별한 사정을 발견할 수도 없는 점" -/
+  a1 : ¬ w.exceptional
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CancelGround w := by
   simp only [CancelGround, hf.f1]
   rintro (⟨_, h, _⟩ | ⟨h, _⟩)
-  · simp [ValidOrder, hf.f2] at h
+  · simp [ValidOrder, hf.f2, ha.a1] at h
   · simp [OldOrderRegime, hf.f7] at h
 
 #assert_no_extra_axioms holding
@@ -59,10 +64,11 @@ def model : World :=
     suitOn := some 20070906
     suer := some .creditor
     form := some .decision
-    citedAct := some .execution }
+    citedAct := some .execution
+    exceptional := False }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

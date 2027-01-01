@@ -525,10 +525,14 @@
    ],
    "status": "proved",
    "model": "commence := some 20170126\nconfirmed := some true\ncause := some .finishedWork\ncauseOn := some 20130630\nfiledInPeriod := some false\nlisted := some false\nterminatedOn := some 20180524\nfiled := some false",
-   "note": "약한 목표다. Forfeited w는 공익채권이 아니라는 것 등 예외가 모두 없다는 것까지 필요한데 판결문이 그 사실을 말하지 않는다. 이 판결의 다툼은 면책된 채무의 부존재확인을 구할 확인의 이익이다. 면책은 원심 판단(s18)을 전제로 삼았고 \"면책된 회생채권\"이라고만 말한다. 회생채권이라는 원심 판단을 전제로 받지 않고 공사를 완료한 사실에서 끌어냈다. 채무가 실제로 있는지는 법원이 정하지 않았다(s18). 빠져 있던 \"인가 전까지 신고가 없었다\"는 사실은 원심이 인용한 제1심의 b27로 채웠다. 다만 b27은 \"앞서 본 바와 같으므로\"라고 하여 신고기간 내 미신고(b14)를 가리키므로, 추완신고가 없었다는 점을 따로 적은 문장은 아니다.",
+   "note": "이 판결의 다툼은 면책된 채무의 부존재확인을 구할 확인의 이익이다. 면책은 원심 판단(s18)을 전제로 삼았고 \"면책된 회생채권\"이라고만 말한다. 회생채권이라는 원심 판단을 전제로 받지 않고 공사를 완료한 사실에서 끌어냈다. 채무가 실제로 있는지는 법원이 정하지 않았다(s18). \"인가 전까지 신고가 없었다\"는 사실은 원심이 인용한 제1심의 b27로 채웠다. 다만 b27은 \"앞서 본 바와 같으므로\"라고 하여 신고기간 내 미신고(b14)를 가리키므로, 추완신고가 없었다는 점을 따로 적은 문장은 아니다.",
    "same_case_doctrine": [],
    "goal": "ForfeitBase w",
-   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f7\nrefine ⟨hf.f2, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]\n  exact Or.inl hlt\n· simp only [NotFiled, hf.f9, hf.f8]"
+   "proof": "obtain ⟨d, hd, hlt⟩ := hf.f7\nrefine ⟨hf.f2, ?_, Or.inr hf.f5, Or.inl ?_⟩\n· simp only [Rehab118, hf.f3, CauseBefore, hd, hf.f1]\n  exact Or.inl hlt\n· simp only [NotFiled, hf.f9, hf.f8]",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "실권은 원심 판단(s18)을 전제로 삼았을 뿐이고(s21), 공익채권 등 예외는 주장도 판단도 없다. 다툰 것은 확인의 이익이다"
+   }
   }
  ],
  "lower_sources": [

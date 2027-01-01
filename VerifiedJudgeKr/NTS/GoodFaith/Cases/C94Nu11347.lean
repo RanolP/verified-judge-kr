@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "국세청의 기본통칙" -/
+  /-- [s9] 원문: "국세청의 기본통칙은 과세관청 내부에 있어서 세법의 해석기준 및 집행기준을 시달한 행정규칙" -/
   f1 : w.ruleKind = .internalGuidance
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by

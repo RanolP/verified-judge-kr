@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s31] 원문: "저가양도가 아니라고 본 판시 결론은 결국 정당하므로"
+
+**미증명** (circular): 다툰 점은 1주당 240원의 양도가액이 시가에 미달하는지 하나인데, 그 답("양도가액은 정당한 가액으로 볼 것", s30)을 시가보다 낮지 않다(¬ Below w)는 전제로 받고 있었다. 이것은 결론("저가양도가 아니라고 본 판시 결론은 결국 정당", s31)과 같은 말이고, 거기서 결론까지 규칙이 하는 일이 없다. 사실에서 끌어낼 수도 없다. 법원이 받아들인 평가액은 240.76원이라 규칙대로 비교하면 0.76원 낮고, 법원은 그 차이를 저가양도로 보지 않았다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -42,14 +44,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "그 평가가액에 기초한 이 사건 주식의 양도가액은 정당한 가액으로 볼 것이므로" -/
   a1 : ¬ Below w
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  apply not_denied_of_not_type
-  intro ht
-  simp only [TypeMet, hf.f3] at ht
-  exact ha.a1 ht
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

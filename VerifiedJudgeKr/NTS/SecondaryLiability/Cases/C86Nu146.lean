@@ -29,30 +29,53 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서" -/
   f1 : w.role = .limitedPartner
-  /-- [s19] 원문: "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서" -/
-  f2 : w.holders = [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }]
+  /-- [s19] 원문: "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서 같은 합자회사의 무한책임사원인 소외 유순자와" -/
+  f2 : ∃ r₁ r₂ b, w.holders = [{ rel := .self, bp := 2000 }, { rel := .ofPivot .other r₁, bp := 2000 }, { rel := .ofPivot .other r₂, bp := 2000 }, { rel := .other, bp := b, status := .unlimited }]
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s20] 원문: "유한책임사원들인 원고들 상호간에는 원고 이종태와 원고 김수웅 사이에만 위와 같은 특수관계가 있을 뿐 원고 박종홍과 다른 원고들 사이에는 그러한 특수관계가 없으므로" -/
-  a1 : ∀ hs : List Holder, hs.Sublist w.holders → (∀ h, h ∈ hs → h.rel = .self ∨ w.specialRel h) → hs.length ≤ 2
+  a1 : ∀ hs : List Holder, hs.Sublist w.holders → (∀ h, h ∈ hs → h.status = .owned ∧ (h.rel = .self ∨ w.specialRel h)) → hs.length ≤ 2
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
   refine not_obligor_of_not_majority w (by simp [hf.f1]) ?_
   intro ⟨hs, hsub, _, hall, ht⟩
-  have hmem : ∀ h, h ∈ hs → (h.rel = .self ∨ h.rel = .other) ∧ h.bp = 2000 := by
-    intro h hh
-    have hm := hsub.subset hh
-    simp [hf.f2] at hm
-    rcases hm with e | e <;> simp [e]
-  have hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hh => by
-    rcases (hall h hh).2 with r | r | ⟨p, q, hp, _⟩
-    · rcases (hmem h hh).1 with e | e
-      · exact Or.inl e
-      · rw [e] at r; exact absurd r (by simp [RelOk])
-    · exact Or.inr r.2
-    · rcases (hmem h hh).1 with e | e <;> rw [e] at hp <;> cases hp)
+  obtain ⟨r₁, r₂, b, hh⟩ := hf.f2
+  have hp : ∀ h, ¬ PivotOk w h ∨ ∀ r, h.rel ≠ .ofPivot .other r := by
+    intro h
+    by_cases hr : ∃ r, h.rel = .ofPivot .other r
+    · obtain ⟨r, hr⟩ := hr
+      refine Or.inl ?_
+      rintro ⟨p, q, hq, _, x, hx, hxr, hxs, _⟩
+      rw [hr] at hq
+      cases hq
+      rw [hh] at hx
+      simp at hx
+      rcases hx with rfl | rfl | rfl | rfl <;> simp at hxr hxs
+    · exact Or.inr (fun r h => hr ⟨r, h⟩)
+  have hmem : ∀ h, h ∈ hs → (h.status = .owned ∧ (h.rel = .self ∨ w.specialRel h)) ∧ h.bp = 2000 := by
+    intro h hm
+    have hc := hall h hm
+    have hm := hsub.subset hm
+    rw [hh] at hm
+    simp at hm
+    have key : ∀ r, h.rel = .ofPivot .other r → w.specialRel h := by
+      intro r hr
+      rcases hc.2 with hk | hk | hk
+      · rw [hr] at hk; exact hk.elim
+      · exact hk.2
+      · rcases hp h with hn | hn
+        · exact absurd hk hn
+        · exact absurd hr (hn r)
+    rcases hm with e | e | e | e
+    · exact ⟨⟨by rw [e], Or.inl (by rw [e])⟩, by rw [e]⟩
+    · exact ⟨⟨by rw [e], Or.inr (key r₁ (by rw [e]))⟩, by rw [e]⟩
+    · exact ⟨⟨by rw [e], Or.inr (key r₂ (by rw [e]))⟩, by rw [e]⟩
+    · have h1 := hc.1
+      rw [e] at h1
+      simp [Traced] at h1
+  have hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hm => (hmem h hm).1)
   have key : ∀ l : List Holder, (∀ h, h ∈ l → h.bp = 2000) → bpSum l = 2000 * l.length := by
     intro l
     induction l with
@@ -60,10 +83,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
     | cons a t ih =>
       intro hl
       have h1 := hl a (by simp)
-      have h2 := ih (fun h hh => hl h (by simp [hh]))
+      have h2 := ih (fun h hm => hl h (by simp [hm]))
       simp [bpSum, h1, h2]
       omega
-  have hsum := key hs (fun h hh => (hmem h hh).2)
+  have hsum := key hs (fun h hm => (hmem h hm).2)
   rcases ht with ⟨_, h⟩ | ⟨_, h⟩ <;> omega
 
 #assert_no_extra_axioms holding
@@ -72,19 +95,28 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .limitedPartner
-    holders := [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }] }
+    holders := [{ rel := .self, bp := 2000 }, { rel := .ofPivot .other (.affinity 1), bp := 2000 }, { rel := .ofPivot .other .spouse, bp := 2000 }, { rel := .other, bp := 1000, status := .unlimited }] }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩
   · simp [model, World.base]
-  · simp [model, World.base]
+  · exact ⟨.affinity 1, .spouse, 1000, rfl⟩
   · intro hs hsub hall
-    have hl := hsub.length_le
-    rcases Nat.lt_or_ge hs.length 3 with h | h
-    · omega
-    · have e := hsub.eq_of_length_le (by simpa [model, World.base] using h)
-      subst e
-      simp [model, World.base] at hall
+    cases hs with
+    | nil => simp
+    | cons a t =>
+      have ho : ∀ h, h ∈ a :: t → h = { rel := .self, bp := 2000 } := by
+        intro h hm
+        have h1 := hsub.subset hm
+        have h2 := hall h hm
+        simp [model, World.base] at h1 h2
+        rcases h1 with rfl | rfl | rfl | rfl <;> simp at h2
+        rfl
+      have hc := hsub.count_le { rel := .self, bp := 2000 }
+      have he : (a :: t).count { rel := .self, bp := 2000 } = (a :: t).length :=
+        List.count_eq_length.mpr (fun b hb => (ho b hb).symm)
+      rw [he] at hc
+      exact Nat.le_trans hc (by decide)
 
 #assert_no_extra_axioms consistent
 

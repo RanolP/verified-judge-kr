@@ -274,26 +274,41 @@
      "quote": "1994. 8. 6.에 이 사건 소가 제기된",
      "prop": "w.claimDate = some 19940806",
      "note": "원심 판단을 소개한 문장 안의 소 제기일이다. 대법원은 기산점만 달리 보았고 소 제기일은 다투어지지 않았다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s39",
-     "quote": "모용근의 위증에 대한 유죄판결이 확정된 때에야 비로소 사실상 가능하게 되었다고 보아야 할 것이고, 따라서 원고의 이 사건 손해배상청구권은 그 때로부터 시효가 진행된다",
-     "prop": "∀ k, w.knewOn k → 19940622 ≤ k",
-     "note": "법원은 제766조 제1항의 '손해를 안다'는 법리(s29)를 적용해 위증 유죄판결이 확정된 때부터 시효가 진행한다고 했다. 확정일은 판결문에 없고 s24에 '1994. 6. 22. 유죄판결이 선고되고 그 판결은 그 무렵 확정되었다'고만 있다. 확정은 선고보다 앞설 수 없으므로 '안 날은 선고일 1994. 6. 22.보다 앞서지 않는다'는 하한으로만 옮겼다. 선고일을 하한으로 쓴 것은 판결문 구절이 직접 말한 것이 아니라 선고·확정의 순서에서 나온 것이다. 검토 필요."
+     "name": "f2",
+     "src": "s24",
+     "quote": "위증한 사실이 밝혀져 1994. 6. 22. 유죄판결이 선고되고 그 판결은 그 무렵 확정되었다",
+     "prop": "∃ x, w.blameReversedOn = some x ∧ 19940622 ≤ x",
+     "note": "원고 차량을 운전한 피용자가 이 사고의 가해자로 기소되었고(s16~s18), 상대 운전자인 피고가 그 재판에서 위증했다(s22~s24). '그 무렵'이어서 선고일 이후라는 것만 옮겼다."
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "victim_blamed"
    ],
    "status": "proved",
-   "note": "파기환송 판결이지만 법원이 기산점(위증 유죄판결 확정 시)을 스스로 정했다. 단기시효만 판단했으므로 요건 목표를 증명했다. 규칙 메모가 말하는 '사실상 장애' 기산점 다툼에 가깝지만 법원이 제766조 제1항의 '안 날' 법리로 판단했으므로 knewOn 판단으로 받았다.",
-   "proof": "refine not_short_of_knew w 19940806 hf.f1 ?_\nintro k hk\nexact le_addYears_of_le (ha.a1 k hk) (by decide)",
-   "model": "claimDate := some 19940806",
-   "same_case_doctrine": []
+   "note": "파기환송 판결이지만 법원이 기산점(위증 유죄판결 확정 시)을 스스로 정했다. 단기시효만 판단했다.",
+   "proof": "obtain ⟨x, hx, hle⟩ := hf.f2\nexact ⟨19940806, hf.f1, not_done_of_unknown (n := x) (fun e he => .blamed _ hx he) (le_addYears_of_le hle (by decide))⟩",
+   "model": "claimDate := some 19940806\nblameReversedOn := some 19940630",
+   "same_case_doctrine": [
+    "victim_blamed"
+   ],
+   "consistent_proof": "exact ⟨rfl, ⟨19940630, rfl, by decide⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s29~s42가 다룬 것은 민법 제766조 제1항의 안 날(기산점)뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

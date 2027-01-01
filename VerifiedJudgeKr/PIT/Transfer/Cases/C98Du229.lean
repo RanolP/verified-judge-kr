@@ -20,28 +20,36 @@ namespace I1
 ## 쟁점 98두229-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s9] 원문: "원심의 판단은 정당"
+[s9] 원문: "그 공유지분의 취득가액을 위 소외인들 명의로 공유등기가 경료된 때의 기준시가로 본 원심의 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: partition
+이 판결이 스스로 세운 법리로 증명함: basis_partition, partition
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "소유권이전등기를 경료받은 것은 공유물을 분할한 것" -/
-  f1 : w.form = some .coOwnedPartition
+  /-- [s9] 원문: "원고가 이 사건 토지 중 소외 1, 소외 2 명의의 각 지분에 관하여 소유권이전등기를 경료받은 것" -/
+  f1 : w.asset = some .realEstate
 
-theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s9] 원문: "공유물을 분할한 것이라 하여" -/
+  a1 : w.form = some .coOwnedPartition
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.excessSettled = false → ¬ Transfer w ∧ BasisFromFirst w := by
+  intro hx
+  have h0 : ¬ Onerous w := by simp [Onerous, ha.a1, hx]
+  exact ⟨fun h => h0 h.1.2, Or.inl ha.a1, h0⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    asset := some .realEstate
     form := some .coOwnedPartition }
 
-theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

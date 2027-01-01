@@ -52,7 +52,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.labelStillClear
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OppBarred w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19950621, by simp [refDate, hf.f5, hf.f6], Or.inr (Or.inr ⟨⟨19950509, 19950529, 19981012, hf.f4, hf.f8, hf.f9, by decide, by decide, by decide⟩, ha.a1⟩)⟩)))
+  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19950621, by simp [refDate, hf.f5, hf.f6], Or.inr (Or.inr (Or.inl ⟨⟨19950509, 19950529, 19981012, hf.f4, hf.f8, hf.f9, by decide, by decide, by decide⟩, Or.inl ha.a1⟩))⟩)))
 
 #assert_no_extra_axioms holding
 

@@ -1010,9 +1010,20 @@
    "status": "proved",
    "model": "publicBuilt := some true\napprovalDate := some 20180326\nbasis := some (.cited .act2008)\nroute := some .recruited\nresided := some true\nownedAtStart := some false\nownedBetween := some false\nownedAtConv := some false",
    "same_case_doctrine": [],
-   "goal": "Eligible w",
-   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]\nrefine ⟨hf.f1, Or.inr ⟨?_, Or.inl ⟨.act2008, hg, fun h => absurd h hf.f4, by simp [HouseholderReq], Or.inl ⟨hf.f5, hf.f6, hf.f7, hf.f8⟩⟩⟩⟩\nrintro (h | h) <;> exact absurd (governs_unique w hg h) (by decide)",
-   "note": "제1심 b83(원심이 인용)이 빠졌던 계속 거주와 세대원 전원의 무주택을 채웠다. 임차인 한 사람의 세계이고 원고 1을 비롯한 11인을 대표한다. 선정자 9는 임대차개시일에 주택을 처분해 입주 때 무주택인지가 평가로 정해졌으므로(b84) 이 증명이 다루지 않는다."
+   "goal": "Governs w .act2008 ∧ Eligible w",
+   "proof": "have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f3]\nrefine ⟨hg, hf.f1, Or.inr ⟨?_, Or.inl ⟨.act2008, hg, fun h => absurd h hf.f4, by simp [HouseholderReq], Or.inl ⟨hf.f5, Or.inl hf.f6, hf.f7, hf.f8⟩⟩⟩⟩\nrintro (h | h) <;> exact absurd (governs_unique w hg h) (by decide)",
+   "note": "제1심 b83(원심이 인용)이 빠졌던 계속 거주와 세대원 전원의 무주택을 채웠다. 임차인 한 사람의 세계이고 원고 1을 비롯한 11인을 대표한다. **결론 문장(s35)은 12인에 관한 것이다.** 선정자 9는 임대차개시일에 주택을 처분해 입주 때 무주택인지가 평가로 정해졌으므로(b84) 이 증명이 다루지 않는다. 그래서 약한 목표로 둔다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "임대주택법",
+      "article": "제21조 제1항 제1호",
+      "quote": "입주일 이후부터 분양전환 당시까지 해당 임대주택에 거주한 무주택자인 임차인",
+      "via": "2020다239823 s21"
+     }
+    ]
+   }
   },
   {
    "id": "2020다239823-3",

@@ -134,10 +134,13 @@
    "status": "proved",
    "proof": "exact not_priority_of_not_effective w 19940916 (Or.inl hf.f7) hf.f8\n  (not_effective_of_registered_late w 19940916 19940916 hf.f5 (Nat.le_refl _))",
    "model": "delivered := some 19940916\nregistered := some 19940916\nfixedDate := some 19940916\nrival := .secured\nrivalDate := some 19940916",
-   "note": "s8은 원심의 인정을 옮기면서 그 판단을 정당하다고 한 문장이다. 입주·전입신고·확정일자·근저당권설정등기가 모두 1994. 9. 16.이고, 대항요건의 효력은 다음 날부터 생기므로 근저당권 취득일 전에 효력이 생기지 않았다. 판단 전제 없이 사실만으로 증명했다.",
+   "note": "s8은 원심의 인정을 옮기면서 그 판단을 정당하다고 한 문장이다. 입주·전입신고·확정일자·근저당권설정등기가 모두 1994. 9. 16.이고, 대항요건의 효력은 다음 날부터 생기므로 근저당권 취득일 전에 효력이 생기지 않았다. 판단 전제 없이 사실만으로 증명했다. [강도 점검 2027-01] 독립 근거(98다26002, 98다46938)를 달았다",
    "same_case_doctrine": [
     "fixed_date_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

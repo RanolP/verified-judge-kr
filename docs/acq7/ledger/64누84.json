@@ -114,7 +114,7 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "소유자 아닌 소외 2라는 자이었고",
+     "quote": "소유자 아닌 소외 2라는 자이었고 이 소외 2는 남의 토지를 제것이라고 사칭하여 원고에게 팔고",
      "prop": "w.sellerNoTitle"
     }
    ],
@@ -123,11 +123,14 @@
    "doctrines_used": [
     "void_title"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]",
+   "proof": "simp [Liable, PropertyLiable, Void, hf.f1, hf.f3]",
    "model": "subject := .property\ncause := .sale\nsellerNoTitle := True",
    "same_case_doctrine": [
     "void_title"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

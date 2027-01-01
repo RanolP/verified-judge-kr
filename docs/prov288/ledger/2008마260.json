@@ -161,7 +161,10 @@
    "proof": "simp only [CancelGround, hf.f1]\nhave hl : PastOrder w 20071207 := by simp only [PastOrder, hf.f2, hf.f3]; decide\nexact Or.inl ⟨⟨hf.f6, _, Or.inl hf.f2, by decide⟩, by simp [ValidOrder, hf.f3],\n  Or.inr (Or.inr (Or.inl ⟨_, hf.f4, hl⟩)), Or.inr (Or.inl (Or.inr (Or.inl ⟨_, hf.f4, hl⟩)))⟩",
    "same_case_doctrine": [
     "partial_claim"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

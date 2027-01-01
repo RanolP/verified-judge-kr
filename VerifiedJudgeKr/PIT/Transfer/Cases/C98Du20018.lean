@@ -31,15 +31,15 @@ structure Findings (w : World) : Prop where
   f1 : w.date = some 19930830
   /-- [s12] 원문: "이 사건 부동산" -/
   f2 : w.asset = some .realEstate
-  /-- [s12] 원문: "자산을 출연함과 동시에 채무를 인수시킨 것은 부담부증여" -/
+  /-- [s12] 원문: "병원 경영에 제공된 9,799,491,948원 상당의 각종 자산 및 병원 경영과 관련하여 생긴 3,448,694,516원 상당의 채무를 이 의료법인에 출연하여" -/
   f3 : w.form = some .burdenedGift
-  /-- [s12] 원문: "채무를 이 의료법인에 출연" -/
+  /-- [s12] 원문: "3,448,694,516원 상당의 채무를 이 의료법인에 출연하여" -/
   f4 : w.debtAssumed = true
-  /-- [s12] 원문: "의료법인 △△의료재단" -/
+  /-- [s12] 원문: "의료법인 △△의료재단을 설립하고" -/
   f5 : w.recipient = some .corporation
 
 theorem holding (w : World) (hf : Findings w) : w.evidentNonPayment = false → TransferMet w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]
+  intro h; exact ⟨by simp [InScope, hf.f2], by simp [Onerous, BurdenedDebtPart, h, hf.f1, hf.f3, hf.f4, hf.f5]⟩
 
 #assert_no_extra_axioms holding
 

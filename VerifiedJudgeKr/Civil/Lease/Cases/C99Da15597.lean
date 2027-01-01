@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 임차인이 그 권리를 주장할 수 없다
 [s8] 원문: "피고는 위 주민등록 정정 전에 근저당권을 취득한 원고에 대하여 우선변제청구권을 주장할 수 없다고 판단하여"
+
+이 판결이 스스로 세운 법리로 증명함: relabeled_registry
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "피고가 1994. 9. 12. 소외 1로부터 그가 다가구용 단독주택으로 허가받아 건축중인 서울 양천구 (주소 생략) 지상의 지하 1층, 지상 3층 주택 중 원심판결 첨부 별지 목록 기재 부동산(이하 이 사건 부동산이라 한다)에 해당하는 부분을 임차보증금을 38,000,000원으로 정하여 임차한 후" -/
   f1 : w.leased = true
@@ -39,14 +41,21 @@ structure Findings (w : World) : Prop where
   f6 : w.rival = .secured
   /-- [s8] 원문: "1995. 5. 3. 이를 다세대주택으로 각 층·호마다 구분하여 소유권보존등기를 마친 후, 같은 달 23. 그 중 피고가 임차한 부분에 해당하는 이 사건 부동산[서울 양천구 (주소 생략) 지층 (호수 생략) 48.84㎡]에 관하여 소외 2 명의의 소유권이전등기를 경료하여 주었고, 소외 2는 같은 날 이에 관하여 원고 명의의 근저당권설정등기를 경료해준 사실" -/
   f7 : w.rivalDate = some 19950523
+  /-- [s8] 원문: "같은 해 10. 24.(같은 해 10. 18.의 오기로 보인다.) 그 주소를 건축허가 당시의 주택의 현황대로 ‘서울 양천구 (주소 생략)’으로만 기재하여 주민등록 전입신고를 마치고" -/
+  f8 : ∃ y : Nat, w.registered = some y ∧ y ≤ 19941024
+  /-- [s8] 원문: "1995. 5. 3. 이를 다세대주택으로 각 층·호마다 구분하여 소유권보존등기를 마친 후" -/
+  f9 : w.relabeledOn = some 19950503
+  /-- [s8] 원문: "같은 달 23. 그 중 피고가 임차한 부분에 해당하는 이 사건 부동산[서울 양천구 (주소 생략) 지층 (호수 생략) 48.84㎡]에 관하여 소외 2 명의의 소유권이전등기를 경료하여 주었고, 소외 2는 같은 날 이에 관하여 원고 명의의 근저당권설정등기를 경료해준 사실, 피고는 그 후 같은 달 25.에 이르러 그 주소를 ‘서울 양천구 (주소 생략)○○빌라(호수 생략)’으로 정정하는 주민등록 주소정정신고를 한 사실" -/
+  f10 : w.relabelFixedOn = some 19950525
+  /-- [s8] 원문: "다세대주택으로 각 층·호마다 구분하여 소유권보존등기를 마친 후" -/
+  f11 : w.unitHouse = true
+  /-- [s8] 원문: "그 주소를 건축허가 당시의 주택의 현황대로 ‘서울 양천구 (주소 생략)’으로만 기재하여 주민등록 전입신고를 마치고" -/
+  f12 : w.unitEntry = some .notWritten
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "피고의 위 주민등록은 원고에 대한 관계에서는 유효한 임대차의 공시 방법이 될 수 없다 할 것이고" -/
-  a1 : ∀ d : Nat, d < 19950523 → ¬ w.regPublic d
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PriDefeated w := by
-  exact Or.inr (Or.inr (Or.inl ⟨19950523, hf.f7, ha.a1⟩))
+theorem holding (w : World) (hf : Findings w) : PriBarred w := by
+  obtain ⟨y, hy, hle⟩ := hf.f8
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19950523, hf.f7, Or.inr (Or.inr (Or.inl
+    ⟨⟨y, 19950503, 19950525, hy, hf.f9, hf.f10, Nat.lt_of_le_of_lt hle (by decide), by decide, by decide⟩, Or.inr ⟨hf.f11, hf.f12⟩⟩))⟩))))
 
 #assert_no_extra_axioms holding
 
@@ -58,10 +67,14 @@ def model : World :=
     fixedDate := some 19941101
     rival := .secured
     rivalDate := some 19950523
-    regPublic := fun d => 19950523 ≤ d }
+    registered := some 19941018
+    relabeledOn := some 19950503
+    relabelFixedOn := some 19950525
+    unitHouse := true
+    unitEntry := some .notWritten }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

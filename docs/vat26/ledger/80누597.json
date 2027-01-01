@@ -173,21 +173,44 @@
      "prop": "w.natureUnchanged",
      "src": "s18",
      "quote": "원고는 원생산물을 절간, 포장 등의 1차 가공만을 거친 상태로 수입한 것",
-     "note": "원심 판단. [s20]에서 수긍. 1차 가공만 거쳤다는 평가를 받는다(면세 결론을 말하는 구절은 받지 않는다)."
+     "note": "원심 판단. [s20]에서 수긍. 1차 가공만 거쳤다는 평가를 받는다(면세 결론을 말하는 구절은 받지 않는다).",
+     "disputed": true
     },
     {
      "name": "a2",
      "prop": "w.listedFood = some true",
      "src": "s18",
-     "quote": "“별표 1” 기재의 관세율 번호표 “0706”에 해당하는 식료품"
+     "quote": "“별표 1” 기재의 관세율 번호표 “0706”에 해당하는 식료품",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
    "model": "edible := some true\nactivity := .goodsImport\nprocessing := some .cutting\nnatureUnchanged := True\nlistedFood := some true",
    "status": "proved",
    "goal": "Exempt w",
-   "proof": "have h : FoodExempt w :=\n  ⟨Or.inr (Or.inl hf.f2), Or.inl ⟨hf.f1, ha.a2, by simp [PrimaryOnly, ha.a1]⟩⟩\nsimp [Exempt, MainExempt, h]",
-   "same_case_doctrine": []
+   "proof": "have h : FoodExempt w :=\n  ⟨Or.inr (Or.inl hf.f2), Or.inl ⟨hf.f1, Or.inl ha.a2, by simp [PrimaryOnly, ha.a1]⟩⟩\nsimp [Exempt, MainExempt, h]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제12조 제2항 제1호",
+      "quote": "가공되지 아니한 식료품",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3016",
+      "note": "수입 시기는 판결문에 없다. 1977. 7. 1. 시행 이래 이 사건 선고까지 문언이 같다"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제28조 제1항",
+      "quote": "기타 원생산물의 본래의 성질이 변하지 아니하는 정도의 1차가공을 거쳐 식용에 공하는 것으로 한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "9694",
+      "note": "수입에는 제40조 제1항이 준용한다"
+     }
+    ]
+   }
   }
  ]
 }

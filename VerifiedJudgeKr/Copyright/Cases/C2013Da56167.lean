@@ -35,23 +35,29 @@ namespace I2
 법원의 결론: 저작권 침해 성립 여부가 아닌 쟁점(손해액·계약 해석·절차·다른 법령)
 [s36] 원문: "구 저작권법에는 저작권자의 권리로서 전송권이 규정되어 있지 아니하였으나 2000. 1. 12. 법률 제6134호로 개정된 저작권법은 제18조의2로 저작권자의 전송권을 신설하였는데 위 개정법률이 신설된 전송권에 관하여 소급효를 제한하는 규정을 두지 아니하였고, 이 사건 음반의 성격상 전송권이 인정될 여지가 없다는 등의 특별한 사정도 없는 이상 위 개정법률에 따라 이 사건 음반에 관하여도 전송권이 인정된다."
 
-이 판결이 스스로 세운 법리로 증명함: old_record_rights
+이 판결이 스스로 세운 법리로 증명함: old_work_transmission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "1987년 저작권법 시행 전에 공표된 것임을 알 수 있으므로" -/
   f1 : w.recordReleasedBefore = some 19870701
   /-- [s20] 원문: "판매용 음반을 만들어 음반회사를 통해 판매하였는데" -/
   f2 : w.recordSoldCommercially
+  /-- [s25] 원문: "소외인이 2008년 이후 사망한 이상" -/
+  f3 : w.recordPlannerDiedInOrAfter = some 2008
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "이 사건 음반에 관한 저작권이 여전히 존속한다고 판단하였다" -/
-  a1 : w.recordCopyrightSubsists
+  /-- [s21] 원문: "소외인은 이 사건 음반의 저작권을 자신에게 귀속시킬 의사를 가지고 음반의 제작 과정을 전체적으로 기획하고 책임을 진 법률상의 주체로 볼 수 있고" -/
+  a1 : w.plannerIsRecordAuthor
+  /-- [s36] 원문: "이 사건 음반의 성격상 전송권이 인정될 여지가 없다는 등의 특별한 사정도 없는 이상" -/
+  a2 : ¬ w.transmissionUnsuitable
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OldRecordTransmissionRight w ∧ NoRentalRight w := by
-  exact ⟨.before1987 19870701 hf.f1 (by decide) ha.a1, .releasedBefore1994 19870701 hf.f2 hf.f1 (by decide)⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : (∀ t, 20000701 ≤ t → t ≤ 20381231 → OldRecordTransmissionRight w t) ∧ NoRentalRight w := by
+  refine ⟨fun t h1 h2 => .before1987 19870701 hf.f1 (by decide) (.lifePlus30 2008 ha.a1 hf.f3 ?_) h1 ha.a2,
+    .releasedBefore1994 19870701 hf.f2 hf.f1 (by decide)⟩
+  exact h2
 
 #assert_no_extra_axioms holding
 
@@ -60,10 +66,12 @@ def model : World :=
   { World.base with
     recordReleasedBefore := some 19870701
     recordSoldCommercially := True
-    recordCopyrightSubsists := True }
+    recordPlannerDiedInOrAfter := some 2008
+    plannerIsRecordAuthor := True
+    transmissionUnsuitable := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -157,7 +157,7 @@
     "src": "s23",
     "quote": "불법행위에 의한 손해배상청구권의 소멸시효의 기산점에 관한 법리를 오해하여 판결결과에 영향을 미친 잘못을 저질렀다 할 것이므로"
    },
-   "note": "대법원은 시효가 완성되지 않았다고 직접 말하지는 않았다. 안 날이 형사판결 확정 때라고 판단하고, 시효 완성을 인정한 원심을 기산점 법리오해로 파기환송했다. 원심의 시효 완성 판단을 배척한 것이어서 unlawful로 적었다.",
+   "note": "대법원은 시효가 완성되지 않았다고 직접 말하지는 않았다. 안 날이 형사판결 확정 때라고 판단하고, 시효 완성을 인정한 원심을 기산점 법리오해로 파기환송했다. 이 쟁점의 세계는 원고 박보순의 청구권이다. 나머지 원고들에 대해 따로 말한 구절은 없다.",
    "findings": [
     {
      "name": "f1",
@@ -167,31 +167,38 @@
      "note": "원심 인정. 대법원은 기산점 판단만 파기했고 소 제기일은 다투어지지 않았다(s21 '위 원심인정 사실에 의하면')."
     },
     {
-     "name": "f2",
-     "src": "s23",
-     "quote": "불법행위에 의한 손해배상청구권의 소멸시효의 기산점",
-     "prop": "w.basis = .tort",
-     "note": "증명에는 쓰이지 않는다."
+     "name": "f3",
+     "src": "s11",
+     "quote": "그 후 그대로 확정된 사실",
+     "prop": "∃ x, w.blameReversedOn = some x ∧ 19861205 ≤ x",
+     "note": "피해자인 원고 박보순이 이 사고의 가해자로 약식명령을 받고 정식재판에서 유죄판결을 받았다가(s9, s10), 항소심이 1986.12.5.(s10) 박보순의 오토바이는 중앙선을 침범하지 않았다고 인정하고 공소기각 판결을 선고해 확정되었다(s11). 확정일은 적혀 있지 않아 선고일 이후라는 것만 옮겼다. 대법원은 이를 '무죄판결이 확정된 때'라고 불렀다(s21)."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s21",
-     "quote": "그의 손해배상청구가 사실상 가능하게 된 상황을 고려하면 동인에 대한 무죄판결이 확정된 때가",
-     "prop": "∀ k, w.knewOn k → 19861205 ≤ k",
-     "note": "문장이 s21과 s22로 잘려 있다. s22가 이어서 '민법 제766조 제1항에서 말하는 \"가해자를 안 날\"에 해당한다고 할 것이다'라고 한다. 확정일의 날짜는 판결문에 없다. 원심 인정사실(s10-s11)은 항소심 판결이 '1986.12.5.' 선고되고 '그 후 그대로 확정된 사실'이라고 하므로, 확정된 때는 1986. 12. 5.보다 앞서지 않는다는 더 약한 명제로 옮겼다(두 문장을 함께 읽은 것이어서 검토가 필요하다). 이 판단은 원고 박보순(동인)에 대한 것이고, 나머지 원고들에 대해 따로 말한 구절은 없다."
-    }
-   ],
-   "goal": "¬ ShortLapsed w",
+   "assessments": [],
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "knew_concrete"
+    "victim_blamed"
    ],
    "status": "proved",
-   "proof": "exact not_short_of_knew w 19870502 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19870502\nknewOn := fun d => d = 19861213",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nintro k hk\nsimp [model, World.base] at hk\nsubst hk\ndecide",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨x, hx, hle⟩ := hf.f3\nexact ⟨19870502, hf.f1, not_done_of_unknown (n := x) (fun e he => .blamed _ hx he) (le_addYears_of_le hle (by decide))⟩",
+   "model": "claimDate := some 19870502\nblameReversedOn := some 19861213",
+   "consistent_proof": "exact ⟨rfl, ⟨19861213, rfl, by decide⟩⟩",
+   "same_case_doctrine": [
+    "victim_blamed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s21~s23의 결론이 민법 제766조 제1항의 안 날(기산점)에 관한 것뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

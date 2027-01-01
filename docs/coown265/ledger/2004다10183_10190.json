@@ -147,11 +147,14 @@
     "majority_manages"
    ],
    "status": "proved",
-   "goal": "EntitledByManagement w",
-   "proof": "exact ⟨Or.inl hf.f1, Or.inl ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩⟩",
+   "goal": "¬ w.useExceedsManagement → ¬ Exclusion w",
+   "proof": "exact not_exclusion_of_backed w (Or.inl hf.f1) ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩",
    "model": "party := some .coOwner\nbackingShare := some (.frac 1722024 2748000)",
-   "note": "약한 목표다. 피고들의 사용이 과반수 지분에 터 잡았다는 것까지만 말한다. 강한 목표(¬ Exclusion w)에는 사용이 관리의 범위를 넘지 않는다는 평가가 있어야 하는데, 이는 상고이유가 다툰 점(공유물의 관리에 관한 법리)이어서 전제로 받지 않았다. 피고들 사이에 합의가 있었다는 원심 판단도 같은 이유로 받지 않았다.",
-   "same_case_doctrine": []
+   "note": "약한 목표다. 철문 설치와 주차장 운영이 관리의 범위를 넘지 않는다는 평가는 상고이유가 다툰 점(공유물의 관리에 관한 법리)이고 원심이 판단한 것이어서, 전제로 받지 않고 조건으로 남겼다. 피고들 사이에 합의가 있었다는 원심 판단도 받지 않았다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2004다10183_10190-2",

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 추정 조성원가로 셈했다는 이유만으로는 산정기준에 어긋나지 않는다
 [s28] 원문: "분양전환가격이 그와 같이 산정되었다는 이유로 이 사건 각 분양계약을 무효라고 할 수 없는 바"
 
-이 판결이 스스로 세운 법리로 증명함: estimate_supplied
+이 판결이 스스로 세운 법리로 증명함: estimate_supplied, land_actual_price
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,8 +36,8 @@ structure Findings (w : World) : Prop where
   /-- [s26] 원문: "이 사건 택지의 매매대금을 택지조성사업의 완료 이전에 추산한 조성원가를 기초로 산정" -/
   f4 : w.pricedBeforeDone = some true
 
-theorem holding (w : World) (hf : Findings w) : EstimateHarmless w := by
-  exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩
+theorem holding (w : World) (hf : Findings w) : LandCostIs w .paidPrice ∧ EstimateHarmless w := by
+  exact ⟨⟨hf.f1, Or.inl ⟨hf.f2, rfl⟩⟩, hf.f1, hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 

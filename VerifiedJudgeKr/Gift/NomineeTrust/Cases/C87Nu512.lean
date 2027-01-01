@@ -120,23 +120,28 @@ namespace I3
 
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s20] 원문: "원고에게 증여세가 부과될 여지가 없으므로"
+
+이 판결이 스스로 세운 법리로 증명함: payer_is_owner
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "소외 주식회사 크리스챤 신문사의 주주명부에 원고명의로 등재되어 있는 주식" -/
   f1 : w.asset = .share
   /-- [s19] 원문: "소외 주식회사 크리스챤 신문사의 주주명부에 원고명의로 등재되어 있는 주식" -/
   f2 : w.record = .shareRegister
+  /-- [s19] 원문: "원고가 그 대금을 납입하여 적법하게 취득한 것으로서" -/
+  f3 : w.funding = .nomineeOwn
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s20] 원문: "소외 주식회사 크리스챤 신문사의 주식에 관하여는 원고가 그 실질주주임이 명백하여" -/
-  a1 : ¬ w.ownerDiffers
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ NameLent w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Deemed w := by
   intro h
-  exact ha.a1 h.2.2.2
+  rcases h with h | h | h
+  · have h1 := h.2.2.2
+    simp [hf.f3] at h1
+  · have h1 := h.2.2.2.1
+    simp [hf.f3] at h1
+  · have h1 := h.2.1
+    simp [hf.f3] at h1
 
 #assert_no_extra_axioms holding
 
@@ -144,10 +149,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ NameLent
 def model : World :=
   { World.base with
     asset := .share
-    record := .shareRegister }
+    record := .shareRegister
+    funding := .nomineeOwn }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

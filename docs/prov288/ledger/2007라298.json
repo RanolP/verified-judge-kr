@@ -306,17 +306,29 @@
      "prop": "w.citedAct = some .execution"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s44",
+     "quote": "제소기간을 2주 미만으로 정하여야 할 특별한 사정을 발견할 수도 없는 점",
+     "prop": "¬ w.exceptional",
+     "disputed": false,
+     "note": "신청인이 그런 사정을 주장했다는 말은 없다."
+    }
+   ],
    "doctrines_used": [
     "short_order_void"
    ],
-   "model": "ground := some .order\norderDays := some 10\norderServed := some 20070822\nsuitOn := some 20070906\nsuer := some .creditor\nform := some .decision\ncitedAct := some .execution",
+   "model": "ground := some .order\norderDays := some 10\norderServed := some 20070822\nsuitOn := some 20070906\nsuer := some .creditor\nform := some .decision\ncitedAct := some .execution\nexceptional := False",
    "status": "proved",
    "goal": "¬ CancelGround w",
-   "proof": "simp only [CancelGround, hf.f1]\nrintro (⟨_, h, _⟩ | ⟨h, _⟩)\n· simp [ValidOrder, hf.f2] at h\n· simp [OldOrderRegime, hf.f7] at h",
+   "proof": "simp only [CancelGround, hf.f1]\nrintro (⟨_, h, _⟩ | ⟨h, _⟩)\n· simp [ValidOrder, hf.f2, ha.a1] at h\n· simp [OldOrderRegime, hf.f7] at h",
    "same_case_doctrine": [
     "short_order_void"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

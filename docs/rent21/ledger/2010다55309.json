@@ -372,15 +372,20 @@
    "assessments": [],
    "status": "proved",
    "doctrines_used": [
+    "land_actual_price",
     "estimate_supplied"
    ],
    "same_case_doctrine": [
-    "estimate_supplied"
+    "estimate_supplied",
+    "land_actual_price"
    ],
-   "goal": "EstimateHarmless w",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "goal": "LandCostIs w .paidPrice ∧ EstimateHarmless w",
+   "proof": "exact ⟨⟨hf.f1, Or.inl ⟨hf.f2, rfl⟩⟩, hf.f1, hf.f3, Or.inl ⟨hf.f2, hf.f4⟩⟩",
    "model": "publicBuilt := some true\nland := some .supplied\nestimateUsed := some true\npricedBeforeDone := some true",
-   "note": "약한 목표다. 추산한 조성원가로 셈했다는 사유만 다룬다. 다른 사유(약정이자 가산)는 쟁점 2에 있고 거기서는 기준에 어긋난다. 2006다23886은 원문 미확인."
+   "note": "매매대금을 택지비로 삼을 수 있다는 것과, 추산한 조성원가로 셈했다는 이유만으로는 무효가 아니라는 것(s28)을 함께 증명한다. 다른 사유(약정이자 가산)는 쟁점 2에 있고 거기서는 기준에 어긋난다. 조성이 끝나기 전에 산 택지에 관한 법리는 이 판결뿐이다(인용한 2006다23886은 자료에 없다).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010다55309-2",
@@ -417,7 +422,10 @@
    "goal": "w.land = some .supplied ∧ w.landItem ≠ none ∧ ¬ LandAddable w",
    "proof": "exact ⟨hf.f1, by simp [hf.f2], by simp [LandAddable, hf.f2]⟩",
    "model": "land := some .supplied\nlandItem := some .installmentInterest",
-   "note": "이 판결이 스스로 세운 법리(s34) 하나에 기댄 한 걸음 증명이다."
+   "note": "이 판결이 스스로 세운 법리(s34) 하나에 기댄 한 걸음 증명이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

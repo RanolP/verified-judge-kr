@@ -124,16 +124,14 @@
      "note": "'불법행위가 있은 날부터 기산'하고 '적어도 등기가 완료된 날을 기준으로 하더라도'라고 했으므로 불법행위를 한 날은 늦어도 등기 완료일이다. 부동산마다 날짜가 달라(1963. 1. 21., 1961. 5. 6.) 가장 늦은 날을 상한으로 옮겼다."
     }
    ],
-   "doctrines_used": [
-    "state_5y"
-   ],
-   "status": "proved",
+   "doctrines_used": [],
+   "status": "unproved",
    "model": "debtor := .state\nclaimDate := some 19700101\ntortOn := fun d => d = 19630121",
    "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19700101, rfl, by decide⟩⟩, ⟨⟨19630121, rfl, by decide⟩⟩⟩",
    "same_case_doctrine": [],
    "note": "대법원은 불법행위가 있은 날부터 기산하면 5년의 시효기간이 지난 뒤에 소가 제기되었다고 보고, 시효가 완성되지 않았다고 한 원심을 파기했다.",
-   "goal": "Lapsed w",
-   "proof": "obtain ⟨c, hc, h⟩ := hf.f3\nobtain ⟨t, ht, hle⟩ := ha.a1\nrefine lapsed_of_long w (long_lapsed_intro w t c hf.f1 ht hc ?_)\nrw [longYears_of_public_debtor w (by simp [hf.f2])]\nexact addYears_lt_of_le hle h"
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결의 법리(위법하게 분배된 농지를 전전 매수한 원고들의 손해배상청구권은 늦어도 분배에 따른 소유권이전등기가 끝난 날부터 5년이 지나 시효로 소멸했다)는 대법원 1979. 12. 26. 선고 77다1894, 1895 전원합의체 판결이 74다3 판결을 들어 변경했다. 변경된 법리로는 국가의 위법한 처분을 믿고 부동산을 산 사람의 손해는 그 등기가 말소될 것이 확실시되어 손해가 현실화한 때부터 시효가 진행하는데, 그 시점에 관한 인정사실이 없다. 폐기된 법리로 결론을 끌어내던 증명을 내렸다(2027-01)."
   }
  ]
 }

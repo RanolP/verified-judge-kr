@@ -61,6 +61,8 @@ namespace I3
 
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s11] 원문: "피고가 1988.11.경을 기준으로 상속재산가액을 평가한 것은 잘못된 것으로서 이 사건 과세처분은 이 사유만으로도 위법하다 아니할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: imposable_time
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -78,12 +80,13 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "피고는 1987.5.21. 원고들에게 이 사건 부동산이 상속재산으로 적시된 상속세사전안내서를 보낸 바 있어 피고는 그 이전에 이미 이 사건 상속재산이 있음을 알았다고 볼 수 있고" -/
   f6 : ∃ k, w.knownOn = some k ∧ k ≤ 19870521
   /-- [s11] 원문: "피고는 1988.11.경을 기준으로 이사 건 상속재산가액을 평가하였으나" -/
-  f7 : ∃ u, w.valuedAsOf = some u ∧ 19881101 ≤ u
+  f7 : ∃ u, w.valuedAsOf = some u ∧ 19881001 ≤ u
 
-theorem holding (w : World) (hf : Findings w) : ValuedTooLate w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ValuedTooLate w := by
+  intro hs
   obtain ⟨k, hk, hk1⟩ := hf.f6
   obtain ⟨u, hu, hu1⟩ := hf.f7
-  refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩
+  refine ⟨⟨by simp [OldLaw, hf.f1], by rw [hf.f3]; decide, hf.f4⟩, hs, 19870521, u, ⟨⟨k, hk, hk1⟩, ?_⟩, hu, Nat.lt_of_lt_of_le (by decide) hu1⟩
   rw [hf.f3]
   decide
 

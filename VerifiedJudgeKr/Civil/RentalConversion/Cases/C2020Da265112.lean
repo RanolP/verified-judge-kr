@@ -37,9 +37,12 @@ structure Findings (w : World) : Prop where
   f4 : w.basis = some (.cited .act2008)
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : ¬ Continuous w ∧ ¬ Disposed w := by
+theorem partial_holding (w : World) (hf : Findings w) : ¬ w.vacatedExcused → ¬ Continuous w ∧ ¬ Disposed w := by
+  intro e
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · have := h.2.1; simp [hf.f2] at this
+  · rcases h.2.1 with k | ⟨-, k⟩
+    · simp [hf.f2] at k
+    · exact e k
   · have := h.2.1; simp [hf.f2] at this
 
 #assert_no_extra_axioms partial_holding

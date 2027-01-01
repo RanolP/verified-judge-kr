@@ -22,38 +22,45 @@ namespace I1
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s8] 원문: "이미 성립한 조세채권의 행사에 영향을 줄 수 없다고 할 것이므로 논지는 이유 없다"
 
-이 판결이 스스로 세운 법리로 증명함: rescission_after
+이 판결이 스스로 세운 법리로 증명함: post_rescission
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "이 사건 부동산(토지)을 취득(매수)하고" -/
-  f1 : w.subject = .property
+  f1 : w.cause = .sale
   /-- [s13] 원문: "이 사건 부동산(토지)을 취득(매수)하고" -/
-  f2 : w.cause = .sale
-  /-- [s13] 원문: "이 사건 부동산(토지)을 취득(매수)하고" -/
-  f3 : w.buyerParty
+  f2 : w.buyerParty
   /-- [s13] 원문: "1983.3.6. 잔금까지 지급하였으나" -/
-  f4 : w.paidInFull
+  f3 : w.paidInFull
   /-- [s13] 원문: "1983.3.6. 잔금까지 지급하였으나" -/
-  f5 : w.date = 19830306
+  f4 : w.date = 19830306
+  /-- [s13] 원문: "계약을 합의 해제하고 위 공단에 이를 다시 반환하였다는 것인바" -/
+  f5 : w.postEvent = some .agreedRescission
+  /-- [s13] 원문: "같은 해 5.4. 소유권이전등기도 마치지 아니한 상태에서 계약을 합의 해제하고" -/
+  f6 : w.postAfter = some true
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ Undone w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4, hf.f5]
+theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ClaimStands w := by
+  refine ⟨?_, hf.f6, ?_⟩
+  · simp only [Acquired, hf.f1]
+    exact Or.inr ⟨hf.f2, Or.inl hf.f3⟩
+  · simp only [hf.f5]
+    exact Or.inl (by rw [hf.f4]; decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    subject := .property
     cause := .sale
     buyerParty := True
     paidInFull := True
-    date := 19830306 }
+    date := 19830306
+    postEvent := some .agreedRescission
+    postAfter := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

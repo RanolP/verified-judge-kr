@@ -276,7 +276,7 @@
     {
      "name": "f1",
      "src": "s13",
-     "quote": "해당 시험이 종료된 후에 피고 홈페이지 등에",
+     "quote": "피고 홈페이지 등에 위와 같이 이 사건 저작물을 이용한 평가문제(이하 ‘이 사건 평가문제’라고 한다)를 게시하여 누구든지 다운로드받을 수 있는 상태에 두었다",
      "prop": "w.postedOnline"
     },
     {
@@ -301,10 +301,7 @@
    ],
    "model": "postedOnline := True\nlastActBy := some 20191231\nmanagedByClaimant := True\nworkUndisputed := True",
    "status": "proved",
-   "doctrines_used": [
-    "exam_exemption_acts"
-   ],
-   "same_case_doctrine": [],
+   "doctrines_used": [],
    "act": {
     "acts": [
      "interactiveTransmission"
@@ -318,12 +315,40 @@
      "src": "s11",
      "quote": "원고가 저작권자들로부터 저작권을 신탁받아 관리하는 저작물",
      "prop": "w.workUndisputed",
-     "note": "저작물성은 상고이유로 다투어지지 않았다(다툼은 제32조·제28조·제35조의3 면책과 과실)."
+     "note": "저작물성은 상고이유로 다투어지지 않았다(다툼은 제32조·제28조·제35조의3 면책과 과실).",
+     "disputed": false
     }
    ],
    "goal": "Infringes w .interactiveTransmission ∧ ExamExemptionInapplicable w",
    "proof": "exact ⟨⟨.undisputed ha.a1, .managed hf.f3, .posted hf.f1, .noLicense hf.f4⟩,\n  .transmissionBefore20200805 20191231 hf.f1 hf.f2 (by decide)⟩",
-   "note": "법원은 \"시험의 목적에 필요한 정당한 범위\"를 벗어났다는 이유(s15)를 들었다. 이 증명은 그 평가를 받지 않고, 당시 제32조가 복제·배포만 허용해 전송이 들지 않는다는 문언으로 같은 결론에 이른다. 인용·공정이용 항변(쟁점 2·3)은 말하지 않는다."
+   "note": "법원은 \"시험의 목적에 필요한 정당한 범위\"를 벗어났다는 이유(s15)를 들었다. 이 증명은 그 평가를 받지 않고, 당시 제32조가 복제·배포만 허용해 전송이 들지 않는다는 문언으로 같은 결론에 이른다. 인용·공정이용 항변(쟁점 2·3)은 말하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "저작권법",
+      "article": "제32조",
+      "quote": "그 목적을 위하여 정당한 범위 안에서 공표된 저작물을 복제할 수 있다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "8101"
+     },
+     {
+      "law": "저작권법",
+      "article": "제32조",
+      "quote": "그 목적을 위하여 정당한 범위에서 공표된 저작물을 복제ㆍ배포할 수 있다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "9625"
+     },
+     {
+      "law": "저작권법",
+      "article": "제32조",
+      "quote": "그 목적을 위하여 정당한 범위에서 공표된 저작물을 복제ㆍ배포 또는 공중송신할 수 있다",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "16933"
+     }
+    ]
+   },
+   "same_case_doctrine": []
   },
   {
    "id": "2021다272001-2",

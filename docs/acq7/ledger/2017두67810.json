@@ -156,15 +156,30 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "이 사건 사업에 관한 권리를 원고가",
-     "prop": "w.subject = .trustorChange"
+     "src": "s16",
+     "quote": "쟁점부동산을 사실상 취득한 것으로 보고",
+     "prop": "w.subject = .property",
+     "note": "처분이 과세대상으로 삼은 것이다"
     },
     {
      "name": "f2",
      "src": "s13",
-     "quote": "2012. 12. 3. 이 사건 부동산 중",
-     "prop": "w.date = 20121203"
+     "quote": "원고가 양도인들의 위 채무를 모두 인수하는 조건으로 원고에게 양도하기로 하는 계약",
+     "prop": "w.cause = .sale"
+    },
+    {
+     "name": "f3",
+     "src": "s16",
+     "quote": "2012. 12. 3. 쟁점부동산을 사실상 취득한 것으로 보고",
+     "prop": "w.date = 20121203",
+     "note": "처분이 취득일로 삼은 날이다"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "그 지분을 이 사건 담보신탁계약 해지 후 원고에게 이전하기로 하는 내용",
+     "prop": "¬ w.registeredOwn",
+     "note": "그날 등기는 수탁자(한국외환은행) 명의였다(s11)"
     }
    ],
    "assessments": [
@@ -172,25 +187,32 @@
      "name": "a1",
      "src": "s22",
      "quote": "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로",
-     "prop": "¬ w.almostAllPaid"
+     "prop": "¬ w.almostAllPaid",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s22",
      "quote": "사회통념상 대금의 거의 전부가 지급되었다고 볼 만한 정도의 대금지급을 이행하였다고 보기 어려우므로",
-     "prop": "¬ w.paidInFull"
+     "prop": "¬ w.paidInFull",
+     "disputed": true,
+     "note": "거의 전부도 아니면 전부도 아니다"
     }
    ],
-   "goal": "¬ TrustorLiable w ∧ ¬ ByPayment w",
+   "goal": "¬ Liable w ∧ ¬ TrustorLiable w",
    "doctrines_used": [
+    "substance",
     "trustor_before2016"
    ],
-   "proof": "refine ⟨?_, ?_⟩\n· simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]\n· simp [ByPayment, ha.a1, ha.a2]",
-   "model": "subject := .trustorChange\ndate := 20121203",
+   "proof": "refine ⟨?_, ?_⟩\n· simp [Liable, PropertyLiable, Acquired, ByTitle, ByPayment, NearlyPaid, hf.f1, hf.f2, hf.f4, ha.a1, ha.a2]\n· simp [TrustorLiable, hf.f3]",
+   "model": "subject := .property\ncause := .sale\ndate := 20121203",
    "same_case_doctrine": [
     "trustor_before2016"
    ],
-   "note": "피고는 원고의 사실상 취득을 다퉜다(대금 지급). a1·a2는 원심의 판단을 대법원이 수긍한 것(s23)이다. a2(전액 미지급)는 \"거의 전부도 아니다\"에서 따라 나온다(표시)."
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "원고가 2012. 12. 3. 쟁점부동산을 사실상 취득하지 않았다는 것(s17, s22)과 신설 전의 위탁자 지위 이전은 취득이 아니라는 것(s19~s21)을 함께 증명했다. a1·a2는 원심의 판단을 대법원이 수긍한 것이다(s23)."
   }
  ]
 }

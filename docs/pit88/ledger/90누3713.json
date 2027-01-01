@@ -93,18 +93,21 @@
     {
      "name": "f2",
      "src": "s8",
-     "quote": "손실보상에 관한 협의를 거쳐 이 사건 토지에 관하여 손실보상금을 받고",
+     "quote": "공공용지의취득및보상에관한특례법에 정한 절차에 따라 소외 산업기지개발공사(이하 공사라 한다)와 손실보상에 관한 협의를 거쳐 이 사건 토지에 관하여 손실보상금을 받고 공사명의의 소유권이전등기를 하여 주었다는 것",
      "prop": "w.form = some .expropriation"
     },
     {
      "name": "f3",
      "src": "s8",
-     "quote": "원토지소유자에게 분양하며 분양가격은 당초 매수가격으로 하기로 약정",
+     "quote": "공사는 사업완료후 분양가능지역(공공시설지역 제외)을 원토지소유자에게 분양하며 분양가격은 당초 매수가격으로 하기로 약정",
      "prop": "w.undo = .futureBuybackOption"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "public_purchase",
+    "future_buyback"
+   ],
    "model": "asset := some .realEstate\nform := some .expropriation\nundo := .futureBuybackOption",
    "conclusion": {
     "src": "s8",
@@ -112,8 +115,15 @@
    },
    "status": "proved",
    "goal": "TransferMet w ∧ ¬ Undone w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [Undone, hf.f3]⟩",
+   "same_case_doctrine": [
+    "future_buyback",
+    "public_purchase"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8이 판단한 것은 협의취득이 유상 이전인지와 다시 분양받기로 한 약정 때문에 양도가 없어지는지뿐이고, 무효나 명의신탁은 주장도 판단도 없다."
+   }
   }
  ]
 }

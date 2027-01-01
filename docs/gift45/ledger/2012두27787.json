@@ -241,7 +241,7 @@
    "doctrines_used": [],
    "status": "proved",
    "proof": "refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\norigin := .paidInIncrease\nownerDiffers := True",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\norigin := .paidInIncrease\nownerOverall := True",
    "note": "명의개서일은 판결문에 없다(2005. 11. 24.은 유상증자 실시일).",
    "strength": {
     "reviewed": "2027-01",

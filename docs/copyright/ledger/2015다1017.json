@@ -246,8 +246,9 @@
     {
      "name": "f1",
      "src": "s24",
-     "quote": "오픈캡처 유료버전을 업무용으로 사용하였다",
-     "prop": "w.usedBeyondUseTerms"
+     "quote": "이 사건 약관에 동의하여 사용할 수 있게 된 오픈캡처 유료버전을 업무용으로 사용하였다",
+     "prop": "w.usedBeyondUseTerms",
+     "note": "약관이 비상업용·개인용(비업무용)으로만 쓰게 한 것은 [s22]·[s23]."
     }
    ],
    "assessments": [
@@ -256,7 +257,8 @@
      "src": "s25",
      "quote": "이러한 복제가 피고의 허락하에 이루어진 것으로 볼 수 있는 이상",
      "prop": "w.copyMadeWithHolderPermission",
-     "note": "업데이트 과정([s20])에 관한 판단."
+     "note": "업데이트 과정([s20])에 관한 판단.",
+     "disputed": true
     }
    ],
    "model": "usedBeyondUseTerms := True\ncopyMadeWithHolderPermission := True",
@@ -266,16 +268,19 @@
    "doctrines_used": [
     "terms_breach"
    ],
-   "same_case_doctrine": [
-    "terms_breach"
-   ],
    "act": {
     "acts": [
      "reproduction"
     ],
     "src": "s25",
     "quote": "복제권을 침해하였다고 볼 수는 없다"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "terms_breach"
+   ]
   },
   {
    "id": "2015다1017-2",
@@ -291,9 +296,8 @@
     {
      "name": "f1",
      "src": "s34",
-     "quote": "컴퓨터프로그램의 일부가 사용자 컴퓨터의 주기억장치인 램(RAM)의 일정 공간에 일시적으로 저장됨으로써",
-     "prop": "w.ramCopyInNormalRun",
-     "note": "통상의 작동과정의 일부라는 점은 같은 문장."
+     "quote": "컴퓨터프로그램의 일부가 사용자 컴퓨터의 주기억장치인 램(RAM)의 일정 공간에 일시적으로 저장됨으로써 일시적 복제가 이루어지지만, 이는 통상적인 컴퓨터프로그램의 작동과정의 일부",
+     "prop": "w.ramCopyInNormalRun"
     }
    ],
    "assessments": [
@@ -301,14 +305,16 @@
      "name": "a1",
      "src": "s34",
      "quote": "독립한 경제적 가치를 가진다고 하기 어렵다",
-     "prop": "¬ w.ramCopyHasOwnEconomicValue"
+     "prop": "¬ w.ramCopyHasOwnEconomicValue",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s35",
      "quote": "피고의 허락하에 오픈캡처 유료버전이 원고들 직원들의 컴퓨터 하드디스크 드라이브(HDD)에 복제된 이상",
      "prop": "w.copyMadeWithHolderPermission",
-     "note": "제35조의2 단서 배제."
+     "note": "제35조의2 단서 배제.",
+     "disputed": true
     }
    ],
    "model": "ramCopyInNormalRun := True\nramCopyHasOwnEconomicValue := False\ncopyMadeWithHolderPermission := True",
@@ -318,16 +324,19 @@
    "doctrines_used": [
     "temporary_copy"
    ],
-   "same_case_doctrine": [
-    "temporary_copy"
-   ],
    "act": {
     "acts": [
      "reproduction"
     ],
     "src": "s37",
     "quote": "일시적 복제"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "temporary_copy"
+   ]
   }
  ]
 }

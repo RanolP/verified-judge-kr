@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고들은 합계 2748분의 1722.024 지분을 소유하고 있는 사실" -/
   f2 : w.backingShare = some (.frac 1722024 2748000)
 
-theorem holding (w : World) (hf : Findings w) : EntitledByManagement w := by
-  exact ⟨Or.inl hf.f1, Or.inl ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.useExceedsManagement → ¬ Exclusion w := by
+  exact not_exclusion_of_backed w (Or.inl hf.f1) ⟨_, hf.f2, by simp [Holding.Majority, Share.Majority]⟩
 
 #assert_no_extra_axioms holding
 

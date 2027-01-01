@@ -170,7 +170,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s21",
-    "quote": "소외인이 이 사건 주택의 소유권을 취득하기 전에 원고가 전출함으로써 대항력을 상실한 이상 임대인의 지위는 소외인에게 승계되지 아니하므로"
+    "quote": "소외인이 이 사건 주택의 소유권을 취득하기 전에 원고가 전출함으로써 대항력을 상실한 이상 임대인의 지위는 소외인에게 승계되지 아니하므로 피고가 잔여 임차보증금 반환의무를 부담한다"
    },
    "findings": [
     {
@@ -229,15 +229,23 @@
     }
    ],
    "assessments": [],
-   "goal": "OppDefeated w",
+   "goal": "OppDefeated w ∧ PriorLessorLiable w",
    "doctrines_used": [
-    "requisites_kept"
+    "requisites_kept",
+    "no_succession_without_opposability",
+    "tenant_may_decline"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩)))",
+   "proof": "have h : OppLost w := ⟨20180820, 20190524, hf.f7, hf.f9, by decide⟩\nexact ⟨Or.inr (Or.inr (Or.inr (Or.inl h))), Or.inr hf.f8, h⟩",
    "model": "deposit := some 185000000\nregistered := some 20160414\nfixedDate := some 20160414\nlostDate := some 20180820\nrival := .auctionBuyer\nrivalDate := some 20190524",
-   "note": "임차인 스스로 다른 주택에 전입신고를 해 전출한 날(2018. 8. 20.)이 경매 매수인의 대금 완납일(2019. 5. 24.)보다 앞서 OppLost가 선다. s10의 '2016. 4. 14.'은 보증금 지급일로 적혀 있고 확정일자·전입신고는 그 '후'인데, 이어서 '같은 날' 전세권설정등기도 마쳤다고 하므로 같은 날로 읽었다(f5·f6은 증명에 쓰이지 않는다). 인도일을 말하는 구절은 없다. 대법원이 파기한 것은 원심의 신의칙 판단이고(규칙 밖), 대항력 상실에 관한 원심 판단은 대법원도 같은 결론이다(s21). 옛 추출과 결론이 같다.",
-   "same_case_doctrine": []
+   "note": "임차인 스스로 다른 주택에 전입신고를 해 전출한 날(2018. 8. 20.)이 경매 매수인의 대금 완납일(2019. 5. 24.)보다 앞서 OppLost가 선다. s10의 '2016. 4. 14.'은 보증금 지급일로 적혀 있고 확정일자·전입신고는 그 '후'인데, 이어서 '같은 날' 전세권설정등기도 마쳤다고 하므로 같은 날로 읽었다(f5·f6은 증명에 쓰이지 않는다). 인도일을 말하는 구절은 없다. 대법원이 파기한 것은 원심의 신의칙 판단이고(규칙 밖), 대항력 상실에 관한 원심 판단은 대법원도 같은 결론이다(s21). 옛 추출과 결론이 같다. [강도 점검 2027-01] 다투지 않은 대항력 상실만 보던 목표에, 상고심이 실제로 판단한 점(종전 임대인에게 청구할 수 있다)을 규칙 PriorLessorLiable로 더했다",
+   "same_case_doctrine": [
+    "no_succession_without_opposability",
+    "tenant_may_decline"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

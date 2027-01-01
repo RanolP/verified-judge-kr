@@ -132,7 +132,8 @@
      "name": "f1",
      "src": "s17",
      "quote": "개별공시지가 경정결정 자체",
-     "prop": "w.ruleKind = .valuationCorrection"
+     "prop": "w.ruleKind = .valuationCorrection",
+     "note": "경정된 지가를 적용한 과세라는 것만 옮긴다. 경정의 적법은 다른 상고이유(s17)이고 전제로 쓰지 않는다."
     }
    ],
    "assessments": [],
@@ -145,7 +146,11 @@
    "model": "ruleKind := .valuationCorrection",
    "same_case_doctrine": [
     "correction_not_retro"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "s15·s16은 신뢰를 저버리는 것도 불이익변경금지에 어긋나는 것도 아니라고 하나, 목표는 소급과세가 아니라는 것만 말한다."
   }
  ]
 }

@@ -166,7 +166,10 @@
    "note": "분할지급 약정금도 임금·퇴직금의 성질을 가진다는 점은 이 판결 자신의 법리이고 규칙(WageCommon)에 적혀 있다. 전제는 근로자의 미지급 수당·퇴직금을 나누어 갚기로 했다는 사실만이다.",
    "same_case_doctrine": [
     "wage_converted"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2026마6750-2",
@@ -205,7 +208,10 @@
    "same_case_doctrine": [
     "wage_delay",
     "wage_delay_same_day"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

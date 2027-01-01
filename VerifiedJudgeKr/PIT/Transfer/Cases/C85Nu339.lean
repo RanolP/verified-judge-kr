@@ -27,13 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s18] 원문: "사건 대지" -/
+  /-- [s18] 원문: "원고소유인이 사건 대지" -/
   f1 : w.asset = some .realEstate
-  /-- [s18] 원문: "사건 대지를 출자한 것으로 인정" -/
+  /-- [s18] 원문: "동업계약을 체결함과 동시에 원고소유인이 사건 대지를 출자한 것" -/
   f2 : w.form = some .partnershipContribution
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩
 
 #assert_no_extra_axioms holding
 

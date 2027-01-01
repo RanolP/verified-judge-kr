@@ -130,31 +130,42 @@
      "src": "s9",
      "quote": "이 사건 토지를 매도한 뒤",
      "prop": "w.form = some .sale"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s9",
-     "quote": "확정적으로 무효가 되었다고 할 것",
-     "prop": "w.void = true",
-     "note": "원심의 판단(확정적 무효)을 이 법원이 s9에서 \"정당\"하다고 수긍. 법적 평가라 인정사실에서 옮김"
+     "quote": "토지거래허가를 받지 아니한 부분에 관한 원고 등과 위 소외 회사 사이의 매매계약",
+     "prop": "w.voidCause = some .noLandPermit"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "위 토지거래허가를 받은 토지 부분에 관하여 소유권이전등기를 경료해 주었으나, 소외 조흥은행이 신청한 경매절차에서 이 사건 토지 전체가 1995. 12. 30. 소외 2에게 낙찰된 사실",
+     "prop": "w.registeredToBuyer = false",
+     "note": "매수인 명의 등기를 마친 것은 허가를 받은 부분이고, 이 쟁점의 허가받지 않은 부분은 그대로 경매로 제3자에게 넘어갔다"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "void_contract"
+    "void_contract",
+    "permit_void",
+    "void_evasion"
    ],
-   "model": "asset := some .realEstate\nform := some .sale\nvoid := true",
+   "model": "asset := some .realEstate\nform := some .sale\nvoidCause := some .noLandPermit",
    "conclusion": {
     "src": "s9",
-    "quote": "법리에 따른 것으로서 정당"
+    "quote": "이를 양도소득세 과세대상인 자산의 양도에 해당한다거나 자산의 양도로 인한 소득이 있었다고 할 수 없다고 판단한 것은 앞서 본 법리에 따른 것으로서 정당"
    },
    "status": "proved",
-   "goal": "¬ TransferPre2011 w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, ha.a1]",
+   "goal": "¬ Transfer w",
+   "proof": "intro h\nexact h.2.2.1 (Or.inr ⟨Or.inr ⟨_, hf.f3⟩, fun e => by simp [hf.f4] at e⟩)",
    "same_case_doctrine": [
+    "permit_void",
     "void_contract"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

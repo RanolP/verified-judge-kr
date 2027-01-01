@@ -224,7 +224,8 @@
      "src": "s27",
      "quote": "상속개시 당시의 시가를 산정하기에 어렵지 아니하였던 사정이 엿보이므로",
      "prop": "¬ HardToAssess w",
-     "note": "판결문이 시가로 볼 가액 자료(종류·금액)를 적지 않아 원자 사실에서 끌어낼 수 없다. 법원의 판단을 요건 단계에서 받았다. s30은 원심이 상속개시 당시 시가를 인정한 조치에 위법이 없다고 했다. 결론(평가방법의 위법)은 이 요건과 '보충적 평가방법은 시가 산정이 어려운 때에 한한다'는 규칙에서 나온다."
+     "note": "판결문이 시가로 볼 가액 자료(종류·금액)를 적지 않아 원자 사실에서 끌어낼 수 없다. 법원의 판단을 요건 단계에서 받았다. s30은 원심이 상속개시 당시 시가를 인정한 조치에 위법이 없다고 했다. 결론(평가방법의 위법)은 이 요건과 '보충적 평가방법은 시가 산정이 어려운 때에 한한다'는 규칙에서 나온다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
@@ -236,7 +237,10 @@
    "model": "act := some .old\ncause := .inheritance\nmethod := .supplementary\nevidence := [{ kind := .appraisal, amount := 1, date := none, own := true, asOf := some 20000101 }]\nsound := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl⟩, ⟨?_⟩⟩\nintro h\nexact h { kind := .appraisal, amount := 1, date := none, own := true, asOf := some 20000101 } (List.mem_singleton.mpr rfl) (.general _ rfl trivial (Or.inl ⟨rfl, rfl⟩))",
    "note": "시가 산정이 어렵지 않았다는 판단(a1)은 '엿보이므로'라는 표현이고, 과세관청이 시가 산정이 어려웠다는 점을 증명하지 못했다는 취지와 함께 쓰였다. 규칙은 증명책임을 옮기지 않으므로 요건 불충족으로 받았다. 모델의 가액 자료는 가정을 만족시키기 위한 임의의 값이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

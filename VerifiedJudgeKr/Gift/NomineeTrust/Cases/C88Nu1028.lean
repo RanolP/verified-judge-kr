@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "피고가 증여의제에 관한 같은 법 제32조의2의 규정을 적용하여 원고에게 이 사건 증여세를 과세한 것은 위법하다고 보아야 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -41,23 +41,13 @@ structure Findings (w : World) : Prop where
   f7 : w.returnKind = .assetToTrustor
   /-- [s10] 원문: "1985.4.29. 동인 앞으로 신탁해지를 원인으로 한 소유권이전등기를 마친" -/
   f8 : w.returnDate = some 19850429
+  /-- [s10] 원문: "매도인인 위 소외 2가 그 등기명의를 원고로 할 것을 고집하고 실질소유자 앞으로 등기이전을 하여 주지 아니하기 때문에 이루어진 것으로서" -/
+  f9 : w.lentBecause = .transferorRefused
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "그 명의수탁자인 원고에게 조세회피의 목적이있다고 볼 수 없고" -/
-  a1 : ¬ w.avoidance
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Excepted w := by
-  have _ := hf.f4
-  have _ := hf.f5
-  have _ := hf.f6
-  have _ := hf.f7
-  have _ := hf.f8
-  refine Or.inl (Or.inr ⟨?_, ?_, Or.inr ha.a1⟩)
-  · simp only [Has, hf.f1, hf.f2, hf.f3]
-    exact Or.inr (by decide)
-  · simp only [Lacks, hf.f1, hf.f3]
-    decide
+theorem holding (w : World) (hf : Findings w) : Excepted w := by
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨?_, ?_, Or.inl hf.f9⟩)))
+  · simp [Has, hf.f1, hf.f2, hf.f3]
+  · simp [Lacks, hf.f1, hf.f3]
 
 #assert_no_extra_axioms holding
 
@@ -69,10 +59,11 @@ def model : World :=
     record := .landRegistry
     consent := some true
     returnKind := .assetToTrustor
-    returnDate := some 19850429 }
+    returnDate := some 19850429
+    lentBecause := .transferorRefused }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -23,7 +23,7 @@ namespace I1
 [s21] 원문: "구 임대주택법 제21조 제1항에 따라 우선분양전환권을 가지는 임차인에 해당하지 아니하므로"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 아파트는 국민주택기금의 자금을 지원받아 건설된 건설임대주택으로" -/
   f1 : w.publicBuilt = some true
@@ -31,9 +31,12 @@ structure Findings (w : World) : Prop where
   f2 : w.basis = some (.dated 20151112)
   /-- [s17] 원문: "피고는 제3자에게 이 사건 아파트를 전대한 후 2014. 12. 3.에 비로소 이 사건 아파트에 주민등록을 하고 입주하는 등" -/
   f3 : w.resided = some false
+  /-- [s17] 원문: "이 사건 아파트에 주민등록을 하고 입주하는 등" -/
+  f4 : w.entityTenant = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
+theorem holding (w : World) (hf : Findings w) : Governs w .act2008 ∧ ¬ HomelessTrack w ∧ ¬ OtherTrack w := by
   have hg : Governs w .act2008 := by simp [Governs, basisLaw, lawAt, hf.f2]
+  refine ⟨hg, ?_, not_other_of_person w hg hf.f4⟩
   rintro ⟨L, hL, -, -, hc | hd | hx⟩
   · have := hc.1; simp [hf.f3] at this
   · have := hd.1; simp [hf.f3] at this
@@ -47,10 +50,11 @@ def model : World :=
   { World.base with
     publicBuilt := some true
     basis := some (.dated 20151112)
-    resided := some false }
+    resided := some false
+    entityTenant := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

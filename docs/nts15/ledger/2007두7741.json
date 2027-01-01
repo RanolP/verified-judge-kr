@@ -179,7 +179,11 @@
    "goal": "¬ AuthorityBreach w",
    "proof": "exact no_authority_of_ownNeed w hf.f1",
    "model": "actMotive := some .ownNeed",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19의 결론은 신의성실의 원칙(금반언)에 위배되지 않는다는 것뿐이다"
+   }
   }
  ]
 }

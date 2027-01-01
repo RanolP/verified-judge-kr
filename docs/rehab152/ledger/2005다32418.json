@@ -824,10 +824,22 @@
     },
     {
      "name": "f5",
+     "src": "a18",
+     "quote": "신고납부기한이 2001. 5. 31.인 교통세 67,882,000,000원, 특별소비세 4,208,000,000원, 위 각 조세에 부가하여 부과·징수되는 각 교육세 10,182,000,000원, 500,000,000원 등 합계 82,772,000,000원의 조세채무에 관하여 부담이 과중하다는 이유로 2001. 5. 22. 납부기한 연장신청을 하였고",
+     "prop": "∃ n, w.dueOn = some (.extended 20010531 20010522 n)",
+     "note": "원래 기한과 연장 신청일만 옮겼다.",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s12",
+      "quote": "이 사건 교통세가 구 회사정리법 제208조 제9호의 공익채권에 해당한다고 본 원심 판단은 정당하고"
+     }
+    },
+    {
+     "name": "f6",
      "src": "a20",
      "quote": "교통세 27,590,000,000원(이하 '이 사건 교통세'라 한다.)의 납부기한을 2001. 10. 4.",
-     "prop": "w.dueOn = some 20011004",
-     "note": "세무서장이 연장해 준 납부기한이다. 원래 기한은 2001. 5. 31.이고 연장신청은 그 전인 2001. 5. 22., 승인통지는 2001. 6. 1.이다(a18~a20). 연장된 기한을 납부기한으로 보는 것은 법리 extended_due이다(s10, s11).",
+     "prop": "∃ o a, w.dueOn = some (.extended o a 20011004)",
+     "note": "세무서장이 연장해 준 기한이다. 승인통지는 원래 기한 뒤인 2001. 6. 1.이다. 적법하게 연장되었는지, 연장된 기한을 제9호의 납부기한으로 볼지는 전제로 받지 않고 규칙(extended_due)이 정한다.",
      "accepted": {
       "how": "affirmed",
       "src": "s12",
@@ -840,13 +852,16 @@
     "extended_due"
    ],
    "status": "proved",
-   "model": "act := .cra\ntax := true\ntaxItem := some .transport\ncommence := some 20010927\ndueOn := some 20011004",
+   "model": "act := .cra\ntax := true\ntaxItem := some .transport\ncommence := some 20010927\ndueOn := some (.extended 20010531 20010522 20011004)",
    "same_case_doctrine": [
     "extended_due"
    ],
    "goal": "CommonClaim w",
-   "proof": "refine common_of_tax w ⟨?_, ?_⟩\n· simp only [ListedTax, hf.f2]\n  exact Or.inl hf.f1\n· simp only [NotDue, hf.f5, hf.f4]\n  exact Or.inl (by decide)",
-   "note": "대법원 판결문에 없던 정리절차개시일(a16)과 연장된 납부기한(a20)을 원심에서 채웠다. 승인통지가 원래 기한 뒤에 있었어도 기한 전에 신청했으면 적법하게 연장된다는 것과, 연장된 기한으로 제208조 제9호를 판단한다는 것은 이 판결이 세운 법리다(s10, s11). 검토: 승인통지가 원래 기한 뒤여도 연장이 유효한지와 연장된 기한을 제9호의 납부기한으로 볼지가 다툰 점인데(a113~a120, s12), 그 답은 Lean 규칙이 아니라 dueOn 필드의 뜻(\"적법하게 연장되었으면 연장된 기한\")과 법리 extended_due에 들어 있다. 이 판결 자신의 법리로 한 증명이므로 독립한 검증이 아니다."
+   "proof": "obtain ⟨n, h5⟩ := hf.f5\nobtain ⟨o, a, h6⟩ := hf.f6\nhave h7 : n = 20011004 := by\n  rw [h5] at h6; injection h6 with h6; injection h6\nsubst h7\nrefine common_of_tax w ⟨?_, ?_⟩\n· simp only [ListedTax, hf.f2]\n  exact Or.inl hf.f1\n· simp only [NotDue, h5, hf.f4]\n  exact Or.inl (by decide)",
+   "note": "대법원 판결문에 없던 정리절차개시일(a16)과 원래 기한·신청일·연장된 기한(a18, a20)을 원심에서 채웠다. 승인통지가 원래 기한 뒤에 있었어도 기한 안에 신청했으면 적법하게 연장된다는 것과 연장된 기한으로 제208조 제9호를 판단한다는 것이 다툰 점이고(a113~a120, s12), 이 판결이 세운 법리다(s10, s11). 예전에는 그 답이 납부기한 필드의 뜻에 들어 있었으나 이제 규칙(Due.date)에 드러나 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

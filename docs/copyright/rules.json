@@ -21,7 +21,8 @@
    "NotNewDerivativeRecord w",
    "¬ w.specialGrantRecognized → (Infringes w .reproduction ∧ Infringes w .distribution)",
    "w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance",
-   "Unpermitted w .reproduction"
+   "Unpermitted w .reproduction",
+   "UnlawfulAct w .performance ∧ IndirectPrincipal w"
   ],
   "noInfringe": [
    "CompilationRightNotInfringed w",
@@ -38,7 +39,9 @@
    "NoAttributionBreach w",
    "NoAttributionBreach w ∧ NoSourceDutyBreach w",
    "PortionNotInfringed w .sameAsSpecification .reproduction ∧ PortionNotInfringed w .sameAsEarlierDrawing .reproduction",
-   "PortionExcluded w .information ∧ PortionExcluded w .map"
+   "PortionExcluded w .information ∧ PortionExcluded w .map",
+   "w.relianceRebutted ≠ some true → NotInfringes w .reproduction",
+   "w.takedownDutyAnyway ≠ some true → NoOmissionAiding w"
   ],
   "complaintValid": [],
   "licenseEffective": [],
@@ -98,15 +101,13 @@
   "similarByPhoto": [
    "SimilarByPhotographing w"
   ],
-  "noAidingByLink": [
-   "NotAidingByLink w"
-  ],
+  "noAidingByLink": [],
   "reliance": [
-   "Reliance w",
+   "w.relianceRebutted ≠ some true → Reliance w",
    "SimilarByPhotographing w",
    "NotJointWork w",
    "NotSolePrincipal w",
-   "FalseAttributionPublication w"
+   "w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w"
   ],
   "jointDefenseFails": [
    "NotJointWork w"
@@ -115,7 +116,7 @@
    "NotAcquiredCopyUse w"
   ],
   "falseAttribution": [
-   "FalseAttributionPublication w"
+   "w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w"
   ],
   "aidingByLink": [
    "AidingByLink w"
@@ -128,7 +129,7 @@
   ],
   "other": [
    "NotSingleOffense w",
-   "OldRecordTransmissionRight w ∧ NoRentalRight w"
+   "(∀ t, 20000701 ≤ t → t ≤ 20381231 → OldRecordTransmissionRight w t) ∧ NoRentalRight w"
   ],
   "undetermined": []
  },
@@ -144,18 +145,21 @@
   "QuotationInapplicable w",
   "PrivateCopyInapplicable w",
   "NoGeneralFairUse w",
-  "Reliance w",
+  "w.relianceRebutted ≠ some true → Reliance w",
   "SimilarByPhotographing w",
   "NotJointWork w",
   "NotSolePrincipal w",
-  "FalseAttributionPublication w",
+  "w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w",
   "NotNewDerivativeRecord w",
   "NotSingleOffense w",
-  "OldRecordTransmissionRight w ∧ NoRentalRight w",
+  "(∀ t, 20000701 ≤ t → t ≤ 20381231 → OldRecordTransmissionRight w t) ∧ NoRentalRight w",
   "¬ w.specialGrantRecognized → (Infringes w .reproduction ∧ Infringes w .distribution)",
   "w.makerLicenseCoversPlay ≠ some true → UnlawfulAct w .performance",
   "w.attributionExcused ≠ some true → AttributionBreach w",
-  "Unpermitted w .reproduction"
+  "Unpermitted w .reproduction",
+  "w.relianceRebutted ≠ some true → NotInfringes w .reproduction",
+  "w.takedownDutyAnyway ≠ some true → NoOmissionAiding w",
+  "UnlawfulAct w .performance ∧ IndirectPrincipal w"
  ],
  "conclusion_ko": {
   "infringe": "침해(유죄·책임 인정 방향)",
@@ -211,28 +215,26 @@
   "partRecognizableAsPart",
   "riskOfMisperception",
   "creativityUndisputed",
-  "governedByLawBeforeFairUseClause",
   "onlyIncidentalInclusion",
-  "bothContributedExpression",
   "contributionsInseparable",
   "accessOpportunity",
   "copyMadeWithHolderPermission",
   "ramCopyHasOwnEconomicValue",
   "licensePremisedOnProtection",
-  "ramCopyHasIndependentValueHere",
   "manageControlFeasible",
   "designFeeLargelyPaid",
   "stoppingCausesGreatLoss",
   "completedPartBenefitsOwner",
   "priorAuthorMeantOwnCompleteWork",
   "madeInfringingCopyHimself",
-  "fixedOnlyForStoreService",
   "obsceneContent",
-  "principalInfringementOngoing",
   "similarPartsFromOriginal",
   "copiedCoreVerbatim",
-  "recordCopyrightSubsists",
-  "mapInCommonManner"
+  "mapInCommonManner",
+  "creativityCarriedOver",
+  "originallyClaimants",
+  "plannerIsRecordAuthor",
+  "transmissionUnsuitable"
  ],
  "rule_predicates": [
   "AidingByLink",
@@ -261,7 +263,6 @@
   "NoUse",
   "NonProfitExemptionInapplicable",
   "NotAcquiredCopyUse",
-  "NotAidingByLink",
   "NotDistribution",
   "NotExhausted",
   "NotInfringes",
@@ -294,7 +295,11 @@
   "PortionNotInfringed",
   "PortionExcluded",
   "NoAttributionBreach",
-  "NoSourceDutyBreach"
+  "NoSourceDutyBreach",
+  "JointIntent",
+  "PrincipalInfringementOngoing",
+  "OldRecordSubsists",
+  "IndirectPrincipal"
  ],
  "doctrines": {
   "prior_copy": {
@@ -866,110 +871,337 @@
   "content_ethics": {
    "text": "창작적 표현형식이면 저작물이고 내용의 윤리성은 묻지 않는다",
    "sources": [
+    "90다카8845",
     "2011도10872"
+   ],
+   "grounds": [
+    {
+     "case": "90다카8845",
+     "quote": "윤리성 여하는 문제되지 아니하므로 설사 그 내용 중에 부도덕하거나 위법한 부분이 포함되어 있다 하더라도 저작권법상 저작물로 보호된다 할 것이다",
+     "scope": "full",
+     "file": "민사/대법원/대법원_1990-10-23_90다카8845.md"
+    },
+    {
+     "case": "2011도10872",
+     "quote": "그 표현되어 있는 내용 즉 사상 또는 감정 그 자체의 윤리성 여하는 문제 되지 아니한다고 할 것이므로, 설령 그 내용 중에 부도덕하거나 위법한 부분이 포함되어 있다 하더라도 저작권법상 저작물로 보호된다고 할 것이다",
+     "scope": "full"
+    }
    ]
   },
   "quotation_subordinate": {
-   "text": "인용은 인용저작물이 주, 피인용저작물이 종이어야 한다",
+   "text": "인용이 되려면 인용저작물이 주, 피인용저작물이 종인 관계에 있어야 한다",
    "sources": [
-    "2011도5835"
-   ]
-  },
-  "corporate_copy": {
-   "text": "기업 내부의 업무상 복제는 사적 복제가 아니다",
-   "sources": [
-    "2011도5835"
+    "90다카8845",
+    "2011도5835",
+    "2021다272001"
+   ],
+   "grounds": [
+    {
+     "case": "90다카8845",
+     "quote": "인용저작물에 대하여 부종적 성질을 가지는 관계(즉, 인용저작물이 주이고, 피인용저작물이 종인 관계)에 있다고 인정되어야 할 것이다",
+     "scope": "full",
+     "file": "민사/대법원/대법원_1990-10-23_90다카8845.md"
+    },
+    {
+     "case": "2021다272001",
+     "quote": "인용저작물에 대하여 부종적 성질을 가지는 관계(즉, 인용저작물이 주이고, 피인용저작물이 종인 관계)에 있어야 한다",
+     "scope": "full"
+    },
+    {
+     "case": "2011도5835",
+     "quote": "인용저작물에 대하여 부종적 성질을 가지는 관계(즉, 인용저작물이 주이고, 피인용저작물이 종인 관계)에 있다고 인정되어야 하고",
+     "scope": "full"
+    }
    ]
   },
   "no_general_fair_use": {
-   "text": "일반조항 신설 전에는 일반적 공정이용 법리가 없다",
+   "text": "일반조항(제35조의3) 신설 전의 저작권법에서는 일반적 공정이용 법리가 인정되지 않는다",
    "sources": [
-    "2011도5835"
+    "2011도5835",
+    "2021다216872"
+   ],
+   "grounds": [
+    {
+     "case": "2011도5835",
+     "quote": "구 저작권법하에서는 널리 공정이용의 법리가 인정되는 것으로 보기는 어렵다",
+     "scope": "full"
+    },
+    {
+     "case": "2021다216872",
+     "quote": "구 저작권법하에서는 널리 공정이용의 법리가 인정되는 것으로 보기는 어렵다",
+     "scope": "full"
+    }
    ]
   },
   "photographed_similarity": {
    "text": "부수적 이용이 아니고 원저작물이 그대로 느껴지면 실질적으로 유사하다",
    "sources": [
-    "2012도10777"
-   ]
-  },
-  "link_not_aiding": {
-   "text": "링크 행위만으로는 방조가 아니다(2017도19025로 변경된 법리)",
-   "sources": [
-    "2012도13748"
+    "2012도10777",
+    "2012도10786"
+   ],
+   "grounds": [
+    {
+     "case": "2012도10777",
+     "quote": "부수적으로 이용되어 그 양적·질적 비중이나 중요성이 경미한 정도에 그치는 것이 아니라 새로운 저작물에서 원저작물의 창작적인 표현형식이 그대로 느껴진다면 이들 사이에 실질적 유사성이 있다고 보아야 한다",
+     "scope": "full",
+     "note": "같은 날, 같은 도안의 사진에 관해 같은 이유로 선고되었다",
+     "not_for": [
+      "2012도10786"
+     ]
+    },
+    {
+     "case": "2012도10786",
+     "quote": "부수적으로 이용되어 그 양적·질적 비중이나 중요성이 경미한 정도에 그치는 것이 아니라 새로운 저작물에서 원저작물의 창작적인 표현형식이 그대로 느껴진다면 이들 사이에 실질적 유사성이 있다고 보아야 한다",
+     "scope": "full",
+     "not_for": [
+      "2012도10777"
+     ]
+    }
    ]
   },
   "joint_author_use": {
    "text": "공동저작자의 무합의 이용은 저작재산권 침해가 아니다",
    "sources": [
     "2012도16066"
+   ],
+   "grounds": [
+    {
+     "case": "2012도16066",
+     "quote": "공동저작물에 관한 저작재산권의 행사방법을 위반한 행위가 되는 것에 그칠 뿐 다른 공동저작자의 공동저작물에 관한 저작재산권을 침해하는 행위까지 된다고 볼 수는 없다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제48조 제1항",
+     "quote": "공동저작물의 저작재산권은 그 저작재산권자 전원의 합의에 의하지 아니하고는 이를 행사할 수 없으며",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "9625",
+     "note": "합의 없는 이용이 침해인지는 말하지 않는다"
+    }
    ]
   },
   "reliance_presumption": {
    "text": "접근가능성과 유사성이 있으면 의거관계가 추정된다",
    "sources": [
-    "2013다14378"
+    "2013다14378",
+    "2012다55068",
+    "2016다227625"
+   ],
+   "grounds": [
+    {
+     "case": "2016다227625",
+     "quote": "이러한 의거관계는 기존의 저작물에 대한 접근가능성 및 대상 저작물과 기존의 저작물 사이의 유사성이 인정되면 추정할 수 있다",
+     "scope": "full"
+    },
+    {
+     "case": "2012다55068",
+     "quote": "이와 같은 의거관계는 기존의 저작물에 대한 접근가능성, 대상 저작물과 기존의 저작물 사이의 유사성이 인정되면 추정할 수 있고",
+     "scope": "full"
+    },
+    {
+     "case": "2013다14378",
+     "quote": "이와 같은 의거관계는 기존의 저작물에 대한 접근가능성, 대상 저작물과 기존의 저작물 사이의 유사성이 인정되면 추정할 수 있고",
+     "scope": "full"
+    }
    ]
   },
   "prior_author_intent": {
    "text": "선행 저작자에게 자기 완결 의사만 있으면 공동창작 의사가 없다",
    "sources": [
     "2014도16517"
+   ],
+   "grounds": [
+    {
+     "case": "2014도16517",
+     "quote": "자신의 창작으로 하나의 완결된 저작물을 만들려는 의사가 있을 뿐이라면 설령 선행 저작자의 창작 부분이 하나의 저작물로 완성되지 아니한 상태에서 후행 저작자의 수정·증감 등에 의하여 분리이용이 불가능한 하나의 저작물이 완성되었다고 하더라도 선행 저작자와 후행 저작자 사이에 공동창작의 의사가 있다고 인정할 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2012도16066",
+     "quote": "공동의 창작행위에 의하여 각자의 이바지한 부분을 분리하여 이용할 수 없는 단일한 저작물을 만들어 내려는 의사를 뜻하는 것이라고 보아야 한다",
+     "scope": "partial",
+     "note": "공동창작의 의사가 무엇인지만 말하고, 자기 완결 의사만 있는 선행 저작자를 말하지 않는다"
+    }
    ]
   },
   "terms_breach": {
    "text": "허락받은 복제 뒤의 사용조건 위반은 복제권 침해가 아니다",
    "sources": [
     "2015다1017"
+   ],
+   "grounds": [
+    {
+     "case": "2015다1017",
+     "quote": "복제를 허락받은 사용자가 저작재산권자와 계약으로 정한 프로그램의 사용 방법이나 조건을 위반하였다고 하더라도, 위 사용자가 그 계약 위반에 따른 채무불이행책임을 지는 것은 별론으로 하고 저작재산권자의 복제권을 침해하였다고 볼 수는 없다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제46조 제2항",
+     "quote": "허락받은 이용 방법 및 조건의 범위 안에서 그 저작물을 이용할 수 있다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "사용 조건을 어긴 것이 복제권 침해가 아니라는 말은 없다"
+    }
    ]
   },
   "temporary_copy": {
-   "text": "불가피하게 따르고 독립 가치 없는 일시적 복제는 침해가 아니다",
+   "text": "이용에 불가피하게 따르는 일시적 복제는 제35조의2로 허용되지만, 그 복제 자체가 독립한 경제적 가치를 가지면 허용되지 않는다",
    "sources": [
-    "2015다1017"
+    "2015다1017",
+    "2016다20916"
+   ],
+   "grounds": [
+    {
+     "case": "2016다20916",
+     "quote": "일시적 복제가 저작물의 이용 등에 불가피하게 수반되는 경우는 물론 안정성이나 효율성을 높이기 위해 이루어지는 경우도 포함된다고 볼 것이지만, 일시적 복제 자체가 독립한 경제적 가치를 가지는 경우는 제외되어야 할 것이다",
+     "scope": "full"
+    },
+    {
+     "case": "2015다1017",
+     "quote": "일시적 복제가 저작물의 이용 등에 불가피하게 수반되는 경우는 물론 안정성이나 효율성을 높이기 위해 이루어지는 경우도 포함된다고 볼 것이지만, 일시적 복제 자체가 독립한 경제적 가치를 가지는 경우는 제외되어야 할 것이다",
+     "scope": "full"
+    }
    ]
   },
   "maker_not_acquirer": {
    "text": "침해 프로그램을 만든 사람은 취득자가 아니다",
    "sources": [
-    "2015도1877"
+    "2015도1877",
+    "2019도10086"
+   ],
+   "grounds": [
+    {
+     "case": "2015도1877",
+     "quote": "프로그램저작권을 침해하는 프로그램을 만든 사람은 위 조항이 규정하고 있는 침해행위에 의하여 만들어진 프로그램의 복제물을 취득한 사람에 해당한다고 볼 수 없다",
+     "scope": "full"
+    },
+    {
+     "case": "2019도10086",
+     "quote": "복제하는 방법으로 프로그램저작권을 침해한 사람은 위 조항이 규정하고 있는 침해행위에 의하여 만들어진 프로그램의 복제물(컴퓨터 하드디스크 등)을 취득한 사람에 해당한다고 볼 수 없다",
+     "scope": "partial",
+     "note": "문언이 같은 저작권법 제124조 제1항 제3호에 관한 말이고, 개작해 만든 사람은 말하지 않는다"
+    }
    ]
   },
   "circumvented_license": {
    "text": "인증 전제의 허락은 무력화 장치 이용에 미치지 않는다",
    "sources": [
     "2015도3352"
+   ],
+   "grounds": [
+    {
+     "case": "2015도3352",
+     "quote": "이 역시 이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것이므로 이 사건 보호조치 대신 이를 무력화하는 장치를 사용한 경우에까지 저작권자의 진정한 허락이 있다고 볼 수는 없다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제46조 제2항",
+     "quote": "허락받은 이용 방법 및 조건의 범위 안에서 그 저작물을 이용할 수 있다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "어떤 조건이 이용 범위를 정하는지는 말하지 않는다. 사용 조건을 어겨도 침해가 아닌 경우가 있다(2015다1017)"
+    }
    ]
   },
   "sculpture_copy": {
    "text": "도안을 입체 조형물로 만드는 것은 복제다",
    "sources": [
     "2016도15974"
-   ]
-  },
-  "temp_copy_value": {
-   "text": "일시적 복제가 독립한 경제적 가치를 가지면 면책되지 않는다",
-   "sources": [
-    "2016다20916"
+   ],
+   "grounds": [
+    {
+     "case": "2016도15974",
+     "quote": "이러한 복제에는 도안이나 도면의 형태로 되어 있는 저작물을 입체적인 조형물로 다시 제작하는 것도 포함한다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제2조 제22호",
+     "quote": "일시적 또는 영구적으로 유형물에 고정하거나 다시 제작하는 것을 말하며",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "평면 도안을 입체로 만드는 것이 드는지는 말하지 않는다"
+    }
    ]
   },
   "osp_specific_notice": {
-   "text": "구체적 삭제 요구·관리통제 가능성이 없으면 삭제의무가 없다",
+   "text": "구체적·개별적 삭제 요구가 없고 관리·통제를 할 수 없으면 특별한 사정이 없는 한 삭제·차단의무가 없다",
    "sources": [
-    "2016다271608"
+    "2016다271608",
+    "2009다4343"
+   ],
+   "grounds": [
+    {
+     "case": "2016다271608",
+     "quote": "온라인서비스제공자가 저작권을 침해당한 피해자로부터 구체적·개별적인 게시물의 삭제와 차단 요구를 받지 않아 게시물이 게시된 사정을 구체적으로 인식하지 못하였거나 기술적·경제적으로 게시물에 대한 관리·통제를 할 수 없는 경우에는, 게시물의 성격 등에 비추어 삭제의무 등을 인정할 만한 특별한 사정이 없는 한 온라인서비스제공자에게 게시물을 삭제하고 향후 같은 인터넷 게시공간에 유사한 내용의 게시물이 게시되지 않도록 차단하는 등의 적절한 조치를 취할 의무가 있다고 보기 어렵다",
+     "scope": "full"
+    },
+    {
+     "case": "2009다4343",
+     "quote": "저작권 침해 게시물의 불법성이 명백하고, 위 서비스제공자가 위와 같은 게시물로 인하여 저작권을 침해당한 피해자로부터 구체적·개별적인 게시물의 삭제 및 차단 요구를 받은 경우는 물론, 피해자로부터 직접적인 요구를 받지 않은 경우라 하더라도 그 게시물이 게시된 사정을 구체적으로 인식하고 있었거나 그 게시물의 존재를 인식할 수 있었음이 외관상 명백히 드러나며, 또한 기술적, 경제적으로 그 게시물에 대한 관리·통제가 가능한 경우에는",
+     "scope": "full",
+     "note": "의무가 생기는 요건으로 구체적 삭제 요구나 인식, 그리고 관리·통제의 가능성을 모두 든다. 2016다271608이 이 판결을 참조했다"
+    }
    ]
   },
   "false_attribution": {
-   "text": "동의·이전 공표가 있어도 저작자 허위표시 공표죄가 된다",
+   "text": "저작자 아닌 자를 저작자로 표시해 저작물을 공표하면, 사회 일반의 신뢰가 손상되지 않는 특별한 사정이 없는 한 동의나 이전 공표가 있어도 제137조 제1항 제1호의 죄가 된다",
    "sources": [
-    "2016도16031"
+    "2016도16031",
+    "2018도144"
+   ],
+   "grounds": [
+    {
+     "case": "2018도144",
+     "quote": "저작자 아닌 자를 저작자로 표시하여 저작물을 공표한 이상 위 규정에 따른 범죄는 성립하고, 사회통념에 비추어 사회 일반의 신뢰가 손상되지 않는다고 인정되는 특별한 사정이 있는 경우가 아닌 한 그러한 공표에 저작자 아닌 자와 실제 저작자의 동의가 있었다고 하더라도 달리 볼 것은 아니다",
+     "scope": "full"
+    },
+    {
+     "case": "2016도16031",
+     "quote": "저작자 아닌 자를 저작자로 표시하여 저작물을 공표한 이상 위 규정에 따른 범죄는 성립하고, 사회 통념에 비추어 사회 일반의 신뢰가 손상되지 않는다고 인정되는 특별한 사정이 있는 경우가 아닌 한 그러한 공표에 저작자 아닌 자와 실제 저작자의 동의가 있었다 하더라도 달리 볼 것은 아니다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제137조 제1항 제1호",
+     "quote": "저작자 아닌 자를 저작자로 하여 실명ㆍ이명을 표시하여 저작물을 공표한 자",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "동의나 특별한 사정은 말하지 않는다"
+    }
    ]
   },
   "link_aiding": {
    "text": "영리적·계속적 침해 링크 게시는 방조다(전원합의체)",
    "sources": [
     "2017도19025",
-    "2016도8040"
+    "2016도8040",
+    "2021도10903"
+   ],
+   "grounds": [
+    {
+     "case": "2017도19025",
+     "quote": "정범이 공중송신권을 침해한다는 사실을 충분히 인식하면서 그러한 침해 게시물 등에 연결되는 링크를 인터넷 사이트에 영리적ㆍ계속적으로 게시하는 등으로 공중의 구성원이 개별적으로 선택한 시간과 장소에서 침해 게시물에 쉽게 접근할 수 있도록 하는 정도의 링크 행위를 한 경우에는",
+     "scope": "full",
+     "note": "전원합의체. 이어서 \"공중송신권 침해의 방조범이 성립할 수 있다\"고 한다(s126)"
+    },
+    {
+     "case": "2016도8040",
+     "quote": "그러한 링크를 인터넷 사이트에 영리적·계속적으로 게시하는 등으로 공중의 구성원이 개별적으로 선택한 시간과 장소에서 침해 게시물에 쉽게 접근할 수 있도록 하는 정도의 링크 행위를 한 경우에는, 침해 게시물을 공중의 이용에 제공하는 정범의 범죄를 용이하게 하므로 공중송신권 침해의 방조범이 성립한다",
+     "scope": "full"
+    },
+    {
+     "case": "2021도10903",
+     "quote": "그러한 링크를 인터넷 사이트에 영리적·계속적으로 게시하는 등으로 공중의 구성원이 개별적으로 선택한 시간과 장소에서 침해 게시물에 쉽게 접근할 수 있도록 하는 정도의 링크 행위를 한 경우에는, 침해 게시물을 공중의 이용에 제공하는 정범의 범죄를 용이하게 하므로 공중송신권 침해의 방조범이 성립한다",
+     "scope": "full"
+    }
    ]
   },
   "retained_design_license": {
@@ -986,18 +1218,65 @@
    ]
   },
   "publish_consent_irrevocable": {
-   "text": "공표에 동의한 것으로 추정되면 동의를 철회할 수 없다",
+   "text": "미공표 저작물의 저작재산권을 양도해 공표에 동의한 것으로 추정되면 그 동의를 철회할 수 없다",
    "sources": [
     "99마7466"
+   ],
+   "grounds": [
+    {
+     "case": "99마7466",
+     "quote": "저작자가 일단 저작물의 공표에 동의하였거나 동의한 것으로 추정되는 이상 비록 그 저작물이 완전히 공표되지 않았다 하더라도 그 동의를 철회할 수는 없다 할 것이다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제11조 제2항",
+     "quote": "저작자가 공표되지 아니한 저작물의 저작재산권을 제41조의 규정에 의한 양도 또는 제42조의 규정에 의한 이용허락을 한 경우에는 그 상대방에게 저작물의 공표를 동의한 것으로 추정한다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "5015",
+     "note": "철회할 수 있는지는 말하지 않는다"
+    }
    ]
   },
   "record_for_sale_meaning": {
-   "text": "판매용 음반은 시중에 판매할 목적으로 제작된 음반이며 고정한 때를 기준으로 판단한다",
+   "text": "판매용 음반인지는 공연하려는 자에게 제공된 음반의 음이 고정된 때를 기준으로 판단하고, 매장음악서비스를 위해 고정한 음원은 판매 음원의 복제물이어도 판매용 음반이 아니다",
    "sources": [
-    "2010다87474",
-    "2016다204653",
     "2023다290386",
-    "2023다300443"
+    "2023다300443",
+    "2016다204653"
+   ],
+   "grounds": [
+    {
+     "case": "2023다290386",
+     "quote": "시중에 판매할 목적 없이 단지 음반을 재생하여 공연하려는 자에게 제공할 목적으로 음을 고정하였다면 그 음반은 구 저작권법 제29조 제2항에서 말하는 판매용 음반이라고 볼 수 없다",
+     "scope": "full",
+     "note": "고정한 때가 기준이라는 것은 s36, 매장음악서비스 업체가 서버에 저장한 음원에 적용한 것은 s44. 같은 날 같은 원고·같은 서비스 업체에 관해 같은 이유로 선고되었다",
+     "not_for": [
+      "2023다300443"
+     ]
+    },
+    {
+     "case": "2023다300443",
+     "quote": "시중에 판매할 목적 없이 단지 음반을 재생하여 공연하려는 자에게 제공할 목적으로 음을 고정하였다면 그 음반은 구 저작권법 제29조 제2항에서 말하는 판매용 음반이라고 볼 수 없다",
+     "scope": "full",
+     "not_for": [
+      "2023다290386"
+     ]
+    },
+    {
+     "case": "2016다204653",
+     "quote": "매장음악서비스 제공업체들이 피고의 매장들에 전송한 이 사건 음악저작물 음원들이 ‘시중에 판매할 목적으로 제작된 음반’에 해당한다고 볼 수 없다고 판단하고",
+     "scope": "partial",
+     "note": "원심 판단이고 대법원이 정당하다고 했다. 판매 음원의 복제물인지, 언제를 기준으로 보는지는 말하지 않는다",
+     "file": "민사/대법원/대법원_2016-08-24_2016다204653.md"
+    },
+    {
+     "case": "2010다87474",
+     "quote": "위 규정에서 말하는 ‘판매용 음반’이라 함은 그와 같이 시중에 판매할 목적으로 제작된 음반을 의미하는 것으로 제한하여 해석함이 상당하다",
+     "scope": "partial",
+     "note": "복제물을 언제 기준으로 보는지는 말하지 않는다"
+    }
    ]
   },
   "foreign_term_expiry": {
@@ -1011,6 +1290,43 @@
    "sources": [
     "2017도18230",
     "2017도18746"
+   ],
+   "grounds": [
+    {
+     "case": "2017도18230",
+     "quote": "저작물을 ‘복제하여 배포하는 행위’가 있어야 저작물의 발행이라고 볼 수 있고, 저작물을 복제한 것만으로는 저작물의 발행이라고 볼 수 없다",
+     "scope": "full",
+     "note": "같은 날, 같은 서적의 같은 개정판에 관해 같은 이유로 선고되었다",
+     "not_for": [
+      "2017도18746"
+     ]
+    },
+    {
+     "case": "2017도18746",
+     "quote": "저작물을 ‘복제하여 배포하는 행위’가 있어야 저작물의 발행이라고 볼 수 있고, 저작물을 복제한 것만으로는 저작물의 발행이라고 볼 수 없다",
+     "scope": "full",
+     "not_for": [
+      "2017도18230"
+     ]
+    },
+    {
+     "law": "저작권법",
+     "article": "제2조 제24호",
+     "quote": "저작물 또는 음반을 공중의 수요를 충족시키기 위하여 복제ㆍ배포하는 것을 말한다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "가운뎃점이 \"복제하여 배포\"인지 \"복제하거나 배포\"인지가 다투어진 문언이다"
+    },
+    {
+     "law": "저작권법",
+     "article": "제8조 제1항",
+     "quote": "발행이라 함은 저작물을 복제하여 발매 또는 배포하는 행위를 말한다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "432",
+     "note": "1957년 저작권법의 정의다"
+    }
    ]
   },
   "separable_contributions": {
@@ -1018,24 +1334,45 @@
    "sources": [
     "2004마639",
     "2013다58460"
+   ],
+   "grounds": [
+    {
+     "case": "2004마639",
+     "quote": "각 사람의 창작활동의 성과를 분리하여 이용할 수 있는 경우에는 공동저작물이 아니라 이른바 결합저작물에 불과한 것이라고 보아야 한다",
+     "scope": "full"
+    },
+    {
+     "case": "2013다58460",
+     "quote": "각 사람의 창작활동의 성과를 분리하여 이용할 수 있는 경우에는 공동저작물이 아니라 이른바 결합저작물에 불과한 것이라고 보아야 한다",
+     "scope": "full"
+    }
    ]
-  },
-  "exam_exemption_acts": {
-   "text": "2020. 8. 5. 전의 저작권법 제32조는 시험을 위한 복제(·배포)만 허용하고 전송은 허용하지 않는다(제8101호·제9625호 제32조, 제16933호로 공중송신 추가)",
-   "sources": []
   },
   "offense_per_work": {
    "text": "저작재산권 침해는 저작물별로 별개의 죄이고, 상습성이 있어도 서로 다른 저작물에 대한 침해를 포괄일죄로 볼 수 없다",
    "sources": [
     "2011도1957",
     "2011도12131"
-   ]
-  },
-  "old_record_rights": {
-   "text": "1987. 7. 1. 전에 공표된 음반은 종전 규정에 따라 저작물이고, 2000년 신설된 전송권은 인정되나 1994년 신설된 대여권은 인정되지 않는다(제3916호 부칙 제2조, 제6134호 제18조의2, 제4717호 부칙 제2항)",
-   "sources": [
-    "2022도2827",
-    "2013다56167"
+   ],
+   "grounds": [
+    {
+     "case": "2011도12131",
+     "quote": "서로 다른 저작물에 대한 침해행위를 포괄하여 하나의 죄로 볼 수는 없다",
+     "scope": "full",
+     "note": "상습성이 있어도 같다는 것은 s9, 저작물별로 별개의 죄라는 것은 s11"
+    },
+    {
+     "case": "2011도1957",
+     "quote": "이 사건 저작권법 위반 방조의 대상이 되는 저작물이 모두 동일한 저작물은 아니므로 위에서 본 법리에 비추어 그 전부가 포괄일죄 관계에 있다고 볼 수는 없다",
+     "scope": "full",
+     "note": "같은 법리를 스스로 적고(s12~s16) 다른 파일공유 사이트 사건에 적용했다"
+    },
+    {
+     "case": "2014도1196",
+     "quote": "저작재산권자가 같더라도 저작물별로 각 별개의 죄가 성립하는 점",
+     "scope": "partial",
+     "note": "상습성과 포괄일죄는 말하지 않는다"
+    }
    ]
   },
   "digitized_record": {
@@ -1257,6 +1594,225 @@
      "case": "2010다57497",
      "quote": "전체적으로 위 저작물의 작곡자가 원고라고 인식되는 등의 특별한 사정이 없는 한, 가사보기 서비스에서 원고의 성명을 잘못 표시한 것이 원고의 성명표시권을 침해한 것이 아니라고 할 수는 없다",
      "scope": "full"
+    }
+   ]
+  },
+  "whole_attachment": {
+   "text": "저작물 전체를 그대로 복사해 신청서에 첨부한 것은 인용이 아니다",
+   "sources": [
+    "2011도5835"
+   ],
+   "grounds": [
+    {
+     "case": "2011도5835",
+     "quote": "피고인의 행위는 이 사건 논문 전체를 그대로 복사하여 신청서에 첨부한 것이므로 구 저작권법 제28조 소정의 ‘인용’에 해당한다고 보기 어렵고",
+     "scope": "full"
+    }
+   ]
+  },
+  "copying_ends_at_fixing": {
+   "text": "복제는 유형물에 고정하거나 유형물로 다시 제작함으로써 끝나고, 그 물건이 뒤에 남아 있어도 이용행위가 이어지는 것은 아니다",
+   "sources": [
+    "2021다216872"
+   ],
+   "grounds": [
+    {
+     "case": "2021다216872",
+     "quote": "저작권법상 복제권의 대상인 ‘복제’에 해당하고 이는 유형물에 고정하거나 유형물로 다시 제작함으로써 종료되는 것이다",
+     "scope": "full"
+    },
+    {
+     "law": "저작권법",
+     "article": "제2조 제22호",
+     "quote": "그 밖의 방법에 의하여 유형물에 고정하거나 유형물로 다시 제작하는 것을 말하며",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "8101",
+     "note": "물건이 남아 있는 동안 이용이 이어지는지는 말하지 않는다"
+    }
+   ]
+  },
+  "joint_creation": {
+   "text": "공동창작의 의사로 창작적 표현형식에 함께 기여해 분리 이용할 수 없는 단일한 저작물을 만들면 공동저작자다",
+   "sources": [
+    "2012도16066",
+    "2014도16517"
+   ],
+   "grounds": [
+    {
+     "case": "2014도16517",
+     "quote": "2인 이상이 공동창작의 의사를 가지고 창작적인 표현형식 자체에 공동의 기여를 함으로써 각자의 이바지한 부분을 분리하여 이용할 수 없는 단일한 저작물을 창작한 경우 이들은 그 저작물의 공동저작자가 된다",
+     "scope": "full"
+    },
+    {
+     "case": "2012도16066",
+     "quote": "2인 이상이 공동창작의 의사를 가지고 창작적인 표현형식 자체에 공동의 기여를 함으로써 각자의 이바지한 부분을 분리하여 이용할 수 없는 단일한 저작물을 창작한 경우 이들은 그 저작물의 공동저작자가 된다",
+     "scope": "full"
+    }
+   ]
+  },
+  "successive_joint_intent": {
+   "text": "먼저 쓴 사람이 뒷사람의 수정·증감으로 하나의 저작물이 완성되는 것을, 뒷사람이 앞의 창작을 기초로 하나의 저작물을 완성하는 것을 의도하면 공동창작의 의사가 있다",
+   "sources": [
+    "2014도16517",
+    "2012도16066"
+   ],
+   "grounds": [
+    {
+     "case": "2014도16517",
+     "quote": "선행 저작자에게 자신의 창작 부분이 하나의 저작물로 완성되지는 아니한 상태로서 후행 저작자의 수정·증감 등을 통하여 분리이용이 불가능한 하나의 완결된 저작물을 완성한다는 의사가 있고, 후행 저작자에게도 선행 저작자의 창작 부분을 기초로 하여 이에 대한 수정·증감 등을 통하여 분리이용이 불가능한 하나의 완결된 저작물을 완성한다는 의사가 있다면, 이들에게는 각 창작 부분의 상호 보완에 의하여 단일한 저작물을 완성하려는 공동창작의 의사가 있는 것으로 인정할 수 있다",
+     "scope": "full"
+    },
+    {
+     "case": "2012도16066",
+     "quote": "공동의 창작행위에 의하여 각자의 이바지한 부분을 분리하여 이용할 수 없는 단일한 저작물을 만들어 내려는 의사를 뜻하는 것이라고 보아야 한다",
+     "scope": "partial",
+     "note": "시기를 달리한 창작을 따로 말하지는 않는다"
+    }
+   ]
+  },
+  "uncreative_part": {
+   "text": "창작성이 없는 표현 부분에는 복제권 등의 효력이 미치지 않는다",
+   "sources": [
+    "2010다70520",
+    "2013다14828"
+   ],
+   "grounds": [
+    {
+     "case": "2010다70520",
+     "quote": "그 내용 중 창작성이 없는 표현 부분에 대해서는 원저작물에 관한 복제권 등의 효력이 미치지 않는다",
+     "scope": "full"
+    },
+    {
+     "case": "2013다14828",
+     "quote": "그 내용 중 창작성이 없는 표현 부분에 대해서는 원저작물에 관한 복제권 등의 효력이 미치지 않는다",
+     "scope": "full"
+    }
+   ]
+  },
+  "lyrics_and_tune": {
+   "text": "서로 다른 사람이 만든 가사와 악곡은 분리하여 이용할 수 있다",
+   "sources": [
+    "2013다58460",
+    "2004마639"
+   ],
+   "grounds": [
+    {
+     "case": "2004마639",
+     "quote": "각본, 악곡, 가사, 안무, 무대미술 등이 결합된 종합예술의 분야에 속하고 복수의 저작자에 의하여 외관상 하나의 저작물이 작성된 경우이기는 하나, 그 창작에 관여한 복수의 저작자들 각자의 이바지한 부분이 분리되어 이용될 수도 있다는 점에서",
+     "scope": "full",
+     "note": "뮤지컬에 관한 원심 판단이고 대법원이 정당하다고 했다. 악곡과 가사를 각자 이바지한 부분으로 든다"
+    },
+    {
+     "case": "2013다58460",
+     "quote": "이 사건 노래 중 가사 부분은 원고가, 편곡 부분은 편곡자들이 각자 창작한 것이고, 가사 부분과 편곡 부분을 각각 분리하여 이용할 수 있으므로",
+     "scope": "full"
+    }
+   ]
+  },
+  "licensed_count": {
+   "text": "약정한 최대 수를 넘고 계약에 허락하는 내용도 없는 복제는 허락받은 범위 밖이다",
+   "sources": [
+    "2016다20916"
+   ],
+   "grounds": [
+    {
+     "law": "저작권법",
+     "article": "제46조 제2항",
+     "quote": "허락을 받은 자는 허락받은 이용 방법 및 조건의 범위 안에서 그 저작물을 이용할 수 있다",
+     "scope": "full",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "11110",
+     "note": "약정한 최대 수를 넘고 그것을 허락하는 내용도 없으면 허락받은 조건의 범위 안이 아니다"
+    },
+    {
+     "case": "2016다20916",
+     "quote": "저작권자인 피고 다쏘 시스템 에스에이가 약정한 최대 라이선스 수를 넘는 일시적 복제까지 허락하였다고 볼 수 없다",
+     "scope": "full"
+    }
+   ]
+  },
+  "upload_ongoing": {
+   "text": "허락 없이 올린 저작물의 게시를 철회하지 않는 한 공중송신권 침해의 범죄행위는 끝나지 않고 방조의 대상이 된다",
+   "sources": [
+    "2017도19025",
+    "2021도10903"
+   ],
+   "grounds": [
+    {
+     "case": "2017도19025",
+     "quote": "정범이 침해 게시물을 서버에서 삭제하는 등으로 게시를 철회하지 않으면 이를 공중의 구성원이 개별적으로 선택한 시간과 장소에서 접근할 수 있도록 이용에 제공하는 가벌적인 위법행위가 계속 반복되고 있어 공중송신권 침해의 범죄행위가 종료되지 않았으므로",
+     "scope": "full"
+    },
+    {
+     "case": "2021도10903",
+     "quote": "업로드한 영상저작물을 삭제하지 않는 한 공중의 구성원이 개별적으로 선택한 시간과 장소에서 위 영상저작물을 접근할 수 있도록 이용에 제공하는 공중송신권 침해의 범죄행위는 종료되지 않았다",
+     "scope": "full"
+    }
+   ]
+  },
+  "old_work_transmission": {
+   "text": "2000. 7. 1. 신설된 전송권은 그 전에 공표된 음반 저작물에도, 음반의 성격상 인정될 여지가 없는 특별한 사정이 없는 한 인정된다",
+   "sources": [
+    "2013다56167",
+    "2022도2827"
+   ],
+   "grounds": [
+    {
+     "case": "2013다56167",
+     "quote": "위 개정법률이 신설된 전송권에 관하여 소급효를 제한하는 규정을 두지 아니하였고, 이 사건 음반의 성격상 전송권이 인정될 여지가 없다는 등의 특별한 사정도 없는 이상 위 개정법률에 따라 이 사건 음반에 관하여도 전송권이 인정된다",
+     "scope": "full"
+    },
+    {
+     "case": "2022도2827",
+     "quote": "전송권도 그 실연자에게 소급적으로 인정된다",
+     "scope": "partial",
+     "note": "1987년 저작권법 시행 전에 공표된 실연에 관한 말이고 2013다56167을 참조한다"
+    },
+    {
+     "law": "저작권법",
+     "article": "제18조의2",
+     "quote": "저작자는 그 저작물을 전송할 권리를 가진다",
+     "scope": "partial",
+     "file": "kr/저작권법/법률.md",
+     "promulgation": "6134",
+     "note": "그 전의 저작물에 미치는지는 말하지 않는다"
+    }
+   ]
+  },
+  "indirect_principal": {
+   "text": "고의가 없어 처벌되지 않는 사람을 이용해 범죄의 결과를 발생하게 한 사람은 간접정범이다",
+   "sources": [
+    "2015도3352"
+   ],
+   "grounds": [
+    {
+     "law": "형법",
+     "article": "제34조 제1항",
+     "quote": "어느 행위로 인하여 처벌되지 아니하는 자 또는 과실범으로 처벌되는 자를 교사 또는 방조하여 범죄행위의 결과를 발생하게 한 자는 교사 또는 방조의 예에 의하여 처벌한다",
+     "scope": "full",
+     "file": "kr/형법/법률.md",
+     "promulgation": "12898",
+     "note": "성립요소인 사실을 모르고 한 행위를 벌하지 않는다는 것은 형법 제13조"
+    },
+    {
+     "case": "2015도3352",
+     "quote": "무력화 장치가 사용된 사정을 모르는 노래방 영업주들로 하여금 앞서 본 바와 같이 저작권자의 진정한 허락 없이 공연행위를 하게 한 경우에 해당하여 저작권법 위반의 간접정범이 된다고 할 것이고",
+     "scope": "full"
+    }
+   ]
+  },
+  "app_link": {
+   "text": "모바일 앱이 인터넷 링크와 유사하게 남의 웹페이지로 이어 주는 것은 링크와 같아 복제도, 전시도, 2차적저작물 작성도 아니다",
+   "sources": [
+    "2015도16701"
+   ],
+   "grounds": [
+    {
+     "case": "2015도16701",
+     "quote": "이러한 법리는 이른바 모바일 애플리케이션(Mobile application)에서 인터넷 링크(Internet link)와 유사하게 제3자가 관리·운영하는 모바일 웹페이지로 이동하도록 연결하는 경우에도 마찬가지이다",
+     "scope": "full",
+     "note": "2차적저작물 작성이 아니라는 것은 바로 앞 문장(s7)에 있다"
     }
    ]
   }

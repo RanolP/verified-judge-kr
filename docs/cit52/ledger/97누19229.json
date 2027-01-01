@@ -159,13 +159,15 @@
      "src": "s10",
      "quote": "법인세법시행령 제46조 제2항 제4호 소정의 자산을 시가를 초과하여 매입한 경우",
      "prop": "Above w",
-     "note": "시가는 이익분할 방식으로 산정되었고(s17) 제89조 제1항·제2항의 방법이 아니어서 사실에서 끌어내지 못한다. 원심 판단이고 대법원이 정당하다고 했다."
+     "note": "시가는 이익분할 방식으로 산정되었고(s17) 제89조 제1항·제2항의 방법이 아니어서 사실에서 끌어내지 못한다. 원심 판단이고 대법원이 정당하다고 했다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "객관적으로 보아 경제적 합리성이 없는 비정상적인 것",
-     "prop": "¬ w.rational"
+     "prop": "¬ w.rational",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -176,7 +178,10 @@
    "proof": "obtain ⟨h, hp, hm⟩ := hf.f3\nrefine ⟨Or.inl ⟨.shareholder h, hm, ?_⟩, ?_, ha.a2⟩\n· simp [TieQualifies, NotSmall, hp]\n· simp only [TypeMet, hf.f2]\n  exact Or.inl ha.a1",
    "model": "form := .purchase\nprice := 2\ncomparables := [{ amount := 1 }]\ncomparableFit := fun _ => True\ntiesFromTaxpayer := [.shareholder { permille := some 1000 }]",
    "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨{ permille := some 1000 }, rfl, by simp [model]⟩⟩, ⟨⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩, ?_⟩⟩\nsimp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

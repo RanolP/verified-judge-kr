@@ -348,7 +348,7 @@
      "src": "s38",
      "quote": "분양전환계획서를 제출한 상태였으므로",
      "prop": "w.basis = some .planFiled",
-     "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다. 취소하지 않았다는 구절은 판결문에 없다(쟁점 note의 한계)."
+     "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다. 냈다는 사실만 옮겼다."
     }
    ],
    "assessments": [],
@@ -356,9 +356,21 @@
    "model": "basis := some .planFiled",
    "status": "proved",
    "same_case_doctrine": [],
-   "goal": "Governs w .act2005",
-   "proof": "simp [Governs, basisLaw, hf.f1]",
-   "note": "적용 법이 다툰 점이라 적용 조문을 받지 않고, 신법 시행 당시 분양전환계획서를 낸 사실과 부칙 제3조로 증명했다. 한계: planFiled는 시행 뒤 6개월 안에 취소하지 않은 계획서를 뜻하는데(부칙 제3조 단서, s32), f1의 구절은 제출한 상태였다고만 한다. 취소했다는 구절도, 취소하지 않았다고 인정한 구절도 없다. 이 점에서 f1은 구절보다 넓고, 취소가 없었다는 것은 법원이 단서를 언급하지 않고 부칙 제3조를 적용한 데서만(s39-s41) 엿보인다."
+   "goal": "w.planWithdrawn ≠ some true → Governs w .act2005",
+   "proof": "intro h\nsimp [Governs, basisLaw, hf.f1, h]",
+   "note": "적용 법이 다툰 점이라 적용 조문을 받지 않았다. 계획서를 낸 사실(s38)에 부칙 제3조 본문을 적용했다. 시행 뒤 6개월 안에 취소했으면 달라지는데(단서, s32) 취소했는지는 판결문에 말이 없어 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "부칙 제3조 단서의 취소는 법령을 옮긴 s32에만 나오고 주장도 판단도 없다. 결론 문장(s39~s41)도 말하지 않는다.",
+    "basis_law": [
+     {
+      "law": "임대주택법",
+      "article": "부칙 제3조",
+      "quote": "제21조의 개정규정은 이 법 시행 당시 종전의 규정에 따라 분양전환계획서를 제출하거나 분양전환의 허가를 신청한 임대사업자에 대하여는 이를 적용하지 아니한다",
+      "via": "2010다92919 s31"
+     }
+    ]
+   }
   },
   {
    "id": "2010다92919-2",
@@ -376,7 +388,7 @@
      "src": "s38",
      "quote": "분양전환계획서를 제출한 상태였으므로",
      "prop": "w.basis = some .planFiled",
-     "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다. 취소하지 않았다는 구절은 판결문에 없다(쟁점 note의 한계)."
+     "note": "앞 문장 \"신법 시행 당시 피고가\"에 이어진다. 문장 분리로 나뉘었다. 냈다는 사실만 옮겼다."
     },
     {
      "name": "f2",
@@ -407,9 +419,13 @@
    "same_case_doctrine": [
     "price_priority_only"
    ],
-   "goal": "¬ ExcessVoid w",
-   "proof": "have hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1]\nhave hr := not_regulated_of_nonpriority w hf.f4 (not_thirdRule_of_before2008 w hg (Or.inr rfl))\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)",
-   "note": "우선분양전환하고 남은 세대를 선착순으로 산 사람들이라는 사실과 부칙 제3조로 증명했다. 한계: planFiled는 시행 뒤 6개월 안에 취소하지 않은 계획서를 뜻하는데(부칙 제3조 단서, s32), f1의 구절은 제출한 상태였다고만 한다. 취소했다는 구절도, 취소하지 않았다고 인정한 구절도 없다. 이 점에서 f1은 구절보다 넓고, 취소가 없었다는 것은 법원이 단서를 언급하지 않고 부칙 제3조를 적용한 데서만(s39-s41) 엿보인다."
+   "goal": "w.planWithdrawn ≠ some true → ¬ ExcessVoid w",
+   "proof": "intro h\nhave hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1, h]\nhave hr := not_regulated_of_nonpriority w hf.f4 (not_thirdRule_of_before2008 w hg (Or.inr rfl))\nrintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)\n· exact hr (Or.inl hc)\n· exact hr (Or.inr ht)\n· exact absurd (governs_unique w hg hn.1) (by decide)",
+   "note": "우선분양전환하고 남은 세대를 선착순으로 산 사람들이라는 사실과 부칙 제3조로 증명했다. 계획서를 낸 사실(s38)에 부칙 제3조 본문을 적용했다. 시행 뒤 6개월 안에 취소했으면 달라지는데(단서, s32) 취소했는지는 판결문에 말이 없어 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "부칙 제3조 단서의 취소는 법령을 옮긴 s32에만 나오고 주장도 판단도 없다. 결론 문장(s43)도 말하지 않는다."
+   }
   }
  ]
 }

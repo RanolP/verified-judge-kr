@@ -149,7 +149,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20051231
-    ownerDiffers := True
+    ownerOverall := True
     consent := some true
     reason := .notShown }
 

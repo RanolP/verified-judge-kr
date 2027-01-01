@@ -126,15 +126,17 @@
     }
    ],
    "model": "method := some .inKind\nsameSideLeft := some true\nleftOpposed := some true",
-   "same_case_doctrine": [
-    "no_forced_coownership"
-   ],
+   "same_case_doctrine": [],
    "goal": "MethodUnlawful w",
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inr ⟨hf.f2, hf.f3⟩⟩)))",
    "doctrines_used": [
-    "no_forced_coownership"
+    "sole_each",
+    "leave_if_unwilling"
    ],
-   "note": "규칙을 고친 뒤 증명됨(docs/coown265/rules_notes.md)."
+   "note": "이 판결이 말한 법리(반대하는 피고들을 공유로 남길 수 없다)에 기대지 않고 앞선 93다27819의 두 법리에서 끌어냈다: 현물분할이면 각 공유자의 단독소유권을 인정해야 하고, 공유로 남길 수 있는 것은 분할을 원하지 않는 공유자다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -146,19 +146,22 @@
      "src": "s13",
      "quote": "상속 개시일에 근접하여 이루어진 실제거래가격을 위 주식의 상속개시 당시의 시가로 보고",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .sale → e.own = true → MarketValue w e",
-     "note": "원심 판단이고 대법원이 같은 문장에서 정당하다고 했다. 구절이 '시가로 본다'고만 하므로 sound·stable로 쪼개지 않고 MarketValue로 받았다(거래가 정상적이고 객관적 교환가치를 반영한다는 개별 판단 구절은 s12의 일반 법리에만 있다)."
+     "note": "원심 판단이고 대법원이 같은 문장에서 정당하다고 했다. 구절이 '시가로 본다'고만 하므로 sound·stable로 쪼개지 않고 MarketValue로 받았다(거래가 정상적이고 객관적 교환가치를 반영한다는 개별 판단 구절은 s12의 일반 법리에만 있다).",
+     "disputed": false
     }
    ],
    "goal": "¬ Lawful w",
    "doctrines_used": [
-    "objective_value",
     "supplementary_only_if_hard"
    ],
    "status": "proved",
    "proof": "obtain ⟨e, he, hk, ho⟩ := hf.f4\nrefine not_lawful_supp_of_market hf.f3 (not_hard_of_market he (ha.a1 e he hk ho)) ?_\nintro hd\nhave hn := hd.1\nsimp [NewLaw, hf.f1] at hn",
    "model": "act := some .old\ncause := .inheritance\nmethod := .supplementary\nevidence := [{ kind := .sale, amount := 0, date := none, own := true }]\nsound := fun _ => True\nstable := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ ho\nexact .general e ho True.intro (Or.inr True.intro)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

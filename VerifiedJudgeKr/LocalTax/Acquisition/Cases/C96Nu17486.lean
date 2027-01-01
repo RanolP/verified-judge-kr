@@ -21,27 +21,30 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s23] 원문: "원고가 이 사건 철도차량 취득에 대한 취득세 납세의무자라고 본 원심의 결론은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: lessor_buyer, strict_exempt
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 철도차량에 관한 매매계약을 체결하고" -/
   f1 : w.subject = .property
   /-- [s12] 원문: "이 사건 철도차량에 관한 매매계약을 체결하고" -/
   f2 : w.cause = .sale
-  /-- [s12] 원문: "이 사건 철도차량에 관한 매매계약을 체결하고" -/
+  /-- [s12] 원문: "원고가 철도차량 제조자와 이 사건 철도차량에 관한 매매계약을 체결하고" -/
   f3 : w.buyerParty
   /-- [s12] 원문: "그 대금을 지급한 후" -/
   f4 : w.paidInFull
+  /-- [s37] 원문: "원고 등 소속 시설대여회사에 이를 알린 사실" -/
+  f5 : w.acquirer = some .leasingCompany
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s22] 원문: "원고가 이 사건 시설대여계약으로 국(철도청)의 지위를 승계하였다거나 원고에 대한 취득세 부과가 실질적으로 국에 대하여 취득세를 부과한 것과 같다고 볼 수는 없으므로" -/
-  a1 : ¬ w.stateAcquirer
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Acquired w ∧ ¬ w.stateAcquirer := by
-  refine ⟨?_, ha.a1⟩
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]
+theorem holding (w : World) (hf : Findings w) : ¬ StateAcquirer w ∧ (¬ Excepted w → Liable w) := by
+  refine ⟨by simp [StateAcquirer, hf.f5], ?_⟩
+  intro he
+  refine liable_of_acquired hf.f1 ?_ ?_ he
+  · simp only [Acquired, hf.f2]
+    exact Or.inr ⟨hf.f3, Or.inl hf.f4⟩
+  · simp [NonTaxed, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +54,11 @@ def model : World :=
     subject := .property
     cause := .sale
     buyerParty := True
-    paidInFull := True }
+    paidInFull := True
+    acquirer := some .leasingCompany }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

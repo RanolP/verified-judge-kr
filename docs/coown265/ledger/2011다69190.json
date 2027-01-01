@@ -143,12 +143,15 @@
    ],
    "status": "proved",
    "model": "method := some .auction\nbuildingRegistered := some false\nbuildingPermitted := some false",
-   "note": "민사집행법 제81조 제1항 제2호 단서, 제268조, 제274조 제1항은 붙일 서류만 말한다. 그래서 경매분할이 허용되지 않는다는 결론은 이 판결이 말한 법리(s13)라 이 판결의 법리로 센다. 원고 단독소유로 하고 가액을 보상하는 방법에 관한 s15는 \"덧붙여 둔다\"고 한 방론이어서 따로 쟁점으로 두지 않았다.",
+   "note": "민사집행법 제81조 제1항 제2호 단서는 붙일 서류만 말하지만, 민사집행규칙 제42조 제2항은 허가·신고된 것과 같다고 인정되지 않는 미등기 건물의 경매신청을 각하하라고 정한다. 그런 경매를 공유물분할의 방법으로 명할 수 없다는 결론은 이 판결이 말한 법리(s13)라 이 판결의 법리로 센다. 원고 단독소유로 하고 가액을 보상하는 방법에 관한 s15는 \"덧붙여 둔다\"고 한 방론이어서 따로 쟁점으로 두지 않았다.",
    "same_case_doctrine": [
     "auction_permit"
    ],
    "goal": "AuctionUnavailable w",
-   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

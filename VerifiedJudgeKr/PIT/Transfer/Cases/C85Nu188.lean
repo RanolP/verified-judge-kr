@@ -22,16 +22,16 @@ namespace I1
 법원의 결론: 과세대상인 양도가 아니다
 [s9] 원문: "원심의 위 조치는 정당하여 수긍"
 
-이 판결이 스스로 세운 법리로 증명함: security_return
+이 판결이 스스로 세운 법리로 증명함: security_doc, security_return
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "위 채무를 모두 변제받고는 이 사건 부동산의 등기명의를 원상회복하여" -/
+  /-- [s8] 원문: "그 담보로 위 소외 1이 제공하는 소외 2 소유의 이 사건 부동산에 관하여 원고 명의의 소유권이전등기를 경료하였다가 1982.8. 위 소외 1, 소외 2로부터 위 채무를 모두 변제받고는 이 사건 부동산의 등기명의를 원상회복하여 줌" -/
   f1 : w.form = some .securityReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

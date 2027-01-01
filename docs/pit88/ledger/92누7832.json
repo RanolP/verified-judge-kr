@@ -82,13 +82,7 @@
     {
      "name": "f1",
      "src": "s8",
-     "quote": "이 사건 부동산의 소유권을 회복하여 가는 방편으로",
-     "prop": "w.form = some .securityReturn"
-    },
-    {
-     "name": "f2",
-     "src": "s8",
-     "quote": "담보할 목적에서 매수자 명의를 원고로 함으로써",
+     "quote": "돈 3,200,000원을 담보할 목적에서 매수자 명의를 원고로 함으로써 원고 앞으로 이 사건 부동산의 소유권이전등기가 경료된 사실, 위 소외 1은 원고에게 위 차용금을 일부씩 변제하여 오다가 1989. 여름 경 마지막으로 돈 500,000원을 변제함으로써 위 차용금을 완제하고, 이 사건 부동산의 소유권을 회복하여 가는 방편으로",
      "prop": "w.form = some .securityReturn"
     }
    ],
@@ -103,10 +97,13 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]",
+   "proof": "intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1",
    "same_case_doctrine": [
     "security_return"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

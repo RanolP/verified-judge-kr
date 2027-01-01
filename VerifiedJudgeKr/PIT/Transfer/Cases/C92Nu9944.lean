@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 92누9944-1 — hold-out(사후 검증)
 
 법원의 결론: 과세대상인 양도가 아니다
-[s11] 원문: "논지는 이 점을 지적하는 범위 안에서 이유 있다"
+[s10] 원문: "이와 같은 경우에도 양도소득세를 납부하게 하는 것은 소득이 없는 사람에게 소득세를 부담하게 하는 것으로서 정당화될 수 없는 것"
 
 이 판결이 스스로 세운 법리로 증명함: rescission
 -/
@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.undo = .agreedRescission
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  exact fun h => h.2.1 (Or.inr (Or.inl hf.f2))
 
 #assert_no_extra_axioms holding
 

@@ -58,7 +58,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20001231
-    ownerDiffers := True
+    ownerOverall := True
     returnKind := .proceeds }
 
 theorem consistent : Findings model ∧ Assessments model := by

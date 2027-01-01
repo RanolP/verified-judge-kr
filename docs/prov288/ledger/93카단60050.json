@@ -151,7 +151,10 @@
    "status": "proved",
    "goal": "CancelGround w",
    "proof": "simp only [CancelGround, hf.f1]\nexact Or.inr ⟨hf.f6, Or.inr (Or.inl ⟨_, hf.f7, by simp only [PastOrder, hf.f2, hf.f3]; decide⟩),\n  Or.inl (by simp [NoLiveSuit, hf.f5])⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

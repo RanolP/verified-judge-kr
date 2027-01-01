@@ -51,7 +51,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Rec
 def model : World :=
   { World.base with
     record := .landRegistry
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]

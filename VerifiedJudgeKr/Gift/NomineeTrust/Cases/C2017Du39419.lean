@@ -30,17 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "이 사건 회사의 나머지 주식 3,000주를 원고 명의로 양수하였다" -/
   f2 : w.asset = .share
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "2006년 주식 취득은 이미 체납상태에 빠져있던 소외 1이 조세채권의 확보를 곤란하게 하고 그 납부를 회피할 의도 등에서 원고에게 명의신탁을 한 것으로 보이며" -/
-  a1 : w.avoidance
-  /-- [s23] 원문: "원고에게 명의신탁을 한 것으로 보이며" -/
-  a2 : w.ownerDiffers
+  /-- [s23] 원문: "위 명의신탁에 조세회피의 목적이 아닌 다른 뚜렷한 목적이 있었다고 볼 만한 사정도 없다" -/
+  a1 : w.reason = .notShown
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ NoAvoidance w := by
-  have _ := hf.f2
-  have _ := ha.a2
-  exact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) ha.a1
+  exact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) (by simp [ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -49,11 +45,10 @@ def model : World :=
   { World.base with
     lawBefore := some 9916
     asset := .share
-    purposeOverall := True
-    ownerDiffers := True }
+    reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -90,7 +85,7 @@ def model : World :=
     lawBefore := some 9916
     asset := .share
     origin := .paidInIncrease
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

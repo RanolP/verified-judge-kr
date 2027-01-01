@@ -106,12 +106,6 @@
      "prop": "w.premises = .dwelling"
     },
     {
-     "name": "f3",
-     "src": "s10",
-     "quote": "1996. 1. 26. 그 주민등록을 일시 다른 곳으로 이전하였다가 같은 해 2. 27. 다시 원래의 주소지로 주민등록을 재전입한 사실",
-     "prop": "w.registered = some 19960227"
-    },
-    {
      "name": "f4",
      "src": "s10",
      "quote": "피고가 1995. 12. 16. 이 사건 대지 및 건물에 관하여 근저당권설정등기를 마친",
@@ -122,18 +116,35 @@
      "src": "s10",
      "quote": "피고가 1995. 12. 16. 이 사건 대지 및 건물에 관하여 근저당권설정등기를 마친",
      "prop": "w.rivalDate = some 19951216"
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "1996. 1. 26. 그 주민등록을 일시 다른 곳으로 이전하였다가",
+     "prop": "w.movedAway = some 19960126"
+    },
+    {
+     "name": "f7",
+     "src": "s10",
+     "quote": "1996. 1. 26. 그 주민등록을 일시 다른 곳으로 이전하였다가 같은 해 2. 27. 다시 원래의 주소지로 주민등록을 재전입한 사실",
+     "prop": "w.movedBack = some 19960227"
     }
    ],
    "assessments": [],
    "goal": "¬ Priority w",
    "doctrines_used": [
-    "requisites_kept"
+    "re_registration"
    ],
    "status": "proved",
-   "proof": "exact not_priority_of_not_effective w 19951216 (Or.inl hf.f4) hf.f5\n  (not_effective_of_registered_late w 19951216 19960227 hf.f3 (by decide))",
-   "model": "registered := some 19960227\nrival := .secured\nrivalDate := some 19951216",
-   "note": "s10은 원심의 사실인정과 판단을 소개하고 대법원이 '원심의 그 판단은 옳다'고 수긍한 문장이다. World.registered는 '다시 전입했으면 다시 전입한 날'이므로 재전입일(1996. 2. 27.)을 옮겼다. 최초 전입신고일(1995. 6. 16.)과 전출일(1996. 1. 26.)은 같은 필드에 함께 담을 수 없어 옮기지 않았다(lostDate는 '위 주민등록을 갖춘 뒤' 잃은 날이어서 재전입일보다 앞선 전출일을 넣지 않았다). 입주일은 '7. 10. 무렵'이라고만 되어 있어 delivered로 옮기지 않았다. 확정일자를 받은 날은 판결문에 없다. 전출로 종전 대항력이 소멸하고 재전입한 때부터 새 대항력이 생긴다는 법리(s8·s9)는 registered 필드의 뜻에 담겨 있고, 증명은 재전입일이 근저당권설정등기일보다 늦다는 것만 쓴다.",
-   "same_case_doctrine": []
+   "proof": "refine not_priority_of_barred w (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨19951216, hf.f5, ?_⟩)))))\nexact Or.inr (Or.inr (Or.inr (Or.inr ⟨19960126, 19960227, hf.f6, hf.f7, by decide, by decide⟩)))",
+   "model": "movedAway := some 19960126\nmovedBack := some 19960227\nrival := .secured\nrivalDate := some 19951216",
+   "note": "s10은 원심의 사실인정과 판단을 소개하고 대법원이 '원심의 그 판단은 옳다'고 수긍한 문장이다. World.registered는 '다시 전입했으면 다시 전입한 날'이므로 재전입일(1996. 2. 27.)을 옮겼다. 최초 전입신고일(1995. 6. 16.)과 전출일(1996. 1. 26.)은 같은 필드에 함께 담을 수 없어 옮기지 않았다(lostDate는 '위 주민등록을 갖춘 뒤' 잃은 날이어서 재전입일보다 앞선 전출일을 넣지 않았다). 입주일은 '7. 10. 무렵'이라고만 되어 있어 delivered로 옮기지 않았다. 확정일자를 받은 날은 판결문에 없다. 전출로 종전 대항력이 소멸하고 재전입한 때부터 새 대항력이 생긴다는 법리(s8·s9)는 registered 필드의 뜻에 담겨 있고, 증명은 재전입일이 근저당권설정등기일보다 늦다는 것만 쓴다. [강도 점검 2027-01] 다툰 점(재전입하면 대항력이 소급해 회복되는가)의 답이 숨어 있던 주민등록일 전제(재전입일)를, 전출한 날과 재전입한 날이라는 사실로 바꾸고 답은 규칙 MovedBackLate(독립 근거 98다34584)가 말하게 했다",
+   "same_case_doctrine": [
+    "re_registration"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

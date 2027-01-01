@@ -110,16 +110,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "pledge_until_transfer"
+    "pledge_gone_day_before"
    ],
    "status": "proved",
    "model": "act := some .old\ncause := .gift\npledge := some (.goneBefore 1)",
    "same_case_doctrine": [
-    "pledge_until_transfer"
+    "pledge_gone_day_before"
    ],
-   "goal": "PledgedProperty w",
-   "proof": "have ho : OldLaw w := by simp [OldLaw, hf.f1]\nexact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩",
-   "note": "89누7481(같은 날 말소)을 바로 전날 말소까지 넓힌 것은 이 판결이 스스로 말한 법리다. 특별한 사정이 없다는 점은 목표에 넣지 않았다."
+   "goal": "w.special ≠ some true → PledgedProperty w",
+   "proof": "intro hs\nhave ho : OldLaw w := by simp [OldLaw, hf.f1]\nexact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, Or.inr ⟨rfl, hs⟩⟩",
+   "note": "89누7481(같은 날 말소)을 바로 전날 말소까지 넓힌 것은 이 판결이 스스로 말한 법리다. 특별한 사정이 없다는 유보는 목표의 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9는 \"특별한 사정이 없는 한\"이라고 유보했을 뿐 그런 사정은 주장도 판단도 없고, s10이 정당하다고 한 것은 근저당권이 설정된 재산에 포함된다는 판단이다."
+   }
   }
  ]
 }

@@ -289,6 +289,13 @@
      "quote": "대 139㎡ 및 그 지상 주택(이하 ‘이 사건 각 부동산’이라 한다)",
      "prop": "w.asset = .land ∨ w.asset = .building",
      "note": "평가 대상은 토지(지분 포함)와 그 지상 주택이다. Asset에 토지·건물을 함께 말하는 값이 없어 '토지이거나 건물'로만 옮겼다(상장주식이 아니라는 데만 쓴다)."
+    },
+    {
+     "name": "f7",
+     "src": "s15",
+     "quote": "이 사건 각 부동산의 취득가액으로 반영하여 달라는 취지로 경정청구를 하였으나, 피고는 2020. 12. 18.",
+     "prop": "w.determinedCost = true",
+     "note": "원고는 상속세 결정 때의 216,048,000원을 매입가액으로 신고했고(s14), 감정가액으로 바꾸어 달라는 경정청구를 피고가 거부했다. 피고가 결정 가액을 취득가액으로 유지했다는 뜻이다."
     }
    ],
    "assessments": [
@@ -297,20 +304,28 @@
      "src": "s39",
      "quote": "제1심 감정인의 감정평가액이 상속개시일 현재 이 사건 각 부동산의 시가를 객관적이고 합리적인 방법으로 평가한 가액에 해당하고",
      "prop": "∀ e, e ∈ w.evidence → e.amount = 729709000 → w.sound e",
-     "note": "원심 판단이다. 대법원은 s41에서 이 감정평가액을 기준으로 삼아 세무서장 결정 가액이 시가를 객관적·합리적으로 평가한 것이 아니라고 했고, s42에서 원심 판단에 잘못이 없다고 했다."
+     "note": "원심 판단이다. 대법원은 s41에서 이 감정평가액을 기준으로 삼아 세무서장 결정 가액이 시가를 객관적·합리적으로 평가한 것이 아니라고 했고, s42에서 원심 판단에 잘못이 없다고 했다.",
+     "disputed": false
     }
    ],
-   "goal": "¬ Lawful w",
+   "goal": "DeterminedValueContestable w ∧ ¬ Lawful w",
    "doctrines_used": [
-    "illustrative",
+    "determined_value_open",
+    "supplementary_only_if_hard",
+    "market_proved_in_suit",
     "retrospective"
    ],
    "status": "proved",
-   "proof": "obtain ⟨e, he, hk, ho, hd, hamt⟩ := hf.f5\nrefine not_lawful_supp_of_market hf.f4 (not_hard_of_market he (.general e ho (ha.a1 e he hamt) (Or.inl ⟨hk, by rw [hd, hf.f3]⟩))) ?_\nintro ⟨_, h⟩\ncases hf.f6 with\n| inl h1 => rw [h1] at h; cases h\n| inr h1 => rw [h1] at h; cases h",
-   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20190103\nmethod := .supplementary\nasset := .land\nevidence := [{ kind := .appraisal, amount := 729709000, date := none, own := true, asOf := some 20190103 }]\nsound := fun _ => True",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, Or.inl rfl⟩, ⟨?_⟩⟩\nintro e _ _\ntrivial",
-   "note": "양도소득세 경정거부처분 사건이다. 상속받은 자산의 취득가액은 상속개시일 현재 법 제60조~제66조 평가액이므로(s20), 세무서장이 상속세 결정 때 보충적 평가방법으로 정한 가액(s12)이 과세관청의 평가다. 구 소득세법 시행령 제163조 제9항 괄호(결정·경정한 가액의 의제)의 적용 범위는 규칙에 없고, 여기서는 '시가(소급감정가액)가 있으므로 보충적 평가는 적법하지 않다'만 증명했다. 원고가 받은 소급감정(690,960,000원, s15)은 법원이 시가로 판단한 구절이 없어 옮기지 않았다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨⟨by simp [NewLaw, hf.f1], hf.f2, hf.f7, hf.f4⟩, ?_⟩\nobtain ⟨e, he, hk, ho, hd, hamt⟩ := hf.f5\nrefine not_lawful_supp_of_market hf.f4 (not_hard_of_market he (.general e ho (ha.a1 e he hamt) (Or.inl ⟨hk, by rw [hd, hf.f3]⟩))) ?_\nintro ⟨_, h⟩\ncases hf.f6 with\n| inl h1 => rw [h1] at h; cases h\n| inr h1 => rw [h1] at h; cases h",
+   "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20190103\nmethod := .supplementary\nasset := .land\nevidence := [{ kind := .appraisal, amount := 729709000, date := none, own := true, asOf := some 20190103 }]\nsound := fun _ => True\ndeterminedCost := true",
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, Or.inl rfl, rfl⟩, ⟨?_⟩⟩\nintro e _ _\ntrivial",
+   "note": "양도소득세 경정거부처분 사건이다. 상속받은 자산의 취득가액은 상속개시일 현재 법 제60조~제66조 평가액이므로(s20), 세무서장이 상속세 결정 때 보충적 평가방법으로 정한 가액(s12)이 과세관청의 평가다. 그 결정 가액이 있어도 시가를 내세워 다툴 수 있다는 것과, 시가(소급감정가액)가 있으므로 보충적 평가가 적법하지 않다는 것을 함께 증명했다. 원고가 받은 소급감정(690,960,000원, s15)은 법원이 시가로 판단한 구절이 없어 옮기지 않았다.",
+   "same_case_doctrine": [
+    "determined_value_open"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

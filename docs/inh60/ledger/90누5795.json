@@ -128,13 +128,18 @@
    "status": "proved",
    "model": "act := some .old\ncause := .gift\nmethod := .supplementary\nhardshipShown := some false",
    "note": "판결문은 증여일을 적지 않았다(1986. 12. 8.은 증여세 부과 당시). 재산은 '부동산'으로만 적혀 토지·건물을 가릴 수 없다. 과세관청이 기록상 아무 주장·증명도 하지 않았다는 소송 경과를 사실로 받았다. 낸 증거가 모자란다는 평가가 아니다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "hardship_burden"
+   ],
    "goal": "HardshipUnproved w",
    "proof": "refine ⟨hf.f3, fun hd => ?_, hf.f4⟩\nhave hn := hd.1\nsimp [NewLaw, hf.f1] at hn",
    "doctrines_used": [
     "hardship_burden",
     "supplementary_only_if_hard"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

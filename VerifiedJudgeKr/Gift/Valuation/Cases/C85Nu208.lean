@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "객관적인 교환가치를 반영하는 일반적인 시가로 볼 수 없다고 한 점 또한 정당하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제9조, 상속세법시행령 제5조 제1항" -/
   f1 : w.act = some .old
@@ -33,15 +33,12 @@ structure Findings (w : World) : Prop where
   f3 : w.method = .market
   /-- [s8] 원문: "위 주식의 정상가격으로 볼 수 있는 위 소외 공영토건과의 거래시의 주당가액인 금 10,300원 보다 낮은 가격으로 자산을 양도한 것으로 간주하고" -/
   f4 : ∃ e, e ∈ w.used ∧ e.kind = .sale ∧ e.own = true ∧ e.amount = 10300
+  /-- [s8] 원문: "위 경영권 일체와 함께 소외 동해생명의 주식을 소유하는 각 주주들의 위임에 따라 소외 동해생명의 총발행주식 1,000,000주를 주당 금 10,300원에 소외 공영토건에게 양도한 사실" -/
+  f5 : ∀ e, e ∈ w.used → e.amount = 10300 → e.withControl = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "이례에 속하는 회사의 경영권을 합쳐서 그 회사 총발행주식을 양도하는 거래가격은 주식만을 양도하는 정상적인 주식양도에 있어서의 객관적인 교환가치를 반영하는 일반적인 시가로 볼 수 없다고 한 점 또한 정당하다" -/
-  a1 : ∀ e, e ∈ w.used → e.kind = .sale → e.amount = 10300 → ¬ w.sound e
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Lawful w := by
+theorem holding (w : World) (hf : Findings w) : ControlPriceMisused w := by
   obtain ⟨e, he, hk, ho, hamt⟩ := hf.f4
-  exact not_lawful_market_of_not_market hf.f3 he (not_market_of_not_sound (ha.a1 e he hk hamt))
+  exact ⟨hf.f3, Or.inr hf.f2, e, he, hk, ho, hf.f5 e he hamt⟩
 
 #assert_no_extra_axioms holding
 
@@ -51,12 +48,12 @@ def model : World :=
     act := some .old
     asset := .unlistedShare
     method := .market
-    used := [{ kind := .sale, amount := 10300, date := none, own := true }] }
+    used := [{ kind := .sale, amount := 10300, date := none, own := true, withControl := true }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩
-  intro e _ _ _ h
-  exact h
+theorem consistent : Findings model := by
+  refine ⟨rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩, ?_⟩
+  intro e he _
+  rw [List.mem_singleton.mp he]
 
 #assert_no_extra_axioms consistent
 

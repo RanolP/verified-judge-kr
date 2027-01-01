@@ -187,21 +187,25 @@
      "name": "f1",
      "src": "s17",
      "quote": "피신청인이 2003. 4. 4. 이 사건 가처분결정에 터잡아 이 사건 토지 전부에 관하여 피신청인 앞으로 소유권이전등기를 마친 사실",
-     "prop": "w.stage = some .achieved",
-     "note": "피보전권리는 이 사건 토지에 관한 소유권이전등기청구권이다(s9). 일부 토지의 등기는 원인무효라고 보면서도 대법원은 등기가 마쳐진 이상 달리 볼 것이 아니라고 했다(s15, s17)."
+     "prop": "∃ excess, w.stage = some (.registered true excess)",
+     "note": "토지 전부에 등기를 마쳤다는 사실만 옮겼다. 가처분의 목적을 달성했다는 판단(s18)은 받지 않았다. 일부 토지의 등기가 원인무효라는 대법원의 말(s17)은 판단이라 정하지 않고 어느 쪽이든 서게 열어 두었다."
     }
    ],
    "assessments": [],
-   "model": "stage := some .achieved",
+   "model": "stage := some (.registered true true)",
    "doctrines_used": [
     "achieved"
    ],
    "status": "proved",
    "goal": "NoInterest w",
-   "proof": "simp [NoInterest, hf.f1]",
+   "proof": "obtain ⟨x, h⟩ := hf.f1\nsimp [NoInterest, h]",
    "same_case_doctrine": [
     "achieved"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "exact ⟨⟨true, rfl⟩⟩"
   }
  ]
 }

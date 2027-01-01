@@ -51,7 +51,7 @@ def model : World :=
     lawBefore := some 13557
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -71,7 +71,7 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: retained_not_again
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것) 제45조의2 제1항" -/
   f1 : w.lawBefore = some 13557
@@ -81,19 +81,13 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .shareRegister
   /-- [s51] 원문: "계좌를 통해 매도되고 남은 SSCP 주식 2,117주" -/
   f4 : w.origin = .retained
+  /-- [s17] 원문: "피고는 부산지방국세청의 위와 같은 조사 결과에 따라 2014. 7. 10. 원고에게 2007년 내지 2012년 귀속 각 증여세 합계 2,864,303,420원을 경정·고지하였다" -/
+  f5 : w.priorTaxed = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s51] 원문: "이미 증여의제 대상이 된 명의신탁 주식이므로" -/
-  a1 : w.ownerDiffers
-  /-- [s51] 원문: "2008. 12. 28.경 이미 증여의제 대상이 된 명의신탁 주식" -/
-  a2 : w.priorDeemable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Repeated w := by
-  have _ := hf.f3
+theorem holding (w : World) (hf : Findings w) : Repeated w := by
   refine Or.inl ?_
   simp only [hf.f4]
-  exact Or.inr ha.a2
+  exact Or.inl hf.f5
 
 #assert_no_extra_axioms holding
 
@@ -103,12 +97,11 @@ def model : World :=
     lawBefore := some 13557
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
     origin := .retained
-    priorDeemable := True }
+    priorTaxed := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -123,7 +116,7 @@ namespace I4
 [s52] 원문: "2009. 5. 11. 매수한 6,000주는 이미 증여의제의 대상이 된 3차 주식의 매도대금을 사용하여 동일인 명의로 재취득한 주식이므로, 결국 6,000주를 제외한 145,913주에 대해서만 이 사건 법률조항에 따른 과세를 할 수 있다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것) 제45조의2 제1항" -/
   f1 : w.lawBefore = some 13557
@@ -133,18 +126,14 @@ structure Findings (w : World) : Prop where
   f3 : w.record = .shareRegister
   /-- [s48] 원문: "SSCP 주식 합계 8,750주를 매수하였다" -/
   f4 : w.asset = .share
+  /-- [s17] 원문: "피고는 부산지방국세청의 위와 같은 조사 결과에 따라 2014. 7. 10. 원고에게 2007년 내지 2012년 귀속 각 증여세 합계 2,864,303,420원을 경정·고지하였다" -/
+  f5 : w.priorTaxed = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s52] 원문: "이미 증여의제의 대상이 된 3차 주식" -/
-  a1 : w.priorDeemable
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.severed → Repeated w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.severed → Repeated w := by
   intro hs
-  have _ := hf.f3
   refine Or.inl ?_
   simp only [hf.f2]
-  exact ⟨Or.inr ha.a1, hs⟩
+  exact ⟨Or.inl hf.f5, hs⟩
 
 #assert_no_extra_axioms holding
 
@@ -155,10 +144,10 @@ def model : World :=
     origin := .saleProceeds
     record := .shareRegister
     asset := .share
-    priorDeemable := True }
+    priorTaxed := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -201,7 +190,7 @@ def model : World :=
     lawBefore := some 13557
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

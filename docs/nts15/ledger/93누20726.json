@@ -102,7 +102,7 @@
      "name": "f1",
      "src": "s9",
      "quote": "이 사건 토지를 양도한 이상, 그에 대한 특별부가세",
-     "prop": "w.taxKind = some .event"
+     "prop": "w.tax = some .landSurtax"
     },
     {
      "name": "f2",
@@ -113,15 +113,20 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "transfer_event"
    ],
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1] at hc\nexact hf.f2 c e hc he",
-   "model": "taxKind := some .event",
+   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nexact hf.f2 c e hc he",
+   "model": "tax := some .landSurtax",
    "same_case_doctrine": [
     "not_retroactive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s9 끝)은 소급과세금지 원칙에 위배된 법률을 적용한 위법이 없다는 것이고, 원고가 다툰 것도 그것뿐이다"
+   }
   }
  ]
 }

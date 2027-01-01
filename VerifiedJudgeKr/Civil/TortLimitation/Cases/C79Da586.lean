@@ -21,26 +21,23 @@ namespace I2
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s17] 원문: "이 사건 손해배상청구권의 소멸시효가 완성되었다고 보지 아니한 원심판단결론을 정당하다 시인되고"
+
+이 판결이 스스로 세운 법리로 증명함: wrongdoer_party
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s12] 원문: "그 판시공무원의 그 판시와 같은 토지대장등본 또는 가옥대장 등본 발급에 관한 불법행위" -/
-  f1 : w.basis = .tort
   /-- [s14] 원문: "이 사건 소가 제기되었음이 기록상 명백한 1976.6.21" -/
   f2 : w.claimDate = some 19760621
-  /-- [s12] 원문: "토지대장이나 가옥대장의 비치·관리업무는 피고군의 사무였다고 판단하고 있는 바" -/
-  f3 : w.debtor = .localGov
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "이 사건의 피고로 될 가해자를 안 것이 이 사건 소의 제기일 부터 역산하여 3년 이전임을 단정할만한 아무런 자료가 없으니" -/
-  a1 : ∀ k, w.knewOn k → 19730621 ≤ k
+  a1 : ∀ d, w.knewWrongdoer d → 19730621 ≤ d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  refine not_short_of_knew w 19760621 hf.f2 ?_
-  intro k hk
-  exact le_addYears_of_le (ha.a1 k hk) (by decide)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortInTime w := by
+  refine ⟨19760621, hf.f2, not_done_of_unknown (n := 19730621) (fun e he => ?_) (by decide)⟩
+  exact .wrongdoerUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +45,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19760621
-    debtor := .localGov }
+    knewWrongdoer := fun d => 19730621 ≤ d }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  exact ⟨⟨rfl⟩, ⟨fun _ h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 

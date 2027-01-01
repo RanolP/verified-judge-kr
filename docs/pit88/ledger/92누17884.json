@@ -99,7 +99,7 @@
     {
      "name": "f3",
      "src": "s8",
-     "quote": "위 매매계약을 합의해제하기로 하여",
+     "quote": "위 매매계약을 합의해제하기로 하여 1990.11.14.(원심이 1990.11.13.이라고 적은 것은 명백한 착오임) 그 이전등기의 말소등기절차까지 경료한 사실",
      "prop": "w.undo = .agreedRescission"
     }
    ],
@@ -114,8 +114,11 @@
    },
    "status": "proved",
    "goal": "¬ Transfer w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]",
-   "same_case_doctrine": []
+   "proof": "exact fun h => h.2.1 (Or.inr (Or.inl hf.f3))",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

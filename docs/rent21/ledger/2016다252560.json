@@ -634,7 +634,10 @@
    "same_case_doctrine": [
     "lapse_from_notice"
    ],
-   "assessments": []
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2016다252560-4",
@@ -679,7 +682,10 @@
    "same_case_doctrine": [
     "lapse_from_notice"
    ],
-   "assessments": []
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2016다252560-5",

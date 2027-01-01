@@ -118,7 +118,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "근저당권의 피담보채권최고액은 이 사건 상속개시 당시의 시가보다 훨씬 큰 금액으로 결정된 경우이므로",
-     "prop": "w.claimOverstated"
+     "prop": "w.claimOverstated",
+     "disputed": false
     }
    ],
    "status": "proved",
@@ -131,7 +132,11 @@
    "proof": "exact fun h => h.2.2 ha.a1",
    "doctrines_used": [
     "overstated_ceiling"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "다툰 점(s8-s9)은 채권최고액이 시가보다 큰 때 특례의 적용에서 벗어나는지이고, s10의 \"시가로 보아야 한다\"는 특례가 빠지면 제9조 제1항의 원칙으로 돌아간다는 말이다."
+   }
   }
  ]
 }

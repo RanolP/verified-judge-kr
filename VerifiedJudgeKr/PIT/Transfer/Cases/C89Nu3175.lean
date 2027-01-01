@@ -22,20 +22,20 @@ namespace I1
 법원의 결론: 과세대상인 양도가 있다
 [s18] 원문: "같은 취지의 원심판결은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: tenancy
+이 판결이 스스로 세운 법리로 증명함: lease_share, withdrawal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "1984.6.19." -/
   f1 : w.date = some 19840619
-  /-- [s12] 원문: "나이트클럽의 임차권" -/
-  f2 : w.asset = some .storeTenancy
-  /-- [s10] 원문: "원고들은 위 동업관계에서 탈퇴하고" -/
+  /-- [s10] 원문: "소외 최인규와 나이트클럽을 동업으로 운영하기로 약정하고 소외 서주관광개발주식회사로부터 같은회사 소유의 파레스호텔 지하 1층 나이트클럽을 임차인 명의는 위 최인규로 하여 원판시 임대차계약을 체결하였다가" -/
+  f2 : w.asset = some .partnershipLease
+  /-- [s10] 원문: "원고들은 위 동업관계에서 탈퇴하고 그 지분합계 55퍼센트를 최 인규가 인수하였으며 그 대가로 최인규는 원고들에게 금 400,000,000원을 지급하고" -/
   f3 : w.form = some .partnershipWithdrawal
 
 theorem holding (w : World) (hf : Findings w) : TransferMet w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2, hf.f3]
+  exact ⟨by simp [InScope, hf.f1, hf.f2], by simp [Onerous, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +43,7 @@ theorem holding (w : World) (hf : Findings w) : TransferMet w := by
 def model : World :=
   { World.base with
     date := some 19840619
-    asset := some .storeTenancy
+    asset := some .partnershipLease
     form := some .partnershipWithdrawal }
 
 theorem consistent : Findings model := by

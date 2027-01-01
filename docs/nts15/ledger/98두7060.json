@@ -105,9 +105,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s10",
-     "quote": "제척기간",
-     "prop": "w.ruleKind = .limitationPeriod"
+     "src": "s11",
+     "quote": "그 제척기간에 관한 위 규정들",
+     "prop": "w.ruleKind = .limitationPeriod",
+     "note": "다툰 규정이 구 국세기본법 제26조의2 제1항의 제척기간과 그 부칙이라는 것은 s9에 있다."
     }
    ],
    "assessments": [],
@@ -120,7 +121,11 @@
    "model": "ruleKind := .limitationPeriod",
    "same_case_doctrine": [
     "limitation_not_retro"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11의 결론은 소급과세금지의 원칙에 위배된다는 상고이유를 배척한 것뿐이다. 헌법상 소급입법 주장은 s10이 따로 배척했다"
+   }
   }
  ]
 }

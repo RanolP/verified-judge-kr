@@ -23,23 +23,23 @@ namespace I1
 [s15] 원문: "원고가 과점주주였음을 전제로 한 이 사건 과세처분은 위법하다고 판시하고 있는바, 기록에 비추어 보면 원심의 위와 같은 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고" -/
   f1 : w.role = .shareholder
   /-- [s15] 원문: "주식이 동 상황명세서나 주주명부에 원고가 위 소외회사의 주식을 취득한 것으로 올라있을 뿐이고" -/
-  f2 : ∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered
-  /-- [s15] 원문: "위 소외회사는 현재까지 주권을 발행한 일이 없는 비상장법인으로서" -/
-  f3 : w.listing = .unlisted
+  f2 : ∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e
+  /-- [s15] 원문: "일부주식을 원고 모르게 원고의 이름으로 인수한 것으로 서류를 정리하여 법인세등에 관한 세무신고를 할 때에 원고를 주주로 신고하였는데" -/
+  f3 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true
+  /-- [s15] 원문: "위 소외회사의 주주로 되어 있는 사실도 모르고 있었고" -/
+  f4 : ∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s15] 원문: "원고가 주주로 주주명부등에 올라있기는 하였으나 그의 의사에 기해 이루어진 것이 아니었고 원고는 그 자신이 주주로 올라있는 사실도알지 못하여 원고가 주주라고 볼 수도 없을 뿐더러" -/
-  a1 : ∀ h, h ∈ w.holders → h.rel = .self → w.nominal h
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))
+  refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)
+  intro x hx hs
+  obtain ⟨e, he⟩ := hf.f2 x hx hs
+  exact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)
 
 #assert_no_extra_axioms holding
 
@@ -47,11 +47,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .shareholder
-    holders := [{ rel := .self, bp := 0, status := .registered }]
-    nominal := fun _ => True }
+    holders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

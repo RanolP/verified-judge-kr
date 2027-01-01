@@ -23,7 +23,7 @@ namespace I1
 [s9] 원문: "구분소유적 공유관계라 할 것이어서, 원고가 특정하여 소유하고 있는 위 (다) 부분 중 판시 지분에 관한 피고 명의의 소유권이전등기는 명의신탁등기라고 판단하였는바, 기록에 비추어 보면 원심의 이러한 인정과 판단은 옳다고 여겨지고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 토지의 판시 각 지분을 소유한 공유자들인데" -/
   f1 : w.isLand = some true
@@ -33,9 +33,15 @@ structure Findings (w : World) : Prop where
   f3 : w.dividedUse = some true
   /-- [s9] 원문: "아직 이 사건 토지의 공유물분할의 절차가 완료되지 아니하여 원고는 1983. 1. 20. 이 사건 토지 중 위 소외 1의 판시 지분에 관하여 원고 앞으로 소유권이전등기를 마친 사실" -/
   f4 : w.shareRegOnly = some true
+  /-- [s9] 원문: "소외 1은 위 (다) 부분을 특정하여 소외 5에게, 위 소외 5는 다시 원고에게 매도하였고" -/
+  f5 : w.heldSpecificPart = some true
+  /-- [s9] 원문: "피고는 이 사건 토지의 판시 각 지분을 소유한 공유자들인데" -/
+  f6 : w.party = some .coOwner
+  /-- [s9] 원문: "위 (다) 부분에 대한 점유도 순차 원고에게 이전하였으나" -/
+  f7 : w.disputedUsedBy = some .claimant
 
-theorem holding (w : World) (hf : Findings w) : SpecificOwnership w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : ShareRegTrust w := by
+  exact ⟨⟨hf.f1, hf.f2, hf.f3, hf.f4⟩, hf.f5, hf.f6, hf.f7⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +51,13 @@ def model : World :=
     isLand := some true
     dividedByAgreement := some true
     dividedUse := some true
-    shareRegOnly := some true }
+    shareRegOnly := some true
+    heldSpecificPart := some true
+    party := some .coOwner
+    disputedUsedBy := some .claimant }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

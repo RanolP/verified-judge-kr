@@ -203,26 +203,47 @@
      "src": "s11",
      "quote": "이 사건 소송이 제기된 날임이 기록상 분명한 1985.2.2",
      "prop": "w.claimDate = some 19850202"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "1982.11.15자 신체감정촉탁결과(이하 2차 감정결과라 한다)",
+     "prop": "w.laterFoundOn = some 19821115",
+     "note": "이 쟁점의 손해는 2차 신체감정결과 추가로 밝혀진 후유정도에 따른 손해다(s14)."
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "1982.11.15자 신체감정촉탁결과(이하 2차 감정결과라 한다)에 의하여 비로소 위 손해를 알게 된",
-     "prop": "∀ k, w.knewOn k → 19821115 ≤ k",
-     "note": "원심의 판단. 대법원은 s14에서 2차 신체감정으로 추가로 밝혀진 후유정도에 따른 손해는 '피해자가 그때 비로소 알게 된 새로운 손해'이고 그 부분에 관한 한 원심 판단이 결론에서 정당하다고 수긍했다. 2차 감정의 날짜는 s9에만 있다."
+     "src": "s14",
+     "quote": "2차 신체감정결과 밝혀진 원고의 후유증은 1차 신체감정결과만으로는 도저히 예견할 수 없을 정도로 현저히 무거운 것으로 보여지므로",
+     "prop": "w.laterUnforeseen",
+     "note": "예견할 수 없었다는 판단만 받는다. 그래서 2차 감정 때 비로소 알았다는 것은 규칙 `NotYetKnown.laterDamage`(2001다9496 등)가 끌어낸다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
     "later_damage"
    ],
    "note": "법원은 단기시효만 판단했다.",
    "status": "proved",
-   "proof": "exact not_short_of_knew w 19850202 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))",
-   "model": "claimDate := some 19850202\nknewOn := fun d => d = 19821115",
-   "same_case_doctrine": []
+   "proof": "exact ⟨19850202, hf.f1, not_done_of_unknown (n := 19821115) (fun e he => .laterDamage _ hf.f2 ha.a1 he) (by decide)⟩",
+   "model": "claimDate := some 19850202\nlaterFoundOn := some 19821115\nlaterUnforeseen := True",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원이 판단한 것은 민법 제766조 제1항의 단기시효뿐이고 장기 기간은 주장도 판단도 없다(s9, s14). 결론도 2차 감정으로 추가로 밝혀진 손해에 관한 한 단기시효 항변을 배척한 원심이 정당하다는 것이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

@@ -23,7 +23,7 @@ namespace I1
 [s17] 원문: "원고의 지분에 상응하는 금액에 대하여는 부당이득이 성립된다고 한 결론은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "원고는 이 사건 토지에 대하여 1,026/7,228 지분을 가지는 공유지분권자" -/
   f1 : w.claimantCoOwner = some true
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f3 : w.exclusive = some true
   /-- [s16] 원문: "사용 수익을 하고 있는 바는 전혀 없고" -/
   f4 : w.claimantUsesNone = some true
+  /-- [s11] 원문: "원고와 피고 대한민국 사이에 각 종전의 사용상태를 그대로 유지 사용 수익하기로 하였다고 할 사유를 찾아볼 수 없는데" -/
+  f5 : w.useAgreementShown = some false
 
-theorem holding (w : World) (hf : Findings w) : GainElements w := by
-  exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : UnjustGain w := by
+  exact ⟨hf.f1, hf.f3, Or.inr hf.f5, Or.inl ⟨hf.f2, hf.f4⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +47,11 @@ def model : World :=
     claimantCoOwner := some true
     party := some .coOwner
     exclusive := some true
-    claimantUsesNone := some true }
+    claimantUsesNone := some true
+    useAgreementShown := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

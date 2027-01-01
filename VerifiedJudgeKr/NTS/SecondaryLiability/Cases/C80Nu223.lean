@@ -37,7 +37,7 @@ structure Findings (w : World) : Prop where
 theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   intro hl
   obtain ⟨d, hd, hge⟩ := hf.f2
-  have hacc := hl.2.2.2.2.1.2 _ hd
+  have hacc := hl.2.2.2.2.1.2.1 _ hd
   refine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 1167)) ?_ ?_) hl.2.2.2.1
   · intro h hh hc
     rw [hf.f3] at hh

@@ -38,12 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산" -/
   f5 : w.asset = .land ∨ w.asset = .building
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s8] 원문: "소외인의 소유인 이 사건 부동산에 관한 원고 명의의 소유권이전등기" -/
-  a1 : w.ownerDiffers
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Unilateral w := by
+theorem holding (w : World) (hf : Findings w) : Unilateral w := by
   exact hf.f3
 
 #assert_no_extra_axioms holding
@@ -53,11 +48,10 @@ def model : World :=
   { World.base with
     consent := some false
     record := .landRegistry
-    asset := .land
-    ownerDiffers := True }
+    asset := .land }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

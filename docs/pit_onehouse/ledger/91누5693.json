@@ -207,7 +207,10 @@
    "proof": "obtain ⟨a, ha, hle⟩ := hf.f5\nrefine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], hf.f4, a, 19871223, ha, hf.f3, ?_⟩\nexact Nat.lt_of_lt_of_le (by decide) (Nat.add_le_add_right hle 10000)",
    "doctrines_used": [
     "land_one_year"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

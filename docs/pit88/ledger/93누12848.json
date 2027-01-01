@@ -98,8 +98,12 @@
    },
    "status": "proved",
    "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
-   "same_case_doctrine": []
+   "proof": "exact ⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8이 판단한 것은 동업조합에 토지 지분을 출자한 것이 양도인지뿐이고 해제·무효·명의신탁은 주장도 판단도 없다."
+   }
   }
  ]
 }

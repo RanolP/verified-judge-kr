@@ -120,7 +120,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers ∧ (¬ w.giftTaxAvoidance ∨ ¬ w.avoidance)",
     "proof": "refine ⟨?_, ha.a1, Or.inl ha.a2⟩\nsimp [Recorded, hf.f2]"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "s9는 대법원이 원심 인정사실을 그대로 받아 판단한 문장이다. lawBefore·lawAs는 어느 쪽으로도 전제하지 않았다(표기가 있으므로 '= none'도 쓸 수 없다). 검토자가 볼 점: s8의 공포번호 표기는 제4283호의 오기로 보인다. 매도인이 법인 앞 등기이전을 거절했다는 사정은 목적 판단의 근거이고 World에 필드가 없다. 옛 값(notDeemed)과 같다.",
    "same_case_doctrine": []
   }

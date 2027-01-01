@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: realized
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "1993. 1. 7.이라고 할 것이고, 그로부터 이 사건 소제기일까지 아직 10년이 경과하지 아니하였음이 역수상 명백하다" -/
   f1 : ∃ c, w.claimDate = some c ∧ c ≤ addYears 19930107 10
@@ -33,19 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.debtor = .privateParty
   /-- [s12] 원문: "위 사망한 사람들과 원고 7 및 그와 앞서 본 가족관계에 있는 나머지 원고들이 입은 손해" -/
   f3 : w.creditor = .privateParty
+  /-- [s16] 원문: "이 사건 사고가 발생한 1993. 1. 7." -/
+  f4 : w.bodyHarmOn = some 19930107
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s16] 원문: "위 부실시공으로 인한 손해의 발생이 현실화된 시점은 이 사건 사고가 발생한 1993. 1. 7.이라고 할 것이고" -/
-  a1 : w.tortOn 19930107
-  /-- [s16] 원문: "소멸시효의 기산점이 되는 불법행위를 한 날이라 함은 외견상의 가해행위가 이루어진 날이 아니라 그로 인한 손해의 발생이 객관적으로 현실화되었을 때를 가리키는 것으로 보아야 할 것인데, 이 사건에 있어서 위 부실시공으로 인한 손해의 발생이 현실화된 시점은 이 사건 사고가 발생한 1993. 1. 7.이라고 할 것이고" -/
-  a2 : ∀ t, w.tortOn t → 19930107 ≤ t
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLapsed w := by
+theorem holding (w : World) (hf : Findings w) : LongInTime w := by
   obtain ⟨c, hc, hle⟩ := hf.f1
-  refine not_long_of_tort w c hc (fun t ht => ?_)
+  refine ⟨c, hc, not_longDone_of_unrealized (n := 19930107) (fun e he => .beforeHarm _ hf.f4 he) ?_⟩
   rw [longYears_of_private w hf.f2 hf.f3]
-  exact le_addYears_of_le (ha.a2 t ht) hle
+  exact hle
 
 #assert_no_extra_axioms holding
 
@@ -53,10 +48,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LongLaps
 def model : World :=
   { World.base with
     claimDate := some 19940101
-    tortOn := fun d => d = 19930107 }
+    bodyHarmOn := some 19930107 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨⟨19940101, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl, fun t ht => Nat.le_of_eq ht.symm⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨⟨19940101, rfl, by decide⟩, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

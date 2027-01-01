@@ -304,15 +304,15 @@
      "prop": "¬ ¬ w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22951\nform := .purchase\nactDate := 20101123\nprice := 23518\nqty := 200000\nasset := .unlistedShare\nrational := True",
    "note": "법원은 '경제적 합리성이 없다고 단정할 수 없다'고 했으므로 w.rational이 아니라 ¬ ¬ w.rational로 받았다. 거래 상대방 신한캐피탈은 특수관계인이 아니고 이익을 얻은 자가 대표이사 소외인인 제3자 경유 거래여서 tiesFromTaxpayer는 옮기지 않았다. 시가 1주당 20,000원은 감사원·처분청의 평가이고 법원은 가정('설령 … 인정된다고 하더라도')으로만 말해 전제로 쓰지 않았다. 2013 사업연도는 개시일이 적혀 있지 않아 fyStart를 옮기지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 대표이사 대신 풋옵션의 상대방이 되어 주식을 매수한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 법원은 시가보다 높게 샀다고 하더라도 합리성이 없다고 할 수 없다고 했을 뿐(s33, s38) 시가를 정하지 않았다."
   }
  ]
 }

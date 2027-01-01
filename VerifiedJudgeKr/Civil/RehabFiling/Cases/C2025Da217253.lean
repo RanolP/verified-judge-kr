@@ -45,7 +45,7 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : w.unaware = some true → w.trusteeKnew → DueProcess w := by
   intro hu hk
-  exact ⟨hf.f1, hu, hk, hf.f7⟩
+  exact ⟨hf.f1, hu, Or.inl hk, hf.f7⟩
 
 #assert_no_extra_axioms partial_holding
 

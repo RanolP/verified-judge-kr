@@ -319,7 +319,8 @@
      "src": "s36",
      "quote": "△△△가 경영상의 이유로 이 사건 대기발령을 한 것을 불가항력에 해당한다고 보기 어렵다",
      "prop": "w.employerFault",
-     "note": "원심의 판단이고 대법원이 수긍했다(s37). 다른 상고이유(제2, 4점)에서 다툰 것이고, 이 쟁점(제5점: 휴업수당이 공익채권인지)의 다툼은 아니다"
+     "note": "원심의 판단이고 대법원이 수긍했다(s37). 다른 상고이유(제2, 4점)에서 다툰 것이고, 이 쟁점(제5점: 휴업수당이 공익채권인지)의 다툼은 아니다",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -332,7 +333,10 @@
     "closure_pay"
    ],
    "goal": "CommonClaim w",
-   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_))))))))))))))\nexact ⟨hf.f2, ha.a1, hf.f3⟩"
+   "proof": "refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ?_))))))))))))))\nexact ⟨hf.f2, ha.a1, hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

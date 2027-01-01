@@ -147,19 +147,29 @@
      "src": "s7",
      "quote": "준공 취득한 후 그를 소유하다가 1976.12.17 동해상에서 폭풍으로 위 선박이 침몰되어",
      "prop": "w.postAfter = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s17",
+     "quote": "원고는 1975.12.27 본건 선박을 원시취득하였다는 것이므로",
+     "prop": "w.builder",
+     "note": "원심이 확정했고 다투지 않은 사실이다"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "post_loss"
    ],
-   "model": "subject := .newBuilding\nusable := True\npostEvent := some .loss\npostAfter := some true",
+   "model": "subject := .newBuilding\nusable := True\nbuilder := True\npostEvent := some .loss\npostAfter := some true",
    "same_case_doctrine": [
     "post_loss"
    ],
-   "goal": "ClaimStands w",
-   "proof": "refine ⟨hf.f4, ?_⟩\nsimp only [hf.f3]",
-   "note": "납기 개시 전의 멸실이 이미 성립한 조세채권에 영향이 없다는 것만 증명했다. 도세조례 제4조 제1항의 해석은 말하지 않는다."
+   "goal": "¬ BuildingExcepted w → Liable w ∧ ClaimStands w",
+   "proof": "intro he\nsimp only [BuildingExcepted, not_or] at he\nrefine ⟨?_, hf.f4, ?_⟩\n· simp only [Liable, hf.f1]\n  exact ⟨Or.inl hf.f5, hf.f2, he.1, he.2.1⟩\n· simp only [hf.f3]",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "원시취득으로 납세의무가 성립했고 납기 개시 전의 멸실이 영향이 없다는 것까지 증명했다. 도세조례 제4조 제1항의 해석(s16)은 말하지 않는다."
   }
  ]
 }

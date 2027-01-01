@@ -26,7 +26,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: extended_due
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "구 회사정리법 제208조 제9호" -/
   f1 : w.act = .cra
@@ -37,15 +37,23 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2005-04-08 선고 2003나71626 · a16] 원문: "2001. 9. 27. 인천지방법원으로부터 회사정리절차개시결정을 받고"
   상급심이 수긍함: [s12] "이 사건 교통세가 구 회사정리법 제208조 제9호의 공익채권에 해당한다고 본 원심 판단은 정당하고" -/
   f4 : w.commence = some 20010927
+  /-- [원심 서울고등법원 2005-04-08 선고 2003나71626 · a18] 원문: "신고납부기한이 2001. 5. 31.인 교통세 67,882,000,000원, 특별소비세 4,208,000,000원, 위 각 조세에 부가하여 부과·징수되는 각 교육세 10,182,000,000원, 500,000,000원 등 합계 82,772,000,000원의 조세채무에 관하여 부담이 과중하다는 이유로 2001. 5. 22. 납부기한 연장신청을 하였고"
+  상급심이 수긍함: [s12] "이 사건 교통세가 구 회사정리법 제208조 제9호의 공익채권에 해당한다고 본 원심 판단은 정당하고" -/
+  f5 : ∃ n, w.dueOn = some (.extended 20010531 20010522 n)
   /-- [원심 서울고등법원 2005-04-08 선고 2003나71626 · a20] 원문: "교통세 27,590,000,000원(이하 '이 사건 교통세'라 한다.)의 납부기한을 2001. 10. 4."
   상급심이 수긍함: [s12] "이 사건 교통세가 구 회사정리법 제208조 제9호의 공익채권에 해당한다고 본 원심 판단은 정당하고" -/
-  f5 : w.dueOn = some 20011004
+  f6 : ∃ o a, w.dueOn = some (.extended o a 20011004)
 
 theorem holding (w : World) (hf : Findings w) : CommonClaim w := by
+  obtain ⟨n, h5⟩ := hf.f5
+  obtain ⟨o, a, h6⟩ := hf.f6
+  have h7 : n = 20011004 := by
+    rw [h5] at h6; injection h6 with h6; injection h6
+  subst h7
   refine common_of_tax w ⟨?_, ?_⟩
   · simp only [ListedTax, hf.f2]
     exact Or.inl hf.f1
-  · simp only [NotDue, hf.f5, hf.f4]
+  · simp only [NotDue, h5, hf.f4]
     exact Or.inl (by decide)
 
 #assert_no_extra_axioms holding
@@ -57,10 +65,10 @@ def model : World :=
     tax := true
     taxItem := some .transport
     commence := some 20010927
-    dueOn := some 20011004 }
+    dueOn := some (.extended 20010531 20010522 20011004) }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

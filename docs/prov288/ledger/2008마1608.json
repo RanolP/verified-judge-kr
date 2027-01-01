@@ -96,7 +96,10 @@
    "proof": "simp [ExecLate, hf.f2]",
    "same_case_doctrine": [
     "joint_compulsion"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

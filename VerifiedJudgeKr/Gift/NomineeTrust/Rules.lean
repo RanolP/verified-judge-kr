@@ -38,7 +38,11 @@ inductive Asset
   | building
   /-- 자동차·선박·중기처럼 법률상 등록하는 재산. -/
   | registeredGoods
-  /-- 당사자 사이의 계약으로 장부에 이름을 적기로 한 채권(골프회원권, 아파트 분양권·당첨권 등). -/
+  /-- 골프회원권. -/
+  | golfMembership
+  /-- 아파트 분양권·당첨권. -/
+  | presaleRight
+  /-- 그 밖에 당사자 사이의 계약으로 장부에 이름을 적기로 한 채권. -/
   | contractualClaim
   /-- 예금 등 금전채권. -/
   | deposit
@@ -99,7 +103,8 @@ inductive Origin
   /-- 기존 명의신탁 주식이 팔리지 않고 남아, 뒤의 주주명부 폐쇄일에도 같은 명의로 올라 있다.
   그 주식이 앞서 증여의제 대상이 되었는지는 `World.priorDeemable`·`priorTaxed`가 말한다. -/
   | retained
-  /-- 기존 명의신탁 주식을 담보로 빌린 돈으로 샀고, 위와 같은 변제가 없다. -/
+  /-- 기존 명의신탁 주식을 담보로 빌린 돈으로 사서 같은 명의자 이름으로 명의개서한 주식이다. 명의개서 전에 기존 주식을 판
+  대금으로 그 대출금을 갚았다고 인정된 것은 `loanRepaidBeforeEntry`로 적는다(2018두37755 s21). -/
   | pledgedLoan
   deriving Repr, DecidableEq
 
@@ -123,6 +128,26 @@ inductive ReturnKind
   | assetToThirdParty
   /-- 재산을 처분하고 그 대금(금전)을 명의신탁자에게 주었다. -/
   | proceeds
+  deriving Repr, DecidableEq
+
+/-- 명의자가 그 재산의 취득 대금을 어떻게 냈는가(사실). -/
+inductive Funding
+  /-- 판결문에 없거나 명의자가 낸 것이 아니다. -/
+  | unstated
+  /-- 명의자가 스스로 대금을 내고 그 재산을 취득했다. -/
+  | nomineeOwn
+  /-- 명의자가 그 재산을 양수하면서 대금을 빌려 냈고, 그 빚을 자기 채무로 적었다. -/
+  | nomineeLoan
+  deriving Repr, DecidableEq
+
+/-- 명의자 이름으로 등기한 까닭이 된 사정(사실). 법원이 그 사정 때문에 명의를 달리했다고 인정한 것만 적는다. -/
+inductive LentBecause
+  /-- 판결문에 없거나 아래 어느 것도 아니다. -/
+  | unstated
+  /-- 양도인이 실제소유자 앞으로 등기를 넘겨주기를 거부했기 때문이다. -/
+  | transferorRefused
+  /-- 법령 때문에 실제소유자 이름으로 등기할 수 없었기 때문이다. -/
+  | legalBar
   deriving Repr, DecidableEq
 
 /-- [평가] 명의신탁을 한 이유에 관한 법원의 판단. 조세회피 목적이 있는지는 `World.avoidance`가 정한다. -/
@@ -206,21 +231,33 @@ structure World where
   intlLevyOnTrust : Bool
   -- 판결문이 "구 국제조세조정에 관한 법률(… 법률 제n호로 개정되기 전의 것)"이라고 적은 n. 표기가 없으면 none.
   intlLawBefore : Option Nat
+  -- 소유권의 명의만 옮기고, 명의자는 그 재산을 처분할 수 없으며 언제든지 명의를 돌려주기로 약정했다.
+  nameOnly : Bool
+  -- 명의자가 취득 대금을 어떻게 냈는가.
+  funding : Funding
+  -- 명의자가 그 재산을 자기 채무의 담보로 제공하거나 팔아 그 돈을 자기 채무의 상환 등에 썼다.
+  usedForOwnDebts : Bool
+  -- 어떤 사정 때문에 명의자 이름으로 등기했는가.
+  lentBecause : LentBecause
   -- 평가적 원시 술어
-  -- [평가] 신탁법에 따른 신탁이다(단순한 명의신탁이 아니다).
-  statutoryTrust : Prop
+  -- [평가] 신탁법에 따른 신탁이라는 법원의 판단. 대장에는 이 필드가 아니라 `w.statutoryTrust`를 적는다.
+  trustOverall : Prop
   -- [평가] 신탁업법·증권투자신탁업법·간접투자자산운용업법·자본시장과 금융투자업에 관한 법률에 따른 신탁재산이다.
   financialTrust : Prop
-  -- [평가] 그 재산의 실제소유자가 명의자와 다르다(명의자는 이름만 빌려준 사람이다).
-  ownerDiffers : Prop
+  -- [평가] 그 재산의 실제소유자가 명의자와 다르다(명의자는 이름만 빌려준 사람이다)는 법원의 판단.
+  -- 대장에는 이 필드가 아니라 `w.ownerDiffers`를 적는다.
+  ownerOverall : Prop
   -- [평가] 명의신탁을 한 이유, 줄어드는 조세에 관한 법원의 판단. 이 둘에서 조세회피 목적(`World.avoidance`)을 끌어낸다.
   reason : Reason
   saving : Saving
   -- [평가] 위 두 가지로 나누어 적지 않은 판결에서 조세(증여세에 한정하지 않는다)를 회피할 목적이 있다고 한 판단.
   -- 대장에는 이 필드가 아니라 `w.avoidance`를 적는다.
   purposeOverall : Prop
-  -- [평가] 증여를 숨겨 증여세를 회피할 목적이 있었다(1990. 12. 31. 개정 전 구 상속세법 사건).
-  giftTaxAvoidance : Prop
+  -- [평가] 증여를 숨겨 증여세를 회피할 목적이 있었다는 판단(1990. 12. 31. 개정 전 구 상속세법 사건).
+  -- 대장에는 이 필드가 아니라 `w.giftTaxAvoidance`를 적는다.
+  giftTaxOverall : Prop
+  -- [평가] 양도인의 거부나 법령상 제한과 비슷한 부득이한 사정 때문에 명의자 이름으로 등기했다.
+  similarNecessity : Prop
   -- [평가] 바탕이 된 기존(최초) 명의신탁재산이 증여의제 대상이 되어 과세될 수 있다.
   priorDeemable : Prop
   -- [평가] 기존 명의신탁재산과 시기상·성질상 단절되어 별개의 새로운 명의신탁으로 인정되는 등의 특별한 사정이 있다.
@@ -232,6 +269,35 @@ structure World where
   registrationVoid : Prop
   -- [평가] 명의자가 그 무효를 주장하는 것이 신의성실의 원칙이나 금반언의 원칙에 어긋난다.
   voidClaimBarred : Prop
+
+/-- 신탁법에 따른 신탁이다(단순한 명의신탁이 아니다).
+* 신탁법상 신탁은 위탁자가 재산권을 수탁자에게 이전하고 수탁자로 하여금 그 재산권을 관리·처분하게 하는 법률관계다(신탁법 제1조 제2항).
+* [법리 simple_trust_before_1982] 소유권의 명의만이 이전되는 명의신탁은 신탁법상의 신탁이 아니다(85누891, 85누226, 87누512, 78누396).
+* 명의자가 스스로 대금을 내고 취득한 재산은 위탁자에게서 이전받은 것이 아니므로 그 조문의 신탁재산이 아니다.
+* 신탁은 위탁자와 수탁자 사이의 계약이나 유언으로 설정한다(신탁법 제2조). 명의자의 승낙 없이 이름을 올린 것은 그런 계약이 아니다.
+* 그런 사실이 없으면 법원의 판단(`trustOverall`)을 따른다. -/
+@[simp] def World.statutoryTrust (w : World) : Prop :=
+  w.nameOnly = false ∧ w.funding ≠ .nomineeOwn ∧ w.consent ≠ some false ∧ w.trustOverall
+
+/-- 실제소유자가 명의자와 다르다.
+* [법리 payer_is_owner] 주식은 실제로 인수하여 그 대금을 낸 사람이 실질상의 주주다(75다410, 84다카319, 2010다22552). 그래서 명의자가 스스로
+  대금을 내고 취득했으면 실제소유자와 명의자가 다르지 않다(87누512).
+* [법리 loan_buyer_is_owner] 명의자가 대금을 자기 빚으로 빌려 양수했고, 그 재산을 자기 채무의 담보로 내거나 팔아 그 돈을 자기 채무를 갚는 데
+  썼으면 실제소유자는 명의자다(2017두31460). 돈을 빌려준 사람이 실제소유자인 것은 아니다.
+* 그런 사실이 없으면 법원의 판단(`ownerOverall`)을 따른다. 실제소유자가 명의자와 다르다는 점은 과세관청이 증명한다(2017두31460). -/
+@[simp] def World.ownerDiffers (w : World) : Prop :=
+  match w.funding, w.usedForOwnDebts with
+  | .nomineeOwn, _ => False
+  | .nomineeLoan, true => False
+  | .nomineeLoan, false | .unstated, _ => w.ownerOverall
+
+/-- 증여를 숨겨 증여세를 회피할 목적이 있다(1990. 12. 31. 개정 전 구 상속세법 사건).
+[법리 avoidance_burden_old] 그런 목적이 없었다는 점(부득이한 사정)은 명의자가 주장·증명한다(88누4997, 89누657, 90누5320). 증명이 없거나 부족하면
+목적이 없다고 할 수 없다. 그 밖에는 법원의 판단(`giftTaxOverall`)을 따른다. -/
+@[simp] def World.giftTaxAvoidance (w : World) : Prop :=
+  match w.reason with
+  | .notShown => True
+  | .unstated | .other => w.giftTaxOverall
 
 /-- 조세(증여세에 한정하지 않는다)를 회피할 목적이 있다(또는 없었다는 증명이 부족해 있는 것으로 다룬다).
 * [법리 avoidance_incidental] 조세회피 목적이 아닌 다른 이유에서 이루어졌음이 인정되고 부수하여 사소한 조세경감이 생기는
@@ -297,15 +363,17 @@ def citeHas (w : World) (n : Nat) : Prop :=
 
 /-- 권리의 이전이나 그 행사에 등기등을 요하는 재산이다.
 * 토지·건물은 제5193호(1997. 1. 1. 시행) 제43조 제1항부터 제외한다. 그 전 구 상속세법 제32조의2는 부동산을 포함한다.
-* [법리] 등기등이 효력발생요건 또는 대항요건으로 법률상 요구되는 재산(부동산, 자동차, 선박, 중기, 주권, 사채권 등)만
-  가리키고, 계약으로 장부에 적기로 한 채권은 포함하지 않는다(86누341, 88누2755). 기명주식은 명의개서를 요하는
+* [법리 target_legal_registry] 등기등이 효력발생요건 또는 대항요건으로 법률상 요구되는 재산(부동산, 자동차, 선박, 중기, 주권, 사채권 등)만
+  가리키고, 계약으로 장부에 적기로 한 채권은 포함하지 않는다(86누341, 87누118). [법리 golf_membership] 골프회원권(86누341)과
+  [법리 presale_right] 아파트 분양권·당첨권(87누118, 88누2755)은 그런 재산이 아니다. 골프회원권의 회원명부 등재에 규정을 적용한
+  86누486은 대상 재산인지를 따지지 않았다. 기명주식은 명의개서를 요하는
   재산이고, 주권이 발행되지 않았어도 같다([법리 uncertificated_share] 87누500, 2003두5723).
   기명식 전환사채도 명의개서를 요하는 재산이다([법리 bond_registrable] 2016두1165, 87누118). -/
 def Target (w : World) : Prop :=
   match w.asset with
   | .share | .bond | .registeredGoods => True
   | .land | .building => Lacks w 5193 19970101
-  | .contractualClaim | .deposit => False
+  | .golfMembership | .presaleRight | .contractualClaim | .deposit => False
   | .other => w.legallyRegistrable
 
 /-- 제45조의2 제4항 전단(제7010호 신설 당시 제3항): 주주명부·사원명부가 작성되지 않은 경우에는 세무서에 낸
@@ -322,9 +390,10 @@ def StatementCounts (w : World) : Prop :=
 /-- 명의자로 등기등을 했다.
 * [법리 share_register] 주식은 주주명부(실질주주명부 포함)에 명의개서가 되어야 하고, 증권회사 고객계좌부·예탁자계좌부
   기재만으로는 명의개서가 아니다(91누3833, 2005두10200).
-* [법리] 명의를 빌려 매수했어도 명의자 앞으로 등기를 하지 않았으면 적용할 수 없다(87누1052).
+* 조문은 "그 명의자로 등기등을 한 날"에 증여한 것으로 본다. 명의를 빌려 매수했어도 명의자 앞으로 등기를 하지 않았으면
+  적용할 수 없다(87누1052).
 * [법리] 계약상 장부 기재는 등기등이 아니다(86누341, 88누2755).
-* [법리] 명의수탁자 앞으로 새로 명의개서를 하지 않았어도, 실제소유자가 명의자와 명의신탁 합의를 해 종전에 그
+* [법리 reuse_existing_register] 명의수탁자 앞으로 새로 명의개서를 하지 않았어도, 실제소유자가 명의자와 명의신탁 합의를 해 종전에 그
   명의자 앞으로 된 명의개서를 그대로 쓰기로 했으면 새로운 명의신탁관계가 성립한다(2020두53378).
   [법리 agreement_required] 합의가 인정되지 않으면 종전 명의가 남아 있다는 것만으로는 타인 명의 등기형이 아니다
   (2014두43653, 2020두53378). 합의가 있었다는 점은 과세관청이 증명한다(2017두31460). -/
@@ -339,7 +408,8 @@ def Recorded (w : World) : Prop :=
 /-- 타인의 명의로 등기등을 한 경우의 본문 요건(제45조의2 제1항 본문, 제41조의2 제1항 본문, 제43조 제1항 본문, 구 상속세법
 제32조의2 제1항 본문에서 명의개서 해태 괄호를 뺀 부분).
 대상 재산이고, 실제소유자와 명의자가 다르고, 그 명의자로 등기등을 했다.
-구 상속세법 제32조의2가 단순한 명의신탁에도 적용된 것은 제3474호(1982. 1. 1. 시행)부터다(87누512, 84누363). -/
+[법리 simple_trust_after_1982] 구 상속세법 제32조의2가 단순한 명의신탁에도 적용된 것은 제3474호(1982. 1. 1. 시행)부터다
+(84누363, 86누290, 87누193, 88누1033). -/
 def NameLent (w : World) : Prop :=
   Has w 3474 19820101 ∧ Target w ∧ Recorded w ∧ w.ownerDiffers
 
@@ -375,8 +445,8 @@ def Neglect (w : World) : Prop :=
     ∃ a u, w.acquiredDate = some a ∧ w.unregisteredUntil = some u ∧ NeglectDeadline a ≤ u
 
 /-- 제3474호 개정 전 구 상속세법 제32조의2: 신탁법에 따른 신탁재산인 사실을 등기·등록하거나 주주명부 등에 적지
-않으면 그 신탁재산을 수탁자에게 증여한 것으로 본다. 단순한 명의신탁은 신탁법상 신탁이 아니어서 적용되지 않는다
-(87누512, 85누363이 인용한 조문과 해석). 신탁법상 신탁인지는 평가적 원시 술어(`World.statutoryTrust`)로 받는다.
+않으면 그 신탁재산을 수탁자에게 증여한 것으로 본다. [법리 simple_trust_before_1982] 단순한 명의신탁은 신탁법상 신탁이 아니어서
+적용되지 않는다(87누512, 85누363이 인용한 조문과 해석). 신탁법상 신탁인지는 `World.statutoryTrust`가 정한다.
 판결문이 인용한 문언에 "실질소유자와 명의자가 다른 경우"는 없으므로 `ownerDiffers`는 요건으로 두지 않는다. -/
 def OldTrust (w : World) : Prop :=
   Lacks w 3474 19820101 ∧ w.statutoryTrust ∧ w.trustDisclosed = false
@@ -396,14 +466,22 @@ def Deemed (w : World) : Prop :=
   (88누4997, 89누8224).
 * 추정과 증명책임: 목적이 없었다는 점은 명의자가 증명한다. 1997년부터는 법문의 추정(제43조 제2항, 제41조의2 제2항,
   제45조의2 제2항·제3항)이고, 그 전에는 판례의 증명책임이다(2004두7733, 2004두11220, 88누4997, 89누8224). 그래서 단서는
-  목적 없음이 인정될 때만(`¬ avoidance`) 적용된다. 목적을 판단하는 기준은 `World.avoidance`에 있다. 1990년 개정 전의
-  `giftTaxAvoidance`도 증명이 부족하다는 판단을 함께 받는다. -/
+  목적 없음이 인정될 때만(`¬ avoidance`) 적용된다. 목적을 판단하는 기준은 `World.avoidance`와 `World.giftTaxAvoidance`에 있다. -/
 def NoAvoidance (w : World) : Prop :=
   (Has w 4283 19910101 ∧ ¬ w.avoidance) ∨
   (Has w 3474 19820101 ∧ Lacks w 4283 19910101 ∧ (¬ w.giftTaxAvoidance ∨ ¬ w.avoidance))
 
-/-- 법령이 정한 단서에 해당한다.
-* 제1호: `NoAvoidance`.
+/-- [법리 forced_circumstance] 제3474호~제4283호 전의 구 상속세법 사건: 실질소유자와 명의자가 달라진 것이 양도인이 실질소유자에게 등기이전을
+거부하거나, 법령 때문에 실질소유자 이름으로 등기할 수 없거나, 이와 비슷한 부득이한 사정 때문이면 증여한 것으로 보지 않는다
+(90누4143, 89누657, 90누5320, 90누2321, 91누6429. 88누5464도 같은 뜻이다). 목적이 없다는 판단을 따로 받지 않는다.
+그 사정은 명의자가 증명한다(88누4997, 90누5320). 88누4997은 양도인의 거부가 있어도 그를 이용해 조세회피를 꾀한 것인지 더 심리하라고 했다.
+그래서 법원이 "그 사정 때문에" 명의를 달리했다고 인정한 경우에만 쓴다. -/
+def ForcedName (w : World) : Prop :=
+  Has w 3474 19820101 ∧ Lacks w 4283 19910101 ∧
+    (w.lentBecause = .transferorRefused ∨ w.lentBecause = .legalBar ∨ w.similarNecessity)
+
+/-- 법령이 정한 단서에 해당한다(단서가 없던 때의 구 상속세법 사건에서는 판례가 인정한 예외를 함께 본다).
+* 제1호: `NoAvoidance`. 구 상속세법 사건의 부득이한 사정은 `ForcedName`.
 * 제3호(제43조 제4항, 제41조의2 제4항): 신탁업법·증권투자신탁업법(뒤에 간접투자자산운용업법, 자본시장과
   금융투자업에 관한 법률)에 따른 신탁재산인 사실의 등기등을 한 경우(제5193호부터). 그 법률에 따른 신탁재산인지는
   평가적 원시 술어(`World.financialTrust`)로 받는다.
@@ -416,7 +494,8 @@ def Excepted (w : World) : Prop :=
   (Has w 5193 19970101 ∧ w.financialTrust ∧ w.trustDisclosed = true) ∨
   (Has w 5582 19990101 ∧ w.nonresidentAgent = true) ∨
   (Has w 4283 19910101 ∧ Lacks w 5193 19970101 ∧ (w.asset = .land ∨ w.asset = .building) ∧
-    w.specialActTrust = true)
+    w.specialActTrust = true) ∨
+  ForcedName w
 
 /-- 구 제2호 본문(제43조 제1항 제2호, 제41조의2 제1항 제2호, 제13557호로 삭제): 1997. 1. 1. 전에 타인 명의로
 명의개서된 주식등을 1998. 12. 31.까지 실제소유자 명의로 전환했다.
@@ -434,9 +513,10 @@ def Converted (w : World) : Prop :=
 
 /-! ## 법리상 적용 배제 사유 -/
 
-/-- [법리] 명의자의 승낙이나 실제소유자와의 합의·의사소통 없이 실제소유자가 일방적으로 명의자 이름으로 등기등을 한
-경우에는 적용하지 않는다(87누512, 85누363, 86누82, 91누1943, 95누13531). 일방적으로 했다는 점은 이를 주장하는
-명의자가 증명한다(87누1052, 88누27, 90누5023, 2007두15780). 그래서 합의는 본문 요건에 넣지 않고 배제 사유로 둔다. -/
+/-- [법리 unilateral] 명의자의 승낙이나 실제소유자와의 합의·의사소통 없이 실제소유자가 일방적으로 명의자 이름으로 등기등을 한
+경우에는 적용하지 않는다(84누748, 87누512, 85누363, 86누82, 91누1943, 95누13531). [법리 unilateral_burden] 일방적으로 했다는 점은
+이를 주장하는 명의자가 증명한다(86누290, 87누1052, 88누27, 90누5023, 2007두15780). 이 법리를 말한 판결은 모두 1982년 시행법에 관한 것이다. 그 전
+구법에서는 승낙 없는 등재가 신탁법상 신탁이 아니어서 적용되지 않는다(`World.statutoryTrust`). 그래서 합의는 본문 요건에 넣지 않고 배제 사유로 둔다. -/
 def Unilateral (w : World) : Prop :=
   w.consent = some false
 
@@ -447,12 +527,14 @@ def PriorCovered (w : World) : Prop :=
 /-- [법리] 같은 명의신탁재산에서 나온 재산에 다시 증여의제 규정을 적용하지 않는다.
 * [법리 bonus_issue] 자본준비금·재평가적립금 자본전입에 따른 무상주(2004두11220, 2006두20600, 2007두8652).
 * [법리 bonus_issue_earnings] 이익잉여금 자본전입에 따른 무상주(2009두21352).
-* 최초 명의신탁 주식의 매도대금으로 취득해 같은 사람 이름으로 명의개서한 주식(2011두10232, 2012두5848, 2014두2331).
+* [법리 reacquired_with_proceeds] 최초 명의신탁 주식의 매도대금으로 취득해 같은 사람 이름으로 명의개서한 주식(2011두10232, 2012두5848, 2014두2331).
 * [법리 merger_exchange_conversion] 합병신주(2016두30644), 포괄적 교환으로 받은 신주(2012두27787), 전환사채를 전환한
   주식(2016두1165).
 * 기존 주식 담보 대출금으로 취득했으나 명의개서 전에 기존 주식 매도대금으로 대출금을 갚은 경우(2018두37755).
-* 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우(2019두36971).
-* 명의신탁 증여의제로 과세되었거나 과세될 수 있는 주식에는 명의개서 해태 규정을 다시 적용하지 않는다(2020두53378).
+* [법리 retained_not_again] 이미 증여의제 대상이 된 명의신탁 주식이 그대로 남아 있는 경우(2019두36971).
+* [법리 neglect_scope] 명의신탁 증여의제로 과세되었거나 과세될 수 있는 주식에는 명의개서 해태 규정을 다시 적용하지 않는다
+  (2020두53378). "명의신탁 합의가 존재하는 등 명의신탁 증여의제 규정의 과세요건이 충족"된 주식이 그것이므로(s21), 종전 명의가
+  남은 같은 주식이 `NameLent`의 요건을 갖추면 된다.
 무상주 밖의 경우는 최초 명의신탁재산이 증여의제 대상이 되어 과세되었거나 과세될 수 있어야 한다.
 판결들이 "특별한 사정이 없는 한"이라고 유보한 유형(무상주, 매도대금 재취득, 합병신주, 교환 신주, 전환 주식, 대출금 변제)에는
 그 사정(`World.severed`)이 없을 것을 넣었다. 그래서 이 유형의 증명은 `¬ w.severed → Repeated w`를 목표로 한다. -/
@@ -463,13 +545,14 @@ def Repeated (w : World) : Prop :=
      PriorCovered w ∧ ¬ w.severed
    | .retained => PriorCovered w
    | .unspecified | .initial | .paidInIncrease | .boughtBeforeSale | .pledgedLoan => False) ∨
-  (w.record = .stale ∧ PriorCovered w)
+  (w.record = .stale ∧ (PriorCovered w ∨ NameLent w))
 
 /-- [법리] 별개의 새로운 명의신탁이다.
 * 처음의 명의신탁.
 * [법리 new_trust] 유상증자로 명의자 이름으로 인수한 신주(2004두11220, 2010두24968, 2007두8652, 2011두181).
 * [법리 separate_purchase] 기존 명의신탁 주식을 팔기 전에 다른 증권계좌를 통해 매수한 주식(2014두2331).
-* 기존 명의신탁 주식을 담보로 빌린 돈으로 취득한 주식(2018두37755).
+* [법리 pledged_loan_new_trust] 기존 명의신탁 주식을 담보로 빌린 돈으로 취득한 주식(2018두37755). 명의개서 전에 기존 주식의 매도대금으로
+  그 대출금을 갚은 것은 `Repeated`에서 다룬다.
 * 같은 재산에서 나왔더라도 시기상·성질상 단절된 특별한 사정이 있는 경우(2011두10232). -/
 def NewTrust (w : World) : Prop :=
   w.origin = .initial ∨ w.origin = .paidInIncrease ∨ w.origin = .pledgedLoan ∨ w.severed ∨
@@ -494,21 +577,29 @@ def Returned (w : World) : Prop :=
     w.assessedBeforeReturn = false ∧
     ∃ g r, (w.regDate = some g ∨ w.trustDate = some g) ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ plus3Months g
 
-/-- [법리] 원인무효 등기의 배제: 실질소유자 아닌 제3자 명의로 된 등기가 원인무효이면 구 상속세법 제32조의2를 적용할 수
+/-- [법리 old_return_keeps] 구 상속세법 제29조의2 제4항("증여를 받은 자가 증여받은 재산(금전을 제외한다)을 1년이내에 증여자에게 반환 또는
+다시 증여한 때에는 이를 증여로 보지 아니한다")은 그 반환에 거듭 증여세를 물리지 않는다는 뜻이고 당초의 증여세를 면제하는 뜻이 아니다
+(86누133, 87누193, 87누607). 그래서 명의신탁한 재산의 명의를 1년 안에 돌려놓았어도 증여의제는 그대로다.
+1993. 12. 31. 제4662호가 이 항을 신고기한 안의 반환에 관한 규정으로 바꿨다(97누1884). 판결들이 다룬 시기에 맞춰 제4283호 전의 사건에만 쓴다. -/
+def OldReturnKeeps (w : World) : Prop :=
+  Lacks w 4283 19910101 ∧ w.returnKind = .assetToTrustor ∧
+    ∃ g r, w.regDate = some g ∧ w.returnDate = some r ∧ g ≤ r ∧ r ≤ g + 10000
+
+/-- [법리 void_registration_old] 원인무효 등기의 배제: 실질소유자 아닌 제3자 명의로 된 등기가 원인무효이면 구 상속세법 제32조의2를 적용할 수
 없다(85누313, 89누8224). 명의자의 무효 주장이 신의칙·금반언에 어긋나면 그렇지 않다(89누8224).
 이 법리는 제4283호(1991. 1. 1. 시행)로 개정되기 전의 법에 관한 것이고, 그 뒤의 법에서는 등기등이 강행법규 위반 등으로
 무효라는 이유만으로 본문의 적용이 배제되지 않는다(2007두17175 s14·s15). -/
 def VoidExcluded (w : World) : Prop :=
   Lacks w 4283 19910101 ∧ w.registrationVoid ∧ ¬ w.voidClaimBarred
 
-/-- [법리] 담보 목적 등기의 배제: 채권자들의 채권을 담보할 목적으로 채무자 소유 부동산의 소유명의가 채권자(대표) 앞으로
+/-- [법리 security_transfer] 담보 목적 등기의 배제: 채권자들의 채권을 담보할 목적으로 채무자 소유 부동산의 소유명의가 채권자(대표) 앞으로
 이전된 것이면 채권자들은 소유권이 아니라 담보권을 가질 뿐이어서 증여의제 규정이 적용되지 않는다(85누934 s13~s15, 이를 따른 86누517.
 두 판결은 같은 건물에 관한 것이다).
 부동산에 관한 판결이므로 토지·건물에만 쓴다. 담보 목적이 있었는지 다투어지면 사실인정이 먼저다(90누530). -/
 def SecurityOnly (w : World) : Prop :=
   (w.asset = .land ∨ w.asset = .building) ∧ w.securityTransfer = true
 
-/-- 구 국제조세조정에 관한 법률 제21조(국외 증여에 대한 증여세 과세특례)로는 명의신탁에 증여세를 부과할 수 없다.
+/-- [법리 intl_act_scope] 구 국제조세조정에 관한 법률 제21조(국외 증여에 대한 증여세 과세특례)로는 명의신탁에 증여세를 부과할 수 없다.
 같은 조 제3항이 준용하는 상속세 및 증여세법 조문(제2조, 제47조, 제53조, 제56조~제58조, 제68조, 제69조 제2항, 제70조~제72조,
 제76조, 제78조, 제81조)에 명의신탁 증여의제 조문(제43조, 제41조의2, 제45조의2)이 없다(1996. 12. 30. 개정부터 2010. 1. 1. 법률
 제9914호 개정 전까지의 조문. 그 전 구 상속세법 준용 목록에도 제32조의2가 없다). 2018두35025 s15~s17이 같은 뜻이다.
@@ -516,7 +607,7 @@ def SecurityOnly (w : World) : Prop :=
 def IntlNotCovered (w : World) : Prop :=
   w.intlLevyOnTrust = true ∧ ∃ n, w.intlLawBefore = some n ∧ n ≤ 9914
 
-/-- [법리] 사해행위취소 판결에 따른 명의 회복: 사해행위취소 판결에는 소급효가 없으므로(2012두8151, 2014두46485),
+/-- [법리 rescission_no_retroactivity] 사해행위취소 판결에 따른 명의 회복: 사해행위취소 판결에는 소급효가 없으므로(2012두8151, 2014두46485),
 명의신탁에 따른 등기등이 이루어지고 그에 대한 증여세 부과처분이 있은 뒤 그 판결로 명의가 실제소유자 앞으로
 원상회복되었다고 하여 증여의제의 적용이 배제되지 않는다(2012두8151 s10). -/
 def RescissionKeeps (w : World) : Prop :=
@@ -619,13 +710,18 @@ def World.base : World where
   intlLawBefore := none
   registrationVoid := False
   voidClaimBarred := False
-  statutoryTrust := False
+  nameOnly := false
+  funding := .unstated
+  usedForOwnDebts := false
+  lentBecause := .unstated
+  trustOverall := False
   financialTrust := False
-  ownerDiffers := False
+  ownerOverall := False
   reason := .unstated
   saving := .unstated
   purposeOverall := False
-  giftTaxAvoidance := False
+  giftTaxOverall := False
+  similarNecessity := False
   priorDeemable := False
   severed := False
   legallyRegistrable := False

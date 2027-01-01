@@ -124,14 +124,18 @@
    "doctrines_used": [
     "registration_not_statement"
    ],
-   "note": "등록증 교부와 신고 수리 사실은 가산세 부분(s15)의 \"받아들였다는 사정만으로는\"에서 받았다.",
+   "note": "등록증 교부와 신고 수리 사실은 가산세 부분(s15)의 \"받아들였다는 사정만으로는\"에서 받았다. 원고가 상고이유에서 더 내세운 사유는 무엇인지 적혀 있지 않고, s13은 이를 보태어도 마찬가지라고만 한다.",
    "status": "proved",
    "goal": "¬ AuthorityBreach w",
    "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
    "model": "reliedActs := [.bizRegistration]",
    "same_case_doctrine": [
     "registration_not_statement"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 신의성실의 원칙이 적용될 수 없다는 것뿐이다"
+   }
   }
  ]
 }

@@ -58,7 +58,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

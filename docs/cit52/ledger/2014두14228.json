@@ -773,7 +773,10 @@
    "note": "하급심 보강: 원심·제1심에도 원고와 남영산업 사이의 출자비율·임원 관계를 말하는 인정사실이 없고(b9도 '법인세법상 원고의 특수관계자인'이라고만 함), 미증명의 원인은 규칙 공백이라 하급심 사실로 바뀌지 않는다. 원심의 '부당행위계산에 해당한다고 할 수 없다'(a37)는 대법원이 이유 설시가 부적절하다고 하고 다른 이유로 결론만 수긍했으므로(s26) 쓰지 않았다. 2027-01 규칙 추가: 과세관청이 시가로 삼은 순손익가치 평가를 쓸 수 없다는 첫째 이유(s24)만 증명한다(약한 목표). 외국 비상장법인에 보충적 평가방법을 쓰는 것이 부적당하지 않다는 증명이 없다는 둘째 이유(s25)는 증명책임 판단이라 증명하지 않는다. 특수관계는 증명에 쓰지 않아 전제에서 뺐다.",
    "goal": "EarningsValueBarred w",
    "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f7\nhave ha := hf.f4\nhave h3 : w.actDate ≤ d + 30000 := by rw [ha]; unfold Date at *; omega\nexact ⟨hf.f5, hf.f8, by rw [ha]; decide, by rw [ha]; decide, Or.inr hf.f6, d, hd, by rw [ha]; exact h2, h3⟩",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨20030618, rfl, by decide, by decide⟩, rfl⟩"
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨20030618, rfl, by decide, by decide⟩, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

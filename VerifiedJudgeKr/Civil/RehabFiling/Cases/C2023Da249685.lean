@@ -48,7 +48,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : ¬ Neglected w ∧ (w.unaware = some true → w.trusteeKnew → ¬ Forfeited w) := by
-  refine ⟨?_, fun hu hk => not_forfeited_of_dueProcess w ⟨hf.f1, hu, hk, hf.f6⟩⟩
+  refine ⟨?_, fun hu hk => not_forfeited_of_dueProcess w ⟨hf.f1, hu, Or.inl hk, hf.f6⟩⟩
   intro h
   have h2 := h.2
   simp only [hf.f8, hf.f9] at h2

@@ -185,7 +185,7 @@
     "holding_burden"
    ],
    "status": "proved",
-   "proof": "intro hl\nobtain ⟨d, hd, hge⟩ := hf.f2\nhave hacc := hl.2.2.2.2.1.2 _ hd\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 1167)) ?_ ?_) hl.2.2.2.1\n· intro h hh hc\n  rw [hf.f3] at hh\n  simp at hh\n  rcases hh with rfl | rfl | rfl\n  · decide\n  · decide\n  · exact absurd hc (not_counts_of_sold w _ _ rfl (by rw [hacc]; exact Nat.lt_of_lt_of_le (by decide) hge))\n· simp [hf.f3, bpSum, ThresholdMet]",
+   "proof": "intro hl\nobtain ⟨d, hd, hge⟩ := hf.f2\nhave hacc := hl.2.2.2.2.1.2.1 _ hd\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_filter w (fun h => decide (h.bp ≠ 1167)) ?_ ?_) hl.2.2.2.1\n· intro h hh hc\n  rw [hf.f3] at hh\n  simp at hh\n  rcases hh with rfl | rfl | rfl\n  · decide\n  · decide\n  · exact absurd hc (not_counts_of_sold w _ _ rfl (by rw [hacc]; exact Nat.lt_of_lt_of_le (by decide) hge))\n· simp [hf.f3, bpSum, ThresholdMet]",
    "note": "원심이 적법하게 확정한 사실(s11)을 대법원이 그대로 받아 판단했다. 상고이유 제1점은 가산세의 성립일(소득금액 변동통지를 받은 1977.9.)이었다. 전에는 \"성립일 현재의 보유\"를 사실로 적어 그 다툰 점이 숨어 있었다. 이제 통지일과 소외 2의 양도일(1977.3.21)만 사실로 적고, 성립일은 AccrualOk(제21조, 소득세법 시행령 제198조)에서 끌어내 견준다(2027-01). 드러나지 않은 특수관계인의 보유는 holding_burden으로 세지 않는다. f4는 증명에 쓰이지 않는다.",
    "model": "role := .shareholder\naccrualDate := 19770901\nincomeNotice := some 19770901\nnoticeDate := 19771113\nholders := [{ rel := .self, bp := 3333 }, { rel := .spouse, bp := 1333 }, { rel := .other, bp := 1167, status := .sold 19770321 }]",
    "same_case_doctrine": [],

@@ -155,12 +155,16 @@
    ],
    "status": "proved",
    "model": "deposit := some 15000000\nrivalDate := some 19910729\nviaOther := true\nviaConsent := true\nviaDelivered := some 19901026\nviaRegistered := some 19901026",
-   "note": "[약한 목표] 막는 사유는 보지 않는다. \"1990. 10. 26.경\"은 정확한 날이 아니어서 소유권이전등기(1991. 7. 29.) 전이라는 것만 옮겼다. 같은 법리를 2005다64255가 이 판결을 인용해 말하고, 직접점유자의 주민등록으로 대항력을 취득한다는 것은 2000다55645도 말한다.",
+   "note": "[약한 목표] 막는 사유는 보지 않는다. \"1990. 10. 26.경\"은 정확한 날이 아니어서 소유권이전등기(1991. 7. 29.) 전이라는 것만 옮겼다. 같은 법리를 2005다64255가 이 판결을 인용해 말하고, 직접점유자의 주민등록으로 대항력을 취득한다는 것은 2000다55645도 말한다. [강도 점검 2027-01] 독립 근거 2005다64255를 확인했다",
    "same_case_doctrine": [
     "sublessee_registration"
    ],
    "goal": "ViaRequisites w",
-   "proof": "obtain ⟨y, hy, hyr⟩ := hf.f9\nobtain ⟨x, hx, hxr⟩ := hf.f10\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, hf.f8, 19910729, x, y, by simp [refDate, hf.f5, hf.f6], hx, hy, hxr, hyr, by decide⟩"
+   "proof": "obtain ⟨y, hy, hyr⟩ := hf.f9\nobtain ⟨x, hx, hxr⟩ := hf.f10\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, hf.f8, 19910729, x, y, by simp [refDate, hf.f5, hf.f6], hx, hy, hxr, hyr, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8~s10이 판단한 것은 승낙을 받은 전차인의 인도와 주민등록으로 임차인이 제3자에 대한 대항력을 취득하는지뿐이다. 그 밖의 막는 사유는 주장도 판단도 없다"
+   }
   }
  ]
 }

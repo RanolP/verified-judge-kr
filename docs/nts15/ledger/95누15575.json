@@ -97,13 +97,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "omission_not_intent"
+    "omission_not_intent",
+    "registration_not_statement"
    ],
    "status": "proved",
    "goal": "¬ PracticeBreach w",
    "proof": "exact no_practice_of_omission w (by simp [hf.f1])",
    "model": "practiceGrounds := [.bizRegistration, .nonTaxation]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 비과세관행이 성립되지 않았다는 것뿐이다"
+   }
   }
  ]
 }

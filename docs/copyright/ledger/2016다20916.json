@@ -303,40 +303,48 @@
      "name": "a1",
      "src": "s37",
      "quote": "독립한 경제적 가치를 가지는 것으로 볼 수 있다",
-     "prop": "w.ramCopyHasIndependentValueHere"
+     "prop": "w.ramCopyHasOwnEconomicValue",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s19",
      "quote": "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는",
-     "prop": "w.holderUndisputed"
+     "prop": "w.holderUndisputed",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s19",
      "quote": "피고 다쏘 시스템 에스에이가 저작권을 가지고 있는 카티아(CATIA) 소프트웨어",
      "prop": "w.workUndisputed",
-     "note": "프로그램의 저작물성은 다투어지지 않았다."
+     "note": "프로그램의 저작물성은 다투어지지 않았다.",
+     "disputed": false
     }
    ],
-   "model": "ramCopyMadeByRunning := True\ncopiesExceedLicensedMaximum := True\nlicenseSilentOnExcess := True\nramCopyHasIndependentValueHere := True\nholderUndisputed := True\nworkUndisputed := True",
+   "model": "ramCopyMadeByRunning := True\ncopiesExceedLicensedMaximum := True\nlicenseSilentOnExcess := True\nramCopyHasOwnEconomicValue := True\nholderUndisputed := True\nworkUndisputed := True",
    "status": "proved",
    "goal": "Infringes w .reproduction ∧ TemporaryCopyExemptionInapplicable w",
    "proof": "exact ⟨⟨.undisputed ha.a3, .undisputed ha.a2, .temporaryRam hf.f1, .beyondCount hf.f1 hf.f2 hf.f3⟩, .independentValue ha.a1⟩",
    "doctrines_used": [
-    "temp_copy_value"
+    "temporary_copy",
+    "licensed_count"
    ],
    "note": "원고의 채무부존재확인 사건으로, 침해 여부만 말한다. 원고 소프트웨어가 최종사용자의 복제를 일으키는 구조(직접·간접)는 구별하지 않았다.",
-   "same_case_doctrine": [
-    "temp_copy_value"
-   ],
    "act": {
     "acts": [
      "reproduction"
     ],
     "src": "s38",
     "quote": "일시적 복제권을 침해"
-   }
+   },
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "licensed_count",
+    "temporary_copy"
+   ]
   }
  ]
 }

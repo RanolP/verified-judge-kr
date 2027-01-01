@@ -66,7 +66,7 @@ def model : World :=
     regDate := some 19851221
     consent := some true
     returnDate := some 19851221
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

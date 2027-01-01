@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 비과세하지 않는다(과세)
 [s10] 원문: "이에 기초한 원심의 위 판단 역시 앞서 본 당원의 견해에 부합하는 것으로서 정당하며"
+
+이 판결이 스스로 세운 법리로 증명함: transfer_timing
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것)" -/
   f1 : w.lawBefore = some 4803
@@ -31,22 +33,35 @@ structure Findings (w : World) : Prop where
   f2 : w.decreeBefore = some 14467
   /-- [s9] 원문: "원고가 원심판시 제1부동산을 1987. 12. 17. 취득하였다가" -/
   f3 : w.acquired = some 19871217
+  /-- [s9] 원문: "이를 소외 1에게 매도하면서 1992. 10. 22. 위 소외 1 앞으로 소유권이전등기를 경료하여 주었고" -/
+  f4 : ∃ p, w.saleDeal = some { paid := p, reg := some 19921022 }
+  /-- [s9] 원문: "소외 2로부터 원심판시 제2부동산을 매수하면서 이에 대하여 1991. 6. 29. 원고 앞으로 소유권이전등기를 경료한 사실" -/
+  f5 : ∃ p, w.others = [{ how := .bought, deal := some { paid := p, reg := some 19910629 } }]
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "등기부상 원고가 위 제2부동산을 취득한 시기는 1991. 6. 29.이고 위 제1부동산을 양도한 시기는 1992. 10. 22.로서" -/
-  a1 : w.transfer = some 19921022
-  /-- [s9] 원문: "소외 2로부터 원심판시 제2부동산을 매수하면서 이에 대하여 1991. 6. 29. 원고 앞으로 소유권이전등기를 경료한 사실을 인정한 다음, 위 구 소득세법시행령 제53조 제1항 제2호가 원고의 주장처럼 대금을 청산하기 전에 소유권이전등기를 한 경우에는 등기부에 기재된 등기접수일을 자산의 취득시기 및 양도시기로 간주하도록 규정하고 있으며, 등기부상 원고가 위 제2부동산을 취득한 시기는 1991. 6. 29.이고" -/
-  a2 : w.others = [{ how := .bought, acquired := some 19910629 }]
+  /-- [s9] 원문: "위 구 소득세법시행령 제53조 제1항 제2호가 원고의 주장처럼 대금을 청산하기 전에 소유권이전등기를 한 경우에는 등기부에 기재된 등기접수일을 자산의 취득시기 및 양도시기로 간주하도록 규정하고 있으며" -/
+  a1 : (∀ d, w.saleDeal = some d → ∃ p, d.paid = some p ∧ 19921022 < p) ∧ (∀ o, o ∈ w.others → ∀ d, o.deal = some d → ∃ p, d.paid = some p ∧ 19910629 < p)
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ OneHouse w.soldDated.othersDated := by
+  obtain ⟨p, hs⟩ := hf.f4
+  obtain ⟨q, ho⟩ := hf.f5
+  obtain ⟨p', hp, hpl⟩ := ha.a1.1 _ hs
+  obtain ⟨q', hq, hql⟩ := ha.a1.2 _ (by rw [ho]; exact List.mem_singleton.mpr rfl) _ rfl
+  simp only at hp hq
+  subst hp
+  subst hq
+  have e1 : dealDate { paid := some p', reg := some 19921022 } = some 19921022 := by
+    simp [dealDate, settleDate, hpl]
+  have e2 : dealDate { paid := some q', reg := some 19910629 } = some 19910629 := by
+    simp [dealDate, settleDate, hql]
+  rw [dated_eq (t := 19921022) hs e1 ho]
   apply not_oneHouse_of_not_single
-  apply not_single_of_only w { how := .bought, acquired := some 19910629 }
-  · refine ⟨by simp [ha.a2], ?_, ?_⟩
-    · simp [Counts, InHousehold, IsHouse, Holding.heldAt, ha.a1]
-    · intro o' ho' _
-      simpa [ha.a2] using ho'
-  · simp [TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, plusMonths, hf.f2, ha.a1]
+  refine not_single_of_only _ _ ⟨List.mem_singleton.mpr rfl, ⟨Or.inl rfl, by simp [IsHouse], ?_⟩, fun o' h _ => List.mem_singleton.mp h⟩ ?_
+  · intro t ht
+    cases ht
+    simp [Holding.heldAt, e2]
+  · simp [e2, TempOk, TempWindow, TempTransitional1988, SpecialOk, MarriageOk, MergeOk, On, Off, plusYears, plusMonths, hf.f2]
 
 #assert_no_extra_axioms holding
 
@@ -56,11 +71,11 @@ def model : World :=
     lawBefore := some 4803
     decreeBefore := some 14467
     acquired := some 19871217
-    transfer := some 19921022
-    others := [{ how := .bought, acquired := some 19910629 }] }
+    saleDeal := some { paid := some 19921101, reg := some 19921022 }
+    others := [{ how := .bought, deal := some { paid := some 19910701, reg := some 19910629 } }] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ⟨some 19921101, ?_⟩, ⟨some 19910701, ?_⟩⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

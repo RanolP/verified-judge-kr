@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "1983.10.7 소외 이성우로부터 이 사건 뉴코리아칸트리 구락부 골프회원권을 취득하여 같은달 8 이를 소외 회사의 부사장인 원고명의로 회원명부에 등재한 사실" -/
   f2 : w.regDate = some 19831008
   /-- [s8] 원문: "이 사건 뉴코리아칸트리 구락부 골프회원권" -/
-  f3 : w.asset = .contractualClaim
+  f3 : w.asset = .golfMembership
   /-- [s17] 원문: "회원명부에 이를 원고명의로 등재한" -/
   f4 : w.record = .contractualList
   /-- [s17] 원문: "원고의 승낙을 받아 회원명부에 이를 원고명의로 등재한" -/
@@ -61,13 +61,13 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : Has
 def model : World :=
   { World.base with
     regDate := some 19831008
-    asset := .contractualClaim
+    asset := .golfMembership
     record := .contractualList
     consent := some true
     returnKind := .assetToTrustor
     returnDate := some 19850524
     assessedBeforeReturn := true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

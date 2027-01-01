@@ -23,7 +23,7 @@ namespace I1
 [s23] 원문: "따라서 원고는 이 사건 아파트의 우선 분양전환 대상자가 될 수 없고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f1 : w.publicBuilt = some true
@@ -33,9 +33,14 @@ structure Findings (w : World) : Prop where
   f3 : w.ownedAtStart = some true
   /-- [s22] 원문: "이 사건 아파트에 입주 당시는 물론 그 이후에도 주택을 소유하고 있었으므로" -/
   f4 : w.ownedBetween = some true
+  /-- [s22] 원문: "구 임대주택법 제21조 제1항이 정한 분양전환 요건을 충족하지 못하였다" -/
+  f5 : w.basis = some (.cited .act2008)
+  /-- [s15] 원문: "원고와 같이 입주자모집공고 당시 1세대 1주택을 소유하고 있는 이전기관 특별공급 제2순위 입주자격을 갖춘 자들" -/
+  f6 : w.entityTenant = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ HomelessTrack w := by
-  exact not_track_of_startOwned w hf.f2 (by decide) hf.f3
+theorem holding (w : World) (hf : Findings w) : Governs w .act2008 ∧ ¬ HomelessTrack w ∧ ¬ OtherTrack w := by
+  have hg : Governs w .act2008 := by simp [Governs, basisLaw, hf.f5]
+  exact ⟨hg, not_track_of_startOwned w hf.f2 (by decide) (fun h => nomatch h) hf.f3, not_other_of_person w hg hf.f6⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +50,12 @@ def model : World :=
     publicBuilt := some true,
     route := some .recruited,
     ownedAtStart := some true,
-    ownedBetween := some true }
+    ownedBetween := some true
+    basis := some (.cited .act2008)
+    entityTenant := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -69,7 +76,7 @@ namespace I2
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "공공건설임대주택인 이 사건 아파트" -/
   f1 : w.publicBuilt = some true
-  /-- [m1] 원문: "구 임대주택법(2015. 8. 28. 법률 제13499호 민간임대주택에 관한 특별법으로 전부 개정되기 전의 것)" -/
+  /-- [s22] 원문: "구 임대주택법 제21조 제1항이 정한 분양전환 요건을 충족하지 못하였다" -/
   f2 : w.basis = some (.cited .act2008)
   /-- [s15] 원문: "분양전환 당시까지 거주한 무주택자인 임차인에 해당하는 경우 우선 분양전환 자격을 얻을 수 있도록 정하였다" -/
   f3 : w.agreedStandard = some true

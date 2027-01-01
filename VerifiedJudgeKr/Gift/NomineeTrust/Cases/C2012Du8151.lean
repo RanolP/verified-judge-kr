@@ -61,7 +61,7 @@ def model : World :=
     record := .shareRegister
     returnDate := some 20090706
     assessedBeforeReturn := true
-    ownerDiffers := True
+    ownerOverall := True
     restoredByRescission := true }
 
 theorem consistent : Findings model ∧ Assessments model := by

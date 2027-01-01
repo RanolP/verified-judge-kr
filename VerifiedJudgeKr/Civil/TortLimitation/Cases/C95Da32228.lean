@@ -28,17 +28,14 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 소가 제기된 1994.11.9." -/
   f1 : w.claimDate = some 19941109
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "위 정밀검사 결과가 있은 1991.11.14. 원고가 그 손해 및 가해자를 알았다고 보아야 하고" -/
-  a1 : w.knewOn 19911114
   /-- [s9] 원문: "빨라도 위 정밀검사 결과가 있고 나서야 흉추부 압박골절상도 이 사건 사고로 인한 것임을 알게 되었다고 봄이 상당할 것이다" -/
-  a2 : ∀ k, w.knewOn k → 19911114 ≤ k
+  a1 : ∀ d, w.knewCausation d → 19911114 ≤ d
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  refine not_short_of_knew w 19941109 hf.f1 ?_
-  intro k hk
-  exact le_addYears_of_le (ha.a2 k hk) (by decide)
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ShortInTime w := by
+  refine ⟨19941109, hf.f1, not_done_of_unknown (n := 19911114) (fun e he => ?_) (by decide)⟩
+  exact .causationUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))
 
 #assert_no_extra_axioms holding
 
@@ -46,14 +43,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19941109
-    knewOn := fun d => d = 19911114 }
+    knewCausation := fun d => 19911114 ≤ d }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl⟩, ⟨rfl, ?_⟩⟩
-  intro k hk
-  simp [model, World.base] at hk
-  subst hk
-  decide
+  exact ⟨⟨rfl⟩, ⟨fun _ h => h⟩⟩
 
 #assert_no_extra_axioms consistent
 

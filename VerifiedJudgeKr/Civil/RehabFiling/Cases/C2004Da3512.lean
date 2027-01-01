@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f2 : w.noAnswer = some true
   /-- [s12] 원문: "위 회사정리개시결정 전에 발생한 위 각 공사의 기성공사대금 중 지급받지 못한 금원" -/
   f3 : w.progressPay = some true
-  /-- [s15] 원문: "매월 1회씩 그 기성고에 따라 지급하기로 약정한 것이라고 보일 뿐, 중간공정(예컨대, 제작, 도장, 운송, 설치기성 등)을 완료할 때마다 완성된 부분의 기성고를 확정하고 그에 대한 공사대금을 지급하기로 한 것으로는 보이지 아니하므로" -/
-  f4 : w.stagePriced = some false
+  /-- [s15] 원문: "쌍방이 매월 1회씩 그 기성고에 따라 지급하기로 약정한 것" -/
+  f4 : w.monthlyPay = some true
   /-- [s12] 원문: "그 후 피고 회사의 관리인은 원고와 사이에 위 각 공사에 대하여 계약금액 및 공사기간을 변경하는 공사도급계약을 체결한 사실" -/
   f5 : w.workAmended = some true
 
@@ -49,7 +49,7 @@ def model : World :=
     commence := some 19980706
     noAnswer := some true
     progressPay := some true
-    stagePriced := some false
+    monthlyPay := some true
     workAmended := some true }
 
 theorem consistent : Findings model := by

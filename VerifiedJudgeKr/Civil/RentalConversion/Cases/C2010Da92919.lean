@@ -28,8 +28,9 @@ structure Findings (w : World) : Prop where
   /-- [s38] 원문: "분양전환계획서를 제출한 상태였으므로" -/
   f1 : w.basis = some .planFiled
 
-theorem holding (w : World) (hf : Findings w) : Governs w .act2005 := by
-  simp [Governs, basisLaw, hf.f1]
+theorem holding (w : World) (hf : Findings w) : w.planWithdrawn ≠ some true → Governs w .act2005 := by
+  intro h
+  simp [Governs, basisLaw, hf.f1, h]
 
 #assert_no_extra_axioms holding
 
@@ -67,8 +68,9 @@ structure Findings (w : World) : Prop where
   /-- [s36] 원문: "공가세대가 발생할 때마다 순차로 선착순 분양을 실시하여, 2008. 4.경부터 원고들과 이 사건 각 분양계약을 체결하게 된 사실" -/
   f4 : w.priorityBuyer = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ ExcessVoid w := by
-  have hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1]
+theorem holding (w : World) (hf : Findings w) : w.planWithdrawn ≠ some true → ¬ ExcessVoid w := by
+  intro h
+  have hg : Governs w .act2005 := by simp [Governs, basisLaw, hf.f1, h]
   have hr := not_regulated_of_nonpriority w hf.f4 (not_thirdRule_of_before2008 w hg (Or.inr rfl))
   rintro (⟨hc, -⟩ | ⟨⟨ht, -⟩ | hn, -⟩)
   · exact hr (Or.inl hc)

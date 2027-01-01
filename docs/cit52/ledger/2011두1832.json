@@ -145,8 +145,8 @@
      "name": "f7",
      "src": "s10",
      "quote": "총발행주식의 100%를 보유하고 있던 자회사인 주식회사 한일정보통신",
-     "prop": "∃ r d, Tie.investee r 1000 d ∈ w.tiesFromTaxpayer",
-     "note": "납세의무자(원고) 자신이 상대방에 100% 출자. 원고와 제1~3호 관계에 있는 자의 출자분(r)과 사실상 영향력(d)은 판결문에 없어 정하지 않았다."
+     "prop": "∃ d, Tie.investee (some 0) 1000 d ∈ w.tiesFromTaxpayer",
+     "note": "납세의무자(원고) 자신이 상대방 주식 전부를 보유했으므로 다른 사람의 출자분은 0이다. 사실상 영향력(d)은 판결문에 없어 정하지 않았다."
     }
    ],
    "assessments": [
@@ -154,8 +154,9 @@
      "name": "a1",
      "src": "s11",
      "quote": "한일정보통신과 케이에프텍이 원고의 주주에 해당한다거나 다른 특수관계자에 해당한다는 점에 대한 증명이 없는 이상",
-     "prop": "∀ t, t ∈ w.tiesFromTaxpayer → ¬ TieQualifies w t",
-     "note": "납세의무자 기준으로 상대방이 어느 호에도 해당한다는 증명이 없다는 판단. 과세요건의 증명책임이 과세관청에 있으므로 '해당하지 않는다'로 받았다."
+     "prop": "∀ t, t ∈ w.tiesFromTaxpayer → (∃ d, t = .investee (some 0) 1000 d) ∨ ¬ TieQualifies w t",
+     "note": "원고가 출자한 회사라는 것 말고는 어느 호에도 해당한다는 증명이 없다는 판단이다. 과세요건의 증명책임이 과세관청에 있으므로 '해당하지 않는다'로 받았다. 다툰 점(원고가 주주라는 것만으로 상대방이 특수관계자인가)은 전제로 받지 않고 규칙에서 끌어낸다.",
+     "disputed": false
     }
    ],
    "goal": "¬ Denied w",
@@ -163,13 +164,16 @@
     "taxpayer_basis"
    ],
    "status": "proved",
-   "proof": "apply not_denied_of_not_related\nintro h\nrcases h with ⟨t, ht, hq⟩ | ⟨hb, _⟩\n· exact ha.a1 t ht hq\n· simp [Bidirectional, decreeHas, hf.f2] at hb",
-   "note": "이 쟁점에는 거래가 둘(2001. 6. 21. 한일정보통신 신주, 2001. 10. 8. 케이에프텍 신주) 있다. World는 거래 하나만 담으므로 날짜·가액·지분은 한일정보통신 거래로 적었다. 케이에프텍 지분 98.87%는 천분율 정수로 옮길 수 없다. a1은 두 회사 모두에 대한 판단이고, 증명은 a1과 시행령 버전(f2: 쌍방관계 규정 시행 전)만 쓴다.",
-   "model": "lawBefore := some 7838\ndecreeBefore := some 17457\nform := .newShare\nactDate := 20010621\nprice := 5000\nqty := 1900000\ntiesFromCounterparty := [.shareholder { permille := some 1000 }]\ntiesFromTaxpayer := [.investee none 1000]",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl⟩, ⟨{ permille := some 1000 }, rfl, by simp [model]⟩, ⟨none, false, by simp [model]⟩⟩, ⟨?_⟩⟩\nintro t ht\nsimp [model] at ht\nsubst ht\nsimp [TieQualifies, NewControl, Art2, NewDecree, decreeHas, model]",
+   "proof": "apply not_denied_of_not_related\nrintro (⟨t, ht, hq⟩ | ⟨hb, _⟩)\n· rcases ha.a1 t ht with ⟨d, rfl⟩ | h\n  · simp [TieQualifies, NewControl, Art2, InvesteeNoRatio, decreeHas, hf.f2] at hq\n  · exact h hq\n· simp [Bidirectional, decreeHas, hf.f2] at hb",
+   "note": "이 쟁점에는 거래가 둘(2001. 6. 21. 한일정보통신 신주, 2001. 10. 8. 케이에프텍 신주) 있다. World는 거래 하나만 담으므로 날짜·가액·지분은 한일정보통신 거래로 적었다. 케이에프텍 지분 98.87%는 천분율 정수로 옮길 수 없다. a1은 두 회사 모두에 대한 판단이고, 증명은 a1과 시행령 버전(f2: 쌍방관계 규정과 제4호의 지배적 영향력 기준이 시행되기 전)만 쓴다. [2027-01 강도] 상대방이 어느 호에도 해당하지 않는다는 판단을, 원고 자신이 전부 출자했다는 것을 뺀 나머지에 관한 판단으로 줄였다.",
+   "model": "lawBefore := some 7838\ndecreeBefore := some 17457\nform := .newShare\nactDate := 20010621\nprice := 5000\nqty := 1900000\ntiesFromCounterparty := [.shareholder { permille := some 1000 }]\ntiesFromTaxpayer := [.investee (some 0) 1000]",
    "same_case_doctrine": [
     "taxpayer_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl⟩, ⟨{ permille := some 1000 }, rfl, by simp [model]⟩, ⟨false, by simp [model]⟩⟩, ⟨?_⟩⟩\nintro t ht\nsimp [model] at ht\nexact Or.inl ⟨false, ht⟩"
   }
  ]
 }

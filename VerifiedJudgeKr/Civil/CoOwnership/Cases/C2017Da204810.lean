@@ -39,12 +39,13 @@ structure Findings (w : World) : Prop where
   f5 : w.decidedForParty = some false
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : DeliveryAt 20200521 w → ClaimantMajority w := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) : w.decidedForClaimant ≠ some true → DeliveryAt 20200521 w → ClaimantMajority w := by
+  intro hd h
   have h2 : DeliveryNew w := h
-  rcases h2 with ⟨-, h3 | h3⟩
+  rcases h2 with ⟨-, h3 | h3 | h3⟩
   · simp [hf.f2] at h3
   · exact h3.2.1
+  · exact absurd h3.2.2 hd
 
 #assert_no_extra_axioms partial_holding
 
@@ -72,7 +73,7 @@ namespace I2
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s25] 원문: "공유물의 보존행위로서 피고에게 이 사건 계쟁 부분에 대한 방해 상태를 제거하거나 공동 점유를 방해하는 행위의 금지 등을 청구할 수 있다"
 
-이 판결이 스스로 세운 법리로 증명함: minority_transferee
+이 판결이 스스로 세운 법리로 증명함: minority_licensee_void
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/

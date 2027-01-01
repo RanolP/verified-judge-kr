@@ -240,6 +240,12 @@
      "src": "s20",
      "quote": "2012. 8. 2. 이 사건 주택에 관해서 전세금 6,500만 원의 전세권설정등기를 마쳤다",
      "prop": "w.rivalDate = some 20120802"
+    },
+    {
+     "name": "f9",
+     "src": "s19",
+     "quote": "원고 2는 2012. 8. 17. 이 사건 아파트의 임차보증금을 반환받아 같은 날 소외 1에게 이 사건 임대차계약에 따른 나머지 임차보증금 6,000만 원을 지급하고",
+     "prop": "w.balancePaid = some 20120817"
     }
    ],
    "assessments": [
@@ -247,18 +253,26 @@
      "name": "a1",
      "src": "s26",
      "quote": "늦어도 2012. 7. 17.에는 이 사건 주택 101호를 인도받았다고 보아야 한다",
-     "prop": "∃ x : Nat, w.delivered = some x ∧ x ≤ 20120717"
+     "prop": "∃ x : Nat, w.delivered = some x ∧ x ≤ 20120717",
+     "disputed": true
     }
    ],
-   "goal": "PriRequisites w",
+   "goal": "PriRequisites w ∧ PaidLate w",
    "doctrines_used": [
-    "fixed_date_basis"
+    "fixed_date_basis",
+    "deposit_not_needed"
    ],
    "status": "proved",
-   "proof": "obtain ⟨x, hx, hle⟩ := ha.a1\nhave he : EffectiveBefore w 20120802 :=\n  effective_intro w 20120802 x 20120716 hx hf.f5 (by omega) (by decide)\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f7, 20120802, hf.f8, ⟨he, 20120716, hf.f6, by decide⟩, fun _ => by decide⟩⟩",
-   "model": "deposit := some 65000000\ndelivered := some 20120717\nregistered := some 20120716\nfixedDate := some 20120716\nrival := .secured\nrivalDate := some 20120802",
-   "note": "인도 시점은 원심과 대법원의 판단이 갈린 점이고, 대법원은 점유 이전을 사회통념에 따라 판단하여 '늦어도 2012. 7. 17.에는 인도받았다'고 보았다(s26). 인도일은 값 필드지만 이 판결에서는 법원의 평가로 정해졌으므로 인정사실이 아니라 판단 전제(a1)에 두었다. 보증금 일부만 지급한 상태에서 대항요건·확정일자를 갖춘 경우에도 보증금 전액에 우선변제권이 있다는 법리(s11, s12)는 규칙에 없다(규칙은 보증금 지급 여부를 묻지 않는다). 파기환송이지만 대법원이 '특별한 사정이 없는 한' 우선변제권이 있다고 결론을 냈다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨x, hx, hle⟩ := ha.a1\nhave he : EffectiveBefore w 20120802 :=\n  effective_intro w 20120802 x 20120716 hx hf.f5 (by omega) (by decide)\nexact ⟨⟨⟨hf.f1, Or.inl hf.f2⟩, Or.inr ⟨Or.inl hf.f7, 20120802, hf.f8, ⟨he, 20120716, hf.f6, by decide⟩, fun _ => by decide⟩⟩,\n  20120817, 20120802, hf.f9, hf.f8, by decide⟩",
+   "model": "deposit := some 65000000\ndelivered := some 20120717\nregistered := some 20120716\nfixedDate := some 20120716\nrival := .secured\nrivalDate := some 20120802\nbalancePaid := some 20120817",
+   "note": "인도 시점은 원심과 대법원의 판단이 갈린 점이고, 대법원은 점유 이전을 사회통념에 따라 판단하여 '늦어도 2012. 7. 17.에는 인도받았다'고 보았다(s26). 인도일은 값 필드지만 이 판결에서는 법원의 평가로 정해졌으므로 인정사실이 아니라 판단 전제(a1)에 두었다. 보증금 일부만 지급한 상태에서 대항요건·확정일자를 갖춘 경우에도 보증금 전액에 우선변제권이 있다는 법리(s11, s12)는 규칙에 없다(규칙은 보증금 지급 여부를 묻지 않는다). 파기환송이지만 대법원이 '특별한 사정이 없는 한' 우선변제권이 있다고 결론을 냈다. [약한 목표] 법원의 결론은 권리를 주장할 수 있다는 것이지만 목표는 요건 충족(PriRequisites)이다. Priority는 막는 사유가 없을 것까지 요구하는데, 통정허위표시 등 우선변제권을 막는 사유가 없다는 것을 말하는 구절이 없다. [강도 점검 2027-01] 날짜 요건만 보던 목표에 다툰 두 번째 점(잔금을 상대방의 전세권등기 뒤에 냈다)을 넣었다",
+   "same_case_doctrine": [
+    "deposit_not_needed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s26~s30이 판단한 것은 인도 시점과 보증금 일부 지급이 우선순위에 영향을 주는지뿐이다. s28의 \"특별한 사정\"은 주장도 판단도 없다"
+   }
   }
  ]
 }

@@ -22,21 +22,19 @@ namespace I1
 법원의 결론: 성립하지 않는다
 [s9] 원문: "취득에 해당하지 않는다고 봄이 상당하다"
 
-이 판결이 스스로 세운 법리로 증명함: restore
+이 판결이 스스로 세운 법리로 증명함: rescission_reverts, restore
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 부동산을 소외 1에게" -/
   f1 : w.subject = .property
+  /-- [s8] 원문: "합의해제에 따른 원상회복을 하면서 선이행된 소유권이전등기를 말소하지 않고, 1983.8.23에 원고가 이 사건 부동산을 위 소외 1로부터 매수한 것처럼 관계문서를 만들어 1984.9.1에 소유권이전등기를 마친 사실" -/
+  f2 : w.cause = .rescissionRestore
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "그 합의해제가 계약의 소급적 소멸을 목적으로 한 이상" -/
-  a1 : w.cause = .rescissionRestore
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, ha.a1]
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ¬ Liable w := by
+  intro hs
+  simp [Liable, PropertyLiable, Acquired, ByTitle, hf.f1, hf.f2, hs]
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +42,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w
 def model : World :=
   { World.base with
     subject := .property
-    cause := .rescissionRestore }
+    cause := .rescissionRestore
+    registeredOwn := True }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

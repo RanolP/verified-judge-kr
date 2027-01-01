@@ -152,7 +152,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, not_returned_of_proceeds w hf.f5⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]",
-   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerDiffers := True\nreturnKind := .proceeds",
+   "model": "lawBefore := some 6780\nasset := .share\nrecord := .shareRegister\nregDate := some 20001231\nownerOverall := True\nreturnKind := .proceeds",
    "note": "s10은 원심의 사실인정을 소개하고 정당하다고 한 문장이다. 실질주주명부에 명의개서된 이론테크·시공테크 주식 부분이다. 이 주식에 대해 다툰 배제 사유(매도대금의 반환, s12)도 목표에 넣었다.",
    "strength": {
     "reviewed": "2027-01",

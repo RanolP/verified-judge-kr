@@ -167,7 +167,7 @@
     "goal": "¬ Converted w",
     "proof": "intro h\nhave h3 := h.2.2\nsimp [hf.f3] at h3"
    },
-   "model": "lawBefore := some 5582\nasset := .share\nconvertedToTrustor := none\nownerDiffers := True",
+   "model": "lawBefore := some 5582\nasset := .share\nconvertedToTrustor := none\nownerOverall := True",
    "same_case_doctrine": [
     "conversion_to_trustor"
    ]
@@ -216,7 +216,7 @@
     "goal": "Has w 3474 19820101 ∧ Target w ∧ w.ownerDiffers",
     "proof": "refine ⟨?_, ?_, ha.a1⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]"
    },
-   "model": "lawBefore := some 5193\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 5193\nasset := .share\nownerOverall := True",
    "same_case_doctrine": [
     "avoidance_any_tax"
    ]

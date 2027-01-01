@@ -243,7 +243,7 @@
    "unproved_reason": "법원은 원고가 절차를 알지 못했고 관리인이 고의 또는 중과실로 목록에서 빠뜨린 것이라면 실권되지 않는다고 조건을 달아 말하고, 원심 판시만으로 실권이라고 한 것이 잘못이라며 파기환송했다. 두 조건이 갖추어졌는지는 정하지 않았다.",
    "partial": {
     "goal": "¬ Neglected w ∧ (w.unaware = some true → w.trusteeKnew → ¬ Forfeited w)",
-    "proof": "refine ⟨?_, fun hu hk => not_forfeited_of_dueProcess w ⟨hf.f1, hu, hk, hf.f6⟩⟩\nintro h\nhave h2 := h.2\nsimp only [hf.f8, hf.f9] at h2\nexact absurd h2 (by decide)"
+    "proof": "refine ⟨?_, fun hu hk => not_forfeited_of_dueProcess w ⟨hf.f1, hu, Or.inl hk, hf.f6⟩⟩\nintro h\nhave h2 := h.2\nsimp only [hf.f8, hf.f9] at h2\nexact absurd h2 (by decide)"
    },
    "note": "법원이 실제로 정한 것은 보완신고를 게을리했다고 할 수 없다(s25)는 것과 조건부 명제(s26)이고, 둘 다 부분 증명했다. 조건의 \"고의 또는 중과실\"은 어휘의 \"알았거나 쉽게 알 수 있었다\"(trusteeKnew)로 옮겼다. 절차를 몰랐다는 것은 조건으로만 나와 unaware를 전제로 넣지 않았다.",
    "same_case_doctrine": [

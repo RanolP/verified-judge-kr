@@ -41,18 +41,15 @@ structure Findings (w : World) : Prop where
   f6 : w.priorAcquired = some 19720306
   /-- [s7] 원문: "1987.12.24. 그 자리에 이 사건 주택을 신축하여" -/
   f7 : w.acquired = some 19871224
-  /-- [s7] 원문: "그 주택에서 1년 9개월 정도 거주하다가" -/
-  f8 : w.resMonths = some 21
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s9] 원문: "신·구주택의 거주기간을 통산하면 3년 이상이 됨이 역수상 명백하여" -/
-  a1 : Res w 36
+  f9 : ∃ r p, w.resMonths = some r ∧ w.priorResMonths = some p ∧ 36 ≤ r + p
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PeriodOk w := by
-  refine ⟨19890930, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f4])⟩, ?_⟩
-  right; right; left
-  refine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨ha.a1, 19720306, Or.inr ⟨hf.f5, hf.f6⟩, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : Alone w → OneHouse w := by
+  intro h1
+  obtain ⟨r, p, hr, hp, hsum⟩ := hf.f9
+  refine ⟨by simp [SubjectOk, hf.f4], single_of_alone w h1, 19890930, Or.inl ⟨hf.f3, Or.inl (by simp [hf.f4])⟩, ?_⟩
+  refine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, 19720306, Or.inr ⟨hf.f5, hf.f6⟩, by decide⟩⟩))
+  exact Or.inr ⟨hf.f5, p, hp, Or.inr ⟨r, hr, hsum⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -67,8 +64,8 @@ def model : World :=
     resMonths := some 21
     priorResMonths := some 36 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, Res]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨21, 36, ?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

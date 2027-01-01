@@ -158,7 +158,7 @@ namespace I4
 법원의 결론: 과세관청의 평가방법이 위법하다
 [s78] 원문: "이러한 원심의 판단에 상고이유 주장과 같이 구 상증세법 제60조 제2항 등에 관한 법리를 오해하는 등의 잘못이 없다"
 
-이 판결이 스스로 세운 법리로 증명함: illustrative
+이 판결이 스스로 세운 법리로 증명함: court_appraisal
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -172,7 +172,7 @@ structure Findings (w : World) : Prop where
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s77] 원문: "그 평가방법에 위법하거나 부당한 점이 없다고 보아 해당 감정 결과에 따라 이 사건 부동산의 시가를 인정하고" -/
+  /-- [s77] 원문: "그 평가방법에 위법하거나 부당한 점이 없다고 보아" -/
   a1 : ∀ e, e ∈ w.evidence → e.kind = .appraisal → e.asOf = some 20190422 → w.sound e
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ HardToAssess w := by

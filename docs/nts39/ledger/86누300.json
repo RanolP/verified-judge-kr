@@ -118,27 +118,33 @@
      "name": "f2",
      "src": "s12",
      "quote": "원고가 형식상 주주인 것처럼 등재되게 된 것이고",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered"
-    }
-   ],
-   "assessments": [
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s12",
-     "quote": "위 회사의 주주명부 주식대장등에 함부로 기재함으로써 원고가 형식상 주주인 것처럼 등재되게 된 것이고, 그런 까닭으로 원고도 이 사건 과세문제가 생기기 전에는 그 자신이 위 회사의 주주로 등재된 사실조차 몰랐을 뿐 아니라 주주로 행세하거나 배당을 받은바도 전혀 없었던 사실",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h"
+     "quote": "위 신찬문은 당시 고등학교 교사로 어렵게 생활하고 있는 그의 매부되는 원고가 위 서동수의 주식을 인수한 양 위 회사의 주주명부 주식대장등에 함부로 기재함으로써",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "원고도 이 사건 과세문제가 생기기 전에는 그 자신이 위 회사의 주주로 등재된 사실조차 몰랐을 뿐 아니라",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "원심 인정(s12)을 대법원이 s13에서 수긍했다. 결론(과점주주 전제의 부과처분 위법)은 s12의 원심 판단을 s13이 정당하다고 한 것이다. 등재가 납세의무 성립일 현재의 것이라는 날짜 구절은 없다(1976년경 등재됐다는 것만 있다). 원고가 실질 1인 주주 신찬문의 매부라는 사실, 문제된 세목이 관세라는 점은 증명에 쓰지 않았다. 주주명부 등재는 인정사실(registered)로, 형식상 주주라는 인정은 평가(nominal)로 받아 Assessments에 두었다. 조문 버전(납부고지일)과 지분율은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 모델의 bp := 0은 임의의 값이다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 다른 사람이 원고 모르게 원고 이름을 주주로 올렸다는 인정사실에서 명의 도용 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 등재가 납세의무 성립일 현재의 것이라는 날짜 구절은 없다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -146,7 +146,7 @@
     "goal": "Recorded w ∧ w.ownerDiffers",
     "proof": "exact ⟨by simp [Recorded, hf.f4], ha.a1⟩"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, Or.inl rfl, rfl⟩, ⟨trivial⟩⟩",
    "note": "s8·s12는 원심 판단을 수긍한 대법원의 판단이다. 등기 원인·경위와 날짜는 판결문에 없다.",
    "same_case_doctrine": []

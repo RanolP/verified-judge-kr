@@ -89,8 +89,11 @@ structure World where
   knewRightHolderExists : Prop
   -- 암호 해독 패치프로그램을 만들어 수신기에 장착했다(그것 없이는 시청할 수 없다)
   installedDecryptionPatch : Prop
-  -- 저작물이 있는 곳의 인터넷 링크(URL·태그)를 걸거나 제공했을 뿐이다
+  -- 저작물이 있는 곳의 인터넷 링크(URL·태그)를 걸거나 제공했다. 이름과 달리 다른 이용이 없었다고는 말하지 않는다
+  -- (결론도 링크 행위에 관한 것뿐이다)
   providedLinkOnly : Prop
+  -- 모바일 앱의 아이콘을 누르면 남이 만든 웹페이지로 이어지게 했다
+  appOpensOthersPage : Prop
   -- 썸네일(과 원래 이미지의 주소)을 자기 서버에 저장해 두고 원래 이미지를 크게 보여 주었다. 이름과 달리 '그것만
   -- 저장했다'고 말하지 않는다(원래 이미지의 저장이 증명되었는지는 `serverStorageProven`)
   storedThumbAndAddressOnly : Prop
@@ -163,19 +166,27 @@ structure World where
   obsceneContent : Prop
   -- 저작물 전체를 그대로 복사해 관청 제출 서류에 붙였다
   copiedWholeAsAttachment : Prop
-  -- 기업 안에서 업무에 쓰려고 복제했다
-  copiedForCorporateBusiness : Prop
+  -- 회사가 파는 제품의 원료 인정을 받으려고 저작물 전체를 복제해 관청에 냈다
+  copiedForProductApproval : Prop
+  -- 그 인정을 받으면 원료를 써서 만든 제품의 판매에서 상당한 이익이 예상되었다
+  approvalMeansSalesProfit : Prop
   -- 원저작물이 원래 모습을 온전히 또는 대부분 알아볼 크기로 사진 중심부에 찍혀 있다
   workProminentInPhoto : Prop
-  -- 문제 된 것은 이용자가 건 링크와, 그 공간을 제공하고 링크를 지우지 않은 것뿐이다
-  onlyLinksOnOperatedSite : Prop
-  -- 두 사람이 따로 만들 생각이 아니라 하나의 글을 함께 완성하려고 작업했다
-  jointIntentOneWork : Prop
+  -- 초벌 원고를 쓴 사람이 자기 원고가 다른 사람의 수정·보완으로 새로운 창작성을 갖게 되는 것을 받아들였다
+  draftAuthorAcceptedRevision : Prop
+  -- 고쳐 쓴 사람은 별개의 글을 쓰려던 것이 아니라 그 초벌 원고를 기초로 더 완성도 높은 글을 만들려고 참여했다
+  reviserMeantToFinishDraft : Prop
+  -- 고쳐 쓴 사람이 새로운 인물·장면·대사를 상당 부분 썼다
+  reviserWroteScenesAndLines : Prop
+  -- 독립적으로 만들었다는 등 의거 추정을 깨는 사정이 인정된다. 판결이 말하지 않으면 none
+  relianceRebutted : Option Bool
   -- 두 저작물 사이에 유사성이 있다(의거 판단용. 보호받지 못하는 표현의 유사도 든다)
   similarityShownForReliance : Prop
   -- 먼저 쓴 사람에게는 자기 창작으로 하나의 완결된 저작물을 만들려는 의사만 있었다
   priorAuthorMeantOwnCompleteWork : Prop
-  -- 허락받아 설치한 프로그램을 약관의 사용 방법·조건을 어겨 썼다
+  -- 노래의 가사는 한 사람이 새로 쓰고, 악곡은 다른 사람이 편곡했다
+  lyricsAndTuneByDifferentPeople : Prop
+  -- 설치한 프로그램을 약관이 정한 사용 방법·조건과 다르게 썼다(설치가 허락된 것인지는 말하지 않는다)
   usedBeyondUseTerms : Prop
   -- 프로그램을 실행할 때 통상의 작동과정으로 램에 일시 저장되었다
   ramCopyInNormalRun : Prop
@@ -183,6 +194,10 @@ structure World where
   madeInfringingCopyHimself : Prop
   -- 인증 보호조치를 무력화하는 장치를 써서 곡이 재생되게 했다
   usedCircumventionDevice : Prop
+  -- 처벌 대상이 된 사람이 그 장치를 만들어 팔거나 공급했다
+  suppliedCircumventionDevice : Prop
+  -- 공연을 한 영업자는 그 장치가 쓰인 사정을 몰랐다
+  performersUnawareOfDevice : Prop
   -- 프로그램이 실행되어 램에 일시적으로 복제된다(문제 된 이용이 그 복제다)
   ramCopyMadeByRunning : Prop
   -- 약정한 최대 수를 넘는 복제가 생기게 한다
@@ -191,19 +206,27 @@ structure World where
   licenseSilentOnExcess : Prop
   -- 도안을 따라 입체 조형물을 만들었다
   madeSculptureFromDrawing : Prop
+  -- 이용한 사람은 권리를 주장하는 쪽에게서 그 저작물(에 관한 권리)을 넘겨받지 않았다
+  notTransferredToUser : Prop
   -- 게시물은 회원이 올린 것이고 피고는 게시공간을 제공했다
   onlyHostedMemberPosts : Prop
   -- 삭제 요청에 게시물의 주소(URL)나 제목이 특정되지 않았다
   takedownRequestUnspecific : Prop
+  -- 게시물의 성격 등에 비추어 그래도 삭제의무를 인정할 특별한 사정이 있다. 판결이 말하지 않으면 none
+  takedownDutyAnyway : Option Bool
   -- 저작자가 아닌 사람을 저작자(공저자)로 표시했다
   nonAuthorListedAsAuthor : Prop
   -- 그 표시를 한 저작물을 발행·공표했다
   publishedAsBook : Prop
-  -- 정범이 허락 없이 저작물을 올려 공중송신권을 침해하는 중이었다
-  principalInfringementOngoing : Prop
-  -- 그 침해를 알면서 링크했다
+  -- 사회 통념에 비추어 저작자 명의에 관한 사회 일반의 신뢰가 손상되지 않는 특별한 사정이 있다. 판결이 말하지 않으면 none
+  publicTrustUnharmed : Option Bool
+  -- 다른 사람이 저작재산권자의 허락 없이 저작물을 인터넷 공유사이트에 올려 게시했다
+  othersUploadedWithoutLicense : Prop
+  -- 이용자들이 그 링크를 통해 올려진 저작물에 쉽게 접근할 수 있었다
+  linkGaveEasyAccess : Prop
+  -- 다른 사람이 허락 없이 올린 것임을 알면서 링크했다(법원이 인정한 인식)
   knewInfringementWhileLinking : Prop
-  -- 침해 게시물로 가는 링크를 광고 수익 사이트에 계속적으로 분류해 게시했다
+  -- 광고로 수익을 얻는 자기 사이트에 그런 링크를 계속적으로 제공했다
   postedInfringingLinksForProfit : Prop
   -- 개정판은 출판사 직원들이 피고인과 무관하게 발행했다
   publishedByOthersWithoutDefendant : Prop
@@ -239,8 +262,10 @@ structure World where
   noInquiryOrLegalAdvice : Prop
   -- 실연자의 국적국에서 그 실연의 보호기간이 행위 당시 이미 만료되어 있었다
   protectionExpiredInPerformerCountry : Prop
-  -- 음원은 매장음악서비스 업체가 서비스 대상 매장의 재생장치에서만 재생되도록 서버에 고정해 제공한 것이다
-  fixedOnlyForStoreService : Prop
+  -- 공연에 쓰인 음원은 매장음악서비스 업체가 그 서비스를 위해 자기 서버에 저장한 것이다
+  savedForStoreMusicService : Prop
+  -- 그 업체가 서비스 대상 매장의 재생장치에서만 재생되도록 암호화 등의 조치를 했다
+  encryptedForStoreDevices : Prop
   -- 매장에서 재생장치로 음악을 틀었다
   playedMusicInStore : Prop
   -- 도면은 특정 사무실의 실내 공간을 실측하고 요청을 반영해 작성한 것이다
@@ -253,8 +278,14 @@ structure World where
   lastActBy : Option Date
   -- 침해된 것은 서로 다른 여러 저작물이다
   infringedWorksDiffer : Prop
+  -- 적용되는 저작권법이 2011. 12. 2. 법률 제11110호(제35조의3 신설, 2012. 3. 15. 시행)로 개정되기 전의 것이다
+  lawBefore11110 : Prop
+  -- 저작물을 옮겨 적은 물건의 제작·설치를 이 날까지 마쳤다(그 물건이 그 뒤에도 남아 있는지는 말하지 않는다)
+  copiesFixedBy : Option Date
   -- 이 음반은 이 날 전에 이미 공표되어 있었다
   recordReleasedBefore : Option Date
+  -- 음반 제작의 비용을 대고 판매를 맡은 사람이 이 해나 그 뒤에 사망했다
+  recordPlannerDiedInOrAfter : Option Nat
   -- 그 음반은 판매용으로 만들어 판매한 것이다
   recordSoldCommercially : Prop
   -- 아날로그 방식으로 녹음된 음원을 디지털 샘플링 기법으로 디지털화한 음반이다
@@ -298,12 +329,10 @@ structure World where
   riskOfMisperception : Prop
   -- 창작적 표현형식을 담고 있다는 점은 다투어지지 않았다(내용을 이유로 한 보호 부정만 다투었다)
   creativityUndisputed : Prop
-  -- 그 행위에는 공정이용 일반조항이 신설되기 전의 저작권법이 적용된다
-  governedByLawBeforeFairUseClause : Prop
   -- 원저작물은 우연한 배경처럼 부수적으로 들어갔을 뿐이어서 비중·중요성이 경미하다
   onlyIncidentalInclusion : Prop
-  -- 두 사람 모두 창작적인 표현형식 자체에 기여했다
-  bothContributedExpression : Prop
+  -- 원저작물의 창조적 개성이 사진에 그대로 옮겨져 있다(창작적인 표현형식이 그대로 느껴진다)
+  creativityCarriedOver : Prop
   -- 각자의 이바지한 부분을 분리하여 이용할 수 없다
   contributionsInseparable : Prop
   -- 상대 저작물에 접하였을 구체적 가능성이 있다
@@ -314,8 +343,8 @@ structure World where
   ramCopyHasOwnEconomicValue : Prop
   -- 받은 공연 허락은 보호조치를 통한 인증을 전제로 한 것이다
   licensePremisedOnProtection : Prop
-  -- 추가로 남는 일시적 복제가 불가피하게 따르는 것이 아니고 독립한 경제적 가치를 가진다
-  ramCopyHasIndependentValueHere : Prop
+  -- 이용한 사람이 넘겨받았다고 다투는 것을 빼면, 그 저작물은 권리를 주장하는 쪽의 것이었다는 데 다툼이 없다
+  originallyClaimants : Prop
   -- 그 게시물을 기술적·경제적으로 관리·통제할 수 있었다
   manageControlFeasible : Prop
   -- 설계비 중 상당 부분이 지급되었다
@@ -324,8 +353,10 @@ structure World where
   stoppingCausesGreatLoss : Prop
   -- 완성된 부분이 건축주에게 이익이 된다
   completedPartBenefitsOwner : Prop
-  -- 음반에 관한 저작권이 보호기간 만료 등으로 소멸하지 않고 존속한다
-  recordCopyrightSubsists : Prop
+  -- 음반 제작의 비용을 대고 판매를 맡은 그 사람이 1957년 저작권법의 음반 저작자(전체를 기획하고 책임진 사람)다
+  plannerIsRecordAuthor : Prop
+  -- 그 음반의 성격상 전송권이 인정될 여지가 없다는 특별한 사정이 있다
+  transmissionUnsuitable : Prop
 
 /-- 모든 원자 사실이 거짓이고 평가적 판단도 서지 않은 세계. `model`의 바탕이다. -/
 def World.base : World where
@@ -417,15 +448,32 @@ def World.base : World where
   riskOfMisperception := False
   obsceneContent := False
   copiedWholeAsAttachment := False
-  copiedForCorporateBusiness := False
+  copiedForProductApproval := False
+  approvalMeansSalesProfit := False
   creativityUndisputed := False
-  governedByLawBeforeFairUseClause := False
   workProminentInPhoto := False
   onlyIncidentalInclusion := False
-  onlyLinksOnOperatedSite := False
-  jointIntentOneWork := False
+  draftAuthorAcceptedRevision := False
+  reviserMeantToFinishDraft := False
+  reviserWroteScenesAndLines := False
+  relianceRebutted := none
+  lyricsAndTuneByDifferentPeople := False
+  appOpensOthersPage := False
+  suppliedCircumventionDevice := False
+  performersUnawareOfDevice := False
+  notTransferredToUser := False
+  takedownDutyAnyway := none
+  publicTrustUnharmed := none
+  othersUploadedWithoutLicense := False
+  linkGaveEasyAccess := False
+  lawBefore11110 := False
+  copiesFixedBy := none
+  recordPlannerDiedInOrAfter := none
+  creativityCarriedOver := False
+  originallyClaimants := False
+  plannerIsRecordAuthor := False
+  transmissionUnsuitable := False
   similarityShownForReliance := False
-  bothContributedExpression := False
   contributionsInseparable := False
   accessOpportunity := False
   priorAuthorMeantOwnCompleteWork := False
@@ -442,11 +490,9 @@ def World.base : World where
   madeSculptureFromDrawing := False
   onlyHostedMemberPosts := False
   takedownRequestUnspecific := False
-  ramCopyHasIndependentValueHere := False
   manageControlFeasible := False
   nonAuthorListedAsAuthor := False
   publishedAsBook := False
-  principalInfringementOngoing := False
   knewInfringementWhileLinking := False
   postedInfringingLinksForProfit := False
   publishedByOthersWithoutDefendant := False
@@ -469,7 +515,8 @@ def World.base : World where
   licenseMarketExists := False
   noInquiryOrLegalAdvice := False
   protectionExpiredInPerformerCountry := False
-  fixedOnlyForStoreService := False
+  savedForStoreMusicService := False
+  encryptedForStoreDevices := False
   playedMusicInStore := False
   drawingFittedToClientSpace := False
   copiedDatabaseAsIs := False
@@ -480,7 +527,6 @@ def World.base : World where
   recordSoldCommercially := False
   digitizedFromAnalog := False
   digitizingOnlyCleanedSound := False
-  recordCopyrightSubsists := False
 
 /-! ## 이용 행위 -/
 
@@ -519,7 +565,7 @@ inductive Act
 /-- 보호 대상임. 저작권법 제2조 제1호. 창작성에 다툼이 있는 사건을 원자 사실에서 끌어내는 생성자는 아직 없다. -/
 inductive Protected (w : World) : Prop
   | undisputed : w.workUndisputed → Protected w
-  /-- [법리] 창작적 표현형식이면 족하고 내용의 윤리성은 묻지 않는다(2011도10872, 90다카8845). -/
+  /-- [법리 content_ethics] 창작적 표현형식이면 족하고 내용의 윤리성은 묻지 않는다(90다카8845, 2011도10872). -/
   | despiteContent : w.obsceneContent → w.creativityUndisputed → Protected w
 
 /-- 창작적 표현이 아님(보호 대상이 아님). -/
@@ -529,9 +575,11 @@ inductive Unprotected (w : World) : Prop
   /-- [법리 prior_and_common] 먼저 있던 것과 겹치는 부분을 빼면 통상적인 표현뿐인 것은 작성자의 개성이 없다
   (2002도965 기능적 저작물, 2001다50586 지도, 일반론은 2010다70520 s15). -/
   | priorAndCommonplace : w.partsInEarlierWorks → w.restCommonplace → Unprotected w
-  /-- [법리] 선행 저작물에 의거해(접근가능성과 유사성으로 추정) 만들고 새로운 창작성을 더하지 않은 부분은 남의 것을
-  모방한 것이다. 겹치지 않는 나머지도 통상적이어야 한다(2002도965, 2013다14828). -/
-  | copiedAndCommonplace : w.accessOpportunity → w.similarityShownForReliance → w.partsInEarlierWorks →
+  /-- [법리 reliance_presumption] 접근가능성과 유사성이 있으면 선행 저작물에 의거한 것으로 추정되고(추정을 깨는 사정이 인정되면
+  서지 않는다), [법리 minor_change] 거기에 다소의 수정·증감을 가한 데 그쳐 새로운 창작성을 더하지 않은 부분은 창작성이 없다
+  (99도863, 2013다14828). 겹치지 않는 나머지도 통상적이어야 한다([법리 prior_and_common] 2002도965). -/
+  | copiedAndCommonplace : w.accessOpportunity → w.similarityShownForReliance → w.relianceRebutted ≠ some true →
+      w.partsInEarlierWorks →
       w.negligibleAddedExpression → w.restCommonplace → Unprotected w
   /-- [법리 facts_not_protected] 사실·정보 자체는 보호대상이 아니다. 객관적 사실을 통상의 표현으로 적은 부분은 창작성이
   없다(2009도291, 2007다354). -/
@@ -577,6 +625,8 @@ inductive HasRight (w : World) : Act → Prop
   /-- 신탁·관리(구법 제78조, 현행 제105조). -/
   | managed {a} : w.managedByClaimant → HasRight w a
   | undisputed {a} : w.holderUndisputed → HasRight w a
+  /-- 본래 권리를 주장하는 쪽의 저작물이고 이용한 사람이 넘겨받지 않았으면 권리는 그대로 그쪽에 있다(제10조, 제45조). -/
+  | notTransferred {a} : w.originallyClaimants → w.notTransferredToUser → HasRight w a
   /-- 신탁이 끝나 권리가 위탁자에게 돌아왔다(2011다101148). -/
   | reverted {a} : w.trustTerminated → HasRight w a
   /-- 음반을 최초로 전체적으로 기획하고 책임지고 제작한 사람은 음반제작자의 저작인접권을 가진다. 복제·배포권은
@@ -628,10 +678,11 @@ inductive Uses (w : World) : Act → Prop
   | mediaProducts : w.madeIntoMediaProducts → Uses w .reproduction
   /-- 램에 일시적으로 고정하는 것도 복제다(제2조 제22호). -/
   | temporaryRam : w.ramCopyMadeByRunning → Uses w .reproduction
-  /-- 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
+  /-- [법리 sculpture_copy] 도안·도면의 저작물을 입체 조형물로 다시 제작하는 것은 복제다(제2조 제22호, 2016도15974). -/
   | sculpture : w.madeSculptureFromDrawing → Uses w .reproduction
   | downloaded : w.downloadedRecording → Uses w .reproduction
   | downloadedProgram : w.usersDownloadedProgram → Uses w .reproduction
+  /-- 매장에서 음악을 재생해 공중에게 들려주는 것은 공연이다(제2조 제3호). -/
   | storeMusic : w.playedMusicInStore → Uses w .performance
 
 /-! ## 허락 -/
@@ -653,11 +704,11 @@ inductive Unpermitted (w : World) : Act → Prop
   위탁자에게 대항할 수 없다(2011다101148). -/
   | trusteeLicenseEnded {a} : w.licenseOnlyFromTrustee → w.trustTerminated → ¬ w.trusteeLicenseSucceeded →
       Unpermitted w a
-  /-- [법리] 보호조치를 통한 인증을 전제로 한 공연 허락은 무력화 장치를 쓴 재생에는 미치지 않는다(2015도3352).
+  /-- [법리 circumvented_license] 보호조치를 통한 인증을 전제로 한 공연 허락은 무력화 장치를 쓴 재생에는 미치지 않는다(2015도3352).
   허락의 조건은 허락받은 이용에만 걸리므로(구 저작권법 제46조 제2항) 공연에만 쓴다. -/
   | circumvented : w.licensePremisedOnProtection → w.usedCircumventionDevice → Unpermitted w .performance
-  /-- 허락받은 범위(최대 동시사용자 수)를 넘는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916).
-  -/
+  /-- [법리 licensed_count] 허락을 받은 사람은 허락받은 이용 방법 및 조건의 범위 안에서만 이용할 수 있으므로, 약정한 최대 수를
+  넘고 그것을 허락하는 내용도 계약에 없는 복제는 허락이 없는 것이다(제46조 제2항, 2016다20916). -/
   | beyondCount : w.ramCopyMadeByRunning → w.copiesExceedLicensedMaximum → w.licenseSilentOnExcess →
       Unpermitted w .reproduction
 
@@ -734,6 +785,9 @@ inductive NoUse (w : World) : Act → Prop
   /-- [법리 link_target_no_use] 이용자들이 건 링크의 대상 사이트를 운영한다는 사정만으로는, 자기 서버의 송신에 의한 침해와
   별도로 복제·전송을 한 것이 되지 않는다(2008다77405 s13·s14, 2010다57497). -/
   | linkTarget : w.onlyTargetOfUserLinks → NoUse w .link
+  /-- [법리 app_link] 모바일 앱의 아이콘이 인터넷 링크와 유사하게 남의 웹페이지로 이어 주는 것도 링크와 같아([법리 link_no_use])
+  복제도, 전시([법리 link_no_exhibition])도, 2차적저작물 작성도 아니다(2015도16701). -/
+  | appLink : w.appOpensOthersPage → NoUse w .link
 
 /-- 성명표시권(제12조 제2항) 침해가 아니다. -/
 inductive NoAttributionBreach (w : World) : Prop
@@ -752,9 +806,11 @@ inductive NoTakedownDuty (w : World) : Prop
   /-- [법리 osp_duty] 삭제·차단의무는 게시물의 불법성이 명백하고, 삭제 요구를 받았거나 게시 사정을 인식했거나 인식할 수 있었음이
   외관상 명백하며, 관리·통제가 가능해야 생긴다(2008다53812 전원합의체, 2009다4343). 앞의 두 요건이 없는 경우. -/
   | notApparent : ¬ w.infringementEasilyKnown → ¬ w.postingAwarenessApparent → NoTakedownDuty w
-  /-- [법리] 구체적·개별적 삭제 요구를 받지 않았거나 관리·통제를 할 수 없으면 특별한 사정이 없는 한 삭제·차단의무가
-  없다(2016다271608, 2009다4343). 여기서는 두 사정이 다 있는 경우만 둔다. 특별한 사정의 예외는 두지 않았다. -/
-  | unspecifiedAndUncontrollable : w.takedownRequestUnspecific → ¬ w.manageControlFeasible → NoTakedownDuty w
+  /-- [법리 osp_specific_notice] 구체적·개별적 삭제 요구를 받지 않아 게시를 구체적으로 인식하지 못했거나 관리·통제를 할 수
+  없으면, 게시물의 성격 등에 비추어 삭제의무를 인정할 특별한 사정이 없는 한 삭제·차단의무가 없다(2016다271608, 2009다4343).
+  여기서는 두 사정이 다 있는 경우만 둔다. 특별한 사정이 드러나 있으면 서지 않는다. -/
+  | unspecifiedAndUncontrollable : w.takedownRequestUnspecific → ¬ w.manageControlFeasible →
+      w.takedownDutyAnyway ≠ some true → NoTakedownDuty w
 
 /-- 회원이 올린 저작권 침해 게시물을 그대로 둔 데 대한 (부작위) 방조책임이 없다. 직접 침해 여부와 작위에 의한 방조는
 말하지 않는다. -/
@@ -802,9 +858,11 @@ inductive RecordExemptionInapplicable (w : World) : Prop
   음반이 아니다(2023다290386 s37·s44). 문언이 '상업용 음반'으로 바뀐 2016. 9. 23. 뒤에는 쓰지 않는다. -/
   | notForMarket : w.suppliedForStoreMusic → w.playsOnlyOnSupplierDevice → w.forSaleRecordClause →
       RecordExemptionInapplicable w
-  /-- 시중 판매 목적 없이 공연하려는 자에게 제공하려고 고정한 음반은 판매용 음반이 아니다(2023다290386, 2023다300443).
-  2016. 9. 23. 전의 공연에만 쓴다(법률 제14083호가 '판매용 음반'을 '상업적 목적으로 공표된 음반'으로 바꿈). -/
-  | storeService (d : Date) : w.fixedOnlyForStoreService → w.actDate = some d → d < 20160923 →
+  /-- [법리 record_for_sale_meaning] 판매용 음반인지는 공연하려는 자에게 제공된 음반을 대상으로 그 음이 고정된 때를 기준으로
+  판단한다. 매장음악서비스 업체가 그 서비스를 위해 서버에 저장하고 대상 매장의 재생장치에서만 재생되게 한 음원은, 시중에서
+  판매되는 음원의 복제물이어도 판매용 음반이 아니다(2023다290386, 2023다300443, 2016다204653). 문언이 '상업용 음반'으로
+  바뀐 2016. 9. 23. 뒤에는 쓰지 않는다. -/
+  | storeService : w.savedForStoreMusicService → w.encryptedForStoreDevices → w.forSaleRecordClause →
       RecordExemptionInapplicable w
 
 /-- [법리 aiding_reproduction] 침해를 예상하면서 용이하게 한 것은 방조다(2005도872, 2017도19025 s85·s86). 공유 서비스 회원의
@@ -823,9 +881,10 @@ inductive NoFalseAttributionPublication (w : World) : Prop
   /-- 죄의 요건은 저작자 아닌 자를 저작자로 표시해 '저작물'을 공표하는 것이고(제137조 제1호), 공표는 저작물을 공중에게 공개하거나
   발행하는 것이다(제2조 제25호). 표지 사진과 소개문만 게시한 것은 저작물 자체를 공개한 것이 아니다. -/
   | introOnly : w.postedOnlyCoverAndIntro → NoFalseAttributionPublication w
-  /-- 피고인과 무관하게 남이 발행한 것은 피고인의 공표행위가 아니다. -/
+  /-- 벌하는 것은 저작자 아닌 자를 저작자로 표시해 저작물을 '공표한 자'다(제137조 제1항 제1호, 2012. 3. 15. 전에는 제137조
+  제1호). 피고인과 무관하게 남이 발행한 것은 피고인의 공표행위가 아니다. -/
   | othersPublished : w.publishedByOthersWithoutDefendant → NoFalseAttributionPublication w
-  /-- [법리] 발행은 '복제하여 배포'하는 것이어서 복제만으로는 공표가 아니다(2017도18230, 제2조 제24호·제25호). -/
+  /-- [법리 publication_needs_distribution] 발행은 '복제하여 배포'하는 것이어서 복제만으로는 공표가 아니다(2017도18230, 제2조 제24호·제25호). -/
   | copyOnly : w.copiedButNeverReleased → NoFalseAttributionPublication w
 
 inductive NoIdentityBreach (w : World) : Prop
@@ -837,73 +896,95 @@ inductive NoIdentityBreach (w : World) : Prop
 /-! ## 저작재산권 제한 사유(인용, 사적 복제, 일반 공정이용)의 배제 -/
 
 inductive QuotationInapplicable (w : World) : Prop
-  /-- [법리] 인용은 인용저작물이 주이고 피인용저작물이 종이어야 한다(97다34839, 2011도5835).
-  전체를 복사해 서류에 붙인 것은 인용저작물 안에 넣은 것이 아니다. -/
+  /-- [법리 quotation_subordinate] 인용은 인용저작물이 주이고 피인용저작물이 종이어야 한다(90다카8845, 2021다272001).
+  [법리 whole_attachment] 저작물 전체를 그대로 복사해 신청서에 첨부한 것은 인용이 아니다(제28조, 2011도5835 s20). -/
   | wholeAttachment : w.copiedWholeAsAttachment → QuotationInapplicable w
 
 inductive PrivateCopyInapplicable (w : World) : Prop
-  /-- [법리] 기업 내부의 업무상 복제는 사적 이용을 위한 복제가 아니다(2011도5835). -/
-  | corporate : w.copiedForCorporateBusiness → PrivateCopyInapplicable w
+  /-- 제30조는 '영리를 목적으로 하지 아니하고 개인적으로 이용하거나 가정 및 이에 준하는 한정된 범위 안에서 이용하는 경우'만
+  허용한다. 회사 제품의 원료 인정을 받아 판매 이익을 얻으려고 복제해 관청에 낸 것은 영리를 목적으로 하지 않은 개인적·가정적
+  이용이 아니다(2011도5835 s25). -/
+  | forProductApproval : w.copiedForProductApproval → w.approvalMeansSalesProfit → PrivateCopyInapplicable w
 
 inductive NoGeneralFairUse (w : World) : Prop
-  /-- [법리] 일반조항 신설 전의 저작권법에서는 일반적 공정이용 법리가 인정되지 않는다(2011도5835). -/
-  | oldLaw : w.governedByLawBeforeFairUseClause → NoGeneralFairUse w
+  /-- [법리 no_general_fair_use] 일반조항(제35조의3, 법률 제11110호, 2012. 3. 15. 시행)이 신설되기 전의 저작권법에서는 일반적
+  공정이용 법리가 인정되지 않는다(2011도5835, 2021다216872). -/
+  | oldLaw : w.lawBefore11110 → NoGeneralFairUse w
+  /-- [법리 copying_ends_at_fixing] 복제는 유형물에 고정하거나 유형물로 다시 제작함으로써 끝나므로(제2조 제22호), 그 물건이 뒤에
+  남아 있어도 이용행위는 제작·설치 때 끝난 것이다(2021다216872 s37·s38). 2012. 3. 15. 전에 끝난 복제에는 위 법리가 그대로 쓰인다
+  ([법리 no_general_fair_use]). -/
+  | fixedBefore (d : Date) : w.copiesFixedBy = some d → d < 20120315 → NoGeneralFairUse w
 
 /-! ## 촬영에 의한 실질적 유사성 -/
 
 inductive SimilarByPhotographing (w : World) : Prop
-  /-- [법리] 촬영으로 원저작물이 담긴 경우, 부수적 이용에 그치지 않고 창작적 표현형식이 그대로 느껴지면
-  실질적으로 유사하다(2012도10777). -/
-  | prominent : w.workProminentInPhoto → ¬ w.onlyIncidentalInclusion → SimilarByPhotographing w
+  /-- [법리 photographed_similarity] 촬영으로 원저작물이 담긴 경우, 부수적 이용에 그치지 않고 창작적 표현형식이 그대로 느껴지면
+  실질적으로 유사하다(2012도10777, 2012도10786). 세 요건을 모두 요구한다. -/
+  | prominent : w.workProminentInPhoto → w.creativityCarriedOver → ¬ w.onlyIncidentalInclusion →
+      SimilarByPhotographing w
 
 /-! ## 링크와 방조, 공동저작물, 의거관계 -/
 
-inductive NotAidingByLink (w : World) : Prop
-  /-- [법리] 링크 행위만으로는 침해의 방조가 아니다(2012도13748). **뒤에 2017도19025 전원합의체가 바꾼 법리다**
-  (`docs/copyright/rules_notes.md`). -/
-  | linkOnly : w.onlyLinksOnOperatedSite → NotAidingByLink w
+/-- 시기를 달리해 이어 쓴 두 사람에게 공동창작의 의사가 있다. -/
+inductive JointIntent (w : World) : Prop
+  /-- [법리 successive_joint_intent] 먼저 쓴 사람에게는 뒷사람의 수정·증감을 거쳐 하나의 완결된 저작물을 완성한다는 의사가, 뒷사람에게는
+  앞의 창작 부분을 기초로 수정·증감해 하나의 완결된 저작물을 완성한다는 의사가 있으면 공동창작의 의사가 있다
+  (2014도16517 s11, 2012도16066). -/
+  | successive : w.draftAuthorAcceptedRevision → w.reviserMeantToFinishDraft → JointIntent w
 
 inductive JointAuthors (w : World) : Prop
-  /-- [법리] 공동창작의 의사로 창작적 표현형식에 함께 기여해 분리 이용할 수 없는 하나의 저작물을 만들면
-  공동저작자다(2012도16066, 제2조 제21호). -/
-  | jointCreation : w.jointIntentOneWork → w.bothContributedExpression → w.contributionsInseparable →
-      JointAuthors w
+  /-- [법리 joint_creation] 공동창작의 의사로 창작적 표현형식에 함께 기여해 분리 이용할 수 없는 하나의 저작물을 만들면
+  공동저작자다(2012도16066, 2014도16517, 제2조 제21호). 초벌 원고를 쓴 사람과 거기에 인물·장면·대사를 상당 부분 새로 쓴 사람은
+  모두 표현형식에 기여한 것이다. -/
+  | jointCreation : JointIntent w → w.reviserWroteScenesAndLines → w.contributionsInseparable → JointAuthors w
 
 inductive Reliance (w : World) : Prop
-  /-- [법리] 접근가능성과 유사성이 인정되면 의거관계가 추정된다(2013다14378, 2012다55068). 반증은 다루지 않는다. -/
-  | presumed : w.accessOpportunity → w.similarityShownForReliance → Reliance w
+  /-- [법리 reliance_presumption] 접근가능성과 유사성이 인정되면 의거관계가 추정된다(2016다227625, 2012다55068, 2013다14378).
+  추정을 깨는 사정이 인정되면 서지 않는다. -/
+  | presumed : w.accessOpportunity → w.similarityShownForReliance → w.relianceRebutted ≠ some true → Reliance w
 
 /-! ## 공동저작 부정, 취득 간주침해의 부정 -/
 
 inductive NotJointWork (w : World) : Prop
-  /-- [법리] 선행 저작자에게 자기 창작으로 완결된 저작물을 만들려는 의사만 있으면 공동창작의 의사가 없다(2014도16517). -/
+  /-- [법리 prior_author_intent] 선행 저작자에게 자기 창작으로 완결된 저작물을 만들려는 의사만 있으면 공동창작의 의사가 없어
+  공동저작물이 아니다(2014도16517). -/
   | noJointIntent : w.priorAuthorMeantOwnCompleteWork → NotJointWork w
-  /-- 각자의 이바지한 부분을 분리하여 이용할 수 있으면 공동저작물이 아니라 결합저작물이다
-  (구법 제2조 제13호, 현행 제2조 제21호의 정의, 2013다58460). -/
-  | separable : ¬ w.contributionsInseparable → NotJointWork w
+  /-- [법리 separable_contributions] 각자의 이바지한 부분을 분리하여 이용할 수 있으면 공동저작물이 아니라 결합저작물이다
+  (구법 제2조 제13호, 현행 제2조 제21호의 정의, 2004마639). [법리 lyrics_and_tune] 서로 다른 사람이 만든 가사와 악곡은 분리하여
+  이용할 수 있다(2004마639, 2013다58460). -/
+  | lyricsAndTune : w.lyricsAndTuneByDifferentPeople → NotJointWork w
 
 inductive NotAcquiredCopyUse (w : World) : Prop
-  /-- [법리] 침해 프로그램을 만든 사람은 그 복제물을 '취득한 자'가 아니다(2015도1877, 구 컴퓨터프로그램 보호법 제29조 제4항 제2호). -/
+  /-- [법리 maker_not_acquirer] 침해 프로그램을 만든 사람은 그 복제물을 '취득한 자'가 아니다(2015도1877, 2019도10086, 구 컴퓨터프로그램 보호법 제29조 제4항 제2호). -/
   | maker : w.madeInfringingCopyHimself → NotAcquiredCopyUse w
 
 /-! ## 일시적 복제 면책의 배제 -/
 
 inductive TemporaryCopyExemptionInapplicable (w : World) : Prop
-  /-- [법리] 일시적 복제 자체가 독립한 경제적 가치를 가지면 제35조의2의 면책 범위 밖이다(2015다1017, 2016다20916). -/
-  | independentValue : w.ramCopyHasIndependentValueHere → TemporaryCopyExemptionInapplicable w
+  /-- [법리 temporary_copy] 일시적 복제 자체가 독립한 경제적 가치를 가지면 제35조의2의 면책 범위 밖이다(2015다1017, 2016다20916). -/
+  | independentValue : w.ramCopyHasOwnEconomicValue → TemporaryCopyExemptionInapplicable w
 
 /-! ## 저작자 허위표시 공표, 링크에 의한 방조(변경 법리) -/
 
 inductive FalseAttributionPublication (w : World) : Prop
-  /-- 저작자 아닌 자를 저작자로 표시해 저작물을 공표한 죄(제137조 제1항 제1호). [법리] 동의나 이전 공표는
-  영향이 없다(2016도16031). 사회 일반의 신뢰가 손상되지 않는 특별한 사정의 예외는 두지 않았다. -/
-  | listed : w.nonAuthorListedAsAuthor → w.publishedAsBook → FalseAttributionPublication w
+  /-- 저작자 아닌 자를 저작자로 표시해 저작물을 공표한 죄(제137조 제1항 제1호)의 객관적 요건. [법리 false_attribution] 저작자 아닌
+  자와 실제 저작자의 동의가 있었거나 전에 공표된 저작물이어도 같다. 사회 일반의 신뢰가 손상되지 않는 특별한 사정이 드러나
+  있으면 서지 않는다(2016도16031, 2018도144). 고의·공모는 말하지 않는다. -/
+  | listed : w.nonAuthorListedAsAuthor → w.publishedAsBook → w.publicTrustUnharmed ≠ some true →
+      FalseAttributionPublication w
+
+/-- 공유사이트에 올린 사람(정범)의 공중송신권 침해가 링크할 때 아직 끝나지 않았다. -/
+inductive PrincipalInfringementOngoing (w : World) : Prop
+  /-- [법리 upload_ongoing] 허락 없이 저작물을 올려 공중이 접근할 수 있게 하면 공중송신권 침해이고(제2조 제7호·제10호, 제18조),
+  게시를 철회하지 않으면 그 범죄행위는 끝나지 않는다(2017도19025 s75·s76, 2021도10903). 링크를 통해 그 저작물에 접근할 수
+  있었다는 것은 게시가 철회되지 않았다는 말이다. -/
+  | stillPosted : w.othersUploadedWithoutLicense → w.linkGaveEasyAccess → PrincipalInfringementOngoing w
 
 inductive AidingByLink (w : World) : Prop
-  /-- [법리] 침해를 충분히 알면서 침해 게시물 링크를 영리적·계속적으로 게시하면 공중송신권 침해의 방조다
-  (2017도19025 전원합의체, 2016도8040). -/
-  | commercialLinking : w.principalInfringementOngoing → w.knewInfringementWhileLinking →
-      w.postedInfringingLinksForProfit → AidingByLink w
+  /-- [법리 link_aiding] 정범의 침해를 충분히 알면서 침해 게시물 링크를 영리적·계속적으로 게시해 공중이 쉽게 접근할 수 있게 하면
+  공중송신권 침해의 방조다(2017도19025 전원합의체, 2016도8040, 2021도10903). -/
+  | commercialLinking : PrincipalInfringementOngoing w → w.knewInfringementWhileLinking →
+      w.postedInfringingLinksForProfit → w.linkGaveEasyAccess → AidingByLink w
 
 /-- 설계계약이 해소되어도 건축주에게 설계도서 이용권이 남는 경우(99마7466). 다섯 요건이 모두 필요하다. -/
 inductive LicenseRetained (w : World) : Prop
@@ -915,7 +996,8 @@ inductive LicenseRetained (w : World) : Prop
 inductive NotExhausted (w : World) : Prop
   | beyondTerritory : w.sellerLicensedOnlyAbroad → w.soldIntoKoreaDirectly → NotExhausted w
 
-/-- 공표 동의를 철회할 수 없는 경우(저작권법 제11조 제2항의 추정, 99마7466). -/
+/-- 공표 동의를 철회할 수 없는 경우. [법리 publish_consent_irrevocable] 미공표 저작물의 저작재산권을 양도하면 공표에 동의한 것으로
+추정되고(저작권법 제11조 제2항), 동의한 것으로 추정되는 이상 철회할 수 없다(99마7466). -/
 inductive ConsentNotRevocable (w : World) : Prop
   | assignedUnpublished : w.rightsAssignedBeforePublication → ConsentNotRevocable w
 
@@ -923,20 +1005,28 @@ inductive ConsentNotRevocable (w : World) : Prop
 
 /-- 저작재산권 침해(방조)의 전부가 하나의 포괄일죄로 되지는 않는다. 상상적 경합 여부와 개별 저작물 안의 죄수는 말하지 않는다. -/
 inductive NotSingleOffense (w : World) : Prop
-  /-- [법리] 저작재산권 침해는 저작물별로 침해되는 법익이 달라 각각의 저작물에 대한 침해가 별개의 죄다. 상습으로 제136조 제1항의
+  /-- [법리 offense_per_work] 저작재산권 침해는 저작물별로 침해되는 법익이 달라 각각의 저작물에 대한 침해가 별개의 죄다. 상습으로 제136조 제1항의
   죄를 범한 것을 가중처벌하는 규정이 없어(제140조 단서 제1호는 고소 요건만 말한다) 상습성이 있어도 같다
   (2011도1957 s12~s15, 2011도12131 s7~s11). 포괄일죄가 될 수 있는 것은 단일한 범의로 **동일한** 저작물을 반복해 침해한
   경우뿐이므로(2011도1957 s16) 서로 다른 저작물일 때만 선다. -/
   | differentWorks : w.infringedWorksDiffer → NotSingleOffense w
 
-/-- 1957년 저작권법 아래에서 저작물이던 음반의 저작권자에게 2000. 7. 1. 이후의 전송에 대한 전송권이 있다. -/
-inductive OldRecordTransmissionRight (w : World) : Prop
+/-- 1957년 저작권법 아래에서 저작물이던 음반의 저작권이 날짜 `t`에 존속한다. -/
+inductive OldRecordSubsists (w : World) (t : Date) : Prop
+  /-- 1987. 7. 1. 전에 공표된 저작물은 종전의 보호기간이 더 길면 그에 따르고(법률 제3916호 부칙 제3조), 1957년 저작권법의 기간은
+  저작자의 생존간과 사후 30년(제30조 제1항), 사망한 다음 해부터 센다(제39조). 저작자가 `y`년이나 그 뒤에 사망했으면 적어도
+  `y + 30`년 말까지 존속한다. -/
+  | lifePlus30 (y : Nat) : w.plannerIsRecordAuthor → w.recordPlannerDiedInOrAfter = some y → t ≤ (y + 30) * 10000 + 1231 →
+      OldRecordSubsists w t
+
+/-- 그 음반의 저작권자에게 날짜 `t`의 전송에 대한 전송권이 있다. -/
+inductive OldRecordTransmissionRight (w : World) (t : Date) : Prop
   /-- 1987. 7. 1. 전에 공표된 음반은 종전의 규정에 따라 저작물이다(1957년 저작권법 제2조, 법률 제3916호 부칙 제2조
-  제2항 제1호). 법률 제6134호(2000. 7. 1. 시행) 제18조의2는 저작자에게 '그 저작물'의 전송권을 주었고, 부칙에 그 전의
-  저작물을 빼는 규정이 없다. 같은 부칙 제2조 제2항 제1호의 실연에 대해 2022도2827이 전송권을 소급해 인정한다.
-  저작권이 이미 소멸했으면 서지 않는다. 음반의 성격상 전송권이 인정될 여지가 없는 특별한 사정(2013다56167 s36)은 두지 않았다. -/
-  | before1987 (d : Date) : w.recordReleasedBefore = some d → d ≤ 19870701 → w.recordCopyrightSubsists →
-      OldRecordTransmissionRight w
+  제2항 제1호). [법리 old_work_transmission] 법률 제6134호(2000. 7. 1. 시행) 제18조의2는 저작자에게 '그 저작물'의 전송권을
+  주었고 소급효를 제한하는 규정이 없으므로, 음반의 성격상 전송권이 인정될 여지가 없는 특별한 사정이 없으면 그 음반에도
+  전송권이 인정된다(2013다56167 s36. 실연에 관해 2022도2827). -/
+  | before1987 (d : Date) : w.recordReleasedBefore = some d → d ≤ 19870701 → OldRecordSubsists w t → 20000701 ≤ t →
+      ¬ w.transmissionUnsuitable → OldRecordTransmissionRight w t
 
 /-- 판매용 음반의 저작권자에게 대여권이 없다. -/
 inductive NoRentalRight (w : World) : Prop
@@ -961,8 +1051,17 @@ def Infringes (w : World) (a : Act) : Prop := Protected w ∧ HasRight w a ∧ U
 /-- 형사 사건의 침해행위(범의·고소 요건은 말하지 않는다). `Infringes`와 같다. 약한 목표. -/
 def UnlawfulAct (w : World) (a : Act) : Prop := Infringes w a
 
-/-- 행위 `a`가 침해가 아니라고 볼 적극적 근거. 대상·권리에 관한 근거는 행위를 가리지 않는다. -/
+/-- 간접정범. 공연을 직접 하지 않았지만 공연권 침해의 정범으로 책임진다. 고의·공모는 말하지 않는다. -/
+inductive IndirectPrincipal (w : World) : Prop
+  /-- 죄의 성립요소인 사실을 알지 못한 행위는 벌하지 않고(형법 제13조), 처벌되지 않는 사람을 교사·방조해 범죄행위의 결과를
+  발생하게 한 사람은 간접정범이다([법리 indirect_principal] 형법 제34조 제1항). 무력화 장치를 공급해, 그 사정을 모르는 영업자가
+  허락 없는 공연을 하게 한 경우다(2015도3352 s24). -/
+  | unawarePerformers : Infringes w .performance → w.suppliedCircumventionDevice → w.performersUnawareOfDevice →
+      IndirectPrincipal w
+
+/-- 행위 `a`가 **직접** 침해가 아니라고 볼 적극적 근거(방조 책임은 말하지 않는다). 대상·권리에 관한 근거는 행위를 가리지 않는다. -/
 inductive NotInfringes (w : World) : Act → Prop
+  /-- [법리 uncreative_part] 창작성이 없는 표현 부분에는 복제권 등의 효력이 미치지 않는다(2010다70520, 2013다14828). -/
   | noWork {a} : Unprotected w → NotInfringes w a
   | noRight {a} : NoRight w → NotInfringes w a
   | noReproduction : NoReproduction w → NotInfringes w .reproduction
@@ -970,7 +1069,7 @@ inductive NotInfringes (w : World) : Act → Prop
   | noUse {a} : NoUse w a → NotInfringes w a
   /-- 직접 이용도 없고 방조의 전제인 삭제·차단의무도 없다. -/
   | noUseNoDuty {a} : NoUse w a → NoTakedownDuty w → NotInfringes w a
-  /-- [법리] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
+  /-- [법리 joint_author_use] 공동저작자가 합의 없이 공동저작물을 이용해도 행사방법 위반일 뿐 저작재산권 침해가 아니다
   (2012도16066, 구 저작권법 제48조 제1항). -/
   | jointAuthor {a} : JointAuthors w → NotInfringes w a
   /-- 외국인 실연자의 국적국에서 보호기간이 만료되면 국내 보호를 인정하지 않는다(저작권법 제64조 제2항,
@@ -980,10 +1079,10 @@ inductive NotInfringes (w : World) : Act → Prop
 
 /-- 복제권 침해가 아니다. 복제에 관한 법리만 둔다. 같은 저작물의 공연·전송 같은 다른 이용은 말하지 않는다. -/
 inductive ReproductionRightNotInfringed (w : World) : Prop
-  /-- [법리] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
+  /-- [법리 terms_breach] 허락받아 복제한 사람이 사용 방법·조건을 어긴 것은 채무불이행일 뿐 복제권 침해가 아니다(2015다1017, 제46조 제2항). -/
   | termsBreachOnly : w.copyMadeWithHolderPermission → w.usedBeyondUseTerms → ReproductionRightNotInfringed w
-  /-- [법리] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
-  침해이면 그렇지 않다(2015다1017, 제35조의2). -/
+  /-- [법리 temporary_copy] 실행에 불가피하게 따르고 독립한 경제적 가치가 없는 일시적 복제는 침해가 아니다. 이용 자체가
+  침해이면 그렇지 않다(2015다1017, 2016다20916, 제35조의2). -/
   | temporaryCopy : w.ramCopyInNormalRun → ¬ w.ramCopyHasOwnEconomicValue → w.copyMadeWithHolderPermission →
       ReproductionRightNotInfringed w
 

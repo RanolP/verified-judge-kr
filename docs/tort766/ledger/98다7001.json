@@ -163,7 +163,8 @@
      "src": "s10",
      "quote": "원고 1의 상해는 국가배상법 제2조 단서 소정의 군인이 전투·훈련 기타 직무집행과 관련하여 입은 공상",
      "prop": "w.serviceInjury",
-     "note": "전소 확정판결의 판단이다. 이 사건 대법원도 이를 전제로 s15의 법리를 적용했고(s16) 공상인지는 상고이유로 다투어지지 않았다."
+     "note": "전소 확정판결의 판단이다. 이 사건 대법원도 이를 전제로 s15의 법리를 적용했고(s16) 공상인지는 상고이유로 다투어지지 않았다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -179,7 +180,20 @@
    ],
    "goal": "RefiledInTime w",
    "proof": "obtain ⟨n, hn, h1, _⟩ := hf.f5\nrefine ⟨19960918, hf.f4, not_done_of_barred (n := n) (fun e he => .serviceComp n hf.f2 ?_ ha.a1 hn he) (le_addYears_of_le h1 (by decide))⟩\nsimp [hf.f1]",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨_, rfl, by decide, by decide⟩⟩, ⟨trivial⟩⟩"
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨_, rfl, by decide, by decide⟩⟩, ⟨trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16의 결론이 이 사건 소가 3년의 소멸시효기간 안에 제기되었다는 것뿐이고, 국가에 대한 5년 시효는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

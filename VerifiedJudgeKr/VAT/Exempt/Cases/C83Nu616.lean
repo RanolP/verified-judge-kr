@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "무인공중전화의 전화기와 통화실의 설치, 유지, 보수, 요금의 집금등 무인공중전화 관리용역업무를 수행하고" -/
   f1 : w.activity = .publicPhoneMaintenance
-  /-- [s30] 원문: "원고가 공급한 공중전화의 관리용역은 주된 거래인 공중전화의 사용(통화)용역의 공급과의 관계에 있어 그 각 용역의 내용 및 공급주체가 상이하므로" -/
+  /-- [s7] 원문: "체신부장관이 관장하는 공중전기통신사업의 하나인 공중전화" -/
   f2 : w.suppliesMain = false
 
 theorem holding (w : World) (hf : Findings w) : ¬ PublicPhoneExempt w ∧ ¬ Incidental w := by

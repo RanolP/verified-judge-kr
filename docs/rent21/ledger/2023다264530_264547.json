@@ -289,7 +289,13 @@
    ],
    "proof": "exact not_assignment_of_owned w hf.f1",
    "model": "assigneeOwned := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "assign_mandatory"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "양수인 본인이 양도 당시 아파트를 소유했다고 법원이 바로 인정했다(s38). 등기부의 기재로 미루지 않는다."
   },
   {
    "id": "2023다264530_264547-2",

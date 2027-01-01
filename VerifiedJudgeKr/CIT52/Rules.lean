@@ -164,7 +164,7 @@ structure World where
   /-- 상속세 및 증여세법 보충적 평가액. -/
   supplementary : Option Int
   -- 금전 대여·차용(이자율은 bp)
-  /-- 대여·차용일. [법리] 이자율을 다시 약정했으면 그 약정일(2014두4719). -/
+  /-- 대여·차용일. 이자율을 나중에 다시 약정했을 때 어느 날로 볼지는 정하지 않는다(2014두4719는 합리성만 판단했다). -/
   loanDate : Date
   /-- 당좌대월이자율(2004년부터 당좌대출이자율). -/
   overdraftRate : Int
@@ -484,7 +484,8 @@ inductive Market (w : World) : Int → Prop
   | supplementary (v : Int) : (∀ c, ¬ ComparableOk w c) →
       (w.appraisals = [] ∨ ¬ AppraisalAllowed w) → w.supplementary = some v →
       w.supplementaryLawful → Market w v
-  /-- 제3항: 금전 대여·차용의 시가 이자율. -/
+  /-- 제3항: 금전 대여·차용의 시가 이자율. [법리 long_loan_recheck] 변제기가 장기인 차용은 높은 이율을 유지할 특별한 사정이 없는 한
+  이자를 지급할 때의 이자율과도 비교할 수 있다(2016두39573). 그때는 `overdraftRate`에 이자를 지급할 때의 이자율을 적는다. -/
   | rate (r : Int) :
       (w.form = .lending ∨ (w.form = .borrowing ∧ BorrowingRate w) ∨ w.form = .nonCollection) →
       MarketRate w r → Market w r
@@ -494,7 +495,9 @@ inductive Market (w : World) : Int → Prop
 def GapOk (w : World) (market diff : Int) : Prop :=
   ThresholdOff w ∨ w.onExchange = true ∨ 300000000 ≤ diff * w.qty ∨ market * 5 ≤ diff * 100
 
-/-- 거래가액이 시가보다 낮고 차액 기준을 채운다. -/
+/-- 거래가액이 시가보다 낮고 차액 기준을 채운다.
+[법리 deal_time] 시가는 대금을 확정짓는 거래 당시의 것이다(97누15821, 2007두14978). 주식매수선택권이면 행사한 때가 아니라 부여한 때다(2010두1484).
+주가가 단기간에 오를 것이 예상되는데도 행사가격에 반영하지 않은 특별한 사정이 있으면 달리 볼 수 있으나 그 예외는 나타내지 않았다. -/
 def Below (w : World) : Prop := ∃ m, Market w m ∧ w.price < m ∧ GapOk w m (m - w.price)
 
 /-- 거래가액이 시가보다 높고 차액 기준을 채운다. -/

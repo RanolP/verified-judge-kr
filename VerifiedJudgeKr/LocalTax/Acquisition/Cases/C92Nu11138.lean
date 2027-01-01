@@ -29,15 +29,17 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써" -/
   f1 : w.subject = .shares
-  /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써" -/
-  f2 : w.sharesAcquired
+  /-- [s8] 원문: "회사정리법에 의하여 정리절차가 이미 개시되어 있었고" -/
+  f2 : w.reorgOngoing = some true
   /-- [s8] 원문: "소외 회사에 대하여는 1989.7.19. 회사정리법에 의하여 정리절차가 이미 개시되어 있었고" -/
   f3 : w.reorgDay = some 19890719
   /-- [s8] 원문: "같은 해 9.11. 주식을 다른 주주들로부터 추가취득함으로써 비로소 소외 회사의 과점주주가 되었다" -/
   f4 : w.shareDay = some 19890911
 
-theorem holding (w : World) (hf : Findings w) : ReorgBlocked w := by
-  exact ⟨hf.f1, 19890719, 19890911, hf.f3, hf.f4, by decide⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
+  intro h
+  simp only [Liable, hf.f1] at h
+  exact h.2.2.1.2 ⟨hf.f2, 19890719, 19890911, hf.f3, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) : ReorgBlocked w := by
 def model : World :=
   { World.base with
     subject := .shares
-    sharesAcquired := True
+    reorgOngoing := some true
     reorgDay := some 19890719
     shareDay := some 19890911 }
 

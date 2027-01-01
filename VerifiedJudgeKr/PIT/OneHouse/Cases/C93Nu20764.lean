@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 1세대1주택으로 비과세한다
 [s12] 원문: "구주택과 신축된 주택과의 거주기간을 통산하면 3년 이상이 됨이 역수상 명백한 이 사건에서는 이 사건 신축건물과 이에 부수되는 토지의 양도로 인한 소득은 소득세법 제5조 제6호 (자)목, 같은법시행령 제15조 제3항 본문에 의하여 비과세 대상이 된다 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: common_area_split, rebuild_aggregate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (11개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -41,18 +43,21 @@ structure Findings (w : World) : Prop where
   f7 : w.acquired = some 19890127
   /-- [s9] 원문: "1989.1.27. 그 지상에 주상복합건물 366.62평방미터(근린생활시설 193.25평방미터, 주택 82.8평방미터, 보일러실 및 창고 90.57평방미터)를 신축하여 계속 거주하여 오다가 1990.5.1. 근린생활시설 중 82.8평방미터를 주택으로 용도변경한 후, 1990.6.1. 위 토지 및 신축건물을 타에 양도하고" -/
   f8 : w.resMonths = some 16
+  /-- [s9] 원문: "1989.1.27. 그 지상에 주상복합건물 366.62평방미터(근린생활시설 193.25평방미터, 주택 82.8평방미터, 보일러실 및 창고 90.57평방미터)를 신축하여 계속 거주하여 오다가 1990.5.1. 근린생활시설 중 82.8평방미터를 주택으로 용도변경한 후" -/
+  f9 : ∃ u, w.units = [{ area := 16560, use := .home }, { area := 11045, use := .business }, { area := 9057, use := u }]
+  /-- [s12] 원문: "보일러실 및 창고가 근린생활시설 또는 주택의 어느 일방만을 위하여 사용되어 왔음을 인정할 아무런 자료도 없는" -/
+  f10 : ∀ u, u ∈ w.units → u.area = 9057 → u.use = .common
+  /-- [s9] 원문: "1990.6.1. 위 토지 및 신축건물을 타에 양도하고" -/
+  f11 : w.subject = .house
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s12] 원문: "주택면적으로 계산되는 54.33평방미터(90.57 X 165.60 / 165.60 + 110.45)를 합한 219.93평방미터이고" -/
-  a1 : w.dwellingArea = some 21993
-  /-- [s12] 원문: "근린생활시설 면적으로 계산되는 36.24평방미터(90.57 X 110.45 / 165.60 + 110.45)를 합한 146.69평방미터가 되므로" -/
-  a2 : w.otherArea = some 14669
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PeriodOk w := by
-  refine ⟨19900601, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩
-  right; right; left
-  refine ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, ?_⟩⟩
+theorem holding (w : World) (hf : Findings w) : Alone w → OneHouse w ∧ WholeByUnits w := by
+  intro h1
+  obtain ⟨u, hu⟩ := hf.f9
+  have hc := hf.f10
+  simp [hu] at hc
+  subst hc
+  refine ⟨⟨by simp [SubjectOk, hf.f11], single_of_alone w h1, 19900601, Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩, ?_⟩, by simp [Off, hf.f2, hf.f3], by simp [hu]⟩
+  refine Or.inr (Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨?_, ?_⟩⟩))
   · exact Or.inr ⟨hf.f4, 60, hf.f6, Or.inl (by decide)⟩
   · exact ⟨19830406, Or.inr ⟨hf.f4, hf.f5⟩, by decide⟩
 
@@ -68,11 +73,10 @@ def model : World :=
     priorResMonths := some 60
     acquired := some 19890127
     resMonths := some 16
-    dwellingArea := some 21993
-    otherArea := some 14669 }
+    units := [{ area := 16560, use := .home }, { area := 11045, use := .business }, { area := 9057, use := .common }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨.common, ?_⟩, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

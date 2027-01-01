@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 원칙 위반이다
 [s12] 원문: "구 국세징수법 제86조 제2항의 규정에 반하여 위법하다"
 
-이 판결이 스스로 세운 법리로 증명함: writeoff_not_retro
+이 판결이 스스로 세운 법리로 증명함: writeoff_revocation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "제1차 결손처분이 있은 후 원고에게 사업소득이 발생하였다는 이유로 행해진 이 사건 취소처분" -/
   f2 : w.revokedForNewProperty = some true
 
-theorem holding (w : World) (hf : Findings w) : WriteoffRetroBreach w := by
+theorem holding (w : World) (hf : Findings w) : WriteoffRevocationBreach w := by
   exact ⟨⟨_, hf.f1, by decide, by decide⟩, hf.f2⟩
 
 #assert_no_extra_axioms holding

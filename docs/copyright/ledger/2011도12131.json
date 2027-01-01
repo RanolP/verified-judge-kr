@@ -128,9 +128,6 @@
     "offense_per_work"
    ],
    "note": "원심이 전체를 포괄일죄로 본 것을 파기환송. 증명한 것은 전체가 하나의 포괄일죄가 아니라는 점이다(경합범 처단과 저작물마다의 죄수는 말하지 않음). 같은 법리를 2011도1957이 따랐다.",
-   "same_case_doctrine": [
-    "offense_per_work"
-   ],
    "findings": [
     {
      "name": "f1",
@@ -141,7 +138,14 @@
     }
    ],
    "goal": "NotSingleOffense w",
-   "proof": "exact .differentWorks hf.f1"
+   "proof": "exact .differentWorks hf.f1",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15~s17이 파기 사유로 든 것은 범행 전체를 하나의 포괄일죄로 본 원심판단이 틀렸다는 것이고 목표가 그것이다. s14의 경합범 관계는 원칙으로만 말하고 동일한 저작물의 포괄 여지를 남겨 환송했다."
+   },
+   "same_case_doctrine": [
+    "offense_per_work"
+   ]
   }
  ]
 }

@@ -148,7 +148,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 실정법상 제약이나 제3자의 협력거부 등 부득이한 사정 때문이었을 뿐 조세회피를 꾀할 목적이 아니었음이 증명되면 규정이 적용되지 않는다고 하고, 원심이 그 목적 유무를 심리·확정하지 않았다는 이유로 파기환송했다(s7, s8). 조세회피 목적이 있었다는 판단도 없었다는 판단도 없고 증여의제 성립 여부의 결론을 내지 않았다. 등기일도 판결문에 없다(1983.5.21.은 매매계약일이다).",
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "옛 값(undetermined)과 같다. s6은 파기된 원심의 인정이지만 파기 사유는 조세회피 목적 심리 미진이고 토지·등기명의·실질 매수인에 관한 인정은 대법원이 그대로 전제로 삼았다. 검토자가 볼 점이다. 참조조문의 '법률 제4022호로 개정되기 전의 것'은 제9조 제2항(가액 평가)에 붙은 표기이고 제32조의2에는 표기가 없어, lawBefore는 some 4022로도 none으로도 옮기지 않았다.",
    "same_case_doctrine": [
     "avoidance_burden",

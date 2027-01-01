@@ -25,14 +25,12 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: priority_ends_with_sale
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "이 사건 주택에 관하여는 제1경매에서 배당받을 수 있었던 금액을 공제한 잔액의 범위에서 피고들의 임대차관계가 소외 2에게 승계되었다" -/
   f1 : w.leased = true
   /-- [s7] 원문: "이 사건 주택에 관하여는 제1경매에서 배당받을 수 있었던 금액을 공제한 잔액의 범위에서 피고들의 임대차관계가" -/
   f2 : w.premises = .dwelling
-  /-- [s7] 원문: "위 대지의 근저당권자인 원고" -/
-  f3 : w.rival = .secured
   /-- [s8] 원문: "우선변제권을 선택하여 제1경매절차에서 보증금 전액에 대하여 배당요구를 하였으나" -/
   f4 : w.priorExercise = some .demand
   /-- [s7] 원문: "제1경매로 인하여 선순위인 소외 1 명의의 근저당권과 함께 소멸하여 피고들은 낙찰인인 소외 2에 대하여" -/
@@ -46,12 +44,11 @@ theorem holding (w : World) (hf : Findings w) : PriBarred w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    rival := .secured
     priorExercise := some .demand
     priorSold := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

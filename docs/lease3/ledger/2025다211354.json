@@ -287,12 +287,16 @@
    ],
    "status": "proved",
    "model": "deposit := some 40000000\nrivalDate := some 20151013\ncorp := some .publicHousing\noccRole := some .designated\noccDelivered := some 20150327\noccRegistered := some 20150327\noccOtherUnit := true\nmultiFamily := true",
-   "note": "[약한 목표] 대항요건 구비만 말한다. 전입신고일이 없어 양수(2015. 10. 13.)와의 선후는 보지 않았다(법원도 \"대항력을 갖춘 후 양도되었다면\"이라고만 했다). 제3조 제2항은 조문이고, 다른 호실을 인도받아도 된다는 법리(s9)는 이 판결의 것이다.",
+   "note": "[약한 목표] 대항요건 구비만 말한다. 전입신고일이 없어 양수(2015. 10. 13.)와의 선후는 보지 않았다(법원도 \"대항력을 갖춘 후 양도되었다면\"이라고만 했다). 제3조 제2항은 조문이고, 다른 호실을 인도받아도 된다는 법리(s9)는 이 판결의 것이다. [강도 점검 2027-01] 제3조 제2항의 대항요건은 조문으로, 다른 호실이어도 된다는 것은 이 판결의 법리로 갈라 적었다",
    "same_case_doctrine": [
     "other_unit_multifamily"
    ],
    "goal": "CorpPerfected w",
-   "proof": "obtain ⟨x, hx, hge⟩ := hf.f9\nobtain ⟨y, hy⟩ := hf.f10\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, hf.f8, Or.inr hf.f11, x, y, hx, hy, hge⟩"
+   "proof": "obtain ⟨x, hx, hge⟩ := hf.f9\nobtain ⟨y, hy⟩ := hf.f10\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, hf.f8, Or.inr hf.f11, x, y, hx, hy, hge⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s29가 판단한 것은 다른 호실을 인도받은 입주자로 법인이 대항요건을 갖췄는지뿐이다. 양수와의 선후는 \"대항력을 갖춘 후 … 양도되었다면\"(s30)이라고만 했다"
+   }
   }
  ]
 }

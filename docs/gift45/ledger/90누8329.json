@@ -125,7 +125,7 @@
     "goal": "Target w ∧ Recorded w ∧ w.ownerDiffers ∧ (¬ w.giftTaxAvoidance ∨ ¬ w.avoidance)",
     "proof": "refine ⟨?_, ?_, ha.a1, Or.inl ha.a2⟩\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4]"
    },
-   "model": "asset := .share\nrecord := .shareRegister\nownerDiffers := True",
+   "model": "asset := .share\nrecord := .shareRegister\nownerOverall := True",
    "note": "s8은 원심 인정·판단 소개와 그 수긍을 한 문장에 담고 있다. 부분 증명은 대상 재산, 명의개서, 실제소유자, 증여세 회피 목적 없음까지다. 계열회사 처분 압력을 피하려는 목적이었다는 사정은 목적 판단의 근거이고 World에 필드가 없다. 옛 값(notDeemed)과 같다.",
    "same_case_doctrine": []
   }

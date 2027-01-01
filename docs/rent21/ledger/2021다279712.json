@@ -199,7 +199,25 @@
    "goal": "¬ SellClaim w",
    "proof": "rintro ⟨-, -, h, -⟩\nsimp [hf.f1] at h",
    "model": "approvalByTenant := some false,\npublicBuilt := some true,\napprovalDate := some 20190522",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "임대주택법",
+      "article": "제21조 제8항",
+      "quote": "그에 따른 분양전환승인 이후에도 임대사업자가 6개월 이상 분양전환에 응하지 아니하는 경우에는 임차인은 승인받은 분양전환가격에 따라 매도할 것을 청구할 수 있다",
+      "via": "2011다84335 s23"
+     },
+     {
+      "law": "임대주택법",
+      "article": "제21조 제5항",
+      "quote": "임차인(임차인대표회의)이 임차인 총수의 3분의 2 이상의 동의를 받아 직접 분양전환승인을 신청할 수 있다고 규정하고",
+      "via": "2011다84335 s23"
+     }
+    ]
+   },
+   "note": "매도청구권은 임차인이 제5항에 따라 직접 신청해 받은 승인을 전제로 한다는 조문(제8항)과, 임대사업자가 신청했다는 사실로 증명했다."
   },
   {
    "id": "2021다279712-2",

@@ -57,7 +57,7 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
+    ownerOverall := True
     reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
@@ -107,7 +107,7 @@ def model : World :=
     lawBefore := some 8828
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

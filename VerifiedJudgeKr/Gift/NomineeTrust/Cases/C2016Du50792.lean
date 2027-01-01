@@ -63,7 +63,7 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
+    ownerOverall := True
     consent := some true
     reason := .notShown }
 
@@ -120,7 +120,7 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -173,7 +173,7 @@ def model : World :=
     regDate := some 20031231
     asset := .share
     record := .shareRegister
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

@@ -61,8 +61,9 @@ structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "차임 상당의 이득을 얻고 이 사건 토지의 공유자인 원고들에게 동액 상당의 손해를 가하였다고 할 것이므로" -/
   a1 : w.gainEstablished
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : JointGainWhole w := by
-  exact ⟨hf.f1, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.jointSpecial ≠ some true → JointGainWhole w := by
+  intro h
+  exact ⟨hf.f1, ha.a1, h⟩
 
 #assert_no_extra_axioms holding
 

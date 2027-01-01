@@ -127,17 +127,31 @@
      "src": "s8",
      "quote": "이 사건 연립주택은 주택판매사업의 재고상품이라고 볼 수 없고, 이는 양도소득세과세대상인 주택에 해당하므로",
      "prop": "∀ a, w.dwelling { kind := .building, how := .built, acquired := a }",
-     "note": "대법원이 s9('원심의 위 인정과 판단은 정당하고')에서 수긍한 판단. 재고상품이 아니라 주택이라는 판단을 dwelling으로 받았다."
+     "note": "대법원이 s9('원심의 위 인정과 판단은 정당하고')에서 수긍한 판단. 재고상품이 아니라 주택이라는 판단을 dwelling으로 받았다.",
+     "disputed": true
     }
    ],
-   "goal": "¬ OneHouse w",
+   "goal": "¬ TwoHouseExcused w → ¬ OneHouse w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "obtain ⟨a, ho⟩ := hf.f4\napply not_oneHouse_of_not_single\napply not_single_of_only w { kind := .building, how := .built, acquired := a }\n· refine ⟨by simp [ho], ⟨Or.inl rfl, ?_, ?_⟩, ?_⟩\n  · exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl (ha.a1 a))\n  · intro t ht\n    simp [hf.f3] at ht\n  · intro o' ho' _\n    simpa [ho] using ho'\n· simp [TempOk, SpecialOk, MarriageOk, MergeOk, hf.f3]",
+   "proof": "intro hx\nobtain ⟨a, ho⟩ := hf.f4\nrefine not_oneHouse_of_other w (o := { kind := .building, how := .built, acquired := a }) (by simp [ho]) ⟨Or.inl rfl, ?_, ?_⟩ hx\n· exact buildingHouse_of_old (by simp [TurnedRight, hf.f3]) (by simp [LawOn, hf.f1, hf.f3]) (Or.inl (ha.a1 a))\n· intro t ht\n  simp [hf.f3] at ht",
    "model": "others := [{ kind := .building, how := .built }]",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ⟨none, ?_⟩, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]",
-   "note": "세대(원고 본인)가 양도 주택 말고 주택인 연립주택을 계속 보유하므로 1주택이 아니다. 일시적 2주택 등 특례의 부정은 판결문에 양도일이 없다는 점(w.transfer = none)에 기대어 닫혔다: 판결문은 특례를 다루지 않았다. 검토자가 볼 것. 판결문 이유는 양도 대상을 '이 사건 주택', 임대 중인 것을 '이 사건 연립주택'으로 구별해 적었다.",
-   "same_case_doctrine": []
+   "note": "세대(원고 본인)가 양도 주택 말고 주택인 연립주택을 계속 보유하므로 1주택이 아니다. 판결문 이유는 양도 대상을 \"이 사건 주택\", 임대 중인 것을 \"이 사건 연립주택\"으로 구별해 적었다. 2027-01: 일시적 2주택 등 특례의 부정을 양도일이 없다는 점에서 끌어내던 것을 목표의 가정(¬ TwoHouseExcused w)으로 드러냈다. 연립주택이 재고상품이 아니라 주택이라는 다툰 판단은 전제로 남는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단은 연립주택이 재고상품인지 주택인지뿐이고(s8~s9), 일시적 2주택 등 특례는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제15조 제1항",
+      "quote": "1세대가 국내에 1개의 주택을 소유하고 3년이상 거주하는 것으로 한다",
+      "file": "kr/소득세법/시행령.md",
+      "promulgation": "12767"
+     }
+    ]
+   }
   }
  ]
 }

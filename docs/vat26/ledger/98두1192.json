@@ -94,21 +94,22 @@
    "old_note": "면세 대상 '보험업'은 보험의 본질적 요소가 포함된 본래 의미의 보험업만을 지칭한다. 그 관련업무인 조사업무를 주된 사업으로 하는 원고는 보험업을 하는 자가 아니고, 부수 업무를 제3자가 독립적으로 영위하는 경우라 제33조 제2항의 면세 대상도 아니다. 면세로 본 원심을 파기환송했다.",
    "court_conclusion": "taxable",
    "conclusion": {
-    "src": "s11",
-    "quote": "면제대상에 관한 법리를 오해하여"
+    "src": "s10",
+    "quote": "원고는 시행령 제33조 제2항의 면세대상에도 해당하지 않는다고 할 것이다"
    },
    "findings": [
     {
      "name": "f1",
      "prop": "w.activity = .insuranceInvestigation",
-     "src": "s10",
-     "quote": "'보험업'의 관련업무에 불과한 조사업무를 주된 사업으로 하는 원고"
+     "src": "s7",
+     "quote": "피보험자 선택을 위한 보험계약 조사 및 보험금 지급을 위한 보험사고 조사의 용역"
     },
     {
      "name": "f2",
      "prop": "w.suppliesMain = false",
-     "src": "s10",
-     "quote": "원고는 '보험업'의 부수적인 용역에 불과한 보험조사용역을 주된 사업으로 하고 있고"
+     "src": "s7",
+     "quote": "원고가 1990년말경부터 소외 삼성생명보험 주식회사에게 보험에 관한 업무 중",
+     "note": "보험은 삼성생명보험이 하고 원고는 그 회사에 조사용역을 제공했다."
     },
     {
      "name": "f3",
@@ -121,19 +122,30 @@
      "prop": "∃ d, w.serviceStartDate = some d ∧ d < 20020101",
      "src": "s7",
      "quote": "1990년말경부터"
+    },
+    {
+     "name": "f5",
+     "prop": "w.sideOfMainBusiness = some false",
+     "src": "s10",
+     "quote": "보험조사용역을 주된 사업으로 하고 있고"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "coreInsurance"
+    "coreInsurance",
+    "incidentalOwnMain"
    ],
-   "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101\nserviceStartDate := some 19901231",
+   "model": "activity := .insuranceInvestigation\nsupplyDate := some 19910101\nserviceStartDate := some 19901231\nsideOfMainBusiness := some false",
    "status": "proved",
-   "goal": "¬ CoreFinance w ∧ ¬ Incidental w",
-   "proof": "have h : ¬ StartedFrom2002 w := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨_, ⟨e, he, hle⟩ | ⟨hn, _⟩⟩\n  · rw [hd] at he; cases he; exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\n  · rw [hd] at hn; cases hn\nsimp [CoreFinance, Incidental, hf.f1, hf.f2, h]",
+   "goal": "¬ CoreFinance w ∧ ¬ SideFinance w ∧ ¬ Incidental w",
+   "proof": "have h : ¬ StartedFrom2002 w := by\n  obtain ⟨d, hd, hlt⟩ := hf.f4\n  rintro ⟨_, ⟨e, he, hle⟩ | ⟨hn, _⟩⟩\n  · rw [hd] at he; cases he; exact absurd (Nat.lt_of_lt_of_le hlt hle) (Nat.lt_irrefl _)\n  · rw [hd] at hn; cases hn\nsimp [CoreFinance, SideFinance, Incidental, hf.f1, hf.f2, hf.f5, h]",
    "same_case_doctrine": [
     "coreInsurance"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10의 결론은 시행령 제33조 제1항 제10호의 보험업도, 제33조 제2항의 부수 제공도, 법 제12조 제3항의 부수 용역도 아니라는 것이고 목표가 셋을 모두 부정한다"
+   }
   }
  ]
 }

@@ -129,7 +129,7 @@
     "goal": "NameLent w ∧ Lacks w 4283 19910101",
     "proof": "refine ⟨⟨?_, ?_, ?_, ha.a1⟩, ?_⟩\n· simp [Has, hf.f1, hf.f2, hf.f3]\n· simp [Target, Lacks, hf.f1, hf.f3, hf.f4]\n· simp [Recorded, hf.f5]\n· simp [Lacks, hf.f1, hf.f3]"
    },
-   "model": "regDate := some 19850604\nasset := .building\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "regDate := some 19850604\nasset := .building\nrecord := .landRegistry\nownerOverall := True",
    "doctrines_used": [
     "avoidance_gift_tax_old"
    ],

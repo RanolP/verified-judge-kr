@@ -118,7 +118,10 @@
    ],
    "goal": "¬ CancelGround w",
    "proof": "intro h\nsimp only [CancelGround, hf.f1] at h\nrcases h with ⟨hn, _⟩ | ⟨_, _, h | h⟩\n· have := hn.1\n  rw [hf.f2] at this\n  cases this\n· simp [NoLiveSuit, hf.f3] at h\n· exact h.2 hf.f3",
-   "note": "본안의 소를 내지 않았다는 것은 신청인이 든 원인(s10)이고, 피신청인은 집행증서가 있어 소를 낼 필요가 없다고 했다(s9). 법리는 이 하급심 결정이 일반론으로 말한 것(s9)이다. 구 민사소송법 제705조 사건이며 신법에서도 같은지는 규칙이 정하지 않는다."
+   "note": "본안의 소를 내지 않았다는 것은 신청인이 든 원인(s10)이고, 피신청인은 집행증서가 있어 소를 낼 필요가 없다고 했다(s9). 법리는 이 하급심 결정이 일반론으로 말한 것(s9)이다. 구 민사소송법 제705조 사건이며 신법에서도 같은지는 규칙이 정하지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

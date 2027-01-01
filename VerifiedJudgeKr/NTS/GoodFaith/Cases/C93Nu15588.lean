@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "개별토지가격을 소급적으로 하향 경정결정한 결과" -/
+  /-- [s14] 원문: "위 조사지침 제12조의3에 근거하여 위법한 당초의 개별지가결정을 취소하고 새로운 개별지가를 결정한 것" -/
   f1 : w.ruleKind = .valuationCorrection
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by

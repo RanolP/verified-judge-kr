@@ -196,23 +196,27 @@
     "src": "s15",
     "quote": "공정이용의 법리가 인정됨을 전제로 하는 한 상고이유의 주장은 이유 없다"
    },
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s15",
-     "quote": "구 저작권법하에서",
-     "prop": "w.governedByLawBeforeFairUseClause",
-     "note": "적용 법률의 판단. 행위일은 판결문에 없다."
-    }
-   ],
-   "model": "governedByLawBeforeFairUseClause := True",
+   "assessments": [],
+   "model": "lawBefore11110 := True",
    "status": "proved",
    "goal": "NoGeneralFairUse w",
-   "proof": "exact .oldLaw ha.a1",
+   "proof": "exact .oldLaw hf.f1",
    "doctrines_used": [
     "no_general_fair_use"
    ],
-   "note": "이 판결의 법리를 그대로 쓴 한 단계 증명이다(약한 목표).",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15가 이 쟁점에서 판단한 것은 구 저작권법하에서 일반조항으로 공정이용이 인정됨을 전제로 한 상고이유가 이유 없다는 것뿐이다(제28조는 s16부터 따로 본다)."
+   },
+   "findings": [
+    {
+     "name": "f1",
+     "src": "m1",
+     "quote": "구 저작권법(2009. 3. 25. 법률 제9529호로 개정되기 전의 것)",
+     "prop": "w.lawBefore11110",
+     "note": "[s15]가 \"구 저작권법하에서\"라고 이 법을 적용한다. 2009. 3. 25. 개정 전이면 2011. 12. 2. 개정 전이다."
+    }
+   ],
    "same_case_doctrine": [
     "no_general_fair_use"
    ]
@@ -240,10 +244,17 @@
    "goal": "QuotationInapplicable w",
    "proof": "exact .wholeAttachment hf.f1",
    "doctrines_used": [
-    "quotation_subordinate"
+    "quotation_subordinate",
+    "whole_attachment"
    ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s20)이 판단한 것은 논문 복제행위가 구 저작권법 제28조의 인용에 해당하지 않는다는 것이고 목표도 그것이다."
+   },
+   "note": "법원은 \"가사 인용으로 본다 하더라도\" 정당한 범위가 아니라고도 했다(s20). 증명은 첫 이유만 쓴다.",
    "same_case_doctrine": [
-    "quotation_subordinate"
+    "quotation_subordinate",
+    "whole_attachment"
    ]
   },
   {
@@ -256,26 +267,42 @@
     "src": "s25",
     "quote": "‘사적 이용을 위한 복제’에 해당하지 않는다"
    },
-   "findings": [],
-   "model": "copiedForCorporateBusiness := True",
+   "findings": [
+    {
+     "name": "f1",
+     "src": "s19",
+     "quote": "그 대표이사이던 피고인은 ‘리프리놀 - 초록입홍합 추출 오일복합물’을 개별인정형 기능성 원료로 인정받기 위하여 저자들의 동의 없이 최신의학 Vol. 45., No. 5(2002년)에 게재되어 있던 이 사건 논문 전체를 직접 복제하여 식약청에 제출한 사실",
+     "prop": "w.copiedForProductApproval",
+     "note": "회사가 그 원료를 수입하여 판매했다는 것은 같은 문장 앞부분."
+    },
+    {
+     "name": "f2",
+     "src": "s19",
+     "quote": "인정받을 경우 이를 이용하여 제조한 제품의 판매에 있어 상당한 이익이 예상되는 사실",
+     "prop": "w.approvalMeansSalesProfit"
+    }
+   ],
+   "model": "copiedForProductApproval := True\napprovalMeansSalesProfit := True",
    "status": "proved",
    "goal": "PrivateCopyInapplicable w",
-   "proof": "exact .corporate ha.a1",
-   "doctrines_used": [
-    "corporate_copy"
-   ],
-   "same_case_doctrine": [
-    "corporate_copy"
-   ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s25",
-     "quote": "영리를 목적으로 기업 내부에서 업무상 이용하기 위하여 이루어진 것",
-     "prop": "w.copiedForCorporateBusiness",
-     "note": "복제·제출 사실([s19])에 대한 이 법원의 성격 판단. 이 판단 하나로 결론이 나오므로 판단 조건부."
-    }
-   ]
+   "proof": "exact .forProductApproval hf.f1 hf.f2",
+   "doctrines_used": [],
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s25·s26이 이 쟁점에서 판단한 것은 논문 복제행위가 구 저작권법 제30조의 사적 이용을 위한 복제에 해당하지 않는다는 것뿐이다.",
+    "basis_law": [
+     {
+      "law": "저작권법",
+      "article": "제30조",
+      "quote": "공표된 저작물을 영리를 목적으로 하지 아니하고 개인적으로 이용하거나 가정 및 이에 준하는 한정된 범위 안에서 이용하는 경우에는",
+      "file": "kr/저작권법/법률.md",
+      "promulgation": "8101"
+     }
+    ]
+   },
+   "note": "법원은 기업 내부의 업무상 이용이라는 법리(s24)와 영리 목적(s25)을 함께 들었다. 증명은 제30조 문언과 영리 목적을 보이는 사실만 쓴다.",
+   "same_case_doctrine": []
   }
  ]
 }

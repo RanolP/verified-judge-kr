@@ -22,27 +22,32 @@ namespace I2
 법원의 결론: 침해(유죄·책임 인정 방향)
 [s26] 원문: "공연권 침해에 의한 저작권법위반죄가 성립한다고 본 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: circumvented_license
+이 판결이 스스로 세운 법리로 증명함: circumvented_license, indirect_principal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s24] 원문: "무력화 장치가 사용된 사정을 모르는 노래방 영업주들로 하여금" -/
   f1 : w.usedCircumventionDevice
-  /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
-  f2 : w.karaokeRoomPlayed
   /-- [s19] 원문: "음악저작권협회로부터 신곡의 판매 수량에 관계없이 정액제로 공연행위에 대하여 허락을 받은" -/
-  f3 : w.managedByClaimant
+  f2 : w.managedByClaimant
+  /-- [s23] 원문: "이들에게 무력화 장치를 공급한 것에 불과한 피고인들" -/
+  f3 : w.suppliedCircumventionDevice
+  /-- [s24] 원문: "무력화 장치가 사용된 사정을 모르는 노래방 영업주들" -/
+  f4 : w.performersUnawareOfDevice
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "이 사건 보호조치를 통한 인증을 당연한 전제로 하고 있는 것" -/
   a1 : w.licensePremisedOnProtection
   /-- [s13] 원문: "음악저작물의 복제·배포에 관한 이용허락" -/
   a2 : w.workUndisputed
+  /-- [s23] 원문: "실제로 공연행위를 한 사람은 공소외 노래방 영업주들" -/
+  a3 : w.karaokeRoomPlayed
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance := by
-  exact ⟨.undisputed ha.a2, .managed hf.f3, .karaoke hf.f2, .circumvented ha.a1 hf.f1⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct w .performance ∧ IndirectPrincipal w := by
+  have h : UnlawfulAct w .performance := ⟨.undisputed ha.a2, .managed hf.f2, .karaoke ha.a3, .circumvented ha.a1 hf.f1⟩
+  exact ⟨h, .unawarePerformers h hf.f3 hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,13 +55,15 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : UnlawfulAct
 def model : World :=
   { World.base with
     usedCircumventionDevice := True
-    karaokeRoomPlayed := True
     managedByClaimant := True
+    suppliedCircumventionDevice := True
+    performersUnawareOfDevice := True
     licensePremisedOnProtection := True
-    workUndisputed := True }
+    workUndisputed := True
+    karaokeRoomPlayed := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

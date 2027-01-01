@@ -167,7 +167,10 @@
    "proof": "obtain ⟨d, hd, h1⟩ := hf.f5\nrefine ⟨hf.f6, fun h => ?_⟩\nrefine not_pledged_of_later hd ?_ h.1\nrw [hf.f3]\nexact Nat.lt_of_lt_of_le (by decide) h1",
    "doctrines_used": [
     "pledge_at_base"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

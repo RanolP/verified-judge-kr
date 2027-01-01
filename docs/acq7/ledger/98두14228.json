@@ -93,45 +93,59 @@
      "name": "f1",
      "src": "s9",
      "quote": "농지를 각 증여받기로 하는 내용의 증여계약을 체결하고",
-     "prop": "w.subject = .property"
+     "prop": "w.cause = .gift"
     },
     {
      "name": "f2",
      "src": "s9",
      "quote": "농지를 각 증여받기로 하는 내용의 증여계약을 체결하고",
-     "prop": "w.cause = .gift"
+     "prop": "w.buyerParty"
     },
     {
      "name": "f3",
      "src": "s9",
-     "quote": "농지를 각 증여받기로 하는 내용의 증여계약을 체결하고",
-     "prop": "w.buyerParty"
+     "quote": "원고들이 1997. 1. 20. 그 부(父) 또는 외조부가 되는 소외 1로부터",
+     "prop": "w.date = 19970120"
     },
     {
      "name": "f4",
      "src": "s9",
-     "quote": "1997. 1. 20. 그 부(父)",
-     "prop": "w.date = 19970120"
-    }
-   ],
-   "assessments": [
+     "quote": "위 소외 1과 사이에서 위 각 농지의 취득을 포기하기로 약정한 사실",
+     "prop": "w.postEvent = some .agreedRescission"
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s9",
-     "quote": "농지취득의 원인이 되는 법률행위의 효력을 발생시키는 요건은 아니므로",
-     "prop": "¬ w.contractVoid"
+     "quote": "그 등기신청서가 반려되자 위 소외 1과 사이에서 위 각 농지의 취득을 포기하기로 약정한 사실",
+     "prop": "w.postAfter = some true",
+     "note": "증여계약을 맺고 등기를 신청한 뒤의 일이다"
+    },
+    {
+     "name": "f6",
+     "src": "s9",
+     "quote": "농지취득자격증명을 발급받지 못하여",
+     "prop": "w.defect = some .noFarmCertificate"
     }
    ],
-   "goal": "Acquired w ∧ ¬ Undone w ∧ ¬ w.contractVoid",
+   "assessments": [],
+   "goal": "Acquired w ∧ ClaimStands w ∧ ¬ DefectVoids w",
    "doctrines_used": [
-    "rescission_after"
+    "gift_contract",
+    "post_rescission",
+    "farm_certificate"
    ],
-   "proof": "refine ⟨?_, ?_, ha.a1⟩ <;>\n  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
-   "model": "subject := .property\ncause := .gift\nbuyerParty := True\ndate := 19970120",
+   "proof": "refine ⟨?_, ⟨hf.f5, ?_⟩, ?_⟩\n· simp only [Acquired, hf.f1]\n  exact Or.inr hf.f2\n· simp only [hf.f4]\n  exact Or.inl (by rw [hf.f3]; decide)\n· simp [DefectVoids, hf.f6]",
+   "model": "cause := .gift\nbuyerParty := True\ndate := 19970120\npostEvent := some .agreedRescission\npostAfter := some true\ndefect := some .noFarmCertificate",
    "same_case_doctrine": [
-    "rescission_after"
+    "farm_certificate",
+    "gift_contract",
+    "post_rescission"
    ],
-   "note": "원고는 농지취득자격증명이 없어 계약의 효력이 없다고 다퉜다. a1은 그 다툼에 대한 법원의 판단을 받은 것이다(표시)."
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9가 판단한 것은 증여계약일에 취득했고, 농지취득자격증명이 없다는 것과 뒤의 포기 약정이 이를 바꾸지 못한다는 것이며 셋 다 증명했다."
+   },
+   "note": "자격증명이 없어도 계약이 효력이 있다는 원심의 판단을 전제로 받지 않고 그 법리(97다49251)에서 끌어냈다."
   }
  ]
 }

@@ -264,23 +264,39 @@
      "name": "a1",
      "src": "s10",
      "quote": "원고 1은 각 발행주식을 원고 2, 원고 3, 원고 4와 소외 1에게 명의신탁하는 약정을 체결하였고",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "이 사건 각 명의신탁에 조세회피의 목적이 없었다고 볼 수 없다",
-     "prop": "w.avoidance",
-     "note": "[추정 미번복] 법원은 목적이 없었다는 증명이 부족하다고 판단했다. 증명책임이 명의자에게 있어 조세회피 목적이 있는 것으로 받았다(rules_notes.md). 수긍: s17."
+     "prop": "w.reason = .notShown",
+     "note": "원심의 판단이고 대법원이 s17에서 수긍했다. 법문의 추정(s15)과 증명책임이 명의자에게 있다는 법리(avoidance_burden)로 규칙이 조세회피 목적이 있는 것으로 다룬다.",
+     "disputed": true
     }
    ],
    "goal": "Deemed w ∧ ¬ NoAvoidance w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "avoidance_burden"
+   ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f4\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· intro h; rcases h with h | h\n  · exact h.2 ha.a2\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nconsent := some true\nownerDiffers := True\npurposeOverall := True",
-   "note": "상고심에서 다투어진 것은 조세회피 목적이다. 조세회피 목적은 증명 부족 판단이어서 추정에 따라 w.avoidance로 받았다(a2). 본문 요건(Deemed w)은 대법원이 사안의 개요에서 인정한 사실(s10)로 증명했다. 명의개서일은 '그즈음'이라고만 되어 있어 regDate로 옮기지 않았다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f2]\n· simp [Recorded, hf.f3]\n· exact not_noAvoidance_of_avoidance w (by simp [Lacks, hf.f1]) (by simp [ha.a2])",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nconsent := some true\nownerOverall := True\nreason := .notShown",
+   "note": "상고심에서 다투어진 것은 조세회피 목적이다. 본문 요건(Deemed w)은 대법원이 사안의 개요에서 인정한 사실(s10)로 증명했다. 명의개서일은 '그즈음'이라고만 되어 있어 regDate로 옮기지 않았다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7010"
+     }
+    ]
+   }
   }
  ]
 }

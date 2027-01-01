@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 공유자(청구인)가 구하는 권리·행위의 효력이 인정된다
 [s10] 원문: "특정승계인인 원고와 위 소외 8의 공유지분에 관한 특정승계인인 피고에 대하여도 승계된다고 할 것"
+
+이 판결이 스스로 세운 법리로 증명함: pact_succession
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "공유물인 이 사건 토지의 사용수익·관리에 대한 특약을 한 사실을 인정할 수 있고" -/
   f1 : w.pact = some true
@@ -31,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.pactSuccessor = some true
   /-- [s11] 원문: "위와 같은 특약의 내용을 잘 알고 있음에도 특약 후 위 소외 8을 제외한 나머지 공유자들인 누이들로부터 그들의 공유지분을 증여받아" -/
   f3 : w.successorKnew = some true
+  /-- [s10] 원문: "위 소외 8의 공유지분에 관한 특정승계인인 피고" -/
+  f4 : w.beneficiarySuccessor = some true
 
-theorem holding (w : World) (hf : Findings w) : PactBinds w := by
-  exact ⟨hf.f1, Or.inr ⟨hf.f2, Or.inr hf.f3⟩⟩
+theorem holding (w : World) (hf : Findings w) : PactBindsBoth w := by
+  exact ⟨⟨hf.f1, Or.inr ⟨hf.f2, Or.inr hf.f3⟩⟩, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -42,10 +46,11 @@ def model : World :=
   { World.base with
     pact := some true
     pactSuccessor := some true
-    successorKnew := some true }
+    successorKnew := some true
+    beneficiarySuccessor := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -72,16 +77,17 @@ structure Findings (w : World) : Prop where
   f3 : w.pact = some true
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) : w.decidedForParty = some true → ¬ DeliveryAt 20200520 w := by
-  intro h
+theorem partial_holding (w : World) (hf : Findings w) : w.decidedForParty = some true → w.decidedForClaimant ≠ some true → ¬ DeliveryAt 20200520 w := by
+  intro h hd
   show ¬ DeliveryOld w
-  rintro ⟨-, o | o | o⟩
+  rintro ⟨-, o | o | o | o⟩
   · have := o.1
     simp [hf.f2] at this
   · have := o.2.2.2
     simp [h] at this
   · have := o.2.2.2
     simp [h] at this
+  · exact hd o.2.2
 
 #assert_no_extra_axioms partial_holding
 

@@ -143,7 +143,7 @@
    "assessments": [],
    "status": "proved",
    "model": "lawBefore := some 4803\ndecreeBefore := some 14467\nacquired := some 19840404\nothers := [{ acquired := some 19930810 }]\ncoHeirs := [{ share := 1, self := true, resident := false, headHeir := false, eldest := false }, { share := 1, self := false, resident := true, headHeir := false, eldest := true }, { share := 1, self := false, resident := false, headHeir := false, eldest := false }]",
-   "note": "약한 목표: 원고를 양도 주택의 소유자로 보지 않는다는 것까지다. 처분은 원고의 2주택을 전제로 했으므로 이것으로 처분사유가 무너진다. 비과세의 다른 요건은 법원도 따로 판단하지 않았다.",
+   "note": "약한 목표: 원고를 양도 주택의 소유자로 보지 않는다는 것까지다. 처분은 원고의 2주택을 전제로 했으므로 이것으로 처분사유가 무너진다. 비과세의 다른 요건은 법원도 따로 판단하지 않았다. 2027-01: 법원은 원고를 그 주택의 소유자로 보지 않는다는 데서 처분이 위법하다고까지 했으므로 목표는 약한 채로 둔다.",
    "same_case_doctrine": [
     "co_heir_house_sold"
    ],
@@ -151,7 +151,10 @@
    "proof": "obtain ⟨a, b, c, d, e, g, hl⟩ := hf.f6\nrefine ⟨?_, ?_, hf.f3, { share := 1, self := false, resident := true, headHeir := c, eldest := d }, ⟨⟨by simp [hl], ?_⟩, Or.inr (Or.inl ⟨rfl, ?_⟩)⟩, rfl⟩\n· simp only [On, hf.f2]\n  split\n  · next n t h1 h2 => cases h1; exact ⟨by decide, Nat.le_trans (by decide) (hf.f7 _ h2)⟩\n  · next n h1 h2 => cases h1; decide\n  · next h1 _ => cases h1\n  · next h1 _ => cases h1\n· simp only [Off, hf.f2]\n  split\n  · next n t h1 h2 => cases h1; exact Or.inl (by decide)\n  · next n h1 h2 => cases h1; decide\n  · next h1 _ => cases h1\n  · next h1 _ => cases h1\n· intro k hk\n  simp [hl] at hk\n  rcases hk with h | h | h <;> subst h <;> simp\n· intro k hk hr\n  have hm := hk.1\n  simp [hl] at hm\n  rcases hm with h | h | h <;> subst h <;> simp_all",
    "doctrines_used": [
     "co_heir_house_sold"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

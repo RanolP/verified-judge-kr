@@ -71,8 +71,11 @@ inductive Applicant
   | heir
   /-- 보전처분 집행 뒤 목적물의 소유권 등 물권을 취득한 사람. -/
   | transferee
-  /-- 채무자, 목적물의 소유자 등 다른 사람의 권리를 대위하여 신청했다. -/
+  /-- 채무자의 채권자가 채무자의 권리를 대위하여 신청했다. -/
   | subrogee
+  /-- 채무자에게 등기를 넘겼다가 말소판결을 받아 확정된 전 소유자의 채권자가, 그 전 소유자의 권리를 대위하여 신청했다.
+  전 소유자는 보전처분의 채무자가 아니고 아직 말소등기를 마치지 않았다. -/
+  | subrogeeOfFormerOwner
   /-- 위 양수인에 대한 채권자가 자기 이름으로 신청했다. -/
   | transfereeCreditor
   /-- 물권 없이 채권만 가진 사람 그 밖의 제3자가 자기 이름으로 신청했다. -/
@@ -142,8 +145,8 @@ inductive Circumstance
   | suitDismissed
   /-- 본안의 소가 본안에 관한 종국판결 전에 취하되었거나 취하간주되었다. -/
   | suitWithdrawn
-  /-- 본안에서 실체법상 이유로 패소판결을 받은 뒤 소를 취하해 같은 소를 다시 낼 수 없게 되었다
-  (재소금지: 민사소송법 제267조 제2항, 옛 제240조 제2항). -/
+  /-- 본안에서 채권자가 패소한 종국판결(본안에 관한 것)이 선고된 뒤 상급심에서 그 소를 취하했다. 그 때문에 같은 소를 다시 낼 수 없는지는
+  적지 않는다(`Changed`가 본다). -/
   | withdrawnAfterLoss
   /-- 채권자가 확정판결 등 집행권원을 얻어 본집행을 할 수 있는데 하지 않고 있다. -/
   | titleUnused
@@ -153,9 +156,12 @@ inductive Circumstance
   | earlierJudgment
   /-- 그 밖의 경위로 피보전권리가 소멸했거나 처음부터 없었다. -/
   | claimGone
-  /-- 피보전권리로 특정된 채권을 채무자가 모두 변제했다(채권자에게 다른 권리가 남았는지는 묻지 않는다).
+  /-- 채무자가 채권자의 어떤 채권을 모두 변제했다. 보전처분의 피보전권리가 그 채권뿐인지는 `onlyPaidSecured`로 따로 받는다.
   원금이나 그 지연손해금이 남았으면 여기에 적지 않는다(`EffectRemains`가 본다). -/
   | securedPaid
+  /-- 피보전채권 가운데 본안의 확정판결이 지급을 명한 부분에 관하여, 채무자가 채권자의 수령거절을 이유로 그 원금과 그때까지의 지연손해금
+  전액을 변제공탁했다. -/
+  | securedDeposited
   /-- 본안에서 채권자의 청구를 실체법상 이유로 기각한 판결이 확정되었고, 판결 이유가 이렇다.
   `base`: 피보전권리가 생길 기초인 계약 등의 법률관계는 인정했다.
   `pending`: 청구권을 생기게 할 일(이행불능 등)이 아직 일어나지 않았다는 것이 기각 이유다. -/
@@ -215,8 +221,12 @@ inductive Stage
   | mergedTooLate
   /-- 본집행이 끝났다. -/
   | finished
-  /-- 가처분의 피보전권리에 기한 등기까지 마쳤다. -/
-  | achieved
+  /-- 채권의 본압류·추심명령을 받은 채권자가 채권을 추심해 추심신고를 했고, 집행법원이 충당관계를 조사해 집행력 있는 정본에 변제의
+  취지를 적어 돌려주는 조치까지 마쳤다. -/
+  | collected
+  /-- 가처분의 집행 뒤 가처분권자가 그 가처분에 터잡아 피보전권리인 이전등기청구권에 기한 소유권이전등기를 마쳤다.
+  `whole`: 가처분 목적물 전부에 마쳤다. `excess`: 그 등기 가운데 피보전권리를 넘거나 피보전권리가 소멸한 뒤에 마쳐 부적법한 부분이 있다. -/
+  | registered (whole excess : Bool)
   /-- 다른 채권자의 경매절차에서 매각되어 가압류등기가 말소됐다. -/
   | erasedBySale
   /-- 경매가 아닌 사유(가등기에 기한 본등기 등)로 가압류등기가 직권말소됐다. -/
@@ -286,7 +296,7 @@ structure World where
   duty : Option Duty
   /-- 보전처분 재판이 채권자에게 고지된 날(판결이면 선고된 날). -/
   notified : Option Date
-  /-- 위반이나 불이행으로 집행이 필요하게 된 날. -/
+  /-- 위반이나 불이행으로 집행이 필요하게 된 날. 채무자의 태도를 평가해 정한 날이면 `Assessments`에 적는다. -/
   needFrom : Option Date
   /-- 집행에 착수한 날(간접강제는 신청한 날). -/
   execOn : Option Date
@@ -336,6 +346,13 @@ structure World where
   revocation : Option Revocation := none
   /-- 본안판결 등으로 존재가 인정되고 소멸하지 않은 채권의 부분들. -/
   leftParts : List ClaimPart := []
+  /-- [평가] 그 쟁점이 기댄 법리가 "특별한 사정이 없는 한"이라고 남겨 둔 특별한 사정이 있다. 쓰는 규칙: `ValidOrder`(2주보다 짧은 제소기간을
+  정할 사정), `NoSuit`의 전 채권자 확정판결, `EffectRemains`. -/
+  exceptional : Prop := False
+  /-- [평가] 채권자가 집행권원을 얻었어도 채권의 실현·회수의사가 있었음이 명백하지 않다(2013마1412). -/
+  willUnclear : Prop := False
+  /-- [평가] 보전처분의 피보전권리는 채무자가 변제한 그 채권뿐이고, 채권자의 다른 권리는 피보전권리에 들지 않는다. -/
+  onlyPaidSecured : Prop := False
 
 /-! ## 기간 계산
 
@@ -399,8 +416,8 @@ def OldOrderRegime (w : World) : Prop :=
   w.citedAct = some .procedure
 
 /-- 기준시에 살아 있는 본안의 소가 없다. 취하·각하는 서류를 내지 않은 것으로 본다(제287조 제4항).
-[법리] 취하간주와 소각하 확정은 구법에서도 소를 제기하지 않은 것과 같다(99다50064).
-청구기초가 같은 별소를 그 전에 냈더라도 마찬가지다(2008마332).
+[법리 deemed_no_suit] 취하간주와 소각하 확정은 구법에서도 소를 제기하지 않은 것과 같다(99다50064).
+[법리 withdrawal_refile] 청구기초가 같은 별소를 그 전에 냈더라도 마찬가지다(2008마332). 그래서 그런 별소가 있는지는 묻지 않는다.
 [법리] 이미 강제집행의 기초가 되는 집행권원이 있으면 다시 본안의 소를 제기할 필요가 없다(95카단8516, 구법의 하급심).
 신법은 서류를 내지 않은 것 자체를 불이행으로 하므로(`ProofMissed`) 신법에서 어떤지는 정하지 않는다. -/
 def NoLiveSuit (w : World) : Prop :=
@@ -423,31 +440,33 @@ def PeriodOver (w : World) : Prop :=
   (∃ d, w.suitOn = some d ∧ PastOrder w d) ∨ (∃ d, w.proofOn = some d ∧ PastOrder w d)
 
 /-- 기간 안에 증명서류를 내지 않았다(제287조 제3항).
-[법리] 기간 안에 소를 제기했어도 서류를 기간 뒤에 냈으면 불이행이다(2003마793).
-소를 기간 뒤에 제기했으면 서류도 기간 안에 낼 수 없다. 일부 청구 뒤 기간이 지나 확장한 부분도 같다(2008마260). -/
+[법리 proof_in_period] 기간 안에 소를 제기했어도 서류를 기간 뒤에 냈으면 불이행이다(2003마793, 2008마332).
+소를 기간 뒤에 제기했으면 서류도 기간 안에 낼 수 없다.
+[법리 partial_claim] 기간이 지난 뒤 청구취지의 확장·변경으로 추가한 부분도 같다(2008마260, 2023마7931). -/
 def ProofMissed (w : World) : Prop :=
   w.proofInTime = some false ∨ (∃ d, w.suitOn = some d ∧ PastOrder w d) ∨ (∃ d, w.proofOn = some d ∧ PastOrder w d)
 
-/-- 제소명령의 기간이 2주 이상이다(제287조 제2항). [법리] 2주보다 짧으면 그 명령은 무효다(부산고법 2007라298.
-판결의 "특별한 사정이 없는 한"이라는 유보는 옮기지 않았다). -/
+/-- 제소명령이 유효하다: 그 기간이 2주 이상이다(제287조 제2항). [법리 short_order_void] 2주보다 짧으면 특별한 사정이 없는 한 그 명령은
+무효다(부산고법 2007라298). 특별한 사정은 `exceptional`로 받는다. -/
 def ValidOrder (w : World) : Prop :=
   match w.orderDays with
-  | some n => 14 ≤ n
+  | some n => 14 ≤ n ∨ w.exceptional
   | none => False
 
 /-- 소를 낸 사람이 채권자도 그 승계인도 아니다.
-[법리] 피보전채권 양수인은 대항요건을 갖추지 못했어도 제소명령을 받은 지위를 승계한다(2014마1284). -/
+[법리 assignee_suit] 피보전채권 양수인은 대항요건을 갖추지 못했어도 제소명령을 받은 지위를 승계한다(2014마1284). -/
 def WrongSuer (w : World) : Prop := w.suer = some .stranger
 
 /-- 제소명령 불이행으로 취소할 사유가 있다.
-구법에서는 기간이 지났어도 사실심 변론종결 때까지 본안의 소를 제기하면 취소를 면한다([법리] 90다8541).
+구법에서는 기간이 지났어도 사실심 변론종결 때까지 본안의 소를 제기하면 취소를 면한다([법리 late_suit_old_law] 85다카1668, 90다8541).
 소를 제기하지 않고 집행권원이 있는 경우에는 소를 낸 사람을 따지지 않는다. -/
 def OrderDefault (w : World) : Prop :=
   (NewOrderRegime w ∧ ValidOrder w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ ProofMissed w ∨ WrongSuer w)) ∨
   (OldOrderRegime w ∧ PeriodOver w ∧ (NoLiveSuit w ∨ (WrongSuer w ∧ w.suitState ≠ some .titled)))
 
 /-- 제소명령이 채권자에게 적법하게 송달되었다(송달받은 사람만 본다).
-[법리] 보전처분 신청절차에서 이루어진 소송위임의 효력은 제소명령 신청사건에도 미치므로, 그 대리인에게 한 송달은 적법하다(2003마1209). -/
+[법리 order_counsel_service] 보전처분 신청절차에서 이루어진 소송위임의 효력은 제소명령 신청사건에도 미치므로, 그 대리인에게 한 송달은
+적법하다(2003마1209). 보전처분취소 사건에는 미치지 않는다(2026마6782)는 것은 이 규칙이 다루지 않는다. -/
 def ServiceValid (w : World) : Prop :=
   w.orderServedTo = some .creditor ∨ w.orderServedTo = some .applicationCounsel
 
@@ -464,7 +483,9 @@ def ServiceValid (w : World) : Prop :=
 1990. 9. 1. 전에는 이 취소사유가 없었다. 그 전에 집행한 보전처분에 미치는지는 법률 제4201호 부칙 제4조·제6조로 갈릴 수
 있어 `coversBefore1990`으로 받는다. -/
 
-/-- 날짜 `e`에 시작한 제소기간의 햇수. -/
+/-- 날짜 `e`에 시작한 제소기간의 햇수. 2002. 7. 1. 전에 시작한 기간은 종전 규정에 따르고(민사집행법 부칙 제6627호 제4조), 그 규정은
+10년이다(구 민사소송법 제706조 제2항). 그 뒤는 5년(민사집행법 제288조 제4항), 2005. 7. 28.부터는 3년(제288조 제1항 제3호)이다.
+[법리 period_by_start] 2005. 7. 28. 앞뒤도 기간이 진행되기 시작한 때로 가른다(2010마1987). -/
 def suitYears (w : World) (e : Date) : Nat :=
   if e < 20020701 then 10
   else if e < 20050728 then 5
@@ -482,7 +503,8 @@ theorem suitYears_three (w : World) {e : Date} (h : 20050728 ≤ e) (hf : w.form
   have h1 : ¬ e < 20020701 := Nat.not_lt.mpr (Nat.le_trans (by decide) h)
   simp [suitYears, h1, Nat.not_lt.mpr h, hf]
 
-/-- 제소기간이 `e`에 시작했다. -/
+/-- 제소기간이 `e`에 시작했다. [법리 inaction_notice] 부작위를 명하는 가처분은 고지로 집행된 것과 같은 상태에 이르러 그때부터 기간이
+진행된다(2010마1987). 고지 때 위반행위가 계속되고 있었으면 다르므로 그 상태(`execAtNotice`)는 판단으로 받는다. -/
 def StartsOn (w : World) (e : Date) : Prop :=
   match w.start with
   | some (.executed d) => e = d
@@ -490,40 +512,48 @@ def StartsOn (w : World) (e : Date) : Prop :=
   | none => False
 
 /-- 집행 뒤 정해진 기간 동안 본안의 소를 제기하지 않았다.
-* [법리] 기간이 지난 뒤에 소를 제기해도 취소를 막지 못한다(99다37887).
-* [법리] 집행 전에 이미 본안의 소를 제기했으면 해당하지 않는다(2020마7039).
-* [법리] 채권자가 채권의 실현·회수의사를 분명히 갖고 기간 안에 청구기초가 같은 집행권원을 얻었으면 해당하지 않는다
-  (2013마1412). 회수의사는 `sameBasis`와 따로 묻지 않는다(판결보다 넓을 수 있다).
-* [법리] 채권자가 집행 전에 확정된 전 채권자의 판결을 승계했으면 해당하지 않는다(2020마7039).
+* [법리 no_cure] 기간이 지난 뒤에 소를 제기해도 취소를 막지 못한다(99다37887).
+* [법리 earlier_suit] 집행 전에 이미 본안의 소를 제기했으면 해당하지 않는다(2020마7039).
+* [법리 other_title] 채권자가 채권의 실현·회수의사를 분명히 갖고 기간 안에 청구기초가 같은 집행권원을 얻었으면 해당하지 않는다
+  (2013마1412). 회수의사가 명백하지 않은 때는 `willUnclear`로 남긴다.
+* [법리 predecessor_judgment] 채권자가 집행 전에 확정된 전 채권자의 판결을 승계했으면 특별한 사정(`exceptional`)이 없는 한 해당하지
+  않는다(2020마7039).
+* [법리 admin_suit_not_main] 행정소송은 본안의 소가 아니므로 `suit`로 적지 않는다(2010마1987).
 * `suit d`는 그 소가 나중에 취하·각하됐는지 묻지 않는다. 그렇게 끝난 소면 `suit`로 적지 않는다. -/
 def NoSuit (w : World) : Prop :=
   ∃ e, StartsOn w e ∧ (19900901 ≤ e ∨ w.coversBefore1990) ∧
     match w.action with
     | some (.suit d) => AfterYears e (suitYears w e) d
-    | some (.title d) => (AfterYears e (suitYears w e) d ∨ ¬ w.sameBasis) ∧ w.noSuitThroughout
+    | some (.title d) => (AfterYears e (suitYears w e) d ∨ ¬ w.sameBasis ∨ w.willUnclear) ∧ w.noSuitThroughout
     | some (.noneThrough d) => AfterYears e (suitYears w e) d
     | some (.noneFor n) => suitYears w e ≤ n ∨ w.noSuitThroughout
-    | some (.predecessorFinal j) => ¬ (j < e) ∧ w.noSuitThroughout
+    | some (.predecessorFinal j) => (¬ (j < e) ∨ w.exceptional) ∧ w.noSuitThroughout
     | none => False
 
 /-! ## 사정변경: 제288조 제1항 제1호, 구 민사소송법 제706조 제1항 -/
 
 /-- 내세운 사정이 사정변경에 해당한다.
-* 본안 패소 확정은 해당한다(63다354, 2004다53715). 장래 청구권이 아직 발생하지 않았다는 이유뿐이면 아니다(2003다18005).
+* [법리 lost_final] 본안 패소 확정은 해당한다(63다354, 94다42211). 장래 청구권이 아직 발생하지 않았다는 이유뿐이면 아니다(2003다18005).
+* [법리 no_diversion] 그 보전처분을 피보전권리와 다른 권리(다른 사람의 권리를 대위해 주장하는 것을 포함한다)의 보전에 유용할 수 없으므로
+  (74다2151, 2004다53715), 채권자가 나중에 그런 권리로 다시 소를 낼 수 있는지는 묻지 않는다.
 * 확정 전 패소는 상급심에서 취소될 염려가 없어야 한다(4294민상648, 62다575).
 * 종국판결 전의 취하·취하간주만으로는 안 되고 보전의사를 포기했다고 볼 사정이 있어야 한다(97다47637).
 * 소각하만으로는 안 된다(2004다53715, 94다42211). 흠을 보정해 다시 제기할 수 없거나 보전의사를 포기했으면 해당한다.
-* 패소판결 뒤 소를 취하해 다시 제소할 수 없게 되면 해당한다(98다12287).
+* [법리 withdrawn_after_loss] 본안에 관한 종국판결 뒤 소를 취하하면 같은 소를 제기하지 못하고(민사소송법 제267조 제2항, 옛 제240조 제2항),
+  그래서 본안에서 패소한 채권자가 소를 취하하면 해당한다(98다12287).
 * 집행권원을 얻고도 본집행을 하지 않으면 다른 사정이 없는 한 보전의 필요성이 없어진다(90다카25246, 2007마340, 2006다24568).
 * 가압류할 채권이 없다는 것은 취소사유가 아니다(98다63100).
-* 보전처분 전에 있던 제3자들의 확정판결만으로는 사정변경이 아니다(2011마1258).
-* 피보전권리가 변제로 소멸하면 해당하고, 보전처분을 다른 권리의 보전에 유용할 수 없다(93므1259).
-* 장래 발생할 권리를 피보전권리로 한 때, 본안판결이 기초 법률관계는 인정하면서 청구권이 아직 발생하지 않았다는 이유로 기각한
+* [법리 earlier_judgment] 보전처분 전에 있던 제3자들의 확정판결만으로는 사정변경이 아니다(2011마1258).
+* [법리 paid_no_diversion] 피보전권리가 변제로 소멸하면 해당하고, 보전처분을 다른 권리의 보전에 유용할 수 없다(93므1259, 2004다53715).
+  피보전권리가 변제된 그 채권뿐인지는 `onlyPaidSecured`로 받는다. 채권자가 변제를 받지 않아 채무 전액을 변제공탁하면 채무를 면하므로
+  (민법 제487조) 변제한 것과 같다.
+* [법리 future_claim_reason] 장래 발생할 권리를 피보전권리로 한 때, 본안판결이 기초 법률관계는 인정하면서 청구권이 아직 발생하지 않았다는 이유로 기각한
   것이면 해당하지 않는다(2003다18005). 기각 이유가 다르면 본안 패소 확정과 같다.
-* 해제는 제3자의 권리를 해하지 못한다(민법 제548조 제1항 단서). 해제 전에 채무자의 책임재산이 된 목적물을 가압류한 채권자도
+* [법리 rescission_third_party] 해제는 제3자의 권리를 해하지 못한다(민법 제548조 제1항 단서). 해제 전에 채무자의 책임재산이 된 목적물을 가압류한 채권자도
   제3자다(99다40937). 말소청구권을 보전하는 가처분이 앞서 있으면 다르고(2003다33004), 해제 뒤에 집행했으면 제3자인지를 따로 본다.
-* 토지거래허가 전의 매매에 기한 소유권이전등기청구권은 가처분의 피보전권리가 될 수 없고(96다54164), 나중에 허가를 받아도 그 가처분이
-  온전해지지 않아 피보전권리 없음이 분명한 경우다(2010마818). -/
+* [법리 land_permit_claim] 토지거래허가 전의 매매에 기한 소유권이전등기청구권은 가처분의 피보전권리가 될 수 없고(96다54164), 나중에 허가를 받아도 그 가처분이
+  온전해지지 않아 피보전권리 없음이 분명한 경우다(2010마818). [법리 claim_gone] 피보전권리 없음이 분명하게 된 것도 사정변경이다
+  (67다1057, 2014마1379). -/
 def Changed (w : World) : Prop :=
   match w.circumstance with
   | some .lostFinal => ¬ w.notYetAccrued
@@ -535,7 +565,8 @@ def Changed (w : World) : Prop :=
   | some .targetAbsent => False
   | some .earlierJudgment => False
   | some .claimGone => w.claimExtinguished
-  | some .securedPaid => True
+  | some .securedPaid => w.onlyPaidSecured
+  | some .securedDeposited => True
   | some (.lostFinalFor base pending) => ¬ (w.securedOnEvent = true ∧ base = true ∧ pending = true)
   | some (.saleRescinded attached rescinded) =>
     (w.injunctionFirst = true ∨ rescinded ≤ attached) ∧ w.rescissionBinds
@@ -543,11 +574,12 @@ def Changed (w : World) : Prop :=
   | none => False
 
 /-- 보전처분의 효력이 남은 채권에 미친다. 보전처분에 피보전채권액으로 적힌 액의 범위 안에서다.
-[법리] 본안에서 피보전채권의 일부만 인정돼도, 인정되는 나머지와 청구기초가 같은 채권에는 보전의 효력이 미친다(95다22788, 2006다24568).
-원금채권과 그 지연손해금채권은 청구기초가 같다(95다22788). 피보전채권으로 적힌 원금이 일부라도 남은 때로 한정한다
-(모두 변제됐으면 유용할 수 없다, 93므1259). "특별한 사정"은 보지 않는다. 신청인이 든 다른 사정까지 없다는 말은 아니므로 약한 목표다. -/
+[법리 same_basis_effect] 피보전권리와 청구기초가 같은 권리에는 보전의 효력이 미친다(81다1223, 92다24325). 본안에서 피보전채권의 일부만
+인정돼도 특별한 사정(`exceptional`)이 없는 한 인정되는 나머지와 청구기초가 같은 채권에 미친다(2006다24568).
+[법리 principal_interest] 원금채권과 그 지연손해금채권은 청구기초가 같다(95다22788). 피보전채권으로 적힌 원금이 일부라도 남은 때로
+한정한다(모두 변제됐으면 유용할 수 없다, 93므1259). 신청인이 든 다른 사정까지 없다는 말은 아니다. -/
 def EffectRemains (w : World) : Prop :=
-  .namedPrincipal ∈ w.leftParts ∧ ∀ p ∈ w.leftParts, p = .namedPrincipal ∨ p = .delayInterest ∨ w.sameBasis
+  ¬ w.exceptional ∧ .namedPrincipal ∈ w.leftParts ∧ ∀ p ∈ w.leftParts, p = .namedPrincipal ∨ p = .delayInterest ∨ w.sameBasis
 
 /-! ## 특별사정: 제307조, 구 민사소송법 제720조 -/
 
@@ -569,11 +601,14 @@ def CancelGround (w : World) : Prop :=
 
 /-- 신청할 자격이 있다.
 * 채무자와 일반승계인은 할 수 있다.
-* [법리] 목적물의 물권을 취득한 양수인은 제288조의 취소를 신청할 수 있다(2014마1413, 2010마818). 특별사정에 의한 취소는
+* [법리 transferee] 목적물의 물권을 취득한 양수인은 제288조의 취소를 신청할 수 있다(2014마1413, 2010마818). 특별사정에 의한 취소는
   채무자와 일반승계인만 신청할 수 있다(4294민상1430).
-* [법리] 양수인에 대한 채권자는 제288조 제1항 후문의 이해관계인이다(2014마1413).
-* [법리] 제소명령과 취소는 대위하여 신청할 수 있으나 이의신청은 대위할 수 없다(93마1655, 2011마1258, 67다267).
-* 그 밖의 제3자는 본안 미제소를 이유로 할 때 이해관계인이어야 하고, 사정변경을 직접 주장할 수 없다(2011마1258).
+* [법리 transferee_creditor] 양수인에 대한 채권자는 제288조 제1항 후문의 이해관계인이다(2014마1413).
+* [법리 subrogation] 채무자의 제소명령 신청권과 취소신청권은 대위하여 행사할 수 있다(93마1655, 2011마1258).
+* [법리 subrogation_objection] 이의신청은 대위할 수 없다(67다267, 93마1655).
+* [법리 subrogation_former_owner] 채무자를 상대로 말소판결을 받은 전 소유자를 대위하여 사정변경에 따른 취소를 신청할 수 있다(2011마1258).
+* [법리 outsider_changed] 그 밖의 제3자는 제288조 제1항이 이해관계인에게 연 본안 미제소를 이유로 할 때만 신청할 수 있고, 사정변경을
+  직접 주장할 수 없다(2011마1258).
 * 말한 판결을 찾지 못한 경우는 `standingOpen`으로 받는다: 양수인의 제소명령 취소신청과 이의신청(소송참가),
   특별사정 취소의 대위, 양수인의 채권자가 다른 사유를 드는 경우. -/
 def Standing (w : World) : Prop :=
@@ -588,24 +623,30 @@ def Standing (w : World) : Prop :=
   | some .subrogee =>
     w.remedy = some .cancel ∧ (w.ground = some .order ∨ w.ground = some .noSuit ∨ w.ground = some .changed ∨
       w.standingOpen)
+  | some .subrogeeOfFormerOwner => w.remedy = some .cancel ∧ (w.ground = some .changed ∨ w.standingOpen)
   | some .outsider => w.remedy = some .cancel ∧ w.ground = some .noSuit ∧ w.interested
   | none => False
 
 /-! ## 취소를 구할 이익 -/
 
 /-- 취소를 구할 이익이 없다.
-* [법리] 본압류로 이행되어 본집행이 유효하게 진행 중이거나 끝났다(2004다54725, 2008마950).
+* [법리 merged] 본압류로 이행되어 본집행이 유효하게 진행 중이다(2004다54725, 2008마950).
+  [법리 merged_finished] 그 강제집행이 끝난 때에는 더욱 그렇다(2004다54725).
+  [법리 collection_ends] 추심·추심신고에 이어 집행법원이 정본에 변제의 취지를 적어 돌려주는 등의 조치를 하면 채권집행은 끝난다
+  (2004다54725, 민사집행법 제236조 제1항).
   배당요구 종기 뒤의 이중경매신청으로 이행된 때는 선행 경매가 취하·취소되는 등 특별한 사정이 없으면 이익이 있다(2013마1412).
-* [법리] 피보전권리에 기한 등기까지 마쳐 가처분의 목적을 달성했다(2005다14779).
+* [법리 achieved] 가처분에 터잡아 피보전권리에 기한 이전등기를 목적물 전부에 마치면 가처분은 목적을 달성했고, 그 가운데 부적법한 부분이
+  있어도 같다(2005다14779). 일부에만 마친 때는 정하지 않는다(`otherMoot`).
 * [법리] 다른 경매절차의 매각으로 등기가 말소돼도 가압류결정의 효력은 남아 특별한 사정이 없으면 이익이 있다(2018마1006).
-* 경매개시결정을 취소하는 결정은 확정되어야 효력이 있고(민사집행법 제17조 제2항) 즉시항고할 수 있다(제86조 제3항). 그래서 취소결정이
+* [법리 merged_revocation] 경매개시결정을 취소하는 결정은 확정되어야 효력이 있고(민사집행법 제17조 제2항) 즉시항고할 수 있다(제86조 제3항). 그래서 취소결정이
   확정되지 않았거나 뒤집혔으면 본집행은 유효하게 진행 중이다(2008마950).
 * 이 사정들만으로는 "이익이 있다"가 확정되지 않는다. 다른 사정(`otherMoot`)이 없다는 구절이 있어야 한다. -/
 def NoInterest (w : World) : Prop :=
   match w.stage with
   | some .merged => True
   | some .finished => True
-  | some .achieved => True
+  | some .collected => True
+  | some (.registered whole _) => whole = true ∨ w.otherMoot
   | some .standing => w.otherMoot
   | some .mergedTooLate => w.otherMoot
   | some .erasedBySale => w.otherMoot
@@ -614,14 +655,15 @@ def NoInterest (w : World) : Prop :=
   | none => False
 
 /-- 보전처분의 단계만으로 취소를 구할 이익이 없어진다.
-[법리] 가압류등기가 직권말소돼도 가압류결정의 효력은 그대로 남아, 집행의 존속 여부에 관계없이 취소를 신청할 수 있다(2018마1006은 경매 매각으로
+[법리 erased_not_moot] 가압류등기가 직권말소돼도 가압류결정의 효력은 그대로 남아, 집행의 존속 여부에 관계없이 취소를 신청할 수 있다(2018마1006은 경매 매각으로
 말소된 때다. 그 밖의 사유로 직권말소된 때까지는 2020카단50162 s26의 말이다).
 다른 특별한 사정(`otherMoot`)은 보지 않으므로 부정은 약한 목표다. -/
 def StageMoots (w : World) : Prop :=
   match w.stage with
   | some .merged => True
   | some .finished => True
-  | some .achieved => True
+  | some .collected => True
+  | some (.registered whole _) => whole = true
   | some .mergedRevoked => w.revocation = some .pending ∨ w.revocation = some .overturned
   | some .standing => False
   | some .mergedTooLate => False
@@ -632,8 +674,8 @@ def StageMoots (w : World) : Prop :=
 /-! ## 집행기간: 제292조 제2항, 구 민사소송법 제708조 제2항 -/
 
 /-- 2주의 집행기간이 `d`에 시작한다.
-[법리] 부작위 가처분은 위반한 때부터, 고지 전부터 위반이 계속되면 고지된 날부터 센다. 계속되는 작위는
-불이행으로 간접강제가 필요하게 된 때부터 센다(2010마985, 99마6107).
+[법리 exec_start] 부작위 가처분은 위반한 때부터, 고지 전부터 위반이 계속되면 고지된 날부터 센다(2010마985).
+[법리 exec_start_continuing] 계속되는 작위는 불이행으로 간접강제가 필요하게 된 때부터 센다(99마6107, 2010마985).
 82마카50은 단순한 부작위 가처분에 이 규정이 준용되지 않는다고 했다. 더 나중의 2010마985를 따랐다. -/
 def ExecStarts (w : World) (d : Date) : Prop :=
   match w.duty with
@@ -643,8 +685,8 @@ def ExecStarts (w : World) (d : Date) : Prop :=
   | some .continuing => w.needFrom = some d ∧ ∃ n, w.notified = some n ∧ n ≤ d
   | none => False
 
-/-- 2주를 넘겨 집행했다. [법리] 보전처분 절차의 화해권고결정에는 이 제한이 없다(2022마5873).
-가처분결정과 동시에 한 간접강제결정으로 배상금을 집행하는 데에도 없다(2008마1608.
+/-- 2주를 넘겨 집행했다(제292조 제2항). [법리 settlement_no_limit] 보전처분 절차의 화해권고결정에는 이 제한이 없다(2022마5873).
+[법리 joint_compulsion] 가처분결정과 동시에 한 간접강제결정으로 배상금을 집행하는 데에도 없다(2008마1608.
 판결은 부대체적 작위를 명한 가처분에 관한 것이다). -/
 def ExecLate (w : World) : Prop :=
   w.basis = some .order ∧ ∃ d x, ExecStarts w d ∧ w.execOn = some x ∧ AfterDays d 14 x
@@ -791,6 +833,18 @@ example : ¬ EffectRemains { World.base with leftParts := [.namedPrincipal, .oth
 
 /-- 송달: 다른 사람에게 한 송달은 이 법리로 적법하지 않다. -/
 example : ¬ ServiceValid { World.base with orderServedTo := some .other } := by simp [ServiceValid]
+
+/-- 2주보다 짧은 제소기간: 특별한 사정이 있으면 유효할 수 있다. -/
+example : ¬ ValidOrder { World.base with orderDays := some 10 } ∧
+    ValidOrder { World.base with orderDays := some 10, exceptional := True } := by
+  simp [ValidOrder, World.base]
+
+/-- 변제한 채권 말고 다른 피보전권리가 있으면 변제만으로는 사정변경이 서지 않는다. -/
+example : ¬ Changed { World.base with circumstance := some .securedPaid } := by simp [Changed, World.base]
+
+/-- 가처분에 터잡은 등기가 목적물 일부에만 마쳐졌으면 취소를 구할 이익이 없다고 하지 못한다. -/
+example : ¬ NoInterest { World.base with stage := some (.registered false false) } ∧
+    NoInterest { World.base with stage := some (.registered true true) } := by simp [NoInterest, World.base]
 
 /-- 단계를 모르면 이익이 있다고도 없다고도 하지 못한다. -/
 example : (¬ ∀ w : World, StageMoots w) ∧ ¬ ∀ w : World, ¬ StageMoots w :=

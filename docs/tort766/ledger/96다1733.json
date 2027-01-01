@@ -246,7 +246,8 @@
      "src": "s21",
      "quote": "이 사건 사고로 인한 손해배상청구의 소가 그 시효가 완성되기 이전에",
      "prop": "∀ d, w.holdersSuit = some d → Alive w d",
-     "note": "날짜가 없어 법원의 판단으로 받았다. 상고이유는 뒤에 지분을 양수한 공동소송참가인들의 지분 부분이 따로 시효로 소멸했다는 것이다."
+     "note": "날짜가 없어 법원의 판단으로 받았다. 상고이유는 뒤에 지분을 양수한 공동소송참가인들의 지분 부분이 따로 시효로 소멸했다는 것이다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -260,7 +261,10 @@
    "goal": "JointInterrupted w",
    "proof": "obtain ⟨d, hd⟩ := hf.f3\nexact ⟨hf.f1, hf.f2, hf.f4, d, hd, ha.a1 d hd⟩",
    "model": "jointMiningClaim := true\nholdersSuit := some 19930101\njoinedAfterSuit := true",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => alive_of_not_runOut ?_ ?_⟩⟩\n· intro ⟨_, k, hk, _⟩; exact hk\n· intro ⟨_, k, hk, _⟩; exact hk"
+   "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, rfl⟩, rfl⟩, ⟨fun d _ => alive_of_not_runOut ?_ ?_⟩⟩\n· intro ⟨_, k, hk, _⟩; exact hk\n· intro ⟨_, k, hk, _⟩; exact hk",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

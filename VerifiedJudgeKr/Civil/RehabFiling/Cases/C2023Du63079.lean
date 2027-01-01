@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 실권되지 않았다
 [s28] 원문: "피고의 이 사건 조세채권은 회생계획 인가결정으로 실권되지 않았다고 보아야 한다"
 
-이 판결이 스스로 세운 법리로 증명함: due_process_tax
+이 판결이 스스로 세운 법리로 증명함: due_process_tax, knew_contested
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s26] 원문: "채무자회생법 제40조 제1항 제3호에 따르면" -/
   f1 : w.act = .drba
@@ -41,14 +41,13 @@ structure Findings (w : World) : Prop where
   f6 : w.unaware = some true
   /-- [s17] 원문: "2022. 8. 18. 서울회생법원에 회생채권신고서를 제출하였다" -/
   f7 : w.filedOn = some 20220818
+  /-- [s11] 원문: "이 사건 회생절차에서 관리인으로 간주되었다" -/
+  f8 : w.managerSelf = some true
+  /-- [s10] 원문: "이의신청, 고충민원 등을 제기하였고, 2017. 10. 24. 동작세무서를 방문하여 체납내역 등을 확인하는 증명서를 발급받았다" -/
+  f9 : w.claimContested = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s25] 원문: "고의 또는 중과실로 회생채권자 목록에 이 사건 조세채권을 기재하지 않았다" -/
-  a1 : w.trusteeKnew
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Forfeited w := by
-  exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f6, ha.a1, hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : ¬ Forfeited w := by
+  exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f6, Or.inr ⟨hf.f8, hf.f9⟩, hf.f5⟩
 
 #assert_no_extra_axioms holding
 
@@ -62,10 +61,11 @@ def model : World :=
     listed := some false
     unaware := some true
     filedOn := some 20220818
-    trusteeKnew := True }
+    managerSelf := some true
+    claimContested := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

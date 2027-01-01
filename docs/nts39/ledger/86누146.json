@@ -162,9 +162,9 @@
     {
      "name": "f2",
      "src": "s19",
-     "quote": "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서",
-     "prop": "w.holders = [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }]",
-     "note": "원고 3인(유한책임사원)이 각 20%. 원고 한 사람을 본인으로 하고 나머지 두 원고를 rel := .other(관계의 종류를 판결문이 적지 않음)로 적었다. 무한책임사원 유순자는 주주·유한책임사원이 아니므로 holders에 넣지 않았다."
+     "quote": "원고들은 각 소외 합자회사 동산백화점에 각 20퍼센트씩 출자한 유한책임사원으로서 같은 합자회사의 무한책임사원인 소외 유순자와",
+     "prop": "∃ r₁ r₂ b, w.holders = [{ rel := .self, bp := 2000 }, { rel := .ofPivot .other r₁, bp := 2000 }, { rel := .ofPivot .other r₂, bp := 2000 }, { rel := .other, bp := b, status := .unlimited }]",
+     "note": "원고 한 사람을 본인으로 하고 나머지 두 원고는 무한책임사원 유순자를 기준으로 본 관계로 적었다. 원고들이 유순자와 특수관계에 있다는 것은 사실로 인정됐고(s20), 어떤 관계인지는 적혀 있지 않아 r₁·r₂로 남겼다. 유순자의 출자 비율(b)도 적혀 있지 않다."
     }
    ],
    "assessments": [
@@ -172,22 +172,27 @@
      "name": "a1",
      "src": "s20",
      "quote": "유한책임사원들인 원고들 상호간에는 원고 이종태와 원고 김수웅 사이에만 위와 같은 특수관계가 있을 뿐 원고 박종홍과 다른 원고들 사이에는 그러한 특수관계가 없으므로",
-     "prop": "∀ hs : List Holder, hs.Sublist w.holders → (∀ h, h ∈ hs → h.rel = .self ∨ w.specialRel h) → hs.length ≤ 2",
-     "note": "본인과 그 특수관계인으로만 이루어진 유한책임사원 묶음은 많아야 두 사람이다(이종태·김수웅 쌍뿐이고 박종홍은 누구와도 특수관계가 없다). Holder에 사람을 가르는 표지가 없어 '누구와 누구 사이'를 직접 적지 못하고 묶음의 크기로 적었다."
+     "prop": "∀ hs : List Holder, hs.Sublist w.holders → (∀ h, h ∈ hs → h.status = .owned ∧ (h.rel = .self ∨ w.specialRel h)) → hs.length ≤ 2",
+     "note": "본인과 그 특수관계인으로만 이루어진 유한책임사원 묶음은 많아야 두 사람이다(이종태·김수웅 쌍뿐이다). Holder에 사람을 가르는 표지가 없어 묶음의 크기로 적었다. 상고이유는 이 점이 아니라 무한책임사원과의 관계를 다퉜다(s21, s22).",
+     "disputed": false
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "limited_partner_basis"
+    "limited_partner_basis",
+    "holding_burden"
    ],
    "status": "proved",
-   "note": "원심 인정·판단(s19, s20)을 대법원이 \"이와 같은 견해에서 원심은 … 판시하고 있다\", \"논지는 이유없다\"(s22)로 수긍했다. 본인과 특수관계인의 출자 합계는 많아야 20% + 20% = 40%라서 51% 이상·50% 초과 어느 기준도 못 채운다(버전과 무관). 무한책임사원 유순자와의 특수관계는 세지 않는다는 법리(limited_partner_basis)는 holders에 유순자를 넣지 않은 것과 a1을 유한책임사원 사이의 관계로만 적은 데 반영됐다.",
-   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) ?_\nintro ⟨hs, hsub, _, hall, ht⟩\nhave hmem : ∀ h, h ∈ hs → (h.rel = .self ∨ h.rel = .other) ∧ h.bp = 2000 := by\n  intro h hh\n  have hm := hsub.subset hh\n  simp [hf.f2] at hm\n  rcases hm with e | e <;> simp [e]\nhave hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hh => by\n  rcases (hall h hh).2 with r | r | ⟨p, q, hp, _⟩\n  · rcases (hmem h hh).1 with e | e\n    · exact Or.inl e\n    · rw [e] at r; exact absurd r (by simp [RelOk])\n  · exact Or.inr r.2\n  · rcases (hmem h hh).1 with e | e <;> rw [e] at hp <;> cases hp)\nhave key : ∀ l : List Holder, (∀ h, h ∈ l → h.bp = 2000) → bpSum l = 2000 * l.length := by\n  intro l\n  induction l with\n  | nil => intro _; simp [bpSum]\n  | cons a t ih =>\n    intro hl\n    have h1 := hl a (by simp)\n    have h2 := ih (fun h hh => hl h (by simp [hh]))\n    simp [bpSum, h1, h2]\n    omega\nhave hsum := key hs (fun h hh => (hmem h hh).2)\nrcases ht with ⟨_, h⟩ | ⟨_, h⟩ <;> omega",
-   "model": "role := .limitedPartner\nholders := [{ rel := .self, bp := 2000 }, { rel := .other, bp := 2000 }, { rel := .other, bp := 2000 }]",
-   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· simp [model, World.base]\n· intro hs hsub hall\n  have hl := hsub.length_le\n  rcases Nat.lt_or_ge hs.length 3 with h | h\n  · omega\n  · have e := hsub.eq_of_length_le (by simpa [model, World.base] using h)\n    subst e\n    simp [model, World.base] at hall",
+   "note": "원심 인정·판단(s19, s20)을 대법원이 s22에서 수긍했다. 다툰 점은 무한책임사원 유순자와의 관계로 원고들(합계 60%)을 묶을 수 있는지다. 전에는 유순자를 holders에서 빼 두어 그 점이 숨어 있었다. 이제 유순자를 무한책임사원의 출자(Status.unlimited)로 넣고 원고들의 관계를 유순자 기준으로 적어, 무한책임사원은 기준 주주가 되지 못한다는 규칙(PivotOk)이 그 길을 막는다(2027-01). 원고들 서로의 관계만으로는 많아야 40%다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) ?_\nintro ⟨hs, hsub, _, hall, ht⟩\nobtain ⟨r₁, r₂, b, hh⟩ := hf.f2\nhave hp : ∀ h, ¬ PivotOk w h ∨ ∀ r, h.rel ≠ .ofPivot .other r := by\n  intro h\n  by_cases hr : ∃ r, h.rel = .ofPivot .other r\n  · obtain ⟨r, hr⟩ := hr\n    refine Or.inl ?_\n    rintro ⟨p, q, hq, _, x, hx, hxr, hxs, _⟩\n    rw [hr] at hq\n    cases hq\n    rw [hh] at hx\n    simp at hx\n    rcases hx with rfl | rfl | rfl | rfl <;> simp at hxr hxs\n  · exact Or.inr (fun r h => hr ⟨r, h⟩)\nhave hmem : ∀ h, h ∈ hs → (h.status = .owned ∧ (h.rel = .self ∨ w.specialRel h)) ∧ h.bp = 2000 := by\n  intro h hm\n  have hc := hall h hm\n  have hm := hsub.subset hm\n  rw [hh] at hm\n  simp at hm\n  have key : ∀ r, h.rel = .ofPivot .other r → w.specialRel h := by\n    intro r hr\n    rcases hc.2 with hk | hk | hk\n    · rw [hr] at hk; exact hk.elim\n    · exact hk.2\n    · rcases hp h with hn | hn\n      · exact absurd hk hn\n      · exact absurd hr (hn r)\n  rcases hm with e | e | e | e\n  · exact ⟨⟨by rw [e], Or.inl (by rw [e])⟩, by rw [e]⟩\n  · exact ⟨⟨by rw [e], Or.inr (key r₁ (by rw [e]))⟩, by rw [e]⟩\n  · exact ⟨⟨by rw [e], Or.inr (key r₂ (by rw [e]))⟩, by rw [e]⟩\n  · have h1 := hc.1\n    rw [e] at h1\n    simp [Traced] at h1\nhave hlen : hs.length ≤ 2 := ha.a1 hs hsub (fun h hm => (hmem h hm).1)\nhave key : ∀ l : List Holder, (∀ h, h ∈ l → h.bp = 2000) → bpSum l = 2000 * l.length := by\n  intro l\n  induction l with\n  | nil => intro _; simp [bpSum]\n  | cons a t ih =>\n    intro hl\n    have h1 := hl a (by simp)\n    have h2 := ih (fun h hm => hl h (by simp [hm]))\n    simp [bpSum, h1, h2]\n    omega\nhave hsum := key hs (fun h hm => (hmem h hm).2)\nrcases ht with ⟨_, h⟩ | ⟨_, h⟩ <;> omega",
+   "model": "role := .limitedPartner\nholders := [{ rel := .self, bp := 2000 }, { rel := .ofPivot .other (.affinity 1), bp := 2000 }, { rel := .ofPivot .other .spouse, bp := 2000 }, { rel := .other, bp := 1000, status := .unlimited }]",
+   "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩\n· simp [model, World.base]\n· exact ⟨.affinity 1, .spouse, 1000, rfl⟩\n· intro hs hsub hall\n  cases hs with\n  | nil => simp\n  | cons a t =>\n    have ho : ∀ h, h ∈ a :: t → h = { rel := .self, bp := 2000 } := by\n      intro h hm\n      have h1 := hsub.subset hm\n      have h2 := hall h hm\n      simp [model, World.base] at h1 h2\n      rcases h1 with rfl | rfl | rfl | rfl <;> simp at h2\n      rfl\n    have hc := hsub.count_le { rel := .self, bp := 2000 }\n    have he : (a :: t).count { rel := .self, bp := 2000 } = (a :: t).length :=\n      List.count_eq_length.mpr (fun b hb => (ho b hb).symm)\n    rw [he] at hc\n    exact Nat.le_trans hc (by decide)",
    "same_case_doctrine": [
     "limited_partner_basis"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

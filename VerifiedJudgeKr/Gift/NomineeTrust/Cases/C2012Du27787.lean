@@ -54,7 +54,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     origin := .paidInIncrease
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

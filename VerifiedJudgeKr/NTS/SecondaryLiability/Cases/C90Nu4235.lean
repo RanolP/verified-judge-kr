@@ -25,19 +25,18 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: formal_partner
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "각 납세의무 성립일은 물론 현재에 이르기까지도 원고가 위 소외회사의 무한책임사원으로 등기되어 있는 사실" -/
   f1 : w.role = .unlimitedPartner
+  /-- [s9] 원문: "위 사원들은 1986.1.5. 임시총회를 열어 위 지분의 양도 양수에 동의하고 위 소외 2를 업무집행사원 겸 대표사원으로 선임하는 내용의 결의를 한 사실" -/
+  f2 : w.partnerLeft = some 19860105
+  /-- [s9] 원문: "그 이후에 성립한 위 소외회사의 위 부가가치세 등 납부의무" -/
+  f3 : 19860105 < w.accrualDate
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "원고는 위와 같이 1986.1.5. 위 소외 회사에 대한 자신의 지분을 양도하여 그 출자를 회수하고 사실상 퇴사하여 그 이후로는 무한책임사원으로서의 권리를 행사할 수 없게 되었고, 실제에 있어서도 회사의 업무를 집행하는 등으로 그 운영에 관여한 바 없었다 할 것이므로, 그 이후에 성립한 위 소외회사의 위 부가가치세 등 납부의무" -/
-  a1 : w.formalPartner
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39 w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable39 w := by
   apply not_liable39_of_not_obligor
-  exact not_obligor_of_formal_partner w hf.f1 ha.a1
+  exact not_obligor_of_partner_left w hf.f1 _ hf.f2 hf.f3
 
 #assert_no_extra_axioms holding
 
@@ -45,10 +44,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable39
 def model : World :=
   { World.base with
     role := .unlimitedPartner
-    formalPartner := True }
+    partnerLeft := some 19860105
+    accrualDate := 19861231 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

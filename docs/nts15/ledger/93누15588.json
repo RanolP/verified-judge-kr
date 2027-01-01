@@ -126,8 +126,9 @@
     {
      "name": "f1",
      "src": "s14",
-     "quote": "개별토지가격을 소급적으로 하향 경정결정한 결과",
-     "prop": "w.ruleKind = .valuationCorrection"
+     "quote": "위 조사지침 제12조의3에 근거하여 위법한 당초의 개별지가결정을 취소하고 새로운 개별지가를 결정한 것",
+     "prop": "w.ruleKind = .valuationCorrection",
+     "note": "당초 결정의 잘못(비준치를 잘못 적용)은 s12에 있다."
     }
    ],
    "assessments": [],
@@ -140,7 +141,11 @@
    "model": "ruleKind := .valuationCorrection",
    "same_case_doctrine": [
     "correction_not_retro"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론은 소급과세의 문제가 아니라는 것이다. 신의칙·신뢰보호는 쟁점 2가 다룬다"
+   }
   },
   {
    "id": "93누15588-2",

@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세관청의 평가방법이 적법하다
 [s9] 원문: "옳다고 하지 않을 수 없고 이를 비난하는 논지는 이유없다"
 
-이 판결이 스스로 세운 법리로 증명함: pledge_until_transfer
+이 판결이 스스로 세운 법리로 증명함: pledge_gone_same_day
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : PledgedProperty w := by
   have ho : OldLaw w := by simp [OldLaw, hf.f1]
-  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, by decide⟩
+  exact ⟨Or.inl ho, _, hf.f3, ho, hf.f2, Or.inl rfl⟩
 
 #assert_no_extra_axioms holding
 

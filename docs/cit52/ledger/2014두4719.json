@@ -969,16 +969,16 @@
      "note": "법원은 '합리성을 결여한 거래행위라고 보기 어렵다'고 했다. 구절이 말하는 만큼만, 합리성 결여의 부정으로 받았다."
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro d\nexact ha.a2 d.2.2",
+   "status": "unproved",
    "model": "lawBefore := some 10423\ndecreeBefore := some 22035\nform := .lending\nprice := 550\noverdraftRate := 900\ntoBusiness := true\ntiesFromTaxpayer := [.officerOrEmployee]\nrational := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_⟩⟩\nsimp [model, World.base]",
    "same_case_doctrine": [],
-   "note": "하급심에도 남광건설 등과의 출자비율·임원 지위 인정이 없어(b23은 '특수관계자인'이라고만 적음) Related w는 판단 전제로 둔다. 이 쟁점의 원심 판단은 대법원이 파기했으므로 원심·제1심의 판단 부분(a35~a37, b90~b93)은 쓰지 않았다. 더한 하급심 인정사실은 없다."
+   "note": "하급심에도 남광건설 등과의 출자비율·임원 지위 인정이 없어(b23은 '특수관계자인'이라고만 적음) Related w는 판단 전제로 둔다. 이 쟁점의 원심 판단은 대법원이 파기했으므로 원심·제1심의 판단 부분(a35~a37, b90~b93)은 쓰지 않았다. 더한 하급심 인정사실은 없다.",
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 대여금의 이자율을 가중평균차입이자율 기준으로 낮춘 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 낮춘 이자율이 시가였는지는 법원이 정하지 않았다(개정 시행령 부칙 제18조 제2항의 제한이 있어도 달리 볼 것이 아니라고만 했다, s22)."
   }
  ],
  "lower_sources": [

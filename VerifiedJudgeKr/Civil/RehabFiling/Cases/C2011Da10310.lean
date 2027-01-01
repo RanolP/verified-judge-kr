@@ -46,10 +46,10 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "물품대금 채권" -/
   f9 : w.tax = false
   /-- [s9] 원문: "원고가 회생채권으로 신고한 위 물품대금 채권" -/
-  f10 : w.filed = some true
+  f10 : ∃ d, w.filedOn = some d
 
 theorem holding (w : World) (hf : Findings w) : RouteBad w := by
-  refine ⟨Or.inl hf.f10, ?_, hf.f9, ?_⟩
+  refine ⟨Or.inr (Or.inr (Or.inr hf.f10)), ?_, hf.f9, ?_⟩
   · simp [Rehab118, CauseBefore, hf.f6, hf.f7, hf.f8]
   · rintro ⟨_, h⟩
     simp [hf.f1, hf.f5] at h
@@ -68,7 +68,7 @@ def model : World :=
     causeBefore := some true
     causeOn := none
     tax := false
-    filed := some true }
+    filedOn := some 20090601 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

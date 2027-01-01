@@ -136,26 +136,31 @@
      "src": "s8",
      "quote": "위와 같은 짧은 기간 동안에라도 급격한 지가상승을 초래할 만한 특별한 사정이 존재하였다고 볼 만한 아무런 자료가 없는 이 사건에서는",
      "prop": "∀ e, e ∈ w.used → w.stable e",
-     "note": "원심 판단이고 대법원이 같은 문장 끝에서 수긍했다. 상속개시일(1990.2.12.)과 평가시점(1990.3.20.) 사이의 가격변동에 관한 판단이다."
+     "note": "원심 판단이고 대법원이 같은 문장 끝에서 수긍했다. 상속개시일(1990.2.12.)과 평가시점(1990.3.20.) 사이의 가격변동에 관한 판단이다.",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "위 수용보상예정가액은 상속개시 당시의 위 토지들의 시가도 적정하게 반영하고 있다고 봄이 상당하므로",
      "prop": "∀ e, e ∈ w.used → w.sound e",
-     "note": "원심 판단이고 대법원이 수긍했다. (검토 필요) 구절은 '시가를 적정하게 반영한다'고 하여 sound(객관적 교환가치를 적정하게 반영)와 가깝지만 시가 해당 판단과도 겹친다. 원심이 든 근거(두 감정평가사합동사무소가 관계 법률에 따라 평가, 매수자가 제시한 가액, 원고들도 그 가액으로 신고)는 가액의 적정성에 관한 것이어서 가장 낮은 단계 술어인 sound로 받았다."
+     "note": "원심 판단이고 대법원이 수긍했다. (검토 필요) 구절은 '시가를 적정하게 반영한다'고 하여 sound(객관적 교환가치를 적정하게 반영)와 가깝지만 시가 해당 판단과도 겹친다. 원심이 든 근거(두 감정평가사합동사무소가 관계 법률에 따라 평가, 매수자가 제시한 가액, 원고들도 그 가액으로 신고)는 가액의 적정성에 관한 것이어서 가장 낮은 단계 술어인 sound로 받았다.",
+     "disputed": true
     }
    ],
    "goal": "Lawful w",
    "doctrines_used": [
-    "illustrative",
+    "retrospective",
     "price_stable"
    ],
    "status": "proved",
    "proof": "simp only [Lawful, hf.f5]\nrefine ⟨?_, ?_, ?_⟩\n· intro h\n  have h1 := h.1\n  simp [NewLaw, hf.f1] at h1\n· intro h\n  obtain ⟨e, he⟩ := hf.f6\n  rw [h] at he\n  cases he\n· intro e he\n  exact .general e (hf.f7 e he) (ha.a2 e he) (Or.inr (ha.a1 e he))",
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19900212\nasset := .land\nmethod := .market\nused := [{ kind := .expropriation, amount := 1492526000, date := none, own := true }]\nsound := fun _ => True\nstable := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl⟩, ?_, ?_⟩, ⟨?_, ?_⟩⟩\n· intro e he\n  rw [List.mem_singleton.mp he]\n· intro e he\n  rw [List.mem_singleton.mp he]\n· intro e _\n  trivial\n· intro e _\n  trivial",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

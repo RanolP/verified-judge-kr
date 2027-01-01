@@ -120,7 +120,8 @@
      "src": "s8",
      "quote": "인접된 위 (주소 2 생략) 대지는 위 주택이부수되는 토지라고는 볼 수 없다고 판단하여",
      "prop": "¬ w.appurtenant",
-     "note": "원심의 판단이고 대법원이 수긍했다(s9 '원심의 위와 같은 인정과 판단은 정당하고'). 울타리로 구분됨, 지반이 연속되지 않음, 비닐하우스 화원으로 사용됨 등의 사실을 종합한 평가여서 판단 전제로 받는다."
+     "note": "원심의 판단이고 대법원이 수긍했다(s9 '원심의 위와 같은 인정과 판단은 정당하고'). 울타리로 구분됨, 지반이 연속되지 않음, 비닐하우스 화원으로 사용됨 등의 사실을 종합한 평가여서 판단 전제로 받는다.",
+     "disputed": true
     }
    ],
    "goal": "¬ OneHouse w",
@@ -128,8 +129,20 @@
    "status": "proved",
    "proof": "apply not_oneHouse_of_not_subject\nsimp [SubjectOk, hf.f4]\nintro h\nexact absurd h ha.a1",
    "model": "lawBefore := some 4019\ntransfer := some 19880928\nsubject := .land\nappurtenant := False",
-   "note": "쟁점 대지가 주택에 부수되는 토지가 아니어서 양도 자산 요건을 갖추지 못한다. 부수토지인지를 사실에서 끌어내는 규칙은 없어(appurtenant는 평가) 법원의 판단을 전제로 받았다.",
-   "same_case_doctrine": []
+   "note": "쟁점 대지가 주택에 부수되는 토지가 아니어서 양도 자산 요건을 갖추지 못한다. 부수토지인지를 사실에서 끌어내는 규칙은 없어(appurtenant는 평가) 법원의 판단을 전제로 받았다. 2027-01: 부수토지인지는 울타리·지반·쓰임 등을 종합한 평가라 끌어내지 않았다. 규칙이 하는 일은 주택 없는 토지는 부수토지여야 비과세 대상이 된다는 한 걸음뿐이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제5조 제6호",
+      "quote": "대통령령이 정하는 일세대일주택",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "3930"
+     }
+    ]
+   }
   }
  ]
 }

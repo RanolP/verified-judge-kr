@@ -237,6 +237,18 @@
      "src": "s15",
      "quote": "배당요구종기를 2013. 12. 11.로 정하였다",
      "prop": "w.demandCutoff = some 20131211"
+    },
+    {
+     "name": "f11",
+     "src": "s16",
+     "quote": "임대인 소외 1, 임대차계약일 2008. 6. 19., 임차보증금 240,000,000원, 점유기간 2008. 8. 8.부터, 주택인도일, 전입신고일, 임대차계약서상 확정일자 각 2008. 8. 8.로 기재한 권리신고 및 배당요구신청서를 제출하였다",
+     "prop": "w.demandedAll = true"
+    },
+    {
+     "name": "f12",
+     "src": "s26",
+     "quote": "피고 1이 한국씨티은행에 무상거주확인서를 작성해 준 사실 때문에 배당표가 경정되어 이 사건 경매절차에서 임차보증금을 전혀 배당받지 못하게 되었다",
+     "prop": "w.shortfallByOwnAct = true"
     }
    ],
    "assessments": [
@@ -244,20 +256,24 @@
      "name": "a1",
      "src": "s25",
      "quote": "원고들은 이를 신뢰하고 피고 1의 임차보증금 전액이 매각대금에서 배당되어 임차보증금반환채무를 인수하지 않을 것을 전제로 하여 매수가격을 436,670,000원으로 정하여 신고한 것으로 봄이 상당하다",
-     "prop": "w.buyerReliedOnDemand"
+     "prop": "w.buyerReliedOnDemand",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "demand_estoppel"
    ],
    "status": "proved",
-   "model": "deposit := some 240000000\ndelivered := some 20080808\nregistered := some 20080808\nfixedDate := some 20080808\nrival := .auctionBuyer\nrivalDate := some 20140508\nseniorDate := some 20120601\ndemandCutoff := some 20131211\nbuyerReliedOnDemand := True",
+   "model": "deposit := some 240000000\ndelivered := some 20080808\nregistered := some 20080808\nfixedDate := some 20080808\nrival := .auctionBuyer\nrivalDate := some 20140508\nseniorDate := some 20120601\ndemandCutoff := some 20131211\nbuyerReliedOnDemand := True\ndemandedAll := true\nshortfallByOwnAct := true",
    "same_case_doctrine": [
     "demand_estoppel"
    ],
    "goal": "OppDefeated w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, ha.a1⟩)))",
-   "note": " [다툰 점 검토 2026-12] 판결이 적용한 금반언 법리를 규칙 DemandEstoppel로 옮겼다."
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f7, hf.f11, hf.f12, ha.a1⟩)))",
+   "note": "[다툰 점 검토 2026-12] 판결이 적용한 금반언 법리를 규칙 DemandEstoppel로 옮겼다. [강도 점검 2027-01] 판단 전제에 섞여 있던 \"어긋나게 대항력을 주장한다, 정당화할 사정이 없다\"를 빼고 매수인의 신뢰만 남겼다. 규칙에는 전액 배당요구와 임차인 스스로 한 일 때문에 배당받지 못했다는 사실을 요건으로 더해, 순위가 늦어 배당받지 못한 경우까지 막던 것을 좁혔다",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

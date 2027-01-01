@@ -115,14 +115,14 @@
    "court_conclusion": "notViolated",
    "conclusion": {
     "src": "s9",
-    "quote": "위반된다고 할 수 없다"
+    "quote": "이를 가리켜 소급입법에 의한 재산권침해금지에 관한 헌법 제13조 제2항 또는 재산권보장 원칙에 관한 헌법 제23조에 위반된다고 할 수 없다"
    },
    "findings": [
     {
      "name": "f1",
      "src": "s14",
-     "quote": "법인세",
-     "prop": "w.taxKind = some .period"
+     "quote": "피고가 위 각 사업연도의 관련 차입금 지급이자를 손금불산입하여 이 사건 법인세부과처분",
+     "prop": "w.tax = some .corporate"
     },
     {
      "name": "f2",
@@ -139,16 +139,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "period_end"
    ],
    "note": "\"1992. 내지 1994. 각 사업연도\"의 종료일은 1992. 1. 1. 이후다(계산).",
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1] at hc\nrw [hf.f3] at he\ncases he\nexact Nat.le_trans (by decide) (hf.f2 c hc)",
-   "model": "taxKind := some .period\neffectiveFrom := some 19910101",
+   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nrw [hf.f3] at he\ncases he\nexact Nat.le_trans (by decide) (hf.f2 c hc)",
+   "model": "tax := some .corporate\neffectiveFrom := some 19910101",
    "same_case_doctrine": [
     "not_retroactive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9가 배척한 주장은 신설 규정이 소급입법이라는 것 하나이고, 재산권보장 부분에도 시행 뒤에 개시하는 사업연도분부터 적용한다는 것 말고 다른 이유가 없다"
+   }
   }
  ]
 }

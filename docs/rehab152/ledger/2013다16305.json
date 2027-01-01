@@ -136,17 +136,32 @@
      "src": "whole",
      "prop": "w.causeOn = none",
      "note": "계약 체결일과 대부분의 입회금 납부일이 판결문에 없다. 개시 뒤에 낸 1,000원의 납부일만 있다."
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "미납된 입회금 1,000원은 원고들의 이 사건 클럽 회원권 입회금 125,000,000원의",
+     "prop": "w.openState = some (.remainder 1000 125000000)",
+     "note": "개시 뒤에 낸 1,000원(s11)이 개시 당시 남은 전부다. 극히 일부분이어서 담보 기능이 없다는 평가는 옮기지 않고 규칙(trivial_remainder)에서 끌어낸다."
     }
    ],
-   "goal": "Rehab118 w",
+   "goal": "Rehab118 w ∧ ¬ Bilateral w",
    "doctrines_used": [
-    "content_unfixed"
+    "content_unfixed",
+    "trivial_remainder"
    ],
    "status": "proved",
-   "proof": "simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2]",
-   "model": "cause := some .contract\ncauseBefore := some true",
-   "note": "약한 목표로 증명했다. 강한 목표 RehabClaim은 공익채권의 모든 호에 해당하지 않음을 요구하는데 이를 정하는 인정사실이 없다. ¬ Bilateral까지 말하려면 쌍방 미이행 쌍무계약이 아니라는 판단([s12])을 ¬ reciprocal로 받아야 하는데 그것이 다툰 쟁점이라 순환이다. 공익채권이 아니라는 부분은 증명하지 않았다. 정리절차 개시일은 판결문에 없다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨by simp [Rehab118, CauseBefore, hf.f1, hf.f3, hf.f2], ?_⟩\nrintro ⟨_, hb, _⟩\nsimp [BothOpen, hf.f4] at hb",
+   "model": "cause := some .contract\ncauseBefore := some true\nopenState := some (.remainder 1000 125000000)",
+   "note": "쌍방미이행 쌍무계약이 아니라는 다툰 판단([s12])을 전제로 받지 않고 남은 금액에서 끌어냈다. 정리절차 개시일은 판결문에 없다.",
+   "same_case_doctrine": [
+    "trivial_remainder"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "공익채권인지의 다툼과 판단은 제103조 제1항의 쌍방미이행 쌍무계약인지뿐이다(s9·s12). 다른 공익채권 사유는 주장도 판단도 없다"
+   },
+   "assessments": []
   }
  ]
 }

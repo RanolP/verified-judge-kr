@@ -139,7 +139,8 @@
      "src": "s8",
      "quote": "이 사건상속개시 당시와 위 매매시점 사이에 시가의 변동이 없었다고 단정할 아무런 자료가 없는",
      "prop": "∀ e, e ∈ w.used → e.kind = .sale → e.date = some 19860417 → ¬ w.stable e",
-     "note": "원심 판단이고 대법원이 s9에서 수긍했다. 법원은 시가 불변동의 입증책임이 과세관청에 있다고 하고 그 자료가 없다고 했다. 시범 2025두30615와 같이 증명이 없다는 판단을 요건 불충족으로 옮겼다(규칙은 증명책임을 담지 않는다). (검토) 구절이 말하는 것은 '위 매매시점'(1986. 4. 17.)의 매매이므로 그 날의 매매 가액 자료로 좁혔다."
+     "note": "원심 판단이고 대법원이 s9에서 수긍했다. 법원은 시가 불변동의 입증책임이 과세관청에 있다고 하고 그 자료가 없다고 했다. 시범 2025두30615와 같이 증명이 없다는 판단을 요건 불충족으로 옮겼다(규칙은 증명책임을 담지 않는다). (검토) 구절이 말하는 것은 '위 매매시점'(1986. 4. 17.)의 매매이므로 그 날의 매매 가액 자료로 좁혔다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
@@ -151,7 +152,10 @@
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19851017\nasset := .land\nmethod := .market\nused := [{ kind := .sale, amount := 345000000, date := some 19860417, own := true }]",
    "consistent_proof": "refine ⟨⟨rfl, ⟨rfl, rfl⟩, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ _ h\nexact h",
    "note": "원심은 나아가 시가를 산정하기 어려운 경우이므로 배율방법에 의하여야 한다고 했으나, 증명에는 매매가액이 상속개시 당시의 시가라고 볼 수 없다는 부분만 썼다. 파기환송은 임차보증금 공제(상고이유 제2점) 때문이고 이 쟁점의 상고이유 제1점은 배척되었다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -38,11 +38,11 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것" -/
+  /-- [s10] 원문: "원래부터 소외 변성금의 소유이던 것을 그 명의만을 원고앞으로 하여 두었다가 다시 위 변성금의 소유로 환원시킨 것" -/
   f1 : w.form = some .trustReturn
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1] at h1
 
 #assert_no_extra_axioms holding
 

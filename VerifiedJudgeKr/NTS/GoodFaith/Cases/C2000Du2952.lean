@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 소외 2의 위증을 내세워 이 사건 재심의 소를 제기한 것은 신의칙에 위반되어 허용될 수 없다는 취지의 피고의 주장에 대하여는, 확정판결에 재심사유가 있는 경우 재심의 소를 제기하는 것은 헌법이 보장하는 재판청구권의 정당한 행사로서 그 자체만으로는 신의칙에 위반되거나 권리남용에 해당한다고 할 수 없으며, 또한 원고가 사기 기타 부정한 방법으로 조세포탈을 꾀하고 있음을 인정할 아무런 자료가 없는 이상 소송상의 주장을 변경하는 것" -/
   f1 : w.betrayalGrounds = [.retrialSuit, .laterContest]
 
-theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreachE w := by
-  exact no_taxpayerE_of_harmless w (by simp [hf.f1, Conduct.harmless])
+theorem holding (w : World) (hf : Findings w) : ¬ TaxpayerBreach w := by
+  exact no_taxpayer_of_harmless w (by simp [hf.f1, Conduct.harmless])
 
 #assert_no_extra_axioms holding
 

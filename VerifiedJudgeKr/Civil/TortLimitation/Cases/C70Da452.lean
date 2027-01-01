@@ -23,20 +23,15 @@ namespace I2
 [s13] 원문: "단기소멸시효인 3년이 경과하지 않았음을 알 수 있는바 원판결이 위와 같은 취지에서 판단하였음은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "원고가 본건 소를 제기한 것이 1968.3.5이고" -/
   f1 : w.claimDate = some 19680305
+  /-- [s13] 원문: "위 사망한 일시가 1965.4.2임이 기록상 분명하므로" -/
+  f2 : w.bodyHarmOn = some 19650402
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "1965.4.2 사망함으로써 입게된 재산적 및 정신적 손해를 알았다는 것으로 위 사망일시가 손해를 안 날이라 할 것이고" -/
-  a1 : w.knewOn 19650402
-  /-- [s13] 원문: "1965.4.2 사망함으로써 입게된 재산적 및 정신적 손해를 알았다는 것으로 위 사망일시가 손해를 안 날이라 할 것이고" -/
-  a2 : ∀ k, w.knewOn k → 19650402 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 19680305 hf.f1 (fun k hk => le_addYears_of_le (ha.a2 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  exact ⟨19680305, hf.f1, not_done_of_unknown (n := 19650402) (fun e he => .beforeHarm _ hf.f2 he) (by decide)⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +39,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19680305
-    knewOn := fun d => d = 19650402 }
+    bodyHarmOn := some 19650402 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

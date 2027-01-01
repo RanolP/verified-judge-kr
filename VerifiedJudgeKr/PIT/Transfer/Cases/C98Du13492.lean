@@ -21,23 +21,25 @@ namespace I1
 
 법원의 결론: 과세대상인 양도가 아니다
 [s11] 원문: "법리를 오해하여 판결 결과에 영향을 미친 위법"
+
+이 판결이 스스로 세운 법리로 증명함: permit_same_contract, permit_void
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s6] 원문: "매도한다는 계약" -/
   f1 : w.form = some .sale
-  /-- [s9] 원문: "1994. 11. 10. 제1차 계약을 합의해제" -/
-  f2 : w.undo = .disputedRescission
+  /-- [s6] 원문: "원고 등은 제1차 계약에 관하여는 토지거래계약허가를 받은 바가 없었고, 1994. 12. 31. 이 사건 토지에 관하여 원고 등 명의로 소유권이전등기를 경료한 후 제2차 계약에 관한 토지거래계약허가를 받아" -/
+  f2 : w.voidCause = some .permitForOtherContract
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "새로운 매매계약을 체결한 것으로 보아야" -/
-  a1 : ¬ w.shamRescission
+  /-- [s10] 원문: "소외 3 외 229명과의 사이에 새로운 매매계약을 체결한 것으로 보아야 할 것" -/
+  a1 : w.registeredToBuyer = false
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer w := by
   intro h
-  exact h.2.1 (Or.inr (Or.inr (Or.inl ⟨hf.f2, ha.a1⟩)))
+  exact h.2.2.1 (Or.inr ⟨Or.inr ⟨_, hf.f2⟩, fun e => by simp [ha.a1] at e⟩)
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +47,7 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Transfer
 def model : World :=
   { World.base with
     form := some .sale
-    undo := .disputedRescission }
+    voidCause := some .permitForOtherContract }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

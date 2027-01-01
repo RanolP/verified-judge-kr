@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: other_purpose_rent
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 소득세법(1993. 12. 31. 법률 제4661호로 개정되기 전의 것) 제5조 제6호 (자)목" -/
   f1 : w.lawBefore = some 4661
@@ -35,18 +35,19 @@ structure Findings (w : World) : Prop where
   f3 : w.transfer = some 19930311
   /-- [s9] 원문: "1993. 3. 11. 소외 2에게 이 사건 대지 및 신 건물을 양도한 사실" -/
   f4 : w.subject = .house
+  /-- [s9] 원문: "1층 철근콘크리트조 소매점 106.56㎡, 2층 철근콘크리트조 사무실(실제 현황은 주택임) 104.94㎡, 3층 벽돌조 주택 91.62㎡, 지층 철근콘크리트조 다방 159.87㎡, 이하 신 건물이라 한다}을 건축한 후 그 곳 3층에서 거주하다가" -/
+  f5 : ∃ u, w.units = [{ area := 9162, use := .home }, { area := 10494, use := u }, { area := 10656, use := .business }, { area := 15987, use := .business }]
+  /-- [s9] 원문: "신 건물의 2층 부분이 공부상으로는 사무실로 등재되어 있으나 실제로는 방 3개, 화장실 1개, 주방 및 거실 각 1개로 구성되어 있고, 원고가 신 건물을 양도할 당시 2층 부분을 소외인에게 임대해오고 있었던 사실" -/
+  f6 : (∀ u, u ∈ w.units → u.area = 10494 → u.use = .letHome) ∧ w.partUse = some .letHome
+  /-- [s9] 원문: "벽돌조 슬래브지붕 근린생활시설 및 주택" -/
+  f7 : w.multiHousehold = false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "신 건물 중 '2층 부분'은 그 구조나 실질적인 이용상태 등에 비추어 보면 제3자에 대한 임대목적으로 사용된 주택으로서 영 제15조 제3항에서 정한 '다른 목적의 건물'에 해당하는 것이고" -/
-  a1 : w.otherPurpose
-  /-- [s9] 원문: "3층 벽돌조 주택 91.62㎡" -/
-  a2 : w.dwellingArea = some 9162
-  /-- [s9] 원문: "1층 철근콘크리트조 소매점 106.56㎡, 2층 철근콘크리트조 사무실(실제 현황은 주택임) 104.94㎡, 3층 벽돌조 주택 91.62㎡, 지층 철근콘크리트조 다방 159.87㎡" -/
-  a3 : w.otherArea = some 37137
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MixedExcluded w := by
-  exact ⟨ha.a1, 9162, 37137, ha.a2, ha.a3, by decide⟩
+theorem holding (w : World) (hf : Findings w) : MixedByUnits w := by
+  obtain ⟨u, hu⟩ := hf.f5
+  have h6 := hf.f6.1
+  simp [hu] at h6
+  subst h6
+  exact ⟨by simp [Off, hf.f2, hf.f3], by simp [hf.f7], Or.inl hf.f6.2, by simp [hu], by simp [hu]⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,12 +57,11 @@ def model : World :=
     lawBefore := some 4661
     decreeBefore := some 13896
     transfer := some 19930311
-    dwellingArea := some 9162
-    otherArea := some 37137
-    otherPurpose := True }
+    units := [{ area := 9162, use := .home }, { area := 10494, use := .letHome }, { area := 10656, use := .business }, { area := 15987, use := .business }]
+    partUse := some .letHome }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ⟨.letHome, ?_⟩, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -128,7 +128,10 @@
     "future_claim_reason"
    ],
    "goal": "¬ CancelGround w",
-   "proof": "intro h\nsimp only [CancelGround, hf.f1, Changed, hf.f3] at h\nexact h (by simp [hf.f2])"
+   "proof": "intro h\nsimp only [CancelGround, hf.f1, Changed, hf.f3] at h\nexact h (by simp [hf.f2])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

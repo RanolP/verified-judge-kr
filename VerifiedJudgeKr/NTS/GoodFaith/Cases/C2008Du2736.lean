@@ -20,31 +20,31 @@ namespace I1
 ## 쟁점 2008두2736-1 — 보정용
 
 법원의 결론: 원칙 위반이 아니다
-[s12] 원문: "정당하고"
+[s12] 원문: "원심의 위와 같은 조치는 정당하고"
 
 이 판결이 스스로 세운 법리로 증명함: not_retroactive
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s11] 원문: "양도라는 과세요건" -/
-  f1 : w.taxKind = some .event
+  /-- [s11] 원문: "이 사건 아파트의 양도라는 과세요건" -/
+  f1 : w.tax = some .transferGain
   /-- [s29] 원문: "2005. 12. 29. 이 사건 아파트를 매도한" -/
   f2 : w.eventDate = some 20051229
-  /-- [s52] 원문: "2차 개정 부칙의 시행일인 2004. 4. 1." -/
-  f3 : w.effectiveFrom = some 20040401
+  /-- [s11] 원문: "거주요건이 처음 도입된 2002. 10. 1.자 소득세법 시행령 개정시" -/
+  f3 : w.effectiveFrom = some 20021001
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
-  exact no_retro_of_dates w 20051229 20040401 (by simp [completion, hf.f1, hf.f2]) hf.f3 (by decide)
+  exact no_retro_of_dates w 20051229 20021001 (by simp [completion, Tax.kind, hf.f1, hf.f2]) hf.f3 (by decide)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .event
+    tax := some .transferGain
     eventDate := some 20051229
-    effectiveFrom := some 20040401 }
+    effectiveFrom := some 20021001 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

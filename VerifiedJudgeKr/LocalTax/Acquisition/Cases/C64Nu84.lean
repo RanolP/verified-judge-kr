@@ -31,11 +31,11 @@ structure Findings (w : World) : Prop where
   f1 : w.subject = .property
   /-- [s9] 원문: "원고는 1963.8.10 본건 부동산을 사서" -/
   f2 : w.cause = .sale
-  /-- [s9] 원문: "소유자 아닌 소외 2라는 자이었고" -/
+  /-- [s9] 원문: "소유자 아닌 소외 2라는 자이었고 이 소외 2는 남의 토지를 제것이라고 사칭하여 원고에게 팔고" -/
   f3 : w.sellerNoTitle
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+  simp [Liable, PropertyLiable, Void, hf.f1, hf.f3]
 
 #assert_no_extra_axioms holding
 

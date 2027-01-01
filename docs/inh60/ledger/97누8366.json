@@ -134,12 +134,13 @@
      "src": "s14",
      "quote": "용도지역, 이용상황, 주위환경 등이 유사한 비교표준지를 선정한 후 그 현황에 따른 가로조건, 접근조건, 획지조건, 환경조건 등의 개별요인을 비교하고 지가변동률과 인근토지에 대한 거래실례 등을 종합 참작하여 이를 평가한 것은 적정하다 할 것이므로",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .appraisal → e.asOf = some w.baseDate → w.sound e",
-     "note": "원심 감정인의 감정평가가 적정하다는 대법원의 판단."
+     "note": "원심 감정인의 감정평가가 적정하다는 대법원의 판단.",
+     "disputed": true
     }
    ],
    "goal": "¬ HardToAssess w",
    "doctrines_used": [
-    "illustrative",
+    "market_proved_in_suit",
     "retrospective"
    ],
    "status": "proved",
@@ -147,7 +148,10 @@
    "model": "act := some .old\nevidence := [{ kind := .appraisal, amount := 0, date := none, own := true, asOf := some 20000101 }]\nsound := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl⟩⟩, ⟨?_⟩⟩\nintro e _ _ _\ntrivial",
    "note": "판결문에는 과세관청이 어떤 방법으로 평가했는지 말하는 사실 구절이 없다(s12의 임대료 환산가액은 법리 설시다). 임대료 환산 특례(구 상속세법 제9조 제4항 제4호, 현행 법 제66조)는 규칙에 없다. 그래서 결론 전체(¬ Lawful w)가 아니라 '시가가 있다'(¬ HardToAssess w)만 증명했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

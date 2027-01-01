@@ -152,14 +152,16 @@
      "name": "a1",
      "src": "s14",
      "quote": "위 거래행위가 위 시행령 제46조 제2항 제9호에 정한 이익분여에 해당하는 이상",
-     "prop": "w.benefitConferred"
+     "prop": "w.benefitConferred",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "정상적 경제인의 합리적 거래형식이 아닌 우회적인 행위형식",
      "prop": "¬ w.rational",
-     "note": "원심 판단이고 대법원이 s13에서 정당하다고 했다."
+     "note": "원심 판단이고 대법원이 s13에서 정당하다고 했다.",
+     "disputed": true
     }
    ],
    "goal": "Denied w",
@@ -170,7 +172,10 @@
    "proof": "refine ⟨Or.inl ⟨.officerOrEmployee, hf.f4, by simp [TieQualifies]⟩, ?_, ha.a2⟩\nsimp only [TypeMet, hf.f3]\nexact Or.inl ha.a1",
    "model": "decreeBefore := some 14080\nform := .other\ntiesFromTaxpayer := [.officerOrEmployee, .investee (some 509)]\nactDate := 19911001\nbenefitConferred := True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, by simp [model], by simp [model], rfl⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

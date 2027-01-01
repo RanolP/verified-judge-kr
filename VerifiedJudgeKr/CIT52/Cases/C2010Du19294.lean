@@ -22,6 +22,8 @@ namespace I1__2_
 
 법원의 결론: 부인하지 않는다(또는 과세관청이 든 부인의 근거가 서지 않는다)
 [s19] 원문: "부당행위계산 부인대상에 해당한다고 단정하기는 어렵다고 할 것이다"
+
+**미증명** (circular): 다툰 점은 당좌대출이자율보다 낮은 연 8%로 교환사채를 인수한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 이자율만 보면 제88조 제1항 제6호의 저율 대여에 해당해(800 < 1100) 합리성 말고 결론을 세울 다른 길이 없다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
@@ -48,12 +50,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s19] 원문: "건전한 사회통념이나 상관행에 비추어 경제적 합리성을 결여한 비정상적인 자금의 저율대여로서 부당행위계산 부인대상에 해당한다고 단정하기는 어렵다" -/
   a1 : w.rational
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
-  have _ := hf.f3
-  exact not_denied_of_rational w ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

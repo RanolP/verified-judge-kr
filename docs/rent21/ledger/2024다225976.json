@@ -513,14 +513,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "first_come_procedure"
+    "first_come_procedure",
+    "no_second_call"
    ],
    "status": "proved",
    "model": "publicBuilt := some true\nopenRecruit := some true\nleftoverUnit := some true\nopenToAll := some true\nleftoverCall := some false",
    "same_case_doctrine": [],
    "goal": "w.leftoverCall = some false ∧ FirstComeMethod w",
    "proof": "exact ⟨hf.f5, hf.f2, hf.f3, hf.f4⟩",
-   "note": "앞선 판결 2014다75462·2020다239823·2023다33의 법리로 증명했다. \"임의 분양\"을 자격을 가리지 않는 공급으로 옮겼다."
+   "note": "앞선 2023다33·2020다239823(남은 세대의 선착순 공급)과 2010다92919(다시 공개모집할 필요 없음)의 법리로 증명했다. \"임의 분양\"을 자격을 가리지 않는 공급으로 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2024다225976-4",

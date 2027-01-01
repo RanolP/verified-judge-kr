@@ -134,12 +134,6 @@
    },
    "findings": [
     {
-     "name": "f1",
-     "src": "s13",
-     "quote": "국가배상법 제2조 제1항 본문 전단 규정에 따른 배상책임을 묻는 사건",
-     "prop": "w.basis = .tort"
-    },
-    {
      "name": "f2",
      "src": "s16",
      "quote": "그로부터 3년 이내에 이 사건 소가 제기되었다",
@@ -152,19 +146,34 @@
      "name": "a1",
      "src": "s16",
      "quote": "피고가 손해배상청구의 상대방이 된다는 사실을 구체적으로 안 것은 위 항소심판결을 송달받은 1987.3.13. 경이고",
-     "prop": "∀ k, w.knewOn k → 19870313 ≤ k",
-     "note": "원심의 판단을 대법원이 수긍했다. '1987.3.13. 경'을 1987.3.13.로 두었다(f2와 같은 날을 기준으로 삼았다)."
+     "prop": "∀ d, w.knewWrongdoer d → 19870313 ≤ d",
+     "note": "원심의 판단을 대법원이 수긍했다. 피고가 가해자(상대방)라는 것을 안 때만 말하고, 안 날로 이어지는 걸음은 규칙이 한다. '1987.3.13. 경'을 1987.3.13.로 두었다(f2와 같은 날을 기준으로 삼았다).",
+     "disputed": true
     }
    ],
-   "goal": "¬ ShortLapsed w",
+   "goal": "ShortInTime w",
    "doctrines_used": [
-    "state_short"
+    "wrongdoer_party"
    ],
    "note": "법원은 단기시효만 판단했다. 전제는 '안 날은 1987.3.13.경'과 '그로부터 3년 이내 제소' 둘이고, 뒤의 것은 날짜가 아니라 기간으로만 적혀 있어 결론과 가깝다. 다만 제소 시점에 관한 사실이므로 인정사실로 옮겼다.",
    "status": "proved",
-   "proof": "obtain ⟨c, hc, hle⟩ := hf.f2\nexact not_short_of_knew w c hc (fun k hk => le_addYears_of_le (ha.a1 k hk) hle)",
-   "model": "claimDate := some 19880101\nknewOn := fun d => d = 19870313",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨c, hc, hle⟩ := hf.f2\nrefine ⟨c, hc, not_done_of_unknown (n := 19870313) (fun e he => ?_) hle⟩\nexact .wrongdoerUnknown (fun h => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le he (ha.a1 e h)))",
+   "model": "claimDate := some 19880101\nknewWrongdoer := fun d => 19870313 ≤ d",
+   "same_case_doctrine": [],
+   "consistent_proof": "exact ⟨⟨⟨19880101, rfl, by decide⟩⟩, ⟨fun _ h => h⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16의 결론이 단기소멸시효 주장을 배척한 것이 옳다는 것뿐이다",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제1항",
+      "quote": "불법행위로 인한 손해배상의 청구권은 피해자나 그 법정대리인이 그 손해 및 가해자를 안 날로부터 3년간 이를 행사하지 아니하면 시효로 인하여 소멸한다"
+     }
+    ]
+   }
   }
  ]
 }

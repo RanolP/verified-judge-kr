@@ -113,13 +113,14 @@
      "name": "f1",
      "src": "s12",
      "quote": "이 사건 부동산을 대금 1억 6,800만 원에 매수하기로 하는 매매계약을 체결하면서",
-     "prop": "w.subject = .property"
+     "prop": "w.price = some 168000000"
     },
     {
      "name": "f2",
      "src": "s12",
-     "quote": "이 사건 부동산을 대금 1억 6,800만 원에 매수하기로 하는 매매계약을 체결하면서",
-     "prop": "w.cause = .sale"
+     "quote": "계약금 2,000만 원을 계약 당일 지급하고, 중도금 7,000만 원은 기존의 세입자 임대보증금으로 대체하며, 잔금 7,800만 원은 원고가 금융기관으로부터 대출을 받아 1997. 12. 10. 지급하기로 약정한 다음 계약 당일 계약금을 지급한 사실",
+     "prop": "w.paidSum = some 20000000",
+     "note": "해제될 때까지 지급한 것은 이 계약금뿐이다(\"계약금만을 지급한 상태에서\")"
     },
     {
      "name": "f3",
@@ -128,24 +129,21 @@
      "prop": "¬ w.paidInFull"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s12",
-     "quote": "원고가 계약금만을 지급한 상태에서",
-     "prop": "¬ w.almostAllPaid",
-     "note": "원심 평가. 대법원이 s13에서 수긍함(\"이러한 원심의 사실인정과 판단은 정당하고\")."
-    }
-   ],
+   "assessments": [],
    "goal": "¬ ByPayment w",
    "doctrines_used": [
     "substance"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, ha.a1]",
-   "model": "subject := .property\ncause := .sale",
+   "proof": "rintro ⟨_, h | h⟩\n· exact hf.f3 h\n· exact h.2 ⟨20000000, 168000000, hf.f2, hf.f1, by decide⟩",
+   "model": "price := some 168000000\npaidSum := some 20000000",
    "same_case_doctrine": [
     "substance"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12·s13이 이 쟁점에서 판단한 것은 계약금만 지급한 원고가 이 부동산을 사실상으로 취득하지 못했다는 것이고 목표가 바로 그것이다. 등기를 마쳤다는 주장이나 판단은 없다."
+   },
+   "note": "대금의 거의 전부를 지급한 것이 아니라는 평가를 전제로 받지 않고 금액에서 끌어냈다."
   }
  ]
 }

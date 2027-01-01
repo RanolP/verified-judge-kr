@@ -266,15 +266,15 @@
      "prop": "¬ ¬ w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "intro d\nexact ha.a1 d.2.2",
+   "status": "unproved",
    "model": "form := .transfer\nactDate := 19881228\nprice := 700000000\nappraisals := [841500000]\nrational := True",
    "note": "old_expect(noDeny)와 같다. 법원은 감정가액을 시가로 보면 계산상 저가양도일 수 있다고 하면서도(s23) 경제적 합리성 결여를 부정해 결론을 냈으므로, 유형 해당 여부는 전제로 쓰지 않고 합리성 판단만으로 증명했다. 구 시행령 제12878호 표기(m4, s14)는 제124조의2(특별부가세)에 붙은 것이고 제46조에는 '구' 표기가 없어 decreeBefore는 옮기지 않았다. 원고의 소외 회사 출자(인수비율 50%, 현물출자 당시 실제 지분은 판결문에 계산되어 있지 않음)는 Tie로 옮기지 않았다. 검토: s23은 합리성이 결여된 것이라고 \"보기 어렵다\"고 했으므로 a1을 w.rational이 아니라 ¬ ¬ w.rational로 받았다(2015두39842와 같은 방식).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 토지를 감정가액보다 낮게 평가해 현물출자한 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 법원은 감정가액을 시가로 보면 계산상으로는 저가양도일 수 있다고 했으므로(s23) 유형을 부정하는 길도 없다."
   }
  ]
 }

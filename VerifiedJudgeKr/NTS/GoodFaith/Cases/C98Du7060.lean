@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "제척기간" -/
+  /-- [s11] 원문: "그 제척기간에 관한 위 규정들" -/
   f1 : w.ruleKind = .limitationPeriod
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by

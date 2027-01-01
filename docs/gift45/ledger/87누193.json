@@ -181,18 +181,27 @@
      "src": "s13",
      "quote": "이 사건 건물의 실질소유자인 원고가 이에 관하여 위 김옥란 명의로 소유권보존등기를 경료하므로써 그 실질소유자와 명의자가 달라지게 된",
      "prop": "w.ownerDiffers",
-     "note": "원심 판단이고 s18에서 대법원이 수긍했다."
+     "note": "원심 판단이고 s18에서 대법원이 수긍했다.",
+     "disputed": false
     }
    ],
-   "goal": "Deemed w ∧ ¬ Returned w",
+   "goal": "Deemed w ∧ OldReturnKeeps w",
    "doctrines_used": [
-    "simple_trust_1982"
+    "simple_trust_after_1982",
+    "old_return_keeps"
    ],
    "status": "proved",
-   "proof": "refine ⟨?_, ?_⟩\n· have _ := hf.f6\n  have _ := hf.f7\n  refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1, hf.f2, hf.f5]\n  · simp [Target, hf.f3, Lacks, hf.f1, hf.f5]\n  · simp [Recorded, hf.f4]\n· intro h\n  simp [Returned, Has, hf.f1, hf.f2, hf.f5] at h",
-   "model": "asset := .building\nrecord := .landRegistry\nregDate := some 19841029\nreturnKind := .assetToTrustor\nreturnDate := some 19841101\nownerDiffers := True",
-   "note": "s8·s13은 원심의 인정·판단을 소개한 문장이고 s18에서 대법원이 '원심의 사실인정과 판단은 수긍이 가고'라고 했다. 사흘 만에 명의를 되돌린 사실은 옮겼으나, 구 상속세법 제29조의2 제4항은 뜻이 달라(s16) 규칙의 Returned(제5193호 이후)에 해당하지 않는다. 판결문에 원고와 명의자(김옥란)·실질소유자의 관계가 '실질소유자인 원고'로 적혀 있어 누구에게 과세했는지는 옮기지 않았다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다. 반환 주장(s15~s18)은 구법 사건이라 반환 규정(제5193호부터)이 적용되지 않는다.",
-   "same_case_doctrine": []
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, ?_, hf.f6, 19841029, 19841101, hf.f5, hf.f7, by decide, by decide⟩\n· simp [Has, hf.f1, hf.f2, hf.f5]\n· simp [Target, hf.f3, Lacks, hf.f1, hf.f5]\n· simp [Recorded, hf.f4]\n· simp [Lacks, hf.f1, hf.f5]",
+   "model": "asset := .building\nrecord := .landRegistry\nregDate := some 19841029\nreturnKind := .assetToTrustor\nreturnDate := some 19841101\nownerOverall := True",
+   "note": "s8·s13은 원심의 인정·판단을 소개한 문장이고 s18에서 대법원이 '원심의 사실인정과 판단은 수긍이 가고'라고 했다. 사흘 만에 명의를 되돌린 사실은 옮겼으나. 판결문에 원고와 명의자(김옥란)·실질소유자의 관계가 '실질소유자인 원고'로 적혀 있어 누구에게 과세했는지는 옮기지 않았다. (2027-01) ¬ Returned w는 새 법의 반환 규정이 적용되지 않는다는 것뿐이어서, 다툰 구 제29조의2 제4항의 뜻(s16)을 규칙(OldReturnKeeps)으로 옮겨 목표를 바꿨다.",
+   "same_case_doctrine": [
+    "old_return_keeps",
+    "simple_trust_after_1982"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s18)은 명의신탁에 증여의제가 적용되고(s12·s13) 1년 안의 반환이 이를 바꾸지 않는다(s16·s17)는 원심을 수긍한 것이고, 조세회피 목적 등 다른 예외 사정은 주장도 판단도 없다(s8~s18)"
+   }
   }
  ]
 }

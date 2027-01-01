@@ -237,15 +237,15 @@
      "prop": "w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "exact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "note": "a1은 원심 판단(s23)이고 대법원이 s25에서 정당하다고 받아들였다. 과세기간이 2008~2012 사업연도 여럿이라 fyStart·actDate는 옮기지 않았다.",
    "model": "lawBefore := some 16008\ndecreeBefore := some 24357\nform := .lending\nprice := 0\ntiesFromTaxpayer := [.groupAffiliate none]\nrational := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 제1상표의 사용료를 받지 않은 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 사용료를 받지 않았으므로 유형(무상 제공)에는 해당하고, 합리성 말고 결론을 세울 다른 길이 없다."
   },
   {
    "id": "2021두30679-2",
@@ -291,15 +291,15 @@
      "prop": "w.rational"
     }
    ],
-   "goal": "¬ Denied w",
    "doctrines_used": [
     "rationality"
    ],
-   "status": "proved",
-   "proof": "exact not_denied_of_rational w ha.a1",
+   "status": "unproved",
    "note": "a1은 원심 판단(s27)이고 대법원이 s28에서 받아들였다. 경영관리수수료에 상표권 사용료가 포함되어 있다는 원심 판단은 금액이 없어 price로 옮기지 않았다.",
    "model": "lawBefore := some 16008\ndecreeBefore := some 24357\nform := .lending\ntiesFromTaxpayer := [.groupAffiliate none]\nrational := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 제2상표의 사용료를 따로 받지 않은 것이 경제적 합리성을 결했는지 하나인데, 그 답을 법원의 판단 그대로 전제로 받고 있었다. 거기서 결론까지는 부인의 요건(¬ rational) 하나를 부정하는 것뿐이고 인정사실은 하나도 결론에 쓰이지 않는다. 법원이 든 사정은 여러 사정을 종합한 것이어서 조문이나 다른 판결의 규칙으로 합리성을 끌어낼 수 없다. 경영관리수수료에 사용료가 포함되어 있다는 판단(s27)은 금액을 말하지 않아 시가보다 낮지 않다는 것까지 가지 못한다."
   }
  ]
 }

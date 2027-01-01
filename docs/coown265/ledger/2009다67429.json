@@ -122,7 +122,10 @@
    "model": "solo := some .cancelVoidReg\nregHitsClaimant := some false",
    "same_case_doctrine": [
     "harmed_owner_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

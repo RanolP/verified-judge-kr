@@ -132,36 +132,31 @@
     },
     {
      "name": "f6",
-     "src": "s7",
-     "quote": "원고는 국내에 위 무허가 건물만을 소유하면서",
+     "src": "s10",
+     "quote": "국내에 1세대 1주택인 이 사건 무허가건물을 소유하고",
      "prop": "w.others = []",
-     "note": "[검토자] 이 구절은 원고가 무허가건물에 거주하던 때의 소유 상태를 말하고, 양도 당시(1988. 5. 2.)를 따로 짚은 구절은 없다. 판결문 전체에 원고 세대의 다른 주택을 인정한 구절이 없고(1986. 10. 30. 이사한 곳을 소유했다는 인정도 없다) 법원도 s10에서 \"국내에 1세대 1주택인 이 사건 무허가건물을 소유하고\"라고 했으므로 '판결문이 인정한 다른 주택이 없다'는 뜻으로 받았다. 사람 검토 필요."
+     "note": "법원이 \"앞에서 인정한 바와 같으므로\"라고 다시 적은 사실이다(s7 \"국내에 위 무허가 건물만을 소유하면서\"). 이사한 뒤 다른 주택을 가졌다는 인정은 없다."
     },
     {
      "name": "f7",
      "src": "s7",
      "quote": "같은 날 그곳으로 주민등록을 옮겨 원고와 생계를 같이하는 가족과 함께 거주하여 오던 중, 1986.7.30. 위 무허가건물을 포함한 그 부근 일대에 관하여 도시재개발법에 의한 재개발사업 시행인가 고시가 되자, 같은 해 10.30. 그의 가족과 함께 같은 동 512의5로 이사한 후",
      "prop": "w.resMonths = some 43",
-     "note": "거주기간은 1983.3.29.(같은 날)부터 1986.10.30. 이사까지 43개월(1983.3.29.~1986.10.29.이 43개월)로 계산했다. 증명에는 쓰지 않았다."
+     "note": "거주기간은 1983.3.29.(같은 날)부터 1986.10.30. 이사까지 43개월(1983.3.29.~1986.10.29.이 43개월)로 계산했다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s11",
-     "quote": "위 소득세법시행령 제15조 제1항 제3호에 규정된 부득이한 사유가 있어 거주하지 못한 경우에 해당하여",
-     "prop": "w.unavoidable",
-     "note": "법원의 판단. 증명에는 쓰지 않았다."
-    }
-   ],
+   "assessments": [],
    "goal": "OneHouse w",
    "doctrines_used": [
     "member_right_house"
    ],
    "status": "proved",
-   "proof": "refine ⟨by simp [SubjectOk, hf.f4], single_of_alone w (alone_of_nil w hf.f6), 19880502, ?_, ?_⟩\n· exact Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩\n· simp [PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f3, hf.f5]\n  exact Or.inr ⟨19830329, Or.inl rfl, by decide⟩",
-   "model": "lawBefore := some 4019\ndecreeBefore := some 12509\ntransfer := some 19880502\nsubject := .memberRight\nacquired := some 19830329\nresMonths := some 43\nunavoidable := True",
-   "note": "법원은 \"1년 이상 거주\"와 부득이한 사유(구 시행령 제15조 제1항 제3호)를 들었고, 가정적으로 건물 5년 이상 소유도 적었다(s11). 규칙으로는 양도일(1988. 5. 2.) 현재 적용되는 영 제11156호 구간의 3년 보유(1983. 3. 29.~1988. 5. 2.)로 본문 요건이 증명된다(1년 거주 ∧ 1년 보유로도 된다). 분양처분고시 전 양도한 재개발 아파트 분양권을 1세대1주택과 부수토지로 보는 것은 상고심(90누10346)이 수긍한 법리다(SubjectOk의 memberRight). 대지를 이사 뒤인 1987. 2. 28. 매수했다는 사정(부수토지 1년 소유)은 어휘에 없다.",
+   "proof": "refine ⟨by simp [SubjectOk, hf.f4], single_of_alone w (alone_of_nil w hf.f6), 19880502, ?_, ?_⟩\n· exact Or.inl ⟨hf.f3, Or.inr (by simp [Off, hf.f2, hf.f3])⟩\n· refine Or.inr (Or.inl ⟨by simp [On, hf.f2, hf.f3], by simp [Off, hf.f2, hf.f3], Or.inl ⟨Or.inl ⟨43, hf.f7, by decide⟩, 19830329, Or.inl hf.f5, by decide⟩⟩)",
+   "model": "lawBefore := some 4019\ndecreeBefore := some 12509\ntransfer := some 19880502\nsubject := .memberRight\nacquired := some 19830329\nresMonths := some 43",
+   "note": "법원은 1년 이상 거주와 소유를 들었고, 가정적으로 부득이한 사유(구 시행령 제15조 제1항 제3호)도 적었다(s11). 증명은 법원의 앞 이유대로 영 제11156호 구간의 1년 거주(1983. 3. 29.~1986. 10. 30., 43개월)와 1년 보유로 본문 요건을 보였다. 분양처분고시 전에 양도한 재개발 아파트 분양권을 1세대1주택과 부수토지로 보는 법리는 상고심(90누10346) 말고도 93누17324·98두3051이 말한다. 대지는 이사 뒤인 1987. 2. 28. 매수했으나 양도(1988. 5. 2.)까지 1년이 넘어 91누5693의 부수토지 1년 소유(LandShort)에도 걸리지 않는다(증명은 말하지 않는다). 2027-01: 쓰지 않던 판단 전제(a1)를 지웠다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
    "same_case_doctrine": []
   }
  ]

@@ -12,7 +12,7 @@ namespace CounterConclusions
 open Lean Elab Tactic Meta in
 /-- 목록의 귀납 술어 가설 하나를 찾아 나눈다. 없으면 실패한다. -/
 elab "casesPred" : tactic => withMainContext do
-  let names : List Name := [``VJK.Copyright.Ledger.NotInfringes, ``VJK.Copyright.Ledger.Unprotected, ``VJK.Copyright.Ledger.NoRight, ``VJK.Copyright.Ledger.NoReproduction, ``VJK.Copyright.Ledger.NotSimilar, ``VJK.Copyright.Ledger.NoUse, ``VJK.Copyright.Ledger.NoTakedownDuty, ``VJK.Copyright.Ledger.NoOmissionAiding, ``VJK.Copyright.Ledger.LinkedImageNotDirectlyInfringed, ``VJK.Copyright.Ledger.JointAuthors, ``VJK.Copyright.Ledger.LicenseRetained, ``VJK.Copyright.Ledger.Protected, ``VJK.Copyright.Ledger.HasRight, ``VJK.Copyright.Ledger.Uses, ``VJK.Copyright.Ledger.Unpermitted, ``VJK.Copyright.Ledger.NotAidingByLink, ``VJK.Copyright.Ledger.AidingByLink, ``VJK.Copyright.Ledger.FalseAttributionPublication, ``VJK.Copyright.Ledger.NoFalseAttributionPublication, ``VJK.Copyright.Ledger.NotJointWork]
+  let names : List Name := [``VJK.Copyright.Ledger.NotInfringes, ``VJK.Copyright.Ledger.Unprotected, ``VJK.Copyright.Ledger.NoRight, ``VJK.Copyright.Ledger.NoReproduction, ``VJK.Copyright.Ledger.NotSimilar, ``VJK.Copyright.Ledger.NoUse, ``VJK.Copyright.Ledger.NoTakedownDuty, ``VJK.Copyright.Ledger.NoOmissionAiding, ``VJK.Copyright.Ledger.LinkedImageNotDirectlyInfringed, ``VJK.Copyright.Ledger.JointAuthors, ``VJK.Copyright.Ledger.LicenseRetained, ``VJK.Copyright.Ledger.Protected, ``VJK.Copyright.Ledger.HasRight, ``VJK.Copyright.Ledger.Uses, ``VJK.Copyright.Ledger.Unpermitted, ``VJK.Copyright.Ledger.JointIntent, ``VJK.Copyright.Ledger.PrincipalInfringementOngoing, ``VJK.Copyright.Ledger.AidingByLink, ``VJK.Copyright.Ledger.FalseAttributionPublication, ``VJK.Copyright.Ledger.NoFalseAttributionPublication, ``VJK.Copyright.Ledger.NotJointWork]
   for d in (← getLCtx) do
     if d.isImplementationDetail then continue
     if let .const n _ := d.type.getAppFn then
@@ -564,7 +564,7 @@ example (a : Act) : ¬ NotInfringes m2011_2_1957_1 a := by
 /- 2011도5835-2 목표 `NoGeneralFairUse w` -/
 @[simp] def m2011_2_5835_2 : World :=
   { World.base with
-    governedByLawBeforeFairUseClause := True }
+    lawBefore11110 := True }
 /- 2011도5835-3 목표 `QuotationInapplicable w` -/
 @[simp] def m2011_2_5835_3 : World :=
   { World.base with
@@ -572,15 +572,13 @@ example (a : Act) : ¬ NotInfringes m2011_2_1957_1 a := by
 /- 2011도5835-4 목표 `PrivateCopyInapplicable w` -/
 @[simp] def m2011_2_5835_4 : World :=
   { World.base with
-    copiedForCorporateBusiness := True }
-/- 2012다109798-1 목표 `Infringes w .reproduction` -/
+    copiedForProductApproval := True
+    approvalMeansSalesProfit := True }
+/- 2012다109798-1 목표 `Unpermitted w .reproduction` -/
 @[simp] def m2012_1_109798_1 : World :=
   { World.base with
     licenseOnlyFromTrustee := True
-    trustTerminated := True
-    madeIntoMediaProducts := True
-    trusteeLicenseSucceeded := False
-    workUndisputed := True }
+    trustTerminated := True }
 example (a : Act) : ¬ NotInfringes m2012_1_109798_1 a := by
   intro h
   refute
@@ -588,7 +586,8 @@ example (a : Act) : ¬ NotInfringes m2012_1_109798_1 a := by
 @[simp] def m2012_2_10777_1 : World :=
   { World.base with
     workProminentInPhoto := True
-    onlyIncidentalInclusion := False }
+    onlyIncidentalInclusion := False
+    creativityCarriedOver := True }
 example : ¬ NotSimilar m2012_2_10777_1 := by
   intro h
   refute
@@ -596,22 +595,24 @@ example : ¬ NotSimilar m2012_2_10777_1 := by
 @[simp] def m2012_2_10786_1 : World :=
   { World.base with
     workProminentInPhoto := True
-    onlyIncidentalInclusion := False }
+    onlyIncidentalInclusion := False
+    creativityCarriedOver := True }
 example : ¬ NotSimilar m2012_2_10786_1 := by
   intro h
   refute
-/- 2012도13748-1 목표 `NotAidingByLink w` -/
+/- 2012도13748-1 목표 `NoUse w .link` -/
 @[simp] def m2012_2_13748_1 : World :=
   { World.base with
-    onlyLinksOnOperatedSite := True }
+    providedLinkOnly := True }
 example : ¬ AidingByLink m2012_2_13748_1 := by
   intro h
   refute
 /- 2012도16066-1 목표 `∀ a, NotInfringes w a` -/
 @[simp] def m2012_2_16066_1 : World :=
   { World.base with
-    jointIntentOneWork := True
-    bothContributedExpression := True
+    draftAuthorAcceptedRevision := True
+    reviserMeantToFinishDraft := True
+    reviserWroteScenesAndLines := True
     contributionsInseparable := True }
 example (a : Act) : ¬ Infringes m2012_2_16066_1 a := by
   rintro ⟨hp, hr, hu, _⟩
@@ -619,12 +620,12 @@ example (a : Act) : ¬ Infringes m2012_2_16066_1 a := by
     | (cases hp <;> kill; done)
     | (cases hr <;> kill; done)
     | (cases hu <;> kill; done)
-/- 2013다14378-1 목표 `Reliance w` -/
+/- 2013다14378-1 목표 `w.relianceRebutted ≠ some true → Reliance w` -/
 @[simp] def m2013_1_14378_1 : World :=
   { World.base with
     similarityShownForReliance := True
     accessOpportunity := True }
-/- 2013다14828-1 목표 `NotInfringes w .reproduction` -/
+/- 2013다14828-1 목표 `w.relianceRebutted ≠ some true → NotInfringes w .reproduction` -/
 @[simp] def m2013_1_14828_1 : World :=
   { World.base with
     partsInEarlierWorks := True
@@ -641,7 +642,7 @@ example (a : Act) : ¬ Infringes m2013_1_14828_1 a := by
 /- 2013다58460-1 목표 `NotJointWork w` -/
 @[simp] def m2013_1_58460_1 : World :=
   { World.base with
-    contributionsInseparable := False }
+    lyricsAndTuneByDifferentPeople := True }
 example : ¬ JointAuthors m2013_1_58460_1 := by
   intro h
   refute
@@ -697,7 +698,7 @@ example (a : Act) : ¬ NotInfringes m2015_2_11550_1 a := by
 /- 2015도16701-1 목표 `NotInfringes w .link` -/
 @[simp] def m2015_2_16701_1 : World :=
   { World.base with
-    providedLinkOnly := True }
+    appOpensOthersPage := True }
 example (a : Act) : ¬ Infringes m2015_2_16701_1 a := by
   rintro ⟨hp, hr, hu, _⟩
   first
@@ -708,14 +709,16 @@ example (a : Act) : ¬ Infringes m2015_2_16701_1 a := by
 @[simp] def m2015_2_1877_1 : World :=
   { World.base with
     madeInfringingCopyHimself := True }
-/- 2015도3352-2 목표 `UnlawfulAct w .performance` -/
+/- 2015도3352-2 목표 `UnlawfulAct w .performance ∧ IndirectPrincipal w` -/
 @[simp] def m2015_2_3352_2 : World :=
   { World.base with
     usedCircumventionDevice := True
-    karaokeRoomPlayed := True
     managedByClaimant := True
+    suppliedCircumventionDevice := True
+    performersUnawareOfDevice := True
     licensePremisedOnProtection := True
-    workUndisputed := True }
+    workUndisputed := True
+    karaokeRoomPlayed := True }
 example (a : Act) : ¬ NotInfringes m2015_2_3352_2 a := by
   intro h
   refute
@@ -725,7 +728,7 @@ example (a : Act) : ¬ NotInfringes m2015_2_3352_2 a := by
     ramCopyMadeByRunning := True
     copiesExceedLicensedMaximum := True
     licenseSilentOnExcess := True
-    ramCopyHasIndependentValueHere := True
+    ramCopyHasOwnEconomicValue := True
     holderUndisputed := True
     workUndisputed := True }
 example (a : Act) : ¬ NotInfringes m2016_1_20916_1 a := by
@@ -739,7 +742,7 @@ example (a : Act) : ¬ NotInfringes m2016_1_20916_1 a := by
 example (a : Act) : ¬ NotInfringes m2016_1_271608_1 a := by
   intro h
   refute
-/- 2016다271608-2 목표 `NoOmissionAiding w` -/
+/- 2016다271608-2 목표 `w.takedownDutyAnyway ≠ some true → NoOmissionAiding w` -/
 @[simp] def m2016_1_271608_2 : World :=
   { World.base with
     onlyHostedMemberPosts := True
@@ -756,12 +759,13 @@ example (a : Act) : ¬ Infringes m2016_1_271608_2 a := by
   { World.base with
     madeSculptureFromDrawing := True
     holderLicense := False
+    notTransferredToUser := True
     workUndisputed := True
-    holderUndisputed := True }
+    originallyClaimants := True }
 example (a : Act) : ¬ NotInfringes m2016_2_15974_1 a := by
   intro h
   refute
-/- 2016도16031-1 목표 `FalseAttributionPublication w` -/
+/- 2016도16031-1 목표 `w.publicTrustUnharmed ≠ some true → FalseAttributionPublication w` -/
 @[simp] def m2016_2_16031_1 : World :=
   { World.base with
     nonAuthorListedAsAuthor := True
@@ -772,12 +776,10 @@ example : ¬ NoFalseAttributionPublication m2016_2_16031_1 := by
 /- 2016도8040-1 목표 `AidingByLink w` -/
 @[simp] def m2016_2_8040_1 : World :=
   { World.base with
-    principalInfringementOngoing := True
+    othersUploadedWithoutLicense := True
+    linkGaveEasyAccess := True
     knewInfringementWhileLinking := True
     postedInfringingLinksForProfit := True }
-example : ¬ NotAidingByLink m2016_2_8040_1 := by
-  intro h
-  refute
 /- 2017다222757-1 목표 `NotInfringes w .link` -/
 @[simp] def m2017_1_222757_1 : World :=
   { World.base with
@@ -822,12 +824,10 @@ example (a : Act) : ¬ Infringes m2017_2_19025_1 a := by
 /- 2017도19025-2 목표 `AidingByLink w` -/
 @[simp] def m2017_2_19025_2 : World :=
   { World.base with
+    othersUploadedWithoutLicense := True
+    linkGaveEasyAccess := True
     knewInfringementWhileLinking := True
-    postedInfringingLinksForProfit := True
-    principalInfringementOngoing := True }
-example : ¬ NotAidingByLink m2017_2_19025_2 := by
-  intro h
-  refute
+    postedInfringingLinksForProfit := True }
 /- 2020다244672-1 목표 `HasRight w .reproduction ∧ Uses w .reproduction` -/
 @[simp] def m2020_1_244672_1 : World :=
   { World.base with
@@ -851,7 +851,7 @@ example (a : Act) : ¬ NotInfringes m2020_2_17863_2 a := by
 /- 2021다216872-1 목표 `NoGeneralFairUse w` -/
 @[simp] def m2021_1_216872_1 : World :=
   { World.base with
-    governedByLawBeforeFairUseClause := True }
+    copiesFixedBy := some 20120314 }
 /- 2021다303134-1 목표 `Uses w .reproduction ∧ Facilitates w` -/
 @[simp] def m2021_1_303134_1 : World :=
   { World.base with
@@ -864,33 +864,33 @@ example (a : Act) : ¬ NotInfringes m2021_1_303134_1 a := by
 /- 2021도10903-1 목표 `AidingByLink w` -/
 @[simp] def m2021_2_10903_1 : World :=
   { World.base with
+    othersUploadedWithoutLicense := True
+    linkGaveEasyAccess := True
     knewInfringementWhileLinking := True
-    postedInfringingLinksForProfit := True
-    principalInfringementOngoing := True }
-example : ¬ NotAidingByLink m2021_2_10903_1 := by
-  intro h
-  refute
+    postedInfringingLinksForProfit := True }
 /- 2023다290386-1 목표 `Infringes w .performance ∧ RecordExemptionInapplicable w` -/
 @[simp] def m2023_1_290386_1 : World :=
   { World.base with
-    actDate := some 20140401
     managedByClaimant := True
-    fixedOnlyForStoreService := True
     playedMusicInStore := True
-    holderLicense := False
-    workUndisputed := True }
+    savedForStoreMusicService := True
+    encryptedForStoreDevices := True
+    forSaleRecordClause := True
+    workUndisputed := True
+    holderLicense := False }
 example (a : Act) : ¬ NotInfringes m2023_1_290386_1 a := by
   intro h
   refute
 /- 2023다300443-1 목표 `Infringes w .performance ∧ RecordExemptionInapplicable w` -/
 @[simp] def m2023_1_300443_1 : World :=
   { World.base with
-    actDate := some 20130101
     managedByClaimant := True
-    fixedOnlyForStoreService := True
     playedMusicInStore := True
-    holderLicense := False
-    workUndisputed := True }
+    savedForStoreMusicService := True
+    encryptedForStoreDevices := True
+    forSaleRecordClause := True
+    workUndisputed := True
+    holderLicense := False }
 example (a : Act) : ¬ NotInfringes m2023_1_300443_1 a := by
   intro h
   refute
@@ -910,7 +910,9 @@ example (a : Act) : ¬ Infringes m99_1_10813_1 a := by
   { World.base with
     rightsAssignedBeforePublication := True }
 
-/-! ## 2. 판결문의 사정을 더한 경우 -/
+/-! ## 2. 판결문의 사정을 더한 경우
+
+`add_2`~`add_4`(링크만으로는 방조가 아니라는 옛 규칙)는 2027-01에 그 규칙과 함께 지웠다. -/
 
 /- 2017도18230-1: nonAuthorListedAsAuthor := True [s22], publishedAsBook := True [s20] -/
 @[simp] def m2017_2_18230_1_add : World :=
@@ -918,25 +920,7 @@ example (a : Act) : ¬ Infringes m99_1_10813_1 a := by
     nonAuthorListedAsAuthor := True
     publishedAsBook := True }
 theorem add_1 : FalseAttributionPublication m2017_2_18230_1_add := by
-  exact .listed (by simp) (by simp)
-/- 2016도8040-1: onlyLinksOnOperatedSite := True [s12] -/
-@[simp] def m2016_2_8040_1_add : World :=
-  { m2016_2_8040_1 with
-    onlyLinksOnOperatedSite := True }
-theorem add_2 : NotAidingByLink m2016_2_8040_1_add := by
-  exact .linkOnly (by simp)
-/- 2017도19025-2: onlyLinksOnOperatedSite := True [s133] -/
-@[simp] def m2017_2_19025_2_add : World :=
-  { m2017_2_19025_2 with
-    onlyLinksOnOperatedSite := True }
-theorem add_3 : NotAidingByLink m2017_2_19025_2_add := by
-  exact .linkOnly (by simp)
-/- 2021도10903-1: onlyLinksOnOperatedSite := True [s31] -/
-@[simp] def m2021_2_10903_1_add : World :=
-  { m2021_2_10903_1 with
-    onlyLinksOnOperatedSite := True }
-theorem add_4 : NotAidingByLink m2021_2_10903_1_add := by
-  exact .linkOnly (by simp)
+  exact .listed (by simp) (by simp) (by simp [World.base])
 /- 2020도17863-2: copyMadeWithHolderPermission := True [s28], usedBeyondUseTerms := True [s28·s29] -/
 @[simp] def m2020_2_17863_2_add : World :=
   { m2020_2_17863_2 with

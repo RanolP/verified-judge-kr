@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 증여의제가 성립한다(과세 적법)
 [s16] 원문: "실질소유자와 명의자가 의사소통하에 그와 같은 등기를 한 이상 위 증여의제의 규정이 적용되어야 한다고 할 것인 바"
+
+이 판결이 스스로 세운 법리로 증명함: simple_trust_after_1982
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -64,7 +66,7 @@ def model : World :=
     asset := .land
     record := .landRegistry
     consent := some true
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl, ⟨19820308, rfl, by decide, by decide⟩, rfl⟩, ⟨trivial⟩⟩

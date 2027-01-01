@@ -178,7 +178,7 @@
     "auction_senior"
    ],
    "status": "proved",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19950621, by simp [refDate, hf.f5, hf.f6], Or.inr (Or.inr ⟨⟨19950509, 19950529, 19981012, hf.f4, hf.f8, hf.f9, by decide, by decide, by decide⟩, ha.a1⟩)⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨19950621, by simp [refDate, hf.f5, hf.f6], Or.inr (Or.inr (Or.inl ⟨⟨19950509, 19950529, 19981012, hf.f4, hf.f8, hf.f9, by decide, by decide, by decide⟩, Or.inl ha.a1⟩))⟩)))",
    "model": "deposit := some 45000000\nsite := some .seoul\nregistered := some 19950509\nrival := .auctionBuyer\nseniorDate := some 19950621\nrelabeledOn := some 19950529\nrelabelFixedOn := some 19981012",
    "note": "s8은 원심의 사실인정이고 s13에서 대법원이 '원심이 한 사실인정은 정당하다'고 받아들였다(원심의 대항력 판단만 파기). 파기환송 판결이지만 대법원이 주민등록의 공시 효력을 스스로 부정했으므로 결론을 unlawful로 두었다. a1의 날짜 1998. 10. 12.은 구절에 없고 s8의 인정사실(그 날 '비동'으로 주소정정신고를 하기 전까지 '다동 302호' 주민등록이 이어짐)에서 가져왔다. 증명에는 근저당권설정등기일(1995. 6. 21.) 전 부분만 쓰인다. f6: 판결문은 이 근저당권에 기해 임의경매가 이루어졌고 그 등기가 '낙찰로 인한 등기말소시까지' 있었다고 적을 뿐, 그것이 최선순위 권리라고 적지는 않았다(시범 99다59306과 같은 정도의 구절). 인도일은 '1995. 4. 21. … 임차하여 입주한 후'라고만 적혀 입주일이 분명하지 않아 옮기지 않았고, 소유권이전등기일(2001. 8. 27.)은 대금 납부일이 아니어서 rivalDate로 옮기지 않았다. [강도 점검 2027-01] 결론 구절을 공시 효력(이유)에서 대항력을 인정한 원심을 물리친 문장으로 바꿨다.",
    "same_case_doctrine": [

@@ -126,14 +126,20 @@
    "status": "proved",
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19880501\nasset := .unlistedShare\nmethod := .supplementary\nfutureTax := some .notYetIncome",
    "same_case_doctrine": [
+    "reserve_tax_uncertain",
     "tax_debt_certain"
    ],
    "goal": "FutureTaxNotDebt w",
    "proof": "exact ⟨by simp [OldLaw, hf.f1], _, hf.f5, fun h => h⟩",
    "doctrines_used": [
-    "tax_debt_certain"
+    "tax_debt_certain",
+    "reserve_tax_uncertain"
    ],
-   "note": "구 상속세법 시행규칙 제5조 제3항 제1호(\"상속개시일까지 발생된 소득에 대한 법인세\")의 문언은 s8이 옮긴 것이다."
+   "note": "구 상속세법 시행규칙 제5조 제3항 제1호(\"상속개시일까지 발생된 소득에 대한 법인세\")의 문언은 s8이 옮긴 것이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s9)이 정당하다고 한 것은 준비금에 장래 부과될 법인세 등이 공제할 부채가 아니라는 판단뿐이다."
+   }
   }
  ]
 }

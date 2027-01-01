@@ -29,6 +29,8 @@ inductive Asset
   | buyerPosition
   /-- 사업용 점포 임차인의 지위. -/
   | storeTenancy
+  /-- 동업(조합)으로 운영하려고 빌린 사업용 점포의 임차권에 대한 동업자의 지분. 임차인 명의가 동업자 한 사람으로 되어 있어도 같다. -/
+  | partnershipLease
   /-- 판결문이 대주주가 넘긴 주식 또는 비상장주식이라고 한 것. 시행령이 정한 대주주의 지분율·금액 요건은 옮기지 않았다. -/
   | taxableShare
   deriving Repr, DecidableEq
@@ -118,6 +120,16 @@ inductive ProceedsBack
   | notReturned
   deriving Repr, DecidableEq
 
+/-- 계약의 효력을 막는 사정(사실). 그래서 계약이 무효라는 평가는 `Ineffective`가 한다. -/
+inductive VoidCause
+  /-- 종중의 대표자가 종중총회의 결의 등 종중 규약이 정한 절차를 거치지 않고 종중 재산을 넘겼다. -/
+  | clanNoResolution
+  /-- 토지거래허가를 받아야 하는 토지인데 그 계약에 관하여 허가를 받지 않았다. -/
+  | noLandPermit
+  /-- 토지거래허가를 받아야 하는 토지인데 그 계약에 관하여는 허가를 받지 않았고, 같은 토지에 관한 당사자가 다른 계약에만 허가를 받았다. -/
+  | permitForOtherContract
+  deriving Repr, DecidableEq
+
 /-- 교환을 한 목적(사실). -/
 inductive ExchangePurpose
   /-- 이웃한 토지를 합치기(합병·합필) 위하여. -/
@@ -164,8 +176,10 @@ structure World where
   /-- 분할 비율을 넘는 이전이나 차액 정산이 있었음. -/
   excessSettled : Bool
   undo : Undo
-  /-- 매매 등 계약이 무효이거나 효력이 없음. -/
+  /-- 평가: 매매 등 계약이 무효이거나 효력이 없음(까닭을 사실로 옮길 수 없을 때). -/
   void : Bool
+  /-- 계약의 효력을 막는 사정(사실). `none`은 판결문이 말하지 않음이다. -/
+  voidCause : Option VoidCause
   /-- 무효인 계약에 따라 마친 매수인(전매수인) 명의 등기가 남아 있음. -/
   registeredToBuyer : Bool
   /-- 받은 대금을 돌려주지 않고 보유함. -/
@@ -213,6 +227,8 @@ structure World where
   hardshipMove : Bool
   /-- 같은 자산에 관하여 이미 세금을 낸 소득의 종류. -/
   taxedAlready : Option TaxedIncome
+  /-- 조합에 현물출자를 이행한 날. -/
+  contributedOn : Option Nat
 
 /-! ## 법령 규칙 -/
 
@@ -230,6 +246,7 @@ def PaidOnlyPart (w : World) : Prop :=
 그중 완성될 건물을 취득할 권리는 1978. 4. 24. 개정 시행령(대통령령 제8960호) 제44조 제4항과 부칙 ③이 그날부터
 과세대상으로 했다.
 점포임차인 지위는 시행령 제44조의2(대통령령 제10120호, 1981. 1. 1. 이후 양도분부터).
+[법리 lease_share, 89누3175 s12·s13] 동업(조합)으로 운영하는 점포의 임차권은 조합재산이므로 조합원의 지분도 점포임차인의 지위다.
 1996. 1. 1. 이후 양도분은 양도소득 자산이 아니다. 대통령령 제14860호가 시행령 제158조 제1항 제2호를
 삭제했다("2\. 삭제<1995ㆍ12ㆍ30>"). 부칙 제1조 "이 영은 1996년 1월 1일부터 시행한다."(단서는 다른 조문),
 부칙 제8조① "이 영중 양도소득에 관한 개정규정은 이 영 시행후 최초로 양도하는 분부터 적용한다."
@@ -242,7 +259,7 @@ def InScope (w : World) : Prop :=
   | some .realEstate => True
   | some .buyerPosition => (w.paidNearlyAll ∧ ¬ PaidOnlyPart w) ∨
       ∃ d, w.date = some d ∧ (19790101 ≤ d ∨ (w.unbuiltBuildingRight = true ∧ 19780424 ≤ d))
-  | some .storeTenancy => ∃ d, w.date = some d ∧ 19810101 ≤ d ∧ d < 19960101
+  | some .storeTenancy | some .partnershipLease => ∃ d, w.date = some d ∧ 19810101 ≤ d ∧ d < 19960101
   | some .taxableShare => (∃ d, w.date = some d ∧ 19990101 ≤ d) ∨ w.shareTaxableBefore1999
   | none => False
 
@@ -259,7 +276,10 @@ def BurdenedDebtPart (w : World) : Prop :=
 /-- 유상 이전. 매도·교환·법인 현물출자는 법 제4조 제3항(제88조 제1항)의 예시이고 나머지는 법리다.
 * [법리 onerous_examples, 86누771 s8, 2010두15452 s9] 세 가지는 예시일 뿐이고, 그 밖의 사유로도 자산이 유상으로 사실상 이전되면 양도다.
 * [법리 partnership, 84누392 s8, 84누549 s8] 조합에 대한 현물출자는 조합원의 지위를 대가로 한 유상 이전이다.
+* [법리 withdrawal, 2013두21038, 89누3175 s16·s17] 조합원이 조합에서 탈퇴하면서 지분을 인수한 조합원에게서 대가를 받으면, 조합재산에 대한 권리를
+  그 조합원에게 대가를 받고 넘긴 것이다. 소득의 종류는 조합재산이 무엇인지에 따르고, 그것은 `InScope`가 정한다.
 * [법리 expropriation, 95누13890, 2000두5531 s7] 수용은 양도다.
+* [법리 public_purchase, 95누10334, 90누3713 s8] 공공용지 특례법에 따른 협의취득은 토지를 사업시행자에게 파는 것이어서 양도다.
 * [법리 obstacle, 2010두15452 s14] 지장물의 가격으로 보상받고 철거를 수인하면 사실상 유상 이전이다.
 * [법리 auction, 85누968 s8, 86누60 s8] 경매대금은 물건 소유자(물상보증인 포함)의 양도소득이다. 배당 잔액이 없거나 구상권 행사가 불가능해도 같다.
 * [법리 heir_owner, 2005두9491, 2010두13630 s8, 민법 제1005조] 상속인은 한정승인을 했어도 상속재산의 소유자다.
@@ -297,6 +317,7 @@ def TransferMet (w : World) : Prop := InScope w ∧ Onerous w
 
 /-- [법리 rescission, 2013두12652 s11, 92누9944 s9, 2001두5972 s9] 매매계약이 해제(합의해제 포함)되면 계약의 효력이 소급해 없어져 양도가 없다.
 환매는 새 매매이고 해제가 아니다[법리 repurchase_new, 2013두12652 s11].
+[법리 future_buyback, 90누3713 s8] 사업시행자에게 토지를 넘기면서 사업이 끝난 뒤 당초 매수가격으로 다시 분양받기로 한 약정이 있어도 양도는 그대로다.
 가장행위인 합의해제는 통정허위표시라서 효력이 없으므로, 다툼이 있으면 가장행위가 아니어야 한다.
 [법리 no_private_undo, 2000두5531 s7, 85누657 s9] 수용·경락으로 양도가 이루어진 뒤에는 당사자 사이의 약정이나 화해만으로 그 효과를
 소급해 없앨 수 없다. 수용 자체에 흠이 있다는 등 특별한 사정이 있으면 그렇지 않다. -/
@@ -305,12 +326,24 @@ def Undone (w : World) : Prop :=
     (w.undo = .disputedRescission ∧ ¬ w.shamRescission) ∨
     (w.undo = .laterAgreement ∧ w.takingFlawed)
 
-/-- [법리] 무효인 계약에 따른 이전은 양도가 아니다. 다만 허가 잠탈 목적 거래에서 등기가 남고 대금을
-보유하면 과세한다(대법원 2011. 7. 21. 전원합의체). -/
-def VoidDefeats (w : World) : Prop :=
-  w.void = true ∧ ¬ (w.permitEvasion ∧ w.registeredToBuyer = true ∧ w.priceKept = true)
+/-- 계약의 효력이 없다.
+* [법리 clan_resolution, 2005다31033, 민법 제276조 제1항] 종중 재산의 처분은 종중 규약이 정한 절차나 종중총회의 결의를 거쳐야 하고,
+  대표자가 했더라도 이를 거치지 않은 처분은 무효다.
+* [법리 permit_void, 90다12243, 92누8361, 98두5811 s8; 국토이용관리법 제21조의3 제7항] 토지거래허가를 받아야 하는 토지의 거래계약은 그 계약에 관한 허가를
+  받기 전에는 효력이 없다. 그 뒤 허가를 받거나 허가구역 지정이 풀린 경우는 이 규칙이 말하지 않는다.
+* [법리 permit_same_contract, 98두13492 s8, 96다7762] 같은 토지에 관한 당사자가 다른 계약에 허가를 받았다는 것만으로 허가 없는 앞의 계약이 유효해지지 않는다. -/
+def Ineffective (w : World) : Prop :=
+  w.void = true ∨ ∃ c, w.voidCause = some c
 
-/-- [법리 trustee_disposal, 88누10329, 98두7084 s7] 수탁자가 신탁자의 위임이나 승낙 없이 임의로 처분하면 양도의 주체는 수탁자이고, 양도소득이
+/-- [법리 void_contract, 2010두23644 s8, 96누8901 s12, 98두5811 s8, 92누8361] 효력이 없는 계약에 따른 이전은, 대금을 받았거나 매수인 명의로 등기를 마쳤어도 양도가 아닌 것이 원칙이다.
+[법리 void_evasion, 2010두23644 s11] 다만 허가를 배제하거나 잠탈할 목적의 거래에서 등기가 남고 대금을 보유하면 양도로 본다(대법원 2011. 7. 21. 전원합의체).
+이 예외는 토지거래허가를 잠탈하려 한 계약에 관한 것이므로 종중총회의 결의가 없어 무효인 처분에는 쓰지 않는다. -/
+def VoidDefeats (w : World) : Prop :=
+  w.voidCause = some .clanNoResolution ∨
+    (Ineffective w ∧ ¬ (w.permitEvasion ∧ w.registeredToBuyer = true ∧ w.priceKept = true))
+
+/-- [법리 truster_disposal, 93누517, 98두7084 s7, 96누6387 s8] 신탁자가 자기 의사로 신탁재산을 팔아 소득이 그에게 귀속되면 납세의무자는 신탁자이고, 수탁자 명의라는 것은 이를 막지 않는다.
+[법리 trustee_disposal, 88누10329, 98두7084 s7] 수탁자가 신탁자의 위임이나 승낙 없이 임의로 처분하면 양도의 주체는 수탁자이고, 양도소득이
 신탁자에게 환원되지 않는 한 신탁자는 납세의무자가 아니다.
 [법리 late_recovery, 98두7084 s9, 2012두10710 s11] 환원은 대금을 받는 즉시 자발적으로 넘기는 등 위임사무를 처리한 것과 같은 경우를 말한다.
 신탁자가 소송 등으로 상당한 시간이 지난 뒤 회수한 것은 특별한 사정이 없는 한 환원이 아니다. 경위를 모르면(`none`) 정하지 않는다. -/
@@ -324,7 +357,7 @@ def Transfer (w : World) : Prop :=
 
 /-- 2011. 7. 21. 전원합의체 전의 법리: 무효이면 예외 없이 양도가 아니다. -/
 def TransferPre2011 (w : World) : Prop :=
-  TransferMet w ∧ ¬ Undone w ∧ w.void = false ∧ ¬ TrustDefeats w
+  TransferMet w ∧ ¬ Undone w ∧ ¬ Ineffective w ∧ ¬ TrustDefeats w
 
 /-! ## 2027-01 규칙 추가
 
@@ -364,6 +397,17 @@ def ResaleNotExempt (w : World) : Prop :=
 사업소득에 대한 종합소득세를 냈어도 그 토지의 양도소득이 두 번 과세되는 것은 아니다. 다른 종류의 사업소득은 이 규칙이 말하지 않는다. -/
 def TaxedTwice (w : World) : Prop := w.taxedAlready = some .transferIncome
 
+/-- 이전이 유상 양도가 아니어서, 뒤에 그 자산을 팔 때의 취득시기를 형식상 이전받은 때가 아니라 당초 취득한 때로 본다.
+* [법리 basis_partition, 98두229 s8, 2002두6422 s8] 공유물분할과 이혼 재산분할로 이전받은 경우.
+* [법리 basis_security, 92누11220 s9] 채무 담보로 소유 명의를 넘겼다가 갚고 되찾은 경우(넘긴 형식은 `securityTitle`).
+다른 형식은 이 규칙이 말하지 않는다. -/
+def BasisFromFirst (w : World) : Prop :=
+  (w.form = some .coOwnedPartition ∨ w.form = some .propertyDivision ∨ w.form = some .securityTitle) ∧ ¬ Onerous w
+
+/-- [법리 contribution_time, 2000두5852 s9, 85누339 s17, 86누771 s8] 조합에 대한 현물출자의 양도시기는 현물출자를 이행한 때다. 다른 형식은 이 규칙이 말하지 않는다(`none`). -/
+def ContributionDate (w : World) : Option Nat :=
+  if w.form = some .partnershipContribution then w.contributedOn else none
+
 /-- 모델을 만들 때의 바탕값. 사실이 아니다. -/
 def World.base : World where
   date := Option.none
@@ -384,6 +428,7 @@ def World.base : World where
   takingFlawed := False
   undo := .none
   void := false
+  voidCause := Option.none
   registeredToBuyer := false
   priceKept := false
   disposer := .owner
@@ -404,5 +449,6 @@ def World.base : World where
   resoldOn := Option.none
   hardshipMove := false
   taxedAlready := Option.none
+  contributedOn := Option.none
 
 end VJK.PIT.Transfer

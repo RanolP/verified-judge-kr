@@ -337,7 +337,7 @@
    "status": "unproved",
    "unproved_kind": "court_undetermined",
    "unproved_reason": "대법원은 과점주주로서의 제2차 납세의무·간주취득세를 회피할 목적이 있었다고 볼 수 없고(s47) 배당소득 누진세율 적용을 회피할 목적이 있었다고 보기도 어렵다(s48)고 했으나, 조세회피 목적이 없다고 스스로 결론 내지 않고 원심의 심리미진·채증법칙 위배를 이유로 파기환송했다(s50, s51). 조세회피 목적 일반이 없다(¬ w.avoidance)고 말한 구절이 없어 Excepted w를 끌어낼 전제도 없다. 명의개서 사실과 그 날짜를 말하는 구절도 없다.",
-   "model": "lawBefore := some 6780\nasset := .share\nownerDiffers := True",
+   "model": "lawBefore := some 6780\nasset := .share\nownerOverall := True",
    "note": "옛 값은 notDeemed(파기환송, 불성립 방향)였다. 판결문은 세목별로 회피 목적을 부정하는 판단을 했지만 결론은 심리미진 파기환송이어서 undetermined로 적었다. 세목별 판단(s47, s48)은 World에 세목을 가르는 술어가 없어 옮기지 못했다. 검토자가 s47·s48을 ¬ w.avoidance로 받아도 된다고 보면 notDeemed·Excepted w로 바꿀 수 있다.",
    "same_case_doctrine": []
   }

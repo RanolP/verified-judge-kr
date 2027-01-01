@@ -140,24 +140,35 @@
      "src": "s16",
      "quote": "8,000여평을 점유하고 있다",
      "prop": "w.exclusive = some true",
-     "note": "s17이 피고 대한민국이 사용 수익한 특정부분이라고 적었고 원고는 전혀 쓰지 못한다. 배타적이라는 낱말은 이 구절에 없다."
+     "note": "배타적이라는 낱말은 이 구절에 없다. 원고는 전혀 쓰지 못하고(같은 문장), s11이 피고들의 사용을 특정부분을 배타적으로 사용·수익하는 것으로 다루었다."
     },
     {
      "name": "f4",
      "src": "s16",
      "quote": "사용 수익을 하고 있는 바는 전혀 없고",
      "prop": "w.claimantUsesNone = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s11",
+     "quote": "원고와 피고 대한민국 사이에 각 종전의 사용상태를 그대로 유지 사용 수익하기로 하였다고 할 사유를 찾아볼 수 없는데",
+     "prop": "w.useAgreementShown = some false",
+     "note": "합의가 없었다고 인정한 것이 아니라 그렇게 볼 사유가 기록에 없다는 것이다."
     }
    ],
-   "goal": "GainElements w",
+   "goal": "UnjustGain w",
    "doctrines_used": [
-    "coowner_gain"
+    "coowner_gain",
+    "infringement_burden"
    ],
    "status": "proved",
-   "note": "약한 목표다. 원고가 피고의 사용에 동의하지 않았다고 인정한 구절이 없어 UnjustGain은 증명하지 않았다.",
-   "proof": "exact ⟨hf.f1, hf.f3, Or.inl hf.f2⟩",
-   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true",
-   "same_case_doctrine": []
+   "note": "원고가 동의하지 않았다고 인정한 구절은 없다. 대신 그렇게 쓰기로 했다고 볼 사유를 찾아볼 수 없다는 판시(s11)를 쓰고, 이익을 가질 권원은 상대방이 증명해야 한다는 법리(2017다37324)로 메웠다. 합동환지로 공유가 된 토지이고 집합건물의 대지가 아니다.",
+   "proof": "exact ⟨hf.f1, hf.f3, Or.inr hf.f5, Or.inl ⟨hf.f2, hf.f4⟩⟩",
+   "model": "claimantCoOwner := some true\nparty := some .coOwner\nexclusive := some true\nclaimantUsesNone := some true\nuseAgreementShown := some false",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "88다카33855-2",

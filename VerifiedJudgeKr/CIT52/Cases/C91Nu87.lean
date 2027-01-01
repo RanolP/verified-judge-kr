@@ -23,7 +23,7 @@ namespace I1
 [s16] 원문: "위 시행령 제46조 제2항 제4호에 해당한다고 보아야 할 것이다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f1 : w.lawBefore = none
@@ -35,20 +35,23 @@ structure Findings (w : World) : Prop where
   f4 : w.actDate = 19861002
   /-- [s11] 원문: "위 면허권 자체의 가액은 따로 평가하여 포함시키지 아니하고" -/
   f5 : w.price = 0
+  /-- [s12] 원문: "제1종 전기공사업면허의 시세가 형성되어 있는데도" -/
+  f6 : ∃ c, c ∈ w.comparables ∧ 0 < c.amount
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
   /-- [s12] 원문: "법인세법시행령 제46조 제1항 제3호에 해당하는 특수관계에 있는 자이고" -/
   a1 : Related w
   /-- [s13] 원문: "자산을 시가에 미달하게 양도하여" -/
-  a2 : Below w
+  a2 : ∀ c ∈ w.comparables, c.unrelated = true ∧ w.comparableFit c
   /-- [s15] 원문: "경제적 합리성이 결여된 것으로서" -/
   a3 : ¬ w.rational
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  obtain ⟨c, hc, hlt⟩ := hf.f6
   refine ⟨ha.a1, ?_, ha.a3⟩
   simp only [TypeMet, hf.f3]
-  exact ha.a2
+  exact ⟨c.amount, .comparable c ⟨hc, (ha.a2 c hc).1, (ha.a2 c hc).2⟩, by rw [hf.f5]; exact hlt, Or.inl (Or.inr (by rw [hf.f4]; decide))⟩
 
 #assert_no_extra_axioms holding
 
@@ -63,8 +66,10 @@ def model : World :=
     tiesFromTaxpayer := [.officerOrEmployee] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ⟨1, .comparable { amount := 1 } ⟨by simp [model, World.base], rfl, trivial⟩, by decide, Or.inl (Or.inr (by decide))⟩, ?_⟩⟩
-  simp [model, World.base]
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨{ amount := 1 }, by simp [model], by decide⟩⟩, ⟨Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, ?_, by simp [model, World.base]⟩⟩
+  intro c hc
+  simp [model] at hc
+  simp [hc, model]
 
 #assert_no_extra_axioms consistent
 

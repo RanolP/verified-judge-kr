@@ -44,11 +44,14 @@ namespace VJK.Civil.TortLimitation
 inductive Basis
   /-- 불법행위로 인한 손해배상청구(민법 제750조 이하, 국가배상법 포함). -/
   | tort
-  /-- 상법 제401조·제401조의2에 기한 이사·업무집행지시자 등의 제3자에 대한 손해배상청구. -/
+  /-- 상법 제401조(제401조의2에 따라 적용되는 경우 포함)에 기한 이사·업무집행지시자 등의 제3자에 대한 손해배상청구. -/
   | directorThirdParty
   /-- 이사·감사의 회사에 대한 임무해태를 이유로 한 손해배상청구(상법 제399조·제414조). 이 책임이 불법행위책임이 아니라
   위임관계의 채무불이행책임이라는 것은 법리(`ShortRunOut`의 mandate_basis)가 말한다. -/
   | mandateBreach
+  /-- 상법 제401조의2 제1항에 따라 이사로 보는 자의 회사에 대한 손해배상청구(제401조의2 제1항, 제399조). 이 책임에 민법 제766조 제1항이
+  적용되는지는 법리(`ShortRunOut`의 art401_2_basis)가 말한다. -/
+  | deemedDirector
   /-- 그 밖의 근거. -/
   | other
   deriving Repr, DecidableEq
@@ -114,6 +117,27 @@ structure World where
   cartelFinalOn : Option Date
   /-- 이 손해가 수사기관이 몰수하여야 할 압수물을 폐기해 생긴 손해일 때, 그 형사사건의 무죄판결이 확정된 날. -/
   seizedAcquittalOn : Option Date
+  /-- 이 청구가 사람의 사망이나 상해(질병 포함)로 생긴 손해의 배상청구일 때, 그 사망이나 상해가 생긴 날. 가해행위가 그보다 앞서 있었어도 된다. -/
+  bodyHarmOn : Option Date
+  /-- 이 청구가 후유증 등으로 불법행위 뒤에 새로 생기거나 확대된 손해의 배상청구일 때, 그 후유증 등이 신체감정·진단 등으로 밝혀진 날. -/
+  laterFoundOn : Option Date
+  /-- 피해자나 그 피용 운전자가 그 사고의 가해자로 형사소추를 받았을 때, 그것이 사실과 다름을 밝힌 형사판결(본인 사건에서 잘못이 없다고 한
+  판결이나 상대방의 위증 유죄판결)이 확정된 날. -/
+  blameReversedOn : Option Date
+  /-- 이 청구권자가 다른 사람의 형사사건 수사에서 그 사람의 유죄를 뒷받침할 증거를 얻기 위한 불법 구금·가혹행위를 당했고, 그 조서 등이 증거로 쓰여
+  그 사람의 유죄판결이 확정되었다가 재심에서 무죄가 되었을 때, 그 재심 무죄판결이 확정된 날. 이 청구권자 자신은 유죄판결을 받지 않았다. -/
+  coConvictClearedOn : Option Date
+  /-- 이 손해가 가처분 등 보전처분의 집행으로 생긴 손해일 때, 피해자가 그 보전처분을 다툰 소송에서 승소판결이 선고된 날(확정된 날이 아니다). -/
+  injunctionWonOn : Option Date
+  /-- 피해자가 법인이고, 그 대표자가 그 불법행위에 가담했다. -/
+  repComplicit : Bool
+  /-- 이 손해가 속거나 허위로 기재된 자료를 믿고 돈(보험금, 증권 인수대금 등)을 지급해 생긴 손해일 때, 그 돈을 지급한 날.
+  손해가 나중에 얼마를 회수하는지에 달린 투자상품의 권유(2016다212272)나 소유권을 잃는지가 다른 소송에 달린 매수(2010다18829)는 여기에 적지 않는다. -/
+  paidLossOn : Option Date
+  /-- 이 손해가 토지구획정리사업 시행자가 환지를 정하지 않고 청산금도 주지 않은 채 환지처분을 공고해 토지 소유권을 잃은 손해일 때, 그 공고일. -/
+  replottedOn : Option Date
+  /-- 이 손해가 공공사업 시행자가 환매할 토지가 생겼다는 통지나 공고를 하지 않아 환매권을 잃은 손해일 때, 환매권을 잃은 날. -/
+  repurchaseLostOn : Option Date
   /-- 고엽제법에 따른 고엽제후유증환자 등록일. -/
   registeredOn : Option Date
   -- 공동광업권자의 손해배상청구권(96다1733)
@@ -172,11 +196,22 @@ structure World where
   -- 평가적 원시 술어
   /-- [평가] `d`가 민법 제766조 제1항의 '피해자나 그 법정대리인이 그 손해 및 가해자를 안 날'이다.
   [법리 knew_concrete] 손해의 발생, 가해자, 가해행위가 불법행위로서 손해배상을 청구할 수 있다는 것을 현실적·구체적으로 인식한 날이다
-  (98다30285 등). 후발손해는 그것이 판명된 날이다(2001다9496). -/
+  (98다30285 등). 후발손해는 그것이 판명된 날이다(2001다9496).
+  [법리 subrogation_same] 산재보험급여 등을 하고 법률에 따라 대위취득한 손해배상청구권은 동일성이 유지되므로, 대위한 사람이 아니라 본래 피해자나
+  그 법정대리인이 안 날을 적는다(95다37421 전원합의체, 99다3143). -/
   knewOn : Date → Prop
-  /-- [평가] `d`일 현재 피해자가 이 채무자가 그 가해행위에 가담했다는 것을 알고 있었다. '손해 및 가해자를 안 날'(`knewOn`)의
-  한 요소인 가해자 인식만 말한다. -/
+  /-- [평가] `d`일 현재 피해자가 이 채무자가 가해자라는 것(그 가해행위에 가담했거나, 국가배상책임·사용자책임 등으로 손해배상청구의 상대방이
+  될 자라는 것)을 알고 있었다. '손해 및 가해자를 안 날'(`knewOn`)의 한 요소인 가해자 인식만 말한다. -/
   knewWrongdoer : Date → Prop
+  /-- [평가] `d`일 현재 피해자가 그 손해가 그 가해행위로 생겼다는 것(인과관계)을 알고 있었다. `knewOn`의 한 요소다. -/
+  knewCausation : Date → Prop
+  /-- [평가] `d`일 현재 피해자(또는 법정대리인)에게 손해와 그것이 불법행위로 생겼다는 것을 인식할 만한 정신적 능력이나 지능이 있었다. -/
+  ableToKnow : Date → Prop
+  /-- [평가] `d`일 현재 피해 법인의 이익을 정당하게 보전할 권한을 가진 다른 임원·사원·직원 등(가담한 사람은 뺀다)이 손해배상청구권을
+  행사할 수 있을 정도로 손해 및 가해자를 알고 있었다. -/
+  guardKnew : Date → Prop
+  /-- [평가] `laterFoundOn`의 손해가 불법행위 당시에는 전혀 예견할 수 없었던 새로운 손해이거나 예상외로 확대된 손해다. -/
+  laterUnforeseen : Prop
   /-- [평가] `d`일 현재 피해자가 예측된 여명기간을 지나 생존하리라고 예상할 수 있는 사정이 생겨 있었다. -/
   overrunForeseen : Date → Prop
   /-- [평가] `d`가 민법 제766조 제2항의 '불법행위를 한 날'이다.
@@ -241,6 +276,7 @@ def longYears (w : World) : Nat := if PublicMoney w then 5 else 10
 * 불법행위로 인한 손해배상청구권이어야 한다.
   [법리 not_tort_basis] 상법 제401조의 책임(2004다63354)에는 적용되지 않는다.
   [법리 mandate_basis] 이사·감사의 회사에 대한 임무해태 책임(2005다51471, 84다카1954)에는 적용되지 않는다.
+  [법리 art401_2_basis] 상법 제401조의2 제1항에 따라 이사로 보는 자의 책임(2020다236848, 2025다216025)에도 적용되지 않는다.
 * [법리 state_short] 국가배상청구권에도 민법 제766조 제1항이 적용된다(2011다54709). -/
 def ShortRunOut (w : World) (d : Date) : Prop :=
   w.basis = .tort ∧ ∃ k, w.knewOn k ∧ addYears k 3 < d
@@ -297,7 +333,21 @@ inductive Barred (w : World) (e : Date) : Prop
 * `voidDisposition`: [법리 void_disposition] 무효인 파면·면직·전역처분으로 생긴 손해는 그 무효확인 판결이 확정된 때에 비로소 알았다고 본다
   (80다1713, 92다22831, 2019다241455 s27).
 * `cartelSuit`: [법리 cartel_suit] 공정거래위원회의 처분이 행정소송으로 다투어지는 동안에는 부당한 공동행위로 인한 손해의 발생을 현실적·구체적으로
-  알았다고 볼 수 없고, 공동행위자 가운데 1인의 행정소송 판결이 확정된 때에야 안다(2013다215843 s22). -/
+  알았다고 볼 수 없고, 공동행위자 가운데 1인의 행정소송 판결이 확정된 때에야 안다(2013다215843 s22).
+* `beforeHarm`: [법리 knew_concrete] 민법 제766조 제1항의 '안 날'은 손해의 발생을 현실적·구체적으로 인식한 날이므로, 사망이나 상해가 생기기 전의 날은
+  그 사망·상해로 생긴 손해를 안 날이 될 수 없다(70다452 s13).
+* `laterDamage`: [법리 later_damage] 불법행위 당시 예견할 수 없었던 후발손해·확대손해는 그 사유가 판명된 때에 안 것으로 본다(2001다9496, 87다카2005 s8).
+* `blamed`: [법리 victim_blamed] 피해자 쪽이 도리어 그 사고의 가해자로 형사소추를 받아 배상청구가 사실상 불가능했으면, 그 사정을 뒤집는 형사판결이
+  확정된 때에야 시효가 진행한다(89다카6584, 95다33450).
+* `coInvestigated`: [법리 co_investigated] 다른 사람의 유죄 증거를 얻기 위한 불법 수사를 함께 당한 사람은, 자신에 대한 유죄판결이 없어도 그 다른
+  사람의 재심 무죄판결이 확정된 이후에야 불법행위의 요건사실을 현실적·구체적으로 인식했다고 본다(2020다206564 s32·s34·s35).
+* `injunction`: [법리 wrongful_injunction] 가처분명령의 집행으로 손해를 받은 사람은 상대방의 청구권 등이 가처분 당시 없었다는 것이 재판상 확정된 것을
+  안 때에야 불법행위로 인한 손해임을 안다(63다626 s10). 확정은 판결 선고보다 앞설 수 없으므로 승소판결 선고 전의 날은 안 날이 아니다.
+* `causationUnknown`: [법리 knew_concrete] '안 날'이라고 하려면 가해행위와 손해 사이에 인과관계가 있다는 것까지 알아야 한다(95다32228 s8, 2000다22249 s9).
+* `incapable`: [법리 knowing_capacity] 손해와 그것이 불법행위로 생겼다는 것을 인식할 정신적 능력이나 지능이 없었던 날은 안 날이 아니다(94다30263 s8).
+* `repComplicit`: [법리 rep_complicit] 법인의 대표자가 그 법인에 대한 불법행위를 했거나 가담했으면 대표자가 안 것만으로는 부족하고, 법인의 이익을 정당하게
+  보전할 권한을 가진 다른 임원 등이 손해배상청구권을 행사할 수 있을 정도로 안 때에야 진행한다(98다34126 s21, 2012다20475, 2013다50435).
+`wrongdoerUnknown`의 가해자는 [법리 wrongdoer_party] 손해배상청구의 상대방이 될 자다(79다586 s15, 2005다32913). -/
 inductive NotYetKnown (w : World) (e : Date) : Prop
   | counterProsecuted (x : Date) : w.counterAcquittedOn = some x → e < x → NotYetKnown w e
   | lifeOverrun (p : Date) : w.predictedLifeEnd = some p → e < p → ¬ w.overrunForeseen e → NotYetKnown w e
@@ -308,6 +358,14 @@ inductive NotYetKnown (w : World) (e : Date) : Prop
   | findingPending (d : Date) : w.findingOn = some d → e < d → NotYetKnown w e
   | voidDisposition (d : Date) : w.voidedOn = some d → e < d → NotYetKnown w e
   | cartelSuit (d : Date) : w.cartelFinalOn = some d → e < d → NotYetKnown w e
+  | beforeHarm (h : Date) : w.bodyHarmOn = some h → e < h → NotYetKnown w e
+  | laterDamage (f : Date) : w.laterFoundOn = some f → w.laterUnforeseen → e < f → NotYetKnown w e
+  | blamed (x : Date) : w.blameReversedOn = some x → e < x → NotYetKnown w e
+  | coInvestigated (x : Date) : w.coConvictClearedOn = some x → e < x → NotYetKnown w e
+  | injunction (x : Date) : w.injunctionWonOn = some x → e < x → NotYetKnown w e
+  | causationUnknown : ¬ w.knewCausation e → NotYetKnown w e
+  | incapable : ¬ w.ableToKnow e → NotYetKnown w e
+  | repComplicit : w.repComplicit = true → ¬ w.guardKnew e → NotYetKnown w e
 
 /-- `d`일에 단기시효가 진행하고 있다: 그날까지 손해 및 가해자를 알았고, 그날 아직 알았다고 볼 수 없는 사유(`NotYetKnown`)나
 권리를 행사할 수 없는 사유(`Barred`)가 없다. -/
@@ -339,11 +397,17 @@ def OverrunLapsed (w : World) : Prop :=
 * `taxSuit`: [법리 tax_loss_final] 부과처분 취소소송에서 져 조세를 부과징수할 수 없게 된 손해는, 부과징수할 수 없는지가 그 소송의 결과로
   비로소 가려지므로 취소판결이 확정된 때 현실화한다(2010다54566 s14). 소유권 상실이 등기말소 소송의 결과에 달린 경우에 같은 취지: 2007다36445.
 * `seizedDestroyed`: [법리 seized_destroyed] 수사기관의 위법한 압수물 폐기로 피압수자가 입은 손해는 형사재판 결과에 달려 있어, 무죄판결이
-  확정된 때 현실화한다(2019다282197 s55). -/
+  확정된 때 현실화한다(2019다282197 s55).
+* `beforeHarm`: [법리 realized] 사망이나 상해가 생기기 전의 날에는 그로 인한 손해의 결과가 아직 현실적으로 발생하지 않았다(97다36613 s16: 부실시공이 아니라
+  건물이 무너진 사고가 있은 날).
+* `repurchase`: [법리 repurchase_loss] 통지나 공고를 하지 않아 환매권을 잃게 한 불법행위의 손해는 환매권을 상실한 때 생기고, 환매권이 아직 상실되지 않은
+  때부터는 시효가 진행하지 않는다(94다13435 s11, 2015다238963). -/
 inductive HarmUnrealized (w : World) (e : Date) : Prop
   | beforeAct (a : Date) : w.actDate = some a → e < a → HarmUnrealized w e
   | taxSuit (x : Date) : w.taxLostOn = some x → e < x → HarmUnrealized w e
   | seizedDestroyed (x : Date) : w.seizedAcquittalOn = some x → e < x → HarmUnrealized w e
+  | beforeHarm (h : Date) : w.bodyHarmOn = some h → e < h → HarmUnrealized w e
+  | repurchase (x : Date) : w.repurchaseLostOn = some x → e < x → HarmUnrealized w e
 
 /-- `d`일에 장기시효가 진행하고 있다: 그날까지 불법행위를 한 날이 왔고, 그날 손해가 아직 현실화하지 않았다고 볼 사유가 없다.
 [법리 realized] 가해행위와 손해 발생 사이에 시간적 간격이 있으면 손해의 결과 발생이 현실적인 것으로 된 때가 기산점이다(2005다55312, 97다36613).
@@ -356,6 +420,21 @@ def LongDone (w : World) (c : Date) : Prop := ∃ d, LongRuns w d ∧ addYears d
 
 /-- 장기시효가 완성되기 전에 권리를 행사했다(민법 제766조 제2항, 국가재정법 제96조 등). -/
 def LongInTime (w : World) : Prop := ∃ c, w.claimDate = some c ∧ ¬ LongDone w c
+
+/-- `d`일에 손해의 결과가 현실적으로 발생했다고, 판례가 어떤 사실이 있으면 일반적으로 말한 것이다. 그날이 민법 제766조 제2항의 '불법행위를 한 날'이다
+([법리 realized] 2005다55312, 97다36613).
+* `paid`: [법리 paid_loss] 속거나 허위 기재를 믿고 돈을 지급해 생긴 손해는 그 돈을 지급한 날 곧바로 현실적으로 발생한다(2021다220642 s20,
+  2025다211537 s52, 2017다841).
+* `replotted`: [법리 replot_loss] 환지를 정하지 않고 청산금도 주지 않은 채 한 환지처분의 공고로 소유권을 잃은 손해는 공고일이 끝난 때 발생해 그 다음 날부터
+  시효가 진행한다(90다16474 s17, 97다44539 s8). 이 파일의 기간은 기산일의 다음 날부터 세므로 공고일을 그대로 적는다. -/
+inductive RealizedOn (w : World) (d : Date) : Prop
+  | paid : w.paidLossOn = some d → RealizedOn w d
+  | replotted : w.replottedOn = some d → RealizedOn w d
+
+/-- 손해가 현실적으로 발생한 날(`RealizedOn`)부터 장기 기간이 지난 뒤에 권리를 행사했다(민법 제766조 제2항, 국가재정법 제96조 등).
+`LongLapsed`와 같은 말이지만 '불법행위를 한 날'을 평가로 받지 않고 사실과 법리에서 정한다. -/
+def RealizedLapsed (w : World) : Prop :=
+  w.basis = .tort ∧ ∃ d c, RealizedOn w d ∧ w.claimDate = some c ∧ addYears d (longYears w) < c
 
 /-! ## 재항변 1: 시효중단 (민법 제168조, 제174조, 제178조) -/
 
@@ -388,7 +467,7 @@ def RefiledInterrupted (w : World) : Prop :=
     ∃ c x r, w.claimDate = some c ∧ w.dismissedOn = some x ∧ w.refiledDate = some r ∧
       Alive w c ∧ c ≤ x ∧ x ≤ r ∧ r ≤ addMonths x 6
 
-/-- [법리] 공동광업권자는 조합계약을 한 것으로 보아(광업법 제34조, 제19조 제6항) 광업권 침해로 인한 손해배상청구권을 준합유하므로,
+/-- [법리 joint_mining] 공동광업권자는 조합계약을 한 것으로 보아(광업법 제34조, 제19조 제6항) 광업권 침해로 인한 손해배상청구권을 준합유하므로,
 기존 공동광업권자의 소 제기로 청구권 전부의 시효가 중단되고, 그 뒤에 지분을 양수한 공동광업권자의 지분 부분만 따로 시효가
 진행하지 않는다(96다1733 s20). 소 제기 때 시효가 완성되지 않았어야 한다. -/
 def JointInterrupted (w : World) : Prop :=
@@ -408,7 +487,7 @@ def TenYearClaim (w : World) : Prop := w.basis = .directorThirdParty
 /-! ## 상사시효 -/
 
 /-- 상법 제64조의 5년 상사시효가 적용되는 채권이다.
-[법리] 상사시효는 상행위로 인한 채권에 적용되고, 불법행위로 인한 손해배상채권에는 적용되지 않는다(84다카966, 2021다220642 s9).
+[법리 no_commercial] 상사시효는 상행위로 인한 채권에 적용되고, 불법행위로 인한 손해배상채권에는 적용되지 않는다(84다카966, 2021다220642 s9).
 불법행위 청구가 아닌 채권이 상행위로 인한 것인지는 옮기지 않아, 이 정의는 필요조건만 말한다. -/
 def CommercialMayApply (w : World) : Prop := w.basis ≠ .tort
 
@@ -562,6 +641,12 @@ theorem long_lapsed_of_ten (w : World) (t c : Date) (hb : w.basis = .tort) (ht :
   long_lapsed_intro w t c hb ht hc
     (Nat.lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right _ (longYears_le_ten w)) _) h)
 
+/-- 손해가 현실적으로 발생한 날부터 10년이 지났으면, 당사자가 국가인지와 관계없이 장기 기간이 지났다. -/
+theorem realized_lapsed_of_ten (w : World) (d c : Date) (hb : w.basis = .tort) (hd : RealizedOn w d)
+    (hc : w.claimDate = some c) (h : addYears d 10 < c) : RealizedLapsed w :=
+  ⟨hb, d, c, hd, hc,
+    Nat.lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right _ (longYears_le_ten w)) _) h⟩
+
 /-- 불법행위 청구가 아니면 민법 제766조 제1항의 단기 시효기간은 지나지 않는다. -/
 theorem not_short_of_basis (w : World) (h : w.basis ≠ .tort) : ¬ ShortLapsed w :=
   fun ⟨_, _, hb, _⟩ => h hb
@@ -695,6 +780,15 @@ def World.base : World where
   voidedOn := none
   cartelFinalOn := none
   seizedAcquittalOn := none
+  bodyHarmOn := none
+  laterFoundOn := none
+  blameReversedOn := none
+  coConvictClearedOn := none
+  injunctionWonOn := none
+  repComplicit := false
+  paidLossOn := none
+  replottedOn := none
+  repurchaseLostOn := none
   registeredOn := none
   jointMiningClaim := false
   holdersSuit := none
@@ -720,6 +814,10 @@ def World.base : World where
   compFinalDate := none
   knewOn := fun _ => False
   knewWrongdoer := fun _ => True
+  knewCausation := fun _ => True
+  ableToKnow := fun _ => True
+  guardKnew := fun _ => True
+  laterUnforeseen := False
   overrunForeseen := fun _ => False
   tortOn := fun _ => False
   acknowledged := fun _ => False
@@ -815,6 +913,14 @@ example : ShortDone { World.base with counterAcquittedOn := some 20040924, knewO
     | findingPending _ h _ => simp [World.base] at h
     | voidDisposition _ h _ => simp [World.base] at h
     | cartelSuit _ h _ => simp [World.base] at h
+    | beforeHarm _ h _ => simp [World.base] at h
+    | laterDamage _ h _ _ => simp [World.base] at h
+    | blamed _ h _ => simp [World.base] at h
+    | coInvestigated _ h _ => simp [World.base] at h
+    | injunction _ h _ => simp [World.base] at h
+    | causationUnknown h => exact h trivial
+    | incapable h => exact h trivial
+    | repComplicit h _ => simp [World.base] at h
 
 /-- 예측된 여명기간이 지나기 전이라도 더 살 것을 예상할 수 있었으면 그때부터 진행한다(99다42797). -/
 example : ShortRuns { World.base with predictedLifeEnd := some 19980430, overrunForeseen := (fun _ => True), knewOn := (fun d => d = 19950101) } 19950101 := by
@@ -833,6 +939,14 @@ example : ShortRuns { World.base with predictedLifeEnd := some 19980430, overrun
     | findingPending _ h _ => simp [World.base] at h
     | voidDisposition _ h _ => simp [World.base] at h
     | cartelSuit _ h _ => simp [World.base] at h
+    | beforeHarm _ h _ => simp [World.base] at h
+    | laterDamage _ h _ _ => simp [World.base] at h
+    | blamed _ h _ => simp [World.base] at h
+    | coInvestigated _ h _ => simp [World.base] at h
+    | injunction _ h _ => simp [World.base] at h
+    | causationUnknown h => exact h trivial
+    | incapable h => exact h trivial
+    | repComplicit h _ => simp [World.base] at h
 
 /-- 가해행위가 있은 날 손해도 현실화했으면 그날부터 5년이 지나 완성된다(국가 채무자). -/
 example : LongDone { World.base with debtor := .state, actDate := some 19801126, tortOn := (fun d => d = 19801126) } 20090605 := by
@@ -842,6 +956,8 @@ example : LongDone { World.base with debtor := .state, actDate := some 19801126,
   | beforeAct a ha hlt => simp [World.base] at ha; subst ha; exact Nat.lt_irrefl _ hlt
   | taxSuit _ h _ => simp [World.base] at h
   | seizedDestroyed _ h _ => simp [World.base] at h
+  | beforeHarm _ h _ => simp [World.base] at h
+  | repurchase _ h _ => simp [World.base] at h
 
 /-- 재심 무죄판결이 확정되었어도 유죄판결의 증거가 위법한 수사로 얻은 것이라는 사실이 없으면 이 규칙으로는 장애가 서지 않는다(2013다217962와 같은 방향). -/
 example : ¬ ReliefOn { World.base with debtor := .state, illegalInvestigation := true, convicted := true, acquittalFinalDate := some 20110127 } 20110127 := by
@@ -873,6 +989,14 @@ example : ShortInTime { World.base with claimDate := some 20120822, findingNotic
     | findingPending _ h _ => simp [World.base] at h
     | voidDisposition _ h _ => simp [World.base] at h
     | cartelSuit _ h _ => simp [World.base] at h
+    | beforeHarm _ h _ => simp [World.base] at h
+    | laterDamage _ h _ _ => simp [World.base] at h
+    | blamed _ h _ => simp [World.base] at h
+    | coInvestigated _ h _ => simp [World.base] at h
+    | injunction _ h _ => simp [World.base] at h
+    | causationUnknown h => exact h trivial
+    | incapable h => exact h trivial
+    | repComplicit h _ => simp [World.base] at h
 
 /-- 위헌결정의 효력이 미친다는 사정이 없으면 민간인 집단 희생사건이라는 것만으로 장기시효가 배제되지 않는다. -/
 example : ¬ LongExcluded { World.base with debtor := .state, killedOn := some 19501001 } := by
@@ -881,6 +1005,24 @@ example : ¬ LongExcluded { World.base with debtor := .state, killedOn := some 1
 /-- 진실규명결정 뒤에 따로 장애가 해소되었으면 결정일부터 3년이 지났다는 것만으로 항변이 허용되지 않는다. -/
 example : DefenseBarred { World.base with debtor := .state, truthFindingDate := some 20090105, claimDate := some 20120116, barLiftedOn := (fun d => d = 20111201) } :=
   Or.inr (Or.inr ⟨20111201, 20120116, Or.inl rfl, rfl, .within6 (by decide) (by decide)⟩)
+
+/-- 후유증이 뒤늦게 밝혀졌어도 불법행위 당시 예견할 수 있었으면 그것만으로 안 날이 늦춰지지 않는다. -/
+example : ShortRuns { World.base with laterFoundOn := some 19860331, knewOn := (fun d => d = 19830911) } 19830911 := by
+  refine ⟨rfl, ⟨19830911, rfl, Nat.le_refl _⟩, ?_, ?_⟩ <;> (intro h; cases h <;> simp_all [World.base])
+
+/-- 법인의 대표자가 가담하지 않았으면 다른 임원이 몰랐다는 것만으로 안 날이 늦춰지지 않는다. -/
+example : ShortRuns { World.base with guardKnew := (fun _ => False), knewOn := (fun d => d = 19910824) } 19910824 := by
+  refine ⟨rfl, ⟨19910824, rfl, Nat.le_refl _⟩, ?_, ?_⟩ <;> (intro h; cases h <;> simp_all [World.base])
+
+/-- 환지처분 공고일부터 10년이 되는 날까지의 행사는 기간이 지난 뒤의 것이 아니다. -/
+example : ¬ RealizedLapsed { World.base with replottedOn := some 19730704, claimDate := some 19830704 } := by
+  rintro ⟨_, d, c, hd, hc, hlt⟩
+  cases hd with
+  | paid h => simp [World.base] at h
+  | replotted h =>
+    simp [World.base] at h hc
+    subst h hc
+    revert hlt; decide
 
 end Tests
 

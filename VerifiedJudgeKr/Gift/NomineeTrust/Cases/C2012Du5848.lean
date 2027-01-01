@@ -82,7 +82,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20041231
-    ownerDiffers := True }
+    ownerOverall := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]

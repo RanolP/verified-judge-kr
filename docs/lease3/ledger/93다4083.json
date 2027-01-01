@@ -128,20 +128,24 @@
      "name": "a1",
      "src": "s10",
      "quote": "채권담보를 위하여 이 사건 주택에 관하여 소유권이전등기를 경료한 양도담보권자에 불과하여",
-     "prop": "¬ w.securityMayLet"
+     "prop": "¬ w.securityMayLet",
+     "disputed": false
     }
    ],
    "doctrines_used": [
     "security_transferee_not"
    ],
    "status": "proved",
-   "note": "이 판결의 일반 법리(s9)로 증명했다. a1은 법리의 예외(\"특별한 사정\")가 없다는 판단으로, 다툰 점(양도담보권자가 양수인인가)이 아니다.",
+   "note": "이 판결의 일반 법리(s9)로 증명했다. a1은 법리의 예외(\"특별한 사정\")가 없다는 판단으로, 다툰 점(양도담보권자가 양수인인가)이 아니다. [강도 점검 2027-01] 법리의 근거를 달았다",
    "same_case_doctrine": [
     "security_transferee_not"
    ],
    "goal": "NotTransferee w",
    "proof": "exact ⟨hf.f4, ha.a1⟩",
-   "model": "acquired := some .security"
+   "model": "acquired := some .security",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

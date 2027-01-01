@@ -91,12 +91,10 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "이 사건 주식이 위 상속세법시행령의 규정에 의한 평가액을 초과하는 가액으로 양도된" -/
   f8 : ∃ v, w.supplementary = some v ∧ v < w.price
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s27] 원문: "위 주식의 양도 당시 주식의 교환가치가 적정하게 반영되었다고 인정할 만한 거래의 실례는 없었다는 것이고" -/
   a1 : ∀ c, ¬ ComparableOk w c
-  /-- [s22] 원문: "특수관계에 있는 소외 2에게" -/
-  a2 : Related w
   /-- [s27] 원문: "위 양도주식에 대한 공신력 있는 감정기관의 감정가격에 관한 자료도 제출되어 있지 아니함이 분명한 이상, 원고가 위 소외인들에게 양도한 현대해상화재보험 주식은 양도 당시 시가가 불분명한 경우에 해당한다고 할 것이다" -/
   a3 : w.appraisals = []
 
@@ -131,7 +129,7 @@ def model : World :=
     tiesFromTaxpayer := [.officerOrEmployee] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, Or.inl ⟨.officerOrEmployee, by simp [model, World.base], trivial⟩, rfl⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨9999, rfl, by decide⟩⟩, ⟨?_, rfl⟩⟩
   intro c h
   simp [ComparableOk, model, World.base] at h
 

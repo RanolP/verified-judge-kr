@@ -140,17 +140,29 @@
      "src": "s11",
      "quote": "위와 같은 특약의 내용을 잘 알고 있음에도 특약 후 위 소외 8을 제외한 나머지 공유자들인 누이들로부터 그들의 공유지분을 증여받아",
      "prop": "w.successorKnew = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "위 소외 8의 공유지분에 관한 특정승계인인 피고",
+     "prop": "w.beneficiarySuccessor = some true",
+     "note": "소외 8은 특약으로 건물 부지를 점유·사용할 수 있게 된 공유자다(같은 문장)."
     }
    ],
-   "goal": "PactBinds w",
+   "goal": "PactBindsBoth w",
    "doctrines_used": [
     "pact_succession"
    ],
    "status": "proved",
-   "note": "특약의 효력을 받는지 문제 된 사람을 원고로 두고 증명했다. 피고도 승계인이라는 결론은 증명하지 않았다: 특약이 본질적 부분을 침해하지 않는다거나 피고가 알고 취득했다는 구절이 없다.",
-   "proof": "exact ⟨hf.f1, Or.inr ⟨hf.f2, Or.inr hf.f3⟩⟩",
-   "model": "pact := some true\npactSuccessor := some true\nsuccessorKnew := some true",
-   "same_case_doctrine": []
+   "note": "사용을 내준 쪽의 승계인인 원고는 특약의 내용을 알고 지분을 취득했으므로 예외에 들지 않는다. 피고는 사용권을 얻은 쪽의 승계인이어서 지분권을 침해하는 특약이라는 예외가 문제 되지 않는다.",
+   "proof": "exact ⟨⟨hf.f1, Or.inr ⟨hf.f2, Or.inr hf.f3⟩⟩, hf.f4⟩",
+   "model": "pact := some true\npactSuccessor := some true\nsuccessorKnew := some true\nbeneficiarySuccessor := some true",
+   "same_case_doctrine": [
+    "pact_succession"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2005다1827-2",
@@ -187,8 +199,8 @@
    "unproved_kind": "rule_gap",
    "unproved_reason": "쟁점은 과반수 지분권자가 된 원고가 종전 특약을 바꿀 만한 사정이 있는지다. 규칙은 과반수가 종전 특약을 바꾸는 요건을 옮기지 않았다. 특약이 피고의 사용을 정한 협의로 이어진다고 받으면 인도청구가 안 된다는 것만 부분 증명했는데, 규칙에서는 특약을 바꿀 사정이 있어도 같은 결론이 나오므로 법원의 이유를 재현한 것이 아니다.",
    "partial": {
-    "goal": "w.decidedForParty = some true → ¬ DeliveryAt 20200520 w",
-    "proof": "intro h\nshow ¬ DeliveryOld w\nrintro ⟨-, o | o | o⟩\n· have := o.1\n  simp [hf.f2] at this\n· have := o.2.2.2\n  simp [h] at this\n· have := o.2.2.2\n  simp [h] at this"
+    "goal": "w.decidedForParty = some true → w.decidedForClaimant ≠ some true → ¬ DeliveryAt 20200520 w",
+    "proof": "intro h hd\nshow ¬ DeliveryOld w\nrintro ⟨-, o | o | o | o⟩\n· have := o.1\n  simp [hf.f2] at this\n· have := o.2.2.2\n  simp [h] at this\n· have := o.2.2.2\n  simp [h] at this\n· exact hd o.2.2"
    },
    "model": "claimantShare := some .overHalf\nparty := some .coOwner\npact := some true",
    "same_case_doctrine": []

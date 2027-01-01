@@ -21,22 +21,20 @@ namespace I1
 
 법원의 결론: 시효가 완성되지 않았거나 시효 항변이 받아들여지지 않는다
 [s23] 원문: "불법행위에 의한 손해배상청구권의 소멸시효의 기산점에 관한 법리를 오해하여 판결결과에 영향을 미친 잘못을 저질렀다 할 것이므로"
+
+이 판결이 스스로 세운 법리로 증명함: victim_blamed
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "1987.5.2. 이 사건 소가 제기되었음이 기록상 명백하므로" -/
   f1 : w.claimDate = some 19870502
-  /-- [s23] 원문: "불법행위에 의한 손해배상청구권의 소멸시효의 기산점" -/
-  f2 : w.basis = .tort
+  /-- [s11] 원문: "그 후 그대로 확정된 사실" -/
+  f3 : ∃ x, w.blameReversedOn = some x ∧ 19861205 ≤ x
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "그의 손해배상청구가 사실상 가능하게 된 상황을 고려하면 동인에 대한 무죄판결이 확정된 때가" -/
-  a1 : ∀ k, w.knewOn k → 19861205 ≤ k
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLapsed w := by
-  exact not_short_of_knew w 19870502 hf.f1 (fun k hk => le_addYears_of_le (ha.a1 k hk) (by decide))
+theorem holding (w : World) (hf : Findings w) : ShortInTime w := by
+  obtain ⟨x, hx, hle⟩ := hf.f3
+  exact ⟨19870502, hf.f1, not_done_of_unknown (n := x) (fun e he => .blamed _ hx he) (le_addYears_of_le hle (by decide))⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,14 +42,10 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ShortLap
 def model : World :=
   { World.base with
     claimDate := some 19870502
-    knewOn := fun d => d = 19861213 }
+    blameReversedOn := some 19861213 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩
-  intro k hk
-  simp [model, World.base] at hk
-  subst hk
-  decide
+theorem consistent : Findings model := by
+  exact ⟨rfl, ⟨19861213, rfl, by decide⟩⟩
 
 #assert_no_extra_axioms consistent
 

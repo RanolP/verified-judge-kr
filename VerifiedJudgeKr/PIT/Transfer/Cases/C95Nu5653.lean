@@ -27,13 +27,13 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "그 동업관계를 종료시키고 재산을 분할하기로" -/
+  /-- [s9] 원문: "제1부동산과 영업허가권에 대하여는 원고지분을 위 소외 1측에 이전하고, 제2의 가,나 부동산은 위 소외 1측의 지분을 원고에게 이전하는 방법으로 각 공유물을 분할하기로 하는 것" -/
   f1 : w.form = some .coOwnedPartition
   /-- [s9] 원문: "별도의 대가지급은 없이" -/
   f2 : w.excessSettled = false
 
 theorem holding (w : World) (hf : Findings w) : ¬ Transfer w := by
-  simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]
+  intro h; have h1 := h.1.2; simp [Onerous, hf.f1, hf.f2] at h1
 
 #assert_no_extra_axioms holding
 

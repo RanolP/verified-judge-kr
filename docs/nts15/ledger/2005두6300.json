@@ -112,7 +112,8 @@
      "name": "f1",
      "src": "s9",
      "quote": "원고가 자산을 과대계상하거나 부채를 과소계상하는 등의 방법으로 분식결산한 기업회계서류를 기초로 하여 법인세 과세표준과 세액을 결정한",
-     "prop": "w.betrayalGrounds = [.laterContest]"
+     "prop": "w.betrayalGrounds = [.laterContest]",
+     "note": "종전 신고의 바탕인 장부가 분식이었고 원고가 그 신고에 따른 처분을 다툰다는 것이다. 피고가 사실심에서 외부감사법 위반과 기망 목적의 분식도 내세웠으나(제1심 2002구합33189), 대법원은 분식결산·과다신고·취소소송을 묶어 \"다툰다는 사정만으로\"라고 했다(s12)."
     }
    ],
    "assessments": [],
@@ -125,7 +126,11 @@
    "model": "betrayalGrounds := [.laterContest]",
    "same_case_doctrine": [
     "later_contest"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s13의 결론은 신의성실의 원칙에 위반된다는 피고의 주장을 배척한 것뿐이다. 실질과세는 s9가 따로 판단했다"
+   }
   }
  ]
 }

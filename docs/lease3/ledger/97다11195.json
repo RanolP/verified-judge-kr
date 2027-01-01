@@ -130,7 +130,7 @@
    "court_conclusion": "unlawful",
    "conclusion": {
     "src": "s15",
-    "quote": "피고로서는 경락인인 원고에게 대항하여 위 보증금을 반환받을 때까지 그 임대차관계의 존속을 주장할 수는 없다고 하더라도"
+    "quote": "피고로서는 경락인인 원고에게 대항하여 위 보증금을 반환받을 때까지 그 임대차관계의 존속을 주장할 수는 없다고 하더라도 다른 특별한 사정이 없는 이 사건에 있어서 위 배당이의소송이 종료하여 피고에 대한 배당표가 확정될 때까지는 원고에 대하여 이 사건 건물의 명도를 거절할 수 있다고 할 것이다"
    },
    "findings": [
     {
@@ -175,20 +175,35 @@
      "name": "a1",
      "src": "s15",
      "quote": "그 순위에 따른 배당이 실시될 경우 보증금 80,000,000원 전액을 배당받을 수 있음을 알 수 있으므로",
-     "prop": "w.payable = some 80000000"
+     "prop": "w.payable = some 80000000",
+     "disputed": true
+    },
+    {
+     "name": "a2",
+     "src": "s15",
+     "quote": "피고는 주택임대차보호법 제3조 제1항, 제3조의2 제1항 규정의 요건을 갖춤으로써 위 두 가지 권리를 겸유하고 있던 임차인으로서",
+     "prop": "OppRequisites w",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "full_payment_no_residual"
+    "full_payment_no_residual",
+    "hold_until_settled"
    ],
    "status": "proved",
-   "model": "deposit := some 80000000\nregistered := some 19940711\ndelivered := some 19940616\nrival := .auctionBuyer\ndemandedAll := true\npayable := some 80000000",
-   "note": "[약한 목표] \"보증금 반환 때까지 임대차의 존속을 주장할 수 없다\"는 부분만 증명했다. 법원은 배당표가 확정될 때까지는 명도를 거절할 수 있다고 하여 파기환송했고, 목표는 그 유예를 말하지 않는다. a1(전액을 배당받을 수 있었다)은 법원이 기록과 관계 법령으로 본 순위 판단이라 판단 전제로 받았다. 전액 배당이 가능한 때에 관한 법리는 이 판결(s13)의 것이다.",
+   "model": "deposit := some 80000000\nregistered := some 19940711\ndelivered := some 19940616\nrival := .auctionBuyer\ndemandedAll := true\npayable := some 80000000\nseniorDate := some 19950101",
+   "note": "[약한 목표] \"보증금 반환 때까지 임대차의 존속을 주장할 수 없다\"는 부분만 증명했다. 법원은 배당표가 확정될 때까지는 명도를 거절할 수 있다고 하여 파기환송했고, 목표는 그 유예를 말하지 않는다. a1(전액을 배당받을 수 있었다)은 법원이 기록과 관계 법령으로 본 순위 판단이라 판단 전제로 받았다. 전액 배당이 가능한 때에 관한 법리는 이 판결(s13)의 것이다. [강도 점검 2027-01] 결론 문장의 뒷부분(배당표가 확정될 때까지는 명도를 거절할 수 있다)이 빠져 있던 목표를 HoldUntilSettled로 올렸다",
    "same_case_doctrine": [
-    "full_payment_no_residual"
+    "full_payment_no_residual",
+    "hold_until_settled"
    ],
-   "goal": "NoResidual w",
-   "proof": "exact ⟨hf.f5, hf.f6, 80000000, 80000000, hf.f2, ha.a1, Nat.le_refl _⟩"
+   "goal": "HoldUntilSettled w",
+   "proof": "exact ⟨ha.a2, hf.f5, hf.f6, 80000000, 80000000, hf.f2, ha.a1, Nat.le_refl _⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s15의 결론은 존속을 주장할 수 없다는 것과 배당표가 확정될 때까지 명도를 거절할 수 있다는 것이고 둘 다 목표에 있다. 배당표가 확정되었는지는 환송 뒤에 남겼다(s18)"
+   },
+   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, ⟨19940616, rfl, by decide⟩, rfl, rfl⟩, ⟨rfl, ?_⟩⟩\nexact ⟨⟨rfl, Or.inl rfl⟩, 19950101, rfl, ⟨19940711, by decide, 19940616, 19940711, rfl, rfl, by decide, by decide⟩, Or.inr (Or.inr (by decide)), notPreAct_of_auctionBuyer _ rfl⟩"
   }
  ]
 }

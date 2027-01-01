@@ -134,7 +134,11 @@
    "proof": "exact no_authority_of_ministerial w (by simp [hf.f1, Act.ministerial])",
    "model": "reliedActs := [.bizRegistration]",
    "note": "[뒤 판결 법리] doctrines_used의 출처 판결은 모두 이 판결보다 뒤다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 신의성실의 원칙에 반하지 않는다는 것뿐이다"
+   }
   }
  ]
 }

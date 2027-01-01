@@ -96,8 +96,9 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "국세청의 기본통칙",
-     "prop": "w.ruleKind = .internalGuidance"
+     "quote": "국세청의 기본통칙은 과세관청 내부에 있어서 세법의 해석기준 및 집행기준을 시달한 행정규칙",
+     "prop": "w.ruleKind = .internalGuidance",
+     "note": "원심이 이 사건 양도 뒤에 개정된 통칙을 해석 자료로 썼다."
     }
    ],
    "assessments": [],
@@ -110,7 +111,11 @@
    "model": "ruleKind := .internalGuidance",
    "same_case_doctrine": [
     "guidance_reference"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9가 배척한 상고이유는 양도 뒤에 개정된 기본통칙을 적용하였다는 것 하나다"
+   }
   }
  ]
 }

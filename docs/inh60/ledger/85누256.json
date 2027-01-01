@@ -140,7 +140,8 @@
      "src": "s10",
      "quote": "물가변동이 심하였던 우리 사회의 실정으로 볼 때 그것이 2년후의 상속개시당시의 시가라고 볼 수 없을 뿐 아니라 원심에서도 인정하고 있는 바와 같이 그후 물가가 상승하고 있는 바에야 더욱 그러하며",
      "prop": "∀ e, e ∈ w.used → e.kind = .appraisal → e.amount = 40515000 → ¬ w.stable e",
-     "note": "감정일과 상속개시일 사이에 가격변동이 없다고 볼 수 없다는 판단이다."
+     "note": "감정일과 상속개시일 사이에 가격변동이 없다고 볼 수 없다는 판단이다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
@@ -152,7 +153,10 @@
    "model": "act := some .old\ncause := .inheritance\nbaseDate := 19791231\nasset := .land\nmethod := .market\nused := [{ kind := .appraisal, amount := 40515000, date := some 19771121, own := true }]",
    "consistent_proof": "refine ⟨⟨rfl, ⟨rfl, rfl⟩, rfl, rfl, ⟨_, List.mem_singleton.mpr rfl, rfl, rfl, rfl, rfl⟩, ?_⟩, ⟨?_⟩⟩\n· intro e he _\n  have h := List.mem_singleton.mp he\n  subst h\n  simp\n· intro e _ _ _ h\n  exact h",
    "note": "원심(감정가액을 시가로 수긍)을 파기환송했다. 대법원은 2년 전 감정가액을 상속개시 당시의 시가로 볼 수 없고 달리 시가 자료도 없다고 스스로 판단했으므로 결론을 위법으로 옮겼다. 환송 뒤 심리에서 다른 시가 자료가 나올 여지는 남아 있다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

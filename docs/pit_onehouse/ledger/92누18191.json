@@ -112,35 +112,35 @@
      "prop": "w.subject = .house"
     },
     {
-     "name": "f4",
-     "src": "s8",
-     "quote": "위 소외 1이 원고에 대한 위자료의 일부를 지급하기 위한 방법으로써 7.20. 이 사건 주택에 관하여 원고의 명의로 소유권이전등기를 한 사실",
-     "prop": "w.rebuilt = false",
-     "note": "원고는 전 남편 소유이던 기존 주택을 위자료의 대물변제로 이전받았다. 세대가 살던 주택을 헐고 다시 지은 주택이 아니다(1984년 혼인 때부터 같은 '이 사건 주택')."
-    },
-    {
      "name": "f5",
      "src": "s10",
      "quote": "1989.5.8. 위 소외 2에게 이 사건 주택을 양도하였으므로",
      "prop": "w.transfer = some 19890508"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s10",
-     "quote": "원고는 1988.7.20. 이 사건 주택을 취득하여 소유하면서 거주하다가",
-     "prop": "w.acquired = some 19880720",
-     "note": "보유·거주기간을 혼인 시(1984. 2. 24.)부터 통산할지, 원고 명의로 이전된 때부터 볼지가 쟁점이었다. 법원이 위자료 대물변제를 유상양도로 보아 원고만을 기준으로 취득일을 정했으므로 판단 전제로 받는다."
+     "name": "f4",
+     "src": "s8",
+     "quote": "위 소외 1이 원고에 대한 위자료의 일부를 지급하기 위한 방법으로써 7.20. 이 사건 주택에 관하여 원고의 명의로 소유권이전등기를 한 사실",
+     "prop": "w.inLieu = some 19880720",
+     "note": "앞 구절 \"1988.7.19. 이혼을 하게 되면서\"로 1988년임을 안다(s10 \"원고는 1988.7.20. 이 사건 주택을 취득하여\"). 혼인한 때부터 통산할지가 쟁점이었는데 그 답은 규칙(World.dated, divorce_transfer)이 한다."
     }
    ],
-   "goal": "¬ OneHouse w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "¬ OneHouse w.received",
+   "doctrines_used": [
+    "divorce_transfer",
+    "residence_while_owned"
+   ],
    "status": "proved",
-   "proof": "apply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [RefDate, hf.f3, hf.f5] at hr\nsubst hr\nsimp [PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f4, ha.a1, hf.f5] at hp",
-   "model": "acquired := some 19880720\ntransfer := some 19890508",
-   "note": "취득일(1988. 7. 20.)부터 양도일(1989. 5. 8.)까지가 3년에 못 미쳐 3년 거주(소유 중 거주)도 5년 보유도 될 수 없고, 양도일이 1989. 2. 25. 뒤여서 영 제12509호 부칙 경과조치도 닿지 않는다. 단서(부득이한 사유 등)의 부존재는 전제하지 않았다. 파기환송이지만 대법원이 과세 방향을 명시했다.",
-   "same_case_doctrine": []
+   "proof": "apply not_oneHouse_of_not_period\nintro ⟨e, hr, hp⟩\nsimp [World.received, hf.f4, RefDate, hf.f3, hf.f5] at hr\nsubst hr\nsimp [World.received, hf.f4, PeriodBy, On, Off, HoldBy, plusYears, hf.f2, hf.f5] at hp",
+   "model": "inLieu := some 19880720\ntransfer := some 19890508",
+   "note": "취득일(1988. 7. 20.)부터 양도일(1989. 5. 8.)까지가 3년에 못 미쳐 3년 거주(소유 중 거주)도 5년 보유도 될 수 없고, 양도일이 1989. 2. 25. 뒤여서 영 제12509호 부칙 경과조치도 닿지 않는다. 단서(부득이한 사유 등)의 부존재는 전제하지 않았다. 파기환송이지만 대법원이 과세 방향을 명시했다. 2027-01: 취득일을 판단으로 받지 않고 위자료에 갈음한 이전 사실에서 정했다. rebuilt = false라는 침묵에 기댄 전제도 없앴다.",
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "same_case_doctrine": [
+    "divorce_transfer"
+   ]
   }
  ]
 }

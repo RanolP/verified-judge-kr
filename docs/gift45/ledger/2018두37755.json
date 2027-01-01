@@ -425,7 +425,14 @@
      "src": "s20",
      "quote": "기존 명의신탁 주식을 담보로 받은 대출금으로 새로운 주식을 취득하여",
      "prop": "w.origin = .pledgedLoan",
-     "note": "이 쟁점의 대상은 담보대출금으로 취득한 주식 가운데 s21 후단(명의개서 전에 기존 주식 매도대금으로 대출금을 변제한 경우)에 들지 않는 것이다. 판결문은 유형으로만 말하고 주식별 변제 여부를 따로 적지 않았다. 검토자가 볼 점이다."
+     "note": "명의개서 전에 기존 주식을 판 돈으로 대출금을 갚은 경우(s21 뒷부분)는 쟁점 2가 다룬다. 판결문은 유형으로만 말하고 주식별로 따로 적지 않았다."
+    },
+    {
+     "name": "f4",
+     "src": "m1",
+     "quote": "구 상속세 및 증여세법(2015. 12. 15. 법률 제13557호로 개정되기 전의 것)",
+     "prop": "w.lawBefore = some 13557",
+     "note": "귀속연도(1998~2012)에 따라 여러 판이 적용된다. 본문(s17)이 이 판을 대표로 적고 이전 판도 같은 취지라고 했다. m1에 적힌 어느 판(가장 이른 것이 제5582호 개정 전)을 넣어도 증명은 같다."
     }
    ],
    "assessments": [
@@ -433,20 +440,34 @@
      "name": "a1",
      "src": "s12",
      "quote": "원고는 주식회사 효성(이하 ‘효성’이라 한다) 및 그 계열사의 임직원과 친인척 등의 명의로 효성 등 주권상장법인의 주식을 보유하였다",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": false
     }
    ],
-   "goal": "NewTrust w",
+   "goal": "Deemed w ∧ NewTrust w",
    "doctrines_used": [
     "pledged_loan_new_trust"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f1\nhave _ := hf.f2\nhave _ := ha.a1\nexact Or.inr (Or.inr (Or.inl hf.f3))",
-   "model": "asset := .share\nrecord := .shareRegister\norigin := .pledgedLoan\nownerDiffers := True",
-   "note": "s20·s21은 원심 판단 소개이고 s22에서 대법원이 정당하다고 했다. 적용 법률이 귀속연도(1998~2012)에 따라 여러 버전이어서 lawBefore는 옮기지 않았다(목표에 필요 없다). 명의개서일도 판결문에 없다. (검토) f3: s20은 담보대출금으로 취득했다는 것만 말하고 변제가 없었다는 구절은 없다. 다만 이 쟁점은 s21 전단이 과세 대상으로 본 유형(후단의 변제 예외에 들지 않는 것)에 관한 것이고, 원심은 담보대출금 취득 일반에 대해 별개의 새로운 명의신탁이 있다고 했으므로(s21 \"그러한 경우에도\") NewTrust w라는 결론은 구절의 범위를 넘지 않는다고 보아 그대로 두었다. 사람 검토에서 다시 볼 점이다.",
+   "proof": "refine ⟨Or.inl ⟨?_, ?_, ?_, ha.a1⟩, Or.inr (Or.inr (Or.inl hf.f3))⟩\n· simp [Has, hf.f4]\n· simp [Target, hf.f1]\n· simp [Recorded, hf.f2]",
+   "model": "lawBefore := some 13557\nasset := .share\nrecord := .shareRegister\norigin := .pledgedLoan\nownerOverall := True",
+   "note": "s20·s21은 원심 판단 소개이고 s22에서 대법원이 정당하다고 했다. 적용 법률이 귀속연도(1998~2012)에 따라 여러 버전이어서 lawBefore는 옮기지 않았다(목표에 필요 없다). 명의개서일도 판결문에 없다. (검토) f3: s20은 담보대출금으로 취득했다는 것만 말하고 변제가 없었다는 구절은 없다. 다만 이 쟁점은 s21 전단이 과세 대상으로 본 유형(후단의 변제 예외에 들지 않는 것)에 관한 것이고, 원심은 담보대출금 취득 일반에 대해 별개의 새로운 명의신탁이 있다고 했으므로(s21 \"그러한 경우에도\") NewTrust w라는 결론은 구절의 범위를 넘지 않는다고 보아 그대로 두었다. 사람 검토에서 다시 볼 점이다. (2027-01) 목표를 NewTrust w에서 Deemed w ∧ NewTrust w로 올렸다.",
    "same_case_doctrine": [
     "pledged_loan_new_trust"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s22)은 담보대출금으로 취득한 주식에 별개의 새로운 명의신탁이 있어 이 사건 규정에 따라 증여세가 부과되어야 한다는 원심(s21)을 수긍한 것이고, 이 상고이유에서 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s16~s22)",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제45조의2 제1항",
+      "quote": "실제소유자와 명의자가 다른 경우에는 국세기본법 제14조의 규정에 불구하고 그 명의자로 등기등을 한 날",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "8139"
+     }
+    ]
+   }
   },
   {
    "id": "2018두37755-2",
@@ -497,7 +518,7 @@
    "doctrines_used": [
     "reacquired_with_proceeds"
    ],
-   "model": "asset := .share\nrecord := .shareRegister\norigin := .loanRepaidBeforeEntry\nownerDiffers := True",
+   "model": "asset := .share\nrecord := .shareRegister\norigin := .loanRepaidBeforeEntry\nownerOverall := True",
    "note": "s21은 원심 판단 소개이고 s22에서 대법원이 정당하다고 했다.",
    "same_case_doctrine": [
     "reacquired_with_proceeds"

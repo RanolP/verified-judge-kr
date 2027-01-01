@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여의제가 성립하지 않는다(과세 위법)
 [s9] 원문: "이 사건 골프회원권이 상속세법 제32조의2 제1항에 규정한 권리의 이전이나 그 행사에 등기등을 요하는 재산에 해당하지 않는다고 한 결론은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: target_legal_registry
+이 판결이 스스로 세운 법리로 증명함: golf_membership
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.lawAs = none
   /-- [s9] 원문: "이 사건 골프회원권" -/
-  f3 : w.asset = .contractualClaim
+  f3 : w.asset = .golfMembership
 
 theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
   intro h
@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ NameLent w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    asset := .contractualClaim }
+    asset := .golfMembership }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

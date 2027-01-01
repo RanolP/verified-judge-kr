@@ -91,25 +91,40 @@
      "quote": "1994. 11. 22.에 제기되어",
      "prop": "w.claimDate = some 19941122",
      "note": "원심 인정. 대법원이 같은 문장에서 수긍했다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s8",
-     "quote": "그 판시 환지처분 공고일인 1976. 9. 28. 다음날부터 10년이 지난",
-     "prop": "∃ t, w.tortOn t ∧ t ≤ 19760929",
-     "note": "법원은 공고일(1976. 9. 28.) 다음날부터 시효가 진행한다고 했다. 기산점이 되는 날이 공고일인지 그 다음날인지 가리지 않고 '늦어도 1976. 9. 29.'로 옮겼다."
+     "quote": "그 판시 환지처분 공고일인 1976. 9. 28.",
+     "prop": "w.replottedOn = some 19760928",
+     "note": "피고가 환지를 정하지 않고 청산금도 교부하지 않은 채 환지처분 확정공고를 해 원고가 소유권을 잃었다는 것은 같은 문장 앞부분에 있다."
     }
    ],
-   "goal": "Lapsed w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "RealizedLapsed w",
+   "doctrines_used": [
+    "realized",
+    "replot_loss"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨t, ht, hle⟩ := ha.a1\nexact lapsed_of_long w (long_lapsed_of_ten w t 19941122 hf.f1 ht hf.f2 (addYears_lt_of_le hle (by decide)))",
-   "note": "법원은 10년(민법 제766조 제2항)을 적용했다. 피고가 지방자치단체(의정부시)라는 것은 당사자 표시에만 있어 옮기지 않았고, 10년이 지났으면 5년도 지났으므로 long_lapsed_of_ten으로 증명했다. 상고심에서 처음 나온 중단 주장(최고·승인)은 인정할 증거가 없다고 했다.",
-   "model": "claimDate := some 19941122\ntortOn := fun d => d = 19760929",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨⟨19760929, rfl, by decide⟩⟩⟩",
-   "same_case_doctrine": []
+   "proof": "exact realized_lapsed_of_ten w 19760928 19941122 hf.f1 (.replotted hf.f3) hf.f2 (by decide)",
+   "note": "피고가 지방자치단체라는 것은 당사자 표시에만 있어 옮기지 않았고, 10년이 지났으면 5년도 지났으므로 10년 경과로 증명했다. 상고심에서 처음 나온 중단 주장(최고·승인)은 인정할 증거가 없다고 했다.",
+   "model": "claimDate := some 19941122\nreplottedOn := some 19760928",
+   "same_case_doctrine": [
+    "replot_loss"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "file": "kr/민법/법률.md",
+      "promulgation": "471",
+      "article": "제766조 제2항",
+      "quote": "불법행위를 한 날로부터 10년을 경과한 때에도 전항과 같다"
+     }
+    ]
+   }
   }
  ]
 }

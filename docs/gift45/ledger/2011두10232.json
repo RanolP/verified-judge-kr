@@ -347,7 +347,7 @@
    ],
    "status": "proved",
    "proof": "refine ⟨?_, ?_, ?_⟩\n· refine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n  · simp [Has, hf.f1]\n  · simp [Target, hf.f2]\n  · simp [Recorded, hf.f3]\n· simp [Unilateral, hf.f5]\n· intro h; rcases h with h | h\n  · exact h.2 (by simp [ha.a2])\n  · simp [Lacks, hf.f1] at h",
-   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerDiffers := True\nconsent := some true\nreason := .notShown",
+   "model": "lawBefore := some 8828\nasset := .share\nrecord := .shareRegister\nregDate := some 20051231\nownerOverall := True\nconsent := some true\nreason := .notShown",
    "note": "2005. 12. 31. 명의개서분. '최초의 명의신탁 주식'이라는 법원의 판단에서 실제소유자가 명의자와 다르다는 것(ownerDiffers)만 받았다. Deemed w는 본문 요건만 말한다. 2026-12-25: 같은 판결에서 다툰 배제 사유를 목표에 넣었다.",
    "strength": {
     "reviewed": "2027-01",

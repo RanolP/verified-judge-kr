@@ -158,7 +158,7 @@
     "goal": "Has w 3474 19820101 → Lacks w 4283 19910101 → Excepted w",
     "proof": "intro h1 h2\nexact Or.inl (Or.inr ⟨h1, h2, Or.inr ha.a2⟩)"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nreturnKind := .assetToTrustor\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nreturnKind := .assetToTrustor\nownerOverall := True",
    "note": "s7·s8은 원심 인정·판단 소개이고 s11에서 대법원이 '원심판결이 인정한 위 사실관계에 의하면'이라며 그 사실을 전제로 삼았다. 판결은 파기환송이지만 법원은 법리(s10)를 밝히고 조세회피 목적이 있었다고 보기 어렵다고 판단했으므로 옛 값대로 notDeemed로 두었다. 심리 미진 파기로 보아 undetermined로 볼 여지가 있어 검토자가 볼 점이다.",
    "same_case_doctrine": []
   }

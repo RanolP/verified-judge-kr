@@ -59,7 +59,7 @@ def model : World :=
     lawBefore := some 9916
     asset := .share
     record := .shareRegister
-    ownerDiffers := True
+    ownerOverall := True
     reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by

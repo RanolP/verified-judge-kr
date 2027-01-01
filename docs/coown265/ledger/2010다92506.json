@@ -125,7 +125,10 @@
    "goal": "MethodUnlawful w",
    "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl ⟨Or.inl hf.f1, Or.inl hf.f2⟩)))",
    "model": "method := some .inKind\nclaimantLeftWithOpponent := some true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

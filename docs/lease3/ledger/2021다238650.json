@@ -237,12 +237,6 @@
      "prop": "w.deposit = some 200000000"
     },
     {
-     "name": "f6",
-     "src": "s29",
-     "quote": "소외 1이 이 사건 아파트에서 전출한 2019. 7. 18.",
-     "prop": "w.lostDate = some 20190718"
-    },
-    {
      "name": "f7",
      "src": "s9",
      "quote": "한국수력원자력 주식회사(이하 ‘한수원’이라 한다)와 그 직원인 소외 1은 2018. 7. 17. 소외 2로부터 이 사건 아파트를 공동으로 임차하면서",
@@ -266,13 +260,17 @@
     "cotenant_whole"
    ],
    "status": "proved",
-   "model": "deposit := some 200000000\ncoTenancy := true\ncoDelivered := some 20180718\ncoRegistered := some 20180718\nlostDate := some 20190718",
-   "note": "[약한 목표] 이 판결의 일반 법리(s16·s17)로 증명했다. 공동임차인 한 사람의 대항요건이 임대차 전체에 미친다는 것만 말한다. 양수인(진디앤씨)의 매매가 통정허위표시인지는 심리 미진으로 파기되어 상대방과의 선후는 보지 않았다. 전에 본인 필드(delivered·registered)로 옮겼던 f4·f5는 공동임차인 한 사람의 것이어서 새 필드(f8·f9)로 바꿨다.",
+   "model": "deposit := some 200000000\ncoTenancy := true\ncoDelivered := some 20180718\ncoRegistered := some 20180718",
+   "note": "[약한 목표] 이 판결의 일반 법리(s16·s17)로 증명했다. 공동임차인 한 사람의 대항요건이 임대차 전체에 미친다는 것만 말한다. 양수인(진디앤씨)의 매매가 통정허위표시인지는 심리 미진으로 파기되어 상대방과의 선후는 보지 않았다. 전에 본인 필드(delivered·registered)로 옮겼던 f4·f5는 공동임차인 한 사람의 것이어서 새 필드(f8·f9)로 바꿨다. [강도 점검 2027-01] 쓰지 않는 전출일 전제(f6, 공동임차인 한 사람의 것이라 필드의 뜻과도 맞지 않는다)를 뺐다",
    "same_case_doctrine": [
     "cotenant_whole"
    ],
    "goal": "CoTenantPerfected w",
-   "proof": "obtain ⟨x, hx⟩ := hf.f8\nobtain ⟨y, hy⟩ := hf.f9\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, x, y, hx, hy⟩"
+   "proof": "obtain ⟨x, hx⟩ := hf.f8\nobtain ⟨y, hy⟩ := hf.f9\nexact ⟨⟨hf.f1, Or.inl hf.f2⟩, hf.f7, x, y, hx, hy⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20~s24가 판단한 것은 소외 1이 갖춘 대항력이 임대차 전체에 미치는지뿐이고 결론 문장이 바로 그것이다. 양수인의 매매가 통정허위표시인지는 따로 환송했다(s33~s35)"
+   }
   }
  ]
 }

@@ -40,18 +40,19 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "총발행주식의 100%를 보유하고 있던 자회사인 주식회사 한일정보통신" -/
   f6 : ∃ h : Holding, h.permille = some 1000 ∧ Tie.shareholder h ∈ w.tiesFromCounterparty
   /-- [s10] 원문: "총발행주식의 100%를 보유하고 있던 자회사인 주식회사 한일정보통신" -/
-  f7 : ∃ r d, Tie.investee r 1000 d ∈ w.tiesFromTaxpayer
+  f7 : ∃ d, Tie.investee (some 0) 1000 d ∈ w.tiesFromTaxpayer
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "한일정보통신과 케이에프텍이 원고의 주주에 해당한다거나 다른 특수관계자에 해당한다는 점에 대한 증명이 없는 이상" -/
-  a1 : ∀ t, t ∈ w.tiesFromTaxpayer → ¬ TieQualifies w t
+  a1 : ∀ t, t ∈ w.tiesFromTaxpayer → (∃ d, t = .investee (some 0) 1000 d) ∨ ¬ TieQualifies w t
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Denied w := by
   apply not_denied_of_not_related
-  intro h
-  rcases h with ⟨t, ht, hq⟩ | ⟨hb, _⟩
-  · exact ha.a1 t ht hq
+  rintro (⟨t, ht, hq⟩ | ⟨hb, _⟩)
+  · rcases ha.a1 t ht with ⟨d, rfl⟩ | h
+    · simp [TieQualifies, NewControl, Art2, InvesteeNoRatio, decreeHas, hf.f2] at hq
+    · exact h hq
   · simp [Bidirectional, decreeHas, hf.f2] at hb
 
 #assert_no_extra_axioms holding
@@ -66,14 +67,13 @@ def model : World :=
     price := 5000
     qty := 1900000
     tiesFromCounterparty := [.shareholder { permille := some 1000 }]
-    tiesFromTaxpayer := [.investee none 1000] }
+    tiesFromTaxpayer := [.investee (some 0) 1000] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl⟩, ⟨{ permille := some 1000 }, rfl, by simp [model]⟩, ⟨none, false, by simp [model]⟩⟩, ⟨?_⟩⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl, ⟨rfl, rfl⟩, ⟨{ permille := some 1000 }, rfl, by simp [model]⟩, ⟨false, by simp [model]⟩⟩, ⟨?_⟩⟩
   intro t ht
   simp [model] at ht
-  subst ht
-  simp [TieQualifies, NewControl, Art2, NewDecree, decreeHas, model]
+  exact Or.inl ⟨false, ht⟩
 
 #assert_no_extra_axioms consistent
 

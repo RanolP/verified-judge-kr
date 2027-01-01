@@ -180,41 +180,41 @@
    "findings": [
     {
      "name": "f1",
-     "prop": "w.role = .shareholder",
      "src": "s20",
-     "quote": "이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고"
+     "quote": "그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고",
+     "prop": "w.role = .shareholder"
     },
     {
      "name": "f2",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → h.status = .registered",
      "src": "s20",
-     "quote": "이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고"
+     "quote": "그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∃ e, h.status = .entered e"
     },
     {
      "name": "f3",
-     "src": "s15",
-     "quote": "이 사건 국세납세의무 성립일인 1982.6.30(1982년도 제1기 부가가치세) 또는 같은해 12.31(1982. 사업년도 법인세및 방위세)",
-     "prop": "w.accrualDate = 19820630 ∨ w.accrualDate = 19821231"
-    }
-   ],
-   "assessments": [
+     "src": "s20",
+     "quote": "원고 이영원은 1973.12.경 소외 이원재로부터 소외 회사의 주식 5,000주를 양도받고 이중 750주를 그의 처인 원고 이정수 모르게 위 소외 회사의 주주명부에 원고 이정수 명의로 등재하였고",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.byOther = some true"
+    },
     {
-     "name": "a1",
-     "prop": "∀ h, h ∈ w.holders → h.rel = .self → w.nominal h",
-     "src": "s21",
-     "quote": "원고 이정수는 형식상 소외 회사의 주주명부에 등재된 자로서"
+     "name": "f4",
+     "src": "s20",
+     "quote": "위 원고는 이 사건 국세납세의무 성립일까지도 이와 같은 사실을 모르고 있었다는 사실",
+     "prop": "∀ h, h ∈ w.holders → h.rel = .self → ∀ e, h.status = .entered e → e.known = some false"
     }
    ],
    "goal": "¬ Liable39 w",
    "doctrines_used": [
-    "group_member",
     "register_proof"
    ],
    "status": "proved",
-   "note": "s20의 원심 인정을 대법원이 '원심의 위 사실인정은 정당하고'라고 수긍했다. 본인 모르게 명의가 등재됐다는 사실은 registered로, 형식상 등재된 자라는 판단(s21)은 평가(nominal)로 받았다. 원고 이정수 명의 주식 수(750주, 증자 뒤 2,500주)는 발행주식총수가 판결문에 없어 지분율로 옮기지 못했다(모델의 bp := 0은 임의의 값). 남편 이영원의 보유는 그 부분이 파기환송되어 인정된 것이 없으므로 옮기지 않았다. 성립일(f3)은 증명에 쓰이지 않는다.",
-   "proof": "apply not_liable39_of_not_obligor\nexact not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_no_self w (fun x hx hs => ⟨hf.f2 x hx hs, ha.a1 x hx hs⟩))",
-   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .registered }]\nnominal := fun _ => True\naccrualDate := 19820630",
-   "same_case_doctrine": []
+   "note": "\"형식상 주주\" 또는 \"주주가 아니다\"라는 다툰 판단을 전제로 받지 않고, 다른 사람이 원고 모르게 원고 이름을 주주로 올렸다는 인정사실에서 명의 도용 법리로 끌어낸다(2027-01). 그 사실인정은 대법원이 수긍했다. 조문 버전(납부고지일)은 판결문에 없으나 not_obligor_of_not_majority는 버전과 무관하다. 남편 이영원 부분(-1)은 파기환송됐지만 이 사실(s20)은 대법원이 따로 정당하다고 했다.",
+   "proof": "apply not_liable39_of_not_obligor\nrefine not_obligor_of_not_majority w (by simp [hf.f1]) (not_majority_of_self_not_counted w ?_)\nintro x hx hs\nobtain ⟨e, he⟩ := hf.f2 x hx hs\nexact not_counts_of_name_only w x e he (Or.inl ⟨hf.f3 x hx hs e he, Or.inl (hf.f4 x hx hs e he)⟩)",
+   "model": "role := .shareholder\nholders := [{ rel := .self, bp := 0, status := .entered { byOther := some true, known := some false } }]",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

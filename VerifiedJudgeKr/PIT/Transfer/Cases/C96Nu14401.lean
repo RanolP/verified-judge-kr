@@ -27,11 +27,11 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "혼인 중에 형성한 재산을 분할하기로 하면서" -/
+  /-- [s8] 원문: "혼인 중에 형성한 재산을 분할하기로 하면서 원고들 각자의 단독 명의로 되어 있던 이 사건 각 부동산을 위와 같이 상대방에게 이전하여 주기로 약정하고 그 약정에 따라 각 소유권이전등기를 거친 사실" -/
   f1 : w.form = some .propertyDivision
 
 theorem holding (w : World) (hf : Findings w) : w.excessSettled = false → ¬ Transfer w := by
-  intro h; simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, h, hf.f1]
+  intro hx h; have h1 := h.1.2; simp [Onerous, hf.f1, hx] at h1
 
 #assert_no_extra_axioms holding
 

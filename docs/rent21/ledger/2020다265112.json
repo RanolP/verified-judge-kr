@@ -223,8 +223,8 @@
    "unproved_kind": "vocab_gap",
    "unproved_reason": "입주 전에 임대차계약이 해지된 주택에 새로 선정된 임차인이라는 사실을 Route의 어느 값으로도 그대로 옮길 수 없다. afterCancel은 당첨이 취소된 부적격자의 주택, vacated는 입주자가 퇴거해 명도된 주택이라 판결문의 사실(입주 전 해지)과 다르다. 선착순 입주자인지가 다툰 점이므로 선착순이 아니라는 대법원의 판단을 전제로 받으면 순환이다. 배우자가 입주 당시 주택을 소유한 사실로 제1호(계속 무주택)와 제2호(입주 뒤 취득·처분)에 해당하지 않는 것만 부분 증명한다. 대법원의 결론도 제4호에 관한 것이고 제1호는 판단하지 않았다.",
    "partial": {
-    "goal": "¬ Continuous w ∧ ¬ Disposed w",
-    "proof": "refine ⟨fun h => ?_, fun h => ?_⟩\n· have := h.2.1; simp [hf.f2] at this\n· have := h.2.1; simp [hf.f2] at this"
+    "goal": "¬ w.vacatedExcused → ¬ Continuous w ∧ ¬ Disposed w",
+    "proof": "intro e\nrefine ⟨fun h => ?_, fun h => ?_⟩\n· rcases h.2.1 with k | ⟨-, k⟩\n  · simp [hf.f2] at k\n  · exact e k\n· have := h.2.1; simp [hf.f2] at this"
    },
    "model": "publicBuilt := some true,\nownedAtStart := some true,\nownedBetween := some true,\nbasis := some (.cited .act2008)",
    "same_case_doctrine": []

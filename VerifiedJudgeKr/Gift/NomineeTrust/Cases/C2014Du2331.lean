@@ -63,7 +63,7 @@ def model : World :=
     asset := .share
     record := .shareRegister
     regDate := some 20001231
-    ownerDiffers := True
+    ownerOverall := True
     reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by
@@ -159,7 +159,7 @@ def model : World :=
     regDate := some 20011231
     asset := .share
     origin := .boughtBeforeSale
-    ownerDiffers := True
+    ownerOverall := True
     reason := .notShown }
 
 theorem consistent : Findings model ∧ Assessments model := by

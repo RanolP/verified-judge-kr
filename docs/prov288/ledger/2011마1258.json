@@ -267,7 +267,10 @@
    "proof": "simp [Standing, hf.f1, hf.f2]",
    "same_case_doctrine": [
     "outsider_changed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011마1258-2",
@@ -296,20 +299,24 @@
      "name": "f3",
      "src": "s29",
      "quote": "신청외 1을 대위하여 사정변경을 이유로",
-     "prop": "w.applicant = some .subrogee"
+     "prop": "w.applicant = some .subrogeeOfFormerOwner",
+     "note": "신청외 1은 가압류 채무자(신청외 2)가 아니라, 채무자를 상대로 이전등기의 말소를 명하는 확정판결을 받고 아직 말소등기를 마치지 않은 전 소유자다(s18~s25)."
     }
    ],
    "assessments": [],
-   "model": "ground := some .changed\nremedy := some .cancel\napplicant := some .subrogee",
+   "model": "ground := some .changed\nremedy := some .cancel\napplicant := some .subrogeeOfFormerOwner",
    "doctrines_used": [
-    "subrogation"
+    "subrogation_former_owner"
    ],
    "status": "proved",
    "goal": "Standing w",
    "proof": "simp [Standing, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": [
-    "subrogation"
-   ]
+    "subrogation_former_owner"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011마1258-3",
@@ -347,7 +354,10 @@
    "proof": "simp [CancelGround, Changed, hf.f1, hf.f2]",
    "same_case_doctrine": [
     "earlier_judgment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011마1258-4",

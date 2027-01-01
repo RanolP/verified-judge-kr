@@ -36,13 +36,14 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "2001. 3. 29. 위 판결이 확정되었다" -/
   f4 : w.action = some (.predecessorFinal 20010329)
 
-theorem holding (w : World) (hf : Findings w) : ¬ CancelGround w := by
+theorem holding (w : World) (hf : Findings w) : ¬ w.exceptional → ¬ CancelGround w := by
+  intro hx
   simp only [CancelGround, hf.f1]
   intro ⟨e, he, _, hp⟩
   simp only [StartsOn, hf.f2] at he
   subst he
   simp only [hf.f4] at hp
-  exact hp.1 (by decide)
+  exact hp.1.elim (fun h => h (by decide)) hx
 
 #assert_no_extra_axioms holding
 

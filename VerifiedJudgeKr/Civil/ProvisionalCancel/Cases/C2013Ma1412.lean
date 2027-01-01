@@ -76,16 +76,18 @@ structure Assessments (w : World) : Prop where
   /-- [s21] 원문: "이 사건 공정증서에 표시된 권리인 공사대금 3억 4,968만 원의 채권은 이 사건 가압류의 피보전권리와 청구기초의 동일성이 인정되므로" -/
   a1 : w.sameBasis
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ CancelGround w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.willUnclear → ¬ CancelGround w := by
+  intro hc
   simp only [CancelGround, hf.f1]
   intro ⟨e, he, _, hp⟩
   simp only [StartsOn, hf.f2] at he
   subst he
   simp only [hf.f3] at hp
   rw [suitYears_three w (by decide) hf.f4] at hp
-  rcases hp.1 with h | h
+  rcases hp.1 with h | h | h
   · revert h; decide
   · exact h ha.a1
+  · exact hc h
 
 #assert_no_extra_axioms holding
 

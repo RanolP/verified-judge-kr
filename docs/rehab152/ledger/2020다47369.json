@@ -212,18 +212,32 @@
      "prop": "w.filedOn = none"
     }
    ],
-   "assessments": [],
-   "goal": "ForfeitBase w",
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s20",
+     "quote": "원고가 회생절차에 참가할 기회를 전혀 얻지 못하였다는 등의 특별한 사정도 보이지 않으므로",
+     "prop": "w.unaware = some false",
+     "note": "원고는 2012. 2. 26. 절차를 알았고(s15) 2012. 3. 27. 추완신고 최고서도 받았으나(s16), 심리 관계인집회가 끝난 날이 없어 사실에서 끌어내지 못하고 법원의 판단을 받았다.",
+     "disputed": false
+    }
+   ],
+   "goal": "ForfeitBase w ∧ ¬ DueProcess w",
    "doctrines_used": [
-    "main_cause"
+    "main_cause",
+    "due_process"
    ],
    "status": "proved",
-   "proof": "refine ⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩\n· simp only [Rehab118, hf.f1, CauseBefore, hf.f4, hf.f3]\n· simp only [NotFiled, hf.f8, hf.f7]",
-   "model": "cause := some .tort\ncommence := some 20110927\ncauseBefore := some true\nconfirmed := some true\nlisted := some false\nfiled := some false",
-   "note": "약한 목표. Forfeited w는 공익채권이 아니라는 것 등 예외가 모두 없다는 것까지 필요한데 판결문이 그 사실을 말하지 않는다. 원고가 2012. 2. 26. 절차를 알게 되었으나(s15) 심리 관계인집회가 끝난 날이 적혀 있지 않고, s20의 \"특별한 사정도 보이지 않으므로\"는 평가여서 ¬ DueProcess w를 더하지 않았다.",
+   "proof": "refine ⟨⟨hf.f5, ?_, Or.inr hf.f6, Or.inl ?_⟩, ?_⟩\n· simp only [Rehab118, hf.f1, CauseBefore, hf.f4, hf.f3]\n· simp only [NotFiled, hf.f8, hf.f7]\n· intro h\n  have := h.2.1\n  simp [ha.a1] at this",
+   "model": "cause := some .tort\ncommence := some 20110927\ncauseBefore := some true\nconfirmed := some true\nlisted := some false\nfiled := some false\nunaware := some false",
+   "note": "법원이 예외(절차에 참가할 기회를 얻지 못한 사정)도 판단했으므로(s9·s20) 목표에 넣었다.",
    "same_case_doctrine": [
     "main_cause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "예외 가운데 법원이 판단한 것은 절차에 참가할 기회를 얻지 못했는지뿐이고(s20) 목표에 들어 있다. 공익채권인지 등은 주장도 판단도 없다(s23의 제625조는 개인회생의 면책이다)"
+   }
   }
  ]
 }

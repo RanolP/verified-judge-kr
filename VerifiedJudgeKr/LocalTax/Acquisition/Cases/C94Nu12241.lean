@@ -29,11 +29,11 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "이 사건 선박들은 모두 20톤 이상의 쾌속여객선" -/
   f1 : w.subject = .property
-  /-- [s10] 원문: "원고 회사의 사업편의를 위하여 원고 회사명의로 경료되었음" -/
+  /-- [s10] 원문: "대여시설이용자인 원고 회사의 사업편의를 위하여 원고 회사명의로 경료되었음" -/
   f2 : w.leaseConvenienceName
 
 theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2]
+  simp [Liable, PropertyLiable, Void, hf.f1, hf.f2]
 
 #assert_no_extra_axioms holding
 

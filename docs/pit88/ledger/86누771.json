@@ -203,27 +203,39 @@
     {
      "name": "f2",
      "src": "s11",
-     "quote": "원고소유의 이 사건 토지를 출자한 것으로 인정",
+     "quote": "동업계약을 체결함과 동시에 원고소유의 이 사건 토지를 출자한 것",
      "prop": "w.form = some .partnershipContribution"
+    },
+    {
+     "name": "f3",
+     "src": "s11",
+     "quote": "1981.6.1자로 소외 곽재훈 및 윤영한 외 4인과 사이에 연립주택의 신축 및 분양의 동업계약을 체결함과 동시에 원고소유의 이 사건 토지를 출자한 것",
+     "prop": "w.contributedOn = some 19810601"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "partnership",
-    "onerous_examples"
+    "onerous_examples",
+    "contribution_time"
    ],
-   "model": "asset := some .realEstate\nform := some .partnershipContribution",
+   "model": "asset := some .realEstate\nform := some .partnershipContribution\ncontributedOn := some 19810601",
    "conclusion": {
     "src": "s11",
     "quote": "원심의 위와 같은 판단은 정당"
    },
    "note": "파기 사유는 양도차익 계산(쟁점 밖)이다.",
    "status": "proved",
-   "goal": "TransferMet w",
-   "proof": "simp [Transfer, TransferPre2011, TransferMet, InScope, Onerous, BurdenedDebtPart, Undone, VoidDefeats, TrustDefeats, hf.f1, hf.f2]",
+   "goal": "TransferMet w ∧ ContributionDate w = some 19810601",
+   "proof": "exact ⟨⟨by simp [InScope, hf.f1], by simp [Onerous, hf.f2]⟩, by simp [ContributionDate, hf.f2, hf.f3]⟩",
    "same_case_doctrine": [
+    "contribution_time",
     "onerous_examples"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s11이 판단한 것은 조합 출자가 양도인지와 그 시기뿐이고 목표가 둘 다 담는다. 해제·무효·명의신탁은 주장도 판단도 없다. 양도차익 계산(s13~s30)은 다른 쟁점이다."
+   }
   }
  ]
 }

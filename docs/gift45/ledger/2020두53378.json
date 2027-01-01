@@ -256,9 +256,10 @@
     {
      "name": "a1",
      "src": "s22",
-     "quote": "위 주식에 대하여는 명의신탁 증여의제 규정에 의하여만 증여세를 부과할 수 있고",
-     "prop": "w.priorDeemable",
-     "note": "원심 판단 소개이고 s24에서 수긍했다. 종전 명의개서를 유용한 명의신탁 합의로 명의신탁 증여의제 규정에 따라 과세될 수 있다는 판단이다."
+     "quote": "원고와 소외 1 사이에 1992. 5. 12. 이 사건 주식 중 소외 1 명의 주식에 대한 명의신탁 합의가 있었다고 인정한 다음",
+     "prop": "w.ownerDiffers",
+     "note": "원심 판단이고 s24에서 수긍했다. 양수인인 원고가 실제소유자라는 점은 피고들의 처분 이유(s13)도 전제로 삼았다.",
+     "disputed": false
     }
    ],
    "goal": "Repeated w",
@@ -267,13 +268,16 @@
     "reuse_existing_register"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f7\nexact Or.inr ⟨hf.f4, Or.inr ha.a1⟩",
-   "model": "lawBefore := some 7010\nlawAs := some 6780\nasset := .share\nrecord := .stale\nunregisteredUntil := some 20170331\nacquiredHow := .purchase\nconsent := some true\npriorDeemable := True",
-   "note": "법원의 결론은 명의개서해태 증여의제 규정을 다시 적용할 수 없다는 것이고, 부과제척기간 경과(15년)는 규칙 밖이다. 양수도 계약일(1992. 5. 12.)은 소유권취득일이라고 적혀 있지 않아 acquiredDate로 옮기지 않았다. 2003. 1. 1.을 취득일로 본 것은 피고들의 처분 이유다.",
+   "proof": "refine Or.inr ⟨hf.f4, Or.inr ⟨?_, ?_, ?_, ha.a1⟩⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4, hf.f7]",
+   "model": "lawBefore := some 7010\nlawAs := some 6780\nasset := .share\nrecord := .stale\nunregisteredUntil := some 20170331\nacquiredHow := .purchase\nconsent := some true\nownerOverall := True",
+   "note": "법원의 결론은 명의개서해태 증여의제 규정을 다시 적용할 수 없다는 것이고, 부과제척기간 경과(15년)는 규칙 밖이다. 양수도 계약일(1992. 5. 12.)은 소유권취득일이라고 적혀 있지 않아 acquiredDate로 옮기지 않았다. 2003. 1. 1.을 취득일로 본 것은 피고들의 처분 이유다. (2027-01) \"명의신탁 증여의제로 과세될 수 있다\"는 다툰 판단을 전제에서 빼고, 종전 명의개서를 그대로 쓰기로 한 합의(f7)에서 그 과세요건(NameLent)을 끌어낸다.",
    "same_case_doctrine": [
     "neglect_scope",
     "reuse_existing_register"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2020두53378-2",
@@ -332,9 +336,11 @@
    "assessments": [
     {
      "name": "a1",
-     "src": "s29",
-     "quote": "위 주식에 대하여 명의신탁 증여의제 규정이 적용되어 증여세가 과세되었거나 과세될 수 있는 이상",
-     "prop": "PriorCovered w"
+     "src": "s28",
+     "quote": "원고와 소외 2, 소외 3 사이에 새로운 명의신탁 합의를 한 사실",
+     "prop": "w.ownerDiffers",
+     "note": "양수인인 원고가 실제소유자라는 점은 피고들의 처분 이유(s13)도 전제로 삼았다.",
+     "disputed": false
     }
    ],
    "goal": "Repeated w",
@@ -343,14 +349,16 @@
     "reuse_existing_register"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f7\nexact Or.inr ⟨hf.f4, ha.a1⟩",
-   "model": "lawBefore := some 7010\nlawAs := some 6780\nasset := .share\nrecord := .stale\nunregisteredUntil := some 20170331\nacquiredHow := .purchase\nconsent := some true\npriorDeemable := True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, PriorCovered]",
-   "note": "명의신탁자가 소외 1에서 원고로 바뀌어 새로운 양자간 명의신탁관계가 성립했다는 판단(s29, s33)이다. '과세되었거나 과세될 수 있는'이라는 구절 그대로 PriorCovered로 받았다. 부과제척기간 경과는 규칙 밖이다.",
+   "proof": "refine Or.inr ⟨hf.f4, Or.inr ⟨?_, ?_, ?_, ha.a1⟩⟩\n· simp [Has, hf.f1]\n· simp [Target, hf.f3]\n· simp [Recorded, hf.f4, hf.f7]",
+   "model": "lawBefore := some 7010\nlawAs := some 6780\nasset := .share\nrecord := .stale\nunregisteredUntil := some 20170331\nacquiredHow := .purchase\nconsent := some true\nownerOverall := True",
+   "note": "명의신탁자가 소외 1에서 원고로 바뀌어 새로운 양자간 명의신탁관계가 성립했다는 판단(s29, s33)이다. 부과제척기간 경과는 규칙 밖이다. (2027-01) \"명의신탁 증여의제로 과세될 수 있다\"는 다툰 판단을 전제에서 빼고, 종전 명의개서를 그대로 쓰기로 한 합의(f7)에서 그 과세요건(NameLent)을 끌어낸다.",
    "same_case_doctrine": [
     "neglect_scope",
     "reuse_existing_register"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

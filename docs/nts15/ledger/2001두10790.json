@@ -127,7 +127,7 @@
      "name": "f1",
      "src": "s12",
      "quote": "원고 법인의 1992 내지 1993 사업연도의 각 법인세",
-     "prop": "w.taxKind = some .period"
+     "prop": "w.tax = some .corporate"
     },
     {
      "name": "f2",
@@ -144,14 +144,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "not_retroactive"
+    "not_retroactive",
+    "period_end"
    ],
    "note": "1992 사업연도의 종료일은 1992. 1. 1. 이후다(계산). 종료일을 몰라 선후만 받는다.",
    "status": "proved",
    "goal": "¬ RetroBreach w",
-   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1] at hc\nrw [hf.f2] at he\ncases he\nexact hf.f3 c hc",
-   "model": "taxKind := some .period\neffectiveFrom := some 19920101",
-   "same_case_doctrine": []
+   "proof": "refine no_retro_of_order w (fun c e hc he => ?_)\nsimp [completion, hf.f1, Tax.kind] at hc\nrw [hf.f2] at he\ncases he\nexact hf.f3 c hc",
+   "model": "tax := some .corporate\neffectiveFrom := some 19920101",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 소급과세금지 원칙에 위배된다는 상고이유를 배척한 것뿐이다. 신뢰보호원칙은 s13이 따로 판단했다"
+   }
   }
  ]
 }

@@ -345,7 +345,11 @@
    "doctrines_used": [
     "determined_value_open"
    ],
-   "note": "상속세 결정가액이 취득가액으로 굳어지지 않아 시가를 내세울 수 있다는 것만이다. 시가가 따로 있는지는 쟁점 2에서 증명했다."
+   "note": "상속세 결정가액이 취득가액으로 굳어지지 않아 시가를 내세울 수 있다는 것만이다. 시가가 따로 있는지는 쟁점 2에서 증명했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 결론(s33-s34)은 상속세 결정 때의 가액이 있어도 상속개시 당시의 시가를 주장할 수 있다는 것뿐이다. 실제 시가가 얼마인지는 쟁점 2가 따로 다룬다."
+   }
   },
   {
    "id": "2025두32147-2",
@@ -422,27 +426,33 @@
      "src": "s47",
      "quote": "이 사건 토지와 비교 대상 토지의 면적이 다소 차이는 있지만 위 각 토지의 가액 산정 과정에서 그 면적 자체가 중요한 요인이 되었다고 볼 만한 사정이 확인되지 않는다",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .sale → e.own = false → w.similar e",
-     "note": "원심이 비교 대상 토지를 유사재산으로 본 이유 부분이고, 대법원이 유사재산 법리(s43, s44)에 비추어 s48에서 수긍했다. 판결문에 '유사재산에 해당한다'는 글자 그대로의 구절은 없고 면적 차이가 유사성을 깨지 않는다는 판단으로 적혀 있다(검토 필요)."
+     "note": "원심이 비교 대상 토지를 유사재산으로 본 이유 부분이고, 대법원이 유사재산 법리(s43, s44)에 비추어 s48에서 수긍했다. 판결문에 '유사재산에 해당한다'는 글자 그대로의 구절은 없고 면적 차이가 유사성을 깨지 않는다는 판단으로 적혀 있다(검토 필요).",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s47",
      "quote": "비교 대상 토지의 거래가액을 기준으로 산정한 이 사건 토지의 가액은 객관성과 합리성을 갖추어",
      "prop": "∀ e, e ∈ w.evidence → e.kind = .sale → e.own = false → w.sound e",
-     "note": "원심 판단이고 대법원이 s48에서 수긍했다."
+     "note": "원심 판단이고 대법원이 s48에서 수긍했다.",
+     "disputed": true
     }
    ],
    "goal": "¬ Lawful w",
    "doctrines_used": [
-    "objective_value",
-    "supplementary_only_if_hard"
+    "supplementary_only_if_hard",
+    "market_proved_in_suit",
+    "objective_value"
    ],
    "status": "proved",
    "proof": "obtain ⟨e, he, hk, ho, t, hd, h1, h2⟩ := hf.f8\nhave hnew : NewLaw w := by simp [NewLaw, hf.f1]\nhave hb : monthsBefore 20141203 (monthsBack .inheritance 20141203) = 20140603 := rfl\nhave hfw : monthsAfter 20141203 (monthsFwd .inheritance) = 20150603 := rfl\nhave hin : InPeriod w t := by\n  refine inPeriod_of hf.f2 hf.f3 ?_\n  unfold inPeriodOf\n  rw [hb, hfw, decide_eq_true_eq]\n  exact ⟨Nat.le_trans (by decide) h1, Nat.le_trans h2 (by decide)⟩\nhave hfiled : FiledOk w t := by simp [FiledOk, hf.f7]\nhave hm : MarketValue w e := by\n  refine .similar e hnew (by rw [hf.f3]; decide) ho (Or.inr ⟨Or.inl (by rw [hf.f3]; decide), ha.a1 e he hk ho⟩) (by simp [KindOk, hk]) ⟨⟨t, hd, hin, hfiled⟩, fun h => ?_⟩ (ha.a2 e he hk ho)\n  rw [hk] at h\n  cases h\nrefine not_lawful_supp_of_market hf.f5 (not_hard_of_market he hm) ?_\nintro hdm\nhave h := hdm.2\nrw [hf.f4] at h\ncases h",
    "model": "act := some .ietga\ncause := .inheritance\nbaseDate := 20141203\nasset := .land\nmethod := .supplementary\nassessedOn := some 20151124\nfiledOn := none\nevidence := [{ kind := .sale, amount := 0, date := some 20150115, own := false }, { kind := .appraisal, amount := 169176000, date := none, own := true, appraisers := 2 }]\nsimilar := fun _ => True\nsound := fun _ => True",
    "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨_, List.mem_cons_self _ _, rfl, rfl, 20150115, rfl, by decide, by decide⟩, ⟨_, List.mem_cons_of_mem _ (List.mem_singleton.mpr rfl), rfl, rfl, rfl⟩⟩, ⟨?_, ?_⟩⟩\n· intro e _ _ _\n  exact True.intro\n· intro e _ _ _\n  exact True.intro",
    "note": "원심은 비교 대상 토지의 거래가액 그 자체가 아니라 그것을 '기준으로 산정한' 가액을 취득가액으로 보았다(s47). 산정 과정(면적 환산 등)은 판결문에 없고 World에도 담을 필드가 없다. 비교 대상 토지의 거래가액을 유사 재산의 매매 가액 자료로 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

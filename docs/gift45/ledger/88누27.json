@@ -175,7 +175,7 @@
    "doctrines_used": [
     "unilateral",
     "unilateral_burden",
-    "simple_trust_1982"
+    "simple_trust_after_1982"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -184,7 +184,7 @@
     "goal": "Has w 3474 19820101 → Lacks w 5193 19970101 → Deemed w",
     "proof": "intro h1 h2\nhave _ := hf.f5\nrefine Or.inl ⟨h1, ?_, ?_, ha.a1⟩\n· simp only [Target, hf.f3]\n  exact h2\n· simp [Recorded, hf.f4]"
    },
-   "model": "asset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "asset := .land\nrecord := .landRegistry\nownerOverall := True",
    "note": "s11은 원심 인정·판단 소개이고 s12에서 대법원이 정당하다고 했다. s13의 '신탁해제를 원인으로 한 소유권이전등기를 경료하였다 하더라도'는 가정적 설시여서 반환 사실(returnKind)로 옮기지 않았다. 조세회피 목적은 판단되지 않았다.",
    "same_case_doctrine": [
     "unilateral_burden"

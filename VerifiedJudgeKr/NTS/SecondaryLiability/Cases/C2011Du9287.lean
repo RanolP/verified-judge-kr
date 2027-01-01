@@ -53,8 +53,6 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ 
   | largestShown1994 hv _ _ _ => simp [Y1994, hf.f1] at hv
   | exerciseShown1999 _ _ h => exact absurd h hs
   | control1994 hv _ _ => simp [Y1994, hf.f1] at hv
-  | household1994 hv _ _ _ => simp [Y1994, hf.f1] at hv
-  | officer1994 hv _ _ => simp [Y1994, hf.f1] at hv
   | exercise1999 _ _ h => exact absurd h ha.a1
   | control1999 _ _ h => exact absurd h ha.a2
   | family1999 _ _ _ h => exact h

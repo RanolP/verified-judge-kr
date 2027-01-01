@@ -132,11 +132,18 @@
    "assessments": [],
    "goal": "Acquired w",
    "doctrines_used": [
-    "form"
+    "substance",
+    "named_buyer"
    ],
-   "proof": "simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3, hf.f4]",
+   "proof": "simp only [Acquired, hf.f2]\nexact Or.inr ⟨hf.f3, Or.inl hf.f4⟩",
    "model": "subject := .property\ncause := .sale\nbuyerParty := True\npaidInFull := True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "named_buyer"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10·s11이 이 쟁점에서 판단한 것은 원고가 잔금지급일에 토지를 취득했다는 것뿐이다(중과세 처분은 s12에서 정당한 사유를 들어 따로 위법하다고 했다)."
+   }
   }
  ]
 }

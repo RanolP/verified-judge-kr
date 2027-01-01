@@ -26,7 +26,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "원고 법인의 1992 내지 1993 사업연도의 각 법인세" -/
-  f1 : w.taxKind = some .period
+  f1 : w.tax = some .corporate
   /-- [s12] 원문: "1992. 1. 1.부터는 개정된 제18조 제4항의 규정을 적용한다는 것" -/
   f2 : w.effectiveFrom = some 19920101
   /-- [s12] 원문: "1992 내지 1993 사업연도" -/
@@ -34,7 +34,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
   refine no_retro_of_order w (fun c e hc he => ?_)
-  simp [completion, hf.f1] at hc
+  simp [completion, hf.f1, Tax.kind] at hc
   rw [hf.f2] at he
   cases he
   exact hf.f3 c hc
@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ RetroBreach w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    taxKind := some .period
+    tax := some .corporate
     effectiveFrom := some 19920101 }
 
 theorem consistent : Findings model := by

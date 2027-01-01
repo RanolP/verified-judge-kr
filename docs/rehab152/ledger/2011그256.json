@@ -161,27 +161,37 @@
      "quote": "특별항고인은 위 공고 이외에 회생절차에 관한 개별적인 송달이나 통지를 받지 못하여 회생절차에 관하여 알지 못하였다고 할 것이고",
      "prop": "w.unaware = some true",
      "note": "심리 관계인집회가 끝날 때까지 신고하지 않았다는 부분은 s11에 있다."
-    }
-   ],
-   "model": "act := .drba\npetition := some 20100708\ncommence := some 20100806\nlisted := some false\nhearingEnd := some 20110615\nconfirmed := some true\nfiledOn := some 20110822\nunaware := some true\ntrusteeKnew := True",
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "특별항고인 주장의 회생채권에 관하여 충분히 알았거나 이를 쉽게 알 수 있었다고 할 것임에도",
-     "prop": "w.trusteeKnew"
+     "name": "f9",
+     "src": "s11",
+     "quote": "채무자의 대표이사인 신청외인은 위 회생절차의 관리인으로 선임되었는데",
+     "prop": "w.managerSelf = some true"
+    },
+    {
+     "name": "f10",
+     "src": "s10",
+     "quote": "당시 이미 특별항고인은 채무자에 대하여 제주지방법원 2009가합2473호로 공사계약과 관련한 4억 원 상당의 손해배상청구권을 주장하며 소를 제기하여 그 소송이 계속 중이었던 사실",
+     "prop": "w.claimContested = some true"
     }
    ],
+   "model": "act := .drba\npetition := some 20100708\ncommence := some 20100806\nlisted := some false\nhearingEnd := some 20110615\nconfirmed := some true\nfiledOn := some 20110822\nunaware := some true\nmanagerSelf := some true\nclaimContested := some true",
+   "assessments": [],
    "goal": "¬ Forfeited w",
    "status": "proved",
-   "proof": "exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f8, ha.a1, hf.f4⟩",
+   "proof": "exact not_forfeited_of_dueProcess w ⟨hf.f1, hf.f8, Or.inr ⟨hf.f9, hf.f10⟩, hf.f4⟩",
    "doctrines_used": [
-    "due_process"
+    "due_process",
+    "knew_contested"
    ],
-   "note": "원심의 각하 이유는 관계인집회 뒤의 신고라는 것(s11)뿐이고, 관리인의 인식은 이 법원이 계속 중인 소송 등 사실에서 판단했다. 실권 여부의 결론 자체는 아니어서 전제로 받았다. \"알지 못하였다\"(unaware)는 이 법원이 기록상 사실에서 끌어낸 인정이다.",
+   "note": "원심의 각하 이유는 관계인집회 뒤의 신고라는 것(s11)뿐이다. 관리인이 알았거나 쉽게 알 수 있었다는 판단(s12)은 전제로 받지 않고, 대표이사가 관리인이 되었고 그 채권에 관한 소송이 계속 중이었다는 사실에서 규칙(knew_contested)으로 끌어냈다. \"알지 못하였다\"(unaware)는 이 법원이 기록상 사실에서 끌어낸 인정이다.",
    "same_case_doctrine": [
-    "due_process"
-   ]
+    "due_process",
+    "knew_contested"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011그256-2",
@@ -261,7 +271,7 @@
    ],
    "partial": {
     "goal": "DueProcess w",
-    "proof": "exact ⟨hf.f1, hf.f8, ha.a1, hf.f4⟩"
+    "proof": "exact ⟨hf.f1, hf.f8, Or.inl ha.a1, hf.f4⟩"
    },
    "same_case_doctrine": [
     "due_process"

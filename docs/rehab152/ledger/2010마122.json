@@ -177,35 +177,39 @@
      "name": "f1",
      "src": "s23",
      "quote": "이 사건 제1항 내지 제3항 중고기계의 인도의무 및 매수인 회사의 상대방에 대한 운임 등의 지급의무는 모두 쌍방 미이행된 상태에 있었으므로",
-     "prop": "w.bothOpen = some true"
+     "prop": "w.openState = some .both"
     },
     {
      "name": "f2",
      "src": "s24",
      "quote": "매수인 회사의 관리인이 회생절차개시 이후 회생계획안의 심리를 위한 관계인집회가 끝나기까지 위 각 해상운송계약을 해제 또는 해지하였다고 볼 아무런 자료가 없으므로",
      "prop": "w.noRescission = some true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s23",
-     "quote": "위 각 해상운송계약은 쌍무계약으로서",
-     "prop": "w.reciprocal"
+     "quote": "이 사건 제1항 내지 제3항 중고기계의 인도의무 및 매수인 회사의 상대방에 대한 운임 등의 지급의무",
+     "prop": "w.pact = some .carriage",
+     "note": "해상운송계약의 운송물 인도의무와 운임지급의무라는 사실만 옮겼다. 계약당사자가 매수인 회사라는 판단은 s22에 있고 이 쟁점은 그 채권이 공익채권인지만 묻는다."
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "deemed_election",
-    "reciprocal_contract"
+    "carriage_reciprocal"
    ],
    "goal": "CommonClaim w",
    "status": "proved",
-   "proof": "exact common_of_bilateral w ⟨ha.a1, hf.f1, Or.inr (Or.inl hf.f2)⟩",
-   "model": "bothOpen := some true\nnoRescission := some true\nreciprocal := True",
-   "note": "a1은 순환이 아니라고 보았다. 운송계약이 쌍무계약이라는 점 자체는 다툼의 중심이 아니고(다툼은 회생담보권인지, 계약당사자가 누구인지였다) a1만으로는 결론이 나오지 않는다. 결론은 쌍방 미이행과 해제 없이 집회가 끝난 사실에서 나온다. f2는 \"해제하였다고 볼 자료가 없다\"를 해제하지 않은 것으로 옮겼다. 법원도 이를 바탕으로 기한이 지났다고 했다.",
+   "proof": "exact common_of_bilateral w ⟨Or.inr (Or.inr hf.f3), by simp [BothOpen, hf.f1], Or.inr (Or.inl hf.f2)⟩",
+   "model": "openState := some .both\nnoRescission := some true\npact := some .carriage",
+   "note": "쌍무계약이라는 판단은 전제로 받지 않고 운송계약의 운임과 인도라는 사실에서 끌어냈다. f2는 \"해제하였다고 볼 아무런 자료가 없다\"를 해제하지 않은 것으로 옮겼다. 법원도 이를 바탕으로 기한이 지났다고 했다.",
    "same_case_doctrine": [
+    "carriage_reciprocal",
     "deemed_election"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

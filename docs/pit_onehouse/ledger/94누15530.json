@@ -128,7 +128,10 @@
     "household_unit"
    ],
    "goal": "OneHouseByHousehold w",
-   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f3\nhave hd := hf.f2\nrefine ⟨by simp [Off, hd, ht]; exact Nat.lt_of_le_of_lt h2 (by decide), 19760603, hf.f6, by simp [SubjectOk, hf.f5], Or.inl ?_, t, Or.inl ⟨ht, Or.inl (by simp [hf.f5])⟩, ?_⟩\n· intro o ho\n  simp [hf.f4] at ho\n  subst ho\n  intro ⟨_, _, h⟩\n  have h3 := h t ht\n  simp [Holding.heldAt] at h3\n  exact absurd (Nat.lt_of_le_of_lt h1 h3.2) (by decide)\n· refine Or.inr (Or.inr (Or.inl ⟨?_, ?_, Or.inr (Or.inl ⟨19760603, Or.inl rfl, Nat.le_trans (by decide) h1⟩)⟩))\n  · simp [On, hd, ht]; exact Nat.le_trans (by decide) h1\n  · simp [Off, hd, ht]; exact Nat.lt_of_le_of_lt h2 (by decide)"
+   "proof": "obtain ⟨t, ht, h1, h2⟩ := hf.f3\nhave hd := hf.f2\nrefine ⟨by simp [Off, hd, ht]; exact Nat.lt_of_le_of_lt h2 (by decide), 19760603, hf.f6, by simp [SubjectOk, hf.f5], Or.inl ?_, t, Or.inl ⟨ht, Or.inl (by simp [hf.f5])⟩, ?_⟩\n· intro o ho\n  simp [hf.f4] at ho\n  subst ho\n  intro ⟨_, _, h⟩\n  have h3 := h t ht\n  simp [Holding.heldAt] at h3\n  exact absurd (Nat.lt_of_le_of_lt h1 h3.2) (by decide)\n· refine Or.inr (Or.inr (Or.inl ⟨?_, ?_, Or.inr (Or.inl ⟨19760603, Or.inl rfl, Nat.le_trans (by decide) h1⟩)⟩))\n  · simp [On, hd, ht]; exact Nat.le_trans (by decide) h1\n  · simp [Off, hd, ht]; exact Nat.lt_of_le_of_lt h2 (by decide)",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

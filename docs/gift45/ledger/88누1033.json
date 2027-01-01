@@ -138,19 +138,26 @@
      "name": "a1",
      "src": "s8",
      "quote": "정씨가 그의 상속분인 위 토지 중 2분의 1지분에 관하여 원고 앞으로 명의신탁한데 대하여",
-     "prop": "w.ownerDiffers"
+     "prop": "w.ownerDiffers",
+     "disputed": true
     }
    ],
    "goal": "Deemed w",
    "doctrines_used": [
-    "simple_trust_1982"
+    "simple_trust_after_1982"
    ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hor⟩ := hf.f3\nrefine Or.inl ⟨?_, ?_, ?_, ha.a1⟩\n· simp only [Has, hf.f1, hf.f2, hd]\n  rcases hor with h | h <;> subst h <;> exact Or.inr (by decide)\n· simp only [Target, hf.f4, Lacks, hf.f1, hd]\n  rcases hor with h | h <;> subst h <;> decide\n· simp [Recorded, hf.f5]",
-   "model": "regDate := some 19831231\nasset := .land\nrecord := .landRegistry\nownerDiffers := True",
+   "model": "regDate := some 19831231\nasset := .land\nrecord := .landRegistry\nownerOverall := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, ⟨19831231, rfl, Or.inl rfl⟩, rfl, rfl⟩, ⟨trivial⟩⟩",
    "note": "s8은 원심 인정·판단 소개이고 s9('원심의 위 인정과정에 … 허물을 찾아 볼 수 없다')와 s10에서 대법원이 수긍했다. 정씨 상속분(2분의 1 지분)을 원고 앞으로 명의신탁했다는 인정은 rules_notes에 따라 ownerDiffers 판단으로 받았다. '명의신탁하기로 하여'는 합의를 시사하지만 명의자의 승낙을 직접 말한 구절은 아니어서 consent로 옮기지 않았다(증명에 필요 없다). 1997년 전 토지여서 Target에 해당한다. 조세회피 목적은 판단되지 않았다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "simple_trust_after_1982"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s10)은 명의신탁한 토지 지분에 증여의제로 증여세를 부과한 처분이 적법하다는 것이고, 조세회피 목적 등 예외 사정은 주장도 판단도 없다(s8~s13)"
+   }
   }
  ]
 }

@@ -56,23 +56,36 @@ namespace I2
 이 판결이 스스로 세운 법리로 증명함: money_divided
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "원고는 홀로 당사자가 되어 피고를 상대로 이 사건 건물의 인도와 차임 상당 부당이득의 반환을 구하는 이 사건 소를 제기하였다" -/
   f1 : w.solo = some .money
+  /-- [s10] 원문: "원고와 그의 남편은 이 사건 건물을 1/2 지분씩 매수하고 2018. 9. 18. 지분이전등기를 마침으로써" -/
+  f2 : w.claimantCoOwner = some true
+  /-- [s10] 원문: "원고와 그의 남편은 이 사건 건물을 1/2 지분씩 매수하고" -/
+  f3 : w.claimantShare = some (.frac 1 2)
+  /-- [s25] 원문: "차임 상당액인 월 3,300,000원의 비율로 계산한 돈" -/
+  f4 : w.monthlyGain = some 3300000
+  /-- [s28] 원문: "원고는 남편의 소송대리인이나 선정당사자가 되지 않았으므로" -/
+  f5 : w.claimsForOthers = some false
 
-theorem holding (w : World) (hf : Findings w) : SoloOwnShareOnly w := by
-  exact Or.inr hf.f1
+theorem holding (w : World) (hf : Findings w) : w.indivisibleAgreed ≠ some true → MoneyOwnPart 1650000 w := by
+  intro h
+  exact ⟨hf.f2, hf.f1, hf.f5, h, 1, 2, 3300000, hf.f3, hf.f4, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    solo := some .money }
+    solo := some .money
+    claimantCoOwner := some true
+    claimantShare := some (.frac 1 2)
+    monthlyGain := some 3300000
+    claimsForOthers := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

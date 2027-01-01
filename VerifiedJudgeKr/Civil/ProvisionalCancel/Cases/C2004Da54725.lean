@@ -22,13 +22,13 @@ namespace I1
 법원의 결론: 취소를 구할 이익이 없다
 [s11] 원문: "신청인으로서는 이 사건 가압류결정의 취소를 구할 이익이 없게 되었음에도"
 
-이 판결이 스스로 세운 법리로 증명함: merged
+이 판결이 스스로 세운 법리로 증명함: collection_ends, merged_finished
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "위 채권을 추심한 다음 2004. 5. 24. 추심신고를 하였으며, 이에 대하여 집행법원은 추심금의 충당관계를 조사한 다음 일부 변제가 된 경우로 보아 집행력 있는 정본에 그 취지를 부기한 다음 이를 피신청인에게 반환하는 조치를 취하기까지 한 사실" -/
-  f1 : w.stage = some .finished
+  f1 : w.stage = some .collected
 
 theorem holding (w : World) (hf : Findings w) : NoInterest w := by
   simp [NoInterest, hf.f1]
@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : NoInterest w := by
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    stage := some .finished }
+    stage := some .collected }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

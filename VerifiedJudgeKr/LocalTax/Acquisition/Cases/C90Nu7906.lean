@@ -21,11 +21,9 @@ namespace I1
 
 법원의 결론: 다툼이 된 행위로 취득세 납세의무가 성립한다
 [s9] 원문: "피고의 취득세부과처분은 정당하다고 판시한 것은 정당하고"
-
-이 판결이 스스로 세운 법리로 증명함: rescission_after
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "이 사건 부동산에 대하여 일단" -/
   f1 : w.subject = .property
@@ -33,9 +31,19 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = .gift
   /-- [s9] 원문: "소유권이전등기를 함으로써" -/
   f3 : w.registeredOwn
+  /-- [s9] 원문: "그 계약의 합의해제를 이유로 그 등기를 말소한" -/
+  f4 : w.postEvent = some .agreedRescission
+  /-- [s9] 원문: "그 소유권을 취득한 후 그 계약의 합의해제를 이유로" -/
+  f5 : w.postAfter = some true
 
-theorem holding (w : World) (hf : Findings w) : Acquired w ∧ ¬ Undone w := by
-  simp [Liable, PropertyLiable, BuildingLiable, RedevelopmentLiable, ShareLiable, ShareEvent, CategoryLiable, TrustorLiable, Majority, Increased, SourceOk, IncorporationExcluded, CountedProperty, Acquired, AlreadyAcquired, ByTitle, ByPayment, Void, Undone, NonTaxed, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ Excepted w → Liable w ∧ ClaimStands w := by
+  intro he
+  refine ⟨liable_of_acquired hf.f1 ?_ ?_ he, hf.f5, ?_⟩
+  · simp only [Acquired, hf.f2]
+    exact Or.inl ⟨hf.f3, by rw [hf.f2]; intro h; cases h⟩
+  · simp [NonTaxed, hf.f2]
+  · simp only [hf.f4]
+    exact Or.inr (Or.inl hf.f3)
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +52,12 @@ def model : World :=
   { World.base with
     subject := .property
     cause := .gift
-    registeredOwn := True }
+    registeredOwn := True
+    postEvent := some .agreedRescission
+    postAfter := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
