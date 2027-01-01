@@ -1203,15 +1203,18 @@
    },
    "status": "proved",
    "doctrines_used": [
-    "admin_restriction"
+    "admin_restriction",
+    "purpose_restriction",
+    "restriction_after_release"
    ],
    "same_case_doctrine": [
-    "admin_restriction"
+    "admin_restriction",
+    "restriction_after_release"
    ],
    "goal": "¬ RealtyTarget w",
    "proof": "intro h\nexact h.2.2.2.1 ⟨by simp [hf.f2], Or.inr ⟨hf.f5, hf.f6⟩, 19901218, 19910506, 1992, hf.f1, hf.f3, hf.f4, by decide, by simp [hf.f7], by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩",
    "model": "acquired := some 19901218\nrestriction := some .administrative\nrestrictedFrom := some 19910506\nfiscalYear := some 1992\nboughtToBuild := true\nplannedBuildRefused := some true\npriorRestrictionUntil := some 19901231",
-   "note": "원심 a152(취득일·목적)·a153(행정조치·불허처분)·a164(제한일, 사업연도)가 채웠다. 목적이 막혔다는 판단은 받지 않고 사옥 건축허가 신청이 그 제한으로 불허된 사실에서 끌었다. 사실은 마지막 1992 사업연도로 담으므로 증명도 그 해의 것이다. 취득 때 있던 제3차 제한은 1990. 12. 31. 예정대로 해제되었고(a153) 1991. 5. 6.에 새 제한이 생겼다. 원심은 취득 당시 사실상 제한이 없던 것과 같다고 보았고 상고심에서 다투지 않았다. 규칙은 앞선 제한이 풀린 뒤의 새 제한이면 취득 후의 제한으로 본다.",
+   "note": "원심 a152(취득일·목적)·a153(행정조치·불허처분)·a164(제한일, 사업연도)가 채웠다. 목적이 막혔다는 판단은 받지 않고 사옥 건축허가 신청이 그 제한으로 불허된 사실에서 끌었다. 사실은 마지막 1992 사업연도로 담으므로 증명도 그 해의 것이다. 취득 때 있던 제3차 제한은 1990. 12. 31. 예정대로 해제되었고(a153) 1991. 5. 6.에 새 제한이 생겼다. 원심은 취득 당시 사실상 제한이 없던 것과 같다고 보았고 상고심에서 다투지 않았다. 취득 전부터 제한이 있었으면 이 예외가 서지 않는다는 법리(97누12068)와 갈리는 이 한 걸음을 말한 다른 판결은 찾지 못했다. 규칙은 앞선 제한이 풀린 뒤의 새 제한이면 취득 후의 제한으로 본다.",
    "strength": {
     "reviewed": "2027-01"
    }

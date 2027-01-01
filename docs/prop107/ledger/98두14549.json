@@ -154,18 +154,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "acquisition_time"
+    "acquisition_time",
+    "reclaimed_acquisition"
    ],
    "status": "proved",
    "goal": "Liable w",
    "proof": "exact Or.inl ⟨Or.inl (by rw [hf.f1]; decide),\n  ActualOwner.reclaimed hf.f2 19960516 hf.f3 (by rw [hf.f1]; decide)⟩",
    "model": "taxDate := 19960601\nholding := some .reclaimer\nusePermitDate := some 19960516",
    "same_case_doctrine": [
-    "acquisition_time"
+    "acquisition_time",
+    "reclaimed_acquisition"
    ],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "note": "취득시기 규정을 매립 원시취득에도 준용한다는 마지막 한 걸음은 이 판결에만 있다(s10)."
   }
  ]
 }

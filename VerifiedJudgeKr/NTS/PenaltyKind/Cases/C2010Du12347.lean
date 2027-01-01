@@ -26,12 +26,12 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s65] 원문: "이 사건 신고불성실가산세" -/
-  f1 : w.kind = some .underReport
+  f1 : w.kind = some .filingDefault
   /-- [s15] 원문: "2006. 5. 3. 소외인 소유이던" -/
   f2 : w.giftOn = some 20060503
   /-- [s13] 원문: "2005. 4. 29. 어머니 소외인 소유이던" -/
   f3 : w.priorGiftOn = some 20050429
-  /-- [s17] 원문: "2005. 10. 18.에야 위 증여계약의 합의해제를 이유로 소유권이전등기의 말소등기를 마친 이상" -/
+  /-- [s14] 원문: "2005. 10. 18. 위 소유권이전등기의 말소등기를 하였다" -/
   f4 : w.priorGiftRescindedOn = some 20051018
   /-- [s13] 원문: "그에 관한 증여세로 각 58,342,020원을 신고하고 2005. 7. 25. 이를 납부하였다" -/
   f5 : w.priorGiftTaxPaid = some 58342020
@@ -44,14 +44,14 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : Imposable w := by
   unfold Imposable; rw [hf.f1]
-  refine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))
+  refine Or.inr (Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)))
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .underReport
+    kind := some .filingDefault
     giftOn := some 20060503
     priorGiftOn := some 20050429
     priorGiftRescindedOn := some 20051018

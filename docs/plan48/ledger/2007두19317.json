@@ -345,11 +345,15 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "eia_by_plan_scale"
+   ],
    "status": "proved",
    "model": "law := some .land\nplanOn := some 20051125\nplanRoads := some [833, 207]\nplanApproved := some true\nplanNoticed := some true",
-   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. 두 사업을 합쳐도 1,040m로 4㎞에 못 미친다는 사실과 별표의 문언에서 끌었다. 사전환경성검토 협의에 관한 판단(s46, s47)은 다른 상고이유이고 여기서 말하지 않는다.",
-   "same_case_doctrine": [],
+   "note": "도로 신설사업을 나누어 실시계획을 인가할 때 환경영향평가 대상인지는 인가받는 실시계획의 규모로 정하므로, 평가가 없었어도 인가는 위법하지 않다. 두 사업을 합쳐도 1,040m로 4㎞에 못 미친다는 사실에서 끌었다. 4㎞가 넘는 시설결정의 도로를 나누어 시행해도 실시계획의 규모로 정한다는 것(s24~s26)은 별표의 문언에 이 판결의 해석이 더해진 법리다. 사전환경성검토 협의에 관한 판단(s46, s47)은 다른 상고이유이고 여기서 말하지 않는다.",
+   "same_case_doctrine": [
+    "eia_by_plan_scale"
+   ],
    "goal": "RoadEiaNotDue w",
    "proof": "exact ⟨hf.f1, ⟨20051125, hf.f2, by decide⟩, [833, 207], hf.f3, by decide⟩",
    "strength": {

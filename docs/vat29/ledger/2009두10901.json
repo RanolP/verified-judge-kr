@@ -130,8 +130,8 @@
    ],
    "assessments": [],
    "status": "proved",
-   "proof": "simp [Included, hf.f1, hf.f2, hf.f3]",
-   "goal": "¬ Included w",
+   "proof": "exact ⟨hf.f1, by simp [Included, hf.f1, hf.f2, hf.f3]⟩",
+   "goal": "ImportPartOut w",
    "model": "item := .bondedImportBase\nrecipientImports := some true\ncustomsCollected := some true",
    "doctrines_used": [],
    "same_case_doctrine": [],
@@ -147,7 +147,7 @@
     ],
     "reviewed": "2027-01"
    },
-   "note": "세관장이 징수했으므로 공급 시기와 관계없이 선다. 공급가액 합계가 0원이라는 결론(s12)은 받은 대가와 수입 과세표준의 합계액이 같다는 같은 문장의 사실에서 나온다."
+   "note": "수입 과세표준이 공급의 과세표준에서 빠진다는 것은 원심도 받아들였다(s14). 다툰 점은 빠지는 금액을 넣어 적은 매출처별세금계산서합계표가 공급가액을 사실과 다르게 적은 것인지와 정당한 이유가 있는지였고(s10, s12, s13), 증명은 그것을 말하지 않는다."
   }
  ]
 }

@@ -189,12 +189,13 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "written_review"
+    "written_review",
+    "no_other_means"
    ],
    "status": "proved",
-   "goal": "EstimateAfterReview w",
-   "proof": "exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩",
-   "note": "원심 인정은 s11이 수긍했다. 표준소득률 적용 방식, 신의칙, 가산세는 다루지 않는다. 추계사유 부분은 구 시행령 제169조 제1항 제1호의 문언에 기댄다. 장부가 없다는 점은 상고심에서 다투지 않았다.",
+   "goal": "(w.noOtherEvidence = true → EstimateAfterReview w)",
+   "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inr hf.f3, h⟩",
+   "note": "원심 인정은 s11이 수긍했다. 표준소득률 적용 방식, 신의칙, 가산세는 다루지 않는다. 추계사유 부분은 구 시행령 제169조 제1항 제1호의 문언에 기댄다. 장부가 없다는 점은 상고심에서 다투지 않았다. 추계에는 달리 실액을 밝힐 방법도 없어야 하므로(97누20304) 그 사정은 목표의 가정으로 드러냈다.",
    "model": "writtenReview := true\nomittedNeverReported := true\nnothingSubmitted := true",
    "same_case_doctrine": [
     "written_review"
@@ -209,7 +210,8 @@
       "file": "kr/소득세법/시행령.md",
       "promulgation": "12899"
      }
-    ]
+    ],
+    "goal_matches": "제1점과 그 결론(s9~s11)은 서면조사결정의 예외사유에 해당하는지만 다투었다. 장부 말고 다른 증빙으로 실액을 밝힐 수 있었다는 사정은 주장도 판단도 없다."
    }
   }
  ]

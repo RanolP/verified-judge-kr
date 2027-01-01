@@ -24,16 +24,16 @@ namespace I3
 [s14] 원문: "할인수수료 금 52,146,560원을 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 조치에 수긍이 가며"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
-structure Findings (w : World) : Prop where
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+structure Assessments (w : World) : Prop where
   /-- [원심 서울고등법원 1983-02-01 선고 81구776 · a28] 원문: "원고의 전 거증에 의하더라도 위 할인료이외에 원고가 추가로 이자를 부담하였다고 볼 자료가 없으므로"
   상급심이 수긍함: [s14] "할인수수료 금 52,146,560원을 초과하여 비용을 지출하였다고 볼 자료가 없다고 한 원심의 조치에 수긍이 가며" -/
-  f1 : w.taxpayerNoProof = true
+  a1 : w.taxpayerNoProof = true
   /-- [s14] 원문: "볼 자료가 없다고 한 원심의 조치" -/
-  f2 : w.noEvidence = true
+  a2 : w.noEvidence = true
 
-theorem holding (w : World) (hf : Findings w) : NotDeductible w := by
-  exact .absentCost hf.f2 hf.f1
+theorem holding (w : World) (ha : Assessments w) : NotDeductible w := by
+  exact .absentCost ha.a2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -43,7 +43,7 @@ def model : World :=
     noEvidence := true
     taxpayerNoProof := true }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

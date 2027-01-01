@@ -381,7 +381,8 @@ def Reduced (w : World) : Prop :=
   (¬ PlanException w ∧ w.cut = .plan ∧ w.fullPromise ≠ some true ∧
     (w.uncutPrincipal < w.burden ∨ (0 < w.burden ∧ w.principal < w.uncutPrincipal)))
 
-/-- 보증인에 대한 판결이 이미 확정되었어도 주채무의 감면을 주장할 수 있다. 확정판결에 대한 이의는 그 이유가 변론이 종결된 뒤에
+/-- 보증인에 대한 판결이 이미 확정되었어도 주채무의 감면을 주장할 수 있다.
+[법리 judged_guarantor_cut] 부종성에 따른 감축은 보증인에 대한 판결의 확정 여부와 관계없다(2005가단4779). 확정판결에 대한 이의는 그 이유가 변론이 종결된 뒤에
 생긴 것이어야 하므로(민사집행법 제44조 제2항), 판결이 선고된 날이나 그 뒤에 생긴 감면이면 된다. -/
 def CutAfterJudgment (w : World) : Prop :=
   ∃ j c, w.guarantorJudgedOn = some j ∧ w.cutOn = some c ∧ j ≤ c

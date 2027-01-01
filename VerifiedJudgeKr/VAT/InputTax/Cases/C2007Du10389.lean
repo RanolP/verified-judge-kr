@@ -23,13 +23,13 @@ namespace I1
 [s10] 원문: "원심의 위와 같은 사실인정과 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
-structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실" -/
-  f1 : w.usedFor = [Use.exempt]
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "이 사건 매입세액은 면세사업에만 관련된 것으로서" -/
+  a1 : w.usedFor = [Use.exempt]
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : ExemptUse w := Or.inl (by simp [hf.f1])
+theorem holding (w : World) (ha : Assessments w) : Barred w := by
+  have h : ExemptUse w := Or.inl (by simp [ha.a1])
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -39,7 +39,7 @@ def model : World :=
   { World.base with
     usedFor := [Use.exempt] }
 
-theorem consistent : Findings model := by
+theorem consistent : Assessments model := by
   refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent

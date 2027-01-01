@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: stock_land
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "2006년 제2기부터 2008년 제1기까지" -/
   f1 : w.supplyYear = some 2006
   /-- [s12] 원문: "면세재화인 토지를 재고자산으로 취득하여 공급하는" -/
   f2 : w.landIsStock = some true
-  /-- [s11] 원문: "원고가 아파트 신축·분양사업을 위한 토지를 취득하면서" -/
-  f3 : w.landAcquisitionCost = some true
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : ExemptUse w := Or.inr ⟨hf.f2, hf.f3⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s12] 원문: "토지를 취득하면서 지출한 부대비용인 위 2,327,930,000원" -/
+  a1 : w.landAcquisitionCost = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
+  have h : ExemptUse w := Or.inr ⟨hf.f2, ha.a1⟩
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -47,8 +50,8 @@ def model : World :=
     landIsStock := some true
     landAcquisitionCost := some true }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

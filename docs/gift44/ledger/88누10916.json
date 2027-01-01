@@ -157,7 +157,7 @@
     "rescission_before_assessment"
    ],
    "status": "proved",
-   "proof": "exact not_taxable44_of_noTransfer w (noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4]))",
+   "proof": "exact not_taxable44_of_noTransfer w (noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4]) (by simp [hf.f3]))",
    "model": "statute := .inheritanceTaxAct\nrescinded := true\ncancelDate := 19870612\nassessDate := 19870701\ntransferee := .spouse\nconveyed := true\ntransferDate := 19861202",
    "note": "파기환송 판결이지만 대법원이 원심 확정 사실에 법리를 적용해 처분이 위법하다고 스스로 판단했다. 판결이 말한 '적법하게 해제'의 적법성은 따로 인정된 문장이 없고, 규칙은 해제를 원인으로 한 말소등기일과 부과처분일의 선후만 본다.",
    "same_case_doctrine": [

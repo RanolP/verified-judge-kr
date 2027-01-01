@@ -163,7 +163,7 @@
     "quote": "익금에서 공제를 구할 수 없다는 원심의 판단도 정당"
    },
    "goal": "w.errorName = some 1983 → Outside w",
-   "proof": "intro h\nobtain ⟨n, hn, h1, _⟩ := hf.f1\nexact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1))",
+   "proof": "intro h\nobtain ⟨n, hn, h1, h2⟩ := hf.f1\nexact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1) (by omega))",
    "doctrines_used": [
     "priorError"
    ],

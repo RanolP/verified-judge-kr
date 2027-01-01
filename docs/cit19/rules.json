@@ -21,7 +21,8 @@
    "NotDeductible w",
    "Entertainment w",
    "OutsideRevenueBase w",
-   "OtherCorpShare w"
+   "OtherCorpShare w",
+   "DischargedLoanBarred w"
   ],
   "undetermined": []
  },
@@ -38,7 +39,8 @@
   "Entertainment w",
   "OutsideRevenueBase w",
   "OtherCorpShare w",
-  "NotOwnCorporateTax w"
+  "NotOwnCorporateTax w",
+  "DischargedLoanBarred w"
  ],
  "whole_text_fields": [],
  "evaluative": [
@@ -65,7 +67,8 @@
   "BillLimitationLoss",
   "Depreciable",
   "BeforeGuaranteeBan",
-  "ExcludedAdvance"
+  "ExcludedAdvance",
+  "DischargedLoanBarred"
  ],
  "doctrines": {
   "public_charge": {
@@ -147,8 +150,8 @@
     {
      "case": "86누234",
      "quote": "필요경비에 산입되는 대손금은 그 필요경비로 산입하는 연도에 회수불능의 사실이 객관적으로 확정된 채권에 한하는 것이므로, 채무자가 사업을 폐지하고 도피하였다 할지라도 동인의 재산의 잔존여부 등을 확정함이 없이는 그 채권의 전부가 대손금에 해당한다고 할 수 없고",
-     "scope": "full",
-     "note": "사업소득의 대손금에 관한 것이지만 시행령 문언이 같다",
+     "scope": "partial",
+     "note": "소득세법 시행령의 사업소득 대손금에 관한 판결이다(시행령 문언은 같다). 대손금이 아니라고 했다.",
      "file": "세무/대법원/대법원_1988-01-19_86누234.md"
     },
     {
@@ -602,12 +605,58 @@
     {
      "case": "82누361",
      "quote": "동 규정에 의하여 그 일부가 손금으로 공제될 수 없게 되는 경우에는 그 한도에서 위 시행령의 규정은 위 법인세법의 규정에 저촉되어 무효라고 할 것이나",
-     "scope": "full"
+     "scope": "partial",
+     "note": "기밀비 한도를 정한 시행령 규정에 관한 판결이다. 이월결손금의 기간을 줄인 시행령 부칙 제6항 단서가 법 제9조 제5항에 저촉된다는 것은 66누100만 말한다."
     },
     {
      "case": "66누100",
      "quote": "위의 시행령부칙 제6항 단서의 규정은 본건과 같은 경우에 있어서는 적용할 수 없다할 것이므로",
      "scope": "full"
+    }
+   ]
+  },
+  "fictitious_claim": {
+   "text": "처음부터 존재하지 않은 가공의 채권은 대손금이 될 수 없고, 전에 잘못 올린 것을 뒤의 사업연도에 바로잡는 손실(전기오류수정손실)로도 그 사업연도의 손금에 넣지 않는다",
+   "sources": [
+    "2003두6870"
+   ],
+   "grounds": [
+    {
+     "case": "2003두6870",
+     "quote": "당초부터 존재하지 않았던 가공의 채권과 그에 대한 인정이자를 기업회계상 바로 잡는다고 하여 이를 법인세법상 손금산입이 허용되는 대손금에 해당한다고 볼 수는 없다",
+     "scope": "full",
+     "note": "원심의 판단을 대법원이 정당하다고 했다(s9). 전기오류수정손실에 관한 말은 s13에 있다."
+    },
+    {
+     "law": "법인세법 시행령",
+     "article": "제21조",
+     "quote": "기타 총리령이 정하는 바에 의하여 회수할 수 없다고 인정되는 채권",
+     "scope": "partial",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "15564",
+     "note": "회수할 수 없는 채권이라고만 하고, 가공의 채권이 빠진다는 것은 말하지 않는다."
+    }
+   ]
+  },
+  "liquidation_tax": {
+   "text": "청산소득을 계산할 때 미지급법인세는 자산총액에서 공제하지 않고, 청산기간 중 양도에 대한 특별부가세도 그 성질상 법인세와 구별되지 않아 공제하지 않는다",
+   "sources": [
+    "98두9363"
+   ],
+   "grounds": [
+    {
+     "case": "98두9363",
+     "quote": "특별부가세 역시 그 성질상 각 사업연도의 소득에 대한 법인세와 구별할 필요가 없으므로 청산소득금액 산정시 자산총액에서 이를 공제하여서는 아니된다",
+     "scope": "full"
+    },
+    {
+     "law": "법인세법",
+     "article": "제16조 제3호",
+     "quote": "각 사업연도에 납부하였거나 납부할 법인세",
+     "scope": "partial",
+     "file": "kr/법인세법/법률.md",
+     "promulgation": "4282",
+     "note": "청산기간 중 양도에 대한 특별부가세와 청산소득의 부채총액은 말하지 않는다."
     }
    ]
   }

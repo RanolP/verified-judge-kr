@@ -271,7 +271,7 @@
    "status": "proved",
    "goal": "Source w",
    "proof": "simp only [Source, hf.f1, SecuritiesSource]\nexact ⟨Or.inl hf.f2, by simp [hf.f3], Or.inr (Or.inl hf.f3)⟩",
-   "note": "합병으로 승계된 주식이 증권시장을 통한 양도가 아니라는 것은 규칙(SecuritiesSource)이 말한다. 양도가액 산정, 무차별원칙, 가산세는 이 쟁점이 아니다.",
+   "note": "합병으로 승계된 주식이 증권시장을 통한 양도가 아니라는 것은 규칙(SecuritiesSource)이 말한다. 양도가액 산정, 무차별원칙, 가산세는 이 쟁점이 아니다. (검토자) 다툰 것은 지분 전부를 보유하고 대가를 주지 않은 합병도 양도인가인데(s16, s20, s23) 그 한 걸음과 상장주식의 합병 이전이 시장 밖 양도라는 것은 2010두7208이 말하지 않는다. 그래서 그 판결을 일부 근거로 낮추었다.",
    "same_case_doctrine": [
     "merger_transfer"
    ],

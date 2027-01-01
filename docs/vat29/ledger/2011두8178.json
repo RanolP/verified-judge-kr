@@ -207,34 +207,36 @@
     {
      "name": "f3",
      "src": "s17",
-     "quote": "유치권 행사로 영업에 지장이 있었던 사정을 고려하여",
-     "prop": "w.tiedToSupplyTerms = some true",
-     "note": "유치권 행사로 주차장, 화장실 등 공용부분 이용이 제한되었다(s15)."
-    },
-    {
-     "name": "f4",
-     "src": "s17",
      "quote": "2005. 11. 30. 소외 3과",
      "prop": "w.reasonPeriod = 20052",
      "note": "소외 4와의 합의일 2005. 12. 1.도 같은 과세기간이다."
     },
     {
-     "name": "f5",
+     "name": "f4",
      "src": "s19",
      "quote": "2005년 제2기분",
      "prop": "w.taxPeriod = 20052"
     },
     {
-     "name": "f6",
+     "name": "f5",
      "src": "s17",
      "quote": "유치권 행사로 영업에 지장이 있었던 사정을 고려하여",
      "prop": "w.settlementDiscount = some false",
      "note": "미수금을 결제받거나 약정기일 전에 받으면서 깎은 것이 아니라 차임을 면제한 것이다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s21",
+     "quote": "부동산 임대용역을 제대로 공급하지 못하였음을 이유로 그 공급 후에 면제된 것",
+     "prop": "w.tiedToSupplyTerms = some true",
+     "disputed": false,
+     "note": "사실(s17)은 유치권 행사로 영업에 지장이 있었던 사정을 고려했다는 데까지다. 그것이 약정한 대로 공급하지 못한 것이라는 점은 이 법원의 평가다. 상고심의 다툼은 공급 뒤의 면제도 에누리액인가였다."
+    }
+   ],
    "status": "proved",
-   "proof": "intro hs\nsimp only [Included, hf.f1, ReducedLater]\nrintro (⟨h, _⟩ | ⟨_, _, h⟩)\n· exact hs h\n· exact h ⟨⟨hf.f2, hf.f3, Or.inl hf.f6⟩, by rw [hf.f4, hf.f5]⟩",
+   "proof": "intro hs\nsimp only [Included, hf.f1, ReducedLater]\nrintro (⟨h, _⟩ | ⟨_, _, h⟩)\n· exact hs h\n· exact h ⟨⟨hf.f2, ha.a1, Or.inl hf.f5⟩, by rw [hf.f3, hf.f4]⟩",
    "goal": "w.periodSpecial ≠ some true → ¬ Included w",
    "model": "item := .reducedByLaterEvent\ndirectlyDeducted := some true\ntiedToSupplyTerms := some true\nreasonPeriod := 20052\ntaxPeriod := 20052\nsettlementDiscount := some false",
    "same_case_doctrine": [

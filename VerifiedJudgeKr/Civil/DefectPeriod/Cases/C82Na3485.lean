@@ -40,7 +40,7 @@ structure Findings (w : World) : Prop where
 
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : NoRuin w ∧ StartFrom w 19791101 ∧ ExercisedBy w 19800620 ∧ Within 19791101 19800620 12 := by
-  exact ⟨fun _ => Or.inr hf.f5, Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, Or.inr hf.f3⟩))), Or.inr (by simp [hf.f4, onDay]), by decide⟩
+  exact ⟨fun _ => Or.inr hf.f5, Or.inr (Or.inr (Or.inr ⟨hf.f1, Or.inr hf.f3⟩)), Or.inr (by simp [hf.f4, onDay]), by decide⟩
 
 #assert_no_extra_axioms partial_holding
 

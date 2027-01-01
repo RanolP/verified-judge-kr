@@ -25,27 +25,30 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: laterReduction
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "2005. 9. 15.부터 10. 30.까지의 연체 차임 13,350,000원(= 8,900,000원 × 1.5)을 면제하기로" -/
   f1 : w.item = .reducedByLaterEvent
   /-- [s17] 원문: "연체 차임 13,350,000원(= 8,900,000원 × 1.5)을 면제하기로" -/
   f2 : w.directlyDeducted = some true
-  /-- [s17] 원문: "유치권 행사로 영업에 지장이 있었던 사정을 고려하여" -/
-  f3 : w.tiedToSupplyTerms = some true
   /-- [s17] 원문: "2005. 11. 30. 소외 3과" -/
-  f4 : w.reasonPeriod = 20052
+  f3 : w.reasonPeriod = 20052
   /-- [s19] 원문: "2005년 제2기분" -/
-  f5 : w.taxPeriod = 20052
+  f4 : w.taxPeriod = 20052
   /-- [s17] 원문: "유치권 행사로 영업에 지장이 있었던 사정을 고려하여" -/
-  f6 : w.settlementDiscount = some false
+  f5 : w.settlementDiscount = some false
 
-theorem holding (w : World) (hf : Findings w) : w.periodSpecial ≠ some true → ¬ Included w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s21] 원문: "부동산 임대용역을 제대로 공급하지 못하였음을 이유로 그 공급 후에 면제된 것" -/
+  a1 : w.tiedToSupplyTerms = some true
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : w.periodSpecial ≠ some true → ¬ Included w := by
   intro hs
   simp only [Included, hf.f1, ReducedLater]
   rintro (⟨h, _⟩ | ⟨_, _, h⟩)
   · exact hs h
-  · exact h ⟨⟨hf.f2, hf.f3, Or.inl hf.f6⟩, by rw [hf.f4, hf.f5]⟩
+  · exact h ⟨⟨hf.f2, ha.a1, Or.inl hf.f5⟩, by rw [hf.f3, hf.f4]⟩
 
 #assert_no_extra_axioms holding
 
@@ -59,8 +62,8 @@ def model : World :=
     taxPeriod := 20052
     settlementDiscount := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

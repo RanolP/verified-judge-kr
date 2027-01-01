@@ -1148,6 +1148,7 @@
   "¬ w.exceptional → LevyUnlawful w",
   "Standing1 w ∧ OrdinaryTimely w → RefusalReviewable w",
   "¬ w.exceptional → ¬ SubsequentOk w",
-  "¬ w.exceptional → WrongStart w"
+  "¬ w.exceptional → WrongStart w",
+  "OriginalOpen w"
  ]
 }

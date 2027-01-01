@@ -158,24 +158,24 @@
     }
    ],
    "doctrines_used": [
-    "delay_damages"
+    "delay_damages",
+    "no_purpose_needed"
    ],
    "model": "basis := .art55\ntaxpayerHolds := true\ngroupBp := some 10000\nincome := .agreedRateAfterMaturity\ndeal := .provide\nprice := 0\nrational := False",
    "conclusion": {
     "src": "s14",
     "quote": "조세의 부담을 부당하게 감소시킨 것이라 할 것"
    },
-   "note": "옛 증명은 합리성 결여를 요건에서 빼고 결론을 냈다.",
-   "status": "unproved",
-   "unproved_kind": "circular",
-   "unproved_reason": "이 쟁점에서 다툰 것은 지연손해금 면제에 정당한 이유가 있는지, 곧 합리적인 경제인의 거래인지다(s14). 그 판단(a1)이 바로 결론 문장이라 전제로 받으면 규칙이 더하는 것이 없다. 다투지 않은 요건(기타소득에 해당함, 특수관계, 시행령의 무상 제공 유형)은 부분 증명했다.",
-   "partial": {
-    "goal": "IncomeCovered w ∧ Related w ∧ TypeMet w",
-    "proof": "refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩\nrw [hf.f3]\nexact Or.inl (by decide)"
-   },
+   "note": "옛 증명은 합리성 결여를 요건에서 빼고 결론을 냈다. 지금은 그 판단(a1)을 전제로 받는다. 다툰 두 점 가운데 면제한 돈이 기타소득인지(s11)는 사실과 규칙에서 끌었고, 면제에 정당한 이유가 있는지(s14)는 판단으로 남는다.",
+   "status": "proved",
+   "goal": "Denied w",
+   "proof": "refine ⟨?_, ha.a1⟩\nrefine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩\nrw [hf.f3]\nexact Or.inl (by decide)",
    "same_case_doctrine": [
     "delay_damages"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

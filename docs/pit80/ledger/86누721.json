@@ -149,12 +149,13 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "procedure"
+    "procedure",
+    "estimate_burden"
    ],
    "status": "proved",
    "goal": "(¬ w.futilityClear → ProcedureSkipped w)",
    "proof": "intro h\nexact ⟨hf.f1, hf.f2, Or.inl hf.f3, h⟩",
-   "note": "동업자권형의 합리성 부분은 증명하지 않았다. 결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다.",
+   "note": "동업자권형의 합리성 부분은 증명하지 않았다. 결정할 수 없음이 명백한 경우의 예외(94누15202)는 목표의 가정으로 드러냈다. 부당성을 지적하고 새 자료를 요구한 흔적이나 증명이 없다는 것은 추계의 요건을 과세관청이 증명한다는 법리로 받쳤다.",
    "model": "estimated := true\nsubmittedForReview := true\nnoDefectPointedOut := true",
    "same_case_doctrine": [
     "procedure"

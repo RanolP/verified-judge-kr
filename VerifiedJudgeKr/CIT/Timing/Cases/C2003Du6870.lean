@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 처분(귀속 판단)이 적법하다
 [s13] 원문: "1998 사업년도의 손금에 산입할 것이 아니라"
 
-이 판결이 스스로 세운 법리로 증명함: priorError
+이 판결이 스스로 세운 법리로 증명함: gaapPriorError, priorError
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,7 +36,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : UpheldX w := by
   obtain ⟨e, he, _, h2⟩ := hf.f2
-  exact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)))⟩
+  exact Or.inr ⟨hf.f1, Or.inr (.priorError e 1998 he hf.f3 (Nat.lt_of_le_of_lt h2 (by decide)) (by decide))⟩
 
 #assert_no_extra_axioms holding
 

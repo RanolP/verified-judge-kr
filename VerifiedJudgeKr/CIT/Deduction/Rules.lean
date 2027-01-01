@@ -248,7 +248,8 @@ inductive NotDeductible (w : World) : Prop
   /-- [법리 false_cost_burden] 신고한 비용이 허위임이 드러났거나 스스로 시인하면서 같은 금액의 다른 지출을 주장하면 그 존재와 액수는
   납세의무자가 증명한다(94누5816, 94누3407, 2004두14168 s10). 증거가 없으면 넣지 않는다. -/
   | shamCost : w.reportedFalse = true → w.claimsExtraCost = true → w.noEvidence = true → NotDeductible w
-  /-- 대손금은 회수할 수 없는 '채권'이다(구 시행령 제12조 제2항 제8호, 제21조). 처음부터 없는 가공의 채권은 대손금이 아니다.
+  /-- [법리 fictitious_claim] 대손금은 회수할 수 없는 '채권'이다(구 시행령 제12조 제2항 제8호, 제21조). 처음부터 없는 가공의 채권은
+  대손금이 아니다(2003두6870 s8).
   전에 잘못 올린 것을 그 뒤의 사업연도에 바로잡는 손실(전기오류수정손실)이라 해도 그 사업연도의 손금이 아니다: 그 때문에 귀속사업연도가
   달라지면 기업회계기준을 적용하지 않는다(구 시행령 제37조의2 제1항 제5호, 구 법 제17조 제3항 단서). -/
   | noClaim (e c : Nat) : w.writeOff = true → w.claimExisted = some false → w.lastEntryYear = some e →
@@ -290,9 +291,14 @@ inductive NotDeductible (w : World) : Prop
   2002두1588). 과세관청이 손쉽게 증명할 수 있는 경우는 그렇지 않은데(86누121 s40), 조사해도 그 비용을 인정할 자료가 없다는
   `noEvidence`가 그 경우를 뺀다. -/
   | absentCost : w.noEvidence = true → w.taxpayerNoProof = true → NotDeductible w
-  /-- 청산소득을 계산할 때 특별부가세는 자산총액에서 공제하지 않는다: 청산소득 계산에는 제16조를 준용하고(구 법 제43조 제7항),
+  /-- [법리 liquidation_tax] 청산소득을 계산할 때 특별부가세는 자산총액에서 공제하지 않는다: 청산소득 계산에는 제16조를 준용하고(구 법 제43조 제7항),
   제16조 제3호는 납부할 법인세를 손금에 넣지 않으며, 특별부가세는 법인세로서 납부하는 것이다(구 법 제1조 제5항. 98두9363 s10). -/
   | liquidationTax : w.liquidationSurtax = true → NotDeductible w
+
+/-- 면책된 사채를 갚은 금액이 손금이 아니다(경제의안정과성장에관한긴급명령 제25조 제7항 후단). 법인이 그 금액을 손금으로 처리한
+셈인지와 익금 가산이 옳은지는 말하지 않는 약한 목표다. -/
+def DischargedLoanBarred (w : World) : Prop :=
+  w.dischargedPrivateLoan = true ∧ w.repaidAfterDischarge = true ∧ NotDeductible w
 
 /-- 손금에 넣는 근거. -/
 inductive Deductible (w : World) : Prop
@@ -328,7 +334,7 @@ inductive Deductible (w : World) : Prop
   /-- 각 사업연도 개시일 전 2년 안에 개시한 사업연도의 이월결손금은 손금이다(1961. 12. 8. 법률 제823호
   법인세법 제9조 제5항, 1962. 1. 1. 이후 종료하는 사업연도에서 생긴 것: 부칙 제3항, 시행령 부칙 제2조).
   [법리 decree_conflict] 같은 결손금을 개시일 전 1년 안의 것으로 줄인 시행령 부칙 제6항 단서는 법률에 저촉되어 적용하지 않는다
-  (66누100 s26, 82누361). -/
+  (66누100 s26. 82누361은 다른 시행령 규정에 관한 것이다). -/
   | carryover (s l e : Date) : w.fyStart = some s → w.lossFyStart = some l → w.lossFyEnd = some e →
       w.lossRemaining = true → l < s → s ≤ l + 20000 → 19620101 ≤ e → Deductible w
   /-- 인건비는 손비다(구 시행령 제12조 제2항 제3호, 시행령 제19조 제3호). -/

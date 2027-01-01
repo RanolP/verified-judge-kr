@@ -32,13 +32,14 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "내국법인인 토파스여행정보 주식회사가 발행한 주식의 32%" -/
   f2 : w.krShares = true
   /-- [s9] 원문: "내국법인인 토파스여행정보 주식회사가 발행한 주식의 32%" -/
-  f3 : w.holdingPct = some 32
+  f3 : ∃ p, w.holdingPct = some p ∧ 32 ≤ p
   /-- [s9] 원문: "이 사건 합병으로 인하여 이 사건 쟁점주식의 소유권이 구 아마데우스에서 원고에게 이전된 사실" -/
   f4 : w.transfer = .merger
 
 theorem holding (w : World) (hf : Findings w) : Source w := by
+  obtain ⟨p, hp, h32⟩ := hf.f3
   simp only [Source, hf.f1, SecuritiesSource]
-  exact ⟨Or.inl hf.f2, by simp [hf.f4], Or.inr (Or.inr (Or.inr ⟨32, hf.f3, by decide⟩))⟩
+  exact ⟨Or.inl hf.f2, by simp [hf.f4], Or.inr (Or.inr (Or.inr ⟨p, hp, Nat.le_trans (by decide) h32⟩))⟩
 
 #assert_no_extra_axioms holding
 

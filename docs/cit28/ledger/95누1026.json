@@ -151,7 +151,8 @@
    "proof": "intro h\nexact h.2.2.2.1 ⟨by simp [hf.f3], Or.inr ⟨hf.f5, hf.f6⟩, 19900718, 19901110, 1992, hf.f1, hf.f2, hf.f4, by decide, by simp [hf.f7], by decide, Or.inr (Or.inl ⟨by decide, by decide, by decide⟩)⟩",
    "model": "acquired := some 19900718\nrestrictedFrom := some 19901110\nrestriction := some .administrative\nfiscalYear := some 1992\nboughtToBuild := true\nplannedBuildRefused := some true",
    "doctrines_used": [
-    "admin_restriction"
+    "admin_restriction",
+    "purpose_restriction"
    ],
    "same_case_doctrine": [
     "admin_restriction"

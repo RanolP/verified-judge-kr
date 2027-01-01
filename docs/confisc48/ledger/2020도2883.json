@@ -233,15 +233,14 @@
    ],
    "status": "proved",
    "model": "basis := .bribe134\nvaluedAt := some .nearRuling",
-   "note": "World의 재산은 살시도·비타나의 대금 상당액 몫이다. 처음 규칙은 선고시만 옳다고 해 법원과 반대 결론이 났다(rule_conflict). 이 판결을 읽고 규칙에 \"선고일에 가까운 날\"을 더했으므로 이 판결 자신의 법리로 한 증명이다. \"다른 특별한 사정이 없는 한\"이라는 유보(s9)를 목표의 조건으로 달았다.",
+   "note": "World의 재산은 살시도·비타나의 대금 상당액 몫이다. 처음 규칙은 선고시만 옳다고 해 법원과 반대 결론이 났다(rule_conflict). 이 판결을 읽고 규칙에 \"선고일에 가까운 날\"을 더했으므로 이 판결 자신의 법리로 한 증명이다. \"다른 특별한 사정이 없는 한\"이라는 유보(s9)를 목표의 조건으로 달았다. 결론 문장(s11)은 추징의 상대방까지 함께 말하므로 목표가 결론보다 약하다.",
    "same_case_doctrine": [
     "value_near_ruling"
    ],
    "goal": "¬ w.timeSpecial → TimeRight w",
    "proof": "exact fun hs => Or.inl ⟨hs, Or.inr hf.f2⟩",
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "\"다른 특별한 사정\"(s9)은 주장도 판단도 없고, 결론 문장(s11)은 산정기준 시기에 관한 법리오해가 없다는 것이다."
+    "reviewed": "2027-01"
    }
   }
  ]

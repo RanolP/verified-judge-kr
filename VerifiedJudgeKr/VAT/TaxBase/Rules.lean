@@ -280,6 +280,7 @@ def ClawbackInBase (w : World) : Prop :=
 * 공공요금: 실제 요금을 대가와 구분해 함께 받아 납부를 대행했으면 넣지 않는다 [법리 passThrough]. 실제 사용량이 아니라 면적
   비례 일정액처럼 공급자의 기준으로 걷은 돈은 용역의 대가다 [법리 utilityInPrice]. 나머지는 정하지 않는다.
 * 수입 과세표준: 영 제48조 제7항(→ 제8항). 2001-01-01 시행 대통령령 17041호부터 세관장의 징수를 요건으로 한다.
+  [법리 importExemptToo] 그 전에는 수입에 대한 부가가치세가 면제되었는지를 묻지 않는다(92누9715).
 * 특수관계 저가 공급의 차액: 부당하게 낮은 대가면 시가가 과세표준이다(법 제13조 제1항 제3호).
 * 제3자가 고객 대신 낸 돈: 공급의 대가로 받은 금전이다(제13조 제1항 제1호).
 * 점수를 써서 덜 낸 금액 [법리 pointDiscount]: 1차 거래에서 적립해 준 점수면 에누리액이다. 2018-01-01부터의 공급에는
@@ -315,6 +316,10 @@ def Included (w : World) : Prop :=
   | .depositPartOfMembershipPrice => w.resoldByHolder = some true ∨ Undetermined "입회보증금" w
   | .keptByCollector => w.agreedInPrice = some true ∨ Undetermined "수금 대행" w
   | .monthlyOffsetOfLumpSum => w.refundedAtEnd = some false ∨ Undetermined "보증금" w
+
+/-- 공급받은 자의 수입에 대한 과세표준 상당액이 공급의 과세표준에서 빠진다(영 제48조 제7항 → 제8항). 그 금액을 넣어 적은
+세금계산서합계표가 사실과 다른 것인지는 말하지 않는 약한 목표다. -/
+def ImportPartOut (w : World) : Prop := w.item = .bondedImportBase ∧ ¬ Included w
 
 /-! ## 산정 방법이 허용되는가 -/
 

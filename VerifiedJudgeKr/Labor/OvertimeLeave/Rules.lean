@@ -323,7 +323,8 @@ def Covered (w : World) : Prop :=
 def Regular (w : World) : Prop := w.schedule = some .periodic
 
 /-- 일률성: 모든 근로자 또는 근로와 관련된 일정한 기준에 이른 모든 근로자에게 지급한다.
-[법리] 부양가족이 있는 근로자에게만 주는 가족수당은 일률성이 없다(2012다89399). -/
+[법리] 부양가족이 있는 근로자에게만 주는 가족수당은 일률성이 없다(2012다89399).
+[법리 uniform_tenure] 일정한 근속기간에 이른 근로자 모두에게 주는 임금은 일률성이 있다(99다10806, 2000다29370, 2012다89399). -/
 def Uniform (w : World) : Prop :=
   w.recipients = some .all ∨ w.recipients = some .byJob ∨
   (w.recipients = some .byOther ∧ w.basisTiedToWork)
@@ -402,7 +403,8 @@ def MonthlyHours (w : World) (m : Nat) : Prop :=
 
 /-! ## 적용의 제외: 제63조 (1997. 3. 13. 전 제49조, 2007. 4. 11. 전 제61조), 시행령 제34조 -/
 
-/-- 제63조 제3호(1997. 3. 13. 전 제49조 제3호): 감시·단속적 근로이고 승인(인가)을 받았다. -/
+/-- 제63조 제3호(1997. 3. 13. 전 제49조 제3호): 감시·단속적 근로이고 승인(인가)을 받았다.
+[법리 approval_not_shown] 인가를 받았다는 주장·입증이 없으면 인가가 없는 것으로 본다(95다4056). -/
 def WatchExempt (w : World) : Prop := w.watchWork ∧ w.approval = some true
 
 /-- 제4호, 시행령 제34조의 관리·감독 업무.

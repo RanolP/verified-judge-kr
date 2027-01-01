@@ -144,7 +144,8 @@ inductive Gain
   | guarantee (limit : Won)
   /-- 보관하던 타인의 재물을 담보로 내놓은 횡령: 담보한 채무액(채권최고액 범위의 피담보채권액). -/
   | pledge (secured : Won)
-  /-- 포탈한 증여세: 수증자 한 사람의 과세표준(원심이 공제 없이 과세가액으로 계산했으면 그 과세가액). 세액은 `Gain.value`가 계산한다. -/
+  /-- 포탈한 증여세: 수증자 한 사람의 과세표준(원심이 공제 없이 과세가액으로 계산했으면 그 과세가액). 세액은 `Gain.value`가 계산한다.
+  과세가액을 쓰면 재차증여의 합산과 증여재산공제가 빠진 값이다. -/
   | giftTax (base : Won)
   deriving Repr, DecidableEq
 

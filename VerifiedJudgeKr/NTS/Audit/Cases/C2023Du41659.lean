@@ -33,8 +33,8 @@ structure Findings (w : World) : Prop where
   f1 : w.dispTax = .income
   /-- [s28] 원문: "과세예고통지를 생략한 이 사건 처분" -/
   f2 : w.noPreNotice = true
-  /-- [s28] 원문: "제3호 규정의 예외사유" -/
-  f3 : w.noticeRaised = some [.limitation]
+  /-- [s27] 원문: "피고가 납득할 만한 사정을 전혀 제시하지 못하는 등 제3호 규정의 예외사유에 관한 증명이 있다고 볼 수 없어" -/
+  f3 : w.noticeRaised = some [.limitation, .special]
   /-- [제1심 서울행정법원 2022-01-14 선고 2021구단51457 · b12] 원문: "2019. 5. 21. 원고에게 2013년 귀속 양도소득세 427,136,720원(가산세 166,553,083원 포함)을 부과"
   상급심에서 파기·배척되지 않음: 원심(a11)이 인용한 처분 경위이고 처분일은 다툼이 없다. -/
   f4 : w.dispDate = some 20190521
@@ -45,13 +45,19 @@ structure Findings (w : World) : Prop where
   상급심에서 파기·배척되지 않음: 원심(a11)이 인용한 처분 경위다. -/
   f6 : w.disposition = .assessment
 
-theorem holding (w : World) (hf : Findings w) : NoticeDefect w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s27] 원문: "이와 같은 현저한 절차 지연에 관하여 피고가 납득할 만한 사정을 전혀 제시하지 못하는 등" -/
+  a1 : ¬ w.noticeHeld .special
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NoticeDefect w := by
   refine ⟨Or.inl ⟨20190521, hf.f4, by decide⟩, hf.f2, ⟨hf.f6, Or.inl ⟨427136720, 20190521, hf.f5, hf.f4, by decide, by decide⟩⟩, ?_⟩
   intro g hg h
   rw [hf.f3] at hg
   simp at hg
-  subst hg
-  exact h
+  rcases hg with rfl | rfl
+  · exact h
+  · exact ha.a1 h
 
 #assert_no_extra_axioms holding
 
@@ -60,13 +66,13 @@ def model : World :=
   { World.base with
     dispTax := .income
     noPreNotice := true
-    noticeRaised := some [.limitation]
+    noticeRaised := some [.limitation, .special]
     dispDate := some 20190521
     noticeAmount := some 427136720
     disposition := .assessment }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

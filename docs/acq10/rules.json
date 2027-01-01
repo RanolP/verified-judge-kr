@@ -47,8 +47,7 @@
    "CostBarredOn w .direct",
    "CostBarredOn w .named",
    "CostBarredOn w .equivalent",
-   "CostBarredOn w .change",
-   "CostBarredOn w .named ∧ CostBarredOn w .equivalent"
+   "CostBarredOn w .change"
   ],
   "undetermined": []
  },
@@ -77,8 +76,7 @@
   "CostBarredOn w .named",
   "CostBarredOn w .equivalent",
   "CostBarredOn w .change",
-  "InstallmentOk w",
-  "CostBarredOn w .named ∧ CostBarredOn w .equivalent"
+  "InstallmentOk w"
  ],
  "conclusion_ko": {
   "lawful": "처분(신고)이 삼은 과세표준이 적법하다",
@@ -539,7 +537,8 @@
     {
      "case": "2014두46935",
      "quote": "어떠한 자산을 건설 등에 의하여 취득하는 데에 사용할 목적으로 직접 차입한 자금의 경우 그 지급이자는 취득에 소요되는 비용으로서 취득세의 과세표준에 포함되지만, 그 밖의 목적으로 차입한 자금의 지급이자는 납세의무자가 자본화하여 취득가격에 적정하게 반영하는 등의 특별한 사정이 없는 한 그 차입한 자금이 과세물건의 취득을 위하여 간접적으로 소요되어 실질적으로 투자된 것으로 볼 수 있어야 취득세의 과세표준에 합산할 수 있다",
-     "scope": "full"
+     "scope": "partial",
+     "note": "다른 목적의 차입금은 자본화하여 취득가격에 반영한 사정이 있으면 합산된다는 예외를 두는데 규칙(`LoanUse.notForAcq`)은 그 예외를 가르지 않는다. 법인세법의 건설자금이자 계산을 준용할 수 없다는 것도 말하지 않는다(86누811 s24-s30에만 있다)"
     },
     {
      "case": "85누430",

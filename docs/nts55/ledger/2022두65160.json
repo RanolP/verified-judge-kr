@@ -228,14 +228,15 @@
    "assessments": [],
    "goal": "SuitTimely w",
    "doctrines_used": [
-    "raised_own_period"
+    "raised_own_period",
+    "raised_followup"
    ],
    "status": "proved",
    "proof": "obtain ⟨d, hd, hle⟩ := hf.f3\nhave key : ∀ n, 730485 ≤ n → 19990101 ≤ ofDays n := by\n  intro n hn\n  have e : 2000 ≤ n / 146097 * 400 := by omega\n  refine Nat.le_trans ?_ (Nat.le_add_right _ _)\n  refine Nat.le_trans ?_ (Nat.le_add_right _ _)\n  refine Nat.le_trans ?_ (Nat.mul_le_mul_right 10000\n    (Nat.le_trans e (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _))))\n  decide\nhave hb : 730485 ≤ toDays 20140912 := by decide\nhave hs : toDays 20141211 = toDays 20140912 + 90 := by decide\nhave h2 : ¬ addDays d 60 < 19990101 := by\n  have := key (toDays d + 60) (by omega)\n  unfold addDays\n  omega\nexact Or.inl ⟨Or.inl hf.f1, d, 20141211, .filed _ hf.f5 hf.f4,\n  .decision .tribunal d (by decide) hf.f2 (Or.inl hd) (Or.inl (by decide)),\n  suitWithin_of_le w d 20141211 90 (by simp [taxDays, h2]) (by omega)⟩\n",
    "model": "claim := fun s => match s with\n  | .tribunal => { made := true, notice := some 20140912 }\n  | _ => {}\nsuitFiled := some 20141211",
    "consistent_proof": "exact ⟨rfl, rfl, ⟨20140912, rfl, by decide⟩, rfl, rfl⟩",
    "same_case_doctrine": [
-    "raised_own_period"
+    "raised_followup"
    ],
    "strength": {
     "reviewed": "2027-01",
@@ -249,7 +250,8 @@
       "promulgation": "12162"
      }
     ]
-   }
+   },
+   "note": "(2027-01 검토) 다툼은 재조사결정의 후속 처분에 대한 심판결정부터 기간을 셀 수 있는지인데, 그 한 걸음은 이 판결에만 있어 법리를 raised_followup으로 나누었다."
   }
  ]
 }

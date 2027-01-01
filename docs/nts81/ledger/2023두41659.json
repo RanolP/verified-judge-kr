@@ -738,9 +738,9 @@
     },
     {
      "name": "f3",
-     "src": "s28",
-     "quote": "제3호 규정의 예외사유",
-     "prop": "w.noticeRaised = some [.limitation]"
+     "src": "s27",
+     "quote": "피고가 납득할 만한 사정을 전혀 제시하지 못하는 등 제3호 규정의 예외사유에 관한 증명이 있다고 볼 수 없어",
+     "prop": "w.noticeRaised = some [.limitation, .special]"
     },
     {
      "name": "f4",
@@ -773,13 +773,22 @@
      }
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s27",
+     "quote": "이와 같은 현저한 절차 지연에 관하여 피고가 납득할 만한 사정을 전혀 제시하지 못하는 등",
+     "prop": "¬ w.noticeHeld .special",
+     "note": "s24는 귀책사유 없는 부득이한 사정이 있으면 통지를 생략해도 위법하지 않다고 하고 과세관청이 증명하라고 한다(s25). 그런 사정이 없다는 원심의 판단을 받는다",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [
     "limitation_not_notice",
     "notice_required"
    ],
    "status": "proved",
-   "model": "dispTax := .income\nnoPreNotice := true\nnoticeRaised := some [.limitation]\ndispDate := some 20190521\nnoticeAmount := some 427136720\ndisposition := .assessment",
+   "model": "dispTax := .income\nnoPreNotice := true\nnoticeRaised := some [.limitation, .special]\ndispDate := some 20190521\nnoticeAmount := some 427136720\ndisposition := .assessment",
    "conclusion": {
     "src": "s28",
     "quote": "과세예고통지를 생략한 이 사건 처분이 위법하다는 원심의 판단은 정당하다"
@@ -789,7 +798,7 @@
     "notice_required"
    ],
    "goal": "NoticeDefect w",
-   "proof": "refine ⟨Or.inl ⟨20190521, hf.f4, by decide⟩, hf.f2, ⟨hf.f6, Or.inl ⟨427136720, 20190521, hf.f5, hf.f4, by decide, by decide⟩⟩, ?_⟩\nintro g hg h\nrw [hf.f3] at hg\nsimp at hg\nsubst hg\nexact h",
+   "proof": "refine ⟨Or.inl ⟨20190521, hf.f4, by decide⟩, hf.f2, ⟨hf.f6, Or.inl ⟨427136720, 20190521, hf.f5, hf.f4, by decide, by decide⟩⟩, ?_⟩\nintro g hg h\nrw [hf.f3] at hg\nsimp at hg\nrcases hg with rfl | rfl\n· exact h\n· exact ha.a1 h",
    "strength": {
     "reviewed": "2027-01"
    }

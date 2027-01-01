@@ -100,7 +100,8 @@
   "SportsClauseApplies w",
   "RoadEiaNotDue w",
   "ApproverCompetent w",
-  "PartTakingAllowed w"
+  "PartTakingAllowed w",
+  "PlanExpired w"
  ],
  "conclusion_ko": {
   "lapse_yes": "도시계획시설결정이 효력을 잃었다",
@@ -545,6 +546,27 @@
      "quote": "동의요건의 충족 여부를 판단하는 기준시기는 사업시행자 지정 처분 시로 봄이 타당하다",
      "scope": "partial",
      "note": "동의 요건에 관한 것이고, 처분 시를 고시일과 견주지 않는다."
+    }
+   ]
+  },
+  "eia_by_plan_scale": {
+   "text": "도로 신설 사업이 환경영향평가 대상인지는 나누어 시행하더라도 인가받는 실시계획상의 규모로 정한다",
+   "sources": [
+    "2007두19317"
+   ],
+   "grounds": [
+    {
+     "law": "환경·교통·재해 등에 관한 영향평가법 시행령",
+     "article": "제2조 제3항 별표 1 비고 제1호",
+     "quote": "‘인가·허가·승인 등을 받고자 하는 사업의 규모’를 말한다고 규정하고 있다.",
+     "scope": "partial",
+     "note": "나누어 시행하는 시설결정의 도로 전체가 아니라 이번 실시계획의 길이라는 것까지는 적지 않았다",
+     "via": "2007두19317 s23"
+    },
+    {
+     "case": "2007두19317",
+     "quote": "인가를 받고자 하는 실시계획상의 사업의 규모에 따라 결정된다고 봄이 상당하며",
+     "scope": "full"
     }
    ]
   }

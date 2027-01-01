@@ -296,7 +296,7 @@
     "construction_interest"
    ],
    "status": "proved",
-   "note": "원심의 인정·판단(s31)을 대법원이 s32에서 수긍했다. 경락은 Cause.sale(경매로 사는 것 포함)로 옮겼다. (2027-01 강도 점검) 취득을 위하여 차입한 것도 그 이자로 지급한 것도 없다는 것은 원심이 인정한 사실이므로 판단 전제에서 사실로 옮겼다. 그런 차입금의 이자를 과세표준에 합산할 수 없다는 법리(s24~s28, 2014두46935)로 처분이 위법하다는 결론 전체(CostUnlawful)를 증명했다.",
+   "note": "원심의 인정·판단(s31)을 대법원이 s32에서 수긍했다. 경락은 Cause.sale(경매로 사는 것 포함)로 옮겼다. (2027-01 강도 점검) 취득을 위하여 차입한 것도 그 이자로 지급한 것도 없다는 것은 원심이 인정한 사실이므로 판단 전제에서 사실로 옮겼다. 그런 차입금의 이자를 과세표준에 합산할 수 없다는 법리(s24~s28, 2014두46935)로 처분이 위법하다는 결론 전체(CostUnlawful)를 증명했다. (검토자) 다툼은 법인세법의 계산 규정을 준용해 이자를 합산할 수 있는가(s24~s30)이고 이를 부정하는 것은 이 판결뿐이다. 2014두46935가 드는 자본화의 예외에 관한 말도 이 판결에 없다. 그래서 2014두46935를 일부 근거로 낮추었다.",
    "proof": "exact costUnlawful_of_out w hf.f5 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f4, hf.f6⟩))))))",
    "model": "lawBefore := some 3757\ncause := some .sale\ncostKind := some .constructionInterest\ncostInBase := some true\nloanUse := some .notForAcq",
    "same_case_doctrine": [

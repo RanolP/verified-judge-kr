@@ -159,23 +159,26 @@
      "src": "s10",
      "quote": "위 예금인출금 148,000,000원",
      "prop": "w.source = .withdrawal"
-    },
-    {
-     "name": "f3",
-     "src": "s10",
-     "quote": "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여",
-     "prop": "w.spent = .debtRepaid"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여",
+     "prop": "w.spent = .debtRepaid",
+     "disputed": true,
+     "note": "구절은 그 차용금 채무를 누가 졌는지 적지 않는다. 망인과 원고들이 함께 지은 건물의 공사비 때문에 진 채무라고만 나온다(s9·s17). 망인의 채무로 읽는 것은 구절보다 넓고, 그 변제에 쓰였는지가 상고로 다툰 점이라 판단으로 받는다."
+    }
+   ],
    "goal": "¬ Presumed w",
    "doctrines_used": [
     "usage_debt_repaid"
    ],
    "status": "proved",
-   "proof": "exact not_presumed_of_clear w (by simp [UsageUnclear, hf.f3])",
+   "proof": "exact not_presumed_of_clear w (by simp [UsageUnclear, ha.a1])",
    "model": "lawBefore := some 4662\nsource := .withdrawal\nspent := .debtRepaid",
-   "note": "1992. 7. 20.자 예금인출금 148,000,000원 부분만의 쟁점이다. 용도가 객관적으로 명백하다는 원심 판단을 대법원이 수긍한 것을 판단 전제(¬ usageUnclear)로 받았다. 기간·금액 기준(2년 이내 합계 705,644,617원)은 s9에서 피고가 본 내용으로만 적혀 있어 인정사실로 옮기지 않았고 증명에도 쓰지 않았다. (2027-01 강도 점검) 결론 문장과 같던 판단 전제(용도 명백)를 빼고 변제에 쓰였다는 사실에서 끌어냈다. 그 차용금이 망인 쪽이 공사비 때문에 진 채무라는 것은 s17에 있다.",
+   "note": "1992. 7. 20.자 예금인출금 148,000,000원 부분만의 쟁점이다. 용도가 객관적으로 명백하다는 원심 판단을 대법원이 수긍한 것을 판단 전제(¬ usageUnclear)로 받았다. 기간·금액 기준(2년 이내 합계 705,644,617원)은 s9에서 피고가 본 내용으로만 적혀 있어 인정사실로 옮기지 않았고 증명에도 쓰지 않았다. (2027-01 강도 점검) 결론 문장과 같던 판단 전제(용도 명백)를 빼고 변제에 쓰였다는 사실에서 끌어냈다. 그 차용금이 망인 쪽이 공사비 때문에 진 채무라는 것은 s17에 있다. (2027-01 검토) f3을 사실에서 판단 전제로 옮겼다.",
    "same_case_doctrine": [
     "usage_debt_repaid"
    ],

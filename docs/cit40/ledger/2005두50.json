@@ -709,29 +709,17 @@
     "quote": "법리를 오해하여 판결 결과에 영향을 미친 위법이 있다"
    },
    "model": "yEnd := some 19971231\ndisp := true\nitem := .interest\noffsetOn := some 19980101\ninterestOffset := true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "interestOffset"
+   ],
    "goal": "Struck w",
    "proof": "obtain ⟨d, hd, hlt⟩ := hf.f4\nexact Or.inl ⟨hf.f1, Or.inl ⟨d, .interestSettled d hf.f2 hf.f5 hd, Or.inr ⟨19971231, hf.f3, hlt⟩⟩⟩",
-   "note": "원심 a10이 빠졌던 사업연도 기간을 채웠다. 정산 때 대금으로 대체하기로 한 이자의 귀속은 소득세법 시행령 제45조의 문언(약정 지급일, 약정이 없으면 지급일)에서 끌었다. 법인에 이 조문을 쓰는 근거는 구 시행규칙 제14조의4②다(s27~s31). 모델의 정산일은 가정이 서로 모순되지 않음을 보이는 값일 뿐이다.",
-   "doctrines_used": [],
+   "note": "원심 a10이 빠졌던 사업연도 기간을 채웠다. 대금으로 대체하는 정산일이 소득세법 시행령 제45조의 약정 지급일이라는 것은 문언이 아니라 이 법원이 원심과 달리 본 해석(s32)이라 법리 interestOffset에 기댄다. 법인에 이 조문을 쓰는 근거는 구 시행규칙 제14조의4②다(s27~s31). 모델의 정산일은 가정이 서로 모순되지 않음을 보이는 값일 뿐이다.",
+   "doctrines_used": [
+    "interestOffset"
+   ],
    "strength": {
-    "reviewed": "2027-01",
-    "basis_law": [
-     {
-      "law": "소득세법 시행령",
-      "article": "제45조",
-      "quote": "약정에 의한 이자지급일. 다만, 이자지급일의 약정이 없거나 약정에 의한 이자지급일전에 이자를 지급하는 경우에는 그 이자지급일로 한다.",
-      "file": "kr/소득세법/시행령.md",
-      "promulgation": "15191"
-     },
-     {
-      "law": "법인세법 시행규칙",
-      "article": "제14조의4",
-      "quote": "제1항에 규정하는 법인외의 법인의 이자소득의 귀속사업연도는 소득세법시행령 제45조의 규정에 의한 수입시기가 속하는 사업연도로 한다.",
-      "file": "kr/법인세법/시행규칙.md",
-      "promulgation": "557"
-     }
-    ]
+    "reviewed": "2027-01"
    }
   }
  ],

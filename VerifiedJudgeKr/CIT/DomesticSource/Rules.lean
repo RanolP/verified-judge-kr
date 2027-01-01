@@ -84,7 +84,7 @@ structure World where
   swCustomMade : Option Bool    -- 개별 주문에 따라 제작·개작했다
   swUsageBasedFee : Option Bool -- 대가가 사용형태·재생산량에 따라 정해진다
   swOwnCopiesAsIs : Bool        -- 외국 공급자가 스스로 복제하여 판매한 것이다
-  swOffTheShelf : Bool          -- 경쟁제품이 여럿이고 가격이 정형화된 범용 제품으로 시중에서 팔린다
+  swOffTheShelf : Bool          -- 경쟁제품이 여럿이고 가격이 정형화되어 구입자들이 비교해 골라 사는 제품이다
   swTraining : Option Bool      -- 도입에 따로 기술지원·기술전수(특별한 교육·훈련)가 있었다
   leasedAndUsed : Bool          -- 장비·용구를 빌려 지급자가 썼다
   -- 사업·해운

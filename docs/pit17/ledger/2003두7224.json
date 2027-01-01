@@ -163,13 +163,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "treasury_restricted"
+   ],
    "status": "proved",
    "goal": "DeemedDividend w",
    "proof": "exact .treasury .revaluationUnspecified hf.f1 hf.f2 hf.f3 hf.f4 (Or.inr (Or.inr (Or.inl rfl))) (Or.inl ⟨_, _, hf.f5, hf.f6, by decide⟩) (Or.inl ⟨_, hf.f7, by decide⟩)",
    "note": "주식 수는 보통주만 비교했다.",
    "model": "holder := true\nevent := some .capitalization\ntreasuryHeld := true\nsource := some .revaluationUnspecified\nallotted := some 6612211\nproRata := some 3652926\ndate := some 19990331",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "treasury_restricted"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "감액경정을 거부한 처분의 당부는 초과로 받은 주식이 제17조 제2항 제5호의 의제배당인지에만 달려 있고(s11·s12), 상고이유와 결론(s13·s14)도 그 사실인정과 제5호의 해석적용뿐이다.",

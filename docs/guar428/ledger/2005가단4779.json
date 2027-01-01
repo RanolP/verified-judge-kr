@@ -290,9 +290,13 @@
    "status": "proved",
    "proof": "intro hp\nrefine ⟨Or.inr (Or.inl ⟨not_planException w hf.f3.1 hf.f3.2, hf.f3.1, ?_, Or.inr hp⟩), 20021002, 20031203, hf.f4, hf.f5, by decide⟩\nhave h1 := hf.f1\nhave h2 := hf.f2\nexact Int.lt_of_lt_of_le (by rw [h2]; decide) h1",
    "model": "burden := 50000000\nprincipal := 48500000\ncut := .agreement\nguarantorJudgedOn := some 20021002\ncutOn := some 20031203",
-   "note": "액은 강제조정결정이 확정된 때의 원금으로 견준다(그 뒤의 변제는 넣지 않았다). 강제조정결정은 도산절차의 계획이 아니라는 것만 전제로 두었다. 변론종결일은 적혀 있지 않아 판결 선고일(변론종결보다 뒤다)보다 감축이 늦다는 것으로 충분한 쪽을 썼다.",
-   "same_case_doctrine": [],
-   "doctrines_used": [],
+   "note": "액은 강제조정결정이 확정된 때의 원금으로 견준다(그 뒤의 변제는 넣지 않았다). 강제조정결정은 도산절차의 계획이 아니라는 것만 전제로 두었다. 변론종결일은 적혀 있지 않아 판결 선고일(변론종결보다 뒤다)보다 감축이 늦다는 것으로 충분한 쪽을 썼다. (2027-01 검토) 판결이 확정된 보증인에게도 감축이 미친다는 것은 조문 문언이 아니라 법원이 부종성에서 끌어낸 법리여서(s29·s32) 법리로 적었다. 제1심 판결이고 독립 근거가 없다.",
+   "same_case_doctrine": [
+    "judged_guarantor_cut"
+   ],
+   "doctrines_used": [
+    "judged_guarantor_cut"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "s31·s32의 결론은 주채무의 감축에 따라 연대보증채무도 감축되고 보증인에 대한 판결이 확정되었어도 그렇다는 것이며 목표가 둘 다 말한다. 목표 앞의 가정은 보증인이 전액을 책임지기로 한 약정이 없다는 것이고, 그런 주장도 판단도 없다(s24~s32).",

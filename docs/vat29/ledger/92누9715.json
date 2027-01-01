@@ -278,8 +278,12 @@
    "proof": "simp [Included, hf.f1, hf.f2, hf.f3]",
    "goal": "¬ Included w",
    "model": "item := .bondedImportBase\nrecipientImports := some true\ndate := 19850830",
-   "doctrines_used": [],
-   "same_case_doctrine": [],
+   "doctrines_used": [
+    "importExemptToo"
+   ],
+   "same_case_doctrine": [
+    "importExemptToo"
+   ],
    "strength": {
     "basis_law": [
      {

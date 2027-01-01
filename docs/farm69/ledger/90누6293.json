@@ -144,23 +144,25 @@
      "src": "s8",
      "quote": "1987.8.18. 양도한 사실",
      "prop": "w.transferDate = some 19870818"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f3",
+     "name": "a1",
      "src": "s8",
      "quote": "위 원고가 위 부동산을 농지로 자경하였음을 인정할 만한 증거가 없으므로",
      "prop": "∀ s, s ∈ w.spells → s.tiller = .unknown ∨ s.tiller = .other",
-     "note": "원고가 자경하였다고 인정할 증거가 없다는 인정이다. 농지로 경작되었는지는 말하지 않으므로(s10의 \"인정된다고 하더라도\"는 가정) 인정된 경작 사실이 아예 없다고 적지 않고, 경작자가 양도자 쪽으로 인정된 것이 없다고만 옮겼다(법리 burden)."
+     "note": "원고가 자경하였다고 인정할 증거가 없다는 인정이다. 농지로 경작되었는지는 말하지 않으므로(s10의 \"인정된다고 하더라도\"는 가정) 인정된 경작 사실이 아예 없다고 적지 않고, 경작자가 양도자 쪽으로 인정된 것이 없다고만 옮겼다(법리 burden). 낸 증거로 자경을 인정할 수 있는지가 상고이유(채증법칙, 입증책임)로 다툰 점이어서 사실이 아니라 판단 전제로 둔다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "goal": "¬ Requisite w",
    "doctrines_used": [
     "burden",
     "swap_tilling"
    ],
    "status": "proved",
-   "proof": "simp only [Requisite, hf.f1]\nintro h\nobtain ⟨s, hs, ⟨ht, _⟩, _⟩ := h.2.2.2.2.2.1\nrcases hf.f3 s hs with h' | h' <;> rw [h'] at ht <;> exact ht",
+   "proof": "simp only [Requisite, hf.f1]\nintro h\nobtain ⟨s, hs, ⟨ht, _⟩, _⟩ := h.2.2.2.2.2.1\nrcases ha.a1 s hs with h' | h' <;> rw [h'] at ht <;> exact ht",
    "model": "basis := .pit5swap\ntransferDate := some 19870818",
    "note": "대토 비과세는 종전 토지의 양도 당시 양도인이 그 토지를 자경하고 있어야 한다(법리 swap_tilling, TillingAtTransfer). 양도인이 자경한 것으로 인정된 경작 사실이 없어 이 요건이 채워지지 않는다. 판결문이 (차)목 시행령 제14조 제7항에 개정 전 표기를 달지 않았으나 이 증명은 판본에 기대지 않는다.",
    "same_case_doctrine": [

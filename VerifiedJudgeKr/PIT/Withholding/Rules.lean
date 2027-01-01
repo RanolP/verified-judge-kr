@@ -316,7 +316,7 @@ def World.base : World where
 /-! ## 지급자 -/
 
 /-- 원고가 자기 채무(주채무·보증채무)의 이행으로 실제로 냈다. 지급은행이 발행인의 계좌에서 어음금을 내준 것은 남의 채무를 낸 것이다
-(약속어음의 채무자는 발행인이다. 어음법 제78조 제1항). -/
+([법리 drawee_bank] 2017두48543. 약속어음의 채무자가 발행인이라는 것은 어음법 제78조 제1항이 말한다). -/
 def PaysOwnDebt (w : World) : Prop :=
   w.paidBy = some .plaintiff ∧ (w.basis = some .principal ∨ w.basis = some .guarantee)
 

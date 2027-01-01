@@ -75,7 +75,7 @@ namespace I3
 법원의 결론: 손금불산입 대상에 해당하지 않는다
 [s32] 원문: "같은 취지의 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: admin_restriction
+이 판결이 스스로 세운 법리로 증명함: admin_restriction, restriction_after_release
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/

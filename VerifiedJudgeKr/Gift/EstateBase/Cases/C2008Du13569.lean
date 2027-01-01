@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s17] 원문: "이 사건 제1 채무가 상속재산가액에서 공제되어야 한다는 원고들의 주장을 배척하였는바, 앞서 본 법리와 기록에 비추어 보면, 이와 같은 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: named_borrower
+**미증명** (circular): 증명이 쓰는 것은 "망인의 채무라고 보기 어렵다"(s17)는 판단뿐인데 그것이 상고로 다툰 바로 그 점이고, 거기서 공제할 수 없다는 목표가 그대로 나온다. 대출명의자가 채무자라는 법리는 일을 하지 않는다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -34,12 +34,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s17] 원문: "그 대출금의 사용처와 담보로 제공된 부동산의 사용·수익관계 등에 비추어 보더라도 망인의 채무라고 보기 어렵다고 보아" -/
   a1 : w.owed = false
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Deductible w := by
-  apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, ha.a1]
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

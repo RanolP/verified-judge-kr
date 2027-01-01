@@ -135,7 +135,7 @@
     "quote": "원심의 판단조치는 정당하고"
    },
    "goal": "UpheldX w",
-   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide))⟩",
+   "proof": "exact Or.inr ⟨hf.f1, Or.inr (.priorError _ _ hf.f2 hf.f3 (by decide) (by decide))⟩",
    "doctrines_used": [
     "priorError"
    ],

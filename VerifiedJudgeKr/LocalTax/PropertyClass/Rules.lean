@@ -222,7 +222,7 @@ def PermittedConstruction (w : World) : Prop :=
   (∃ p, w.permitDate = some p ∧ p ≤ w.taxDate) ∧ (∃ c, w.commencedDate = some c ∧ c ≤ w.taxDate)
 
 /-- 과세기준일 현재 건축물이 있다: 완공되었거나 영 제103조 ① 3호의 건축물이다. 공장용 건축물 부속토지의 분리과세
-(영 제102조 ① 1호)와 별도합산은 모두 이것을 전제로 한다. 허가를 받지 못한 데 정당한 사유가 있는지는 따지지 않는다
+(영 제102조 ① 1호)와 별도합산은 모두 이것을 전제로 한다. [법리 permit_at_base_date] 허가를 받지 못한 데 정당한 사유가 있는지는 따지지 않는다
 (2026두30417 s33). -/
 def BuildingExists (w : World) : Prop := w.completed ∨ PermittedConstruction w
 
@@ -288,7 +288,7 @@ def SepHousing (w : World) : Prop :=
 def SepIndustrialWindow (w : World) : Prop := ¬ ∃ d, w.buyerAcqDate = some d ∧ d < w.taxDate
 
 /-- 영 제102조 ⑤ 13호: 비영리사업자(영 제22조, 학교 경영자는 그 2호)가 1995. 12. 31. 이전부터 소유한 토지.
-유아교육법의 유치원은 2호에 들지 않는다. -/
+유아교육법의 유치원은 2호에 들지 않는다(초·중등교육법 제2조 제1호의 유치원은 2005. 1. 30.부터 빠졌다). -/
 def SepSchoolOwned (w : World) : Prop :=
   (w.schoolKind = some .school ∨ w.otherNonprofit) ∧ ∃ d, w.acqDate = some d ∧ d ≤ 19951231
 

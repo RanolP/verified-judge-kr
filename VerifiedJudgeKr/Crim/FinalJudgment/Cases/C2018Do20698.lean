@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.prior = some .retrial
   /-- [s15] 원문: "2016. 12. 30. 위 재심판결이 확정되었다" -/
   f2 : w.priorFinal = some true
-  /-- [s14] 원문: "2003. 10. 13. 부산지방법원에서 특정범죄 가중처벌 등에 관한 법률(이하 ‘특정범죄가중법’이라 한다) 위반(절도)죄 등으로 징역 2년을 선고받았고 2003. 12. 13. 그 판결이 확정되었다" -/
-  f3 : w.ref = some (.originalRuling 20031013)
+  /-- [s14] 원문: "징역 2년을 선고받았고 2003. 12. 13. 그 판결이 확정되었다" -/
+  f3 : w.ref = some (.originalFinality 20031213)
   /-- [s63] 원문: "이 사건 공소사실 중 2016. 10. 3.자 각 절도 범죄" -/
   f4 : w.act = some (.dates 20161003 20161003)
   /-- [s15] 원문: "상습절도로 공소장이 변경된 다음 징역 2년을 선고받고" -/
@@ -48,7 +48,7 @@ def model : World :=
   { World.base with
     prior := some .retrial
     priorFinal := some true
-    ref := some (.originalRuling 20031013)
+    ref := some (.originalFinality 20031213)
     act := some (.dates 20161003 20161003)
     convictedAsHabitual := some true
     coherent := by simp [AfterCutoffOf, afterRef, cutoff, World.base] }

@@ -90,7 +90,7 @@ def PatentIncomeToIndividual (w : World) : Prop :=
 /-- 구 법인세법 시행령 제106조(제17338호 판에서 확인): 익금에 산입한 금액의 소득을 얻은 것으로 보는 사람.
     추계조사·결정이 아니면 사외로 나간 금액은 실제 귀속자의 것이고(제1항 제1호), 추계조사·결정이면 "대표자에 대한 이익처분에 의한
     상여로 한다"(제2항). [법리 estimate_bonus] 추계이면 실제 귀속자를 묻지 않는다(89누8231).
-    대표자를 법인등기부상 대표이사로 본 쟁점에만 쓴다. 대표자 자체가 다투어지는 쟁점은 증명하지 않는다.
+    등기부상 대표이사를 대표자로 보는 것은 조문에도 89누8231에도 없는 이 규칙의 가정이다. 대표자를 법인등기부상 대표이사로 본 쟁점에만 쓴다. 대표자 자체가 다투어지는 쟁점은 증명하지 않는다.
     귀속이 불분명한 경우(제1항 제1호 단서)는 쟁점이 없어 넣지 않았다. -/
 inductive BonusTo (w : World) : Actor → Prop
   | traced {a : Actor} (he : w.estimatedAssessment = false) (hr : w.actualRecipient = some a) : BonusTo w a
@@ -168,7 +168,7 @@ inductive AuctionOwner (w : World) : Actor → Prop
   | owned {a : Actor} (h : a ∈ w.owned) : AuctionOwner w a
   /-- [법리 rescission_reverts] 취득 원인 계약이 합의해제되면 소유권은 등기와 관계없이 당연히 상대방에게 돌아간다(80다2968).
   [법리 seizure_relative] 경매개시로 압류된 뒤라도 경락대금 완납 전의 그 해제는 압류채권자와 경락인 밖의 사람에 대한 관계에서
-  유효하다(2009다60336). -/
+  유효하다(94누1234. 2009다60336의 보충의견도 같은 말을 한다). -/
   | reverted (ht : .holder ∈ w.titled)
       (h : ∃ r p, w.rescissionDate = some r ∧ w.auctionPaidDate = some p ∧ r < p) : AuctionOwner w .behind
 
@@ -191,7 +191,8 @@ def TrusteeFilingNotCounted (w : World) : Prop :=
   TrusterOwnSaleTaxable w ∧ w.filedInHolderName = true
 
 /-- [법리 owner_auction] 경락대금은 완납 때의 소유자에게 귀속된다(85누736). 등기만 가진 사람이 아니라 상대방이 그 소유자이면
-    (`AuctionOwner.reverted`) 등기명의자에게 한 양도소득세 부과처분은 위법하다. 94누1234 s10·s11이 같은 차례로 판단했다. -/
+    (`AuctionOwner.reverted`) 등기명의자에게 한 양도소득세 부과처분은 위법하다. [법리 reverted_auction_income] 등기를 되찾지 않은
+    상대방에게도 경락 소득이 귀속된다는 마지막 걸음은 94누1234(s10·s11)에만 있다. -/
 def RevertedBeforePaymentNotTransferor (w : World) : Prop :=
   w.auctioned = true ∧ .holder ∈ w.titled ∧ AuctionOwner w .behind ∧ w.taxed = some .holder
 

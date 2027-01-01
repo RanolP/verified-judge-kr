@@ -227,13 +227,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "approval_not_shown"
+   ],
    "goal": "¬ (w.industry = some .farming ∨ w.industry = some .livestockFishery ∨ SupervisorExempt w ∨ w.confidentialWork) → ¬ Exempt63 w",
    "status": "proved",
    "proof": "intro ho he\nrcases he with h | h | h | h | h\n· exact ho (Or.inl h)\n· exact ho (Or.inr (Or.inl h))\n· exact hf.f1 h.2\n· exact ho (Or.inr (Or.inr (Or.inl h)))\n· exact ho (Or.inr (Or.inr (Or.inr h)))",
    "model": "",
-   "note": "판결은 감시·단속적 근로의 적용 제외만 다투었다. 다른 제외 사유가 없다는 것은 전제로 받지 않고 목표의 가정으로 드러냈다. 업무가 감시적 근로에 해당한다는 대법원의 판단(s23, 원심과 반대)은 다툰 평가여서 전제로 받지 않았고 증명에도 필요 없다. 포괄임금 부분(s27~s30)은 범위 밖이다.",
-   "same_case_doctrine": [],
+   "note": "판결은 감시·단속적 근로의 적용 제외만 다투었다. 다른 제외 사유가 없다는 것은 전제로 받지 않고 목표의 가정으로 드러냈다. 업무가 감시적 근로에 해당한다는 대법원의 판단(s23, 원심과 반대)은 다툰 평가여서 전제로 받지 않았고 증명에도 필요 없다. 포괄임금 부분(s27~s30)은 범위 밖이다. 인가가 없었다고 인정한 것이 아니라 주장·입증이 없다고 한 것이어서, 결론은 증명책임이 사용자에게 있다는 법리에도 기댄다. 이를 말한 다른 판결을 찾지 못해 약함으로 둔다(2027-01 검토).",
+   "same_case_doctrine": [
+    "approval_not_shown"
+   ],
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "상고이유 제1점과 결론(s24·s25)은 감시·단속적 근로의 적용 제외를 다투어 규정이 적용된다고 한 것이다. 목표 앞의 가정에 든 농림·축산·수산 사업, 관리·감독 업무, 기밀 취급 업무는 주장도 판단도 없다.",

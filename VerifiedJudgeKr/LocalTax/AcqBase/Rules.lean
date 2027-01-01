@@ -164,7 +164,7 @@ inductive LoanUse
   /-- 그 물건을 취득(건설)할 목적으로 직접 차입한 돈이다. -/
   | direct
   /-- 그 물건의 취득 대금을 위하여 차입한 돈이 없고, 차입한 건설자금의 이자로 지급한 것도 없다.
-  다른 목적의 차입금 이자를 납세의무자가 자본화하여 취득가격에 반영한 경우(2014두46935의 예외)는 이 값으로 적지 않는다. -/
+  다른 목적의 차입금 이자를 납세의무자가 자본화하여 취득가격에 반영했는지(2014두46935의 예외)는 이 값이 말하지 않는다. -/
   | notForAcq
   deriving Repr, DecidableEq
 
@@ -526,7 +526,7 @@ def ShareholderOk (w : World) : Prop :=
 /-- 과점주주 간주취득인데 장부상 총가액 기준이 아니거나, 취득의제 당시의 장부가액이 아니다. -/
 def ShareholderBarred (w : World) : Prop :=
   w.cause = some .majorShareholder ∧
-    ((∃ b, w.basis = some b ∧ b ≠ .bookTotal) ∨ w.bookAsOfDeemed = some false)
+    ((∃ b, w.basis = some b ∧ b ≠ .bookTotal) ∨ (w.bookAsOfDeemed = some false ∧ w.bookGrossAtDeemed ≠ some true))
 
 /-- (요건 하나) 구 시행령 제80조의2 제1항(대통령령 제14878호, 1996. 1. 1.~, 2011년~ 시행령 제2조):
 시가표준액은 취득일 현재 공시된 가격으로 하고, 취득일 현재 그 해 가격이 결정·고시되지 않았으면 직전 연도 가격을 적용한다.

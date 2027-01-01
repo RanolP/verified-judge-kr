@@ -34,7 +34,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.attributee = some .outsider
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Upheld w := by
-  exact fun h => h.2 (Or.inr (Or.inl ⟨hf.f1, Or.inl ha.a1⟩))
+  exact fun h => h.2 (Or.inl ⟨hf.f1, Or.inl ha.a1⟩)
 
 #assert_no_extra_axioms holding
 

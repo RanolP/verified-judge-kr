@@ -491,7 +491,8 @@ def NothingLeftToCancel (w : World) : Prop :=
   OriginalClosed w ∧ ∃ a, w.increaseAmount = some a ∧ w.reductionAmount = some a
 
 /-- [법리 closed_original] 닫힌 당초 세액이 있으면 그 처분으로 실제로 늘어난 세액을 한도로만 취소를 구할 수 있으므로, 취소를 구하는
-    세액 가운데 그 한도를 넘는 부분은 부적법하다(2008두22280, 2018두57490). -/
+    세액 가운데 그 한도를 넘는 부분은 부적법하다(2008두22280, 2018두57490).
+    [법리 net_increase] 한 처분에서 증액과 감액이 함께 이루어졌으면 그 한도는 둘을 더하고 뺀 실제 증액분이다(2018두57490 s40·s41). -/
 def ExcessOverNetBarred (w : World) : Prop :=
   OriginalClosed w ∧ ∃ c n, w.suitAmount = some c ∧ w.netIncrease = some n ∧ n < c
 

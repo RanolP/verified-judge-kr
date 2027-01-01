@@ -196,16 +196,19 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "treasury_restricted"
+   ],
    "status": "proved",
    "goal": "DeemedDividend w",
    "proof": "exact .treasury .capitalReserve hf.f1 hf.f2 hf.f3 hf.f4 (Or.inl rfl) (Or.inr hf.f5) (Or.inl ⟨_, hf.f6, by decide⟩)",
-   "note": "s16은 원심 판단 수긍 문장 안의 사실 구절을 썼다.",
+   "note": "s16은 원심 판단 수긍 문장 안의 사실 구절을 썼다. 결론 문장(s16)은 원천징수처분이 적법하다는 데까지 말하고 법인 주주에 관한 구 법인세법 제16조 제1항 제3호도 함께 적용했다. 이 증명은 구 소득세법의 의제배당이라는 데까지다.",
    "model": "holder := true\nevent := some .capitalization\ntreasuryHeld := true\nsource := some .capitalReserve\noverProRata := true\ndate := some 20000526",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "treasury_restricted"
+   ],
    "strength": {
     "reviewed": "2027-01",
-    "goal_matches": "이 쟁점(s13)은 자기주식에 배정하지 못한 무상주를 다른 주주에게 배정하면 의제배당이 되는지이고, 처분이 적법하다는 결론(s16)은 제5호가 적용된다는 이유뿐이다. 원천징수의무나 세액은 다투지 않았다.",
     "basis_law": [
      {
       "law": "소득세법",

@@ -23,21 +23,24 @@ namespace I3
 [s49] 원문: "원심판결에는 상고이유의 주장과 같이 중복조사의 금지에 관한 법리를 오해한 위법이 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s47] 원문: "직접·간접의 자료를 수집하는 행위에는 이르지 아니한 채" -/
   f1 : w.priorCollected = some false
   /-- [s47] 원문: "세무조사의 사전통지만 한 채" -/
   f2 : w.priorCollected = some false
-  /-- [s47] 원문: "이 사건 부과처분은 실지조사에 의하지 않고 대구청 세무조사에서 얻은 과세자료를 기초로 한 것" -/
-  f3 : w.reassessedByFieldAudit = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ ReauditDefect w ∧ ¬ ReassessDefect w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s47] 원문: "이 사건 부과처분은 실지조사에 의하지 않고 대구청 세무조사에서 얻은 과세자료를 기초로 한 것" -/
+  a1 : w.reassessedByFieldAudit = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ ReauditDefect w ∧ ¬ ReassessDefect w := by
   refine ⟨not_reaudit_of_not_prior w (fun h => ?_), fun h => ?_⟩
   · have h1 := h.1
     rw [hf.f1] at h1
     exact absurd h1 (by decide)
-  · rw [ReassessDefect, hf.f3] at h
+  · rw [ReassessDefect, ha.a1] at h
     exact absurd h (by decide)
 
 #assert_no_extra_axioms holding
@@ -48,8 +51,8 @@ def model : World :=
     priorCollected := some false
     reassessedByFieldAudit := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

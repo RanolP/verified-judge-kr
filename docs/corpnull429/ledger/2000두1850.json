@@ -140,7 +140,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "cure_after_six"
+    "cure_after_six",
+    "transfer_by_intent"
    ],
    "model": "baseOn := some 19951017\ntransferOn := some 19960308\ncertIssued := some false\nsixPassedLater := some true",
    "status": "proved",
@@ -148,7 +149,8 @@
    "proof": "exact Or.inl ⟨hf.f3, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr (Or.inl hf.f4)⟩",
    "note": "다툰 것은 6월 전 양도의 흠이 치유되는지라는 법리이고, 6월이 지나도록 주권을 발행하지 않은 사실은 다툰 흔적이 없다. \"현재까지\"의 날짜가 적혀 있지 않아 noCertThrough는 쓰지 않았다. 과점주주에 해당하는지는 이 영역의 쟁점이 아니다.",
    "same_case_doctrine": [
-    "cure_after_six"
+    "cure_after_six",
+    "transfer_by_intent"
    ],
    "strength": {
     "reviewed": "2027-01"

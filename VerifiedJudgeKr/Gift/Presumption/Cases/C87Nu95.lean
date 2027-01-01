@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 증여로 추정할 수 없다(요건이 없거나 양도가 없거나 적용 제외에 해당한다)
 [s11] 원문: "원심의 위와 같은 사실인정과 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: double_registration, trust_return, void_cause
+이 판결이 스스로 세운 법리로 증명함: double_registration, trust_return, void_registration
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (10개) -/

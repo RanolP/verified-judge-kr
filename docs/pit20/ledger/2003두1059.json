@@ -468,23 +468,26 @@
      "src": "s10",
      "quote": "원고 박성철은 원고 회사 발행주식 총수의 28%를 소유한 최대주주",
      "prop": "w.shareholder = some true"
-    },
-    {
-     "name": "f2",
-     "src": "s50",
-     "quote": "그 차액에 상응하는 금액이 원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는",
-     "prop": "w.outflowAttributed = some true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s50",
+     "quote": "그 차액에 상응하는 금액이 원고 주주들에게 확정적으로 현실귀속된 것으로 인정되는",
+     "prop": "w.outflowAttributed = some true",
+     "disputed": true,
+     "note": "현실귀속은 사실심이 간접사실로 추인하는 문제이고(s44~s46) 같은 상고에서 다투었다. pit17의 같은 쟁점처럼 판단 전제로 받는다."
+    }
+   ],
    "doctrines_used": [
     "outflow_dividend"
    ],
    "model": "shareholder := some true\noutflowAttributed := some true",
    "status": "proved",
    "goal": "¬ w.specialCircumstance → DividendIncome w",
-   "proof": "intro h\nexact Or.inl ⟨hf.f1, hf.f2, h⟩",
-   "note": "현실귀속은 대법원이 사실심의 사실인정 문제(s44)라고 한 것이라 인정사실로 옮겼다. 원고 주주 3명 중 박성철을 기준으로 했다. 규칙에서 빠졌던 \"특별한 사정이 없는 한\"을 넣고 목표의 가정으로 드러냈다.",
+   "proof": "intro h\nexact Or.inl ⟨hf.f1, ha.a1, h⟩",
+   "note": "원고 주주 3명 중 박성철을 기준으로 했다. 규칙에서 빠졌던 \"특별한 사정이 없는 한\"을 넣고 목표의 가정으로 드러냈다.",
    "same_case_doctrine": [
     "outflow_dividend"
    ],

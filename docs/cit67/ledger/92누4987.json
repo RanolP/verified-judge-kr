@@ -117,7 +117,7 @@
     "no_dividend_under_management"
    ],
    "status": "proved",
-   "proof": "intro k h\nobtain ⟨hc, hb⟩ := h\nhave hp := hf.f2\nhave hk : k = .dividend := by\n  cases k <;> first | rfl | (exfalso; simp [Chargeable, Insider, Representative, hp] at hc)\nexact hb (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩)))))",
+   "proof": "intro k h\nobtain ⟨hc, hb⟩ := h\nhave hp := hf.f2\nhave hk : k = .dividend := by\n  cases k <;> first | rfl | (exfalso; simp [Chargeable, Insider, Representative, hp] at hc)\nexact hb (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩))))",
    "model": "managementOrder := some true\nposition := some .shareholder",
    "note": "상여로 처분한 잘못은 종합소득세 부과를 취소할 사유가 아니라고 했으므로(s10), 처분의 종류를 무엇으로 바꾸어도 주주인 원고에게 설 수 없다는 것을 증명한다. 선임 이후 기간분에 한한다.",
    "same_case_doctrine": [

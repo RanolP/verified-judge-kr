@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s12] 원문: "임원으로서의 직무수행을 하지 못한 사실" -/
   f1 : w.performed = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
-  exact fun h => h.2 (Or.inl (Or.inl hf.f1))
+theorem holding (w : World) (hf : Findings w) : Excluded w := by
+  exact Or.inl hf.f1
 
 #assert_no_extra_axioms holding
 

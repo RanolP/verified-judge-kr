@@ -356,21 +356,24 @@
      "quote": "세무조사의 사전통지만 한 채",
      "prop": "w.priorCollected = some false",
      "note": "2000. 10.의 앞선 행위. f1은 1999. 6.의 행위다. 수긍: s48"
-    },
-    {
-     "name": "f3",
-     "src": "s47",
-     "quote": "이 사건 부과처분은 실지조사에 의하지 않고 대구청 세무조사에서 얻은 과세자료를 기초로 한 것",
-     "prop": "w.reassessedByFieldAudit = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s47",
+     "quote": "이 사건 부과처분은 실지조사에 의하지 않고 대구청 세무조사에서 얻은 과세자료를 기초로 한 것",
+     "prop": "w.reassessedByFieldAudit = some false",
+     "note": "실지조사에 의하지 않은 재경정인지는 예외 요건 그 자체라 판단으로 받는다. 수긍: s48",
+     "disputed": true
+    }
+   ],
    "goal": "¬ ReauditDefect w ∧ ¬ ReassessDefect w",
    "doctrines_used": [
     "audit_def"
    ],
    "status": "proved",
-   "proof": "refine ⟨not_reaudit_of_not_prior w (fun h => ?_), fun h => ?_⟩\n· have h1 := h.1\n  rw [hf.f1] at h1\n  exact absurd h1 (by decide)\n· rw [ReassessDefect, hf.f3] at h\n  exact absurd h (by decide)",
+   "proof": "refine ⟨not_reaudit_of_not_prior w (fun h => ?_), fun h => ?_⟩\n· have h1 := h.1\n  rw [hf.f1] at h1\n  exact absurd h1 (by decide)\n· rw [ReassessDefect, ha.a1] at h\n  exact absurd h (by decide)",
    "model": "priorCollected := some false\nreassessedByFieldAudit := some false",
    "same_case_doctrine": [],
    "strength": {

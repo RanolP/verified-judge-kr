@@ -136,8 +136,8 @@
     },
     {
      "name": "f2",
-     "src": "s10",
-     "quote": "근로계약의 효과로 발생하는 채무",
+     "src": "s14",
+     "quote": "근로계약의 효과로 지급되는 퇴직금",
      "prop": "w.origin = some .contract"
     },
     {

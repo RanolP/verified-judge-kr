@@ -662,7 +662,7 @@
    "doctrines_used": [],
    "status": "proved",
    "model": "applied := .nonBusinessLand\nasset := .realEstate\nacqDate := some 20051206\ntransferDate := some 20071227\nfarmedLand := some true\nurbanDay := some 20061115",
-   "note": "결론은 옛 값(lawful)과 같다. 판결의 대부분은 가중세율조항·부칙·시행령 조항의 합헌성 판단이다. 지목이 농지라는 직접 구절은 없어 landUse는 옮기지 않았다. [2027-01 점검] 적용한 세율(f1)을 처분 경위 문장으로 바꾸고 목표에 묶었다. 판례 법리 없이 조문만으로 선다. 상고이유의 대부분인 위헌 주장에 대한 판단은 이 증명이 다루지 않는다.",
+   "note": "결론은 옛 값(lawful)과 같다. 판결의 대부분은 가중세율조항·부칙·시행령 조항의 합헌성 판단이다. 지목이 농지라는 직접 구절은 없어 landUse는 옮기지 않았다. [2027-01 점검] 적용한 세율(f1)을 처분 경위 문장으로 바꾸고 목표에 묶었다. 판례 법리 없이 조문만으로 선다. 상고이유의 대부분인 위헌 주장에 대한 판단은 이 증명이 다루지 않는다. 부득이한 사유(법 제104조의3 제2항)를 배척한 원심의 판단(a63~a66)도 목표에 없으므로 결론보다 약하다.",
    "same_case_doctrine": [],
    "goal": "w.applied = .nonBusinessLand ∧ UrbanFarmNonBiz w",
    "proof": "exact ⟨hf.f1, hf.f2, hf.f5, 20051206, 20061115, 20071227, hf.f3, hf.f6, hf.f4, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩",

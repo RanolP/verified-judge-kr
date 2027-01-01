@@ -470,7 +470,7 @@ def IndependentPair (w : World) : Prop :=
 
 /-- 앞 처분의 전심에서 주장한 위법사유와 다투는 처분에 대하여 주장하는 위법사유가 공통된다.
 [법리 superseding·interim_regular] 판결들은 "주장하는 위법사유가 공통된" 경우라고 하므로(96누17998 s7), 전심에서 한 주장을
-그대로 유지하면 공통된다(96누17998 s8, 2005두10170 s16). -/
+그대로 유지하면 공통된다(96누17998 s8). "공통된다"고만 한 판결(2005두10170 s16)은 `commonGround`(평가)로 받는다. -/
 def CommonPlea (w : World) : Prop := w.commonGround ∨ w.pleaCarried = true
 
 /-- 전심절차를 다시 거치지 않아도 되는 정당한 사유가 있다.
@@ -543,8 +543,8 @@ inductive SuitDateU (w : World) : Date → Prop
 /-- 국세 제소기간(제소일 `f`)의 기산일이 `b`이거나 그보다 늦다(지켰다는 쪽). -/
 inductive SuitStartL (w : World) (f : Date) : Date → Prop
   /-- 제56조 제3항(1994년 개정 전 제2항) 본문: 심사청구 또는 심판청구에 대한 결정의 통지를 받은 날.
-  [법리 raised_own_period] 증액경정처분(증액한 재조사 후속 처분 포함)에 대하여 따로 전심을 거쳤으면 그 처분에 대한 결정의
-  통지를 받은 날이다(98두18510, 2022두65160, 2011두25005). -/
+  [법리 raised_own_period] 증액경정처분에 대하여 따로 전심을 거쳤으면 그 처분에 대한 결정의 통지를 받은 날이다(98두18510, 2011두25005).
+  [법리 raised_followup] 재조사결정의 후속 처분이 당초 처분을 증액한 것이면 그 후속 처분도 같다(2022두65160). -/
   | decision (s : Stage) (b : Date) : s ≠ .objection → (w.claim s).made = true →
       DecisionNoticed w s b → DeemedOff w s f b → SuitStartL w f b
   /-- [법리 reinvestigation] 재조사결정이면 후속 처분의 통지를 받은 날(2007두12514 전원합의체, 2011두14227).

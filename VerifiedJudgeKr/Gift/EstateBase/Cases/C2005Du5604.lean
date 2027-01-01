@@ -145,20 +145,19 @@ namespace I4
 
 법원의 결론: 그 항목에 관한 과세가액 산정이 적법하다(가산·산입이 정당하거나 공제 부인이 정당하다)
 [s38] 원문: "망인이 실제 위 채무를 부담하였다고 단정하기 어렵다는 이유로 위 주장을 배척하였는바, 관련증거를 기록에 비추어 살펴보면, 원심의 위와 같은 사실인정과 판단은 정당하다"
+
+**미증명** (circular): 법원이 판단한 것은 채무를 부담했다는 사실을 인정하기 어렵다는 것뿐이고(s38), 그 문장을 전제(owed = false)로 받으면 공제할 수 없다는 목표가 그대로 나온다. 85누928-1과 같은 까닭이다.
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s38] 원문: "망인이 실제 위 채무를 부담하였다고 단정하기 어렵다" -/
   f1 : w.item = .debt
+
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
   /-- [s38] 원문: "망인이 실제 위 채무를 부담하였다고 단정하기 어렵다" -/
-  f2 : w.owed = false
-
-theorem holding (w : World) (hf : Findings w) : ¬ Deductible w := by
-  apply not_deductible_of_not_resident_rule
-  simp [ResidentDeduction, hf.f1, hf.f2]
-
-#assert_no_extra_axioms holding
+  a1 : w.owed = false
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
@@ -166,8 +165,8 @@ def model : World :=
     item := .debt
     owed := false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

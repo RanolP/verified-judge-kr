@@ -289,9 +289,10 @@ def Presumed44 (w : World) : Prop := Direct w ∨ Relay w
 
 /-- [법리 rescission_before_assessment] 과세관청이 부과처분을 하기 전에 양도계약이 해제되고 그 해제에 의한 말소등기가 되었으면
 구 상속세법 제34조 제1항이 말하는 양도는 처음부터 없었던 것이 된다(88누10916, 87누561).
-판결이 구 상속세법에 관하여 말한 법리라 구법 시기에만 쓴다. -/
+판결이 구 상속세법에 관하여 말한 법리라 구법 시기에만 쓴다. 1993. 12. 31. 개정된 구 상속세법 제29조의2 제4항이 합의해제한 증여의 반환을 6월 안으로
+제한했고, 그 뒤의 해제에는 이 법리가 그대로 통하지 않는다(97누1884). 그래서 1994. 1. 1. 전에 말소된 때로 좁혔다. -/
 def RescindedBefore (w : World) : Prop :=
-  OldAct w ∧ w.rescinded = true ∧ w.cancelDate < w.assessDate
+  OldAct w ∧ w.rescinded = true ∧ w.cancelDate < w.assessDate ∧ w.cancelDate < 19940101
 
 /-- [법리 self_dealing] 친권자가 미성년 자녀의 재산을 자기 앞으로 옮기는 행위는 민법 제921조 제1항의 이해상반행위다(2010두27189, 92다54524).
 자녀의 지분이 명의신탁약정에 따라 제3자 앞으로 이전등기되어 있었어도 그 물권변동은 무효라(부동산 실권리자명의 등기에 관한 법률
@@ -311,7 +312,7 @@ def DoubleRegistrationVoid (w : World) : Prop :=
   ∃ a b, w.builderRegOn = some a ∧ w.transferorRegOn = some b ∧ a < b ∧ w.onTransferorReg = some true
 
 /-- [법리 void_cause] 원인행위가 부존재·무효이면 소유권 이전의 효력이 처음부터 없어 증여세의 과세대상이 아니다
-(2010두27189, 98두2164, 91누10404). 무효인 등기에 터잡은 이전등기로는 양도가 있었다고 볼 수 없다(87누95). -/
+(2010두27189, 98두2164, 91누10404). [법리 void_registration] 무효인 등기에 터잡은 이전등기로는 양도가 있었다고 볼 수 없다(87누95). -/
 def Void (w : World) : Prop := w.transferVoid ∨ DoubleRegistrationVoid w ∨ SelfDealingVoid w
 
 /-- [법리 trust_return] 명의신탁을 해지하고 소유 명의를 환원받은 것은 구 상속세법 제34조 제1항의 재산의 양도가 아니다
@@ -488,8 +489,8 @@ theorem not_presumed44_of_other (w : World) (h : w.transferee = .other) : ¬ Pre
 
 /-- 부과처분 전에 해제를 원인으로 말소등기가 되었으면 양도가 없다(구법 시기). -/
 theorem noTransfer_of_rescinded (w : World) (ho : w.statute = .inheritanceTaxAct)
-    (hr : w.rescinded = true) (hd : w.cancelDate < w.assessDate) : NoTransfer w :=
-  Or.inl ⟨ho, hr, hd⟩
+    (hr : w.rescinded = true) (hd : w.cancelDate < w.assessDate) (h94 : w.cancelDate < 19940101) : NoTransfer w :=
+  Or.inl ⟨ho, hr, hd, h94⟩
 
 /-- 원인행위가 무효이면 양도가 없다. -/
 theorem noTransfer_of_void (w : World) (h : Void w) : NoTransfer w := Or.inr (Or.inl h)

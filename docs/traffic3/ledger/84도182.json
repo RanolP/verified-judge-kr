@@ -124,18 +124,13 @@
      "disputed": true
     }
    ],
-   "goal": "RaisedGroundsFail w",
-   "doctrines_used": [
-    "direct_cause"
-   ],
-   "status": "proved",
-   "note": "판결문에 공소사실의 죄명(치상 등)을 말하는 구절이 없어 Covered를, 그 공제가 제4조 제2항의 공제라는 판단 구절이 없어 Insured를 끌어낼 수 없다. 그래서 Barred w가 아니라 법원이 실제로 판단한 단서 불해당(약한 목표)만 증명했다.",
-   "proof": "refine ⟨_, hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nexact ha.a1 hm.2.2",
+   "doctrines_used": [],
+   "status": "unproved",
+   "note": "판결문에 공소사실의 죄명(치상 등)을 말하는 구절이 없어 Covered를, 그 공제가 제4조 제2항의 공제라는 판단 구절이 없어 Insured를 끌어낼 수 없다. 종전에는 단서 불해당(RaisedGroundsFail)만 증명했다. 2027-01 강도 점검의 검토에서 순환으로 보아 미증명으로 내렸다.",
    "model": "raised := some [.clause .centerline]\npolicies := [{ kind := .mutualAid }]",
    "same_case_doctrine": [],
-   "strength": {
-    "reviewed": "2027-01"
-   }
+   "unproved_kind": "circular",
+   "unproved_reason": "다툰 점은 이 사고가 중앙선 침범으로 야기한 사고인지 하나인데, 증명은 그 답('중앙선을 침범함으로써 야기한 사고라 할 수 없다', s9)을 전제 a1로 받아 단서 제2호에 해당하지 않는다고 되풀이했다. 이 판결은 직접적인 원인이어야 한다는 법리를 다투지도 말하지도 않았다. 중앙선이 그어져 있지 않은 교차로라는 사실(s9)은 어느 선도 넘지 않았다는 말이 아니어서 그것만으로는 끌어낼 수 없고, 결론(공소기각)은 죄명과 제4조의 공제를 말하는 구절이 없어 끌어낼 수 없다."
   }
  ]
 }

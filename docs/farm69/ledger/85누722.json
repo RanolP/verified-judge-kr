@@ -280,22 +280,24 @@
      "src": "s27",
      "quote": "원고가 위 토지를 1967.12.27 취득하여 1980.12.17 양도한 사실",
      "prop": "w.transferDate = some 19801217"
-    },
+    }
+   ],
+   "assessments": [
     {
-     "name": "f3",
+     "name": "a1",
      "src": "s11",
      "quote": "위 토지는 원고가 이를 취득할 당시부터 양도시까지 화초와 채소류를 경작하는 농지로 이용되어 온 사실은 인정되나 위 농지를 원고 스스로 자경하였다고 볼 수 없다",
      "prop": "w.spells = [{ tiller := .unknown, start := 19671227, stop := 19801217 }]",
-     "note": "취득할 당시(1967.12.27)와 양도시(1980.12.17)의 날짜는 s10·s27에 있다. 농지로 이용된 사실만 인정되고 원고의 자경은 인정되지 않았으므로 경작자는 unknown, 인정된 경작 사실은 이것뿐(등식)으로 적었다(s12의 입증책임 법리). 원심 인정이고 대법원이 같은 문장에서 수긍했다."
+     "note": "취득할 당시(1967.12.27)와 양도시(1980.12.17)의 날짜는 s10·s27에 있다. 농지로 이용된 사실만 인정되고 원고의 자경은 인정되지 않았으므로 경작자는 unknown, 인정된 경작 사실은 이것뿐(등식)으로 적었다(s12의 입증책임 법리). 원심 인정이고 대법원이 같은 문장에서 수긍했다. 낸 증거로 자경을 인정할 수 있는지가 상고이유(채증법칙, 입증책임)로 다툰 점이어서 사실이 아니라 판단 전제로 둔다.",
+     "disputed": true
     }
    ],
-   "assessments": [],
    "goal": "¬ Requisite w",
    "doctrines_used": [
     "burden"
    ],
    "status": "proved",
-   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nrw [hf.f3]\nintro s hs\nsimp at hs\nsubst hs\nsimp [TillOk, TillerOk]",
+   "proof": "refine not_requisite_of_not_years w (by simp [hf.f1]) (not_years_of_none w ?_)\nrw [ha.a1]\nintro s hs\nsimp at hs\nsubst hs\nsimp [TillOk, TillerOk]",
    "model": "basis := .pit5d\ntransferDate := some 19801217\nspells := [{ tiller := .unknown, start := 19671227, stop := 19801217 }]",
    "same_case_doctrine": [
     "burden"

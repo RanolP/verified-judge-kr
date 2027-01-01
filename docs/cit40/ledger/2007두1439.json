@@ -180,30 +180,18 @@
     "quote": "원심의 위와 같은 판단은 정당하고"
    },
    "model": "saleCost := some .goodsAdvance\nnotSupplied := true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "advanceNotCost"
+   ],
    "goal": "Outside w",
    "proof": "exact Or.inr (.notSupplied hf.f1 hf.f2)",
-   "doctrines_used": [],
-   "note": "선급금 상당액이 2002 사업연도의 손금이 아니라는 것까지다. 상품을 공급받지 못했다는 사실과 손비·귀속시기 조문에서 끌었다.",
+   "doctrines_used": [
+    "advanceNotCost"
+   ],
+   "note": "선급금 상당액이 2002 사업연도의 손금이 아니라는 것까지다. 선급금이 손금이 되지 않는다는 것은 조문의 글이 아니라 수익비용대응으로 끌어낸 해석(s17)이라 법리 advanceNotCost에 기댄다.",
    "strength": {
     "reviewed": "2027-01",
-    "goal_matches": "s18이 수긍한 원심 판단은 \"선급금 상당액을 손금에 산입할 수 없다\"는 것뿐이고, 이 쟁점에서 처분 전체의 적부를 따로 말하지 않는다.",
-    "basis_law": [
-     {
-      "law": "법인세법 시행령",
-      "article": "제19조",
-      "quote": "판매한 상품 또는 제품에 대한 원료의 매입가액",
-      "file": "kr/법인세법/시행령.md",
-      "promulgation": "17457"
-     },
-     {
-      "law": "법인세법 시행령",
-      "article": "제68조",
-      "quote": "상품(부동산을 제외한다)ㆍ제품 또는 기타의 생산품(이하 이 조에서 \"상품등\"이라 한다)의 판매 : 그 상품등을 인도한 날",
-      "file": "kr/법인세법/시행령.md",
-      "promulgation": "17457"
-     }
-    ]
+    "goal_matches": "s18이 수긍한 원심 판단은 \"선급금 상당액을 손금에 산입할 수 없다\"는 것뿐이고, 이 쟁점에서 처분 전체의 적부를 따로 말하지 않는다."
    }
   }
  ]

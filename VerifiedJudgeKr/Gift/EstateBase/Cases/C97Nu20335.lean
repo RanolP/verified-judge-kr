@@ -25,17 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: usage_debt_repaid
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "구 상속세법(1993. 12. 31. 법률 제4662호로 개정되기 전의 것) 제4조 제1항(현행 상속세및증여세법 제13조 제1항, 제14조 제1항 참조) 제7조의2 제1항" -/
   f1 : w.lawBefore = some 4662
   /-- [s10] 원문: "위 예금인출금 148,000,000원" -/
   f2 : w.source = .withdrawal
-  /-- [s10] 원문: "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여" -/
-  f3 : w.spent = .debtRepaid
 
-theorem holding (w : World) (hf : Findings w) : ¬ Presumed w := by
-  exact not_presumed_of_clear w (by simp [UsageUnclear, hf.f3])
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s10] 원문: "위 예금인출금 148,000,000원 전부가 소외 2에 대한 차용금 채무의 변제에 사용되었음을 인정하여" -/
+  a1 : w.spent = .debtRepaid
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Presumed w := by
+  exact not_presumed_of_clear w (by simp [UsageUnclear, ha.a1])
 
 #assert_no_extra_axioms holding
 
@@ -46,8 +49,8 @@ def model : World :=
     source := .withdrawal
     spent := .debtRepaid }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -13,7 +13,8 @@
   ],
   "exclude": [
    "¬ Included w",
-   "w.periodSpecial ≠ some true → ¬ Included w"
+   "w.periodSpecial ≠ some true → ¬ Included w",
+   "ImportPartOut w"
   ],
   "methodOk": [
    "MethodAllowed w"
@@ -26,7 +27,8 @@
  "weak_goals": [
   "MethodAllowed w",
   "w.periodSpecial ≠ some true → Included w",
-  "w.periodSpecial ≠ some true → ¬ Included w"
+  "w.periodSpecial ≠ some true → ¬ Included w",
+  "ImportPartOut w"
  ],
  "conclusion_ko": {
   "include": "그 금액은 과세표준에 포함된다",
@@ -56,7 +58,8 @@
   "SelfSupplied",
   "GrantNotExcluded",
   "ClawbackInBase",
-  "NonMoneyMethod"
+  "NonMoneyMethod",
+  "ImportPartOut"
  ],
  "doctrines": {
   "notConsideration": {
@@ -301,17 +304,30 @@
      "case": "2015두58959",
      "quote": "2차 거래에서 그 적립된 점수 상당만큼 감액된 가액은 결국 사업자와 고객 사이에서 미리 정해진 공급대가의 결제 조건에 따라 공급가액을 직접 공제·차감한 것으로서 에누리액에 해당한다",
      "scope": "partial",
-     "note": "사업자들이 함께 운영하는 경우는 다음 인용이 말한다."
+     "note": "사업자들이 함께 운영하는 경우는 다음 인용이 말한다.",
+     "not_for": [
+      "2025두34733"
+     ]
     },
     {
      "case": "2015두58959",
      "quote": "사업자가 고객이 아닌 다른 사업자들로부터 정산금을 지급받더라도 이는 2차 거래의 공급과 대가관계에 있다고 볼 수 없고, 적립된 점수의 교차사용 및 정산이 예정되어 있다는 사정만을 가지고 적립된 점수에 의하여 할인된 가격이 에누리액이 아니고 2차 거래의 공급가액에 포함되어야 한다고 보기도 어렵다",
-     "scope": "full"
+     "scope": "full",
+     "not_for": [
+      "2025두34733"
+     ],
+     "note": "2025두34733의 원고와 같은 그룹이 함께 운영하는 같은 포인트 제도에 관한 판결이다(s26)."
     },
     {
      "case": "2025두34733",
      "quote": "2차 거래 이후 사업자들 사이에 정산이 예정되어 있다 하더라도 1차 거래에서 적립된 점수에 의하여 2차 거래에서 할인된 가액을 에누리액이 아니라고 보아 2차 거래의 공급가액에 포함시킬 수는 없다",
      "scope": "full"
+    },
+    {
+     "case": "2025두34707",
+     "quote": "2차 거래 이후 사업자들 사이에 정산이 예정되어 있다 하더라도 1차 거래에서 적립된 점수에 의하여 2차 거래에서 할인된 가액을 에누리액이 아니라고 보아 2차 거래의 공급가액에 포함시킬 수는 없다",
+     "scope": "full",
+     "note": "신용카드사가 가맹점들과 함께 운영하는 포인트에 관한 판결이다. 2017년 과세기간분에 이 법리를 적용했다."
     }
    ]
   },
@@ -612,6 +628,28 @@
      "file": "kr/부가가치세법/법률.md",
      "promulgation": "3273",
      "note": "돌려주지 않는 선급금이 보증금이 아니라 대가라는 것은 말하지 않는다."
+    }
+   ]
+  },
+  "importExemptToo": {
+   "text": "보세구역에서 공급한 재화를 공급받은 자가 수입하면, 그 수입에 대한 부가가치세가 면제되는지와 상관없이 수입에 대한 과세표준 상당액은 공급의 과세표준에서 빠진다.",
+   "sources": [
+    "92누9715"
+   ],
+   "grounds": [
+    {
+     "case": "92누9715",
+     "quote": "외국조달부품의 수입에 대한 부가가치세의 과세표준금액 상당액은 제외되어야 할 것이고, 소외회사의 해외조달 부품의 수입에 대하여 부가가치세가 면제되는지 여부와는 상관이 없다고 할 것이다",
+     "scope": "full"
+    },
+    {
+     "law": "부가가치세법 시행령",
+     "article": "제48조 제7항",
+     "quote": "당해 재화가 법 제8조에 규정하는 수입재화에 해당하는 때에는 공급가액중 법 제13조제4항에 규정하는 금액은 과세표준에 포함하지 아니한다",
+     "scope": "partial",
+     "file": "kr/부가가치세법/시행령.md",
+     "promulgation": "10981",
+     "note": "수입에 대한 부가가치세가 면제된 때에 관해서는 말하지 않는다."
     }
    ]
   }

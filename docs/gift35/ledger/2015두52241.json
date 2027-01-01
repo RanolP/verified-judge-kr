@@ -242,17 +242,28 @@
    ],
    "goal": "Related w",
    "doctrines_used": [
-    "own_stake"
+    "own_stake",
+    "controlled_employee"
    ],
    "status": "proved",
    "proof": "refine ⟨.officerOfInvestee (some 1064) (some 7688), hf.f5, ?_⟩\nsimp [TieQualifies, NewAct, hf.f1, Art19, hf.f3, StakeOk]",
    "model": "lawBefore := some 11130\ndecreeBefore := some 22579\ndealDate := some 20101230\nties := [.officerOfInvestee (some 1064) (some 7688)]",
    "same_case_doctrine": [
+    "controlled_employee",
     "own_stake"
    ],
    "strength": {
     "reviewed": "2027-01",
-    "goal_matches": "원고 1에 관한 본안 상고이유와 결론 문장 s31이 소외 1이 원고 1의 특수관계자라는 것뿐이다"
+    "goal_matches": "원고 1에 관한 본안 상고이유와 결론 문장 s31이 소외 1이 원고 1의 특수관계자라는 것뿐이다",
+    "basis_law": [
+     {
+      "law": "상속세 및 증여세법 시행규칙",
+      "article": "제4조",
+      "quote": "임원ㆍ상업사용인 및 그 밖에 고용계약관계에 있는 자를 말한다",
+      "file": "kr/상속세및증여세법/시행규칙.md",
+      "promulgation": "169"
+     }
+    ]
    }
   },
   {

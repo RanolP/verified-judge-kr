@@ -494,7 +494,7 @@
    "status": "proved",
    "goal": "OverTreatyRate w",
    "proof": "refine ⟨⟨.luxembourg, hf.f2, ⟨Or.inl ⟨Or.inr hf.f4, hf.f3, fun _ => ha.a2⟩, Or.inl ha.a1⟩, ?_⟩, ?_, hf.f8, ?_⟩\n· rcases hf.f1 with h | h <;> simp [Relief, TreatyExcluded, h, ha.a3, hf.f5]\n· rcases hf.f1 with h | h\n  · exact Or.inl h\n  · exact Or.inr (Or.inl h)\n· rcases hf.f6 with h | h\n  · exact ⟨15, 20, h, hf.f7, by decide⟩\n  · exact ⟨10, 20, h, hf.f7, by decide⟩",
-   "note": "처분은 제한세율로 이미 낸 세액과의 차액만 물린 것이어서(s12), 제한세율이 적용되면 그 처분 전부가 위법하다. 거주자·수익적 소유자·지주회사 세 판단을 각각 assessments로 받았다. 지방소득세 부분(s68-74)은 규칙에 없다.",
+   "note": "처분은 제한세율로 이미 낸 세액과의 차액만 물린 것이어서(s12), 제한세율이 적용되면 그 처분 전부가 위법하다. 거주자·수익적 소유자·지주회사 세 판단을 각각 assessments로 받았다. 지방소득세 부분(s68-74)은 규칙에 없다. (검토자) f7의 구절은 \"20% 등의 세율\"이어서 소득마다 적용된 세율이 모두 20%라는 뜻은 아니다. 목표는 20%가 적용된 부분을 말한다.",
    "same_case_doctrine": [
     "beneficial_owner",
     "treaty_resident"

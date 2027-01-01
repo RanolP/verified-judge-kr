@@ -117,13 +117,14 @@ def NoBooks (w : World) : Prop :=
     불가항력으로 멸실된 경우도 추계사유로 두고 추계의 방법만 달리한다(95누2777). -/
 def EstimateAllowed (w : World) : Prop := NoBooks w ∧ w.noOtherEvidence = true
 
-/-- [법리] 서면조사결정 뒤에도 수입금액이 처음부터 탈루되었으면 경정할 수 있고(90누10445), 장부가 없으면 추계한다
-    (구 시행령 제169조 제1항 제1호, 95누8058). -/
+/-- [법리] 서면조사결정 뒤에도 수입금액이 처음부터 탈루되었으면 경정할 수 있고(90누10445), 그때 추계사유가 있으면
+    추계한다(구 시행령 제169조 제1항 제1호, 95누8058). 추계사유는 `EstimateAllowed`와 같다. -/
 def EstimateAfterReview (w : World) : Prop :=
-  w.writtenReview = true ∧ w.omittedNeverReported = true ∧ NoBooks w
+  w.writtenReview = true ∧ w.omittedNeverReported = true ∧ EstimateAllowed w
 
 /-- [법리] 실지조사로 누락수입을 밝혔으면, 대응 경비를 실지조사로 인정했거나 따로 지출한 비용의 증명이 없는 한
-    그 경비만 추계하지 않는다(85누1004, 96누14418, 2000두9526). -/
+    그 경비만 추계하지 않는다(85누1004, 96누14418, 2000두9526).
+    [법리 own_expense_burden] 신고된 적 없는 특수한 대금업 소득도 경비가 납세자의 지배영역 안에 있어 같다(2006두16137). -/
 def NoExpenseEstimate (w : World) : Prop :=
   w.revenueByAudit = true ∧ (w.expensesByAudit = true ∨ w.extraExpenseUnproven = true)
 
@@ -157,7 +158,9 @@ def Mixed (w : World) : Prop := ∃ u, u ∈ w.auditedParts ∧ u ∈ w.estimate
 
 /-- [법리] 제시한 장부·증빙의 부당성을 지적해 새 자료를 받거나, 비치 장부를 조사해 보지 않고 추계할 수 없다
     (83누528, 84누788, 85누788). 다만 그 절차를 밟아도 결정할 수 없음이 명백하면 생략해도 위법하지 않다
-    (94누15202, 2004두8293). 이 예외를 다투지 않은 사건은 예외가 없다는 가정을 목표에 드러낸다. -/
+    (94누15202, 2004두8293). 이 예외를 다투지 않은 사건은 예외가 없다는 가정을 목표에 드러낸다.
+    [법리 estimate_burden] 부당성을 지적하고 새 자료를 요구했다는 증명이 없으면 하지 않은 것으로 본다. 추계의 요건은 과세관청이
+    증명한다(84누216, 84누49). -/
 def ProcedureSkipped (w : World) : Prop :=
   w.estimated = true ∧ w.submittedForReview = true ∧ (w.noDefectPointedOut = true ∨ w.booksNotExamined = true) ∧
     ¬ w.futilityClear
@@ -176,7 +179,7 @@ def PeerUnverified (w : World) : Prop := w.usedPeer = true ∧ w.peerBasisUnprov
 def PeerWhenDocumented (w : World) : Prop :=
   w.usedPeer = true ∧ w.otherDocuments = true ∧ w.computable ∧ ¬ w.peerFallback
 
-/-- 법인 표준소득률 방법에는 외환차익 등을 더할 근거가 없다(1999~2001 사업연도의 구 법인세법 시행령
+/-- [법리 standard_rate_only] 법인 표준소득률 방법에는 외환차익 등을 더할 근거가 없다(2006두11576. 1999~2001 사업연도의 구 법인세법 시행령
     제104조 제2항 제1호). 사업외수익을 더하는 제③항은 대통령령 제23589호(2012. 2. 2.)부터다. 표준소득률
     방법은 2001년까지 개시한 사업연도에만 있으므로 `usedStandardRate`가 곧 그 전이라는 경계다. -/
 def UnauthorizedAddition (w : World) : Prop := w.usedStandardRate = true ∧ w.fxGainsAdded = true

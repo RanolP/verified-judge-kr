@@ -388,7 +388,8 @@
      "name": "f1",
      "src": "s65",
      "quote": "이 사건 신고불성실가산세",
-     "prop": "w.kind = some .underReport"
+     "prop": "w.kind = some .filingDefault",
+     "note": "구 상속세및증여세법 제78조 제1항의 신고불성실가산세다(s22)"
     },
     {
      "name": "f2",
@@ -404,8 +405,8 @@
     },
     {
      "name": "f4",
-     "src": "s17",
-     "quote": "2005. 10. 18.에야 위 증여계약의 합의해제를 이유로 소유권이전등기의 말소등기를 마친 이상",
+     "src": "s14",
+     "quote": "2005. 10. 18. 위 소유권이전등기의 말소등기를 하였다",
      "prop": "w.priorGiftRescindedOn = some 20051018"
     },
     {
@@ -440,10 +441,10 @@
     "src": "s26",
     "quote": "원고들의 위와 같은 주장은 받아들여질 수 없는 것임이 분명하므로"
    },
-   "model": "kind := some .underReport\ngiftOn := some 20060503\npriorGiftOn := some 20050429\npriorGiftRescindedOn := some 20051018\npriorGiftTaxPaid := some 58342020\npriorGiftAdded := some false\npriorGiftSameDonor := some true\npriorGiftReportedOn := some 20050711",
+   "model": "kind := some .filingDefault\ngiftOn := some 20060503\npriorGiftOn := some 20050429\npriorGiftRescindedOn := some 20051018\npriorGiftTaxPaid := some 58342020\npriorGiftAdded := some false\npriorGiftSameDonor := some true\npriorGiftReportedOn := some 20050711",
    "status": "proved",
    "goal": "Imposable w",
-   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩))",
+   "proof": "unfold Imposable; rw [hf.f1]\nrefine Or.inr (Or.inr (Or.inr (Or.inr ⟨_, hf.f2, _, _, _, hf.f3, hf.f4, hf.f8, by decide, by decide, by decide, hf.f7, hf.f6, Or.inr ⟨_, hf.f5, by decide⟩⟩)))",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",

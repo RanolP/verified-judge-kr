@@ -127,6 +127,7 @@ inductive DeemedDividend (w : World) : Prop
   | exchange : w.holder = true → (w.event = some .liquidation ∨ w.event = some .merger ∨ w.event = some .division) →
       Excess w → DeemedDividend w
   /-- 제5호(1991. 1. 1. 이후, 법률 제4281호): 제2호 단서의 재원을 전입할 때 자기주식 몫을 다른 주주가 배정받음.
+      [법리 treasury_restricted] 배정하지 못한 까닭이 상법의 자기주식취득 제한이어도 같다(2003두7224, 2005두8924).
       2002년부터의 문언("지분비율이 증가한 경우")도 같은 요건으로 옮겼다.
       단서의 재원은 자본준비금과 재평가적립금이다. 토지 재평가차액은 1999. 1. 1. 전에만 단서 안이다(뒤에는 본문
       과세라 `capitalization`이 받는다). 토지분인지 말하지 않은 적립금은 어느 쪽이든 의제배당이라 날짜를 보지 않는다. -/

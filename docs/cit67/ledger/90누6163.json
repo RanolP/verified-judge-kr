@@ -104,7 +104,7 @@
     "third_party_attribution"
    ],
    "status": "proved",
-   "proof": "exact fun h => h.2 (Or.inr (Or.inl ⟨hf.f1, Or.inl ha.a1⟩))",
+   "proof": "exact fun h => h.2 (Or.inl ⟨hf.f1, Or.inl ha.a1⟩)",
    "model": "disposed := some .bonus\nattributee := some .outsider",
    "note": "귀속자가 금강개발이라는 것은 귀속불명이라는 상고이유에 대한 답이라 사실에서 판단 전제로 옮겼다. 거기서 결론은 귀속불분명 단서가 적용되지 않는다는 법리로 나온다.",
    "same_case_doctrine": [],

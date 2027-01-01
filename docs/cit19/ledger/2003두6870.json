@@ -135,12 +135,16 @@
     "src": "s9",
     "quote": "관계 법령 및 기록에 비추어 보면, 원심의 위와 같은 인정과 판단은 정당하고, 거기에 상고이유에서 주장하는 바와 같은 법인세법상 대손금에 관한 법리오해나 채증법칙위배 등의 위법이 없다"
    },
-   "doctrines_used": [],
+   "doctrines_used": [
+    "fictitious_claim"
+   ],
    "goal": "NotDeductible w",
    "proof": "exact .noClaim 1990 1998 hf.f1 hf.f2 hf.f3 hf.f4 (by decide)\n",
    "model": "writeOff := true\nclaimExisted := some false\nlastEntryYear := some 1990\nclaimYear := some 1998",
-   "same_case_doctrine": [],
-   "note": "상고이유 제2점(전기오류수정손실로라도 1998 사업연도의 손금이라는 주장)은 시행령 제37조의2 제1항 제5호와 계상 연도에서 끌어낸다(s12·s13).",
+   "same_case_doctrine": [
+    "fictitious_claim"
+   ],
+   "note": "상고이유 제2점(전기오류수정손실로라도 1998 사업연도의 손금이라는 주장)은 시행령 제37조의2 제1항 제5호와 계상 연도에서 끌어낸다(s12·s13). 가공의 채권이 대손금에서 빠진다는 것과 전기오류수정손실을 그 해에 넣지 않는다는 것은 조문의 문언이 아니라 규정 취지의 해석이고(s8, s12), 이 판결 밖의 근거는 적지 못했다.",
    "strength": {
     "reviewed": "2027-01",
     "basis_law": [

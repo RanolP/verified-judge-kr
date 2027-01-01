@@ -38,7 +38,7 @@ theorem holding (w : World) (hf : Findings w) : ∀ k, ¬ Upheld { w with dispos
   have hp := hf.f2
   have hk : k = .dividend := by
     cases k <;> first | rfl | (exfalso; simp [Chargeable, Insider, Representative, hp] at hc)
-  exact hb (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩)))))
+  exact hb (Or.inr (Or.inr (Or.inr (Or.inl ⟨by rw [hk], by simp [DividendAllowed, hf.f1]⟩))))
 
 #assert_no_extra_axioms holding
 

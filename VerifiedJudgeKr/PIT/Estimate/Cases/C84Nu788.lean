@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고의 이 사건 추계조사결정" -/
   f1 : w.estimated = true
-  /-- [s8] 원문: "원고가 제시하는 설계비대장" -/
+  /-- [s8] 원문: "금전출납부 및 설계대장만을 기장하여 왔을" -/
   f2 : w.submittedForReview = true
   /-- [s8] 원문: "피고가 원고에게 그 제시자료의 부당성을 지적하고 새로운 자료의 제시를 요구한 사실이 있음에 대한 아무런 주장 입증이 없을" -/
   f3 : w.noDefectPointedOut = true

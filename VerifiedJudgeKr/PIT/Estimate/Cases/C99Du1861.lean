@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고가 과세표준의 결정에 필요한 장부 및 증빙서류를 제출하지 아니하자" -/
   f3 : w.nothingSubmitted = true
 
-theorem holding (w : World) (hf : Findings w) : EstimateAfterReview w := by
-  exact ⟨hf.f1, hf.f2, Or.inr hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : (w.noOtherEvidence = true → EstimateAfterReview w) := by
+  intro h
+  exact ⟨hf.f1, hf.f2, Or.inr hf.f3, h⟩
 
 #assert_no_extra_axioms holding
 

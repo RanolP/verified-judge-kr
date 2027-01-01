@@ -106,17 +106,19 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Upheld w",
+   "goal": "Excluded w",
    "doctrines_used": [
     "nominal_representative"
    ],
    "status": "proved",
-   "proof": "exact fun h => h.2 (Or.inl (Or.inl hf.f1))",
+   "proof": "exact Or.inl hf.f1",
    "model": "performed := some false",
    "same_case_doctrine": [],
    "strength": {
-    "reviewed": "2027-01"
-   }
+    "reviewed": "2027-01",
+    "goal_matches": "s9가 정당하다고 한 판단은 직무대행자가 인정상여의 대상자인 법인의 대표자에 해당하지 않는다는 것뿐이다."
+   },
+   "note": "(2027-01 검토) 직무를 수행하지 못했다는 사실만으로 모든 소득처분을 막던 규칙(Blocked의 Excluded)은 근거보다 넓어 뺐다(90누7289 s12는 같은 사람에 대한 배당처분은 맞다고 했다). 목표를 대표자·임원으로 보지 않는다는 것으로 되돌렸다."
   }
  ]
 }

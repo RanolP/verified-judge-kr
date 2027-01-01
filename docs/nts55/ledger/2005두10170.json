@@ -339,29 +339,31 @@
      "src": "s15",
      "quote": "위 2002. 10. 2.자 증액경정처분에 의하여 증액된 세액을 다시 증액하는 내용의 이 사건 증액재경정처분",
      "prop": "w.priorPair = some .raised"
-    },
-    {
-     "name": "f7",
-     "src": "s16",
-     "quote": "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바",
-     "prop": "w.pleaCarried = true",
-     "note": "판결문은 이것을 \"위 사실관계에 의하면 … 공통된다는 것인바\"로 적는다. 두 절차에서 한 주장의 내용을 견준 것이고, 판단 기회나 가혹함의 평가는 아니다."
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s16",
+     "quote": "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바",
+     "prop": "w.commonGround",
+     "note": "앞 처분의 심판청구에서 주장한 위법사유와 이 소에서 주장하는 위법사유가 공통된다는 말은 규칙이 평가로 두는 commonGround 그대로다. 전심을 다시 거쳐야 하는지의 요건이라 상고로 다툰 점이다.",
+     "disputed": true
+    }
+   ],
    "goal": "ExhaustOk w",
    "doctrines_used": [
     "superseding"
    ],
    "status": "proved",
-   "proof": "exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inr hf.f7) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))",
-   "model": "priorMerits := true\nsupersedes := true\npriorPair := some .raised\npleaCarried := true",
-   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "proof": "exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inl ha.a1) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))",
+   "model": "priorMerits := true\nsupersedes := true\npriorPair := some .raised\ncommonGround := True",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",
     "goal_matches": "결론 문장(s17)은 따로 전심절차를 거치지 않았다는 이유로 소가 부적법하지는 않다는 것이고, 이 상고이유는 전심절차의 요부뿐이다(s8, s25)"
-   }
+   },
+   "note": "(2027-01 검토) f7의 구절은 \"공통된다\"는 평가여서 사실(pleaCarried)에서 판단 전제(commonGround)로 옮겼다."
   },
   {
    "id": "2005두10170-2",

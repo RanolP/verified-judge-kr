@@ -751,24 +751,26 @@
      "prop": "w.asOf = some 20200701"
     },
     {
-     "name": "f3",
-     "src": "s44",
-     "quote": "2020. 6. 30.까지 그 시설의 설치에 관한 도시계획시설사업이 시행되지 아니하였다",
-     "prop": "w.startedInTime = some false",
-     "note": "피고는 그 자리에 도로가 완공돼 사업이 집행된 것이라고 다투었다(s37). 법원은 토지 소유자의 의사로 사도가 난 것이고 실시계획은 2023. 4. 12.에야 작성됐다는 사정(s34, s40)에서 이 사실을 인정했다."
-    },
-    {
      "name": "f4",
      "src": "s33",
      "quote": "그 당시 시행되던 구 도시계획법 등에 근거하여",
      "prop": "w.underOldNulp = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s44",
+     "quote": "2020. 6. 30.까지 그 시설의 설치에 관한 도시계획시설사업이 시행되지 아니하였다",
+     "prop": "w.startedInTime = some false",
+     "note": "피고는 그 자리에 도로가 완공돼 사업이 집행된 것이라고 다투었다(s37). 법원은 토지 소유자의 의사로 사도가 난 것이고 실시계획은 2023. 4. 12.에야 작성됐다는 사정(s34, s40)에서 이 사실을 인정했다. 제48조 제1항의 요건 그 자체이고 도로가 완공된 것이 사업의 집행인지가 다툰 점이라 판단으로 받는다.",
+     "disputed": true
+    }
+   ],
    "goal": "Lapsed w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact Or.inl ⟨19720706, 20200701, hf.f1, hf.f2, Or.inl ⟨hf.f4, Or.inl (by simp [LapseDue])⟩, hf.f3⟩",
+   "proof": "exact Or.inl ⟨19720706, 20200701, hf.f1, hf.f2, Or.inl ⟨hf.f4, Or.inl (by simp [LapseDue])⟩, ha.a1⟩",
    "model": "decidedOn := some 19720706\nasOf := some 20200701\nstartedInTime := some false\nunderOldNulp := some false",
    "note": "1972년에 고시된 도로 시설결정이 2020. 7. 1. 실효했는지. 법원은 기산일 2000. 7. 1.부터 2020. 6. 30.까지 사업이 시행되지 않아 2020. 7. 1. 실효했다고 봤다. asOf는 법원이 도시계획시설 요건을 따진 기준일(2020. 7. 1.)이다. 재산세 감면 여부는 다루지 않는다. 과세기준일은 2021년과 2022년이고, asOf는 실효 여부의 경계인 실효일 당일로 잡았다. 피고는 도로가 완공돼 사업이 끝났다고 주장했으나 배척됐다(s37, s40).",
    "same_case_doctrine": [],

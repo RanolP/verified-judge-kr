@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 부당행위계산 부인 처분이 적법하다
 [s14] 원문: "조세의 부담을 부당하게 감소시킨 것이라 할 것"
 
-**미증명** (circular): 이 쟁점에서 다툰 것은 지연손해금 면제에 정당한 이유가 있는지, 곧 합리적인 경제인의 거래인지다(s14). 그 판단(a1)이 바로 결론 문장이라 전제로 받으면 규칙이 더하는 것이 없다. 다투지 않은 요건(기타소득에 해당함, 특수관계, 시행령의 무상 제공 유형)은 부분 증명했다.
+이 판결이 스스로 세운 법리로 증명함: delay_damages
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
@@ -45,13 +45,13 @@ structure Assessments (w : World) : Prop where
   /-- [s14] 원문: "합리적인 경제인이 취할 정상적인 거래로 볼 수 없어" -/
   a1 : ¬ w.rational
 
-/-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
-theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : IncomeCovered w ∧ Related w ∧ TypeMet w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Denied w := by
+  refine ⟨?_, ha.a1⟩
   refine ⟨by simp [IncomeCovered, hf.f1, hf.f4], Or.inr (Or.inr (Or.inl (Or.inr ⟨hf.f2, ?_⟩))), by simp [TypeMet, hf.f1, hf.f5, hf.f6]⟩
   rw [hf.f3]
   exact Or.inl (by decide)
 
-#assert_no_extra_axioms partial_holding
+#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

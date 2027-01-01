@@ -105,6 +105,8 @@ inductive RefDate
   | factRuling (d : Date)
   /-- 재심대상판결의 사실심 최종 판결 선고일. -/
   | originalRuling (d : Date)
+  /-- 재심대상판결의 확정일(사실심 최종 선고일을 모를 때). -/
+  | originalFinality (d : Date)
   /-- 약식명령의 발령일. -/
   | orderIssued (d : Date)
   /-- 약식명령의 고지(송달)일. -/
@@ -137,7 +139,7 @@ inductive Relation
 /-- 처분의 종류에 맞는 기준일이면 그날.
 * 판결: [법리] 사실심리의 가능성이 있는 최후의 시점인 사실심 판결 선고시(82도2829: 항소심이 열렸으면 항소심 판결 선고시. 93도836: 항소이유서 미제출로 항소가 결정 기각되었으면 그 결정시).
 * 재심판결: [법리 retrial_cutoff] 상습범으로 유죄의 확정판결을 받은 사람의 재심판결은 재심대상판결 뒤의 (같은 습벽의) 후행범죄에
-  미치지 않는다(2018도20698, 2016도756). 상습범이 아닌 포괄일죄는 이 판결들이 말하지 않아 `Covered`에서 정하지 않는다.
+  미치지 않는다(2018도20698, 2016도7281, 2016도756). 상습범이 아닌 포괄일죄는 이 판결들이 말하지 않아 `Covered`에서 정하지 않는다.
 * 약식명령: [법리 cutoff_order] 고지일이 아니라 발령시(84도1129).
 * 즉결심판: 선고시. 이를 말한 판결을 찾지 못했다. 판결·약식명령의 법리(심리할 수 있었던 최후의 때)를 옮긴 해석이다.
 * 소년 보호처분: 결정일. 역시 같은 법리를 옮긴 해석이다. -/
@@ -153,6 +155,7 @@ def cutoff : Option Prior → Option RefDate → Option Date
 재심판결의 확정일은 쓰지 않는다(그 뒤의 범행도 기준시 뒤이지만 다룬 판결이 없다). -/
 def afterRef : Option Prior → Option RefDate → Option Date
   | some .judgment, some (.finality d) => some d
+  | some .retrial, some (.originalFinality d) => some d
   | some .summaryOrder, some (.finality d) => some d
   | some .summaryOrder, some (.orderServed d) => some d
   | some .quickTrial, some (.finality d) => some d

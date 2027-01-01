@@ -220,29 +220,20 @@
      "prop": "w.byAgreement = some false"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s20",
-     "quote": "이 사건 체납관리비가 구 지방세법 시행령 제18조 제1항 제5호의 비용에 준하는 비용으로서 같은 항 제7호에서 정한 간접비용에 해당한다고 보기도 어렵다",
-     "prop": "¬ w.equivIn",
-     "disputed": true
-    }
-   ],
-   "goal": "CostBarredOn w .named ∧ CostBarredOn w .equivalent",
+   "assessments": [],
+   "goal": "CostBarredOn w .named",
    "doctrines_used": [
     "agreed_debt"
    ],
    "status": "proved",
-   "proof": "refine ⟨⟨hf.f4, ?_⟩, hf.f4, fun h => ha.a1 h.2⟩\nsimp [CostGroundMet, NamedIn, hf.f5, hf.f6]",
+   "proof": "refine ⟨hf.f4, ?_⟩\nsimp [CostGroundMet, NamedIn, hf.f5, hf.f6]",
    "model": "lawBefore := some 18655\ndecreeBefore := some 29437\ncause := some .sale\ncostInBase := some true\ncostKind := some .assumedDebt\nbyAgreement := some false",
-   "note": "약한 목표(시행령이 이름을 든 간접비용으로는 들어가지 않는다)를 인정사실만으로 증명했다: 승계한 채무이지만 약정에 따른 것이 아니다. CostUnlawful 전체는 모든 포함 근거가 없다는 것까지 요구하는데, 법원은 제5호·제7호만 판단하고 파기환송했다. 비용 이름은 '취득자가 인수(승계)한 채무'로 옮겼다(원심 s15도 '승계한 채무'라 했고 대법원 s24도 '부담하게 된 채무'라 한다). (2027-01 강도 점검) 결론 문장이 제5호와 제7호를 함께 말하므로 목표를 둘 다로 올렸다. 제7호 쪽은 판단 전제 a1로 받는다.",
+   "note": "약한 목표(시행령이 이름을 든 간접비용으로는 들어가지 않는다)를 인정사실만으로 증명했다: 승계한 채무이지만 약정에 따른 것이 아니다. CostUnlawful 전체는 모든 포함 근거가 없다는 것까지 요구하는데, 법원은 제5호·제7호만 판단하고 파기환송했다. 비용 이름은 '취득자가 인수(승계)한 채무'로 옮겼다(원심 s15도 '승계한 채무'라 했고 대법원 s24도 '부담하게 된 채무'라 한다). (2027-01 강도 점검) 제7호의 준하는 비용이 아니라는 결론의 나머지 절반은 그 판단(s20)을 그대로 전제로 받아야만 서므로(순환) 목표에 넣지 않았다.",
    "same_case_doctrine": [
     "agreed_debt"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s16의 결론은 체납관리비가 제18조 제1항 제5호 또는 제7호의 간접비용에 해당하지 않는다는 것 그대로이고, 그 밖의 근거는 판단하지 않고 파기환송했다(s27)."
+    "reviewed": "2027-01"
    }
   }
  ]

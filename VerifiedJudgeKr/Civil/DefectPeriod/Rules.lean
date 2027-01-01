@@ -106,9 +106,6 @@ structure World where
   knew : Span
   /-- [평가][법리] 매도인이 그 부분을 취득하여 이전할 수 없음이 확실하게 된 사실을 매수인이 안 때(89다카17676). -/
   certain : Span
-  /-- 목적물의 그 하자가 발견된 때(사실). 매수인에게서 물건을 넘겨받은 사람이 발견한 것도 적는다. 매수인이 그것을 하자로 안 때인지는
-  말하지 않는다(그것은 `knew`). -/
-  discovered : Span := ⟨Option.none, Option.none⟩
   -- 도급
   /-- 일의 목적물. -/
   workKind : Option WorkKind
@@ -232,8 +229,7 @@ def StartBy (w : World) (d : Date) : Prop :=
   ((w.basis = some .encumbered ∨ w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧ w.knew.by_ = some d) ∨
   (w.basis = some .work ∧ (w.delivered.by_ = some d ∨ (w.deliveryNeeded = some false ∧ w.finished.by_ = some d)))
 
-/-- 기산점이 `d` 전에는 오지 않았다. 매매 목적물의 하자는 발견되기 전에 매수인이 알 수 없으므로, 그 하자가 발견된 날 전에는 제582조의
-"그 사실을 안 날"이 오지 않는다. 도급에서 완성된 목적물의 인도는 일의 완성보다 이를 수 없으므로, 인도를 요하는지
+/-- 기산점이 `d` 전에는 오지 않았다. 도급에서 완성된 목적물의 인도는 일의 완성보다 이를 수 없으므로, 인도를 요하는지
 모르더라도 일이 끝난 날 전에는 기산점이 오지 않는다(`StartBy`에는 이런 추론을 쓰지 않는다). -/
 def StartFrom (w : World) (d : Date) : Prop :=
   (w.basis = some .partialRight ∧
@@ -243,8 +239,7 @@ def StartFrom (w : World) (d : Date) : Prop :=
   ((w.basis = some .encumbered ∨ w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧
     w.knew.notBefore = some d) ∨
   (w.basis = some .work ∧
-    (w.delivered.notBefore = some d ∨ w.finished.notBefore = some d)) ∨
-  ((w.basis = some .saleDefect ∨ w.basis = some .kindDefect) ∧ w.discovered.notBefore = some d)
+    (w.delivered.notBefore = some d ∨ w.finished.notBefore = some d))
 
 /-- [법리 trial_run] 시운전·성능검사를 마쳐야 일이 끝나는 기계 제작·설치 도급에서 그 검사를 마치지 못했으면
 제670조의 기간은 진행하지 않는다(93다60632). -/
@@ -519,13 +514,6 @@ example : ¬ MerchantSale { World.base with
   · exact h
   · simp [World.base] at h
 
-/-- 하자가 발견된 날만으로는 기간이 지났다고 하지 않는다(매수인이 하자로 안 날이 아니다). -/
-example : ¬ Lapsed { World.base with
-    basis := some .saleDefect, discovered := onDay 20100101, demanded := onDay 20120101, sued := onDay 20120101 } := by
-  rintro (⟨s, e, n, hs, _⟩ | ⟨hb, _⟩)
-  · simp [StartBy, World.base, Span.none] at hs
-  · simp at hb
-
 /-- 반례: 달력에 없는 수(5월 99일)를 "행사하지 않은 날"의 증인으로 쓰지 못한다. -/
 example : ¬ NotExercisedBefore { World.base with
     demanded := onDay 20200601, sued := onDay 20200601 } 20200599 ∧ ¬ Past 20200110 20200601 6 := by
@@ -542,7 +530,7 @@ example : let w := { World.base with
     TimelyRuin w ∧ ¬ Timely w := by
   refine ⟨⟨rfl, rfl, onDay 20141201, 20141201, 20141201, 20150601, 20100101, 60, rfl, rfl, rfl, Or.inl rfl, by decide,
     ?_, by decide, ?_, by decide⟩, ?_⟩
-  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, Or.inl rfl⟩)))
+  · exact Or.inr (Or.inr (Or.inr ⟨rfl, Or.inl rfl⟩))
   · exact atLeast60_of_structure _ rfl rfl
   · rintro ⟨h, _⟩
     simp [NoRuin] at h

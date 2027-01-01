@@ -243,14 +243,13 @@
    "status": "proved",
    "proof": "obtain ⟨d, hd, hy⟩ := hf.f5\nhave h83 : 19830101 ≤ d := Nat.le_trans (by decide) (hy ▸ Nat.div_mul_le_self d 100 : 199102 * 100 ≤ d)\nexact ⟨d, hy, fun h => .pay h (newAct_of_date (by simp [hf.f1]) (by simp [decreeAllows, hf.f2]) h83) (.paid d hd)⟩",
    "model": "decreeBefore := some 18705\nacquisition := true\nkind := .auction\npaid := some 19910208",
-   "note": "처분이 전제한 시기를 말하는 구절은 없다. 취득시기가 경락대금 완납일(1991년 2월 중)이라는 결론을 그대로 증명했다. 사실은 원심 인정을 소개한 문장(s21)에 있고 대법원이 그 판단을 수긍했다(s22). 재경매명령 취소결정의 효력(s20)은 민사소송법의 문제여서 옮기지 않았다.",
+   "note": "처분이 전제한 시기를 말하는 구절은 없다. 취득시기가 경락대금 완납일(1991년 2월 중)이라는 결론을 그대로 증명했다. 사실은 원심 인정을 소개한 문장(s21)에 있고 대법원이 그 판단을 수긍했다(s22). 재경매명령 취소결정의 효력(s20)은 민사소송법의 문제여서 옮기지 않았다. 대법원은 재경매명령 취소결정의 효력(그래서 완납이 유효한지)도 이 쟁점에서 판단했는데(s16~s21) 증명은 유효한 완납을 사실로 받을 뿐이라 결론보다 약하다.",
    "same_case_doctrine": [
     "auction_paid",
     "by_law_transfer"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "결론 s22는 취득시기가 경락대금 완납일 1991. 2. 8.경이라는 원심(s21)을 수긍한 것이고 이 쟁점에서 판단한 것은 그것뿐이다. 각 호나 미완성·미확정 자산에 해당한다는 사정은 주장도 판단도 없다."
+    "reviewed": "2027-01"
    },
    "consistent_proof": "exact ⟨by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], by simp [model, World.base], ⟨19910208, by simp [model, World.base], by decide⟩⟩"
   }

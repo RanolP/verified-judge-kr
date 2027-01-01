@@ -112,6 +112,8 @@ namespace I3
 
 법원의 결론: 그 항목 때문에 처분이 (적어도 일부) 위법하다(가산·산입할 수 없거나 공제하여야 한다)
 [s16] 원문: "구 상속세법 제4조 제1항에 의하여 이 사건 상속세 과세가액에서 공제하여야 한다고 판단하였는바, 기록에 비추어 살펴보면, 원심의 이와 같은 사실인정과 판단은 정당하고"
+
+**미증명** (circular): "상속개시 당시 망인이 부담하고 있던 채무"(s16)라는 다툰 판단을 전제로 받으면 공제할 채무라는 목표(ResidentDeduction)가 그대로 나온다. 89누1490-2와 같은 까닭이다.
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
@@ -123,12 +125,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s16] 원문: "위 차용금 채무 11억 원은 이 사건 상속개시 당시 망인이 부담하고 있던 채무로서" -/
   a1 : w.owed = true
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ResidentDeduction w := by
-  simp only [ResidentDeduction, hf.f1]
-  exact ha.a1
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

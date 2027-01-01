@@ -23,18 +23,21 @@ namespace I1
 [s65] 원문: "권리를 행사하였다고 할 것이어서, 피고들의 본안전 항변은 이유 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s69] 원문: "목적물이 통상 갖출 것으로 기대되는 품질 내지 상태를 갖추지 못한 하자가 있는 경우에 해당한다고 할 것이고" -/
   f1 : w.basis = some .saleDefect
   /-- [s64] 원문: "위 내용증명우편에는 원고가 소외 회사 및 망인에게 이 사건 부동산에 매립되어 있는 폐기물을 제거해 줄 것을 요청하고, 소외 회사 및 망인이 적절한 조치를 취하지 않을 경우에는 손해배상을 청구하겠다는 취지의 내용이 기재되어 있는 사실은 앞서 본 바와 같고, 위 내용증명우편은 망인에게도 도달되었다고 추정되므로" -/
   f3 : w.demanded.by_ = some 20060831
-  /-- [s34] 원문: "2006. 8. 초순경 이 사건 부동산 지하에 폐콘크리트 9.221t과 건설폐토석 1.680t(이하 ‘이 사건 폐기물’이라 한다)이 매립되어 있는 것을 발견하고" -/
-  f4 : w.discovered.notBefore = some 20060801
 
-theorem holding (w : World) (hf : Findings w) : Timely w := by
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s34] 원문: "2006. 8. 초순경 이 사건 부동산 지하에 폐콘크리트 9.221t과 건설폐토석 1.680t(이하 ‘이 사건 폐기물’이라 한다)이 매립되어 있는 것을 발견하고, 2006. 8. 7.경 원고에게 그 사실을 통지하였다" -/
+  a1 : w.knew.notBefore = some 20060801
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Timely w := by
   refine ⟨by simp [NoRuin, hf.f1], 20060801, 20060831, 6, ?_, by decide, Or.inl hf.f3, ?_, by decide⟩
-  · simp [StartFrom, hf.f1, hf.f4]
+  · simp [StartFrom, hf.f1, ha.a1]
   · simp [AtLeast, hf.f1]
 
 #assert_no_extra_axioms holding
@@ -43,11 +46,11 @@ theorem holding (w : World) (hf : Findings w) : Timely w := by
 def model : World :=
   { World.base with
     basis := some .saleDefect
-    discovered := ⟨some 20060801, none⟩
+    knew := ⟨some 20060801, none⟩
     demanded := ⟨none, some 20060831⟩ }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

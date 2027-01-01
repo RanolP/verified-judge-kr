@@ -260,15 +260,14 @@
    ],
    "status": "proved",
    "model": "act := some .ietga\ncause := .gift\nbaseDate := 20110110\nasset := .other\ninsurancePolicy := true\npolicyUsed := some .premium\nwithdrawEnd := some 20110112\nannuityLower := some true",
-   "note": "계약자 변경일 2011. 1. 10.에 철회기간이 지나지 않았다는 것은 원심 인정이고 s22·s25가 받아들였다.",
+   "note": "계약자 변경일 2011. 1. 10.에 철회기간이 지나지 않았다는 것은 원심 인정이고 s22·s25가 받아들였다. 결론 문장(s25)은 처분이 적법하다는 원심 판단까지 수긍하고 법 제34조 제1항이 적용되지 않는다고도 했는데(s24), 목표는 옳은 기준으로 평가했다는 것까지다.",
    "same_case_doctrine": [
     "policy_highest_right"
    ],
    "goal": "w.special ≠ some true → PolicyValuedRight w",
    "proof": "intro hs\nobtain ⟨e, he, h1⟩ := hf.f6\nrefine ⟨.premium, hf.f7, hf.f5, hs, Or.inl ⟨hf.f8, Or.inl ⟨rfl, e, he, ?_⟩⟩⟩\nrw [hf.f3]\nexact h1",
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s25가 정당하다고 한 것은 납입보험료 상당액을 보험계약상 지위의 가액으로 본 것이 적법하다는 판단이고 목표도 그것이다. 결론 앞의 가정은 법리가 남겨 둔 \"특별한 사정\"을 드러낸 것이고, 이 판결에는 그런 사정의 주장도 판단도 없다."
+    "reviewed": "2027-01"
    }
   }
  ]

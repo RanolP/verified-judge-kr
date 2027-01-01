@@ -197,19 +197,11 @@
     "src": "s10",
     "quote": "원심의 위와 같은 사실인정과 판단은 정당하고"
    },
-   "findings": [
-    {
-     "name": "f1",
-     "src": "s10",
-     "quote": "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실",
-     "prop": "w.usedFor = [Use.exempt]",
-     "note": "그 재화·용역 전부의 쓰임을 말하는 구절이다. 원심판결은 월간지 기사의 제작·편집부서가 쓴 출력비·디자인비 등이고 광고용 필름은 광고주가 만들었으며 공통 인쇄비는 따로 안분했다고 인정했다(서울고등법원 2006누12137)."
-    }
-   ],
+   "findings": [],
    "model": "usedFor := [Use.exempt]",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : ExemptUse w := Or.inl (by simp [hf.f1])\nsimp [Barred, h]",
+   "proof": "have h : ExemptUse w := Or.inl (by simp [ha.a1])\nsimp [Barred, h]",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01",
@@ -229,7 +221,17 @@
       "promulgation": "16661"
      }
     ]
-   }
+   },
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s10",
+     "quote": "이 사건 매입세액은 면세사업에만 관련된 것으로서",
+     "prop": "w.usedFor = [Use.exempt]",
+     "note": "월간지 기사의 제작·편집에 썼다는 것은 인정사실이지만, 그 기사가 광고사업에도 쓰였는지(공통매입세액인지)가 다툰 점이라 면세사업에만 썼다는 말은 판단으로 받는다.",
+     "disputed": true
+    }
+   ]
   }
  ]
 }

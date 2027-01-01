@@ -249,7 +249,7 @@
     "in_kind"
    ],
    "status": "proved",
-   "proof": "exact fun h => h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩))))",
+   "proof": "exact fun h => h.2 (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))",
    "model": "booking := some .inKindContribution",
    "same_case_doctrine": [
     "in_kind"

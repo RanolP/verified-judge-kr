@@ -370,8 +370,8 @@ inductive Ref (w : World) : Date → Prop
   제14조의4②가 같은 제45조를 따르게 했다(2005두50 s27~s31). 비영업대금의 이익은 같은 조 9의2호다: 약정에 의한 이자지급일,
   약정이 없거나 그 전에 지급하면 지급일. -/
   | interest (d) (hi : w.item = .interest ∨ w.item = .interestExpense) (h : w.dueDate = some d) : Ref w d
-  /-- 소득세법 시행령 제45조 9의2호(비영업대금의 이익)를 이자를 대금으로 대체해 정산하기로 한 경우에 쓴 것이다. 그 정산일이 약정에 의한
-  이자지급일이고, 이자지급일의 약정이 없는 것으로 보아도 대체하는 날이 이자지급일이므로 어느 쪽이든 정산일이다.
+  /-- [법리 interestOffset, 2005두50 s32] 소득세법 시행령 제45조 9의2호(비영업대금의 이익)를 이자를 대금으로 대체해 정산하기로 한 경우에
+  쓴 것이다. 그 정산일이 약정에 의한 이자지급일이고(조문의 글이 아니라 해석이다), 이자지급일의 약정이 없는 것으로 보아도 대체하는 날이 이자지급일이므로 어느 쪽이든 정산일이다.
   법인에는 `interest`와 같은 조문(1998년 이전은 구 시행규칙 제14조의4②)으로 적용된다. -/
   | interestSettled (d) (hi : w.item = .interest) (ho : w.interestOffset = true) (h : w.offsetOn = some d) : Ref w d
   /-- 시행령 제70조①2호 단서: 지급이자를 결산에서 경과기간분으로 손금 계상하면 그 사업연도. -/
@@ -465,7 +465,8 @@ inductive InRule (w : World) : Prop
   | retainedReversal (hr : w.retainedLiability = true) (hg : w.goneByTransfer = true) : InRule w
   /-- 구 시행령 제38조②6호(사채할인발행차금은 사채발행기간 안의 매 사업연도에 균등액을 상각하여야 한다). 1994. 12. 31. 대통령령
   제14468호가 이 호를 없앴고 1995. 1. 1. 이후 개시하는 사업연도분부터 적용하므로(부칙 제2조) 1989~1994 사업연도로 한정한다.
-  조문은 앞 사업연도에 더 많이 손금산입한 것이 있는 경우를 따로 정하지 않는다. -/
+  조문은 앞 사업연도에 더 많이 손금산입한 것이 있는 경우를 따로 정하지 않는다. [법리 bondCatchUp, 2003두278 s11·s12] 제척기간이 지나
+  그것을 바로잡지 못하는 때에도 그 뒤 사업연도에는 법령에 따른 상각액을 손금에 넣는다. -/
   | bondDiscount (hb : w.bondDiscountIn = true) (hv : NameIn w 1989 1994) : InRule w
   /-- 법 제42조①(1999~)과 [법리 markdownIgnored, 2007두19683 s8, 2013두25344]: 기업회계기준에 따른 현재가치 평가로 부채의 장부가액을
   줄였어도 법인세에서는 평가 전 가액이 장부가액이다. 그 부채를 평가 전 장부가액보다 적게 갚고 정산하면 그 차액에 해당하는 남은 평가차액은
@@ -509,17 +510,19 @@ inductive OutRule (w : World) : Prop
   | installmentNotDue (hc : w.saleCost = some .commission) (hn : w.installmentNotDue = true) (hv : NameIn w 1975 1994) :
       OutRule w
   /-- 시행령 제19조 1호(손비는 "판매한 상품"의 매입가액)와 제68조①1호(판매로 인한 손금은 그 상품을 인도한 날): 상품을 사려고
-  선급금을 주었더라도 그 상품을 공급받지 못했으면 판매하거나 인도한 상품이 없으므로 매입가액이 손금이 되지 않는다(2007두1439 s17도 같다).
+  선급금을 주었더라도 그 상품을 공급받지 못했으면 대응하는 수익이 없어 매입가액이 손금이 되지 않는다([법리 advanceNotCost, 2007두1439 s17]).
   선급금 채권의 대손은 말하지 않는다. -/
   | notSupplied (hc : w.saleCost = some .goodsAdvance) (h : w.notSupplied = true) : OutRule w
   /-- 구법 제17조②과 구 시행규칙 제14조 1호(1975. 3. 3.~1987. 12. 30.의 문언): 인도하지 않은 제품은 대금의 일부를 받고 "당해 물품"을 보관하고 있는 때에만
-  인도할 수 있는 상태다. 아직 어느 제품인지 특정되지 않았으면 당해 물품을 보관한다고 할 수 없다. 1987. 12. 31. 개정으로
+  인도할 수 있는 상태다. [법리 unspecifiedStock, 81누347 s13] 아직 어느 제품인지 특정되지 않았으면 당해 물품을 보관한다고 할 수 없다. 1987. 12. 31. 개정으로
   "그에 상당한 물품"이 되었으므로 그 전에 끝난 사업연도에만 쓴다. -/
   | notReady (hi : w.item = .goods) (hs : w.endStock = true) (hu : w.unspecified = true)
       (hv : ∃ s, w.yStart = some s ∧ 19750303 ≤ s) (he : ∃ e, w.yEnd = some e ∧ e < 19871231) : OutRule w
   /-- 구법 제17조①과 [법리 priorError, 83누11 s12, 90누943 s10, 2003두6870 s12·s13]: 앞 사업연도에 잘못 계상한 것(과대 계상한 익금,
-  가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다. -/
-  | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) : OutRule w
+  가공의 채권)은 그 앞 사업연도의 소득금액을 바로잡을 일이고, 뒤 사업연도의 손금이나 익금 공제가 아니다.
+  기업회계를 우선하게 된 1995 사업연도부터는 [법리 gaapPriorError] 구 시행령 제37조의2①5호가 전기오류수정손익을 기업회계 우선에서 뺀다. 이 호는
+  1996 사업연도부터 적용되므로(2005두50 s14) 1995 사업연도는 뺀다. 기수로만 적힌 사업연도가 1995년인지는 가려내지 못한다(한계). -/
+  | priorError (e n) (he : w.errorName = some e) (hn : w.yName = some n) (hlt : e < n) (hg : n ≠ 1995) : OutRule w
   /-- [법리 mergerSwap, 2008두2330 s13~s15] 합병으로 합병구주가 합병신주로 바뀐 때 신주의 시가가 구주의 취득가액에 못 미쳐도
   그 차액은 평가차손일 뿐 손금이 아니다. 근거가 전부 개정 전 구 법인세법에 손금산입 규정이 없다는 것도 들므로 1998. 12. 31.까지의 합병에만 쓴다. -/
   | mergerSwap (d c k p) (hm : w.mergerSwapOn = some d) (hv : d < 19990101) (hc : w.swapOldCost = some c) (hk : w.swapShares = some k)

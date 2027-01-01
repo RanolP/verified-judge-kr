@@ -147,7 +147,7 @@ structure World where
   claim : Option Claim := none
   -- 지급 법인과의 관계가 주주일 뿐이라고 적혀 있는가(판결문 표현 "주주에 불과한")
   onlyShareholder : Option Bool := none
-  -- 계약이 깨져 잃은 것의 액수: 법원이 믿은 자료에 적힌 손해액, 또는 사실로 인정된 가치하락액
+  -- 그 계약이 깨져 현실적으로 입은 손해의 액수. 무엇이 현실적인 손해인지는 법원의 평가여서 전제로 받을 때는 판단으로 받는다
   creditedLoss : Option Won := none
   -- 그 계약이 깨져 손해배상으로 받은 금액
   received : Option Won := none

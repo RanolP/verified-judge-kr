@@ -257,19 +257,12 @@
      "disputed": true
     }
    ],
-   "goal": "ResidentDeduction w",
-   "doctrines_used": [
-    "certain_debt"
-   ],
-   "status": "proved",
-   "proof": "simp only [ResidentDeduction, hf.f1]\nexact ha.a1",
+   "status": "unproved",
    "model": "item := .debt\nowed := true",
-   "note": "피상속인이 거주자인지 말하는 문장이 없어 약한 목표(ResidentDeduction w)로 증명했다. 구 상속세법 제4조 제1항 원문은 대조하지 못했다. 차용 상대방이 개인(소외 2·3·4)이어서 item은 금융기관 대출이 아닌 .debt로 했다. (2027-01 강도 점검) 상속개시 당시 부담하고 있었다는 것은 차용 사실에서 나아간 원심의 판단이라 판단 전제로 옮겼다.",
+   "note": "피상속인이 거주자인지 말하는 문장이 없어 약한 목표(ResidentDeduction w)로 증명했다. 구 상속세법 제4조 제1항 원문은 대조하지 못했다. 차용 상대방이 개인(소외 2·3·4)이어서 item은 금융기관 대출이 아닌 .debt로 했다. (2027-01 강도 점검) 상속개시 당시 부담하고 있었다는 것은 차용 사실에서 나아간 원심의 판단이라 판단 전제로 옮겼다. (2027-01 검토) 미증명(순환)으로 내렸다.",
    "same_case_doctrine": [],
-   "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "s16이 판단한 것은 이 차용금이 구 상속세법 제4조 제1항의 공제될 채무라는 것뿐이고, 피상속인이 비거주자라는 사정은 주장도 판단도 없다."
-   }
+   "unproved_kind": "circular",
+   "unproved_reason": "\"상속개시 당시 망인이 부담하고 있던 채무\"(s16)라는 다툰 판단을 전제로 받으면 공제할 채무라는 목표(ResidentDeduction)가 그대로 나온다. 89누1490-2와 같은 까닭이다."
   }
  ]
 }

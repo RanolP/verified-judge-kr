@@ -134,7 +134,7 @@ inductive ActualOwner (w : World) : Prop
   | paidBuyer (h : w.holding = some .paidBuyer) (d : Date) (hp : w.balancePaidDate = some d) (hd : d ≤ w.taxDate)
   | built (h : w.holding = some .builtAsOwner)
   /-- [법리 acquisition_time] 사실상 소유자가 되는 때는 취득세의 취득 시기를 준용한다(94누13831). 시행령 제73조 제10항 단서:
-  매립으로 원시취득하는 토지는 준공 전 사용허가일이 취득일이다. -/
+  매립으로 원시취득하는 토지는 준공 전 사용허가일이 취득일이다. [법리 reclaimed_acquisition] 매립 원시취득에도 준용한다(98두14549). -/
   | reclaimed (h : w.holding = some .reclaimer) (d : Date) (hp : w.usePermitDate = some d) (hd : d ≤ w.taxDate)
   /-- [법리 reclaimed_land_owner] 한국농어촌공사(옛 농어촌진흥공사)가 매립지의 소유권을 취득했으면 국고로 사업비를 대고 국가가
   감독하더라도 소유권은 공사에 있다(98두17623, 2023두37315). 소유권 취득은 공유수면 관리 및 매립에 관한 법률 제46조 제1항에 따라
@@ -156,7 +156,8 @@ inductive ActualOwner (w : World) : Prop
   | reRegistered (h : w.holding = some .reRegisteredAfterTrust)
   /-- [법리 hyanggyo_property] 97누4203 -/
   | hyanggyo (h : w.holding = some .hyanggyoFoundation)
-  /-- [법리 paid_means_transfer] 잔금을 다 받기 전의 매도인(93누22043, 98두11458). 대금의 일부인 융자금 부분이 과세기준일 뒤에야
+  /-- [법리 paid_means_transfer] 잔금을 다 받기 전의 매도인(93누22043, 98두11458).
+  [법리 loan_part_unpaid] 대금의 일부인 융자금 부분이 과세기준일 뒤에야
   지급되기 시작했으면 과세기준일에는 잔금이 다 지급되지 않은 것이다. 매수인이 먼저 입주했는지는 묻지 않는다. -/
   | unpaidSeller (h : w.holding = some .seller) (hp : w.loanPartOfPrice = some true) (d : Date)
       (hd : w.loanPartPaidFrom = some d) (ht : w.taxDate < d)

@@ -405,9 +405,11 @@ def ActualTaxable (w : World) : Prop :=
   ActualChargeable w ∨ ActualDividend w ∨ (BenefitIncome w ∧ ¬ ActualExempt w)
 
 /-- 본문 요건을 갖추었어도 처분을 할 수 없게 하는 사유. 사유마다 근거는 그 정의에 있다.
+직무를 수행하지 못한 대표자·임원(`Excluded`)은 넣지 않는다. 그 법리는 귀속불분명·추계 소득을 대표자에게 돌리거나 임원 상여로 할 때만 막고,
+같은 사람에 대한 배당처분이나 실제로 귀속된 소득의 처분까지 막지는 않는다(90누7289 s12).
 [법리 in_kind] 현물출자 고평가로 생긴 익금산입액은 교환차익 등이 증명되지 않으면 사외유출이 아니다(2024두37008 s20). -/
 def Blocked (w : World) : Prop :=
-  Excluded w ∨ DeemingBarred w ∨ Voided w ∨ InKindRetention w ∨
+  DeemingBarred w ∨ Voided w ∨ InKindRetention w ∨
   (w.disposed = some .dividend ∧ ¬ DividendAllowed w) ∨ ¬ PersonalDisposalAllowed w
 
 /-- 상여·배당·기타소득 처분(과 그에 따른 과세)이 유지될 수 있다: 본문 요건을 갖추고 `Blocked`의 사유가 없다.
@@ -475,6 +477,6 @@ example : (∀ (w : World) (a b : Option Bool),
 /-- 법률 제4804호 뒤의 법에 근거한 처분은 위헌결정의 범위 밖이고, 주주가 아닌 사람에 대한 상여는 관리명령만으로 막히지 않는다. -/
 example : ¬ Voided { deemedByDisposition := some true, lawBefore := some 5581 } ∧
     Upheld { position := some .officer, gain := some .freeAsset, disposed := some .bonus, managementOrder := some true } := by
-  simp [Voided, Upheld, Blocked, Excluded, DeemingBarred, InKindRetention, PersonalDisposalAllowed, Chargeable, Outflowed, Insider, Received]
+  simp [Voided, Upheld, Blocked, DeemingBarred, InKindRetention, PersonalDisposalAllowed, Chargeable, Outflowed, Insider, Received]
 
 end VJK.CIT.Disposition

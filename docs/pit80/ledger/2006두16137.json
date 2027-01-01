@@ -238,18 +238,19 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "omitted_expense"
+    "own_expense_burden"
    ],
    "status": "proved",
    "goal": "NoExpenseEstimate w",
    "proof": "exact ⟨hf.f1, Or.inr hf.f2⟩",
    "model": "revenueByAudit := true\nextraExpenseUnproven := true",
    "same_case_doctrine": [
-    "omitted_expense"
+    "own_expense_burden"
    ],
    "strength": {
     "reviewed": "2027-01"
-   }
+   },
+   "note": "누락수입의 대응 경비가 이미 신고한 총손금에 들어 있다고 보는 법리(omitted_expense)의 사건이 아니다. 신고된 소득이 없는 대금업이고, 법원은 경비가 원고의 지배영역 안에 있고 발생이 경험칙상 명백하지도 않다는 이유를 따로 들었다(s25~s27)."
   }
  ]
 }

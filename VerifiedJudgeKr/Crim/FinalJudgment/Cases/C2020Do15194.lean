@@ -39,7 +39,7 @@ structure Findings (w : World) : Prop where
   f6 : w.prosecutorIndicted = some true
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.noticeObjected = none
-  /-- [s21] 원문: "제1심 판시 범죄사실 제1항 기재 부분은 이미 통고처분이 이루어진 범칙행위에 대한 것으로서" -/
+  /-- [s15] 원문: "제1심 판시 범죄사실 제1항 기재 범행과 관련해서「경범죄 처벌법」제3조 제1항 제39호 무전취식으로 통고처분을 하였다" -/
   f8 : w.noticeActCharged = some true
   /-- [s15] 원문: "같은 날 05:30 무렵 저지른 제1심 판시 범죄사실 제1항 기재 범행" -/
   f9 : w.act = some (.dates 20200223 20200223)

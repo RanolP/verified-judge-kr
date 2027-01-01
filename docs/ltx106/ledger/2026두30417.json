@@ -277,14 +277,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "permit_at_base_date"
+   ],
    "status": "proved",
    "goal": "¬ w.completed → ¬ BuildingExists w",
    "proof": "intro hc h\nrcases h with h | ⟨⟨p, hp, hle⟩, _⟩\n· exact hc h\n· rw [hf.f1] at hp; injection hp with hp; subst hp\n  rw [hf.f2] at hle; exact absurd hle (by decide)",
    "model": "permitDate := some 20221102\ntaxDate := 20220601",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "permit_at_base_date"
+   ],
    "strength": {
-    "goal_matches": "s35의 결론은 과세기준일에 건축허가가 없어 공장용 건축물의 부속토지가 아니라는 것이다. 그때 완공된 건축물이 있었다는 주장도 판단도 없다(s27-s36). 정당한 사유가 있어도 달리 보지 않는다는 판단(s35)은 규칙에 예외가 없는 것으로 들어 있다.",
     "basis_law": [
      {
       "law": "지방세법 시행령",
@@ -294,7 +297,8 @@
      }
     ],
     "reviewed": "2027-01"
-   }
+   },
+   "note": "결론 문장(s35)은 공장용 건축물의 부속토지가 아니어서 분리과세를 적용할 수 없다는 데까지 말한다. 이 증명은 완공된 건축물이 없다는 가정 아래 과세기준일에 건축물이 없다는 데까지다."
   }
  ]
 }

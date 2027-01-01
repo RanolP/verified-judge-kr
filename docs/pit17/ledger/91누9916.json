@@ -218,14 +218,13 @@
    "status": "proved",
    "goal": "BonusExcluded w",
    "proof": "exact Or.inr (Or.inl ⟨Or.inr ⟨hf.f1, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩, Or.inl (Or.inl ⟨_, hf.f2, by decide⟩)⟩)",
-   "note": "무상주에는 합병차익 1억 원 전입분도 섞여 있다. 그 부분도 같은 법리(자본전입 무상주)이나 재원 값은 하나만 적었다.",
+   "note": "무상주의 재원에는 합병차익 1억 원 전입분도 섞여 있다(s8). 이 증명은 재평가적립금 전입분의 액면가액이 소요된 금액에 들지 않는다는 데까지여서, 무상주 전부를 말한 결론보다 좁다.",
    "model": "bonusSource := some .revaluationUnspecified\ndate := some 19880930",
    "same_case_doctrine": [
     "actual_outlay"
    ],
    "strength": {
-    "reviewed": "2027-01",
-    "goal_matches": "파기 사유(s27·s28)는 무상주의 액면가액이 주식 취득에 소요된 금액에 든다고 본 것뿐이고 목표가 그것이다. 법원은 재원을 재평가적립금 등이라고만 하고 합병차익분을 나누지 않았다(s26)."
+    "reviewed": "2027-01"
    }
   }
  ]

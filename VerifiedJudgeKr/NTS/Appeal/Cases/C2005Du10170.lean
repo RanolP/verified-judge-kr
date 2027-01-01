@@ -23,7 +23,7 @@ namespace I1
 [s17] 원문: "따로 전심절차를 거치지 아니하였다 하더라도 위 각 법인세 부분에 관한 이 사건 소가 부적법하다고 볼 수 없다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "1998년도, 1999년도 및 2001년도 귀속 법인세에 관한 이 사건 2002. 10. 2.자 증액경정처분" -/
   f1 : w.tax = .national
@@ -37,11 +37,14 @@ structure Findings (w : World) : Prop where
   f5 : (w.claim .tribunal).made = false
   /-- [s15] 원문: "위 2002. 10. 2.자 증액경정처분에 의하여 증액된 세액을 다시 증액하는 내용의 이 사건 증액재경정처분" -/
   f6 : w.priorPair = some .raised
-  /-- [s16] 원문: "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바" -/
-  f7 : w.pleaCarried = true
 
-theorem holding (w : World) (hf : Findings w) : ExhaustOk w := by
-  exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inr hf.f7) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s16] 원문: "원고가 2002. 10. 2.자 경정처분에 불복하여 국세심판원 심판을 청구하면서 주장한 위법사유는 ‘분식회계로 인한 지급이자, 상여 등의 누락 및 가공 매출에 대한 손금산입 및 익금불산입’으로서 원고가 이 사건 소를 통하여 그 취소를 구하는 2003. 5. 1.자 증액재경정처분에 대하여 주장하는 위법사유와 공통된다는 것인바" -/
+  a1 : w.commonGround
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ExhaustOk w := by
+  exact exhaustOk_of_excused w (.superseding hf.f3 hf.f2 (Or.inl ha.a1) (by simp [IndependentPair, hf.f6]) (by simp [hf.f6]))
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +54,10 @@ def model : World :=
     priorMerits := true
     supersedes := true
     priorPair := some .raised
-    pleaCarried := true }
+    commonGround := True }
 
-theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

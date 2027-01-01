@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : w.disposed = some .bonus
 
 theorem holding (w : World) (hf : Findings w) : ¬ Upheld w := by
-  exact fun h => h.2 (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f1⟩))
+  exact fun h => h.2 (Or.inl ⟨hf.f2, Or.inr hf.f1⟩)
 
 #assert_no_extra_axioms holding
 

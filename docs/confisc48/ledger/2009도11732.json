@@ -320,7 +320,7 @@
    "status": "proved",
    "proof": "have h : ¬ NexusOk w := by simp [NexusOk, hf.f2]\nexact ⟨not_confiscable_of_nexus w h, not_collectible_of_nexus w h⟩",
    "model": "basis := .attorney116\ncrimeFact := some .notInFindings",
-   "note": "World의 몫은 원심이 추징한 615만 원이다. 법원은 공소제기되지 않은 사실이라는 이유(s17)를 들었으나 이 사건에 관한 사실 구절은 범죄사실에 없다는 것뿐이라 그것만 썼다. 기대는 법리의 출처(2016도16170)는 이 판결보다 뒤다.",
+   "note": "World의 몫은 원심이 추징한 615만 원이다. 법원은 공소제기되지 않은 사실이라는 이유(s17)를 들었으나 이 사건에 관한 사실 구절은 범죄사실에 없다는 것뿐이라 그것만 썼다. 기대는 법리의 출처(2016도16170)는 이 판결보다 뒤다. 그 법리의 다른 판결은 형법 제134조와 마약류관리법 제67조만 말하고, 변호사법의 추징으로 넓힌 걸음은 이 판결(s20~s24)뿐이라 독립 근거로 세지 않는다.",
    "same_case_doctrine": [],
    "strength": {
     "reviewed": "2027-01"

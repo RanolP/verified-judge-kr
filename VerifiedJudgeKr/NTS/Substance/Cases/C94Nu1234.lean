@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 과세처분이 위법하다
 [s11] 원문: "실질과세의 원칙에 위반되어 위법"
 
-이 판결이 스스로 세운 법리로 증명함: rescission_reverts, seizure_relative
+이 판결이 스스로 세운 법리로 증명함: rescission_reverts, reverted_auction_income, seizure_relative
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/

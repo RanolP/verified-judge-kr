@@ -2047,13 +2047,15 @@
    "model": "schedule := some .periodic\nrecipients := some .byJob\nproRata := some true\nbasePayShare := some true",
    "doctrines_used": [
     "regular_any_interval",
+    "uniform_tenure",
     "regular_bonus",
     "prorata_fixed"
    ],
    "status": "proved",
    "same_case_doctrine": [
     "prorata_fixed",
-    "regular_any_interval"
+    "regular_any_interval",
+    "uniform_tenure"
    ],
    "strength": {
     "reviewed": "2027-01"

@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "소득세법 제21조 제1항 제10호" -/
   f1 : w.era.isSome = true
-  /-- [s10] 원문: "근로계약의 효과로 발생하는 채무" -/
+  /-- [s14] 원문: "근로계약의 효과로 지급되는 퇴직금" -/
   f2 : w.origin = some .contract
   /-- [s10] 원문: "퇴직원금" -/
   f3 : w.claim = some .retirementPay

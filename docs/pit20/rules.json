@@ -32,7 +32,8 @@
   "¬ ContractDamages w",
   "¬ RelatedPartyBenefit w",
   "¬ PaidForLabor w",
-  "¬ w.specialCircumstance → DividendIncome w"
+  "¬ w.specialCircumstance → DividendIncome w",
+  "BusinessIncome w ∧ ¬ InterestIncome w"
  ],
  "conclusion_ko": {
   "lawful": "과세(원천징수)의 소득 구분이 적법하다",
@@ -260,10 +261,10 @@
    "grounds": [
     {
      "case": "2018두128",
-     "quote": "법인의 출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰다면 특별한 사정이 없는 한",
+     "quote": "법인의 출자자가 사외유출된 법인의 소득을 확정적으로 자신에게 귀속시켰다면 특별한 사정이 없는 한 이러한 소득은 주주총회 결의 여부, 배당가능이익의 존부, 출자비율에 따라 지급된 것인지 여부 등과 관계없이 출자자에 대한 배당소득에 해당하는 것으로 추인할 수 있다",
      "scope": "full",
      "file": "세무/대법원/대법원_2018-12-13_2018두128.md",
-     "note": "이어서 \"출자자에 대한 배당소득에 해당하는 것으로 추인할 수 있다\"고 하고 외국법인 1인 주주에게 적용했다"
+     "note": "외국법인 1인 주주에게 적용했다"
     },
     {
      "case": "2003두1059",

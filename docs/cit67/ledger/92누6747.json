@@ -128,7 +128,7 @@
     "third_party_attribution"
    ],
    "status": "proved",
-   "proof": "exact fun h => h.2 (Or.inr (Or.inl ⟨hf.f2, Or.inr hf.f1⟩))",
+   "proof": "exact fun h => h.2 (Or.inl ⟨hf.f2, Or.inr hf.f1⟩)",
    "model": "fundUse := some .companyDebt\ndisposed := some .bonus",
    "same_case_doctrine": [],
    "note": "회사채무 변제에 쓴 돈은 채권자에게 귀속이 밝혀진 것이라 귀속불분명 단서의 대표자 상여가 설 수 없다.",

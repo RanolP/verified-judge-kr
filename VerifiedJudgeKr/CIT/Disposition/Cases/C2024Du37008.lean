@@ -36,7 +36,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.exchangeGain
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Upheld w := by
-  exact fun h => h.2 (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩))))
+  exact fun h => h.2 (Or.inr (Or.inr (Or.inl ⟨hf.f1, ha.a1⟩)))
 
 #assert_no_extra_axioms holding
 

@@ -59,8 +59,8 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : w.errorName = some 1983 → Outside w := by
   intro h
-  obtain ⟨n, hn, h1, _⟩ := hf.f1
-  exact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1))
+  obtain ⟨n, hn, h1, h2⟩ := hf.f1
+  exact Or.inr (.priorError _ _ h hn (Nat.lt_of_lt_of_le (by decide) h1) (by omega))
 
 #assert_no_extra_axioms holding
 

@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   f7 : w.transferDate = 19861202
 
 theorem holding (w : World) (hf : Findings w) : ¬ Taxable44 w := by
-  exact not_taxable44_of_noTransfer w (noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4]))
+  exact not_taxable44_of_noTransfer w (noTransfer_of_rescinded w hf.f1 hf.f2 (by simp [hf.f3, hf.f4]) (by simp [hf.f3]))
 
 #assert_no_extra_axioms holding
 

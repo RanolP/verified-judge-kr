@@ -451,11 +451,13 @@
    "goal": "ExcessOverNetBarred w",
    "proof": "exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),\n  2431933071, 268623126, hf.f8, hf.f9, by decide⟩",
    "doctrines_used": [
-    "closed_original"
+    "closed_original",
+    "net_increase"
    ],
    "model": "originalForm := some .assessment\noriginalOn := some 20101215\nappealedOriginal := some false\nincreaseOn := some 20120302\nincreaseWithinThreeYears := some false\nsuitAmount := some 2431933071\nnetIncrease := some 268623126",
    "same_case_doctrine": [
-    "closed_original"
+    "closed_original",
+    "net_increase"
    ],
    "strength": {
     "reviewed": "2027-01",

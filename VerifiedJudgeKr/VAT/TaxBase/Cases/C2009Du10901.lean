@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "그 부가가치세를 징수당한 사실" -/
   f3 : w.customsCollected = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Included w := by
-  simp [Included, hf.f1, hf.f2, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ImportPartOut w := by
+  exact ⟨hf.f1, by simp [Included, hf.f1, hf.f2, hf.f3]⟩
 
 #assert_no_extra_axioms holding
 
