@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 없다(공소기각 사유)
 [s17] 원문: "이 사건 교통사고를 교통사고처리 특례법 제3조 제2항 단서 제1호의 안전표지가 표시하는 지시위반 사고에 해당한다고 볼 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: junction_sign
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -34,22 +36,25 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "교통사고처리 특례법 제3조 제2항 단서 제1호의 안전표지가 표시하는 지시위반 사고" -/
   f4 : w.raised = some [.clause .sign]
   /-- [s15] 원문: "진로변경을 금지하는 내용의 안전표지가 설치되지 아니한 이 사건 교차로 내에서 진로변경을 시도하다가" -/
-  f5 : w.disobeyedSigns = []
+  f5 : ∀ k, k ∈ w.disobeyedSigns → k = .beforeJunction
 
 theorem holding (w : World) (hf : Findings w) : RaisedGroundsFail w := by
   refine ⟨_, hf.f4, by simp, ?_⟩
   intro g hg hm
   simp at hg
   subst hg
-  obtain ⟨k, hk, _⟩ := hm.2.1
-  simp [hf.f5] at hk
+  obtain ⟨k, hk, hs⟩ := hm.2.1
+  have h := hf.f5 k hk
+  subst h
+  exact hs
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    raised := some [.clause .sign] }
+    raised := some [.clause .sign]
+    disobeyedSigns := [.beforeJunction] }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

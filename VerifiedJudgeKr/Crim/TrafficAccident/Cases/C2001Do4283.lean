@@ -25,12 +25,14 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: waiver_proxy
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "피고인에게 합의서를 작성·교부한 사실, 피고인이 위 합의서를 수사기관에 제출한 사실" -/
   f1 : ({ who := .proxy, stage := .beforeIndictment } : Waiver) ∈ w.waivers
   /-- [판결문 전체] 해당 표기가 없다. -/
   f2 : w.raised = none
+  /-- [s7] 원문: "피해자의 치료비 전액을 부담하는 조건으로 더 이상 민·형사상 문제삼지 아니하기로 합의하고 피고인으로부터 일부 합의금 명목으로 150만 원을 수령하면서 피고인에게 합의서를 작성·교부한 사실" -/
+  f3 : w.victimUnconscious = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -40,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a2 : w.authorized ({ who := .proxy, stage := .beforeIndictment } : Waiver)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Consented w := by
-  exact ⟨_, hf.f1, by simp, ha.a1, Or.inr ⟨rfl, ha.a2⟩⟩
+  exact ⟨_, hf.f1, by simp, ha.a1, Or.inr ⟨rfl, ha.a2, by simp [CanDecide, hf.f3]⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +54,7 @@ def model : World :=
     authorized := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

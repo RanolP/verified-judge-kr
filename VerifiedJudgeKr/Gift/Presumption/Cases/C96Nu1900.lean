@@ -25,24 +25,26 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: fund_presumption
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제29조의2" -/
   f1 : w.statute = .inheritanceTaxAct
   /-- [s9] 원문: "원고가 이 사건 토지를 매수한 대금" -/
   f2 : w.fundKind = .acquisition
+  /-- [s9] 원문: "취득할 당시 별다른 직업이 없고" -/
+  f3 : w.regularJob = some false
+  /-- [s9] 원문: "부동산이나 예금을 보유하고 있지 않았던" -/
+  f4 : w.hasAssets = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "취득할 당시 별다른 직업이 없고 부동산이나 예금을 보유하고 있지 않았던" -/
-  a1 : ¬ w.ownMeans
   /-- [s9] 원문: "원고의 남편인 소외인은 콘크리트 타일 등의 제조업을 영위하여 왔고 전국 각지의 부동산을 수회 취득하는 등의 거래를 해오고 있는 등 상당한 재력이 있었다고 인정" -/
   a2 : w.donorWealth
   /-- [s9] 원문: "원고가 이 사건 토지를 매수한 대금은 그 출처가 불분명한 것" -/
   a3 : ¬ w.sourceExplained
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : FundPresumed w := by
-  exact ⟨ha.a1, ha.a3, ha.a2⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : FundTaxable w := by
+  exact Or.inl ⟨Or.inl ⟨hf.f3, Or.inr hf.f4⟩, ha.a3, ha.a2⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +52,12 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : FundPresume
 def model : World :=
   { World.base with
     statute := .inheritanceTaxAct
+    regularJob := some false
+    hasAssets := some false
     donorWealth := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

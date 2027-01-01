@@ -502,34 +502,55 @@
       "src": "s15",
       "quote": "원심이 그 채택 증거들을 종합하여 판시 각 사실을 인정한 후"
      },
-     "note": "수수료를 토지로 받았다. 받을 때의 시가를 받은 금액으로 본 것은 원심의 판단이다(a45)."
-    }
-   ],
-   "assessments": [
+     "note": "수수료를 토지로 받았다. 받은 때의 시가를 받은 금액으로 본 것(a45)은 원심의 판단이고 상고심에서 다투어지지 않았다(s8~s14의 쟁점은 한도를 넘는 약정의 효력뿐이다)."
+    },
     {
-     "name": "a1",
-     "src": "a44",
-     "quote": "이 사건 매매의 중개수수료의 최고한도액은 8,388,000원",
-     "prop": "w.capStated = some 8388000",
+     "name": "f5",
+     "src": "a18",
+     "quote": "위의 부동산들을 932,000,000원에 매도",
+     "prop": "w.salePrice = some 932000000",
      "accepted": {
       "how": "affirmed",
       "src": "s15",
-      "quote": "한도를 초과하는 범위 내에서 무효라는 전제 아래"
+      "quote": "원심이 그 채택 증거들을 종합하여 판시 각 사실을 인정한 후"
+     }
+    },
+    {
+     "name": "f6",
+     "src": "a17",
+     "quote": "2003. 1. 14.",
+     "prop": "w.actDate = some 20030114",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s15",
+      "quote": "원심이 그 채택 증거들을 종합하여 판시 각 사실을 인정한 후"
      },
-     "note": "매매대금 932,000,000원에 조례의 상한요율을 곱한 값이다."
+     "note": "a18로 이어지는 매매계약의 날이다"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
     "excess_void"
    ],
-   "model": "object := some .realEstate\ndealRole := some .intermediary\nstage := some .forming\nfeeReceived := some 34840000\ncapStated := some 8388000",
+   "model": "object := some .realEstate\ndealRole := some .intermediary\nstage := some .forming\nfeeReceived := some 34840000\nsalePrice := some 932000000\nactDate := some 20030114",
    "status": "proved",
-   "note": "한도를 넘는 약정이 그 범위에서 무효라는 법리 자체는 규칙 ExcessVoid의 정의에 들어 있다 대법원 판결에 없는 액수를 원심에서 채웠다: 중개한 사실(a19), 받은 수수료의 가액과 한도액(a44).",
+   "note": "한도를 넘는지는 법원이 말한 한도액이 아니라, 거래가액의 0.9%를 넘지 못하게 한 옛 시행규칙 제23조의2 제1항에서 끌어냈다. 수수료의 가액과 매매대금·날짜는 원심이 인정한 사실이다.",
    "same_case_doctrine": [
     "excess_void"
    ],
    "goal": "ExcessVoid w",
-   "proof": "exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), 34840000, Or.inr hf.f4, Or.inl ⟨8388000, ha.a1, by decide⟩⟩"
+   "proof": "exact ⟨objectOk_of w hf.f1 (by simp [Obj.Covered]), Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), 34840000, Or.inr hf.f4, Or.inr (Or.inr ⟨932000000, 20030114, hf.f5, hf.f6, by decide, by decide, by decide⟩)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부동산중개업법 시행규칙",
+      "article": "제23조의2 제1항",
+      "quote": "그 한도는 매매·교환의 경우에는 거래가액에 따라 0.15%(위 개정 후에는 0.2%)에서 0.9% 이내로 하도록",
+      "via": "2000다54406 s17"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

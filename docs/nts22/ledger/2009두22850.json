@@ -160,19 +160,29 @@
      "src": "s15",
      "quote": "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게",
      "prop": "w.tax = some .capitalGains"
+    },
+    {
+     "name": "f4",
+     "src": "s11",
+     "quote": "그 징수를 위하여 확정신고기한 전에 한 이 사건 납세고지",
+     "prop": "w.collectedBeforeFinalDue = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PreliminaryCollectible w",
-   "proof": "exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2⟩",
+   "proof": "exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2, hf.f4⟩",
    "doctrines_used": [
     "prelim_collect"
    ],
-   "model": "preliminaryReturnOn := some 20080131\nunpaidByPreliminaryDue := some true\ntax := some .capitalGains",
+   "model": "preliminaryReturnOn := some 20080131\nunpaidByPreliminaryDue := some true\ntax := some .capitalGains\ncollectedBeforeFinalDue := some true",
    "same_case_doctrine": [
     "prelim_collect"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s11)은 확정신고기한 전에 한 납세고지가 적법한지뿐이다. 고지서의 기재는 s19-s20이, 확정신고 뒤의 효력은 s13-s16이 따로 판단한다."
+   }
   },
   {
    "id": "2009두22850-2",
@@ -214,19 +224,29 @@
      "src": "s15",
      "quote": "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게",
      "prop": "w.tax = some .capitalGains"
+    },
+    {
+     "name": "f6",
+     "src": "s11",
+     "quote": "그 징수를 위하여 확정신고기한 전에 한 이 사건 납세고지",
+     "prop": "w.collectedBeforeFinalDue = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "PreliminarySurvives w",
-   "proof": "exact ⟨hf.f5, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩",
+   "proof": "exact ⟨hf.f5, hf.f6, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩",
    "doctrines_used": [
-    "prelim_collect"
+    "prelim_survives"
    ],
-   "model": "preliminaryBase := some 345200000\npreliminaryTax := some 112572000\nfinalBase := some 345200000\nfinalTax := some 112572000\ntax := some .capitalGains",
+   "model": "preliminaryBase := some 345200000\npreliminaryTax := some 112572000\nfinalBase := some 345200000\nfinalTax := some 112572000\ntax := some .capitalGains\ncollectedBeforeFinalDue := some true",
    "same_case_doctrine": [
-    "prelim_collect"
-   ]
+    "prelim_survives"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s15-s16)은 같은 내용의 확정신고로 예정신고에 기초한 납세고지의 효력이 소멸하지 않는다는 것뿐이다."
+   }
   }
  ]
 }

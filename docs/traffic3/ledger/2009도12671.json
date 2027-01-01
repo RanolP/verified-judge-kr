@@ -137,31 +137,41 @@
      "src": "s10",
      "quote": "도로교통법 제27조 제1항의 규정에 따른 횡단보도 보행자인 공소외인",
      "prop": "PedProtected w",
-     "note": "보행신호와 통행 모습을 적은 구절이 없어 원자 사실에서 끌어낼 수 없다. 법원이 공소외인을 제27조 제1항의 횡단보도 보행자라고 본 판단을 받았다."
+     "note": "보행신호와 통행 모습을 적은 구절이 없어 원자 사실에서 끌어낼 수 없다. 법원이 공소외인을 제27조 제1항의 횡단보도 보행자라고 본 판단을 받았다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "횡단보도 보행자인 공소외인에 대하여 피고인이 그 주의의무를 위반하여 운전한 업무상 과실",
-     "prop": "w.failedToYield"
+     "prop": "w.failedToYield",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s10",
      "quote": "피해자의 상해는 이를 직접적인 원인으로 하여 발생한 것으로 보아야 하는 이상",
-     "prop": "w.directCause .crosswalk"
+     "prop": "w.directCause .crosswalk",
+     "disputed": true
     }
    ],
    "goal": "Excluded3 w",
    "doctrines_used": [
-    "direct_cause"
+    "direct_cause_crosswalk",
+    "other_victim"
    ],
    "status": "proved",
-   "proof": "exact excluded3_of_clause w .crosswalk ⟨hf.f1, ⟨ha.a1, ha.a2⟩, ha.a3⟩",
+   "proof": "exact excluded3_of_clause w .crosswalk ⟨hf.f1, ⟨ha.a1, Or.inl ha.a2⟩, ha.a3⟩",
    "model": "raised := some [.clause .crosswalk]\npedOnCrosswalk := true\nfailedToYield := True\ndirectCause := fun _ => True",
    "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, PedProtected]",
    "note": "결론 문장은 공소기각을 유지한 원심이 위법하다는 s11로 잡았다. s10의 '단서 제6호 … 위반행위에 해당한다'는 결론에 가까운 말이어서 전제로 받지 않고, 그 앞의 세 판단(보호 대상 보행자, 보호의무 위반, 직접 원인)만 받았다. 상해가 횡단보도 보행자 아닌 제3자에게 생겨도 된다는 이 판결의 법리는 규칙 ClauseMet이 피해자가 누구인지를 묻지 않는 것과 맞는다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "direct_cause_crosswalk",
+    "other_victim"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

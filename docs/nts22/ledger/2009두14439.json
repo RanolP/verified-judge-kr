@@ -116,6 +116,12 @@
      "src": "s10",
      "quote": "2007. 3. 1. 원고에게",
      "prop": "w.collectionOn = some 20070301"
+    },
+    {
+     "name": "f5",
+     "src": "s10",
+     "quote": "징수처분의 고유한 하자에 관하여는 아무런 주장도 하지 아니한 채",
+     "prop": "w.ownDefectRaised = some false"
     }
    ],
    "assessments": [
@@ -124,19 +130,25 @@
      "src": "s10",
      "quote": "그 다투는 사유는 이 사건 소득금액변동통지의 당연무효 사유에 해당한다고 볼 수 없다",
      "prop": "¬ w.noticeVoid",
-     "note": "원심의 평가를 대법원이 s11 \"원심의 이러한 판단은 정당하고\"로 수긍했다. 결론(징수처분이 위법하지 않다) 자체가 아니라 그 요건 하나다."
+     "note": "원심의 평가를 대법원이 s11 \"원심의 이러한 판단은 정당하고\"로 수긍했다. 상고이유는 징수처분의 불복사유에 관한 법리오해이고(s11) 당연무효인지를 다투었다는 말은 없다. 다투는 구체적 사유가 판결문에 없어 사실에서 끌어내지 못했다.",
+     "disputed": false
     }
    ],
    "status": "proved",
    "goal": "NoticeDefectNotInherited w",
-   "proof": "exact ⟨⟨hf.f1, hf.f2, 20060801, 20070301, hf.f3, hf.f4, by decide⟩, ha.a1⟩",
+   "proof": "exact ⟨⟨hf.f1, hf.f2, 20060801, 20070301, hf.f3, hf.f4, by decide⟩, ha.a1, hf.f5⟩",
    "doctrines_used": [
-    "no_succession"
+    "no_succession",
+    "notice_disposition"
    ],
-   "model": "disposedAsIncome := some true\nnoticeTo := some .withholder\nnoticedOn := some 20060801\ncollectionOn := some 20070301",
+   "model": "disposedAsIncome := some true\nnoticeTo := some .withholder\nnoticedOn := some 20060801\ncollectionOn := some 20070301\nownDefectRaised := some false",
    "same_case_doctrine": [
     "no_succession"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론(s10-s11)은 통지의 내용을 다투는 사유로는 징수처분이 위법하다고 할 수 없다는 것이고, 징수처분의 고유한 하자는 주장되지 않았다(s10)."
+   }
   }
  ]
 }

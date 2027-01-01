@@ -240,12 +240,6 @@
      "note": "이익을 얻은 원고 본인의 소득세다."
     },
     {
-     "name": "f4",
-     "src": "s31",
-     "quote": "신고기간 만료일인 2001. 5. 31.까지",
-     "prop": "w.filingDue = 20010531"
-    },
-    {
      "name": "f5",
      "src": "s31",
      "quote": "신고기간 만료일인 2001. 5. 31.까지 과세표준신고서를 제출하지 아니한 사실",
@@ -274,29 +268,86 @@
      "src": "whole",
      "quote": "",
      "prop": "w.permitValidYear = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s23",
-     "quote": "소득세법 제20조 제1항 제2호 나목 소정의 을종근로소득에 해당되고",
-     "prop": "w.classBWage",
-     "note": "행사이익의 소득 구분에 관한 이 판결의 판단(s22~s23)"
+     "name": "f10",
+     "src": "s31",
+     "quote": "원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익",
+     "prop": "w.incomeYear = some 2000",
+     "note": "행사한 해(2000년)의 소득이다(s28). 법원이 적은 신고기간 만료일 2001. 5. 31.과 맞는다."
+    },
+    {
+     "name": "f11",
+     "src": "s31",
+     "quote": "원고가 2000. 4. 5. 이 사건 주식매수선택권을 행사하여 취득한 이익",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f12",
+     "src": "s12",
+     "quote": "소외 1 주식회사가 발행한 주식의 100%를 소유하고 있는 미국 소재 법인인",
+     "prop": "w.optionFromForeignParent = true",
+     "note": "원고가 대표이사로 근무한 소외 1 주식회사(s11)의 주식 100%를 가진 미국 법인의 모회사인 미국 회사(s13·s14)로부터 부여받았다(s15·s16)."
+    },
+    {
+     "name": "f14",
+     "src": "whole",
+     "prop": "w.unionSettled = none"
+    },
+    {
+     "name": "f13",
+     "src": "s16",
+     "quote": "소외 1 주식회사에 계속 근무할 것과 주식매수선택권은 양도가 금지되며, 10년 이내에 행사하여야 한다는 조건으로",
+     "prop": "w.optionForWork = true"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [
-    "option_gain_unfiled"
+    "foreign_parent_option"
    ],
    "status": "proved",
-   "proof": "have hs : StartsOn w 20010601 := startsOn_filing w 20010531 20010601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun _ => hf.f9) hf.f4 (by decide)\nhave hp : Plain w 20010601 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · decide\n  · decide\nhave hn : NonFiling w := ⟨hf.f5, fun h => by\n  have := h.2.1 ha.a1\n  rw [hf.f8] at this\n  cases this⟩\nrefine within_of_seven w 20010601 hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) hp hn ?_\nexact Nat.lt_of_lt_of_le hf.f6 (by decide)",
-   "model": "filingDue := 20010531\nfiledInTime := false\nassessed := 20020101\noptionOn := some 20000405\nclassBWage := True",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, by decide, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2000 20010601 20010615 hf.f11 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2000)) :=\n  .incomeYear 2000 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f9 hf.f10 (by decide)\nhave hp : Plain w (nextDay (incomeDueOn w 2000)) 20150101 := by\n  unfold Plain\n  split\n  · trivial\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\nhave hn : NonFiling w := ⟨hf.f5, fun h => by\n  rcases h.2.1 (Or.inr ⟨20000405, hf.f8, hf.f12, hf.f13⟩) with h1 | ⟨_, h1⟩\n  · rw [hf.f8] at h1\n    cases h1\n  · rw [hf.f14] at h1\n    cases h1⟩\nrefine within_of_seven w _ hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) hp hn ?_\nexact Nat.lt_of_lt_of_le hf.f6 (Nat.le_trans (by decide) (Nat.add_le_add_right hlo _))",
+   "model": "incomeYear := some 2000\nfiledInTime := false\nassessed := 20020101\noptionOn := some 20000405\noptionFromForeignParent := true\noptionForWork := true",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, by decide, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
-    "option_gain_unfiled"
+    "foreign_parent_option"
    ],
-   "note": "검토자: 'w.regime = none'(판결문 전체 부재) 전제를 뺐다. 판결문에 미국 법인이 부여한 주식매수선택권이라는 사실이 있어 국제거래 언급이 없다고 단정하기 어렵고, 기산일 2001. 6. 1.은 어느 경우든 2015. 1. 1. 전이어서 Plain은 전제 없이 증명된다."
+   "note": "검토자: 'w.regime = none'(판결문 전체 부재) 전제를 뺐다. 판결문에 미국 법인이 부여한 주식매수선택권이라는 사실이 있어 국제거래 언급이 없다고 단정하기 어렵고, 기산일 2001. 6. 1.은 어느 경우든 2015. 1. 1. 전이어서 Plain은 전제 없이 증명된다. 을종근로소득이라는 판단(옛 a1)은 누가 어떤 조건으로 부여했는지에서 규칙으로 끌어내고 뺐다. 처분일은 날짜가 없어 '7년 이내'라는 원심 인정(f6)만 쓴다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "납세자가 법정신고기한내에 과세표준신고서를 제출하지 아니한 경우에는 당해 국세를 부과할 수 있는 날부터 7년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     },
+     {
+      "law": "소득세법",
+      "article": "제73조 제3항",
+      "quote": "을종에 속하는 근로소득 또는 퇴직소득이 있는 자에 대하여는 제1항의 규정을 적용하지 아니한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   }
  ]
 }

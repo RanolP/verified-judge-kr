@@ -170,7 +170,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "future_building"
+    "assured_unit"
    ],
    "model": "object := some .assuredUnit\ndealRole := some .intermediary\nstage := some .forming\n",
    "note": "쟁점은 동·호수가 특정되지 않은 분양 세대의 중개가 중개대상물의 중개행위인지이다.",
@@ -178,8 +178,12 @@
    "goal": "BrokerageAct w",
    "proof": "exact brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3",
    "same_case_doctrine": [
-    "future_building"
-   ]
+    "assured_unit"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점은 분양 세대의 중개가 중개대상물의 중개행위인지이고, s19의 결론도 \"중개대상물의 중개행위라고 판단한 원심판결은 결론에 있어서 정당하다\"는 것뿐이다"
+   }
   },
   {
    "id": "2010다16519-2",
@@ -214,7 +218,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "future_building"
+    "assured_unit"
    ],
    "model": "object := some .assuredUnit\ndealRole := some .intermediary\nstage := some .forming\n",
    "status": "unproved",
@@ -225,7 +229,7 @@
     "proof": "exact ⟨Or.inl (brokerageAct_of_forming w (objectOk_of w hf.f1 (by simp [Obj.Covered])) hf.f2 hf.f3), objectOk_of w hf.f1 (by simp [Obj.Covered]), hf.f2⟩"
    },
    "same_case_doctrine": [
-    "future_building"
+    "assured_unit"
    ]
   }
  ]

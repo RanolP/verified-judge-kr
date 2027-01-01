@@ -30,7 +30,7 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2007. 8. 10. 아들인 원고 1에게" -/
   f2 : w.giftOn = some 20070810
   /-- [s15] 원문: "2008. 3. 17. 용산세무서장에게 증여자를 망 소외 2로 하여 가산세를 포함한 증여세를 기한 후 신고하고" -/
-  f3 : w.filing = .on 20080317
+  f3 : w.filing = .onMisstated 20080317 .donor
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -38,7 +38,7 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.justified
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Upheld w := by
-  refine ⟨?_, ha.a1⟩
+  refine ⟨?_, fun h => ha.a1 h.1⟩
   simp only [Imposable, hf.f1, NoReturnBreach, hf.f3]
   exact ⟨_, hf.f2, by decide⟩
 
@@ -49,7 +49,7 @@ def model : World :=
   { World.base with
     kind := some .noReturn
     giftOn := some 20070810
-    filing := .on 20080317 }
+    filing := .onMisstated 20080317 .donor }
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
@@ -113,7 +113,7 @@ structure Findings (w : World) : Prop where
   /-- [s42] 원문: "2002. 9. 28. 원고들에게" -/
   f2 : w.giftOn = some 20020928
   /-- [s42] 원문: "2002. 12. 26. 각 관할 세무서장들에게 증여자를 소외 3으로 증여세 신고를 하면서" -/
-  f3 : w.filing = .on 20021226
+  f3 : w.filing = .onMisstated 20021226 .donor
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
@@ -131,7 +131,7 @@ def model : World :=
   { World.base with
     kind := some .noReturn
     giftOn := some 20020928
-    filing := .on 20021226 }
+    filing := .onMisstated 20021226 .donor }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

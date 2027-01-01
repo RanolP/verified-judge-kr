@@ -67,7 +67,7 @@ def model : World :=
     tax := .securities
     assessed := 20060504
     fraudAct := True
-    evaded := True }
+    evasion := .assessed True }
 
 theorem consistent : Findings model ∧ Assessments model := by
   exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩

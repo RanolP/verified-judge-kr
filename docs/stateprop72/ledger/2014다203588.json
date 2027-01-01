@@ -138,17 +138,21 @@
     }
    ],
    "assessments": [],
-   "goal": "CivilBarred w",
+   "goal": "w.special ≠ some true → CivilBarred w",
    "doctrines_used": [
-    "special_collection"
+    "rent_collection_state"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inl hf.f1, hf.f2, Or.inr hf.f3⟩",
+   "proof": "intro hs\nexact ⟨hf.f2, Or.inr (Or.inl ⟨hf.f1, hf.f3, hs⟩)⟩",
    "model": "civilSuit := some true\nclaim := some .rent",
-   "note": "다툰 점은 대부료를 민사소송으로 구할 수 있는지이다. 재산이 국유 일반재산이고 소로 대부료를 구했다는 사실만 받고, 허용되지 않는다는 결론은 이 판결이 세운 법리(special_collection)로 끌어냈다. s11은 원심 판단을 소개하는 문장이지만 청구의 내용은 다투어지지 않았고 이 법원이 원심을 수긍했다. 피고의 상고이유(대부계약 조항의 불공정 여부, 대부료 과다)는 쟁점에 넣지 않았다.",
+   "note": "다툰 점은 대부료를 민사소송으로 구할 수 있는지이다. 재산이 국유 일반재산이고 소로 대부료를 구했다는 사실만 받고, 허용되지 않는다는 결론은 이 판결이 세운 법리(rent_collection_state)로 끌어냈다. s11은 원심 판단을 소개하는 문장이지만 청구의 내용은 다투어지지 않았고 이 법원이 원심을 수긍했다. 피고의 상고이유(대부계약 조항의 불공정 여부, 대부료 과다)는 쟁점에 넣지 않았다.",
    "same_case_doctrine": [
-    "special_collection"
-   ]
+    "rent_collection_state"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 국유 일반재산 대부료를 민사소송으로 구하는 부분이 부적법하다는 것이고 목표도 그것이다. 법리(s10)가 유보한 특별한 사정은 판결문에 주장도 판단도 없다."
+   }
   }
  ]
 }

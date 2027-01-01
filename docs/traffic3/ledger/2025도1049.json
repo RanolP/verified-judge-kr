@@ -270,18 +270,20 @@
      "src": "s25",
      "quote": "이 사건 사고는 제한속도 초과라는 운전상의 과실을 직접적인 원인으로 하여 발생한 것으로 보이지 않는다",
      "prop": "¬ w.directCause .speeding",
-     "note": "s30도 같다(직접적인 원인이 되었다고 단정할 수 없다)."
+     "note": "s30도 같다(직접적인 원인이 되었다고 단정할 수 없다).",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s31",
      "quote": "교통사고처리법 제4조 제1항 본문의 택시공제에 가입되어 있었음을 알 수 있다",
-     "prop": "w.art4Policy ({ kind := .mutualAid } : Policy)"
+     "prop": "w.art4Policy ({ kind := .mutualAid } : Policy)",
+     "disputed": false
     }
    ],
    "goal": "Barred w",
    "doctrines_used": [
-    "direct_cause",
+    "direct_cause_speed",
     "charged_scope",
     "dismiss_not_acquit"
    ],
@@ -290,9 +292,12 @@
    "model": "raised := some [.clause .speeding]\npolicies := [{ kind := .mutualAid }]\naccidentDate := some 20220722\nspeed := some 62\nart4Policy := fun _ => True",
    "note": "제한속도(시속 30km)는 제1심·원심 판단을 소개한 문장(s12, s13)과 감정 결과의 가정(s21, s22)에만 나와 speedLimit으로 옮기지 않았다. 과속 행위 자체가 아니라 직접 원인이 아니라는 판단(a1)으로 단서 제3호 불해당을 끌어냈다.",
    "same_case_doctrine": [
-    "direct_cause",
+    "direct_cause_speed",
     "dismiss_not_acquit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

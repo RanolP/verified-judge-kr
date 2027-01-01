@@ -30,8 +30,8 @@ structure Findings (w : World) : Prop where
   /-- [s19] 원문: "2003년 임금협정 제4조에서 정한 근로시간 중 1일 8시간 부분만이" -/
   f1 : w.hourKind = some .beyondStatutory
 
-theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  exact Or.inl hf.f1
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → HourNotPayable w := by
+  exact fun hs => Or.inl ⟨Or.inl hf.f1, hs⟩
 
 #assert_no_extra_axioms holding
 

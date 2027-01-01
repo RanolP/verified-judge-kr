@@ -188,7 +188,11 @@
    "proof": "exact .policyholderFund hf.f1 hf.f2 hf.f3",
    "doctrines_used": [
     "insurer_fund_donation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s17)은 한도를 넘는 부분을 손금불산입한 처분이 적법하다는 것까지 말한다. 증명은 지정기부금이라는 것까지만 보인다."
   }
  ]
 }

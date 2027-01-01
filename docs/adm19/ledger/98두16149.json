@@ -176,7 +176,10 @@
    "proof": "exact .absorbed hf.f1 (.stated hf.f2)",
    "same_case_doctrine": [
     "absorb"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

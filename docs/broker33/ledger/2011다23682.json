@@ -131,7 +131,7 @@
    "assessments": [],
    "model": "object := some .chance\nauctionAid := some false",
    "doctrines_used": [
-    "future_building"
+    "chance_not_object"
    ],
    "status": "unproved",
    "unproved_kind": "no_facts",
@@ -142,7 +142,7 @@
    },
    "note": "독립 검토에서 증명을 부분 증명으로 내렸다. 목적물이 대토권이라는 것은 상고이유 제1점의 판단을 받은 것이다.",
    "same_case_doctrine": [
-    "future_building"
+    "chance_not_object"
    ]
   }
  ]

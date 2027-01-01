@@ -312,16 +312,21 @@
     }
    ],
    "status": "proved",
-   "goal": "NotInherited w",
-   "proof": "exact ⟨hf.f1, List.ne_nil_of_mem hf.f2⟩",
+   "goal": "NotInherited w .perPerson",
+   "proof": "exact ⟨hf.f1, hf.f2, Or.inl rfl⟩",
    "model": "isIncrease := true\noriginalMissing := [.perPerson]",
    "doctrines_used": [
-    "absorbed"
+    "absorbed",
+    "omission_voidable"
    ],
-   "note": "자기 법리(s14)를 두 사실에 적용한 것이다. 이 사건 처분 자체의 고지가 적법한지는 말하지 않는다.",
+   "note": "제1차 부과처분의 누락이 취소사유에 그치고(s15) 증액경정처분에 승계되지 않는다는 것까지 증명한다. 같은 쟁점에서 대법원이 수긍한 \"제1차 부과처분이 부존재한다고 할 수 없다\"(s13·s15)는 원고 2가 호주상속인 등 대표로 통지받을 수 있는 사람이라는 인정이 판결문에 없어 증명하지 않았다.",
    "same_case_doctrine": [
-    "absorbed"
-   ]
+    "absorbed",
+    "omission_voidable"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

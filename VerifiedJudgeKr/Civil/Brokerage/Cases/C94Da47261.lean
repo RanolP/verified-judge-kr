@@ -52,10 +52,10 @@ namespace I2
 법원의 결론: 협회의 지급 거절 사유(무효·취소·시효)가 받아들여지지 않는다
 [s21] 원문: "기록과 관계 법령에 의하면 원심의 인정 판단은 정당한 것으로 수긍이 되고"
 
-이 판결이 스스로 세운 법리로 증명함: art659_excluded
+이 판결이 스스로 세운 법리로 증명함: guarantee_659, pool_is_guarantee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "피고 협회가 운영하는 공제제도" -/
   f1 : w.defendant = some .association
@@ -63,10 +63,12 @@ structure Findings (w : World) : Prop where
   f2 : w.misappropriated = some true
   /-- [s19] 원문: "위 공제약관에 공제가입자인 중개업자의 고의로 인한 사고의 경우까지 공제금을 지급하도록 규정되었다고" -/
   f3 : w.poolCoversIntent = some true
+  /-- [s11] 원문: "원고에게 위 대지가 싸게 나와 있으니 매수하라고 기망하여 이에 속은 원고로부터" -/
+  f4 : w.claimantColluded = some false
 
 theorem holding (w : World) (hf : Findings w) : ¬ IntentDefense w := by
   rintro ⟨_, _, h | ⟨h, _⟩⟩
-  · exact h
+  · simp only [Art659Applies, associationCover, hf.f4] at h; cases h
   · rw [hf.f3] at h; cases h
 
 #assert_no_extra_axioms holding
@@ -76,10 +78,11 @@ def model : World :=
   { World.base with
     defendant := some .association
     misappropriated := some true
-    poolCoversIntent := some true }
+    poolCoversIntent := some true
+    claimantColluded := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

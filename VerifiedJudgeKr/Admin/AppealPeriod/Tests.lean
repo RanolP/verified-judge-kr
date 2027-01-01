@@ -243,15 +243,35 @@ example : ¬ DocIsAppeal { World.base with docOn := some 19930416, docOffice := 
   simp [DocIsAppeal, DocCounts, World.base]
 
 /-- 산재 심사 청구의 90일: 안 날부터 90일째에는 지나지 않았고, 처분서를 보내지 않았으면 지날 기간이 없다. -/
-example : ¬ IacPast { World.base with
-    iacReview := some true, known := some (.actual 20200101), filed := some 20200331, thirdParty := some false } := by
-  rintro ⟨_, ⟨f, k, hf, _, hk, h⟩, _⟩
+example : ¬ IacSuitPast { World.base with
+    iacReview := some true, known := some (.actual 20200101), filed := some 20200331, suedOn := some 20210101,
+    acted := some 20200101, thirdParty := some false } := by
+  rintro ⟨_, ⟨k, f, s, a, hk, hf, _, _, _, h, _⟩, _⟩
   cases hf
   simp [Started, World.base] at hk
   subst hk
   exact h (within_of _ (by decide))
-example : ¬ IacPast { World.base with
+example : ¬ IacSuitPast { World.base with
     iacReview := some true, delivery := some .notSent, thirdParty := some false } := by
-  simp [IacPast, NotRunning, World.base]
+  simp [IacSuitPast, NotRunning, World.base]
+/-- 심사 청구가 늦었어도 안 날부터 90일 안에 곧바로 소를 냈으면 소는 늦지 않았다. -/
+example : ¬ IacSuitPast { World.base with
+    iacReview := some true, known := some (.actual 20200101), filed := some 20210101, suedOn := some 20200331,
+    acted := some 20200101, thirdParty := some false } := by
+  rintro ⟨_, ⟨k, f, s, a, hk, _, hs, _, _, _, _, h⟩, _⟩
+  cases hs
+  simp [Started, World.base] at hk
+  subst hk
+  exact h (within_of _ (by decide))
+
+/-- 경비원이 받아 두었다가 건넸으면 건넨 날부터 센다. 경비원이 받은 날에서는 기산하지 않는다. -/
+example : let w := { World.base with known := some (.handed 20200101 20200105) }
+    NotBefore w 20200105 ∧ ¬ NotBefore w 20200101 ∧ ¬ Started w 20200101 := by
+  simp [NotBefore, Started, World.base]
+
+/-- 문서로만 하는 처분이면 하달만으로 효력이 생기지 않고, 다른 방법으로도 할 수 있는 처분이면 알린 날 생긴다. -/
+example : ¬ EffectiveBy { World.base with otherModeOn := some 20200101, asOf := some 20200102 } ∧
+    EffectiveBy { World.base with otherModeOn := some 20200101, asOf := some 20200102, otherMode := True } := by
+  simp [EffectiveBy, Served, World.base]
 
 end VJK.Admin.AppealPeriod.Tests

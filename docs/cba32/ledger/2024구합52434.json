@@ -457,16 +457,28 @@
      "prop": "w.officeReturnTerm = some false"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s55",
+     "quote": "계약이나 목적물의 성질에 의한 사용수익 종료 또는 사용수익에 족한 기간 경과 후 원고의 해지에 따라 목적물을 반환한 것이라고 할 수 없다",
+     "prop": "w.officeEnded = some false",
+     "note": "사옥 이전 때의 인도가 사용관계를 끝냈는지가 다툰 점이다.",
+     "disputed": true
+    }
+   ],
    "doctrines_used": [
     "office_loan"
    ],
    "status": "proved",
-   "model": "agreedEnd := some 20170630\next := some .whileTalks\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility\nofficeGiven := some true\nofficeReturnTerm := some false",
-   "note": "단체협약의 실효는 다툼 없는 사실로 인정되어(s35, s39) 따로 쟁점을 만들지 않았다. 부당노동행위 해당 여부는 이 영역 밖이다. persists는 '사무실 사용관계가 남는다'는 뜻으로 골랐다. 목표는 협약의 실효만으로는 사용관계가 끝나지 않는다는 것까지다. 사옥 이전 때의 인도가 종료 사유가 아니라는 판단(s55)은 말하지 않는다.",
+   "model": "agreedEnd := some 20170630\next := some .whileTalks\nnoticeOn := some 20210324\natDate := some 20221121\nclause := some .unionFacility\nofficeGiven := some true\nofficeReturnTerm := some false\nofficeEnded := some false",
+   "note": "결론(s50)이 사용관계가 종료하지 않았다는 것이어서, 협약의 실효만으로는 끝나지 않는다는 약한 목표에서 올렸다. 그 대신 기존 사무실의 인도가 종료 사유가 아니라는 판단(s55)을 전제로 받는다. 부당노동행위 해당 여부는 이 영역 밖이다.",
    "same_case_doctrine": [],
-   "goal": "OfficeSurvivesLapse w",
-   "proof": "exact ⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩"
+   "goal": "OfficeContinues w",
+   "proof": "exact ⟨⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩, ha.a1⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

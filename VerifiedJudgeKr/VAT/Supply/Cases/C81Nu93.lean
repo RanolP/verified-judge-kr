@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "자동차매매계약서 용지" -/
   f1 : w.object = some .movable
-  /-- [s17] 원문: "원고가 소속회원에게 자동차매매계약서 용지를 무상으로 공급하고" -/
+  /-- [s9] 원문: "그 특별회비의 분담액을 무상으로 공급받아 간 용지의 매수에 따라" -/
   f2 : w.cause = some .gratuitous
   /-- [s9] 원문: "용지의 대가로 징수한 것이 아니라 특별회비를 징수하는 한 방법으로서" -/
   f3 : w.paid = some false

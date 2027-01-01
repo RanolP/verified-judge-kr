@@ -187,11 +187,15 @@
    "model": "reason := some .inquiry",
    "status": "proved",
    "goal": "NotCause w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inl hf.f1)))",
+   "proof": "exact Or.inr (Or.inr (Or.inl hf.f1))",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "inquiry"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 s21·s22는 알아보고 처리하겠다는 답변을 들은 것만으로는 정당한 사유에 해당하지 않는다는 것뿐이다"
+   }
   }
  ]
 }

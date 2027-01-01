@@ -25,20 +25,20 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: own_means
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "상속세법 제29조의2" -/
   f1 : w.statute = .inheritanceTaxAct
+  /-- [s11] 원문: "원고가 제재소, 다방 등을 경영하고 건물을 임대하는 등 사업을 하면서" -/
+  f2 : w.regularJob = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s11] 원문: "원고가 제재소, 다방 등을 경영하고 건물을 임대하는 등 사업을 하면서 예금까지 하고 있는 사실" -/
   a1 : w.ownMeans
-  /-- [s8] 원문: "그 건축자금을 스스로 마련하였다고 볼만한 증빙이 있다고 판단하여 있는 바, 기록에 비추어 원심의 사실인정은 옳게 수긍이 가고" -/
-  a2 : w.sourceExplained
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPresumed w := by
-  exact not_fundPresumed_of_ownMeans w ha.a1
+  exact not_fundPresumed_of_ownMeans w hf.f2 ha.a1
 
 #assert_no_extra_axioms holding
 
@@ -46,11 +46,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ FundPres
 def model : World :=
   { World.base with
     statute := .inheritanceTaxAct
-    ownMeans := True
-    sourceExplained := True }
+    regularJob := some true
+    ownMeans := True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

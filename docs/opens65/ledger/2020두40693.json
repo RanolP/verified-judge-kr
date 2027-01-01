@@ -306,7 +306,10 @@
    "model": "hiredOn := some 19781104\nexit := some (.actual 20140630)\nscheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20160701\ncrimes := some [⟨.dated 20110707 20110707, .intent, false⟩, ⟨.dated 20151113 20151113, .intent, false⟩, ⟨.dated 20160504 20160504, .intent, false⟩]\npart := some .whole",
    "same_case_doctrine": [
     "concurrent_crimes"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

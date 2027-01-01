@@ -63,11 +63,13 @@ namespace I2
 
 법원의 결론: 그 행위(부분)는 항고소송의 대상이 된다
 [s13] 원문: "이 사건 취소소송의 대상이 되는 것은 당초처분 중 감액경정처분에 의하여 취소되지 않고 남은 부분"
+
+이 판결이 스스로 세운 법리로 증명함: reduction_pending
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 취소소송의 대상이 되는 것은 당초처분" -/
+  /-- [s7] 원문: "원고는 이에 불복하여 이 사건 부과처분취소소송을 제기하였고" -/
   f1 : w.act = some (.determination .first)
   /-- [s7] 원문: "(가산세 포함)을 추가로 부과·고지" -/
   f2 : w.first.noticed = some true
@@ -75,9 +77,13 @@ structure Findings (w : World) : Prop where
   f3 : w.first.amount = some 6461460
   /-- [s7] 원문: "이 사건 법인세를 2,844,810원으로 감액경정" -/
   f4 : w.second.amount = some 2844810
+  /-- [s13] 원문: "원고가 불복절차를 통하여 이를 다투고 있었던" -/
+  f5 : w.disputePending = some true
+  /-- [s7] 원문: "원고의 주장을 모두 받아들여" -/
+  f6 : w.acceptsClaim = some true
 
 theorem holding (w : World) (hf : Findings w) : RemainderReviewable w := by
-  exact ⟨hf.f1, hf.f2, .amounts 6461460 2844810 hf.f3 hf.f4 (by decide), 2844810, hf.f4, by decide⟩
+  exact ⟨hf.f1, hf.f2, hf.f5, hf.f6, .amounts 6461460 2844810 hf.f3 hf.f4 (by decide), 2844810, hf.f4, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -86,10 +92,12 @@ def model : World :=
   { World.base with
     act := some (.determination .first)
     first := { noticed := some true, amount := some 6461460 }
-    second := { amount := some 2844810 } }
+    second := { amount := some 2844810 }
+    disputePending := some true
+    acceptsClaim := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

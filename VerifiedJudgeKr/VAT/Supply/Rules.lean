@@ -34,6 +34,8 @@ inductive Cause
   | unfinishedShare            -- 공사를 도급 준 건축주가 신축 중인 건물(지분)을 남에게 넘김
   | saleGuaranteeRefund        -- 주택분양보증회사가 분양계약자에게 분양대금을 환급(위탁자의 공급이라고 지목된 거래)
   | gratuitous                 -- 대가 없이(무상으로) 인도
+  | trustDisposal              -- 위탁자(지목된 공급자)가 신탁해 수탁자 앞으로 소유권을 넘긴 재산이 그 신탁의 환가 절차로 남에게 넘어감
+  | interSite                  -- 자기의 한 사업장에서 다른 사업장으로 옮김(남에게 넘긴 것이 아님)
   deriving DecidableEq, Repr
 
 /-- 경매·공매의 종류. 2006. 2. 9.~2008. 2. 21.의 거래는 종류에 따라 공급 여부가 갈린다. -/
@@ -106,11 +108,13 @@ structure World where
   vestingClause : Option Bool            -- 기부 전의 시설 소유권 귀속을 따로 정한 약정이 있는가
   contractPriceSettled : Option Bool     -- 수급인이 자기의 노력과 출재로 지은 부분의 공사비(기성고)를 도급인이 청산했는가. `some false`면 수급인이 들인 공사비가 남아 있다
   ownerVestingClause : Option Bool       -- 신축 건물의 소유권을 도급인에게 귀속시키기로 한 특약·합의가 있는가
+  frameAndWallsDone : Option Bool        -- 신축 중인 건물의 골조와 외벽 공사가 끝났는가
   guarantorHoldsTrust : Option Bool      -- 분양보증회사가 사업주체에게서 그 부동산을 신탁받아 소유권을 이전받았는가
   saleTrustUnfinished : Option Bool      -- 위탁자(지목된 공급자)의 토지 위에 수탁자가 지어 분양하는 신탁에서, 신탁이 끝날 때 건물이 완공 전이었는가
   trustTermExpiredOn : Option Date       -- 그 신탁의 기간이 연장 없이 만료된 날
   reversionClause : Option Bool          -- 완공 전 건물의 귀속을 정한 약정이 있는가
   -- 평가적 원시 술어
+  ownerBySpecialReason : Prop    -- 특약 말고 "기타 특별한 사정"이 있어 신축 건물이 도급인의 소유다. 법리의 예외라서 목표의 가정으로 드러낸다
   exemptBeforeCompletion : Bool  -- 건물의 준공취득 전에 그 부분을 면세사업용으로 쓰기로 확정했다
   leasedPendingSale : Prop          -- 분양 목적 건물을 분양될 때까지 일시적·잠정적으로 임대한 것이다
   businessPurpose : Prop            -- 사업상의 목적(시행규칙 제1조①)
@@ -147,6 +151,8 @@ def World.base : World where
   vestingClause := none
   contractPriceSettled := none
   ownerVestingClause := none
+  frameAndWallsDone := none
+  ownerBySpecialReason := False
   guarantorHoldsTrust := none
   saleTrustUnfinished := none
   trustTermExpiredOn := none
@@ -175,21 +181,29 @@ def DealerByCount (w : World) : Prop :=
   w.businessPurpose ∧ (∃ a, w.acquisitionsInPeriod = some a ∧ 1 ≤ a) ∧
   (∃ s, w.salesInPeriod = some s ∧ 2 ≤ s)
 
-/-- 사업자로서 그 목적물을 공급: 영위하던 과세사업의 재화이거나, 횟수 기준의 부동산매매업. -/
+/-- 사업자로서 그 목적물을 공급: 영위하던 과세사업의 재화이거나, 횟수 기준의 부동산매매업.
+첫째 갈래는 조문(법 제2조 제1항)에 [법리 business_asset_disposal]을 더한 것이다. 자기 과세사업에 쓰던 재화를 넘기면 주된 사업으로 하는
+거래가 아니라 우발적·일시적인 것이든, 사업의 청산·폐지를 위한 것이든 사업자의 공급이다(95누12132, 98두16644, 91누6221).
+90누4785는 임대업을 끝내며 한 건물 양도에 과세근거가 없다고 했으나 뒤 판결들이 사안이 다르다고 하며 따르지 않았다.
+언제 폐업했는지는 여기서 보지 않는다(`CausedBeforeClosure`, `OpenAtSupply`). -/
 def AsBusiness (w : World) : Prop :=
   ((∃ b, w.business = some b) ∧ w.usedInBusiness = some true) ∨
   (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .land ∨ w.object = some .realEstate))
 
 /-! ## 공급 (법 제6조①·제9조①, 시행령 제14조①·제18조①) -/
 
-/-- 인도·양도가 되는 원인. 임가공(시행령 제14조① 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다.
-[법리] 채무의 담보·변제를 위해 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은
-없다(2014두6111, 2014두47099). -/
+/-- 인도·양도가 되는 원인(시행령 제14조①). 임가공(같은 항 제2호의 반대해석)·원자재 반출·담보·물납은 뺀다.
+* [법리 beneficiary_no_supply] 채무를 담보하려고 신탁을 설정하며 채권자를 수익자로 지정해도 위탁자의 수익자에 대한 별도의 공급은
+  없다(2014두47099, 2015두36959). [법리 beneficiary_no_supply_payment] 채무의 이행에 갈음해 한 신탁도 같다(2014두6111).
+* [법리 consignment_no_transfer] 임가공업자에게 원자재를 내주는 것은 사용·소비할 권한을 넘기는 것이 아니다(90누3157, 87누694).
+* [법리 loan_return] 원료를 빌려 쓰고 동종의 것으로 갚는 것은 공급이다(85누286).
+* [법리 inter_site_not_supply] 사업장 사이의 이동은 본래 의미의 공급이 아니다(91누13229, 2010두23170). 직접 판매할 목적의 반출을 공급으로
+  의제하는 것은 `SelfSupply`(시행령 제15조 제2항)에 있다. -/
 def TransferCause : Cause → Prop
-  -- 아래 넷은 공급이 되는 조건이 `TransferredBy`에 있다(경매·수용과 같다).
-  | .donation | .unfinishedShare | .saleGuaranteeRefund | .gratuitous => True
+  -- 아래 다섯은 공급이 되는 조건이 `TransferredBy`에 있다(경매·수용과 같다).
+  | .donation | .unfinishedShare | .saleGuaranteeRefund | .gratuitous | .trustDisposal => True
   | .sale | .transfer | .exchange | .inKind | .auction | .expropriation | .loanReturn | .processingOwnMaterial => True
-  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor => False
+  | .processingClientMaterial | .materialsToProcessor | .securityProvision | .taxInKind | .trustForCreditor | .interSite => False
 
 /-- 경매가 공급이 되는 때. 시행령 제14조③(대통령령 제19330호, 2006. 2. 9. 신설)이 국세징수법 공매와 강제경매를,
 대통령령 제20626호(2008. 2. 22.)가 담보권 실행 경매 등까지 공급에서 뺐다. 두 영 모두 부칙 제2조에 따라 시행 뒤 공급분부터 적용한다.
@@ -209,12 +223,13 @@ opaque Undetermined (amendment : String) (w : World) : Prop
 
 /-! ### 인도·양도할 소유권이 있었는가 (2027-01)
 
-[법리] 재화의 인도·양도는 재화를 사용·소비할 수 있도록 소유권을 이전하는 행위를 전제로 한다(93누18396, 96누3371).
+[법리 supply_presupposes_ownership] 재화의 인도·양도는 재화를 사용·소비할 수 있도록 소유권을 이전하는 행위를 전제로 한다(2012두22485).
 근거가 말하는 쪽만 적고, 나머지는 `Undetermined`로 둔다. -/
 
-/-- 새 공공시설은 준공과 동시에 관리청(국가·지방자치단체)이 원시취득한다. 설치자가 넘긴 것이 아니다.
+/-- 새 공공시설은 준공과 동시에 관리청(국가·지방자치단체)이 원시취득한다. 설치자가 넘긴 것이 아니다
+([법리 supply_presupposes_ownership], [법리 public_facility_vesting], [법리 industrial_facility_vesting]).
 * 구 도시계획법 제83조 제2항: 행정청이 아닌 시행자가 도시계획사업을 시행하여 새로 설치한 공공시설은 관리할 국가·지방자치단체에
-  무상으로 귀속된다(84누131, 89누1797, 96다24897). 기간은 그 조문이 제83조로 있던 때로 좁혔다.
+  무상으로 귀속된다(84누131, 89누1797, 96다24897, 2001두9950). 기간은 그 조문이 제83조로 있던 때로 좁혔다.
 * 구 산업기지개발촉진법 제21조의5 제2항·제4항: 산업기지개발사업의 시행으로 새로 설치한 공공시설도 같다(90누7272).
   같은 법이 산업입지및개발에관한법률로 바뀌기 전으로 좁혔고, 시작일은 그 판결이 적용한 시행자 지정일로 잡았다. -/
 def VestedOnCompletion (w : World) : Prop :=
@@ -222,23 +237,32 @@ def VestedOnCompletion (w : World) : Prop :=
   ((w.publicProject = some .urbanPlan ∧ 19710720 ≤ w.date ∧ w.date < 20000701) ∨
    (w.publicProject = some .industrialBase ∧ 19840227 ≤ w.date ∧ w.date < 19900113))
 
-/-- [법리] 도시계획사업시행허가 등을 받지 않고 시설을 완성했으면, 특약이 없는 한 그 소유권은 일단 설치자에게 속하고
+/-- [법리 donor_owned_without_permit] 도시계획사업시행허가 등을 받지 않고 시설을 완성했으면, 특약이 없는 한 그 소유권은 일단 설치자에게 속하고
 기부채납(증여)으로 국가·지방자치단체에 이전된다(89누1797. 도시공원시설 사안이고, 다른 시설에도 같게 본 것은 94누15752). -/
 def DonorOwned (w : World) : Prop :=
   w.publicProject = some .noPermit ∧ w.ownBuildCost = some true ∧ w.vestingClause = some false
 
-/-- [법리] 수급인이 자기의 노력과 출재로 짓고 있거나 완성한 건물은, 도급인에게 귀속시키기로 한 특약이 없는 한 도급인이
-공사비를 청산하기 전에는 수급인의 소유다(72다2204, 89다카11401. 세법에는 96누16834, 98두16675). 법리의 "기타 특별한 사정"은 필드가 없다.
-청산했거나 귀속 특약이 있는 쪽은 정하지 않는다(특약이 있어도 도급인의 공급이 아닐 수 있다. 98두16675). -/
+/-- 신축 건물이 수급인의 소유여서 도급인이 넘길 소유권이 없다([법리 supply_presupposes_ownership]).
+* [법리 contractor_owns_until_settled] 수급인이 자기의 노력과 출재로 지은 건물은, 도급인에게 귀속시키기로 한 특약이나 그 밖의 특별한
+  사정이 없는 한 도급인이 공사비를 청산하기 전에는 수급인의 소유다(72다2204, 89다카11401. 세법에는 96누16834, 98두16675).
+* [법리 unfinished_building_owned] 완성 전의 기성부분도 독립한 건물에 해당하면 같다(91다14116). 그래서 골조와 외벽이 선 건물에만 건다.
+특별한 사정은 `ownerBySpecialReason`으로 드러낸다. 청산했거나 귀속 특약이 있는 쪽은 정하지 않는다(특약이 있어도 도급인의 공급이 아닐
+수 있다. 98두16675). -/
 def ContractorOwned (w : World) : Prop :=
-  w.contractPriceSettled = some false ∧ w.ownerVestingClause = some false
+  w.contractPriceSettled = some false ∧ w.ownerVestingClause = some false ∧ w.frameAndWallsDone = some true ∧
+  ¬ w.ownerBySpecialReason
 
 /-- 원인 `c`에 의한 인도·양도가 그 거래 시점에 공급의 원인이 된다.
+* 경매·수용: 시행령 제14조(제1항 제4호)가 공급의 원인으로 든다. [법리 collection_not_required] 사업자가 공급받는 사람에게서 세액을 거래징수했는지,
+  거래징수를 할 수 있었는지는 묻지 않는다(90누10209, 90누6873).
+* 신탁재산의 환가: [법리 trustee_supplier] 수탁자가 이전받은 신탁재산을 처분하면 공급자는 수탁자이고 위탁자·수익자의 공급이 아니다
+  (2012두22485, 2018두33005). 판결은 "원칙적으로"라고도 말하는데, 예외로 든 것은 위탁매매·대리처럼 법에 따로 규정이 있는 경우다(2012두22485 s13).
+  신탁에 그런 규정(법 제10조⑧, 법률 제15223호)이 생긴 2018. 1. 1. 전의 거래에만 건다.
 * 기부채납: 설치자가 가진 시설을 넘긴 것이면 공급이고, 준공과 동시에 국가 등에 귀속된 것이면 아니다. 긍정 쪽은 시행령 제14조
   4호에 "대가를 받고"가 없어진 1981. 1. 1.부터의 거래에만 건다(무상 인도 항 참조). 89누1797은 관리권 취득과 대가관계가 있던 사안이다.
   대가관계가 없으면 면세(법 제12조)인지는 여기서 말하지 않는다.
 * 신축 중 건물의 양도: 수급인의 소유면 도급인의 공급이 아니다. 그 밖은 정하지 않는다.
-* [법리] 주택분양보증회사가 신탁받은 부동산에 관해 분양대금을 환급한 것만으로는 신탁재산의 이전과 구별되는 별도의 공급이
+* [법리 sale_guarantee_refund] 주택분양보증회사가 신탁받은 부동산에 관해 분양대금을 환급한 것만으로는 신탁재산의 이전과 구별되는 별도의 공급이
   없다(2014두13393). 신탁의 납세의무자를 바꾼 법률 제15223호(2018. 1. 1.) 전의 거래에만 건다.
 * 무상 인도: 1980. 12. 31.까지의 시행령 제14조는 매매(1호)·가공(2호)·교환(3호)이 아닌 원인이면 "대가를 받고" 한 것만 공급으로
   열거했다(4호). 대통령령 제10121호(1981. 1. 1. 시행, 부칙 제2조: 시행 후 공급분부터)가 그 말을 지웠고, 그 뒤는 정하지 않는다. -/
@@ -250,21 +274,23 @@ def TransferredBy (w : World) : Cause → Prop
   | .saleGuaranteeRefund =>
       ¬ (w.guarantorHoldsTrust = some true ∧ w.date < 20180101) ∧ Undetermined "15223" w
   | .gratuitous => 19810101 ≤ w.date ∧ Undetermined "10121" w
+  | .trustDisposal => ¬ w.date < 20180101 ∧ Undetermined "15223" w
   | c => TransferCause c
 
-/-- 지목된 공급자가 인도·양도했다. 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
-([법리] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
+/-- 지목된 공급자가 인도·양도했다(법 제6조 제1항). 수탁자가 처분한 신탁재산은 위탁자·수익자의 양도가 아니다
+([법리 trustee_supplier] 신탁재산 처분의 공급자는 수탁자, 2012두22485). 이 법리는 2017. 12. 31.까지의 거래에만 맞다. 2018. 1. 1.부터는
 법 제10조⑧(법률 제15223호)이 원칙적으로 위탁자를 공급자로 본다. 그 뒤 거래는 이 어휘의 범위 밖이다. -/
 def Transferred (w : World) : Prop :=
   w.actor = some .supplier ∧ ∃ c, w.cause = some c ∧ TransferredBy w c
 
-/-- 사업자의 재화 공급(법 제6조① 본문 요건). 제6조⑥의 제외는 `Excluded`로 따로 둔다. -/
+/-- 사업자의 재화 공급(법 제6조① 본문 요건). 제6조⑥의 제외는 `Excluded`로 따로 둔다.
+[법리 supply_after_deemed] 앞서 자가공급으로 의제되어 과세됐다는 사정은 따지지 않는다(2014두1956). -/
 def Supplied (w : World) : Prop := Goods w ∧ AsBusiness w ∧ Transferred w
 
 /-- 공급 시점까지 폐업하지 않았다(폐업일이 거래일보다 뒤이거나 같다). -/
 def OpenAtSupply (w : World) : Prop := ∃ d, w.closedOn = some d ∧ w.date ≤ d
 
-/-- [법리] 공급의 원인(상대방·시기·가액을 확정할 수 있는 계약 등)이 폐업 전에 생겼으면 인도가 폐업 뒤여도
+/-- [법리 cause_before_closure] 공급의 원인(상대방·시기·가액을 확정할 수 있는 계약 등)이 폐업 전에 생겼으면 인도가 폐업 뒤여도
 폐업 전에 공급한 것이다(구 시행령 제21조① 단서의 해석, 2005두10453). -/
 def CausedBeforeClosure (w : World) : Prop :=
   ∃ c d, w.contractedOn = some c ∧ w.closedOn = some d ∧ c ≤ d
@@ -292,15 +318,17 @@ def BusinessTransfer (w : World) : Prop :=
   ¬ (w.date < 20060209 ∧ w.transfereeSameBusiness = some false) ∧
   ¬ (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .realEstate))
 
-/-- 사업양도가 아니라고 사실에서 말할 수 있는 경우. -/
+/-- 사업양도가 아니라고 사실에서 말할 수 있는 경우. 간이과세자 양수(시행령 제17조② 괄호), 단서(법 제6조⑥ 제2호),
+[법리 business_identity] 사업양도는 사업의 동일성을 유지하며 경영주체만 바꾸는 것이므로 양수인이 그 사업을 이어서 하지 않으면 아니다
+(2002두8800, 85누763, 85누517), [법리 dealer_not_transfer] 매매업자의 건물(95누92, 2010두29192). -/
 def NotBusinessTransfer (w : World) : Prop :=
   -- 시행령 제17조② 괄호(대통령령 제16661호): 간이과세자 양수
   (20000101 ≤ w.date ∧ w.date < 20060209 ∧ w.transfereeSimplified = some true) ∨
   -- 법 제6조⑥ 제2호 단서(법률 제5585호~제8142호 전)
   (19990101 ≤ w.date ∧ w.date < 20070101 ∧ w.vatCollectedAndPaid = some true) ∨
-  -- [법리] 동일성을 유지하며 경영주체만 바꾸는 것이어야 한다. 2006. 2. 9. 전에는 업종 변경 허용 조문이 없다.
+  -- 동일성을 유지하며 경영주체만 바꾸는 것이어야 한다. 2006. 2. 9. 전에는 업종 변경 허용 조문이 없다.
   (w.date < 20060209 ∧ w.transfereeSameBusiness = some false) ∨
-  -- [법리] 임대업 등록 뒤 일시 임대한 건물이라도 부동산매매업자의 사업활동으로 양도하면 사업양도가 아니다
+  -- 임대업 등록 뒤 일시 임대한 건물이라도 부동산매매업자의 사업활동으로 양도하면 사업양도가 아니다
   -- (95누92, 2010두29192). 부동산매매업은 횟수 기준(시행규칙 제1조①)으로만 끌어낸다.
   (DealerByCount w ∧ (w.object = some .building ∨ w.object = some .realEstate))
 
@@ -322,7 +350,7 @@ def InputOk (since : Date) (w : World) : Prop := since ≤ w.date → w.inputDed
 
 /-- 분양형 토지신탁이 건물 신축 도중에 끝나 완공 전 건물이 위탁자에게 귀속됐고, 위탁자가 폐업할 때까지 처분되지 않았다.
 신탁기간의 만료는 신탁의 종료 사유고(구 신탁법 제55조), 귀속권리자를 정하지 않았으면 신탁재산은 위탁자에게 귀속한다
-(구 신탁법 제60조. 법률 제10924호로 전부개정되어 2012. 7. 26. 시행되기 전). [법리] 완공 전 건물도 신탁재산이다(2003두13427, 2005다9685). -/
+(구 신탁법 제60조. 법률 제10924호로 전부개정되어 2012. 7. 26. 시행되기 전). [법리 trust_reversion] 완공 전 건물도 신탁재산이다(2003두13427, 2005다9685). -/
 def RevertedAtClosure (w : World) : Prop :=
   w.saleTrustUnfinished = some true ∧ w.reversionClause = some false ∧
   ∃ e c s, w.trustTermExpiredOn = some e ∧ w.closedOn = some c ∧ w.contractedOn = some s ∧ e ≤ c ∧ c < s ∧ e < 20120726
@@ -335,7 +363,7 @@ instance (w : World) : Coe (w.heldAtClosure = some true) (HeldAtClosure w) := �
 
 /-- 폐업 시 잔존재화(법 제6조④). 조문이 "잔존하는 재화"라 하므로 재화여야 한다(`Goods`). 공제 요건은 2007. 1. 1.(법률 제8142호)부터.
 폐업 전에 공급한 재화는 공급시기가 폐업 뒤여도 폐업일에 공급한 것이므로(법 제9조④, 시행령 제21조① 단서)
-잔존재화가 아니다([법리] 95누12132, 91누6221, 2005두10453). -/
+잔존재화가 아니다([법리 cause_before_closure] 95누12132, 91누6221, 2005두10453). -/
 def ClosureSupply (w : World) : Prop :=
   Goods w ∧ (∃ b, w.business = some b) ∧ (∃ d, w.closedOn = some d) ∧ HeldAtClosure w ∧
   InputOk 20070101 w ∧ ¬ CausedBeforeClosure w
@@ -369,7 +397,7 @@ def PersonalSupply (w : World) : Prop :=
   (20190101 ≤ w.date → Undetermined "16101" w)
 
 /-- 사업상 증여(시행령 제16조②). 주된 대가에 포함된 것과 견본품은 아니다. 공제 요건은 1983. 1. 1.부터.
-[법리] 법인의 손금에 전액 산입되는 판매부대비용은 공급대가에 포함된다(96누5063). -/
+[법리 selling_expense_in_price] 법인의 손금에 전액 산입되는 판매부대비용은 공급대가에 포함된다(96누5063, 92누8293). -/
 def BusinessGift (w : World) : Prop :=
   OwnBusinessGoods w ∧ w.use = some .giftToCustomers ∧ ¬ w.priceInMainSupply ∧
   w.sellingExpenseDeducted ≠ some true ∧ InputOk 19830101 w ∧ (20120202 ≤ w.date → Undetermined "23595" w)
@@ -394,6 +422,13 @@ theorem not_supplied_of_actor {w : World} {a : Actor} (h : w.actor = some a) (ha
 /-- 원인이 그 거래에서 공급의 원인이 되지 못하면 공급이 아니다. -/
 theorem not_supplied_of_by {w : World} {c : Cause} (h : w.cause = some c) (hc : ¬ TransferredBy w c) : ¬ Supplied w := by
   intro ⟨_, _, _, c', h', hc'⟩
+  rw [h] at h'
+  cases h'
+  exact hc hc'
+
+/-- 원인이 그 거래에서 공급의 원인이 되지 못하면 인도·양도도 아니다. -/
+theorem not_transferred_of_by {w : World} {c : Cause} (h : w.cause = some c) (hc : ¬ TransferredBy w c) : ¬ Transferred w := by
+  intro ⟨_, c', h', hc'⟩
   rw [h] at h'
   cases h'
   exact hc hc'
@@ -475,8 +510,12 @@ example : ¬ VestedOnCompletion (facility 20000701 .urbanPlan true true true) :=
 
 private def unfinished (settled clause : Bool) : World :=
   { facility 19921204 .noPermit true true false with
-      cause := some .unfinishedShare, contractPriceSettled := some settled, ownerVestingClause := some clause }
-example : ¬ Supplied (unfinished false false) := not_supplied_of_contractor rfl ⟨rfl, rfl⟩
+      cause := some .unfinishedShare, contractPriceSettled := some settled, ownerVestingClause := some clause,
+      frameAndWallsDone := some true }
+example : ¬ Supplied (unfinished false false) := not_supplied_of_contractor rfl ⟨rfl, rfl, rfl, id⟩
+-- 특별한 사정이 있거나 골조·외벽이 서지 않았으면 수급인 소유가 나오지 않는다.
+example : ¬ ContractorOwned { unfinished false false with ownerBySpecialReason := True } := fun h => h.2.2.2 trivial
+example : ¬ ContractorOwned { unfinished false false with frameAndWallsDone := some false } := by simp [ContractorOwned]
 -- 공사비를 청산했거나 귀속 특약이 있으면 수급인 소유가 나오지 않는다(그때 공급인지는 정하지 않는다).
 example : ¬ ContractorOwned (unfinished true false) := by simp [ContractorOwned, unfinished]
 example : ¬ ContractorOwned (unfinished false true) := by simp [ContractorOwned, unfinished]
@@ -487,6 +526,19 @@ example : ¬ Supplied (refunded 20171231 true) := not_supplied_of_by rfl fun h =
 -- 신탁이 없거나 2018. 1. 1. 이후면 부정 갈래가 서지 않는다.
 example : ¬ ((refunded 20171231 false).guarantorHoldsTrust = some true) := by simp [refunded]
 example : ¬ ((refunded 20180101 true).date < 20180101) := show ¬ (20180101 : Nat) < 20180101 by decide
+
+private def trustSold (d : Date) : World := { facility d .noPermit true true false with cause := some .trustDisposal }
+example : ¬ Supplied (trustSold 20171231) :=
+  not_supplied_of_by rfl fun h => h.1 (show (20171231 : Nat) < 20180101 by decide)
+-- 2018. 1. 1.부터는 부정 갈래가 서지 않는다.
+example : ¬ ((trustSold 20180101).date < 20180101) := show ¬ (20180101 : Nat) < 20180101 by decide
+
+-- 사업장 사이의 이동: 본래의 공급은 아니고, 직접 판매할 목적이면 의제된다.
+private def moved (u : Use) : World :=
+  { facility 19830601 .noPermit true true false with object := some .movable, cause := some .interSite, use := some u }
+example : ¬ Supplied (moved .otherSiteForSale) := not_supplied_of_cause (c := .interSite) rfl id
+example : SelfSupply (moved .otherSiteForSale) :=
+  ⟨⟨⟨_, rfl⟩, rfl⟩, Or.inr (Or.inr ⟨rfl, fun h => absurd h (show ¬ (19840101 : Nat) ≤ 19830601 by decide)⟩)⟩
 
 private def free (d : Date) : World := { facility d .noPermit true true false with cause := some .gratuitous }
 example : ¬ Supplied (free 19801231) :=

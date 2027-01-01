@@ -345,7 +345,7 @@
     "goal": "∀ d, 19950101 ≤ d → Period w d 10",
     "proof": "intro d h\nhave _ := hf.f4\nhave _ := hf.f6\nrefine .fraud hf.f3 (Or.inl hf.f2) ?_ h ?_ (Or.inl ⟨ha.a1, ha.a2, ?_⟩)\n· simp [IG, hf.f1]\n· simp [Plain, hf.f5]\n· intro hv\n  rw [hf.f1] at hv\n  cases hv"
    },
-   "model": "tax := .securities\nassessed := 20060504\nfraudAct := True\nevaded := True",
+   "model": "tax := .securities\nassessed := 20060504\nfraudAct := True\nevasion := .assessed True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": [
     "agent_fraud"

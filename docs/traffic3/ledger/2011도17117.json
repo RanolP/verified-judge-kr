@@ -141,29 +141,34 @@
      "name": "a1",
      "src": "s12",
      "quote": "피고인의 신호위반행위는 이 사건 교통사고 발생의 직접적인 원인이 되었다고 보아야 할 것이다",
-     "prop": "w.directCause .signal"
+     "prop": "w.directCause .signal",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s11",
      "quote": "피고인 진행방향의 차량 신호등이 적색 등화에서 녹색 등화로 바뀐 사실",
      "prop": "w.signalForPath",
-     "note": "법원은 그 신호등을 피고인 진행방향의 차량 신호등으로 적었다. 지시 대상은 다투어지지 않았다."
+     "note": "법원은 그 신호등을 피고인 진행방향의 차량 신호등으로 적었다. 지시 대상은 다투어지지 않았다.",
+     "disputed": false
     }
    ],
    "goal": "Excluded3 w",
    "doctrines_used": [
-    "direct_cause",
+    "direct_cause_signal",
     "red_light"
    ],
    "status": "proved",
-   "proof": "exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr ⟨hf.f4, ha.a2⟩, ha.a1⟩",
+   "proof": "exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr (Or.inl ⟨hf.f4, ha.a2⟩), ha.a1⟩",
    "model": "raised := some [.clause .signal]\naccidentDate := some 20110521\nranRed := true\ndirectCause := fun _ => True\nsignalForPath := True",
    "same_case_doctrine": [
-    "direct_cause",
+    "direct_cause_signal",
     "red_light"
    ],
-   "note": "결론 문장은 공소기각을 유지한 원심이 위법하다는 s13으로 잡았다(s12의 직접 원인 판단은 판단 전제 a1이다). 공소사실 요지(s8)에서는 죄·단서 사유·사고일만 옮겼다."
+   "note": "결론 문장은 공소기각을 유지한 원심이 위법하다는 s13으로 잡았다(s12의 직접 원인 판단은 판단 전제 a1이다). 공소사실 요지(s8)에서는 죄·단서 사유·사고일만 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

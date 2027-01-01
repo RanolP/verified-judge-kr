@@ -63,7 +63,7 @@ namespace I2
 [s76] 원문: "이는 단체협약에 해당한다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "참가인이 2019. 6. 28. 소외 1 노동조합과 체결한 단체협약" -/
   f1 : w.concludedOn = some 20190628
@@ -77,12 +77,16 @@ structure Findings (w : World) : Prop where
   f5 : w.unionSigner = some .representative
   /-- [s76] 원문: "참가인과 교섭대표노동조합인 소외 1 노동조합의 각 대표자가 그에 날인하였으므로" -/
   f6 : w.employerSigner = some .representative
+  /-- [s20] 원문: "참가인과 소외 1 노동조합은 이 사건 단체협약 체결 당시 상벌위원회규정도 함께 체결하였는데" -/
+  f7 : w.forum = some .withAgreement
+  /-- [s76] 원문: "상벌의 심의, 결정 등에 관하여 정한 것으로" -/
+  f8 : w.clause = some .discipline
 
-theorem holding (w : World) (hf : Findings w) : FormMet w := by
-  exact ⟨hf.f2,
+theorem holding (w : World) (hf : Findings w) : IsCba w := by
+  exact ⟨⟨_, hf.f8⟩, ⟨hf.f2,
     ⟨_, hf.f3, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,
     ⟨_, hf.f4, Or.inr (Or.inr (Or.inr ⟨Or.inr rfl, _, hf.f1, by decide⟩))⟩,
-    ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩
+    ⟨_, hf.f5, Or.inl rfl⟩, ⟨_, hf.f6, Or.inl rfl⟩⟩, Or.inl hf.f7⟩
 
 #assert_no_extra_axioms holding
 
@@ -94,10 +98,12 @@ def model : World :=
     unionSign := some .sealOnly
     employerSign := some .sealOnly
     unionSigner := some .representative
-    employerSigner := some .representative }
+    employerSigner := some .representative
+    forum := some .withAgreement
+    clause := some .discipline }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

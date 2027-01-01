@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s13] 원문: "2008. 3. 3. 이루어진 이 사건 처분은 부과제척기간이 경과한 후의 것이라고 할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: amended_invoice_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고에게 2006년 제2기 부가가치세 130,814,790원을 부과하는 이 사건 처분을 한 사실" -/
   f1 : w.tax = .vat
@@ -35,20 +37,21 @@ structure Findings (w : World) : Prop where
   f4 : w.assessed = 20080303
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.regime = none
+  /-- [s13] 원문: "도로개설비용 분담금을 감액하는 내용의 이 사건 조정결정이 확정됨에 따라 원고가 2006. 7. 18. 현대산업으로부터 이를 반영한 이 사건 수정세금계산서를 교부받았다면, 이 사건 수정세금계산서의 교부에 따른 부가가치세 130,814,790원은" -/
+  f6 : w.amendedInvoiceOn = some 20060718
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.startShift = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "그에 대한 부과제척기간은 그 과세표준신고기한 다음날인 2007. 1. 26.부터 진행한다고 할 것이므로" -/
-  a1 : StartsOn w 20070126
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
-  refine within_of_five w 20070126 ha.a1 hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ (Or.inl ?_) ?_
+theorem holding (w : World) (hf : Findings w) : Within w := by
+  have hs : StartsOn w (nextDay (vatDueOn w 2006 .second)) := .amended 20060718 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f6
+  obtain ⟨hlo, hhi⟩ := vatStart_between w 2006 .second 20070126 20070209 (by decide)
+  refine within_of_five w _ hs hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ (Or.inl ?_) ?_
   · simp [IG, hf.f1]
   · simp [Plain, hf.f5]
   · rw [hf.f4]
     decide
   · rw [hf.f4]
-    decide
+    exact Nat.lt_of_lt_of_le (by decide : 20080303 < 20070126 + 50000) (Nat.add_le_add_right hlo _)
 
 #assert_no_extra_axioms holding
 
@@ -57,11 +60,10 @@ def model : World :=
   { World.base with
     tax := .vat
     assessed := 20080303
-    filingDue := 20070125 }
+    amendedInvoiceOn := some 20060718 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩
-  exact startsOn_filing model 20070125 20070126 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

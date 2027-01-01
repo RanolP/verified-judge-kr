@@ -143,7 +143,7 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "blank_within_authority"
+    "over_authority_excess"
    ],
    "model": "amountBlank := some true\nauthorityMax := some 100000000\namount := some 238962015\naboutExcess := some true",
    "conclusion": {
@@ -155,8 +155,11 @@
    "proof": "refine not_offense_of_over w hf.f1 ⟨hf.f2, ?_⟩\nsimp [hf.f3, hf.f4, hf.f5]",
    "note": "보충된 금액 전부(238,962,015원)에 책임을 지는지, 곧 1억 원을 넘는 금액 부분을 본다. 1억 원까지의 책임은 쟁점 2에서 본다.",
    "same_case_doctrine": [
-    "blank_within_authority"
-   ]
+    "over_authority_excess"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "94도2464-2",

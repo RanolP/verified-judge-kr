@@ -145,11 +145,15 @@
    "model": "tax := some .income\nmissing := [.basis]",
    "same_case_doctrine": [],
    "goal": "OmissionNotVoid w .basis",
-   "proof": "exact ⟨hf.f2, Or.inr rfl⟩",
+   "proof": "exact ⟨hf.f2, Or.inr (Or.inl rfl)⟩",
    "doctrines_used": [
     "omission_voidable"
    ],
-   "note": "이 판결의 s10(\"누락시킨 경우라면\")은 이 사건 적용형이라 법리로 쓰지 않았다. 같은 날 선고된 83누22 s10이 국세징수법 제9조 고지서의 산출근거 누락은 당연무효 사유가 아니라고 일반형으로 적은 것을 썼다. 83누22는 부가가치세 고지서를 두고 말했다."
+   "note": "산출근거 누락이 당연무효 사유가 아니라는 일반 문장은 90누7401, 87누545, 82누154에 있다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "제1점의 결론(s10·s11)은 산출근거가 누락된 납세고지서에 의한 부과처분을 당연무효로 볼 수 없다는 것뿐이고, 다른 무효 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

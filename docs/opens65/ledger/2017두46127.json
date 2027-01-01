@@ -410,10 +410,14 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s24",
-     "quote": "원고가 금품 수수로 인하여 징계 해임된 경우에 해당한다고 본",
+     "src": "b10",
+     "quote": "원고가 금전적 비리로 징계해임된 때에 해당한다는 이유로 공무원연금법 제64조 제1항 제3호",
      "prop": "w.reason = some .removal",
-     "note": "다툰 감액사유가 제3호라는 사실만 옮겼다. 해당 여부의 판단은 옮기지 않았다."
+     "note": "공단이 처분에 든 사유가 제3호라는 사실만 옮겼다.",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "원심(a11)이 제1심 판결 이유를 그대로 인용했고, 처분의 내용은 다툼 없는 사실이다(b13)."
+     }
     },
     {
      "name": "f2",
@@ -431,7 +435,7 @@
      "src": "s21",
      "quote": "‘원고 배우자의 금품 교부행위’는 원고에 대한 징계사유로 삼을 수 없지만 ‘원고의 금품 교부행위’가 지방공무원법 제55조 및 제주특별자치도 공무원 행동강령 제9조 위반에는 해당하고, 그 사유만으로도 해임이 적법하게 유지될 수 있다는 이유로",
      "prop": "w.misconducts = some [.gave .dutyOrPost]",
-     "note": "확정판결에서 해임을 유지하는 사유로 남은 것은 원고가 자신의 승진을 부탁하며 700만 원을 준 행위(s20의 ①) 하나다."
+     "note": "확정판결에서 해임을 유지하는 사유로 남은 것은 원고가 자신의 승진을 부탁하며 700만 원을 준 행위(s20의 ①) 하나다. 대법원도 \"원고가 자신의 승진을 부탁하기 위하여 금품을 주었다는 이유로 징계 해임된 것\"이라고 정리했다(s23). 승진은 자기 지위에 관한 것이다."
     },
     {
      "name": "f4",
@@ -462,7 +466,10 @@
    ],
    "goal": "Ground w .amended",
    "proof": "exact Or.inr (Or.inr ⟨hf.f1, ⟨20141218, hf.f2, Or.inl ⟨Or.inl (Or.inl ⟨hf.f5, hf.f4⟩), by decide⟩⟩, Or.inl hf.f5, _, hf.f3, ⟨_, List.mem_singleton.mpr rfl, trivial⟩, Or.inl fun m hm => by simp at hm; subst hm; trivial⟩)",
-   "note": "제1심 b9의 해임일(2014. 12. 18.)이 removedOn을, b10의 처분 내용이 part를 채웠다. 다툰 점(금품을 준 것도 제3호에 드는지)은 이 판결이 세운 법리 giving_counts로 풀린다."
+   "note": "제1심 b9의 해임일(2014. 12. 18.)이 removedOn을, b10의 처분 내용이 part를 채웠다. 다툰 점(금품을 준 것도 제3호에 드는지)은 이 판결이 세운 법리 giving_counts로 풀린다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

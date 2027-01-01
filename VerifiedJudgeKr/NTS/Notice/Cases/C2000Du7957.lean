@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s8] 원문: "납세고지서에 세율을 기재하지 아니하였으므로 위법하다고 판단한 것은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: omission_unlawful
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,8 +32,9 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "그 납세고지서에 세율을 기재하지 아니하였으므로" -/
   f2 : .rate ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.rate, .incomeBase .rate hf.f1 (Or.inr rfl), Or.inl hf.f2, h .rate⟩
 
 #assert_no_extra_axioms holding
 

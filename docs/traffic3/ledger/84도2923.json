@@ -163,7 +163,8 @@
      "name": "a1",
      "src": "s13",
      "quote": "피고인이 중앙선을 침범하여 운전한 행위로 인하여 일어난 것이라고는 할 수 없은즉",
-     "prop": "¬ w.directCause .centerline"
+     "prop": "¬ w.directCause .centerline",
+     "disputed": true
     }
    ],
    "goal": "RaisedGroundsFail w",
@@ -174,7 +175,11 @@
    "note": "판결문에 처벌불원 의사나 보험·공제 가입을 말하는 구절이 없어 Consented·Insured를 끌어낼 수 없다. 그래서 Barred w가 아니라 법원이 실제로 판단한 단서 불해당(약한 목표)만 증명했다. 증명에는 f1과 a1만 쓰인다.",
    "proof": "refine ⟨_, hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nexact ha.a1 hm.2.2",
    "model": "raised := some [.clause .centerline]\naccidentDate := some 19831109\nspeed := some 50\ncrossedLines := [.center]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s13)이 특례법의 예외규정에 해당하지 않는다는 것뿐이다. 보험·처벌불원이나 공소기각은 판결문에 없다."
+   }
   }
  ]
 }

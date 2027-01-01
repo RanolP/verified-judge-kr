@@ -22,13 +22,13 @@ namespace I1
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s11] 원문: "교통사고처리특례법 제3조 제2항의 규정에 위반한 위법 판결이라고 할 수 없으므로"
 
-이 판결이 스스로 세운 법리로 증명함: waiver_proxy
+이 판결이 스스로 세운 법리로 증명함: waiver_third_party
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 오빠인 이용훈이 제1심 법정에서 피고인의 처벌을 불원하는 의사표시를 하였다는 사실만으로는" -/
-  f1 : ∃ d : Declarant, d ≠ .victim ∧ w.waivers = [{ who := d, stage := .beforeFirstJudgment }]
+  f1 : ∀ v, v ∈ w.waivers → v.who ≠ .victim
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -36,15 +36,10 @@ structure Assessments (w : World) : Prop where
   a1 : ∀ v, v ∈ w.waivers → ¬ (v.who = .proxy ∧ w.authorized v)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Consented w := by
-  intro ⟨v, hv, hs, he, hw⟩
-  obtain ⟨d, hd, hl⟩ := hf.f1
-  cases hw with
-  | inl h =>
-    rw [hl] at hv
-    simp at hv
-    subst hv
-    exact hd h
-  | inr h => exact ha.a1 v hv h
+  intro ⟨v, hv, _, _, hw⟩
+  rcases hw with ⟨h, _⟩ | ⟨h, h2, _⟩
+  · exact hf.f1 v hv h
+  · exact ha.a1 v hv ⟨h, h2⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,9 +49,7 @@ def model : World :=
     waivers := [{ who := .other, stage := .beforeFirstJudgment }] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨⟨.other, by decide, rfl⟩⟩, ⟨?_⟩⟩
-  intro v _ h
-  exact h.2
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

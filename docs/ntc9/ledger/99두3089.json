@@ -113,10 +113,17 @@
    "proof": "exact ⟨⟨hf.f1, Or.inl ⟨19950104, hf.f2, by decide, by decide⟩, _, hf.f3⟩, hf.f4, Or.inl rfl⟩",
    "model": "tax := some .inheritance\nnoticeDate := some 19950104\nservedRep := some .headSuccessor\nmissing := [.perPerson]",
    "doctrines_used": [
+    "rep_service",
     "omission_voidable"
    ],
    "note": "세목은 참조조문(m1)의 구 상속세법에서 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "rep_service"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s9가 판단한 것은 호주상속인에 대한 고지의 효력이 다른 상속인에게도 미쳐 부존재가 아니라는 것과 상속인별 세액의 누락이 당연무효 사유가 아니라는 것 둘이고 목표가 둘을 다 말한다. 다른 무효 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

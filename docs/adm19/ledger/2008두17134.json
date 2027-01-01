@@ -234,7 +234,10 @@
    "same_case_doctrine": [
     "absorb",
     "absorb_after_22_2"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

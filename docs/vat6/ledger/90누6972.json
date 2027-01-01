@@ -195,7 +195,7 @@
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s15",
-    "quote": "기부채납한 것은 용역의 공급에 해당함에도"
+    "quote": "원심이 재화의 공급으로 본 것은 잘못이라고 하겠으나"
    },
    "findings": [
     {
@@ -219,8 +219,8 @@
     {
      "name": "f4",
      "src": "s14",
-     "prop": "w.publicProject = some .urbanPlan",
-     "quote": "도시계획사업시행자로서 설치한"
+     "quote": "도시계획법 제24조 제1항에 의하여 도시계획사업시행자로서 설치한",
+     "prop": "w.publicProject = some .urbanPlan"
     },
     {
      "name": "f5",
@@ -232,13 +232,28 @@
    "assessments": [],
    "status": "proved",
    "model": "object := some .building\ncause := some .donation\ndate := 19890315\npublicProject := some .urbanPlan\nnewPublicFacility := some true",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "public_facility_vesting"
+   ],
    "goal": "¬ Supplied w",
    "proof": "exact not_supplied_of_vested hf.f2 ⟨hf.f5, Or.inl ⟨hf.f4, Nat.le_trans (by decide) hf.f3.1, Nat.lt_of_le_of_lt hf.f3.2 (by decide)⟩⟩",
    "doctrines_used": [
-    "public_facility_vesting"
+    "public_facility_vesting",
+    "supply_presupposes_ownership"
    ],
-   "note": "행정청이 아닌 자라는 점은 s12(\"행정청이 아닌 원고가\")에 있다. 시행자·공공시설이라는 점은 다툼 없이 대법원이 기록으로 확인한 것이다. 용역의 공급으로 과세된다는 결론은 이 영역의 목표가 아니다."
+   "note": "행정청이 아닌 자라는 점은 s12(\"행정청이 아닌 원고가\")에 있다. 시행자·공공시설이라는 점은 다툼 없이 대법원이 기록으로 확인한 것이다. 용역의 공급으로 과세된다는 결론은 이 영역의 목표가 아니다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4023"
+     }
+    ]
+   }
   }
  ]
 }

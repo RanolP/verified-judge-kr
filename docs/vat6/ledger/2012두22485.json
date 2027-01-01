@@ -171,7 +171,7 @@
    "doctrines_used": [
     "trustee_supplier"
    ],
-   "proof": "exact not_supplied_of_actor ha.a1 (by decide) (fun _ => by rw [hf.f2]; decide)",
+   "proof": "exact not_supplied_of_by hf.f1 fun h => h.1 (by rw [hf.f2]; decide)",
    "court_conclusion": "notSupply",
    "conclusion": {
     "src": "s23",
@@ -179,25 +179,37 @@
    },
    "findings": [
     {
+     "name": "f1",
+     "src": "s20",
+     "quote": "신탁을 원인으로 하여 케이비부동산신탁 명의의 소유권이전등기를 마친 사실, ④ 원고가 위 대출금채무를 제때 변제하지 못하자 피고보조참가인은 케이비부동산신탁에 환가를 요청하였으나 공개매각이 수차례 유찰되었고, 이에 피고보조참가인이 2009. 2. 23. 수의계약으로",
+     "prop": "w.cause = some .trustDisposal"
+    },
+    {
      "name": "f2",
-     "src": "s22",
-     "quote": "2009. 2. 23.",
+     "src": "s20",
+     "quote": "2009. 2. 23. 수의계약으로",
      "prop": "w.date = 20090223"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s22",
-     "quote": "신탁재산의 관리·처분권한에 기초하여 이를 처분한 거래행위를 한 것",
-     "prop": "w.actor = some .trustee"
-    }
-   ],
+   "assessments": [],
    "status": "proved",
-   "model": "actor := some .trustee\ndate := 20090223",
+   "model": "cause := some .trustDisposal\ndate := 20090223",
    "same_case_doctrine": [
     "trustee_supplier"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "8826"
+     }
+    ]
+   },
+   "note": "수탁자가 처분한 거래행위를 했다는 대법원의 판단(s22)은 전제로 받지 않는다. s20의 인정사실(신탁에 따른 소유권이전등기, 환가 요청, 공개매각 유찰, 수의계약 취득)을 `trustDisposal`로 옮기고, 그 공급자가 위탁자가 아니라는 것은 법리가 말한다."
   }
  ]
 }

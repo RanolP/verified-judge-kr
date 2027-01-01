@@ -501,16 +501,43 @@
      "src": "s53",
      "quote": "원고들은 근로기준법과 최저임금법의 적용을 받는 피고의 근로자라 할 것이다",
      "prop": "w.worker",
-     "note": "근로자성은 쟁점 1에서 따로 판단이 끝났다. 이 쟁점에서 증명할 것은 금액의 미달이므로 순환이 아니다."
+     "note": "근로자성은 쟁점 1에서 따로 판단이 끝났다. 이 쟁점에서 증명할 것은 금액의 미달이므로 순환이 아니다.",
+     "disputed": true
     }
    ],
    "goal": "OwesGap w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, Or.inr ⟨_, .old, _, hf.f1, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr hf.f3, by decide, by decide⟩⟩",
+   "proof": "exact ⟨Or.inr ha.a1, Or.inr ⟨_, .old, _, hf.f1, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr hf.f3, by decide, by decide⟩⟩",
    "model": "wage := some (.parts [⟨.day, 8200, 480, 0⟩])\nworkTo := some 20020420\nstatedRate := some 2100\nworker := True",
    "note": "마지막 구간의 미달만 증명했다. 시간급 8,200원 ÷ 8시간 = 1,025원 < 2,100원. 차액의 합계 7,433,830원은 근무일수가 판결문에 없어 계산하지 않았다. 앞 구간은 하루 7,200원(900원/시간)과 1,600원·1,865원, 하루 8,200원과 1,865원의 비교로 모두 미달하지만 World 하나에 금액 하나만 담으므로 마지막 구간을 옮겼다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제1항",
+      "quote": "최저임금의 적용을 받는 근로자에 대하여 최저임금액이상의 임금을 지급하여야 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "6278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제3항",
+      "quote": "무효로 된 부분은 이 법에 의하여 정한 최저임금액과 동일한 임금을 지급하기로 정한 것으로 본다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "6278"
+     },
+     {
+      "law": "최저임금법 시행령",
+      "article": "제5조 제1항 제1호",
+      "quote": "일 단위로 정하여진 임금에 대하여는 그 금액을 1일의 소정근로시간수",
+      "file": "kr/최저임금법/시행령.md",
+      "promulgation": "16190"
+     }
+    ]
+   }
   }
  ]
 }

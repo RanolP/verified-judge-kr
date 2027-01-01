@@ -176,7 +176,7 @@
     {
      "name": "f1",
      "src": "s16",
-     "quote": "채권의 보전 등을 목적으로 원고를 우선수익자, 한국자산신탁 주식회사를 수탁자로 하여",
+     "quote": "원고의 소외 회사에 대한 채권의 보전 등을 목적으로 원고를 우선수익자, 한국자산신탁 주식회사를 수탁자로 하여",
      "prop": "w.cause = some .trustForCreditor"
     }
    ],
@@ -185,7 +185,19 @@
    "model": "cause := some .trustForCreditor",
    "same_case_doctrine": [
     "beneficiary_no_supply"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도(引渡) 또는 양도(讓渡)하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "9915"
+     }
+    ]
+   }
   }
  ]
 }

@@ -692,23 +692,44 @@
      "name": "a1",
      "src": "s16",
      "quote": "구 국세기본법 제26조의2 제1항 제1호 소정의 ‘사기 기타 부정한 행위’에 해당하며",
-     "prop": "w.fraudAct"
+     "prop": "w.fraudAct",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "이는 원고가 위와 같은 사기 기타 부정한 행위로 얻은 소득금액으로 보아야 하므로",
      "prop": "w.evaded",
-     "note": "부당행위계산 부인으로 생긴 세무조정금액이 부정행위로 얻은 소득금액이라는 판단. s14의 법리(\"사기 기타 부정한 행위로써 국세를 포탈한 경우에 해당하여\")를 이 사안에 적용한 구절이다."
+     "note": "부당행위계산 부인으로 생긴 세무조정금액이 부정행위로 얻은 소득금액이라는 판단. s14의 법리(\"사기 기타 부정한 행위로써 국세를 포탈한 경우에 해당하여\")를 이 사안에 적용한 구절이다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
    "status": "proved",
-   "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevaded := True\nfilingDue := 20020331",
+   "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevasion := .assessed True\nfilingDue := 20020331",
    "same_case_doctrine": [],
    "goal": "Within w",
-   "proof": "refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩"
+   "proof": "refine ⟨20020401, 10, startsOn_filing w 20020331 20020401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7\n  ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩ hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제1호",
+      "quote": "납세자가 사기 기타 부정한 행위로써 국세를 포탈하거나 환급ㆍ공제받는 경우에는 당해 국세를 부과할 수 있는 날부터 10년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     }
+    ]
+   }
   },
   {
    "id": "2013두7667-2",
@@ -775,23 +796,44 @@
      "name": "a1",
      "src": "s16",
      "quote": "구 국세기본법 제26조의2 제1항 제1호 소정의 ‘사기 기타 부정한 행위’에 해당하며",
-     "prop": "w.fraudAct"
+     "prop": "w.fraudAct",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s16",
      "quote": "이는 원고가 위와 같은 사기 기타 부정한 행위로 얻은 소득금액으로 보아야 하므로",
      "prop": "w.evaded",
-     "note": "부당행위계산 부인으로 생긴 세무조정금액이 부정행위로 얻은 소득금액이라는 판단. s14의 법리(\"사기 기타 부정한 행위로써 국세를 포탈한 경우에 해당하여\")를 이 사안에 적용한 구절이다."
+     "note": "부당행위계산 부인으로 생긴 세무조정금액이 부정행위로 얻은 소득금액이라는 판단. s14의 법리(\"사기 기타 부정한 행위로써 국세를 포탈한 경우에 해당하여\")를 이 사안에 적용한 구절이다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
    "status": "proved",
-   "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevaded := True\nfilingDue := 20050331",
+   "model": "tax := .corporate\nassessed := 20100408\nfraudAct := True\nevasion := .assessed True\nfilingDue := 20050331",
    "same_case_doctrine": [],
    "goal": "Within w",
-   "proof": "refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7 (fun h => by simp [hf.f1] at h) hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩"
+   "proof": "refine ⟨20050401, 10, startsOn_filing w 20050331 20050401 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f7\n  ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩ hf.f6 (by decide),\n  ?_, by rw [hf.f4]; decide⟩\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) (by simp [Plain, hf.f5])\n  (Or.inl ⟨ha.a1, ha.a2, fun h => by rw [hf.f1] at h; cases h⟩)",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제1호",
+      "quote": "납세자가 사기 기타 부정한 행위로써 국세를 포탈하거나 환급ㆍ공제받는 경우에는 당해 국세를 부과할 수 있는 날부터 10년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

@@ -150,7 +150,12 @@
    "goal": "¬ Offense w",
    "status": "proved",
    "proof": "exact not_offense_of_not_issued w (Or.inr hf.f1) (by simp [Issued, hf.f2])",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "issue_is_delivery"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

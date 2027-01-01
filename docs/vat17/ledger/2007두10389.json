@@ -202,14 +202,34 @@
      "name": "f1",
      "src": "s10",
      "quote": "이 사건 매입세액 805,844,816원에 상당하는 재화 또는 용역은 면세사업인 월간지 기사의 제작 및 편집 등을 위하여 사용한 사실",
-     "prop": "w.usedFor = [Use.exempt]"
+     "prop": "w.usedFor = [Use.exempt]",
+     "note": "그 재화·용역 전부의 쓰임을 말하는 구절이다. 원심판결은 월간지 기사의 제작·편집부서가 쓴 출력비·디자인비 등이고 광고용 필름은 광고주가 만들었으며 공통 인쇄비는 따로 안분했다고 인정했다(서울고등법원 2006누12137)."
     }
    ],
    "model": "usedFor := [Use.exempt]",
    "status": "proved",
    "goal": "Barred w",
    "proof": "have h : ExemptUse w := Or.inl (by simp [hf.f1])\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제17조 제2항 제4호",
+      "quote": "부가가치세가 면제되는 재화 또는 용역을 공급하는 사업에 관련된 매입세액",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5585"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제61조 제1항",
+      "quote": "면세사업에 관련된 매입세액의 계산은 실지 귀속에 따라 하되",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "16661"
+     }
+    ]
+   }
   }
  ]
 }

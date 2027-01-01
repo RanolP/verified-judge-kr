@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: amended_return
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "피고의 환급거부결정" -/
   f1 : w.act = some .refusalReply
@@ -35,9 +35,11 @@ structure Findings (w : World) : Prop where
   f3 : w.withinAmendPeriod = some true
   /-- [s10] 원문: "피고의 환급거부결정" -/
   f4 : w.refused = some true
+  /-- [s9] 원문: "부가가치세의 확정신고를 마친바 있는" -/
+  f5 : w.tax = some .vat
 
 theorem holding (w : World) (hf : Findings w) : Reviewable w := by
-  exact .refundAmendedReturn hf.f1 hf.f2 hf.f3 hf.f4
+  exact .refundAmendedReturn .vat hf.f5 rfl hf.f1 hf.f2 hf.f3 hf.f4
 
 #assert_no_extra_axioms holding
 
@@ -47,10 +49,11 @@ def model : World :=
     act := some .refusalReply
     request := some .refundAmendedReturn
     withinAmendPeriod := some true
-    refused := some true }
+    refused := some true
+    tax := some .vat }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

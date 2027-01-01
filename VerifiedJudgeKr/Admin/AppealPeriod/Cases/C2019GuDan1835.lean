@@ -19,11 +19,11 @@ namespace I1
 /-!
 ## 쟁점 2019구단1835-1 — hold-out(사후 검증)
 
-법원의 결론: 심판청구가 청구기간을 지나 부적법하다
-[s20] 원문: "그때로부터 90일 이내에 행정심판을 청구하지도 않고 취소소송을 제기하지도 않았으므로"
+법원의 결론: 심사청구도 취소소송도 기간을 지나 소가 부적법하다
+[s20] 원문: "그때로부터 90일 이내에 행정심판을 청구하지도 않고 취소소송을 제기하지도 않았으므로, 그 후 2019. 8. 26.에야 제기된 이 사건 소는 제소기간을 경과하여 부적법하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "원고는 2019. 7. 8. 이 사건 처분의 취소를 구하는 심사청구를 하였으나" -/
   f1 : w.filed = some 20190708
@@ -37,11 +37,25 @@ structure Findings (w : World) : Prop where
   f5 : w.kind = some .revoke
   /-- [s19] 원문: "원고에게 장해등급결정통지서를 우편으로 발송한 사실" -/
   f6 : w.delivery = some .paper
+  /-- [s20] 원문: "2019. 8. 26.에야 제기된 이 사건 소" -/
+  f7 : w.suedOn = some 20190826
 
-theorem holding (w : World) (hf : Findings w) : IacPast w := by
+theorem holding (w : World) (hf : Findings w) : IacSuitPast w := by
   obtain ⟨n, hn, hk⟩ := hf.f3
-  have key : ∀ x : Nat, x < 17 → dayNum (20180614 + x) + 90 + 10 < dayNum 20190708 := by decide
-  refine ⟨hf.f4, ⟨20190708, 20180614 + n, hf.f1, by decide, Or.inl (by simp [hk]), not_within_of w (key n (by omega))⟩, ?_, ?_⟩
+  obtain ⟨a, ha', h1, h2⟩ := hf.f2
+  have key : ∀ x : Nat, x < 17 → dayNum (20180614 + x) + 90 + 10 < dayNum 20190708 ∧
+      dayNum (20180614 + x) + 90 + 10 < dayNum 20190826 := by decide
+  have keyA : ∀ x : Nat, 20180501 ≤ x → x ≤ 20180731 → dayNum x + 180 + 10 < dayNum 20190708 := by
+    intro x h1 h2
+    have e : dayNum 20190708 = 2490718 := by decide
+    rw [e]
+    have hy : x / 10000 = 2018 := by omega
+    have hq : (14 - x / 100 % 100) / 12 = 0 := by omega
+    have hc : x / 100 / 100 = x / 10000 := by omega
+    simp only [dayNum, hy, hq]
+    omega
+  refine ⟨hf.f4, ⟨20180614 + n, 20190708, 20190826, a, Or.inl (by simp [hk]), hf.f1, hf.f7, ha', by decide,
+    not_within_of w (key n (by omega)).1, not_within_of w (keyA a h1 h2), not_within_of w (key n (by omega)).2⟩, ?_, ?_⟩
   · simp [NoPeriod, hf.f5]
   · simp [NotRunning, hf.f6]
 
@@ -55,10 +69,11 @@ def model : World :=
     known := some (.atLatest 20180614)
     iacReview := some true
     kind := some .revoke
-    delivery := some .paper }
+    delivery := some .paper
+    suedOn := some 20190826 }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, ⟨0, by decide, rfl⟩, rfl, rfl, rfl⟩
+  exact ⟨rfl, ⟨20180605, rfl, by decide, by decide⟩, ⟨0, by decide, rfl⟩, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

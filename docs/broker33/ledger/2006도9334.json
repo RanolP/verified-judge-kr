@@ -180,7 +180,10 @@
     "head_title"
    ],
    "goal": "Violation w",
-   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3⟩"
+   "proof": "simp only [Violation, hf.f1]\nexact ⟨hf.f2, Or.inl hf.f3⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -161,14 +161,14 @@
      "name": "f1",
      "src": "s16",
      "quote": "결정전통지서에는 그 부족한 부분이 보완기재되어 있다",
-     "prop": "(⟨.predecision, [.statement]⟩ : Doc) ∈ w.priorDocs"
+     "prop": ".priorDoc .predecision [.statement] ∈ w.cureFacts"
     }
    ],
    "conclusion": {
     "src": "s16",
     "quote": "이 사건 납세고지가 위법하다고 할 수는 없다"
    },
-   "model": "priorDocs := [(⟨.predecision, [.statement]⟩ : Doc)]",
+   "model": "cureFacts := [.priorDoc .predecision [.statement]]",
    "same_case_doctrine": []
   }
  ]

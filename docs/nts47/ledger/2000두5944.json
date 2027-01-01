@@ -160,12 +160,6 @@
    "court_conclusion": "lawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s19",
-     "quote": "이 사건 신고·납부불성실가산세의 부과처분",
-     "prop": "w.kind = some .filingDefault"
-    },
-    {
      "name": "f2",
      "src": "s21",
      "quote": "이 사건 양도소득세 신고·납부의무를 불이행한 것",
@@ -176,6 +170,19 @@
      "src": "s19",
      "quote": "자산양도차익예정신고를 하였음을",
      "prop": "w.prelimFiled = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s13",
+     "quote": "이 사건 토지의 취득시점이 원고가 신고한 시점보다 소급됨에 따라 그 취득가액이 상대적으로 낮아진 관계로 양도차익이 늘어나 그 양도소득세액이 늘어나게 된 것",
+     "prop": "w.prelimShort = some true",
+     "note": "같은 문장이 원심의 이 판단을 수긍한다. 원고는 납부할 세액이 없다고 예정신고했다(s21)"
+    },
+    {
+     "name": "f5",
+     "src": "s21",
+     "quote": "이 사건 양도소득세 신고·납부의무를 불이행한 것",
+     "prop": "w.payment = .short"
     }
    ],
    "assessments": [
@@ -184,7 +191,8 @@
      "src": "s21",
      "quote": "그 의무의 해태를 탓할 수 없는 정당한 사유가 있는 경우에 해당한다고 할 수 없고",
      "prop": "¬ w.justified",
-     "note": "수긍: s22"
+     "note": "수긍: s22",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -194,13 +202,17 @@
     "src": "s19",
     "quote": "신고·납부불성실가산세의 부과처분이 위법하다는 원고의 주장을 배척한 조치는 정당하고"
    },
-   "model": "kind := some .filingDefault\nfiling := .missed\nprelimFiled := some true",
+   "model": "filing := .missed\nprelimFiled := some true\nprelimShort := some true\npayment := .short",
    "status": "proved",
-   "goal": "Upheld w",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp [Imposable, hf.f1, NoReturnBreach, hf.f2]",
+   "goal": "UpheldEach w [.filingDefault, .unpaid]",
+   "proof": "intro k hk\nsimp at hk\nrcases hk with rfl | rfl\n· refine ⟨?_, fun h => ha.a1 h.1⟩\n  simp [Imposable, NoReturnBreach, PrelimDischarges, hf.f2, hf.f4]\n· refine ⟨?_, fun h => ha.a1 h.1⟩\n  simp [Imposable, UnpaidBreach, hf.f5]",
    "same_case_doctrine": [
     "prelimNoDischarge"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s18·s19가 판단한 것은 예정신고를 했으니 두 가산세를 부과할 수 없다는 주장이고 정당한 사유는 s20~s22가 판단해 함께 넣었다. 그 밖의 흠(고지·산식)은 주장도 판단도 없다."
+   }
   }
  ]
 }

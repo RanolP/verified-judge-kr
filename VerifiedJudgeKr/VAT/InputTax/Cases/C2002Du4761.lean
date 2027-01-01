@@ -21,21 +21,25 @@ namespace I1
 
 법원의 결론: 매입세액을 공제하지 않는다
 [s10] 원문: "원심의 위와 같은 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: wrong_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
-  /-- [s9] 원문: "항만시설관리권등록원부에 설정등록을 마친 다음" -/
+  /-- [s9] 원문: "일원의 항만시설에 대한 관리권" -/
   f1 : w.noMovement = some true
   /-- [s9] 원문: "경기벌크는 그 변경등록 무렵 이 사건 관리권에 관한 권리 일체를 이전 받아 항만운송사업을 영위하면서 하역운송료 등의 수입을 올린 점" -/
   f2 : w.usablePeriod = some 19932
-  /-- [s9] 원문: "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고" -/
-  f3 : w.writtenPeriod = some 19942
+  /-- [s9] 원문: "이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고, 그 평가액에 제 비용 등을 합친 6,527,170,860원을 공급가액으로 한 세금계산서(이하 '이 사건 세금계산서'라 한다)를 작성한 후 이를 경기벌크에 교부한 사실" -/
+  f3 : w.issuedPeriod = some 19942
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.specialTiming = none
+  /-- [s9] 원문: "경기화학은 1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여" -/
+  f5 : w.issuedByNext10th = some false
 
 theorem holding (w : World) (hf : Findings w) : WrongUsablePeriod w := by
-  exact ⟨hf.f1, by simp [hf.f4], 19932, 19942, hf.f2, hf.f3, by decide⟩
+  exact ⟨hf.f1, by simp [hf.f4], by simp [hf.f5], 19932, 19942, hf.f2, hf.f3, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +48,11 @@ def model : World :=
   { World.base with
     noMovement := some true
     usablePeriod := some 19932
-    writtenPeriod := some 19942 }
+    issuedPeriod := some 19942
+    issuedByNext10th := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

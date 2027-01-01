@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s14] 원문: "이건 부과처분은 위법하다 하여 취소를 명한 조치는 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: omission_unlawful, own_knowledge
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,8 +32,11 @@ structure Findings (w : World) : Prop where
   /-- [s14] 원문: "이 사건 물품세 납세고지서" -/
   f2 : w.tax = some .commodity
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.basis, .core .basis (by decide) (fun _ h => by simp [BasisOmissible, hf.f2] at h), hf.f1⟩
+theorem holding (w : World) (hf : Findings w) : (∀ c ∈ w.cureFacts, c = .ownKnowledge ∨ c = .lateSupply) → Unlawful w := by
+  intro h
+  refine ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f2] at hb), Or.inl hf.f1, ?_⟩
+  rintro ⟨c, hc, hx⟩
+  rcases h c hc with rfl | rfl <;> exact hx
 
 #assert_no_extra_axioms holding
 

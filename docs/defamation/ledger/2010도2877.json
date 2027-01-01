@@ -149,13 +149,19 @@
    },
    "status": "proved",
    "model": "askedIfTrue := True\nsaidInAnswer := True",
-   "same_case_doctrine": [],
-   "goal": "¬ G307Fact w ∧ ¬ G307False w",
+   "same_case_doctrine": [
+    "answer_to_question"
+   ],
+   "goal": "¬ w.talkWithIntent → ¬ G307Fact w ∧ ¬ G307False w",
    "doctrines_used": [
     "answer_to_question"
    ],
-   "proof": "simp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2]",
-   "note": "s13의 원심 인정을 이 법원이 수긍했다(\"원심의 위와 같은 조치는 정당하고\"). 고의 부정은 전제로 받지 않고 83도1017·2008도6515의 법리로 끌어냈다. 뒤의 2021도17744 s12는 같은 법리를 \"인정하기 어려울 수 있고\"로 조금 약하게 적었다."
+   "proof": "intro h\nsimp [G307Fact, G307False, Base, Core, DefameIntent, QuestionTalk, hf.f1, hf.f2, h]",
+   "note": "s13의 원심 인정을 이 법원이 수긍했다(\"원심의 위와 같은 조치는 정당하고\"). 고의 부정은 전제로 받지 않고 83도1017·2008도6515의 법리로 끌어냈다. 뒤의 2021도17744 s12는 같은 법리를 \"인정하기 어려울 수 있고\"로 조금 약하게 적었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "그런데도 고의를 인정할 사정은 s13에 주장으로도 판단으로도 나오지 않는다. 원심은 검사의 증거만으로 고의를 인정할 수 없다고 했고 대법원이 정당하다고 했다."
+   }
   }
  ]
 }

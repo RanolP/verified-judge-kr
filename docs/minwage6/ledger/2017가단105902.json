@@ -545,18 +545,23 @@
      "src": "s44",
      "quote": "강행법규인 이 사건 특례조항 등의 적용을 피하기 위한 탈법행위로서 모두 무효이다",
      "prop": "ClauseVoid w",
-     "note": "단축의 무효는 쟁점 1에서 따로 판단이 끝났고, 이 쟁점은 무효일 때 어느 시간을 적용하는지다."
+     "note": "단축의 무효는 쟁점 1에서 따로 판단이 끝났고, 이 쟁점은 무효일 때 어느 시간을 적용하는지다.",
+     "disputed": true
     }
    ],
-   "goal": "HoursConfirmed w",
+   "goal": "¬ w.special → HoursConfirmed w",
    "doctrines_used": [
     "fallback_prior"
    ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩",
+   "proof": "exact fun hs => ⟨ha.a1, hs, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩",
    "model": "priorDayMin := some 360\nassertedDayMin := some 360\nsham := True",
    "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Or.inl trivial⟩⟩",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "법원은 2008년 임금협정의 시간을 기준으로 지급해야 한다고 단서 없이 말했고(s45, s46) 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2017가단105902-3",
@@ -592,24 +597,65 @@
      "src": "s14",
      "quote": "2014. 4. ~ 2015. 3.",
      "prop": "w.workFrom = some 20140401"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s10",
      "quote": "피고에게 고용되어 재직하고 있거나 퇴직한 택시운전근로자들이다",
-     "prop": "w.worker",
-     "note": "근로자성은 다투지 않았다."
+     "prop": "w.employed = some true",
+     "note": "인정사실이다. 임금은 정액사납금제 형태로 받았다(s12). 근로자인지는 다투지 않았다."
     }
    ],
-   "goal": "OwesGap w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "OwesGap w ∧ NoCountable w",
+   "doctrines_used": [
+    "fare_is_output"
+   ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩",
-   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140401\nworker := True",
-   "note": "s14 표의 가장 이른 달이 2014. 4.이어서 그 달 1일을 첫날로 적었다. 추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82).",
-   "same_case_doctrine": []
+   "proof": "have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩\nexact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20140401\nemployed := some true",
+   "note": "s14 표의 가장 이른 달이 2014. 4.이어서 그 달 1일을 첫날로 적었다. 추석 무렵 퇴직금 명목으로 준 돈(s72)은 매월 1회 이상 정기 지급이 아니고, 법원도 비교대상 임금에서 제외되는 것으로 볼 여지가 있다고 했다(s82). (2027-01) 결론 문장의 연차수당은 이 쟁점이 아니다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제1항",
+      "quote": "사용자는 최저임금의 적용을 받는 근로자에게 최저임금액 이상의 임금을 지급하여야 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제3항",
+      "quote": "무효로 된 부분은 이 법으로 정한 최저임금액과 동일한 임금을 지급하기로 한 것으로 본다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제5항",
+      "quote": "일반택시운송사업에서 운전업무에 종사하는 근로자의 최저임금에 산입되는 임금의 범위는 생산고에 따른 임금을 제외한 대통령령으로 정하는 임금으로 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제2조",
+      "quote": "「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "근로기준법",
+      "article": "제2조 제1항 제1호",
+      "quote": "임금을 목적으로 사업이나 사업장에 근로를 제공하는 자",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "12325"
+     }
+    ]
+   }
   }
  ]
 }

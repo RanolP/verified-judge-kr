@@ -78,8 +78,8 @@ structure Assessments (w : World) : Prop where
   /-- [s44] 원문: "강행법규인 이 사건 특례조항 등의 적용을 피하기 위한 탈법행위로서 모두 무효이다" -/
   a1 : ClauseVoid w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursConfirmed w := by
-  exact ⟨ha.a1, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.special → HoursConfirmed w := by
+  exact fun hs => ⟨ha.a1, hs, Or.inl ⟨360, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -106,7 +106,7 @@ namespace I3
 [s48] 원문: "비교대상임금액이 없어 최저임금액 전액이 부족액이 되므로, 피고는 원고들에게 각 최저임금액 전액 및 미지급한 연차수당을 지급하여야 할 것인바"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "나머지를 가져가는 외에, 유류비용을 지급받거나 별도로 정기급 또는 상여금, 수당 기타 명목의 임금을 피고로부터 지급받은 적은 없다" -/
   f1 : w.onlyOutput = some true
@@ -116,14 +116,12 @@ structure Findings (w : World) : Prop where
   f3 : w.region = some .city
   /-- [s14] 원문: "2014. 4. ~ 2015. 3." -/
   f4 : w.workFrom = some 20140401
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "피고에게 고용되어 재직하고 있거나 퇴직한 택시운전근로자들이다" -/
-  a1 : w.worker
+  f5 : w.employed = some true
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩
+theorem holding (w : World) (hf : Findings w) : OwesGap w ∧ NoCountable w := by
+  have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩
+  exact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩
 
 #assert_no_extra_axioms holding
 
@@ -134,10 +132,10 @@ def model : World :=
     taxi := some true
     region := some .city
     workFrom := some 20140401
-    worker := True }
+    employed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -114,19 +114,31 @@
      "quote": "주식회사 참원에셋으로부터 이 사건 부가가치세 환급금반환채권을 전부받은 채권자이며 주식회사 참원에셋에 대한 공사대금 등 채권자인 원고",
      "prop": "w.claimant = .creditor",
      "note": "원심 인정사실(대법원이 s14에서 수긍). 경정청구를 한 사람이 원고라는 점은 같은 문장의 '원고의 경정청구를 반려한 이 사건 거부처분'."
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "원고의 경정청구를 반려한 이 사건 거부처분",
+     "prop": "w.refused = some true",
+     "note": "반려했다는 사실만 옮겼다."
     }
    ],
-   "goal": "¬ OrdinaryOk w",
+   "goal": "RefusalNotDisposition w",
    "doctrines_used": [
-    "taxpayer_only"
+    "taxpayer_only",
+    "no_right_no_disposition"
    ],
    "status": "proved",
-   "proof": "exact not_ordinary_of_not_standing w (no_standing_of_outsider w (Or.inl hf.f1)).1",
-   "model": "claimant := .creditor",
-   "note": "법원은 제1항의 경정청구권만 판단했으므로 목표를 ¬ OrdinaryOk w로 했다. 납세의무자를 대위한 행사도 할 수 없다는 판단(s12)은 규칙에 따로 없고, 대위 행사의 경우에도 청구한 사람은 채권자인 원고라서 같은 사실(f1)로 처리된다.",
+   "proof": "refine ⟨hf.f2, Or.inl ⟨(no_standing_of_outsider w (Or.inl hf.f1)).1, (no_standing_of_outsider w (Or.inl hf.f1)).2, ?_⟩⟩\nintro h\nexact absurd (hf.f1.symm.trans h.1) (by decide)",
+   "model": "claimant := .creditor\nrefused := some true",
+   "note": "결론은 청구권 없는 채권자의 청구를 거부한 것이 처분이 아니어서 소가 부적법하다는 원심을 수긍한 것이다(s13·s14). 목표를 그 범위(거부처분이 아니다)로 올렸다. 채권자가 대위하여도 행사할 수 없다는 부분(s12)은 청구한 사람이 채권자라는 같은 사실로 처리되며, 이 판결만 말했다.",
    "same_case_doctrine": [
+    "no_right_no_disposition",
     "taxpayer_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

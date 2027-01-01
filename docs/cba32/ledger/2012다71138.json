@@ -185,13 +185,25 @@
     "ext_not_2y"
    ],
    "model": "agreedEnd := some 20060331\next := some .openEnded\nnewAgreement := some false\nnoticeOn := some 20100201\natDate := some 20090331",
-   "note": "본래 유효기간이 지난 뒤 다시 2년으로 제한되는지가 다툰 점이다. 판결문이 적은 날 가운데 2009. 3. 31.을 문제 된 날로 삼았다. 원심의 판단이고 s17이 수긍했다.",
-   "goal": "InForce w",
+   "note": "본래 유효기간이 지난 뒤 다시 2년으로 제한되는지가 다툰 점이다. 결론 문장이 실효될 때까지 줄곧 적용된다는 것과 2009. 3. 31. 가입한 선정자들에게도 적용된다는 것이어서 둘 다 목표로 삼았다. 원심의 판단이고 s17이 수긍했다.",
+   "goal": "InForceTillNotice w ∧ InForce w",
    "status": "proved",
-   "proof": "exact ⟨hf.f3, Or.inr ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩,\n  Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨_, 6, hf.f4, by decide, by decide⟩⟩)⟩⟩",
+   "proof": "have hk : ∀ t, 20060331 < t → t < 20100801 → InForce (w.at' t) := by\n  intro t h1 h2\n  refine ⟨hf.f3, Or.inr ⟨t, rfl, Or.inl ⟨20060331, hf.f1, h1⟩, Or.inr (Or.inl ⟨hf.f2, Or.inr ⟨20100201, 6, hf.f4, by decide, ?_⟩⟩)⟩⟩\n  have he : addMonths 20100201 6 = 20100801 := by decide\n  rw [he]; exact h2\nrefine ⟨⟨20060331, 20100201, 6, hf.f1, hf.f4, by decide, by decide, ?_⟩, ?_⟩\n· intro t h1 h2\n  have he : addMonths 20100201 6 = 20100801 := by decide\n  rw [he] at h2\n  exact hk t h1 h2\n· have h := hk 20090331 (by decide) (by decide)\n  have e : w.at' 20090331 = w := by\n    have hd := hf.f5\n    cases w; simp only [World.at'] at *; simp_all\n  rwa [e] at h",
    "same_case_doctrine": [
     "ext_not_2y"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제32조 제3항",
+      "quote": "새로운 단체협약이 체결될 때까지 종전 단체협약의 효력을 존속시킨다는 취지의 별도의 약정이 있는 경우에는 그에 따르되, 당사자 일방은 해지하고자 하는 날의 6월전까지 상대방에게 통고함으로써 종전의 단체협약을 해지할 수 있다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "5511"
+     }
+    ]
+   }
   },
   {
    "id": "2012다71138-2",
@@ -237,16 +249,25 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "ext_not_2y"
-   ],
+   "doctrines_used": [],
    "model": "agreedEnd := some 20060331\next := some .openEnded\nnewAgreement := some false\nnoticeOn := some 20100201\natDate := some 20100801",
-   "goal": "Lapsed w",
+   "goal": "LapsedSince w",
    "status": "proved",
-   "proof": "exact ⟨_, hf.f5, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inl ⟨hf.f2, Or.inl ⟨_, 6, hf.f4, by decide, Or.inl (by decide)⟩⟩)⟩",
-   "same_case_doctrine": [
-    "ext_not_2y"
-   ]
+   "proof": "refine ⟨_, hf.f5, fun t h => ⟨t, rfl, Or.inl ⟨_, hf.f1, Nat.lt_of_lt_of_le (by decide) h⟩, Or.inr (Or.inl ⟨hf.f2, Or.inl ⟨_, 6, hf.f4, by decide, Or.inl ⟨by decide, ?_⟩⟩⟩)⟩⟩\nhave he : addMonths 20100201 6 = 20100801 := by decide\nrw [he]; exact h",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제32조 제3항",
+      "quote": "당사자 일방은 해지하고자 하는 날의 6월전까지 상대방에게 통고함으로써 종전의 단체협약을 해지할 수 있다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "5511"
+     }
+    ]
+   },
+   "note": "2010. 8. 1.부터 줄곧 실효되어 있다는 것까지 증명한다. 그 전날까지 효력이 있었다는 것은 쟁점 1이 말한다. 유효기간 상한의 법리는 쓰지 않고 해지 통고의 조문만으로 선다."
   }
  ]
 }

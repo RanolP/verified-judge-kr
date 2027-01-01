@@ -156,7 +156,7 @@
     {
      "name": "f4",
      "src": "s16",
-     "prop": "SignKind.direction ∈ w.disobeyedSigns",
+     "prop": "SignKind.roundabout ∈ w.disobeyedSigns",
      "quote": "피고인이 회전교차로에 설치된 회전교차로 표지 및 유도표시에 표시된 화살표의 방향과 반대로 진행한 것",
      "note": "대법원이 자기 판단 문장(s16)에서 조건을 달지 않고 전제로 적은 사실이다. 원심은 '위반하였다 하더라도'라고만 하고 법리 판단으로 공소를 기각했고, 상고심에서 다투어진 것은 표지의 법적 성질뿐이어서 역주행 자체는 다투어지지 않았다. 다만 사건이 환송되어 사실심의 확정된 인정은 아니다(검토자: 대법원 판단 문장의 전제로서 유지, 사람이 다시 볼 것)."
     },
@@ -175,22 +175,22 @@
      "note": "원심의 인정. 파기 사유와 무관하고 배척되지 않았다."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "prop": "w.prohibitive .direction",
-     "quote": "화살표 방향과 반대로 진행하지 말 것을 지시하는 내용의 안전표지로 봄이 상당하다",
-     "note": "s15가 이어서 '통행금지를 내용으로 하는 안전표시가 없다고 볼 것은 아니다'라고 한다."
-    }
-   ],
+   "assessments": [],
    "goal": "AnyClauseAct w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "roundabout_sign"
+   ],
    "status": "proved",
-   "note": "법원은 역주행이 단서 제1호 후단의 행위에 해당한다는 점만 판단하고 파기환송했다. 그 위반이 사고의 직접 원인이라는 구절이 없어 Excluded3는 끌어낼 수 없으므로 행위 요건(AnyClauseAct)만 증명했다. 원자 사실(따르지 않은 표지의 종류)과 판단 전제(그 표지가 통행금지를 내용으로 한다)가 함께 쓰였다.",
-   "proof": "exact ⟨.sign, .direction, hf.f4, ha.a1⟩",
-   "model": "accidentDate := some 20160514\nraised := some [.clause .sign]\ndisobeyedSigns := [.direction]\npolicies := [{ kind := .comprehensive }]\nprohibitive := fun _ => True",
-   "same_case_doctrine": []
+   "note": "법원은 역주행이 단서 제1호 후단의 행위에 해당한다는 점만 판단하고 파기환송했다. 그 위반이 사고의 직접 원인이라는 구절이 없어 Excluded3는 끌어낼 수 없으므로 행위 요건(AnyClauseAct)만 증명했다. 2027-01: 회전교차로 표지가 통행금지를 내용으로 한다는 것은 이 사건의 평가가 아니라 표지의 뜻에 관한 법 해석이므로(s14·s15) 판단 전제에서 규칙 SignCounts로 옮겼다. 그 법리는 이 판결에만 있다.",
+   "proof": "exact ⟨.sign, .roundabout, hf.f4, trivial⟩",
+   "model": "accidentDate := some 20160514\nraised := some [.clause .sign]\ndisobeyedSigns := [.roundabout]\npolicies := [{ kind := .comprehensive }]",
+   "same_case_doctrine": [
+    "roundabout_sign"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s16)이 역주행이 단서 제1호의 안전표지 지시 위반 운전에 해당한다는 것뿐이고, 인과관계와 공소제기의 적법은 말하지 않고 환송했다."
+   }
   }
  ]
 }

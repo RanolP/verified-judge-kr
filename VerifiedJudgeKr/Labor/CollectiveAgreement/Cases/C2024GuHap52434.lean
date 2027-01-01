@@ -40,8 +40,13 @@ structure Findings (w : World) : Prop where
   /-- [s51] 원문: "원고의 참가인에 대한 기존 사무실 제공에는 반환기간의 약정이 없으므로" -/
   f7 : w.officeReturnTerm = some false
 
-theorem holding (w : World) (hf : Findings w) : OfficeSurvivesLapse w := by
-  exact ⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s55] 원문: "계약이나 목적물의 성질에 의한 사용수익 종료 또는 사용수익에 족한 기간 경과 후 원고의 해지에 따라 목적물을 반환한 것이라고 할 수 없다" -/
+  a1 : w.officeEnded = some false
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OfficeContinues w := by
+  exact ⟨⟨Or.inl (lapsed_of_notice w _ _ hf.f4 (Or.inl ⟨_, hf.f1, by decide⟩) (Or.inr hf.f2) hf.f3 (by decide) (by decide)), hf.f5, hf.f6, hf.f7⟩, ha.a1⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +59,11 @@ def model : World :=
     atDate := some 20221121
     clause := some .unionFacility
     officeGiven := some true
-    officeReturnTerm := some false }
+    officeReturnTerm := some false
+    officeEnded := some false }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

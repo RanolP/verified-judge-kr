@@ -138,24 +138,59 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.regime = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f6",
      "src": "s13",
-     "prop": "StartsOn w 20070126",
-     "quote": "그에 대한 부과제척기간은 그 과세표준신고기한 다음날인 2007. 1. 26.부터 진행한다고 할 것이므로",
-     "note": "수정세금계산서 교부에 따른 세액 증가분은 교부일이 속하는 과세기간(2006년 제2기)에 귀속되고 그 신고기한 다음 날부터 기산한다는 법리(s12)는 규칙에 없다. 신고기한을 날짜로 적은 사실 문장도 없어 기산일을 법원의 판단으로 받았다."
+     "quote": "도로개설비용 분담금을 감액하는 내용의 이 사건 조정결정이 확정됨에 따라 원고가 2006. 7. 18. 현대산업으로부터 이를 반영한 이 사건 수정세금계산서를 교부받았다면, 이 사건 수정세금계산서의 교부에 따른 부가가치세 130,814,790원은",
+     "prop": "w.amendedInvoiceOn = some 20060718",
+     "note": "공급(2000. 2. 14.) 뒤의 조정결정(2006. 7. 15. 확정)으로 공급가액이 줄어 수정세금계산서를 교부받았고, 그에 대응하는 매입세액을 차감하지 않았다는 이유로 과세했다(s10). \"교부받았다면\"은 원심이 인정한 사실(s10 ③)을 가리킨다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "amended_invoice_period"
+   ],
    "status": "proved",
-   "proof": "refine within_of_five w 20070126 ha.a1 hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ (Or.inl ?_) ?_\n· simp [IG, hf.f1]\n· simp [Plain, hf.f5]\n· rw [hf.f4]\n  decide\n· rw [hf.f4]\n  decide",
-   "model": "tax := .vat\nassessed := 20080303\nfilingDue := 20070125",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact startsOn_filing model 20070125 20070126 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "same_case_doctrine": []
+   "proof": "have hs : StartsOn w (nextDay (vatDueOn w 2006 .second)) := .amended 20060718 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f6\nobtain ⟨hlo, hhi⟩ := vatStart_between w 2006 .second 20070126 20070209 (by decide)\nrefine within_of_five w _ hs hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ (Or.inl ?_) ?_\n· simp [IG, hf.f1]\n· simp [Plain, hf.f5]\n· rw [hf.f4]\n  decide\n· rw [hf.f4]\n  exact Nat.lt_of_lt_of_le (by decide : 20080303 < 20070126 + 50000) (Nat.add_le_add_right hlo _)",
+   "model": "tax := .vat\nassessed := 20080303\namendedInvoiceOn := some 20060718",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "amended_invoice_period"
+   ],
+   "note": "다툰 점(어느 과세기간의 세액인가)이 들어 있던 기산일 전제(옛 a1)를 빼고, 수정세금계산서를 교부받은 날에서 규칙(s12의 법리)으로 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "부가가치세법",
+      "article": "제19조 제1항",
+      "quote": "각 과세기간에 대한 과세표준과 납부세액 또는 환급세액을 그 과세기간이 끝난 후 25일",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "11608"
+     }
+    ]
+   }
   }
  ]
 }

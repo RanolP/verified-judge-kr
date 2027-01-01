@@ -108,20 +108,31 @@
      "src": "s8",
      "quote": "피고인 운전차량에 충격된",
      "prop": "w.accusedDrove = true"
+    },
+    {
+     "name": "f5",
+     "src": "s8",
+     "quote": "보행신호등의 녹색등화가 점멸되고 있는 상태에서 횡단보도를 횡단하기 시작하여",
+     "prop": "w.pedStart = some .flashingGreen",
+     "note": "횡단을 시작할 때의 보행신호."
     }
    ],
    "assessments": [],
    "goal": "RaisedGroundsFail w",
    "doctrines_used": [
-    "ped_light"
+    "ped_red"
    ],
    "status": "proved",
-   "note": "판결문에 처벌불원 의사나 보험 가입을 말하는 문장이 없어 Barred(본문 요건)는 끌어낼 수 없다. 법원이 실제로 판단한 요건인 단서 제6호 불해당만 증명했다(약한 목표). 보행자보호의무 위반이 없다는 판단(s8 끝)은 결론과 같은 말이라 판단 전제로 받지 않았고, 적색 신호라는 사실과 규칙(PedProtected)에서 끌어냈다.",
-   "proof": "refine ⟨_, hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nhave h : ClauseMet w .crosswalk := hm\nexact h.2.1.1.2.1 hf.f2",
-   "model": "raised := some [.clause .crosswalk]\npedLight := .red\npedOnCrosswalk := true",
+   "note": "판결문에 처벌불원 의사나 보험 가입을 말하는 문장이 없어 Barred(본문 요건)는 끌어낼 수 없다. 법원이 실제로 판단한 요건인 단서 제6호 불해당만 증명했다(약한 목표). 보행자보호의무 위반이 없다는 판단(s8 끝)은 결론과 같은 말이라 판단 전제로 받지 않았고, 적색 신호라는 사실과 규칙(PedProtected)에서 끌어냈다. 2027-01: 규칙을 \"점멸(또는 적색)에 횡단을 시작했다가 적색으로 바뀐 경우\"로 좁혀, 횡단을 시작할 때의 신호(f5)도 쓴다.",
+   "proof": "refine ⟨_, hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nhave h : ClauseMet w .crosswalk := hm\nexact (h.2.1.1.2.1 hf.f2).1 hf.f5",
+   "model": "raised := some [.clause .crosswalk]\npedLight := .red\npedOnCrosswalk := true\npedStart := some .flashingGreen",
    "same_case_doctrine": [
-    "ped_light"
-   ]
+    "ped_red"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8·s9가 판단한 것은 단서 제6호 불해당뿐이다. 공소기각인지 무죄인지, 보험·처벌불원이 있는지는 판결문에 없다."
+   }
   }
  ]
 }

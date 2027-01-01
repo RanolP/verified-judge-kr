@@ -120,23 +120,46 @@
      "src": "s14",
      "quote": "산출세액 금 415,873,716원",
      "prop": "w.computedTax = some 415873716"
+    },
+    {
+     "name": "f3",
+     "src": "m1",
+     "quote": "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제121조",
+     "prop": "w.incomeTaxActBefore = some 4803"
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "computedTaxBase"
-   ],
+   "doctrines_used": [],
    "conclusion": {
     "src": "s14",
     "quote": "41,587,371원으로 인정한 조치는 정당하고"
    },
-   "model": "filing := .missed\ncomputedTax := some 415873716",
+   "model": "filing := .missed\ncomputedTax := some 415873716\nincomeTaxActBefore := some 4803",
    "status": "proved",
    "goal": "NoFilingAmount w 41587371",
-   "proof": "exact ⟨hf.f1, _, hf.f2, by decide⟩",
-   "same_case_doctrine": [
-    "computedTaxBase"
-   ]
+   "proof": "exact ⟨⟨_, hf.f3, by decide⟩, hf.f1, _, hf.f2, by decide⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14가 판단한 것은 신고불성실가산세액이 얼마인가이고 목표가 그 금액이다. 정당한 사유는 s9·s10의 다른 쟁점이다.",
+    "basis_law": [
+     {
+      "law": "소득세법",
+      "article": "제121조 제1항",
+      "quote": "신고하여야 할 금액에 미달한 당해 소득금액이 차지하는 비율을 산출세액에 곱하여 계산한 금액의 100분의 10에 상당하는 금액을 산출세액에 가산한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4281"
+     },
+     {
+      "law": "소득세법",
+      "article": "제16조",
+      "quote": "제6조의 규정에 의하여 감면되는 세액이 있는 때에는 이를 공제하여 결정세액을 각각 계산한다",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4281",
+      "note": "산출세액(제1호)은 감면세액을 빼기 전의 금액이다"
+     }
+    ]
+   }
   }
  ]
 }

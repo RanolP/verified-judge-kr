@@ -14,7 +14,8 @@
   "unlawful": [
    "GroundMet w",
    "LossBody w",
-   "¬ AdvanceExcluded w"
+   "¬ AdvanceExcluded w",
+   "¬ w.relationTimeException → ¬ AdvanceExcluded w"
   ],
   "undetermined": []
  },
@@ -22,7 +23,8 @@
   "NoLossOffset w",
   "GroundMet w",
   "LossBody w",
-  "¬ AdvanceExcluded w"
+  "¬ AdvanceExcluded w",
+  "¬ w.relationTimeException → ¬ AdvanceExcluded w"
  ],
  "conclusion_ko": {
   "lawful": "과세처분(대손 부인·익금산입·충당금 부인)이 적법하다",
@@ -37,7 +39,8 @@
   "related",
   "businessRelated",
   "delayJustified",
-  "confirmedBeforeMerger"
+  "confirmedBeforeMerger",
+  "relationTimeException"
  ],
  "rule_predicates": [
   "GuaranteeExcluded",
@@ -56,12 +59,46 @@
    "sources": [
     "2001두489",
     "2002두7227"
+   ],
+   "grounds": [
+    {
+     "case": "2001두489",
+     "quote": "법인이 회수불능이 명백하게 되어 대손이 발생하였다고 회계상의 처리를 하였을 때에 한하여",
+     "scope": "full"
+    },
+    {
+     "case": "2002두7227",
+     "quote": "법인이 회수불능이 명백하게 되어 대손이 발생하였다고 회계상 처리를 하였을 때에 한하여",
+     "scope": "full"
+    },
+    {
+     "case": "2017두36588",
+     "quote": "회수불능채권의 경우에는 손금으로 계상한 때를 기준으로 손금 귀속시기를 정하고 있는 것은",
+     "scope": "partial",
+     "note": "현행 영 제19조의2 제3항의 귀속시기를 설명한다. 1998년 이전 조문은 말하지 않는다"
+    }
    ]
   },
   "listed_guarantee": {
    "text": "손금산입이 허용되는 채무보증은 시행령이 열거한 유형에 한한다",
    "sources": [
     "2013두17534"
+   ],
+   "grounds": [
+    {
+     "law": "법인세법 시행령",
+     "article": "제61조 제4항",
+     "quote": "법 제34조제3항제1호에서 \"대통령령이 정하는 채무보증\"이라 함은 다음 각호의 채무보증을 말한다",
+     "scope": "full",
+     "note": "예외를 각 호가 든 것으로 정의한다",
+     "file": "kr/법인세법/시행령.md",
+     "promulgation": "18706"
+    },
+    {
+     "case": "2013두17534",
+     "quote": "이 사건 시행령 조항에서 열거한 유형의 채무보증으로 한정된다고 해석함이 타당하다",
+     "scope": "full"
+    }
    ]
   },
   "relation_time": {
@@ -69,6 +106,19 @@
    "sources": [
     "2012두6247",
     "2014두2256"
+   ],
+   "grounds": [
+    {
+     "case": "2014두2256",
+     "quote": "특수관계자에 대한 업무무관 가지급금인지 여부는 특별한 사정이 없는 한 그 채권을 처분할 당시를 기준으로 판단하여야 한다",
+     "scope": "full"
+    },
+    {
+     "case": "2012두6247",
+     "quote": "특수관계자에 대한 업무무관 가지급금인지 여부는 그 대손사유가 발생할 당시를 기준으로 판단하여야 할 것이다",
+     "scope": "partial",
+     "note": "대손사유가 생긴 때를 말한다. 채권을 처분한 때를 기준으로 한다는 것은 2014두2256에만 있다"
+    }
    ]
   },
   "delayed_collection": {

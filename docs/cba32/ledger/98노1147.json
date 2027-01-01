@@ -1382,8 +1382,12 @@
    "status": "proved",
    "proof": "obtain ⟨s, hs, hd⟩ := hf.f1\nexact ⟨s, hs, Or.inl ⟨Nat.le_trans (by decide) hd, Or.inl hf.f2⟩⟩",
    "model": "strikeOn := some 19980515\nmediationClosed := some true",
-   "note": "약한 목표. 조합원 과반수 찬성을 말하는 구절이 없어 ProcedureOk는 쓰지 않는다. 모델의 쟁의행위 날짜는 가정이 모순되지 않음을 보이는 예일 뿐이다.",
-   "same_case_doctrine": []
+   "note": "조합원 과반수 찬성을 말하는 구절이 없어 ProcedureOk는 쓰지 않는다. 모델의 쟁의행위 날짜는 가정이 모순되지 않음을 보이는 예일 뿐이다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점(s120~s124)은 조정종결결정으로 끝난 것도 조정절차를 거친 것인지뿐이고, 찬반투표는 s126에서 따로 판단했다"
+   }
   }
  ]
 }

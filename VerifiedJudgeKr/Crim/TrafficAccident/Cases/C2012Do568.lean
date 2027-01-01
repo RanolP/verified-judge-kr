@@ -22,30 +22,32 @@ namespace I1
 법원의 결론: 공소를 제기할 수 있다(특례가 적용되지 않는다)
 [s9] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: waiver_guardian
+이 판결이 스스로 세운 법리로 증명함: waiver_capacity, waiver_guardian
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s8] 원문: "피해자의 아버지가 피고인에 대한 처벌을 희망하지 아니한다는 의사를 표시하였더라도" -/
-  f1 : ∀ v, v ∈ w.waivers → v.who = .guardianOfAdult
+  /-- [s8] 원문: "피해자가 의식을 회복하지 못하고 있는 이상" -/
+  f1 : w.victimUnconscious = true
   /-- [s8] 원문: "피해자의 아버지가 피고인에 대한 처벌을 희망하지 아니한다는 의사를 표시하였더라도" -/
   f2 : ∃ v, v ∈ w.waivers ∧ v.who = .guardianOfAdult
+  /-- [s8] 원문: "피해자가 성년인 이상" -/
+  f3 : w.victimAdult = true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Consented w := by
-  intro ⟨v, hv, _, _, hw⟩
-  have h := hf.f1 v hv
-  rcases hw with h' | ⟨h', _⟩ <;> simp [h] at h'
+  intro ⟨v, _, _, _, hw⟩
+  rcases hw with ⟨_, h⟩ | ⟨_, _, h⟩ <;> exact h ⟨hf.f1, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    waivers := [{ who := .guardianOfAdult, stage := .beforeFirstJudgment }] }
+    waivers := [{ who := .guardianOfAdult, stage := .beforeFirstJudgment }]
+    victimUnconscious := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

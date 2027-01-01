@@ -38,32 +38,25 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: penaltyFollowsBasePeriod
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s67] 원문: "일반과소신고가산세" -/
-  f1 : w.kind = some .underReport
-  /-- [s67] 원문: "2011, 2012사업연도 및 원고 3 회사에 대한 2008사업연도부터 2012사업연도까지의 각 일반과소신고가산세" -/
+  /-- [s67] 원문: "원고 2 회사에 대한 2011, 2012사업연도 및 원고 3 회사에 대한 2008사업연도부터 2012사업연도까지의 각 일반과소신고가산세" -/
   f2 : w.penaltyOnSameBase = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s84] 원문: "일련의 부정행위를 저질러 국가의 조세수입 감소를 초래하였을 뿐만 아니라 법인세 포탈의 목적도 있었으므로" -/
-  a1 : w.baseFraud
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PenaltyPeriodTen w := by
-  exact ⟨hf.f2, ha.a1⟩
+theorem holding (w : World) (hf : Findings w) : PenaltyPeriodFollows w [.underReport, .unpaid] := by
+  intro k hk hb
+  simp at hk
+  rcases hk with rfl | rfl <;> exact ⟨by simp, hf.f2, hb⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    kind := some .underReport
-    penaltyOnSameBase := some true
-    baseFraud := True }
+    penaltyOnSameBase := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

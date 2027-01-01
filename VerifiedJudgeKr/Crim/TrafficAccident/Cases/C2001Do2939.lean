@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 공소를 제기할 수 없다(공소기각 사유)
 [s9] 원문: "같은 취지의 원심의 판단은 정당하고, 이와 달리 원심판결에 교통사고처리특례법 제3조 제2항 단서 제6호의 해석을 그르친 위법이 있다는 상고이유는 받아들일 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: ped_light
+이 판결이 스스로 세운 법리로 증명함: ped_red
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "교통사고처리특례법 제3조 제2항 단서 제6호" -/
   f1 : w.raised = some [.clause .crosswalk]
@@ -35,6 +35,8 @@ structure Findings (w : World) : Prop where
   f3 : w.pedOnCrosswalk = true
   /-- [s8] 원문: "피고인 운전차량에 충격된" -/
   f4 : w.accusedDrove = true
+  /-- [s8] 원문: "보행신호등의 녹색등화가 점멸되고 있는 상태에서 횡단보도를 횡단하기 시작하여" -/
+  f5 : w.pedStart = some .flashingGreen
 
 theorem holding (w : World) (hf : Findings w) : RaisedGroundsFail w := by
   refine ⟨_, hf.f1, by simp, ?_⟩
@@ -42,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : RaisedGroundsFail w := by
   simp at hg
   subst hg
   have h : ClauseMet w .crosswalk := hm
-  exact h.2.1.1.2.1 hf.f2
+  exact (h.2.1.1.2.1 hf.f2).1 hf.f5
 
 #assert_no_extra_axioms holding
 
@@ -51,10 +53,11 @@ def model : World :=
   { World.base with
     raised := some [.clause .crosswalk]
     pedLight := .red
-    pedOnCrosswalk := true }
+    pedOnCrosswalk := true
+    pedStart := some .flashingGreen }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

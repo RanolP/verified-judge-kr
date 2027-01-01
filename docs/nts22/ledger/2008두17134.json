@@ -219,19 +219,29 @@
      "src": "s28",
      "quote": "2007. 2. 1.자 증액경정처분",
      "prop": "w.increaseMade = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s28",
+     "quote": "2005. 8. 1.자 2003 사업연도 법인세 부과처분",
+     "prop": "w.originalForm = some .assessment"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "OriginalSuitMisdirected w",
-   "proof": "exact ⟨hf.f2, hf.f1⟩",
+   "proof": "exact ⟨⟨⟨_, hf.f3⟩, hf.f2⟩, hf.f1⟩",
    "doctrines_used": [
     "absorption"
    ],
-   "model": "suitTargetsOriginal := some true\nincreaseMade := some true",
+   "model": "suitTargetsOriginal := some true\nincreaseMade := some true\noriginalForm := some .assessment",
    "same_case_doctrine": [
     "absorption"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s28)은 증액경정에 흡수된 당초 처분의 취소를 구하는 부분이 부적법하다는 것뿐이다."
+   }
   }
  ]
 }

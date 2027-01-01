@@ -217,7 +217,20 @@
    "proof": "simp only [GroundMet, hf.f2]\nexact hf.f1",
    "model": "dishonorSixMonths := true\nground := .dishonor",
    "note": "대손 사유의 성립만 증명했다. 손비 계상 여부와 저당권 설정 여부는 판결문에 없다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제62조 제1항 제9호",
+      "quote": "부도발생일부터 6월이상 경과한 수표 또는 어음상의 채권",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "15970"
+     }
+    ]
+   },
+   "doctrines_used": []
   }
  ]
 }

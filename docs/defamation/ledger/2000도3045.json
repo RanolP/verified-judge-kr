@@ -156,23 +156,28 @@
      "name": "a1",
      "src": "s14",
      "quote": "기사화 되도록 특별히 부탁하였다거나 공소외 2가 이를 언론에 공개하여 기사화 할 것이 고도로 예상되는 특별한 사정이 있다고 보기 어렵다",
-     "prop": "¬ w.reportExpected"
+     "prop": "¬ w.reportExpected",
+     "disputed": true
     }
    ],
    "conclusion": {
     "src": "s14",
     "quote": "피고인에게 출판물에 의한 명예훼손죄의 책임이 있다고 보기는 어렵다"
    },
-   "goal": "¬ G309False w",
+   "goal": "¬ G309Fact w ∧ ¬ G309False w",
    "status": "proved",
-   "proof": "simp [G309False, PressMedium, PressLink, Aim, Core, Eligible, False_, hf.f1, ha.a1]",
+   "proof": "simp [G309Fact, G309False, PressLink, hf.f1, ha.a1]",
    "doctrines_used": [
     "press_indirect"
    ],
    "model": "toldTo := some .nonJournalist\nreportExpected := False",
    "same_case_doctrine": [
     "press_indirect"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "공소사실은 허위사실(제309조 제2항)이지만 결론 문장(s14)은 출판물에 의한 명예훼손죄 전체의 책임을 부정하므로 두 항 모두로 적었다. 특별한 부탁이나 고도로 예상되는 사정이 없다는 것(a1)이 바로 다툰 점이다."
   },
   {
    "id": "2000도3045-2",

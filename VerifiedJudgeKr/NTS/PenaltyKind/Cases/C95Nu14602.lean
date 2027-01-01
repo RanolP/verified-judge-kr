@@ -21,19 +21,19 @@ namespace I2
 
 법원의 결론: 적법
 [s14] 원문: "41,587,371원으로 인정한 조치는 정당하고"
-
-이 판결이 스스로 세운 법리로 증명함: computedTaxBase
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "과세표준확정신고의무 해태" -/
   f1 : w.filing = .missed
   /-- [s14] 원문: "산출세액 금 415,873,716원" -/
   f2 : w.computedTax = some 415873716
+  /-- [m1] 원문: "구 소득세법(1994. 12. 22. 법률 제4803호로 전문 개정되기 전의 것) 제121조" -/
+  f3 : w.incomeTaxActBefore = some 4803
 
 theorem holding (w : World) (hf : Findings w) : NoFilingAmount w 41587371 := by
-  exact ⟨hf.f1, _, hf.f2, by decide⟩
+  exact ⟨⟨_, hf.f3, by decide⟩, hf.f1, _, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -41,10 +41,11 @@ theorem holding (w : World) (hf : Findings w) : NoFilingAmount w 41587371 := by
 def model : World :=
   { World.base with
     filing := .missed
-    computedTax := some 415873716 }
+    computedTax := some 415873716
+    incomeTaxActBefore := some 4803 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

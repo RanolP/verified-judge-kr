@@ -94,29 +94,31 @@
    },
    "findings": [
     {
+     "name": "f1",
+     "src": "s9",
+     "quote": "이 사건 납세고지서(갑 제1호증)에는 과세되는 법인세 및 농특세",
+     "prop": "w.tax = some .agricultural"
+    },
+    {
      "name": "f2",
      "src": "s9",
-     "quote": "과세단위가 별개인 위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고",
-     "prop": ".separation ∈ w.missing"
+     "quote": "위 각 농특세의 과세표준 및 과세단위별 산출세액과 그 합산내역이 기재되어 있지 아니하고",
+     "prop": ".basis ∈ w.missing"
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.separation, .separate 2 ha.a1 (by omega), hf.f2⟩",
-   "model": "combined := some 2\nmissing := [.separation]",
+   "goal": "NoCure w → Unlawful w",
+   "proof": "intro h\nexact ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f1] at hb), Or.inl hf.f2, h .basis⟩",
+   "model": "tax := some .agricultural\nmissing := [.basis]",
    "doctrines_used": [
-    "separate"
+    "omission_unlawful"
    ],
    "same_case_doctrine": [],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s8",
-     "quote": "그 과세단위가 2가지이므로",
-     "prop": "w.combined = some 2"
-    }
-   ],
-   "note": "과세단위가 2가지라는 것은 법원의 법적 성격 판단(s8)이라 판단 전제로 받았다. 처분별 구분 법리(separate)는 이 판결보다 뒤에 선고된 2001두1543·2010두12347이 일반형으로 적은 것이다. 치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
+   "note": "농특세의 과세표준·산출세액·합산내역이 고지서에 없다는 사실(s9)은 국세징수법 제9조가 요구하는 세액의 산출근거가 빠진 것이다(s10도 산출근거를 알 수 없다는 것을 이유로 든다. 법인세와 특별부가세를 합친 산출근거란은 있었으나 농특세의 것은 아니다, 사람이 다시 볼 점). 그래서 농특세의 과세단위가 둘이라는 법원의 성격 판단(s8)은 전제로 받지 않는다. 농특세법시행령 제7조 제2항 위반이라는 이유는 쓰지 않았다. 고지서의 흠이 있으면 과세처분이 위법하다는 데까지 증명한다. 흠을 메울 사정이 없다는 말은 판결에 없어 목표의 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s10)은 기재 누락 때문에 농특세부과처분이 위법하다는 것이다. 목표 앞의 가정(흠을 메울 사정이 없다)은 법리의 유보를 드러낸 것이고, 이 판결문에는 사전 서면이나 보완 통지로 치유되었다는 주장도 판단도 없다."
+   }
   }
  ]
 }

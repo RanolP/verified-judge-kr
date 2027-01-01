@@ -128,10 +128,14 @@
    "model": "reason := some .litigation\nstayGranted := some false",
    "status": "proved",
    "goal": "NotCause w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2⟩))",
+   "proof": "exact Or.inr (Or.inl ⟨hf.f1, hf.f2⟩)",
    "same_case_doctrine": [
     "litigation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론 s11·s12는 해고 무효확인소송을 냈다는 사정이 정당한 사유에 해당하지 않는다는 것뿐이다. 영장의 효력(s8·s9)은 다른 상고이유다"
+   }
   }
  ]
 }

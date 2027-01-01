@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 재화의 공급이 아니다
 [s11] 원문: "10분의 6 지분을 고려통상에게 이전시킨 것으로 볼 수는 없다"
+
+이 판결이 스스로 세운 법리로 증명함: contractor_owns_until_settled, supply_presupposes_ownership, unfinished_building_owned
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "신축공사" -/
   f1 : w.object = some .building
@@ -35,9 +37,11 @@ structure Findings (w : World) : Prop where
   f4 : w.contractPriceSettled = some false
   /-- [s11] 원문: "신축중인 건물의 소유권을 원고에게 귀속시킨다는 취지의 특약을 찾아 볼 수 없으므로" -/
   f5 : w.ownerVestingClause = some false
+  /-- [s9] 원문: "1992. 12. 4. 당시 신축중인 이 사건 건물은 이미 골조 및 외벽공사가 완료되었을 뿐만 아니라 전체적으로 완성도가 88.94%에 이르렀던 사실" -/
+  f6 : w.frameAndWallsDone = some true
 
-theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
-  exact not_supplied_of_contractor hf.f3 ⟨hf.f4, hf.f5⟩
+theorem holding (w : World) (hf : Findings w) : ¬ w.ownerBySpecialReason → ¬ Supplied w := by
+  exact fun hs => not_supplied_of_contractor hf.f3 ⟨hf.f4, hf.f5, hf.f6, hs⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +52,11 @@ def model : World :=
     business := some .otherTaxable
     cause := some .unfinishedShare
     contractPriceSettled := some false
-    ownerVestingClause := some false }
+    ownerVestingClause := some false
+    frameAndWallsDone := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

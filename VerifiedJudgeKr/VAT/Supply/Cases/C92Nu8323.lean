@@ -21,13 +21,15 @@ namespace I1
 
 법원의 결론: 과세되는 재화의 공급이다
 [s8] 원문: "부가가치세법상의 과세대상이 되는 것이라 할 것이다"
+
+이 판결이 스스로 세운 법리로 증명함: business_asset_disposal
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s7] 원문: "부동산임대업의 사업자등록까지 마친 후 임대업을 영위하다가" -/
   f1 : w.business = some .rental
-  /-- [s8] 원문: "이 사건 임대사업용 건물" -/
+  /-- [s7] 원문: "위 건물을 사업장으로 하는 부동산임대업" -/
   f2 : w.usedInBusiness = some true
   /-- [s7] 원문: "이 사건 건물을 신축하고" -/
   f3 : w.object = some .building
@@ -35,9 +37,13 @@ structure Findings (w : World) : Prop where
   f4 : w.cause = some .sale
   /-- [s7] 원문: "소유권이전등기와 건물명도를 하고" -/
   f5 : w.actor = some .supplier
+  /-- [s7] 원문: "1990.2.15. 위 건물과 대지를 소외 금강공업 주식회사에게 대금 1,752,160,000원에 매도하면서" -/
+  f6 : w.contractedOn = some 19900215
+  /-- [s7] 원문: "사실상 1990.3.5.경의 폐업과 동시에 건물을 양도한 것이어서" -/
+  f7 : w.closedOn = some 19900305
 
-theorem holding (w : World) (hf : Findings w) : Supplied w := by
-  exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩
+theorem holding (w : World) (hf : Findings w) : Supplied w ∧ CausedBeforeClosure w := by
+  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -48,10 +54,12 @@ def model : World :=
     usedInBusiness := some true
     object := some .building
     cause := some .sale
-    actor := some .supplier }
+    actor := some .supplier
+    contractedOn := some 19900215
+    closedOn := some 19900305 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

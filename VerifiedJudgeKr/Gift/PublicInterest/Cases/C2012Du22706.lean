@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 그 과세(또는 다툼 있는 요건)는 적법하다
 [s16] 원문: "원고들의 주장을 배척한 원심의 판단은 정당"
 
-이 판결이 스스로 세운 법리로 증명함: trust_not_delegation, unawareness_no_excuse
+이 판결이 스스로 세운 법리로 증명함: trust_not_delegation
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/

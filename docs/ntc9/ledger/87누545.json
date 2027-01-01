@@ -168,16 +168,21 @@
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩",
+   "goal": "NoCure w → Unlawful w",
+   "proof": "intro h\nexact ⟨.perPerson, .heirs hf.f1 hf.f2, Or.inl hf.f3, h .perPerson⟩",
    "model": "tax := some .inheritance\ncoHeirs := true\nmissing := [.perPerson]",
    "doctrines_used": [
+    "omission_unlawful",
     "per_person_heirs"
    ],
    "same_case_doctrine": [
     "per_person_heirs"
    ],
-   "note": "치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
+   "note": "고지서의 흠이 있으면 과세처분이 위법하다는 데까지 증명한다. 흠을 메울 사정이 없다는 말은 판결에 없어 목표의 가정으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s16)은 기재 누락 때문에 부과처분이 적법하게 이루어지지 않았다는 것이다. 목표 앞의 가정(흠을 메울 사정이 없다)은 법리의 유보를 드러낸 것이고, 이 판결문에는 사전 서면이나 보완 통지로 치유되었다는 주장도 판단도 없다."
+   }
   },
   {
    "id": "87누545-2",
@@ -206,7 +211,12 @@
    ],
    "same_case_doctrine": [
     "omission_voidable"
-   ]
+   ],
+   "note": "90누7401이 같은 누락을 두고 취소사유에 불과하다고 한 것을 독립한 근거로 쓴다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론은 상속인별 세액을 특정하지 않은 위법이 취소사유에 지나지 않아 원고 강덕성에 대한 부과처분을 당연무효라고 본 원심이 잘못이라는 것이다. 이 원고는 고지서를 송달받은 사람이고(s16), 다른 무효 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

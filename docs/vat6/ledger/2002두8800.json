@@ -119,7 +119,8 @@
    "old_note": "양수인 의료재단은 건물을 병원 진료실·병실로 사용하고, 지하층 임대차만 일시 승계했다가 기간 만료 전 명도받은 후 전혀 임대하지 않았으며 의료법인은 영리 부동산임대업을 할 수 없다. 원심(제1심 인용)은 사업의 동일성을 유지한 포괄적 양도가 아니라고 보아 재화의 공급으로 과세한 처분을 적법하다고 하였고 대법원은 이를 지지하였다.",
    "goal": "Supplied w ∧ NotBusinessTransfer w",
    "doctrines_used": [
-    "business_identity"
+    "business_identity",
+    "business_asset_disposal"
    ],
    "proof": "refine ⟨⟨Or.inl hf.f3, Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩",
    "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ndate := 19990727\ntransfereeSameBusiness := some false",
@@ -156,7 +157,7 @@
     {
      "name": "f5",
      "src": "s9",
-     "quote": "원고가 지하 1층, 지상 5층의 이 사건 건물을 신축하여 부동산임대업을 영위하다가 1999. 7. 27. ○○의료재단",
+     "quote": "이 사건 건물을 매도한 후 1999. 10. 18. 소유권이전등기를 넘겨준 사실",
      "prop": "w.actor = some .supplier"
     },
     {
@@ -176,7 +177,19 @@
    "status": "proved",
    "same_case_doctrine": [
     "business_identity"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "5585"
+     }
+    ]
+   }
   }
  ]
 }

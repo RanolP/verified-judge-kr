@@ -347,7 +347,10 @@
    "assessments": [],
    "same_case_doctrine": [
     "principal_not_broker"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

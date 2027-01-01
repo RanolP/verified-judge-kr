@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: apportion_decree
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s32] 원문: "과세사업과 면세사업의 공급가액이 있는 경우에 해당하므로" -/
   f1 : w.runsTaxable = some true
@@ -37,6 +37,8 @@ structure Findings (w : World) : Prop where
   f4 : w.appliedBase = some .supply
   /-- [판결문 전체] 해당 표기가 없다. -/
   f5 : w.unitExemptUnder5 = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.apportionUnfit = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -44,7 +46,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.indivisible
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ApportionedBy w := by
-  exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩
+  exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], by simp [hf.f6], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -58,7 +60,7 @@ def model : World :=
     appliedBase := some .supply }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

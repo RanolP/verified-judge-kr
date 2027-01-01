@@ -33,20 +33,22 @@ namespace I2
 ## 쟁점 83누578-2 — hold-out(사후 검증)
 
 법원의 결론: 그 과세(또는 다툼 있는 부분)는 위법하다
-[s22] 원문: "원심판결에 민법 제48조의 법리를 오해한 위법이 있다는 논지는 이유없다"
+[s20] 원문: "위 망인의 재산상속인들인 원고들에게 상속되었다고 볼 여지가 없다"
 
 이 판결이 스스로 세운 법리로 증명함: will_property
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "여기에 출연한다는 취지의 유언" -/
   f1 : w.byWill = true
   /-- [s19] 원문: "재단법인 담오장학회를 설립" -/
   f2 : w.foundationEstablished = true
+  /-- [s19] 원문: "가지고 있던 대여금 1,931,346,095원의 채권" -/
+  f3 : w.willAsset = some .claim
 
 theorem holding (w : World) (hf : Findings w) : NotInEstate w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +56,11 @@ theorem holding (w : World) (hf : Findings w) : NotInEstate w := by
 def model : World :=
   { World.base with
     byWill := true
-    foundationEstablished := true }
+    foundationEstablished := true
+    willAsset := some .claim }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

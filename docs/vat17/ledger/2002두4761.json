@@ -126,7 +126,7 @@
     {
      "name": "f1",
      "src": "s9",
-     "quote": "항만시설관리권등록원부에 설정등록을 마친 다음",
+     "quote": "일원의 항만시설에 대한 관리권",
      "prop": "w.noMovement = some true",
      "note": "공급한 것은 등록원부에 설정등록한 항만시설의 관리권이라 옮길 물건이 없다."
     },
@@ -140,25 +140,39 @@
     {
      "name": "f3",
      "src": "s9",
-     "quote": "1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고",
-     "prop": "w.writtenPeriod = some 19942"
+     "quote": "이 사건 관리권을 경기벌크에 공급하였다 하여 같은 날짜를 작성연월일로 하고, 그 평가액에 제 비용 등을 합친 6,527,170,860원을 공급가액으로 한 세금계산서(이하 '이 사건 세금계산서'라 한다)를 작성한 후 이를 경기벌크에 교부한 사실",
+     "prop": "w.issuedPeriod = some 19942",
+     "note": "날짜는 같은 문장의 '경기화학은 1994. 7. 26.'이다. 1994년 제2기."
     },
     {
      "name": "f4",
      "src": "whole",
      "prop": "w.specialTiming = none"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "경기화학은 1994. 7. 26. 이 사건 관리권을 경기벌크에 공급하였다 하여",
+     "prop": "w.issuedByNext10th = some false",
+     "note": "넘겨받은 것은 1993. 11. 2. 무렵이라 다음 달 10일은 1993. 12. 10.이다."
     }
    ],
    "assessments": [],
-   "model": "noMovement := some true\nusablePeriod := some 19932\nwrittenPeriod := some 19942",
+   "model": "noMovement := some true\nusablePeriod := some 19932\nissuedPeriod := some 19942\nissuedByNext10th := some false",
    "status": "proved",
    "doctrines_used": [
-    "usable_period"
+    "usable_period",
+    "wrong_period"
    ],
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "wrong_period"
+   ],
    "goal": "WrongUsablePeriod w",
-   "proof": "exact ⟨hf.f1, by simp [hf.f4], 19932, 19942, hf.f2, hf.f3, by decide⟩",
-   "note": "법원의 공급시기 판단(1993. 11. 2.)을 전제로 받지 않고, 권리 일체를 넘겨받아 쓰기 시작했다는 사실에서 조문으로 끌어냈다."
+   "proof": "exact ⟨hf.f1, by simp [hf.f4], by simp [hf.f5], 19932, 19942, hf.f2, hf.f3, by decide⟩",
+   "note": "법원의 공급시기 판단(1993. 11. 2.)을 전제로 받지 않고, 권리 일체를 넘겨받아 쓰기 시작했다는 사실에서 조문으로 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

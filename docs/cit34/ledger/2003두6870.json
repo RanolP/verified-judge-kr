@@ -120,7 +120,20 @@
    "goal": "¬ LossDeductible w",
    "proof": "intro h\nhave h1 := h.1\nrw [hf.f1] at h1\ncases h1",
    "model": "fictitious := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제21조",
+      "quote": "채무자의 파산, 강제집행, 형의 집행 또는 사업의 폐지로 인하여 회수할 수 없는 채권",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "14468"
+     }
+    ]
+   },
+   "doctrines_used": []
   }
  ]
 }

@@ -287,14 +287,17 @@
    "goal": "¬ NoticeIsDisposition w",
    "proof": "rintro ⟨_, r, hr, ha⟩\nrw [hf.f2] at hr\ninjection hr with hr\nsubst hr\ncases ha",
    "doctrines_used": [
-    "notice_disposition",
+    "recipient_notice",
     "recipient_period_end"
    ],
    "model": "disposedAsIncome := some true\nnoticeTo := some .recipient",
    "same_case_doctrine": [
-    "notice_disposition",
+    "recipient_notice",
     "recipient_period_end"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

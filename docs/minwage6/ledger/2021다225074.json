@@ -778,7 +778,8 @@
      "src": "s33",
      "quote": "이 사건 소정근로시간 합의가 이 사건 특례조항 등의 적용을 잠탈하기 위한 탈법행위에 해당하여 무효",
      "prop": "ClauseVoid w",
-     "note": "효력은 쟁점 1에서 따로 판단이 끝났고, 여기서는 무효일 때 적용할 시간만 다툰다."
+     "note": "효력은 쟁점 1에서 따로 판단이 끝났고, 여기서는 무효일 때 적용할 시간만 다툰다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -788,12 +789,16 @@
    "status": "proved",
    "model": "priorDayMin := some 960\nassertedDayMin := some 600\nsham := True",
    "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
-   "goal": "HoursWrong w",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩",
+   "goal": "¬ w.special → HoursWrong w ∧ fallbackDayMin w = some 480",
+   "proof": "have h : fallbackDayMin w = some 480 := by rw [fallbackDayMin, hf.f1]; rfl\nexact fun hs => ⟨⟨ha.a1, hs, Or.inl ⟨480, 600, h, hf.f2, by decide⟩⟩, h⟩",
    "same_case_doctrine": [
     "fallback_cap",
     "fallback_prior"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 종전 단체협약의 시간이 적용되고 8시간으로 한정된다고 단서 없이 말했고(s62, s64, s65) 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2021다225074-3",
@@ -819,7 +824,8 @@
      "src": "s33",
      "quote": "이 사건 소정근로시간 합의가 이 사건 특례조항 등의 적용을 잠탈하기 위한 탈법행위에 해당하여 무효",
      "prop": "ClauseVoid w",
-     "note": "효력은 쟁점 1에서 따로 판단이 끝났다."
+     "note": "효력은 쟁점 1에서 따로 판단이 끝났다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -831,7 +837,10 @@
    "same_case_doctrine": [],
    "goal": "SupplementNeeded w",
    "proof": "exact ⟨ha.a1, hf.f1⟩",
-   "note": "합의의 무효는 쟁점 1에서 따로 판단이 끝났다. 1일 2교대제의 8시간을 우선 고려하고 1주 40시간을 한도로 한다는 부분(s92, s101)은 옮기지 않아 약한 목표로 센다."
+   "note": "합의의 무효는 쟁점 1에서 따로 판단이 끝났다. 1일 2교대제의 8시간을 우선 고려하고 1주 40시간을 한도로 한다는 부분(s92, s101)은 옮기지 않아 약한 목표로 센다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2021다225074-4",

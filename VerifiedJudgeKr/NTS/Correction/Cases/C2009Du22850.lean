@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: prelim_collect
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "2008. 1. 31. 피고 강남세무서장에게" -/
   f1 : w.preliminaryReturnOn = some 20080131
@@ -33,9 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.unpaidByPreliminaryDue = some true
   /-- [s15] 원문: "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게" -/
   f3 : w.tax = some .capitalGains
+  /-- [s11] 원문: "그 징수를 위하여 확정신고기한 전에 한 이 사건 납세고지" -/
+  f4 : w.collectedBeforeFinalDue = some true
 
 theorem holding (w : World) (hf : Findings w) : PreliminaryCollectible w := by
-  exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2⟩
+  exact ⟨hf.f3, ⟨20080131, hf.f1⟩, hf.f2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,10 +46,11 @@ def model : World :=
   { World.base with
     preliminaryReturnOn := some 20080131
     unpaidByPreliminaryDue := some true
-    tax := some .capitalGains }
+    tax := some .capitalGains
+    collectedBeforeFinalDue := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 
@@ -61,10 +64,10 @@ namespace I2
 법원의 결론: 납세자의 주장을 배척한다
 [s16] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: prelim_collect
+이 판결이 스스로 세운 법리로 증명함: prelim_survives
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "과세표준을 345,200,000원" -/
   f1 : w.preliminaryBase = some 345200000
@@ -76,9 +79,11 @@ structure Findings (w : World) : Prop where
   f4 : w.finalTax = some 112572000
   /-- [s15] 원문: "양도소득과세표준과 산출세액은 예정신고 내용과 동일하게" -/
   f5 : w.tax = some .capitalGains
+  /-- [s11] 원문: "그 징수를 위하여 확정신고기한 전에 한 이 사건 납세고지" -/
+  f6 : w.collectedBeforeFinalDue = some true
 
 theorem holding (w : World) (hf : Findings w) : PreliminarySurvives w := by
-  exact ⟨hf.f5, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩
+  exact ⟨hf.f5, hf.f6, 345200000, 112572000, hf.f1, hf.f3, hf.f2, hf.f4⟩
 
 #assert_no_extra_axioms holding
 
@@ -89,10 +94,11 @@ def model : World :=
     preliminaryTax := some 112572000
     finalBase := some 345200000
     finalTax := some 112572000
-    tax := some .capitalGains }
+    tax := some .capitalGains
+    collectedBeforeFinalDue := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

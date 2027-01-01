@@ -162,7 +162,11 @@
    "model": "tax := some .income\nperiodYear := some 1993\namendedOn := some 19931231",
    "same_case_doctrine": [
     "law_at_period_end"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 상고이유와 결론(s18)은 개정규정을 공포일 이후 최초로 종료하는 과세기간분부터 적용하는 것이 소급과세금지에 어긋나는지뿐이다."
+   }
   }
  ]
 }

@@ -61,7 +61,8 @@ structure Findings (w : World) : Prop where
 /-- 부분 증명: 결론 전체가 아니라 그 일부만 증명했다(증명됨으로 세지 않는다). -/
 theorem partial_holding (w : World) (hf : Findings w) : Drawer w → w.conspired := by
   intro h
-  simpa [Drawer, hf.f1] using h
+  simp [Drawer, hf.f1] at h
+  exact h.1
 
 #assert_no_extra_axioms partial_holding
 

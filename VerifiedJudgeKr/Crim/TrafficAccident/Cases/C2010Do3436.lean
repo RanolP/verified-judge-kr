@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: expressway_only
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s12] 원문: "피고인이 일반도로인 이 사건 사고지점 도로에서 후진하다가 교통사고를 낸 것" -/
   f1 : w.accusedDrove = true
@@ -39,6 +39,8 @@ structure Findings (w : World) : Prop where
   f6 : w.onExpressway = false
   /-- [s12] 원문: "이 사건 사고지점 도로에서 후진하다가" -/
   f7 : w.turnedOrReversed = true
+  /-- [s12] 원문: "피해자가 이 사건 공소제기 전에 피고인에 대한 처벌을 희망하는 의사를 철회하였다" -/
+  f8 : w.victimUnconscious = false
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
 structure Assessments (w : World) : Prop where
@@ -50,7 +52,7 @@ structure Assessments (w : World) : Prop where
   a3 : w.charge = .injury ∨ w.charge = .property
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Barred w := by
-  refine Or.inl ⟨⟨⟨hf.f1, Or.inl hf.f2, ha.a3⟩, ⟨_, hf.f4, by simp, ha.a1, Or.inl rfl⟩⟩, ?_⟩
+  refine Or.inl ⟨⟨⟨hf.f1, Or.inl hf.f2, ha.a3⟩, ⟨_, hf.f4, by simp, ha.a1, Or.inl ⟨rfl, by simp [CanDecide, hf.f8]⟩⟩⟩, ?_⟩
   simp only [RaisedFail3, hf.f5]
   intro g hg _ hm
   simp at hg
@@ -70,7 +72,7 @@ def model : World :=
     explicit := fun _ => True }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, ClauseMet, ClauseAct]
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, ClauseMet, ClauseAct]
 
 #assert_no_extra_axioms consistent
 

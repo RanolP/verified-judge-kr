@@ -101,6 +101,7 @@ structure World where
   circulable : Prop        -- 등록·출판된 제본인쇄물에 준하는 유통성·통용성
   insulting : Prop         -- 사회적 평가를 저하시킬 만한 추상적 판단·경멸적 감정의 표현
   socialNormOk : Prop      -- 사회상규에 위배되지 않는 행위(형법 제20조)
+  talkWithIntent : Prop := False -- 소문을 확인하거나 질문에 대답하다 나온 말인데도 내용·경위·동기·상황에 비추어 훼손의 고의를 인정할 사정
   comparableMethod : Prop := False -- 그 밖의 방식이 공시·연설에 상응하는 정도인지(군형법 제64조 제2항)
 
 def World.base : World :=
@@ -110,17 +111,18 @@ def World.base : World :=
     knewFalse := False, beliefReason := False, publicInterest := False, slanderPurpose := False,
     specialMalice := False, circulable := False, insulting := False, socialNormOk := False }
 
-/-- [법리] 기자를 통해 사실을 적시하는 경우 기사화되어 보도되어야 공표되므로, 취재만 하고 보도하지 않았으면 전파가능성이 없다
+/-- [법리 journalist_unpublished] 기자를 통해 사실을 적시하는 경우 기사화되어 보도되어야 공표되므로, 취재만 하고 보도하지 않았으면 전파가능성이 없다
 (99도5622). -/
 def UnpublishedInterview (w : World) : Prop := w.toldTo = some .journalist ∧ w.notReported
 
 /-- 공연성(제307조·제311조 "공연히", 정보통신망법 제70조 "공공연하게").
-[법리] 불특정 또는 다수인이 인식할 수 있는 상태. 특정 소수에게 했어도 전파가능성이 있으면 된다.
-[법리] 본인만 들을 수 있게 그 사람에 관한 말을 했으면 전파가능성이 있다고 볼 수 없다(2004도2880). -/
+[법리 publicity_spread] 불특정 또는 다수인이 인식할 수 있는 상태. 특정 소수에게 했어도 전파가능성이 있으면 되고, 없으면 공연성이 없다
+(83도891, 99도4579, 2016도21547). 2020도5813 전원합의체가 유지했다.
+[법리 whisper_self] 본인만 들을 수 있게 그 사람에 관한 말을 했으면 전파가능성이 있다고 볼 수 없다(2004도2880). -/
 def Public (w : World) : Prop :=
   w.reach = some .public ∨ (w.spreadLikely ∧ w.reach ≠ some .subjectOnly ∧ ¬ UnpublishedInterview w)
 
-/-- [법리] 국가나 지방자치단체는 명예훼손죄·모욕죄의 피해자가 될 수 없다. -/
+/-- [법리 gov_not_victim] 국가나 지방자치단체는 명예훼손죄·모욕죄의 피해자가 될 수 없다(2014도15290). -/
 def Eligible (w : World) : Prop := w.victim ≠ some .stateOrLocal
 
 /-- 허위의 사실(제307조 제2항). [법리] 중요한 부분이 객관적 사실과 합치하면 허위가 아니고, 허위의 증명책임은 검사에게 있다. -/
@@ -130,11 +132,13 @@ def False_ (w : World) : Prop := w.falsityProven ∧ ¬ w.mainPartTrue
 [법리] 진실의 증명이 없어도 진실이라고 믿을 상당한 이유가 있으면 된다. -/
 def Justified (w : World) : Prop := w.publicInterest ∧ (w.mainPartTrue ∨ w.beliefReason)
 
-/-- [법리] 소문의 진위를 확인하려고 질문하는 과정에서 한 말(2018도4200 s7. 85도588은 소문 자체를 물은 사안)과, 그런 말을 한 것이 정말이냐는
+/-- [법리 rumor_check, answer_to_question] 소문의 진위를 확인하려고 질문하는 과정에서 한 말(2018도4200 s7. 85도588은 소문 자체를 물은 사안)과, 그런 말을 한 것이 정말이냐는
 질문에 대답하는 과정에서 하게 된 말(83도1017; 2008도6515 s36, 2010도2877 s12가 인용)에는 그 동기에 비추어
-명예훼손의 고의를 인정할 수 없다. 묻거나 대답했다는 것만으로는 모자라고, 문제의 말이 그 과정에서 나왔어야 한다. -/
+명예훼손의 고의를 인정할 수 없다. 묻거나 대답했다는 것만으로는 모자라고, 문제의 말이 그 과정에서 나왔어야 한다.
+뒤의 2021도17744 s12는 "인정하기 어려울 수 있고"라고 약하게 적어 고의를 인정할 여지를 남겼고 2018도4200도 "어렵다"고 한다. 그래서
+그런데도 고의를 인정할 사정(`talkWithIntent`)이 있으면 이 법리를 쓰지 않는다. -/
 def QuestionTalk (w : World) : Prop :=
-  (w.askedToVerify ∧ w.saidWhileAsking) ∨ (w.askedIfTrue ∧ w.saidInAnswer)
+  ((w.askedToVerify ∧ w.saidWhileAsking) ∨ (w.askedIfTrue ∧ w.saidInAnswer)) ∧ ¬ w.talkWithIntent
 
 /-- 명예훼손의 고의. 모욕죄(제311조)의 고의에는 위 법리를 넓히지 않는다. -/
 def DefameIntent (w : World) : Prop := w.intent ∧ ¬ QuestionTalk w
@@ -156,12 +160,12 @@ def G307False (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse
 def G308 (w : World) : Prop := Base w ∧ False_ w ∧ w.knewFalse ∧ w.victim = some .deceased
 
 /-- "신문, 잡지 또는 라디오 기타 출판물"(제309조 제1항).
-[법리] 기타 출판물은 등록·출판된 제본인쇄물에 준하는 유통성·통용성이 있어야 한다. -/
+[법리 press_publication] (97도133, 97도158, 99도3048) 기타 출판물은 등록·출판된 제본인쇄물에 준하는 유통성·통용성이 있어야 한다. -/
 def PressMedium (w : World) : Prop :=
   w.medium = some .newspaper ∨ w.medium = some .magazine ∨ w.medium = some .radio
     ∨ (w.medium = some .printed ∧ w.circulable)
 
-/-- [법리] 기사의 취재·작성과 직접 연관이 없는 사람에게 알렸을 뿐이면, 특별한 사정이 없는 한 보도된 기사에 책임이 없다. -/
+/-- [법리 press_indirect] (2000도3045) 기사의 취재·작성과 직접 연관이 없는 사람에게 알렸을 뿐이면, 특별한 사정이 없는 한 보도된 기사에 책임이 없다. -/
 def PressLink (w : World) : Prop := w.toldTo ≠ some .nonJournalist ∨ w.reportExpected
 
 /-- 비방할 목적(제309조, 정보통신망법 제70조).
@@ -187,7 +191,7 @@ def G311 (w : World) : Prop :=
   Public w ∧ w.identified ∧ Eligible w ∧ w.insulting ∧ w.intent ∧ ¬ w.socialNormOk
 
 /-- 군형법 제64조 제2항 "문서, 도화 또는 우상을 공시하거나 연설 또는 그 밖의 공연한 방법".
-[법리] 공연한 방법은 불특정 또는 다수인에게 공개적으로 자기의 주의·주장·의견을 분명히 알리는 수단이나 방식이고,
+[법리 superior_open_method] 공연한 방법은 불특정 또는 다수인에게 공개적으로 자기의 주의·주장·의견을 분명히 알리는 수단이나 방식이고,
 불특정 또는 다수인이 인식할 수 있는 상태("공연히")와 다르다. 공시·연설에 해당하거나 이에 상응하는 정도여야 한다.
 곁에 있던 사람이 우연히 듣거나 본 것(`overheard`)은 알릴 목적으로 취한 수단이나 방식(s28)이 아니라서 들지 않는다
 (2022도5937 전원합의체 s28, s29, s30, s44, s77. 99도3801 등을 변경). -/

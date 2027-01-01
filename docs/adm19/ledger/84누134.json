@@ -207,7 +207,10 @@
    "note": "second는 1982. 1. 15. 경정결정 가운데 추가결정 부분이다. 원심 인정(s15)은 s16에서 수긍되었다.",
    "same_case_doctrine": [
     "unnotified"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

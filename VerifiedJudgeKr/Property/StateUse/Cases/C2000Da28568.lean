@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.civilSuit = some true
 
 theorem holding (w : World) (hf : Findings w) : CivilBarred w := by
-  exact ⟨Or.inl hf.f1, hf.f3, Or.inl hf.f2⟩
+  exact ⟨hf.f3, Or.inl ⟨hf.f1, hf.f2⟩⟩
 
 #assert_no_extra_axioms holding
 

@@ -77,6 +77,9 @@ inductive Basis
   | outOfField
   /-- 해고되거나 퇴직했다(제40조 제1호). -/
   | retired
+  /-- 해고된 것이 옛 병역법 제46조 제2항 제1호(1990. 4. 1. 삭제 전: 의무종사기간 중 "퇴직하거나 해당 전문분야에 종사하지 아니한 자")에
+  해당한다고 보았다. 종사하지 않은 것이 그 해고 때문이 아닌 다른 사정이면 쓰지 않는다. -/
+  | dismissedOldItem1
   /-- 부정한 방법으로 편입·전직했다(제41조 제1항 제1호). -/
   | fraud
   /-- 국외여행 허가기간 안에 귀국하지 않았다(제41조 제1항 제7호, 옛 특례보충역에는 조문이 없었다). -/
@@ -105,7 +108,7 @@ structure World where
   noticeOn : Option Date
   /-- 대신 받은 사람이 본인에게 통지서나 그 내용을 전했다. -/
   passedOn : Option Bool
-  /-- 통지서가 정한 입영일·소집일. -/
+  /-- 통지서가 정한 입영일·소집일(선발시험 응시 통지면 가라고 한 날). -/
   enlistOn : Option Date
   /-- 입영의 전제인 편입처분이 취소된 날. -/
   orderCancelledOn : Option Date
@@ -139,6 +142,8 @@ structure World where
   enBanc : Option EnBanc
   /-- 그 복무가 집총이나 군사훈련을 수반하는지. -/
   militaryTraining : Option Bool
+  /-- 병무청장이 그 복무를 직접적·구체적으로 지휘·감독하는지(사회복무요원). -/
+  directCommand : Option Bool
   /-- 처분의 효력정지(집행정지·가처분) 신청이 받아들여졌는지. -/
   stayGranted : Option Bool
   illness : Option Illness
@@ -207,6 +212,8 @@ structure World where
   hearingException : Option Bool
   /-- 의무종사기간을 마쳤다는 복무만료처분을 한 날. -/
   completedOn : Option Date := none
+  /-- 편입취소와 함께 그 복무만료처분도 취소했다. -/
+  completionCancelled : Option Bool := none
   /-- 처분의 사전통지와 의견제출 기회를 주었는지. -/
   priorHearing : Option Bool
   /-- 처분이 문제 삼은 미종사가 오로지 단체협약에 따라 노동조합 전임자로 근무한 것인지. -/
@@ -282,8 +289,8 @@ def graceDays (w : World) : Option Nat :=
     | .exam => none
   | _, _ => none
 
-/-- 유예 기간의 말일(일련번호). 민법 제157조(초일 불산입)와 제161조(말일이 휴일이면 그다음 날)를 따른다.
-[법리] 병역법에 특별한 규정이 없어 민법의 기간 계산이 적용된다(2012도13215).
+/-- 유예 기간의 말일(일련번호). 병역법에 기간 계산의 규정이 없으므로 민법 제155조에 따라 민법 제157조(초일 불산입)와
+제161조(말일이 토요일·공휴일이면 그다음 날)를 쓴다. 2012도13215가 같은 조문을 들어 같은 말을 했다.
 토요일은 2008. 3. 22. 시행 법률 제8720호(부칙 제1조 단서)부터 휴일로 센다. 그 밖의 공휴일은 넣지 않으므로 실제 말일보다 이를 수 있다. -/
 def lastDay (w : World) : Option Nat :=
   match w.enlistOn, graceDays w with
@@ -294,7 +301,8 @@ def lastDay (w : World) : Option Nat :=
   | _, _ => none
 
 /-- 정해진 기간이 지나도록 입영하지 않거나 소집에 응하지 않았다. 말일이 지나야 하므로 그날 입영하면 해당하지 않는다.
-[법리] 소집 자체에 응한 뒤 복무를 이탈한 것은 소집에 응하지 않은 것이 아니다(72도1965). -/
+소집 자체에 응했으면 그 뒤 복무를 이탈했어도 해당하지 않는다: 벌칙이 드는 행위가 "소집에 응하지 아니한 때"다
+(옛 제104조 제1항, 지금의 제88조 제1항. 72도1965가 그렇게 적용했다). -/
 def Missed (w : World) : Prop :=
   if w.responded = some true then False else
   match w.missedPeriod with
@@ -317,7 +325,8 @@ def Missed (w : World) : Prop :=
 * 본인이 받았거나, 대신 받은 사람이 본인에게 전했다.
 * 2025. 7. 8. 시행 법률 제20643호 제6조 제8항부터는 세대주등에게 송달된 때 본인에게 송달된 것으로 본다.
   그 전에 전하지 않은 경우의 효과는 정하지 않는다.
-* [법리] 송달은 본인의 현실적인 수령을 전제로 하므로, 수령을 거절했을 뿐이면 받은 사람이 아니다(2009도3387). -/
+* [법리 actual_receipt] 송달은 본인의 현실적인 수령을 전제로 하므로, 수령을 거절했을 뿐이면 받은 사람이 아니다(2009도3387).
+  수령 거부는 따로 벌한다(제85조). -/
 def Received (w : World) : Prop :=
   match w.receiver with
   | some .self => True
@@ -336,8 +345,10 @@ def RefusedReceipt (w : World) : Prop := w.receiver = some .refused
 /-! ## 의무를 지울 처분이 없거나 무효인 경우 -/
 
 /-- 입영명령·소집명령이 효력이 없거나 처음부터 입영의무가 없다.
-* [법리] 입영일 전에 전제인 편입처분이 취소되면 입영명령이 없는 것이 된다(71도1521).
-* [법리] 지원자가 병적에 편입되기 전에 받은 선발시험 응시 통지에 응하지 않은 것은 입영 기피가 아니다(71도2379).
+* [법리 cancelled] 입영일 전에 전제인 편입처분이 취소되면 입영명령이 없는 것이 된다(71도1521).
+* [법리 volunteer] 지원자가 병적에 편입되기 전에 받은 선발시험 응시 통지에 응하지 않은 것은 입영 기피가 아니다(71도2379).
+  옛 제104조 제3항이 지원자 가운데 "병적에 편입되어 복무할 자"만 든 것을 근거로 하므로, 벌칙이 "지원에 의한 현역채용통지서를 받은 자"로
+  바뀐 1984. 3. 1.(법률 제3696호 제77조 제1항) 전의 통지로 제한한다.
 * 3년 이상의 징역을 받은 사람은 현역병 징집에서 제외된다(1971. 1. 1. 시행 법률 제2259호 제33조. 75도3434의 인용으로만 확인).
   같은 조 단서에 따라 그 형이 감면되어 3년 미만이 되면 제외되지 않는다. 감면되지 않았다고 인정되어야 서고, 모르면 서지 않는다.
   [법리] 가석방된 사람도 그 처분이 실효·취소되지 않고 남은 형기가 지나면 형의 집행을 마친 것으로 보아
@@ -345,7 +356,7 @@ def RefusedReceipt (w : World) : Prop := w.receiver = some .refused
   그 법이 시행된 때의 통지로 제한한다. -/
 def VoidOrder (w : World) : Prop :=
   (∃ c e, w.orderCancelledOn = some c ∧ w.enlistOn = some e ∧ c < e) ∨
-  (w.volunteerNotEnrolled = some true ∧ w.examCallOnly = some true) ∨
+  (w.volunteerNotEnrolled = some true ∧ w.examCallOnly = some true ∧ ∃ e, w.enlistOn = some e ∧ e < 19840301) ∨
   (w.service = some .active ∧ ∃ m p k n, w.sentenceMonths = some m ∧ 36 ≤ m ∧
     w.commutedBelow3 = some false ∧ w.paroleCompleted = some true ∧
     w.paroledOn = some p ∧ w.monthsLeft = some k ∧ w.noticeOn = some n ∧
@@ -363,9 +374,9 @@ def IllnessCause (w : World) : Prop :=
   w.illnessReported = some true ∧ w.postponeDenied = some false
 
 /-- 입영하러 갔거나 유예 기간 안에 입영 의사를 밝혔는데, 담당자가 입영할 수 없다고 해 입영하지 못했다.
-* [법리] 권한 없는 사람이라도 외관상 입영 실무를 맡은 사람의 지시에 따라 돌아갔으면 정당한 사유가 있다(69도998).
-* [법리] 유예 기간 안에 의사를 밝히면 당국은 지연입영을 시킬 의무가 있다(2012도13215).
-* [법리] 이때 입영할 의사가 있었는지를 가려야 한다(2012도13318). 의사를 모르면 서지 않는다. -/
+* [법리 blocked_arrived] 권한 없는 사람이라도 외관상 입영 실무를 맡은 사람의 지시에 따라 돌아갔으면 정당한 사유가 있다(69도998).
+* [법리 blocked] 유예 기간 안에 의사를 밝히면 당국은 지연입영을 시킬 의무가 있다(2012도13215).
+* [법리 willing] 이때 입영할 의사가 있었는지를 가려야 한다(2012도13318). 의사를 모르면 서지 않는다. -/
 def BlockedCause (w : World) : Prop :=
   w.blocked = some true ∧
   (w.arrived = some true ∨
@@ -373,19 +384,20 @@ def BlockedCause (w : World) : Prop :=
       ∃ o e l, w.offeredOn = some o ∧ w.enlistOn = some e ∧ lastDay w = some l ∧ e ≤ o ∧ dayNum o ≤ l))
 
 /-- 통지가 늦어 연기신청을 준비할 수 없었고, 담당자가 지연입영 마지막 날을 실제보다 이르게 알렸다.
-[법리] 두 사정이 함께 있으면 정당한 사유가 있다(2016도21545). 안내 때문에 포기했다는 인과는 사실에서 끌어내지 않으므로,
+[법리 misled] 두 사정이 함께 있으면 정당한 사유가 있다(2016도21545). 안내 때문에 포기했다는 인과는 사실에서 끌어내지 않으므로,
 법원의 그 판단이 없으면 서지 않는다. -/
 def MisledCause (w : World) : Prop :=
   w.postponeImpossible = some true ∧ w.gaveUpByTold = some true ∧
   ∃ t l, w.toldLastDay = some t ∧ lastDay w = some l ∧ dayNum t < l
 
 /-- 방침상 신청하면 반드시 연기되는 사람이 서류를 갖춰 신청했는데 담당자의 착오로 연기되지 않았다.
-[법리] 72도1964. -/
+[법리 clerical] 이때 연기되지 않아 입영하지 않은 것은 정당한 사유로 인한 것이다(72도1964). -/
 def ClericalCause (w : World) : Prop :=
   w.postponeFiled = some true ∧ w.postponeAutomatic = some true ∧ w.clericalError = some true
 
 /-- 그때의 소집 방침상 소집 대상에서 제외된 사람이다.
-[법리] 법령에 근거가 없는 내부 방침이라도 정당한 사유가 된다(77도3846). 방침이 바뀌었으면 바뀐 방침을 따른다(82도408). -/
+[법리 policy] 법령에 근거가 없는 내부 방침이라도 정당한 사유가 된다(77도3846). 방침이 바뀌었으면 바뀐 방침을 따르므로
+입영명령 당시의 방침을 본다(82도408). 82도408은 그 방침에 "근거하여" 응하지 않은 경우라고 말한다. 이 규칙은 그것을 따로 묻지 않는다. -/
 def PolicyCause (w : World) : Prop := w.policyExcludes = some true ∧ w.inExcludedGroup = some true
 
 /-- 인정된 사실에서 규칙으로 서는 정당한 사유. -/
@@ -396,15 +408,17 @@ def CauseGround (w : World) : Prop :=
 def JustCause (w : World) : Prop := CauseGround w ∨ w.undeterminedCause
 
 /-- 피고인이 내세운 그 이유는 정당한 사유가 아니다. 다른 정당한 사유가 없다는 뜻은 아니다.
-* [법리] 양심상의 결정: 2004도2965를 따르는 판결에서만. 2018. 11. 1. 2016도10912가 이를 변경했다.
-* [법리] 집총이나 군사훈련을 수반하지 않는 사회복무요원의 복무 거부는 2016도10912 뒤에도 아니다(2020도15554).
-  "특별한 사정"의 예외는 옮기지 않았다.
-* [법리] 처분이나 해고를 다투는 소송을 냈어도 효력정지를 받지 못했으면 아니다(89도2399. 98도3138이 따랐다).
-* [법리] 면제 여부를 문의해 알아보겠다는 답을 들은 것만으로는 아니다(91도2344).
-* [법리] 당일의 복통을 집에서 치료하고 신고도 연기원도 내지 않았으면 아니다(71도1242). -/
+* [법리 social_conscience] 집총이나 군사훈련을 수반하지 않는 사회복무요원의 복무 거부는 2016도10912 뒤에도 아니다(2020도15554).
+  "특별한 사정이 없는 한"이라는 예외 가운데 판결이 살핀 것은 조건으로 넣었다: 집총·군사훈련을 강요받거나 예정되어 있었는지
+  (`militaryTraining`), 병무청장이 복무를 직접적·구체적으로 지휘·감독했는지(`directCommand`). 둘 다 없다고 인정되어야 선다.
+* 양심에 따른 현역입영 거부는 정하지 않는다. 2004도2965의 견해(정당한 사유가 아니다)는 2018. 11. 1. 2016도10912가 바꾸었으므로 규칙에서 뺐다.
+* [법리 litigation] 처분이나 해고를 다투는 소송을 냈어도 효력정지를 받지 못했으면 아니다(89도2399. 98도3138이 따랐다).
+  두 판결 모두 처분이 당연무효는 아니라고 덧붙였다. 처분이 무효라는 사정은 소송을 냈다는 것과 다른 이유이고 `VoidOrder`가 다룬다.
+* [법리 inquiry] 면제 여부를 문의해 알아보겠다는 답을 들은 것만으로는 아니다(91도2344).
+* [법리 day_pain] 당일의 복통을 집에서 치료하고 신고도 연기원도 내지 않았으면 아니다(71도1242). -/
 def NotCause (w : World) : Prop :=
-  (w.reason = some .conscience ∧ w.enBanc = some .y2004) ∨
-  (w.reason = some .conscience ∧ w.service = some .social ∧ w.militaryTraining = some false) ∨
+  (w.reason = some .conscience ∧ w.service = some .social ∧ w.militaryTraining = some false ∧
+    w.directCommand = some false) ∨
   (w.reason = some .litigation ∧ w.stayGranted = some false) ∨
   w.reason = some .inquiry ∨
   (w.illness = some .dayPain ∧ w.illnessReported = some false)
@@ -426,8 +440,8 @@ def Evasion (w : World) : Prop :=
 def totalDays (l : List (Date × Date × Nat)) : Nat := l.foldl (fun n p => n + p.2.2) 0
 
 /-- 통산 8일 이상 이탈했다.
-[법리] 계속되었든 띄엄띄엄이든 전체가 하나의 죄다(2005도7032). 중간에 같은 종류의 확정판결이 있으면 그 전후로 나뉜다(2010도9317).
-빼는 것은 앞선 판결의 사실심 선고일까지 끝난 구간뿐이다. 선고와 확정 사이의 이탈이나 확정일에 걸친 이탈이 있으면 정하지 않는다.
+[법리 one_crime] 계속되었든 띄엄띄엄이든 전체가 하나의 죄다(2005도7032). [법리 split_final] 중간에 같은 종류의 확정판결이 있으면
+그 전후로 나뉜다(2010도9317. 포괄일죄 일반에 관해 2017도3373, 2008도1857). 빼는 것은 앞선 판결의 사실심 선고일까지 끝난 구간뿐이다. 선고와 확정 사이의 이탈이나 확정일에 걸친 이탈이 있으면 정하지 않는다.
 앞선 확정판결이 있는지를 판결문이 말하지 않으면 8일 이상이라도 정하지 않는다. 합계가 8일이 안 되면 확정판결이 있든 없든 8일이 아니다. -/
 def EightDays (w : World) : Prop :=
   match w.absences with
@@ -446,8 +460,9 @@ def EightDays (w : World) : Prop :=
 
 /-- 앞선 확정판결의 효력이 미쳐 면소할 이탈이다: 모든 구간이 그 판결의 사실심 선고일까지 끝났다.
 앞선 판결이 같은 종류의 이탈에 관한 유죄판결이라는 것은 `priorRuledOn`·`priorFinalOn`의 뜻에 들어 있다.
-[법리] 확정판결 전의 이탈은 판결이 확정된 죄와 하나의 죄다(2010도9317). 판결은 확정일을 기준으로 말하지만
-기판력의 시적 범위에 맞춰 더 좁게 선고일로 잡았다. -/
+[법리 one_crime] 앞뒤의 이탈은 하나의 죄이고(2005도7032), [법리 covered_final] 그 일부에 확정판결이 있으면 사실심 판결 선고 전의
+나머지에도 효력이 미쳐 면소한다(2011도9549, 2006도1252. 형사소송법 제326조 제1호). 2010도9317은 확정일을 기준으로 말하지만
+기판력의 시적 범위에 맞춰 더 좁은 선고일로 잡았다. -/
 def CoveredByFinal (w : World) : Prop :=
   ∃ l r f, w.absences = some l ∧ l ≠ [] ∧ w.priorRuledOn = some r ∧ w.priorFinalOn = some f ∧ r ≤ f ∧
     ∀ p ∈ l, p.2.1 ≤ r
@@ -467,7 +482,7 @@ def TimeBarred (w : World) : Prop :=
 def Absence (w : World) : Prop := EightDays w ∧ ¬ JustCause w ∧ ¬ TimeBarred w
 
 /-- 다툰 날의 복무를 이탈했다.
-[법리] 근무시간의 일부라도 근무했거나 소속기관장이 실시한 교육에 참석했으면 그날은 이탈일이 아니다(99도3523). -/
+[법리 day_unit] 근무시간의 일부라도 근무했거나 소속기관장이 실시한 교육에 참석했으면 그날은 이탈일이 아니다(99도3523). -/
 def DayAbsent (w : World) : Prop :=
   match w.servedPartOfDay with
   | some true => False
@@ -478,8 +493,9 @@ def GuardDone (w : World) : Prop :=
   (∃ l, w.guardRefusedOn = some l ∧ l ≠ [] ∧ ∀ d ∈ l, d < 19710101) ∨
   (∃ f, w.guardAbsentFrom = some f ∧ dayNum f + 2 < dayNum 19710101)
 
-/-- 방위소집된 사람의 복무이탈(1971. 1. 1. 시행 법률 제2259호 제85조: 3일 이상). [법리] 그 전에는 처벌 조문이 없었다(72도1965).
-[법리] 3일이 되는 때 완성되므로, 시행 전에 완성된 이탈이 계속되어도 새 이탈이 아니다(72도42. 73도331이 따랐다).
+/-- 방위소집된 사람의 복무이탈(1971. 1. 1. 시행 법률 제2259호 제85조: 3일 이상). [법리 guard_no_penalty] 그 전에는 처벌 조문이
+없었고(72도1965, 72도42. 법률 제2226호의 벌칙에도 없다) 행위 때의 법률로 벌한다(형법 제1조 제1항).
+[법리 guard_complete] 3일이 되는 때 완성되므로, 시행 전에 완성된 이탈이 계속되어도 새 이탈이 아니다(72도42. 73도331이 따랐다).
 인정된 행위가 모두 시행 전이거나 시행 전에 완성된 경우만 정하고 나머지는 정하지 않는다. -/
 def GuardAbsence (w : World) : Prop := ¬ GuardDone w ∧ w.undeterminedAbsence
 
@@ -493,7 +509,7 @@ def DutyNotBegun (w : World) (r : Date) : Prop :=
 
 /-- 영주권을 얻은 사람이 귀국할 때까지 국외여행허가를 받은 것으로 보는 경우다.
 옛 병역법 시행령 제113조 제1항(1990. 4. 1.~1994. 10. 5.로 제한): 과태료납부통지서 발부 전에 영주권을 얻고 1년 이상 살다가 영주할 목적으로 귀국.
-[법리] 이 간주 규정은 의무종사기간 중에 있는 특례보충역에게는 준용되지 않는다(옛 특례규제법 시행령 제41조). 그래서 귀국할 때까지
+[법리 deemed_permit] 이 간주 규정은 의무종사기간 중에 있는 특례보충역에게는 준용되지 않는다(옛 특례규제법 시행령 제41조). 그래서 귀국할 때까지
 의무종사를 시작하지 않았어야 한다(95누16066). -/
 def DeemedPermit (w : World) : Prop :=
   ∃ p b r, w.residencyOn = some p ∧ w.bondFineOn = some b ∧ w.returnedOn = some r ∧
@@ -501,7 +517,9 @@ def DeemedPermit (w : World) : Prop :=
     DutyNotBegun w r
 
 /-- 해고·퇴직이라는 사유가 있다.
-[법리] 처분이 퇴직으로 본 그 해고가 무효로 확정되면 퇴직한 사람이 아니다(90누1342). -/
+[법리 void_dismissal] 처분이 사유로 본 그 해고가 민사소송에서 무효로 확정되면 "퇴직하거나 해당 전문분야에 종사하지 아니한 자"가 아니다
+(90누1342 s20, 구 병역법 제46조 제2항 제1호). 해고가 무효로 확정되지 않았으면 정하지 않는다(90누1335는 처분 뒤에 복직시킨 것만으로는
+처분이 무효가 아니라고 했다). -/
 def RetiredGround (w : World) : Prop :=
   if w.dismissalVoided = some true then False else w.undeterminedCancel
 
@@ -509,7 +527,7 @@ def RetiredGround (w : World) : Prop :=
 def LateReturnGround (w : World) : Prop := ¬ DeemedPermit w ∧ w.undeterminedCancel
 
 /-- 노동조합 전임이라 미종사로 보지 않는 경우다.
-[법리] 단체협약에 따른 노동조합 전임은 미종사가 아니다(92누18306). 병역의무의특례규제에관한법률 제15조의 해석이므로, 그 법이
+[법리 union] 단체협약에 따른 노동조합 전임은 미종사가 아니다(92누18306). 병역의무의특례규제에관한법률 제15조의 해석이므로, 그 법이
 시행된 때(1990. 4. 1.~1993. 12. 31.)의 처분에만 적용한다. 지금의 병역법 제41조에도 같은지는 정하지 않는다. -/
 def UnionExempt (w : World) : Prop :=
   w.unionOfficer = some true ∧ ∃ d, w.disposedOn = some d ∧ 19900401 ≤ d ∧ d < 19940101
@@ -527,6 +545,7 @@ def BasisMet (w : World) : Prop :=
   match w.basis with
   | some .outOfField => OutOfFieldGround w
   | some .retired => RetiredGround w
+  | some .dismissedOldItem1 => RetiredGround w
   | some .lateReturn => LateReturnGround w
   | some .fraud => w.undeterminedCancel
   | none => w.undeterminedCancel
@@ -542,14 +561,14 @@ def HearingMissing (w : World) : Prop :=
 def CancelLawful (w : World) : Prop :=
   BasisMet w ∧ ¬ HearingMissing w ∧ w.undeterminedCancel
 
-/-- 해당 분야에 종사하지 않았다는 사유로 한 편입취소가, 복무만료처분 뒤에 있었다는 것만으로 막히지 않는다.
+/-- 해당 분야에 종사하지 않았다는 사유로 복무만료처분과 편입처분을 함께 취소한 것이, 복무만료처분 뒤라는 것만으로 막히지 않는다.
 제41조 제1항은 미종사자의 편입을 취소하여야 한다고 하면서 취소할 수 있는 끝을 정하지 않았고, 편입이 취소된 사람의 의무는
 36세부터 면제된다(제71조 제1항 단서, 1994. 1. 1. 시행 법률부터). "○세부터"는 그 연령이 되는 해의 1월 1일부터다(제2조 제2항).
 [법리] 의무종사기간이 지났는지를 묻지 않고 36세가 되기 전까지 복무만료처분과 편입처분을 취소할 수 있다(2008두5414 s14;
 cancel_after_completion). 처분청은 별도의 법적 근거가 없어도 사정변경·중대한 공익상 필요로 처분을 취소할 수 있다(94누7713).
 실제로 종사하지 않았는지, 업체의 장의 지시로 부득이했는지는 `OutOfFieldGround`가, 신뢰보호는 이 규칙이 다루지 않는다. -/
 def CancelAfterCompletion (w : World) : Prop :=
-  w.basis = some .outOfField ∧ w.isCancellation = some true ∧
+  w.basis = some .outOfField ∧ w.isCancellation = some true ∧ w.completionCancelled = some true ∧
   ∃ c d b, w.completedOn = some c ∧ w.disposedOn = some d ∧ w.birthOn = some b ∧
     c ≤ d ∧ 19940101 ≤ d ∧ d.year < b.year + 36
 
@@ -560,9 +579,9 @@ def exemptAges (birthYear : Nat) : Nat × Nat :=
   if birthYear ≤ 1979 then (31, 36) else (36, 38)
 
 /-- 제71조 제1항 단서가 적용되는지. 정할 수 없으면 `none`.
-* 병적 제적: [법리] 제적된 때의 법에 따른다. 1994. 1. 1. 전에 병적에 편입되었어도 그 뒤 제적되었으면 단서가 적용된다(2001두5125).
+* 병적 제적: [법리 law_at_removal] 제적된 때의 법에 따른다. 1994. 1. 1. 전에 병적에 편입되었어도 그 뒤 제적되었으면 단서가 적용된다(2001두5125).
 * 국외 체재로 연기된 사람: 1969. 1. 1. 이후 출생자만(법률 제5757호 부칙 제2조 제2항).
-  [법리] 31세가 되기 전에 연기된 일이 있으면 된다(2002두1786).
+  [법리 postponed_history] 31세가 되기 전에 연기된 일이 있으면 된다(2002두1786).
 * 편입취소: 1994. 1. 1. 이후의 취소.
 원칙 연령에 이르러 이미 면제된 뒤에 생긴 사유는 정하지 않는다. 신뢰보호로 새 법의 적용을 막는 예외(2001두5125)는 옮기지 않았다. -/
 def extended (w : World) : Option Bool :=
@@ -643,6 +662,7 @@ def World.base : World where
   reason := none
   enBanc := none
   militaryTraining := none
+  directCommand := none
   stayGranted := none
   illness := none
   postponeDenied := none
@@ -744,11 +764,14 @@ theorem proxy_free (p : Prop) :
     (Received { World.base with receiver := some .proxy, noticeOn := some 20250707, undeterminedReceipt := p } ↔ p) := by
   simp [Received, World.base]
 
-/-- 진정한 양심인지는 규칙이 정하지 않는다. 2018년 전원합의체를 따르는 현역입영 거부는 어느 쪽으로도 갈 수 있다. -/
-theorem conscience_free (p : Prop) :
-    (JustCause { World.base with reason := some .conscience, enBanc := some .y2018, service := some .active, undeterminedCause := p } ↔ p) ∧
-    ¬ NotCause { World.base with reason := some .conscience, enBanc := some .y2018, service := some .active } ∧
-    NotCause { World.base with reason := some .conscience, enBanc := some .y2004, service := some .active } := by
+/-- 진정한 양심인지는 규칙이 정하지 않는다. 양심에 따른 현역입영 거부는 판결이 어느 전원합의체를 따랐든 어느 쪽으로도 갈 수 있다.
+사회복무요원의 거부는 군사훈련과 병무청장의 직접 지휘가 없었다고 인정된 때에만 정당한 사유가 아니다. -/
+theorem conscience_free (p : Prop) (e : Option EnBanc) :
+    let w : World := { World.base with reason := some .conscience, enBanc := e, undeterminedCause := p }
+    (JustCause { w with service := some .active } ↔ p) ∧
+    ¬ NotCause { w with service := some .active } ∧
+    ¬ NotCause { w with service := some .social, militaryTraining := some false } ∧
+    NotCause { w with service := some .social, militaryTraining := some false, directCommand := some false } := by
   simp [JustCause, CauseGround, IllnessCause, BlockedCause, MisledCause, ClericalCause, PolicyCause, NotCause, World.base]
 
 /-- 7일은 이탈죄가 아니고 8일은 요건을 채운다. 확정판결이 사이에 있으면 뒤의 것만 센다. -/
@@ -790,6 +813,7 @@ theorem time_free (p : Prop) :
 /-- 통지 뒤에 형을 받은 사람, 모집병, 연기가 거절된 사람, 입영할 뜻을 모르는 사람에게는 면책 사유가 서지 않는다(독립 검토의 반례). -/
 example : ¬ VoidOrder { World.base with service := some .active, sentenceMonths := some 48, commutedBelow3 := some false, paroleCompleted := some true, paroledOn := some 19780101, monthsLeft := some 3, noticeOn := some 19720501 }
     ∧ ¬ VoidOrder { World.base with volunteerNotEnrolled := some true, noticeOn := some 20200301 }
+    ∧ ¬ VoidOrder { World.base with volunteerNotEnrolled := some true, examCallOnly := some true, enlistOn := some 19840301 }
     ∧ ¬ IllnessCause { World.base with illness := some .needsRest, illnessReported := some true, postponeDenied := some true }
     ∧ ¬ BlockedCause { World.base with service := some .social, enlistOn := some 20110804, offeredOn := some 20110808, blocked := some true } := by
   simp [VoidOrder, IllnessCause, BlockedCause, World.base, dayNum]
@@ -880,6 +904,12 @@ theorem outOfField_free (p : Prop) :
     BasisMet { World.base with basis := some .outOfField, workedInField := some false, orderedByCompany := some false, unionOfficer := some false } := by
   simp [BasisMet, OutOfFieldGround, UnionExempt, World.base]
 
+/-- 해고가 무효로 확정되었는지 모르거나 무효가 아니면 그 해고를 사유로 한 처분의 당부를 정하지 않는다. -/
+theorem dismissed_free (p : Prop) :
+    let w : World := { World.base with basis := some .dismissedOldItem1, undeterminedCancel := p }
+    (BasisMet w ↔ p) ∧ (BasisMet { w with dismissalVoided := some false } ↔ p) ∧ ¬ BasisMet { w with dismissalVoided := some true } := by
+  simp [BasisMet, RetiredGround, World.base]
+
 /-- 노동조합 전임 법리는 특례규제법이 시행된 때의 처분에만 선다. 1994. 1. 1.부터의 처분과 처분일을 모르는 경우는 정하지 않는다
 (세 번째 검토의 반례). -/
 theorem union_period_free (p : Prop) :
@@ -891,7 +921,7 @@ theorem union_period_free (p : Prop) :
 
 /-- 36세가 되는 해부터, 다른 사유의 취소, 복무만료처분이 없었거나 모르는 때에는 서지 않는다. -/
 example :
-    let w : World := { World.base with basis := some .outOfField, isCancellation := some true, completedOn := some 20051101, birthOn := some 19771231 }
+    let w : World := { World.base with basis := some .outOfField, isCancellation := some true, completedOn := some 20051101, completionCancelled := some true, birthOn := some 19771231 }
     CancelAfterCompletion { w with disposedOn := some 20121231 } ∧ ¬ CancelAfterCompletion { w with disposedOn := some 20130101 } ∧
     ¬ CancelAfterCompletion { w with disposedOn := some 20070713, basis := some .retired } ∧
     ¬ CancelAfterCompletion { w with disposedOn := some 20070713, completedOn := none } := by

@@ -60,6 +60,8 @@ inductive Knowledge
   | atLatest (d : Date)
   /-- 그날 처분 문서를 이 사람이 받았다(실제로 안 날은 따로 인정하지 않았다). -/
   | received (d : Date) (by' : Receiver)
+  /-- 상대방이 집에 없는 동안 경비원이 `g`에 받아 두었다가 `d`에 상대방 본인에게 건넸다. -/
+  | handed (g d : Date)
   /-- 불특정 다수인에 대한 고시·공고로 한 처분이고 그 효력이 이날 생겼다. -/
   | general (d : Date)
   /-- 심판청구 때까지 알지 못했다고 법원이 인정했다. -/
@@ -142,6 +144,8 @@ structure World where
   docOffice : Option DocOffice
   /-- 산업재해보상보험법 제103조의 심사 청구다(2027-01 추가). -/
   iacReview : Option Bool
+  /-- 그 처분의 취소를 구하는 소송을 낸 날(2027-01 추가). -/
+  suedOn : Option Date
   /-- 심판청구서를 다른 행정기관에 낸 날. -/
   misfiledOn : Option Date
   /-- 처분청이 심판청구 절차(낼 기관)를 바르게 알렸다. `some false`는 알리지 않았거나 잘못 알린 것이다. -/
@@ -152,7 +156,7 @@ structure World where
   thirdParty : Option Bool
   /-- 처분이 있음을 안 날에 관한 사실. -/
   known : Option Knowledge
-  /-- 처분이 있은 날(처분이 효력을 낸 날). -/
+  /-- 처분이 있은 날. [법리 acted_on_notice] 상대방이 있는 처분은 그 상대방에게 고지되어 효력을 낸 날이다(90누2284). -/
   acted : Option Date
   /-- 다른 법률이 안 날부터의 청구기간을 따로 정한 일수. `none`은 판결문 전체에 그런 정함이 없다는 뜻이고,
   그때만 행정심판법의 60일·90일을 쓴다. -/
@@ -198,6 +202,8 @@ structure World where
   noticeEffect : Option Date
   /-- 행정청이 송달받을 자의 다른 주소·거소·영업소·사무소를 알고 있었거나 가진 기록에 그것이 있었는데 그곳으로 보내지 않았다. -/
   otherAddress : Option Bool
+  /-- 문서의 송달이 아닌 방법(말, 명령의 하달 등)으로 상대방에게 알린 날(2027-01 추가). -/
+  otherModeOn : Option Date
   /-- 효력이 생겼는지를 따지는 기준일. -/
   asOf : Option Date
   -- 평가적 원시 술어
@@ -224,6 +230,9 @@ structure World where
   addressUnknown : Prop
   /-- [평가] 송달이 불가능하다(행정절차법 제14조 제4항 제2호). -/
   undeliverable : Prop
+  /-- [평가] 문서가 아닌 방법으로도 할 수 있는 처분이다(행정절차법 제24조 제1항 단서의 경우, 다른 법령등에 특별한 규정이 있는 경우,
+  제3조 제2항에 따라 그 법이 적용되지 않는 경우). 2027-01에 더했다. -/
+  otherMode : Prop
 
 /-! ## 기간 계산
 
@@ -276,34 +285,40 @@ def BaseDays (w : World) (k f : Date) (n : Nat) : Prop :=
 /-! ## 처분이 있음을 안 날 -/
 
 /-- 문서를 받은 것으로 처분을 알았다고 추정된다.
-[법리] 처분 문서가 주소지에 송달되는 등 당사자가 알 수 있는 상태에 놓이면 반증이 없는 한 그때 알았다고 추정한다.
-상대방 본인이나 사무원·피용자·동거인이 받은 경우만 그렇게 두고, 경비원이 받은 것만으로는 추정하지 않는다. -/
+[법리 known_means_actual] 처분 문서가 주소지에 송달되는 등 당사자가 알 수 있는 상태에 놓이면 반증이 없는 한 그때 알았다고 추정한다.
+상대방 본인이나 사무원·피용자·동거인이 받은 경우만 그렇게 두고, 경비원이 받은 것만으로는 추정하지 않는다
+([법리 guard_receipt]). 경비원이 받아 본인에게 건넸으면 건넨 날을 본다. -/
 def ReceiptKnown (w : World) : Prop :=
   match w.known with
   | some (.received _ .guard) => False
   | some (.received _ _) => ¬ w.rebutted
+  | some (.handed _ _) => ¬ w.rebutted
   | _ => False
 
 /-- 안 날부터의 기간이 늦어도 `k`에는 시작했다.
-* [법리] 불특정 다수인에 대한 고시·공고는 효력이 생긴 날 알았다고 본다.
-* [법리] 제3자는 어떤 경위로든 처분이 있음을 알았거나 쉽게 알 수 있었던 날부터 기간이 진행한다. -/
+* [법리 general_notice] 불특정 다수인에 대한 고시·공고는 효력이 생긴 날 알았다고 본다.
+* [법리 third_party_start] 제3자는 어떤 경위로든 처분이 있음을 알았거나 쉽게 알 수 있었던 날부터 기간이 진행한다. -/
 def Started (w : World) (k : Date) : Prop :=
   (match w.known with
    | some (.actual d) => k = d
    | some (.atLatest d) => k = d
    | some (.received d _) => k = d ∧ ReceiptKnown w
+   | some (.handed _ d) => k = d ∧ ReceiptKnown w
    | some (.general d) => k = d
    | some .never => False
    | none => False) ∨
   (w.thirdParty = some true ∧ (∀ d, w.known ≠ some (.general d)) ∧ w.couldKnow k)
 
 /-- 안 날부터의 기간이 `k`보다 먼저 시작하지 않았다(기간 안이라는 결론에 쓴다).
-"늦어도 그날"은 더 이른 날에 알았을 수 있고, 경비원이 받은 날은 안 날과 무관하므로 넣지 않는다. -/
+[법리 known_means_actual] 안 날은 통지·공고 등으로 처분이 있었다는 사실을 현실적으로 안 날이고 추상적으로 알 수 있었던 날이 아니다.
+[법리 guard_receipt] 경비원이 문서를 받은 날은 상대방이 안 날이 아니다. 그래서 경비원이 받아 본인에게 건넸으면 건넨 날부터다.
+"늦어도 그날"은 더 이른 날에 알았을 수 있고, 경비원이 받은 날만 알려진 경우는 안 날을 모르므로 넣지 않는다. -/
 def NotBefore (w : World) (k : Date) : Prop :=
   match w.known with
   | some (.actual d) => k = d
   | some (.received d .self) => k = d
   | some (.received d .staff) => k = d
+  | some (.handed _ d) => k = d
   | some (.general d) => k = d
   | _ => False
 
@@ -355,7 +370,7 @@ def MayAbroad (w : World) (f : Date) : Prop :=
   f < 19960401 ∧ w.abroad = some true ∧ ∃ k, (NotBefore w k ∨ Started w k) ∧ Within w 90 k f
 
 /-- 180일이 지난 데 정당한 사유가 있다(제27조 제3항 단서, 구 제18조 제3항 단서).
-[법리] 처분의 상대방이 아닌 제3자는 처분이 있음을 바로 알 수 없는 처지이므로, 기간 안에 청구할 수 있었다는
+[법리 third_party_cause] 처분의 상대방이 아닌 제3자는 처분이 있음을 바로 알 수 없는 처지이므로, 기간 안에 청구할 수 있었다는
 특별한 사정이 없는 한 정당한 사유가 있다. -/
 def JustCause (w : World) : Prop :=
   w.justCause ∨ (w.thirdParty = some true ∧ ¬ w.couldFile)
@@ -363,12 +378,14 @@ def JustCause (w : World) : Prop :=
 /-! ## 청구한 날 -/
 
 /-- 다른 이름의 서면이 행정심판청구다.
-[법리] 심판청구는 엄격한 형식을 요하지 않는다. 처분의 취소·변경을 구하는 서면이 처분청이나 재결청에 제출되었거나
-다른 기관에 냈더라도 그곳으로 보내졌으면 표제와 관계없이 심판청구로 본다. -/
+[법리 form_free] 심판청구는 엄격한 형식을 요하지 않는다. 처분의 취소·변경을 구하는 서면이 처분청이나 재결청에 제출되었거나
+다른 기관에 냈더라도 그곳으로 보내졌으면([법리 doc_forwarded]) 표제와 관계없이 심판청구로 본다. -/
 def DocCounts (w : World) : Prop :=
   w.docAsksReview = some true ∧ (w.docToAgency = some true ∨ w.docForwarded = some true)
 
 /-- `f`에 심판청구를 한 것으로 본다.
+* [법리 form_free] 처분의 취소·변경을 구하는 서면을 처분청·재결청에 냈으면 표제와 관계없이 그날 심판청구를 한 것이다.
+* [법리 recheck_is_appeal] 개별토지가격합동조사지침의 재조사청구도 행정심판의 일종이어서 여기에 든다(1990년대의 그 지침에만 해당한다).
 * 다른 기관에 낸 날을 청구일로 보는 것은 낼 기관을 알리지 않았거나 잘못 알린 경우뿐이다(제23조 제2항·제4항, 구 제17조
   제2항·제7항). 그 밖에는 처분청·재결청에 도착한 날이다. -/
 def FiledOn (w : World) (f : Date) : Prop :=
@@ -386,14 +403,14 @@ def KnownOk (w : World) (f : Date) : Prop :=
   (NoEarlierChance w ∧ ((w.known = some .never ∧ (w.thirdParty = some true → ∀ j, ¬ w.couldKnow j)) ∨ ∃ k n, NotBefore w k ∧ BaseDays w k f n ∧ Within w n k f))
 
 /-- 있은 날부터의 기간(제27조 제3항)을 지켰거나 정당한 사유가 있다.
-[법리] 다른 법률이 있은 날부터의 기간을 따로 정했으면 불고지여도 180일이 아니라 그 기간이다(94누11934). -/
+[법리 notice_special_acted] 다른 법률이 있은 날부터의 기간을 따로 정했으면 불고지여도 180일이 아니라 그 기간이다(94누11934). -/
 def ActedOk (w : World) (f : Date) : Prop :=
   (∃ a, w.acted = some a ∧
     ((w.actedMonths = none ∧ Within w 180 a f) ∨ ∃ m, w.actedMonths = some m ∧ Within w 0 (addMonths a m) f)) ∨
   JustCause w
 
 /-- 청구기간이 아직 진행하지 않았다.
-[법리] 처분의 상대방에게 처분서를 보내지 않았으면 다른 경로로 내용을 알았더라도 처분의 효력이 없고 기간도 진행하지 않는다
+[법리 no_service_by_knowledge] 처분의 상대방에게 처분서를 보내지 않았으면 다른 경로로 내용을 알았더라도 처분의 효력이 없고 기간도 진행하지 않는다
 (2019두38656). -/
 def NotRunning (w : World) : Prop := w.delivery = some .notSent ∧ w.thirdParty = some false
 
@@ -444,8 +461,8 @@ def Rebarred (w : World) : Prop :=
 /-! ## 송달: 행정절차법 제14조·제15조 -/
 
 /-- 우편·교부로 보낸 문서가 도달했다(제14조 제1항·제2항, 제15조 제1항).
-[법리] 도달은 상대방이 알 수 있는 객관적 상태에 놓인 것이다. 수령 권한을 위임받은 사람이 받아도 도달이다.
-[법리] 등기취급으로 보내 반송되지 않았으면 특별한 사정이 없는 한 배달된 것으로 추정한다. -/
+[법리 reach_object_state] 도달은 상대방이 알 수 있는 객관적 상태에 놓인 것이다. [법리 delegated_receipt] 수령 권한을 위임받은 사람이 받아도 도달이다.
+[법리 registered_mail] 등기취급으로 보내 반송되지 않았으면 특별한 사정이 없는 한 배달된 것으로 추정한다. -/
 def Reached (w : World) : Prop :=
   w.receivedBy = some .self ∨ w.receivedBy = some .staff ∨ (w.receivedBy = some .guard ∧ w.delegated) ∨
   w.inSphere ∨ (w.registered = some true ∧ w.returned = some false ∧ ¬ w.mailRebutted)
@@ -470,27 +487,35 @@ def Served (w : World) : Prop :=
 def ArrivedOn (w : World) (r : Date) : Prop :=
   (w.delivery = some .paper ∧ w.receivedOn = some r) ∨ (w.delivery = some .electronic ∧ w.eEntered = some r)
 
-/-- 기준일에 송달의 효력이 생겨 있다(제15조). 공고는 공고일부터 14일이 지난 때이고, 달리 정한 날이 있으면 그날이다. -/
+/-- 기준일에 처분의 효력이 생겨 있다(제15조). 공고는 공고일부터 14일이 지난 때이고, 달리 정한 날이 있으면 그날이다.
+처분은 문서로 해야 하므로(제24조 제1항) 문서의 송달로 따진다. 문서가 아닌 방법으로도 할 수 있는 처분이면 그 방법으로 알린 날에도 효력이 생길 수 있다. -/
 def EffectiveBy (w : World) : Prop :=
-  Served w ∧ ∃ a, w.asOf = some a ∧
+  (Served w ∧ ∃ a, w.asOf = some a ∧
     ((∃ r, ArrivedOn w r ∧ r ≤ a) ∨
      (w.delivery = some .publicNotice ∧
        ((∃ e, w.noticeEffect = some e ∧ e ≤ a) ∨
-        (w.noticeEffect = none ∧ ∃ n, w.noticeOn = some n ∧ dayNum n + 14 < dayNum a))))
+        (w.noticeEffect = none ∧ ∃ n, w.noticeOn = some n ∧ dayNum n + 14 < dayNum a))))) ∨
+  (w.otherMode ∧ ∃ a d, w.asOf = some a ∧ w.otherModeOn = some d ∧ d ≤ a)
 
 /-! ## 2027-01에 더한 규칙 -/
 
-/-- 다른 이름의 서면이 성질상 행정심판청구다. [법리] 처분의 취소나 변경을 구하는 서면이 제출됐으면 표제와 제출기관을 가리지 않고 심판청구로 보고,
+/-- 다른 이름의 서면이 성질상 행정심판청구다. [법리 any_office] 처분의 취소나 변경을 구하는 서면이 제출됐으면 표제와 제출기관을 가리지 않고 심판청구로 보고,
 빠진 사항은 보정하게 한다(92누19194, 94누16250). 다만 국민고충처리위원회에 낸 고충민원은 제도의 성격이 달라 처분청이나 재결청에 송부된 때만
 심판청구로 본다(95누5332). 제출기관이 처분청·재결청이거나 그곳에 송부됐으면 `DocCounts`로 선다. 언제 청구한 것으로 보는지(`FiledOn`)는 말하지 않는다. -/
 def DocIsAppeal (w : World) : Prop :=
   DocCounts w ∨ (w.docAsksReview = some true ∧ w.docOffice = some .otherAgency ∧ ∃ f, w.docOn = some f)
 
-/-- 산업재해보상보험법 제103조의 심사 청구가 보험급여 결정등이 있음을 안 날부터 90일(같은 조 제3항, 2008. 7. 1.부터 문언이 같다)을 지났다.
-약한 목표다: 불고지·불가항력처럼 같은 법 제111조 제3항에 따라 보충될 수 있는 행정심판법의 예외가 없다는 것까지는 말하지 않는다.
+/-- 산업재해보상보험법 제103조의 심사 청구와 취소소송이 모두 기간을 지났다.
+* 심사 청구는 보험급여 결정등이 있음을 안 날부터 90일 안에 해야 한다(같은 조 제3항, 2008. 7. 1.부터 문언이 같다).
+  기간을 알리지 않은 때의 180일(행정심판법 제27조 제6항·제3항, 산업재해보상보험법 제111조 제3항)도 지났다.
+* 취소소송은 처분이 있음을 안 날부터 90일 안에 내야 한다(행정소송법 제20조 제1항). 행정심판청구가 있으면 재결서를 받은 날부터 세지만,
+  [법리 late_appeal_no_revival] 기간을 넘긴 청구에 대한 재결을 받은 뒤에 소를 냈다고 해서 제소기간을 지킨 것이 되지 않는다.
+오고지, 불가항력, 정당한 사유, 소의 추후보완(행정소송법 제20조 제3항의 불변기간)이 없다는 것까지는 말하지 않는다.
 취소를 구하는 청구이고 기간이 진행한다는 것은 있어야 한다. -/
-def IacPast (w : World) : Prop :=
-  w.iacReview = some true ∧ (∃ f k, w.filed = some f ∧ 20080701 ≤ f ∧ Started w k ∧ ¬ Within w 90 k f) ∧
+def IacSuitPast (w : World) : Prop :=
+  w.iacReview = some true ∧
+    (∃ k f s a, Started w k ∧ w.filed = some f ∧ w.suedOn = some s ∧ w.acted = some a ∧ 20080701 ≤ f ∧
+      ¬ Within w 90 k f ∧ ¬ Within w 180 a f ∧ ¬ Within w 90 k s) ∧
     ¬ NoPeriod w ∧ ¬ NotRunning w
 
 /-! ## 규칙에 관한 일반 정리 -/
@@ -616,6 +641,12 @@ theorem timely_of_noPeriod (w : World) {f : Date} (hf : FiledOn w f) (h : NoPeri
 theorem timely_of_unnotified (w : World) {f : Date} (hf : FiledOn w f) (hu : Unnotified w)
     (ha : ActedOk w f) : Timely w := ⟨f, hf, Or.inr <| Or.inr ⟨Or.inl hu, ha⟩⟩
 
+/-- 날짜를 하한으로만 알 때: 그 하한 `d0`부터 세어 기간 안이면 더 늦은 날부터 세어도 기간 안이다.
+`hmono`는 날짜마다 계산으로 확인한다. -/
+theorem acted_ok_of_lower (w : World) {d0 a f : Date} (hm : w.actedMonths = none) (ha : w.acted = some a) (hle : d0 ≤ a)
+    (hmono : ∀ x : Nat, d0 ≤ x → dayNum f ≤ dayNum x + 180) : ActedOk w f :=
+  Or.inl ⟨a, ha, Or.inl ⟨hm, within_of w (hmono a hle)⟩⟩
+
 /-- 취소를 구하는 심판에는 기간의 제한이 있다. -/
 theorem not_noPeriod_of_revoke (w : World) (h : w.kind = some .revoke) : ¬ NoPeriod w := by
   simp [NoPeriod, h]
@@ -660,6 +691,7 @@ def World.base : World where
   docForwardedOn := none
   docOffice := none
   iacReview := none
+  suedOn := none
   misfiledOn := none
   agencyTold := none
   thirdParty := none
@@ -685,6 +717,7 @@ def World.base : World where
   oldProcedure := none
   noticeEffect := none
   otherAddress := none
+  otherModeOn := none
   asOf := none
   toldApplies := False
   justCause := False
@@ -697,5 +730,6 @@ def World.base : World where
   mailRebutted := False
   addressUnknown := False
   undeliverable := False
+  otherMode := False
 
 end VJK.Admin.AppealPeriod

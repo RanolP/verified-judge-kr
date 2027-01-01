@@ -215,13 +215,14 @@
      "name": "f1",
      "src": "s15",
      "quote": "국내 소매업자(이하 ‘딜러’라 한다)에게 판매하는 자동차판매업자인 사실",
-     "prop": "w.business = some .retail"
+     "prop": "w.business = some .otherTaxable"
     },
     {
      "name": "f2",
-     "src": "s24",
-     "quote": "원고가 이를 판매용 재고자산으로 보유하다가",
-     "prop": "w.usedInBusiness = some true"
+     "src": "s15",
+     "quote": "벤츠 차량’이라 한다)을 수입하여 원고와 대리점 계약을 체결한 국내 소매업자(이하 ‘딜러’라 한다)에게 판매하는 자동차판매업자",
+     "prop": "w.usedInBusiness = some true",
+     "note": "딜러에게 파는 벤츠 차량이 그 사업의 거래 대상이다. 이 차량도 딜러에게 팔았다(f4)"
     },
     {
      "name": "f3",
@@ -232,20 +233,38 @@
     {
      "name": "f4",
      "src": "s15",
-     "quote": "딜러에게 신차보다 할인하여 판매",
+     "quote": "딜러에게 신차보다 할인하여 판매한",
      "prop": "w.cause = some .sale"
     },
     {
      "name": "f5",
      "src": "s15",
-     "quote": "원고는 이 사건 임직원용 차량을 그 수입일부터",
+     "quote": "이 사건 임직원용 차량을 그 수입일부터 일정한 기간이 지난 후에 임직원의 출장 등의 용도로 사용을 개시하고",
      "prop": "w.actor = some .supplier"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .retail\nusedInBusiness := some true\nobject := some .movable\ncause := some .sale\nactor := some .supplier",
-   "same_case_doctrine": []
+   "model": "business := some .otherTaxable\nusedInBusiness := some true\nobject := some .movable\ncause := some .sale\nactor := some .supplier",
+   "same_case_doctrine": [
+    "supply_after_deemed"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16의 (3)은 딜러에게 다시 양도한 거래가 과세대상 거래인지뿐이다. 면세·비과세·사업양도는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도(引渡) 또는 양도(讓渡)하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "9915"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "supply_after_deemed"
+   ]
   },
   {
    "id": "2014두1956-4",

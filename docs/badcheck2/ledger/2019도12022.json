@@ -218,7 +218,10 @@
     "endorsement_not_check_forgery"
    ],
    "goal": "¬ Offense w",
-   "proof": "exact not_offense_of_not_forged w hf.f1 (by simp [ForgedCheck, hf.f2])"
+   "proof": "exact not_offense_of_not_forged w hf.f1 (by simp [ForgedCheck, hf.f2])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

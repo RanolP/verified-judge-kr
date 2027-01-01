@@ -162,7 +162,10 @@
    "note": "법정신고기한 2003. 3. 31.에서 2년(2005. 3. 31.)은 제7582호 시행일(2005. 7. 13.) 전에 지났으므로 3년으로 늘지 않는다(limit2000 20030331 = 20050331).",
    "same_case_doctrine": [
     "original_open"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011두4855-2",
@@ -208,7 +211,10 @@
    "model": "taxYear := some 2004\ndue := some 20050331\nincreaseDate := some 20061205",
    "same_case_doctrine": [
     "original_open"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

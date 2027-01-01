@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 부당이득액을 법령의 대부료 산출 방법이 아닌 방법으로 정한 것이 그르다
 [s12] 원문: "이러한 원심판결에는 국유재산의 무단점유자가 반환하여야 하는 부당이득의 범위에 관한 대법원의 판례에 상반되는 판단을 한 잘못이 있다"
+
+이 판결이 스스로 세운 법리로 증명함: unjust_measure
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -33,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.measure = some .adjustedFee
 
 theorem holding (w : World) (hf : Findings w) : MeasureWrong w := by
-  exact ⟨Or.inl hf.f2, hf.f1, Or.inl hf.f3⟩
+  exact ⟨hf.f2, hf.f1, Or.inl hf.f3⟩
 
 #assert_no_extra_axioms holding
 

@@ -151,7 +151,7 @@
     {
      "name": "f1",
      "src": "s15",
-     "quote": "공무원연금법 제64조 제1항 제1호 소정의 '재직중의 사유로 금고 이상의 형을 받은 때'에 해당한다고 볼 수 없다고 판단하였다",
+     "quote": "공무원연금법 제64조 제1항 제1호 소정의 '재직중의 사유로 금고 이상의 형을 받은 때'",
      "prop": "w.reason = some .sentence",
      "note": "다툰 지급제한 사유가 제1호라는 사실만 옮겼다. 해당 여부의 판단은 옮기지 않았다."
     },
@@ -178,7 +178,10 @@
    "model": "reason := some .sentence\npenalty := some .imprisonment\nfinal := some true\ncrimes := some [⟨.whileRemoved, .intent, false⟩]",
    "same_case_doctrine": [
     "annulled_removal_period"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

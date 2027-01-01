@@ -35,9 +35,9 @@ structure Assessments (w : World) : Prop where
   /-- [s30] 원문: "2005. 5. 10. 에어미디어의 발행주식 49.99%를 매도함으로써 원고가 이 사건 전환사채를 매도할 당시에는 원고와 에어미디어의 특수관계가 이미 소멸하였으므로" -/
   a1 : w.relationEnded = some 20050510
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ AdvanceExcluded w := by
-  intro h
-  exact h.1.2 ⟨20050510, 20080314, ha.a1, hf.f2, by decide⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.relationTimeException → ¬ AdvanceExcluded w := by
+  intro hs h
+  exact h.1.2.elim hs (fun hn => hn ⟨20050510, 20080314, ha.a1, hf.f2, by decide⟩)
 
 #assert_no_extra_axioms holding
 

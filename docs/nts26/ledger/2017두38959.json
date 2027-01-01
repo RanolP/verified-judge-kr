@@ -1181,7 +1181,7 @@
    "doctrines_used": [
     "agent_fraud"
    ],
-   "model": "tax := .corporate\nassessed := 20131101\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nassessed := 20131101\nfraudAct := True\nevasion := .assessed True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": [
     "agent_fraud"
@@ -1261,7 +1261,7 @@
    "doctrines_used": [
     "agent_fraud"
    ],
-   "model": "tax := .corporate\nassessed := 20131101\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nassessed := 20131101\nfraudAct := True\nevasion := .assessed True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": [
     "agent_fraud"

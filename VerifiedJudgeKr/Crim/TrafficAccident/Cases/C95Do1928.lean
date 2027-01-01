@@ -42,7 +42,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.signalForPath
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : AnyClauseAct w := by
-  exact ⟨.signal, Or.inr ⟨hf.f5, ha.a1⟩⟩
+  exact ⟨.signal, Or.inr (Or.inl ⟨hf.f5, ha.a1⟩)⟩
 
 #assert_no_extra_axioms holding
 

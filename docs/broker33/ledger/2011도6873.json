@@ -171,7 +171,20 @@
     "limitation_start"
    ],
    "goal": "ProsecutionBarred w",
-   "proof": "obtain ⟨e, he, hle⟩ := hf.f3\nexact ⟨hf.f2, e, 20100423, he, hf.f4, Nat.lt_of_le_of_lt hle (by decide), Nat.le_trans (Nat.add_le_add_right hle 30000) (by decide)⟩"
+   "proof": "obtain ⟨e, he, hle⟩ := hf.f3\nexact ⟨hf.f2, e, 20100423, he, hf.f4, Nat.lt_of_le_of_lt hle (by decide), Nat.le_trans (Nat.add_le_add_right hle 30000) (by decide)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 s15의 결론은 중개행위가 끝난 때부터 3년이 지난 뒤 공소가 제기되었는지뿐이고, 공소시효의 정지는 주장도 판단도 없다(s7~s16)",
+    "basis_law": [
+     {
+      "law": "형사소송법",
+      "article": "제249조 제1항",
+      "quote": "장기5년미만의 징역 또는 금고, 장기10년이상의 자격정지 또는 다액 1만원이상의 벌금에 해당하는 범죄에는 3년",
+      "file": "kr/형사소송법/법률.md",
+      "promulgation": "7965"
+     }
+    ]
+   }
   }
  ]
 }

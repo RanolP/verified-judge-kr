@@ -141,7 +141,8 @@
      "name": "a1",
      "src": "s19",
      "quote": "전파될 가능성이 있었다고 보기는 어렵다",
-     "prop": "¬ w.spreadLikely"
+     "prop": "¬ w.spreadLikely",
+     "disputed": true
     }
    ],
    "conclusion": {
@@ -158,7 +159,10 @@
    "same_case_doctrine": [
     "publicity_spread"
    ],
-   "note": "상대방은 s12·s13에 걸친 '공소외 1과 공소외 2'다(문장 분리). 원심 인정(s13)을 s19에서 수긍."
+   "note": "상대방은 s12·s13에 걸친 '공소외 1과 공소외 2'다(문장 분리). 원심 인정(s13)을 s19에서 수긍.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -162,7 +162,10 @@
    "goal": "TerminationClauseVoid w",
    "proof": "exact hf.f1",
    "model": "terminationBarred := some true",
-   "note": "시정명령의 근거가 된 조항의 위법만 말한다. 결론 목록에 clauseVoid를 더해 undetermined에서 옮겼다(2027-01)."
+   "note": "시정명령의 근거가 된 조항의 위법만 말한다. 결론 목록에 clauseVoid를 더해 undetermined에서 옮겼다(2027-01).",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

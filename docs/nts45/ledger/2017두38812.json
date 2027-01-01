@@ -230,13 +230,17 @@
     "known_date"
    ],
    "assessments": [],
-   "goal": "WrongStart w",
-   "proof": "refine ⟨?_, ?_, hf.f6⟩\n· simp only [Ground, hf.f1]\n· rw [hf.f1]; decide",
+   "goal": "¬ w.exceptional → WrongStart w",
+   "proof": "intro hx\nrefine ⟨?_, ?_, ?_, hf.f6, hx⟩\n· simpa only [Ground, hf.f1] using hx\n· rw [hf.f1]; decide\n· rw [hf.f1]; decide",
    "doctrines_used": [
     "known_date",
     "forfeiture"
    ],
-   "note": "약한 목표. 이 판결이 스스로 세운 법리(s9)로 증명했다. 청구가 실제로 기간을 넘겼다는 것은 쟁점 1의 문제이고 여기서는 말하지 않는다."
+   "note": "이 판결이 스스로 세운 법리(s9)로 증명했다. 조문은 \"안 날부터\"라고만 하고 판례 변경을 안 날을 말하지 않는다. 법리의 \"특별한 사정이 없는 한\"은 목표의 조건으로 드러냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s17)은 전원합의체 판결 선고일부터 기산한 원심이 잘못이라는 것이다. 실제로 기간이 지났는지는 쟁점 1이다. 특별한 사정은 주장도 판단도 없다"
+   }
   }
  ]
 }

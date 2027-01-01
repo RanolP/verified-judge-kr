@@ -1075,8 +1075,11 @@
     "notice_disposition"
    ],
    "goal": "NoticeIsDisposition w",
-   "note": "원심 a14가 상여 소득처분을, a16이 원고 법인이 원천징수의무자로서 통지를 받아 따랐다는 사실을 채웠다. 통지가 처분이라는 법리는 이 판결(전원합의체) 자신이 세운 것이므로 독립한 검증이 아니다.",
-   "proof": "exact ⟨hf.f1, .withholder, hf.f2, rfl⟩"
+   "note": "원심 a14가 상여 소득처분을, a16이 원고 법인이 원천징수의무자로서 통지를 받아 따랐다는 사실을 채웠다. 통지가 처분이라는 법리는 이 판결(전원합의체)이 세웠고, 뒤의 2009두14439·2011두12917·2020두52689가 자기 사건에서 다시 말했다.",
+   "proof": "exact ⟨hf.f1, .withholder, hf.f2, rfl⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

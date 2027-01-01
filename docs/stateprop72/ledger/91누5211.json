@@ -130,22 +130,32 @@
      "src": "m1",
      "quote": "국유재산법 제51조 제1항",
      "prop": "w.regime = .state"
+    },
+    {
+     "name": "f4",
+     "src": "s12",
+     "quote": "피고가 원고에게 이 사건 변상금의 부과처분을 한 것",
+     "prop": "w.act = some .levySurcharge"
     }
    ],
    "assessments": [],
-   "goal": "Excluded w",
+   "goal": "w.special ≠ some true → LevyUnlawful w",
    "doctrines_used": [
     "building_split",
     "justified_status"
    ],
    "status": "proved",
-   "proof": "exact excluded_of_ground w hf.f1 (Or.inr rfl) (Or.inl hf.f3)",
-   "model": "ground := some .buildingSplit\nuse := some .ownsStructure",
-   "note": "원심의 사실인정은 이 법원이 그대로 받아 판단했다(s10 \"사실이 원심이 인정한 바와 같다면\", s14). 원고가 법정지상권자라는 원심의 법률판단은 부적절하다고 했으므로 쓰지 않았다. 다툰 것은 이 사실의 법적 효과다. 대지에 관하여 대부계약을 맺은 일이 있었다는 말은 판결문에 없다. 법원은 \"특별한 사정이 없는 한\"이라고 했다.",
+   "proof": "intro hs\nexact ⟨hf.f4, Or.inl (justified_of_split w hf.f1 hs (Or.inl hf.f3))⟩",
+   "model": "ground := some .buildingSplit\nuse := some .ownsStructure\nact := some .levySurcharge",
+   "note": "원심의 사실인정은 이 법원이 그대로 받아 판단했다(s10 \"사실이 원심이 인정한 바와 같다면\", s14). 원고가 법정지상권자라는 원심의 법률판단은 부적절하다고 했으므로 쓰지 않았다. 다툰 것은 이 사실의 법적 효과다. 2027-01 점검: 어휘(buildingSplit)의 설명에 숨어 있던 \"대부계약을 맺은 일이 없다\"를 빼고, 법원이 유보한 특별한 사정으로 목표에 드러냈다. 결론(s12)대로 부과처분이 위법하다는 것까지 말한다.",
    "same_case_doctrine": [
     "building_split",
     "justified_status"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12의 결론은 이 부과처분이 위법하다는 것이고 목표도 그것이다. 법리가 유보한 특별한 사정(s10·s11: 지상권을 넘기지 않기로 한 약정 등)은 주장도 판단도 없고, 다툰 사정(지상권설정등기를 청구한 일이 없다)은 결과를 바꾸지 않는다고 했다(s14)."
+   }
   }
  ]
 }

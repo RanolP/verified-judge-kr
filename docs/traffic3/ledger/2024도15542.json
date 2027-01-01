@@ -316,18 +316,26 @@
       "how": "undisturbed",
       "note": "상고이유는 작업수행 중의 굴착기 이동에 특례 규정이 적용되는지(교통사고인지)만 다투었다(s13). 원심이 인정한 보험 가입은 다투어지지 않은 채 상고가 기각됐다."
      },
-     "note": "그 보험이 제4조 제1항의 보험이라는 원심 판단을 받았다. 다툰 점(교통사고 해당 여부)이 아니다."
+     "note": "그 보험이 제4조 제1항의 보험이라는 원심 판단을 받았다. 다툰 점(교통사고 해당 여부)이 아니다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "traffic"
+    "traffic",
+    "traffic_any_purpose",
+    "charged_scope"
    ],
    "status": "proved",
    "model": "policies := [{ kind := .other }]\nart4Policy := fun _ => True",
    "note": "이 판결의 쟁점(작업수행 중 건설기계의 이동을 위한 운전도 '차의 교통'이다)은 Covered 부분에 담겼다. 굴착기가 건설기계라는 점(machine)은 판결문이 '차'인 굴착기라고만 적어 옮기지 않았다. 원심 a26이 빠졌던 보험 가입(policies, art4Policy)을 채웠다. 다툰 점인 교통사고 해당은 굴착기를 운전하여 후진하던 중의 사고라는 사실(f1, f2)에서 나온다.",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "traffic_any_purpose"
+   ],
    "goal": "Barred w",
-   "proof": "refine Or.inr ⟨⟨⟨hf.f1, Or.inl hf.f2, Or.inl hf.f3⟩, insured_intro w _ hf.f5 rfl ha.a1⟩, ?_⟩\nsimp [RaisedFail4, hf.f4]"
+   "proof": "refine Or.inr ⟨⟨⟨hf.f1, Or.inl hf.f2, Or.inl hf.f3⟩, insured_intro w _ hf.f5 rfl ha.a1⟩, ?_⟩\nsimp [RaisedFail4, hf.f4]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f2 : .basis ∈ w.missing
 
 theorem holding (w : World) (hf : Findings w) : OmissionNotVoid w .basis := by
-  exact ⟨hf.f2, Or.inr rfl⟩
+  exact ⟨hf.f2, Or.inr (Or.inl rfl)⟩
 
 #assert_no_extra_axioms holding
 

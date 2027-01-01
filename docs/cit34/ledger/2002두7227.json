@@ -107,7 +107,10 @@
    ],
    "same_case_doctrine": [
     "booking"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

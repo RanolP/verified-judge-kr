@@ -115,13 +115,15 @@
      "name": "a1",
      "src": "s8",
      "quote": "'이 사건 수표를 수령한 사실도 이를 발행한 사실도 없다'고 허위신고를 한 이상",
-     "prop": "w.knewFalse"
+     "prop": "w.knewFalse",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s8",
      "quote": "수표금액의 지급 또는 거래정지 처분을 면탈할 목적으로",
-     "prop": "w.evadePurpose"
+     "prop": "w.evadePurpose",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -138,7 +140,10 @@
    "note": "다툰 점은 발행일이 보충되지 않은 채 제시된 것이 제4조의 죄를 막는지이다. 신고일은 적혀 있지 않아 통보일(2003. 4. 2.) 이후라고만 옮겼다. \"조신원\"은 앞의 당좌담당 행원을 가리키는 것으로 읽었다. 발행명의인인지는 피고인이 발행했고 피고인의 예금잔액 부족을 확인해 피고인에게 통보했다는 구절에서 읽었다. a1은 스스로 발행한 수표를 발행한 사실이 없다고 \"허위신고\"했다는 판단에서 받았고 다투어지지 않았다.",
    "same_case_doctrine": [
     "false_report_no_valid_presentment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

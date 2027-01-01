@@ -61,14 +61,14 @@ namespace I2
 법원의 결론: 납세자의 주장을 받아들인다
 [s17] 원문: "원고로서는 이 사건 가산세 및 가산금과 중가산금에 대하여 제2차 납세의무를 부담하지 않고"
 
-이 판결이 스스로 세운 법리로 증명함: vat_prelim_fixes
+이 판결이 스스로 세운 법리로 증명함: penalty_by_assessment
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "2007. 11. 15. 이 사건 사업을 양수한" -/
+  /-- [s12] 원문: "원고는 2007. 11. 15. 주식회사 프리머스화정" -/
   f1 : w.transferredOn = some 20071115
-  /-- [s17] 원문: "이 사건 가산세에 대한 부과처분이 이루어진 2007. 12. 5." -/
+  /-- [s12] 원문: "피고는 2007. 12. 5. 프리머스에 이 사건 부가가치세 및 그에 대한 납부불성실가산세 401,400원" -/
   f2 : w.imposedOn = some 20071205
 
 theorem holding (w : World) (hf : Findings w) : ¬ TransfereeLiable w .unpaidPenalty := by
@@ -104,13 +104,15 @@ namespace I3
 
 법원의 결론: 납세자의 주장을 받아들인다
 [s17] 원문: "원고로서는 이 사건 가산세 및 가산금과 중가산금에 대하여 제2차 납세의무를 부담하지 않고"
+
+이 판결이 스스로 세운 법리로 증명함: surcharge_arises
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s17] 원문: "2007. 11. 15. 이 사건 사업을 양수한" -/
+  /-- [s12] 원문: "원고는 2007. 11. 15. 주식회사 프리머스화정" -/
   f1 : w.transferredOn = some 20071115
-  /-- [s17] 원문: "납부고지에서 정한 납부기한인 2007. 12. 31." -/
+  /-- [s12] 원문: "납부기한을 2007. 12. 31.로 정한 사실" -/
   f2 : w.paymentDueOn = some 20071231
 
 theorem holding (w : World) (hf : Findings w) : ¬ TransfereeLiable w .surcharge := by

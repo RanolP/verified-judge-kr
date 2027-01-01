@@ -477,7 +477,8 @@
     }
    ],
    "doctrines_used": [
-    "struck_reaches_pending"
+    "struck_reaches_pending",
+    "old_text_expired"
    ],
    "status": "proved",
    "goal": "NowhereReduced w",
@@ -485,7 +486,19 @@
    "model": "scheme := some .civil\npart := some .whole\nreason := some .sentence\ndueFrom := some 200901\ndueTo := some (.until_ 200912)\nsuitStage := some .pending",
    "same_case_doctrine": [
     "struck_reaches_pending"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제64조 제1항(법률 제9905호 부칙 제1조)",
+      "quote": "이 법은 공포한 날이 속하는 달의 다음달 1일부터 시행한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "9905"
+     }
+    ]
+   }
   },
   {
    "id": "2011두29083-2",

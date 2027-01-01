@@ -173,7 +173,8 @@
      "name": "a1",
      "src": "s14",
      "quote": "그 중앙선 침범이 부득이한 사유에 기한 것이라고는 할 수 없다",
-     "prop": "¬ w.unavoidable"
+     "prop": "¬ w.unavoidable",
+     "disputed": true
     }
    ],
    "goal": "AnyClauseAct w",
@@ -186,7 +187,11 @@
    "model": "speed := some 60\ncrossedLines := [.center]\nraised := some [.clause .centerline]",
    "same_case_doctrine": [
     "centerline_unavoidable"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14가 판단한 것은 중앙선 침범이 부득이한 사유에 기한 것이 아니라는 점까지다. 인과관계는 '그 중앙선침범으로 인하여 교통사고가 발생하였다면'이라는 가정으로 남기고 환송했다."
+   }
   }
  ]
 }

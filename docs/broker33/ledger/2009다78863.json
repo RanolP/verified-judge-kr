@@ -225,7 +225,10 @@
     "paper_without_deal"
    ],
    "goal": "DutyBreach w ∧ PaperForeseeable w",
-   "proof": "exact ⟨Or.inr (Or.inr (Or.inl hf.f1)), hf.f1, hf.f2⟩"
+   "proof": "exact ⟨Or.inr (Or.inr (Or.inl hf.f1)), hf.f1, hf.f2⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

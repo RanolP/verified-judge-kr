@@ -23,7 +23,7 @@ namespace I1
 [s10] 원문: "원고가 행정심판청구기간을 지켰음이 역수상 뚜렷하다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고가 행정심판을 청구한 것은 1987.2.10임이 명백하다" -/
   f1 : w.filed = some 19870210
@@ -33,10 +33,15 @@ structure Findings (w : World) : Prop where
   f3 : w.thirdParty = some false
   /-- [판결문 전체] 해당 표기가 없다. -/
   f4 : w.special = none
+  /-- [s7] 원문: "1986.12.12 원고에게 이를 통지하였다는 것" -/
+  f5 : w.acted = some 19861212
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f6 : w.actedMonths = none
 
-theorem holding (w : World) (hf : Findings w) : TimelyKnown w := by
-  refine ⟨19870210, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr
-    ⟨19861212, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩
+theorem holding (w : World) (hf : Findings w) : Timely w := by
+  refine ⟨19870210, Or.inl hf.f1, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr
+    ⟨19861212, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩)),
+    Or.inl ⟨19861212, hf.f5, Or.inl ⟨hf.f6, within_of w (by decide)⟩⟩⟩⟩
   simp [NotBefore, hf.f2]
 
 #assert_no_extra_axioms holding
@@ -47,10 +52,11 @@ def model : World :=
     filed := some 19870210
     known := some (.received 19861212 .self)
     thirdParty := some false
-    special := none }
+    special := none
+    acted := some 19861212 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

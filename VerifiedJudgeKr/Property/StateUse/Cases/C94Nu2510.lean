@@ -36,10 +36,11 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 1985년경 국유림인 속초시 (주소 1 생략) 국유림 554,396㎡중 460㎡를 임야에서 대지로 형질변경하여 주차장 및 창고로 무단점용하고 또 1989.9.경 위 국유림 중 457㎡를 임야에서 대지로 형질변경하여 정원으로 무단점용하고 있는 사실, 피고가 1993.5.17.자로 원고에게 변상금 부과처분을 함에 있어서" -/
   f4 : w.ownerChanged = some false
 
-theorem holding (w : World) (hf : Findings w) : ValuationWrong w := by
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → ValuationWrong w := by
+  intro hs
   obtain ⟨d, hd, hle⟩ := hf.f3
   have hlt : d < 20090731 := Nat.lt_of_le_of_lt hle (by decide)
-  exact ⟨.altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩
+  exact ⟨hs, .altered, .atStart, hf.f2, by simp [properCondition, hf.f1, hd, hf.f4, Nat.not_le.mpr hlt], by decide⟩
 
 #assert_no_extra_axioms holding
 

@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 단체협약의 방식이나 체결권한 요건을 갖추지 못했다
 [s27] 원문: "단체협약으로서 유효하게 성립하였다고 할 수 없다"
+
+이 판결이 스스로 세운 법리로 증명함: party_signs
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -31,11 +33,11 @@ structure Findings (w : World) : Prop where
   f2 : w.unionSign = some .nameSeal
   /-- [s27] 원문: "영남대학교직원노동조합 위원장 정인성의 기명날인" -/
   f3 : w.unionSigner = some .representative
-  /-- [s27] 원문: "사용자인 피고 법인의 대표자가 그 단체협약의 체결 당사자로서 서명날인한 사실이 없어" -/
-  f4 : w.employerSign = some .missing
+  /-- [s27] 원문: "영남대학교 총장 김기동과 전국연합노동조합연맹 영남대학교직원노동조합 위원장 정인성의 기명날인만 있을 뿐 영남대학교를 설립·운영하면서 사무직원 등을 채용하는 사용자인 피고 법인" -/
+  f4 : w.employerSigner = some .schoolHead
 
 theorem holding (w : World) (hf : Findings w) : FormDefect w := by
-  exact Or.inr (Or.inr (Or.inl hf.f4))
+  exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hf.f4)))))
 
 #assert_no_extra_axioms holding
 
@@ -45,7 +47,7 @@ def model : World :=
     concludedOn := some 19901231
     unionSign := some .nameSeal
     unionSigner := some .representative
-    employerSign := some .missing }
+    employerSigner := some .schoolHead }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

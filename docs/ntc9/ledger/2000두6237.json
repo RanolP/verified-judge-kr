@@ -158,16 +158,23 @@
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.aggregation, .aggregation hf.f1 hf.f2, hf.f3⟩",
+   "goal": "(∀ c ∈ w.cureFacts, c = .otherIncome) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.aggregation, .aggregation hf.f1 hf.f2, Or.inl hf.f3, ?_⟩\nrintro ⟨c, hc, hx⟩\nrw [h c hc] at hx\nexact hx",
    "model": "tax := some .income\naggregated := true\nmissing := [.aggregation]",
    "doctrines_used": [
-    "aggregation_both"
+    "omission_unlawful",
+    "aggregation_both",
+    "other_income"
    ],
    "same_case_doctrine": [
-    "aggregation_both"
+    "aggregation_both",
+    "other_income"
    ],
-   "note": "치유되지 않았다는 말이 판결에 없어 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단."
+   "note": "판결이 물리친 치유 사정(다른 소득을 더하면 세액이 넘는다, s18·s19)이 있어도 위법하다는 것까지 증명한다. 그 사정이 치유가 아니라는 법리는 이 판결 밖에서 찾지 못했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s19·s20의 결론은 부기가 빠진 고지서에 의한 과세처분이 주된 소득자에 대해서도 위법하고, 다른 소득을 더한 세액이 넘는다는 사정으로 치유되지 않는다는 것이다. 목표가 그 둘을 다 말하고, 그 밖의 치유 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

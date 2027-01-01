@@ -155,6 +155,13 @@
      "src": "s12",
      "quote": "이 사건 사고지점 도로에서 후진하다가",
      "prop": "w.turnedOrReversed = true"
+    },
+    {
+     "name": "f8",
+     "src": "s12",
+     "quote": "피해자가 이 사건 공소제기 전에 피고인에 대한 처벌을 희망하는 의사를 철회하였다",
+     "prop": "w.victimUnconscious = false",
+     "note": "피해자 본인이 의사를 밝혔다."
     }
    ],
    "assessments": [
@@ -163,21 +170,24 @@
      "src": "s12",
      "quote": "피해자가 이 사건 공소제기 전에 피고인에 대한 처벌을 희망하는 의사를 철회하였다는 이유로, 이 부분 공소사실에 대하여 공소기각 판결을 선고한 제1심을 유지하였다",
      "prop": "w.explicit ({ who := .victim, stage := .beforeIndictment } : Waiver)",
-     "note": "원심이 처벌희망 의사 철회를 이유로 공소기각을 유지했고 대법원이 s13에서 수긍했다. '명시한 의사'라는 말이 따로 있지는 않다."
+     "note": "원심이 처벌희망 의사 철회를 이유로 공소기각을 유지했고 대법원이 s13에서 수긍했다. '명시한 의사'라는 말이 따로 있지는 않다.",
+     "disputed": false
     },
     {
      "name": "a2",
      "src": "s12",
      "quote": "같은 호 전단의 중앙선침범 사고에도 해당하지 아니한다",
      "prop": "¬ ClauseMet w .centerline",
-     "note": "피고인 차가 중앙선을 넘지 않았다는 사실 문장은 없다(s11은 법리). 그래서 crossedLines로 옮기지 못하고 법원의 판단을 그 구절이 말하는 단계(제2호 전단 불해당)로 받았다."
+     "note": "피고인 차가 중앙선을 넘지 않았다는 사실 문장은 없다(s11은 법리). 그래서 crossedLines로 옮기지 못하고 법원의 판단을 그 구절이 말하는 단계(제2호 전단 불해당)로 받았다.",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s12",
      "quote": "이 부분 공소사실은 교특법 제3조 제2항 본문에 의하여 피해자의 명시한 의사에 반하여 공소를 제기할 수 없는 죄라고 판단한 다음",
      "prop": "w.charge = .injury ∨ w.charge = .property",
-     "note": "판결문 이유에는 이 부분 공소사실의 죄명이 적혀 있지 않다. 원심이 이 공소사실을 제3조 제2항 본문의 죄라고 본 판단(대법원이 s13에서 수긍)에서 죄의 종류만 받았다. 죄명을 적은 사실 문장이 아니라 법원의 법적 성질 판단이므로 인정사실이 아닌 판단 전제로 두었다(검토자가 f3에서 옮김)."
+     "note": "판결문 이유에는 이 부분 공소사실의 죄명이 적혀 있지 않다. 원심이 이 공소사실을 제3조 제2항 본문의 죄라고 본 판단(대법원이 s13에서 수긍)에서 죄의 종류만 받았다. 죄명을 적은 사실 문장이 아니라 법원의 법적 성질 판단이므로 인정사실이 아닌 판단 전제로 두었다(검토자가 f3에서 옮김).",
+     "disputed": false
     }
    ],
    "goal": "Barred w",
@@ -187,12 +197,15 @@
    ],
    "status": "proved",
    "note": "s9의 '법률 제9941호로 일부 개정되기 전의 것' 표기는 법령 문장이어서 인정사실 출처가 될 수 없어 lawBefore를 옮기지 않았다(증명에 필요하지 않다). 사고일은 판결문에 없다.",
-   "proof": "refine Or.inl ⟨⟨⟨hf.f1, Or.inl hf.f2, ha.a3⟩, ⟨_, hf.f4, by simp, ha.a1, Or.inl rfl⟩⟩, ?_⟩\nsimp only [RaisedFail3, hf.f5]\nintro g hg _ hm\nsimp at hg\nrcases hg with rfl | rfl\n· have h := hm.2.1\n  simp [ClauseAct, hf.f6] at h\n· exact ha.a2 hm",
+   "proof": "refine Or.inl ⟨⟨⟨hf.f1, Or.inl hf.f2, ha.a3⟩, ⟨_, hf.f4, by simp, ha.a1, Or.inl ⟨rfl, by simp [CanDecide, hf.f8]⟩⟩⟩, ?_⟩\nsimp only [RaisedFail3, hf.f5]\nintro g hg _ hm\nsimp at hg\nrcases hg with rfl | rfl\n· have h := hm.2.1\n  simp [ClauseAct, hf.f6] at h\n· exact ha.a2 hm",
    "model": "waivers := [{ who := .victim, stage := .beforeIndictment }]\nraised := some [.clause .expressway, .clause .centerline]\nturnedOrReversed := true\nexplicit := fun _ => True",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, ClauseMet, ClauseAct]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base, ClauseMet, ClauseAct]",
    "same_case_doctrine": [
     "expressway_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

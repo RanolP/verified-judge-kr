@@ -201,7 +201,10 @@
    ],
    "doctrines_used": [
     "stock_land"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

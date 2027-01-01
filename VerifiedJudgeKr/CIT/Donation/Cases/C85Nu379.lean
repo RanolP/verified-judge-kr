@@ -21,17 +21,21 @@ namespace I1
 
 법원의 결론: 처분이 그르다(쟁점 부분)
 [s16] 원문: "원심의 위 사실인정과 판단은 정당하고"
+
+이 판결이 스스로 세운 법리로 증명함: gov_recipient_is_donee
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s13] 원문: "경기도에 각 기증하였는데" -/
   f1 : w.recipientIsGov = some true
   /-- [s13] 원문: "무상으로 판시와 같은 금액의 체육진흥성금" -/
   f2 : w.gratuitous = true
+  /-- [s13] 원문: "경기도는 위 성금을 “각종 성금운용관리지침”과 “경기도 재무회계규칙”에 따라 세입세출예산에 준하여 관리, 집행한 사실" -/
+  f3 : w.managedByGov = true
 
 theorem holding (w : World) (hf : Findings w) : IsStatutory w := by
-  exact ⟨hf.f1, hf.f2⟩
+  exact ⟨hf.f1, hf.f2, hf.f3⟩
 
 #assert_no_extra_axioms holding
 
@@ -39,10 +43,11 @@ theorem holding (w : World) (hf : Findings w) : IsStatutory w := by
 def model : World :=
   { World.base with
     recipientIsGov := some true
-    gratuitous := true }
+    gratuitous := true
+    managedByGov := true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

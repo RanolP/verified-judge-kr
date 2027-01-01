@@ -1248,48 +1248,90 @@
      "src": "whole",
      "prop": "w.disposedOn = none",
      "name": "f5"
+    },
+    {
+     "name": "f6",
+     "src": "s54",
+     "quote": "원고의 2001년·2002년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2001",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f7",
+     "src": "s54",
+     "quote": "원고의 2001년·2002년 귀속 종합소득세",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
-    {
-     "src": "s54",
-     "quote": "부과제척기간 기산일인 2002. 6. 1.과 2003. 6. 1.부터",
-     "prop": "StartsOn w 20020601",
-     "note": "2001년·2002년 귀속의 기산일을 차례로 적은 것이다(2001년 귀속: 2002. 6. 1.).",
-     "name": "a1"
-    },
     {
      "src": "s45",
      "quote": "원고가 홍콩법인의 돈을 Golden Quarter, Virtual Capital 명의 계좌에 수수료 등 명목으로 송금한 행위와 그 과정에서 이루어진 행위들은 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
      "prop": "¬ w.fraudAct",
      "note": "2001년경부터 2002년경까지 기지회사 계좌로 송금된 돈(배당소득) 부분.",
-     "name": "a2"
-    },
-    {
-     "src": "s219",
-     "quote": "원고가 2001년부터 2004년까지 위 각 계좌에서 이자를 수령한 행위와 그 과정에서 이루어진 행위들을 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
-     "prop": "¬ w.fraudAct",
-     "note": "HSBC 은행·UBS 은행 계좌의 이자 부분(원심의 같은 판단을 s228에서 수긍).",
-     "name": "a3"
-    },
-    {
-     "src": "s53",
-     "quote": "부과제척기간은 구 국세기본법 제26조의2 제1항 제3호에 따라 5년으로 봄이 타당하다",
-     "prop": "¬ NonFiling w",
-     "note": "법원이 제2호(무신고 7년)가 아니라 제3호(제1호·제2호에 해당하지 않는 경우 5년)를 적용한 판단을 받았다. 원고가 그 과세기간 종합소득세를 기한 안에 신고했는지 말하는 사실 구절은 판결문에 없다.",
-     "name": "a4"
+     "name": "a2",
+     "disputed": true
     }
    ],
-   "goal": "Expired w",
+   "goal": "Void w",
    "doctrines_used": [
     "void_after_period"
    ],
    "status": "proved",
-   "proof": "refine ⟨20020601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ ?_ ha.a4 (Or.inr hf.f5)\n  · unfold Plain\n    split <;> first | trivial | decide\n  · exact fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20100628\nfilingDue := 20020531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩\n· exact startsOn_filing model 20020531 20020601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact not_nonFiling_of_filed model rfl",
-   "note": "2001년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일은 확정신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2001 20020601 20020615 hf.f7 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2001)) := .incomeYear 2001 hf.f3 (Or.inl hf.f2) hf.f1 hf.f8 hf.f9 hf.f6 (by decide)\nhave h95 : 19950101 ≤ nextDay (incomeDueOn w 2001) := Nat.le_trans (by decide) hlo\nhave hp : Plain w (nextDay (incomeDueOn w 2001)) 20190101 := by\n  unfold Plain\n  split\n  · trivial\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\nhave hnl : ¬ Long w := fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\nrefine ⟨?_, not_rulingSpecial_of_none w hf.f10⟩\ncases Classical.em (NonFiling w) with\n| inl h => exact ⟨_, 7, hs, .nonFiling hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl h,\n    by rw [hf.f4]; exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩\n| inr h => exact ⟨_, 5, hs, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl h (Or.inr hf.f5),\n    by rw [hf.f4]; exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩",
+   "model": "assessed := 20100628\nincomeYear := some 2001",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
+   "note": "2001년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다. 무신고이든 아니든(7년이든 5년이든) 기간이 지났으므로 무신고가 아니라는 판단도 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "납세자가 법정신고기한내에 과세표준신고서를 제출하지 아니한 경우에는 당해 국세를 부과할 수 있는 날부터 7년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-2",
@@ -1332,55 +1374,90 @@
      "src": "whole",
      "prop": "w.disposedOn = none",
      "name": "f5"
+    },
+    {
+     "name": "f6",
+     "src": "s54",
+     "quote": "원고의 2001년·2002년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2002",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f7",
+     "src": "s54",
+     "quote": "원고의 2001년·2002년 귀속 종합소득세",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
-    {
-     "src": "s54",
-     "quote": "부과제척기간 기산일인 2002. 6. 1.과 2003. 6. 1.부터",
-     "prop": "StartsOn w 20030601",
-     "note": "2001년·2002년 귀속의 기산일을 차례로 적은 것이다(2002년 귀속: 2003. 6. 1.). s86도 같다.",
-     "name": "a1"
-    },
     {
      "src": "s45",
      "quote": "원고가 홍콩법인의 돈을 Golden Quarter, Virtual Capital 명의 계좌에 수수료 등 명목으로 송금한 행위와 그 과정에서 이루어진 행위들은 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
      "prop": "¬ w.fraudAct",
      "note": "2001년경부터 2002년경까지 기지회사 계좌로 송금된 돈(배당소득) 부분.",
-     "name": "a2"
-    },
-    {
-     "src": "s80",
-     "quote": "2002년경부터 2003년경까지 소외 1·소외 2 명의로 받은 Gundo International 배당금과 2003년경부터 2004년경까지 소외 1·소외 3 명의로 받은 MOA 배당금에 관한 원고의 소득세 납부의무와 관련해서 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’가 있었다고 보기 어렵다",
-     "prop": "¬ w.fraudAct",
-     "note": "차명주주 명의로 받은 배당금 부분.",
-     "name": "a3"
-    },
-    {
-     "src": "s219",
-     "quote": "원고가 2001년부터 2004년까지 위 각 계좌에서 이자를 수령한 행위와 그 과정에서 이루어진 행위들을 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
-     "prop": "¬ w.fraudAct",
-     "note": "HSBC 은행·UBS 은행 계좌의 이자 부분(원심의 같은 판단을 s228에서 수긍).",
-     "name": "a4"
-    },
-    {
-     "src": "s53",
-     "quote": "부과제척기간은 구 국세기본법 제26조의2 제1항 제3호에 따라 5년으로 봄이 타당하다",
-     "prop": "¬ NonFiling w",
-     "note": "법원이 제2호(무신고 7년)가 아니라 제3호(제1호·제2호에 해당하지 않는 경우 5년)를 적용한 판단을 받았다. 원고가 그 과세기간 종합소득세를 기한 안에 신고했는지 말하는 사실 구절은 판결문에 없다.",
-     "name": "a5"
+     "name": "a2",
+     "disputed": true
     }
    ],
-   "goal": "Expired w",
+   "goal": "Void w",
    "doctrines_used": [
     "void_after_period"
    ],
    "status": "proved",
-   "proof": "refine ⟨20030601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ ?_ ha.a5 (Or.inr hf.f5)\n  · unfold Plain\n    split <;> first | trivial | decide\n  · exact fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20100628\nfilingDue := 20030531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, fun h => h, ?_⟩⟩\n· exact startsOn_filing model 20030531 20030601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact not_nonFiling_of_filed model rfl",
-   "note": "2002년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일은 확정신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2002 20030601 20030615 hf.f7 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2002)) := .incomeYear 2002 hf.f3 (Or.inl hf.f2) hf.f1 hf.f8 hf.f9 hf.f6 (by decide)\nhave h95 : 19950101 ≤ nextDay (incomeDueOn w 2002) := Nat.le_trans (by decide) hlo\nhave hp : Plain w (nextDay (incomeDueOn w 2002)) 20190101 := by\n  unfold Plain\n  split\n  · trivial\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\nhave hnl : ¬ Long w := fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\nrefine ⟨?_, not_rulingSpecial_of_none w hf.f10⟩\ncases Classical.em (NonFiling w) with\n| inl h => exact ⟨_, 7, hs, .nonFiling hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl h,\n    by rw [hf.f4]; exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩\n| inr h => exact ⟨_, 5, hs, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl h (Or.inr hf.f5),\n    by rw [hf.f4]; exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)⟩",
+   "model": "assessed := 20100628\nincomeYear := some 2002",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h⟩⟩",
+   "note": "2002년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다. 무신고이든 아니든(7년이든 5년이든) 기간이 지났으므로 무신고가 아니라는 판단도 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     },
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "납세자가 법정신고기한내에 과세표준신고서를 제출하지 아니한 경우에는 당해 국세를 부과할 수 있는 날부터 7년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-3",
@@ -1423,48 +1500,91 @@
      "src": "whole",
      "prop": "w.disposedOn = none",
      "name": "f5"
+    },
+    {
+     "name": "f6",
+     "src": "s86",
+     "quote": "원고의 2002년·2003년·2004년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2003",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f7",
+     "src": "s86",
+     "quote": "원고의 2002년·2003년·2004년 귀속 종합소득세",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
-    {
-     "src": "s86",
-     "quote": "부과제척기간의 기산일인 2003. 6. 1., 2004. 6. 1., 2005. 6. 1.부터",
-     "prop": "StartsOn w 20040601",
-     "note": "2002년·2003년·2004년 귀속의 기산일을 차례로 적은 것이다(2003년 귀속: 2004. 6. 1.).",
-     "name": "a1"
-    },
     {
      "src": "s80",
      "quote": "2002년경부터 2003년경까지 소외 1·소외 2 명의로 받은 Gundo International 배당금과 2003년경부터 2004년경까지 소외 1·소외 3 명의로 받은 MOA 배당금에 관한 원고의 소득세 납부의무와 관련해서 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’가 있었다고 보기 어렵다",
      "prop": "¬ w.fraudAct",
      "note": "차명주주 명의로 받은 배당금 부분.",
-     "name": "a2"
-    },
-    {
-     "src": "s219",
-     "quote": "원고가 2001년부터 2004년까지 위 각 계좌에서 이자를 수령한 행위와 그 과정에서 이루어진 행위들을 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
-     "prop": "¬ w.fraudAct",
-     "note": "HSBC 은행·UBS 은행 계좌의 이자 부분(원심의 같은 판단을 s228에서 수긍).",
-     "name": "a3"
+     "name": "a2",
+     "disputed": true
     },
     {
      "src": "s85",
      "quote": "부과제척기간은 구 국세기본법 제26조의2 제1항 제3호에 따라 5년으로 봄이 타당하다",
      "prop": "¬ NonFiling w",
      "note": "법원이 제2호(무신고 7년)가 아니라 제3호(제1호·제2호에 해당하지 않는 경우 5년)를 적용한 판단을 받았다. 원고가 그 과세기간 종합소득세를 기한 안에 신고했는지 말하는 사실 구절은 판결문에 없다.",
-     "name": "a4"
+     "name": "a4",
+     "disputed": false
     }
    ],
-   "goal": "Expired w",
+   "goal": "Void w",
    "doctrines_used": [
     "void_after_period"
    ],
    "status": "proved",
-   "proof": "refine ⟨20040601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ ?_ ha.a4 (Or.inr hf.f5)\n  · unfold Plain\n    split <;> first | trivial | decide\n  · exact fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20100628\nfilingDue := 20040531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩\n· exact startsOn_filing model 20040531 20040601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact not_nonFiling_of_filed model rfl",
-   "note": "2003년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일은 확정신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2003 20040601 20040615 hf.f7 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2003)) := .incomeYear 2003 hf.f3 (Or.inl hf.f2) hf.f1 hf.f8 hf.f9 hf.f6 (by decide)\nhave h95 : 19950101 ≤ nextDay (incomeDueOn w 2003) := Nat.le_trans (by decide) hlo\nhave hp : Plain w (nextDay (incomeDueOn w 2003)) 20190101 := by\n  unfold Plain\n  split\n  · trivial\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\nhave hnl : ¬ Long w := fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\nrefine ⟨⟨_, 5, hs, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl ha.a4 (Or.inr hf.f5), ?_⟩, not_rulingSpecial_of_none w hf.f10⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2003",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, not_nonFiling_of_filed model rfl⟩⟩",
+   "note": "2003년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-4",
@@ -1507,48 +1627,91 @@
      "src": "whole",
      "prop": "w.disposedOn = none",
      "name": "f5"
+    },
+    {
+     "name": "f6",
+     "src": "s86",
+     "quote": "원고의 2002년·2003년·2004년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2004",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f7",
+     "src": "s86",
+     "quote": "원고의 2002년·2003년·2004년 귀속 종합소득세",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
     }
    ],
    "assessments": [
-    {
-     "src": "s86",
-     "quote": "부과제척기간의 기산일인 2003. 6. 1., 2004. 6. 1., 2005. 6. 1.부터",
-     "prop": "StartsOn w 20050601",
-     "note": "2002년·2003년·2004년 귀속의 기산일을 차례로 적은 것이다(2004년 귀속: 2005. 6. 1.).",
-     "name": "a1"
-    },
     {
      "src": "s80",
      "quote": "2002년경부터 2003년경까지 소외 1·소외 2 명의로 받은 Gundo International 배당금과 2003년경부터 2004년경까지 소외 1·소외 3 명의로 받은 MOA 배당금에 관한 원고의 소득세 납부의무와 관련해서 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’가 있었다고 보기 어렵다",
      "prop": "¬ w.fraudAct",
      "note": "차명주주 명의로 받은 배당금 부분.",
-     "name": "a2"
-    },
-    {
-     "src": "s219",
-     "quote": "원고가 2001년부터 2004년까지 위 각 계좌에서 이자를 수령한 행위와 그 과정에서 이루어진 행위들을 구 국세기본법 제26조의2 제1항 제1호에서 정한 ‘사기 기타 부정한 행위’에 해당한다고 보기 어렵다",
-     "prop": "¬ w.fraudAct",
-     "note": "HSBC 은행·UBS 은행 계좌의 이자 부분(원심의 같은 판단을 s228에서 수긍).",
-     "name": "a3"
+     "name": "a2",
+     "disputed": true
     },
     {
      "src": "s85",
      "quote": "부과제척기간은 구 국세기본법 제26조의2 제1항 제3호에 따라 5년으로 봄이 타당하다",
      "prop": "¬ NonFiling w",
      "note": "법원이 제2호(무신고 7년)가 아니라 제3호(제1호·제2호에 해당하지 않는 경우 5년)를 적용한 판단을 받았다. 원고가 그 과세기간 종합소득세를 기한 안에 신고했는지 말하는 사실 구절은 판결문에 없다.",
-     "name": "a4"
+     "name": "a4",
+     "disputed": false
     }
    ],
-   "goal": "Expired w",
+   "goal": "Void w",
    "doctrines_used": [
     "void_after_period"
    ],
    "status": "proved",
-   "proof": "refine ⟨20050601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ ?_ ha.a4 (Or.inr hf.f5)\n  · unfold Plain\n    split <;> first | trivial | decide\n  · exact fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\n· rw [hf.f4]\n  decide",
-   "model": "assessed := 20100628\nfilingDue := 20050531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨?_, fun h => h, fun h => h, ?_⟩⟩\n· exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact not_nonFiling_of_filed model rfl",
-   "note": "2004년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일은 확정신고기한을 날짜로 적은 사실 문장이 없어 법원의 판단으로 받았다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2004 20050601 20050615 hf.f7 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2004)) := .incomeYear 2004 hf.f3 (Or.inl hf.f2) hf.f1 hf.f8 hf.f9 hf.f6 (by decide)\nhave h95 : 19950101 ≤ nextDay (incomeDueOn w 2004) := Nat.le_trans (by decide) hlo\nhave hp : Plain w (nextDay (incomeDueOn w 2004)) 20190101 := by\n  unfold Plain\n  split\n  · trivial\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact Nat.lt_of_le_of_lt hhi (by decide)\nhave hnl : ¬ Long w := fun h => h.elim (not_fraudEvasion_of_no_act w ha.a2) (not_disposedLong_of_none w hf.f5)\nrefine ⟨⟨_, 5, hs, .base hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) h95 hp hnl ha.a4 (Or.inr hf.f5), ?_⟩, not_rulingSpecial_of_none w hf.f10⟩\nrw [hf.f4]\nexact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2004",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h, not_nonFiling_of_filed model rfl⟩⟩",
+   "note": "2004년 귀속. 국제거래(기지회사·홍콩 계좌)가 문제된 사안이라 regime = none을 전제로 두지 않았고, Plain은 regime이 무엇이든 기산일이 2013. 1. 1. 전이라는 점에서 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-5",
@@ -1586,25 +1749,67 @@
      "quote": "2005∼2007년 귀속 종합소득세 부과처분은 2010. 6. 28.에 이루어졌고",
      "prop": "w.assessed = 20100628",
      "name": "f4"
-    }
-   ],
-   "assessments": [
+    },
     {
+     "name": "f5",
      "src": "s207",
-     "quote": "2005∼2008년 귀속 종합소득세에 대한 부과제척기간의 기산일은 각 귀속연도의 다음 해 6. 1.인데",
-     "prop": "StartsOn w 20060601",
-     "note": "2005년 귀속의 다음 해 6. 1.은 2006. 6. 1.이다(귀속연도와 '다음 해 6. 1.'이 모두 이 구절에 있다). 확정신고기한을 날짜로 적은 사실 문장이 없어 기산일을 법원의 판단으로 받았다.",
-     "name": "a1"
+     "quote": "2005∼2008년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2005",
+     "note": "2005년부터 2008년까지 귀속연도마다 쟁점을 나눴다. 신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "s147",
+     "quote": "당시 우리나라 거주자인 원고가 HSBC 은행에 개설된",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine within_of_five w 20060601 ha.a1 hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ (Or.inl (by rw [hf.f4]; decide)) (by rw [hf.f4]; decide)\nunfold Plain\nsplit <;> first | trivial | decide",
-   "model": "assessed := 20100628\nfilingDue := 20060531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact startsOn_filing model 20060531 20060601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "note": "2005년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2005 20060601 20060615 hf.f6 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2005)) := .incomeYear 2005 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f8 hf.f5 (by decide)\nrefine within_of_five w _ hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) ?_ (Or.inl (by rw [hf.f4]; decide))\n  (by rw [hf.f4]; exact Nat.lt_of_lt_of_le (by decide : 20100628 < 20060601 + 50000) (Nat.add_le_add_right hlo _))\nunfold Plain\nsplit\n· trivial\n· exact Nat.lt_of_le_of_lt hhi (by decide)\n· exact Nat.lt_of_le_of_lt hhi (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2005",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "2005년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-6",
@@ -1642,25 +1847,67 @@
      "quote": "2005∼2007년 귀속 종합소득세 부과처분은 2010. 6. 28.에 이루어졌고",
      "prop": "w.assessed = 20100628",
      "name": "f4"
-    }
-   ],
-   "assessments": [
+    },
     {
+     "name": "f5",
      "src": "s207",
-     "quote": "2005∼2008년 귀속 종합소득세에 대한 부과제척기간의 기산일은 각 귀속연도의 다음 해 6. 1.인데",
-     "prop": "StartsOn w 20070601",
-     "note": "2006년 귀속의 다음 해 6. 1.은 2007. 6. 1.이다(귀속연도와 '다음 해 6. 1.'이 모두 이 구절에 있다). 확정신고기한을 날짜로 적은 사실 문장이 없어 기산일을 법원의 판단으로 받았다.",
-     "name": "a1"
+     "quote": "2005∼2008년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2006",
+     "note": "2005년부터 2008년까지 귀속연도마다 쟁점을 나눴다. 신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "s147",
+     "quote": "당시 우리나라 거주자인 원고가 HSBC 은행에 개설된",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine within_of_five w 20070601 ha.a1 hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ (Or.inl (by rw [hf.f4]; decide)) (by rw [hf.f4]; decide)\nunfold Plain\nsplit <;> first | trivial | decide",
-   "model": "assessed := 20100628\nfilingDue := 20070531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact startsOn_filing model 20070531 20070601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "note": "2006년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2006 20070601 20070615 hf.f6 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2006)) := .incomeYear 2006 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f8 hf.f5 (by decide)\nrefine within_of_five w _ hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) ?_ (Or.inl (by rw [hf.f4]; decide))\n  (by rw [hf.f4]; exact Nat.lt_of_lt_of_le (by decide : 20100628 < 20070601 + 50000) (Nat.add_le_add_right hlo _))\nunfold Plain\nsplit\n· trivial\n· exact Nat.lt_of_le_of_lt hhi (by decide)\n· exact Nat.lt_of_le_of_lt hhi (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2006",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "2006년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-7",
@@ -1698,25 +1945,67 @@
      "quote": "2005∼2007년 귀속 종합소득세 부과처분은 2010. 6. 28.에 이루어졌고",
      "prop": "w.assessed = 20100628",
      "name": "f4"
-    }
-   ],
-   "assessments": [
+    },
     {
+     "name": "f5",
      "src": "s207",
-     "quote": "2005∼2008년 귀속 종합소득세에 대한 부과제척기간의 기산일은 각 귀속연도의 다음 해 6. 1.인데",
-     "prop": "StartsOn w 20080601",
-     "note": "2007년 귀속의 다음 해 6. 1.은 2008. 6. 1.이다(귀속연도와 '다음 해 6. 1.'이 모두 이 구절에 있다). 확정신고기한을 날짜로 적은 사실 문장이 없어 기산일을 법원의 판단으로 받았다.",
-     "name": "a1"
+     "quote": "2005∼2008년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2007",
+     "note": "2005년부터 2008년까지 귀속연도마다 쟁점을 나눴다. 신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "s147",
+     "quote": "당시 우리나라 거주자인 원고가 HSBC 은행에 개설된",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine within_of_five w 20080601 ha.a1 hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ (Or.inl (by rw [hf.f4]; decide)) (by rw [hf.f4]; decide)\nunfold Plain\nsplit <;> first | trivial | decide",
-   "model": "assessed := 20100628\nfilingDue := 20080531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨?_⟩⟩\nexact startsOn_filing model 20080531 20080601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "note": "2007년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다.",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_self w 2007 20080601 20080615 hf.f6 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2007)) := .incomeYear 2007 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f8 hf.f5 (by decide)\nrefine within_of_five w _ hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) ?_ (Or.inl (by rw [hf.f4]; decide))\n  (by rw [hf.f4]; exact Nat.lt_of_lt_of_le (by decide : 20100628 < 20080601 + 50000) (Nat.add_le_add_right hlo _))\nunfold Plain\nsplit\n· trivial\n· exact Nat.lt_of_le_of_lt hhi (by decide)\n· exact Nat.lt_of_le_of_lt hhi (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2007",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "2007년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   },
   {
    "id": "2018두128-8",
@@ -1755,25 +2044,67 @@
      "prop": "w.assessed = 20091101 ∨ w.assessed = 20100628",
      "note": "당초 처분일과 증액경정일 가운데 어느 날을 이 쟁점의 처분일로 볼지는 법적 평가라서 정하지 않고 둘 중 하나라고만 옮겼다. 어느 쪽이든 결론은 같다.",
      "name": "f4"
-    }
-   ],
-   "assessments": [
+    },
     {
+     "name": "f5",
      "src": "s207",
-     "quote": "2005∼2008년 귀속 종합소득세에 대한 부과제척기간의 기산일은 각 귀속연도의 다음 해 6. 1.인데",
-     "prop": "StartsOn w 20090601",
-     "note": "2008년 귀속의 다음 해 6. 1.은 2009. 6. 1.이다(귀속연도와 '다음 해 6. 1.'이 모두 이 구절에 있다). 확정신고기한을 날짜로 적은 사실 문장이 없어 기산일을 법원의 판단으로 받았다.",
-     "name": "a1"
+     "quote": "2005∼2008년 귀속 종합소득세",
+     "prop": "w.incomeYear = some 2008",
+     "note": "2005년부터 2008년까지 귀속연도마다 쟁점을 나눴다. 신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f6",
+     "src": "s147",
+     "quote": "당시 우리나라 거주자인 원고가 HSBC 은행에 개설된",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [],
    "status": "proved",
-   "proof": "refine within_of_five w 20090601 ha.a1 hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (by decide) ?_ (Or.inl (hf.f4.elim (fun h => by rw [h]; decide) (fun h => by rw [h]; decide))) (hf.f4.elim (fun h => by rw [h]; decide) (fun h => by rw [h]; decide))\nunfold Plain\nsplit <;> first | trivial | decide",
-   "model": "assessed := 20100628\nfilingDue := 20090531",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, Or.inr rfl⟩, ⟨?_⟩⟩\nexact startsOn_filing model 20090531 20090601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "note": "2008년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다.",
-   "same_case_doctrine": []
+   "proof": "have ha' : w.assessed ≤ 20100628 := hf.f4.elim (fun h => by rw [h]; decide) (fun h => by rw [h]; decide)\nobtain ⟨hlo, hhi⟩ := incomeStart_self w 2008 20090601 20090615 hf.f6 (by decide)\nhave hs : StartsOn w (nextDay (incomeDueOn w 2008)) := .incomeYear 2008 hf.f3 (Or.inl hf.f2) hf.f1 hf.f7 hf.f8 hf.f5 (by decide)\nrefine within_of_five w _ hs hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) ?_ (Or.inl (Nat.lt_of_le_of_lt ha' (by decide)))\n  (Nat.lt_of_le_of_lt ha' (Nat.lt_of_lt_of_le (by decide : 20100628 < 20090601 + 50000) (Nat.add_le_add_right hlo _)))\nunfold Plain\nsplit\n· trivial\n· exact Nat.lt_of_le_of_lt hhi (by decide)\n· exact Nat.lt_of_le_of_lt hhi (by decide)",
+   "model": "assessed := 20100628\nincomeYear := some 2008",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, Or.inr rfl, rfl, rfl, rfl, rfl⟩",
+   "note": "2008년 귀속. 부정행위·무신고 여부는 판단되지 않았고, 어느 호에 해당하든 기간이 5년 이상이라는 일반 정리(within_of_five)로 보였다. regime = none은 전제로 두지 않았다(국제거래가 문제된 사안). 기산일이 2013. 1. 1. 전이어서 Plain은 경우를 나누어 보였다. 기산일이라는 판단(옛 a1)은 귀속연도에서 규칙으로 끌어내고 뺐다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   }
  ]
 }

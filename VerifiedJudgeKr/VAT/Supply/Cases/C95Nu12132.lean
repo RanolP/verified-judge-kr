@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 과세되는 재화의 공급이다
 [s10] 원문: "계약상의 원인에 의하여 재화를 공급한 경우에 해당하는 것이어서 부가가치세의 과세대상이 되는 것"
+
+이 판결이 스스로 세운 법리로 증명함: business_asset_disposal, cause_before_closure
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
@@ -33,15 +35,15 @@ structure Findings (w : World) : Prop where
   f3 : w.object = some .building
   /-- [s10] 원문: "금 2,500,000,000원에 매도하기로" -/
   f4 : w.cause = some .sale
-  /-- [s10] 원문: "소외 금고에게 위 건물을 명도하였으며" -/
+  /-- [s10] 원문: "1992. 6. 17. 소외 금고 명의로 위 토지 및 건물에 관하여 소유권이전등기를 마치고" -/
   f5 : w.actor = some .supplier
-  /-- [s10] 원문: "1991. 6. 26. 위 대지 및 건물을" -/
-  f6 : w.date = 19910626
+  /-- [s10] 원문: "1991. 6. 26. 위 대지 및 건물을 소외 전주상호신용금고(이하 소외 금고라고 한다)에 금 2,500,000,000원에 매도하기로 매매계약을 체결" -/
+  f6 : w.contractedOn = some 19910626
   /-- [s10] 원문: "폐업일을 1992. 5. 29.로 하여" -/
   f7 : w.closedOn = some 19920529
 
-theorem holding (w : World) (hf : Findings w) : Supplied w ∧ OpenAtSupply w := by
-  refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, ⟨_, hf.f7, by rw [hf.f6]; decide⟩⟩
+theorem holding (w : World) (hf : Findings w) : Supplied w ∧ CausedBeforeClosure w := by
+  exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -53,7 +55,7 @@ def model : World :=
     object := some .building
     cause := some .sale
     actor := some .supplier
-    date := 19910626
+    contractedOn := some 19910626
     closedOn := some 19920529 }
 
 theorem consistent : Findings model := by

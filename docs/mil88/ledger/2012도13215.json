@@ -526,7 +526,6 @@
    "assessments": [],
    "doctrines_used": [
     "blocked",
-    "civil_period",
     "willing"
    ],
    "model": "enlistOn := some 20110804\nofferedOn := some 20110808\nblocked := some true\nwilling := some true\nservice := some .social",
@@ -535,9 +534,34 @@
    "proof": "refine not_evasion_of_cause w ?_\nrefine Or.inr (Or.inl ⟨hf.f3, Or.inr ⟨hf.f4, 20110808, 20110804, dayNum 20110808, hf.f2, hf.f1, ?_, by decide, by decide⟩⟩)\nsimp [lastDay, graceDays, hf.f1, hf.f5, dayNum, weekday]",
    "note": "소집의 종류는 원심(2012노2204)의 인정사실에서 가져왔다.",
    "same_case_doctrine": [
-    "blocked",
-    "civil_period"
-   ]
+    "blocked"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제155조",
+      "quote": "기간의 계산은 법령, 재판상의 처분 또는 법률행위에 다른 정한 바가 없으면 본장의 규정에 의한다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "9650"
+     },
+     {
+      "law": "민법",
+      "article": "제157조",
+      "quote": "기간을 일, 주, 월 또는 연으로 정한 때에는 기간의 초일은 산입하지 아니한다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "9650"
+     },
+     {
+      "law": "민법",
+      "article": "제161조",
+      "quote": "기간의 말일이 토요일 또는 공휴일에 해당한 때에는 기간은 그 익일로 만료한다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "9650"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

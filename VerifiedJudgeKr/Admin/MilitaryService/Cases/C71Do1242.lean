@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.illnessReported = some false
 
 theorem holding (w : World) (hf : Findings w) : NotCause w := by
-  exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)))
+  exact Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))
 
 #assert_no_extra_axioms holding
 

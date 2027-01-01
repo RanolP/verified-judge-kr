@@ -786,7 +786,34 @@
    "same_case_doctrine": [],
    "goal": "LimitBaseRight w",
    "proof": "refine ⟨by simp [hf.f1], by simp [hf.f1], _, hf.f2, fun a => ?_⟩\ncases a <;> simp",
-   "doctrines_used": []
+   "doctrines_used": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법",
+      "article": "제24조 제1항 제1호",
+      "quote": "제2항에 따른 기부금과 지정기부금을 손금에 산입하기 전의 소득금액을 말한다. 이하 이 조에서 같다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "11128"
+     },
+     {
+      "law": "법인세법",
+      "article": "제24조 제1항 제1호",
+      "quote": "제2항에 따른 기부금과 지정기부금을 손금에 산입하기 전의 소득금액을 말한다. 이하 이 조에서 같다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "11607"
+     },
+     {
+      "law": "법인세법",
+      "article": "제24조 제1항 제1호",
+      "quote": "제2항에 따른 기부금과 지정기부금을 손금에 산입하기 전의 소득금액을 말한다. 이하 이 조에서 같다",
+      "file": "kr/법인세법/법률.md",
+      "promulgation": "12166"
+     }
+    ],
+    "goal_matches": "상고이유와 결론(s21~s22)이 법정기부금 한도 계산의 기초인 \"해당 사업연도의 소득금액\"에 고유목적사업준비금을 되돌려 더하는가뿐이다"
+   }
   }
  ],
  "lower_sources": [

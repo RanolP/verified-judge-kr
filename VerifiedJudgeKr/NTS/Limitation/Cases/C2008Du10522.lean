@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s23] 원문: "부과제척기간을 도과하여 한 처분으로서 무효이다"
+
+이 판결이 스스로 세운 법리로 증명함: void_after_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "1996년 귀속 종합소득세 29,228,790원" -/
   f1 : w.tax = .income
@@ -39,25 +41,34 @@ structure Findings (w : World) : Prop where
   f6 : ∃ t, w.disposedOn = some t ∧ t ≤ 20030703
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.regime = none
+  /-- [s19] 원문: "1996년 귀속 종합소득세 29,228,790원" -/
+  f8 : w.incomeYear = some 1996
+  /-- [s19] 원문: "원고는 1996년 종합소득세 과세표준 및 1997년 종합소득세 과세표준을 각 그 법정신고기한 내에 신고한 사실" -/
+  f9 : w.filer = .self
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.startShift = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f11 : w.permitValidYear = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f12 : w.rulingFinal = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "부과제척기간 기산일인 1997. 6. 1. 및 1998. 6. 1.부터" -/
-  a1 : StartsOn w 19970601
   /-- [s21] 원문: "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로" -/
   a2 : ¬ FraudEvasion w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Void w := by
   obtain ⟨t, ht, hle⟩ := hf.f6
-  refine ⟨19970601, 5, ha.a1, ?_, ?_⟩
-  · refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)
+  obtain ⟨hlo, hhi⟩ := incomeStart_self w 1996 19970601 19970615 hf.f9 (by decide)
+  refine ⟨⟨_, 5, .incomeYear 1996 hf.f3 (Or.inl hf.f2) hf.f1 hf.f10 hf.f11 hf.f8 (by decide), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f12⟩
+  · refine .base hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)
     · simp [IG, hf.f1]
     · simp [Plain, hf.f7]
     · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
     · rw [hf.f4]
       decide
   · rw [hf.f4]
-    decide
+    exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -65,13 +76,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w :
 def model : World :=
   { World.base with
     assessed := 20040201
-    filingDue := 19970531
+    incomeYear := some 1996
     disposedOn := some 20030701 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 19970531 19970601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
-  · exact fun h => h.1
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩
 
 #assert_no_extra_axioms consistent
 
@@ -84,9 +93,11 @@ namespace I2
 
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s23] 원문: "부과제척기간을 도과하여 한 처분으로서 무효이다"
+
+이 판결이 스스로 세운 법리로 증명함: void_after_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (12개) -/
 structure Findings (w : World) : Prop where
   /-- [s19] 원문: "1997년 귀속 종합소득세 39,372,290원" -/
   f1 : w.tax = .income
@@ -102,25 +113,34 @@ structure Findings (w : World) : Prop where
   f6 : ∃ t, w.disposedOn = some t ∧ t ≤ 20030703
   /-- [판결문 전체] 해당 표기가 없다. -/
   f7 : w.regime = none
+  /-- [s19] 원문: "1997년 귀속 종합소득세 39,372,290원" -/
+  f8 : w.incomeYear = some 1997
+  /-- [s19] 원문: "원고는 1996년 종합소득세 과세표준 및 1997년 종합소득세 과세표준을 각 그 법정신고기한 내에 신고한 사실" -/
+  f9 : w.filer = .self
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f10 : w.startShift = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f11 : w.permitValidYear = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f12 : w.rulingFinal = none
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "부과제척기간 기산일인 1997. 6. 1. 및 1998. 6. 1.부터" -/
-  a1 : StartsOn w 19980601
   /-- [s21] 원문: "‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수 없으므로" -/
   a2 : ¬ FraudEvasion w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Void w := by
   obtain ⟨t, ht, hle⟩ := hf.f6
-  refine ⟨19980601, 5, ha.a1, ?_, ?_⟩
-  · refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)
+  obtain ⟨hlo, hhi⟩ := incomeStart_self w 1997 19980601 19980615 hf.f9 (by decide)
+  refine ⟨⟨_, 5, .incomeYear 1997 hf.f3 (Or.inl hf.f2) hf.f1 hf.f10 hf.f11 hf.f8 (by decide), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f12⟩
+  · refine .base hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ ?_ (not_nonFiling_of_filed w hf.f5) (Or.inl ?_)
     · simp [IG, hf.f1]
     · simp [Plain, hf.f7]
     · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))
     · rw [hf.f4]
       decide
   · rw [hf.f4]
-    decide
+    exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)
 
 #assert_no_extra_axioms holding
 
@@ -128,13 +148,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w :
 def model : World :=
   { World.base with
     assessed := 20040201
-    filingDue := 19980531
+    incomeYear := some 1997
     disposedOn := some 20030701 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl⟩, ⟨?_, ?_⟩⟩
-  · exact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
-  · exact fun h => h.1
+  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, ⟨20030701, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩
 
 #assert_no_extra_axioms consistent
 

@@ -80,7 +80,7 @@
    "court_conclusion": "notDeductible",
    "conclusion": {
     "src": "s9",
-    "quote": "같은 취지의 원심 판단은 정당한 것으로 수긍할 수 있고"
+    "quote": "공사대금 잔금에 관한 매입세액을 매출세액에서 공제받을 수 없다 할 것이므로 같은 취지의 원심 판단은 정당한 것으로 수긍할 수 있고"
    },
    "findings": [
     {
@@ -94,7 +94,26 @@
    "status": "proved",
    "goal": "Barred w",
    "proof": "have h : NoInvoice w := hf.f1\nsimp [Barred, h]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제17조 제2항 제1호의2",
+      "quote": "세금계산서를 교부받지 아니한 경우 또는 교부받은 세금계산서에",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "7318"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제60조 제2항 제3호",
+      "quote": "재화 또는 용역의 공급시기 이후에 교부받은 세금계산서로서 당해 공급시기가 속하는 과세기간내에 교부받은 경우",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "18175"
+     }
+    ]
+   }
   }
  ]
 }

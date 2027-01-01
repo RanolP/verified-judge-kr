@@ -188,15 +188,18 @@
    "assessments": [],
    "goal": "PrivateAct w",
    "doctrines_used": [
-    "lease_is_private"
+    "rent_notice_private"
    ],
    "status": "proved",
    "proof": "exact Or.inr hf.f1",
    "model": "act := some .rentNotice",
    "note": "대부료 납부고지의 성질을 쟁점으로 잡았다. 국유잡종재산의 대부료를 납부고지했다는 사실(s11, s20에도 나온다)만 받고, 사법상 이행청구라는 결론은 이 판결이 세운 법리로 끌어냈다. 정당한 대부료보다 약 55% 많은 납부고지는 적법한 이행청구가 아니어서 연체료 책임이 생기지 않는다는 판단(s23, s24)은 규칙에 없어 옮기지 않았다.",
    "same_case_doctrine": [
-    "lease_is_private"
-   ]
+    "rent_notice_private"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

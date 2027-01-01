@@ -155,14 +155,19 @@
     "src": "s15",
     "quote": "이 사건 과세처분이 증여자인 원고에게 적법하게 고지된 바 없어 그 효력이 발생할 수 없다"
    },
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "donor_notice"
+   ],
    "goal": "NoDisposition w",
    "proof": "exact .donor hf.f1 hf.f2 hf.f3",
    "doctrines_used": [
     "donor_notice"
    ],
    "model": "tax := some .gift\ndonorJoint := true\ncollectionNotice := some false",
-   "assessments": []
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

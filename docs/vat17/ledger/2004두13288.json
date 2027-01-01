@@ -117,7 +117,8 @@
      "name": "a1",
      "src": "s10",
      "quote": "과세사업과 비과세사업에 공통으로 사용되어 실지 귀속을 구분할 수 없는 공통매입세액이므로",
-     "prop": "w.indivisible"
+     "prop": "w.indivisible",
+     "disputed": false
     }
    ],
    "model": "indivisible := True\nrevenues := [.admission, .gamblingNet]",
@@ -146,7 +147,10 @@
    ],
    "goal": "MixedNonTaxable w",
    "proof": "exact ⟨ha.a1, ⟨.admission, hf.f1, rfl⟩, ⟨.gamblingNet, hf.f2, rfl⟩⟩",
-   "note": "도박수입이 비과세라는 판단은 전제로 받지 않았다. 어느 비율로 안분하는지(예정공급가액)는 증명하지 않았다."
+   "note": "도박수입이 비과세라는 판단은 전제로 받지 않았다. 어느 비율로 안분하는지(예정공급가액)는 증명하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

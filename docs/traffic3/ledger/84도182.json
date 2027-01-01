@@ -120,7 +120,8 @@
      "src": "s9",
      "quote": "이 사건 사고는 중앙선을 침범함으로써 야기한 사고라 할 수 없다",
      "prop": "¬ w.directCause .centerline",
-     "note": "원심의 판단이고 대법원이 '원심의 위 사실인정과 판단은 정당하고'라고 수긍했다. 사고지점이 중앙선이 그어져 있지 않은 교차로라는 인정사실은 피고인 차가 어떤 선을 넘었는지를 말하지 않으므로 crossedLines로 옮기지 않았다."
+     "note": "원심의 판단이고 대법원이 '원심의 위 사실인정과 판단은 정당하고'라고 수긍했다. 사고지점이 중앙선이 그어져 있지 않은 교차로라는 인정사실은 피고인 차가 어떤 선을 넘었는지를 말하지 않으므로 crossedLines로 옮기지 않았다.",
+     "disputed": true
     }
    ],
    "goal": "RaisedGroundsFail w",
@@ -131,7 +132,10 @@
    "note": "판결문에 공소사실의 죄명(치상 등)을 말하는 구절이 없어 Covered를, 그 공제가 제4조 제2항의 공제라는 판단 구절이 없어 Insured를 끌어낼 수 없다. 그래서 Barred w가 아니라 법원이 실제로 판단한 단서 불해당(약한 목표)만 증명했다.",
    "proof": "refine ⟨_, hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nexact ha.a1 hm.2.2",
    "model": "raised := some [.clause .centerline]\npolicies := [{ kind := .mutualAid }]",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

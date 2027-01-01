@@ -147,7 +147,7 @@
     "proof": "intro h\nsimp only [Ground1] at h\nexact ha.a1 h.2"
    },
    "model": "event := .ruling .judgment\neventDate := some 20061214\nclaimDate := some 20070205\ntaxYear := some 2001",
-   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, FixedOtherwise]",
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, FixedOtherwise, SuretyFixed]",
    "note": "사실은 원심 인정(s10)이고 대법원이 그 사실관계를 그대로 전제로 판단했다(s12, s13). 가액을 적은 구절(56억 원, 135억 원, 약 160억 원)은 있으나 basisAmount·ruledAmount의 뜻(같은 거래에 관해 최초 처분이 삼은 가액과 판결이 확정한 가액)에 맞는 쌍이 아니어서 옮기지 않았다: 과세처분은 세금계산서상 용역 제공 자체를 부인했고 민사판결은 56억 원에 관해 말하지 않았다(s12). 2003. 2. 1.자 처분은 '경정처분'이라 determined(결정을 받음)로 옮기지 않았고, '신고·납부'도 기한 내인지 구절이 없어 filing을 옮기지 않았다. 세목이 부가가치세와 법인세 둘이라 levy도 옮기지 않았다.",
    "same_case_doctrine": [
     "ruling_meaning"

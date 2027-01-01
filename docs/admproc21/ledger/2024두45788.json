@@ -355,23 +355,16 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s31",
-     "quote": "이 사건과 같이 ‘고시’의 방법으로 불특정 다수인을 상대로 의무를 부과하거나 권익을 제한하는 처분",
-     "prop": "w.act = .generalNotice",
-     "note": "고시로 했다는 사실은 s15에도 있다."
+     "src": "s15",
+     "quote": "보건복지부고시 제2020-183호로 「요양급여의 적용기준 및 방법에 관한 세부사항」(이하 ‘요양급여적용기준’이라 한다)을 개정함으로써",
+     "prop": "w.act = .benefitStandardNotice",
+     "note": "무슨 고시를 고쳤는지만 옮겼다. 상대가 불특정 다수인이라는 것은 규칙이 정한다."
     },
     {
      "name": "f2",
      "src": "s15",
      "quote": "피고는 2020. 8. 26. 보건복지부고시 제2020-183호로",
      "prop": "w.dispDate = 20200826"
-    },
-    {
-     "name": "f3",
-     "src": "s33",
-     "quote": "이 사건 고시에 따라 권익을 제한받는 자들은 이러한 과정을 통해 충분히 자신의 의견을 개진할 기회를 보장받았으므로",
-     "prop": "w.opinionChance = true",
-     "note": "그 과정은 s32와 s34~s38에 있다."
     }
    ],
    "goal": "¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w",
@@ -379,10 +372,15 @@
    "doctrines_used": [
     "general_notice"
    ],
-   "proof": "have h : ¬ Adverse w := by simp [Adverse, hf.f1]\nhave byNotice : ¬ NoticeUnlawful w ∧ ¬ OpinionUnlawful w :=\n  ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩\nhave byChance : ¬ OpinionUnlawful w := not_opinion_of_given w hf.f3\nexact ⟨byNotice.1, byChance⟩",
-   "note": "법원의 두 이유를 모두 증명했다. byNotice는 고시로 불특정 다수인을 상대로 한 처분이라는 이유(s31)로 결론 전체를, byChance는 의견을 낼 기회를 보장했다는 이유(s33)로 의견제출 부분을 끌어낸다. s31은 법리를 말하지만 \"이 사건과 같이\"라고 이 고시에 바로 적용한 문장이어서 judgment로 분류했다. 사전통지를 보장했다는 s32는 통지에 흠이 없는지까지 말하지 않아 사전통지 부분의 둘째 이유로 쓰지 않았다.",
-   "model": "act := .generalNotice\ndispDate := 20200826\nopinionChance := true",
-   "same_case_doctrine": []
+   "proof": "have h : ¬ Adverse w := by simp [Adverse, hf.f1]\nexact ⟨not_notice_of_not_adverse w h, not_opinion_of_not_adverse w h⟩",
+   "note": "요양급여적용기준 고시를 고쳤다는 사실(s15)에서 불특정 다수인을 상대로 한 고시라는 이유(s31)로 결론 전체를 끌어냈다. 법원이 덧붙인 둘째 이유(의견을 낼 기회를 실제로 보장했다, s32~s39)는 평가가 섞여 있고 결론에 필요하지 않아 쓰지 않았다(2027-01).",
+   "model": "act := .benefitStandardNotice\ndispDate := 20200826",
+   "same_case_doctrine": [
+    "general_notice"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

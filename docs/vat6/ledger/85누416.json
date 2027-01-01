@@ -74,7 +74,8 @@
    "old_note": "PVC 파이프 제조업자인 원고가 원·부자재를 빌려 제조에 소비한 뒤 타에서 구입한 동종·동량·동질의 원·부자재로 갚은 행위를 제6조 제1항, 시행령 제14조의 재화의 공급으로 본 원심을 지지하였다.",
    "goal": "Supplied w",
    "doctrines_used": [
-    "loan_return"
+    "loan_return",
+    "business_asset_disposal"
    ],
    "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩",
    "court_conclusion": "supply",
@@ -117,7 +118,22 @@
    "assessments": [],
    "status": "proved",
    "model": "business := some .manufacture\nusedInBusiness := some true\nobject := some .movable\ncause := some .loanReturn\nactor := some .supplier",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "loan_return"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 판단(s8)은 원·부자재의 차용·변제가 재화의 공급인지뿐이다. 면세·비과세·사업양도는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   }
   }
  ]
 }

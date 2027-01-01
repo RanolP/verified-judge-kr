@@ -228,7 +228,20 @@
     "reserve_choice"
    ],
    "goal": "ReserveDenialBarred w",
-   "proof": "exact ⟨hf.f1, hf.f6, by simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3, hf.f4], hf.f5, hf.f7, hf.f8⟩"
+   "proof": "exact ⟨hf.f1, hf.f6, by simp [basis, eraOfDate, hf.f1, hf.f2, hf.f3, hf.f4], hf.f5, hf.f7, hf.f8⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법시행령",
+      "article": "제72조 제1항",
+      "quote": "제61조제2항 각호의 1에 해당하는 금융기관의 재정경제부령이 정하는 금전채권등의 경우에는 피합병법인등의 장부가액으로 한다",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "18174"
+     }
+    ]
+   },
+   "note": "결론 문장은 처분이 위법하다는 원심까지 수긍하지만(s19·s20) 부당행위계산 부인(s21~s25)은 여기서 말하지 않으므로 약한 목표로 둔다."
   }
  ]
 }

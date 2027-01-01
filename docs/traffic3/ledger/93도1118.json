@@ -192,26 +192,21 @@
      "note": "원심의 인정(주어 '위 사고차량이'는 앞 조각 s20에 있다). 대법원이 그 이유로 공소를 기각한 것이 정당하다고 했다(s22)."
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s21",
-     "quote": "같은 법 제4조 제2항 소정의 공제조합에 가입되어 있다는 이유로",
-     "prop": "w.art4Policy ({ kind := .mutualAid } : Policy)",
-     "note": "원심의 판단이고 대법원이 정당하다고 했다(s22)."
-    }
-   ],
+   "assessments": [],
    "goal": "RaisedGroundsFail w",
    "doctrines_used": [
     "ped_crossing"
    ],
    "status": "proved",
    "proof": "refine ⟨[.clause .crosswalk], hf.f1, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nhave h : PedProtected w := hm.2.1.1\nhave h2 := h.2.2\nsimp [hf.f3] at h2",
-   "model": "raised := some [.clause .crosswalk]\npedOnCrosswalk := true\npedMode := .lying\npolicies := [{ kind := .mutualAid }]\nart4Policy := fun _ => True",
-   "note": "법원의 결론은 공소기각이 정당하다는 것(Barred)이지만, 판결문에 공소사실의 죄명(치상)과 운전 중 사고였다는 구절이 없어 Covered를 끌어낼 수 없다. 그래서 약한 목표(문제 된 단서 제6호 불해당)만 증명했다. 증명은 원자 사실(엎드려 있었다)과 규칙(93도1118의 법리)만 쓴다. 공제 가입(f5, a1)은 증명에 쓰이지 않았다(Insured w도 이 둘로 끌어낼 수 있다).",
+   "model": "raised := some [.clause .crosswalk]\npedOnCrosswalk := true\npedMode := .lying\npolicies := [{ kind := .mutualAid }]",
+   "note": "법원의 결론은 공소기각이 정당하다는 것(Barred)이지만, 판결문에 공소사실의 죄명(치상)과 운전 중 사고였다는 구절이 없어 Covered를 끌어낼 수 없다. 그래서 약한 목표(문제 된 단서 제6호 불해당)만 증명했다. 증명은 원자 사실(엎드려 있었다)과 규칙(93도1118의 법리)만 쓴다. 공제 가입(f5)은 증명에 쓰이지 않는다. 쓰지 않던 판단 전제 a1(제4조의 공제)은 2027-01에 지웠다.",
    "same_case_doctrine": [
     "ped_crossing"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

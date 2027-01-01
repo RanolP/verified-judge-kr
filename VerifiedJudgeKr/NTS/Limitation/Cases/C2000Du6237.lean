@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s11] 원문: "제척기간을 도과한 위법이 없다고 판단한 것은 옳고"
+
+이 판결이 스스로 세운 법리로 증명함: ruling_cures_kind
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이 사건 처분은 종전처분 취소소송에 대한 판결이 확정된 날로부터 1년 내에" -/
   f1 : ∃ r, w.rulingFinal = some r ∧ w.assessed ≤ r + 10000
@@ -33,15 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.rulingParty = true
   /-- [s8] 원문: "그 돈을 이자소득으로 보고 종전처분의 부과세액을 한도로 하여 다시 원고들에게 이 사건 종합소득세 등 부과처분을 하였으므로" -/
   f4 : w.rulingSamePeriod = true
+  /-- [s8] 원문: "원고들이 소외 1로부터 받은 돈이 부동산임대소득이 아니라 이자소득이라는 이유로 종전처분을 전부 취소하는 판결이 확정되고" -/
+  f5 : w.rulingGround = some .incomeKind
+  /-- [s8] 원문: "그 돈을 이자소득으로 보고 종전처분의 부과세액을 한도로 하여 다시 원고들에게" -/
+  f6 : w.redoneAsRuled = true
+  /-- [s8] 원문: "원고들이 소외 1로부터 받은 돈이 부동산임대소득이 아니라 이자소득이라는 이유로 종전처분을 전부 취소하는 판결이 확정되고, 그에 따라 피고들이 그 돈을 이자소득으로 보고" -/
+  f7 : w.sameBase = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s11] 원문: "확정판결에 나온 위법사유를 보완하여 한 과세처분이므로" -/
-  a1 : w.followsRuling
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RulingSpecial w := by
+theorem holding (w : World) (hf : Findings w) : RulingSpecial w := by
   obtain ⟨r, hr, h1⟩ := hf.f1
-  exact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, ha.a1⟩
+  exact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, Or.inr ⟨hf.f7, Or.inr ⟨hf.f5, hf.f6⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,10 +55,12 @@ def model : World :=
     rulingGranted := true
     rulingParty := true
     rulingSamePeriod := true
-    followsRuling := True }
+    rulingGround := some .incomeKind
+    redoneAsRuled := true
+    sameBase := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

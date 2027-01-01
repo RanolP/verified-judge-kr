@@ -162,18 +162,26 @@
      "name": "f5",
      "src": "s15",
      "quote": "진로변경을 금지하는 내용의 안전표지가 설치되지 아니한 이 사건 교차로 내에서 진로변경을 시도하다가",
-     "prop": "w.disobeyedSigns = []",
-     "note": "문제 된 운전은 교차로 안에서의 진로변경뿐이고, 법원은 그곳에 진로변경을 금지하는 안전표지가 설치되어 있지 않았다고 인정했다. 따르지 않은 안전표지가 인정되지 않았으므로 빈 목록으로 옮겼다(값 필드는 법원이 인정한 사실을 뜻한다는 약속에 따름). 원심이 든 교차로 직전의 백색실선·직진표지(s9)는 대법원이 교차로 안의 진로변경을 금지하는 표지와 같게 볼 수 없다고 했다(s14). 구절은 '진로변경 금지 표지가 없었다'까지만 말하고 '어떤 표지도 어기지 않았다'고 적은 것은 아니다. 검토 필요."
+     "prop": "∀ k, k ∈ w.disobeyedSigns → k = .beforeJunction",
+     "note": "원심이 어겼다고 본 안전표지는 교차로 직전의 백색실선과 직진표지이고(s9), 대법원은 교차로 안에는 진로변경을 금지하는 표지가 없었다고 인정했다. 문제 된 표지가 있다면 그것이라는 만큼만 옮겼다('아무 표지도 어기지 않았다'고 적지 않는다)."
     }
    ],
    "assessments": [],
    "goal": "RaisedGroundsFail w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "junction_sign"
+   ],
    "status": "proved",
-   "note": "법원은 단서 제1호 후단 불해당만 판단하고 파기환송했다. 처벌불원·보험에 관한 문장이 없어 Barred는 끌어낼 수 없다. 판단 전제는 없다. 이 판결의 법리(교차로 직전 백색실선은 교차로 안 진로변경 금지 표지가 아니다)는 rules.json 법리 목록에 없고, 인정사실 f5로 반영되었다.",
-   "proof": "refine ⟨_, hf.f4, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nobtain ⟨k, hk, _⟩ := hm.2.1\nsimp [hf.f5] at hk",
-   "model": "raised := some [.clause .sign]",
-   "same_case_doctrine": []
+   "note": "법원은 단서 제1호 후단 불해당만 판단하고 파기환송했다. 처벌불원·보험에 관한 문장이 없어 Barred는 끌어낼 수 없다. 판단 전제는 없다. 교차로 직전의 백색실선이 교차로 안의 진로변경을 금지하는 표지가 아니라는 법리(s14)는 2027-01에 전제(f5)에서 규칙 SignCounts로 옮겼다. 2022도12175(전원합의체)가 백색실선을 통행금지 표지가 아니라고 한 뒤에도 결론은 같다.",
+   "proof": "refine ⟨_, hf.f4, by simp, ?_⟩\nintro g hg hm\nsimp at hg\nsubst hg\nobtain ⟨k, hk, hs⟩ := hm.2.1\nhave h := hf.f5 k hk\nsubst h\nexact hs",
+   "model": "raised := some [.clause .sign]\ndisobeyedSigns := [.beforeJunction]",
+   "same_case_doctrine": [
+    "junction_sign"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17·s18이 판단한 것은 단서 제1호의 안전표지 지시위반 불해당뿐이고, 나머지는 환송했다."
+   }
   }
  ]
 }

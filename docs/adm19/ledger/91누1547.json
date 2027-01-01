@@ -118,7 +118,10 @@
    "same_case_doctrine": [
     "absorb",
     "contest_first"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -290,7 +290,7 @@
      "name": "f3",
      "src": "s15",
      "quote": "2008. 3. 17. 용산세무서장에게 증여자를 망 소외 2로 하여 가산세를 포함한 증여세를 기한 후 신고하고",
-     "prop": "w.filing = .on 20080317"
+     "prop": "w.filing = .onMisstated 20080317 .donor"
     }
    ],
    "assessments": [
@@ -299,7 +299,8 @@
      "src": "s26",
      "quote": "신고의무를 이행하지 아니한 데에 정당한 사유가 있다고 보기 어렵다",
      "prop": "¬ w.justified",
-     "note": "수긍: s27"
+     "note": "수긍: s27",
+     "disputed": true
     }
    ],
    "doctrines_used": [],
@@ -307,11 +308,30 @@
     "src": "s23",
     "quote": "일반무신고 가산세 부과처분이 적법하다고 본 결론은 정당하고"
    },
-   "model": "kind := some .noReturn\ngiftOn := some 20070810\nfiling := .on 20080317",
+   "model": "kind := some .noReturn\ngiftOn := some 20070810\nfiling := .onMisstated 20080317 .donor",
    "status": "proved",
    "goal": "Upheld w",
-   "proof": "refine ⟨?_, ha.a1⟩\nsimp only [Imposable, hf.f1, NoReturnBreach, hf.f3]\nexact ⟨_, hf.f2, by decide⟩",
-   "same_case_doctrine": []
+   "proof": "refine ⟨?_, fun h => ha.a1 h.1⟩\nsimp only [Imposable, hf.f1, NoReturnBreach, hf.f3]\nexact ⟨_, hf.f2, by decide⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제47조의2 제1항",
+      "quote": "납세자가 법정신고기한 내에 세법에 따른 과세표준신고서를 제출하지 아니한 경우",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "8521"
+     },
+     {
+      "law": "상속세 및 증여세법",
+      "article": "제68조 제1항",
+      "quote": "증여받은 날부터 3월이내에",
+      "file": "kr/상속세및증여세법/법률.md",
+      "promulgation": "7580"
+     }
+    ]
+   }
   },
   {
    "id": "2017두65159-4",
@@ -380,7 +400,7 @@
      "name": "f3",
      "src": "s42",
      "quote": "2002. 12. 26. 각 관할 세무서장들에게 증여자를 소외 3으로 증여세 신고를 하면서",
-     "prop": "w.filing = .on 20021226"
+     "prop": "w.filing = .onMisstated 20021226 .donor"
     }
    ],
    "assessments": [],
@@ -391,13 +411,16 @@
     "src": "s44",
     "quote": "무신고에 관한 법리를 오해한 잘못이 없다"
    },
-   "model": "kind := some .noReturn\ngiftOn := some 20020928\nfiling := .on 20021226",
+   "model": "kind := some .noReturn\ngiftOn := some 20020928\nfiling := .onMisstated 20021226 .donor",
    "status": "proved",
    "goal": "¬ Lawful w",
    "proof": "intro h\nhave b : NoReturnBreach w := by simpa only [Imposable, hf.f1] using h.1.1\nsimp only [NoReturnBreach, hf.f3] at b\nobtain ⟨g, hg, hlt⟩ := b\nrw [hf.f2] at hg\ncases hg\nexact absurd hlt (by decide)",
    "same_case_doctrine": [
     "wrongDonorStillReturn"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2017두65159-6",

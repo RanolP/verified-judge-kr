@@ -255,6 +255,17 @@
       "src": "s12",
       "quote": "이 사건 납세고지가 당연무효한 것이라고는 할 수 없다고 한 원심판단은 정당하고"
      }
+    },
+    {
+     "name": "f2",
+     "src": "a15",
+     "quote": "고지서작성일자란의 기재를 누락하고",
+     "prop": "Item.issueDate ∈ w.missing",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s12",
+      "quote": "이 사건 납세고지가 당연무효한 것이라고는 할 수 없다고 한 원심판단은 정당하고"
+     }
     }
    ],
    "conclusion": {
@@ -262,15 +273,21 @@
     "quote": "이 사건 납세고지가 당연무효한 것이라고는 할 수 없다고 한 원심판단은 정당하고"
    },
    "same_case_doctrine": [
-    "omission_voidable"
+    "issue_date_voidable"
    ],
    "assessments": [],
-   "goal": "OmissionNotVoid w .basis",
-   "proof": "exact ⟨hf.f1, Or.inr rfl⟩",
-   "model": "missing := [.basis]",
+   "goal": "OmissionNotVoid w .basis ∧ OmissionNotVoid w .issueDate",
+   "proof": "exact ⟨⟨hf.f1, Or.inr (Or.inl rfl)⟩, ⟨hf.f2, Or.inr (Or.inr rfl)⟩⟩",
+   "model": "missing := [.basis, .issueDate]",
    "doctrines_used": [
-    "omission_voidable"
-   ]
+    "omission_voidable",
+    "issue_date_voidable"
+   ],
+   "note": "작성일자의 누락이 당연무효 사유가 아니라는 법리는 이 판결 밖에서 찾지 못했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10~s12의 결론은 작성일자와 산출근거의 기재를 누락한 이 사건 납세고지가 당연무효라고 할 수 없다는 것이고 목표가 그 두 누락을 다 말한다. 다른 무효 사유는 상고심 판결문에 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

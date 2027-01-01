@@ -124,28 +124,34 @@
      "src": "s10",
      "quote": "2008. 5. 28. 세광주택의 과점주주인 원고에게",
      "prop": "w.assessed = 20080528"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s10",
-     "quote": "원고의 제2차 납세의무에 대한 부과제척기간은 빨라야 새로운 부과처분의 납부기한 다음날인 2005. 6. 1.부터",
-     "prop": "20050601 ≤ w.secondaryArose",
-     "note": "직권취소된 당초 부과처분이 아니라 새로운 부과처분의 납부기한(2005. 5. 31.)이 지난 뒤에야 제2차 납세의무가 성립한다는 원심 판단. 대법원이 s11에서 수긍했다."
+     "quote": "2003. 1. 16. 세광주택 주식회사(이하 ‘세광주택’이라 한다)에 2001 사업연도 법인세(계산서미교부가산세) 6,500만 원을 납부기한 2003. 1. 31.로 정하여 부과하였다가(이하 ‘당초 부과처분’이라 한다), 그 납세고지서에 세액산출근거 등이 부정확하게 기재된 하자가 있어 당초 부과처분에 대한 취소소송이 계속 중이던 2005. 5. 18. 세광주택에게 세액산출근거 등을 별도로 기재한 납세고지서에 의하여 위 법인세 6,500만 원을 납부기한 2005. 5. 31.로 정하여 부과함(이하 ‘새로운 부과처분’이라 한다)과 아울러 2005. 5. 20. 당초 부과처분을 직권으로 취소한 사실",
+     "prop": "w.mains = [⟨20030116, 20030131, true⟩, ⟨20050518, 20050531, false⟩]"
     }
    ],
+   "assessments": [],
    "goal": "Within w",
    "doctrines_used": [
-    "secondary_liability"
+    "secondary_liability",
+    "secondary_after_due",
+    "withdrawn_levy"
    ],
    "status": "proved",
-   "proof": "refine ⟨w.secondaryArose, 5, .secondary hf.f1, .secondary hf.f1, ?_⟩\nrw [hf.f2]\nexact Nat.lt_of_lt_of_le (by decide) (Nat.add_le_add_right ha.a1 50000)",
-   "model": "liable := .secondary\nassessed := 20080528\nsecondaryArose := 20050601",
-   "consistent_proof": "exact ⟨⟨rfl, rfl⟩, ⟨Nat.le_refl _⟩⟩",
+   "proof": "have hst : standing w = some ⟨20050518, 20050531, false⟩ := by simp [standing, hf.f3]\nrefine ⟨_, 5, .secondary _ hf.f1 hst, .secondary hf.f1, ?_⟩\nrw [hf.f2]\nexact Nat.lt_trans (by decide : 20080528 < 20050531 + 50000)\n  (Nat.add_lt_add_right (secondaryFrom_after w ⟨20050518, 20050531, false⟩).2 _)",
+   "model": "liable := .secondary\nassessed := 20080528\nmains := [⟨20030116, 20030131, true⟩, ⟨20050518, 20050531, false⟩]",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl⟩",
    "same_case_doctrine": [
-    "secondary_liability"
-   ]
+    "secondary_after_due",
+    "secondary_liability",
+    "withdrawn_levy"
+   ],
+   "note": "성립일이 빨라야 2005. 6. 1.이라는 판단(옛 a1)은 두 부과처분의 납부기한과 당초 부과처분을 취소한 사실에서 규칙으로 끌어내고 뺐다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

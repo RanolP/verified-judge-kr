@@ -73,7 +73,7 @@ structure Findings (w : World) : Prop where
   f9 : w.differed = some true
 
 theorem holding (w : World) (hf : Findings w) : RatificationOnly w := by
-  exact ⟨hf.f1, hf.f9⟩
+  exact ⟨hf.f1, hf.f9, fun h => by obtain ⟨_, _, _, k, hk, hn⟩ := h; rw [hf.f1] at hk; cases hk; exact hn rfl⟩
 
 #assert_no_extra_axioms holding
 

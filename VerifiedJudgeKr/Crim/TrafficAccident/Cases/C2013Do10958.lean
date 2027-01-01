@@ -21,6 +21,8 @@ namespace I1
 
 법원의 결론: 공소를 제기할 수 없다(공소기각 사유)
 [s9] 원문: "원심의 위와 같은 판단은 정당하고"
+
+**미증명** (circular): 이 쟁점에서 다툰 것은 신호위반 사실을 인정할 증거가 있는지이고 결론 문장(s9)은 '증거가 없다'는 원심 판단이 정당하다는 것이다. 증명은 바로 그 판단(s13 '신호위반 사실을 인정할 증거가 없다')을 전제 f3·a1로 받아 제1호 불해당이라고 되풀이했다. 처벌불원·보험을 인정한 문장이 없어 공소기각 사유(Barred)도 끌어낼 수 없고, 법원은 공소기각이 아니라 무죄를 유지했다(s14).
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -36,17 +38,6 @@ structure Findings (w : World) : Prop where
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "신호위반 사실을 인정할 증거가 없다고 판단한 다음" -/
   a1 : ¬ w.signalViolated
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RaisedGroundsFail w := by
-  refine ⟨_, hf.f1, by simp, ?_⟩
-  intro g hg hm
-  simp at hg
-  subst hg
-  cases hm.2.1 with
-  | inl h => exact ha.a1 h
-  | inr h => simp [hf.f3] at h
-
-#assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=

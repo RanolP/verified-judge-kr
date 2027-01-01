@@ -181,7 +181,10 @@
    "proof": "exact not_evasion_of_cause w (Or.inr (Or.inl ⟨hf.f2, Or.inl hf.f1⟩))",
    "same_case_doctrine": [
     "blocked_arrived"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

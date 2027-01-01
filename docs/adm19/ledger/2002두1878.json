@@ -746,7 +746,7 @@
     },
     {
      "src": "s9",
-     "quote": "세무서장을 거쳐 국세청장에게 청구하도록 되어 있는",
+     "quote": "이러한 심사청구서를 제출한 것",
      "prop": "w.request = some .examination",
      "name": "f2"
     },
@@ -765,7 +765,19 @@
    "status": "proved",
    "goal": "Barred w",
    "proof": "exact .noApplication hf.f1 hf.f2 hf.f3",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제45조의2 제1항",
+      "quote": "결정 또는 경정을 관할세무서장에게 청구할 수 있다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "5579"
+     }
+    ]
+   }
   },
   {
    "id": "2002두1878-2",
@@ -798,7 +810,10 @@
    "same_case_doctrine": [
     "direct_effect",
     "income_notice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

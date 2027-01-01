@@ -27,7 +27,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s10] 원문: "그 거부처분의 취소를 구하는" -/
   f1 : w.act = some .refusalReply
-  /-- [s9] 원문: "세무서장을 거쳐 국세청장에게 청구하도록 되어 있는" -/
+  /-- [s9] 원문: "이러한 심사청구서를 제출한 것" -/
   f2 : w.request = some .examination
   /-- [s9] 원문: "그 청구서에 과세표준 및 세액의 감액경정을 청구한다는 취지가 기재되어 있지도 아니하므로" -/
   f3 : w.asksReduction = some false

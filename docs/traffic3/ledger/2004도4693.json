@@ -123,13 +123,6 @@
      "src": "s9",
      "quote": "피고인이 운행하던 차량은 교통사고처리특례법 제4조 제1항 본문 소정의 자동차종합보험에 가입되어 있었으므로",
      "prop": "({ kind := .comprehensive } : Policy) ∈ w.policies"
-    },
-    {
-     "name": "f6",
-     "src": "s9",
-     "quote": "피고인이 신호를 위반하여 차량을 운행한 사실이 없다는 점이 밝혀지게 되고",
-     "prop": "w.ranRed = false",
-     "note": "법원이 신호를 위반하여 운행한 사실이 없다고 했으므로, 그 한 모습인 적색 등화 진입도 없다."
     }
    ],
    "assessments": [
@@ -137,23 +130,34 @@
      "name": "a1",
      "src": "s9",
      "quote": "피고인이 신호를 위반하여 차량을 운행한 사실이 없다는 점이 밝혀지게 되고",
-     "prop": "¬ w.signalViolated"
+     "prop": "¬ SignalBreach w",
+     "disputed": true,
+     "note": "신호를 위반하여 운행한 사실이 없다는 판단. 어느 모습의 신호위반인지를 나누지 않았으므로 규칙 술어 전체의 부정으로 받았다."
     },
     {
      "name": "a2",
      "src": "s9",
      "quote": "교통사고처리특례법 제4조 제1항 본문 소정의 자동차종합보험에 가입되어 있었으므로",
-     "prop": "w.art4Policy ({ kind := .comprehensive } : Policy)"
+     "prop": "w.art4Policy ({ kind := .comprehensive } : Policy)",
+     "disputed": false
     }
    ],
    "goal": "Barred w",
    "doctrines_used": [
-    "charged_scope"
+    "charged_scope",
+    "dismiss_not_acquit"
    ],
    "status": "proved",
-   "proof": "refine Or.inr ⟨⟨⟨hf.f3, Or.inl hf.f4, Or.inl hf.f1⟩, insured_intro w _ hf.f5 rfl ha.a2⟩, ?_⟩\nsimp only [RaisedFail4, hf.f2]\nintro g hg hm\nsimp at hg\nsubst hg\ncases hm.2.1 with\n| inl h => exact ha.a1 h\n| inr h => simp [hf.f6] at h",
+   "proof": "refine Or.inr ⟨⟨⟨hf.f3, Or.inl hf.f4, Or.inl hf.f1⟩, insured_intro w _ hf.f5 rfl ha.a2⟩, ?_⟩\nsimp only [RaisedFail4, hf.f2]\nintro g hg hm\nsimp at hg\nsubst hg\nexact ha.a1 hm.2.1",
    "model": "raised := some [.clause .signal]\npolicies := [{ kind := .comprehensive }]\nart4Policy := fun _ => True",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "dismiss_not_acquit"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "consistent_proof": "refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base, SignalBreach]",
+   "note": "사고 피해·공소장이 든 사유·보험 가입은 사실에서, 신호위반이 없었다는 점과 그 보험이 제4조의 보험이라는 점은 법원의 판단에서 왔다."
   }
  ]
 }

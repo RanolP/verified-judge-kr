@@ -147,26 +147,35 @@
      "src": "s7",
      "quote": "이 사건 부동산의 취득자금 370,020,000원",
      "prop": "w.fundAmount = some 370020000"
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "원고는 이 사건 부동산을 취득할 당시 23세의 대학생으로서",
+     "prop": "w.regularJob = some false",
+     "note": "대학생이었다는 사실을 일정한 직업이 없었다는 뜻으로 읽었다"
+    },
+    {
+     "name": "f7",
+     "src": "s12",
+     "quote": "아무런 소득이 없었고",
+     "prop": "w.hasIncome = some false"
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s12",
-     "quote": "원고는 이 사건 부동산을 취득할 당시 23세의 대학생으로서 아무런 소득이 없었고",
-     "prop": "¬ w.ownMeans"
-    },
-    {
      "name": "a2",
      "src": "s12",
      "quote": "나승수는 주차장업, 부동산임대업 등의 사업을 영위하면서 수 필지의 부동산을 소유하고 있어 위 취득자금을 증여할 만한 충분한 재력이 있었다",
-     "prop": "w.donorWealth"
+     "prop": "w.donorWealth",
+     "disputed": false
     },
     {
      "name": "a3",
      "src": "s12",
      "quote": "달리 기록을 살펴보아도 위 취득자금이 나승수로부터 차용한 것임을 인정할 만한 자료를 찾아볼 수 없다",
-     "prop": "¬ w.sourceExplained"
+     "prop": "¬ w.sourceExplained",
+     "disputed": true
     }
    ],
    "goal": "FundPresumed w",
@@ -174,12 +183,15 @@
     "fund_presumption"
    ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, ha.a3, ha.a2⟩",
-   "model": "lawBefore := some 5582\ndecreeBefore := some 15509\nfundAmount := some 370020000\ndonorWealth := True",
-   "note": "파기환송 판결이다. 대법원은 추정이 성립하고 차용 주장을 인정할 자료가 없다고 스스로 판단했다. 세 요건 모두 법원의 판단을 전제로 받았고 인정사실은 증명에 쓰이지 않았다. 영 제34조 제1항의 금액 요건(입증된 금액)은 판결문에 없다.",
+   "proof": "exact ⟨Or.inl ⟨hf.f6, Or.inl hf.f7⟩, ha.a3, ha.a2⟩",
+   "model": "lawBefore := some 5582\ndecreeBefore := some 15509\nfundAmount := some 370020000\nregularJob := some false\nhasIncome := some false\ndonorWealth := True",
+   "note": "파기환송 판결이다. 대법원은 추정이 성립하고 차용 주장을 인정할 자료가 없다고 스스로 판단했다. 직업과 소득이 없었다는 것은 인정사실에서 끌어내고, 아버지의 재력과 출처 입증 여부는 법원의 판단으로 받았다. 영 제34조 제1항의 금액 요건(입증된 금액)은 판결문에 없다.",
    "same_case_doctrine": [
     "fund_presumption"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -309,7 +309,7 @@
     "goal": "Long w ∧ ∀ d, 19950101 ≤ d → Period w d 10",
     "proof": "have hl : Long w := Or.inl ⟨ha.a1, ha.a2, fun h => by simp [hf.f1] at h⟩\nrefine ⟨hl, ?_⟩\nintro d hd\nexact .fraud hf.f3 (Or.inl hf.f2) (by simp [IG, hf.f1]) hd (by simp [Plain, hf.f5]) hl"
    },
-   "model": "tax := .corporate\nassessed := 20151201\nfraudAct := True\nevaded := True",
+   "model": "tax := .corporate\nassessed := 20151201\nfraudAct := True\nevasion := .assessed True",
    "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl⟩, ⟨trivial, trivial⟩⟩",
    "same_case_doctrine": []
   },

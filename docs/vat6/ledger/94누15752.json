@@ -127,7 +127,7 @@
     {
      "name": "f2",
      "src": "s10",
-     "quote": "시설물 일체를 국가에 기부한다는 의사를 표시",
+     "quote": "1989. 8. 31. 시설물 일체를 국가에 기부한다는 의사를 표시",
      "prop": "w.date = 19890831"
     },
     {
@@ -145,8 +145,8 @@
     {
      "name": "f5",
      "src": "s10",
-     "prop": "w.cause = some .donation",
-     "quote": "시설물 일체를 국가에 기부한다는 의사를 표시하고 철도건설청장이 이를 채납한"
+     "quote": "1989. 8. 31. 시설물 일체를 국가에 기부한다는 의사를 표시하고 철도건설청장이 이를 채납한",
+     "prop": "w.cause = some .donation"
     },
     {
      "name": "f6",
@@ -176,13 +176,28 @@
    "assessments": [],
    "status": "proved",
    "model": "object := some .building\ndate := 19890831\nbusiness := some .manufacture\nusedInBusiness := some true\ncause := some .donation\nactor := some .supplier\npublicProject := some .noPermit\nownBuildCost := some true\nvestingClause := some false",
-   "same_case_doctrine": [],
+   "same_case_doctrine": [
+    "donor_owned_without_permit"
+   ],
    "goal": "Supplied w",
    "proof": "exact ⟨by simp [Goods, hf.f1], Or.inl ⟨⟨_, hf.f3⟩, hf.f4⟩, hf.f6, _, hf.f5, Or.inl ⟨⟨hf.f7, hf.f8, hf.f9⟩, by rw [hf.f2]; decide⟩⟩",
    "doctrines_used": [
-    "donor_owned_without_permit"
+    "donor_owned_without_permit",
+    "business_asset_disposal"
    ],
-   "note": "다툼은 원고가 시설물을 원시취득해 국가에 넘겼는지(재화), 국가가 원시취득했는지(건설용역)다. 원시취득 판단(s11)은 전제로 받지 않고 허가 없음·자기 비용·특약 없음에서 89누1797의 법리로 끌어냈다. 공급시기와 과세표준은 증명하지 않았다. 89누1797은 관리권 취득과 대가관계가 있던 공원시설 사안이다. 이 판결도 기부 뒤 무상사용수익허가를 받았으나(s10) 대가관계는 다투지 않았고 전제로 쓰지 않았다."
+   "note": "다툼은 원고가 시설물을 원시취득해 국가에 넘겼는지(재화), 국가가 원시취득했는지(건설용역)다. 원시취득 판단(s11)은 전제로 받지 않고 허가 없음·자기 비용·특약 없음에서 89누1797의 법리로 끌어냈다. 공급시기와 과세표준은 증명하지 않았다. 89누1797은 관리권 취득과 대가관계가 있던 공원시설 사안이다. 이 판결도 기부 뒤 무상사용수익허가를 받았으나(s10) 대가관계는 다투지 않았고 전제로 쓰지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4023"
+     }
+    ]
+   }
   }
  ]
 }

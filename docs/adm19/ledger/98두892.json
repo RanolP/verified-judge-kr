@@ -167,7 +167,10 @@
    "goal": "Barred w",
    "proof": "exact .totalOnSlip 8080326326 hf.f1 hf.f2 hf.f3 hf.f4",
    "note": "상고이유가 아니라 직권 판단이다. s8은 93누10316 전합을 따른다. f1·f4는 원고가 무엇의 취소를 얼마만큼 구하는지만 옮긴다(일괄 부과가 있었다는 것은 원고의 말이고 법원은 그 처분이 없다고 했다).",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

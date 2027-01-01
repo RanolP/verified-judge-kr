@@ -145,7 +145,8 @@
      "src": "s12",
      "quote": "이미 표명된 위 예규들의 내용을 종합, 정리한 것이 위 기본통칙임을 알 수 있다",
      "prop": "w.restatesPriorRulings",
-     "note": "이 법원의 판단 문장이다."
+     "note": "이 법원의 판단 문장이다.",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -157,7 +158,11 @@
    "model": "periodEnd := some 19871231\nrulingOn := some 19871110\ntax := some .corp\nrestatesPriorRulings := True",
    "same_case_doctrine": [
     "ruling_before_accrual"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 결론(s15)은 기본통칙의 적용이 새로운 해석의 소급적용이 아니라는 것뿐이다. 비과세관행이 있었는지는 s13이 따로 심리미진으로 파기했다."
+   }
   }
  ]
 }

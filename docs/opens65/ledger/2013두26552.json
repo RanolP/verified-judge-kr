@@ -191,7 +191,10 @@
    "model": "scheme := some .civil\nexit := some (.actual 20090430)\nhiredOn := some 20000101\ncrimes := some [⟨.dated 20090429 20090429, .intent, false⟩, ⟨.dated 20090429 20090429, .intent, false⟩]\npenalty := some .imprisonment\nfinalOn := some 20090819\npay := some .pension\npart := some .whole\ndueFrom := some 201001\ndueTo := some .onward\nreason := some .sentence",
    "same_case_doctrine": [
     "installments_after_2010"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

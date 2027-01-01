@@ -146,16 +146,25 @@
      "src": "s13",
      "quote": "토익시험 등을 시행·관리하면서 얻은 소득의 일부와 출연재산에서 나온 소득(임대료와 이자수입) 전부를 공익목적사업에 사용",
      "prop": "∃ q, w.incomes = [⟨false, q⟩, ⟨true, 100⟩] ∧ q < 100"
+    },
+    {
+     "name": "f2",
+     "src": "s13",
+     "quote": "미달한다는 이유로 이 사건 법률 조항에 근거하여",
+     "prop": "w.charge = some .incomeShort"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "goal": "¬ IncomeShortfall w",
-   "proof": "obtain ⟨q, hq, _⟩ := hf.f1\napply not_incomeShortfall_of_all\nintro u hu hc\nrw [hq] at hu\nsimp at hu\nrcases hu with rfl | rfl\n· cases hc\n· rfl",
-   "model": "incomes := [⟨false, 10⟩, ⟨true, 100⟩]",
+   "goal": "¬ ChargeStands w",
+   "proof": "intro hc\nunfold ChargeStands at hc\nrw [hf.f2] at hc\nrevert hc\nobtain ⟨q, hq, _⟩ := hf.f1\napply not_incomeShortfall_of_all\nintro u hu hc\nrw [hq] at hu\nsimp at hu\nrcases hu with rfl | rfl\n· cases hc\n· rfl",
+   "model": "incomes := [⟨false, 10⟩, ⟨true, 100⟩]\ncharge := some .incomeShort",
    "same_case_doctrine": [
     "contributed_income_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

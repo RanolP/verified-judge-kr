@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s21] 원문: "그 부과제척기간이 경과한 후의 것으로서 무효이다"
 
-이 판결이 스스로 세운 법리로 증명함: penalty_start, separate_penalty, void_after_period
+이 판결이 스스로 세운 법리로 증명함: separate_penalty, void_after_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "명의위장등록가산세 합계 411,880,610원을 부과" -/
   f1 : w.levy = .falseRegistration
@@ -39,12 +39,14 @@ structure Findings (w : World) : Prop where
   f5 : w.vatPeriod = some (2008, .first)
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.startShift = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.rulingFinal = none
 
-theorem holding (w : World) (hf : Findings w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) : Void w := by
   obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .first 20080726 20080809 (by decide)
   have hs : StartsOn w (nextDay (vatDueOn w 2008 .first)) :=
     .penaltyVat 2008 .first hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5
-  refine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩
+  refine ⟨⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩, not_rulingSpecial_of_none w hf.f7⟩
   rw [hf.f4]
   exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)
 
@@ -59,7 +61,7 @@ def model : World :=
     vatPeriod := some (2008, .first) }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -73,10 +75,10 @@ namespace I2
 법원의 결론: 부과제척기간이 지난 뒤의 처분이다(부과할 수 없다)
 [s21] 원문: "그 부과제척기간이 경과한 후의 것으로서 무효이다"
 
-이 판결이 스스로 세운 법리로 증명함: penalty_start, separate_penalty, void_after_period
+이 판결이 스스로 세운 법리로 증명함: separate_penalty, void_after_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "명의위장등록가산세 합계 411,880,610원을 부과" -/
   f1 : w.levy = .falseRegistration
@@ -90,12 +92,14 @@ structure Findings (w : World) : Prop where
   f5 : w.vatPeriod = some (2008, .second)
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.startShift = none
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f7 : w.rulingFinal = none
 
-theorem holding (w : World) (hf : Findings w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) : Void w := by
   obtain ⟨hlo, hhi⟩ := vatStart_between w 2008 .second 20090126 20090209 (by decide)
   have hs : StartsOn w (nextDay (vatDueOn w 2008 .second)) :=
     .penaltyVat 2008 .second hf.f3 (by simp [Main, hf.f1]) hf.f2 hf.f6 hf.f5
-  refine ⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩
+  refine ⟨⟨_, 5, hs, .separatePenalty (Or.inl hf.f1) (Nat.le_trans (by decide) hlo), ?_⟩, not_rulingSpecial_of_none w hf.f7⟩
   rw [hf.f4]
   exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)
 
@@ -110,7 +114,7 @@ def model : World :=
     vatPeriod := some (2008, .second) }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -124,7 +128,7 @@ namespace I3
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s26] 원문: "이 사건 제1처분 중 부과제척기간이 도과하지 않은 2009년 제1기분 내지 2013년 제1기분 명의위장등록가산세 부과처분"
 
-이 판결이 스스로 세운 법리로 증명함: penalty_start, separate_penalty
+이 판결이 스스로 세운 법리로 증명함: separate_penalty
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/

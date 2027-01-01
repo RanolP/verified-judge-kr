@@ -152,7 +152,11 @@
    "model": "raised := some [.clause .centerline]\naccidentDate := some 20150615\ncrossedLines := [.uTurnZoneDotted]",
    "same_case_doctrine": [
     "uturn_zone"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s12)이 중앙선 침범 사고에 해당하지 않는다는 것뿐이다."
+   }
   }
  ]
 }

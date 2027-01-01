@@ -124,14 +124,20 @@
    "assessments": [],
    "status": "proved",
    "goal": "MayRaiseOriginalDefects w",
-   "proof": "exact hf.f2",
+   "proof": "exact ⟨⟨_, hf.f1⟩, hf.f2⟩",
    "doctrines_used": [
-    "absorption"
+    "absorption",
+    "raise_original"
    ],
    "model": "originalForm := some .taxReturn\nincreaseMade := some true",
    "same_case_doctrine": [
-    "absorption"
-   ]
+    "absorption",
+    "raise_original"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "피고의 상고이유와 결론(s11)은 당초 신고 세액의 위법사유도 함께 주장할 수 있는지뿐이다. 세액의 당부는 s13이 따로 판단한다."
+   }
   }
  ]
 }

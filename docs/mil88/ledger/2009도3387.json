@@ -167,7 +167,10 @@
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
    "same_case_doctrine": [
     "actual_receipt"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2009도3387-2",

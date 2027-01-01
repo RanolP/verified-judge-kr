@@ -25,7 +25,7 @@ namespace I1
 [s16] 원문: "피고의 소외 주식회사에 대한 부과처분이 부과제척기간 7년 내인 2003. 12. 2. 이루어졌으므로 결국, 이 사건 부과처분은 적법하다고 판단하였는바, 관계 법령 및 기록에 비추어 살펴보면, 원심의 판단은 정당하고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "소외 주식회사의 1996 사업연도 법인세 및 특별부가세에 대한 부과제척기간" -/
   f1 : w.tax = .corporate
@@ -40,16 +40,20 @@ structure Findings (w : World) : Prop where
   f5 : w.levy = .principal
   /-- [판결문 전체] 해당 표기가 없다. -/
   f6 : w.regime = none
-
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b42] 원문: "부과할 수 있는 날인 1997. 4. 1."
+  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b44] 원문: "1996 사업연도에 대한 과세표준 신고기한이 도래하기 이전인 1997. 1. 16."
   상급심이 수긍함: [s16] "원심의 판단은 정당하고" -/
-  a1 : StartsOn w 19970401
+  f7 : 19970116 < w.filingDue
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f8 : w.startShift = none
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Within w := by
-  exact within_of_seven w 19970401 ha.a1 hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (by decide)
-    (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ (by rw [hf.f3]; decide)
+theorem holding (w : World) (hf : Findings w) : Within w := by
+  have hs : StartsOn w (nextDay w.filingDue) := .filing hf.f4 (Or.inl hf.f5) (by simp [ReturnTax, hf.f1]) hf.f8
+    ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩
+  have hlo : 19970116 < nextDay w.filingDue := Nat.lt_trans hf.f7 (lt_nextDay _)
+  refine within_of_seven w _ hs hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) (Nat.le_of_lt hlo))
+    (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ ?_
+  rw [hf.f3]
+  exact Nat.lt_trans (by decide : 20031202 < 19970116 + 70000) (Nat.add_lt_add_right hlo _)
 
 #assert_no_extra_axioms holding
 
@@ -61,9 +65,8 @@ def model : World :=
     assessed := 20031202
     filingDue := 19970331 }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,
-    ⟨startsOn_filing model 19970331 19970401 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩
 
 #assert_no_extra_axioms consistent
 
@@ -77,28 +80,38 @@ namespace I2
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s20] 원문: "이 사건 부과처분은 그 부과제척기간이 경과한 후 이루어진 것이라는 원고의 주장을 배척한 것은 그 이유 설시에 다소 적절하지 아니한 점은 있지만 결론에 있어서는 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: secondary_liability
+이 판결이 스스로 세운 법리로 증명함: secondary_after_due, secondary_liability
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s20] 원문: "과점주주로서 제2차 납세의무자인 원고에 대한 이 사건 부과처분" -/
   f1 : w.liable = .secondary
-  /-- [s20] 원문: "이 사건 부과처분은 이 사건 제2차 납세의무가 성립한 날로부터 5년이 경과하기 전에 이루어진 사실" -/
-  f2 : w.assessed < w.secondaryArose + 50000
+  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b15] 원문: "2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편, 같은 날 1차 부과처분과 동일한 사유로 원고 교회를 소외 회사의 1996년 귀속 법인세의 제2차 납세의무자로 지정하여 소외 회사의 위 체납세액을 부과·고지하는 이 사건 부과처분을 하였다"
+  상급심이 수긍함: [s20] "원심이 적법하게 확정한 사실에 의하면" -/
+  f2 : w.assessed = 20031202
+  /-- [제1심 서울행정법원 2005-09-20 선고 2004구합34254 · b15] 원문: "피고는 위 각 부과처분을 취소한 다음날인 2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편"
+  상급심이 수긍함: [s20] "원심이 적법하게 확정한 사실에 의하면" -/
+  f3 : ∃ d0 d1 d2, w.mains = [⟨d0, d1, true⟩, ⟨20031202, d2, false⟩]
 
 theorem holding (w : World) (hf : Findings w) : Within w := by
-  exact ⟨w.secondaryArose, 5, .secondary hf.f1, .secondary hf.f1, hf.f2⟩
+  obtain ⟨d0, d1, d2, hm⟩ := hf.f3
+  have hst : standing w = some ⟨20031202, d2, false⟩ := by simp [standing, hm]
+  refine ⟨_, 5, .secondary _ hf.f1 hst, .secondary hf.f1, ?_⟩
+  rw [hf.f2]
+  exact Nat.lt_of_lt_of_le (secondaryFrom_after w ⟨20031202, d2, false⟩).1 (Nat.le_add_right _ _)
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    liable := .secondary }
+    liable := .secondary
+    assessed := 20031202
+    mains := [⟨20010302, 20010331, true⟩, ⟨20031202, 20031231, false⟩] }
 
 theorem consistent : Findings model := by
-  exact ⟨rfl, by decide⟩
+  exact ⟨rfl, rfl, ⟨20010302, 20010331, 20031231, rfl⟩⟩
 
 #assert_no_extra_axioms consistent
 

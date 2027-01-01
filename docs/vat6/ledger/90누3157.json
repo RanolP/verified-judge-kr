@@ -136,7 +136,19 @@
    "model": "object := some .movable\ncause := some .materialsToProcessor",
    "same_case_doctrine": [
     "consignment_no_transfer"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   }
   }
  ]
 }

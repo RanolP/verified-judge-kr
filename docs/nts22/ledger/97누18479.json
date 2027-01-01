@@ -119,19 +119,31 @@
      "src": "s10",
      "quote": "1996. 1. 25. 자로 당초에 고지된 세액 및 납부기한과 함께 경정된 세액을 표시한 세액경정 통보서를 송달",
      "prop": "w.decreaseOn = some 19960125"
+    },
+    {
+     "name": "f3",
+     "src": "s10",
+     "quote": "원고가 자산양도차익 예정신고시 자진납부한 양도소득세 금 2,322,280원을 공제하지 아니한 것을 뒤늦게 발견하고 그 세액을 금 56,358,700원으로 감액경정결정",
+     "prop": "w.decreaseByCreditOnly = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "RemainingOriginalStands w",
-   "proof": "exact ⟨hf.f1, 19960125, hf.f2⟩",
+   "proof": "exact ⟨hf.f1, hf.f3, 19960125, hf.f2⟩",
    "doctrines_used": [
-    "full_notice_then_reduction"
+    "full_notice_then_reduction",
+    "original_survives_reduction"
    ],
-   "model": "originalNoticeComplete := some true\ndecreaseOn := some 19960125",
+   "model": "originalNoticeComplete := some true\ndecreaseOn := some 19960125\ndecreaseByCreditOnly := some true",
    "same_case_doctrine": [
-    "full_notice_then_reduction"
-   ]
+    "full_notice_then_reduction",
+    "original_survives_reduction"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점의 상고이유와 결론(s9-s10)은 감액경정 통지의 기재와 그 통지의 효력뿐이다. 이중과세 주장은 s13이 따로 판단한다."
+   }
   }
  ]
 }

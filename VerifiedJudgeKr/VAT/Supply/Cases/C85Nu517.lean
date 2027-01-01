@@ -21,9 +21,11 @@ namespace I1
 
 법원의 결론: 과세되는 재화의 공급이다
 [s10] 원문: "재화의 공급에 해당하여 부가가치세의 과세대상이 된다"
+
+이 판결이 스스로 세운 법리로 증명함: business_identity
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (9개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "이 사건 대지와 건물을 소유하고 부동산임대업을 영위" -/
   f1 : w.business = some .rental
@@ -33,15 +35,20 @@ structure Findings (w : World) : Prop where
   f3 : w.object = some .building
   /-- [s8] 원문: "두산기업의 협의수용에 응함" -/
   f4 : w.cause = some .expropriation
-  /-- [s8] 원문: "원고등은 원판시 이 사건 대지와 건물을 소유" -/
+  /-- [s8] 원문: "위 임대업을 영위하던 중에 양도하였고" -/
   f5 : w.actor = some .supplier
-  /-- [s8] 원문: "당일 계약금 및 중도금조로 1,150,000,000원을 지급받으면서" -/
+  /-- [s8] 원문: "1981.4.15 을지로 1가 제6지구 재개발사업시행계획에 의거하여 서울시 고시 제42호로 재개발사업시행인가를 받은 두산기업의 협의수용에 응함에 있어 그 보상금액을 위 대지와 이 사건 건물부분으로 각 구별하여 기재하지 아니하고 그 총액을 금 2,450,000,000원으로 정하여 당일 계약금 및 중도금조로 1,150,000,000원을 지급받으면서" -/
   f6 : w.date = 19810415
-  /-- [s8] 원문: "원고 등이 영위하고 있던 부동산임대업을 계속하려 한 것이 아니었으므로" -/
+  /-- [s8] 원문: "이를 매입하여 원고 등이 영위하고 있던 부동산임대업을 계속하려 한 것이 아니었으므로 두산기업은 이 사건 부동산만을 매수하였을 뿐 원고등의 부동산임대업을 양수하여 그 권리의무를 승계하지 아니한 사실" -/
   f7 : w.transfereeSameBusiness = some false
+  /-- [s8] 원문: "1981.4.15 을지로 1가 제6지구 재개발사업시행계획에 의거하여 서울시 고시 제42호로 재개발사업시행인가를 받은 두산기업의 협의수용에 응함에 있어 그 보상금액을 위 대지와 이 사건 건물부분으로 각 구별하여 기재하지 아니하고 그 총액을 금 2,450,000,000원으로 정하여" -/
+  f8 : w.contractedOn = some 19810415
+  /-- [s8] 원문: "폐업은 1981.4.30에 한것으로 신고한 사실" -/
+  f9 : w.closedOn = some 19810430
 
-theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransfer w := by
-  refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, Or.inl (by rw [hf.f6]; decide)⟩, Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩))⟩
+theorem holding (w : World) (hf : Findings w) : Supplied w ∧ NotBusinessTransfer w ∧ CausedBeforeClosure w := by
+  refine ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, Or.inl (by rw [hf.f6]; decide)⟩,
+    Or.inr (Or.inr (Or.inl ⟨by simp [hf.f6], hf.f7⟩)), _, _, hf.f8, hf.f9, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +61,12 @@ def model : World :=
     cause := some .expropriation
     actor := some .supplier
     date := 19810415
-    transfereeSameBusiness := some false }
+    transfereeSameBusiness := some false
+    contractedOn := some 19810415
+    closedOn := some 19810430 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

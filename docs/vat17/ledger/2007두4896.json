@@ -167,8 +167,9 @@
     {
      "name": "f3",
      "src": "s16",
-     "quote": "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것",
-     "prop": "w.servesUnitOnly = some true"
+     "quote": "이 사건 관리용역은 이 사건 사업장의 물류창고를 유지하고 운영하기 위한 것이므로 그로부터 발생한 이 사건 공통매입세액은 이 사건 사업장에만 귀속되는 것임이 분명하고",
+     "prop": "w.servesUnitOnly = some true",
+     "note": "물류창고가 이 사업장의 것이고 관리용역이 그 창고를 위한 것이라는 사실은 다투지 않았다. 다툰 것은 이 사업장만의 비율로 계산할지다."
     },
     {
      "name": "f4",
@@ -192,14 +193,19 @@
      "name": "a1",
      "src": "s16",
      "quote": "실지귀속만이 구분되지 아니한다는",
-     "prop": "w.indivisible"
+     "prop": "w.indivisible",
+     "disputed": false
     }
    ],
    "goal": "SmallExemptShare w",
    "proof": "exact ⟨hf.f1, hf.f2, ha.a1, hf.f3, hf.f4, 21304, hf.f5, by decide⟩",
    "doctrines_used": [
     "unit_ratio"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 판단한 것은 이 공통매입세액이 전액 공제되는지뿐이고(s16·s17), 목표의 규칙(제61조 제3항 제1호)이 정하는 것이 바로 전액 공제다. 세금계산서의 기재가 맞는지는 다른 쟁점(s9~s12)이다."
+   }
   }
  ]
 }

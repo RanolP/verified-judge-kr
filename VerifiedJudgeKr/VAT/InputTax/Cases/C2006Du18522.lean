@@ -88,16 +88,20 @@ namespace I3
 [s15] 원문: "위와 같은 원심의 사실인정과 판단은 정당한 것으로 수긍이 가고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "아성광고는 1998. 4. 1.부터 1998. 6. 30.까지" -/
   f1 : w.supplyPeriod = some 19981
-  /-- [s15] 원문: "아성광고로부터 1998. 7. 31. 자 매입세금계산서를" -/
-  f2 : w.writtenPeriod = some 19982
+  /-- [s15] 원문: "원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를, 세종애드컴으로부터 2000. 7. 24. 자 매입세금계산서를 각 교부받아" -/
+  f2 : w.issuedPeriod = some 19982
+  /-- [s15] 원문: "원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를" -/
+  f3 : w.issuedByNext10th = some false
+  /-- [s15] 원문: "1998. 6. 30.까지, 세종애드컴은 2000. 2. 1.부터 2000. 6. 30.까지 원고에게 각 광고용역을 제공하였는데, 원고는 아성광고로부터 1998. 7. 31. 자 매입세금계산서를" -/
+  f4 : w.issuedAfterPeriod = some true
 
-theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : WrongPeriod w := Or.inr (Or.inr ⟨_, _, hf.f1, hf.f2, by decide⟩)
-  simp [Barred, h]
+theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
+  refine ⟨Or.inr ⟨19981, 19982, Or.inl hf.f1, hf.f2, by decide⟩, ?_⟩
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, IssueSpecialExcused, hf.f3, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -105,10 +109,12 @@ theorem holding (w : World) (hf : Findings w) : Barred w := by
 def model : World :=
   { World.base with
     supplyPeriod := some 19981
-    writtenPeriod := some 19982 }
+    issuedPeriod := some 19982
+    issuedAfterPeriod := some true
+    issuedByNext10th := some false }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

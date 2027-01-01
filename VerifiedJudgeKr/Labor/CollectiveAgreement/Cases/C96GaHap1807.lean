@@ -74,8 +74,8 @@ structure Findings (w : World) : Prop where
   /-- [s15] 원문: "조합원 100명 중 78명이 참석하여 75명이 찬성한 가운데" -/
   f4 : w.yes = some 75
 
-theorem holding (w : World) (hf : Findings w) : MediationDone w := by
-  exact ⟨_, hf.f1, Or.inr ⟨by decide, hf.f2⟩⟩
+theorem holding (w : World) (hf : Findings w) : MajorityYes w ∧ MediationDone w := by
+  exact ⟨Or.inr ⟨100, 75, hf.f3, hf.f4, by decide⟩, _, hf.f1, Or.inr ⟨by decide, hf.f2⟩⟩
 
 #assert_no_extra_axioms holding
 

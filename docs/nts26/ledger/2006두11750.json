@@ -804,29 +804,53 @@
      "name": "f6",
      "src": "whole",
      "prop": "w.regime = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "b42",
-     "quote": "부과할 수 있는 날인 1997. 4. 1.",
-     "prop": "StartsOn w 19970401",
+     "name": "f7",
+     "src": "b44",
+     "quote": "1996 사업연도에 대한 과세표준 신고기한이 도래하기 이전인 1997. 1. 16.",
+     "prop": "19970116 < w.filingDue",
      "accepted": {
       "how": "affirmed",
       "src": "s16",
       "quote": "원심의 판단은 정당하고"
      },
-     "note": "원심이 인용한 제1심이 밝힌 기산일(rules_notes의 관례)."
+     "note": "신고기한이 1997. 1. 16.보다 뒤라는 사실만 옮겼다. 사업연도 말일을 적은 사실 구절이 없어 신고기한 날짜(제1심은 기산일을 1997. 4. 1.로 봄)는 쓰지 않는다. 7년 안이라는 결론에는 이것으로 충분하다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
     }
    ],
+   "assessments": [],
    "doctrines_used": [],
    "status": "proved",
    "model": "tax := .corporate\nfiledInTime := false\nassessed := 20031202\nfilingDue := 19970331",
    "same_case_doctrine": [],
    "goal": "Within w",
-   "proof": "exact within_of_seven w 19970401 ha.a1 hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (by decide)\n  (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ (by rw [hf.f3]; decide)",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl⟩,\n  ⟨startsOn_filing model 19970331 19970401 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)⟩⟩"
+   "proof": "have hs : StartsOn w (nextDay w.filingDue) := .filing hf.f4 (Or.inl hf.f5) (by simp [ReturnTax, hf.f1]) hf.f8\n  ⟨fun h => by simp [hf.f1] at h, fun h => by simp [hf.f1] at h⟩\nhave hlo : 19970116 < nextDay w.filingDue := Nat.lt_trans hf.f7 (lt_nextDay _)\nrefine within_of_seven w _ hs hf.f4 (Or.inl hf.f5) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) (Nat.le_of_lt hlo))\n  (by simp [Plain, hf.f6]) ⟨hf.f2, fun h => by simp [FilingExcused, hf.f1] at h⟩ ?_\nrw [hf.f3]\nexact Nat.lt_trans (by decide : 20031202 < 19970116 + 70000) (Nat.add_lt_add_right hlo _)",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl⟩",
+   "note": "쟁점은 주된 납세의무자에 대한 부과제척기간의 경과 여부(s15)다. 기산일이라는 판단(옛 a1)을 전제에서 빼고, 신고기한이 1997. 1. 16.보다 뒤라는 사실에서 기간 안임을 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "납세자가 법정신고기한내에 과세표준신고서를 제출하지 아니한 경우에는 당해 국세를 부과할 수 있는 날부터 7년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     }
+    ]
+   }
   },
   {
    "id": "2006두11750-2",
@@ -847,24 +871,47 @@
     },
     {
      "name": "f2",
-     "src": "s20",
-     "quote": "이 사건 부과처분은 이 사건 제2차 납세의무가 성립한 날로부터 5년이 경과하기 전에 이루어진 사실",
-     "prop": "w.assessed < w.secondaryArose + 50000",
-     "note": "성립일과 처분일의 날짜는 판결문에 없고, 성립일부터 5년이 지나기 전에 처분했다는 사실 인정(원심이 적법하게 확정한 사실)만 있다. 5년은 Rules의 관례대로 성립일을 넣어 센다."
+     "src": "b15",
+     "quote": "2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편, 같은 날 1차 부과처분과 동일한 사유로 원고 교회를 소외 회사의 1996년 귀속 법인세의 제2차 납세의무자로 지정하여 소외 회사의 위 체납세액을 부과·고지하는 이 사건 부과처분을 하였다",
+     "prop": "w.assessed = 20031202",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s20",
+      "quote": "원심이 적법하게 확정한 사실에 의하면"
+     }
+    },
+    {
+     "name": "f3",
+     "src": "b15",
+     "quote": "피고는 위 각 부과처분을 취소한 다음날인 2003. 12. 2. 소외 회사에 대하여 법인세 및 특별부가세 합계 1,214,606,320원(법인세 715,988,940원 + 특별부가세 498,617,380원, 1차 부과처분 세액보다 늘어난 이유는 위 세액에 포함된 가산세가 증가하였기 때문이다. 이하 ‘이 사건 체납세액’이라 한다)을 부과하는 한편",
+     "prop": "∃ d0 d1 d2, w.mains = [⟨d0, d1, true⟩, ⟨20031202, d2, false⟩]",
+     "accepted": {
+      "how": "affirmed",
+      "src": "s20",
+      "quote": "원심이 적법하게 확정한 사실에 의하면"
+     },
+     "note": "취소한 앞의 부과처분은 2001. 3. 2. 것이다(b12·b13). 그 날짜와 두 처분의 납부기한은 이 구절에 없어 d0·d1·d2로 열어 두었다."
     }
    ],
    "assessments": [],
    "goal": "Within w",
    "doctrines_used": [
-    "secondary_liability"
+    "secondary_liability",
+    "secondary_after_due",
+    "withdrawn_levy"
    ],
    "status": "proved",
-   "proof": "exact ⟨w.secondaryArose, 5, .secondary hf.f1, .secondary hf.f1, hf.f2⟩",
-   "model": "liable := .secondary",
-   "consistent_proof": "exact ⟨rfl, by decide⟩",
+   "proof": "obtain ⟨d0, d1, d2, hm⟩ := hf.f3\nhave hst : standing w = some ⟨20031202, d2, false⟩ := by simp [standing, hm]\nrefine ⟨_, 5, .secondary _ hf.f1 hst, .secondary hf.f1, ?_⟩\nrw [hf.f2]\nexact Nat.lt_of_lt_of_le (secondaryFrom_after w ⟨20031202, d2, false⟩).1 (Nat.le_add_right _ _)",
+   "model": "liable := .secondary\nassessed := 20031202\nmains := [⟨20010302, 20010331, true⟩, ⟨20031202, 20031231, false⟩]",
+   "consistent_proof": "exact ⟨rfl, rfl, ⟨20010302, 20010331, 20031231, rfl⟩⟩",
    "same_case_doctrine": [
+    "secondary_after_due",
     "secondary_liability"
-   ]
+   ],
+   "note": "'성립한 날로부터 5년이 경과하기 전에 이루어진 사실'(s20)은 법원의 비교라서 전제에서 빼고, 주된 부과처분과 이 사건 처분의 날짜(제1심이 인정하고 원심이 인용한 사실)에서 규칙으로 끌어냈다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

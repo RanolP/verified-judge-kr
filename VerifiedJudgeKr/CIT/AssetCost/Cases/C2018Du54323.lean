@@ -29,7 +29,7 @@ structure Findings (w : World) : Prop where
   f1 : w.method = .mergedAsset
   /-- [s10] 원문: "2012. 11. 30." -/
   f2 : w.era = some (eraOfDate 20121130)
-  /-- [s29] 원문: "원고가 승계한 이 사건 주식의 장부가액을 차감한 금액" -/
+  /-- [s29] 원문: "원고도 이 사건 주식을 쿠쿠홈시스의 기존 장부가액으로 승계하였으므로" -/
   f4 : w.officeBasis = some .predecessorBook
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/

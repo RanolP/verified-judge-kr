@@ -489,7 +489,7 @@
    ],
    "assessments": [],
    "model": "regime := .road\nrefRule := some .touching\nrefTouches := some true\nrefIsRoad := some false",
-   "note": "제1심 b10이 refTouches를, b12가 refIsRoad를 채웠다. 주로 다툰 것은 시행령 별표가 재산권·평등원칙에 어긋나는지이고(s10), 법원은 유효하다고 했다. 위헌·위법 여부는 규칙 밖이다. 사용 목적이 비슷할 필요가 없다는 해석은 이 판결이 스스로 세운 법리다.",
+   "note": "제1심 b10이 refTouches를, b12가 refIsRoad를 채웠다. 주로 다툰 것은 시행령 별표가 재산권·평등원칙에 어긋나는지이고(s10), 법원은 유효하다고 했다. 위헌·위법 여부는 규칙 밖이다. 사용 목적이 비슷할 필요가 없다는 해석은 이 판결이 스스로 세운 법리다. 2027-01 점검: 주로 다툰 것은 시행령 조항의 효력이고 결론(s11)도 그 조항이 유효하다는 것을 함께 말하는데, 목표는 기준 토지를 바르게 골랐다는 것만 말하므로 약한 목표로 표시했다.",
    "status": "proved",
    "doctrines_used": [
     "ref_touching"
@@ -498,7 +498,10 @@
     "ref_touching"
    ],
    "goal": "RefProper w",
-   "proof": "simp [RefProper, hf.f2, hf.f3, hf.f4]"
+   "proof": "simp [RefProper, hf.f2, hf.f3, hf.f4]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

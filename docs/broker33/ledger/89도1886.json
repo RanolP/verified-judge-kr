@@ -179,7 +179,10 @@
    "proof": "simp [Violation, hf.f1, hf.f3]",
    "same_case_doctrine": [
     "not_paper"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

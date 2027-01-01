@@ -282,7 +282,10 @@
    "note": "쟁점은 경매 취득 알선이 손해배상책임의 중개행위인지뿐이다. 공제책임의 나머지 요건 구절은 없다",
    "same_case_doctrine": [
     "auction_aid"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -287,7 +287,10 @@
    "model": "statutoryLimit := some 277051718\nentertainmentTotal := some 197767869\ndisallowedUnderDecreeSublimit := true",
    "same_case_doctrine": [
     "sublimit_void"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -119,12 +119,15 @@
     "scope_practised"
    ],
    "status": "proved",
-   "proof": "exact ⟨by simp [hf.f1], Or.inr (Or.inl ⟨hf.f1, hf.f2, by simp [hf.f3]⟩)⟩",
+   "proof": "exact ⟨by simp [hf.f1], Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, by simp [hf.f3]⟩)))⟩",
    "model": "scopeKind := some .positive\npractises := some false\nplansToPractise := some false",
    "same_case_doctrine": [
     "scope_practised"
    ],
-   "note": "실시하는 의장이 (가)호와 다르다는 것은 법원이 \"사실이 인정되고\"라고 적었고, 이를 다투었다는 말이 없어 사실로 받았다. 같은지의 평가가 섞여 있어 사람의 검토가 필요하다."
+   "note": "실시하는 의장이 (가)호와 다르다는 것은 법원이 \"사실이 인정되고\"라고 적었다. 2022후10418(s9)도 그 동일성은 실시하고 있는지라는 사실 확정의 문제라고 했으므로 사실로 받았다. 실시 가능성이 없다는 것은 \"아무런 입증이 없는바\"(s9)를 옮긴 것이다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

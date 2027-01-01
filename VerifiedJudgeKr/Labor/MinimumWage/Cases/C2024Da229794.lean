@@ -112,8 +112,9 @@ structure Assessments (w : World) : Prop where
   /-- [s65] 원문: "이 사건 소정근로시간 합의 중 소정근로시간 단축 부분이 무효인 이상" -/
   a1 : ClauseVoid w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursWrong w := by
-  exact ⟨ha.a1, Or.inl ⟨480, 960, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.special → HoursWrong w ∧ fallbackDayMin w = some 480 := by
+  have h : fallbackDayMin w = some 480 := by rw [fallbackDayMin, hf.f1]; rfl
+  exact fun hs => ⟨⟨ha.a1, hs, Or.inl ⟨480, 960, h, hf.f2, by decide⟩⟩, h⟩
 
 #assert_no_extra_axioms holding
 

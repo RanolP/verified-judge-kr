@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s16] 원문: "납세의무자별로 부담할 세액과 그 계산내역을 기재하지 않은 내용의 고지서" -/
   f3 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.perPerson, .heirs hf.f1 hf.f2, Or.inl hf.f3, h .perPerson⟩
 
 #assert_no_extra_axioms holding
 

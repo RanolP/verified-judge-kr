@@ -27,8 +27,8 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "1992. 10. 9. 항소를 취하" -/
-  f3 : w.litigationFinal = some 19921009
+  /-- [s15] 원문: "소송으로 나아가 판결로써 1992년도에 그 채권의 범위가 확정되었으며" -/
+  f3 : ∃ d, w.litigationFinal = some d ∧ Date.year d = 1992
   /-- [s8] 원문: "1990년 귀속 종합소득세" -/
   f4 : w.year = some 1990
   /-- [s8] 원문: "1990년 귀속 종합소득세" -/
@@ -40,7 +40,8 @@ structure Assessments (w : World) : Prop where
   a1 : w.disputeReasonable
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Struck w := by
-  exact Or.inl ⟨hf.f5, Or.inl ⟨19921009, Ref.disputed _ hf.f3 ha.a1, 1990, hf.f4, by decide⟩⟩
+  obtain ⟨d, hd, hy⟩ := hf.f3
+  exact Or.inl ⟨hf.f5, Or.inl ⟨d, Ref.disputed _ hd ha.a1, 1990, hf.f4, by omega⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +53,8 @@ def model : World :=
     disp := true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨⟨19921009, rfl, by decide⟩, rfl, rfl⟩, ⟨?_⟩⟩
+  simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

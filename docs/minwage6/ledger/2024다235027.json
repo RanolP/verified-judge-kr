@@ -231,9 +231,13 @@
    "same_case_doctrine": [
     "waiver_advance"
    ],
-   "goal": "WaiverVoid w",
-   "proof": "exact Or.inr (Or.inr (Or.inr hf.f1))",
-   "note": "확약서 작성 뒤에 생긴 부분에 관한 결론이다. 약정의 내용만 옮기고 무효라는 판단은 받지 않았다. 이 판결 자신의 법리로 증명했다."
+   "goal": "¬ w.special → WaiverVoid w",
+   "proof": "exact fun hs => Or.inr (Or.inr (Or.inr ⟨hf.f1, hs⟩))",
+   "note": "확약서 작성 뒤에 생긴 부분에 관한 결론이다. 약정의 내용만 옮기고 무효라는 판단은 받지 않았다. 이 판결 자신의 법리로 증명했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s28)이 바로 \"특별한 사정이 없는 한 무효\"라는 것이고 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

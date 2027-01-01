@@ -800,8 +800,8 @@
      "name": "f5",
      "src": "b55",
      "quote": "이 사건 제2토지는 일반재산이고, 그에 관하여 부과된 변상금은 2016. 4. 4.부터 2018. 12. 3.까지에 대한 것인바",
-     "prop": "w.useFrom = some 20160404 ∧ w.useTo = some 20181203",
-     "note": "쟁점 토지 가운데 제2토지에 변상금을 부과한 기간이다. 처분의 내용(b19)이고 무단점유라는 처분 이유는 옮기지 않았다.",
+     "prop": "w.useFrom = some 20160404",
+     "note": "쟁점 토지에 변상금을 부과한 기간의 첫날이다. 제2토지의 2016. 4. 4.이 가장 이르고, 제3토지의 부과 기간은 2018. 2. 28.이나 2018. 8. 14.부터여서(b20) 모두 인가 뒤다. 처분의 내용(b19)이고 무단점유라는 처분 이유는 옮기지 않았다.",
      "accepted": {
       "how": "undisturbed",
       "note": "원심이 제1심 이유를 인용했고(a15) 이 부분은 고치지 않았다. 상고이유는 행정재산인지, 점유할 지위가 있는지, 반환 주체가 누구인지였고(s9, s24, s27) 이 날짜는 다투어지지 않았다."
@@ -811,16 +811,22 @@
    "assessments": [],
    "doctrines_used": [
     "planned_transferee",
-    "justified_status"
+    "justified_status",
+    "justified_levy_void"
    ],
    "status": "proved",
    "model": "ground := some .plannedTransferee\nact := some .levySurcharge\napprovedOn := some 20160404\nuseFrom := some 20160404\nuseTo := some 20181203",
-   "note": "제1심 b15가 사업시행인가일(approvedOn)을, b55가 부과 대상 기간(useFrom)을 채워 점유 기간이 인가 때부터임이 섰다. 쟁점 토지 가운데 제2토지의 세계다. 양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 것은 대법원이 인정했다(s23). 그 법적 효과는 이 판결이 스스로 세운 법리다. 제1심은 일반재산이면 관리처분계획 인가·고시 뒤부터만 권원이 있다고 했으나(b50, b51) 그 판단은 쓰지 않았고, 대법원은 사업시행인가 때부터라고 했다(s14). 당연무효 판단은 증명에 들어 있지 않다.",
+   "note": "제1심 b15가 사업시행인가일(approvedOn)을, b55가 부과 대상 기간(useFrom)을 채워 점유 기간이 인가 때부터임이 섰다. 양도가 예정되었고 달리 정한 것이 없으며 실제로 양도되었다는 것은 대법원이 인정했다(s23). 그 법적 효과는 이 판결이 스스로 세운 법리다. 제1심은 일반재산이면 관리처분계획 인가·고시 뒤부터만 권원이 있다고 했으나(b50, b51) 그 판단은 쓰지 않았고, 대법원은 사업시행인가 때부터라고 했다(s14). 2027-01 점검: 결론(s24)대로 부과처분이 당연무효라는 것까지 증명하고, 제3토지의 기간도 인가 뒤임을 확인해 쟁점 토지 전부를 말하게 했다. 일반재산의 사업시행자에 관한 법리는 이 판결에만 있다.",
    "same_case_doctrine": [
+    "justified_levy_void",
     "planned_transferee"
    ],
-   "goal": "Excluded w",
-   "proof": "exact excluded_of_planned w hf.f3 hf.f1 hf.f4 hf.f5.1 (Nat.le_refl _)"
+   "goal": "w.special ≠ some true → LevyVoid w",
+   "proof": "intro hs\nexact ⟨hf.f2, justified_of_planned w hf.f3 hs hf.f1 hf.f4 hf.f5 (Nat.le_refl _)⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s24의 결론은 쟁점 토지에 관한 부과처분이 당연무효라는 것이고 목표도 그것이다. 법리(s14)가 유보한 사정 가운데 사용관계를 달리 정한 것이 없다는 것은 인정사실로 받았고(s23), 그 밖의 특별한 사정은 주장도 판단도 없다."
+   }
   }
  ],
  "lower_sources": [

@@ -217,12 +217,23 @@
     }
    ],
    "status": "proved",
-   "goal": "Omitted w",
-   "proof": "exact ⟨.basis, .core .basis (by decide) (fun _ h => by simp [BasisOmissible, hf.f2] at h), hf.f1⟩",
+   "goal": "(∀ c ∈ w.cureFacts, c = .ownKnowledge ∨ c = .lateSupply) → Unlawful w",
+   "proof": "intro h\nrefine ⟨.basis, .core .basis (by decide) (fun _ hb => by simp [BasisOmissible, hf.f2] at hb), Or.inl hf.f1, ?_⟩\nrintro ⟨c, hc, hx⟩\nrcases h c hc with rfl | rfl <;> exact hx",
    "model": "missing := [.basis]\ntax := some .commodity",
-   "doctrines_used": [],
-   "note": "원심판결 뒤의 보완통지(s28)는 가정형이라 옮기지 않았다. 판결이 배척한 것은 원심 뒤의 보완통지(s28·s29)이고 사전 서면은 말하지 않아 `Omitted`(고지서의 흠)까지만 증명한다. 빠진 사실: 사전 서면으로 보완되지 않았다는 인정·판단.",
-   "same_case_doctrine": []
+   "doctrines_used": [
+    "omission_unlawful",
+    "own_knowledge",
+    "late_supply"
+   ],
+   "note": "피고가 든 두 사정이 있어도 위법하다는 것까지 증명한다. 보완통지는 원심판결 뒤의 것이라(s28) 소송 계속 중의 보완에 든다.",
+   "same_case_doctrine": [
+    "omission_unlawful",
+    "own_knowledge"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 산출근거가 빠진 부과처분이 위법하다는 것이고, 피고가 든 치유 사정 둘(원고가 산출근거를 알았다 s15, 원심판결 뒤의 보완통지 s28·s29)로는 치유되지 않는다는 것까지 목표가 말한다. 다른 치유 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

@@ -240,12 +240,17 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "term_ends"
+   ],
    "model": "agreedEnd := some 19900518\next := some (.fixedUntil 19900818)\natDate := some 19900825",
-   "goal": "Lapsed w",
+   "goal": "LapsedSince w",
    "status": "proved",
-   "proof": "exact ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, by decide⟩))⟩",
-   "same_case_doctrine": []
+   "proof": "exact ⟨_, hf.f3, fun t h => ⟨t, rfl, Or.inl ⟨_, hf.f1, Nat.lt_of_lt_of_le (by decide) h⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, Nat.lt_of_lt_of_le (by decide) h⟩))⟩⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "90가합25783-2",

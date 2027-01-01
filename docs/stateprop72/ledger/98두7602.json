@@ -121,7 +121,10 @@
    "proof": "exact Or.inl hf.f1",
    "same_case_doctrine": [
     "lease_is_private"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "98두7602-2",
@@ -182,7 +185,10 @@
    "proof": "refine ⟨Or.inl hf.f1, hf.f2, ?_, ?_, ?_⟩\n· simp [Covered, hf.f1, hf.f3]\n· simp [Occupies, hf.f4]\n· simp [Unpermitted, hf.f5, ExpiryCovered, hf.f6]",
    "same_case_doctrine": [
     "levy_mandatory"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

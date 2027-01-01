@@ -154,7 +154,10 @@
    "note": "파기환송이지만 처벌할 수 없다는 법리(s9)로 유죄 판단이 틀렸다고 분명히 말했다",
    "same_case_doctrine": [
     "fee_must_be_paid"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

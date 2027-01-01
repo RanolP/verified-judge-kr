@@ -106,8 +106,9 @@
     {
      "name": "f1",
      "src": "s12",
-     "quote": "1992 내지 1995 사업연도의 법인세 부과처분을 취소한 이 사건 확정판결",
-     "prop": "w.event = .ruling .judgment"
+     "quote": "그 손금귀속시기만을 한 달씩 늦춘 피고의 손금귀속방법이 위법하다고 판단하여 1992 내지 1995 사업연도의 법인세 부과처분을 취소한 이 사건 확정판결",
+     "prop": "w.event = .ruling .otherPeriodTiming",
+     "note": "신고 당시의 사실관계를 바탕으로 했다는 점은 s7·s11에 있다."
     },
     {
      "name": "f2",
@@ -122,29 +123,21 @@
      "prop": "w.levy = .corporate"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s11",
-     "quote": "원고의 법인세 신고 당시의 사실관계를 바탕으로 그 손금귀속시기만을 달리 본 피고의 손금귀속방법이 위법하다고 판단하여 부과처분을 취소한 이 사건 확정판결은 법 제45조의2 제2항 제1호 소정의 판결에 포함되지 않는다고 봄이 상당하다",
-     "prop": "¬ w.aboutBasis"
-    },
-    {
-     "name": "a2",
-     "src": "s12",
-     "quote": "이 사건 확정판결은 1996 사업연도 법인세에 대한 관계에서 법 제45조의2 제2항 제5호, 시행령 제25조의2 제1호 내지 제4호 소정의 후발적 경정청구사유에도 해당하지 않는다고 봄이 상당하다",
-     "prop": "¬ w.similar"
-    }
-   ],
+   "assessments": [],
    "goal": "¬ SubsequentOk w",
    "doctrines_used": [
-    "ruling_meaning"
+    "timing_ruling"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nhave _ := hf.f3\napply not_subsequent_of_not_ground\nintro hg\nsimp only [Ground, hf.f1] at hg\nrcases hg with h | h\n· exact ha.a1 h.1\n· exact ha.a2 h.1",
-   "model": "event := .ruling .judgment\ntaxYear := some 1996\nlevy := .corporate",
-   "note": "법원은 사유 해당만 판단했다(파기환송). 사유로 든 사건이 확정판결이라는 점은 사실(f1)로, 그 판결이 '거래 또는 행위 등에 대하여 분쟁이 생겨 그에 관한 판결'이 아니라는 판단은 ¬ aboutBasis(a1)로, 시행령 제1호~제4호 사유에도 해당하지 않는다는 판단은 ¬ similar(a2)로 받았다. 판결(.ruling .judgment)에서 규칙이 남기는 시행령 사유는 제4호(Decree4 = similar ∧ AfterDue)뿐이다. a2의 구절은 엄밀히는 '제5호·시행령 각 호의 사유에 해당하지 않는다'(¬ Decree4)이고, 법원이 규정 내용에 비추어 사유의 성질을 판단한 것이라 준하는 사유가 아니라는 뜻(¬ similar)으로 옮겼다. 검토자가 볼 곳이다. 청구권자·청구일·판결 확정일 구절은 없다.",
-   "same_case_doctrine": []
+   "proof": "apply not_subsequent_of_not_ground\nsimp [Ground, hf.f1]",
+   "model": "event := .ruling .otherPeriodTiming\ntaxYear := some 1996\nlevy := .corporate",
+   "note": "법원은 사유 해당만 판단했다(파기환송). 전에는 \"제1호의 판결이 아니다\", \"제5호의 사유가 아니다\"라는 다툰 판단을 전제로 받았다. 이제는 확정판결이 무엇을 이유로 무엇을 취소했는지를 사실로 옮기고, 그런 판결이 제2항의 사유가 아니라는 것을 이 판결의 법리로 세웠다. 그 법리는 이 사건 유형에 관하여 이 판결만 말했다. 청구권자·청구일·판결 확정일 구절은 없다.",
+   "same_case_doctrine": [
+    "timing_ruling"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -165,7 +165,7 @@
    "court_conclusion": "lawful",
    "conclusion": {
     "src": "s14",
-    "quote": "부동산을 취득할 수 있는 권리의 양도가 아니라 부동산의 양도에 해당하고"
+    "quote": "구 소득세법 제104조 제1항 제3호 소정의 미등기 양도자산에 관한 중과세율을 적용하여야 한다"
    },
    "findings": [
     {
@@ -179,6 +179,18 @@
      "src": "s13",
      "quote": "원고는 소외 1에게 계약금 1억 원을 지급한 상태에서 2002. 6. 8. 소외 2와 사이에 이 사건 토지를 대금 24억 원에 매도한다는 내용의 부동산 매매계약을 체결하고",
      "prop": "w.asset = some .unpaidPurchase"
+    },
+    {
+     "name": "f3",
+     "src": "s13",
+     "quote": "소외 3으로부터 잔금 21억 원을 지급받아 소외 1에게 그중 7억 원을 제1 매매계약에 기한 잔금으로 지급하였고",
+     "prop": "w.vendorPaidInFull = true"
+    },
+    {
+     "name": "f4",
+     "src": "s14",
+     "quote": "원고 명의의 소유권이전등기를 하지 아니한 채 곧바로 소외 3에게 소유권이전등기를 마쳐 주었으므로",
+     "prop": "w.selfRegistered = some false"
     }
    ],
    "assessments": [
@@ -186,20 +198,27 @@
      "name": "a1",
      "src": "s14",
      "quote": "원고가 계속하여 제1 매매계약상 권리의무관계 내지 매수인의 지위를 그대로 유지하고 있었던",
-     "prop": "w.keptBuyerPosition"
+     "prop": "w.keptBuyerPosition",
+     "disputed": true
     }
    ],
-   "goal": "LandItem w",
+   "goal": "LandItem w ∧ ¬ RightItem w ∧ (w.exemptUnregistered ≠ some true → UnregisteredAsset w)",
    "doctrines_used": [
-    "buyer_position"
+    "buyer_position",
+    "unregistered_possible"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inr ⟨7006, hf.f1, by omega⟩, Or.inr (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))⟩",
-   "model": "lawBefore := some 7006\nasset := some .unpaidPurchase\nkeptBuyerPosition := True",
+   "proof": "have hl : LandItem w := ⟨Or.inr ⟨7006, hf.f1, by omega⟩, Or.inr (Or.inr (Or.inr ⟨hf.f2, ha.a1⟩))⟩\nrefine ⟨hl, ?_, fun he => ⟨Or.inr ⟨7006, hf.f1, by omega⟩, ⟨7006, hf.f1, by omega⟩, Or.inl hl, hf.f3, hf.f4, he⟩⟩\nintro h\nsimp [RightItem, hf.f2] at h",
+   "model": "lawBefore := some 7006\nasset := some .unpaidPurchase\nkeptBuyerPosition := True\nvendorPaidInFull := true\nselfRegistered := some false",
    "same_case_doctrine": [
-    "buyer_position"
+    "buyer_position",
+    "unregistered_possible"
    ],
-   "note": "결론의 분류(권리가 아니라 부동산의 양도)만 증명한다. 권리 양도여도 Taxable은 성립하므로 Taxable은 쟁점을 가르지 못한다. 미등기 중과세율은 이 영역 규칙 밖이다."
+   "note": "권리가 아니라 부동산의 양도라는 것과 미등기양도자산이라는 것까지 증명한다. 매수인의 지위를 유지했다는 판단(a1)이 원심과 갈린 다툰 점이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 결론은 부동산을 취득할 수 있는 권리가 아니라 부동산의 양도이고 미등기 양도자산의 중과세율을 적용해야 한다는 것이며 목표가 둘을 다 말한다. 목표의 가정(대통령령이 정하는 제외 자산이 아니다)에 해당하는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

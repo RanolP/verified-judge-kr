@@ -20,7 +20,9 @@ namespace I2
 ## 쟁점 90누6972-2 — hold-out(사후 검증)
 
 법원의 결론: 재화의 공급이 아니다
-[s15] 원문: "기부채납한 것은 용역의 공급에 해당함에도"
+[s15] 원문: "원심이 재화의 공급으로 본 것은 잘못이라고 하겠으나"
+
+이 판결이 스스로 세운 법리로 증명함: public_facility_vesting
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
@@ -31,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.cause = some .donation
   /-- [s9] 원문: "1989.3. 서울특별시에 기부채납하였고" -/
   f3 : 19890301 ≤ w.date ∧ w.date ≤ 19890331
-  /-- [s14] 원문: "도시계획사업시행자로서 설치한" -/
+  /-- [s14] 원문: "도시계획법 제24조 제1항에 의하여 도시계획사업시행자로서 설치한" -/
   f4 : w.publicProject = some .urbanPlan
   /-- [s14] 원문: "도시계획사업시행자로서 설치한 공공시설임이 기록상 명백하므로" -/
   f5 : w.newPublicFacility = some true

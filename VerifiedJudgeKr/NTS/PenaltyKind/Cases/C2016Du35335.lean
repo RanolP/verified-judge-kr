@@ -65,7 +65,7 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: heavyIsRate
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s22] 원문: "과소신고가산세 부과 부분" -/
   f1 : w.kind = some .underReport
@@ -73,6 +73,8 @@ structure Findings (w : World) : Prop where
   f2 : w.payment = .falseInvoiceCredit
   /-- [s10] 원문: "세금계산서상의 공급자와 실제 공급자가 다르게 기재된 ‘사실과 다른 세금계산서’에 해당하고" -/
   f3 : w.falseInvoice = some true
+  /-- [s21] 원문: "2010년 제1기분은 37,047,925원(과소신고세액 370,479,250원 × 10%), 2010년 제2기분은 28,089,499원(경남상사와 관련된 과소신고세액 280,894,991원 × 10%)" -/
+  f4 : w.underTaxes = some [370479250, 280894991]
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
@@ -81,8 +83,8 @@ structure Assessments (w : World) : Prop where
   /-- [s10] 원문: "이를 알지 못한 데에 과실이 없다고 보기 어렵다" -/
   a2 : ¬ w.innocentBuyerShown
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Imposable w ∧ ¬ HeavyLawful w := by
-  refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3)⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OrdinaryPartLawful w [37047925, 28089499] := by
+  refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3), _, hf.f4, by decide⟩
   simp [Imposable, hf.f1, UnderBreach, FalseCreditDenied, hf.f2, ha.a2]
 
 #assert_no_extra_axioms holding
@@ -92,10 +94,11 @@ def model : World :=
   { World.base with
     kind := some .underReport
     payment := .falseInvoiceCredit
-    falseInvoice := some true }
+    falseInvoice := some true
+    underTaxes := some [370479250, 280894991] }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

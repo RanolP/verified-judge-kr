@@ -157,7 +157,11 @@
    "proof": "exact by simp only [GroundMet, hf.f1]; exact Or.inr hf.f2",
    "same_case_doctrine": [
     "sign_and_seal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s12~s14가 판단한 것은 날인만 빠뜨린 것이 업무정지사유에 해당하는지뿐이고, 처분 전체의 당부(재량권 일탈·남용)는 상고이유 3(s15~s18, 쟁점 2)에서 따로 판단하였다"
+   }
   },
   {
    "id": "2008두16698-2",

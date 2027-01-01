@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f2 : w.rescindedOn = some 19840115
 
 theorem holding (w : World) (hf : Findings w) : GiftClaimSurvivesRescission w := by
-  exact ⟨19831231, 19840115, hf.f1, hf.f2, by decide⟩
+  exact ⟨19831231, 19840115, hf.f1, hf.f2, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 

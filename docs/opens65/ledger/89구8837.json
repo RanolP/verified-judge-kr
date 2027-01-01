@@ -170,10 +170,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s10",
-     "quote": "이를 재직기간에 합산하여줄 것을 신청하였는바",
-     "prop": "w.service = some .prior",
-     "note": "1960. 1. 1.~1961. 7. 31.의 재직기간에 대한 제23조 제2항의 합산신청이다."
+     "src": "s25",
+     "quote": "이 사건 재직기간의 합산 및 소급재직기간통산신청",
+     "prop": "w.service = some .prior ∨ w.service = some .retroactive",
+     "note": "1960. 1. 1.~1961. 7. 31.은 제23조 제2항의 합산(s10), 1948. 8. 15.~1959. 12. 31.은 부칙 제7조 제2항의 소급통산(s8, s9)을 신청했다. 어느 쪽이든 같은 결론이라는 뜻으로 적었다."
     },
     {
      "name": "f2",
@@ -197,16 +197,21 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "apply_in_office"
+    "apply_in_office",
+    "apply_in_office_retro"
    ],
    "model": "service := some .prior\ninOfficeAtApplication := some false\nexit := some (.actual 19881231)\nappliedOn := some 19890329",
-   "note": "옮긴 것은 제23조 제2항의 합산 부분이다. 부칙 제7조 제2항의 소급통산(1948. 8. 15.~1959. 12. 31.) 부분은 어휘에 없어 옮기지 못했으나 법원은 같은 이유로 판단했다.",
+   "note": "합산과 소급통산 두 신청 모두에 대한 결론이다. 법원은 둘을 같은 이유로 거부할 수 있다고 했다(s23~s25).",
    "goal": "¬ Counted w",
    "status": "proved",
-   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h\nrcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩\n· cases h\n· rw [hf.f4] at ha\n  cases ha\n  exact absurd h (by decide)",
+   "proof": "intro h\nrcases hf.f1 with hs | hs\n· simp only [Counted, hs, PriorCounted, ProperlyApplied, hf.f2] at h\n  rcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩\n  · cases h\n  · rw [hf.f4] at ha\n    cases ha\n    exact absurd h (by decide)\n· simp [Counted, hs, RetroCounted, hf.f2] at h",
    "same_case_doctrine": [
-    "apply_in_office"
-   ]
+    "apply_in_office",
+    "apply_in_office_retro"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

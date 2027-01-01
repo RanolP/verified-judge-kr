@@ -119,7 +119,10 @@
    "note": "공소제기 전에 회수된 수표 5장을 본다. 제2조 제4항은 제2항·제3항의 죄에만 적용되고 판결문은 둘 중 어느 것인지 적지 않아 선언(∨)으로 옮겼다.",
    "same_case_doctrine": [
     "recovery_by_accomplice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -66,7 +66,7 @@ structure Assessments (w : World) : Prop where
   a1 : w.worker
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inr ⟨_, .old, _, hf.f1, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr hf.f3, by decide, by decide⟩⟩
+  exact ⟨Or.inr ha.a1, Or.inr ⟨_, .old, _, hf.f1, Or.inl ⟨_, hf.f2, by decide⟩, Or.inr hf.f3, by decide, by decide⟩⟩
 
 #assert_no_extra_axioms holding
 

@@ -167,7 +167,11 @@
    "model": "comprehensiveTransfer := some true\ntransferredOn := some 20071115\nreturnFiledOn := some 20071024",
    "same_case_doctrine": [
     "vat_prelim_fixes"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론(s12)은 제2차 납세의무를 부담한다는 것인데 양도인의 재산으로 충당하고도 부족하다는 사실이 대법원·원심·제1심 어디에도 없다. 시기와 포괄승계 요건까지만 증명한다."
   },
   {
    "id": "2010두3428-2",
@@ -182,14 +186,14 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s17",
-     "quote": "2007. 11. 15. 이 사건 사업을 양수한",
+     "src": "s12",
+     "quote": "원고는 2007. 11. 15. 주식회사 프리머스화정",
      "prop": "w.transferredOn = some 20071115"
     },
     {
      "name": "f2",
-     "src": "s17",
-     "quote": "이 사건 가산세에 대한 부과처분이 이루어진 2007. 12. 5.",
+     "src": "s12",
+     "quote": "피고는 2007. 12. 5. 프리머스에 이 사건 부가가치세 및 그에 대한 납부불성실가산세 401,400원",
      "prop": "w.imposedOn = some 20071205"
     }
    ],
@@ -198,12 +202,16 @@
    "goal": "¬ TransfereeLiable w .unpaidPenalty",
    "proof": "rintro ⟨⟨_, t, ht, hx⟩, _⟩\ncases hx with\n| penalty d hd hle =>\n  rw [hf.f1] at ht\n  rw [hf.f2] at hd\n  injection ht with ht\n  injection hd with hd\n  subst ht hd\n  exact absurd hle (by decide)",
    "doctrines_used": [
-    "vat_prelim_fixes"
+    "penalty_by_assessment"
    ],
    "model": "transferredOn := some 20071115\nimposedOn := some 20071205",
    "same_case_doctrine": [
-    "vat_prelim_fixes"
-   ]
+    "penalty_by_assessment"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s17)은 이어서 이 부분 처분이 당연무효라고 한다. 하자가 중대하고 명백하다는 판단은 이 목표가 다루지 않아 약한 목표로 둔다."
   },
   {
    "id": "2010두3428-3",
@@ -218,14 +226,14 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s17",
-     "quote": "2007. 11. 15. 이 사건 사업을 양수한",
+     "src": "s12",
+     "quote": "원고는 2007. 11. 15. 주식회사 프리머스화정",
      "prop": "w.transferredOn = some 20071115"
     },
     {
      "name": "f2",
-     "src": "s17",
-     "quote": "납부고지에서 정한 납부기한인 2007. 12. 31.",
+     "src": "s12",
+     "quote": "납부기한을 2007. 12. 31.로 정한 사실",
      "prop": "w.paymentDueOn = some 20071231"
     }
    ],
@@ -233,9 +241,17 @@
    "status": "proved",
    "goal": "¬ TransfereeLiable w .surcharge",
    "proof": "rintro ⟨⟨_, t, ht, hx⟩, _⟩\ncases hx with\n| surcharge d hd hle =>\n  rw [hf.f1] at ht\n  rw [hf.f2] at hd\n  injection ht with ht\n  injection hd with hd\n  subst ht hd\n  exact absurd hle (by decide)",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "surcharge_arises"
+   ],
    "model": "transferredOn := some 20071115\npaymentDueOn := some 20071231",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "surcharge_arises"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s17)은 이어서 이 부분 처분이 당연무효라고 한다. 하자가 중대하고 명백하다는 판단은 이 목표가 다루지 않아 약한 목표로 둔다."
   }
  ]
 }

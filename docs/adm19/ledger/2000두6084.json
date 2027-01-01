@@ -147,7 +147,8 @@
    "assessments": [],
    "doctrines_used": [
     "refusal_again",
-    "refusal_needs_application"
+    "refusal_needs_application",
+    "release_refusal"
    ],
    "model": "act := some .refusalReply\nrequest := some .seizureRelease\nclaimsOwnership := some true\nnewApplication := some true\nrefused := some true",
    "status": "proved",
@@ -157,7 +158,18 @@
    "same_case_doctrine": [
     "refusal_again",
     "refusal_needs_application"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세징수법",
+      "article": "제53조 제1항",
+      "quote": "국세징수법 제53조 제1항 각 호가 정하는 압류해제사유가 발생한 경우 세무서장은 압류를 해제하여야 하는 것으로서",
+      "via": "2000두6084 s12"
+     }
+    ]
+   }
   }
  ]
 }

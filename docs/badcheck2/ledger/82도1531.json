@@ -120,7 +120,12 @@
    "model": "faceDate := some .blank",
    "note": "제1심판결 별지 제1목록 제51순위 수표 1매. 원심을 파기환송하면서 법리오해 또는 심리미진이라고 했으나, 발행일이 백지인 채 제시된 이 수표에는 죄가 되지 않는다고 말했으므로 불성립으로 옮겼다.",
    "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "date_needed"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

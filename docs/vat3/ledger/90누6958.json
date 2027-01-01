@@ -109,13 +109,28 @@
    "assessments": [],
    "model": "supplier := some .subject\nrunsSameLine := true",
    "doctrines_used": [
-    "self_supply"
+    "self_supply",
+    "collection_irrelevant"
    ],
    "status": "proved",
-   "goal": "Liable w",
-   "proof": "exact Or.inl ⟨Supplies.own hf.f1, InBusiness.sameLine hf.f2⟩",
-   "note": "다툼은 거래징수를 못 한 사정과 상대방 오인이 납세의무자를 바꾸는지다. 조문(구 제2조 제1항)이 거래징수를 요건으로 두지 않아 규칙에 그 필드가 없다. 도매·소매업 경영은 다투어지지 않은 직업 사실로 보았다.",
-   "same_case_doctrine": []
+   "goal": "LiableRegardless w",
+   "proof": "exact fun _ => Or.inl ⟨Supplies.own hf.f1, InBusiness.sameLine hf.f2⟩",
+   "note": "다툼은 거래징수를 못 한 사정과 상대방 오인이 납세의무자를 바꾸는지다. 전에는 규칙이 거래징수를 말하지 않아 증명이 다툰 점을 비켜 갔으므로, 거래징수를 했든 못 했든 납부의무가 있다는 목표로 바꿨다. 도매·소매업 경영은 다투지 않은 직업 사실이다.",
+   "same_case_doctrine": [
+    "collection_irrelevant"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론은 사업자인 원고에게 부가가치세의 납부의무가 있다는 것이고, 다툰 점(거래징수를 못 한 이유가 납세의무자를 바꾸는지)도 목표에 있다. 세액은 다투지 않았다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제2조 제1항",
+      "quote": "사업상 독립적으로 재화 및 용역을 공급하는 자(사업자)를 부가가치세 납세의무자로 하고 있으므로",
+      "via": "90누6958 s8"
+     }
+    ]
+   }
   }
  ]
 }

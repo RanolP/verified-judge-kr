@@ -588,7 +588,8 @@
      "src": "s65",
      "quote": "이 사건 소정근로시간 합의 중 소정근로시간 단축 부분이 무효인 이상",
      "prop": "ClauseVoid w",
-     "note": "효력은 쟁점 2에서 따로 판단이 끝났고, 여기서는 종전 16시간을 그대로 쓸 수 있는지만 다툰다."
+     "note": "효력은 쟁점 2에서 따로 판단이 끝났고, 여기서는 종전 16시간을 그대로 쓸 수 있는지만 다툰다.",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -598,9 +599,12 @@
    "status": "proved",
    "model": "priorDayMin := some 960\nassertedDayMin := some 960\nsham := True",
    "consistent_proof": "refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, ClauseVoid]",
-   "goal": "HoursWrong w",
-   "proof": "exact ⟨ha.a1, Or.inl ⟨480, 960, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩",
-   "same_case_doctrine": []
+   "goal": "¬ w.special → HoursWrong w ∧ fallbackDayMin w = some 480",
+   "proof": "have h : fallbackDayMin w = some 480 := by rw [fallbackDayMin, hf.f1]; rfl\nexact fun hs => ⟨⟨ha.a1, hs, Or.inl ⟨480, 960, h, hf.f2, by decide⟩⟩, h⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2024다229794-4",

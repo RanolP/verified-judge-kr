@@ -20,7 +20,7 @@ namespace I1
 ## 쟁점 99두9247-1 — 보정용
 
 법원의 결론: 재화의 공급이 아니다
-[s9] 원문: "국외에서의 인도시점을 이 사건 원단의 공급시기로 하여"
+[s9] 원문: "이 사건 원단의 선적일을 공급시기로 하여 신고하지 아니하였다는 이유를 들어 영세율 과세표준 신고 불성실 가산세를 부과한 것은 위법하다고 판단한 것은 정당하고"
 
 이 판결이 스스로 세운 법리로 증명함: consignment_no_transfer
 -/
@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s9] 원문: "임가공을 목적으로 이 사건 원단을 수출하여" -/
   f2 : w.cause = some .materialsToProcessor
 
-theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by
-  exact not_supplied_of_cause hf.f2 (by simp [TransferCause])
+theorem holding (w : World) (hf : Findings w) : ¬ Transferred w := by
+  exact not_transferred_of_by hf.f2 (by simp [TransferredBy, TransferCause])
 
 #assert_no_extra_axioms holding
 

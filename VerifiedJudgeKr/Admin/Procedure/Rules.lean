@@ -45,16 +45,18 @@ inductive Act
   | command
   /-- 영업자 지위승계 신고의 수리. -/
   | successionAccept
-  /-- 신청에 대한 거부·반려로, 그 거부가 신청인의 권익을 직접 제한한다고 볼 "특별한 사정"이 판결문에 적혀 있지 않은 것.
-  적혀 있지 않다는 뜻일 뿐 그런 사정이 없다고 법원이 인정했다는 뜻이 아니다. 이 값으로 증명하면 그 생략을 `note`에 적는다. -/
+  /-- 신청에 대한 거부·반려. 그 거부가 신청인의 권익을 직접 제한한다고 볼 "특별한 사정"이 있는지는 `World.specialRefusal`이 말한다.
+  판결문에 그런 사정이 적혀 있지 않다는 것만으로 없다고 적지 않는다. -/
   | refusal
   /-- 신청에 대한 거부·반려로, 그런 "특별한 사정"이 판결문에 적혀 있는 것(누가 주장했든 법원이 살핀 것이면 든다). -/
   | refusalSpecial
-  /-- 고시·공고의 방법으로 하는 처분 가운데 (1) 불특정 다수인을 상대로 하는 것, 또는 (2) 도로구역의 결정·변경처럼 법령이
-  고시로 하고 그 도면을 일반인이 열람하게 한 것. (2)를 (1)과 한 값으로 묶은 것은 이 규칙의 분류다: 2007두1767은
-  "불특정 다수인"이라고 말하지 않고, 당사자는 처분의 직접 상대방이라는 것과 고시·열람을 들어 같은 결론을 냈다.
-  특정인에게 한 처분을 고시로 알린 것은 여기에 들지 않는다. -/
+  /-- 고시·공고의 방법으로 불특정 다수인을 상대로 하는 처분. 특정인에게 한 처분을 고시로 알린 것은 여기에 들지 않는다.
+  상대가 불특정 다수인인지가 평가이면 이 값을 쓰지 않는다. -/
   | generalNotice
+  /-- 건강보험 요양급여의 상대가치점수나 적용기준·방법을 정한 고시를 개정한 것(사실: 무슨 고시를 고쳤는지). -/
+  | benefitStandardNotice
+  /-- 도로법에 따라 도로구역을 결정·변경한 것. 고시로 하고 그 도면을 일반인이 열람하게 한다(구 도로법 제25조 제3항). -/
+  | roadZone
   /-- 신청 내용을 모두 그대로 인정하는 처분. -/
   | grant
   /-- 처분이 아니라 계약 당사자로서 한 의사표시(공법상·사법상 계약의 해지 등). 처분인지 계약상 의사표시인지가 다툼이면
@@ -276,6 +278,13 @@ structure World where
   isMinor : Prop
   /-- [평가] 처분의 방식에 관하여 다른 법령등에 특별한 규정이 있다. -/
   isSpecialForm : Prop
+  -- 2027-01에 더한 필드
+  /-- [평가] 신청에 대한 거부(`act = .refusal`)가 직접 신청인의 권익을 제한한다고 볼 특별한 사정이 있다. -/
+  specialRefusal : Prop := False
+  /-- 처분의 전제사실을 증명한다고 든 재판(여럿이면 마지막 것)이 확정된 날. -/
+  provenUntil : Option Date := none
+  /-- 처분의 전제가 되는 사실(처분 사유)이 어느 때의 사실인지. 처분 당시의 상태를 이유로 한 처분이면 처분일이다. -/
+  premiseAt : Option Date := none
 
 /-- `YYYYMMDD` 날짜의 일련번호(그레고리력). 일수 차이를 구하는 데만 쓴다. -/
 def dayNum (d : Date) : Nat :=
@@ -295,14 +304,14 @@ def InForce (w : World) : Prop :=
 
 /-- 제3조 제2항과 시행령 제2조에 따라 적용이 제외된다.
 * 제1호~제6호·제8호는 분야만으로 제외된다.
-* [법리] 제9호의 분야라도 그 전부가 아니라, 성질상 절차를 거치기 곤란하거나 불필요한 처분과 행정절차에 준하는
+* [법리 item9_partial] 제9호의 분야라도 그 전부가 아니라, 성질상 절차를 거치기 곤란하거나 불필요한 처분과 행정절차에 준하는
   절차를 거치도록 하는 처분만 제외된다(2006두20631).
-* [법리] 직위해제는 잠정적인 처분이고 처분사유 설명서와 소청 등 의견진술이 보장된 심사가 그 처분에 관한 법령에 있어
+* [법리 service_equivalent] 직위해제는 잠정적인 처분이고 처분사유 설명서와 소청 등 의견진술이 보장된 심사가 그 처분에 관한 법령에 있어
   준하는 절차가 있는 것이다(2012두26180). 임용 취소 같은 다른 인사 처분에는 넓히지 않는다(2008두16155 참조).
 * [법리 duty_relief] 군인사법상 장교의 보직해임도 잠정적이고 가처분적인 조치이고, 법령이 심의위원회의 의결, 사전 통보, 소명 기회,
   의결 내용의 서면 통보를 정하고 있어(군인사법 제17조 제3항, 시행령 제17조의5) 제외된다(2012두5756 s13~s15).
-* [법리] 시행령 제2조 제8호의 교육·훈련에는 학생의 신분을 박탈하는 퇴학처분이 들지 않는다(2016두33339).
-* [법리] 공정거래위원회의 의결을 거치는 사항은 그 자체로 제외된다(2000두10212). -/
+* [법리 expulsion_not_education] 시행령 제2조 제8호의 교육·훈련에는 학생의 신분을 박탈하는 퇴학처분이 들지 않는다(2016두33339).
+* [법리 fair_trade] 공정거래위원회의 의결을 거치는 사항은 그 자체로 제외된다(시행령 제2조 제6호; 2000두10212, 2002두6965). -/
 def ExcludedSubject (w : World) : Prop :=
   match w.subject with
   | .general | .draftOther => False
@@ -323,19 +332,22 @@ def Covered (w : World) : Prop :=
 /-! ## 의무를 부과하거나 권익을 제한하는 처분, 당사자등 -/
 
 /-- 제21조 제1항·제22조 제3항의 "의무를 부과하거나 권익을 제한하는 처분"이다.
-* [법리] 신청에 대한 거부는 특별한 사정이 없는 한 아직 권익이 주어지지 않은 상태여서 들지 않는다(2003두674).
-  특별한 사정이 적힌 거부(`refusalSpecial`)는 어느 쪽인지 규칙이 정하지 않고 법원의 평가(`otherAdverse`)를 받는다.
-* [법리] 불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 들지 않는다(2012두7745).
-  도로구역의 결정·변경 고시도 그 대상이 아니다(2007두1767. 이 판결의 이유는 행정절차법의 당사자가 처분의 직접
-  상대방이라는 것과, 고시로 하고 도면을 일반인이 열람하게 한 것이다).
-* [법리] 영업자 지위승계 신고의 수리는 종전 영업자의 권익을 제한한다(2001두7015).
-* [법리] 총장 임용제청에서 제외한 것은 제외된 후보자에 대한 불이익처분이다(2016두57564 s21). -/
+* [법리 refusal_not_adverse] 신청에 대한 거부는 특별한 사정(`specialRefusal`)이 없는 한 아직 권익이 주어지지 않은 상태여서
+  들지 않는다(2003두674, 2014두1628, 2017두38874). 특별한 사정이 적힌 거부(`refusalSpecial`)는 어느 쪽인지 규칙이 정하지 않고
+  법원의 평가(`otherAdverse`)를 받는다.
+* [법리 general_notice] 불특정 다수인을 상대로 고시로 하는 처분은 의견제출의 상대방을 특정할 수 없어 들지 않는다. 건강보험
+  요양급여의 상대가치점수나 적용기준을 정한 고시의 개정이 이에 든다(2012두7745 s20·s21·s23, 2024두45788 s31).
+* [법리 road_zone_notice] 도로구역의 결정·변경 고시도 그 대상이 아니다(2007두1767 s20~s23). 이 판결은 "불특정 다수인"이라고 말하지
+  않고, 행정절차법의 당사자가 처분의 직접 상대방이라는 것과, 고시로 하고 도면을 일반인이 열람하게 한 것을 들었다.
+* [법리 succession] 영업자 지위승계 신고의 수리는 종전 영업자의 권익을 제한한다(2001두7015).
+* [법리 nomination_reason] 총장 임용제청에서 제외한 것은 제외된 후보자에 대한 불이익처분이다(2016두57564 s21). -/
 def Adverse (w : World) : Prop :=
   match w.act with
   | .licenseRevocation | .statusLoss | .postSuspension | .benefitWithdrawal | .suspension | .moneyOrder | .command
   | .dutyRelief | .nominationExclusion => True
   | .successionAccept => w.person = .formerOperator
-  | .refusal | .generalNotice | .grant | .contractual => False
+  | .generalNotice | .benefitStandardNotice | .roadZone | .grant | .contractual => False
+  | .refusal => w.specialRefusal
   | .refusalSpecial | .other => w.otherAdverse
 
 /-- 당사자등이다(제2조 제4호): 직접 상대방과 참여하게 한 이해관계인. [법리] 지위승계 수리의 종전 영업자는
@@ -346,14 +358,21 @@ def Party (w : World) : Prop :=
 
 /-! ## 의견청취를 하지 않아도 되는 사유: 제21조 제4항, 제22조 제4항 -/
 
+/-- 처분의 전제가 되는 사실이 재판 등으로 객관적으로 증명되었다(제21조 제5항, 시행령 제13조 제2호의 문언). 재판은 그것이 확정된
+뒤의 사실을 증명하지 못하므로, 전제사실이 확정 뒤의 상태이면 증명된 것이 아니다. 이 점은 문언을 그대로 적용한 것이고,
+2017두66602 s41·s42도 확정 뒤 처분 당시까지의 시간 간격을 들어 같은 결론을 냈다. -/
+def PremiseProven (w : World) : Prop :=
+  w.allFactsByJudgment = true ∧ ∀ u p, w.provenUntil = some u → w.premiseAt = some p → p ≤ u
+
 /-- 든 사정이 제21조 제4항의 사유가 된다.
-[법리] 예외는 해당 처분의 성질에 비추어 판단하고, 통지서의 반송·불출석(2000두3337), 위반사실의 시인이나 사전통지
-이전의 진술 기회(2016두63224), 협약의 배제 조항(2002두8350), 보상금을 노린 공사 강행의 우려(2004두1254)는
+[법리 exception_by_nature] 예외는 해당 처분의 성질에 비추어 판단하고, 통지서의 반송·불출석(2000두3337),
+[법리 admitted_no_exception] 위반사실의 시인이나 사전통지 이전의 진술 기회(2016두63224), [법리 agreement_no_exception] 협약의 배제
+조항(2002두8350), [법리 rush_no_exception] 보상금을 노린 공사 강행의 우려(2004두1254)는
 예외가 되지 않는다. 다만 마지막 것은 시행령 제13조 제3호(2014. 7. 29. 시행: 미리 알려져 공익을 해칠 우려)가 생기기 전의
-판결이라, 그 뒤 처분에서는 성질에 관한 평가(`natureUseless`)를 받는다. 사전통지를 받지 않겠다는 의사표시도 같다(2025두35466).
-* [법리] 전제사실이 재판 등으로 증명되었다는 사유(시행령 제13조 제2호)는 의견청취가 처분 여부나 수위에 영향을 줄 수
+판결이라, 그 뒤 처분에서는 성질에 관한 평가(`natureUseless`)를 받는다. 사전통지를 받지 않겠다는 의사표시도 같다([법리 refused_notice_no_exception] 2025두35466).
+* [법리 facts_proven_scope] 전제사실이 재판 등으로 증명되었다는 사유(시행령 제13조 제2호)는 의견청취가 처분 여부나 수위에 영향을 줄 수
   없는 경우만 뜻한다. 일부 사실만 증명되었거나 처분 여부·수위가 달라질 수 있으면 들지 않는다(2017두66602).
-* [법리] 법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(99두5443). 당시의
+* [법리 amount_fixed] 법령에 따라 금액이 당연히 정해지는 납부 명령은 의견진술의 기회를 주지 않아도 된다(99두5443). 당시의
   시행령 제13조 제5호는 금액산정에 재량의 여지가 없거나 요율이 명확할 것만 요구했다. 그 조는 2008. 12. 24. 삭제되었다가
   2014. 7. 29. 다시 생겼고, 이때부터 제5호는 법령이 정한 요건에 해당함이 명백할 것도 요구하므로 그 뒤의 처분에는
   `dutyClear`를 더 받는다. 조문이 없던 사이의 처분에는 법 제21조 제4항 제3호에 관한 위 법리를 그대로 쓴다. -/
@@ -361,7 +380,7 @@ def NoticeGround (w : World) : Ground → Prop
   | .urgent => w.isUrgent
   | .lossProven => w.mandatoryOnLoss = true ∧ w.lossByJudgment = true
   | .nature => w.natureUseless
-  | .factsProven => w.allFactsByJudgment = true ∧ w.mayClause = false ∧ w.hearingNoInfluence
+  | .factsProven => PremiseProven w ∧ w.mayClause = false ∧ w.hearingNoInfluence
   | .rushForCompensation => 20140729 ≤ w.dispDate ∧ w.natureUseless
   | .amountFixed => w.act = .moneyOrder ∧ w.amountByLaw ∧ (20140729 ≤ w.dispDate → w.dutyClear)
   | _ => False
@@ -390,7 +409,7 @@ def HearingNoticeTimely (w : World) : Prop :=
   ∃ n, LeadDays w n ∧ (dayNum w.hearingNoticeDate + n + 1 ≤ dayNum w.hearingDate ∨
     (dayNum w.hearingNoticeDate + n = dayNum w.hearingDate ∧ w.tenthDayOk))
 
-/-- [법리] 통지기간을 어겼어도 당사자가 이의하지 않고 나와 충분히 변명할 기회를 가졌으면 하자가 치유된다(92누2844). -/
+/-- [법리 hearing_cure] 통지기간을 어겼어도 당사자가 이의하지 않고 나와 충분히 변명할 기회를 가졌으면 하자가 치유된다(92누2844). -/
 def HearingNoticeCured (w : World) : Prop := w.attendedNoObjection = true ∧ w.defended
 
 /-- 제21조의 통지를 제대로 했다. 청문 통지면 제2항의 기간을 지켰거나 그 하자가 치유되었어야 한다. -/
@@ -464,7 +483,7 @@ def ReasonExcused (w : World) : Prop :=
   w.act = .grant ∨ (.trivialReason ∈ w.grounds ∧ w.isTrivialReason) ∨ (.urgent ∈ w.grounds ∧ w.isUrgent)
 
 /-- 이유 제시가 충분하다: 처분서가 근거 조항과 원인 사실을 모두 적었거나(시행령 제14조의2),
-[법리] 처분서나 처분에 이른 과정에서 알린 것이 있고 이를 종합하면 당사자가 근거와 이유를 충분히 알 수 있었다
+[법리 reason_knowable] 처분서나 처분에 이른 과정에서 알린 것이 있고 이를 종합하면 당사자가 근거와 이유를 충분히 알 수 있었다
 (2000두8912, 2011두18571). 알린 것이 전혀 없으면 알 수 있었다고 할 바탕이 없다. -/
 def ReasonOk (w : World) : Prop :=
   (w.docLaw = true ∧ w.docFacts = true) ∨
@@ -680,7 +699,15 @@ example : ¬ NoticeExcused { World.base with
     grounds := [.factsProven], allFactsByJudgment := true, mayClause := true } := by
   rintro ⟨g, hg, h⟩; simp at hg; subst hg; simp [NoticeGround] at h
 example : NoticeExcused { World.base with grounds := [.factsProven], allFactsByJudgment := true, hearingNoInfluence := True } :=
-  ⟨.factsProven, by simp, by simp [NoticeGround, World.base]⟩
+  ⟨.factsProven, by simp, by simp [NoticeGround, PremiseProven, World.base]⟩
+
+/-- 재판이 확정된 뒤의 상태를 이유로 한 처분이면 전제사실이 증명된 것이 아니다. 확정일의 사실까지는 막지 않는다. -/
+private def proven (u p : Date) : World := { World.base with
+    grounds := [.factsProven], allFactsByJudgment := true, hearingNoInfluence := True, provenUntil := some u, premiseAt := some p }
+example : ¬ NoticeExcused (proven 20150403 20150404) := by
+  rintro ⟨g, hg, h⟩; simp [proven] at hg; subst hg; simp [NoticeGround, PremiseProven, proven] at h
+example : NoticeExcused (proven 20150403 20150403) :=
+  ⟨.factsProven, by simp [proven], by simp [NoticeGround, PremiseProven, proven, World.base]⟩
 
 /-- 법령으로 금액이 정해지는 납부 명령: 2014. 7. 29. 처분부터는 요건에 해당함이 명백해야 생략할 수 있다.
 고치기 전 규칙은 첫째 예에서도 생략할 수 있다고 했다. 7. 28. 처분에는 묻지 않는다. -/
@@ -708,15 +735,19 @@ example : ¬ (∀ w : World, w.act = .command → w.noticed = false → NoticeUn
   exact this.2.2 ⟨.urgent, by simp, trivial⟩
 
 /-- 거부처분: 특별한 사정이 적힌 거부에서는 권익 제한인지가 정해지지 않는다. 고치기 전 규칙에는 거부가 한 가지뿐이어서
-첫째 예의 처분도 언제나 사전통지 위반이 아니었다. 특별한 사정이 적히지 않은 거부는 전처럼 권익 제한이 아니다. -/
+첫째 예의 처분도 언제나 사전통지 위반이 아니었다. 그냥 거부는 특별한 사정이 없을 때만 권익 제한이 아니고, 있는지 모르면
+어느 쪽도 나오지 않는다. -/
 example : NoticeUnlawful { World.base with act := .refusalSpecial, otherAdverse := True } := by
   refine ⟨covered_general _ (by simp) rfl (by simp [World.base]) rfl, ⟨trivial, Or.inl rfl, ?_⟩, ?_⟩
   · intro d; exact absurd d.1 (by simp [World.base])
   · rintro ⟨g, hg, _⟩; exact absurd hg (List.not_mem_nil g)
 example : ¬ NoticeUnlawful { World.base with act := .refusalSpecial } :=
   not_notice_of_not_adverse _ (by simp [Adverse, World.base])
-example (w : World) (h : w.act = .refusal) : ¬ NoticeUnlawful w :=
-  not_notice_of_not_adverse w (by simp [Adverse, h])
+example (w : World) (h : w.act = .refusal) (hs : ¬ w.specialRefusal) : ¬ NoticeUnlawful w :=
+  not_notice_of_not_adverse w (by simp [Adverse, h, hs])
+example : ¬ (∀ w : World, w.act = .refusal → ¬ Adverse w) := by
+  intro h
+  exact h { World.base with act := .refusal, specialRefusal := True } rfl trivial
 
 /-- 제9호의 분야라는 것만으로는 적용이 제외되지 않는다. -/
 example : ¬ (∀ w : World, w.subject = .foreigner → ¬ Covered w) := by

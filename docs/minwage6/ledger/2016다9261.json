@@ -483,13 +483,29 @@
     }
    ],
    "goal": "ItemExcluded w",
-   "doctrines_used": [],
+   "doctrines_used": [
+    "fare_is_output"
+   ],
    "status": "proved",
    "proof": "exact ⟨_, hf.f1, Or.inl ⟨⟨hf.f2, _, _, hf.f3, hf.f4, by decide⟩, by decide⟩⟩",
    "model": "item := some ⟨.output, none, none⟩\ntaxi := some true\nregion := some .city\nworkFrom := some 20110301",
    "note": "f1은 \"사납금을 내고 남은 초과운송수입금\"이라는 사실을 옮긴 것이다. 고정급이 없으면 생산고 임금이 아니라는 피고 주장(a23)은 원심에서 배척되었고 상고심의 쟁점은 신의칙이었다.",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "fare_is_output"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제5항",
+      "quote": "일반택시운송사업에서 운전업무에 종사하는 근로자의 최저임금에 산입되는 임금의 범위는 생산고에 따른 임금을 제외한 대통령령으로 정하는 임금으로 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "10339"
+     }
+    ]
+   }
   },
   {
    "id": "2016다9261-2",
@@ -534,24 +550,67 @@
       "note": "원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다."
      },
      "note": "달 단위 기간이라 첫날을 3. 1.로 적었다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s18",
-     "quote": "피고의 대다수 택시운전근로자들은 종전과 같이 도급제 방식의 근로계약을 선택하였고",
-     "prop": "w.worker",
-     "note": "근로자성은 다투어지지 않았다."
+     "quote": "2010. 10. 11. 입사한 원고 1과 2012. 4. 8. 입사한 원고 2도 피고와 도급제 방식의 근로계약을 체결하였다",
+     "prop": "w.employed = some true",
+     "note": "나머지 원고들도 피고의 택시운전근로자로 같은 계약을 골랐다(같은 문장). 임금은 초과운송수입금이었다(s17). 근로자인지는 다투지 않았다."
     }
    ],
-   "goal": "OwesGap w",
-   "doctrines_used": [],
+   "assessments": [],
+   "goal": "OwesGap w ∧ NoCountable w",
+   "doctrines_used": [
+    "fare_is_output"
+   ],
    "status": "proved",
-   "proof": "exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩",
-   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20110301\nworker := True",
+   "proof": "have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩\nexact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩",
+   "model": "onlyOutput := some true\ntaxi := some true\nregion := some .city\nworkFrom := some 20110301\nemployed := some true",
    "note": "받은 것이 초과운송수입금뿐이라는 사실과 특례조항에서 비교대상 임금이 없음을 끌어냈다. 근로자인지는 다투지 않았다. 신의칙 항변은 쟁점 3이다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "fare_is_output"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "최저임금법",
+      "article": "제6조 제1항",
+      "quote": "사용자는 최저임금의 적용을 받는 근로자에게 최저임금액 이상의 임금을 지급하여야 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제3항",
+      "quote": "무효로 된 부분은 이 법으로 정한 최저임금액과 동일한 임금을 지급하기로 한 것으로 본다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제6조 제5항",
+      "quote": "일반택시운송사업에서 운전업무에 종사하는 근로자의 최저임금에 산입되는 임금의 범위는 생산고에 따른 임금을 제외한 대통령령으로 정하는 임금으로 한다.",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "최저임금법",
+      "article": "제2조",
+      "quote": "「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다",
+      "file": "kr/최저임금법/법률.md",
+      "promulgation": "11278"
+     },
+     {
+      "law": "근로기준법",
+      "article": "제2조 제1항 제1호",
+      "quote": "임금을 목적으로 사업이나 사업장에 근로를 제공하는 자",
+      "file": "kr/근로기준법/법률(법률).md",
+      "promulgation": "12325"
+     }
+    ]
+   }
   },
   {
    "id": "2016다9261-3",

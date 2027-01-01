@@ -32,7 +32,7 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ SecondaryLiable w := by
   intro h
-  exact absurd (hf.f1.symm.trans h) (by decide)
+  exact h.1 hf.f1
 
 #assert_no_extra_axioms holding
 

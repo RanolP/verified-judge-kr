@@ -31,13 +31,13 @@ structure Findings (w : World) : Prop where
   f2 : w.usedInBusiness = some true
   /-- [s27] 원문: "알루미늄 창틀" -/
   f3 : w.object = some .movable
-  /-- [s27] 원문: "국민주택건설 용역에 속하는 창호공사에 직접 사용" -/
+  /-- [s27] 원문: "면세사업인 국민주택건설 용역에 속하는 창호공사에 직접 사용" -/
   f4 : w.use = some .exemptBusiness
-  /-- [s20] 원문: "1985년, 1986년, 1987년" -/
-  f5 : w.date < 20080222
+  /-- [s27] 원문: "건축자재(알루미늄 창틀 금 972,466,809원 상당)를 면세사업인 국민주택건설 용역에 속하는 창호공사에 직접 사용한데 대하여" -/
+  f5 : w.date ≤ 19950630
 
 theorem holding (w : World) (hf : Findings w) : SelfSupply w := by
-  exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => by simp [NoConversion, IsBuilding, hf.f3] at h, fun h => absurd (Nat.lt_of_le_of_lt h hf.f5) (by decide)⟩⟩
+  exact ⟨⟨⟨_, hf.f1⟩, hf.f2⟩, Or.inl ⟨hf.f4, fun h => by simp [NoConversion, IsBuilding, hf.f3] at h, fun h => absurd (Nat.le_trans h hf.f5) (by decide)⟩⟩
 
 #assert_no_extra_axioms holding
 

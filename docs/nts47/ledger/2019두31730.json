@@ -318,7 +318,8 @@
      "name": "a1",
      "src": "s28",
      "quote": "국가의 조세수입 감소를 가져오게 될 것이라는 점에 대한 인식이 있었다고 보기는 어렵다",
-     "prop": "¬ w.revenueLossAwarenessShown"
+     "prop": "¬ w.revenueLossAwarenessShown",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -334,7 +335,11 @@
    "proof": "intro h\nexact ha.a1 (h.2.2.2.1 hf.f2)",
    "same_case_doctrine": [
     "revenueLoss"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s37의 결론이 이 매입거래에 \"부정과소신고가산세가 부과될 수 없다\"까지이고 일반과소신고가산세는 말하지 않는다."
+   }
   },
   {
    "id": "2019두31730-4",

@@ -512,7 +512,10 @@
    ],
    "goal": "RatifyClauseVoid w",
    "proof": "exact hf.f1",
-   "model": "ratifyAfterDeal := some true"
+   "model": "ratifyAfterDeal := some true",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

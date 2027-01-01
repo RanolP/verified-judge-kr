@@ -1176,8 +1176,9 @@
     {
      "name": "f2",
      "src": "s15",
-     "quote": "원고들로부터 각 전세보증금을 지급받아 이를 편취한 사실",
-     "prop": "w.misappropriated = some true"
+     "quote": "소외 2의 대리인이라고 기망하여 원고들과 2004. 4. 3.부터 2007. 9. 3.까지 이 사건 각 전세계약을 체결하고 원고들로부터 각 전세보증금을 지급받아 이를 편취한 사실",
+     "prop": "w.memberDefrauded = some true",
+     "note": "속은 사람은 공제금을 청구한 원고들이고, 속인 사람은 공제계약을 체결한 중개업자 쪽(소외 1)이다"
     },
     {
      "name": "f3",
@@ -1187,31 +1188,21 @@
      "note": "공제계약을 체결한 중개업자 쪽(소외 3 회사의 대표이사 소외 1)을 기준으로 적었다. 편취 사실은 s15에 있다"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "a169",
-     "quote": "원고들의 부주의를 이용하여 고의로 사기범행을 저질렀다고 보이므로",
-     "prop": "w.exploitedCarelessness",
-     "accepted": {
-      "how": "affirmed",
-      "src": "s30",
-      "quote": "피고의 과실상계 주장을 배척한 원심의 조치는 정당하고"
-     },
-     "note": "주어는 주채무자이자 공제에 가입한 중개업자 쪽인 소외 1이다(a168·a169)."
-    }
-   ],
+   "assessments": [],
    "doctrines_used": [
     "offset_pool"
    ],
    "status": "proved",
-   "model": "defendant := some .association\nmisappropriated := some true\nmemberIsCulprit := some true\nexploitedCarelessness := True",
-   "note": "독립 검토에서 법리의 \"부주의를 이용하여\" 요건을 규칙에 되살린 뒤 조건부로 내렸던 쟁점이다. 그 요건을 원심의 과실상계 판단(a169)이 채웠다. 독립 검토: 사람이 볼 점. 과실상계를 막는 요건 가운데 이 평가가 결론에 가장 가깝다. 판결문에 드러난 피고의 주장은 원고들에게 과실이 있다는 것(a160~a165)이고 부주의를 이용했는지를 따로 다투었다는 구절은 없어 전제로 두었다. 협회가 가입 중개업자의 고의에 묶인다는 점은 법리(offset_pool)로 끌어냈다.",
+   "model": "defendant := some .association\nmemberDefrauded := some true\nmemberIsCulprit := some true",
+   "note": "원고들의 부주의를 이용했다는 원심의 평가(a169)를 전제에서 뺐다. 공제에 가입한 중개업자가 청구인을 속여 보증금을 가로챘다는 사실과, 그런 사고로 공제금을 청구받은 협회는 과실상계를 주장하지 못한다는 법리(2005다32197 s17)로 끌어냈다.",
    "same_case_doctrine": [
     "offset_pool"
    ],
    "goal": "¬ Offset w",
-   "proof": "exact not_offset_of_member w hf.f1 hf.f3 ha.a1"
+   "proof": "exact not_offset_of_fraud w hf.f1 hf.f3 hf.f2",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ],
  "lower_sources": [

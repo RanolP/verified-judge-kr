@@ -711,7 +711,11 @@
     "partial_payment"
    ],
    "goal": "SmallerReduction w 0",
-   "proof": "exact ⟨hf.f2, hf.f4, 218432332, 109216166, 97222343, hf.f7, hf.f8, hf.f9, by decide, by decide, by decide⟩"
+   "proof": "exact ⟨hf.f2, hf.f4, 218432332, 109216166, 97222343, hf.f7, hf.f8, hf.f9, by decide, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s16이 쟁점을 중개보조원의 일부 변제가 피고의 책임을 소멸시키는지로 한정하고, s68의 결론이 \"소멸되는 부분은 없다\"로 목표와 같다"
+   }
   }
  ]
 }

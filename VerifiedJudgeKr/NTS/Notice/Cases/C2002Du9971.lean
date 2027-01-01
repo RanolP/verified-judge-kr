@@ -25,14 +25,16 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: after_expiry
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s14] 원문: "당초 처분인 1997. 5. 1.의 4차 처분" -/
   f1 : w.originalDate = some 19970501
   /-- [s13] 원문: "이 사건 상속세의 부과제척기간이 만료되는 1997. 6. 11." -/
   f2 : w.expiry = some 19970611
-  /-- [s14] 원문: "이 사건 5차 처분은 1998. 12. 7.에 이루어진 것으로서" -/
-  f3 : w.increaseDate = some 19981207
+  /-- [s13] 원문: "6차 처분은 이 사건 상속세의 부과제척기간이 만료되는 1997. 6. 11.이 지난 후에 이루어진 것" -/
+  f3 : ∃ d, w.increaseDate = some d ∧ 19970611 < d
+  /-- [s10] 원문: "이미 확정된 당초 처분" -/
+  f4 : w.originalSettled = true
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -40,7 +42,8 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.originalVoid
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : NotDisputable w := by
-  exact ⟨ha.a1, _, _, _, hf.f1, hf.f2, hf.f3, by decide, by decide⟩
+  obtain ⟨d, hd, hlt⟩ := hf.f3
+  exact ⟨ha.a1, hf.f4, _, _, d, hf.f1, hf.f2, hd, by decide, hlt⟩
 
 #assert_no_extra_axioms holding
 
@@ -50,10 +53,11 @@ def model : World :=
     originalDate := some 19970501
     expiry := some 19970611
     increaseDate := some 19981207
+    originalSettled := true
     originalVoid := False }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

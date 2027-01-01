@@ -162,7 +162,8 @@
      "src": "s15",
      "quote": "허위신고의 고의 없는",
      "prop": "¬ w.conspired",
-     "note": "s16~s17의 발행인 대표이사 공소외 2를 말한다. 고의가 없는 사람과는 허위신고를 공모할 수 없다. 공모 여부는 이 쟁점에서 다투지 않았다."
+     "note": "s16~s17의 발행인 대표이사 공소외 2를 말한다. 고의가 없는 사람과는 허위신고를 공모할 수 없다. 공모 여부는 이 쟁점에서 다투지 않았다.",
+     "disputed": false
     }
    ],
    "doctrines_used": [
@@ -172,7 +173,12 @@
    "goal": "¬ Offense w",
    "status": "proved",
    "proof": "exact not_offense_of_not_subject w hf.f1 (by simp [ReportSubject, hf.f2, ha.a1])",
-   "same_case_doctrine": []
+   "same_case_doctrine": [
+    "false_report_subject"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -218,12 +218,15 @@
    ],
    "model": "act := some (.determination .second)\nsecondRaises := some true",
    "status": "proved",
-   "goal": "Reviewable w ∧ CanContestFirst w",
-   "proof": "exact ⟨.increase hf.f1 (.stated hf.f2), hf.f1, .stated hf.f2⟩",
+   "goal": "Reviewable w ∧ Barred { w with act := some (.determination .first) } ∧ CanContestFirst w",
+   "proof": "exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2), hf.f1, .stated hf.f2⟩",
    "same_case_doctrine": [
     "absorb",
     "contest_first"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -117,7 +117,10 @@
    "model": "merged := some true\npriorBenefit := some .lapsed",
    "same_case_doctrine": [
     "lapsed_no_repayment"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

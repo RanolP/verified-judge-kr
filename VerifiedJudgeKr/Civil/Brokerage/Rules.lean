@@ -325,6 +325,8 @@ structure World where
   enclosed : Option Bool
   /-- 그곳에 사무집기가 있었는지. -/
   furnished : Option Bool
+  /-- [평가][법리] 표시·차단·집기 가운데 빠진 것이 있는데도 중개업을 영위하는 사무소로 볼 특별한 사정이 있다(2004도7264 s10의 유보). -/
+  officeDespite : Prop
   -- 행정처분
   /-- 처분의 종류. -/
   sanction : Option Sanction
@@ -371,6 +373,10 @@ structure World where
   paidByLarger : Option Won
   /-- 공제약관이 공제가입자의 고의로 인한 사고에도 공제금을 지급하도록 정했는지(`some false`: 고의 사고를 보상에서 뺐다). -/
   poolCoversIntent : Option Bool
+  /-- 공제금을 청구하는 거래당사자가 중개업자의 그 고의 행위에 공모했거나 알면서도 묵인했는지(그 행위에 속은 사람이면 `some false`). -/
+  claimantColluded : Option Bool
+  /-- 공제에 가입한 중개업자가 공제금을 청구하는 거래당사자를 속여 돈을 가로채거나(사기) 그 돈을 횡령해 손해를 입혔는지. -/
+  memberDefrauded : Option Bool
   /-- 법원이 정한 개업공인중개사의 책임비율(퍼센트). -/
   brokerSharePct : Option Nat
   /-- 법원이 정한, 그가 고용한 중개보조원의 책임비율(퍼센트). -/
@@ -436,7 +442,7 @@ structure World where
 /-- 목적물의 종류만으로 중개대상물인지 정해지는 범위.
 * 토지, 건축물 그 밖의 토지의 정착물.
 * [법리] 장차 건축될 건물도 동·호수가 특정되어 피분양자가 선정되거나 분양계약이 체결된 뒤에는 든다(2004도62, 2011다77870).
-  추첨 전이라도 분양이 보장되고 건축이 완료되었으면 든다(2010다16519).
+  [법리 assured_unit] 추첨 전이라도 분양이 보장되고 건축이 완료되었으면 든다(2010다16519).
 * [법리] 당첨·공급될 수 있는 지위는 들지 않는다(89도1885, 2011다23682, 2013다14903).
 * [법리] 민법상 부동산이 아닌 구조물과 권리금의 대상인 재산적 가치는 들지 않는다(2008도9427, 2005도6054).
   금전채권도 들지 않는다(2017도13559).
@@ -491,10 +497,14 @@ def DealAmount (w : World) (a : Won) : Prop :=
 /-- 금액 `f`가 법정 한도를 넘는다.
 * 법원이 말한 한도액보다 크다(주택은 시·도 조례가 정하므로 여기서 계산하지 않는다).
 * 매매와 임대차가 같은 기회에 있으면 매매 금액만 쓰는 특칙(시행규칙 제20조 제5항 제3호), 실비, 스스로 명시한 상한요율(제7항)은 옮기지 않았다.
-* 주택 외의 중개대상물은 거래금액의 1천분의 9를 넘는다(시행규칙 제20조 제4항 제2호. 2006. 1. 30. 시행 뒤의 거래만 계산한다). -/
+* 주택 외의 중개대상물은 거래금액의 1천분의 9를 넘는다(시행규칙 제20조 제4항 제2호. 2006. 1. 30. 시행 뒤의 거래만 계산한다).
+* 그 전의 매매는 중개대상물의 종류를 묻지 않고 거래가액의 0.9%를 넘는다. 옛 시행규칙 제23조의2 제1항이 의뢰인 한쪽에게서 받을 수 있는 한도를
+  0.2%에서 0.9% 이내로 정하고 그 안에서 조례가 요율을 정하므로(2000다54406 s17, 2004도62 s7), 조례가 어떻든 0.9%를 넘으면 한도를 넘는다.
+  이 요율을 정한 건설교통부령 제250호의 시행일(2000. 10. 1., 2000다54406 s17)부터의 거래만 계산한다. -/
 def OverCap (w : World) (f : Won) : Prop :=
   (∃ c, w.capStated = some c ∧ c < f) ∨
-  (w.nonHousing = some true ∧ ∃ a t, DealAmount w a ∧ w.actDate = some t ∧ 20060130 ≤ t ∧ 9 * a < 1000 * f)
+  (w.nonHousing = some true ∧ ∃ a t, DealAmount w a ∧ w.actDate = some t ∧ 20060130 ≤ t ∧ 9 * a < 1000 * f) ∨
+  (∃ a t, w.salePrice = some a ∧ w.actDate = some t ∧ 20001001 ≤ t ∧ t < 20060130 ∧ 9 * a < 1000 * f)
 
 /-- 보수 약정 가운데 한도를 넘는 부분이 무효다.
 [법리] 한도를 정한 규정은 강행법규여서 한도를 넘는 약정은 그 넘는 범위에서 무효다(2005다32159).
@@ -581,7 +591,7 @@ def Art30Place (w : World) : Prop :=
   w.damage ∧ w.causation ∧ ∃ d, w.actDate = some d ∧ 19931227 ≤ d
 
 /-- 개업공인중개사가 제30조에 따라 손해배상책임을 진다.
-[법리] 책임을 지는 사람은 개업공인중개사에 한정된다(2007다44156). -/
+[법리] 책임을 지는 사람은 개업공인중개사에 한정된다(2007다44156). 제30조 제1항·제2항(옛 제19조 제1항·제2항)의 주어가 개업공인중개사뿐이다. -/
 def BrokerLiable (w : World) : Prop :=
   w.defendant = some .broker ∧ (Art30Main w ∨ Art30Place w)
 
@@ -652,21 +662,22 @@ inductive CoverKind
   | ordinary
   deriving Repr, DecidableEq
 
-/-- [법리] 협회의 공제는 중개업자의 불법행위·채무불이행으로 인한 손해배상책임을 보증하는 보증보험적 성격의 제도다
-(94다47261 s19. 2010다93035·2010다101776도 같다). -/
+/-- [법리 pool_is_guarantee] 협회의 공제는 중개업자의 불법행위·채무불이행으로 인한 손해배상책임을 보증하는 보증보험적 성격의 제도다
+(94다47261 s19. 2010다92407 s9·2011다77870 s19도 같다). -/
 def associationCover : CoverKind := .guarantee
 
 /-- 상법 제659조(보험계약자의 고의·중과실로 생긴 사고에 대한 보험자의 면책)가 적용된다.
-[법리] 보증보험에는 적용이 배제된다(94다47261 s17·s18). -/
-def Art659Applies : CoverKind → Prop
-  | .guarantee => False
+[법리 guarantee_659] 보증보험에는 특별한 사정이 없는 한 적용되지 않는다(94다47261 s17·s18, 95다12613). 그 특별한 사정은 피보험자가
+보험계약자의 사기행위에 공모했거나 알면서 묵인한 경우다(94다10511, 93다3417). 공제에서는 공제금을 청구하는 거래당사자가 피보험자의 자리에 선다. -/
+def Art659Applies (w : World) : CoverKind → Prop
+  | .guarantee => w.claimantColluded = some true
   | .ordinary => True
 
 /-- 협회가, 공제가입자의 고의로 인한 사고라는 이유로 지급을 거절할 수 있다: 상법 제659조 또는 고의 사고를 뺀 약관 조항.
 약관 조항이 유효한지는 `intentClauseValid`(평가)에 맡긴다. 협회에 대한 청구에만 쓴다. -/
 def IntentDefense (w : World) : Prop :=
   w.defendant = some .association ∧ w.memberIsCulprit = some true ∧
-    (Art659Applies associationCover ∨ (w.poolCoversIntent = some false ∧ w.intentClauseValid))
+    (Art659Applies w associationCover ∨ (w.poolCoversIntent = some false ∧ w.intentClauseValid))
 
 /-! ## 일부 변제의 효력 -/
 
@@ -681,10 +692,14 @@ def SmallerReduction (w : World) (r : Won) : Prop :=
 /-! ## 과실상계: 민법 제763조·제396조 -/
 
 /-- [법리] 피해자의 부주의를 이용해 고의로 불법행위를 한 바로 그 사람에 대한 청구다(2005다32197).
-협회에 대한 청구는 공제에 가입한 중개업자가 그런 사람인지로 본다(2005다32197, 2010다92407). -/
+협회에 대한 청구는 공제에 가입한 중개업자가 그런 사람인지로 본다(2005다32197, 2010다92407).
+[법리 offset_pool] 그 중개업자가 거래당사자를 속이거나 그 돈을 횡령한 사고로 공제금을 청구한 것이면, 부주의를 이용했는지를 따로 묻지 않고
+협회의 과실상계를 허용하지 않는다(2005다32197 s17. 사기·횡령 같은 영득행위에는 과실상계를 하지 않는다는 2010다34159 등과 같은 쪽이다).
+협회가 아닌 사람에 대한 청구에는 이 둘째 경우를 쓰지 않는다. -/
 def IntentionalExploiter (w : World) : Prop :=
-  ((w.defendant = some .association ∧ w.memberIsCulprit = some true) ∨
-    (w.defendant ≠ some .association ∧ w.defendantIsCulprit = some true)) ∧ w.exploitedCarelessness
+  (((w.defendant = some .association ∧ w.memberIsCulprit = some true) ∨
+    (w.defendant ≠ some .association ∧ w.defendantIsCulprit = some true)) ∧ w.exploitedCarelessness) ∨
+  (w.defendant = some .association ∧ w.memberIsCulprit = some true ∧ w.memberDefrauded = some true)
 
 /-- 과실상계를 한다.
 [법리] 중개의뢰인에게 거래관계를 조사·확인할 책임을 게을리한 부주의가 있으면 참작한다(2012다69654).
@@ -710,10 +725,12 @@ def PaperForeseeable (w : World) : Prop := w.paperedWithoutDeal = some true ∧ 
 
 /-- 등록한 사무소 밖의 다른 중개사무소를 두었다: 제13조 제1항.
 [법리] 등록기준에 맞는 건물일 필요는 없지만, 중개사무소임을 알 수 있는 표시와 함께 외부와 차단되고 사무집기를 갖춘 독립된
-공간이어야 한다(2003도7508, 2004도7264. 뒤의 판결은 "특별한 사정이 없는 한"이라고 유보한다).
+공간이어야 한다(2003도7508, 2004도7264). 뒤의 판결이 "특별한 사정이 없는 한"이라고 유보하므로, 셋 가운데 빠진 것이 있어도 사무소로 볼
+특별한 사정은 `officeDespite`로 남긴다.
 개설등록을 한 사람에게만 적용된다. 법인이 신고한 분사무소의 예외(제13조 제3항)는 옮기지 않았다. -/
 def SecondOffice (w : World) : Prop :=
-  w.registered = some true ∧ w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true
+  w.registered = some true ∧
+    ((w.signShown = some true ∧ w.enclosed = some true ∧ w.furnished = some true) ∨ w.officeDespite)
 
 /-- 등록증(성명·상호)을 빌려주었다: 제19조 제1항. 등록취소 사유다(제38조 제1항 제6호).
 조문은 성명·상호를 사용하여 중개업무를 하게 하는 것과 등록증을 양도·대여하는 것을 나란히 든다.
@@ -739,7 +756,7 @@ def Lending (w : World) : Prop :=
 * 초과 보수에서 중개행위의 대가가 아닌 돈은 보수가 아니다([법리] 2004도5271).
 * 직접 거래: [법리] 중개의뢰를 받았어야 하고, 의뢰받은 거래의 직접 상대방이 되어야 한다(2005도4494).
   [법리] 중개의뢰인에는 소유자만이 아니라 그 대리인이나 거래 사무의 처리를 위탁받은 수임인도 든다(90도1872).
-* 투기조장: 조문이 든 두 가지(탈세 등 목적의 미등기 전매, 전매가 제한된 부동산)의 매매를 중개했다. 전매차익이 생겼는지는 문언에 없다
+* 투기조장(제33조 제1항 제7호, 옛 제15조 제6호): 조문이 든 두 가지(탈세 등 목적의 미등기 전매, 전매가 제한된 부동산)의 매매를 중개했다. 전매차익이 생겼는지는 문언에 없다
   (90누4464). [법리] 처벌 대상은 중개행위이므로(2013도3246 s18) 자신이 당사자가 되어 판 것은 들지 않는다. 전매 제한은
   `resaleRestricted`(어느 법령이 제한하는지는 옮기지 않았다).
 * 유사명칭: [법리] 중개사무소의 대표자를 가리키는 명칭은 공인중개사와 유사한 명칭이다(2006도9334 s9). 그 밖의 명칭은
@@ -905,21 +922,27 @@ theorem not_fined_of_vicarious (w : World) (h : w.finedVicariously = some true) 
 theorem offset_of_innocent (w : World) (hv : w.victimCareless) (hc : w.defendantIsCulprit = some false)
     {d : Defendant} (hd : w.defendant = some d) (hn : d ≠ .association) : Offset w := by
   refine ⟨hv, ?_⟩
-  rintro ⟨⟨h, _⟩ | ⟨_, h⟩, _⟩
+  rintro (⟨⟨h, _⟩ | ⟨_, h⟩, _⟩ | ⟨h, _, _⟩)
   · rw [hd] at h; exact hn (Option.some.inj h)
   · rw [hc] at h; cases h
+  · rw [hd] at h; exact hn (Option.some.inj h)
 
 /-- 공제에 가입한 중개업자가 고의로 저지르지도 가담하지도 않았으면, 협회에 대한 청구에서도 피해자의 과실을 참작한다. -/
 theorem offset_of_innocent_member (w : World) (hv : w.victimCareless) (hd : w.defendant = some .association)
     (hc : w.memberIsCulprit = some false) : Offset w := by
   refine ⟨hv, ?_⟩
-  rintro ⟨⟨_, h⟩ | ⟨h, _⟩, _⟩
+  rintro (⟨⟨_, h⟩ | ⟨h, _⟩, _⟩ | ⟨_, h, _⟩)
   · rw [hc] at h; cases h
   · exact h hd
+  · rw [hc] at h; cases h
 
 /-- 공제에 가입한 중개업자가 피해자의 부주의를 이용해 고의로 저질렀으면 협회도 과실상계를 주장하지 못한다. -/
 theorem not_offset_of_member (w : World) (hd : w.defendant = some .association) (hc : w.memberIsCulprit = some true)
-    (he : w.exploitedCarelessness) : ¬ Offset w := fun o => o.2 ⟨Or.inl ⟨hd, hc⟩, he⟩
+    (he : w.exploitedCarelessness) : ¬ Offset w := fun o => o.2 (Or.inl ⟨Or.inl ⟨hd, hc⟩, he⟩)
+
+/-- 공제에 가입한 중개업자가 청구인을 속이거나 그 돈을 횡령했으면 협회는 과실상계를 주장하지 못한다. -/
+theorem not_offset_of_fraud (w : World) (hd : w.defendant = some .association) (hc : w.memberIsCulprit = some true)
+    (hf : w.memberDefrauded = some true) : ¬ Offset w := fun o => o.2 (Or.inr ⟨hd, hc, hf⟩)
 
 /-- 보수를 지급했는지는 확인·설명의무에 영향이 없다. -/
 theorem dutyBreach_feePaid (w : World) (b : Option Bool) :
@@ -987,6 +1010,7 @@ def World.base : World where
   signShown := none
   enclosed := none
   furnished := none
+  officeDespite := False
   sanction := none
   ground := none
   groundDate := none
@@ -1009,6 +1033,8 @@ def World.base : World where
   smallerDebt := none
   paidByLarger := none
   poolCoversIntent := none
+  claimantColluded := none
+  memberDefrauded := none
   brokerSharePct := none
   employeeSharePct := none
   paperToOutsider := none

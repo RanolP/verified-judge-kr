@@ -22,12 +22,12 @@ namespace I1
 법원의 결론: 재화의 공급이 아니다
 [s17] 원문: "그와 같은 신탁설정에 따른 거래가 있었다는 사정만으로는 부가가치세 과세대상이 존재한다고 볼 수 없다"
 
-이 판결이 스스로 세운 법리로 증명함: beneficiary_no_supply
+이 판결이 스스로 세운 법리로 증명함: beneficiary_no_supply_payment
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s14] 원문: "매각대금을 우선수익자로 지정된 롯데건설에 지급하기로 약정" -/
+  /-- [s15] 원문: "이 사건 신탁계약을 통하여 원고의 롯데건설에 대한 공사대금 채무가 모두 변제되는 것으로 약정" -/
   f1 : w.cause = some .trustForCreditor
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by

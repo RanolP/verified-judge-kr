@@ -251,7 +251,7 @@
    ],
    "assessments": [],
    "model": "regime := .river\nlevier := some .delegated\ndelegator := some .governor\ndelegatedBy := some .localRule\nlevyDate := some 19990206",
-   "note": "다툰 점은 도지사의 징수권이 국가 사무인지 자치사무인지, 그래서 조례·규칙으로 시장·군수에게 위임할 수 있는지다. 예전에는 위임받았다는 값만으로 증명이 끝나 이 점을 비껴갔다. 지금은 위임한 자(도지사), 위임의 형식(징수조례 제7조 제1항과 시행규칙 제2조), 부과한 날만 사실로 받는다. 자치사무라는 것은 옛 하천법 제33조 제2항(도지사를 관리청으로 봄)·제64조 제2항(도의 수입)에서, 위임이 유효하다는 것은 옛 지방자치법 제95조 제2항에서 규칙(OwnAffair, DelegationValid)이 끌어낸다. 이 연결은 이 판결이 스스로 세운 법리다. '적법하게 권한을 위임받아'(s15), '적법히 위임받았다'(s16)는 판단은 전제로 받지 않았다. 피고가 하남시장이라는 것은 당사자 표시(s2)에 있다.",
+   "note": "다툰 점은 도지사의 징수권이 국가 사무인지 자치사무인지, 그래서 조례·규칙으로 시장·군수에게 위임할 수 있는지다. 예전에는 위임받았다는 값만으로 증명이 끝나 이 점을 비껴갔다. 지금은 위임한 자(도지사), 위임의 형식(징수조례 제7조 제1항과 시행규칙 제2조), 부과한 날만 사실로 받는다. 자치사무라는 것은 옛 하천법 제33조 제2항(도지사를 관리청으로 봄)·제64조 제2항(도의 수입)에서, 위임이 유효하다는 것은 옛 지방자치법 제95조 제2항에서 규칙(OwnAffair, DelegationValid)이 끌어낸다. 이 연결은 이 판결이 스스로 세운 법리다. '적법하게 권한을 위임받아'(s15), '적법히 위임받았다'(s16)는 판단은 전제로 받지 않았다. 피고가 하남시장이라는 것은 당사자 표시(s2)에 있다. 2027-01 점검: 목표는 1999. 2. 6. 부과처분의 권한만 말한다. 결론의 \"이 사건 처분\"에는 2000. 1. 29. 가산금 징수처분도 들어 있는데(s11) 규칙(OwnAffair)은 1999. 8. 9. 뒤의 하천 사무를 정하지 않아 약한 목표로 표시했다.",
    "status": "proved",
    "doctrines_used": [
     "delegated_levy"
@@ -260,7 +260,10 @@
     "delegated_levy"
    ],
    "goal": "Authorized w",
-   "proof": "have hv : DelegationValid w := ⟨hf.f2, hf.f5, hf.f1, hf.f4, 19990206, hf.f3, by decide⟩\nsimp [Authorized, hf.f1, hf.f2, hv]"
+   "proof": "have hv : DelegationValid w := ⟨hf.f2, hf.f5, hf.f1, hf.f4, 19990206, hf.f3, by decide⟩\nsimp [Authorized, hf.f1, hf.f2, hv]",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

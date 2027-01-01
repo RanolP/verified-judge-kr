@@ -119,7 +119,8 @@
      "src": "s12",
      "quote": "법령상 또는 행정상의 정당한 사유로 인하여 그 출연의 이행이 지연되었다고도 볼 수 없어",
      "prop": "¬ w.delayForLegalReason",
-     "note": "원고가 다툰 지연 사유의 배척(s12 뒷부분 '또한 …'에서 이 법원이 원심을 수긍하며 덧붙인 판단)"
+     "note": "원고가 다툰 지연 사유의 배척(s12 뒷부분 '또한 …'에서 이 법원이 원심을 수긍하며 덧붙인 판단)",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -128,7 +129,11 @@
    "model": "performed := some false\ndelayForLegalReason := False",
    "same_case_doctrine": [
     "actual_performance"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점에서 배척한 주장은 이행되지 않은 토지들을 상속세법 제8조의2 제1항 제1호의 출연재산으로 불산입하라는 것뿐이고(s12) 목표가 그 불산입의 부정이다"
+   }
   }
  ]
 }

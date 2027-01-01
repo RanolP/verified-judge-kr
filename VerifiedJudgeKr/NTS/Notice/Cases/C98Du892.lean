@@ -23,19 +23,20 @@ namespace I2
 [s14] 원문: "위와 같은 방식에 의한 부과고지가 적법하다고 본 것은 옳고"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고들이 납부할 상속세 총액" -/
   f1 : w.tax = some .inheritance
   /-- [s8] 원문: "공동상속인들인 원고들" -/
   f2 : w.coHeirs = true
-  /-- [s8] 원문: "연대납세의무자별 고지세액 명세서를 첨부하여" -/
-  f3 : w.heirListAttached = true
-  /-- [s8] 원문: "원고들 각자에게 납세고지를 하였음" -/
-  f4 : w.deliveredToEach = true
+  /-- [s8] 원문: "원고들 각자가 납부할 상속세액(원고 2는 7억 81,943,838원, 원고 3은 1억 73,765,297원, 원고 4, 원고 5, 원고 6은 각 1억 15,843,531원, 나머지 원고들은 각 5억 21,295,892원) 등을 기재한 연대납세의무자별 고지세액 명세서를 첨부하여 이로써 원고들 각자에게 납세고지를 하였음" -/
+  f3 : .heirList true true ∈ w.cureFacts
 
-theorem holding (w : World) (hf : Findings w) : PerPersonSpecified w := by
-  exact ⟨hf.f1, hf.f2, hf.f3, hf.f4⟩
+theorem holding (w : World) (hf : Findings w) : (∀ i, Lacks w i → i = .perPerson) → ¬ Unlawful w := by
+  rintro h ⟨i, _, hl, hn⟩
+  have hi := h i hl
+  subst hi
+  exact hn ⟨_, hf.f3, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms holding
 
@@ -44,11 +45,10 @@ def model : World :=
   { World.base with
     tax := some .inheritance
     coHeirs := true
-    heirListAttached := true
-    deliveredToEach := true }
+    cureFacts := [.heirList true true] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

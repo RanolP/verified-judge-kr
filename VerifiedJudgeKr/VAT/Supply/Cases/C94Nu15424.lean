@@ -33,7 +33,7 @@ structure Findings (w : World) : Prop where
   f3 : w.object = some .building
   /-- [s7] 원문: "이 사건 부동산이 소외 주식회사 신화에 경락되고" -/
   f4 : w.cause = some .auction
-  /-- [s7] 원문: "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득" -/
+  /-- [s7] 원문: "원고들의 부채가 누적되어 채권자의 신청에 따라 이 사건 부동산에 대한 임의경매절차가 진행된 결과" -/
   f5 : w.actor = some .supplier
   /-- [s7] 원문: "1992. 12. 24. 이 사건 부동산이 소외 주식회사 신화에 경락되고" -/
   f6 : w.date = 19921224

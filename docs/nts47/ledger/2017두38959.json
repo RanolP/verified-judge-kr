@@ -1129,8 +1129,8 @@
     },
     {
      "name": "f3",
-     "src": "s22",
-     "quote": "위와 같은 원고 법인에 대한 사기 등의 범행",
+     "src": "s20",
+     "quote": "원고 법인을 기망하였고 이에 속은 원고 법인으로 하여금 엔젤인포 명의 계좌로 위 각 돈을 송금하게 하여 이를 편취하였다",
      "prop": "w.companyVictim = some true"
     },
     {
@@ -1146,7 +1146,8 @@
      "name": "a1",
      "src": "s88",
      "quote": "원고 법인이 이들의 부정한 행위를 쉽게 인식하거나 예상할 수 없었다고 보인다",
-     "prop": "¬ w.taxpayerCouldForesee"
+     "prop": "¬ w.taxpayerCouldForesee",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -1162,7 +1163,11 @@
    "proof": "intro h\nexact h.2.2.2.2 ⟨hf.f2, hf.f3, hf.f4, ha.a1⟩",
    "same_case_doctrine": [
     "employeeFraud"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s89의 결론이 \"일반과소신고가산세액을 초과하는 부당과소신고가산세의 제재를 가할 수 없다\"까지이고 목표가 바로 그것이다."
+   }
   }
  ]
 }

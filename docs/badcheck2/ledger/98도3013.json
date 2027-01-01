@@ -146,8 +146,8 @@
     },
     {
      "name": "f2",
-     "src": "s13",
-     "quote": "수표발행일을 '97년 1106월 6일'로 기재하여 한 지급제시",
+     "src": "s11",
+     "quote": "발행일을 '97년 1106월 6일'로 만들어 다시 지급제시하여",
      "prop": "w.faceDate = some .notADate"
     }
    ],
@@ -162,7 +162,10 @@
    "proof": "exact not_offense_of_not_presented w hf.f1 (by simp [PresentedInTime, hf.f2])",
    "same_case_doctrine": [
     "date_needed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "98도3013-2",

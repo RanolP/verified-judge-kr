@@ -80,9 +80,11 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "위 전원합의체 판결이 선고된 날부터 기산하였을 때" -/
   f6 : w.countedFrom = some .precedentChange
 
-theorem holding (w : World) (hf : Findings w) : WrongStart w := by
-  refine ⟨?_, ?_, hf.f6⟩
-  · simp only [Ground, hf.f1]
+theorem holding (w : World) (hf : Findings w) : ¬ w.exceptional → WrongStart w := by
+  intro hx
+  refine ⟨?_, ?_, ?_, hf.f6, hx⟩
+  · simpa only [Ground, hf.f1] using hx
+  · rw [hf.f1]; decide
   · rw [hf.f1]; decide
 
 #assert_no_extra_axioms holding

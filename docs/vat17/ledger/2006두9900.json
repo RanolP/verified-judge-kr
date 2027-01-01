@@ -102,7 +102,8 @@
      "name": "f1",
      "src": "s9",
      "quote": "2003. 11. 14.경 원고와 이 사건 부동산 매매에 따른",
-     "prop": "w.issuedPeriod = some 20032"
+     "prop": "w.issuedPeriod = some 20032",
+     "note": "같은 문장이 '이 사건 세금계산서'를 이때 작성·교부했다고 적는다."
     },
     {
      "name": "f2",
@@ -112,38 +113,55 @@
     },
     {
      "name": "f3",
-     "src": "s12",
-     "quote": "이 사건 세금계산서의 실제작성일이 속하는 과세기간과 사실상의 거래시기가 속하는 과세기간이 동일하므로",
+     "src": "s9",
+     "quote": "이 사건 건물 공급에 따른 세금계산서(이하 ‘이 사건 세금계산서’라 한다)를 원고에게 작성·교부한 사실",
      "prop": "w.issuedAfterPeriod = some false",
-     "note": "실제작성일의 과세기간이 거래시기의 과세기간과 같으므로 과세기간이 지난 뒤의 작성이 아니다(이 법원이 정당하다고 한 원심 판단)."
+     "note": "작성·교부는 2003. 11. 14.경(같은 문장)이고 명도받은 2003. 11. 1.의 과세기간(제2기)은 2003. 12. 31.까지다."
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "이 사건 부동산(건물 및 대지)에 관한 매매계약을 체결하고",
+     "prop": "w.noMovement = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "2003. 11. 1. 이 사건 부동산을 명도 받아 기존 임차인들과 사이에 새로이 임대차계약을 체결한 사실",
+     "prop": "w.usablePeriod = some 20032"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.specialTiming = none"
     }
    ],
    "assessments": [
     {
      "name": "a1",
-     "src": "s9",
-     "quote": "이 사건 건물의 공급시기는 원고가 이 사건 건물을 명도 받아 실제로 사용할 수 있게 된 2003. 11. 1.",
-     "prop": "w.supplyPeriod = some 20032",
-     "note": "s9는 원심 판단이다. 대법원이 s10에서 그 판단을 수긍했다."
-    },
-    {
-     "name": "a2",
      "src": "s12",
      "quote": "이 사건 세금계산서에 기재된 것과 같은 내용의 거래사실이 있었음이 분명하고",
      "prop": "w.confirmed",
-     "note": "원심 판단과 그 수긍이 같은 문장(s12)에 있다."
+     "note": "원심 판단과 그 수긍이 같은 문장(s12)에 있다. 피고는 폐업 뒤에 작성된 세금계산서라는 점을 다투었고 매매가 있었다는 것은 다투지 않았다.",
+     "disputed": false
     }
    ],
-   "model": "issuedPeriod := some 20032\nsupplyYear := some 2003\nsupplyPeriod := some 20032\nconfirmed := True\nissuedAfterPeriod := some false",
+   "model": "issuedPeriod := some 20032\nsupplyYear := some 2003\nnoMovement := some true\nusablePeriod := some 20032\nconfirmed := True\nissuedAfterPeriod := some false",
    "status": "proved",
    "goal": "Excused w",
-   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, ha.a1, hf.f1⟩, ha.a2, by simp [hf.f3]⟩))",
+   "proof": "exact Or.inr (Or.inr (Or.inl ⟨⟨_, hf.f2, by decide⟩, ⟨_, Or.inr ⟨hf.f4, by simp [hf.f6], hf.f5⟩, hf.f1⟩, ha.a1, by simp [hf.f3]⟩))",
    "doctrines_used": [
+    "usable_period",
     "late_confirmed"
    ],
    "same_case_doctrine": [
-    "late_confirmed"
-   ]
+    "late_confirmed",
+    "usable_period"
+   ],
+   "note": "공급시기 판단(s9 끝)은 전제에서 빼고 명도 사실에서 조문으로 끌어냈다. 폐업일이 언제인지는 같은 과세기간 안의 다툼이라 결론을 바꾸지 않는다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

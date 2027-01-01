@@ -23,21 +23,20 @@ namespace I1
 [s10] 원문: "제81조 제1항에서 정한 5년의 시효기간이 경과하였다고 판단하였다"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "원고가 번역군무원에서 퇴직한 다음 날인 1992. 10. 1.부터" -/
+  /-- [s10] 원문: "1983. 1. 1.부터 1992. 9. 30.까지 재직하였다" -/
   f1 : w.exit = some (.actual 19920930)
-  /-- [s10] 원문: "원고가 피고에게 퇴직급여 지급을 청구한 2015. 6.경에는" -/
+  /-- [s24] 원문: "원고는 퇴직한 때로부터 약 23년간 퇴직급여를 청구하지 않았다" -/
   f2 : ∃ d, w.acts = some [.claim d] ∧ 20150601 ≤ d ∧ d ≤ 20150630
+  /-- [s10] 원문: "퇴직급여 지급청구권" -/
+  f3 : w.right = some (.abstract .retirement)
+  /-- [s10] 원문: "원고가 군무원인사법상 군무원으로 임용되어" -/
+  f4 : w.scheme = some .civil
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "1992. 10. 1.부터 퇴직급여 지급청구권의 소멸시효가 기산되어" -/
-  a1 : w.right = some (.abstract .onExit)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
+theorem holding (w : World) (hf : Findings w) : Expired w := by
   obtain ⟨d, hd, h1, h2⟩ := hf.f2
-  refine ⟨19920930, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
+  refine ⟨19920930, by simp [AccruedOn, hf.f1, hf.f3, hf.f4, Exit.date], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
   intro x hx e he
   simp at hx
   subst hx
@@ -50,12 +49,13 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w :
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    scheme := some .civil
     exit := some (.actual 19920930)
     acts := some [.claim 20150615]
-    right := some (.abstract .onExit) }
+    right := some (.abstract .retirement) }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

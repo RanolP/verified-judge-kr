@@ -254,16 +254,51 @@
      "src": "s21",
      "quote": "노사 쌍방의 서명날인도 되어 있지 아니한 사실",
      "prop": "w.employerSign = some .missing"
+    },
+    {
+     "name": "f3",
+     "src": "s20",
+     "quote": "사고처리규정을 제정·시행한 이후",
+     "prop": "w.madeByEmployer = some true",
+     "note": "주어는 사용자인 원고다."
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "위 사고처리규정은 조합원 이외의 직원의 근로관계도 직접 규율하는 것으로 규정되어 있고",
+     "prop": "w.coversNonMembers = some true"
+    },
+    {
+     "name": "f5",
+     "src": "s22",
+     "quote": "사고발생 직원에 대한 징계의 절차와 징계기준 등에 관하여 규정하면서",
+     "prop": "w.clause = some .discipline"
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "party_signs",
+    "work_rule"
+   ],
    "status": "proved",
-   "goal": "FormDefect w",
-   "proof": "exact Or.inr (Or.inl hf.f1)",
-   "model": "unionSign := some .missing\nemployerSign := some .missing",
-   "note": "법원은 서명날인이 없는 점과 함께 조합원 아닌 직원도 직접 규율하는 점, 유효기간 규정이 없는 점을 들었다. 증명은 서명날인이 없는 점만 쓴다.",
-   "same_case_doctrine": []
+   "goal": "WorkRule w ∧ FormDefect w",
+   "proof": "exact ⟨⟨hf.f3, hf.f4, _, hf.f5⟩, Or.inr (Or.inl hf.f1)⟩",
+   "model": "unionSign := some .missing\nemployerSign := some .missing\nmadeByEmployer := some true\ncoversNonMembers := some true\nclause := some .discipline",
+   "note": "결론이 단체협약이 아니라 취업규칙이라는 것이어서 목표도 둘 다 말한다. 유효기간 규정이 없다는 사정은 쓰지 않는다.",
+   "same_case_doctrine": [
+    "work_rule"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 노동조합법",
+      "article": "제34조",
+      "quote": "서면으로 작성하여 노사 쌍방이 서명날인하여야 하고",
+      "via": "96누5421 s12"
+     }
+    ]
+   }
   }
  ]
 }

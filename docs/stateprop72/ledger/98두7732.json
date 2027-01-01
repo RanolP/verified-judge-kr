@@ -124,12 +124,15 @@
     "justified_status"
    ],
    "status": "proved",
-   "proof": "exact excluded_of_ground w hf.f1 (Or.inl rfl) (Or.inl hf.f3)",
+   "proof": "exact Or.inl (justified_of_coOwner w hf.f1 (Or.inl hf.f3))",
    "model": "ground := some .coOwner\nuse := some .ownsStructure",
-   "note": "파기환송이지만 공유자에게 변상금을 부과할 수 없다는 결론을 이 법원이 냈다. 공유 사실은 다툼이 없고 그 법적 효과만 다투었다.",
+   "note": "파기환송이지만 공유자에게 변상금을 부과할 수 없다는 결론을 이 법원이 냈다. 공유 사실은 다툼이 없고 그 법적 효과만 다투었다. 2027-01 점검: 공유자의 점유가 지분권에 기한 것이어서 무단점유가 아니라는 법리를 말한 다른 판결은 찾지 못했다.",
    "same_case_doctrine": [
     "co_owner"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -205,12 +205,15 @@
    ],
    "status": "proved",
    "model": "regime := .state\ndemandsRemainder := true\ncivilPaid := some 24419417\nsurchargeCredited := some 24419417",
-   "note": "무단점유로 부과 대상이라는 점은 다투어지지 않았고 이 쟁점의 결론이 아니다. 법원은 독촉처분이 신뢰보호의 원칙에 반한다는 원심 판단도 잘못이라고 했다(s24, s25). 이 법리도 규칙 밖이다.",
+   "note": "무단점유로 부과 대상이라는 점은 다투어지지 않았고 이 쟁점의 결론이 아니다. 법원은 독촉처분이 신뢰보호의 원칙에 반한다는 원심 판단도 잘못이라고 했다(s24, s25). 이 법리도 규칙 밖이다. 2027-01 점검: 결론은 독촉처분이 위법하지 않다는 것이고, 신뢰보호 위반이 아니라는 판단(s24)은 평가여서 옮기지 않아 약한 목표로 남긴다.",
    "same_case_doctrine": [
     "concurrent_claims"
    ],
    "goal": "RemainderDue w",
-   "proof": "exact ⟨hf.f1, hf.f2, 24419417, 24419417, hf.f3, hf.f4, by decide⟩"
+   "proof": "exact ⟨hf.f1, hf.f2, 24419417, 24419417, hf.f3, hf.f4, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

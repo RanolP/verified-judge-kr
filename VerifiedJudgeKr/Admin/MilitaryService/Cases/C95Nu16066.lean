@@ -25,7 +25,7 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: deemed_permit
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (8개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1991. 10. 16. 미국 영주권을 취득하고 1년 이상 미국에서 거주하다가" -/
   f1 : w.residencyOn = some 19911016
@@ -41,8 +41,12 @@ structure Findings (w : World) : Prop where
   f6 : w.stateScholar = some true
   /-- [s11] 원문: "1993. 3. 5. 귀국하여 1993. 3. 23. 교육부장관으로부터 종사할 전문분야를 지정받았다면" -/
   f7 : w.fieldAssignedOn = some 19930323
+  /-- [s11] 원문: "이와 같은 귀국지연이라는 사유가 발생하지 아니한 이상 원고에 대한 특례보충역편입처분을 취소할 수 있는" -/
+  f8 : w.basis = some .lateReturn
 
-theorem holding (w : World) (hf : Findings w) : ¬ LateReturnGround w := by
+theorem holding (w : World) (hf : Findings w) : ¬ CancelLawful w := by
+  refine not_lawful_of_basis w ?_
+  simp only [BasisMet, hf.f8]
   exact fun g => g.1 ⟨19911016, 19921229, 19930305, hf.f1, hf.f2, hf.f3, by decide, by decide, hf.f5, by decide, hf.f4, Or.inr ⟨hf.f6, 19930323, hf.f7, by decide⟩⟩
 
 #assert_no_extra_axioms holding
@@ -56,10 +60,11 @@ def model : World :=
     returnedForGood := some true
     livedYear := some true
     stateScholar := some true
-    fieldAssignedOn := some 19930323 }
+    fieldAssignedOn := some 19930323
+    basis := some .lateReturn }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

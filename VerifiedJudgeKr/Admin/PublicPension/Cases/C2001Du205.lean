@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s8] 원문: "재직기간합산에서 제외한 것이 적법하다고 판단한 것은 이러한 법리에 따른 것으로서 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: no_status
+이 판결이 스스로 세운 법리로 증명함: forfeiture_stays, no_status
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
@@ -30,11 +30,11 @@ structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고의 '종전 재직기간' 중" -/
   f1 : w.service = some .own
   /-- [s8] 원문: "선고유예의 형이 확정되어 당연퇴직사유에 해당된 이후부터 1980. 7. 14.까지의 재직기간" -/
-  f2 : w.afterForfeiture = some true
+  f2 : w.servedAfter = some .suspendedImpositionFinal
 
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   simp only [Counted, hf.f1]
-  exact fun h => h.1 (Or.inr (Or.inl hf.f2))
+  exact fun h => h.1 (Or.inr (Or.inr (Or.inl ⟨_, hf.f2, trivial⟩)))
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +42,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
 def model : World :=
   { World.base with
     service := some .own
-    afterForfeiture := some true }
+    servedAfter := some .suspendedImpositionFinal }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

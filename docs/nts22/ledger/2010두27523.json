@@ -349,19 +349,33 @@
      "quote": "",
      "prop": "w.goodFaithRaised = none",
      "note": "당사자가 실권 주장이 신의칙에 반한다고 다툰 기록이 판결문에 없다(반대의견 s40의 신의칙 언급은 과세관청의 납부기한 지정에 관한 것)."
+    },
+    {
+     "name": "f7",
+     "src": "whole",
+     "quote": "",
+     "prop": "w.unawareRaised = none",
+     "note": "과세관청이 회생절차를 알지 못해 신고하지 못했다는 다툼이 판결문에 없다(반대의견 s43-s47은 허위신고를 제때 알기 어렵다는 입법론이다)."
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "ClaimExtinguished w",
-   "proof": "exact ⟨PrePetitionClaim.vat 20070109 hf.f1 hf.f3 (by rw [hf.f2]; decide) (by rw [hf.f2]; decide),\n  hf.f4, Or.inr ⟨20080305, hf.f5⟩,\n  fun h => by simp [hf.f6] at h⟩",
+   "proof": "exact ⟨PrePetitionClaim.vat 20070109 hf.f1 hf.f3 (by rw [hf.f2]; decide) (by rw [hf.f2]; decide),\n  hf.f4, Or.inr ⟨20080305, hf.f5⟩,\n  fun h => by simp [hf.f6] at h, fun h => by simp [hf.f7] at h⟩",
    "doctrines_used": [
-    "prepetition"
+    "reorg_cause",
+    "statutory_due",
+    "unfiled_extinguished"
    ],
    "model": "tax := some .vat\nvatPeriods := [(2003, 2), (2004, 2), (2005, 1)]\nreorgStartedOn := some 20070109\nclaimReported := some false\nreorgClosedOn := some 20080305\ngoodFaithRaised := none",
    "same_case_doctrine": [
-    "prepetition"
-   ]
+    "reorg_cause",
+    "statutory_due",
+    "unfiled_extinguished"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

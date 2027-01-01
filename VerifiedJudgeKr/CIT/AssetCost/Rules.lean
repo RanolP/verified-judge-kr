@@ -26,6 +26,8 @@ inductive Era
 /-- 취득 방법. -/
 inductive Method
   | purchase
+  /-- 국적취득조건부 용선: 용선 형식으로 빌려 쓰며 대금을 나누어 내고, 다 내면 선박의 소유권을 취득하기로 한 계약. -/
+  | conditionalCharter
   | selfMade
   /-- 현물출자를 받아 법인이 취득한 자산. -/
   | contributedAsset
@@ -102,8 +104,11 @@ structure World where
   1998. 12. 28.~31. 취득에서만 결론이 갈린다(`DivisionWindow`). -/
   byDivision : Option Bool := none
   -- 장기할부·영업권
-  /-- 장기할부(국적취득조건부 용선 포함) 조건의 취득이다. -/
-  deferredPayment : Bool
+  /-- 대금을 나누어 내기로 한 횟수. -/
+  installments : Option Nat
+  /-- 나누어 내는 기간의 처음(인도일 무렵)과 마지막 지급일. -/
+  installmentsFrom : Option Date
+  installmentsTo : Option Date
   /-- 현재가치할인차금을 계상했다. -/
   pvDiscountBooked : Bool
   businessTransfer : Bool
@@ -190,7 +195,7 @@ instance (w : World) : Decidable (DivisionWindow w) := by
   unfold DivisionWindow; cases w.acqDate <;> infer_instance
 
 /-- 법령이 정한 취득가액의 측정치. 정할 수 없으면 `none`. 방법별 근거:
-* 매입·제조: 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
+* 매입·제조([법리 charter_sale] 국적취득조건부 용선은 실질이 선박의 매매다, 82누328): 법 제41조 제1항 제1호·제2호, 영 제72조 제1항(②) 제1호·제2호, 구 영 제37조 제1항 제1호·제2호.
 * 현물출자·합병·분할 자산: 1999~2010.6. 장부에 계상한 출자가액·승계가액(시가를 넘으면 초과분을 뺀 시가),
   금융기관 금전채권 등은 영 제17457호 부칙 제11조(공포일 2001. 12. 31.이 속하는 사업연도의 합병·분할분부터)에 따라
   피합병법인 장부가액. 2001년 중 취득은 사업연도 종료일을 모르면 정할 수 없고, 2002. 1. 1. 이후는 장부가액이다.
@@ -200,10 +205,12 @@ instance (w : World) : Decidable (DivisionWindow w) := by
   이후 개시하는 사업연도분부터). 2014년 중 적격 취득은 사업연도 개시일을 모르면 정할 수 없다.
 * 정할 수 없는 때(시기 `era`를 모르거나 합병신주의 1998년 이전인 때 포함)는 `undeterminedMeasure`를 돌려준다. `none`이면 불일치가 증명된다.
 * 교환·출자전환·증여·그 밖: 취득 당시 시가(구 영 제37조 제1항 제3호의 정상가액).
-* 후불 임대료(건물): 만료 때의 시가. 현재가치 평가는 명문 규정이 있어야 한다. -/
+* 후불 임대료(건물): [법리 deferred_rent_value] 기간이 끝날 때 넘겨받기로 한 건물의 그때 시가가 후불 임대료다(2008두18939, 2017두52719.
+  영 제72조 제1항 제5호, 제71조 제1항 단서). [법리 no_implicit_pv] 현재가치 평가는 명문 규정이 있어야 한다(2017두51983). -/
 def basis (w : World) : Option Measure :=
   match w.method with
   | .purchase => some .price
+  | .conditionalCharter => some .price
   | .selfMade => some .productionCost
   | .contributedAsset =>
     match w.era with
@@ -284,18 +291,28 @@ def RentSettled (w : World) : Prop := w.method = .deferredRent → w.transferIsR
 def OfficeRight (w : World) : Prop :=
   RentSettled w ∧ ∃ m, w.officeBasis = some m ∧ basis w = some m
 
-/-- 처분이 쓴 측정치가 법령의 측정치와 다르다. -/
+/-- 처분이 쓴 측정치가 법령의 측정치와 다르다.
+현물출자로 넘긴 자산의 양도금액을 잰 처분이면 대가로 받은 주식의 취득가액 측정치와 견준다: [법리 contribution_value] 그 밖의 현물출자로
+발생하는 익금인 자산의 양도금액은 특별한 사정이 없는 한 취득한 주식의 시가다(2024두56436). -/
 def OfficeWrong (w : World) : Prop :=
   RentSettled w ∧ ∃ m m', w.officeBasis = some m ∧ basis w = some m' ∧ m ≠ m'
 
-/-- 장기할부 조건의 매입에서 현재가치할인차금을 계상하지 않았으면 이자 상당액도 취득가액이다(영 제72조 ③1의 반대해석). -/
-def InterestIncluded (w : World) : Prop :=
-  w.method = .purchase ∧ w.deferredPayment = true ∧ w.pvDiscountBooked = false
+/-- 장기할부 조건이다: 2회 이상으로 나누어 내고 마지막 지급일까지 1년 이상이다(영 제68조 제3항. 국외거래에서는 소유권이전 조건부
+약정에 의한 자산의 임대도 넣는다). 기간은 나누어 내기 시작한 날부터 센다. -/
+def LongInstallment (w : World) : Prop :=
+  ∃ n a b, w.installments = some n ∧ 2 ≤ n ∧ w.installmentsFrom = some a ∧ w.installmentsTo = some b ∧ a + 10000 ≤ b
 
-/-- [법리] 영업권은 영업을 넘겨받으며 초과수익력을 평가하여 대가를 준 때에 자산이 된다. -/
+/-- 장기할부 조건의 매입에서 현재가치할인차금을 계상하지 않았으면 이자 상당액도 취득가액이다.
+[법리 installment_nominal] 매입가액은 장래에 낼 할부금을 모두 더한 것이 원칙이고, 기업회계기준에 따라 현재가치할인차금으로 계상한 때에만
+그 차금을 뺀다(2006두18270, 영 제72조 제1항 제1호·제3항 제1호의 반대해석).
+[법리 charter_sale] 국적취득조건부 용선계약은 실질이 선박의 매매다(82누328). -/
+def InterestIncluded (w : World) : Prop :=
+  (w.method = .purchase ∨ w.method = .conditionalCharter) ∧ LongInstallment w ∧ w.pvDiscountBooked = false
+
+/-- [법리 goodwill_excess] 영업권은 영업을 넘겨받으며 초과수익력을 평가하여 대가를 준 때에 자산이 된다. -/
 def GoodwillAcquired (w : World) : Prop := w.businessTransfer = true ∧ w.excessPowerEvaluated
 
-/-- [법리] 합병으로 보유 주식이 합병신주로 바뀐 것은 처분이 아니어서 손실이 실현되지 않는다. -/
+/-- [법리 swap_not_disposal] 합병으로 보유 주식이 합병신주로 바뀐 것은 처분이 아니어서 손실이 실현되지 않는다(2008두2330). -/
 def LossRealized (w : World) : Prop := w.replacedByMerger = false
 
 /-- 법 제42조 제1항: 자산의 장부가액을 늘렸더라도 소득 계산에서는 평가 전 가액(매입가액)을 쓴다. -/
@@ -317,8 +334,8 @@ def NotOverSupplementary (w : World) : Prop :=
 /-! ## 2027-01에 더한 규칙 -/
 
 /-- 교환으로 취득한 자산의 시가를 취득일 아닌 날에 재어 그르다.
-익금인 자산의 양도금액은 교환으로 취득한 자산의 '취득 당시의 시가'다(영 제72조 제1항 제5호, [법리] 2007두18017).
-[법리] 교환으로 취득하는 자산의 취득시기는 특별한 사정이 없는 한 그 자산에 대한 실질적인 처분권을 취득한 때다
+익금인 자산의 양도금액은 교환으로 취득한 자산의 '취득 당시의 시가'다(영 제72조 제1항 제5호, [법리 exchange_value] 2007두18017, 2011두29250).
+[법리 exchange_control_date] 교환으로 취득하는 자산의 취득시기는 특별한 사정이 없는 한 그 자산에 대한 실질적인 처분권을 취득한 때다
 (2008두5650 s12. 교환의 양도시기에 관한 95누7475를 이었다). 주식의 양도에는 주권을 교부하여야 하므로(상법 제336조 제1항)
 주식은 주권을 교부받은 날(`certificateDate`)을 처분권을 얻은 날로 보고, 다른 자산에는 쓰지 않는다. '특별한 사정'은 옮기지 않았다. -/
 def ExchangeDateWrong (w : World) : Prop :=
@@ -326,7 +343,7 @@ def ExchangeDateWrong (w : World) : Prop :=
 
 /-- 여신전문금융회사를 합병한 법인이 피합병법인이 설정하지 않은 대손충당금을 스스로 설정해 손금에 넣은 것을 실질과세나
 신의칙으로 부인할 수 없다. 금전채권은 장부가액으로 승계한다(`basis`가 `predecessorBook`: 영 제72조 제1항 제3호 단서).
-[법리] 대손충당금은 결산조정사항이어서 설정할지는 법인의 선택이다(구 법 제34조 제1항 "손금으로 계상한 경우"). 설정을 강제한
+[법리 reserve_choice] 대손충당금은 결산조정사항이어서 설정할지는 법인의 선택이다(구 법 제34조 제1항 "손금으로 계상한 경우"). 설정을 강제한
 다른 법령을 어겼거나 이월결손금 승계 제한을 피하려 했더라도 같다(2012두4111 s13-s16).
 부당행위계산 부인(법 제52조)에 해당하는지는 말하지 않는다. -/
 def ReserveDenialBarred (w : World) : Prop :=
@@ -335,7 +352,7 @@ def ReserveDenialBarred (w : World) : Prop :=
 
 def World.base : World :=
   { acqDate := none, fiscalYearStart := none, fiscalYearEnd := none, undeterminedMeasure := unknownMeasure, era := none, method := .other, officeBasis := none, qualified := false, bookAboveMarket := false,
-    financialClaims := false, deferredPayment := false, pvDiscountBooked := false, businessTransfer := false,
+    financialClaims := false, installments := none, installmentsFrom := none, installmentsTo := none, pvDiscountBooked := false, businessTransfer := false,
     reimbursed := false, revalued := false, builtForOtherAsset := false,
     regularRetirementPay := false, servedOnConstruction := false, accessRoadToOwnLand := false,
     roadForPublicDonation := false, bulkSplitSale := false, officeAreaApportion := false,
@@ -346,6 +363,13 @@ def World.base : World :=
     interestForThisAsset := False, transferIsRent := False, excessPowerEvaluated := False, noReliableMarketValue := False }
 
 /-! ## 새 규칙의 반례 시험 -/
+
+/-- 한 번에 냈거나 1년이 안 되면 장기할부가 아니고, 현재가치할인차금을 계상했으면 이자 상당액은 취득가액이 아니다. -/
+example :
+    let w : World := { World.base with method := .conditionalCharter, installments := some 12, installmentsFrom := some 20000101, installmentsTo := some 20010101 }
+    InterestIncluded w ∧ ¬ InterestIncluded { w with installments := some 1 } ∧
+    ¬ InterestIncluded { w with installmentsTo := some 20001231 } ∧ ¬ InterestIncluded { w with pvDiscountBooked := true } := by
+  simp [InterestIncluded, LongInstallment, World.base]
 
 /-- 주권을 교부받은 날의 시가로 쟀으면 그르다고 하지 않는다. 매입에는 쓰지 않는다. -/
 example (d : Date) :

@@ -88,6 +88,9 @@ inductive Ruling
   | fraudRevocation
   /-- 국세기본법 제7장의 심사청구·심판청구, 감사원법의 심사청구에 대한 결정. -/
   | reviewDecision
+  /-- 신고 당시의 사실관계는 그대로 둔 채, 과세관청이 손금의 귀속시기를 달리 본 방법이 위법하다고 판단하여
+  다른 사업연도의 부과처분을 취소한 판결. -/
+  | otherPeriodTiming
   deriving Repr, DecidableEq
 
 /-- 청구인이 후발적 사유로 든 사건(사실: 무슨 일이 있었는가). 각 호에 해당하는지는 `Ground`가 정한다. -/
@@ -111,15 +114,20 @@ inductive Event
   | rescissionLater
   /-- 장부·증거서류의 압수 등으로 과세표준·세액을 계산할 수 없었다가 그 사유가 소멸했다(시행령 제25조의2 제3호). -/
   | recordsRestored
-  /-- 뇌물·알선수재·배임수재로 얻은 금품에 대한 몰수·추징이 집행되었다. -/
+  /-- 뇌물·알선수재·배임수재로 얻은 금품이 몰수·추징되었다(압수된 금품의 몰수 판결이 확정되었거나 추징금을 냈다). -/
   | forfeiture
-  /-- 법인의 실질적 경영자와 공모해 횡령하고 사외유출로 소득처분된 돈을 피해법인에 지급했거나,
-  그 횡령금이 부패재산몰수법 제6조에 따라 몰수·추징되어 피해법인에 환부되었다. -/
+  /-- 법인의 돈을 횡령한 귀속자가 형사재판에 이르러 그 횡령금 상당액을 피해법인에 지급했다. -/
   | embezzlementRepaid
+  /-- 법인의 돈을 횡령한 귀속자에게서 그 횡령금이 부패재산몰수법 제6조에 따라 몰수·추징되어 피해법인에 환부되었다. -/
+  | embezzlementRestored
   /-- 소득의 원인이 된 채권의 채무자가 도산(부도, 회생계획에 따른 면제, 파산 등)했다. -/
   | debtorInsolvent
   /-- 법령에 대한 해석이 최초의 신고·결정·경정 당시와 달라졌다(다른 사건의 판결, 판례 변경 등). -/
   | interpretationChange
+  /-- 다른 납세자나 다른 사건의 판결에서 같은 쟁점에 관하여 다른 판단이 이루어졌다. -/
+  | otherCaseRuling
+  /-- 거래처의 회사정리계획 인가가 늦어져 매출채권의 대손이 늦게 확정되었다. -/
+  | badDebtDelayed
   /-- 물상보증인이 담보로 제공한 부동산이 경매로 매각된 뒤 채무자가 파산했다(그 매각에 따른 양도소득세를
   다투는 경우). 구상권을 실제로 행사할 수 없게 되었는지는 말하지 않는다. -/
   | suretyDebtorBankrupt
@@ -153,6 +161,8 @@ inductive Levy
   | corporate
   /-- 위 둘이 아닌 상속세·증여세. -/
   | inheritanceOrGift
+  /-- 부가가치세. -/
+  | valueAdded
   /-- 그 밖의 세목. -/
   | other
   deriving Repr, DecidableEq
@@ -213,6 +223,28 @@ structure World where
   basisAmount : Option Int
   -- 판결 등이 그 거래에 관하여 확정한 가액.
   ruledAmount : Option Int
+  -- 최초의 신고·결정·경정이 계산에 넣은(또는 공제하지 않은) 거래·채무. 판결문이 그것을 부르는 이름으로 적는다.
+  taxedDeal : Option String
+  -- 사유로 든 판결이 난 소송이 다룬 거래·채무. 판결문이 그것을 부르는 이름으로 적는다.
+  suitDeal : Option String
+  -- 그 판결이 그 계약을 무효라고 확정했다.
+  dealVoided : Option Bool
+  -- 상속개시 당시 변제기가 오지 않았고 주채무자에게 변제자력이 있어서, 피상속인의 연대보증채무를 공제하지 않은 채
+  -- 상속세를 부과했다.
+  suretyExcluded : Option Bool
+  -- 그 뒤 주채무자가 변제불능의 무자력 상태가 되었다.
+  principalInsolvent : Option Bool
+  -- 채권자가 상속인들을 상대로 그 연대보증채무의 이행을 구하여 받은 승소판결이 확정되었다.
+  heirsOrdered : Option Bool
+  -- 어느 사업연도에 가공매출을 넣은 분식결산으로 법인세를 과다신고하고, 그 효과를 상쇄하려고 뒤의 사업연도에 넣은
+  -- 가공비용을 과세관청이 부인하여 증액경정했다.
+  windowOffset : Option Bool
+  -- 횡령에 그 법인의 실질적 경영자가 가담했다(귀속자가 그 경영자이거나 경영자와 공모했다).
+  controllerInvolved : Option Bool
+  -- 횡령금 상당액이 사외유출되었다고 보아 귀속자에 대한 소득처분을 했다.
+  incomeDisposed : Option Bool
+  -- 다투는 과세처분을 한 날(경정청구 없이 부과처분의 취소를 구한 사건).
+  levyDate : Option Date
   -- 양도 뒤 당사자들이 매매대금을 감액하기로 하여 정한 금액(당초 약정대금은 `basisAmount`).
   reducedAmount : Option Int
   -- 다툰 계산(원심 등)이 제2항의 기간을 세기 시작한 날.
@@ -265,13 +297,15 @@ structure World where
   -- [평가][법리] 해제로 실현되지 않은 소득을 해제일이 속하는 사업연도의 소득에서 차감하도록 한 규정이 있거나
   -- 납세의무자가 그렇게 신고해 왔다는 등의 특별한 사정이 있다(2012두10611).
   laterYearOffset : Prop
+  -- [평가] 판결이 "특별한 사정이 없는 한"이라고 남겨 둔 예외 사정이 있다(몰수·추징, 횡령금 반환, 제2항 기간의 기산일).
+  exceptional : Prop
 
 /-! ## 청구권자와 청구 대상: 제1항·제2항 각 호 외의 부분, 제4항(현행 제5항), 제6항 -/
 
 /-- 제1항의 청구권자: 과세표준신고서를 법정신고기한까지 제출한 자.
 기한후과세표준신고서를 제출한 자는 법률 제16841호(2020. 1. 1. 시행)로 더해졌고, 부칙 제5조에 따라
 시행 전에 기한후신고를 했더라도 시행 이후 청구하면 적용한다.
-[법리] 청구권은 납세의무자만 행사할 수 있다(전부채권자는 행사할 수 없다, 2012두27183). -/
+[법리] 청구권은 납세의무자만 행사할 수 있다(전부채권자는 직접이든 대위해서든 행사할 수 없다, 2012두27183). -/
 def Filer1 (w : World) : Prop :=
   w.claimant = .taxpayer ∧
     (w.filing = some .onTime ∨
@@ -328,7 +362,7 @@ def SubjectCovered (w : World) : Prop :=
 
 /-- 기간의 기산 기준일. 원칙은 법정신고기한이다.
 [법리] 소득처분에 따라 추가신고·자진납부한 경우 그 기한(구 소득세법 시행령 제134조 제1항)도 법정신고기한에
-포함되어 그 다음 날부터 기산한다(2009두20274). 소득금액변동통지를 받은 법인이 다시 연말정산해 납부하고
+포함되어 그 다음 날부터 기산한다([법리 addl_due] 2009두20274, 2014두45246). [법리 addl_due_wh] 소득금액변동통지를 받은 법인이 다시 연말정산해 납부하고
 지급조서를 낸 경우에는 그 납부기한 다음 날부터 기산한다(2009두23587). -/
 def BaseDue (w : World) (d : Date) : Prop :=
   w.addlDue = some d ∨ (w.addlDue = none ∧ w.due = some d)
@@ -389,17 +423,21 @@ def OrdinaryTimely (w : World) : Prop :=
 * 개시일 없이 종료일이 있으면 종료일이 1995. 12. 31. 이후여야 하고, 법인세(사업연도는 1년을 넘지 못한다)이거나
   귀속연도가 1995 이상이어야 한다. 다른 세목은 과세기간이 1년 이내인지 종료일만으로 알 수 없다.
 * 개시일·종료일이 없으면 귀속연도가 1995 이상이어야 한다(연도는 그 해에 개시한 과세기간으로 읽는다).
+* 귀속연도가 1996 이상이면 개시일을 따지지 않는다(과세기간은 1년을 넘지 않으므로 1995. 1. 1. 이후에 개시했다).
 과세기간이 없는 상속세·증여세는 적용 시점을 정하는 부칙을 확인하지 못해 참이 되지 않는다. -/
 def From1995 (w : World) : Prop :=
   w.levy ≠ .nominalTrustGift ∧ w.levy ≠ .inheritanceOfGift ∧ w.levy ≠ .inheritanceOrGift ∧
-    match w.periodStart with
-    | some s => 19950101 ≤ s
-    | none =>
-      match w.periodEnd with
-      | some e => 19951231 ≤ e ∧ (w.levy = .corporate ∨ ∃ y, w.taxYear = some y ∧ 1995 ≤ y)
-      | none => ∃ y, w.taxYear = some y ∧ 1995 ≤ y
+    ((∃ y, w.taxYear = some y ∧ 1996 ≤ y) ∨
+     match w.periodStart with
+     | some s => 19950101 ≤ s
+     | none =>
+       match w.periodEnd with
+       | some e => 19951231 ≤ e ∧ (w.levy = .corporate ∨ ∃ y, w.taxYear = some y ∧ 1995 ≤ y)
+       | none => ∃ y, w.taxYear = some y ∧ 1995 ≤ y)
 
-/-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
+/-- 제1항의 요건(청구권자, 청구 대상, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다.
+[법리 addl_full_scope] 그 세액을 스스로 납부했을 것은 요건이 아니다. 소득처분으로 추가신고한 원천납세의무자는 실제로 납부한
+세액의 한도가 아니라 추가신고의 대상이 된 전부에 대하여 청구할 수 있다(2014두45246 s11). -/
 def OrdinaryOk (w : World) : Prop :=
   Standing1 w ∧ SubjectCovered w ∧ OrdinaryTimely w ∧ From1995 w
 
@@ -415,27 +453,48 @@ def OriginalOpen (w : World) : Prop :=
 def AfterDue (w : World) : Prop :=
   ∃ d e, w.due = some d ∧ w.eventDate = some e ∧ d < e
 
-/-- 제2항 제1호 "다른 것으로 확정": 판결 등이 확정한 거래가액이 최초의 신고·결정·경정이 계산 근거로 삼은
-거래가액과 다르거나, 법원이 그렇게 판단했다(`fixedOtherwise`). -/
+/-- 제2항 제1호 "과세표준 및 세액의 계산근거가 된 거래 또는 행위 등이 그에 관한 소송": 과세가 계산에 넣은(또는
+공제하지 않은) 바로 그 거래·채무를 소송이 다루었거나, 법원이 그렇게 판단했다(`aboutBasis`). -/
+def AboutBasis (w : World) : Prop :=
+  w.aboutBasis ∨ ∃ d, w.taxedDeal = some d ∧ w.suitDeal = some d
+
+/-- [법리 surety_fixed] 상속개시 당시 확실하지 않다는 이유로 공제하지 않은 피상속인의 연대보증채무가, 그 뒤 주채무자가
+변제불능의 무자력이 되고 채권자가 상속인들을 상대로 받은 승소판결이 확정됨으로써 피상속인이 종국적으로 부담할 채무로
+사실상 확정되었다(2008두10133 s14). 그 법리는 상속인들이 구상권을 행사하더라도 변제받을 가능성이 없을 것도 요구한다.
+주채무자에 대한 구상은 `principalInsolvent`로 본다. 다른 연대보증인에 대한 구상은 공제할 금액의 문제로 환송 뒤에
+심리할 것이어서(s19) 여기서 말하지 않는다. -/
+def SuretyFixed (w : World) : Prop :=
+  w.suretyExcluded = some true ∧ w.principalInsolvent = some true ∧ w.heirsOrdered = some true
+
+/-- 제2항 제1호 "다른 것으로 확정".
+* [법리 ruling_meaning] 그 거래·행위 등의 존부나 법률효과 등이 다른 내용의 것으로 확정된 경우다(2009두22379, 2015두52296,
+  2017두41740). 계산 근거가 된 계약이 판결로 무효라고 확정되면 여기에 든다.
+* [법리 ruling_amount] 판결이 그 거래의 가액을 계산 근거로 삼은 가액과 다르게 확정한 경우도 같다(2017두41740 s17).
+* [법리 surety_fixed] 연대보증채무가 종국적으로 부담할 채무로 확정된 경우(`SuretyFixed`).
+* 법원이 그렇게 판단했다(`fixedOtherwise`). -/
 def FixedOtherwise (w : World) : Prop :=
-  w.fixedOtherwise ∨ ∃ a r, w.basisAmount = some a ∧ w.ruledAmount = some r ∧ a ≠ r
+  w.fixedOtherwise ∨ w.dealVoided = some true ∨ SuretyFixed w ∨
+    ∃ a r, w.basisAmount = some a ∧ w.ruledAmount = some r ∧ a ≠ r
 
 /-- 제2항 제1호: 계산 근거가 된 거래·행위 등이 그에 관한 소송에 대한 판결(판결과 같은 효력을 가지는 화해
 그 밖의 행위 포함)에 의하여 다른 것으로 확정되었다.
 * 심사청구·심판청구·감사원 심사청구에 대한 결정은 법률 제19189호 부칙 제5조 제1항에 따라
   2023. 1. 1. 이후 결정이 확정되는 경우부터다.
 * [법리] 사해행위취소 판결은 소급효가 없고 일탈재산이 채무자의 책임재산으로 소급해 회복되는 것도 아니어서,
-  명의신탁 증여의제 증여세(2012두8151)와 증여받은 재산을 상속재산으로 한 수증자 사망 상속의 상속세(2014두46485)에서는
-  후발적 사유가 되지 않는다. 다른 세목에 관해서는 이 영역 판결이 말한 바가 없어 일반 요건으로 본다. -/
+  명의신탁 증여의제 증여세([법리 fraud_revocation] 2012두8151)와 증여받은 재산을 상속재산으로 한 수증자 사망 상속의 상속세(2014두46485)에서는
+  후발적 사유가 되지 않는다. 다른 세목에 관해서는 이 영역 판결이 말한 바가 없어 일반 요건으로 본다.
+* [법리 timing_ruling] 제1호의 판결은 거래·행위 등에 대하여 분쟁이 생겨 그에 관하여 난 판결이다(2005두7006). 신고 당시의
+  사실관계를 바탕으로 과세관청이 손금 귀속시기를 달리 본 방법이 위법하다고 한 판결은 거기에 들지 않는다(2006두10023). -/
 def Ground1 (w : World) (k : Ruling) : Prop :=
   match k with
-  | .judgment | .settlement => w.aboutBasis ∧ FixedOtherwise w
+  | .judgment | .settlement => AboutBasis w ∧ FixedOtherwise w
   | .reviewDecision =>
-    w.aboutBasis ∧ FixedOtherwise w ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e
+    AboutBasis w ∧ FixedOtherwise w ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e
   | .fraudRevocation =>
     match w.levy with
     | .nominalTrustGift | .inheritanceOfGift => False
-    | .corporate | .inheritanceOrGift | .other => w.aboutBasis ∧ FixedOtherwise w
+    | .corporate | .inheritanceOrGift | .valueAdded | .other => AboutBasis w ∧ FixedOtherwise w
+  | .otherPeriodTiming => False
 
 /-- 시행령 제25조의2 제4호(2017. 2. 7.~2019. 2. 11.에는 제5호): 앞의 각 호에 준하는(유사한) 사유.
 법 제2항 제5호에 따라 법정신고기한이 지난 후에 발생해야 한다. -/
@@ -448,21 +507,35 @@ def Decree4 (w : World) : Prop := w.similar ∧ AfterDue w
 def GroundBarred (w : World) : Prop :=
   w.levy = .corporate ∧ w.laterYearOffset
 
-/-- 청구인이 든 사건이 제2항 각 호(시행령 제25조의2 포함)의 사유에 해당한다. -/
+/-- [법리 embezzlement] 법인의 실질적 경영자와 공모하여 법인의 돈을 횡령했고 사외유출로 본 소득처분으로 귀속자에게 소득세
+납세의무가 성립한 경우다. 이때 횡령금을 피해법인에 지급한 것(2021두35346, 2025두34152)과 [법리 embezzlement_restored]
+부패재산몰수법에 따라 몰수·추징되어 피해법인에 환부된 것(2025두34152)은 특별한 사정이 없는 한 후발적 사유가 아니다. -/
+def EmbezzlementTaxed (w : World) : Prop :=
+  w.controllerInvolved = some true ∧ w.incomeDisposed = some true
+
+/-- 청구인이 든 사건이 제2항 각 호(시행령 제25조의2 포함)의 사유에 해당한다.
+판례에서 온 갈래는 본문에 표시했다: [법리 timing_ruling], [법리 window_dressing], [법리 forfeiture], [법리 interpretation],
+[법리 other_case_ruling], [법리 bad_debt_period], [법리 surety_recourse](2020두53699), [법리 fraud_revocation]. -/
 def Ground (w : World) : Prop :=
   match w.event with
   /- 제1호. 제1호에 해당하지 않아도 시행령 제4호에 해당할 수 있다(2006두10023은 둘 다 살폈다). -/
   | .ruling .fraudRevocation =>
     match w.levy with
     | .nominalTrustGift | .inheritanceOfGift => False
-    | .corporate | .inheritanceOrGift | .other => Ground1 w .fraudRevocation ∨ Decree4 w
+    | .corporate | .inheritanceOrGift | .valueAdded | .other => Ground1 w .fraudRevocation ∨ Decree4 w
+  /- [법리 timing_ruling] 손금 귀속시기에 관한 과세관청의 방법이 위법하다고 하여 다른 사업연도의 부과처분을 취소한 판결은
+     제1호뿐 아니라 제5호·시행령 제1호~제4호에도 해당하지 않는다(2006두10023 s12). -/
+  | .ruling .otherPeriodTiming => False
   | .ruling k => Ground1 w k ∨ Decree4 w
   /- 제2호 -/
   | .attributionChange => True
   /- 제3호 -/
   | .mutualAgreement => True
   /- 제4호 -/
-  | .linkedPeriod => w.linkedExcess
+  /- 제4호. [법리 window_dressing] 분식결산의 효과를 상쇄하려고 뒤의 사업연도에 넣은 가공비용 등을 과세관청이 부인하여
+     증액경정한 사정만으로는, 앞서 과다신고한 사업연도의 산정기초에 후발적인 변동이 생겨 초과하게 된 때가 아니다
+     (2011두16971 s21). -/
+  | .linkedPeriod => w.linkedExcess ∧ w.windowOffset ≠ some true
   /- 제4호 가운데 "연동된 다른 세목". 법률 제19189호 부칙 제5조 제2항: 시행(2023. 1. 1.) 이후
      과세표준 또는 세액이 결정 또는 경정되는 경우부터. -/
   | .linkedLevy => w.linkedExcess ∧ ∃ e, w.eventDate = some e ∧ 20230101 ≤ e
@@ -474,17 +547,25 @@ def Ground (w : World) : Prop :=
   | .rescissionLater => w.aboutBasis ∧ w.unavoidable ∧ AfterDue w ∧ ¬ GroundBarred w
   /- 제5호, 시행령 제3호 -/
   | .recordsRestored => AfterDue w
-  /- [법리] 뇌물 등 위법소득에 대한 몰수·추징은 소득이 실현되지 않는 것으로 확정되는 후발적 사유다
-     (2014두5514 전원합의체, 2017두38812). 판결이 호를 특정하지 않아 제5호의 시점 요건은 붙이지 않았다. -/
-  | .forfeiture => True
-  /- [법리] 실질적 경영자와 공모한 횡령금을 피해법인에 지급한 것(2021두35346), 부패재산몰수법에 따라
-     몰수·추징되어 피해법인에 환부된 것(2025두34152)은 후발적 사유가 아니다. -/
-  | .embezzlementRepaid => False
+  /- [법리 forfeiture] 뇌물 등 위법소득에 대한 몰수·추징은 특별한 사정이 없는 한 소득이 실현되지 않는 것으로 확정되는 후발적
+     사유다(2014두5514 전원합의체, 2012두8885, 2017두38812). 판결이 호를 특정하지 않아 제5호의 시점 요건은 붙이지 않았다. -/
+  | .forfeiture => ¬ w.exceptional
+  /- `EmbezzlementTaxed`의 법리. 그 밖의 횡령금 반환이나 특별한 사정이 있는 경우는 판결이 정하지 않아 제4호로만 본다. -/
+  | .embezzlementRepaid => Decree4 w ∧ (EmbezzlementTaxed w → w.exceptional)
+  | .embezzlementRestored => Decree4 w ∧ (EmbezzlementTaxed w → w.exceptional)
   /- [법리] 채권이 채무자의 도산 등으로 회수불능이 되어 소득이 실현될 가능성이 전혀 없게 된 것이 객관적으로
      명백하면 시행령 제2호에 준하는 사유로서 제4호에 해당한다(2013두18810). -/
   | .debtorInsolvent => (w.unrealizable ∨ w.similar) ∧ AfterDue w
-  /- [법리] 법령 해석이 달라졌다는 사유는 후발적 사유가 아니다(2012두28254, 2017두38812). -/
+  /- [법리 interpretation] 법령 해석이 달라졌다는 사유는 후발적 사유가 아니다(2012두28254, 2017두38812). -/
   | .interpretationChange => False
+  /- [법리 other_case_ruling] 다른 사건의 판결이 같은 쟁점을 달리 판단한 것은 법령 해석이 달라졌다는 사유에 불과하다
+     (2012두28254). -/
+  | .otherCaseRuling => False
+  /- [법리 bad_debt_period] 법령이 후발적 사유가 생긴 과세기간에서 차감하도록 따로 정한 대손금 같은 사유는 당초 성립한
+     납세의무에 영향이 없다(2011두1245, 2013두18810). 부가가치세의 대손세액도 대손이 확정된 날이 속하는 과세기간의
+     매출세액에서 차감한다(부가가치세법 제17조의2 제1항). 그래서 대손 확정이 늦어진 사정은 후발적 사유가 아니다
+     (2006두13855는 이유를 따로 적지 않고 결론만 말했다). -/
+  | .badDebtDelayed => w.levy ≠ .valueAdded ∧ Decree4 w
   /- [법리] 물상보증인의 구상권은 대위변제의 효과로 생기는 것이고 경매의 대가가 아니므로, 구상권의 행사가 사실상
      불능이라도 양도소득의 성립에 아무 영향이 없다(85누968). 후발적 사유는 과세표준·세액의 산정기초에 변동이 생긴
      경우여야 한다(2009두22379). 그래서 채무자의 파산 등으로 구상권을 행사할 수 없게 되었더라도 후발적 사유가 아니라는
@@ -513,7 +594,8 @@ def SubsequentTimely (w : World) : Prop :=
     ((∃ k, w.knownDate = some k ∧ 20001229 ≤ c ∧ c ≤ subsequentLimit k) ∨
      (∃ e, w.eventDate = some e ∧ c ≤ subsequentLimit e))
 
-/-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다. -/
+/-- 제2항의 요건(청구권자, 사유, 기간)을 갖춘 경정청구다. 제45조의2의 적용 대상 과세기간이어야 한다.
+[법리 after_limitation] 국세부과권의 제척기간이 지났는지는 요건이 아니다. 지난 뒤에도 이 청구를 할 수 있다(2005두7006). -/
 def SubsequentOk (w : World) : Prop :=
   Standing2 w ∧ Ground w ∧ SubsequentTimely w ∧ From1995 w
 
@@ -553,7 +635,8 @@ def OriginalOpenNoPeriod (w : World) : Prop :=
 세관장이 부과·징수하는 국세에 특례규정을 두면 그에 따르게 하고, 구 관세법 제38조의3 제2항은 최초로 납세신고를
 한 날부터 2년 이내에 경정을 청구하게 한다(법률 제7009호, 2004. 3. 31. 시행 ~ 3년으로 고친 법률 제12027호,
 2013. 8. 13. 시행 전). 후발적 사유의 청구를 따로 정한 제3항(법률 제11121호)이 시행된 2012. 1. 1. 전의 청구만
-다룬다. -/
+다룬다. [법리 customs_period] 수입한 주류의 주세에 대한 경정청구에도 이 2년이 적용된다(2014두44830 s13, 구 관세법 제4조
+제1항). -/
 def CustomsLate (w : World) : Prop :=
   ∃ d c, w.customsDecl = some d ∧ w.claimDate = some c ∧ 20040331 ≤ c ∧ c < 20120101 ∧ addYears d 2 < c
 
@@ -571,16 +654,22 @@ def ExclusionFilerClaim (w : World) : Prop :=
   세법에 근거하지 않은 청구를 거부한 회신은 거부처분이 아니다(2003두7651, 2004두7993, 2012두27183).
   명문의 근거는 제45조의2의 청구권자(`Standing1`, `Standing2`)만 본다. 개별 세법의 다른 경정청구 규정은 없다고 본다.
   합산배제신고를 한 종합부동산세 납세의무자도 청구권이 인정되므로(`ExclusionFilerClaim`) 여기서 뺀다.
-* [법리] 경정청구기간이 지난 뒤의 청구도 같다(2014두44830 s14. 거기서 참조한 2012두27183은 청구권이 없는 경우를
-  말할 뿐 기간을 말하지 않는다). 여기서는 관세법 특례의 기간만 옮겼다. -/
+* [법리 expired_refusal] 경정청구기간이 지난 뒤의 청구도 같다(2014두44830 s14, 2017두38812 s7. 2014두44830이 참조한
+  2012두27183은 청구권이 없는 경우를 말할 뿐 기간을 말하지 않는다). 여기서는 관세법 특례의 기간만 옮겼다. -/
 def RefusalNotDisposition (w : World) : Prop :=
   w.refused = some true ∧ ((¬ Standing1 w ∧ ¬ Standing2 w ∧ ¬ ExclusionFilerClaim w) ∨ CustomsLate w)
 
-/-- 거부의 처분성 가운데 청구 대상에 관한 부분(약한 목표). 제1항 각 호가 정한 것(과세표준·세액, 결손금액, 환급세액)을
-구하는 청구면 제3항에 따라 과세관청에 결정·경정하거나 이유가 없다고 통지할 의무가 있으므로, 세액이 아니라
-결손금액을 다툰다는 이유로 거부의 처분성이 부정되지 않는다 [법리](2007두1781, 2007두21297).
-법정신고기한 안의 신고와 청구기간은 말하지 않는다. -/
-def ReviewableSubject (w : World) : Prop := w.refused = some true ∧ SubjectCovered w
+/-- 경정청구를 거부한 것이 항고소송의 대상이 되는 거부처분이다.
+[법리 loss_refusal] 법정신고기한 안에 신고한 납세자는 과세표준·세액뿐 아니라 결손금액의 증액을 내용으로 하는 경정청구도 할 수
+있고(제45조의2 제1항 제2호), 과세관청은 그 청구에 대하여 경정하거나 이유가 없다는 뜻을 통지할 의무가 있으므로(제3항),
+그 전부나 일부를 거부한 처분의 취소를 구할 수 있다(2007두1781, 2007두21297). -/
+def RefusalReviewable (w : World) : Prop :=
+  w.refused = some true ∧ SubjectCovered w ∧ Standing1 w ∧ OrdinaryTimely w
+
+/-- 후발적 사유가 생긴 뒤에, 그 위법소득에 관한 납세의무가 성립한 적이 있다는 이유로 한 과세처분은 그 소득 부분이 위법하다.
+[법리 levy_despite] 2014두5514 s13, 2012두8885 s12. 사유가 과세처분보다 앞선 경우만 말한다. -/
+def LevyUnlawful (w : World) : Prop :=
+  Ground w ∧ ∃ e l, w.eventDate = some e ∧ w.levyDate = some l ∧ e < l
 
 /-- 거부처분 취소소송에서 그 위법사유를 주장할 수 있다.
 [법리] 감액경정청구 거부처분 취소소송의 심판 대상은 과세표준·세액의 객관적인 존부이고 개개의 위법사유는
@@ -595,9 +684,10 @@ def PleaOpen (w : World) : Prop :=
 /-- 제2항의 기간을 잘못된 날부터 세었다. [법리] 후발적 사유의 존재를 이유로 한 청구(법령 해석의 변경을 이유로 한 청구가
 아니다)의 기산점은 특별한 사정이 없는 한 해당 사유가 발생했다는 사실을 안 날이고, 그 사유가 후발적 사유에
 해당하는지에 관한 판례가 변경되었음을 안 날이 아니다(2017두38812 s9).
-안 날부터 센 기간이 실제로 지났는지와 특별한 사정은 말하지 않는다(약한 목표). -/
+안 날부터 센 기간이 실제로 지났는지는 말하지 않는다. -/
 def WrongStart (w : World) : Prop :=
-  Ground w ∧ w.event ≠ .interpretationChange ∧ w.countedFrom = some .precedentChange
+  Ground w ∧ w.event ≠ .interpretationChange ∧ w.event ≠ .otherCaseRuling ∧
+    w.countedFrom = some .precedentChange ∧ ¬ w.exceptional
 
 /-- 청구 대상이 아니면 제45조의2에 따라 구할 수 없다. -/
 theorem not_claim_of_not_subject (w : World) (h : ¬ SubjectCovered w) : ¬ ClaimUnderArticle w := fun c => h c.1
@@ -752,6 +842,16 @@ def World.base : World where
   levy := .other
   basisAmount := none
   ruledAmount := none
+  taxedDeal := none
+  suitDeal := none
+  dealVoided := none
+  suretyExcluded := none
+  principalInsolvent := none
+  heirsOrdered := none
+  windowOffset := none
+  controllerInvolved := none
+  incomeDisposed := none
+  levyDate := none
   reducedAmount := none
   countedFrom := none
   refused := none
@@ -772,6 +872,7 @@ def World.base : World where
   inNoticePeriod := False
   whAgentUnable := False
   laterYearOffset := False
+  exceptional := False
 
 /-! ## 2027-01에 더한 규칙의 반례 시험 -/
 
@@ -798,9 +899,24 @@ example : ¬ RefusalNotDisposition { World.base with refused := some true, filin
   rintro ⟨_, ⟨h, _⟩ | ⟨d, c, hd, _⟩⟩
   · exact h (Or.inl ⟨rfl, Or.inl rfl⟩)
   · cases hd
-/-- 결손금 소급공제 환급을 구한 청구의 거부는 대상 면의 처분성 규칙으로 나오지 않는다. -/
-example : ¬ ReviewableSubject { World.base with refused := some true, subject := .lossCarryback } := by
-  simp [ReviewableSubject, SubjectCovered]
+/-- 결손금 소급공제 환급을 구한 청구의 거부나, 청구권자가 아닌 사람의 청구를 거부한 것은 처분성이 나오지 않는다. -/
+example (w : World) (h : w.subject = .lossCarryback) : ¬ RefusalReviewable w := by
+  simp [RefusalReviewable, SubjectCovered, h]
+example (w : World) (h : w.claimant = .creditor) : ¬ RefusalReviewable w :=
+  fun r => (no_standing_of_outsider w (Or.inl h)).1 r.2.2.1
+/-- 과세처분이 사유보다 앞섰으면 이 규칙으로 과세처분이 위법하다고 하지 못한다. -/
+example : ¬ LevyUnlawful { World.base with
+    event := .forfeiture, eventDate := some 20140826, levyDate := some 20130101 } := by
+  rintro ⟨_, e, l, he, hl, h⟩
+  cases he; cases hl; exact absurd h (by decide)
+/-- 소송이 과세가 계산에 넣은 것과 다른 거래를 다루었으면 제1호의 소송이 아니다. -/
+example : ¬ AboutBasis { World.base with taxedDeal := some "갑", suitDeal := some "을" } := by
+  simp [AboutBasis, World.base]
+/-- 실질적 경영자가 가담했다는 사실이 없으면 횡령금 반환에 관한 부정 법리는 서지 않는다. -/
+example : Ground { World.base with
+    event := .embezzlementRepaid, similar := True, due := some 20100531, eventDate := some 20150501 } := by
+  refine ⟨⟨trivial, _, _, rfl, rfl, by decide⟩, fun h => ?_⟩
+  exact absurd h.1 (by simp [World.base])
 /-- 증액경정사유를 들어 당초 신고세액을 넘는 세액의 취소를 구할 수는 없다. -/
 example : ¬ PleaOpen { World.base with
     refusalSuit := some true, plea := some .increaseGround, filedTax := some 100, soughtTax := some 101 } := by

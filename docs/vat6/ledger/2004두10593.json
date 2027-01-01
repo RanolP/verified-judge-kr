@@ -83,8 +83,8 @@
    "old_expect": "supply",
    "old_note": "원고들은 모텔 부동산과 집기·비품 등 일체의 시설을 양도하였으나 양수인이 간이과세자로 등록하였다. 대법원은 과세유형을 달리하는 간이과세자에 대한 양도는 사업의 동일성을 유지한 포괄적 양도가 아니어서 시행령 제17조 제2항 괄호에 의해 사업양도에서 제외되고, 과세기간 종료일 기준으로 양수인이 간이과세자이면 적용된다고 하여 재화의 공급으로 본 원심을 지지하였다",
    "goal": "Supplied w ∧ NotBusinessTransfer w",
-   "proof": "refine ⟨⟨Or.inl hf.f2, Or.inl ⟨⟨_, hf.f1⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩, Or.inl ⟨by simp [hf.f6], by simp [hf.f6], hf.f7⟩⟩",
-   "model": "business := some .lodging\nobject := some .building\nusedInBusiness := some true\ncause := some .transfer\nactor := some .supplier\ndate := 20020510\ntransfereeSimplified := some true",
+   "proof": "refine ⟨⟨by simp [Goods, hf.f2], Or.inl ⟨⟨_, hf.f1⟩, hf.f3⟩, hf.f5, _, hf.f4, trivial⟩, Or.inl ⟨by simp [hf.f6], by simp [hf.f6], hf.f7⟩⟩",
+   "model": "business := some .lodging\nobject := some .realEstate\nusedInBusiness := some true\ncause := some .transfer\nactor := some .supplier\ndate := 20020510\ntransfereeSimplified := some true",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s9",
@@ -101,7 +101,7 @@
      "name": "f2",
      "src": "s9",
      "quote": "위 부동산 및 ○○○모텔 내의 집기, 비품 등 일체의 시설",
-     "prop": "w.object = some .building"
+     "prop": "w.object = some .realEstate"
     },
     {
      "name": "f3",
@@ -118,7 +118,7 @@
     {
      "name": "f5",
      "src": "s9",
-     "quote": "원고들이 충북 청원군",
+     "quote": "위 부동산 및 ○○○모텔 내의 집기, 비품 등 일체의 시설을 소외인에게 양도한",
      "prop": "w.actor = some .supplier"
     },
     {
@@ -136,7 +136,29 @@
    ],
    "assessments": [],
    "status": "proved",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "6460"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제17조 제2항",
+      "quote": "일반과세자가 간이과세자에게 사업을 양도하는 경우를 제외한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "17460"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal"
+   ]
   }
  ]
 }

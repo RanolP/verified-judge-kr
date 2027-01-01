@@ -22,23 +22,23 @@ namespace I1
 법원의 결론: 그 조항의 죄가 성립하지 않는다
 [s10] 원문: "피고인에게 부정수표단속법위반의 죄책을 물을 수도 없다"
 
-이 판결이 스스로 세운 법리로 증명함: fill_right_6months
+이 판결이 스스로 세운 법리로 증명함: fill_right_6months, fill_right_start
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [m1] 원문: "부정수표단속법 제2조 제2항" -/
   f1 : w.charge = .dishonor
   /-- [s9] 원문: "1996. 6. 20.경 발행일란에 '1996. 6. 20.'이라고 보충기재하고도" -/
   f2 : w.filledOn = some 19960620
+  /-- [s9] 원문: "1995. 10. 20.경 공소외인에게 액면 4,000만 원으로 된 이 사건 당좌수표를 발행 교부하여 월 3%의 선이자 120만 원을 공제한 3,880만 원을 할인받으면서 수표금을 1개월 후까지 갚지 않으면 발행일을 보충하여 지급제시하라고 하였는데" -/
+  f3 : w.fillAgreedOn = some 19951120
+  /-- [s9] 원문: "피고인이 수표금을 갚지 아니하였는데도" -/
+  f4 : w.debtPaid = some false
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s10] 원문: "1개월이 지난 1995. 11. 20. 이후에는 이 사건 수표에 관한 백지보충권을 행사할 수 있었던 것으로 보이는바" -/
-  a1 : w.fillableFrom = some 19951120
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense w := by
-  exact not_offense_of_expired w hf.f1 ⟨_, _, ha.a1, hf.f2, by decide⟩
+theorem holding (w : World) (hf : Findings w) : w.newFillRight ≠ some true → ¬ Offense w := by
+  intro hn
+  exact not_offense_of_expired w hf.f1 ⟨hn, _, _, ⟨hf.f3, hf.f4⟩, hf.f2, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -46,10 +46,11 @@ theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Offense 
 def model : World :=
   { World.base with
     filledOn := some 19960620
-    fillableFrom := some 19951120 }
+    fillAgreedOn := some 19951120
+    debtPaid := some false }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

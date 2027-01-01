@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s28] 원문: "이와 같은 계산명세가 기재되어 있지 아니함을 알 수 있고" -/
   f3 : .statement ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : NoCure w → Unlawful w := by
+  intro h
+  exact ⟨.statement, .statement (Or.inl hf.f1) (Or.inl ⟨_, hf.f2, by decide, by decide⟩), Or.inl hf.f3, h .statement⟩
 
 #assert_no_extra_axioms holding
 

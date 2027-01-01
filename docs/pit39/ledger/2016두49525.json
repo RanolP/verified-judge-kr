@@ -190,41 +190,56 @@
    "court_conclusion": "lawful",
    "findings": [
     {
-     "name": "f1",
-     "src": "s12",
-     "quote": "이 사건 주식을 소각하기로 결의",
-     "prop": "w.item = Item.deemedDividend"
-    },
-    {
      "name": "f2",
      "src": "s12",
-     "quote": "2012. 4. 5. 임시주주총회를 개최",
+     "quote": "원고는 2012. 4. 5. 임시주주총회를 개최하여 양도주주들로부터 취득한 이 사건 주식을 소각하기로 결의한",
      "prop": "w.resolved = some 20120405"
     },
     {
      "name": "f3",
      "src": "s25",
-     "quote": "2012년으로 보아",
+     "quote": "위 소득의 수입시기를 2012년으로 보아",
      "prop": "w.year = some 2012"
     },
     {
      "name": "f4",
      "src": "s25",
-     "quote": "과세한 이 사건 처분",
+     "quote": "배당소득세를 원천징수할 것을 고지하고",
      "prop": "w.disp = true"
     }
    ],
-   "assessments": [],
+   "assessments": [
+    {
+     "name": "a1",
+     "src": "s13",
+     "quote": "이 사건 주식의 거래가 주식소각방법에 의한 자본감소절차의 일환으로 이루어진 것이라고",
+     "prop": "w.item = Item.deemedDividend",
+     "note": "주식을 판 대금이 양도대금이 아니라 소각으로 받은 의제배당이라는 평가다. 상고이유 제1점에서 다툰 점이고(s9~s19) 이 쟁점(상고이유 제2점)은 그것을 전제로 한 귀속시기다.",
+     "disputed": true
+    }
+   ],
    "status": "proved",
    "conclusion": {
     "src": "s27",
     "quote": "법리를 오해한 잘못이 없다"
    },
    "goal": "Upheld w",
-   "proof": "exact Or.inl ⟨hf.f4, 20120405, Ref.deemedDividend _ hf.f1 hf.f2, hf.f3⟩",
-   "note": "귀속시기 다툼(주식대금 지급일인지 소각 결정일인지)에서 시행령 제46조 4호를 그대로 적용한다. 주식소각인지 자산거래인지는 별도 쟁점이고, 여기서는 소각 결의 사실을 전제로 쓴다.",
+   "proof": "exact Or.inl ⟨hf.f4, 20120405, Ref.deemedDividend _ ha.a1 hf.f2, hf.f3⟩",
+   "note": "귀속시기 다툼(주식대금 지급일인지 소각 결정일인지)에서 시행령 제46조 4호를 그대로 적용한다. 전에는 의제배당이라는 것을 소각 결의라는 사실에 붙여 적었으나, 그것은 상고이유 제1점에서 다툰 평가라 판단 전제로 옮겼다.",
    "model": "item := Item.deemedDividend\nresolved := some 20120405\nyear := some 2012\ndisp := true",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "소득세법 시행령",
+      "article": "제46조 제4호",
+      "quote": "주식의 소각, 자본의 감소 또는 자본에의 전입을 결정한 날",
+      "via": "2016두49525 s21"
+     }
+    ]
+   },
+   "doctrines_used": []
   }
  ]
 }

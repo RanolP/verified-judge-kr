@@ -30,11 +30,13 @@ structure Findings (w : World) : Prop where
   /-- [s29] 원문: "관세법 제42조 제1항의 가산세를 산출하여 부과한 이 사건 처분" -/
   f1 : w.kind = some .customsShortfall
   /-- [s13] 원문: "원고에게 위 관세 본세를 전액 환급하였으나" -/
-  f2 : w.baseCancelled = some true
+  f2 : w.baseRefunded = some true
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
-  exact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2
+  have b := h.2.1
+  simp only [BaseDue, hf.f1] at b
+  exact b.2.1 hf.f2
 
 #assert_no_extra_axioms holding
 
@@ -42,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
 def model : World :=
   { World.base with
     kind := some .customsShortfall
-    baseCancelled := some true }
+    baseRefunded := some true }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

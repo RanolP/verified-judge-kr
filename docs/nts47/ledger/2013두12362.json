@@ -146,7 +146,8 @@
      "name": "a1",
      "src": "s17",
      "quote": "그 행위가 조세포탈의 목적에서 비롯된 것으로 단정하기도 어려워",
-     "prop": "¬ w.evasionPurposeShown"
+     "prop": "¬ w.evasionPurposeShown",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -162,7 +163,11 @@
    "proof": "intro h\nexact ha.a1 h.2.2.1",
    "same_case_doctrine": [
     "purposeAndAct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s17의 결론이 \"일반과소신고에 해당할 뿐 부당한 방법으로 과소신고한 경우가 아니다\"까지이고 목표가 바로 그것이다."
+   }
   }
  ]
 }

@@ -44,7 +44,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩
-  · exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
+  · exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩ rfl (by decide)
   · exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])
 
 #assert_no_extra_axioms consistent
@@ -62,20 +62,19 @@ namespace I2
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 상속세의 부과제척기간" -/
-  f1 : w.tax = .inheritance
   /-- [s14] 원문: "이 사건 5차 처분은 1998. 12. 7.에 이루어진 것으로서" -/
   f2 : w.assessed = 19981207
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.rulingFinal = none
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
   /-- [s13] 원문: "이 사건 상속세의 부과제척기간이 만료되는 1997. 6. 11." -/
   a1 : ∃ d n, StartsOn w d ∧ Period w d n ∧ d + 10000 * n = 19970612
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Expired w := by
-  have _ := hf.f1
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Void w := by
   obtain ⟨d, n, hs, hp, he⟩ := ha.a1
-  refine ⟨d, n, hs, hp, ?_⟩
+  refine ⟨⟨d, n, hs, hp, ?_⟩, not_rulingSpecial_of_none w hf.f3⟩
   rw [he, hf.f2]
   decide
 
@@ -90,7 +89,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl⟩, ⟨19920612, 5, ?_, ?_, by decide⟩⟩
-  · exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)
+  · exact startsOn_filing model 19920611 19920612 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩ rfl (by decide)
   · exact .ig1991base rfl (Or.inl rfl) (Or.inl rfl) (by decide) (by decide) rfl (by simp [ListedFlaw, model, World.base])
 
 #assert_no_extra_axioms consistent

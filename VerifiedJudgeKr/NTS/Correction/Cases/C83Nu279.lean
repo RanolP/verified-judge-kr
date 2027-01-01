@@ -25,39 +25,44 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: accrual_automatic
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "건축금지조치가 해제된 때로부터 1년 6월이 경과됨" -/
   f1 : w.exclusionLapsed = some true
-  /-- [s15] 원문: "위 시행령 제142조 제1항제1호 제6목 본문 소정의 사실상 사용에 해당하지 아니하고" -/
-  f2 : w.surchargeRaised = some [.actualUse, .listedExclusion, .buildingBanned]
+  /-- [s10] 원문: "그 지상에 건물이 건축되지 아니한 채" -/
+  f2 : w.noStructure = some true
+  /-- [s10] 원문: "원고가 이를 1974년경 이후 동인석재산업주식회사에 임대하여 위 소외 회사는 나대지상태인 위 대지를" -/
+  f3 : w.ownerUsesDirectly = some false
+  /-- [s18] 원문: "2층 이하건물을 건축할 수 있도록 위 건축금지가 해제된 사실" -/
+  f4 : w.buildable = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (3개) -/
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (2개) -/
 structure Assessments (w : World) : Prop where
   /-- [s15] 원문: "소정의 사실상 사용에 해당하지 아니하고" -/
   a1 : ¬ w.inActualUse
-  /-- [s15] 원문: "위 시행규칙 소정의 공한지 제외요건에도 해당되지 않는다" -/
+  /-- [s26] 원문: "공장용 토지 혹은 특정용도에 사용중인 토지로서 공한지에서 제외되어야 한다는 원고의 주장을 배척한 조치는 기록에 의하면 정당하고" -/
   a2 : ¬ w.inListedExclusion
-  /-- [s19] 원문: "소정의 건축이 금지된 토지에 해당한다고는 보여지지 아니한다" -/
-  a3 : ¬ w.inBuildingBan
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : PropertySurchargeArises w := by
-  refine ⟨hf.f1, fun g _ => ?_⟩
+  refine ⟨hf.f2, hf.f1, fun g _ => ?_⟩
   cases g
   · exact ha.a1
   · exact ha.a2
-  · exact ha.a3
+  · exact fun h => h hf.f3
+  · exact fun h => h hf.f4
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
+    noStructure := some true
     exclusionLapsed := some true
-    surchargeRaised := some [.actualUse, .listedExclusion, .buildingBanned] }
+    ownerUsesDirectly := some false
+    buildable := some true }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

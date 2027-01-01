@@ -127,7 +127,10 @@
    "model": "selfDisposed := some 6512792610\nremovedAmount := some 5408417702\naddedAmount := some 32451611",
    "same_case_doctrine": [
     "reduced_disposal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

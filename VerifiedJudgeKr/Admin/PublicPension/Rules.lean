@@ -154,6 +154,8 @@ inductive SchoolRole
 
 /-- 퇴직이나 사망으로 추상적으로 생기는 급여. 급여사유 발생일이 다르다. -/
 inductive Benefit
+  /-- 공무원연금법의 퇴직급여. 판결이 퇴직연금인지 퇴직일시금인지 밝히지 않은 경우다. 어느 쪽이든 급여사유가 언제 생기는지는 `AccruedOn`이 조문에서 끌어낸다. -/
+  | retirement
   /-- 퇴직과 동시에 받을 수 있는 급여(퇴직일시금, 퇴직수당, 개시연령 요건이 없는 퇴직급여). -/
   | onExit
   /-- 개시연령 등 지급개시 요건이 따로 있는 퇴직연금. -/
@@ -170,8 +172,8 @@ inductive Right
   | abstract (b : Benefit)
   /-- 지급결정으로 생긴 구체적 연금수급권(기본권). 다른 유족에게 법률상 이전된 것을 포함한다. -/
   | basic
-  /-- 구체적 연금수급권에서 매달 생기는 월별 수급권. 그 연금지급일을 적는다. -/
-  | monthly (payday : Date)
+  /-- 구체적 연금수급권에서 매달 생기는 월별 수급권. 몇 월분인지를 적는다. 지급일은 `payday`가 정한다. -/
+  | monthly (m : Month)
   deriving Repr, DecidableEq
 
 /-- 권리자가 한 행위. -/
@@ -197,8 +199,34 @@ inductive Service
   | cadet
   /-- 병의 전투종사기간을 군인연금법의 3배로 계산할 때 더해지는 부분. -/
   | enlistedCombatBonus
+  /-- 1948. 8. 15.부터 1959. 12. 31.까지 공무원으로 재직한 기간(1982년 전부개정법 부칙 제7조 제2항의 소급통산). -/
+  | retroactive
   /-- 1982년 전부개정법 부칙 제7조 제2항의 소급통산에서, 대통령령으로 정하는 임시직원으로 근무한 기간. -/
   | temporaryByDecree
+  deriving Repr, DecidableEq
+
+/-- 그 뒤의 근무기간이 문제된 일(사실). 이것이 당연퇴직사유인지는 `Forfeits`가 정한다. -/
+inductive StatusEvent
+  /-- 형의 선고유예가 확정되었다. -/
+  | suspendedImpositionFinal
+  deriving Repr, DecidableEq
+
+/-- 사회복무요원 복무기간을 2년까지만 넣는 규정이 효력이 없다고 다툰 까닭. -/
+inductive CapFlaw
+  /-- 공무원연금법 제25조 제3항 제1호의 포괄위임. -/
+  | blanketDelegation
+  /-- 시행령 제18조 제2호의 복위임. -/
+  | subdelegation
+  /-- 현역병과의 차별. -/
+  | conscriptEquality
+  /-- 다시 임용된 공무원(종전 재직기간 전부 합산)과의 차별. -/
+  | rehiredEquality
+  /-- 인간다운 생활을 할 권리의 침해. -/
+  | decentLife
+  /-- 행복추구권의 침해. -/
+  | happiness
+  /-- 병역의무 이행으로 인한 불이익한 처우(헌법 제39조 제2항). -/
+  | militaryDuty
   deriving Repr, DecidableEq
 
 /-- 종전 기간에 대해 받은 급여. -/
@@ -266,13 +294,12 @@ structure World where
   suitStage : Option SuitStage
   -- 시효(제88조)
   right : Option Right
-  /-- 퇴직연금의 지급이 시작되는 날(개시연령에 이르는 날 등). -/
-  pensionStartsOn : Option Date
   /-- 유족급여의 원인이 된 사망일. -/
   diedOn : Option Date
   /-- 장해(폐질) 상태가 확정된 날. -/
   disabledOn : Option Date
-  /-- 권리자가 그 권리에 관하여 한 행위 전부. -/
+  /-- 권리자가 그 권리에 관하여 한 행위로서 법원이 인정한 것 전부. 권리자가 아무 행위도 더 하지 않았다는 뜻이 아니다.
+  시효를 중단시킬 행위는 시효완성을 다투는 쪽이 밝혀야 하므로([법리 interruption_burden]), 법원이 인정하지 않은 행위는 없는 것으로 다룬다. -/
   acts : Option (List Act)
   /-- 공단이 시효 완성을 들어 지급을 거절한 날. -/
   refusedOn : Option Date
@@ -285,7 +312,7 @@ structure World where
   nonOfficial : Option Bool
   /-- 문제된 기간이 당연퇴직사유가 생긴 뒤의 사실상 근무기간이다. -/
   afterForfeiture : Option Bool
-  /-- 임기 만료·당연퇴직 등으로 신분을 잃은 날. 파면·해임·면직으로 떠났다가 그 처분이 취소되거나 무효로 되어 복직한
+  /-- 당연퇴직 등으로 신분을 잃은 날. 파면·해임·면직으로 떠났다가 그 처분이 취소되거나 무효로 되어 복직한
   사람은 신분을 잃은 것이 아니므로 그 처분일을 여기에 적지 않는다. -/
   statusLostOn : Option Date
   /-- 신분을 잃은 뒤 다시 임용된 날. 해임 등이 취소되어 복직한 날은 적지 않는다. -/
@@ -317,6 +344,14 @@ structure World where
   dispositionOn : Option Date := none
   /-- 이미 지급한 군인연금법상 급여의 환수 사유로 든 것. -/
   clawbackCause : Option ClawbackCause := none
+  /-- 태어난 날(퇴직연금의 개시연령을 셈한다). -/
+  bornOn : Option Date := none
+  /-- 문제된 기간이 이 일이 있은 뒤에 사실상 근무한 기간이다. -/
+  servedAfter : Option StatusEvent := none
+  /-- 기간을 정하여 임용된 국·공립대학 교원의 임용기간이 끝난 날. 재임용을 거부당했다가 그 거부처분이 취소된 사람도 적는다. -/
+  termEndedOn : Option Date := none
+  /-- 공단이 소급통산을 승인했다(1982년 전부개정법 부칙 제7조 제2항). -/
+  retroApproved : Option Bool := none
   -- 평가적 원시 술어
   /-- [평가] 소속 상관의 정당한 직무상 명령에 따르다가 과실로 죄를 지었다. -/
   followingOrder : Prop
@@ -346,6 +381,12 @@ structure World where
   otherSocialService : Prop
   /-- [평가] 퇴직한 사람에게 2010년 한 해 합산신청을 허용한 법률 제9905호 부칙 제4조 제1항의 요건을 갖췄다. -/
   lateApplicant : Prop
+  /-- [평가] 임용기간이 끝나도 신분관계가 끝나지 않는다고 볼 특별한 사정이 있다(2009두416). -/
+  termSpecial : Prop := False
+  /-- [평가] 상이연금을 받는 퇴직군인인데도 합산을 허용할 특별한 사정이 있다(2014두41534). -/
+  injurySpecial : Prop := False
+  /-- [평가] 2년 한도 규정에 그 흠이 있어 효력이 없다. -/
+  capFlawed : CapFlaw → Prop := fun _ => False
 
 /-- 퇴직의 날짜. -/
 def Exit.date : Exit → Date
@@ -365,7 +406,8 @@ inductive Text
 
 /-- 그 사람에게 생긴 사유가 문제된 급여분에 미친다.
 * 지금 연금법의 급여분이면 미친다.
-* 같은 연금법의 종전 기간을 합산했으면 연속해 재직한 것으로 보아 미친다([법리] 2007다56876).
+* 같은 연금법의 종전 기간을 합산했으면 연속해 재직한 것으로 보아 미친다([법리] 2007다56876). 합산제외신청을 해서 뺀 기간은
+  합산한 기간이 아니므로 `prior`로 적지 않는다.
 * 다른 연금법의 종전 기간이면 `causeReachesPrior`를 받는다. 99두7258·2014다234032는 그 부분을 종전 연금법이 정한다는 데서
   그치고, 합산 뒤의 범행이 그 법의 "재직(복무) 중의 사유"인지는 말하지 않는다. 그래서 어느 쪽 결론도 나오지 않는다. -/
 def ReachesPart (w : World) : Prop :=
@@ -466,7 +508,8 @@ def Ground (w : World) (t : Text) : Prop :=
 def StruckReaches (w : World) : Prop :=
   w.suitStage = some .pending ∨ (w.suitStage = some .later ∧ ¬ w.stabilityPrevails)
 
-/-- 일반사건이고 소급효가 제한된다. -/
+/-- 일반사건이고 소급효가 제한된다.
+[법리 struck_reaches_pending] 위헌결정 때 법원에 계속 중이던 사건(`pending`)에는 위헌결정이 미치므로 제한이 없다(2001두6111, 2011두22273). -/
 def StruckLimited (w : World) : Prop :=
   w.suitStage = some .later ∧ w.stabilityPrevails
 
@@ -479,11 +522,13 @@ def PayReached (w : World) (m : Month) : Prop :=
 def DisciplineReached (w : World) (d : Date) (m : Month) : Prop :=
   (w.pay = some .pension ∧ d / 100 < m) ∨ w.pay = some .lump
 
-/-- 달 `m`에 이행기가 오는 공무원·사립학교 급여를 제1호로 감액할 수 있다.
+/-- 달 `m`에 이행기가 오는 공무원·사립학교 급여를 제1호로 감액할 수 있다(제65조 제1항, 전 제64조 제1항. 법률 제9905호는 부칙 제1조
+본문에 따라 2010. 1. 1. 시행).
 * 2008. 12.까지: 구법 문언(헌법불합치결정이 정한 시한까지 계속 적용). 형이 2009. 1. 1. 이후 확정되면 `oldTextSurvives`를 받는다.
 * 2009. 1.~12.: 구법은 효력을 잃었고 개선입법이 없었다. 2009. 12. 31. 법률 제9905호 부칙 제1조 단서·제7조 제1항 단서 후단
   (사립학교는 법률 제9908호 부칙 제1조 단서)이 2009. 1. 1.로 소급시켰으나 위헌(2010헌바354 등 2013. 8. 29.,
   2013헌바170 2013. 9. 26.)이다. 그래서 위헌결정의 효력이 미치지 않는 사건에서만 감액할 수 있다.
+  [법리 old_text_expired] 구법은 시한이 지난 2009. 1. 1.부터 효력을 잃었다(2013두6435, 2014다12270).
 * 2010. 1.부터: 개정 문언. [법리] 급여사유가 그 전에 생겼어도 이 뒤에 이행기가 오는 연금에 적용한다
   (2013두26552, 2014다12270). 일시금·퇴직수당은 급여사유가 2010. 1. 1. 전에 생겼으면 부칙 제7조 제1항 본문에 따라
   종전 규정에 따르므로 개정 문언을 적용하지 않는다.
@@ -573,19 +618,37 @@ def MilitaryClawback (w : World) : Prop :=
 
 /-! ## 4. 급여를 받을 권리의 시효: 제88조 제1항 (전 제81조 제1항), 군인연금법 제52조 (전 제8조) -/
 
+/-- 몇 월분 연금의 지급일: 그 달 25일(군인연금법 시행령 제32조 제1항, 공무원연금법 시행령 제31조). 토요일이나 공휴일이면
+앞당기지만 그 며칠이 문제된 판결은 없어 옮기지 않았다. -/
+def payday (m : Month) : Date := m * 100 + 25
+
+/-- 퇴직연금의 지급이 시작되는 날. 1995. 12. 31. 이전에 임용되어 20년 이상 재직하고 2017년이나 2018년에 퇴직한 공무원은
+만 58세가 되는 날이다(2000. 12. 30. 법률 제6328호 부칙 제10조 제2항 제9호, 2018. 3. 20. 법률 제15523호 부칙 제11조).
+다른 해에 퇴직한 사람의 개시연령은 옮기지 않았으므로 시작일을 말하지 않는다. -/
+def PensionStart (w : World) (d : Date) : Prop :=
+  ∃ b h e, w.bornOn = some b ∧ w.hiredOn = some h ∧ w.exit = some e ∧ h ≤ 19951231 ∧ h + 200000 ≤ e.date ∧
+    20170101 ≤ e.date ∧ e.date ≤ 20181231 ∧ d = b + 580000
+
 /-- 급여의 사유가 발생한 날.
 * 퇴직과 동시에 받는 급여는 퇴직한 날. [법리] 당연퇴직이면 그 사유가 생긴 날이고 사실상 근무를 마친 날이 아니다(2011두242).
+* 1983. 1. 1.부터 1995. 12. 31.까지 퇴직한 공무원의 퇴직급여는 종류를 몰라도 퇴직한 날이다. 20년 이상 재직했으면 퇴직연금을
+  개시연령 없이 퇴직한 때부터 지급하고(구 공무원연금법 제46조 제1항), 20년 미만이면 퇴직한 때 퇴직일시금을 지급한다(제48조
+  제1항. 법률 제3586호·제4334호 문언). 1996. 1. 1. 법률 제5117호부터 개시연령이 생겼다.
 * 개시요건이 따로 있는 퇴직연금은 지급이 시작되는 날([하급심 법리] 2025구합54475).
-* 유족급여는 사망일(2007두18314), 장해급여는 폐질상태가 확정된 날(92누12629).
-* 구체적 연금수급권(기본권)은 독립해 시효에 걸리지 않고, 월별 수급권은 매달 연금지급일부터 진행한다(2018두46780). -/
+* 유족급여는 사망일([법리] 2007두18314, 2011두13309).
+* 장해급여는 퇴직한 뒤에 폐질상태로 된 경우 그 상태로 된 날(구 공무원연금법 제51조 제1항). 재직 중에 그 상태가 된 사람은 퇴직한
+  때이지만 옮기지 않았으므로 결론이 나오지 않는다.
+* 구체적 연금수급권(기본권)은 독립해 시효에 걸리지 않고, 월별 수급권은 매달 연금지급일부터 진행한다([법리] 2018두46780). -/
 def AccruedOn (w : World) (d : Date) : Prop :=
   match w.right with
   | some (.abstract .onExit) => ∃ e, w.exit = some e ∧ e.date = d
-  | some (.abstract .pension) => w.pensionStartsOn = some d
+  | some (.abstract .retirement) =>
+      w.scheme = some .civil ∧ (∃ e, w.exit = some e ∧ e.date = d) ∧ 19830101 ≤ d ∧ d < 19960101
+  | some (.abstract .pension) => PensionStart w d
   | some (.abstract .survivor) => w.diedOn = some d
-  | some (.abstract .disability) => w.disabledOn = some d
+  | some (.abstract .disability) => w.disabledOn = some d ∧ ∃ e, w.exit = some e ∧ e.date ≤ d
   | some .basic => False
-  | some (.monthly p) => p = d
+  | some (.monthly m) => payday m = d
   | none => False
 
 /-- 시효를 중단시키는 권리행사의 날.
@@ -602,7 +665,8 @@ def fiveYearsAfter (d : Date) : Date := d + 50000
 def Late (accrued x : Date) : Prop := fiveYearsAfter accrued < x
 
 /-- 급여를 받을 권리를 급여사유 발생일부터 5년간 행사하지 않아 시효기간이 지났다.
-기간 안의 행사가 없고, 기간이 지난 뒤에 처음 행사했거나 공단이 기간이 지난 뒤에 거절했다. 행사가 없다는 것만으로는
+(공무원연금법 제88조 제1항, 전 제81조 제1항. 군인연금법 제52조, 전 제8조 제1항.)
+기간 안의 행사가 없고([법리 interruption_burden] 중단사유는 시효완성을 다투는 쪽이 밝힌다, 96다46484), 기간이 지난 뒤에 처음 행사했거나 공단이 기간이 지난 뒤에 거절했다. 행사가 없다는 것만으로는
 기간이 지났는지 알 수 없으므로, 어느 날도 모르면 지났다는 결론도 지나지 않았다는 결론도 나오지 않는다.
 권리를 몰랐다는 사정은 진행을 막지 않는다([법리] 2011두242). 권리남용은 넣지 않았다. -/
 def Expired (w : World) : Prop :=
@@ -618,15 +682,26 @@ def AbusivelyRaised (w : World) : Prop := Expired w ∧ w.abuse
 
 /-! ## 5. 재직기간의 계산·산입·합산: 제25조·제26조 (전 제23조·제24조), 군인연금법 제5조·제6조 -/
 
-/-- 문제된 기간에 적법한 신분이 없었다.
-[법리] 당연퇴직 뒤의 사실상 근무기간은 기여금을 냈어도 재직기간이 아니다(95누6496, 2001두205, 2001다61012).
-임용기간이 끝나 신분을 잃은 뒤 다시 임용될 때까지의 기간도 같다(2009두416).
+/-- 그 일로 공무원 신분을 잃는다(당연퇴직).
+형의 선고유예: 구 지방공무원법 제61조·제31조 제5호(2001두205 s7이 옮긴 문언). 이 부분은 헌법재판소 2002. 8. 29. 2001헌마788
+등 결정으로 위헌이 되었다(2003두14963, 2005두5628이 적은 대로). 그래서 그날 전에 확정된 선고유예에만 쓴다. 그 결정 전에 이미 생긴
+당연퇴직에도 위헌결정의 소급효가 미치는지는 옮기지 않았다(2003두14963은 일반사건에서 제한했다).
+[법리 forfeiture_stays] 뒤에 선고유예가 면소로 간주되는 등 사유가 없어져도 이미 생긴 당연퇴직의 효력은 그대로다(95누5905, 2001두205). -/
+def Forfeits : StatusEvent → Prop
+  | .suspendedImpositionFinal => True
+
+/-- 문제된 기간에 적법한 신분이 없었다. 재직기간은 공무원으로 임명된 날부터 퇴직한 날까지의 기간이다(제25조, 구 제23조 제1항).
+[법리 no_status] 당연퇴직 뒤의 사실상 근무기간은 기여금을 냈어도 재직기간이 아니다(95누6496, 2001두205, 2001다61012).
+[법리 term_expiry] 기간을 정하여 임용된 국·공립대학 교원은 특별한 사정이 없는 한 임용기간이 끝나면 신분을 잃고,
+[법리 renewal_refusal_annulled] 재임용거부처분이 판결로 취소되어도 신분이 그때로 소급해 돌아오지 않는다. 그래서 임용기간이 끝난
+뒤 다시 임용될 때까지의 기간도 재직기간이 아니다(2009두416). 그동안 사실상 강의를 했거나 경력이 호봉에 반영된 것은 상관없다.
 해임 뒤 그 처분이 취소되어 복직한 사람의 해임기간은 여기서 제외한다(이 술어로 신분이 없었다고 하지 않는다).
 2005두3646은 그 기간의 범행이 재직 중의 사유가 아니라고 했을 뿐이고(`CrimeTime.whileRemoved`), 재직기간에 들지 않는다고
 한 것이 아니다. -/
 def NoStatus (w : World) : Prop :=
-  w.nonOfficial = some true ∨ w.afterForfeiture = some true ∨
-  (∃ f t l r, w.periodFrom = some f ∧ w.periodTo = some t ∧ w.statusLostOn = some l ∧ w.rehiredOn = some r ∧
+  w.nonOfficial = some true ∨ w.afterForfeiture = some true ∨ (∃ v, w.servedAfter = some v ∧ Forfeits v) ∨
+  (∃ f t l r, w.periodFrom = some f ∧ w.periodTo = some t ∧
+    (w.statusLostOn = some l ∨ (w.termEndedOn = some l ∧ ¬ w.termSpecial)) ∧ w.rehiredOn = some r ∧
     l ≤ f ∧ t ≤ r)
 
 /-- 문제된 기간 전부가 임용일부터 신분을 잃은 날까지의 안에 있다(제25조 제1항). -/
@@ -658,9 +733,15 @@ def ProperlyApplied (w : World) : Prop :=
    (w.lateApplicant ∧ ∃ a, w.appliedOn = some a ∧ 20100101 ≤ a ∧ a ≤ 20101231))
 
 /-- 종전 기간을 합산할 수 있다.
-[법리] 퇴직급여가 아니라 상이연금을 받는 퇴직군인의 복무기간은 합산 대상이 아니다(2014두41534). -/
+[법리] 퇴직급여가 아니라 상이연금을 받는 퇴직군인의 복무기간은 특별한 사정이 없는 한 합산 대상이 아니다(2014두41534). -/
 def PriorCounted (w : World) : Prop :=
-  ProperlyApplied w ∧ ∃ b, w.priorBenefit = some b ∧ b ≠ .injuryPension
+  ProperlyApplied w ∧ ∃ b, w.priorBenefit = some b ∧ (b = .injuryPension → w.injurySpecial)
+
+/-- 1948. 8. 15.~1959. 12. 31.의 재직기간을 소급통산한다(1982. 12. 28. 법률 제3586호 부칙 제7조 제2항 "재직한 기간이 있는
+공무원은 공단의 승인을 얻어"). [법리 apply_in_office_retro] 신청할 때 공무원이어야 한다(89구8837). -/
+def RetroCounted (w : World) : Prop :=
+  w.neverApplied = some false ∧ w.inOfficeAtApplication = some true ∧ w.retroApproved = some true ∧
+  ∃ f t, w.periodFrom = some f ∧ w.periodTo = some t ∧ 19480815 ≤ f ∧ t ≤ 19591231
 
 /-- 임용 전 현역병 복무기간을 산입한다.
 * 1982. 12. 28. 법률 제3586호(1983. 1. 1. 시행)가 산입 규정을 두었다. 그날 0시에 이미 신분을 잃은 사람에게는
@@ -678,17 +759,19 @@ def ConscriptCounted (w : World) : Prop :=
      (∃ a, w.appliedOn = some a ∧ 20010101 ≤ a) ∧ w.inOfficeAtApplication = some true)
 
 /-- 사회복무요원 복무기간 전부를 산입한다. 재직 중에 본인이 신청해야 한다(제25조 제3항). 산입은 구 병역법 시행령 제151조(2011. 11. 23. 개정 전)가 정한 2년까지다
-(시행령 제18조 제2호). 그 뒤 복무를 마친 경우는 `otherSocialService`를 받는다. -/
+(시행령 제18조 제2호). 그 한도 규정이 위헌·위법이어서 효력이 없으면(`capFlawed`) 전부 산입한다. 어느 흠이 있는지는 평가로 받는다.
+그 뒤 복무를 마친 경우는 `otherSocialService`를 받는다. -/
 def SocialServiceCounted (w : World) : Prop :=
   w.neverApplied = some false ∧ w.inOfficeAtApplication = some true ∧
   ∃ f t, w.periodFrom = some f ∧ w.periodTo = some t ∧
-    if t < 20111123 then t < f + 20000 else w.otherSocialService
+    if t < 20111123 then t < f + 20000 ∨ ∃ g, w.capFlawed g else w.otherSocialService
 
 /-- 문제된 기간 전부를 재직기간에 넣는다. -/
 def Counted (w : World) : Prop :=
   match w.service with
   | some .own => ¬ NoStatus w ∧ WithinTenure w
   | some .prior => PriorCounted w
+  | some .retroactive => RetroCounted w
   | some .conscript => ConscriptCounted w
   | some .socialService => SocialServiceCounted w
   /- [법리] 무관후보생은 군인연금법 제2조의 복무하는 군인이 아니고 산입 규정도 없다(2004두14748). -/
@@ -795,7 +878,6 @@ def World.base : World where
   militaryExitOn := none
   suitStage := none
   right := none
-  pensionStartsOn := none
   diedOn := none
   disabledOn := none
   acts := none

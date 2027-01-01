@@ -139,7 +139,10 @@
    "same_case_doctrine": [
     "journalist_unpublished",
     "publicity_spread"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

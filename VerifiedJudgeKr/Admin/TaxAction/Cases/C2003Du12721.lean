@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s10] 원문: "소득을 과소 신고한 것을 발견하고 그 가공 매입금액을 필요경비에서 부인하여 그에 해당하는 종합소득세 및 소득세할 주민세를 경정" -/
   f2 : w.secondRaises = some true
 
-theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ CanContestFirst w := by
-  exact ⟨.increase hf.f1 (.stated hf.f2), hf.f1, .stated hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ Barred { w with act := some (.determination .first) } ∧ CanContestFirst w := by
+  exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2), hf.f1, .stated hf.f2⟩
 
 #assert_no_extra_axioms holding
 

@@ -81,17 +81,26 @@
     }
    ],
    "assessments": [],
-   "doctrines_used": [
-    "responded"
-   ],
+   "doctrines_used": [],
    "model": "responded := some true",
    "status": "proved",
    "goal": "¬ Evasion w",
    "proof": "exact not_evasion_of_responded w hf.f1",
    "consistent_proof": "exact ⟨by simp [model, World.base]⟩",
-   "same_case_doctrine": [
-    "responded"
-   ]
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "병역법",
+      "article": "제104조",
+      "quote": "응소할 자가 소집에 응하지 아니한 때에는 3년이하의 징역에 처한다.",
+      "file": "kr/병역법/법률.md",
+      "promulgation": "1926"
+     }
+    ]
+   },
+   "note": "벌칙의 문언이 \"소집에 응하지 아니한 때\"이므로 소집에 응했다는 사실만으로 선다. 법리는 따로 쓰지 않는다."
   },
   {
    "id": "72도1965-2",
@@ -123,7 +132,10 @@
    "same_case_doctrine": [
     "guard_no_penalty"
    ],
-   "note": "4월 19일에 이탈이 끝났다는 인정은 없다. 법원이 인정한 위반이 1970년 4월의 이 일곱 날뿐이라는 것(\"인정될 뿐이고\")만 옮겼다."
+   "note": "4월 19일에 이탈이 끝났다는 인정은 없다. 법원이 인정한 위반이 1970년 4월의 이 일곱 날뿐이라는 것(\"인정될 뿐이고\")만 옮겼다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

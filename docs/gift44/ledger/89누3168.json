@@ -103,6 +103,12 @@
      "src": "m1",
      "prop": "w.statute = .inheritanceTaxAct",
      "quote": "상속세법 제29조의2"
+    },
+    {
+     "name": "f2",
+     "src": "s11",
+     "quote": "원고가 제재소, 다방 등을 경영하고 건물을 임대하는 등 사업을 하면서",
+     "prop": "w.regularJob = some true"
     }
    ],
    "assessments": [
@@ -110,13 +116,8 @@
      "name": "a1",
      "src": "s11",
      "quote": "원고가 제재소, 다방 등을 경영하고 건물을 임대하는 등 사업을 하면서 예금까지 하고 있는 사실",
-     "prop": "w.ownMeans"
-    },
-    {
-     "name": "a2",
-     "src": "s8",
-     "quote": "그 건축자금을 스스로 마련하였다고 볼만한 증빙이 있다고 판단하여 있는 바, 기록에 비추어 원심의 사실인정은 옳게 수긍이 가고",
-     "prop": "w.sourceExplained"
+     "prop": "w.ownMeans",
+     "disputed": true
     }
    ],
    "goal": "¬ FundPresumed w",
@@ -124,12 +125,15 @@
     "own_means"
    ],
    "status": "proved",
-   "proof": "exact not_fundPresumed_of_ownMeans w ha.a1",
-   "model": "statute := .inheritanceTaxAct\nownMeans := True\nsourceExplained := True",
-   "note": "상고기각. 법원은 s10의 법리(일정한 직업과 상당한 재력 또는 사업경험)를 s11의 사업·예금 사실에 적용했다. 그 판단을 ownMeans로 받아 증명했다(a1). 건축자금을 스스로 마련했다고 볼 증빙이 있다는 원심 판단을 수긍한 부분은 sourceExplained로 받았으나(a2) 증명에는 쓰지 않았다. 취득일·금액·아버지의 재력은 판결문에 없다. 여관 건축자금이 재산취득자금(fundKind)인지는 구절이 직접 말하지 않아 적지 않았다.",
+   "proof": "exact not_fundPresumed_of_ownMeans w hf.f2 ha.a1",
+   "model": "statute := .inheritanceTaxAct\nregularJob := some true\nownMeans := True",
+   "note": "상고기각. 법원은 s10의 법리(일정한 직업과 상당한 재력 또는 사업경험)를 s11의 사업·예금 사실에 적용했다. 사업을 했다는 것은 인정사실로, 상당한 재력이 있다는 것은 판단(a1)으로 받았다. 건축자금을 스스로 마련했다고 볼 증빙이 있다는 판단(s8)은 증명에 쓰지 않아 옮기지 않았다. 취득일·금액·아버지의 재력은 판결문에 없다.",
    "same_case_doctrine": [
     "own_means"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

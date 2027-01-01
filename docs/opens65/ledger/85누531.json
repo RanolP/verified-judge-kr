@@ -126,7 +126,10 @@
    "proof": "intro h\nsimp [Counted, ConscriptCounted, hf.f1, hf.f2, hf.f3, Exit.date] at h",
    "same_case_doctrine": [
     "exit_at_midnight"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

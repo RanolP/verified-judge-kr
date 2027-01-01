@@ -29,8 +29,8 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "1976년도 수시분 증여세" -/
   f1 : w.tax = some .gift
-  /-- [s15] 원문: "원고들을 납세의무자로 명시하지 아니한 과세결정 및 고지서의 발부" -/
-  f2 : w.noticeNamesPlaintiff = some false
+  /-- [s11] 원문: "납세의무자를 소외 조송미 외 2인이라고 표시하여" -/
+  f2 : w.noticeAddressee = some .countedOnly
 
 theorem holding (w : World) (hf : Findings w) : ¬ ImposedOnPlaintiff w := by
   intro h
@@ -44,7 +44,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ ImposedOnPlaintiff w := by
 def model : World :=
   { World.base with
     tax := some .gift
-    noticeNamesPlaintiff := some false }
+    noticeAddressee := some .countedOnly }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_⟩ <;> simp [model, World.base]

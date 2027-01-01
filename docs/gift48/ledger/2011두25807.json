@@ -144,13 +144,15 @@
      "name": "a1",
      "src": "s14",
      "quote": "법률상 장애사유를 알았거나, 설령 몰랐다고 하더라도 조금만 주의를 기울였다면",
-     "prop": "w.knewObstacle"
+     "prop": "w.knewObstacle",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s14",
      "quote": "가까운 장래에 해소될 가능성도 거의 없었다",
-     "prop": "¬ w.obstacleResolvable"
+     "prop": "¬ w.obstacleResolvable",
+     "disputed": true
     }
    ],
    "status": "proved",
@@ -159,7 +161,10 @@
    "model": "used := some false\nunusedForSameObstacle := some true\nknewObstacle := True\nobstacleResolvable := False",
    "same_case_doctrine": [
     "known_obstacle"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

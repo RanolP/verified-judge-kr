@@ -168,14 +168,18 @@
     "quote": "원심이 같은 취지에서 이 사건 주가지수선물매각대금이 구 법인세법 시행령 제40조 소정의 유가증권매각대금에 포함되지 아니한다고 판단한 것은 정당한 것으로 수긍이 가고"
    },
    "doctrines_used": [
-    "revenue_base"
+    "index_futures"
    ],
    "goal": "OutsideRevenueBase w",
    "proof": "exact hf.f1\n",
    "model": "indexFutures := true",
    "same_case_doctrine": [
-    "revenue_base"
-   ]
+    "index_futures"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s12가 주가지수선물매각대금이 유가증권매각대금에 포함되지 않는다는 것뿐이고, 상고이유도 그 점만 다투었다"
+   }
   },
   {
    "id": "2005두8924-3",
@@ -204,14 +208,18 @@
     "quote": "구 법인세법 시행령 제40조 제1항에서 정한 유가증권매각대금에 해당한다고 판단한 것은 정당한 것으로 수긍이 가고"
    },
    "doctrines_used": [
-    "revenue_base"
+    "same_day_sale"
    ],
    "goal": "InRevenueBase w",
    "proof": "exact .sameDaySale hf.f1 hf.f2\n",
    "model": "securitiesSale := true\nsameDaySamePrice := true",
    "same_case_doctrine": [
-    "revenue_base"
-   ]
+    "same_day_sale"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s20이 당일 같은 가격에 매각한 채권의 대금이 유가증권매각대금에 해당한다는 것뿐이고, 상고이유도 그 점만 다투었다"
+   }
   },
   {
    "id": "2005두8924-4",

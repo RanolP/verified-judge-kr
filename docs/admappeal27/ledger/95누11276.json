@@ -100,7 +100,7 @@
    "court_conclusion": "appeal",
    "conclusion": {
     "src": "s10",
-    "quote": "원고들이 한 위 청원은 조사지침에 따른 전치절차로서의 재조사청구로 보아야 할 것이고, 이와 같은 재조사청구에 대한 기각결정은 특별법상의 행정심판(재결)으로서 취소소송의 대상이 되는 것이다"
+    "quote": "원고들이 한 위 청원은 조사지침에 따른 전치절차로서의 재조사청구로 보아야 할 것이고"
    },
    "findings": [
     {
@@ -125,15 +125,20 @@
    "assessments": [],
    "goal": "∃ f, FiledOn w f",
    "doctrines_used": [
-    "form_free"
+    "form_free",
+    "recheck_is_appeal"
    ],
    "status": "proved",
    "proof": "exact ⟨19930914, Or.inr (Or.inl ⟨hf.f1, hf.f2, Or.inl hf.f3⟩)⟩",
    "model": "docOn := some 19930914\ndocAsksReview := some true\ndocToAgency := some true",
-   "note": "f2는 원심이 인정한 청원서의 내용이다. 대법원은 이 사실을 전제로 서면의 성질만 달리 보았다. 법원이 말한 것은 개별토지가격합동조사지침의 재조사청구이고 이를 특별법상의 행정심판으로 보았다.",
+   "note": "f2는 원심이 인정한 청원서의 내용이다. 대법원은 이 사실을 전제로 서면의 성질만 달리 보았다. 법원이 말한 것은 개별토지가격합동조사지침의 재조사청구이고 이를 특별법상의 행정심판으로 보았다. 2027-01 점검: 재조사청구가 행정심판의 일종이라는 법리(92누17204)에도 기대므로 적었다. 결론 인용에서 기각결정이 취소소송의 대상이 된다는 부분은 증명하지 않으므로 뺐다.",
    "same_case_doctrine": [
-    "form_free"
-   ]
+    "form_free",
+    "recheck_is_appeal"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "95누11276-2",

@@ -53,7 +53,7 @@ def model : World :=
 
 theorem consistent : Findings model ∧ Assessments model := by
   refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩
-  simp [FixedOtherwise, model, World.base]
+  simp [FixedOtherwise, SuretyFixed, model, World.base]
 
 #assert_no_extra_axioms consistent
 

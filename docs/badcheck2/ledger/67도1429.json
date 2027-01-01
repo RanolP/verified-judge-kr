@@ -163,7 +163,8 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "issue_is_delivery"
+    "issue_is_delivery",
+    "filling_not_drawing"
    ],
    "note": "피고인이 한 행위(이미 발행되어 교부된 수표의 발행 월·일을 적은 것)만 사실로 옮기고, 작성한 자가 아니라는 평가는 전제로 쓰지 않았다.",
    "model": "act := some .filled",
@@ -171,8 +172,11 @@
    "goal": "¬ Offense w",
    "proof": "exact not_offense_of_not_issued w (Or.inl hf.f1) (by simp [Issued, hf.f2])",
    "same_case_doctrine": [
-    "issue_is_delivery"
-   ]
+    "filling_not_drawing"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

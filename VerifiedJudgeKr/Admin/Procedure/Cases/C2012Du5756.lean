@@ -29,7 +29,7 @@ namespace I1
 structure Findings (w : World) : Prop where
   /-- [s9] 원문: "원고에 대한 이 사건 보직해임 처분은" -/
   f1 : w.act = .dutyRelief
-  /-- [s9] 원문: "원고는 공군사관학교의 중국어 조교수로서" -/
+  /-- [s9] 원문: "구 군인사법(2011. 5. 24. 법률 제10703호로 개정되기 전의 것, 이하 같다) 제17조 제2항 제3호" -/
   f2 : w.subject = .civilService
 
 theorem holding (w : World) (hf : Findings w) : ¬ Covered w := by

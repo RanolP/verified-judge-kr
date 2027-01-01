@@ -156,20 +156,29 @@
      "quote": "피고의 환급거부결정",
      "prop": "w.refused = some true",
      "name": "f4"
+    },
+    {
+     "name": "f5",
+     "src": "s9",
+     "quote": "부가가치세의 확정신고를 마친바 있는",
+     "prop": "w.tax = some .vat"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "amended_return"
    ],
-   "model": "act := some .refusalReply\nrequest := some .refundAmendedReturn\nwithinAmendPeriod := some true\nrefused := some true",
+   "model": "act := some .refusalReply\nrequest := some .refundAmendedReturn\nwithinAmendPeriod := some true\nrefused := some true\ntax := some .vat",
    "status": "proved",
    "goal": "Reviewable w",
-   "proof": "exact .refundAmendedReturn hf.f1 hf.f2 hf.f3 hf.f4",
+   "proof": "exact .refundAmendedReturn .vat hf.f5 rfl hf.f1 hf.f2 hf.f3 hf.f4",
    "note": "f2·f3은 s9에만 있고 s9는 \"거부한 경우에는 … 제기할 수 있다\"는 꼴로 이 사건 사실과 법리를 한 문장에 적었다(사람 확인 필요). f4는 조건 꼴이 아닌 s10에서 집었다.",
    "same_case_doctrine": [
     "amended_return"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

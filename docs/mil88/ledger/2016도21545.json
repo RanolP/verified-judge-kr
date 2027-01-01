@@ -134,12 +134,12 @@
      "name": "a1",
      "src": "s11",
      "quote": "지연입영이 가능한 마지막 날을 2014. 1. 15. 13:00경으로 정하여 안내함으로써, 피고인이 병역법 제88조 제1항 제2호에 따라 2014. 1. 16.까지 지연입영이 가능함에도 입영을 포기하거나 소집기일 연기신청을 하지 못하게 되었다고 보이므로",
-     "prop": "w.gaveUpByTold = some true"
+     "prop": "w.gaveUpByTold = some true",
+     "disputed": true
     }
    ],
    "doctrines_used": [
-    "misled",
-    "civil_period"
+    "misled"
    ],
    "model": "service := some .social\nnoticeOn := some 20140111\nenlistOn := some 20140113\ntoldLastDay := some 20140115\npostponeImpossible := some true\ngaveUpByTold := some true",
    "status": "proved",
@@ -148,7 +148,26 @@
    "same_case_doctrine": [
     "misled"
    ],
-   "note": "a1은 결론 문단에서 법원이 내린 인과의 평가다. 결론(정당한 이유가 있다)보다 낮은 단계의 판단이라 판단 전제로 받고 센다."
+   "note": "a1은 결론 문단에서 법원이 내린 인과의 평가다. 결론(정당한 이유가 있다)보다 낮은 단계의 판단이라 판단 전제로 받고 센다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제155조",
+      "quote": "기간의 계산은 법령, 재판상의 처분 또는 법률행위에 다른 정한 바가 없으면 본장의 규정에 의한다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     },
+     {
+      "law": "민법",
+      "article": "제157조",
+      "quote": "기간을 일, 주, 월 또는 연으로 정한 때에는 기간의 초일은 산입하지 아니한다.",
+      "file": "kr/민법/법률.md",
+      "promulgation": "11728"
+     }
+    ]
+   }
   }
  ]
 }

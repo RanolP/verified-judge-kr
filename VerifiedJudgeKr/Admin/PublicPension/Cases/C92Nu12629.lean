@@ -21,22 +21,22 @@ namespace I1
 
 법원의 결론: 급여를 받을 권리가 시효로 소멸했다
 [s9] 원문: "원심의 위와 같은 판단은 공무원연금법 제81조 제1항 및 제51조 제1, 2항의 각 규정에 비추어 정당하고"
-
-이 판결이 스스로 세운 법리로 증명함: accrual_disability
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "장해보상금청구를 하였으므로" -/
   f1 : w.right = some (.abstract .disability)
   /-- [s8] 원문: "같은 달 14. 경 좌상완신경총 손상 및 좌상지 완전마비 상태에 이르러 더 이상 이를 회복할 수 없게 된 사실" -/
-  f2 : ∃ d, w.disabledOn = some d ∧ 19851101 ≤ d ∧ d ≤ 19851130
+  f2 : ∃ d, w.disabledOn = some d ∧ 19851104 ≤ d ∧ d ≤ 19851130
   /-- [s8] 원문: "1991.10.2. 에 이 사건 장해보상금청구를 하였으므로" -/
   f3 : w.acts = some [.claim 19911002]
+  /-- [s8] 원문: "같은 해 11. 4. 퇴직하였고" -/
+  f4 : w.exit = some (.actual 19851104)
 
 theorem holding (w : World) (hf : Findings w) : Expired w := by
   obtain ⟨a, haa, h1, h2⟩ := hf.f2
-  refine ⟨a, by simp [AccruedOn, hf.f1, haa], _, hf.f3, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
+  refine ⟨a, by simp [AccruedOn, hf.f1, haa, hf.f4, Exit.date, h1], _, hf.f3, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩
   intro x hx e he
   simp at hx
   subst hx
@@ -50,11 +50,12 @@ theorem holding (w : World) (hf : Findings w) : Expired w := by
 def model : World :=
   { World.base with
     right := some (.abstract .disability)
+    exit := some (.actual 19851104)
     disabledOn := some 19851114
     acts := some [.claim 19911002] }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

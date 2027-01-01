@@ -27,7 +27,7 @@ namespace I1
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
-  /-- [s16] 원문: "채권의 보전 등을 목적으로 원고를 우선수익자, 한국자산신탁 주식회사를 수탁자로 하여" -/
+  /-- [s16] 원문: "원고의 소외 회사에 대한 채권의 보전 등을 목적으로 원고를 우선수익자, 한국자산신탁 주식회사를 수탁자로 하여" -/
   f1 : w.cause = some .trustForCreditor
 
 theorem holding (w : World) (hf : Findings w) : ¬ Supplied w := by

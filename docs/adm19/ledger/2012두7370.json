@@ -198,7 +198,10 @@
    "proof": "exact .decreaseItself hf.f1 hf.f2 (.amounts 2329773416 805892032 hf.f3 hf.f4 (by decide))",
    "same_case_doctrine": [
     "decrease_not_target"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

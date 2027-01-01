@@ -38,12 +38,7 @@ structure Findings (w : World) : Prop where
   /-- [s21] 원문: "같은 법 제4조 제2항 소정의 공제조합에 가입되어 있다는 이유로" -/
   f5 : ({ kind := .mutualAid } : Policy) ∈ w.policies
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s21] 원문: "같은 법 제4조 제2항 소정의 공제조합에 가입되어 있다는 이유로" -/
-  a1 : w.art4Policy ({ kind := .mutualAid } : Policy)
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RaisedGroundsFail w := by
+theorem holding (w : World) (hf : Findings w) : RaisedGroundsFail w := by
   refine ⟨[.clause .crosswalk], hf.f1, by simp, ?_⟩
   intro g hg hm
   simp at hg
@@ -60,11 +55,10 @@ def model : World :=
     raised := some [.clause .crosswalk]
     pedOnCrosswalk := true
     pedMode := .lying
-    policies := [{ kind := .mutualAid }]
-    art4Policy := fun _ => True }
+    policies := [{ kind := .mutualAid }] }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

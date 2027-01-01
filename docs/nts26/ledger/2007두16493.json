@@ -294,30 +294,53 @@
      "quote": "위 각 수유재산을 포함한 전체 상속재산 및 수유재산을 그대로 과세대상으로 보아 이 사건 부과처분을 한 사실",
      "prop": "w.rulingSamePeriod = true",
      "note": "취소된 제2차 부과처분과 같은 상속에 관한 상속세다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f5",
      "src": "s23",
-     "quote": "위 확정판결의 취지에 따라 적법하게 이루어졌다고 판단하였다",
-     "prop": "w.followsRuling",
-     "note": "원심 판단. 대법원이 s24에서 수긍했다."
+     "quote": "증액된 부분에 대하여 그 고지절차에 하자가 있다는 이유로 취소판결이 선고되어 확정된 사실",
+     "prop": "w.rulingGround = some .noticeDefect",
+     "note": "취소판결의 이유."
+    },
+    {
+     "name": "f6",
+     "src": "s10",
+     "quote": "상속인별로 상속재산 점유비율에 해당하는 상속지분과 그에 맞추어 산정한 개별납부세액이 기재된 ‘상속인 또는 수유자별 납부할 상속세액 및 연대납세의무자 명단’을 따로 통지한 사실",
+     "prop": "w.itemizedNotice = true",
+     "note": "이 사건 부과처분을 하면서 납세고지서와 같은 날 통지했다(계산명세서도 함께). 이 고지가 적법한지의 판단은 옮기지 않았다."
+    },
+    {
+     "name": "f7",
+     "src": "s23",
+     "quote": "전체 상속재산 및 수유재산을 그대로 과세대상으로 보아 이 사건 부과처분을 한 사실",
+     "prop": "w.sameBase = true"
     }
    ],
+   "assessments": [],
    "goal": "RulingSpecial w",
    "doctrines_used": [
-    "ruling_follows",
-    "ruling_party"
+    "ruling_cures_notice"
    ],
    "status": "proved",
-   "proof": "obtain ⟨r, hr, h1⟩ := hf.f1\nexact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, ha.a1⟩",
-   "model": "rulingFinal := some 20000101\nrulingGranted := true\nrulingParty := true\nrulingSamePeriod := true\nfollowsRuling := True",
-   "consistent_proof": "exact ⟨⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩",
+   "proof": "obtain ⟨r, hr, h1⟩ := hf.f1\nexact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, Or.inr ⟨hf.f7, Or.inl ⟨hf.f5, hf.f6⟩⟩⟩",
+   "model": "rulingFinal := some 20000101\nrulingGranted := true\nrulingParty := true\nrulingSamePeriod := true\nrulingGround := some .noticeDefect\nitemizedNotice := true\nsameBase := true",
+   "consistent_proof": "exact ⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩",
    "same_case_doctrine": [
-    "ruling_follows",
-    "ruling_party"
-   ]
+    "ruling_cures_notice"
+   ],
+   "note": "판결에 따른 처분이라는 판단(옛 a1)은 취소 이유(고지절차의 하자)와 다시 한 고지의 내용에서 규칙으로 끌어내고 전제에서 뺐다. 취소판결이 지적한 하자가 상속인별 세액을 특정하지 않고 계산명세서를 붙이지 않은 것이었음은 원심판결문(서울고법 2006누4976)에서 확인했다(대장에는 붙이지 않음).",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제2항",
+      "quote": "당해 결정ㆍ판결 또는 상호합의에 따라 경정결정 기타 필요한 처분을 할 수 있다",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     }
+    ]
+   }
   },
   {
    "id": "2007두16493-2",

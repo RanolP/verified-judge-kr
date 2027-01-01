@@ -139,7 +139,8 @@
      "name": "a1",
      "src": "s8",
      "quote": "부득이하게 중앙선을 넘어간 것이라는 피고인의 주장을 배척하였는바, 관련 증거들을 기록과 대조하여 검토하여 보면, 그와 같은 원심의 사실인정과 판단은 정당하고",
-     "prop": "¬ w.unavoidable"
+     "prop": "¬ w.unavoidable",
+     "disputed": true
     }
    ],
    "goal": "AnyClauseAct w",
@@ -150,7 +151,10 @@
    "proof": "exact ⟨.centerline, hf.f4, Or.inr hf.f5, Or.inr ha.a1⟩",
    "model": "raised := some [.clause .centerline]\ncrossedLines := [.center]\npolicies := [{ kind := .comprehensive }]",
    "note": "대법원은 들이받혀 부득이 중앙선을 넘었다는 주장을 배척한 원심이 정당하다고만 했다. 이 부분 사고에 대해 중앙선 침범이 직접 원인이라는 판단을 말한 구절이 없어(s9의 직접 원인 판단은 쟁점 2의 피해자에 관한 것이다) Excluded3는 증명하지 않고 행위 요건(AnyClauseAct)만 증명했다. 원자 사실(중앙선을 넘음, 차로가 나뉜 도로)과 판단 전제(부득이한 사유 없음)가 함께 쓰였다. 사고일이 판결문에 없어 Since w 4872 대신 laneMarked로 증명했다.",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "98도832-2",
@@ -199,19 +203,22 @@
      "name": "a1",
      "src": "s9",
      "quote": "위 사고의 발생에 있어서는 피고인의 중앙선 침범행위가 직접적인 원인이 되지 않았음이 명백하다",
-     "prop": "¬ w.directCause .centerline"
+     "prop": "¬ w.directCause .centerline",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "피고인 차량은 자동차종합보험에 가입되어 있는 사실이 인정되므로 이 부분에 관한 공소는 그 절차가 법률에 위반하여 무효인 경우에 해당하므로",
      "prop": "w.art4Policy ({ kind := .comprehensive } : Policy)",
-     "note": "판결문은 '제4조 제1항 본문 소정의'라는 말을 쓰지 않고, 종합보험 가입을 이유로 곧바로 공소가 무효라고 했다. 그 보험을 제4조의 보험으로 본 판단이 이 구절에 들어 있다고 읽었다(2022도12175의 a 전제와 같은 방식). 검토자가 볼 것. 이 전제를 받아들이지 않으면 목표를 RaisedGroundsFail w로 낮춰야 한다."
+     "note": "판결문은 '제4조 제1항 본문 소정의'라는 말을 쓰지 않고, 종합보험 가입을 이유로 곧바로 공소가 무효라고 했다. 그 보험을 제4조의 보험으로 본 판단이 이 구절에 들어 있다고 읽었다(2022도12175의 a 전제와 같은 방식). 검토자가 볼 것. 이 전제를 받아들이지 않으면 목표를 RaisedGroundsFail w로 낮춰야 한다.",
+     "disputed": false
     }
    ],
    "goal": "Barred w",
    "doctrines_used": [
-    "direct_cause"
+    "direct_cause",
+    "charged_scope"
    ],
    "status": "proved",
    "proof": "refine Or.inr ⟨⟨⟨hf.f2, Or.inl hf.f3, Or.inl hf.f1⟩, insured_intro w _ hf.f5 rfl ha.a2⟩, ?_⟩\nsimp only [RaisedFail4, hf.f4]\nintro g hg hm\nsimp at hg\nsubst hg\nexact ha.a1 hm.2.2",
@@ -219,7 +226,10 @@
    "note": "같은 충돌로 사망한 공소외 3 부분(치사)은 이 쟁점이 아니다.",
    "same_case_doctrine": [
     "direct_cause"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

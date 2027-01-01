@@ -139,25 +139,50 @@
      "src": "s10",
      "quote": "광고물제작 및 그에 따른 광고업무일체를 대행토록 하고 대행수수료로서 광고료의 8%를 지급",
      "prop": "w.paidForServices = true"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f2",
      "src": "s10",
-     "quote": "총비용보다 현저히 고가로 인정되지도 아니한다",
-     "prop": "w.priceNotExcessive"
+     "quote": "대행수수료로서 광고료의 8%를 지급해 왔으며",
+     "prop": "w.serviceCost = some 108",
+     "note": "광고료를 100으로 둔 총비용이다(100 + 8)."
+    },
+    {
+     "name": "f3",
+     "src": "s9",
+     "quote": "지정대행업체를 통하여 광고방송을 의뢰하였더라면 광고료 이외에 따로 광고대행수수료를 지출해야 하는 부담을 면할 수 있었을 것임",
+     "prop": "w.serviceCostNormal = some 100",
+     "note": "지정대행사를 쓴 다른 광고주의 총비용은 광고료 100뿐이다. 과세관청이 든 비교값이고 법원도 그대로 인정했다."
     }
    ],
+   "assessments": [],
    "status": "proved",
    "conclusion": {
     "src": "s16",
     "quote": "조처는 정당하고"
    },
    "goal": "NotDonation w",
-   "proof": "exact .services hf.f1 ha.a1\n",
-   "model": "paidForServices := true\npriceNotExcessive := True",
-   "same_case_doctrine": []
+   "proof": "exact .services 108 100 hf.f1 hf.f2 hf.f3 (by decide)",
+   "model": "paidForServices := true\nserviceCost := some 108\nserviceCostNormal := some 100",
+   "same_case_doctrine": [
+    "service_total_cost"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "법인세법 시행령",
+      "article": "제40조 제1항 제1호",
+      "quote": "타인(사용인을 제외한다)에게 법인의 사업과 직접 관계없이 무상으로 지출하는 재산적증여의 가액",
+      "file": "kr/법인세법/시행령.md",
+      "promulgation": "10666"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "service_total_cost"
+   ],
+   "note": "\"현저히 고가로 인정되지도 아니한다\"(s10)는 평가를 받지 않고 광고료의 8%라는 비율에서 끌어냈다. 사업연도는 판결에 없고, 판결이 옮긴 제2호의 문언(s14)이 대통령령 제10666호(1982. 1. 1. 시행)부터의 것이어서 정상가액의 30% 범위가 있는 판으로 보았다."
   }
  ]
 }

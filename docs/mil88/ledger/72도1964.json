@@ -97,7 +97,10 @@
    "proof": "exact not_evasion_of_cause w (Or.inr (Or.inr (Or.inr (Or.inl ⟨hf.f1, hf.f2, hf.f3⟩))))",
    "same_case_doctrine": [
     "clerical"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -84,8 +84,8 @@
    "old_note": "의료업(면세)·주차장업(과세) 공통매입세액 중 면세 안분분.",
    "court_conclusion": "notDeductible",
    "conclusion": {
-    "src": "s10",
-    "quote": "상고이유는 받아들일 수 없다."
+    "src": "s9",
+    "quote": "앞서 본 법리와 기록에 비추어 살펴보면, 원심의 위와 같은 인정 및 판단은 정당하고"
    },
    "findings": [
     {
@@ -118,6 +118,12 @@
      "name": "f5",
      "src": "whole",
      "prop": "w.unitExemptUnder5 = none"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.apportionUnfit = none",
+     "note": "현저하게 불합리하다는 특별한 사정은 인정되지 않았다."
     }
    ],
    "model": "runsTaxable := some true\nrunsExempt := some true\nindivisible := True\nbothSupplied := some true\nappliedBase := some .supply",
@@ -128,15 +134,20 @@
      "name": "a1",
      "src": "s9",
      "quote": "공통으로 사용되어 실지귀속을 구분할 수 없는 공통매입세액에 해당하므로",
-     "prop": "w.indivisible"
+     "prop": "w.indivisible",
+     "disputed": false
     }
    ],
    "goal": "ApportionedBy w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
+   "proof": "exact ⟨hf.f1, hf.f2, ha.a1, by simp [hf.f5], by simp [hf.f6], .supply, by simp [lawfulBase, hf.f3], hf.f4⟩",
    "doctrines_used": [
     "apportion_decree"
    ],
-   "note": "다툰 점은 유료·무료 주차분의 비율로 안분할지다. 규칙은 두 사업의 공급가액이 있으면 총공급가액 기준이라고 한다."
+   "note": "다툰 점은 유료·무료 주차분의 비율로 안분할지다. 규칙은 두 사업의 공급가액이 있으면 총공급가액 기준이라고 한다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유는 공통매입세액을 어느 비율로 안분할지뿐이고(s9), 결론(s9 끝, s10)은 제61조 제1항의 산식에 따른다는 원심이 정당하다는 것이다."
+   }
   }
  ]
 }

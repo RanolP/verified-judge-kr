@@ -37,14 +37,14 @@ structure Findings (w : World) : Prop where
   f4 : w.increaseOn = some 20120302
   /-- [s37] 원문: "법정신고기한으로부터 3년이 경과한 뒤에 이루어진 2010. 12. 15.자 3차 경정처분" -/
   f5 : w.increaseWithinThreeYears = some false
-  /-- [s38] 원문: "2,431,933,071원의 증액경정처분" -/
-  f6 : w.increaseAmount = some 2431933071
-  /-- [s38] 원문: "2,163,309,945원의 감액경정처분" -/
-  f7 : w.reductionAmount = some 2163309945
+  /-- [s40] 원문: "원고가 취소를 구하고 있는 2006년 법인세 본세 부과처분 2,431,933,071원" -/
+  f8 : w.suitAmount = some 2431933071
+  /-- [s38] 원문: "실제 268,623,126원(= 2,431,933,071원 - 2,163,309,945원)만 증액된 것이다" -/
+  f9 : w.netIncrease = some 268623126
 
 theorem holding (w : World) (hf : Findings w) : ExcessOverNetBarred w := by
   exact ⟨OriginalClosed.assessed 20101215 20120302 hf.f1 hf.f3 hf.f2 hf.f4 (by decide) hf.f5 (by decide),
-    2431933071, 2163309945, hf.f6, hf.f7, by decide, by decide⟩
+    2431933071, 268623126, hf.f8, hf.f9, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -56,8 +56,8 @@ def model : World :=
     appealedOriginal := some false
     increaseOn := some 20120302
     increaseWithinThreeYears := some false
-    increaseAmount := some 2431933071
-    reductionAmount := some 2163309945 }
+    suitAmount := some 2431933071
+    netIncrease := some 268623126 }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]

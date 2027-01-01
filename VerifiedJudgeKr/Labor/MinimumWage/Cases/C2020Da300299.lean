@@ -28,7 +28,7 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "월급여 290만 원에 ‘월 174시간의 기준근로시간, 월 35시간의 유급 주휴시간, 월 237.5시간의 연장·야간근로시간[연장근로시간 155시간(그중 10시간은 야간근로시간)에 가산율을 반영한 시간" -/
-  f1 : w.wage = some (.lump ⟨2900000, 10440, 2100, 14250⟩)
+  f1 : ∀ l, w.wage = some (.lump l) → l = ⟨2900000, 10440, 2100, 14250⟩
   /-- [s9] 원문: "2018. 5. 21. 리프트를 이용한 화물 운반 작업 도중 몸이 리프트와 바닥 난간 사이에 끼이는 사고(이하 ‘이 사건 사고’라 한다)를 당하여 같은 날 사망하였다" -/
   f3 : w.workTo = some 20180521
   /-- [s39] 원문: "2018년 최저임금인 7,530원" -/
@@ -40,7 +40,10 @@ structure Assessments (w : World) : Prop where
   a1 : ∃ l, w.wage = some (.lump l)
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : MeetsMin w := by
-  exact ⟨by simp [hf.f1], _, .old, _, hf.f1, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr hf.f4, by decide, by decide⟩
+  obtain ⟨l, h⟩ := ha.a1
+  have e := hf.f1 l h
+  subst e
+  exact ⟨by simp [h], _, .old, _, h, Or.inl ⟨_, hf.f3, by decide⟩, Or.inr hf.f4, by decide, by decide⟩
 
 #assert_no_extra_axioms holding
 
@@ -52,7 +55,10 @@ def model : World :=
     statedRate := some 7530 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+  refine ⟨⟨?_, rfl, rfl⟩, ⟨_, rfl⟩⟩
+  intro l h
+  simp [model, World.base] at h
+  exact h.symm
 
 #assert_no_extra_axioms consistent
 

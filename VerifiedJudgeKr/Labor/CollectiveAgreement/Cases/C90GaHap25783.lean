@@ -32,8 +32,8 @@ structure Findings (w : World) : Prop where
   /-- [s31] 원문: "1990.8.25.과 같은 해 9.20.에 이루어진 위 사람들에 대한 각 징계해고" -/
   f3 : w.atDate = some 19900825
 
-theorem holding (w : World) (hf : Findings w) : Lapsed w := by
-  exact ⟨_, hf.f3, Or.inl ⟨_, hf.f1, by decide⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, by decide⟩))⟩
+theorem holding (w : World) (hf : Findings w) : LapsedSince w := by
+  exact ⟨_, hf.f3, fun t h => ⟨t, rfl, Or.inl ⟨_, hf.f1, Nat.lt_of_lt_of_le (by decide) h⟩, Or.inr (Or.inr (Or.inr ⟨_, hf.f2, Nat.lt_of_lt_of_le (by decide) h⟩))⟩⟩
 
 #assert_no_extra_axioms holding
 

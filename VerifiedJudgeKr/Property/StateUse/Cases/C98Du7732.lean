@@ -19,7 +19,7 @@ namespace I1
 /-!
 ## 쟁점 98두7732-1 — 보정용
 
-법원의 결론: 변상금 부과 대상이 아니다
+법원의 결론: 변상금 부과 대상이 아니다(부과처분이 위법하거나 당연무효라고 한 판결은 그것까지 목표로 한다)
 [s11] 원문: "국유재산법 제51조 제1항의 규정에 의한 변상금 부과대상이 되는 무단 점유 내지 사용·수익이라고 볼 수는 없고"
 
 이 판결이 스스로 세운 법리로 증명함: co_owner
@@ -35,7 +35,7 @@ structure Findings (w : World) : Prop where
   f3 : w.regime = .state
 
 theorem holding (w : World) (hf : Findings w) : Excluded w := by
-  exact excluded_of_ground w hf.f1 (Or.inl rfl) (Or.inl hf.f3)
+  exact Or.inl (justified_of_coOwner w hf.f1 (Or.inl hf.f3))
 
 #assert_no_extra_axioms holding
 

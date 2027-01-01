@@ -61,7 +61,7 @@ theorem partial_holding (w : World) (hf : Findings w) (ha : Assessments w) : ∀
 def model : World :=
   { World.base with
     fraudAct := True
-    evaded := True
+    evasion := .assessed True
     assessed := 20101004 }
 
 theorem consistent : Findings model ∧ Assessments model := by

@@ -95,13 +95,16 @@
    ],
    "status": "proved",
    "model": "subject := .lossCarryback",
-   "note": "s7은 원고가 원심에서 그런 취지로 주장했음을 이 법원이 기록에서 확인한 문장이다. 청구로 구하는 것이 무엇인지(subject)는 그 구절에서 옮겼다. 제45조의2 전체가 이 환급에 적용되지 않는다는 이 판결 자신의 법리(s8)로 증명했다. 제2항의 청구권자·사유·기간은 판단하지 않았다.",
+   "note": "s7은 원고가 원심에서 그런 취지로 주장했음을 이 법원이 기록에서 확인한 문장이다. 청구로 구하는 것이 무엇인지(subject)는 그 구절에서 옮겼다. 제45조의2 전체가 이 환급에 적용되지 않는다는 이 판결 자신의 법리(s8)로 증명했다. 제2항의 청구권자·사유·기간은 판단하지 않았다. [강도 점검] 제45조의2 전체가 소급공제 환급에 적용되지 않는다는 다툰 해석은 이 판결(s8)에서만 말했다. 다른 대법원 판결(2000다25590, 2005두13506, 2010두17144)은 소급공제의 요건·징수만 말한다.",
    "same_case_doctrine": [
     "carryback"
    ],
    "assessments": [],
    "goal": "¬ ClaimUnderArticle w",
-   "proof": "exact not_claim_of_not_subject w (by simp [SubjectCovered, hf.f1])"
+   "proof": "exact not_claim_of_not_subject w (by simp [SubjectCovered, hf.f1])",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

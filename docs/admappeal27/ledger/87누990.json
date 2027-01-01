@@ -130,18 +130,42 @@
      "name": "f4",
      "src": "whole",
      "prop": "w.special = none"
+    },
+    {
+     "name": "f5",
+     "src": "s7",
+     "quote": "1986.12.12 원고에게 이를 통지하였다는 것",
+     "prop": "w.acted = some 19861212"
+    },
+    {
+     "name": "f6",
+     "src": "whole",
+     "prop": "w.actedMonths = none"
     }
    ],
-   "goal": "TimelyKnown w",
+   "goal": "Timely w",
    "status": "proved",
-   "proof": "refine ⟨19870210, Or.inl hf.f1, Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19861212, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩))⟩\nsimp [NotBefore, hf.f2]",
+   "proof": "refine ⟨19870210, Or.inl hf.f1, Or.inr <| Or.inr ⟨Or.inr (Or.inr (Or.inr <| Or.inr ⟨Or.inl hf.f3, Or.inr\n  ⟨19861212, 60, ?_, baseDays_60 w hf.f4 (by decide) (by decide), within_of w (by decide)⟩⟩)),\n  Or.inl ⟨19861212, hf.f5, Or.inl ⟨hf.f6, within_of w (by decide)⟩⟩⟩⟩\nsimp [NotBefore, hf.f2]",
    "doctrines_used": [
-    "known_means_actual"
+    "known_means_actual",
+    "acted_on_notice"
    ],
-   "note": "통지일은 원심이 전제한 사실이고 이 법원도 그 날부터 세었다. 원심이 청구일을 1987. 2. 13.로 본 인정은 배척되어 쓰지 않았다. 처분이 있은 날이 따로 적혀 있지 않아 안 날부터의 기간만 증명했다. 1987. 2. 10.은 60일째 날이다.",
+   "note": "통지일은 원심이 전제한 사실이고 이 법원도 그 날부터 세었다. 원심이 청구일을 1987. 2. 13.로 본 인정은 배척되어 쓰지 않았다. 1987. 2. 10.은 60일째 날이다. 2027-01 점검: 처분이 있은 날은 상대방에게 고지되어 효력을 낸 날이므로(90누2284) 통지일을 있은 날로도 써서 180일까지 지켰다는 완전한 목표로 올렸다.",
    "assessments": [],
-   "model": "filed := some 19870210\nknown := some (.received 19861212 .self)\nthirdParty := some false\nspecial := none",
-   "same_case_doctrine": []
+   "model": "filed := some 19870210\nknown := some (.received 19861212 .self)\nthirdParty := some false\nspecial := none\nacted := some 19861212",
+   "same_case_doctrine": [],
+   "strength": {
+    "basis_law": [
+     {
+      "law": "행정심판법",
+      "article": "제18조 제1항",
+      "quote": "심판청구는 처분이 있음을 안 날로부터 60일이내에 제기하여야 한다",
+      "file": "kr/행정심판법/법률.md",
+      "promulgation": "3755"
+     }
+    ],
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

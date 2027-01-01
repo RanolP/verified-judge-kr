@@ -139,10 +139,10 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "limitation_from_issue",
-    "complete_at_issue"
+    "complete_at_issue",
+    "limitation_from_issue"
    ],
-   "note": "[약한 목표] 결론을 \"undetermined\"에서 \"면소 사유가 있다\"로 고쳤다(법원은 면소를 수긍했다). 공소시효기간이 지났다는 것만 말하고 시효의 정지(형사소송법 제253조)가 없었다는 점은 구절이 없어 보지 않았다. 발행 사실(f2)은 공소사실에 적힌 것이다. 발행한 때 성립한다는 것은 65도324(이 판결이 참조), 시효기간은 당시 형사소송법 제249조 제1항 제4호다.",
+   "note": "결론을 \"undetermined\"에서 \"면소 사유가 있다\"로 고쳤다(법원은 면소를 수긍했다). 공소시효기간이 지났다는 것만 말하고 시효의 정지(형사소송법 제253조)가 없었다는 점은 구절이 없어 보지 않았다. 발행 사실(f2)은 공소사실에 적힌 것이다. 발행한 때 성립한다는 것은 65도324(이 판결이 참조), 시효기간은 당시 형사소송법 제249조 제1항 제4호다.",
    "model": "actDate := some 19701020\nprosecutedOn := some 19780410",
    "status": "proved",
    "same_case_doctrine": [
@@ -150,7 +150,20 @@
     "limitation_from_issue"
    ],
    "goal": "LimitationPassed w",
-   "proof": "exact ⟨hf.f1, 19701020, 19780410, hf.f2, hf.f3, by decide, by decide, by decide⟩"
+   "proof": "exact ⟨hf.f1, 19701020, 19780410, hf.f2, hf.f3, by decide, by decide, by decide⟩",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 s13이 발행일로부터 5년이 지나 공소시효가 완성된다는 것만으로 면소라고 했고, 시효의 정지는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "형사소송법",
+      "article": "제249조 제1항 제4호",
+      "quote": "장기 10년 미만의 징역 또는 금고에 해당하는 범죄에는 5년",
+      "file": "kr/형사소송법/법률.md",
+      "promulgation": "01500"
+     }
+    ]
+   }
   }
  ]
 }

@@ -144,7 +144,10 @@
    "model": "exit := some (.actual 19840511)\ncrimes := some [⟨.dated 19850701 19971031, .intent, true⟩]\npenalty := some .imprisonment\nfinalOn := some 19981222",
    "same_case_doctrine": [
     "treason_in_service"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

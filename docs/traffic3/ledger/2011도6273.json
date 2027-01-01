@@ -116,17 +116,19 @@
    "assessments": [],
    "goal": "¬ Insured w",
    "doctrines_used": [
-    "policy_full",
-    "policy_by_driver"
+    "policy_full"
    ],
    "status": "proved",
    "note": "법원은 보험 요건만 판단하고 파기환송했다. 처벌불원 의사에 관한 문장이 없어 Prosecutable은 끌어낼 수 없으므로 요건 하나(¬ Insured)만 증명했다. 판단 전제 없이 보상한도라는 사실과 규칙(PolicyOk의 limit = none)만 썼다.",
-   "proof": "intro ⟨p, hp, hl, _⟩\nrw [hf.f1] at hp\nsimp at hp\nsubst hp\nsimp at hl",
+   "proof": "intro ⟨p, hp, hl, _, _⟩\nrw [hf.f1] at hp\nsimp at hp\nsubst hp\nsimp at hl",
    "model": "policies := [{ kind := .personalLiability, limit := some 100000000 }]",
    "same_case_doctrine": [
-    "policy_by_driver",
     "policy_full"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s11·s12가 판단한 것은 이 사건 보험이 제4조의 보험인지뿐이고, 나머지는 환송했다."
+   }
   }
  ]
 }

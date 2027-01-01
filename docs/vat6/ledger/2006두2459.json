@@ -92,8 +92,8 @@
    "set": "calibration",
    "old_expect": "supply",
    "old_note": "부동산임대업자인 원고가 임대사업에 제공되던 건물을 매도한 후 폐업한 것은 사업자로서 계약상 원인에 의하여 사업관련 재화를 양도한 것으로서 영리목적이나 계속·반복성과 무관하게 재화의 공급이다. 원심이 자본재 양도는 사업상 목적의 양도가 아니라는 주장에 판단하지 않은 잘못은 결과에 영향이 없다고 하였다.",
-   "goal": "Supplied w ∧ CausedBeforeClosure w",
-   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩",
+   "goal": "Supplied w ∧ NotBusinessTransfer w ∧ CausedBeforeClosure w",
+   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩,\n  Or.inl ⟨Nat.le_trans (by decide) hf.f8.1, Nat.lt_of_le_of_lt hf.f8.2 (by decide), hf.f9⟩, _, _, hf.f6, hf.f7, by decide⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s9",
@@ -127,7 +127,7 @@
     {
      "name": "f5",
      "src": "s9",
-     "quote": "부동산임대업을 영위하던 원고가",
+     "quote": "위 건물과 대지를 소외인에게 매도한 후 2000. 11. 30. 폐업한 사실, 소외인은 2000. 12. 6. 위 건물과 대지에 관하여 소유권이전등기를 마치는",
      "prop": "w.actor = some .supplier"
     },
     {
@@ -141,13 +141,51 @@
      "src": "s9",
      "quote": "2000. 11. 30. 폐업한 사실",
      "prop": "w.closedOn = some 20001130"
+    },
+    {
+     "name": "f8",
+     "src": "s9",
+     "quote": "2000. 10. 30. 위 건물과 대지를 소외인에게 매도한 후 2000. 11. 30. 폐업한 사실, 소외인은 2000. 12. 6. 위 건물과 대지에 관하여 소유권이전등기를 마치는",
+     "prop": "20001030 ≤ w.date ∧ w.date ≤ 20001206",
+     "note": "거래일을 매매계약일부터 소유권이전등기일까지의 사이로만 적었다"
+    },
+    {
+     "name": "f9",
+     "src": "s9",
+     "quote": "간이과세자로 사업자등록을 한 사실",
+     "prop": "w.transfereeSimplified = some true"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 20001030\nclosedOn := some 20001130",
-   "same_case_doctrine": [],
-   "note": "매도일(2000. 10. 30.)은 계약일이고 건물의 공급시기(이용가능하게 된 때)를 말하는 구절이 없어, 폐업(11. 30.) 전 공급이라는 부분은 목표에서 뺐다. 소유권이전등기는 폐업 뒤(12. 6.)다. 원고는 폐업 때의 잔존재화라고 다퉜다. 계약이 폐업 전이라는 것까지를 목표에 넣었다."
+   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 20001030\nclosedOn := some 20001130\ndate := 20001030\ntransfereeSimplified := some true",
+   "same_case_doctrine": [
+    "business_asset_disposal"
+   ],
+   "note": "매도일(2000. 10. 30.)은 계약일이다. 소유권이전등기는 폐업(11. 30.) 뒤(12. 6.)라서 폐업 전이라는 것은 계약이 폐업 전에 있었다는 뜻으로만 목표에 넣었다. 원고는 폐업 때의 잔존재화라고 다퉜다. 사업양도가 아니라는 부분은 법원이 말하지 않았고 양수인이 간이과세자라는 사실과 시행령 제17조 제2항 괄호에서 나온다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "6136"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제17조 제2항",
+      "quote": "일반과세자가 간이과세자에게 사업을 양도하는 경우를 제외한다",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "16752"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal",
+    "cause_before_closure"
+   ]
   }
  ]
 }

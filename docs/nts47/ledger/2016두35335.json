@@ -169,7 +169,8 @@
      "src": "s13",
      "quote": "원고로서는 경남상사가 부가가치세 납부의무를 면탈할 것이라는 점을 인식하고 있었다고 보기 어렵다",
      "prop": "¬ w.revenueLossAwarenessShown",
-     "note": "수긍: s14"
+     "note": "수긍: s14",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -183,7 +184,11 @@
    "status": "proved",
    "goal": "¬ HeavyLawful w",
    "proof": "intro h\nexact ha.a1 (h.2.2.2.1 hf.f2)",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s14의 위법 판단은 s16~s22가 일반과소신고가산세를 넘는 부분으로 한정했고, 목표가 바로 그 부분이 위법하다는 것이다."
+   }
   },
   {
    "id": "2016두35335-3",
@@ -210,6 +215,12 @@
      "src": "s10",
      "quote": "세금계산서상의 공급자와 실제 공급자가 다르게 기재된 ‘사실과 다른 세금계산서’에 해당하고",
      "prop": "w.falseInvoice = some true"
+    },
+    {
+     "name": "f4",
+     "src": "s21",
+     "quote": "2010년 제1기분은 37,047,925원(과소신고세액 370,479,250원 × 10%), 2010년 제2기분은 28,089,499원(경남상사와 관련된 과소신고세액 280,894,991원 × 10%)",
+     "prop": "w.underTaxes = some [370479250, 280894991]"
     }
    ],
    "assessments": [
@@ -218,31 +229,38 @@
      "src": "s13",
      "quote": "원고로서는 경남상사가 부가가치세 납부의무를 면탈할 것이라는 점을 인식하고 있었다고 보기 어렵다",
      "prop": "¬ w.revenueLossAwarenessShown",
-     "note": "수긍: s14"
+     "note": "수긍: s14",
+     "disputed": true
     },
     {
      "name": "a2",
      "src": "s10",
      "quote": "이를 알지 못한 데에 과실이 없다고 보기 어렵다",
      "prop": "¬ w.innocentBuyerShown",
-     "note": "수긍: s11"
+     "note": "수긍: s11",
+     "disputed": true
     }
    ],
    "doctrines_used": [
     "heavyIsRate",
-    "revenueLoss"
+    "revenueLoss",
+    "falseInvoiceCredit"
    ],
    "conclusion": {
     "src": "s22",
     "quote": "위 금액 상당의 과소신고가산세 부과 부분은 적법하므로"
    },
-   "model": "kind := some .underReport\npayment := .falseInvoiceCredit\nfalseInvoice := some true",
+   "model": "kind := some .underReport\npayment := .falseInvoiceCredit\nfalseInvoice := some true\nunderTaxes := some [370479250, 280894991]",
    "status": "proved",
-   "goal": "Imposable w ∧ ¬ HeavyLawful w",
-   "proof": "refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3)⟩\nsimp [Imposable, hf.f1, UnderBreach, FalseCreditDenied, hf.f2, ha.a2]",
+   "goal": "OrdinaryPartLawful w [37047925, 28089499]",
+   "proof": "refine ⟨?_, fun h => ha.a1 (h.2.2.2.1 hf.f3), _, hf.f4, by decide⟩\nsimp [Imposable, hf.f1, UnderBreach, FalseCreditDenied, hf.f2, ha.a2]",
    "same_case_doctrine": [
     "heavyIsRate"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22가 적법하다고 한 것은 s21이 세율 10%로 계산한 두 금액이고 목표가 그 금액이다. 정당한 사유는 주장도 판단도 없다."
+   }
   }
  ]
 }

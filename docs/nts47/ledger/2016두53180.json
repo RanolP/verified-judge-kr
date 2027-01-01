@@ -209,7 +209,7 @@
      "name": "f2",
      "src": "s13",
      "quote": "원고에게 위 관세 본세를 전액 환급하였으나",
-     "prop": "w.baseCancelled = some true"
+     "prop": "w.baseRefunded = some true"
     }
    ],
    "assessments": [],
@@ -220,13 +220,16 @@
     "src": "s29",
     "quote": "그 기초를 상실하여 위법하다"
    },
-   "model": "kind := some .customsShortfall\nbaseCancelled := some true",
+   "model": "kind := some .customsShortfall\nbaseRefunded := some true",
    "status": "proved",
    "goal": "¬ Lawful w",
-   "proof": "intro h\nexact (h.2.1 (by rw [hf.f1]; decide)).1 hf.f2",
+   "proof": "intro h\nhave b := h.2.1\nsimp only [BaseDue, hf.f1] at b\nexact b.2.1 hf.f2",
    "same_case_doctrine": [
     "noBaseNoPenalty"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

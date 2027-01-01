@@ -82,8 +82,8 @@
    "set": "holdout",
    "old_expect": "supply",
    "old_note": "원심은 건물 양도가 일시적·우발적 공급이 아니고 폐업 후 잔존재화 자가공급으로 의제할 수도 없어 과세대상이 아니라고 하였다. 대법원은 사업자가 사업폐지 목적으로 계약상 원인에 의해 재화를 공급한 이상 그 목적이 청산·정리이든 과세대상이라 하여 원심을 파기환송하였다. 판결문에 신축일과 매도일이 모두 1990.2.15.로 적혀 있어 날짜가 불명확하므로 even",
-   "goal": "Supplied w",
-   "proof": "exact ⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩",
+   "goal": "Supplied w ∧ CausedBeforeClosure w",
+   "proof": "exact ⟨⟨by simp [Goods, hf.f3], Or.inl ⟨⟨_, hf.f1⟩, hf.f2⟩, hf.f5, _, hf.f4, trivial⟩, _, _, hf.f6, hf.f7, by decide⟩",
    "court_conclusion": "supply",
    "conclusion": {
     "src": "s8",
@@ -98,8 +98,8 @@
     },
     {
      "name": "f2",
-     "src": "s8",
-     "quote": "이 사건 임대사업용 건물",
+     "src": "s7",
+     "quote": "위 건물을 사업장으로 하는 부동산임대업",
      "prop": "w.usedInBusiness = some true"
     },
     {
@@ -119,12 +119,45 @@
      "src": "s7",
      "quote": "소유권이전등기와 건물명도를 하고",
      "prop": "w.actor = some .supplier"
+    },
+    {
+     "name": "f6",
+     "src": "s7",
+     "quote": "1990.2.15. 위 건물과 대지를 소외 금강공업 주식회사에게 대금 1,752,160,000원에 매도하면서",
+     "prop": "w.contractedOn = some 19900215"
+    },
+    {
+     "name": "f7",
+     "src": "s7",
+     "quote": "사실상 1990.3.5.경의 폐업과 동시에 건물을 양도한 것이어서",
+     "prop": "w.closedOn = some 19900305",
+     "note": "원심이 본 사실상의 폐업일이다. 대법원도 양도로 비로소 임대사업을 폐지했다고 받았다(s8)"
     }
    ],
    "assessments": [],
    "status": "proved",
-   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier",
-   "same_case_doctrine": []
+   "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier\ncontractedOn := some 19900215\nclosedOn := some 19900305",
+   "same_case_doctrine": [
+    "business_asset_disposal"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s7~s9의 다툼은 임대사업을 끝내게 된 건물의 양도가 과세대상인 재화의 공급인지뿐이다. 면세·비과세·사업양도는 주장도 판단도 없다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal",
+    "cause_before_closure"
+   ],
+   "note": "판결문에는 신축일과 매도일이 모두 1990. 2. 15.로 적혀 있다. 대금을 같은 해 2. 28.까지 받기로 했고 3. 5.에 이전등기와 명도를 했으므로 매도일은 맞고 신축일이 잘못 적힌 것으로 읽었다."
   }
  ]
 }

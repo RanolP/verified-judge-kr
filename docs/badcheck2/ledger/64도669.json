@@ -111,7 +111,10 @@
     "suspension_after_issue"
    ],
    "goal": "¬ Offense w",
-   "proof": "intro ⟨_, o⟩\nsimp only [hf.f1] at o\nhave g := o.2.2.1\nrcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, h] at g"
+   "proof": "intro ⟨_, o⟩\nsimp only [hf.f1] at o\nhave g := o.2.2.1\nrcases hf.f3 with h | h | h | h <;> simp [IllegalGround, hf.f2, hf.f4, h] at g",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

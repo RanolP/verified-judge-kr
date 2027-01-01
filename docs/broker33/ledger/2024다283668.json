@@ -236,7 +236,11 @@
    "proof": "exact Or.inl ⟨by simp [DutyItem, hf.f1, hf.f4], hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f4, hf.f3⟩)⟩",
    "same_case_doctrine": [
     "refusal_not_enough"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s28의 결론은 선량한 관리자의 주의의무를 다하였다고 볼 수 없다는 것이고, 상당인과관계와 손해는 심리를 다하지 않았다고 환송하였다(s29·s30)"
+   }
   },
   {
    "id": "2024다283668-2",

@@ -22,6 +22,8 @@ namespace I1
 
 법원의 결론: 그 임금은 비교대상 임금에 산입되지 않는다
 [s19] 원문: "원고들이 가져간 초과운송수입금은 이 사건 특례 조항에서 정한 ‘생산고에 따른 임금’으로 보아야 하므로"
+
+이 판결이 스스로 세운 법리로 증명함: fare_is_output
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -64,9 +66,11 @@ namespace I2
 
 법원의 결론: 최저임금액에 미달한다(차액을 지급할 의무가 있다)
 [s19] 원문: "피고는 원고들에게 이를 제외한 최저임금액 이상의 고정급을 임금으로 지급할 의무가 있다"
+
+이 판결이 스스로 세운 법리로 증명함: fare_is_output
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s17] 원문: "운송수입금에서 사납금을 회사에 납입하고 남은 초과운송수입금만을 가져가기로 하는" -/
   f1 : w.onlyOutput = some true
@@ -78,14 +82,12 @@ structure Findings (w : World) : Prop where
   /-- [원심 서울고등법원 2016-01-15 선고 2015나18857 · a29] 원문: "원고들이 2011. 3.부터 2014. 5.까지 각 해당 월에 지급받을 수 있었던 최저임금"
   상급심에서 파기·배척되지 않음: 원심 판결문의 이 부분은 상고이유로 다투어지지 않았고, 대법원은 신의칙 판단만 파기하였다. -/
   f4 : w.workFrom = some 20110301
+  /-- [s18] 원문: "2010. 10. 11. 입사한 원고 1과 2012. 4. 8. 입사한 원고 2도 피고와 도급제 방식의 근로계약을 체결하였다" -/
+  f5 : w.employed = some true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s18] 원문: "피고의 대다수 택시운전근로자들은 종전과 같이 도급제 방식의 근로계약을 선택하였고" -/
-  a1 : w.worker
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : OwesGap w := by
-  exact ⟨ha.a1, Or.inl (Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩)⟩
+theorem holding (w : World) (hf : Findings w) : OwesGap w ∧ NoCountable w := by
+  have hn : NoCountable w := Or.inr ⟨hf.f1, hf.f2, _, _, hf.f3, hf.f4, by decide⟩
+  exact ⟨⟨Or.inl hf.f5, Or.inl hn⟩, hn⟩
 
 #assert_no_extra_axioms holding
 
@@ -96,10 +98,10 @@ def model : World :=
     taxi := some true
     region := some .city
     workFrom := some 20110301
-    worker := True }
+    employed := some true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

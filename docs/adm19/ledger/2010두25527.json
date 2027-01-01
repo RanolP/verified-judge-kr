@@ -181,7 +181,10 @@
    "proof": "exact .writeoffCancelAfter2000 hf.f1 (by simp [hf.f2]) (by simp [hf.f2])",
    "same_case_doctrine": [
     "writeoff_after"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두25527-2",
@@ -212,7 +215,10 @@
    "note": "전제는 다투는 행위가 공매통지라는 것뿐이고 결론은 s13의 일반 법리(2006두8464)에서 나온다.",
    "same_case_doctrine": [
     "auction_notice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2010두25527-3",
@@ -250,7 +256,10 @@
    "note": "s17은 시점을 가르지 않고 말하지만 s10과 함께 읽어 법률 6053호 전의 결손처분으로 좁혔다.",
    "same_case_doctrine": [
     "writeoff_before"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

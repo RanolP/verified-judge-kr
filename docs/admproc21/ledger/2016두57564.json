@@ -343,7 +343,10 @@
     "nomination_reason"
    ],
    "goal": "w.unfitExcluded = false → ¬ ReasonUnlawfulX w",
-   "proof": "exact fun h u => u.2 ⟨hf.f1, h⟩"
+   "proof": "exact fun h u => u.2 ⟨hf.f1, h⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

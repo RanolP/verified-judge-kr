@@ -208,17 +208,21 @@
     }
    ],
    "assessments": [],
-   "goal": "CivilBarred w",
+   "goal": "w.special ≠ some true → CivilBarred w",
    "doctrines_used": [
-    "special_collection"
+    "rent_collection_local"
    ],
    "status": "proved",
-   "proof": "exact ⟨Or.inr hf.f1, hf.f2, Or.inr hf.f3⟩",
+   "proof": "intro hs\nexact ⟨hf.f2, Or.inr (Or.inr ⟨hf.f1, hf.f3, hs⟩)⟩",
    "model": "regime := .localGov\ncivilSuit := some true\nclaim := some .rent",
-   "note": "공유 일반재산(제1 부동산)의 대부료 청구 부분을 쟁점으로 잡았다. 재산의 성격과 청구의 내용만 사실로 받고, 민사소송이 허용되지 않는다는 결론은 이 판결이 공유재산에 넓힌 법리로 끌어냈다. 판결은 국유 행정재산(제2 토지)의 사용료 청구와 조립식 건물 철거 청구도 같은 이유로 부적법하다고 했으나, Claim에 행정재산 사용료와 철거청구가 없어 옮기지 않았다.",
+   "note": "공유 일반재산(제1 부동산)의 대부료 청구 부분을 쟁점으로 잡았다. 재산의 성격과 청구의 내용만 사실로 받고, 민사소송이 허용되지 않는다는 결론은 이 판결이 공유재산에 넓힌 법리로 끌어냈다. 판결은 국유 행정재산(제2 토지)의 사용료 청구와 조립식 건물 철거 청구도 같은 이유로 부적법하다고 했으나, Claim에 행정재산 사용료와 철거청구가 없어 옮기지 않았다. 2027-01 점검: 공유재산으로 넓힌 마지막 걸음은 이 판결에만 있어 법리 근거가 약하다.",
    "same_case_doctrine": [
-    "special_collection"
-   ]
+    "rent_collection_local"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s22의 결론은 공유 일반재산 대부료를 민사소송으로 구하는 부분이 부적법하다는 것이고 목표도 그것이다. 법리(s20)가 유보한 특별한 사정은 판결문에 주장도 판단도 없다."
+   }
   }
  ]
 }

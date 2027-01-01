@@ -304,18 +304,22 @@
     {
      "name": "f1",
      "src": "s22",
-     "quote": "증여를 직접 원인으로 취득한 것이 아니라",
-     "prop": "w.soldDirectlyDonated = some false"
+     "quote": "매매(이 사건 1토지 및 2토지)를 원인으로 취득하거나 신축(건물)을 원인으로 원시취득한 것",
+     "prop": "w.soldAcquiredBy = some [.purchase, .construction]"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "¬ SaleDutyApplies w",
-   "proof": "intro h\nunfold SaleDutyApplies at h\nrw [hf.f1] at h\ncases h",
-   "model": "soldDirectlyDonated := some false",
+   "proof": "rintro ⟨l, hl, hd⟩\nrw [hf.f1] at hl\ncases hl\nsimp at hd",
+   "model": "soldAcquiredBy := some [.purchase, .construction]",
    "same_case_doctrine": [
     "donated_property_only"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 ○○빌딩의 매각대금이 쟁점조항의 '출연받은 재산의 매각대금'인지뿐이고(s23) 파기 이유도 그 범위를 잘못 본 것이다(s45, s46)"
+   }
   }
  ]
 }

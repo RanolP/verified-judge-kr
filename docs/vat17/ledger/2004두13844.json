@@ -139,18 +139,27 @@
      "src": "s13",
      "quote": "이 사건 잔디수목식재공사와 그린·티·벙커 조성공사 등으로 인하여 골프장 토지의 가격이 5배 이상 상승한 사실",
      "prop": "w.landValueRaised = some true"
+    },
+    {
+     "name": "f3",
+     "src": "whole",
+     "prop": "w.spenderOwnsLand = none",
+     "note": "토지 소유자가 아니라는 주장도 판단도 없다."
     }
    ],
    "model": "lawBefore := some 5585\nlandValueRaised := some true",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "have h : LandCost w := ⟨Or.inr hf.f1, Or.inr (Or.inr hf.f2)⟩\nsimp [Barred, h]",
+   "proof": "have h : LandCost w := ⟨Or.inr hf.f1, by simp [hf.f3], Or.inr (Or.inr hf.f2)⟩\nsimp [Barred, h]",
    "doctrines_used": [
     "land_value"
    ],
    "same_case_doctrine": [
     "land_value"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

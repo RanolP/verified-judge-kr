@@ -117,7 +117,7 @@
     {
      "name": "f5",
      "src": "s7",
-     "quote": "원고들이 1990. 7. 9. 이 사건 토지와 그 지상의 건물 1동을 취득",
+     "quote": "원고들의 부채가 누적되어 채권자의 신청에 따라 이 사건 부동산에 대한 임의경매절차가 진행된 결과",
      "prop": "w.actor = some .supplier"
     },
     {
@@ -130,7 +130,29 @@
    "assessments": [],
    "status": "proved",
    "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .auction\nactor := some .supplier\ndate := 19921224",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "4164"
+     },
+     {
+      "law": "부가가치세법 시행령",
+      "article": "제14조 제4호",
+      "quote": "공매ㆍ경매ㆍ수용ㆍ현물출자ㆍ기타 계약상 또는 법률상의 원인에 의하여 재화를 인도 또는 양도하는 것",
+      "file": "kr/부가가치세법/시행령.md",
+      "promulgation": "13673"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal"
+   ]
   }
  ]
 }

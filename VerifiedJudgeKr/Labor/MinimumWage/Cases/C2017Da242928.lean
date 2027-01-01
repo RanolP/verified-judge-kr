@@ -31,7 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.deduction = some .quotaShortfall
 
 theorem holding (w : World) (hf : Findings w) : CompareAfterDeduction w := by
-  exact hf.f1
+  intro gross cut unpaid
+  simp [comparedPay, hf.f1]
 
 #assert_no_extra_axioms holding
 
@@ -41,7 +42,7 @@ def model : World :=
     deduction := some .quotaShortfall }
 
 theorem consistent : Findings model := by
-  refine ⟨?_⟩ <;> simp [model, World.base]
+  exact ⟨rfl⟩
 
 #assert_no_extra_axioms consistent
 

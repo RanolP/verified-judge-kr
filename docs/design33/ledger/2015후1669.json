@@ -143,16 +143,29 @@
    ],
    "assessments": [],
    "goal": "¬ NotEntitled w",
-   "doctrines_used": [
-    "successor_files"
-   ],
+   "doctrines_used": [],
    "status": "proved",
    "proof": "simp [NotEntitled, hf.f1]",
    "model": "filerSucceeded := some true\ncreatorMisstated := true",
-   "note": "원고가 다툰 것은 창작자를 사실과 다르게 적으면 무효사유가 되는지다. 규칙은 출원인이 권리자인지만 묻고 창작자 기재는 묻지 않으므로 법원과 같은 결론이 된다. 창작자 허위 기재 자체를 담는 어휘는 없다.",
-   "same_case_doctrine": [
-    "successor_files"
-   ]
+   "note": "원고가 다툰 것은 창작자를 사실과 다르게 적으면 무효사유가 되는지다. 무효사유의 문언은 권리를 가지지 않은 자의 출원이고 승계인은 권리를 가지므로 조문만으로 선다. 법원이 말한 법리(s10)도 이 문언을 푼 것이다. 승계인이 출원했다는 것은 다투지 않은 원심의 인정이다. f2는 다툰 사정이 있어도 결론이 같음을 보이려고 둔 것으로 증명에는 쓰이지 않는다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "디자인보호법",
+      "article": "제3조 제1항",
+      "quote": "디자인을 창작한 자 또는 그 승계인은 디자인보호법에서 정하는 바에 의하여 디자인등록을 받을 수 있는 권리를 가진다",
+      "via": "2015후1669 s9"
+     },
+     {
+      "law": "디자인보호법",
+      "article": "제68조 제1항 제2호",
+      "quote": "디자인등록을 받을 수 있는 권리를 가지지 아니한 자가 출원하여 디자인등록을 받은 경우를 등록무효사유의 하나로 규정",
+      "via": "2015후1669 s9"
+     }
+    ]
+   }
   },
   {
    "id": "2015후1669-2",

@@ -144,8 +144,8 @@
    "old_note": "대표자 인정상여 1995~1997 귀속 소득세: 허위 세금계산서 수취는 대표자 소득세 포탈 부정행위 아님, 제3호 5년 → 늦어도 2003.6.1. 도과, 그 뒤 소득금액변동통지(2003.8.11.) 위법. 기산일은 1997 귀속분(계산). 신고 여부는 판결문에 없음: 법원이 제3호 5년을 확정 적용했으므로 무신고 아님으로 코딩.",
    "court_conclusion": "expired",
    "conclusion": {
-    "src": "s20",
-    "quote": "늦어도 2003. 6. 1. 그 부과제척기간이 모두 도과되었다고 할 것이다"
+    "src": "s21",
+    "quote": "소득금액변동통지가 모두 소외 3의 소득세에 대한 부과제척기간이 도과되기 전에 이루어진 것으로서 적법하다고 판단하였으니, 이러한 원심의 판단에는 소득금액변동통지 및 국세의 부과제척기간에 관한 법리를 오해한 위법이 있고"
    },
    "findings": [
     {
@@ -180,6 +180,42 @@
      "quote": "소외 3에 대한 인정상여처분을 하고 2003. 8. 11. 그에 따른 소득금액변동통지",
      "prop": "∃ t, w.disposedOn = some t ∧ t ≤ 20030811",
      "note": "소득처분일의 날짜는 없고, 인정상여처분을 한 뒤 2003. 8. 11. 그에 따른 통지를 했다는 인정만 있다."
+    },
+    {
+     "name": "f6",
+     "src": "s20",
+     "quote": "소외 3의 1995, 1996, 1997년 귀속분 소득세",
+     "prop": "∃ y, w.incomeYear = some y ∧ 1995 ≤ y ∧ y ≤ 1997",
+     "note": "세 귀속연도 어느 것이든 해당한다. 증명은 세 연도 모두에 대해 선다."
+    },
+    {
+     "name": "f7",
+     "src": "s18",
+     "quote": "원고의 대표자인 소외 3에 대한 인정상여처분을 하고",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f8",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f9",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f10",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
+    },
+    {
+     "name": "f11",
+     "src": "s18",
+     "quote": "2003. 8. 11. 그에 따른 소득금액변동통지(이하 ‘이 사건 소득금액변동통지’라고 한다)를 한 사실",
+     "prop": "w.noticeToCorp = true",
+     "note": "피고가 원고 법인에 한 통지다."
     }
    ],
    "assessments": [
@@ -187,31 +223,57 @@
      "name": "a1",
      "src": "s20",
      "quote": "그 인정상여처분으로 인한 소득세에 관한 한 구 국세기본법 제26조의2 제1항 제1호 소정의 ‘납세자가 사기 기타 부정한 행위로써 국세를 포탈한 경우’에 해당한다고 볼 수는 없고",
-     "prop": "¬ FraudEvasion w"
-    },
-    {
-     "name": "a2",
-     "src": "s20",
-     "quote": "제26조의2 제1항 제3호에 의하여 5년이 된다고 보아야 하므로, 늦어도 2003. 6. 1. 그 부과제척기간이 모두 도과되었다고 할 것이다",
-     "prop": "∃ d, StartsOn w d ∧ 19950101 ≤ d ∧ d + 50000 ≤ 20030601",
-     "note": "신고기한 날짜를 적은 사실 문장이 없어 기산일을 법원의 판단으로 받았다. 법원은 기산일을 날짜로 적지 않고 5년 기간이 늦어도 2003. 6. 1. 모두 지났다고만 했다(세 귀속연도 모두에 해당). 19950101 ≤ d는 법원이 제1항 제3호(법률 제4810호, 1995. 1. 1. 이후 기산분에 적용)를 적용한 데서 옮겼다."
+     "prop": "¬ FraudEvasion w",
+     "disputed": true
     },
     {
      "name": "a3",
      "src": "s20",
      "quote": "원칙으로 돌아가 구 국세기본법(2010. 1. 1. 법률 제9911호로 개정되기 전의 것) 제26조의2 제1항 제3호에 의하여 5년이 된다고 보아야 하므로",
      "prop": "¬ NonFiling w",
-     "note": "신고 여부를 말하는 사실 문장은 없다. 법원이 제3호(제1호·제2호에 해당하지 않는 경우)를 적용한 판단을 제2호(무신고) 불해당 판단으로 받았다."
+     "note": "신고 여부를 말하는 사실 문장은 없다. 법원이 제3호(제1호·제2호에 해당하지 않는 경우)를 적용한 판단을 제2호(무신고) 불해당 판단으로 받았다.",
+     "disputed": false
     }
    ],
-   "goal": "Expired w",
-   "doctrines_used": [],
+   "goal": "NoticeUnlawful w",
+   "doctrines_used": [
+    "extinct_no_withholding",
+    "void_after_period"
+   ],
    "status": "proved",
-   "proof": "obtain ⟨d, hs, h95, hd⟩ := ha.a2\nobtain ⟨t, ht, htl⟩ := hf.f5\nrefine ⟨d, 5, hs, ?_, ?_⟩\n· refine .base hf.f2 (Or.inl hf.f3) ?_ h95 ?_ ?_ ha.a3 (Or.inl ?_)\n  · simp [IG, hf.f1]\n  · unfold Plain\n    split\n    · trivial\n    · exact Nat.lt_of_le_of_lt (Nat.le_add_right d 50000) (Nat.lt_of_le_of_lt hd (by decide))\n    · exact Nat.lt_of_le_of_lt (Nat.le_add_right d 50000) (Nat.lt_of_le_of_lt hd (by decide))\n  · exact fun h => h.elim ha.a1 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt htl (by decide)))\n  · rw [hf.f4]\n    decide\n· rw [hf.f4]\n  exact Nat.le_trans hd (by decide)",
-   "model": "filingDue := 19980531\nassessed := 20030811\ndisposedOn := some 20030811",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20030811, rfl, by decide⟩⟩, ⟨fun h => h.1, ⟨19980601, ?_, by decide, by decide⟩, not_nonFiling_of_filed model rfl⟩⟩\nexact startsOn_filing model 19980531 19980601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)",
-   "same_case_doctrine": [],
-   "note": "검토자: 'w.regime = none' 전제를 뺐다. 기산일 d가 d + 50000 ≤ 20030601이어서 Plain은 regime이 무엇이든 증명된다."
+   "proof": "obtain ⟨y, hy, hy1, hy2⟩ := hf.f6\nobtain ⟨t, ht, htl⟩ := hf.f5\nobtain ⟨hlo, hhi⟩ : 19960601 ≤ nextDay (incomeDueOn w y) ∧ nextDay (incomeDueOn w y) ≤ 19980615 := by\n  have h3 : y = 1995 ∨ y = 1996 ∨ y = 1997 := by omega\n  rcases h3 with rfl | rfl | rfl <;> exact incomeStart_self w _ 19960601 19980615 hf.f7 (by decide)\nrefine ⟨hf.f11, ⟨_, 5, .incomeYear y hf.f2 (Or.inl hf.f3) hf.f1 hf.f8 hf.f9 hy (by omega), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f10⟩\n· refine .base hf.f2 (Or.inl hf.f3) (by simp [IG, hf.f1]) (Nat.le_trans (by decide) hlo) ?_ ?_ ha.a3 (Or.inl (by rw [hf.f4]; decide))\n  · unfold Plain\n    split\n    · trivial\n    · exact Nat.lt_of_le_of_lt hhi (by decide)\n    · exact Nat.lt_of_le_of_lt hhi (by decide)\n  · exact fun h => h.elim ha.a1 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt htl (by decide)))\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "incomeYear := some 1997\nassessed := 20030811\ndisposedOn := some 20030811\nnoticeToCorp := true",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20030811, rfl, by decide⟩, ⟨1997, rfl, by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1, not_nonFiling_of_filed model rfl⟩⟩",
+   "same_case_doctrine": [
+    "extinct_no_withholding"
+   ],
+   "note": "검토자: 'w.regime = none' 전제를 뺐다. 기산일 d가 d + 50000 ≤ 20030601이어서 Plain은 regime이 무엇이든 증명된다. 기간이 늦어도 2003. 6. 1. 지났다는 판단(옛 a2)은 귀속연도에서 규칙으로 끌어내고 뺐다. 목표를 소득금액변동통지가 위법하다는 데까지 올렸다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   }
  ]
 }

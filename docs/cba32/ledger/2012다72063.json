@@ -844,7 +844,6 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "ext_not_2y",
     "officer_pay_transition"
    ],
    "model": "agreedEnd := some 20100331\nclause := some .unionOfficer\nofficerPay := some true\nconcludedOn := some 20081121\next := some .openEnded\nnewAgreement := some false\nnoticeOn := some 20100811",
@@ -854,7 +853,19 @@
    ],
    "goal": "OfficerPayKept w",
    "proof": "have hk : ∀ t, 20100701 ≤ t → t < 20110211 → InForce (w.at' t) := by\n  intro t h1 h2\n  refine ⟨hf.f6, Or.inr ⟨t, rfl, Or.inl ⟨20100331, hf.f1, Nat.lt_of_lt_of_le (by decide) h1⟩, Or.inr (Or.inl ⟨hf.f5, Or.inr ⟨20100811, 6, hf.f7, by decide, ?_⟩⟩)⟩⟩\n  have he : addMonths 20100811 6 = 20110211 := by decide\n  rw [he]; exact h2\nrefine ⟨hf.f2, hf.f3, ⟨_, hf.f4, by decide⟩, hk _ (by decide) (by decide), 20100811, 6, hf.f7, by decide, by decide, ?_⟩\nintro t h1 h2\nhave he : addMonths 20100811 6 = 20110211 := by decide\nrw [he] at h2\nexact hk t h1 h2",
-   "note": "해지 통고 6월의 응당일(2011. 2. 11.) 전날까지 매일 효력이 있다는 꼴이다. 판결은 2011. 2. 11.까지라고 하여 하루 차이가 난다(noticeMonths 규칙은 응당일을 확정하지 않는다)."
+   "note": "해지 통고 6월의 응당일(2011. 2. 11.) 전날까지 매일 효력이 있다는 꼴이다. 판결은 2011. 2. 11.까지라고 하여 하루 차이가 난다(noticeMonths 규칙은 응당일을 확정하지 않는다).",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제32조 제3항",
+      "quote": "새로운 단체협약이 체결될 때까지 종전 단체협약의 효력을 존속시킨다는 취지의 별도의 약정이 있는 경우에는 그에 따르되, 당사자 일방은 해지하고자 하는 날의 6월전까지 상대방에게 통고함으로써 종전의 단체협약을 해지할 수 있다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "9930"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

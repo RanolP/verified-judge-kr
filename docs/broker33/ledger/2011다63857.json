@@ -169,7 +169,10 @@
    "proof": "exact ⟨by simp only [DutyItem, hf.f1]; exact Or.inl hf.f4, hf.f2, Or.inl hf.f3⟩",
    "same_case_doctrine": [
     "other_tenancies"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2011다63857-2",

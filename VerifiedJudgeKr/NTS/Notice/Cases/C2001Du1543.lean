@@ -22,7 +22,7 @@ namespace I2
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s17] 원문: "이 사건 납세고지는 위법함을 면치 못한다"
 
-이 판결이 스스로 세운 법리로 증명함: separate, separate_surtax
+이 판결이 스스로 세운 법리로 증명함: own_knowledge, separate, separate_surtax
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
@@ -36,8 +36,12 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "그 세율도 기재하지 아니한" -/
   f4 : .rate ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.separation, .separateSurtax hf.f1 hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : (∀ c ∈ w.cureFacts, c = .ownKnowledge) → Unlawful w := by
+  intro h
+  refine ⟨.separation, .separateSurtax hf.f1 hf.f2, Or.inl hf.f3, ?_⟩
+  rintro ⟨c, hc, hx⟩
+  rw [h c hc] at hx
+  exact hx
 
 #assert_no_extra_axioms holding
 

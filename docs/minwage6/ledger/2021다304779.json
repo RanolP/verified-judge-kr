@@ -1121,9 +1121,9 @@
     }
    ],
    "assessments": [],
-   "goal": "HourNotPayable w",
+   "goal": "¬ w.special → HourNotPayable w",
    "status": "proved",
-   "proof": "have _ := hf.f2\nexact Or.inr (Or.inr (Or.inl hf.f1))",
+   "proof": "exact fun hs => Or.inl ⟨Or.inr (Or.inr hf.f1), hs⟩",
    "model": "hourKind := some .extraDay",
    "doctrines_used": [
     "extra_day_not"
@@ -1131,7 +1131,11 @@
    "note": "공동 임금협정이 만근일수를 월 소정의 근로일수로 정했고(s16) 회사의 협정이 이를 반영했다는(s17) 사실에서 옮겼다. 법원의 표현은 \"볼 여지가 크다\"이지만 그 시간을 포함한 원심을 법리오해로 파기했다(s22, s23). 이 판결이 세운 법리로 증명했다.",
    "same_case_doctrine": [
     "extra_day_not"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유와 결론이 만근일을 넘겨 근로한 날의 시간뿐이고(s19, s21~s23) 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2021다304779-4",

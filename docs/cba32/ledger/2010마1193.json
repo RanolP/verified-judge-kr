@@ -570,28 +570,38 @@
      "prop": "w.industrialUnion = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "독자적으로 단체교섭 및 단체협약체결 능력을 가지고 있다고 할 수 없으므로",
-     "prop": "w.branchIndependent = some false",
-     "note": "복수노조 해당 여부(재항고이유의 다른 점)에 관한 판단이다. 이 쟁점의 다툼은 그것을 전제로 한 다음 문제다."
-    }
-   ],
    "doctrines_used": [
-    "before_single_channel",
+    "industrial_not_plural",
     "extension_no_limit"
    ],
    "status": "proved",
-   "note": "법원은 다른 노동조합의 협약이 일반적 구속력을 갖는지 정하지 않고 갖더라도 결론이 같다고 했다. 목표도 그 유무와 관계없이 성립한다는 꼴이다. 결론 목록에 bargainRight를 더해 undetermined에서 옮겼다(2027-01).",
+   "note": "법원은 다른 노동조합의 협약이 일반적 구속력을 갖는지 정하지 않고 갖더라도 결론이 같다고 했다. 목표도 그 유무와 관계없이 성립한다는 꼴이다. 지부가 독자적 교섭능력이 없다는 판단(s9)은 산업별 노동조합이 금지된 복수노조가 아니라는 법리(s8, 2006두15400)에 필요하지 않아 뺐다.",
    "same_case_doctrine": [
-    "before_single_channel",
-    "extension_no_limit"
+    "extension_no_limit",
+    "industrial_not_plural"
    ],
    "goal": "BargainingDespiteExtension w",
-   "proof": "exact fun _ => ⟨⟨_, hf.f1, by decide⟩, hf.f2, ha.a1⟩",
-   "model": "demandOn := some 20100212\nindustrialUnion := some true\nbranchIndependent := some false"
+   "proof": "exact fun _ => ⟨⟨_, hf.f1, by decide⟩, hf.f2⟩",
+   "model": "demandOn := some 20100212\nindustrialUnion := some true",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제29조 제1항",
+      "quote": "노동조합의 대표자는 그 노동조합 또는 조합원을 위하여 사용자나 사용자단체와 교섭하고 단체협약을 체결할 권한을 가진다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "9930"
+     },
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "부칙 제1조",
+      "quote": "제29조의2부터 제29조의5까지, 제41조제1항 후단, 제42조의6, 제89조제2호의 개정규정은 2011년 7월 1일부터 시행한다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "9930"
+     }
+    ]
+   }
   },
   {
    "id": "2010마1193-2",
@@ -601,7 +611,7 @@
    "court_conclusion": "bargainRight",
    "conclusion": {
     "src": "s15",
-    "quote": "사용자는 구 노조법 부칙 제5조 제3항 등을 근거로 각 노동조합과의 단체교섭을 연기하거나 거부하는 것을 정당화할 수는 없다"
+    "quote": "각 노동조합은 사용자에게 단체교섭을 요구할 권리가 있다 할 것이고, 사용자는 구 노조법 부칙 제5조 제3항 등을 근거로 각 노동조합과의 단체교섭을 연기하거나 거부하는 것을 정당화할 수는 없다"
    },
    "findings": [
     {
@@ -621,26 +631,38 @@
      "prop": "w.industrialUnion = some true"
     }
    ],
-   "assessments": [
-    {
-     "name": "a1",
-     "src": "s9",
-     "quote": "독자적으로 단체교섭 및 단체협약체결 능력을 가지고 있다고 할 수 없으므로",
-     "prop": "w.branchIndependent = some false",
-     "note": "복수노조 해당 여부(재항고이유의 다른 점)에 관한 판단이다. 이 쟁점의 다툼은 그것을 전제로 한 다음 문제다."
-    }
-   ],
    "doctrines_used": [
+    "industrial_not_plural",
     "before_single_channel"
    ],
    "status": "proved",
-   "note": "결론 목록에 bargainRight를 더해 undetermined에서 옮겼다(2027-01).",
+   "note": "단일화 규정이 시행되기 전이라는 것(부칙 제1조)과 금지된 복수노조가 아니라는 것에서 교섭을 요구할 권리를 끌어낸다. 다툰 점인 구 부칙 제5조 제3항은 노동부장관에게만 의무를 지운다고 보아(s14) 규칙에 예외로 두지 않았는데, 그 해석은 이 판결에만 있다.",
    "same_case_doctrine": [
-    "before_single_channel"
+    "before_single_channel",
+    "industrial_not_plural"
    ],
    "goal": "SeparateBargaining w",
-   "proof": "exact ⟨⟨_, hf.f1, by decide⟩, hf.f2, ha.a1⟩",
-   "model": "demandOn := some 20100212\nindustrialUnion := some true\nbranchIndependent := some false"
+   "proof": "exact ⟨⟨_, hf.f1, by decide⟩, hf.f2⟩",
+   "model": "demandOn := some 20100212\nindustrialUnion := some true",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "제29조 제1항",
+      "quote": "노동조합의 대표자는 그 노동조합 또는 조합원을 위하여 사용자나 사용자단체와 교섭하고 단체협약을 체결할 권한을 가진다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "9930"
+     },
+     {
+      "law": "노동조합 및 노동관계조정법",
+      "article": "부칙 제1조",
+      "quote": "제29조의2부터 제29조의5까지, 제41조제1항 후단, 제42조의6, 제89조제2호의 개정규정은 2011년 7월 1일부터 시행한다",
+      "file": "kr/노동조합및노동관계조정법/법률(법률).md",
+      "promulgation": "9930"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

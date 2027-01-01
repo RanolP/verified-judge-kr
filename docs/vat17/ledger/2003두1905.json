@@ -124,8 +124,8 @@
    "old_note": "2002두5771에 따름. 원심이 거래사실 확인.",
    "court_conclusion": "notDeductible",
    "conclusion": {
-    "src": "s16",
-    "quote": "원심판결에는 사실과 다른 세금계산서에 관한 법리를 오해하여"
+    "src": "s15",
+    "quote": "위 세금계산서에 의한 매입세액은 매출세액에서 공제되어서는 아니 된다 할 것이다"
    },
    "findings": [
     {
@@ -145,19 +145,28 @@
      "src": "s15",
      "quote": "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아",
      "prop": "w.supplyYear = some 1998"
+    },
+    {
+     "name": "f4",
+     "src": "whole",
+     "prop": "w.issuedByNext10th = none",
+     "note": "교부특례(시행령 제54조)에 해당한다는 주장도 판단도 없다. 세무조사에서 적발된 뒤에 작성한 세금계산서다."
     }
    ],
    "model": "issuedAfterPeriod := some true\nsupplyPeriod := some 19981\nsupplyYear := some 1998",
    "status": "proved",
    "goal": "WrongPeriod w ∧ ¬ ProvisoExcused w",
-   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f3]",
+   "proof": "refine ⟨Or.inl hf.f1, ?_⟩\nsimp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, IssueSpecialExcused, hf.f1, hf.f4]",
    "doctrines_used": [
     "wrong_period"
    ],
    "same_case_doctrine": [
     "wrong_period"
    ],
-   "note": "목표: 다툰 것은 소급작성분에 시행령 제60조 제2항 단서가 적용되는지라 `Barred`에서 바꿨다. 교부특례(제54조)는 다툼이 아니어서 목표에 없다."
+   "note": "목표: 다툰 것은 소급작성분에 시행령 제60조 제2항 단서가 적용되는지라 `Barred`에서 바꿨다. 교부특례(제54조)도 아니라는 것까지 목표에 들어 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

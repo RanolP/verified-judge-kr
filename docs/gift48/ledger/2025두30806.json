@@ -173,7 +173,7 @@
    ],
    "conclusion": {
     "src": "s26",
-    "quote": "공익법인 등에 관한 법리를 오해하거나"
+    "quote": "이러한 원심의 판단에 상고이유 주장과 같이 구 상증세법 제48조 제1항 본문의 공익법인 등에 관한 법리를 오해하거나"
    },
    "findings": [
     {
@@ -187,6 +187,12 @@
      "src": "s25",
      "quote": "외국에서 신도들을 모집하고",
      "prop": "w.abroad = some true"
+    },
+    {
+     "name": "f3",
+     "src": "s25",
+     "quote": "증여자인 원고가 해당 증여에 관하여 연대납부의무를 부담함을 전제로 한 이 사건 처분",
+     "prop": "w.charge = some .donorJoint"
     }
    ],
    "assessments": [
@@ -195,17 +201,21 @@
      "src": "s25",
      "quote": "‘종교의 보급 기타 교화에 현저히 기여하는 사업’을 영위하는",
      "prop": "w.religionPromoted",
-     "note": "활동의 성격만 받았다. 외국에서 하는 사업이나 외국 단체도 드는지(다툰 핵심)는 규칙이 정한다."
+     "note": "활동의 성격만 받았다. 외국에서 하는 사업이나 외국 단체도 드는지(다툰 핵심)는 규칙이 정한다. 상고이유에 사실인정을 다투는 부분도 있다(s26).",
+     "disputed": true
     }
    ],
    "status": "proved",
-   "model": "recipient := some .religious\nabroad := some true\nreligionPromoted := True",
+   "model": "recipient := some .religious\nabroad := some true\nreligionPromoted := True\ncharge := some .donorJoint",
    "same_case_doctrine": [
     "foreign_entity"
    ],
-   "goal": "ForeignReligiousExempt w",
-   "proof": "exact ⟨hf.f1, hf.f2, ha.a1⟩",
-   "note": "송금액이 증여세 과세가액에 산입되지 않는다는 데까지 증명한다. 근거는 이 판결의 일반 법리(s17~s23)다. 원고의 연대납부의무가 없다는 마지막 단계는 규칙에 없다."
+   "goal": "¬ ChargeStands w",
+   "proof": "intro hc\nunfold ChargeStands at hc\nrw [hf.f3] at hc\nexact hc ⟨hf.f1, hf.f2, ha.a1⟩",
+   "note": "처분이 위법하다는 원심 결론(s25)을 수긍했다(s26). 수증자에게 납부의무가 성립하지 않으면 증여자의 연대납부의무도 없다는 마지막 단계를 규칙에 넣어 처분이 든 근거가 서지 않는다는 데까지 증명한다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

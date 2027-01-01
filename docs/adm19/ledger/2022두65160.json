@@ -227,13 +227,18 @@
    ],
    "assessments": [],
    "doctrines_used": [
-    "absorb"
+    "absorb",
+    "absorb_after_22_2"
    ],
    "model": "act := some (.determination .second)\nsecondRaises := some true",
    "status": "proved",
-   "goal": "Reviewable w",
-   "proof": "exact .increase hf.f1 (.stated hf.f2)",
-   "same_case_doctrine": []
+   "goal": "Reviewable w ∧ Barred { w with act := some (.determination .first) }",
+   "proof": "exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2)⟩",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "first는 이 사건 경정처분, second는 재조사결정에 따른 후속 처분이다. 결론 문장의 \"후속 처분만이\"까지 목표에 담았다."
   },
   {
    "id": "2022두65160-3",
@@ -269,20 +274,29 @@
      "quote": "일부 증액된 부분만을 분리하여 다투는 것",
      "prop": "w.onlyRaisedItem = some true",
      "name": "f4"
+    },
+    {
+     "name": "f5",
+     "src": "s23",
+     "quote": "2005년 제1기 부가가치세에 관한 이 사건 경정처분",
+     "prop": "w.tax = some .vat"
     }
    ],
    "assessments": [],
    "doctrines_used": [
     "raised_item"
    ],
-   "model": "act := some (.determination .second)\nsecondForm := some .correction\nsecondLowers := some true\nonlyRaisedItem := some true",
+   "model": "act := some (.determination .second)\nsecondForm := some .correction\nsecondLowers := some true\nonlyRaisedItem := some true\ntax := some .vat",
    "status": "proved",
    "goal": "Barred w",
-   "proof": "exact .raisedItemOfDecrease hf.f1 hf.f2 (.stated hf.f3) hf.f4",
+   "proof": "exact .raisedItemOfDecrease .vat hf.f5 rfl hf.f1 hf.f2 (.stated hf.f3) hf.f4",
    "note": "s29의 \"위 인용부분을 제외한 나머지 주위적 및 예비적 청구\"를 가리킨다. 청구가 증액 항목만 떼어 다툰다는 것은 대법원이 청구를 특정한 문장이다.",
    "same_case_doctrine": [
     "raised_item"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

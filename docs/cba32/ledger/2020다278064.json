@@ -142,22 +142,32 @@
      "name": "f1",
      "src": "s10",
      "quote": "단체협약 제3조 제1항 제2호에서는 ‘2급 이상인 자’를 노동조합에 가입할 수 없는 것으로 정하였다",
-     "prop": "w.eligible = some false",
-     "note": "원고가 2급·1급으로 승진한 사실은 s9에 있다."
+     "prop": "w.excluded = some (.gradeUp 2)"
+    },
+    {
+     "name": "f2",
+     "src": "s9",
+     "quote": "2011년 2급(과장), 2018년 1급(차장)으로 승진하였다",
+     "prop": "w.workers = some [.gradeUp 2, .gradeUp 1]",
+     "note": "2017년 노사합의 때는 2급, 2018년 노사합의 때는 2급 또는 1급이다."
     }
    ],
    "assessments": [],
-   "goal": "NotExtended w",
+   "goal": "NotBound w",
    "doctrines_used": [
+    "scope_exclusion",
     "same_kind"
    ],
    "status": "proved",
-   "proof": "exact Or.inr hf.f1",
-   "model": "eligible := some false",
-   "note": "대법원은 적용 부정을 직접 선언하지 않고 원심이 판례와 배치된다고만 했으며(s19), 인용한 법리(s15·s16)는 협약의 적용을 받는 근로자의 뜻에 관한 것이다. 원심이 가입 자격 없는 원고에게도 확대 적용된다고 본 것을 대법원이 판례 위반으로 파기했으므로 결론은 확장 적용 부정이다(환송 뒤 심리는 별개). 자격이 없다는 사실은 원심도 전제했고, 대법원이 직접 적은 사실(s9: 2011년 2급, 2018년 1급 승진; s10: 단체협약 제3조 제1항 제2호가 2급 이상인 자를 가입할 수 없는 것으로 정함)과 맞는다. \"피고 회사 근로자의 절반 이상이 조합원\"(s10)은 분모가 동종의 근로자가 아니라 전체 근로자여서 halfFound로 옮기지 않았다.",
+   "proof": "exact Or.inl (Or.inr ⟨_, _, hf.f1, hf.f2, by simp, by simp⟩)",
+   "model": "excluded := some (.gradeUp 2)\nworkers := some [.gradeUp 2, .gradeUp 1]",
+   "note": "대법원은 적용 부정을 직접 선언하지 않고, 가입 자격이 없는 원고에게도 확대 적용된다고 본 원심이 판례와 배치된다고 했다(s18·s19). 파기 이유가 확장 적용 부정이므로 결론도 그렇게 적었다(환송 뒤 심리는 별개). \"피고 회사 근로자의 절반 이상이 조합원\"(s10)은 분모가 동종의 근로자가 아니라 전체 근로자여서 halfFound로 옮기지 않았다.",
    "same_case_doctrine": [
     "same_kind"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

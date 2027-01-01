@@ -664,12 +664,13 @@
     {
      "name": "f4",
      "src": "a20",
-     "quote": "그 판결은 8일 후 그대로 확정되었다",
-     "prop": "w.final = some true",
+     "quote": "2002. 10. 17. 부산고등법원 2002노587호 사건에서 항소기각 판결을 받았고, 그 판결은 8일 후 그대로 확정되었다",
+     "prop": "w.finalOn = some 20021025",
      "accepted": {
       "how": "undisturbed",
       "note": "상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다."
-     }
+     },
+     "note": "2002. 10. 17.의 8일 뒤는 2002. 10. 25.이다."
     },
     {
      "name": "f5",
@@ -688,18 +689,33 @@
       "how": "undisturbed",
       "note": "상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다."
      }
+    },
+    {
+     "name": "f7",
+     "src": "a17",
+     "quote": "같은 달 20일 피고로부터 퇴직수당 59,165,030원을 일시금으로 수령하고",
+     "prop": "w.pay = some .lump ∧ w.dueFrom = some 200203 ∧ w.dueTo = some (.until_ 200203)",
+     "note": "\"같은 달\"은 퇴직한 2002. 3.이다. 환수처분(a74) 가운데 퇴직수당 부분을 문제된 급여분으로 적었다.",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "상고이유는 경합범에 하나의 형이 선고된 경우의 해석을 다투었고, 이 경위 사실은 다툼 없거나 증거로 인정된 것으로 대법원이 파기하지 않았다."
+     }
     }
    ],
    "doctrines_used": [
     "concurrent_crimes"
    ],
    "status": "proved",
-   "goal": "Ground w .old",
-   "proof": "obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5\nexact Or.inl ⟨hf.f2, hf.f3, Or.inl hf.f4, ⟨cs, hc, c, hm, by simp [InService, ReachesPart, ht, hf.f6], fun h => by cases h⟩, Or.inl (Or.inl ⟨hf.f6, hf.f1⟩)⟩",
-   "model": "scheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinal := some true\ncrimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩]\npart := some .whole",
+   "goal": "Ground w .old ∧ ReducedThroughout w",
+   "proof": "obtain ⟨cs, hc, ⟨c, hm, ht⟩, _⟩ := hf.f5\nhave hg : Governs w .civil := Or.inl ⟨hf.f6, hf.f1⟩\nhave hs : SentenceGround w .old :=\n  ⟨hf.f3, Or.inr ⟨_, hf.f4⟩, ⟨cs, hc, c, hm, by simp [InService, ReachesPart, ht, hf.f6], fun h => by cases h⟩, Or.inl hg⟩\nrefine ⟨Or.inl ⟨hf.f2, hs⟩, ⟨200203, ⟨_, hf.f7.2.1, Nat.le_refl _⟩, Or.inr ⟨_, hf.f7.2.2, Nat.le_refl _⟩⟩, ?_⟩\nrintro m ⟨_, h | ⟨b, hb, hmb⟩⟩\n· rw [hf.f7.2.2] at h; cases h\n· rw [hf.f7.2.2] at hb; cases hb\n  exact Or.inr ⟨Or.inl hg, Or.inl ⟨hf.f2, Or.inr ⟨hf.f7.1, Or.inr ⟨_, hf.f4⟩⟩,\n    Or.inl ⟨Nat.lt_of_le_of_lt hmb (by decide), hs, Or.inl ⟨_, hf.f4, by decide⟩⟩⟩⟩",
+   "model": "scheme := some .civil\nreason := some .sentence\npenalty := some .imprisonment\nfinalOn := some 20021025\ncrimes := some [⟨.inService, .intent, false⟩, ⟨.afterExit, .intent, false⟩]\npart := some .whole\npay := some .lump\ndueFrom := some 200203\ndueTo := some (.until_ 200203)",
    "same_case_doctrine": [
     "concurrent_crimes"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "감액사유에 해당한다는 것은 급여 전체에 대한 결론이고, 환수까지 증명한 것은 퇴직수당 부분이다. 연금 환수분은 a74가 \"2002. 4.경부터\" 지급된 연금의 1/2이라고 적어, 형이 확정된 다음 달(2002. 11.)부터 감액한다는 시행령 제55조 제1항과 달수가 맞지 않아 옮기지 않았다(상고심에서 다투지 않았다)."
   }
  ],
  "lower_sources": [

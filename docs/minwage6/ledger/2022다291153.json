@@ -467,9 +467,13 @@
    "same_case_doctrine": [
     "deemed_not_revived"
    ],
-   "goal": "DeemedEnded w",
-   "proof": "exact hf.f1",
-   "note": "새 임금협정이 연장근로시간을 약정하지 않았다는 사실(s32)에서 이 판결 자신의 법리로 끌어냈다. 한 단계짜리 증명이고 약한 목표로 센다."
+   "goal": "¬ w.special → DeemedEnded w",
+   "proof": "exact fun hs => ⟨hf.f1, hs⟩",
+   "note": "새 임금협정이 연장근로시간을 약정하지 않았다는 사실(s32)에서 이 판결 자신의 법리로 끌어냈다. 한 단계짜리 증명이고 약한 목표로 센다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장 자체가 \"그러한 사정만으로\" 그대로 적용되지 않는다는 것이고(s33) 다른 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2022다291153-3",
@@ -526,27 +530,32 @@
      "src": "s56",
      "quote": "원고들의 유급 주휴시간이 8시간이라고 판단하였으니",
      "prop": "w.assertedHolidayMin = some 480"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s53",
-     "quote": "2009년 임금협정에서의 월 만근일은 월 단위 소정근로일로도 볼 소지가 있어, 원고들의 1주 평균 소정근로시간은 23.78시간[= {(8시간 × 13일 × 11개월) + (8시간 × 12일 × 1개월)} ÷ 365일 × 7일]이다.",
-     "prop": "w.yearShifts = some 155"
+     "name": "f3",
+     "src": "s51",
+     "quote": "2009년 임금협정에서 만근일은 월 13일(다만 2월은 12일)로 정한 사실",
+     "prop": "w.fullDays = some (13, 12)"
     }
    ],
+   "assessments": [],
    "doctrines_used": [
-    "holiday_time"
+    "holiday_time",
+    "full_days"
    ],
    "status": "proved",
-   "model": "shiftMin := some 480\nyearShifts := some 155\nassertedHolidayMin := some 480",
+   "model": "shiftMin := some 480\nfullDays := some (13, 12)\nassertedHolidayMin := some 480",
    "same_case_doctrine": [
+    "full_days",
     "holiday_time"
    ],
-   "goal": "HolidayTimeWrong w",
-   "proof": "exact ⟨480, 155, 480, hf.f1, ha.a1, hf.f2, by decide⟩",
-   "note": "155 = 13 × 11 + 12. 만근일을 월 소정근로일로 본 것(s53)은 이 쟁점에서 다투지 않은 이 법원의 판단이어서 판단 전제로 받았다. 규칙의 값은 약 4.75시간(s55와 같다). 이 판결 자신의 법리로 증명했다."
+   "goal": "¬ w.special → HolidayTimeIs w 475 ∧ HolidayTimeWrong w",
+   "proof": "have hy : YearShifts w 155 := Or.inr ⟨13, 12, hf.f3, by decide⟩\nexact fun hs => ⟨⟨hs, 480, 155, hf.f1, hy, by decide⟩, hs, 480, 155, 480, hf.f1, hy, hf.f2, by decide⟩",
+   "note": "155 = 13 × 11 + 12. 만근일을 월 소정근로일로 보는 것(s53은 \"볼 소지가 있어\")은 규칙 full_days로 끌어냈다. 이 판결은 1주 평균 소정근로시간을 소수점 둘째 자리까지 구해(23.78) 나누었고 규칙은 한 번에 나누지만 값은 같다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 4.75시간이고 8시간으로 본 것은 틀렸다고 단서 없이 말했고(s54~s56) 예외 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

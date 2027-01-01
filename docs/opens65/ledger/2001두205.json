@@ -99,22 +99,43 @@
      "name": "f2",
      "src": "s8",
      "quote": "선고유예의 형이 확정되어 당연퇴직사유에 해당된 이후부터 1980. 7. 14.까지의 재직기간",
-     "prop": "w.afterForfeiture = some true",
-     "note": "바탕 사실은 선고유예의 형이 확정된 뒤의 근무기간이라는 것이다. 선고유예가 당연퇴직사유라는 것은 s7의 법령이다."
+     "prop": "w.servedAfter = some .suspendedImpositionFinal",
+     "note": "선고유예의 형이 확정된 뒤에 근무한 기간이라는 사실만 옮겼다. 그것이 당연퇴직사유라는 것은 규칙 `Forfeits`(구 지방공무원법 제61조·제31조 제5호)가 정한다."
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "no_status"
+    "no_status",
+    "forfeiture_stays"
    ],
    "status": "proved",
    "goal": "¬ Counted w",
-   "proof": "simp only [Counted, hf.f1]\nexact fun h => h.1 (Or.inr (Or.inl hf.f2))",
-   "model": "service := some .own\nafterForfeiture := some true",
+   "proof": "simp only [Counted, hf.f1]\nexact fun h => h.1 (Or.inr (Or.inr (Or.inl ⟨_, hf.f2, trivial⟩)))",
+   "model": "service := some .own\nservedAfter := some .suspendedImpositionFinal",
    "same_case_doctrine": [
+    "forfeiture_stays",
     "no_status"
    ],
-   "note": "면소 간주가 당연퇴직의 효력에 영향이 없다는 것이 다툰 점이고 s7의 법리다. 규칙은 이를 따로 묻지 않고 `no_status`에 담았다."
+   "note": "면소 간주가 당연퇴직의 효력에 영향이 없다는 것이 다툰 점이고 s7의 법리다(`forfeiture_stays`). 당연퇴직사유 조항은 이 판결 뒤인 2002. 8. 29. 위헌으로 결정됐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "지방공무원법",
+      "article": "제61조",
+      "quote": "공무원이 제31조 각호의 1에 해당할 때에는 당연히 퇴직한다",
+      "file": "kr/지방공무원법/법률.md",
+      "promulgation": "1427"
+     },
+     {
+      "law": "지방공무원법",
+      "article": "제31조 제5호",
+      "quote": "형의 선고유예를 받은 경우에 그 선고유예기간중에 있는 자",
+      "file": "kr/지방공무원법/법률.md",
+      "promulgation": "1427"
+     }
+    ]
+   }
   }
  ]
 }

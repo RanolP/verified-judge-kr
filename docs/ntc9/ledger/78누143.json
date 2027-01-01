@@ -161,7 +161,11 @@
    "doctrines_used": [
     "individual_notice"
    ],
-   "assessments": []
+   "assessments": [],
+   "note": "\"외 2인\"은 수증자들이다. 연대납세의무자라도 각자에게 고지해야 한다는 법리는 연대관계가 없는 납세의무자에게는 더욱 선다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

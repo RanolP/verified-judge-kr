@@ -183,7 +183,10 @@
    "model": "scheme := some .school\nschoolRole := some .clerk\npart := some .whole\nreason := some .sentence\npenalty := some .imprisonment\nfinal := some true\nleftBySentence := some false",
    "same_case_doctrine": [
     "school_clerk"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

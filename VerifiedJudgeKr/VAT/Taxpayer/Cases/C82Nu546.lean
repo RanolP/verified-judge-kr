@@ -27,30 +27,24 @@ namespace I1
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
 structure Findings (w : World) : Prop where
   /-- [s8] 원문: "원고가 고철을 수집하여 인천제철공업주식회사에 도합 금 2,909,472,810원 상당의 고철을 납품 매도함에 있어서 그 납품명의를 사단법인 국민문고 북부지부의 명의를 빌어서 거래하였다" -/
-  f1 : w.supplier = some .underOtherName
+  f1 : w.supplier = some .borrowedName
   /-- [원심 서울고등법원 1982-11-17 선고 82구117 · a8] 원문: "원고는 그 주소지에서 ○○사라는 상호로 고물상을 경영하는 개인사업자"
   상급심이 수긍함: [s8] "원심의 증거취사나 사실인정에 소론과 같은 위법이 있다고 할 수 없다" -/
   f2 : w.runsSameLine = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s9] 원문: "위 거래는 실질상 및 사실상 원고에게 귀속된다" -/
-  a1 : w.substantivelyOwn
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : Liable w := by
-  exact Or.inl ⟨Supplies.substance hf.f1 ha.a1, InBusiness.sameLine hf.f2⟩
+theorem holding (w : World) (hf : Findings w) : Liable w := by
+  exact Or.inl ⟨Supplies.borrowed hf.f1, InBusiness.sameLine hf.f2⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    supplier := some .underOtherName
-    substantivelyOwn := True
+    supplier := some .borrowedName
     runsSameLine := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

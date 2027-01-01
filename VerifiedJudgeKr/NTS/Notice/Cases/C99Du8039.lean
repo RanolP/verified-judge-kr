@@ -28,12 +28,12 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s16] 원문: "결정전통지서에는 그 부족한 부분이 보완기재되어 있다" -/
-  f1 : (⟨.predecision, [.statement]⟩ : Doc) ∈ w.priorDocs
+  f1 : .priorDoc .predecision [.statement] ∈ w.cureFacts
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorDocs := [(⟨.predecision, [.statement]⟩ : Doc)] }
+    cureFacts := [.priorDoc .predecision [.statement]] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

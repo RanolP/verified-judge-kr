@@ -116,8 +116,9 @@
     {
      "name": "f4",
      "src": "s7",
-     "quote": "트랙타와 트레일러가 1983.5.6. 및 5.24. 각 소외인에게 경락된 사실",
-     "prop": "w.heldAtClosure = some true"
+     "quote": "위 소외 회사의 잔존재화의 일부인 트랙타와 트레일러가 1983.5.6. 및 5.24. 각 소외인에게 경락된 사실",
+     "prop": "w.heldAtClosure = some true",
+     "note": "폐업(1982. 12. 31.) 뒤에 그 회사의 물건으로 경락됐으니 폐업 때 남아 있었다는 사실만 말한다. 법 제6조 제4항의 공급으로 의제되는지는 옮기지 않는다"
     },
     {
      "name": "f5",
@@ -136,7 +137,22 @@
    "status": "proved",
    "model": "business := some .otherTaxable\nclosedOn := some 19821231\ndate := 19821231\nheldAtClosure := some true\nobject := some .movable\ncontractedOn := some 19830506",
    "same_case_doctrine": [],
-   "note": "공급의 원인(경락)은 1983. 5. 6.로 폐업일(1982. 12. 31.) 뒤다. 두 경락일 가운데 이른 날을 옮겼다."
+   "note": "공급의 원인(경락)은 1983. 5. 6.로 폐업일(1982. 12. 31.) 뒤다. 두 경락일 가운데 이른 날을 옮겼다. 경매절차가 폐업 전에 시작됐다는 주장(s7)이 있었으나, 상대방과 가액이 정해지는 때는 경락이므로 경락일을 적었다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제4항",
+      "quote": "사업자가 사업을 폐지하는 때에 잔존하는 재화는 자기에게 공급하는 것으로 본다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "cause_before_closure"
+   ]
   }
  ]
 }

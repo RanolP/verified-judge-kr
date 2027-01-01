@@ -144,7 +144,7 @@
    "same_case_doctrine": [],
    "partial": {
     "goal": "Drawer w → w.conspired",
-    "proof": "intro h\nsimpa [Drawer, hf.f1] using h"
+    "proof": "intro h\nsimp [Drawer, hf.f1] at h\nexact h.1"
    }
   }
  ]

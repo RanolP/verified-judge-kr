@@ -102,10 +102,14 @@
    "model": "penaltyNotifiedAfterTransfer := some true",
    "status": "proved",
    "goal": "¬ SecondaryLiable w",
-   "proof": "intro h\nexact absurd (hf.f1.symm.trans h) (by decide)",
+   "proof": "intro h\nexact h.1 hf.f1",
    "same_case_doctrine": [
     "secondTierFixed"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s9의 결론이 \"가산세 및 그에 대한 가산금에 대하여는 원고에게 제2차 납세의무를 지울 수 없다\"이고 목표가 바로 그것이다."
+   }
   }
  ]
 }

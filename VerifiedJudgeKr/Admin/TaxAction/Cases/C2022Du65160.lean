@@ -43,8 +43,8 @@ structure Findings (w : World) : Prop where
   /-- [s25] 원문: "당초 처분 액수를 초과하여 증액된 부분" -/
   f2 : w.secondRaises = some true
 
-theorem holding (w : World) (hf : Findings w) : Reviewable w := by
-  exact .increase hf.f1 (.stated hf.f2)
+theorem holding (w : World) (hf : Findings w) : Reviewable w ∧ Barred { w with act := some (.determination .first) } := by
+  exact ⟨.increase hf.f1 (.stated hf.f2), .absorbed rfl (.stated hf.f2)⟩
 
 #assert_no_extra_axioms holding
 
@@ -72,7 +72,7 @@ namespace I3
 이 판결이 스스로 세운 법리로 증명함: raised_item
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s29] 원문: "감액경정결정 중" -/
   f1 : w.act = some (.determination .second)
@@ -82,9 +82,11 @@ structure Findings (w : World) : Prop where
   f3 : w.secondLowers = some true
   /-- [s29] 원문: "일부 증액된 부분만을 분리하여 다투는 것" -/
   f4 : w.onlyRaisedItem = some true
+  /-- [s23] 원문: "2005년 제1기 부가가치세에 관한 이 사건 경정처분" -/
+  f5 : w.tax = some .vat
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  exact .raisedItemOfDecrease hf.f1 hf.f2 (.stated hf.f3) hf.f4
+  exact .raisedItemOfDecrease .vat hf.f5 rfl hf.f1 hf.f2 (.stated hf.f3) hf.f4
 
 #assert_no_extra_axioms holding
 
@@ -94,10 +96,11 @@ def model : World :=
     act := some (.determination .second)
     secondForm := some .correction
     secondLowers := some true
-    onlyRaisedItem := some true }
+    onlyRaisedItem := some true
+    tax := some .vat }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

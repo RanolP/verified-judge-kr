@@ -115,28 +115,59 @@
      "quote": "퇴직급여청구를 하지 아니하고 있다가 1989.5.22. 비로소 그 청구를 한 이 사건에 대하여 비록 원고가 1987.3.25 그 파면처분무효확인청구의 소를 제기하였다",
      "prop": "w.acts = some [.expulsionNullitySuit 19870325, .claim 19890522]",
      "note": "s10이 말하는 권리자의 행위 전부다. \"비로소\"라고 하므로 그 전의 급여청구는 없다."
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
+     "name": "f3",
      "src": "s10",
-     "quote": "파면처분을 받고도 퇴직급여청구를 하지 아니하고 있다가",
-     "prop": "w.right = some (.abstract .onExit)",
-     "note": "다툼 없는 전제이고 추론이다. 판결은 급여를 \"퇴직급여\"라고만 적고 개시연령 요건이 있는지 말하지 않는다. 급여의 종류는 다투어지지 않았고 법원이 퇴직 때부터 시효가 진행하는 급여로 다룬 데서 `onExit`라고 미루어 적었다. 법원이 급여의 종류를 판단한 것이 아니다."
+     "quote": "위 퇴직급여청구권",
+     "prop": "w.right = some (.abstract .retirement)",
+     "note": "문제된 권리가 공무원연금법의 퇴직급여를 받을 권리라는 것만 옮겼다. 급여사유가 언제 생기는지는 규칙이 조문에서 끌어낸다."
+    },
+    {
+     "name": "f4",
+     "src": "s10",
+     "quote": "원고가 공무원으로 근무하던 중 1983.11.15. 파면처분을 받고도",
+     "prop": "w.scheme = some .civil"
     }
    ],
+   "assessments": [],
    "goal": "Expired w",
    "doctrines_used": [
     "nullity_suit"
    ],
    "status": "proved",
-   "proof": "refine ⟨19831115, by simp [AccruedOn, ha.a1, hf.f1, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩\nsimp [Act.exerciseDate, Late, fiveYearsAfter]",
-   "model": "exit := some (.actual 19831115)\nacts := some [.expulsionNullitySuit 19870325, .claim 19890522]\nright := some (.abstract .onExit)",
+   "proof": "refine ⟨19831115, by simp [AccruedOn, hf.f1, hf.f3, hf.f4, Exit.date], _, hf.f2, Or.inl ⟨.claim 19890522, by simp, _, rfl⟩, ?_⟩\nsimp [Act.exerciseDate, Late, fiveYearsAfter]",
+   "model": "scheme := some .civil\nexit := some (.actual 19831115)\nacts := some [.expulsionNullitySuit 19870325, .claim 19890522]\nright := some (.abstract .retirement)",
    "note": "다툰 점은 파면처분무효확인의 소가 시효를 중단시키는지이고, 이 판결이 세운 법리로 증명했다.",
    "same_case_doctrine": [
     "nullity_suit"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "공무원연금법",
+      "article": "제81조 제1항",
+      "quote": "장기급여에 있어서는 5년간 이를 행사하지 아니할 때에는 시효로 인하여 소멸한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "3735"
+     },
+     {
+      "law": "공무원연금법",
+      "article": "제48조 제1항",
+      "quote": "공무원이 20년미만 재직하고 퇴직한 때에는 퇴직일시금을 지급한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "3586"
+     },
+     {
+      "law": "공무원연금법",
+      "article": "제46조 제1항",
+      "quote": "공무원이 20년이상 재직하고 퇴직한 때에는 사망할 때까지 퇴직연금을 지급한다",
+      "file": "kr/공무원연금법/법률.md",
+      "promulgation": "3586"
+     }
+    ]
+   }
   }
  ]
 }

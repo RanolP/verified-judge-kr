@@ -141,9 +141,10 @@
     },
     {
      "name": "f2",
-     "src": "s15",
-     "quote": "원고들을 납세의무자로 명시하지 아니한 과세결정 및 고지서의 발부",
-     "prop": "w.noticeNamesPlaintiff = some false"
+     "src": "s11",
+     "quote": "납세의무자를 소외 조송미 외 2인이라고 표시하여",
+     "prop": "w.noticeAddressee = some .countedOnly",
+     "note": "원고들은 \"외 2인\"에 해당한다고 보아 과세관청이 체납을 이유로 압류한 두 사람이다(s11)."
     }
    ],
    "assessments": [],
@@ -153,10 +154,13 @@
    "doctrines_used": [
     "taxpayer_notice"
    ],
-   "model": "tax := some .gift\nnoticeNamesPlaintiff := some false",
+   "model": "tax := some .gift\nnoticeAddressee := some .countedOnly",
    "same_case_doctrine": [
     "taxpayer_notice"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

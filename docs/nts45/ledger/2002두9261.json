@@ -144,7 +144,11 @@
    "proof": "exact ⟨hf.f1, Or.inl hf.f2⟩",
    "doctrines_used": [
     "new_plea"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점에서 파기한 이유와 결론은 경정청구 때 주장하지 않은 사유를 거부처분 취소소송에서 주장할 수 있다는 것뿐이다(s11·s12). 상속재산가액이 실제로 잘못됐는지는 환송 뒤에 심리한다"
+   }
   }
  ]
 }

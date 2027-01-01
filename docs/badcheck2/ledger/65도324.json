@@ -78,24 +78,25 @@
     {
      "name": "f3",
      "src": "s5",
-     "quote": "위 범죄는 1963.12.14. 공포시행된 일반사면령에 의하여",
+     "quote": "1963.12.14. 공포시행된 일반사면령",
      "prop": "w.amnestyOn = some 19631214"
     }
    ],
    "assessments": [],
    "doctrines_used": [
-    "amnesty_by_issue_date",
-    "complete_at_issue"
+    "amnesty_by_issue_date"
    ],
-   "note": "결론을 \"undetermined\"에서 \"면소 사유가 있다\"로 고쳤다(법원은 사면되었다고 판단하고 파기했다). 발행 사실(f2)은 공소사실에 적힌 것이다. 사면은 유무죄가 아니라 공소사실의 죄를 기준으로 정하고, 법원도 그 날짜를 그대로 썼다. \"3. 10.경\"이어서 사면령 전이라는 것만 옮겼다. 일반사면령(각령 제1678호)의 원문은 확인하지 못했다. 같은 사면령을 1963년의 부정수표 발행에 적용한 64도669를 근거로 삼았다.",
+   "note": "발행 사실(f2)은 공소사실에 적힌 것이다. 사면은 유무죄가 아니라 공소사실의 죄를 기준으로 정하고, 법원도 그 날짜를 그대로 썼다. \"3. 10.경\"이어서 사면령 전이라는 것만 옮겼다. 일반사면령(각령 제1678호)의 원문은 확인하지 못했다. 그 사면령이 부정수표를 발행한 죄를 사면 대상으로 했다는 것은 다른 사건에 적용한 64도669에 기댄다.",
    "model": "charge := .oldShort\nactDate := some 19630310\namnestyOn := some 19631214",
    "status": "proved",
    "same_case_doctrine": [
-    "amnesty_by_issue_date",
-    "complete_at_issue"
+    "amnesty_by_issue_date"
    ],
    "goal": "Amnestied w",
-   "proof": "obtain ⟨a, ha', hlt⟩ := hf.f2\nexact ⟨by simp [hf.f1], by simp [hf.f1], a, 19631214, ha', hf.f3, hlt⟩"
+   "proof": "obtain ⟨a, ha', hlt⟩ := hf.f2\nexact ⟨Or.inl hf.f1, a, 19631214, ha', hf.f3, hlt⟩",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "천막 등 외부와 차단되는 시설을 갖추고 있지 않았던 사실" -/
   f3 : w.enclosed = some false
 
-theorem holding (w : World) (hf : Findings w) : ¬ Violation w := by
-  simp [Violation, SecondOffice, hf.f1, hf.f3]
+theorem holding (w : World) (hf : Findings w) : ¬ w.officeDespite → ¬ Violation w := by
+  intro hs
+  simp [Violation, SecondOffice, hf.f1, hf.f3, hs]
 
 #assert_no_extra_axioms holding
 

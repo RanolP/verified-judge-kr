@@ -20,12 +20,12 @@ namespace I1
 ## 쟁점 2003두1905-1 — 보정용
 
 법원의 결론: 매입세액을 공제하지 않는다
-[s16] 원문: "원심판결에는 사실과 다른 세금계산서에 관한 법리를 오해하여"
+[s15] 원문: "위 세금계산서에 의한 매입세액은 매출세액에서 공제되어서는 아니 된다 할 것이다"
 
 이 판결이 스스로 세운 법리로 증명함: wrong_period
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
   /-- [s15] 원문: "그 과세기간이 경과한 후에 서울지방국세청장의 세무조사과정에서" -/
   f1 : w.issuedAfterPeriod = some true
@@ -33,10 +33,12 @@ structure Findings (w : World) : Prop where
   f2 : w.supplyPeriod = some 19981
   /-- [s15] 원문: "1998년 제1기에 세금계산서의 수수 없이 원교희로부터 경유를 공급받아" -/
   f3 : w.supplyYear = some 1998
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f4 : w.issuedByNext10th = none
 
 theorem holding (w : World) (hf : Findings w) : WrongPeriod w ∧ ¬ ProvisoExcused w := by
   refine ⟨Or.inl hf.f1, ?_⟩
-  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, hf.f1, hf.f3]
+  simp [ProvisoExcused, MistakeExcused, LateIssueExcused, SamePeriodConfirmed, IssueSpecialExcused, hf.f1, hf.f4]
 
 #assert_no_extra_axioms holding
 
@@ -48,7 +50,7 @@ def model : World :=
     supplyYear := some 1998 }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

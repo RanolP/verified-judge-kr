@@ -20,12 +20,12 @@ namespace I1
 ## 쟁점 2014다12270-1 — 보정용
 
 법원의 결론: 문제된 급여분을 감액할 수 없다
-[s13] 원문: "2009. 4.분부터 2009. 12.분까지의 퇴직연금은 급여를 제한할 근거가 없다"
+[s13] 원문: "위 입법의 공백 기간에 이행기가 도래한 퇴직수당과 2009. 4.분부터 2009. 12.분까지의 퇴직연금은 급여를 제한할 근거가 없다"
 
-이 판결이 스스로 세운 법리로 증명함: installments_after_2010
+이 판결이 스스로 세운 법리로 증명함: old_text_expired
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (6개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (5개) -/
 structure Findings (w : World) : Prop where
   /-- [s11] 원문: "△△중학교에서 사립학교 교직원으로 재직하던 중" -/
   f1 : w.scheme = some .school
@@ -33,15 +33,14 @@ structure Findings (w : World) : Prop where
   f2 : w.part = some .whole
   /-- [s12] 원문: "공무원연금법 및 사립학교교직원 연금법의 해당 조항과 이 사건 부칙조항에 따라 원고에 대하여" -/
   f3 : w.reason = some .sentence
-  /-- [s13] 원문: "2009. 4.분부터 2009. 12.분까지의 퇴직연금" -/
-  f4 : w.dueFrom = some 200904
-  /-- [s13] 원문: "2009. 4.분부터 2009. 12.분까지의 퇴직연금" -/
-  f5 : w.dueTo = some (.until_ 200912)
+  /-- [s13] 원문: "위 입법의 공백 기간에 이행기가 도래한 퇴직수당과 2009. 4.분부터 2009. 12.분까지의 퇴직연금" -/
+  f4 : ∃ a b, w.dueFrom = some a ∧ w.dueTo = some (.until_ b) ∧ 200904 ≤ a ∧ a ≤ b ∧ b ≤ 200912
   /-- [s12] 원문: "제1심 소송 계속 중에 신법 제64조 제1항 제1호, 사립학교교직원 연금법 제42조 제1항과 사립학교교직원 연금법(2009. 12. 31. 법률 제9908호) 부칙 제1조에 대하여 위헌법률심판 제청신청을 하였으나 기각되자, 2013. 6. 12. 위 조항들의 위헌확인을 구하는 헌법소원심판을 청구하였고" -/
   f6 : w.suitStage = some .pending
 
 theorem holding (w : World) (hf : Findings w) : NowhereReduced w := by
-  exact nowhereReduced_2009 w hf.f6 hf.f3 (by simp [Governs, hf.f1, hf.f2]) hf.f4 hf.f5 (by decide) (by decide) (by decide)
+  obtain ⟨a, b, ha, hb, h1, h2, h3⟩ := hf.f4
+  exact nowhereReduced_2009 w hf.f6 hf.f3 (by simp [Governs, hf.f1, hf.f2]) ha hb (Nat.le_trans (by decide) h1) h2 h3
 
 #assert_no_extra_axioms holding
 
@@ -56,7 +55,7 @@ def model : World :=
     suitStage := some .pending }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

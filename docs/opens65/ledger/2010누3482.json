@@ -315,15 +315,18 @@
      "note": "판결이 말하는 유족연금 청구는 이것 하나다. \"2.경\"을 그 달 안으로 적었다."
     }
    ],
-   "goal": "Expired w",
    "doctrines_used": [
     "accrual_survivor"
    ],
-   "status": "proved",
-   "proof": "obtain ⟨d, hd, h1, h2⟩ := hf.f3\nrefine ⟨19760708, by simp [AccruedOn, hf.f1, hf.f2], _, hd, Or.inl ⟨_, List.mem_singleton.mpr rfl, _, rfl⟩, ?_⟩\nintro x hx e he\nsimp at hx\nsubst hx\nsimp [Act.exerciseDate] at he\nsubst he\nexact Nat.lt_of_lt_of_le (by decide) h1",
+   "status": "unproved",
    "model": "right := some (.abstract .survivor)\ndiedOn := some 19760708\nacts := some [.claim 20090215]",
-   "note": "시효의 완성(s45)만 증명했다. 권리남용이 아니라는 판단(s49)은 다툰 점에 대한 평가여서 이 증명에 들어 있지 않다.",
-   "same_case_doctrine": []
+   "note": "결론 barred는 이 하급심 판결의 결론일 뿐이고 상고심에서 깨졌다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "unproved_kind": "other",
+   "unproved_reason": "이 판결은 대법원 2013. 7. 25. 선고 2011두13309 판결로 파기됐다. 대법원은 f2(1976. 7. 8. 사망)의 바탕인 가족관계등록부의 추정이 유지될 수 없고, 시효의 기산점인 사망일은 시효의 이익을 주장하는 피고가 증명해야 하는데 사망일을 알 자료가 없으므로 시효가 완성됐다고 할 수 없다고 했다. 사망일을 사실로 둔 예전 증명(Expired w)은 배척된 인정에 기댄 것이어서 내렸다."
   },
   {
    "id": "2010누3482-2",
@@ -364,7 +367,7 @@
    "note": "시효기간이 지난 것은 쟁점 1과 같은 전제에서 나온다.",
    "same_case_doctrine": [],
    "unproved_kind": "other",
-   "unproved_reason": "순환: 시효 완성 주장이 권리남용인지가 다툰 점이고, 규칙의 `¬ abuse`는 이에 대한 법원의 평가 그대로여서 전제로 쓰지 않았다."
+   "unproved_reason": "순환: 시효 완성 주장이 권리남용인지가 다툰 점이고, 규칙의 `¬ abuse`는 이에 대한 법원의 평가 그대로여서 전제로 쓰지 않았다. 이 판결은 대법원 2011두13309로 파기됐다(사망일을 1976. 7. 8.로 본 전제가 깨졌다)."
   }
  ]
 }

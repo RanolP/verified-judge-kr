@@ -34,8 +34,13 @@ structure Findings (w : World) : Prop where
   /-- [s46] 원문: "원고는 2015. 4. 3.에 이르러 2015. 3. 30.자로 명예전역 선발이 취소되었다는 처분통지서를 송달받았다" -/
   f4 : ∀ r, w.eEntered = some r → 20150403 ≤ r
 
-theorem holding (w : World) (hf : Findings w) : ¬ EffectiveBy w := by
-  rintro ⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩
+/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
+structure Assessments (w : World) : Prop where
+  /-- [s15] 원문: "이 사건 처분은 문서로 해야 한다는 원심판단은 정당하다" -/
+  a1 : ¬ w.otherMode
+
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ EffectiveBy w := by
+  rintro (⟨_, a, ha, ⟨r, ⟨_, hr⟩ | ⟨_, hr⟩, hra⟩ | ⟨hp, _⟩⟩ | ⟨ho, _⟩)
   · rw [hf.f3] at ha
     rw [hf.f1] at hr
     cases ha
@@ -45,6 +50,7 @@ theorem holding (w : World) (hf : Findings w) : ¬ EffectiveBy w := by
     cases ha
     exact absurd (Nat.le_trans (hf.f4 r hr) hra) (by decide)
   · exact hf.f2 hp
+  · exact ha.a1 ho
 
 #assert_no_extra_axioms holding
 
@@ -55,8 +61,8 @@ def model : World :=
     delivery := some .paper
     asOf := some 20150331 }
 
-theorem consistent : Findings model := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
+theorem consistent : Findings model ∧ Assessments model := by
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

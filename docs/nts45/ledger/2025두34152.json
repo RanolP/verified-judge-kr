@@ -161,29 +161,48 @@
     {
      "name": "f1",
      "src": "s22",
-     "quote": "원고가 실질적으로 운영하던 판시 10개 회사들의 돈을 횡령하였다는 업무상횡령 범행으로 기소되어 형사재판에서 부패재산몰수법 제6조 제1항 등에 따라 횡령금을 추징하는 내용의 유죄판결을 선고받아 그 판결이 그대로 확정된 사실, 위 업무상횡령 범행과 관련하여 원고의 예금채권 등에 대한 추징보전명령 및 위 형사판결 확정에 따른 본압류 이전이 각기 이루어져 추징금의 납부가 완료되었고 피해자인 위 회사들의 청구로 환부 결정이 내려진 사실",
-     "prop": "w.event = .embezzlementRepaid",
-     "note": "원심이 인정한 사실이고 대법원이 s23에서 원심 판단을 수긍했다. 횡령금이 부패재산몰수법 제6조에 따라 추징되어 피해 회사들에 환부된 사실이다. (검토: 어휘 .embezzlementRepaid가 말하는 \"법인의 실질적 경영자의 횡령\"까지 구절이 담도록 구절 앞부분을 넓혔다.)"
+     "quote": "추징보전명령 및 위 형사판결 확정에 따른 본압류 이전이 각기 이루어져 추징금의 납부가 완료되었고 피해자인 위 회사들의 청구로 환부 결정이 내려진 사실",
+     "prop": "w.event = .embezzlementRestored",
+     "note": "부패재산몰수법 제6조에 따른 추징이라는 점은 같은 문장 앞부분에 있다."
     },
     {
      "name": "f2",
      "src": "s22",
+     "quote": "원고가 실질적으로 운영하던 판시 10개 회사들의 돈을 횡령하였다는 업무상횡령 범행으로 기소되어 형사재판에서 부패재산몰수법 제6조 제1항 등에 따라 횡령금을 추징하는 내용의 유죄판결을 선고받아 그 판결이 그대로 확정된 사실",
+     "prop": "w.controllerInvolved = some true",
+     "note": "원고 자신이 실질적 경영자다."
+    },
+    {
+     "name": "f3",
+     "src": "s22",
      "quote": "소득금액변동통지에 따라 이미 납부한 세액의 감액경정을 청구한 사실",
-     "prop": "w.subject = .tax",
-     "note": "원심 인정사실, s23에서 수긍."
+     "prop": "w.incomeDisposed = some true",
+     "note": "소득금액변동통지는 소득처분을 전제로 한다."
+    },
+    {
+     "name": "f4",
+     "src": "s22",
+     "quote": "소득금액변동통지에 따라 이미 납부한 세액의 감액경정을 청구한 사실",
+     "prop": "w.subject = .tax"
     }
    ],
-   "goal": "¬ SubsequentOk w",
+   "goal": "¬ w.exceptional → ¬ SubsequentOk w",
    "doctrines_used": [
-    "embezzlement"
+    "embezzlement",
+    "embezzlement_restored"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f2\nrefine not_subsequent_of_not_ground w ?_\nsimp [Ground, hf.f1]",
-   "model": "event := .embezzlementRepaid\nsubject := .tax",
-   "note": "법원은 사유 해당만 부정했다(s14·s15의 법리, s22·s23). 청구일·추징금 납부일·환부 결정일의 날짜 구절이 없어 claimDate·eventDate를 옮기지 않았다. 판결문은 경정청구가 '환부 결정 이전에' 있었다고 적는데(s22) 이를 옮길 어휘는 없고 증명에도 쓰지 않았다. 기한 내 신고·결정 여부 구절이 없어 filing·determined도 옮기지 않았다. 제1항(통상의 경정청구)으로 적법한지는 판결문이 다루지 않아 목표를 ¬ Lawful w가 아니라 ¬ SubsequentOk w로 했다.",
+   "proof": "intro hx\napply not_subsequent_of_not_ground\nsimp only [Ground, hf.f1]\nexact fun h => hx (h.2 ⟨hf.f2, hf.f3⟩)",
+   "model": "event := .embezzlementRestored\ncontrollerInvolved := some true\nincomeDisposed := some true",
+   "note": "법원은 사유 해당만 부정했다(s14·s15의 법리, s22·s23). 스스로 지급한 경우의 법리는 2021두35346이 말하지만, 몰수·추징되어 환부된 경우로 넓힌 한 걸음(s15)은 이 판결에만 있다. 날짜 구절이 없어 기간은 다루지 않는다.",
    "same_case_doctrine": [
-    "embezzlement"
-   ]
+    "embezzlement",
+    "embezzlement_restored"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "특별한 사정은 주장도 판단도 없고, 법원이 수긍한 것은 추징·환부가 후발적 사유가 아니어서 거부가 적법하다는 판단이다(s22·s23)"
+   }
   }
  ]
 }

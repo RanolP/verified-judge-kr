@@ -43,7 +43,7 @@ structure Findings (w : World) : Prop where
   /-- [s20] 원문: "원고와 피엠코리아의 연대보증 아래 대출을 받아" -/
   f1 : w.guarantee = true
   /-- [s20] 원문: "2002. 7.경부터 신축 예정인 이 사건 건물의 점포를 임대하였고, 임차인들은 국민은행으로부터 원고와 피엠코리아의 연대보증 아래 대출을 받아" -/
-  f2 : w.guaranteeDate = some 20020701
+  f2 : ∃ d, w.guaranteeDate = some d ∧ 20020101 ≤ d
 
 /-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
 structure Assessments (w : World) : Prop where
@@ -51,8 +51,9 @@ structure Assessments (w : World) : Prop where
   a1 : ¬ w.listedGuarantee
 
 theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ LossDeductible w := by
+  obtain ⟨d, hd, hle⟩ := hf.f2
   intro h
-  exact h.2.1 ⟨hf.f1, ha.a1, 20020701, hf.f2, by decide⟩
+  exact h.2.1 ⟨hf.f1, ha.a1, d, hd, Nat.le_trans (by decide) hle⟩
 
 #assert_no_extra_axioms holding
 

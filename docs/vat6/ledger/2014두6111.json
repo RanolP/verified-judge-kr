@@ -129,7 +129,7 @@
    "old_note": "위탁자인 원고가 공사대금 채무에 갈음하기로 하면서 수탁자에게 상가 등을 이전하고 롯데건설을 우선수익자로 지정하였더라도 수익권은 신탁계약에 의해 원시적으로 채권자에게 귀속되므로 별도의 재화 공급이 존재하지 않는다. 원고가 롯데건설에 재화를 공급하였다고 보아 처분을 적법하다고 한 원심을 법리오해로 파기환송하였다.",
    "goal": "¬ Supplied w",
    "doctrines_used": [
-    "beneficiary_no_supply"
+    "beneficiary_no_supply_payment"
    ],
    "proof": "exact not_supplied_of_cause hf.f1 (by simp [TransferCause])",
    "court_conclusion": "notSupply",
@@ -140,17 +140,30 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s14",
-     "quote": "매각대금을 우선수익자로 지정된 롯데건설에 지급하기로 약정",
-     "prop": "w.cause = some .trustForCreditor"
+     "src": "s15",
+     "quote": "이 사건 신탁계약을 통하여 원고의 롯데건설에 대한 공사대금 채무가 모두 변제되는 것으로 약정",
+     "prop": "w.cause = some .trustForCreditor",
+     "note": "채권자 롯데건설을 우선수익자로 지정했다는 것은 s14에 있다"
     }
    ],
    "assessments": [],
    "status": "proved",
    "model": "cause := some .trustForCreditor",
    "same_case_doctrine": [
-    "beneficiary_no_supply"
-   ]
+    "beneficiary_no_supply_payment"
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "7876"
+     }
+    ]
+   }
   }
  ]
 }

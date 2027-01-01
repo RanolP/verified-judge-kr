@@ -237,7 +237,8 @@
      "name": "a1",
      "src": "s21",
      "quote": "양도소득세까지 포탈하려는 목적에서 비롯되었다고 볼 만한 사정은 발견되지 않는다",
-     "prop": "¬ w.evasionPurposeShown"
+     "prop": "¬ w.evasionPurposeShown",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -253,7 +254,11 @@
    "proof": "intro h\nexact ha.a1 h.2.2.1",
    "same_case_doctrine": [
     "purposeAndAct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20이 위법하다고 한 것은 일반 가산세액을 초과하는 부분이고 목표가 바로 그 부분이 위법하다는 것이다."
+   }
   },
   {
    "id": "2019두58896-2",
@@ -280,7 +285,8 @@
      "name": "a1",
      "src": "s21",
      "quote": "양도소득세까지 포탈하려는 목적에서 비롯되었다고 볼 만한 사정은 발견되지 않는다",
-     "prop": "¬ w.evasionPurposeShown"
+     "prop": "¬ w.evasionPurposeShown",
+     "disputed": true
     }
    ],
    "doctrines_used": [
@@ -296,7 +302,11 @@
    "proof": "intro h\nexact ha.a1 h.2.2.1",
    "same_case_doctrine": [
     "purposeAndAct"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s20이 위법하다고 한 것은 일반 가산세액을 초과하는 부분이고 목표가 바로 그 부분이 위법하다는 것이다."
+   }
   },
   {
    "id": "2019두58896-3",
@@ -343,7 +353,11 @@
    "same_case_doctrine": [],
    "goal": "NomineePaymentExcluded w",
    "proof": "exact ⟨hf.f3, 20160608, hf.f4, by decide⟩",
-   "note": "다툼(소외인 이름으로 낸 세액이 기납부세액인지)만 풀었다. 무신고가산세의 부과요건은 목표에 없다. 규칙의 근거는 같은 사안의 96누6387이고, 원심 이유 가운데 무엇이 부적절했는지(s36)는 대법원이 말하지 않았다."
+   "note": "다툼(소외인 이름으로 낸 세액이 기납부세액인지)만 풀었다. 무신고가산세의 부과요건은 목표에 없다. 규칙의 근거는 같은 사안의 96누6387이고, 원심 이유 가운데 무엇이 부적절했는지(s36)는 대법원이 말하지 않았다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s35·s36이 판단한 것은 소외인 이름으로 신고·납부한 세액이 기납부세액인지뿐이고 목표가 바로 그것이다."
+   }
   }
  ]
 }

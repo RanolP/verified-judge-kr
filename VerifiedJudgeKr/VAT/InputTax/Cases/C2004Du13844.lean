@@ -25,15 +25,17 @@ namespace I1
 이 판결이 스스로 세운 법리로 증명함: land_value
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (2개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
 structure Findings (w : World) : Prop where
   /-- [m2] 원문: "1998. 12. 28. 법률 제5585호로 개정되기 전의 것" -/
   f1 : w.lawBefore = some 5585
   /-- [s13] 원문: "이 사건 잔디수목식재공사와 그린·티·벙커 조성공사 등으로 인하여 골프장 토지의 가격이 5배 이상 상승한 사실" -/
   f2 : w.landValueRaised = some true
+  /-- [판결문 전체] 해당 표기가 없다. -/
+  f3 : w.spenderOwnsLand = none
 
 theorem holding (w : World) (hf : Findings w) : Barred w := by
-  have h : LandCost w := ⟨Or.inr hf.f1, Or.inr (Or.inr hf.f2)⟩
+  have h : LandCost w := ⟨Or.inr hf.f1, by simp [hf.f3], Or.inr (Or.inr hf.f2)⟩
   simp [Barred, h]
 
 #assert_no_extra_axioms holding
@@ -45,7 +47,7 @@ def model : World :=
     landValueRaised := some true }
 
 theorem consistent : Findings model := by
-  refine ⟨?_, ?_⟩ <;> simp [model, World.base]
+  refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

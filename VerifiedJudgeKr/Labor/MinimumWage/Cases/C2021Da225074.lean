@@ -74,8 +74,9 @@ structure Assessments (w : World) : Prop where
   /-- [s33] 원문: "이 사건 소정근로시간 합의가 이 사건 특례조항 등의 적용을 잠탈하기 위한 탈법행위에 해당하여 무효" -/
   a1 : ClauseVoid w
 
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : HoursWrong w := by
-  exact ⟨ha.a1, Or.inl ⟨480, 600, by rw [fallbackDayMin, hf.f1]; rfl, hf.f2, by decide⟩⟩
+theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ w.special → HoursWrong w ∧ fallbackDayMin w = some 480 := by
+  have h : fallbackDayMin w = some 480 := by rw [fallbackDayMin, hf.f1]; rfl
+  exact fun hs => ⟨⟨ha.a1, hs, Or.inl ⟨480, 600, h, hf.f2, by decide⟩⟩, h⟩
 
 #assert_no_extra_axioms holding
 

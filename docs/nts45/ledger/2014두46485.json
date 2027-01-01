@@ -122,10 +122,13 @@
    "status": "proved",
    "proof": "have _ := hf.f3\napply not_subsequent_of_not_ground\nintro hg\nsimp [Ground, hf.f1, hf.f2] at hg",
    "model": "event := .ruling .fraudRevocation\nlevy := .inheritanceOfGift\ndetermined := true",
-   "note": "대법원 판결문에는 날짜·청구인 신고 사실이 없다. 사유(사해행위취소 판결)와 세목(증여받은 재산을 상속재산으로 한 상속의 상속세)만으로 이 판결이 세운 법리(s9)에 따라 사유 불해당이 나온다.",
+   "note": "대법원 판결문에는 날짜·청구인 신고 사실이 없다. 사유(사해행위취소 판결)와 세목(증여받은 재산을 상속재산으로 한 상속의 상속세)만으로 이 판결이 세운 법리(s9)에 따라 사유 불해당이 나온다. [강도 점검] 2012두8151은 명의신탁 증여의제에 관한 것이어서, 상속세에 관한 마지막 한 걸음은 이 판결에만 있다.",
    "same_case_doctrine": [
     "fraud_revocation"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

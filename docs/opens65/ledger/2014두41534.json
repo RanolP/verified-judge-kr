@@ -430,10 +430,14 @@
     },
     {
      "name": "f2",
-     "src": "s17",
-     "quote": "상이연금 수급자인 원고",
+     "src": "b9",
+     "quote": "공무상 질병으로 전역하였고, 상이연금의 수급자로 결정되었다",
      "prop": "w.priorBenefit = some .injuryPension",
-     "note": "제1심도 전역 뒤 상이연금의 수급자로 결정되었다고 인정했다(b9)."
+     "note": "대법원도 \"상이연금 수급자인 원고\"라고 했다(s17).",
+     "accepted": {
+      "how": "undisturbed",
+      "note": "처분의 경위로 다툼 없는 사실이다. 원심이 제1심 이유를 그대로 인용했고(a13) 대법원은 합산 규정의 적용범위만 달리 보았다."
+     }
     },
     {
      "name": "f3",
@@ -452,12 +456,16 @@
    ],
    "model": "service := some .prior\npriorBenefit := some .injuryPension\nappliedOn := some 20121211",
    "note": "파기환송 판결이지만 상이연금 수급자는 합산 대상이 아니라고 판단했다. 이 판결이 세운 법리로 증명된다.",
-   "goal": "¬ Counted w",
+   "goal": "¬ w.injurySpecial → ¬ Counted w",
    "status": "proved",
-   "proof": "intro h\nsimp only [Counted, hf.f1, PriorCounted, hf.f2] at h\nobtain ⟨_, b, hb, hn⟩ := h\ncases hb\nexact hn rfl",
+   "proof": "intro hsp h\nsimp only [Counted, hf.f1, PriorCounted, hf.f2] at h\nobtain ⟨_, b, hb, hn⟩ := h\ncases hb\nexact hsp (hn rfl)",
    "same_case_doctrine": [
     "injury_pensioner"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "가정은 s9의 \"특별한 사정이 없는 한\"뿐이다. s17은 상이연금 수급자라는 것만으로 제23조 제2항이 적용되지 않는다고 했고, 이 원고에게 특별한 사정이 있다는 주장이나 판단은 판결문에 없다."
+   }
   }
  ],
  "lower_sources": [

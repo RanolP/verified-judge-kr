@@ -138,14 +138,22 @@
     "quote": "이 사건 의장등록의 무효를 구하는 청구 부분을 부적법하다 하여 각하한 것은 정당하고"
    },
    "goal": "SuitInadmissible w",
-   "doctrines_used": [
-    "direct_suit"
-   ],
+   "doctrines_used": [],
    "proof": "exact Or.inl hf.f1",
    "model": "directSuit := true",
-   "same_case_doctrine": [
-    "direct_suit"
-   ]
+   "same_case_doctrine": [],
+   "note": "무효심판을 청구할 수 있는 사항의 소는 심결에 대한 것이어야 한다는 조문 문언만으로 선다. 결론은 소 가운데 등록무효를 구하는 청구 부분에 관한 것이다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 특허법(의장법 제75조가 준용)",
+      "article": "제186조 제5항",
+      "quote": "특허심판원에 심판을 청구할 수 있는 사항에 관한 소는 심결에 대한 것이 아니면 이를 제기할 수 없다고 규정",
+      "via": "98후2689 s9"
+     }
+    ]
+   }
   },
   {
    "id": "98후2689-2",

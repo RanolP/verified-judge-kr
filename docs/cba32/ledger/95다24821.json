@@ -259,19 +259,41 @@
     {
      "name": "f4",
      "src": "s27",
-     "quote": "사용자인 피고 법인의 대표자가 그 단체협약의 체결 당사자로서 서명날인한 사실이 없어",
-     "prop": "w.employerSign = some .missing",
-     "note": "총장의 기명날인은 있으나 사용자인 학교법인의 표시가 아니다. 총장에게 체결권한의 위임이 없었다는 구절은 없으므로 employerSigner는 적지 않았다."
+     "quote": "영남대학교 총장 김기동과 전국연합노동조합연맹 영남대학교직원노동조합 위원장 정인성의 기명날인만 있을 뿐 영남대학교를 설립·운영하면서 사무직원 등을 채용하는 사용자인 피고 법인",
+     "prop": "w.employerSigner = some .schoolHead",
+     "note": "사용자 쪽의 기명날인은 총장의 것뿐이고, 사용자는 그 학교를 설립·운영하는 학교법인이다."
     }
    ],
    "assessments": [],
-   "doctrines_used": [],
+   "doctrines_used": [
+    "party_signs"
+   ],
    "status": "proved",
    "goal": "FormDefect w",
-   "proof": "exact Or.inr (Or.inr (Or.inl hf.f4))",
-   "model": "concludedOn := some 19901231\nunionSign := some .nameSeal\nunionSigner := some .representative\nemployerSign := some .missing",
-   "same_case_doctrine": [],
-   "note": "missing은 협약 당사자인 학교법인 명의의 서명·날인이 없다는 뜻이다. 총장의 기명날인은 있었다(s27)."
+   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hf.f4)))))",
+   "model": "concludedOn := some 19901231\nunionSign := some .nameSeal\nunionSigner := some .representative\nemployerSigner := some .schoolHead",
+   "same_case_doctrine": [
+    "party_signs"
+   ],
+   "note": "전에는 사용자 쪽의 서명날인이 없다(missing)고 적었으나, 총장의 기명날인이 사용자의 것인지가 다툰 점이라 그 답을 적은 것이었다. 누가 기명날인했는지만 옮기고, 학교법인은 이사장이 대표한다는 사립학교법 제19조 제1항에서 끌어낸다. 총장이 체결권한을 위임받았다는 주장은 판결문에 없다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "구 노동조합법",
+      "article": "제34조",
+      "quote": "서면으로 작성하여 노사 쌍방이 서명날인하여야 하고",
+      "via": "96누5421 s12"
+     },
+     {
+      "law": "사립학교법",
+      "article": "제19조 제1항",
+      "quote": "이사장은 학교법인을 대표하고",
+      "file": "kr/사립학교법/법률.md",
+      "promulgation": "4226"
+     }
+    ]
+   }
   }
  ]
 }

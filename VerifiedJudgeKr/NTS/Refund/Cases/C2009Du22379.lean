@@ -58,7 +58,7 @@ def model : World :=
     taxYear := some 2001 }
 
 theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, FixedOtherwise]
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base, FixedOtherwise, SuretyFixed]
 
 #assert_no_extra_axioms consistent
 

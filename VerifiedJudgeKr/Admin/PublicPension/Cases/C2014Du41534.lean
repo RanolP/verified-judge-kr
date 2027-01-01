@@ -32,18 +32,19 @@ structure Findings (w : World) : Prop where
   /-- [제1심 서울행정법원 2013-12-12 선고 2013구합57334 · b10] 원문: "군 복무기간에 대한 재직기간 합산신청을 하였다"
   상급심에서 파기·배척되지 않음: 처분의 경위로 다툼 없는 사실이다. 원심이 제1심 이유를 그대로 인용했고(a13) 대법원은 합산 규정의 적용범위만 달리 보았다. -/
   f1 : w.service = some .prior
-  /-- [s17] 원문: "상이연금 수급자인 원고" -/
+  /-- [제1심 서울행정법원 2013-12-12 선고 2013구합57334 · b9] 원문: "공무상 질병으로 전역하였고, 상이연금의 수급자로 결정되었다"
+  상급심에서 파기·배척되지 않음: 처분의 경위로 다툼 없는 사실이다. 원심이 제1심 이유를 그대로 인용했고(a13) 대법원은 합산 규정의 적용범위만 달리 보았다. -/
   f2 : w.priorBenefit = some .injuryPension
   /-- [제1심 서울행정법원 2013-12-12 선고 2013구합57334 · b10] 원문: "2012. 12. 11. 피고에게 군 복무기간에 대한 재직기간 합산신청을 하였다"
   상급심에서 파기·배척되지 않음: 다툼 없는 사실이고 대법원이 달리 보지 않았다. 원심이 제1심 이유를 인용했다(a13). -/
   f3 : w.appliedOn = some 20121211
 
-theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
-  intro h
+theorem holding (w : World) (hf : Findings w) : ¬ w.injurySpecial → ¬ Counted w := by
+  intro hsp h
   simp only [Counted, hf.f1, PriorCounted, hf.f2] at h
   obtain ⟨_, b, hb, hn⟩ := h
   cases hb
-  exact hn rfl
+  exact hsp (hn rfl)
 
 #assert_no_extra_axioms holding
 

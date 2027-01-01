@@ -216,9 +216,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s9",
-     "quote": "실근로시간이 격일로 1일 20시간이라고 인정하였다",
-     "prop": "w.hourKind = some .beyondStatutory"
+     "src": "s26",
+     "quote": "근로기준법 제50조에서 정한 기준근로시간을 초과하는 시간까지 포함하여 실근로시간 전부를 기초로",
+     "prop": "w.hourKind = some .beyondStatutory",
+     "note": "원심이 넣은 시간 가운데 기준근로시간을 넘는 부분이다. 원심이 인정한 실근로시간은 격일로 1일 20시간이다(s9)."
     }
    ],
    "assessments": [],
@@ -226,13 +227,17 @@
    "same_case_doctrine": [
     "beyond_not_payable"
    ],
-   "goal": "HourNotPayable w",
-   "proof": "exact Or.inl hf.f1",
+   "goal": "¬ w.special → HourNotPayable w",
+   "proof": "exact fun hs => Or.inl ⟨Or.inl hf.f1, hs⟩",
    "consistent_proof": null,
    "doctrines_used": [
     "beyond_not_payable"
    ],
-   "note": "1일 20시간 가운데 8시간을 넘는 부분에 관한 결론이다. 이 판결 자신의 법리(s25)로 증명했다."
+   "note": "1일 20시간 가운데 8시간을 넘는 부분에 관한 결론이다. 이 판결 자신의 법리(s25)로 증명했다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 법원은 그 시간은 소정근로시간 수에 포함될 수 없고 최저임금을 그대로 적용할 수 없다고 단서 없이 말했고(s25, s27) 예외 사정은 주장도 판단도 없다."
+   }
   },
   {
    "id": "2018도965-2",
@@ -280,7 +285,10 @@
    "proof": "obtain ⟨m, p, h⟩ := hf.f1\nhave hm := hf.f2 _ h\nrefine ⟨_, h, Or.inr (Or.inl ⟨Or.inl hf.f3, .old, Or.inr hf.f4, ?_⟩)⟩\nsimp only at hm\nsubst hm\nrfl",
    "model": "item := some ⟨.weeklyHoliday, some true, none⟩\ntaxi := some false\nstatedEra := some .old",
    "assessments": [],
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   },
   {
    "id": "2018도965-3",

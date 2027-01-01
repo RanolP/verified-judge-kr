@@ -110,9 +110,10 @@
    "findings": [
     {
      "name": "f1",
-     "src": "s13",
-     "quote": "제2항 단서 제1호의 신호위반으로 인한 업무상과실치상죄",
-     "prop": "w.charge = .injury"
+     "src": "s12",
+     "quote": "피해자에게 상해를 입힌 사실",
+     "prop": "w.charge = .injury",
+     "note": "법원이 인정한 상해 결과. s13도 업무상과실치상죄라고 적는다."
     },
     {
      "name": "f2",
@@ -120,32 +121,40 @@
      "quote": "제2항 단서 제1호의 신호위반",
      "prop": "w.raised = some [.clause .signal]",
      "note": "판결이 해당 여부를 판단한 단서 사유."
+    },
+    {
+     "name": "f6",
+     "src": "s12",
+     "quote": "이 사건 사고 발생 당시 교차로의 차량신호등은 적색이고 횡단보도의 보행등은 녹색이었던 사실, 그런데도 피고인은 횡단보도 정지선에서 정지하지 아니한 채 횡단보도를 통과한 후 교차로에 진입하여 우회전하다가",
+     "prop": "w.redRightTurn = some .crossedOnGreen",
+     "note": "대법원이 기록에서 인정한 사실이다. 신호위반이라는 판단(s13)은 받지 않는다."
     }
    ],
    "assessments": [
     {
-     "name": "a1",
-     "src": "s13",
-     "quote": "피고인은 횡단보도 정지선에서 정지해야 하고 교차로에 진입하여 우회전해서는 아니 됨에도 교차로의 차량용 적색등화를 위반하여 우회전하던 중 이 사건 사고가 발생한 것이고",
-     "prop": "w.signalViolated",
-     "note": "적색 등화에서의 우회전이므로 원자 사실 ranRed(직진·좌회전 진입)로 옮기지 않고 법원의 신호위반 판단으로 받았다."
-    },
-    {
      "name": "a2",
      "src": "s13",
      "quote": "신호위반의 우회전 행위가 사고 발생의 직접적인 원인이 되었다고 봄이 타당하므로",
-     "prop": "w.directCause .signal"
+     "prop": "w.directCause .signal",
+     "disputed": true
     }
    ],
    "goal": "Excluded3 w",
    "doctrines_used": [
-    "direct_cause"
+    "direct_cause_signal",
+    "red_turn_green"
    ],
    "status": "proved",
-   "proof": "exact excluded3_of_clause w .signal ⟨hf.f1, Or.inl ha.a1, ha.a2⟩",
-   "model": "raised := some [.clause .signal]\nsignalViolated := True\ndirectCause := fun _ => True",
-   "note": "결론 문장은 공소기각한 원심이 위법하다는 s14로 잡았다. s12의 인정사실(차량신호 적색, 보행등 녹색, 횡단보도 정지선에서 정지하지 않고 우회전)은 World에 옮길 필드가 없어(ranRed는 직진·좌회전만) 신호위반 여부를 판단 전제 a1으로 받았다. 증명은 판단 전제 둘에 기대므로 약하다.",
-   "same_case_doctrine": []
+   "proof": "exact excluded3_of_clause w .signal ⟨hf.f1, Or.inr (Or.inr hf.f6), ha.a2⟩",
+   "model": "raised := some [.clause .signal]\nredRightTurn := some .crossedOnGreen\ndirectCause := fun _ => True",
+   "note": "결론 문장은 공소기각한 원심이 위법하다는 s14로 잡았다. 2027-01: 신호위반은 법원의 판단 대신 s12의 인정사실(차량신호 적색, 보행등 녹색, 정지하지 않고 우회전)과 규칙 SignalBreach에서 끌어냈다. 직접 원인(a2)은 이 사건에서 다툰 판단을 그대로 받았다.",
+   "same_case_doctrine": [
+    "direct_cause_signal",
+    "red_turn_green"
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

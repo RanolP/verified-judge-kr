@@ -203,11 +203,15 @@ structure World where
   aliveAtDecision : Option Bool
   /-- 심결취소소송(상고심 포함) 중에 디자인권이 소멸했다. -/
   endedDuringSuit : Bool
+  /-- 등록디자인이 유사의장(유사디자인)인데, 그 기본의장권이 심결 전에 존속기간 만료 등으로 소멸했다. 거론되지 않으면 `none`. -/
+  baseEnded : Option Bool
   /-- 실시하는 쪽(적극적 심판은 피청구인, 소극적 심판은 청구인)이 확인대상디자인을 실시한다.
   실시하는 디자인이 확인대상디자인과 같은지를 다툰 쟁점에서는 법원의 결론을 여기 적으면 순환이다. -/
   practises : Option Bool
   /-- 실시하는 쪽이 앞으로 실시하려 한다. `some false`는 그럴 가능성을 인정할 증거가 없다고 한 경우를 포함한다. -/
   plansToPractise : Option Bool
+  /-- 확인대상디자인이 권리범위에 속하지 않는다는 점에 당사자 사이에 다툼이 없다. 거론되지 않으면 `none`. -/
+  targetUndisputed : Option Bool
   /-- [평가] 확인대상디자인을 이 선행디자인에서 쉽게 실시할 수 있다(동일·유사한 경우 포함).
   그 선행디자인이 신규성 상실 예외의 근거가 되었는지는 `GraceApplies`로 본다. -/
   targetFromPrior : Prop
@@ -285,8 +289,10 @@ def World.base : World where
   scopeKind := none
   aliveAtDecision := none
   endedDuringSuit := false
+  baseEnded := none
   practises := none
   plansToPractise := none
+  targetUndisputed := none
   targetFromPrior := False
   oldFreeUseOk := False
   targetFromWellKnown := False
@@ -351,7 +357,7 @@ def BeforeFiling (w : World) : Prop :=
 * [법리] 실제로 인식되었을 필요는 없다(92후377, 2000후3012).
 * [법리] 비밀로 하기로 한 약정·조치 없이 동종업자에게 납품했으면 공지다(81후74, 2000후3012). 약정이 없어도 신의칙상
   비밀을 지킬 의무가 있는 상대에게만 납품했으면 아니다(92후377).
-* [법리] 카탈로그는 제작되었으면 반포된 것으로 본다(90후144, 98후508).
+* [법리 catalog] 카탈로그는 제작되었으면 반포된 것으로 본다(90후144, 98후508).
 * 신문·공보 같은 간행물의 발행과 누구나 보는 웹페이지의 게시는 그것으로 공중에 놓인 것이다.
 * [법리] 비밀을 지킬 의무가 있는 사람들만 보았으면 공지도 반포도 아니다(92후377). 공중에 낸 간행물·웹페이지에는 묻지 않는다. -/
 def Public (w : World) : Prop :=
@@ -373,7 +379,7 @@ def ChannelCounts (w : World) : Prop :=
   | some .online => FiledFrom w 20120928 ∨ w.oldChannelOk
   | none => False
 
-/-- 선행디자인이 제33조 제1항 제1호·제2호의 디자인이다. -/
+/-- 선행디자인이 제33조 제1항 제1호·제2호(옛 의장법 제5조 제1항 제1호·제2호)의 디자인이다. -/
 def PriorArt (w : World) : Prop := BeforeFiling w ∧ ChannelCounts w ∧ Public w
 
 /-- 대상 디자인이 선행디자인과 동일하거나 유사하다(제33조 제1항 제3호). -/
@@ -459,7 +465,7 @@ def EasyCreation (w : World) : Prop :=
 
 /-- 먼저 한 출원이 선출원의 지위를 갖는다(제46조 제3항·제4항).
 * 무효·취하된 출원과 무권리자의 출원은 처음부터 없던 것으로 본다.
-* 포기·거절확정된 출원은 그 출원이 2007. 7. 1. 전이면 지위를 잃지 않고(93후1087, 93후1759; 법률 제11848호 부칙 제16조),
+* [법리 refused_earlier] 포기·거절확정된 출원은 그 출원이 2007. 7. 1. 전이면 지위를 잃지 않고(93후1087, 93후1759; 법률 제11848호 부칙 제16조),
   그 뒤면 잃는다. 협의 불성립으로 거절된 출원은 잃지 않는다. -/
 def EarlierStands (w : World) : Prop :=
   w.earlierNonEntitled ≠ some true ∧ ∃ e, w.earlierFiled = some e ∧
@@ -480,7 +486,7 @@ def EarlierDay (w : World) : Prop :=
 def FirstToFileBar (w : World) : Prop :=
   Covered w ∧ EarlierDay w ∧ EarlierStands w ∧ SameOrSimilar w ∧ w.relatedDesign ≠ some true
 
-/-- 무권리자의 출원이다: 창작자도 승계인도 아니다(제3조 제1항 본문, 제121조 제1항 제1호).
+/-- 무권리자의 출원이다: 창작자도 승계인도 아니다(제3조 제1항 본문, 제121조 제1항 제1호, 옛 제68조 제1항 제2호).
 [법리] 승계인이 출원했으면 출원서에 창작자를 사실과 다르게 적었어도 이 사유가 아니다(2015후1669). -/
 def NotEntitled (w : World) : Prop := ¬ w.filerCreated ∧ w.filerSucceeded = some false
 
@@ -506,25 +512,36 @@ def Standing (w : World) : Prop :=
 /-! ## 권리범위확인심판 (제122조, 옛 의장법 제69조) -/
 
 /-- 확인의 이익이 없다.
-* [법리] 심결 때 이미 소멸한 권리다(2019후10746, 94후1091).
-* [법리] 적극적 심판에서 상대방이 확인대상디자인을 실시하지도 실시하려 하지도 않는다(96후665, 2022후10418).
-* [법리] 소극적 심판의 청구인은 앞으로 실시하려는 디자인도 대상으로 삼을 수 있다(97후3241). 실시도 계획도
+* [법리 scope_alive] 심결 때 이미 소멸한 권리다(2019후10746, 94후1091).
+* [법리 merged_end] 유사의장은 기본의장권과 합체하므로 기본의장권이 기간만료로 소멸하면 함께 소멸한다(94후1091).
+* [법리 scope_practised] 적극적 심판에서 상대방이 확인대상디자인을 실시하지도 실시하려 하지도 않는다(96후665, 2022후10418).
+* [법리 scope_future] 소극적 심판의 청구인은 앞으로 실시하려는 디자인도 대상으로 삼을 수 있다(97후3241, 2014후2849).
+  다만 그 디자인이 권리범위에 속하지 않는다는 점에 다툼이 없으면 이익이 없다(2014후2849). 실시도 계획도
   없다고 인정된 때 이익이 없다는 것은 여기서 거꾸로 추론한 것이다.
 * 2022후10418은 지금 실시하지 않는 것만으로 각하했다. 규칙은 계획까지 없다고 해야 서는 좁은 쪽을 따른다. -/
 def NoScopeInterest (w : World) : Prop :=
   w.scopeKind.isSome = true ∧
-  (w.aliveAtDecision = some false ∨
+  (w.aliveAtDecision = some false ∨ w.baseEnded = some true ∨
+   (w.scopeKind = some .negative ∧ w.targetUndisputed = some true) ∨
    (w.scopeKind = some .positive ∧ w.practises = some false ∧ w.plansToPractise = some false) ∨
    (w.scopeKind = some .negative ∧ w.practises = some false ∧ w.plansToPractise = some false))
 
-/-- [법리] 권리범위확인 심결의 취소소송 중에 디자인권이 소멸하면 소의 이익이 없다(2019후10746). -/
+/-- [법리 scope_interested] 소극적 권리범위확인심판을 청구할 이익이 있다. 청구인이 등록권리자에게서 권리의 대항을 받았거나
+(경고장 등) 그 밖에 손해를 받을 염려가 있는 이해관계인이고(97후3241), 확인대상디자인을 실시하거나 앞으로 실시하려 하며
+([법리 scope_future] 97후3241, 2014후2849), 확인의 이익이 없는 사유(`NoScopeInterest`)가 없다.
+권리자가 청구하는 적극적 심판의 이익은 여기서 정하지 않는다. -/
+def ScopeInterest (w : World) : Prop :=
+  w.scopeKind = some .negative ∧ (w.rightAsserted = true ∨ w.otherInterest) ∧
+  (w.practises = some true ∨ w.plansToPractise = some true) ∧ ¬ NoScopeInterest w
+
+/-- [법리 suit_moot] 권리범위확인 심결의 취소소송 중에 디자인권이 소멸하면 소의 이익이 없다(2019후10746). -/
 def SuitInterestGone (w : World) : Prop := w.scopeKind.isSome = true ∧ w.endedDuringSuit = true
 
 /-- [법리] 등록디자인이 공지디자인과 동일·유사하면 무효심결이 없어도 권리범위를 인정하지 않는다(2002후2037).
 쉽게 창작할 수 있다는 것만으로는 무효로 되기 전에 권리범위를 부인하지 못한다(같은 판결). 그래서 `EasyCreation`은 넣지 않는다. -/
 def ScopeDenied (w : World) : Prop := NoveltyLost w
 
-/-- [법리] 예외 규정의 근거가 된 공지디자인에 기초해서는 자유실시디자인을 주장할 수 없다(2021후10473, 2022후10012). -/
+/-- [법리 grace_free_use] 예외 규정의 근거가 된 공지디자인에 기초해서는 자유실시디자인을 주장할 수 없다(2021후10473, 2022후10012). -/
 def FreeUseBarred (w : World) : Prop := GraceApplies w
 
 /-- [법리] 확인대상디자인이 자유실시디자인이다: 출원 전의 공지디자인이나 널리 알려진 형상에서 쉽게 실시할 수 있다
@@ -545,7 +562,7 @@ def SuitTimely (w : World) : Prop :=
 def SuitLate (w : World) : Prop :=
   ∃ s u, w.served = some s ∧ w.suedOn = some u ∧ dayNum s + 30 < dayNum u ∧ ¬ w.suitExtended
 
-/-- 소가 부적법하다: 심결 없이 무효 자체를 구했거나(제166조 제6항, 98후2689), 기간이 지났거나, 소의 이익이 없다. -/
+/-- 소가 부적법하다: 심결 없이 무효 자체를 구했거나(제166조 제6항, 옛 의장법이 준용한 특허법 제186조 제5항, 98후2689), 기간이 지났거나, 소의 이익이 없다. -/
 def SuitInadmissible (w : World) : Prop := w.directSuit = true ∨ SuitLate w ∨ SuitInterestGone w
 
 /-- 일사부재리에 걸린다(제151조). 각하 심결은 단서로 빠지고, 거절결정 불복 심결은 해당하지 않는다([법리] 91후1731). -/

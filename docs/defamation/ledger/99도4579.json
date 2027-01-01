@@ -96,7 +96,8 @@
      "name": "a1",
      "src": "s9",
      "quote": "전파될 가능성이 있다고 볼 수는 없는 것이다",
-     "prop": "¬ w.spreadLikely"
+     "prop": "¬ w.spreadLikely",
+     "disputed": true
     }
    ],
    "conclusion": {
@@ -112,7 +113,10 @@
    "model": "reach := some .few\nspreadLikely := False",
    "same_case_doctrine": [
     "publicity_spread"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

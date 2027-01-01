@@ -22,10 +22,10 @@ namespace I1
 법원의 결론: 부과제척기간 안의 처분이다(쟁송 특례에 따른 처분 포함)
 [s24] 원문: "이와 같은 원심의 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: ruling_follows, ruling_party
+이 판결이 스스로 세운 법리로 증명함: ruling_cures_notice
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (7개) -/
 structure Findings (w : World) : Prop where
   /-- [s23] 원문: "위 판결이 확정된 날로부터 1년이 경과하기 전에" -/
   f1 : ∃ r, w.rulingFinal = some r ∧ w.assessed ≤ r + 10000
@@ -35,15 +35,16 @@ structure Findings (w : World) : Prop where
   f3 : w.rulingParty = true
   /-- [s23] 원문: "위 각 수유재산을 포함한 전체 상속재산 및 수유재산을 그대로 과세대상으로 보아 이 사건 부과처분을 한 사실" -/
   f4 : w.rulingSamePeriod = true
+  /-- [s23] 원문: "증액된 부분에 대하여 그 고지절차에 하자가 있다는 이유로 취소판결이 선고되어 확정된 사실" -/
+  f5 : w.rulingGround = some .noticeDefect
+  /-- [s10] 원문: "상속인별로 상속재산 점유비율에 해당하는 상속지분과 그에 맞추어 산정한 개별납부세액이 기재된 ‘상속인 또는 수유자별 납부할 상속세액 및 연대납세의무자 명단’을 따로 통지한 사실" -/
+  f6 : w.itemizedNotice = true
+  /-- [s23] 원문: "전체 상속재산 및 수유재산을 그대로 과세대상으로 보아 이 사건 부과처분을 한 사실" -/
+  f7 : w.sameBase = true
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s23] 원문: "위 확정판결의 취지에 따라 적법하게 이루어졌다고 판단하였다" -/
-  a1 : w.followsRuling
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : RulingSpecial w := by
+theorem holding (w : World) (hf : Findings w) : RulingSpecial w := by
   obtain ⟨r, hr, h1⟩ := hf.f1
-  exact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, ha.a1⟩
+  exact ⟨r, hr, h1, hf.f2, hf.f3, hf.f4, Or.inr ⟨hf.f7, Or.inl ⟨hf.f5, hf.f6⟩⟩⟩
 
 #assert_no_extra_axioms holding
 
@@ -54,10 +55,12 @@ def model : World :=
     rulingGranted := true
     rulingParty := true
     rulingSamePeriod := true
-    followsRuling := True }
+    rulingGround := some .noticeDefect
+    itemizedNotice := true
+    sameBase := true }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  exact ⟨⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl⟩, ⟨trivial⟩⟩
+theorem consistent : Findings model := by
+  exact ⟨⟨20000101, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 #assert_no_extra_axioms consistent
 

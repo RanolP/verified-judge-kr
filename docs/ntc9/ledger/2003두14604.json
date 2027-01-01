@@ -146,12 +146,21 @@
     "quote": "그 과세처분은 취소의 대상이 된다고 판단한 것은 정당하고"
    },
    "model": "noticeDate := some 20010914\ntax := some .inheritance\ndueWritten := some 19990131\ndueOrigin := some .earlierNotice",
-   "same_case_doctrine": [],
-   "goal": "DueDateImproper w",
-   "proof": "exact ⟨⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩",
-   "doctrines_used": [],
-   "note": "법정 지정 범위(국세징수법 제11조)를 벗어난 납부기한이라는 데까지 증명한다. 그 흠이 기재 누락과 같은 취소사유라는 마지막 단계는 목표에 넣지 않았다.",
-   "assessments": []
+   "same_case_doctrine": [
+    "past_due_date"
+   ],
+   "goal": "NoCure w → Unlawful w",
+   "proof": "intro h\nexact ⟨.dueDate, .core .dueDate (by decide) (fun hb => by cases hb), Or.inr ⟨rfl, ⟨_, hf.f2, by decide⟩, _, _, _, hf.f1, hf.f3, hf.f4, by decide, by decide, by decide, by decide⟩, h .dueDate⟩",
+   "doctrines_used": [
+    "omission_unlawful",
+    "past_due_date"
+   ],
+   "note": "고지일보다 앞선 납부기한은 국세징수법 제11조의 지정 범위 밖이다. 그런 기재를 납부기한의 누락과 같이 보는 법리는 이 판결에만 있다.",
+   "assessments": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "결론 문장(s13)은 지난 날짜의 납부기한 기재가 위법하여 그 과세처분이 취소의 대상이 된다는 것이고 목표도 같다. 목표 앞의 가정(흠을 메울 사정이 없다)에 해당하는 사정은 주장도 판단도 없다."
+   }
   }
  ]
 }

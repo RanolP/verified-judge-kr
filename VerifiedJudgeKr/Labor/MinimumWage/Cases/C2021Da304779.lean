@@ -113,9 +113,8 @@ structure Findings (w : World) : Prop where
   /-- [s17] 원문: "운전기사의 월 근로일수를 25일 만근(2월은 23일 또는 24일 만근)으로 정하면서" -/
   f2 : w.hourKind = some .extraDay
 
-theorem holding (w : World) (hf : Findings w) : HourNotPayable w := by
-  have _ := hf.f2
-  exact Or.inr (Or.inr (Or.inl hf.f1))
+theorem holding (w : World) (hf : Findings w) : ¬ w.special → HourNotPayable w := by
+  exact fun hs => Or.inl ⟨Or.inr (Or.inr hf.f1), hs⟩
 
 #assert_no_extra_axioms holding
 

@@ -175,7 +175,7 @@
     "proof": "have _ := hf.f1\nintro h\nsimp only [Ground1] at h\nexact ha.a1 h.2"
    },
    "model": "event := .ruling .settlement",
-   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nsimp [FixedOtherwise, model, World.base]",
+   "consistent_proof": "refine ⟨⟨rfl, rfl⟩, ⟨?_⟩⟩\nsimp [FixedOtherwise, SuretyFixed, model, World.base]",
    "doctrines_used": [
     "ruling_meaning"
    ],

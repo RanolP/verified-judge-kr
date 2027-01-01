@@ -210,8 +210,8 @@
     "will_property"
    ],
    "conclusion": {
-    "src": "s22",
-    "quote": "원심판결에 민법 제48조의 법리를 오해한 위법이 있다는 논지는 이유없다"
+    "src": "s20",
+    "quote": "위 망인의 재산상속인들인 원고들에게 상속되었다고 볼 여지가 없다"
    },
    "findings": [
     {
@@ -225,16 +225,34 @@
      "src": "s19",
      "quote": "재단법인 담오장학회를 설립",
      "prop": "w.foundationEstablished = true"
+    },
+    {
+     "name": "f3",
+     "src": "s19",
+     "quote": "가지고 있던 대여금 1,931,346,095원의 채권",
+     "prop": "w.willAsset = some .claim"
     }
    ],
    "assessments": [],
    "status": "proved",
    "goal": "NotInEstate w",
-   "proof": "exact ⟨hf.f1, hf.f2⟩",
-   "model": "byWill := true\nfoundationEstablished := true",
+   "proof": "exact ⟨hf.f1, hf.f2, hf.f3⟩",
+   "model": "byWill := true\nfoundationEstablished := true\nwillAsset := some .claim",
    "same_case_doctrine": [
     "will_property"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "이 쟁점은 유언으로 출연한 대여금채권이 상속재산인지뿐이고(s17~s22) 결론이 상속되지 않았다는 것이다(s20)",
+    "basis_law": [
+     {
+      "law": "민법",
+      "article": "제48조 제2항",
+      "quote": "유언으로 재단법인을 설립하는 때에는 출연재산은 유언의 효력이 발생한 때 즉 출연자가 사망한 때로부터 법인에 귀속한다",
+      "via": "83누578 s17"
+     }
+    ]
+   }
   }
  ]
 }

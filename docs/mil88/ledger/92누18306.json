@@ -122,7 +122,10 @@
    "proof": "refine not_lawful_of_basis w ?_\nsimp [BasisMet, OutOfFieldGround, UnionExempt, hf.f1, hf.f2, hf.f3]",
    "same_case_doctrine": [
     "union"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

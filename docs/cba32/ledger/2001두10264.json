@@ -131,8 +131,14 @@
     {
      "name": "f1",
      "src": "s10",
-     "quote": "원고들은 관리직 4급 사원 또는 3급 대리로서 위와 같이 조합원이 될 수 없는 자로 열거된 직급에 해당하는바",
-     "prop": "w.eligible = some false"
+     "quote": "제6조에서는 특별히 조합원의 범위에 관하여 규정함에 있어 회사의 근로자 중 조합원이 될 수 없는 자로서 5급(관리직, 기술직) 이상 직급 사원 등을 열거하고 있었고",
+     "prop": "w.excluded = some (.gradeUp 5)"
+    },
+    {
+     "name": "f2",
+     "src": "s10",
+     "quote": "이 사건 징계해고 당시 원고들은 관리직 4급 사원 또는 3급 대리로서",
+     "prop": "w.workers = some [.gradeUp 4, .gradeUp 3]"
     }
    ],
    "assessments": [],
@@ -141,12 +147,15 @@
     "same_kind"
    ],
    "status": "proved",
-   "proof": "exact Or.inr hf.f1",
-   "model": "eligible := some false",
-   "note": "원심 인정이고 s11·s14에서 대법원이 정당하다고 했다. 원고들의 직급이 단체협약 제6조에 열거된 직급이라는 사실만 옮겼다. 상고이유 제1점은 규약과 어긋나는 제6조가 유효한지를 다투었고 법원이 유효하다고 했는데, 그 효력 법리와 조합원에 대한 직접 적용 여부는 규칙에 없다. 괄호 안의 부가 판단(조합원이 상시고용인원의 반수에 미치지 못함)은 분모가 동종의 근로자가 아니라 상시고용인원이어서 halfFound로 옮기지 않았다.",
+   "proof": "exact Or.inr (Or.inr ⟨_, _, hf.f1, hf.f2, by simp, by simp⟩)",
+   "model": "excluded := some (.gradeUp 5)\nworkers := some [.gradeUp 4, .gradeUp 3]",
+   "note": "원심 인정이고 s11·s14에서 대법원이 정당하다고 했다. 단체협약 제6조가 뺀 직급과 원고들의 직급만 옮기고, 그 직급에 드는지는 규칙이 비교한다. 상고이유 제1점(규약과 어긋나는 제6조가 유효한지)은 이 쟁점(일반적 구속력) 밖이다. 괄호 안의 부가 판단(조합원이 상시고용인원의 반수에 미치지 못함)은 분모가 동종의 근로자가 아니라 상시고용인원이어서 옮기지 않았다.",
    "same_case_doctrine": [
     "same_kind"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

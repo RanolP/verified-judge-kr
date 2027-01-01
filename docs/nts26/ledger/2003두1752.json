@@ -147,37 +147,66 @@
      "note": "심판결정의 대상은 원고 2에 대한 증여세이고 이 처분은 망인의 양도소득세다(세목이 다르다)."
     },
     {
-     "name": "f7",
-     "src": "s11",
-     "quote": "이 사건 부동산의 양도일(부담부 증여)은 1993. 11. 10.",
-     "prop": "w.regime = some .burdenedGift",
-     "note": "증명에는 쓰지 않는다(1995. 1. 1. 전 기산분 규칙은 Plain을 요구하지 않는다)."
-    },
-    {
      "name": "f8",
      "src": "whole",
      "quote": "",
      "prop": "w.permitValidYear = none"
-    }
-   ],
-   "assessments": [
+    },
     {
-     "name": "a1",
-     "src": "s11",
-     "quote": "이에 대한 양도소득세 확정신고기한은 1994. 5. 31.이고",
-     "prop": "w.filingDue = 19940531",
-     "note": "양도일에 구 소득세법 제100조 제1항을 적용해 법원이 정한 신고기한이다. 사실 문장이 아니어서 판단 전제로 받았다."
+     "name": "f9",
+     "src": "s7",
+     "quote": "망인이 납부할 1993년도 귀속 양도소득세",
+     "prop": "w.incomeYear = some 1993",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
     }
    ],
-   "goal": "Expired w ∧ ¬ RulingSpecial w",
+   "assessments": [],
+   "goal": "Void w",
    "doctrines_used": [
-    "ruling_same_period"
+    "ruling_same_period",
+    "void_after_period"
    ],
    "status": "proved",
-   "proof": "have _ := hf.f7\nrefine ⟨⟨19940601, 5, ?_, ?_, ?_⟩, not_rulingSpecial_of_other_period w hf.f6⟩\n· exact startsOn_filing w 19940531 19940601 hf.f3 (Or.inl hf.f2) (by simp [ReturnTax, hf.f1]) hf.f5 (fun _ => hf.f8) ha.a1 (by decide)\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (by decide) (by decide)\n· rw [hf.f4]\n  decide",
-   "model": "filingDue := 19940531\nassessed := 20020419\nregime := some .burdenedGift",
-   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl⟩⟩",
-   "same_case_doctrine": []
+   "proof": "obtain ⟨hlo, hhi⟩ := incomeStart_any w 1993 19930601 19941215 (by decide) (by decide +kernel)\nrefine ⟨⟨_, 5, .incomeYear 1993 hf.f3 (Or.inl hf.f2) hf.f1 hf.f5 hf.f8 hf.f9 (by decide), ?_, ?_⟩, not_rulingSpecial_of_other_period w hf.f6⟩\n· exact .enumerated hf.f3 (Or.inl hf.f2) (Or.inl hf.f1) (Nat.le_trans (by decide) hlo) (Nat.lt_of_le_of_lt hhi (by decide))\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "model": "incomeYear := some 1993\nassessed := 20020419\nregime := some .burdenedGift",
+   "consistent_proof": "exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩",
+   "same_case_doctrine": [
+    "void_after_period"
+   ],
+   "note": "대법원은 신고기한을 1994. 5. 31.(구 소득세법 제100조 제1항)로 적었지만, 양도인이 양도 3일 뒤 사망했다는 사실(s7)이 있어 상속인의 신고기한(같은 법 제102조 제1항)이면 1994. 5. 13.이다(같은 양도에 관한 2003두9473은 그렇게 보았다). 어느 쪽이든 같은 결론이 나오도록 누가 언제 신고하는 경우든 모두에 대해 증명했고, 법원이 정한 신고기한(옛 a1)은 전제에서 뺐다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제2호",
+      "quote": "소득세ㆍ법인세ㆍ토지초과이득세ㆍ재평가세ㆍ부당이득세ㆍ부가가치세ㆍ증권거래세 및 교육세",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4672"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제100조 제1항",
+      "quote": "당해연도의 다음연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4608"
+     },
+     {
+      "law": "소득세법",
+      "article": "제102조 제1항",
+      "quote": "그 상속인은 그 상속개시일부터 6월이 되는 날",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4608"
+     }
+    ]
+   }
   }
  ]
 }

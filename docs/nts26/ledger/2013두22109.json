@@ -423,13 +423,6 @@
      "prop": "w.noOtherIncome = true"
     },
     {
-     "name": "f7",
-     "src": "s7",
-     "quote": "소외인이 2004년 귀속 종합소득세 과세표준신고서를 2005. 5. 31.까지 제출하지 아니한",
-     "prop": "w.filedInTime = false",
-     "note": "원심 판단 문장 안의 사실 구절. 대법원도 s14에서 신고서를 제출하지 않았더라도 라고 하여 미제출을 전제로 삼았다. 증명에는 쓰지 않는다."
-    },
-    {
      "name": "f8",
      "src": "whole",
      "prop": "w.regime = none"
@@ -439,16 +432,44 @@
      "src": "whole",
      "quote": "",
      "prop": "w.optionOn = none"
+    },
+    {
+     "name": "f10",
+     "src": "s14",
+     "quote": "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날",
+     "prop": "w.incomeYear = some 2004",
+     "note": "신고기한은 규칙(incomeDueOn)이 센다."
+    },
+    {
+     "name": "f11",
+     "src": "s7",
+     "quote": "소외인이 2004년 귀속 종합소득세 과세표준신고서를 2005. 5. 31.까지 제출하지 아니한",
+     "prop": "w.filer = .self",
+     "note": "소득을 얻은 본인의 소득세이고 상속인이 신고하는 소득세가 아니다."
+    },
+    {
+     "name": "f12",
+     "src": "whole",
+     "prop": "w.startShift = none"
+    },
+    {
+     "name": "f13",
+     "src": "whole",
+     "prop": "w.permitValidYear = none"
+    },
+    {
+     "name": "f14",
+     "src": "whole",
+     "prop": "w.rulingFinal = none"
+    },
+    {
+     "name": "f15",
+     "src": "s7",
+     "quote": "2011. 6. 13. 원고에게 이 사건 소득금액변동통지를 한 사실",
+     "prop": "w.noticeToCorp = true"
     }
    ],
    "assessments": [
-    {
-     "name": "a1",
-     "src": "s14",
-     "quote": "소외인에게 2004년 귀속 종합소득세를 부과할 수 있는 날인 2005. 6. 1.부터",
-     "prop": "StartsOn w 20050601",
-     "note": "법원이 기산일을 날짜로 밝혔다. 확정신고기한 2005. 5. 31.은 원심 판단 소개 문장에만 나오므로 기산일을 법원의 판단으로 받았다."
-    },
     {
      "name": "a2",
      "src": "a24",
@@ -458,21 +479,51 @@
      "accepted": {
       "how": "undisturbed",
       "note": "원심이 피고의 10년 주장을 배척한 판단이다. 상고이유와 파기 사유는 무신고라서 7년인지였고(s7, s16) 이 판단은 다투어지지 않았다. 대법원도 5년이 적용된다고 했다(s14)."
-     }
+     },
+     "disputed": false
     }
    ],
    "doctrines_used": [
-    "disposed_income_only"
+    "disposed_income_only",
+    "extinct_no_withholding",
+    "void_after_period"
    ],
    "status": "proved",
-   "model": "assessed := 20110613\nfilingDue := 20050531\ndisposedOn := some 20110613\nnoOtherIncome := true\nfiledInTime := false",
-   "consistent_proof": "refine ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩\n· exact startsOn_filing model 20050531 20050601 rfl (Or.inl rfl) (by simp [ReturnTax, model, World.base]) rfl (fun _ => rfl) rfl (by decide)\n· exact not_fraudEvasion_of_no_act model (by simp [model, World.base])",
+   "model": "assessed := 20110613\nincomeYear := some 2004\ndisposedOn := some 20110613\nnoOtherIncome := true\nfiledInTime := false\nnoticeToCorp := true",
+   "consistent_proof": "exact ⟨⟨rfl, rfl, rfl, rfl, ⟨20110613, rfl, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨fun h => h.1⟩⟩",
    "same_case_doctrine": [
-    "disposed_income_only"
+    "disposed_income_only",
+    "extinct_no_withholding"
    ],
-   "goal": "Expired w",
-   "proof": "have hnf := ha.a2\nobtain ⟨t, ht, hle⟩ := hf.f5\nrefine ⟨20050601, 5, ha.a1, ?_, ?_⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (by decide) ?_ ?_ ?_ ?_\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f8]\n  · exact fun h => h.elim hnf (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => hf.f9, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩\n  · exact Or.inl (by rw [hf.f4]; decide)\n· rw [hf.f4]\n  decide",
-   "note": "원심 a24가 부정행위 포탈이 아님(¬ FraudEvasion)을 채웠다. 대법원 결론에서 거꾸로 뽑은 것이 아니라 원심이 따로 판단한 부분이다. 파기 사유가 된 원심 판단(무신고 7년)은 쓰지 않았다. 다툼은 소득처분에 따른 소득만 있는 자의 신고서 미제출이 무신고인지이고 이는 FilingExcused 규칙(이 판결의 법리)으로 풀었다."
+   "goal": "NoticeUnlawful w",
+   "proof": "obtain ⟨t, ht, hle⟩ := hf.f5\nobtain ⟨hlo, hhi⟩ := incomeStart_self w 2004 20050601 20050615 hf.f11 (by decide)\nrefine ⟨hf.f15, ⟨_, 5, .incomeYear 2004 hf.f3 (Or.inl hf.f2) hf.f1 hf.f12 hf.f13 hf.f10 (by decide), ?_, ?_⟩, not_rulingSpecial_of_none w hf.f14⟩\n· refine .base hf.f3 (Or.inl hf.f2) ?_ (Nat.le_trans (by decide) hlo) ?_ ?_ ?_ ?_\n  · simp [IG, hf.f1]\n  · simp [Plain, hf.f8]\n  · exact fun h => h.elim ha.a2 (not_disposedLong_of_before w t ht (Nat.lt_of_le_of_lt hle (by decide)))\n  · exact not_nonFiling_of_excused w ⟨hf.f1, fun _ => Or.inl hf.f9, Or.inr ⟨⟨t, ht⟩, hf.f6⟩⟩\n  · exact Or.inl (by rw [hf.f4]; decide)\n· rw [hf.f4]\n  exact Nat.le_trans (Nat.add_le_add_right hhi _) (by decide)",
+   "note": "원심 a24가 부정행위 포탈이 아님(¬ FraudEvasion)을 채웠다. 대법원 결론에서 거꾸로 뽑은 것이 아니라 원심이 따로 판단한 부분이다. 파기 사유가 된 원심 판단(무신고 7년)은 쓰지 않았다. 다툼은 소득처분에 따른 소득만 있는 자의 신고서 미제출이 무신고인지이고 이는 FilingExcused 규칙(이 판결의 법리)으로 풀었다. 기산일이라는 판단(옛 a1)은 귀속연도에서 끌어내고 뺐고, 목표를 소득금액변동통지가 위법하다는 데까지 올렸다.",
+   "strength": {
+    "reviewed": "2027-01",
+    "basis_law": [
+     {
+      "law": "국세기본법",
+      "article": "제26조의2 제1항 제3호",
+      "quote": "제1호 및 제2호에 해당하지 아니하는 경우에는 당해 국세를 부과할 수 있는 날부터 5년간",
+      "file": "kr/국세기본법/법률.md",
+      "promulgation": "4810"
+     },
+     {
+      "law": "국세기본법 시행령",
+      "article": "제12조의3 제1항 제1호",
+      "quote": "당해 국세의 과세표준과 세액에 대한 신고기한 또는 신고서 제출기한(이하 \"과세표준신고기한\"이라 한다)의 다음날",
+      "file": "kr/국세기본법/시행령.md",
+      "promulgation": "15968"
+     },
+     {
+      "law": "소득세법",
+      "article": "제70조 제1항",
+      "quote": "그 종합소득과세표준을 당해연도의 다음 연도 5월 1일부터 5월 31일까지",
+      "file": "kr/소득세법/법률.md",
+      "promulgation": "4803"
+     }
+    ]
+   }
   }
  ],
  "lower_sources": [

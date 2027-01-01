@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 민사소송으로 구할 수 없다
 [s12] 원문: "원심의 위와 같은 판단은 정당하고"
 
-이 판결이 스스로 세운 법리로 증명함: special_collection
+이 판결이 스스로 세운 법리로 증명함: rent_collection_state
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,8 +34,9 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "대부계약에 따른 대부료 등의 지급을 구하는 부분" -/
   f3 : w.claim = some .rent
 
-theorem holding (w : World) (hf : Findings w) : CivilBarred w := by
-  exact ⟨Or.inl hf.f1, hf.f2, Or.inr hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : w.special ≠ some true → CivilBarred w := by
+  intro hs
+  exact ⟨hf.f2, Or.inr (Or.inl ⟨hf.f1, hf.f3, hs⟩)⟩
 
 #assert_no_extra_axioms holding
 

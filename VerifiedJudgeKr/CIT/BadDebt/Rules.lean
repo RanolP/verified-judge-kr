@@ -85,19 +85,21 @@ structure World where
   businessRelated : Prop
   /-- [평가] 채권 회수를 늦춘 데 정당한 사유가 있다. -/
   delayJustified : Prop
+  /-- [평가][법리] 대손사유 발생(처분) 당시가 아닌 때를 기준으로 특수관계를 볼 특별한 사정이 있다(2014두2256 s29의 유보). -/
+  relationTimeException : Prop
   /-- [평가] 합병 당시 이미 회수불능이 객관적으로 확정되어 있었다. -/
   confirmedBeforeMerger : Prop
 
 /-- 1999. 1. 1. 이후 최초로 채무보증한 분의 구상채권은 대손금으로 손금에 산입하지 않는다
 (법 제34조 제3항 제1호·제19조의2 제2항 제1호, 법률 제5581호 부칙 제6조 제3항).
-[법리] 예외는 시행령이 열거한 유형에 한한다(2013두17534). -/
+[법리 listed_guarantee] 예외는 시행령이 열거한 유형에 한한다(2013두17534. 구 영 제61조 제4항이 "다음 각호의 채무보증을 말한다"고 정한다). -/
 def GuaranteeExcluded (w : World) : Prop :=
   w.guarantee = true ∧ ¬ w.listedGuarantee ∧ ∃ d, w.guaranteeDate = some d ∧ 19990101 ≤ d
 
-/-- 특수관계가 기준일에도 있다. [법리] 대손사유 발생(처분) 전에 특수관계가 소멸했으면 제외 규정을 적용하지 않는다
-(2012두6247, 2014두2256). -/
+/-- 특수관계가 기준일에도 있다. [법리 relation_time] 대손사유 발생(처분) 전에 특수관계가 소멸했으면 제외 규정을 적용하지 않는다
+(2012두6247, 2014두2256). 뒤의 판결이 "특별한 사정이 없는 한"이라고 유보하므로 다른 때를 기준으로 볼 사정은 `relationTimeException`으로 남긴다. -/
 def RelatedAtEvent (w : World) : Prop :=
-  w.related ∧ ¬ ∃ r e, w.relationEnded = some r ∧ w.eventDate = some e ∧ r < e
+  w.related ∧ (w.relationTimeException ∨ ¬ ∃ r e, w.relationEnded = some r ∧ w.eventDate = some e ∧ r < e)
 
 /-- 특수관계자에게 업무와 관련 없이 지급한 가지급금(법 제28조 제1항 제4호 나목, 제34조 제3항 제2호·제19조의2 제2항 제2호).
 대손금·대손충당금의 제외는 1999. 1. 1. 이후 지급분부터다(법률 제5581호 부칙 제6조 제3항).
@@ -121,7 +123,8 @@ def TaxDeficitBeforeRepeal (w : World) : Prop :=
 def TaxDeficitRepealed (w : World) : Prop :=
   (∃ y, w.fiscalYear = some y ∧ 2013 ≤ y) ∨ (∃ d, w.periodEnd = some d ∧ 20131231 ≤ d)
 
-/-- 대손 사유. -/
+/-- 대손 사유: 법 제34조 제2항·영 제62조 제1항(뒤에 제19조의2 제1항). 부도발생일부터 6월 이상 지난 수표·어음상 채권(제9호)과
+국세결손처분을 받은 채무자에 대한 채권(제10호)은 회수불능을 따로 묻지 않는다. 저당권 설정분의 제외는 `LossDeductible`에 둔다. -/
 def GroundMet (w : World) : Prop :=
   match w.ground with
   | .extinct => w.extinguished
@@ -131,13 +134,14 @@ def GroundMet (w : World) : Prop :=
   | .unspecified => w.confirmedUncollectible
 
 /-- 귀속 사업연도. 청구권 소멸형이 아니면 손금으로 계상한 사업연도의 손금이다(영 제62조 제3항, 제19조의2 제3항).
-[법리] 1998년 이전에도 같다(2001두489, 2002두7227). -/
+[법리 booking] 1998년 이전에도 같다(2001두489, 2002두7227). -/
 def TimingOk (w : World) : Prop := w.ground = .extinct ∨ w.booked = true
 
 /-- 대손금의 본문 요건. -/
 def LossBody (w : World) : Prop := GroundMet w ∧ TimingOk w
 
-/-- 그 법인의 그 사업연도 손금에 산입되는 대손금. -/
+/-- 그 법인의 그 사업연도 손금에 산입되는 대손금. 대손금은 법인이 가진 채권 가운데 회수할 수 없는 것이므로(구 영 제21조, 법 제34조 제2항,
+제19조의2 제1항) 처음부터 없는 채권을 허위로 계상한 것은 들지 않는다. -/
 def LossDeductible (w : World) : Prop :=
   w.fictitious = false ∧ ¬ GuaranteeExcluded w ∧ ¬ AdvanceExcluded w ∧ ¬ MergerExcluded w ∧
   ¬ ((w.ground = .dishonor ∨ w.ground = .taxDeficit) ∧ w.mortgage = true) ∧ LossBody w
@@ -151,6 +155,6 @@ def World.base : World :=
     relationEnded := none, eventDate := none, advanceDate := none, succeededByMerger := false, mergerDate := none, predecessorReserved := false,
     reserveBooked := false, writtenOff := false, financial := false, officeBoundToBookingMethod := false,
     confirmedUncollectible := False, extinguished := False, listedGuarantee := False, related := True,
-    businessRelated := False, delayJustified := False, confirmedBeforeMerger := False }
+    businessRelated := False, delayJustified := False, confirmedBeforeMerger := False, relationTimeException := False }
 
 end VJK.CIT.BadDebt

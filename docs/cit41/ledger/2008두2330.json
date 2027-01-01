@@ -176,7 +176,10 @@
    ],
    "same_case_doctrine": [
     "swap_not_disposal"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

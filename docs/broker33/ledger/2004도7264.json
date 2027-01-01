@@ -149,16 +149,21 @@
     }
    ],
    "assessments": [],
-   "goal": "¬ Violation w",
+   "goal": "¬ w.officeDespite → ¬ Violation w",
    "doctrines_used": [
     "second_office"
    ],
    "status": "proved",
    "model": "charge := some .secondOffice\nsignShown := some true\nenclosed := some false",
-   "proof": "simp [Violation, SecondOffice, hf.f1, hf.f3]",
+   "proof": "intro hs\nsimp [Violation, SecondOffice, hf.f1, hf.f3, hs]",
    "same_case_doctrine": [
     "second_office"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s10이 유보한 특별한 사정은 주장도 판단도 없고, s11의 결론은 이 정도의 시설이 중개업을 영위하는 사무소에 해당하지 않는다는 것뿐이다"
+   },
+   "note": "사무소로 볼 특별한 사정(s10의 유보)이 없다는 조건을 목표에 드러냈다. 그런 사정이 있으면 차단되지 않은 곳도 사무소일 수 있다."
   }
  ]
 }

@@ -22,13 +22,13 @@ namespace I1
 법원의 결론: 문제된 기간 전부를 재직기간에 합산·산입할 수는 없다
 [s25] 원문: "원고가 정년퇴직하여 신청당시 공무원의 지위에 있지 아니함에도 불구하고 이 사건 재직기간의 합산 및 소급재직기간통산신청을 하였음을 이유로 그 각 신청을 반려(거부)한 피고의 처분은 적법하다"
 
-이 판결이 스스로 세운 법리로 증명함: apply_in_office
+이 판결이 스스로 세운 법리로 증명함: apply_in_office, apply_in_office_retro
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s10] 원문: "이를 재직기간에 합산하여줄 것을 신청하였는바" -/
-  f1 : w.service = some .prior
+  /-- [s25] 원문: "이 사건 재직기간의 합산 및 소급재직기간통산신청" -/
+  f1 : w.service = some .prior ∨ w.service = some .retroactive
   /-- [s8] 원문: "퇴직 이후인 1989.3.29. 피고에 대하여" -/
   f2 : w.inOfficeAtApplication = some false
   /-- [s8] 원문: "1988.12.31. 정년퇴직한 사실" -/
@@ -38,12 +38,14 @@ structure Findings (w : World) : Prop where
 
 theorem holding (w : World) (hf : Findings w) : ¬ Counted w := by
   intro h
-  simp only [Counted, hf.f1, PriorCounted, ProperlyApplied, hf.f2] at h
-  rcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩
-  · cases h
-  · rw [hf.f4] at ha
-    cases ha
-    exact absurd h (by decide)
+  rcases hf.f1 with hs | hs
+  · simp only [Counted, hs, PriorCounted, ProperlyApplied, hf.f2] at h
+    rcases h.1.2 with ⟨h, _⟩ | ⟨_, a, ha, h, _⟩
+    · cases h
+    · rw [hf.f4] at ha
+      cases ha
+      exact absurd h (by decide)
+  · simp [Counted, hs, RetroCounted, hf.f2] at h
 
 #assert_no_extra_axioms holding
 

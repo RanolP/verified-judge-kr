@@ -28,17 +28,20 @@ namespace I2
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (1개) -/
 structure Findings (w : World) : Prop where
   /-- [s34] 원문: "그 뜻이 과세처분에 앞서 원고에게 보낸 이 사건 세무조사결과통지에 기재되어 있으므로" -/
-  f1 : (⟨.auditResult, [.auditorNote]⟩ : Doc) ∈ w.priorDocs
+  f1 : .priorDoc .auditResult [.auditorNote] ∈ w.cureFacts
 
-theorem holding (w : World) (hf : Findings w) : PriorCured w .auditorNote := by
-  exact ⟨_, hf.f1, Or.inr rfl, by simp⟩
+theorem holding (w : World) (hf : Findings w) : (∀ i, Lacks w i → i = .auditorNote) → ¬ Unlawful w := by
+  rintro h ⟨i, _, hl, hn⟩
+  have hi := h i hl
+  subst hi
+  exact hn ⟨_, hf.f1, Or.inr rfl, by simp⟩
 
 #assert_no_extra_axioms holding
 
 /-- 위 가정을 모두 만족하는 모델(가정이 서로 모순되지 않음을 보인다). -/
 def model : World :=
   { World.base with
-    priorDocs := [(⟨.auditResult, [.auditorNote]⟩ : Doc)] }
+    cureFacts := [.priorDoc .auditResult [.auditorNote]] }
 
 theorem consistent : Findings model := by
   refine ⟨?_⟩ <;> simp [model, World.base]

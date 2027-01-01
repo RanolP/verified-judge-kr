@@ -107,23 +107,28 @@
     {
      "name": "f2",
      "src": "s9",
-     "quote": "1993. 7. 20. 기간만료로 인하여 소멸함으로써 유사의장인 이 사건 등록의장도 합체의 효과로서 같은 날 소멸되었다",
-     "prop": "w.aliveAtDecision = some false",
-     "note": "소멸일 1993. 7. 20.은 원심결일 1994. 4. 30.(s3)보다 앞선다."
+     "quote": "기본의장인 등록 제56533호 의장이 1993. 7. 20. 기간만료로 인하여 소멸함으로써",
+     "prop": "w.baseEnded = some true",
+     "note": "소멸일은 원심결일 1994. 4. 30.(s3)보다 앞선다. 등록의장이 그 유사1호 의장이라는 것은 s8에 있다."
     }
    ],
    "assessments": [],
    "goal": "NoScopeInterest w",
-   "proof": "exact ⟨by simp [hf.f1], Or.inl hf.f2⟩",
+   "proof": "exact ⟨by simp [hf.f1], Or.inr (Or.inl hf.f2)⟩",
    "doctrines_used": [
-    "scope_alive"
+    "scope_alive",
+    "merged_end"
    ],
    "status": "proved",
-   "model": "scopeKind := some .negative\naliveAtDecision := some false",
-   "note": "유사의장이 기본의장과 함께 소멸한다는 합체의 효과는 규칙에 없어 법원이 말한 소멸을 그대로 옮겼다.",
+   "model": "scopeKind := some .negative\nbaseEnded := some true",
+   "note": "전에는 \"합체의 효과로서 소멸되었다\"는 법원의 판단을 사실로 받았다. 이제는 기본의장이 기간만료로 소멸한 사실만 받고 함께 소멸한다는 것은 법리로 옮겼다. 판례로는 이 판결에만 있다(94후1749은 합체까지만 말한다). 2005년 판 디자인보호법 제40조 제1항 단서도 같은 말을 하지만 1993년 당시의 의장법 문언은 보지 못해 온전한 근거로 세지 않았다.",
    "same_case_doctrine": [
+    "merged_end",
     "scope_alive"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

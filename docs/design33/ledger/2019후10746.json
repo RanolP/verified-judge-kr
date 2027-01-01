@@ -106,14 +106,17 @@
    },
    "goal": "SuitInadmissible w",
    "doctrines_used": [
-    "scope_alive"
+    "suit_moot"
    ],
    "proof": "exact Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)",
    "model": "scopeKind := some .positive\nendedDuringSuit := true",
    "same_case_doctrine": [
-    "scope_alive"
+    "suit_moot"
    ],
-   "note": " 심판의 종류는 본문에 바로 나오지 않아 참조조문(제122조)을 출처로 했다. 본문에서는 s8의 권리범위확인심판 법리를 s9가 이 사건 심결에 적용한 데서 드러난다."
+   "note": "심판의 종류는 본문에 바로 나오지 않아 참조조문(제122조)을 출처로 했다. 본문에서는 s8의 권리범위확인심판 법리를 s9가 이 사건 심결에 적용한 데서 드러난다. 디자인권이 소송 중 소멸한 다른 대법원 판결은 찾지 못했고, 실용신안권·특허권에 관한 같은 판단만 있다.",
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

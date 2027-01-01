@@ -123,7 +123,10 @@
    "same_case_doctrine": [
     "audit_duty",
     "direct_effect"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

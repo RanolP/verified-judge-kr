@@ -23,23 +23,20 @@ namespace I1
 [s20] 원문: "그 구성원에 불과한 원고들에게 부가가치세를 부과한 이 사건 처분이 위법하다고 판단한 결론에 있어서는 정당"
 -/
 
-/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
+/-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (4개) -/
 structure Findings (w : World) : Prop where
-  /-- [s13] 원문: "조합 명의로 일반분양하고" -/
+  /-- [s13] 원문: "조합원에게 분양하고 남은 아파트와 상가를 조합 명의로 일반분양하고" -/
   f1 : w.supplier = some .organization
-  /-- [s13] 원문: "서울특별시 관악구청장으로부터 인가를 받아 설립된 사실" -/
+  /-- [s13] 원문: "제44조의 규정에 의하여 서울특별시 관악구청장으로부터 인가를 받아 설립된 사실" -/
   f2 : w.orgAuthorizedOrRegistered = true
-  /-- [s12] 원문: "1995. 3. 7." -/
+  /-- [s12] 원문: "한양연립재건축조합(이하 '이 사건 주택조합'이라 한다)은 1995. 3. 7." -/
   f3 : w.orgEstablished = some 19950307
+  /-- [s13] 원문: "구 주택건설촉진법(2003. 5. 9. 법률 제6916호 주택법으로 전문 개정되기 전의 것, 이하 '주택건설촉진법'이라 한다) 제44조의 규정에 의하여" -/
+  f4 : w.orgKind = some .rebuildUnion
 
-/-- 법원의 판단을 전제로 받음: 원자 사실로 풀지 못한 평가적 판단. (1개) -/
-structure Assessments (w : World) : Prop where
-  /-- [s13] 원문: "이 사건 주택조합은 이른바 비법인사단으로" -/
-  a1 : w.unincorporated
-
-theorem holding (w : World) (hf : Findings w) (ha : Assessments w) : ¬ Liable w := by
+theorem holding (w : World) (hf : Findings w) : ¬ Liable w := by
   have hsep : SeparateEntity w :=
-    Or.inl ⟨ha.a1, Or.inr ⟨hf.f2, Or.inr ⟨19950307, hf.f3, by decide⟩⟩⟩
+    Or.inl ⟨Or.inr hf.f4, Or.inr ⟨hf.f2, Or.inr ⟨19950307, hf.f3, by decide⟩⟩⟩
   refine not_liable_of_not_supplies (fun h => ?_) (by simp [hf.f1])
   cases h <;> simp_all [hf.f1]
 
@@ -51,10 +48,10 @@ def model : World :=
     supplier := some .organization
     orgAuthorizedOrRegistered := true
     orgEstablished := some 19950307
-    unincorporated := True }
+    orgKind := some .rebuildUnion }
 
-theorem consistent : Findings model ∧ Assessments model := by
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_⟩⟩ <;> simp [model, World.base]
+theorem consistent : Findings model := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [model, World.base]
 
 #assert_no_extra_axioms consistent
 

@@ -31,8 +31,8 @@ structure Findings (w : World) : Prop where
   f1 : w.kind = some .noReturn
   /-- [s13] 원문: "원고 2가 2007. 12. 29. 소외인으로부터" -/
   f2 : w.giftOn = some 20071229
-  /-- [s13] 원문: "원고 2는 2008. 3. 29. 피고에게" -/
-  f3 : w.filing = .on 20080329
+  /-- [s13] 원문: "원고 2는 2008. 3. 29. 피고에게 ‘원고 2가 2007. 12. 29. 소외인으로부터 이 사건 주식을 증여받은 것’을 원인으로 증여세 신고를 하면서" -/
+  f3 : w.filing = .onMisstated 20080329 .donor
 
 theorem holding (w : World) (hf : Findings w) : ¬ Lawful w := by
   intro h
@@ -50,7 +50,7 @@ def model : World :=
   { World.base with
     kind := some .noReturn
     giftOn := some 20071229
-    filing := .on 20080329 }
+    filing := .onMisstated 20080329 .donor }
 
 theorem consistent : Findings model := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [model, World.base]

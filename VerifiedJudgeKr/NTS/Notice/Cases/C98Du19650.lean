@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 고지의 하자 때문에 처분이 위법하다
 [s11] 원문: "이 사건 납세고지는 위법하다고 할 수밖에 없다"
 
-이 판결이 스스로 세운 법리로 증명함: per_person_heirs
+이 판결이 스스로 세운 법리로 증명함: per_person_heirs, share_only
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -34,8 +34,12 @@ structure Findings (w : World) : Prop where
   /-- [s11] 원문: "이에 따라 원고별로 나누어진 세액이 기재되지 아니한" -/
   f3 : .perPerson ∈ w.missing
 
-theorem holding (w : World) (hf : Findings w) : Omitted w := by
-  exact ⟨.perPerson, .heirs hf.f1 hf.f2, hf.f3⟩
+theorem holding (w : World) (hf : Findings w) : (∀ c ∈ w.cureFacts, ∃ b, c = .heirList false b) → Unlawful w := by
+  intro h
+  refine ⟨.perPerson, .heirs hf.f1 hf.f2, Or.inl hf.f3, ?_⟩
+  rintro ⟨c, hc, hx⟩
+  obtain ⟨b, rfl⟩ := h c hc
+  exact absurd hx.2.1 (by decide)
 
 #assert_no_extra_axioms holding
 

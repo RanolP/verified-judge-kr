@@ -155,17 +155,27 @@
      "src": "s9",
      "quote": "과세귀속연도 및 납부할 총세액과 그 산출근거인 과세표준, 세율, 공제세액 등을 기재한",
      "prop": ".base ∈ w.written"
+    },
+    {
+     "name": "f4",
+     "src": "s9",
+     "quote": "과세귀속연도 및 납부할 총세액과 그 산출근거인 과세표준, 세율, 공제세액 등을 기재한",
+     "prop": ".basis ∈ w.written"
     }
    ],
    "status": "proved",
-   "goal": "BasisByTotals w",
-   "proof": "exact ⟨Or.inr hf.f1, hf.f2, hf.f3⟩",
-   "model": "tax := some .corporate\nwritten := [.year, .base]",
+   "goal": "BasisByTotals w ∧ ((∀ i, Lacks w i → i = .detail) → ¬ Unlawful w)",
+   "proof": "refine ⟨⟨Or.inr hf.f1, hf.f2, hf.f3, hf.f4⟩, ?_⟩\nrintro h ⟨i, hr, hl, _⟩\nhave hi := h i hl\nsubst hi\ncases hr with\n| core _ hm _ => exact absurd hm (by decide)\n| incomeBase _ _ hi => rcases hi with hi | hi <;> cases hi\n| localBase _ _ hi => rcases hi with hi | hi <;> cases hi\n| detail ht => simp [hf.f1] at ht",
+   "model": "tax := some .corporate\nwritten := [.year, .amount, .base, .rate, .basis]",
    "doctrines_used": [
     "totals_suffice"
    ],
-   "note": "다툼은 익금·손금 등 실질적 근거를 적어야 하는가다. 납부기한·장소 등은 판결문에 없어 전체 기재는 말하지 않는다.",
-   "same_case_doctrine": []
+   "note": "다툼은 익금·손금 등 실질적 근거를 적어야 하는가다. 다른 판결의 법리는 양도소득·부가가치세를 두고 말한 것이라 법인세까지 온전히 말하는 독립한 근거는 찾지 못했다.",
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "상고이유 제1점에 대한 결론(s9·s10)은 귀속연도·과세표준·산출근거를 적었으면 되고 세액산출의 실질적 근거나 경로·경위를 적지 않았다고 하여 위법하지 않다는 것이다. 목표 앞의 가정(빠진 것이 그것뿐이다)은 다툰 누락이 그것뿐임을 드러낸 것이고 다른 누락은 주장도 판단도 없다."
+   }
   }
  ]
 }

@@ -119,7 +119,23 @@
    "assessments": [],
    "status": "proved",
    "model": "business := some .rental\nusedInBusiness := some true\nobject := some .building\ncause := some .sale\nactor := some .supplier",
-   "same_case_doctrine": []
+   "same_case_doctrine": [],
+   "strength": {
+    "reviewed": "2027-01",
+    "goal_matches": "s8의 결론은 건물의 양도가 재화의 공급에 해당한다는 것뿐이고, 사업의 양도인지는 쟁점 2(s9)가 따로 판단했다",
+    "basis_law": [
+     {
+      "law": "부가가치세법",
+      "article": "제6조 제1항",
+      "quote": "재화의 공급은 계약상 또는 법률상의 모든 원인에 의하여 재화를 인도 또는 양도하는 것으로 한다",
+      "file": "kr/부가가치세법/법률.md",
+      "promulgation": "3273"
+     }
+    ]
+   },
+   "doctrines_used": [
+    "business_asset_disposal"
+   ]
   },
   {
    "id": "89누4574-2",

@@ -83,10 +83,14 @@
    "model": "illness := some .dayPain\nillnessReported := some false",
    "status": "proved",
    "goal": "NotCause w",
-   "proof": "exact Or.inr (Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩)))",
+   "proof": "exact Or.inr (Or.inr (Or.inr ⟨hf.f1, hf.f2⟩))",
    "same_case_doctrine": [
     "day_pain"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   },
+   "note": "결론 문장(s6)은 범행사실의 인정까지 정당하다고 하므로 약한 목표로 둔다."
   }
  ]
 }

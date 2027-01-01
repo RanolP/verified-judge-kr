@@ -134,7 +134,10 @@
    "note": "expiryClause는 법 해석이 아니라 판결문이 옮겨 적은 조항의 문언에서 읽었다(대상을 '대부 또는 허가 등을 받지 아니하고 점유한 자'로만 적음). 재심사유 판단(판단유탈)은 규칙 밖이고 옮기지 않았다.",
    "same_case_doctrine": [
     "expired_not_covered"
-   ]
+   ],
+   "strength": {
+    "reviewed": "2027-01"
+   }
   }
  ]
 }

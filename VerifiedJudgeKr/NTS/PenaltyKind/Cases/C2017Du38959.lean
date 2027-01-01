@@ -31,7 +31,7 @@ structure Findings (w : World) : Prop where
   f1 : w.kind = some .underReport
   /-- [s19] 원문: "원고의 법인사업부 본부장, 전무로 근무하면서" -/
   f2 : w.actorNonRepresentative = some true
-  /-- [s22] 원문: "위와 같은 원고 법인에 대한 사기 등의 범행" -/
+  /-- [s20] 원문: "원고 법인을 기망하였고 이에 속은 원고 법인으로 하여금 엔젤인포 명의 계좌로 위 각 돈을 송금하게 하여 이를 편취하였다" -/
   f3 : w.companyVictim = some true
   /-- [s20] 원문: "대표이사 소외 3과 공모하여" -/
   f4 : w.counterpartColluded = some true

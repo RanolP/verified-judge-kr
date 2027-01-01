@@ -22,7 +22,7 @@ namespace I1
 법원의 결론: 면소 사유(일반사면, 공소시효 완성)가 있다
 [s5] 원문: "위 범죄는 1963.12.14. 공포시행된 일반사면령에 의하여 사면되었다할 것임에도"
 
-이 판결이 스스로 세운 법리로 증명함: amnesty_by_issue_date, complete_at_issue
+이 판결이 스스로 세운 법리로 증명함: amnesty_by_issue_date
 -/
 
 /-- 인정사실: 법원이 인정한 사실 문장만 옮겼다. (3개) -/
@@ -31,12 +31,12 @@ structure Findings (w : World) : Prop where
   f1 : w.charge = .oldShort
   /-- [s5] 원문: "1963.3.10경 피고인가에서 전주시 B 거주 C에게 지급기일 동년 12.20 수표번호 D 액면금 500,000원의 수표 1매를 발행하여" -/
   f2 : ∃ a : Nat, w.actDate = some a ∧ a < 19631214
-  /-- [s5] 원문: "위 범죄는 1963.12.14. 공포시행된 일반사면령에 의하여" -/
+  /-- [s5] 원문: "1963.12.14. 공포시행된 일반사면령" -/
   f3 : w.amnestyOn = some 19631214
 
 theorem holding (w : World) (hf : Findings w) : Amnestied w := by
   obtain ⟨a, ha', hlt⟩ := hf.f2
-  exact ⟨by simp [hf.f1], by simp [hf.f1], a, 19631214, ha', hf.f3, hlt⟩
+  exact ⟨Or.inl hf.f1, a, 19631214, ha', hf.f3, hlt⟩
 
 #assert_no_extra_axioms holding
 
